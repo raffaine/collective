@@ -2,9 +2,10 @@
 
 * **Identifier:** `SCN-SIGMA-BURNOUT`
 * **Horizontal Wave:** Wave A (Autopoietic Meta-Core, Onboarding & Homeostasis)
+* **In-Depth Lifecycle, Ontology, Intent, UI/UX, BPMN & L7 API Specs:** [detailed/README.md](./detailed/README.md)
 * **Versioned Full-Stack Specification:** [versions/v1_full_stack_spec.md](./versions/v1_full_stack_spec.md)
 * **Architectural Decision Log:** [CHANGELOG.md](./CHANGELOG.md)
-* **Edição Brasil & Lusofonia (PT-BR):** [bra/README.md](./bra/README.md)
+* **Edição Brasil & Lusofonia (PT-BR):** [bra/README.md](./bra/README.md) (Especificações Detalhadas: [bra/detailed/README.md](./bra/detailed/README.md))
 
 ---
 
@@ -98,7 +99,65 @@ where $B = 1$ ($10{,}000\,\mathrm{bp}$) is the non-decaying **Universal Civic Ba
 
 ---
 
-## 7. Horizon Council v3.2 Architectural Binding (*The Architecture of Boundless Time* — D1–D8)
+## 7. Autopoietic Node & Ontological Lifecycle Philosophy (Genesis, Evolution, Decommission & Meaning)
+
+Completing the **Wave A Foundational Triad** alongside [Scenario Zero](../zero_software/README.md) (the digital meta-core) and [Scenario Tau](../tau_genesis/README.md) (the physical household and onboarding hearth), **Scenario Sigma governs the homeostatic immune lifecycle of every node**—ensuring that bootstrapping, evolving, or decommissioning a community never extracts its cost from the nervous systems of hyper-conscientious founders. The conceptual model is summarized below and specified in full engineering depth in [./detailed/README.md](./detailed/README.md):
+
+```mermaid
+flowchart LR
+    subgraph Genesis["1. Day-0 Homeostatic Co-Genesis"]
+        Z["Wave A Seed (Scenario Zero/Tau)\nor HTML5 Burnout-Rescue Beacon"]
+        G["1A/1B. Sigma Homeostasis Activation\n(<=4,000 bp Anti-Martyrdom Cap + Wooden Sanctuary Latch\n+ Pull-Only Queues + 0-Token Work-Bees)"]
+    end
+    subgraph Living["2 & 4. Zero-Stat Evolution & Ergonomic Meaning"]
+        E["2. Anti-Burnout Evolution Workflow\n(Scale × Homeostatic Fitness F_sigma × Paced D_t Cut)"]
+        O["4. Ergonomic & Care Ontology Lifecycle\n(Lived Strain G_dialect -> QUDT SI / Automation Bounty)"]
+    end
+    subgraph Sunset["3. Burnout-Safe Decommission"]
+        D["3. 6-Gate Clean Decommission\n(Care-Leave Handover -> Bounty Migration\n-> Latch Unbind -> Zero Somatic Leak -> Zeroize)"]
+    end
+    Z -->|"Day-0 Co-Instantiation"| G
+    G <--> E
+    G <--> O
+    E -->|"SigmaNodeDecommissionIntent"| D
+```
+
+### 1. The Node Genesis Workflow: Day-0 Homeostatic Co-Instantiation & Burnout-Rescue Seeding
+Because founder burnout is most lethal during the earliest days of a project, Scenario Sigma is instantiated on Day 0 via one of two pathways ([detailed spec](./detailed/05_bpmn_workflows.md)) and thereafter governs rest and workload shedding autopoietically:
+* **Pathway 1A — Autopoietic Wave-A Co-Genesis (Standard Day-0 Node Boot):** The moment a founding working group or household seeds a node from [Scenario Zero](../zero_software/README.md) or [Scenario Tau](../tau_genesis/README.md), `col-execd` and `col-kmsd` automatically co-instantiate Scenario Sigma's homeostatic guardrails: (1) binding physical wooden-and-brass **Sanctuary Door Latches** (`reed-switch` GPIO on local Zephyr RTOS MCUs enforcing the `3,800 cB` / `300 cB` Personal Sanctuary Quiet Shield), (2) activating the **Low-Maintenance Autonomic Hold** fallback profile for the household's Stage I appliances, (3) enforcing **pull-only task queues** and the $\le 4{,}000\,\mathrm{bp}$ ($40\%$) **Anti-Martyrdom Concentration Breaker**, and (4) initializing the rotational **Work-Bee Circle** with `domesticCareTokenMinting: 0`.
+* **Pathway 1B — Beacon-Assisted Burnout-Rescue Seeding (For Exhausted Legacy Collectives):** When an existing informal cooperative, community kitchen, or open-source group in Layer 7 is already suffering from founder exhaustion (*The Tyranny of Structurelessness*), they load the HTML5 **Sigma Homeostasis & Anti-Martyrdom Rescue Lens** (`/l6/sigma/genesis`) from a Scenario Zero Rendezvous Beacon, audit their task concentration bottleneck, flash a local pull-only work-bee and `RestShield` appliance onto a salvaged tablet on VLAN 30, sever the cloud session, and immediately halt founder martyrdom.
+
+### 2. The Node Evolution Workflow: Scaling Relief Rings, Homeostatic Fitness ($\mathcal{F}_{\mathrm{sigma}}$ / Zero-Stat Liberation), and Paced Layer 7 Dependency Reduction ($D_t$)
+Historical communes often collapsed because they tried to sever Layer 7 dependencies ($D_t \to 0$) overnight through grueling 80-hour manual workweeks before automating drudgery or training relief stewards. Scenario Sigma prevents that fatal mistake through an explicit **`SigmaNodeEvolutionIntent`** ([detailed spec](./detailed/02_semantic_intents.md)) that couples **Scale**, **Homeostatic Fitness ($\mathcal{F}_{\mathrm{sigma}}$)**, and **Layer 7 Dependency ($D_t$)**:
+* **Growth in Scale ($\Delta N_s, \Delta N_p$, Cross-Pod Relief Rings):** Scaling from $N_s = 1$ solo **Low-Maintenance Autonomic Hold** timers to $N_s = 2 \to 6$ guild operators with $k \ge 3$ cross-trained peers per critical process, and peered $R_1 \leftrightarrow R_2$ `Scenario Pi` relief swarms + `Scenario Zeta` waste-heat bathhouse recovery slots.
+* **Growth in Somatic Homeostasis & Zero-Stat Liberation Fitness ($\mathcal{F}_{\mathrm{sigma}} \in [0, 10{,}000\,\mathrm{bp}]$):** Computed as a 64-bit integer weighted score across five zero-surveillance indicators: (1) $F_{\mathrm{dispersion}}$ (compliance with the $\le 4{,}000\,\mathrm{bp}$ single-steward concentration cap and $k \ge 3$ skill redundancy), (2) $F_{\mathrm{zerostat}}$ (**Zero-Stat Liberation**, `D1`, `D7`: upgrading fragile **Stage I Scavenged Layer 7** machines that cause stressful blind mid-batch breakdowns into **Stage II Right-to-Repair Hybrid Retrofits** and **Stage III Native Open-Spec Fleet** with calm 5-minute scheduled preventive swaps), (3) $F_{\mathrm{rest}}$ ($< 50\,\mathrm{ms}$, zero-penalty execution of `RestIntent` and Dual-Freeze `CareLeaveDeclarationIntent`), (4) $F_{\mathrm{drudgery}}$ (velocity of `DrudgeryAutomationQuestIntent` completions eliminating repetitive physical strain), and (5) $F_{\mathrm{sanctuary}}$ (100% notification and acoustic `3,800 cB` / `300 cB` shield integrity when the sanctuary latch is closed).
+* **The Anti-Burnout Pacing Gate on Layer 7 Dependency Cuts ($D_t \downarrow$):** Every proposed cut to a Layer 7 convenience ($\Delta D_t < 0$) is rehearsed across $10{,}000\text{ ticks}$ in **Oasis (`Layer 1b`, `0x01`)**. If cutting an external supplier or service would push required human labor above $\le 15\text{ hours/week/steward}$, breach the $\le 4{,}000\,\mathrm{bp}$ single-steward cap, or drop $\mathcal{F}_{\mathrm{sigma}} < 8{,}000\,\mathrm{bp}$, Layer 4 **hard-blocks the premature dependency cut** and decompiles a **Layer 6 Semantic Diff** commissioning the prerequisite Stage II/III hardware retrofit or `Scenario Kappa` apprenticeship cohort first.
+
+### 3. The Node Decommission Intent & Burnout-Safe Termination (`SigmaNodeDecommissionIntent`)
+When a working pod, guild bay, or household node decommissions, merges into a neighborhood commons (*Cellular Merger*), or enters seasonal winter hibernation, **`SigmaNodeDecommissionIntent`** executes a **6-Gate Burnout-Safe Termination Sequence** ([detailed spec](./detailed/05_bpmn_workflows.md)):
+1. **Gate 1 — Active Dual-Freeze Care-Leave & Rest Continuity Handover:** Verifies that every steward currently on `CareLeaveDeclarationIntent` (illness, postpartum, bereavement, elder care) has their frozen reputational state ($\mathcal{R}$), frozen `Kappa` recency timers, and $10{,}000\,\mathrm{bp}$ $B_{\mathrm{baseline}}$ tiffin/care support transferred intact to `successorNodeDid`.
+2. **Gate 2 — Open `DrudgeryAutomationQuestIntent` & Work-Bee Migration:** Transfers all active ergonomic automation bounties to the regional `Scenario Alpha`/`Zero` forge queue and cleanly closes local work-bee rotations so zero orphaned chores fall on a last remaining "martyr."
+3. **Gate 3 — Layer 3 Proof-of-Stewardship Snapshot & Zero-Token Care Verification:** Snapshots final Proof-of-Stewardship credits and verifies `domesticCareTokenMinting == 0`.
+4. **Gate 4 — Sanctuary Quiet Shield Release & Mechanical Latch De-Binding:** Releases the `3,800 cB` / `300 cB` Personal Sanctuary Quiet Shields to the building's **Enveloping Node Hypervisor** and unbinds local reed-switch GPIOs while leaving physical wooden-and-brass door bolts 100% functional.
+5. **Gate 5 — Layer 7 PFML / Ergonomic GPO Teardown & Zero Somatic Leakage Proof (`l6_l7.sock`):** Closes transitional external leave filings or actuator GPO orders in `col-adversaryd` ($\Phi_t = 0$) and cryptographically attests that **zero somatic feel logs, rest durations, or health records ever crossed `l6_l7.sock`** (`zeroOutboundSomaticDataVerified == true`).
+6. **Gate 6 — `< 100 ms` Cryptographic Zeroization of Volatile $R_0$ & Homeostasis Keys:** Hardware-attested wipe of local `col-kmsd` keys and volatile $R_0$ Schmitt-trigger buffers.
+
+### 4. The Ontological Lifecycle of Ergonomics, Care & Somatic Agency (`sigma:`)
+Operating on Scenario Zero's 6-stage ontological engine, Scenario Sigma stewards the **`https://w3id.org/collective/v1/homeostasis#` (`sigma:`)** subgraph ([detailed spec](./detailed/01_identities_and_ontologies.md)):
+* **Vernacular Strain & Care Naming Without Biometric Panopticism ($G_{\mathrm{dialect}}^{(k)}$):** Stewards name physical strain and care rhythms in their own lived vernacular (*"scrubbing 80 kg of muddy cassava in the cold rain"*, *"postpartum sanctuary month"*) with **zero heart-rate wearables, zero productivity leaderboards, and zero biometric telemetry**.
+* **QUDT 64-Bit SI Metrological Binding & Automatic Upward Semantic Diff Bounties:** Binds structural homeostasis predicates to 64-bit integer SI units (task dispersion `<= 4,000 bp`, Schmitt-trigger hysteresis `8,500 bp` / `4,500 bp`, sanctuary quiet `<= 300 cB` / `3,800 cB`, ergonomic lifting mass `mg` and repetition interval `ms`, and Stage III preventive swap duration `300,000 ms`). Whenever a manual chore triggers $\ge 3$ `UNCLAIM_GUILT_FREE` drops or a Stage I machine suffers repeated mid-batch faults, `col-execd` decompiles an upward **Layer 6 Semantic Diff Card** automatically proposing a `DrudgeryAutomationQuestIntent` or Stage II Retrofit Kit order.
+
+### 5. Modular Directory of In-Depth Engineering Artifacts ([`./detailed/`](./detailed/README.md))
+* **[`detailed/01_identities_and_ontologies.md`](./detailed/01_identities_and_ontologies.md):** 1-Bit blinded rest projection, $R_0$-volatile Schmitt-trigger credentials, the 6-stage `sigma:` ergonomic/care ontology lifecycle, and `SHACL` shapes.
+* **[`detailed/02_semantic_intents.md`](./detailed/02_semantic_intents.md):** Zero-float JSON-LD payloads and Deterministic Read-Backs for `SigmaNodeGenesisIntent`, `RestIntent`, `CareLeaveDeclarationIntent`, `DrudgeryAutomationQuestIntent`, `SigmaNodeEvolutionIntent`, and `SigmaNodeDecommissionIntent`.
+* **[`detailed/03_ui_ux_and_lenses.md`](./detailed/03_ui_ux_and_lenses.md):** Screenless Wooden & Brass Sanctuary Door Latch, `RestShield` 1-Tap Widget, Zero-Stat Liberation & Homeostatic Fitness Observatory, and 6-Gate Burnout-Safe Decommission Lens specs.
+* **[`detailed/04_governance_models.md`](./detailed/04_governance_models.md):** $V_i(t) = 1 + R_i(t)$ preservation during rest ($\dot{r}_i \to 0$), Dual-Freeze Care Leave math, the $\le 4{,}000\,\mathrm{bp}$ Anti-Martyrdom Concentration Breaker, and Sanctuary Quiet Shield Two-Speed Jurisprudence.
+* **[`detailed/05_bpmn_workflows.md`](./detailed/05_bpmn_workflows.md):** Executable Layer 4 BPMN 2.0 XML workflows for Homeostatic Genesis, Anti-Martyrdom & Drudgery-to-Automation Escalation, Anti-Burnout Paced Evolution, and 6-Gate Clean Decommission.
+* **[`detailed/06_layer7_providers_and_apis.md`](./detailed/06_layer7_providers_and_apis.md):** Layer 7 interfaces across `l6_l7.sock` (Stage I$\to$II/III retrofit kit pipelines, ergonomic actuator GPO procurement, statutory `PFML`/`FMLA` & Brazilian `INSS`/`NR-17` drawdown, and *Alamo Foundation* / `Lei 9.608/1998` associational labor safe-harbor).
+
+---
+
+## 8. Horizon Council v3.2 Architectural Binding (*The Architecture of Boundless Time* — D1–D8)
 
 | Horizon Council Dimension | Scenario Sigma (`SCN-SIGMA-BURNOUT` / `sigma_burnout`) Binding |
 | :--- | :--- |

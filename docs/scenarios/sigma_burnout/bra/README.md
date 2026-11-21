@@ -2,7 +2,8 @@
 
 * **Identificador:** `SCN-SIGMA-BURNOUT`
 * **Onda Horizontal:** Onda A (Meta-Núcleo Autopoético, Acolhimento & Homeostase)
-* **Versão em Inglês:** [../README.md](../README.md)
+* **Versão em Inglês:** [../README.md](../README.md) (Detailed Specs: [../detailed/README.md](../detailed/README.md))
+* **Especificações Detalhadas (Ciclo de Vida, Ontologias, Intenções, UI/UX, BPMN & APIs L7):** [detailed/README.md](./detailed/README.md)
 * **Especificação Full-Stack Versionada:** [../versions/v1_full_stack_spec.md](../versions/v1_full_stack_spec.md)
 * **Registro de Decisões Arquiteturais:** [../CHANGELOG.md](../CHANGELOG.md)
 * **Dossiê-Fonte da Rádio Lambda Brasil (Ep. 04):** [../../../../doc/podcast/pt-br/episodes/ep04_source_pack.md](../../../../doc/podcast/pt-br/episodes/ep04_source_pack.md)
@@ -99,7 +100,65 @@ onde $B = 1$ ($10.000\,\mathrm{bp}$) é a **Base Cívica Universal** não-decaí
 
 ---
 
-## 7. Vinculação Arquitetural do Conselho Horizonte v3.2 (*A Arquitetura do Tempo Ilimitado* — D1–D8)
+## 7. Filosofia Autopoética do Ciclo de Vida do Nó & das Ontologias (Gênese, Evolução, Descomissionamento & Significado)
+
+Completando a **Tríade Fundacional da Onda A** ao lado do [Cenário Zero](../../zero_software/bra/README.md) (o meta-núcleo digital) e do [Cenário Tau](../../tau_genesis/bra/README.md) (a casa-semente e o acolhimento humano), **o Cenário Sigma governa o ciclo de vida do sistema imunológico homeostático de todo nó**—garantindo que dar partida, evoluir ou descomissionar uma comunidade jamais cobre seu preço sobre a coluna ou o sistema nervoso dos fundadores mais dedicados. O modelo conceitual é sintetizado abaixo e especificado em profundidade de engenharia em [./detailed/README.md](./detailed/README.md):
+
+```mermaid
+flowchart LR
+    subgraph Genesis["1. Co-Gênese Homeostática no Dia 0"]
+        Z["Semente da Onda A (Cenário Zero/Tau)\nou Farol HTML5 de Resgate Anti-Burnout"]
+        G["1A/1B. Ativação Homeostática Sigma\n(Teto Anti-Martírio <=4.000 bp + Ferrolho de Madeira\n+ Filas Pull-Only + Mutirão 0-Token)"]
+    end
+    subgraph Living["2 & 4. Evolução Zero-Stat & Significado Ergonômico"]
+        E["2. Fluxo de Evolução Anti-Burnout\n(Escala × Aptidão Homeostática F_sigma × Corte Cadenciado de D_t)"]
+        O["4. Ciclo Ontológico de Ergonomia & Cuidado\n(Esforço Vivido G_dialect -> QUDT SI / Missão de Automação)"]
+    end
+    subgraph Sunset["3. Descomissionamento Seguro contra Burnout"]
+        D["3. Descomissionamento em 6 Portões\n(Transição Licença-Cuidado -> Migração de Missões\n-> Desvínculo de Ferrolho -> Zero Vazamento Somático -> Zeroização)"]
+    end
+    Z -->|"Co-Instanciação no Dia 0"| G
+    G <--> E
+    G <--> O
+    E -->|"SigmaNodeDecommissionIntent"| D
+```
+
+### 1. O Fluxo de Gênese do Nó: Co-Instanciação Homeostática no Dia 0 & Semeadura de Resgate Anti-Burnout
+Como o esgotamento dos fundadores é mais perigoso exatamente nos primeiros meses de um projeto, o Cenário Sigma é instanciado no Dia 0 por uma de duas vias ([especificação detalhada](./detailed/05_bpmn_workflows.md)) e passa a governar o descanso e a redistribuição de carga de forma autopoética:
+* **Via 1A — Co-Gênese Autopoética da Onda A (Partida Padrão no Dia 0):** No instante em que um grupo fundador ou família semeia um nó a partir do [Cenário Zero](../../zero_software/bra/README.md) ou do [Cenário Tau](../../tau_genesis/bra/README.md), o `col-execd` e o `col-kmsd` co-instanciam automaticamente as salvaguardas homeostáticas do Cenário Sigma: (1) vinculando os **Ferrolhos Físicos de Madeira e Latão na Porta do Quarto** (contato seco `reed-switch` ligado ao MCU Zephyr RTOS local aplicando o Escudo de Silêncio do Santuário Pessoal de `3.800 cB` / `300 cB`), (2) ativando o perfil de **Modo Autonômico de Baixa Manutenção** para os eletrodomésticos de Estágio I, (3) impondo **filas de tarefas *pull-only*** e o **Disjuntor Constitucional Anti-Martírio** de $\le 4.000\,\mathrm{bp}$ ($40\%$) no Livro-Contábil Termodinâmico, e (4) iniciando a roda de **Mutirões Rotativos** com `domesticCareTokenMinting: 0`.
+* **Via 1B — Semeadura de Resgate Anti-Burnout Assistida por Farol (Para Coletivos Informais Exaustos):** Quando uma cooperativa popular, cozinha comunitária ou projeto de software livre já existente na Camada 7 está sofrendo com a sobrecarga de seus fundadores (*A Tirania das Organizações sem Estrutura*), o grupo acessa a **Lente HTML5 de Resgate Homeostático Sigma** (`/l6/sigma/genesis`) em um Farol do Cenário Zero, audita seu índice de concentração de tarefas, instala o quadro local *pull-only* de mutirão e `RestShield` em um tablet resgatado na `VLAN 30`, encerra a sessão na nuvem e estanca imediatamente o martírio dos fundadores.
+
+### 2. O Fluxo de Evolução do Nó: Escalando Anéis de Suplência, Aptidão Homeostática ($\mathcal{F}_{\mathrm{sigma}}$ / Libertação Zero-Stat) e Redução Cadenciada de Dependência ($D_t$)
+Muitas comunidades alternativas dos anos 1970 entraram em colapso porque tentaram cortar todas as dependências da Camada 7 ($D_t \to 0$) da noite para o dia à custa de jornadas braçais exaustivas de 80 horas semanais antes de automatizar tarefas penosas ou formar suplentes. O Cenário Sigma impede esse erro fatal por meio de uma **`SigmaNodeEvolutionIntent`** ([especificação detalhada](./detailed/02_semantic_intents.md)) que acopla **Escala**, **Aptidão Homeostática ($\mathcal{F}_{\mathrm{sigma}}$)** e **Dependência da Camada 7 ($D_t$)**:
+* **Crescimento em Escala ($\Delta N_s, \Delta N_p$, Anéis de Suplência Inter-Núcleos):** Expansão desde os temporizadores de **Modo Autonômico de Baixa Manutenção** de um guardião solitário ($N_s = 1$) para equipes de $N_s = 2 \to 6$ operadores com $k \ge 3$ colegas capacitados por processo crítico, apoiados por enxames de suplência do `Cenário Pi` ($R_1 \leftrightarrow R_2$) e vagas de hidroterapia na Casa de Banhos do `Cenário Zeta`.
+* **Crescimento em Aptidão Homeostática & Libertação Zero-Stat ($\mathcal{F}_{\mathrm{sigma}} \in [0, 10.000\,\mathrm{bp}]$):** Calculada em inteiros de 64 bits no Livro-Contábil através de cinco indicadores sem vigilância biométrica: (1) $F_{\mathrm{dispersao}}$ (cumprimento do teto individual de $\le 4.000\,\mathrm{bp}$ e redundância $k \ge 3$ de aprendizes), (2) $F_{\mathrm{zerostat}}$ (**Libertação Zero-Stat**, `D1`, `D7`: evolução de máquinas frágeis de **Estágio I Resgatadas da Camada 7**, que sofrem quebras cegas estressantes no meio do lote, para **Kits de Retrofit Híbridos de Estágio II** e **Frota Nativa Open-Spec de Estágio III** com trocas preventivas calmas de 5 minutos), (3) $F_{\mathrm{descanso}}$ (execução em $< 50\,\mathrm{ms}$ e sem penalidade de `RestIntent` e Licença-Cuidado com Congelamento Duplo), (4) $F_{\mathrm{ergonomia}}$ (velocidade de conclusão de missões `DrudgeryAutomationQuestIntent` eliminando esforço repetitivo acima dos limites da `NR-17`) e (5) $F_{\mathrm{santuario}}$ (integridade de 100% do escudo acústico `3.800 cB` / `300 cB` e zero notificações quando o ferrolho de madeira está fechado).
+* **O Portão de Cadência Anti-Burnout sobre Cortes de Dependência ($D_t \downarrow$):** Todo corte proposto de um fornecedor ou conveniência da Camada 7 ($\Delta D_t < 0$) é ensaiado por $10.000\text{ ticks}$ no **Oasis (`Camada 1b`, `0x01`)**. Se cortar um insumo externo elevar a carga de trabalho manual acima de $\le 15\text{ horas/semana/guardião}$, violar o teto de $\le 4.000\,\mathrm{bp}$ ou derrubar $\mathcal{F}_{\mathrm{sigma}} < 8.000\,\mathrm{bp}$, a Camada 4 **bloqueia o corte prematuro de dependência** e descompila um **Diff Semântico na Camada 6** encomendando primeiro a automação de Estágio II/III na oficina `Alfa` ou a formação de novos aprendizes no `Cenário Capa`.
+
+### 3. A Intenção de Descomissionamento do Nó & Terminação Segura contra Burnout (`SigmaNodeDecommissionIntent`)
+Quando um núcleo de trabalho, baia de guilda ou casa-semente é descomissionado, fundido em um comum de bairro (*Fusão Celular*) ou colocado em hibernação sazonal, a **`SigmaNodeDecommissionIntent`** executa uma **Sequência de Terminação em 6 Portões Segura contra Burnout** ([especificação detalhada](./detailed/05_bpmn_workflows.md)):
+1. **Portão 1 — Transição Intacta de Licenças-Cuidado Ativas & Escudos de Descanso:** Confirma que todo guardião atualmente em `CareLeaveDeclarationIntent` (doença, pós-parto, luto, cuidado de idosos) tem sua reputação congelada ($\mathcal{R}$), seus relógios de recência `Capa` congelados e sua entrega diária de marmitas/apoio $B_{\mathrm{baseline}} = 10.000\,\mathrm{bp}$ transferidos sem interrupção para `successorNodeDid`.
+2. **Portão 2 — Migração de Missões `DrudgeryAutomationQuestIntent` & Encerramento Limpo de Mutirões:** Transfere todas as missões abertas de automação ergonômica para a fila regional do `Cenário Alfa`/`Zero` e encerra as escalas locais de mutirão sem despejar tarefas órfãs sobre um último guardião solitário.
+3. **Portão 3 — Retrato Final de Prova de Guarda na Camada 3 & Verificação Zero-Token:** Registra os recibos finais de Prova de Guarda no Livro-Contábil Termodinâmico e confirma `domesticCareTokenMinting == 0`.
+4. **Portão 4 — Liberação do Escudo Acústico do Santuário & Desvínculo Elétrico do Ferrolho:** Devolve as concessões de `3.800 cB` / `300 cB` ao **Hipervisor do Nó Envolvente** e desconecta os pinos GPIO dos contatos `reed-switch`, deixando o ferrolho mecânico de madeira e latão 100% funcional como tranca física comum.
+5. **Portão 5 — Encerramento de Processos `INSS`/`GPO` na Camada 7 & Prova de Vazamento Somático Zero (`l6_l7.sock`):** Fecha pedidos externos de atuadores ergonômicos no `col-adversaryd` ($\Phi_t = \text{R\$ } 0,00$) e atesta criptograficamente que **zero registros de fadiga, duração de descanso ou dados de saúde cruzaram o `l6_l7.sock`** (`zeroOutboundSomaticDataVerified == true`, `LGPD Lei 13.709/2018`).
+6. **Portão 6 — Zeroização Criptográfica em `< 100 ms` dos Buffers Voláteis $R_0$ & Chaves KMS:** Destruição física em hardware dos buffers Schmitt-trigger em $R_0$ e das chaves locais no `col-kmsd`.
+
+### 4. O Ciclo de Vida Ontológico da Ergonomia, Cuidado & Agência Somática (`sigma:`)
+Operando sobre o motor ontológico de 6 etapas do Cenário Zero, o Cenário Sigma governa o subgrafo **`https://w3id.org/collective/v1/homeostasis#` (`sigma:`)** ([especificação detalhada](./detailed/01_identities_and_ontologies.md)):
+* **Nomeação Vernácula do Esforço e do Cuidado Sem Panóptico Biométrico ($G_{\mathrm{dialect}}^{(k)}$):** Os guardiões descrevem o esforço físico e os ciclos de cuidado em seu próprio vernáculo (*"lavar 80 kg de mandioca barrenta na chuva fria"*, *"mês de santuário pós-parto"*) com **zero relógios cardíacos invasivos, zero rankings de horas trabalhadas e zero telemetria biométrica**.
+* **Vinculação Metrológica QUDT de 64 Bits & Descompilação Automática de Missões de Automação:** Vincula predicados estruturais de homeostase a inteiros SI de 64 bits (dispersão de tarefas `<= 4.000 bp`, histerese Schmitt-trigger `8.500 bp` / `4.500 bp`, silêncio do santuário `<= 300 cB` / `3.800 cB`, massa ergonômica `mg` e frequência de repetição `ms` conforme a `NR-17`, e tempo de troca preventiva de Estágio III `300.000 ms`). Sempre que uma tarefa manual provoca $\ge 3$ devoluções `UNCLAIM_GUILT_FREE` ou uma máquina de Estágio I sofre paradas cegas repetidas, o `col-execd` descompila um **Cartão de Diff Semântico na Camada 6** propondo automaticamente uma `DrudgeryAutomationQuestIntent` ou um Kit de Retrofit de Estágio II.
+
+### 5. Diretório Modular de Artefatos Detalhados de Engenharia ([`./detailed/`](./detailed/README.md))
+* **[`detailed/01_identities_and_ontologies.md`](./detailed/01_identities_and_ontologies.md):** Projeção cega de descanso em 1 bit, buffers Schmitt-trigger voláteis em $R_0$, ciclo de vida ontológico `sigma:` de 6 etapas e formas `SHACL`.
+* **[`detailed/02_semantic_intents.md`](./detailed/02_semantic_intents.md):** Payloads JSON-LD sem ponto flutuante e Leituras Determinísticas para `SigmaNodeGenesisIntent`, `RestIntent`, `CareLeaveDeclarationIntent`, `DrudgeryAutomationQuestIntent`, `SigmaNodeEvolutionIntent` e `SigmaNodeDecommissionIntent`.
+* **[`detailed/03_ui_ux_and_lenses.md`](./detailed/03_ui_ux_and_lenses.md):** Especificações do Ferrolho Físico de Madeira e Latão, Widget `RestShield` de 1 Toque, Observatório de Libertação Zero-Stat & Aptidão Homeostática e Lente de Descomissionamento em 6 Portões.
+* **[`detailed/04_governance_models.md`](./detailed/04_governance_models.md):** Preservação de $V_i(t) = 1 + R_i(t)$ durante o descanso ($\dot{r}_i \to 0$), matemática do Congelamento Duplo na Licença-Cuidado, Disjuntor Anti-Martírio de $\le 4.000\,\mathrm{bp}$ e Jurisprudência de Duas Velocidades do Escudo do Santuário.
+* **[`detailed/05_bpmn_workflows.md`](./detailed/05_bpmn_workflows.md):** Fluxos BPMN 2.0 executáveis na Camada 4 para Co-Gênese Homeostática, Escalonamento Anti-Martírio e Automação, Evolução Cadenciada Anti-Burnout e Descomissionamento em 6 Portões.
+* **[`detailed/06_layer7_providers_and_apis.md`](./detailed/06_layer7_providers_and_apis.md):** Interfaces da Camada 7 via `l6_l7.sock` (pipelines de retrofit Estágio I$\to$II/III, compra coletiva `GPO` de atuadores ergonômicos, exercício de licenças `INSS`/`NR-17` e blindagem do mutirão associativo/cooperativo sob `Lei 5.764/1971`, `Lei 12.690/2012`, `Lei 9.608/1998` e `LGPD`).
+
+---
+
+## 8. Vinculação Arquitetural do Conselho Horizonte v3.2 (*A Arquitetura do Tempo Ilimitado* — D1–D8)
 
 | Dimensão do Conselho Horizonte | Vinculação no Cenário Sigma (`SCN-SIGMA-BURNOUT` / `sigma_burnout`) |
 | :--- | :--- |
