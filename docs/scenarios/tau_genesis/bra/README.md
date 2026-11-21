@@ -2,7 +2,8 @@
 
 * **Identificador:** `SCN-TAU-GENESIS`
 * **Onda Horizontal:** Onda A (Meta-Núcleo Autopoético, Acolhimento & Homeostase)
-* **Versão em Inglês:** [../README.md](../README.md)
+* **Versão em Inglês:** [../README.md](../README.md) (Detailed Specs: [../detailed/README.md](../detailed/README.md))
+* **Especificações Detalhadas (Ciclo de Vida, Ontologias, Intenções, UI/UX, BPMN & APIs L7):** [detailed/README.md](./detailed/README.md)
 * **Especificação Full-Stack Versionada:** [../versions/v1_full_stack_spec.md](../versions/v1_full_stack_spec.md)
 * **Registro de Decisões Arquiteturais:** [../CHANGELOG.md](../CHANGELOG.md)
 * **Dossiê-Fonte da Rádio Lambda Brasil (Ep. 04):** [../../../../doc/podcast/pt-br/episodes/ep04_source_pack.md](../../../../doc/podcast/pt-br/episodes/ep04_source_pack.md)
@@ -103,7 +104,68 @@ onde todo novo membro ingressa no Dia 0 com `initialReputationBp == 0` ($R_i(0) 
 
 ---
 
-## 7. Vinculação Arquitetural do Conselho Horizonte v3.2 (*A Arquitetura do Tempo Ilimitado* — D1–D8)
+## 7. Filosofia Autopoética do Ciclo de Vida do Nó & das Ontologias (Gênese, Evolução, Descomissionamento & Significado)
+
+Enquanto o [Cenário Zero](../../zero_software/bra/README.md) estabelece como a pilha digital de software dá partida a partir de um farol na nuvem legada até se tornar uma forja local autopoética, **o Cenário Tau governa a Gênese física e humana de uma casa-semente ou núcleo de bairro (`Lote 402`)**—definindo como pessoas reais, eletrodomésticos resgatados e varandas acessíveis de acolhimento são semeados, evoluídos e descomissionados de forma limpa. O modelo conceitual é sintetizado abaixo e especificado em profundidade de engenharia em [./detailed/README.md](./detailed/README.md):
+
+```mermaid
+flowchart LR
+    subgraph Seed["1. Gênese da Casa-Semente & dos Guardiões"]
+        Z["Forja Pareada do Cenário Zero\nou Farol HTML5 de Encontro"]
+        G["1A/1B. Semeadura Turnkey no Dia 0 (Lote 402)\n(Shims L2 em Eletrodomésticos Estágio I + Café NFC\nB = 10.000 bp, R_i(0) = 0 bp)"]
+    end
+    subgraph Living["2 & 4. Operação Autopoética, Evolução & Significado"]
+        P["Acolhimento Local em 4 Caminhos\n(100% Presencial via NFC / Chave de Latão)"]
+        E["2. Fluxo de Evolução do Nó\n(Escala × Aptidão de Inclusão F_tau × Dependência D_t)"]
+        O["4. Ontologia de Acessibilidade & Acolhimento\n(G_dialect Afirmativo -> QUDT SI / SHACL)"]
+    end
+    subgraph Sunset["3. Descomissionamento Limpo da Varanda"]
+        D["3. Descomissionamento em 6 Portões\n(Transição B_baseline -> Trava Assistiva R0\n-> Remoção de Shims -> Desmonte L7 -> Zeroização)"]
+    end
+    Z -->|"NodeFacilityBlueprint (D5)"| G
+    G --> P
+    P <--> E
+    P <--> O
+    E -->|"TauNodeDecommissionIntent"| D
+```
+
+### 1. O Fluxo de Gênese do Nó: Semeadura *Turnkey* da Casa-Semente no Dia 0 & Acolhimento Presencial Autopoético
+Um nó familiar ou varanda de acolhimento do Cenário Tau (`SCN-TAU-GENESIS`) é instanciado por uma de duas vias de partida ([especificação detalhada](./detailed/05_bpmn_workflows.md)) e torna-se imediatamente um polo local autopoético de acolhimento:
+* **Via 1A — Semeadura Local/Malha a partir de uma Forja Pareada do Cenário Zero:** O núcleo familiar fundador ($N_s = 1 \to 4$) importa um gabarito `NodeFacilityBlueprint` de **Franquia de Código Aberto (`D5`)** (*Grafo Ontológico*, *Registro de Orquestração*, *Linha de Base Física*) via `VLAN 30` ou pendrive USB a partir de um nó do Cenário Zero. Usando a **Lousa HTML5/E-Ink de Pareamento Gênesis Sensorialmente Calma**, os fundadores acoplam seus **eletrodomésticos Resgatados da Camada 7 (Estágio I)** existentes (geladeira, freezer horizontal, chuveiro/boiler solar, inversor e quadro geral de `9.600.000 mW`) com *shims* parasitas não-invasivos da Camada 2 (garras amperimétricas CT-clamp e termopares, `D7`), ativam sua concessão `EnvelopingBoundaryLeaseV50` de Lote/Casa (`5.500 cB` dia / `3.800 cB` noite) e emitem suas identidades criptográficas no Livro-Contábil Termodinâmico (`B = 10.000 bp`, `R_i(0) = 0 bp`).
+* **Via 1B — Pioneiros Assistidos por Farol (Quando Ainda Não Há Nó Físico Vizinho):** Quando uma família pioneira é a primeira semente em um município, ela acessa uma única vez a **Lente HTML5 do Farol de Gênese** (`did:web`), baixa o pacote offline verificado para um mini-PC resgatado com leitor NFC USB, encerra a sessão na nuvem e passa a operar sua varanda localmente.
+* **Acolhimento Local Autopoético a partir do Dia 1:** Uma vez ativa a casa-semente na `VLAN 30`, toda chegada humana subsequente—vizinhos híbridos do Caminho 1, co-guardiões moradores do Caminho 2, artesãos visitantes do Caminho 3 e hóspedes em santuário de crise Zero-ID do Caminho 4—é realizada **100% localmente e presencialmente** ao redor da mesa de café por toque NFC ($\le 40\,\mathrm{mm}$), recuperação social Shamir 3-de-5 ou chaves físicas de latão, sem nenhuma dependência de servidores externos.
+
+### 2. O Fluxo de Evolução do Nó: Escalando o Círculo de Acolhimento, a Aptidão de Inclusão ($\mathcal{F}_{\mathrm{tau}}$) e a Redução de Dependência ($D_t$)
+À medida que uma casa-semente cresce para um núcleo de vizinhos na rua, os guardiões conduzem sua adaptação via **`TauNodeEvolutionIntent`** ([especificação detalhada](./detailed/02_semantic_intents.md)) equilibrando três eixos acoplados:
+* **Crescimento em Escala ($\Delta N_s, \Delta N_p$, Concessão no Nó Envolvente):** Expansão de um fundador solitário $N_s = 1$ para uma casa $N_s = 4$ acolhendo $N_p = 15$ vizinhos híbridos do Caminho 1 (armário térmico de marmitas na varanda e biblioteca de ferramentas na garagem), até uma varanda comunitária de bairro com $N_s = 18$ guardiões atendendo $N_p = 120+$ moradores e hóspedes.
+* **Crescimento em Aptidão de Acolhimento e Inclusão ($\mathcal{F}_{\mathrm{tau}} \in [0, 10.000\,\mathrm{bp}]$):** Calculada em inteiros de 64 bits no Livro-Contábil através de cinco sub-métricas humanas: (1) $F_{\mathrm{baseline}}$ (invariante duro de `10.000 bp`: atendimento ininterrupto do piso de sobrevivência $B_{\mathrm{baseline}}$ e reserva $\ge 500\,\mathrm{bp}$ de quartos de refúgio do Caminho 4), (2) $F_{\mathrm{cerimonia}}$ (conclusão em até 60 segundos do pareamento NFC e recuperação social Shamir 3-de-5 com zero bloqueios de identidade), (3) $F_{\mathrm{acesso}}$ (cobertura `WCAG 2.2 AAA` sob a `LBI Lei 13.146/2015` e tempo de resposta na fabricação/reparo de tecnologias assistivas em $R_0$), (4) $F_{\mathrm{hardware}}$ (substituição gradual dos eletrodomésticos cegos de Estágio I por **Kits de Retrofit Híbridos de Direito ao Reparo de Estágio II** e frota aberta de Estágio III) e (5) $F_{\mathrm{calma}}$ (atenuação de variedade e sigilo absoluto de membros).
+* **Redução da Dependência da Camada 7 ($D_t \to 0\,\mathrm{bp}$) Sem Comprometer o Piso de Sobrevivência:** Quando vizinhos do Caminho 1 deixam empregos precarizados na Camada 7 para se tornarem co-guardiões plenos do Caminho 2 (ou quando o núcleo reduz a importação de energia da concessionária), $D_t$ cai, mas a demanda metabólica sobre a cozinha (`Gama`) e a moradia (`Zeta`) aumenta. Toda `TauNodeEvolutionIntent` é ensaiada por $10.000\text{ ticks}$ no **Oasis (`Camada 1b`, `0x01`)** para comprovar que $\mathcal{F}_{\mathrm{tau}}$ permanece acima do piso constitucional e que $F_{\mathrm{baseline}}$ continua cravado em $10.000\,\mathrm{bp}$.
+
+### 3. A Intenção de Descomissionamento do Nó & Terminação Limpa da Varanda (`TauNodeDecommissionIntent`)
+Quando uma casa-semente muda de endereço, funde sua varanda de acolhimento em um vestíbulo permanente de quadra do `Cenário Zeta`/`Épsilon` (*Fusão Celular*) ou desocupa um imóvel alugado na Camada 7, a **`TauNodeDecommissionIntent`** impõe uma **Sequência de Terminação em 6 Portões com Prioridade Humana** ([especificação detalhada](./detailed/05_bpmn_workflows.md)):
+1. **Portão 1 — Transição Ininterrupta do Piso $B_{\mathrm{baseline}}$ & Hóspedes do Caminho 4:** Confirma que $100\%$ dos moradores, vizinhos do Caminho 1 e hóspedes em refúgio do Caminho 4 foram acolhidos por uma varanda irmã ativa (`successorHearthDid`) com zero interrupção em refeições quentes, abrigo ou cuidado clínico.
+2. **Portão 2 — Titularidade Permanente Inviolável em $R_0$ das Tecnologias Assistivas & Reancoragem Shamir:** Garante que todas as tecnologias assistivas pessoais em $R_0$ (cadeiras de rodas, tablets `CAA`, próteses, abafadores) permanecem em posse definitiva de seus titulares humanos e reancora as cotas Shamir 3-de-5 nos nós pares ativos.
+3. **Portão 3 — Liquidação no Livro-Contábil da Camada 3 & Reserva Semente ($\Phi_0$):** Encerra canais `BCC` e congela recibos de Prova de Guarda sem permitir qualquer retomada plutocrática de equipamentos comunitários.
+4. **Portão 4 — Liberação da Concessão do Nó Envolvente & Desacoplamento de *Shims* de Estágio I/II:** Devolve a concessão `EnvelopingBoundaryLeaseV50` (`5.500 cB` / `9.600.000 mW`) e remove de forma limpa as garras CT-clamp da Camada 2 dos aparelhos de Estágio I (ou transfere equipamentos de Estágio II/III para o `Cenário Alfa`/`Mi`).
+5. **Portão 5 — Encerramento de Contratos na Camada 7 & Atestado de Inexistência de Lista de Membros (`l6_l7.sock`):** Encerra contas residuais de concessionárias no `col-adversaryd` ($\Phi_t = \text{R\$ } 0,00$) comprovando criptograficamente que zero listas de associados cruzaram o `l6_l7.sock` (`Art. 5º XVII-XVIII CF/88` e `LGPD`).
+6. **Portão 6 — Zeroização Criptográfica em `< 100 ms` no `col-kmsd`:** Destruição física em hardware das chaves locais de pareamento e atestado da varanda.
+
+### 4. O Ciclo de Vida Ontológico dos Significados de Acessibilidade, Acolhimento & Parentesco
+Operando sobre o motor ontológico de 6 etapas do Cenário Zero, o Cenário Tau governa os subgrafos **`https://w3id.org/collective/v1/genesis#` (`tau:`)** e **`https://w3id.org/collective/v1/accessibility#` (`a11y:`)** ([especificação detalhada](./detailed/01_identities_and_ontologies.md)):
+* **Autodescrição Vernácula Afirmativa Sem Patologização Médica ($G_{\mathrm{dialect}}^{(k)}$):** Recém-chegados e guardiões com deficiência ou neurodivergentes descrevem suas necessidades sensoriais e de hospitalidade em seus próprios grafos de dialeto cultural sem códigos médicos invasivos (`CID`/`DSM`), enquanto `G_thermo` e `G_gov` vinculam essas preferências a parâmetros inteiros QUDT SI de 64 bits (tetos acústicos em `cB`, tempo de varredura de botões em `ms`, taxas de contraste em `bp`, distância de toque NFC $\le 40\,\mathrm{mm}$ e exergia basal `43.200.000.000.000 uJ/dia`).
+* **Despertar por Deriva de Substrato para Tecnologias Assistivas & Aparelhos de Estágio II:** Sempre que uma nova linha Braille aberta, controlador por sopro/olhar ou placa RISC-V de Estágio II introduz novos registradores na Camada 2, o `col-execd` descompila um **Cartão de Diff Semântico na Camada 6** para ratificação em um novo `Context_CID` offline.
+
+### 5. Diretório Modular de Artefatos Detalhados de Engenharia ([`./detailed/`](./detailed/README.md))
+* **[`detailed/01_identities_and_ontologies.md`](./detailed/01_identities_and_ontologies.md):** Arquitetura de identidades nos 4 Caminhos (`did:peer`, cotas Shamir 3-de-5, equivalência `BBS+`, chaves físicas de latão Zero-ID `R0_GUEST`), ciclo de vida ontológico `tau:`/`a11y:` e formas `SHACL`.
+* **[`detailed/02_semantic_intents.md`](./detailed/02_semantic_intents.md):** Payloads JSON-LD sem ponto flutuante e Leituras Determinísticas para `TauNodeGenesisIntent`, `TauNodeEvolutionIntent`, `TauNodeDecommissionIntent` e `TauOntologyLifecycleIntent`.
+* **[`detailed/03_ui_ux_and_lenses.md`](./detailed/03_ui_ux_and_lenses.md):** Especificações da Lousa HTML5/E-Ink de Pareamento Gênesis Sensorialmente Calma, Assistente Shamir 3-de-5, Observatório de Aptidão de Inclusão e Configurador Assistivo.
+* **[`detailed/04_governance_models.md`](./detailed/04_governance_models.md):** $V_i(t) = 1 + R_i(t)$ na paridade de Dia 0 ($R_i(0)=0, B=1$), atestado descentralizado 2-de-3, travas antiplutocracia e concessões do Hipervisor de Lote/Casa.
+* **[`detailed/05_bpmn_workflows.md`](./detailed/05_bpmn_workflows.md):** Fluxos BPMN 2.0 executáveis na Camada 4 para Gênese da Casa-Semente, Acolhimento em 4 Caminhos, Evolução de Inclusão e Descomissionamento em 6 Portões.
+* **[`detailed/06_layer7_providers_and_apis.md`](./detailed/06_layer7_providers_and_apis.md):** Interfaces da Camada 7 via `l6_l7.sock` (*shims* para eletrodomésticos Estágio I, medidores inteligentes/concessionárias, compras coletivas `GPO` de tecnologia assistiva, proteção inconfiscável de `BPC/LOAS` sob a `LBI` e blindagem associativa/`LGPD`).
+
+---
+
+## 8. Vinculação Arquitetural do Conselho Horizonte v3.2 (*A Arquitetura do Tempo Ilimitado* — D1–D8)
 
 | Dimensão do Conselho Horizonte | Vinculação no Cenário Tau (`SCN-TAU-GENESIS` / `tau_genesis`) |
 | :--- | :--- |

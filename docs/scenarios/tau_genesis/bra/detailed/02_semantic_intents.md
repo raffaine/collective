@@ -1,0 +1,49 @@
+# 02 — Intenções Semânticas JSON-LD Canônicas & Leituras Determinísticas (`SCN-TAU-GENESIS`)
+
+* **Índice do Diretório:** [README.md](./README.md) | **Cenário Conceitual Principal:** [../README.md](../README.md)
+* **English Version (Full JSON-LD Payloads):** [../../detailed/02_semantic_intents.md](../../detailed/02_semantic_intents.md)
+
+---
+
+## 1. Intenção 1: `TauNodeGenesisIntent` (Semeadura *Turnkey* da Casa-Semente no Dia 0 sobre Eletrodomésticos Resgatados de Estágio I)
+
+Quando um núcleo familiar fundador (`Lote 402`, $N_s = 1 \to 4$) instancia um nó físico do Cenário Tau—importando seu gabarito *turnkey* (`D5`) de uma forja pareada do Cenário Zero (ou de um Farol HTML5 de Encontro do Cenário Zero) e acoplando seus **eletrodomésticos Resgatados da Camada 7 (Estágio I)** existentes com *shims* parasitas da Camada 2 (`D7`)—, ele assina uma **`TauNodeGenesisIntent`** com a seguinte **Leitura Determinística (*Read-Back*)**:
+
+> **LEITURA DETERMINÍSTICA (*READ-BACK*) — `TauNodeGenesisIntent` (`Varanda da Casa-Semente Lote 402`)**
+> * **Fonte de Semeadura:** Forja Local Pareada do Cenário Zero (`did:peer:4z6MkLocalZeroNode01...`) — `0` chamadas à internet comercial.
+> * **Núcleo Familiar Fundador ($N_s = 2$):** Ambos os cofundadores iniciam no Livro-Contábil Termodinâmico com Base Cívica Universal $B = 1$ (`10.000 bp`) e Reputação de Dia 0 $R_i(0) = 0$ (`0 bp`), garantindo voz igualitária exata de $50\% / 50\%$.
+> * **Verificação Antiplutocracia:** O aporte semente voluntário ($\Phi_0$) para placas solares, ferramentas e cisterna emite **`0 bp` de peso de voto** e **`0 bp` de riqueza reputacional** (`fiatGovernanceWeightMintedBp: 0`).
+> * **Piso Incondicional de Sobrevivência:** Travado em `10.000 bp` ($100\%$, $43{,}2\,\mathrm{MJ/dia}$ por pessoa) com $1.000\,\mathrm{bp}$ ($10\%$) de capacidade de quartos reservada para acolhimento de crise de porta aberta (Caminho 4).
+> * ***Shims* de Eletrodomésticos Resgatados de Estágio I Ativos (`4` aparelhos):** Disjuntor geral (`9.600.000 mW`), geladeira, freezer horizontal e boiler térmico acoplados via garras CT-clamp e termopares da Camada 2 sob o Envelope de Lote/Casa (`5.500 cB` dia / `3.800 cB` noite).
+
+---
+
+## 2. Intenção 2: `GenesisOnboardingIntent` (Atestado Presencial NFC & Recuperação Social Shamir 3-de-5 Tomando Café)
+
+Uma vez ativa a varanda do Cenário Tau, toda chegada humana pelos Caminhos 1, 2 ou 3 é acolhida **100% localmente e presencialmente** por toque NFC a $\le 40\,\mathrm{mm}$ (`nfcTapProximityMm: 18`), vinculando 2-de-3 guardiões anfitriões de casas diferentes e dividindo a chave de recuperação em 5 cotas Shamir (`shamirRecoveryThresholdK: 3`, `shamirRecoveryTotalSharesN: 5`) com `initialReputationBp: 0`, `baselineCoverageBp: 10000` e `r0AssistiveEquipmentPermanenceLocked: true`.
+
+---
+
+## 3. Intenção 3: `TauNodeEvolutionIntent` (Escalando o Círculo de Acolhimento, a Aptidão de Inclusão $\mathcal{F}_{\mathrm{tau}}$ e Reduzindo $D_t$)
+
+### 3.1 Definição Formal da Aptidão de Acolhimento & Inclusão ($\mathcal{F}_{\mathrm{tau}}$)
+
+O Cenário Tau calcula sua **Aptidão de Acolhimento e Inclusão** $\mathcal{F}_{\mathrm{tau}} \in [0, 10.000\,\mathrm{bp}]$ em inteiros exatos de 64 bits no Livro-Contábil Termodinâmico através de cinco pilares centrados na dignidade humana:
+
+$$\mathcal{F}_{\mathrm{tau}} = \frac{3000 \cdot F_{\mathrm{baseline}} + 2000 \cdot F_{\mathrm{cerimonia}} + 2000 \cdot F_{\mathrm{acesso}} + 1500 \cdot F_{\mathrm{hardware}} + 1500 \cdot F_{\mathrm{calma}}}{10.000}$$
+
+onde:
+* $F_{\mathrm{baseline}} == 10.000\,\mathrm{bp}$ (invariante constitucional inquebrável): cumprimento de $100\%$ do piso de sobrevivência de $43{,}2\,\mathrm{MJ/dia}$ para todos os moradores mais reserva $\ge 500\,\mathrm{bp}$ para acolhimento de crise do Caminho 4;
+* $F_{\mathrm{cerimonia}}$: percentual de cerimônias de acolhimento NFC e recuperação social Shamir 3-de-5 concluídas em $\le 60.000\,\mathrm{ms}$ com zero bloqueios de usuário;
+* $F_{\mathrm{acesso}}$: **escore `WCAG 2.2 AAA` & Permanência Assistiva sob a `LBI (Lei 13.146/2015)`** ($100\%$ de aplicação local em $R_0$ dos perfis de Braille, TTS, sopro/olhar e alto contraste + atendimento de demandas de tecnologia assistiva em $R_0$);
+* $F_{\mathrm{hardware}}$: fração dos aparelhos domésticos vitais evoluídos do **Estágio I (Eletrodomésticos Resgatados da Camada 7)** para **Kits de Retrofit Híbridos de Direito ao Reparo (Estágio II)** e **Frota Nativa Open-Spec (Estágio III)** (`D7`);
+* $F_{\mathrm{calma}}$: **escore de Atenuação de Variedade & Sigilo Associativo** ($\ge 9.000\,\mathrm{bp}$ de supressão de burocracia e `0` vazamentos de identidade pelo `l6_l7.sock`).
+
+---
+
+## 4. Intenção 4: `TauNodeDecommissionIntent` (Transição Humana em 6 Portões & Desmonte Limpo)
+
+Garante em esquema `SHACL` que nenhuma varanda de acolhimento possa ser encerrada ou fundida (`CELLULAR_NODE_MERGER`) sem antes comprovar:
+1. `"tau:allResidentsAndGuestsHandedOver": true` (100% dos moradores, vizinhos do Caminho 1 e hóspedes do Caminho 4 acolhidos em `successorHearthDid`);
+2. `"a11y:r0AssistiveEquipmentPermanenceLocked": true` (titularidade permanente em $R_0$ de todas as tecnologias assistivas e reancoragem das cotas Shamir);
+3. `"tau:zeroOutboundMemberRosterVerified": true` (prova criptográfica de que zero listas de associados existiram na Camada 7) e zeroização das chaves locais do `col-kmsd` em `75 ms` ($\le 100\,\mathrm{ms}$).

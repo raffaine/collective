@@ -1,0 +1,204 @@
+# 01 — Four-Pathway Semantic Identities, Shamir Social Recovery & The Accessibility/Onboarding Ontological Lifecycle (`SCN-TAU-GENESIS`)
+
+* **Directory Index:** [README.md](./README.md) | **Conceptual Parent:** [../README.md](../README.md)
+* **Edição Brasil & Lusofonia (PT-BR):** [../bra/detailed/01_identities_and_ontologies.md](../bra/detailed/01_identities_and_ontologies.md)
+
+---
+
+## 1. Four-Pathway Cryptographic & Screenless Identity Architecture
+
+Scenario Tau strictly separates **the unconditional right to human survival and hospitality ($B_{\mathrm{baseline}} = 10{,}000\,\mathrm{bp}$)** from **cryptographic governance and capability credentials**. Consequently, its identity architecture spans four pluralistic onboarding pathways plus the household node's own hardware root of trust:
+
+### 1.1 Identity & Credential Matrix Across Onboarding Pathways
+
+| Onboarding Pathway / Entity | Identity & Physical Token Method | Day-0 Voice $V_i(0)$ & Survival Floor | Privacy Scope, Social Recovery & Zeroization Rule |
+| :--- | :--- | :--- | :--- |
+| **0. Homestead / Welcoming Hearth Node (`Lot 402`)** | `did:peer:4z6MkTauHearthNode...` anchored in local TPM 2.0 / ATECC608B (`col-kmsd`) | Hosts the local `EnvelopingBoundaryLeaseV50` (`5,500 cB` / `9,600,000 mW`) | Seeded from a peered `Scenario Zero` forge or one-time HTML5 Rendezvous Beacon; services all future neighbor onboardings **100% locally on VLAN 30**. Zeroized in $< 100\,\mathrm{ms}$ at Gate 6 of `TauNodeDecommissionIntent`. |
+| **1. Pathway 1 — Hybrid Suburban / Urban Neighbor** | Pairwise `did:peer:2.Ez6LS...` on personal phone or passive NFC fob + capability-scoped `AppCapabilityTokenV32` | $B_{\mathrm{baseline}} = 10{,}000\,\mathrm{bp}$ (porch tiffin & tool crib); joins $N_s$ ($B=1, R_i(0)=0$) upon active working-group stewardship | Keeps existing Layer 7 home and job. Vouched via 1-of-1 or 2-of-2 in-person NFC tap ($\le 40\,\mathrm{mm}$). **Zero membership roster** ever crosses `l6_l7.sock` (*NAACP v. Alabama* / `LGPD` non-existence invariant). |
+| **2. Pathway 2 — Full Residential Co-Steward** | Hardware-backed `did:peer:2.Ez6LS...` on NFC smartcard/wearable + **3-of-5 Shamir Social Recovery** over $\mathrm{GF}(2^8)$ | $V_i(0) = B + R_i(0) = 1 + 0 = 1$ ($10{,}000\,\mathrm{bp}$) + $B_{\mathrm{baseline}} = 10{,}000\,\mathrm{bp}$ | Vouched in person by **2-of-3 established stewards from distinct households**. Master entropy is split into 5 encrypted Shamir shares held by 5 chosen friends (`Scenario Omicron`); any 3 friends tapping NFC cards within $60{,}000\,\mathrm{ms}$ rotate a lost key onto a new card with zero seed phrases. |
+| **3. Pathway 3 — Visiting Guild Artisan / Seasonal Scholar** | Federated **BBS+ Zero-Knowledge Skill Proof** (`KappaEquivalenceClaim`) + temporary local `did:peer` lease | Full $B_{\mathrm{baseline}} = 10{,}000\,\mathrm{bp}$ hospitality (`Scenario Zeta`) + Pillar II tool unlock (`T1`–`T3`) | Verifies federated $R_2\text{–}R_4$ trade mastery without revealing historical work logs or legal identity; fast-tracks practical `Scenario Kappa` tool checkout. |
+| **4. Pathway 4 — Zero-Device / Crisis Sanctuary Guest (`R0_GUEST`)** | **Purely Physical Brass Door Key & Unnumbered Passive NFC Tiffin Fob** (`urn:collective:r0:guest:ephemeral`) | Unconditional $B_{\mathrm{baseline}} = 10{,}000\,\mathrm{bp}$ (warm suite, hot meals, bathhouse, clinical care) | **Zero DID, zero biometrics, zero name intake, and zero screen required.** Dispensed in $< 500\,\mathrm{ms}$ at the welcoming vestibule. When the guest departs or transitions to Pathway 2, the ephemeral slot counter resets with zero historical trail. |
+
+---
+
+## 2. The Operational Lifecycle of Accessibility, Kinship & Onboarding Ontologies (`tau:` & `a11y:`)
+
+Building on the mathematical invariants proven in the **Layer 6 Companion Volume** ([doc/book_layer6/chapters/02_uniform_semantic_foundation.tex](../../../../doc/book_layer6/chapters/02_uniform_semantic_foundation.tex)) and the 6-stage engine governed by [Scenario Zero](../../zero_software/detailed/01_identities_and_ontologies.md), Scenario Tau stewards the **`https://w3id.org/collective/v1/genesis#` (`tau:`)** and **`https://w3id.org/collective/v1/accessibility#` (`a11y:`)** ontological namespaces across six operational stages:
+
+```mermaid
+stateDiagram-v2
+    [*] --> Stage1_AffirmingDialect: Newcomer or disabled steward expresses lived sensory/access need
+    Stage1_AffirmingDialect: 1. Affirming Vernacular Self-Description (G_dialect Named Graph, Zero ICD/DSM Pathologizing)
+    Stage2_QudtShaclBinding: 2. QUDT 64-Bit SI Metrological Binding (cB, ms, mm, bp, uJ) & W3C SHACL Form
+    Stage3_OasisCanary: 3. RDFC-1.0 Isomorphism, Zero-Float Check & 10,000-Tick Oasis Baseline Canary (0x01)
+    Stage4_RatificationPin: 4. Working-Group Ratification (V_i = 1 + R_i) & Offline Context_CID Pinning
+    Stage5_R0EdgeExecution: 5. Purely Local R0 Slate Adaptation & Assistive Permanence Enforcement
+    Stage5B_SubstrateWakeup: 5B. Upward L2->L6 Semantic Diff Wake-Up (New Braille / Sip-and-Puff / Stage II Appliance Shim)
+    Stage6_HistoricalAlias: 6. Non-Breaking @context Aliasing & Permanent Offline Portability
+
+    Stage1_AffirmingDialect --> Stage2_QudtShaclBinding: TauOntologyLifecycleIntent
+    Stage2_QudtShaclBinding --> Stage3_OasisCanary: Strict @vocab:null + Zero-Float Gate
+    Stage3_OasisCanary --> Stage4_RatificationPin: Passes F_baseline == 10,000 bp Gate
+    Stage4_RatificationPin --> Stage5_R0EdgeExecution: Pinned in /var/lib/collective/ontologies/
+    Stage5_R0EdgeExecution --> Stage5B_SubstrateWakeup: New L2 Assistive Device or Appliance Shim Detected
+    Stage5B_SubstrateWakeup --> Stage2_QudtShaclBinding: Steward ratifies Hardware Adapter Shape
+    Stage5_R0EdgeExecution --> Stage6_HistoricalAlias: Superseded by new Context_CID
+```
+
+### Key Socio-Technical Invariants of Scenario Tau's Ontological Lifecycle
+1. **Pluralistic Named Graphs Without Medicalized Surveillance:** In legacy Layer 7 systems, obtaining an accessibility accommodation requires surrendering private medical diagnoses (`ICD-10` / `DSM-5` labels) to corporate or state databases. In Scenario Tau, a person's `AccessibilityAndSensoryManifest` lives **100% locally in their private $R_0$ graph** and projects only functional 64-bit SI hardware parameters (`a11y:minContrastRatioBp: 70000`, `a11y:switchScanDwellMs: 1200`, `a11y:maxAmbientAcousticCb: 3800`, `a11y:ttsSpeechRateWpm: 160`) to the slate they touch—never recording *why* the person prefers Braille, switch scanning, or acoustic quiet.
+2. **Upward Semantic Diff Wake-Up for Stage I $\to$ Stage II Appliance Retrofits & Open Assistive Hardware (`D6`, `D7`):** Because a Scenario Tau household boots on **Stage I Scavenged Layer 7 appliances** wrapped in parasitic Layer 2 CT-clamp shims, upgrading a scavenged refrigerator or water heater to a **Stage II Right-to-Repair Hybrid Retrofit Board** (or plugging in a newly fabricated `Scenario Alpha` open-spec refreshable Braille display) triggers a Layer 2 capability frame change. `col-execd` halts only the affected device channel and decompiles a **Layer 6 Semantic Diff Card** on the household slate so stewards can bind the new sensor/actuator registers into the local ontology in one tap.
+
+---
+
+## 3. Governed Offline `@context` & Declarative W3C `SHACL` Shapes (`tau_lifecycle_v32.jsonld`)
+
+### 3.1 Offline `@context` Bundle (`context_tau_genesis_v32.jsonld`)
+
+```json
+{
+  "@context": {
+    "@version": 1.1,
+    "@vocab": null,
+    "col": "https://w3id.org/collective/v1/core#",
+    "life": "https://w3id.org/collective/v1/lifecycle#",
+    "tau": "https://w3id.org/collective/v1/genesis#",
+    "a11y": "https://w3id.org/collective/v1/accessibility#",
+    "env": "https://w3id.org/collective/v1/envelope#",
+    "qudt": "http://qudt.org/schema/qudt/",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "sh": "http://www.w3.org/ns/shacl#",
+
+    "TauNodeGenesisIntent": "tau:TauNodeGenesisIntent",
+    "GenesisOnboardingIntent": "tau:GenesisOnboardingIntent",
+    "AccessibilityAndSensoryManifest": "a11y:AccessibilityAndSensoryManifest",
+    "TauNodeEvolutionIntent": "tau:TauNodeEvolutionIntent",
+    "TauNodeDecommissionIntent": "tau:TauNodeDecommissionIntent",
+    "TauOntologyLifecycleIntent": "tau:TauOntologyLifecycleIntent",
+
+    "onboardingPathway": { "@id": "tau:onboardingPathway", "@type": "xsd:string" },
+    "baselineCoverageBp": { "@id": "tau:baselineCoverageBp", "@type": "xsd:long" },
+    "dailyExergyFloorUj": { "@id": "tau:dailyExergyFloorUj", "@type": "xsd:long" },
+    "initialCivicBaselineBp": { "@id": "tau:initialCivicBaselineBp", "@type": "xsd:long" },
+    "initialReputationBp": { "@id": "tau:initialReputationBp", "@type": "xsd:long" },
+    "fiatSeedContributionCents": { "@id": "tau:fiatSeedContributionCents", "@type": "xsd:long" },
+    "fiatGovernanceWeightMintedBp": { "@id": "tau:fiatGovernanceWeightMintedBp", "@type": "xsd:long" },
+
+    "nfcTapProximityMm": { "@id": "tau:nfcTapProximityMm", "@type": "xsd:long" },
+    "vouchingStewardDids": { "@id": "tau:vouchingStewardDids", "@container": "@set" },
+    "shamirRecoveryThresholdK": { "@id": "tau:shamirRecoveryThresholdK", "@type": "xsd:long" },
+    "shamirRecoveryTotalSharesN": { "@id": "tau:shamirRecoveryTotalSharesN", "@type": "xsd:long" },
+    "shamirGuardianCommitments": { "@id": "tau:shamirGuardianCommitments", "@container": "@set" },
+
+    "stage1ScavengedApplianceShims": { "@id": "tau:stage1ScavengedApplianceShims", "@container": "@set" },
+    "stage2RetrofittedApplianceCount": { "@id": "tau:stage2RetrofittedApplianceCount", "@type": "xsd:long" },
+    "pathway4SanctuarySuiteReserveBp": { "@id": "tau:pathway4SanctuarySuiteReserveBp", "@type": "xsd:long" },
+
+    "r0AssistiveEquipmentPermanenceLocked": { "@id": "a11y:r0AssistiveEquipmentPermanenceLocked", "@type": "xsd:boolean" },
+    "wcagContrastRatioBp": { "@id": "a11y:wcagContrastRatioBp", "@type": "xsd:long" },
+    "switchScanDwellMs": { "@id": "a11y:switchScanDwellMs", "@type": "xsd:long" },
+    "maxSensoryAcousticCb": { "@id": "a11y:maxSensoryAcousticCb", "@type": "xsd:long" },
+    "brailleHidEnabled": { "@id": "a11y:brailleHidEnabled", "@type": "xsd:boolean" },
+    "offlineTtsEnabled": { "@id": "a11y:offlineTtsEnabled", "@type": "xsd:boolean" },
+
+    "projectedInclusionFitnessBp": { "@id": "tau:projectedInclusionFitnessBp", "@type": "xsd:long" },
+    "successorHearthDid": { "@id": "tau:successorHearthDid", "@type": "@id" },
+    "allResidentsAndGuestsHandedOver": { "@id": "tau:allResidentsAndGuestsHandedOver", "@type": "xsd:boolean" },
+    "zeroOutboundMemberRosterVerified": { "@id": "tau:zeroOutboundMemberRosterVerified", "@type": "xsd:boolean" }
+  }
+}
+```
+
+### 3.2 Declarative W3C `SHACL` Shapes (`shacl_tau_genesis_v32.jsonld`)
+
+```json
+{
+  "@context": "https://w3id.org/collective/v1/genesis#",
+  "@graph": [
+    {
+      "@id": "tau:GenesisOnboardingIntentShape",
+      "@type": "sh:NodeShape",
+      "sh:targetClass": "tau:GenesisOnboardingIntent",
+      "sh:property": [
+        {
+          "sh:path": "tau:onboardingPathway",
+          "sh:in": [ "PATHWAY_1_HYBRID_NEIGHBOR", "PATHWAY_2_FULL_COSTEWARD", "PATHWAY_3_VISITING_ARTISAN", "PATHWAY_4_CRISIS_SANCTUARY_GUEST" ],
+          "sh:minCount": 1,
+          "sh:maxCount": 1
+        },
+        {
+          "sh:path": "tau:baselineCoverageBp",
+          "sh:hasValue": 10000,
+          "sh:minCount": 1,
+          "sh:message": "Unconditional Survival Floor B_baseline must equal 10,000 bp (100%) across all four pathways from minute one."
+        },
+        {
+          "sh:path": "tau:initialReputationBp",
+          "sh:hasValue": 0,
+          "sh:minCount": 1,
+          "sh:message": "Every newcomer enters with initialReputationBp == 0 (Zero-Inherited-Hierarchy Parity)."
+        },
+        {
+          "sh:path": "tau:fiatGovernanceWeightMintedBp",
+          "sh:hasValue": 0,
+          "sh:minCount": 1,
+          "sh:message": "Anti-Plutocracy Invariant: financial seed contributions (Phi_0) are mathematically barred from minting governance voice."
+        },
+        {
+          "sh:path": "tau:nfcTapProximityMm",
+          "sh:datatype": "xsd:long",
+          "sh:maxInclusive": 40,
+          "sh:message": "In-person vouching requires physical NFC contact within <= 40 mm to prevent remote Sybil injection."
+        }
+      ]
+    },
+    {
+      "@id": "tau:TauNodeEvolutionIntentShape",
+      "@type": "sh:NodeShape",
+      "sh:targetClass": "tau:TauNodeEvolutionIntent",
+      "sh:property": [
+        {
+          "sh:path": "tau:baselineCoverageBp",
+          "sh:hasValue": 10000,
+          "sh:message": "Node evolution cannot dilute the 10,000 bp survival floor for existing or incoming residents."
+        },
+        {
+          "sh:path": "tau:pathway4SanctuarySuiteReserveBp",
+          "sh:datatype": "xsd:long",
+          "sh:minInclusive": 500,
+          "sh:message": "At least 500 bp (5%) of shelter capacity must remain reserved for Pathway 4 crisis sanctuary walk-ins."
+        },
+        {
+          "sh:path": "tau:projectedInclusionFitnessBp",
+          "sh:datatype": "xsd:long",
+          "sh:minInclusive": 7500,
+          "sh:maxInclusive": 10000,
+          "sh:message": "Scenario Tau Inclusion Fitness F_tau must remain >= 7,500 bp across 10,000 Oasis canary ticks."
+        }
+      ]
+    },
+    {
+      "@id": "tau:TauNodeDecommissionIntentShape",
+      "@type": "sh:NodeShape",
+      "sh:targetClass": "tau:TauNodeDecommissionIntent",
+      "sh:property": [
+        {
+          "sh:path": "tau:allResidentsAndGuestsHandedOver",
+          "sh:hasValue": true,
+          "sh:message": "Gate 1 Human-First Invariant: cannot decommission a welcoming hearth while any resident or Pathway 4 guest lacks an active successor hearth."
+        },
+        {
+          "sh:path": "a11y:r0AssistiveEquipmentPermanenceLocked",
+          "sh:hasValue": true,
+          "sh:message": "Gate 2 Invariant: all personal R0 assistive equipment remains permanently titled to its human owner."
+        },
+        {
+          "sh:path": "tau:zeroOutboundMemberRosterVerified",
+          "sh:hasValue": true,
+          "sh:message": "Gate 5 Invariant: col-adversaryd must verify zero member rosters ever existed or crossed l6_l7.sock."
+        }
+      ]
+    }
+  ]
+}
+```

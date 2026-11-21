@@ -1,0 +1,33 @@
+# 01 — Identidades Semânticas nos Quatro Caminhos, Recuperação Social Shamir & O Ciclo de Vida Ontológico de Acessibilidade e Acolhimento (`SCN-TAU-GENESIS`)
+
+* **Índice do Diretório:** [README.md](./README.md) | **Cenário Conceitual Principal:** [../README.md](../README.md)
+* **English Version:** [../../detailed/01_identities_and_ontologies.md](../../detailed/01_identities_and_ontologies.md)
+
+---
+
+## 1. Arquitetura de Identidades Criptográficas & Sem Tela nos Quatro Caminhos
+
+O Cenário Tau separa com rigor cirúrgico **o direito humano incondicional à sobrevivência e hospitalidade ($B_{\mathrm{baseline}} = 10.000\,\mathrm{bp}$)** das **credenciais criptográficas de governança e operação de máquinas**. Por isso, sua arquitetura de identidades abrange quatro caminhos pluralistas de chegada, além da raiz física de confiança da própria casa-semente:
+
+### 1.1 Matriz de Identidades & Credenciais através dos Caminhos de Acolhimento
+
+| Caminho de Acolhimento / Entidade | Método de Identidade & Ficha Física | Voz no Dia 0 $V_i(0)$ & Piso de Sobrevivência | Escopo de Privacidade, Recuperação Social & Regra de Zeroização |
+| :--- | :--- | :--- | :--- |
+| **0. Nó da Casa-Semente / Varanda de Acolhimento (`Lote 402`)** | `did:peer:4z6MkTauHearthNode...` ancorado em TPM 2.0 / ATECC608B local (`col-kmsd`) | Hospeda a concessão local `EnvelopingBoundaryLeaseV50` (`5.500 cB` / `9.600.000 mW`) | Semeado a partir de uma forja pareada do `Cenário Zero` ou de um Farol de Encontro HTML5 de uso único; atende todos os acolhimentos futuros **100% localmente na `VLAN 30`**. Zeroizado em $< 100\,\mathrm{ms}$ no Portão 6 de `TauNodeDecommissionIntent`. |
+| **1. Caminho 1 — Vizinho Híbrido de Bairro** | `did:peer:2.Ez6LS...` par-a-par no celular ou cartão NFC passivo + `AppCapabilityTokenV32` | $B_{\mathrm{baseline}} = 10.000\,\mathrm{bp}$ (armário de marmitas da varanda & ferramentas); ingressa em $N_s$ ($B=1, R_i(0)=0$) ao assumir guarda ativa | Mantém sua casa e emprego/aposentadoria na Camada 7. Atestado presencialmente via toque NFC 1-de-1 ou 2-de-2 ($\le 40\,\mathrm{mm}$). **Zero lista de associados** cruza o `l6_l7.sock` (`Art. 5º XVII-XVIII CF/88` e `LGPD`). |
+| **2. Caminho 2 — Co-Guardião Morador Pleno (`TTC` / `CDRU`)** | `did:peer:2.Ez6LS...` em cartão inteligente NFC + **Recuperação Social Shamir 3-de-5** sobre $\mathrm{GF}(2^8)$ | $V_i(0) = B + R_i(0) = 1 + 0 = 1$ ($10.000\,\mathrm{bp}$) + $B_{\mathrm{baseline}} = 10.000\,\mathrm{bp}$ | Atestado presencialmente por **2-de-3 guardiões de casas diferentes** tomando café. A entropia mestra é dividida em 5 cotas Shamir guardadas por 5 amigos escolhidos (`Cenário Ômicron`); quaisquer 3 amigos tocando seus cartões NFC em $60.000\,\mathrm{ms}$ restauram uma chave perdida sem listas de 24 palavras. |
+| **3. Caminho 3 — Artesão Visitante / Intercâmbio de Saberes** | **Prova de Habilidade BBS+ de Conhecimento Zero** (`KappaEquivalenceClaim`) + concessão local temporária `did:peer` | Hospitalidade plena $B_{\mathrm{baseline}} = 10.000\,\mathrm{bp}$ (`Cenário Zeta`) + destravamento de máquinas no Pilar II (`T1`–`T3`) | Comprova maestria de ofício federada ($R_2\text{–}R_4$) sem revelar histórico nominal ou identidade civil; acelera a validação prática de segurança no `Cenário Capa`. |
+| **4. Caminho 4 — Hóspede em Santuário de Crise Sem Celular (`R0_GUEST`)** | **Chave Física de Latão da Porta & Ficha NFC Passiva Não-Numerada de Marmita** (`urn:collective:r0:guest:ephemeral`) | Piso incondicional $B_{\mathrm{baseline}} = 10.000\,\mathrm{bp}$ (quarto seguro, comida quente, casa de banhos, cuidado clínico) | **Zero DID, zero biometria, zero pergunta de nome e zero tela exigida.** Entregue em $< 500\,\mathrm{ms}$ no vestíbulo de acolhimento. Quando o hóspede parte ou opta pelo Caminho 2, o contador efêmero zera sem deixar rastro histórico. |
+
+---
+
+## 2. O Ciclo de Vida Operacional das Ontologias de Acessibilidade, Parentesco & Acolhimento (`tau:` & `a11y:`)
+
+Sobre os invariantes matemáticos demonstrados no **Volume Companheiro da Camada 6** ([doc/book_layer6/chapters/02_uniform_semantic_foundation.tex](../../../../../doc/book_layer6/chapters/02_uniform_semantic_foundation.tex)) e o motor de 6 etapas governado pelo [Cenário Zero](../../../zero_software/bra/detailed/01_identities_and_ontologies.md), o Cenário Tau faz a curadoria dos namespaces **`https://w3id.org/collective/v1/genesis#` (`tau:`)** e **`https://w3id.org/collective/v1/accessibility#` (`a11y:`)**:
+
+1. **Etapa 1 — Autodescrição Vernácula Afirmativa Sem Patologização Médica ($G_{\mathrm{dialect}}^{(k)}$):** Na Camada 7 legada, obter uma adaptação de acessibilidade exige entregar laudos médicos privados (`CID-10` / `DSM-5`) a burocracias estatais ou corporativas. No Cenário Tau, o `AccessibilityAndSensoryManifest` vive **100% localmente no grafo privado $R_0$ da pessoa** e projeta apenas parâmetros físicos funcionais em inteiros SI de 64 bits (`a11y:wcagContrastRatioBp: 70000`, `a11y:switchScanDwellMs: 1200`, `a11y:maxSensoryAcousticCb: 3800`) para a lousa que ela toca—sem jamais registrar *por que* a pessoa prefere Braille, varredura por sopro ou silêncio acústico.
+2. **Etapas 2 a 4 — Vinculação Metrológica QUDT de 64 Bits, Canário Oasis de $10.000\text{ Ticks}$ & Fixação `Context_CID`:** Vincula cada predicado de acolhimento e acessibilidade a inteiros estritos (`cB`, `ms`, `mm`, `bp`, `uJ`), valida `floats == []` e `RDFC-1.0`, ensaia a manutenção do piso $F_{\mathrm{baseline}} == 10.000\,\mathrm{bp}$ por $10.000\text{ ticks}$ no `Oasis` (`0x01`) e fixa o pacote em `/var/lib/collective/ontologies/<Context_CID>.jsonld`.
+3. **Etapa 5 e 5B — Descompilação Ascendente de *Semantic Diff* para Retrofits de Estágio II & Tecnologias Assistivas Abertas (`D6`, `D7`):** Como uma casa-semente do Cenário Tau inicia no Dia 0 sobre **eletrodomésticos Resgatados da Camada 7 (Estágio I)** envoltos em *shims* parasitas da Camada 2, substituir o termostato cego de uma geladeira por um **Kit de Retrofit Híbrido de Estágio II** (ou conectar uma nova linha Braille aberta fabricada no `Cenário Alfa`) gera um novo quadro na Camada 2. O `col-execd` descompila imediatamente um **Cartão de Diff Semântico na Camada 6** para que os guardiões vinculem o novo registrador em um toque.
+4. **Etapa 6 — Aliasing Retrocompatível Permanente:** Novos pacotes `Context_CID` preservam morfismos declarativos para que manifestos de acessibilidade e atestados antigos jamais sofram obsolescência semântica.
+
+*(O pacote completo `context_tau_genesis_v32.jsonld` e as formas declarativas `shacl_tau_genesis_v32.jsonld` encontram-se na [Seção 3 da especificação em inglês](../../detailed/01_identities_and_ontologies.md)).*

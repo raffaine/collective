@@ -2,9 +2,10 @@
 
 * **Identifier:** `SCN-TAU-GENESIS`
 * **Horizontal Wave:** Wave A (Autopoietic Meta-Core, Onboarding & Homeostasis)
+* **In-Depth Lifecycle, Ontology, Intent, UI/UX, BPMN & L7 API Specs:** [detailed/README.md](./detailed/README.md)
 * **Versioned Full-Stack Specification:** [versions/v1_full_stack_spec.md](./versions/v1_full_stack_spec.md)
 * **Architectural Decision Log:** [CHANGELOG.md](./CHANGELOG.md)
-* **Edição Brasil & Lusofonia (PT-BR):** [bra/README.md](./bra/README.md)
+* **Edição Brasil & Lusofonia (PT-BR):** [bra/README.md](./bra/README.md) (Especificações Detalhadas: [bra/detailed/README.md](./bra/detailed/README.md))
 
 ---
 
@@ -102,7 +103,68 @@ where every onboarded member begins on Day 0 with `initialReputationBp == 0` ($R
 
 ---
 
-## 7. Horizon Council v3.2 Architectural Binding (*The Architecture of Boundless Time* — D1–D8)
+## 7. Autopoietic Node & Ontological Lifecycle Philosophy (Genesis, Evolution, Decommission & Meaning)
+
+While [Scenario Zero](../zero_software/README.md) establishes how the digital software stack bootstraps from a legacy cloud beacon into an autopoietic local forge, **Scenario Tau governs the physical and human Genesis of a living household or neighborhood node (`Lot 402`)**—defining how real people, salvaged domestic appliances, and accessible welcoming hearths are seeded, evolved, and cleanly decommissioned. The conceptual model is summarized below and specified in full engineering depth in [./detailed/README.md](./detailed/README.md):
+
+```mermaid
+flowchart LR
+    subgraph Seed["1. Household & Steward Genesis"]
+        Z["Peered Scenario Zero Forge\nor HTML5 Rendezvous Beacon"]
+        G["1A/1B. Turnkey Day-0 Lot 402 Seed\n(Stage I Scavenged L7 Shims + NFC Vouch\nB = 10,000 bp, R_i(0) = 0 bp)"]
+    end
+    subgraph Living["2 & 4. Autopoietic Operation, Evolution & Meaning"]
+        P["4-Pathway Local Onboarding\n(100% In-Person NFC / Brass Key)"]
+        E["2. Node Evolution Workflow\n(Scale × Inclusion Fitness F_tau × L7 D_t)"]
+        O["4. Accessibility & Kinship Ontology\n(Affirming G_dialect -> QUDT SI / SHACL)"]
+    end
+    subgraph Sunset["3. Clean Hearth Decommission"]
+        D["3. 6-Gate Clean Decommission\n(B_baseline Handover -> R0 Assistive Lock\n-> De-Shim L2 -> L7 Teardown -> Zeroize)"]
+    end
+    Z -->|"NodeFacilityBlueprint (D5)"| G
+    G --> P
+    P <--> E
+    P <--> O
+    E -->|"TauNodeDecommissionIntent"| D
+```
+
+### 1. The Node Genesis Workflow: Turnkey Day-0 Homestead Seeding & Autopoietic In-Person Onboarding
+A Scenario Tau household or welcoming hearth node (`SCN-TAU-GENESIS`) instantiates through one of two bootstrap pathways ([detailed spec](./detailed/05_bpmn_workflows.md)) and immediately becomes an autopoietic local onboarding hub:
+* **Pathway 1A — Local/Mesh Seeding from a Peered Scenario Zero Forge:** The founding household ($N_s = 1 \to 4$) imports a content-addressed **Open-Source Franchising (`D5`)** `NodeFacilityBlueprint` (*Ontological Graph*, *Orchestration Registry*, *Physics Baseline*) over VLAN 30 or USB from a peered Scenario Zero node. Using the HTML5/E-Ink **Sensory-Calm Genesis Pairing Slate**, the founders wrap their existing **Stage I Scavenged Layer 7 appliances** (domestic refrigerator, chest freezer, water heater, solar inverter, and `9,600,000 mW` main breaker) in non-invasive parasitic Layer 2 CT-clamp and thermocouple shims (`D7`), establish their Lot/House `EnvelopingBoundaryLeaseV50` (`5,500 cB` day / `3,800 cB` night), and mint their hardware-rooted identities (`B = 10,000 bp`, `R_i(0) = 0 bp`).
+* **Pathway 1B — Beacon-Assisted Pioneers (When No Adjacent Physical Node Exists Yet):** When a pioneering household is the very first seed in a city or rural county, they connect once to a Scenario Zero HTML5 **Genesis Beacon Lens** (`did:web`), download the verified turnkey homestead bundle onto a salvaged mini-PC with a USB NFC reader, sever the legacy cloud session, and initialize their local hearth keypair.
+* **Autopoietic Local Onboarding Thereafter:** Once the household node is alive on VLAN 30, every subsequent human arrival—Pathway 1 hybrid neighbors, Pathway 2 residential co-stewards, Pathway 3 visiting artisans, and Pathway 4 zero-ID crisis guests—is onboarded **100% locally in person** via `< 40 mm` NFC vouch ceremonies, 3-of-5 Shamir social-recovery taps, or physical brass sanctuary keys, with zero dependency on external cloud servers.
+
+### 2. The Node Evolution Workflow: Scaling the Welcoming Circle, Inclusion Fitness ($\mathcal{F}_{\mathrm{tau}}$), and Layer 7 Dependency Reduction ($D_t$)
+As a seed household grows into a multi-family pod or neighborhood welcoming hearth, stewards guide its adaptation via a **`TauNodeEvolutionIntent`** ([detailed spec](./detailed/02_semantic_intents.md)) balancing three coupled axes:
+* **Growth in Scale ($\Delta N_s, \Delta N_p$, Enveloping Lease):** Expanding from a solo $N_s = 1$ homesteader to an $N_s = 4$ household welcoming $N_p = 15$ Pathway 1 hybrid neighbors (porch tiffin locker and garage tool crib), up to an $N_s = 18$ neighborhood welcoming commons serving $N_p = 120+$ residents and guests.
+* **Growth in Onboarding & Inclusion Fitness ($\mathcal{F}_{\mathrm{tau}} \in [0, 10{,}000\,\mathrm{bp}]$):** Quantified as a 64-bit integer weighted score across five lived human metrics: (1) $F_{\mathrm{baseline}}$ (`10,000 bp` hard invariant: uninterrupted fulfillment of the $B_{\mathrm{baseline}}$ survival floor and $\ge 500\,\mathrm{bp}$ Pathway 4 crisis suite reserve), (2) $F_{\mathrm{ceremony}}$ (60-second NFC vouch and 3-of-5 Shamir social recovery completion with zero lockout events), (3) $F_{\mathrm{access}}$ (`WCAG 2.2 AAA` modality coverage and $R_0$ assistive device fabrication/repair responsiveness), (4) $F_{\mathrm{hardware}}$ (upgrading unreliable Stage I scavenged L7 appliances to Stage II Right-to-Repair Hybrid Retrofits and Stage III Open-Spec tools), and (5) $F_{\mathrm{calm}}$ (variety attenuation and zero-surveillance privacy).
+* **Reducing Layer 7 Dependency ($D_t \to 0\,\mathrm{bp}$) Without Endangering the Survival Baseline:** When Pathway 1 neighbors transition from external Layer 7 wage jobs into Pathway 2 full co-stewardship (or when the household cuts municipal grid power imports), `D_t` drops, but metabolic load on the local pantry (`Gamma`) and shelter (`Zeta`) increases. Every `TauNodeEvolutionIntent` is rehearsed across $10{,}000\text{ ticks}$ in **Oasis (`Layer 1b`, `0x01`)** to prove that $\mathcal{F}_{\mathrm{tau}}$ never drops below the constitutional floor and $F_{\mathrm{baseline}}$ remains locked at $10{,}000\,\mathrm{bp}$.
+
+### 3. The Node Decommission Intent & Clean Hearth Termination (`TauNodeDecommissionIntent`)
+When a seed household relocates, folds its porch welcoming station into a permanent block-level `Scenario Zeta`/`Epsilon` vestibule (*Cellular Merger*), or evacuates a leased Layer 7 property, **`TauNodeDecommissionIntent`** enforces a strict **6-Gate Human-First Termination Sequence** ([detailed spec](./detailed/05_bpmn_workflows.md)):
+1. **Gate 1 — Unconditional $B_{\mathrm{baseline}}$ & Pathway 4 Guest Continuity Handover:** Verifies that $100\%$ of residents, Pathway 1 neighbors, and active Pathway 4 crisis sanctuary guests have been smoothly transferred to an active peer hearth (`successorHearthDid`) with zero interruption in hot meals, shelter warmth, or clinical care.
+2. **Gate 2 — Inviolable $R_0$ Assistive Equipment Permanence & Shamir Guardian Re-Anchoring:** Confirms that all personal $R_0$ assistive devices (wheelchairs, AAC tablets, prosthetics, sensory gear) remain permanently with their human owners and re-anchors any 3-of-5 Shamir recovery shards to active peer nodes.
+3. **Gate 3 — Layer 3 Ledger & Bootstrap Reserve ($\Phi_0$) Settlement:** Settles pairwise `BCC` channels and freezes Proof-of-Stewardship receipts without permitting any plutocratic clawback of commons equipment.
+4. **Gate 4 — Enveloping Lease Release & Stage I/II Appliance De-Shimming:** Releases the Lot/House `EnvelopingBoundaryLeaseV50` (`5,500 cB` / `9,600,000 mW`) and detaches parasitic Layer 2 CT-clamp shims from Stage I appliances (or transfers Stage II/III hardware to `Scenario Alpha`/`Mu`).
+5. **Gate 5 — Layer 7 Utility/Lease Teardown & Zero-Roster Verification (`l6_l7.sock`):** Terminates external utility/telecom contracts in `col-adversaryd` ($\Phi_t = 0$) while cryptographically attesting that zero membership lists ever crossed `l6_l7.sock`.
+6. **Gate 6 — `< 100 ms` Local KMS Zeroization:** Hardware-attested cryptographic wipe of the node's local `col-kmsd` vouch and pairing keys.
+
+### 4. The Ontological Lifecycle of Accessibility, Kinship & Onboarding Meanings
+Operating on Scenario Zero's 6-stage ontological engine, Scenario Tau stewards the **`https://w3id.org/collective/v1/genesis#` (`tau:`)** and **`https://w3id.org/collective/v1/accessibility#` (`a11y:`)** subgraphs ([detailed spec](./detailed/01_identities_and_ontologies.md)):
+* **Affirming Vernacular Self-Description ($G_{\mathrm{dialect}}^{(k)}$):** Newcomers and disabled/neurodivergent stewards describe sensory and hospitality accommodations in their own affirming cultural dialect graphs without invasive medical diagnostic codes (`ICD`/`DSM`), while `G_thermo` and `G_gov` bind those preferences to exact 64-bit integer QUDT SI parameters (acoustic ceilings in `cB`, switch-scan dwell in `ms`, contrast ratios in `bp`, NFC tap range $\le 40\,\mathrm{mm}$, and baseline exergy `43,200,000,000,000 uJ/day`).
+* **Upward Substrate-Drift Wake-Ups for Assistive & Stage II Hardware:** Whenever a new open-hardware Braille display, sip-and-puff actuator, or Stage II appliance retrofit board introduces new Layer 2 registers, `col-execd` decompiles an upward **Layer 6 Semantic Diff Card** for working-group ratification into a new offline `Context_CID`.
+
+### 5. Modular Directory of In-Depth Engineering Artifacts ([`./detailed/`](./detailed/README.md))
+* **[`detailed/01_identities_and_ontologies.md`](./detailed/01_identities_and_ontologies.md):** 4-Pathway identity architecture (`did:peer`, 3-of-5 Shamir shards, `BBS+` equivalence, zero-ID `R0_GUEST` brass fobs), the `tau:`/`a11y:` ontology lifecycle, and `SHACL` shapes.
+* **[`detailed/02_semantic_intents.md`](./detailed/02_semantic_intents.md):** Zero-float JSON-LD payloads and Deterministic Read-Backs for `TauNodeGenesisIntent`, `TauNodeEvolutionIntent`, `TauNodeDecommissionIntent`, and `TauOntologyLifecycleIntent`.
+* **[`detailed/03_ui_ux_and_lenses.md`](./detailed/03_ui_ux_and_lenses.md):** HTML5/E-Ink Sensory-Calm Genesis Pairing Slate, 3-of-5 Shamir Social-Recovery Helper, Inclusion Fitness Observatory, and Assistive Modality Configurator specs.
+* **[`detailed/04_governance_models.md`](./detailed/04_governance_models.md):** $V_i(t) = 1 + R_i(t)$ across Day-0 parity ($R_i(0)=0, B=1$), 2-of-3 decentralized vouching, anti-plutocracy guards, and Lot/House Enveloping Hypervisor leases.
+* **[`detailed/05_bpmn_workflows.md`](./detailed/05_bpmn_workflows.md):** Executable Layer 4 BPMN 2.0 XML workflows for Homestead Genesis, 4-Pathway Onboarding, Inclusion Evolution, and 6-Gate Human-First Decommission.
+* **[`detailed/06_layer7_providers_and_apis.md`](./detailed/06_layer7_providers_and_apis.md):** Layer 7 interfaces across `l6_l7.sock` (Stage I Scavenged Appliance shims, OpenADR/IEEE 2030.5 utility meters, assistive-tech GPO procurement, statutory disability benefit shields, and UUNAA/CLT legal wrappers).
+
+---
+
+## 8. Horizon Council v3.2 Architectural Binding (*The Architecture of Boundless Time* — D1–D8)
 
 | Horizon Council Dimension | Scenario Tau (`SCN-TAU-GENESIS` / `tau_genesis`) Binding |
 | :--- | :--- |
