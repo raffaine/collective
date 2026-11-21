@@ -1,0 +1,77 @@
+# 06 — Layer 7 Providers, Transitional APIs & Carapace Demotion Protocols (`l6_l7.sock` / `col-adversaryd`) (`SCN-ZERO-SOFTWARE`)
+
+* **Directory Index:** [README.md](./README.md) | **Conceptual Parent:** [../README.md](../README.md)
+* **Edição Brasil & Lusofonia (PT-BR):** [../bra/detailed/06_layer7_providers_and_apis.md](../bra/detailed/06_layer7_providers_and_apis.md)
+
+---
+
+## 1. Quarantine Architecture of the Layer 7 Bridge (`col-adversaryd`)
+
+All interactions with external Layer 7 infrastructure providers during **Genesis** (spawning and demoting the Genesis Beacon), **Evolution** (ingesting upstream open-source packages through the Detox Quarantine Diode or publishing bill-zeroing games/software), and **Decommission** (tearing down residual proxies, DNS records, and billing accounts) pass exclusively through `/run/collective/ipc/l6_l7.sock` into `col-adversaryd` on isolated **VLAN 40**.
+
+* **Zero API Keys in Layers 1–6:** Internal daemons (`col-commonsd`, `col-execd`, `col-storaged`) never hold external cloud bearer tokens, Stripe/Pix secrets, or DNS API keys.
+* **Mundane Semantic Camouflage Filter:** All outbound API calls are stripped of internal `did:peer` identities, steward names, and governance vote graphs, presenting only standard cooperative corporate metadata (`Scenario Epsilon` Subchapter T / Brazilian `Cooperativa de TI Lei 12.690/2012`).
+* **Monotonic Dependency Decay ($D_t \to 0$) & $\Phi_t = 0$ Auto-Shutoff:** Every external provider binding carries an explicit **Demotion & Sunset Contract** tracked on the Layer 3 Legacy Dependency Register.
+
+---
+
+## 2. Catalog of Layer 7 Providers & API Contracts Across the Lifecycle
+
+### 2.1 Category A — Bare-Metal & VPS Compute Providers (Genesis Beacon Spawn $\to$ Proxy Demotion $\to$ Decommission Teardown)
+
+Used in **Stage 1A** to host the initial full-stack **Genesis Beacon** and its HTML5 Layer 6 Genesis Lens when no local Collective infrastructure exists yet; downsized in **Stage 1B** to a minimal stateless edge proxy (`WireGuard` / `Reticulum` relay); and deleted in **Gate 5 of Node Decommission** (or Stage 3 full mesh decoupling).
+
+| Provider | Primary REST API Endpoints Used by `col-adversaryd` | Lifecycle Role & Demotion / Teardown Mechanics |
+| :--- | :--- | :--- |
+| **Hetzner Cloud / Hetzner Robot API** (`api.hetzner.cloud/v1`) | • `POST /v1/servers` (Spawn Stage 1A Beacon with custom NixOS/Collective cloud-init image)<br>• `POST /v1/servers/{id}/actions/change_type` + `POST /v1/servers/{id}/actions/rebuild` (Stage 1B Demotion: wipe disk, rebuild with 64 MiB read-only stateless proxy image, downsize to minimum tier)<br>• `DELETE /v1/servers/{id}` (Decommission Gate 5: permanent destruction & `$0.00` billing verification) | Primary bare-metal/VPS bootstrap provider. During **Stage 1B Demotion**, `col-adversaryd` triggers an in-RAM cryptographic wipe of `/var/lib/collective/kms/` before issuing the `/actions/rebuild` call that replaces the full stack with a key-less nginx/WireGuard forwarder. |
+| **OVHcloud Bare-Metal & Public Cloud API** (`api.ovh.com/1.0`) | • `POST /cloud/project/{serviceName}/instance`<br>• `POST /cloud/project/{serviceName}/instance/{instanceId}/reinstall`<br>• `DELETE /cloud/project/{serviceName}/instance/{instanceId}` | Secondary geographic diversity provider for federated Genesis Beacons (including South America / São Paulo `GRA` / `VIN` regions). |
+| **Vultr / Linode (Akamai) API v2/v4** | • `POST /v2/instances` $\to$ `POST /v2/instances/{id}/reinstall` $\to$ `DELETE /v2/instances/{id}` | Fallback commodity VPS provider when local cooperatives hold existing credits. |
+
+#### Sample `col-adversaryd` Stage 1B Beacon-to-Proxy Demotion Sequence
+```http
+# Step 1: After local VLAN 30 node confirms Merkle-CRDT root match, zeroize cloud KMS in <100ms
+# Step 2: Rebuild cloud server into a stateless read-only reverse proxy with zero persistent storage
+POST https://api.hetzner.cloud/v1/servers/48192901/actions/rebuild HTTP/1.1
+Authorization: Bearer <CARAPACE_VAULT_HETZNER_TOKEN>
+Content-Type: application/json
+
+{
+  "image": "collective-stateless-l7-proxy-v3.2-ro",
+  "user_data": "#cloud-config\nwrite_files:\n  - path: /etc/wireguard/wg-proxy.conf\n    content: | \n      # Stateless encrypted pass-through to local node public endpoint; zero private keys stored\n"
+}
+```
+
+---
+
+### 2.2 Category B — DNS, `did:web` Discovery & ACME TLS Providers
+
+Used so newcomers on legacy browsers can load the HTML5 **Genesis Beacon Lens** (`https://beacon.<domain>/l6/zero/genesis`) with valid TLS and verify `did:web:beacon.<domain>:zero:genesis/did.json`.
+
+| Provider / Protocol | API Endpoints & Operations | Lifecycle Role & Demotion / Teardown Mechanics |
+| :--- | :--- | :--- |
+| **deSEC.io (Non-Profit DNSSEC API)** (`desec.io/api/v1`) or **Cloudflare DNS API v4** | • `POST /api/v1/domains/{domain}/rrsets/` (Create `A`, `AAAA`, and `TLSA`/`TXT` records for the Genesis Beacon)<br>• `PATCH /api/v1/domains/{domain}/rrsets/{subname}/{type}/` (Repoint or publish Tombstone TXT record)<br>• `DELETE /api/v1/domains/{domain}/rrsets/{subname}/{type}/` (Decommission Gate 5) | Publishes DNSSEC-signed records for the Genesis Beacon. Upon **Node Decommission**, `col-adversaryd` replaces the active record with a signed `_tombstone` TXT record pointing to the successor node's content-addressed mirror and deletes the A/AAAA records. |
+| **Let's Encrypt / RFC 8555 ACME v2** (`acme-v02.api.letsencrypt.org`) | • `POST /acme/new-order` (`dns-01` challenge so local VLAN 30 nodes never need to expose port 80)<br>• `POST /acme/revoke-cert` (Decommission Gate 5: immediate cryptographic certificate revocation) | Provisions TLS certificates for the HTML5 Genesis Beacon Lens. Revoked automatically during `NodeDecommissionIntent`. |
+
+---
+
+### 2.3 Category C — Upstream Open-Source Ingestion (Detox Quarantine Diode) & Archival Mirrors
+
+Used during **Node Evolution** to pull upstream open-source compilers, kernels, and libraries into the **Upstream Detox Quarantine Diode** (lowering $D_t$ by caching and vendoring them offline), and during **Node Decommission (Gate 1)** to mirror public releases into permanent global archives.
+
+| Provider | API Endpoints & Protocols | Quarantine & Dependency-Reduction ($D_t \downarrow$) Rule |
+| :--- | :--- | :--- |
+| **GitHub / GitLab / Codeberg Git Smart-HTTP & REST APIs** | • `GET /repos/{owner}/{repo}/tarball/{commit_sha}` (Read-only pinned commit fetch into Detox Sandbox)<br>• `POST /repos/{org}/{repo}/git/blobs` (Outward camouflaged public mirror push) | **Inbound:** Strictly read-only by pinned SHA-256 commit/tarball hash; routed through the Detox Quarantine Inspector to strip telemetry SDKs, cloud calls, and float drift before entering `/var/lib/collective/nix-store/`.<br>**Outbound:** Commits pushed outward are rewritten by the **Mundane Semantic Camouflage Filter** under the single cooperative studio identity (`urn:collective:carapace:studio`). |
+| **NixOS (`cache.nixos.org`) & GNU Guix (`ci.guix.gnu.org`) Binary Substituters** | • `GET /{store_hash}.narinfo` & `GET /nar/{nar_hash}.nar.xz` | Used during **Stage 1A Genesis** to accelerate initial toolchain seeding; once the local Scenario Zero node builds its offline binary cache and multi-arch farm, external substituters are disabled ($D_{\mathrm{compute}} \to 0\,\mathrm{bp}$). |
+| **Software Heritage (`archive.softwareheritage.org/api/1`) & Internet Archive** | • `POST /api/1/origin/save/git/url/{origin_url}/`<br>• `GET /api/1/resolve/swh:1:dir:{sha1_git}/` | Used during **Phase 4 Spec Ratification** and **Decommission Gate 1** to anchor defensive prior-art snapshots (`SWHID`) in the global human commons alongside local `Scenario Iota` Alexandria peers. |
+
+---
+
+### 2.4 Category D — Cooperative Storefronts & Fiscal Settlement APIs ($\Phi_t \to 0$ Auto-Cap)
+
+Used when the Scenario Zero guild publishes binary editions or supporter packs of **Oasis** and sovereign indie games/tools to external Layer 7 audiences under `policy:commons_plus_l7_zero_bill` to fund hardware imports and the Property Tax Escrow Endowment (`Scenario Omega`):
+
+| Provider (Global & Brazilian `bra/` Carapace) | API Endpoints Used by `col-adversaryd` | Constitutional $\Phi_t = 0$ & Privacy Controls |
+| :--- | :--- | :--- |
+| **itch.io Wharf / Butler API & Steamworks Web API (`partner.steam-api.com`)** | • `butler push build.zip collective-coop/oasis:linux-amd64`<br>• `POST /ISteamApps/SetAppBuildLive/v2/`<br>• `GET /ISteamMicroTxn/GetReport/v5/` (Read-only settlement reconciliation inside `col-adversaryd`) | Game binaries pushed to external storefronts contain **zero DRM and zero telemetry**. Once monthly aggregate cooperative revenue reaches the dynamic bill-zeroing ceiling $\Phi_t$, `col-adversaryd` automatically switches external storefront pages to **"100% Free Community Gift / Pay-$0$ Mode"** for the remainder of the billing cycle. |
+| **Global Fiscal Rails: Stripe Connect / OpenCollective API** (US Subchapter T Co-op) | • `GET /v1/balance_transactions`<br>• `POST /v1/payouts` (Escrow remittance to municipal utility / property tax trust) | Strictly isolated inside `carapace:fiduciary` (`Scenario Epsilon`); zero dollar amounts ever enter Layer 6 application lenses or Layer 3 thermodynamic accounts. |
+| **Brazilian Carapace (`bra/`): API Pix BACEN (`OpenAPI Pix v2`) / Asaas / Banco Comunitário (`Lei 12.690/2012` & `Lei 5.764/1971`)** | • `PUT /v2/cob/{txid}` (Issue dynamic Pix QR invoice for external cooperative software/game patronage up to $\Phi_t$)<br>• `GET /v2/pix?inicio=...&fim=...` (Webhook reconciliation inside `col-adversaryd`)<br>• `DELETE /v2/webhook/{chave}` (Decommission Gate 5 teardown) | Operates under the non-taxable **Ato Cooperativo (`Art. 79 Lei 5.764/1971`)** and **Cooperativa de Trabalho de TI (`Lei 12.690/2012`)**. Automatically disables external Pix charge generation the instant monthly node obligations $\Phi_t$ hit $\text{R\$ } 0{,}00$. |

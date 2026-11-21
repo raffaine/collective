@@ -2,9 +2,10 @@
 
 * **Identifier:** `SCN-ZERO-SOFTWARE`
 * **Horizontal Wave:** Wave A (Autopoietic Meta-Core, Onboarding & Homeostasis)
+* **In-Depth Lifecycle, Ontology, Intent, UI/UX, BPMN & L7 API Specs:** [detailed/README.md](./detailed/README.md)
 * **Versioned Full-Stack Specification:** [versions/v1_full_stack_spec.md](./versions/v1_full_stack_spec.md)
 * **Architectural Decision Log:** [CHANGELOG.md](./CHANGELOG.md)
-* **Edição Brasil & Lusofonia (PT-BR):** [bra/README.md](./bra/README.md)
+* **Edição Brasil & Lusofonia (PT-BR):** [bra/README.md](./bra/README.md) (Especificações Detalhadas: [bra/detailed/README.md](./bra/detailed/README.md))
 
 ---
 
@@ -99,7 +100,69 @@ Across all scales, Layer 5 evaluates governance voice strictly over **Node Membe
 
 ---
 
-## 7. Horizon Council v3.2 Architectural Binding (*The Architecture of Boundless Time* — D1–D8)
+## 7. Autopoietic Node & Ontological Lifecycle Philosophy (Genesis, Evolution, Decommission & Meaning)
+
+As the foundational digital meta-scenario of The Collective, Scenario Zero establishes a four-part **Autopoietic Lifecycle Philosophy** that serves as an architectural template across all 25 scenarios—while solving the unique bootstrap paradox of the very first node when no prior Collective infrastructure exists to depend on. The conceptual model is summarized below and specified in full engineering depth inside [./detailed/README.md](./detailed/README.md):
+
+```mermaid
+flowchart LR
+    subgraph L7["Layer 7 Legacy Substrate (Day-0 Bootstrap)"]
+        B["1A. Genesis Beacon Server\n(Full Stack in L7 + HTML5 L6 Lens)"]
+        P["1B. Stateless L7 Edge Proxy\n(Keys Zeroized; Relay/Mirror Only)"]
+    end
+    subgraph Sovereign["Sovereign Local & Mesh Infrastructure (Layers 1–6)"]
+        G["1C. Autopoietic Local Node\n(VLAN 30 Salvaged Hardware)"]
+        E["2. Node Evolution Workflow\n(Scale × Fitness F_node × L7 Dependency D_t)"]
+        O["4. Ontological & Meaning Lifecycle\n(Dialect -> SHACL/QUDT -> Ratified Context_CID)"]
+        D["3. Clean Node Decommission\n(3x Archival -> Tombstone -> L7 Teardown -> Zeroize)"]
+    end
+    B -->|"NodeGenesisIntent\n(Seeds First Local Node)"| G
+    G -->|"Migrates Stack Off Cloud"| P
+    G -->|"Services Future Genesis\n100% Locally"| G
+    G <--> E
+    G <--> O
+    G -->|"NodeDecommissionIntent"| D
+```
+
+### 1. The Node Genesis Workflow: From Legacy Beacon to Autopoietic Local Replication
+Because Scenario Zero cannot initially rely on an already-running local mesh, one canonical (of several possible) genesis pathways uses a **Two-Stage Bootstrap-to-Autopoiesis Transition** ([detailed spec](./detailed/05_bpmn_workflows.md)):
+* **Stage 1A — The Legacy-Spawned Genesis Beacon (`GenesisBeaconNode`):** A founding steward or working group spawns a **Genesis Beacon** on a conventional server in the legacy world (e.g., a bare-metal or VPS instance provisioned via Layer 7 APIs). Initially, this Beacon runs the complete 7-layer Sovereign Stack (`col-gatewayd`, `col-commonsd`, `col-kmsd`, `col-execd`, `col-storaged`, `col-telemetryd`, `col-meshd`, `col-adversaryd`, `col-swarmd`) and serves an accessible **HTML5 Layer 6 Application Lens (*The Genesis Beacon Lens*)**. Through this HTML lens, founders author and sign the inaugural **`NodeGenesisIntent`**—establishing their cryptographic identities (`did:peer` / threshold `FROST`), selecting their initial constitutional covenants, and compiling their first reproducible sovereign OS and daemon bundle.
+* **Stage 1B — Exfiltration to Sovereign Hardware & Demotion to Stateless Proxy:** As soon as the founders bring up their first physical local machine (a salvaged ThinkPad, home server, or workshop rack on VLAN 30), the live Merkle-CRDT graph and the **Three Sovereign Libraries** (*Ontological Graph*, *Orchestration Registry*, *Physics Baseline*) replicate onto the local node. The legacy server then executes a mandatory **Proxy Demotion Protocol**: it cryptographically zeroizes all internal `col-kmsd` private keys and resident graphs on the cloud host and shrinks into a **stateless Layer 7 reverse-proxy and rendezvous mirror** across `l6_l7.sock`.
+* **Stage 1C — Autopoietic Local Genesis:** Once seeded on local hardware, the infrastructure becomes **autopoietic**. Every subsequent `NodeGenesisIntent`—whether spawning new developer workstations, sister neighborhood nodes, or physical guild controllers (`Gamma`, `Alpha`, `Beta`)—is serviced **100% locally** from the node's offline Nix/Guix store and local HTML/E-Ink lenses without touching the legacy internet.
+
+### 2. The Node Evolution Workflow: Balancing Scale, Intent-Serving Fitness ($\mathcal{F}_{\mathrm{node}}$), and Layer 7 Dependency ($D_t$)
+A living node continuously adapts through an explicit **`NodeEvolutionIntent`** ([detailed spec](./detailed/02_semantic_intents.md)) that evaluates three coupled dimensions before any change is promoted to production:
+* **Growth in Scale ($\Delta N_s, \Delta N_p$, Physical Envelope):** Scaling from an $N=1$ solo developer laptop (`45,000 mW`) to an $N_s = 2$ dyadic workbench or an $N_s = 12$ liquid-cooled guild rack (`450,000 mW`, `4,200 cB` lease inside the Enveloping Node Hypervisor).
+* **Growth in Intent-Serving Fitness ($\mathcal{F}_{\mathrm{node}} \in [0, 10{,}000\,\mathrm{bp}]$):** Measuring how well the node actually fulfills the human and cross-scenario intents it serves—quantified by intent fulfillment latency (`ms`), bit-for-bit reproducibility (`bp`), 20-year salvaged-hardware memory headroom ($\le 256\,\mathrm{MiB}$ OS / $\le 512\,\mathrm{MiB}$ app), variety attenuation ($\ge 9,100\,\mathrm{bp}$ routine noise absorbed), and ergonomic drudgery reduction.
+* **Reduction of Layer 7 Dependency ($D_t \to 0\,\mathrm{bp}$) & The Fitness Trade-Off Curve:** Severing a legacy Layer 7 dependency (e.g., migrating off external GitHub/crate mirrors, replacing a cloud CI runner with solar-batched local hardware, or replacing proprietary firmware with an open RISC-V Stage II/III board) reduces $D_t$ but can temporarily impact raw throughput or convenience ($\mathcal{F}_{\mathrm{node}}$). The **Node Evolution Workflow** rehearses every proposed evolution tuple $\langle \Delta \text{Scale}, \Delta \mathcal{F}_{\mathrm{node}}, \Delta D_t \rangle$ inside a 10,000-tick **Oasis (`Layer 1b`, `0x01`)** canary run, surfacing a clear **Layer 6 Semantic Diff** so the working group ratifies only transitions that keep $\mathcal{F}_{\mathrm{node}}$ above the constitutional service floor while driving $D_t$ monotonically toward zero.
+
+### 3. The Node Decommission Intent & Clean Termination Workflow (`NodeDecommissionIntent`)
+To prevent orphaned dependencies, zombie cloud bills, or unrecoverable knowledge loss, every node supports a deterministic **`NodeDecommissionIntent`** ([detailed spec](./detailed/05_bpmn_workflows.md)) covering three modes (*Graceful Sunset into Dormant Equilibrium*, *Cellular Merger into a Peer Node*, or *Emergency Hostile-Host Evacuation*):
+1. **3-Replica Knowledge & SBOM Archival:** Verifies that all source trees, SBOM Merkle DAGs, and local ontology extensions are replicated to at least $r \ge 3$ peer `col-storaged` / `Scenario Iota` Alexandria nodes.
+2. **Tombstone & Successor Broadcast:** Emits a threshold-signed `TombstoneAndSuccessorManifest` so downstream nodes (`Beta` transit routers, `Alpha` CNC controllers, `Gamma` kitchen slates) seamlessly repoint to the successor CID or seal the module in **Dormant Equilibrium ("The $\TeX$ Asymptote")**.
+3. **Layer 3 Ledger & Enveloping Lease Settlement:** Closes pairwise `BCC` channels, snapshots final Proof-of-Stewardship credits, releases the physical `EnvelopingBoundaryLeaseV50` (`cB`, `mW`, `mK`, `mm`), and routes physical hardware to `Scenario Mu` reclamation.
+4. **Layer 7 Provider Teardown & `< 100 ms` Cryptographic Zeroization:** Automatically invokes external Layer 7 APIs across `l6_l7.sock` to terminate residual VPS proxies, revoke ACME TLS certificates, and cancel DNS/billing records ($\Phi_t = 0$), followed by a hardware-attested `< 100 ms` zeroization of local `col-kmsd` private keys.
+
+### 4. The Lifecycle of Semantic Intents, Meanings, and Ontologies
+While the **Layer 6 Companion Volume** ([doc/book_layer6/chapters/02_uniform_semantic_foundation.tex](../../../doc/book_layer6/chapters/02_uniform_semantic_foundation.tex)) establishes the static mathematical invariants of the semantic surface (the offline root namespace `https://w3id.org/collective/v1/`, pluralistic Named Graph tuples $\mathcal{D}(u_e) = \langle G_{\mathrm{thermo}}, G_{\mathrm{gov}}, G_{\mathrm{dialect}}^{(1..m)}\rangle$, W3C `RDFC-1.0` + `RFC 8785 JCS` length-prefixed canonical hashing, and 64-bit QUDT integer purity), Scenario Zero governs the **operational socio-technical lifecycle** by which human meanings and ontologies evolve ([detailed spec](./detailed/01_identities_and_ontologies.md)):
+1. **Vernacular Meaning Emergence ($G_{\mathrm{dialect}}^{(k)}$):** Practitioners capture lived domain nuances in their local dialect graph without central gatekeeping.
+2. **SHACL & QUDT Metrological Binding:** When a meaning must trigger cross-layer action, the **Ontology Studio Lens** binds its physical predicates to the 13 canonical 64-bit integer SI dimensions and authors a declarative W3C `sh:NodeShape` and JSON-LD `@frame`.
+3. **Canary Isomorphism & Zero-Float Verification:** `col-commonsd` validates strict `@vocab: null` expansion, cross-platform `RDFC-1.0` hash equivalence, and 10,000-tick `Oasis` safety invariants.
+4. **Working-Group Ratification & Offline Context Pinning (`Context_CID`):** Ratified under $V_i(t) = 1 + R_i(t)$ and pinned immutably into `/var/lib/collective/ontologies/<Context_CID>` (the **Ontological Graph** of the Three Sovereign Libraries) with zero runtime HTTP fetches.
+5. **Downward Societal Compilation & Upward Semantic Diff Decompilation:** Compiles human-signed read-backs downward (`L6` $\to$ `L2`) and decompiles Layer 4 hardware/substrate-drift blocks upward (`L4` $\to$ `L6`) into actionable **Semantic Diff** wake-up cards.
+6. **Non-Breaking Aliasing & Permanent Historical Resolution:** Superseded terms map forward via signed `@context` alias graphs (`col:supersededByContextCid`) so decades-old offline archives remain permanently readable and verifiable.
+
+### 5. Modular Directory of In-Depth Engineering Artifacts ([`./detailed/`](./detailed/README.md))
+* **[`detailed/01_identities_and_ontologies.md`](./detailed/01_identities_and_ontologies.md):** Cryptographic identity progression (`did:web` $\to$ `did:peer` $\to$ `FROST` / `BBS+`), the 6-stage Ontology Lifecycle, Named Graph tuples, and `SHACL` shapes.
+* **[`detailed/02_semantic_intents.md`](./detailed/02_semantic_intents.md):** Canonical zero-float JSON-LD payloads and Deterministic Read-Backs for `NodeGenesisIntent`, `NodeEvolutionIntent`, `NodeDecommissionIntent`, and `OntologyLifecycleIntent`.
+* **[`detailed/03_ui_ux_and_lenses.md`](./detailed/03_ui_ux_and_lenses.md):** HTML5 Genesis Beacon Lens, Fitness-vs-Dependency Pareto Observatory, Clean Decommission Ceremony UI, and Ontology Studio specs.
+* **[`detailed/04_governance_models.md`](./detailed/04_governance_models.md):** $V_i(t) = 1 + R_i(t)$ formulas across Genesis cold-start, Evolution trade-offs, Decommission anti-sabotage quorums, and Dormant Equilibrium.
+* **[`detailed/05_bpmn_workflows.md`](./detailed/05_bpmn_workflows.md):** Executable Layer 4 BPMN 2.0 workflows and state diagrams for Genesis, Evolution, Decommission, and Ontological Drift.
+* **[`detailed/06_layer7_providers_and_apis.md`](./detailed/06_layer7_providers_and_apis.md):** Layer 7 provider catalog (Hetzner/OVH, Cloudflare/Desec DNS, ACME, GitHub/Nix Detox Diode, Steam/itch.io/Pix) and REST API payloads across `l6_l7.sock`.
+
+---
+
+## 8. Horizon Council v3.2 Architectural Binding (*The Architecture of Boundless Time* — D1–D8)
 
 | Architectural Dimension | Canonical v3.2 Binding for `SCN-ZERO-SOFTWARE` (`zero_software`) |
 | :--- | :--- |

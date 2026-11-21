@@ -1,0 +1,260 @@
+# 01 — Semantic Identities, Cryptographic Credentials & The Ontological Lifecycle (`SCN-ZERO-SOFTWARE`)
+
+* **Directory Index:** [README.md](./README.md) | **Conceptual Parent:** [../README.md](../README.md)
+* **Edição Brasil & Lusofonia (PT-BR):** [../bra/detailed/01_identities_and_ontologies.md](../bra/detailed/01_identities_and_ontologies.md)
+
+---
+
+## 1. Cryptographic & Semantic Identity Architecture Across the Node Lifecycle
+
+A Scenario Zero node transitions through distinct cryptographic identity postures as it moves from a legacy Layer 7 **Genesis Beacon** to an **Autopoietic Local Node**, scales into a multi-steward working group ($N_s = 1 \to 12$), and eventually enters **Dormant Equilibrium** or executes a **Clean Decommission**.
+
+### 1.1 Identity Progression Matrix
+
+| Identity Class | W3C DID / Credential Method | Lifecycle Stage & Daemon Anchor | Purpose, Trust Scope & Zeroization Rule |
+| :--- | :--- | :--- | :--- |
+| **1. Transitional Genesis Beacon Identity** | `did:web:beacon.<domain>:zero:genesis` | **Stage 1A (Legacy Beacon Bootstrap)** $\to$ Demoted at **Stage 1B** (`col-adversaryd` / `col-gatewayd`) | Allows founding stewards to discover the initial HTML5 Genesis Beacon Lens over legacy DNS/HTTPS and verify the signed bootstrap manifest. **Demotion Invariant:** As soon as the first local hardware node completes Merkle-CRDT sync, the Beacon revokes its active `assertionMethod` signing capability in its `did.json` document and replaces it with a `service` redirect (`type: "StatelessRendezvousProxyV32"`) pointing to the local node's public onion/WireGuard/Reticulum endpoint. |
+| **2. Sovereign Node Hardware Identity** | `did:peer:4z6Mk...` (numalgo 4 long-form self-certifying DID document) | **Stage 1B $\to$ Operational $\to$ Decommission** (`col-kmsd` TPM 2.0 / ATECC608B / Nitrokey HSM) | Bound to the physical local server or workstation's hardware root of trust on VLAN 30. Identifies the node in `col-meshd` peerings, `EnvelopingBoundaryLeaseV50` building hypervisor contracts, and Layer 3 `col-storaged` causal logs. Zeroized in $< 100\,\mathrm{ms}$ upon `NodeDecommissionIntent`. |
+| **3. Working-Group Steward Identity** | `did:peer:2.Ez6LS...` (pairwise per-relationship DID) + `3-of-5` Shamir Social Recovery | **All Scales ($N_s = 1 \to 12$)** (`col-kmsd` personal hardware token / NFC badge) | Represents a human member of the Scenario Zero working group ($N_s$). Evaluates unified Layer 5 governance voice $V_{i,\mathrm{bp}}(t) = 10{,}000 + R_{i,\mathrm{bp}}(t)$. Never transmitted across `l6_l7.sock` (`CCI-2`). |
+| **4. Working-Group Release Threshold Identity** | `did:key:z6Mkr...` backed by **FROST (`t-of-n` Schnorr Ed25519)** | **Phase 4 Spec Ratification & Package Signing** (`col-kmsd` across $N_s$ stewards + `Scenario Rho`/`Iota` co-sign) | Produces a single deterministic 64-byte Ed25519 signature over `SoftwareAgoraPackageManifest`, `Context_CID` ontology bundles, and `TombstoneAndSuccessorManifest` without ever reconstructing a monolithic private key on any single machine. |
+| **5. Zero-Knowledge Capability & Appetite Credential** | **BBS+ Unlinkable Blind Signature** (`AppCapabilityTokenV32` / `AnonymousFrictionReportLeaseV50`) | **Runtime Lens Pairing & $N_p$ User Feedback** (`col-commonsd` + `col-gatewayd`) | Proves that a resident or apprentice holds the required Pillar II capability tier (`collective:WorkCapabilityMatrix`, e.g., `forge:detox` or `gov:ratify`) or allows an $N_p$ user to submit bug/friction telemetry without linkable identity tracking. |
+| **6. Outward Carapace Studio Identity** | `urn:collective:carapace:studio:subchapter-t` + PGP/minisign release key | **Layer 7 Egress (`l6_l7.sock`)** (`col-adversaryd` VLAN 40 enclave) | Signs public mirrors pushed to GitHub/Codeberg, Steam/itch.io game depots, or Software Heritage archives after the **Mundane Semantic Camouflage Filter** strips all internal `did:peer` commit graphs. |
+
+---
+
+## 2. The Operational Lifecycle of Semantic Intents, Meanings, and Ontologies
+
+The **Layer 6 Companion Volume** ([doc/book_layer6/chapters/02_uniform_semantic_foundation.tex](../../../../doc/book_layer6/chapters/02_uniform_semantic_foundation.tex)) proves the static mathematical invariants of the semantic surface:
+1. All governed schemas resolve offline under $\mathcal{N}_{\mathrm{core}} = \texttt{https://w3id.org/collective/v1/}$ pinned in `/var/lib/collective/ontologies/<Context_CID>` with **zero runtime HTTP dereferencing**.
+2. Every physical entity $u_e$ can be simultaneously described by a pluralistic tuple of RDF Named Graphs $\mathcal{D}(u_e) = \bigl\langle G_{\mathrm{thermo}}(u_e),\; G_{\mathrm{gov}}(u_e),\; G_{\mathrm{dialect}}^{(1)}(u_e),\; \dots,\; G_{\mathrm{dialect}}^{(m)}(u_e) \bigr\rangle$.
+3. Every intent and treaty commitment is canonicalized via W3C **`RDFC-1.0`** (graph level) + IETF **`RFC 8785 JCS`** (wire envelope) with 64-bit big-endian length prefixes $\mathrm{BE64}(|x_i|)$, and quantified strictly in the **13 canonical 64-bit fixed-point QUDT SI integer units** (`uJ`, `mW`, `mV`, `mK`, `mks`, `bp`, `mg`, `mL`, `mm`, `mpH`, `ppm`, `cB`, `ms`) with `floats == []`.
+
+Building on that mathematical foundation, **Scenario Zero stewards the 6-Stage Operational Lifecycle** by which new human meanings, domain ontologies, and semantic intents are born, ratified, compiled, woken by hardware drift, and archived across the federation:
+
+```mermaid
+stateDiagram-v2
+    [*] --> Stage1_Vernacular: Lived domain friction or new craft nuance
+    Stage1_Vernacular: 1. Vernacular Emergence (G_dialect Named Graph)
+    Stage2_MetrologicalBinding: 2. QUDT 64-bit SI Binding & W3C SHACL Shape Authoring
+    Stage3_CanaryVerification: 3. RDFC-1.0 Isomorphism & 10,000-Tick Oasis Canary (0x01)
+    Stage4_RatificationPinning: 4. Working-Group Ratification (V_i = 1 + R_i) & Offline Context_CID Pin
+    Stage5_RuntimeCompilation: 5. Downward L6->L2 Compilation &Dormant Equilibrium (R_i -> 0)
+    Stage5B_UpwardDecompilation: 5B. Upward L4->L6 Semantic Diff Wake-Up (Substrate Drift)
+    Stage6_AliasArchival: 6. Non-Breaking @context Aliasing & Alexandria Archival
+
+    Stage1_Vernacular --> Stage2_MetrologicalBinding: OntologyLifecycleIntent (FrictionToRfc)
+    Stage2_MetrologicalBinding --> Stage3_CanaryVerification: Strict @vocab:null + Zero-Float Gate
+    Stage3_CanaryVerification --> Stage4_RatificationPinning: Passes Canary & SHACL Bounds
+    Stage4_RatificationPinning --> Stage5_RuntimeCompilation: Pinned in /var/lib/collective/ontologies/
+    Stage5_RuntimeCompilation --> Stage5B_UpwardDecompilation: L2/L4 Hardware Revision or Boundary Block
+    Stage5B_UpwardDecompilation --> Stage2_MetrologicalBinding: Steward authors Adapter / Schema Diff
+    Stage5_RuntimeCompilation --> Stage6_AliasArchival: Superseded by new Context_CID
+```
+
+### Stage 1: Vernacular Meaning Emergence ($G_{\mathrm{dialect}}^{(k)}$)
+* **How Meaning Starts:** Human meaning never starts in a central standards committee. A baker in `Scenario Gamma`, an agroforester in `Scenario Eta`, a machinist in `Scenario Alpha`, or a game modder in `Scenario Zero` encounters a lived nuance not yet captured in the shared ontology (for example, a new fermentation hydration curve, an indigenous phenological harvest indicator, or a new node lifecycle metric such as *Intent-Serving Fitness* $\mathcal{F}_{\mathrm{node}}$).
+* **Zero-Permission Local Dialect Capture:** The practitioner records the concept inside their community's local dialect graph $G_{\mathrm{dialect}}^{(k)}(u_e)$ using their own linguistic terms (`pt-BR`, `en`, indigenous taxonomy). Because $G_{\mathrm{dialect}}^{(k)}$ does not yet mutate Layer 4 physical actuators, it requires zero federation vote.
+
+### Stage 2: QUDT 64-Bit SI Metrological Binding & Declarative `SHACL` Authoring
+* **Bridging Meaning to Physics:** When a vernacular concept must coordinate cross-layer execution (`L6` $\to$ `L4` $\to$ `L2`) or inter-node federation, a Scenario Zero working group ($N_s = 1 \to 12$) opens the **Ontological Surface & SHACL Meaning Studio Lens** ([03_ui_ux_and_lenses.md](./03_ui_ux_and_lenses.md)).
+* **Strict Metrological Anchoring:** Every physical or operational predicate in $G_{\mathrm{thermo}}$ and $G_{\mathrm{gov}}$ is bound to one of the 13 canonical 64-bit integer SI units (`xsd:long` + `qudt:unit`), and paired with:
+  1. A **W3C JSON-LD `@context` mapping** under `https://w3id.org/collective/v1/`,
+  2. A **W3C `sh:NodeShape`** defining cardinality (`sh:minCount`, `sh:maxCount`), safe integer ranges (`sh:minInclusive`, `sh:maxInclusive`), and multilingual UI labels (`sh:name`, `sh:description`), and
+  3. A **W3C JSON-LD `@frame`** specifying how Application Lenses project the graph on read and render the **Deterministic Read-Back** on write.
+
+### Stage 3: `RDFC-1.0` Isomorphism & 10,000-Tick `Oasis` Canary Verification (`0x01`)
+* Before any human vote is called, `col-commonsd` and `col-execd` run an automated three-gate verification pipeline:
+  1. **Strict Expansion Gate (`@vocab: null`):** Expands test intents against the candidate `@context`. Any unmapped property or typo triggers an immediate `ERR_UNMAPPED_TERM` hard-fail.
+  2. **Zero-Float & Cross-Architecture Hash Gate:** Verifies that no numeric slot permits decimal fractions (`ERR_FLOAT_PROHIBITED`) and that `RDFC-1.0` + length-prefixed `SHA-256` produces identical 32-byte `Intent_CID` digests across `x86_64`, `aarch64`, and `riscv64`.
+  3. **10,000-Tick Oasis SITL Rehearsal (`0x01`):** Executes the candidate intent schema and its bound Layer 4 BPMN workflow inside the outward-only `Oasis` (`Layer 1b`) simulator to prove it cannot breach Layer 4 ecological/safety floors or Enveloping Node boundary leases.
+
+### Stage 4: Layer 5 Working-Group Ratification & Offline `Context_CID` Pinning
+* The working group ratifies the verified bundle via `OntologyLifecycleIntent` (`subType: "ShaclContextRatification"`) under the unified voting formula $V_i(t) = 1 + R_i(t)$ (co-signed via `t-of-n` FROST by the domain guild and `Scenario Iota`/`Rho`).
+* Upon ratification, the immutable bundle is content-addressed as `Context_CID = SHA256("COL-CONTEXT-V3.2\0" || BE64(|c14n_bytes|) || c14n_bytes)` and pinned inside `/var/lib/collective/ontologies/<Context_CID>.jsonld`—updating the **Ontological Graph** (the first of the **Three Sovereign Libraries**) and replicating offline across `col-meshd` and DTN couriers.
+
+### Stage 5: Runtime Societal Compilation, Dormant Equilibrium & Upward Semantic Diff Decompilation
+* **Downward Compilation (`L6` $\to$ `L2`):** Any HTML5 or E-Ink Application Lens dynamically introspects the pinned `sh:NodeShape` to render accessible input forms, displays the plain-language **Deterministic Read-Back**, collects the steward's hardware signature, and submits the canonical JSON-LD intent over `l5_l6.sock`.
+* **Dormant Equilibrium ("The $\TeX$ Asymptote"):** Once an ontology and its bound WASM workflow serve intents without friction, operational maintenance drops to zero, $R_i(t) \to 0$ via exponential decay ($\tau_{1/2}$), and the schema rests undisturbed while protected against single-actor hijack by the working group's non-decaying $B=1$ civic floor ($N_s > R_i(t) + 2$).
+* **Upward Semantic Diff Decompilation on Substrate Drift (`L2/L4` $\to$ `L6`):** When a physical Layer 1/2 change occurs (e.g., a Stage I scavenged appliance is upgraded to a Stage II RISC-V retrofit board with new telemetry registers, or an Enveloping Node boundary lease tightens), `col-execd` halts cleanly and **decompiles** the ABI/constraint mismatch upward across `l4_l5.sock` and `l5_l6.sock` into a visual **Layer 6 Semantic Diff Card**, waking the working group to ratify a targeted adapter or schema revision.
+
+### Stage 6: Non-Breaking Evolution, Cryptographic Aliasing & Alexandria Archival
+* Ontologies in The Collective **never break backward compatibility by mutating a pinned `Context_CID` in place**.
+* Instead, a new `Context_CID_v2` is minted containing an explicit cryptographic alias block (`col:supersedesContextCid` and declarative fixed-point unit/predicate morphisms). Twenty-year-old signed logs stored in `col-storaged` or the `Scenario Iota` Alexandria Commons remain 100% verifiable against their original pinned `Context_CID_v1`, while modern lenses automatically project them through the verified morphism graph.
+
+---
+
+## 3. Core Ontological Namespace & SHACL Shapes for the Node Lifecycle
+
+Below is the governed offline JSON-LD `@context` extension (`https://w3id.org/collective/v1/lifecycle#`, prefix `life:`) and the companion W3C `SHACL` constraints enforcing Scenario Zero's **Genesis**, **Evolution**, **Decommission**, and **Ontology Lifecycle** invariants.
+
+### 3.1 Governed Offline `@context` Bundle (`context_zero_lifecycle_v32.jsonld`)
+
+```json
+{
+  "@context": {
+    "@version": 1.1,
+    "@vocab": null,
+    "col": "https://w3id.org/collective/v1/core#",
+    "life": "https://w3id.org/collective/v1/lifecycle#",
+    "forge": "https://w3id.org/collective/v1/zero#",
+    "env": "https://w3id.org/collective/v1/envelope#",
+    "qudt": "http://qudt.org/schema/qudt/",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "sh": "http://www.w3.org/ns/shacl#",
+
+    "NodeGenesisIntent": "life:NodeGenesisIntent",
+    "NodeEvolutionIntent": "life:NodeEvolutionIntent",
+    "NodeDecommissionIntent": "life:NodeDecommissionIntent",
+    "OntologyLifecycleIntent": "life:OntologyLifecycleIntent",
+    "TombstoneAndSuccessorManifest": "life:TombstoneAndSuccessorManifest",
+
+    "genesisMode": { "@id": "life:genesisMode", "@type": "xsd:string" },
+    "beaconOriginDid": { "@id": "life:beaconOriginDid", "@type": "@id" },
+    "targetNodeDid": { "@id": "life:targetNodeDid", "@type": "@id" },
+    "beaconDemotionPolicy": { "@id": "life:beaconDemotionPolicy", "@type": "xsd:string" },
+    "sovereignLibrariesBundle": { "@id": "life:sovereignLibrariesBundle", "@type": "@id" },
+    "ontologicalGraphCid": { "@id": "life:ontologicalGraphCid", "@type": "xsd:string" },
+    "orchestrationRegistryCid": { "@id": "life:orchestrationRegistryCid", "@type": "xsd:string" },
+    "physicsBaselineCid": { "@id": "life:physicsBaselineCid", "@type": "xsd:string" },
+
+    "foundingMembershipCountNs": { "@id": "life:foundingMembershipCountNs", "@type": "xsd:long" },
+    "initialCivicBaselineBp": { "@id": "life:initialCivicBaselineBp", "@type": "xsd:long" },
+    "initialReputationBp": { "@id": "life:initialReputationBp", "@type": "xsd:long" },
+
+    "evolutionAxes": { "@id": "life:evolutionAxes", "@type": "@id" },
+    "targetScaleNs": { "@id": "life:targetScaleNs", "@type": "xsd:long" },
+    "targetServedCohortNp": { "@id": "life:targetServedCohortNp", "@type": "xsd:long" },
+    "baselineFitnessScoreBp": { "@id": "life:baselineFitnessScoreBp", "@type": "xsd:long" },
+    "projectedFitnessScoreBp": { "@id": "life:projectedFitnessScoreBp", "@type": "xsd:long" },
+    "minimumConstitutionalFitnessFloorBp": { "@id": "life:minimumConstitutionalFitnessFloorBp", "@type": "xsd:long" },
+    "intentFulfillmentP95LatencyMs": { "@id": "life:intentFulfillmentP95LatencyMs", "@type": "xsd:long" },
+    "reproducibleBuildCoverageBp": { "@id": "life:reproducibleBuildCoverageBp", "@type": "xsd:long" },
+    "salvagedHardwareRamCeilingMib": { "@id": "life:salvagedHardwareRamCeilingMib", "@type": "xsd:long" },
+    "varietyAttenuationBp": { "@id": "life:varietyAttenuationBp", "@type": "xsd:long" },
+
+    "priorLayer7DependencyBp": { "@id": "life:priorLayer7DependencyBp", "@type": "xsd:long" },
+    "projectedLayer7DependencyBp": { "@id": "life:projectedLayer7DependencyBp", "@type": "xsd:long" },
+    "oasisCanaryTicksExecuted": { "@id": "life:oasisCanaryTicksExecuted", "@type": "xsd:long" },
+    "oasisCanaryPassHash": { "@id": "life:oasisCanaryPassHash", "@type": "xsd:string" },
+
+    "decommissionMode": { "@id": "life:decommissionMode", "@type": "xsd:string" },
+    "archivalReplicationCount": { "@id": "life:archivalReplicationCount", "@type": "xsd:long" },
+    "alexandriaArchiveCids": { "@id": "life:alexandriaArchiveCids", "@container": "@set" },
+    "successorNodeDid": { "@id": "life:successorNodeDid", "@type": "@id" },
+    "layer3BccChannelsSettled": { "@id": "life:layer3BccChannelsSettled", "@type": "xsd:boolean" },
+    "envelopingLeaseReleased": { "@id": "life:envelopingLeaseReleased", "@type": "xsd:boolean" },
+    "layer7ProvidersTerminated": { "@id": "life:layer7ProvidersTerminated", "@type": "xsd:boolean" },
+    "kmsZeroizationDeadlineMs": { "@id": "life:kmsZeroizationDeadlineMs", "@type": "xsd:long" }
+  }
+}
+```
+
+### 3.2 Declarative W3C `SHACL` Shapes (`shacl_zero_lifecycle_v32.jsonld`)
+
+These shapes are introspected directly by the HTML5 Layer 6 Lenses to generate validated forms and enforced at `col-gatewayd` / `col-commonsd` ingress:
+
+```json
+{
+  "@context": "https://w3id.org/collective/v1/lifecycle#",
+  "@graph": [
+    {
+      "@id": "life:NodeGenesisIntentShape",
+      "@type": "sh:NodeShape",
+      "sh:targetClass": "life:NodeGenesisIntent",
+      "sh:property": [
+        {
+          "sh:path": "life:genesisMode",
+          "sh:in": [ "LEGACY_BEACON_BOOTSTRAP", "AUTOPOIETIC_LOCAL_MESH" ],
+          "sh:minCount": 1,
+          "sh:maxCount": 1
+        },
+        {
+          "sh:path": "life:initialCivicBaselineBp",
+          "sh:hasValue": 10000,
+          "sh:minCount": 1,
+          "sh:message": "Universal Civic Baseline B=1 (10,000 bp) is constitutionally mandatory on Day 0."
+        },
+        {
+          "sh:path": "life:initialReputationBp",
+          "sh:hasValue": 0,
+          "sh:minCount": 1,
+          "sh:message": "Day-0 reputation must initialize at 0 bp (no plutocratic purchase of governance voice)."
+        },
+        {
+          "sh:path": "life:beaconDemotionPolicy",
+          "sh:in": [ "DEMOTE_TO_STATELESS_L7_PROXY_ON_SYNC", "LOCAL_ONLY_NO_BEACON" ],
+          "sh:minCount": 1
+        }
+      ]
+    },
+    {
+      "@id": "life:NodeEvolutionIntentShape",
+      "@type": "sh:NodeShape",
+      "sh:targetClass": "life:NodeEvolutionIntent",
+      "sh:property": [
+        {
+          "sh:path": "life:projectedFitnessScoreBp",
+          "sh:datatype": "xsd:long",
+          "sh:minInclusive": 7000,
+          "sh:maxInclusive": 10000,
+          "sh:message": "Node Intent-Serving Fitness F_node cannot drop below the 7,000 bp constitutional service floor during evolution."
+        },
+        {
+          "sh:path": "life:projectedLayer7DependencyBp",
+          "sh:datatype": "xsd:long",
+          "sh:minInclusive": 0,
+          "sh:maxInclusive": 10000
+        },
+        {
+          "sh:path": "life:salvagedHardwareRamCeilingMib",
+          "sh:datatype": "xsd:long",
+          "sh:maxInclusive": 512,
+          "sh:message": "20-Year Salvaged Hardware Mandate: application arena ceiling must not exceed 512 MiB."
+        },
+        {
+          "sh:path": "life:oasisCanaryTicksExecuted",
+          "sh:datatype": "xsd:long",
+          "sh:minInclusive": 10000,
+          "sh:message": "Evolution proposals require >= 10,000 ticks of deterministic Oasis (0x01) canary verification."
+        }
+      ]
+    },
+    {
+      "@id": "life:NodeDecommissionIntentShape",
+      "@type": "sh:NodeShape",
+      "sh:targetClass": "life:NodeDecommissionIntent",
+      "sh:property": [
+        {
+          "sh:path": "life:decommissionMode",
+          "sh:in": [ "GRACEFUL_DORMANT_ARCHIVAL", "CELLULAR_NODE_MERGER", "EMERGENCY_HOSTILE_HOST_ZEROIZATION" ],
+          "sh:minCount": 1
+        },
+        {
+          "sh:path": "life:archivalReplicationCount",
+          "sh:datatype": "xsd:long",
+          "sh:minInclusive": 3,
+          "sh:message": "Clean decommission requires verified r >= 3 replication of all unique artifacts into Alexandria peer storage."
+        },
+        {
+          "sh:path": "life:layer3BccChannelsSettled",
+          "sh:hasValue": true
+        },
+        {
+          "sh:path": "life:envelopingLeaseReleased",
+          "sh:hasValue": true
+        },
+        {
+          "sh:path": "life:layer7ProvidersTerminated",
+          "sh:hasValue": true
+        },
+        {
+          "sh:path": "life:kmsZeroizationDeadlineMs",
+          "sh:datatype": "xsd:long",
+          "sh:maxInclusive": 100,
+          "sh:message": "Hardware key zeroization must complete within <= 100 ms of final teardown confirmation."
+        }
+      ]
+    }
+  ]
+}
+```

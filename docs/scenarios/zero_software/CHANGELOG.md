@@ -4,6 +4,18 @@ This log records why architectural changes were made across versions of `SCN-ZER
 
 ---
 
+## `v3.3` (2026-11-21) — Autopoietic Node & Ontological Lifecycle Philosophy + Detailed Artifact Suite (`detailed/` & `bra/detailed/`)
+* **What Changed:**
+  1. Added **Section 7: Autopoietic Node & Ontological Lifecycle Philosophy (Genesis, Evolution, Decommission & Meaning)** to the conceptual presentations in [README.md](./README.md) and [bra/README.md](./bra/README.md).
+  2. Created the modular in-depth engineering specification suite under [detailed/README.md](./detailed/README.md) and [bra/detailed/README.md](./bra/detailed/README.md) (`01_identities_and_ontologies.md` through `06_layer7_providers_and_apis.md`).
+* **Key Architectural Decisions Recorded in `v3.3`:**
+  1. **Node Genesis Workflow (`NodeGenesisIntent` — From Legacy Beacon to Autopoietic Local Replication):** Solved the Day-0 bootstrap paradox (where no prior Collective mesh exists to depend on) by introducing a transitional **Genesis Beacon** hosted on a legacy Layer 7 server running the full 7-layer stack and serving an HTML5 Layer 6 Genesis Lens (`/l6/zero/genesis`). Once the first local VLAN 30 hardware syncs the Merkle-CRDT state and the Three Sovereign Libraries, the legacy Beacon zeroizes its cloud `col-kmsd` private keys in $< 100\,\mathrm{ms}$ and demotes itself into a **stateless Layer 7 reverse-proxy**, while all subsequent `NodeGenesisIntent` requests are serviced **100% locally and autopoietically**.
+  2. **Node Evolution Workflow (`NodeEvolutionIntent` — Coupled Scale $\times$ Fitness $\mathcal{F}_{\mathrm{node}}$ $\times$ Layer 7 Dependency $D_t$):** Formalized the 5-component 64-bit integer **Intent-Serving Fitness score ($\mathcal{F}_{\mathrm{node}} \in [7{,}000, 10{,}000\,\mathrm{bp}]$)** and its trade-off curve against Layer 7 Dependency reduction ($D_t \to 0\,\mathrm{bp}$), rehearsed across 10,000 ticks in `Oasis` (`Layer 1b`, `0x01`) and ratified under $V_i(t) = 1 + R_i(t)$ ($> 5{,}000\,\mathrm{bp}$ for Pareto improvements; $\ge 6{,}667\,\mathrm{bp}$ supermajority when cutting $D_t$ causes a temporary dip in $\mathcal{F}_{\mathrm{node}}$).
+  3. **Clean Node Decommission (`NodeDecommissionIntent` & `TombstoneAndSuccessorManifest`):** Specified the 6-Gate clean termination workflow (`r >= 3` Alexandria archival, FROST-signed Tombstone broadcast to downstream dependents, Layer 3 `BCC` and Enveloping Node lease release, automated Layer 7 provider API teardown via `l6_l7.sock` to $\Phi_t = 0$, and `< 100 ms` local `col-kmsd` key zeroization).
+  4. **Operational Lifecycle of Semantic Intents, Meanings & Ontologies (`OntologyLifecycleIntent`):** Complemented the static mathematical proofs in the Layer 6 Companion Volume with the 6-stage operational lifecycle (*1. Vernacular Dialect Emergence $G_{\mathrm{dialect}}$* $\to$ *2. QUDT 64-bit SI & W3C SHACL Binding* $\to$ *3. `RDFC-1.0` & 10,000-Tick Oasis Canary* $\to$ *4. Working-Group Ratification & Offline `Context_CID` Pinning* $\to$ *5. Downward Compilation, Dormant Equilibrium & Upward Substrate-Drift Semantic Diff Wake-Up* $\to$ *6. Non-Breaking `@context` Aliasing*).
+
+---
+
 ## `v3.2` (2026-11-20) — Horizon Council Alignment (*The Architecture of Boundless Time*: D1–D8 & CCI-1..CCI-6)
 * **What Changed:** Applied the Horizon Council v3.2 architectural recommendations ([docs/COUNCIL_GUIDANCE_SOVEREIGN_STACK_AND_BOOKS.md](../../COUNCIL_GUIDANCE_SOVEREIGN_STACK_AND_BOOKS.md)) to both the global English specification ([README.md](./README.md)) and the Brazilian & Lusophone Portuguese edition ([bra/README.md](./bra/README.md)).
 * **Key Architectural Bindings Recorded in `v3.2`:**

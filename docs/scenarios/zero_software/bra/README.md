@@ -2,7 +2,8 @@
 
 * **Identificador:** `SCN-ZERO-SOFTWARE`
 * **Onda Horizontal:** Onda A (Meta-Núcleo Autopoético, Acolhimento & Homeostase)
-* **Versão em Inglês:** [../README.md](../README.md)
+* **Versão em Inglês:** [../README.md](../README.md) (Detailed Specs: [../detailed/README.md](../detailed/README.md))
+* **Especificações Detalhadas (Ciclo de Vida, Ontologias, Intenções, UI/UX, BPMN & APIs L7):** [detailed/README.md](./detailed/README.md)
 * **Especificação Full-Stack Versionada:** [../versions/v1_full_stack_spec.md](../versions/v1_full_stack_spec.md)
 * **Registro de Decisões Arquiteturais:** [../CHANGELOG.md](../CHANGELOG.md)
 * **Dossiê-Fonte da Rádio Lambda Brasil (Ep. 04):** [../../../../doc/podcast/pt-br/episodes/ep04_source_pack.md](../../../../doc/podcast/pt-br/episodes/ep04_source_pack.md)
@@ -100,7 +101,69 @@ Em todas as escalas, a Camada 5 calcula o peso de voto estritamente sobre os **M
 
 ---
 
-## 7. Vinculação Arquitetural do Conselho Horizonte v3.2 (*A Arquitetura do Tempo Ilimitado* — D1–D8)
+## 7. Filosofia Autopoética do Ciclo de Vida do Nó & das Ontologias (Gênese, Evolução, Descomissionamento & Significado)
+
+Como o meta-cenário digital fundacional d'O Coletivo, o Cenário Zero estabelece uma **Filosofia de Ciclo de Vida Autopoético** em quatro pilares que serve como modelo arquitetural para todos os 25 cenários—resolvendo o paradoxo de partida a frio do primeiríssimo nó quando ainda não existe nenhuma infraestrutura coletiva prévia na qual se apoiar. O modelo conceitual é sintetizado abaixo e especificado em profundidade de engenharia em [./detailed/README.md](./detailed/README.md):
+
+```mermaid
+flowchart LR
+    subgraph L7["Substrato Legado da Camada 7 (Partida no Dia 0)"]
+        B["1A. Servidor Farol de Gênese\n(Pilha Completa na L7 + Lente HTML5 L6)"]
+        P["1B. Proxy de Borda L7 Sem Estado\n(Chaves Zeradas; Apenas Relay/Espelho)"]
+    end
+    subgraph Sovereign["Infraestrutura Soberana Local & em Malha (Camadas 1–6)"]
+        G["1C. Nó Local Autopoético\n(Hardware Resgatado na VLAN 30)"]
+        E["2. Fluxo de Evolução do Nó\n(Escala × Aptidão F_node × Dependência D_t)"]
+        O["4. Ciclo de Vida Semântico & Ontológico\n(Dialeto -> SHACL/QUDT -> Context_CID Ratificado)"]
+        D["3. Descomissionamento Limpo do Nó\n(Arquivo 3x -> Tombstone -> Desmonte L7 -> Zeroização)"]
+    end
+    B -->|"NodeGenesisIntent\n(Semeia o 1º Nó Local)"| G
+    G -->|"Migra a Pilha para Fora da Nuvem"| P
+    G -->|"Atende Futuras Gêneses\n100% Localmente"| G
+    G <--> E
+    G <--> O
+    G -->|"NodeDecommissionIntent"| D
+```
+
+### 1. O Fluxo de Gênese do Nó: Do Farol Legado (*Beacon*) à Replicação Local Autopoética
+Como o Cenário Zero não pode depender inicialmente de uma malha comunitária já instalada, um dos caminhos canônicos possíveis de gênese opera uma **Transição em Duas Etapas do Bootstrap à Autopoiese** ([especificação detalhada](./detailed/05_bpmn_workflows.md)):
+* **Etapa 1A — O Farol de Gênese Nascido no Mundo Legado (`GenesisBeaconNode`):** Um guardião fundador ou grupo de trabalho instancia um **Farol de Gênese (*Genesis Beacon*)** em um servidor convencional no mundo legado da Camada 7 (ex.: um servidor dedicado ou VPS provisionado via APIs da Camada 7). Inicialmente, esse Farol roda as 7 camadas completas da Pilha Soberana (`col-gatewayd`, `col-commonsd`, `col-kmsd`, `col-execd`, `col-storaged`, `col-telemetryd`, `col-meshd`, `col-adversaryd`, `col-swarmd`) e serve uma **Lente de Aplicação HTML5 da Camada 6 (*A Lente do Farol de Gênese*)**. Através dessa lente HTML no navegador, os fundadores redigem e assinam a primeira **`NodeGenesisIntent`**—gerando suas identidades criptográficas (`did:peer` / limiar `FROST`), escolhendo seus pactos constitucionais iniciais e compilando o primeiro pacote reprodutível do sistema operacional e daemons soberanos.
+* **Etapa 1B — Exfiltração para Hardware Soberano & Rebaixamento a Proxy Sem Estado:** Assim que o grupo ativa sua primeira máquina física local (um ThinkPad resgatado, mini-PC doméstico ou rack de Ponto de Cultura na `VLAN 30`), o grafo Merkle-CRDT do Livro-Contábil Termodinâmico e as **Três Bibliotecas Soberanas** (*Grafo Ontológico*, *Registro de Orquestração*, *Linha de Base Física*) são replicados para o hardware físico local (`Camada 1a`). O servidor legado na nuvem executa então o **Protocolo Obrigatório de Rebaixamento a Proxy**: ele realiza a zeroização criptográfica de todas as chaves privadas do `col-kmsd` e grafos internos no servidor da nuvem e encolhe para um **proxy reverso e espelho de encontro sem estado (*stateless*) na Camada 7** através do soquete `l6_l7.sock`.
+* **Etapa 1C — Gênese Local Autopoética:** Uma vez semeada no território, a infraestrutura torna-se **autopoética**. Toda futura `NodeGenesisIntent`—seja para instanciar novas estações de desenvolvedores, nós de bairros irmãos ou controladores de guildas físicas (`Gama`, `Alfa`, `Beta`)—é atendida **100% localmente** a partir do cache binário offline Nix/Guix e das lentes HTML/E-Ink locais do nó, sem precisar tocar na internet comercial.
+
+### 2. O Fluxo de Evolução do Nó: Equilibrando Escala, Aptidão de Atendimento ($\mathcal{F}_{\mathrm{node}}$) e Redução de Dependência da Camada 7 ($D_t$)
+Um nó vivo evolui continuamente por meio de uma **`NodeEvolutionIntent`** explícita ([especificação detalhada](./detailed/02_semantic_intents.md)) que avalia três dimensões acopladas antes que qualquer mudança entre em produção:
+* **Crescimento em Escala ($\Delta N_s, \Delta N_p$, Envelope Físico):** Expansão desde o notebook de um desenvolvedor solitário $N=1$ (`45.000 mW`) até uma bancada diádica $N_s = 2$ ou um rack comunitário refrigerado a líquido para $N_s = 12$ guardiões (`450.000 mW`, concessão de `4.200 cB` dentro do Hipervisor do Nó Envolvente).
+* **Crescimento em Aptidão (*Fitness* $\mathcal{F}_{\mathrm{node}} \in [0, 10.000\,\mathrm{bp}]$):** Mede quão bem o nó atende na prática às intenções humanas e inter-cenários que lhe são confiadas—quantificada pela latência de realização de intenções (`ms`), taxa de reprodutibilidade bit-a-bit (`bp`), folga de memória em hardware resgatado de 20 anos ($\le 256\,\mathrm{MiB}$ SO / $\le 512\,\mathrm{MiB}$ app), atenuação de variedade ($\ge 9.100\,\mathrm{bp}$ de ruído rotineiro absorvido) e redução de esforço repetitivo (`Cenário Sigma`).
+* **Redução da Dependência da Camada 7 ($D_t \to 0\,\mathrm{bp}$) & A Curva de Compromisso (*Trade-Off*) com a Aptidão:** Cortar uma dependência legada da Camada 7 (ex.: desligar espelhos externos do GitHub/crates.io, substituir um servidor de CI na nuvem por compilação local atrelada ao pico solar ou trocar firmware proprietário por uma placa RISC-V aberta de Estágio II/III) reduz $D_t$, mas pode impactar temporariamente a velocidade bruta ou conveniência ($\mathcal{F}_{\mathrm{node}}$). O **Fluxo de Evolução do Nó** ensaia cada tupla proposta $\langle \Delta \text{Escala}, \Delta \mathcal{F}_{\mathrm{node}}, \Delta D_t \rangle$ em uma simulação canário de $10.000\text{ ticks}$ no **Oasis (`Camada 1b`, `0x01`)**, gerando um **Diff Semântico na Camada 6** para que o grupo de trabalho ratifique apenas transições que mantenham $\mathcal{F}_{\mathrm{node}}$ acima do piso constitucional de serviço enquanto reduzem $D_t$ monotonicamente rumo a zero.
+
+### 3. A Intenção de Descomissionamento do Nó & Terminação Limpa (`NodeDecommissionIntent`)
+Para evitar dependências órfãs, boletos zumbis na nuvem ou perda de conhecimento, todo nó suporta uma **`NodeDecommissionIntent`** determinística ([especificação detalhada](./detailed/05_bpmn_workflows.md)) cobrindo três modos (*Aposentadoria Graciosa em Equilíbrio Dormente*, *Fusão Celular em Nó Irmão* ou *Evacuação de Emergência de Hospedeiro Hostil*):
+1. **Arquivamento Triplo de Conhecimento & SBOM ($r \ge 3$):** Confirma que todas as árvores de código-fonte, DAGs Merkle de SBOM e extensões ontológicas locais foram replicadas para ao menos $r \ge 3$ nós pares `col-storaged` / Biblioteca de Alexandria do `Cenário Iota`.
+2. **Transmissão de Manifesto *Tombstone* & Sucessor:** Emite um `TombstoneAndSuccessorManifest` co-assinado por limiar para que nós dependentes (roteadores do `Cenário Beta`, fresadoras do `Cenário Alfa`, lousas do `Cenário Gama`) apontem automaticamente para o CID sucessor ou selem o módulo em **Equilíbrio Dormente ("A Assíntota do $\TeX$")**.
+3. **Liquidação no Livro-Contábil da Camada 3 & Liberação do Nó Envolvente:** Encerra canais bilaterais `BCC`, registra o retrato final de Prova de Guarda no Livro-Contábil Termodinâmico, devolve a concessão física `EnvelopingBoundaryLeaseV50` (`cB`, `mW`, `mK`, `mm`) ao hipervisor predial e encaminha o hardware físico à metareciclagem do `Cenário Mi`.
+4. **Desmonte Automático de Provedores na Camada 7 & Zeroização Criptográfica em `< 100 ms`:** Aciona automaticamente as APIs externas da Camada 7 pelo soquete `l6_l7.sock` para destruir instâncias VPS residuais, revogar certificados TLS ACME e encerrar registros de DNS/cobrança ($\Phi_t = \text{R\$ } 0,00$), seguido pela destruição criptográfica em `< 100 ms` das chaves privadas locais no `col-kmsd`.
+
+### 4. O Ciclo de Vida das Intenções Semânticas, Significados e Ontologias
+Enquanto o **Volume Companheiro da Camada 6** ([doc/book_layer6/chapters/02_uniform_semantic_foundation.tex](../../../../doc/book_layer6/chapters/02_uniform_semantic_foundation.tex)) demonstra os invariantes matemáticos estáticos da superfície semântica (o namespace raiz offline `https://w3id.org/collective/v1/`, as tuplas pluralistas de Grafos Nomeados $\mathcal{D}(u_e) = \langle G_{\mathrm{thermo}}, G_{\mathrm{gov}}, G_{\mathrm{dialect}}^{(1..m)}\rangle$, o hash canônico prefixado por comprimento W3C `RDFC-1.0` + `RFC 8785 JCS` e a pureza inteira QUDT de 64 bits sem ponto flutuante), o Cenário Zero governa o **ciclo de vida sociotécnico operacional** pelo qual os significados humanos e ontologias nascem, amadurecem e evoluem ([especificação detalhada](./detailed/01_identities_and_ontologies.md)):
+1. **Emergência do Significado Vernáculo ($G_{\mathrm{dialect}}^{(k)}$):** Comunidades de prática registram conceitos e nuances locais em seu grafo de dialeto sem precisar de autorização central.
+2. **Vinculação Metrológica SHACL & QUDT:** Quando um significado precisa acionar fluxos físicos inter-camadas, a **Lente Estúdio de Ontologias** vincula seus predicados às 13 dimensões SI inteiras canônicas de 64 bits e gera um `sh:NodeShape` W3C declarativo e um `@frame` JSON-LD.
+3. **Verificação Canário de Isomorfismo & Zero Ponto Flutuante:** O `col-commonsd` valida a expansão estrita `@vocab: null`, a equivalência de hash `RDFC-1.0` entre arquiteturas e os invariantes de segurança em $10.000\text{ ticks}$ no `Oasis`.
+4. **Ratificação pelo Grupo de Trabalho & Fixação Offline (`Context_CID`):** Ratificado sob $V_i(t) = 1 + R_i(t)$ e fixado de forma imutável em `/var/lib/collective/ontologies/<Context_CID>` (o **Grafo Ontológico** das Três Bibliotecas Soberanas), com zero consultas HTTP em tempo de execução.
+5. **Compilação Societal Descendente & Descompilação Ascendente de *Semantic Diff*:** Compila leituras determinísticas assinadas para baixo (`L6` $\to$ `L2`) e descompila bloqueios de hardware ou deriva de substrato da Camada 4 para cima (`L4` $\to$ `L6`) em cartões acionáveis de **Diff Semântico**.
+6. **Aliasing Não-Disruptivo & Resolução Histórica Permanente:** Termos evoluídos mapeiam-se para frente via grafos de alias `@context` assinados (`col:supersededByContextCid`), garantindo que arquivos offline de décadas atrás permaneçam perpetuamente legíveis e verificáveis.
+
+### 5. Diretório Modular de Artefatos Detalhados de Engenharia ([`./detailed/`](./detailed/README.md))
+* **[`detailed/01_identities_and_ontologies.md`](./detailed/01_identities_and_ontologies.md):** Progressão de identidades criptográficas (`did:web` $\to$ `did:peer` $\to$ `FROST` / `BBS+`), o Ciclo de Vida Ontológico de 6 etapas, tuplas de Grafos Nomeados e formas `SHACL`.
+* **[`detailed/02_semantic_intents.md`](./detailed/02_semantic_intents.md):** Payloads JSON-LD canônicos sem ponto flutuante e Leituras Determinísticas (*Read-Backs*) para `NodeGenesisIntent`, `NodeEvolutionIntent`, `NodeDecommissionIntent` e `OntologyLifecycleIntent`.
+* **[`detailed/03_ui_ux_and_lenses.md`](./detailed/03_ui_ux_and_lenses.md):** Especificações de UI/UX da Lente HTML5 do Farol de Gênese, Observatório Pareto de Aptidão vs. Dependência, Cerimônia de Descomissionamento Limpo e Estúdio de Ontologias.
+* **[`detailed/04_governance_models.md`](./detailed/04_governance_models.md):** Fórmulas $V_i(t) = 1 + R_i(t)$ na partida a frio da Gênese, compromissos de Evolução, quóruns anti-sabotagem no Descomissionamento e Equilíbrio Dormente.
+* **[`detailed/05_bpmn_workflows.md`](./detailed/05_bpmn_workflows.md):** Fluxos BPMN 2.0 executáveis na Camada 4 e diagramas de estado para Gênese, Evolução, Descomissionamento e Deriva Ontológica.
+* **[`detailed/06_layer7_providers_and_apis.md`](./detailed/06_layer7_providers_and_apis.md):** Catálogo de provedores da Camada 7 (Hetzner/OVH, DNS Cloudflare/Desec, ACME, Diodo Detox GitHub/Nix, Steam/itch.io/Pix BACEN) e contratos de API REST via `l6_l7.sock`.
+
+---
+
+## 8. Vinculação Arquitetural do Conselho Horizonte v3.2 (*A Arquitetura do Tempo Ilimitado* — D1–D8)
 
 | Dimensão Arquitetural | Vinculação Canônica v3.2 para `SCN-ZERO-SOFTWARE` (`zero_software`) |
 | :--- | :--- |
