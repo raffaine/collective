@@ -1,33 +1,33 @@
 # OASIS GAME DESIGN DOCUMENT (GDD)
-**Document Identifier:** `OASIS-GDD-V6.0`  
-**Milestone:** Horizon & Playability Council Ratification (The Horizon & Playability Edition)  
+**Document Identifier:** `OASIS-GDD-V7.0`  
+**Milestone:** The Boundless Time, Multi-Lens & Polycentric Horizon Edition  
 **Classification:** Authoritative Game Design Specification & SITL Shadow Simulator Blueprint  
-**Engine Baseline:** C++20 (`-std=c++20`) / WebGPU (WGSL) / Flecs ECS / UHAI IPC  
-**Status:** Council Approved (Unanimous Consensus Reached)  
-**Date of Enactment:** 2026-10-14  
+**Engine Baseline:** C++20 (`-std=c++20`) / WebGPU (WGSL) / Flecs ECS / 64-Bit Fixed-Point SI UHAI IPC  
+**Status:** Council Approved (Unanimous Horizon Council Consensus Reached)  
+**Date of Enactment:** 2026-11-22  
 
 ---
 
-## Horizon & Playability Council Ratification & Roll
+## Horizon Council Ratification & Roll (V7.0)
 
-This document embodies the synthesized, legally and architecturally binding consensus of the Oasis GDD & Strategic Realignment Council. Building upon `docs/COLLECTIVE_GUIDING_PRINCIPLES.md` and `docs/BOOK_TEAM_DRIFT_REPORT.md`, Version 6.0 establishes **The Six Horizon Playability Pillars**, enforces the **Companion App Interaction Boundary (V2.0 Law)**, codifies strict **Outward-Only Telemetry Demarcation (`QUALITY_SIMULATED = 0x01`)**, and grounds **Scenario Driven Development (SDD)** as the primary cybernetic engine driving emergent gameplay within the Oasis Simulation Layer.
+This document embodies the synthesized, legally and architecturally binding consensus of the Oasis & Sovereign Stack Horizon Council. Building upon `docs/COLLECTIVE_GUIDING_PRINCIPLES.md`, `docs/BOOK_TEAM_DRIFT_REPORT.md`, `docs/COUNCIL_GUIDANCE_OASIS_GDD_AND_BACKLOG.md`, the 8 Boundless-Time Architectural Dialogues, the 25-Scenario Waves A–F (`docs/03_SCENARIOS.md`), and the v3.1 Layer 5 / Layer 6 monographs (`doc/book_layer5/`, `doc/book_layer6/`), Version 7.0 establishes **Dr_Sofia's Boundless Time & Compositional *Montage* as the Ultimate Ludic Objective**, elevates Layer 6 into a **Shared Local Semantic Protocol (`col-commonsd` + `col-gatewayd`) Serving a Constellation of 6 Specialized Application Lenses**, introduces **Polycentric Overlapping Nodes & The Enveloping Node Hypervisor (`node-00:lot402-envelope`) with Two-Speed Layer 5 Jurisprudence**, replaces artificial RPG tech trees with the **3-Tier Hardware Fleet Curve (*Scavenged L7* $\to$ *Right-to-Repair Hybrid* $\to$ *Native Open-Spec*)**, codifies **Open-Source Franchising Across the Three Sovereign Libraries & the 3-Tier Layer 4 BPMN Hardware Adaptation Cascade**, and enforces a **Canonical 64-Bit Fixed-Point SI Core** across all UHAI and L2–L7 boundaries.
 
 ### Council Roll & Formal Ratification Statements
 
-1. **Expert Game Designer (Oasis GDD Council Lead):**  
-   > *"Modern video games have become extractive cognitive pacifiers: Skinner boxes with colored motive bars, god-mode cursors, and sanitized corporate fantasy worlds. Oasis stands as the Shadow Simulator and Cooperative Bioregional Onboarding Engine. By fusing the historical psychological trauma of Dwarf Fortress, the empathetic, indirect agency of The Sims, and the macroscopic infrastructure reclamation of Cities: Skylines onto a local-first WebGPU 3D voxel engine, we build a simulation where every ludic mechanic compiles into real-world stewardship competence. In V6.0, we introduce the Six Horizon Playability Pillars—tactile Spatial Context Menus, Orbital POI Camera kinematics, Psychological Homeostasis ('The Chill Loop'), Temporal Time-Warp controls, Legacy NPC Migration Waves, and the shared `Arcadia (server-01)` MMO mesh synchronized by Mandatory Epoch Milestones. I ratify this V6.0 specification unconditionally as our foundational ludic constitution."*
+1. **Lead Oasis Game Designer & L1b/L6 Gameplay Systems Architect (`oasis-designer`):**  
+   > *"Modern video games have become extractive cognitive pacifiers: Skinner boxes with colored motive bars, god-mode cursors, and artificial RPG tech trees that reward endless clicking over genuine structural liberation. Oasis stands as the Shadow Simulator and Cooperative Bioregional Onboarding Engine. By fusing the historical psychological trauma of Dwarf Fortress, the empathetic, indirect agency of The Sims, and the macroscopic infrastructure reclamation of Cities: Skylines onto a local-first WebGPU 3D voxel engine, we build a simulation where every ludic mechanic compiles into real-world stewardship competence. In V7.0, we define the true victory condition of Oasis: liberating Dr_Sofia (`Founder 01`) from the `$20,000` (`2,000,000 cents`) Legacy Bank & Green Amazon treadmill ($D_t \to 0, \Phi_t \to 0$) into **Boundless Time** and unhurried compositional ***montage*** (**Dormant Equilibrium / 'The TeX Asymptote'**). We replace fake RPG tech trees with authentic 3-tier hardware fleet progression (*Scavenged L7 Friction* $\to$ *Right-to-Repair Hybrid Stewardship* $\to$ *Native Open-Spec Predictive Swaps*), ground **Scenario Zero (`SCN-ZERO-SOFTWARE`)** as a first-class OpenGL/Khronos-style L6 artifact with a real thermal-electric footprint, and decouple L5 institutional nodes from L2 spatial coordinates via the **Enveloping Node Hypervisor**. I ratify this V7.0 specification unconditionally as our foundational ludic constitution."*
 
-2. **Gamer Expert (Dwarf Fortress / The Sims / Cities: Skylines Specialist):**  
-   > *"Gamers possess zero tolerance for fake mechanics or clunky controls. If an agent cannot recover from freezing cold in an insulated room above $18^\circ\text{C}$, if selecting voxel actions requires memorizing arcane keyboard shortcuts instead of tactile right-click spatial menus, or if 3D navigation lacks a true Point-of-Interest Arcball camera, playability suffers. In V6.0, we pair our 64-byte bounded Dwarf Fortress psychology, Sims-style indirect intention queues, and Successive Over-Relaxation (SOR) electrical physics with the 'Chill Loop' recovery systems, involuntary 100% Stress Burnout states, Legacy NPC assimilation waves, and $1\times\text{–}100\times$ Time Warp. Players will experience authentic emergent drama with razor-sharp strategy UX. I ratify this document with utmost enthusiasm."*
+2. **Oasis Product Manager & Scenario Progression Lead (`oasis-pm`):**  
+   > *"Gamers possess zero tolerance for fake mechanics, clunky controls, or drift between documentation and the playable executable. In V7.0, we reconcile our Phase 3B / Pillar 9 live implementation—universal `[ 👁️ Look ]` and `[ 🔍 Inspect (Walk & Observe) ]` affordances, the 1-to-5 Qualitative Biological Feel Strip, matter-phase hauling physics (`LIQUID`, `GRANULAR_PARTICULATE`, `DISCRETE_SOLID`), the `$20,000` Legacy Bank checking reserve with autonomous 12h Green Amazon grocery drain, dynamic 3-role BPMN child-workflow spawning, and degraded suburban topsoil restoration—directly with our 25 canonical MVS scenarios across Waves A–F and Convivial Maturity Stages 1A, 1B, 2, and 3. Players experience authentic emergent drama from Day-1 Lot 402 solo genesis ($N=1$) to dyadic garage split ($N=2$) and neighborhood scale ($N \gg 2$, safety crossover $N > R + 2$). I ratify this document with utmost enthusiasm."*
 
-3. **Sovereign Stack Specialist:**  
-   > *"The boundary between simulation and bare-metal reality must remain sacred and unmistakable. In full alignment with `docs/BOOK_TEAM_DRIFT_REPORT.md`, V6.0 eradicates any narrative ambiguity: Oasis is strictly an outward producer of `QUALITY_SIMULATED (0x01)` telemetry into the Sovereign Stack for Software-In-The-Loop (SITL) stress-testing, and never ingests live physical telemetry to recalibrate the simulator. Furthermore, V6.0 ratifies the V2.0 Companion App Interaction Boundary Law: Layer 1 (Oasis Desktop) governs all 3D spatial actuation and voxel designations, whereas Layer 6 (Mobile Companion App via `col-gatewayd`) serves as the exclusive Agora/societal interface following the `L6 -> L5 -> L4 -> [yield] -> L5 -> L6 -> L7` Intent U-Turn, with Layers 2–5 and 7 acting strictly as read-only cybernetic diagnostics. I ratify this specification unconditionally."*
+3. **Senior Sovereign Stack Architect (`stack-architect`) & Sovereign Stack PM (`stack-pm-eng`):**  
+   > *"The boundary between simulation and bare-metal reality, and the strict 7-layer adjacency invariant across all 9 native POSIX daemons (`col-telemetryd`, `col-meshd`, `col-storaged`, `col-execd`, `col-kmsd`, `col-commonsd`, `col-adversaryd`, `col-gatewayd`, and `col-swarmd`), must remain sacred. V7.0 codifies that Layers 4 (`col-execd`) and 5 (`col-kmsd`) are strictly computational cybernetic execution engines, while Layer 6 (`col-commonsd` + `col-gatewayd`) acts as the societal compiler downward (`L6 -> L5 -> L4 -> L3 -> L2 -> L1`) and the Semantic Diff decompiler upward (`L1 -> L2 -> L3 -> L4 -> L5 -> L6`). It enforces the Unified Node Voting Formula $V_i(t) = 1 + R_i(t)$ (`10,000 bp + R_{i,bp}(t)`), the Dual-Loop Bakery separation between node membership ($N_s$) and anonymous consumer appetite ($N_p$) via ZK-stripped L6 $\to$ L5 $\to$ L4 $\to$ L3 demand vectors, and a 100% IEEE-754 float-free 64-bit fixed-point SI core (`uJ`, `mW`, `mK`, `mg`, `mL`, `mm`, `bp`, `cB`, `ms`, `cents`). I ratify this specification unconditionally."*
 
-4. **Oasis C++ Engine Architect:**  
-   > *"Our technical commitments are absolute. The Oasis engine operates within a strict 256.00 MB WASM linear memory partition with zero heap allocations on the simulation tick. Rendering is executed by an Amanatides & Woo 3D DDA compute raymarcher in WebGPU WGSL at a locked 60 FPS ($< 10.60\text{ ms}$ frame budget), now completely decoupled from the variable simulation timestep ($\Delta t_{\text{sim}}$) to support $1\times$, $10\times$, and $100\times$ Time Warp with deterministic log throttling. DDA raycasting directly powers our dynamic POI Orbital Camera and Spatial Context Menu evaluator, while Sprint 9 Temporal `FlowContract` ring buffers and Mandatory Milestone Epoch barriers keep multi-node `Arcadia (server-01)` state causally consistent. I ratify this specification."*
+4. **Senior Oasis C++ Engine & Companion Architect (`oasis-senior-eng`):**  
+   > *"Our technical commitments are absolute. The Oasis engine operates within a strict 256.00 MB WASM linear memory partition with zero heap allocations on the simulation tick and fixed-point SI structs across the UHAI ring buffer. Rendering is executed by an Amanatides & Woo 3D DDA compute raymarcher in WebGPU WGSL at a locked 60 FPS ($< 10.60\text{ ms}$ frame budget), decoupled from the variable simulation timestep ($\Delta t_{\text{sim}}$) to support $1\times$, $10\times$, and $100\times$ Time Warp. On the Layer 6 boundary (`TLS 1.3 HTTPS/WSS :8443, VLAN 30`), we retire the monolithic 4-tab web UI in favor of a Shared Local Layer 6 Semantic Daemon serving a constellation of six specialized Application Lenses (*The Pantry*, *The Workshop / Tool Crib*, *The Bakery / Communal Hearth*, *The Enveloping Node Hypervisor Lens*, *Scenario Zero Forge Studio*, and the *Green Amazon & Legacy Bank L7 Carapace Wrapper*). I ratify this specification."*
 
-5. **Quality Engineer (Automation & Gatekeeper):**  
-   > *"An unverified design is merely wishful thinking. This V6.0 GDD enforces Six Inviolable Quality Gates (G1 through G6) spanning thermodynamic conservation, offline local-first resilience, Byzantine and Sybil immunity, psychological homeostasis & anti-burnout recovery, cooperative bioregional pedagogical equivalence, and outward-only `0x01` hardware airgap isolation. All 24 canonical MVS scenarios and all 6 Horizon Playability Pillars must pass automated headless simulation harnesses before feature completion is declared. I ratify this specification."*
+5. **Scenario Steward & Quality Engineering Gatekeeper (`scenario-steward`):**  
+   > *"An unverified design is merely wishful thinking. This V7.0 GDD enforces Six Inviolable Quality Gates (G1 through G6) and Six Cross-Cutting Invariants (`CCI-1` through `CCI-6`) spanning thermodynamic conservation in 64-bit fixed-point SI units, offline local-first resilience, Byzantine/Sybil immunity with Fault-Before-Malice jurisprudence, psychological homeostasis & anti-burnout recovery toward Boundless Time, cooperative bioregional pedagogical equivalence across all 25 canonical scenarios (`SCN-ZERO-SOFTWARE` through `SCN-OMEGA-DECOUPLING`), and outward-only `0x01` hardware airgap isolation. I ratify this specification."*
 
 ---
 
@@ -35,18 +35,19 @@ This document embodies the synthesized, legally and architecturally binding cons
 
 ```
 ════════════════════════════════════════════════════════════════════════════════════════
-                      HORIZON & PLAYABILITY COUNCIL (V6.0)
+                OASIS & SOVEREIGN STACK HORIZON COUNCIL (V7.0)
                                 RATIFICATION LOG
 ════════════════════════════════════════════════════════════════════════════════════════
-[VOTE] Expert Game Designer (Lead)     : AYE (Unconditional)
-[VOTE] Gamer Expert (DF/Sims/Cities)   : AYE (Unconditional)
-[VOTE] Sovereign Stack Specialist      : AYE (Unconditional)
-[VOTE] Oasis C++ Engine Architect      : AYE (Unconditional)
-[VOTE] Quality Engineer                : AYE (Unconditional)
+[VOTE] Lead Oasis Game Designer (`oasis-designer`)       : AYE (Unconditional)
+[VOTE] Oasis Product Manager (`oasis-pm`)                : AYE (Unconditional)
+[VOTE] Senior Oasis Engine Architect (`oasis-senior-eng`): AYE (Unconditional)
+[VOTE] Senior Sovereign Stack Architect (`stack-architect`): AYE (Unconditional)
+[VOTE] Sovereign Stack PM (`stack-pm-eng`)               : AYE (Unconditional)
+[VOTE] Scenario Steward & QE (`scenario-steward`)        : AYE (Unconditional)
 
 STATUS: Unanimous Consensus Reached
-DATE: 2026-10-14T23:30:00Z
-ACTION: ENACTED AS CANONICAL GAME DESIGN SPECIFICATION (V6.0 — HORIZON EDITION)
+DATE: 2026-11-22T00:00:00Z
+ACTION: ENACTED AS CANONICAL GAME DESIGN SPECIFICATION (V7.0 — BOUNDLESS TIME EDITION)
 ════════════════════════════════════════════════════════════════════════════════════════
 ```
 
@@ -54,71 +55,82 @@ ACTION: ENACTED AS CANONICAL GAME DESIGN SPECIFICATION (V6.0 — HORIZON EDITION
 
 ## 1. Executive Vision & Foundational Philosophy
 
-### 1.1. The Shadow Simulator & Cooperative Bioregional Onboarding Engine
-Oasis is not an escapist digital distraction, an idle clicker, or an idealized greenfield sandbox. It is the **Shadow Simulator** and **Cooperative Bioregional Onboarding Engine** for physical-world sovereign resilience.
+### 1.1. The Shadow Simulator, Cooperative Bioregional Onboarding & The Architecture of Boundless Time
+Oasis is not an escapist digital distraction, an idle clicker, or an idealized greenfield sandbox. It is the **Shadow Simulator** and **Cooperative Bioregional Onboarding Engine** for physical-world sovereign resilience—engineered to demonstrate how cooperative cybernetic stewardship liberates human beings from legacy economic precarity into **Boundless Time** and creative ***montage***.
 
 Modern game design reinforces comfortable, detached fallacies that disarm the human intellect:
 * **The Sims Fallacy (Mechanical Puppetry):** Human consciousness is reduced to six colored motive bars. Grief, existential terror, and community betrayal are instantly remedied by thirty seconds of microwave pizza or a television program. Characters have no historical memory, no lived trauma, and no ethical conviction.
 * **The Cities: Skylines Fallacy (The Magic Greenfield):** Settlements sprout ex nihilo upon pristine, virgin greenfields. Infinite electrical power and pure potable water flow from the edges of the map in exchange for abstract fiat currency, supported by a benevolent, invisible municipal state.
-* **The Colony Sim Fallacy (The Authoritarian God-Cursor):** In titles like *RimWorld* or *Banished*, the player is an omnipotent floating despot. A single click forces an exhausted, freezing mortal pawn to march into lethal hypothermia, industrial radiation, or suicidal combat without friction, moral hesitation, or psychological collapse.
+* **The Colony Sim Fallacy (The Authoritarian God-Cursor & Fake RPG Tech Tree):** In titles like *RimWorld* or *Banished*, the player is an omnipotent floating despot clicking through arbitrary "+10% Crafting Speed" RPG tech trees. A single click forces an exhausted, freezing mortal pawn to march into lethal hypothermia, industrial radiation, or suicidal combat without friction, moral hesitation, or psychological collapse.
 
-Oasis rejects every one of these fallacies. The real Anthropocene offers no pristine greenfield, no infallible municipal utility, and no obedient digital pawns. Humanity exists within the aging, fragile infrastructure of late-stage industrial civilization: cracked suburban asphalt, overloaded 12kV distribution lines, decaying cast-iron water mains, rigid municipal zoning codes, and volatile inflationary fiat tariffs.
+Oasis rejects every one of these fallacies. The real Anthropocene offers no pristine greenfield, no infallible municipal utility, and no obedient digital pawns. Humanity exists within the aging, fragile infrastructure of late-stage industrial civilization: cracked suburban asphalt, compacted clay subsoil stripped of organic topsoil by mid-century housing development earthworks, rigid municipal zoning codes, and volatile inflationary fiat tariffs.
 
 Oasis simulates the authentic, gritty, and exhilarating physics of **cooperative bioregional sovereignty**:
-1. **Metabolic Scavenging & Infrastructure Reclamation:** You do not begin with an off-grid permaculture haven; you start as an economically vulnerable enclave **structurally bridging and reclaiming** materials and utility flows from aging legacy infrastructure while building regenerative capacity.
-2. **Embodied Indirect Stewardship:** You do not command obedient pawns; you guide **Founder 01**, a mortal human steward with circadian fatigue, thermal homeostasis needs, ethical convictions, and an emergent psychological inner life, who must later welcome and assimilate **Migration Waves** of stressed Legacy NPCs.
-3. **Progressive Autarky & Voluntary Mesh Federation:** You do not win through imperial map painting; you systematically **achieve thermodynamic autarky**, regenerate depleted soil, form local Web-of-Trust mutual-credit circles, and voluntarily federate with peers across shared virtual landscapes like **`Arcadia (server-01)`**.
+1. **Grounded Lot 402 Macro Infrastructure Reclamation & Salvage Bridging:** You do not begin with an off-grid permaculture haven; you start as **Dr_Sofia (`Founder 01`)**, a recently laid-off systems engineer in a single-family suburban parcel (**Lot 402**) holding a finite **`$20,000.00` (`2,000,000` integer USD cents) Legacy Bank Checking Reserve (`BANK-LOT402-CHECKING`)** that drains every 12 simulated hours via automated **Green Amazon** grocery deliveries and municipal utility tariffs. You systematically reclaim physical space, salvage and retrofit consumer hardware, build keyline rainwater swales, regenerate degraded subsoil into living fungal loam, and construct microgrid autonomy.
+2. **Embodied Indirect Stewardship:** You do not command obedient pawns; you guide **Founder 01**, a mortal human steward with circadian fatigue, thermal homeostasis needs, epistemic agronomic learning curves, ethical convictions, and an emergent psychological inner life, who must later welcome and assimilate **Migration Waves** of stressed Legacy NPCs (`R6 -> R3 -> R1`).
+3. **The Ultimate Ludic Objective — Boundless Time, Dormant Equilibrium ("The TeX Asymptote") & Compositional *Montage*:** You do not win through imperial map painting or infinite GDP growth. As Lot 402's **Dependency Ratio ($D_t \in [0, 10{,}000\,\mathrm{bp}]$)** and **Monthly Fiat Burn ($\Phi_t$)** approach zero, and its thermodynamic recipes and software artifacts reach mature **Dormant Equilibrium ("The TeX Asymptote")**, routine maintenance becomes brief, predictable, and quiet. This liberates Dr_Sofia's daily circadian budget for unhurried **compositional *montage***—inventing unrequested culinary variations (the **15% creative *montage* reserve**), authoring new open-spec blueprints, mentoring apprentices, or resting in zero-telemetry privacy ($R_0$).
+4. **Progressive Autarky & Voluntary Mesh Federation:** From a single polycentric parcel ($N=1$) to a dyadic garage split ($N=2$) and neighborhood commons ($N \gg 2$), local nodes form Web-of-Trust mutual-credit circles and voluntarily federate with peers across shared virtual landscapes like **`Arcadia (server-01)`**.
 
-Every gameplay system in Oasis acts as a **cybernetic compiler**: player mastery over insulated room envelopes, rocket mass heaters, photovoltaic charge controllers, keyline swales, biochar filtration, and horizontal governance mirrors the exact engineering blueprints required to steward autonomous physical nodes in the real world.
+Every gameplay system in Oasis acts as a **cybernetic compiler**: player mastery over insulated room envelopes, rocket mass heaters, photovoltaic charge controllers, keyline swales, biochar filtration, open-spec hardware retrofits, and horizontal governance mirrors the exact engineering blueprints required to steward autonomous physical nodes in the real world.
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────────────────────────┐
 │                                 THE FOUR HERITAGE PILLARS OF OASIS                               │
 ├────────────────────────────────┬────────────────────────────────┬────────────────────────────────┤
-│ D1: Dwarf Fortress Psychology  │ D2: The Sims Indirect Founder  │ D3: Metabolic Reclamation      │
-│ - 64-byte bounded ECS state    │ - Mortal Founder 01 embodiment │ - 12kV utility bridging        │
-│ - 32-slot episodic memory ring │ - Spatial Designator menus     │ - Ductile iron water tapping   │
-│ - Big-Five facets & 8 Values   │ - Chill Loop & 100% Burnout    │ - Urbanite & rebar quarrying   │
-│ - Lyapunov stress homeostasis  │ - Logistic moral rejection     │ - Suburban, Urban & Eco biomes │
-│ - Breakdowns & Strange Moods   │ - Legacy NPC Wave assimilation │ - Dependent -> Sovereign arc   │
+│ D1: Dwarf Fortress Psychology  │ D2: The Sims Indirect Founder  │ D3: Grounded Lot 402 Salvage   │
+│ - 64-byte bounded ECS state    │ - Mortal Founder 01 (Dr_Sofia) │ - $20k Legacy Bank runway      │
+│ - 32-slot episodic memory ring │ - Spatial Designator menus     │ - 3-Tier Hardware Fleet Curve  │
+│ - Big-Five facets & 8 Values   │ - Chill Loop & 100% Burnout    │ - Degraded subsoil restoration │
+│ - Lyapunov stress homeostasis  │ - Logistic moral rejection     │ - Urbanite & greywater loops   │
+│ - Breakdowns & Strange Moods   │ - Boundless Time & Montage     │ - Dependent -> Sovereign arc   │
 ├────────────────────────────────┴────────────────────────────────┴────────────────────────────────┤
-│ D4: Sovereign Stack Multiplayer, Temporal Flow Contracts & Stochastic Boundary Interface         │
+│ D4: Sovereign Stack Multiplayer, Multi-Lens L6 Protocol & Stochastic Boundary Interface          │
 │ - Local-first deterministic simulation scaling to voluntary MMO (`Arcadia server-01`)            │
-│ - Mandatory Milestone (End-of-Month Epoch Sync) resolving 1x–100x Time-Warp relativity           │
-│ - Stochastic Boundary Interface: Good-faith DES (`col-adversaryd`) inhomogeneous Poisson shocks  │
-│ - 3 Attenuation Pillars: Physical autarky, social NPC integration, cryptographic mesh proximity  │
+│ - 9 Native POSIX Daemons (`col-telemetryd`..`col-swarmd`) with 64-bit Fixed-Point SI UHAI Core   │
+│ - Layer 6 as Local Semantic Protocol serving 6 Specialized Lenses (Pantry, Workshop, Hearth...)  │
+│ - Polycentric Enveloping Node Hypervisor (`node-00:lot402-envelope`) & Two-Speed Jurisprudence   │
 │ - Outward-only `QUALITY_SIMULATED (0x01)` telemetry production over UHAI IPC ring buffers        │
 └──────────────────────────────────────────────────────────────────────────────────────────────────┘
 ```
 
-### 1.2. Stafford Beer's Viable System Model (VSM) Synthesis
-As ratified in `docs/COLLECTIVE_GUIDING_PRINCIPLES.md`, Oasis does not exist in isolation. It serves as **System 4 (Intelligence, Simulation, and Adaptation)** within Stafford Beer’s Viable System Model:
+### 1.2. Stafford Beer's Viable System Model (VSM) Synthesis & The 9-Daemon Compiler Boundary
+As ratified in `docs/COLLECTIVE_GUIDING_PRINCIPLES.md` and `docs/COUNCIL_GUIDANCE_OASIS_GDD_AND_BACKLOG.md`, Oasis serves as **System 4 (Intelligence, Simulation, and Adaptation)** within Stafford Beer’s Viable System Model across the **9 native POSIX daemons** of the Sovereign Stack.
+
+Crucially, V7.0 enforces the **Strict 7-Layer Adjacency & Layer 6 Compiler/Decompiler Invariant (`CCI-1`)**:
+* **Layers 4 (`col-execd`) and 5 (`col-kmsd`) are purely computational and cybernetic execution engines**—never human-facing UIs or prose interpreters.
+* **Layer 6 (`col-commonsd` + `col-gatewayd`) is the human-facing semantic protocol and societal compiler:**
+  1. **Downward Compilation (`L6 -> L5 -> L4 -> L3 -> L2 -> L1`):** Layer 6 compiles human-legible JSON-LD blueprints, governance charters, and application lens intents into deterministic Layer 5 policy envelopes (`l5_l6.sock`) and Layer 4 executable BPMN token graphs (`l4_l5.sock`).
+  2. **Upward Semantic Diff Decompilation (`L1 -> L2 -> L3 -> L4 -> L5 -> L6`):** When Layer 4 hits a physical constraint or `[YIELD]` and Layer 5 evaluates a policy boundary breach, Layer 6 decompiles the machine-level exception into a human-legible **Semantic Diff** for presentation inside the active Layer 6 Application Lens.
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────────────────────────┐
-│                         VIABLE SYSTEM MODEL (VSM) CYBERNETIC INTEGRATION                         │
+│                  VIABLE SYSTEM MODEL (VSM) & 9-DAEMON CYBERNETIC INTEGRATION                     │
 ├─────────┬───────────────────────────────┬────────────────────────────────────────────────────────┤
-│ VSM Tier│ Cybernetic Function           │ Concrete Implementation                                │
+│ VSM Tier│ Cybernetic Function           │ Concrete Implementation (9 Native POSIX Daemons)       │
 ├─────────┼───────────────────────────────┼────────────────────────────────────────────────────────┤
-│ System 5│ Identity, Policy & Ethos      │ Sovereign Stack L5 (`col-kmsd` DIDs, BBS+ ZKP policies)│
-│         │ Constitutional Invariants     │ & Layer 6 (`col-commonsd` JSON-LD Constitutions)       │
+│ System 5│ Societal Compiler, Semantic   │ Layer 6 (`col-commonsd` JSON-LD / Semantic Diffs &     │
+│ (Top)   │ Protocol & Constitutional Law │ `col-gatewayd` TLS 1.3 :8443 Multi-Lens HTTP/WSS Hub)  │
+│         ├───────────────────────────────┼────────────────────────────────────────────────────────┤
+│         │ Computational Governance,     │ Layer 5 (`col-kmsd` DIDs, FROST, BBS+ ZKPs, $V_i(t)$,  │
+│         │ Enveloping Hypervisor & Voice │ Enveloping Node Hypervisor, Two-Speed Jurisprudence)   │
 ├─────────┼───────────────────────────────┼────────────────────────────────────────────────────────┤
 │ System 4│ Intelligence & Simulation     │ OASIS ENGINE (Layer 1b Flecs ECS / WebGPU DDA)         │
 │         │ Environmental Exploration     │ Shadow Simulator, Cooperative Bioregional Onboarding,  │
-│         │ Future Shock Rehearsal        │ Outward SITL Stress-Testing, Dynamic Scenario Lab      │
+│         │ Future Shock Rehearsal        │ Outward SITL Stress-Testing, Multi-Agent `col-swarmd`  │
+│         │ & DES Boundary Modeling       │ & Layer 7 (`col-adversaryd` Good-Faith DES Boundary)   │
 ├─────────┼───────────────────────────────┼────────────────────────────────────────────────────────┤
-│ System 3│ Control, Operations & Audit   │ Sovereign Stack L4 Orchestration (`col-execd` BPMN VM) │
-│         │ Internal Resource Balance     │ & Layer 3 Ledger (`col-storaged` PoTW / CRDT)          │
+│ System 3│ Computational Orchestration   │ Layer 4 (`col-execd` Deterministic BPMN VM, 3-Tier     │
+│         │ & Thermodynamic Ledger Audit  │ Hardware Cascade) & Layer 3 (`col-storaged` PoTW/CRDT) │
 ├─────────┼───────────────────────────────┼────────────────────────────────────────────────────────┤
-│ System 2│ Anti-Oscillation & Damping    │ Sovereign Stack L2 Mesh (`col-meshd` Reticulum RNS)    │
-│         │ Coordination Channels         │ & UHAI IPC SPSC Shared Memory Ring Buffer              │
+│ System 2│ Anti-Oscillation & Damping    │ Layer 2 (`col-meshd` Reticulum RNS / RTOS Safety Loop) │
+│         │ Coordination Channels         │ & 64-Bit Fixed-Point SI UHAI SPSC Shared Memory Rings  │
 ├─────────┼───────────────────────────────┼────────────────────────────────────────────────────────┤
-│ System 1│ Operational Autonomous Units  │ Sovereign Stack L1 Physical Plant (`col-telemetryd`)   │
-│         │ Primary Metabolic Work        │ Power Electronics, Sensors, Relays, Batteries          │
+│ System 1│ Operational Autonomous Units  │ Layer 1a Physical Plant (`col-telemetryd`)             │
+│         │ Primary Metabolic Work        │ Power Electronics, Sensors, Relays, Hydronic Loops     │
 └─────────┴───────────────────────────────┴────────────────────────────────────────────────────────┘
 ```
 
-Oasis provides the high-variety exploratory sandbox where catastrophic failure costs zero human lives and zero physical kilowatt-hours. In Oasis, communities stress-test microgrid black-starts, childcare co-op schedules, and mutual-credit clearing networks at $1\times$, $10\times$, and $100\times$ real-time clock speeds. When a governance or engineering policy proves stable in Oasis, it compiles upwards into production daemon configurations for real-world deployment.
+Oasis provides the high-variety exploratory sandbox where catastrophic failure costs zero human lives and zero physical microjoules. In Oasis, communities stress-test microgrid black-starts, dual-loop neighborhood bakeries, and mutual-credit clearing networks at $1\times$, $10\times$, and $100\times$ real-time clock speeds. When a governance or engineering policy proves stable in Oasis, it compiles upwards through the Layer 6 Agora into production daemon configurations for real-world deployment.
 
 ### 1.3. Strict Simulation Demarcation & Outward-Only Telemetry Law (`BOOK_TEAM_DRIFT_REPORT.md` Alignment)
 To prevent narrative and architectural drift between the C++ engine and the broader Sovereign Stack documentation, Oasis enforces three absolute cybernetic demarcation invariants:
@@ -197,222 +209,337 @@ In Oasis, SDD achieves **zero-hardcoded mechanical emergence** via cybernetic pr
 * **Non-Linear Feedback Cascades:** If the micro-foundry (Scenario Theta) runs during a solar deficit, the SOR electrical solver detects low bus voltage, tripping battery under-voltage protection. The kitchen induction cooktop (Scenario Gamma) loses power, delaying dinner. Hungry citizens suffer low focus and negative thoughts, leading to an argument in the evening circle. No single script orchestrated this chain; it emerged naturally from thermodynamic and psychological interdependencies.
 
 ### 2.3. The Upwards Compilation Loop
-When an Oasis player or headless simulation test suite discovers a failure mode—such as a mutual-aid childcare rotation collapsing due to asymmetrical chore distribution (Scenario Delta) or an inverter fire during a black-start (Scenario Upsilon)—the scenario's test harness records the execution trace. 
+When an Oasis player or headless simulation test suite discovers a failure mode—such as a mutual-aid childcare rotation collapsing due to asymmetrical chore distribution (Scenario Delta) or an inverter fault during a black-start (Scenario Upsilon)—the scenario's test harness records the execution trace. 
 
-Because Oasis schemas are byte-compatible with the Sovereign Stack's Layer 4 BPMN VM and Layer 6 JSON-LD intent engines, remediations developed in the game (e.g., adding an automated rotation rebalance token or a 5-minute pre-charge delay) are exported directly into canonical scenario files and deployed to physical edge nodes.
+Because Oasis schemas are byte-compatible with the Sovereign Stack's Layer 4 BPMN VM (`col-execd`) and Layer 6 JSON-LD semantic protocol (`col-commonsd`), remediations developed in the game (e.g., adding an automated rotation rebalance token or a 5-minute pre-charge delay) are exported directly into canonical scenario files and deployed to physical edge nodes.
 
----
+### 2.4. Open-Source Franchising Across the Three Sovereign Libraries & The 3-Tier Layer 4 BPMN Hardware Adaptation Cascade
+In V7.0, players do not unlock progress by clicking through fictional RPG tech trees. Instead, Dr_Sofia accesses the **Three Sovereign Libraries** of the Layer 6 Commons (`col-commonsd`) via content-addressed JSON-LD blueprints (`core/6_intent/blueprints/*.jsonld`):
+1. **The Ontological Graph (`collective:OntologicalGraph`):** Taxonomy of matter phases (`LIQUID`, `GRANULAR_PARTICULATE`, `DISCRETE_SOLID`), cultivars, hardware tools, and safety invariants.
+2. **The Orchestration Registry (`collective:OrchestrationRegistry`):** Parameterized, hierarchical BPMN 2.0 workflows (`core/4_orchestrator/workflows/*.bpmn.json`) with dynamic 3-role child-workflow spawning (`PRIMARY_PRODUCTION`, `INPUT_SOURCING`, `ISSUE_REMEDIATION`).
+3. **The Physics Baseline (`collective:PhysicsBaseline`):** Stoichiometric, Arrhenius biological decay, Bigelow $F_0$ culinary lethality, and thermodynamic exergy bounds expressed strictly in 64-bit fixed-point SI units.
 
-## 3. Comprehensive MVS Scenario Mapping Across the 5 Developmental Acts
+#### Four Modes of Blueprint Instantiation & Stewardship:
+* **Mode 1 — Turnkey Instantiation ("Open-Source Franchising"):** Dr_Sofia pulls a battle-tested community blueprint (e.g., `bp_gamma_stage1_hearth_and_garden.jsonld` or a Dual-Loop Neighborhood Bakery template) and instantiates it on Lot 402 with zero manual scripting.
+* **Mode 2 — Localized Semantic Forking:** When Lot 402's local bioregional conditions differ (e.g., degraded compacted clay subsoil or a smaller induction burner), Dr_Sofia forks the JSON-LD parameter envelope while preserving its parent IPLD lineage (`prov:wasDerivedFrom`).
+* **Mode 3 — Empirical Lineage Ranking (`collective:thermodynamicProof`):** Blueprints in the Layer 6 Agora are ranked not by social media likes, but by cryptographically attested Layer 3 `collective:thermodynamicProof` efficiency vectors ($\mathbf{C}_{\mathrm{prod}}$: verified microjoules, milliliters of water, and somatic labor per unit yield).
+* **Mode 4 — Greenfield Compositional *Montage*:** Once baseline survival is automated ($D_t \to 0$), Dr_Sofia uses her liberated time to compose brand-new blueprints and publish them back to the Sovereign Libraries.
 
-The Minimum Viable Society (MVS) comprises 24 canonical scenarios organized into Five Developmental Acts. Below is the authoritative specification mapping each scenario into its ludic mechanics, Founder affordances, voxel interactions, psychological impacts, and verification gates.
+#### The 3-Tier Layer 4 BPMN Hardware Adaptation Cascade (`AdaptWorkflowToLocalHardware` / `EvaluateBpmnHardwareCascadeV50`):
+When a canonical Layer 6 blueprint is compiled downward (`L6 -> L5 -> L4`), the Layer 4 BPMN VM (`col-execd`) binds abstract workflow activities against the node's actual Layer 2 Digital Twin hardware registry (`ToolTwinCapabilityV50`) using a deterministic **3-Tier Adaptation Cascade** (`BpmnCascadeResolution`):
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────────────────────────┐
-│                             THE 5 DEVELOPMENTAL ACTS OF THE MVS                                  │
+│                 3-TIER LAYER 4 BPMN HARDWARE ADAPTATION CASCADE (`col-execd`)                    │
+├───────────────────────────────┬──────────────────────────────────────────────────────────────────┤
+│ Cascade Tier                  │ Cybernetic Resolution & Gameplay Behavior                        │
+├───────────────────────────────┼──────────────────────────────────────────────────────────────────┤
+│ **Tier 1: SI Parameter**      │ **Automatic Continuous Scaling:** If a recipe requests a         │
+│ **Scaling**                   │ `3,500,000 mW` commercial oven or `10,000 g` dough mixer, but    │
+│ (`SI_PARAMETER_SCALING`)      │ Lot 402 only has a `1,800,000 mW` home oven (`5,000 g` capacity),│
+│                               │ `col-execd` automatically splits the batch into $2 \times 5\text{ kg}$ │
+│                               │ sub-batches and integrates heating curves to the exact Bigelow   │
+│                               │ lethality integral ($F_0 \ge 347{,}150\,\mathrm{mK}$).            │
+├───────────────────────────────┼──────────────────────────────────────────────────────────────────┤
+│ **Tier 2: Macro-Activity**    │ **Sub-Graph Substitution:** If an automated actuator (e.g., an   │
+│ **Substitution**              │ electric dough kneader or automatic irrigation valve) is absent, │
+│ (`MACRO_ACTIVITY_SUBSTITUTION`│ `col-execd` substitutes a human somatic sub-graph (`ManualKnead` │
+│ )                             │ or `HaulWateringCan`), routing a task token to Dr_Sofia with     │
+│                               │ explicit somatic caloric (`kcal`) and time costs.                │
+├───────────────────────────────┼──────────────────────────────────────────────────────────────────┤
+│ **Tier 3: True-Constraint**   │ **Safety Invariant Hard-Block (`[YIELD]`):** If a physical or    │
+│ **Hard-Block**                │ constitutional invariant cannot be met (e.g., thermal ceiling    │
+│ (`TRUE_CONSTRAINT_HARD_BLOCK`)│ $< 347{,}150\,\mathrm{mK}$ for sterilization, missing precursor,  │
+│                               │ or acoustic lease $> 420\,\mathrm{cB}$ during quiet hours), L4   │
+│                               │ halts the token and emits an `UpwardYieldPacket` (`L4 -> L5 ->   │
+│                               │ L6`), decompiled by Layer 6 into a human-legible **Semantic      │
+│                               │ Diff** offering procurement, schedule shifting, or retrofit.     │
+└───────────────────────────────┴──────────────────────────────────────────────────────────────────┘
+```
+
+> **Canonical 64-Bit Fixed-Point SI Core vs. Layer 6 Unit Localization (`CCI-6`):** Internally across Layers 2–5 and the UHAI ring buffer, all quantities are strictly 64-bit/32-bit fixed-point SI integers (`uJ`, `mW`, `mK`, `mg`, `mL`, `mm`, `bp`, `cB`, `ms`, `cents`) with **zero IEEE-754 floating-point operations**. Human-friendly customary or metric display units (`°C`, `°F`, `cups`, `grams`, `kWh`, `dBA`) exist **exclusively** as a presentation transform inside Layer 6 Application Lenses.
+
+### 2.5. Emergent Progression Without Fake Tech Trees — The 3-Tier Hardware Fleet Curve
+Oasis contains **zero artificial tech-tree lockouts**. All blueprints exist in the Layer 6 Sovereign Libraries from Day 1. Progression emerges physically and economically from transitioning Lot 402's hardware out of the `$20,000` (`2,000,000 cents`) Legacy Bank reserve across the **3-Tier Hardware Fleet Curve** (`HardwareFleetTier`):
+
+```
+┌──────────────────────────────────────────────────────────────────────────────────────────────────┐
+│               THE 3-TIER HARDWARE FLEET PROGRESSION CURVE (`HardwareFleetTier`)                  │
+├───────────────────────────┬──────────────────────────────────────────────────────────────────────┤
+│ Hardware Fleet Tier       │ Physical Characteristics, Friction Penalties & Liberation Mechanics  │
+├───────────────────────────┼──────────────────────────────────────────────────────────────────────┤
+│ **Tier 1: Scavenged L7**  │ **Proprietary Consumer Appliances (`SCAVENGED_L7_SHIMMED`):**        │
+│ **Fleet**                 │ Cheap upfront from Green Amazon, but inflicts **4 Structural         │
+│ (Day-1 Suburban Baseline) │ Friction Penalties**:                                                │
+│                           │ 1. *Parasitic L2 Shims (`ParasiticShimOverhead`):* Smart-plug relays │
+│                           │    draw continuous vampire standby watts (`15,000–45,000 mW`).       │
+│                           │ 2. *Blind Hard-Blocks (`BlindWearHardBlock`):* Opaque firmware lacks │
+│                           │    internal wear sensors; units fail mid-batch without warning,      │
+│                           │    triggering sudden L4 `[YIELD]` halts and batch spoilage risk.     │
+│                           │ 3. *L7 Fiat Tribute Escalation (`L7TributeEscalation`):* Proprietary │
+│                           │    replacement cartridges/seals cost inflated USD cents (`col-       │
+│                           │    adversaryd` DES supply inflation).                                │
+│                           │ 4. *L3 ERC Scrap Penalties (`ErcScrapPenalty`):* Non-recyclable      │
+│                           │    glued assemblies carry high Ecological Replacement Cost (`ERC`).  │
+├───────────────────────────┼──────────────────────────────────────────────────────────────────────┤
+│ **Tier 2: Right-to-Repair**│ **Open-Controller & Printable Adapter Retrofits (`RIGHT_TO_REPAIR_   │
+│ **Hybrid Fleet**          │ HYBRID`):** At the Garage Maker Bench (`node-02:garage-fab`),        │
+│ (Mid-Game Transition)     │ Dr_Sofia fabricates **Right-to-Repair Retrofit Kits** (`RetrofitKit  │
+│                           │ Artifact` / `ProofOfStewardshipRetrofitRecordV50`): replacing closed │
+│                           │ PCBs with open ESP32/RISC-V RTOS boards and 3D-printing metric       │
+│                           │ gasket adapters. Eliminates vampire shim overhead, exposes acoustic/ │
+│                           │ thermal wear telemetry to *The Workshop* lens, and mints **Layer 3   │
+│                           │ Proof of Stewardship (`PoTW`)** reputation ($R_i(t)$).               │
+├───────────────────────────┼──────────────────────────────────────────────────────────────────────┤
+│ **Tier 3: Native Open-**  │ **Modular Open-Spec Collective Hardware (`NATIVE_OPEN_SPEC`):**      │
+│ **Spec Collective Fleet** │ Built from modular aluminum extrusions, standard metric bearings,    │
+│ (Boundless Time Horizon)  │ and native Layer 2 CAN-FD / Reticulum transceivers. Enables          │
+│                           │ **Predictive 5-Minute Maker Bench Swaps** before failure occurs and  │
+│                           │ achieves **Zero-Stat UI Liberation**: once a machine is open-spec    │
+│                           │ and healthy, its telemetry disappears from Dr_Sofia's daily screen   │
+│                           │ into silent autonomous operation (**"The TeX Asymptote"**).          │
+└───────────────────────────┴──────────────────────────────────────────────────────────────────────┘
+```
+
+---
+
+## 3. Comprehensive 25-Scenario MVS Mapping Across 6 Waves (Waves A–F), 4 Maturity Stages & 5 Developmental Acts
+
+Aligned with `docs/03_SCENARIOS.md`, the Minimum Viable Society (MVS) comprises **25 canonical scenarios** (`SCN-ZERO-SOFTWARE` plus `SCN-ALPHA-FAB` through `SCN-OMEGA-DECOUPLING`) organized across **Six Horizontal Waves (Waves A–F)**, **Four Convivial Maturity Stages (Stage 1A Solo $N=1$, Stage 1B Dyad $N=2$, Stage 2 Community $N \gg 2$, Stage 3 Bioregional Mesh)**, and **Five Developmental Acts**. Below is the authoritative specification mapping each scenario into its ludic mechanics, Founder affordances, voxel interactions, psychological impacts, and verification gates.
+
+```
+┌──────────────────────────────────────────────────────────────────────────────────────────────────┐
+│           THE 25 CANONICAL MVS SCENARIOS: 6 HORIZONTAL WAVES & 5 DEVELOPMENTAL ACTS              │
 ├──────────────────────────────────────────────────────────────────────────────────────────────────┤
-│ ACT I: METABOLIC FOUNDATION (Scenarios 1–4)                                                      │
-│ Tools, transport, caloric nourishment, and generational care. Survival baseline.                 │
+│ ACT 0 / WAVE A: AUTOPOIETIC KERNEL, SOLO GENESIS ($N=1$) & METABOLIC HEARTH                      │
+│ - `SCN-ZERO-SOFTWARE` (`zero_software/README.md`)  : Khronos-style L6 Software & Thermal Compute │
+│ - `SCN-TAU-GENESIS`   (`tau_genesis/README.md`)    : Lot 402 Day-1 Genesis & $20k Runway         │
+│ - `SCN-GAMMA-KITCHEN` (`gamma_kitchen/README.md`)  : Dual-Loop Bakery, Pantry & Keyline Garden   │
+│ - `SCN-SIGMA-BURNOUT` (`sigma_burnout/README.md`)  : Maintenance Commons & Boundless Time        │
 ├──────────────────────────────────────────────────────────────────────────────────────────────────┤
-│ ACT II: SPATIAL & CULTURAL CONTINUITY (Scenarios 5–11)                                           │
-│ Workplaces, lodging, forestry, metallurgy, decentralized science, education, and the arts.       │
+│ ACT I (WAVES B–C): METABOLIC FOUNDATION & DYADIC SPLIT ($N=2$) (Scenarios 1–4)                   │
+│ Tools (`SCN-ALPHA-FAB`), transit (`SCN-BETA-TRANSIT`), nourishment (`SCN-GAMMA-KITCHEN`),        │
+│ and generational childcare (`SCN-DELTA-CHILDCARE`).                                              │
 ├──────────────────────────────────────────────────────────────────────────────────────────────────┤
-│ ACT III: MATERIAL CLOSURE & CIRCULARITY (Scenarios 12–16)                                        │
-│ Pyrolysis/biochar, circular textiles, architecture, kinship security, and sovereign guilds.     │
+│ ACT II (WAVES C–D): SPATIAL & CULTURAL CONTINUITY ($N \gg 2$) (Scenarios 5–11)                   │
+│ Workplaces (`SCN-EPSILON-COWORKING`), lodging (`SCN-ZETA-LODGING`), forestry (`SCN-ETA-COPPICE`),│
+│ metallurgy (`SCN-THETA-FOUNDRY`), science (`SCN-IOTA-EPISTEMIC`), apprenticeship (`SCN-KAPPA`),  │
+│ and acoustic culture (`SCN-LAMBDA-CULTURAL`).                                                    │
 ├──────────────────────────────────────────────────────────────────────────────────────────────────┤
-│ ACT IV: HUMAN FABRIC & CARE (Scenarios 17–21)                                                    │
-│ Maintenance commons, steward genesis, eldercare, paramedic response, and restorative justice.   │
+│ ACT III (WAVES D–E): MATERIAL CLOSURE & CIRCULARITY (Scenarios 12–16)                            │
+│ Biochar (`SCN-MU-EXTRACTION`), textiles (`SCN-NU-FASHION`), architecture (`SCN-XI-ARCHITECTURE`),│
+│ Fault-Before-Malice kinship rings (`SCN-OMICRON-KINSHIP`), and sovereign guilds (`SCN-PI-GUILD`).│
 ├──────────────────────────────────────────────────────────────────────────────────────────────────┤
-│ ACT V: SHOCKS, RESILIENCE & DECOUPLING (Scenarios 22–24)                                         │
-│ Adversarial defense, ecological black-start shocks, and terminal decoupling singularity.         │
+│ ACT IV (WAVE E): HUMAN FABRIC & CARE (Scenarios 17–21)                                           │
+│ Anti-burnout (`SCN-SIGMA-BURNOUT`), steward genesis (`SCN-TAU-GENESIS`), eldercare (`SCN-PHI`),  │
+│ paramedic mesh (`SCN-CHI-PARAMEDIC`), and restorative justice (`SCN-PSI-MEDIATION`).             │
+├──────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ ACT V (WAVE F): SHOCKS, RESILIENCE & DECOUPLING SINGULARITY (Scenarios 22–24)                    │
+│ Regulatory defense (`SCN-RHO-ADVERSARIAL`), black-start shock (`SCN-UPSILON-SHOCK`), and         │
+│ terminal decoupling singularity (`SCN-OMEGA-DECOUPLING`).                                        │
 └──────────────────────────────────────────────────────────────────────────────────────────────────┘
 ```
 
-### 3.1. Act I: Metabolic Foundation
+### 3.0. Act 0 / Wave A: Autopoietic Software Kernel & OpenGL/Khronos Governance
 
-#### Scenario 1: `alpha_fabrication.md` (`SCN-ALPHA-FAB`) — Distributed Physical Fabrication
-* **Ludic Mechanics:** Scavenging raw PETG and aluminum scrap; managing shared 3D printer queues and CNC router toolwear; calibrating print beds to prevent spaghetti failures.
-* **Founder Affordances:** `[Calibrate Nozzle]`, `[Slice Blueprint]`, `[Pick Up Tool from Locker]`, `[Service Linear Rails]`.
-* **Voxel Interactions:** Voxel `material_id = 15` (`FAB_NODE`) and `16` (`FILAMENT_SPOOL`). Extruder heats adjacent air voxels ($+15^\circ\text{C}$ in $1\text{ dm}$ radius).
-* **DF Psychology:** Crafting a masterwork tool grants $+30$ Mood (`THOUGHT_CRAFTED_MASTERWORK`); printer nozzle clogging triggers $+15$ Stress and frustration thoughts.
-* **Test Gates:** **G1 (Thermo):** Extrusion energy balances within $\pm 10\%$ of thermodynamic melt enthalpy. **G5 (Onboarding):** Stripe-funded filament purchase compiles to local mesh bounty.
+#### Scenario 0: `zero_software/README.md` (`SCN-ZERO-SOFTWARE`) — Autopoietic Software & Hardware Commons ("The Khronos Loop")
+* **Ludic Mechanics:** Governed not as an anarchic commit stream, but on the **OpenGL / Khronos Group Working-Group Model**: software packages, firmware images, and JSON-LD blueprints are first-class **Layer 6 Commons Artifacts (`SoftwareAgoraPackageManifest`)** accessible via the **Scenario Zero Forge Studio Lens** (`lens:zero.forge.v1`, `/api/l6/v1/scenario-zero`). Executing a hermetic build or running the 9-daemon stack inside Oasis has a **mild, physically grounded Layer 1/Layer 2 thermal-electric footprint**: `arch.homelab_cad_workstation` (`65,000 mW` idle $\to$ `350,000 mW` compile load) and `arch.sovereign_node_rack` (`180,000 mW` continuous, recovering $\ge 8{,}000\,\mathrm{bp}$ [$80\%$] of waste Joule heat into Lot 402's domestic hydronic pre-heat loop). Follows a **5-Phase L4–L6 BPMN Lifecycle**: (1) *Working-Group RFC & Spec Draft*, (2) *Hermetic 3-Architecture Build (`x86_64`, `ARM64`, `RISC-V`)*, (3) *10,000-Tick Oasis Shadow Canary Soak*, (4) *Layer 5 FROST Quorum Ratification*, and (5) *Dormant Equilibrium ("The TeX Asymptote") & Substrate-Drift Wake-Up*.
+* **Reputational Entropy ($\lambda$) & "The TeX Asymptote":** Software and culinary recipes are not forced to churn forever. When a module reaches near-zero defect maturity (**"The TeX Asymptote"**), active maintenance commits stop, and the author's operational domain reputation $R_{i,\mathrm{code}}(t)$ naturally decays under exponential half-life $\tau_{1/2}$ ($\frac{dR_i}{dt} = -\lambda R_i + \eta \dot{W}_{\mathrm{verified}}$) back toward the **non-decaying civic baseline $V_i(t) = 1 + R_i(t) \to 1.0$ (`10,000 bp`)**—preventing permanent technocratic oligarchy while preserving the author's immortal IPLD provenance. When an upstream hardware or kernel change triggers **Substrate Drift**, `col-execd` emits a `TRUE_CONSTRAINT_HARD_BLOCK` yield that Layer 6 decompiles into a **Substrate-Drift Wake-Up Semantic Diff**, re-opening the Working Group to earn fresh $R_i(t)$.
+* **Founder Affordances:** `[👁️ Look]`, `[🔍 Inspect (Walk & Observe)]`, `[Draft Working-Group RFC]`, `[Run Hermetic 3-Arch Build]`, `[Launch 10,000-Tick Oasis Canary Soak]`, `[Couple Rack Hydronic Heat Exchanger]`.
+* **Voxel Interactions:** `arch.sovereign_node_rack` and `arch.homelab_cad_workstation` warm adjacent indoor air and hydronic pipe voxels while remaining under the bedroom `< 380 cB` ($38\,\text{dBA}$) nocturnal acoustic envelope.
+* **DF Psychology:** Passing a 10,000-tick canary soak after a Substrate-Drift wake-up grants $+45$ Mood (`THOUGHT_IMMORTAL_KERNEL_CONVERGENCE`); compiler deadlocks under sleep deprivation drain Focus.
+* **Test Gates:** **G1 (Thermo-Compute):** Hydronic loop captures $\ge 8{,}000\,\mathrm{bp}$ of server thermal dissipation; `floating_point_opcodes_detected == 0`. **G6 (Airgap):** All 9 daemons (`col-telemetryd`..`col-swarmd`) pass hermetic build consensus before activation.
 
-#### Scenario 2: `beta_transit.md` (`SCN-BETA-TRANS`) — Decentralized Transit & Logistics
+---
+
+### 3.1. Act I: Metabolic Foundation (Waves A–C)
+
+#### Scenario 1: `alpha_fabrication/README.md` (`SCN-ALPHA-FAB`) — Distributed Physical Fabrication & *The Workshop* Durable Lens
+* **Ludic Mechanics:** Scavenging raw PETG and aluminum scrap; managing shared 3D printer queues, CNC router toolwear, and Right-to-Repair Hybrid retrofit kits (`RetrofitKitArtifact` / `ProofOfStewardshipRetrofitRecordV50`) through ***The Workshop / Tool Crib* Lens** (`lens:workshop.durable.v1`, `/api/l6/v1/workshop`). Unlike perishable food, tools follow **calendar-agnostic usage-wear curves** (`cumulative_work_uj`, `wear_bp`, `calibration_drift_um`). Supports **Zero-Telemetry Personal Slot Reservations (`PersonalSlotIntent`)** at Trust Ring $R_0$, allowing Dr_Sofia or any member to reserve a maker bench for unmonitored personal art or invention while reporting only aggregate exergy/mass draw ($\mathbf{C}_{\mathrm{prod}}$ cost vector read-back) with zero surveillance of what was crafted.
+* **Founder Affordances:** `[👁️ Look]`, `[🔍 Inspect (Walk & Observe)]`, `[Calibrate Nozzle]`, `[Fabricate Right-to-Repair Retrofit Kit]`, `[Reserve Zero-Telemetry Personal Slot (R0)]`, `[Service Linear Rails]`.
+* **Voxel Interactions:** Voxel `material_id = 15` (`FAB_NODE`) and `16` (`FILAMENT_SPOOL`). Extruder heats adjacent air voxels ($+15^\circ\text{C}$ in $1\text{ dm}$ radius) and obeys the garage `550 cB` daytime / `420 cB` quiet-lease acoustic envelope (`EnvelopingBoundaryLeaseV50`).
+* **DF Psychology:** Crafting a masterwork tool or open-spec retrofit kit grants $+30$ Mood (`THOUGHT_CRAFTED_MASTERWORK`); uncalibrated scavenged L7 printer nozzle clogging triggers $+15$ Stress (`BlindWearHardBlock`).
+* **Test Gates:** **G1 (Thermo):** Extrusion energy balances within $\pm 10\%$ of thermodynamic melt enthalpy (`uJ`). **G5 (Onboarding):** Right-to-Repair retrofit kit transitions appliance from `SCAVENGED_L7_SHIMMED` to `RIGHT_TO_REPAIR_HYBRID` and mints L3 `PoTW`.
+
+#### Scenario 2: `beta_transit/README.md` (`SCN-BETA-TRANSIT`) — Decentralized Transit & Logistics
 * **Ludic Mechanics:** Maintaining an electric cargo van; balancing battery state-of-charge against cargo weight; coordinating multi-stop carpool routes across suburban sprawl.
 * **Founder Affordances:** `[Inspect Tire Pressure]`, `[Plug In Level-2 EVSE]`, `[Load Cargo Pallet]`, `[Keyless Bluetooth Vehicle Checkout]`.
 * **Voxel Interactions:** Vehicle occupies a dynamic $32\times 16\times 16\text{ dm}$ bounding box; tires compress gravel/dirt voxels into packed roadbed over repeated transits.
 * **DF Psychology:** Solitary commuting in gridlock causes $+25$ Stress; conversational banter during shared carpool grants $+20$ Mood (`THOUGHT_KINSHIP_TRANSIT`).
 * **Test Gates:** **G1 (Utilization):** Empty-seat passenger ratio exceeds $75\%$. **G2 (Offline):** Keyless BLE vehicle handoff completes $100\%$ offline without central servers.
 
-#### Scenario 3: `gamma_kitchen.md` (`SCN-GAMMA-KITCH`) — Commons Kitchen & Caloric Routing
-* **Ludic Mechanics:** Managing wholesale dry goods storage; batch-cooking root-vegetable stew on induction ranges; preserving seasonal yields via fermentation and canning.
-* **Founder Affordances:** `[Chop Root Vegetables]`, `[Stir Stew Pot]`, `[Sterilize Mason Jars]`, `[Ring Dinner Bell]`.
-* **Voxel Interactions:** `material_id = 22` (`COLD_STORAGE_CHEST`) and `23` (`INDUCTION_RANGE`). Stew simmering emits volumetric steam particles and a pleasant aroma field ($r = 8\text{ m}$).
-* **DF Psychology:** Eating a hot, nutritious meal in a clean hall grants $+40$ Mood (`THOUGHT_FEAST_WITH_COMMONS`); spoiled food creates severe disgust and lingering food-poisoning trauma.
-* **Test Gates:** **G1 (Caloric):** Zero food waste ($> 98\%$ utilization of perishables). **G4 (HACCP):** Cold-storage temperature rise above $4^\circ\text{C}$ triggers emergency preservation alert.
+#### Scenario 3: `gamma_kitchen/README.md` (`SCN-GAMMA-KITCHEN`) — Dual-Loop Bakery, *The Pantry* Perishable Lens & Backyard Keyline Agronomy
+* **Ludic Mechanics:** Bridges the backyard keyline garden (`node-03:garden-agro`) and the household/communal hearth (`node-04:hearth-galley`) across two specialized Layer 6 lenses:
+  1. ***The Pantry* Perishable Lens (`lens:pantry.perishable.v1`, `/api/l6/v1/pantry`):** Tracks continuous **Arrhenius biological TTL decay curves** (`L6PantryInventorySlot`), stock drawdowns, **weekend-detour demand throttling** (pausing automated harvest/bake schedules with zero calendar surveillance), auto-expiring pickup leases (`L6AnonymousDemandLease` / `AnonymousAppetiteLeaseV50`), and **pre-spoilage neighbor surplus sharing** (`L3SurplusOffer`).
+  2. ***The Bakery / Communal Hearth* Lens (`lens:hearth.craft.v1`, `/api/l6/v1/bakery`) & The Dual-Loop Bakery Architecture:** Enforces strict constitutional separation between **Internal Node Membership ($N_s$)**—who govern recipes, ovens, and schedules via $V_i(t) = 1 + R_i(t)$—and **External Consumer Appetite ($N_p$)**—neighbors who reserve loaves or soup portions via **zero-surveillance anonymous demand vectors** (`L6 -> L5 ZK-stripped -> L4 -> L3`, carrying `uint8_t anonymous_lease_cid[32]` and zero claimant DID). Physical pickup uses **L2 weight-sensor shelf validation** and `BBS+` allergen tiffin latches. Production capacity is constitutionally split into **85% verified staple demand** ($8{,}500\,\mathrm{bp}$) and a protected **15% unrequested creative *montage* reserve** ($1{,}500\,\mathrm{bp}$) where bakers invent novel pastries or seasonal soups without needing prior consumer votes.
+  3. **Grounded Suburban Soil Ecology & 3-Tier Agronomy Epistemic Skill Curve:** Lot 402 begins with **degraded compacted suburban clay subsoil** (`MakeDegradedSuburbanSoilBaseline`: `organic_matter_bp = 140`, `compaction_kpa = 2400`) stripped by housing development earthworks, requiring cover-crop nitrogen fixation (*Pisum sativum* field peas) and compost amendment inside staked physical `GardenPlotScope` boundaries. Dr_Sofia's agronomic diagnostics progress across a **3-Tier Epistemic Skill Curve**: *Novice* ($\pm 28\%$ yield/moisture uncertainty, relying on the **1-to-5 Qualitative Biological Feel Strip**) $\to$ *Competent Steward* ($\pm 9\%$ uncertainty) $\to$ *Master Agronomist* ($\pm 1.5\%$ precision stoichiometry).
+* **Founder Affordances:** `[👁️ Look]`, `[🔍 Inspect (Walk & Observe)]`, `[Stake GardenPlotScope]`, `[Sow Field Pea Cover Crop]`, `[Chop Root Vegetables]`, `[Stir Pea Soup Pot (F0 >= 347,150 mK)]`, `[Compose 15% Montage Batch]`, `[Publish Pre-Spoilage Surplus Lease]`.
+* **Voxel Interactions:** `material_id = 22` (`COLD_STORAGE_CHEST`) and `23` (`INDUCTION_RANGE`). Matter-phase hauling distinguishes `LIQUID` (watering can/greywater), `GRANULAR_PARTICULATE` (compost/soil), and `DISCRETE_SOLID` (harvested peas, tiffins). Stew simmering emits volumetric steam particles and a pleasant aroma field ($r = 8\text{ m}$).
+* **DF Psychology:** Eating a hot, home-grown pea soup meal halts the 12h Green Amazon grocery drain and grants $+40$ Mood (`THOUGHT_FEAST_WITH_COMMONS`); tasting a surprise 15% *montage* creation grants `+35` `THOUGHT_CULINARY_MONTAGE_DELIGHT`.
+* **Test Gates:** **G1 (Caloric & Bigelow $F_0$):** Zero food waste ($> 98\%$ utilization of perishables); sterilization hold reaches $\ge 347{,}150\,\mathrm{mK}$. **G4 (Dual-Loop Privacy):** External consumer appetite ($N_p$) passes zero identity data into L5 governance while capping staple allocation at $8{,}500\,\mathrm{bp}$ ($85\%$).
 
-#### Scenario 4: `delta_childcare.md` (`SCN-DELTA-CHILD`) — Mutual Aid Childcare Pod
+#### Scenario 4: `delta_childcare/README.md` (`SCN-DELTA-CHILDCARE`) — Mutual Aid Childcare Pod
 * **Ludic Mechanics:** Establishing child-safe play zones; scheduling rotating parent caregiver shifts; valuing invisible reproductive labor equally with technical construction.
 * **Founder Affordances:** `[Read Story to Pod]`, `[Prepare Afternoon Snack]`, `[Check Boundary Fence]`, `[Hand Off Caregiver Token]`.
 * **Voxel Interactions:** Children entities possess small collision bounds ($4\times 4\times 10\text{ dm}$); hazard voxels (exposed wiring, open water tanks) trigger visual alert badges.
 * **DF Psychology:** Parents relieved of constant childcare gain $+50$ Mood (`THOUGHT_UNBURDENED_MIND`) and focus recovery; caregiver burnout occurs if shifts exceed 4 hours.
-* **Test Gates:** **G2 (Privacy):** Zero facial recognition or camera telemetry; strictly cryptographically blinded presence tokens. **G5 (Parity):** Childcare hours credit 1:1 against skilled carpentry in the mutual credit ledger.
+* **Test Gates:** **G2 (Privacy):** Zero facial recognition or camera telemetry; strictly cryptographically blinded presence tokens. **G5 (Parity):** Childcare hours follow constitutional domestic-care non-commensurability and rotation equity invariants.
 
 ---
 
-### 3.2. Act II: Spatial & Cultural Continuity
+### 3.2. Act II: Spatial & Cultural Continuity (Waves C–D)
 
-#### Scenario 5: `epsilon_coworking.md` (`SCN-EPSILON-COWORK`) — Sovereign Third Place & Facade
-* **Ludic Mechanics:** Managing shared hot-desks and high-speed Wi-Fi; operating a compliant public coffee shop facade to generate legacy cash while hosting sovereign assemblies.
+#### Scenario 5: `epsilon_coworking/README.md` (`SCN-EPSILON-COWORKING`) — Sovereign Third Place & Cooperative Interface
+* **Ludic Mechanics:** Managing shared hot-desks and high-speed Wi-Fi; operating a compliant public coffee shop interface to generate cooperative revenue while hosting community assemblies.
 * **Founder Affordances:** `[Brew Espresso]`, `[Reserve Standing Desk]`, `[Wipe Down Whiteboard]`, `[Switch Router to Mesh WAN]`.
 * **Voxel Interactions:** Workstations provide ergonomic seating affordances; acoustic absorption panels (`material_id = 31`) dampen acoustic ray reflections.
 * **DF Psychology:** Social interaction with intellectual peers cures cabin fever ($+25$ Mood); noisy disruptions cause focus loss and irritability.
-* **Test Gates:** **G3 (Partition):** External fiber cutoff smoothly fails over to local community intranet mesh. **G5 (Facade):** Commercial fiat revenue shields interior commons from tax audits.
+* **Test Gates:** **G3 (Partition):** External fiber cutoff smoothly fails over to local community intranet mesh. **G5 (Compliance):** Cooperative interface satisfies municipal tax and zoning envelopes.
 
-#### Scenario 6: `zeta_lodging.md` (`SCN-ZETA-LODGE`) — Micro-Lodging Mesh
+#### Scenario 6: `zeta_lodging/README.md` (`SCN-ZETA-LODGING`) — Micro-Lodging Mesh
 * **Ludic Mechanics:** Retrofitting spare rooms into guest micro-cabins; hosting traveling sovereign builders; managing thermal comfort and laundry turnaround.
 * **Founder Affordances:** `[Change Bed Linens]`, `[Restock Firewood Box]`, `[Issue NFC Room Key]`, `[Welcome Guest at Gate]`.
 * **Voxel Interactions:** Insulated wall voxels (`R-value \ge 24`) prevent winter heat loss to exterior chunks; room door latches respond to NFC proximity.
 * **DF Psychology:** Welcoming trustworthy travelers creates positive hospitality thoughts (`THOUGHT_HOSPITALITY_BOND`); untrustworthy guests trigger vigilance and mild anxiety.
-* **Test Gates:** **G2 (Offline Key):** Keyless cryptographic NFC lock opens with local Ed25519 signature verification without WAN internet. **G6 (Thermal):** Guest cabins remain $> 18^\circ\text{C}$ during $-10^\circ\text{C}$ exterior freeze.
+* **Test Gates:** **G2 (Offline Key):** Keyless cryptographic NFC lock opens with local Ed25519 signature verification without WAN internet. **G6 (Thermal):** Guest cabins remain $> 18^\circ\text{C}$ (`291,150 mK`) during $-10^\circ\text{C}$ exterior freeze.
 
-#### Scenario 7: `eta_coppice.md` (`SCN-ETA-COPPICE`) — Coppice Agroforestry & Biomass
+#### Scenario 7: `eta_coppice/README.md` (`SCN-ETA-COPPICE`) — Coppice Agroforestry & Biomass
 * **Ludic Mechanics:** Rotational felling of hazel and willow stools on 7-year cycles; stacking and drying cordwood; monitoring bio-acoustic bird biodiversity.
 * **Founder Affordances:** `[Prune Coppice Stool]`, `[Split Cordwood]`, `[Stack Firewood Rick]`, `[Check Moisture Meter]`.
-* **Voxel Interactions:** Voxel `material_id = 45` (`WOOD_CORD`) undergoes progressive drying ticks ($\mu$ drops from $50\%$ to $< 18\%$).
+* **Voxel Interactions:** Voxel `material_id = 45` (`WOOD_CORD`) undergoes progressive drying ticks ($\mu$ drops from $5{,}000\,\mathrm{bp}$ to $< 1{,}800\,\mathrm{bp}$).
 * **DF Psychology:** Rhythmic hand-splitting wood provides cathartic physical satisfaction ($+20$ Mood, stress reduction); excessive clearcutting triggers environmental grief.
-* **Test Gates:** **G1 (Regen):** Annual biomass harvest is strictly less than annual biological regrowth rate. **G4 (Combustion):** Cordwood cannot be loaded into stoves until moisture is under $18\%$.
+* **Test Gates:** **G1 (Regen):** Annual biomass harvest is strictly less than annual biological regrowth rate. **G4 (Combustion):** Cordwood cannot be loaded into stoves until moisture is under $1{,}800\,\mathrm{bp}$ ($18\%$).
 
-#### Scenario 8: `theta_foundry.md` (`SCN-THETA-FOUNDRY`) — Neighborhood Micro-Foundry
+#### Scenario 8: `theta_foundry/README.md` (`SCN-THETA-FOUNDRY`) — Neighborhood Micro-Foundry
 * **Ludic Mechanics:** Melting salvaged aluminum cans and copper scrap in an electric induction crucible; pouring sand castings for replacement machine gears; scheduling pours during solar peaks.
 * **Founder Affordances:** `[Charge Crucible with Scrap]`, `[Don Heat Shield & Leather Apron]`, `[Skim Slag]`, `[Pour Molten Metal into Sand Flask]`.
 * **Voxel Interactions:** Molten metal voxels glow with high emissive radiance ($1200^\circ\text{C}$); radiant heat dissipates into adjacent voxels via 3D thermal conduction.
 * **DF Psychology:** Watching glowing liquid bronze instills creative awe ($+40$ Mood, `THOUGHT_MASTER_METALLURGY`); near-miss burn hazards cause acute fear and panic.
-* **Test Gates:** **G1 (Heat Balance):** Melts are interlocked to solar exergy surplus ($P_{\text{solar}} > 12\text{ kW}$). **G3 (Safety):** Emergency thermal dump valve trips in $< 50\text{ ms}$ upon coolant failure.
+* **Test Gates:** **G1 (Heat Balance):** Melts are interlocked to solar exergy surplus ($P_{\text{solar}} > 12{,}000{,}000\,\mathrm{mW}$). **G3 (Safety):** Emergency thermal dump valve trips in $< 50\text{ ms}$ upon coolant failure.
 
-#### Scenario 9: `iota_epistemic.md` (`SCN-IOTA-EPISTEMIC`) — Epistemic Mesh & Open R&D
-* **Ludic Mechanics:** Conducting soil biology microscopy and plant tissue assays; documenting open-hardware schematics; publishing findings to local IPFS repositories.
-* **Founder Affordances:** `[Calibrate Microscope]`, `[Inoculate Agar Petri Dish]`, `[Export KiCad Schematic]`, `[Pin Dataset to Node IPFS]`.
+#### Scenario 9: `iota_epistemic/README.md` (`SCN-IOTA-EPISTEMIC`) — Epistemic Mesh & Open R&D
+* **Ludic Mechanics:** Conducting soil biology microscopy and plant tissue assays; documenting open-hardware schematics; publishing findings to local IPFS/IPLD repositories with `collective:thermodynamicProof` cost vectors.
+* **Founder Affordances:** `[Calibrate Microscope]`, `[Inoculate Agar Petri Dish]`, `[Export KiCad Schematic]`, `[Pin Dataset to Node IPLD]`.
 * **Voxel Interactions:** Lab benches require stable horizontal surfaces and clean room airflow filters (`material_id = 52`).
 * **DF Psychology:** Scientific discovery yields intense eureka ecstasy ($+70$ Mood, `THOUGHT_SCIENTIFIC_BREAKTHROUGH`); repeated assay failures cause frustration and imposter syndrome.
 * **Test Gates:** **G2 (Provenance):** Raw experimental logs signed by local DID and pinned to IPLD blockstore. **G4 (Open):** All blueprints released under CERN-OHL-S open hardware licenses.
 
-#### Scenario 10: `kappa_apprenticeship.md` (`SCN-KAPPA-APPRENTICE`) — Apprenticeship & Skill Transfer
-* **Ludic Mechanics:** Pairing novice characters with master craftspeople; unlocking advanced construction blueprints through cooperative labor; awarding verifiable skill credentials.
+#### Scenario 10: `kappa_apprenticeship/README.md` (`SCN-KAPPA-APPRENTICESHIP`) — Apprenticeship & Skill Transfer
+* **Ludic Mechanics:** Pairing novice characters with master craftspeople; accelerating the 3-Tier Epistemic Skill Curve ($\pm 28\% \to \pm 9\% \to \pm 1.5\%$) through cooperative labor; awarding verifiable `BBS+` skill credentials.
 * **Founder Affordances:** `[Demonstrate Dovetail Joint]`, `[Observe Master Electrician]`, `[Grade Apprentice Test Piece]`, `[Issue BBS+ Skill Credential]`.
-* **Voxel Interactions:** Dual-operator workstations require two character collision boxes simultaneously present within $1.5\text{ m}$.
+* **Voxel Interactions:** Dual-operator workstations require two character collision boxes simultaneously present within $1{,}500\text{ mm}$.
 * **DF Psychology:** Teaching an apprentice gives deep elder pride ($+35$ Mood); apprentices feel reverence and rapid focus growth when shadowed by a patient mentor.
 * **Test Gates:** **G2 (ZKP):** Skill credentials prove competence without exposing past failure logs. **G5 (Multi-sig):** Masterwork blueprints require 3 independent peer attestations.
 
-#### Scenario 11: `lambda_cultural.md` (`SCN-LAMBDA-CULTURE`) — Cultural Commons & Acoustic Budget
-* **Ludic Mechanics:** Staging acoustic folk concerts and theatrical performances; setting decibel budgets to prevent municipal noise citations; decorating communal halls.
-* **Founder Affordances:** `[Tune Acoustic Guitar]`, `[Hang Stage Drapery]`, `[Adjust Ambient Lighting]`, `[Dance in Communal Circle]`.
+#### Scenario 11: `lambda_cultural/README.md` (`SCN-LAMBDA-CULTURAL`) — Cultural Commons & Enveloping Acoustic Budget
+* **Ludic Mechanics:** Staging acoustic folk concerts and theatrical performances; negotiating temporary evening acoustic lease extensions (`550 cB` vs. `380 cB` nocturnal ceiling) through the **Enveloping Node Hypervisor Lens** (`lens:envelope.hypervisor.v1`); decorating communal halls.
+* **Founder Affordances:** `[Tune Acoustic Guitar]`, `[Hang Stage Drapery]`, `[Request Enveloping Acoustic Lease Variance]`, `[Dance in Communal Circle]`.
 * **Voxel Interactions:** Sound emission voxels propagate acoustic waves; foliage and cob walls attenuate sound according to material absorption coefficients.
 * **DF Psychology:** Collective music and dancing produce massive collective effervescence ($+60$ Mood, rapid reduction of community stress accumulators).
-* **Test Gates:** **G1 (Acoustic):** Sound levels at parcel perimeter stay below $55\text{ dBA}$ curfew limit. **G4 (Morale):** Community stress levels drop by at least $25\%$ following cultural events.
+* **Test Gates:** **G1 (Acoustic):** Sound levels at parcel perimeter stay below $550\,\mathrm{cB}$ ($55\text{ dBA}$) daytime and $380\,\mathrm{cB}$ ($38\text{ dBA}$) night curfew limits. **G4 (Morale):** Community stress levels drop by at least $2{,}500\,\mathrm{bp}$ ($25\%$) following cultural events.
 
 ---
 
-### 3.3. Act III: Material Closure & Circularity
+### 3.3. Act III: Material Closure & Circularity (Waves D–E)
 
-#### Scenario 12: `mu_extraction.md` (`SCN-MU-BIOCHAR`) — Regenerative Biochar & Biodigestion
-* **Ludic Mechanics:** Pyrolyzing agricultural waste into high-surface-area biochar; capturing methane from anaerobic biodigesters; inoculating biochar with compost tea.
+#### Scenario 12: `mu_extraction/README.md` (`SCN-MU-EXTRACTION`) — Regenerative Biochar & Biodigestion
+* **Ludic Mechanics:** Pyrolyzing agricultural waste into high-surface-area biochar; capturing methane from anaerobic biodigesters; inoculating biochar with compost tea to restore Lot 402's degraded suburban clay subsoil.
 * **Founder Affordances:** `[Pack Retort Kiln]`, `[Ignite Pyrolysis Burner]`, `[Monitor Methane Flare Valve]`, `[Charge Biochar in Compost Slurry]`.
-* **Voxel Interactions:** Retort kiln operates at $550^\circ\text{C}$; charged biochar applied to soil voxels permanently increases water retention ($+35\%$) and nitrogen storage.
+* **Voxel Interactions:** Retort kiln operates at $823{,}150\,\mathrm{mK}$ ($550^\circ\text{C}$); charged biochar applied to soil voxels permanently increases water retention ($+3{,}500\,\mathrm{bp}$) and organic matter.
 * **DF Psychology:** Disgust from handling manure transforms into profound agronomic pride upon observing dark, rich terra preta soil.
-* **Test Gates:** **G1 (Sequestration):** Verifiable carbon sequestration exceeds $2.5\text{ kg } CO_2e$ per kg biochar. **G4 (Safety):** Digester pressure relief valve auto-triggers flare upon overpressure.
+* **Test Gates:** **G1 (Sequestration):** Verifiable carbon sequestration exceeds $2{,}500{,}000\,\mathrm{mg}\text{ CO}_2e$ per kg biochar. **G4 (Safety):** Digester pressure relief valve auto-triggers flare upon overpressure.
 
-#### Scenario 13: `nu_fashion.md` (`SCN-NU-TEXTILES`) — Circular Textiles & Mending
+#### Scenario 13: `nu_fashion/README.md` (`SCN-NU-FASHION`) — Circular Textiles & Mending
 * **Ludic Mechanics:** Salvaging discarded municipal textiles; spinning wool and plant fibers; repairing work clothes; shredding scraps into cellulose building insulation.
 * **Founder Affordances:** `[Treadle Sewing Machine]`, `[Darn Woolen Socks]`, `[Card Raw Fleece]`, `[Shred Denim into Insulation Batts]`.
 * **Voxel Interactions:** Damaged character clothing displays visible tear decals; repaired clothing increases thermal insulation properties.
 * **DF Psychology:** Wearing sturdy, hand-mended clothing gives warm comfort and grounded dignity ($+25$ Mood); shivering in ragged clothing spikes anxiety.
 * **Test Gates:** **G1 (Circularity):** Zero virgin synthetic polymers used; $100\%$ recycled or natural fibers. **G6 (Thermal):** Scrap cellulose insulation achieves verified $R-3.5/\text{inch}$ rating.
 
-#### Scenario 14: `xi_architecture.md` (`SCN-XI-ARCH`) — Algorithmic Architecture & Barn-Raising
+#### Scenario 14: `xi_architecture/README.md` (`SCN-XI-ARCHITECTURE`) — Algorithmic Architecture & Barn-Raising
 * **Ludic Mechanics:** Generating timber-frame structures with parametric load-bearing checks; coordinating multi-person barn-raising events; retrofitting leaky drywall with cob.
 * **Founder Affordances:** `[Erect Heavy Timber Bent]`, `[Drive Oak Peg]`, `[Apply Cob Plaster]`, `[Sight Total Station Theodolite]`.
 * **Voxel Interactions:** Voxels evaluate vertical and shear load paths; unsupported spans exceed structural limits and collapse dynamically if overloaded.
 * **DF Psychology:** Collective construction creates intense social bonding (`THOUGHT_COMMUNAL_BARN_RAISING`, $+50$ Mood); witnessing a structural collapse induces severe shock.
 * **Test Gates:** **G1 (Structural):** Load paths satisfy $1.5\times$ engineering safety factor. **G5 (Building Code):** Structure footprint stays within municipal permit-exempt square footage limits.
 
-#### Scenario 15: `omicron_kinship.md` (`SCN-OMICRON-KINSHIP`) — Kinship Protocol & Trust Rings
-* **Ludic Mechanics:** Establishing Web-of-Trust rings ($R_0 \to R_6$: `Ring R0` Core, `Ring R1` Vouched Stewards, `Ring R3` Probationary Residents, `Ring R6` Unverified Migrants); vouching for members via 2-of-3 FROST ceremonies; defending against Sybil attacks.
-* **Founder Affordances:** `[Conduct Trust Vouching Circle]`, `[Review Vouch Request]`, `[Sign Mutual Credit Covenant]`, `[Initiate Social Slashing Dispute]`.
+#### Scenario 15: `omicron_kinship/README.md` (`SCN-OMICRON-KINSHIP`) — Kinship Protocol, Trust Rings & Fault-Before-Malice Severance
+* **Ludic Mechanics:** Establishing Web-of-Trust rings ($R_0 \to R_6$: `Ring R0` Personal Zero-Telemetry Sanctuary, `Ring R1` Vouched Node Stewards, `Ring R3` Probationary Residents, `Ring R6` Unverified Migrants); vouching for members via 2-of-3 FROST ceremonies once the safety crossover $N > R + 2$ is reached; defending against Sybil attacks while honoring **Fault-Before-Malice Jurisprudence** and **Safe-Harbor Severance (`SafeHarborSeverance`)** (never punitive "social slashing" of a human's baseline right to exist $B = 1$).
+* **Founder Affordances:** `[Conduct Trust Vouching Circle]`, `[Review Vouch Request]`, `[Sign Mutual Credit Covenant]`, `[Execute Safe-Harbor Lease Severance]`.
 * **Voxel Interactions:** Physical proximity is validated via in-person NFC tap interactions between character entities.
-* **DF Psychology:** Belonging to a tight-knit kinship ring provides an impenetrable psychological buffer against external stress; betrayal by a vouched peer causes acute grief.
-* **Test Gates:** **G2 (Sybil):** Nodes $> 3$ hops from root in the trust graph receive zero credit line. **G3 (Slashing):** Malicious defection automatically slashes the voucher's reputation score by $50\%$.
+* **DF Psychology:** Belonging to a tight-knit kinship ring provides a deep psychological buffer against external stress; amicable Safe-Harbor Severance resolves co-working friction without existential banishment.
+* **Test Gates:** **G2 (Sybil):** Nodes $> 3$ hops from root in the trust graph receive zero uncollateralized credit line. **G3 (Fault-Before-Malice):** Unresolved faults revoke specific Layer 5 work capability leases (`WorkCapabilityLease`) while strictly preserving the member's non-decaying baseline voice $B = 10{,}000\,\mathrm{bp}$ and survival baseline.
 
-#### Scenario 16: `pi_guild.md` (`SCN-PI-GUILD`) — Sovereign Guild & Legal Shield
-* **Ludic Mechanics:** Forming a shared services guild; pooling high-value fabrication tools; invoicing external legacy clients through a legal Employer-of-Record (EOR) cooperative shell.
-* **Founder Affordances:** `[Approve Collective Invoice]`, `[Disburse Guild Dividend]`, `[Vote on Tool Purchase]`, `[Sign EOR Legal Shield Pact]`.
+#### Scenario 16: `pi_guild/README.md` (`SCN-PI-GUILD`) — Sovereign Guild & Cooperative Legal Interface
+* **Ludic Mechanics:** Forming a shared services guild; pooling high-value fabrication tools across an Enveloping Street Node; invoicing external legacy clients through a cooperative Employer-of-Record (EOR) legal interface.
+* **Founder Affordances:** `[Approve Collective Invoice]`, `[Disburse Guild Dividend]`, `[Vote on Tool Purchase]`, `[Sign EOR Legal Interface Pact]`.
 * **Voxel Interactions:** Guild hall vault stores high-precision tooling behind multi-signature electronic locks.
-* **DF Psychology:** Professional solidarity and shared economic safety eliminate wage-slavery terror ($+40$ Mood, permanent reduction of baseline anxiety).
-* **Test Gates:** **G5 (Shielding):** Commercial revenue routed through cooperative EOR incurs zero unshielded tax liability. **G6 (Reserves):** At least $30\%$ of guild surplus is retained in physical tools.
+* **DF Psychology:** Professional solidarity and shared economic safety eliminate wage-precarity terror ($+40$ Mood, permanent reduction of baseline anxiety).
+* **Test Gates:** **G5 (Compliance):** Commercial revenue routed through cooperative EOR satisfies tax compliance cleanly. **G6 (Reserves):** At least $3{,}000\,\mathrm{bp}$ ($30\%$) of guild surplus is retained in physical open-spec tools.
 
 ---
 
-### 3.4. Act IV: Human Fabric & Care
+### 3.4. Act IV: Human Fabric & Care (Waves A & E)
 
-#### Scenario 17: `sigma_burnout.md` (`SCN-SIGMA-MAINTENANCE`) — Maintenance Commons & Anti-Burnout
-* **Ludic Mechanics:** Managing invisible labor (compost turning, filter cleaning, tool sharpening, floor sweeping); dynamic scaling of chore bounties as tasks sit uncompleted; preventing founder burnout.
-* **Founder Affordances:** `[Clean Greywater Filter]`, `[Oil Chainsaw Bar]`, `[Sweep Mess Hall]`, `[Enforce Mandatory Rest Day]`.
-* **Voxel Interactions:** Equipment voxels accumulate dust and rust layers over simulation ticks; uncleaned voxels suffer operational efficiency penalties.
-* **DF Psychology:** Resentment festers when one agent performs all unglamorous chores (`THOUGHT_MARTYRDOM_RESENTMENT`); clean, well-maintained surroundings confer calm focus ($+25$).
-* **Test Gates:** **G1 (Entropy):** Chore bounty rewards scale exponentially with unfulfilled tick count. **G4 (Equity):** No single character performs more than $25\%$ of total maintenance labor.
+#### Scenario 17: `sigma_burnout/README.md` (`SCN-SIGMA-BURNOUT`) — Maintenance Commons, Anti-Burnout & Boundless Time
+* **Ludic Mechanics:** Managing invisible maintenance labor (compost turning, greywater filter cleaning, tool sharpening, floor sweeping); dynamic scaling of chore bounties as tasks sit uncompleted; transitioning hardware from high-maintenance `SCAVENGED_L7_SHIMMED` to silent `NATIVE_OPEN_SPEC` to unlock **Boundless Time** and prevent founder burnout.
+* **Founder Affordances:** `[Clean Greywater Filter]`, `[Oil Chainsaw Bar]`, `[Sweep Mess Hall]`, `[Enforce Mandatory Rest Day]`, `[Enter Compositional Montage Mode]`.
+* **Voxel Interactions:** Equipment voxels accumulate dust and wear over simulation ticks; uncleaned voxels suffer operational efficiency penalties.
+* **DF Psychology:** Resentment festers when one agent performs all unglamorous chores (`THOUGHT_MARTYRDOM_RESENTMENT`); clean, well-maintained surroundings and low maintenance overhead confer calm focus ($+25$) and creative *montage* bursts.
+* **Test Gates:** **G1 (Entropy):** Chore bounty rewards scale smoothly with unfulfilled tick count. **G4 (Equity):** No single character performs more than $2{,}500\,\mathrm{bp}$ ($25\%$) of total maintenance labor at community scale ($N \gg 2$).
 
-#### Scenario 18: `tau_genesis.md` (`SCN-TAU-GENESIS`) — Steward Genesis & Onboarding
-* **Ludic Mechanics:** Character creation and ideological grounding; generating local cryptographic DID keypairs on air-gapped hardware; inventorying personal tools brought to the commons.
-* **Founder Affordances:** `[Generate Ed25519 Identity]`, `[Declare Tool Inventory]`, `[Sign Genesis Covenant]`, `[Select Founder Whims]`.
-* **Voxel Interactions:** Founder 01 places their first shelter (canvas bell tent, woodstove) on the unregenerated parcel.
-* **DF Psychology:** Excitement and solemn purpose of a fresh beginning ($+30$ Mood); trepidation regarding legacy severing.
-* **Test Gates:** **G2 (Airgap):** Private keys generated locally in secure storage; zero network leakage. **G5 (Cold Start):** Initial mutual credit line collateralized against declared physical tools.
+#### Scenario 18: `tau_genesis/README.md` (`SCN-TAU-GENESIS`) — Steward Genesis, `$20,000` Runway & Lot 402 Polycentric Bootstrapping
+* **Ludic Mechanics:** Day-1 onboarding of **Dr_Sofia (`Founder 01`)** on suburban **Lot 402** ($N=1$) with **`$20,000.00` (`2,000,000 cents`) in `BANK-LOT402-CHECKING`**, an autonomous 12h **Green Amazon** grocery drain, and 4 co-located functional child nodes wrapped by the **Lot 402 Enveloping Node Hypervisor (`node-00:lot402-envelope`)**. Generating local Ed25519 DID keypairs; staking the backyard `GardenPlotScope`; inventorying personal tools; and executing the first turnkey blueprint instantiation (`bp_gamma_stage1_hearth_and_garden.jsonld`).
+* **Founder Affordances:** `[Generate Ed25519 Identity]`, `[Declare Tool Inventory]`, `[Stake Backyard GardenPlotScope]`, `[Instantiate Turnkey Blueprint]`, `[Inspect Legacy Bank Runway]`.
+* **Voxel Interactions:** Founder 01 operates within Lot 402's existing suburban bungalow, garage maker bench, solo studio, and degraded backyard subsoil parcel.
+* **DF Psychology:** Excitement and solemn purpose of a fresh beginning ($+30$ Mood); existential urgency as the `$20,000` reserve ticks down every 12 hours until the first home-grown pea soup batch is harvested.
+* **Test Gates:** **G2 (Airgap):** Private keys generated locally in secure storage; zero network leakage. **G5 (Cold Start):** Turnkey blueprint instantiation spawns 3-role BPMN child workflows (`PRIMARY_PRODUCTION`, `INPUT_SOURCING`, `ISSUE_REMEDIATION`) and halts recurring Green Amazon grocery drain upon harvest.
 
-#### Scenario 19: `phi_elder.md` (`SCN-PHI-ELDERCARE`) — The Elder Commons & Multi-Gen Living
+#### Scenario 19: `phi_elder/README.md` (`SCN-PHI-ELDER`) — The Elder Commons & Multi-Gen Living
 * **Ludic Mechanics:** Designing accessible, single-story living spaces; supporting aging community members; harvesting elder agronomic and craft wisdom before memory loss; tool bequest ceremonies.
 * **Founder Affordances:** `[Sit with Elder by Hearth]`, `[Record Oral History]`, `[Deliver Warm Meal Tray]`, `[Accept Master Tool Bequest]`.
 * **Voxel Interactions:** Ramped entrances and grab-bars (`material_id = 61`) allow smooth navigation for characters with reduced mobility.
-* **DF Psychology:** Elders feel profound peace and continued purpose ($+50$ Mood); community experiences deep grounding from living history and grief upon an elder's passing.
-* **Test Gates:** **G2 (Dignity):** Fall-detection radar preserves elder privacy without video surveillance. **G6 (Inheritance):** Deceased elder’s tools transfer into the public tool library without probate probate seizures.
+* **DF Psychology:** Elders feel profound peace and continued purpose ($+50$ Mood) protected forever by their non-decaying civic baseline $B = 1.0$ (`10,000 bp`) even after active physical labor $R_i(t)$ decays to zero; community experiences deep grounding from living history.
+* **Test Gates:** **G2 (Dignity):** Fall-detection radar preserves elder privacy without video surveillance. **G6 (Inheritance):** Deceased elder’s tools transfer into the public tool library cleanly.
 
-#### Scenario 20: `chi_paramedic.md` (`SCN-CHI-PARAMEDIC`) — Paramedic Mesh & Health Sovereignty
-* **Ludic Mechanics:** Rapid response to acute trauma (falls, burns, deep lacerations); maintaining an off-grid trauma kit and cold-chain medications; dispatching community first responders.
+#### Scenario 20: `chi_paramedic/README.md` (`SCN-CHI-PARAMEDIC`) — Paramedic Mesh & Health Sovereignty
+* **Ludic Mechanics:** Rapid response to acute trauma (falls, burns, deep lacerations); maintaining an off-grid trauma kit and cold-chain medications; dispatching community first responders with $< 100\,\mathrm{ms}$ Layer 2/Layer 5 Fast-Path preemption.
 * **Founder Affordances:** `[Apply Tourniquet]`, `[Suture Laceration]`, `[Administer Herbal Salve]`, `[Broadcast Medical Mesh Beacon]`.
 * **Voxel Interactions:** Clinic bay provides sterile, climate-controlled voxel volumes; trauma kits must be replenished with sterilized bandages.
 * **DF Psychology:** Terror and adrenaline during acute injury; profound relief upon medic arrival ($+60$ Mood); long-term survival trauma requires convalescent care.
-* **Test Gates:** **G2 (Response Time):** Local paramedic response time $< 3\text{ minutes}$, beating legacy 911 EMS. **G4 (Cold Chain):** Medication refrigerator temperature excursions trigger audible alarms within 60 seconds.
+* **Test Gates:** **G2 (Response Time):** Local paramedic response time $< 180{,}000\,\mathrm{ms}$ ($3\text{ minutes}$), beating legacy 911 EMS. **G4 (Cold Chain):** Medication refrigerator temperature excursions above $277{,}150\,\mathrm{mK}$ ($4^\circ\text{C}$) trigger audible alarms within $60{,}000\,\mathrm{ms}$.
 
-#### Scenario 21: `psi_mediation.md` (`SCN-PSI-MEDIATION`) — Restorative Justice & Conflict Resolution
-* **Ludic Mechanics:** De-escalating interpersonal grievances and resource disputes; convening restorative justice circles; agreeing upon restitution work pacts without state police.
-* **Founder Affordances:** `[Call Restorative Circle]`, `[Speak from Heart with Talking Stick]`, `[Propose Restitution Labor]`, `[Embrace in Forgiveness]`.
+#### Scenario 21: `psi_mediation/README.md` (`SCN-PSI-MEDIATION`) — Restorative Justice & Slow-Path Jurisprudence
+* **Ludic Mechanics:** De-escalating interpersonal grievances and boundary lease conflicts; convening restorative justice circles via **Layer 5 Slow-Path Jurisprudence**; compiling human-deliberated mediation agreements into deterministic Layer 4 BPMN precedent without state police.
+* **Founder Affordances:** `[Call Restorative Circle]`, `[Speak from Heart with Talking Stick]`, `[Propose Restitution Labor]`, `[Compile L5 Precedent to L4 Envelope]`.
 * **Voxel Interactions:** Neutral meeting circle space surrounded by circular cob seating.
-* **DF Psychology:** Simmering resentment decays into catharsis and tears of reconciliation; unresolved grudges lead to factional schisms and tantrums.
-* **Test Gates:** **G3 (Confidentiality):** Mediation transcripts encrypted locally; only the signed restitution pact is stored. **G5 (Restitution):** Harm is repaired through physical labor for the victim, not cash fines.
+* **DF Psychology:** Simmering resentment decays into catharsis and tears of reconciliation; unresolved grudges lead to factional schisms or Safe-Harbor Severance.
+* **Test Gates:** **G3 (Confidentiality):** Mediation transcripts encrypted locally; only the signed restitution pact and compiled L4 boundary lease are stored. **G5 (Restitution):** Harm is repaired through physical labor or schedule adjustments, not cash fines.
 
 ---
 
-### 3.5. Act V: Shocks, Resilience & Decoupling
+### 3.5. Act V: Shocks, Resilience & Decoupling (Wave F)
 
-#### Scenario 22: `rho_adversarial.md` (`SCN-RHO-ADVERSARY`) — Adversarial Defense & Threat Modeling
-* **Ludic Mechanics:** Defending against hostile municipal code enforcement raids, predatory zoning citations, utility shutoffs, and drone surveillance; deploying optical and acoustic shielding.
-* **Founder Affordances:** `[Deploy Camouflage Netting]`, `[Verify Legal 501(d) Shield]`, `[Zeroize Compromised Keys]`, `[Record Code Officer with Bodycam]`.
-* **Voxel Interactions:** Boundary visual blockers reduce parcel visibility from the public roadway, suppressing legacy inspection triggers.
-* **DF Psychology:** Paranoia and hyper-vigilance under active scrutiny; solidarity and courage in standing firm against corrupt municipal officials.
+#### Scenario 22: `rho_adversarial/README.md` (`SCN-RHO-ADVERSARIAL`) — Regulatory Resilience & Threat Modeling
+* **Ludic Mechanics:** Navigating municipal code enforcement audits, zoning inspections, utility tariff spikes, and Sybil radio floods modeled in structural good faith by `col-adversaryd` DES; maintaining acoustic (`<= 550 cB` day / `< 380 cB` night) and structural code compliance.
+* **Founder Affordances:** `[Verify Enveloping Acoustic Compliance]`, `[Present 501(d) / Cooperative Interface Audit]`, `[Zeroize Compromised Keys]`, `[Inspect DES Boundary Pressure]`.
+* **Voxel Interactions:** Insulated cob and acoustic baffles attenuate perimeter decibel leakage, keeping the parcel within legal municipal thresholds.
+* **DF Psychology:** Vigilance under regulatory scrutiny; confidence and solidarity when transparent thermodynamic and acoustic logs satisfy code audits without drama.
 * **Test Gates:** **G3 (Tamper):** Physical breach of server enclosure zeroes volatile memory in $< 10\text{ ms}$. **G4 (Immunity):** Sybil packet floods on mesh radio are dropped at the physical layer without CPU lockup.
 
-#### Scenario 23: `upsilon_shock.md` (`SCN-UPSILON-SHOCK`) — Ecological Shock & Black-Start Resilience
-* **Ludic Mechanics:** Surviving a catastrophic ice storm and prolonged regional power grid blackout; executing a cold black-start of the local microgrid; sharing emergency heat and soup with frozen legacy neighbors.
+#### Scenario 23: `upsilon_shock/README.md` (`SCN-UPSILON-SHOCK`) — Ecological Shock & Black-Start Resilience
+* **Ludic Mechanics:** Surviving a catastrophic ice storm and prolonged regional power grid blackout; executing a cold black-start of the local microgrid; sharing emergency heat and hot pea soup (`SCN-GAMMA-KITCHEN`) with frozen neighbors.
 * **Founder Affordances:** `[Switch Microgrid to Island Mode]`, `[Clear Heavy Snow from PV Array]`, `[Fire Up Main Rocket Heater]`, `[Open Warming Shelter Doors]`.
 * **Voxel Interactions:** Heavy snow voxels accumulate on roofs and solar panels; freezing temperatures penetrate uninsulated walls, testing thermal mass.
 * **DF Psychology:** Survival dread transformed into triumphant solidarity as lights stay on while the surrounding city goes pitch black.
 * **Test Gates:** **G1 (Autarky):** Microgrid maintains critical heating and life-support loads for 72 hours of total grid blackout. **G2 (Black-Start):** Inverters bootstrap successfully from battery storage without external AC reference.
 
-#### Scenario 24: `omega_decoupling.md` (`SCN-OMEGA-DECOUPLING`) — Terminal Decoupling Singularity
-* **Ludic Mechanics:** Reaching the sovereign autarky threshold ($\mathcal{S}_{\text{autarky}} \ge 1.25$); cutting the physical high-voltage grid drop and water meter; dissolving the legacy corporate shell into a Perpetual Purpose Trust; dissolving the Fog of Legacy into a verdant commons corridor.
-* **Founder Affordances:** `[Physically Sever Legacy Utility Drop]`, `[Smash Municipal Water Meter]`, `[Dissolve Corporate Shell Paperwork]`, `[Celebrate Emancipation Day]`.
-* **Voxel Interactions:** The high-voltage connection wire is permanently deleted; the property boundary fence opens into an uninterrupted bioregional commons corridor.
-* **DF Psychology:** Complete, transcendent emancipation from wage servitude and debt anxiety (`THOUGHT_SOVEREIGN_SINGULARITY`, $+100$ permanent Mood buff, zero baseline stress).
-* **Test Gates:** **G1 (Zero Net External Exergy):** Node produces $125\%$ of its annual energy and caloric needs. **G6 (Terminal Independence):** All legacy fiat HUD counters are permanently deactivated; the simulation transitions into a pure thermodynamic negentropy economy.
+#### Scenario 24: `omega_decoupling/README.md` (`SCN-OMEGA-DECOUPLING`) — Terminal Decoupling Singularity & Boundless Time
+* **Ludic Mechanics:** Reaching the sovereign autarky threshold ($\mathcal{S}_{\text{autarky}} \ge 1.25$, $D_t = 0\,\mathrm{bp}$, $\Phi_t = 0\text{ cents/month}$); voluntarily terminating legacy utility contracts; transitioning the entire hardware fleet to `NATIVE_OPEN_SPEC` (**Zero-Stat UI Liberation**); dissolving the Fog of Legacy into a verdant bioregional commons corridor where Dr_Sofia and her community live in **Boundless Time** and creative ***montage***.
+* **Founder Affordances:** `[Voluntarily Terminate Legacy Utility Drop]`, `[Archive Legacy Bank Wrapper Lens]`, `[Ratify Perpetual Commons Trust]`, `[Celebrate Emancipation & Montage Day]`.
+* **Voxel Interactions:** The property boundary fence opens into an uninterrupted bioregional commons corridor connecting across `Arcadia (server-01)`.
+* **DF Psychology:** Complete, transcendent emancipation from wage precarity and debt anxiety (`THOUGHT_SOVEREIGN_SINGULARITY`, $+100$ permanent Mood buff, zero baseline stress, permanent access to unhurried compositional *montage*).
+* **Test Gates:** **G1 (Zero Net External Exergy):** Node produces $\ge 12{,}500\,\mathrm{bp}$ ($125\%$) of its annual energy and caloric needs. **G6 (Terminal Independence):** The *Green Amazon & Legacy Bank L7 Carapace Wrapper* lens enters zero-drain archival state (`D_t == 0 bp`); the simulation operates as a pure thermodynamic negentropy and creative *montage* commons.
 
 ---
 
@@ -680,8 +807,8 @@ Our core macroscopic gameplay loop is **"Metabolic Scavenging & Infrastructure R
 ├─────────────────────────┬───────────────────────────────┬────────────────────────────────────────┤
 │ Target Legacy System    │ Bridging / Reclamation Method │ Operational Hazard / Regulatory Friction│
 ├─────────────────────────┼───────────────────────────────┼────────────────────────────────────────┤
-│ High-Voltage Power Grid │ Inductive line couplers, peak │ Arc flash hazard, transformer overload,│
-│ (12kV / 240V drops)     │ shaving bridges, PV buffer    │ smart-meter phase imbalance alert      │
+│ Split-Phase Power Grid  │ Hybrid transfer switches, peak│ Breaker trip (`> 9,600,000 mW`),       │
+│ (240V / 48V DC buses)   │ shaving bridges, PV buffer    │ smart-meter phase imbalance alert      │
 ├─────────────────────────┼───────────────────────────────┼────────────────────────────────────────┤
 │ Municipal Water & Sewer │ Saddle-valve branch junctions,│ Water pressure drop alert, backflow    │
 │ (Cast-iron mains)       │ stormwater bioswale catchment │ contamination, municipal shutoff order │
@@ -697,11 +824,11 @@ Our core macroscopic gameplay loop is **"Metabolic Scavenging & Infrastructure R
 #### 4.3.2. Detailed Utility Bridging & Material Reclamation Mechanics
 
 ##### 1. Power Grid Bridging & Smart Meter Anomaly Counter:
-* **The Bridge:** Founder 01 couples an auxiliary transfer bridge to a 240V utility drop to stabilize early-stage microgrid battery banks before sufficient solar capacity is erected.
-* **Exergy Yield:** Delivers up to $7.2\text{ kW}$ directly into local LFP battery storage.
-* **Smart Meter Anomaly Counter:** Drawing $> 30\text{ A}$ unbuffered creates a localized thermal signature and grid-phase imbalance. The utility's smart anomaly counter (modeled by Layer 7 `col-adversaryd` DES) rises by $+1\%$ per 100 ticks. At $100\%$, a municipal inspection crew accompanied by code enforcement audits the parcel. Drawing $< 10\text{ A}$ safely dissipates the counter at $-0.5\%$ per 100 ticks.
+* **The Bridge:** Founder 01 couples a hybrid transfer bridge to Lot 402's 240V split-phase utility drop (`9,600,000 mW` main breaker ceiling) to stabilize early-stage microgrid battery banks before sufficient solar capacity is erected.
+* **Exergy Yield:** Delivers up to $7{,}200{,}000\,\mathrm{mW}$ ($7.2\text{ kW}$) directly into local LFP battery storage.
+* **Smart Meter Anomaly Counter:** Drawing $> 30\text{ A}$ unbuffered creates a localized thermal signature and grid-phase imbalance. The utility's smart anomaly counter (modeled by Layer 7 `col-adversaryd` DES) rises by $+100\,\mathrm{bp}$ ($+1\%$) per 100 ticks. At $10{,}000\,\mathrm{bp}$ ($100\%$), a municipal inspection crew accompanied by code enforcement audits the parcel. Drawing $< 10\text{ A}$ safely dissipates the counter at $-50\,\mathrm{bp}$ ($-0.5\%$) per 100 ticks.
 * **Successive Over-Relaxation (SOR) Electrical Flow Solver:**
-  Current propagation across 12kV distribution lines and 240V drops is modeled via **SOR ($\omega = 1.6$)**:
+  Current propagation across 240V split-phase distribution buses and 48V DC battery drops is modeled via **SOR ($\omega = 1.6$)**:
   $$\mathbf{G}\mathbf{V} = \mathbf{I}$$
   Because low-impedance copper distribution lines ($R \approx 0.005\ \Omega, g \approx 200\text{ S}$) connect directly to high-impedance local battery drops ($R \approx 8.0\ \Omega, g \approx 0.125\text{ S}$), extreme conductance contrast stalls unrelaxed solvers. SOR contracts spectral error rapidly, converging in $< 20$ iterations ($\epsilon < 10^{-4}$). To prevent singular floating matrices ($\det(\mathbf{G}) = 0$) during islanding, the microgrid incorporates a virtual earth ground node ($g_{\text{virtual\_earth}} = 10^{-6}\text{ S}$), backed by a direct Sparse Cholesky fallback ($< 0.12\text{ ms}$) during topology splices.
 
@@ -753,11 +880,11 @@ Oasis simulates three radically distinct biomes:
 #### 4.3.4. Spatial Chunk Memory & 128-Chunk Active Visibility Window
 To render expansive biomes without exceeding WASM's 256.00 MB linear memory ceiling, the engine maintains a **128-chunk active sector visibility window** ($128 \times 128\text{ KB} = 16.38\text{ MB}$). A full neighborhood sector ($8 \times 8 \times 4$ chunks = 256 chunks) is simulated hierarchically: the core 128 chunks closest to Founder 01 execute full-fidelity thermodynamics, hydrology, and voxel physics, while outer chunks utilize compressed macro-block representations.
 
-#### 4.3.5. The Macro Progression Arc: Three Epochs of Sovereignty
+#### 4.3.5. The Macro Progression Arc: Three Epochs of Sovereignty Toward Boundless Time
 The journey of Lot 402 spans three historical epochs:
-1. **Epoch 1: Legacy Utility Dependency:** High reliance on municipal utilities. Rapid fiat escrow drain ($\$1,450$ starting balance). Vulnerability to tariff rate hikes, supply-chain bottlenecks, and smart-meter audits.
-2. **Epoch 2: Metabolic Scavenging & Regenerative Transition (Symbiotic Dual-Membrane):** Bridging auxiliary power, harvesting rainwater in keyline swales, depaving driveways into cover-crop food forests, quarrying urbanite for insulated rooms, and establishing compost toilets and greywater reed beds.
-3. **Epoch 3: Sovereign Severance (Singularity):** Physical utility drops voluntarily disconnected. Solar microgrid and rain catchment achieve $\ge 125\%$ autarky. The municipal meter stops spinning, and monthly fiat drain drops to zero.
+1. **Epoch 1: Legacy Utility & Green Amazon Dependency ($D_0 = 10{,}000\,\mathrm{bp}$):** High reliance on municipal utilities and automated 12h Green Amazon grocery deliveries draining the finite **`$20,000.00` (`2,000,000` integer USD cents) Legacy Bank Checking Reserve (`BANK-LOT402-CHECKING`)**. Appliances begin in the **Scavenged L7 Fleet (`SCAVENGED_L7_SHIMMED`)** with vampire shim draw and blind wear hard-blocks.
+2. **Epoch 2: Metabolic Scavenging, Right-to-Repair Retrofits & Regenerative Transition (Symbiotic Dual-Membrane):** Commissioning turnkey blueprints via the Intent U-Turn; harvesting rainwater in keyline swales; restoring compacted suburban clay subsoil with *Pisum sativum* field peas and compost; retrofitting appliances into the **Right-to-Repair Hybrid Fleet (`RIGHT_TO_REPAIR_HYBRID`)**; and halting the 12h Green Amazon grocery drain with home-grown pea soup (`SCN-GAMMA-KITCHEN`).
+3. **Epoch 3: Sovereign Severance, Native Open-Spec Fleet & Boundless Time ($D_t = 0\,\mathrm{bp}, \Phi_t = 0$):** Physical utility drops voluntarily terminated. Solar microgrid and rain catchment achieve $\ge 12{,}500\,\mathrm{bp}$ ($125\%$) autarky. The hardware fleet graduates to **`NATIVE_OPEN_SPEC`** (**Zero-Stat UI Liberation**), freeing Dr_Sofia's daily circadian schedule for unhurried **compositional *montage*** (**"The TeX Asymptote"**).
 
 ---
 
@@ -834,12 +961,15 @@ Oasis contains zero custom P2P networking code. All multiplayer coordination rou
 │       │                              │ Canceling)**, **Exponential Demurrage**, & `FlowContract` │
 ├───────┼──────────────────────────────┼───────────────────────────────────────────────────────────┤
 │ **L4**│ Keyless Deterministic BPMN   │ **Keyless Deterministic 10 Hz Wasmtime BPMN Execution     │
-│       │ Execution Engine             │ Engine**; 5-Tier Priority Queue, instruction-fuel metering│
+│       │ Execution Engine             │ Engine**; 5-Tier Priority Queue, 3-Tier Hardware Cascade, │
 │       │ (`col-execd`)                │ ecological floor enforcement, `WorkToken` & `[YIELD]`     │
 ├───────┼──────────────────────────────┼───────────────────────────────────────────────────────────┤
-│ **L5**│ Cryptographic Identity, VCs  │ **W3C DID Core (`did:key`, `did:peer`)**, **Ed25519 /     │
-│       │ & FROST Governance Engine    │ FROST Threshold Keypairs** (`mlockall()`), **BBS+ ZKP     │
-│       │ (`col-kmsd`)                 │ Verifiable Credentials**, **Trust Rings ($R_0 \to R_6$)** │
+│ **L5**│ Cryptographic Identity, VCs, │ **W3C DID Core (`did:key`, `did:peer`)**, **Ed25519 /     │
+│       │ Enveloping Hypervisor & Voice│ FROST Threshold Keypairs** (`mlockall()`), **BBS+ ZKP     │
+│       │ (`col-kmsd`)                 │ VCs**, **Trust Rings ($R_0 \to R_6$)**, $V_i(t)=1+R_i(t)$ │
+├───────┼──────────────────────────────┼───────────────────────────────────────────────────────────┤
+│ **L6**│ Local Semantic Protocol &    │ **`col-commonsd` + `col-gatewayd` (`:8443 VLAN 30`)**;    │
+│       │ Multi-Lens Agora Compiler    │ JSON-LD Compiler, Semantic Diff Decompiler, 6 Lenses      │
 ├───────┼──────────────────────────────┼───────────────────────────────────────────────────────────┤
 │ **L7**│ Legacy World DES Emulation & │ Good-Faith Discrete Event Simulation (`col-adversaryd`);  │
 │       │ Migration Wave Generators    │ Tariff Modeling, Code Audits, `MigrationWaveArrivalEvent` │
@@ -861,15 +991,105 @@ Strictly bounded to $\kappa \in [0.05, 1.0]$. The bounded term $\left(1 - \tanh(
 
 ---
 
+### 4.5. Polycentric Overlapping Nodes, The Enveloping Node Hypervisor, Two-Speed Jurisprudence & Unified Node Voting ($V_i(t) = 1 + R_i(t)$)
+
+#### 4.5.1. Decoupling Layer 5 Institutional Nodes from Layer 2 Spatial Coordinates
+A fundamental breakthrough of V7.0 (`CCI-4`) is that **Layer 5 institutional nodes are functional governance domains, not rigid geographic polygons**. Even on Day 1 at $N=1$ inside a single suburban parcel (**Lot 402**), four distinct child nodes coexist within the same physical property and are coordinated by a domain-blind **Enveloping Node Hypervisor (`node-00:lot402-envelope`)** that fractally scales outward (`node-00:lot402-envelope` $\to$ `envelope:oak-cul-de-sac-street` $\to$ `envelope:cascadia-watershed`):
+1. **`node-01:office-coordinator` (Solo Studio & Homelab):** Runs `SCN-ZERO-SOFTWARE` builds (`arch.homelab_cad_workstation`, `arch.sovereign_node_rack`) under a strict `< 380 cB` nocturnal and `<= 420 cB` daytime quiet-focus lease.
+2. **`node-02:garage-fab` (Garage Maker Bench):** Runs `SCN-ALPHA-FAB` 3D printing, CNC milling, and Right-to-Repair retrofit fabrication under a `<= 550 cB` daytime acoustic lease.
+3. **`node-03:garden-agro` (Backyard Keyline Garden):** Manages staked `GardenPlotScope` beds, field pea cover crops, and greywater/rainwater swales.
+4. **`node-04:hearth-galley` (Household / Communal Hearth):** Runs `SCN-GAMMA-KITCHEN` pea soup sterilization ($F_0 \ge 347{,}150\,\mathrm{mK}$) and Dual-Loop Bakery batches.
+
+The Enveloping Node Hypervisor is **domain-blind**: it never micromanages how a child node bakes bread or compiles code. It arbitrates only shared physical boundary leases—**acoustic decibels (`cB`)**, **electrical breaker capacity (`9,600,000 mW` main panel cap)**, **thermal dissipation (`mK` / `mW`)**, and **spatial `GardenPlotScope` footprints (`mm`)**.
+
+#### 4.5.2. The Four Constitutional Pillars of Layer 5 & Two-Speed Jurisprudence
+Every Layer 5 node (`col-kmsd`) is structured around **Four Constitutional Pillars**:
+1. **Pillar I — Surface Allocation (`EnvelopeBoundaryLease` / `EnvelopingBoundaryLeaseV50`):** Finite-TTL boundary capability leases for watts (`mW`), acoustic centibels (`cB`), and spatial volumes (`mm`).
+2. **Pillar II — Work Capabilities (`WorkCapabilityLease`):** BBS+ verifiable credentials authorizing operation of high-energy or safety-critical tooling (`SCN-KAPPA-APPRENTICESHIP`).
+3. **Pillar III — Process Voice (`NodeMemberVoiceStateV50`):** The member's voting weight $V_i(t) = 1 + R_i(t)$ over node workflow parameters and charters.
+4. **Pillar IV — Jurisprudence Rules (Two-Speed Jurisprudence & Fault-Before-Malice):**
+   * **Fast Path (Autonomous Cybernetic Damping, $< 100\,\mathrm{ms}$):** Pre-ratified finite lease TTLs and physical safety preemption. If `node-02:garage-fab` (CNC router) and `node-04:hearth-galley` (induction kettle) simultaneously demand `11,200,000 mW` against Lot 402's `9,600,000 mW` main breaker—or if the garage CNC exceeds `420 cB` while `node-01:office-coordinator` holds an active quiet lease—Layer 2/Layer 4 automatically throttles or pauses the lower-priority lease (`LeasePriorityTier`) in $< 100\,\mathrm{ms}$ without waking human assembly governance.
+   * **Slow Path (Deliberative Precedent Compilation):** When an unresolvable schedule or boundary conflict triggers a Tier-3 `TRUE_CONSTRAINT_HARD_BLOCK` (`[YIELD]`), Layer 4 yields upward (`L4 -> L5 -> L6`). Layer 6 decompiles the conflict into a human-legible **Semantic Diff** inside *The Enveloping Node Hypervisor Lens* (`/api/l6/v1/envelope`). Once the members ratify a resolution (`SCN-PSI-MEDIATION`), Layer 6 compiles the decision back into a deterministic Layer 4 BPMN precedent so the same conflict never requires human deliberation twice.
+
+#### 4.5.3. Unified Node Voting Formula $V_i(t) = 1 + R_i(t)$ Across Scale Regimes ($N=1, N=2, N \gg 2$)
+Across all Layer 5 nodes, member governance weight obeys the **Unified Node Voting Formula (`CCI-2`)**:
+$$V_i(t) = B + R_i(t) = 1 + R_i(t) \qquad \Longleftrightarrow \qquad V_{i,\mathrm{bp}}(t) = 10{,}000 + R_{i,\mathrm{bp}}(t)$$
+
+Where:
+* $B = 1.0$ (`10,000 bp`) is the **unconditional, non-decaying civic baseline voice** belonging to every node member ($i \in N_s$). It can never be slashed to zero.
+* $R_i(t)$ (`R_{i,bp}(t)`) is the member's **domain-scoped, exponentially decaying operational reputation** ($\frac{dR_i}{dt} = -\lambda R_i + \eta \dot{W}_{\mathrm{verified}}$) earned through verified Layer 3 `PoTW` stewardship in that node and decaying with seasonal half-life $\tau_{1/2}$ toward **Dormant Equilibrium ("The TeX Asymptote")**.
+* **Scope Separation ($N_s$ vs. $N_p$):** Voting weight $V_i(t)$ applies strictly to **Internal Node Membership ($N_s$)**. External neighbors who consume output ($N_p$) never dilute node stewardship voice; their preferences route via zero-surveillance anonymous demand leases (`AnonymousAppetiteLeaseV50`).
+
+```
+┌──────────────────────────────────────────────────────────────────────────────────────────────────┐
+│          SCALE REGIMES OF THE UNIFIED VOTING FORMULA: V_i(t) = 1 + R_i(t) (10,000 bp + R)        │
+├───────────────────────────┬──────────────────────────────────────────────────────────────────────┤
+│ Scale Regime              │ Governance Topology & Mathematical Behavior                          │
+├───────────────────────────┼──────────────────────────────────────────────────────────────────────┤
+│ **Stage 1A: Genesis Solo**│ Dr_Sofia is the sole member ($N_s = 1$) of Lot 402's 4 child nodes.  │
+│ ($N = 1$)                 │ Her share of node voice is $\frac{1 + R_1(t)}{1 + R_1(t)} = 100\%$.  │
+│                           │ Frictionless auto-ratification while accumulating foundational L3    │
+│                           │ `PoTW` history ($R_1(t)$) in the IPLD ledger.                        │
+├───────────────────────────┼──────────────────────────────────────────────────────────────────────┤
+│ **Stage 1B: Dyadic Split**│ When Marcus joins the Garage Maker Bench (`node-02:garage-fab`,      │
+│ ($N = 2$)                 │ $N_s = 2$) while Dr_Sofia remains $N_s = 1$ in her Solo Studio       │
+│                           │ (`node-01`), both hold equal baseline voice $B = 10{,}000\,\mathrm{bp}$│
+│                           │ plus their active workshop stewardship $R_i(t)$. Unresolved deadlocks│
+│                           │ fall back to **Safe-Harbor Lease Severance (`SafeHarborSeverance`)** │
+│                           │ (splitting time-slots or tool custody cleanly without hostility).    │
+├───────────────────────────┼──────────────────────────────────────────────────────────────────────┤
+│ **Stage 2 & 3: Community**│ Once node membership crosses the **Safety Crossover Threshold        │
+│ **& Bioregional Scale**   │ ($N > R + 2$)**, full $k$-of-$n$ **FROST threshold signatures** and  │
+│ ($N \gg 2, N > R + 2$)    │ bicameral policy envelopes activate. No hyper-active veteran can     │
+│                           │ permanently disenfranchise newcomers or elders because $R_i(t)$      │
+│                           │ decays under $\lambda$ while every member retains $B = 10{,}000\,\mathrm{bp}$.│
+└───────────────────────────┴──────────────────────────────────────────────────────────────────────┘
+```
+
+```cpp
+namespace oasis::stack {
+
+enum class LeasePriorityTier : uint8_t {
+    TIER_0_LIFE_SAFETY_PREEMPTION = 0, // <100ms L2 hazard trip / paramedic beacon
+    TIER_1_QUIET_FOCUS_SANCTUARY  = 1, // Solo Studio / Bedroom nocturnal <380 cB, quiet <=420 cB
+    TIER_2_METABOLIC_HEARTH       = 2, // Pea soup sterilization (F0 >= 347,150 mK) & staple bake
+    TIER_3_FABRICATION_BATCH      = 3, // Garage CNC / 3D printer <=550 cB daytime lease
+    TIER_4_OPPORTUNISTIC_COMPUTE  = 4  // Hermetic background builds / thermal water pre-heat
+};
+
+struct alignas(8) EnvelopeBoundaryLease {
+    uint64_t lease_id{0};
+    char     enveloping_node_id[32]{"node-00:lot402-envelope"};
+    char     child_node_id[32]{};
+    uint64_t max_power_mw{0};          // e.g., 9,600,000 mW Lot 402 main breaker ceiling
+    uint32_t max_acoustic_cb{0};       // e.g., 420 cB quiet focus, 550 cB day, 380 cB night
+    int32_t  bounds_origin_mm[3]{};    // Physical spatial lease origin in millimeters
+    uint32_t bounds_extents_mm[3]{};   // Physical spatial lease extents in millimeters
+    uint64_t lease_ttl_ms{0};          // Finite Fast-Path lease duration in milliseconds
+    LeasePriorityTier priority{LeasePriorityTier::TIER_3_FABRICATION_BATCH};
+    uint8_t  preempted_flag{0};        // Set to 1 on <100ms Fast-Path preemption
+    uint8_t  reserved[6]{};
+};
+
+constexpr uint64_t ComputeMemberVotingWeightBp(uint64_t active_reputation_bp) noexcept {
+    constexpr uint64_t kCivicBaselineBp = 10'000; // B = 1.0 (10,000 basis points, non-decaying)
+    return kCivicBaselineBp + active_reputation_bp;
+}
+
+} // namespace oasis::stack
+```
+
+---
+
 ## 5. Inviolable Architectural & Anti-Bleed Invariants
 
 ### 5.1. The 6 Anti-Bleed & Airgap Invariants
-To preserve strict Separation of Concerns (SoC) and hardware safety, Oasis enforces six inviolable architectural boundaries:
-1. **Zero Embedded Daemons:** Oasis never compiles, links, or embeds Sovereign Stack daemons (`col-telemetryd` through `col-adversaryd`).
+To preserve strict Separation of Concerns (SoC) and hardware safety across the Oasis Engine and the **9 native POSIX daemons** (`col-telemetryd`, `col-meshd`, `col-storaged`, `col-execd`, `col-kmsd`, `col-commonsd`, `col-adversaryd`, `col-gatewayd`, and `col-swarmd`), Oasis enforces six inviolable architectural boundaries:
+1. **Zero Embedded Daemons:** Oasis never compiles, links, or embeds Sovereign Stack daemons (`col-telemetryd` through `col-swarmd`) inside the WebGPU render loop; SITL integration communicates strictly via UHAI IPC and `shared_stack_runtime.hpp`.
 2. **Zero In-Engine Private Keys:** Oasis never touches raw Ed25519, FROST, or BBS+ private keys. Keys reside exclusively in `col-kmsd` (Layer 5) under `mlockall()` memory protection. Oasis holds only an opaque 32-byte `author_did` handle.
 3. **Zero Custom P2P Networking:** Oasis contains zero libp2p, zero WebRTC sockets, zero LoRa packet decoders, and zero P2P mesh code. All multiplayer routes through Layer 2 (`col-meshd`) and Layer 3 (`col-storaged`).
-4. **Zero In-Engine BPMN XML Parsers:** Oasis emits canonical 264-byte binary `SpatialIntentPayload` structs; Layer 4 (`col-execd` Keyless Deterministic 10 Hz Wasmtime BPMN Engine) executes BPMN 2.0 workflows, enforces ecological floors, and returns `WorkToken` packets.
-5. **Zero In-Engine Fiat Accounting:** Oasis simulates physical exergy (watts, liters, joules); Layer 7 (`col-adversaryd`) models fiat tariffs and municipal citations via DES.
+4. **Zero In-Engine BPMN XML Parsers:** Oasis emits canonical 264-byte binary `SpatialIntentPayload` structs; Layer 4 (`col-execd` Keyless Deterministic 10 Hz Wasmtime BPMN Engine) executes BPMN 2.0 workflows, applies the 3-Tier Hardware Adaptation Cascade, enforces ecological floors, and returns `WorkToken` packets.
+5. **Zero In-Engine Float or Fiat Drift:** Oasis and all L2–L7 daemons communicate across UHAI strictly in **64-bit/32-bit fixed-point SI integers** (`uJ`, `mW`, `mK`, `mg`, `mL`, `mm`, `bp`, `cB`, `ms`, `cents`); Layer 7 (`col-adversaryd`) models legacy fiat tariffs, the `$20,000` (`2,000,000 cents`) Legacy Bank reserve drain, and municipal citations via DES.
 6. **Outward-Only Simulated Telemetry (`QUALITY_SIMULATED = 0x01`):** Oasis is strictly an **outward producer** of synthetic 32-byte `TelemetrySample` frames into the Sovereign Stack for SITL stress-testing and **never ingests live physical telemetry** to recalibrate the simulator. Every outbound telemetry frame is stamped with `quality_flag = 0x01` (`QUALITY_SIMULATED`), guaranteeing that Sprint 4's Hardware Airgap Filter mathematically drops simulated packets before they can ever actuate physical hardware.
 
 ### 5.2. 256.00 MB WASM Linear Memory Partitioning
@@ -908,46 +1128,49 @@ Zero heap allocation (`malloc`/`new`) occurs on the simulation tick.
   * Cadastral CAD / Fog / `F1–F4` Info-View Pass: $0.60\text{ ms}$
   * **Total Active Frame Time:** $7.40\text{ ms}$ ($10.60\text{ ms}$ hard budget cap), leaving $> 36\%$ safety headroom.
 
-### 5.4. UHAI IPC Bridge & Canonical Binary Struct Layouts (`uhai_ring_buffer.hpp`)
+### 5.4. 64-Bit Fixed-Point SI UHAI IPC Bridge & Canonical Binary Struct Layouts (`uhai_ring_buffer.hpp`)
 * **High-Frequency Outward Data Plane:** POSIX SPSC shared memory ring buffer (`/dev/shm/uhai_telemetry.ring`, $< 50\ \mu\text{s}$ latency) carrying outward 32-byte `TelemetrySample` payloads (packed inside 64-byte cache-aligned `TelemetrySlot` lines) stamped with `QUALITY_SIMULATED (0x01)` from Layer 1b (Oasis) into Layer 2/3 daemons.
+* **Zero IEEE-754 Floats Across UHAI (`CCI-6`):** All wire structs in `uhai_ring_buffer.hpp` use deterministic integer fixed-point SI fields (`fps_milli` / `tick_interval_us`, `founder_stress_bp` / `homeostatic_strain_bp`, `spatial_origin_mm[3]`, `spatial_extents_mm[3]`, `int64_t rate_uj_per_tick` in 64B `FlowContract`, `uint32_t vm_tick_rate_mhz` in 104B `L4ExecutionTelemetry`, and `int64_t required_exergy_uj` + `uint8_t anonymous_lease_cid[32]` in 456B `UpwardYieldPacket`).
 * **Cache-Line Isolation:** `SharedRingHeader` occupies 3 cache lines (192 bytes): Cache line 0 (producer write index & dropped frames counter); Cache line 1 (consumer read index); Cache line 2 (static config). Total SHM size is 65,728 bytes.
-* **Asynchronous Control Plane:** Unix Domain Sockets (`/var/run/collective/uhai.sock`) and lock-free SPSC rings transporting 264-byte `SpatialIntentPayload` designations, 64-byte Sprint 9 `FlowContract` packets, BPMN `WorkToken` packets, and BBS+ verifiable credentials.
+* **Asynchronous Control Plane:** Unix Domain Sockets (`/var/run/collective/uhai.sock` and adjacent layer sockets `l5_l6.sock`, `l4_l5.sock`, `l6_l7.sock`) and lock-free SPSC rings transporting 264-byte `SpatialIntentPayload` designations, 64-byte Sprint 9 `FlowContract` packets, BPMN `WorkToken` packets, and BBS+ verifiable credentials.
 
 ```cpp
 namespace oasis::uhai {
 
-// Canonical 32-Byte Outward Telemetry Sample (`uhai_ring_buffer.hpp`)
+// Canonical 32-Byte Outward Fixed-Point SI Telemetry Sample (`uhai_ring_buffer.hpp`)
+// Packed inside 64-Byte cache-line `TelemetrySlot` (zero IEEE-754 floats)
 #pragma pack(push, 8)
 struct alignas(8) TelemetrySample {
-    uint64_t frame_count{0};        // 8B: Monotonic engine simulation/render frame count
-    uint64_t timestamp_ns{0};       // 8B: Nanosecond timestamp (HLC or steady_clock)
-    float    fps{0.0f};             // 4B: Current WebGPU render frame rate (60.0 Hz target)
-    float    founder_stress{0.0f};  // 4B: Founder psychological stress accumulator [0..100,000]
-    uint32_t memory_slot_count{0};  // 4B: Active slots in 32-slot episodic memory ring
-    uint8_t  biome_id{0};           // 1B: 0=Suburban, 1=Urban, 2=Permaculture
+    uint64_t frame_count{0};         // 8B: Monotonic engine simulation/render frame count
+    uint64_t timestamp_ns{0};        // 8B: Nanosecond timestamp (HLC or steady_clock)
+    uint32_t fps_milli{60'000};      // 4B: Millihertz render/sample rate (60,000 mHz = 60.0 Hz; L2 alias tick_interval_us)
+    uint32_t founder_stress_bp{0};   // 4B: Homeostatic strain / stress in basis points [0..100,000]
+    uint32_t memory_slot_count{0};   // 4B: Active slots in 32-slot episodic memory ring
+    uint8_t  biome_id{0};            // 1B: 0=Suburban, 1=Urban, 2=Permaculture
     union {
-        uint8_t quality_flags{0x01};// 1B: Strictly 0x01 (QUALITY_SIMULATED)
+        uint8_t quality_flags{0x01}; // 1B: Strictly 0x01 (QUALITY_SIMULATED)
         uint8_t quality_flag;
     };
-    uint16_t reserved{0};           // 2B: Padding for strict 8-byte alignment
+    uint16_t reserved{0};            // 2B: Padding for strict 8-byte alignment
 };
 #pragma pack(pop)
 static_assert(sizeof(TelemetrySample) == 32, "TelemetrySample must be exactly 32 bytes.");
 
-// Canonical 264-Byte Spatial Intent Payload (`uhai_ring_buffer.hpp`)
+// Canonical 264-Byte Fixed-Point SI Spatial Intent Payload (`uhai_ring_buffer.hpp`)
+// Packed inside 320-Byte cache-line `SpatialIntentSlot` (zero IEEE-754 floats)
 #pragma pack(push, 8)
 struct alignas(8) SpatialIntentPayload {
-    uint8_t  intent_cid[32]{};      // 32B: SHA256 / CID digest of JSON-LD schema or treaty spec
-    uint8_t  author_did[32]{};      // 32B: Opaque 32-byte founder DID handle (Anti-Bleed Inv 2)
-    uint64_t timestamp_ns{0};       // 8B:  Nanosecond epoch timestamp
-    uint16_t intent_type{0};        // 2B:  IntentType enum (1=SPATIAL_AFFORDANCE, etc.)
-    uint8_t  quality_flag{0x01};    // 1B:  Strictly 0x01 (QUALITY_SIMULATED)
-    uint8_t  status{0};             // 1B:  0=Draft, 1=Validated, 2=Compiled
-    uint32_t payload_bytes{0};      // 4B:  Byte length of inline JSON-LD payload
-    float    spatial_origin[3]{};   // 12B: 3D Voxel coordinates (x, y, z) for Cadastral anchor
-    float    spatial_extents[3]{};  // 12B: Voxel bounding box extents (dx, dy, dz)
-    char     schema_uri[32]{};      // 32B: JSON-LD schema or target URI (e.g., "oasis:dig_swale")
-    char     payload_jsonld[128]{}; // 128B: Compact canonical JSON-LD intent parameters
+    uint8_t  intent_cid[32]{};       // 32B: SHA256 / CID digest of JSON-LD schema or treaty spec
+    uint8_t  author_did[32]{};       // 32B: Opaque 32-byte founder DID handle (Anti-Bleed Inv 2)
+    uint64_t timestamp_ns{0};        // 8B:  Nanosecond epoch timestamp
+    uint16_t intent_type{0};         // 2B:  IntentType enum (1=SPATIAL_AFFORDANCE, etc.)
+    uint8_t  quality_flag{0x01};     // 1B:  Strictly 0x01 (QUALITY_SIMULATED)
+    uint8_t  status{0};              // 1B:  0=Draft, 1=Validated, 2=Compiled
+    uint32_t payload_bytes{0};       // 4B:  Byte length of inline JSON-LD payload
+    int32_t  spatial_origin_mm[3]{}; // 12B: 3D Voxel coordinates in integer millimeters (x_mm, y_mm, z_mm)
+    uint32_t spatial_extents_mm[3]{};// 12B: Voxel bounding box extents in integer millimeters (dx_mm, dy_mm, dz_mm)
+    char     schema_uri[32]{};       // 32B: JSON-LD schema or target URI (e.g., "oasis:dig_swale")
+    char     payload_jsonld[128]{};  // 128B: Compact canonical JSON-LD intent parameters
 };
 #pragma pack(pop)
 static_assert(sizeof(SpatialIntentPayload) == 264, "SpatialIntentPayload must be exactly 264 bytes.");
@@ -955,86 +1178,149 @@ static_assert(sizeof(SpatialIntentPayload) == 264, "SpatialIntentPayload must be
 } // namespace oasis::uhai
 ```
 
-### 5.5. The Sovereign Companion App Interaction Boundary & Intent U-Turn (V2.0 Law)
-To eliminate UI bloat and preserve strict cybernetic isolation between 3D spatial simulation and societal governance, Version 6.0 codifies the **Dual-Surface Interaction Boundary Law (V2.0 Law)**:
+### 5.5. Layer 6 as Local Semantic Protocol (HTTP Analogy) & The Constellation of 6 Specialized Application Lenses (V3.0 Companion Law)
+In V7.0, Layer 6 (`col-commonsd` + `col-gatewayd` on **`TLS 1.3 HTTPS/WSS :8443, VLAN 30`**) is **not** a single monolithic "God-App." Just as HTTP/HTML serves fundamentally different applications over a shared transport and semantic substrate, the **Shared Local Layer 6 Semantic Daemon** acts as a local societal protocol serving a **Constellation of 6 Specialized Application Lenses** (`AppCapabilityManifestV1`), while enforcing the Dual-Surface Interaction Boundary:
 
 1. **Layer 1 (Oasis WebGPU Desktop Client — Spatial Actuation Surface):**  
-   The Oasis desktop client is the **exclusive human interface for physical-world spatial actuation**. All 3D Orbital/Arcball camera navigation, voxel raycasting, tactile Right-Click/Left-Click spatial designations (`[Dig Swale]`, `[Build Wall: Cob / Urbanite]`, `[Install Hardware: Inverter]`, `[Designate Sleep/Recreation Zone]`), and somatic character stewardship occur strictly inside Layer 1.
-2. **Layer 6 (Mobile Companion App via `col-gatewayd` on `TLS 1.3 HTTPS/WSS :8443 (VLAN 30)` — Exclusive Societal/Agora Interface):**  
-   The Mobile Companion App—connected exclusively over mTLS/TLS 1.3 **`HTTPS/WSS :8443` on isolated `VLAN 30`** to `col-gatewayd`—is the **exclusive human interface for societal, economic, and Agora interactions** within The Collective (`POST /api/v1/l6/intent`), designed under the pure commons postulate that Layer 7 (the legacy fiat world) does not exist inside the Agora.
-3. **Read-Only "Pop-the-Hood" Cybernetic Diagnostics (Layers 2–5 & Layer 7):**  
-   Within the Companion App, inspection panels for **Layers 2, 3, 4, 5, and 7** are **strictly read-only "pop-the-hood" cybernetic telemetry views** (inspecting Reticulum RNS link SNR, Layer 3 BCC mutual-credit clearings and CRDT Merkle DAGs, Layer 4 Wasmtime BPMN token traces, Layer 5 FROST/DID key handles and Trust Rings $R_0 \to R_6$, and Layer 7 `col-adversaryd` DES boundary pressure). Users never mutate Layers 2–5 or Layer 7 directly from diagnostic views; every societal mutation must enter through Layer 6 and traverse the canonical **Intent U-Turn**:
-   * **Downward Execution (`L6 -> L5 -> L4 -> L3 -> L2 -> L1 UHAI`):** Societal intents submitted at Layer 6 (`POST /api/v1/l6/intent`) pass to Layer 5 (`col-kmsd`) for DID/FROST signature verification and Trust Ring authorization, compile into deterministic BPMN tokens in Layer 4 (`col-execd`), **settle exergy and mutual-credit balances in Layer 3 (`col-storaged`)**, and actuate downward through **`L2 -> L1 (UHAI)`**.
-   * **Upward Yield (`[YIELD] -> L5 -> L6 -> L7`):** When Layer 4 hits a human task gate, moral conflict, or covenant milestone (`[YIELD]`), it yields upward to **`L5: Governance & FROST Policy Evaluation (col-kmsd)`** (ratified by stewards via `POST /api/v1/l6/intent -> L5`), which yields upward to **`L6: Mundane Semantic Camouflage (col-commonsd)`**, and finally to **`L7: Legacy Bridge & DES (col-adversaryd)`** for external regulatory/tariff translation.
+   The Oasis desktop client is the **exclusive human interface for physical-world spatial actuation**. All 3D Orbital/Arcball camera navigation, voxel raycasting, tactile Right-Click/Left-Click spatial designations (`[👁️ Look]`, `[🔍 Inspect (Walk & Observe)]`, `[Stake GardenPlotScope]`, `[Dig Swale]`, `[Build Wall: Cob / Urbanite]`), and somatic character stewardship occur strictly inside Layer 1.
+2. **Layer 6 (`col-commonsd` + `col-gatewayd` on `:8443 VLAN 30` — Shared Semantic Protocol & 6 Specialized Application Lenses):**  
+   Perishable food and durable fabrication tools obey completely different thermodynamic and social lifecycles and must never be crammed into a single generic inventory table. The Local Layer 6 Semantic Daemon serves six purpose-built lenses over dedicated REST/WSS endpoints:
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────────────────────────┐
-│                 THE V2.0 COMPANION APP INTERACTION BOUNDARY & INTENT U-TURN                      │
+│        THE CONSTELLATION OF 6 LAYER 6 APPLICATION LENSES (`col-commonsd` + `col-gatewayd`)       │
+├───────────────────────────────┬──────────────────────┬───────────────────────────────────────────┤
+│ Application Lens & Manifest ID│ Canonical L6 Route   │ Specialized Semantics & Gameplay Loop     │
+├───────────────────────────────┼──────────────────────┼───────────────────────────────────────────┤
+│ **1. The Pantry**             │ `/api/l6/v1/pantry`  │ **Perishable Biological Entropy:**        │
+│ (`lens:pantry.perishable.v1`) │                      │ Arrhenius TTL decay curves (`L6Pantry     │
+│                               │                      │ InventorySlot`), stock drawdowns, weekend-│
+│                               │                      │ detour demand throttling (zero calendar   │
+│                               │                      │ surveillance), expiring pickup leases     │
+│                               │                      │ (`L6AnonymousDemandLease`), and pre-      │
+│                               │                      │ spoilage neighbor surplus offers.         │
+├───────────────────────────────┼──────────────────────┼───────────────────────────────────────────┤
+│ **2. The Workshop / Tool**    │ `/api/l6/v1/workshop`│ **Durable Usage Wear & Custody:**         │
+│ **Crib**                      │                      │ Calendar-agnostic usage wear (`L6Workshop │
+│ (`lens:workshop.durable.v1`)  │                      │ AssetRecord`), calibration drift, tool    │
+│                               │                      │ custody leases (`ToolCheckoutIntent`),    │
+│                               │                      │ **Zero-Telemetry Personal Slots ($R_0$,   │
+│                               │                      │ `PersonalSlotIntent`)**, $\mathbf{C}_{    │
+│                               │                      │ \mathrm{prod}}$ cost vector read-back, &  │
+│                               │                      │ Right-to-Repair Hybrid retrofit kits.     │
+├───────────────────────────────┼──────────────────────┼───────────────────────────────────────────┤
+│ **3. The Bakery / Communal**  │ `/api/l6/v1/bakery`  │ **Dual-Loop Craft & 15% Montage:**        │
+│ **Hearth**                    │                      │ Separates internal node membership ($N_s$,│
+│ (`lens:hearth.craft.v1`)      │                      │ $V_i(t)=1+R_i(t)$) from anonymous neighbor│
+│                               │                      │ appetite ($N_p$, ZK-stripped demand       │
+│                               │                      │ leases), L2 weight-sensor shelf pickup,   │
+│                               │                      │ `BBS+` allergen latches, Bigelow $F_0$    │
+│                               │                      │ holds, and the **85% staple / 15%         │
+│                               │                      │ creative *montage* capacity split**.      │
+├───────────────────────────────┼──────────────────────┼───────────────────────────────────────────┤
+│ **4. The Enveloping Node**    │ `/api/l6/v1/envelope`│ **Polycentric Boundary Hypervisor:**      │
+│ **Hypervisor Lens**           │                      │ Visualizes Lot 402's 4 child nodes inside │
+│ (`lens:envelope.hypervisor.v1`│                      │ `node-00:lot402-envelope` ($\to$ Street   │
+│ )                             │                      │ $\to$ Watershed), acoustic (`420/550/380  │
+│                               │                      │ cB`) & power (`9,600,000 mW`) leases,     │
+│                               │                      │ `<100ms` Fast-Path preemptions, and Slow- │
+│                               │                      │ Path Jurisprudence Semantic Diffs.        │
+├───────────────────────────────┼──────────────────────┼───────────────────────────────────────────┤
+│ **5. Scenario Zero Forge**    │ `/api/l6/v1/scenario-│ **Khronos-Style Autopoietic Dev/Ops:**    │
+│ **Studio**                    │ zero`                │ Working-Group RFCs, hermetic 3-arch build │
+│ (`lens:zero.forge.v1`)        │                      │ matrix (`x86_64`, `ARM64`, `RISC-V`),     │
+│                               │                      │ 10,000-tick Oasis canary soak, hydronic   │
+│                               │                      │ server heat reuse ($\ge 8{,}000\,\mathrm{bp}$),│
+│                               │                      │ and **Substrate-Drift Wake-Up Diffs**.    │
+├───────────────────────────────┼──────────────────────┼───────────────────────────────────────────┤
+│ **6. Green Amazon & Legacy**  │ `/api/v1/l6/intent`  │ **Transitional L7 Carapace Wrapper:**     │
+│ **Bank L7 Carapace Wrapper**  │ (`l6_l7.sock` proxy) │ Tracks the `$20,000.00` (`2,000,000       │
+│ (`lens:l7.carapace.v1`)       │                      │ cents`) `BANK-LOT402-CHECKING` reserve,   │
+│                               │                      │ 12h Green Amazon grocery drain, Dependency│
+│                               │                      │ Ratio $D_t$, and L4 cache-miss `[YIELD]`  │
+│                               │                      │ precursor orders until $D_t \to 0$.       │
+└───────────────────────────────┴──────────────────────┴───────────────────────────────────────────┘
+```
+
+3. **Strict Adjacency Enforcement (`HTTP 405 Method Not Allowed`) & Canonical Intent U-Turn (`CCI-1`):**  
+   Within any Layer 6 Lens, diagnostic panels for **Layers 2, 3, 4, 5, and 7** are **strictly read-only**. Direct mutation calls to `/api/telemetry` or `/api/v1/l1..l5,l7/*` are rejected by `col-gatewayd` with **`HTTP 405 Method Not Allowed`**. Every societal mutation must enter through Layer 6 and traverse the adjacent-socket **Intent U-Turn**:
+   * **Downward Compilation (`L6 -> L5 -> L4 -> L3 -> L2 -> L1 UHAI`):** Intents submitted via a Layer 6 Lens compile into JSON-LD at `col-commonsd`, pass over `l5_l6.sock` to Layer 5 (`col-kmsd`) for DID/FROST/BBS+ verification, Enveloping Node lease validation, or ZK-stripping of anonymous appetite leases (`AnonymousAppetiteLeaseV50`), compile over `l4_l5.sock` into deterministic BPMN tokens in Layer 4 (`col-execd`) via the 3-Tier Hardware Adaptation Cascade, settle exergy/mutual-credit/demand vectors in Layer 3 (`col-storaged`), and actuate downward through **`L2 (`col-meshd`) -> L1 (UHAI)`**.
+   * **Upward Semantic Diff Decompilation (`[YIELD] -> L5 -> L6 [-> L7]`):** When Layer 4 hits a Tier-3 `TRUE_CONSTRAINT_HARD_BLOCK`, human task gate, or precursor cache-miss (`[YIELD]`), it emits a 456-byte `UpwardYieldPacket` over `l4_l5.sock` to **`L5 (`col-kmsd`)`**, which evaluates policy and forwards over `l5_l6.sock` to **`L6 (`col-commonsd`)`** to decompile into a human-legible **Semantic Diff** (and, when external procurement is authorized, routes over `l6_l7.sock` to **`L7 (`col-adversaryd`)`** to debit the `$20,000` Legacy Bank reserve).
+
+```
+┌──────────────────────────────────────────────────────────────────────────────────────────────────┐
+│          THE V3.0 MULTI-LENS COMPANION PROTOCOL BOUNDARY & ADJACENT-SOCKET INTENT U-TURN         │
 ├──────────────────────────────────────────────────────────────────────────────────────────────────┤
 │                                                                                                  │
-│  [SURFACE A: LAYER 1 OASIS DESKTOP CLIENT]         [SURFACE B: LAYER 6 MOBILE COMPANION APP]     │
+│  [SURFACE A: LAYER 1 OASIS DESKTOP CLIENT]         [SURFACE B: 6 LAYER 6 APPLICATION LENSES]     │
 │  ┌───────────────────────────────────────┐         ┌──────────────────────────────────────────┐  │
-│  │ - 3D WebGPU Voxel World & Arcball Cam │         │ - Connected via `TLS 1.3 HTTPS/WSS :8443`│  │
-│  │ - Right-Click Spatial Designator      │         │   on isolated `VLAN 30` (`col-gatewayd`) │  │
-│  │ - Physical Actuation & Chill Loop     │         │ - Exclusive Societal / Agora Interface   │  │
-│  │ - Emits 32B `TelemetrySample (0x01)`  │         │ - Read-Only Diagnostics for L2–L5 & L7   │  │
-│  └───────────────────┬───────────────────┘         └────────────────────┬─────────────────────┘  │
-│                      │                                                  │                        │
-│                      │ Outward `0x01` Telemetry                         │ `POST /api/v1/l6/intent`
-│                      ▼                                                  ▼                        │
-│              ┌───────────────┐                                  ┌───────────────────────────┐    │
-│              │ L1b -> L2/L3  │                                  │ L6: Agora & Commons Engine│    │
-│              │ Outward Only  │                                  │     (`col-commonsd`)      │    │
-│              │ (`0x01` Flag) │                                  └─────────────┬─────────────┘    │
-│              └───────────────┘                                                │ 1. Auth & Sign   │
+│  │ - 3D WebGPU Voxel World & Arcball Cam │         │ - `TLS 1.3 HTTPS/WSS :8443` (`VLAN 30`)  │  │
+│  │ - Right-Click Spatial Designator      │         │ - 1. The Pantry (`/api/l6/v1/pantry`)    │  │
+│  │ - `[Look]` / `[Inspect]` & Feel Strip │         │ - 2. The Workshop (`/api/l6/v1/workshop`)│  │
+│  │ - Physical Actuation & Chill Loop     │         │ - 3. The Bakery (`/api/l6/v1/bakery`)    │  │
+│  │ - Emits 32B `TelemetrySample (0x01)`  │         │ - 4. Enveloping Hypervisor (`/envelope`) │  │
+│  └───────────────────┬───────────────────┘         │ - 5. Scenario Zero (`/scenario-zero`)    │  │
+│                      │                             │ - 6. L7 Carapace Wrapper (`/l6/intent`)  │  │
+│                      │ Outward `0x01` Telemetry    └────────────────────┬─────────────────────┘  │
+│                      ▼                                                  │ (`HTTP 405` on direct  │
+│              ┌───────────────┐                                          ▼  L1-L5/L7 writes)      │
+│              │ L1b -> L2/L3  │                                  ┌───────────────────────────┐    │
+│              │ Outward Only  │                                  │ L6: Societal Compiler &   │    │
+│              │ (`0x01` Flag) │                                  │ Semantic Diff Decompiler  │    │
+│              └───────────────┘                                  │ (`col-commonsd`+`gatewayd`)│   │
+│                                                                 └─────────────┬─────────────┘    │
+│                                                                               │ `l5_l6.sock`     │
 │                                                                               ▼                  │
 │                                                                 ┌───────────────────────────┐    │
-│                                                                 │ L5: DID, FROST & Trust    │    │
-│                                                                 │  Rings R0..R6 (`col-kmsd`)│    │
+│                                                                 │ L5: Computational Gov,    │    │
+│                                                                 │ Enveloping Hypervisor,    │    │
+│                                                                 │ $V_i(t)=1+R_i(t)$ & ZK    │    │
+│                                                                 │ Strip (`col-kmsd`)        │    │
 │                                                                 └─────────────┬─────────────┘    │
-│                                                                               │ 2. Compile BPMN  │
+│                                                                               │ `l4_l5.sock`     │
 │                                                                               ▼                  │
 │   ┌──────────────────────────────────────────────────────────┐  ┌───────────────────────────┐    │
-│   │ Downward Ledger Settlement & Physical/Sim Actuation:     │  │ L4: Keyless 10Hz Wasmtime │    │
-│   │ L4 ──► L3 (`col-storaged` Exergy & BCC Mutual Credit)    │◄─┤   BPMN VM (`col-execd`)   │    │
-│   │    ──► L2 (`col-meshd`) ──► L1 (UHAI Ring Actuation)     │  └─────────────┬─────────────┘    │
-│   └──────────────────────────────────────────────────────────┘                │                  │
-│                                                                         [ Y I E L D ]            │
-│                                                                    (Human Gate / Exception)      │
+│   │ Downward Fixed-Point SI Settlement & Actuation:          │  │ L4: 10Hz BPMN VM & 3-Tier │    │
+│   │ L4 ──► L3 (`col-storaged` Exergy, PoTW & Demand Leases)  │◄─┤ Hardware Adaptation       │    │
+│   │    ──► L2 (`col-meshd`) ──► L1 (UHAI Ring Actuation)     │  │ Cascade (`col-execd`)     │    │
+│   └──────────────────────────────────────────────────────────┘  └─────────────┬─────────────┘    │
 │                                                                               │                  │
+│                                                                         [ Y I E L D ]            │
+│                                                                 (456B `UpwardYieldPacket`)       │
+│                                                                               │ `l4_l5.sock`     │
 │                                                                               ▼                  │
 │                                                                 ┌───────────────────────────┐    │
-│                                                                 │ L5: Governance & FROST    │    │
-│                                                                 │ Policy Eval (`col-kmsd`)  │    │
-│                                                                 │ (Ratified via L6 -> L5)   │    │
+│                                                                 │ L5: Fast/Slow Path Policy │    │
+│                                                                 │ Evaluation (`col-kmsd`)   │    │
 │                                                                 └─────────────┬─────────────┘    │
-│                                                                               │ 3. Upward Camo   │
+│                                                                               │ `l5_l6.sock`     │
 │                                                                               ▼                  │
 │                                                                 ┌───────────────────────────┐    │
-│                                                                 │ L6: Mundane Semantic      │    │
-│                                                                 │ Camouflage (`col-commonsd`)    │
+│                                                                 │ L6: Semantic Diff         │    │
+│                                                                 │ Decompiler (`col-commonsd`)    │
 │                                                                 └─────────────┬─────────────┘    │
-│                                                                               │ 4. DES Bridge    │
+│                                                                               │ `l6_l7.sock`     │
 │                                                                               ▼                  │
 │                                                                 ┌───────────────────────────┐    │
-│                                                                 │ L7: Legacy Bridge & DES   │    │
-│                                                                 │    (`col-adversaryd`)     │    │
+│                                                                 │ L7: Legacy Bank ($20k) &  │    │
+│                                                                 │ Green Amazon DES Bridge   │    │
+│                                                                 │ (`col-adversaryd`)        │    │
 │                                                                 └───────────────────────────┘    │
 │                                                                                                  │
 │     CANONICAL INTENT U-TURN:  L6 ──► L5 ──► L4 (──► L3 ──► L2 ──► L1)                            │
-│                                             └─► [YIELD] ──► L5 ──► L6 ──► L7                     │
+│                                             └─► [YIELD] ──► L5 ──► L6 (──► L7)                   │
 └──────────────────────────────────────────────────────────────────────────────────────────────────┘
 ```
 
 ---
 
-## 6. The Six Horizon Playability Pillars (V6.0 Specification)
+## 6. The Horizon Playability Pillars & Grounded Lot 402 Simulation Systems (V7.0 Specification)
 
-To transform Oasis from an uncompromising thermodynamic simulation into a deeply tactile, playable, and responsive strategy experience on par with *Dwarf Fortress*, *The Sims*, and *Cities: Skylines*, Version 6.0 establishes **The Six Horizon Playability Pillars**, anchored to unified numerical simulation constants across the C++ engine and Sovereign Stack.
+To transform Oasis from an uncompromising thermodynamic simulation into a deeply tactile, playable, and responsive strategy experience on par with *Dwarf Fortress*, *The Sims*, and *Cities: Skylines*, Version 7.0 establishes **The Six Horizon Playability Pillars** plus the **Grounded Phase 3B / Pillar 9 Physical & Epistemic Realism Baseline**, anchored to unified 64-bit fixed-point SI simulation constants across the C++ engine and Sovereign Stack.
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────────────────────────┐
-│                     UNIFIED V6.0 SIMULATION & HOMEOSTASIS CONSTANTS TABLE                        │
+│                     UNIFIED V7.0 SIMULATION & HOMEOSTASIS CONSTANTS TABLE                        │
 ├─────────────────────────────────────────┬────────────────────────────────────────────────────────┤
 │ Parameter / Invariant                   │ Canonical Value & Mathematical Specification           │
 ├─────────────────────────────────────────┼────────────────────────────────────────────────────────┤
@@ -1042,13 +1328,17 @@ To transform Oasis from an uncompromising thermodynamic simulation into a deeply
 ├─────────────────────────────────────────┼────────────────────────────────────────────────────────┤
 │ **Mandatory Milestone Epoch Length**    │ **`EPOCH_BOUNDARY_TICKS = 864,000` ticks** ($30\text{ simulated days}$)│
 ├─────────────────────────────────────────┼────────────────────────────────────────────────────────┤
-│ **Insulated Room Sleep Recovery**       │ $T_{\text{room}} > 18.0^\circ\text{C}$ enclosed: **`+45 Focus/hr`**, $\dot{C}_{\text{thermal}} = 0\text{ kcal/hr}$│
+│ **Lot 402 Genesis Reserve & Runway**    │ **`2,000,000 cents` (`$20,000.00`)** in `BANK-LOT402-CHECKING` with 12h Green Amazon drain│
 ├─────────────────────────────────────────┼────────────────────────────────────────────────────────┤
-│ **Recreation Zone Stress Drainage**     │ **`-25%/hr`** ($-25,000/\text{hr}$) solo; **`-40%/hr`** ($-40,000/\text{hr}$) social; **`-10%/hr`** `AutonomousSelfSooth`│
+│ **Insulated Room Sleep Recovery**       │ $T_{\text{room}} > 291{,}150\,\mathrm{mK}$ ($18.0^\circ\text{C}$) enclosed: **`+45 Focus/hr`**, $\dot{C}_{\text{thermal}} = 0\text{ kcal/hr}$│
 ├─────────────────────────────────────────┼────────────────────────────────────────────────────────┤
-│ **Burnout Entry / Exit Hysteresis**     │ Entry at **`100%` Stress** ($100,000$); Exit below **`< 40%` Stress** ($40,000$)│
+│ **Recreation Zone Stress Drainage**     │ **`-25%/hr`** ($-25{,}000\,\mathrm{bp/hr}$) solo; **`-40%/hr`** ($-40{,}000\,\mathrm{bp/hr}$) social; **`-10%/hr`** `AutonomousSelfSooth`│
 ├─────────────────────────────────────────┼────────────────────────────────────────────────────────┤
-│ **Migrant Trust Ring Progression**      │ **`R6 (Unverified Migrant)`** $\xrightarrow{7\text{d} + 36\text{ MJ PoTW}}$ **`R3`** $\xrightarrow{30\text{d} + \text{2-of-3 FROST}}$ **`R1`**│
+│ **Burnout Entry / Exit Hysteresis**     │ Entry at **`100%` Stress** ($100{,}000\,\mathrm{bp}$); Exit below **`< 40%` Stress** ($40{,}000\,\mathrm{bp}$)│
+├─────────────────────────────────────────┼────────────────────────────────────────────────────────┤
+│ **Unified Node Voting Weight**          │ **$V_i(t) = 1 + R_i(t)$** (`10,000 bp + R_{i,bp}(t)`), scoped to $N_s$ across $N=1, 2, \gg 2$│
+├─────────────────────────────────────────┼────────────────────────────────────────────────────────┤
+│ **Migrant Trust Ring Progression**      │ **`R6 (Unverified Migrant)`** $\xrightarrow{7\text{d} + 36\times 10^{12}\,\mu\text{J PoTW}}$ **`R3`** $\xrightarrow{30\text{d} + \text{2-of-3 FROST}}$ **`R1`**│
 └─────────────────────────────────────────┴────────────────────────────────────────────────────────┘
 ```
 
@@ -1063,30 +1353,30 @@ While `Shift + Left Click (Drag)` provides rapid 2D planar panning across the ca
 1. **Dynamic Point-of-Interest (POI) Lock (`Shift + Right Click`) & 3D Wireframe Reticle:**  
    On the rising edge of `Shift + Right Mouse Button`, the engine casts a screen-space ray $\mathbf{R}(t) = \mathbf{O}_{\text{cam}} + t \cdot \hat{\mathbf{d}}_{\text{mouse}}$ through the Amanatides & Woo 3D DDA voxel grid. The intersected voxel center $\mathbf{P}_{\text{POI}} = (x_{\text{vox}} + 0.5, y_{\text{vox}} + 0.5, z_{\text{vox}} + 0.5)$ becomes the spherical orbit origin, immediately highlighted in-world by a **3D Wireframe POI Reticle** (pulsing cyan $1.02\times$ bounding cube).
 2. **Spherical Orbit (`Shift + Right Drag`):**  
-   Dragging the cursor by screen-space deltas $(\Delta x_{\text{px}}, \Delta y_{\text{px}})$ updates the azimuth angle $\theta \in [0, 2\pi)$ and clamped elevation pitch angle $\phi \in [5.0^\circ, 85.0^\circ]$ ($[0.0873\text{ rad}, 1.4835\text{ rad}]$, preventing both ground-plane clipping and zenith gimbal lock):
+   Dragging the cursor by screen-space deltas $(\Delta x_{\text{px}}, \Delta y_{\text{px}})$ updates the azimuth angle $\theta \in [0, 2\pi)$ and clamped elevation pitch angle $\phi \in [5.0^\circ, 85.0^\circ]$ ($[87\text{ mrad}, 1484\text{ mrad}]$, preventing both ground-plane clipping and zenith gimbal lock):
    $$\theta_{t+1} = (\theta_t - s_\theta \cdot \Delta x_{\text{px}}) \bmod 2\pi, \qquad \phi_{t+1} = \text{clamp}\left(\phi_t + s_\phi \cdot \Delta y_{\text{px}},\, 5.0^\circ,\, 85.0^\circ\right)$$
 3. **Radial Zoom (`Shift + Mouse Wheel`):**  
-   Scrolling the mouse wheel while holding `Shift` scales the radial distance $r \in [r_{\min}, r_{\max}]$ ($r_{\min} = 1.5\text{ m}$ for intimate interior room inspection, $r_{\max} = 180.0\text{ m}$ for macro enclave overview):
+   Scrolling the mouse wheel while holding `Shift` scales the radial distance $r \in [r_{\min}, r_{\max}]$ ($r_{\min} = 1{,}500\text{ mm}$ for intimate interior room inspection, $r_{\max} = 180{,}000\text{ mm}$ for macro enclave overview):
    $$r_{t+1} = \text{clamp}\left(r_t \cdot (1.0 - \kappa_{\text{zoom}} \cdot \Delta w_{\text{wheel}}),\, 1.5\text{ m},\, 180.0\text{ m}\right)$$
 4. **Automatic & Manual Roof/Wall Cutaway (`z_cutaway_level` WGSL Uniform):**  
    To prevent roofs and upper floors from blocking the player's view of interior furniture, sleeping zones, and agents, the DDA raymarcher uniform buffer exposes `z_cutaway_level`:
-   * **Automatic Interior Cutaway:** Whenever the locked POI voxel $\mathbf{P}_{\text{POI}}$ resides inside an enclosed room (`RoomEnclosureID > 0`) OR radial zoom $r < 12.0\text{ m}$, `z_cutaway_level` automatically clamps to $y_{\text{POI}} + 2\text{ voxels}$, slicing away overhead roof voxels and camera-facing front walls along the ray path while preserving floor-level wall silhouettes.
+   * **Automatic Interior Cutaway:** Whenever the locked POI voxel $\mathbf{P}_{\text{POI}}$ resides inside an enclosed room (`RoomEnclosureID > 0`) OR radial zoom $r < 12{,}000\text{ mm}$, `z_cutaway_level` automatically clamps to $y_{\text{POI}} + 2\text{ voxels}$, slicing away overhead roof voxels and camera-facing front walls along the ray path while preserving floor-level wall silhouettes.
    * **Manual Slice Override (`PageUp` / `PageDown`):** Players can manually step `z_cutaway_level` up or down voxel-by-voxel (*Dwarf Fortress* Z-slice style) at any zoom distance.
 5. **Cartesian Camera Reconstruction:**  
    The eye position $\mathbf{O}_{\text{cam}}$ is reconstructed each render frame (60 Hz) around $\mathbf{P}_{\text{POI}}$ with exponential critically damped smoothing ($\alpha_{\text{cam}} = 1 - \exp(-18.0 \cdot \Delta t_{\text{render}})$):
    $$\mathbf{O}_{\text{cam}} = \mathbf{P}_{\text{POI}} + \begin{bmatrix} r \cos(\phi) \cos(\theta) \\ r \sin(\phi) \\ r \cos(\phi) \sin(\theta) \end{bmatrix}$$
 
-#### 6.1.3. C++20 Orbital Camera Component Layout
+#### 6.1.3. C++20 Fixed-Point SI Orbital Camera Component Layout
 ```cpp
 namespace oasis::camera {
 
 struct alignas(32) OrbitalCameraState {
-    float    poi_origin[3];         // 12B: Locked voxel POI world coordinates (x, y, z)
-    float    radial_distance;       // 4B:  Distance r from POI [1.5m .. 180.0m]
-    float    azimuth_theta;         // 4B:  Horizontal orbit angle [0 .. 2*pi]
-    float    elevation_phi;         // 4B:  Vertical pitch angle [5.0 deg (0.0873 rad) .. 85.0 deg (1.4835 rad)]
+    int32_t  poi_origin_mm[3];      // 12B: Locked voxel POI world coordinates in integer millimeters (x_mm, y_mm, z_mm)
+    uint32_t radial_distance_mm;    // 4B:  Distance r from POI in millimeters [1,500 mm .. 180,000 mm]
+    uint32_t azimuth_theta_mrad;    // 4B:  Horizontal orbit angle in milliradians [0 .. 6,283 mrad]
+    uint32_t elevation_phi_mrad;    // 4B:  Vertical pitch angle in milliradians [87 mrad (5 deg) .. 1,484 mrad (85 deg)]
     uint16_t locked_voxel[3];       // 6B:  Discrete voxel coordinate (vx, vy, vz) for 3D Wireframe Reticle
-    uint8_t  z_cutaway_level;       // 1B:  Active WGSL Z-slice height (auto-clamped when r < 12m or indoor POI)
+    uint8_t  z_cutaway_level;       // 1B:  Active WGSL Z-slice height (auto-clamped when r < 12,000 mm or indoor POI)
     uint8_t  flags;                 // 1B:  Bit 0: POI Reticle Active, Bit 1: Auto-Cutaway, Bit 2: Manual Z-Slice
 };
 static_assert(sizeof(OrbitalCameraState) == 32, "OrbitalCameraState must be 32 bytes.");
@@ -1096,64 +1386,78 @@ static_assert(sizeof(OrbitalCameraState) == 32, "OrbitalCameraState must be 32 b
 
 ---
 
-### 6.2. Pillar 2: Spatial Context Menus (The Designator & `SpatialIntentPayload`)
+### 6.2. Pillar 2: Spatial Context Menus, Universal `[Look]` / `[Inspect]` Affordances, Matter-Phase Hauling & Physical Plot Scope
 
-#### 6.2.1. Playability Rationale
-Memorizing dozens of abstract keyboard hotkeys alienates players and obscures the rich affordances of the voxel world. Inspired by *Dwarf Fortress* and *RimWorld*, Oasis implements **The Designator**—a tactile, two-step spatial interaction model driven by `Right-Click (Evaluate)` and `Left-Click (Execute)`, complete with upfront metabolic cost badges, Cyan/Crimson validity previews, and full structural enclosure construction so players can build insulated rooms from the ground up.
+#### 6.2.1. Playability Rationale & Universal Epistemic Affordances (`affordance_system.hpp` & `context_menu.js`)
+Memorizing dozens of abstract keyboard hotkeys alienates players and obscures the rich affordances of the voxel world. Inspired by *Dwarf Fortress* and *RimWorld*, Oasis implements **The Designator**—a tactile, two-step spatial interaction model driven by `Right-Click (Evaluate)` and `Left-Click (Execute)`, complete with upfront metabolic cost badges, Cyan/Crimson validity previews, universal epistemic inspection, and matter-phase hauling physics.
 
-#### 6.2.2. Tactile Two-Step Interaction & Material Loop
-1. **Right-Click (Evaluate Voxel & Open Context Menu with Upfront Cost Badges):**  
+#### 6.2.2. Tactile Two-Step Interaction, Universal `[Look]` / `[Inspect]` & Matter-Phase Loop
+1. **Universal Epistemic Affordances on Every Voxel & Entity (`[ 👁️ Look ]` & `[ 🔍 Inspect (Walk & Observe) ]`):**
+   * **`[ 👁️ Look ]` (`0 kcal | Instant Line-of-Sight`):** Provides an immediate remote visual summary of any voxel, crop cultivar (`crop_cultivar.hpp`), or tool asset without moving Founder 01.
+   * **`[ 🔍 Inspect (Walk & Observe) ]` (`5 kcal | Pathfinds Adjacent`):** Founder 01 walks physically to the target block and performs a tactile inspection (feeling soil friability/moisture, checking compost heat, inspecting tool bearing wear). The accuracy of the diagnostic readout scales with Dr_Sofia's **3-Tier Epistemic Skill Curve** (*Novice* $\pm 28\% \to$ *Competent Steward* $\pm 9\% \to$ *Master* $\pm 1.5\%$), while always respecting **Epistemic Biological Privacy** via the **1-to-5 Qualitative Biological Feel Strip** (`hud_feel.js`).
+2. **Physical Plot Scope Grounding (`GardenPlotScope`) & Matter-Phase Hauling Physics (`MatterPhase`):**
+   * **Physical Plot Staking (`[Stake GardenPlotScope]`):** Before Layer 4 (`col-execd`) can schedule agronomy workflows (`pea_garden_and_soup_lifecycles.bpmn.json`), Dr_Sofia must physically stake a `GardenPlotScope` bounding box in millimeters (`origin_mm[3]`, `extents_mm[3]`) on Lot 402's backyard parcel (`node-03:garden-agro`).
+   * **4-Stage Tool-Assisted Matter-Phase Hauling (`LIQUID`, `GRANULAR_PARTICULATE`, `DISCRETE_SOLID`):** Agents never carry loose water or compost in their bare hands. Every hauling and field task executes a deterministic **4-Stage Physical Tool Lifecycle**: (1) *Walk to Tool Crib & Fetch Vessel/Tool* (`WateringCan` for `LIQUID`, `Wheelbarrow`/`Bucket` for `GRANULAR_PARTICULATE` compost/soil, `HarvestCrate` for `DISCRETE_SOLID` field peas), (2) *Load/Actuate at Source Voxel*, (3) *Transport/Apply at Target Voxel*, and (4) *Return & Park Tool at Crib* (updating usage wear in *The Workshop* lens).
+3. **Right-Click (Evaluate Voxel & Open Context Menu with Upfront Cost Badges):**  
    Right-clicking without `Shift` casts a DDA ray into the 3D voxel grid, inspects the target voxel's `material_id`, structural support state, and spatial tags, and opens a tactile **Spatial Context Menu** anchored to the 3D block. Every menu item displays upfront **Metabolic & Material Badges** (`[Cost: kcal | Focus | Material]`):
-   * **Dirt / Topsoil / Clay Voxel (`MAT_SOIL`, `MAT_LOAM`, `MAT_CLAY`):**
+   * **Degraded Suburban Subsoil / Topsoil / Clay Voxel (`MAT_SOIL`, `MAT_LOAM`, `MAT_CLAY`):**
+     * `[👁️ Look]` / `[🔍 Inspect (Walk & Observe)]` — Evaluates soil organic matter (`organic_matter_bp`), compaction (`compaction_kpa`), and moisture against the degraded suburban earthworks baseline (`MakeDegradedSuburbanSoilBaseline`).
+     * `[Stake GardenPlotScope]` — (`25 kcal | 10 Focus`) Stakes a bounded agronomy plot inside `node-03:garden-agro` and registers its spatial lease with `node-00:lot402-envelope`.
      * `[Dig Swale]` — (`120 kcal | 15 Focus / vox`) Excavates contoured keyline water trench and **automatically drops loose `MAT_CLAY_COB_LUMP` / `MAT_URBANITE_CHUNK` resource items** onto adjacent voxels.
-     * `[Plant Cover Crop]` — (`45 kcal | 10 Focus / vox`) Seeds nitrogen-fixing clover/vetch/daikon radish.
+     * `[Sow Field Pea Cover Crop]` — (`45 kcal | 10 Focus / vox`) Seeds nitrogen-fixing *Pisum sativum* field peas (`core_catalog.json`) to restore compacted suburban clay and supply the pea soup workflow.
      * `[Designate Haul Zone]` — (`0 kcal | Paint-Only`) Creates a `StockpileZoneComponent` that automatically pulls dropped `MAT_CLAY_COB_LUMP`, `MAT_URBANITE_CHUNK`, `MAT_WOOD_CORD`, and harvest crates via autonomous hauling tasks.
      * `[Designate Sleep/Recreation Zone]` — (`0 kcal | Paint-Only`) Marks a sleeping or leisure zone (remains $100\%$ usable even during `STATE_BURNOUT`).
-   * **Foundation / Structural Voxel (`MAT_URBANITE_SLAB`, `MAT_TIMBER_FLOOR`, `MAT_COB`, `MAT_SOIL` perimeter):**
+   * **Foundation / Structural / Hearth / Workshop Voxel (`MAT_URBANITE_SLAB`, `MAT_TIMBER_FLOOR`, `MAT_COB`, `MAT_SOIL` perimeter):**
      * `[Build Wall: Cob / Urbanite]` — (`180 kcal | 20 Focus | 2x MAT_CLAY_COB_LUMP or MAT_URBANITE_CHUNK`) Erects high-thermal-mass structural wall ($R\text{-value} = 24$).
      * `[Install Door: Insulated Timber]` — (`140 kcal | 25 Focus | 2x MAT_WOOD_CORD`) Installs a `MAT_DOOR` voxel (passable by agents for pathfinding, airtight $R\text{-value} = 12$ for thermal enclosure).
      * `[Build Roof: Timber & Shingle]` — (`160 kcal | 25 Focus | 2x MAT_WOOD_CORD`) Seals overhead room envelope against rain and winter heat loss.
-     * `[Build Hearth: Rocket Mass Heater]` — (`350 kcal | 45 Focus | 4x MAT_URBANITE_CHUNK + 2x MAT_CLAY_COB_LUMP`) Constructs a high-efficiency thermal mass heater that heats enclosed rooms above $18.0^\circ\text{C}$.
+     * `[Build Hearth: Rocket Mass Heater]` — (`350 kcal | 45 Focus | 4x MAT_URBANITE_CHUNK + 2x MAT_CLAY_COB_LUMP`) Constructs a high-efficiency thermal mass heater that heats enclosed rooms above $18.0^\circ\text{C}$ (`291,150 mK`).
+     * `[Fabricate Right-to-Repair Retrofit Kit]` — (`200 kcal | 45 Focus | Open MCU + Printed Adapter`) Retrofits a `SCAVENGED_L7_SHIMMED` appliance into `RIGHT_TO_REPAIR_HYBRID`, eliminating vampire shim draw and minting L3 `PoTW`.
      * `[Install Hardware: Inverter]` — (`250 kcal | 60 Focus | 1x Salvaged Inverter`) Mounts hybrid MPPT/split-phase inverter node.
      * `[Erect Solar Blueprint]` — (`220 kcal | 50 Focus | 1x PV Panel Array`) Places tilted photovoltaic rack assembly.
      * `[Designate Sleep/Recreation Zone]` — (`0 kcal | Paint-Only`) Defines indoor insulated dormitory or hearth/reading lounge.
    * **Loose Item / Salvage Voxel (`MAT_CLAY_COB_LUMP`, `MAT_URBANITE_CHUNK`, `MAT_SCRAP_METAL`, `MAT_WOOD_CORD`):**
-     * `[Haul to Storage]` — (`35 kcal | 5 Focus`) Enqueues immediate transport of loose item to the nearest `StockpileZoneComponent`.
+     * `[Haul to Storage]` — (`35 kcal | 5 Focus`) Enqueues immediate 4-stage tool-assisted transport of loose item to the nearest `StockpileZoneComponent`.
    * **Active Designation Voxel (Any Voxel with Pending Intent):**
      * `[Cancel Designation]` — (`0 kcal | Instant`) Aborts pending designation, refunds reserved material locks, and clears holographic overlay.
-2. **Left-Click (Cyan/Crimson Volume Preview & `SpatialIntentPayload` Dispatch):**  
+4. **Left-Click (Cyan/Crimson Volume Preview & `SpatialIntentPayload` Dispatch):**  
    Once an action is selected from the context menu, dragging with `Left-Click` renders a live volumetric bounding box $(x_{\min}..x_{\max}, y_{\min}..y_{\max}, z_{\min}..z_{\max})$:
    * **Valid Placement (Translucent Holographic Cyan):** Structural support, terrain grade, and required stockpile materials are satisfied.
    * **Invalid Placement (Pulsing Holographic Crimson):** Missing structural foundation, obstructed voxel, or insufficient material in `StockpileZoneComponent` (displays tooltip explaining the exact blocker).
-   Releasing `Left-Click` on a valid volume instantiates a `VoxelDesignationComponent` in Flecs ECS and serializes a canonical **264-byte `SpatialIntentPayload`** (`alignas(8)`, defined in Section 5.4 and `uhai_ring_buffer.hpp`) onto the UHAI ring buffer.
+   Releasing `Left-Click` on a valid volume instantiates a `VoxelDesignationComponent` in Flecs ECS and serializes a canonical **264-byte fixed-point SI `SpatialIntentPayload`** (`alignas(8)`, defined in Section 5.4 and `uhai_ring_buffer.hpp`) onto the UHAI ring buffer.
 
 ---
 
-### 6.3. Pillar 3: Psychological & Biological Homeostasis (The Chill Loop & Day 1 Genesis Camp Kit)
+### 6.3. Pillar 3: Psychological & Biological Homeostasis (The Chill Loop, Lot 402 Genesis Baseline & Boundless Time)
 
-#### 6.3.1. Playability Rationale & The Day 1 Genesis Survival Camp Kit
-In early prototypes (Sprints 1–5), dropping Founder 01 onto an empty, freezing parcel with zero shelter or leisure affordances caused an inescapable Day 1 hypothermia and burnout death spiral before a single room could be built. Version 6.0 resolves this by pairing **The Chill Loop** recovery ECS systems with the **Day 1 Genesis Survival Camp Kit** (`SCN-TAU-GENESIS`).
+#### 6.3.1. Playability Rationale, Lot 402 Suburban Genesis & The Day 1 Survival Baseline
+In early prototypes (Sprints 1–5), dropping Founder 01 onto an empty, freezing parcel with zero shelter or leisure affordances caused an inescapable Day 1 hypothermia and burnout death spiral. Version 7.0 pairs **The Chill Loop** recovery ECS systems with the **Grounded Lot 402 Suburban Genesis Baseline (`SCN-TAU-GENESIS`)** and the **Day 1 Survival Camp Kit** fallback for greenfield eco-node biomes:
+* **Suburban Lot 402 Genesis Baseline (Default Alpha Spawn):** Dr_Sofia begins inside her existing suburban bungalow on **Lot 402** ($N=1$) with **`$20,000.00` (`2,000,000 cents`) in `BANK-LOT402-CHECKING`**, an active 12-hour **Green Amazon** grocery delivery drain, a degraded compacted backyard clay parcel (`MakeDegradedSuburbanSoilBaseline`), and four polycentric child nodes wrapped by `node-00:lot402-envelope`.
+* **Dynamic 3-Role BPMN Child-Workflow Spawning:** When Dr_Sofia commissions `pea_garden_and_soup_lifecycles.bpmn.json` (`SCN-GAMMA-KITCHEN`), `col-execd` dynamically spawns three coordinated BPMN child-workflow roles:
+  1. **`PRIMARY_PRODUCTION`:** Mainline garden cultivation, harvesting, and Bigelow $F_0 \ge 347{,}150\,\mathrm{mK}$ pea soup cooking.
+  2. **`INPUT_SOURCING`:** Automatic BOM verification and cache-miss `[YIELD]` routing (`L4 -> L5 -> L6 -> L7` Green Amazon precursor procurement or local stockpile fetch).
+  3. **`ISSUE_REMEDIATION`:** Closed-loop corrective workflows triggered by soil moisture deficit, compost deficiency, or appliance wear alerts.
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────────────────────────┐
-│                         DAY 1 GENESIS SURVIVAL CAMP KIT (LOT 402 SPAWN)                          │
+│                 LOT 402 SUBURBAN GENESIS & DAY 1 SURVIVAL BASELINE (`SCN-TAU-GENESIS`)           │
 ├──────────────────────────────┬───────────────────────────────────────────────────────────────────┤
-│ Pre-Spawned Asset            │ Thermodynamic & Gameplay Function at `Tick 0`                     │
+│ Pre-Spawned Asset / Reserve  │ Thermodynamic & Gameplay Function at `Tick 0`                     │
 ├──────────────────────────────┼───────────────────────────────────────────────────────────────────┤
-│ **1. 3×3 Canvas Bell Tent +  │ Pre-enclosed (`MAT_DOOR` flap + insulated canvas) starter shelter │
-│    Woodstove + 12 Cordwood** │ with `[Sleep Zone]`; maintains $>18.0^\circ\text{C}$ for 72h.     │
+│ **1. Lot 402 Bungalow /      │ Enclosed starter shelter (`> 291,150 mK` / `> 18.0°C`) with       │
+│    3×3 Canvas Bell Tent**    │ `[Sleep Zone]`, `node-01:office-coordinator`, & `node-04:hearth`. │
 ├──────────────────────────────┼───────────────────────────────────────────────────────────────────┤
-│ **2. 60 L Potable Water Tote**│ Provides 15–20 days of clean solo drinking water while keyline    │
-│                              │ swales and biochar filtration beds are excavated.                 │
+│ **2. `$20,000.00` (`2,000,000│ Finite Layer 7 savings reserve (`BANK-LOT402-CHECKING`) drained   │
+│    cents`) Legacy Bank**     │ every 12h by Green Amazon grocery deliveries until pea soup harvest│
 ├──────────────────────────────┼───────────────────────────────────────────────────────────────────┤
-│ **3. 12-Meal Ration Crate**  │ $24,000\text{ kcal}$ high-density dry rations preventing starvation│
-│                              │ while cover crops and the Commons Kitchen are established.        │
+│ **3. 60 L Potable Water Tote │ Initial hydration and $24{,}000\text{ kcal}$ pantry buffer tracked│
+│    & Starter Pantry Stock**  │ via Arrhenius TTL decay curves in *The Pantry* (`/api/l6/v1/pantry`)│
 ├──────────────────────────────┼───────────────────────────────────────────────────────────────────┤
-│ **4. Stone Ring Campfire**   │ Pre-designated outdoor `[Recreation Zone]` providing immediate    │
+│ **4. Hearth / Campfire**     │ Pre-designated `[Recreation Zone]` providing immediate            │
 │    (`RECREATION_ZONE`)       │ **`-25%/hr` solo** (`-40%/hr` social) Stress drainage on Day 1.   │
 ├──────────────────────────────┼───────────────────────────────────────────────────────────────────┤
-│ **5. Genesis Tool Locker**   │ Contains Mattock (`[Dig Swale]`), Trowel (`[Build Wall: Cob]`),   │
-│                              │ Timber Saw, Inductive Line Coupler, and Ed25519 DID Handle.       │
+│ **5. Garage Maker Bench &    │ Contains `WateringCan`, `Wheelbarrow`, `Mattock`, `Trowel`,       │
+│    Tool Crib (`node-02`)**   │ `SCAVENGED_L7_SHIMMED` starter appliances, & Ed25519 DID Handle.  │
 └──────────────────────────────┴───────────────────────────────────────────────────────────────────┘
 ```
 
@@ -1166,8 +1470,8 @@ In early prototypes (Sprints 1–5), dropping Founder 01 onto an empty, freezing
 │                                                                                                  │
 │   [THERMAL & WORK STRESSORS]                            [THE CHILL LOOP RECOVERY SYSTEMS]        │
 │   - Ambient Cold (<10°C) / Heat (>32°C)                 - Enclosed Insulated Room (>18°C Sleep)  │
-│   - Heavy Excavation / Asphalt Depaving                 - Ration Crate / Commons Kitchen + Water │
-│   - Uninsulated Exposure & Hunger                       - Recreation Zones & Self-Sooth Fallback │
+│   - Heavy Excavation / Scavenged L7 Hard-Blocks         - Pea Soup Hearth / Pantry + Clean Water │
+│   - Uninsulated Exposure & Legacy Runway Anxiety        - Recreation Zones & Self-Sooth Fallback │
 │                 │                                                       │                        │
 │                 ▼                                                       ▼                        │
 │   ┌───────────────────────────┐                           ┌───────────────────────────────────┐  │
@@ -1176,13 +1480,13 @@ In early prototypes (Sprints 1–5), dropping Founder 01 onto an empty, freezing
 │   │ -Short-Term Focus Drain   │                           │ -25%/hr Solo | -40%/hr Social     │  │
 │   └─────────────┬─────────────┘                           │ -10%/hr AutonomousSelfSooth       │  │
 │                 │                                         └───────────────────────────────────┘  │
-│                 ▼  If Unmitigated (Stress reaches 100% / 100,000 units)                          │
+│                 ▼  If Unmitigated (Stress reaches 100% / 100,000 bp)                             │
 │   ┌───────────────────────────────────────────────────────────────────────────────────────────┐  │
 │   │                     INVOLUNTARY BURNOUT STATE (`STATE_BURNOUT`)                           │  │
-│   │  - Emergency Warp Brake auto-downshifts `10x/100x -> 1x` immediately                      │  │
+│   │  - Emergency Warp Brake auto-downshifts `2x/5x/10x -> 1x` immediately                     │  │
 │   │  - Agent drops all active tools and aborts current physical `SpatialIntentPayload`        │  │
 │   │  - Paint-only `[Designate Sleep/Recreation Zone]` remains 100% usable by player           │  │
-│   │  - Clears only when Stress drains below hysteresis exit threshold (< 40% / 40,000 units)  │  │
+│   │  - Clears only when Stress drains below hysteresis exit threshold (< 40% / 40,000 bp)     │  │
 │   └───────────────────────────────────────────────────────────────────────────────────────────┘  │
 └──────────────────────────────────────────────────────────────────────────────────────────────────┘
 ```
@@ -1190,34 +1494,34 @@ In early prototypes (Sprints 1–5), dropping Founder 01 onto an empty, freezing
 1. **Dirty-Flag Cached `ThermalEnclosureSolver` & `MAT_DOOR` Semantics:**  
    * **Passable-Yet-Airtight `MAT_DOOR` Voxels:** Agents pathfind seamlessly through `MAT_DOOR` voxels (`cost = 1.0`), whereas the 3D flood-fill `ThermalEnclosureSolver` treats closed `MAT_DOOR` voxels as airtight insulated barriers ($R\text{-value} \ge 12$).
    * **Zero-Cost Dirty-Flag Caching:** Flood-fill enclosure evaluation runs **only** when a structural voxel (`MAT_COB`, `MAT_URBANITE_SLAB`, `MAT_DOOR`, `MAT_ROOF`) is added or removed (`chunk_topology_dirty = true`), caching the resulting `RoomEnclosureID` and leak coordinates so steady-state 30 Hz ticks incur **$0.00\text{ ms}$** flood-fill overhead.
-   * **`F1–F4` Info-View Shader Overlays:** Pressing `F1` activates the **Thermal Envelope Shader Overlay**, rendering enclosed $>18.0^\circ\text{C}$ rooms in warm amber and highlighting unsealed roof/wall gap voxels in **pulsing icy-blue** so players can immediately spot and patch drafts (`F2` = SOR Electrical Bus; `F3` = Keyline Hydrology & Moisture; `F4` = Stress, Trust Rings $R_0 \to R_6$ & Designations).
+   * **`F1–F4` Info-View Shader Overlays:** Pressing `F1` activates the **Thermal Envelope Shader Overlay**, rendering enclosed $>18.0^\circ\text{C}$ (`291,150 mK`) rooms in warm amber and highlighting unsealed roof/wall gap voxels in **pulsing icy-blue** so players can immediately spot and patch drafts (`F2` = SOR Electrical Bus; `F3` = Keyline Hydrology & Moisture; `F4` = Stress, Trust Rings $R_0 \to R_6$ & Enveloping Node Leases).
 2. **Insulated Sleep Recovery (`RoomHomeostasisSystem`):**  
-   When an agent sleeps inside an enclosed room with interior ambient temperature $T_{\text{room}} > 18.0^\circ\text{C}$ ($291.15\text{ K}$):
-   * **Thermal Caloric Penalty Halted:** $\dot{C}_{\text{thermal}} = 0.0\text{ kcal/hr}$ (metabolic burn locks to basal resting $\dot{C}_{\text{basal}} = 70\text{ kcal/hr}$).
+   When an agent sleeps inside an enclosed room with interior ambient temperature $T_{\text{room}} > 291{,}150\,\mathrm{mK}$ ($18.0^\circ\text{C}$):
+   * **Thermal Caloric Penalty Halted:** $\dot{C}_{\text{thermal}} = 0\text{ kcal/hr}$ (metabolic burn locks to basal resting $\dot{C}_{\text{basal}} = 70\text{ kcal/hr}$).
    * **Canonical Focus Regeneration (`+45 Focus/hr`):**
-     $$\frac{dF}{dt} = \begin{cases} +45.0\text{ Focus/hr}, & \text{if } T_{\text{room}} > 18.0^\circ\text{C} \text{ and Enclosed} \\ +12.0\text{ Focus/hr}, & \text{otherwise (Uninsulated / Cold Exposure)} \end{cases}$$
+     $$\frac{dF}{dt} = \begin{cases} +45\text{ Focus/hr}, & \text{if } T_{\text{room}} > 291{,}150\,\mathrm{mK} \text{ and Enclosed} \\ +12\text{ Focus/hr}, & \text{otherwise (Uninsulated / Cold Exposure)} \end{cases}$$
 3. **Recreation Zones & Three-Tier Active Stress Drainage (`LeisureChillSystem`):**  
-   Cumulative `Stress` ($\mathcal{S} \in [0, 100,000]$, where $100,000 = 100\%$) drains according to three canonical recovery tiers:
-   $$\left(\frac{d\mathcal{S}}{dt}\right)_{\text{chill}} = \begin{cases} -40,000\text{ units/hr } (-40\%/\text{hr}), & \text{in } \text{RECREATION\_ZONE} \text{ with } N_{\text{peers}} \ge 1 \text{ (Social Hearth/Music)} \\ -25,000\text{ units/hr } (-25\%/\text{hr}), & \text{in } \text{RECREATION\_ZONE} \text{ solo (Campfire / Reading)} \\ -10,000\text{ units/hr } (-10\%/\text{hr}), & \text{via } \texttt{AutonomousSelfSooth} \text{ (In-Place Breathing/Sitting Fallback)} \end{cases}$$
+   Cumulative `Stress` ($\mathcal{S} \in [0, 100{,}000\,\mathrm{bp}]$, where $100{,}000\,\mathrm{bp} = 100\%$) drains according to three canonical recovery tiers:
+   $$\left(\frac{d\mathcal{S}}{dt}\right)_{\text{chill}} = \begin{cases} -40{,}000\,\mathrm{bp/hr}\ (-40\%/\text{hr}), & \text{in } \text{RECREATION\_ZONE} \text{ with } N_{\text{peers}} \ge 1 \text{ (Social Hearth/Music)} \\ -25{,}000\,\mathrm{bp/hr}\ (-25\%/\text{hr}), & \text{in } \text{RECREATION\_ZONE} \text{ solo (Campfire / Reading / Montage)} \\ -10{,}000\,\mathrm{bp/hr}\ (-10\%/\text{hr}), & \text{via } \texttt{AutonomousSelfSooth} \text{ (In-Place Breathing/Sitting Fallback)} \end{cases}$$
    If no `RECREATION_ZONE` is reachable or designated, a stressed agent automatically invokes `AutonomousSelfSooth` in-place (`-10%/hr`), guaranteeing that the simulation can never permanently deadlock even if the campfire goes out.
 4. **The 100% Stress Involuntary Burnout State (`STATE_BURNOUT`) & `< 40%` Hysteresis Exit:**  
-   When cumulative `Stress` reaches $100\%$ ($\mathcal{S} \ge 100,000$), the agent enters `STATE_BURNOUT`:
-   * The **Emergency Warp Auto-Downshift Brake** immediately drops Time Warp from `10x`/`100x` to `1x` (`30 Hz`).
+   When cumulative `Stress` reaches $100\%$ ($\mathcal{S} \ge 100{,}000\,\mathrm{bp}$), the agent enters `STATE_BURNOUT`:
+   * The **Emergency Warp Auto-Downshift Brake** immediately drops Time Warp from `2x`/`5x`/`10x` to `1x` (`30 Hz`).
    * The agent drops all held tools and aborts active physical labor.
    * **Paint-Only Designation Exemption:** While physical build/dig orders are rejected until recovery, zero-kcal paint-only designations (`[Designate Sleep/Recreation Zone]`, `[Cancel Designation]`) remain **$100\%$ usable by the player** so they can always designate a recovery zone during an active Burnout.
-   * **Hysteresis Exit (`< 40%` Stress):** The agent exits `STATE_BURNOUT` and resumes normal task evaluation only after `Stress` drains strictly below **$40\%$ ($\mathcal{S} < 40,000$ units)**.
+   * **Hysteresis Exit (`< 40%` Stress):** The agent exits `STATE_BURNOUT` and resumes normal task evaluation only after `Stress` drains strictly below **$40\%$ ($\mathcal{S} < 40{,}000\,\mathrm{bp}$)**.
 
 ---
 
 ### 6.4. Pillar 4: Standardized Simulation Temporal Controls (`Pause / 1x / 2x / 5x / 10x`, Auto-Downshift Brake & `FlowContract` Harmonization)
 
 #### 6.4.1. Playability Rationale
-Binding simulation time 1:1 to the 60 FPS render loop makes multi-day ecological and thermodynamic processes—such as biochar pyrolysis, waiting for rainwater to fill a keyline swale, curing cob walls, or crop maturation—tedious, while extreme multipliers ($100\times$) create tick-rate instabilities and force artificial epoch walls. Oasis decouples the **`30 Hz` base simulation step** from the **locked `60 Hz` WebGPU render loop** via **Standardized Simulation Temporal Controls (`0x, 1x, 2x, 5x, 10x`)**.
+Binding simulation time 1:1 to the 60 FPS render loop makes multi-day ecological and thermodynamic processes—such as biochar pyrolysis, waiting for rainwater to fill a keyline swale, curing cob walls, or *Pisum sativum* field pea maturation—tedious, while extreme multipliers ($100\times$) create tick-rate instabilities and force artificial epoch walls. Oasis decouples the **`30 Hz` base simulation step** from the **locked `60 Hz` WebGPU render loop** via **Standardized Simulation Temporal Controls (`0x, 1x, 2x, 5x, 10x`)**.
 
 #### 6.4.2. Standardized HUD Controls (`0x / 1x / 2x / 5x / 10x`), Live Net Trajectory Ticker & Auto-Downshift Brake
-The top-right Cadastral HUD provides five standardized temporal state controls ($100\times$ is deprecated) paired with a live **Net Metabolic Trajectory Ticker**:
-* **Live Net Trajectory HUD Ticker:** Continuously displays **`[ Net: +4.2 kWh/d | +18.0 L/d | -450 kcal/d ]`** (color-coded Emerald for surplus, Amber for <48h reserve, Crimson for <24h deficit) so the player knows their exact survival runway before accelerating time.
-* **`[ || Pause ]` (`Space` / `0`):** $M_{\text{warp}} = 0\times$ ($0\text{ Hz}$ simulation, $60\text{ Hz}$ WebGPU rendering). Orbital Camera, `F1–F4` overlays, Spatial Context Designator, and the Temporal Workflow Scheduler remain $100\%$ interactive for planning.
+The top-right Cadastral HUD provides five standardized temporal state controls ($100\times$ is deprecated) paired with a live **Net Metabolic & Runway Trajectory Ticker**:
+* **Live Net Trajectory HUD Ticker:** Continuously displays **`[ Net: +4.2 kWh/d | +18.0 L/d | -450 kcal/d | Reserve: $19,840 (D_t: 7,200 bp) ]`** (rendered by Layer 6/HUD from canonical fixed-point SI `uJ/d`, `mL/d`, `kcal/d`, `cents`, and `bp`; color-coded Emerald for surplus, Amber for <48h reserve, Crimson for <24h deficit) so the player knows their exact survival and `$20,000` Legacy Bank runway before accelerating time.
+* **`[ || Pause ]` (`Space` / `0`):** $M_{\text{warp}} = 0\times$ ($0\text{ Hz}$ simulation, $60\text{ Hz}$ WebGPU rendering). Orbital Camera, `F1–F4` overlays, Spatial Context Designator, and the 6 Layer 6 Application Lenses remain $100\%$ interactive for planning.
 * **`[ > 1x ]` (`Key 1`):** $M_{\text{warp}} = 1\times$. Canonical **`30 Hz` fixed simulation step** ($\Delta t_{\text{fixed}} = 33.333\text{ ms}$, $28,800\text{ logical ticks/day}$).
 * **`[ >> 2x ]` (`Key 2`):** $M_{\text{warp}} = 2\times$ (**`60 Hz`** logical step rate; $2\times$ sub-stepping of `g_ecs->progress()` per frame).
 * **`[ >>> 5x ]` (`Key 3`):** $M_{\text{warp}} = 5\times$ (**`150 Hz`** logical step rate; $5\times$ sub-stepping of `g_ecs->progress()` per frame).
@@ -1240,7 +1544,7 @@ The top-right Cadastral HUD provides five standardized temporal state controls (
 │                                       │  - Steps `TemporalFlowContractComponent::StepTick()` │   │
 │                                       │    on every logical tick (28,800 ticks/day)          │   │
 │                                       │  - Steps Asynchronous Node Proxies & Temporal        │   │
-│                                       │    Workflow Schedule slots deterministically          │   │
+│                                       │    Workflow Schedule slots in fixed-point SI (`uJ`)  │   │
 │                                       └──────────────────────────────────────────────────────┘   │
 └──────────────────────────────────────────────────────────────────────────────────────────────────┘
 ```
@@ -1249,21 +1553,21 @@ The top-right Cadastral HUD provides five standardized temporal state controls (
 1. **Emergency Warp Auto-Downshift Brake (`2x/5x/10x -> 1x`):**  
    To prevent players from accidentally fast-forwarding into a lethal catastrophe at $2\times$, $5\times$, or $10\times$, the engine automatically disengages time-warp and drops immediately to **`1x` (`30 Hz`)** with a resonant acoustic warning chime whenever any of the following triggers fire:
    * **Trigger A (Migration Wave Arrival):** A `MigrationWaveArrivalEvent` crosses the parcel boundary.
-   * **Trigger B (Burnout or Regression):** Founder 01 or any NPC enters `STATE_BURNOUT` ($100\%$ Stress) or a Legacy Behavioral Regression (`HOARDING`, `CONFLICT`, `MESH_DEGRADATION`).
+   * **Trigger B (Burnout, Regression or True-Constraint Hard-Block):** Founder 01 or any NPC enters `STATE_BURNOUT` ($100\%$ Stress), a Legacy Behavioral Regression (`HOARDING`, `CONFLICT`, `MESH_DEGRADATION`), or a Tier-3 `TRUE_CONSTRAINT_HARD_BLOCK` (`[YIELD]`).
    * **Trigger C (Critical Survival Reserve `< 24h`):** Potable water or caloric reserves fall below $24\text{ simulated hours}$ ($28,800\text{ ticks}$) of consumption at current metabolic burn rates.
 2. **Frame-Boundary UHAI Telemetry Aggregation & Log Decimation:**  
-   During $2\times$, $5\times$, and $10\times$ sub-stepping, `g_ecs->progress(dt_fixed)` advances deterministically without flooding `/dev/shm/uhai_telemetry.ring`. Instead, Oasis emits **exactly one aggregated 32-byte `TelemetrySample` per 60 Hz render frame boundary**, and throttles stdout logs via a $500\text{ ms}$ wall-clock token bucket.
-3. **Sprint 9 Temporal `FlowContract` Harmonization:**  
-   Each logical tick ($28,800\text{ ticks/day}$) invokes `TemporalFlowContractComponent::StepTick(current_tick, ...)`, integrating `rate_per_tick` across `FlowContract` slots so total conserved exergy $\sum \text{rate\_per\_tick} \times \Delta \text{ticks}$ is bit-exact across $1\times$, $2\times$, $5\times$, and $10\times$ warp speeds.
+   During $2\times$, $5\times$, and $10\times$ sub-stepping, `g_ecs->progress(dt_fixed)` advances deterministically without flooding `/dev/shm/uhai_telemetry.ring`. Instead, Oasis emits **exactly one aggregated 32-byte fixed-point SI `TelemetrySample` per 60 Hz render frame boundary**, and throttles stdout logs via a $500\text{ ms}$ wall-clock token bucket.
+3. **Sprint 9 Temporal `FlowContract` Harmonization (`int64_t rate_uj_per_tick`):**  
+   Each logical tick ($28,800\text{ ticks/day}$) invokes `TemporalFlowContractComponent::StepTick(current_tick, ...)`, integrating `rate_uj_per_tick` across 64-byte `FlowContract` slots so total conserved exergy $\sum \text{rate\_uj\_per\_tick} \times \Delta \text{ticks}$ is bit-exact across $1\times$, $2\times$, $5\times$, and $10\times$ warp speeds with zero floating-point rounding drift.
 
 ---
 
 ### 6.5. Pillar 5: Migration Waves & Legacy NPCs (Adjacency Routing & `R6 -> R3 -> R1` Pipeline)
 
 #### 6.5.1. Playability Rationale & Strict Layer Adjacency (`L7 -> L6 -> L5 -> L4 -> L3 -> L2 -> L1b`)
-A solitary survivor loop plateaus once basic shelter and calories are secured. To drive mid- and late-game emergent drama, Layer 7 (`col-adversaryd` DES) periodically generates **Migration Waves** in response to macroscopic legacy crises.
+A solitary survivor loop plateaus once basic shelter and calories are secured. To drive mid- and late-game emergent drama—and transition Lot 402 from **Stage 1A Solo ($N=1$)** to **Stage 1B Dyad ($N=2$)** and **Stage 2 Community ($N \gg 2$, safety crossover $N > R + 2$)**—Layer 7 (`col-adversaryd` DES) periodically generates **Migration Waves** in response to macroscopic legacy crises.
 
-In strict compliance with Sovereign Stack layer adjacency, `MigrationWaveArrivalEvent` **never** jumps directly from Layer 7 to Layer 1b; it traverses adjacent daemon sockets downward:
+In strict compliance with Sovereign Stack layer adjacency (`CCI-1`), `MigrationWaveArrivalEvent` **never** jumps directly from Layer 7 to Layer 1b; it traverses adjacent daemon sockets downward:
 $$\text{L7 (`col-adversaryd`)} \longrightarrow \text{L6 (`col-commonsd`)} \longrightarrow \text{L5 (`col-kmsd` assigns `Ring R6` DID)} \longrightarrow \text{L4 (`col-execd`)} \longrightarrow \text{L3 (`col-storaged`)} \longrightarrow \text{L2 (`col-meshd`)} \longrightarrow \text{L1b (Oasis UHAI Ring)}$$
 
 #### 6.5.2. Dramatic Arrival UX & Legacy Migrant Profile
@@ -1271,13 +1575,13 @@ $$\text{L7 (`col-adversaryd`)} \longrightarrow \text{L6 (`col-commonsd`)} \longr
    Exactly $12\text{ simulated hours}$ ($14,400\text{ ticks}$ at $30\text{ Hz}$) before a wave reaches the gate, a visual dust plume / signal flare appears on the parcel horizon outside the Fog of Legacy, accompanied by a HUD early-warning banner:
    > `"[HORIZON ALERT] Migration Wave detected: 2 Displaced Legacy Citizens approaching South Gate in 12h 00m. Prepare insulated beds (>18°C), water, and rations."`
 2. **Arrival Auto-Downshift, Camera Snap & Migrant Dossier Card:**  
-   At arrival (`Tick T_arrival`), the Emergency Warp Brake auto-downshifts simulation speed to `1x` (`30 Hz`), a one-click `[Snap Camera to Gate]` pill appears, and a **Migrant Arrival Card** presents each newcomer's psychological facets, skills, displacement trauma memory, high baseline `Stress` ($\mathcal{S}_{\text{init}} \in [45,000 \dots 65,000]$), entrenched Fiat Mindset score, and initial cryptographic assignment to **`Trust Ring R6 (Unverified Migrant)`**.
+   At arrival (`Tick T_arrival`), the Emergency Warp Brake auto-downshifts simulation speed to `1x` (`30 Hz`), a one-click `[Snap Camera to Gate]` pill appears, and a **Migrant Arrival Card** presents each newcomer's psychological facets, skills, displacement trauma memory, high baseline `Stress` ($\mathcal{S}_{\text{init}} \in [45{,}000 \dots 65{,}000\,\mathrm{bp}]$), entrenched Fiat Mindset score, and initial cryptographic assignment to **`Trust Ring R6 (Unverified Migrant)`**.
 3. **4-Needs Assimilation Checklist UI:**  
    Selecting any migrant displays a live **4-Needs Assimilation Checklist** in their Cognitive Dossier:
-   * `[ ] 1. Insulated Sleeping Quarters (> 18.0°C Enclosed)`
-   * `[ ] 2. Clean Potable Water Access (>= 3.0 L/day)`
+   * `[ ] 1. Insulated Sleeping Quarters (> 18.0°C / 291,150 mK Enclosed)`
+   * `[ ] 2. Clean Potable Water Access (>= 3,000 mL/day)`
    * `[ ] 3. Nourished Caloric Security (>= 2,200 kcal/day)`
-   * `[ ] 4. Recreation Zone Leisure Access (Stress < 40%)`
+   * `[ ] 4. Recreation Zone Leisure Access (Stress < 40,000 bp)`
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────────────────────────┐
@@ -1302,8 +1606,8 @@ $$\text{L7 (`col-adversaryd`)} \longrightarrow \text{L6 (`col-commonsd`)} \longr
 │        │ **`Trust Ring R3 (Probationary)`**    │   │ - Stress cascades to 100% (Burnout)   │     │
 │        │ - Requires L3 (`col-storaged`) proof: │   │ - `HOARDING`: Locks food/tools        │     │
 │        │   >= 7 consecutive sheltered days AND │   │ - `CONFLICT`: Mess hall brawls (-45)  │     │
-│        │   >= 36.0 MJ (10.0 Exergy Credits)    │   │ - `MESH_DEGRADATION`: Unauthorized    │     │
-│        │   of verified PoTW sweat-equity work  │   │   grid draw / relay sabotage          │     │
+│        │   >= 36 * 10^12 uJ (36.0 MJ / 10 EC)  │   │ - `MESH_DEGRADATION`: Unauthorized    │     │
+│        │   of verified PoTW sweat-equity work  │   │   grid draw / relay disruption        │     │
 │        └───────────────────┬───────────────────┘   └───────────────────────────────────────┘     │
 │                            │                                                                     │
 │                            ▼  >= 30 Simulated Days in R3 + Zero Active Ostrom Sanctions          │
@@ -1312,7 +1616,7 @@ $$\text{L7 (`col-adversaryd`)} \longrightarrow \text{L6 (`col-commonsd`)} \longr
 │        │ **`Trust Ring R1 (Vouched Steward)`**                                         │         │
 │        │ - Requires **2-of-3 FROST Threshold Multi-Signature Ceremony** initiated by   │         │
 │        │   existing `Ring R1` stewards via Layer 6 (`POST /api/v1/l6/intent -> L5`)    │         │
-│        │ - Unlocks full inverter, seed vault, and mutual-credit co-stewardship         │         │
+│        │ - Enrolls member in node $N_s$ with $V_i(t) = 1 + R_i(t)$ (`10,000 bp + R`)   │         │
 │        └───────────────────────────────────────────────────────────────────────────────┘         │
 └──────────────────────────────────────────────────────────────────────────────────────────────────┘
 ```
@@ -1322,21 +1626,21 @@ Migrants **never** jump directly from unverified arrival to full infrastructure 
 1. **Stage 1 (`Trust Ring R6 [Unverified Migrant] -> Trust Ring R3 [Probationary Resident]`):**  
    Requires Layer 3 (`col-storaged`) cryptographic attestation of:
    * $\ge 7$ consecutive simulated days ($201,600\text{ ticks}$) of sheltered homeostasis (all 4 Assimilation Checklist needs satisfied, zero regression events), **AND**
-   * $\ge 36.0\text{ MJ}$ (**$10.0\text{ Exergy Credits}$**) of verified Proof-of-Thermodynamic-Work (PoTW) sweat-equity labor contributed to enclave designations (digging swales, hauling cob, tending crops).
+   * $\ge 36 \times 10^{12}\,\mu\text{J}$ ($36{,}000\text{ kJ} = 36.0\text{ MJ}$, **$10.0\text{ Exergy Credits}$**) of verified Proof-of-Thermodynamic-Work (PoTW) sweat-equity labor contributed to enclave designations (digging swales, hauling cob, tending crops).
 2. **Stage 2 (`Trust Ring R3 [Probationary Resident] -> Trust Ring R1 [Vouched Steward]`):**  
    Requires:
    * $\ge 30$ simulated days ($864,000\text{ ticks}$, 1 full Epoch) in `Trust Ring R3` with **zero active Ostrom graduated sanctions**, **AND**
-   * A **2-of-3 FROST Threshold Multi-Signature Vouching Ceremony (`SCN-TAU-GENESIS`)** initiated by existing `Ring R1` stewards via the Layer 6 Companion App (`POST /api/v1/l6/intent -> L5 col-kmsd`).
+   * A **2-of-3 FROST Threshold Multi-Signature Vouching Ceremony (`SCN-TAU-GENESIS`)** initiated by existing `Ring R1` stewards via the Layer 6 Companion Protocol (`POST /api/v1/l6/intent -> L5 col-kmsd`). Upon graduation into node membership ($N_s$), the steward receives the unconditional civic baseline voice $B = 10{,}000\,\mathrm{bp}$ plus their active domain reputation $R_{i,\mathrm{bp}}(t)$ ($V_{i,\mathrm{bp}}(t) = 10{,}000 + R_{i,\mathrm{bp}}(t)$).
 
-#### 6.5.4. C++20 Migrant Assimilation Component Layout
+#### 6.5.4. C++20 Fixed-Point SI Migrant Assimilation Component Layout
 ```cpp
 namespace oasis::migration {
 
 enum class TrustRingLevel : uint8_t {
-    R0_FOUNDER_CORE         = 0, // Genesis Founder / airgapped root steward
-    R1_VOUCHED_STEWARD      = 1, // 2-of-3 FROST vouched steward (full infra authority)
+    R0_FOUNDER_CORE         = 0, // Personal Zero-Telemetry Sanctuary / airgapped root steward
+    R1_VOUCHED_STEWARD      = 1, // 2-of-3 FROST vouched steward (full node N_s voice V_i = 1 + R_i)
     R2_FEDERATED_ALLY       = 2, // Neighboring Arcadia (server-01) peer steward
-    R3_PROBATIONARY_RESIDENT= 3, // >= 7d sheltered + >= 36.0 MJ (10 Exergy) PoTW verified
+    R3_PROBATIONARY_RESIDENT= 3, // >= 7d sheltered + >= 36,000 kJ (36.0 MJ / 10 Exergy) PoTW verified
     R6_UNVERIFIED_MIGRANT   = 6  // Newly arrived Layer 7 DES migration wave NPC
 };
 
@@ -1348,18 +1652,18 @@ enum class RegressionState : uint8_t {
 };
 
 struct alignas(32) MigrantAssimilationComponent {
-    uint64_t arrival_tick;              // 8B: Simulation tick when migrant wave arrived
-    float    potw_sweat_equity_mj;      // 4B: Verified PoTW work contributed (target >= 36.0 MJ)
+    uint64_t arrival_tick;               // 8B: Simulation tick when migrant wave arrived
+    uint32_t potw_sweat_equity_kj;       // 4B: Verified PoTW work contributed in integer kilojoules (target >= 36,000 kJ == 36 * 10^12 uJ)
     uint32_t sheltered_homeostasis_ticks;// 4B: Consecutive ticks with 4-Needs Checklist met (target >= 201,600)
-    uint32_t r3_probationary_ticks;     // 4B: Ticks spent in Ring R3 without sanction (target >= 864,000)
-    int16_t  fiat_mindset_index;        // 2B: [1000 = Pure Fiat Hoarder .. 0 = Mutualist Steward]
-    uint16_t wave_id;                   // 2B: Originating Layer 7 DES migration wave ID
-    TrustRingLevel trust_ring;          // 1B: Starts at R6_UNVERIFIED_MIGRANT (6) -> R3 (3) -> R1 (1)
-    RegressionState regression;         // 1B: Active legacy regression behavior
-    uint8_t  four_needs_checklist_mask; // 1B: Bit 0: Bed(>18C), Bit 1: Water, Bit 2: Kcal, Bit 3: Leisure
-    uint8_t  frost_vouch_signatures;    // 1B: Count of Ring R1 FROST signatures collected (target >= 2 of 3)
-    uint8_t  active_ostrom_sanctions;   // 1B: Must be 0 for R3 -> R1 promotion
-    uint8_t  padding[3];                // 3B: Alignment to exactly 32 bytes
+    uint32_t r3_probationary_ticks;      // 4B: Ticks spent in Ring R3 without sanction (target >= 864,000)
+    int16_t  fiat_mindset_index;         // 2B: [1000 = Pure Fiat Hoarder .. 0 = Mutualist Steward]
+    uint16_t wave_id;                    // 2B: Originating Layer 7 DES migration wave ID
+    TrustRingLevel trust_ring;           // 1B: Starts at R6_UNVERIFIED_MIGRANT (6) -> R3 (3) -> R1 (1)
+    RegressionState regression;          // 1B: Active legacy regression behavior
+    uint8_t  four_needs_checklist_mask;  // 1B: Bit 0: Bed(>291,150mK), Bit 1: Water, Bit 2: Kcal, Bit 3: Leisure
+    uint8_t  frost_vouch_signatures;     // 1B: Count of Ring R1 FROST signatures collected (target >= 2 of 3)
+    uint8_t  active_ostrom_sanctions;    // 1B: Must be 0 for R3 -> R1 promotion
+    uint8_t  padding[3];                 // 3B: Alignment to exactly 32 bytes
 };
 static_assert(sizeof(MigrantAssimilationComponent) == 32, "MigrantAssimilationComponent must be 32 bytes.");
 
@@ -1368,63 +1672,46 @@ static_assert(sizeof(MigrantAssimilationComponent) == 32, "MigrantAssimilationCo
 
 ---
 
-### 6.6. Pillar 6: The Asynchronous Node Proxy Architecture (`Arcadia server-01`), BPMN-Driven Gameplay Loops & Temporal Workflow Scheduling
+### 6.6. Pillar 6: The Asynchronous Node Proxy Architecture (`Arcadia server-01`), Multi-Lens L6 Protocol & Temporal Workflow Scheduling
 
 #### 6.6.1. Playability Rationale & The Asynchronous Node Proxy Shift
 Real-time, fully synchronized lockstep multiplayer (and hard-wall epoch barriers that freeze the simulation) is **deprecated**. Oasis utilizes a **semi-stochastic single-player architecture** with **Asynchronous Node Proxies**:
 * When a player connects to `Arcadia (server-01)`, they operate in their own localized instance (`Node 0 — Lot 402`), while every other human player on the server is represented in their world as an **Autonomous NPC Node Proxy** (`Node 01 — Lot 404 Maya`, `Node 02 — Lot 406 Kael`, `Node 03 — Lot 408 Soren`).
 * The configuration parameters, production outputs, and thermodynamic states of these NPC Node Proxies update dynamically based on what real players are doing in their respective instances—providing a deeply populated, consistent world driven by real human exergy without real-time latency, collision-resolution nightmares, or forced epoch-freeze walls.
-* **Storage Horizon (Phase 1 Legacy Bridge $\to$ Phase 2 Layer 3 CRDT Mesh):**
-  * **Phase 1 (Current Implementation):** Leverages GitHub and static JSON snapshot feeds (`core/3_ledger/node_proxies.json`) to synchronize peer Node Proxy configurations, thermodynamic production rates, and resource deficits across instances.
-  * **Phase 2 (Horizon):** Transitions seamlessly to **Layer 3 (`core/3_ledger/LEDGER_SPEC.md`, `col-storaged`)** local-first CRDT distributed storage (`StateDeltaOp`, `CRDTEscrowLock`, and `mesh:ValueToken` 1:1 surplus exergy reflection) replicated over Layer 2 (`col-meshd`).
+* **Storage Horizon (Phase 1 Snapshot Bridge $\to$ Phase 2 Layer 3 CRDT Mesh):**
+  * **Phase 1:** Leverages static JSON snapshot feeds (`core/3_ledger/node_proxies.json`) to synchronize peer Node Proxy configurations, thermodynamic production rates, and resource deficits across instances.
+  * **Phase 2 (Active Stack Integration):** Replicates **Layer 3 (`core/3_ledger/LEDGER_SPEC.md`, `col-storaged`)** local-first CRDT distributed storage (`StateDeltaOp`, `CRDTEscrowLock`, `L3SurplusOffer`, and `AnonymousAppetiteLeaseV50`) over Layer 2 (`col-meshd`).
 
-#### 6.6.2. Dual Control & Strict Layer Role Separation: Layer 6 Day-to-Day Citizen Intent Calendar vs. Layer 4 Workflow Designer & Layer 5 Governance Manager
-People (and simulated agents commanded by the player in the game) use **Layer 6 (`core/6_intent/INTENT_SPEC.md`) exclusively** in their day-to-day usage. Layer 4 and Layer 5 are not day-to-day task lists; they are the underlying workflow orchestration and governance systems that citizens configure to support their Layer 6 usage:
+#### 6.6.2. Strict Layer Role Separation: Constellation of 6 Layer 6 Application Lenses vs. Computational Layer 4 (`col-execd`) & Layer 5 (`col-kmsd`) Engines
+In full compliance with Cross-Cutting Invariant `CCI-1` and `CCI-3`, people (and simulated agents guided by the player) interact **exclusively with Layer 6 Application Lenses (`col-commonsd` + `col-gatewayd`)** in their day-to-day usage. Layer 4 (`col-execd`) and Layer 5 (`col-kmsd`) are strictly computational cybernetic execution engines—never standalone day-to-day task lists or prose interpreters:
 
-1. **In-Game & Citizen Companion Day-to-Day Interface — Layer 6 Intent Slate & Calendar of Intents (`shell_minimal.html` & `core/1_simulation/src/web/companion/`):**  
-   In-game (`[ 📱 L6 INTENTS & CALENDAR ]`) and in the Layer 6 Citizen Companion App (`#deck-l6`), the player interacts strictly with **Layer 6**. Peer Node Proxy resource deficits appear as **Layer 6 Collective Intent Bounties** (`mesh:FabricationIntent`, `mesh:RestIntent`, `mesh:MediationIntent`, `mesh:TriageIntent`). Players plan ahead using the **Layer 6 Calendar of Intents (Days 1–4, Morning & Afternoon Slots)**, observing each scheduled intent progress through canonical Layer 6 lifecycle states (`[PENDING]` $\to$ `[ESCROWED]` $\to$ `[ACTUATING]` $\to$ `[FULFILLED]` / `[REJECTED]`).
-2. **Layer 4 Companion App — BPMN 2.0 Workflow Designer, Filterable Database & Aggregated Diagnostics (`core/4_orchestrator/web/index.html`):**  
-   A dedicated **BPMN 2.0 Workflow Designer** that provides: (a) access to the existing `.bpmn.json` workflow database (`core/4_orchestrator/workflows/workflow_database.json`) with **applicable filtering** (by Layer 6 Intent Class, Status/Origin, and Scenario/Search), (b) a **Workflow Specialization Studio** for customizing templates (e.g., tuning `L2/L1b Physics Check` thresholds, `L3 Escrow` parameters, and fallback routes) and saving specialized workflows back to the database, and (c) **aggregated Layer 4 diagnostic telemetry** (intents ingested, `JobQueue` mempool depth, stage latencies, and gateway pass/rejection rates).
-3. **Layer 5 Companion App — Governance Systems Manager & L5$\leftrightarrow$L4 Workflow Interface Binder (`core/5_governance/web/index.html`):**  
-   A dedicated **Governance Systems Manager** for configuring W3C DID Web-of-Trust edges (`mesh:TrustGraphEdge` with weights in `[-1.0, 1.0]`), Dijkstra hop-distance caps, `mesh:SkillCredential` VCs, and `mesh:SafeHarborSeverance` ZK blind spots (`core/5_governance/trust_gates.json`), and **establishing the associated Layer 4 workflows (`mesh:BPMNProcess`) that each governance system uses as its L4 execution interface**.
+1. **Day-to-Day Citizen Interaction — The Constellation of 6 Layer 6 Application Lenses (`:8443 VLAN 30`):**  
+   In-game and on the Companion App (`companion_l6.js`), Dr_Sofia switches among the **6 Specialized Application Lenses** defined in Section 5.5:
+   * ***The Pantry* (`/api/l6/v1/pantry`):** Perishable Arrhenius TTL curves, weekend-detour demand throttling, expiring pickup leases, and neighbor surplus offers.
+   * ***The Workshop / Tool Crib* (`/api/l6/v1/workshop`):** Calendar-agnostic tool wear, calibration intervals, tool custody checkouts, zero-telemetry personal slots ($R_0$), $\mathbf{C}_{\mathrm{prod}}$ cost vectors, and Right-to-Repair Hybrid retrofit kits.
+   * ***The Bakery / Communal Hearth* (`/api/l6/v1/bakery`):** Dual-Loop $N_s$ vs. $N_p$ separation, anonymous neighbor demand leases, L2 shelf weight validation, `BBS+` allergen latches, and the **85% staple / 15% creative *montage* capacity split**.
+   * ***The Enveloping Node Hypervisor Lens* (`/api/l6/v1/envelope`):** Arbitrating Lot 402's 4 child nodes inside `node-00:lot402-envelope` ($\to$ Street $\to$ Watershed), acoustic (`420/550/380 cB`) and electrical (`9,600,000 mW`) boundary leases, `<100ms` Fast-Path preemptions, and Slow-Path Jurisprudence Semantic Diffs.
+   * ***Scenario Zero Forge Studio* (`/api/l6/v1/scenario-zero`):** OpenGL/Khronos-style working-group RFCs, hermetic 3-arch builds, 10,000-tick Oasis canary soaks, hydronic waste-heat recovery, and Substrate-Drift wake-up diffs.
+   * ***Green Amazon & Legacy Bank L7 Carapace Wrapper* (`/api/v1/l6/intent`):** Monitoring the `$20,000` (`2,000,000 cents`) `BANK-LOT402-CHECKING` runway, 12h grocery drain, and Dependency Ratio $D_t \to 0$.
+2. **Layer 6 Blueprint & Workflow Specialization Compiler (`L6 -> L5 -> L4`):**  
+   When Dr_Sofia instantiates a turnkey JSON-LD blueprint from the Three Sovereign Libraries or forks its parameters, Layer 6 compiles the governance constraints into Layer 5 (`col-kmsd` over `l5_l6.sock`) and the workflow graph into Layer 4 (`col-execd` over `l4_l5.sock`), where the **3-Tier Hardware Adaptation Cascade** (`SI_PARAMETER_SCALING` $\to$ `MACRO_ACTIVITY_SUBSTITUTION` $\to$ `TRUE_CONSTRAINT_HARD_BLOCK`) binds tasks to Lot 402's physical Digital Twins.
+3. **Read-Only "Pop-the-Hood" Cybernetic Diagnostics (Layers 2–5 & Layer 7):**  
+   Inspection drawers for Layer 4 (`col-execd` token mempool, 3-role child-workflow traces) and Layer 5 (`col-kmsd` DID trust graph, $V_i(t) = 1 + R_i(t)$ voice weights, `EnvelopingBoundaryLeaseV50` states) are strictly read-only views served through `col-gatewayd` (`HTTP 405 Method Not Allowed` on direct lower-layer mutations).
 
-```
-┌──────────────────────────────────────────────────────────────────────────────────────────────────┐
-│     LAYER SEPARATION: L6 CITIZEN INTENT CALENDAR + L5 GOVERNANCE MANAGER + L4 WORKFLOW DESIGNER  │
-├──────────────────────────────────────────────────────────────────────────────────────────────────┤
-│                                                                                                  │
-│  [Layer 4 Workflow Designer (`core/4_orchestrator/web/`)]                                        │
-│  - Filterable `.bpmn.json` Workflow Database (`workflow_database.json`)                          │
-│  - Template Specialization Studio + Aggregated L4 Diagnostics (Mempool, Latencies, Pass Rates)   │
-│                         ▲                                                                        │
-│                         │ L5 <-> L4 Workflow Interface Binding (`mesh:BPMNProcess`)              │
-│                         ▼                                                                        │
-│  [Layer 5 Governance Manager (`core/5_governance/web/`)]                                         │
-│  - Manages W3C DID `mesh:TrustGraphEdge`, Dijkstra Hop Caps, `SkillCredential` & `SafeHarbor`    │
-│  - Establishes which Layer 4 `.bpmn.json` Workflow each Governance Rule invokes                  │
-│                         ▲                                                                        │
-│                         │ Supports Day-to-Day Citizen Intents (`PENDING -> ESCROWED -> FULFILLED`)│
-│                         ▼                                                                        │
-│  [In-Game & Citizen Companion: Layer 6 Intent Slate & Calendar (`core/6_intent/`)]               │
-│  - Exclusive Day-to-Day Citizen UI (`[ 📱 L6 INTENTS & CALENDAR ]` in HUD & Companion `#deck-l6`)│
-│  - Emits `mesh:FabricationIntent` / `mesh:RestIntent` & schedules Days 1..4 Calendar of Intents  │
-└──────────────────────────────────────────────────────────────────────────────────────────────────┘
-```
-
-#### 6.6.3. C++20 `AsyncNodeProxy`, `CollectiveBpmnBounty` & `TemporalScheduleState` (`core/bpmn_scheduler.hpp`)
+#### 6.6.3. C++20 Fixed-Point SI `AsyncNodeProxy` & `ScheduledWorkflowSlot` (`core/bpmn_scheduler.hpp`)
 ```cpp
 namespace oasis::orchestrator {
 
 struct AsyncNodeProxy {
-    uint32_t node_id{1};
+    uint32_t    node_id{1};
     const char* callsign{"Node 01 (Lot 404 — Maya)"};
     const char* did_uri{"did:mesh:node01:maya"};
-    uint8_t trust_ring{2};               // R2 Federated Neighbor
-    double net_kwh_per_day{1.8};         // Positive = surplus, Negative = deficit
-    double net_water_l_per_day{-12.0};   // Negative triggers BPMN Hydrological Bounty
-    double net_kcal_per_day{200.0};      // Negative triggers BPMN Scenario Gamma Bounty
-    uint16_t active_bounty_action_id{10};// Mapped to DesignatorActionId (10=Cistern, 11=Solar, 14=Cook)
-    bool bounty_fulfilled{false};
+    uint8_t     trust_ring{2};                  // R2 Federated Neighbor
+    int64_t     net_exergy_uj_per_day{6'480'000'000'000LL}; // +1.8 kWh/day in microjoules (Positive = surplus)
+    int64_t     net_water_ml_per_day{-12'000};  // -12.0 L/day in milliliters (Negative triggers Hydrological Bounty)
+    int64_t     net_kcal_per_day{200};          // +200 kcal/day in integer kilocalories
+    uint16_t    active_bounty_action_id{10};    // Mapped to DesignatorActionId (10=Cistern, 11=Solar, 14=Cook)
+    bool        bounty_fulfilled{false};
 };
 
 struct ScheduledWorkflowSlot {
@@ -1441,102 +1728,117 @@ struct ScheduledWorkflowSlot {
 
 ---
 
-## 7. Core Gameplay Loops & Systems Progression
+## 7. Core Gameplay Loops & Systems Progression Toward Boundless Time
 
-### 7.1. The Daily Diurnal Simulation Rhythm (`28,800 Ticks/Day` at `30 Hz`)
+### 7.1. The Daily Diurnal Simulation Rhythm (`28,800 Ticks/Day` at `30 Hz`) & The Liberation of Compositional *Montage*
+As Dr_Sofia progresses across the **3-Tier Hardware Fleet Curve** (`SCAVENGED_L7_SHIMMED` $\to$ `RIGHT_TO_REPAIR_HYBRID` $\to$ `NATIVE_OPEN_SPEC`) and transitions Lot 402's workflows toward **Dormant Equilibrium ("The TeX Asymptote")**, the daily simulation rhythm visibly transforms from survival firefighting into **Boundless Time** and unhurried **compositional *montage***:
+
 ```
 ┌──────────────────────────────────────────────────────────────────────────────────────────────────┐
-│                         THE DAILY SIMULATION RHYTHM (28,800 TICKS @ 30 Hz)                       │
+│              THE DAILY SIMULATION RHYTHM (28,800 TICKS @ 30 Hz) & MONTAGE LIBERATION             │
 ├─────────────────────┬────────────────────────────────────────────────────────────────────────────┤
 │ Time Window         │ Gameplay Phase & Systems Activity                                          │
 ├─────────────────────┼────────────────────────────────────────────────────────────────────────────┤
-│ **06:00 — Dawn**    │ **The Morning Circle:** Bell rings; Founder 01 convenes community. Open    │
-│                     │ BPMN WorkTokens & Spatial Designations are posted; citizens claim tasks.   │
+│ **06:00 — Dawn**    │ **The Morning Circle & Pantry Check:** Bell rings; *The Pantry* lens       │
+│                     │ evaluates Arrhenius TTL curves & anonymous neighbor appetite leases        │
+│                     │ (`AnonymousAppetiteLeaseV50`); `col-execd` schedules 85% staple production.│
 ├─────────────────────┼────────────────────────────────────────────────────────────────────────────┤
-│ **07:00 — 12:00**   │ **Morning Production Sprint:** High focus period. Heavy physical labor     │
-│                     │ (swale digging dropping cob/urbanite, wall/roof building, solar mounting). │
+│ **07:00 — 12:00**   │ **Morning Stewardship Sprint:** High focus period. Keyline swale digging,  │
+│                     │ 4-stage tool-assisted field pea tending inside staked `GardenPlotScope`,   │
+│                     │ Right-to-Repair retrofit fabrication, or 5-min `NATIVE_OPEN_SPEC` swaps.   │
 ├─────────────────────┼────────────────────────────────────────────────────────────────────────────┤
-│ **12:00 — Midday**  │ **Communal Nourishment:** Shared lunch from Ration Crate / Commons Kitchen;│
-│                     │ potable water hydration; `Ring R6 -> R3` migrant assimilation check-ins.   │
+│ **12:00 — Midday**  │ **Communal Nourishment & Dual-Loop Hearth:** Hot pea soup ($F_0 \ge        │
+│                     │ 347{,}150\,\mathrm{mK}$) halts the 12h Green Amazon `$20,000` drain;       │
+│                     │ neighbors pick up anonymous tiffins via L2 weight-sensor shelf validation. │
 ├─────────────────────┼────────────────────────────────────────────────────────────────────────────┤
-│ **13:00 — 17:00**   │ **Afternoon Maintenance & Craft:** Precision crafting (rocket mass heater  │
-│                     │ masonry, inverter wiring, cover crop seeding, hauling to stockpiles).      │
+│ **13:00 — 17:00**   │ **Afternoon Boundless Time & Compositional *Montage*:** As $D_t \to 0$ and │
+│                     │ hardware graduates to `NATIVE_OPEN_SPEC`, routine maintenance shrinks,     │
+│                     │ liberating this window for the **15% unrequested culinary *montage*        │
+│                     │ reserve**, Scenario Zero RFC authorship, or zero-telemetry $R_0$ studio art│
 ├─────────────────────┼────────────────────────────────────────────────────────────────────────────┤
-│ **17:00 — 20:00**   │ **Evening Chill Loop & Governance:** Recreation Zone leisure (`-25%/hr`    │
-│                     │ solo, `-40%/hr` social); L6 Companion App FROST vouching (`:8443 VLAN 30`).│
+│ **17:00 — 20:00**   │ **Evening Chill Loop & Two-Speed Jurisprudence:** Recreation Zone leisure  │
+│                     │ (`-25%/hr` solo, `-40%/hr` social); reviewing Slow-Path Semantic Diffs in  │
+│                     │ *The Enveloping Node Hypervisor Lens* or 2-of-3 FROST vouching (`:8443`).  │
 ├─────────────────────┼────────────────────────────────────────────────────────────────────────────┤
-│ **20:00 — 06:00**   │ **Insulated Night Sleep & Memory Consolidation:** Sleeping in $>18.0^\circ\text{C}$│
-│                     │ enclosed rooms halts thermal burn ($0\text{ kcal/hr}$) & restores `+45 Focus/hr`.│
+│ **20:00 — 06:00**   │ **Insulated Night Sleep & Nocturnal Acoustic Lease (`< 380 cB`):**         │
+│                     │ Sleeping in $>291{,}150\,\mathrm{mK}$ ($18.0^\circ\text{C}$) enclosed rooms│
+│                     │ halts thermal burn ($0\text{ kcal/hr}$) and restores `+45 Focus/hr`.       │
 └─────────────────────┴────────────────────────────────────────────────────────────────────────────┘
 ```
 
-### 7.2. Seasonal Dynamics, Migration Waves & `864,000`-Tick Epoch Milestones
-* **Spring (The Thaw):** Bootstrapping from the **Day 1 Genesis Survival Camp Kit**; digging keyline swales to harvest clay/cob and rainwater; first 12h Pre-Wave Horizon Warning announces `Trust Ring R6` migrants.
-* **Summer (The Heat & Drought):** Solar exergy at maximum ($> 8.0\text{ kWh/m}^2/\text{day}$); high evaporation demands water conservation; graduating `R6` migrants to `R3 (Probationary Resident)` via $\ge 7\text{d}$ shelter + $\ge 36.0\text{ MJ}$ PoTW.
-* **Autumn (The Harvest & Enclosure):** Using `F1` Thermal Overlay to patch pulsing icy-blue thermal leaks before frost; completing 2-of-3 FROST ceremonies (`SCN-TAU-GENESIS`) to promote `R3` residents into `Ring R1 (Vouched Stewards)`.
-* **Winter (The Deep Freeze & Survival):** Low solar yield; rocket mass heaters keep cob dormitories $> 18.0^\circ\text{C}$ (`+45 Focus/hr`); hearth Recreation Zones (`-40%/hr` social stress drain) prevent $100\%$ Stress `STATE_BURNOUT`, while `864,000`-tick Mandatory Milestone Epoch syncs reconcile `Arcadia (server-01)` via Layer 3 BCC and Layer 5 FROST commits.
+### 7.2. Seasonal Dynamics, Reputational Entropy ($\lambda$) & `864,000`-Tick Epoch Milestones
+* **Spring (The Thaw & Lot 402 Genesis):** Staking the backyard `GardenPlotScope`; amending degraded suburban clay subsoil (`MakeDegradedSuburbanSoilBaseline`) with compost and *Pisum sativum* field peas; commissioning `bp_gamma_stage1_hearth_and_garden.jsonld` out of the `$20,000` Legacy Bank reserve; first 12h Pre-Wave Horizon Warning announces `Trust Ring R6` migrants.
+* **Summer (The Heat, Dyadic Split $N=2$ & Right-to-Repair):** Solar exergy at maximum; graduating `R6` migrants to `R3 (Probationary Resident)` via $\ge 7\text{d}$ shelter + $\ge 36 \times 10^{12}\,\mu\text{J}$ ($36.0\text{ MJ}$) PoTW; retrofitting `SCAVENGED_L7_SHIMMED` appliances at the Garage Maker Bench (`node-02:garage-fab`) into `RIGHT_TO_REPAIR_HYBRID`.
+* **Autumn (The Harvest, Safety Crossover $N > R + 2$ & Dual-Loop Bakery):** Using `F1` Thermal Overlay to patch pulsing icy-blue thermal leaks before frost; completing 2-of-3 FROST ceremonies (`SCN-TAU-GENESIS`) to promote `R3` residents into `Ring R1 (Vouched Stewards)` with $V_i(t) = 1 + R_i(t)$; opening the Dual-Loop Bakery (`85%` staple / `15%` *montage*) and publishing pre-spoilage surplus offers in *The Pantry*.
+* **Winter (The Deep Freeze, Hydronic Compute Reuse & "The TeX Asymptote"):** Low solar yield; `arch.sovereign_node_rack` recovers $\ge 8{,}000\,\mathrm{bp}$ ($80\%$) of `SCN-ZERO-SOFTWARE` compute heat into domestic hydronic water pre-heating while rocket mass heaters keep cob dormitories $> 291{,}150\,\mathrm{mK}$ (`+45 Focus/hr`); mature recipes and software modules enter **Dormant Equilibrium ("The TeX Asymptote")** where operational reputation $R_i(t)$ decays gracefully under seasonal half-life $\tau_{1/2}$ back toward the non-decaying baseline $B = 1.0$ (`10,000 bp`) until a **Substrate-Drift Wake-Up Semantic Diff** calls the working group back into action.
 
 ---
 
-## 8. HUD, UI/UX Design & Sensory Telemetry
+## 8. HUD, UI/UX Design & Epistemic Sensory Telemetry
 
-### 8.1. Dual Viewport, Orbital Cutaway & Spatial Designator System
-Oasis features a seamless camera and spatial interaction architecture:
-* **Dynamic POI Orbital / Arcball View (`Shift + Right Click`):** Locks onto any clicked voxel with a **3D Wireframe POI Reticle**, orbits smoothly in clamped spherical coordinates $(\theta, \phi \in [5^\circ, 85^\circ])$, scales radial zoom $r$ via `Shift + Mouse Wheel`, and automatically slices roofs/walls via `z_cutaway_level` when indoors or $r < 12.0\text{ m}$.
-* **Tactile Spatial Context Menus (The Designator):** `Right-Click` evaluates any voxel and opens its contextual menu with upfront `kcal`/`Focus`/material badges (including `[Build Wall: Cob / Urbanite]`, `[Install Door: Insulated Timber]`, `[Build Roof]`, `[Build Hearth: Rocket Mass Heater]`, `[Cancel Designation]`); `Left-Click` renders Cyan (valid) / Crimson (invalid) drag previews and dispatches a 264-byte `SpatialIntentPayload`.
-* **`F1–F4` Info-View Shader Overlays:** `F1` Thermal Envelope (pulsing icy-blue leak highlights & warm amber $>18.0^\circ\text{C}$ rooms), `F2` SOR Electrical Bus, `F3` Keyline Hydrology, `F4` Stress & Trust Rings ($R_0 \to R_6$).
-* **Cadastral Temporal Bar & Live Net Trajectory Ticker:** Displays `[ || Pause ] [ > 1x (30Hz) ] [ >> 10x ] [ >>> 100x ]`, the **Emergency Warp Auto-Downshift Brake** indicator, the live **`[ ±kWh/d | ±L/d | ±kcal/d ]`** Net Trajectory Ticker, and the `864,000`-tick Epoch Milestone progress bar.
-* **Companion App Surface Separation (V2.0 Law):** All societal/Agora workflows live exclusively on the Layer 6 Mobile Companion App (`col-gatewayd` on **`TLS 1.3 HTTPS/WSS :8443, VLAN 30`**), keeping the Oasis desktop HUD clean, spatial, and diegetic.
+### 8.1. Dual Viewport, Orbital Cutaway, 1-to-5 Qualitative Biological Feel Strip & Spatial Designator System
+Oasis features a seamless camera, epistemic feedback, and spatial interaction architecture:
+* **Dynamic POI Orbital / Arcball View (`Shift + Right Click`):** Locks onto any clicked voxel with a **3D Wireframe POI Reticle**, orbits smoothly in clamped spherical coordinates $(\theta, \phi \in [87\,\mathrm{mrad}, 1484\,\mathrm{mrad}])$, scales radial zoom $r$ via `Shift + Mouse Wheel`, and automatically slices roofs/walls via `z_cutaway_level` when indoors or $r < 12{,}000\text{ mm}$.
+* **Tactile Spatial Context Menus & Universal `[Look]` / `[Inspect]` (The Designator):** `Right-Click` evaluates any voxel and opens its contextual menu with universal `[👁️ Look]` and `[🔍 Inspect (Walk & Observe)]` actions alongside upfront `kcal`/`Focus`/material badges (`[Stake GardenPlotScope]`, `[Sow Field Pea Cover Crop]`, `[Build Wall: Cob / Urbanite]`, `[Fabricate Right-to-Repair Retrofit Kit]`, `[Cancel Designation]`); `Left-Click` renders Cyan (valid) / Crimson (invalid) drag previews and dispatches a 264-byte fixed-point SI `SpatialIntentPayload`.
+* **1-to-5 Qualitative Biological Feel Strip (`hud_feel.js` — Epistemic Biological Privacy):** To honor human dignity and reject invasive biometric surveillance (`SBR-2`/`SBR-3`), Oasis never exposes raw floating-point neurochemical gauges on the HUD. Instead, Founder 01's somatic state (Restedness, Nourishment, Thermal Comfort, Calm/Focus, Creative Flow) is communicated through a diegetic **1-to-5 Qualitative Biological Feel Strip** (`1: Depleted/Shivering` $\to$ `3: Balanced/Grounded` $\to$ `5: Flourishing/Montage Ready`).
+* **`F1–F4` Info-View Shader Overlays:** `F1` Thermal Envelope (pulsing icy-blue leak highlights & warm amber $>291{,}150\,\mathrm{mK}$ rooms), `F2` SOR Electrical Bus (`9,600,000 mW` breaker envelope), `F3` Keyline Hydrology & Soil Organic Matter, `F4` Stress, Trust Rings ($R_0 \to R_6$) & Enveloping Node Acoustic Leases (`420/550/380 cB`).
+* **Cadastral Temporal Bar & Live Net Trajectory / Runway Ticker:** Displays `[ || Pause ] [ > 1x (30Hz) ] [ >> 2x ] [ >>> 5x ] [ >>>> 10x ]`, the **Emergency Warp Auto-Downshift Brake** indicator, the live **`[ ±kWh/d | ±L/d | ±kcal/d | $20k Reserve & D_t ]`** Net Trajectory Ticker, and the `864,000`-tick Epoch Milestone progress bar.
+* **Multi-Lens Companion Protocol Separation (V3.0 Law):** All societal, inventory, workshop, dual-loop bakery, enveloping hypervisor, Scenario Zero, and L7 carapace workflows live exclusively on the **6 Layer 6 Application Lenses** served by `col-commonsd` + `col-gatewayd` on **`TLS 1.3 HTTPS/WSS :8443, VLAN 30`**, keeping the Oasis desktop HUD clean, spatial, and diegetic. And as hardware reaches `NATIVE_OPEN_SPEC`, **Zero-Stat UI Liberation** hides healthy telemetry altogether.
 
 ### 8.2. The Volumetric Plumbob 2.0
 Hovering over Founder 01’s head is a 3D volumetric faceted gemstone—**The Plumbob 2.0**:
-* **Calm Emerald Pulse (0.5 Hz):** High focus ($\ge 180$), low stress ($< 20,000$), thermal homeostasis satisfied ($>18.0^\circ\text{C}$ rest).
+* **Calm Emerald Pulse (0.5 Hz):** High focus ($\ge 180$), low stress ($< 20{,}000\,\mathrm{bp}$), thermal homeostasis satisfied ($>291{,}150\,\mathrm{mK}$ rest).
 * **Warm Amber Flicker (1.5 Hz):** Strained focus ($50 \dots 100$), moderate stress, thermal caloric penalty active.
-* **Jagged Crimson Strobing (4.0 Hz):** Acute breakdown, $100\%$ Stress **Involuntary Burnout** (`STATE_BURNOUT`, clears at $< 40\%$ Stress), legacy regression, or moral defiance.
-* **Prismatic Iridescent Shimmer:** Strange Mood / Creative Burst in progress.
+* **Jagged Crimson Strobing (4.0 Hz):** Acute breakdown, $100\%$ Stress **Involuntary Burnout** (`STATE_BURNOUT`, clears at $< 40{,}000\,\mathrm{bp}$ Stress), legacy regression, or moral defiance.
+* **Prismatic Iridescent Shimmer:** Strange Mood / **Compositional *Montage* Creative Burst** in progress.
 
 ### 8.3. Cognitive Dossier, 4-Needs Assimilation Checklist & Narrative Stream
-Selecting any character opens their **Cognitive Dossier**, including the **4-Needs Assimilation Checklist** and `R6 -> R3 -> R1` PoTW/FROST tracker for migrants:
-> *"Founder 01 feels deeply rested (+45 Focus/hr) after sleeping in a warm cob room above 20°C. She felt quiet pride while digging the north keyline swale yesterday, and her stress melted away (-40%/hr) while sharing stories by the campfire. She is reviewing a 2-of-3 FROST vouching ceremony on the Companion App to promote Marcus from Trust Ring R3 to Ring R1 Steward."*
+Selecting any character opens their **Cognitive Dossier**, including the **1-to-5 Qualitative Biological Feel Strip**, the **4-Needs Assimilation Checklist**, and the `R6 -> R3 -> R1` PoTW/FROST tracker for migrants:
+> *"Dr_Sofia (Founder 01) feels deeply rested (+45 Focus/hr) after sleeping in a warm room above 20°C. She felt quiet pride harvesting her first staked plot of Pisum sativum field peas yesterday—halting the 12-hour Green Amazon grocery drain on her $20,000 Legacy Bank reserve—and spent the afternoon in unhurried culinary montage inventing a roasted-garlic pea bisque for the 15% hearth reserve. She is reviewing a 2-of-3 FROST vouching ceremony to welcome Marcus into node-02:garage-fab ($N=2$) with baseline voice $V_i(t) = 1 + R_i(t)$."*
 
 ### 8.4. Volumetric Fog of Legacy, Pre-Wave Horizon Flares & 3D Epoch Wave Reveal
 Outside the player’s active parcel boundary, the world is shrouded in the **Fog of Legacy**. Twelve simulated hours before a Migration Wave arrives, a **Pre-Wave Horizon Flare** illuminates the boundary approach. At the end of each `864,000`-tick month, lifting the Mandatory Milestone barrier triggers a **3D Holographic Horizon Wave** that sweeps across `Arcadia (server-01)`, revealing neighboring peers' newly reconciled structures and expanding verdant **Commons Corridors**.
 
 ---
 
-## 9. The Six Inviolable Quality Gates (G1–G6)
+## 9. The Six Inviolable Quality Gates (G1–G6) & Six Cross-Cutting Invariants (`CCI-1`..`CCI-6`)
 
-To prevent simulation drift and guarantee pedagogical and safety validity, every scenario and Horizon Playability Pillar in Oasis must satisfy Six Inviolable Quality Gates:
+To prevent simulation drift and guarantee pedagogical and safety validity, every scenario and Horizon Playability Pillar in Oasis must satisfy Six Inviolable Quality Gates and Six Cross-Cutting Invariants:
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────────────────────────┐
-│                               THE SIX INVIOLABLE QUALITY GATES (G1–G6)                           │
+│                 THE SIX INVIOLABLE QUALITY GATES (G1–G6) & V7.0 INVARIANTS                       │
 ├───────┬───────────────────────────────┬──────────────────────────────────────────────────────────┤
 │ Gate  │ Domain                        │ Acceptance Criteria & Validation Method                  │
 ├───────┼───────────────────────────────┼──────────────────────────────────────────────────────────┤
-│ **G1**│ Thermodynamic, Exergy &       │ Energy and mass balances obey conservation laws across   │
-│       │ `864,000`-Tick Epoch Gate     │ 30 Hz (1x–100x) Time Warp and Layer 3 BCC / Demurrage    │
-│       │                               │ Epoch Syncs. SOR solver error < 1e-4. Zero free exergy.  │
+│ **G1**│ 64-Bit Fixed-Point SI Thermo, │ Energy and mass balances obey conservation laws in       │
+│       │ Exergy & `864,000`-Tick Gate  │ integer SI (`uJ`, `mW`, `mK`, `mg`, `mL`, `mm`, `bp`,    │
+│       │ (`CCI-5`, `CCI-6`)            │ `cB`, `ms`, `cents`) across `0x–10x` Time Warp & 3-Tier  │
+│       │                               │ BPMN Hardware Cascade. Zero IEEE-754 floats in UHAI/L2-7.│
 ├───────┼───────────────────────────────┼──────────────────────────────────────────────────────────┤
 │ **G2**│ Offline Local-First (`SOLO_   │ `SOLO_AUTARKIC` Zero-Peer Fast-Path reconciles in <= 1   │
-│       │ AUTARKIC`) & Arcadia CRDT Gate│ tick offline. Voluntary `Arcadia (server-01)` MMO syncs  │
-│       │                               │ 24B `StateDeltaOp` CRDTs with `SS-EP9-003` Grace Window. │
+│       │ AUTARKIC`), Dual-Loop Privacy │ tick offline. External consumer appetite ($N_p$) routes  │
+│       │ & Arcadia CRDT Gate (`CCI-2`) │ via ZK-stripped `AnonymousAppetiteLeaseV50` (zero DID).  │
 ├───────┼───────────────────────────────┼──────────────────────────────────────────────────────────┤
-│ **G3**│ Byzantine, Sybil & `R6->R3->R1`│ Migration waves traverse `L7->L6->L5->L4->L3->L2->L1b`. │
-│       │ PoTW + FROST Assimilation Gate│ Migrants start in `Ring R6`; `R6->R3` requires 7d + 36MJ │
-│       │                               │ PoTW; `R3->R1` requires 30d + 2-of-3 L5 FROST ceremony.  │
+│ **G3**│ Byzantine, Sybil, `R6->R3->R1`│ Migration waves traverse `L7->L6->L5->L4->L3->L2->L1b`. │
+│       │ & Unified Voting Gate         │ `R6->R3` requires 7d + $36\times 10^{12}\,\mu\text{J}$   │
+│       │ (`CCI-2`, `CCI-4`)            │ PoTW; `R3->R1` requires 30d + 2-of-3 FROST ($N > R + 2$).│
+│       │                               │ Node voice obeys $V_i(t) = 1 + R_i(t)$ (`10,000 bp + R`).│
 ├───────┼───────────────────────────────┼──────────────────────────────────────────────────────────┤
-│ **G4**│ Psychological Homeostasis &   │ >18.0°C enclosed sleep halts thermal burn & restores     │
-│       │ Chill Loop Anti-Burnout Gate  │ `+45 Focus/hr`. Leisure drains `-25%/-40%/-10%/hr` Stress│
-│       │                               │ 100% Burnout auto-downshifts to 1x & exits at `< 40%`.   │
+│ **G4**│ Psychological Homeostasis,    │ $>291{,}150\,\mathrm{mK}$ enclosed sleep restores `+45   │
+│       │ Enveloping Hypervisor &       │ Focus/hr`. Enveloping Node Hypervisor preempts `<100ms`  │
+│       │ Boundless Time Gate (`CCI-4`) │ Fast-Path acoustic (`420/550/380 cB`) & power (`9.6 MW`) │
+│       │                               │ breaches and compiles Slow-Path Semantic Diff precedents.│
 ├───────┼───────────────────────────────┼──────────────────────────────────────────────────────────┤
-│ **G5**│ Cooperative Bioregional       │ Day 1 Genesis Camp Kit prevents cold-start deadlock.     │
-│       │ Onboarding & Designator Gate  │ Spatial Context Designator emits canonical 264-byte      │
-│       │                               │ `SpatialIntentPayload` & supports full room enclosure.   │
+│ **G5**│ Grounded Lot 402 Onboarding,  │ `$20,000` (`2,000,000 cents`) Legacy Bank runway with 12h│
+│       │ 3-Tier Hardware Fleet &       │ Green Amazon drain; 3-Tier Fleet (`SCAVENGED_L7_SHIMMED` │
+│       │ Turnkey Franchising (`CCI-5`) │ -> `RIGHT_TO_REPAIR_HYBRID` -> `NATIVE_OPEN_SPEC`);      │
+│       │                               │ 264B fixed-point `SpatialIntentPayload` & 4-stage haul.  │
 ├───────┼───────────────────────────────┼──────────────────────────────────────────────────────────┤
 │ **G6**│ Outward-Only `0x01` Airgap &  │ Oasis emits 32B `TelemetrySample (0x01)` outward only &  │
-│       │ V2.0 `:8443 VLAN 30` Gate     │ never ingests live telemetry. Companion App uses TLS 1.3 │
-│       │                               │ `:8443 (VLAN 30)` & `L6->L5->L4->L3->L2->L1` / `[YIELD]`.│
+│       │ V3.0 6-Lens `:8443 VLAN 30`   │ never ingests live telemetry. `col-gatewayd` serves 6    │
+│       │ Compiler Gate (`CCI-1`,`CCI-3`)│ Lenses (`/api/l6/v1/*`) & enforces `HTTP 405` on direct  │
+│       │                               │ L1–L5/L7 writes across all 9 POSIX daemons (`col-swarmd`)│
 └───────┴───────────────────────────────┴──────────────────────────────────────────────────────────┘
 ```
 
@@ -1545,48 +1847,47 @@ To prevent simulation drift and guarantee pedagogical and safety validity, every
 ## 10. Audio & Narrative Themes
 
 ### 10.1. Acoustic Landscape & Somatic Cues
-* **The Living Hearth vs. The Stressed Metropolis:** Inside Lot 402, soundscapes feature the gentle bubbling of rainwater swales, the crackle of seasoned oak in insulated rocket heaters, acoustic guitars in Recreation Zones, and rhythmic hand sawing. Outside the perimeter hums the industrial drone of 60 Hz high-voltage transformers, highway traffic, and distant sirens modeled by Layer 7 DES.
-* **Somatic & Temporal Audio Feedback:** Cold, uninsulated characters shiver audibly; the **Emergency Warp Auto-Downshift Brake** sounds a warm brass singing-bowl chime when dropping from $100\times$ to $1\times$; agents entering $100\%$ Stress Burnout let out an exhausted sigh as their tools clatter to the ground; harmonious community meals and evening fire-pit sessions produce warm, restorative vocal murmurs.
+* **The Living Hearth vs. The Stressed Metropolis:** Inside Lot 402, soundscapes feature the gentle bubbling of rainwater swales, the crackle of seasoned oak in insulated rocket heaters, acoustic guitars in Recreation Zones, and rhythmic hand sawing—governed by `node-00:lot402-envelope` acoustic leases (`<= 550 cB` daytime workshop, `<= 420 cB` studio focus, `< 380 cB` nocturnal rest). Outside the perimeter hums the industrial drone of 60 Hz high-voltage transformers, highway traffic, and distant sirens modeled by Layer 7 DES.
+* **Somatic & Temporal Audio Feedback:** Cold, uninsulated characters shiver audibly; the **Emergency Warp Auto-Downshift Brake** sounds a warm brass singing-bowl chime when dropping from $10\times$ to $1\times$; agents entering $100\%$ Stress Burnout let out an exhausted sigh as their tools clatter to the ground; harmonious community meals, 15% *montage* culinary discoveries, and evening fire-pit sessions produce warm, restorative vocal murmurs.
 
 ### 10.2. Thematic Narrative Tone
-Oasis is serious, cooperative, grounded, and defiantly constructive. In full alignment with `docs/BOOK_TEAM_DRIFT_REPORT.md`, it rejects malicious or "parasitic" framing in favor of structural resilience, good-faith modeling, and *willing voluntariness*. It honors the dignity of physical labor, the necessity of psychological rest and warmth ("The Chill Loop"), the compassionate assimilation of displaced neighbors (`R6 -> R3 -> R1`), and the transformative power of organized mutual aid.
+Oasis is serious, cooperative, grounded, and defiantly constructive. In full alignment with `docs/BOOK_TEAM_DRIFT_REPORT.md` and `docs/COUNCIL_GUIDANCE_OASIS_GDD_AND_BACKLOG.md`, it rejects malicious or "parasitic" framing in favor of structural resilience, good-faith modeling, and *willing voluntariness*. It honors the dignity of physical labor, the necessity of psychological rest and warmth ("The Chill Loop"), the liberation of human beings into **Boundless Time** and creative ***montage*** (**"The TeX Asymptote"**), the compassionate assimilation of displaced neighbors (`R6 -> R3 -> R1`), and the transformative power of organized mutual aid.
 
 ---
 
-## 11. Conclusion & Handoff Directives
+## 11. Conclusion & V7.0 Handoff Directives
 
-With the unanimous Round 2 ratification of `OASIS-GDD-V6.0 (The Horizon & Playability Edition)`, all five Council domains are aligned without veto:
-1. **The Six Horizon Playability Pillars (`HORIZON_ROADMAP.md`):** Orbital/Arcball POI Camera with 3D Wireframe Reticle & Roof Cutaway, Tactile Spatial Context Designator (emitting 264-byte `SpatialIntentPayload` with full wall/door/roof/hearth enclosure actions), Psychological & Biological Homeostasis (Day 1 Genesis Camp Kit, `+45 Focus/hr` insulated $>18.0^\circ\text{C}$ sleep, `-25%/-40%/-10%/hr` Stress drainage, and $100\% \to <40\%$ Burnout hysteresis), `30 Hz` Simulation Temporal Controls ($1\times\text{–}100\times$ Time Warp with Emergency Auto-Downshift Brake and Live Net Trajectory Ticker), Legacy NPC Migration Waves (`L7->...->L1b` adjacency and `R6 -> R3 -> R1` PoTW + 2-of-3 FROST graduation), and the Shared Virtual Landscape (`Arcadia server-01`) governed by `864,000`-tick Mandatory Milestone Epoch Synchronization (`SS-EP9-003` Straggler Grace Window, Dormant Epoch Escrow, and `SOLO_AUTARKIC` $\le 1\text{-tick}$ fast-path).
-2. **Narrative & Safety Demarcation (`docs/BOOK_TEAM_DRIFT_REPORT.md`):** Cooperative bioregional onboarding terminology, strict outward-only 32-byte `TelemetrySample` (`QUALITY_SIMULATED = 0x01`) production, zero ingestion of live physical telemetry, and unmistakable demarcation between the Shadow Simulator (Layer 1b) and physical orchestration.
-3. **The V2.0 Companion App Interaction Boundary Law:** Layer 1 (Oasis Desktop) as the exclusive surface for 3D spatial actuation, and Layer 6 (Mobile Companion App via `col-gatewayd` on **`TLS 1.3 HTTPS/WSS :8443, VLAN 30`**) as the exclusive Agora/societal interface with read-only diagnostic visibility into Layers 2–5 and 7 following the canonical `L6 -> L5 -> L4 -> L3 -> L2 -> L1 (UHAI)` downward execution and `[YIELD] -> L5 -> L6 -> L7` upward governance trajectory.
-
-
+With the unanimous ratification of `OASIS-GDD-V7.0 (The Boundless Time, Multi-Lens & Polycentric Horizon Edition)`, all six Horizon Council domains are aligned without veto:
+1. **Dr_Sofia's Boundless Time, Dormant Equilibrium ("The TeX Asymptote") & The 3-Tier Hardware Fleet Curve:** Liberating Lot 402 from the `$20,000` (`2,000,000 cents`) Legacy Bank & 12h Green Amazon grocery drain ($D_t \to 0, \Phi_t \to 0$) by progressing from `SCAVENGED_L7_SHIMMED` appliances (with 4 structural friction penalties) through `RIGHT_TO_REPAIR_HYBRID` open-controller retrofit kits (minting L3 Proof of Stewardship) to `NATIVE_OPEN_SPEC` hardware (predictive 5-minute swaps and **Zero-Stat UI Liberation**).
+2. **Layer 6 as Local Semantic Protocol Serving 6 Specialized Application Lenses (`CCI-1`, `CCI-3`):** Retiring the monolithic 4-tab UI in favor of `col-commonsd` + `col-gatewayd` (`TLS 1.3 HTTPS/WSS :8443, VLAN 30`) serving *The Pantry* (`/api/l6/v1/pantry`), *The Workshop / Tool Crib* (`/api/l6/v1/workshop`), *The Bakery / Communal Hearth* (`/api/l6/v1/bakery` with Dual-Loop $N_s$ vs. $N_p$ separation and the **85% staple / 15% *montage* capacity split**), *The Enveloping Node Hypervisor Lens* (`/api/l6/v1/envelope`), *Scenario Zero Forge Studio* (`/api/l6/v1/scenario-zero`), and the *Green Amazon & Legacy Bank L7 Carapace Wrapper* (`/api/v1/l6/intent`), while rejecting direct lower-layer mutations with `HTTP 405`.
+3. **Polycentric Overlapping Nodes, The Enveloping Node Hypervisor, Two-Speed Jurisprudence & Unified Voting $V_i(t) = 1 + R_i(t)$ (`CCI-2`, `CCI-4`):** Coordinating Lot 402's 4 co-located child nodes (`node-01`..`node-04`) under `node-00:lot402-envelope` ($\to$ Street $\to$ Watershed) across the Four Constitutional Pillars of Layer 5, `<100ms` Fast-Path preemption, Slow-Path Semantic Diff precedent compilation, and $V_{i,\mathrm{bp}}(t) = 10{,}000 + R_{i,\mathrm{bp}}(t)$ across $N=1$, $N=2$, and $N \gg 2$ ($N > R + 2$).
+4. **Open-Source Franchising Across the Three Sovereign Libraries, 3-Tier BPMN Hardware Cascade & Canonical 64-Bit Fixed-Point SI Core (`CCI-5`, `CCI-6`):** Turnkey JSON-LD blueprint instantiation, empirical `collective:thermodynamicProof` ranking, `SI_PARAMETER_SCALING` $\to$ `MACRO_ACTIVITY_SUBSTITUTION` $\to$ `TRUE_CONSTRAINT_HARD_BLOCK`, and 100% IEEE-754 float-free 64-bit/32-bit fixed-point SI structs across UHAI and all 9 native POSIX daemons (`col-telemetryd` through `col-swarmd`).
 
 ---
 
-## 12. V3.1 Architectural Realignment — The Four Constitutional Laws & Dual-Fidelity Blueprint Pipeline
+## 12. V7.0 / V3.1 Architectural Realignment — The Four Constitutional Laws & Dual-Fidelity Blueprint Pipeline
 
-To unify the C++20/WebGPU Oasis Engine (`core/1_simulation/`), the 8 Sovereign Stack daemons (`core/1_ground/` through `core/7_adversary/`), and the 25 canonical MVS scenarios (`SCN-ZERO-SOFTWARE` through `SCN-OMEGA`), **Version 3.1 of the Architectural Realignment** enacts four binding constitutional laws across both the simulator and the bare-metal stack:
+To unify the C++20/WebGPU Oasis Engine (`core/1_simulation/`), the **9 native Sovereign Stack POSIX daemons** (`col-telemetryd`, `col-meshd`, `col-storaged`, `col-execd`, `col-kmsd`, `col-commonsd`, `col-adversaryd`, `col-gatewayd`, and `col-swarmd`), and the **25 canonical MVS scenarios** (`SCN-ZERO-SOFTWARE` through `SCN-OMEGA-DECOUPLING`), **Version 7.0 of the GDD (aligned with Stack Architecture V3.1/V5.0)** enacts four binding constitutional laws across both the simulator and the bare-metal stack:
 
-### 12.1. Law 1 — Scenario Zero (`SCN-ZERO-SOFTWARE`) Autopoietic Self-Hosting
-The Sovereign Stack and Oasis are **autopoietically self-hosted** under Scenario Zero (`docs/scenarios/zero_software.md` & `core/6_intent/blueprints/scn_zero_daemons_manifest.jsonld`):
-1. **8 Daemons + `oasis_engine` Registry:** All 8 autonomous POSIX daemons (`col-telemetryd`, `col-meshd`, `col-storaged`, `col-execd`, `col-kmsd`, `col-commonsd`, `col-gatewayd`, `col-adversaryd`) and `oasis_engine` are registered as first-class Layer 6 `SoftwareAgoraPackageManifest` artifacts.
-2. **Hermetic 3-Node Consensus & Zero-Float Audit:** Every release of the stack daemons is built inside a network-isolated sandbox (`external_network_calls_during_build == 0`), verified for bit-for-bit SHA-256 consensus across $\ge 3$ independent builder architectures (`x86_64`, `ARM64`, `RISC-V`), and statically audited to guarantee `floating_point_opcodes_detected == 0` in deterministic Layer 2–5 paths and `layer_skipping_imports_detected == 0`.
-3. **10,000-Tick Oasis Shadow Canary Soak:** Before any constitutional daemon or Layer 2 RTOS firmware update is ratified by Layer 5 Stewards, it must survive a **10,000-tick canary soak** inside Oasis (`Layer 1b`) under `col-adversaryd` fault injection with zero unhandled panics or deadlocks.
+### 12.1. Law 1 — Scenario Zero (`SCN-ZERO-SOFTWARE`) OpenGL/Khronos-Style Autopoietic Self-Hosting & Thermal Compute Footprint
+The Sovereign Stack and Oasis are **autopoietically self-hosted** under Scenario Zero (`docs/scenarios/zero_software/README.md` & `core/6_intent/blueprints/scn_zero_daemons_manifest.jsonld`):
+1. **9 Native POSIX Daemons + `oasis_engine` Registry:** All 9 autonomous POSIX daemons (`col-telemetryd`, `col-meshd`, `col-storaged`, `col-execd`, `col-kmsd`, `col-commonsd`, `col-adversaryd`, `col-gatewayd`, and `col-swarmd`) and `oasis_engine` are registered as first-class Layer 6 `SoftwareAgoraPackageManifest` artifacts governed on the **OpenGL / Khronos Working-Group Model** via the *Scenario Zero Forge Studio* lens (`/api/l6/v1/scenario-zero`).
+2. **Hermetic 3-Node Consensus & Zero-Float Fixed-Point SI Audit (`CCI-6`):** Every release of the stack daemons is built inside a network-isolated sandbox (`external_network_calls_during_build == 0`), verified for bit-for-bit SHA-256 consensus across $\ge 3$ independent builder architectures (`x86_64`, `ARM64`, `RISC-V`), and statically audited to guarantee `floating_point_opcodes_detected == 0` in deterministic Layer 2–5 and UHAI paths and `layer_skipping_imports_detected == 0`.
+3. **10,000-Tick Oasis Shadow Canary Soak, Hydronic Waste-Heat Reuse & "The TeX Asymptote":** Before any constitutional daemon or Layer 2 RTOS firmware update is ratified by Layer 5 Stewards, it must survive a **10,000-tick canary soak** inside Oasis (`Layer 1b`) under `col-adversaryd` fault injection with zero unhandled panics or deadlocks, while `arch.sovereign_node_rack` (`180,000 mW`) recovers $\ge 8{,}000\,\mathrm{bp}$ ($80\%$) of compute heat into Lot 402's domestic hot-water pre-heat loop. Once mature, software packages enter **Dormant Equilibrium ("The TeX Asymptote")** until woken by a **Substrate-Drift Wake-Up Semantic Diff**.
 
-### 12.2. Law 2 — Feeding Oasis Feeds The Collective (Dual-Fidelity Real Blueprints)
-Every Layer 6 Blueprint Knowledge Artifact (`core/6_intent/blueprints/*.jsonld`) is simultaneously an **initial real-world engineering blueprint for The Collective** and a **playable simulation entity in Oasis**:
-* **Canonical Real-World Engineering & Governance Payload:** Each `.jsonld` artifact specifies real physical Bill of Materials (`billOfMaterials` with local/mesh ring sources and irreducible Layer 7 GPO fallback SKUs/costs in integer USD cents), Layer 5 legal/acoustic/credential policies (`<= 550 cB` garage workshop ceiling, `< 380 cB` bedroom homelab ceiling, `>= 347150 mK` Bigelow culinary lethality), and customizable Layer 4 workflow DAG steps.
-* **Configurable `oasisSimulationProjection`:** Each blueprint embeds an `oasisSimulationProjection` block supporting three fidelity modes (`MACRO_ABSTRACTED`, `MULTI_STAGE_SUBSET`, `FULL_STOICHIOMETRIC_HIL`), mapping directly to Oasis `DesignatorActionId`, voxel `material_id`s, somatic caloric costs, and outward-only `QUALITY_SIMULATED (0x01)` telemetry. Refinements discovered during Oasis simulation or real-world stewardship flow bidirectionally through the Layer 6 Agora.
+### 12.2. Law 2 — Feeding Oasis Feeds The Collective (Dual-Fidelity Real Blueprints & 3-Tier BPMN Hardware Cascade)
+Every Layer 6 Blueprint Knowledge Artifact (`core/6_intent/blueprints/*.jsonld`) across the **Three Sovereign Libraries** (*Ontological Graph*, *Orchestration Registry*, *Physics Baseline*) is simultaneously an **initial real-world engineering blueprint for The Collective** and a **playable simulation entity in Oasis**:
+* **Canonical Real-World Engineering & Governance Payload:** Each `.jsonld` artifact specifies real physical Bill of Materials (`billOfMaterials` with local/mesh ring sources and irreducible Layer 7 GPO fallback SKUs/costs in integer USD cents), Layer 5 Enveloping Node policies (`<= 550 cB` garage workshop daytime ceiling, `<= 420 cB` solo studio quiet-focus lease, `< 380 cB` bedroom nocturnal ceiling, `<= 9,600,000 mW` Lot 402 main breaker cap, `>= 347,150 mK` Bigelow culinary lethality), and parameterized Layer 4 workflow DAG steps adapted at runtime via the **3-Tier Hardware Adaptation Cascade** (`SI_PARAMETER_SCALING` $\to$ `MACRO_ACTIVITY_SUBSTITUTION` $\to$ `TRUE_CONSTRAINT_HARD_BLOCK`).
+* **Configurable `oasisSimulationProjection`:** Each blueprint embeds an `oasisSimulationProjection` block supporting three fidelity modes (`MACRO_ABSTRACTED`, `MULTI_STAGE_SUBSET`, `FULL_STOICHIOMETRIC_HIL`), mapping directly to Oasis `DesignatorActionId`, voxel `material_id`s, 4-stage matter-phase hauling (`LIQUID`, `GRANULAR_PARTICULATE`, `DISCRETE_SOLID`), somatic caloric costs, and outward-only `QUALITY_SIMULATED (0x01)` telemetry.
 
-### 12.3. Law 3 — The Constitutional Baseline Right to Exist ($R_0 / B_{\mathrm{baseline}}$)
-The Collective is born with Layer 5 governance acknowledging every person's **unconditional baseline right to exist** ($R_0 / B_{\mathrm{baseline}}$):
-* **Humble, Nourishing Survival Baseline (Not Legacy Consumer Luxury):** The baseline does not fund legacy consumer habits or extractive luxuries. At first, it provides humble, nourishing **pea soup and bean stew** (`bp_gamma_stage1_hearth_and_garden.jsonld`), a **warm shower and heating** ($>18.0^\circ\text{C}$ enclosed thermal homeostasis), **sanitation**, and **emergency / failing-health care** (`SCN-CHI-PARAMEDIC`) with `$0` domestic care non-commensurability (`domesticCareTokenMinting == 0`).
-* **Immediate Relief from Legacy Bills:** By relying on the community baseline, players and citizens can **immediately scrap their legacy grocery and baseline utility bills**, halting fiat burn while bootstrapping sovereign capacity.
-* **Open Knowledge, Work, and Reputational Wealth ($\mathcal{R}$):** All **knowledge (`Layer 6` Agora)** is shared openly from Day 1 alongside honest visibility into opportunities to **learn (`Scenario Kappa`)** and **participate through work (`Layer 4` workflows)**—earning decaying, non-transferable **Reputational Wealth ($\mathcal{R}$)** to **govern that work moving forward (`Layer 5` Stewardship Chamber)** and progressively raising the community baseline until one day it feels like luxury.
+### 12.3. Law 3 — The Constitutional Baseline Right to Exist ($B = 1.0$) & Unified Node Voting ($V_i(t) = 1 + R_i(t)$)
+The Collective is born with Layer 5 governance acknowledging every person's **unconditional baseline right to exist** ($R_0 / B_{\mathrm{baseline}}$) and **unconditional baseline civic voice** ($B = 1.0 = 10{,}000\,\mathrm{bp}$):
+* **Humble, Nourishing Survival Baseline (Not Legacy Consumer Luxury):** The baseline does not fund legacy consumer habits or extractive luxuries. At first, it provides humble, nourishing **pea soup and bean stew** (`bp_gamma_stage1_hearth_and_garden.jsonld`), a **warm shower and heating** ($>291{,}150\,\mathrm{mK}$ / $>18.0^\circ\text{C}$ enclosed thermal homeostasis), **sanitation**, and **emergency / failing-health care** (`SCN-CHI-PARAMEDIC`) with `$0` domestic care non-commensurability (`domesticCareTokenMinting == 0`).
+* **Immediate Relief from Legacy Bills:** By relying on the community baseline, players and citizens can **immediately scrap their legacy grocery and baseline utility bills**, halting the 12h Green Amazon fiat drain while bootstrapping sovereign capacity.
+* **Unified Node Voting ($V_i(t) = 1 + R_i(t)$) & Reputational Entropy ($\lambda$):** All **knowledge (`Layer 6` Agora)** is shared openly from Day 1 alongside honest visibility into opportunities to **learn (`SCN-KAPPA-APPRENTICESHIP`)** and **participate through work (`Layer 4` workflows)**—earning decaying, non-transferable **Operational Reputation ($R_i(t)$)** to **govern that node's work (`Layer 5`, $V_{i,\mathrm{bp}}(t) = 10{,}000 + R_{i,\mathrm{bp}}(t)$)** across $N=1$, $N=2$, and $N \gg 2$ ($N > R + 2$), while external consumer appetite ($N_p$) routes via zero-surveillance anonymous demand leases (`AnonymousAppetiteLeaseV50`).
 
-### 12.4. Law 4 — Alpha Release Genesis ("Suburban, Single Adult, Lost Legacy Job, \$20,000 USD Reserves")
-In the Alpha release, Day-1 Lot 402 begins as an **ordinary suburban house** occupied by a single adult who has just lost their legacy job and holds **`2,000,000` integer USD cents (`$20,000.00`) in finite Layer 7 savings** at an initial Dependency Ratio of $D_0 = 10000\,\mathrm{bp}$ ($100\%$ legacy-dependent):
+### 12.4. Law 4 — Alpha Release Genesis ("Suburban Lot 402, Single Adult Dr_Sofia, Lost Legacy Job, \$20,000 USD Reserves")
+In the Alpha release, Day-1 Lot 402 begins as an **ordinary suburban house** occupied by **Dr_Sofia (`Founder 01`)**, a single adult who has just lost her legacy job and holds **`2,000,000` integer USD cents (`$20,000.00`) in finite Layer 7 savings (`BANK-LOT402-CHECKING`)** at an initial Dependency Ratio of $D_0 = 10{,}000\,\mathrm{bp}$ ($100\%$ legacy-dependent):
 * Every station and infrastructure upgrade—starting with the **Stage-1 400W Solar Array (`142,000` cents)**, **Stage-1 Bedroom Homelab Workstation (`35,000` cents)**, and **Stage-1 Backyard Keyline Garden & Commons Hearth (`87,000` cents)**—is acquired through the canonical **Intent U-Turn procurement pipeline**:
-  $$\text{L6 Blueprint Artifact} \longrightarrow \text{L5 Policy Gate} \longrightarrow \text{L4 Customizable Workflow} \longrightarrow \text{[Cache Miss Yield]} \longrightarrow \text{L5} \longrightarrow \text{L6} \longrightarrow \text{L7 Procurement (\$20k Reserve)}$$
-* Each commissioned blueprint debits the finite `$20,000` reserve for irreducible Layer 7 hardware precursors while permanently lowering the household's Dependency Ratio $D_t$ and scrapping recurring legacy grocery and utility bills.
+  $$\text{L6 Lens Intent} \xrightarrow{\text{l5\_l6.sock}} \text{L5 Enveloping Policy Gate} \xrightarrow{\text{l4\_l5.sock}} \text{L4 3-Tier Cascade Workflow} \longrightarrow \text{[Cache Miss Yield]} \longrightarrow \text{L5} \longrightarrow \text{L6 Semantic Diff} \xrightarrow{\text{l6\_l7.sock}} \text{L7 Procurement (\$20k Reserve)}$$
+* Each commissioned blueprint and **Right-to-Repair Hybrid retrofit kit** debits the finite `$20,000` reserve only for irreducible Layer 7 hardware precursors while permanently lowering the household's Dependency Ratio $D_t$, scrapping recurring legacy grocery and utility bills, and liberating Dr_Sofia into **Boundless Time** and compositional ***montage***.
