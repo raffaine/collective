@@ -1,0 +1,402 @@
+# Módulo 02: Intenções Semânticas Sem Ponto Flutuante, Equação de Aptidão em 5 Pilares & Leituras Determinísticas (`SCN-ALPHA-FAB`)
+
+* **Cenário:** Cenário Alfa — Fabricação Convivial, Plantas Paramétricas, Reparo de Ciclo Completo & A Biblioteca de Ferramentas (`SCN-ALPHA-FAB`)
+* **Índice Principal:** [bra/detailed/README.md](./README.md) · [README Principal PT-BR](../README.md) · [English Version](../../detailed/02_semantic_intents.md)
+
+---
+
+## 1. Matriz Canônica de Intenções de Ciclo de Vida & Domínio (`floats == []`)
+
+Toda intenção no Cenário Alfa cruza a fronteira da Camada 6 (`col-gatewayd` $\to$ `col-commonsd`) como um documento JSON-LD de mundo fechado (`@vocab: null`) utilizando unidades inteiras SI de 64 bits (`um`, `mW`, `cB`, `ng_m3`, `ug_rms`, `J`, `s`, `bp`).
+
+| Tipo de Intenção | Escopo de Domínio | Gatilho Primário & Invariante |
+| :--- | :--- | :--- |
+| **`NodeGenesisIntent`** | Duplo Domínio (`AlphaFabShopNode` + `AlphaToolLibraryNode`) | Instancia um nó de Oficina & Biblioteca de Ferramentas via semeadura em malha local da Onda A/B (`LOCAL_MESH_SEED`) ou Farol de Gênese autônomo (`LEGACY_BEACON_BOOTSTRAP`), vinculando a concessão do Nó Envolvente (`EnvelopingBoundaryLeaseV50`) e inicializando a Reserva de Estoque Material $R_0$ de `1.500 bp` para a Via 4. |
+| **`NodeEvolutionIntent`** | Duplo Domínio | Expande a escala ($\Delta N_s, \Delta N_p$), executa **Retrofits Híbridos Direito-ao-Reparo de Estágio II** (`ProofOfStewardshipRetrofitRecordV50`) ou instala **Máquinas Nativas Estágio III de Especificação Aberta** após aprovação no canário de 10.000 ticks do Oásis (`Camada 1b`, `0x01`) e melhoria ou limitação da pontuação de aptidão em 5 pilares $\mathcal{F}_{\mathrm{alpha}}$. |
+| **`NodeDecommissionIntent`** | Duplo Domínio | Executa a Sequência de Encerramento em 6 Portões com Zero Lixo Eletrônico e Custódia Segura (`GRACEFUL_SUNSET` ou `CELLULAR_NODE_MERGER`). |
+| **`OntologyLifecycleIntent`** | Duplo Domínio / Bibliotecas Soberanas | Propõe, localiza, valida no Oásis, ratifica sob $V_i(t) = 1 + R_i(t)$ + Veto Ético do Comum ou descompila uma **Parada Dura de Restrição Física Real de Nível 3** das Camadas 2/4 em um **Diff Semântico** na Camada 6. |
+| **`ArtifactFabricationIntent`** | Domínio A (`AlphaFabShopNode`) | Instancia uma `BlueprintSpecification` paramétrica, resolve sua árvore `FunctionalBOM` contra estoque local recuperado, tratados entre vilas-irmãs e importações-folha residuais na Camada 7, e agenda a execução na célula de trabalho. |
+| **`LifecycleRepairIntent`** | Domínio A + Domínio B (Café de Reparo & Via 4 `R0_GUEST`) | Faz a triagem diagnóstica de um bem durável avariado (ou equipamento emergencial de mobilidade/abrigo de não-membro sob `AnonymousRepairSanctuaryTicketV50`), usina/imprime peças de reposição e anexa prova empírica de durabilidade `collective:thermodynamicProof` no Livro-Contábil. |
+| **`ToolCustodyLeaseIntent`** | Domínio B (`AlphaToolLibraryNode`) | Empresta ou devolve uma ferramenta portátil mediante apresentação `BBS+` não-vinculável de segurança e compromisso criptográfico de custódia em comodato (`ToolCustodyLeaseV50`). |
+| **`PersonalSlotIntent`** | Domínio A + Domínio B (Acesso Criativo Fora de Pico em $R_0$) | Agenda horário fora de pico em célula de trabalho para criação pessoal em $R_0$, impondo `ZERO_ARTIFACT_TELEMETRY_R0` (contabilizando exclusivamente exergia do fuso em `J` e desgaste discreto de fresa). |
+
+---
+
+## 2. A Equação de Aptidão do Nó em 5 Pilares com Inteiros de 64 Bits ($\mathcal{F}_{\mathrm{alpha}}$)
+
+Para avaliar se uma evolução proposta (`NodeEvolutionIntent`) ou etapa de substituição de importações melhora genuinamente a oficina e a biblioteca de ferramentas para seus membros e vizinhos, o `col-councild` calcula deterministicamente a pontuação de aptidão em pontos-base inteiros de 64 bits $\mathcal{F}_{\mathrm{alpha}} \in [0, 10.000\,\mathrm{bp}]$:
+
+$$\mathcal{F}_{\mathrm{alpha}} = \frac{2500 \cdot S_{\mathrm{tol}} + 2000 \cdot S_{\mathrm{tool}} + 2000 \cdot S_{\mathrm{circ}} + 2000 \cdot S_{\mathrm{safety}} + 1500 \cdot S_{\mathrm{sanc}}}{10000}$$
+
+| Variável do Pilar | Peso (`bp`) | Fórmula Inteira de 64 Bits & Significado Físico |
+| :--- | :--- | :--- |
+| **$S_{\mathrm{tol}}$ (Fidelidade Dimensional & Termodinâmica)** | `2500 bp` | $S_{\mathrm{tol}} = \min\!\left(10000,\; \frac{10000 \cdot N_{\mathrm{pass\_metrology}}}{N_{\mathrm{total\_artifacts}}}\right) - P_{\mathrm{exergy\_overrun\_bp}}$. Mede a fração de peças fabricadas e consertadas aprovadas nas tolerâncias dimensionais (`um`) do Portão de Metrologia dentro do orçamento exergético previsto (`exergyBudgetJ`). |
+| **$S_{\mathrm{tool}}$ (Custódia da Biblioteca de Ferramentas & Disponibilidade da Frota)** | `2000 bp` | $S_{\mathrm{tool}} = \frac{5000 \cdot N_{\mathrm{tools\_ready}}}{N_{\mathrm{tools\_catalog}}} + \frac{5000 \cdot N_{\mathrm{on\_time\_custody}}}{N_{\mathrm{total\_leases}}}$. Mede a disponibilidade imediata de ferramentas portáteis no Domínio B somada ao tempo ativo preditivo de rolamentos de Estágio III (**Libertação Zero-Stat**) no Domínio A. |
+| **$S_{\mathrm{circ}}$ (Autarquia Circular de Materiais & Retrofits)** | `2000 bp` | $S_{\mathrm{circ}} = \frac{6000 \cdot M_{\mathrm{salvaged\_mg}}}{M_{\mathrm{total\_stock\_mg}}} + \frac{4000 \cdot N_{\mathrm{stage2\_3\_machines}}}{N_{\mathrm{total\_machines}}}$. Mede a razão em massa (`mg`) de estoque `fBOM` recuperado/desmontado frente ao total consumido, combinada à fração de máquinas da oficina libertadas via Retrofits Híbridos Estágio II ou Hardware Aberto Nativo Estágio III ($10.000 - D_t$). |
+| **$S_{\mathrm{safety}}$ (Integridade de Travas NR-12 & Equilíbrio Ergonômico)** | `2000 bp` | $S_{\mathrm{safety}} = 10000 - P_{\mathrm{interlock\_fault\_bp}} - P_{\mathrm{acoustic\_particulate\_breach\_bp}} - P_{\mathrm{sigma\_burnout\_bp}}$. Mede prontidão de parada de emergência `< 5 ms`, zero acionamentos sem credencial, conformidade com a concessão `EnvelopingBoundaryLeaseV50` (`cB`, `mW`, `ng/m^3`) e distribuição de carga do `Cenário Sigma` ($\le 4.000\,\mathrm{bp}$ por guardião). |
+| **$S_{\mathrm{sanc}}$ (Privacidade Criativa $R_0$ & Santuário de Reparo Via 4)** | `1500 bp` | $S_{\mathrm{sanc}} = \frac{5000 \cdot N_{\mathrm{sanctuary\_repairs\_under\_4h}}}{N_{\mathrm{sanctuary\_requests}}} + \frac{5000 \cdot N_{\mathrm{r0\_personal\_slots\_fulfilled}}}{N_{\mathrm{r0\_personal\_slots\_requested}}}$. Mede a agilidade de atendimento a reparos emergenciais de mobilidade/abrigo `R0_GUEST` e a disponibilidade de horários criativos fora de pico `PersonalSlotIntent` com zero telemetria. |
+
+---
+
+## 3. Cargas JSON-LD Concretas Sem Floats & Leituras Determinísticas de Estágio 4
+
+### 3.1 `NodeGenesisIntent` (Gênese em Duplo Domínio da Oficina & Biblioteca de Ferramentas + Santuário de Reparo Via 4)
+```json
+{
+  "@context": "urn:cid:bafkreialpha33contextv50",
+  "id": "urn:uuid:7a11b201-4410-4c9a-9b01-000000000101",
+  "type": "NodeGenesisIntent",
+  "scenarioId": "SCN-ALPHA-FAB",
+  "genesisPathway": "LOCAL_MESH_SEED",
+  "parentWaveANodeDid": "did:collective:node:tau-commons:mantiqueira-01",
+  "peeredGammaNodeDid": "did:collective:node:gamma-hearth:mantiqueira-01",
+  "domainAWorkshopConfig": {
+    "type": "AlphaFabShopNode",
+    "nodeDid": "did:collective:node:alpha-fab-shop:mantiqueira-baia-01",
+    "facilityStage": "STAGE_2_NEIGHBORHOOD_GUILD_SHOP",
+    "initialStewardCountNs": 4,
+    "workcellsInstalled": [
+      {
+        "cellId": "cell-cnc-gantry-01",
+        "hardwareStage": "STAGE_II_RISCV_LINUXCNC_RETROFIT",
+        "workEnvelopeXUm": 1220000,
+        "workEnvelopeYUm": 2440000,
+        "workEnvelopeZUm": 200000,
+        "repeatabilityToleranceUm": 25,
+        "spindlePowerPeakMw": 2200000
+      },
+      {
+        "cellId": "cell-retrofit-bench-01",
+        "hardwareStage": "STAGE_III_NATIVE_OPEN_SPEC",
+        "capabilityClass": "RIGHT_TO_REPAIR_PCB_AND_HARMONIC_KIT_ASSEMBLY",
+        "spindlePowerPeakMw": 450000
+      }
+    ]
+  },
+  "domainBToolLibraryConfig": {
+    "type": "AlphaToolLibraryNode",
+    "nodeDid": "did:collective:node:alpha-tool-lib:mantiqueira-almox-01",
+    "servedCommunityCircleNp": 180,
+    "initialCatalogedToolsCount": 145,
+    "r0MaterialStockReserveShareBp": 1500,
+    "pathway4CrisisRepairSanctuaryEnabled": true,
+    "offPeakPersonalSlotZeroTelemetry": true
+  },
+  "envelopingBoundaryLease": {
+    "leaseId": "urn:lease:enveloping:industrial-bay-04",
+    "daytimeAcousticCeilingCb": 8500,
+    "eveningAcousticCeilingCb": 5000,
+    "nightCurfewAcousticCeilingCb": 3800,
+    "electricalFeederPeakMw": 4500000,
+    "particulateCeilingNgM3": 50000
+  }
+}
+```
+* **Leitura Determinística de Estágio 4 (PT-BR):**
+  > *"Instanciando Nó de Duplo Domínio do Cenário Alfa: Oficina Domínio A (`did:collective:node:alpha-fab-shop:mantiqueira-baia-01`, Galpão de Guilda Estágio 2, 4 guardiões, Router LinuxCNC Estágio II de 1220x2440x200 mm + Bancada de Retrofit Direito-ao-Reparo Estágio III) acoplada à Biblioteca de Ferramentas & Café de Reparo Domínio B (`did:collective:node:alpha-tool-lib:mantiqueira-almox-01`, 145 ferramentas catalogadas atendendo 180 vizinhos). Vinculado à Concessão do Nó Envolvente `industrial-bay-04` (85,0 dBA dia / 50,0 dBA noite / 38,0 dBA madrugada; ramal de pico de 4,50 kW; teto de serragem/poeira de 50 ug/m^3). Santuário de Reparo Emergencial Via 4 para Não-Membros ATIVO com 15,00% (1.500 bp) de Reserva de Estoque Material R0 e proteção de 0 telemetria para sessões criativas PersonalSlotIntent."*
+
+---
+
+### 3.2 `NodeEvolutionIntent` (Libertação Zero-Stat Estágio II$\to$III & Expansão Trifásica)
+```json
+{
+  "@context": "urn:cid:bafkreialpha33contextv50",
+  "id": "urn:uuid:7a11b201-4410-4c9a-9b01-000000000102",
+  "type": "NodeEvolutionIntent",
+  "targetNodeDid": "did:collective:node:alpha-fab-shop:mantiqueira-baia-01",
+  "coupledToolLibraryDid": "did:collective:node:alpha-tool-lib:mantiqueira-almox-01",
+  "evolutionAxes": [
+    "SCALE_AND_ENVELOPE_UPGRADE",
+    "FITNESS_OPTIMIZATION",
+    "LAYER7_DEPENDENCY_REDUCTION_STAGE_III"
+  ],
+  "scaleDelta": {
+    "stewardCountBeforeNs": 4,
+    "stewardCountAfterNs": 8,
+    "toolLibraryCatalogBefore": 145,
+    "toolLibraryCatalogAfter": 260,
+    "newElectricalFeederPeakMw": 9000000,
+    "newAcousticBaffleAttenuationCb": 1200
+  },
+  "hardwareFleetProgression": {
+    "stage1ScavengedMachinesRemaining": 0,
+    "stage2HybridRetrofitsCompleted": 6,
+    "stage3NativeOpenSpecMachinesInstalled": 4,
+    "continuousHarmonicBearingThresholdUgRms": 1500000,
+    "predictiveBearingSwapIntervalTargetS": 300
+  },
+  "fitnessProjectionBp": {
+    "oasisCanaryTicksSimulated": 10000,
+    "fitnessBeforeBp": 8120,
+    "fitnessAfterBp": 9340,
+    "pillarBreakdownAfterBp": {
+      "sTolDimensionalFidelityBp": 9500,
+      "sToolLibraryAvailabilityBp": 9400,
+      "sCircMaterialAndRetrofitAutarkyBp": 9100,
+      "sSafetyInterlockAndErgonomicsBp": 9600,
+      "sSancPrivacyAndCrisisRepairBp": 8950
+    },
+    "layer7DependencyBeforeBp": 2400,
+    "layer7DependencyAfterBp": 850
+  }
+}
+```
+* **Leitura Determinística de Estágio 4 (PT-BR):**
+  > *"Evoluindo Nó do Cenário Alfa (`mantiqueira-baia-01` + `mantiqueira-almox-01`) após ensaio de 10.000 ticks no Oásis: ampliando núcleo de guardiões de 4 para 8, expandindo acervo da Biblioteca de Ferramentas de 145 para 260 itens e atualizando concessão elétrica para 9,00 kW com +12,0 dBA de isolamento acústico. Eliminando todas as máquinas Estágio I com DRM remanescentes (6 Retrofits Híbridos Estágio II + 4 Máquinas Nativas Estágio III online com telemetria harmônica contínua de rolamentos em limiar de 1,50 g_rms para trocas preditivas em 5 minutos). Aptidão F_alpha sobe de 81,20% (8.120 bp) para 93,40% (9.340 bp) enquanto a dependência da Camada 7 D_t cai de 24,00% (2.400 bp) para 8,50% (850 bp)."*
+
+---
+
+### 3.3 `LifecycleRepairIntent` (Reparo Emergencial de Mobilidade Via 4 para Não-Membro — `R0_GUEST`)
+```json
+{
+  "@context": "urn:cid:bafkreialpha33contextv50",
+  "id": "urn:uuid:7a11b201-4410-4c9a-9b01-000000000103",
+  "type": "LifecycleRepairIntent",
+  "intakeMode": "PATHWAY_4_R0_GUEST_REPAIR_SANCTUARY",
+  "sanctuaryTicket": {
+    "type": "AnonymousRepairSanctuaryTicketV50",
+    "ticketId": "urn:collective:ephemeral:alpha-repair-sanctuary:99f2a10c",
+    "reputationFloorRequiredBp": 0,
+    "bccChargeAmount": 0,
+    "identityLoggingMode": "ZERO_ID_BLIND_NONCE"
+  },
+  "failedArtifactClass": "MOBILITY_WHEELCHAIR_CASTER_FORK_AND_BEARING",
+  "diagnosticSummary": "Garfo dianteiro de aluminio fundido trincado e rolamento 608ZZ travado em cadeira de rodas de visitante.",
+  "parametricReplacementBlueprintCid": "urn:cid:bafkreiwheelchairforkm8modularv50",
+  "EdgeLocalizedDimensions": {
+    "axleBoltDiameterUm": 8000,
+    "bearingBoreDiameterUm": 8000,
+    "bearingOuterDiameterUm": 22000,
+    "forkStemDiameterUm": 12700,
+    "interferenceFitToleranceUm": -15
+  },
+  "materialSource": "R0_SALVAGED_FBOM_STOCK_RESERVE",
+  "salvagedStockBatchId": "urn:stock:6061-t6-bar-salvage-042",
+  "estimatedExergyBudgetJ": 420000,
+  "targetCompletionLatencyS": 3600
+}
+```
+* **Leitura Determinística de Estágio 4 (PT-BR):**
+  > *"Acolhimento do Santuário de Reparo Emergencial Via 4 (`tíquete: 99f2a10c`, visitante `R0_GUEST` sem exigência de documento, custo 0 BCC): Consertando garfo dianteiro trincado e rolamento 608ZZ travado de cadeira de rodas. Usinando garfo modular substituto (`bafkreiwheelchairforkm8modularv50`) a partir de barra de alumínio 6061-T6 recuperada (`salvage-042`, retirada da Reserva de Estoque Material R0) com espiga de 12,700 mm (`1/2 polegada` localizada), furo de eixo de 8,000 mm e alojamento de rolamento de 22,000 mm (ajuste interferente de -15 um). Orçamento exergético: 420 kJ; conclusão prevista em 60 minutos."*
+
+---
+
+### 3.4 `PersonalSlotIntent` (Acesso Criativo Fora de Pico $R_0$ Inviolável com Zero Telemetria)
+```json
+{
+  "@context": "urn:cid:bafkreialpha33contextv50",
+  "id": "urn:uuid:7a11b201-4410-4c9a-9b01-000000000104",
+  "type": "PersonalSlotIntent",
+  "targetWorkcellId": "cell-cnc-gantry-01",
+  "capabilityProofPresentation": "urn:bbs:proof:tier2-solo-operator-unlinkable-8831",
+  "slotWindowStartEpochS": 1795312800,
+  "slotWindowDurationS": 7200,
+  "telemetryMode": "ZERO_ARTIFACT_TELEMETRY_R0",
+  "blueprintLoggingEnabled": false,
+  "cameraAndMicrophoneHardwareRelay": "PHYSICALLY_OPEN_CIRCUIT",
+  "boundedResourceAccountingOnly": {
+    "maxSpindlePowerPeakMw": 2200000,
+    "maxAcousticCeilingCb": 5000,
+    "maxExergyAllowanceJ": 3600000,
+    "discreteSpindleWearTicksCharged": 120
+  }
+}
+```
+* **Leitura Determinística de Estágio 4 (PT-BR):**
+  > *"Reservando sessão criativa pessoal R0 de 2 horas fora de pico na célula `cell-cnc-gantry-01` via prova de capacidade Nível 2 não-vinculável (`8831`). Modo de Privacidade: `ZERO_ARTIFACT_TELEMETRY_R0` — buffers de G-code, arquivos de planta e dimensões da peça são zerados da RAM ao encerrar a sessão, e câmeras/microfones do galpão permanecem em circuito fisicamente aberto. O Livro-Contábil registra estritamente a exergia agregada (<= 3,60 MJ), o teto acústico vespertino (<= 50,0 dBA) e 120 ticks discretos de desgaste de fuso."*
+
+---
+
+### 3.5 `NodeDecommissionIntent` (Encerramento em 6 Portões com Zero Lixo Eletrônico e Custódia Segura)
+```json
+{
+  "@context": "urn:cid:bafkreialpha33contextv50",
+  "id": "urn:uuid:7a11b201-4410-4c9a-9b01-000000000105",
+  "type": "NodeDecommissionIntent",
+  "targetNodeDid": "did:collective:node:alpha-fab-shop:mantiqueira-baia-01",
+  "coupledToolLibraryDid": "did:collective:node:alpha-tool-lib:mantiqueira-almox-01",
+  "decommissionMode": "CELLULAR_NODE_MERGER",
+  "successorGuildNodeDid": "did:collective:node:alpha-fab-shop:mantiqueira-campus-02",
+  "sixGateChecklist": {
+    "gate1ActiveToolCustodyRecalledCount": 145,
+    "gate1OpenSanctuaryRepairsTransferred": 0,
+    "gate2MachinesAndToolsEndowedCount": 155,
+    "gate2SalvagedFbomStockTransferredMg": 840000000,
+    "gate2ZeroEWasteCertified": true,
+    "gate3BlueprintsAndCalibrationPinnedCid": "urn:cid:bafybeialphaarchivev50",
+    "gate4Layer3BccNetBalance": 0,
+    "gate5EnvelopingLeaseReleasedId": "urn:lease:enveloping:industrial-bay-04",
+    "gate6Layer7AccountsTerminated": true,
+    "gate6KmsZeroizationLatencyMs": 42
+  }
+}
+```
+* **Leitura Determinística de Estágio 4 (PT-BR):**
+  > *"Executando Fusão Celular de Nó em 6 Portões para `mantiqueira-baia-01` + `mantiqueira-almox-01` junto ao nó sucessor `mantiqueira-campus-02`: Todas as 145 ferramentas portáteis recolhidas; 155 máquinas/ferramentas e 840,0 kg de estoque fBOM graduado transferidos sob recibos de patrimônio com zero lixo eletrônico; todas as plantas locais e matrizes de calibração cinemática fixadas nas Bibliotecas Soberanas (`bafybeialphaarchivev50`); Livro-Contábil BCC da Camada 3 liquidado em 0; concessão `industrial-bay-04` do Nó Envolvente liberada com segurança; túneis de fornecedores da Camada 7 encerrados (Phi_t = R$ 0,00); chaves do enclave local `col-kmsd` zeroizadas em 42 ms."*
+
+---
+
+### 3.6 `OntologyLifecycleIntent` (Descompilação Ascendente de Deriva de Substrato $\to$ Diff Semântico)
+```json
+{
+  "@context": "urn:cid:bafkreialpha33contextv50",
+  "id": "urn:uuid:7a11b201-4410-4c9a-9b01-000000000106",
+  "type": "OntologyLifecycleIntent",
+  "lifecycleStage": "STAGE_5_SUBSTRATE_DRIFT_SEMANTIC_DIFF",
+  "sourceBlueprintCid": "urn:cid:bafkreikigumibeamjointv50",
+  "triggeringConstraint": "TIER_3_TRUE_CONSTRAINT_HARD_BLOCK",
+  "workcellTelemetrySnapshot": {
+    "workcellId": "cell-cnc-gantry-01",
+    "substitutedMaterial": "SALVAGED_EUCALYPTUS_CITRIODORA_HIGH_DENSITY",
+    "measuredDensityKgM3": 980,
+    "observedBearingVibrationRmsUg": 2650000,
+    "maxPermittedVibrationRmsUg": 1800000
+  },
+  "proposedSemanticDiff": {
+    "parameterPath": "alpha:roughingPassDepthUm",
+    "previousValueUm": 6000,
+    "proposedValueUm": 3500,
+    "parameterFeedPath": "alpha:spindleFeedRateUmS",
+    "previousFeedUmS": 45000,
+    "proposedFeedUmS": 28000,
+    "oasisCanaryVerificationTicks": 10000
+  }
+}
+```
+* **Leitura Determinística de Estágio 4 (PT-BR):**
+  > *"Diff Semântico de Deriva de Substrato (Estágio 5) descompilado a partir de Parada Dura Nível 3 na célula `cell-cnc-gantry-01`: A madeira nativa de alta densidade substituída (`Eucalyptus citriodora`, 980 kg/m^3) provocou vibração harmônica no rolamento do fuso (2,65 g_rms) acima do teto de segurança (1,80 g_rms) na profundidade de passe de 6,000 mm. A variante paramétrica proposta reduz o passe de desbaste para 3,500 mm e a velocidade de avanço de 45,0 mm/s para 28,0 mm/s, validada por 10.000 ticks no Oásis."*
+
+---
+
+### 3.7 `ArtifactFabricationIntent` (Montagem Composta Recursiva Multimodal: Polímero 3D de Carretel + Madeira Pré-Cortada `DEVELOPED_INTERMEDIATE` + Metal Usinado com Espaço de Armazenamento & Peso de Transporte)
+```json
+{
+  "@context": "urn:cid:bafkreialpha33contextv50",
+  "id": "urn:uuid:7a11b201-4410-4c9a-9b01-000000000107",
+  "type": "ArtifactFabricationIntent",
+  "blueprintSpecificationCid": "urn:cid:bafkreicargotrikegantrybracev50",
+  "executableBpmnProcessId": "AlphaRecursiveCompositeBlueprintProcess",
+  "visualArtifactBundle": {
+    "type": "VisualArtifactBundleV50",
+    "gltfExplodedViewCid": "urn:cid:bafybeigltftrikebraceexplodedv50",
+    "stepCadGeometryCid": "urn:cid:bafybeisteptrikebracebrepv50",
+    "svgNestingLayoutCid": "urn:cid:bafybeisvgtimbernestingsheetv50",
+    "eInkAssemblyCardCid": "urn:cid:bafkreieink1bitassemblycardv50"
+  },
+  "recursiveCompositeBuildTree": {
+    "type": "RecursiveCompositeNodeV50",
+    "nodeId": "root-composite-cargo-trike-gantry-brace",
+    "modalityClass": "MULTI_MATERIAL_COMPOSITE_ASSEMBLY",
+    "bpmnSubProcessId": "SubProcess_CompositeJoineryAndMetrology",
+    "childCompositeNodes": [
+      {
+        "nodeId": "subnode-01-3dprinted-petgcf-pivot-housing",
+        "modalityClass": "ADDITIVE_3D_POLYMER",
+        "assignedWorkcellId": "cell-3dprint-voron-01",
+        "bpmnSubProcessId": "SubProcess_AdditivePolymerPrint",
+        "consumedMaterialLot": {
+          "type": "MaterialStockLotV50",
+          "lotId": "urn:stock:spool-petgcf-1750um-drybox-09",
+          "materialClass": "RECYCLED_PETG_CARBON_FIBER_1750UM_SPOOL",
+          "materialMaturityState": "RAW_FEEDSTOCK",
+          "filamentDiameterUm": 1750,
+          "linearConsumedUm": 112500000,
+          "consumedMassMg": 340000,
+          "remainingSpoolMassAfterMg": 660000,
+          "storageVolumeCm3": 2400,
+          "boundingBoxXUm": 200000,
+          "boundingBoxYUm": 200000,
+          "boundingBoxZUm": 60000,
+          "rackSlotClass": "DRYBOX_FILAMENT_CAROUSEL",
+          "humidityCeilingRhBp": 1500,
+          "transportMassMg": 1250000
+        },
+        "producedIntermediateOutput": {
+          "type": "MaterialStockLotV50",
+          "lotId": "urn:stock:developed-petgcf-pivot-housing-01",
+          "materialMaturityState": "DEVELOPED_INTERMEDIATE",
+          "consumedMassMg": 340000,
+          "storageVolumeCm3": 720,
+          "boundingBoxXUm": 120000,
+          "boundingBoxYUm": 100000,
+          "boundingBoxZUm": 60000,
+          "transportMassMg": 340000
+        }
+      },
+      {
+        "nodeId": "subnode-02-kigumi-mortised-hardwood-strut",
+        "modalityClass": "TIMBER_JOINERY_WOOD",
+        "assignedWorkcellId": "cell-cnc-gantry-01",
+        "bpmnSubProcessId": "SubProcess_TimberJoineryBypassRoughSaw",
+        "preCutDevelopedStockShortCircuit": true,
+        "skippedRoughSawingAndPlaningTasks": [
+          "Task_RipSawRoughTimberPlank",
+          "Task_FourSideThicknessPlaner"
+        ],
+        "consumedMaterialLot": {
+          "type": "MaterialStockLotV50",
+          "lotId": "urn:stock:precut-eucalyptus-blank-40x60x850-014",
+          "materialClass": "KILN_DRIED_EUCALYPTUS_PRECUT_DIMENSIONAL_BLANK",
+          "materialMaturityState": "DEVELOPED_INTERMEDIATE",
+          "consumedMassMg": 1680000,
+          "remnantOffcutMassMg": 280000,
+          "reCatalogedRemnantLotId": "urn:stock:precut-eucalyptus-remnant-40x60x140-014r",
+          "reCatalogedRemnantStorageVolumeCm3": 336,
+          "storageVolumeCm3": 2040,
+          "boundingBoxXUm": 850000,
+          "boundingBoxYUm": 60000,
+          "boundingBoxZUm": 40000,
+          "rackSlotClass": "CANTILEVER_TIMBER_RACK",
+          "humidityCeilingRhBp": 5500,
+          "transportMassMg": 1680000
+        }
+      },
+      {
+        "nodeId": "subnode-03-machined-aluminum-bearing-sleeve-and-steel-gusset",
+        "modalityClass": "CNC_METALWORKING",
+        "assignedWorkcellId": "cell-lathe-mill-02",
+        "bpmnSubProcessId": "SubProcess_MetalTurningAndGusset",
+        "consumedMaterialLot": {
+          "type": "MaterialStockLotV50",
+          "lotId": "urn:stock:6061-t6-round-bar-38100um-042",
+          "materialClass": "ALUMINUM_6061_T6_ROUND_BAR_AND_M8_FASTENERS",
+          "materialMaturityState": "RAW_FEEDSTOCK",
+          "consumedMassMg": 520000,
+          "remnantOffcutMassMg": 110000,
+          "storageVolumeCm3": 450,
+          "boundingBoxXUm": 250000,
+          "boundingBoxYUm": 38100,
+          "boundingBoxZUm": 38100,
+          "rackSlotClass": "EURO_TOTE_400X300",
+          "transportMassMg": 520000
+        }
+      }
+    ]
+  },
+  "finishedCompositeArtifactEnvelope": {
+    "type": "MaterialStockLotV50",
+    "lotId": "urn:artifact:finished-trike-gantry-brace-2026-088",
+    "materialMaturityState": "FINISHED_DURABLE_ARTIFACT",
+    "consumedMassMg": 2150000,
+    "storageVolumeCm3": 3600,
+    "boundingBoxXUm": 750000,
+    "boundingBoxYUm": 120000,
+    "boundingBoxZUm": 40000,
+    "rackSlotClass": "EURO_TOTE_400X300",
+    "transportMassMg": 2150000,
+    "transitContainerClass": "CARGO_BIKE_EURO_TOTE_45KG",
+    "scenarioBetaTransitHandoffReady": true
+  },
+  "cribStorageAndExergyVerification": {
+    "totalStagedInputStorageVolumeCm3": 4890,
+    "cribAvailableFreeRackVolumeCm3": 142000,
+    "totalExergyBudgetJ": 1850000
+  }
+}
+```
+* **Leitura Determinística de Estágio 4 (PT-BR):**
+  > *"Executando Fluxo BPMN de Planta Recursiva Multimodal `AlphaRecursiveCompositeBlueprintProcess` (`bafkreicargotrikegantrybracev50`, apoiado por vista 3D explodida glTF + mapa 2D SVG de plano de corte de madeira + cartão visual de montagem em E-Ink):*
+  > *1. **Ramo Polimérico Aditivo (`cell-3dprint-voron-01`):** Consumindo 340,0 g (112,50 m) de filamento 1,75 mm PETG-CF do carretel `RAW_FEEDSTOCK` em estufa seca `drybox-09` (660,0 g restantes no carretel; slot de 2.400 cm^3 no carrossel seco) para imprimir o mancal de pivô intermediário (`720 cm^3`, `340,0 g`).*
+  > *2. **Ramo de Marcenaria (`cell-cnc-gantry-01`):** Encontrado bloco compatível de eucalipto já aparelhado e pré-cortado `DEVELOPED_INTERMEDIATE` `40x60x850 mm` (`2.040 cm^3`, `1,68 kg`) na Estante Cantilever — **ignorando dinamicamente as etapas de serra bruta e plaina de 4 faces**. A sobra aproveitável de 140 mm (`280,0 g`, `336 cm^3`) será recatalogada automaticamente no Almoxarifado (Domínio B) como `precut-eucalyptus-remnant-40x60x140-014r`.*
+  > *3. **Ramo de Usinagem Metálica (`cell-lathe-mill-02`):** Torneando bucha de rolamento em alumínio 6061-T6 (barra `RAW_FEEDSTOCK` de `38,100 mm` DE, `520,0 g` consumidos, `450 cm^3`).*
+  > *4. **Montagem Composta, Espaço de Armazenamento & Peso de Transporte:** Unindo mancal impresso em 3D + travessa de madeira pré-cortada + bucha de alumínio torneada no artefato composto final (`750x120x40 mm`). Espaço ocupado no almoxarifado: `3.600 cm^3` (insumos separados `4.890 cm^3` <= `142.000 cm^3` livres nas estantes). Peso bruto de transporte: `2,150 kg` (`2.150.000 mg`), alocado em caixa `CARGO_BIKE_EURO_TOTE_45KG` para entrega via `Cenário Beta`."*

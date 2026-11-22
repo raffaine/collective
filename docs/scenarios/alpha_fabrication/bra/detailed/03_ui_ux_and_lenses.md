@@ -1,0 +1,125 @@
+# Módulo 03: Especificações de UI/UX da Camada 6 — *A Oficina (The Workshop Lens)* & Modalidades Sem Tela (`SCN-ALPHA-FAB`)
+
+* **Cenário:** Cenário Alfa — Fabricação Convivial, Plantas Paramétricas, Reparo de Ciclo Completo & A Biblioteca de Ferramentas (`SCN-ALPHA-FAB`)
+* **Índice Principal:** [bra/detailed/README.md](./README.md) · [README Principal PT-BR](../README.md) · [English Version](../../detailed/03_ui_ux_and_lenses.md)
+
+---
+
+## 1. Filosofia de Design d'*A Oficina (The Workshop Lens)* (`CCI-1`, `CCI-3`)
+
+Na Constelação de Lentes de Aplicação da Camada 6, ***A Oficina (The Workshop Lens)*** (`alpha_fabrication`) foi desenhada especificamente para o ofício mecânico durável, inspeção CAD/CAM paramétrica, custódia de ferramentas em comodato e diagnóstico Direito-ao-Reparo. Ao contrário d'*A Despensa* (`gamma_kitchen`), que modela o decaimento bioquímico contínuo de Arrhenius ($\mathrm{TTL}(t)$) em lotes perecíveis de alimentos, *A Oficina* apresenta:
+* **Desgaste Mecânico Discreto por Ciclo & Horas de Fuso:** Desgaste de aresta de corte de fresas (`um` por metro usinado), segundos acumulados de operação do fuso (`s`) e intervalos de calibração cinemática.
+* **Saúde Harmônica Contínua no Estágio III (**Libertação Zero-Stat**):** Leituras FFT em tempo real de acelerômetros MEMS (`ug_rms`) instalados nos mancais abertos para que os guardiões realizem uma troca preventiva calma de rolamento em 5 minutos semanas antes de qualquer travamento.
+* **Localização SI na Borda Sem Deriva de Ponto Flutuante:** Um marceneiro ou serralheiro pode digitar `"1-1/2 pol"`, `"38,1 mm"` ou `"caibro 5x6"` na interface local; o Funtor de Localização SI na Borda normaliza instantaneamente a entrada para micrômetros inteiros de 64 bits (`38100 um`) e exibe lado a lado a medida tradicional de bancada e o compromisso inteiro SI exato na Leitura Determinística de Estágio 4.
+* **Ergonomia Resistente a Graxa, Serragem e Luvas de Solda:** Placas E-Ink biestáveis de alto contraste nas máquinas, pedais físicos de dupla ação para confirmação, leitores NFC de aproximação no almoxarifado e leitura de voz offline local (`Whisper`/`Piper`) para que o operador jamais precise tocar uma tela de vidro com luvas sujas de óleo ou levantar a máscara de solda no meio de um ponteamento.
+
+---
+
+## 2. Wireframes Textuais de Chão de Oficina
+
+### 2.1 Painel Integrado da Oficina & Biblioteca de Ferramentas (`<alpha-workshop-shell>`)
+```text
++----------------------------------------------------------------------------------------------------+
+| LENTE A OFICINA v3.3 | Nó: mantiqueira-baia-01 + almox-01 | Aptidão F_alpha: 9.340 bp              |
+| Concessão [industrial-bay-04]: 71,2 / 85,0 dBA (7.120 cB) | 3,10 / 4,50 kW | Poeira: 18 ug/m3      |
++-------------------------------------------------+--------------------------------------------------+
+| DOMÍNIO A: CÉLULAS DE FABRICAÇÃO & RETROFIT     | DOMÍNIO B: BIBLIOTECA, CAFÉ DE REPARO & fBOM     |
+|                                                 |                                                  |
+| [1] cell-cnc-gantry-01 (Estágio II LinuxCNC)    | • Acervo Disponível: 248 / 260 Ferramentas (95%) |
+|     Status: USINANDO (Encaixe Kigumi Viga #14)  | • Comodatos Ativos: 12 (0 Atrasados)             |
+|     Harmônica do Rolamento: 820.000 ug_rms [OK] | • Estoque fBOM Recuperado R0: 840,0 kg (1500 bp) |
+|     Próxima Troca Preditiva: ~410 h de fuso     |                                                  |
+|                                                 | [SANTUÁRIO DE REPARO EMERGENCIAL VIA 4]          |
+| [2] cell-retrofit-bench-01 (Estágio III Aberta) | • Tíquete #99f2a10c (R0_GUEST - Zero ID / 0 BCC) |
+|     Status: DUPLA CHAVE APRENDIZ (T1 + T3)      |   Item: Garfo Dianteiro Cadeira de Rodas + 608ZZ |
+|     Tarefa: Gravando Kit RISC-V GRBL #019       |   Insumo: Barra 6061-T6 Recup. #042 | ETA: 22 min|
+|     Crédito de Integração: +350 bp R_i ao final |   [USINAR GARFO]       [CONCLUIR REPARO]         |
+|                                                 |                                                  |
+| [3] cell-lathe-02 (Estágio III Nativa Aberta)   | [HORÁRIOS CRIATIVOS PESSOAIS R0 FORA DE PICO]    |
+|     Status: SESSÃO PESSOAL R0 (20:00 - 22:00)   | • 20:00-22:00: RESERVADO (BBS+ Nível 2 Anônimo)  |
+|     Privacidade: ZERO_ARTIFACT_TELEMETRY_R0 [OK]|   Câmeras/Mics: CIRCUITO ABERTO | Wipe RAM G-Code|
++-------------------------------------------------+--------------------------------------------------+
+| LOCALIZADOR SI DE BORDA: Entrada [ 1,5 pol ] ===> SI Canônico: [ 38.100 um ] | Ajuste: [ -15 um ]  |
++----------------------------------------------------------------------------------------------------+
+```
+
+### 2.2 Inspetor de Diff Semântico por Deriva de Substrato no Estágio 5 (`<alpha-substrate-drift-modal>`)
+```text
++----------------------------------------------------------------------------------------------------+
+| [!] PARADA DURA DE RESTRIÇÃO FÍSICA NÍVEL 3 DESCOMPILADA -> DIFF SEMÂNTICO NA CAMADA 6             |
+| Célula: cell-cnc-gantry-01 | Planta: urn:cid:bafkreikigumibeamjointv50                             |
++----------------------------------------------------------------------------------------------------+
+| CAUSA FÍSICA DETECTADA PELA CAMADA 2 (Fuso freado com segurança em 3,2 ms):                        |
+| O lote local de madeira `SALVAGED_EUCALYPTUS_CITRIODORA` (980 kg/m^3) induziu vibração harmônica   |
+| de 2.650.000 ug_rms (teto: 1.800.000 ug_rms) na profundidade padrão de passe de 6.000 um.          |
+|                                                                                                    |
+| DIFF PARAMÉTRICO PROPOSTO (Validado em 10.000 Ticks do Canário Oásis Camada 1b):                   |
+|   - alpha:roughingPassDepthUm : 6.000 um (6,0 mm)  ===>  3.500 um (3,5 mm)                         |
+|   - alpha:spindleFeedRateUmS  : 45.000 um/s        ===>  28.000 um/s                               |
+|   - Harmônica Prevista no Rolamento: 1.120.000 ug_rms [SEGURO] | Tempo Extra: +185 s               |
+|                                                                                                    |
+| [RATIFICAR VARIANTE BIORREGIONAL LOCAL (V_i = 1 + R_i)]   [ABORTAR & TROCAR LOTE DE MADEIRA]       |
++----------------------------------------------------------------------------------------------------+
+```
+
+### 2.3 Compositor BPMN de Planta Recursiva Multimodal & Inspetor de Material Consumido / Armazenamento / Transporte (`<alpha-recursive-composite-composer>`)
+```text
++----------------------------------------------------------------------------------------------------+
+| COMPOSITOR PLANTA-COMO-FLUXO | Artefato: Travessa de Pórtico Triciclo (bafkreicargotrikegantry)    |
+| Artefatos Visuais: [Vista 3D Explodida glTF] [CAD STEP B-Rep] [Plano de Corte 2D SVG] [Card E-Ink] |
++----------------------------------------------------------------------------------------------------+
+| DAG BPMN MULTIMODAL RECURSIVO (3 Ramos Paralelos -> Portão de Montagem Composta):                  |
+|                                                                                                    |
+|  +--[Ramo 1: ADDITIVE_3D_POLYMER] (cell-3dprint-voron-01)                                          |
+|  |   • Insumo Consumido: Carretel `drybox-09` (1,75mm PETG-CF) | Estado: RAW_FEEDSTOCK             |
+|  |   • Consumido: 340,0 g (112,50 m) | Restante no Carretel: 660,0 g | Slot Seco: 2.400 cm^3 (15%) |
+|  |   • Peça Intermediária: `developed-petgcf-pivot-housing-01` (Vol: 720 cm^3 | Peso: 340,0 g)     |
+|  |                                                                                                 |
+|  +--[Ramo 2: TIMBER_JOINERY_WOOD] (cell-cnc-gantry-01)                                             |
+|  |   • Insumo Consumido: `precut-eucalyptus-blank-40x60x850-014` | Estado: DEVELOPED_INTERMEDIATE  |
+|  |   • [ATALHO BPMN]: Madeira já pré-cortada na Estante Cantilever! Pulando Serra Bruta & Plaina.  |
+|  |   • Consumido: 1.680,0 g (2.040 cm^3) | Sobra Recatalogada (140mm): 280,0 g (336 cm^3)          |
+|  |                                                                                                 |
+|  +--[Ramo 3: CNC_METALWORKING] (cell-lathe-mill-02)                                                |
+|      • Insumo Consumido: `6061-t6-round-bar-38100um-042` + 4x Parafusos M8 | Estado: RAW_FEEDSTOCK |
+|      • Consumido: 520,0 g (450 cm^3 em Euro-Tote) | Bucha Torneada + Cantoneira de Aço             |
+|                                                                                                    |
+|  ===> [CONVERGÊNCIA: MULTI_MATERIAL_COMPOSITE_ASSEMBLY & PORTÃO DE METROLOGIA]                     |
+|       • Artefato Composto Finalizado: 750 x 120 x 40 mm | Armazenamento Exigido: 3.600 cm^3        |
+|       • Verificação de Estante: 4.890 cm^3 separados / 142.000 cm^3 livres [APROVADO]              |
+|       • Peso Bruto de Transporte: 2,150 kg (2.150.000 mg) -> Cenário Beta: CARGO_BIKE_EURO_TOTE_45KG|
++----------------------------------------------------------------------------------------------------+
+```
+
+---
+
+## 3. Catálogo de WebComponents Customizados (*Lente A Oficina*)
+
+| Tag WebComponent | Intenção / Fluxo Vinculado | Propriedades-Chave & Invariantes de Acessibilidade / Privacidade |
+| :--- | :--- | :--- |
+| **`<alpha-workshop-genesis-wizard>`** | `NodeGenesisIntent` | Guia os fundadores pela Via A (seleção de Pacote de Franquia `LOCAL_MESH_SEED`) ou Via B (`LEGACY_BEACON_BOOTSTRAP`), vinculando a concessão `EnvelopingBoundaryLeaseV50` (`cB`, `mW`, `ng/m^3`), imprimindo etiquetas NFC/QR de ferramentas e reservando o piso de `1.500 bp` de Estoque Material $R_0$ da Via 4. |
+| **`<alpha-edge-si-localizer>`** | Funtor de Localização SI na Borda | Aceita polegadas fracionárias (`"3/4 pol"`, `"1/16 pol"`), milímetros (`"19,05 mm"`), bitolas AWG ou medidas brasileiras de serraria/serralheria (`"chapa #16"`, `"caibro 5x6"`), convertendo instantaneamente para micrômetros inteiros de 64 bits (`um`) com zero floats IEEE-754. |
+| **`<alpha-parametric-bom-inspector>`** | `ArtifactFabricationIntent` | Visualiza a árvore `DAG BOM` recursiva, indicando quais peças são usinadas localmente a partir de estoque `fBOM` recuperado, quais são roteadas para oficinas de vilas-irmãs (`Cenário Eta`) e quais exigem importação-folha residual na Camada 7 (`ProcurementIntent` registrado em $D_t$). |
+| **`<alpha-recursive-composite-composer>`** | `ArtifactFabricationIntent` & `MaterialStockLotV50` | Renderiza a planta como um fluxo de trabalho BPMN 2.0 executável na Camada 4 acompanhado de vistas 3D explodidas interativas (`glTF`) e planos de corte 2D (`SVG`); rastreia carretéis de filamento consumidos (`RAW_FEEDSTOCK`) vs. blocos de madeira já pré-cortados (`DEVELOPED_INTERMEDIATE`, com atalho automático de serra bruta e recatalogação de sobras), verifica o volume de armazenamento nas estantes (`storageVolumeCm3`, `cm^3`) e calcula o peso bruto de transporte (`transportMassMg`, `mg`) para despacho no `Cenário Beta`. |
+| **`<alpha-retrofit-harmonic-monitor>`** | `NodeEvolutionIntent` & Telemetria Estágio III | Exibe espectros FFT em tempo real de acelerômetros MEMS triaxiais (`ug_rms`) e ondulação de corrente de fase para máquinas Estágio II/III, alertando os guardiões quando um rolamento cruza `1.500.000 ug_rms` para agendar uma troca preventiva de 5 minutos antes de falha. |
+| **`<alpha-tool-custody-crib>`** | `ToolCustodyLeaseIntent` & `LifecycleRepairIntent` | Totem de empréstimo/devolução em um toque via NFC/QR para ferramentas portáteis do Domínio B (`ToolCustodyLeaseV50`), além de um botão único **"Reparo Emergencial de Passagem (`R0_GUEST`)"** que imprime um `AnonymousRepairSanctuaryTicketV50` sem exigir documento ou saldo. |
+| **`<alpha-r0-privacy-shutter>`** | `PersonalSlotIntent` | Exibe comprovação em hardware de que câmeras e microfones do galpão estão em circuito fisicamente aberto e que os buffers RAM de G-code/CAD estão configurados para limpeza criptográfica ao fim da sessão (`ZERO_ARTIFACT_TELEMETRY_R0`). |
+
+---
+
+## 4. Modalidades Sem Tela & Mãos-Ocupadas no Chão de Oficina
+
+Como as mãos em uma oficina estão segurando madeira, tochas de solda, paquímetros ou chassis de cadeiras de rodas, *A Oficina* expõe quatro superfícies físicas sem tela na `VLAN 20` local (`col-gatewayd`):
+
+1. **Placas E-Ink Biestáveis de 4,2 Polegadas nas Células de Trabalho:**
+   * Fixadas em cada CNC, torno, máquina de solda e bancada do Café de Reparo. Mantêm a imagem com `0 mW` em espera, exibindo:
+     * Nível de credencial exigido do `Cenário Capa` (`T0`, `T1 Dupla Chave`, `T2 Solo`, `T3 Mestre`),
+     * Data da última calibração metrológica e saúde harmônica dos rolamentos (`SAUDÁVEL 820 mg_rms`),
+     * Modo atual (`PRODUÇÃO_DO_COMUM`, `REPARO_SANTUÁRIO_VIA_4` ou `SESSÃO_PESSOAL_R0_ZERO_TELEMETRIA`),
+     * Alvo QR/NFC dinâmico para desbloqueio por aproximação.
+2. **Caixa de Intertravamento NFC / Contator Físico de Dupla Chave (Conformidade `NR-12`):**
+   * Para sessões `TIER_1_APPRENTICE_TETHER`, o contator da máquina exige fisicamente dois cartões aproximados em até `3.000 ms` (a credencial `BBS+` do aprendiz + o cartão do mentor `TIER_2+`) antes de fechar o relé de estado sólido 220V/380V.
+3. **Pedal Industrial de Duplo Estágio & Botão Cogumelo de Parada de Emergência (`< 5 ms`):**
+   * Um pedal blindado de duplo estágio permite que o torneiro ou soldador acione a confirmação por áudio da Leitura Determinística de Estágio 4 (`Estágio 1 do Pedal: Ouvir Leitura` $\to$ `Estágio 2 do Pedal: Confirmar Intenção`) sem tirar as luvas de proteção. O botão cogumelo vermelho de emergência é ligado diretamente em série com o contator de segurança da Camada 2 (corte físico em `< 5 ms`, independente da CPU).
+4. **Assistente de Voz Local Offline (`Whisper.cpp` + `Piper TTS` no Servidor da Oficina):**
+   * Opera estritamente offline dentro da `VLAN 20/30` (fisicamente desligado durante sessões pessoais $R_0$ `PersonalSlotIntent`). Um voluntário do Café de Reparo pode perguntar: *"Oficina, converter parafuso de 5/16 polegada para SI métrico e checar estoque recuperado,"* e ouvir: *"Cinco dezesseis avos de polegada equivalem a 7.938 micrômetros; o padrão métrico modular mais próximo é M8 (8.000 micrômetros). A gaveta C-14 possui 42 parafusos sextavados M8x30 em inox recuperados."*

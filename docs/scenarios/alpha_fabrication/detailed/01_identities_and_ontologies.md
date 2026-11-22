@@ -1,0 +1,323 @@
+# Module 01: Semantic Identities, Credentials & The 6-Stage Ontological Lifecycle (`SCN-ALPHA-FAB`)
+
+* **Scenario:** Scenario Alpha — Convivial Fabrication, Parametric Blueprints, Lifecycle Repair & The Tool Library (`SCN-ALPHA-FAB`)
+* **Parent Index:** [detailed/README.md](./README.md) · [Main Scenario README](../README.md)
+
+---
+
+## 1. Cryptographic Identities & Trust Anchors Across Both Coupled Domains
+
+Scenario Alpha separates hardware/facility identities from human craft credentials and zero-knowledge guest tokens so that safety interlocks are cryptographically unforgeable while personal creativity ($R_0$) and crisis repair sanctuary intake (`R0_GUEST`) remain completely surveillance-free.
+
+| Identity Class | Identifier / Format | Bound Domain & Cryptographic Purpose |
+| :--- | :--- | :--- |
+| **1. Domain A Node Identity (`AlphaFabShopNode`)** | `did:collective:node:alpha-fab-shop:<watershed>-<bay-id>` (`Ed25519` + `X25519` hardware enclave in `col-kmsd`) | Signs workcell capability advertisements, recursive `DAG BOM` sub-assembly treaties (`Scenario Eta`), Metrology Gate conformance proofs, and **Stage II Right-to-Repair Retrofit Certificates** (`ProofOfStewardshipRetrofitRecordV50`). |
+| **2. Domain B Node Identity (`AlphaToolLibraryNode`)** | `did:collective:node:alpha-tool-lib:<watershed>-<crib-id>` (`Ed25519` + local NFC/UHF-RFID reader keypair) | Signs portable tool custody leases (`ToolCustodyLeaseV50`), Repair Café diagnostic intake logs, circular disassembly stock receipts (`fBOM`), and off-peak $R_0$ `PersonalSlotIntent` door/lockbox tokens. |
+| **3. Workcell & Machine Controller Identity** | `did:collective:hw:alpha-cell:<machine-class>-<serial-cid>` (bound to open RISC-V `GRBL`/`LinuxCNC` MCU or DIN-rail PLC on `VLAN 20`) | Authenticates Layer 2 real-time spindle/welder telemetry, `< 5 ms` E-Stop status, tool-lock relay activation, and Stage III continuous harmonic bearing wear streams (`BearingHarmonicTelemetryV50`). |
+| **4. Steward & Apprentice Craft Identity (`N_s`)** | `did:peer:4z...` (pairwise pseudonymous DID) + **Pillar II (`collective:WorkCapabilityMatrix`)** `BBS+` selective-disclosure credentials (`Scenario Kappa`) | Proves machine-class safety competency (`TIER_1_APPRENTICE_TETHER`, `TIER_2_SOLO_OPERATOR`, `TIER_3_MASTER_RETROFIT_STEWARD`) to a workcell interlock without revealing the operator's global identity on public telemetry logs; anchors governance weight $V_i(t) = 1 + R_i(t)$. |
+| **5. Community Tool Borrower (`N_p`)** | Unlinkable `BBS+` presentation from `ToolLibraryMemberCredentialV50` | Unlocks Tier 1/Tier 2 portable tools at the Domain B Tool Library Crib under a time-bounded cryptographic custody commitment (`ToolCustodyLeaseV50`) without creating a central surveillance dossier of home projects. |
+| **6. Pathway 4 Non-Member Crisis Repair & Assistive Sanctuary Token (`R0_GUEST`)** | `urn:collective:ephemeral:alpha-repair-sanctuary:<24h-blind-nonce>` (`AnonymousRepairSanctuaryTicketV50`) | Issued with **zero ID, zero reputation ($R_i = 0$), and zero payment** to any walk-in non-member, unhoused neighbor, or refugee needing urgent repair of mobility aids (wheelchairs, crutches, prosthetics), strollers, eyeglasses, heaters, or shelter hardware. |
+
+---
+
+## 2. Pillar II Work-Capability Credentials & Stage II Retrofit Onboarding (`Scenario Kappa`)
+
+To prevent the primary workshop steward from becoming a stressed gatekeeper (`Scenario Sigma`) while ensuring nobody operates a high-rpm CNC spindle, table saw, or TIG welder without verified training, Scenario Alpha binds machine activation directly to Layer 5's **Pillar II (`collective:WorkCapabilityMatrix`)**:
+
+1. **Tier 0 — Walk-In Safe Hand Tools & Repair Café Diagnostic Bench (`TIER_0_OPEN_BENCH`):**
+   * *Tools:* Manual screwdrivers, wrenches, multimeters, 5V/12V bench power supplies, optical magnifiers, sewing needles, bicycle tire levers.
+   * *Requirement:* Open to all residents ($N_p$) and `R0_GUEST` visitors after a 3-minute visual/audio safety read-back at the bench E-Ink placard.
+2. **Tier 1 — Dual-Key Mentor-Apprentice Tether (`TIER_1_APPRENTICE_TETHER`):**
+   * *Tools:* 3D printers, laser cutters, drill presses, soldering/rework stations, portable power drills/jigsaws, and **Stage II Right-to-Repair Retrofit Kit assembly**.
+   * *Requirement:* Requires simultaneous tap of the apprentice's `BBS+` credential and a `TIER_2+` mentor's physical key/NFC token.
+   * *Reputation Onboarding from Zero ($R_i(0) = 0$):* Completing a supervised **Stage II Right-to-Repair Hybrid Retrofit** (replacing a proprietary cloud-locked appliance controller with an open RISC-V `GRBL`/`LinuxCNC` board and harmonic sensor) mints a `ProofOfStewardshipRetrofitRecordV50`, awarding the newcomer their initial $+\Delta R_i(t)$ (`+250 bp` to `+500 bp`) in `alpha_fabrication`.
+3. **Tier 2 — Autonomous Solo Operator & Off-Peak $R_0$ Maker (`TIER_2_SOLO_OPERATOR`):**
+   * *Tools:* 3-axis/4-axis CNC routers and mills, table saws, jointers, lathes, MIG/TIG welders.
+   * *Requirement:* Earned via `Scenario Kappa` practical metrology and emergency-stop verification signed by two `TIER_3` stewards. Grants solo machine activation and off-peak $R_0$ `PersonalSlotIntent` booking rights (`0` artifact telemetry).
+4. **Tier 3 — Master Machinist, Metrology Calibrator & Retrofit Architect (`TIER_3_MASTER_RETROFIT_STEWARD`):**
+   * *Tools:* 5-axis mills, high-voltage inverter/motor-winding test benches, kinematic laser calibration rigs, and Layer 2 safety-PLC firmware flashing.
+   * *Requirement:* Dual-key sign-off plus demonstrated empirical durability across $\ge 20$ field-verified `collective:thermodynamicProof` cycles.
+
+---
+
+## 3. The 6-Stage Operational Lifecycle of Semantic Intents, Parametric Blueprints & Ontologies
+
+Complementing the formal algebraic proofs of the **Uniform Semantic Foundation** in the Layer 6 Companion Volume ([doc/book_layer6/chapters/02_uniform_semantic_foundation.tex](../../../../doc/book_layer6/chapters/02_uniform_semantic_foundation.tex)), Scenario Alpha operationalizes the lifecycle of craft meanings, parametric blueprints, and machine ontologies across six deterministic stages:
+
+```mermaid
+flowchart TD
+    S1["Stage 1: Vernacular Craft Emergence in G_dialect^(k)<br/>('1.5-in schedule 40 pipe', 'snug 608ZZ press fit')"]
+    S2["Stage 2: Edge SI Localization Functor & QUDT / SHACL Binding<br/>(38,100 um OD, -15 um interference, 64-bit SI integers)"]
+    S3["Stage 3: @vocab: null Boundary, 3-Tier L4 Cascade & 10,000-Tick Oasis Canary<br/>(Tier 1 feed scaling, Tier 2 M6 bolted flange substitution)"]
+    S4["Stage 4: Guild Ratification V_i(t) = 1 + R_i(t) & Commons Ethical Veto<br/>(Offline Context_CID pinned to Three Sovereign Libraries)"]
+    S5["Stage 5: Downward G-Code/BPMN Compilation & Dormant Equilibrium<br/>(Upward Substrate Drift: Tier 3 Hard-Block -> L6 Semantic Diff)"]
+    S6["Stage 6: Stigmergic Thermodynamic Ranking & @context Aliasing<br/>(Empirical MTBF + lambda_ERC updates collective:thermodynamicProof)"]
+
+    S1 --> S2 --> S3 --> S4 --> S5 --> S6
+    S5 -- "Tier 3 True-Constraint Hard-Block (Semantic Diff)" --> S2
+    S6 -- "Field Repair Failure Mode Feedback" --> S1
+```
+
+### Stage-by-Stage Engineering Mechanics
+1. **Stage 1 — Vernacular Craft Emergence in $G_{\mathrm{dialect}}^{(k)}$:**
+   * Machinists, woodworkers, and Repair Café volunteers speak in regional trade dialects: fractional inches (`"3/4-inch Baltic birch plywood"`), wire gauges (`"14 AWG stranded copper"`), or Brazilian trade measures (`"caibro de eucalipto 5x6 cm"`, `"chapa #16 de aço carbono"`, `"barra roscada 3/8"`).
+2. **Stage 2 — Edge SI Localization Functor & QUDT / W3C `SHACL` Binding:**
+   * Before crossing into Layer 6 canonical storage or Layer 4 orchestration, *The Workshop Lens* applies the deterministic **Edge SI Localization Functor**:
+     * `"1.5 inches"` $\to$ `38100` (`unit: "um"`, micrometers)
+     * `"3/4-inch plywood"` $\to$ `19050` (`unit: "um"`)
+     * `"18,000 RPM spindle"` $\to$ `1884955` (`unit: "mrad_s"`) or `300` (`unit: "Hz"`)
+     * `"4.5 kW peak draw"` $\to$ `4500000` (`unit: "mW"`)
+     * `"85.0 dBA noise limit"` $\to$ `8500` (`unit: "cB"`)
+3. **Stage 3 — `@vocab: null` Closed-World Validation & 10,000-Tick Oasis (`Layer 1b`) Canary:**
+   * `col-gatewayd` strips or rejects any undeclared property (`@vocab: null`), enforces `floats == []`, and submits new or modified `BlueprintSpecification` graphs to a 10,000-tick simulation in **Oasis (`Layer 1b`, `0x01`)**.
+   * The Oasis canary tests the blueprint against the **3-Tier Layer 4 BPMN Adaptation Cascade**: verifying that **Tier 1 SI Parameter Scaling** (adjusting spindle feed-rate `um_s` and pass depth `um` for a smaller 2.2 kW benchtop CNC) and **Tier 2 Macro-Activity Substitution** (substituting an `M6` bolted flange sub-workflow when a node lacks a TIG welder) preserve structural integrity.
+4. **Stage 4 — Guild Ratification ($V_i(t) = 1 + R_i(t)$), Ethical Design Veto & Offline `Context_CID` Pinning:**
+   * The active craft stewards ($N_s$) vote on ratifying the blueprint or ontology schema under $V_{i,\mathrm{bp}}(t) = 10{,}000 + R_{i,\mathrm{bp}}(t)$.
+   * Simultaneously, the neighborhood **Commons Chamber ($N_p$, 1-person-1-vote)** holds a 72-hour window to exercise its **Constitutional Ethical Design Veto** against weapon receivers, covert surveillance devices, or intentionally non-repairable assemblies.
+   * Upon ratification, the schema is canonicalized via `RDFC-1.0` (`URDNA2015`) and pinned to the Three Sovereign Libraries under an immutable `Context_CID`.
+5. **Stage 5 — Downward Compilation, Dormant Equilibrium ("The $\TeX$ Asymptote") & Upward Substrate Drift Decompilation:**
+   * Stable blueprints enter **Dormant Equilibrium**: even if active authorship $\dot{r}_i(\tau) \to 0$ for years because a wheelchair wheel hub or Kigumi timber joint is already optimal, the non-decaying $B = 1$ ($10{,}000\,\mathrm{bp}$) baseline protects the repository from hostile single-account takeover (`CCI-2`).
+   * Conversely, if a workcell hits a **Tier 3 True-Constraint Hard-Block** during physical execution (e.g., salvaged aluminum alloy hardness causes spindle chatter $> 2{,}500{,}000\,\mu\mathrm{g}_{\mathrm{rms}}$, or a scavenged Stage I appliance has an undocumented PCB revision), Layer 2 halts the spindle in `< 5 ms` and Layer 4 decompiles the telemetry anomaly upward into a structured Layer 6 **Semantic Diff** proposing a concrete tolerance or toolpath amendment.
+6. **Stage 6 — Stigmergic Thermodynamic Selection & Non-Breaking `@context` Deprecation:**
+   * Every completed repair (`LifecycleRepairIntent`) appends an empirical mean-time-between-failures (`observed_mtbf_s`) and embodied exergy cost (`exergy_cost_j`) to the blueprint's `collective:thermodynamicProof` chain. Blueprints that fail prematurely sink in library search rankings without needing central censorship, while deprecated ontology terms are mapped via non-breaking `@context` aliases.
+
+---
+
+## 3.5 Consumed Material Stock Ontology (`MaterialStockLotV50`), Storage/Transport Physical Envelopes & Blueprints as Recursive Multi-Modal BPMN Workflows
+
+To ensure that parametric blueprints are physically grounded in shop-floor inventory, logistics, and multi-material craft, Scenario Alpha defines three interlocking ontological classes inside `urn:cid:bafkreialpha33contextv50`:
+
+1. **Consumed Material Stock & Maturity State (`alpha:MaterialStockLotV50`):**
+   * Every material input or intermediate stock item in Domain B's Material Stock Crib is modeled as a distinct `MaterialStockLotV50` node with four mandatory physical descriptors in 64-bit SI integers:
+     * **Material Maturity State (`alpha:materialMaturityState`):**
+       * `"RAW_FEEDSTOCK"` — Unprocessed bulk or continuous stock: 3D-printer filament spools (e.g., `1,000,000 mg` / `1.0 kg` 1.75 mm PETG-CF spool tracked by remaining mass `mg` and linear length `um`), rough-sawn timber planks (`Eucalyptus`, Baltic birch, pine), raw 6061-T6 aluminum extrusion bars, or unetched copper-clad FR4 sheets.
+       * `"DEVELOPED_INTERMEDIATE"` — Previously processed, dimensioned, or pre-cut stock ready for secondary operations: e.g., an already planed and **pre-cut wood blank** (`40,000 x 60,000 x 850,000 um`), a laser-cut steel gusset plate, a pre-printed polymer sub-bracket, or a **usable remnant offcut** automatically re-cataloged into the crib when a `RAW_FEEDSTOCK` plank or bar is sawed.
+       * `"COMPOSITE_SUBASSEMBLY"` — An intermediate multi-material sub-assembly combining heterogeneous components (e.g., a 3D-printed PETG-CF bearing block press-fitted with a turned aluminum sleeve and bolted to a pre-cut hardwood strut).
+       * `"FINISHED_DURABLE_ARTIFACT"` — The completed, Metrology-verified product ready for use or delivery.
+     * **Storage Space, Bounding Box & Rack Class (`alpha:storageVolumeCm3`, `alpha:boundingBoxXUm/YUm/ZUm`, `alpha:rackSlotClass`):**
+       * Encodes the exact 3D bounding envelope (`um`), displaced storage volume (`cm^3`), environmental storage ceiling (`alpha:humidityCeilingRhBp`, e.g., `1500 bp` / $15\%$ RH inside a sealed `DRYBOX_FILAMENT_CAROUSEL` for hygroscopic PETG/PA-CF spools, or `5500 bp` RH in a `CANTILEVER_TIMBER_RACK` for kiln-dried wood), and rack slot class (`EURO_TOTE_400X300`, `VERTICAL_SHEET_A_FRAME`, `SMALL_PARTS_DRAWER`).
+       * `col-orchestratord` enforces a hard **Crib Storage Capacity Gate**: no fabrication batch can be staged if the sum of active `storageVolumeCm3` exceeds the crib's free rack volume.
+     * **Transport Mass & Logistics Container Binding (`alpha:transportMassMg`, `alpha:transitContainerClass`):**
+       * Records gross transport weight (`mg`, including spool tare or protective tote dunnage) so that whenever a recursive build moves developed intermediates between bays or across peered neighborhood workshops, Layer 4 automatically binds the handoff to `Scenario Beta` (`SCN-BETA-TRANSIT`) logistics classes: `BACKPACK_COURIER_5KG` ($\le 5{,}000{,}000\,\mathrm{mg}$), `CARGO_BIKE_EURO_TOTE_45KG` ($\le 45{,}000{,}000\,\mathrm{mg}$), or `FLATBED_TRAILER_PALLET` ($> 45{,}000{,}000\,\mathrm{mg}$).
+
+2. **Blueprints as Executable BPMN 2.0 Workflows (`alpha:BlueprintExecutionWorkflowV50`) + Visual Artifacts (`alpha:VisualArtifactBundleV50`):**
+   * Every `BlueprintSpecification` is directly executable as a Layer 4 BPMN 2.0 process (`alpha:executableBpmnProcessId`) paired with a content-addressed `VisualArtifactBundleV50`:
+     * `alpha:gltfExplodedViewCid`: Interactive 3D exploded assembly mesh rendered in *The Workshop Lens*.
+     * `alpha:stepCadGeometryCid`: Exact parametric boundary-representation (`B-Rep`) geometry for CAM toolpath generation.
+     * `alpha:svgNestingLayoutCid`: 2D cut-sheet and kerf-optimized nesting map for timber planks and sheet metal (highlighting both the target cut parts and the reusable offcut remnant zone).
+     * `alpha:eInkAssemblyCardCid`: High-contrast 1-bit illustrated assembly diagram pushed to the workcell's 4.2-inch E-Ink placard.
+
+3. **Recursive Multi-Modal Composition (`alpha:RecursiveCompositeNodeV50`):**
+   * Even when a steward authors a blueprint without writing raw BPMN XML by hand, *The Workshop Lens* compiles a recursive tree of `RecursiveCompositeNodeV50` objects into an executable BPMN DAG. Each composite node can recursively combine:
+     * **3D-Printed Polymer Sub-Nodes (`ADDITIVE_3D_POLYMER`):** Consuming `RAW_FEEDSTOCK` filament spools (`mg`, `um`).
+     * **Wood-Cut Sub-Nodes (`TIMBER_JOINERY_WOOD`):** Dynamically querying the crib for a `DEVELOPED_INTERMEDIATE` **pre-cut wood blank** first (bypassing the rough-sawing sub-process when found) or cutting from `RAW_FEEDSTOCK` lumber and re-cataloging the offcut.
+     * **Machined / Welded Metal Sub-Nodes (`CNC_METALWORKING`):** Turning/milling shafts, bearing housings, or plates from salvaged bar/sheet stock.
+     * **Composite Joinery Convergence (`MULTI_MATERIAL_COMPOSITE_ASSEMBLY`):** Combining the 3D-printed parts, wood-cut components, and metal parts via press-fits, Kigumi wedges, or `M6`/`M8` ISO fasteners into a higher-order sub-assembly or finished product.
+
+---
+
+## 4. Offline JSON-LD `@context` & W3C `SHACL` Shapes (`SCN-ALPHA-FAB`)
+
+### 4.1 Offline Content-Addressed JSON-LD `@context` (`urn:cid:bafkreialpha33contextv50`)
+```json
+{
+  "@context": {
+    "@version": 1.1,
+    "@vocab": null,
+    "collective": "https://schema.collective.org/v5/",
+    "alpha": "https://schema.collective.org/v5/alpha/",
+    "qudt": "http://qudt.org/schema/qudt/",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "id": "@id",
+    "type": "@type",
+    "AlphaFabShopNode": "alpha:AlphaFabShopNode",
+    "AlphaToolLibraryNode": "alpha:AlphaToolLibraryNode",
+    "BlueprintSpecification": "alpha:BlueprintSpecification",
+    "FunctionalBOM": "alpha:FunctionalBOM",
+    "MaterialStockLotV50": "alpha:MaterialStockLotV50",
+    "VisualArtifactBundleV50": "alpha:VisualArtifactBundleV50",
+    "RecursiveCompositeNodeV50": "alpha:RecursiveCompositeNodeV50",
+    "ToolCustodyLeaseV50": "alpha:ToolCustodyLeaseV50",
+    "AnonymousRepairSanctuaryTicketV50": "alpha:AnonymousRepairSanctuaryTicketV50",
+    "ProofOfStewardshipRetrofitRecordV50": "alpha:ProofOfStewardshipRetrofitRecordV50",
+    "NodeGenesisIntent": "collective:NodeGenesisIntent",
+    "NodeEvolutionIntent": "collective:NodeEvolutionIntent",
+    "NodeDecommissionIntent": "collective:NodeDecommissionIntent",
+    "OntologyLifecycleIntent": "collective:OntologyLifecycleIntent",
+    "ArtifactFabricationIntent": "alpha:ArtifactFabricationIntent",
+    "LifecycleRepairIntent": "alpha:LifecycleRepairIntent",
+    "ToolCustodyLeaseIntent": "alpha:ToolCustodyLeaseIntent",
+    "PersonalSlotIntent": "alpha:PersonalSlotIntent",
+    "materialMaturityState": { "@id": "alpha:materialMaturityState", "@type": "xsd:string" },
+    "consumedMassMg": { "@id": "alpha:consumedMassMg", "@type": "xsd:long" },
+    "remnantOffcutMassMg": { "@id": "alpha:remnantOffcutMassMg", "@type": "xsd:long" },
+    "linearConsumedUm": { "@id": "alpha:linearConsumedUm", "@type": "xsd:long" },
+    "storageVolumeCm3": { "@id": "alpha:storageVolumeCm3", "@type": "xsd:long" },
+    "boundingBoxXUm": { "@id": "alpha:boundingBoxXUm", "@type": "xsd:long" },
+    "boundingBoxYUm": { "@id": "alpha:boundingBoxYUm", "@type": "xsd:long" },
+    "boundingBoxZUm": { "@id": "alpha:boundingBoxZUm", "@type": "xsd:long" },
+    "rackSlotClass": { "@id": "alpha:rackSlotClass", "@type": "xsd:string" },
+    "humidityCeilingRhBp": { "@id": "alpha:humidityCeilingRhBp", "@type": "xsd:long" },
+    "transportMassMg": { "@id": "alpha:transportMassMg", "@type": "xsd:long" },
+    "transitContainerClass": { "@id": "alpha:transitContainerClass", "@type": "xsd:string" },
+    "executableBpmnProcessId": { "@id": "alpha:executableBpmnProcessId", "@type": "xsd:string" },
+    "gltfExplodedViewCid": { "@id": "alpha:gltfExplodedViewCid", "@type": "xsd:string" },
+    "stepCadGeometryCid": { "@id": "alpha:stepCadGeometryCid", "@type": "xsd:string" },
+    "svgNestingLayoutCid": { "@id": "alpha:svgNestingLayoutCid", "@type": "xsd:string" },
+    "eInkAssemblyCardCid": { "@id": "alpha:eInkAssemblyCardCid", "@type": "xsd:string" },
+    "nominalDimensionUm": { "@id": "alpha:nominalDimensionUm", "@type": "xsd:long" },
+    "toleranceUpperUm": { "@id": "alpha:toleranceUpperUm", "@type": "xsd:long" },
+    "toleranceLowerUm": { "@id": "alpha:toleranceLowerUm", "@type": "xsd:long" },
+    "spindlePowerPeakMw": { "@id": "alpha:spindlePowerPeakMw", "@type": "xsd:long" },
+    "acousticCeilingCb": { "@id": "alpha:acousticCeilingCb", "@type": "xsd:long" },
+    "particulateCeilingNgM3": { "@id": "alpha:particulateCeilingNgM3", "@type": "xsd:long" },
+    "bearingVibrationRmsUg": { "@id": "alpha:bearingVibrationRmsUg", "@type": "xsd:long" },
+    "exergyBudgetJ": { "@id": "alpha:exergyBudgetJ", "@type": "xsd:long" },
+    "telemetryMode": { "@id": "alpha:telemetryMode", "@type": "xsd:string" }
+  }
+}
+```
+
+### 4.2 W3C `SHACL` Validation Shapes (`alpha_fabrication_shapes.ttl`)
+```turtle
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix alpha: <https://schema.collective.org/v5/alpha/> .
+@prefix collective: <https://schema.collective.org/v5/> .
+
+alpha:BlueprintSpecificationShape a sh:NodeShape ;
+    sh:targetClass alpha:BlueprintSpecification ;
+    sh:closed true ;
+    sh:ignoredProperties ( <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ) ;
+    sh:property [
+        sh:path alpha:nominalDimensionUm ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
+        sh:maxInclusive 50000000 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "All blueprint nominal dimensions must be 64-bit integer micrometers (um); IEEE-754 floats are forbidden."
+    ] ;
+    sh:property [
+        sh:path alpha:toleranceUpperUm ;
+        sh:datatype xsd:long ;
+        sh:minInclusive -5000 ;
+        sh:maxInclusive 5000 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path alpha:toleranceLowerUm ;
+        sh:datatype xsd:long ;
+        sh:minInclusive -5000 ;
+        sh:maxInclusive 5000 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path alpha:executableBpmnProcessId ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Every BlueprintSpecification must bind an executable Layer 4 BPMN 2.0 workflow ID."
+    ] ;
+    sh:property [
+        sh:path alpha:exergyBudgetJ ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 100 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] .
+
+alpha:MaterialStockLotShape a sh:NodeShape ;
+    sh:targetClass alpha:MaterialStockLotV50 ;
+    sh:closed true ;
+    sh:ignoredProperties ( <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ) ;
+    sh:property [
+        sh:path alpha:materialMaturityState ;
+        sh:in ( "RAW_FEEDSTOCK" "DEVELOPED_INTERMEDIATE" "COMPOSITE_SUBASSEMBLY" "FINISHED_DURABLE_ARTIFACT" ) ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Consumed or produced material must declare whether it is RAW_FEEDSTOCK, DEVELOPED_INTERMEDIATE (e.g. pre-cut wood), COMPOSITE_SUBASSEMBLY, or FINISHED_DURABLE_ARTIFACT."
+    ] ;
+    sh:property [
+        sh:path alpha:consumedMassMg ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path alpha:storageVolumeCm3 ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Every material lot (spools, rough timber, pre-cut wood blanks, sub-assemblies) must specify its displaced storage volume in integer cm^3."
+    ] ;
+    sh:property [
+        sh:path alpha:transportMassMg ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Every material lot and sub-assembly must specify its gross transport mass in integer milligrams (mg) for Scenario Beta logistics routing."
+    ] ;
+    sh:property [
+        sh:path alpha:boundingBoxXUm ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 100 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path alpha:boundingBoxYUm ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 100 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path alpha:boundingBoxZUm ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 100 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] .
+
+alpha:PersonalSlotIntentShape a sh:NodeShape ;
+    sh:targetClass alpha:PersonalSlotIntent ;
+    sh:closed true ;
+    sh:property [
+        sh:path alpha:telemetryMode ;
+        sh:hasValue "ZERO_ARTIFACT_TELEMETRY_R0" ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "PersonalSlotIntent in R0 MUST enforce ZERO_ARTIFACT_TELEMETRY_R0."
+    ] ;
+    sh:property [
+        sh:path alpha:spindlePowerPeakMw ;
+        sh:datatype xsd:long ;
+        sh:maxInclusive 4500000 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] .
+
+alpha:AnonymousRepairSanctuaryTicketShape a sh:NodeShape ;
+    sh:targetClass alpha:AnonymousRepairSanctuaryTicketV50 ;
+    sh:closed true ;
+    sh:property [
+        sh:path collective:pathwayMode ;
+        sh:hasValue "PATHWAY_4_R0_GUEST_REPAIR_SANCTUARY" ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path collective:reputationFloorRequiredBp ;
+        sh:hasValue 0 ;
+        sh:datatype xsd:long ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Pathway 4 crisis repair sanctuary tickets require exactly 0 reputation basis points."
+    ] .
+```

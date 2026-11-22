@@ -1,0 +1,361 @@
+# Module 05: Executable Layer 4 BPMN 2.0 Workflows & 3-Tier Adaptation Cascade (`SCN-ALPHA-FAB`)
+
+* **Scenario:** Scenario Alpha — Convivial Fabrication, Parametric Blueprints, Lifecycle Repair & The Tool Library (`SCN-ALPHA-FAB`)
+* **Parent Index:** [detailed/README.md](./README.md) · [Main Scenario README](../README.md)
+
+---
+
+## 1. End-to-End Lifecycle & 3-Tier Adaptation Architecture
+
+Layer 4 (`col-orchestratord`) executes four deterministic, float-free BPMN 2.0 workflows across the coupled **Workshop Node (`AlphaFabShopNode`)** and **Tool Library & Repair Café Node (`AlphaToolLibraryNode`)**:
+1. **`AlphaDualDomainGenesisProcess`:** Spawns both domains via local Wave A/B mesh seeding (`LOCAL_MESH_SEED`) or a standalone Genesis Beacon (`LEGACY_BEACON_BOOTSTRAP`), binds the `EnvelopingBoundaryLeaseV50`, and activates the **Pathway 4 Crisis Repair Sanctuary (`R0_GUEST`)** and **$R_0$ Zero-Telemetry Personal Slot** gates.
+2. **`AlphaThreeAxisEvolutionProcess`:** Runs the 10,000-tick Oasis (`Layer 1b`, `0x01`) canary, evaluates the 5-pillar fitness score $\mathcal{F}_{\mathrm{alpha}}$, coordinates **Stage II Right-to-Repair Hybrid Retrofits** (`ProofOfStewardshipRetrofitRecordV50`), and upgrades spatial/electrical envelopes.
+3. **`AlphaSixGateDecommissionProcess`:** Executes the 6-Gate Zero-E-Waste & Custody-Safe Termination Sequence (`GRACEFUL_SUNSET` or `CELLULAR_NODE_MERGER`).
+4. **`AlphaThreeTierCascadeAndRepairProcess`:** Compiles parametric blueprints through the **3-Tier Layer 4 BPMN Adaptation Cascade** (Tier 1 SI Parameter Scaling $\to$ Tier 2 Macro-Activity Substitution $\to$ Tier 3 True-Constraint Hard-Block decompiled to a Layer 6 Semantic Diff) and feeds field repairs (`LifecycleRepairIntent`) back into `collective:thermodynamicProof`.
+
+```mermaid
+flowchart TD
+    subgraph GENESIS["1. Dual-Domain Genesis (NodeGenesisIntent)"]
+        G1["Select Pathway A (Local Mesh Franchise)<br/>or Pathway B (Legacy HTML5 Beacon)"] --> G2["Bind EnvelopingBoundaryLeaseV50<br/>(8500/5000/3800 cB, 4.5 MW, 50 ug/m3)"]
+        G2 --> G3["Provision Domain A Workcells &<br/>Domain B Tool Library + 1500 bp R0 Stock"]
+        G3 --> G4["Open Pathway 4 Crisis Repair Sanctuary (R0_GUEST)<br/>& Off-Peak Zero-Telemetry PersonalSlotIntent"]
+    end
+
+    subgraph CASCADE["2. 3-Tier Layer 4 BPMN Adaptation Cascade & Repair Loop"]
+        C1["Pull Parametric BlueprintSpecification<br/>+ Localize Edge SI Units to 64-bit um"] --> C2{"Local Workcell Match?"}
+        C2 -- "Exact Match" --> C5["Execute Toolpath + Stage III<br/>Harmonic Bearing Watch (ug_rms)"]
+        C2 -- "Minor Tool Delta" --> C3["Tier 1: SI Parameter Scaling<br/>(Split pass depth um & scale feed um/s)"]
+        C3 --> C5
+        C2 -- "Missing Process Class" --> C4["Tier 2: Macro-Activity Substitution<br/>(Splice M6 bolted flange for laser weld)"]
+        C4 --> C5
+        C2 -- "Physical/Material Violation" --> C6["Tier 3: True-Constraint Hard-Block (<5 ms Halt)<br/>Decompile Upward to L6 Semantic Diff"]
+        C5 --> C7["Metrology Gate & Field Repair MTBF<br/>Update collective:thermodynamicProof"]
+    end
+
+    subgraph EVOLVE["3. 3-Axis Evolution (NodeEvolutionIntent)"]
+        E1["Propose Scale / Stage II-III Retrofit /<br/>Layer 7 Dependency Reduction"] --> E2["Run 10,000-Tick Oasis (Layer 1b) Canary<br/>Compute 5-Pillar Fitness F_alpha (bp)"]
+        E2 --> E3["Ratify under V_i(t) = 1 + R_i(t)<br/>Mint ProofOfStewardshipRetrofitRecordV50"]
+    end
+
+    subgraph DECOMM["4. 6-Gate Zero-E-Waste Decommission"]
+        D1["Gate 1: Recall Tool Custody Leases<br/>& Hand Over Open Sanctuary Repairs"] --> D2["Gate 2: Endow Machines, Tools & fBOM Stock<br/>to Peered Tool Library / CLT-TTC (0 E-Waste)"]
+        D2 --> D3["Gates 3-6: Pin Blueprints, Settle L3 BCC=0,<br/>Release Lease, Close L7 (Phi_t=0), Wipe KMS <100ms"]
+    end
+
+    GENESIS --> CASCADE --> EVOLVE --> DECOMM
+```
+
+---
+
+## 2. Executable Float-Free BPMN 2.0 XML Definitions
+
+### 2.1 Dual-Domain Node Genesis & Pathway 4 Repair Sanctuary Workflow (`AlphaDualDomainGenesisProcess`)
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL"
+             xmlns:collective="https://schema.collective.org/v5/bpmn"
+             id="Definitions_AlphaGenesis_v33"
+             targetNamespace="https://schema.collective.org/v5/alpha/bpmn">
+
+  <process id="AlphaDualDomainGenesisProcess" name="Scenario Alpha Dual-Domain Workshop &amp; Tool Library Genesis" isExecutable="true">
+    <extensionElements>
+      <collective:invariants floatAllowed="false" closedWorldVocab="true" r0SanctuaryFloorBp="1500" />
+    </extensionElements>
+
+    <startEvent id="Start_AlphaGenesis" name="Receive NodeGenesisIntent" />
+
+    <exclusiveGateway id="Gateway_SelectGenesisPathway" name="Genesis Pathway?" />
+    <sequenceFlow id="Flow_G01" sourceRef="Start_AlphaGenesis" targetRef="Gateway_SelectGenesisPathway" />
+
+    <serviceTask id="Task_PullLocalMeshFranchise" name="Pathway A: Pull Turnkey Workshop &amp; Tool Crib Franchise Package from Sovereign Libraries"
+                 collective:daemon="col-librariand" collective:timeoutMs="5000" />
+    <sequenceFlow id="Flow_G02A" sourceRef="Gateway_SelectGenesisPathway" targetRef="Task_PullLocalMeshFranchise">
+      <conditionExpression><![CDATA[${genesisPathway == 'LOCAL_MESH_SEED'}]]></conditionExpression>
+    </sequenceFlow>
+
+    <serviceTask id="Task_BootstrapFromLegacyBeacon" name="Pathway B: Serve HTML5 Workshop Lens via Genesis Beacon &amp; Flash Local DIN-Rail Appliance"
+                 collective:daemon="col-gatewayd" collective:timeoutMs="30000" />
+    <sequenceFlow id="Flow_G02B" sourceRef="Gateway_SelectGenesisPathway" targetRef="Task_BootstrapFromLegacyBeacon">
+      <conditionExpression><![CDATA[${genesisPathway == 'LEGACY_BEACON_BOOTSTRAP'}]]></conditionExpression>
+    </sequenceFlow>
+
+    <serviceTask id="Task_BindEnvelopingBoundaryLease" name="Bind EnvelopingBoundaryLeaseV50 (8500/5000/3800 cB, 4500000 mW, 50000 ng/m3)"
+                 collective:daemon="col-hypervisord" />
+    <sequenceFlow id="Flow_G03A" sourceRef="Task_PullLocalMeshFranchise" targetRef="Task_BindEnvelopingBoundaryLease" />
+    <sequenceFlow id="Flow_G03B" sourceRef="Task_BootstrapFromLegacyBeacon" targetRef="Task_BindEnvelopingBoundaryLease" />
+
+    <serviceTask id="Task_InitializeDomainAAndDomainB" name="Register Domain A Workcells (Stage II/III) &amp; Domain B Tool Library Catalog + 1500 bp R0 Stock Reserve"
+                 collective:daemon="col-commonsd" />
+    <sequenceFlow id="Flow_G04" sourceRef="Task_BindEnvelopingBoundaryLease" targetRef="Task_InitializeDomainAAndDomainB" />
+
+    <serviceTask id="Task_EnableSanctuaryAndZeroTelemetryR0" name="Activate Pathway 4 R0_GUEST Crisis Repair Intake &amp; Physical Camera/Mic Open-Circuit Relay for R0 Slots"
+                 collective:daemon="col-kmsd" />
+    <sequenceFlow id="Flow_G05" sourceRef="Task_InitializeDomainAAndDomainB" targetRef="Task_EnableSanctuaryAndZeroTelemetryR0" />
+
+    <endEvent id="End_AlphaGenesisComplete" name="Alpha Dual-Domain Node Live &amp; Autopoietic" />
+    <sequenceFlow id="Flow_G06" sourceRef="Task_EnableSanctuaryAndZeroTelemetryR0" targetRef="End_AlphaGenesisComplete" />
+  </process>
+</definitions>
+```
+
+---
+
+### 2.2 Three-Tier Layer 4 BPMN Adaptation Cascade & Substrate Drift Decompilation (`AlphaThreeTierCascadeProcess`)
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL"
+             xmlns:collective="https://schema.collective.org/v5/bpmn"
+             id="Definitions_AlphaThreeTierCascade_v33"
+             targetNamespace="https://schema.collective.org/v5/alpha/bpmn">
+
+  <process id="AlphaThreeTierCascadeProcess" name="3-Tier Layer 4 Parametric Blueprint Adaptation Cascade &amp; Substrate Drift Loop" isExecutable="true">
+    <extensionElements>
+      <collective:invariants floatAllowed="false" eStopMaxLatencyMs="5" />
+    </extensionElements>
+
+    <startEvent id="Start_FabricationOrRepair" name="Receive ArtifactFabricationIntent or LifecycleRepairIntent" />
+
+    <serviceTask id="Task_EdgeSILocalization" name="Apply Edge SI Localization Functor (Convert Imperial/Craft Vernacular to 64-Bit Integer um)"
+                 collective:daemon="col-gatewayd" />
+    <sequenceFlow id="Flow_C01" sourceRef="Start_FabricationOrRepair" targetRef="Task_EdgeSILocalization" />
+
+    <serviceTask id="Task_EvaluateWorkcellMatch" name="Compare BlueprintSpecification Against Installed Workcell Kinematic &amp; Power Envelope"
+                 collective:daemon="col-orchestratord" />
+    <sequenceFlow id="Flow_C02" sourceRef="Task_EdgeSILocalization" targetRef="Task_EvaluateWorkcellMatch" />
+
+    <exclusiveGateway id="Gateway_CascadeTier" name="Select Adaptation Tier" />
+    <sequenceFlow id="Flow_C03" sourceRef="Task_EvaluateWorkcellMatch" targetRef="Gateway_CascadeTier" />
+
+    <serviceTask id="Task_Tier1ParameterScaling" name="Tier 1: Scale SI Feed-Rate (um/s) &amp; Split Roughing Pass Depth (um) for Local Spindle Power (mW)"
+                 collective:daemon="col-orchestratord" />
+    <sequenceFlow id="Flow_C04_T1" sourceRef="Gateway_CascadeTier" targetRef="Task_Tier1ParameterScaling">
+      <conditionExpression><![CDATA[${cascadeTier == 'TIER_1_SI_PARAMETER_SCALING'}]]></conditionExpression>
+    </sequenceFlow>
+
+    <serviceTask id="Task_Tier2MacroSubstitution" name="Tier 2: Splice Equivalent Macro-Activity Sub-Workflow (e.g., M6 Bolted Flange for Laser Weld)"
+                 collective:daemon="col-orchestratord" />
+    <sequenceFlow id="Flow_C04_T2" sourceRef="Gateway_CascadeTier" targetRef="Task_Tier2MacroSubstitution">
+      <conditionExpression><![CDATA[${cascadeTier == 'TIER_2_MACRO_SUBSTITUTION'}]]></conditionExpression>
+    </sequenceFlow>
+
+    <serviceTask id="Task_Tier3HardBlockDecompile" name="Tier 3: True-Constraint Hard-Block -> Halt Workcell &amp; Decompile Anomaly into Layer 6 Semantic Diff"
+                 collective:daemon="col-commonsd" />
+    <sequenceFlow id="Flow_C04_T3" sourceRef="Gateway_CascadeTier" targetRef="Task_Tier3HardBlockDecompile">
+      <conditionExpression><![CDATA[${cascadeTier == 'TIER_3_TRUE_CONSTRAINT_HARD_BLOCK'}]]></conditionExpression>
+    </sequenceFlow>
+
+    <serviceTask id="Task_ExecuteWorkcellWithHarmonicWatch" name="Execute Toolpath Under Pillar II BBS+ Interlock &amp; Monitor Bearing Harmonic Vibration (ug_rms <= 1800000)"
+                 collective:daemon="col-plcd" />
+    <sequenceFlow id="Flow_C05_Direct" sourceRef="Gateway_CascadeTier" targetRef="Task_ExecuteWorkcellWithHarmonicWatch">
+      <conditionExpression><![CDATA[${cascadeTier == 'TIER_0_DIRECT_MATCH'}]]></conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="Flow_C05_T1" sourceRef="Task_Tier1ParameterScaling" targetRef="Task_ExecuteWorkcellWithHarmonicWatch" />
+    <sequenceFlow id="Flow_C05_T2" sourceRef="Task_Tier2MacroSubstitution" targetRef="Task_ExecuteWorkcellWithHarmonicWatch" />
+
+    <serviceTask id="Task_MetrologyGateAndThermodynamicProof" name="Verify Dimensional Tolerances (um) &amp; Append MTBF / Exergy Cost (J) to collective:thermodynamicProof"
+                 collective:daemon="col-commonsd" />
+    <sequenceFlow id="Flow_C06" sourceRef="Task_ExecuteWorkcellWithHarmonicWatch" targetRef="Task_MetrologyGateAndThermodynamicProof" />
+
+    <endEvent id="End_ArtifactVerified" name="Artifact Delivered &amp; Thermodynamic Proof Updated" />
+    <sequenceFlow id="Flow_C07" sourceRef="Task_MetrologyGateAndThermodynamicProof" targetRef="End_ArtifactVerified" />
+
+    <endEvent id="End_SemanticDiffEscalated" name="Tier 3 Semantic Diff Queued for Guild Ratification" />
+    <sequenceFlow id="Flow_C08" sourceRef="Task_Tier3HardBlockDecompile" targetRef="End_SemanticDiffEscalated" />
+  </process>
+</definitions>
+```
+
+---
+
+### 2.3 Three-Axis Node Evolution & Stage II/III Hardware Liberation Workflow (`AlphaThreeAxisEvolutionProcess`)
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL"
+             xmlns:collective="https://schema.collective.org/v5/bpmn"
+             id="Definitions_AlphaEvolution_v33"
+             targetNamespace="https://schema.collective.org/v5/alpha/bpmn">
+
+  <process id="AlphaThreeAxisEvolutionProcess" name="Scenario Alpha 3-Axis Evolution &amp; Stage II/III Hardware Liberation" isExecutable="true">
+    <startEvent id="Start_AlphaEvolution" name="Receive NodeEvolutionIntent" />
+
+    <serviceTask id="Task_RunOasis10kCanary" name="Simulate Proposed Workcell / Retrofit / Envelope Upgrade Across 10,000 Ticks in Oasis (Layer 1b, 0x01)"
+                 collective:daemon="col-oasisd" collective:ticks="10000" />
+    <sequenceFlow id="Flow_E01" sourceRef="Start_AlphaEvolution" targetRef="Task_RunOasis10kCanary" />
+
+    <serviceTask id="Task_ComputeFivePillarFitness" name="Compute 64-Bit Integer 5-Pillar Fitness F_alpha (S_tol, S_tool, S_circ, S_safety, S_sanc) &amp; Delta D_t"
+                 collective:daemon="col-councild" />
+    <sequenceFlow id="Flow_E02" sourceRef="Task_RunOasis10kCanary" targetRef="Task_ComputeFivePillarFitness" />
+
+    <exclusiveGateway id="Gateway_CheckFitnessAndQuorum" name="F_alpha Improved &amp; >= 6667 bp Guild Quorum?" />
+    <sequenceFlow id="Flow_E03" sourceRef="Task_ComputeFivePillarFitness" targetRef="Gateway_CheckFitnessAndQuorum" />
+
+    <serviceTask id="Task_ExecuteStage2RetrofitAndMintProof" name="Install Open RISC-V GRBL/LinuxCNC Retrofit Kit, Verify Harmonic Stream &amp; Mint ProofOfStewardshipRetrofitRecordV50"
+                 collective:daemon="col-commonsd" />
+    <sequenceFlow id="Flow_E04_Pass" sourceRef="Gateway_CheckFitnessAndQuorum" targetRef="Task_ExecuteStage2RetrofitAndMintProof">
+      <conditionExpression><![CDATA[${fitnessAfterBp >= fitnessBeforeBp && guildVoteYesBp >= 6667}]]></conditionExpression>
+    </sequenceFlow>
+
+    <endEvent id="End_EvolutionCommitted" name="Evolution Committed &amp; Apprentice Reputation R_i Incremented" />
+    <sequenceFlow id="Flow_E05" sourceRef="Task_ExecuteStage2RetrofitAndMintProof" targetRef="End_EvolutionCommitted" />
+
+    <endEvent id="End_EvolutionRejected" name="Evolution Halted: Failed Oasis Canary or Quorum" />
+    <sequenceFlow id="Flow_E04_Fail" sourceRef="Gateway_CheckFitnessAndQuorum" targetRef="End_EvolutionRejected">
+      <conditionExpression><![CDATA[${fitnessAfterBp < fitnessBeforeBp || guildVoteYesBp < 6667}]]></conditionExpression>
+    </sequenceFlow>
+  </process>
+</definitions>
+```
+
+---
+
+### 2.4 Six-Gate Zero-E-Waste & Custody-Safe Decommission Workflow (`AlphaSixGateDecommissionProcess`)
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL"
+             xmlns:collective="https://schema.collective.org/v5/bpmn"
+             id="Definitions_AlphaDecommission_v33"
+             targetNamespace="https://schema.collective.org/v5/alpha/bpmn">
+
+  <process id="AlphaSixGateDecommissionProcess" name="Scenario Alpha 6-Gate Zero-E-Waste &amp; Custody-Safe Node Decommission" isExecutable="true">
+    <startEvent id="Start_AlphaDecommission" name="Receive NodeDecommissionIntent (&gt;= 7500 bp Quorum)" />
+
+    <serviceTask id="Task_Gate1CustodyRecallAndRepairHandover" name="Gate 1: Recall All Checked-Out Domain B Portable Tools &amp; Hand Over Open Sanctuary Repairs"
+                 collective:daemon="col-commonsd" />
+    <sequenceFlow id="Flow_D01" sourceRef="Start_AlphaDecommission" targetRef="Task_Gate1CustodyRecallAndRepairHandover" />
+
+    <serviceTask id="Task_Gate2ZeroEWastePhysicalEndowment" name="Gate 2: Transfer All CNCs, Hand Tools &amp; Graded fBOM Stock to Peered Tool Library / CLT-TTC Trust (0 E-Waste)"
+                 collective:daemon="col-commonsd" />
+    <sequenceFlow id="Flow_D02" sourceRef="Task_Gate1CustodyRecallAndRepairHandover" targetRef="Task_Gate2ZeroEWastePhysicalEndowment" />
+
+    <serviceTask id="Task_Gate3ArchiveBlueprintsAndCredentials" name="Gate 3: Pin Local Blueprint Diffs &amp; Calibration Matrices to Sovereign Libraries + Export BBS+ Credentials"
+                 collective:daemon="col-librariand" />
+    <sequenceFlow id="Flow_D03" sourceRef="Task_Gate2ZeroEWastePhysicalEndowment" targetRef="Task_Gate3ArchiveBlueprintsAndCredentials" />
+
+    <serviceTask id="Task_Gate4SettleLayer3BccLedger" name="Gate 4: Settle Cross-Node Recursive BOM Treaties &amp; Tool-Wear Amortization to 0 BCC"
+                 collective:daemon="col-ledgerd" />
+    <sequenceFlow id="Flow_D04" sourceRef="Task_Gate3ArchiveBlueprintsAndCredentials" targetRef="Task_Gate4SettleLayer3BccLedger" />
+
+    <serviceTask id="Task_Gate5ReleaseEnvelopingLease" name="Gate 5: De-Energize 240V/480V Contactors, Verify Zero Dust/Chemical Hazard &amp; Release EnvelopingBoundaryLeaseV50"
+                 collective:daemon="col-hypervisord" />
+    <sequenceFlow id="Flow_D05" sourceRef="Task_Gate4SettleLayer3BccLedger" targetRef="Task_Gate5ReleaseEnvelopingLease" />
+
+    <serviceTask id="Task_Gate6TeardownLayer7AndZeroizeKms" name="Gate 6: Close Layer 7 Supply Tunnels (Phi_t = 0) &amp; Zeroize col-kmsd Hardware Enclave Keys (&lt; 100 ms)"
+                 collective:daemon="col-kmsd" collective:maxLatencyMs="100" />
+    <sequenceFlow id="Flow_D06" sourceRef="Task_Gate5ReleaseEnvelopingLease" targetRef="Task_Gate6TeardownLayer7AndZeroizeKms" />
+
+    <endEvent id="End_AlphaDecommissioned" name="Alpha Workshop &amp; Tool Library Cleanly Decommissioned" />
+    <sequenceFlow id="Flow_D07" sourceRef="Task_Gate6TeardownLayer7AndZeroizeKms" targetRef="End_AlphaDecommissioned" />
+  </process>
+</definitions>
+```
+
+---
+
+### 2.5 Blueprint-as-Workflow: Executable Recursive Multi-Modal Composite Fabrication BPMN (`AlphaRecursiveCompositeBlueprintProcess`)
+
+In Scenario Alpha, a `BlueprintSpecification` is itself an executable, recursively composable Layer 4 BPMN 2.0 workflow paired with content-addressed **Visual Artifacts** (`glTF` 3D exploded views, `STEP` B-Rep CAD, `SVG` 2D timber/sheet nesting layouts, and 1-bit E-Ink assembly guides). The workflow below demonstrates how a parent composite assembly recursively combines **3D-printed polymer parts** (extruded from a `RAW_FEEDSTOCK` filament spool), **wood-cut components** (dynamically short-circuiting the rough-sawing stage when a `DEVELOPED_INTERMEDIATE` pre-cut wood blank is already in Domain B's Material Stock Crib, or re-cataloging usable offcut remnants when cutting raw planks), and **machined/welded metal parts**, while verifying **crib storage volume (`cm^3`)** and **transport mass (`mg`)** at every boundary:
+
+```mermaid
+flowchart TD
+    Start["Receive ArtifactFabricationIntent + VisualArtifactBundleV50<br/>(glTF 3D Exploded View, STEP CAD, SVG Nesting Map, E-Ink Card)"] --> GateStorage{"Crib Storage Volume Gate:<br/>stagedVolumeCm3 <= freeRackVolumeCm3?"}
+    GateStorage -- "Yes (4,890 <= 142,000 cm^3)" --> ForkParallel["Parallel Fork: Recursive Multi-Modal Composition"]
+
+    subgraph B1["Branch 1: ADDITIVE_3D_POLYMER (cell-3dprint-voron-01)"]
+        P1["Pull RAW_FEEDSTOCK Filament Spool (drybox-09, 2,400 cm^3)<br/>Consume 340,000 mg (112,500,000 um) PETG-CF"] --> P2["Tag DEVELOPED_INTERMEDIATE Pivot Housing<br/>(storageVolumeCm3: 720, transportMassMg: 340,000)"]
+    end
+
+    subgraph B2["Branch 2: TIMBER_JOINERY_WOOD (cell-cnc-gantry-01)"]
+        W0{"DEVELOPED_INTERMEDIATE<br/>Pre-Cut Wood Blank in Crib?"}
+        W0 -- "Yes (precut-eucalyptus-40x60x850)" --> W2["Bypass Rip-Saw & 4-Side Planer!<br/>Execute CNC Kigumi Mortise Joinery"]
+        W0 -- "No (Pull RAW_FEEDSTOCK Plank)" --> W1["Rip-Saw & Plane Raw Timber Plank<br/>Using 2D SVG Nesting Map"] --> W2
+        W2 --> W3["Auto-Catalog 140 mm Usable Offcut Remnant<br/>as DEVELOPED_INTERMEDIATE (336 cm^3, 280,000 mg)"]
+    end
+
+    subgraph B3["Branch 3: CNC_METALWORKING (cell-lathe-mill-02)"]
+        M1["Pull RAW_FEEDSTOCK 6061-T6 Bar (38,100 um OD)<br/>Turn Bearing Sleeve & Cut Steel Gusset (520,000 mg)"]
+    end
+
+    ForkParallel --> P1
+    ForkParallel --> W0
+    ForkParallel --> M1
+
+    P2 --> JoinParallel["Parallel Join: Multi-Material Convergence"]
+    W3 --> JoinParallel
+    M1 --> JoinParallel
+
+    JoinParallel --> Assembly["Composite Joinery & Metrology Gate (Guided by E-Ink Visual Card)<br/>Combine 3D-Printed Housing + Pre-Cut Wood Strut + Metal Sleeve"]
+    Assembly --> Logistics["Tag FINISHED_DURABLE_ARTIFACT (3,600 cm^3, 2,150,000 mg)<br/>Bind Scenario Beta Cargo-Bike Euro-Tote (<= 45,000,000 mg)"]
+```
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL"
+             xmlns:collective="https://schema.collective.org/v5/bpmn"
+             id="Definitions_AlphaRecursiveCompositeBlueprint_v33"
+             targetNamespace="https://schema.collective.org/v5/alpha/bpmn">
+
+  <process id="AlphaRecursiveCompositeBlueprintProcess" name="Blueprint-as-Workflow: Recursive Multi-Modal Composite Fabrication (3D Polymer + Pre-Cut Wood + Metal)" isExecutable="true">
+    <extensionElements>
+      <collective:invariants floatAllowed="false" enforceCribStorageVolumeGate="true" autoCatalogOffcuts="true" />
+      <collective:visualArtifacts
+          gltfExplodedViewCid="urn:cid:bafybeigltftrikebraceexplodedv50"
+          stepCadGeometryCid="urn:cid:bafybeisteptrikebracebrepv50"
+          svgNestingLayoutCid="urn:cid:bafybeisvgtimbernestingsheetv50"
+          eInkAssemblyCardCid="urn:cid:bafkreieink1bitassemblycardv50" />
+    </extensionElements>
+
+    <startEvent id="Start_CompositeBlueprint" name="Receive ArtifactFabricationIntent with RecursiveCompositeNodeV50 Tree" />
+
+    <serviceTask id="Task_VerifyCribStorageAndRackVolume" name="Verify Crib Rack Storage Capacity (stagedInputStorageVolumeCm3 &lt;= cribAvailableFreeRackVolumeCm3)"
+                 collective:daemon="col-commonsd" />
+    <sequenceFlow id="Flow_RB01" sourceRef="Start_CompositeBlueprint" targetRef="Task_VerifyCribStorageAndRackVolume" />
+
+    <parallelGateway id="Gateway_ForkMultiModalBranches" name="Fork Parallel Multi-Modal Sub-Workflows" />
+    <sequenceFlow id="Flow_RB02" sourceRef="Task_VerifyCribStorageAndRackVolume" targetRef="Gateway_ForkMultiModalBranches" />
+
+    <!-- Branch 1: Additive 3D Polymer from Filament Spool (RAW_FEEDSTOCK -> DEVELOPED_INTERMEDIATE) -->
+    <serviceTask id="Task_Branch1_3DPrintPolymerFromSpool" name="Branch 1 (cell-3dprint-voron-01): Extrude 340000 mg (112500000 um) PETG-CF from Dry-Box Spool (2400 cm3) &amp; Tag Intermediate (720 cm3)"
+                 collective:daemon="col-plcd" />
+    <sequenceFlow id="Flow_RB03_B1" sourceRef="Gateway_ForkMultiModalBranches" targetRef="Task_Branch1_3DPrintPolymerFromSpool" />
+
+    <!-- Branch 2: Timber Joinery with Pre-Cut DEVELOPED_INTERMEDIATE Short-Circuit & Offcut Re-Cataloging -->
+    <exclusiveGateway id="Gateway_CheckPreCutDevelopedWood" name="Pre-Cut DEVELOPED_INTERMEDIATE Wood Blank in Crib?" />
+    <sequenceFlow id="Flow_RB03_B2" sourceRef="Gateway_ForkMultiModalBranches" targetRef="Gateway_CheckPreCutDevelopedWood" />
+
+    <serviceTask id="Task_RipSawAndPlaneRawTimber" name="Pull RAW_FEEDSTOCK Timber Plank &amp; Execute Rip-Saw + 4-Side Planer per 2D SVG Nesting Map"
+                 collective:daemon="col-plcd" />
+    <sequenceFlow id="Flow_RB04_RawWood" sourceRef="Gateway_CheckPreCutDevelopedWood" targetRef="Task_RipSawAndPlaneRawTimber">
+      <conditionExpression><![CDATA[${materialMaturityState == 'RAW_FEEDSTOCK'}]]></conditionExpression>
+    </sequenceFlow>
+
+    <serviceTask id="Task_MillingKigumiWoodJoinery" name="Branch 2 (cell-cnc-gantry-01): Mill Kigumi Mortises on Pre-Cut Wood Blank (2040 cm3, 1680000 mg) &amp; Re-Catalog 140mm Offcut Remnant (336 cm3, 280000 mg)"
+                 collective:daemon="col-plcd" />
+    <sequenceFlow id="Flow_RB04_PreCutBypass" sourceRef="Gateway_CheckPreCutDevelopedWood" targetRef="Task_MillingKigumiWoodJoinery">
+      <conditionExpression><![CDATA[${materialMaturityState == 'DEVELOPED_INTERMEDIATE'}]]></conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="Flow_RB05_FromRaw" sourceRef="Task_RipSawAndPlaneRawTimber" targetRef="Task_MillingKigumiWoodJoinery" />
+
+    <!-- Branch 3: CNC Metalworking from Bar/Sheet Stock -->
+    <serviceTask id="Task_Branch3_MachineMetalSleeveAndGusset" name="Branch 3 (cell-lathe-mill-02): Turn 6061-T6 Aluminum Bearing Sleeve (38100 um OD, 520000 mg, 450 cm3) &amp; Re-Catalog Bar Remnant"
+                 collective:daemon="col-plcd" />
+    <sequenceFlow id="Flow_RB03_B3" sourceRef="Gateway_ForkMultiModalBranches" targetRef="Task_Branch3_MachineMetalSleeveAndGusset" />
+
+    <!-- Convergence: Multi-Material Composite Joinery, Metrology & Scenario Beta Transport Binding -->
+    <parallelGateway id="Gateway_JoinMultiModalBranches" name="Join Multi-Modal Intermediate Components" />
+    <sequenceFlow id="Flow_RB06_B1" sourceRef="Task_Branch1_3DPrintPolymerFromSpool" targetRef="Gateway_JoinMultiModalBranches" />
+    <sequenceFlow id="Flow_RB06_B2" sourceRef="Task_MillingKigumiWoodJoinery" targetRef="Gateway_JoinMultiModalBranches" />
+    <sequenceFlow id="Flow_RB06_B3" sourceRef="Task_Branch3_MachineMetalSleeveAndGusset" targetRef="Gateway_JoinMultiModalBranches" />
+
+    <serviceTask id="Task_CompositeAssemblyAndMetrology" name="Assemble 3D-Printed Housing + Pre-Cut Wood Strut + Metal Sleeve per E-Ink Visual Card &amp; Verify Metrology Gate"
+                 collective:daemon="col-commonsd" />
+    <sequenceFlow id="Flow_RB07" sourceRef="Gateway_JoinMultiModalBranches" targetRef="Task_CompositeAssemblyAndMetrology" />
+
+    <serviceTask id="Task_BindStorageAndScenarioBetaTransit" name="Tag FINISHED_DURABLE_ARTIFACT (storageVolumeCm3: 3600, transportMassMg: 2150000) &amp; Queue Scenario Beta CARGO_BIKE_EURO_TOTE_45KG"
+                 collective:daemon="col-orchestratord" />
+    <sequenceFlow id="Flow_RB08" sourceRef="Task_CompositeAssemblyAndMetrology" targetRef="Task_BindStorageAndScenarioBetaTransit" />
+
+    <endEvent id="End_CompositeArtifactReady" name="Multi-Material Composite Artifact Staged for Delivery" />
+    <sequenceFlow id="Flow_RB09" sourceRef="Task_BindStorageAndScenarioBetaTransit" targetRef="End_CompositeArtifactReady" />
+  </process>
+</definitions>
+```

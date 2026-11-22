@@ -1,0 +1,323 @@
+# Módulo 01: Identidades Semânticas, Credenciais & O Ciclo Ontológico de 6 Estágios (`SCN-ALPHA-FAB`)
+
+* **Cenário:** Cenário Alfa — Fabricação Convivial, Plantas Paramétricas, Reparo de Ciclo Completo & A Biblioteca de Ferramentas (`SCN-ALPHA-FAB`)
+* **Índice Principal:** [bra/detailed/README.md](./README.md) · [README Principal PT-BR](../README.md) · [English Version](../../detailed/01_identities_and_ontologies.md)
+
+---
+
+## 1. Identidades Criptográficas & Âncoras de Confiança nos Dois Domínios Acoplados
+
+O Cenário Alfa separa as identidades de hardware e instalações das credenciais humanas de ofício e dos tíquetes de conhecimento-zero para visitantes, garantindo que os intertravamentos de segurança `NR-12` sejam criptograficamente infalsificáveis enquanto a criatividade pessoal ($R_0$) e o acolhimento no santuário de reparo emergencial (`R0_GUEST`) permanecem totalmente livres de vigilância.
+
+| Classe de Identidade | Identificador / Formato | Domínio Vinculado & Propósito Criptográfico |
+| :--- | :--- | :--- |
+| **1. Identidade do Nó Domínio A (`AlphaFabShopNode`)** | `did:collective:node:alpha-fab-shop:<bacia>-<baia-id>` (enclave de hardware `Ed25519` + `X25519` no `col-kmsd`) | Assina anúncios de capacidade de células de trabalho, tratados recursivos de submontagem `DAG BOM` (`Cenário Eta`), provas de conformidade do Portão de Metrologia e **Certificados de Retrofit Direito-ao-Reparo de Estágio II** (`ProofOfStewardshipRetrofitRecordV50`). |
+| **2. Identidade do Nó Domínio B (`AlphaToolLibraryNode`)** | `did:collective:node:alpha-tool-lib:<bacia>-<almox-id>` (`Ed25519` + par de chaves do leitor local NFC/UHF-RFID) | Assina termos de custódia em comodato de ferramentas portáteis (`ToolCustodyLeaseV50`), registros diagnósticos do Café de Reparo, recibos de estoque de desmonte circular (`fBOM`) e tokens de abertura para horários criativos $R_0$ (`PersonalSlotIntent`). |
+| **3. Identidade da Célula de Trabalho & Controladora de Máquina** | `did:collective:hw:alpha-cell:<classe-maquina>-<serial-cid>` (vinculado à MCU aberta RISC-V `GRBL`/`LinuxCNC` ou CLP em trilho DIN na `VLAN 20`) | Autentica telemetria em tempo real de fuso/solda na Camada 2, status de parada de emergência `< 5 ms`, acionamento de relés de trava e fluxos contínuos de desgaste harmônico de rolamentos no Estágio III (`BearingHarmonicTelemetryV50`). |
+| **4. Identidade de Ofício de Guardião & Aprendiz (`N_s`)** | `did:peer:4z...` (DID pseudônimo par-a-par) + credenciais `BBS+` de divulgação seletiva do **Pilar II (`collective:WorkCapabilityMatrix`, `Cenário Capa`)** | Comprova competência de segurança por classe de máquina (`TIER_1_APPRENTICE_TETHER`, `TIER_2_SOLO_OPERATOR`, `TIER_3_MASTER_RETROFIT_STEWARD`) ao intertravamento da bancada sem revelar a identidade global do operador nos logs públicos; ancora o peso de voto $V_i(t) = 1 + R_i(t)$ no Livro-Contábil. |
+| **5. Tomador de Ferramentas da Comunidade (`N_p`)** | Apresentação `BBS+` não-vinculável de `ToolLibraryMemberCredentialV50` | Desbloqueia ferramentas portáteis de Nível 1/Nível 2 no Almoxarifado da Biblioteca de Ferramentas (Domínio B) sob compromisso criptográfico de custódia em comodato (`ToolCustodyLeaseV50`) sem criar um dossiê central de vigilância sobre reformas domésticas. |
+| **6. Tíquete Via 4 de Santuário de Reparo Emergencial & Fabricação Assistiva (`R0_GUEST`)** | `urn:collective:ephemeral:alpha-repair-sanctuary:<nonce-cego-24h>` (`AnonymousRepairSanctuaryTicketV50`) | Emitido com **zero documento, zero reputação ($R_i = 0$) e zero cobrança** a qualquer não-membro, vizinho desabrigado ou refugiado climático que precise de conserto urgente de equipamentos de mobilidade (cadeiras de rodas, muletas, próteses), carrinhos de bebê, óculos, fogareiros ou ferragens de abrigo. |
+
+---
+
+## 2. Credenciais de Capacidade do Pilar II & Integração via Retrofits Estágio II (`Cenário Capa`)
+
+Para evitar que o guardião principal da oficina vire um fiscal sobrecarregado (`Cenário Sigma`) e, ao mesmo tempo, garantir que ninguém opere um fuso CNC de alta rotação, serra circular de bancada ou solda TIG sem habilitação verificada (`NR-12`), o Cenário Alfa vincula a energização das máquinas diretamente ao **Pilar II (`collective:WorkCapabilityMatrix`)** da Camada 5:
+
+1. **Nível 0 — Ferramentas Manuais Seguras & Bancada Diagnóstica do Café de Reparo (`TIER_0_OPEN_BENCH`):**
+   * *Ferramentas:* Chaves de fenda, chaves combinadas, multímetros, fontes de bancada 5V/12V, lupas ópticas, costura pesada, espátulas de bicicleta.
+   * *Requisito:* Aberto a todos os moradores ($N_p$) e visitantes `R0_GUEST` após leitura/áudio de segurança de 3 minutos na placa E-Ink da bancada.
+2. **Nível 1 — Vínculo Aprendiz-Mentor em Dupla Chave (`TIER_1_APPRENTICE_TETHER`):**
+   * *Ferramentas:* Impressoras 3D, cortadoras a laser, furadeiras de coluna, estações de solda eletrônica/retrabalho, furadeiras/serras tico-tico portáteis e **montagem de Kits de Retrofit Híbrido Direito-ao-Reparo de Estágio II**.
+   * *Requisito:* Exige aproximação simultânea da credencial `BBS+` do aprendiz e da chave física/token NFC de um mentor `TIER_2+`.
+   * *Conquista de Reputação a partir do Zero ($R_i(0) = 0$):* Concluir um **Retrofit Híbrido Direito-ao-Reparo de Estágio II** supervisionado (substituindo a placa proprietária bloqueada por nuvem de um eletrodoméstico ou CNC por uma controladora aberta RISC-V `GRBL`/`LinuxCNC` com sensor harmônico) emite um `ProofOfStewardshipRetrofitRecordV50` no Livro-Contábil, concedendo ao recém-chegado seu $+\Delta R_i(t)$ inicial (`+250 bp` a `+500 bp`) em `alpha_fabrication`.
+3. **Nível 2 — Operador Autônomo Solo & Artífice Fora de Pico em $R_0$ (`TIER_2_SOLO_OPERATOR`):**
+   * *Ferramentas:* Routers e fresadoras CNC de 3 e 4 eixos, serra esquadrejadeira, desempenadeira, torno mecânico, solda MIG/TIG.
+   * *Requisito:* Conquistado via verificação prática de metrologia e parada de emergência do `Cenário Capa` assinada por dois guardiões `TIER_3`. Concede ativação solo de máquina e direito de agendar sessões criativas fora de pico `PersonalSlotIntent` em $R_0$ (`0` telemetria de peça).
+4. **Nível 3 — Mestre Torneiro, Calibrador Metrológico & Arquiteto de Retrofit (`TIER_3_MASTER_RETROFIT_STEWARD`):**
+   * *Ferramentas:* Centros de usinagem 5 eixos, bancadas de teste de inversores de alta tensão/bobinagem de motores, gabaritos de calibração cinemática a laser e gravação de firmware de CLPs de segurança da Camada 2.
+   * *Requisito:* Assinatura dupla mais durabilidade empírica demonstrada em $\ge 20$ ciclos verificados em campo via `collective:thermodynamicProof`.
+
+---
+
+## 3. O Ciclo de Vida Operacional de 6 Estágios das Intenções Semânticas, Plantas Paramétricas & Ontologias
+
+Complementando as provas algébricas formais da **Fundação Semântica Uniforme** no Volume Complementar da Camada 6 ([doc/book_layer6/chapters/02_uniform_semantic_foundation.tex](../../../../../doc/book_layer6/chapters/02_uniform_semantic_foundation.tex)), o Cenário Alfa operacionaliza o ciclo de vida dos significados de ofício, plantas paramétricas e ontologias de máquinas através de seis estágios determinísticos:
+
+```mermaid
+flowchart TD
+    S1["Estágio 1: Emergência Vernacular de Ofício em G_dialect^(k)<br/>('tubo galvanizado 1,5 pol', 'caibro eucalipto 5x6', 'ajuste 608ZZ')"]
+    S2["Estágio 2: Funtor de Localização SI na Borda & Vinculação QUDT / SHACL<br/>(38.100 um DE, -15 um interferência, inteiros SI de 64 bits)"]
+    S3["Estágio 3: Fronteira @vocab: null, Cascata L4 em 3 Níveis & Canário Oásis 10.000 Ticks<br/>(Nível 1 escalonamento de avanço, Nível 2 flange parafusado M6)"]
+    S4["Estágio 4: Ratificação da Guilda V_i(t) = 1 + R_i(t) & Veto Ético do Comum<br/>(Context_CID offline fixado nas Três Bibliotecas Soberanas)"]
+    S5["Estágio 5: Compilação G-Code/BPMN & Equilíbrio Dormente<br/>(Deriva de Substrato Ascendente: Parada Dura Nível 3 -> Diff Semântico L6)"]
+    S6["Estágio 6: Seleção Termodinâmica Estigmérgica & Aliasing @context<br/>(MTBF empírico + lambda_ERC atualizam collective:thermodynamicProof)"]
+
+    S1 --> S2 --> S3 --> S4 --> S5 --> S6
+    S5 -- "Parada Dura de Restrição Física Nível 3 (Diff Semântico)" --> S2
+    S6 -- "Retroalimentação de Falhas do Café de Reparo" --> S1
+```
+
+### Mecânica de Engenharia Estágio por Estágio
+1. **Estágio 1 — Emergência Vernacular de Ofício em $G_{\mathrm{dialect}}^{(k)}$:**
+   * Marceneiros, serralheiros e voluntários do Café de Reparo falam nos dialetos regionais de bancada: polegadas fracionárias (`"chapa compensada naval de 3/4 pol"`, `"barra roscada 3/8"`), bitolas de fio ou medidas tradicionais brasileiras (`"caibro de eucalipto citriodora 5x6 cm"`, `"chapa #16 de aço carbono"`).
+2. **Estágio 2 — Funtor de Localização SI na Borda & Vinculação QUDT / W3C `SHACL`:**
+   * Antes de ingressar no armazenamento canônico da Camada 6 ou na orquestração da Camada 4, *A Oficina* aplica o **Funtor Determinístico de Localização SI na Borda**:
+     * `"1,5 polegadas"` $\to$ `38100` (`unit: "um"`, micrômetros)
+     * `"compensado 3/4 pol"` $\to$ `19050` (`unit: "um"`)
+     * `"fuso a 18.000 RPM"` $\to$ `1884955` (`unit: "mrad_s"`) ou `300` (`unit: "Hz"`)
+     * `"pico de 4,5 kW"` $\to$ `4500000` (`unit: "mW"`)
+     * `"limite de ruído de 85,0 dBA"` $\to$ `8500` (`unit: "cB"`)
+3. **Estágio 3 — Validação de Mundo Fechado `@vocab: null` & Canário de 10.000 Ticks no Oásis (`Camada 1b`):**
+   * O `col-gatewayd` rejeita propriedades não declaradas (`@vocab: null`), impõe `floats == []` e submete grafos `BlueprintSpecification` novos ou modificados a uma simulação de 10.000 ticks no **Oásis (`Camada 1b`, `0x01`)**.
+   * O canário Oásis testa a planta contra a **Cascata de Adaptação BPMN de 3 Níveis da Camada 4**: verificando que o **Nível 1: Escalonamento de Parâmetros SI** (ajuste da velocidade de avanço `um_s` e profundidade de passe `um` para uma CNC de bancada menor de 2,2 kW) e o **Nível 2: Substituição de Macro-Atividade** (substituir solda TIG por um subfluxo de flange parafusado `M6`) preservam a integridade estrutural da peça.
+4. **Estágio 4 — Ratificação pela Guilda ($V_i(t) = 1 + R_i(t)$), Veto Ético de Design & Fixação Offline do `Context_CID`:**
+   * Os guardiões de ofício ativos ($N_s$) votam a ratificação da planta ou esquema ontológico sob $V_{i,\mathrm{bp}}(t) = 10.000 + R_{i,\mathrm{bp}}(t)$ no Livro-Contábil.
+   * Simultaneamente, a **Câmara do Comum do bairro ($N_p$, 1-pessoa-1-voto)** dispõe de uma janela de 72 horas para exercer seu **Veto Ético Constitucional de Design** contra componentes de armas, hardware de vigilância oculta ou produtos com obsolescência programada.
+   * Após a ratificação, o esquema é canonicalizado via `RDFC-1.0` (`URDNA2015`) e fixado nas Três Bibliotecas Soberanas sob um `Context_CID` imutável.
+5. **Estágio 5 — Compilação Descendente, Equilíbrio Dormente ("A Assíntota $\TeX$") & Descompilação Ascendente de Deriva de Substrato:**
+   * Plantas maduras entram em **Equilíbrio Dormente**: mesmo que a autoria ativa $\dot{r}_i(\tau) \to 0$ por anos porque um cubo de roda de cadeira de rodas ou encaixe Kigumi de telhado já atingiu a forma ideal, o piso cívico não-decrescente $B = 1$ ($10.000\,\mathrm{bp}$) protege o repositório contra captura hostil por conta única (`CCI-2`).
+   * Inversamente, se uma célula de trabalho encontrar uma **Parada Dura de Restrição Física Real de Nível 3** durante a usinagem física (ex.: a densidade de um lote de eucalipto citriodora recuperado causa vibração harmônica no rolamento do fuso $> 2.500.000\,\mu\mathrm{g}_{\mathrm{rms}}$, ou uma máquina de Estágio I apresenta uma revisão de placa OEM não documentada), a Camada 2 freia o fuso em `< 5 ms` e a Camada 4 descompila a anomalia física de volta para a Camada 6 como um **Diff Semântico** estruturado propondo ajuste de passe ou avanço.
+6. **Estágio 6 — Seleção Termodinâmica Estigmérgica & Depreciação `@context` Sem Quebra:**
+   * Cada reparo concluído (`LifecycleRepairIntent`) anexa o tempo médio entre falhas observado (`observed_mtbf_s`) e o custo exergético incorporado (`exergy_cost_j`) à cadeia `collective:thermodynamicProof` da planta. Projetos frágeis perdem posição nas buscas das Bibliotecas Soberanas sem necessidade de censura central, enquanto termos ontológicos antigos são mapeados por *aliases* `@context` retrocompatíveis.
+
+---
+
+## 3.5 Ontologia de Estoque de Material Consumido (`MaterialStockLotV50`), Envelopes de Armazenamento/Transporte & Plantas como Fluxos BPMN Multimateriais Recursivos
+
+Para garantir que as plantas paramétricas estejam fisicamente ancoradas no inventário do chão de oficina, na logística e no ofício multimaterial, o Cenário Alfa define três classes ontológicas interligadas dentro de `urn:cid:bafkreialpha33contextv50`:
+
+1. **Estoque de Material Consumido & Estado de Maturidade (`alpha:MaterialStockLotV50`):**
+   * Cada lote de insumo ou peça intermediária no Almoxarifado de Estoque Material (Domínio B) é modelado no Livro-Contábil como um nó `MaterialStockLotV50` distinto com quatro descritores físicos obrigatórios em inteiros SI de 64 bits:
+     * **Estado de Maturidade do Material (`alpha:materialMaturityState`):**
+       * `"RAW_FEEDSTOCK"` — Matéria-prima bruta ou contínua não processada: carretéis de filamento para impressão 3D (ex.: carretel 1,75 mm PETG-CF de `1.000.000 mg` / `1,0 kg` rastreado por massa restante em `mg` e comprimento linear em `um`), pranchas brutas de madeira de manejo (`Eucalyptus`, bracatinga, compensado naval), barras brutas de alumínio 6061-T6 ou chapas cobreadas FR4 virgens.
+       * `"DEVELOPED_INTERMEDIATE"` — Insumo previamente beneficiado, aparelhado ou pré-cortado pronto para operações secundárias: ex.: **bloco/caibro de madeira já aparelhado e pré-cortado** (`40.000 x 60.000 x 850.000 um`), cantoneira de aço cortada a laser, suporte polimérico pré-impresso ou uma **sobra/retalho aproveitável** recatalogada automaticamente no almoxarifado quando uma prancha ou barra `RAW_FEEDSTOCK` é serrada.
+       * `"COMPOSITE_SUBASSEMBLY"` — Submontagem intermediária multimaterial que combina componentes heterogêneos (ex.: bloco de mancal impresso em 3D em PETG-CF prensado com bucha de alumínio torneada e parafusado a uma travessa de madeira pré-cortada).
+       * `"FINISHED_DURABLE_ARTIFACT"` — O produto final aprovado no Portão de Metrologia e pronto para uso ou entrega.
+     * **Espaço de Armazenamento, Caixa Delimitadora & Classe de Estante (`alpha:storageVolumeCm3`, `alpha:boundingBoxXUm/YUm/ZUm`, `alpha:rackSlotClass`):**
+       * Codifica o envelope 3D exato (`um`), o volume ocupado de armazenamento (`cm^3`), o teto ambiental de umidade (`alpha:humidityCeilingRhBp`, ex.: `1500 bp` / $15\%$ UR dentro de um carrossel selado `DRYBOX_FILAMENT_CAROUSEL` para carretéis higroscópicos de PETG/PA-CF, ou `5500 bp` UR em estante `CANTILEVER_TIMBER_RACK` para madeira seca em estufa) e a classe de posição (`EURO_TOTE_400X300`, `VERTICAL_SHEET_A_FRAME`, `SMALL_PARTS_DRAWER`).
+       * O `col-orchestratord` aplica um **Portão Duro de Capacidade Volumétrica do Almoxarifado**: nenhum lote de fabricação pode ser separado se a soma de `storageVolumeCm3` exceder o volume livre das estantes.
+     * **Peso de Transporte & Vinculação de Contêiner Logístico (`alpha:transportMassMg`, `alpha:transitContainerClass`):**
+       * Registra a massa bruta de transporte (`mg`, incluindo tara do carretel ou berço de proteção) para que, sempre que uma montagem recursiva movimentar peças intermediárias entre baias ou entre oficinas comunitárias pareadas, a Camada 4 vincule automaticamente a transferência às classes logísticas do `Cenário Beta` (`SCN-BETA-TRANSIT`): `BACKPACK_COURIER_5KG` ($\le 5.000.000\,\mathrm{mg}$), `CARGO_BIKE_EURO_TOTE_45KG` ($\le 45.000.000\,\mathrm{mg}$) ou `FLATBED_TRAILER_PALLET` ($> 45.000.000\,\mathrm{mg}$).
+
+2. **Plantas como Fluxos de Trabalho BPMN 2.0 Executáveis (`alpha:BlueprintExecutionWorkflowV50`) + Artefatos Visuais (`alpha:VisualArtifactBundleV50`):**
+   * Toda `BlueprintSpecification` é diretamente executável como um processo BPMN 2.0 na Camada 4 (`alpha:executableBpmnProcessId`) pareado com um pacote `VisualArtifactBundleV50` endereçado por conteúdo:
+     * `alpha:gltfExplodedViewCid`: Malha 3D interativa de montagem explodida renderizada n'*A Oficina*.
+     * `alpha:stepCadGeometryCid`: Geometria paramétrica exata (`B-Rep`) para geração de trajetórias CAM.
+     * `alpha:svgNestingLayoutCid`: Mapa 2D de plano de corte e aproveitamento otimizado de serra (`kerf`) para pranchas de madeira e chapas metálicas (destacando tanto as peças cortadas quanto a zona de sobra/retalho reutilizável).
+     * `alpha:eInkAssemblyCardCid`: Diagrama visual de montagem em alto contraste (1-bit) enviado à placa E-Ink de 4,2 polegadas da bancada.
+
+3. **Composição Recursiva Multimodal (`alpha:RecursiveCompositeNodeV50`):**
+   * Mesmo quando um artífice cria uma planta sem escrever XML BPMN manualmente, *A Oficina* compila uma árvore recursiva de objetos `RecursiveCompositeNodeV50` em um DAG BPMN executável. Cada nó composto pode combinar recursivamente:
+     * **Sub-Nós Poliméricos Impressos em 3D (`ADDITIVE_3D_POLYMER`):** Consumindo carretéis de filamento `RAW_FEEDSTOCK` (`mg`, `um`).
+     * **Sub-Nós de Madeira Recortada (`TIMBER_JOINERY_WOOD`):** Consultando dinamicamente o almoxarifado primeiro em busca de uma **peça de madeira já pré-cortada** (`DEVELOPED_INTERMEDIATE`, pulando o subfluxo de serra bruta quando encontrada) ou cortando a partir de prancha `RAW_FEEDSTOCK` e recatalogando a sobra.
+     * **Sub-Nós Metálicos Usinados / Soldados (`CNC_METALWORKING`):** Torneando/fresando eixos, alojamentos de rolamento ou chapas a partir de barras/chapas recuperadas.
+     * **Convergência de Montagem Composta (`MULTI_MATERIAL_COMPOSITE_ASSEMBLY`):** Unindo as peças impressas em 3D, os componentes de madeira recortada e as peças metálicas via ajustes interferentes, cunhas Kigumi ou fixadores ISO `M6`/`M8` em uma submontagem de ordem superior ou produto final.
+
+---
+
+## 4. `@context` JSON-LD Offline & Formas W3C `SHACL` (`SCN-ALPHA-FAB`)
+
+### 4.1 `@context` JSON-LD Offline Endereçado por Conteúdo (`urn:cid:bafkreialpha33contextv50`)
+```json
+{
+  "@context": {
+    "@version": 1.1,
+    "@vocab": null,
+    "collective": "https://schema.collective.org/v5/",
+    "alpha": "https://schema.collective.org/v5/alpha/",
+    "qudt": "http://qudt.org/schema/qudt/",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "id": "@id",
+    "type": "@type",
+    "AlphaFabShopNode": "alpha:AlphaFabShopNode",
+    "AlphaToolLibraryNode": "alpha:AlphaToolLibraryNode",
+    "BlueprintSpecification": "alpha:BlueprintSpecification",
+    "FunctionalBOM": "alpha:FunctionalBOM",
+    "MaterialStockLotV50": "alpha:MaterialStockLotV50",
+    "VisualArtifactBundleV50": "alpha:VisualArtifactBundleV50",
+    "RecursiveCompositeNodeV50": "alpha:RecursiveCompositeNodeV50",
+    "ToolCustodyLeaseV50": "alpha:ToolCustodyLeaseV50",
+    "AnonymousRepairSanctuaryTicketV50": "alpha:AnonymousRepairSanctuaryTicketV50",
+    "ProofOfStewardshipRetrofitRecordV50": "alpha:ProofOfStewardshipRetrofitRecordV50",
+    "NodeGenesisIntent": "collective:NodeGenesisIntent",
+    "NodeEvolutionIntent": "collective:NodeEvolutionIntent",
+    "NodeDecommissionIntent": "collective:NodeDecommissionIntent",
+    "OntologyLifecycleIntent": "collective:OntologyLifecycleIntent",
+    "ArtifactFabricationIntent": "alpha:ArtifactFabricationIntent",
+    "LifecycleRepairIntent": "alpha:LifecycleRepairIntent",
+    "ToolCustodyLeaseIntent": "alpha:ToolCustodyLeaseIntent",
+    "PersonalSlotIntent": "alpha:PersonalSlotIntent",
+    "materialMaturityState": { "@id": "alpha:materialMaturityState", "@type": "xsd:string" },
+    "consumedMassMg": { "@id": "alpha:consumedMassMg", "@type": "xsd:long" },
+    "remnantOffcutMassMg": { "@id": "alpha:remnantOffcutMassMg", "@type": "xsd:long" },
+    "linearConsumedUm": { "@id": "alpha:linearConsumedUm", "@type": "xsd:long" },
+    "storageVolumeCm3": { "@id": "alpha:storageVolumeCm3", "@type": "xsd:long" },
+    "boundingBoxXUm": { "@id": "alpha:boundingBoxXUm", "@type": "xsd:long" },
+    "boundingBoxYUm": { "@id": "alpha:boundingBoxYUm", "@type": "xsd:long" },
+    "boundingBoxZUm": { "@id": "alpha:boundingBoxZUm", "@type": "xsd:long" },
+    "rackSlotClass": { "@id": "alpha:rackSlotClass", "@type": "xsd:string" },
+    "humidityCeilingRhBp": { "@id": "alpha:humidityCeilingRhBp", "@type": "xsd:long" },
+    "transportMassMg": { "@id": "alpha:transportMassMg", "@type": "xsd:long" },
+    "transitContainerClass": { "@id": "alpha:transitContainerClass", "@type": "xsd:string" },
+    "executableBpmnProcessId": { "@id": "alpha:executableBpmnProcessId", "@type": "xsd:string" },
+    "gltfExplodedViewCid": { "@id": "alpha:gltfExplodedViewCid", "@type": "xsd:string" },
+    "stepCadGeometryCid": { "@id": "alpha:stepCadGeometryCid", "@type": "xsd:string" },
+    "svgNestingLayoutCid": { "@id": "alpha:svgNestingLayoutCid", "@type": "xsd:string" },
+    "eInkAssemblyCardCid": { "@id": "alpha:eInkAssemblyCardCid", "@type": "xsd:string" },
+    "nominalDimensionUm": { "@id": "alpha:nominalDimensionUm", "@type": "xsd:long" },
+    "toleranceUpperUm": { "@id": "alpha:toleranceUpperUm", "@type": "xsd:long" },
+    "toleranceLowerUm": { "@id": "alpha:toleranceLowerUm", "@type": "xsd:long" },
+    "spindlePowerPeakMw": { "@id": "alpha:spindlePowerPeakMw", "@type": "xsd:long" },
+    "acousticCeilingCb": { "@id": "alpha:acousticCeilingCb", "@type": "xsd:long" },
+    "particulateCeilingNgM3": { "@id": "alpha:particulateCeilingNgM3", "@type": "xsd:long" },
+    "bearingVibrationRmsUg": { "@id": "alpha:bearingVibrationRmsUg", "@type": "xsd:long" },
+    "exergyBudgetJ": { "@id": "alpha:exergyBudgetJ", "@type": "xsd:long" },
+    "telemetryMode": { "@id": "alpha:telemetryMode", "@type": "xsd:string" }
+  }
+}
+```
+
+### 4.2 Formas de Validação W3C `SHACL` (`alpha_fabrication_shapes.ttl`)
+```turtle
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix alpha: <https://schema.collective.org/v5/alpha/> .
+@prefix collective: <https://schema.collective.org/v5/> .
+
+alpha:BlueprintSpecificationShape a sh:NodeShape ;
+    sh:targetClass alpha:BlueprintSpecification ;
+    sh:closed true ;
+    sh:ignoredProperties ( <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ) ;
+    sh:property [
+        sh:path alpha:nominalDimensionUm ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
+        sh:maxInclusive 50000000 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Todas as dimensoes nominais de plantas devem ser inteiros de 64 bits em micrometros (um); floats IEEE-754 sao proibidos."
+    ] ;
+    sh:property [
+        sh:path alpha:toleranceUpperUm ;
+        sh:datatype xsd:long ;
+        sh:minInclusive -5000 ;
+        sh:maxInclusive 5000 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path alpha:toleranceLowerUm ;
+        sh:datatype xsd:long ;
+        sh:minInclusive -5000 ;
+        sh:maxInclusive 5000 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path alpha:executableBpmnProcessId ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Toda BlueprintSpecification deve vincular um ID de fluxo BPMN 2.0 executavel na Camada 4."
+    ] ;
+    sh:property [
+        sh:path alpha:exergyBudgetJ ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 100 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] .
+
+alpha:MaterialStockLotShape a sh:NodeShape ;
+    sh:targetClass alpha:MaterialStockLotV50 ;
+    sh:closed true ;
+    sh:ignoredProperties ( <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ) ;
+    sh:property [
+        sh:path alpha:materialMaturityState ;
+        sh:in ( "RAW_FEEDSTOCK" "DEVELOPED_INTERMEDIATE" "COMPOSITE_SUBASSEMBLY" "FINISHED_DURABLE_ARTIFACT" ) ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "O material consumido ou produzido deve declarar se e RAW_FEEDSTOCK, DEVELOPED_INTERMEDIATE (ex. madeira pre-cortada), COMPOSITE_SUBASSEMBLY ou FINISHED_DURABLE_ARTIFACT."
+    ] ;
+    sh:property [
+        sh:path alpha:consumedMassMg ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path alpha:storageVolumeCm3 ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Todo lote de material (carreteis, madeira bruta, madeira pre-cortada, submontagens) deve especificar seu volume ocupado de armazenamento em cm^3 inteiros."
+    ] ;
+    sh:property [
+        sh:path alpha:transportMassMg ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Todo lote de material e submontagem deve especificar seu peso bruto de transporte em miligramas inteiros (mg) para roteamento logistico no Cenario Beta."
+    ] ;
+    sh:property [
+        sh:path alpha:boundingBoxXUm ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 100 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path alpha:boundingBoxYUm ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 100 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path alpha:boundingBoxZUm ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 100 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] .
+
+alpha:PersonalSlotIntentShape a sh:NodeShape ;
+    sh:targetClass alpha:PersonalSlotIntent ;
+    sh:closed true ;
+    sh:property [
+        sh:path alpha:telemetryMode ;
+        sh:hasValue "ZERO_ARTIFACT_TELEMETRY_R0" ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "PersonalSlotIntent em R0 DEVE impor ZERO_ARTIFACT_TELEMETRY_R0."
+    ] ;
+    sh:property [
+        sh:path alpha:spindlePowerPeakMw ;
+        sh:datatype xsd:long ;
+        sh:maxInclusive 4500000 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] .
+
+alpha:AnonymousRepairSanctuaryTicketShape a sh:NodeShape ;
+    sh:targetClass alpha:AnonymousRepairSanctuaryTicketV50 ;
+    sh:closed true ;
+    sh:property [
+        sh:path collective:pathwayMode ;
+        sh:hasValue "PATHWAY_4_R0_GUEST_REPAIR_SANCTUARY" ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path collective:reputationFloorRequiredBp ;
+        sh:hasValue 0 ;
+        sh:datatype xsd:long ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Tiquetes de santuario de reparo emergencial Via 4 exigem exatamente 0 pontos-base de reputacao."
+    ] .
+```

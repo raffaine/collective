@@ -1,0 +1,70 @@
+# Módulo 04: Governança Adaptativa à Escala, $V_i(t) = 1 + R_i(t)$ & Jurisprudência do Nó Envolvente (`SCN-ALPHA-FAB`)
+
+* **Cenário:** Cenário Alfa — Fabricação Convivial, Plantas Paramétricas, Reparo de Ciclo Completo & A Biblioteca de Ferramentas (`SCN-ALPHA-FAB`)
+* **Índice Principal:** [bra/detailed/README.md](./README.md) · [README Principal PT-BR](../README.md) · [English Version](../../detailed/04_governance_models.md)
+
+---
+
+## 1. Fórmula Unificada de Voto da Camada 5 $V_i(t) = 1 + R_i(t)$ nas Escalas da Oficina & Biblioteca de Ferramentas (`CCI-2`)
+
+Em conformidade com as Decisões `D3` / `D8` do Conselho Horizonte, a governança interna do nó no Cenário Alfa restringe-se estritamente aos **Membros Ativos do Nó ($N_s$)**—os guardiões de ofício, torneiros, marceneiros, mantenedores da ferramentaria e mentores do Café de Reparo que assumem responsabilidade direta pelo `AlphaFabShopNode` e pelo `AlphaToolLibraryNode`—utilizando a fórmula unificada de peso de voto em pontos-base da Camada 5 no Livro-Contábil:
+
+$$V_i(t) = B + R_i(t) = 1 + R_i(t) \quad \Longleftrightarrow \quad V_{i,\mathrm{bp}}(t) = 10.000 + R_{i,\mathrm{bp}}(t)$$
+
+onde $B = 1$ (`10.000 bp`) é o **piso cívico inviolável e não-decrescente** garantido a cada membro integrado $i \in \{1, \dots, N_s\}$, e $R_{i,\mathrm{bp}}(t) \in [0, 10.000\,\mathrm{bp}]$ é a reputação limitada e específica ao domínio de ofício e manutenção, conquistada por meio de fabricação verificada, aprovação no Portão de Metrologia, recuperação de ferramentas do almoxarifado e **Retrofits Híbridos Direito-ao-Reparo de Estágio II**.
+
+### 1.1 Comportamento Matemático nas Escalas Humanas ($N_s = 1 \to N_s = 2 \to N_s > 2$)
+
+| Regime de Escala | Guardiões Ativos ($N_s$) & Círculo Atendido ($N_p$) | Comportamento Matemático de $V_{i,\mathrm{bp}}(t) = 10.000 + R_{i,\mathrm{bp}}(t)$ | Efeito Operacional de Governança |
+| :--- | :--- | :--- | :--- |
+| **1. Artífice Solo de Garagem / Micro-Oficina** | $N_s = 1, N_p = 1\text{–}15$ | $V_1(t) / \sum V_j(t) = 100\%$. Zero burocracia de votação multipartidária. | **Soberania Sem Cerimônia:** O artífice solo configura células de trabalho, grava firmware de retrofit Estágio II e trabalha em $R_0$ (`PersonalSlotIntent`) sem telas de comitê. As paradas físicas da Camada 2 (`< 5 ms`) e a concessão externa do Nó Envolvente (`cB`, `mW`) garantem a segurança automaticamente. |
+| **2. Oficina Diádica de Co-Guardiões** | $N_s = 2, N_p = 15\text{–}80$ | Mesmo que o Guardião 1 detenha reputação máxima ($R_1 = 10.000\,\mathrm{bp} \implies V_1 = 20.000\,\mathrm{bp}$) e o Aprendiz Guardião 2 tenha $R_2 = 0\,\mathrm{bp}$ ($V_2 = 10.000\,\mathrm{bp}$), mudanças constitucionais ou de segurança exigem $> 6.667\,\mathrm{bp}$ (supermaioria de $2/3$), de modo que a fatia de $3.333\,\mathrm{bp}$ do Guardião 2 detém um **Veto Diádico Matemático**. | **Parceria Anti-Dominação:** Um mestre torneiro veterano jamais pode alterar unilateralmente travas `NR-12`, liquidar ferramentas do acervo ou ignorar a objeção de segurança de um co-guardião mais jovem. |
+| **3. Guilda Multi-Guardião de Bairro & Biblioteca de Ferramentas** | $N_s = 3\text{–}40, N_p = 100\text{–}2.500+$ | Como $R_i(t) \le 1$, qualquer coalizão de $k \ge 3$ membros de piso ($k \cdot 10.000 \ge 30.000\,\mathrm{bp}$) supera estritamente o mestre de maior reputação ($10.000 + 10.000 = 20.000\,\mathrm{bp}$): $N_s > R_i(t) + 2$. | **Peso Meritocrático de Ofício Sem Oligarquia:** Artífices experientes guiam parâmetros cotidianos de usinagem Nível 1/2, enquanto a guilda ampliada ($N_s$) jamais pode ser capturada por um único fundador. |
+| **4. Equilíbrio Dormente ("A Assíntota $\TeX$")** | Qualquer $N_s \ge 2$ quando $\dot{r}_i(\tau) \to 0$ | Quando uma planta paramétrica madura (ex.: um garfo ISO `M8` de cadeira de rodas ou tesoura de telhado Kigumi) passa anos sem precisar de edição, a atividade recente $\dot{r}_i(\tau) \to 0$ e $R_i(t) \to 0$, convergindo suavemente para $V_i(t) = 1$ (`10.000 bp` de piso cívico igualitário). | **Imunidade Contra Sequestro por Commit Único:** Impede que um colaborador oportunista com um único commit recente sobreponha os guardiões fundadores de um repositório de hardware estável e concluído. |
+
+---
+
+## 2. Integração a partir de $R_i(0) = 0$ via Retrofits Híbridos Direito-ao-Reparo de Estágio II (`Cenário Capa`)
+
+Um requisito central das diretrizes `CCI-2` e `CCI-6` do Conselho Horizonte é que recém-chegados que entram na oficina com $R_i(0) = 0$ tenham uma escada concreta, digna e não-monetária para conquistar seu peso inicial de guarda $\Delta R_i(t)$ enquanto reduzem a dependência da Camada 7 ($D_t$) do território:
+
+1. **A Tarefa de Aprendizagem em Retrofit Estágio II:** Quando um vizinho traz um eletrodoméstico ou máquina de oficina de Estágio I resgatado (ex.: uma impressora 3D bloqueada por nuvem, uma CNC proprietária ou uma lavadora/masseira da cozinha do `Cenário Gama` com placa DRM queimada), um recém-chegado `TIER_1_APPRENTICE_TETHER` forma dupla com um mentor `TIER_2+` na **Bancada de Retrofit Direito-ao-Reparo de Estágio II**.
+2. **Execução Física & Verificação Metrológica:** Juntos, eles removem a MCU proprietária dependente de nuvem, instalam uma controladora aberta RISC-V `GRBL`/`LinuxCNC`, ligam fins de curso ópticos/mecânicos `< 5 ms`, fixam um acelerômetro harmônico MEMS triaxial ao mancal do fuso/motor e validam 100 ciclos operacionais sem falhas.
+3. **Emissão do `ProofOfStewardshipRetrofitRecordV50`:** Ao passar pelo Portão de Metrologia, o `col-councild` registra no Livro-Contábil um `ProofOfStewardshipRetrofitRecordV50` com dupla assinatura, incrementando a reputação de ofício do aprendiz em $+250\,\mathrm{bp}$ a $+500\,\mathrm{bp}$ ($V_{i,\mathrm{bp}}: 10.000 \to 10.500\,\mathrm{bp}$) e avançando sua habilitação rumo ao `TIER_2_SOLO_OPERATOR`.
+
+---
+
+## 3. Relação Bicameral com a Câmara do Comum do Bairro ($N_p$)
+
+Embora a operação interna das máquinas pertença aos $N_s$ guardiões da oficina, a oficina existe para servir e coexistir com o círculo comunitário $N_p$ ao seu redor. O Cenário Alfa aplica uma separação bicameral limpa:
+
+* **Câmara I — A Guilda de Guardiões de Fabricação & Ferramentaria ($N_s$, ponderada por $V_i(t) = 1 + R_i(t)$):**
+  * Governa trajetórias de ferramenta CAM, cronogramas de manutenção de fusos, tolerâncias do Portão de Metrologia, prazos de comodato da Biblioteca de Ferramentas e a **Recusa Conscienciosa de Célula de Trabalho** (nenhum artífice pode ser obrigado a fabricar um item contra sua consciência ou julgamento de segurança).
+* **Câmara II — A Câmara do Comum do Bairro ($N_p$, sufrágio cívico igualitário 1-pessoa-1-voto):**
+  * Detém um **Veto Ético de Design Incondicional**: pode bloquear qualquer planta ou ordem de fabricação para componentes de armas, hardware de vigilância oculta ou mercadorias com obsolescência programada predatória.
+  * Ratifica os **Pisos Ecológicos, Acústicos & de Santuário ($F_{\mathrm{eco}}$)** do nó: define os horários de silêncio e garante que pelo menos `1.500 bp` ($15\%$) do estoque `fBOM` recuperado seja reservado para o **Santuário de Reparo Emergencial Via 4 (`R0_GUEST`)** e mutirões comunitários de Café de Reparo.
+
+---
+
+## 4. Governança ao Longo do Ciclo de Vida do Nó (Gênese $\to$ Evolução $\to$ Descomissionamento)
+
+| Fase do Ciclo de Vida | Quórum Exigido & Limiar de Votação | Salvaguardas Constitucionais |
+| :--- | :--- | :--- |
+| **1. Gênese do Nó (`NodeGenesisIntent`)** | Consentimento unânime dos guardiões fundadores ($N_s \ge 1$) + assinatura automatizada da concessão externa `EnvelopingBoundaryLeaseV50` pelo Hipervisor do Nó Envolvente. | Deve pré-alocar a Reserva de Estoque Material $R_0$ de `1.500 bp` da Via 4 e impor `ZERO_ARTIFACT_TELEMETRY_R0` nos horários `PersonalSlotIntent` desde o tick zero. |
+| **2. Ratificação Rotineira de Plantas & Ontologias (`OntologyLifecycleIntent`)** | Aprovação ponderada $\ge 5.500\,\mathrm{bp}$ ($55\%$) na Guilda $N_s$ após aprovação em 10.000 ticks canário no Oásis + zero Veto Ético de Design de $N_p$ em 72 horas. | Reversão automática para o `Context_CID` anterior caso ocorra Parada Dura Nível 3 em $> 10\%$ das células de trabalho. |
+| **3. Evolução do Nó em Três Eixos (`NodeEvolutionIntent`)** | Supermaioria ponderada $\ge 6.667\,\mathrm{bp}$ ($2/3$) na Guilda $N_s$ + simulação de 10.000 ticks no Oásis comprovando $\Delta \mathcal{F}_{\mathrm{alpha}} \ge 0$ (ou trade-off limitado para $\Delta D_t < 0$). | Qualquer aumento de demanda elétrica (`mW`) ou emissão acústica (`cB`) exige aditivo coassinado na concessão `EnvelopingBoundaryLeaseV50`. |
+| **4. Descomissionamento em Seis Portões (`NodeDecommissionIntent`)** | Supermaioria ponderada $\ge 7.500\,\mathrm{bp}$ ($75\%$) em $N_s$ + aviso prévio de 30 dias à Câmara do Comum $N_p$ para recolhimento de ferramentas em comodato. | **Invariante Anti-Cercamento:** Nenhum guardião pode privatizar ou vender máquinas do comum ou o acervo da Biblioteca de Ferramentas para lucro privado; o Portão 2 exige transferência integral de patrimônio para uma Biblioteca de Ferramentas pareada ou Termo Territorial Coletivo (`TTC`). |
+
+---
+
+## 5. Hipervisor Espacial do Nó Envolvente Cego ao Domínio & Jurisprudência de Duas Velocidades (`CCI-4`)
+
+Quando uma Oficina & Biblioteca de Ferramentas Alfa opera dentro de um edifício de uso misto, quadra residencial periurbana ou galpão compartilhado de ecovila (o **Nó Envolvente**), o Hipervisor Espacial do Nó Envolvente jamais microgerencia trajetórias internas de fresa nem atropela os **Quatro Pilares Constitucionais** da oficina. Em vez disso, ele governa a realidade física compartilhada por meio de **concessões de fronteira cegas ao domínio (`EnvelopingBoundaryLeaseV50`)** e **Jurisprudência Espacial de Duas Velocidades**:
+
+1. **Via Rápida — Preempção de Camada 2 (`< 10 ms` Reflexo de Hardware / CLP):**
+   * *Fronteira Acústica:* Diurno (`08:00–18:00`) $\le 8.500\,\mathrm{cB}$ ($85{,}0\,\mathrm{dBA}$ no perímetro da baia); Vespertino (`18:00–22:00`) $\le 5.000\,\mathrm{cB}$ ($50{,}0\,\mathrm{dBA}$); Toque de Recolher Residencial Noturno (`22:00–08:00`) $\le 3.800\,\mathrm{cB}$ ($38{,}0\,\mathrm{dBA}$). Se um desengrosso ou passe pesado de CNC ultrapassar o teto vespertino de `5.000 cB` por $> 5\text{ segundos}$, a Camada 2 reduz suavemente o avanço do fuso ou pausa a usinagem no próximo plano seguro de retração Z.
+   * *Concessão de Alimentação Elétrica:* Pico limitado a $4.500.000\,\mathrm{mW}$ ($4{,}5\,\mathrm{kW}$ Estágio 1/2) ou $15.000.000\,\mathrm{mW}$ ($15{,}0\,\mathrm{kW}$ Estágio 3). Durante uma passagem de nuvem na microrrede solar do assentamento (`Cenário Delta`), o hipervisor sinaliza um corte suave de potência, adiando soldas TIG pesadas enquanto mantém a lógica 5V/12V de segurança e as placas E-Ink ativas.
+   * *Teto de Particulados em Suspensão & COVs:* Densidade de serragem $\mathrm{PM}_{2.5}/\mathrm{PM}_{10}$ e fumos de solda limitada a $\le 50.000\,\mathrm{ng/m^3}$ ($50\,\mu\mathrm{g/m^3}$). Uma router CNC não pode girar o fuso a menos que o pressostato do coletor ciclônico de pó confirme pressão negativa ($\ge 1.200\,\mathrm{Pa}$).
+2. **Via Lenta — Jurisprudência Restaurativa de Camada 5/6 & Precedentes de Diff Semântico:**
+   * Se a oficina acionar repetidamente reduções acústicas vespertinas ao tentar concluir consertos urgentes de cadeiras de rodas ou bicicletas de carga, o atrito é encaminhado a um **Círculo Restaurativo entre Dois Nós** (`Cenário Iota`) reunindo os Guardiões da Oficina e os guardiões residenciais vizinhos (`Cenário Zeta`).
+   * O acordo compila-se diretamente em um **Precedente de Diff Semântico** atualizado na concessão `EnvelopingBoundaryLeaseV50`—por exemplo, autorizando um retrofit de isolamento acústico de $+1.200\,\mathrm{cB}$ custeado pelo comum do bairro e concentrando passes pesados de desbaste na janela solar de pico (`10:00–16:00`).

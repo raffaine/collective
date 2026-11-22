@@ -1,0 +1,125 @@
+# Module 03: Layer 6 UI/UX Specifications — *The Workshop Lens* & Screenless Shop-Floor Modalities (`SCN-ALPHA-FAB`)
+
+* **Scenario:** Scenario Alpha — Convivial Fabrication, Parametric Blueprints, Lifecycle Repair & The Tool Library (`SCN-ALPHA-FAB`)
+* **Parent Index:** [detailed/README.md](./README.md) · [Main Scenario README](../README.md)
+
+---
+
+## 1. Design Philosophy of *The Workshop Lens* (`CCI-1`, `CCI-3`)
+
+In the Layer 6 Constellation of Application Lenses, ***The Workshop Lens*** (`alpha_fabrication`) is purpose-built for durable mechanical craft, parametric CAD/CAM inspection, tool custody, and right-to-repair diagnostics. Unlike *The Pantry Lens* (`gamma_kitchen`), which models continuous biochemical Arrhenius decay ($\mathrm{TTL}(t)$) on perishable food batches, *The Workshop Lens* renders:
+* **Discrete Mechanical Cycle Wear & Spindle Hours:** Tool bit dulling (`um` edge radius degradation per meter cut), spindle operating seconds (`s`), and calibration drift intervals.
+* **Continuous Stage III Harmonic Health (**Zero-Stat Liberation**):** Real-time FFT accelerometer readouts (`ug_rms`) from open-spec bearings so stewards can perform a calm 5-minute predictive bearing swap weeks before a seizure occurs.
+* **Edge SI Localization Without Floating-Point Drift:** A carpenter or machinist can type `"1-1/2 in"`, `"38.1 mm"`, or `"caibro 5x6"` into the local UI; the Edge SI Localization Functor immediately normalizes the input to canonical 64-bit integer micrometers (`38100 um`) and displays both the familiar trade measurement and the exact integer SI commitment side-by-side in the Stage 4 Deterministic Read-Back.
+* **Grease-, Sawdust-, and Welding-Glove-Safe Ergonomics:** High-contrast E-Ink workcell placards, physical foot-pedal confirm switches, NFC tool-crib tap readers, and local offline Whisper/Piper voice read-backs so an operator never has to touch a capacitive glass touchscreen with oily gloves or lift a welding helmet mid-tack.
+
+---
+
+## 2. Shop-Floor Text Wireframes
+
+### 2.1 Dual-Domain Workshop & Tool Crib Dashboard (`<alpha-workshop-shell>`)
+```text
++----------------------------------------------------------------------------------------------------+
+| THE WORKSHOP LENS v3.3 | Node: cascadia-bay-01 + cascadia-crib-01 | Fitness F_alpha: 9,340 bp      |
+| Enveloping Lease [industrial-bay-04]: 71.2 / 85.0 dBA (7,120 cB) | 3.10 / 4.50 kW | Dust: 18 ug/m3 |
++-------------------------------------------------+--------------------------------------------------+
+| DOMAIN A: FABRICATION & RETROFIT WORKCELLS      | DOMAIN B: TOOL LIBRARY, REPAIR CAFE & fBOM CRIB  |
+|                                                 |                                                  |
+| [1] cell-cnc-gantry-01 (Stage II LinuxCNC)      | • Catalog Ready: 248 / 260 Portable Tools (95%)  |
+|     Status: RUNNING (Kigumi Beam Joint #14)     | • Active Custody Leases: 12 (0 Overdue)          |
+|     Bearing Harmonic: 820,000 ug_rms [HEALTHY]  | • R0 Salvaged fBOM Stock: 840.0 kg (1,500 bp R0) |
+|     Next Predictive Bearing Swap: ~410 spindle h|                                                  |
+|                                                 | [WALK-IN PATHWAY 4 CRISIS REPAIR SANCTUARY]      |
+| [2] cell-retrofit-bench-01 (Stage III Open-Spec)| • Ticket #99f2a10c (R0_GUEST - Zero ID / 0 BCC)  |
+|     Status: APPRENTICE TETHER (T1 + T3 Dual-Key)|   Item: Wheelchair Front Caster Fork + 608ZZ     |
+|     Task: Flashing RISC-V GRBL Kit #019         |   Stock: Salvaged 6061-T6 Bar #042 | ETA: 22 min |
+|     Onboarding Credit: +350 bp R_i on pass      |   [PRINT / MILL FORK]  [MARK REPAIR COMPLETE]    |
+|                                                 |                                                  |
+| [3] cell-lathe-02 (Stage III Native Open-Spec)  | [OFF-PEAK R0 PERSONAL CREATIVE SLOTS]            |
+|     Status: R0 PERSONAL SLOT (20:00 - 22:00)    | • 20:00-22:00: BOOKED (Unlinkable BBS+ Tier 2)   |
+|     Privacy: ZERO_ARTIFACT_TELEMETRY_R0 [LOCKED]|   Cameras/Mics: OPEN CIRCUIT | G-Code RAM Wipe   |
++-------------------------------------------------+--------------------------------------------------+
+| EDGE SI LOCALIZER: Input [ 1.5 inch ] ===> Canonical SI: [ 38,100 um ] | Tolerance: [ -15 um ]     |
++----------------------------------------------------------------------------------------------------+
+```
+
+### 2.2 Stage 5 Substrate Drift Semantic Diff Inspector (`<alpha-substrate-drift-modal>`)
+```text
++----------------------------------------------------------------------------------------------------+
+| [!] TIER 3 TRUE-CONSTRAINT HARD-BLOCK DECOMPILED -> LAYER 6 SEMANTIC DIFF                          |
+| Workcell: cell-cnc-gantry-01 | Blueprint: urn:cid:bafkreikigumibeamjointv50                        |
++----------------------------------------------------------------------------------------------------+
+| PHYSICAL CAUSE DETECTED BY LAYER 2 (Halted safely in 3.2 ms):                                      |
+| Local timber batch `SALVAGED_EUCALYPTUS_CITRIODORA` (980 kg/m^3) induced spindle harmonic chatter  |
+| of 2,650,000 ug_rms (ceiling: 1,800,000 ug_rms) at standard 6,000 um roughing pass depth.          |
+|                                                                                                    |
+| PROPOSED PARAMETRIC DIFF (Verified across 10,000 Oasis Layer 1b Canary Ticks):                     |
+|   - alpha:roughingPassDepthUm : 6,000 um (6.0 mm)  ===>  3,500 um (3.5 mm)                         |
+|   - alpha:spindleFeedRateUmS  : 45,000 um/s        ===>  28,000 um/s                               |
+|   - Predicted Bearing Harmonic: 1,120,000 ug_rms [SAFE] | Extra Cycle Time: +185 s                 |
+|                                                                                                    |
+| [RATIFY LOCAL BIOREGIONAL VARIANT (V_i = 1 + R_i)]   [ABORT & CHANGE TIMBER STOCK]                 |
++----------------------------------------------------------------------------------------------------+
+```
+
+### 2.3 Recursive Multi-Modal Blueprint BPMN Composer & Consumed Material / Storage / Transport Inspector (`<alpha-recursive-composite-composer>`)
+```text
++----------------------------------------------------------------------------------------------------+
+| BLUEPRINT-AS-WORKFLOW COMPOSER | Artifact: Cargo-Trike Gantry Brace (bafkreicargotrikegantrybrace) |
+| Visual Artifacts: [3D glTF Exploded View] [STEP B-Rep CAD] [2D SVG Timber Nesting] [E-Ink Card]   |
++----------------------------------------------------------------------------------------------------+
+| RECURSIVE MULTI-MODAL BPMN DAG (3 Parallel Branches -> Composite Joinery Gate):                    |
+|                                                                                                    |
+|  +--[Branch 1: ADDITIVE_3D_POLYMER] (cell-3dprint-voron-01)                                        |
+|  |   • Consumed Input: Spool `drybox-09` (1.75mm PETG-CF) | State: RAW_FEEDSTOCK                   |
+|  |   • Consumed: 340.0 g (112.50 m) | Spool Remaining: 660.0 g | Drybox Slot: 2,400 cm^3 (<=15% RH)|
+|  |   • Output Intermediate: `developed-petgcf-pivot-housing-01` (Vol: 720 cm^3 | Wt: 340.0 g)      |
+|  |                                                                                                 |
+|  +--[Branch 2: TIMBER_JOINERY_WOOD] (cell-cnc-gantry-01)                                           |
+|  |   • Consumed Input: `precut-eucalyptus-blank-40x60x850-014` | State: DEVELOPED_INTERMEDIATE     |
+|  |   • [BPMN SHORT-CIRCUIT]: Pre-cut wood in Cantilever Rack! Skipping Rip-Saw & 4-Side Planer.    |
+|  |   • Consumed: 1,680.0 g (2,040 cm^3) | Auto-Cataloged Remnant Offcut (140mm): 280.0 g (336 cm^3)|
+|  |                                                                                                 |
+|  +--[Branch 3: CNC_METALWORKING] (cell-lathe-mill-02)                                              |
+|      • Consumed Input: `6061-t6-round-bar-38100um-042` + 4x M8 bolts | State: RAW_FEEDSTOCK        |
+|      • Consumed: 520.0 g (450 cm^3 in Euro-Tote) | Turned Sleeve + Steel Gusset Plate              |
+|                                                                                                    |
+|  ===> [CONVERGENCE: MULTI_MATERIAL_COMPOSITE_ASSEMBLY & METROLOGY GATE]                            |
+|       • Finished Composite Artifact: 750 x 120 x 40 mm | Crib Storage Required: 3,600 cm^3         |
+|       • Crib Rack Check: 4,890 cm^3 staged / 142,000 cm^3 free [PASS]                              |
+|       • Gross Transport Weight: 2.150 kg (2,150,000 mg) -> Scenario Beta: CARGO_BIKE_EURO_TOTE_45KG|
++----------------------------------------------------------------------------------------------------+
+```
+
+---
+
+## 3. Custom WebComponents Catalog (*The Workshop Lens*)
+
+| WebComponent Tag | Bound Intent / Stream | Key Properties & Accessibility / Privacy Invariants |
+| :--- | :--- | :--- |
+| **`<alpha-workshop-genesis-wizard>`** | `NodeGenesisIntent` | Walks founders through Pathway A (`LOCAL_MESH_SEED` Franchise Package selection) or Pathway B (`LEGACY_BEACON_BOOTSTRAP`), binding the `EnvelopingBoundaryLeaseV50` (`cB`, `mW`, `ng/m^3`), printing NFC/QR tool-crib tags, and reserving the `1,500 bp` Pathway 4 $R_0$ Material Stock floor. |
+| **`<alpha-edge-si-localizer>`** | Edge SI Localization Functor | Accepts fractional imperial (`"3/4 in"`, `"1/16 in"`), metric (`"19.05 mm"`), wire gauge (`"14 AWG"`), or regional timber/sheet vernacular (`"chapa #16"`, `"caibro 5x6"`), converting instantaneously to 64-bit integer micrometers (`um`) with zero IEEE-754 floats. |
+| **`<alpha-parametric-bom-inspector>`** | `ArtifactFabricationIntent` | Visualizes the recursive `DAG BOM`, showing which parts are milled locally from salvaged `fBOM` stock, which are routed to peered sister-node workshops (`Scenario Eta`), and which require a bounded Layer 7 leaf import (`ProcurementIntent` logged on $D_t$). |
+| **`<alpha-recursive-composite-composer>`** | `ArtifactFabricationIntent` & `MaterialStockLotV50` | Renders the blueprint as an executable Layer 4 BPMN 2.0 workflow paired with interactive `glTF` 3D exploded views and `SVG` 2D cut-nesting maps; tracks consumed filament spools (`RAW_FEEDSTOCK`) vs. pre-cut wood blanks (`DEVELOPED_INTERMEDIATE` with automatic rough-saw bypass and remnant offcut re-cataloging), verifies crib rack storage volume (`storageVolumeCm3`, `cm^3`), and computes gross transport weight (`transportMassMg`, `mg`) for `Scenario Beta` logistics handoff. |
+| **`<alpha-retrofit-harmonic-monitor>`** | `NodeEvolutionIntent` & Stage III Telemetry | Displays real-time triaxial MEMS accelerometer FFT waterfalls (`ug_rms`) and motor current phase ripple for Stage II/III machines, alerting stewards when a bearing crosses `1,500,000 ug_rms` so a 5-minute swap is scheduled before failure. |
+| **`<alpha-tool-custody-crib>`** | `ToolCustodyLeaseIntent` & `LifecycleRepairIntent` | One-tap NFC/QR check-out/check-in kiosk for Domain B portable tools (`ToolCustodyLeaseV50`) plus a single-button **"Walk-In Emergency Repair (`R0_GUEST`)"** intake that prints an `AnonymousRepairSanctuaryTicketV50` with zero ID or credit check. |
+| **`<alpha-r0-privacy-shutter>`** | `PersonalSlotIntent` | Displays hardware verification that shop cameras/microphones are physically open-circuited and G-code/CAD RAM buffers are set to cryptographic zero-wipe on session completion (`ZERO_ARTIFACT_TELEMETRY_R0`). |
+
+---
+
+## 4. Screenless & Hands-Busy Shop-Floor Modalities
+
+Because hands in a workshop are holding timber, welding torches, micrometer calipers, or wheelchair frames, *The Workshop Lens* exposes four screenless hardware surfaces over local `VLAN 20` (`col-gatewayd`):
+
+1. **4.2-Inch Bistable E-Ink Workcell Placards:**
+   * Mounted on every CNC, lathe, welder, and Repair Café bench. Retains its image with `0 mW` standby draw, displaying:
+     * Required `Scenario Kappa` capability tier (`T0`, `T1 Dual-Key`, `T2 Solo`, `T3 Master`),
+     * Last Metrology calibration date and bearing harmonic status (`HEALTHY 820 mg_rms`),
+     * Current mode (`COMMONS_PRODUCTION`, `PATHWAY_4_SANCTUARY_REPAIR`, or `R0_PERSONAL_SLOT_ZERO_TELEMETRY`),
+     * Dynamic QR/NFC target for tap-to-unlock.
+2. **Dual-Key NFC / Physical Contactor Interlock Box (`NR-12` / `OSHA` Compliant):**
+   * For `TIER_1_APPRENTICE_TETHER` sessions, the workcell contactor physically requires two tokens tapped within `3,000 ms` (the apprentice's `BBS+` card + the `TIER_2+` mentor's card) before the 240V/480V solid-state relay closes.
+3. **Industrial Dual-Action Foot Pedal & Physical E-Stop Mushroom (`< 5 ms`):**
+   * A guarded dual-Position foot pedal allows a machinist or welder to trigger Stage 4 Deterministic Read-Back audio confirmation (`Pedal Detent 1: Hear Read-Back` $\to$ `Pedal Detent 2: Commit Intent`) without removing protective gloves. The red mushroom E-Stop is wired directly in series with the Layer 2 safety contactor (`< 5 ms` hardware break, independent of CPU state).
+4. **Offline Local Voice Assistant (`Whisper.cpp` + `Piper TTS` on Workshop Appliance):**
+   * Operates strictly offline inside `VLAN 20/30` (physically disabled during `PersonalSlotIntent` $R_0$ sessions). A Repair Café volunteer can ask: *"Workshop, localize 5/16 inch bolt to metric SI and check salvaged stock crib,"* and hear back: *"Five-sixteenths inch is 7,938 micrometers; closest modular metric standard is M8 (8,000 micrometers). Bin C-14 holds 42 salvaged M8x30 stainless hex bolts."*

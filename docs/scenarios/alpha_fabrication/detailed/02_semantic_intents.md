@@ -1,0 +1,402 @@
+# Module 02: Zero-Float Semantic Intents, 5-Pillar Fitness Equation & Stage 4 Read-Backs (`SCN-ALPHA-FAB`)
+
+* **Scenario:** Scenario Alpha — Convivial Fabrication, Parametric Blueprints, Lifecycle Repair & The Tool Library (`SCN-ALPHA-FAB`)
+* **Parent Index:** [detailed/README.md](./README.md) · [Main Scenario README](../README.md)
+
+---
+
+## 1. Canonical Lifecycle & Domain Intent Matrix (`floats == []`)
+
+Every intent in Scenario Alpha crosses the Layer 6 boundary (`col-gatewayd` $\to$ `col-commonsd`) as a closed-world JSON-LD document (`@vocab: null`) using 64-bit integer SI units (`um`, `mW`, `cB`, `ng_m3`, `ug_rms`, `J`, `s`, `bp`).
+
+| Intent Type | Domain Scope | Primary Trigger & Invariant |
+| :--- | :--- | :--- |
+| **`NodeGenesisIntent`** | Dual-Domain (`AlphaFabShopNode` + `AlphaToolLibraryNode`) | Spawns a Workshop & Tool Library node via local Wave A/B mesh seeding (`LOCAL_MESH_SEED`) or a standalone Genesis Beacon (`LEGACY_BEACON_BOOTSTRAP`), binding the Enveloping Node boundary lease (`EnvelopingBoundaryLeaseV50`) and initializing the `1,500 bp` Pathway 4 $R_0$ Material Stock Reserve. |
+| **`NodeEvolutionIntent`** | Dual-Domain | Upgrades scale ($\Delta N_s, \Delta N_p$), executes **Stage II Right-to-Repair Hybrid Retrofits** (`ProofOfStewardshipRetrofitRecordV50`), or installs **Stage III Native Open-Spec Machines** after passing a 10,000-tick Oasis (`Layer 1b`, `0x01`) canary and improving or bounding the 5-pillar fitness score $\mathcal{F}_{\mathrm{alpha}}$. |
+| **`NodeDecommissionIntent`** | Dual-Domain | Executes the 6-Gate Zero-E-Waste & Custody-Safe Termination Sequence (`GRACEFUL_SUNSET` or `CELLULAR_NODE_MERGER`). |
+| **`OntologyLifecycleIntent`** | Dual-Domain / Sovereign Libraries | Proposes, localizes, validates in Oasis, ratifies under $V_i(t) = 1 + R_i(t)$ + Commons Ethical Design Veto, or decompiles a Layer 2/4 **Tier 3 True-Constraint Hard-Block** into a Layer 6 **Semantic Diff**. |
+| **`ArtifactFabricationIntent`** | Domain A (`AlphaFabShopNode`) | Instantiates a parametric `BlueprintSpecification`, resolves its recursive `FunctionalBOM` against local salvaged stock, sister-node treaties, and bounded Layer 7 leaf imports, and schedules workcell execution. |
+| **`LifecycleRepairIntent`** | Domain A + Domain B (Repair Café & Pathway 4 `R0_GUEST`) | Triages a failed durable artifact (or non-member crisis mobility/shelter item under `AnonymousRepairSanctuaryTicketV50`), prints/mills replacement parts, and appends an empirical `collective:thermodynamicProof` durability record. |
+| **`ToolCustodyLeaseIntent`** | Domain B (`AlphaToolLibraryNode`) | Checks out or returns a portable tool under an unlinkable `BBS+` safety presentation and time-bounded cryptographic custody commitment (`ToolCustodyLeaseV50`). |
+| **`PersonalSlotIntent`** | Domain A + Domain B ($R_0$ Off-Peak Creative Access) | Books an off-peak workcell slot for personal creative fabrication in $R_0$, enforcing `ZERO_ARTIFACT_TELEMETRY_R0` (recording only spindle exergy `J` and discrete tool wear). |
+
+---
+
+## 2. The 5-Pillar 64-Bit Integer Node Fitness Equation ($\mathcal{F}_{\mathrm{alpha}}$)
+
+To evaluate whether a proposed evolution (`NodeEvolutionIntent`) or import-substitution step genuinely improves the workshop and tool library for its members and neighbors, `col-councild` computes the deterministic 64-bit integer basis-point fitness score $\mathcal{F}_{\mathrm{alpha}} \in [0, 10{,}000\,\mathrm{bp}]$:
+
+$$\mathcal{F}_{\mathrm{alpha}} = \frac{2500 \cdot S_{\mathrm{tol}} + 2000 \cdot S_{\mathrm{tool}} + 2000 \cdot S_{\mathrm{circ}} + 2000 \cdot S_{\mathrm{safety}} + 1500 \cdot S_{\mathrm{sanc}}}{10000}$$
+
+| Pillar Variable | Weight (`bp`) | 64-Bit Integer Formula & Physical Meaning |
+| :--- | :--- | :--- |
+| **$S_{\mathrm{tol}}$ (Dimensional & Thermodynamic Fidelity)** | `2500 bp` | $S_{\mathrm{tol}} = \min\!\left(10000,\; \frac{10000 \cdot N_{\mathrm{pass\_metrology}}}{N_{\mathrm{total\_artifacts}}}\right) - P_{\mathrm{exergy\_overrun\_bp}}$. Measures the fraction of fabricated and repaired artifacts passing Metrology Gate dimensional tolerances (`um`) within the blueprint's predicted embodied exergy budget (`exergyBudgetJ`). |
+| **$S_{\mathrm{tool}}$ (Tool Library Custody & Fleet Availability)** | `2000 bp` | $S_{\mathrm{tool}} = \frac{5000 \cdot N_{\mathrm{tools\_ready}}}{N_{\mathrm{tools\_catalog}}} + \frac{5000 \cdot N_{\mathrm{on\_time\_custody}}}{N_{\mathrm{total\_leases}}}$. Measures ready-to-borrow portable tool availability in Domain B plus predictive Stage III bearing maintenance uptime (**Zero-Stat Liberation**) in Domain A. |
+| **$S_{\mathrm{circ}}$ (Circular Material & Retrofit Autarky)** | `2000 bp` | $S_{\mathrm{circ}} = \frac{6000 \cdot M_{\mathrm{salvaged\_mg}}}{M_{\mathrm{total\_stock\_mg}}} + \frac{4000 \cdot N_{\mathrm{stage2\_3\_machines}}}{N_{\mathrm{total\_machines}}}$. Measures the mass ratio (`mg`) of salvaged/disassembled `fBOM` stock to total stock consumed, combined with the fraction of workshop machines liberated into Stage II Right-to-Repair Hybrid Retrofits or Stage III Open-Spec hardware ($10{,}000 - D_t$). |
+| **$S_{\mathrm{safety}}$ (Zero-Harm Interlock & Ergonomic Integrity)** | `2000 bp` | $S_{\mathrm{safety}} = 10000 - P_{\mathrm{interlock\_fault\_bp}} - P_{\mathrm{acoustic\_particulate\_breach\_bp}} - P_{\mathrm{sigma\_burnout\_bp}}$. Measures `< 5 ms` E-Stop readiness, zero uncredentialed tool activations, compliance with `EnvelopingBoundaryLeaseV50` (`cB`, `mW`, `ng/m^3`), and `Scenario Sigma` steward load distribution ($\le 4{,}000\,\mathrm{bp}$ per steward). |
+| **$S_{\mathrm{sanc}}$ ($R_0$ Creative Privacy & Pathway 4 Repair Sanctuary)** | `1500 bp` | $S_{\mathrm{sanc}} = \frac{5000 \cdot N_{\mathrm{sanctuary\_repairs\_under\_4h}}}{N_{\mathrm{sanctuary\_requests}}} + \frac{5000 \cdot N_{\mathrm{r0\_personal\_slots\_fulfilled}}}{N_{\mathrm{r0\_personal\_slots\_requested}}}$. Measures responsiveness to walk-in `R0_GUEST` crisis mobility/shelter repairs and availability of zero-telemetry off-peak `PersonalSlotIntent` creative hours. |
+
+---
+
+## 3. Concrete Zero-Float JSON-LD Intent Payloads & Stage 4 Read-Backs
+
+### 3.1 `NodeGenesisIntent` (Dual-Domain Workshop & Tool Library Genesis + Pathway 4 Crisis Repair Sanctuary)
+```json
+{
+  "@context": "urn:cid:bafkreialpha33contextv50",
+  "id": "urn:uuid:7a11b201-4410-4c9a-9b01-000000000101",
+  "type": "NodeGenesisIntent",
+  "scenarioId": "SCN-ALPHA-FAB",
+  "genesisPathway": "LOCAL_MESH_SEED",
+  "parentWaveANodeDid": "did:collective:node:tau-commons:cascadia-01",
+  "peeredGammaNodeDid": "did:collective:node:gamma-hearth:cascadia-01",
+  "domainAWorkshopConfig": {
+    "type": "AlphaFabShopNode",
+    "nodeDid": "did:collective:node:alpha-fab-shop:cascadia-bay-01",
+    "facilityStage": "STAGE_2_NEIGHBORHOOD_GUILD_SHOP",
+    "initialStewardCountNs": 4,
+    "workcellsInstalled": [
+      {
+        "cellId": "cell-cnc-gantry-01",
+        "hardwareStage": "STAGE_II_RISCV_LINUXCNC_RETROFIT",
+        "workEnvelopeXUm": 1220000,
+        "workEnvelopeYUm": 2440000,
+        "workEnvelopeZUm": 200000,
+        "repeatabilityToleranceUm": 25,
+        "spindlePowerPeakMw": 2200000
+      },
+      {
+        "cellId": "cell-retrofit-bench-01",
+        "hardwareStage": "STAGE_III_NATIVE_OPEN_SPEC",
+        "capabilityClass": "RIGHT_TO_REPAIR_PCB_AND_HARMONIC_KIT_ASSEMBLY",
+        "spindlePowerPeakMw": 450000
+      }
+    ]
+  },
+  "domainBToolLibraryConfig": {
+    "type": "AlphaToolLibraryNode",
+    "nodeDid": "did:collective:node:alpha-tool-lib:cascadia-crib-01",
+    "servedCommunityCircleNp": 180,
+    "initialCatalogedToolsCount": 145,
+    "r0MaterialStockReserveShareBp": 1500,
+    "pathway4CrisisRepairSanctuaryEnabled": true,
+    "offPeakPersonalSlotZeroTelemetry": true
+  },
+  "envelopingBoundaryLease": {
+    "leaseId": "urn:lease:enveloping:industrial-bay-04",
+    "daytimeAcousticCeilingCb": 8500,
+    "eveningAcousticCeilingCb": 5000,
+    "nightCurfewAcousticCeilingCb": 3800,
+    "electricalFeederPeakMw": 4500000,
+    "particulateCeilingNgM3": 50000
+  }
+}
+```
+* **Stage 4 Deterministic Read-Back (EN):**
+  > *"Spawning Scenario Alpha Dual-Domain Node: Domain A Workshop (`did:collective:node:alpha-fab-shop:cascadia-bay-01`, Stage 2 Guild Shop, 4 stewards, 1220x2440x200 mm Stage II LinuxCNC Router + Stage III Right-to-Repair Retrofit Bench) coupled with Domain B Tool Library & Repair Café (`did:collective:node:alpha-tool-lib:cascadia-crib-01`, 145 cataloged tools serving 180 neighbors). Bound to Enveloping Node Lease `industrial-bay-04` (85.0 dBA day / 50.0 dBA evening / 38.0 dBA night; 4.50 kW peak feeder; 50 ug/m^3 dust ceiling). Pathway 4 Non-Member Crisis Repair Sanctuary is ACTIVE with 15.00% (1,500 bp) R0 Material Stock Reserve and 0-telemetry off-peak PersonalSlotIntent protection."*
+
+---
+
+### 3.2 `NodeEvolutionIntent` (Stage II$\to$III Zero-Stat Liberation & 3-Phase Envelope Expansion)
+```json
+{
+  "@context": "urn:cid:bafkreialpha33contextv50",
+  "id": "urn:uuid:7a11b201-4410-4c9a-9b01-000000000102",
+  "type": "NodeEvolutionIntent",
+  "targetNodeDid": "did:collective:node:alpha-fab-shop:cascadia-bay-01",
+  "coupledToolLibraryDid": "did:collective:node:alpha-tool-lib:cascadia-crib-01",
+  "evolutionAxes": [
+    "SCALE_AND_ENVELOPE_UPGRADE",
+    "FITNESS_OPTIMIZATION",
+    "LAYER7_DEPENDENCY_REDUCTION_STAGE_III"
+  ],
+  "scaleDelta": {
+    "stewardCountBeforeNs": 4,
+    "stewardCountAfterNs": 8,
+    "toolLibraryCatalogBefore": 145,
+    "toolLibraryCatalogAfter": 260,
+    "newElectricalFeederPeakMw": 9000000,
+    "newAcousticBaffleAttenuationCb": 1200
+  },
+  "hardwareFleetProgression": {
+    "stage1ScavengedMachinesRemaining": 0,
+    "stage2HybridRetrofitsCompleted": 6,
+    "stage3NativeOpenSpecMachinesInstalled": 4,
+    "continuousHarmonicBearingThresholdUgRms": 1500000,
+    "predictiveBearingSwapIntervalTargetS": 300
+  },
+  "fitnessProjectionBp": {
+    "oasisCanaryTicksSimulated": 10000,
+    "fitnessBeforeBp": 8120,
+    "fitnessAfterBp": 9340,
+    "pillarBreakdownAfterBp": {
+      "sTolDimensionalFidelityBp": 9500,
+      "sToolLibraryAvailabilityBp": 9400,
+      "sCircMaterialAndRetrofitAutarkyBp": 9100,
+      "sSafetyInterlockAndErgonomicsBp": 9600,
+      "sSancPrivacyAndCrisisRepairBp": 8950
+    },
+    "layer7DependencyBeforeBp": 2400,
+    "layer7DependencyAfterBp": 850
+  }
+}
+```
+* **Stage 4 Deterministic Read-Back (EN):**
+  > *"Evolving Scenario Alpha Node (`cascadia-bay-01` + `cascadia-crib-01`) after 10,000-tick Oasis rehearsal: expanding steward core from 4 to 8, growing Tool Library catalog from 145 to 260 tools, and upgrading electrical feeder lease to 9.00 kW with +12.0 dBA acoustic baffling. Eliminating all remaining Stage I DRM machines (6 Stage II Hybrid Retrofits + 4 Stage III Native Open-Spec machines online with continuous harmonic bearing telemetry at 1.50 g_rms threshold for 5-minute predictive swaps). Node Fitness F_alpha improves from 81.20% (8,120 bp) to 93.40% (9,340 bp) while Layer 7 dependency D_t drops from 24.00% (2,400 bp) to 8.50% (850 bp)."*
+
+---
+
+### 3.3 `LifecycleRepairIntent` (Pathway 4 Non-Member Crisis Mobility Repair — `R0_GUEST`)
+```json
+{
+  "@context": "urn:cid:bafkreialpha33contextv50",
+  "id": "urn:uuid:7a11b201-4410-4c9a-9b01-000000000103",
+  "type": "LifecycleRepairIntent",
+  "intakeMode": "PATHWAY_4_R0_GUEST_REPAIR_SANCTUARY",
+  "sanctuaryTicket": {
+    "type": "AnonymousRepairSanctuaryTicketV50",
+    "ticketId": "urn:collective:ephemeral:alpha-repair-sanctuary:99f2a10c",
+    "reputationFloorRequiredBp": 0,
+    "bccChargeAmount": 0,
+    "identityLoggingMode": "ZERO_ID_BLIND_NONCE"
+  },
+  "failedArtifactClass": "MOBILITY_WHEELCHAIR_CASTER_FORK_AND_BEARING",
+  "diagnosticSummary": "Fractured cast-aluminum front caster fork and seized 608ZZ bearing on walk-in guest wheelchair.",
+  "parametricReplacementBlueprintCid": "urn:cid:bafkreiwheelchairforkm8modularv50",
+  "EdgeLocalizedDimensions": {
+    "axleBoltDiameterUm": 8000,
+    "bearingBoreDiameterUm": 8000,
+    "bearingOuterDiameterUm": 22000,
+    "forkStemDiameterUm": 12700,
+    "interferenceFitToleranceUm": -15
+  },
+  "materialSource": "R0_SALVAGED_FBOM_STOCK_RESERVE",
+  "salvagedStockBatchId": "urn:stock:6061-t6-bar-salvage-042",
+  "estimatedExergyBudgetJ": 420000,
+  "targetCompletionLatencyS": 3600
+}
+```
+* **Stage 4 Deterministic Read-Back (EN):**
+  > *"Pathway 4 Crisis Repair Sanctuary Intake (`ticket: 99f2a10c`, zero-ID `R0_GUEST`, 0 BCC charge): Repairing fractured wheelchair front caster fork and seized 608ZZ bearing. Machining modular replacement fork (`bafkreiwheelchairforkm8modularv50`) from salvaged 6061-T6 aluminum bar (`salvage-042`, drawn from R0 Material Stock Reserve) with 12.700 mm stem (`1/2 inch` localized), 8.000 mm axle bore, and 22.000 mm bearing pocket (-15 um press fit). Exergy budget: 420 kJ; target completion within 60 minutes."*
+
+---
+
+### 3.4 `PersonalSlotIntent` (Inviolable $R_0$ Off-Peak Creative Access with Zero Telemetry)
+```json
+{
+  "@context": "urn:cid:bafkreialpha33contextv50",
+  "id": "urn:uuid:7a11b201-4410-4c9a-9b01-000000000104",
+  "type": "PersonalSlotIntent",
+  "targetWorkcellId": "cell-cnc-gantry-01",
+  "capabilityProofPresentation": "urn:bbs:proof:tier2-solo-operator-unlinkable-8831",
+  "slotWindowStartEpochS": 1795312800,
+  "slotWindowDurationS": 7200,
+  "telemetryMode": "ZERO_ARTIFACT_TELEMETRY_R0",
+  "blueprintLoggingEnabled": false,
+  "cameraAndMicrophoneHardwareRelay": "PHYSICALLY_OPEN_CIRCUIT",
+  "boundedResourceAccountingOnly": {
+    "maxSpindlePowerPeakMw": 2200000,
+    "maxAcousticCeilingCb": 5000,
+    "maxExergyAllowanceJ": 3600000,
+    "discreteSpindleWearTicksCharged": 120
+  }
+}
+```
+* **Stage 4 Deterministic Read-Back (EN):**
+  > *"Booking 2-hour off-peak R0 Personal Creative Slot on `cell-cnc-gantry-01` via unlinkable Tier 2 capability proof (`8831`). Privacy Mode: `ZERO_ARTIFACT_TELEMETRY_R0` — G-code buffers, blueprint files, and workpiece dimensions are erased from RAM on session exit, and shop cameras/microphones are physically open-circuited. Accounting records strictly aggregate exergy (<= 3.60 MJ), evening acoustic ceiling (<= 50.0 dBA), and 120 discrete spindle wear ticks."*
+
+---
+
+### 3.5 `NodeDecommissionIntent` (6-Gate Zero-E-Waste & Custody-Safe Termination)
+```json
+{
+  "@context": "urn:cid:bafkreialpha33contextv50",
+  "id": "urn:uuid:7a11b201-4410-4c9a-9b01-000000000105",
+  "type": "NodeDecommissionIntent",
+  "targetNodeDid": "did:collective:node:alpha-fab-shop:cascadia-bay-01",
+  "coupledToolLibraryDid": "did:collective:node:alpha-tool-lib:cascadia-crib-01",
+  "decommissionMode": "CELLULAR_NODE_MERGER",
+  "successorGuildNodeDid": "did:collective:node:alpha-fab-shop:cascadia-campus-02",
+  "sixGateChecklist": {
+    "gate1ActiveToolCustodyRecalledCount": 145,
+    "gate1OpenSanctuaryRepairsTransferred": 0,
+    "gate2MachinesAndToolsEndowedCount": 155,
+    "gate2SalvagedFbomStockTransferredMg": 840000000,
+    "gate2ZeroEWasteCertified": true,
+    "gate3BlueprintsAndCalibrationPinnedCid": "urn:cid:bafybeialphaarchivev50",
+    "gate4Layer3BccNetBalance": 0,
+    "gate5EnvelopingLeaseReleasedId": "urn:lease:enveloping:industrial-bay-04",
+    "gate6Layer7AccountsTerminated": true,
+    "gate6KmsZeroizationLatencyMs": 42
+  }
+}
+```
+* **Stage 4 Deterministic Read-Back (EN):**
+  > *"Executing 6-Gate Cellular Node Merger for `cascadia-bay-01` + `cascadia-crib-01` into `cascadia-campus-02`: All 145 portable tools recalled; 155 machines/tools and 840.0 kg of graded fBOM stock transferred under zero-e-waste endowment receipts; all local blueprints and kinematic calibration matrices pinned to Sovereign Libraries (`bafybeialphaarchivev50`); Layer 3 BCC ledger settled to 0; Enveloping Node lease `industrial-bay-04` released safely; Layer 7 vendor tunnels closed (Phi_t = 0); local `col-kmsd` enclave keys zeroized in 42 ms."*
+
+---
+
+### 3.6 `OntologyLifecycleIntent` (Upward Substrate Drift Decompilation $\to$ Semantic Diff)
+```json
+{
+  "@context": "urn:cid:bafkreialpha33contextv50",
+  "id": "urn:uuid:7a11b201-4410-4c9a-9b01-000000000106",
+  "type": "OntologyLifecycleIntent",
+  "lifecycleStage": "STAGE_5_SUBSTRATE_DRIFT_SEMANTIC_DIFF",
+  "sourceBlueprintCid": "urn:cid:bafkreikigumibeamjointv50",
+  "triggeringConstraint": "TIER_3_TRUE_CONSTRAINT_HARD_BLOCK",
+  "workcellTelemetrySnapshot": {
+    "workcellId": "cell-cnc-gantry-01",
+    "substitutedMaterial": "SALVAGED_EUCALYPTUS_CITRIODORA_HIGH_DENSITY",
+    "measuredDensityKgM3": 980,
+    "observedBearingVibrationRmsUg": 2650000,
+    "maxPermittedVibrationRmsUg": 1800000
+  },
+  "proposedSemanticDiff": {
+    "parameterPath": "alpha:roughingPassDepthUm",
+    "previousValueUm": 6000,
+    "proposedValueUm": 3500,
+    "parameterFeedPath": "alpha:spindleFeedRateUmS",
+    "previousFeedUmS": 45000,
+    "proposedFeedUmS": 28000,
+    "oasisCanaryVerificationTicks": 10000
+  }
+}
+```
+* **Stage 4 Deterministic Read-Back (EN):**
+  > *"Stage 5 Substrate Drift Semantic Diff decompiled from Tier 3 Hard-Block on `cell-cnc-gantry-01`: Substituted high-density timber (`Eucalyptus citriodora`, 980 kg/m^3) caused spindle bearing vibration (2.65 g_rms) exceeding safety ceiling (1.80 g_rms) at 6.000 mm pass depth. Proposed parametric variant reduces roughing pass depth to 3.500 mm and feed rate from 45.0 mm/s to 28.0 mm/s, verified across 10,000 Oasis ticks."*
+
+---
+
+### 3.7 `ArtifactFabricationIntent` (Recursive Multi-Modal Composite Build: 3D-Printed Spool Polymer + Pre-Cut Developed Wood + Machined Metal with Storage Space & Transport Weight)
+```json
+{
+  "@context": "urn:cid:bafkreialpha33contextv50",
+  "id": "urn:uuid:7a11b201-4410-4c9a-9b01-000000000107",
+  "type": "ArtifactFabricationIntent",
+  "blueprintSpecificationCid": "urn:cid:bafkreicargotrikegantrybracev50",
+  "executableBpmnProcessId": "AlphaRecursiveCompositeBlueprintProcess",
+  "visualArtifactBundle": {
+    "type": "VisualArtifactBundleV50",
+    "gltfExplodedViewCid": "urn:cid:bafybeigltftrikebraceexplodedv50",
+    "stepCadGeometryCid": "urn:cid:bafybeisteptrikebracebrepv50",
+    "svgNestingLayoutCid": "urn:cid:bafybeisvgtimbernestingsheetv50",
+    "eInkAssemblyCardCid": "urn:cid:bafkreieink1bitassemblycardv50"
+  },
+  "recursiveCompositeBuildTree": {
+    "type": "RecursiveCompositeNodeV50",
+    "nodeId": "root-composite-cargo-trike-gantry-brace",
+    "modalityClass": "MULTI_MATERIAL_COMPOSITE_ASSEMBLY",
+    "bpmnSubProcessId": "SubProcess_CompositeJoineryAndMetrology",
+    "childCompositeNodes": [
+      {
+        "nodeId": "subnode-01-3dprinted-petgcf-pivot-housing",
+        "modalityClass": "ADDITIVE_3D_POLYMER",
+        "assignedWorkcellId": "cell-3dprint-voron-01",
+        "bpmnSubProcessId": "SubProcess_AdditivePolymerPrint",
+        "consumedMaterialLot": {
+          "type": "MaterialStockLotV50",
+          "lotId": "urn:stock:spool-petgcf-1750um-drybox-09",
+          "materialClass": "RECYCLED_PETG_CARBON_FIBER_1750UM_SPOOL",
+          "materialMaturityState": "RAW_FEEDSTOCK",
+          "filamentDiameterUm": 1750,
+          "linearConsumedUm": 112500000,
+          "consumedMassMg": 340000,
+          "remainingSpoolMassAfterMg": 660000,
+          "storageVolumeCm3": 2400,
+          "boundingBoxXUm": 200000,
+          "boundingBoxYUm": 200000,
+          "boundingBoxZUm": 60000,
+          "rackSlotClass": "DRYBOX_FILAMENT_CAROUSEL",
+          "humidityCeilingRhBp": 1500,
+          "transportMassMg": 1250000
+        },
+        "producedIntermediateOutput": {
+          "type": "MaterialStockLotV50",
+          "lotId": "urn:stock:developed-petgcf-pivot-housing-01",
+          "materialMaturityState": "DEVELOPED_INTERMEDIATE",
+          "consumedMassMg": 340000,
+          "storageVolumeCm3": 720,
+          "boundingBoxXUm": 120000,
+          "boundingBoxYUm": 100000,
+          "boundingBoxZUm": 60000,
+          "transportMassMg": 340000
+        }
+      },
+      {
+        "nodeId": "subnode-02-kigumi-mortised-hardwood-strut",
+        "modalityClass": "TIMBER_JOINERY_WOOD",
+        "assignedWorkcellId": "cell-cnc-gantry-01",
+        "bpmnSubProcessId": "SubProcess_TimberJoineryBypassRoughSaw",
+        "preCutDevelopedStockShortCircuit": true,
+        "skippedRoughSawingAndPlaningTasks": [
+          "Task_RipSawRoughTimberPlank",
+          "Task_FourSideThicknessPlaner"
+        ],
+        "consumedMaterialLot": {
+          "type": "MaterialStockLotV50",
+          "lotId": "urn:stock:precut-eucalyptus-blank-40x60x850-014",
+          "materialClass": "KILN_DRIED_EUCALYPTUS_PRECUT_DIMENSIONAL_BLANK",
+          "materialMaturityState": "DEVELOPED_INTERMEDIATE",
+          "consumedMassMg": 1680000,
+          "remnantOffcutMassMg": 280000,
+          "reCatalogedRemnantLotId": "urn:stock:precut-eucalyptus-remnant-40x60x140-014r",
+          "reCatalogedRemnantStorageVolumeCm3": 336,
+          "storageVolumeCm3": 2040,
+          "boundingBoxXUm": 850000,
+          "boundingBoxYUm": 60000,
+          "boundingBoxZUm": 40000,
+          "rackSlotClass": "CANTILEVER_TIMBER_RACK",
+          "humidityCeilingRhBp": 5500,
+          "transportMassMg": 1680000
+        }
+      },
+      {
+        "nodeId": "subnode-03-machined-aluminum-bearing-sleeve-and-steel-gusset",
+        "modalityClass": "CNC_METALWORKING",
+        "assignedWorkcellId": "cell-lathe-mill-02",
+        "bpmnSubProcessId": "SubProcess_MetalTurningAndGusset",
+        "consumedMaterialLot": {
+          "type": "MaterialStockLotV50",
+          "lotId": "urn:stock:6061-t6-round-bar-38100um-042",
+          "materialClass": "ALUMINUM_6061_T6_ROUND_BAR_AND_M8_FASTENERS",
+          "materialMaturityState": "RAW_FEEDSTOCK",
+          "consumedMassMg": 520000,
+          "remnantOffcutMassMg": 110000,
+          "storageVolumeCm3": 450,
+          "boundingBoxXUm": 250000,
+          "boundingBoxYUm": 38100,
+          "boundingBoxZUm": 38100,
+          "rackSlotClass": "EURO_TOTE_400X300",
+          "transportMassMg": 520000
+        }
+      }
+    ]
+  },
+  "finishedCompositeArtifactEnvelope": {
+    "type": "MaterialStockLotV50",
+    "lotId": "urn:artifact:finished-trike-gantry-brace-2026-088",
+    "materialMaturityState": "FINISHED_DURABLE_ARTIFACT",
+    "consumedMassMg": 2150000,
+    "storageVolumeCm3": 3600,
+    "boundingBoxXUm": 750000,
+    "boundingBoxYUm": 120000,
+    "boundingBoxZUm": 40000,
+    "rackSlotClass": "EURO_TOTE_400X300",
+    "transportMassMg": 2150000,
+    "transitContainerClass": "CARGO_BIKE_EURO_TOTE_45KG",
+    "scenarioBetaTransitHandoffReady": true
+  },
+  "cribStorageAndExergyVerification": {
+    "totalStagedInputStorageVolumeCm3": 4890,
+    "cribAvailableFreeRackVolumeCm3": 142000,
+    "totalExergyBudgetJ": 1850000
+  }
+}
+```
+* **Stage 4 Deterministic Read-Back (EN):**
+  > *"Executing Recursive Multi-Modal Blueprint Workflow `AlphaRecursiveCompositeBlueprintProcess` (`bafkreicargotrikegantrybracev50`, backed by 3D glTF exploded view + 2D SVG timber nesting sheet + E-Ink assembly card):*
+  > *1. **Additive Polymer Branch (`cell-3dprint-voron-01`):** Consuming 340.0 g (112.50 m) of 1.75 mm PETG-CF from `RAW_FEEDSTOCK` dry-box spool `drybox-09` (660.0 g remaining on spool; 2,400 cm^3 dry-box carousel slot) to print intermediate pivot housing (`720 cm^3`, `340.0 g`).*
+  > *2. **Timber Joinery Branch (`cell-cnc-gantry-01`):** Found matching `DEVELOPED_INTERMEDIATE` pre-cut Eucalyptus blank `40x60x850 mm` (`2,040 cm^3`, `1.68 kg`) in Cantilever Rack — **dynamically bypassing rough-sawing and 4-side planing tasks**. Usable 140 mm offcut remnant (`280.0 g`, `336 cm^3`) will be automatically re-cataloged into Domain B Crib as `precut-eucalyptus-remnant-40x60x140-014r`.*
+  > *3. **CNC Metal Branch (`cell-lathe-mill-02`):** Turning 6061-T6 aluminum bearing sleeve (`38.100 mm` OD bar `RAW_FEEDSTOCK`, `520.0 g` consumed, `450 cm^3`).*
+  > *4. **Composite Joinery, Storage & Transport Envelope:** Assembling 3D-printed housing + pre-cut wood strut + machined aluminum sleeve into finished composite artifact (`750x120x40 mm`). Occupied crib storage space: `3,600 cm^3` (staged inputs `4,890 cm^3` <= `142,000 cm^3` free rack capacity). Gross transport weight: `2.150 kg` (`2,150,000 mg`), assigned to `CARGO_BIKE_EURO_TOTE_45KG` for `Scenario Beta` delivery."*
