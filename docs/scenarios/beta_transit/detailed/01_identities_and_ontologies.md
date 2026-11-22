@@ -1,0 +1,331 @@
+# Module 01: Semantic Identities, Volumetric/Mass Cargo Packing Ontology & The 6-Stage Ontological Lifecycle (`SCN-BETA-TRANSIT`)
+
+* **Scenario:** Scenario Beta — Five-Artery Logistics, Cold-Chain Milk-Runs & Autonomous `No-Transit` Veto (`SCN-BETA-TRANSIT`)
+* **Parent Index:** [detailed/README.md](./README.md) · [Main Scenario README](../README.md)
+
+---
+
+## 1. Cryptographic Identities & Trust Anchors Across All Three Coupled Domains
+
+Scenario Beta separates depot/grid/passenger-hub infrastructure identities from courier/driver/lineman craft credentials, anonymous passenger cohort tokens, and zero-ID crisis mobility passes so that passenger safety, universal accessibility, cold-chain custody, and microgrid stability are cryptographically verifiable without turning transit corridors into a surveillance panopticon.
+
+| Identity Class | Identifier / Format | Bound Domain & Cryptographic Purpose |
+| :--- | :--- | :--- |
+| **1. Domain A Node Identity (`BetaTransitDepotNode`)** | `did:collective:node:beta-transit-depot:<watershed>-<depot-id>` (`Ed25519` + `X25519` hardware enclave in `col-kmsd`) | Signs consolidated Clarke-Wright `CVRP` freight milk-run manifests (`etaRouteBp >= 6000`), perimeter `VLAN 40` break-bulk receipts, two-phase `HTLC` cold-chain delivery preimages, and **Stage II Open-BMS / VESC Retrofit Certificates** (`ProofOfStewardshipRetrofitRecordV50`). |
+| **2. Domain B Node Identity (`BetaArteryIntertieNode`)** | `did:collective:node:beta-artery-intertie:<watershed>-<bus-id>` (`Ed25519` + DIN-rail PLC enclave on `VLAN 20`) | Signs peer-to-peer $48\,\mathrm{V}/380\,\mathrm{V}$ DC exergy transfers, rainwater/greywater reed-bed cascade logs, hardware-signed $\ge 8{,}000\,\mathrm{bp}$ river instream flow attestations, and $915\,\mathrm{MHz}$ LoRa Reticulum / `DTN` routing tables. |
+| **3. Domain C Node Identity (`BetaPassengerMobilityNode`)** | `did:collective:node:beta-passenger-mobility:<watershed>-<hub-id>` (`Ed25519` + tactile Braille/E-Ink shelter totem keypair) | Signs neighborhood passenger shuttle and solar river-ferry timetables, zero-knowledge cohort dispatch authorizations, perimeter `VLAN 40` commuter-rail/bus `GTFS-RT` transfer holds, and GPS-free active mobility crib custody leases (`SharedMobilityCustodyLeaseV50`). |
+| **4. Kneeling Passenger Shuttle, Solar Ferry, Cargo E-Trike & Smart Euro-Tote Identity** | `did:collective:hw:beta-fleet:<vehicle-or-tote-id>` (bound to open VESC/BMS MCU + `ATECC608A` sensor logger) | For Domain C shuttles/ferries: attests step-free kneeling height ($\le 15{,}000\,\mu\mathrm{m}$), wheelchair ramp slope ($\le 833\,\mathrm{bp}$), sensory-calm cabin noise ($\le 5{,}500\,\mathrm{cB}$), and hardware-absent GPS on borrowed e-bikes/*bakfiets*. For Domain A cargo trikes/totes: signs cold-chain (`[275,150, 277,150] mK`) and hot-hold (`>= 333,150 mK`) logs, payload mass ($\pm 5{,}000\,\mathrm{mg}$), wheel-bearing harmonics (`ug_rms`), and 4 TB NVMe `DTN` caches. |
+| **5. Shuttle Driver, Ferry Pilot, Courier, Mechanic & Microgrid Steward Identity (`N_s`)** | `did:peer:4z...` (pairwise pseudonymous DID) + **Pillar II (`collective:WorkCapabilityMatrix`)** `BBS+` selective-disclosure credentials (`Scenario Kappa`) | Proves operational competency (`TIER_1_APPRENTICE_COURIER`, `TIER_2_SHUTTLE_DRIVER_AND_48V_STEWARD`, `TIER_3_HVDC_AND_BARGE_MASTER`) to operate passenger shuttles, unlock cargo trikes, perform Stage II BMS/VESC retrofits, or switch $380\,\mathrm{V}$ HVDC contactors; anchors voting weight $V_i(t) = 1 + R_i(t)$. |
+| **6. Anonymous Community Rider & Household Peer (`N_p`)** | Unlinkable `BBS+` cohort token (`AnonymousTransitAppetiteLeaseV50`) | Signals passenger shuttle/ferry boarding demand (`stopClusterId`, wheelchair/child-seat bays, bike rack slots), borrows GPS-free shared e-bikes/*bakfiets*/wheelchairs, or shares household surplus solar/water without tracking individual trip origins/destinations; exercises the constituent **`No-Transit` Spatial Veto**. |
+| **7. Pathway 4 Non-Member Crisis Mobility, Safe-Exit, Evacuation & Humanitarian Courier Sanctuary Token (`R0_GUEST`)** | `urn:collective:ephemeral:beta-transit-sanctuary:<24h-blind-nonce>` (`AnonymousTransitSanctuaryPassV50`) | Issued with **zero ID, zero reputation ($R_i = 0$), and zero fare (`0 BCC`)** to any non-member, unhoused neighbor, elder, person with disability, `< 500 ms` `Scenario Omicron` safe-exit survivor, or climate evacuee needing passenger shuttle/ferry rides, single-rider wheelchair/perinatal priority dispatch, GPS-free e-bike/wheelchair borrow, or free humanitarian delivery of `Scenario Gamma` $R_0$ meals and `Scenario Alpha` repaired mobility aids. |
+
+---
+
+## 2. Pillar II Work-Capability Credentials & Stage II E-Trike/BMS Retrofit Onboarding (`Scenario Kappa`)
+
+To prevent courier burnout (`Scenario Sigma`) while guaranteeing safety across heavy cargo e-trikes, river barges, and $380\,\mathrm{V}$ HVDC buses, Scenario Beta binds operational access to Layer 5's **Pillar II (`collective:WorkCapabilityMatrix`)**:
+
+1. **Tier 0 — Pedestrian Greenway, Passenger Shuttle & Porch NFC Tote Drop-Box (`TIER_0_OPEN_COMMONS`):**
+   * Open to all residents ($N_p$) and `R0_GUEST` sanctuary pass holders with zero credential friction.
+2. **Tier 1 — Dual-Key Apprentice Courier & Stage II Battery/VESC Retrofit Bench (`TIER_1_APPRENTICE_TETHER`):**
+   * *Scope:* Assisted cargo-trike milk-run co-piloting, `DTN` sneakernet NVMe dock syncing, and **Stage II Right-to-Repair Open-BMS / Open-VESC Retrofits** (excising proprietary CAN-locked e-bike controllers and cloud-tethered solar inverters, installing open RISC-V BMS/VESC boards and wheel-hub MEMS accelerometers in partnership with `Scenario Alpha`).
+   * *Reputation Onboarding from Zero ($R_i(0) = 0$):* Completing a verified Stage II e-trike BMS or microgrid inverter retrofit mints a dual-signed `ProofOfStewardshipRetrofitRecordV50`, awarding the newcomer their initial $+\Delta R_i(t)$ (`+250 bp` to `+500 bp`) in `beta_transit`.
+3. **Tier 2 — Solo Cargo-Trike Courier, Cold-Chain Custodian & $48\,\mathrm{V}$/Cistern Intertie Steward (`TIER_2_SOLO_COURIER_STEWARD`):**
+   * *Scope:* Solo operation of articulated cargo e-trikes (`<= 180,000,000 mg` payload), two-phase `HTLC` cold-chain handoffs, and neighborhood $48\,\mathrm{V}$ DC / greywater reed-bed manifold balancing.
+4. **Tier 3 — Watershed Shuttle/Barge Pilot, $380\,\mathrm{V}$ HVDC Lineman & Hydrological Commissioner (`TIER_3_MASTER_ARTERY_STEWARD`):**
+   * *Scope:* Multi-valley electric shuttle/barge command, $380\,\mathrm{V}$ HVDC protection relay calibration (`ABNT NBR 16149` / `IEEE 1547`), and hardware verification of the $\ge 8{,}000\,\mathrm{bp}$ river instream flow weir.
+
+---
+
+## 3. Volumetric (`storageVolumeCm3`) & Mass (`transportMassMg`) Multi-Modal Cargo Packing Ontology (`CargoManifestLotV50`)
+
+Because Scenario Beta is the physical circulation backbone connecting **Scenario Alpha (`alpha_fabrication`)** and **Scenario Gamma (`gamma_kitchen`)**, every item loaded onto a cargo e-trike, trailer, or river barge is unified under `beta:CargoManifestLotV50`, directly preserving Scenario Alpha's `MaterialStockLotV50` physical envelope properties:
+
+1. **Material & Cargo Maturity Continuity (`beta:cargoMaturityClass`):**
+   * `"ALPHA_RAW_FEEDSTOCK"` — Transporting raw 3D filament spools (in sealed dry-boxes $\le 1{,}500\,\mathrm{bp}$ RH), rough timber planks, or salvaged metal bars from the perimeter break-bulk dock or `Scenario Mu`/`Eta` to an Alpha workshop.
+   * `"ALPHA_DEVELOPED_INTERMEDIATE"` — Transporting **already pre-cut and planed wood blanks** (`precut-eucalyptus-blank-40x60x850`), laser-cut metal gussets, or 3D-printed sub-brackets between specialized sister workshops during a recursive multi-modal BPMN build.
+   * `"ALPHA_FINISHED_COMPOSITE_ARTIFACT"` — Delivering a completed multi-material assembly (combining 3D-printed polymer + pre-cut wood + machined metal) or a Pathway 4 repaired wheelchair/mobility aid to a resident or sanctuary guest.
+   * `"GAMMA_PERISHABLE_COLD_CHAIN"` / `"GAMMA_HOT_TIFFIN_HOLD"` — Delivering fresh harvest produce (`[275,150, 277,150] mK` / $2.0\text{–}4.0^\circ\mathrm{C}$) or hot stainless tiffins ($\ge 333{,}150\,\mathrm{mK}$ / $60.0^\circ\mathrm{C}$) from `Scenario Gamma`.
+   * `"MU_CIRCULAR_BACKHAUL"` — Returning rinsed empty tiffins, wood/metal shop offcuts, or organic compost buckets on the backhaul leg so the trike never runs empty ($\eta_{\mathrm{route}} \ge 6{,}000\,\mathrm{bp}$).
+2. **3D Volumetric Packing (`storageVolumeCm3`, `boundingBoxXUm/YUm/ZUm`) & Axle Mass (`transportMassMg`):**
+   * Every cargo lot declares its integer 3D bounding box (`um`), displaced volume (`storageVolumeCm3`), and gross transport weight (`transportMassMg`).
+   * The Layer 4 Clarke-Wright `CVRP` solver packs lots into standardized modular containers (`BACKPACK_COURIER_5KG` $\le 25{,}000\,\mathrm{cm^3} / 5{,}000{,}000\,\mathrm{mg}$; `CARGO_BIKE_EURO_TOTE_45KG` $600{,}000 \times 400{,}000 \times 320{,}000\,\mu\mathrm{m} = 76{,}800\,\mathrm{cm^3} / 45{,}000{,}000\,\mathrm{mg}$; `ARTICULATED_TRIKE_TRAILER_180KG` $\le 600{,}000\,\mathrm{cm^3} / 180{,}000{,}000\,\mathrm{mg}$), enforcing both volumetric and center-of-gravity axle constraints before dispatch.
+
+---
+
+## 3.5 Domain C Convivial Passenger Mobility, Universal Accessibility (`ADA` / `ABNT NBR 9050`) & GPS-Free Shared Active Fleet Ontology
+
+To guarantee that moving people (Artery 1 — `BetaPassengerMobilityNode`) is treated as a first-class civic and constitutional right rather than an afterthought to freight, Scenario Beta defines three dedicated ontological classes for Domain C:
+
+1. **Zero-Surveillance Passenger Mobility & Accessibility Priority (`beta:PassengerMobilityIntent` & `beta:AccessibleShuttleEnvelopeV50`):**
+   * **Unlinkable Cohort Boarding (`AnonymousTransitAppetiteLeaseV50`):** Passengers signal trip appetite between coarse stop clusters (`originStopClusterId`, `destinationStopClusterId`, e.g., `"stop-zeta-courtyard-01"` $\to$ `"stop-vlan40-perimeter-rail-hub"`) without exposing personal DIDs or building a central travel history.
+   * **First-Class Physical & Sensory Accessibility (`ADA` / `ABNT NBR 9050`):** Every passenger shuttle, electric rickshaw, and solar river ferry is validated in 64-bit SI integers against:
+     * `beta:stepFreeBoardingHeightUm` ($\le 15{,}000\,\mu\mathrm{m}$ / $15.0\,\mathrm{mm}$ level-boarding gap via kneeling suspension or floating dock gangway),
+     * `beta:wheelchairRampSlopeBp` ($\le 833\,\mathrm{bp}$ / $1:12$ maximum ramp incline),
+     * `beta:wheelchairSecurementBaysCount` ($\ge 2$ ISO 10542 four-point tie-down bays) and `beta:childSeatIsofixAnchorsCount`,
+     * `beta:sensoryCalmCabinAcousticCb` ($\le 5{,}500\,\mathrm{cB}$ / $55.0\,\mathrm{dBA}$ interior cabin noise ceiling for neurodivergent passengers, elders, and `Scenario Sigma` burnout-recovery riders).
+   * **Human Dignity Single-Rider Priority Override (`beta:accessibilityPriorityOverride`):** Unlike Domain A freight (which waits for $\eta_{\mathrm{route}} \ge 6{,}000\,\mathrm{bp}$), any `PassengerMobilityIntent` with `accessibilityPriorityOverride == true` (wheelchair/mobility-aid rider, pregnant/postpartum parent from `Scenario Delta`, elder from `Scenario Phi`, night-safety rider, `< 500 ms` `Scenario Omicron` safe-harbor exit, or `R0_GUEST` crisis pass) dispatches immediately even for **1 passenger (`passengerCount >= 1`)** at `0 BCC` fare.
+   * **Passenger Luggage, Stroller & Bike-Rack Volumetric Integration:** Passengers declare `wheelchairBaysRequired`, `childSeatsRequired`, `bicycleRackSlotsRequired`, `passengerLuggageVolumeCm3`, and `passengerLuggageMassMg` so the shuttle reserves physical bay volume before arrival.
+
+2. **GPS-Free Shared Active Mobility Crib (`beta:SharedMobilityCustodyLeaseV50`):**
+   * Governs neighborhood free-borrow cribs of pedal bicycles, passenger e-bikes, family *bakfiets* (cargo bikes with rain canopies and 2–4 child seats), recumbent hand-cycles, and all-terrain electric wheelchairs.
+   * **Hardware-Verified Absence of GPS (`beta:gpsTrackingHardwareInstalled == false`):** Borrowed personal mobility vehicles physically contain **zero GPS receiver modules and zero cellular telemetry SIMs**—recording only aggregate wheel odometer revolutions (`cumulativeWheelRevolutions`) and return battery `SoC_bp` for predictive maintenance in *The Workshop Lens*.
+
+3. **Free-Roaming Vehicle Custody Leasing & Cross-Scenario Intent Montage (`beta:VehicleCustodyLeaseIntent`, `beta:AutonomousRoamLeaseV50` & `beta:ConvivialExcursionMontageV50`):**
+   * **Unscheduled Free Roaming Across the Land:** Allows friends or families to lease trail mountain bikes (`TRAIL_EMTB_FULL_SUSPENSION`), touring gravel bikes, shared 5-to-7-seat electric family station wagons (`ELECTRIC_FAMILY_TRAIL_WAGON`), 4x4 forestry EVs, or solar teardrop micro-campers (`SOLAR_TEARDROP_MICRO_CAMPER`) for multi-hour or multi-day open-horizon excursions (`beta:leaseDurationS`), optionally combining a vehicle with modular hitch/roof attachments (`beta:modularAttachmentClass`: `"HITCH_4_BIKE_TRAIL_RACK"`, `"ROOF_CAMPING_GEAR_BOX"`, `beta:attachedActiveBikesCount`).
+   * **Inviolable $R_0$ Roaming Privacy (`beta:roamPrivacyMode == "ROAM_FREE_ZERO_GPS_TELEMETRY_R0"`):** Enforced in hardware via a physical **Dashboard Faraday GNSS Open-Circuit Switch**. Offline vector trail and topographic maps run locally on the vehicle's dashboard slate while logging **zero GPS trace, zero route history, and zero destination telemetry**. Upon return, settlement accounts strictly for custody duration (`leaseDurationS`), aggregate odometer wear (`beta:odometerAllowanceMeters`), and battery exergy replenished (`beta:rechargedExergyJ`).
+   * **Cross-Scenario Excursion Montage (`beta:ConvivialExcursionMontageV50`):** Composes a Domain C free-roaming vehicle/bike lease with:
+     * **`Scenario Alpha` (`alpha:ToolCustodyLeaseIntent`):** Checking out tents, sleeping pads, solar lanterns, and trail tools from the neighborhood Tool & Outfitter Library,
+     * **`Scenario Gamma` (`gamma:TrailProvisionPackIntent`):** Packing multi-day trail food & potable water crates, verified against the leased vehicle's trunk volume (`storageVolumeCm3`) and payload (`transportMassMg`), and
+     * **`Scenario Eta` / `Scenario Zeta` (`eta:AnonymousCampgroundClearanceV50`):** Syncing offline watershed trail maps and unlinkable `BBS+` backcountry campsite clearance tokens.
+
+---
+
+## 4. The 6-Stage Operational Lifecycle of Semantic Intents, Multi-Artery Ontologies & Volumetric Manifests
+
+```mermaid
+flowchart TD
+    S1["Stage 1: Vernacular Mobility, Logistics & Utility Emergence in G_dialect^(k)<br/>('kneeling wheelchair shuttle to 08:15 train', 'two crates of pre-cut wood')"]
+    S2["Stage 2: Edge SI Localization Functor & QUDT / SHACL Binding<br/>(rampSlopeBp <= 833, storageVolumeCm3, transportMassMg, mK, mW, instreamFlowBp >= 8000)"]
+    S3["Stage 3: @vocab: null Boundary, 3-Tier L4 Cascade & 10,000-Tick Oasis Canary<br/>(Tier 1 extra kneeling shuttle or Euro-tote split, Tier 2 rickshaw + solar ferry relay)"]
+    S4["Stage 4: Guild Ratification V_i(t) = 1 + R_i(t) & Constituent No-Transit Veto<br/>(Offline Context_CID pinned to Three Sovereign Libraries)"]
+    S5["Stage 5: Downward Shuttle Headway / CVRP / PLC Compilation & Dormant Equilibrium<br/>(Upward Substrate Drift: Tier 3 Hard-Block -> L6 Semantic Diff)"]
+    S6["Stage 6: Stigmergic Thermodynamic Ranking & @context Aliasing<br/>(Empirical J/passenger-km + cold-chain fidelity updates collective:thermodynamicProof)"]
+
+    S1 --> S2 --> S3 --> S4 --> S5 --> S6
+    S5 -- "Tier 3 True-Constraint Hard-Block (Semantic Diff)" --> S2
+    S6 -- "Field Telemetry & Bearing MTBF Feedback" --> S1
+```
+
+---
+
+## 5. Offline JSON-LD `@context` & W3C `SHACL` Shapes (`SCN-BETA-TRANSIT`)
+
+### 5.1 Offline Content-Addressed JSON-LD `@context` (`urn:cid:bafkreibeta33contextv50`)
+```json
+{
+  "@context": {
+    "@version": 1.1,
+    "@vocab": null,
+    "collective": "https://schema.collective.org/v5/",
+    "beta": "https://schema.collective.org/v5/beta/",
+    "alpha": "https://schema.collective.org/v5/alpha/",
+    "qudt": "http://qudt.org/schema/qudt/",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "id": "@id",
+    "type": "@type",
+    "BetaTransitDepotNode": "beta:BetaTransitDepotNode",
+    "BetaArteryIntertieNode": "beta:BetaArteryIntertieNode",
+    "BetaPassengerMobilityNode": "beta:BetaPassengerMobilityNode",
+    "CargoManifestLotV50": "beta:CargoManifestLotV50",
+    "AccessibleShuttleEnvelopeV50": "beta:AccessibleShuttleEnvelopeV50",
+    "SharedMobilityCustodyLeaseV50": "beta:SharedMobilityCustodyLeaseV50",
+    "NoTransitPolygonV50": "beta:NoTransitPolygonV50",
+    "AnonymousTransitSanctuaryPassV50": "beta:AnonymousTransitSanctuaryPassV50",
+    "ProofOfStewardshipRetrofitRecordV50": "alpha:ProofOfStewardshipRetrofitRecordV50",
+    "NodeGenesisIntent": "collective:NodeGenesisIntent",
+    "NodeEvolutionIntent": "collective:NodeEvolutionIntent",
+    "NodeDecommissionIntent": "collective:NodeDecommissionIntent",
+    "OntologyLifecycleIntent": "collective:OntologyLifecycleIntent",
+    "PassengerMobilityIntent": "beta:PassengerMobilityIntent",
+    "SharedMobilityCustodyIntent": "beta:SharedMobilityCustodyIntent",
+    "VehicleCustodyLeaseIntent": "beta:VehicleCustodyLeaseIntent",
+    "AutonomousRoamLeaseV50": "beta:AutonomousRoamLeaseV50",
+    "ConvivialExcursionMontageV50": "beta:ConvivialExcursionMontageV50",
+    "FreightCourierIntent": "beta:FreightCourierIntent",
+    "ExergyIntertieIntent": "beta:ExergyIntertieIntent",
+    "HydroTransferIntent": "beta:HydroTransferIntent",
+    "NoTransitPolygonAmendment": "beta:NoTransitPolygonAmendment",
+    "roamVehicleClass": { "@id": "beta:roamVehicleClass", "@type": "xsd:string" },
+    "modularAttachmentClass": { "@id": "beta:modularAttachmentClass", "@type": "xsd:string" },
+    "attachedActiveBikesCount": { "@id": "beta:attachedActiveBikesCount", "@type": "xsd:long" },
+    "leaseDurationS": { "@id": "beta:leaseDurationS", "@type": "xsd:long" },
+    "odometerAllowanceMeters": { "@id": "beta:odometerAllowanceMeters", "@type": "xsd:long" },
+    "roamPrivacyMode": { "@id": "beta:roamPrivacyMode", "@type": "xsd:string" },
+    "faradayGnssSwitchState": { "@id": "beta:faradayGnssSwitchState", "@type": "xsd:string" },
+    "passengerCount": { "@id": "beta:passengerCount", "@type": "xsd:long" },
+    "wheelchairBaysRequired": { "@id": "beta:wheelchairBaysRequired", "@type": "xsd:long" },
+    "childSeatsRequired": { "@id": "beta:childSeatsRequired", "@type": "xsd:long" },
+    "bicycleRackSlotsRequired": { "@id": "beta:bicycleRackSlotsRequired", "@type": "xsd:long" },
+    "stepFreeBoardingHeightUm": { "@id": "beta:stepFreeBoardingHeightUm", "@type": "xsd:long" },
+    "wheelchairRampSlopeBp": { "@id": "beta:wheelchairRampSlopeBp", "@type": "xsd:long" },
+    "sensoryCalmCabinAcousticCb": { "@id": "beta:sensoryCalmCabinAcousticCb", "@type": "xsd:long" },
+    "accessibilityPriorityOverride": { "@id": "beta:accessibilityPriorityOverride", "@type": "xsd:boolean" },
+    "gpsTrackingHardwareInstalled": { "@id": "beta:gpsTrackingHardwareInstalled", "@type": "xsd:boolean" },
+    "fareBccCharged": { "@id": "beta:fareBccCharged", "@type": "xsd:long" },
+    "cargoMaturityClass": { "@id": "beta:cargoMaturityClass", "@type": "xsd:string" },
+    "storageVolumeCm3": { "@id": "alpha:storageVolumeCm3", "@type": "xsd:long" },
+    "transportMassMg": { "@id": "alpha:transportMassMg", "@type": "xsd:long" },
+    "boundingBoxXUm": { "@id": "alpha:boundingBoxXUm", "@type": "xsd:long" },
+    "boundingBoxYUm": { "@id": "alpha:boundingBoxYUm", "@type": "xsd:long" },
+    "boundingBoxZUm": { "@id": "alpha:boundingBoxZUm", "@type": "xsd:long" },
+    "transitContainerClass": { "@id": "alpha:transitContainerClass", "@type": "xsd:string" },
+    "etaRouteLoadFactorBp": { "@id": "beta:etaRouteLoadFactorBp", "@type": "xsd:long" },
+    "thermalWindowMinMk": { "@id": "beta:thermalWindowMinMk", "@type": "xsd:long" },
+    "thermalWindowMaxMk": { "@id": "beta:thermalWindowMaxMk", "@type": "xsd:long" },
+    "instreamFlowPreservedBp": { "@id": "beta:instreamFlowPreservedBp", "@type": "xsd:long" },
+    "householdSurvivalSocFloorBp": { "@id": "beta:householdSurvivalSocFloorBp", "@type": "xsd:long" },
+    "redLeverDisconnectLatencyMs": { "@id": "beta:redLeverDisconnectLatencyMs", "@type": "xsd:long" },
+    "piggybackedDtnBytes": { "@id": "beta:piggybackedDtnBytes", "@type": "xsd:long" }
+  }
+}
+```
+
+### 5.2 W3C `SHACL` Validation Shapes (`beta_transit_shapes.ttl`)
+```turtle
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix beta: <https://schema.collective.org/v5/beta/> .
+@prefix alpha: <https://schema.collective.org/v5/alpha/> .
+@prefix collective: <https://schema.collective.org/v5/> .
+
+beta:PassengerMobilityIntentShape a sh:NodeShape ;
+    sh:targetClass beta:PassengerMobilityIntent ;
+    sh:closed true ;
+    sh:ignoredProperties ( <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ) ;
+    sh:property [
+        sh:path beta:passengerCount ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
+        sh:maxInclusive 60 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path beta:stepFreeBoardingHeightUm ;
+        sh:datatype xsd:long ;
+        sh:maxInclusive 15000 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Domain C passenger shuttles must enforce step-free kneeling boarding gap <= 15,000 um (15.0 mm)."
+    ] ;
+    sh:property [
+        sh:path beta:wheelchairRampSlopeBp ;
+        sh:datatype xsd:long ;
+        sh:maxInclusive 833 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Wheelchair ramp slope must be <= 833 bp (1:12 ADA / ABNT NBR 9050 incline)."
+    ] ;
+    sh:property [
+        sh:path beta:sensoryCalmCabinAcousticCb ;
+        sh:datatype xsd:long ;
+        sh:maxInclusive 5500 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Passenger cabin interior noise must not exceed 5,500 cB (55.0 dBA)."
+    ] ;
+    sh:property [
+        sh:path beta:fareBccCharged ;
+        sh:hasValue 0 ;
+        sh:datatype xsd:long ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Civic & Pathway 4 passenger mobility inside the commons is fare-free (0 BCC)."
+    ] .
+
+beta:SharedMobilityCustodyLeaseShape a sh:NodeShape ;
+    sh:targetClass beta:SharedMobilityCustodyLeaseV50 ;
+    sh:closed true ;
+    sh:property [
+        sh:path beta:gpsTrackingHardwareInstalled ;
+        sh:hasValue false ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Shared active e-bikes, bakfiets, and wheelchairs in Domain C MUST physically omit GPS trip-tracking hardware."
+    ] .
+
+beta:VehicleCustodyLeaseIntentShape a sh:NodeShape ;
+    sh:targetClass beta:VehicleCustodyLeaseIntent ;
+    sh:closed true ;
+    sh:ignoredProperties ( <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ) ;
+    sh:property [
+        sh:path beta:roamPrivacyMode ;
+        sh:hasValue "ROAM_FREE_ZERO_GPS_TELEMETRY_R0" ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Free-roaming vehicle custody leases MUST enforce ROAM_FREE_ZERO_GPS_TELEMETRY_R0."
+    ] ;
+    sh:property [
+        sh:path beta:faradayGnssSwitchState ;
+        sh:hasValue "PHYSICALLY_OPEN_CIRCUIT" ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "The dashboard Faraday GNSS open-circuit privacy switch must be PHYSICALLY_OPEN_CIRCUIT during R0 roaming leases."
+    ] ;
+    sh:property [
+        sh:path beta:leaseDurationS ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1800 ;
+        sh:maxInclusive 1209600 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] .
+
+beta:FreightCourierIntentShape a sh:NodeShape ;
+    sh:targetClass beta:FreightCourierIntent ;
+    sh:closed true ;
+    sh:ignoredProperties ( <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ) ;
+    sh:property [
+        sh:path beta:etaRouteLoadFactorBp ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 6000 ;
+        sh:maxInclusive 10000 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Consolidated milk-runs must achieve Clarke-Wright load factor eta_route >= 6000 bp (60%) unless flagged as life-safety emergency."
+    ] ;
+    sh:property [
+        sh:path alpha:storageVolumeCm3 ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
+        sh:maxInclusive 600000 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Total cargo manifest volume must be specified in 64-bit integer cm^3 within container capacity."
+    ] ;
+    sh:property [
+        sh:path alpha:transportMassMg ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
+        sh:maxInclusive 180000000 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Total cargo transport mass must be specified in 64-bit integer milligrams (mg) within e-trike axle payload limits."
+    ] .
+
+beta:HydroTransferIntentShape a sh:NodeShape ;
+    sh:targetClass beta:HydroTransferIntent ;
+    sh:closed true ;
+    sh:property [
+        sh:path beta:instreamFlowPreservedBp ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 8000 ;
+        sh:maxInclusive 10000 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Constitutional ecological floor: natural river/creek instream flow preserved MUST be >= 8000 bp (80%)."
+    ] .
+
+beta:ExergyIntertieIntentShape a sh:NodeShape ;
+    sh:targetClass beta:ExergyIntertieIntent ;
+    sh:closed true ;
+    sh:property [
+        sh:path beta:householdSurvivalSocFloorBp ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 3000 ;
+        sh:maxInclusive 10000 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Peer microgrid sharing can never drain a household's R0 survival battery reserve below 3000 bp (30% SoC)."
+    ] ;
+    sh:property [
+        sh:path beta:redLeverDisconnectLatencyMs ;
+        sh:datatype xsd:long ;
+        sh:maxInclusive 5 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Mechanical Red-Lever physical islanding latency must be <= 5 ms."
+    ] .
+```
