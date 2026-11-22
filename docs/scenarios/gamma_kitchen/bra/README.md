@@ -2,7 +2,8 @@
 
 * **Identificador:** `SCN-GAMMA-KITCHEN`
 * **Onda Horizontal:** Onda B (Sobrevivência Periurbana, Energia, Fabricação & Logística Semente)
-* **Versão em Inglês:** [../README.md](../README.md)
+* **Versão em Inglês:** [../README.md](../README.md) (Detailed Specs: [../detailed/README.md](../detailed/README.md))
+* **Especificações Detalhadas (Ciclo de Vida, Ontologias, Intenções, UI/UX, BPMN & APIs L7):** [detailed/README.md](./detailed/README.md)
 * **Especificação Full-Stack Versionada:** [../versions/v1_full_stack_spec.md](../versions/v1_full_stack_spec.md)
 * **Registro de Decisões Arquiteturais:** [../CHANGELOG.md](../CHANGELOG.md)
 * **Dossiê-Fonte da Rádio Lambda Brasil (Ep. 05):** [../../../../doc/podcast/pt-br/episodes/ep05_source_pack.md](../../../../doc/podcast/pt-br/episodes/ep05_source_pack.md)
@@ -100,7 +101,86 @@ Em todas as escalas, a Camada 5 restringe o peso de voto $V_i(t) = B + R_i(t) = 
 
 ---
 
-## 7. Vinculação Arquitetural do Conselho Horizonte v3.2 (*A Arquitetura do Tempo Ilimitado* — D1–D8)
+## 7. Filosofia Autopoética do Ciclo de Vida do Nó & das Ontologias: Acoplamento em Duplo Domínio entre (A) O Nó da Cozinha/Padaria & (B) O Nó de Cultivo Agroecológico
+
+Como o primeiro cenário de metabolismo físico da **Onda B**, o Cenário Gama aplica a **Filosofia de Ciclo de Vida Autopoético** em quatro pilares estabelecida na Onda A ([Cenário Zero](../../zero_software/bra/README.md), [Cenário Tau](../../tau_genesis/bra/README.md), [Cenário Sigma](../../sigma_burnout/bra/README.md)) através de **dois domínios físicos estequiometricamente acoplados**:
+* **Domínio A — O Nó da Cozinha Solidária, Padaria de Duplo Laço & Despensa (`GammaHearthNode` / `need:`):** Produção culinária interna, lactofermentação, conservas em autoclave `316L`, lentes domésticas ***A Despensa*** e **Armários de Marmitas Inox com Trava NFC Zero-Knowledge contra Alergias**.
+* **Domínio B — O Nó de Cultivo Keyline, Sementes Crioulas & Pequenos Plantéis (`GammaCultivationNode` / `agro:`):** Produção primária em canteiros e estufas—hortas em curva de nível (*Keyline*), treliças de *Fabaceae* fixadoras de nitrogênio, estufas aquecidas pelo calor residual dos servidores (`Cenário Zero`/`Épsilon`), adegas de cogumelos, bioconversão por larvas de Mosca-Soldado-Negra (`BSFL`) e pequenos plantéis em silvipastoril rotacionado com zero grãos humanos (`human_edible_grain_fed_mg == 0`).
+
+Na escala solitária $N=1$, o Domínio A e o Domínio B coabitam o mesmo quintal; na escala de bairro e biorregião, múltiplos **Nós de Cultivo** (corredores de fundos de quintal unificados pelo `Cenário Ksi`, hortas comunitárias urbanas e cinturões verdes periurbanos) pareiam-se diretamente com um ou mais **Nós de Cozinha Solidária & Padaria**. O modelo conceitual é sintetizado abaixo e especificado em profundidade de engenharia em [./detailed/README.md](./detailed/README.md):
+
+```mermaid
+flowchart LR
+    subgraph Genesis["1. Gênese Turnkey em Duplo Domínio (Cozinha + Cultivo)"]
+        W["Forja Local da Onda A (Zero/Tau/Sigma)\nou Farol HTML5 para Cozinhas e Hortas"]
+        GC["1A. Semeadura do Nó de Cultivo (agro:)\n(Polígonos Keyline + Sondas LoRa de Solo/VWC\n+ Envelope BSFL & Plantel Zero-Grão)"]
+        GH["1B. Semeadura do Nó da Cozinha & Padaria (need:)\n(Shims em Fornos Estágio I + Portão Bigelow F_0\n+ Armário NFC ZK de Marmitas inc. Caminho 4)"]
+    end
+    subgraph Living["2 & 4. Evolução Acoplada & Significado Estequiométrico"]
+        EC["2A. Evolução do Nó de Cultivo\n(Área de Canteiros × Aptidão do Solo F_cult × D_agro)"]
+        EH["2B. Evolução do Nó da Cozinha\n(Escala de Comensais × Aptidão Culinária F_hearth × D_food)"]
+        O["4. Ontologia Estequiométrica Bidirecional\n(fabaceae_cultivars.jsonld <-> pea_to_soup_needs.jsonld)"]
+    end
+    subgraph Sunset["3. Descomissionamento Zero-Desperdício & Solo Vivo"]
+        DC["3A. Descomissionamento do Cultivo em 6 Portões\n(Colheita Final -> Banco de Sementes/Micélio\n-> Cobertura Verde do Solo -> Remoção Shims -> Zeroização)"]
+        DH["3B. Descomissionamento da Cozinha em 6 Portões\n(Transição de Marmitas -> Transferência de Levain/Despensa\n-> Devolução GN 1/1 -> Remoção de Shims -> Zeroização)"]
+    end
+    W -->|"CultivationFacilityBlueprint (D5)"| GC
+    W -->|"HearthFacilityBlueprint (D5)"| GH
+    GC <-->|"Colheitas em Caixas GN 1/1\n& Retorno de Composto/BSFL"| GH
+    GC <--> EC
+    GH <--> EH
+    EC <--> O
+    EH <--> O
+    EC -->|"GammaCultivationDecommissionIntent"| DC
+    EH -->|"GammaHearthDecommissionIntent"| DH
+```
+
+### 1. Os Fluxos de Gênese em Duplo Domínio: Semeando Tanto *O Nó de Cultivo* Quanto *O Nó da Cozinha & Padaria*
+O Cenário Gama define fluxos de Gênese distintos e interligados para seus dois domínios físicos ([especificação detalhada](./detailed/05_bpmn_workflows.md)):
+* **Gênese do Domínio B — O Nó de Cultivo Keyline, Sementes Crioulas & Pequenos Plantéis (`GammaCultivationNodeGenesisIntent`):**
+  * *Semeadura Local Autopoética (Via 1A):* Os guardiões agricultores fundadores ($N_s = 1 \to 12$) extraem um gabarito `CultivationFacilityBlueprint` (`D5`) da forja local do Cenário Zero (*Grafo Ontológico*: `fabaceae_cultivars.jsonld`; *Registro de Orquestração*: fluxos BPMN de irrigação por gotejamento gravitacional Keyline, rotação de piquetes de 30 dias e bioconversão `BSFL`; *Linha de Base Física*: temperatura de zona radicular em `mK`, umidade volumétrica do solo `VWC` em `bp` e balanço estequiométrico `N-P-K`). Eles instalam ***Shims* de Irrigação e Estufa de Estágio I/II** (cisternas IBC resgatadas, válvulas solenoides solares 12V/24V, sondas capacitivas de umidade do solo em `bp`, sondas `DS18B20` de solo em `mK` e serpentinas hidrônicas aquecidas pelos servidores do `Cenário Zero`/`Épsilon`), ativam seu **Envelope de Parcela de Cultivo** (`EnvelopingBoundaryLeaseV50`: polígonos de canteiro em `mm`, vazão de água cinza/chuva em `mL/s`, zero escoamento de agrotóxicos `0 ug` e teto acústico matinal do plantel em `cB`) e vinculam seu calendário de plantio diretamente ao grafo `pea_to_soup_needs.jsonld` do Nó da Cozinha pareado.
+  * *Partida Assistida por Farol para Hortas Comunitárias / Assentamentos / CSAs (Via 1B):* Uma Horta Comunitária urbana, grupo `CSA` ou assentamento agroecológico na Camada 7 acessa a **Lente HTML5 de Gênese do Cultivo Gama** (`/l6/gamma/cultivation-genesis`) em um Farol do Cenário Zero, mapeia seus canteiros (`mm`) e fenologia de chuvas, grava um tablet solar offline com o **Caderno de Campo Keyline & Pequenos Plantéis** na `VLAN 30` / LoRa Reticulum, encerra a sessão na nuvem e reserva $\ge 1.000\,\mathrm{bp}$ ($10\%$) da colheita fresca para acolhimento de não-membros do Caminho 4 e Cozinhas Solidárias vizinhas.
+* **Gênese do Domínio A — O Nó da Cozinha Solidária, Padaria de Duplo Laço & Despensa (`GammaHearthNodeGenesisIntent`):**
+  * *Semeadura Local Autopoética (Via 1A) & Farol para Cozinhas Solidárias (Via 1B):* Os cozinheiros/padeiros fundadores ($N_s = 1 \to 5$) instanciam o `NodeFacilityBlueprint` culinário ("Sistema Speedee Sem Aluguel", `D5`), acoplam **fornos, caldeirões e câmaras frias Resgatados (Estágio I)** com *shims* PT100, eletrodos de pH e células de carga na Camada 2 (`D7`), ativam o **Envelope da Cozinha Térrea** (`6.800 cB`, `6.000.000 mW`, recuperação hidrônica $+4.500\,\mathrm{mK}$) e instalam ***A Lente da Padaria / Cozinha Solidária*** (`IP67`) ao lado das lentes domésticas ***A Despensa*** e do **Armário NFC de Marmitas Inox** (incluindo fichas passivas não-numeradas para não-membros do Caminho 4).
+
+### 2. Os Fluxos de Evolução em Duplo Domínio: Aptidão Agroecológica ($\mathcal{F}_{\mathrm{cultivation}}$), Aptidão Culinária ($\mathcal{F}_{\mathrm{hearth}}$) e Redução de Dependência ($D_t$)
+Ambos os domínios evoluem por intenções dedicadas ([especificação detalhada](./detailed/02_semantic_intents.md)) ensaiadas por $10.000\text{ ticks}$ sazonais no **Oasis (`Camada 1b`, `0x01`)**:
+* **Evolução do Nó de Cultivo (`GammaCultivationNodeEvolutionIntent`):**
+  * *Eixo de Escala:* Expansão desde um quintal de $50\,\mathrm{m}^2$ ($N_s = 1$) para um corredor agroflorestal de fundos de quintal unificados (`Cenário Ksi`, $500\,\mathrm{m}^2$ de canteiros Keyline + 20 aves em silvipastoril + bioconversor `BSFL`) até um cinturão verde periurbano de múltiplos hectares ($N_s = 12+$ agricultores abastecendo várias Cozinhas Solidárias em caixas de colheita padronizadas **Gastronorm GN 1/1**).
+  * *Aptidão Agroecológica & de Regeneração do Solo ($\mathcal{F}_{\mathrm{cultivation}} \in [8.000, 10.000\,\mathrm{bp}]$):* Calculada em inteiros de 64 bits no Livro-Contábil através de cinco sub-métricas biofísicas: (1) $F_{\mathrm{solo}}$ (carbono orgânico do solo em `bp`, capacidade de retenção hídrica `VWC` em `bp` e remineralização `N-P-K` em ciclo fechado a partir do composto do `Cenário Mi`, biocarvão/estruvita do `Cenário Zeta` e cinza óssea), (2) $F_{\mathrm{estequiom}}$ (aderência entre os `mg` colhidos de leguminosas, raízes, folhas, cogumelos e ovos e a demanda `pea_to_soup_needs.jsonld` da Cozinha pareada), (3) $F_{\mathrm{trofico}} == 10.000\,\mathrm{bp}$ (invariante duro: `human_edible_grain_fed_mg == 0` e `syntheticPesticideUg == 0`), (4) $F_{\mathrm{agua}}$ (fração da irrigação suprida por cisternas de chuva e jardins filtrantes de 72h do `Cenário Zeta` vs. água potável da rua) e (5) $F_{\mathrm{sementes}}$ (soberania de **sementes crioulas** de polinização aberta + evolução para controladores LoRa/RISC-V de Estágio II/III).
+  * *Portão de Maturidade do Solo sobre Cortes de $D_{\mathrm{agro}} \downarrow$:* Bloqueia cortes prematuros de pós de rocha externos ou água de reserva até que o canário Oasis de seca de 90 dias comprove que as cisternas, a proteína `BSFL` e a adubação verde de *Fabaceae* mantêm $\mathcal{F}_{\mathrm{cultivation}} \ge 8.000\,\mathrm{bp}$.
+* **Evolução do Nó da Cozinha & Padaria (`GammaHearthNodeEvolutionIntent`):**
+  * *Escala & Aptidão Culinária ($\mathcal{F}_{\mathrm{hearth}} \in [8.000, 10.000\,\mathrm{bp}]$):* Escala a **Padaria de Duplo Laço** ($N_s = 5$ cozinheiros vs. $N_p = 500$ comensais anônimos) sobre $F_{\mathrm{seguranca}} == 10.000\,\mathrm{bp}$ (Bigelow $F_0$, $\le 4.600\,\mathrm{mpH}$, `0` falhas contra anafilaxia), $F_{\mathrm{nutricao}}$ ($B_{\mathrm{baseline}}$ + divisão 85% básico / 15% *montagem*), $F_{\mathrm{desperdicio}}$ (amortecimento automático de 12h em viagens de fim de semana), $F_{\mathrm{trofico}}$ e $F_{\mathrm{hardware}}$ (retrofits PID de Estágio II)—impondo o **Portão Sazonal de 90 Dias de Despensa** antes de reduzir compras atacadistas `GPO` ($D_{\mathrm{alimento}} \downarrow$).
+
+### 3. As Intenções de Descomissionamento em Duplo Domínio: Selagem com Adubação Verde & Terminação Zero-Desperdício
+O Cenário Gama define fluxos de terminação limpa em 6 Portões para ambos os domínios ([especificação detalhada](./detailed/05_bpmn_workflows.md)):
+* **Descomissionamento do Nó de Cultivo (`GammaCultivationNodeDecommissionIntent` — Pousio Regenerativo & Soberania de Sementes):**
+  1. **Portão 1 — Colheita Final & Redirecionamento do Abastecimento da Cozinha:** Conclui a colheita das culturas anuais maduras e redireciona os contratos estequiométricos `pea_to_soup_needs.jsonld` da Cozinha Solidária para Nós de Cultivo irmãos ($R_1 / R_2$).
+  2. **Portão 2 — Evacuação do Banco de Sementes Crioulas, Micélio & Mudas Matrizes:** Replica todos os acessos de sementes crioulas, culturas-mãe de cogumelos, estacas perenes e colônias reprodutoras de `BSFL` para $r \ge 3$ Nós de Cultivo pares e para a Biblioteca de Alexandria do `Cenário Iota`.
+  3. **Portão 3 — Realocação Humanitária do Pequeno Plantel:** Transfere galinhas, patos e pequenos ruminantes intactos para guildas silvipastoris irmãs (`Cenário Eta`) com zero abate de descarte.
+  4. **Portão 4 — Selagem do Solo Vivo com Cobertura Verde & Remoção de *Shims* de Irrigação:** Jamais deixa a terra nua exposta à erosão! Os guardiões semeiam um tapete protetor de adubação verde fixadora de nitrogênio (feijão-de-porco, crotalária, ervilhaca), removem sondas LoRa, mangueiras solares e cisternas IBC móveis e devolvem a concessão `EnvelopingBoundaryLeaseV50`.
+  5. **Portão 5 — Encerramento de Contratos de Água/Comodato na Camada 7 & Prova de Sigilo (`l6_l7.sock`):** Fecha contas agrícolas externas no `col-adversaryd` ($\Phi_t = \text{R\$ } 0,00$) comprovando zero vazamento de dados de guardiões de sementes.
+  6. **Portão 6 — Zeroização em `< 100 ms` das Chaves KMS do Caderno de Campo e Gateway LoRa.**
+* **Descomissionamento do Nó da Cozinha & Padaria (`GammaHearthNodeDecommissionIntent` — Terminação Zero-Desperdício):**
+  Executa os 6 portões culinários: (1) transição de 100% dos $N_p$ comensais e hóspedes do Caminho 4 para `successorHearthDid`; (2) transferência zero-desperdício de matrizes de *levain*, potes de fermentação e perecíveis (`0` lixo em aterro); (3) liquidação `BCC` e devolução das cubas Gastronorm `GN 1/1`; (4) liberação do Envelope da Cozinha Térrea e remoção de *shims* dos fornos; (5) encerramento `GPO`/`PNAE` com prova de zero vazamento de perfis alérgicos/religiosos (`LGPD`); e (6) zeroização KMS em `< 100 ms`.
+
+### 4. O Ciclo de Vida Ontológico Estequiométrico Bidirecional (`agro:` $\longleftrightarrow$ `need:`)
+Operando sobre o motor ontológico de 6 etapas do Cenário Zero, o Cenário Gama acopla a **Ontologia de Cultivo (`https://w3id.org/collective/v1/agro#`)** à **Ontologia da Cozinha e Despensa (`https://w3id.org/collective/v1/needs#`)** ([especificação detalhada](./detailed/01_identities_and_ontologies.md)):
+* **Dialetos Agroculinários Plurais ($G_{\mathrm{dialect}}^{(k)}$) + Funtor de Localização SI na Borda (`CCI-1`):** Agricultores registram indicadores fenológicos e consórcios tradicionais (*Roça Agroflorestal*, *Milpa*, *Consórcio Guandu-Mandioca*) enquanto padeiros usam porcentagens de padeiro (`75% de hidratação`), ambos compilando para inteiros QUDT SI de 64 bits (`bp` VWC, `mK` de solo, `mg` de N-P-K, colheita em caixas Gastronorm `GN 1/1` em `mg`, Bigelow `mK`/`ms`, `mpH` e `allergenBitmask64`).
+* **Compilação Estequiométrica Bidirecional & Despertar por Deriva de Substrato:** Uma mudança nas preferências `DietaryNeedIntent` ou `AnonymousAppetiteLeaseV50` na Cozinha compila para trás no cronograma de plantio `agro:CultivarPlantingSchedule` do Nó de Cultivo; inversamente, uma geada precoce ou uma nova **Placa LoRa de Umidade do Solo / PID de Forno de Estágio II** na Camada 2 descompila um **Cartão de Diff Semântico na Camada 6** adaptando tanto o plano de colheita quanto a cascata de receitas da cozinha.
+
+### 5. Diretório Modular de Artefatos Detalhados de Engenharia ([`./detailed/`](./detailed/README.md))
+* **[`detailed/01_identities_and_ontologies.md`](./detailed/01_identities_and_ontologies.md):** Identidades tanto n'*O Nó de Cultivo* ($N_s$ agricultores) quanto n'*A Padaria/Cozinha de Duplo Laço* ($N_s$ cozinheiros vs. $N_p$ comensais `BBS+` e hóspedes do Caminho 4), ciclo ontológico bidirecional `agro:` $\leftrightarrow$ `need:` e formas `SHACL`.
+* **[`detailed/02_semantic_intents.md`](./detailed/02_semantic_intents.md):** Payloads JSON-LD sem ponto flutuante e Leituras Determinísticas para `GammaCultivationNodeGenesisIntent`, `GammaHearthNodeGenesisIntent`, `AgroPastoralBatchAttestation`, `AnonymousAppetiteLeaseV50`, `MealOffering`, intenções de Evolução acopladas e Descomissionamento em 6 Portões.
+* **[`detailed/03_ui_ux_and_lenses.md`](./detailed/03_ui_ux_and_lenses.md):** Especificações do **Caderno de Campo Keyline & Pequenos Plantéis** (`/l6/gamma/cultivation`), ***A Despensa*** (`/l6/gamma/pantry`), ***A Lente da Padaria / Cozinha Solidária*** (`/l6/gamma/hearth`), **Armário NFC de Marmitas** e **Observatório de Evolução em Duplo Domínio**.
+* **[`detailed/04_governance_models.md`](./detailed/04_governance_models.md):** Governança multiescala entre Nós de Cultivo e Cozinhas de Duplo Laço ($V_i(t) = 1 + R_i(t)$), reserva criativa 85%/15% do Pilar I, `human_edible_grain_fed_mg == 0` e Jurisprudência de Duas Velocidades tanto para parcelas agrícolas quanto para cozinhas térreas.
+* **[`detailed/05_bpmn_workflows.md`](./detailed/05_bpmn_workflows.md):** Fluxos BPMN 2.0 executáveis na Camada 4 para Gênese do Cultivo e da Cozinha, Cascata Estequiométrica Canteiro-ao-Caldeirão, Evolução Sazonal e Descomissionamento Solo-Vivo & Zero-Desperdício.
+* **[`detailed/06_layer7_providers_and_apis.md`](./detailed/06_layer7_providers_and_apis.md):** Interfaces da Camada 7 via `l6_l7.sock` (retrofits LoRa de irrigação e PID de fornos Estágio I$\to$II, compra coletiva `GPO` de pós de rocha/cubas Gastronorm `GN 1/1`, vendas excedentes via **`PNAE`/`PAA Lei 11.947/2009`**, **`Selo ARTE`** e **`PRONAF Agroecologia`** até $\Phi_t = \text{R\$ } 0,00$, e blindagem da **`Lei das Cozinhas Solidárias 14.628/2023`**, **`Lei de Sementes Crioulas 10.711/2003`** e **`RDC ANVISA 49/2013`**).
+
+---
+
+## 8. Vinculação Arquitetural do Conselho Horizonte v3.2 (*A Arquitetura do Tempo Ilimitado* — D1–D8)
 
 | Dimensão Arquitetural | Vinculação Canônica v3.2 para `SCN-GAMMA-KITCHEN` (`gamma_kitchen`) |
 | :--- | :--- |

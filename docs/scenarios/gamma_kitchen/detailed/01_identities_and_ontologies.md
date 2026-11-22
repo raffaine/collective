@@ -1,0 +1,226 @@
+# 01 — Dual-Domain Identities (Cultivation Node + Hearth/Bakery Node), Anonymous Appetite Leases, ZK Allergen Proofs & The Bidirectional `agro:` $\leftrightarrow$ `need:` Ontological Lifecycle (`SCN-GAMMA-KITCHEN`)
+
+* **Directory Index:** [README.md](./README.md) | **Conceptual Parent:** [../README.md](../README.md)
+* **Edição Brasil & Lusofonia (PT-BR):** [../bra/detailed/01_identities_and_ontologies.md](../bra/detailed/01_identities_and_ontologies.md)
+
+---
+
+## 1. Dual-Domain Identity & Credential Architecture: Cultivation Nodes (`agro:`) + Dual-Loop Hearth Nodes (`need:`) (`CCI-2`, `D3`, `D4`)
+
+Scenario Gamma spans **two distinct, stoichiometrically peered physical node classes**—**(B) The Cultivation, Keyline & Micro-Flock Node** and **(A) The Communal Hearth, Dual-Loop Bakery & Pantry Node**—while protecting community diners ($N_p$) and non-member Pathway 4 crisis guests with zero-knowledge privacy:
+
+### 1.1 Identity & Credential Matrix Across Both Scenario Gamma Domains
+
+| Identity / Token Class | Cryptographic & Hardware Mechanism | Governance Voice $V_i(t) = 1 + R_i(t)$ & Domain Scope | Privacy Scope & Auto-Expiry / Zeroization Rule |
+| :--- | :--- | :--- | :--- |
+| **1A. Hearth / Bakery Node Identity (`Domain A`)** | `did:peer:4z6MkGammaHearthNode...` anchored in local kitchen TPM 2.0 / ATECC608B (`col-kmsd`) | Holds the **Ground-Floor Hearth Envelope** lease (`6,800 cB`, `6,000,000 mW`, `+4,500 mK`) and signs `MealOffering` pasteurization attestations | Seeded from the local Wave A forge (or HTML5 Kitchen Beacon). Zeroized in $< 100\,\mathrm{ms}$ at Gate 6 of `GammaHearthNodeDecommissionIntent`. |
+| **1B. Cultivation, Keyline & Micro-Flock Node Identity (`Domain B`)** | `did:peer:4z6MkGammaCultivationNode...` anchored in solar/LoRa garden shed gateway (`col-kmsd` + `col-telemetryd`) | Holds the **Cultivation Plot & Micro-Flock Envelope** lease (`mm` parcel polygons, `mL/s` rainwater/greywater draw, `0 ug` synthetic runoff, dawn flock `cB`) and signs `AgroPastoralBatchAttestation` harvest manifests | Peers directly with one or more `GammaHearthNode` DIDs over VLAN 30 / Reticulum LoRa to match plantings (`fabaceae_cultivars.jsonld`) to kitchen BOMs (`pea_to_soup_needs.jsonld`). Zeroized in $< 100\,\mathrm{ms}$ at Gate 6 of `GammaCultivationNodeDecommissionIntent`. |
+| **2A. Loop 1A — Culinary Steward Identity ($N_{s,\mathrm{hearth}} = 1 \to 5\text{ to }25+$ Cooks/Bakers)** | Pairwise `did:peer:2.Ez6LS...` + Pillar II `collective:WorkCapabilityMatrix` food-safety & autoclave tier (`T1`–`T3`) | **Holds 100% of internal hearth process voice:** $V_{i,\mathrm{bp}}(t) = 10{,}000 + R_{i,\mathrm{bp}}(t)$ over sourdough hydration, oven schedules, and menu craft | Prevents $N_p = 500$ diners from micromanaging starter hydration while guaranteeing anti-capture parity ($N_{s,\mathrm{hearth}} > R_i(t) + 2$) inside the kitchen crew. |
+| **2B. Loop 1B — Agroecological Grower & Seed-Keeper Identity ($N_{s,\mathrm{cult}} = 1 \to 12\text{ to }40+$ Growers)** | Pairwise `did:peer:2.Ez6LS...` + Pillar II agroecology, seed-saving, and silvopasture tier (`T1`–`T3`) | **Holds 100% of internal Cultivation Node governance voice:** $V_{i,\mathrm{bp}}(t) = 10{,}000 + R_{i,\mathrm{bp}}(t)$ over Keyline bed rotations, companion guilds, and seed selection | Earns Layer 3 Proof-of-Stewardship ($\Delta R_i$) for soil organic carbon gains, heritage seed replenishment, and Gastronorm `GN 1/1` harvest deliveries; never outvoted by non-grower consumers on soil science. |
+| **3. Loop 2A — Anonymous Appetite & Weekend-Detour Pickup Lease ($N_p$ Diners)** | **`AnonymousAppetiteLeaseV50`** (`uint8_t anonymous_lease_cid[32]` minted via unlinkable **BBS+ Blind Signature** from household ***Pantry Lens***) | **`0 bp` of internal bakery or garden process vote:** Feeds aggregate cohort demand weather-maps in Layer 3 (`col-storaged`) | **Zero `claimant_did` (`CCI-2`)!** Carries a **`12-hour` (`43,200,000 ms`) auto-expiring TTL**: spontaneous weekend detours quietly expire un-renewed leases into the Ring $R_1$ shelf and throttle tomorrow's harvest/bake batch. |
+| **4. Loop 2B — Zero-Knowledge `BBS+` Allergen & Ethical Exclusion Token** | Local `64-bit` bitmask (`allergenBitmask64`) sealed inside the diner's personal $R_0$ NFC card/fob | Evaluated locally in $O(1)$ at the **NFC Tiffin Locker** via `BBS+` set-disjointness against the batch's recursive `recipeBomBitmask64` | **Zero medical or religious roster in the kitchen or garden.** |
+| **5. Non-Member Pathway 4 Sanctuary Tiffin & Fresh-Produce Fob (`R0_GUEST`)** | **Unnumbered Passive NFC Brass/Steel Fob** (`urn:collective:r0:guest:tiffin-fob`) dispensed at [Scenario Tau](../../tau_genesis/detailed/01_identities_and_ontologies.md) welcoming vestibule | Unconditional $10{,}000\,\mathrm{bp}$ access to hot daily baseline tiffins **and** the Cultivation Node's $\ge 1{,}000\,\mathrm{bp}$ fresh harvest sanctuary basket (`domesticCareTokenMinting: 0`) | Requires zero ID, zero smartphone, and zero tokens. |
+
+---
+
+## 2. The Bidirectional Stoichiometric Ontological Lifecycle (`agro:` $\longleftrightarrow$ `need:`)
+
+Building on the mathematical invariants in the **Layer 6 Companion Volume** ([doc/book_layer6/chapters/02_uniform_semantic_foundation.tex](../../../../doc/book_layer6/chapters/02_uniform_semantic_foundation.tex)) and Scenario Zero's 6-stage engine, Scenario Gamma couples the **Cultivation Ontology (`https://w3id.org/collective/v1/agro#`)** and the **Hearth/Pantry Ontology (`https://w3id.org/collective/v1/needs#`)**:
+
+```mermaid
+stateDiagram-v2
+    [*] --> Stage1_DualDialect: Grower records creole seed/Keyline guild OR Baker records traditional recipe
+    Stage1_DualDialect: 1. Vernacular Agro-Culinary Heritage (G_dialect: 'Milpa/Guandu', '% hydration', 'cups', 'sementes crioulas')
+    Stage2_StoichBinding: 2. Edge SI Functor & Bidirectional Stoichiometric Binding (agro:fabaceae_cultivars <-> need:pea_to_soup_needs)
+    Stage3_OasisCanary: 3. RDFC-1.0 Isomorphism, Bigelow F_0 / 0-Grain Gate & 10,000-Tick Oasis Drought/Winter Canary (0x01)
+    Stage4_RatificationPin: 4. Grower & Culinary Guild Ratification (V_i = 1 + R_i) & Offline Context_CID Pinning
+    Stage5_BedToPotRuntime: 5. Runtime Bed-to-Pot Stoichiometric Loop, 3-Tier Oven Cascade & GN 1/1 Crate Convergence
+    Stage5B_SubstrateWakeup: 5B. Upward L2/L4->L6 Semantic Diff Wake-Up (Early Frost, Stage II LoRa Soil Probe, or Stage II PID Oven)
+    Stage6_HistoricalAlias: 6. Non-Breaking @context Aliasing & Alexandria Seed/Culinary Archive
+
+    Stage1_DualDialect --> Stage2_StoichBinding: GammaOntologyLifecycleIntent
+    Stage2_StoichBinding --> Stage3_OasisCanary: Strict @vocab:null + Zero-Float Gate
+    Stage3_OasisCanary --> Stage4_RatificationPin: Passes Bigelow F_0 & humanEdibleGrainFedMg == 0 & syntheticPesticideUg == 0
+    Stage4_RatificationPin --> Stage5_BedToPotRuntime: Pinned in /var/lib/collective/ontologies/
+    Stage5_BedToPotRuntime --> Stage5B_SubstrateWakeup: Frost Drift or New Stage II LoRa/PID Sensor Register
+    Stage5B_SubstrateWakeup --> Stage2_StoichBinding: Stewards ratify Cultivar/Recipe Adapter Diff
+    Stage5_BedToPotRuntime --> Stage6_HistoricalAlias: Superseded by new Context_CID
+```
+
+### How Stoichiometric Compilation Links Soil N-P-K to the Soup Kettle
+In legacy food chains, farmers plant blind commodity monocultures while restaurants order from distant wholesalers. In Scenario Gamma, `col-commonsd` compiles the **Hearth Node's** trailing 90-day `AnonymousAppetiteLeaseV50` nutritional demand vector (`need:pea_to_soup_needs.jsonld` — exact `mg` of protein, starch, minerals, and culinary herbs) directly against the peered **Cultivation Node's** `agro:fabaceae_cultivars.jsonld` graph—computing the exact square millimeters (`mm²`) of Keyline beds, nitrogen fixation (`mg` $\mathrm{N}_2$ fixed per square meter of *Fabaceae* root nodules), `Scenario Mu` compost return (`mg`), and `BSFL` larval bioconversion required to close the metabolic loop!
+
+---
+
+## 3. Governed Offline `@context` & Declarative W3C `SHACL` Shapes (`gamma_dual_domain_v32.jsonld`)
+
+### 3.1 Offline `@context` Bundle (`context_gamma_agro_hearth_v32.jsonld`)
+
+```json
+{
+  "@context": {
+    "@version": 1.1,
+    "@vocab": null,
+    "col": "https://w3id.org/collective/v1/core#",
+    "life": "https://w3id.org/collective/v1/lifecycle#",
+    "need": "https://w3id.org/collective/v1/needs#",
+    "agro": "https://w3id.org/collective/v1/agro#",
+    "env": "https://w3id.org/collective/v1/envelope#",
+    "qudt": "http://qudt.org/schema/qudt/",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "sh": "http://www.w3.org/ns/shacl#",
+
+    "GammaHearthNodeGenesisIntent": "need:GammaHearthNodeGenesisIntent",
+    "GammaCultivationNodeGenesisIntent": "agro:GammaCultivationNodeGenesisIntent",
+    "AgroPastoralBatchAttestation": "agro:AgroPastoralBatchAttestation",
+    "AnonymousAppetiteLeaseV50": "need:AnonymousAppetiteLeaseV50",
+    "MealOffering": "need:MealOffering",
+    "GammaHearthNodeEvolutionIntent": "need:GammaHearthNodeEvolutionIntent",
+    "GammaCultivationNodeEvolutionIntent": "agro:GammaCultivationNodeEvolutionIntent",
+    "GammaHearthNodeDecommissionIntent": "need:GammaHearthNodeDecommissionIntent",
+    "GammaCultivationNodeDecommissionIntent": "agro:GammaCultivationNodeDecommissionIntent",
+
+    "peeredHearthNodeDids": { "@id": "agro:peeredHearthNodeDids", "@container": "@set" },
+    "peeredCultivationNodeDids": { "@id": "need:peeredCultivationNodeDids", "@container": "@set" },
+    "keylineBedAreaMm2": { "@id": "agro:keylineBedAreaMm2", "@type": "xsd:long" },
+    "soilOrganicCarbonBp": { "@id": "agro:soilOrganicCarbonBp", "@type": "xsd:long" },
+    "soilVolumetricWaterContentBp": { "@id": "agro:soilVolumetricWaterContentBp", "@type": "xsd:long" },
+    "rootZoneTempMk": { "@id": "agro:rootZoneTempMk", "@type": "xsd:long" },
+    "nitrogenFixedPerCycleMg": { "@id": "agro:nitrogenFixedPerCycleMg", "@type": "xsd:long" },
+    "rainAndGreywaterIrrigationShareBp": { "@id": "agro:rainAndGreywaterIrrigationShareBp", "@type": "xsd:long" },
+    "creoleOpenPollinatedSeedShareBp": { "@id": "agro:creoleOpenPollinatedSeedShareBp", "@type": "xsd:long" },
+    "syntheticPesticideAndHerbicideUg": { "@id": "agro:syntheticPesticideAndHerbicideUg", "@type": "xsd:long" },
+    "humanEdibleGrainFedMg": { "@id": "agro:humanEdibleGrainFedMg", "@type": "xsd:long" },
+    "bsflBioconversionInputScrapsMg": { "@id": "agro:bsflBioconversionInputScrapsMg", "@type": "xsd:long" },
+    "silvopastureRestIntervalDays": { "@id": "agro:silvopastureRestIntervalDays", "@type": "xsd:long" },
+    "pathway4FreshHarvestReserveBp": { "@id": "agro:pathway4FreshHarvestReserveBp", "@type": "xsd:long" },
+    "projectedCultivationFitnessBp": { "@id": "agro:projectedCultivationFitnessBp", "@type": "xsd:long" },
+    "standingCropsHarvestedAndRouted": { "@id": "agro:standingCropsHarvestedAndRouted", "@type": "xsd:boolean" },
+    "creoleSeedsAndMyceliumReplicatedR3": { "@id": "agro:creoleSeedsAndMyceliumReplicatedR3", "@type": "xsd:boolean" },
+    "microFlockHumanelyReHomed": { "@id": "agro:microFlockHumanelyReHomed", "@type": "xsd:boolean" },
+    "coverCropLivingSoilSealed": { "@id": "agro:coverCropLivingSoilSealed", "@type": "xsd:boolean" },
+
+    "anonymousLeaseCid": { "@id": "need:anonymousLeaseCid", "@type": "xsd:string" },
+    "leaseTtlMs": { "@id": "need:leaseTtlMs", "@type": "xsd:long" },
+    "weekendDetourAutoThrottleEnabled": { "@id": "need:weekendDetourAutoThrottleEnabled", "@type": "xsd:boolean" },
+    "arrheniusRemainingTtlMs": { "@id": "need:arrheniusRemainingTtlMs", "@type": "xsd:long" },
+    "stapleAllocationShareBp": { "@id": "need:stapleAllocationShareBp", "@type": "xsd:long" },
+    "montageExperimentShareBp": { "@id": "need:montageExperimentShareBp", "@type": "xsd:long" },
+    "gastronormPanStandard": { "@id": "need:gastronormPanStandard", "@type": "xsd:string" },
+    "panDimensionsMm": { "@id": "need:panDimensionsMm", "@container": "@list" },
+    "bigelowCoreTempMk": { "@id": "need:bigelowCoreTempMk", "@type": "xsd:long" },
+    "bigelowHoldDurationMs": { "@id": "need:bigelowHoldDurationMs", "@type": "xsd:long" },
+    "fermentAcidityMph": { "@id": "need:fermentAcidityMph", "@type": "xsd:long" },
+    "coldChainStorageTempMk": { "@id": "need:coldChainStorageTempMk", "@type": "xsd:long" },
+    "recipeBomAllergenBitmask64": { "@id": "need:recipeBomAllergenBitmask64", "@type": "xsd:long" },
+    "domesticCareTokenMinting": { "@id": "need:domesticCareTokenMinting", "@type": "xsd:long" },
+    "localLarderCaloricBufferDays": { "@id": "need:localLarderCaloricBufferDays", "@type": "xsd:long" },
+    "projectedCulinaryFitnessBp": { "@id": "need:projectedCulinaryFitnessBp", "@type": "xsd:long" },
+    "allDinersAndPathway4GuestsHandedOver": { "@id": "need:allDinersAndPathway4GuestsHandedOver", "@type": "xsd:boolean" },
+    "perishableLarderAndSeedsTransferredZeroWaste": { "@id": "need:perishableLarderAndSeedsTransferredZeroWaste", "@type": "xsd:boolean" },
+    "zeroOutboundDietaryProfileVerified": { "@id": "need:zeroOutboundDietaryProfileVerified", "@type": "xsd:boolean" }
+  }
+}
+```
+
+### 3.2 Declarative W3C `SHACL` Shapes for Both Cultivation & Hearth Domains (`shacl_gamma_dual_domain_v32.jsonld`)
+
+```json
+{
+  "@context": "https://w3id.org/collective/v1/agro#",
+  "@graph": [
+    {
+      "@id": "agro:AgroPastoralBatchAttestationShape",
+      "@type": "sh:NodeShape",
+      "sh:targetClass": "agro:AgroPastoralBatchAttestation",
+      "sh:property": [
+        {
+          "sh:path": "agro:humanEdibleGrainFedMg",
+          "sh:hasValue": 0,
+          "sh:minCount": 1,
+          "sh:message": "Constitutional Trophic Non-Competition Invariant: micro-flocks must consume 0 mg of human-edible grain."
+        },
+        {
+          "sh:path": "agro:syntheticPesticideAndHerbicideUg",
+          "sh:hasValue": 0,
+          "sh:minCount": 1,
+          "sh:message": "Agroecological Purity Invariant: 0 ug of synthetic pesticides, herbicides, or soluble synthetic N fertilizers permitted."
+        },
+        {
+          "sh:path": "agro:silvopastureRestIntervalDays",
+          "sh:datatype": "xsd:long",
+          "sh:minInclusive": 30,
+          "sh:message": "Rotational silvopasture paddocks require >= 30 days of botanical and parasite-break rest between grazing cycles."
+        }
+      ]
+    },
+    {
+      "@id": "agro:GammaCultivationNodeEvolutionIntentShape",
+      "@type": "sh:NodeShape",
+      "sh:targetClass": "agro:GammaCultivationNodeEvolutionIntent",
+      "sh:property": [
+        {
+          "sh:path": "agro:pathway4FreshHarvestReserveBp",
+          "sh:datatype": "xsd:long",
+          "sh:minInclusive": 1000,
+          "sh:message": "At least 1,000 bp (10%) of fresh harvest capacity must remain reserved for non-member Pathway 4 sanctuary intake and crisis pantries."
+        },
+        {
+          "sh:path": "agro:projectedCultivationFitnessBp",
+          "sh:datatype": "xsd:long",
+          "sh:minInclusive": 8000,
+          "sh:maxInclusive": 10000,
+          "sh:message": "Cultivation Node Fitness F_cultivation must remain >= 8,000 bp across 10,000 Oasis drought/frost canary ticks."
+        }
+      ]
+    },
+    {
+      "@id": "agro:GammaCultivationNodeDecommissionIntentShape",
+      "@type": "sh:NodeShape",
+      "sh:targetClass": "agro:GammaCultivationNodeDecommissionIntent",
+      "sh:property": [
+        {
+          "sh:path": "agro:standingCropsHarvestedAndRouted",
+          "sh:hasValue": true
+        },
+        {
+          "sh:path": "agro:creoleSeedsAndMyceliumReplicatedR3",
+          "sh:hasValue": true,
+          "sh:message": "Gate 2 Invariant: all heritage creole seed accessions and mushroom cultures must be replicated to r >= 3 Alexandria vaults."
+        },
+        {
+          "sh:path": "agro:microFlockHumanelyReHomed",
+          "sh:hasValue": true,
+          "sh:message": "Gate 3 Invariant: micro-flocks must be humanely re-homed to sister silvopasture guilds with zero distress slaughter."
+        },
+        {
+          "sh:path": "agro:coverCropLivingSoilSealed",
+          "sh:hasValue": true,
+          "sh:message": "Gate 4 Living-Soil Invariant: a Cultivation Node may never be decommissioned leaving bare eroding dirt; a nitrogen-fixing cover crop must be seeded first."
+        }
+      ]
+    },
+    {
+      "@id": "need:MealOfferingShape",
+      "@type": "sh:NodeShape",
+      "sh:targetClass": "need:MealOffering",
+      "sh:property": [
+        {
+          "sh:path": "need:domesticCareTokenMinting",
+          "sh:hasValue": 0
+        },
+        {
+          "sh:path": "need:bigelowCoreTempMk",
+          "sh:datatype": "xsd:long",
+          "sh:minInclusive": 347150
+        },
+        {
+          "sh:path": "need:bigelowHoldDurationMs",
+          "sh:datatype": "xsd:long",
+          "sh:minInclusive": 120000
+        }
+      ]
+    }
+  ]
+}
+```

@@ -2,9 +2,10 @@
 
 * **Identifier:** `SCN-GAMMA-KITCHEN`
 * **Horizontal Wave:** Wave B (Suburban Survival, Energy, Fabrication & Transit Seed)
+* **In-Depth Lifecycle, Ontology, Intent, UI/UX, BPMN & L7 API Specs:** [detailed/README.md](./detailed/README.md)
 * **Versioned Full-Stack Specification:** [versions/v1_full_stack_spec.md](./versions/v1_full_stack_spec.md)
 * **Architectural Decision Log:** [CHANGELOG.md](./CHANGELOG.md)
-* **Edição Brasil & Lusofonia (PT-BR):** [bra/README.md](./bra/README.md)
+* **Edição Brasil & Lusofonia (PT-BR):** [bra/README.md](./bra/README.md) (Especificações Detalhadas: [bra/detailed/README.md](./bra/detailed/README.md))
 
 ---
 
@@ -97,7 +98,86 @@ Across all scales, Layer 5 scopes voting weight $V_i(t) = B + R_i(t) = 1 + R_i(t
 
 ---
 
-## 7. Horizon Council v3.2 Architectural Binding (*The Architecture of Boundless Time* — D1–D8)
+## 7. Autopoietic Node & Ontological Lifecycle Philosophy: Dual-Domain Coupling of (A) The Hearth/Bakery Node & (B) The Cultivation Node
+
+As the first physical-metabolism scenario of **Wave B**, Scenario Gamma applies the four-part **Autopoietic Lifecycle Philosophy** established in Wave A ([Scenario Zero](../zero_software/README.md), [Scenario Tau](../tau_genesis/README.md), [Scenario Sigma](../sigma_burnout/README.md)) across **two stoichiometrically coupled node domains**:
+* **Domain A — The Communal Hearth, Dual-Loop Bakery & Pantry Node (`GammaHearthNode` / `need:`):** Indoor culinary production, lacto-fermentation, pressure-retort canning, household ***Pantry Lenses***, and **Zero-Knowledge Allergen NFC Tiffin Lockers**.
+* **Domain B — The Cultivation, Keyline & Micro-Flock Node (`GammaCultivationNode` / `agro:`):** Outdoor and greenhouse primary production—Keyline market beds, nitrogen-fixing *Fabaceae* trellises, waste-heat winter greenhouses, mushroom fruiting cellars, Black Soldier Fly Larvae (`BSFL`) bioconversion bays, and zero-grain (`human_edible_grain_fed_mg == 0`) rotational silvopasture micro-flocks.
+
+At $N=1$ homestead scale, Domain A and Domain B run on a single lot; at neighborhood and bioregional scale, multiple **Cultivation Nodes** (unified suburban backyard corridors, rooftop greenhouses, peri-urban agroecological belts) peer directly with one or more **Hearth & Bakery Nodes**. The conceptual model is summarized below and specified in full engineering depth in [./detailed/README.md](./detailed/README.md):
+
+```mermaid
+flowchart LR
+    subgraph Genesis["1. Dual-Domain Turnkey Genesis (Hearth + Cultivation)"]
+        W["Wave A Local Forge (Zero/Tau/Sigma)\nor HTML5 Kitchen & Garden Beacon"]
+        GC["1A. Cultivation Node Seed (agro:)\n(Keyline Polygons + LoRa Soil/VWC Shims\n+ BSFL & 0-Grain Micro-Flock Envelope)"]
+        GH["1B. Hearth & Bakery Node Seed (need:)\n(Stage I Oven/Cooler Shims + Bigelow F_0\n+ ZK Allergen Tiffin Lockers inc. Pathway 4)"]
+    end
+    subgraph Living["2 & 4. Coupled Evolution & Stoichiometric Meaning"]
+        EC["2A. Cultivation Evolution\n(Plot Area × Soil/Crop Fitness F_cult × Agro D_t)"]
+        EH["2B. Hearth Evolution\n(Diner Scale × Culinary Fitness F_hearth × Food D_t)"]
+        O["4. Bidirectional Stoichiometric Ontology\n(fabaceae_cultivars.jsonld <-> pea_to_soup_needs.jsonld)"]
+    end
+    subgraph Sunset["3. Zero-Spoilage & Living-Soil Decommission"]
+        DC["3A. 6-Gate Cultivation Decommission\n(Harvest Handover -> Seed/Mycelium Vault\n-> Cover-Crop Soil Seal -> De-Shim -> Zeroize)"]
+        DH["3B. 6-Gate Hearth Decommission\n(Tiffin Handover -> Levain/Larder Transfer\n-> GN 1/1 Return -> De-Shim -> Zeroize)"]
+    end
+    W -->|"CultivationFacilityBlueprint (D5)"| GC
+    W -->|"HearthFacilityBlueprint (D5)"| GH
+    GC <-->|"Gastronorm GN 1/1 Harvests\n& Compost/BSFL Return"| GH
+    GC <--> EC
+    GH <--> EH
+    EC <--> O
+    EH <--> O
+    EC -->|"GammaCultivationDecommissionIntent"| DC
+    EH -->|"GammaHearthDecommissionIntent"| DH
+```
+
+### 1. The Dual-Domain Node Genesis Workflows: Seeding Both *The Cultivation Node* and *The Hearth & Bakery Node*
+Scenario Gamma provides distinct, interlocking Genesis workflows for its two physical domains ([detailed spec](./detailed/05_bpmn_workflows.md)):
+* **Domain B Genesis — The Cultivation, Keyline & Micro-Flock Node (`GammaCultivationNodeGenesisIntent`):**
+  * *Autopoietic Local Seeding (Pathway 1A):* Founding growers ($N_s = 1 \to 12$) pull a turnkey `CultivationFacilityBlueprint` (`D5`) from the local Scenario Zero forge (*Ontological Graph*: `fabaceae_cultivars.jsonld`; *Orchestration Registry*: Keyline gravity-drip irrigation, 30-day pasture rotation, and `BSFL` bioconversion BPMN workflows; *Physics Baseline*: root-zone `mK`, soil volumetric water content `bp`, and N-P-K remineralization budgets). Stewards deploy **Stage I Scavenged / Retrofit Irrigation & Greenhouse Shims** (salvaged IBC rainwater cisterns, 12V/24V solar drip solenoids, capacitive soil-moisture probes in `bp`, root-zone `DS18B20` probes in `mK`, and hydronic greenhouse heating loops fed by `Scenario Zero`/`Epsilon` server waste heat), activate their **Cultivation Plot Envelope** (`EnvelopingBoundaryLeaseV50`: bed polygons in `mm`, greywater/rainwater draw in `mL/s`, zero synthetic pesticide runoff `0 ug`, and dawn flock acoustic buffer `cB`), and link their planting schedule directly to the peered Hearth Node's `pea_to_soup_needs.jsonld` demand graph.
+  * *Beacon-Assisted Community Garden / CSA Bootstrap (Pathway 1B):* A standalone urban community garden (*Horta Comunitária*), smallholder CSA, or agroecological settlement in Layer 7 loads the HTML5 **Gamma Cultivation Genesis Lens** (`/l6/gamma/cultivation-genesis`) from a Scenario Zero Rendezvous Beacon, maps its bed polygons and frost/rain phenology, flashes a solar-charged offline **Garden Keyline & Micro-Flock Fieldbook** tablet on VLAN 30 / Reticulum LoRa, severs the cloud session, and reserves a $\ge 1{,}000\,\mathrm{bp}$ ($10\%$) fresh harvest share for non-member Pathway 4 sanctuary guests and neighborhood mutual-aid pantries.
+* **Domain A Genesis — The Communal Hearth, Dual-Loop Bakery & Pantry Node (`GammaHearthNodeGenesisIntent`):**
+  * *Autopoietic Local Seeding (Pathway 1A) & Mutual-Aid Kitchen Beacon (Pathway 1B):* Founding cooks/bakers ($N_s = 1 \to 5$) instantiate the culinary `NodeFacilityBlueprint` ("Speedee Service System Without the Rent", `D5`), wrap **Stage I Scavenged Ovens, Stockpots & Walk-In Coolers** in parasitic Layer 2 PT100 thermocouple, glass-pH, and shelf load-cell shims (`D7`), activate the **Ground-Floor Hearth Envelope** (`6,800 cB`, `6,000,000 mW`, `+4,500 mK` hydronic recovery), and deploy ***The Bakery / Hearth Craft Lens*** (`IP67`) alongside household ***Pantry Lenses*** and the porch **Zero-Knowledge Allergen NFC Tiffin Locker** (pre-provisioned with unnumbered passive NFC fobs for non-member Pathway 4 crisis walk-ins).
+
+### 2. The Dual-Domain Node Evolution Workflows: Coupled Agroecological Fitness ($\mathcal{F}_{\mathrm{cultivation}}$), Culinary Fitness ($\mathcal{F}_{\mathrm{hearth}}$), and Layer 7 Dependency Reduction ($D_t$)
+Both node domains evolve through dedicated intents ([detailed spec](./detailed/02_semantic_intents.md)) rehearsed across $10{,}000$ seasonal frost/drought ticks in **Oasis (`Layer 1b`, `0x01`)**:
+* **Cultivation Node Evolution (`GammaCultivationNodeEvolutionIntent`):**
+  * *Scale Axis:* Expanding from a $50\,\mathrm{m}^2$ backyard mirepoix plot ($N_s = 1$) to a unified multi-backyard Keyline corridor (`Scenario Xi` fence removal, $500\,\mathrm{m}^2$ beds + 20-hen silvopasture flock + `BSFL` bioconverter) and a multi-hectare peri-urban market garden ($N_s = 12+$ growers supplying multiple Hearth Nodes in standard **Gastronorm GN 1/1** field crates).
+  * *Agroecological Fitness ($\mathcal{F}_{\mathrm{cultivation}} \in [8{,}000, 10{,}000\,\mathrm{bp}]$):* Weighted across five 64-bit integer sub-metrics: (1) $F_{\mathrm{soil}}$ (topsoil organic carbon `bp`, water-holding capacity `bp` VWC, and closed-loop N-P-K remineralization from `Scenario Mu` compost, `Zeta` biochar/struvite, and calcined bone-ash), (2) $F_{\mathrm{stoich}}$ (how closely harvested `mg` of legumes, roots, greens, mushrooms, and eggs match the peered Hearth Node's `pea_to_soup_needs.jsonld`), (3) $F_{\mathrm{trophic}} == 10{,}000\,\mathrm{bp}$ (hard invariant: `human_edible_grain_fed_mg == 0` and `syntheticPesticideUg == 0`), (4) $F_{\mathrm{water}}$ (rainwater cistern + 72h constructed-wetland greywater share vs. municipal tap water), and (5) $F_{\mathrm{seed}}$ (open-pollinated heritage seed sovereignty *sementes crioulas* + Stage I$\to$II/III open LoRa/RISC-V irrigation controllers).
+  * *Soil-Maturity Pacing Gate on $D_{\mathrm{agro}} \downarrow$:* Hard-blocks premature cuts to external mineral amendments or municipal backup irrigation until the 10,000-tick Oasis drought canary confirms local cisterns, `BSFL` protein loops, and *Fabaceae* nitrogen fixation keep $\mathcal{F}_{\mathrm{cultivation}} \ge 8{,}000\,\mathrm{bp}$.
+* **Hearth & Bakery Node Evolution (`GammaHearthNodeEvolutionIntent`):**
+  * *Scale & Culinary Fitness ($\mathcal{F}_{\mathrm{hearth}} \in [8{,}000, 10{,}000\,\mathrm{bp}]$):* Scales the **Dual-Loop Bakery** ($N_s = 5$ cooks vs. $N_p = 500$ anonymous diners) across $F_{\mathrm{safety}} == 10{,}000\,\mathrm{bp}$ (Bigelow $F_0$ pasteurization, $\le 4{,}600\,\mathrm{mpH}$ ferments, $0$ anaphylactic lock breaches), $F_{\mathrm{nourish}}$ ($B_{\mathrm{baseline}}$ + 85% staple / 15% *montage* shelf resonance), $F_{\mathrm{waste}}$ (Arrhenius spoilage elimination via 12h weekend-detour auto-throttling), $F_{\mathrm{trophic}}$, and $F_{\mathrm{hardware}}$ (Stage I$\to$II open PID oven retrofits)—enforcing the **90-Day Seasonal Larder Gate** before scaling down external bulk dry-good `GPO` lines ($D_{\mathrm{food}} \downarrow$).
+
+### 3. The Dual-Domain Node Decommission Intents: Living-Soil Sealing & Zero-Spoilage Termination
+Scenario Gamma defines 6-Gate clean termination workflows for both domains ([detailed spec](./detailed/05_bpmn_workflows.md)):
+* **Cultivation Node Decommission (`GammaCultivationNodeDecommissionIntent` — Living-Soil & Seed-Sovereign Sunset):**
+  1. **Gate 1 — Standing Crop Harvest & Hearth Supply Re-Routing:** Harvests all mature crops and re-routes the peered Hearth Node's `pea_to_soup_needs.jsonld` contracts to sister $R_1 / R_2$ Cultivation Nodes.
+  2. **Gate 2 — Heritage Seed Bank (*Sementes Crioulas*), Mycelium & Perennial Scion Evacuation:** Replicates all open-pollinated seed lots, mushroom mother slants, perennial rootstocks, and `BSFL` breeding stock to $r \ge 3$ peer Cultivation Nodes and the `Scenario Iota` Alexandria Seed Vault.
+  3. **Gate 3 — Humane Micro-Flock Re-Homing:** Transfers pasture hens, ducks, and small ruminants intact to sister silvopasture guilds (`Scenario Eta`) with zero distress slaughter.
+  4. **Gate 4 — Cover-Crop Living-Soil Sealing & Stage I/II Irrigation De-Shimming:** Seeds a protective nitrogen-fixing cover-crop blanket (clover, vetch, *feijão-de-porco*) so soil is never left bare to erode, detaches LoRa soil probes and solar drip manifolds, and releases the plot's `EnvelopingBoundaryLeaseV50`.
+  5. **Gate 5 — Layer 7 Water/Land Permit Teardown & Zero Geolocation Leakage Proof (`l6_l7.sock`):** Closes transitional agricultural water accounts or land leases in `col-adversaryd` ($\Phi_t = 0$) and attests zero leakage of internal seed-saver or crisis-reserve data.
+  6. **Gate 6 — `< 100 ms` Zeroization of Fieldbook & LoRa KMS Keys.**
+* **Hearth & Bakery Node Decommission (`GammaHearthNodeDecommissionIntent` — Zero-Spoilage Sunset):**
+  Executes the 6-Gate culinary handover: (1) $100\%$ handover of $N_p$ diners and Pathway 4 crisis guests to `successorHearthDid`; (2) zero-waste transfer of living *levain* mothers, fermentation crocks, and Arrhenius perishables ($0$ landfill waste); (3) seasonal `BCC` settlement and Gastronorm `GN 1/1` pan return; (4) Ground-Floor Hearth Envelope release and oven de-shimming; (5) Layer 7 `GPO`/cottage-food closure with zero dietary profile leakage proof; and (6) `< 100 ms` KMS zeroization.
+
+### 4. The Bidirectional Stoichiometric Ontological Lifecycle (`agro:` $\longleftrightarrow$ `need:`)
+Operating on Scenario Zero's 6-stage ontological engine, Scenario Gamma couples the **Cultivation Ontology (`https://w3id.org/collective/v1/agro#`)** and the **Hearth/Pantry Ontology (`https://w3id.org/collective/v1/needs#`)** ([detailed spec](./detailed/01_identities_and_ontologies.md)):
+* **Pluralistic Agro-Culinary Dialects ($G_{\mathrm{dialect}}^{(k)}$) + Edge SI Localization (`CCI-1`):** Growers record phenological cues and polyculture guilds (*Milpa*, *Roça Agroflorestal*, *Keyline Contour*) while bakers record craft percentages (`75% hydration`), both compiling into canonical 64-bit integer QUDT SI predicates (`bp` VWC, root-zone `mK`, N-P-K `mg`, harvest `mg` in Gastronorm `GN 1/1` crates, Bigelow `mK`/`ms`, ferment `mpH`, and `allergenBitmask64`).
+* **Bidirectional Stoichiometric Compilation & Upward Substrate-Drift Wake-Ups:** A shift in neighborhood `DietaryNeedIntent` or `AnonymousAppetiteLeaseV50` in the Hearth Node automatically compiles backward into next season's `agro:CultivarPlantingSchedule` in the Cultivation Node; conversely, an unexpected early frost or a new **Stage II Open LoRa Soil-Moisture / Oven PID Board** on Layer 2 decompiles an upward **Layer 6 Semantic Diff Card** adapting both the harvest plan and the kitchen's recipe cascade.
+
+### 5. Modular Directory of In-Depth Engineering Artifacts ([`./detailed/`](./detailed/README.md))
+* **[`detailed/01_identities_and_ontologies.md`](./detailed/01_identities_and_ontologies.md):** Identities across both *The Cultivation Node* ($N_s$ growers) and *The Dual-Loop Bakery/Hearth Node* ($N_s$ cooks vs. $N_p$ `BBS+` diners & Pathway 4 guests), bidirectional `agro:` $\leftrightarrow$ `need:` ontology lifecycle, and `SHACL` shapes.
+* **[`detailed/02_semantic_intents.md`](./detailed/02_semantic_intents.md):** Zero-float JSON-LD payloads and Deterministic Read-Backs for `GammaCultivationNodeGenesisIntent`, `GammaHearthNodeGenesisIntent`, `AgroPastoralBatchAttestation`, `AnonymousAppetiteLeaseV50`, `MealOffering`, coupled Evolution intents, and 6-Gate Decommission intents.
+* **[`detailed/03_ui_ux_and_lenses.md`](./detailed/03_ui_ux_and_lenses.md):** **Garden Keyline & Micro-Flock Fieldbook Lens** (`/l6/gamma/cultivation`), ***The Pantry Lens*** (`/l6/gamma/pantry`), ***The Bakery / Hearth Craft Lens*** (`/l6/gamma/hearth`), **ZK Allergen NFC Tiffin Locker**, and **Dual-Domain Evolution Observatory** specs.
+* **[`detailed/04_governance_models.md`](./detailed/04_governance_models.md):** Multi-scale governance across Cultivation Nodes and Dual-Loop Hearth Nodes ($V_i(t) = 1 + R_i(t)$), Pillar I 85%/15% *montage*, `human_edible_grain_fed_mg == 0`, and Enveloping Hypervisor Two-Speed Jurisprudence for both garden plots and ground-floor kitchens.
+* **[`detailed/05_bpmn_workflows.md`](./detailed/05_bpmn_workflows.md):** Executable Layer 4 BPMN 2.0 XML workflows for Cultivation & Hearth Genesis, Stoichiometric Bed-to-Pot & 3-Tier Culinary Cascade, Seasonal Evolution, and 6-Gate Living-Soil & Zero-Spoilage Decommission.
+* **[`detailed/06_layer7_providers_and_apis.md`](./detailed/06_layer7_providers_and_apis.md):** Layer 7 interfaces across `l6_l7.sock` (Stage I$\to$II LoRa irrigation & open PID oven retrofits, seed/mineral/Gastronorm `GPO` APIs, cottage-food & Brazilian `PNAE`/`PAA Lei 11.947/2009` + `Selo ARTE` + `PRONAF Agroecologia` bill-zeroing $\Phi_t \to 0$, and Right-to-Garden / `Lei das Cozinhas Solidárias 14.628/2023` / `Lei de Sementes Crioulas 10.711/2003` legal armor).
+
+---
+
+## 8. Horizon Council v3.2 Architectural Binding (*The Architecture of Boundless Time* — D1–D8)
 
 | Architectural Dimension | Canonical v3.2 Binding for `SCN-GAMMA-KITCHEN` (`gamma_kitchen`) |
 | :--- | :--- |
