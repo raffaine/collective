@@ -1,0 +1,166 @@
+# Module 02: Semantic Intents, JSON-LD Payloads & 3-Tier L4 Cascade (`SCN-KAPPA-APPRENTICE`)
+
+* **Scenario:** Scenario Kappa — Debt-Free Polymathic Guild Apprenticeship & Unlinkable Mastery (`SCN-KAPPA-APPRENTICE`)
+* **Parent Index:** [detailed/README.md](./README.md) · [Main Scenario README](../README.md)
+
+---
+
+## 1. Canonical Semantic Intent Catalog (Lifecycle + Dual-Domain Operations)
+
+Every intent in Scenario Kappa is canonicalized via `RDFC-1.0`, validated against W3C `SHACL` (`@vocab: null`, zero IEEE-754 floats, 64-bit integer SI units), and signed with `Ed25519` or selective-disclosure `BBS+` proofs.
+
+### 1.1 `NodeGenesisIntent` (Dual-Domain Polymathic Apprenticeship & Safety Interlock Genesis)
+Seeds a coupled **Domain A Debt-Free Polymathic Guild Apprenticeship & $R_0$-Private `BKT` Node (`KappaApprenticeshipGuildNode`)** and **Domain B $\le 2{,}000\,\mathrm{mm}$ BLE Mentor Tether, 3-of-3 Capstone & `< 50 ms` `BBS+` Tool-Unlock Node (`KappaSafetyInterlockAndCapstoneNode`)** with **Pathway 4 Non-Member Walk-In Learner & Youth Curiosity Sanctuary (`R0_GUEST`, `AnonymousLearnerCuriosityPassV50`)** active from tick zero.
+
+```json
+{
+  "@context": "urn:cid:bafkreikappa33contextv50",
+  "id": "urn:uuid:7a01a001-3300-4000-8000-000000000001",
+  "type": "NodeGenesisIntent",
+  "targetDomainNodes": [
+    "did:collective:node:kappa-apprenticeship-guild:serra-mantiqueira-01",
+    "did:collective:node:kappa-safety-capstone:serra-mantiqueira-01"
+  ],
+  "localBktMasteryBp": 9500,
+  "mentorTetherMaxDistanceMm": 2000,
+  "toolUnlockMaxLatencyMs": 50,
+  "capstonePanelSignatoriesCount": 3,
+  "omicronKinshipOverlapCount": 0,
+  "tuitionFeeBcc": 0,
+  "publicMistakeTelemetryPermitted": false
+}
+```
+
+### 1.2 `NodeEvolutionIntent` (3-Axis Scale, Fitness $\mathcal{F}_{\mathrm{node}}$ & Stage II Open-Spec LOTO Contactor Liberation)
+Evolves the coupled node along **Scale** (adding cross-guild youth curiosity bays and federating itinerant Capstone examiners), **Intent-Serving Fitness** ($\mathcal{F}_{\mathrm{node}} = 9{,}710\,\mathrm{bp}$), and **Layer 7 Dependency Reduction** ($D_t: 2{,}600\,\mathrm{bp} \to 80\,\mathrm{bp}$ via Stage II open RISC-V + `ATECC608A` `< 50 ms` `BBS+` machine LOTO contactors and IEEE 802.15.4z UWB/BLE $\le 2{,}000\,\mathrm{mm}$ mentor tethers).
+
+```json
+{
+  "@context": "urn:cid:bafkreikappa33contextv50",
+  "id": "urn:uuid:7a01a002-3300-4000-8000-000000000002",
+  "type": "NodeEvolutionIntent",
+  "targetDomainNodes": [
+    "did:collective:node:kappa-apprenticeship-guild:serra-mantiqueira-01",
+    "did:collective:node:kappa-safety-capstone:serra-mantiqueira-01"
+  ],
+  "localBktMasteryBp": 9500,
+  "mentorTetherMaxDistanceMm": 2000,
+  "toolUnlockMaxLatencyMs": 35,
+  "capstonePanelSignatoriesCount": 3,
+  "omicronKinshipOverlapCount": 0,
+  "tuitionFeeBcc": 0,
+  "publicMistakeTelemetryPermitted": false
+}
+```
+
+### 1.3 `NodeDecommissionIntent` (6-Gate Apprentice-Safe Shutdown or `CELLULAR_NODE_MERGER`)
+Executes a clean workshop training-bay merger only after all active apprentices are handed over to peered `T4` mentors, all earned `T1`–`T4` `BBS+` capability credentials are exported to learners' self-held wallets, and calibration gauge blocks / test-piece feedstock lots are transferred to peered `Alpha`/`Kappa` nodes.
+
+```json
+{
+  "@context": "urn:cid:bafkreikappa33contextv50",
+  "id": "urn:uuid:7a01a003-3300-4000-8000-000000000003",
+  "type": "NodeDecommissionIntent",
+  "targetDomainNodes": [
+    "did:collective:node:kappa-apprenticeship-guild:seasonal-timber-bay-02"
+  ],
+  "tuitionFeeBcc": 0,
+  "publicMistakeTelemetryPermitted": false
+}
+```
+
+### 1.4 `OntologyLifecycleIntent` (Stage 4 Ratification of `PolymathicApprenticeshipMontageV50` & `CapstoneAndToolSovereigntyMontageV50`)
+Pins the content-addressed offline context (`urn:cid:bafkreikappa33contextv50`) after 10,000-tick Oasis (`Layer 1b`, `0x01`) verification of `< 10 ms` BLE tether spindle-pause interlocks and 3-of-3 non-kin Capstone verification.
+
+```json
+{
+  "@context": "urn:cid:bafkreikappa33contextv50",
+  "id": "urn:uuid:7a01a004-3300-4000-8000-000000000004",
+  "type": "OntologyLifecycleIntent",
+  "localBktMasteryBp": 9500,
+  "mentorTetherMaxDistanceMm": 2000,
+  "toolUnlockMaxLatencyMs": 50,
+  "capstonePanelSignatoriesCount": 3,
+  "omicronKinshipOverlapCount": 0,
+  "tuitionFeeBcc": 0,
+  "publicMistakeTelemetryPermitted": false
+}
+```
+
+---
+
+## 2. Domain-Specific Operational Intents & Cross-Scenario Montages (Domain A & Domain B)
+
+### 2.1 `ApprenticeshipEnrollmentIntent` (Domain A — Debt-Free Polymathic Enrollment & 5-Scenario Curiosity Montage)
+Enrolls a learner (or a youth in Stage III of `ChildSovereigntyGraduationMontageV50`, or a Pathway 4 `AnonymousLearnerCuriosityPassV50` participant) into a `GuildPreparednessSyllabus`, triggering `PolymathicApprenticeshipMontageV50` across **Scenario Kappa** ($R_0$-private `BKT` workbook & `Oasis` hazard drills), **Scenario Delta/Omicron/Tau** (youth curiosity portfolio leading to sovereign coming-of-age graduation), **Scenario Iota/Eta** (Alexandria reading pack & ecological material ethics), **Scenario Alpha/Gamma/Lambda** (reserving physical bench time and test-piece feedstock `storageVolumeCm3: 18500`, `transportMassMg: 14200000`), and **Scenario Sigma** (care-leave recency protection).
+
+```json
+{
+  "@context": "urn:cid:bafkreikappa33contextv50",
+  "id": "urn:uuid:7a01a005-3300-4000-8000-000000000005",
+  "type": ["ApprenticeshipEnrollmentIntent", "PolymathicApprenticeshipMontageV50"],
+  "mentorTetherMaxDistanceMm": 2000,
+  "recencyWindowS": 15552000,
+  "tuitionFeeBcc": 0,
+  "publicMistakeTelemetryPermitted": false,
+  "storageVolumeCm3": 18500,
+  "transportMassMg": 14200000
+}
+```
+
+### 2.2 `SociologicalCapstoneAttestation` (Domain B — Nepotism-Proof 3-of-3 Capstone Co-Sign & Artisan Sovereignty Montage)
+Co-signed simultaneously via NFC by `capstonePanelSignatoriesCount: 3` independent `T3`/`T4` examiners (including a `Scenario Phi` `T4_Emeritus_Sage` elder) who share zero `Scenario Omicron` kinship overlap (`omicronKinshipOverlapCount: 0`) with the candidate, verifying that the learner's $R_0$-private `BKT` mastery reached `localBktMasteryBp: 9650` ($\ge 9{,}500\,\mathrm{bp}$) and that their fabricated capstone test piece (`storageVolumeCm3: 16200`, `transportMassMg: 12800000`) passed physical metrology tolerances (`CapstoneAndToolSovereigntyMontageV50`).
+
+```json
+{
+  "@context": "urn:cid:bafkreikappa33contextv50",
+  "id": "urn:uuid:7a01a006-3300-4000-8000-000000000006",
+  "type": ["SociologicalCapstoneAttestation", "CapstoneAndToolSovereigntyMontageV50", "ProofOfStewardshipRetrofitRecordV50"],
+  "localBktMasteryBp": 9650,
+  "capstonePanelSignatoriesCount": 3,
+  "omicronKinshipOverlapCount": 0,
+  "recencyWindowS": 15552000,
+  "tuitionFeeBcc": 0,
+  "publicMistakeTelemetryPermitted": false,
+  "storageVolumeCm3": 16200,
+  "transportMassMg": 12800000
+}
+```
+
+### 2.3 `ZeroKnowledgeToolUnlockIntent` (Domain B — `< 50 ms` Unlinkable `BBS+` Machine LOTO Unlock & $\le 2{,}000\,\mathrm{mm}$ BLE Tether)
+Presented at a `Scenario Alpha` 5-axis CNC router, `Scenario Theta` induction furnace, or `Scenario Chi` clinical autoclave, proving in `toolUnlockMaxLatencyMs: 32` ($\le 50\,\mathrm{ms}$) via blinded `BBS+` zero-knowledge selective disclosure that the operator holds a valid, non-expired `T2_Autonomous_Practitioner` credential (or is a `T1` novice within `mentorTetherMaxDistanceMm: 1450` $\le 2{,}000\,\mathrm{mm}$ of an active `T4` mentor) without recording the operator's DID.
+
+```json
+{
+  "@context": "urn:cid:bafkreikappa33contextv50",
+  "id": "urn:uuid:7a01a007-3300-4000-8000-000000000007",
+  "type": "ZeroKnowledgeToolUnlockIntent",
+  "toolUnlockMaxLatencyMs": 32,
+  "mentorTetherMaxDistanceMm": 1450,
+  "publicMistakeTelemetryPermitted": false
+}
+```
+
+### 2.4 `MentorshipFellowshipOffer` (Domain A — Anti-Martyrdom Priority Learning Fellowship & Pathway 4 Onboarding)
+Published automatically whenever `Scenario Sigma` / `Scenario Pi` detects that any guild's specialist concentration exceeds $4{,}000\,\mathrm{bp}$ ($40\%$), inviting members and **Pathway 4 (`AnonymousLearnerCuriosityPassV50`)** newcomers to master the bottleneck craft with `tuitionFeeBcc: 0` and priority `T4` mentorship.
+
+```json
+{
+  "@context": "urn:cid:bafkreikappa33contextv50",
+  "id": "urn:uuid:7a01a008-3300-4000-8000-000000000008",
+  "type": ["MentorshipFellowshipOffer", "AnonymousLearnerCuriosityPassV50"],
+  "localBktMasteryBp": 9500,
+  "tuitionFeeBcc": 0,
+  "publicMistakeTelemetryPermitted": false
+}
+```
+
+---
+
+## 3. Deterministic 3-Tier Layer 4 Solver Cascade (`SCN-KAPPA-APPRENTICE`)
+
+| Cascade Tier | Trigger Condition | Deterministic L4 Solver Action Across Domain A & Domain B |
+| :--- | :--- | :--- |
+| **Tier 1: Automatic Parametric Scaling** | `Scenario Sigma` Anti-Martyrdom alert shows specialist concentration $> 4{,}000\,\mathrm{bp}$ in a critical guild (e.g., microgrid switchgear or Holder milk pasteurizer repair), or youth curiosity enrollment surges. | Automatically publishes priority `MentorshipFellowshipOffer` slots, reserves additional `Scenario Alpha` training bay hours (`7,500 cB` envelope) and test-piece feedstock lots (`storageVolumeCm3`, `transportMassMg`), and pairs `T1` novices in 2-to-1 $\le 2{,}000\,\mathrm{mm}$ BLE mentor tether clusters. |
+| **Tier 2: Inter-Settlement Visiting Examiner & Emeritus Sage Dispatch** | A candidate in a small or solo node reaches `localBktMasteryBp >= 9500`, but all local `T3`/`T4` mentors share a `Scenario Omicron` household covenant with the candidate (`omicronKinshipOverlapCount > 0`). | Queries peered $R_2 / R_3$ nodes and `Scenario Phi` Emeritus Sages (`T4_Emeritus_Sage`) or itinerant `Scenario Tau` Pathway 3 master artisans, routing a `Scenario Beta` shuttle and `Scenario Zeta` guest berth to assemble a 100% household-independent 3-of-3 Capstone panel. |
+| **Tier 3: True-Constraint Hard-Block & Upward L6 Semantic Diff** | 1. `T1` mentor-apprentice BLE tether distance exceeds $2{,}000\,\mathrm{mm}$ (`mentorTetherMaxDistanceMm > 2000`).<br/>2. Capstone panel has `omicronKinshipOverlapCount > 0` or `localBktMasteryBp < 9500`.<br/>3. Expired `recencyWindowS` on a high-hazard `T2/T3` machine unlock.<br/>4. Any attempt to charge tuition (`tuitionFeeBcc > 0`) or export $R_0$ mistake logs (`publicMistakeTelemetryPermitted == true`). | **1. Immediate `< 10 ms` Hardware Spindle Pause & Parser Rejection:** Smoothly de-energizes the `ARMED_SUPERVISED` machine contactor into safe-hold, blocks Capstone credential minting, or redirects the operator to a 15-minute `Oasis` refresher drill.<br/>**2. Upward Layer 6 Semantic Diff:** Decompiles the exact physical or constitutional violation onto the bench E-Ink slate. |

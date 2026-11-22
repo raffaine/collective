@@ -1,0 +1,94 @@
+# Módulo 03: Lentes de Aplicação da Camada 6, Cadernos `BKT` Privados em $R_0$ & Lousas `LOTO` `BBS+` em `< 50 ms` (`SCN-KAPPA-APPRENTICE`)
+
+* **Cenário:** Cenário Capa — Aprendizagem Polímata Sem Dívida, Círculos de Cultura & Mestria Não-Rastreável (`SCN-KAPPA-APPRENTICE`)
+* **Índice Pai:** [bra/detailed/README.md](./README.md) · [README Principal (PT-BR)](../README.md)
+
+---
+
+## 1. Filosofia de UI/UX Sem Ansiedade, Privada em $R_0$ & Zero-Vigilância
+
+As interfaces do Cenário Capa foram desenhadas na tradição dos **Círculos de Cultura de Paulo Freire** e das **Redes de Convivialidade de Ivan Illich** para erradicar a violência psicológica do ensino mercantilizado:
+1. **Curva de Aprendizagem 100% Privada em $R_0$ (`publicMistakeTelemetryPermitted == false`):** Errar é parte sagrada do aprender. No Cenário Capa, cada tentativa falha no simulador, prática lenta ou exercício repetido no caderno `BKT` é armazenado **exclusivamente na memória local $R_0$ do aprendiz**. Nenhum instrutor, conselho de guilda ou empregador pode jamais inspecionar o histórico de erros de um aprendiz — apenas o predicado final de prontidão (`localBktMasteryBp >= 9500`) é compartilhado quando o próprio aprendiz solicita sua banca `3-de-3`.
+2. **Zero Dívida Estudantil & Zero Rankings Classificatórios (`tuitionFeeBcc == 0` no Livro-Contábil):** Nenhuma lente exibe rankings de turma, médias competitivas ou boletos.
+3. **Segurança Corporificada Sem Tela no Chão de Oficina:** Durante a prática de bancada, o aprendiz não olha para telas; o crachá criptografado de proximidade `BLE/UWB` de $\le 2.000\,\mathrm{mm}$ mantém silenciosamente o contator `ARMED_SUPERVISED` enquanto o mestre orienta olho no olho.
+
+---
+
+## 2. As Quatro Lentes de Aplicação da Camada 6 (`SCN-KAPPA-APPRENTICE`)
+
+### 2.1 Lente 1: Caderno `BKT` Privado em $R_0$ & Lente da Montagem Polímata entre Guildas (`KappaApprenticeshipGuildNode`)
+```text
++------------------------------------------------------------------------------+
+| [CENÁRIO CAPA] CADERNO BKT PRIVADO EM R0 & LENTE DE APRENDIZAGEM POLÍMATA    |
+| Escopo de Memória: R0_LOCAL_ONLY (publicMistakeTelemetryPermitted == false)  |
+| Mensalidade/Dívida: 0 BCC no Livro-Contábil | Base Cívica: 100% (10.000 bp)  |
++------------------------------------------------------------------------------+
+| [ MONTAGEM ATIVA: PolymathicApprenticeshipMontageV50 — Arco Multi-Guildas ]  |
+|                                                                              |
+|  1. [ALPHA FAB + XI KIGUMI] Fresadora CNC 3 Eixos & Encaixes Kigumi          |
+|     * Domínio BKT Privado em R0: 9.650 bp / 9.500 bp [PRONTO PARA BANCA]     |
+|     * Ensaios Oasis (0x01): Coice de Serra & Parada E-Stop (12/12 APROVADOS) |
+|     * Lote de Peça de Teste Reservado: 18.500 cm3 / 14,20 kg Carvalho Seco   |
+|                                                                              |
+|  2. [BANCADA DE RETROFIT ESTÁGIO II] Contator RISC-V OpenLOTO-50ms           |
+|     * Status: Co-Assinado com Mestre T4 Lucas | Conquistado: +350 bp         |
+|                                                                              |
+|  3. [GAMMA COZINHA + ETA ECOLOGIA] Fermentação Natural & Poda Sintrópica     |
+|     * Grau Atual: T2_Autonomous_Practitioner | Recência: 142 dias restantes  |
+|     * [SIGMA ESCUDO DE CUIDADO]: Recência congela durante Licença-Cuidado    |
+|                                                                              |
+|  4. [DELTA -> OMICRON -> KAPPA -> TAU] Ponte de Graduação Juvenil            |
+|     * Portfólio BBS+ Próprio Pronto para Emancipação Estágio IV no Tau       |
++------------------------------------------------------------------------------+
+|  [ SOLICITAR BANCA 3-DE-3 SEM PARENTESCO ]   [ INICIAR ENSAIO OASIS 15 MIN ] |
++------------------------------------------------------------------------------+
+```
+
+### 2.2 Lente 2: Lousa `LOTO` `BBS+` `< 50 ms` & Co-Assinatura da Banca `3-de-3` Anti-Nepotismo (`KappaSafetyInterlockAndCapstoneNode` — `CapstoneAndToolSovereigntyMontageV50`)
+Instalada na baia física da máquina na `VLAN 20`:
+
+```text
++------------------------------------------------------------------------------+
+| [NÓ DE SEGURANÇA & BANCA CAPA] BAIA #04 LOTO & LOUSA DA BANCA 3-DE-3         |
+| Máquina: Fresadora CNC 5 Eixos Alpha | Concessão: 7.500 cB / 4.500.000 mW    |
++------------------------------------------------------------------------------+
+| MODO 1: STATUS AO VIVO DO INTERTRAVAMENTO (BBS+ Zero-Knowledge / Coleira BLE)|
+|  * Estado do Contator: ARMED_SUPERVISED (Novato T1 + Coleira Mestre T4)      |
+|  * Distância ao Vivo da Coleira UWB/BLE: 1.450 mm (<= 2.000 mm Teto Máx)     |
+|  * Último Destravamento Solo T2+ BBS+ Zero-Knowledge: 32 ms (<= 50 ms Máx)   |
+|  * Identidade do Operador Registrada: NENHUMA (Prova Cega BBS+ Verificada)   |
++------------------------------------------------------------------------------+
+| MODO 2: LEITURA DETERMINÍSTICA — BANCA 3-DE-3 À PROVA DE NEPOTISMO           |
+|  * Prova do Candidato: localBktMasteryBp = 9.650 bp (>= 9.500 bp Piso) [OK]  |
+|  * Peça de Teste Fabricada: Encaixe Kigumi (16.200 cm3 / 12.800.000 mg)      |
+|    -> Aferição de Paquímetro: +/- 150 um (<= 200 um Tolerância Máx) [OK]     |
+|  * Verificação Anti-Nepotismo (Grafo Familiar Scenario Omicron Zero-Overlap):|
+|    -> Examinador 1: Mestra T4 Clara M.     (omicronKinshipOverlap == 0)[TOQUE]|
+|    -> Examinador 2: Sábio Emérito T4 Bento (Ancião Scenario Phi | 0)   [TOQUE]|
+|    -> Examinador 3: Mestre Visitante T4 Ari(Scenario Tau Via 3  | 0)   [TOQUE]|
+|    -> Signatários da Banca: 3/3 | omicronKinshipOverlapCount: 0 [VÁLIDO]     |
++------------------------------------------------------------------------------+
+|  [ TOQUE OS 3 CRACHÁS NFC DOS EXAMINADORES PARA EMITIR CREDENCIAL BBS+ T2 ]  |
++------------------------------------------------------------------------------+
+```
+
+### 2.3 Lente 3: Lente de Simulação de Riscos no Oasis (`Layer 1b`, `0x01`) & Atualização Calma de Recência em 15 Minutos (`KappaApprenticeshipGuildNode`)
+Permite que aprendizes e guardiões pratiquem respostas de emergência em gêmeo digital físico (`0x01`) antes de energizar contatores reais:
+* Simula contenção de coice de madeira, travamento de válvula de autoclave (`Scenario Chi`), vazamento de cadinho de indução (`Scenario Theta`) e manobras `LOTO` de *black-start* em microrrede de $380\,\mathrm{V}$ (`Scenario Beta`).
+* Quando a janela de 6 meses (`recencyWindowS: 15552000`) expira em máquina de alto risco, a lousa convida gentilmente o guardião para um ensaio calmo de 15 minutos aqui, sem punição.
+
+### 2.4 Lente 4: Lente do Ciclo de Vida do Nó, Bolsas Anti-Martírio & Retrofits Estágio II
+Exibe o score de 5 pilares $\mathcal{F}_{\mathrm{node}} \in [0, 10.000\,\mathrm{bp}]$, o quadro de bolsas prioritárias `MentorshipFellowshipOffer` (acionadas quando a concentração de especialistas excede $4.000\,\mathrm{bp}$), a emissão com 1 toque do passe Via 4 `AnonymousLearnerCuriosityPassV50` e a fila de retrofits `OpenLOTO-50ms`.
+
+---
+
+## 3. Funtor Determinístico de Localização SI de Borda (`SCN-KAPPA-APPRENTICE`)
+
+| Dimensão Física / Competência | Campo SI Inteiro Canônico L4 & Unidade | Exibição de Borda (Métrico / PT-BR) | Exibição de Borda (Imperial / US) | Invariante / Limite Constitucional |
+| :--- | :--- | :--- | :--- | :--- |
+| **Domínio `BKT` Privado em $R_0$** | `localBktMasteryBp` ($\mathrm{bp}$) | $96{,}50\%$ ($9.650\,\mathrm{bp}$) | $96.50\%$ ($9,650\,\mathrm{bp}$) | $\ge 9.500\,\mathrm{bp}$ ($95{,}0\%$) para `T2+` |
+| **Distância da Coleira BLE** | `mentorTetherMaxDistanceMm` ($\mathrm{mm}$) | $1{,}45\,\mathrm{m}$ ($1.450\,\mathrm{mm}$) | $4.76\,\mathrm{ft}$ ($1,450\,\mathrm{mm}$) | Corte rígido $\le 2.000\,\mathrm{mm}$ ($2{,}0\,\mathrm{m}$) |
+| **Latência Zero-Knowledge `LOTO`** | `toolUnlockMaxLatencyMs` ($\mathrm{ms}$) | $32\,\mathrm{ms}$ ($\le 50\,\mathrm{ms}$) | $32\,\mathrm{ms}$ ($\le 50\,\mathrm{ms}$) | Verificação `BBS+` $\le 50\,\mathrm{ms}$ |
+| **Janela de Recência** | `recencyWindowS` ($\mathrm{s}$) | `180 dias` ($15.552.000\,\mathrm{s}$) | `180 days` ($15,552,000\,\mathrm{s}$) | Congelada em Licença-Cuidado `Sigma` |
+| **Volume da Peça de Teste** | `storageVolumeCm3` ($\mathrm{cm}^3$) | $16{,}2\,\mathrm{L}$ ($16.200\,\mathrm{cm}^3$) | $0.57\,\mathrm{ft}^3$ ($16,200\,\mathrm{cm}^3$) | Rastreado no almoxarifado `Alpha` |
+| **Massa da Peça de Teste** | `transportMassMg` ($\mathrm{mg}$) | $12{,}80\,\mathrm{kg}$ ($12.800.000\,\mathrm{mg}$) | $28.22\,\mathrm{lb}$ ($12,800,000\,\mathrm{mg}$) | Verificado contra carga útil do `Beta` |

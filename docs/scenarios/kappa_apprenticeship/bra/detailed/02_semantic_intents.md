@@ -1,0 +1,166 @@
+# Módulo 02: Intenções Semânticas, Payloads JSON-LD & Cascata L4 de 3 Níveis (`SCN-KAPPA-APPRENTICE`)
+
+* **Cenário:** Cenário Capa — Aprendizagem Polímata Sem Dívida, Círculos de Cultura & Mestria Não-Rastreável (`SCN-KAPPA-APPRENTICE`)
+* **Índice Pai:** [bra/detailed/README.md](./README.md) · [README Principal (PT-BR)](../README.md)
+
+---
+
+## 1. Catálogo Canônico de Intenções Semânticas (Ciclo de Vida + Operações de Duplo Domínio)
+
+Toda intenção no Cenário Capa é canonizada via `RDFC-1.0`, validada contra W3C `SHACL` (`@vocab: null`, zero pontos flutuantes IEEE-754, unidades SI inteiras de 64 bits) e assinada com `Ed25519` ou provas `BBS+` de divulgação seletiva.
+
+### 1.1 `NodeGenesisIntent` (Gênese Acoplada de Aprendizagem Polímata & Intertravamentos de Segurança)
+Semeia um **Nó Domínio A de Aprendizagem Polímata de Guilda Sem Dívida & Caderno `BKT` Privado em $R_0$ (`KappaApprenticeshipGuildNode`)** e um **Nó Domínio B de Coleira `BLE` de Mentor $\le 2.000\,\mathrm{mm}$, Banca `3-de-3` & Destravamento `BBS+` em `< 50 ms` (`KappaSafetyInterlockAndCapstoneNode`)** com **Via 4 de Santuário de Aprendizagem Livre (`R0_GUEST`, `AnonymousLearnerCuriosityPassV50`)** ativa desde o tick zero.
+
+```json
+{
+  "@context": "urn:cid:bafkreikappa33contextv50",
+  "id": "urn:uuid:7a01a001-3300-4000-8000-000000000001",
+  "type": "NodeGenesisIntent",
+  "targetDomainNodes": [
+    "did:collective:node:kappa-apprenticeship-guild:serra-mantiqueira-01",
+    "did:collective:node:kappa-safety-capstone:serra-mantiqueira-01"
+  ],
+  "localBktMasteryBp": 9500,
+  "mentorTetherMaxDistanceMm": 2000,
+  "toolUnlockMaxLatencyMs": 50,
+  "capstonePanelSignatoriesCount": 3,
+  "omicronKinshipOverlapCount": 0,
+  "tuitionFeeBcc": 0,
+  "publicMistakeTelemetryPermitted": false
+}
+```
+
+### 1.2 `NodeEvolutionIntent` (Escala em 3 Eixos, Fitness $\mathcal{F}_{\mathrm{node}}$ & Libertação de Contatores `LOTO` Estágio II)
+Evolui o nó acoplado nos eixos de **Escala** (adição de baias de curiosidade juvenil e federação de examinadores itinerantes), **Fitness de Atendimento de Intenções** ($\mathcal{F}_{\mathrm{node}} = 9.710\,\mathrm{bp}$) e **Redução de Dependência da Camada 7** ($D_t: 2.600\,\mathrm{bp} \to 80\,\mathrm{bp}$ via retrofits Estágio II de contatores `LOTO` NFC `BBS+` em `< 50 ms` e coleiras `UWB/BLE` $\le 2.000\,\mathrm{mm}$).
+
+```json
+{
+  "@context": "urn:cid:bafkreikappa33contextv50",
+  "id": "urn:uuid:7a01a002-3300-4000-8000-000000000002",
+  "type": "NodeEvolutionIntent",
+  "targetDomainNodes": [
+    "did:collective:node:kappa-apprenticeship-guild:serra-mantiqueira-01",
+    "did:collective:node:kappa-safety-capstone:serra-mantiqueira-01"
+  ],
+  "localBktMasteryBp": 9500,
+  "mentorTetherMaxDistanceMm": 2000,
+  "toolUnlockMaxLatencyMs": 35,
+  "capstonePanelSignatoriesCount": 3,
+  "omicronKinshipOverlapCount": 0,
+  "tuitionFeeBcc": 0,
+  "publicMistakeTelemetryPermitted": false
+}
+```
+
+### 1.3 `NodeDecommissionIntent` (Descomissionamento Limpo de 6 Portões ou `CELLULAR_NODE_MERGER`)
+Executa a consolidação limpa de uma baia de treinamento somente após todos os aprendizes ativos serem transferidos para mentores `T4` pareados, todas as credenciais `T1`–`T4` `BBS+` serem exportadas para carteiras próprias dos aprendizes e os blocos-padrão / lotes de insumos serem doados para nós `Alpha`/`Kappa` pareados.
+
+```json
+{
+  "@context": "urn:cid:bafkreikappa33contextv50",
+  "id": "urn:uuid:7a01a003-3300-4000-8000-000000000003",
+  "type": "NodeDecommissionIntent",
+  "targetDomainNodes": [
+    "did:collective:node:kappa-apprenticeship-guild:seasonal-timber-bay-02"
+  ],
+  "tuitionFeeBcc": 0,
+  "publicMistakeTelemetryPermitted": false
+}
+```
+
+### 1.4 `OntologyLifecycleIntent` (Ratificação Estágio 4 de `PolymathicApprenticeshipMontageV50` & `CapstoneAndToolSovereigntyMontageV50`)
+Fixa o contexto offline endereçado por conteúdo (`urn:cid:bafkreikappa33contextv50`) após validação em canário Oasis (`Layer 1b`, `0x01`) de 10.000 ticks da pausa de fuso em `< 10 ms` por rompimento de coleira `BLE` e verificação de banca `3-de-3` sem parentesco.
+
+```json
+{
+  "@context": "urn:cid:bafkreikappa33contextv50",
+  "id": "urn:uuid:7a01a004-3300-4000-8000-000000000004",
+  "type": "OntologyLifecycleIntent",
+  "localBktMasteryBp": 9500,
+  "mentorTetherMaxDistanceMm": 2000,
+  "toolUnlockMaxLatencyMs": 50,
+  "capstonePanelSignatoriesCount": 3,
+  "omicronKinshipOverlapCount": 0,
+  "tuitionFeeBcc": 0,
+  "publicMistakeTelemetryPermitted": false
+}
+```
+
+---
+
+## 2. Intenções Operacionais & Montagens Entre Cenários (Domínio A & Domínio B)
+
+### 2.1 `ApprenticeshipEnrollmentIntent` (Domínio A — Matrícula Polímata Sem Dívida & Montagem de 5 Cenários)
+Matricula um aprendiz (ou jovem no Estágio III de `ChildSovereigntyGraduationMontageV50`, ou participante Via 4 `AnonymousLearnerCuriosityPassV50`) em um `GuildPreparednessSyllabus`, disparando `PolymathicApprenticeshipMontageV50` através do **Cenário Capa** (caderno `BKT` privado em $R_0$ & ensaios no `Oasis`), **Cenário Delta/Omicron/Tau** (portfólio juvenil rumo à graduação soberana de maioridade), **Cenário Iota/Eta** (acervo de Alexandria & ética ecológica), **Cenário Alpha/Gamma/Lambda** (reserva de bancada e lote de insumos para peça de teste com `storageVolumeCm3: 18500`, `transportMassMg: 14200000`) e **Cenário Sigma** (proteção de recência durante Licença-Cuidado, com `tuitionFeeBcc: 0` no Livro-Contábil).
+
+```json
+{
+  "@context": "urn:cid:bafkreikappa33contextv50",
+  "id": "urn:uuid:7a01a005-3300-4000-8000-000000000005",
+  "type": ["ApprenticeshipEnrollmentIntent", "PolymathicApprenticeshipMontageV50"],
+  "mentorTetherMaxDistanceMm": 2000,
+  "recencyWindowS": 15552000,
+  "tuitionFeeBcc": 0,
+  "publicMistakeTelemetryPermitted": false,
+  "storageVolumeCm3": 18500,
+  "transportMassMg": 14200000
+}
+```
+
+### 2.2 `SociologicalCapstoneAttestation` (Domínio B — Co-Assinatura da Banca `3-de-3` Anti-Nepotismo & Montagem de Soberania Artesã)
+Co-assinado simultaneamente via NFC por `capstonePanelSignatoriesCount: 3` examinadores independentes `T3`/`T4` (incluindo um Sábio Emérito `T4_Emeritus_Sage` do `Scenario Phi`) que possuem zero sobreposição familiar no `Scenario Omicron` (`omicronKinshipOverlapCount: 0`) com o candidato, verificando que o domínio `BKT` privado em $R_0$ atingiu `localBktMasteryBp: 9650` ($\ge 9.500\,\mathrm{bp}$) e que a peça de teste fabricada (`storageVolumeCm3: 16200`, `transportMassMg: 12800000`) cumpriu as tolerâncias metrológicas (`CapstoneAndToolSovereigntyMontageV50`).
+
+```json
+{
+  "@context": "urn:cid:bafkreikappa33contextv50",
+  "id": "urn:uuid:7a01a006-3300-4000-8000-000000000006",
+  "type": ["SociologicalCapstoneAttestation", "CapstoneAndToolSovereigntyMontageV50", "ProofOfStewardshipRetrofitRecordV50"],
+  "localBktMasteryBp": 9650,
+  "capstonePanelSignatoriesCount": 3,
+  "omicronKinshipOverlapCount": 0,
+  "recencyWindowS": 15552000,
+  "tuitionFeeBcc": 0,
+  "publicMistakeTelemetryPermitted": false,
+  "storageVolumeCm3": 16200,
+  "transportMassMg": 12800000
+}
+```
+
+### 2.3 `ZeroKnowledgeToolUnlockIntent` (Domínio B — Destravamento `LOTO` `BBS+` Não-Rastreável em `< 50 ms` & Coleira `BLE` $\le 2.000\,\mathrm{mm}$)
+Apresentado em fresadora CNC de 5 eixos (`Scenario Alpha`), forno de indução (`Scenario Theta`) ou autoclave clínica (`Scenario Chi`), comprovando em `toolUnlockMaxLatencyMs: 32` ($\le 50\,\mathrm{ms}$) via prova cega `BBS+` que o operador detém credencial válida `T2_Autonomous_Practitioner` (ou é novato `T1` a `mentorTetherMaxDistanceMm: 1450` $\le 2.000\,\mathrm{mm}$ de um mestre `T4`) sem registrar o DID do operador.
+
+```json
+{
+  "@context": "urn:cid:bafkreikappa33contextv50",
+  "id": "urn:uuid:7a01a007-3300-4000-8000-000000000007",
+  "type": "ZeroKnowledgeToolUnlockIntent",
+  "toolUnlockMaxLatencyMs": 32,
+  "mentorTetherMaxDistanceMm": 1450,
+  "publicMistakeTelemetryPermitted": false
+}
+```
+
+### 2.4 `MentorshipFellowshipOffer` (Domínio A — Bolsa Prioritária Anti-Martírio & Acolhimento Via 4)
+Publicado automaticamente no Livro-Contábil sempre que o `Scenario Sigma` / `Scenario Pi` detecta que a concentração de especialistas em uma guilda excede $4.000\,\mathrm{bp}$ ($40\%$), convidando membros e recém-chegados da **Via 4 (`AnonymousLearnerCuriosityPassV50`)** a dominar o ofício com `tuitionFeeBcc: 0` e mentoria prioritária `T4`.
+
+```json
+{
+  "@context": "urn:cid:bafkreikappa33contextv50",
+  "id": "urn:uuid:7a01a008-3300-4000-8000-000000000008",
+  "type": ["MentorshipFellowshipOffer", "AnonymousLearnerCuriosityPassV50"],
+  "localBktMasteryBp": 9500,
+  "tuitionFeeBcc": 0,
+  "publicMistakeTelemetryPermitted": false
+}
+```
+
+---
+
+## 3. Cascata Determinística de 3 Níveis do Solver da Camada 4 (`SCN-KAPPA-APPRENTICE`)
+
+| Nível da Cascata | Condição de Disparo | Ação Determinística do Solver L4 nos Domínios A & B |
+| :--- | :--- | :--- |
+| **Nível 1: Escalonamento Paramétrico Automático** | Alerta Anti-Martírio do `Scenario Sigma` indica concentração de especialistas $> 4.000\,\mathrm{bp}$ em guilda crítica, ou aumento de matrículas nos laços de curiosidade juvenil. | Publica automaticamente vagas `MentorshipFellowshipOffer`, reserva horas adicionais na baia de treinamento do `Scenario Alpha` (envelope `7.500 cB`) e lotes de insumos de peças de teste (`storageVolumeCm3`, `transportMassMg`), e agrupa novatos `T1` em duplas sob coleira `BLE` $\le 2.000\,\mathrm{mm}$. |
+| **Nível 2: Despacho Inter-Assentamentos de Examinador Visitante & Sábio Emérito `Phi`** | Um candidato em nó pequeno ou solo atinge `localBktMasteryBp >= 9500`, mas os mentores locais compartilham pacto domiciliar no `Scenario Omicron` com o candidato (`omicronKinshipOverlapCount > 0`). | Consulta nós pareados $R_2 / R_3$, Sábios Eméritos do `Scenario Phi` (`T4_Emeritus_Sage`) ou mestres itinerantes do `Scenario Tau` Caminho 3, roteando transporte `Scenario Beta` e suíte `Scenario Zeta` para compor uma banca `3-de-3` com 100% de independência familiar (`omicronKinshipOverlapCount == 0`). |
+| **Nível 3: Bloqueio Rígido de Restrição Física & Diff Semântico Ascendente L6** | 1. Distância da coleira `BLE` mentor-aprendiz `T1` excede $2.000\,\mathrm{mm}$ (`mentorTetherMaxDistanceMm > 2000`).<br/>2. Banca com `omicronKinshipOverlapCount > 0` ou `localBktMasteryBp < 9500`.<br/>3. Janela `recencyWindowS` expirada em máquina `T2/T3` de alto risco.<br/>4. Tentativa de cobrar mensalidade (`tuitionFeeBcc > 0`) ou exportar erros de $R_0$. | **1. Pausa Imediata do Fuso em `< 10 ms` & Rejeição no Parser:** Desenergiza suavemente o contator `ARMED_SUPERVISED` para espera segura, bloqueia a emissão da credencial ou redireciona o operador para um ensaio calmo de 15 minutos no `Oasis`.<br/>**2. Diff Semântico Ascendente L6:** Descompila a violação exata na lousa E-Ink da bancada. |

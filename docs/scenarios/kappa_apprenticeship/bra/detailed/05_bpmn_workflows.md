@@ -1,0 +1,103 @@
+# Módulo 05: Fluxos de Trabalho Executáveis BPMN 2.0 — Ciclo de Vida do Nó, Montagem de Aprendizagem Polímata & Intertravamentos `BBS+` em `< 50 ms` (`SCN-KAPPA-APPRENTICE`)
+
+* **Cenário:** Cenário Capa — Aprendizagem Polímata Sem Dívida, Círculos de Cultura & Mestria Não-Rastreável (`SCN-KAPPA-APPRENTICE`)
+* **Índice Pai:** [bra/detailed/README.md](./README.md) · [README Principal (PT-BR)](../README.md)
+
+---
+
+## 1. Fluxo 1: Ciclo de Vida Autopoiético do Nó (`KappaAutopoieticLifecycleProcess`)
+
+Orquestra a **Gênese do Nó (`NodeGenesisIntent`)**, a **Evolução em 3 Eixos (`NodeEvolutionIntent`)** e o **Descomissionamento Limpo de 6 Portões (`NodeDecommissionIntent`)** nos dois domínios acoplados (`KappaApprenticeshipGuildNode` + `KappaSafetyInterlockAndCapstoneNode`).
+
+```mermaid
+flowchart TD
+    Start(["Gatilho de Gênese:<br/>Via A (LOCAL_MESH_SEED) ou<br/>Via B (LEGACY_BEACON_BOOTSTRAP)"])
+    P1["1. Bootstrap Criptográfico & de Soberania<br/>Emitir did:collective:node:kappa-apprenticeship-guild e kappa-safety-capstone<br/>Fixar @context offline urn:cid:bafkreikappa33contextv50"]
+    P2["2. Verificação de Privacidade em R0 & Intertravamentos LOTO<br/>Verificar tuitionFeeBcc == 0 no Livro-Contábil e publicMistakeTelemetryPermitted == false<br/>Calibrar Coleiras UWB/BLE <= 2.000 mm & Contatores LOTO BBS+ <= 50 ms"]
+    P3["3. Pareamento com a Malha & Ativação da Via 4 de Aprendizagem Livre<br/>Parear nós Alpha, Gamma, Beta, Delta, Omicron, Tau, Iota, Eta, Phi, Chi, Sigma<br/>Habilitar AnonymousLearnerCuriosityPassV50 (R0_GUEST, 0 BCC)"]
+    Active["OPERAÇÃO ACOPLADA ATIVA<br/>Domínio A: Cadernos BKT Privados em R0, Ensaios Oasis (0x01) & Bolsas Anti-Martírio<br/>Domínio B: Coleira BLE <= 2.000 mm, Bancas 3-de-3 Sem Parentesco & LOTO BBS+ < 50 ms"]
+    EvoGate{"Evolução Trimestral ou<br/>Retrofit LOTO Estágio II?"}
+    Evo["Executar NodeEvolutionIntent<br/>Canário Oasis (Layer 1b, 0x01) de 10.000 Ticks<br/>Retrofits RISC-V Abertos OpenLOTO-50ms & Coleiras UWB/BLE (D_t -> 0 bp)"]
+    DecomGate{"Descomissionamento ou<br/>CELLULAR_NODE_MERGER?"}
+    G1["Portões 1 & 2: Transferir Coortes de Aprendizes Ativos para Mentores T4 Pareados<br/>Exportar Credenciais BBS+ Próprias T1–T4 & Registros de Retrofit"]
+    G3["Portões 3–6: Doar Bancadas, Padrões & Lotes de Peças de Teste (storageVolumeCm3, transportMassMg)<br/>Arquivar Currículos no Iota, Verificar 0 BCC no Livro-Contábil & Zerar Chaves (< 100 ms)"]
+    End(["Descomissionado / Fundido com Zero Aprendizes Desassistidos"])
+
+    Start --> P1 --> P2 --> P3 --> Active
+    Active --> EvoGate
+    EvoGate -- "Sim" --> Evo --> Active
+    EvoGate -- "Não" --> DecomGate
+    DecomGate -- "Não" --> Active
+    DecomGate -- "Sim" --> G1 --> G3 --> End
+```
+
+---
+
+## 2. Fluxo 2: Domínio A — Rotação Polímata Sem Dívida, Domínio `BKT` Privado em $R_0$ & Montagem de Curiosidade Juvenil (`KappaPolymathicApprenticeshipProcess`)
+
+Compila `ApprenticeshipEnrollmentIntent` / `PolymathicApprenticeshipMontageV50` (incluindo os Laços de Curiosidade Juvenil do Estágio III vindos do `Scenario Delta` e o acolhimento Via 4 `AnonymousLearnerCuriosityPassV50`) em um grafo de aprendizagem entre 5 cenários:
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant Learner as Aprendiz / Jovem Explorador / Hóspede Via 4
+    participant KappaA as Domínio A: KappaApprenticeshipGuildNode
+    participant IotaEta as Cenário Iota / Eta (Alexandria & Ecologia)
+    participant Oasis as Simulador Oasis (Layer 1b, 0x01)
+    participant AlphaGamma as Bancadas Alpha / Gamma / Lambda
+    participant Sigma as Cenário Sigma (Anti-Martírio & Escudo de Cuidado)
+
+    Sigma->>KappaA: 1. Gatilho Opcional: Publicar MentorshipFellowshipOffer (concentração > 4.000 bp)
+    Learner->>KappaA: 2. Matricular via ApprenticeshipEnrollmentIntent (tuitionFeeBcc == 0 no Livro-Contábil)
+    KappaA->>IotaEta: 3. Baixar GuildPreparednessSyllabus & Pacote de Ética Ecológica dos Materiais
+    Learner->>Oasis: 4. Concluir Ensaios Interativos de Risco (Logs de Erro só em R0 -> Habilitado para T1)
+    KappaA->>AlphaGamma: 5. Reservar Bancada Supervisionada & Lote de Peça de Teste (storageVolumeCm3, transportMassMg)
+    loop Prática Mentorada de Bancada & Retrofits Estágio II de Direito ao Reparo
+        Learner->>AlphaGamma: 6. Praticar sob Coleira BLE <= 2.000 mm do Mestre & Co-Construir Kits Estágio II
+        Learner->>Learner: 7. Atualizar Domínio BKT Inteiro Privado em R0 até localBktMasteryBp >= 9.500 bp
+    end
+```
+
+---
+
+## 3. Fluxo 3: Domínio B — Coleira `BLE` $\le 2.000\,\mathrm{mm}$, Banca `3-de-3` Anti-Nepotismo & Destravamento `LOTO` `BBS+` Não-Rastreável em `< 50 ms` (`KappaCapstoneAndToolSovereigntyProcess`)
+
+Impõe a montagem `CapstoneAndToolSovereigntyMontageV50` através do `Scenario Kappa`, `Scenario Omicron` (zero sobreposição de parentesco), `Scenario Phi` / `Scenario Tau` (examinadores eméritos/visitantes) e `Scenario Alpha` / `Theta` / `Chi` (destravamentos de contator `LOTO` em `< 50 ms`):
+
+```mermaid
+flowchart TD
+    Ready(["Candidato Atinge localBktMasteryBp >= 9.500 bp em R0<br/>Fabrica Peça de Teste da Banca (storageVolumeCm3, transportMassMg)"])
+    Panel["Compor Banca 3-de-3 (capstonePanelSignatoriesCount == 3)<br/>Consultar Grafo Familiar Scenario Omicron para Zero Sobreposição (omicronKinshipOverlapCount == 0)"]
+    KinGate{"Os 3 Examinadores São<br/>Sem Parentesco (Overlap == 0)?"}
+    Tier2["Cascata Nível 2: Despachar Sábio Emérito Visitante do Scenario Phi ou<br/>Mestre do Scenario Tau Via 3 com Transporte Beta & Suíte Zeta"]
+    Metrology["Verificar Metrologia Física da Peça de Teste & Leitura Determinística<br/>Os 3 Examinadores Tocam Crachás NFC Simultaneamente (SociologicalCapstoneAttestation)"]
+    Mint["Emitir Credencial BBS+ Cega Própria T2_Autonomous_Practitioner"]
+    Unlock["Operador Apresenta ZeroKnowledgeToolUnlockIntent na Máquina Alpha / Theta / Chi"]
+    LotoGate{"Prova BBS+ Válida (<= 50 ms)<br/>& Recência Ativa?"}
+    Energize["Energizar Contator LOTO da Máquina em <= 32 ms com Zero Registro de Identidade"]
+    Refresher["Redirecionar para Ensaio Calmo de 15 Min no Oasis (0x01)"]
+
+    Ready --> Panel --> KinGate
+    KinGate -- "Não (Parentesco Local)" --> Tier2 --> Metrology
+    KinGate -- "Sim (Overlap == 0)" --> Metrology --> Mint --> Unlock --> LotoGate
+    LotoGate -- "Válida" --> Energize
+    LotoGate -- "Recência Expirada" --> Refresher --> Unlock
+```
+
+### Fragmento XML Executável BPMN 2.0 (`KappaCapstoneAndToolSovereigntyProcess`)
+```xml
+<bpmn:process id="KappaCapstoneAndToolSovereigntyProcess" isExecutable="true">
+  <bpmn:startEvent id="Start_CapstoneRequest" name="Candidato Comprova localBktMasteryBp &gt;= 9500 em R0"/>
+  <bpmn:serviceTask id="Task_VerifyOmicronZeroKinOverlap" name="Scenario Omicron: Verificar omicronKinshipOverlapCount == 0 Entre os 3 Examinadores &amp; Candidato"/>
+  <bpmn:serviceTask id="Task_VerifyTestPieceMetrology" name="Scenario Alpha: Verificar Tolerancias da Peca de Teste Fabricada (storageVolumeCm3, transportMassMg)"/>
+  <bpmn:serviceTask id="Task_CoSign3of3Capstone" name="Dominio B: Co-Assinatura NFC Simultanea 3-de-3 (SociologicalCapstoneAttestation) &amp; Emissao BBS+ Cega"/>
+  <bpmn:serviceTask id="Task_ZeroKnowledgeToolUnlock" name="Dominio B &amp; Camada 2: Verificar ZeroKnowledgeToolUnlockIntent em &lt;= 50 ms &amp; Energizar Contator LOTO"/>
+  <bpmn:endEvent id="End_UnlinkableAutonomousSteward" name="Praticante Autonomo Operando com Seguranca &amp; Zero Vigilancia"/>
+
+  <bpmn:sequenceFlow id="f1" sourceRef="Start_CapstoneRequest" targetRef="Task_VerifyOmicronZeroKinOverlap"/>
+  <bpmn:sequenceFlow id="f2" sourceRef="Task_VerifyOmicronZeroKinOverlap" targetRef="Task_VerifyTestPieceMetrology"/>
+  <bpmn:sequenceFlow id="f3" sourceRef="Task_VerifyTestPieceMetrology" targetRef="Task_CoSign3of3Capstone"/>
+  <bpmn:sequenceFlow id="f4" sourceRef="Task_CoSign3of3Capstone" targetRef="Task_ZeroKnowledgeToolUnlock"/>
+  <bpmn:sequenceFlow id="f5" sourceRef="Task_ZeroKnowledgeToolUnlock" targetRef="End_UnlinkableAutonomousSteward"/>
+</bpmn:process>
+```

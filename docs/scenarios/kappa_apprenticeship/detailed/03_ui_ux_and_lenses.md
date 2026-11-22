@@ -1,0 +1,96 @@
+# Module 03: Layer 6 Application Lenses, $R_0$-Private `BKT` Workbooks & `< 50 ms` `BBS+` Machine LOTO Slates (`SCN-KAPPA-APPRENTICE`)
+
+* **Scenario:** Scenario Kappa — Debt-Free Polymathic Guild Apprenticeship & Unlinkable Mastery (`SCN-KAPPA-APPRENTICE`)
+* **Parent Index:** [detailed/README.md](./README.md) · [Main Scenario README](../README.md)
+
+---
+
+## 1. Anxiety-Free, $R_0$-Private & Zero-Surveillance UI/UX Philosophy
+
+Scenario Kappa's interfaces are designed to eradicate the psychological violence of legacy schooling and corporate credentialing:
+1. **100% $R_0$-Private Learning Curve (`publicMistakeTelemetryPermitted == false`):** Making mistakes is how human beings learn. In Scenario Kappa, every failed simulation attempt, slow practice run, or repeated quiz inside the learner's `BKT` workbook is stored **exclusively inside local $R_0$ memory**. No teacher, guild council, or employer can ever inspect a learner's historical error log—only the final signed readiness predicate (`localBktMasteryBp >= 9500`) is shared when the learner chooses to request a Capstone panel.
+2. **Zero Tuition Debt & Zero Ranking Leaderboards (`tuitionFeeBcc == 0`):** No lens displays class rankings, GPA curves, or tuition invoices.
+3. **Screenless Embodied Safety on the Shop Floor:** During hands-on bench practice, the apprentice does not stare at a screen; an encrypted $\le 2{,}000\,\mathrm{mm}$ BLE/UWB proximity badge quietly maintains the machine's `ARMED_SUPERVISED` contactor while the mentor coaches face-to-face.
+
+---
+
+## 2. The Four Layer 6 Application Lenses (`SCN-KAPPA-APPRENTICE`)
+
+### 2.1 Lens 1: $R_0$-Private `BKT` Workbook & Polymathic Cross-Guild Montage Lens (`KappaApprenticeshipGuildNode`)
+```text
++------------------------------------------------------------------------------+
+| [SCENARIO KAPPA] R0-PRIVATE BKT WORKBOOK & POLYMATHIC APPRENTICESHIP LENS    |
+| Storage Scope: R0_LOCAL_ONLY (publicMistakeTelemetryPermitted == false)      |
+| Tuition Debt: 0 BCC | Civic Baseline: 100% Guaranteed (10,000 bp)            |
++------------------------------------------------------------------------------+
+| [ ACTIVE MONTAGE: PolymathicApprenticeshipMontageV50 — Multi-Guild Arc ]     |
+|                                                                              |
+|  1. [ALPHA FAB + XI KIGUMI] 3-Axis Timber CNC & Structural Kigumi Joinery    |
+|     * R0-Private BKT Mastery: 9,650 bp / 9,500 bp Threshold [READY CAPSTONE] |
+|     * Oasis (0x01) Hazard Drills: Kickback & Spindle E-Stop (12/12 PASSED)   |
+|     * Test-Piece Lot Reserved: 18,500 cm3 / 14.20 kg Seasoned White Oak      |
+|                                                                              |
+|  2. [STAGE II RETROFIT BENCH] OpenLOTO-50ms RISC-V Contactor Retrofit        |
+|     * Status: Co-Signed with Mentor T4 Lucas | Earned: +350 bp (ProofV50)    |
+|                                                                              |
+|  3. [GAMMA HEARTH + ETA ECOLOGY] Sourdough Fermentation & Syntropic Pruning  |
+|     * Current Tier: T2_Autonomous_Practitioner | Recency Window: 142d left   |
+|     * [SIGMA CARE SHIELD]: Recency decay auto-freezes during any Care Leave  |
+|                                                                              |
+|  4. [DELTA -> OMICRON -> KAPPA -> TAU] Youth Curiosity Graduation Bridge     |
+|     * Self-Held BBS+ Portfolio Ready for Stage IV Scenario Tau Emancipation  |
++------------------------------------------------------------------------------+
+|  [ REQUEST 3-OF-3 NON-KIN CAPSTONE PANEL ]   [ LAUNCH OASIS 15-MIN DRILL ]   |
++------------------------------------------------------------------------------+
+```
+
+### 2.2 Lens 2: 3-of-3 Nepotism-Proof Capstone Co-Sign & `< 50 ms` Unlinkable `BBS+` Machine LOTO Slate (`KappaSafetyInterlockAndCapstoneNode` — `CapstoneAndToolSovereigntyMontageV50`)
+Mounted on the physical machine tool bay on `VLAN 20`:
+
+```text
++------------------------------------------------------------------------------+
+| [KAPPA SAFETY & CAPSTONE NODE] MACHINE BAY #04 LOTO & 3-OF-3 CAPSTONE SLATE  |
+| Machine: Alpha 5-Axis CNC Router | Enveloping Lease: 7,500 cB / 4,500,000 mW |
++------------------------------------------------------------------------------+
+| MODE 1: LIVE MACHINE INTERLOCK STATUS (Zero-Knowledge BBS+ / BLE Tether)     |
+|  * Current Contactor State: ARMED_SUPERVISED (T1 Novice + T4 Mentor Tether)  |
+|  * Live UWB/BLE Mentor Tether Distance: 1,450 mm (<= 2,000 mm Max Ceiling)   |
+|  * Last T2+ Solo BBS+ Zero-Knowledge Unlock Latency: 32 ms (<= 50 ms Max)    |
+|  * Operator Identity Logged: NONE (Unlinkable Blinded BBS+ Proof Verified)   |
++------------------------------------------------------------------------------+
+| MODE 2: DETERMINISTIC READ-BACK — 3-OF-3 NEPOTISM-PROOF CAPSTONE PANEL       |
+|  * Candidate Proof: localBktMasteryBp = 9,650 bp (>= 9,500 bp Floor) [OK]    |
+|  * Fabricated Test Piece: Kigumi Mortise Joint (16,200 cm3 / 12,800,000 mg)  |
+|    -> Caliper Tolerance Check: +/- 150 um (<= 200 um Max Tolerance) [PASS]   |
+|  * Anti-Nepotism Verification (Scenario Omicron Kinship Graph Zero-Overlap): |
+|    -> Examiner 1: Master T4 Clara M.     (omicronKinshipOverlap == 0) [TAP]  |
+|    -> Examiner 2: Emeritus Sage T4 Bento (Scenario Phi Elder | Overlap=0)[TAP]|
+|    -> Examiner 3: Visiting Master T4 Ari (Scenario Tau Path 3| Overlap=0)[TAP]|
+|    -> Total Panel Signatories: 3/3 | omicronKinshipOverlapCount: 0 [VALID]   |
++------------------------------------------------------------------------------+
+|  [ TAP ALL 3 EXAMINER NFC BADGES TO MINT T2_AUTONOMOUS BBS+ CREDENTIAL ]     |
++------------------------------------------------------------------------------+
+```
+
+### 2.3 Lens 3: Oasis (`Layer 1b`, `0x01`) Interactive Hazard Rehearsal & Calm 15-Minute Recency Refresher Lens (`KappaApprenticeshipGuildNode`)
+Allows learners and returning stewards to practice high-hazard emergency responses in a physics-accurate digital twin (`0x01`) before touching live energy:
+* Simulates timber kickback arrest, clinical autoclave steam-valve seizure (`Scenario Chi`), induction furnace crucible run-out (`Scenario Theta`), and $380\,\mathrm{V}$ microgrid black-start LOTO sequences (`Scenario Beta`).
+* When a steward's 6-month recency window (`recencyWindowS: 15552000`) expires on a high-hazard tool, the machine slate gently invites them to complete a 15-minute refresher drill here rather than revoking their standing.
+
+### 2.4 Lens 4: Guild Apprenticeship Node Lifecycle, Anti-Martyrdom Fellowship & Stage II Retrofit Lens
+Displays:
+* **5-Pillar Node Fitness Score ($\mathcal{F}_{\mathrm{node}} \in [0, 10{,}000\,\mathrm{bp}]$):** Live decomposition across $S_{\mathrm{safety}}$ (zero-accident interlock & $\le 2{,}000\,\mathrm{mm}$ BLE tether fidelity), $S_{\mathrm{mastery}}$ ($R_0$-private `BKT` completion & Stage II retrofit velocity), $S_{\mathrm{anti\_martyr}}$ (cross-guild skill decentralization keeping every specialist below $4{,}000\,\mathrm{bp}$ concentration), $S_{\mathrm{somatic}}$ (anxiety-free learning & `Sigma` Care-Leave recency freezes), and $S_{\mathrm{sovereignty}}$ ($10{,}000 - D_t$).
+* **Anti-Martyrdom `MentorshipFellowshipOffer` Board & Pathway 4 Intake:** Lists high-priority bottleneck crafts seeking new apprentices and provides 1-tap `AnonymousLearnerCuriosityPassV50` issuance for walk-in learners.
+
+---
+
+## 3. Deterministic Edge SI Localization Functor (`SCN-KAPPA-APPRENTICE`)
+
+| Physical / Competency Dimension | Canonical L4 Integer SI Field & Unit | Edge Display (Metric / PT-BR) | Edge Display (Imperial / US) | Constitutional Invariant / Limit |
+| :--- | :--- | :--- | :--- | :--- |
+| **$R_0$-Private `BKT` Mastery** | `localBktMasteryBp` ($\mathrm{bp}$) | $96{,}50\%$ ($9.650\,\mathrm{bp}$) | $96.50\%$ ($9,650\,\mathrm{bp}$) | $\ge 9{,}500\,\mathrm{bp}$ ($95.0\%$) for `T2+` |
+| **Mentor BLE Tether Distance** | `mentorTetherMaxDistanceMm` ($\mathrm{mm}$) | $1{,}45\,\mathrm{m}$ ($1.450\,\mathrm{mm}$) | $4.76\,\mathrm{ft}$ ($1,450\,\mathrm{mm}$) | $\le 2{,}000\,\mathrm{mm}$ ($2.0\,\mathrm{m}$) hard cutoff |
+| **Zero-Knowledge Unlock Latency** | `toolUnlockMaxLatencyMs` ($\mathrm{ms}$) | $32\,\mathrm{ms}$ ($\le 50\,\mathrm{ms}$) | $32\,\mathrm{ms}$ ($\le 50\,\mathrm{ms}$) | $\le 50\,\mathrm{ms}$ `BBS+` LOTO verification |
+| **Recency Refresher Window** | `recencyWindowS` ($\mathrm{s}$) | `180 dias` ($15.552.000\,\mathrm{s}$) | `180 days` ($15,552,000\,\mathrm{s}$) | Frozen during `Sigma` Care Leave |
+| **Test-Piece Storage Volume** | `storageVolumeCm3` ($\mathrm{cm}^3$) | $16{,}2\,\mathrm{L}$ ($16.200\,\mathrm{cm}^3$) | $0.57\,\mathrm{ft}^3$ ($16,200\,\mathrm{cm}^3$) | Tracked in `Alpha` material crib |
+| **Test-Piece Transport Mass** | `transportMassMg` ($\mathrm{mg}$) | $12{,}80\,\mathrm{kg}$ ($12.800.000\,\mathrm{mg}$) | $28.22\,\mathrm{lb}$ ($12,800,000\,\mathrm{mg}$) | Checked against `Beta` payload limit |
