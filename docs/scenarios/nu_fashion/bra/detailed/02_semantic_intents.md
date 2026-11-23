@@ -100,6 +100,45 @@ Toda intenção emitida por `NuFiberShedTanneryAndLoomNode` (Domínio A) ou `NuE
 }
 ```
 
+### 1.3 `CommunalSartorialStyleResonanceIntent` & `ShareAnonymizedGarmentStylePatternIntent` (Domínio B — Comuns Opt-In de Estilo de Moda Zero-Parassocial & Calma Apenas-Funcional)
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "col": "https://w3id.org/collective/v1/",
+    "intentId": "col:intentId",
+    "intentType": "col:intentType",
+    "nodeClass": "col:nodeClass",
+    "leaseType": "col:leaseType",
+    "sartorialStyleArchetype": "col:sartorialStyleArchetype",
+    "botanicalPaletteResonanceTag": "col:botanicalPaletteResonanceTag",
+    "anonymitySetMinimumK": "col:anonymitySetMinimumK",
+    "actualAnonymitySetK": "col:actualAnonymitySetK",
+    "functionalOnlyZeroFashionNoiseModeEnabled": "col:functionalOnlyZeroFashionNoiseModeEnabled",
+    "fashionInfluencerLeaderboardAndBodyStandardBanned": "col:fashionInfluencerLeaderboardAndBodyStandardBanned",
+    "wearerIdentityAndWardrobeGraphZeroRetentionVerified": "col:wearerIdentityAndWardrobeGraphZeroRetentionVerified",
+    "sizeAgnosticParametricPatternOnly": "col:sizeAgnosticParametricPatternOnly",
+    "storageVolumeCm3": "col:storageVolumeCm3",
+    "transportMassMg": "col:transportMassMg"
+  },
+  "intentId": "urn:uuid:73c4e5f6-9012-4345-ac34-324150697803",
+  "intentType": "CommunalSartorialStyleResonanceIntent",
+  "nodeClass": "NuEphemeralRamAtelierAndCobblerNode",
+  "leaseType": "AnonymousSartorialStyleResonanceLeaseV50",
+  "sartorialStyleArchetype": "BREEZY_PLEATED_RAMIE_LINEN_TUNICS_AND_SASHIKO_INDIGO_WORKWEAR_COATS",
+  "botanicalPaletteResonanceTag": "INDIGO_JENIPAPO_DEEP_BLUE_WITH_URUCUM_TERRACOTTA_STITCH_ACCENTS",
+  "anonymitySetMinimumK": 5,
+  "actualAnonymitySetK": 27,
+  "functionalOnlyZeroFashionNoiseModeEnabled": true,
+  "fashionInfluencerLeaderboardAndBodyStandardBanned": true,
+  "wearerIdentityAndWardrobeGraphZeroRetentionVerified": true,
+  "sizeAgnosticParametricPatternOnly": true,
+  "storageVolumeCm3": 95000,
+  "transportMassMg": 38000000
+}
+```
+
 ---
 
 ## 2. Montagens Canônicas de Intenções Trans-Cenários

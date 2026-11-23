@@ -13,7 +13,8 @@ Scenario Nu separates bulk bioregional fiber processing, Jacquard weaving, botan
 | Ontological Class / Identity | Domain & Ring Scope | Core Constitutional & Physical Responsibilities |
 | :--- | :--- | :--- |
 | **`NuFiberShedTanneryAndLoomNode`** | **Domain A** (`R1_STEWARD` .. `R4_BIOREGION`) | Coordinates bioregional fiber scutching, carding, spinning, and multi-harness Jacquard weaving (flax linen, hemp, ramie, native *caroá*/*buriti*, organic cotton, rotational wool, and `Scenario Mu` reclaimed fibers), closed-loop botanical dyeing and vegetable-bark tanning (`Scenario Eta` gallotannins with `pfasConcentrationMaxMg == 0` and `hexavalentChromiumMaxMg == 0`), dual-key `Scenario Kappa` `T3`-certified shared $R_2$ `PPE` and clinical/nursery linens (`Scenario Theta`/`Alpha`/`Eta`/`Chi`/`Delta`), $\ge 9{,}800\,\mathrm{bp}$ ($50\,\mu\mathrm{m}$) microfiber laundry filtration, and end-of-life rag cycling into `Scenario Iota` archival paper and `Scenario Xi` mycelial insulation. |
-| **`NuEphemeralRamAtelierAndCobblerNode`** | **Domain B** (`R0_SELF` .. `R3_COMMUNITY`) | Operates volatile-`ramfs` bespoke garment tailoring (`patternNestingEfficiencyMinBp >= 9200`), overhead screenless LED chalk pattern projection, 3-axis CNC orthopedic hardwood shoe-last milling (`Scenario Alpha`/`Eta`), Goodyear-welted / stitchdown cobbling, `< 50 ms` `OP_PURGE_R0_LINEAGE` RAM zeroization upon physical handoff into tagless $R_0$ personal wardrobe sovereignty, 15% Pillar I creative *montage* couture reserve (`creativeMontageReserveMinBp >= 1500`), and `< 1,500 bp` exergy visible *Sashiko* mending & 30-minute boot resoling (`TextileRepairBounty`). |
+| **`NuEphemeralRamAtelierAndCobblerNode`** | **Domain B** (`R0_SELF` .. `R3_COMMUNITY`) | Operates volatile-`ramfs` bespoke garment tailoring (`patternNestingEfficiencyMinBp >= 9200`), overhead screenless LED chalk pattern projection, 3-axis CNC orthopedic hardwood shoe-last milling (`Scenario Alpha`/`Eta`), Goodyear-welted / stitchdown cobbling, `< 50 ms` `OP_PURGE_R0_LINEAGE` RAM zeroization upon physical handoff into tagless $R_0$ personal wardrobe sovereignty, **Functional-Only Calm Mode (`functionalOnlyZeroFashionNoiseModeEnabled`) + Opt-In Zero-Parasocial Fashion Style Commons (`AnonymousSartorialStyleResonanceLeaseV50`, `wearerIdentityAndWardrobeGraphZeroRetentionVerified == true`)**, 15% Pillar I creative *montage* couture reserve (`creativeMontageReserveMinBp >= 1500`), and `< 1,500 bp` exergy visible *Sashiko* mending & 30-minute boot resoling (`TextileRepairBounty`). |
+| **`AnonymousSartorialStyleResonanceLeaseV50`** | **Opt-In Blinded Sartorial Style Commons** (`R0_SELF` $\to$ `R2`/`R3`, $k \ge 5$) | Enables members who enjoy fashion to share size-agnostic parametric garment cuts (`ShareAnonymizedGarmentStylePatternIntent`) and signal which silhouettes, drapes, *Sashiko* motifs, and botanical palettes are resonating (`CommunalSartorialStyleResonanceIntent`) using blinded tokens (`CCI-2`, $k \ge 5$ cohort)—**without bothering Functional-Only users (`functionalOnlyZeroFashionNoiseModeEnabled`)**, **without creating a fashion elite, influencer leaderboards, or coercive body/beauty standards (`fashionInfluencerLeaderboardAndBodyStandardBanned == true`)**, and **without any digital retention tying a garment or style to who wears it (`wearerIdentityAndWardrobeGraphZeroRetentionVerified == true`)**. |
 | **`AnonymousWardrobeAndCobblerSanctuaryPassV50`** | **Pathway 4 Sanctuary** (`R0_GUEST`, zero-surveillance) | Grants walk-in travelers, unhoused neighbors, refugees, and non-member workers immediate anonymous access from tick zero to: (a) warm seasonal garments and weatherproof Goodyear-welted boots from the community solidarity rack (`r0PersonalRfIdCount == 0`), (b) free 30-minute boot resoling and *Sashiko* coat patching/re-waxing, and (c) `Scenario Delta` organic infant layettes and cloth diapers (`AnonymousAppetiteLeaseV50`, `CCI-2`). |
 | **`FiberBoltAndFootwearStockLotV50`** | **Physical Stock Lot** (`R1` .. `R4`) | Tracks every woven cloth bolt, vegetable-tanned leather side, botanical dye/tannin batch, shared $R_2$ `PPE` kit, and end-of-life rag bale with explicit 64-bit integer **`storageVolumeCm3`**, **`transportMassMg`**, **`pfasConcentrationMaxMg`** (`0`), and **`hexavalentChromiumMaxMg`** (`0`). (Personal $R_0$ garments are permanently severed from stock tracking upon `OP_PURGE_R0_LINEAGE`). |
 | **`BioregionalFiberShedToPpeAndRagMontageV50`** | **Cross-Scenario Montage 1** (`Eta`, `Theta`, `Mu`, `Beta` $\leftrightarrow$ `Nu` Domain A $\leftrightarrow$ `Chi`, `Delta`, `Iota`, `Xi`) | Orchestrates `Scenario Eta` bast fibers, botanical dyes, and vegetable bark tannins + `Scenario Theta` solar chlor-alkali scouring lye ($\mathrm{NaOH}$) + `Scenario Mu` reclaimed fibers $\to$ `Scenario Beta` electric freight (`storageVolumeCm3`, `transportMassMg`) $\to$ `NuFiberShedTanneryAndLoomNode` spinning, Jacquard weaving, and `0 mg` `PFAS`/`Cr(VI)` tanning $\to$ delivers certified `T3` `PPE` to `Theta`/`Alpha`/`Eta`, sterile surgical linens to `Chi`, $71.0^\circ\mathrm{C}$-washable organic infant diapers/layettes to `Delta`, and end-of-life natural rags to `Iota` (300-year rag paper) and `Xi` (mycelial insulation). |
@@ -110,6 +111,50 @@ col:PersonalGarmentAndZeroPfasTextileShape
         sh:datatype xsd:long ;
         sh:minInclusive 1 ;
         sh:minCount 1 ; sh:maxCount 1 ;
+    ] .
+
+col:AnonymousSartorialStyleResonanceLeaseV50Shape
+    a sh:NodeShape ;
+    sh:targetClass col:AnonymousSartorialStyleResonanceLeaseV50 ;
+    sh:closed true ;
+    sh:property [
+        sh:path col:functionalOnlyZeroFashionNoiseModeEnabled ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "When true, bypasses all fashion/style lookbooks and presents a calm 3-tap functional utility selector."
+    ] ;
+    sh:property [
+        sh:path col:depersonalizedSartorialStyleAndPaletteVector ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Captures popularity of size-agnostic parametric garment cuts, weave textures, and botanical dye palettes without attaching to any individual designer ego or wearer identity."
+    ] ;
+    sh:property [
+        sh:path col:kAnonymityBatchMinNeighbors ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 5 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Minimum k >= 5 blinded aggregation threshold before style resonance surfaces in the Opt-In Sartorial Lookbook."
+    ] ;
+    sh:property [
+        sh:path col:fashionInfluencerLeaderboardAndBodyStandardBanned ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Constitutional ban on fashion influencer leaderboards, personal follower counts, and normative body-standard model photography (patterns render on dimensionless parametric drape forms)."
+    ] ;
+    sh:property [
+        sh:path col:wearerIdentityAndWardrobeGraphZeroRetentionVerified ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Guarantees 0% digital retention tying a garment or style to its wearer (people only see what you wear if they are physically present with you in person)."
+    ] ;
+    sh:property [
+        sh:path col:communalStyleResonanceDensityBp ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 0 ; sh:maxInclusive 10000 ;
+        sh:minCount 1 ; sh:maxCount 1
     ] .
 ```
 

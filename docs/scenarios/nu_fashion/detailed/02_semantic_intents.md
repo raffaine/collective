@@ -100,6 +100,37 @@ Every intent emitted by `NuFiberShedTanneryAndLoomNode` (Domain A) or `NuEphemer
 }
 ```
 
+### 1.3 `ShareAnonymizedGarmentStylePatternIntent` & `CommunalSartorialStyleResonanceIntent` (`AnonymousSartorialStyleResonanceLeaseV50` — Functional-Only Toggle + Opt-In Zero-Parasocial Fashion Style Sharing Without Beauty Standards or Wearer Tracking)
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "col": "https://w3id.org/collective/v1/",
+    "intentId": "col:intentId",
+    "intentType": "col:intentType",
+    "nodeClass": "col:nodeClass",
+    "functionalOnlyZeroFashionNoiseModeEnabled": "col:functionalOnlyZeroFashionNoiseModeEnabled",
+    "depersonalizedSartorialStyleAndPaletteVector": "col:depersonalizedSartorialStyleAndPaletteVector",
+    "parametricSizeAgnosticPatternCid": "col:parametricSizeAgnosticPatternCid",
+    "kAnonymityBatchMinNeighbors": "col:kAnonymityBatchMinNeighbors",
+    "fashionInfluencerLeaderboardAndBodyStandardBanned": "col:fashionInfluencerLeaderboardAndBodyStandardBanned",
+    "wearerIdentityAndWardrobeGraphZeroRetentionVerified": "col:wearerIdentityAndWardrobeGraphZeroRetentionVerified",
+    "communalStyleResonanceDensityBp": "col:communalStyleResonanceDensityBp"
+  },
+  "intentId": "urn:uuid:72b3d4e5-8f90-4012-9b23-213049586799",
+  "intentType": "CommunalSartorialStyleResonanceIntent",
+  "nodeClass": "NuEphemeralRamAtelierAndCobblerNode",
+  "functionalOnlyZeroFashionNoiseModeEnabled": false,
+  "depersonalizedSartorialStyleAndPaletteVector": "INDIGO_URUCUM_SASHIKO_QUILTED_CHORE_JACKET_AND_WIDE_LEG_RAMIE_TROUSERS",
+  "parametricSizeAgnosticPatternCid": "bafybeinuparametricsizeagnosticchorejacketpattern019",
+  "kAnonymityBatchMinNeighbors": 22,
+  "fashionInfluencerLeaderboardAndBodyStandardBanned": true,
+  "wearerIdentityAndWardrobeGraphZeroRetentionVerified": true,
+  "communalStyleResonanceDensityBp": 8700
+}
+```
+
 ---
 
 ## 2. Canonical Cross-Scenario Intent Montages

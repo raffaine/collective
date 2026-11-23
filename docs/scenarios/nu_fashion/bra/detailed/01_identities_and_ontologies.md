@@ -13,7 +13,8 @@ O Cenário Ni separa o beneficiamento regional de fibras, a tecelagem Jacquard, 
 | Classe Ontológica / Identidade | Domínio & Escopo de Anel | Responsabilidades Constitucionais & Físicas Centrais |
 | :--- | :--- | :--- |
 | **`NuFiberShedTanneryAndLoomNode`** | **Domínio A** (`R1_STEWARD` .. `R4_BIOREGION`) | Coordena o beneficiamento, cardagem, fiação e tecelagem Jacquard de fibras biorregionais (algodão agroecológico, rami, linho, cânhamo, caroá, buriti, lã silvipastoril e fibras recicladas do `Cenário Mi`), tinturaria botânica e curtume ao tanino vegetal em ciclo fechado (`Cenário Eta`: casca de angico, acácia-negra e carvalho com `pfasConcentrationMaxMg == 0` e `hexavalentChromiumMaxMg == 0`), `EPIs` coletivos em $R_2$ certificados em dupla chave `T3` pelo `Cenário Capa` e enxovais clínicos/infantis (`Cenários Teta`/`Alfa`/`Eta`/`Qui`/`Delta`), filtragem de microfibras $\ge 9.800\,\mathrm{bp}$ ($50\,\mu\mathrm{m}$), e ciclagem de trapos em fim de vida para papel de 300 anos (`Cenário Iota`) e isolamento de micélio (`Cenário Ksi`). |
-| **`NuEphemeralRamAtelierAndCobblerNode`** | **Domínio B** (`R0_SELF` .. `R3_COMMUNITY`) | Opera a alfaiataria sob medida em `ramfs` volátil (`patternNestingEfficiencyMinBp >= 9200`), projeção LED de teto sem tela para risco a giz, usinagem CNC de 3 eixos de formas ortopédicas para os pés em madeira dura (`Cenário Alfa`/`Eta`), sapataria ressolável *Goodyear-welt* / *stitchdown*, zeroização de RAM `OP_PURGE_R0_LINEAGE` em `< 50 ms` na entrega física para propriedade privada $R_0$ sem chips RFID, reserva criativa de 15% do Pilar I para *montage* (`creativeMontageReserveMinBp >= 1500`), e remendo visível *Sashiko* & ressola em 30 minutos a `< 1.500 bp` de exergia (`TextileRepairBounty`). |
+| **`NuEphemeralRamAtelierAndCobblerNode`** | **Domínio B** (`R0_SELF` .. `R3_COMMUNITY`) | Opera a alfaiataria sob medida em `ramfs` volátil (`patternNestingEfficiencyMinBp >= 9200`), projeção LED de teto sem tela para risco a giz, usinagem CNC de 3 eixos de formas ortopédicas para os pés em madeira dura (`Cenário Alfa`/`Eta`), sapataria ressolável *Goodyear-welt* / *stitchdown*, zeroização de RAM `OP_PURGE_R0_LINEAGE` em `< 50 ms` na entrega física para propriedade privada $R_0$ sem chips RFID, **Modo Calmo Apenas-Funcional (`functionalOnlyZeroFashionNoiseModeEnabled`) + Comuns Opt-In de Estilo de Moda Zero-Parassocial (`AnonymousSartorialStyleResonanceLeaseV50`, `wearerIdentityAndWardrobeGraphZeroRetentionVerified == true`)**, reserva criativa de 15% do Pilar I para *montage* (`creativeMontageReserveMinBp >= 1500`), e remendo visível *Sashiko* & ressola em 30 minutos a `< 1.500 bp` de exergia (`TextileRepairBounty`). |
+| **`AnonymousSartorialStyleResonanceLeaseV50`** | **Comuns Opt-In de Estilo Sartorial Cego** (`R0_SELF` $\to$ `R2`/`R3`, $k \ge 5$) | Permite que moradores que apreciam moda compartilhem moldes paramétricos agnósticos de tamanho corporal (`ShareAnonymizedGarmentStylePatternIntent`) e sinalizem quais silhuetas, caimentos, motivos *Sashiko* e paletas botânicas estão ressoando na comunidade (`CommunalSartorialStyleResonanceIntent`) usando tokens cegos (`CCI-2`, coorte $k \ge 5$)—**sem incomodar quem prefere o Modo Apenas-Funcional (`functionalOnlyZeroFashionNoiseModeEnabled`)**, **sem criar elites de moda, *rankings* de influenciadores ou padrões coercitivos de corpo/beleza (`fashionInfluencerLeaderboardAndBodyStandardBanned == true`)**, e **sem qualquer retenção digital vinculando uma roupa ou estilo a quem a veste (`wearerIdentityAndWardrobeGraphZeroRetentionVerified == true`)**. |
 | **`AnonymousWardrobeAndCobblerSanctuaryPassV50`** | **Santuário da Via 4** (`R0_GUEST`, zero vigilância) | Concede a viajantes, vizinhos em situação de vulnerabilidade, refugiados e trabalhadores não-membros acesso anônimo imediato desde o tick zero a: (a) agasalhos sazonais e botas impermeáveis *Goodyear-welt* do cabideiro comunitário de solidariedade (`r0PersonalRfIdCount == 0`), (b) ressola gratuita de botas em 30 minutos e cerzido/reenceramento *Sashiko* de casacos, e (c) enxovais de bebê e fraldas de algodão orgânico do `Cenário Delta` (`AnonymousAppetiteLeaseV50`, `CCI-2`). |
 | **`FiberBoltAndFootwearStockLotV50`** | **Lote Físico de Estoque** (`R1` .. `R4`) | Rastreia cada rolo de tecido, meio-couro curtido ao tanino vegetal, batelada de corante/tanino botânico, kit de `EPI` coletivo $R_2$ e fardo de trapos em fim de vida no Livro-Contábil com inteiros explícitos de 64 bits **`storageVolumeCm3`**, **`transportMassMg`**, **`pfasConcentrationMaxMg`** (`0`) e **`hexavalentChromiumMaxMg`** (`0`). (Roupas e botas pessoais $R_0$ são permanentemente desligadas do rastreamento de estoque no ato do `OP_PURGE_R0_LINEAGE`). |
 | **`BioregionalFiberShedToPpeAndRagMontageV50`** | **Montagem Trans-Cenários 1** (`Eta`, `Teta`, `Mi`, `Beta` $\leftrightarrow$ `Ni` Domínio A $\leftrightarrow$ `Qui`, `Delta`, `Iota`, `Ksi`) | Orquestra fibras vegetais, corantes botânicos e taninos de casca de angico do `Cenário Eta` + soda de beneficiamento ($\mathrm{NaOH}$) do cloro-álcali solar do `Cenário Teta` + fibras recicladas do `Cenário Mi` $\to$ frete elétrico do `Cenário Beta` (`storageVolumeCm3`, `transportMassMg`) $\to$ fiação, tecelagem Jacquard e curtume `0 mg` `PFAS`/`Cr(VI)` no `NuFiberShedTanneryAndLoomNode` $\to$ entrega `EPIs` certificados `T3` a `Teta`/`Alfa`/`Eta`, campos cirúrgicos estéreis a `Qui`, fraldas de algodão higienizáveis a $71{,}0^\circ\mathrm{C}$ e enxovais a `Delta`, e trapos naturais em fim de vida a `Iota` (papel de trapo de 300 anos) e `Ksi` (isolamento de micélio). |
@@ -111,12 +112,41 @@ col:PersonalGarmentAndZeroPfasTextileShape
         sh:minInclusive 1 ;
         sh:minCount 1 ; sh:maxCount 1 ;
     ] .
+
+col:AnonymousSartorialStyleResonanceLeaseV50Shape
+    a sh:NodeShape ;
+    sh:targetClass col:CommunalSartorialStyleResonanceIntent ;
+    sh:closed true ;
+    sh:property [
+        sh:path col:anonymitySetMinimumK ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 5 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:functionalOnlyZeroFashionNoiseModeEnabled ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:fashionInfluencerLeaderboardAndBodyStandardBanned ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:wearerIdentityAndWardrobeGraphZeroRetentionVerified ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] .
 ```
 
 ### Invariantes Constitucionais Entre Propriedades (`SHACL-SPARQL`)
 1. **Privacidade Inviolável do Guarda-Roupa em $R_0$ & Expurgo em RAM Volátil (`ERR_R0_BODY_METRIC_PERSISTENCE_FORBIDDEN`):** Sempre que `ownershipRingScope = "R0_PERSONAL_SOVEREIGN_ATTIRE"`, `diskPersistencePermitted` DEVE ser `false`, `r0PersonalRfIdCount` DEVE ser `0`, e `OP_PURGE_R0_LINEAGE` DEVE executar dentro de `ramZeroizationLatencyMaxMs <= 50` na entrega física.
-2. **Portão Ecológico Zero-PFAS & Zero-Cr(VI) (`ERR_TOXIC_TEXTILE_TREATMENT_VETO`):** Qualquer dorna ou lote têxtil em que `pfasConcentrationMaxMg > 0` ou `hexavalentChromiumMaxMg > 0` é bloqueado em hardware contra descarte ou entrada nos teares.
-3. **Teto Exergético de Reparo Primeiro (`ERR_REPAIR_EXERGY_CEILING`):** Qualquer `TextileRepairBounty` (remendo *Sashiko* ou ressola *Goodyear-welt*) verifica `repairToNewExergyRatioMaxBp <= 1500` ($< 15\%$ da exergia de fabricação nova).
+2. **Comuns de Estilo de Moda Zero-Parassocial & Zero Vínculo com o Usuário (`ERR_FASHION_ELITE_OR_WEARER_TRACKING_VETO`):** Qualquer `CommunalSartorialStyleResonanceIntent` ou `ShareAnonymizedGarmentStylePatternIntent` sob `AnonymousSartorialStyleResonanceLeaseV50` DEVE impor `anonymitySetMinimumK >= 5`, `fashionInfluencerLeaderboardAndBodyStandardBanned == true` e `wearerIdentityAndWardrobeGraphZeroRetentionVerified == true` (zero vínculo digital entre qualquer roupa ou estilo e a pessoa que a veste, e respeito total a `functionalOnlyZeroFashionNoiseModeEnabled`).
+3. **Portão Ecológico Zero-PFAS & Zero-Cr(VI) (`ERR_TOXIC_TEXTILE_TREATMENT_VETO`):** Qualquer dorna ou lote têxtil em que `pfasConcentrationMaxMg > 0` ou `hexavalentChromiumMaxMg > 0` é bloqueado em hardware contra descarte ou entrada nos teares.
+4. **Teto Exergético de Reparo Primeiro (`ERR_REPAIR_EXERGY_CEILING`):** Qualquer `TextileRepairBounty` (remendo *Sashiko* ou ressola *Goodyear-welt*) verifica `repairToNewExergyRatioMaxBp <= 1500` ($< 15\%$ da exergia de fabricação nova).
 
 ---
 
