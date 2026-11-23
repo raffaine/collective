@@ -4,7 +4,7 @@
 #include <cstdint>
 #include <limits>
 #include <type_traits>
-#include <unordered_map>
+#include <map>
 #include <vector>
 
 namespace oasis::daemons::storaged {
@@ -180,7 +180,7 @@ public:
     }
 
 private:
-    std::unordered_map<uint64_t, MerkleArtifactRecord> artifacts_{};
+    std::map<uint64_t, MerkleArtifactRecord> artifacts_{};
 };
 
 } // namespace oasis::daemons::storaged

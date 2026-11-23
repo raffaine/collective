@@ -1,11 +1,14 @@
 #pragma once
 
+#include <array>
 #include <cstddef>
 #include <cstdint>
 #include <cstdio>
 #include <cstring>
 #include <string>
+#include <string_view>
 #include <type_traits>
+#include <vector>
 
 #if defined(__clang__)
 #pragma clang diagnostic push
@@ -367,6 +370,520 @@ inline BomResolutionTier ResolveRecursiveBomNode(
     node.upward_yield_emitted = (node.resolved_tier == BomResolutionTier::UPWARD_YIELD_L7_PROCUREMENT);
     return node.resolved_tier;
 }
+
+// ============================================================================
+// Sprint 25 — Deterministic SHA-256 Digest Helper (Zero-Float RFC 6234 Core)
+// ============================================================================
+
+[[nodiscard]] inline std::string ComputeDeterministicSha256Hex(std::string_view input) {
+    static constexpr std::array<uint32_t, 64> K = {
+        0x428a2f98u, 0x71374491u, 0xb5c0fbcfu, 0xe9b5dba5u, 0x3956c25bu, 0x59f111f1u, 0x923f82a4u, 0xab1c5ed5u,
+        0xd807aa98u, 0x12835b01u, 0x243185beu, 0x550c7dc3u, 0x72be5d74u, 0x80deb1feu, 0x9bdc06a7u, 0xc19bf174u,
+        0xe49b69c1u, 0xefbe4786u, 0x0fc19dc6u, 0x240ca1ccu, 0x2de92c6fu, 0x4a7484aau, 0x5cb0a9dcu, 0x76f988dau,
+        0x983e5152u, 0xa831c66du, 0xb00327c8u, 0xbf597fc7u, 0xc6e00bf3u, 0xd5a79147u, 0x06ca6351u, 0x14292967u,
+        0x27b70a85u, 0x2e1b2138u, 0x4d2c6dfcu, 0x53380d13u, 0x650a7354u, 0x766a0abbu, 0x81c2c92eu, 0x92722c85u,
+        0xa2bfe8a1u, 0xa81a664bu, 0xc24b8b70u, 0xc76c51a3u, 0xd192e819u, 0xd6990624u, 0xf40e3585u, 0x106aa070u,
+        0x19a4c116u, 0x1e376c08u, 0x2748774cu, 0x34b0bcb5u, 0x391c0cb3u, 0x4ed8aa4au, 0x5b9cca4fu, 0x682e6ff3u,
+        0x748f82eeu, 0x78a5636fu, 0x84c87814u, 0x8cc70208u, 0x90beffeau, 0xa4506cebu, 0xbef9a3f7u, 0xc67178f2u};
+
+    auto rotr = [](uint32_t x, uint32_t n) noexcept -> uint32_t {
+        return (x >> n) | (x << (32u - n));
+    };
+
+    std::array<uint32_t, 8> state = {
+        0x6a09e667u, 0xbb67ae85u, 0x3c6ef372u, 0xa54ff53au,
+        0x510e527fu, 0x9b05688cu, 0x1f83d9abu, 0x5be0cd19u};
+
+    std::vector<uint8_t> padded(input.begin(), input.end());
+    const uint64_t bit_len = static_cast<uint64_t>(padded.size()) * 8ULL;
+    padded.push_back(0x80u);
+    while ((padded.size() % 64U) != 56U) {
+        padded.push_back(0x00u);
+    }
+    for (int i = 7; i >= 0; --i) {
+        padded.push_back(static_cast<uint8_t>((bit_len >> (i * 8)) & 0xFFULL));
+    }
+
+    for (size_t offset = 0; offset < padded.size(); offset += 64U) {
+        std::array<uint32_t, 64> w{};
+        for (size_t i = 0; i < 16U; ++i) {
+            const size_t b = offset + i * 4U;
+            w[i] = (static_cast<uint32_t>(padded[b]) << 24) |
+                   (static_cast<uint32_t>(padded[b + 1U]) << 16) |
+                   (static_cast<uint32_t>(padded[b + 2U]) << 8) |
+                   static_cast<uint32_t>(padded[b + 3U]);
+        }
+        for (size_t i = 16U; i < 64U; ++i) {
+            const uint32_t s0 = rotr(w[i - 15U], 7u) ^ rotr(w[i - 15U], 18u) ^ (w[i - 15U] >> 3u);
+            const uint32_t s1 = rotr(w[i - 2U], 17u) ^ rotr(w[i - 2U], 19u) ^ (w[i - 2U] >> 10u);
+            w[i] = w[i - 16U] + s0 + w[i - 7U] + s1;
+        }
+        uint32_t a = state[0], b = state[1], c = state[2], d = state[3];
+        uint32_t e = state[4], f = state[5], g = state[6], h = state[7];
+        for (size_t i = 0; i < 64U; ++i) {
+            const uint32_t s1 = rotr(e, 6u) ^ rotr(e, 11u) ^ rotr(e, 25u);
+            const uint32_t ch = (e & f) ^ ((~e) & g);
+            const uint32_t t1 = h + s1 + ch + K[i] + w[i];
+            const uint32_t s0 = rotr(a, 2u) ^ rotr(a, 13u) ^ rotr(a, 22u);
+            const uint32_t maj = (a & b) ^ (a & c) ^ (b & c);
+            const uint32_t t2 = s0 + maj;
+            h = g; g = f; f = e; e = d + t1;
+            d = c; c = b; b = a; a = t1 + t2;
+        }
+        state[0] += a; state[1] += b; state[2] += c; state[3] += d;
+        state[4] += e; state[5] += f; state[6] += g; state[7] += h;
+    }
+
+    static constexpr char kHex[] = "0123456789abcdef";
+    std::string out(64U, '0');
+    for (size_t i = 0; i < 8U; ++i) {
+        for (int nib = 7; nib >= 0; --nib) {
+            out[i * 8U + static_cast<size_t>(7 - nib)] = kHex[(state[i] >> (nib * 4)) & 0x0Fu];
+        }
+    }
+    return out;
+}
+
+// ============================================================================
+// Sprint 25 — Semantic Diff Record (Shared across L4 Hardware Cascade & L5 Substrate Drift)
+// ============================================================================
+
+struct alignas(8) SemanticDiffRecord {
+    uint64_t diff_id{0ULL};
+    uint64_t emitted_tick{0ULL};
+    oasis::uhai::YieldReason yield_reason{oasis::uhai::YieldReason::SUBSTRATE_DRIFT_ADAPTER_REQUIRED};
+    uint8_t cascade_tier{3U};
+    bool resolved{false};
+    [[maybe_unused]] uint8_t pad_0_[5]{0};
+    std::string source_daemon{};
+    std::string affected_uri{};
+    std::string reason_code{};
+    std::string summary{};
+    std::string anonymous_lease_cid{};
+    std::string adapter_cid{};
+};
+static_assert(alignof(SemanticDiffRecord) == 8, "SemanticDiffRecord must be 8-byte aligned.");
+
+// ============================================================================
+// STORY-16.2 — 3-Tier BPMN Hardware Adaptation Cascade (Zero IEEE-754 Floats)
+// ============================================================================
+
+enum class HardwareAdaptationTier : uint8_t {
+    SI_PARAMETER_SCALING        = 1,
+    MACRO_ACTIVITY_SUBSTITUTION = 2,
+    TRUE_CONSTRAINT_HARD_BLOCK  = 3
+};
+
+struct alignas(8) WorkflowHardwareRequirement {
+    uint64_t workflow_token_id{0ULL};
+    uint64_t base_ramp_duration_ms{10000ULL};
+    int64_t required_thermal_power_mw{2400000LL};
+    int64_t required_target_temp_mk{473150LL};
+    int64_t required_working_volume_ml{20000LL};
+    int64_t required_exergy_uj{3600000000000LL};
+    bool requires_sterile_autoclave{false};
+    bool allows_macro_substitution{true};
+    [[maybe_unused]] uint8_t pad_0_[6]{0};
+    std::string workflow_id{};
+    std::string activity_id{};
+    std::string required_capability{};
+    std::string preferred_macro_substitute{};
+};
+static_assert(alignof(WorkflowHardwareRequirement) == 8, "WorkflowHardwareRequirement must be 8-byte aligned.");
+
+struct alignas(8) LocalHardwareTwinCapabilities {
+    int64_t available_thermal_power_mw{1200000LL};
+    int64_t max_achievable_temp_mk{523150LL};
+    int64_t max_working_volume_ml{40000LL};
+    int64_t available_exergy_uj{10000000000000LL};
+    bool has_griddle_surface{false};
+    bool has_convection_oven{true};
+    bool has_sterile_autoclave{false};
+    [[maybe_unused]] uint8_t pad_0_[5]{0};
+    std::string node_id{"node-alpha"};
+    std::string available_primary_capability{"thermal.contact_searing"};
+    std::string available_fallback_macro{"wf.sub.convection_roast"};
+    std::string hardware_class{"salvaged_node"};
+};
+static_assert(alignof(LocalHardwareTwinCapabilities) == 8, "LocalHardwareTwinCapabilities must be 8-byte aligned.");
+
+struct alignas(8) BpmnCascadeAdaptationResult {
+    uint64_t scaled_ramp_duration_ms{0ULL};
+    uint64_t scaling_factor_k{1ULL};
+    uint64_t scale_factor_k_bp{10000ULL};
+    HardwareAdaptationTier tier{HardwareAdaptationTier::SI_PARAMETER_SCALING};
+    bool feasible{true};
+    bool upward_yield_emitted{false};
+    bool semantic_diff_emitted{false};
+    [[maybe_unused]] uint8_t pad_0_[4]{0};
+    SemanticDiffRecord semantic_diff{};
+    std::string original_activity_id{};
+    std::string adapted_activity_id{};
+    std::string macro_substituted_from{};
+    std::string adaptation_rationale{};
+};
+static_assert(alignof(BpmnCascadeAdaptationResult) == 8, "BpmnCascadeAdaptationResult must be 8-byte aligned.");
+
+[[nodiscard]] inline std::string LookupKnownMacroSubstitute(
+    const WorkflowHardwareRequirement& req,
+    const LocalHardwareTwinCapabilities& hw) {
+    if (!req.allows_macro_substitution) {
+        return {};
+    }
+    if (!req.preferred_macro_substitute.empty()) {
+        if (req.preferred_macro_substitute == "wf.sub.convection_roast" && !hw.has_convection_oven) {
+            return {};
+        }
+        return req.preferred_macro_substitute;
+    }
+    if (req.activity_id == "wf.sub.griddle_sear" && hw.has_convection_oven) {
+        return "wf.sub.convection_roast";
+    }
+    if (req.activity_id == "wf.sub.steam_jacket_kettle" && hw.has_convection_oven) {
+        return "wf.sub.batch_hydronic_simmer";
+    }
+    if (!hw.available_fallback_macro.empty() && hw.available_fallback_macro != req.activity_id) {
+        return hw.available_fallback_macro;
+    }
+    return {};
+}
+
+/**
+ * @brief Evaluate the 3-Tier BPMN Hardware Adaptation Cascade (`STORY-16.2`) using strictly 64-bit integer SI math.
+ *
+ * - Tier 1 (`SI_PARAMETER_SCALING`): Local mechanism exists; scales duration via integer ceiling factor
+ *   `k = ceil(P_req / P_avail)` so total delivered SI thermal energy (`P_avail * scaled_ramp_duration_ms`) >= required.
+ * - Tier 2 (`MACRO_ACTIVITY_SUBSTITUTION`): Lacks primary actuator (e.g. griddle surface) -> swaps equivalent
+ *   semantic macro (`wf.sub.griddle_sear -> wf.sub.convection_roast`) without violating safety or thermodynamic invariants.
+ * - Tier 3 (`TRUE_CONSTRAINT_HARD_BLOCK`): Physical impossibility (e.g. sterile autoclave absent, insufficient max temp
+ *   or vessel volume, zero thermal capacity, or un-substitutable activity) -> halts locally & emits an anonymous
+ *   `UpwardYieldPacket` (`TRUE_CONSTRAINT_HARD_BLOCK`, `"cid:anon:l4-execd-bom-lease"`) plus `SemanticDiffRecord`.
+ */
+[[nodiscard]] inline BpmnCascadeAdaptationResult EvaluateBpmnHardwareCascadeV50(
+    const WorkflowHardwareRequirement& req,
+    const LocalHardwareTwinCapabilities& hw,
+    oasis::uhai::UpwardYieldPacket* out_yield_packet = nullptr,
+    uint64_t diff_id_seed = 1ULL) {
+    BpmnCascadeAdaptationResult res{};
+    res.original_activity_id = req.activity_id;
+
+    const bool physical_hard_block =
+        (req.requires_sterile_autoclave && !hw.has_sterile_autoclave) ||
+        (hw.available_thermal_power_mw <= 0) ||
+        (hw.max_achievable_temp_mk < req.required_target_temp_mk) ||
+        (hw.max_working_volume_ml < req.required_working_volume_ml) ||
+        (hw.available_exergy_uj < req.required_exergy_uj);
+
+    auto compute_integer_scaling = [&](uint64_t& out_k, uint64_t& out_k_bp, uint64_t& out_ms) noexcept {
+        if (hw.available_thermal_power_mw >= req.required_thermal_power_mw) {
+            out_k = 1ULL;
+            out_k_bp = 10000ULL;
+            out_ms = req.base_ramp_duration_ms;
+            return;
+        }
+        const uint64_t p_req = static_cast<uint64_t>(req.required_thermal_power_mw);
+        const uint64_t p_avail = static_cast<uint64_t>(hw.available_thermal_power_mw);
+        out_k = (p_req + p_avail - 1ULL) / p_avail;
+        out_k_bp = (p_req * 10000ULL + p_avail - 1ULL) / p_avail;
+        out_ms = (req.base_ramp_duration_ms * p_req + p_avail - 1ULL) / p_avail;
+    };
+
+    if (!physical_hard_block) {
+        const bool needs_griddle_swap =
+            (req.activity_id == "wf.sub.griddle_sear" && !hw.has_griddle_surface);
+        const bool capability_mismatch =
+            (!req.required_capability.empty() && req.required_capability != hw.available_primary_capability);
+
+        if (!needs_griddle_swap && !capability_mismatch) {
+            res.tier = HardwareAdaptationTier::SI_PARAMETER_SCALING;
+            res.feasible = true;
+            compute_integer_scaling(res.scaling_factor_k, res.scale_factor_k_bp, res.scaled_ramp_duration_ms);
+            res.adapted_activity_id = req.activity_id;
+            res.adaptation_rationale =
+                "Tier 1 SI Parameter Scaling: integer factor k=" + std::to_string(res.scaling_factor_k) +
+                ", scaled_ramp_duration_ms=" + std::to_string(res.scaled_ramp_duration_ms);
+            return res;
+        }
+
+        const std::string macro = LookupKnownMacroSubstitute(req, hw);
+        if (!macro.empty()) {
+            res.tier = HardwareAdaptationTier::MACRO_ACTIVITY_SUBSTITUTION;
+            res.feasible = true;
+            compute_integer_scaling(res.scaling_factor_k, res.scale_factor_k_bp, res.scaled_ramp_duration_ms);
+            res.macro_substituted_from = req.activity_id;
+            res.adapted_activity_id = macro;
+            res.adaptation_rationale =
+                "Tier 2 Macro Substitution: " + req.activity_id + " -> " + macro +
+                " (scaled_ramp_duration_ms=" + std::to_string(res.scaled_ramp_duration_ms) + ")";
+            return res;
+        }
+    }
+
+    // Tier 3: True-Constraint Hard-Block (L4 halts safely and yields anonymously to L5->L6->L7)
+    res.tier = HardwareAdaptationTier::TRUE_CONSTRAINT_HARD_BLOCK;
+    res.feasible = false;
+    res.upward_yield_emitted = true;
+    res.semantic_diff_emitted = true;
+    res.scaled_ramp_duration_ms = 0ULL;
+    res.scaling_factor_k = 0ULL;
+    res.scale_factor_k_bp = 0ULL;
+    res.adapted_activity_id = "YIELD_L5_TRUE_CONSTRAINT_HARD_BLOCK";
+    res.adaptation_rationale =
+        "Tier 3 True-Constraint Hard-Block: un-substitutable physical/safety constraint on " + req.activity_id;
+
+    res.semantic_diff.diff_id = diff_id_seed;
+    res.semantic_diff.emitted_tick = 0ULL;
+    res.semantic_diff.yield_reason = oasis::uhai::YieldReason::TRUE_CONSTRAINT_HARD_BLOCK;
+    res.semantic_diff.cascade_tier = 3U;
+    res.semantic_diff.resolved = false;
+    res.semantic_diff.source_daemon = "col-execd";
+    res.semantic_diff.affected_uri = "urn:collective:workflow:" + (req.workflow_id.empty() ? req.activity_id : req.workflow_id);
+    res.semantic_diff.reason_code = "TRUE_CONSTRAINT_HARD_BLOCK";
+    res.semantic_diff.summary = res.adaptation_rationale;
+    res.semantic_diff.anonymous_lease_cid = "cid:anon:l4-execd-bom-lease";
+
+    if (out_yield_packet != nullptr) {
+        std::memset(out_yield_packet, 0, sizeof(oasis::uhai::UpwardYieldPacket));
+        out_yield_packet->yield_id = diff_id_seed;
+        out_yield_packet->workflow_token_id = req.workflow_token_id;
+        out_yield_packet->reason = oasis::uhai::YieldReason::TRUE_CONSTRAINT_HARD_BLOCK;
+        out_yield_packet->priority_tier = 1U;
+        std::snprintf(out_yield_packet->task_gate_id, sizeof(out_yield_packet->task_gate_id),
+                      "%s", req.activity_id.c_str());
+        std::snprintf(out_yield_packet->claimant_did, sizeof(out_yield_packet->claimant_did),
+                      "%s", "cid:anon:l4-execd-bom-lease");
+        out_yield_packet->required_exergy_mj = req.required_exergy_uj / 1000000000000LL;
+        std::snprintf(out_yield_packet->description, sizeof(out_yield_packet->description),
+                      "Tier 3 Hard-Block [%s]: capability %s unmet on %s",
+                      req.activity_id.c_str(), req.required_capability.c_str(), hw.node_id.c_str());
+    }
+
+    return res;
+}
+
+[[nodiscard]] inline BpmnCascadeAdaptationResult AdaptWorkflowToLocalHardware(
+    const WorkflowHardwareRequirement& req,
+    const LocalHardwareTwinCapabilities& hw,
+    oasis::uhai::UpwardYieldPacket* out_yield_packet = nullptr,
+    uint64_t diff_id_seed = 1ULL) {
+    return EvaluateBpmnHardwareCascadeV50(req, hw, out_yield_packet, diff_id_seed);
+}
+
+// ============================================================================
+// STORY-17.1 Core — Khronos Lifecycle, AppCapabilityManifestV1 & Software Agora
+// ============================================================================
+
+enum class KhronosLifecyclePhase : uint8_t {
+    PHASE_1_GENESIS_COMMISSION = 1,
+    PHASE_2_DETOX_SBOM_BUILD   = 2,
+    PHASE_3_CANARY_CONSENSUS   = 3,
+    PHASE_4_AGORA_RATIFICATION = 4,
+    PHASE_5_STEWARDSHIP_SERVICE = 5,
+    DORMANT_EQUILIBRIUM        = 6,
+    GENESIS_COMMISSION         = 1,
+    DETOX_AND_SBOM_BUILD       = 2,
+    CANARY_SOAK_AND_CONSENSUS  = 3,
+    AGORA_RATIFICATION         = 4,
+    SERVICING_AND_FORK_FREEDOM = 5
+};
+
+[[nodiscard]] inline const char* KhronosPhaseName(KhronosLifecyclePhase phase) noexcept {
+    switch (phase) {
+    case KhronosLifecyclePhase::PHASE_1_GENESIS_COMMISSION: return "PHASE_1_GENESIS_COMMISSION";
+    case KhronosLifecyclePhase::PHASE_2_DETOX_SBOM_BUILD:   return "PHASE_2_DETOX_SBOM_BUILD";
+    case KhronosLifecyclePhase::PHASE_3_CANARY_CONSENSUS:   return "PHASE_3_CANARY_CONSENSUS";
+    case KhronosLifecyclePhase::PHASE_4_AGORA_RATIFICATION: return "PHASE_4_AGORA_RATIFICATION";
+    case KhronosLifecyclePhase::PHASE_5_STEWARDSHIP_SERVICE: return "PHASE_5_STEWARDSHIP_SERVICE";
+    case KhronosLifecyclePhase::DORMANT_EQUILIBRIUM:        return "DORMANT_EQUILIBRIUM";
+    }
+    return "UNKNOWN";
+}
+
+struct alignas(8) AppCapabilityManifestV1 {
+    uint64_t schema_version{1ULL};
+    uint64_t max_wasm_linear_memory_bytes{268435456ULL}; // 256 MiB fixed cap (STORY-6.3)
+    uint32_t max_ram_budget_mib{512U};                   // <= 512 MiB salvaged-hardware floor
+    uint32_t floating_point_opcodes_l2_l5{0U};           // Must remain literal 0
+    bool zero_float_l2_l5{true};
+    bool telemetry_opt_out{true};
+    bool drm_free{true};
+    bool dark_pattern_free{true};
+    bool zero_layer_skipping{true};
+    bool reproducible_3_node_verified{false};
+    bool hermetic_offline_first{true};
+    bool fork_freedom_granted{true};
+    std::string context_uri{"https://w3id.org/collective/v1/"};
+    std::string app_id{"urn:collective:app:scenario-zero-forge-studio"};
+    std::string manifest_cid{};
+    std::string license_spdx{"CERN-OHL-P-2.0 AND CC-BY-SA-4.0"};
+};
+static_assert(alignof(AppCapabilityManifestV1) == 8, "AppCapabilityManifestV1 must be 8-byte aligned.");
+
+struct alignas(8) SoftwareAgoraPackageManifest {
+    uint64_t package_version_num{1ULL};
+    uint64_t total_exergy_certified_uj{0ULL};
+    uint32_t sbom_dependency_count{0U};
+    uint32_t detoxic_verified_count{0U};
+    bool is_fork_origin{false};
+    bool source_recipe_attached{true};
+    bool steward_assembly_ratified{false};
+    bool deprecated_by_successor{false};
+    [[maybe_unused]] uint8_t pad_0_[4]{0};
+    AppCapabilityManifestV1 capability_manifest{};
+    std::string package_id{"pkg:collective/scenario-zero-forge-studio"};
+    std::string version_semver{"5.3.0-autopoietic"};
+    std::string upstream_fork_cid{};
+    std::string package_cid{};
+    std::string steward_group_id{"wg-scenario-zero-stewards"};
+    std::string release_channel{"agora-l6-verified"};
+};
+static_assert(alignof(SoftwareAgoraPackageManifest) == 8, "SoftwareAgoraPackageManifest must be 8-byte aligned.");
+
+struct alignas(8) ZeroSoftwareLifecycleState {
+    KhronosLifecyclePhase current_phase{KhronosLifecyclePhase::PHASE_1_GENESIS_COMMISSION};
+    bool dormant_equilibrium{false};
+    bool substrate_drift_active{false};
+    bool fork_permitted{true};
+    [[maybe_unused]] uint8_t pad_0_[4]{0};
+    uint64_t phase_transitions_total{0ULL};
+    uint64_t active_canary_soak_ticks{12000ULL};
+    uint64_t working_group_member_count{1ULL};
+    SoftwareCommissionSpec commission_spec{};
+    SoftwareVerificationReport verification_report{};
+    SoftwareAgoraPackageManifest agora_manifest{};
+    std::vector<SemanticDiffRecord> semantic_diffs{};
+    std::string last_gate_error{};
+    std::string active_lens{"scenario-zero"};
+
+    [[nodiscard]] std::string ComputeDeterministicManifestCid() const {
+        std::string canonical;
+        canonical.reserve(512U);
+        canonical += "app=" + agora_manifest.capability_manifest.app_id;
+        canonical += "|pkg=" + agora_manifest.package_id;
+        canonical += "|ver=" + agora_manifest.version_semver;
+        canonical += "|wasm_cap=" + std::to_string(agora_manifest.capability_manifest.max_wasm_linear_memory_bytes);
+        canonical += "|ram_mib=" + std::to_string(verification_report.max_ram_budget_mib);
+        canonical += "|fp_l2_l5=" + std::to_string(verification_report.floating_point_opcodes_detected);
+        canonical += "|sbom=" + std::to_string(commission_spec.vendored_and_detoxed_sbom_dependencies);
+        canonical += "|b1=" + verification_report.builder_1_sha256;
+        canonical += "|b2=" + verification_report.builder_2_sha256;
+        canonical += "|b3=" + verification_report.builder_3_sha256;
+        return "cid:sha256:" + ComputeDeterministicSha256Hex(canonical);
+    }
+
+    [[nodiscard]] bool PassesConstitutionalDetoxAndSbom() const noexcept {
+        return !commission_spec.project_id.empty() && EvaluateStudioVetoAndSbomDag(commission_spec);
+    }
+
+    [[nodiscard]] bool PassesCanaryAndConsensusGates() const noexcept {
+        if (verification_report.max_ram_budget_mib > 512U ||
+            verification_report.idle_ram_mib_on_salvaged_laptop > 512U) {
+            return false;
+        }
+        if (agora_manifest.capability_manifest.max_wasm_linear_memory_bytes > 268435456ULL) {
+            return false;
+        }
+        if (verification_report.floating_point_opcodes_detected > 0U ||
+            agora_manifest.capability_manifest.floating_point_opcodes_l2_l5 > 0U ||
+            verification_report.layer_skipping_imports_detected > 0U ||
+            verification_report.oasis_shadow_soak_ticks < 10000U) {
+            return false;
+        }
+        return VerifySoftwareReleasePipeline(verification_report);
+    }
+
+    [[nodiscard]] bool AdvanceKhronosPhase(KhronosLifecyclePhase target_phase) {
+        last_gate_error.clear();
+        const uint8_t cur_num = static_cast<uint8_t>(current_phase);
+        const uint8_t tgt_num = static_cast<uint8_t>(target_phase);
+
+        if (target_phase == current_phase) {
+            return true;
+        }
+
+        // Legal transitions: monotonic 1->2->3->4->5->6, or wake-up 6->2/5 on substrate drift
+        const bool valid_monotonic = (tgt_num == cur_num + 1U);
+        const bool valid_wakeup =
+            (current_phase == KhronosLifecyclePhase::DORMANT_EQUILIBRIUM) &&
+            (target_phase == KhronosLifecyclePhase::PHASE_2_DETOX_SBOM_BUILD ||
+             target_phase == KhronosLifecyclePhase::PHASE_5_STEWARDSHIP_SERVICE);
+        if (!valid_monotonic && !valid_wakeup) {
+            last_gate_error = "Illegal Khronos transition order";
+            return false;
+        }
+
+        if (tgt_num >= 2U && target_phase != KhronosLifecyclePhase::DORMANT_EQUILIBRIUM) {
+            if (!PassesConstitutionalDetoxAndSbom()) {
+                last_gate_error = "Phase 2 blocked: Studio Veto, telemetry/DRM gate, or un-vendored SBOM DAG";
+                return false;
+            }
+            agora_manifest.sbom_dependency_count = commission_spec.total_sbom_dependencies;
+            agora_manifest.detoxic_verified_count = commission_spec.vendored_and_detoxed_sbom_dependencies;
+            agora_manifest.capability_manifest.telemetry_opt_out = !commission_spec.contains_surveillance_telemetry;
+            agora_manifest.capability_manifest.drm_free = !commission_spec.contains_drm_lock_in;
+            agora_manifest.capability_manifest.dark_pattern_free = !commission_spec.contains_predatory_dark_patterns;
+        }
+
+        if (tgt_num >= 3U && target_phase != KhronosLifecyclePhase::DORMANT_EQUILIBRIUM) {
+            if (!PassesCanaryAndConsensusGates()) {
+                last_gate_error =
+                    "Phase 3 blocked: <= 512 MiB RAM, <= 256 MiB WASM cap, 0 floating-point opcodes, >= 10,000 soak ticks, or 3-node SHA-256 consensus failed";
+                return false;
+            }
+            active_canary_soak_ticks = verification_report.oasis_shadow_soak_ticks;
+        }
+
+        if (tgt_num >= 4U && target_phase != KhronosLifecyclePhase::DORMANT_EQUILIBRIUM) {
+            const std::string cid = ComputeDeterministicManifestCid();
+            agora_manifest.capability_manifest.reproducible_3_node_verified = true;
+            agora_manifest.capability_manifest.zero_float_l2_l5 = true;
+            agora_manifest.capability_manifest.zero_layer_skipping = true;
+            agora_manifest.capability_manifest.manifest_cid = cid;
+            agora_manifest.package_cid = cid;
+            agora_manifest.steward_assembly_ratified = true;
+        }
+
+        if (target_phase == KhronosLifecyclePhase::PHASE_5_STEWARDSHIP_SERVICE) {
+            if (!agora_manifest.steward_assembly_ratified || agora_manifest.package_cid.empty()) {
+                last_gate_error = "Phase 5 blocked: Agora ratification and manifest CID required";
+                return false;
+            }
+            fork_permitted = agora_manifest.source_recipe_attached;
+            dormant_equilibrium = false;
+        }
+
+        if (target_phase == KhronosLifecyclePhase::DORMANT_EQUILIBRIUM) {
+            dormant_equilibrium = true;
+            substrate_drift_active = false;
+            if (working_group_member_count == 0ULL) {
+                working_group_member_count = 1ULL;
+            }
+        } else {
+            dormant_equilibrium = false;
+        }
+
+        current_phase = target_phase;
+        ++phase_transitions_total;
+        return true;
+    }
+
+    [[nodiscard]] SoftwareAgoraPackageManifest ForkAgoraPackage(
+        std::string new_package_id,
+        std::string new_steward_group_id) const {
+        SoftwareAgoraPackageManifest forked = agora_manifest;
+        forked.is_fork_origin = true;
+        forked.upstream_fork_cid = agora_manifest.package_cid;
+        forked.package_id = std::move(new_package_id);
+        forked.steward_group_id = std::move(new_steward_group_id);
+        forked.package_version_num = 1ULL;
+        forked.capability_manifest.fork_freedom_granted = true;
+        forked.package_cid = "cid:sha256:" + ComputeDeterministicSha256Hex(
+            forked.package_id + "|fork_of=" + forked.upstream_fork_cid + "|group=" + forked.steward_group_id);
+        forked.capability_manifest.manifest_cid = forked.package_cid;
+        return forked;
+    }
+};
+static_assert(alignof(ZeroSoftwareLifecycleState) == 8, "ZeroSoftwareLifecycleState must be 8-byte aligned.");
 
 } // namespace oasis::daemons::execd
 

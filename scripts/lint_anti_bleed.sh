@@ -14,13 +14,16 @@ if grep -rnE '#[[:space:]]*include[[:space:]]+[<"](SDL|SDL2|SDL3|webgpu|dawn|fle
     FAIL=1
 fi
 
-# 2. Enforce zero IEEE-754 float/double across all 6 hardened Sovereign Stack & UHAI headers
+# 2. Enforce zero IEEE-754 float/double across hardened Sovereign Stack, L2-L5 daemon & UHAI sources
 for hdr in \
     "core/1_simulation/src/uhai/uhai_ring_buffer.hpp" \
     "src/daemons/col-gatewayd/gateway_server.hpp" \
     "src/daemons/col-execd/execd_self_host.hpp" \
+    "src/daemons/col-storaged/storaged_engine.hpp" \
+    "src/daemons/col-storaged/main.cpp" \
     "src/daemons/col-telemetryd/airgap_filter.hpp" \
     "src/daemons/col-kmsd/kms_assimilation.hpp" \
+    "src/daemons/col-kmsd/main.cpp" \
     "src/daemons/col-adversaryd/adversary_engine.hpp"; do
     if python3 - "${REPO_ROOT}/${hdr}" <<'PY'
 import re, sys
@@ -87,10 +90,14 @@ fi
 for hdr in \
     "core/1_simulation/src/uhai/uhai_ring_buffer.hpp" \
     "src/daemons/col-telemetryd/airgap_filter.hpp" \
+    "src/daemons/col-storaged/storaged_engine.hpp" \
+    "src/daemons/col-execd/execd_self_host.hpp" \
     "src/daemons/col-kmsd/kms_assimilation.hpp" \
-    "src/daemons/col-adversaryd/adversary_engine.hpp"; do
+    "src/daemons/col-adversaryd/adversary_engine.hpp" \
+    "src/stack/shared_stack_runtime.hpp"; do
     if ! clang++ -std=c++20 -Wall -Wextra -Wpadded -Werror \
         -I"${REPO_ROOT}/core/1_simulation/src" \
+        -I"${REPO_ROOT}/src/stack" \
         -x c++-header -fsyntax-only "${REPO_ROOT}/${hdr}"; then
         echo "ERROR: -Wpadded -Werror check failed on ${hdr}!" >&2
         FAIL=1
@@ -125,6 +132,18 @@ fi
 # 6. Run Python adversarial anti-bleed unit test suite
 if ! python3 "${REPO_ROOT}/tests/adversarial/test_anti_bleed_boundary.py"; then
     FAIL=1
+fi
+
+# 7. Run SDD Compiler manifest validation (+ binary zero-float opcode verification if build_native is populated)
+if ! python3 "${REPO_ROOT}/tools/sdd_compiler/sdd_compiler.py" validate-manifest --repo-root "${REPO_ROOT}"; then
+    FAIL=1
+fi
+if [ -d "${REPO_ROOT}/core/1_simulation/src/build_native/CMakeFiles/col_telemetryd.dir" ]; then
+    if ! python3 "${REPO_ROOT}/tools/sdd_compiler/sdd_compiler.py" verify-binaries \
+        --repo-root "${REPO_ROOT}" \
+        --build-dir "${REPO_ROOT}/core/1_simulation/src/build_native"; then
+        FAIL=1
+    fi
 fi
 
 if [ "${FAIL}" -ne 0 ]; then

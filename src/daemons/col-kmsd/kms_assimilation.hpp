@@ -1,12 +1,13 @@
 #pragma once
 
 #include <algorithm>
+#include <array>
 #include <cstddef>
 #include <cstdint>
 #include <optional>
 #include <string>
 #include <string_view>
-#include <unordered_map>
+#include <map>
 #include <vector>
 
 #if defined(__clang__)
@@ -324,7 +325,7 @@ public:
         return it->second;
     }
 
-    [[nodiscard]] const std::unordered_map<uint64_t, MigrantAssimilationState>& GetAllMigrants() const noexcept {
+    [[nodiscard]] const std::map<uint64_t, MigrantAssimilationState>& GetAllMigrants() const noexcept {
         return migrants_;
     }
 
@@ -333,7 +334,7 @@ public:
     }
 
 private:
-    std::unordered_map<uint64_t, MigrantAssimilationState> migrants_{};
+    std::map<uint64_t, MigrantAssimilationState> migrants_{};
     std::vector<oasis::uhai::TrustRingPromotionEvent> emitted_promotions_{};
 };
 
@@ -512,6 +513,375 @@ constexpr bool evaluate_citizen_burn_and_governance(
 constexpr bool evaluate_citizen_burn_and_governance(
     CitizenGovernanceStanding& standing) noexcept {
     return EvaluateCitizenBurnAndGovernance(standing);
+}
+
+// ============================================================================
+// STORY-17.2 — Reputational Entropy & Dormant Equilibrium ("The TeX Asymptote")
+// Zero-Float Pure-Integer 16-Step Q16 Lookup Decay + Substrate Drift Wakeup
+// ============================================================================
+
+inline constexpr std::array<uint32_t, 17> kPow2Neg16Q16 = {
+    65536U, 62757U, 60097U, 57549U,
+    55109U, 52773U, 50535U, 48393U,
+    46341U, 44376U, 42495U, 40693U,
+    38968U, 37316U, 35734U, 34219U,
+    32768U
+};
+
+[[nodiscard]] constexpr uint32_t DecayReputationBp(
+    uint32_t reputation_bp,
+    uint32_t elapsed_days,
+    uint32_t half_life_days) noexcept {
+    if (reputation_bp == 0U || elapsed_days == 0U) {
+        return reputation_bp;
+    }
+    if (half_life_days == 0U) {
+        return 0U;
+    }
+
+    const uint32_t whole_halvings = elapsed_days / half_life_days;
+    if (whole_halvings >= 32U) {
+        return 0U;
+    }
+
+    const uint64_t shifted = static_cast<uint64_t>(reputation_bp) >> whole_halvings;
+    if (shifted == 0ULL) {
+        return 0U;
+    }
+
+    const uint32_t rem_days = elapsed_days % half_life_days;
+    if (rem_days == 0U) {
+        return static_cast<uint32_t>(shifted);
+    }
+
+    // Exact rounded Q16 table kPow2Neg16Q16[0..16] defined above in C++20 namespace scope
+
+    const uint64_t scaled = static_cast<uint64_t>(rem_days) * 16ULL;
+    const size_t idx = static_cast<size_t>(scaled / half_life_days);
+    const uint64_t rem_num = scaled % half_life_days;
+    const uint64_t q_lo = kPow2Neg16Q16[idx];
+    const uint64_t q_hi = kPow2Neg16Q16[idx + 1U];
+    const uint64_t q_interp = q_lo - (((q_lo - q_hi) * rem_num) / half_life_days);
+    return static_cast<uint32_t>((shifted * q_interp) >> 16U);
+}
+
+/**
+ * @brief Universal Civic Baseline V_i(t) = 1 + R_i(t) in Basis Points (10,000 bp floor).
+ */
+[[nodiscard]] constexpr uint32_t ComputeMemberVotingWeightBp(uint32_t reputation_bp) noexcept {
+    return 10000U + reputation_bp;
+}
+
+enum class DormantEquilibriumStatus : uint8_t {
+    ACTIVE_WORKING_GROUP   = 1,
+    DORMANT_TEX_ASYMPTOTE  = 2,
+    WOKE_SUBSTRATE_DRIFT   = 3
+};
+
+struct alignas(8) NodeMemberVoiceStateV50 {
+    uint64_t member_index{0ULL};
+    uint64_t last_active_tick{0ULL};
+    uint64_t delegate_target_index{UINT64_MAX};
+    uint32_t reputation_bp{0U};
+    uint32_t half_life_days{90U};
+    uint32_t l2_l3_erc_spike_bp{0U};
+    bool active_in_working_group{true};
+    bool dormant_equilibrium{false};
+    bool has_validated_l6_demand_lease{false};
+    bool has_completed_l4_bpmn{false};
+    bool delegation_revoked{false};
+    bool proxy_vote_cast{false};
+    [[maybe_unused]] uint8_t pad_0_[6]{0};
+    std::string member_id{};
+    std::string delegate_target_id{};
+
+    [[nodiscard]] constexpr uint32_t TotalVotingWeightBp() const noexcept {
+        return ComputeMemberVotingWeightBp(reputation_bp);
+    }
+
+    constexpr void StepDecay(uint32_t elapsed_days) noexcept {
+        reputation_bp = DecayReputationBp(reputation_bp, elapsed_days, half_life_days);
+    }
+};
+static_assert(alignof(NodeMemberVoiceStateV50) == 8, "NodeMemberVoiceStateV50 must be 8-byte aligned.");
+
+struct alignas(8) SubstrateDriftAlert {
+    uint64_t alert_id{0ULL};
+    uint64_t emitted_tick{0ULL};
+    oasis::uhai::YieldReason yield_reason{oasis::uhai::YieldReason::SUBSTRATE_DRIFT_ADAPTER_REQUIRED};
+    DormantEquilibriumStatus equilibrium_status{DormantEquilibriumStatus::ACTIVE_WORKING_GROUP};
+    bool drift_active{false};
+    bool adapter_ratified{false};
+    [[maybe_unused]] uint8_t pad_0_[4]{0};
+    std::string substrate_uri{};
+    std::string summary{};
+    std::string adapter_cid{};
+    std::string anonymous_lease_cid{"cid:anon:l5-kmsd-substrate-drift"};
+};
+static_assert(alignof(SubstrateDriftAlert) == 8, "SubstrateDriftAlert must be 8-byte aligned.");
+
+/**
+ * @brief Decay all member R_i(t) over elapsed_days and enter Dormant Equilibrium ("The TeX Asymptote")
+ *        once elapsed_days >= dormancy_cutoff_days or all members settle at baseline R_i = 0.
+ *        Universal baseline voice V_i(t) >= 10,000 bp remains strictly preserved with 0 burnout penalty.
+ */
+[[nodiscard]] inline DormantEquilibriumStatus StepDormantEquilibriumTransition(
+    std::vector<NodeMemberVoiceStateV50>& members,
+    uint32_t elapsed_days,
+    uint32_t dormancy_cutoff_days = 360U) noexcept {
+    bool all_zero_rep = true;
+    for (auto& m : members) {
+        m.StepDecay(elapsed_days);
+        if (m.reputation_bp > 0U) {
+            all_zero_rep = false;
+        }
+    }
+    const bool dormant = !members.empty() && (all_zero_rep || elapsed_days >= dormancy_cutoff_days);
+    for (auto& m : members) {
+        m.dormant_equilibrium = dormant;
+        if (dormant) {
+            m.active_in_working_group = false;
+        }
+    }
+    return dormant ? DormantEquilibriumStatus::DORMANT_TEX_ASYMPTOTE
+                   : DormantEquilibriumStatus::ACTIVE_WORKING_GROUP;
+}
+
+/**
+ * @brief Wake dormant stewards via UHAI YieldReason::SUBSTRATE_DRIFT_ADAPTER_REQUIRED + Semantic Diff alert.
+ */
+[[nodiscard]] inline SubstrateDriftAlert TriggerSubstrateDrift(
+    std::vector<NodeMemberVoiceStateV50>& members,
+    std::string_view substrate_uri,
+    std::string_view drift_summary,
+    uint64_t current_tick,
+    uint64_t alert_id_seed = 1ULL,
+    oasis::uhai::UpwardYieldPacket* out_yield_packet = nullptr) {
+    for (auto& m : members) {
+        m.dormant_equilibrium = false;
+        m.active_in_working_group = true;
+        m.last_active_tick = current_tick;
+    }
+
+    SubstrateDriftAlert alert{};
+    alert.alert_id = alert_id_seed;
+    alert.emitted_tick = current_tick;
+    alert.yield_reason = oasis::uhai::YieldReason::SUBSTRATE_DRIFT_ADAPTER_REQUIRED;
+    alert.equilibrium_status = DormantEquilibriumStatus::WOKE_SUBSTRATE_DRIFT;
+    alert.drift_active = true;
+    alert.adapter_ratified = false;
+    alert.substrate_uri = substrate_uri.empty() ? "urn:collective:substrate:browser-wgpu-abi" : std::string(substrate_uri);
+    alert.summary = drift_summary.empty()
+        ? "Substrate Drift detected: breaking host ABI requires thin declarative L4/L6 adapter"
+        : std::string(drift_summary);
+    alert.anonymous_lease_cid = "cid:anon:l5-kmsd-substrate-drift";
+
+    if (out_yield_packet != nullptr) {
+        std::memset(out_yield_packet, 0, sizeof(oasis::uhai::UpwardYieldPacket));
+        out_yield_packet->yield_id = alert_id_seed;
+        out_yield_packet->workflow_token_id = alert_id_seed;
+        out_yield_packet->timestamp_hlc = current_tick;
+        out_yield_packet->reason = oasis::uhai::YieldReason::SUBSTRATE_DRIFT_ADAPTER_REQUIRED;
+        out_yield_packet->priority_tier = 2U;
+        std::snprintf(out_yield_packet->task_gate_id, sizeof(out_yield_packet->task_gate_id),
+                      "%s", "Gate_Substrate_Drift_Adapter");
+        std::snprintf(out_yield_packet->claimant_did, sizeof(out_yield_packet->claimant_did),
+                      "%s", "cid:anon:l5-kmsd-substrate-drift");
+        std::snprintf(out_yield_packet->description, sizeof(out_yield_packet->description),
+                      "%s", alert.summary.c_str());
+    }
+    return alert;
+}
+
+// ============================================================================
+// STORY-17.3 — Anti-Farming Conjunction, 1-Hop Acyclic Liquid Democracy & N_s Ballots
+// ============================================================================
+
+/**
+ * @brief Anti-Farming Conjunction: reputation R_i(t) mints ONLY when validated L6 lease,
+ *        completed L4 BPMN execution, and zero L2/L3 speculative ERC spikes hold simultaneously.
+ */
+[[nodiscard]] inline bool TryMintReputationDeltaBp(
+    NodeMemberVoiceStateV50& member,
+    uint32_t delta_bp) noexcept {
+    if (delta_bp == 0U ||
+        !member.has_validated_l6_demand_lease ||
+        !member.has_completed_l4_bpmn ||
+        member.l2_l3_erc_spike_bp != 0U) {
+        return false;
+    }
+    member.reputation_bp += delta_bp;
+    return true;
+}
+
+/**
+ * @brief Ratify a thin Substrate Drift adapter, minting fresh earned R_i(t) to verified stewards
+ *        and returning the group cleanly to Dormant Equilibrium ("The TeX Asymptote").
+ */
+[[nodiscard]] inline bool RatifySubstrateDriftAdapter(
+    SubstrateDriftAlert& alert,
+    std::vector<NodeMemberVoiceStateV50>& members,
+    std::string_view adapter_cid,
+    uint32_t fresh_steward_reputation_delta_bp = 1500U,
+    bool return_to_dormancy = true) {
+    if (adapter_cid.empty() || !alert.drift_active) {
+        return false;
+    }
+    alert.adapter_cid = std::string(adapter_cid);
+    alert.adapter_ratified = true;
+    alert.drift_active = false;
+    alert.equilibrium_status = return_to_dormancy
+        ? DormantEquilibriumStatus::DORMANT_TEX_ASYMPTOTE
+        : DormantEquilibriumStatus::ACTIVE_WORKING_GROUP;
+
+    for (auto& m : members) {
+        (void)TryMintReputationDeltaBp(m, fresh_steward_reputation_delta_bp);
+        m.dormant_equilibrium = return_to_dormancy;
+        m.active_in_working_group = !return_to_dormancy;
+    }
+    return true;
+}
+
+inline void RevokeProxyDelegation(NodeMemberVoiceStateV50& member) noexcept {
+    member.delegate_target_index = UINT64_MAX;
+    member.delegate_target_id.clear();
+    member.delegation_revoked = true;
+    member.proxy_vote_cast = false;
+}
+
+struct alignas(8) LiquidDelegationResolutionResult {
+    std::vector<uint64_t> effective_weight_bp{};
+    std::vector<bool> direct_voter{};
+    uint64_t total_pool_weight_bp{0ULL};
+    uint32_t transitive_or_cyclic_rejections{0U};
+    bool acyclic_1_hop_valid{true};
+    [[maybe_unused]] uint8_t pad_0_[3]{0};
+};
+static_assert(alignof(LiquidDelegationResolutionResult) == 8, "LiquidDelegationResolutionResult must be 8-byte aligned.");
+
+/**
+ * @brief Enforce strictly 1-hop, acyclic, revocable Liquid Democracy weight resolution.
+ *        Any self-delegation, cycle (A <-> B), or 2-hop chain (A -> B -> C) is rejected
+ *        and prevented from relaying or multiplying weight.
+ */
+[[nodiscard]] inline LiquidDelegationResolutionResult ResolveLiquidDelegationWeightsBp(
+    const std::vector<NodeMemberVoiceStateV50>& members) {
+    LiquidDelegationResolutionResult out{};
+    const size_t n = members.size();
+    out.effective_weight_bp.assign(n, 0ULL);
+    out.direct_voter.assign(n, true);
+
+    std::vector<size_t> resolved_target(n, n);
+    for (size_t i = 0U; i < n; ++i) {
+        out.total_pool_weight_bp += members[i].TotalVotingWeightBp();
+        if (members[i].delegate_target_index != UINT64_MAX) {
+            if (members[i].delegate_target_index < n) {
+                resolved_target[i] = static_cast<size_t>(members[i].delegate_target_index);
+            } else {
+                out.acyclic_1_hop_valid = false;
+                ++out.transitive_or_cyclic_rejections;
+            }
+        } else if (!members[i].delegate_target_id.empty()) {
+            bool matched = false;
+            for (size_t j = 0U; j < n; ++j) {
+                if (members[j].member_id == members[i].delegate_target_id) {
+                    resolved_target[i] = j;
+                    matched = true;
+                    break;
+                }
+            }
+            if (!matched) {
+                out.acyclic_1_hop_valid = false;
+                ++out.transitive_or_cyclic_rejections;
+            }
+        }
+    }
+
+    for (size_t i = 0U; i < n; ++i) {
+        const size_t target = resolved_target[i];
+        const uint64_t self_weight = members[i].TotalVotingWeightBp();
+        if (target >= n) {
+            out.effective_weight_bp[i] += self_weight;
+            out.direct_voter[i] = true;
+            continue;
+        }
+        // Reject self-delegation and any cycle or 2-hop transitive relay (target itself delegates)
+        if (target == i || resolved_target[target] < n) {
+            out.acyclic_1_hop_valid = false;
+            ++out.transitive_or_cyclic_rejections;
+            out.effective_weight_bp[i] += self_weight;
+            out.direct_voter[i] = true;
+            continue;
+        }
+        // Valid strictly 1-hop delegation to a non-delegating direct voter
+        out.effective_weight_bp[target] += self_weight;
+        out.direct_voter[i] = false;
+    }
+
+    return out;
+}
+
+struct alignas(8) CivicBallotResult {
+    uint64_t quorum_bp{5000ULL};
+    uint64_t total_effective_weight_bp{0ULL};
+    uint64_t yes_weight_bp{0ULL};
+    uint64_t no_weight_bp{0ULL};
+    uint64_t yes_share_bp{0ULL};
+    uint64_t max_single_member_share_bp{0ULL};
+    uint32_t voter_count{0U};
+    uint32_t yes_count{0U};
+    bool passed{false};
+    bool single_member_hijack_immune{false};
+    bool passed_liquid_1_hop_check{true};
+    bool unanimous_consensus{false};
+    [[maybe_unused]] uint8_t pad_0_[4]{0};
+};
+static_assert(alignof(CivicBallotResult) == 8, "CivicBallotResult must be 8-byte aligned.");
+
+/**
+ * @brief Uniform Civic Ballot evaluator across all cohort regimes (N_s = 1 solo, N_s = 2 dyad, N_s >= 3 federation).
+ *        Preserves 1-person solo autonomy, dyadic balance, and N=50 anti-hijack immunity (297 bp << 5000 bp).
+ */
+[[nodiscard]] inline CivicBallotResult EvaluateCivicBaselineBallot(
+    const std::vector<NodeMemberVoiceStateV50>& members,
+    const std::vector<bool>& yes_votes) {
+    CivicBallotResult res{};
+    const size_t n = members.size();
+    if (n == 0U || yes_votes.size() != n) {
+        return res;
+    }
+
+    const LiquidDelegationResolutionResult del = ResolveLiquidDelegationWeightsBp(members);
+    res.passed_liquid_1_hop_check = del.acyclic_1_hop_valid;
+    res.total_effective_weight_bp = del.total_pool_weight_bp;
+    res.voter_count = static_cast<uint32_t>(n);
+
+    uint64_t max_individual_weight_bp = 0ULL;
+    for (size_t i = 0U; i < n; ++i) {
+        const uint64_t individual_w = members[i].TotalVotingWeightBp();
+        if (individual_w > max_individual_weight_bp) {
+            max_individual_weight_bp = individual_w;
+        }
+        if (del.direct_voter[i]) {
+            if (yes_votes[i]) {
+                res.yes_weight_bp += del.effective_weight_bp[i];
+                ++res.yes_count;
+            } else {
+                res.no_weight_bp += del.effective_weight_bp[i];
+            }
+        }
+    }
+
+    if (res.total_effective_weight_bp > 0ULL) {
+        res.yes_share_bp = (res.yes_weight_bp * 10000ULL) / res.total_effective_weight_bp;
+        res.max_single_member_share_bp =
+            (max_individual_weight_bp * 10000ULL) / res.total_effective_weight_bp;
+    }
+    res.unanimous_consensus = (res.yes_weight_bp == res.total_effective_weight_bp);
+    res.single_member_hijack_immune =
+        (n > 1U) ? (res.max_single_member_share_bp <= 5000ULL) : false;
+    res.passed = (res.yes_weight_bp * 10000ULL) > (res.total_effective_weight_bp * res.quorum_bp);
+    return res;
 }
 
 } // namespace collective::l5

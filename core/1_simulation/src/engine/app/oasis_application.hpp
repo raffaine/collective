@@ -95,6 +95,21 @@ struct alignas(4) GridCoord {
 };
 static_assert(sizeof(GridCoord) == 12u, "GridCoord must be 12 bytes.");
 
+struct alignas(8) ScenarioZeroRackState {
+    uint64_t total_electrical_draw_uj{0ULL};
+    uint64_t hydronic_heat_recovered_uj{0ULL};
+    uint64_t room_heat_rejected_uj{0ULL};
+    uint32_t rack_power_mw{120'000u};          // 120,000 mW idle -> 850,000 mW active CI (425,000 mW throttled)
+    uint32_t hydronic_recovery_bp{8'200u};     // >= 8,000 bp recovered into arch.warm_shower_stall
+    uint32_t shower_preheat_temp_mk{293'150u}; // 293,150 mK .. 328,150 mK
+    uint32_t office_ambient_temp_mk{294'150u}; // Starts 294,150 mK; warms with 1,800 bp room heat & cools toward 293,150 mK
+    uint32_t wear_accum_bp{0u};                // Servicing wear without self-compilation [0..10,000 bp]
+    bool     active_ci_batch_running{false};
+    bool     thermal_throttled{false};         // True when office_ambient_temp_mk > 305,150 mK during active CI
+    uint8_t  pad_[2]{0u, 0u};
+};
+static_assert(sizeof(ScenarioZeroRackState) == 48u, "ScenarioZeroRackState must be 48 bytes.");
+
 struct alignas(8) EntitySpatialMetaComponent {
     std::string entity_id{};
     std::string archetype_id{};
@@ -872,6 +887,125 @@ public:
 
     [[nodiscard]] bool PopDispatchedSpatialIntentForTest(oasis::uhai::SpatialIntentPayload& out) {
         return spatial_intent_channel_ && spatial_intent_channel_->Pop(out);
+    }
+
+    // Scenario Zero (Sprint 25 Phase 1B): Mild L1/L2 Server Rack Thermal-Hydronic Loop & Test Hooks
+    static constexpr uint32_t kRackIdlePowerMw        = 120'000u;
+    static constexpr uint32_t kRackActiveCiPowerMw    = 850'000u;
+    static constexpr uint32_t kRackThrottledCiPowerMw = 425'000u;
+    static constexpr uint32_t kShowerBaselineTempMk   = 293'150u;
+    static constexpr uint32_t kShowerMaxTempMk        = 328'150u;
+    static constexpr uint32_t kOfficeBaselineTempMk   = 293'150u;
+    static constexpr uint32_t kOfficeThrottleTempMk   = 305'150u;
+    static constexpr uint32_t kOfficeMaxTempMk        = 330'000u;
+    static constexpr int64_t  kShowerCapUjPerMk       = 125'000'000LL;
+    static constexpr int64_t  kOfficeCapUjPerMk       = 2'500'000LL;
+    static constexpr int64_t  kThermalLossMwPerMk     = 10LL;
+    static constexpr uint64_t kRackWearUjPerBp        = 500'000'000ULL;
+
+    void RefreshScenarioZeroRackPowerState() noexcept {
+        scenario_zero_rack_.thermal_throttled =
+            scenario_zero_rack_.active_ci_batch_running &&
+            (scenario_zero_rack_.office_ambient_temp_mk > kOfficeThrottleTempMk);
+        if (!scenario_zero_rack_.active_ci_batch_running) {
+            scenario_zero_rack_.rack_power_mw = kRackIdlePowerMw;
+        } else if (scenario_zero_rack_.thermal_throttled) {
+            scenario_zero_rack_.rack_power_mw = kRackThrottledCiPowerMw;
+        } else {
+            scenario_zero_rack_.rack_power_mw = kRackActiveCiPowerMw;
+        }
+    }
+
+    void StepScenarioZeroRackThermalLoop(uint32_t sim_dt_ms) noexcept {
+        if (sim_dt_ms == 0u) {
+            RefreshScenarioZeroRackPowerState();
+            return;
+        }
+
+        uint32_t rem_ms = sim_dt_ms;
+        while (rem_ms > 0u) {
+            const uint32_t step_ms = std::min(rem_ms, 1'000u);
+            rem_ms -= step_ms;
+
+            RefreshScenarioZeroRackPowerState();
+
+            const uint64_t step_draw_uj =
+                static_cast<uint64_t>(scenario_zero_rack_.rack_power_mw) * static_cast<uint64_t>(step_ms);
+            const uint32_t eff_recovery_bp =
+                std::clamp<uint32_t>(scenario_zero_rack_.hydronic_recovery_bp, 8'000u, 10'000u);
+            scenario_zero_rack_.hydronic_recovery_bp = eff_recovery_bp;
+
+            const uint64_t step_hydronic_uj = (step_draw_uj * static_cast<uint64_t>(eff_recovery_bp)) / 10'000ULL;
+            const uint64_t step_room_uj     = step_draw_uj - step_hydronic_uj;
+
+            scenario_zero_rack_.total_electrical_draw_uj   += step_draw_uj;
+            scenario_zero_rack_.hydronic_heat_recovered_uj += step_hydronic_uj;
+            scenario_zero_rack_.room_heat_rejected_uj      += step_room_uj;
+
+            const int64_t shower_excess_mk =
+                static_cast<int64_t>(scenario_zero_rack_.shower_preheat_temp_mk) - static_cast<int64_t>(kShowerBaselineTempMk);
+            const int64_t shower_loss_uj =
+                (shower_excess_mk > 0LL) ? (shower_excess_mk * kThermalLossMwPerMk * static_cast<int64_t>(step_ms)) : 0LL;
+            scenario_zero_shower_energy_rem_uj_ += static_cast<int64_t>(step_hydronic_uj) - shower_loss_uj;
+            const int64_t d_shower_mk = scenario_zero_shower_energy_rem_uj_ / kShowerCapUjPerMk;
+            if (d_shower_mk != 0LL) {
+                scenario_zero_shower_energy_rem_uj_ -= d_shower_mk * kShowerCapUjPerMk;
+                const int64_t next_shower_mk = std::clamp<int64_t>(
+                    static_cast<int64_t>(scenario_zero_rack_.shower_preheat_temp_mk) + d_shower_mk,
+                    static_cast<int64_t>(kShowerBaselineTempMk),
+                    static_cast<int64_t>(kShowerMaxTempMk)
+                );
+                scenario_zero_rack_.shower_preheat_temp_mk = static_cast<uint32_t>(next_shower_mk);
+                if (next_shower_mk == static_cast<int64_t>(kShowerMaxTempMk) && scenario_zero_shower_energy_rem_uj_ > 0LL) {
+                    scenario_zero_shower_energy_rem_uj_ = 0LL;
+                }
+            }
+
+            const int64_t office_excess_mk =
+                static_cast<int64_t>(scenario_zero_rack_.office_ambient_temp_mk) - static_cast<int64_t>(kOfficeBaselineTempMk);
+            const int64_t office_loss_uj =
+                (office_excess_mk > 0LL) ? (office_excess_mk * kThermalLossMwPerMk * static_cast<int64_t>(step_ms)) : 0LL;
+            scenario_zero_office_energy_rem_uj_ += static_cast<int64_t>(step_room_uj) - office_loss_uj;
+            const int64_t d_office_mk = scenario_zero_office_energy_rem_uj_ / kOfficeCapUjPerMk;
+            if (d_office_mk != 0LL) {
+                scenario_zero_office_energy_rem_uj_ -= d_office_mk * kOfficeCapUjPerMk;
+                const int64_t next_office_mk = std::clamp<int64_t>(
+                    static_cast<int64_t>(scenario_zero_rack_.office_ambient_temp_mk) + d_office_mk,
+                    static_cast<int64_t>(kOfficeBaselineTempMk),
+                    static_cast<int64_t>(kOfficeMaxTempMk)
+                );
+                scenario_zero_rack_.office_ambient_temp_mk = static_cast<uint32_t>(next_office_mk);
+            }
+
+            scenario_zero_wear_rem_uj_ += step_draw_uj;
+            const uint64_t d_wear_bp = scenario_zero_wear_rem_uj_ / kRackWearUjPerBp;
+            if (d_wear_bp > 0ULL) {
+                scenario_zero_wear_rem_uj_ %= kRackWearUjPerBp;
+                const uint64_t next_wear = static_cast<uint64_t>(scenario_zero_rack_.wear_accum_bp) + d_wear_bp;
+                scenario_zero_rack_.wear_accum_bp = static_cast<uint32_t>(std::min<uint64_t>(next_wear, 10'000ULL));
+            }
+
+            RefreshScenarioZeroRackPowerState();
+        }
+    }
+
+    void SetScenarioZeroCiBatchActiveForTest(bool active) noexcept {
+        scenario_zero_rack_.active_ci_batch_running = active;
+        RefreshScenarioZeroRackPowerState();
+    }
+
+    void SetScenarioZeroOfficeTempMkForTest(uint32_t temp_mk) noexcept {
+        scenario_zero_rack_.office_ambient_temp_mk = std::clamp<uint32_t>(temp_mk, kOfficeBaselineTempMk, kOfficeMaxTempMk);
+        scenario_zero_office_energy_rem_uj_        = 0LL;
+        RefreshScenarioZeroRackPowerState();
+    }
+
+    void StepScenarioZeroRackForTest(uint32_t sim_dt_ms) noexcept {
+        StepScenarioZeroRackThermalLoop(sim_dt_ms);
+    }
+
+    [[nodiscard]] const ScenarioZeroRackState& ScenarioZeroRackTelemetry() const noexcept {
+        return scenario_zero_rack_;
     }
 
 private:
@@ -2090,7 +2224,10 @@ private:
             AdvanceAgentAlongPath(steward_pos_, autonomy_walk_path_, autonomy_walk_cursor_, sim_dt_ms, kNominalWalkSpeedBp);
         }
 
-        // 4. Step autonomous heritage pasture chickens once a poultry coop entity exists
+        // 4. Step Scenario Zero L1/L2 server rack thermal-hydronic conservation loop (zero heap allocation)
+        StepScenarioZeroRackThermalLoop(sim_dt_ms);
+
+        // 5. Step autonomous heritage pasture chickens once a poultry coop entity exists
         StepPastureChickens(sim_dt_ms);
 
         // 5. Emergency warp brake if physiological reserves drop critically while at >= 5x warp
@@ -2931,7 +3068,13 @@ private:
             inner_thought_               = "Shared a warm bowl at the oak table — feeling steady and restored.";
         } else if (aff_id == "aff.take_warm_shower") {
             steward_drives_.leisure_bp = std::min(kDriveMaxBp, steward_drives_.leisure_bp + 1500u);
-            inner_thought_             = "Hot hydronic shower washed off the woodshop sawdust.";
+            if (scenario_zero_rack_.shower_preheat_temp_mk > kShowerBaselineTempMk + 3'000u) {
+                const uint32_t excess_mk = scenario_zero_rack_.shower_preheat_temp_mk - kShowerBaselineTempMk;
+                scenario_zero_rack_.shower_preheat_temp_mk -= excess_mk / 3u;
+                inner_thought_ = "Hot hydronic shower preheated by Node 0 compute heat washed off the woodshop sawdust.";
+            } else {
+                inner_thought_ = "Hot hydronic shower washed off the woodshop sawdust.";
+            }
         } else if (aff_id == "aff.decompress_living_room") {
             steward_drives_.leisure_bp = std::min(kDriveMaxBp, steward_drives_.leisure_bp + 2800u);
             inner_thought_             = "Unwound on the linen couch listening to warm vinyl acoustics.";
@@ -3629,6 +3772,15 @@ private:
                 active_val,
                 static_cast<uint16_t>(std::clamp<int64_t>(act_id, 0, 65535))
             );
+        } else if (cmd_type == "set_scenario_zero_ci_batch") {
+            bool active_val = false;
+            if (!json_util::ReadBool(cmd_json, "active", active_val)) {
+                (void)json_util::ReadBool(cmd_json, "running", active_val);
+            }
+            SetScenarioZeroCiBatchActiveForTest(active_val);
+            inner_thought_ = scenario_zero_rack_.active_ci_batch_running
+                ? "Node 0 rack started deterministic CI verification — routing 82% of waste heat to the bathroom shower buffer."
+                : "Node 0 rack returned to calm 120 W ambient housekeeping.";
         } else if (cmd_type == "sync_bpmn_tokens") {
             std::string synced_cultivar_id;
             if (json_util::ReadString(cmd_json, "cultivar_id", synced_cultivar_id) ||
@@ -3873,6 +4025,18 @@ private:
             << "\"coop_built\":" << (coop.is_alive() ? "true" : "false") << ","
             << "\"hen_count\":" << hens_.size() << ","
             << "\"eggs_in_nest\":" << coop_eggs
+            << "},"
+            << "\"scenario_zero_rack\":{"
+            << "\"active_ci_batch_running\":" << (scenario_zero_rack_.active_ci_batch_running ? "true" : "false") << ","
+            << "\"rack_power_mw\":" << scenario_zero_rack_.rack_power_mw << ","
+            << "\"total_electrical_draw_uj\":" << scenario_zero_rack_.total_electrical_draw_uj << ","
+            << "\"hydronic_heat_recovered_uj\":" << scenario_zero_rack_.hydronic_heat_recovered_uj << ","
+            << "\"room_heat_rejected_uj\":" << scenario_zero_rack_.room_heat_rejected_uj << ","
+            << "\"hydronic_recovery_bp\":" << scenario_zero_rack_.hydronic_recovery_bp << ","
+            << "\"shower_preheat_temp_mk\":" << scenario_zero_rack_.shower_preheat_temp_mk << ","
+            << "\"office_ambient_temp_mk\":" << scenario_zero_rack_.office_ambient_temp_mk << ","
+            << "\"thermal_throttled\":" << (scenario_zero_rack_.thermal_throttled ? "true" : "false") << ","
+            << "\"wear_accum_bp\":" << scenario_zero_rack_.wear_accum_bp
             << "}";
 
         if (!pending_inspection_report_json_.empty()) {
@@ -3940,6 +4104,10 @@ private:
     ai::SocraticResolutionOutcome                        last_socratic_outcome_{};
     ai::SocraticResolutionOutcome                        last_hen_socratic_outcome_{};
     oasis::uhai::SpatialIntentPayload                    last_dispatched_spatial_intent_{};
+    ScenarioZeroRackState                                scenario_zero_rack_{};
+    int64_t                                              scenario_zero_shower_energy_rem_uj_{0LL};
+    int64_t                                              scenario_zero_office_energy_rem_uj_{0LL};
+    uint64_t                                             scenario_zero_wear_rem_uj_{0ULL};
     uint64_t                                             socratic_rng_state_{0x50C2A71C01D04021ULL};
     uint64_t                                             tick_count_{0ULL};
     uint64_t                                             next_entity_uid_{100ULL};
@@ -3964,6 +4132,7 @@ private:
     std::string                                          inner_thought_{};
     std::string                                          last_completed_l4_task_id_{};
     std::string                                          pending_inspection_report_json_{};
+    [[maybe_unused]] std::uintptr_t                      abi_ptr_parity_pad_{0u}; // Ensures 0 mod 8 size on both 64-bit native and 32-bit wasm32
 
     // 3. 4-byte aligned spatial & input fields + explicit tail padding
     glm::vec3                steward_pos_{12.0f, 1.0f, 6.0f};

@@ -879,3 +879,88 @@ TEST_CASE("Tier 6 (SS-EP6-006): GatewaySecurityConfig, L2-L5/L7 Read-Only Hood &
     }
 }
 
+TEST_CASE("Sprint 25: Scenario Zero Forge Studio L6 Frame, Semantic Diffs, 405 Guards & Intent Lifecycle", "[s25][gateway][scenario-zero]") {
+    GatewayServer server("/test_uhai_gateway_sprint25_scenario_zero");
+
+    SECTION("GET /api/v1/l6/frame?lens=... serves JSON-LD Nutrition Label & fixed 256 MiB WASM cap") {
+        HttpRequest req_sz{"GET", "/api/v1/l6/frame", "lens=scenario-zero", "HTTP/1.1", {}, ""};
+        HttpResponse res_sz = server.HandleRequest(req_sz);
+        REQUIRE(res_sz.status_code == 200);
+        REQUIRE(res_sz.body.find("\"@context\": \"https://w3id.org/collective/v1/\"") != std::string::npos);
+        REQUIRE(res_sz.body.find("\"lens\": \"scenario-zero\"") != std::string::npos);
+        REQUIRE(res_sz.body.find("\"read_only\": true") != std::string::npos);
+        REQUIRE(res_sz.body.find("\"max_wasm_linear_memory_bytes\": 268435456") != std::string::npos);
+        REQUIRE(res_sz.body.find("\"zero_float_l2_l5\": true") != std::string::npos);
+        REQUIRE(res_sz.body.find("\"telemetry_opt_out\": true") != std::string::npos);
+        REQUIRE(res_sz.body.find("\"drm_free\": true") != std::string::npos);
+
+        HttpRequest req_pantry{"GET", "/api/v1/l6/frame", "lens=pantry", "HTTP/1.1", {}, ""};
+        HttpResponse res_pantry = server.HandleRequest(req_pantry);
+        REQUIRE(res_pantry.status_code == 200);
+        REQUIRE(res_pantry.body.find("\"lens\": \"pantry\"") != std::string::npos);
+        REQUIRE(res_pantry.body.find("\"domain\": \"perishable_biological_larder\"") != std::string::npos);
+    }
+
+    SECTION("POST/PUT/DELETE/PATCH on read-only /api/v1/l6/frame & /api/v1/l6/semantic_diffs return 405") {
+        const std::vector<std::string> mutating = {"POST", "PUT", "DELETE", "PATCH"};
+        for (const auto& method : mutating) {
+            for (const auto& path : {"/api/v1/l6/frame", "/api/v1/l6/semantic_diffs"}) {
+                HttpRequest req{method, path, "", "HTTP/1.1", {}, "{\"mutate\": true}"};
+                HttpResponse res = server.HandleRequest(req);
+                REQUIRE(res.status_code == 405);
+                REQUIRE(res.headers.at("Allow") == "GET, OPTIONS");
+                REQUIRE(res.body.find("L6_READ_MODEL_IS_READ_ONLY") != std::string::npos);
+            }
+        }
+    }
+
+    SECTION("POST /api/l6/v1/intent drives Khronos Phase 1->6, Substrate Drift wakeup, Ratify & Tier-3 Cascade") {
+        // 1. Advance Khronos Phases 1 -> 2 -> 3 -> 4 -> 5 -> 6 (DORMANT_EQUILIBRIUM)
+        for (int p = 2; p <= 6; ++p) {
+            HttpRequest adv{"POST", "/api/l6/v1/intent", "", "HTTP/1.1", {},
+                            "{\"action\": \"scenario_zero_advance_phase\", \"payload\": {\"target_phase\": " +
+                                std::to_string(p) + "}}"};
+            HttpResponse adv_res = server.HandleRequest(adv);
+            REQUIRE(adv_res.status_code == 200);
+        }
+
+        HttpRequest sz_get1{"GET", "/api/l6/v1/scenario-zero", "", "HTTP/1.1", {}, ""};
+        HttpResponse sz_res1 = server.HandleRequest(sz_get1);
+        REQUIRE(sz_res1.status_code == 200);
+        REQUIRE(sz_res1.body.find("\"khronos_phase\": 6") != std::string::npos);
+        REQUIRE(sz_res1.body.find("\"dormant_equilibrium\": true") != std::string::npos);
+        REQUIRE(sz_res1.body.find("\"manifest_cid\": \"cid:sha256:") != std::string::npos);
+
+        // 2. Trigger Substrate Drift -> wakes from dormancy and populates /api/v1/l6/semantic_diffs
+        HttpRequest drift_req{"POST", "/api/l6/v1/intent", "", "HTTP/1.1", {},
+                              "{\"action\": \"scenario_zero_trigger_substrate_drift\", \"substrate_uri\": \"urn:collective:substrate:webgpu-abi-v2\"}"};
+        REQUIRE(server.HandleRequest(drift_req).status_code == 200);
+
+        HttpRequest diffs_get1{"GET", "/api/v1/l6/semantic_diffs", "", "HTTP/1.1", {}, ""};
+        HttpResponse diffs_res1 = server.HandleRequest(diffs_get1);
+        REQUIRE(diffs_res1.status_code == 200);
+        REQUIRE(diffs_res1.body.find("\"unresolved_count\": 1") != std::string::npos);
+        REQUIRE(diffs_res1.body.find("SUBSTRATE_DRIFT_ADAPTER_REQUIRED") != std::string::npos);
+        REQUIRE(diffs_res1.body.find("cid:anon:l5-kmsd-substrate-drift") != std::string::npos);
+
+        // 3. Ratify adapter -> resolves diff & returns cleanly to DORMANT_EQUILIBRIUM
+        HttpRequest ratify_req{"POST", "/api/l6/v1/intent", "", "HTTP/1.1", {},
+                               "{\"action\": \"scenario_zero_ratify_adapter\", \"adapter_cid\": \"cid:adapter:wgpu-v2-compat\"}"};
+        REQUIRE(server.HandleRequest(ratify_req).status_code == 200);
+
+        HttpResponse sz_res2 = server.HandleRequest(sz_get1);
+        REQUIRE(sz_res2.body.find("\"dormant_equilibrium\": true") != std::string::npos);
+        REQUIRE(sz_res2.body.find("\"substrate_drift_active\": false") != std::string::npos);
+
+        // 4. Evaluate Tier-3 Hard-Block BPMN cascade -> emits TRUE_CONSTRAINT_HARD_BLOCK diff & anonymous L4 lease
+        HttpRequest cascade_req{"POST", "/api/l6/v1/intent", "", "HTTP/1.1", {},
+                                "{\"action\": \"scenario_zero_evaluate_cascade\", \"payload\": {\"activity_id\": \"wf.sub.autoclave_sterilize\", \"required_capability\": \"sterile.autoclave_121c\", \"requires_sterile_autoclave\": true, \"has_sterile_autoclave\": false}}"};
+        REQUIRE(server.HandleRequest(cascade_req).status_code == 200);
+
+        HttpResponse diffs_res2 = server.HandleRequest(diffs_get1);
+        REQUIRE(diffs_res2.status_code == 200);
+        REQUIRE(diffs_res2.body.find("TRUE_CONSTRAINT_HARD_BLOCK") != std::string::npos);
+        REQUIRE(diffs_res2.body.find("cid:anon:l4-execd-bom-lease") != std::string::npos);
+    }
+}
+

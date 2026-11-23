@@ -13,6 +13,18 @@
 #include <type_traits>
 #include <vector>
 
+#if __has_include("../daemons/col-execd/execd_self_host.hpp")
+#include "../daemons/col-execd/execd_self_host.hpp"
+#elif __has_include("daemons/col-execd/execd_self_host.hpp")
+#include "daemons/col-execd/execd_self_host.hpp"
+#endif
+
+#if __has_include("../daemons/col-kmsd/kms_assimilation.hpp")
+#include "../daemons/col-kmsd/kms_assimilation.hpp"
+#elif __has_include("daemons/col-kmsd/kms_assimilation.hpp")
+#include "daemons/col-kmsd/kms_assimilation.hpp"
+#endif
+
 namespace oasis::stack {
 
 // ============================================================================
@@ -1186,6 +1198,7 @@ public:
         InitializeCanonicalNeeds();
         TryEnrichNeedsFromJsonLd(jsonld_hint_path);
         InitializeGenesisDecisionsAndWorkflows();
+        InitializeScenarioZeroSoftwareIdentity();
         EvaluateBpmnTokensAndDependencies();
         RefreshL4AutomationModalities();
         RefreshClusterNodeSummaries();
@@ -1252,6 +1265,245 @@ public:
     [[nodiscard]] const std::vector<CultivarWorkflowSpec>& GetAvailableCultivars() const noexcept { return cultivars_; }
     [[nodiscard]] bool IsExternalR1SwarmEnabled() const noexcept { return external_r1_swarm_enabled_ != 0U; }
     [[nodiscard]] uint8_t StewardAgronomySkillTier() const noexcept { return steward_agronomy_skill_tier_; }
+
+    // ------------------------------------------------------------------------
+    // Sprint 25 — Scenario Zero Software Identity, 3-Tier Cascade & Voice State
+    // ------------------------------------------------------------------------
+
+    [[nodiscard]] const oasis::daemons::execd::ZeroSoftwareLifecycleState& ScenarioZeroLifecycle() const noexcept {
+        return sz_lifecycle_;
+    }
+
+    [[nodiscard]] oasis::daemons::execd::ZeroSoftwareLifecycleState& MutableScenarioZeroLifecycle() noexcept {
+        return sz_lifecycle_;
+    }
+
+    [[nodiscard]] const std::vector<collective::l5::NodeMemberVoiceStateV50>& ScenarioZeroVoiceMembers() const noexcept {
+        return sz_voice_members_;
+    }
+
+    [[nodiscard]] std::vector<collective::l5::NodeMemberVoiceStateV50>& MutableScenarioZeroVoiceMembers() noexcept {
+        return sz_voice_members_;
+    }
+
+    [[nodiscard]] const collective::l5::SubstrateDriftAlert& ScenarioZeroDriftAlert() const noexcept {
+        return sz_drift_alert_;
+    }
+
+    [[nodiscard]] const oasis::daemons::execd::BpmnCascadeAdaptationResult& LastScenarioZeroCascade() const noexcept {
+        return sz_last_cascade_;
+    }
+
+    [[nodiscard]] std::vector<oasis::uhai::UpwardYieldPacket> TakeScenarioZeroPendingYields() {
+        std::vector<oasis::uhai::UpwardYieldPacket> out = std::move(sz_pending_yields_);
+        sz_pending_yields_.clear();
+        return out;
+    }
+
+    [[nodiscard]] bool ScenarioZeroAdvancePhase(uint8_t requested_phase = 0U) {
+        using Phase = oasis::daemons::execd::KhronosLifecyclePhase;
+        Phase target = Phase::PHASE_2_DETOX_SBOM_BUILD;
+        if (requested_phase == 0U) {
+            const uint8_t cur = static_cast<uint8_t>(sz_lifecycle_.current_phase);
+            if (cur < static_cast<uint8_t>(Phase::DORMANT_EQUILIBRIUM)) {
+                target = static_cast<Phase>(cur + 1U);
+            } else {
+                target = Phase::DORMANT_EQUILIBRIUM;
+            }
+        } else {
+            if (requested_phase < 1U || requested_phase > 6U) {
+                sz_lifecycle_.last_gate_error = "Invalid Khronos target phase";
+                return false;
+            }
+            target = static_cast<Phase>(requested_phase);
+        }
+
+        const bool ok = sz_lifecycle_.AdvanceKhronosPhase(target);
+        sz_lifecycle_.working_group_member_count = sz_voice_members_.size();
+        if (ok && target == Phase::DORMANT_EQUILIBRIUM) {
+            for (auto& m : sz_voice_members_) {
+                m.dormant_equilibrium = true;
+                m.active_in_working_group = false;
+            }
+        }
+        return ok;
+    }
+
+    [[nodiscard]] bool ScenarioZeroTriggerSubstrateDrift(
+        std::string_view substrate_uri = {},
+        std::string_view summary = {}) {
+        oasis::uhai::UpwardYieldPacket yield_pkt{};
+        const uint64_t next_id = static_cast<uint64_t>(sz_lifecycle_.semantic_diffs.size()) + 1ULL;
+        sz_drift_alert_ = collective::l5::TriggerSubstrateDrift(
+            sz_voice_members_,
+            substrate_uri.empty() ? std::string_view("urn:collective:substrate:browser-wgpu-abi") : substrate_uri,
+            summary.empty() ? std::string_view("Substrate Drift detected: thin declarative host adapter required") : summary,
+            current_tick_,
+            next_id,
+            &yield_pkt);
+        sz_lifecycle_.substrate_drift_active = true;
+        sz_lifecycle_.dormant_equilibrium = false;
+        sz_lifecycle_.working_group_member_count = sz_voice_members_.size();
+
+        oasis::daemons::execd::SemanticDiffRecord diff{};
+        diff.diff_id = next_id;
+        diff.emitted_tick = current_tick_;
+        diff.yield_reason = oasis::uhai::YieldReason::SUBSTRATE_DRIFT_ADAPTER_REQUIRED;
+        diff.cascade_tier = 3U;
+        diff.resolved = false;
+        diff.source_daemon = "col-kmsd";
+        diff.affected_uri = sz_drift_alert_.substrate_uri;
+        diff.reason_code = "SUBSTRATE_DRIFT_ADAPTER_REQUIRED";
+        diff.summary = sz_drift_alert_.summary;
+        diff.anonymous_lease_cid = sz_drift_alert_.anonymous_lease_cid;
+        sz_lifecycle_.semantic_diffs.push_back(diff);
+        sz_pending_yields_.push_back(yield_pkt);
+        return true;
+    }
+
+    [[nodiscard]] bool ScenarioZeroRatifyAdapter(std::string_view adapter_cid = {}) {
+        const std::string resolved_cid = adapter_cid.empty()
+            ? std::string("cid:adapter:declarative-wgpu-compat-v1")
+            : std::string(adapter_cid);
+        if (sz_drift_alert_.drift_active) {
+            if (!collective::l5::RatifySubstrateDriftAdapter(
+                    sz_drift_alert_, sz_voice_members_, resolved_cid, 1500U, true)) {
+                return false;
+            }
+        } else {
+            sz_drift_alert_.adapter_cid = resolved_cid;
+            sz_drift_alert_.adapter_ratified = true;
+            sz_drift_alert_.drift_active = false;
+            sz_drift_alert_.equilibrium_status = collective::l5::DormantEquilibriumStatus::DORMANT_TEX_ASYMPTOTE;
+            for (auto& m : sz_voice_members_) {
+                m.dormant_equilibrium = true;
+                m.active_in_working_group = false;
+            }
+        }
+        for (auto& d : sz_lifecycle_.semantic_diffs) {
+            if (!d.resolved && d.yield_reason == oasis::uhai::YieldReason::SUBSTRATE_DRIFT_ADAPTER_REQUIRED) {
+                d.resolved = true;
+                d.adapter_cid = resolved_cid;
+            }
+        }
+        sz_lifecycle_.substrate_drift_active = false;
+        sz_lifecycle_.dormant_equilibrium = true;
+        sz_lifecycle_.current_phase = oasis::daemons::execd::KhronosLifecyclePhase::DORMANT_EQUILIBRIUM;
+        return true;
+    }
+
+    [[nodiscard]] oasis::daemons::execd::BpmnCascadeAdaptationResult ScenarioZeroEvaluateCascade(
+        const oasis::daemons::execd::WorkflowHardwareRequirement& req,
+        const oasis::daemons::execd::LocalHardwareTwinCapabilities& hw) {
+        oasis::uhai::UpwardYieldPacket yield_pkt{};
+        const uint64_t next_id = static_cast<uint64_t>(sz_lifecycle_.semantic_diffs.size()) + 1ULL;
+        sz_last_cascade_ = oasis::daemons::execd::EvaluateBpmnHardwareCascadeV50(req, hw, &yield_pkt, next_id);
+        if (sz_last_cascade_.semantic_diff_emitted) {
+            sz_last_cascade_.semantic_diff.emitted_tick = current_tick_;
+            sz_lifecycle_.semantic_diffs.push_back(sz_last_cascade_.semantic_diff);
+        }
+        if (sz_last_cascade_.upward_yield_emitted) {
+            sz_pending_yields_.push_back(yield_pkt);
+        }
+        return sz_last_cascade_;
+    }
+
+    [[nodiscard]] std::string SerializeL6FrameJson(std::string_view lens = "scenario-zero") const {
+        const std::string lens_str = lens.empty() ? std::string("scenario-zero") : std::string(lens);
+        const char* domain = "sovereign_semantic_lens";
+        if (lens_str == "pantry") domain = "perishable_biological_larder";
+        else if (lens_str == "workshop") domain = "durable_tool_custody";
+        else if (lens_str == "bakery") domain = "hearth_nutrition_and_thermal";
+        else if (lens_str == "scenario-zero") domain = "self_hosting_and_genesis";
+        else if (lens_str == "envelope") domain = "enveloping_partition_lease";
+
+        size_t open_diffs = 0U;
+        for (const auto& d : sz_lifecycle_.semantic_diffs) {
+            if (!d.resolved) {
+                ++open_diffs;
+            }
+        }
+
+        std::ostringstream oss;
+        oss << "{\n"
+            << "  \"@context\": \"https://w3id.org/collective/v1/\",\n"
+            << "  \"layer\": 6,\n"
+            << "  \"read_only\": true,\n"
+            << "  \"lens\": \"" << json_util::Escape(lens_str) << "\",\n"
+            << "  \"domain\": \"" << domain << "\",\n"
+            << "  \"qudt_si_core\": true,\n"
+            << "  \"si_exergy_unit\": \"1e12_uj_per_mj\",\n";
+        AppendScenarioZeroCoreFieldsJson(oss, 2U);
+        oss << ",\n"
+            << "  \"unresolved_semantic_diffs\": " << open_diffs << ",\n"
+            << "  \"last_cascade_tier\": " << static_cast<uint32_t>(sz_last_cascade_.tier) << ",\n"
+            << "  \"last_cascade_feasible\": " << (sz_last_cascade_.feasible ? "true" : "false") << ",\n"
+            << "  \"nutrition_label\": ";
+        AppendAppCapabilityManifestJson(oss, 2U);
+        oss << ",\n"
+            << "  \"app_capability_manifest\": ";
+        AppendAppCapabilityManifestJson(oss, 2U);
+        oss << "\n"
+            << "}\n";
+        return oss.str();
+    }
+
+    [[nodiscard]] std::string SerializeSemanticDiffsJson() const {
+        size_t unresolved = 0U;
+        for (const auto& d : sz_lifecycle_.semantic_diffs) {
+            if (!d.resolved) {
+                ++unresolved;
+            }
+        }
+        std::ostringstream oss;
+        oss << "{\n"
+            << "  \"layer\": 6,\n"
+            << "  \"endpoint\": \"/api/v1/l6/semantic_diffs\",\n"
+            << "  \"count\": " << sz_lifecycle_.semantic_diffs.size() << ",\n"
+            << "  \"unresolved_count\": " << unresolved << ",\n"
+            << "  \"substrate_drift_active\": " << (sz_lifecycle_.substrate_drift_active ? "true" : "false") << ",\n"
+            << "  \"semantic_diffs\": ";
+        AppendSemanticDiffArrayJson(oss, 2U);
+        oss << "\n"
+            << "}\n";
+        return oss.str();
+    }
+
+    [[nodiscard]] std::string SerializeScenarioZeroLensJson(
+        size_t pending_yield_count = 0U,
+        size_t submitted_intents_total = 0U) const {
+        std::ostringstream oss;
+        oss << "{\n"
+            << "  \"layer\": 6,\n"
+            << "  \"lens\": \"scenario-zero\",\n"
+            << "  \"domain\": \"self_hosting_and_genesis\",\n"
+            << "  \"endpoint\": \"/api/l6/v1/scenario-zero\",\n"
+            << "  \"read_only\": false,\n"
+            << "  \"qudt_si_core\": true,\n"
+            << "  \"si_exergy_unit\": \"1e12_uj_per_mj\",\n"
+            << "  \"u_turn_path\": \"Human -> L6 -> L5 -> L4 -> [upward-yield] -> L5 -> L6 -> L7\",\n"
+            << "  \"pending_yield_count\": " << pending_yield_count << ",\n"
+            << "  \"submitted_intents_total\": " << submitted_intents_total << ",\n"
+            << "  \"total_exergy_accounted_uj\": " << ledger_.total_exergy_accounted_uj << ",\n";
+        AppendScenarioZeroCoreFieldsJson(oss, 2U);
+        oss << ",\n"
+            << "  \"app_capability_manifest\": ";
+        AppendAppCapabilityManifestJson(oss, 2U);
+        oss << ",\n"
+            << "  \"semantic_diffs\": ";
+        AppendSemanticDiffArrayJson(oss, 2U);
+        oss << ",\n"
+            << "  \"last_cascade\": {\n"
+            << "    \"tier\": " << static_cast<uint32_t>(sz_last_cascade_.tier) << ",\n"
+            << "    \"feasible\": " << (sz_last_cascade_.feasible ? "true" : "false") << ",\n"
+            << "    \"scaling_factor_k\": " << sz_last_cascade_.scaling_factor_k << ",\n"
+            << "    \"scaled_ramp_duration_ms\": " << sz_last_cascade_.scaled_ramp_duration_ms << ",\n"
+            << "    \"original_activity_id\": \"" << json_util::Escape(sz_last_cascade_.original_activity_id) << "\",\n"
+            << "    \"adapted_activity_id\": \"" << json_util::Escape(sz_last_cascade_.adapted_activity_id) << "\"\n"
+            << "  }\n"
+            << "}\n";
+        return oss.str();
+    }
 
     [[nodiscard]] uint8_t EffectiveGardenSkillTier() const noexcept {
         if (l2_telemetry_.IsRegisterOnline("soil_probe_v1")) {
@@ -3259,6 +3511,65 @@ public:
             return SerializeFullNodeSnapshotJson();
         }
 
+        if (resolved_action == "scenario_zero_advance_phase") {
+            const uint8_t target_phase = static_cast<uint8_t>(json_util::ExtractUint64(args, "target_phase", 0ULL));
+            const bool ok = ScenarioZeroAdvancePhase(target_phase);
+            last_command_status_ = ok ? "OK" : "KHRONOS_GATE_BLOCKED";
+            return SerializeFullNodeSnapshotJson();
+        }
+
+        if (resolved_action == "scenario_zero_trigger_substrate_drift") {
+            const std::string uri = json_util::ExtractString(
+                args, "substrate_uri", "urn:collective:substrate:browser-wgpu-abi");
+            const std::string summary = json_util::ExtractString(
+                args, "summary", "Substrate Drift detected: thin declarative host adapter required");
+            (void)ScenarioZeroTriggerSubstrateDrift(uri, summary);
+            last_command_status_ = "OK";
+            return SerializeFullNodeSnapshotJson();
+        }
+
+        if (resolved_action == "scenario_zero_ratify_adapter") {
+            const std::string adapter_cid = json_util::ExtractString(
+                args, "adapter_cid", "cid:adapter:declarative-wgpu-compat-v1");
+            const bool ok = ScenarioZeroRatifyAdapter(adapter_cid);
+            last_command_status_ = ok ? "OK" : "ADAPTER_RATIFICATION_REJECTED";
+            return SerializeFullNodeSnapshotJson();
+        }
+
+        if (resolved_action == "scenario_zero_evaluate_cascade") {
+            oasis::daemons::execd::WorkflowHardwareRequirement req{};
+            req.workflow_token_id = json_util::ExtractUint64(args, "workflow_token_id", current_tick_);
+            req.workflow_id = json_util::ExtractString(args, "workflow_id", "wf.scenario_zero.forge");
+            req.activity_id = json_util::ExtractString(args, "activity_id", "wf.sub.griddle_sear");
+            req.required_capability = json_util::ExtractString(args, "required_capability", "thermal.contact_searing");
+            req.preferred_macro_substitute = json_util::ExtractString(args, "preferred_macro_substitute");
+            req.base_ramp_duration_ms = json_util::ExtractUint64(args, "base_ramp_duration_ms", 10000ULL);
+            req.required_thermal_power_mw = json_util::ExtractInt64(args, "required_thermal_power_mw", 2400000LL);
+            req.required_target_temp_mk = json_util::ExtractInt64(args, "required_target_temp_mk", 473150LL);
+            req.required_working_volume_ml = json_util::ExtractInt64(args, "required_working_volume_ml", 20000LL);
+            req.required_exergy_uj = json_util::ExtractInt64(args, "required_exergy_uj", 3600000000000LL);
+            req.requires_sterile_autoclave = json_util::ExtractBool(args, "requires_sterile_autoclave", false);
+            req.allows_macro_substitution = json_util::ExtractBool(args, "allows_macro_substitution", true);
+
+            oasis::daemons::execd::LocalHardwareTwinCapabilities hw{};
+            hw.node_id = json_util::ExtractString(args, "node_id", "node-01:hearth");
+            hw.available_primary_capability = json_util::ExtractString(
+                args, "available_primary_capability", "thermal.convection_baking");
+            hw.available_fallback_macro = json_util::ExtractString(
+                args, "available_fallback_macro", "wf.sub.convection_roast");
+            hw.available_thermal_power_mw = json_util::ExtractInt64(args, "available_thermal_power_mw", 1200000LL);
+            hw.max_achievable_temp_mk = json_util::ExtractInt64(args, "max_achievable_temp_mk", 523150LL);
+            hw.max_working_volume_ml = json_util::ExtractInt64(args, "max_working_volume_ml", 40000LL);
+            hw.available_exergy_uj = json_util::ExtractInt64(args, "available_exergy_uj", 10000000000000LL);
+            hw.has_griddle_surface = json_util::ExtractBool(args, "has_griddle_surface", false);
+            hw.has_convection_oven = json_util::ExtractBool(args, "has_convection_oven", true);
+            hw.has_sterile_autoclave = json_util::ExtractBool(args, "has_sterile_autoclave", false);
+
+            const auto res = ScenarioZeroEvaluateCascade(req, hw);
+            last_command_status_ = res.feasible ? "OK" : "TRUE_CONSTRAINT_HARD_BLOCK";
+            return SerializeFullNodeSnapshotJson();
+        }
+
         if (resolved_action == "reset_homestead_cluster" ||
             resolved_action == "reset_solo_new_player_start" ||
             resolved_action == "RESET_SOLO_NEW_PLAYER_START" ||
@@ -3761,6 +4072,13 @@ public:
                 << "    }";
         }
         oss << (green_amazon_catalog_.empty() ? "],\n" : "\n  ],\n")
+            << "  \"scenario_zero\": {\n";
+        AppendScenarioZeroCoreFieldsJson(oss, 4U);
+        oss << ",\n"
+            << "    \"app_capability_manifest\": ";
+        AppendAppCapabilityManifestJson(oss, 4U);
+        oss << "\n"
+            << "  },\n"
             << "  \"l7_legacy_bank\": ";
         AppendLegacyBankJson(oss, 2U);
         oss << ",\n"
@@ -3772,6 +4090,126 @@ public:
     }
 
 private:
+    void InitializeScenarioZeroSoftwareIdentity() {
+        sz_lifecycle_ = oasis::daemons::execd::ZeroSoftwareLifecycleState{};
+        sz_lifecycle_.current_phase = oasis::daemons::execd::KhronosLifecyclePhase::PHASE_1_GENESIS_COMMISSION;
+        sz_lifecycle_.commission_spec.project_id = "urn:collective:app:scenario-zero-forge-studio";
+        sz_lifecycle_.commission_spec.category =
+            oasis::daemons::execd::SoftwareAssetCategory::CONSTITUTIONAL_STACK_DAEMON;
+        sz_lifecycle_.commission_spec.contains_surveillance_telemetry = false;
+        sz_lifecycle_.commission_spec.contains_drm_lock_in = false;
+        sz_lifecycle_.commission_spec.contains_predatory_dark_patterns = false;
+        sz_lifecycle_.commission_spec.vetoed_by_studio_conscience = false;
+        sz_lifecycle_.commission_spec.total_sbom_dependencies = 12U;
+        sz_lifecycle_.commission_spec.vendored_and_detoxed_sbom_dependencies = 12U;
+
+        sz_lifecycle_.verification_report.category =
+            oasis::daemons::execd::SoftwareAssetCategory::CONSTITUTIONAL_STACK_DAEMON;
+        sz_lifecycle_.verification_report.builder_1_sha256 =
+            "b7a1e9c2f01234567890abcdef1234567890abcdef1234567890abcdef123456";
+        sz_lifecycle_.verification_report.builder_2_sha256 = sz_lifecycle_.verification_report.builder_1_sha256;
+        sz_lifecycle_.verification_report.builder_3_sha256 = sz_lifecycle_.verification_report.builder_1_sha256;
+        sz_lifecycle_.verification_report.external_network_calls_during_build = 0U;
+        sz_lifecycle_.verification_report.idle_ram_mib_on_salvaged_laptop = 192U;
+        sz_lifecycle_.verification_report.max_ram_budget_mib = 512U;
+        sz_lifecycle_.verification_report.exposes_sandboxed_mod_abi = true;
+        sz_lifecycle_.verification_report.floating_point_opcodes_detected = 0U;
+        sz_lifecycle_.verification_report.layer_skipping_imports_detected = 0U;
+        sz_lifecycle_.verification_report.oasis_shadow_soak_ticks = 12000U;
+        sz_lifecycle_.verification_report.unhandled_panics_or_deadlocks = 0U;
+        sz_lifecycle_.verification_report.human_steward_co_signed = true;
+        sz_lifecycle_.verification_report.ai_unsupervised_deploy_attempted = false;
+
+        sz_lifecycle_.agora_manifest.capability_manifest.max_wasm_linear_memory_bytes = 268435456ULL;
+        sz_lifecycle_.agora_manifest.capability_manifest.max_ram_budget_mib = 512U;
+        sz_lifecycle_.agora_manifest.capability_manifest.floating_point_opcodes_l2_l5 = 0U;
+        sz_lifecycle_.agora_manifest.capability_manifest.zero_float_l2_l5 = true;
+        sz_lifecycle_.agora_manifest.capability_manifest.telemetry_opt_out = true;
+        sz_lifecycle_.agora_manifest.capability_manifest.drm_free = true;
+        sz_lifecycle_.agora_manifest.capability_manifest.manifest_cid =
+            sz_lifecycle_.ComputeDeterministicManifestCid();
+
+        sz_voice_members_.clear();
+        collective::l5::NodeMemberVoiceStateV50 steward{};
+        steward.member_index = 0ULL;
+        steward.member_id = "steward-00";
+        steward.reputation_bp = 0U;
+        steward.half_life_days = 90U;
+        steward.active_in_working_group = true;
+        steward.has_validated_l6_demand_lease = true;
+        steward.has_completed_l4_bpmn = true;
+        sz_voice_members_.push_back(std::move(steward));
+        sz_lifecycle_.working_group_member_count = sz_voice_members_.size();
+
+        sz_drift_alert_ = collective::l5::SubstrateDriftAlert{};
+        sz_last_cascade_ = oasis::daemons::execd::BpmnCascadeAdaptationResult{};
+        sz_pending_yields_.clear();
+    }
+
+    void AppendAppCapabilityManifestJson(std::ostringstream& oss, size_t indent) const {
+        const std::string pad(indent, ' ');
+        const auto& m = sz_lifecycle_.agora_manifest.capability_manifest;
+        oss << "{\n"
+            << pad << "  \"@context\": \"" << json_util::Escape(m.context_uri) << "\",\n"
+            << pad << "  \"schema_version\": " << m.schema_version << ",\n"
+            << pad << "  \"app_id\": \"" << json_util::Escape(m.app_id) << "\",\n"
+            << pad << "  \"manifest_cid\": \"" << json_util::Escape(m.manifest_cid) << "\",\n"
+            << pad << "  \"license_spdx\": \"" << json_util::Escape(m.license_spdx) << "\",\n"
+            << pad << "  \"max_wasm_linear_memory_bytes\": " << m.max_wasm_linear_memory_bytes << ",\n"
+            << pad << "  \"max_ram_budget_mib\": " << m.max_ram_budget_mib << ",\n"
+            << pad << "  \"floating_point_opcodes_l2_l5\": " << m.floating_point_opcodes_l2_l5 << ",\n"
+            << pad << "  \"zero_float_l2_l5\": " << (m.zero_float_l2_l5 ? "true" : "false") << ",\n"
+            << pad << "  \"telemetry_opt_out\": " << (m.telemetry_opt_out ? "true" : "false") << ",\n"
+            << pad << "  \"drm_free\": " << (m.drm_free ? "true" : "false") << ",\n"
+            << pad << "  \"dark_pattern_free\": " << (m.dark_pattern_free ? "true" : "false") << ",\n"
+            << pad << "  \"zero_layer_skipping\": " << (m.zero_layer_skipping ? "true" : "false") << ",\n"
+            << pad << "  \"reproducible_3_node_verified\": " << (m.reproducible_3_node_verified ? "true" : "false") << ",\n"
+            << pad << "  \"hermetic_offline_first\": " << (m.hermetic_offline_first ? "true" : "false") << ",\n"
+            << pad << "  \"fork_freedom_granted\": " << (m.fork_freedom_granted ? "true" : "false") << "\n"
+            << pad << "}";
+    }
+
+    void AppendSemanticDiffArrayJson(std::ostringstream& oss, size_t indent) const {
+        const std::string pad(indent, ' ');
+        oss << "[";
+        for (size_t i = 0U; i < sz_lifecycle_.semantic_diffs.size(); ++i) {
+            const auto& d = sz_lifecycle_.semantic_diffs[i];
+            oss << (i == 0U ? "\n" : ",\n")
+                << pad << "  {\n"
+                << pad << "    \"diff_id\": " << d.diff_id << ",\n"
+                << pad << "    \"emitted_tick\": " << d.emitted_tick << ",\n"
+                << pad << "    \"tier\": " << static_cast<uint32_t>(d.cascade_tier) << ",\n"
+                << pad << "    \"cascade_tier\": " << static_cast<uint32_t>(d.cascade_tier) << ",\n"
+                << pad << "    \"yield_reason\": " << static_cast<uint32_t>(d.yield_reason) << ",\n"
+                << pad << "    \"reason\": \"" << json_util::Escape(d.reason_code) << "\",\n"
+                << pad << "    \"reason_code\": \"" << json_util::Escape(d.reason_code) << "\",\n"
+                << pad << "    \"source_daemon\": \"" << json_util::Escape(d.source_daemon) << "\",\n"
+                << pad << "    \"affected_uri\": \"" << json_util::Escape(d.affected_uri) << "\",\n"
+                << pad << "    \"summary\": \"" << json_util::Escape(d.summary) << "\",\n"
+                << pad << "    \"anonymous_lease_cid\": \"" << json_util::Escape(d.anonymous_lease_cid) << "\",\n"
+                << pad << "    \"adapter_cid\": \"" << json_util::Escape(d.adapter_cid) << "\",\n"
+                << pad << "    \"resolved\": " << (d.resolved ? "true" : "false") << "\n"
+                << pad << "  }";
+        }
+        oss << (sz_lifecycle_.semantic_diffs.empty() ? "]" : "\n" + pad + "]");
+    }
+
+    void AppendScenarioZeroCoreFieldsJson(std::ostringstream& oss, size_t indent) const {
+        const std::string pad(indent, ' ');
+        const uint32_t phase_num = static_cast<uint32_t>(sz_lifecycle_.current_phase);
+        oss << pad << "\"khronos_phase\": " << phase_num << ",\n"
+            << pad << "\"phase_index\": " << phase_num << ",\n"
+            << pad << "\"phase_name\": \"" << oasis::daemons::execd::KhronosPhaseName(sz_lifecycle_.current_phase) << "\",\n"
+            << pad << "\"dormant_equilibrium\": " << (sz_lifecycle_.dormant_equilibrium ? "true" : "false") << ",\n"
+            << pad << "\"substrate_drift_active\": " << (sz_lifecycle_.substrate_drift_active ? "true" : "false") << ",\n"
+            << pad << "\"fork_permitted\": " << (sz_lifecycle_.fork_permitted ? "true" : "false") << ",\n"
+            << pad << "\"working_group_members\": " << sz_lifecycle_.working_group_member_count << ",\n"
+            << pad << "\"working_group_member_count\": " << sz_lifecycle_.working_group_member_count << ",\n"
+            << pad << "\"active_canary_soak_ticks\": " << sz_lifecycle_.active_canary_soak_ticks << ",\n"
+            << pad << "\"manifest_cid\": \"" << json_util::Escape(sz_lifecycle_.agora_manifest.capability_manifest.manifest_cid) << "\",\n"
+            << pad << "\"last_gate_error\": \"" << json_util::Escape(sz_lifecycle_.last_gate_error) << "\"";
+    }
+
     void AppendLegacyBankJson(std::ostringstream& oss, size_t indent) const {
         const std::string pad(indent, ' ');
         const int64_t net_burn_cents = std::max<int64_t>(
@@ -6710,6 +7148,11 @@ private:
     uint8_t                                 steward_agronomy_skill_tier_{1U};
     uint8_t                                 require_explicit_plot_scope_{0U};
     [[maybe_unused]] uint8_t                pad_[4]{0U};
+    oasis::daemons::execd::ZeroSoftwareLifecycleState               sz_lifecycle_{};
+    collective::l5::SubstrateDriftAlert                             sz_drift_alert_{};
+    std::vector<collective::l5::NodeMemberVoiceStateV50>            sz_voice_members_{};
+    oasis::daemons::execd::BpmnCascadeAdaptationResult              sz_last_cascade_{};
+    std::vector<oasis::uhai::UpwardYieldPacket>                     sz_pending_yields_{};
 };
 static_assert(alignof(SharedStackRuntime) == 8, "SharedStackRuntime must be 8-byte aligned.");
 

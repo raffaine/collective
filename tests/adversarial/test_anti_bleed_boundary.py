@@ -20,9 +20,13 @@ BACKLOG_PATH = ROOT / "SOVEREIGN_STACK_BACKLOG.md"
 UHAI_PATH = ROOT / "core/1_simulation/src/uhai/uhai_ring_buffer.hpp"
 GATEWAY_PATH = ROOT / "src/daemons/col-gatewayd/gateway_server.hpp"
 EXECD_PATH = ROOT / "src/daemons/col-execd/execd_self_host.hpp"
+STORAGED_PATH = ROOT / "src/daemons/col-storaged/storaged_engine.hpp"
+STORAGED_MAIN_PATH = ROOT / "src/daemons/col-storaged/main.cpp"
 AIRGAP_PATH = ROOT / "src/daemons/col-telemetryd/airgap_filter.hpp"
 KMS_PATH = ROOT / "src/daemons/col-kmsd/kms_assimilation.hpp"
 ADVERSARY_PATH = ROOT / "src/daemons/col-adversaryd/adversary_engine.hpp"
+MANIFEST_PATH = ROOT / "core/6_intent/blueprints/scn_zero_daemons_manifest.jsonld"
+CMAKE_PATH = ROOT / "core/1_simulation/src/CMakeLists.txt"
 COMPANION_L6_PATH = ROOT / "core/1_simulation/src/web/js/companion_l6.js"
 DAEMON_CLIENT_PATH = ROOT / "core/1_simulation/src/web/js/daemon_client.js"
 
@@ -50,9 +54,13 @@ class TestAntiBleedContainment(unittest.TestCase):
         cls.uhai_text = UHAI_PATH.read_text(encoding="utf-8")
         cls.gateway_text = GATEWAY_PATH.read_text(encoding="utf-8")
         cls.execd_text = EXECD_PATH.read_text(encoding="utf-8")
+        cls.storaged_text = STORAGED_PATH.read_text(encoding="utf-8")
+        cls.storaged_main_text = STORAGED_MAIN_PATH.read_text(encoding="utf-8")
         cls.airgap_text = AIRGAP_PATH.read_text(encoding="utf-8")
         cls.kms_text = KMS_PATH.read_text(encoding="utf-8")
         cls.adversary_text = ADVERSARY_PATH.read_text(encoding="utf-8")
+        cls.manifest_text = MANIFEST_PATH.read_text(encoding="utf-8")
+        cls.cmake_text = CMAKE_PATH.read_text(encoding="utf-8")
         cls.companion_l6_text = COMPANION_L6_PATH.read_text(encoding="utf-8")
         cls.daemon_client_text = DAEMON_CLIENT_PATH.read_text(encoding="utf-8")
 
@@ -110,6 +118,8 @@ class TestAntiBleedContainment(unittest.TestCase):
             "uhai_ring_buffer.hpp": self.uhai_text,
             "gateway_server.hpp": self.gateway_text,
             "execd_self_host.hpp": self.execd_text,
+            "storaged_engine.hpp": self.storaged_text,
+            "col-storaged/main.cpp": self.storaged_main_text,
             "airgap_filter.hpp": self.airgap_text,
             "kms_assimilation.hpp": self.kms_text,
             "adversary_engine.hpp": self.adversary_text,
@@ -152,6 +162,7 @@ class TestAntiBleedContainment(unittest.TestCase):
         """S23-SI-L6-01: execd_self_host.hpp and companion_l6.js enforce 10^12 uJ/MJ and keyless L4 claimant CID."""
         self.assertIn("1000000000000ULL", self.execd_text)
         self.assertNotIn("required_exergy_uj / 1000000000ULL", self.execd_text)
+        self.assertNotIn("required_exergy_uj / 1000000000LL", self.execd_text)
         self.assertNotIn("did:peer:steward:l4-execd-bom-resolver", self.execd_text)
         self.assertIn("cid:anon:l4-execd-bom-lease", self.execd_text)
 
@@ -191,6 +202,16 @@ class TestAntiBleedContainment(unittest.TestCase):
                     if token in line:
                         violations.append((idx + 1, token, line.strip()))
         self.assertEqual(violations, [], f"Found forbidden fiat tokens in Epics 1-4: {violations}")
+
+    def test_wasm_256mib_ceiling_and_9_daemon_manifest_parity(self):
+        """STORY-6.3 & STORY-17.1: Fixed 256 MiB WASM ceiling and 10-binary 9-daemon manifest parity."""
+        self.assertIn('"-sINITIAL_MEMORY=268435456"', self.cmake_text)
+        self.assertIn('"-sALLOW_MEMORY_GROWTH=0"', self.cmake_text)
+        self.assertNotIn("-sALLOW_MEMORY_GROWTH=1", self.cmake_text)
+        self.assertNotIn("-sMAXIMUM_MEMORY", self.cmake_text)
+        self.assertIn("The_Sovereign_Stack_9_Daemons_And_Oasis_Engine_Autopoietic_Suite", self.manifest_text)
+        self.assertIn('"col_swarmd"', self.manifest_text)
+        self.assertIn("268435456", self.manifest_text)
 
 
 if __name__ == "__main__":

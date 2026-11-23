@@ -5,7 +5,7 @@
 #include <cstdlib>
 #include <iostream>
 #include <string>
-#include <thread>
+#include <time.h>
 
 #include "storaged_engine.hpp"
 
@@ -84,7 +84,10 @@ int main(int argc, char* argv[]) {
     genesis_artifact.asset_category = 6U;
     (void)engine.CommitMerkleArtifact(genesis_artifact);
 
-    const auto tick_interval = std::chrono::microseconds(1'000'000 / frequency_hz);
+    const uint64_t tick_ns_total = 1'000'000'000ULL / static_cast<uint64_t>(frequency_hz);
+    struct timespec tick_ts{};
+    tick_ts.tv_sec = static_cast<time_t>(tick_ns_total / 1'000'000'000ULL);
+    tick_ts.tv_nsec = static_cast<long>(tick_ns_total % 1'000'000'000ULL);
     uint64_t tick = 0;
 
     while (g_running.load(std::memory_order_acquire)) {
@@ -94,7 +97,7 @@ int main(int argc, char* argv[]) {
         if (max_ticks > 0 && tick >= max_ticks) {
             break;
         }
-        std::this_thread::sleep_for(tick_interval);
+        (void)::nanosleep(&tick_ts, nullptr);
     }
 
     std::cout << "[col-storaged] Completed " << tick

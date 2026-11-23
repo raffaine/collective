@@ -808,6 +808,25 @@ public:
         return {};
     }
 
+    static std::string ExtractQueryParam(std::string_view query, std::string_view key, std::string_view default_val = {}) {
+        size_t pos = 0U;
+        while (pos < query.size()) {
+            const size_t amp = query.find('&', pos);
+            const std::string_view pair = (amp == std::string_view::npos)
+                ? query.substr(pos)
+                : query.substr(pos, amp - pos);
+            const size_t eq = pair.find('=');
+            if (eq != std::string_view::npos && pair.substr(0U, eq) == key) {
+                return std::string(pair.substr(eq + 1U));
+            }
+            if (amp == std::string_view::npos) {
+                break;
+            }
+            pos = amp + 1U;
+        }
+        return std::string(default_val);
+    }
+
     static bool IsStackRuntimeCommandAction(std::string_view action) {
         return (action == "search_needs" || action == "request_need" || action == "define_need" ||
                 action == "approve_decision" || action == "set_garden_plot_scope" ||
@@ -821,6 +840,10 @@ public:
                 action == "set_external_swarm" || action == "ingest_l2_telemetry" ||
                 action == "answer_unmodeled_prompt" || action == "set_agronomy_skill_tier" ||
                 action == "inject_garden_issue" || action == "submit_garden_inspection" ||
+                action == "scenario_zero_advance_phase" ||
+                action == "scenario_zero_trigger_substrate_drift" ||
+                action == "scenario_zero_ratify_adapter" ||
+                action == "scenario_zero_evaluate_cascade" ||
                 action == "reset_homestead_cluster" || action == "reset_solo_new_player_start" ||
                 action == "RESET_SOLO_NEW_PLAYER_START" || action == "reset");
     }
@@ -853,6 +876,13 @@ public:
                     "LEGACY_COMMAND_ENDPOINT_RETIRED",
                     "POST /api/v1/command is retired. Dispatch member intents and actions exclusively via "
                     "Layer 6 POST /api/l6/v1/intent."
+                );
+            }
+            if (request.path == "/api/v1/l6/frame" || request.path == "/api/v1/l6/semantic_diffs") {
+                return HttpResponse::MethodNotAllowed(
+                    "L6_READ_MODEL_IS_READ_ONLY",
+                    "Layer 6 frame/semantic-diff read models are strictly read-only. "
+                    "Submit mutations exclusively via POST /api/l6/v1/intent."
                 );
             }
             if (IsReadOnlyTelemetryPath(request.path)) {
@@ -907,6 +937,11 @@ public:
                 return HandleL6LensGet(lens);
             } else if (request.path == "/api/v1/snapshot") {
                 return HandleStackSnapshot();
+            } else if (request.path == "/api/v1/l6/frame") {
+                const std::string q_lens = ExtractQueryParam(request.query, "lens", "scenario-zero");
+                return HttpResponse::Json(200, stack_runtime_.SerializeL6FrameJson(q_lens));
+            } else if (request.path == "/api/v1/l6/semantic_diffs") {
+                return HttpResponse::Json(200, stack_runtime_.SerializeSemanticDiffsJson());
             } else if (request.path == "/api/telemetry" || request.path == "/api/v1/l2/telemetry/latest") {
                 return HandleL2TelemetryLatest();
             } else if (request.path == "/api/v1/l2_pins") {
@@ -1338,6 +1373,9 @@ private:
             (oasis::stack::json_util::HasKey(request.body, "payload") || IsStackRuntimeCommandAction(action))) {
             (void)RecordL6IntentSubmission(request.body);
             const std::string out_json = stack_runtime_.DispatchJsonCommand(action, request.body);
+            for (const auto& yp : stack_runtime_.TakeScenarioZeroPendingYields()) {
+                pending_yields_.push_back(yp);
+            }
             if (out_json.find("\"ok\": false") != std::string::npos) {
                 return HttpResponse::Json(400, out_json);
             }
@@ -1347,6 +1385,12 @@ private:
     }
 
     HttpResponse HandleL6LensGet(const std::string& lens) const {
+        if (lens == "scenario-zero") {
+            return HttpResponse::Json(
+                200,
+                stack_runtime_.SerializeScenarioZeroLensJson(
+                    pending_yields_.size(), submitted_intents_.size()));
+        }
         const char* domain = "sovereign_semantic_lens";
         if (lens == "pantry") domain = "perishable_biological_larder";
         else if (lens == "workshop") domain = "durable_tool_custody";

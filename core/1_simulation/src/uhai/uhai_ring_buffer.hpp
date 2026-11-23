@@ -184,10 +184,13 @@ static_assert(sizeof(FlowContractSlot) == 64, "FlowContractSlot must be exactly 
 // ============================================================================
 
 enum class YieldReason : uint8_t {
-    HUMAN_TASK_GATE_COMPLETION   = 0x01,
-    RESOURCE_DEFICIT_CURTAILMENT = 0x02,
-    UNRESOLVABLE_MORAL_CONFLICT  = 0x03,
-    TREATY_BREACH_EXCEPTION      = 0x04
+    HUMAN_TASK_GATE_COMPLETION     = 0x01,
+    RESOURCE_DEFICIT_CURTAILMENT   = 0x02,
+    UNRESOLVABLE_MORAL_CONFLICT    = 0x03,
+    TREATY_BREACH_EXCEPTION        = 0x04,
+    SUBSTRATE_DRIFT_ADAPTER_REQUIRED = 0x05,
+    TRUE_CONSTRAINT_HARD_BLOCK     = 0x06,
+    ENVELOPE_LEASE_CONTENTION      = 0x07
 };
 
 enum class ApprovalStatus : uint8_t {

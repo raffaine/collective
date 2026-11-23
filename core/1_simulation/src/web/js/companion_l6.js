@@ -302,6 +302,9 @@
 
             <!-- TAB 4: CLUSTER, L3 & BILLS -->
             <div class="l6-tab-panel" id="l6-panel-node">
+              <div class="l6-section-label">🔨 Scenario Zero Forge Studio (Khronos WG · App Manifest · Rack Hydronic · Semantic Diffs)</div>
+              <div id="l6-forge-studio-container"></div>
+
               <div class="l6-section-label">Lot 402 Personal Homestead Cluster (4 Sovereign Nodes · R0)</div>
               <div id="l6-cluster-nodes-container"></div>
 
@@ -480,6 +483,8 @@
       }
 
       const submeta = document.getElementById('l6-node-submeta');
+      this._renderForgeStudioSection(snapshot, isOnline);
+
       if (!snapshot) {
         if (submeta) {
           submeta.textContent = 'Offline — No fake data loaded. Start col-gatewayd on :8090.';
@@ -1896,6 +1901,213 @@
               </div>
             `;
           }).join('')}</div>`;
+    },
+
+    _renderForgeStudioSection(snapshot, isOnline) {
+      const container = document.getElementById('l6-forge-studio-container');
+      if (!container) return;
+
+      const client = window.OasisDaemonClient || null;
+      const l6Frame = (client && client.latestL6Frames && client.latestL6Frames['scenario-zero']) || null;
+      const sz = (client && client.latestScenarioZero) || (snapshot && snapshot.scenario_zero) || null;
+      const diffsData = (client && client.latestSemanticDiffs) || null;
+      const rack = (window._oasisLastEngineFrame && window._oasisLastEngineFrame.scenario_zero_rack) ||
+        (client && client.latestScenarioZeroRack) ||
+        (sz && (sz.server_rack || sz.rack_state)) ||
+        null;
+
+      const forgeHash = JSON.stringify({ isOnline: Boolean(isOnline), l6Frame, sz, diffsData, rack });
+      if (this._sectionHashes.forge === forgeHash) return;
+      this._sectionHashes.forge = forgeHash;
+
+      const rawPhase = (sz && (sz.khronos_phase ?? sz.phase_index ?? sz.phase_number ?? sz.phase)) ??
+        (l6Frame && (l6Frame.khronos_phase ?? l6Frame.phase_index)) ??
+        1;
+      const rawPhaseUpper = String(rawPhase || '').toUpperCase();
+      let phaseNum = Number.isFinite(Number(rawPhase)) ? Number(rawPhase) : 0;
+      if (phaseNum <= 0) {
+        const m = rawPhaseUpper.match(/([1-6])/);
+        phaseNum = m ? Number(m[1]) : (rawPhaseUpper.includes('DORMANT') ? 6 : 1);
+      }
+      const isDormant = Boolean(
+        (sz && (sz.dormant_equilibrium ?? sz.is_dormant_equilibrium)) ||
+        phaseNum >= 6 ||
+        rawPhaseUpper.includes('DORMANT') ||
+        String((sz && (sz.phase_name || sz.phase_label)) || '').toUpperCase().includes('DORMANT')
+      );
+      const driftActive = Boolean(sz && (sz.substrate_drift_active ?? sz.drift_active));
+      const phaseLabels = [
+        { idx: 1, name: '1 Charter' },
+        { idx: 2, name: '2 Build' },
+        { idx: 3, name: '3 Verify' },
+        { idx: 4, name: '4 Ratify' },
+        { idx: 5, name: '5 Steward' }
+      ];
+      const activePhaseTitle = isDormant
+        ? 'DORMANT_EQUILIBRIUM (TeX Asymptote)'
+        : String((sz && (sz.phase_name || sz.phase_label)) || `Phase ${phaseNum}`);
+
+      const manifest = (l6Frame && (l6Frame.nutrition_label || l6Frame.app_capability_manifest || l6Frame.appCapabilityManifest)) ||
+        (sz && (sz.app_capability_manifest || sz.nutrition_label)) ||
+        {};
+      const maxWasmBytes = Number(manifest.max_wasm_linear_memory_bytes ?? manifest.maxWasmLinearMemoryBytes ?? 268435456);
+      const maxWasmMib = Math.max(1, Math.round(maxWasmBytes / (1024 * 1024)));
+      const zeroFloatOk = (manifest.zero_float_l2_l5 ?? manifest.zeroFloatL2L5 ?? manifest.zero_float_opcodes_l2_l5 ?? true) !== false;
+      const zeroTelDrmOk = ((manifest.telemetry_opt_out ?? manifest.zero_telemetry ?? true) !== false) &&
+        ((manifest.drm_free ?? manifest.zero_drm ?? true) !== false);
+      const manifestCid = String(
+        manifest.manifest_cid ||
+        manifest.manifestCid ||
+        (sz && sz.manifest_cid) ||
+        (l6Frame && l6Frame.manifest_cid) ||
+        ''
+      );
+
+      const rackRecoveryBp = Number((rack && rack.hydronic_recovery_bp) ?? 8200);
+      const rackPowerMw = Number((rack && rack.rack_power_mw) ?? 120000);
+      const rackPowerW = Math.round(rackPowerMw / 1000);
+      const rackCiOn = Boolean(rack && rack.active_ci_batch_running);
+      const rackThrottled = Boolean(rack && rack.thermal_throttled);
+      const showerMk = Number((rack && rack.shower_preheat_temp_mk) ?? 293150);
+      const officeMk = Number((rack && rack.office_ambient_temp_mk) ?? 294150);
+      const rackDrawUj = Number((rack && rack.total_electrical_draw_uj) ?? 0);
+      const rackRecUj = Number((rack && rack.hydronic_heat_recovered_uj) ?? 0);
+      const rackWearBp = Number((rack && rack.wear_accum_bp) ?? 0);
+
+      const rawDiffs = Array.isArray(diffsData)
+        ? diffsData
+        : ((diffsData && (diffsData.semantic_diffs || diffsData.diffs || diffsData.items)) ||
+          (sz && sz.semantic_diffs) ||
+          []);
+      const diffs = Array.isArray(rawDiffs) ? rawDiffs : [];
+      const openDiffs = diffs.filter((d) => !d.resolved);
+
+      container.innerHTML = `
+        <div class="l6-card ${openDiffs.length > 0 || driftActive ? 'amber' : (isDormant ? 'violet' : 'emerald')}">
+          <div class="l6-card-header">
+            <div>
+              <div class="l6-card-title">🔨 Scenario Zero Forge Studio</div>
+              <div style="font-family:var(--font-mono);font-size:8.8px;color:var(--text-muted);">
+                Khronos Working Group Lifecycle · ${escapeHtml(activePhaseTitle)}${manifestCid ? ` · <code>${escapeHtml(manifestCid.slice(0, 18))}...</code>` : ''}
+              </div>
+            </div>
+            <span class="l6-pill ${driftActive ? 'amber' : (isDormant ? 'violet' : 'emerald')}">
+              ${isDormant ? '🕯️ DORMANT_EQUILIBRIUM' : (driftActive ? '⚠️ DRIFT WAKEUP' : `⚙️ Phase ${phaseNum}/5`)}
+            </span>
+          </div>
+
+          <div class="l6-meta-row" style="margin-bottom:6px;">
+            ${phaseLabels.map((p) => {
+              const cls = !isDormant && phaseNum === p.idx ? 'emerald' : (phaseNum > p.idx || isDormant ? 'cyan' : '');
+              return `<span class="l6-pill ${cls}">${escapeHtml(p.name)}</span>`;
+            }).join('')}
+            <span class="l6-pill ${isDormant ? 'violet' : ''}">DORMANT_EQUILIBRIUM</span>
+          </div>
+          ${sz && sz.last_gate_error ? `
+            <div class="l6-meta-row" style="margin-bottom:6px;">
+              <span class="l6-pill amber">🚧 ${escapeHtml(sz.last_gate_error)}</span>
+            </div>
+          ` : ''}
+
+          <div class="l6-section-label" style="margin-top:4px;">AppCapabilityManifestV1 Nutrition Label</div>
+          <div class="l6-meta-row">
+            <span class="l6-pill cyan">📦 ${maxWasmMib} MiB WASM Cap</span>
+            <span class="l6-pill ${zeroFloatOk ? 'emerald' : 'amber'}">🔢 ${zeroFloatOk ? '0 Float L2–L5' : 'Float Audit Alert'}</span>
+            <span class="l6-pill ${zeroTelDrmOk ? 'emerald' : 'amber'}">🛡️ ${zeroTelDrmOk ? '0 Telemetry / 0 DRM' : 'Telemetry Warning'}</span>
+            <span class="l6-pill">🔗 w3id.org/collective/v1</span>
+          </div>
+
+          <div class="l6-task-row" style="margin-top:6px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+              <strong style="font-family:var(--font-mono);font-size:9.6px;">🔥 Node 0 Rack Hydronic Loop</strong>
+              <span class="l6-pill ${rackRecoveryBp >= 8000 ? 'emerald' : 'amber'}">
+                ♨️ ${OasisQudtSiLocalizer.formatBpToPercent(rackRecoveryBp, 1)} Recovery (${rackPowerW} W ${rackCiOn ? (rackThrottled ? 'Throttled' : 'CI Active') : 'Idle'})
+              </span>
+            </div>
+            <div class="l6-meta-row" style="margin-top:5px;margin-bottom:2px;">
+              <span class="l6-pill cyan">🚿 Shower: ${OasisQudtSiLocalizer.formatMilliKelvinToCelsius(showerMk, 1)}</span>
+              <span class="l6-pill ${rackThrottled ? 'amber' : 'cyan'}">🖥️ Office: ${OasisQudtSiLocalizer.formatMilliKelvinToCelsius(officeMk, 1)}</span>
+              <span class="l6-pill">⚡ Recovered ${OasisQudtSiLocalizer.formatExergyMj(rackRecUj)} / ${OasisQudtSiLocalizer.formatExergyMj(rackDrawUj)}</span>
+              <span class="l6-pill">🔧 Wear ${OasisQudtSiLocalizer.formatBpToPercent(rackWearBp, 2)}</span>
+              ${rackThrottled ? '<span class="l6-pill amber">⚠️ Thermal Throttle (&gt;32.0°C)</span>' : ''}
+            </div>
+            <div class="l6-btn-row" style="margin-top:5px;">
+              <button type="button" class="hud-btn" id="l6-rack-ci-toggle-btn">
+                ${rackCiOn ? '⏹ Stop Engine CI Batch (120 W)' : '▶ Run Engine CI Batch (850 W)'}
+              </button>
+              ${isOnline ? `
+                <button type="button" class="hud-btn" id="l6-sz-advance-btn">⏭ Advance Phase</button>
+                <button type="button" class="hud-btn" id="l6-sz-drift-btn">⚡ Substrate Drift</button>
+                <button type="button" class="hud-btn" id="l6-sz-ratify-btn">✅ Ratify Adapter</button>
+              ` : ''}
+            </div>
+          </div>
+
+          <div class="l6-section-label" style="margin-top:8px;">Live Semantic Diff Alerts (${openDiffs.length} Open / ${diffs.length} Total)</div>
+          ${diffs.length === 0 ? `
+            <div class="l6-meta-row" style="margin-bottom:0;">
+              <span class="l6-pill emerald">✅ Zero Active Semantic Diffs</span>
+            </div>
+          ` : diffs.slice(0, 6).map((diff) => {
+            const yieldReasonLabels = {
+              5: 'SUBSTRATE_DRIFT_ADAPTER_REQUIRED',
+              6: 'TRUE_CONSTRAINT_HARD_BLOCK',
+              7: 'ENVELOPE_LEASE_CONTENTION'
+            };
+            const diffId = diff.diff_id ?? diff.id ?? 'diff';
+            const reason = diff.reason_code || diff.reason ||
+              yieldReasonLabels[Number(diff.yield_reason)] ||
+              (diff.cascade_tier !== undefined ? `CASCADE_TIER_${diff.cascade_tier}` : 'SEMANTIC_DIFF');
+            const summary = diff.summary || diff.message || diff.description || 'Adapter ratification required.';
+            const resolved = Boolean(diff.resolved);
+            return `
+              <div class="l6-task-row" style="padding:5px 7px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                  <strong style="font-family:var(--font-mono);font-size:9.2px;">${resolved ? '✅' : '⚠️'} <code>${escapeHtml(diffId)}</code> · ${escapeHtml(reason)}</strong>
+                  <span class="l6-pill ${resolved ? 'emerald' : 'amber'}">${resolved ? 'RESOLVED' : 'OPEN'}</span>
+                </div>
+                <div style="font-family:var(--font-mono);font-size:8.6px;color:var(--text-secondary);margin-top:2px;">
+                  ${escapeHtml(summary)}
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+
+      const ciBtn = document.getElementById('l6-rack-ci-toggle-btn');
+      if (ciBtn) {
+        ciBtn.addEventListener('click', () => {
+          if (window.OasisDaemonClient) {
+            window.OasisDaemonClient.setScenarioZeroCiBatch(!rackCiOn);
+            this.showToast(
+              !rackCiOn
+                ? 'Triggered Node 0 850 W CI batch — routing 82% hydronic waste heat to shower buffer.'
+                : 'Returned Node 0 rack to 120 W calm ambient idle.',
+              false
+            );
+          }
+        });
+      }
+
+      const bindSzCmd = (elemId, action, payload, toast) => {
+        const el = document.getElementById(elemId);
+        if (!el) return;
+        el.addEventListener('click', async () => {
+          await this.dispatchDaemonCommand(action, payload, toast);
+          if (window.OasisDaemonClient) {
+            await Promise.allSettled([
+              window.OasisDaemonClient.fetchL6Frame('scenario-zero'),
+              window.OasisDaemonClient.fetchSemanticDiffs(),
+              window.OasisDaemonClient.fetchScenarioZero()
+            ]);
+            this._renderForgeStudioSection(window.OasisDaemonClient.latestSnapshot, window.OasisDaemonClient.isOnline);
+          }
+        });
+      };
+      bindSzCmd('l6-sz-advance-btn', 'scenario_zero_advance_phase', { lens: 'scenario-zero' }, 'Requested Khronos WG phase advance.');
+      bindSzCmd('l6-sz-drift-btn', 'scenario_zero_trigger_substrate_drift', { lens: 'scenario-zero' }, 'Triggered Substrate Drift governance alert.');
+      bindSzCmd('l6-sz-ratify-btn', 'scenario_zero_ratify_adapter', { lens: 'scenario-zero' }, 'Ratified substrate adapter & restored equilibrium.');
     }
   };
 

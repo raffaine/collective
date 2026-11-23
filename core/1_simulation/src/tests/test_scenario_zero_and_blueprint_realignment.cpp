@@ -250,8 +250,15 @@ TEST_CASE("Law 2.1: Canonical JSON-LD Blueprints & Stage-1 Artifact Catalog Boot
     const auto manifest_path = bp_dir / "scn_zero_daemons_manifest.jsonld";
     REQUIRE(std::filesystem::exists(manifest_path));
     const std::string manifest_content = ReadFileToString(manifest_path);
+    REQUIRE(manifest_content.find("\"The_Sovereign_Stack_9_Daemons_And_Oasis_Engine_Autopoietic_Suite\"") != std::string::npos);
+    REQUIRE(manifest_content.find("\"v5.3.0-autopoietic\"") != std::string::npos);
+    REQUIRE(manifest_content.find("\"col_telemetryd\"") != std::string::npos);
+    REQUIRE(manifest_content.find("\"col_swarmd\"") != std::string::npos);
     REQUIRE(manifest_content.find("\"registeredBinaries\"") != std::string::npos);
     REQUIRE(manifest_content.find("\"autopoieticSelfHostingLaw\"") != std::string::npos);
+    REQUIRE(manifest_content.find("\"appCapabilityManifest\"") != std::string::npos);
+    REQUIRE(manifest_content.find("268435456") != std::string::npos);
+    REQUIRE(manifest_content.find("\"total9DaemonStackRssCeilingMiB\"") != std::string::npos);
     REQUIRE(manifest_content.find("\"oasis_engine\"") != std::string::npos);
 
     // Verify BootstrapDefaultStage1ArtifactCatalog and LoadBlueprintCatalogFromDirectory

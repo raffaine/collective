@@ -1,0 +1,340 @@
+#!/usr/bin/env python3
+"""
+Sovereign Stack SDD Compiler & Anti-Bleed Binary Verifier (STORY-5.5 / STACK-EPIC-5)
+Zero external Python dependencies (Python 3 stdlib only).
+
+Subcommands:
+  validate-manifest          Verify 10-binary scn_zero_daemons_manifest.jsonld, CMakeLists.txt
+                             256 MiB fixed WASM parity (-sINITIAL_MEMORY=268435456 -sALLOW_MEMORY_GROWTH=0),
+                             JSON-LD / BPMN 2.0 / core_catalog.json schemas, and zero forbidden fiat keys.
+  verify-binaries --build-dir  Run objdump -d across all 5 L2-L5 daemon .o targets (col_telemetryd, col_meshd,
+                             col_storaged, col_execd, col_kmsd) asserting literal 0 float opcodes and
+                             zero layer-skipping (/l4_l7.sock or SDL/WebGPU/Flecs/GLM imports).
+  compile-policy --input --out  Emit RFC 8785 canonical JSON-LD policy + AppCapabilityManifestV1
+                             Nutrition Label + deterministic SHA-256 manifest_cid.
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import re
+import subprocess
+import sys
+from pathlib import Path
+from typing import Any
+
+DEFAULT_REPO_ROOT = Path(__file__).resolve().parents[2]
+
+L2_L5_DAEMON_TARGETS = (
+    "col_telemetryd",
+    "col_meshd",
+    "col_storaged",
+    "col_execd",
+    "col_kmsd",
+)
+
+FORBIDDEN_FIAT_TOKENS = (
+    "fiat_value",
+    "usd_price",
+    "sales_tax",
+    "zoning_violation",
+    "utility_bill",
+    "monetary_cents",
+    "fiat_escrow",
+)
+
+FP_OPCODE_RE = re.compile(
+    r"\b(fmov|fadd|fsub|fmul|fdiv|fcmp|fccmp|scvtf|ucvtf|fcvtzs|fcvtzu|"
+    r"frint|fsqrt|fmadd|fmsub|fabs|fneg|fcvt|addss|addsd|mulss|mulsd|"
+    r"divss|divsd|subss|subsd)\b"
+)
+
+ENGINE_BLEED_RE = re.compile(
+    r'#\s*include\s+[<"](SDL|SDL2|SDL3|webgpu|dawn|flecs|glm|oasis_application)'
+)
+
+
+def canonical_rfc8785(obj: Any) -> str:
+    """Serialize Python JSON object using RFC 8785 canonical key ordering & compact whitespace."""
+    return json.dumps(obj, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+
+
+def parse_cmake_targets(cmake_text: str) -> set[str]:
+    targets: set[str] = set()
+    for m in re.finditer(r"add_executable\s*\(\s*([A-Za-z0-9_]+)", cmake_text):
+        targets.add(m.group(1))
+    return targets
+
+
+def check_forbidden_fiat_tokens(text: str, rel_path: str, errors: list[str]) -> None:
+    for tok in FORBIDDEN_FIAT_TOKENS:
+        if tok in text:
+            errors.append(f"Forbidden fiat token '{tok}' found in {rel_path}")
+
+
+def cmd_validate_manifest(repo_root: Path) -> int:
+    errors: list[str] = []
+
+    manifest_path = repo_root / "core/6_intent/blueprints/scn_zero_daemons_manifest.jsonld"
+    cmake_path = repo_root / "core/1_simulation/src/CMakeLists.txt"
+
+    if not manifest_path.is_file():
+        errors.append(f"Missing manifest: {manifest_path}")
+    if not cmake_path.is_file():
+        errors.append(f"Missing CMakeLists.txt: {cmake_path}")
+
+    if errors:
+        for err in errors:
+            print(f"[sdd_compiler] ERROR: {err}", file=sys.stderr)
+        return 1
+
+    cmake_text = cmake_path.read_text(encoding="utf-8")
+    cmake_targets = parse_cmake_targets(cmake_text)
+
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    if manifest.get("versionTag") != "v5.3.0-autopoietic":
+        errors.append(f"Manifest versionTag must be 'v5.3.0-autopoietic', got '{manifest.get('versionTag')}'")
+    if manifest.get("packageName") != "The_Sovereign_Stack_9_Daemons_And_Oasis_Engine_Autopoietic_Suite":
+        errors.append(f"Manifest packageName mismatch: {manifest.get('packageName')}")
+
+    binaries = manifest.get("registeredBinaries", [])
+    if not isinstance(binaries, list) or len(binaries) != 10:
+        errors.append(f"registeredBinaries must list exactly 10 binaries (9 daemons + oasis_engine), got {len(binaries) if isinstance(binaries, list) else 'non-list'}")
+    else:
+        seen_targets: set[str] = set()
+        for entry in binaries:
+            tgt = entry.get("cmakeTarget", "")
+            seen_targets.add(tgt)
+            if tgt not in cmake_targets:
+                errors.append(f"Manifest cmakeTarget '{tgt}' missing from CMakeLists.txt add_executable()")
+        if "col_swarmd" not in seen_targets:
+            errors.append("Manifest missing 9th daemon cmakeTarget 'col_swarmd'")
+        if "oasis_engine" not in seen_targets:
+            errors.append("Manifest missing 'oasis_engine'")
+
+    # Enforce STORY-6.3 fixed 256 MiB WASM linear memory ceiling parity
+    if '"-sINITIAL_MEMORY=268435456"' not in cmake_text:
+        errors.append('CMakeLists.txt missing "-sINITIAL_MEMORY=268435456"')
+    if '"-sALLOW_MEMORY_GROWTH=0"' not in cmake_text:
+        errors.append('CMakeLists.txt missing "-sALLOW_MEMORY_GROWTH=0"')
+    if "-sALLOW_MEMORY_GROWTH=1" in cmake_text:
+        errors.append("CMakeLists.txt must not retain -sALLOW_MEMORY_GROWTH=1")
+    if "-sMAXIMUM_MEMORY" in cmake_text:
+        errors.append("CMakeLists.txt must not pass -sMAXIMUM_MEMORY alongside ALLOW_MEMORY_GROWTH=0")
+
+    cap = manifest.get("appCapabilityManifest", {})
+    if cap.get("maxWasmLinearMemoryBytes") != 268435456:
+        errors.append(f"appCapabilityManifest.maxWasmLinearMemoryBytes must be 268435456, got {cap.get('maxWasmLinearMemoryBytes')}")
+    if cap.get("floatingPointOpcodesL2ToL5") != 0 or not cap.get("zeroFloatL2ToL5", False):
+        errors.append("appCapabilityManifest must attest 0 float opcodes in L2-L5")
+
+    # Validate JSON-LD ontologies, blueprints, needs, cultivars, BPMN workflows & core_catalog.json
+    jsonld_files = sorted((repo_root / "core/6_intent").rglob("*.jsonld"))
+    if not jsonld_files:
+        errors.append("No .jsonld files found under core/6_intent")
+    for p in jsonld_files:
+        rel = str(p.relative_to(repo_root))
+        raw = p.read_text(encoding="utf-8")
+        check_forbidden_fiat_tokens(raw, rel, errors)
+        try:
+            doc = json.loads(raw)
+        except json.JSONDecodeError as exc:
+            errors.append(f"Invalid JSON in {rel}: {exc}")
+            continue
+        if isinstance(doc, dict) and "@context" not in doc:
+            errors.append(f"Missing '@context' in JSON-LD file {rel}")
+        if p.parent.name == "blueprints" and p.name.startswith("bp_"):
+            if "realWorldEngineeringSpec" not in doc or "oasisSimulationProjection" not in doc:
+                errors.append(f"Dual-fidelity fields missing in blueprint {rel}")
+
+    workflow_files = sorted((repo_root / "core/4_orchestrator/workflows").glob("*.json"))
+    for p in workflow_files:
+        rel = str(p.relative_to(repo_root))
+        raw = p.read_text(encoding="utf-8")
+        check_forbidden_fiat_tokens(raw, rel, errors)
+        try:
+            json.loads(raw)
+        except json.JSONDecodeError as exc:
+            errors.append(f"Invalid JSON in workflow {rel}: {exc}")
+
+    catalog_path = repo_root / "core/1_simulation/data/content/core_catalog.json"
+    if not catalog_path.is_file():
+        errors.append("Missing core/1_simulation/data/content/core_catalog.json")
+    else:
+        raw_cat = catalog_path.read_text(encoding="utf-8")
+        check_forbidden_fiat_tokens(raw_cat, "core/1_simulation/data/content/core_catalog.json", errors)
+        try:
+            cat_doc = json.loads(raw_cat)
+            if "items" not in cat_doc:
+                errors.append("core_catalog.json missing 'items' key")
+        except json.JSONDecodeError as exc:
+            errors.append(f"Invalid JSON in core_catalog.json: {exc}")
+
+    if errors:
+        for err in errors:
+            print(f"[sdd_compiler] ERROR: {err}", file=sys.stderr)
+        return 1
+
+    print(
+        f"[sdd_compiler] validate-manifest OK: 10 registered binaries ({len(jsonld_files)} JSON-LD, "
+        f"{len(workflow_files)} workflows, WASM 256 MiB fixed cap verified)."
+    )
+    return 0
+
+
+def cmd_verify_binaries(repo_root: Path, build_dir: Path) -> int:
+    errors: list[str] = []
+
+    if not build_dir.is_dir():
+        print(f"[sdd_compiler] ERROR: build-dir does not exist: {build_dir}", file=sys.stderr)
+        return 1
+
+    # 1. Inspect L2-L5 daemon .o artifacts via objdump -d for literal 0 float opcodes
+    verified_objs = 0
+    for target in L2_L5_DAEMON_TARGETS:
+        target_dir = build_dir / "CMakeFiles" / f"{target}.dir"
+        if not target_dir.is_dir():
+            errors.append(f"Missing CMake object directory for {target}: {target_dir}")
+            continue
+        objs = sorted(target_dir.rglob("*.o"))
+        if not objs:
+            errors.append(f"No compiled .o files found for {target} under {target_dir}")
+            continue
+        for obj in objs:
+            try:
+                dis = subprocess.check_output(["objdump", "-d", str(obj)], text=True, stderr=subprocess.STDOUT)
+            except subprocess.CalledProcessError as exc:
+                errors.append(f"objdump failed for {obj}: {exc.output}")
+                continue
+            hits = [line.strip() for line in dis.splitlines() if FP_OPCODE_RE.search(line)]
+            if hits:
+                errors.append(f"Float opcode leak in {target} ({obj.name}): {len(hits)} hits, first='{hits[0]}'")
+            verified_objs += 1
+
+    # 2. Check zero layer-skipping sockets (l4_l7.sock) and zero client-engine imports in Stack/Daemons
+    for base in (repo_root / "src/daemons", repo_root / "src/stack"):
+        for path in sorted(list(base.rglob("*.h*")) + list(base.rglob("*.cpp"))):
+            rel = str(path.relative_to(repo_root))
+            txt = path.read_text(encoding="utf-8")
+            if ENGINE_BLEED_RE.search(txt):
+                errors.append(f"Prohibited engine/GPU header import in {rel}")
+            if "col-execd" in rel and "l4_l7.sock" in txt:
+                errors.append(f"Layer-skipping socket l4_l7.sock referenced in {rel}")
+
+    if errors:
+        for err in errors:
+            print(f"[sdd_compiler] ERROR: {err}", file=sys.stderr)
+        return 1
+
+    print(
+        f"[sdd_compiler] verify-binaries OK: 0 float opcodes across {verified_objs} L2-L5 daemon .o files "
+        f"({', '.join(L2_L5_DAEMON_TARGETS)}); 0 layer-skipping imports."
+    )
+    return 0
+
+
+def cmd_compile_policy(input_path: Path, output_path: Path) -> int:
+    if not input_path.is_file():
+        print(f"[sdd_compiler] ERROR: input file not found: {input_path}", file=sys.stderr)
+        return 1
+
+    raw = input_path.read_text(encoding="utf-8")
+    errors: list[str] = []
+    check_forbidden_fiat_tokens(raw, str(input_path), errors)
+    if errors:
+        for err in errors:
+            print(f"[sdd_compiler] ERROR: {err}", file=sys.stderr)
+        return 1
+
+    doc = json.loads(raw)
+    if not isinstance(doc, dict):
+        print("[sdd_compiler] ERROR: input document must be a JSON object", file=sys.stderr)
+        return 1
+
+    cap = doc.get("appCapabilityManifest", {})
+    if not isinstance(cap, dict):
+        cap = {}
+
+    normalized_cap = {
+        "schemaVersion": int(cap.get("schemaVersion", 1)),
+        "contextUri": cap.get("contextUri", "https://w3id.org/collective/v1/"),
+        "appId": cap.get("appId", doc.get("identifier", "urn:collective:app:compiled-policy")),
+        "maxWasmLinearMemoryBytes": min(int(cap.get("maxWasmLinearMemoryBytes", 268435456)), 268435456),
+        "maxRamBudgetMiB": min(int(cap.get("maxRamBudgetMiB", 512)), 512),
+        "floatingPointOpcodesL2ToL5": 0,
+        "zeroFloatL2ToL5": True,
+        "telemetryOptOut": bool(cap.get("telemetryOptOut", True)),
+        "drmFree": bool(cap.get("drmFree", True)),
+        "darkPatternFree": bool(cap.get("darkPatternFree", True)),
+        "zeroLayerSkipping": bool(cap.get("zeroLayerSkipping", True)),
+        "hermeticOfflineFirst": bool(cap.get("hermeticOfflineFirst", True)),
+        "forkFreedomGranted": bool(cap.get("forkFreedomGranted", True)),
+    }
+
+    payload_for_hash = {
+        "@context": doc.get("@context", ["https://w3id.org/collective/v1/"]),
+        "@type": doc.get("@type", "CompiledSovereignPolicy"),
+        "sourceDocument": doc,
+        "appCapabilityManifest": normalized_cap,
+    }
+    rfc8785_str = canonical_rfc8785(payload_for_hash)
+    digest_hex = hashlib.sha256(rfc8785_str.encode("utf-8")).hexdigest()
+    manifest_cid = f"cid:sha256:{digest_hex}"
+
+    out_doc = {
+        "@context": "https://w3id.org/collective/v1/",
+        "canonicalization": "RFC-8785-JCS",
+        "manifest_cid": manifest_cid,
+        "sha256": digest_hex,
+        "appCapabilityManifest": normalized_cap,
+        "compiledPolicy": doc,
+    }
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    output_path.write_text(canonical_rfc8785(out_doc) + "\n", encoding="utf-8")
+    print(f"[sdd_compiler] compile-policy OK: manifest_cid={manifest_cid} -> {output_path}")
+    return 0
+
+
+def build_arg_parser() -> argparse.ArgumentParser:
+    common = argparse.ArgumentParser(add_help=False)
+    common.add_argument(
+        "--repo-root",
+        type=Path,
+        default=argparse.SUPPRESS,
+        help="Path to the repository root (defaults to parent of tools/sdd_compiler).",
+    )
+    parser = argparse.ArgumentParser(
+        prog="sdd_compiler.py",
+        parents=[common],
+        description="Sovereign Stack SDD Manifest, Policy Compiler & Zero-Float Binary Verifier",
+    )
+    parser.set_defaults(repo_root=DEFAULT_REPO_ROOT)
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    sub.add_parser("validate-manifest", parents=[common], help="Validate 10-binary manifest, CMake WASM cap, JSON-LD, BPMN, and catalog.")
+
+    vb = sub.add_parser("verify-binaries", parents=[common], help="Verify 0 float opcodes in L2-L5 daemon .o files via objdump -d.")
+    vb.add_argument("--build-dir", type=Path, required=True, help="CMake native build directory containing CMakeFiles/")
+
+    cp = sub.add_parser("compile-policy", parents=[common], help="Compile JSON/JSON-LD policy into RFC 8785 canonical form with manifest_cid.")
+    cp.add_argument("--input", type=Path, required=True, help="Input JSON or JSON-LD path.")
+    cp.add_argument("--out", type=Path, required=True, help="Output canonical JSON artifact path.")
+    return parser
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = build_arg_parser().parse_args(argv)
+    repo_root = args.repo_root.resolve()
+    if args.command == "validate-manifest":
+        return cmd_validate_manifest(repo_root)
+    if args.command == "verify-binaries":
+        return cmd_verify_binaries(repo_root, args.build_dir.resolve())
+    if args.command == "compile-policy":
+        return cmd_compile_policy(args.input.resolve(), args.out.resolve())
+    return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

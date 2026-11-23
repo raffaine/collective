@@ -33,7 +33,8 @@ if(EMSCRIPTEN)
         "-sUSE_SDL=2"
         "--use-port=emdawnwebgpu"
         "-sWASM=1"
-        "-sALLOW_MEMORY_GROWTH=1"
+        "-sINITIAL_MEMORY=268435456"
+        "-sALLOW_MEMORY_GROWTH=0"
         "-sSTACK_SIZE=2097152"
         "-sEXIT_RUNTIME=0"
         "-sASSERTIONS=1"
@@ -597,6 +598,108 @@ else()
             $<$<PLATFORM_ID:Linux>:rt>
         )
         add_test(NAME FixedPointSiAndL6LocalizationTests COMMAND test_fixed_point_si_and_l6_localization)
+    endif()
+
+    # Native Catch2 3-Tier BPMN Hardware Cascade & Khronos Lifecycle Tests (Sprint 25 - Suite #22)
+    if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/tests/test_bpmn_3tier_hardware_cascade.cpp")
+        add_executable(test_bpmn_3tier_hardware_cascade tests/test_bpmn_3tier_hardware_cascade.cpp)
+        target_include_directories(test_bpmn_3tier_hardware_cascade PRIVATE
+            ${CMAKE_CURRENT_SOURCE_DIR}
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/stack
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-execd
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-kmsd
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-gatewayd
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-swarmd
+        )
+        target_compile_options(test_bpmn_3tier_hardware_cascade PRIVATE
+            -Wall
+            -Wextra
+            -Wpadded
+            -Werror
+        )
+        target_link_libraries(test_bpmn_3tier_hardware_cascade PRIVATE
+            Catch2::Catch2WithMain
+            spdlog::spdlog
+            $<$<PLATFORM_ID:Linux>:rt>
+        )
+        add_test(NAME Bpmn3TierHardwareCascadeTests COMMAND test_bpmn_3tier_hardware_cascade)
+    endif()
+
+    # Native Catch2 Scenario Zero Khronos Lifecycle & Server Rack Thermal-Hydronic Tests (Sprint 25 - Suite #23)
+    if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/tests/test_scenario_zero_khronos_and_thermal.cpp")
+        add_executable(test_scenario_zero_khronos_and_thermal tests/test_scenario_zero_khronos_and_thermal.cpp)
+        target_include_directories(test_scenario_zero_khronos_and_thermal PRIVATE
+            ${CMAKE_CURRENT_SOURCE_DIR}
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/stack
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-execd
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-storaged
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-kmsd
+        )
+        target_compile_options(test_scenario_zero_khronos_and_thermal PRIVATE
+            -Wall
+            -Wextra
+            -Wpadded
+            -Werror
+        )
+        target_link_libraries(test_scenario_zero_khronos_and_thermal PRIVATE
+            Catch2::Catch2WithMain
+            $<IF:$<TARGET_EXISTS:flecs::flecs>,flecs::flecs,flecs::flecs_static>
+            $<TARGET_NAME_IF_EXISTS:SDL2::SDL2main>
+            $<IF:$<TARGET_EXISTS:SDL2::SDL2>,SDL2::SDL2,SDL2::SDL2-static>
+            glm::glm
+            spdlog::spdlog
+            $<$<PLATFORM_ID:Linux>:rt>
+        )
+        add_test(NAME ScenarioZeroKhronosAndThermalTests COMMAND test_scenario_zero_khronos_and_thermal)
+    endif()
+
+    # Native Catch2 Reputational Entropy & TeX Asymptote Tests (Sprint 25 - Suite #24)
+    if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/tests/test_reputational_entropy_and_tex_asymptote.cpp")
+        add_executable(test_reputational_entropy_and_tex_asymptote tests/test_reputational_entropy_and_tex_asymptote.cpp)
+        target_include_directories(test_reputational_entropy_and_tex_asymptote PRIVATE
+            ${CMAKE_CURRENT_SOURCE_DIR}
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/stack
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-execd
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-kmsd
+        )
+        target_compile_options(test_reputational_entropy_and_tex_asymptote PRIVATE
+            -Wall
+            -Wextra
+            -Wpadded
+            -Werror
+        )
+        target_link_libraries(test_reputational_entropy_and_tex_asymptote PRIVATE
+            Catch2::Catch2WithMain
+            spdlog::spdlog
+            $<$<PLATFORM_ID:Linux>:rt>
+        )
+        add_test(NAME ReputationalEntropyAndTexAsymptoteTests COMMAND test_reputational_entropy_and_tex_asymptote)
+    endif()
+
+    # Native Catch2 Universal Baseline V_i(t) & Voting Regimes Tests (Sprint 25 - Suite #25)
+    if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/tests/test_universal_baseline_voting_regimes.cpp")
+        add_executable(test_universal_baseline_voting_regimes tests/test_universal_baseline_voting_regimes.cpp)
+        target_include_directories(test_universal_baseline_voting_regimes PRIVATE
+            ${CMAKE_CURRENT_SOURCE_DIR}
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/stack
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-kmsd
+        )
+        target_compile_options(test_universal_baseline_voting_regimes PRIVATE
+            -Wall
+            -Wextra
+            -Wpadded
+            -Werror
+        )
+        target_link_libraries(test_universal_baseline_voting_regimes PRIVATE
+            Catch2::Catch2WithMain
+            spdlog::spdlog
+            $<$<PLATFORM_ID:Linux>:rt>
+        )
+        add_test(NAME UniversalBaselineVotingRegimesTests COMMAND test_universal_baseline_voting_regimes)
     endif()
 endif()
 

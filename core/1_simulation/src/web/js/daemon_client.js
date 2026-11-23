@@ -38,6 +38,10 @@
     baseUrl: resolveGatewayBaseUrl(),
     isOnline: false,
     latestSnapshot: null,
+    latestL6Frames: {},
+    latestSemanticDiffs: null,
+    latestScenarioZero: null,
+    latestScenarioZeroRack: null,
     lastError: null,
     lastAppliedActuators: {
       irrigation_valve_open: null,
@@ -61,6 +65,16 @@
             if (!msg || typeof msg !== 'object') return;
             if (msg.type === 'snapshot_updated' && msg.snapshot) {
               this._ingestSnapshot(msg.snapshot, false);
+            } else if (msg.type === 'scenario_zero_rack_updated' && msg.rack) {
+              this.latestScenarioZeroRack = msg.rack;
+              this._notifySubscribers();
+            } else if (msg.type === 'set_scenario_zero_ci_batch' && Boolean(document.getElementById('canvas'))) {
+              const queue = ensureEngineQueue();
+              queue.push({
+                type: 'set_scenario_zero_ci_batch',
+                action: 'set_scenario_zero_ci_batch',
+                active: Boolean(msg.active)
+              });
             } else if (msg.type === 'execute_committed_task' && msg.task) {
               if (window.OasisUI && typeof window.OasisUI.executeCommittedTaskObject === 'function') {
                 window.OasisUI.executeCommittedTaskObject(msg.task);
@@ -251,6 +265,61 @@
       }
     },
 
+    _notifySubscribers() {
+      this._subscribers.forEach((fn) => {
+        try {
+          fn(this.latestSnapshot, this.isOnline);
+        } catch (err) {
+          console.error('[OasisDaemonClient] Snapshot subscriber failed:', err);
+        }
+      });
+    },
+
+    _syncEngineRackSnapshot() {
+      const rack = window._oasisLastEngineFrame && window._oasisLastEngineFrame.scenario_zero_rack;
+      if (!rack || typeof rack !== 'object') return;
+      const sig = JSON.stringify(rack);
+      if (this._lastBroadcastRackSig === sig) return;
+      this._lastBroadcastRackSig = sig;
+      this.latestScenarioZeroRack = rack;
+      if (this._channel) {
+        try {
+          this._channel.postMessage({
+            type: 'scenario_zero_rack_updated',
+            rack: rack
+          });
+        } catch (_) {}
+      }
+    },
+
+    async fetchL6Frame(lens) {
+      const normalizedLens = String(lens || 'scenario-zero').trim() || 'scenario-zero';
+      const frame = await this._fetchJson(
+        `/api/v1/l6/frame?lens=${encodeURIComponent(normalizedLens)}`,
+        { method: 'GET' }
+      );
+      if (frame && typeof frame === 'object') {
+        this.latestL6Frames[normalizedLens] = frame;
+      }
+      return frame;
+    },
+
+    async fetchSemanticDiffs() {
+      const diffs = await this._fetchJson('/api/v1/l6/semantic_diffs', { method: 'GET' });
+      if (diffs && typeof diffs === 'object') {
+        this.latestSemanticDiffs = diffs;
+      }
+      return diffs;
+    },
+
+    async fetchScenarioZero() {
+      const state = await this._fetchJson('/api/l6/v1/scenario-zero', { method: 'GET' });
+      if (state && typeof state === 'object') {
+        this.latestScenarioZero = state;
+      }
+      return state;
+    },
+
     async pollOnce() {
       if (this._pollInFlight) return this.latestSnapshot;
       this._pollInFlight = true;
@@ -260,11 +329,18 @@
         if (activePins && typeof activePins === 'object') {
           await this.syncL2Pins(activePins).catch(() => {});
         }
+        this._syncEngineRackSnapshot();
 
         const snap = await this._fetchJson('/api/v1/snapshot', { method: 'GET' });
+        await Promise.allSettled([
+          this.fetchL6Frame('scenario-zero'),
+          this.fetchSemanticDiffs(),
+          this.fetchScenarioZero()
+        ]);
         this._ingestSnapshot(snap, false);
         return snap;
       } catch (err) {
+        this._syncEngineRackSnapshot();
         this._setOnlineState(false, err && err.message ? err.message : 'Connection refused');
         return null;
       } finally {
@@ -496,6 +572,29 @@
         queue[existingIdx] = cmd;
       } else {
         queue.push(cmd);
+      }
+    },
+
+    setScenarioZeroCiBatch(active) {
+      const cmd = {
+        type: 'set_scenario_zero_ci_batch',
+        action: 'set_scenario_zero_ci_batch',
+        active: Boolean(active)
+      };
+      const queue = ensureEngineQueue();
+      const idx = queue.findIndex((item) => item && item.type === 'set_scenario_zero_ci_batch');
+      if (idx >= 0) {
+        queue[idx] = cmd;
+      } else {
+        queue.push(cmd);
+      }
+      if (this._channel) {
+        try {
+          this._channel.postMessage({
+            type: 'set_scenario_zero_ci_batch',
+            active: Boolean(active)
+          });
+        } catch (_) {}
       }
     },
 
