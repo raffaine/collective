@@ -65,4 +65,8 @@ verification/*.json
 # Large rendered YouTube MP4 video files (keep audio .m4a, scene renders, and scripts tracked)
 doc/podcast/episodes/*.mp4
 doc/podcast/pt-br/episodes/*.mp4
+doc/podcast/oasis/*.mp4
+doc/podcast/season2/episodes/*.mp4
+doc/podcast/season2/pt-br/episodes/*.mp4
+doc/podcast/**/*.mp4
 
