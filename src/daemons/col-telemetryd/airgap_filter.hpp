@@ -71,6 +71,27 @@ public:
     }
 
     /**
+     * @brief Sprint 23 (S23-UHAI-QF-02): Identify whether a raw quality_flags bitmask
+     *        carries a recognized Stage I/II/III hardware provenance tier flag (0x04 / 0x08 / 0x02)
+     *        without simulation (0x01), out-of-bounds (0x10), or spoof-suspect (0x20) contamination.
+     *        Note: Physical actuator relay authorization strictly still demands IsAuthorized() == (0x02 only).
+     */
+    [[nodiscard]] static constexpr bool IsHardwareProvenanceTierFlag(uint8_t quality_flag) noexcept {
+        constexpr uint8_t kHardwareTierMask =
+            oasis::uhai::QUALITY_HARDWARE_ROOT |
+            oasis::uhai::QUALITY_SCAVENGED_L7_SHIM |
+            oasis::uhai::QUALITY_RETROFIT_HYBRID;
+        constexpr uint8_t kDisqualifyingMask =
+            oasis::uhai::QUALITY_SIMULATED |
+            oasis::uhai::QUALITY_OUT_OF_BOUNDS |
+            oasis::uhai::QUALITY_SPOOF_SUSPECT;
+        const uint8_t matched_tier = static_cast<uint8_t>(quality_flag & kHardwareTierMask);
+        const bool exactly_one_tier = (matched_tier != 0U) && ((matched_tier & (matched_tier - 1U)) == 0U);
+        const bool clean = (quality_flag & kDisqualifyingMask) == 0U && (quality_flag & ~kHardwareTierMask) == 0U;
+        return exactly_one_tier && clean;
+    }
+
+    /**
      * @brief Return human-readable string representation of a decision.
      */
     [[nodiscard]] static constexpr std::string_view DecisionToString(AirgapDecision decision) noexcept {

@@ -20,15 +20,21 @@
 
 namespace oasis::uhai {
 
-// Telemetry Sample Quality Flags (Story 7.4 Hardware-in-the-Loop Isolation)
+// Telemetry Sample Quality Flags (Story 7.4 Hardware-in-the-Loop Isolation + Sprint 23 S23-UHAI-QF-02)
 namespace QualityFlags {
-    constexpr uint8_t QUALITY_SIMULATED     = 0x01; // Emitted by external SITL (e.g. Oasis)
-    constexpr uint8_t QUALITY_HARDWARE_ROOT = 0x02; // Hardware secure element (ATECC608A) verified
-    constexpr uint8_t QUALITY_OUT_OF_BOUNDS = 0x04; // Physical transducer limits breached
-    constexpr uint8_t QUALITY_SPOOF_SUSPECT = 0x08; // Flagged by spatial/thermodynamic cross-check
+    constexpr uint8_t QUALITY_SIMULATED         = 0x01; // Emitted by external SITL (e.g. Oasis)
+    constexpr uint8_t QUALITY_HARDWARE_ROOT     = 0x02; // Hardware secure element (ATECC608A) verified
+    constexpr uint8_t QUALITY_SCAVENGED_L7_SHIM = 0x04; // Stage I: Unverified L7 cloud-bridged/clamp shim
+    constexpr uint8_t QUALITY_RETROFIT_HYBRID   = 0x08; // Stage II: Open ESP32/RISC-V local retrofit telemetry
+    constexpr uint8_t QUALITY_OUT_OF_BOUNDS     = 0x10; // Physical transducer limits breached
+    constexpr uint8_t QUALITY_SPOOF_SUSPECT     = 0x20; // Flagged by spatial/thermodynamic cross-check
 }
-constexpr uint8_t QUALITY_SIMULATED     = QualityFlags::QUALITY_SIMULATED;
-constexpr uint8_t QUALITY_HARDWARE_ROOT = QualityFlags::QUALITY_HARDWARE_ROOT;
+constexpr uint8_t QUALITY_SIMULATED         = QualityFlags::QUALITY_SIMULATED;
+constexpr uint8_t QUALITY_HARDWARE_ROOT     = QualityFlags::QUALITY_HARDWARE_ROOT;
+constexpr uint8_t QUALITY_SCAVENGED_L7_SHIM = QualityFlags::QUALITY_SCAVENGED_L7_SHIM;
+constexpr uint8_t QUALITY_RETROFIT_HYBRID   = QualityFlags::QUALITY_RETROFIT_HYBRID;
+constexpr uint8_t QUALITY_OUT_OF_BOUNDS     = QualityFlags::QUALITY_OUT_OF_BOUNDS;
+constexpr uint8_t QUALITY_SPOOF_SUSPECT     = QualityFlags::QUALITY_SPOOF_SUSPECT;
 
 constexpr size_t CACHE_LINE_SIZE = 64;
 constexpr size_t RING_CAPACITY = 1024; // Power of 2
@@ -388,6 +394,36 @@ static_assert(sizeof(TrustRingPromotionSlot) == 64, "TrustRingPromotionSlot must
 static_assert(std::is_standard_layout_v<TrustRingPromotionSlot>, "TrustRingPromotionSlot must be standard layout.");
 static_assert(std::is_trivially_copyable_v<TrustRingPromotionSlot>, "TrustRingPromotionSlot must be trivially copyable.");
 
+// Sprint 23 (S23-UHAI-QF-02): Additive Fixed-Point SI ActuatorCommand (80B <= 96B) & 128B ActuatorSlot
+#pragma pack(push, 8)
+struct alignas(8) ActuatorCommand {
+    uint64_t command_id{0};             // Offset 0  (8B): Monotonic L4 actuation command ID
+    uint64_t workflow_token_id{0};      // Offset 8  (8B): Originating BPMN execution token ID
+    uint64_t timestamp_hlc{0};          // Offset 16 (8B): HLC issuance timestamp
+    uint32_t target_actuator_id{0};     // Offset 24 (4B): Canonical physical actuator registry ID
+    uint16_t action_code{0};            // Offset 28 (2B): Bounded action enum / command opcode
+    uint8_t  quality_flag{QualityFlags::QUALITY_HARDWARE_ROOT}; // Offset 30 (1B): Airgap flag (0x02 req for L1 HAL)
+    uint8_t  reserved_flags{0};         // Offset 31 (1B): Explicit alignment padding
+    int64_t  target_value_si{0};        // Offset 32 (8B): Canonical fixed-point SI target (mK, uJ, ml, bp)
+    int64_t  slew_rate_si_per_sec{0};   // Offset 40 (8B): Canonical slew rate clamp (SI units/s)
+    uint8_t  ed25519_sig_prefix[32]{0}; // Offset 48 (32B): Execution authority Ed25519 signature digest/prefix
+};
+#pragma pack(pop)
+static_assert(sizeof(ActuatorCommand) == 80, "ActuatorCommand must be 80 bytes (<= 96B canonical max).");
+static_assert(sizeof(ActuatorCommand) <= 96, "ActuatorCommand must fit inside 96B bound.");
+static_assert(alignof(ActuatorCommand) == 8, "ActuatorCommand must align to 8 bytes.");
+static_assert(std::is_standard_layout_v<ActuatorCommand>, "ActuatorCommand must be standard layout.");
+static_assert(std::is_trivially_copyable_v<ActuatorCommand>, "ActuatorCommand must be trivially copyable.");
+
+struct alignas(CACHE_LINE_SIZE) ActuatorSlot {
+    ActuatorCommand command{};
+    uint8_t pad[48]{}; // Pads 80 bytes to 128 bytes (2 CPU cache lines)
+};
+static_assert(sizeof(ActuatorSlot) == 128, "ActuatorSlot must occupy exactly 2 cache lines (128 bytes).");
+static_assert(alignof(ActuatorSlot) == 64, "ActuatorSlot must align to 64 bytes.");
+static_assert(std::is_standard_layout_v<ActuatorSlot>, "ActuatorSlot must be standard layout.");
+static_assert(std::is_trivially_copyable_v<ActuatorSlot>, "ActuatorSlot must be trivially copyable.");
+
 struct alignas(CACHE_LINE_SIZE) SharedRingHeader {
     // Cache Line 0 (offset 0..63): Producer write state & overrun accounting
     alignas(CACHE_LINE_SIZE) std::atomic<uint64_t> write_index{0};
@@ -467,6 +503,8 @@ public:
             buffer_[w & (Capacity - 1)].event = item;
         } else if constexpr (requires { buffer_[0].promotion = item; }) {
             buffer_[w & (Capacity - 1)].promotion = item;
+        } else if constexpr (requires { buffer_[0].command = item; }) {
+            buffer_[w & (Capacity - 1)].command = item;
         } else {
             buffer_[w & (Capacity - 1)] = item;
         }
@@ -502,6 +540,8 @@ public:
             item = buffer_[r & (Capacity - 1)].event;
         } else if constexpr (requires { item = buffer_[0].promotion; }) {
             item = buffer_[r & (Capacity - 1)].promotion;
+        } else if constexpr (requires { item = buffer_[0].command; }) {
+            item = buffer_[r & (Capacity - 1)].command;
         } else {
             item = buffer_[r & (Capacity - 1)];
         }
@@ -1281,8 +1321,14 @@ namespace uhai {
     using oasis::uhai::TOTAL_SHM_SIZE;
     using oasis::uhai::QUALITY_SIMULATED;
     using oasis::uhai::QUALITY_HARDWARE_ROOT;
+    using oasis::uhai::QUALITY_SCAVENGED_L7_SHIM;
+    using oasis::uhai::QUALITY_RETROFIT_HYBRID;
+    using oasis::uhai::QUALITY_OUT_OF_BOUNDS;
+    using oasis::uhai::QUALITY_SPOOF_SUSPECT;
     using oasis::uhai::TelemetrySample;
     using oasis::uhai::TelemetrySlot;
+    using oasis::uhai::ActuatorCommand;
+    using oasis::uhai::ActuatorSlot;
     using oasis::uhai::SharedRingHeader;
     using oasis::uhai::IntentType;
     using oasis::uhai::SpatialIntentPayload;

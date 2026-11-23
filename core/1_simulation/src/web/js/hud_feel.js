@@ -501,6 +501,10 @@
           } else if (soc.suggest_learning_pivot) {
             titleParts.push('Studying or inspecting will help first');
           }
+          if (soc.sigma_auto_quest_ready === true) {
+            titleParts.push('Homestead rhythm feels heavy — Sigma suggests assistive automation in L6 Companion');
+          }
+          thoughtEl.dataset.sigmaAutoQuest = soc.sigma_auto_quest_ready === true ? 'ready' : 'idle';
           if (titleParts.length > 0) {
             thoughtEl.title = titleParts.join(' · ');
           } else {

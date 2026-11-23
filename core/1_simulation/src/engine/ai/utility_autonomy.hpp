@@ -218,12 +218,17 @@ public:
     }
 
     // Autonomous chicken behavior: calm 20-35 sim-minute foraging, watering, roosting, and egg-laying into coop inventory.
+    // Optionally evaluates predator hazard / clipped-wing fence barriers via Four Socratic Pillars (ANIMAL profile).
     static inline AutonomousActivity StepChickenAutonomy(
         AgentDrivesComponent& drives,
         AutonomyStateComponent& state,
         InventoryComponent& coop_inventory,
         uint32_t sim_dt_ms,
-        std::string_view egg_item_id = "fresh_egg"
+        std::string_view egg_item_id = "fresh_egg",
+        uint16_t predator_hazard_bp = 0u,
+        const ai::SocraticPersonalityWeights* hen_personality = nullptr,
+        ai::SocraticResolutionOutcome* out_outcome = nullptr,
+        uint32_t forage_ability_bp = ai::kBpScale
     ) {
         drives.species = AgentSpecies::CHICKEN;
         StepDriveDecay(drives, sim_dt_ms);
@@ -259,6 +264,48 @@ public:
         const bool urgent_thirst = (drives.hydration_bp < 2200u) &&
                                    (state.current_activity != AutonomousActivity::CHICKEN_WATERING);
 
+        const bool use_socratic =
+            (predator_hazard_bp > 0u) || (hen_personality != nullptr) ||
+            (out_outcome != nullptr) || (forage_ability_bp < ai::kBpScale);
+        ai::SocraticResolutionOutcome s_out{};
+        bool evaluated_socratic = false;
+        const auto eval_forage_socratic = [&]() noexcept {
+            if (!evaluated_socratic) {
+                ai::SocraticActionContext s_ctx{};
+                s_ctx.agent_kind              = ai::AgentArchetypeKind::ANIMAL;
+                s_ctx.affordance_hash         = ai::HashAffordanceId("aff.hen_forage_pasture");
+                s_ctx.pillars.ability_bp      = (drives.energy_bp == 0u)
+                                                    ? 0u
+                                                    : std::min(forage_ability_bp, ai::kBpScale);
+                s_ctx.pillars.skill_bp        = ai::kBpScale;
+                s_ctx.pillars.will_bp         = (drives.hunger_bp >= 5000u)
+                                                    ? 7500u
+                                                    : std::clamp(7500u + (5000u - drives.hunger_bp) / 2u, 7500u, ai::kBpScale);
+                s_ctx.pillars.judgment_bp     = (predator_hazard_bp >= 4000u) ? 1000u : 8500u;
+                s_ctx.environmental_hazard_bp = predator_hazard_bp;
+                const ai::SocraticPersonalityWeights pers =
+                    (hen_personality != nullptr) ? *hen_personality : ai::SocraticPersonalityWeights{};
+                s_out = ai::ResolveSocraticAction(s_ctx, pers, state.rng_state);
+                if (out_outcome != nullptr) {
+                    *out_outcome = s_out;
+                }
+                evaluated_socratic = true;
+            }
+        };
+
+        if (use_socratic && state.current_activity != AutonomousActivity::CHICKEN_LAYING_EGG && !urgent_thirst) {
+            eval_forage_socratic();
+            if ((predator_hazard_bp >= 4000u || forage_ability_bp == 0u) &&
+                s_out.acted == 0u &&
+                state.current_activity == AutonomousActivity::CHICKEN_FORAGING) {
+                state.current_activity = AutonomousActivity::CHICKEN_ROOSTING;
+                const uint32_t roost_ms = 30u * kSimMsPerMinute;
+                state.dwell_timer.Start(roost_ms, roost_ms);
+                ++state.transition_count;
+                return state.current_activity;
+            }
+        }
+
         if (state.current_activity != AutonomousActivity::IDLE &&
             !timer_done &&
             !state.dwell_timer.CanInterrupt() &&
@@ -276,11 +323,20 @@ public:
                 const uint32_t roost_ms = 30u * kSimMsPerMinute;
                 state.dwell_timer.Start(roost_ms, roost_ms);
             } else {
-                state.current_activity = AutonomousActivity::CHICKEN_FORAGING;
-                const uint32_t forage_ms = SampleDwellSimMs(
-                    state.rng_state, kChickenMinForageSimMs, kChickenMaxForageSimMs
-                );
-                state.dwell_timer.Start(forage_ms, forage_ms);
+                if (use_socratic) {
+                    eval_forage_socratic();
+                }
+                if (use_socratic && s_out.acted == 0u) {
+                    state.current_activity = AutonomousActivity::CHICKEN_ROOSTING;
+                    const uint32_t roost_ms = 30u * kSimMsPerMinute;
+                    state.dwell_timer.Start(roost_ms, roost_ms);
+                } else {
+                    state.current_activity = AutonomousActivity::CHICKEN_FORAGING;
+                    const uint32_t forage_ms = SampleDwellSimMs(
+                        state.rng_state, kChickenMinForageSimMs, kChickenMaxForageSimMs
+                    );
+                    state.dwell_timer.Start(forage_ms, forage_ms);
+                }
             }
             ++state.transition_count;
         }

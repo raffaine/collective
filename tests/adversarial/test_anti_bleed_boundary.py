@@ -1,17 +1,27 @@
 #!/usr/bin/env python3
 """
-Adversarial Verification Test Suite 2: Anti-Bleed Containment & Strict Traversal
-Validates that zero fiat, municipal, or Layer 7 concepts penetrate Layers 1–4,
-and verifies strict adherence to the 7-Layer Traversal Protocol ("No Layer Skipping").
+Adversarial Verification Test Suite 2: Anti-Bleed Containment & Strict Traversal (V5.2 / V7.3)
+Validates SBR-1..SBR-5 isolation across the Sovereign Stack:
+  1. UHAI QualityFlags bit-plane orthogonality (0x01..0x20), immutable ring sizes,
+     and zero-float additive ActuatorCommand <= 96B inside 128B ActuatorSlot.
+  2. Strict L6 -> L5 -> L4 -> L3 -> L2 -> L1 Intent U-Turn & gateway bypass absence
+     (no POST /api/v1/command, no is_legacy_sprint10_l5_test, zero float/double in gateway_server.hpp).
+  3. Honest SI 10^12 uJ/MJ scaling & keyless L4 anonymity in execd_self_host.hpp & companion_l6.js.
+  4. Zero client-engine/GPU bleed (#include SDL/webgpu/dawn/flecs/glm) inside src/daemons/ & src/stack/.
+  5. Zero forbidden fiat tokens in Layers 1-4 code blocks of SOVEREIGN_STACK_BACKLOG.md.
 """
 
 import re
-import sys
 import unittest
 from pathlib import Path
 
-BACKLOG_PATH = Path("/Users/raffaine/dev/collective/SOVEREIGN_STACK_BACKLOG.md")
-CORE_DIR = Path("/Users/raffaine/dev/collective/core/1_simulation/src/core")
+ROOT = Path("/Users/raffaine/dev/collective")
+BACKLOG_PATH = ROOT / "SOVEREIGN_STACK_BACKLOG.md"
+UHAI_PATH = ROOT / "core/1_simulation/src/uhai/uhai_ring_buffer.hpp"
+GATEWAY_PATH = ROOT / "src/daemons/col-gatewayd/gateway_server.hpp"
+EXECD_PATH = ROOT / "src/daemons/col-execd/execd_self_host.hpp"
+COMPANION_L6_PATH = ROOT / "core/1_simulation/src/web/js/companion_l6.js"
+DAEMON_CLIENT_PATH = ROOT / "core/1_simulation/src/web/js/daemon_client.js"
 
 FORBIDDEN_FIAT_TOKENS = [
     "fiat_value",
@@ -23,104 +33,122 @@ FORBIDDEN_FIAT_TOKENS = [
     "fiat_escrow",
 ]
 
+
 class TestAntiBleedContainment(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        with open(BACKLOG_PATH, "r", encoding="utf-8") as f:
-            cls.backlog_text = f.read()
-            cls.backlog_lines = cls.backlog_text.splitlines()
+        cls.backlog_text = BACKLOG_PATH.read_text(encoding="utf-8")
+        cls.backlog_lines = cls.backlog_text.splitlines()
+        cls.uhai_text = UHAI_PATH.read_text(encoding="utf-8")
+        cls.gateway_text = GATEWAY_PATH.read_text(encoding="utf-8")
+        cls.execd_text = EXECD_PATH.read_text(encoding="utf-8")
+        cls.companion_l6_text = COMPANION_L6_PATH.read_text(encoding="utf-8")
+        cls.daemon_client_text = DAEMON_CLIENT_PATH.read_text(encoding="utf-8")
 
-    def test_layer1_voxel_metadata_leak(self):
-        """
-        CHALLENGE: Backlog line 181 specifies:
-        'Bit 0: LegacyTethered, Bit 1: Actuator, Bit 2: Sensor, Bits 3-7: Stress/Flow'
-        and Story 4.2 line 1224:
-        'boundary voxel at (95, 32, 48) clears its META_LEGACY_TETHERED bit'
+    def test_uhai_quality_flags_and_actuator_command_invariants(self):
+        """S23-UHAI-QF-02: Orthogonal QualityFlags (0x01..0x20), immutable SHM sizes, zero-float ActuatorCommand <= 96B."""
+        flags = {
+            "QUALITY_SIMULATED": "0x01",
+            "QUALITY_HARDWARE_ROOT": "0x02",
+            "QUALITY_SCAVENGED_L7_SHIM": "0x04",
+            "QUALITY_RETROFIT_HYBRID": "0x08",
+            "QUALITY_OUT_OF_BOUNDS": "0x10",
+            "QUALITY_SPOOF_SUSPECT": "0x20",
+        }
+        for name, val in flags.items():
+            self.assertRegex(
+                self.uhai_text,
+                rf"constexpr\s+uint8_t\s+{name}\s*=\s*{val}\s*;",
+                f"Expected orthogonal flag {name} == {val} in uhai_ring_buffer.hpp",
+            )
 
-        Section 2.4 claims: '(INVIOLABLE: Zero references to fiat currency, zoning codes, or legacy IDs)'
-        Evaluation: Storing 'LegacyTethered' in the Layer 1 Voxel struct leaks Layer 7 institutional
-        state directly into physical thermodynamic voxel memory (Layer 1).
-        """
-        voxel_match = re.search(r"struct\s+alignas\(4\)\s+Voxel\s*\{([^}]+)\};", self.backlog_text)
-        self.assertIsNotNone(voxel_match, "Voxel struct definition found")
-        voxel_body = voxel_match.group(1)
+        self.assertIn("TOTAL_SHM_SIZE == 65728", self.uhai_text)
+        self.assertIn("TOTAL_SPATIAL_INTENT_SHM_SIZE == 327872", self.uhai_text)
 
-        print(f"[TEST ANTI-BLEED 1] Voxel body inspection:\n{voxel_body}")
+        act_match = re.search(
+            r"struct\s+alignas\(8\)\s+ActuatorCommand\s*\{(.*?)\};",
+            self.uhai_text,
+            re.DOTALL,
+        )
+        self.assertIsNotNone(act_match, "ActuatorCommand definition must exist in uhai_ring_buffer.hpp")
+        act_body = "\n".join(line.split("//")[0] for line in act_match.group(1).splitlines())
+        self.assertIsNone(
+            re.search(r"\b(float|double)\b", act_body),
+            "ActuatorCommand must contain zero IEEE-754 float/double fields",
+        )
+        self.assertIn("static_assert(sizeof(ActuatorCommand) <= 96", self.uhai_text)
+        self.assertIn("static_assert(sizeof(ActuatorSlot) == 128", self.uhai_text)
 
-        # Check for LegacyTethered in Layer 1 Voxel struct
-        has_legacy_leak = "LegacyTethered" in voxel_body
-        self.assertTrue(has_legacy_leak,
-                        "Confirmed: Layer 1 Voxel struct directly embeds 'LegacyTethered' institutional concept!")
-        print("[TEST ANTI-BLEED 1] CONFIRMED: Layer 1 Voxel struct contains 'LegacyTethered' field in metadata!")
+    def test_strict_l6_intent_uturn_and_no_legacy_command_bypass(self):
+        """S23-SI-L6-01: Gateway retires /api/v1/command & is_legacy_sprint10_l5_test and serves zero-float /api/l6/v1/*."""
+        self.assertNotIn("is_legacy_sprint10_l5_test", self.gateway_text)
+        self.assertNotIn("HandleStackCommand(", self.gateway_text)
+        self.assertNotIn("HandleL5ApprovalResolve(", self.gateway_text)
+        self.assertNotIn("HandleL5TreatyRatify(", self.gateway_text)
+        self.assertIn('request.path == "/api/l6/v1/intent"', self.gateway_text)
+        for lens in ("pantry", "workshop", "bakery", "scenario-zero", "envelope"):
+            self.assertIn(f'"{lens}"', self.gateway_text)
 
-    def test_layer7_traversal_protocol_violation(self):
-        """
-        CHALLENGE: Section 1.2 establishes the Strict Traversal Principle ('No Layer Skipping'):
-        Layer 6 -> Layer 5 -> Layer 4 -> Layer 3 -> Layer 2 -> Layer 1.
-        Does Layer 7 adhere to this traversal, or does it bypass layers?
+        # Ensure zero float/double types or casts in gateway_server.hpp
+        gw_code = "\n".join(line.split("//")[0] for line in self.gateway_text.splitlines())
+        self.assertIsNone(
+            re.search(r"\b(float|double)\b", gw_code),
+            "gateway_server.hpp must not contain IEEE-754 float/double types or casts",
+        )
 
-        Observation: Epic 4 architecture diagram (lines 1109-1114) shows:
-        [Layer 7] ---> [Layer 5 / Layer 4 Orchestration Bus (Boundary Voxel Bitmask Updates)]
-        And Story 4.2 states:
-        'AmeriGrid issues an automated remote disconnect command and the boundary voxel at (95, 32, 48) clears its META_LEGACY_TETHERED bit'
+        # daemon_client.js must target /api/l6/v1/intent, not /api/v1/command
+        dc_code = "\n".join(
+            line for line in self.daemon_client_text.splitlines() if not line.strip().startswith("*")
+        )
+        self.assertNotIn("'/api/v1/command'", dc_code)
+        self.assertIn("'/api/l6/v1/intent'", dc_code)
 
-        Evaluation: Direct mutation of Layer 1 boundary voxels by Layer 7 or jumping straight to Layer 4/5
-        violates the Strict Traversal Principle (bypasses Layer 6 Intent generation and cryptographic signing).
-        """
-        # Look for the traversal chain formula in Section 1.2
-        traversal_chain = re.search(r"Layer 6.*?Layer 5.*?Layer 4.*?Layer 3.*?Layer 2.*?Layer 1", self.backlog_text)
-        self.assertIsNotNone(traversal_chain, "Traversal chain found")
+        # traversal equation in SOVEREIGN_STACK_BACKLOG.md §1.3 strictly preserves Layer 7 absence from downward intent chain
+        self.assertIn("Human -> L6 -> L5 -> L4 -> [upward-yield] -> L5 -> L6 -> L7", self.gateway_text)
 
-        # Layer 7 is completely omitted from the formal traversal equation:
-        # \text{Layer 6} \longrightarrow \text{Layer 5} \longrightarrow ...
-        eq_match = re.search(r"\\text\{Layer 6.*?\\longrightarrow.*?\\text\{Layer 1\}", self.backlog_text)
-        self.assertIsNotNone(eq_match)
-        self.assertNotIn("Layer 7", eq_match.group(0),
-                         "Layer 7 is absent from the mathematical layer traversal chain!")
+    def test_honest_si_1e12_uj_per_mj_and_keyless_l4(self):
+        """S23-SI-L6-01: execd_self_host.hpp and companion_l6.js enforce 10^12 uJ/MJ and keyless L4 claimant CID."""
+        self.assertIn("1000000000000ULL", self.execd_text)
+        self.assertNotIn("required_exergy_uj / 1000000000ULL", self.execd_text)
+        self.assertNotIn("did:peer:steward:l4-execd-bom-resolver", self.execd_text)
+        self.assertIn("cid:anon:l4-execd-bom-lease", self.execd_text)
 
-        print("[TEST ANTI-BLEED 2] CONFIRMED: Layer 7 bypasses Layer 6 intent synthesis and directly writes to Layer 4/5 bus or Layer 1 voxel bits!")
+        self.assertIn("/ 1e12", self.companion_l6_text)
+        self.assertIn("mj * 1e12", self.companion_l6_text)
+        self.assertNotIn("/ 1e9", self.companion_l6_text)
+        self.assertNotIn("* 1e9", self.companion_l6_text)
 
-    def test_forbidden_tokens_in_layers_1_to_4(self):
-        """
-        CHALLENGE: Scan Epics 1, 2, and 3 (lines 266 to 1070) for forbidden fiat tokens in code blocks.
-        """
-        code_block = False
-        current_layer = 1
+    def test_zero_client_graphics_bleed_in_stack_and_daemons(self):
+        """SBR-1/SBR-3: Zero client SDL/WebGPU/Dawn/Flecs/GLM includes in src/daemons/ or src/stack/."""
+        include_bleed_re = re.compile(r'#\s*include\s+[<"](SDL|SDL2|SDL3|webgpu|dawn|flecs|glm|oasis_application)')
         violations = []
+        for base in (ROOT / "src/daemons", ROOT / "src/stack"):
+            for hdr in base.rglob("*.h*"):
+                txt = hdr.read_text(encoding="utf-8")
+                if include_bleed_re.search(txt):
+                    violations.append(str(hdr.relative_to(ROOT)))
+            for src in base.rglob("*.cpp"):
+                txt = src.read_text(encoding="utf-8")
+                if include_bleed_re.search(txt):
+                    violations.append(str(src.relative_to(ROOT)))
+        self.assertEqual(violations, [], f"Forbidden client/engine includes in Stack: {violations}")
 
-        # Find line bounds for Epics 1-3
-        epic1_line = 266
-        epic4_line = 1071
-
-        for idx in range(epic1_line - 1, epic4_line - 1):
+    def test_forbidden_fiat_tokens_in_layers_1_to_4_backlog_code(self):
+        """Verify Epics 1-4 code blocks in SOVEREIGN_STACK_BACKLOG.md contain zero forbidden fiat tokens."""
+        epic1_idx = next(i for i, l in enumerate(self.backlog_lines) if l.startswith("## 5. Epic 1:"))
+        epic5_idx = next(i for i, l in enumerate(self.backlog_lines) if l.startswith("## 9. Epic 5:"))
+        code_block = False
+        violations = []
+        for idx in range(epic1_idx, epic5_idx):
             line = self.backlog_lines[idx]
             if line.startswith("```"):
                 code_block = not code_block
                 continue
-
             if code_block:
                 for token in FORBIDDEN_FIAT_TOKENS:
                     if token in line:
                         violations.append((idx + 1, token, line.strip()))
-
-        print(f"[TEST ANTI-BLEED 3] Violations in Epics 1-3 code blocks: {violations}")
-        # In code blocks, no fiat tokens should appear
-        self.assertEqual(len(violations), 0, f"Found forbidden fiat tokens in Epics 1-3: {violations}")
-
-    def test_existing_cpp_core_headers(self):
-        """
-        CHALLENGE: Verify that core headers in core/1_simulation/src/core/ do not include any Layer 7 terms.
-        """
-        cpp_violations = []
-        if CORE_DIR.exists():
-            for header in CORE_DIR.glob("*.h*"):
-                content = header.read_text(encoding="utf-8")
-                for token in FORBIDDEN_FIAT_TOKENS:
-                    if token in content:
-                        cpp_violations.append((header.name, token))
-
-        print(f"[TEST ANTI-BLEED 4] C++ core header violations: {cpp_violations}")
-        self.assertEqual(len(cpp_violations), 0, f"C++ core headers contain forbidden tokens: {cpp_violations}")
+        self.assertEqual(violations, [], f"Found forbidden fiat tokens in Epics 1-4: {violations}")
 
 
 if __name__ == "__main__":

@@ -11,9 +11,9 @@
   // Configuration & Constants
   // =========================================================================
   const CONFIG = {
-    // Determine gateway API base: if served from same origin (e.g. gateway port 8443),
-    // use relative path; otherwise target localhost:8443
-    apiBase: (window.location.port === '8443') ? '' : 'http://localhost:8443',
+    // Determine gateway API base: if served from same origin (e.g. dev port 8090 or TLS port 8443),
+    // use relative path; otherwise target localhost:8090 dev gateway
+    apiBase: (window.location.port === '8090' || window.location.port === '8443') ? '' : 'http://localhost:8090',
     pollIntervalMs: 2000,
     requestTimeoutMs: 1500,
     localDid: 'did:peer:z6MkhaXgBZDvotDkL5257faiz4YzPXWy2nd6Vd4u'

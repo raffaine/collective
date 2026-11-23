@@ -6,8 +6,13 @@
 #include <cstdint>
 #include <cstring>
 #include <string>
+#include <string_view>
 #include <vector>
 
+#if defined(__clang__)
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wpadded"
+#endif
 #include <glm/glm.hpp>
 #include <flecs.h>
 
@@ -18,6 +23,11 @@
 #include "core/raycaster.hpp"
 #include "core/stochastic_boundary.hpp"
 #include "core/time_warp_controller.hpp"
+#if defined(__clang__)
+#pragma clang diagnostic pop
+#endif
+
+#include "engine/ai/socratic_action_engine.hpp"
 
 #ifndef OASIS_PSYCHOLOGY_DEFINED
 #define OASIS_PSYCHOLOGY_DEFINED
@@ -170,6 +180,10 @@ enum LegacyMindsetFlags : uint8_t {
     RESERVE_POWER_DRAW  = 1 << 3
 };
 
+#if defined(__clang__)
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wpadded"
+#endif
 struct AssimilationChecklist {
     bool enclosed_shelter_ok{false}; // > 18.0°C
     bool hydration_ok{false};        // > 50%
@@ -217,6 +231,111 @@ struct MigrationStagingQueue {
         staged_overflow_migrants = 0;
     }
 };
+#if defined(__clang__)
+#pragma clang diagnostic pop
+#endif
+
+// Zero-float Socratic cognitive agency state attached per migrant / neighbor NPC (STORY-21.2).
+// Kept strictly outside LegacyMigrantComponent & PsychologyComponent so existing #16 ABI stays invariant.
+#pragma pack(push, 8)
+struct alignas(8) NpcSocraticAgencyComponent {
+    oasis::engine::ai::SocraticPersonalityWeights personality{};
+    oasis::engine::ai::AgentMonotonyRing        monotony_ring{};
+    oasis::engine::ai::SocraticResolutionOutcome  last_outcome{};
+    uint64_t rng_state{0xA11CE402ULL};
+    uint32_t skill_bp{1400u};
+    uint32_t drudgery_drop_count{0u};
+};
+#pragma pack(pop)
+static_assert(sizeof(NpcSocraticAgencyComponent) == 176u &&
+              alignof(NpcSocraticAgencyComponent) == 8u &&
+              std::is_trivially_copyable_v<NpcSocraticAgencyComponent>,
+              "NpcSocraticAgencyComponent must be zero-float, 8-byte aligned, and 176 bytes.");
+
+/**
+ * @brief Evaluates an incoming NPC's task/chore through the Four Socratic Pillars
+ *        (`Ability -> Skill -> Will -> Judgment`), updates monotony & episodic memory,
+ *        and attributes repeated low-will drops to the homestead Sigma counter (D-5).
+ */
+[[nodiscard]] inline oasis::engine::ai::SocraticResolutionOutcome EvaluateNpcSocraticAction(
+    const LegacyMigrantComponent& mig,
+    oasis::psychology::PsychologyComponent& psy,
+    NpcSocraticAgencyComponent& agency,
+    std::string_view affordance_id,
+    uint32_t ability_bp,
+    uint32_t will_bp,
+    uint32_t judgment_bp,
+    uint16_t hazard_bp = 0u,
+    uint8_t context_flags = 0u,
+    uint32_t* shared_homestead_drudgery_counter = nullptr
+) {
+    using namespace oasis::engine::ai;
+
+    agency.personality = ToPersonalityWeightsFixed(
+        psy.facets.openness,
+        psy.facets.conscientiousness,
+        psy.facets.extraversion,
+        psy.facets.agreeableness,
+        psy.facets.neuroticism,
+        (mig.trust_ring_tier <= 3u) ? 100u : 0u
+    );
+
+    SocraticActionContext ctx{};
+    ctx.affordance_hash         = HashAffordanceId(affordance_id);
+    ctx.target_entity_uid       = mig.did_hash;
+    ctx.agent_kind              = AgentArchetypeKind::HUMAN_NPC;
+    ctx.pillars                 = SocraticPillarVector{
+        std::min(ability_bp, kBpScale),
+        std::min(agency.skill_bp, kBpScale),
+        std::min(will_bp, kBpScale),
+        std::min(judgment_bp, kBpScale)
+    };
+    ctx.stress_bp               = ClampFromUnitFloatBp(psy.stress);
+    ctx.monotony_penalty_bp     = agency.monotony_ring.ComputeMonotonyPenaltyBp(ctx.affordance_hash);
+    ctx.environmental_hazard_bp = hazard_bp;
+    ctx.context_flags           = context_flags;
+    if (ctx.stress_bp >= 7000u) {
+        ctx.context_flags |= SocraticContextFlags::BURNED_OUT;
+    }
+
+    const SocraticResolutionOutcome outcome =
+        ResolveSocraticAction(ctx, agency.personality, agency.rng_state);
+    agency.last_outcome = outcome;
+
+    if (outcome.acted != 0u) {
+        if ((ctx.context_flags & SocraticContextFlags::EXEMPT_OBSERVE) == 0u) {
+            agency.monotony_ring.RecordAction(ctx.affordance_hash);
+        }
+        if ((outcome.consequence.override_flags & OverrideFlags::GRANTS_EXPERIENTIAL_XP) != 0u &&
+            outcome.consequence.skill_xp_gain_bp > 0u) {
+            agency.skill_bp = std::min(kBpScale, agency.skill_bp + outcome.consequence.skill_xp_gain_bp);
+        }
+        if (outcome.consequence.memory_valence != 0) {
+            oasis::psychology::EpisodicMemoryNode node{};
+            node.timestamp_tick    = static_cast<uint64_t>(psy.memory_ring.total_recorded + 1u);
+            node.event_type        = static_cast<uint16_t>(oasis::psychology::MemoryEventType::UNKNOWN);
+            node.emotional_valence = outcome.consequence.memory_valence;
+            const int abs_val      = std::abs(static_cast<int>(outcome.consequence.memory_valence));
+            node.salience          = static_cast<uint8_t>(std::min(100, abs_val * 2));
+            node.flags             = (outcome.consequence.memory_valence < 0)
+                                         ? oasis::psychology::MemoryFlags::TRAUMA
+                                         : oasis::psychology::MemoryFlags::EUPHORIA;
+            std::memcpy(node.description, "socratic", 8u);
+            (void)psy.memory_ring.Push(node);
+        }
+    }
+
+    if (ShouldIncrementHomesteadDrudgeryCounter(
+            AgentArchetypeKind::HUMAN_NPC,
+            outcome.consequence.override_flags)) {
+        ++agency.drudgery_drop_count;
+        if (shared_homestead_drudgery_counter != nullptr) {
+            ++(*shared_homestead_drudgery_counter);
+        }
+    }
+
+    return outcome;
+}
 
 [[nodiscard]] constexpr bool IsMigrantAvatarVoxelMaterial(uint32_t mat_id) noexcept {
     return mat_id == MAT_MIGRANT_R6 || mat_id == MAT_RESIDENT_R3 || mat_id == MAT_STEWARD_R1;
@@ -359,7 +478,11 @@ inline uint32_t SpawnMigrationWaveInOasis(
     return to_spawn;
 }
 
-inline void StepLegacyFrictionSystem(flecs::world& ecs, float sim_hours_dt) {
+inline void StepLegacyFrictionSystem(
+    flecs::world& ecs,
+    float sim_hours_dt,
+    uint32_t* out_homestead_drudgery_counter = nullptr
+) {
     if (sim_hours_dt < 0.0f) {
         return;
     }
@@ -476,6 +599,33 @@ inline void StepLegacyFrictionSystem(flecs::world& ecs, float sim_hours_dt) {
         }
 
         mig.checklist = EvaluateMigrantChecklist(som, psy, mig, som.ambient_temp_c);
+
+        if (npc_ent.has<NpcSocraticAgencyComponent>()) {
+            auto& agency = npc_ent.get_mut<NpcSocraticAgencyComponent>();
+            const bool is_r6 = (mig.trust_ring_tier == 6u);
+            const uint32_t ability_bp = (som.caloric_reserve < 400.0 || som.hydration < 0.15f)
+                ? 0u
+                : (is_r6 ? 8000u : 9000u);
+            const uint32_t will_bp = is_r6
+                ? ((psy.stress >= 0.70f || (mig.mindset_flags & SCARCITY_ANXIETY) != 0u) ? 1500u : 4500u)
+                : 8200u;
+            const uint32_t judgment_bp = is_r6
+                ? (((mig.mindset_flags & CONFLICT_REGRESSION) != 0u) ? 1800u : 6500u)
+                : 8800u;
+            const std::string_view task_aff = is_r6 ? "aff.cob_plastering" : "aff.mutual_aid_chore";
+            (void)EvaluateNpcSocraticAction(
+                mig,
+                psy,
+                agency,
+                task_aff,
+                ability_bp,
+                will_bp,
+                judgment_bp,
+                0u,
+                oasis::engine::ai::SocraticContextFlags::NONE,
+                out_homestead_drudgery_counter
+            );
+        }
     });
 }
 
@@ -638,10 +788,12 @@ namespace oasis {
     using oasis::migration::LegacyMindsetFlags;
     using oasis::migration::AssimilationChecklist;
     using oasis::migration::LegacyMigrantComponent;
+    using oasis::migration::NpcSocraticAgencyComponent;
     using oasis::migration::MigrationStagingQueue;
     using oasis::migration::CountActiveMigrantNpcs;
     using oasis::migration::SpawnMigrationWaveInOasis;
     using oasis::migration::EvaluateMigrantChecklist;
+    using oasis::migration::EvaluateNpcSocraticAction;
     using oasis::migration::StepLegacyFrictionSystem;
     using oasis::migration::TryPromoteMigrantR6ToR3;
     using oasis::migration::TryPromoteMigrantR3ToR1;

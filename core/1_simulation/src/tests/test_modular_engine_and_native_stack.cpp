@@ -869,7 +869,7 @@ TEST_CASE("Pillar 6: Solo 4-Node Homestead Cluster, strict cross-node BPMN token
         "Raw Apple Cider Vinegar",
         "Fermentation & Broth Acidifier",
         "L7 Specialty Grocer ($8.00/bottle)",
-        1600000000ULL,
+        1600000000000ULL,
         800
     );
     REQUIRE(custom_need.is_custom_mesh_need == 1u);
@@ -1085,7 +1085,7 @@ TEST_CASE("Pillar 6: Solo 4-Node Homestead Cluster, strict cross-node BPMN token
     claimed_pea = FindTaskById(runtime, "task:pea_1_plow_amend");
     REQUIRE(claimed_pea->task_commitment_state == TaskCommitmentState::COMPLETED);
     REQUIRE(FindTaskById(runtime, "task:pea_2_erect_trellis")->bpmn_token_state == BpmnTokenState::ACTIVE_TOKEN);
-    REQUIRE(swarm.total_bcc_settled_uj == 800000000ULL);
+    REQUIRE(swarm.total_bcc_settled_uj == 800000000000ULL);
     REQUIRE(swarm.total_events_emitted >= 2ULL);
     REQUIRE(runtime.GetLedger().VerifyPairwiseZeroSumInvariant());
     REQUIRE_FALSE(runtime.GetLedger().mesh_weather_feed.empty());

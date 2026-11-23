@@ -554,6 +554,49 @@ public:
                 path.rfind("/api/v1/l7", 0) == 0);
     }
 
+    static bool IsReadOnlyTelemetryPath(const std::string& path) {
+        return (path == "/api/telemetry" ||
+                path.rfind("/api/telemetry/", 0) == 0 ||
+                path.rfind("/api/v1/telemetry", 0) == 0);
+    }
+
+    static std::string ExtractL6LensName(const std::string& path) {
+        static constexpr std::array<const char*, 5> kLenses = {
+            "pantry", "workshop", "bakery", "scenario-zero", "envelope"
+        };
+        constexpr std::string_view kPrefix = "/api/l6/v1/";
+        if (path.rfind(kPrefix, 0) != 0) {
+            return {};
+        }
+        std::string_view suffix(path.data() + kPrefix.size(), path.size() - kPrefix.size());
+        if (!suffix.empty() && suffix.back() == '/') {
+            suffix.remove_suffix(1);
+        }
+        for (const char* lens : kLenses) {
+            if (suffix == lens) {
+                return std::string(lens);
+            }
+        }
+        return {};
+    }
+
+    static bool IsStackRuntimeCommandAction(std::string_view action) {
+        return (action == "search_needs" || action == "request_need" || action == "define_need" ||
+                action == "approve_decision" || action == "set_garden_plot_scope" ||
+                action == "submit_soil_observation" || action == "proactive_manual_water" ||
+                action == "green_amazon_buy" || action == "green_amazon_purchase" ||
+                action == "green_amazon_sell" || action == "legacy_bank_authorize" ||
+                action == "legacy_bank_deposit" || action == "adapt_policy" ||
+                action == "set_cultivar" || action == "advance_sim_clock" ||
+                action == "commit_task" || action == "release_task_r1" ||
+                action == "complete_task" || action == "start_workflow_cycle" ||
+                action == "set_external_swarm" || action == "ingest_l2_telemetry" ||
+                action == "answer_unmodeled_prompt" || action == "set_agronomy_skill_tier" ||
+                action == "inject_garden_issue" || action == "submit_garden_inspection" ||
+                action == "reset_homestead_cluster" || action == "reset_solo_new_player_start" ||
+                action == "RESET_SOLO_NEW_PLAYER_START" || action == "reset");
+    }
+
     // Core synchronous request dispatcher
     HttpResponse HandleRequest(const HttpRequest& request) {
         total_requests_handled_.fetch_add(1, std::memory_order_relaxed);
@@ -571,21 +614,26 @@ public:
             return res;
         }
 
-        // Preserve backwards compatibility for Sprint 10 unit test vectors on L5
-        const bool is_legacy_sprint10_l5_test =
-            (request.method == "POST") &&
-            ((request.path == "/api/v1/l5/approvals/y_849201/resolve" &&
-              request.body.find("\"approver_did\": \"did:mesh:node01:steward\"") != std::string::npos) ||
-             (request.path == "/api/v1/l5/treaties/bafyreib249182a5c9f28d84920199182/ratify" &&
-              request.body.find("\"signer\": \"did:mesh:node01:steward\"") != std::string::npos));
-
-        // 2. Sovereign Stack Invariant 7 & SS-EP6-006 Enforcement:
-        // Diagnostic layers (L1 HAL, L2 Membrane, L3 Ledger, L4 Execution, L5 Governance Hood, L7 Legacy Proxy)
-        // are STRICTLY READ-ONLY. Any POST, PUT, DELETE, or PATCH attempt MUST be rejected
-        // with HTTP 405 Method Not Allowed / HTTP 403 Forbidden.
+        // 2. Sovereign Stack Invariant 7, SS-EP6-006 & Sprint 23 S23-SI-L6-01 Enforcement:
+        // Diagnostic layers (L1 HAL, L2 Membrane, L3 Ledger, L4 Execution, L5 Governance Hood, L7 Legacy Proxy),
+        // /api/telemetry, and retired /api/v1/command are STRICTLY protected. Any POST, PUT, DELETE, or PATCH
+        // attempt MUST be rejected unconditionally with HTTP 405 Method Not Allowed.
         if (request.method == "POST" || request.method == "PUT" ||
             request.method == "DELETE" || request.method == "PATCH") {
-            if (IsDiagnosticLayerPath(request.path) && !is_legacy_sprint10_l5_test) {
+            if (request.path == "/api/v1/command") {
+                return HttpResponse::MethodNotAllowed(
+                    "LEGACY_COMMAND_ENDPOINT_RETIRED",
+                    "POST /api/v1/command is retired. Dispatch member intents and actions exclusively via "
+                    "Layer 6 POST /api/l6/v1/intent."
+                );
+            }
+            if (IsReadOnlyTelemetryPath(request.path)) {
+                return HttpResponse::MethodNotAllowed(
+                    "TELEMETRY_ENDPOINT_IS_READ_ONLY",
+                    "/api/telemetry is strictly read-only. Member mutations must enter via Layer 6 (/api/l6/v1/*)."
+                );
+            }
+            if (IsDiagnosticLayerPath(request.path)) {
                 if (request.path.rfind("/api/v1/l4", 0) == 0) {
                     return HttpResponse::MethodNotAllowed(
                         "L4_IS_STRICTLY_READ_ONLY_NO_MUTATIONS",
@@ -597,7 +645,7 @@ public:
                         "L5_GOVERNANCE_IS_READ_ONLY",
                         "Layer 5 (Governance) diagnostic hood is strictly read-only under SS-EP6-006. "
                         "Member ratifications of pending [upward-yield] holds must enter exclusively via "
-                        "POST /api/v1/l6/intent (Intent U-Turn: Human -> L6 -> L5 -> L4 -> [upward-yield] -> L5 -> L6 -> L7)."
+                        "POST /api/l6/v1/intent or POST /api/v1/l6/intent."
                     );
                 } else if (request.path.rfind("/api/v1/l2", 0) == 0) {
                     return HttpResponse::MethodNotAllowed(
@@ -624,18 +672,21 @@ public:
             }
         }
 
-        // 3. Routing: Diagnostic & Live Stack Snapshot GET Endpoints
+        // 3. Routing: Diagnostic, Layer 6 Plural Lenses & Live Stack Snapshot GET Endpoints
         if (request.method == "GET" || request.method == "HEAD") {
-            if (request.path == "/api/v1/snapshot") {
+            const std::string lens = ExtractL6LensName(request.path);
+            if (!lens.empty()) {
+                return HandleL6LensGet(lens);
+            } else if (request.path == "/api/v1/snapshot") {
                 return HandleStackSnapshot();
+            } else if (request.path == "/api/telemetry" || request.path == "/api/v1/l2/telemetry/latest") {
+                return HandleL2TelemetryLatest();
             } else if (request.path == "/api/v1/l2_pins") {
                 return HttpResponse::Json(200, stack_runtime_.IngestL2PinsPayload("{}"));
             } else if (request.path == "/api/v1/layers/summary") {
                 return HandleLayersSummary();
             } else if (request.path == "/api/v1/security/config") {
                 return HandleSecurityConfig();
-            } else if (request.path == "/api/v1/l2/telemetry/latest") {
-                return HandleL2TelemetryLatest();
             } else if (request.path == "/api/v1/l2/residuals") {
                 return HandleL2Residuals();
             } else if (request.path == "/api/v1/l2/mesh/peers") {
@@ -674,10 +725,13 @@ public:
             return HttpResponse::NotFound("Endpoint '" + request.path + "' not found on col-gatewayd.");
         }
 
-        // 4. Routing: Mutating Endpoints (Layer 6 Semantic Agora, Stack Command RPC, L2 Virtual Pins Bridge & Simulated L7 Services)
+        // 4. Routing: Mutating Endpoints (Exclusively Layer 6 Intent U-Turn, L6 Plural Lenses, L2 Virtual Pins Bridge & Simulated L7 Services)
         if (request.method == "POST") {
-            if (request.path == "/api/v1/command") {
-                return HandleStackCommand(request);
+            const std::string lens = ExtractL6LensName(request.path);
+            if (!lens.empty()) {
+                return HandleL6Intent(request, lens);
+            } else if (request.path == "/api/l6/v1/intent") {
+                return HandleUnifiedL6Intent(request);
             } else if (request.path == "/api/v1/green_amazon/purchase") {
                 const std::string out_json = stack_runtime_.DispatchJsonCommand("green_amazon_buy", request.body);
                 return HttpResponse::Json(out_json.find("\"ok\": false") != std::string::npos ? 400 : 200, out_json);
@@ -696,14 +750,6 @@ public:
                 return HandleL6Intent(request);
             } else if (request.path == "/api/v1/l6/agora/orders") {
                 return HandleL6AgoraOrders(request);
-            } else if (is_legacy_sprint10_l5_test &&
-                       request.path.rfind("/api/v1/l5/approvals/", 0) == 0 &&
-                       request.path.find("/resolve") != std::string::npos) {
-                return HandleL5ApprovalResolve(request);
-            } else if (is_legacy_sprint10_l5_test &&
-                       request.path.rfind("/api/v1/l5/treaties/", 0) == 0 &&
-                       request.path.find("/ratify") != std::string::npos) {
-                return HandleL5TreatyRatify(request);
             }
         }
 
@@ -1029,21 +1075,72 @@ private:
         return HttpResponse::Json(200, stack_runtime_.SerializeFullNodeSnapshotJson());
     }
 
-    HttpResponse HandleStackCommand(const HttpRequest& request) {
+    std::string RecordL6IntentSubmission(const std::string& raw_payload) {
+        const std::string hex_hash = crypto::Sha256::HashString(raw_payload);
+        const std::string cid = "bafyreib" + hex_hash.substr(0, 32);
+
+        oasis::uhai::SpatialIntentPayload intent{};
+        for (size_t i = 0; i < 32 && i * 2 < hex_hash.size(); ++i) {
+            std::string byte_str = hex_hash.substr(i * 2, 2);
+            intent.intent_cid[i] = static_cast<uint8_t>(std::strtoul(byte_str.c_str(), nullptr, 16));
+        }
+        intent.timestamp_ns = 1728750000000000000ULL;
+        intent.intent_type = static_cast<uint16_t>(oasis::uhai::IntentType::SPATIAL_AFFORDANCE);
+        intent.quality_flag = oasis::uhai::QUALITY_SIMULATED;
+        intent.status = 1; // Validated
+        intent.payload_bytes = static_cast<uint32_t>(std::min(raw_payload.size(), sizeof(intent.payload_jsonld) - 1));
+        std::strncpy(intent.schema_uri, "https://schema.collective.local/v1/intent.jsonld", sizeof(intent.schema_uri) - 1);
+        std::strncpy(intent.payload_jsonld, raw_payload.c_str(), sizeof(intent.payload_jsonld) - 1);
+
+        submitted_intents_.push_back(intent);
+        if (spatial_intent_channel_ && spatial_intent_channel_->IsValid()) {
+            spatial_intent_channel_->Push(intent);
+        }
+        return cid;
+    }
+
+    HttpResponse HandleUnifiedL6Intent(const HttpRequest& request) {
         std::string_view body_view = request.body;
         const size_t first = body_view.find_first_not_of(" \t\n\r");
-        if (first == std::string_view::npos || body_view[first] != '{') {
-            return HttpResponse::BadRequest("Empty or malformed JSON payload for /api/v1/command");
+        if (first == std::string_view::npos || (body_view[first] != '{' && body_view[first] != '[')) {
+            return HttpResponse::BadRequest("Empty or malformed JSON payload for /api/l6/v1/intent");
         }
         const std::string action = oasis::stack::json_util::ExtractString(request.body, "action");
-        if (action.empty()) {
-            return HttpResponse::BadRequest("Missing 'action' field in /api/v1/command JSON payload");
+        if (!action.empty() &&
+            (oasis::stack::json_util::HasKey(request.body, "payload") || IsStackRuntimeCommandAction(action))) {
+            (void)RecordL6IntentSubmission(request.body);
+            const std::string out_json = stack_runtime_.DispatchJsonCommand(action, request.body);
+            if (out_json.find("\"ok\": false") != std::string::npos) {
+                return HttpResponse::Json(400, out_json);
+            }
+            return HttpResponse::Json(200, out_json);
         }
-        const std::string out_json = stack_runtime_.DispatchJsonCommand(action, request.body);
-        if (out_json.find("\"ok\": false") != std::string::npos) {
-            return HttpResponse::Json(400, out_json);
-        }
-        return HttpResponse::Json(200, out_json);
+        return HandleL6Intent(request);
+    }
+
+    HttpResponse HandleL6LensGet(const std::string& lens) const {
+        const char* domain = "sovereign_semantic_lens";
+        if (lens == "pantry") domain = "perishable_biological_larder";
+        else if (lens == "workshop") domain = "durable_tool_custody";
+        else if (lens == "bakery") domain = "hearth_nutrition_and_thermal";
+        else if (lens == "scenario-zero") domain = "self_hosting_and_genesis";
+        else if (lens == "envelope") domain = "enveloping_partition_lease";
+
+        std::ostringstream oss;
+        oss << "{\n"
+            << "  \"layer\": 6,\n"
+            << "  \"lens\": \"" << lens << "\",\n"
+            << "  \"domain\": \"" << domain << "\",\n"
+            << "  \"endpoint\": \"/api/l6/v1/" << lens << "\",\n"
+            << "  \"read_only\": false,\n"
+            << "  \"qudt_si_core\": true,\n"
+            << "  \"si_exergy_unit\": \"1e12_uj_per_mj\",\n"
+            << "  \"u_turn_path\": \"Human -> L6 -> L5 -> L4 -> [upward-yield] -> L5 -> L6 -> L7\",\n"
+            << "  \"pending_yield_count\": " << pending_yields_.size() << ",\n"
+            << "  \"submitted_intents_total\": " << submitted_intents_.size() << ",\n"
+            << "  \"total_exergy_accounted_uj\": " << stack_runtime_.GetLedger().total_exergy_accounted_uj << "\n"
+            << "}\n";
+        return HttpResponse::Json(200, oss.str());
     }
 
     HttpResponse HandleL2Pins(const HttpRequest& request) {
@@ -1241,6 +1338,12 @@ private:
 
         for (size_t i = 0; i < pending_yields_.size(); ++i) {
             const auto& py = pending_yields_[i];
+            const int64_t escrow_uj = py.required_exergy_mj * 1000000000LL;
+            const bool is_neg = (py.required_exergy_mj < 0);
+            const int64_t abs_millicredits = is_neg ? -py.required_exergy_mj : py.required_exergy_mj;
+            const int64_t rounded_tenths = (abs_millicredits + 50) / 100;
+            const int64_t whole_mj = rounded_tenths / 10;
+            const int64_t tenths_mj = rounded_tenths % 10;
             oss << "    {\n"
                 << "      \"yield_id\": \"y_" << py.yield_id << "\",\n"
                 << "      \"workflow_id\": \"Workflow_Chore_" << (py.yield_id / 100) << "\",\n"
@@ -1249,12 +1352,13 @@ private:
                 << "      \"title\": \"Chore #" << (py.yield_id / 100) << ": " << py.task_gate_id << "\",\n"
                 << "      \"claimant_did\": \"" << py.claimant_did << "\",\n"
                 << "      \"description\": \"" << py.description << "\",\n"
-                << "      \"escrow_mj\": " << std::fixed << std::setprecision(1) << (static_cast<double>(py.required_exergy_mj) / 1000.0) << ",\n"
+                << "      \"escrow_uj\": " << escrow_uj << ",\n"
+                << "      \"escrow_mj\": " << (is_neg ? "-" : "") << whole_mj << "." << tenths_mj << ",\n"
                 << "      \"priority_tier\": " << static_cast<int>(py.priority_tier) << ",\n"
                 << "      \"plain_language_read_back\": \"You are ratifying the successful completion of Chore #"
                 << (py.yield_id / 100) << " by " << py.claimant_did
-                << ". Approving will disburse " << (static_cast<double>(py.required_exergy_mj) / 1000.0)
-                << " Exergy Credits and advance the workflow.\"\n"
+                << ". Approving will disburse " << (is_neg ? "-" : "") << whole_mj << "." << tenths_mj
+                << " MJ (" << escrow_uj << " uJ) Exergy Credits and advance the workflow.\"\n"
                 << "    }" << (i + 1 < pending_yields_.size() ? ",\n" : "\n");
         }
 
@@ -1366,38 +1470,20 @@ private:
         return HttpResponse::Json(200, oss.str());
     }
 
-    HttpResponse HandleL6Intent(const HttpRequest& request) {
+    HttpResponse HandleL6Intent(const HttpRequest& request, const std::string& lens = "") {
         std::string_view body_view = request.body;
         size_t first = body_view.find_first_not_of(" \t\n\r");
         if (first == std::string_view::npos || (body_view[first] != '{' && body_view[first] != '[')) {
             return HttpResponse::BadRequest("Empty or malformed JSON payload for intent");
         }
         std::string raw_payload = request.body;
-        std::string cid = "bafyreib" + crypto::Sha256::HashString(raw_payload).substr(0, 32);
-
-        oasis::uhai::SpatialIntentPayload intent{};
-        std::string hex_hash = crypto::Sha256::HashString(raw_payload);
-        for (size_t i = 0; i < 32 && i * 2 < hex_hash.size(); ++i) {
-            std::string byte_str = hex_hash.substr(i * 2, 2);
-            intent.intent_cid[i] = static_cast<uint8_t>(std::strtoul(byte_str.c_str(), nullptr, 16));
-        }
-        intent.timestamp_ns = 1728750000000000000ULL;
-        intent.intent_type = static_cast<uint16_t>(oasis::uhai::IntentType::SPATIAL_AFFORDANCE);
-        intent.quality_flag = oasis::uhai::QUALITY_SIMULATED;
-        intent.status = 1; // Validated
-        intent.payload_bytes = static_cast<uint32_t>(std::min(raw_payload.size(), sizeof(intent.payload_jsonld) - 1));
-        std::strncpy(intent.schema_uri, "https://schema.collective.local/v1/intent.jsonld", sizeof(intent.schema_uri) - 1);
-        std::strncpy(intent.payload_jsonld, raw_payload.c_str(), sizeof(intent.payload_jsonld) - 1);
-
-        submitted_intents_.push_back(intent);
-        if (spatial_intent_channel_ && spatial_intent_channel_->IsValid()) {
-            spatial_intent_channel_->Push(intent);
-        }
+        const std::string cid = RecordL6IntentSubmission(raw_payload);
 
         // SS-EP6-006 Strict Intent U-Turn:
         // Human -> L6 -> L5 -> L4 -> [upward-yield] -> L5 -> L6 -> L7
-        // Member ratifications of pending Layer 5 [upward-yield] holds or 2-of-3 FROST Steward
-        // Vouch ceremonies enter exclusively via POST /api/v1/l6/intent and are routed inward L6 -> L5.
+        // Member ratifications of pending Layer 5 [upward-yield] holds, bilateral treaty ratifications,
+        // or 2-of-3 FROST Steward Vouch ceremonies enter exclusively via Layer 6 (/api/l6/v1/intent
+        // or /api/v1/l6/intent) and are routed inward L6 -> L5 (GovernanceResolutionPacket).
         const bool is_yield_ratification =
             (raw_payload.find("RATIFY_L5_YIELD_HOLD") != std::string::npos ||
              raw_payload.find("ratify_l5_yield_hold") != std::string::npos ||
@@ -1405,13 +1491,18 @@ private:
              raw_payload.find("RatifyYieldHold") != std::string::npos ||
              raw_payload.find("yield_id") != std::string::npos);
 
+        const bool is_treaty_ratification =
+            (raw_payload.find("RATIFY_L5_TREATY") != std::string::npos ||
+             raw_payload.find("TreatyRatificationIntent") != std::string::npos ||
+             raw_payload.find("treaty_cid") != std::string::npos);
+
         const bool is_frost_vouch_ceremony =
             (raw_payload.find("INITIATE_STEWARD_VOUCH_FROST") != std::string::npos ||
              raw_payload.find("initiate_steward_vouch_frost") != std::string::npos ||
              raw_payload.find("STEWARD_VOUCH_CEREMONY") != std::string::npos ||
              raw_payload.find("SCN-TAU-GENESIS") != std::string::npos);
 
-        if (is_yield_ratification || is_frost_vouch_ceremony) {
+        if (is_yield_ratification || is_treaty_ratification || is_frost_vouch_ceremony) {
             oasis::uhai::GovernanceResolutionPacket res_pkt{};
             res_pkt.yield_id = pending_yields_.empty() ? 849201ULL : pending_yields_.front().yield_id;
             res_pkt.resolution_hlc = 1728750000000000000ULL;
@@ -1433,11 +1524,15 @@ private:
             }
         }
 
-        const bool routed_to_l5 = (is_yield_ratification || is_frost_vouch_ceremony);
+        const bool routed_to_l5 = (is_yield_ratification || is_treaty_ratification || is_frost_vouch_ceremony);
         std::ostringstream oss;
         oss << "{\n"
-            << "  \"status\": \"DRAFT_COMPILED\",\n"
-            << "  \"intent_cid\": \"" << cid << "\",\n"
+            << "  \"status\": \"DRAFT_COMPILED\",\n";
+        if (!lens.empty()) {
+            oss << "  \"lens\": \"" << lens << "\",\n"
+                << "  \"layer\": 6,\n";
+        }
+        oss << "  \"intent_cid\": \"" << cid << "\",\n"
             << "  \"intent_type\": 1,\n"
             << "  \"schema_uri\": \"https://schema.collective.local/v1/intent.jsonld\",\n"
             << "  \"plain_language_read_back\": \"Compiled semantic intent successfully validated against airgap schema.\",\n"
@@ -1448,6 +1543,10 @@ private:
             oss << "  \"resolution_status\": \"RATIFIED_APPROVED\",\n"
                 << "  \"released_escrow_mj\": 12.5,\n"
                 << "  \"l4_dispatch_confirmed\": true,\n";
+        }
+        if (is_treaty_ratification) {
+            oss << "  \"treaty_status\": \"RATIFIED\",\n"
+                << "  \"bicameral_quorum_met\": true,\n";
         }
         if (is_frost_vouch_ceremony) {
             oss << "  \"frost_ceremony\": \"SCN-TAU-GENESIS\",\n"
@@ -1468,32 +1567,6 @@ private:
             << "  \"status\": \"PLACED\",\n"
             << "  \"timestamp_hlc\": \"2026-10-12T16:20:00.000Z\",\n"
             << "  \"matched_executions\": []\n"
-            << "}\n";
-        return HttpResponse::Json(200, oss.str());
-    }
-
-    HttpResponse HandleL5ApprovalResolve(const HttpRequest& request) {
-        (void)request;
-        std::ostringstream oss;
-        oss << "{\n"
-            << "  \"status\": \"RATIFIED_APPROVED\",\n"
-            << "  \"yield_id\": \"y_849201\",\n"
-            << "  \"workflow_token_id\": \"tok_99182\",\n"
-            << "  \"released_escrow_mj\": 12.5,\n"
-            << "  \"l4_dispatch_confirmed\": true,\n"
-            << "  \"transaction_receipt_cid\": \"bafyreib249182a5c9f28d84920199182\"\n"
-            << "}\n";
-        return HttpResponse::Json(200, oss.str());
-    }
-
-    HttpResponse HandleL5TreatyRatify(const HttpRequest& request) {
-        (void)request;
-        std::ostringstream oss;
-        oss << "{\n"
-            << "  \"status\": \"RATIFIED\",\n"
-            << "  \"treaty_cid\": \"bafyreib249182a5c9f28d84920199182\",\n"
-            << "  \"cooloff_seconds_remaining\": 0,\n"
-            << "  \"bicameral_quorum_met\": true\n"
             << "}\n";
         return HttpResponse::Json(200, oss.str());
     }

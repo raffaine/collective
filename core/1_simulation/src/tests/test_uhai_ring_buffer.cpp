@@ -24,6 +24,25 @@ TEST_CASE("UHAI Memory Layout and Cacheline Isolation", "[layout]") {
         REQUIRE(alignof(TelemetrySlot) == 64);
 
         REQUIRE(TOTAL_SHM_SIZE == 65728);
+        REQUIRE(TOTAL_SPATIAL_INTENT_SHM_SIZE == 327872);
+
+        // Sprint 23 (S23-UHAI-QF-02): Non-breaking QualityFlags & additive zero-float ActuatorCommand <= 96B
+        REQUIRE(QualityFlags::QUALITY_SIMULATED == 0x01);
+        REQUIRE(QualityFlags::QUALITY_HARDWARE_ROOT == 0x02);
+        REQUIRE(QualityFlags::QUALITY_SCAVENGED_L7_SHIM == 0x04);
+        REQUIRE(QualityFlags::QUALITY_RETROFIT_HYBRID == 0x08);
+        REQUIRE(QualityFlags::QUALITY_OUT_OF_BOUNDS == 0x10);
+        REQUIRE(QualityFlags::QUALITY_SPOOF_SUSPECT == 0x20);
+
+        static_assert(sizeof(ActuatorCommand) <= 96u, "ActuatorCommand must not exceed 96 bytes.");
+        static_assert(sizeof(ActuatorSlot) == 128u, "ActuatorSlot must occupy 128 bytes (2 cache lines).");
+        REQUIRE(sizeof(ActuatorCommand) <= 96u);
+        REQUIRE(sizeof(ActuatorCommand) == 80u);
+        REQUIRE(alignof(ActuatorCommand) == 8u);
+        REQUIRE(std::is_standard_layout_v<ActuatorCommand>);
+        REQUIRE(std::is_trivially_copyable_v<ActuatorCommand>);
+        REQUIRE(sizeof(ActuatorSlot) == 128u);
+        REQUIRE(alignof(ActuatorSlot) == 64u);
     }
 
     SECTION("SharedRingHeader 3-cacheline isolation") {
@@ -359,4 +378,50 @@ TEST_CASE("UHAI POSIX Shared Memory Attachment and Channel IPC", "[shm][channel]
     }
 
     UhaiTelemetryChannel::Unlink(test_shm_name);
+}
+
+TEST_CASE("UHAI Additive ActuatorCommand (<=96B) inside 128B ActuatorSlot SPSC Roundtrip", "[actuator][layout][s23]") {
+    constexpr size_t ACTUATOR_SHM_SIZE = sizeof(SharedRingHeader) + RING_CAPACITY * sizeof(ActuatorSlot);
+    std::vector<uint8_t> memory(ACTUATOR_SHM_SIZE + 64, 0);
+    void* raw = memory.data();
+    size_t space = memory.size();
+    void* aligned = std::align(64, ACTUATOR_SHM_SIZE, raw, space);
+    REQUIRE(aligned != nullptr);
+
+    auto* header = reinterpret_cast<SharedRingHeader*>(aligned);
+    header->write_index.store(0);
+    header->read_index.store(0);
+    header->dropped_frames.store(0);
+    header->capacity = RING_CAPACITY;
+    header->element_size = sizeof(ActuatorSlot);
+    header->magic_signature = UHAI_MAGIC;
+    header->version = UHAI_VERSION;
+
+    LockFreeSpscRing<ActuatorSlot, RING_CAPACITY> ring(aligned);
+    REQUIRE(ring.IsEmpty());
+
+    ActuatorCommand cmd{};
+    cmd.command_id = 7001ULL;
+    cmd.workflow_token_id = 44102ULL;
+    cmd.timestamp_hlc = 1728750000000000000ULL;
+    cmd.target_actuator_id = 3U;
+    cmd.action_code = 22U;
+    cmd.quality_flag = QUALITY_HARDWARE_ROOT;
+    cmd.target_value_si = 347150LL;         // 74.0 C in mK
+    cmd.slew_rate_si_per_sec = 1000LL;      // Fixed-point SI clamp
+    cmd.ed25519_sig_prefix[0] = 0xA5;
+
+    REQUIRE(ring.Push(cmd) == true);
+    REQUIRE(ring.Size() == 1);
+
+    ActuatorCommand out{};
+    REQUIRE(ring.Pop(out) == true);
+    REQUIRE(out.command_id == 7001ULL);
+    REQUIRE(out.workflow_token_id == 44102ULL);
+    REQUIRE(out.target_actuator_id == 3U);
+    REQUIRE(out.quality_flag == QUALITY_HARDWARE_ROOT);
+    REQUIRE(out.target_value_si == 347150LL);
+    REQUIRE(out.slew_rate_si_per_sec == 1000LL);
+    REQUIRE(out.ed25519_sig_prefix[0] == 0xA5);
+    REQUIRE(ring.IsEmpty());
 }

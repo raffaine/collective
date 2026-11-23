@@ -212,6 +212,22 @@
             const isDisabled = Boolean(disabledReason) || aff.enabled === false;
             const socraticLabel = aff.socratic_readiness_label || '';
             const socraticTone = aff.socratic_readiness_tone || 'ready';
+            const socraticBottleneck = String(aff.socratic_bottleneck || 'NONE');
+            const sigmaAutoQuestReady = Boolean(
+              data.sigma_auto_quest_ready ||
+              (window._oasisLastEngineFrame &&
+               window._oasisLastEngineFrame.socratic_state &&
+               window._oasisLastEngineFrame.socratic_state.sigma_auto_quest_ready === true)
+            );
+            const bottleneckTips = {
+              ABILITY: 'Physical tools, hydration, or rest would restore your capacity first',
+              SKILL: 'Try Inspect or the agronomy field guide before attempting this',
+              WILL: sigmaAutoQuestReady
+                ? 'Homestead chores are wearing thin — Sigma suggests assistive automation in L6 Companion'
+                : 'Repetitive chore — consider varying tasks or sharing the rhythm',
+              JUDGMENT: 'Hold for calmer or quieter hours'
+            };
+            const socraticTooltip = bottleneckTips[socraticBottleneck] || '';
 
             const badges = [];
             if (l4TaskId) {
@@ -233,12 +249,16 @@
                 badges.push(`<span class="hud-tag l2-active">📖 ${escapeHtml(socraticLabel)}</span>`);
               }
             }
+            if (sigmaAutoQuestReady && socraticBottleneck === 'WILL') {
+              badges.push(`<span class="hud-tag l2-active" style="border-color:rgba(56,189,248,0.55);color:#bae6fd;">✨ Sigma Assistive Hint</span>`);
+            }
 
             return `
               <button
                 type="button"
                 class="ctx-aff-btn"
                 data-aff-idx="${idx}"
+                ${socraticTooltip ? `title="${escapeHtml(socraticTooltip)}"` : ''}
                 ${isDisabled ? 'disabled' : ''}
               >
                 <div class="ctx-aff-top">

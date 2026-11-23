@@ -22,25 +22,49 @@ TEST_CASE("Test 1: Constant definitions & bitwise orthogonality", "[airgap][cons
         REQUIRE(QUALITY_HARDWARE_ROOT == 0x02);
         REQUIRE(QualityFlags::QUALITY_HARDWARE_ROOT == 0x02);
 
-        REQUIRE(QualityFlags::QUALITY_OUT_OF_BOUNDS == 0x04);
-        REQUIRE(QualityFlags::QUALITY_SPOOF_SUSPECT == 0x08);
+        REQUIRE(QUALITY_SCAVENGED_L7_SHIM == 0x04);
+        REQUIRE(QualityFlags::QUALITY_SCAVENGED_L7_SHIM == 0x04);
+
+        REQUIRE(QUALITY_RETROFIT_HYBRID == 0x08);
+        REQUIRE(QualityFlags::QUALITY_RETROFIT_HYBRID == 0x08);
+
+        REQUIRE(QUALITY_OUT_OF_BOUNDS == 0x10);
+        REQUIRE(QualityFlags::QUALITY_OUT_OF_BOUNDS == 0x10);
+
+        REQUIRE(QUALITY_SPOOF_SUSPECT == 0x20);
+        REQUIRE(QualityFlags::QUALITY_SPOOF_SUSPECT == 0x20);
     }
 
     SECTION("Bitwise orthogonality across distinct bit planes") {
-        // Strict bitwise orthogonality between simulated SITL and hardware root
-        REQUIRE((QUALITY_SIMULATED & QUALITY_HARDWARE_ROOT) == 0);
-        REQUIRE((0x01 & 0x02) == 0);
+        // Strict bitwise orthogonality across all 6 defined quality flag bits (0x01..0x20)
+        constexpr uint8_t kAllSix[6] = {
+            QualityFlags::QUALITY_SIMULATED,
+            QualityFlags::QUALITY_HARDWARE_ROOT,
+            QualityFlags::QUALITY_SCAVENGED_L7_SHIM,
+            QualityFlags::QUALITY_RETROFIT_HYBRID,
+            QualityFlags::QUALITY_OUT_OF_BOUNDS,
+            QualityFlags::QUALITY_SPOOF_SUSPECT,
+        };
+        for (size_t i = 0; i < 6; ++i) {
+            // Single-bit power-of-two invariant
+            REQUIRE(kAllSix[i] != 0);
+            REQUIRE((kAllSix[i] & (kAllSix[i] - 1)) == 0);
+            for (size_t j = i + 1; j < 6; ++j) {
+                REQUIRE((kAllSix[i] & kAllSix[j]) == 0);
+            }
+        }
+        REQUIRE((kAllSix[0] | kAllSix[1] | kAllSix[2] | kAllSix[3] | kAllSix[4] | kAllSix[5]) == 0x3F);
 
-        // Orthogonality across all defined quality flag bits
-        REQUIRE((QUALITY_SIMULATED & QualityFlags::QUALITY_OUT_OF_BOUNDS) == 0);
-        REQUIRE((QUALITY_SIMULATED & QualityFlags::QUALITY_SPOOF_SUSPECT) == 0);
-        REQUIRE((QUALITY_HARDWARE_ROOT & QualityFlags::QUALITY_OUT_OF_BOUNDS) == 0);
-        REQUIRE((QUALITY_HARDWARE_ROOT & QualityFlags::QUALITY_SPOOF_SUSPECT) == 0);
-        REQUIRE((QualityFlags::QUALITY_OUT_OF_BOUNDS & QualityFlags::QUALITY_SPOOF_SUSPECT) == 0);
-
-        // Single-bit power-of-two invariants
-        REQUIRE((QUALITY_SIMULATED & (QUALITY_SIMULATED - 1)) == 0);
-        REQUIRE((QUALITY_HARDWARE_ROOT & (QUALITY_HARDWARE_ROOT - 1)) == 0);
+        // Hardware provenance tier helper distinguishes Stage I (0x04), Stage II (0x08), Stage III (0x02)
+        // while keeping actuator authorization strictly limited to 0x02
+        REQUIRE(HardwareAirgapFilter::IsHardwareProvenanceTierFlag(QUALITY_HARDWARE_ROOT));
+        REQUIRE(HardwareAirgapFilter::IsHardwareProvenanceTierFlag(QUALITY_SCAVENGED_L7_SHIM));
+        REQUIRE(HardwareAirgapFilter::IsHardwareProvenanceTierFlag(QUALITY_RETROFIT_HYBRID));
+        REQUIRE_FALSE(HardwareAirgapFilter::IsHardwareProvenanceTierFlag(QUALITY_SIMULATED));
+        REQUIRE_FALSE(HardwareAirgapFilter::IsHardwareProvenanceTierFlag(QUALITY_OUT_OF_BOUNDS));
+        REQUIRE_FALSE(HardwareAirgapFilter::IsHardwareProvenanceTierFlag(QUALITY_SPOOF_SUSPECT));
+        REQUIRE_FALSE(HardwareAirgapFilter::IsHardwareProvenanceTierFlag(QUALITY_SIMULATED | QUALITY_HARDWARE_ROOT));
+        REQUIRE_FALSE(HardwareAirgapFilter::IsHardwareProvenanceTierFlag(QUALITY_SCAVENGED_L7_SHIM | QUALITY_RETROFIT_HYBRID));
     }
 
     SECTION("AirgapDecision enum variants and string mappings") {

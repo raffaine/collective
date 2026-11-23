@@ -21,15 +21,12 @@
  *   and companion dashboard interactions for the Sovereign Stack.
  * - Enforces GatewaySecurityConfig:
  *   - port = 8443, vlan_id = 30, tls_1_3_enforced = true, did_auth_required = true
- * - Enforces Anti-Bleed Invariants 1-4, Core Invariant 7, & SS-EP6-006:
- *   - Read-Only Cybernetic Hood on Layers 2, 3, 4, 5, and 7:
- *     Any POST, PUT, DELETE, or PATCH to /api/v1/l2/..., /api/v1/l3/...,
- *     /api/v1/l4/..., /api/v1/l5/..., or /api/v1/l7/... returns 403 Forbidden / 405 Method Not Allowed.
+ * - Enforces Anti-Bleed Invariants 1-4, Core Invariant 7, & SS-EP6-006 / S23-SI-L6-01:
+ *   - Read-Only Cybernetic Hood on Layers 1, 2, 3, 4, 5, 7, /api/telemetry, & retired /api/v1/command:
+ *     Any POST, PUT, DELETE, or PATCH returns 405 Method Not Allowed.
  *   - Strict Intent U-Turn (Human -> L6 -> L5 -> L4 -> [upward-yield] -> L5 -> L6 -> L7):
- *     Member ratifications of pending Layer 5 [upward-yield] holds enter exclusively
- *     via POST /api/v1/l6/intent (e.g., payload containing "RATIFY_L5_YIELD_HOLD"
- *     or semantic Agora actions), which col-gatewayd routes inward L6 -> L5
- *     (GovernanceResolutionPacket).
+ *     Member intents, JSON-RPC actions, and L5 hold/treaty ratifications enter exclusively
+ *     via POST /api/l6/v1/intent, POST /api/v1/l6/intent, or POST /api/l6/v1/{pantry,workshop,bakery,scenario-zero,envelope}.
  * - Reads UHAI shared memory ring buffers (L2 telemetry, L4 execution, L5 governance)
  *   and writes to /uhai_spatial_intent (SpatialIntentSlot) and /uhai_l5_resolutions.
  * =============================================================================
@@ -123,8 +120,8 @@ int main(int argc, char* argv[]) {
                  security_cfg.port, primary_listen_port, secondary_listen_port,
                  security_cfg.vlan_id, security_cfg.tls_1_3_enforced,
                  security_cfg.did_auth_required, shm_name, frequency_hz, max_ticks);
-    spdlog::info("[col-gatewayd] Live Stack HTTP/JSON-RPC endpoints active: GET /api/v1/snapshot, POST /api/v1/command, GET|POST /api/v1/l2_pins");
-    spdlog::info("[col-gatewayd] Read-Only Cybernetic Hood active on /api/v1/l2/*, /api/v1/l3/*, /api/v1/l4/*, /api/v1/l5/*, /api/v1/l7/* (403/405)");
+    spdlog::info("[col-gatewayd] Live Stack HTTP/JSON-RPC endpoints active: GET /api/v1/snapshot, POST /api/l6/v1/intent, GET|POST /api/l6/v1/{{pantry,workshop,bakery,scenario-zero,envelope}}, GET|POST /api/v1/l2_pins");
+    spdlog::info("[col-gatewayd] Read-Only Cybernetic Hood active on /api/v1/l1..l5/*, /api/v1/l7/*, /api/telemetry, & retired /api/v1/command (HTTP 405)");
     spdlog::info("[col-gatewayd] Strict Intent U-Turn: Human -> L6 -> L5 -> L4 -> [upward-yield] -> L5 -> L6 -> L7 via POST /api/v1/l6/intent");
     spdlog::info("[col-gatewayd] ========================================================");
 

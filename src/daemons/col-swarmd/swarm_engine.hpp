@@ -206,12 +206,12 @@ inline void EmitPeerClusterSurplusOffer(
     };
 
     static constexpr OfferTemplate kOffers[6] = {
-        {1U, "Seasoned Salvaged Cedar Planks",           "Creekside Guild offering seasoned cedar planks via BCC.", 3200000000ULL, 6ULL},
-        {0U, "Rhizobium Pea Inoculant & Mirepoix Seeds", "North-Oak Commons offering Rhizobium pea inoculant & heirloom mirepoix seeds via BCC.", 1400000000ULL, 4ULL},
-        {2U, "Sterilized 304-Stainless Tiffin Carriers", "Sunnyside Care Ring offering sterilized 304-stainless tiffin carriers via BCC.", 1800000000ULL, 4ULL},
-        {1U, "Screened Hardwood Pyrolysis Biochar",      "Creekside Guild offering screened hardwood pyrolysis biochar char-dust via BCC.", 2600000000ULL, 3ULL},
-        {0U, "Winter Kale & Root Mirepoix Bundles",      "North-Oak Commons offering fresh winter kale & mirepoix root bundles via BCC.", 1900000000ULL, 5ULL},
-        {2U, "Lacto-Fermented Kraut Garnish Crocks",     "Sunnyside Care Ring offering fermented cabbage kraut crocks (<4600 mpH) via BCC.", 1200000000ULL, 3ULL}
+        {1U, "Seasoned Salvaged Cedar Planks",           "Creekside Guild offering seasoned cedar planks via BCC.", 3200000000000ULL, 6ULL},
+        {0U, "Rhizobium Pea Inoculant & Mirepoix Seeds", "North-Oak Commons offering Rhizobium pea inoculant & heirloom mirepoix seeds via BCC.", 1400000000000ULL, 4ULL},
+        {2U, "Sterilized 304-Stainless Tiffin Carriers", "Sunnyside Care Ring offering sterilized 304-stainless tiffin carriers via BCC.", 1800000000000ULL, 4ULL},
+        {1U, "Screened Hardwood Pyrolysis Biochar",      "Creekside Guild offering screened hardwood pyrolysis biochar char-dust via BCC.", 2600000000000ULL, 3ULL},
+        {0U, "Winter Kale & Root Mirepoix Bundles",      "North-Oak Commons offering fresh winter kale & mirepoix root bundles via BCC.", 1900000000000ULL, 5ULL},
+        {2U, "Lacto-Fermented Kraut Garnish Crocks",     "Sunnyside Care Ring offering fermented cabbage kraut crocks (<4600 mpH) via BCC.", 1200000000000ULL, 3ULL}
     };
 
     const size_t pick = (swarm.total_l3_offers_emitted == 0U)

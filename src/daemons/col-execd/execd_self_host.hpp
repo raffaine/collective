@@ -274,7 +274,7 @@ static_assert(alignof(BccSoftwareChannel) == 8, "BccSoftwareChannel must be 8-by
 struct alignas(8) RecursiveBomNode {
     uint64_t component_cid_hash{0};
     uint64_t required_mass_mg{0};
-    uint64_t required_exergy_uj{3600000000ULL};
+    uint64_t required_exergy_uj{3600000000000ULL};
     uint64_t peer_supplier_did_hash{0};
     BomResolutionTier resolved_tier{BomResolutionTier::LOCAL_STOCK_OR_FAB};
     bool available_locally{false};
@@ -295,7 +295,7 @@ inline BomResolutionTier ResolveRecursiveBomNode(
     bool available_locally,
     bool available_on_mesh,
     oasis::uhai::UpwardYieldPacket* out_yield_packet = nullptr,
-    uint64_t required_exergy_uj = 3600000000ULL,
+    uint64_t required_exergy_uj = 3600000000000ULL,
     oasis::daemons::storaged::PairwiseBccChannel* mesh_bcc_channel = nullptr) noexcept {
     if (available_locally) {
         return BomResolutionTier::LOCAL_STOCK_OR_FAB;
@@ -321,11 +321,11 @@ inline BomResolutionTier ResolveRecursiveBomNode(
         out_yield_packet->timestamp_hlc = 1000ULL;
         out_yield_packet->reason = oasis::uhai::YieldReason::RESOURCE_DEFICIT_CURTAILMENT;
         out_yield_packet->priority_tier = 2U;
-        out_yield_packet->required_exergy_mj = static_cast<int64_t>(required_exergy_uj / 1000000000ULL);
+        out_yield_packet->required_exergy_mj = static_cast<int64_t>(required_exergy_uj / 1000000000000ULL);
         std::snprintf(out_yield_packet->task_gate_id, sizeof(out_yield_packet->task_gate_id),
                       "Gate_L7_GPO_Procurement");
         std::snprintf(out_yield_packet->claimant_did, sizeof(out_yield_packet->claimant_did),
-                      "did:peer:steward:l4-execd-bom-resolver");
+                      "cid:anon:l4-execd-bom-lease");
         std::snprintf(out_yield_packet->description, sizeof(out_yield_packet->description),
                       "Tier 3 BOM leaf import required via L5->L6->L7 GPO for CID 0x%llx",
                       static_cast<unsigned long long>(component_cid_hash));
@@ -339,7 +339,7 @@ inline BomResolutionTier ResolveRecursiveBomNode(
     bool available_locally,
     bool available_on_mesh,
     oasis::uhai::UpwardYieldPacket& out_yield_packet,
-    uint64_t required_exergy_uj = 3600000000ULL,
+    uint64_t required_exergy_uj = 3600000000000ULL,
     oasis::daemons::storaged::PairwiseBccChannel* mesh_bcc_channel = nullptr) noexcept {
     return ResolveRecursiveBomNode(
         component_cid_hash,

@@ -7,6 +7,7 @@
 #include <string_view>
 #include <type_traits>
 
+#include "core/migration_assimilation.hpp"
 #include "engine/ai/socratic_action_engine.hpp"
 #include "engine/ai/utility_autonomy.hpp"
 #include "engine/app/oasis_application.hpp"
@@ -551,4 +552,310 @@ TEST_CASE("OverrideConsequencesAndAnimalProfile: D-3 sprain/ruin + R6 Kael + Pas
 
     app.StepSimulationForTest(1000u);
     REQUIRE(app.StewardMonotonyRing().filled >= 1u);
+}
+
+TEST_CASE("Story21_2_MigrationNpcAndAnimalAutonomyUnification", "[story-21.2][socratic][npc][animal]") {
+    using namespace oasis::migration;
+    using namespace oasis::engine;
+
+    static_assert(sizeof(NpcSocraticAgencyComponent) == 176u && alignof(NpcSocraticAgencyComponent) == 8u);
+    static_assert(std::is_trivially_copyable_v<NpcSocraticAgencyComponent>);
+    static_assert(kIsFixedIntOrEnumV<decltype(NpcSocraticAgencyComponent::rng_state)>);
+    static_assert(kIsFixedIntOrEnumV<decltype(NpcSocraticAgencyComponent::skill_bp)>);
+    static_assert(kIsFixedIntOrEnumV<decltype(NpcSocraticAgencyComponent::drudgery_drop_count)>);
+    static_assert(sizeof(oasis::engine::app::PastureHenAgent) == 96u);
+    static_assert(sizeof(AgentDrivesComponent) == 32u);
+    static_assert(sizeof(AutonomyStateComponent) == 48u);
+
+    // 1. Standalone EvaluateNpcSocraticAction: R6 Kael Cob (565 bp) vs R1 Vouched Steward + EpisodicMemoryRing
+    LegacyMigrantComponent kael_mig{};
+    kael_mig.trust_ring_tier = 6u;
+    kael_mig.did_hash        = 0x4B41454C00000001ULL;
+
+    oasis::psychology::PsychologyComponent kael_psy{};
+    kael_psy.facets = {0.20f, 0.50f, 0.50f, 0.50f, 0.55f};
+    kael_psy.stress = 0.15f;
+
+    NpcSocraticAgencyComponent kael_agency{};
+    kael_agency.skill_bp = 1400u;
+
+    // Seed RNG so the first stochastic roll lands inside 565 bp and triggers acting + memory push
+    SocraticActionContext ref_ctx{};
+    ref_ctx.agent_kind = AgentArchetypeKind::HUMAN_NPC;
+    ref_ctx.pillars    = SocraticPillarVector{8000u, 1400u, 1500u, 1800u};
+    const auto kael_weights = ToPersonalityWeightsFixed(0.20f, 0.50f, 0.50f, 0.50f, 0.55f, 0u);
+    uint64_t winning_seed = 0ULL;
+    for (uint64_t seed = 1ULL; seed < 10000ULL; ++seed) {
+        uint64_t probe = seed;
+        if (ResolveSocraticAction(ref_ctx, kael_weights, probe).acted == 1u) {
+            winning_seed = seed;
+            break;
+        }
+    }
+    REQUIRE(winning_seed != 0ULL);
+    kael_agency.rng_state = winning_seed;
+
+    uint32_t homestead_drops = 0u;
+    const auto kael_out = EvaluateNpcSocraticAction(
+        kael_mig, kael_psy, kael_agency, "aff.cob_plastering", 8000u, 1500u, 1800u, 0u, SocraticContextFlags::NONE, &homestead_drops
+    );
+    REQUIRE(kael_out.final_act_prob_bp == 565u);
+    REQUIRE(kael_out.acted == 1u);
+    REQUIRE(kael_agency.monotony_ring.filled == 1u);
+    REQUIRE(kael_agency.skill_bp == 1400u + kael_out.consequence.skill_xp_gain_bp);
+    REQUIRE(kael_psy.memory_ring.count >= 1u);
+
+    // R1 vouched steward carries grit bonus and stronger cooperative Will/Judgment
+    LegacyMigrantComponent r1_mig{};
+    r1_mig.trust_ring_tier = 1u;
+    oasis::psychology::PsychologyComponent r1_psy{};
+    r1_psy.stress = 0.10f;
+    NpcSocraticAgencyComponent r1_agency{};
+    r1_agency.skill_bp = 7800u;
+    const auto r1_out = EvaluateNpcSocraticAction(
+        r1_mig, r1_psy, r1_agency, "aff.mutual_aid_chore", 9000u, 8200u, 8800u, 0u, SocraticContextFlags::NONE, &homestead_drops
+    );
+    REQUIRE(r1_out.final_act_prob_bp > kael_out.final_act_prob_bp);
+
+    // 2. StepLegacyFrictionSystem Flecs integration: preserves #16 invariants + evaluates NpcSocraticAgencyComponent
+    flecs::world ecs;
+    auto boundary = ecs.entity("SettlementBoundary")
+        .set<oasis::boundary::SocialMutualAidComponent>({})
+        .set<oasis::boundary::InfrastructureAutarkyComponent>({20.0, 0.0, 20.0, 100.0, 0.0, 100.0});
+    (void)boundary;
+
+    LegacyMigrantComponent ecs_mig{};
+    ecs_mig.npc_index       = 0u;
+    ecs_mig.trust_ring_tier = 6u;
+    ecs_mig.mindset_flags   = SCARCITY_ANXIETY;
+
+    oasis::fabrication::SomaticStateComponent ecs_som{};
+    ecs_som.caloric_reserve = 2000.0;
+    ecs_som.hydration       = 0.80f;
+    ecs_som.ambient_temp_c  = 21.0f;
+
+    oasis::psychology::PsychologyComponent ecs_psy{};
+    ecs_psy.facets = {0.20f, 0.50f, 0.50f, 0.50f, 0.55f};
+    ecs_psy.stress = 0.45f;
+
+    NpcSocraticAgencyComponent ecs_agency{};
+    ecs_agency.skill_bp  = 6500u; // Knows how to perform the chore, so low Will triggers D-5 drudgery drops
+    ecs_agency.rng_state = 1ULL;
+
+    auto npc_ent = ecs.entity("Kael")
+        .set<LegacyMigrantComponent>(ecs_mig)
+        .set<oasis::fabrication::SomaticStateComponent>(ecs_som)
+        .set<oasis::psychology::PsychologyComponent>(ecs_psy)
+        .set<oasis::fabrication::SpatialPositionComponent>({glm::vec3(10.0f, 1.0f, 6.0f), glm::vec3(0.0f), 1.0f})
+        .set<NpcSocraticAgencyComponent>(ecs_agency);
+
+    // Repeat chores across steps to force monotonous reluctance / hesitation drop
+    uint32_t step_drops = 0u;
+    for (int step = 0; step < 6; ++step) {
+        StepLegacyFrictionSystem(ecs, 0.25f, &step_drops);
+    }
+    const auto& post_agency = npc_ent.get<NpcSocraticAgencyComponent>();
+    REQUIRE(post_agency.last_outcome.final_act_prob_bp > 0u);
+    REQUIRE(step_drops >= 1u);
+    REQUIRE(post_agency.drudgery_drop_count == step_drops);
+
+    // 3. StepChickenAutonomy ANIMAL Socratic profile: owl shadow (5,058 bp) -> CHICKEN_ROOSTING, fence ability==0 -> 0 bp
+    AgentDrivesComponent hen_drives{};
+    hen_drives.species      = AgentSpecies::CHICKEN;
+    hen_drives.hunger_bp    = 7800u;
+    hen_drives.hydration_bp = 8200u;
+    hen_drives.energy_bp    = 8600u;
+
+    AutonomyStateComponent hen_state{};
+    hen_state.current_activity = AutonomousActivity::CHICKEN_FORAGING;
+    hen_state.dwell_timer.Start(25u * kSimMsPerMinute, 20u * kSimMsPerMinute);
+
+    InventoryComponent coop_inv{};
+    SocraticPersonalityWeights default_pers{};
+    SocraticResolutionOutcome owl_out{};
+
+    bool roosted_on_owl = false;
+    bool observed_reckless_forage = false;
+    for (int i = 0; i < 64; ++i) {
+        hen_state.current_activity = AutonomousActivity::CHICKEN_FORAGING;
+        hen_state.dwell_timer.Start(25u * kSimMsPerMinute, 20u * kSimMsPerMinute);
+        const AutonomousActivity act = UtilityAutonomySystem::StepChickenAutonomy(
+            hen_drives, hen_state, coop_inv, 1000u, "item.pasture_egg", 5000u, &default_pers, &owl_out
+        );
+        REQUIRE(owl_out.t_will_bp == 8430u);
+        REQUIRE(owl_out.t_judgment_bp == 6001u);
+        REQUIRE(owl_out.final_act_prob_bp == 5058u);
+        if (owl_out.acted != 0u) {
+            REQUIRE(owl_out.consequence.override_flags == 0x0088u);
+            observed_reckless_forage = true;
+        } else {
+            REQUIRE(owl_out.reason_code == SocraticReasonCode::HESITATED_LOW_JUDGMENT);
+            REQUIRE(act == AutonomousActivity::CHICKEN_ROOSTING);
+            roosted_on_owl = true;
+        }
+        if (observed_reckless_forage && roosted_on_owl) {
+            break;
+        }
+    }
+    REQUIRE(observed_reckless_forage);
+    REQUIRE(roosted_on_owl);
+
+    // Clipped-wing tall fence barrier: ability_bp == 0u unconditionally blocks foraging (0 bp)
+    hen_state.current_activity = AutonomousActivity::CHICKEN_FORAGING;
+    hen_state.dwell_timer.Start(25u * kSimMsPerMinute, 20u * kSimMsPerMinute);
+    SocraticResolutionOutcome fence_out{};
+    const AutonomousActivity fence_act = UtilityAutonomySystem::StepChickenAutonomy(
+        hen_drives, hen_state, coop_inv, 1000u, "item.pasture_egg", 0u, &default_pers, &fence_out, 0u
+    );
+    REQUIRE(fence_out.final_act_prob_bp == 0u);
+    REQUIRE(fence_out.reason_code == SocraticReasonCode::BLOCKED_ABILITY_ZERO);
+    REQUIRE(fence_out.acted == 0u);
+    REQUIRE(fence_act == AutonomousActivity::CHICKEN_ROOSTING);
+}
+
+TEST_CASE("Story21_3_WaveABInfrastructurePillarsAndHomesteadSigmaCounter", "[story-21.3][socratic][sbr3][sigma]") {
+    oasis::engine::app::OasisAppConfig cfg{};
+    cfg.headless_ci = true;
+    cfg.max_ticks   = 4u;
+    oasis::engine::app::OasisApplication app{cfg};
+    REQUIRE(app.Initialize());
+
+    oasis::engine::AffordanceDef physical_def{};
+    physical_def.affordance_id  = "aff.plow_and_amend_bed";
+    physical_def.label          = "Plow and Amend Bed";
+    physical_def.duration_sim_s = 300u;
+    oasis::engine::app::OasisApplication::ResolvedHaulRequirement no_haul{};
+
+    // 1. Pillar 1 (TAU_ASSISTIVE_TOOLS): strained Ability (< 4500 bp) lifts >= 4500 bp, while A==0 stays blocked
+    app.MutableStewardDrivesForTest().energy_bp = 1000u; // Base ability = 1000 + 1000 = 2000 bp
+    app.SetSocraticInfraFlagsForTest(oasis::engine::app::SocraticInfraFlags::NONE);
+    const auto strained_ctx = app.BuildStewardSocraticContext(
+        physical_def.affordance_id, physical_def, no_haul, kDefaultPlayerNudgeBp
+    );
+    REQUIRE(strained_ctx.pillars.ability_bp == 2000u);
+
+    app.SetSocraticInfraFlagsForTest(oasis::engine::app::SocraticInfraFlags::TAU_ASSISTIVE_TOOLS);
+    const auto tau_ctx = app.BuildStewardSocraticContext(
+        physical_def.affordance_id, physical_def, no_haul, kDefaultPlayerNudgeBp
+    );
+    REQUIRE(tau_ctx.pillars.ability_bp >= 4500u);
+
+    // Physical A==0 blocker (no Plot Scope before aff.mill_raised_bed_frame) remains hard blocked even with Tau!
+    oasis::engine::AffordanceDef mill_def{};
+    mill_def.affordance_id = "aff.mill_raised_bed_frame";
+    mill_def.label         = "Mill Raised Bed Frame";
+    const auto blocked_ctx = app.BuildStewardSocraticContext(
+        mill_def.affordance_id, mill_def, no_haul, kDefaultPlayerNudgeBp
+    );
+    REQUIRE(blocked_ctx.pillars.ability_bp == 0u);
+    app.MutableStewardDrivesForTest().energy_bp = 8500u;
+
+    // 2. Pillar 2 (Inspect +250 bp XP + ALPHA_EINK_CARDS +2500 bp novice Skill boost)
+    const uint32_t xp_before = app.StewardSkillXpBp();
+    REQUIRE(app.StartAffordanceExecution("aff.inspect", "entity.garden_bed_1", 20, 1, 4));
+    app.ApplyCompletedAffordanceForTest();
+    REQUIRE(app.StewardSkillXpBp() == xp_before + 250u);
+
+    app.SetSocraticInfraFlagsForTest(oasis::engine::app::SocraticInfraFlags::NONE);
+    const auto pre_alpha_ctx = app.BuildStewardSocraticContext(
+        physical_def.affordance_id, physical_def, no_haul, kDefaultPlayerNudgeBp
+    );
+    app.SetSocraticInfraFlagsForTest(oasis::engine::app::SocraticInfraFlags::ALPHA_EINK_CARDS);
+    const auto alpha_ctx = app.BuildStewardSocraticContext(
+        physical_def.affordance_id, physical_def, no_haul, kDefaultPlayerNudgeBp
+    );
+    REQUIRE(alpha_ctx.pillars.skill_bp == pre_alpha_ctx.pillars.skill_bp + 2500u);
+
+    // 3. Pillar 3 (GAMMA_MONTAGE_ACTIVE resets steward_monotony_ring_ upon creative cooking/meal completion)
+    for (int i = 0; i < 4; ++i) {
+        (void)app.StartAffordanceExecution("aff.plow_and_amend_bed", "", 20, 1, 4);
+        app.ApplyCompletedAffordanceForTest();
+    }
+    REQUIRE(app.StewardMonotonyRing().filled >= 1u);
+    app.SetSocraticInfraFlagsForTest(oasis::engine::app::SocraticInfraFlags::GAMMA_MONTAGE_ACTIVE);
+    REQUIRE(app.StartAffordanceExecution("aff.eat_nourished_meal", "", 11, 1, 7));
+    app.ApplyCompletedAffordanceForTest();
+    REQUIRE(app.StewardMonotonyRing().filled == 0u);
+
+    // 4. Pillar 4 (ZERO_CANARY_PREVIEW +1500 bp Judgment + Quiet-Shield EMITS_QUIET_BREACH + LETHAL_MORTALITY_THREAT)
+    app.SetSocraticInfraFlagsForTest(oasis::engine::app::SocraticInfraFlags::NONE);
+    const auto day_base_ctx = app.BuildStewardSocraticContext(
+        physical_def.affordance_id, physical_def, no_haul, kDefaultPlayerNudgeBp
+    );
+    REQUIRE(day_base_ctx.pillars.judgment_bp == 8800u);
+
+    app.SetSocraticInfraFlagsForTest(oasis::engine::app::SocraticInfraFlags::ZERO_CANARY_PREVIEW);
+    const auto day_zero_ctx = app.BuildStewardSocraticContext(
+        physical_def.affordance_id, physical_def, no_haul, kDefaultPlayerNudgeBp
+    );
+    REQUIRE(day_zero_ctx.pillars.judgment_bp == 10000u);
+
+    app.SetSocraticInfraFlagsForTest(oasis::engine::app::SocraticInfraFlags::NONE);
+    oasis::engine::AffordanceDef kiln_def{};
+    kiln_def.affordance_id = "aff.pyrolyze_and_quench_biochar";
+    kiln_def.label         = "Pyrolyze Biochar";
+    app.SetQuietHoursOverrideForTest(true);
+    const auto quiet_ctx = app.BuildStewardSocraticContext(
+        kiln_def.affordance_id, kiln_def, no_haul, kDefaultPlayerNudgeBp
+    );
+    REQUIRE((quiet_ctx.context_flags & SocraticContextFlags::QUIET_SHIELD_ACTIVE) != 0u);
+    REQUIRE(quiet_ctx.pillars.judgment_bp == 1800u);
+    const auto quiet_override = FindFirstOutcomeWithActed(quiet_ctx, SocraticPersonalityWeights{}, 1u, 1ULL);
+    REQUIRE((quiet_override.consequence.override_flags & OverrideFlags::EMITS_QUIET_BREACH) != 0u);
+    app.SetQuietHoursOverrideForTest(false);
+
+    app.SetEnvironmentalHazardBpForTest(6500u);
+    const auto lethal_ctx = app.BuildStewardSocraticContext(
+        physical_def.affordance_id, physical_def, no_haul, kDefaultPlayerNudgeBp
+    );
+    REQUIRE((lethal_ctx.context_flags & SocraticContextFlags::LETHAL_MORTALITY_THREAT) != 0u);
+    app.SetEnvironmentalHazardBpForTest(0u);
+
+    // 5. D-5 Homestead-Wide Counter (FOUNDER_01 + HUMAN_NPC -> >= 3 triggers Sigma; ANIMAL ignored; 0 stress penalty)
+    const uint32_t stress_before = app.StewardStressBp();
+    const uint32_t drops_start   = app.HomesteadErgonomicDropCounter();
+    if (drops_start == 0u) {
+        app.RecordHomesteadDrudgeryDrop(AgentArchetypeKind::FOUNDER_01, OverrideFlags::TRIGGERS_DRUDGERY_DROP);
+        REQUIRE(app.HomesteadErgonomicDropCounter() == 1u);
+        REQUIRE_FALSE(app.SigmaDrudgeryQuestTriggered());
+
+        // Pasture animals NEVER pollute human drudgery counter
+        app.RecordHomesteadDrudgeryDrop(AgentArchetypeKind::ANIMAL, OverrideFlags::TRIGGERS_DRUDGERY_DROP);
+        REQUIRE(app.HomesteadErgonomicDropCounter() == 1u);
+        REQUIRE_FALSE(app.SigmaDrudgeryQuestTriggered());
+
+        // HUMAN_NPC drudgery drops sum into shared homestead counter and latch Sigma quest at >= 3
+        app.RecordHomesteadDrudgeryDrop(AgentArchetypeKind::HUMAN_NPC, OverrideFlags::TRIGGERS_DRUDGERY_DROP);
+        app.RecordHomesteadDrudgeryDrop(AgentArchetypeKind::HUMAN_NPC, OverrideFlags::TRIGGERS_DRUDGERY_DROP);
+        REQUIRE(app.HomesteadErgonomicDropCounter() == 3u);
+    } else {
+        app.RecordHomesteadDrudgeryDrop(AgentArchetypeKind::HUMAN_NPC, OverrideFlags::TRIGGERS_DRUDGERY_DROP);
+        app.RecordHomesteadDrudgeryDrop(AgentArchetypeKind::HUMAN_NPC, OverrideFlags::TRIGGERS_DRUDGERY_DROP);
+        app.RecordHomesteadDrudgeryDrop(AgentArchetypeKind::HUMAN_NPC, OverrideFlags::TRIGGERS_DRUDGERY_DROP);
+        REQUIRE(app.HomesteadErgonomicDropCounter() >= drops_start + 3u);
+    }
+    REQUIRE(app.SigmaDrudgeryQuestTriggered());
+    REQUIRE(app.StewardStressBp() == stress_before); // D-5 invariant: zero penalty
+
+    // 6. SBR-3 / SBR-5 Cognitive RAM Isolation & OasisApplication Owl-Shadow Hook
+    static_assert(sizeof(oasis::uhai::TelemetrySample) == 32u);
+    static_assert(oasis::uhai::TOTAL_SHM_SIZE == 65728u);
+    static_assert(oasis::uhai::TOTAL_SPATIAL_INTENT_SHM_SIZE == 327872u);
+    static_assert(sizeof(oasis::engine::app::OasisApplication) % 8u == 0u);
+
+    app.SetSocraticInfraFlagsForTest(oasis::engine::app::SocraticInfraFlags::ALPHA_EINK_CARDS);
+    app.SetStewardStressBpForTest(500u);
+    bool coop_started = false;
+    for (int retry = 0; retry < 16; ++retry) {
+        if (app.StartAffordanceExecution("aff.build_poultry_coop", "", 22, 1, 11)) {
+            coop_started = true;
+            break;
+        }
+    }
+    REQUIRE(coop_started);
+    app.ApplyCompletedAffordanceForTest();
+    REQUIRE(app.PastureHens().size() == 3u);
+    app.SetPasturePredatorHazardBpForTest(5000u);
+    app.StepPastureChickensForTest(1000u);
+    REQUIRE(app.LastHenSocraticOutcome().final_act_prob_bp == 5058u);
 }

@@ -1,7 +1,7 @@
 /* ============================================================================
  * Oasis Layer 1b <-> Native POSIX Stack Bridge (col-gatewayd :8090)
  * Zero fake hardcoded data. Polls GET /api/v1/snapshot every 1.5s, dispatches
- * POST /api/v1/command matching SharedStackRuntime::DispatchJsonCommand, and
+ * POST /api/l6/v1/intent matching SharedStackRuntime::DispatchJsonCommand, and
  * bridges VirtualPinBus L2 sensors/actuators via POST /api/v1/l2_pins.
  * ============================================================================ */
 (function () {
@@ -277,7 +277,7 @@
         throw new Error('Command action is required');
       }
       try {
-        const snap = await this._fetchJson('/api/v1/command', {
+        const snap = await this._fetchJson('/api/l6/v1/intent', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({

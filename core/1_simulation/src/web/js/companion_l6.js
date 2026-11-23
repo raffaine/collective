@@ -43,12 +43,12 @@
   }
 
   function formatExergyMj(uj) {
-    const val = Number(uj || 0) / 1e9;
+    const val = Number(uj || 0) / 1e12;
     return `${val.toFixed(2)} MJ`;
   }
 
   function formatSignedExergyMj(uj) {
-    const val = Number(uj || 0) / 1e9;
+    const val = Number(uj || 0) / 1e12;
     return `${val >= 0 ? '+' : ''}${val.toFixed(2)} MJ`;
   }
 
@@ -352,7 +352,7 @@
               category: (catEl && catEl.value.trim()) || 'Community Defined Commons',
               l7_channel_label: (l7El && l7El.value.trim()) || 'L7 Legacy Supply Channel',
               local_channel_label: (locEl && locEl.value.trim()) || 'Local L5 Stewarded Workflow ($0.00)',
-              exergy_cost_uj: Math.round(mj * 1e9),
+              exergy_cost_uj: Math.round(mj * 1e12),
               l7_unit_cost_cents: Math.round(usd * 100)
             },
             `Defined "${title}" in col-commonsd and emitted a new L5 Governance Decision!`

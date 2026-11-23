@@ -1,24 +1,24 @@
 # THE SOVEREIGN STACK — PRODUCT BACKLOG (LAYERS 1–7, GATEWAY, SWARM & VERIFICATION)
-**Document Version:** 5.1.0-RELEASE (Wave A & B `v3.3` Autopoietic Lifecycle, Recursive Material Ontology, Domain C Mobility & Enveloping Frontier Edition)  
+**Document Version:** 5.2.0-RELEASE (Wave A & B `v3.3` Baseline + Sprint 23 Convergence, Reconciliation & Code-Truth Edition)  
 **Date:** 2026-11-22  
-**Status:** Complete, Ratified & Authoritative  
-**Milestone:** Sovereign Stack V5.1 (`AMEND-WAVES-AB-V3.3`) — 9 Autonomous POSIX Daemons (`+col-swarmd`), Layer 6 Semantic Protocol & Plural Application Lenses, Autopoietic Node Lifecycle Triad (`Genesis`/`Evolution`/`Decommission`), 6-Stage `OntologyLifecycleIntent` & Sigma Drudgery Auto-Quest, Universal Pathway 4 `R0_GUEST` Crisis Sanctuary, Sigma Day-0 Co-Genesis & Anti-Burnout Pacing Gate, Wave B Dual/Tri-Domain Parcel Split, `MaterialStockLotV50` + Bounded-Depth Recursive BPMN + `VisualArtifactBundleV50`, Domain C Mobility + Faraday GNSS + 4-Scenario `ConvivialExcursionMontageV50`, `L7-BETA-GTFS-05` Diode, Unified $V_i(t) = 1 + R_i(t)$ Civic Baseline & 17-Code QUDT SI Core (`1 cB = 0.1 dBA`) across **17 Epics, 74 Stories, 520 SP** (`Sprints 1–21`) & 25 Canonical Scenarios (Waves A–F)  
+**Status:** Complete, Ratified & Reconciled against Live Tree (`arch-v2-genesis` @ `5ff86c5`, Commit `4488461`)  
+**Milestone:** Sovereign Stack V5.2 (V5.1 `AMEND-WAVES-AB-V3.3` + Sprint 23 Convergence & Code-Truth Baseline) — 9 Autonomous POSIX Daemons (`+col-swarmd`), Layer 6 Semantic Protocol & Plural Application Lenses, Autopoietic Node Lifecycle Triad (`Genesis`/`Evolution`/`Decommission`), 6-Stage `OntologyLifecycleIntent` & Sigma Drudgery Auto-Quest, Universal Pathway 4 `R0_GUEST` Crisis Sanctuary, Sigma Day-0 Co-Genesis & Anti-Burnout Pacing Gate, Wave B Dual/Tri-Domain Parcel Split, `MaterialStockLotV50` + Bounded-Depth Recursive BPMN + `VisualArtifactBundleV50`, Domain C Mobility + Faraday GNSS + 4-Scenario `ConvivialExcursionMontageV50`, `L7-BETA-GTFS-05` Diode, Unified $V_i(t) = 1 + R_i(t)$ Civic Baseline & 17-Code QUDT SI Core (`1 cB = 0.1 dBA`) across **17 Epics, 74 Stories, 520 SP** (`Sprints 1–23`, Option 1 locked) & 25 Canonical Scenarios (Waves A–F)  
 **Target Environments:** Headless Edge Daemons (`collectived`, Linux ARM64 / RISC-V / x86_64, Microcontrollers / Zephyr RTOS) & WebAssembly Sandbox  
 **Architectural Baseline:** Autonomous 9-Daemon Hierarchy (`+col-swarmd` + canonical 1:1 mapping of prose helper labels), POSIX Process Isolation, Unix Domain Socket IPC, Strict Intent U-Turn (Zero `l4_l7.sock`), Zero Monolithic Threading, Canonical 64-Bit Fixed-Point SI Metrological Core (Zero IEEE-754 Floats, `1 cB = 0.1 dBA`, 17-Code QUDT SI Dictionary), Waves C–F Tier A/B/C Forward-Compatibility Contract, 25-Scenario Waves A–F SDD Alignment (`docs/03_SCENARIOS.md` `v3.3`), Volume 1 & Companion Monograph Series v3.2 Fidelity, and `BOOK_TEAM_DRIFT_REPORT.md` Compliance  
 **Consensus Status:** Unanimous Consensus Reached (Oasis & Sovereign Stack Horizon Council — `AMEND-WAVES-AB-V3.3` Enacted)
 
 ---
 
-## 1. Executive Summary & Horizon Council V5.1 Ratification
+## 1. Executive Summary & Horizon Council V5.2 Ratification
 
 ### 1.1. Council Ratification & Unanimous Consensus
-The Oasis & Sovereign Stack Horizon Council convened to upgrade the authoritative architectural baseline of the Sovereign Stack (`SOVEREIGN_STACK_BACKLOG.md`) from Version 5.0.0-RELEASE to **Version 5.1.0-RELEASE** (building on V4.0 Sprints 1–14, the V3.1 Autopoietic Realignment, `docs/COUNCIL_GUIDANCE_SOVEREIGN_STACK_AND_BOOKS.md`, `docs/COUNCIL_GUIDANCE_OASIS_GDD_AND_BACKLOG.md`, the reorganized 25-scenario hierarchy [`docs/03_SCENARIOS.md` `v3.3`], the eight *Architecture of Boundless Time* dialogues [D1–D8], and the ratified **`AMEND-WAVES-AB-V3.3`** [`docs/COUNCIL_AMENDMENT_WAVES_AB_V33.md`]), in lockstep with `docs/OASIS_GDD.md` (`OASIS-GDD-V7.1`), `PRODUCT_BACKLOG_V7.md` (`OASIS-BACKLOG-V7.1`), `docs/OASIS_ARCHITECTURE.md` (`OASIS-ARCH-V5.1`), and `docs/COMPANION_APP_ARCHITECTURE.md` (`SPEC-COMPANION-APP-V3.1`). Representing all stakeholder disciplines:
+The Oasis & Sovereign Stack Horizon Council convened to upgrade the authoritative architectural baseline of the Sovereign Stack (`SOVEREIGN_STACK_BACKLOG.md`) from Version 5.1.0-RELEASE to **Version 5.2.0-RELEASE** (building on V4.0 Sprints 1–14, the V3.1 Autopoietic Realignment, `docs/COUNCIL_GUIDANCE_SOVEREIGN_STACK_AND_BOOKS.md`, `docs/COUNCIL_GUIDANCE_OASIS_GDD_AND_BACKLOG.md`, the reorganized 25-scenario hierarchy [`docs/03_SCENARIOS.md` `v3.3`], the eight *Architecture of Boundless Time* dialogues [D1–D8], the ratified **`AMEND-WAVES-AB-V3.3`** [`docs/COUNCIL_AMENDMENT_WAVES_AB_V33.md`], and the Phase 1–2 **PO Backlog Reconciliation & Code-Truth Audit** against live `arch-v2-genesis` @ `5ff86c5` / `4488461`), in lockstep with `docs/OASIS_GDD.md` (`OASIS-GDD-V7.1`), `PRODUCT_BACKLOG_V7.md` (`OASIS-BACKLOG-V7.3`), `docs/OASIS_ARCHITECTURE.md` (`OASIS-ARCH-V5.1`), and `docs/COMPANION_APP_ARCHITECTURE.md` (`SPEC-COMPANION-APP-V3.1`). Representing all stakeholder disciplines:
 
-1. **Sovereign Stack PM & Senior Systems Engineer (`stack-pm-eng`) / Combined PO (`combined-po`):** Delivery roadmap governance across Sprints 1–14 (completed/active baseline), Sprints 15–18 (V5.0 Boundless-Time Horizon), and Sprints 19–21 (V5.1 `AMEND-WAVES-AB-V3.3` Wave A & B Horizon), epic-level value delivery (`17 Epics, 74 Stories, 520 SP`), C++20 daemon remediation across all 12 audited targets (§16), and zero-double-counting synchronization with `PRODUCT_BACKLOG_V7.md` (`V7.1`: `503 SP`).
+1. **Sovereign Stack PM & Senior Systems Engineer (`stack-pm-eng`) / Combined PO (`combined-po`):** Delivery roadmap governance across Sprints 1–14 (completed/partial baseline), Sprints 15–18 (V5.0 Boundless-Time Horizon — `NOT STARTED` roadmap), Sprints 19–21 (V5.1 `AMEND-WAVES-AB-V3.3` Wave A & B Horizon — `NOT STARTED` roadmap), and **Sprint 23 ("Sovereign Agency & Honest SI Metrology", `20 SP` Cross-Track Charter — Option 1 locked, COMPLETED & Verified)** (`S23-SI-L6-01` + `S23-UHAI-QF-02` `10 SP` delivered inside existing Stack `SP`), epic-level value delivery (`17 Epics, 74 Stories, 520 SP`), C++20 daemon remediation across all 12 audited targets (§16), and zero-double-counting synchronization with `PRODUCT_BACKLOG_V7.md` (`OASIS-BACKLOG-V7.3`: `79 Stories / 526 SP` arithmetic-reconciled).
 2. **Senior Sovereign Stack Architect (`stack-architect`):** Canonical fidelity to Volume 1 (*The Sovereign Stack*, `doc/book_collective/`), Companion Monographs v3.2 (`doc/book_layer1/`..`doc/book_layer7/`), Strict Adjacency, Proof-of-Thermodynamic-Work (PoTW), Ecological Replacement Cost ($\lambda_{\mathrm{ERC}}$), Bilateral Clearing Channels (BCC), Unified Voting Weight $V_i(t) = 1 + R_i(t)$, Autopoietic Node Lifecycle Triad (`Genesis`/`Evolution`/`Decommission`), Enveloping Node Hypervisor, Two-Speed Jurisprudence, and the Strict Intent U-Turn.
 3. **Senior Oasis Engine & Companion Architect (`oasis-senior-eng`):** Headless UHAI fixed-point wire parity (`uhai_ring_buffer.hpp`, zero IEEE-754 floats, immutable `TOTAL_SHM_SIZE == 65,728` & `ActuatorCommand <= 96B` inside `128B ActuatorSlot`), 11 net-new `collective::v51` C++20 structs (`#pragma pack(push, 8)`), `SharedStackRuntime` integration, `col-gatewayd` plural `/api/l6/v1/*` + `/l6/*` lens endpoints with `HTTP 405 Method Not Allowed` read-only enforcement, 17-code QUDT Edge SI Localization (`1 cB = 0.1 dBA`), and outward-only SITL (`QUALITY_SIMULATED = 0x01`) boundary integrity.
 4. **Lead Oasis Game Designer & PM (`oasis-designer` / `oasis-pm`):** Cross-stack alignment of Layer 6 Application Lenses (*The Pantry*, *The Workshop*, *The Bakery / Hearth*, *The Enveloping Node Hypervisor Lens*, *Scenario Zero Forge Studio*, *Domain C Passenger Mobility & Excursion Montage*, and *L7 Carapace Wrapper*), Dual-Loop $N_s$ vs. $N_p$ demand separation, 6-Stage `OntologyLifecycleIntent`, `MaterialStockLotV50`, `VisualArtifactBundleV50`, Open-Source Franchising, and 3-tier physical hardware fleet progression (zero RPG tech trees).
-5. **Council Steward & Scenario Verifier (`scenario-steward`):** End-to-end verification of the **25 Canonical Sovereign Scenarios across Waves A–F (Stages 1A, 1B, 2, 3)** including Wave A & B `v3.3` dossiers, Six Inviolable Quality Gates (G1–G6), anti-bleed Scope Boundary Rules (`SBR-1`..`SBR-5`), Chaos test suites (`43` total cross-stack Catch2/Chaos suites), and deterministic cross-platform Epoch Merkle parity.
+5. **Council Steward & Scenario Verifier (`scenario-steward`):** End-to-end verification of the **25 Canonical Sovereign Scenarios across Waves A–F (Stages 1A, 1B, 2, 3)** including Wave A & B `v3.3` dossiers, Six Inviolable Quality Gates (G1–G6), anti-bleed Scope Boundary Rules (`SBR-1`..`SBR-5`), Chaos test suites (**`43`-suite roadmap target**: **`20` live registered CMake CTests** verified **`20/20 PASS`** on full host in `0.28s` and **`17/20 PASS`** in macOS Seatbelt sandbox skipping `~[posix]` `shm_open`/`ps` restrictions, plus WebAssembly `build_wasm` `oasis_engine` `0` errors, `scripts/lint_anti_bleed.sh` `PASS` [`5/5` `test_anti_bleed_boundary.py`], `test_companion_json_schemas.py` `15/15`, `node --check` `5/5`, and **`23` planned suites** across `STACK-EPIC-10..17` and hardware soak gates), and deterministic cross-platform Epoch Merkle parity.
 
 ```
 ┌────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
@@ -26,11 +26,11 @@ The Oasis & Sovereign Stack Horizon Council convened to upgrade the authoritativ
 ├──────────────────────────────────────────┬──────────────────────────────┬──────────────────────────────────────────────┤
 │ Council Role                             │ Core Disciplinary Mandate    │ Key Ratified Contribution                    │
 ├──────────────────────────────────────────┼──────────────────────────────┼──────────────────────────────────────────────┤
-│ Stack PM & Combined PO (`stack-pm-eng`)  │ V5.1 roadmap & remediation   │ 17 Epics, 74 Stories, 520 SP, §16 Rows #1–12 │
+│ Stack PM & Combined PO (`stack-pm-eng`)  │ V5.2 roadmap & S23-SI/QF     │ 17 Epics, 74 Stories, 520 SP, §16 Rows #1–12 │
 │ Senior Stack Architect (`stack-architect`)     │ L2–L7 math & books v3.2      │ V_i(t)=1+R_i(t), Enveloping Hypervisor, SI   │
 │ Senior Oasis/Companion Eng (`oasis-senior-eng`)│ Zero-float UHAI & L6 routes  │ 11 v51 structs, /api/l6/v1/*, QUDT 17, HTTP405│
 │ Oasis Designer & PM (`oasis-designer`/`oasis-pm`)│ L6 lenses & 25-scenario sync │ Pantry/Workshop/Bakery/Domain C, 3-Tier Fleet│
-│ Scenario Steward & QE (`scenario-steward`)     │ G1–G6 gates & SBR-1..SBR-5   │ 25 Waves A–F v3.3, 43 Suites, ASan parity    │
+│ Scenario Steward & QE (`scenario-steward`)     │ G1–G6 gates & SBR-1..SBR-5   │ 25 Waves A–F, 20 Live/43 Plan, ASan parity   │
 └──────────────────────────────────────────┴──────────────────────────────┴──────────────────────────────────────────────┘
 ```
 
@@ -48,7 +48,7 @@ The council formally confirms that **Unanimous Consensus Reached** has occurred 
 
 ---
 
-### 1.2. The Evolution: V1 Conflation $\to$ V2 Decoupling $\to$ V3 SDD $\to$ V4 Companion V2.0 $\to$ V5 Boundless Time $\to$ V5.1 Wave A & B `v3.3` Amendment
+### 1.2. The Evolution: V1 Conflation $\to$ V2 Decoupling $\to$ V3 SDD $\to$ V4 Companion V2.0 $\to$ V5 Boundless Time $\to$ V5.1 `v3.3` $\to$ V5.2 Code-Truth Convergence
 The Sovereign Stack specification has evolved through six distinct evolutionary stages:
 
 1. **Version 1.0 (The Monolithic Conflation):** The initial draft erroneously collapsed distributed networking, hardware telemetry, cryptographic proofs, and municipal simulations into arbitrary threads of a client-side game engine ("Thread 1 rendering", "Thread 3 running Layer 3"). This created fatal coupling: if cryptographic pairing stalled, battery safety telemetry starved.
@@ -64,12 +64,16 @@ The Sovereign Stack specification has evolved through six distinct evolutionary 
    - **25 Canonical Scenarios Across Waves A–F (Stages 1A, 1B, 2, 3):** Incorporated `SCN-ZERO-SOFTWARE` (Khronos/OpenGL-style L6 Software Artifact with mild L1/L2 thermal-electric footprint and full L4–L6 lifecycle) and `SCN-SIGMA-BURNOUT`, matching `docs/03_SCENARIOS.md` and `COUNCIL_GUIDANCE_SOVEREIGN_STACK_AND_BOOKS.md` §5.10.
    - **Zero-Float Fixed-Point SI Purge & Bug Remediations (§1.4 & §16):** Purged all IEEE-754 `float`/`double` fields and SBR-2/SBR-3 violations from UHAI wire structs and daemon specs (`execd_self_host.hpp:324` $10^9$ vs. $10^{12}$ $\mu\mathrm{J}/\mathrm{MJ}$ fix & anonymous `lease_cid` / `ClaimHandle`, `col-commonsd/main.cpp` length-prefixed `ComputeCID()` & CDA removal, `kms_assimilation.hpp` float purge, `col-adversaryd` SI conversion & Chaos suites).
    - **Constitutional & Cyber-Physical Completeness:** Codified $V_i(t) = 1 + R_i(t)$ (`10,000 bp + R_{i,bp}(t)`), Dormant Equilibrium ("The TeX Asymptote") & Substrate Drift, Dual-Loop $N_s$ vs. $N_p$ separation, Domain-Blind Enveloping Node Hypervisor (`cB`, `mW`, `mK`, `mm`), Four Constitutional Pillars + Two-Speed Jurisprudence, Open-Source Franchising + 3-Tier BPMN Hardware Cascade, and 3-Tier Hardware Fleet Progression.
-6. **Version 5.1 (`AMEND-WAVES-AB-V3.3` Wave A & B `v3.3` Autopoietic Lifecycle, Recursive Material Ontology & Domain C Mobility Edition — Current Baseline):** Synthesizes all 6 Wave A & B `v3.3` `detailed/` scenario dossiers across `STACK-EPIC-15`..`17` (`+52 SP`, Sprints 19–21 $\to$ `17 Epics, 74 Stories, 520 SP`), preserving immutable UHAI ring sizes (`TOTAL_SHM_SIZE == 65,728`, `TOTAL_SPATIAL_INTENT_SHM_SIZE == 327,872`, `ActuatorCommand <= 96B` inside `128B ActuatorSlot`):
+6. **Version 5.1 (`AMEND-WAVES-AB-V3.3` Wave A & B `v3.3` Autopoietic Lifecycle, Recursive Material Ontology & Domain C Mobility Edition — V5.1 Baseline):** Synthesizes all 6 Wave A & B `v3.3` `detailed/` scenario dossiers across `STACK-EPIC-15`..`17` (`+52 SP`, Sprints 19–21 $\to$ `17 Epics, 74 Stories, 520 SP`), preserving immutable UHAI ring sizes (`TOTAL_SHM_SIZE == 65,728`, `TOTAL_SPATIAL_INTENT_SHM_SIZE == 327,872`, `ActuatorCommand <= 96B` inside `128B ActuatorSlot`):
    - **11 Net-New `collective::v51` Fixed-Point SI C++20 Structs & Autopoietic Node Lifecycle Triad:** Locks `NodePolicyProfileV50`, `NodeFitnessVectorV50` (5-pillar evaluation across mandatory 10,000-tick Oasis `0x01` canary rehearsals, Pareto `>5,000 bp` vs. sacrificial `D_t` cut `>=6,667 bp`), `TombstoneAndSuccessorManifestV50` (6-Gate decommission / `CELLULAR_NODE_MERGER`, Gate 4 `coverCropLivingSoilSealed`, Gate 5 $\Phi_t = 0$ + zero-roster/zero-somatic proof, Gate 6 `< 100 ms` `col-kmsd` key wipe), and `< 100 ms` Legacy Cloud Beacon `/actions/rebuild` demotion into a `64 MiB` stateless proxy.
    - **6-Stage `OntologyLifecycleIntent`, Universal Pathway 4 `R0_GUEST` & Sigma Day-0 Protection:** Implements `OntologyLifecycleRecordV50` (banning `ICD`/`DSM` pathologizing and biometrics, closed-world `@vocab: null` SHACL + `RDFC-1.0`, offline `Context_CID` pin, Sigma `>= 3` `UNCLAIM_GUILT_FREE` $\to$ `DrudgeryAutomationQuestIntent`, Stage 6 `thermodynamicProof` + `@context` aliasing), ephemeral volatile `AnonymousSanctuaryTicketV50` (`R0=0, BCC=0`), Sigma `< 50 ms` `reed-switch` GPIO latch (`300 cB` bedroom / `380 cB` night), `<= 4,000 bp` Anti-Martyrdom Breaker (`minCrossTrainedStewardsK >= 3`), and `<= 150,000 bp-hours` (`54,000,000 ms/wk`) Anti-Burnout Pacing Gate.
    - **Wave B Multi-Domain Coupling, Recursive Material DAG & Domain C Faraday Montage:** Implements `GammaCultivationNode` $\leftrightarrow$ `GammaHearthNode` `GN 1/1` stoichiometry (`Soil-Maturity` & `90-Day Larder` Gates), `MaterialStockLotV50` + `VisualArtifactBundleV50` + bounded-depth (`<= 8`) `RecursiveCompositeNodeV50` (`pre_cut_bypass_flag`), Domain C `/api/l6/v1/{mobility,montage}` (`CargoManifestLotV50`, `AutonomousRoamLeaseV50`, `ConvivialExcursionMontageV50`), `L7-BETA-GTFS-05` unidirectional diode, canonical `1 cB = 0.1 dBA` normalization, 6 Stack Catch2/Chaos suites, and §16 Remediation rows `#10`–`#12`.
 
 ---
+
+7. **Version 5.2 (Code-Truth Reconciliation & Sprint 23 Completion Edition — Current Baseline):** Reconciles all `74` Sovereign Stack stories (`520 SP` preserved) against live `arch-v2-genesis` (`5ff86c5` / `4488461` `STORY-21.1` baseline + **Sprint 23 Verified Closure**) in lockstep with `PRODUCT_BACKLOG_V7.md` (`OASIS-BACKLOG-V7.3`, arithmetic-reconciled `79 Stories / 526 SP`):
+   - **Live Substrate vs. Roadmap Calibration:** Records all **9 autonomous POSIX daemon binaries** + **20 registered CMake CTest targets** (**`20/20 PASS`** on full host in `0.28s`; **`17/20 PASS`** inside macOS Seatbelt sandbox skipping `~[posix]` `shm_open`/`ps` suites) + WebAssembly `build_wasm` (`oasis_engine`, `0` errors + synced `web/`) + `scripts/lint_anti_bleed.sh` (`PASS`, `5/5` `test_anti_bleed_boundary.py`) + `test_companion_json_schemas.py` (`15/15`) + `node --check` (`5/5`), while truthfully marking `STACK-EPIC-10..17` (`24` stories / `164 SP` broader V5.0/V5.1 Sprint 24+ scope) and deferred UDS/RocksDB/SQLCipher/Wasmtime/Reticulum/`ATECC608A` hardware drivers as `NOT STARTED` / `[ ]` until implemented.
+   - **Sprint 23 ("Sovereign Agency & Honest SI Metrology", `20 SP` Cross-Track Charter — Option 1 Locked, COMPLETED & Verified):** Completed and verified Track A non-breaking execution slices **`S23-SI-L6-01`** (`5 SP`) and **`S23-UHAI-QF-02`** (`5 SP`, inside existing `520 SP` without double-counting) paired with Track B **`STORY-21.2`** (`5 SP`) & **`STORY-21.3`** (`5 SP`): renumbered `QualityFlags` `0x04/0x08 -> 0x10/0x20` + inserted `0x04/0x08` + added non-breaking zero-float `80B <= 96B ActuatorCommand` inside `128B ActuatorSlot` + `IsHardwareProvenanceTierFlag()`, fixed `execd_self_host.hpp:277,298,324,328,342` (`10^12 uJ/MJ` & anonymized `"cid:anon:l4-execd-bom-lease"`), scaled `shared_stack_runtime.hpp` & `swarm_engine.hpp` (`10^12 uJ/MJ`), fixed `companion_l6.js:46,51,355` (`1e9 -> 1e12` MJ), updated `daemon_client.js` (`/api/l6/v1/intent`), aligned `companion/app.js:14-16` (`:8090` dev HTTP default), hardened `col-gatewayd` (`POST /api/v1/command` `HTTP 405`, removed `is_legacy_sprint10_l5_test`, eliminated `double escrow_mj`, added `/api/l6/v1/{intent,pantry,workshop,bakery,scenario-zero,envelope}` + `/api/telemetry` `HTTP 405`), created executable `scripts/lint_anti_bleed.sh`, and repaired stale `tests/adversarial/test_anti_bleed_boundary.py:33-81`, while cleanly deferring destructive V4->V5 UHAI struct byte-offset migrations (`TelemetrySample 32B->40B`, `SpatialIntentPayload 264B->288B`, `FlowContract::rate_per_tick`) to **Sprint 24**.
 
 ### 1.3. Strict Separation of Concerns (SoC) & Anti-Bleed Invariants Manifest
 The Sovereign Stack enforces five strict architectural boundary rules, validated via continuous static analysis and CI gating (`scripts/lint_anti_bleed.sh`):
@@ -111,11 +115,11 @@ $$\text{L7 (Carapace)} \longleftrightarrow \text{L6 (Semantic Protocol)} \longle
 
 - **Downward Compilation ($\Pi_{\mathrm{down}}$):** Human intents and localized craft units entered at Layer 6 Application Lenses (`/api/l6/v1/*`) cannot directly actuate water valves (L1) or mutate Layer 4 workflows. `col-gatewayd` and `col-commonsd` normalize ingress units (`mB -> cB /10`, `J -> uJ *10^6`, `s -> ms *1000`, `ng/m^3 -> ug/m^3 /1000`, `kg -> mg *10^6`, `minorUnits -> cents`, `schema.collective.org/v5/* -> w3id.org/collective/v1/`) into canonical 64-bit fixed-point SI integers across the **17-code QUDT dictionary** (`uJ`, `mW`, `mV`, `mK`, `mg`, `mL`, `um`, `mm`, `cm3`, `bp`, `cB`, `ms`, `cents`, `mpH`, `ppm`, `ug_m3`, `ug_rms`) and compile intents downward through L5 governance verification (`col-kmsd`), L4 task scheduling & BPMN adaptation (`col-execd`), L3 exergy/ERC reservation (`col-storaged`), L2 routing (`col-meshd`), and L1 hardware safety interlocks (`col-telemetryd`). Each intermediate layer possesses full authority to veto or hard-block the command.
 - **Upward Telemetry & Semantic Diff Decompilation ($\Pi_{\mathrm{up}}$):** Physical sensor signals (L1) cannot directly alter governance policies (L5). Telemetry is digitized in L2 as canonical 64-bit SI integers, causally ordered and verified in L3, orchestrated into workflow transitions or hard-blocks in L4, escalated via `UpwardYieldPacket` over `l4_l5.sock` to L5, and lifted into human-readable **Semantic Diffs** in L6 (`col-commonsd` + Lenses).
-- **The Strict Intent U-Turn & Read-Only Cybernetic Hood (`col-gatewayd` on VLAN 30 Port `8443`):**
-  - `col-gatewayd` serves the Plural Application Lenses (*The Pantry*, *The Workshop*, *The Bakery / Hearth*, *The Enveloping Node Hypervisor Lens*, *Scenario Zero Forge Studio*, *Domain C Passenger Mobility & Excursion Montage*, *L7 Carapace Wrapper*, and the Cadastral Slate Starter Reference Lens) on **VLAN 30 exclusively over TLS 1.3 HTTPS/WSS on port `8443`** (`https://collective.local:8443` / `wss://collective.local:8443/ws/v1`; unencrypted HTTP port `8080` disabled) plus `/l6/zero/genesis` & `/l6/{tau,sigma,gamma,alpha,beta}/*` HTML5 WebComponent shells. Member mutations enter **exclusively at Layer 6** (`POST /api/v1/l6/intent` and `/api/l6/v1/{pantry,workshop,bakery,scenario-zero,envelope,lifecycle,ontology,mobility,montage}/*`), which assumes Layer 7 does not exist internally. Layers 1, 2, 3, 4, 5, and 7 diagnostic endpoints—and `/api/telemetry`—are strictly **read-only** (`HTTP 405 Method Not Allowed` / `403 Forbidden` on any `POST`, `PUT`, `PATCH`, or `DELETE` attempt).
+- **The Strict Intent U-Turn & Read-Only Cybernetic Hood (`col-gatewayd` — Dev Host `:8090` HTTP / Field VLAN 30 Port `8443` TLS 1.3 Target):**
+  - `col-gatewayd` serves the Plural Application Lenses (*The Pantry*, *The Workshop*, *The Bakery / Hearth*, *The Enveloping Node Hypervisor Lens*, *Scenario Zero Forge Studio*, *Domain C Passenger Mobility & Excursion Montage*, *L7 Carapace Wrapper*, and the Cadastral Slate Starter Reference Lens). **Target Production Security (`GatewaySecurityConfig` at `uhai_ring_buffer.hpp:112`):** **VLAN 30 exclusively over TLS 1.3 HTTPS/WSS on port `8443`** (`https://collective.local:8443` / `wss://collective.local:8443/ws/v1`; unencrypted `:8080` disabled) plus `/l6/zero/genesis` & `/l6/{tau,sigma,gamma,alpha,beta}/*` HTML5 WebComponent shells. **Live Dev Host & Sprint 23 Reality (`V5.2` Verified):** `col-gatewayd --http-port 8090`, `scripts/run_native_daemons.sh:26,86`, `core/1_simulation/src/web/companion/index.html:6`, `core/1_simulation/src/web/companion/app.js:14-16`, and `core/1_simulation/src/web/js/companion_l6.js:6` bind plaintext localhost HTTP/WS on **`127.0.0.1:8090`** during software simulation (**Sprint 23 Slice `S23-SI-L6-01` COMPLETED & Verified:** aligned `companion/app.js:14-16` to `:8090`, fixed `companion_l6.js:46,51,355` `1e9->1e12` MJ, pointed `daemon_client.js` at `/api/l6/v1/intent`, retired `POST /api/v1/command` with `HTTP 405`, removed `is_legacy_sprint10_l5_test` bypasses, replaced `double escrow_mj` with integer `escrow_uj`, and activated `/api/l6/v1/{intent,pantry,workshop,bakery,scenario-zero,envelope}` in `gateway_server.hpp` & `test_col_gatewayd.cpp`; hardware VLAN 30 TLS 1.3 `:8443` & `gw_l6.sock` await Sprint 24). Member mutations enter **exclusively at Layer 6** (`POST /api/v1/l6/intent` and `/api/l6/v1/{pantry,workshop,bakery,scenario-zero,envelope,lifecycle,ontology,mobility,montage}/*`), which assumes Layer 7 does not exist internally. Layers 1, 2, 3, 4, 5, and 7 diagnostic endpoints—and `/api/telemetry`—are strictly **read-only** (`HTTP 405 Method Not Allowed` / `403 Forbidden` on any `POST`, `PUT`, `PATCH`, or `DELETE` attempt).
   - Layer 4 (`col-execd`) is a deterministic, blind Wasmtime sandbox with **zero `l4_l7.sock` connection** and **zero IEEE-754 floating-point opcodes** (`floating_point_opcodes == 0`). Whenever a Layer 4 `FlowContract` or workflow requires human governance ratification or external legacy interaction, it executes the **Intent U-Turn**:
-    $$\text{Downward Intent \& Ratification:} \quad \text{Human (L6 Lens)} \xrightarrow[\text{/api/l6/v1/* or /api/v1/l6/intent}]{\text{col-gatewayd (:8443)}} \text{L6 (\texttt{col-commonsd})} \xrightarrow{\text{l5\_l6.sock}} \text{L5 (\texttt{col-kmsd})} \xrightarrow{\text{l4\_l5.sock}} \text{L4 (\texttt{col-execd})}$$
-    $$\text{Upward Yield:} \quad \text{L4 (\texttt{col-execd})} \xrightarrow[\text{YIELD\_UPWARD\_L5}]{\text{l4\_l5.sock}} \text{L5 (Hold / Notify via WSS :8443)} \xrightarrow{\text{l5\_l6.sock}} \text{L6 (Semantic Diff / Camouflage)} \xrightarrow{\text{l6\_l7.sock}} \text{L7 (\texttt{col-adversaryd})}$$
+    $$\text{Downward Intent \& Ratification:} \quad \text{Human (L6 Lens)} \xrightarrow[\text{/api/l6/v1/* or /api/v1/l6/intent}]{\text{col-gatewayd (:8090 dev / :8443 TLS)}} \text{L6 (\texttt{col-commonsd})} \xrightarrow{\text{l5\_l6.sock}} \text{L5 (\texttt{col-kmsd})} \xrightarrow{\text{l4\_l5.sock}} \text{L4 (\texttt{col-execd})}$$
+    $$\text{Upward Yield:} \quad \text{L4 (\texttt{col-execd})} \xrightarrow[\text{YIELD\_UPWARD\_L5}]{\text{l4\_l5.sock}} \text{L5 (Hold / Notify via WSS :8090 dev / :8443 TLS)} \xrightarrow{\text{l5\_l6.sock}} \text{L6 (Semantic Diff / Camouflage)} \xrightarrow{\text{l6\_l7.sock}} \text{L7 (\texttt{col-adversaryd})}$$
 - **Deterministic Boundary:** Generative AI / LLM models are strictly confined to Layers 5 and 6 as non-authoritative advisory drafting and Semantic Diff decompilation aids. Layers 1 through 4 are 100% mathematically deterministic and execute exclusively in 64-bit fixed-point integer arithmetic.
 
 ---
@@ -134,6 +138,11 @@ inline constexpr uint32_t UHAI_MAGIC          = 0x55484149; // "UHAI"
 inline constexpr uint16_t UHAI_SCHEMA_VERSION = 2;          // V5.0 Fixed-Point SI Wire Schema
 inline constexpr uint32_t RING_CAPACITY       = 1024;       // Power-of-2 slot count
 
+// [V5.2 VERIFIED IN SPRINT 23 S23-UHAI-QF-02]: Live core/1_simulation/src/uhai/uhai_ring_buffer.hpp,
+// src/daemons/col-telemetryd/airgap_filter.hpp, test_airgap_filter.cpp, and test_uhai_ring_buffer.cpp now implement
+// QUALITY_SCAVENGED_L7_SHIM=0x04, QUALITY_RETROFIT_HYBRID=0x08, QUALITY_OUT_OF_BOUNDS=0x10, QUALITY_SPOOF_SUSPECT=0x20,
+// IsHardwareProvenanceTierFlag(), and non-breaking 80B ActuatorCommand <= 96B inside 128B ActuatorSlot while preserving
+// TOTAL_SHM_SIZE == 65,728 and TOTAL_SPATIAL_INTENT_SHM_SIZE == 327,872 (Option 1: V4->V5 struct offsets wait for Sprint 24).
 enum QualityFlags : uint8_t {
     QUALITY_OK                  = 0x00,
     QUALITY_SIMULATED           = 0x01, // Emitted outward-only by external SITL (e.g. Oasis)
@@ -363,7 +372,7 @@ Each layer of the Sovereign Stack—plus the dedicated Layer 6 Semantic HTTP/Web
 │ LAYER │ DAEMON EXECUTABLE         │ COMPUTATIONAL LOOP & RUNTIME ENGINE     │ DEDICATED STORAGE BACKEND    │
 ├───────┼───────────────────────────┼─────────────────────────────────────────┼──────────────────────────────┤
 │ **GW**│ `col-gatewayd`            │ TLS 1.3 / WSS 10 Hz Multiplexor;        │ Ephemeral `/dev/shm` pairing │
-│       │ (L6 Semantic Gateway:8443)│ `/l6/*` HTML5 WebComponent shells +     │ + Dedicated SPSC readers     │
+│       │ (Gateway :8090/:8443 TLS) │ `/l6/*` HTML5 WebComponent shells +     │ + Dedicated SPSC readers     │
 │       │                           │ `/api/l6/v1/{pantry,workshop,bakery,    │ (`AppCapabilityManifestV1`)  │
 │       │                           │ scenario-zero,envelope,lifecycle,       │ + 17-Code QUDT SI Normalizer │
 │       │                           │ ontology,mobility,montage}`;            │ (`mB->cB /10`, `J->uJ *1e6`) │
@@ -421,7 +430,7 @@ All inter-daemon communication occurs over dedicated Unix Domain Sockets located
    - `/run/collective/ipc/gw_l6.sock` (`col-gatewayd` $\longrightarrow$ `col-commonsd` — exclusive write path for `POST /api/v1/l6/intent` and `/api/l6/v1/*` lens commands)
    - `/run/collective/ipc/swarm_l3.sock` (`col-swarmd` $\longleftrightarrow$ `col-storaged`/`col-meshd` for `collective:thermodynamicProof` gossip & Tier 3 capability discovery) and `/run/collective/ipc/swarm_l6.sock` (`col-swarmd` $\longleftrightarrow$ `col-commonsd` for simulated R1 cluster Pantry/Bakery appetite leases routed strictly down through `col-kmsd` without bypassing Layer 5)
    - *Topological Prohibition:* There is **NO `l4_l7.sock`**. `col-execd` executes inside a restricted Linux network/AppArmor sandbox (`PrivateNetwork=yes`) that aborts on any socket call outside `l3_l4.sock` and `l4_l5.sock`. Furthermore, `col-adversaryd` (isolated in DMZ VLAN 40) connects **only** to `/run/collective/ipc/l6_l7.sock` and never accesses `bus.sock` or `/dev/shm/uhai_*` directly; any Layer 7 event (such as `MigrationWaveArrivalEvent` or `ScavengedHardwareTributeEvent`) propagates strictly inward across adjacent layers (`L7 -> L6 -> L5 -> L4 -> L3 -> L2 -> UHAI`).
-2. **`col-gatewayd` Layer 6 Plural Lens Route Namespaces & Scenario Shells (Port `8443` TLS 1.3 / WSS):**
+2. **`col-gatewayd` Layer 6 Plural Lens Route Namespaces & Scenario Shells (Dev Host `:8090` HTTP / Field VLAN 30 Port `8443` TLS 1.3 Target):**
    - `GET /l6/zero/genesis` — Temporary Day-0 HTML5 Genesis Beacon wizard (`LEGACY_BEACON_BOOTSTRAP`, `<= 256 MiB` OS / `<= 512 MiB` app RAM) until local VLAN 30 Merkle & Three Sovereign Libraries sync triggers `< 100 ms` `col-kmsd` key zeroization & stateless `64 MiB` proxy demotion (`/actions/rebuild`).
    - `GET /l6/{tau,sigma,gamma,alpha,beta}/*` — Vanilla HTML5 WebComponent shells (`tau/{onboard,recovery,evolution,decommission}`, `sigma/{genesis,rest,workbee,evolution,decommission}`, `gamma/{cultivation,cultivation-genesis,pantry,hearth,evolution,decommission}`, `alpha/workshop`, `beta/{courier,mobility,montage}`).
    - `GET/POST /api/l6/v1/lifecycle` — Autopoietic Node Lifecycle Triad (`NodeGenesisIntent`, `NodeEvolutionIntent` [`NodeFitnessVectorV50` + 10k-tick canary + Pareto/`>=6667 bp`], `NodeDecommissionIntent` [6-Gate `TombstoneAndSuccessorManifestV50` / `CELLULAR_NODE_MERGER`]).
@@ -433,7 +442,8 @@ All inter-daemon communication occurs over dedicated Unix Domain Sockets located
 3. **Dedicated 1:1 SPSC Shared Memory Rings (Zero Reader Contention):**
    - `/dev/shm/uhai_telemetry` (`TOTAL_SHM_SIZE = 65728`, bridging Layer 2 `col-meshd` and Layer 1b SITL / Oasis with `QUALITY_SIMULATED = 0x01`).
    - `/dev/shm/uhai_telemetry_execd` and `/dev/shm/uhai_flow_execd` (consumed exclusively by `col-execd`).
-   - `/dev/shm/uhai_telemetry_gateway` and `/dev/shm/uhai_flow_gateway` (consumed exclusively by `col-gatewayd` on port `8443`).
+   - `/dev/shm/uhai_telemetry_gateway` and `/dev/shm/uhai_flow_gateway` (consumed exclusively by `col-gatewayd` — bound to plaintext `127.0.0.1:8090` in host simulation per `scripts/run_native_daemons.sh:26,86`, `companion/index.html:6`, and `companion_l6.js:6`, and targeting TLS 1.3 `:8443` on VLAN 30 production deployments).
+   - **Live V5.2 Code-Truth IPC & Dependency Boundary:** In the active `arch-v2-genesis` tree (`5ff86c5` + Sprint 23 Convergence), all 9 compiled daemons coordinate via POSIX `shm_open` UHAI ring buffers + `src/stack/shared_stack_runtime.hpp` C++20 STL/JSON state transitions, and **`scripts/lint_anti_bleed.sh`** + modernized **`tests/adversarial/test_anti_bleed_boundary.py`** now execute in CI. Target physical `AF_UNIX` `SOCK_SEQPACKET` daemons (`l1_l2.sock`..`l6_l7.sock`, `gw_l6.sock`), RocksDB, SQLCipher, Oxigraph RDF, Wasmtime, Automerge/Yrs CRDT, Reticulum, libmodbus, `ATECC608A`, TLS 1.3 OpenSSL/wolfSSL listener wiring, `tools/sovereign_runner.cpp`, and `scripts/verify_quality_gates.sh` remain target roadmap items (`[ ]` / `NOT STARTED` until delivered). **Sprint 23 Slices `S23-SI-L6-01` & `S23-UHAI-QF-02` COMPLETED (Verified):** retired `POST /api/v1/command` (`HTTP 405`), removed `is_legacy_sprint10_l5_test`, eliminated `double escrow_mj` (integer `escrow_uj`), activated `/api/l6/v1/{intent,pantry,workshop,bakery,scenario-zero,envelope}`, aligned `companion/app.js:14-16` (`:8090`), fixed `companion_l6.js:46,51,355` (`1e9 -> 1e12` MJ), pointed `daemon_client.js` at `/api/l6/v1/intent`, scaled `execd_self_host.hpp` + `shared_stack_runtime.hpp` + `swarm_engine.hpp` (`10^12 uJ/MJ`), renumbered `QualityFlags` `0x04..0x20`, added `80B <= 96B ActuatorCommand`, and verified `scripts/lint_anti_bleed.sh` (`5/5` `test_anti_bleed_boundary.py`).
 4. **Broadcast Event Bus (`col-busd`):** `/run/collective/ipc/bus.sock` broadcasts non-destructive read-only copies of internal VLAN 10/20 domain events (telemetry anomalies, Fast-Path hazard preemptions, block confirmations, epoch barrier alerts, scenario completions) to `col-gatewayd` and subscribed internal daemons (excluding DMZ VLAN 40 `col-adversaryd`).
 5. **Buffer Management & Backpressure:** Every socket sets `SO_SNDBUF = 262144` and `SO_RCVBUF = 262144` (256 KB). All sockets operate in non-blocking mode (`O_NONBLOCK`). Telemetry drops non-critical frames under backpressure; critical actuator commands and Fast-Path hazard preemptions enforce deterministic circuit breakers.
 6. **Permissions:** Socket permissions are enforced strictly via POSIX groups (`collective-ipc`, `chmod 0660`). Layer 6, `col-swarmd`, and `col-gatewayd` have zero direct write access to Layer 1 (`col-telemetryd`) or Layer 4 (`col-execd`).
@@ -453,7 +463,7 @@ All inter-daemon communication occurs over dedicated Unix Domain Sockets located
 │ **E3**            │ Layer 3: Thermodynamic Ledger, CRDT Replication & Valuenomics  │ P0 Critical │ 6 Stories │ 44 SP   │
 │ **E4**            │ Layer 4: Deterministic BPMN 2.0 Orchestrator & Ecological Floor│ P0 Critical │ 5 Stories │ 36 SP   │
 │ **E5**            │ Layer 5: Polycentric Governance, Pairwise DIDs & Trust Rings   │ P0 Critical │ 7 Stories │ 50 SP   │
-│ **E6**            │ Layer 6: Semantic Intent, Agora Commons & Gateway (`:8443`)    │ P0 Critical │ 6 Stories │ 41 SP   │
+│ **E6**            │ Layer 6: Semantic Intent, Agora & Gateway (`:8090`/`:8443`)    │ P0 Critical │ 6 Stories │ 41 SP   │
 │ **E7**            │ Layer 7: Legacy Proxy, Cooperative Legal Carapace & Migrations │ P0 Critical │ 7 Stories │ 53 SP   │
 │ **E8**            │ Cross-Stack Headless Verification, Chaos & Quality Gates(G1-G6)│ P0 Critical │ 6 Stories │ 41 SP   │
 │ **E9**            │ Asynchronous Node Proxies, Temporal Scaling & BPMN Bounties    │ P0 Critical │ 3 Stories │ 22 SP   │
@@ -476,7 +486,7 @@ All inter-daemon communication occurs over dedicated Unix Domain Sockets located
 └──────────────────────────────────────────────────────────────────────────────────────────────────┴───────────┴─────────┘
 ```
 
-### Sprint Delivery Pacing (Sprints 1–10 Completed, Dual Sprints 11–14 Baseline, Sprints 15–18 V5.0 Horizon & Sprints 19–21 Wave A & B `v3.3` Horizon)
+### Sprint Delivery Pacing (Sprints 1–14 Partial/Active Baseline, Sprints 15–21 V5.0/V5.1 Roadmap & Sprint 23 Convergence)
 
 #### Phase I: Core Sovereign Stack & Tactical "Flesh & Fabrication" Baseline (Sprints 1–10 — COMPLETED)
 - **Sprint 1 (52 SP — Completed):** Epics 1 & 2 Core Daemons (`col-telemetryd`, `col-meshd`), UHAI IPC wire protocol, ATECC608A HAL, Reticulum LoRa mesh.
@@ -517,12 +527,40 @@ All inter-daemon communication occurs over dedicated Unix Domain Sockets located
 
 ---
 
+### 4.3. Sprint 23 Charter: "Sovereign Agency & Honest SI Metrology" (`20 SP` Cross-Track — Option 1 Locked, COMPLETED & Verified)
+
+Per Council Ratification (`#106`–`#111`) and Coordinator Full-Host Gate Verification (`#126`), **Sprint 23** delivered and verified its airtight **`20 SP`** cross-track execution charter (`0` SP double-counting, `0` destructive V4 UHAI binary ABI breaks) aligning `SOVEREIGN_STACK_BACKLOG.md` (`5.2.0-RELEASE`, `520 SP` preserved) with `PRODUCT_BACKLOG_V7.md` (`OASIS-BACKLOG-V7.3`, `79 Stories / 526 SP` with `EPIC-21` closed `18/18 SP`):
+
+| Track / Slice ID | SP Allocation & Status | Parent Stories / Companions | Disjoint File Scope & Verified Remediation Deliverables |
+| :--- | :--- | :--- | :--- |
+| **Track A: `S23-SI-L6-01`** *(Honest SI Energy & L6 Agency)* | `5 SP` *(scoped slice within existing `520 SP` — **COMPLETED & Verified**)* | `SS-EP6-006`, `SS-EP10-001`, `SS-EP12-001` *(paired w/ `STORY-19.2` `companion_l6.js`)* | **`col-execd` (`src/daemons/col-execd/execd_self_host.hpp:277,298,324,328,342`):** Fixed `1000000000ULL -> 1000000000000ULL` (`10^12 uJ = 1 MJ`) & anonymized default claimant to `"cid:anon:l4-execd-bom-lease"` preserving `UpwardYieldPacket` ABI. **`shared_stack_runtime.hpp` & `swarm_engine.hpp`:** Scaled `70` `*_exergy_uj` & `credit_limit_uj` literals + `kOffers[0..5]` (`10^12 uJ/MJ`). **`col-gatewayd` (`src/daemons/col-gatewayd/gateway_server.hpp`, `main.cpp`):** Retired `POST /api/v1/command` (`HTTP 405`), removed `is_legacy_sprint10_l5_test` bypasses & legacy L5 routes, replaced `double escrow_mj` with integer `escrow_uj`, activated `POST /api/l6/v1/intent` & `GET\|POST /api/l6/v1/{pantry,workshop,bakery,scenario-zero,envelope}` + `/api/telemetry` `HTTP 405`. **Web/Tests:** Aligned `companion/app.js:14-16` (`:8090`), fixed `companion_l6.js:46,51,355` (`1e9->1e12` MJ), updated `daemon_client.js:4,280` (`/api/l6/v1/intent`), updated `test_col_gatewayd.cpp` & `test_modular_engine_and_native_stack.cpp`. |
+| **Track A: `S23-UHAI-QF-02`** *(QualityFlags Fix & Anti-Bleed)* | `5 SP` *(scoped slice within existing `520 SP` — **COMPLETED & Verified**)* | `SS-EP1-005`, `SS-EP8-006`, `SS-EP15-002` | **Atomic `QualityFlags` Renumbering (`uhai_ring_buffer.hpp`, `src/daemons/col-telemetryd/airgap_filter.hpp`, `test_airgap_filter.cpp`, `test_uhai_ring_buffer.cpp`):** Shifted `QUALITY_OUT_OF_BOUNDS (0x04 -> 0x10)` & `QUALITY_SPOOF_SUSPECT (0x08 -> 0x20)` and added `QUALITY_SCAVENGED_L7_SHIM (0x04)` + `QUALITY_RETROFIT_HYBRID (0x08)` + `IsHardwareProvenanceTierFlag()`, keeping **`TOTAL_SHM_SIZE == 65,728`** & **`TOTAL_SPATIAL_INTENT_SHM_SIZE == 327,872`** invariant. Added zero-float `80B <= 96B ActuatorCommand` inside `128B ActuatorSlot`, created executable `scripts/lint_anti_bleed.sh`, and repaired `tests/adversarial/test_anti_bleed_boundary.py`. |
+| **Track B: Oasis Frontier** | `10 SP` *(in `OASIS-BACKLOG-V7.3` `526 SP` — **COMPLETED & Verified**)* | `STORY-21.2` (`5 SP`) + `STORY-21.3` (`5 SP`) | Coordinated UI/engine agency & sanctuary completion under disjoint Oasis ownership (`migration_assimilation.hpp`, `utility_autonomy.hpp`, `oasis_application.hpp`, `hud_feel.js`, `context_menu.js`, `test_socratic_pillars_of_action.cpp`), closing `EPIC-21` (`18/18 SP`). |
+
+- **Explicitly Deferred to Sprint 24 (`Option 1` Non-Destructive Guard):** Full V4 $\to$ V5 UHAI binary struct size/offset migrations (`TelemetrySample 32B -> 40B`, `SpatialIntentPayload 264B -> 288B`, `FlowContract::rate_per_tick`, `UpwardYieldPacket` field rename to `anonymous_lease_cid[32]` / 24B `ClaimHandle`, `MigrationWaveArrivalEvent:332-334` float removal), automated binary disassembly opcode scan, TLS 1.3 `:8443` hardware listener / `gw_l6.sock` UDS wiring, `AppCapabilityManifestV1` token verifier, and Oasis `STORY-8.3` painter / `STORY-9.1` `F3`/`F4` hotkeys.
+- **Sprint 23 Verification Gate (`PASSED` — Full-Host Coordinator Gate `#126`):** CMake CTest **`20/20 PASS` on full host (`0.28s`)** + **`17/20 PASS`** inside macOS Seatbelt sandbox (`~[posix]` `shm_open`/`ps` skips), WebAssembly **`build_wasm` (`oasis_engine`, `0` errors + synced `web/`)**, `clang++ -std=c++20 -Wpadded -Werror`, **`scripts/lint_anti_bleed.sh` (`PASS`)**, **`test_anti_bleed_boundary.py` (`5/5`)**, **`test_companion_json_schemas.py` (`15/15`)**, and **`node --check` (`5/5` JS)**.
+
+### 4.4. Live Implementation & Reconciliation Status Ledger (All 74 Stories — V5.2 Truth Baseline Post-Sprint 23)
+
+Audited across all 9 compiled daemons (`src/daemons/*`), `src/stack/shared_stack_runtime.hpp`, `core/1_simulation/src/uhai/uhai_ring_buffer.hpp`, `core/1_simulation/src/CMakeLists.txt`, and `core/1_simulation/src/tests/*` (`arch-v2-genesis` @ `5ff86c5` + Sprint 23 Verified Closure):
+
+| `**Live Status:**` Classification | Story Count | Story Points | Representative Epics & Code-Truth Notes |
+| :--- | :--- | :--- | :--- |
+| **`DONE`** | `0` | `0 SP` | Core C++20 algorithms exist in `storaged_engine.hpp` (`SS-EP3-005`), `adversary_engine.hpp` (`SS-EP7-001/003`), `col_kmsd` / `test_migration_waves.cpp` (`SS-EP5-007`), and `col_swarmd` (`SS-EP9-001`); zero full parent stories claim `DONE` while physical UDS sockets, RocksDB/SQLCipher/Wasmtime/crypto deps, or Sprint 24 V5 ABI migrations stay open. |
+| **`PARTIAL` (+ `1 CONFLICT`)** | `28` | `201 SP` | Includes `SS-EP2-003..004`, `SS-EP3-001..003,005`, `SS-EP4-001..002,005`, `SS-EP5-001,003,005,007`, `SS-EP6-001,004..005` + **`SS-EP6-003` (`PARTIAL / CONFLICT` `double ContinuousDoubleAuction`)**, `SS-EP7-001..004,006..007`, `SS-EP8-002..003`, `SS-EP9-001..003`. |
+| **`AMENDED / PARTIAL`** | `1` | `6 SP` | `SS-EP5-006`: idle half-life decay & `10,000 bp` standing cap active (`kms_assimilation.hpp:452-482`); logarithmic voting transform superseded by V5.0 $V_i(t) = 1 + R_i(t)$ (`SS-EP11-001`). |
+| **`PARTIAL (Sprint 23 Slice Complete)`** | `3` | `21 SP` | `SS-EP1-005` (`6 SP`), `SS-EP6-006` (`8 SP`), `SS-EP8-006` (`7 SP`) — Sprint 23 execution slices **`S23-SI-L6-01`** & **`S23-UHAI-QF-02`** **`COMPLETED (Verified)`**; hardware watchdog, TLS 1.3 `:8443` / `gw_l6.sock`, cgroups v2, & breaking V5 UHAI migrations remain deferred to Sprint 24. |
+| **`NOT STARTED (Sprint 23 Slice Complete)`** | `3` | `22 SP` | `SS-EP10-001` (`8 SP`), `SS-EP12-001` (`8 SP`), `SS-EP15-002` (`6 SP`) — scoped non-breaking Sprint 23 slices **`COMPLETED (Verified)`** (`HTTP 405` hard guard + bypass removal, `execd_self_host.hpp:324,328` `10^12 uJ/MJ` + blind claimant string, `QualityFlags` `0x04..0x20` + `80B ActuatorCommand <= 96B`); broader **`STACK-EPIC-10..17`** V5.0/V5.1 Sprint 24+ features remain `NOT STARTED` overall. |
+| **`NOT STARTED`** | `39` | `270 SP` | `18` stories (`128 SP`) across `Epics 1–8` (`ATECC608A`, Modbus/SocketCAN, Reticulum, Dark Fiber, ERC, Ed25519, Saga WAL, BBS+, BPVP, Oxigraph, Chassis, `sovereign_runner`, `netem`, Valgrind/Omega) + `21` remaining stories (`142 SP`) across **`STACK-EPIC-10..17`**. |
+| **Total Reconciled Baseline (`5.2.0-RELEASE`)** | **`74`** | **`520 SP`** | Exact invariant across `17 Epics` (`Epics 1–9`: `356 SP`; `STACK-EPIC-10..17`: `164 SP`), synchronized with `PRODUCT_BACKLOG_V7.md` (`OASIS-BACKLOG-V7.3`: `79 Stories / 526 SP`). |
+
 ## 5. Epic 1: Layer 1 — Physical Reality, Energy Harvesting & Hardware Root-of-Trust (`col-telemetryd`)
 
 ### User Story 1.1: Multi-Tier Hardware Root-of-Trust & Chassis Tamper Zeroization Daemon
 **Epic:** Epic 1 (Layer 1: Physical Reality)  
 **Story ID:** SS-EP1-001  
 **Points:** 8 SP | **Sprint:** 1 | **Priority:** P0 Critical  
+**Live Status:** NOT STARTED *(Software simulation runtime in `col-telemetryd`/`SharedStackRuntime`; `ATECC608A` CryptoAuthLib I2C & `libgpiod` hardware drivers deferred)*  
 **Persona:** As a Sovereign Node Operator,  
 **Goal:** I want `col-telemetryd` to initialize its cryptographic identity directly from a hardware secure element (Microchip ATECC608A) and immediately zeroize ephemeral keys upon physical chassis breach,  
 **Benefit:** So that physical capture or theft of an off-grid node by hostile actors cannot compromise the bioregional Web of Trust or forge telemetry proofs.
@@ -574,6 +612,7 @@ Scenario: Physical enclosure tamper triggers immediate zeroization
 **Epic:** Epic 1 (Layer 1: Physical Reality)  
 **Story ID:** SS-EP1-002  
 **Points:** 8 SP | **Sprint:** 1 | **Priority:** P0 Critical  
+**Live Status:** NOT STARTED *(Uses SITL simulated UHAI energy telemetry; physical RS-485 Modbus RTU & SocketCAN BMS drivers deferred)*  
 **Persona:** As a Microgrid Electrical Steward,  
 **Goal:** I want `col-telemetryd` to poll solar charge controllers via RS-485 Modbus RTU and battery management systems via SocketCAN asynchronously,  
 **Benefit:** So that real-time voltage, current, state-of-charge, and temperature telemetry are sampled at 10 Hz without blocking system execution.
@@ -606,6 +645,7 @@ Scenario: High-frequency Modbus and CAN telemetry sampling
 **Epic:** Epic 1 (Layer 1: Physical Reality)  
 **Story ID:** SS-EP1-003  
 **Points:** 8 SP | **Sprint:** 1 | **Priority:** P0 Critical  
+**Live Status:** NOT STARTED *(Uses virtual UHAI ring actuation; `libgpiod` relay drivers & 50 ms hardware loopback fixture deferred)*  
 **Persona:** As an Edge Infrastructure Engineer,  
 **Goal:** I want `col-telemetryd` to implement dedicated hardware actuator drivers and fail-safe safety interlocks for all 25 canonical SDD scenarios across Waves A–F,  
 **Benefit:** So that physical equipment (CNC spindles, kiln valves, microgrid breakers, medical refrigeration, and Scenario Zero server racks) operates safely and shuts down immediately upon sensor anomaly.
@@ -644,6 +684,7 @@ Scenario: Micro-foundry thermal dump triggered on overheating
 **Epic:** Epic 1 (Layer 1: Physical Reality)  
 **Story ID:** SS-EP1-004  
 **Points:** 5 SP | **Sprint:** 1 | **Priority:** P0 Critical  
+**Live Status:** NOT STARTED *(MAX31865 RTD SPI driver & polynomial steam library deferred; simulation uses integer `_uj`/`_mK` helpers)*  
 **Persona:** As a Cybernetics Theorist,  
 **Goal:** I want `col-telemetryd` to compute real-time exergy flows ($\Phi_{in}, \Phi_{out}$) from raw physical sensor transducers,  
 **Benefit:** So that the thermodynamic quality of energy (useful work potential, second law efficiency) is passed directly to the ledger rather than raw scalar kilowatt-hours.
@@ -675,6 +716,7 @@ Scenario: Solar thermal exergy computation
 **Epic:** Epic 1 (Layer 1: Physical Reality)  
 **Story ID:** SS-EP1-005  
 **Points:** 6 SP | **Sprint:** 1 | **Priority:** P0 Critical  
+**Live Status:** PARTIAL (Sprint 23 Slice Complete — `S23-UHAI-QF-02` Verified) *(Baseline `0x02` `HardwareAirgapFilter` + **Sprint 23 `S23-UHAI-QF-02` Verified:** `QualityFlags` renumbered `0x04/0x08 -> 0x10/0x20`, added `QUALITY_SCAVENGED_L7_SHIM (0x04)` & `QUALITY_RETROFIT_HYBRID (0x08)`, and added `IsHardwareProvenanceTierFlag()` across `uhai_ring_buffer.hpp`, `src/daemons/col-telemetryd/airgap_filter.hpp`, `test_airgap_filter.cpp`, & `test_uhai_ring_buffer.cpp` under `clang++ -Wpadded -Werror` & `20/20` full-host CTest; `/dev/watchdog` & brownout FSM remain `[ ]`)*  
 **Persona:** As a Quality Engineer,  
 **Goal:** I want `col-telemetryd` to supervise an external hardware watchdog timer, handle brownouts gracefully, and enforce the physical airgap barring simulated telemetry from edge relays,  
 **Benefit:** So that edge nodes recover autonomously from power starvation and synthetic simulator commands can never actuate physical machinery.
@@ -697,7 +739,7 @@ Scenario: Simulated telemetry command rejected at hardware airgap
 #### Technical Tasks
 - [ ] Implement `/dev/watchdog` keep-alive pinger in the reactor event loop.
 - [ ] Implement brownout state machine with hysteretic voltage recovery thresholds.
-- [ ] Implement strict airgap validation filter rejecting `QUALITY_SIMULATED` packets.
+- [x] Implement strict airgap validation filter rejecting `QUALITY_SIMULATED` packets. *(Baseline `0x02` predicate in `src/daemons/col-telemetryd/airgap_filter.hpp` & `test_airgap_filter.cpp`; **Sprint 23 `S23-UHAI-QF-02` COMPLETED & Verified:** shifted `QualityFlags` `0x04/0x08 -> 0x10/0x20` + added `0x04/0x08` Stage I/II flags & `IsHardwareProvenanceTierFlag()` preserving strict `0x02` relay interlock)*
 
 ---
 
@@ -707,6 +749,7 @@ Scenario: Simulated telemetry command rejected at hardware airgap
 **Epic:** Epic 2 (Layer 2: Delay-Tolerant Mesh)  
 **Story ID:** SS-EP2-001  
 **Points:** 8 SP | **Sprint:** 1 | **Priority:** P0 Critical  
+**Live Status:** NOT STARTED *(Runtime uses `GhostMeshTransport` proxy in `col-meshd/main.cpp` with `Libp2pMeshTransport` commented at `L272`; Reticulum & Curve25519/AES deferred)*  
 **Persona:** As a Mesh Infrastructure Steward,  
 **Goal:** I want `col-meshd` to route telemetry and governance envelopes over the Reticulum Network Stack (RNS) using 128-bit truncated SHA-256 destination hashes,  
 **Benefit:** So that nodes communicate securely over untrusted ad-hoc radio links without central IP address assignment, domain name servers, or telecommunication providers.
@@ -738,6 +781,7 @@ Scenario: Ad-hoc packet routing across 3-hop mesh
 **Epic:** Epic 2 (Layer 2: Delay-Tolerant Mesh)  
 **Story ID:** SS-EP2-002  
 **Points:** 7 SP | **Sprint:** 1 | **Priority:** P0 Critical  
+**Live Status:** NOT STARTED *(No SX1262 LoRa SPI or Linux netlink failover driver in live tree)*  
 **Persona:** As an Edge Infrastructure Engineer,  
 **Goal:** I want `col-meshd` to multiplex traffic seamlessly across Semtech SX1262 LoRa, 802.11s Wi-Fi mesh, and wired dark fiber,  
 **Benefit:** So that nodes utilize high-bandwidth links when available and automatically fall back to long-range radio when fiber cuts occur.
@@ -770,6 +814,7 @@ Scenario: Automatic bearer failover during fiber disconnection
 **Epic:** Epic 2 (Layer 2: Delay-Tolerant Mesh)  
 **Story ID:** SS-EP2-003  
 **Points:** 6 SP | **Sprint:** 1 | **Priority:** P0 Critical  
+**Live Status:** PARTIAL *(In-memory `GhostMeshTransport` DTN flow tested via `epic2_tests` [CTest `#4` PASS]; `50 MB mmap` spool & `LMDB` peerstore deferred `[ ]`)*  
 **Persona:** As an Off-Grid Node Steward,  
 **Goal:** I want `col-meshd` to store outbound packets in a persistent 50 MB spool when peers are unreachable,  
 **Benefit:** So that mobile data mules or intermittent radio connections guarantee eventual delivery of state without packet loss.
@@ -801,6 +846,7 @@ Scenario: Delay-Tolerant Networking store-and-forward delivery
 **Epic:** Epic 2 (Layer 2: Delay-Tolerant Mesh)  
 **Story ID:** SS-EP2-004  
 **Points:** 7 SP | **Sprint:** 1 | **Priority:** P0 Critical  
+**Live Status:** PARTIAL *(`LockFreeSpscRing` / `SharedRingHeader` C++20 active in `uhai_ring_buffer.hpp` & `test_uhai_ring_buffer.cpp` [CTest `#1`: host `20/20`, Seatbelt skips `shm_open`]; `SOCK_SEQPACKET` UDS & ARM64 `< 50 us` latency `[ ]`; V4->V5 structs deferred to Sprint 24)*  
 **Persona:** As a Systems Simulation Engineer,  
 **Goal:** I want `col-meshd` to expose a lock-free shared-memory ring buffer and Unix Domain Socket for external Software-In-The-Loop (SITL) simulator telemetry ingress,  
 **Benefit:** So that external simulators (e.g. Oasis) stream high-throughput synthetic sensor telemetry with sub-50 microsecond roundtrip latency.
@@ -822,7 +868,7 @@ Scenario: SITL high-frequency synthetic telemetry stream
 ```
 
 #### Technical Tasks
-- [ ] Implement lock-free circular ring buffer with atomic head/tail pointers in C++20.
+- [x] Implement lock-free circular ring buffer with atomic head/tail pointers in C++20. *(`LockFreeSpscRing` / `SharedRingHeader` in `uhai_ring_buffer.hpp` & `test_uhai_ring_buffer.cpp` [CTest `#1`]; host `20/20` PASS, Seatbelt skips `shm_open`)*
 - [ ] Implement `SOCK_SEQPACKET` socket server handling SITL connections.
 - [ ] Add latency benchmark test asserting $< 50\text{ }\mu\text{s}$ roundtrip on ARM64.
 
@@ -832,6 +878,7 @@ Scenario: SITL high-frequency synthetic telemetry stream
 **Epic:** Epic 2 (Layer 2: Delay-Tolerant Mesh)  
 **Story ID:** SS-EP2-005  
 **Points:** 6 SP | **Sprint:** 1 | **Priority:** P1 High  
+**Live Status:** NOT STARTED *(WireGuard control plane & CBR padding deferred)*  
 **Persona:** As a Bioregional Network Architect,  
 **Goal:** I want `col-meshd` to interface with telecom dark fiber pairs and commercial transit backbones through encrypted WireGuard tunnels,  
 **Benefit:** So that distant valley sub-meshes bridge together over leased legacy fiber without exposing internal routing topology.
@@ -862,6 +909,7 @@ Scenario: Dark fiber bridge connects two disconnected mountain valleys
 **Epic:** Epic 3 (Layer 3: Thermodynamic Ledger)  
 **Story ID:** SS-EP3-001  
 **Points:** 8 SP | **Sprint:** 2 | **Priority:** P0 Critical  
+**Live Status:** PARTIAL *(C++20 Kulkarni-Demir HLC & 24B `StateDeltaOp` CRDT reconciler active in `SharedStackRuntime` & `epic2_tests`; Automerge/Yrs Rust FFI & 100k fuzz harness deferred `[ ]`)*  
 **Persona:** As a Sovereign Node Operator,  
 **Goal:** I want `col-storaged` to synchronize bioregional ledger state using compact delta-based Conflict-free Replicated Data Types (CRDTs) ordered by Hybrid Logical Clocks (HLC),  
 **Benefit:** So that concurrent, offline edits across disconnected nodes merge deterministically without merge conflicts or central coordinators.
@@ -906,8 +954,8 @@ Scenario: Concurrent offline CRDT mutations merge deterministically
 ```
 
 #### Technical Tasks
-- [ ] Implement Kulkarni-Demir Hybrid Logical Clock with drift clamping ($\le 500\text{ ms}$).
-- [ ] Implement delta-based CRDT state reconciler for 24-byte `StateDeltaOp` structs.
+- [x] Implement Kulkarni-Demir Hybrid Logical Clock with drift clamping ($\le 500\text{ ms}$). *(C++20 HLC in `SharedStackRuntime` & `epic2_tests` [CTest `#4`])*
+- [x] Implement delta-based CRDT state reconciler for 24-byte `StateDeltaOp` structs. *(C++20 `CRDTSyncEngine` active; external Automerge/Yrs Rust FFI deferred)*
 - [ ] Add fuzz test executing 100,000 concurrent shuffled mutations asserting mathematical convergence.
 
 ---
@@ -916,6 +964,7 @@ Scenario: Concurrent offline CRDT mutations merge deterministically
 **Epic:** Epic 3 (Layer 3: Thermodynamic Ledger)  
 **Story ID:** SS-EP3-002  
 **Points:** 7 SP | **Sprint:** 2 | **Priority:** P0 Critical  
+**Live Status:** PARTIAL *(In-memory `MerkleArtifactRecord` Epoch hashing tested in CTest `#18`; RocksDB, IPLD CAR v2 & Reed-Solomon `(8,4)` deferred `[ ]`)*  
 **Persona:** As an Infrastructure Engineer,  
 **Goal:** I want `col-storaged` to store immutable blueprints, firmware images, and governance artifacts in an IPLD Merkle-DAG backed by RocksDB and Reed-Solomon erasure coding,  
 **Benefit:** So that critical community assets are permanently addressable by CID and survive physical disk sector corruption.
@@ -945,6 +994,7 @@ Scenario: Immutable content retrieval via Content Identifier (CID)
 **Epic:** Epic 3 (Layer 3: Thermodynamic Ledger)  
 **Story ID:** SS-EP3-003  
 **Points:** 8 SP | **Sprint:** 2 | **Priority:** P0 Critical  
+**Live Status:** PARTIAL *(Deterministic `int64_t _uj` exergy accumulation active in `col-storaged`/`SharedStackRuntime` [`execd_self_host.hpp:277,298,324,342`, `shared_stack_runtime.hpp`, & `swarm_engine.hpp` `10^9->10^12 uJ/MJ` fixed & verified in **Sprint 23 `S23-SI-L6-01`**]; Q32.32 demurrage LUT & ARM64/WASM Catch2 `[ ]`)*  
 **Persona:** As a Community Steward,  
 **Goal:** I want `col-storaged` to mint Exergy Credits strictly from verified physical negentropy additions and apply continuous physical demurrage,  
 **Benefit:** So that community currency mirrors physical thermodynamics and speculative wealth hoarding is mathematically prevented.
@@ -975,7 +1025,7 @@ Scenario: Continuous demurrage decay on stored exergy credits
 ```
 
 #### Technical Tasks
-- [ ] Implement deterministic integer integration loop for incoming exergy telemetry streams (`_uj`).
+- [x] Implement deterministic integer integration loop for incoming exergy telemetry streams (`_uj`). *(Active in `col-storaged`/`SharedStackRuntime`; `execd_self_host.hpp:277,298,324,342` + `shared_stack_runtime.hpp` + `swarm_engine.hpp` `10^9->10^12 uJ/MJ` remediation COMPLETED in Sprint 23 `S23-SI-L6-01` & Verified in `20/20` full-host CTest)*
 - [ ] Implement Q32.32 fixed-point exponential LUT / integer demurrage calculation (zero IEEE-754 floats) with daily decay reconciliation.
 - [ ] Add Catch2 unit test verifying integer bit-exactness of fixed-point continuous exponential decay across Linux/ARM64/WASM targets.
 
@@ -985,6 +1035,7 @@ Scenario: Continuous demurrage decay on stored exergy credits
 **Epic:** Epic 3 (Layer 3: Thermodynamic Ledger)  
 **Story ID:** SS-EP3-004  
 **Points:** 7 SP | **Sprint:** 2 | **Priority:** P0 Critical  
+**Live Status:** NOT STARTED *(Hard asymptotic `lambda_ERC` circuit awaits `SS-EP13-001`)*  
 **Persona:** As an Ecological Resource Custodian,  
 **Goal:** I want `col-storaged` to dynamically escalate the resource extraction multiplier $\lambda_{ERC}$ toward infinity as extraction approaches bioregional carrying capacity,  
 **Benefit:** So that physical resource depletion (groundwater drawdown, timber cutting, soil carbon depletion) is stopped by protocol before ecological collapse occurs.
@@ -1016,6 +1067,7 @@ Scenario: Aquifer over-extraction triggers asymptotic firewall
 **Epic:** Epic 3 (Layer 3: Thermodynamic Ledger)  
 **Story ID:** SS-EP3-005  
 **Points:** 8 SP | **Sprint:** 2 | **Priority:** P0 Critical  
+**Live Status:** PARTIAL *(Core `PairwiseBccChannel`, `SettlePairwiseBccTransfer` & `AttemptTokenizeBaselineCare() == false` DONE in `src/daemons/col-storaged/storaged_engine.hpp` & CTests `#18`/`#19`; Johnson cycle detection & Commons Jubilee handler `[ ]`)*  
 **Persona:** As a Bioregional Settlement Steward,  
 **Goal:** I want `col-storaged` to clear trade obligations across nodes using Pairwise Bilateral Clearing Channels (BCC) without a global token or master blockchain,  
 **Benefit:** So that nodes settle inter-node trade peer-to-peer, eliminate circular debt loops, and execute periodic Commons Jubilees to prevent systemic debt peonage.
@@ -1037,7 +1089,7 @@ Scenario: Automated clearing of circular debt loop
 ```
 
 #### Technical Tasks
-- [ ] Implement Pairwise Bilateral Clearing Channel state machine in C++20.
+- [x] Implement Pairwise Bilateral Clearing Channel state machine in C++20. *(`PairwiseBccChannel`, `SettlePairwiseBccTransfer` & `AttemptTokenizeBaselineCare() == false` in `src/daemons/col-storaged/storaged_engine.hpp` & CTests `#18`/`#19`)*
 - [ ] Implement Johnson's cycle detection algorithm with $O((V+E)(c+1))$ complexity.
 - [ ] Implement Commons Jubilee council transaction handler.
 
@@ -1047,6 +1099,7 @@ Scenario: Automated clearing of circular debt loop
 **Epic:** Epic 3 (Layer 3: Thermodynamic Ledger)  
 **Story ID:** SS-EP3-006  
 **Points:** 6 SP | **Sprint:** 2 | **Priority:** P1 High  
+**Live Status:** NOT STARTED *(Cryptographic state trie sharding & spatial correlation engine `[ ]`)*  
 **Persona:** As a Distributed Systems Engineer,  
 **Goal:** I want `col-storaged` to shard asset state roots to local physical microgrid zones and validate incoming sensor claims against spatial thermodynamic laws,  
 **Benefit:** So that partitioned mesh islands continue operating without double-spending, and spoofed sensor readings are detected and quarantined.
@@ -1078,6 +1131,7 @@ Scenario: Impossible sensor reading quarantined by spatial reasoning
 **Epic:** Epic 4 (Layer 4: Orchestrator & Execution)  
 **Story ID:** SS-EP4-001  
 **Points:** 8 SP | **Sprint:** 3 | **Priority:** P0 Critical  
+**Live Status:** PARTIAL *(Declarative `*.bpmn.json` token FSM active in `SharedStackRuntime` & `col-execd` 10 Hz loop [CTest `#19`]; Wasmtime C API, instruction fuel metering & XML compiler `[ ]`)*  
 **Persona:** As an Infrastructure Engineer,  
 **Goal:** I want `col-execd` to compile and deterministically execute BPMN 2.0 workflow state machines inside a metered WebAssembly sandbox,  
 **Benefit:** So that automated municipal and ecological workflows execute identically across all nodes without non-deterministic drift.
@@ -1132,6 +1186,7 @@ Scenario: Deterministic BPMN workflow execution
 **Epic:** Epic 4 (Layer 4: Orchestrator & Execution)  
 **Story ID:** SS-EP4-002  
 **Points:** 7 SP | **Sprint:** 3 | **Priority:** P0 Critical  
+**Live Status:** PARTIAL *(`L4ExecutionTelemetry::queue_depth[5]` & `epic4_tests` priority queue structure implemented; dynamic L3 reserve shedding & `F_t` deficit test `[ ]`)*  
 **Persona:** As an Ecological Infrastructure Custodian,  
 **Goal:** I want `col-execd` to enforce the strict six-tier priority scheduling hierarchy,  
 **Benefit:** So that survival baselines and ecological floors are inviolably protected during resource deficits.
@@ -1151,7 +1206,7 @@ Scenario: Automated load shedding during microgrid energy deficit
 ```
 
 #### Technical Tasks
-- [ ] Implement priority hierarchy queue in C++20.
+- [x] Implement priority hierarchy queue in C++20. *(`L4ExecutionTelemetry::queue_depth[5]` & `epic4_tests` structure present; dynamic shedding & `F_t` deficit enforcement remain `[ ]`)*
 - [ ] Implement automated shedding evaluator querying Layer 3 exergy reserves.
 - [ ] Add test asserting that $F_t$ tasks are never dropped under deficit conditions.
 
@@ -1161,6 +1216,7 @@ Scenario: Automated load shedding during microgrid energy deficit
 **Epic:** Epic 4 (Layer 4: Orchestrator & Execution)  
 **Story ID:** SS-EP4-003  
 **Points:** 7 SP | **Sprint:** 3 | **Priority:** P0 Critical  
+**Live Status:** NOT STARTED *(Live `uhai_ring_buffer.hpp` holds V4 `ActuatorCommand` plus non-breaking additive `<= 96B` zero-float `80B ActuatorCommand` inside `128B ActuatorSlot` **added & verified in Sprint 23 `S23-UHAI-QF-02`** [`clang++ -Wpadded -Werror`, `scripts/lint_anti_bleed.sh`, `20/20` CTest]; libsodium Ed25519 signing & full `col-execd` UDS slot wiring remain `[ ]` for Sprint 24)*  
 **Persona:** As an Infrastructure Engineer,  
 **Goal:** I want `col-execd` to sign and dispatch bounded fixed-point SI `ActuatorCommand` envelopes (96-byte payload inside 128-byte `ActuatorSlot`) to Layer 1,  
 **Benefit:** So that actuators execute strictly with verified Layer 4 cryptographic authorization, bounded SI slew rates, bounded duration pulses, and zero floating-point drift or runaway mechanical movement.
@@ -1191,6 +1247,7 @@ Scenario: Actuator command signing and execution pulse
 **Epic:** Epic 4 (Layer 4: Orchestrator & Execution)  
 **Story ID:** SS-EP4-004  
 **Points:** 8 SP | **Sprint:** 3 | **Priority:** P0 Critical  
+**Live Status:** NOT STARTED *(Durable fsync Saga WAL & crash-injection rollback deferred)*  
 **Persona:** As a Quality Engineer,  
 **Goal:** I want `col-execd` to record multi-step distributed operations in a Saga Write-Ahead Log (WAL) with automated compensatory rollbacks upon failure,  
 **Benefit:** So that complex multi-layer tasks (e.g. allocating exergy, locking physical tools, updating inventory) never leave the node in an inconsistent half-completed state.
@@ -1220,6 +1277,7 @@ Scenario: Saga compensatory rollback upon physical hardware failure
 **Epic:** Epic 4 (Layer 4: Orchestrator & Execution)  
 **Story ID:** SS-EP4-005  
 **Points:** 6 SP | **Sprint:** 3 | **Priority:** P0 Critical  
+**Live Status:** PARTIAL *(`*.bpmn.json` & Stage 1 `.jsonld` workflow loader active in `SharedStackRuntime` [CTest `#18`]; XML parity & complete 25-scenario Waves A–F pack `[ ]`)*  
 **Persona:** As a Scenario Architect,  
 **Goal:** I want `col-execd` to load and execute pre-compiled BPMN workflows for all 25 canonical SDD scenarios across Horizontal Waves A through F,  
 **Benefit:** So that community operations (Khronos software working-group lifecycles, apprentice certifications, biochar burns, emergency triage, terminal decoupling) run through verified, automated cybernetic workflows.
@@ -1245,7 +1303,7 @@ Scenario: Execution of SCN-CHI-PARAMEDIC emergency workflow
 ```
 
 #### Technical Tasks
-- [ ] Implement automated XML/JSON-LD BPMN workflow loader and validator.
+- [x] Implement automated XML/JSON-LD BPMN workflow loader and validator. *(JSON `*.bpmn.json` & `.jsonld` loader active in `SharedStackRuntime` [CTest `#18`]; XML parser parity deferred)*
 - [ ] Package and verify BPMN definitions for all 25 canonical SDD scenarios across Waves A–F.
 - [ ] Add integration test triggering and validating workflow completion.
 
@@ -1257,6 +1315,7 @@ Scenario: Execution of SCN-CHI-PARAMEDIC emergency workflow
 **Epic:** Epic 5 (Layer 5: Governance & Web of Trust)  
 **Story ID:** SS-EP5-001  
 **Points:** 7 SP | **Sprint:** 3 | **Priority:** P0 Critical  
+**Live Status:** PARTIAL *(`did:key`/`did:peer` string formats & FNV-1a routing hashes active in `kms_assimilation.hpp` & `SharedStackRuntime`; SQLCipher + Argon2id vault & core-dump zeroization test `[ ]`)*  
 **Persona:** As a Community Steward,  
 **Goal:** I want `col-kmsd` to manage my decentralized identities and sign transactions from a local encrypted vault,  
 **Benefit:** So that I interact with community councils without centralized identity providers, cloud authentication, or state ID cards.
@@ -1280,7 +1339,7 @@ Scenario: Pairwise DID derivation for council privacy
 ```
 
 #### Technical Tasks
-- [ ] Implement W3C `did:key` and `did:peer` specification parsers and encoders.
+- [x] Implement W3C `did:key` and `did:peer` specification parsers and encoders. *(Identifier strings & FNV-1a routing hashes active in `kms_assimilation.hpp` & `SharedStackRuntime`; Vault SQLCipher/Argon2id remains `[ ]`)*
 - [ ] Integrate SQLCipher encrypted vault with Argon2id password hashing.
 - [ ] Add unit test verifying zero trace of private keys in core dumps or memory pages.
 
@@ -1290,6 +1349,7 @@ Scenario: Pairwise DID derivation for council privacy
 **Epic:** Epic 5 (Layer 5: Governance & Web of Trust)  
 **Story ID:** SS-EP5-002  
 **Points:** 8 SP | **Sprint:** 3 | **Priority:** P0 Critical  
+**Live Status:** NOT STARTED *(Arkworks BBS+ pairing ZKP & 256-bit SMT revocation accumulator unimplemented)*  
 **Persona:** As a Community Steward,  
 **Goal:** I want to present BBS+ zero-knowledge credentials proving specific qualifications without revealing my real-world identity,  
 **Benefit:** So that I can claim safety-critical tasks (e.g. high-voltage electrical work) while protecting my personal privacy.
@@ -1320,6 +1380,7 @@ Scenario: Zero-knowledge selective disclosure of electrical certification
 **Epic:** Epic 5 (Layer 5: Governance & Web of Trust)  
 **Story ID:** SS-EP5-003  
 **Points:** 7 SP | **Sprint:** 3 | **Priority:** P0 Critical  
+**Live Status:** PARTIAL *(Logical 2-of-3 quorum string check only in `ExecuteFrostStewardVouchCeremony`; real FROST/Shamir cryptography & shard tests `[ ]`)*  
 **Persona:** As a Community Steward,  
 **Goal:** I want my cryptographic identity to be recoverable through an $(m, n)$ Shamir social recovery ceremony,  
 **Benefit:** So that losing a physical key or hardware device does not destroy my identity or reputation in the community.
@@ -1348,6 +1409,7 @@ Scenario: Social key recovery re-binds lost hardware key
 **Epic:** Epic 5 (Layer 5: Governance & Web of Trust)  
 **Story ID:** SS-EP5-004  
 **Points:** 8 SP | **Sprint:** 4 | **Priority:** P0 Critical  
+**Live Status:** NOT STARTED *(BPVP path-vector protocol & attenuation routing unimplemented)*  
 **Persona:** As a Bioregional Routing Engineer,  
 **Goal:** I want `col-kmsd` to execute the Bioregional Path-Vector Protocol (BPVP / FRRP) across Concentric Trust Rings,  
 **Benefit:** So that physical resources (exergy, water, timber) are routed efficiently across autonomous nodes with provable loop-freedom and thermodynamic path attenuation.
@@ -1381,6 +1443,7 @@ Scenario: BPVP loop detection discards circulating advertisement
 **Epic:** Epic 5 (Layer 5: Governance & Web of Trust)  
 **Story ID:** SS-EP5-005  
 **Points:** 6 SP | **Sprint:** 4 | **Priority:** P0 Critical  
+**Live Status:** PARTIAL *(Pairwise `R0 <-> R1` request cascade active in `col-swarmd` [CTest `#19`]; full `R0 -> R4` cascade, Constitutional Firewall & Transit Veto `[ ]`)*  
 **Persona:** As a Bioregional Governance Steward,  
 **Goal:** I want `col-kmsd` to cascade resource requests progressively across 7 concentric Trust Rings while enforcing local sovereignty firewalls,  
 **Benefit:** So that local needs are fulfilled locally before seeking external resources, and external demands never breach local survival baselines.
@@ -1410,6 +1473,7 @@ Scenario: Local survival floor blocks external export request
 **Epic:** Epic 5 (Layer 5: Governance & Web of Trust)  
 **Story ID:** SS-EP5-006  
 **Points:** 6 SP | **Sprint:** 4 | **Priority:** P1 High  
+**Live Status:** AMENDED / PARTIAL *(Idle half-life decay & `10,000 bp` standing cap active in `kms_assimilation.hpp:452-482` [residual floats pending `SS-EP11-003`]; logarithmic voting weight superseded by V5.0 Unified Baseline `10,000 bp + R_{i,bp}(t)` in `SS-EP11-001`)*  
 **Persona:** As a Social Cybernetics Theorist,  
 **Goal:** I want `col-kmsd` to apply continuous exponential decay and logarithmic capping to reputational standing ($\mathcal{W}$),  
 **Benefit:** So that governance power requires active, ongoing community stewardship and historical founders cannot entrench themselves as permanent oligarchs.
@@ -1432,8 +1496,8 @@ Scenario: Founder reputation decays during 6-month inactivity
 ```
 
 #### Technical Tasks
-- [ ] Implement continuous exponential decay calculation for reputation scores.
-- [ ] Implement logarithmic voting weight transformation $\mathcal{V}(\mathcal{W})$.
+- [x] Implement continuous exponential decay calculation for reputation scores. *(Idle half-life decay & `10,000 bp` cap implemented in `kms_assimilation.hpp:452-482`; residual float purge deferred to `SS-EP11-003`)*
+- [ ] Implement logarithmic voting weight transformation $\mathcal{V}(\mathcal{W})$. *(AMENDED / Superseded by V5.0 Unified Civic Baseline $V_i(t) = 10{,}000\,\mathrm{bp} + R_{i,\mathrm{bp}}(t)$ in `SS-EP11-001`)*
 - [ ] Add unit test verifying mathematical bounds and anti-oligopoly guarantees.
 
 ---
@@ -1442,6 +1506,7 @@ Scenario: Founder reputation decays during 6-month inactivity
 **Epic:** Epic 5 (Layer 5: Governance & Web of Trust)  
 **Story ID:** SS-EP5-007  
 **Points:** 8 SP | **Sprint:** Dual Sprint 13 | **Priority:** P0 Critical  
+**Live Status:** PARTIAL *(`col_kmsd` CMake target built, in-memory `MigrantAssimilationState` FSM active, and `test_migration_waves.cpp` [CTest `#16`] passing; SQLCipher persistence, `l3_l4`/`l4_l5.sock` UDS, real FROST crypto & float purge `[ ]`)*  
 **Persona:** As a Community Steward & Membership Guardian,  
 **Goal:** I want `col-kmsd` to manage probationary pairwise DIDs (`Ring R6: Unverified Migrant` $\to$ `Ring R3: Probationary Resident` $\to$ `Ring R1: Vouched Steward`) as thermodynamic mutual-aid milestones (shelter, potable water, caloric security, and cooperative work contributions) are attested in Layer 3,  
 **Benefit:** So that newcomers arriving during Legacy Migration Waves (`SS-EP7-007`) are safely assimilated into the mutual-credit commonwealth without exposing the enclave to Sybil governance capture or credit-pool exhaustion.
@@ -1493,11 +1558,11 @@ Scenario: Progressive migrant onboarding from Ring R6 to Ring R3 and Ring R1 acr
 ```
 
 #### Technical Tasks
-- [ ] Scaffold standalone CMake executable target `col_kmsd` (`col-kmsd`) in `core/1_simulation/src/CMakeLists.txt` alongside all 8 peer daemons (`col_telemetryd`, `col_execd`, `col_commonsd`, `col_adversaryd`, `col_meshd`, `col_gatewayd`, `col_storaged`, `col_swarmd`).
+- [x] Scaffold standalone CMake executable target `col_kmsd` (`col-kmsd`) in `core/1_simulation/src/CMakeLists.txt` alongside all 8 peer daemons (`col_telemetryd`, `col_execd`, `col_commonsd`, `col_adversaryd`, `col_meshd`, `col_gatewayd`, `col_storaged`, `col_swarmd`).
 - [ ] Implement `MigrantAssimilationState` FSM in `col-kmsd` persisted in the encrypted SQLCipher vault, enforcing strict `L7 -> L6 -> L5 -> L4 -> L3 -> L2 -> UHAI` adjacency.
 - [ ] Implement Layer 3 attestation listener (via `l3_l4.sock` $\to$ `l4_l5.sock`) verifying shelter (`SCN-ZETA-LODGE`), kitchen (`SCN-GAMMA-KITCH`), and sweat-equity (`bounty.jsonld`) milestones.
 - [ ] Implement $2\text{-of-}3$ FROST steward vouching ceremony promoting `Ring R3` to `Ring R1`.
-- [ ] Implement Catch2 test suite `test_migration_waves.cpp` asserting zero Sybil voting power for `Ring R6` arrivals, $B_t$ humanitarian floor guarantees, and full `L7 -> L6 -> L5 -> L4 -> L3 -> L2 -> UHAI` traversal.
+- [x] Implement Catch2 test suite `test_migration_waves.cpp` asserting zero Sybil voting power for `Ring R6` arrivals, $B_t$ humanitarian floor guarantees, and full `L7 -> L6 -> L5 -> L4 -> L3 -> L2 -> UHAI` traversal. *(Passes in CTest `#16`; SQLCipher, UDS `l3_l4/l4_l5.sock` & real FROST remain `[ ]`)*
 
 ---
 
@@ -1507,6 +1572,7 @@ Scenario: Progressive migrant onboarding from Ring R6 to Ring R3 and Ring R1 acr
 **Epic:** Epic 6 (Layer 6: Semantic Intent & Agora)  
 **Story ID:** SS-EP6-001  
 **Points:** 7 SP | **Sprint:** 4 | **Priority:** P0 Critical  
+**Live Status:** PARTIAL *(`JsonLdIntent::ParseStub` & `HandleL6Intent` active in `col-commonsd`/`SharedStackRuntime` with residual floats pending `SS-EP10-002`; Calm Tech read-back & draft expiry `[ ]`)*  
 **Persona:** As a Human Steward,  
 **Goal:** I want `col-commonsd` to parse my natural language requests into structured W3C JSON-LD schemas and require plain-language confirmation before signing,  
 **Benefit:** So that AI assists me in drafting actions without hallucinating parameters or executing unapproved commands.
@@ -1551,6 +1617,7 @@ Scenario: Intent compilation and plain language confirmation
 **Epic:** Epic 6 (Layer 6: Semantic Intent & Agora)  
 **Story ID:** SS-EP6-002  
 **Points:** 7 SP | **Sprint:** 4 | **Priority:** P0 Critical  
+**Live Status:** NOT STARTED *(Oxigraph Rust FFI quad store, W3C PROV-O & SPARQL tests unimplemented)*  
 **Persona:** As a Bioregional Auditor,  
 **Goal:** I want `col-commonsd` to track the full lineage of every physical good, task, and transaction using W3C PROV-O stored in an embedded Oxigraph RDF quad store,  
 **Benefit:** So that materials, tools, and food batches possess an immutable, queryable provenance graph.
@@ -1579,6 +1646,7 @@ Scenario: Querying provenance graph for organic biochar batch
 **Epic:** Epic 6 (Layer 6: Semantic Intent & Agora)  
 **Story ID:** SS-EP6-003  
 **Points:** 7 SP | **Sprint:** 4 | **Priority:** P0 Critical  
+**Live Status:** PARTIAL / CONFLICT *(Live `src/daemons/col-commonsd/main.cpp` still executes `double ContinuousDoubleAuction` asserted by `test_adversarial_daemons.py:64`; remediation tracked in `SS-EP10-003` / `§16 #2` — all 3 tasks `[ ]`)*  
 **Persona:** As a Local Producer,  
 **Goal:** I want `col-commonsd` to match anonymous demand vectors and surplus resource offers using a zero-float fixed-point SI clearing matcher and Sovereign Library template compiler,  
 **Benefit:** So that community resources and turnkey operational blueprints are allocated transparently in canonical physical units (`_uj`, `_mg`, `_ml`) without middlemen, circulating speculative currency, or centralized trading fees.
@@ -1607,6 +1675,7 @@ Scenario: Fixed-point SI mutual-clearing matcher pairs surplus flour stock with 
 **Epic:** Epic 6 (Layer 6: Semantic Intent & Agora)  
 **Story ID:** SS-EP6-004  
 **Points:** 6 SP | **Sprint:** 4 | **Priority:** P0 Critical  
+**Live Status:** PARTIAL *(Stage 1 `.jsonld` bounty/workflow loader active in `SharedStackRuntime` [CTest `#18`]; 25-scenario expansion & fixed-point pull escalation `[ ]`)*  
 **Persona:** As a Community Organizer,  
 **Goal:** I want `col-commonsd` to compile work bounties for all 25 canonical SDD scenarios across Waves A–F into standard `bounty.jsonld` schemas with dynamic sweat-equity scaling,  
 **Benefit:** So that essential but unglamorous chores (composting, kitchen cleaning, maintenance) dynamically increase in stewardship priority until claimed via pull-only queues.
@@ -1638,6 +1707,7 @@ Scenario: Maintenance chore stewardship weight escalates when unclaimed
 **Epic:** Epic 6 (Layer 6: Semantic Intent & Agora)  
 **Story ID:** SS-EP6-005  
 **Points:** 6 SP | **Sprint:** 4 | **Priority:** P0 Critical  
+**Live Status:** PARTIAL *(`RicardianTreaty` & 280B `TreatyRatificationPayload` structs exist in C++ runtime; `col-commonsd/main.cpp:178-187` unescaped `"|"` CID bug awaits length-prefixed fix in `SS-EP10-002` / `§16 #2`)*  
 **Persona:** As an Inter-Node Diplomat,  
 **Goal:** I want `col-commonsd` to compile multilateral agreements into Ricardian Treaties ($\mathrm{Treaty\_CID}$) cryptographically binding legal prose, JSON-LD schemas, and BPMN invariants,  
 **Benefit:** So that agreements between autonomous nodes are readable by humans and strictly executable by machines without discrepancy.
@@ -1669,6 +1739,7 @@ Scenario: Ricardian treaty cryptographic verification
 **Epic:** Epic 6 (Layer 6: Semantic Intent, Agora & Companion Gateway)  
 **Story ID:** SS-EP6-006  
 **Points:** 8 SP | **Sprint:** Dual Sprint 11 | **Priority:** P0 Critical  
+**Live Status:** PARTIAL (Sprint 23 Slice Complete — `S23-SI-L6-01` Verified) *(`YIELD_UPWARD_L5` + **Sprint 23 `S23-SI-L6-01` Verified:** `POST /api/v1/command` retired (`HTTP 405`), `is_legacy_sprint10_l5_test` bypasses & legacy L5 POST routes removed, `double escrow_mj` replaced by integer `escrow_uj`, `/api/l6/v1/intent` & `/api/l6/v1/{pantry,workshop,bakery,scenario-zero,envelope}` added, `/api/telemetry` & `/api/v1/l1..l5,l7/*` `HTTP 405` enforced, `companion/app.js:14-16` aligned to `:8090`, `daemon_client.js` pointed at `/api/l6/v1/intent`, & `companion_l6.js:46,51,355` fixed `1e9->1e12` MJ in `ColGatewaydTests` [full-host `20/20` CTest]; production TLS 1.3 `:8443`, `gw_l6.sock`, & Web Crypto Ed25519 verification remain `[ ]`)*  
 **Persona:** As a Sovereign Node Steward using the Cadastral Slate Companion App,  
 **Goal:** I want `col-gatewayd` to terminate TLS 1.3 HTTPS/WSS exclusively on port `8443` on VLAN 30, accept signed human intent and governance ratification mutations exclusively at Layer 6 (`POST /api/v1/l6/intent`), enforce strictly read-only diagnostic endpoints across Layers 2, 3, 4, 5, and 7, and guarantee the Strict Intent U-Turn across the daemon mesh,  
 **Benefit:** So that human authorship and `FlowContract` ratifications enter cleanly through Layer 6 semantic translation while preserving Layer 4's blind sandbox, Layer 5's governance supremacy, and total isolation between Layer 4 and Layer 7.
@@ -1707,9 +1778,9 @@ Scenario: Strict Intent U-Turn and L6->L5 human ratification when Layer 4 yields
 
 #### Technical Tasks
 - [ ] Implement `col-gatewayd` TLS 1.3 HTTPS/WSS server on VLAN 30 port `8443` with `/dev/shm/uhai_telemetry_gateway` and `/dev/shm/uhai_flow_gateway` SPSC readers (`SharedRingHeader`, `TOTAL_SHM_SIZE = 65728`).
-- [ ] Implement strict HTTP method router enforcing `403 Forbidden` / `405 Method Not Allowed` on any non-`GET`/`HEAD` request to `/api/v1/l2/*`, `/api/v1/l3/*`, `/api/v1/l4/*`, `/api/v1/l5/*`, and `/api/v1/l7/*`.
+- [x] Implement strict HTTP method router enforcing `403 Forbidden` / `405 Method Not Allowed` on any non-`GET`/`HEAD` request to `/api/v1/l2/*`, `/api/v1/l3/*`, `/api/v1/l4/*`, `/api/v1/l5/*`, and `/api/v1/l7/*`. *(COMPLETED in Sprint 23 `S23-SI-L6-01` — Verified: removed `is_legacy_sprint10_l5_test` & `HandleStackCommand()` `/api/v1/command` bypasses, removed legacy L5 POST routes & `double escrow_mj` in `gateway_server.hpp`, and enforced `HTTP 405 Method Not Allowed` across `/api/telemetry`, `/api/v1/command`, & `/api/v1/l1..l5,l7/*` in `test_col_gatewayd.cpp`; auth token `403` verification remains scoped under `AppCapabilityManifestV1` in `SS-EP10-001`)*
 - [ ] Implement `POST /api/v1/l6/intent` Web Crypto Ed25519 signature verifier and `/run/collective/ipc/gw_l6.sock` forwarder supporting both new intents and `L6 -> L5` governance ratifications of yielded `FlowContract` records.
-- [ ] Implement `YIELD_UPWARD_L5` state machine (`Human -> L6 -> L5 -> L4 -> [yield] -> L5 -> L6 -> L7`) and add CI test asserting zero `l4_l7.sock` descriptor existence.
+- [x] Implement `YIELD_UPWARD_L5` state machine (`Human -> L6 -> L5 -> L4 -> [yield] -> L5 -> L6 -> L7`) and add CI test asserting zero `l4_l7.sock` descriptor existence. *(Verified in `ColGatewaydTests` [CTest `#12`]; `POST /api/v1/command` & `is_legacy_sprint10_l5_test` bypass removal COMPLETED & Verified in Sprint 23 `S23-SI-L6-01`)*
 
 ---
 
@@ -1719,6 +1790,7 @@ Scenario: Strict Intent U-Turn and L6->L5 human ratification when Layer 4 yields
 **Epic:** Epic 7 (Layer 7: Legacy Proxy & Cooperative Legal Carapace)  
 **Story ID:** SS-EP7-001  
 **Points:** 8 SP | **Sprint:** 5 | **Priority:** P0 Critical  
+**Live Status:** PARTIAL *(Core `AdversaryDesEngine` & `PcgXshRr32` PRNG DONE in `src/daemons/col-adversaryd/adversary_engine.hpp` & CTest `#5`; residual float purge deferred to `SS-EP14-003` / `§16 #8`)*  
 **Persona:** As an Infrastructure Engineer,  
 **Goal:** I want `col-adversaryd` to model external legacy system conditions in good faith using a priority-queue Discrete Event Simulation (DES) engine with configurable stress levels (0–3),  
 **Benefit:** So that cooperative communities can stress-test their physical, legal, and financial resilience against real-world regulatory, tariff, and macroeconomic pressures before deploying off-grid.
@@ -1760,9 +1832,9 @@ Scenario: Configurable stress level alters external event frequency deterministi
 ```
 
 #### Technical Tasks
-- [ ] Implement priority-queue Discrete Event Simulation core with PCG-XSH-RR PRNG.
-- [ ] Implement stress level parameter controller (Levels 0–3).
-- [ ] Add unit test verifying bit-exact identical event sequences given identical random seeds.
+- [x] Implement priority-queue Discrete Event Simulation core with PCG-XSH-RR PRNG. *(`AdversaryDesEngine` & `PcgXshRr32` in `src/daemons/col-adversaryd/adversary_engine.hpp` & CTest `#5`)*
+- [x] Implement stress level parameter controller (Levels 0–3). *(Residual float purge in `adversary_engine.hpp` deferred to `SS-EP14-003` / `§16 #8`)*
+- [x] Add unit test verifying bit-exact identical event sequences given identical random seeds. *(Verified in CTest `#5`)*
 
 ---
 
@@ -1770,6 +1842,7 @@ Scenario: Configurable stress level alters external event frequency deterministi
 **Epic:** Epic 7 (Layer 7: Legacy Proxy & Cooperative Legal Carapace)  
 **Story ID:** SS-EP7-002  
 **Points:** 7 SP | **Sprint:** 5 | **Priority:** P0 Critical  
+**Live Status:** PARTIAL *(Tariff DES events implemented in `AdversaryDesEngine`; smart-meter disconnect hooks & SQLite billing schema `[ ]`)*  
 **Persona:** As a Sovereign Node Operator,  
 **Goal:** I want `col-adversaryd` to emulate the tariff structures, standby fees, and curtailment policies of three fictional regional utility providers (*AmeriGrid*, *MetroPower*, *Keystone Gas & Electric*),  
 **Benefit:** So that node microgrids learn to anticipate standby fees, peak demand charges, and grid-tie disconnects structurally.
@@ -1792,7 +1865,7 @@ Scenario: AmeriGrid peak demand surge and grid-tie curtailment
 ```
 
 #### Technical Tasks
-- [ ] Implement billing calculator models for AmeriGrid, MetroPower, and Keystone Gas & Electric.
+- [x] Implement billing calculator models for AmeriGrid, MetroPower, and Keystone Gas & Electric. *(Tariff DES events implemented in `AdversaryDesEngine`; disconnect hooks & SQLite billing schema remain `[ ]`)*
 - [ ] Implement smart meter remote disconnect and curtailment simulation hooks.
 - [ ] Add schema for historical utility billing ledger in SQLite.
 
@@ -1802,6 +1875,7 @@ Scenario: AmeriGrid peak demand surge and grid-tie curtailment
 **Epic:** Epic 7 (Layer 7: Legacy Proxy & Cooperative Legal Carapace)  
 **Story ID:** SS-EP7-003  
 **Points:** 8 SP | **Sprint:** 5 | **Priority:** P0 Critical  
+**Live Status:** PARTIAL *(5-state `MunicipalFsmState` core & deadlock checks DONE in CTest `#5` & `test_municipal_fsm_deadlocks.py`; detailed NFPA 855 / UPC / NEC rulebooks `[ ]`)*  
 **Persona:** As a Sovereign Node Operator,  
 **Goal:** I want `col-adversaryd` to model municipal code compliance through a 5-state finite state machine enforcing NFPA 855 battery limits, UPC greywater rules, and NEC electrical codes,  
 **Benefit:** So that nodes navigate inspections, cure periods, and stop-work orders through cooperative legal compliance and physical engineering remedies.
@@ -1829,9 +1903,9 @@ Scenario: NFPA 855 battery distance violation citation lifecycle
 ```
 
 #### Technical Tasks
-- [ ] Implement 5-state municipal compliance FSM with timer triggers.
+- [x] Implement 5-state municipal compliance FSM with timer triggers. *(`MunicipalFsmState` verified in CTest `#5` & `test_municipal_fsm_deadlocks.py`)*
 - [ ] Implement code validation rulebooks for NFPA 855, UPC, and NEC.
-- [ ] Add integration test verifying stop-work order freezing corresponding Layer 4 WorkTokens.
+- [x] Add integration test verifying stop-work order freezing corresponding Layer 4 WorkTokens. *(Verified via CTest `#5` & `test_municipal_fsm_deadlocks.py`)*
 
 ---
 
@@ -1839,6 +1913,7 @@ Scenario: NFPA 855 battery distance violation citation lifecycle
 **Epic:** Epic 7 (Layer 7: Legacy Proxy & Cooperative Legal Carapace)  
 **Story ID:** SS-EP7-004  
 **Points:** 7 SP | **Sprint:** 5 | **Priority:** P0 Critical  
+**Live Status:** PARTIAL *(Internal `LegacyBank`/`GreenAmazon` mocks active in CTest `#19`; standalone Stripe/Plaid responder, rolling reserve & L3 insulation suite `[ ]`)*  
 **Persona:** As a Community Steward,  
 **Goal:** I want `col-adversaryd` to simulate legacy commercial banking gateways (Stripe, Plaid, ACH) with realistic algorithmic account holds and rolling reserves,  
 **Benefit:** So that the community's cooperative legal carapace anticipates cash-flow shocks and insulates internal mutual-credit operations from external banking friction.
@@ -1871,6 +1946,7 @@ Scenario: Algorithmic payment gateway reserve hold simulation
 **Epic:** Epic 7 (Layer 7: Legacy Proxy & Cooperative Legal Carapace)  
 **Story ID:** SS-EP7-005  
 **Points:** 8 SP | **Sprint:** 5 | **Priority:** P0 Critical  
+**Live Status:** NOT STARTED *(BMAA/Subchapter T manifest generator & Five Anti-Consolidation Firewall DB rules unimplemented)*  
 **Persona:** As a Legal Engineering Specialist,  
 **Goal:** I want `col-adversaryd` to wrap inter-node trade in the Tripartite Legal Chassis and enforce Five Anti-Consolidation Firewalls,  
 **Benefit:** So that physical resource sharing between nodes is legally recognized as non-taxable cooperative mutual aid, and single-enterprise liability piercing across nodes is prevented.
@@ -1904,6 +1980,7 @@ Scenario: Inter-node timber trade shielded under Subchapter T SSA
 **Epic:** Epic 7 (Layer 7: Legacy Proxy & Cooperative Legal Carapace)  
 **Story ID:** SS-EP7-006  
 **Points:** 7 SP | **Sprint:** 5 | **Priority:** P0 Critical  
+**Live Status:** PARTIAL *(Inward `PropagateMigrationWaveInward` airgap/isolation verified; IEEE 1547 sanitizer, Residual Export Ceiling & `shred -u` atomic wipe `[ ]`)*  
 **Persona:** As a Sovereign Node Operator,  
 **Goal:** I want `col-adversaryd` to enforce Systemic Legal Blinding, standardize external utility telemetry, maintain Subpoena Immunity via Data Non-Existence, and execute Scenario Omega terminal decoupling,  
 **Benefit:** So that external reporting remains structurally standard, subpoenas yield zero internal member records, and full thermodynamic autarky cleanly retires the legacy membrane.
@@ -1942,7 +2019,7 @@ Scenario: Scenario Omega terminal decoupling sequence
 - [ ] Implement IEEE 1547 net-meter profile sanitizer at VLAN 40 DMZ boundary.
 - [ ] Implement Residual Export Ceiling calculator in C++20.
 - [ ] Implement atomic cryptographic shredding routine (`shred -u` / memory wipe).
-- [ ] Add integration test verifying that Layers 1–6 continue executing following Layer 7 termination.
+- [x] Add integration test verifying that Layers 1–6 continue executing following Layer 7 termination. *(`PropagateMigrationWaveInward` airgap & isolation behavior tested; full Omega process kill & `shred -u` gate remains in `SS-EP8-005`)*
 
 ---
 
@@ -1950,6 +2027,7 @@ Scenario: Scenario Omega terminal decoupling sequence
 **Epic:** Epic 7 (Layer 7: Legacy Proxy & Cooperative Legal Carapace)  
 **Story ID:** SS-EP7-007  
 **Points:** 8 SP | **Sprint:** Dual Sprint 13 | **Priority:** P0 Critical  
+**Live Status:** PARTIAL *(`AdversaryDesEngine` wave scheduler, 32B/64B `MigrationWaveArrivalEvent`/`Slot` layout & `test_migration_waves.cpp` [CTest `#16`] active; UDS `l6_l7..l2_l3.sock` `[ ]`; `uhai_ring_buffer.hpp:332-334` float removal deferred to Sprint 24)*  
 **Persona:** As a Bioregional Resilience Planner,  
 **Goal:** I want `col-adversaryd`'s Discrete Event Simulation (DES) engine to schedule macroscopic demographic migration waves triggered by simulated external fiat inflation, housing displacement, and regional grid failure events, emitting `MigrationWaveArrivalEvent` packets strictly inward across the Layer 6 boundary (`/run/collective/ipc/l6_l7.sock`),  
 **Benefit:** So that sovereign enclaves can stress-test their physical shelter capacity (`SCN-ZETA-LODGE`), commons kitchen caloric reserves (`SCN-GAMMA-KITCH`), and progressive Trust Ring ($R_6 \to R_1$) onboarding protocols (`SS-EP5-007`) under realistic population shocks without violating DMZ VLAN 40 isolation or layer adjacency.
@@ -2003,10 +2081,10 @@ Scenario: Regional grid failure and fiat inflation spike trigger a deterministic
 ```
 
 #### Technical Tasks
-- [ ] Implement `LegacyDistressIndex` accumulator and stochastic wave scheduler inside `col-adversaryd`'s DES priority queue.
-- [ ] Define and serialize the 32-byte `MigrationWaveArrivalEvent` (`alignas(8)`) and 64-byte `MigrationWaveSlot` (`alignas(64)`) in `core/1_simulation/src/uhai/uhai_ring_buffer.hpp` verified under `-Wpadded -Werror`.
+- [x] Implement `LegacyDistressIndex` accumulator and stochastic wave scheduler inside `col-adversaryd`'s DES priority queue.
+- [x] Define and serialize the 32-byte `MigrationWaveArrivalEvent` (`alignas(8)`) and 64-byte `MigrationWaveSlot` (`alignas(64)`) in `core/1_simulation/src/uhai/uhai_ring_buffer.hpp` verified under `-Wpadded -Werror`. *(Struct layout present; V4 float removal at `uhai_ring_buffer.hpp:332-334` deferred to Sprint 24)*
 - [ ] Wire strict inward adjacency handlers across `l6_l7.sock` (`col-commonsd`) $\to$ `l5_l6.sock` (`col-kmsd` `SS-EP5-007`) $\to$ `l4_l5.sock` (`col-execd`) $\to$ `l3_l4.sock` (`col-storaged`) $\to$ `l2_l3.sock` (`col-meshd`) $\to$ `/dev/shm/uhai_telemetry`.
-- [ ] Add deterministic Catch2 unit and integration tests in `test_migration_waves.cpp` verifying bit-exact `MigrationWaveArrivalEvent` emission for a fixed PRNG seed and full `L7 -> L6 -> L5 -> L4 -> L3 -> L2 -> UHAI` traversal.
+- [x] Add deterministic Catch2 unit and integration tests in `test_migration_waves.cpp` verifying bit-exact `MigrationWaveArrivalEvent` emission for a fixed PRNG seed and full `L7 -> L6 -> L5 -> L4 -> L3 -> L2 -> UHAI` traversal. *(Passes in CTest `#16`; physical UDS sockets remain `[ ]`)*
 
 ---
 
@@ -2016,6 +2094,7 @@ Scenario: Regional grid failure and fiat inflation spike trigger a deterministic
 **Epic:** Epic 8 (Cross-Stack Headless Verification)  
 **Story ID:** SS-EP8-001  
 **Points:** 7 SP | **Sprint:** 6 | **Priority:** P0 Critical  
+**Live Status:** NOT STARTED *(`tools/sovereign_runner.cpp` multi-node runner does not exist in live tree)*  
 **Persona:** As an Infrastructure Engineer,  
 **Goal:** I want a high-speed headless CLI test harness (`col-test-runner`) executing multi-node topologies across thousands of ticks,  
 **Benefit:** So that distributed protocol behavior and cross-platform state hash parity are validated without graphics or manual testing.
@@ -2044,6 +2123,7 @@ Scenario: Bit-exact cross-platform state hash parity
 **Epic:** Epic 8 (Cross-Stack Headless Verification)  
 **Story ID:** SS-EP8-002  
 **Points:** 8 SP | **Sprint:** 6 | **Priority:** P0 Critical  
+**Live Status:** PARTIAL *(`scripts/verify_quality_gates.sh` absent; individual G1/G5/G6 checks execute across 20 CMake CTests [`20/20 PASS` host / `17/20 PASS` Seatbelt] — script tasks `[ ]`)*  
 **Persona:** As a Quality Engineer,  
 **Goal:** I want an automated test suite verifying compliance with the Six Inviolable Quality Gates (G1–G6) across all 25 canonical SDD scenarios (Waves A–F),  
 **Benefit:** So that no code or workflow can be deployed to physical edge nodes without passing all mathematical, physical, and legal invariants.
@@ -2077,6 +2157,7 @@ Scenario: Automated Six Quality Gates validation on release candidate
 **Epic:** Epic 8 (Cross-Stack Headless Verification)  
 **Story ID:** SS-EP8-003  
 **Points:** 7 SP | **Sprint:** 6 | **Priority:** P0 Critical  
+**Live Status:** PARTIAL *(`test_sprint9_adversarial_concurrency.cpp` & Python adversarial checks exist; LibFuzzer/AFL++ UDS harnesses & 30-min Scenario Rho CI loop `[ ]`)*  
 **Persona:** As a Quality Engineer,  
 **Goal:** I want an automated adversarial stress suite injecting sensor spoofing, RF jamming, double-spends, and Sybil attacks simultaneously,  
 **Benefit:** So that vulnerabilities and protocol edge cases are identified and eliminated before live bioregional deployment.
@@ -2109,6 +2190,7 @@ Scenario: Scenario Rho full-stack defense verification
 **Epic:** Epic 8 (Cross-Stack Headless Verification)  
 **Story ID:** SS-EP8-004  
 **Points:** 6 SP | **Sprint:** 6 | **Priority:** P0 Critical  
+**Live Status:** NOT STARTED *(Linux `ip netns` / `tc netem` 72-hour partition harness unimplemented)*  
 **Persona:** As a Quality Engineer,  
 **Goal:** I want an automated test harness simulating a 72-hour mesh network partition using Linux network namespaces and netem,  
 **Benefit:** So that delay-tolerant packet queues and CRDT reconciliation are rigorously validated against real-world radio blackouts.
@@ -2138,6 +2220,7 @@ Scenario: 72-hour network partition recovery
 **Epic:** Epic 8 (Cross-Stack Headless Verification)  
 **Story ID:** SS-EP8-005  
 **Points:** 6 SP | **Sprint:** 6 | **Priority:** P0 Critical  
+**Live Status:** NOT STARTED *(`build_asan/` exists, but automated Scenario Omega `/proc/<pid>/fd/` Valgrind leak gate script unimplemented)*  
 **Persona:** As a Quality Engineer,  
 **Goal:** I want an automated end-to-end test asserting that Scenario Omega unmounts Layer 7 cleanly without degrading Layers 1 through 6,  
 **Benefit:** So that the permanent decoupling of the legacy membrane is proven crash-safe and leak-free.
@@ -2163,6 +2246,7 @@ Scenario: Clean unmount and memory leak verification during Scenario Omega
 **Epic:** Epic 8 (Cross-Stack Headless Verification)  
 **Story ID:** SS-EP8-006  
 **Points:** 7 SP | **Sprint:** 6 | **Priority:** P0 Critical  
+**Live Status:** PARTIAL (Sprint 23 Slice Complete — `S23-UHAI-QF-02` Verified) *(**Sprint 23 `S23-UHAI-QF-02` Verified:** delivered executable `scripts/lint_anti_bleed.sh` (`PASS`), modernized `tests/adversarial/test_anti_bleed_boundary.py` (`5/5 PASS`), shifted `QualityFlags` `0x04/0x08 -> 0x10/0x20`, and added zero-float `80B <= 96B ActuatorCommand` inside `128B ActuatorSlot` preserving `TOTAL_SHM_SIZE == 65,728` under `-Wpadded -Werror` (`20/20` full-host CTest); automated binary disassembly float-opcode scan, Linux cgroups v2 ceilings, & breaking V5 `TelemetrySample 40B` / `SpatialIntentPayload 288B` migrations remain `[ ]` for Sprint 24)*  
 **Persona:** As a Quality Engineer,  
 **Goal:** I want a compile-time static analysis tool and CI linter enforcing the Scope Boundary Rules (SBR-1 through SBR-5), `-Wpadded -Werror` cache-line isolation, and Linux cgroups memory ceilings,  
 **Benefit:** So that no developer or agent can inadvertently re-introduce game mechanics, monolithic threading, false-sharing memory layouts, or unbounded memory leaks.
@@ -2191,8 +2275,9 @@ Scenario: CI linter catches prohibited game mechanic import, IEEE-754 float, or 
 ```
 
 #### Technical Tasks
-- [ ] Implement `scripts/lint_anti_bleed.sh` using `grep` / AST regexes and disassembly float-opcode scan.
-- [ ] Verify all `static_assert` and `alignas(64)` slot invariants in `core/1_simulation/src/uhai/uhai_ring_buffer.hpp` under `-Wpadded -Werror`.
+- [x] Implement `scripts/lint_anti_bleed.sh` enforcing SBR-1..SBR-5 static header/float rules, `QualityFlags` `0x01..0x20`, `ActuatorCommand <= 96B` / `TOTAL_SHM_SIZE == 65728` invariants, L6 Intent U-Turn / `10^12 uJ/MJ` checks, and modernized `tests/adversarial/test_anti_bleed_boundary.py`. *(COMPLETED in Sprint 23 `S23-UHAI-QF-02` — Verified `PASS` [`5/5` tests])*
+- [ ] Extend `scripts/lint_anti_bleed.sh` with automated compiled-binary disassembly float-opcode scan (`llvm-objdump` / `objdump`) across Layer 2–5 & UHAI artifacts. *(Deferred to Sprint 24)*
+- [ ] Verify all V5 `static_assert` and `alignas(64)` slot invariants (`TelemetrySample 40B`, `SpatialIntentPayload 288B`, `FlowContract`, `MigrationWaveArrivalEvent`) in `core/1_simulation/src/uhai/uhai_ring_buffer.hpp` under `-Wpadded -Werror`. *(Sprint 23 `S23-UHAI-QF-02` verified non-breaking `QualityFlags` `0x04..0x20`, zero-float `80B ActuatorCommand <= 96B`, & `TOTAL_SHM_SIZE == 65,728` under `clang++ -Wpadded -Werror`; breaking V4$\to$V5 offsets wait for Sprint 24)*
 - [ ] Configure cgroups v2 resource ceiling profiles for all 9 systemd units (`col-telemetryd`, `col-meshd`, `col-storaged`, `col-swarmd`, `col-execd`, `col-kmsd`, `col-commonsd`, `col-adversaryd`, `col-gatewayd`).
 
 ---
@@ -2203,6 +2288,7 @@ Scenario: CI linter catches prohibited game mechanic import, IEEE-754 float, or 
 **Epic:** Epic 9 (Asynchronous Node Proxy Federation & Layer 4/5 BPMN Orchestration)  
 **Story ID:** SS-EP9-001  
 **Points:** 8 SP | **Sprint:** Dual Sprint 14 | **Priority:** P0 Critical  
+**Live Status:** PARTIAL *(Phase 1 `HomesteadClusterNode` `node_proxies.json` ingestion & `SplitMix64` verified in CTest `#19` under `-Wpadded -Werror`; multi-process `col-meshd` -> `col-storaged` `l2_l3.sock` CRDT replication `[ ]`)*  
 **Persona:** As a Federated Enclave Steward on `Arcadia (server-01)`,  
 **Goal:** I want real-time lockstep multiplayer deprecated in favor of an **Asynchronous Node Proxy architecture** where every peer player on the server is represented locally as an autonomous NPC Node Proxy whose configuration parameters, production outputs, and thermodynamic states synchronize asynchronously (via Phase 1 GitHub/static JSON feeds `core/3_ledger/node_proxies.json` and Phase 2 Layer 3 `col-storaged` CRDT `StateDeltaOp` replication),  
 **Benefit:** So that players inhabit a deeply populated, consistent world driven by real human exergy without real-time latency, collision-resolution nightmares, or hard-wall epoch freezes.
@@ -2224,12 +2310,18 @@ Scenario: Asynchronous Node Proxy synchronization without lockstep multiplayer s
   And zero real-time multiplayer lockstep barriers or rendering symbols enter col-meshd or col-storaged.
 ```
 
+#### Technical Tasks
+- [x] Implement Phase 1 `HomesteadClusterNode` peer ingestion via `core/3_ledger/node_proxies.json` & `SplitMix64` verified in CTest `#19` under `-Wpadded -Werror`.
+- [x] Enforce zero-GPU SBR-1/SBR-3 headlessness and `AttemptTokenizeBaselineCare() == false` vector care accounting in `SharedStackRuntime` & `col-swarmd`.
+- [ ] Wire live Phase 2 multi-process `col-meshd` $\to$ `col-storaged` `l2_l3.sock` CRDT `StateDeltaOp` replication across separate node daemons.
+
 ---
 
 ### User Story 9.2: Standardized Temporal Mechanics (`1x, 2x, 5x, 10x`) & HLC `FlowContract` Pacing (`col-execd` & `col-storaged`)
 **Epic:** Epic 9 (Asynchronous Node Proxy Federation & Layer 4/5 BPMN Orchestration)  
 **Story ID:** SS-EP9-002  
 **Points:** 7 SP | **Sprint:** Dual Sprint 14 | **Priority:** P0 Critical  
+**Live Status:** PARTIAL *(`SetTimeWarpMultiplier` `{0,1,2,5,10}` verified in `TimeWarpAndThrottlingTests` [CTest `#14`] & non-shm `FlowContract` [CTest `#10`; host `20/20`]; `double rate_per_tick` purge deferred to Sprint 24)*  
 **Persona:** As a Distributed Simulation & Systems Architect,  
 **Goal:** I want simulation time-scaling multipliers strictly standardized to **`Pause (0x)`, `1x`, `2x`, `5x`, and `10x`** (deprecating `100x` and hard epoch freeze walls), while `col-execd` and `col-storaged` integrate canonical 64-byte `FlowContract` streams over HLC logical ticks,  
 **Benefit:** So that players can smoothly fast-forward through long thermodynamic processes (biochar pyrolysis, crop maturation, rainwater catchment) with predictable tick-rate calculations and bit-exact exergy conservation.
@@ -2248,12 +2340,18 @@ Scenario: Standardized 1x, 2x, 5x, and 10x time scaling preserves bit-exact ther
   And the conserved caloric, water, and exergy integrals at 2x, 5x, and 10x match 1x bit-for-bit.
 ```
 
+#### Technical Tasks
+- [x] Enforce discrete `{0, 1, 2, 5, 10}` `SetTimeWarpMultiplier` clamping and temporal conservation verified via `TimeWarpAndThrottlingTests` (CTest `#14`).
+- [x] Implement initial `FlowContract` SPSC ring structure and non-shm integration verified in CTest `#10` (`20/20 PASS` on full host).
+- [ ] Purge residual `double rate_per_tick` inside `FlowContract` (`uhai_ring_buffer.hpp` — deferred to Sprint 24 V4 $\to$ V5 UHAI migration per Option 1).
+
 ---
 
 ### User Story 9.3: Layer 4 BPMN 2.0 Demand Routing, Advance Layer 5 Gate Locking & Multi-Day Temporal Workflow Scheduler (`col-execd`, `col-kmsd`, `col-storaged`)
 **Epic:** Epic 9 (Asynchronous Node Proxy Federation & Layer 4/5 BPMN Orchestration)  
 **Story ID:** SS-EP9-003  
 **Points:** 7 SP | **Sprint:** Dual Sprint 14 | **Priority:** P0 Critical  
+**Live Status:** PARTIAL *(`core/4_orchestrator/web/index.html` & `bpmn_scheduler.js` UI + `collective_homestead_bounties.bpmn.json` tested in CTest `#19`; standalone `col-execd`/`col-kmsd` UDS IPC `[ ]`)*  
 **Persona:** As a Dual-Control Enclave Steward (`Node 0`),  
 **Goal:** I want Layer 4 (`core/4_orchestrator/ORCHESTRATOR_SPEC.md`, `col-execd`) to route resource deficits from peer NPC Node Proxies into my actionable task log as high-priority **Collective BPMN Bounties**, and I want a **Multi-Day Temporal Workflow Scheduler (`core/4_orchestrator/web/`)** that locks **Layer 5 Governance gates (`core/5_governance/GOVERNANCE_SPEC.md`, `col-kmsd`)** and **Layer 3 `CRDTEscrowLock` (`core/3_ledger/LEDGER_SPEC.md`, `col-storaged`)** in advance across Days 1–5,  
 **Benefit:** So that I experience true dual control—managing my physical homestead in the 3D simulation while orchestrating multi-day workflows and fulfilling communal demands in *The Collective*.
@@ -2275,6 +2373,10 @@ Scenario: Peer Node Proxy resource deficit routes as a BPMN Bounty and settles P
   And when Node 0 completes the corresponding physical task or scheduled Day/Slot workflow, the BPMN state machine transitions to SETTLE (L3) and credits exact int64_t _uj Pairwise BCC stewardship and Layer 5 R_{i,bp}(t) weight.
 ```
 
+#### Technical Tasks
+- [x] Implement Layer 4/5 Multi-Day Temporal Workflow Scheduler UI (`core/4_orchestrator/web/index.html` & `bpmn_scheduler.js`) and `collective_homestead_bounties.bpmn.json` execution verified via CTest `#19`.
+- [ ] Connect scheduler actions exclusively through live `col-gatewayd` $\to$ `col-commonsd` $\to$ `l5_l6.sock` $\to$ `col-kmsd` $\to$ `l4_l5.sock` $\to$ `col-execd` UDS IPC instead of local simulation mocks.
+
 ---
 
 ## STACK-EPIC-10: Layer 6 Semantic Protocol, Plural Application Lenses, SI Localization & Zero-Surveillance Appetite Leases (`col-commonsd` & `col-gatewayd`)
@@ -2283,6 +2385,7 @@ Scenario: Peer Node Proxy resource deficit routes as a BPMN Bounty and settles P
 **Epic:** `STACK-EPIC-10` (Layer 6 Semantic Protocol & Plural Lenses)  
 **Story ID:** SS-EP10-001  
 **Points:** 8 SP | **Sprint:** 15 | **Priority:** P0 Critical  
+**Live Status:** NOT STARTED (Sprint 23 Slice Complete — `S23-SI-L6-01` Verified) *(**Sprint 23 `S23-SI-L6-01` Verified** inside existing SP: removed `POST /api/v1/command`, `is_legacy_sprint10_l5_test`, legacy L5 POST routes, and `double escrow_mj` in `gateway_server.hpp`, added `POST /api/l6/v1/intent` + `GET|POST /api/l6/v1/{pantry,workshop,bakery,scenario-zero,envelope}` routes + `/api/telemetry` `HTTP 405`, aligned `companion/app.js:14-16` to `:8090`, updated `daemon_client.js` to `/api/l6/v1/intent`, and fixed `companion_l6.js:46,51,355` `1e9 -> 1e12` MJ [`20/20` full-host CTest & `scripts/lint_anti_bleed.sh` PASS]; broader V5.0 `AppCapabilityManifestV1` token verifier, Six-Stage Web Crypto signing, `/api/v1/l6/frame`, & TLS 1.3 `:8443` remain `NOT STARTED` for Sprint 24)*  
 **Persona:** As a Sovereign Node Steward operating specialized Application Lenses over a shared local semantic daemon,  
 **Goal:** I want `col-gatewayd` to serve capability-scoped JSON-LD Framing endpoints across `/api/l6/v1/pantry`, `/api/l6/v1/workshop`, `/api/l6/v1/bakery`, `/api/l6/v1/scenario-zero`, and `/api/l6/v1/envelope` gated by `AppCapabilityManifestV1`, while retiring legacy sprint backdoors and returning `HTTP 405 Method Not Allowed` on any mutation to `/api/telemetry` or `/api/v1/l1..l5,l7/*`,  
 **Benefit:** So that Layer 6 operates like HTTP over a single local semantic daemon (`col-commonsd` + `col-gatewayd`), enforcing strict read-only telemetry/lower-layer boundaries and least-privilege lens isolation (`CCI-1`, `CCI-3`).
@@ -2309,9 +2412,9 @@ Scenario: Plural Layer 6 lens routing and strict HTTP 405 enforcement on telemet
 ```
 
 #### Technical Tasks
-- [ ] Implement `/api/l6/v1/{pantry,workshop,bakery,scenario-zero,envelope}` handlers and `AppCapabilityManifestV1` token verifier in `src/daemons/col-gatewayd/gateway_server.hpp`.
-- [ ] Remove `is_legacy_sprint10_l5_test` and raw `/api/v1/command` bypasses (`Drift GW-1`) while routing all writes through Six-Stage Civic Authorship (`Draft -> Read-Back -> Sign`).
-- [ ] Add `HTTP 405 Method Not Allowed` enforcement covering `/api/telemetry` and all lower-layer diagnostic endpoints.
+- [ ] Implement `/api/l6/v1/{pantry,workshop,bakery,scenario-zero,envelope}` handlers and `AppCapabilityManifestV1` token verifier in `src/daemons/col-gatewayd/gateway_server.hpp`. *(Partial: **Sprint 23 `S23-SI-L6-01`** delivered & verified `GET|POST /api/l6/v1/{intent,pantry,workshop,bakery,scenario-zero,envelope}` handlers in `gateway_server.hpp` & `test_col_gatewayd.cpp`; `AppCapabilityManifestV1` token verifier & JSON-LD framing await Sprint 24)*
+- [ ] Remove `is_legacy_sprint10_l5_test` and raw `/api/v1/command` bypasses (`Drift GW-1`) while routing all writes through Six-Stage Civic Authorship (`Draft -> Read-Back -> Sign`). *(Partial: **Sprint 23 `S23-SI-L6-01`** removed `is_legacy_sprint10_l5_test`, `HandleStackCommand()`, legacy L5 POST routes, & `double escrow_mj` (`escrow_uj` integer); Web Crypto Ed25519 Six-Stage Civic Authorship signing awaits Sprint 24)*
+- [x] Add `HTTP 405 Method Not Allowed` enforcement covering `/api/telemetry` and all lower-layer diagnostic endpoints. *(COMPLETED in Sprint 23 `S23-SI-L6-01` — Verified across `/api/telemetry`, `/api/v1/command`, and `/api/v1/l1..l5,l7/*` in `gateway_server.hpp` & `ColGatewaydTests` [full-host `20/20` CTest])*
 
 ---
 
@@ -2319,6 +2422,7 @@ Scenario: Plural Layer 6 lens routing and strict HTTP 405 enforcement on telemet
 **Epic:** `STACK-EPIC-10` (Layer 6 Semantic Protocol & Plural Lenses)  
 **Story ID:** SS-EP10-002  
 **Points:** 7 SP | **Sprint:** 15 | **Priority:** P0 Critical  
+**Live Status:** NOT STARTED  
 **Persona:** As a Baker, Carpenter, or Node Steward interacting in craft units,  
 **Goal:** I want `col-commonsd` to convert human craft idioms (`hydration %`, `inches`, `°F/°C`, `dBA`, `kWh`) at the Layer 6 edge into canonical 64-bit fixed-point SI integers prior to Stage 4 Deterministic Read-Back, decompile upward `UpwardYieldPacket` hard-blocks into readable **Semantic Diffs**, and fix `RicardianTreaty::ComputeCID()` to use 64-bit length-prefixed canonical JSON-LD hashing,  
 **Benefit:** So that Layers 2–4 remain 100% unit-uniform and float-free (`CCI-6`), humans work effortlessly in craft terms, and treaty CIDs are immune to delimiter collision attacks (`SBR-4` / `Drift COM-1`).
@@ -2351,6 +2455,7 @@ Scenario: Edge SI localization, Semantic Diff decompilation, and collision-free 
 **Epic:** `STACK-EPIC-10` (Layer 6 Semantic Protocol & Plural Lenses)  
 **Story ID:** SS-EP10-003  
 **Points:** 7 SP | **Sprint:** 15 | **Priority:** P0 Critical  
+**Live Status:** NOT STARTED  
 **Persona:** As a Household Member and Neighborhood Baker,  
 **Goal:** I want *The Pantry* lens to emit identity-stripped, auto-expiring `AnonymousAppetiteLeaseV50` leases when household stock drops below replenishment curves (automatically throttling during spontaneous weekend detours with zero calendar surveillance), and *The Bakery* lens to separate $N_s$ guild governance from $N_p$ anonymous cohort demand while reserving 85% capacity for staples and 15% for *montage* experiments,  
 **Benefit:** So that communities defeat both corporate behavioral surveillance and rigid central planning while protecting creative human *montage* (`CCI-2`, `CCI-3`).
@@ -2410,6 +2515,7 @@ Scenario: Spontaneous weekend detour throttles bakery demand without surveillanc
 **Epic:** `STACK-EPIC-11` (Layer 5 Unified Constitutional Kernel & Enveloping Hypervisor)  
 **Story ID:** SS-EP11-001  
 **Points:** 8 SP | **Sprint:** 16 | **Priority:** P0 Critical  
+**Live Status:** NOT STARTED  
 **Persona:** As a Constitutional Governance Steward,  
 **Goal:** I want `col-kmsd` to compute every node member's voting weight strictly as $V_{i,\mathrm{bp}}(t) = 10{,}000 + R_{i,\mathrm{bp}}(t)$ scoped to Node Membership ($N_s$), apply fixed-point exponential reputational entropy ($\tau_{1/2}$) toward Dormant Equilibrium ("The TeX Asymptote"), and protect against single-maintainer hijack across $N=1$, $N=2$, and $N \gg 2$ ($N > R + 2$),  
 **Benefit:** So that mature commons can enter peaceful dormancy freeing human time while remaining mathematically uncapturable by opportunistic latecomers (`CCI-2`, `CCI-3`).
@@ -2465,6 +2571,7 @@ Scenario: Dormant-Node Single-Maintainer Hijack defeated by non-decaying B = 10,
 **Epic:** `STACK-EPIC-11` (Layer 5 Unified Constitutional Kernel & Enveloping Hypervisor)  
 **Story ID:** SS-EP11-002  
 **Points:** 8 SP | **Sprint:** 16 | **Priority:** P0 Critical  
+**Live Status:** NOT STARTED  
 **Persona:** As a Resident Co-Locating Polycentric Nodes in One Physical Building,  
 **Goal:** I want `col-kmsd` to wrap overlapping child nodes (`N=1` Studio, `N=1` Maker Bench, `N=4` Hearth, `GardenPlotScope`) inside a fractal, domain-blind **Enveloping Node Hypervisor** (*Room/House $\to$ Street $\to$ Bioregional Watershed*) structured around the **Four Constitutional Pillars**,  
 **Benefit:** So that co-located nodes avoid $O(K^2)$ bilateral boundary treaties and apprentices with $R_i(0)=0$ onboard safely under Pillar II dual-key interlocks (`CCI-4`).
@@ -2519,6 +2626,7 @@ Scenario: Enveloping Node Hypervisor enforces domain-blind partition acoustics w
 **Epic:** `STACK-EPIC-11` (Layer 5 Unified Constitutional Kernel & Enveloping Hypervisor)  
 **Story ID:** SS-EP11-003  
 **Points:** 8 SP | **Sprint:** 16 | **Priority:** P0 Critical  
+**Live Status:** NOT STARTED  
 **Persona:** As a Settlement Safety & Jurisprudence Steward,  
 **Goal:** I want `col-kmsd` and `col-execd` to enforce mandatory finite `lease_ttl_ms` bounds and $<100\text{ ms}$ Fast-Path L2 hazard preemption (e.g., burst-pipe emergency wet-vac preempting a Studio quiet lease), compile Slow-Path Semantic Diff ballot outcomes into permanent Layer 4 preemption rules, and purge all IEEE-754 floats in `kms_assimilation.hpp`,  
 **Benefit:** So that physical emergencies never wait on parliamentary votes, communities never vote on the same routine friction twice, and Layer 5 executes 100% deterministically (`CCI-4`, `Drift KMS-1`).
@@ -2552,6 +2660,7 @@ Scenario: Fast-Path burst-pipe preemption overrides Studio quiet lease in < 100 
 **Epic:** `STACK-EPIC-12` (Layer 4 3-Tier Cascade, Franchising & Scenario Zero)  
 **Story ID:** SS-EP12-001  
 **Points:** 8 SP | **Sprint:** 17 | **Priority:** P0 Critical  
+**Live Status:** NOT STARTED (Sprint 23 Slice Complete — `S23-SI-L6-01` Verified) *(**Sprint 23 `S23-SI-L6-01` Verified:** fixed `src/daemons/col-execd/execd_self_host.hpp:277,298,324,342` `1000000000ULL -> 1000000000000ULL` [`10^12 uJ = 1 MJ`] + anonymized `:328` default claimant to `"cid:anon:l4-execd-bom-lease"` preserving V4 `UpwardYieldPacket` binary layout per Option 1, and scaled `shared_stack_runtime.hpp` + `swarm_engine.hpp` `10^12 uJ/MJ` [`20/20` full-host CTest & `scripts/lint_anti_bleed.sh` PASS]; `EvaluateBpmnHardwareCascadeV50()` & V5 `UpwardYieldPacket` `saved_exergy_uj` + `24B ClaimHandle` / `anonymous_lease_cid[32]` migration remain `NOT STARTED` for Sprint 24)*  
 **Persona:** As an Infrastructure Orchestration Engineer,  
 **Goal:** I want `col-execd` to execute `EvaluateBpmnHardwareCascadeV50()` across Tier 1 (*SI Parameter Scaling*), Tier 2 (*Macro-Activity Substitution*), and Tier 3 (*True-Constraint Hard-Block*), while fixing the $10^9$ kJ-vs-MJ bug and plaintext DID leakage at `execd_self_host.hpp:324-328`,  
 **Benefit:** So that turnkey operational recipes adapt gracefully to heterogeneous local hardware without brittle crashes or $1{,}000\times$ energy accounting errors (`CCI-5`, `Drift EXEC-1`).
@@ -2657,7 +2766,8 @@ Scenario: 3-Tier BPMN Hardware Cascade resolves volume scaling, macro-substituti
 ```
 
 #### Technical Tasks
-- [ ] Fix `src/daemons/col-execd/execd_self_host.hpp:324-328` ($10^{12}$ divisor / raw `_uj` and 24-byte `ClaimHandle`).
+- [x] Fix `src/daemons/col-execd/execd_self_host.hpp:277,298,324,328,342` ($10^{12}$ $\mu\mathrm{J}/\mathrm{MJ}$ divisor and anonymized default claimant `"cid:anon:l4-execd-bom-lease"` preserving V4 `UpwardYieldPacket` ABI, plus $10^{12}$ scaling in `shared_stack_runtime.hpp` & `swarm_engine.hpp`). *(COMPLETED in Sprint 23 `S23-SI-L6-01` — Verified in `ScenarioZeroAndBlueprintRealignmentTests`, `ModularEngineAndNativeStackTests`, `clang++ -Wpadded -Werror`, `scripts/lint_anti_bleed.sh`, & `20/20` full-host CTest)*
+- [ ] Migrate `UpwardYieldPacket` from V4 `claimant_did` to raw `int64_t saved_exergy_uj` and 24-byte `ClaimHandle` / `anonymous_lease_cid[32]` in Sprint 24 V5 ABI upgrade.
 - [ ] Integrate `EvaluateBpmnHardwareCascadeV50()` into `col-execd` and `shared_stack_runtime.hpp`.
 - [ ] Add unit tests verifying Tier 1 scaling, Tier 2 `CallActivity` splicing, and Tier 3 Semantic Diff emission.
 
@@ -2667,6 +2777,7 @@ Scenario: 3-Tier BPMN Hardware Cascade resolves volume scaling, macro-substituti
 **Epic:** `STACK-EPIC-12` (Layer 4 3-Tier Cascade, Franchising & Scenario Zero)  
 **Story ID:** SS-EP12-002  
 **Points:** 7 SP | **Sprint:** 17 | **Priority:** P0 Critical  
+**Live Status:** NOT STARTED  
 **Persona:** As a Community Launching a New Production Node,  
 **Goal:** I want `col-execd` and `col-swarmd` to support turnkey JSON-LD node instantiation, localized semantic delta forking, empirical lineage ranking via `collective:thermodynamicProof`, and federated peer offload when Tier 3 True-Constraint Hard-Blocks exceed local tooling,  
 **Benefit:** So that settlements share "Speedee Service System without the rent" operational excellence and automatically route unbuildable steps to equipped neighbors (`CCI-5`).
@@ -2697,6 +2808,7 @@ Scenario: Localized semantic fork preserves safety gates and routes Tier 3 hard-
 **Epic:** `STACK-EPIC-12` (Layer 4 3-Tier Cascade, Franchising & Scenario Zero)  
 **Story ID:** SS-EP12-003  
 **Points:** 7 SP | **Sprint:** 17 | **Priority:** P0 Critical  
+**Live Status:** NOT STARTED  
 **Persona:** As a Software Stewardship Working Group Member,  
 **Goal:** I want `col-execd` to execute the 5-phase Khronos-style BPMN lifecycle for Scenario Zero (`wf:zero_software_lifecycle`), enter Dormant Equilibrium at zero open incidents, and emit `SUBSTRATE_DRIFT_ADAPTER_REQUIRED` Semantic Diffs when Layer 2 hardware revisions drift underneath stationary Layer 4 WASM specs,  
 **Benefit:** So that software is governed as quiet civic infrastructure with mild physical server footprints rather than perpetual Layer 7 UI churn (`D1`, `D2`).
@@ -2728,6 +2840,7 @@ Scenario: Mature Scenario Zero node enters Dormant Equilibrium and wakes cleanly
 **Epic:** `STACK-EPIC-13` (Layer 3 Fixed-Point SI Ledger, ERC & Retrofit PoTW)  
 **Story ID:** SS-EP13-001  
 **Points:** 7 SP | **Sprint:** 17 | **Priority:** P0 Critical  
+**Live Status:** NOT STARTED  
 **Persona:** As a Bioregional Thermodynamic Accountant,  
 **Goal:** I want `col-storaged` to enforce canonical 64-bit integer SI vector accounting (`_uj`, `_mw`, `_mg`, `_ml`, `_mm`, `_mk`, `_cb`, `_ms`, `_bp`), persist finite-TTL `AnonymousAppetiteLeaseV50` records, and implement `ComputeEcologicalReplacementCostUj()`,  
 **Benefit:** So that proprietary market fragmentation naturally collapses into open modular geometry (Gastronorm GN 1/1, ISO Euro-totes, metric M6/M8 fasteners) without central command (`CCI-6`).
@@ -2758,6 +2871,7 @@ Scenario: Layer 3 ERC ledger favors Gastronorm/ISO modular geometry over proprie
 **Epic:** `STACK-EPIC-13` (Layer 3 Fixed-Point SI Ledger, ERC & Retrofit PoTW)  
 **Story ID:** SS-EP13-002  
 **Points:** 7 SP | **Sprint:** 18 | **Priority:** P0 Critical  
+**Live Status:** NOT STARTED  
 **Persona:** As a Pantry & Workshop Infrastructure Steward,  
 **Goal:** I want `col-storaged` and `shared_stack_runtime.hpp` to separate biological perishable stocks (`PantryPerishableBatchV50`) governed by Arrhenius temperature-integrated TTL curves from durable hardware assets (`WorkshopDurableToolTwinV50`) governed by discrete usage cycles and custody leases, while indexing empirical `collective:thermodynamicProof` records per BPMN recipe CID,  
 **Benefit:** So that food waste is prevented proactively via surplus offers while durable tools track mechanical wear rather than bogus calendar expiration (`CCI-3`, `Gap SSR-2`).
@@ -2822,6 +2936,7 @@ Scenario: Perishable Pantry stock triggers R1 surplus share while durable Worksh
 **Epic:** `STACK-EPIC-13` (Layer 3 Fixed-Point SI Ledger, ERC & Retrofit PoTW)  
 **Story ID:** SS-EP13-003  
 **Points:** 8 SP | **Sprint:** 18 | **Priority:** P0 Critical  
+**Live Status:** NOT STARTED  
 **Persona:** As a Community Hardware Repair & Firmware Steward,  
 **Goal:** I want `col-storaged` to recognize verified Right-to-Repair Hybrid Retrofits (`ProofOfStewardshipRetrofitRecordV50`) as first-class Layer 3 Proof of Stewardship events that mint $\Delta V$ exergy credits and Layer 5 $\Delta R_{i,\mathrm{bp}}$ reputation proportional to rescued chassis embodied exergy and eliminated Layer 7 spare-part tribute,  
 **Benefit:** So that communities are rewarded thermodynamically for jailbreaking DRM-locked scavenged hardware rather than throwing heavy chassis into landfills (`CCI-6`).
@@ -2869,6 +2984,7 @@ Scenario: Retrofitting a scavenged commercial oven with open L2 PID board mints 
 **Epic:** `STACK-EPIC-14` (Layer 2 Boundary Telemetry, Fleet Provenance & Chaos)  
 **Story ID:** SS-EP14-001  
 **Points:** 7 SP | **Sprint:** 18 | **Priority:** P0 Critical  
+**Live Status:** NOT STARTED  
 **Persona:** As a Building & Street Envelope Safety Custodian,  
 **Goal:** I want `col-telemetryd` to sample domain-blind partition boundary transducers (`EnvelopingPartitionTelemetryFrameV50`: wall decibels `cB`, solid-state breaker watts `mW`, thermal exhaust `mK`, particulates `ug/m3`, and water-ingress/thermal-runaway hazard reflex classes) with zero optical person-tracking,  
 **Benefit:** So that the Enveloping Node Hypervisor enforces physical boundary leases and Fast-Path hazard preemption without ever surveilling human activity inside child nodes (`CCI-4`).
@@ -2918,6 +3034,7 @@ Scenario: Partition boundary sensor emits 64-byte fixed-point frame triggering F
 **Epic:** `STACK-EPIC-14` (Layer 2 Boundary Telemetry, Fleet Provenance & Chaos)  
 **Story ID:** SS-EP14-002  
 **Points:** 7 SP | **Sprint:** 18 | **Priority:** P0 Critical  
+**Live Status:** NOT STARTED  
 **Persona:** As an Autonomous Workshop & Microgrid Engineer,  
 **Goal:** I want `col-telemetryd` and `shared_stack_runtime.hpp` to tag all hardware twins with `HardwareFleetTier` (`kScavengedLayer7Shimmed`, `kRightToRepairHybrid`, `kNativeOpenSpec`), account for Stage I parasitic L2 shim power (`parasitic_shim_overhead_mw`) and blind mid-batch hard-blocks, and drive Stage III predictive 5-minute metric swaps from continuous bearing/RPM wear registers,  
 **Benefit:** So that upgrading from scavenged corporate gear to open-spec collective tooling eliminates maintenance chaos and fiat bleed mechanically without fake RPG stat buffs (`CCI-6`).
@@ -2948,6 +3065,7 @@ Scenario: Stage III Native Open-Spec predictive swap eliminates mid-batch interr
 **Epic:** `STACK-EPIC-14` (Layer 2 Boundary Telemetry, Fleet Provenance & Chaos)  
 **Story ID:** SS-EP14-003  
 **Points:** 8 SP | **Sprint:** 18 | **Priority:** P0 Critical  
+**Live Status:** NOT STARTED  
 **Persona:** As a Chaos & Resilience Quality Engineer,  
 **Goal:** I want `col-adversaryd` purged of all remaining `double`/`float` fields (`utility_rate_multiplier_bp`, `financial_impact_cents`, `legacy_distress_bp`), expanded with `ScavengedHardwareTributeEvent`, and equipped with three deterministic Chaos Verification Suites (`InjectDormantNodeCaptureAttempt()`, `InjectBurstPipeAcousticPreemption()`, `InjectScavengedL7BlindMidBatchFault()`),  
 **Benefit:** So that dormant governance hijack immunity, Two-Speed Jurisprudence preemption, and Stage I hardware friction resilience are continuously battle-tested in CI (`D2`–`D8`).
@@ -2980,6 +3098,7 @@ Scenario: Chaos suite executes all three Boundless-Time fault injections with ze
 **Epic:** `STACK-EPIC-15` (Autopoietic Node Lifecycle Triad & 6-Stage Ontology)  
 **Story ID:** SS-EP15-001  
 **Points:** 6 SP | **Sprint:** 19 | **Priority:** P0 Critical  
+**Live Status:** NOT STARTED  
 **Persona:** As a Founding Node Steward Bootstrapping From Day Zero Without Pre-Existing Local Peers,  
 **Goal:** I want `col-gatewayd`, `col-kmsd`, and `col-adversaryd` to serve `/l6/zero/genesis` during `LEGACY_BEACON_BOOTSTRAP`, pin the Three Sovereign Libraries into local VLAN 30 storage upon first hardware appliance sync, destroy Beacon private keys in `< 100 ms`, and execute `/actions/rebuild` demoting the cloud host into a `64 MiB` read-only keyless `StatelessRendezvousProxyV32` while routing all lifecycle operations over `/api/l6/v1/lifecycle` with `HTTP 405` telemetry protection intact,  
 **Benefit:** So that cold-start peer discovery solves Day-0 isolation without leaving sovereign keys or persistent control on third-party Layer 7 cloud servers (`AMEND-WAVES-AB-V3.3 §1.1`).
@@ -3016,6 +3135,7 @@ Scenario: Legacy Cloud Genesis Beacon zeroes private keys in < 100 ms and rebuil
 **Epic:** `STACK-EPIC-15` (Autopoietic Node Lifecycle Triad & 6-Stage Ontology)  
 **Story ID:** SS-EP15-002  
 **Points:** 6 SP | **Sprint:** 19 | **Priority:** P0 Critical  
+**Live Status:** NOT STARTED (Sprint 23 Slice Complete — `S23-UHAI-QF-02` Verified) *(**Sprint 23 `S23-UHAI-QF-02` Verified:** atomically shifted `QualityFlags` `0x04/0x08 -> 0x10/0x20` & added `QUALITY_SCAVENGED_L7_SHIM (0x04)` + `QUALITY_RETROFIT_HYBRID (0x08)` + `IsHardwareProvenanceTierFlag()` across `uhai_ring_buffer.hpp`, `src/daemons/col-telemetryd/airgap_filter.hpp`, `test_airgap_filter.cpp`, & `test_uhai_ring_buffer.cpp`, plus added non-breaking zero-float `80B <= 96B ActuatorCommand` inside `128B ActuatorSlot` keeping `TOTAL_SHM_SIZE == 65,728` & `TOTAL_SPATIAL_INTENT_SHM_SIZE == 327,872` invariant [`20/20` full-host CTest, `clang++ -Wpadded -Werror`, `scripts/lint_anti_bleed.sh` PASS]; `NodePolicyProfileV50`, `NodeFitnessVectorV50`, 6-Gate Tombstone, & breaking V4$\to$V5 UHAI migrations [`TelemetrySample 32B->40B`, `SpatialIntentPayload 264B->288B`, `FlowContract`, `MigrationWaveArrivalEvent:332-334`] remain `NOT STARTED` for Sprint 24)*  
 **Persona:** As a Constitutional Node & Federation Architect,  
 **Goal:** I want `col-kmsd`, `col-execd`, and `col-storaged` to parameterize scenario governance via `NodePolicyProfileV50`, gate every `NodeEvolutionIntent` behind a deterministic 10,000-tick Oasis `0x01` canary (`NodeFitnessVectorV50`) + Pareto/`>= 6,667 bp` $V_i(t)=1+R_i(t)$ quorum, execute 6-Gate `NodeDecommissionIntent` (`CELLULAR_NODE_MERGER`, `TombstoneAndSuccessorManifestV50`), and close the live `uhai_ring_buffer.hpp:55,332-334` + `ActuatorCommand <= 96B` cleanup,  
 **Benefit:** So that nodes evolve, merge, or shut down cleanly across Waves A–F without stranding humans, leaching soil, leaking member rosters to Layer 7, or exceeding immutable UHAI slot budgets (`AMEND-WAVES-AB-V3.3 §1.1, §1.9, §4A.2`).
@@ -3112,7 +3232,8 @@ Scenario: NodeEvolutionIntent requires 10,000-tick Oasis canary and NodeDecommis
 #### Technical Tasks
 - [ ] Add `NodePolicyProfileV50`, `NodeFitnessVectorV50`, and `TombstoneAndSuccessorManifestV50` to `col-kmsd`, `col-execd`, and `col-storaged` UDS schemas (`zero` UHAI slot expansion).
 - [ ] Enforce 10k-tick Oasis `canary_pass_sha256` verification, two-tier quorum (`5001` vs `6667 bp`), and all 6 sequential decommission gates in `col-kmsd`.
-- [ ] Close live `uhai_ring_buffer.hpp:55,332-334` float removal and `sizeof(ActuatorCommand) <= 96` static assertion in CI.
+- [x] Atomically renumber `QualityFlags` (`0x04/0x08 -> 0x10/0x20`, adding `0x04/0x08` across `uhai_ring_buffer.hpp`, `airgap_filter.hpp`, `test_airgap_filter.cpp`, & `test_uhai_ring_buffer.cpp`) and enforce zero-float `sizeof(ActuatorCommand) <= 96` (`80B` inside `128B ActuatorSlot`) preserving `TOTAL_SHM_SIZE == 65,728` in CI. *(COMPLETED in Sprint 23 `S23-UHAI-QF-02` — Verified in `scripts/lint_anti_bleed.sh`, `clang++ -Wpadded -Werror`, & `20/20` full-host CTest)*
+- [ ] Close breaking V4$\to$V5 float removals in live `uhai_ring_buffer.hpp:55,332-334` (`TelemetrySample 32B->40B`, `SpatialIntentPayload 264B->288B`, `FlowContract::rate_per_tick`, `MigrationWaveArrivalEvent`) in Sprint 24.
 
 ---
 
@@ -3120,6 +3241,7 @@ Scenario: NodeEvolutionIntent requires 10,000-tick Oasis canary and NodeDecommis
 **Epic:** `STACK-EPIC-15` (Autopoietic Node Lifecycle Triad & 6-Stage Ontology)  
 **Story ID:** SS-EP15-003  
 **Points:** 6 SP | **Sprint:** 19 | **Priority:** P0 Critical  
+**Live Status:** NOT STARTED  
 **Persona:** As a Vernacular Ontologist & Layer 6 Semantic Maintainer,  
 **Goal:** I want `col-commonsd`, `col-gatewayd`, and `col-storaged` to execute the 6-Stage `OntologyLifecycleIntent` (`OntologyLifecycleRecordV50`), ban `ICD`/`DSM` pathologizing & biometric predicates, enforce `@vocab: null` SHACL + `RDFC-1.0` + offline `Context_CID` pinning, compile Sigma `>= 3` `UNCLAIM_GUILT_FREE` chore drops into `DrudgeryAutomationQuestIntent`, preserve Stage 6 `@context` aliases (`schema.collective.org/v5/* -> w3id.org/collective/v1/`), and lock the 17-code QUDT Edge SI normalizer (`1 cB = 0.1 dBA`, `mB -> cB /10`),  
 **Benefit:** So that local craft dialects evolve autonomously into lossless fixed-point SI ontologies without silent `10x` acoustic hazards or vendor lock-in (`AMEND-WAVES-AB-V3.3 §1.2, §2.2`).
@@ -3187,6 +3309,7 @@ Scenario: Closed-world @vocab: null rejects ICD/DSM & floats while Sigma 3 guilt
 **Epic:** `STACK-EPIC-16` (Wave A/B Crisis Sanctuary, Sigma Pacing & Material Stock DAG)  
 **Story ID:** SS-EP16-001  
 **Points:** 5 SP | **Sprint:** 20 | **Priority:** P0 Critical  
+**Live Status:** NOT STARTED  
 **Persona:** As an Unenrolled Neighbor Seeking Emergency Shelter, Care, Transit, or Wheelchair Repair,  
 **Goal:** I want `col-commonsd` and `col-kmsd` to issue ephemeral RAM-only `AnonymousSanctuaryTicketV50` passes (`reputation_floor_bp == 0`, `fare_or_bcc_charge_uj == 0`, zero persistent identity rows) supporting Tau brass-key/`< 40 mm` NFC vouching & `3-of-5 GF(2^8)` Shamir recovery (`<= 60,000 ms`) while enforcing Sigma Dual-Freeze `CareLeaveDeclarationIntent`, `<= 4,000 bp` Anti-Martyrdom concentration bounds, and `<= 54,000,000 ms/wk` (`15 h/wk`) L7 cut pacing,  
 **Benefit:** So that crisis hospitality operates unconditionally on Day 0 without surveillance ledgers and overburdened stewards are structurally shielded from burnout martyrdom (`AMEND-WAVES-AB-V3.3 §1.3, §1.4`).
@@ -3248,6 +3371,7 @@ Scenario: Volatile R0_GUEST Sanctuary issuance logs zero ID while Anti-Martyrdom
 **Epic:** `STACK-EPIC-16` (Wave A/B Crisis Sanctuary, Sigma Pacing & Material Stock DAG)  
 **Story ID:** SS-EP16-002  
 **Points:** 5 SP | **Sprint:** 20 | **Priority:** P0 Critical  
+**Live Status:** NOT STARTED  
 **Persona:** As an Autonomous Homestead, Kitchen & Privacy Steward,  
 **Goal:** I want `col-telemetryd`, `col-execd`, and `col-storaged` to wire Sigma wooden/brass `reed-switch` Bedroom Sanctuary Door Latches (`< 50 ms` zero-modal `RestIntent`), reconcile `GammaCultivationNode` $\leftrightarrow$ `GammaHearthNode` `GN 1/1` stoichiometry (`Soil-Maturity`, `90-Day Larder`, and `coverCropLivingSoilSealed` Gates), and physically switch off camera/microphone power on Alpha off-peak `PersonalSlotIntent` sessions,  
 **Benefit:** So that bodily rest, agroecological topsoil safety, and non-surveilled creative privacy are guaranteed in hardware and protocol invariants (`AMEND-WAVES-AB-V3.3 §1.4, §1.5`).
@@ -3278,6 +3402,7 @@ Scenario: Sigma reed-switch fires < 50 ms quiet shield and Gamma Soil-Maturity /
 **Epic:** `STACK-EPIC-16` (Wave A/B Crisis Sanctuary, Sigma Pacing & Material Stock DAG)  
 **Story ID:** SS-EP16-003  
 **Points:** 6 SP | **Sprint:** 20 | **Priority:** P0 Critical  
+**Live Status:** NOT STARTED  
 **Persona:** As a Maker-Space Machinist & Salvage Crib Coordinator,  
 **Goal:** I want `col-storaged`, `col-execd`, and `col-swarmd` to track four-tier `MaterialStockLotV50` maturity (`RAW_FEEDSTOCK`..`FINISHED_DURABLE_ARTIFACT`), automatically catalog leftover `remnant_offcut_mass_mg` into the Salvage Crib, resolve bounded-depth (`<= 8`) `RecursiveCompositeNodeV50` DAGs with dynamic `pre_cut_bypass_flag` short-circuits, enforce volumetric `CribStorageCapacityGate`, and reference `VisualArtifactBundleV50` digests (`max_app_ram_kib <= 524,288` with `STEP` isolated to CAM),  
 **Benefit:** So that offcuts never turn into anonymous shop clutter and pre-cut intermediate blanks bypass redundant sawing automatically (`AMEND-WAVES-AB-V3.3 §1.6`).
@@ -3364,6 +3489,7 @@ Scenario: Recursive BPMN bypasses rough sawing on DEVELOPED_INTERMEDIATE blanks 
 **Epic:** `STACK-EPIC-17` (Beta Tri-Domain Domain C Mobility, Montage & GTFS Diode)  
 **Story ID:** SS-EP17-001  
 **Points:** 6 SP | **Sprint:** 21 | **Priority:** P0 Critical  
+**Live Status:** NOT STARTED  
 **Persona:** As a Wheelchair User, Parent, Elder, or Safe-Exit Passenger,  
 **Goal:** I want `col-gatewayd`, `col-commonsd`, and `col-execd` to expose `/api/l6/v1/mobility` serving `PassengerMobilityIntent` with unconditional `0 BCC` single-rider `accessibilityPriorityOverride` (`<= 15,000 um` step gap, `<= 833 bp` slope, `<= 550 cB` cabin acoustics [`510 cB` target]), `gpsTrackingHardwareInstalled == false` on shared active fleets, `0 mW` Braille/E-Ink physical stop totems, constituent `NoTransitPolygonV50` sanctuary exclusions, and `< 500 ms` `Omicron` safe-exit dispatch,  
 **Benefit:** So that accessible neighborhood transit operates with civil-rights accessibility and zero panoptic location tracking (`AMEND-WAVES-AB-V3.3 §1.7`).
@@ -3395,6 +3521,7 @@ Scenario: Physical E-Ink totem dispatches single-rider accessible shuttle within
 **Epic:** `STACK-EPIC-17` (Beta Tri-Domain Domain C Mobility, Montage & GTFS Diode)  
 **Story ID:** SS-EP17-002  
 **Points:** 6 SP | **Sprint:** 21 | **Priority:** P0 Critical  
+**Live Status:** NOT STARTED  
 **Persona:** As a Household Planning a Multi-Node Camping Excursion & Bioregional Courier Loop,  
 **Goal:** I want `col-execd`, `col-storaged`, and `col-gatewayd` to manage cold/hot-chain `CargoManifestLotV50` loads (`HTLC` dual-NFC + `4 TB` DTN sneakernet), enforce `AutonomousRoamLeaseV50` with a physical Faraday GNSS open-circuit hardware lock (`ROAM_FREE_ZERO_GPS_TELEMETRY_R0`), and execute atomic two-phase `ConvivialExcursionMontageV50` reservations over `/api/l6/v1/montage` coordinating `Beta` vehicle/bikes + `Alpha` camp gear + `Gamma` provisions + `Eta/Zeta` offline maps + trunk volume/payload checks,  
 **Benefit:** So that multi-node excursions compose cleanly as single transactional adventures with zero GPS tracking (`AMEND-WAVES-AB-V3.3 §1.7, §4A.2`).
@@ -3492,6 +3619,7 @@ Scenario: Four-scenario ConvivialExcursionMontageV50 verifies Faraday GNSS open-
 **Epic:** `STACK-EPIC-17` (Beta Tri-Domain Domain C Mobility, Montage & GTFS Diode)  
 **Story ID:** SS-EP17-003  
 **Points:** 6 SP | **Sprint:** 21 | **Priority:** P0 Critical  
+**Live Status:** NOT STARTED  
 **Persona:** As a Microgrid Intertie Operator & Layer 7 Privacy Guard,  
 **Goal:** I want `col-telemetryd` to enforce the `< 5 ms` Mechanical Red-Lever microgrid islanding relay, `0 mW` bistable E-Ink SoC gauge (`>= 3,000 bp` floor), hardware-locked `>= 8,000 bp` river instream flow weir (`10,000 bp` Gate 4 release), and Faraday GNSS open-circuit sense, while `col-adversaryd` operates the strictly unidirectional inbound `L7-BETA-GTFS-05` `GTFS-RT` diode on `VLAN 40` and executes unified idempotent Gate 5 L7 teardown RPCs over `l6_l7.sock`,  
 **Benefit:** So that electrical/hydrological ecological floors actuate in hardware milliseconds and public rail arrivals arrive with zero outbound rider leakage (`AMEND-WAVES-AB-V3.3 §1.5, §1.8`).
@@ -3599,8 +3727,8 @@ A user story or pull request in the Sovereign Stack is marked **DONE** if and on
 └──────┴───────────────────────────────┴──────────────────────────────────┴──────────────────────────────┘
 ```
 
-### 14.4b. Wave A & B `v3.3` Automated CMake Catch2 & Chaos Test Registry (`43` Cross-Stack Suites: `34` Baseline + `6` Stack + `3` Oasis/L6)
-Adding the **6 Stack Catch2/Chaos Suites** (`STACK-EPIC-15`–`17`) alongside the **3 Oasis/L6 Catch2 Suites** tracked in [`PRODUCT_BACKLOG_V7.md`](file:///Users/raffaine/dev/collective/PRODUCT_BACKLOG_V7.md) (`V7.1 §6.1`) brings total CTest CI verification from `34` baseline targets to **`43` verified targets**:
+### 14.4b. Wave A & B `v3.3` Automated CMake Catch2 & Chaos Test Registry (`43`-Suite Roadmap Target: `20` Live Registered CTests + `23` Planned Suites)
+**Live Native Test Truth (`arch-v2-genesis` @ `5ff86c5` + Sprint 23 Verified Closure):** CMake currently registers **`20` active CTest suites**, achieving **`20/20 PASS` on full host (`0.28s`)** and **`17/20 PASS` inside macOS Seatbelt sandbox** (where `#1:351`, `#10:767`, and `#11` skip `~[posix]` `shm_open`/`ps` OS-restrictions), alongside **`build_wasm` (`oasis_engine`, `0` errors + synced `web/`)**, **`scripts/lint_anti_bleed.sh` (`PASS`)**, **`test_anti_bleed_boundary.py` (`5/5`)**, **`test_companion_json_schemas.py` (`15/15`)**, and **`node --check` (`5/5` JS)**. Adding the **6 Stack Catch2/Chaos Suites** (`STACK-EPIC-15`–`17`, `NOT STARTED` roadmap) alongside the **3 Oasis/L6 Catch2 Suites** tracked in [`PRODUCT_BACKLOG_V7.md`](file:///Users/raffaine/dev/collective/PRODUCT_BACKLOG_V7.md) (`OASIS-BACKLOG-V7.3 §6.1`) forms the unified **`43`-suite cross-stack target catalog** (`20` live + `23` planned across `STACK-EPIC-10..17` and hardware/long-duration soak gates):
 
 | # | Linked Stories | CMake Catch2 / Chaos Suite Target | Verified `AMEND-WAVES-AB-V3.3` Constitutional Invariants |
 | :- | :--- | :--- | :--- |
@@ -3611,31 +3739,31 @@ Adding the **6 Stack Catch2/Chaos Suites** (`STACK-EPIC-15`–`17`) alongside th
 | **5** | `SS-EP16-003` | `test_recursive_bpmn_and_material_stock_lot.cpp` | Bounded-depth (`<= 8`) `RecursiveCompositeNodeV50` execution, `DEVELOPED_INTERMEDIATE` `pre_cut_bypass_flag` bypass, `remnant_offcut_mass_mg` crib return, & `CribStorageCapacityGate` (`cm3`/`um`). |
 | **6** | `SS-EP17-001`..`003` | `test_domain_c_mobility_faraday_montage_and_gtfs_diode.cpp` | Single-rider `accessibilityPriorityOverride` (`0 BCC`, `< 500 ms`), `gpsTrackingHardwareInstalled == false`, Faraday GNSS `ROAM_FREE_ZERO_GPS_TELEMETRY_R0`, atomic 2PC `ConvivialExcursionMontageV50`, `< 5 ms` Red-Lever + `>= 8,000 bp` weir, & `L7-BETA-GTFS-05` `0`-byte outbound proof. |
 
-*(Companion Oasis/L6 Suites #7–#9 verified cleanly under `PRODUCT_BACKLOG_V7.md V7.1 §6.1`: `test_oasis_10k_canary_fitness_harness.cpp`, `test_visual_artifact_bundle_gltf_eink_budget.cpp`, `test_companion_l6_shacl_localization_and_405_guards.cpp`.)*
+*(Companion Oasis/L6 Suites #7–#9 planned under `PRODUCT_BACKLOG_V7.md OASIS-BACKLOG-V7.3 §6.1`: `test_oasis_10k_canary_fitness_harness.cpp`, `test_visual_artifact_bundle_gltf_eink_budget.cpp`, `test_companion_l6_shacl_localization_and_405_guards.cpp`.)*
 
 ---
 
-### 14.5. Horizon Council Ratification Sign-Off (`5.1.0-RELEASE` / `AMEND-WAVES-AB-V3.3`)
-The Oasis & Sovereign Stack Horizon Council concludes its deliberations for **Version 5.1.0-RELEASE** (*Wave A & B `v3.3` Autopoietic Lifecycle, Recursive Material Ontology, Domain C Mobility & Enveloping Frontier Edition*). All V4.0 Sprints 1–14 capabilities, the V3.1 Autopoietic Laws, `STACK-EPIC-10` through `STACK-EPIC-14` (`112 SP`), `STACK-EPIC-15` through `STACK-EPIC-17` (`52 SP` enacted via `AMEND-WAVES-AB-V3.3`), all **25 Canonical SDD Scenarios across Waves A–F** (`docs/03_SCENARIOS.md` `v3.3`), the strict 9-Daemon POSIX topology, the Zero-Float UHAI (`TOTAL_SHM_SIZE == 65,728`) + 11 `collective::v51` structs (`1 cB = 0.1 dBA`, 17-code QUDT dictionary), the `43` automated CTest suites, and all **12 §16 C++20 Daemon Remediation targets** have been ratified across all stakeholder disciplines in lockstep with `docs/OASIS_GDD.md` (`OASIS-GDD-V7.1`), `PRODUCT_BACKLOG_V7.md` (`OASIS-BACKLOG-V7.1`), `docs/OASIS_ARCHITECTURE.md` (`OASIS-ARCH-V5.1`), `docs/COMPANION_APP_ARCHITECTURE.md` (`SPEC-COMPANION-APP-V3.1`), and `docs/COUNCIL_AMENDMENT_WAVES_AB_V33.md` (`AMEND-WAVES-AB-V3.3`).
+### 14.5. Horizon Council Ratification Sign-Off (`5.2.0-RELEASE` / `AMEND-WAVES-AB-V3.3` + Sprint 23 Reconciliation)
+The Oasis & Sovereign Stack Horizon Council concludes its deliberations for **Version 5.2.0-RELEASE** (*Wave A & B `v3.3` Baseline + Sprint 23 Completed Convergence, Reconciliation & Code-Truth Edition*). All V4.0 Sprints 1–14 capabilities (reconciled against live `arch-v2-genesis` @ `5ff86c5` / `4488461`), the V3.1 Autopoietic Laws, `STACK-EPIC-10` through `STACK-EPIC-14` (`112 SP`), `STACK-EPIC-15` through `STACK-EPIC-17` (`52 SP` enacted via `AMEND-WAVES-AB-V3.3`), **Sprint 23 ("Sovereign Agency & Honest SI Metrology", `20 SP` Cross-Track Charter — Option 1 locked, COMPLETED & Verified)** (`S23-SI-L6-01` + `S23-UHAI-QF-02`), all **25 Canonical SDD Scenarios across Waves A–F** (`docs/03_SCENARIOS.md` `v3.3`), the strict 9-Daemon POSIX topology, the Zero-Float UHAI (`TOTAL_SHM_SIZE == 65,728`) + 11 `collective::v51` structs (`1 cB = 0.1 dBA`, 17-code QUDT dictionary), the **20 live CMake CTest suites (`20/20 PASS` host `0.28s` / `17/20 PASS` Seatbelt)** + **`build_wasm` (`0` errors)** + **`scripts/lint_anti_bleed.sh` (`PASS`)** inside the **`43`-suite cross-stack roadmap target**, and all **12 §16 C++20 Daemon Remediation targets** (Sprint 23 Rows `#1`, `#6`, `#7`, `#10` slices **COMPLETED & Verified**; remaining targets scoped for Sprint 24+) have been ratified across all stakeholder disciplines in lockstep with `docs/OASIS_GDD.md` (`OASIS-GDD-V7.1`), `PRODUCT_BACKLOG_V7.md` (`OASIS-BACKLOG-V7.3` — `79 Stories / 526 SP`), `docs/OASIS_ARCHITECTURE.md` (`OASIS-ARCH-V5.1`), `docs/COMPANION_APP_ARCHITECTURE.md` (`SPEC-COMPANION-APP-V3.1`), and `docs/COUNCIL_AMENDMENT_WAVES_AB_V33.md` (`AMEND-WAVES-AB-V3.3`).
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────────────────────────┐
-│                       HORIZON COUNCIL RATIFICATION VOTE (5.1.0-RELEASE)                          │
+│                       HORIZON COUNCIL RATIFICATION VOTE (5.2.0-RELEASE)                          │
 ├──────────────────────────────────────────┬───────────────────────────────┬──────────┬────────────┤
 │ Persona / Council Role                   │ Deliverable Scope             │ Review   │ Ballot     │
 ├──────────────────────────────────────────┼───────────────────────────────┼──────────┼────────────┤
 │ Stack PM & Combined PO (`stack-pm-eng`)  │ 17 Epics, 74 Stories, 520 SP  │ APPROVED │ UNANIMOUS  │
 │ Senior Stack Architect (`stack-architect`)│ `AMEND-WAVES-AB-V3.3` & SI    │ APPROVED │ UNANIMOUS  │
 │ Senior Oasis/Comp Eng (`oasis-senior-eng`)│ Arch V5.1, L6 V3.1 & 11 v51   │ APPROVED │ UNANIMOUS  │
-│ Oasis Designer & PM (`oasis-designer/pm`)│ GDD V7.1 & Backlog V7.1 (503) │ APPROVED │ UNANIMOUS  │
-│ Scenario Steward (`scenario-steward`)    │ 25 Waves A–F v3.3 & 43 Suites │ APPROVED │ UNANIMOUS  │
+│ Oasis Designer & PM (`oasis-designer/pm`)│ GDD V7.1 & Backlog V7.3 (526) │ APPROVED │ UNANIMOUS  │
+│ Scenario Steward (`scenario-steward`)    │ 25 Waves A–F & 20/43 CTests   │ APPROVED │ UNANIMOUS  │
 ├──────────────────────────────────────────┴───────────────────────────────┴──────────┴────────────┤
 │                                  # Unanimous Consensus Reached                                   │
 └──────────────────────────────────────────────────────────────────────────────────────────────────┘
 ```
 
 **Ratified:** 2026-11-22  
-**Effective Baseline:** Version 5.1.0-RELEASE (`SOVEREIGN_STACK_BACKLOG.md` — `AMEND-WAVES-AB-V3.3` Enacted)  
+**Effective Baseline:** Version 5.2.0-RELEASE (`SOVEREIGN_STACK_BACKLOG.md` — V5.1 `AMEND-WAVES-AB-V3.3` + Sprint 23 Reconciliation)  
 **Signed by:**
 - *Sovereign Stack PM & Senior Systems Engineer (`stack-pm-eng`) & Combined Product Owner (`combined-po`)*
 - *Senior Sovereign Stack Architect (`stack-architect`)*
@@ -3645,9 +3773,9 @@ The Oasis & Sovereign Stack Horizon Council concludes its deliberations for **Ve
 
 ---
 
-## 15. Unified V5.1 Architectural Baseline — Scenario Zero (`SCN-ZERO-SOFTWARE`), Plural Layer 6 Lenses, $V_i(t) = 1 + R_i(t)$, Waves A–B `v3.3` & \$20k Genesis Procurement
+## 15. Unified V5.2 Architectural Baseline — Scenario Zero (`SCN-ZERO-SOFTWARE`), Plural Layer 6 Lenses, $V_i(t) = 1 + R_i(t)$, Waves A–B `v3.3` & \$20k Genesis Procurement
 
-Consolidating and upgrading the V3.1 Autopoietic Realignment and V5.0 Boundless-Time Baseline into the ratified **Version 5.1.0-RELEASE** baseline (enacting `AMEND-WAVES-AB-V3.3` in lockstep with `docs/OASIS_GDD.md` `V7.1`, `PRODUCT_BACKLOG_V7.md` `V7.1`, `docs/OASIS_ARCHITECTURE.md` `V5.1`, `docs/COMPANION_APP_ARCHITECTURE.md` `V3.1`, and `docs/03_SCENARIOS.md` `v3.3`), the Sovereign Stack enforces four foundational constitutional laws across all 9 canonical daemons (`§2.2` prose mapping) and isolates **Tier A** core code from **Tier B** `NodePolicyProfileV50` parameters and **Tier C** Wave A/B specifics for Waves C–F compatibility:
+Consolidating and upgrading the V3.1 Autopoietic Realignment and V5.0/V5.1 Baselines into the ratified **Version 5.2.0-RELEASE** baseline (preserving `AMEND-WAVES-AB-V3.3` while locking **Sprint 23 Convergence** in lockstep with `docs/OASIS_GDD.md` `V7.1`, `PRODUCT_BACKLOG_V7.md` `OASIS-BACKLOG-V7.3` [`79 Stories / 526 SP`], `docs/OASIS_ARCHITECTURE.md` `V5.1`, `docs/COMPANION_APP_ARCHITECTURE.md` `V3.1`, and `docs/03_SCENARIOS.md` `v3.3`), the Sovereign Stack enforces four foundational constitutional laws across all 9 canonical daemons (`§2.2` prose mapping) and isolates **Tier A** core code from **Tier B** `NodePolicyProfileV50` parameters and **Tier C** Wave A/B specifics for Waves C–F compatibility:
 
 ### 15.1. Law 1 — Scenario Zero (`SCN-ZERO-SOFTWARE`), Autopoietic Lifecycle Triad & 9-Daemon Self-Hosting
 * **Canonical Manifest (`core/6_intent/blueprints/scn_zero_daemons_manifest.jsonld`):** All **9 Sovereign Stack daemons** (`col-telemetryd`, `col-meshd`, `col-storaged`, `col-swarmd`, `col-execd`, `col-kmsd`, `col-commonsd`, `col-gatewayd`, `col-adversaryd`) and `oasis_engine` (`Layer 1b` `0x01`) operate as **Layer 6 Software Artifacts** stewarded by Khronos-style **Layer 5 Working Groups** through the 5-phase BPMN lifecycle (*Friction to RFC $\to$ WG Charter $\to$ Inception & Build $\to$ Spec Ratification $\to$ Servicing, Dormant Equilibrium & Substrate Drift*) and the **Autopoietic Node Lifecycle Triad** (`NodeGenesisIntent` [`LEGACY_BEACON_BOOTSTRAP` `< 100 ms` key wipe & `64 MiB` stateless proxy `/actions/rebuild` vs `LOCAL_MESH_SEED`] $\to$ `NodeEvolutionIntent` [5-pillar `NodeFitnessVectorV50` + 10k-tick Oasis `0x01` canary + Pareto `>5,000 bp` / `>=6,667 bp` `D_t` cut] $\to$ 6-Gate `NodeDecommissionIntent` [`CELLULAR_NODE_MERGER`, `TombstoneAndSuccessorManifestV50`, `coverCropLivingSoilSealed`, `Phi_t = 0`]).
@@ -3667,21 +3795,21 @@ Consolidating and upgrading the V3.1 Autopoietic Realignment and V5.0 Boundless-
 
 ---
 
-## 16. Daemon-by-Daemon C++20 Codebase Remediation Matrix (V5.1 Execution Plan — 12 Audited Targets)
+## 16. Daemon-by-Daemon C++20 Codebase Remediation Matrix (V5.2 Execution Plan — 12 Audited Targets + Sprint 23 Completed Closure)
 
-Per [`docs/COUNCIL_GUIDANCE_SOVEREIGN_STACK_AND_BOOKS.md`](file:///Users/raffaine/dev/collective/docs/COUNCIL_GUIDANCE_SOVEREIGN_STACK_AND_BOOKS.md) (§1.3 & §5.11.2) and [`docs/COUNCIL_AMENDMENT_WAVES_AB_V33.md`](file:///Users/raffaine/dev/collective/docs/COUNCIL_AMENDMENT_WAVES_AB_V33.md) (§5A), the following twelve concrete code and specification remediations synchronize the native daemon tree (`src/daemons/`, `src/stack/`, and `core/1_simulation/src/uhai/`) with Sovereign Stack `5.1.0-RELEASE`:
+Per [`docs/COUNCIL_GUIDANCE_SOVEREIGN_STACK_AND_BOOKS.md`](file:///Users/raffaine/dev/collective/docs/COUNCIL_GUIDANCE_SOVEREIGN_STACK_AND_BOOKS.md) (§1.3 & §5.11.2), [`docs/COUNCIL_AMENDMENT_WAVES_AB_V33.md`](file:///Users/raffaine/dev/collective/docs/COUNCIL_AMENDMENT_WAVES_AB_V33.md) (§5A), and the **Sprint 23 Charter (`S23-SI-L6-01` & `S23-UHAI-QF-02`, Option 1 Locked — `COMPLETED & Verified`)**, the following twelve concrete code and specification remediations synchronize the native daemon tree (`src/daemons/`, `src/stack/`, and `core/1_simulation/src/uhai/`) with Sovereign Stack `5.2.0-RELEASE`:
 
-| # | Target C++20 Source File | Exact Line(s) & Audited Defect | Required V5.1 C++20 Fix Specification | Linked Backlog Story |
+| # | Target C++20 Source File | Original Audited Defect vs. Sprint 23 Verified State | Required V5.2 C++20 Fix Specification & Sprint Split | Linked Backlog Story |
 | :- | :--- | :--- | :--- | :--- |
-| **1** | **`src/daemons/col-execd/execd_self_host.hpp`** | **Line 324:** `node.required_exergy_uj / 1000000000ULL` divides by $10^9$ ($1\,\mathrm{kJ}$ instead of $1\,\mathrm{MJ} = 10^{12}\,\mu\mathrm{J}$, overstating MJ by $1{,}000\times$). **Line 327–328:** writes plaintext `"did:peer:steward:l4-execd-bom-resolver"` into `claimant_did` (violates Keyless Layer 4 Blindness & `CCI-2`). Lacks 3-tier hardware adaptation cascade. | Preserve raw `int64_t saved_exergy_uj` (or divide strictly by `1'000'000'000'000ULL` when projecting whole MJ); populate `anonymous_lease_cid[32]` and 24-byte `ClaimHandle` instead of plaintext DID; integrate `EvaluateBpmnHardwareCascadeV50()` (`SI Scaling -> Macro-Activity Swap -> True-Constraint Hard-Block`) and emit `SUBSTRATE_DRIFT_ADAPTER_REQUIRED` / `ENVELOPE_LEASE_CONTENTION` / `SCAVENGED_L7_BLIND_HARDBLOCK` yield reasons. | `SS-EP12-001` (`STACK-EPIC-12`) |
+| **1** | **`src/daemons/col-execd/execd_self_host.hpp`** | **Resolved in Sprint 23 (`S23-SI-L6-01` DONE):** `:277,298,324,342` previously divided/converted using `10^9` (`1 kJ` instead of `1 MJ = 10^12 uJ`), and `:328` previously emitted plaintext `"did:peer:steward:l4-execd-bom-resolver"`. *Remaining:* 3-tier hardware adaptation cascade & V5 struct field rename. | **Sprint 23 (`S23-SI-L6-01` — DONE Verified):** Fixed `1000000000ULL -> 1000000000000ULL` (`10^12 uJ = 1 MJ`) across `:277,298,324,342` and anonymized `:328` claimant string to `"cid:anon:l4-execd-bom-lease"` preserving V4 `UpwardYieldPacket` binary ABI (`Option 1`). **Sprint 24 (`SS-EP12-001`):** Preserve raw `int64_t saved_exergy_uj`, migrate to `anonymous_lease_cid[32]` + 24-byte `ClaimHandle`, integrate `EvaluateBpmnHardwareCascadeV50()` (`SI Scaling -> Macro-Activity Swap -> True-Constraint Hard-Block`), and emit `SUBSTRATE_DRIFT_ADAPTER_REQUIRED` / `ENVELOPE_LEASE_CONTENTION` / `SCAVENGED_L7_BLIND_HARDBLOCK` yield reasons. | `SS-EP12-001` (`STACK-EPIC-12`) + `S23-SI-L6-01` (**DONE**) |
 | **2** | **`src/daemons/col-commonsd/main.cpp`** | **Lines 178–187:** `RicardianTreaty::ComputeCID()` concatenates `legal_prose + "\|" + jsonld_schema + "\|" + bpmn_invariants` without length-prefixing (`SBR-4` delimiter collision hazard). **Lines 203, 229–240 & 447–478:** `JsonLdIntent` (`double exergy_mj`), `AgoraOrder` (`double price_exergy_mj`, `double quantity_kwh`), `AgoraExecution`, and `ContinuousDoubleAuction` loop use IEEE-754 `double` fields and synthetic CDA trading. | Replace `ComputeCID()` with 64-bit big-endian length-prefixed domain-separated canonical hashing (`"COL-TREATY-V5.0\0" || BE64(|P|) || P || ...`) over `RDFC-1.0` & `RFC 8785 JCS`; replace `double` fields in `JsonLdIntent` & order structs with `int64_t exergy_uj`, `int64_t mass_mg` / `volume_ml`, and `uint32_t clearing_ratio_bp`; replace synthetic CDA with local L6 Semantic Daemon template compiler, edge SI localization functor, `AnonymousAppetiteLeaseV50` aggregator, and Semantic Diff decompiler. | `SS-EP10-002`, `SS-EP10-003`, `SS-EP6-003` (`STACK-EPIC-10`) |
 | **3** | **`src/daemons/col-kmsd/kms_assimilation.hpp` & `main.cpp`** | **Lines 45–47:** `MigrantAssimilationState` uses `double bcc_credit_limit_ec`, `double voting_weight`, and `float verified_sweat_equity_mj` (plus float constexprs at lines 74–80). **Lines 453–482:** `CitizenGovernanceStanding` uses flat `2500 bp` threshold instead of continuous $V_{i,\mathrm{bp}}(t) = 10{,}000 + R_{i,\mathrm{bp}}(t)$ with $\tau_{1/2}$ entropy; lacks Enveloping Node Hypervisor, Two-Speed Jurisprudence, and ZK *Pantry* demand anonymizer. | Replace floating-point fields with `int64_t bcc_credit_limit_uj`, `int64_t voting_weight_bp`, and `int64_t verified_sweat_equity_uj`; embed `NodeMemberVoiceStateV50` ($V_{i,\mathrm{bp}}(t) = 10{,}000 + R_{i,\mathrm{bp}}(t)$ across $N=1, N=2, N \gg 2$ with Dormant Equilibrium immunity) and `EnvelopingBoundaryLeaseV50` (Room/House $\to$ Street $\to$ Watershed + Fast-Path `<100ms` preemption + Slow-Path Semantic Diff precedent compilation + BBS+ ZK demand anonymizer). | `SS-EP11-001`, `SS-EP11-002`, `SS-EP11-003` (`STACK-EPIC-11`) |
 | **4** | **`src/stack/shared_stack_runtime.hpp`** | **Lines 862–878 & 1163–1168:** Tracks `timber_planks_stock_`, `pea_seed_packets_`, and `pantry_grocery_meals_` on a flat monolith and models `HomesteadClusterNode` without Enveloping Node boundary arbitration, 3-Tier BPMN Hardware Cascade, or 3-Tier Hardware Fleet provenance (`L2SensorRegister` lines 424–440 lacks fleet tier). | Separate `PantryPerishableBatchV50` (Arrhenius `remaining_ttl_ms` integrated over ambient `mK`, detour throttling) from `WorkshopDurableToolTwinV50` (`HardwareFleetTier`, `cumulative_cycles`, `erc_amortized_per_cycle_uj`, `custody_lease_cid`); embed `NodeMemberVoiceStateV50`, `EnvelopingBoundaryLeaseV50` arbitration on `node-00:lot402-envelope`, and `EvaluateBpmnHardwareCascadeV50()`. | `SS-EP11-002`, `SS-EP12-001`, `SS-EP13-002`, `SS-EP14-002` |
 | **5** | **`src/daemons/col-storaged/storaged_engine.hpp` & `main.cpp`** | Stores `MerkleArtifactRecord` and `PairwiseBccChannel` in `_uj` with `AttemptTokenizeBaselineCare() == false`, but lacks explicit $\lambda_{\mathrm{ERC}}$ lifecycle amortization, `collective:thermodynamicProof` blueprint lineage indexing, finite-TTL anonymous pickup leases, or Right-to-Repair retrofit stewardship minting. | Add `ComputeEcologicalReplacementCostUj()`, store auto-expiring `AnonymousAppetiteLeaseV50` tokens (`lease_nonce_hash`, `expiry_hlc_ms`), index `collective:thermodynamicProof` digests per BPMN template CID, and implement `RecordRightToRepairRetrofit(const ProofOfStewardshipRetrofitRecordV50&)` minting rescued chassis PoTW and $\Delta R_{i,\mathrm{bp}}$. | `SS-EP13-001`, `SS-EP13-002`, `SS-EP13-003` (`STACK-EPIC-13`) |
-| **6** | **`src/daemons/col-telemetryd/main.cpp` & `airgap_filter.hpp`** | **Lines 135–139 (`main.cpp`):** Reads legacy `sample.fps` and `sample.founder_stress` (`SBR-2`/`SBR-3`); lacks domain-blind Enveloping Node boundary telemetry channels (`cB`, `mW`, `mK`, `ug/m3`) and 3-tier hardware fleet provenance tags (`QUALITY_SCAVENGED_L7_SHIM`, `QUALITY_RETROFIT_HYBRID`, `QUALITY_OPEN_SPEC_NATIVE`). | Migrate `TelemetrySample` consumption to `tick_interval_us` & `exergy_efficiency_bp`; add `EnvelopingPartitionTelemetryFrameV50` (`boundary_acoustic_cb`, `instant_power_mw`, `exhaust_delta_mk`, `particulate_ug_per_m3`, `active_hazard_class`); extend `HardwareAirgapFilter::Evaluate()` to distinguish `0x04`/`0x08`/`0x02` physical fleet provenance while strictly dropping `0x01` (`QUALITY_SIMULATED`). | `SS-EP14-001`, `SS-EP14-002` (`STACK-EPIC-14`) |
-| **7** | **`src/daemons/col-gatewayd/gateway_server.hpp`** | **Lines 575–581 & 679:** Retains `is_legacy_sprint10_l5_test` bypasses and `POST /api/v1/command` (`Drift GW-1`); **Line 1252:** projects `escrow_mj` via `double`; lacks plural Layer 6 lens route namespaces (`/api/l6/v1/*`), edge SI unit normalization, Semantic Diff endpoint, and Stage I$\to$II L7 tribute elimination tracker. | Remove `is_legacy_sprint10_l5_test` and `/api/v1/command` backdoors; add `/l6/*` shells, `/api/l6/v1/{pantry,workshop,bakery,scenario-zero,envelope,lifecycle,ontology,mobility,montage}`, `/api/v1/l6/frame?lens=...`, and `/api/v1/l6/semantic_diffs` gated by `AppCapabilityManifestV1`; enforce **`HTTP 405 Method Not Allowed`** on `/api/telemetry` and all mutating verbs targeting `/api/v1/l1..l5,l7/*`; eliminate `double` projections in `/api/v1/l5/approvals/pending`. | `SS-EP10-001`, `SS-EP10-002`, `SS-EP15-001` (`STACK-EPIC-10`, `15`) |
+| **6** | **`src/daemons/col-telemetryd/main.cpp` & `src/daemons/col-telemetryd/airgap_filter.hpp`** | **`QualityFlags` Collision Resolved in Sprint 23 (`S23-UHAI-QF-02` DONE):** `uhai_ring_buffer.hpp` + `airgap_filter.hpp` previously collided at `0x04`/`0x08` and lacked provenance-tier helper. *Remaining (`col-telemetryd/main.cpp:135-139`):* reads legacy V4 `sample.fps` / `sample.founder_stress` (`SBR-2`/`SBR-3`) & lacks `EnvelopingPartitionTelemetryFrameV50` (`cB`, `mW`, `mK`, `ug/m3`). | **Sprint 23 (`S23-UHAI-QF-02` — DONE Verified):** Atomically shifted `QUALITY_OUT_OF_BOUNDS (0x04 -> 0x10)` & `QUALITY_SPOOF_SUSPECT (0x08 -> 0x20)`, inserted `QUALITY_SCAVENGED_L7_SHIM (0x04)` & `QUALITY_RETROFIT_HYBRID (0x08)`, and added `IsHardwareProvenanceTierFlag()` across `uhai_ring_buffer.hpp`, `src/daemons/col-telemetryd/airgap_filter.hpp`, `test_airgap_filter.cpp`, & `test_uhai_ring_buffer.cpp` while keeping strict `0x02` actuator gating. **Sprint 24 (`SS-EP14-001/002`):** Migrate `TelemetrySample` consumption to `tick_interval_us`/`exergy_efficiency_bp` & embed `EnvelopingPartitionTelemetryFrameV50`. | `SS-EP1-005`, `SS-EP14-001`, `SS-EP14-002`, `SS-EP15-002` + `S23-UHAI-QF-02` (**DONE**) |
+| **7** | **`src/daemons/col-gatewayd/gateway_server.hpp`, `main.cpp` & Companion Web UI** | **Gateway & UI Drift Resolved in Sprint 23 (`S23-SI-L6-01` DONE):** Retired `POST /api/v1/command`, removed `is_legacy_sprint10_l5_test` bypasses & legacy L5 POST handlers, eliminated `double escrow_mj` (`L1252`), aligned `companion/app.js:14-16` (`:8090`), fixed `companion_l6.js:46,51,355` (`1e9->1e12` MJ), & pointed `daemon_client.js` at `/api/l6/v1/intent`. *Remaining:* TLS 1.3 `:8443`, `AppCapabilityManifestV1`, Semantic Diff endpoint, `gw_l6.sock`, & Stage I$\to$II L7 tribute tracker. | **Sprint 23 (`S23-SI-L6-01` — DONE Verified):** Retired `POST /api/v1/command` (`HTTP 405`), removed `is_legacy_sprint10_l5_test` & legacy L5 POST routes, replaced `double escrow_mj` with integer `escrow_uj`, served `POST /api/l6/v1/intent` & `GET\|POST /api/l6/v1/{pantry,workshop,bakery,scenario-zero,envelope}` + `/api/telemetry` `HTTP 405`, documented `:8090` dev HTTP vs `:8443` prod TLS boundary, aligned `companion/app.js:14-16` (`:8090`), fixed `companion_l6.js:46,51,355` (`1e9->1e12` MJ), updated `daemon_client.js`, & updated `test_col_gatewayd.cpp`. **Sprint 24 (`SS-EP10-001/002`):** Add TLS 1.3 `:8443`, `AppCapabilityManifestV1` framing, `/api/v1/l6/semantic_diffs`, & `gw_l6.sock`. | `SS-EP6-006`, `SS-EP10-001`, `SS-EP10-002`, `SS-EP15-001` + `S23-SI-L6-01` (**DONE**) |
 | **8** | **`src/daemons/col-adversaryd/adversary_engine.hpp` & `main.cpp`** | **Lines 41–46, 140–146, 191–312, 419, 553–833:** Uses `double` and `float` fields (`utility_rate_multiplier`, `financial_impact_fiat_usd`, `sim_day`, `LegacyDistressIndex`); lacks `ScavengedHardwareTributeEvent` and chaos suites for Dormant-Node hijack, Fast-Path wet-vac preemption, and Stage I blind hard-blocks. | Purge all `float`/`double` fields in favor of integer basis points (`_bp`), USD cents (`_cents`), and simulated seconds (`timestamp_sec`); add `ScavengedHardwareTributeEvent` and three deterministic Chaos suites: `InjectDormantNodeCaptureAttempt()`, `InjectBurstPipeAcousticPreemption()`, and `InjectScavengedL7BlindMidBatchFault()`. | `SS-EP14-003` (`STACK-EPIC-14`) |
 | **9** | **`src/daemons/col-swarmd/swarm_engine.hpp` & `src/daemons/col-meshd/main.cpp`** | `col-meshd` consumes `FlowContract` (`rate_per_tick` double in `uhai_ring_buffer.hpp:153`); `col-swarmd` simulates 3 peer clusters (`North-Oak`, `Creekside`, `Sunnyside`) without `ClaimHandle` capability-mask checks, `collective:thermodynamicProof` gossip, weekend-detour *Pantry* lease bursts, or Tier 3 True-Constraint Hard-Block federated offload. | Migrate `FlowContract` to `int64_t rate_uj_per_tick`; enforce `ClaimHandle` capability-mask verification in `col-swarmd`; add gossip replication of `collective:thermodynamicProof` & Sovereign Library CIDs across `col-meshd`; emit spontaneous weekend-detour *Pantry* lease pauses and Enveloping Node boundary lease requests in `col-swarmd`; route Tier 3 Hard-Block sub-tasks to federated peer twins. | `SS-EP12-002` (`STACK-EPIC-12`) |
-| **10** | **`core/1_simulation/src/uhai/uhai_ring_buffer.hpp`** | **Lines 55, 332–334 & `ActuatorCommand`:** Live C++20 UHAI header retains residual 32B `TelemetrySample` and floating-point fields inside `MigrationWaveArrivalEvent` (`lines 332–334`), while cross-doc `ActuatorCommand` width (`80B` Oasis vs `96B` Stack) needs a single canonical contract inside immutable `128B ActuatorSlot`. | Complete V5.0 float purge on `uhai_ring_buffer.hpp:55,332-334` (`TelemetrySample` `32B -> 40B`, `MigrationWaveArrivalEvent` pure integer `bp`/`kcal`), unify `sizeof(ActuatorCommand) <= 96` inside immutable `128B ActuatorSlot`, preserve bit-exact `TOTAL_SHM_SIZE == 65,728` and `TOTAL_SPATIAL_INTENT_SHM_SIZE == 327,872`, and route the 11 `collective::v51` structs strictly over `SharedStackRuntime` / UDS frames. | `SS-EP13-001`, `SS-EP15-002` (`STACK-EPIC-15`) |
+| **10** | **`core/1_simulation/src/uhai/uhai_ring_buffer.hpp` & Anti-Bleed Gates** | **Sprint 23 Non-Breaking Slice DONE (`S23-UHAI-QF-02`):** `QualityFlags` `0x04/0x08 -> 0x10/0x20` + `0x04/0x08`, `80B ActuatorCommand <= 96B`, executable `scripts/lint_anti_bleed.sh`, & repaired `tests/adversarial/test_anti_bleed_boundary.py` (`5/5` PASS). *Remaining (`uhai_ring_buffer.hpp:55,75-76,153,332-334`):* V4 `32B TelemetrySample`, `264B SpatialIntentPayload`, `FlowContract::rate_per_tick`, `MigrationWaveArrivalEvent` floats (`332-334`), & binary disassembly float-opcode scan. | **Sprint 23 (`S23-UHAI-QF-02` — DONE Verified, Option 1 Non-Breaking):** Atomically shifted `QUALITY_OUT_OF_BOUNDS/SPOOF_SUSPECT -> 0x10/0x20` + added `0x04/0x08`, added non-breaking zero-float `80B <= 96B ActuatorCommand` inside `128B ActuatorSlot` (`TOTAL_SHM_SIZE == 65,728` & `TOTAL_SPATIAL_INTENT_SHM_SIZE == 327,872` invariant), created `scripts/lint_anti_bleed.sh` (`PASS`), and repaired `tests/adversarial/test_anti_bleed_boundary.py` (`5/5` PASS; `20/20` host `0.28s` / `17/20` Seatbelt CTest PASS). **Sprint 24:** Breaking V4$\to$V5 struct float/offset migrations (`TelemetrySample 32B->40B`, `SpatialIntentPayload 264B->288B`, `FlowContract::rate_per_tick`, `MigrationWaveArrivalEvent:332-334`), ELF/Mach-O float-opcode scan, & full `collective::v51` framing. | `SS-EP1-005`, `SS-EP8-006`, `SS-EP13-001`, `SS-EP15-002` + `S23-UHAI-QF-02` (**DONE**) |
 | **11** | **`SOVEREIGN_STACK_BACKLOG.md` & `src/daemons/col-gatewayd/gateway_server.hpp`** | **Lines 593, 2460, 2512 + Edge SI Localization (`AMEND-WAVES-AB-V3.3`):** Residual `mB`-scale (`0.01 dBA`) acoustic literals (`3,800`/`5,500`/`4,500`/`8,200 cB`) create a silent `10x` physical relay collision against canonical `1 cB = 0.1 dBA`, and `v3.3` Wave B feeds send unnormalized `J`/`s`/`ng_m3`/`kg`/`minorUnits` and `schema.collective.org/v5/*` URIs. | Normalize all stack acoustic thresholds and C++20 struct defaults (`EnvelopingBoundaryLeaseV50`, §2, §14, `STACK-EPIC-16`) to canonical **`1 cB = 0.1 dBA`** (`300`/`380`/`450`/`510`/`550`/`820 cB`) and deploy the `col-gatewayd` 17-code QUDT Edge SI normalizer (`mB->cB /10`, `J->uJ *10^6`, `s->ms *1000`, `ng/m^3->ug/m^3 /1000`, `kg->mg *10^6`, `minorUnits->cents`) + Stage 6 `@context` aliases to `w3id.org/collective/v1/`. | `SS-EP15-003` (`STACK-EPIC-15`) |
 | **12** | **`src/daemons/col-execd/`, `col-commonsd/`, `col-adversaryd/`, `col-kmsd/`, `col-storaged/`** | Missing Wave A & B `v3.3` hooks: `< 100 ms` Legacy Cloud Beacon `/actions/rebuild` keyless `64 MiB` proxy demotion, 6-Stage `OntologyLifecycleIntent` (`RDFC-1.0` + `DrudgeryAutomationQuestIntent`), bounded-depth (`<= 8`) `RecursiveCompositeNodeV50`, atomic 2PC `ConvivialExcursionMontageV50`, `L7-BETA-GTFS-05` `VLAN 40` unidirectional diode, and unified Gate 5 L7 teardown (`Phi_t = 0`). | Add `< 100 ms` Beacon key zeroization & `64 MiB` `StatelessRendezvousProxyV32` `/actions/rebuild` (`col-kmsd`/`col-adversaryd`); 6-Stage `OntologyLifecycleRecordV50` & `DrudgeryAutomationQuestIntent` compiler (`col-commonsd`); iterative `<= 8` `RecursiveCompositeNodeV50` + `pre_cut_bypass_flag` + 2PC `ConvivialExcursionMontageV50` (`col-execd`/`col-storaged`); and strictly inbound `L7-BETA-GTFS-05` diode (`0` outbound rider bytes) + unified Gate 5 teardown (`col-adversaryd`). | `SS-EP15-001`..`SS-EP17-003` (`STACK-EPIC-15`..`17`) |

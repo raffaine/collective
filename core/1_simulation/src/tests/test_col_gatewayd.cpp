@@ -212,6 +212,7 @@ TEST_CASE("Tier 1: GatewayServer UHAI Parsing & State Mutation Verification", "[
         REQUIRE(res.body.find("\"workflow_token_id\": \"tok_44102\"") != std::string::npos);
         REQUIRE(res.body.find("\"gate_id\": \"Gate_Compost_Aeration\"") != std::string::npos);
         REQUIRE(res.body.find("\"claimant_did\": \"did:mesh:node07:permaculture\"") != std::string::npos);
+        REQUIRE(res.body.find("\"escrow_uj\": 18000000000000") != std::string::npos);
         REQUIRE(res.body.find("\"escrow_mj\": 18.0") != std::string::npos);
     }
 }
@@ -483,29 +484,81 @@ TEST_CASE("Tier 3: Mutating POST Endpoints (Intent U-Turn & Ratifications)", "[t
         REQUIRE(res.body.find("\"order_id\": \"ord_9182\"") != std::string::npos);
     }
 
-    SECTION("POST /api/v1/l5/approvals/:id/resolve resolves upward-yielded task gate") {
-        HttpRequest req;
-        req.method = "POST";
-        req.path = "/api/v1/l5/approvals/y_849201/resolve";
-        req.body = "{\"resolution\": \"RATIFIED_APPROVED\", \"approver_did\": \"did:mesh:node01:steward\"}";
-
-        HttpResponse res = server.HandleRequest(req);
-        REQUIRE(res.status_code == 200);
-        REQUIRE(res.body.find("\"status\": \"RATIFIED_APPROVED\"") != std::string::npos);
-        REQUIRE(res.body.find("\"released_escrow_mj\": 12.5") != std::string::npos);
-        REQUIRE(res.body.find("\"l4_dispatch_confirmed\": true") != std::string::npos);
+    SECTION("Legacy direct L5 POST endpoints and retired /api/v1/command / /api/telemetry return HTTP 405") {
+        for (const std::string& method : {"POST", "PUT", "DELETE", "PATCH"}) {
+            {
+                HttpRequest req{method, "/api/v1/l5/approvals/y_849201/resolve", "", "HTTP/1.1", {},
+                                "{\"resolution\": \"RATIFIED_APPROVED\", \"approver_did\": \"did:mesh:node01:steward\"}"};
+                HttpResponse res = server.HandleRequest(req);
+                REQUIRE(res.status_code == 405);
+                REQUIRE(res.body.find("L5_GOVERNANCE_IS_READ_ONLY") != std::string::npos);
+            }
+            {
+                HttpRequest req{method, "/api/v1/l5/treaties/bafyreib249182a5c9f28d84920199182/ratify", "", "HTTP/1.1", {},
+                                "{\"bicameral_consent\": true, \"signer\": \"did:mesh:node01:steward\"}"};
+                HttpResponse res = server.HandleRequest(req);
+                REQUIRE(res.status_code == 405);
+                REQUIRE(res.body.find("L5_GOVERNANCE_IS_READ_ONLY") != std::string::npos);
+            }
+            {
+                HttpRequest req{method, "/api/v1/command", "", "HTTP/1.1", {}, "{\"action\":\"search_needs\"}"};
+                HttpResponse res = server.HandleRequest(req);
+                REQUIRE(res.status_code == 405);
+                REQUIRE(res.body.find("LEGACY_COMMAND_ENDPOINT_RETIRED") != std::string::npos);
+            }
+            {
+                HttpRequest req{method, "/api/telemetry", "", "HTTP/1.1", {}, "{\"quality_flags\": 2}"};
+                HttpResponse res = server.HandleRequest(req);
+                REQUIRE(res.status_code == 405);
+                REQUIRE(res.body.find("TELEMETRY_ENDPOINT_IS_READ_ONLY") != std::string::npos);
+            }
+        }
     }
 
-    SECTION("POST /api/v1/l5/treaties/:cid/ratify ratifies bilateral treaty") {
-        HttpRequest req;
-        req.method = "POST";
-        req.path = "/api/v1/l5/treaties/bafyreib249182a5c9f28d84920199182/ratify";
-        req.body = "{\"bicameral_consent\": true, \"signer\": \"did:mesh:node01:steward\"}";
+    SECTION("POST /api/l6/v1/intent routes semantic intents, L5 treaty ratifications, and JSON-RPC action commands through Layer 6") {
+        // 1. Semantic intent compilation
+        {
+            HttpRequest req{"POST", "/api/l6/v1/intent", "", "HTTP/1.1", {},
+                            "{\"intent_type\": \"RATIFY_L5_TREATY\", \"treaty_cid\": \"bafyreib249182a5c9f28d84920199182\", \"bicameral_consent\": true}"};
+            HttpResponse res = server.HandleRequest(req);
+            REQUIRE(res.status_code == 200);
+            REQUIRE(res.body.find("\"status\": \"DRAFT_COMPILED\"") != std::string::npos);
+            REQUIRE(res.body.find("\"u_turn_routed\": \"L6_TO_L5\"") != std::string::npos);
+            REQUIRE(res.body.find("\"treaty_status\": \"RATIFIED\"") != std::string::npos);
+            REQUIRE(res.body.find("\"bicameral_quorum_met\": true") != std::string::npos);
+        }
+        // 2. JSON-RPC Stack command dispatch routed strictly through Layer 6
+        {
+            HttpRequest req{"POST", "/api/l6/v1/intent", "", "HTTP/1.1", {},
+                            "{\"action\": \"define_need\", \"payload\": {\"title\": \"S23 L6 Hemp Hurd\", \"exergy_cost_uj\": 2500000000000, \"l7_unit_cost_cents\": 1200}}"};
+            HttpResponse res = server.HandleRequest(req);
+            REQUIRE(res.status_code == 200);
+            REQUIRE(res.body.find("\"ok\": true") != std::string::npos);
+            REQUIRE(res.body.find("S23 L6 Hemp Hurd") != std::string::npos);
+        }
+    }
 
-        HttpResponse res = server.HandleRequest(req);
-        REQUIRE(res.status_code == 200);
-        REQUIRE(res.body.find("\"status\": \"RATIFIED\"") != std::string::npos);
-        REQUIRE(res.body.find("\"bicameral_quorum_met\": true") != std::string::npos);
+    SECTION("GET and POST /api/l6/v1/{pantry,workshop,bakery,scenario-zero,envelope} serve Layer 6 plural lenses") {
+        const std::vector<std::string> lenses = {"pantry", "workshop", "bakery", "scenario-zero", "envelope"};
+        for (const auto& lens : lenses) {
+            const std::string path = "/api/l6/v1/" + lens;
+            {
+                HttpRequest get_req{"GET", path, "", "HTTP/1.1", {}, ""};
+                HttpResponse get_res = server.HandleRequest(get_req);
+                REQUIRE(get_res.status_code == 200);
+                REQUIRE(get_res.body.find("\"layer\": 6") != std::string::npos);
+                REQUIRE(get_res.body.find("\"lens\": \"" + lens + "\"") != std::string::npos);
+                REQUIRE(get_res.body.find("\"si_exergy_unit\": \"1e12_uj_per_mj\"") != std::string::npos);
+            }
+            {
+                HttpRequest post_req{"POST", path, "", "HTTP/1.1", {},
+                                     "{\"action\": \"lens_intent\", \"lens\": \"" + lens + "\", \"target\": \"lot402\"}"};
+                HttpResponse post_res = server.HandleRequest(post_req);
+                REQUIRE(post_res.status_code == 200);
+                REQUIRE(post_res.body.find("\"status\": \"DRAFT_COMPILED\"") != std::string::npos);
+                REQUIRE(post_res.body.find("\"lens\": \"" + lens + "\"") != std::string::npos);
+            }
+        }
     }
 }
 

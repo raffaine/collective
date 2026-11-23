@@ -63,6 +63,15 @@ inline constexpr uint16_t kVoxelMatPastureHen   = 59u;
 inline constexpr uint16_t kVoxelMatBiocharKiln  = 60u;
 inline constexpr uint16_t kVoxelMatCompostDrum  = 62u;
 
+// Client-RAM-only Layer 1b Wave A/B infrastructure empowerment flags (STORY-21.3 / SBR-3 / SBR-5)
+namespace SocraticInfraFlags {
+    inline constexpr uint8_t NONE                 = 0u;
+    inline constexpr uint8_t TAU_ASSISTIVE_TOOLS  = 1u << 0; // Lifts strained Ability >= 4500 bp
+    inline constexpr uint8_t ALPHA_EINK_CARDS     = 1u << 1; // Lifts novice Skill +2500 bp
+    inline constexpr uint8_t GAMMA_MONTAGE_ACTIVE = 1u << 2; // Resets monotony on creative cooking/meal
+    inline constexpr uint8_t ZERO_CANARY_PREVIEW  = 1u << 3; // Lifts Judgment +1500 bp
+}
+
 struct alignas(8) OasisAppConfig {
     std::string              map_path{};
     std::vector<std::string> mod_paths{};
@@ -587,6 +596,9 @@ public:
     [[nodiscard]] const ai::SocraticResolutionOutcome& LastSocraticOutcome() const noexcept {
         return last_socratic_outcome_;
     }
+    [[nodiscard]] const ai::SocraticResolutionOutcome& LastHenSocraticOutcome() const noexcept {
+        return last_hen_socratic_outcome_;
+    }
     [[nodiscard]] const ai::AgentMonotonyRing& StewardMonotonyRing() const noexcept {
         return steward_monotony_ring_;
     }
@@ -598,6 +610,47 @@ public:
     [[nodiscard]] uint32_t StewardSkillXpBp() const noexcept { return steward_skill_xp_bp_; }
     [[nodiscard]] uint32_t HomesteadErgonomicDropCounter() const noexcept {
         return homestead_ergonomic_drop_counter_;
+    }
+    [[nodiscard]] bool SigmaDrudgeryQuestTriggered() const noexcept {
+        return sigma_drudgery_quest_triggered_;
+    }
+    [[nodiscard]] uint8_t SocraticInfraFlagsState() const noexcept {
+        return socratic_infra_flags_;
+    }
+    void SetSocraticInfraFlagsForTest(uint8_t flags) noexcept {
+        socratic_infra_flags_ = flags;
+    }
+    void SetPasturePredatorHazardBpForTest(uint16_t hazard_bp) noexcept {
+        pasture_predator_hazard_bp_ = hazard_bp;
+    }
+    void SetEnvironmentalHazardBpForTest(uint16_t hazard_bp) noexcept {
+        environmental_hazard_bp_ = hazard_bp;
+    }
+    void SetQuietHoursOverrideForTest(bool active) noexcept {
+        quiet_hours_override_for_test_ = active;
+    }
+    [[nodiscard]] const std::vector<PastureHenAgent>& PastureHens() const noexcept {
+        return hens_;
+    }
+    [[nodiscard]] std::vector<PastureHenAgent>& MutablePastureHensForTest() noexcept {
+        return hens_;
+    }
+    [[nodiscard]] std::vector<ai::SocraticPersonalityWeights>& MutableHenPersonalitiesForTest() noexcept {
+        return hen_personalities_;
+    }
+    void SpawnHeritagePastureFlockForTest(int32_t coop_x, int32_t coop_z) {
+        SpawnHeritagePastureFlock(coop_x, coop_z);
+    }
+    void StepPastureChickensForTest(uint32_t sim_dt_ms) {
+        StepPastureChickens(sim_dt_ms);
+    }
+    void RecordHomesteadDrudgeryDrop(ai::AgentArchetypeKind kind, uint16_t override_flags) noexcept {
+        if (ai::ShouldIncrementHomesteadDrudgeryCounter(kind, override_flags)) {
+            ++homestead_ergonomic_drop_counter_;
+            if (homestead_ergonomic_drop_counter_ >= 3u) {
+                sigma_drudgery_quest_triggered_ = true;
+            }
+        }
     }
     [[nodiscard]] bool IsPlayerTaskLocked() const noexcept { return steward_autonomy_.player_task_locked; }
     [[nodiscard]] AgentDrivesComponent& MutableStewardDrivesForTest() noexcept { return steward_drives_; }
@@ -1427,6 +1480,9 @@ public:
                 ability = (ability > 4500u) ? (ability - 4500u) : 1000u;
                 ability = std::max(1000u, ability);
             }
+            if ((socratic_infra_flags_ & SocraticInfraFlags::TAU_ASSISTIVE_TOOLS) != 0u && ability > 0u) {
+                ability = std::max(ability, 4500u);
+            }
             ctx.pillars.ability_bp = ability;
         }
 
@@ -1438,7 +1494,11 @@ public:
         } else if (steward_agronomy_skill_tier_ == AgronomySkillTier::EXPERIENCED) {
             ctx.pillars.skill_bp = 7800u;
         } else {
-            ctx.pillars.skill_bp = std::min(3400u, 2200u + steward_skill_xp_bp_);
+            uint32_t skill = std::min(3400u, 2200u + steward_skill_xp_bp_);
+            if ((socratic_infra_flags_ & SocraticInfraFlags::ALPHA_EINK_CARDS) != 0u) {
+                skill = std::min(ai::kBpScale, skill + 2500u);
+            }
+            ctx.pillars.skill_bp = skill;
         }
 
         // Pillar 3: Will ("Do you want to do this?")
@@ -1467,10 +1527,20 @@ public:
             ctx.context_flags |= ai::SocraticContextFlags::BURNED_OUT;
         }
 
+        ctx.environmental_hazard_bp = environmental_hazard_bp_;
+        if (environmental_hazard_bp_ >= 5000u ||
+            (!is_restorative &&
+             (steward_drives_.hydration_bp < 800u || clock_.AmbientTempMilliKelvin() <= 273150u))) {
+            ctx.context_flags |= ai::SocraticContextFlags::LETHAL_MORTALITY_THREAT;
+            if (ctx.environmental_hazard_bp < 5000u) {
+                ctx.environmental_hazard_bp = 6000u;
+            }
+        }
+
         // Pillar 4: Judgment ("Is this the right thing to do?")
-        ctx.pillars.judgment_bp = 8800u;
+        uint32_t judgment = 8800u;
         const CalendarTimestamp cal = clock_.CurrentCalendar();
-        const bool is_quiet_hours = (cal.hour >= 22u || cal.hour < 6u);
+        const bool is_quiet_hours = (cal.hour >= 22u || cal.hour < 6u) || quiet_hours_override_for_test_;
         const bool is_loud_task =
             (affordance_id == "aff.mill_raised_bed_frame" ||
              affordance_id == "aff.assemble_compost_and_kiln" ||
@@ -1479,8 +1549,12 @@ public:
              affordance_id == "aff.pyrolyze_and_quench_biochar");
         if (is_quiet_hours && is_loud_task) {
             ctx.context_flags |= ai::SocraticContextFlags::QUIET_SHIELD_ACTIVE;
-            ctx.pillars.judgment_bp = 1800u;
+            judgment = 1800u;
         }
+        if ((socratic_infra_flags_ & SocraticInfraFlags::ZERO_CANARY_PREVIEW) != 0u) {
+            judgment = std::min(ai::kBpScale, judgment + 1500u);
+        }
+        ctx.pillars.judgment_bp = judgment;
 
         return ctx;
     }
@@ -1572,10 +1646,10 @@ public:
             } else {
                 inner_thought_ = FormatDiegeticSocraticThought(socratic_outcome, aff->label);
             }
-            if (ai::ShouldIncrementHomesteadDrudgeryCounter(
-                    ai::AgentArchetypeKind::FOUNDER_01, socratic_outcome.consequence.override_flags)) {
-                ++homestead_ergonomic_drop_counter_;
-            }
+            RecordHomesteadDrudgeryDrop(
+                ai::AgentArchetypeKind::FOUNDER_01,
+                socratic_outcome.consequence.override_flags
+            );
             return false;
         }
 
@@ -2110,6 +2184,17 @@ private:
         ApplySocraticPostActionConsequences(completed_aff_id, cons);
     }
 
+    void GrantStewardSkillXpBp(uint32_t xp_bp) {
+        if (xp_bp == 0u) {
+            return;
+        }
+        steward_skill_xp_bp_ = std::min(ai::kBpScale, steward_skill_xp_bp_ + xp_bp);
+        if (steward_skill_xp_bp_ >= 1000u && steward_agronomy_skill_tier_ == AgronomySkillTier::NOVICE) {
+            steward_agronomy_skill_tier_ = AgronomySkillTier::EXPERIENCED;
+            steward_caps_.GrantCapability("cap.agronomy_experienced");
+        }
+    }
+
     void ApplySocraticPostActionConsequences(
         std::string_view aff_id,
         const ai::ActionOverrideConsequence& cons
@@ -2118,12 +2203,19 @@ private:
             return (drop >= cur) ? 0u : (cur - drop);
         };
 
-        // 1. Restorative relief lowers accumulated cognitive stress
+        // 1. Restorative relief lowers accumulated cognitive stress (and Gamma montage clears monotony)
         if (aff_id == "aff.sleep_in_bed" ||
             aff_id == "aff.decompress_living_room" ||
             aff_id == "aff.take_warm_shower" ||
             aff_id == "aff.eat_nourished_meal") {
             steward_stress_bp_ = sub_sat(steward_stress_bp_, 1800u);
+        }
+        if ((socratic_infra_flags_ & SocraticInfraFlags::GAMMA_MONTAGE_ACTIVE) != 0u &&
+            (aff_id == "aff.simmer_bone_broth" ||
+             aff_id == "aff.cook_pea_soup" ||
+             aff_id == "aff.pack_and_deliver_tiffins" ||
+             aff_id == "aff.eat_nourished_meal")) {
+            steward_monotony_ring_ = ai::AgentMonotonyRing{};
         }
 
         // 2. Ability-strain extra physical fatigue
@@ -2142,11 +2234,7 @@ private:
 
         // 4. Experiential Skill XP gain (D-3: always granted even if improvised batch fails)
         if ((cons.override_flags & ai::OverrideFlags::GRANTS_EXPERIENTIAL_XP) != 0u && cons.skill_xp_gain_bp > 0u) {
-            steward_skill_xp_bp_ = std::min(10000u, steward_skill_xp_bp_ + cons.skill_xp_gain_bp);
-            if (steward_skill_xp_bp_ >= 1000u && steward_agronomy_skill_tier_ == AgronomySkillTier::NOVICE) {
-                steward_agronomy_skill_tier_ = AgronomySkillTier::EXPERIENCED;
-                steward_caps_.GrantCapability("cap.agronomy_experienced");
-            }
+            GrantStewardSkillXpBp(cons.skill_xp_gain_bp);
         }
 
         // 5. Rare ruined batch roll (D-3: <= 15% when K < 2000; preserves XP awarded above)
@@ -2174,9 +2262,7 @@ private:
         }
 
         // 7. Homestead-wide Sigma auto-quest drudgery attribution (D-5)
-        if (ai::ShouldIncrementHomesteadDrudgeryCounter(ai::AgentArchetypeKind::FOUNDER_01, cons.override_flags)) {
-            ++homestead_ergonomic_drop_counter_;
-        }
+        RecordHomesteadDrudgeryDrop(ai::AgentArchetypeKind::FOUNDER_01, cons.override_flags);
 
         // 8. Starvation spoiled-consumable somatic illness hazard (D-4)
         if ((cons.override_flags & ai::OverrideFlags::FOOD_ILLNESS_HAZARD) != 0u) {
@@ -2257,6 +2343,7 @@ private:
                     pending_inspection_report_json_ = ioss.str();
                 }
             }
+            GrantStewardSkillXpBp(250u);
             return;
         }
 
@@ -2732,6 +2819,7 @@ private:
         if (!hens_.empty()) {
             return;
         }
+        hen_personalities_.clear();
         for (int32_t i = 0; i < 3; ++i) {
             PastureHenAgent hen{};
             hen.drives.species    = AgentSpecies::CHICKEN;
@@ -2743,12 +2831,16 @@ private:
             hen.y = 1;
             hen.z = std::clamp(coop_z - 1 + i, 8, 14);
             hens_.push_back(hen);
+            hen_personalities_.push_back(ai::SocraticPersonalityWeights{});
         }
     }
 
     void StepPastureChickens(uint32_t sim_dt_ms) {
         if (hens_.empty()) {
             return;
+        }
+        if (hen_personalities_.size() < hens_.size()) {
+            hen_personalities_.resize(hens_.size(), ai::SocraticPersonalityWeights{});
         }
         flecs::entity coop = FindEntityByArchetype("arch.poultry_coop");
         if (!coop.is_alive() || !coop.has<InventoryComponent>()) {
@@ -2757,14 +2849,20 @@ private:
         auto& coop_inv = coop.get_mut<InventoryComponent>();
         const auto& coop_meta = coop.get<EntitySpatialMetaComponent>();
 
-        for (auto& hen : hens_) {
+        for (size_t i = 0u; i < hens_.size(); ++i) {
+            auto& hen = hens_[i];
+            ai::SocraticResolutionOutcome hen_outcome{};
             const AutonomousActivity act = UtilityAutonomySystem::StepChickenAutonomy(
                 hen.drives,
                 hen.autonomy,
                 coop_inv,
                 sim_dt_ms,
-                "item.pasture_egg"
+                "item.pasture_egg",
+                pasture_predator_hazard_bp_,
+                &hen_personalities_[i],
+                &hen_outcome
             );
+            last_hen_socratic_outcome_ = hen_outcome;
             hen.roam_accum_sim_ms += sim_dt_ms;
             if (hen.roam_accum_sim_ms >= 45u * kSimMsPerSecond) {
                 hen.roam_accum_sim_ms = 0u;
@@ -3594,7 +3692,8 @@ private:
             << "\"bottleneck\":\"" << detail::JsonEscape(ai::SocraticPillarLabel(last_socratic_outcome_.dominant_bottleneck)) << "\","
             << "\"sprain_active\":" << (steward_minor_sprain_remaining_sim_s_ > 0u ? "true" : "false") << ","
             << "\"suggest_learning_pivot\":" << (last_socratic_outcome_.suggest_learning_pivot != 0u ? "true" : "false") << ","
-            << "\"drudgery_drops\":" << homestead_ergonomic_drop_counter_
+            << "\"drudgery_drops\":" << homestead_ergonomic_drop_counter_ << ","
+            << "\"sigma_auto_quest_ready\":" << (sigma_drudgery_quest_triggered_ ? "true" : "false")
             << "},"
             << "\"flock\":{"
             << "\"coop_built\":" << (coop.is_alive() ? "true" : "false") << ","
@@ -3665,6 +3764,7 @@ private:
     ai::SocraticPersonalityWeights                       steward_personality_{};
     ai::AgentMonotonyRing                                steward_monotony_ring_{};
     ai::SocraticResolutionOutcome                        last_socratic_outcome_{};
+    ai::SocraticResolutionOutcome                        last_hen_socratic_outcome_{};
     uint64_t                                             socratic_rng_state_{0x50C2A71C01D04021ULL};
     uint64_t                                             tick_count_{0ULL};
     uint64_t                                             next_entity_uid_{100ULL};
@@ -3681,6 +3781,7 @@ private:
     EquippedHaulingToolComponent                         steward_equipped_tool_{};
     std::vector<flecs::entity>                           map_entities_{};
     std::vector<PastureHenAgent>                         hens_{};
+    std::vector<ai::SocraticPersonalityWeights>          hen_personalities_{};
     std::vector<GridCoord>                               autonomy_walk_path_{};
     std::vector<std::pair<std::string, std::string>>     active_bpmn_affordance_to_task_{};
     size_t                                               autonomy_walk_cursor_{0u};
@@ -3704,6 +3805,8 @@ private:
     uint32_t                 steward_minor_sprain_remaining_sim_s_{0u};
     uint32_t                 steward_skill_xp_bp_{0u};
     uint32_t                 homestead_ergonomic_drop_counter_{0u};
+    uint16_t                 pasture_predator_hazard_bp_{0u};
+    uint16_t                 environmental_hazard_bp_{0u};
     bool                     running_{false};
     bool                     procedural_mode_active_{false};
     bool                     shift_down_{false};
@@ -3713,7 +3816,12 @@ private:
     uint8_t                  active_cultivar_code_{kCultivarCodeChronoVirtualPea};
     AgronomySkillTier        steward_agronomy_skill_tier_{AgronomySkillTier::NOVICE};
     bool                     plot_scope_defined_{false};
-    [[maybe_unused]] uint8_t app_pad_[3]{0u, 0u, 0u};
+    uint8_t                  socratic_infra_flags_{SocraticInfraFlags::NONE};
+    bool                     sigma_drudgery_quest_triggered_{false};
+    bool                     quiet_hours_override_for_test_{false};
+#if !defined(__EMSCRIPTEN__) && !defined(__wasm__)
+    [[maybe_unused]] uint8_t app_pad_[4]{0u, 0u, 0u, 0u};
+#endif
 };
 
 } // namespace oasis::engine::app

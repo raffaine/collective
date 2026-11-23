@@ -445,7 +445,7 @@ static_assert(alignof(L2SensorRegister) == 8, "L2SensorRegister must be 8-byte a
 // ============================================================================
 
 struct alignas(8) CultivarWorkflowSpec {
-    uint64_t    seed_exergy_uj{400000000ULL};
+    uint64_t    seed_exergy_uj{400000000000ULL};
     std::string cultivar_id{};
     std::string title{};
     std::string species_binomial{};
@@ -1026,7 +1026,7 @@ struct alignas(8) L3PeerBccRecord {
     std::string peer_cluster_title{};
     int64_t     balance_local_to_peer_uj{0};
     int64_t     balance_peer_to_local_uj{0};
-    int64_t     credit_limit_uj{200000000000LL}; // 200 MJ credit window in uJ
+    int64_t     credit_limit_uj{200000000000000LL}; // 200 MJ credit window in uJ
     uint64_t    total_cleared_volume_uj{0};
     uint32_t    completed_mutual_tasks{0};
     uint32_t    household_count{4};
@@ -1083,7 +1083,7 @@ struct alignas(8) L3NodeLedger {
     std::vector<L3PeerBccRecord>    peer_bcc_channels{};
     std::vector<L3MeshWeatherEvent> mesh_weather_feed{};
     std::vector<L3SurplusOffer>     peer_surplus_offers{};
-    uint64_t total_exergy_accounted_uj{30600000000ULL}; // 30.6 MJ daily solar baseload
+    uint64_t total_exergy_accounted_uj{30600000000000ULL}; // 30.6 MJ daily solar baseload
     int64_t  household_reserve_cents{2000000};          // $20,000.00 Genesis Reserve
     int64_t  monthly_legacy_bills_cents{22000};         // $220.00/mo after R0 baseline enrollment
     int64_t  monthly_l7_offset_revenue_cents{0};        // L7 custom woodwork / surplus offsets
@@ -1408,13 +1408,13 @@ public:
 
         // Feed spatial scope variables into L5 Governance Asset & Decision (scaling rewards & offsets)
         if (L5GovernedAsset* asset = FindAssetMutable("asset:pea_cultivation")) {
-            asset->maintenance_exergy_uj = 3100000000ULL * static_cast<uint64_t>(scale_units);
+            asset->maintenance_exergy_uj = 3100000000000ULL * static_cast<uint64_t>(scale_units);
             asset->monthly_l7_offset_potential_cents = 18000 * static_cast<int64_t>(scale_units);
             asset->steward_reputation_credit_bp =
                 std::min<uint32_t>(600U, 160U + 60U * scale_units);
         }
         if (L6PendingDecision* dec = FindDecisionMutable("dec:pea_cultivation")) {
-            dec->estimated_exergy_savings_uj = 4700000000ULL * static_cast<uint64_t>(scale_units);
+            dec->estimated_exergy_savings_uj = 4700000000000ULL * static_cast<uint64_t>(scale_units);
             dec->estimated_monthly_l7_savings_cents = 18000 * static_cast<int64_t>(scale_units);
         }
 
@@ -2146,7 +2146,7 @@ public:
             rem_bp.role = WorkflowRole::ISSUE_REMEDIATION;
             asset.workflow_catalog.push_back(rem_bp);
         }
-        asset.maintenance_exergy_uj = (exergy_cost_uj > 0ULL) ? exergy_cost_uj : 2500000000ULL;
+        asset.maintenance_exergy_uj = (exergy_cost_uj > 0ULL) ? exergy_cost_uj : 2500000000000ULL;
         asset.monthly_l7_offset_potential_cents = (l7_unit_cost_cents > 0) ? (l7_unit_cost_cents * 4) : 6000;
         asset.steward_reputation_credit_bp = 180U;
         asset.sourcing_mode = SourcingMode::L7_LEGACY_CHANNEL;
@@ -2164,7 +2164,7 @@ public:
         rec.local_channel_label = local_channel_label;
         rec.governed_asset_id = asset_id;
         rec.last_status_note = "Registered on L6 Agora with L7 fallback; L5 local production decision emitted.";
-        rec.exergy_cost_uj = (exergy_cost_uj > 0ULL) ? exergy_cost_uj : 2500000000ULL;
+        rec.exergy_cost_uj = (exergy_cost_uj > 0ULL) ? exergy_cost_uj : 2500000000000ULL;
         rec.l7_unit_cost_cents = (l7_unit_cost_cents >= 0) ? l7_unit_cost_cents : 1500;
         rec.action_code = 18U;
         rec.request_count = 0U;
@@ -2948,7 +2948,7 @@ public:
             const std::string l7_label =
                 json_util::ExtractString(args, "l7_channel_label", "L7 Legacy Supply Channel");
             const uint64_t exergy_uj =
-                json_util::ExtractUint64(args, "exergy_cost_uj", 3000000000ULL);
+                json_util::ExtractUint64(args, "exergy_cost_uj", 3000000000000ULL);
             const int64_t cost_cents =
                 json_util::ExtractInt64(args, "l7_unit_cost_cents", 1500);
             const std::string local_label =
@@ -4108,7 +4108,7 @@ private:
             "Office Workstation (13, 1, 3)",
             "col-gatewayd · col-commonsd · col-kmsd · col-adversaryd",
             "L6/L5 Policy Coordination, KMS Identity & Solar/Cistern Stewardship",
-            30600000000ULL
+            30600000000000ULL
         );
         add_node(
             "node-02:garage-fab",
@@ -4570,7 +4570,7 @@ private:
                             "Auto-Replenish 6-Meal Ready Grocery Pack (No Local L5 Food Node Active)")) {
                         pantry_grocery_meals_ += 6U;
                         ++l7_grocery_orders_count_;
-                        ledger_.total_exergy_accounted_uj += 18500000000ULL;
+                        ledger_.total_exergy_accounted_uj += 18500000000000ULL;
                     }
                 }
             }
@@ -5291,7 +5291,7 @@ private:
             rec.peer_cluster_id = id;
             rec.peer_cluster_title = title;
             rec.household_count = households;
-            rec.credit_limit_uj = 200000000000LL;
+            rec.credit_limit_uj = 200000000000000LL;
             ledger_.peer_bcc_channels.push_back(rec);
         };
         add_peer("cluster:north_oak_commons", "North-Oak 5-Household Garden & Kitchen Cluster", 5U);
@@ -5337,7 +5337,7 @@ private:
                  WorkflowRole::ISSUE_REMEDIATION,
                  {0U, 0U, 0U, 0U, 0U, 0U, 0U}}
             };
-            pea_garden.maintenance_exergy_uj = 3100000000ULL;
+            pea_garden.maintenance_exergy_uj = 3100000000000ULL;
             pea_garden.monthly_l7_offset_potential_cents = 18000;
             pea_garden.steward_reputation_credit_bp = 220U;
             pea_garden.sourcing_mode = SourcingMode::L7_LEGACY_CHANNEL;
@@ -5376,7 +5376,7 @@ private:
                  WorkflowRole::INPUT_SOURCING,
                  {0U, 0U, 0U, 0U, 0U, 0U, 0U}}
             };
-            soup_hearth.maintenance_exergy_uj = 3400000000ULL;
+            soup_hearth.maintenance_exergy_uj = 3400000000000ULL;
             soup_hearth.monthly_l7_offset_potential_cents = 34000;
             soup_hearth.steward_reputation_credit_bp = 260U;
             soup_hearth.sourcing_mode = SourcingMode::L7_LEGACY_CHANNEL;
@@ -5421,7 +5421,7 @@ private:
                  WorkflowRole::INPUT_SOURCING,
                  {0U, 0U, 0U, 0U, 0U, 0U, 0U}}
             };
-            garage_fab.maintenance_exergy_uj = 5000000000ULL;
+            garage_fab.maintenance_exergy_uj = 5000000000000ULL;
             garage_fab.monthly_l7_offset_potential_cents = 36000;
             garage_fab.steward_reputation_credit_bp = 300U;
             garage_fab.sourcing_mode = SourcingMode::R0_LOCAL_WORKFLOWS;
@@ -5460,7 +5460,7 @@ private:
                  WorkflowRole::INPUT_SOURCING,
                  {0U, 0U, 0U, 0U, 0U, 0U, 0U}}
             };
-            poultry_soil.maintenance_exergy_uj = 1800000000ULL;
+            poultry_soil.maintenance_exergy_uj = 1800000000000ULL;
             poultry_soil.monthly_l7_offset_potential_cents = 15000;
             poultry_soil.steward_reputation_credit_bp = 240U;
             poultry_soil.sourcing_mode = SourcingMode::L7_LEGACY_CHANNEL;
@@ -5486,7 +5486,7 @@ private:
                  WorkflowRole::PRIMARY_PRODUCTION,
                  {0U, 0U, 0U, 0U, 0U, 0U, 0U}}
             };
-            water_power.maintenance_exergy_uj = 1200000000ULL;
+            water_power.maintenance_exergy_uj = 1200000000000ULL;
             water_power.monthly_l7_offset_potential_cents = 14000;
             water_power.steward_reputation_credit_bp = 200U;
             water_power.sourcing_mode = SourcingMode::R0_LOCAL_WORKFLOWS;
@@ -5512,7 +5512,7 @@ private:
                  WorkflowRole::INPUT_SOURCING,
                  {0U, 0U, 0U, 0U, 0U, 0U, 0U}}
             };
-            salt_supply.maintenance_exergy_uj = 400000000ULL;
+            salt_supply.maintenance_exergy_uj = 400000000000ULL;
             salt_supply.monthly_l7_offset_potential_cents = 2500;
             salt_supply.steward_reputation_credit_bp = 120U;
             salt_supply.sourcing_mode = SourcingMode::L7_LEGACY_CHANNEL;
@@ -5557,67 +5557,67 @@ private:
 
         add_need("need:pea_soup", "Pea Soup", "R0 Nutrition & Hearth",
                  "Bigelow-pasteurized (>= 347150 mK) split-pea soup fortified with 24h collagen bone broth & mirepoix.",
-                 4200000000ULL, 1400, "L7 Legacy Grocery Delivery ($14.00/batch)",
+                 4200000000000ULL, 1400, "L7 Legacy Grocery Delivery ($14.00/batch)",
                  "Local Induction Hearth & R1 Stainless Tiffins ($0.00)",
                  "asset:pea_soup_hearth", SourcingMode::L7_LEGACY_CHANNEL, 1U, 22U);
 
         add_need("need:split_peas", "Split Peas", "Agroecology & Legumes",
                  "Nitrogen-fixing climbing green split peas (Pisum sativum) dried below 1400 bp moisture.",
-                 2800000000ULL, 600, "L7 Bulk Dry Legume Supply ($6.00/2kg)",
+                 2800000000000ULL, 600, "L7 Bulk Dry Legume Supply ($6.00/2kg)",
                  "Local Backyard Keyline Pea Trellis ($0.00)",
                  "asset:pea_cultivation", SourcingMode::L7_LEGACY_CHANNEL, 1U, 13U);
 
         add_need("need:mirepoix_vegetables", "Mirepoix Vegetables", "Agroecology & Root Crops",
                  "Keyline understory carrots, onions, celery, garlic, and culinary herbs.",
-                 1900000000ULL, 550, "L7 Supermarket Produce ($5.50/bundle)",
+                 1900000000000ULL, 550, "L7 Supermarket Produce ($5.50/bundle)",
                  "Local Keyline Understory Root Bed ($0.00)",
                  "asset:pea_cultivation", SourcingMode::L7_LEGACY_CHANNEL, 1U, 13U);
 
         add_need("need:pasture_eggs", "Pasture Eggs", "Trophic Poultry & Protein",
                  "Heritage micro-flock eggs raised strictly on BSFL larvae, garden trimmings, and bone-ash calcium grit.",
-                 3200000000ULL, 900, "L7 Cold-Chain Supermarket ($9.00/doz)",
+                 3200000000000ULL, 900, "L7 Cold-Chain Supermarket ($9.00/doz)",
                  "Local Backyard Timber Poultry Coop ($0.00)",
                  "asset:poultry_and_soil", SourcingMode::L7_LEGACY_CHANNEL, 1U, 20U);
 
         add_need("need:collagen_bone_broth", "Collagen Bone Broth", "R0 Nutrition & Hearth",
                  "24-hour acid-extracted collagen poultry bone broth (>= 347150 mK) with closed-loop bone-ash grit.",
-                 3600000000ULL, 1100, "L7 Specialty Broth Grocer ($11.00/jar)",
+                 3600000000000ULL, 1100, "L7 Specialty Broth Grocer ($11.00/jar)",
                  "Local Kitchen Induction Stockpot ($0.00)",
                  "asset:pea_soup_hearth", SourcingMode::L7_LEGACY_CHANNEL, 1U, 21U);
 
         add_need("need:culinary_salt_herbs", "Iodized Sea Salt & Bay Leaf", "Mineral & Culinary Inputs",
                  "Trace-mineral sea salt and dried bay leaf required for Bigelow-pasteurized Pea Soup & Bone Broth.",
-                 400000000ULL, 250, "L7 Bulk Sea Salt & Spice Co-op ($2.50/jar)",
+                 400000000000ULL, 250, "L7 Bulk Sea Salt & Spice Co-op ($2.50/jar)",
                  "R1 Coastal Salt Exchange + Backyard Bay/Thyme ($0.00)",
                  "asset:culinary_salt_supply", SourcingMode::L7_LEGACY_CHANNEL, 1U, 14U);
 
         add_need("need:raised_bed_frame", "Raised Bed Frame", "Garage Joinery & Infrastructure",
                  "Mortised salvaged cedar raised garden bed frame and A-frame wire pea trellis.",
-                 5400000000ULL, 8500, "L7 Big-Box Garden Hardware ($85.00/kit)",
+                 5400000000000ULL, 8500, "L7 Big-Box Garden Hardware ($85.00/kit)",
                  "Local Garage Mini-Fab Workbench ($0.00)",
                  "asset:garage_fab", SourcingMode::R0_LOCAL_WORKFLOWS, 0U, 25U);
 
         add_need("need:thermophilic_compost", "Thermophilic Compost", "Scenario Mu Soil Ecology",
                  "EPA-503 Class-A sanitized compost held >= 328150 mK (55 C) for 72 hours.",
-                 2400000000ULL, 1800, "L7 Bagged Garden Compost ($18.00/bag)",
+                 2400000000000ULL, 1800, "L7 Bagged Garden Compost ($18.00/bag)",
                  "Local Insulated Rotating Compost Drum ($0.00)",
                  "asset:poultry_and_soil", SourcingMode::L7_LEGACY_CHANNEL, 0U, 24U);
 
         add_need("need:pyrolysis_biochar", "Pyrolysis Biochar", "Scenario Mu Soil Ecology",
                  "Smokeless TLUD pyrolysis biochar (773150-873150 mK, >= 8000 bp fixed carbon) for Terra Preta.",
-                 3100000000ULL, 2400, "L7 Agricultural Amendment Supply ($24.00/sack)",
+                 3100000000000ULL, 2400, "L7 Agricultural Amendment Supply ($24.00/sack)",
                  "Local Backyard TLUD Pyrolysis Kiln ($0.00)",
                  "asset:poultry_and_soil", SourcingMode::L7_LEGACY_CHANNEL, 0U, 24U);
 
         add_need("need:potable_water", "Potable Water", "Ecological Floor & Hydrology",
                  "Gravity-filtered rainwater cistern supply for hearth cooking, drinking, and keyline irrigation.",
-                 1500000000ULL, 320, "L7 Municipal Water Utility ($3.20/unit)",
+                 1500000000000ULL, 320, "L7 Municipal Water Utility ($3.20/unit)",
                  "Local Filtered Rainwater Cistern ($0.00)",
                  "asset:water_and_power", SourcingMode::R0_LOCAL_WORKFLOWS, 1U, 27U);
 
         add_need("need:node_electricity", "Node Electricity", "Exergy & Microgrid",
                  "8.5 kWh/day (30.6 MJ) 48V DC / 120V AC rooftop solar + LiFePO4 homelab & induction baseload.",
-                 30600000000ULL, 238, "L7 Municipal Electric Grid ($0.28/kWh)",
+                 30600000000000ULL, 238, "L7 Municipal Electric Grid ($0.28/kWh)",
                  "Local 400W Roof Solar Array + 48V Bus ($0.00)",
                  "asset:water_and_power", SourcingMode::R0_LOCAL_WORKFLOWS, 0U, 18U);
     }
@@ -5701,7 +5701,7 @@ private:
                 "Split Peas and Mirepoix Vegetables are currently procured via L7 supply chains. "
                 "Approving spawns the 6-stage Pea Cultivation BPMN workflow on Node 03 (and automatically requisitions a Raised Bed Frame from Garage Node 02 first).";
             dec_peas.linked_need_ids = {"need:split_peas", "need:mirepoix_vegetables"};
-            dec_peas.estimated_exergy_savings_uj = 4700000000ULL;
+            dec_peas.estimated_exergy_savings_uj = 4700000000000ULL;
             dec_peas.estimated_monthly_l7_savings_cents = 18000;
             dec_peas.emitted_tick = current_tick_;
             dec_peas.proposed_sourcing_mode = SourcingMode::R0_LOCAL_WORKFLOWS;
@@ -5719,7 +5719,7 @@ private:
                 "Eliminates $14.00/batch L7 delivery drain by instantiating the 4-stage Kitchen Pea Soup BPMN workflow "
                 "(waits on harvested Split Peas from Node 03 -> 24h collagen bone broth -> >=74C Bigelow simmer -> stainless tiffins).";
             dec_soup.linked_need_ids = {"need:pea_soup", "need:collagen_bone_broth"};
-            dec_soup.estimated_exergy_savings_uj = 7800000000ULL;
+            dec_soup.estimated_exergy_savings_uj = 7800000000000ULL;
             dec_soup.estimated_monthly_l7_savings_cents = 34000;
             dec_soup.emitted_tick = current_tick_;
             dec_soup.proposed_sourcing_mode = SourcingMode::R0_LOCAL_WORKFLOWS;
@@ -5736,7 +5736,7 @@ private:
             dec_poultry.rationale =
                 "Closes Scenario Mu nitrogen/phosphorus/calcium cycle across Node 02 (Compost/Kiln & Coop fabrication) and Node 03 (Compost, Biochar & Pasture Eggs).";
             dec_poultry.linked_need_ids = {"need:pasture_eggs", "need:thermophilic_compost", "need:pyrolysis_biochar"};
-            dec_poultry.estimated_exergy_savings_uj = 8700000000ULL;
+            dec_poultry.estimated_exergy_savings_uj = 8700000000000ULL;
             dec_poultry.estimated_monthly_l7_savings_cents = 15000;
             dec_poultry.emitted_tick = current_tick_;
             dec_poultry.proposed_sourcing_mode = SourcingMode::R0_LOCAL_WORKFLOWS;
@@ -5753,7 +5753,7 @@ private:
             dec_woodwork.rationale =
                 "Authorizes discretionary Tier-5 custom mortise-and-tenon woodwork commissions on Garage Node 02 to offset $220/mo legacy utility bills toward $0 net cost.";
             dec_woodwork.linked_need_ids = {"need:raised_bed_frame"};
-            dec_woodwork.estimated_exergy_savings_uj = 1500000000ULL;
+            dec_woodwork.estimated_exergy_savings_uj = 1500000000000ULL;
             dec_woodwork.estimated_monthly_l7_savings_cents = 18000;
             dec_woodwork.emitted_tick = current_tick_;
             dec_woodwork.proposed_sourcing_mode = SourcingMode::R0_LOCAL_WORKFLOWS;
@@ -5922,7 +5922,7 @@ private:
                 wf.workflow_id, wf.asset_id, wf.assigned_node_id, "aff.mill_raised_bed_frame",
                 1U, "task:fab_1_mill_raised_bed",
                 "1. Mill Raised Cedar Bed Frame [Wheelbarrow/Dolly Haul to Backyard]",
-                "Node 02: Garage Joinery Bench (9,1,13)", 800000000ULL, 25U,
+                "Node 02: Garage Joinery Bench (9,1,13)", 800000000000ULL, 25U,
                 HaulModality::WHEELBARROW_DOLLY_HEAVY_HAUL));
         } else if (wf_id == "wf:fab_compost_kiln") {
             wf.asset_id = "asset:garage_fab";
@@ -5934,7 +5934,7 @@ private:
                 wf.workflow_id, wf.asset_id, wf.assigned_node_id, "aff.assemble_compost_and_kiln",
                 1U, "task:fab_2_assemble_compost_kiln",
                 "1. Assemble Compost Drum & TLUD Kiln [Wheelbarrow/Dolly Heavy Haul]",
-                "Node 02 -> Backyard Kiln Pad (23,1,8)", 1100000000ULL, 24U,
+                "Node 02 -> Backyard Kiln Pad (23,1,8)", 1100000000000ULL, 24U,
                 HaulModality::WHEELBARROW_DOLLY_HEAVY_HAUL));
         } else if (wf_id == "wf:fab_poultry_coop") {
             wf.asset_id = "asset:garage_fab";
@@ -5946,7 +5946,7 @@ private:
                 wf.workflow_id, wf.asset_id, wf.assigned_node_id, "aff.build_poultry_coop",
                 1U, "task:fab_3_build_poultry_coop",
                 "1. Build Elevated Poultry Coop [Wheelbarrow/Dolly Heavy Haul]",
-                "Node 02 -> Backyard Coop Run (22,1,11)", 1600000000ULL, 19U,
+                "Node 02 -> Backyard Coop Run (22,1,11)", 1600000000000ULL, 19U,
                 HaulModality::WHEELBARROW_DOLLY_HEAVY_HAUL));
         } else if (wf_id == "wf:fab_l7_woodwork") {
             wf.asset_id = "asset:garage_fab";
@@ -5957,7 +5957,7 @@ private:
                 wf.workflow_id, wf.asset_id, wf.assigned_node_id, "aff.fulfill_l7_woodwork",
                 1U, "task:fab_4_l7_custom_woodwork_order",
                 "1. Fulfill L7 Custom Woodwork Order [+$180 Bill Offset]",
-                "Node 02: Garage Joinery Bench (9,1,13)", 1500000000ULL, 29U,
+                "Node 02: Garage Joinery Bench (9,1,13)", 1500000000000ULL, 29U,
                 HaulModality::WHEELBARROW_DOLLY_HEAVY_HAUL,
                 "", "", 0U, 0U,
                 "Confirm mortise-and-tenon joinery tolerances inspected and natural linseed finish cured before L7 client pickup?",
@@ -5980,38 +5980,38 @@ private:
                 wf.workflow_id, wf.asset_id, wf.assigned_node_id, "aff.plow_and_amend_bed",
                 1U, "task:pea_1_plow_amend",
                 "1. Plow & Amend Keyline Soil [Granular Haul]",
-                "Node 03: Backyard Keyline Bed (20,1,5)", 800000000ULL, 24U,
+                "Node 03: Backyard Keyline Bed (20,1,5)", 800000000000ULL, 24U,
                 HaulModality::GRANULAR_HAUL));
             wf.tasks.push_back(make_task(
                 wf.workflow_id, wf.asset_id, wf.assigned_node_id, "aff.erect_pea_trellis",
                 2U, "task:pea_2_erect_trellis",
                 "2. Erect A-Frame Wire Pea Trellis",
-                "Node 03: Backyard Keyline Bed (20,1,5)", 600000000ULL, 25U,
+                "Node 03: Backyard Keyline Bed (20,1,5)", 600000000000ULL, 25U,
                 HaulModality::NONE));
             wf.tasks.push_back(make_task(
                 wf.workflow_id, wf.asset_id, wf.assigned_node_id, "aff.inoculate_and_sow_peas",
                 3U, "task:pea_3_rhizobium_sow",
                 "3. Rhizobium Inoculation & Sow Split Peas + Mirepoix",
-                "Node 03: Backyard Keyline Bed (20,1,5)", 400000000ULL, 26U,
+                "Node 03: Backyard Keyline Bed (20,1,5)", 400000000000ULL, 26U,
                 HaulModality::NONE, "", "", 0U, 0U,
                 "Confirm pea seeds were dampened and coated with Rhizobium leguminosarum inoculant out of direct UV before sowing 3-4 cm deep?"));
             wf.tasks.push_back(make_task(
                 wf.workflow_id, wf.asset_id, wf.assigned_node_id, "aff.water_garden_manual",
                 4U, "task:pea_4_irrigate_weed",
                 "4. Timed Verification & Irrigate [Bucket Liquid Haul OR L2 Probe/Valve]",
-                "Node 03: Cistern -> Keyline Bed (20,1,5)", 350000000ULL, 27U,
+                "Node 03: Cistern -> Keyline Bed (20,1,5)", 350000000000ULL, 27U,
                 HaulModality::BUCKET_LIQUID_HAUL, "soil_probe_v1", "irrigation_valve_v1", 0U, 4500U));
             wf.tasks.push_back(make_task(
                 wf.workflow_id, wf.asset_id, wf.assigned_node_id, "aff.harvest_peas_and_roots",
                 5U, "task:pea_5_harvest_pods_roots",
                 "5. Harvest Mature Pea Pods & Mirepoix Roots",
-                "Node 03: Backyard Keyline Bed (20,1,5)", 500000000ULL, 13U,
+                "Node 03: Backyard Keyline Bed (20,1,5)", 500000000000ULL, 13U,
                 HaulModality::GRANULAR_HAUL));
             wf.tasks.push_back(make_task(
                 wf.workflow_id, wf.asset_id, wf.assigned_node_id, "aff.shell_dry_and_turn_bed",
                 6U, "task:pea_6_shell_moisture_turn",
                 "6. Shell Dry Legumes (<14% Moisture) & Turn Biomass Vines",
-                "Node 03: Larder Porch & Keyline Bed (20,1,5)", 450000000ULL, 28U,
+                "Node 03: Larder Porch & Keyline Bed (20,1,5)", 450000000000ULL, 28U,
                 HaulModality::GRANULAR_HAUL, "soil_probe_v1", "", 0U, 1400U,
                 "Confirm shelled split legumes tested <1400 bp (<14%) moisture before jar sealing and residue vines turned into soil?"));
             ApplyCultivarParametersToWorkflow(
@@ -6027,7 +6027,7 @@ private:
                 wf.workflow_id, wf.asset_id, wf.assigned_node_id, "aff.gather_soup_inputs",
                 1U, "task:source_1_procure_garden_inputs",
                 "1. Source Missing Garden Inputs (Pea Seeds, Compost & Cedar Timber via L7 Green Amazon / L3)",
-                "Node 03: Garden Storage & L7 Green Amazon Channel (20,1,5)", 400000000ULL, 24U,
+                "Node 03: Garden Storage & L7 Green Amazon Channel (20,1,5)", 400000000000ULL, 24U,
                 HaulModality::GRANULAR_HAUL));
         } else if (wf_id == "wf:remediate_pea_cultivation") {
             wf.asset_id = "asset:pea_cultivation";
@@ -6041,7 +6041,7 @@ private:
                 wf.workflow_id, wf.asset_id, wf.assigned_node_id, "aff.remediate_garden_issue",
                 1U, "task:pea_4r_remediate_issue",
                 "1. Remediate " + std::string(StackIssueCodeLabel(diag_code)) + " [Targeted Care]",
-                "Node 03: Backyard Keyline Bed (20,1,5)", 320000000ULL, 27U,
+                "Node 03: Backyard Keyline Bed (20,1,5)", 320000000000ULL, 27U,
                 HaulModality::GRANULAR_HAUL));
         } else if (wf_id == "wf:pea_soup_hearth") {
             wf.asset_id = "asset:pea_soup_hearth";
@@ -6052,26 +6052,26 @@ private:
                 wf.workflow_id, wf.asset_id, wf.assigned_node_id, "aff.gather_soup_inputs",
                 1U, "task:soup_1_gather_inputs",
                 "1. Gather & Rinse Split Peas, Mirepoix & Broth Bones",
-                "Node 04: Kitchen Prep Sink (12,1,3)", 300000000ULL, 14U,
+                "Node 04: Kitchen Prep Sink (12,1,3)", 300000000000ULL, 14U,
                 HaulModality::GRANULAR_HAUL));
             wf.tasks.push_back(make_task(
                 wf.workflow_id, wf.asset_id, wf.assigned_node_id, "aff.simmer_bone_broth",
                 2U, "task:soup_2_simmer_bone_broth",
                 "2. Simmer 24h Collagen Bone Broth (>=347150 mK)",
-                "Node 04: Kitchen Induction Hearth (11,1,3)", 1200000000ULL, 21U,
+                "Node 04: Kitchen Induction Hearth (11,1,3)", 1200000000000ULL, 21U,
                 HaulModality::BUCKET_LIQUID_HAUL, "culinary_vessel_v1", "", 347150U, 0U));
             wf.tasks.push_back(make_task(
                 wf.workflow_id, wf.asset_id, wf.assigned_node_id, "aff.cook_pea_soup",
                 3U, "task:soup_3_simmer_pea_soup_74c",
                 "3. Simmer Split-Pea Soup >=74C (Bigelow Pasteurization)",
-                "Node 04: Kitchen Induction Hearth (11,1,3)", 1400000000ULL, 22U,
+                "Node 04: Kitchen Induction Hearth (11,1,3)", 1400000000000ULL, 22U,
                 HaulModality::NONE, "culinary_vessel_v1", "", 347150U, 0U,
                 "Confirm core soup temperature held >= 74C (347150 mK) for >= 120s Bigelow lethality with bay leaf and iodized sea salt?"));
             wf.tasks.push_back(make_task(
                 wf.workflow_id, wf.asset_id, wf.assigned_node_id, "aff.pack_and_deliver_tiffins",
                 4U, "task:soup_4_package_distribute_tiffins",
                 "4. Package & Serve 304-Stainless Pea Soup Tiffins",
-                "Node 04: Hearth -> Commons Tiffin Rack", 500000000ULL, 23U,
+                "Node 04: Hearth -> Commons Tiffin Rack", 500000000000ULL, 23U,
                 HaulModality::TIFFIN_CARRIER_HAUL));
         } else if (wf_id == "wf:source_pea_soup_inputs") {
             wf.asset_id = "asset:pea_soup_hearth";
@@ -6083,7 +6083,7 @@ private:
                 wf.workflow_id, wf.asset_id, wf.assigned_node_id, "aff.gather_soup_inputs",
                 1U, "task:source_1_procure_soup_inputs",
                 "1. Source Missing Pea Soup Inputs (Split Peas, Mirepoix, Broth Bones & Sea Salt via L3/L7)",
-                "Node 04: Larder & L7 Procurement Channel (12,1,3)", 450000000ULL, 14U,
+                "Node 04: Larder & L7 Procurement Channel (12,1,3)", 450000000000ULL, 14U,
                 HaulModality::GRANULAR_HAUL));
         } else if (wf_id == "wf:poultry_and_soil") {
             wf.asset_id = "asset:poultry_and_soil";
@@ -6094,19 +6094,19 @@ private:
                 wf.workflow_id, wf.asset_id, wf.assigned_node_id, "aff.turn_and_harvest_compost",
                 1U, "task:mu_2_thermophilic_compost_55c",
                 "1. Turn Thermophilic Compost Drum >=55C (328150 mK)",
-                "Node 03: Backyard Compost Bay (23,1,9)", 500000000ULL, 24U,
+                "Node 03: Backyard Compost Bay (23,1,9)", 500000000000ULL, 24U,
                 HaulModality::GRANULAR_HAUL, "compost_drum_probe_v1", "", 328150U, 0U));
             wf.tasks.push_back(make_task(
                 wf.workflow_id, wf.asset_id, wf.assigned_node_id, "aff.pyrolyze_and_quench_biochar",
                 2U, "task:mu_3_tlud_biochar_charge",
                 "2. Run TLUD Pyrolysis Biochar Kiln & Charge Terra Preta",
-                "Node 03: Backyard Kiln Pad (23,1,8)", 900000000ULL, 24U,
+                "Node 03: Backyard Kiln Pad (23,1,8)", 900000000000ULL, 24U,
                 HaulModality::WHEELBARROW_DOLLY_HEAVY_HAUL, "kiln_thermocouple_v1", "", 773150U, 0U));
             wf.tasks.push_back(make_task(
                 wf.workflow_id, wf.asset_id, wf.assigned_node_id, "aff.tend_hens_and_collect_eggs",
                 3U, "task:mu_1_feed_bsfl_collect_eggs",
                 "3. Feed BSFL Larvae & Collect Pasture Eggs [Trophic Closure]",
-                "Node 03: Backyard Poultry Coop (22,1,11)", 400000000ULL, 20U,
+                "Node 03: Backyard Poultry Coop (22,1,11)", 400000000000ULL, 20U,
                 HaulModality::GRANULAR_HAUL));
         } else if (wf_id == "wf:water_and_power") {
             wf.asset_id = "asset:water_and_power";
@@ -6117,13 +6117,13 @@ private:
                 wf.workflow_id, wf.asset_id, wf.assigned_node_id, "aff.draw_potable_water",
                 1U, "task:infra_1_cistern_first_flush",
                 "1. Inspect Cistern First-Flush Diverter & Draw Potable Water",
-                "Node 01: Cistern Pad (18,1,3)", 450000000ULL, 27U,
+                "Node 01: Cistern Pad (18,1,3)", 450000000000ULL, 27U,
                 HaulModality::BUCKET_LIQUID_HAUL));
             wf.tasks.push_back(make_task(
                 wf.workflow_id, wf.asset_id, wf.assigned_node_id, "aff.study_at_workstation",
                 2U, "task:infra_2_solar_bus_balance",
                 "2. Audit 400W PV Array & Verify 48V LiFePO4 Cell Balance",
-                "Node 01: Office Workstation (13,1,3)", 750000000ULL, 18U,
+                "Node 01: Office Workstation (13,1,3)", 750000000000ULL, 18U,
                 HaulModality::NONE, "solar_bus_meter_v1", "", 0U, 0U));
         } else {
             return;
@@ -6222,20 +6222,20 @@ private:
             1U, "1_stage",
             "1. Stage Local Materials & Tooling [Granular Haul]",
             "aff.study_at_workstation",
-            asset->maintenance_exergy_uj / 3ULL + 100000000ULL, 18U,
+            asset->maintenance_exergy_uj / 3ULL + 100000000000ULL, 18U,
             HaulModality::GRANULAR_HAUL, ""));
         wf.tasks.push_back(make_custom_step(
             2U, "2_execute",
             "2. Execute Local Commons Production [Unmodeled micro-detail included]",
             "aff.study_at_workstation",
-            asset->maintenance_exergy_uj / 2ULL + 200000000ULL, 18U,
+            asset->maintenance_exergy_uj / 2ULL + 200000000000ULL, 18U,
             HaulModality::NONE,
             "Confirm physical quality check and local safety envelope verified by steward?"));
         wf.tasks.push_back(make_custom_step(
             3U, "3_distribute",
             "3. Package & Share Output Across Governed Ring",
             "aff.pack_and_deliver_tiffins",
-            asset->maintenance_exergy_uj / 4ULL + 100000000ULL, 23U,
+            asset->maintenance_exergy_uj / 4ULL + 100000000000ULL, 23U,
             HaulModality::TIFFIN_CARRIER_HAUL, ""));
 
         asset->local_workflows_instantiated = 1U;
@@ -6280,55 +6280,55 @@ private:
                  "Inoculated Split-Pea & Mirepoix Seed Packet (2x)",
                  "Seeds & Cultivars",
                  "Certified Pisum sativum + carrot/onion companion seed packets with Rhizobium peat inoculant.",
-                 1200, 400, 350000000ULL, 2U, 0U);
+                 1200, 400, 350000000000ULL, 2U, 0U);
 
         add_item("item:organic_compost_bag",
                  "OMRI Thermophilic Compost & Biochar Bags (2x 20 kg)",
                  "Soil Amendments",
                  "Aged humic compost & charged biochar amendment to remediate compacted suburban clay-turf soil.",
-                 1400, 1100, 1200000000ULL, 2U, 1U);
+                 1400, 1100, 1200000000000ULL, 2U, 1U);
 
         add_item("item:cedar_timber_plank",
                  "Salvaged Western Red Cedar Plank Bundle (2x)",
                  "Joinery & Hardware",
                  "Rot-resistant structural cedar planks for raised garden bed frames, trellises, and poultry coops.",
-                 1800, 600, 1800000000ULL, 2U, 0U);
+                 1800, 600, 1800000000000ULL, 2U, 0U);
 
         add_item("item:culinary_salt_herbs",
                  "Iodized Coastal Sea Salt & Bay Leaf Jar (2x)",
                  "Culinary & Pantry",
                  "Trace-mineral sea salt and dried bay/thyme required for Bigelow-pasteurized Pea Soup.",
-                 600, 200, 250000000ULL, 2U, 0U);
+                 600, 200, 250000000000ULL, 2U, 0U);
 
         add_item("item:grocery_meal_pack",
                  "Green Amazon Everyday Ready-Meal Pack (6 Meals)",
                  "L7 Convenience Groceries",
                  "Pre-packaged L7 delivery meals. Keeps the Steward fed when not cooking locally, but drains Legacy Bank reserve.",
-                 3600, 0, 6400000000ULL, 6U, 0U);
+                 3600, 0, 6400000000000ULL, 6U, 0U);
 
         add_item("item:l2_soil_probe_kit",
                  "UHAI L2 Capacitive Soil Probe & Solenoid Valve Kit",
                  "L2 Telemetry Hardware",
                  "Installs soil_probe_v1 + irrigation_valve_v1 on Node 03 for closed-loop ±1.5% soil moisture & N-P-K telemetry.",
-                 8500, 4000, 4500000000ULL, 1U, 0U);
+                 8500, 4000, 4500000000000ULL, 1U, 0U);
 
         add_item("item:pea_soup_tiffin",
                  "Artisanal Split-Pea & Collagen Broth Tiffin Batch",
                  "Homestead Surplus Marketplace",
                  "Pasteurized 304-stainless tiffin batch of homestead Pea Soup. Can be sold on Green Amazon to offset monthly bills.",
-                 3200, 2800, 2200000000ULL, 1U, 1U);
+                 3200, 2800, 2200000000000ULL, 1U, 1U);
 
         add_item("item:split_peas_batch",
                  "Sun-Dried Heirloom Split Peas (2 kg Batch)",
                  "Homestead Surplus Marketplace",
                  "Locally harvested dry split peas (<14% moisture). Can be bought for the kitchen or sold as surplus.",
-                 1600, 1400, 1400000000ULL, 1U, 1U);
+                 1600, 1400, 1400000000000ULL, 1U, 1U);
 
         add_item("item:pasture_eggs_dozen",
                  "Heritage Pasture Eggs & Broth Bone Pack",
                  "Homestead Surplus Marketplace",
                  "Golden-yolked eggs and collagen broth bones from BSFL-fed heritage hens.",
-                 1200, 1000, 1600000000ULL, 1U, 1U);
+                 1200, 1000, 1600000000000ULL, 1U, 1U);
 
         L7BankTransaction genesis_tx{};
         genesis_tx.tx_id = "tx:genesis_001";
@@ -6352,7 +6352,7 @@ private:
 
         {
             CultivarWorkflowSpec c{};
-            c.seed_exergy_uj = 400000000ULL;
+            c.seed_exergy_uj = 400000000000ULL;
             c.cultivar_id = "cultivar:chrono_virtual_pea";
             c.title = "Chrono-Pod Virtual Pea (Sim-Tuned Fast Cycle)";
             c.species_binomial = "Pisum virtualis";
@@ -6384,7 +6384,7 @@ private:
         }
         {
             CultivarWorkflowSpec c{};
-            c.seed_exergy_uj = 380000000ULL;
+            c.seed_exergy_uj = 380000000000ULL;
             c.cultivar_id = "cultivar:little_marvel_pea";
             c.title = "Little Marvel Bush Pea";
             c.species_binomial = "Pisum sativum var. humile";
@@ -6416,7 +6416,7 @@ private:
         }
         {
             CultivarWorkflowSpec c{};
-            c.seed_exergy_uj = 460000000ULL;
+            c.seed_exergy_uj = 460000000000ULL;
             c.cultivar_id = "cultivar:alderman_telephone_pea";
             c.title = "Alderman Heritage Climbing Pea";
             c.species_binomial = "Pisum sativum";
@@ -6448,7 +6448,7 @@ private:
         }
         {
             CultivarWorkflowSpec c{};
-            c.seed_exergy_uj = 520000000ULL;
+            c.seed_exergy_uj = 520000000000ULL;
             c.cultivar_id = "cultivar:kentucky_wonder_bean";
             c.title = "Kentucky Wonder Heritage Pole Bean";
             c.species_binomial = "Phaseolus vulgaris";
