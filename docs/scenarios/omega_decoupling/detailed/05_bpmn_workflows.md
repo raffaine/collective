@@ -1,0 +1,70 @@
+# Module 05: Executable Layer 4 BPMN 2.0 Workflows, 3-Tier Adaptation Cascade & Cross-Scenario Montages — Scenario Omega (`SCN-OMEGA-DECOUPLING` / `SCN-OMEGA-DECOUPLE`)
+
+* **Scenario:** Scenario Omega — Terminal Decoupling Horizon, Sustainable Post-Scarcity & Planetary Lighthouse (`SCN-OMEGA-DECOUPLING` / `SCN-OMEGA-DECOUPLE`)
+* **Master Detailed Index:** [./README.md](./README.md)
+* **Edição Brasil & Lusofonia (PT-BR):** [../../bra/detailed/05_bpmn_workflows.md](../../bra/detailed/05_bpmn_workflows.md)
+
+---
+
+## 1. Domain A & B Operational Workflow & `< 100 ms` Carapace Dissolution / Planetary Lighthouse State Machine
+
+The state diagram below specifies the coupled execution of **Domain A (`OmegaFiveDomainDecouplingAndEndowmentNode`)** and **Domain B (`OmegaPlanetaryLighthouseAndGenesisSeedbedNode`)**, including the 5-Domain Weakest-Link gate, the $10{,}000\,\mathrm{bp}$ Property Tax Escrow Endowment lock, the `< 100 ms` `col-adversaryd` cryptographic zeroization and `l6_l7.sock` unlink, and the outbound $R_6$ Planetary Lighthouse & Stage 1A Genesis Seedbed loop:
+
+```mermaid
+stateDiagram-v2
+    [*] --> FiveDomainWeakestLinkWatch
+    state "Domain A: OmegaFiveDomainDecouplingAndEndowmentNode" as DomainA {
+        FiveDomainWeakestLinkWatch: Track D1..D5 Across 24 Scenarios for >= 12 Consecutive Lunar Cycles\nVerify compositeDependencyMaxBp <= 500 AND singleDomainWeakestLinkMaxBp <= 500 (-> 200 bp)
+        TaxEndowmentAnd60DayDrill: Lock 10,000 bp Property Tax Escrow Endowment + Unencumbered CLT/PPT/TTC/RPPN\n+ 60-Day Islanded Drill + Entrenched Core >= 8,000 bp (80%) Double Supermajority Vote
+        CarapaceSunsetAndZeroize: File Lawful Articles of Dissolution (Debt = 0) -> Terminate col-adversaryd\n< 100 ms ChaCha20 CSPRNG Zeroization + Unlink l6_l7.sock Forever (Clean EPIPE/EOF)
+        PostScarcityAndEstateLoop: Ecologically Sustainable Post-Scarcity (<= 900 min/wk = 15h/wk Maintenance Toil)\n+ EstateLiberationIntent (R0 Heirlooms to Omicron Kin, R2 Tools to Kappa, DID to Wisdom_Anchor)
+        FiveDomainWeakestLinkWatch --> TaxEndowmentAnd60DayDrill: All 5 Domains <= Threshold for 12 Moons
+        TaxEndowmentAnd60DayDrill --> CarapaceSunsetAndZeroize: 80% Double Supermajority Reaffirmed
+        CarapaceSunsetAndZeroize --> PostScarcityAndEstateLoop
+    }
+
+    state "Domain B: OmegaPlanetaryLighthouseAndGenesisSeedbedNode" as DomainB {
+        OneWayR6LighthouseBroadcast: Hardware Write-Protected Optical Diode (bunkerIsolationismBanned == true)\nBroadcast Chi Cures, Zero Software, Alpha CADs & Iota 300-Yr Monographs Free to Humanity
+        BlindedFledglingSeedIntake: Aggregate Blinded k >= 5 Fledgling Town Requests & Horizon Aspirations\n(AnonymousGenesisSeedRequestAndHorizonLeaseV50, requesterIdentityProtectedFromLayer7Retaliation)
+        GenesisSeedKitDispatch: Allocate >= 500 bp (5%) Annual Industrial Surplus (GenesisSeedbedAllocation)\nFabricate & Ship Stage 1A Genesis Seed Kits (storageVolumeCm3, transportMassMg) + T4 Mentors
+        OneWayR6LighthouseBroadcast --> BlindedFledglingSeedIntake
+        BlindedFledglingSeedIntake --> GenesisSeedKitDispatch
+    }
+```
+
+---
+
+## 2. Three-Tier Layer 4 BPMN Adaptation Cascade (10,000-Tick Oasis Verified)
+
+When a civilizational domain experiences temporary drift during the 60-day islanded drill or when a fledgling community requests a Genesis Seed Kit, `col-curationd` applies the **3-Tier Layer 4 BPMN Adaptation Cascade**:
+
+| Cascade Tier | Trigger Condition in Scenario Omega | Deterministic Layer 4 Adaptation Behavior |
+| :--- | :--- | :--- |
+| **Tier 1: Automatic SI Parameter Scaling** | Seasonal solar/hydro shift or new watershed peer join alters dark-fiber `BCC` channel bandwidth or lighthouse mirror duty cycle. | Automatically rebalances `PoTW` ($3.6 \times 10^{12}\,\mu\mathrm{J}$) multi-hop `HTLC` clearing routes across $10\,\mathrm{Gbps}$ dark-fiber and LoRa links and scales outbound optical-diode broadcast schedules (`mW`, `ms`) without human intervention. |
+| **Tier 2: Governed Macro-Subprocess Substitution** | Any single domain $D_d$ rises above `200 bp` (or `500 bp`) during the 12-lunar-cycle observation window, or a fledgling town cluster reaches $k \ge 5$ blinded seed-kit requests. | Substitutes pre-ratified BPMN macro-subprocess: pauses the `SovereignFederationDeclaration` countdown and broadcasts an automatic `Scenario Pi` `MeshGrowthBeacon` import-substitution fellowship to close the lagging domain gap; or assembles a physical **Stage 1A Genesis Seed Kit** (`storageVolumeCm3`, `transportMassMg`) across `Scenario Alpha`, `Theta`, `Eta`, `Chi`, and `Zero`. |
+| **Tier 3: Constitutional True-Constraint Hard-Block** | Attempt to sever the Layer 7 carapace while any single domain $D_d > 500\,\mathrm{bp}$ or before the Property Tax Escrow Endowment is $10{,}000\,\mathrm{bp}$ funded (`ERR_PREMATURE_CARAPACE_SEVERANCE_VETO`), retain residual Layer 7 SQLite/WAL data after dissolution (`ERR_L7_REMANENCE_OR_SOCKET_LEAK_VETO`), or hoard post-scarcity surplus in bunker isolationism below `500 bp` Genesis Seedbed gifting (`ERR_BUNKER_ISOLATIONISM_FORBIDDEN`). | **Immediate hard-block.** `col-execd` aborts premature severance until all 5 domains and the Tax Endowment satisfy constitutional gates, or enforces the $\ge 500\,\mathrm{bp}$ Planetary Lighthouse & Genesis Seedbed allocation. |
+
+---
+
+## 3. Cross-Scenario Intent Montage Sequence Diagrams
+
+### 3.1 Montage 1 & Montage 2 Coupled Execution (`FiveDomainDecouplingAndCarapaceSunsetMontageV50` & `PlanetaryLighthouseAndGenesisSeedKitMontageV50`)
+
+```mermaid
+sequenceDiagram
+    participant All24 as Preceding 24 Scenarios (Zero..Psi Across 5 Civilizational Domains)
+    participant OmegaA as Scenario Omega Domain A (OmegaFiveDomainDecouplingAndEndowmentNode)
+    participant OmicronPhiKappa as Scenarios Omicron, Phi, Kappa & Iota (Estate Liberation & Wisdom_Anchor)
+    participant OmegaB as Scenario Omega Domain B (OmegaPlanetaryLighthouseAndGenesisSeedbedNode)
+    participant AlphaChiZero as Scenarios Alpha, Theta, Eta, Chi, Zero & Beta (Genesis Seed Kit Fabrication & Freight)
+    participant TauNew as Fledgling Layer 7 Towns & New Scenario Tau Nodes (R5 / R6)
+
+    All24->>OmegaA: 1. Sustain max(D_1..D_5) <= 185 bp for 12 lunar cycles + 10,000 bp Tax Escrow Endowment & CLT/TTC/RPPN lock
+    OmegaA->>OmegaA: 2. Pass 60-day islanded drill & 8,000 bp (80%) double supermajority -> File Articles of Dissolution
+    OmegaA->>OmegaA: 3. Execute < 100 ms (38 ms) CSPRNG zeroization of col-adversaryd & unlink l6_l7.sock forever (<= 15h/wk toil)
+    OmegaA->>OmicronPhiKappa: 4. Execute EstateLiberationIntent (R0 heirlooms to Omicron kin, R2 tools to Kappa, memoir to Iota)
+    OmegaB->>TauNew: 5. Broadcast Chi/Zero/Alpha/Iota breakthroughs via one-way write-protected R6 Planetary Lighthouse optical diode
+    TauNew->>OmegaB: 6. Submit blinded k >= 5 seed request (AnonymousGenesisSeedRequestAndHorizonLeaseV50, 0 L7 retaliation)
+    OmegaB->>AlphaChiZero: 7. Allocate >= 500 bp (680 bp) surplus to assemble Stage 1A Genesis Seed Kit (storageVolumeCm3, transportMassMg)
+    AlphaChiZero->>TauNew: 8. Deliver Mother-Machine CNC, solar/water skid, heirloom seeds & T4 mentors to seed next sovereign node
+```

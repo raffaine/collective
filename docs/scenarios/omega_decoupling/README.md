@@ -3,8 +3,9 @@
 * **Identifier:** `SCN-OMEGA-DECOUPLE`
 * **Horizontal Wave:** Wave F (Health, Resilience, Elder Care, Justice & Terminal Decoupling)
 * **Versioned Full-Stack Specification:** [versions/v1_full_stack_spec.md](./versions/v1_full_stack_spec.md)
+* **Detailed 6-Module Engineering Suite (v3.3):** [detailed/README.md](./detailed/README.md)
 * **Architectural Decision Log:** [CHANGELOG.md](./CHANGELOG.md)
-* **Edição Brasil & Lusofonia (PT-BR):** [bra/README.md](./bra/README.md)
+* **Edição Brasil & Lusofonia (PT-BR):** [bra/README.md](./bra/README.md) | [Suíte Detalhada PT-BR](./bra/detailed/README.md)
 
 ---
 
@@ -45,10 +46,12 @@ Scenario Omega resolves all four traps through five graduation mechanisms:
 ## 4. The Layer 6 Surface: Needs, Intents, Semantic Representations & Application Lenses
 
 ### A. Human Needs & Canonical Intents
-* **`SovereignFederationDeclaration`:** Formal declaration of terminal decoupling readiness—attesting 12 consecutive lunar cycles of five-domain $D_d$ compliance, $10{,}000\,\mathrm{bp}$ Property Tax Escrow Endowment capitalization, and `CLT`/`PPT` deed perfection.
-* **`EstateLiberationIntent`:** Returning a deceased steward's $R_2$ workshop tools to the guild commons while honoring their $R_0$ `Omicron` heirloom bequests with zero probate interference.
-* **`PlanetaryLighthouseBroadcastIntent` & `GenesisSeedbedAllocation`:** Publishing open-source pharmaceutical protocols (`Chi`), software (`Zero`), hardware CADs (`Alpha`), and cultivar genomes (`Eta`) to humanity via one-way $R_6$ optical/radio beacons and dispatching physical Stage 1A Genesis Seed Kits to fledgling communities.
+* **`SovereignFederationDeclaration` (`OmegaFiveDomainDecouplingAndEndowmentNode`):** Formal declaration of terminal decoupling readiness—attesting `consecutiveLunarCyclesMin >= 12` of five-domain weakest-link compliance (`compositeDependencyMaxBp <= 500`, `singleDomainWeakestLinkMaxBp <= 500` converging to $\le 200\,\mathrm{bp}$), $10{,}000\,\mathrm{bp}$ Property Tax Escrow Endowment capitalization (`propertyTaxEscrowEndowmentFundedBp == 10000`), `CLT`/`PPT`/`TTC`/`RPPN` deed perfection, 60-day islanded drill, $8{,}000\,\mathrm{bp}$ Entrenched Core double supermajority, `< 100 ms` `col-adversaryd` zeroization (`l7DatabaseZeroizationMaxMs <= 100`), `l6L7SocketUnlinkedForever == true`, and $\le 900\,\mathrm{min/week}$ ($\le 15\text{ h/week}$, `weeklyMaintenanceToilMaxMinutes <= 900`) post-scarcity stewardship.
+* **`EstateLiberationIntent`:** Returning a deceased steward's $R_2$ workshop tools to `Scenario Kappa` apprentices while honoring their $R_0$ `Scenario Omicron` heirloom bequests and enshrining their DID as a `Wisdom_Anchor` (`Scenario Phi`/`Iota`) with zero probate interference.
+* **`CommunalGenesisSeedAndHorizonSignalIntent` (`AnonymousGenesisSeedRequestAndHorizonLeaseV50`):** Blinded $k$-anonymized ($k \ge 5$, `CCI-2`) signal allowing fledgling communities still inside Layer 7 to request a Stage 1A Genesis Seed Kit without employer/landlord retaliation (`requesterIdentityProtectedFromLayer7Retaliation == true`), and allowing federated members to signal post-scarcity STEAM, cultural, and rewilding aspirations.
+* **`PlanetaryLighthouseBroadcastIntent` & `GenesisSeedbedAllocation` (`OmegaPlanetaryLighthouseAndGenesisSeedbedNode`):** Enforcing the constitutional ban on bunker isolationism (`bunkerIsolationismBanned == true`, `genesisSeedbedSurplusAllocationMinBp >= 500` / $\ge 5\%$ annual surplus) by publishing open-source pharmaceutical protocols (`Chi`), software (`Zero`), hardware CADs (`Alpha`), and cultivar genomes (`Eta`) via one-way write-protected $R_6$ optical diodes (`lighthouseOutboundOpticalDiodeWriteProtected == true`) and dispatching physical Stage 1A Genesis Seed Kits (`storageVolumeCm3`, `transportMassMg`).
 * **`BioregionalTreatyIntent`:** Pure peer-to-peer watershed federation covenants (`Treaty_CID`) settling across dark fiber, LoRa mesh, and zero-sum Pairwise Bilateral Clearing Channels (`BCC`).
+* **Autopoietic Node & Ontology Lifecycle Intents (`v3.3`):** `NodeGenesisIntent` (Pathway A `LOCAL_MESH_SEED`, Pathway B `LEGACY_BEACON_BOOTSTRAP`, and Pathway 4 Walk-In Planetary Lighthouse & Genesis Seed Sanctuary `AnonymousPlanetaryLighthouseAndSeedSanctuaryPassV50`), `NodeEvolutionIntent` (5-pillar Intent-Serving Fitness $\mathcal{F}_{\mathrm{node}}$ and Stage I$\to$III hardware liberation), `NodeDecommissionIntent` (6-Gate Clean Carapace Dissolution), and `OntologyLifecycleIntent` (6-Stage Operational Ontology Lifecycle), orchestrated across **`FiveDomainDecouplingAndCarapaceSunsetMontageV50`** and **`PlanetaryLighthouseAndGenesisSeedKitMontageV50`**.
 
 ### B. Semantic Representations & Deterministic Read-Backs
 * **Asymptotic Carapace Contraction (`Theorem of Calm Interface Permanence`):** In `https://w3id.org/collective/v1/`, as $D_t$ drops from $8500\,\mathrm{bp}$ (Stage 1A suburban seed) past the $5000\,\mathrm{bp}$ halfway gate down to $\le 200\,\mathrm{bp}$ (Stage 3 bioregional federation), outbound traffic across `l6_l7.sock` contracts naturally to zero, while Spatial Homestead Round Coalescing keeps human deliberative attention bounded at $2\text{–}4$ calm daily rounds across $2{,}600+$ background workflows.
@@ -96,11 +99,12 @@ Scenario Omega is the civilizational convergence of ***The Architecture of Bound
 
 ---
 
-## 7. Horizon Council v3.2 Architectural Binding (*The Architecture of Boundless Time* — D1–D8)
+## 7. Horizon Council v3.2 & Autopoietic v3.3 Architectural Binding (*The Architecture of Boundless Time* — D1–D8)
 
 | Horizon Council Dimension | Scenario Omega (`SCN-OMEGA-DECOUPLING` / `omega_decoupling`) Binding |
 | :--- | :--- |
-| **Node Membership Regime ($N_s$) & Unified Voice $V_i(t) = 1 + R_i(t)$** | Full multi-scale polycentric federation ($N=1 \leftrightarrow N=2 \leftrightarrow N \gg 2$ under $V_i(t) = 1 + R_i(t)$, with **Dormant Equilibrium** stability across mature commons). |
-| **Primary Layer 6 Lens & Need-Capture Mode** | All 5 Layer 6 Application Lenses (***The Pantry Lens***, ***The Workshop Lens***, ***The Bakery Lens***, ***Scenario Zero Forge Studio Lens***, and ***The Enveloping Node Hypervisor Lens***) running concurrently over `col-commonsd`. |
-| **Enveloping Node Hypervisor Lease (`cB`, `mW`, `mK`, `mm`)** | Complete 3-tier fractal **Enveloping Node Hypervisor** (*Room/Building $\to$ Street/Microgrid $\to$ Bioregional Watershed*) operating under **Two-Speed Jurisprudence (`D4`)**. |
-| **L4 3-Tier Cascade & Stage I$\to$III Hardware Retrofit Archetype** | Full **Stage III Native Open-Spec Closure (`D7`)**: zero Layer 7 tribute ($\Phi_t = 0$), predictive 5-minute maintenance swaps, and **Zero-Stat Liberation** (*The Architecture of Boundless Time*). |
+| **Dual-Domain Node Classes & Pathway 4 Sanctuary** | **Domain A:** `OmegaFiveDomainDecouplingAndEndowmentNode` + **Domain B:** `OmegaPlanetaryLighthouseAndGenesisSeedbedNode` + **Pathway 4:** `AnonymousPlanetaryLighthouseAndSeedSanctuaryPassV50` (`R0_GUEST`) + **Blinded $k \ge 5$ Seed & Horizon Lease:** `AnonymousGenesisSeedRequestAndHorizonLeaseV50`. |
+| **Node Membership Regime ($N_s$) & Unified Voice $V_i(t) = 1 + R_i(t)$** | Full multi-scale polycentric federation ($N=1 \leftrightarrow N=2 \leftrightarrow N \gg 2$ under $V_i(t) = 1 + R_i(t)$, with $8{,}000\,\mathrm{bp}$ Entrenched Core double supermajority for carapace sunset and **Dormant Equilibrium** stability across mature commons). |
+| **Primary Layer 6 Lens & Need-Capture Mode** | All 5 Layer 6 Application Lenses (***The Pantry Lens***, ***The Workshop Lens***, ***The Bakery Lens***, ***Scenario Zero Forge Studio Lens***, and ***The Enveloping Node Hypervisor Lens***) running concurrently over `col-commonsd` ($\le 15\text{ h/week}$ post-scarcity toil). |
+| **Enveloping Node Hypervisor Lease (`cB`, `mW`, `mK`, `mm`)** | Complete 3-tier fractal **Enveloping Node Hypervisor (`EnvelopingBoundaryLeaseV50`)** (*Room/Building $\to$ Street/Microgrid $\to$ Bioregional Watershed*) operating under **Two-Speed Jurisprudence (`D4`)**. |
+| **L4 3-Tier Cascade, Cross-Scenario Montages & Stage I$\to$III Hardware Liberation** | Full **Stage III Native Open-Spec Closure (`D7`)** across `FiveDomainDecouplingAndCarapaceSunsetMontageV50` and `PlanetaryLighthouseAndGenesisSeedKitMontageV50` (`storageVolumeCm3`, `transportMassMg`): zero Layer 7 tribute ($\Phi_t = 0$, $D_t \le 200\,\mathrm{bp} \to 0\,\mathrm{bp}$) and **Zero-Stat Liberation**. |
