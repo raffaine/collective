@@ -6,7 +6,6 @@
 #include <vector>
 #include <queue>
 #include <functional>
-#include <cmath>
 #include <algorithm>
 #include <array>
 #include <optional>
@@ -36,14 +35,15 @@ enum class ThreatLevel : uint8_t {
 }
 
 struct AdversaryConfig {
-    ThreatLevel threat_level{ThreatLevel::LEVEL_1_STANDARD};
     uint64_t random_seed{1337};
-    double utility_rate_multiplier{1.0};
-    bool enable_bank_freezes{false};
     uint32_t simulation_days{90};
-    double municipal_fine_multiplier{1.0};
-    double backfeed_penalty_usd{0.0};
-    double inspection_frequency_multiplier{1.0};
+    uint32_t utility_rate_multiplier_bp{10000};     // 10,000 bp = 1.0x (30,000 bp = 3.0x surge)
+    uint32_t municipal_fine_multiplier_bp{10000};   // 10,000 bp = 1.0x
+    uint32_t inspection_frequency_bp{10000};        // 10,000 bp = 1.0x (33,300 bp = 3.33x)
+    int64_t  backfeed_penalty_cents{0};             // USD cents ($120.00 = 12,000 cents)
+    ThreatLevel threat_level{ThreatLevel::LEVEL_1_STANDARD};
+    bool     enable_bank_freezes{false};
+    [[maybe_unused]] uint8_t pad_tail_[6]{0};
 
     static AdversaryConfig CreateDefault(ThreatLevel level, uint64_t seed = 1337, uint32_t days = 90) noexcept {
         AdversaryConfig cfg;
@@ -52,32 +52,32 @@ struct AdversaryConfig {
         cfg.simulation_days = days;
         switch (level) {
             case ThreatLevel::LEVEL_0_BENIGN:
-                cfg.utility_rate_multiplier = 0.8;
+                cfg.utility_rate_multiplier_bp = 8000;
                 cfg.enable_bank_freezes = false;
-                cfg.municipal_fine_multiplier = 0.5;
-                cfg.backfeed_penalty_usd = 0.0;
-                cfg.inspection_frequency_multiplier = 0.25;
+                cfg.municipal_fine_multiplier_bp = 5000;
+                cfg.backfeed_penalty_cents = 0;
+                cfg.inspection_frequency_bp = 2500;
                 break;
             case ThreatLevel::LEVEL_1_STANDARD:
-                cfg.utility_rate_multiplier = 1.0;
+                cfg.utility_rate_multiplier_bp = 10000;
                 cfg.enable_bank_freezes = false;
-                cfg.municipal_fine_multiplier = 1.0;
-                cfg.backfeed_penalty_usd = 25.0;
-                cfg.inspection_frequency_multiplier = 0.5;
+                cfg.municipal_fine_multiplier_bp = 10000;
+                cfg.backfeed_penalty_cents = 2500;
+                cfg.inspection_frequency_bp = 5000;
                 break;
             case ThreatLevel::LEVEL_2_HOSTILE:
-                cfg.utility_rate_multiplier = 3.0; // 300% surge (Story 7.1)
+                cfg.utility_rate_multiplier_bp = 30000; // 300% surge (Story 7.1)
                 cfg.enable_bank_freezes = true;
-                cfg.municipal_fine_multiplier = 2.0;
-                cfg.backfeed_penalty_usd = 120.0; // $120.00 curtailment (Story 7.2)
-                cfg.inspection_frequency_multiplier = 1.0;
+                cfg.municipal_fine_multiplier_bp = 20000;
+                cfg.backfeed_penalty_cents = 12000; // $120.00 curtailment (Story 7.2)
+                cfg.inspection_frequency_bp = 10000;
                 break;
             case ThreatLevel::LEVEL_3_SIEGE:
-                cfg.utility_rate_multiplier = 5.0;
+                cfg.utility_rate_multiplier_bp = 50000;
                 cfg.enable_bank_freezes = true;
-                cfg.municipal_fine_multiplier = 5.0;
-                cfg.backfeed_penalty_usd = 500.0;
-                cfg.inspection_frequency_multiplier = 3.33;
+                cfg.municipal_fine_multiplier_bp = 50000;
+                cfg.backfeed_penalty_cents = 50000;
+                cfg.inspection_frequency_bp = 33300;
                 break;
         }
         return cfg;
@@ -137,20 +137,21 @@ struct AdversaryEvent {
     uint64_t event_id{0};
     uint64_t timestamp_sec{0};            // Simulated calendar seconds from epoch
     uint64_t timestamp_seconds{0};        // Alias matching QE test suite
-    double   sim_day{0.0};                // Fractional virtual calendar days (day = timestamp_sec / 86400.0)
-    AdversaryEventType type{AdversaryEventType::UNKNOWN};
-    AdversaryEventType event_type{AdversaryEventType::UNKNOWN}; // Alias matching QE test suite
+    uint64_t sim_day{0};                  // Integer virtual calendar days (timestamp_sec / 86400)
+    int64_t  financial_impact_cents{0};   // Civil fines, tariffs, curtailment fees in USD cents
+    int64_t  financial_penalty_cents{0};  // Alias matching QE test suite in USD cents
     std::string agency_or_monopoly;       // "AmeriGrid", "MetroPower", "City Department", "Stripe"
     std::string description;
-    double financial_impact_fiat_usd{0.0};// Civil fines, tariffs, curtailment fees
-    double financial_penalty{0.0};        // Alias matching QE test suite
     uint32_t cure_period_days{0};         // 30 days, 14 days
+    AdversaryEventType type{AdversaryEventType::UNKNOWN};
+    AdversaryEventType event_type{AdversaryEventType::UNKNOWN}; // Alias matching QE test suite
     MunicipalFsmState fsm_state{MunicipalFsmState::STATE_IDLE};
+    [[maybe_unused]] uint8_t pad_tail_[7]{0};
 
     void SyncAliases() noexcept {
         timestamp_seconds = timestamp_sec;
         event_type = type;
-        financial_penalty = financial_impact_fiat_usd;
+        financial_penalty_cents = financial_impact_cents;
     }
 
     // Min-heap ordering: earliest event has highest priority
@@ -163,11 +164,14 @@ struct AdversaryEvent {
 };
 
 // ============================================================================
-// 3. Deterministic Seedable PRNG: Split-Stream PCG-XSH-RR (Story 7.1)
+// 3. Deterministic Seedable PRNG: Pure-Integer Split-Stream PCG-XSH-RR
 // ============================================================================
 
 class PcgXshRr32 {
 public:
+    static constexpr uint64_t Q30_ONE = (1ULL << 30U);
+    static constexpr uint64_t LN2_Q30 = 744261118ULL; // round(ln(2) * 2^30)
+
     constexpr explicit PcgXshRr32(uint64_t seed = 1337ULL, uint64_t stream = 1ULL) noexcept {
         Seed(seed, stream);
     }
@@ -188,17 +192,61 @@ public:
         return (xorshifted >> rot) | (xorshifted << ((-rot) & 31));
     }
 
-    constexpr double NextDouble() noexcept { // (0.0, 1.0)
-        uint32_t val = Next();
-        double d = (val >> 8) * (1.0 / 16777216.0);
-        return std::clamp(d, 1e-12, 1.0 - 1e-12);
+    // Uniform Q30 scalar strictly inside [1, Q30_ONE - 1]
+    [[nodiscard]] constexpr uint64_t NextUnitQ30() noexcept {
+        const uint64_t u24 = static_cast<uint64_t>(Next() >> 8U);
+        const uint64_t q30 = u24 << 6U;
+        if (q30 == 0ULL) return 1ULL;
+        if (q30 >= Q30_ONE) return Q30_ONE - 1ULL;
+        return q30;
     }
 
-    // Inverse transform sampling for Poisson inter-arrival intervals
-    double NextExponential(double mean_interval_days) noexcept {
-        if (mean_interval_days <= 0.0) return 1e9;
-        double u = NextDouble();
-        return -std::log(1.0 - u) * mean_interval_days;
+    // Uniform basis points [0..10,000]
+    [[nodiscard]] constexpr uint32_t NextUnitBp() noexcept {
+        const uint64_t u24 = static_cast<uint64_t>(Next() >> 8U);
+        return static_cast<uint32_t>((u24 * 10000ULL) >> 24U);
+    }
+
+    // Pure-integer Q30 computation of -ln(1 - u) via range reduction and atanh series up to y^9
+    [[nodiscard]] constexpr uint64_t NextNegLn1MinusUQ30() noexcept {
+        const uint64_t u24 = static_cast<uint64_t>(Next() >> 8U);
+        if (u24 == 0ULL) {
+            return 1ULL; // > 0 guarantee
+        }
+        uint64_t m = (1ULL << 24U) - u24; // 1 <= m < 2^24
+        uint64_t k = 0ULL;
+        while (m < (1ULL << 24U)) {
+            m <<= 1U;
+            ++k;
+        }
+        // m is now in [2^24, 2^25 - 1]; shift left 6 bits to Q30 in [1.0, 2.0)
+        const uint64_t m_q30 = m << 6U;
+        const uint64_t num = m_q30 - Q30_ONE;
+        const uint64_t den = m_q30 + Q30_ONE;
+        const uint64_t y = (num << 30U) / den; // max ~3.58e8 -> y^2 fits comfortably in uint64_t
+        const uint64_t y2 = (y * y) >> 30U;
+        const uint64_t y3 = (y * y2) >> 30U;
+        const uint64_t y5 = (y3 * y2) >> 30U;
+        const uint64_t y7 = (y5 * y2) >> 30U;
+        const uint64_t y9 = (y7 * y2) >> 30U;
+        const uint64_t ln_m_q30 = 2ULL * (y + (y3 / 3ULL) + (y5 / 5ULL) + (y7 / 7ULL) + (y9 / 9ULL));
+        const uint64_t neg_ln = (k * LN2_Q30 > ln_m_q30) ? (k * LN2_Q30 - ln_m_q30) : 1ULL;
+        return (neg_ln > 0ULL) ? neg_ln : 1ULL;
+    }
+
+    // Overflow-safe 64-bit Q30 fixed-point multiply-shift: (a_q30 * b) >> 30
+    [[nodiscard]] static constexpr uint64_t MulShift30(uint64_t a_q30, uint64_t b) noexcept {
+        const uint64_t a_hi = a_q30 >> 30U;
+        const uint64_t a_lo = a_q30 & (Q30_ONE - 1ULL);
+        const uint64_t b_hi = b >> 30U;
+        const uint64_t b_lo = b & (Q30_ONE - 1ULL);
+        return ((a_hi * b_hi) << 30U) + (a_hi * b_lo) + (a_lo * b_hi) + ((a_lo * b_lo) >> 30U);
+    }
+
+    // Pure-integer exponential inter-arrival interval in seconds (or scaled units)
+    [[nodiscard]] constexpr uint64_t NextExponentialUnits(uint64_t mean_units) noexcept {
+        if (mean_units == 0ULL) return 0ULL;
+        return MulShift30(NextNegLn1MinusUQ30(), mean_units);
     }
 
 private:
@@ -210,65 +258,86 @@ private:
 // 4. Macroeconomic Distress & Migration Wave Generator (SS-EP7-007)
 // ============================================================================
 
-constexpr float MIGRATION_DISTRESS_THRESHOLD = 0.65f;
+constexpr uint32_t MIGRATION_DISTRESS_THRESHOLD_BP = 6500U;
 constexpr uint8_t UNVERIFIED_MIGRANT_TRUST_RING = 6; // Ring R6: Unverified Migrant
 constexpr uint16_t MIN_MIGRATION_COHORT_SIZE = 1;
 constexpr uint16_t MAX_MIGRATION_COHORT_SIZE = 12;
 
 struct LegacyDistressIndex {
-    float cpi_inflation_shock{0.0f};    // Simulated fiat CPI inflation spike [0.0, 1.0]
-    float grid_blackout_severity{0.0f}; // Legacy utility grid blackout index [0.0, 1.0]
-    float climate_shock_severity{0.0f}; // Regional heat/drought shock index [0.0, 1.0]
-    float threat_level_weight{0.0f};    // Monotonic threat level baseline [0.0, 1.0]
-    float value{0.0f};                  // Composite D_legacy(t) in [0.0, 1.0]
-    uint8_t dominant_trigger_code{1};   // 1=FiatInflation, 2=GridBlackout, 3=ClimateShock
+    uint32_t cpi_inflation_shock_bp{0};    // Simulated fiat CPI inflation spike [0..10,000 bp]
+    uint32_t grid_blackout_severity_bp{0}; // Legacy utility grid blackout index [0..10,000 bp]
+    uint32_t climate_shock_severity_bp{0}; // Regional heat/drought shock index [0..10,000 bp]
+    uint32_t threat_level_weight_bp{0};    // Monotonic threat level baseline [0..10,000 bp]
+    uint32_t value_bp{0};                  // Composite D_legacy(t) in [0..10,000 bp]
+    uint8_t  dominant_trigger_code{1};     // 1=FiatInflation, 2=GridBlackout, 3=ClimateShock
     [[maybe_unused]] uint8_t reserved[3]{0};
 
-    static constexpr float Threshold = MIGRATION_DISTRESS_THRESHOLD;
+    static constexpr uint32_t ThresholdBp = MIGRATION_DISTRESS_THRESHOLD_BP;
 
     constexpr LegacyDistressIndex() noexcept = default;
-    constexpr explicit LegacyDistressIndex(float raw_val) noexcept
-        : value(SanitizeUnitScalar(raw_val)) {}
+    constexpr explicit LegacyDistressIndex(int32_t raw_bp) noexcept
+        : value_bp(SanitizeUnitBp(raw_bp)) {}
 
-    [[nodiscard]] static float SanitizeUnitScalar(float v) noexcept {
-        if (std::isnan(v)) return 0.0f;
-        if (std::isinf(v)) return (v > 0.0f) ? 1.0f : 0.0f;
-        return std::clamp(v, 0.0f, 1.0f);
+    [[nodiscard]] static constexpr uint32_t SanitizeUnitBp(int32_t v_bp) noexcept {
+        if (v_bp <= 0) return 0U;
+        if (v_bp >= 10000) return 10000U;
+        return static_cast<uint32_t>(v_bp);
     }
 
-    [[nodiscard]] static constexpr float ThreatBaselineWeight(ThreatLevel level) noexcept {
+    [[nodiscard]] static constexpr uint32_t ThreatBaselineWeightBp(ThreatLevel level) noexcept {
         switch (level) {
-            case ThreatLevel::LEVEL_0_BENIGN:   return 0.08f;
-            case ThreatLevel::LEVEL_1_STANDARD: return 0.42f;
-            case ThreatLevel::LEVEL_2_HOSTILE:  return 0.68f;
-            case ThreatLevel::LEVEL_3_SIEGE:    return 0.90f;
+            case ThreatLevel::LEVEL_0_BENIGN:   return 800U;
+            case ThreatLevel::LEVEL_1_STANDARD: return 4200U;
+            case ThreatLevel::LEVEL_2_HOSTILE:  return 6800U;
+            case ThreatLevel::LEVEL_3_SIEGE:    return 9000U;
         }
-        return 0.42f;
+        return 4200U;
     }
 
-    [[nodiscard]] static LegacyDistressIndex FromFactors(
-        float cpi_spike,
-        float grid_blackout,
+    // Pure-integer 14-day periodic sinusoidal shock wave [0..10,000 bp] (zero trigonometry/FP)
+    static constexpr uint32_t kSinWave28Bp[28] = {
+        5000U, 6113U, 7169U, 8117U, 8909U, 9505U, 9875U,
+        10000U, 9875U, 9505U, 8909U, 8117U, 7169U, 6113U,
+        5000U, 3887U, 2831U, 1883U, 1091U, 495U, 125U,
+        0U, 125U, 495U, 1091U, 1883U, 2831U, 3887U
+    };
+
+    [[nodiscard]] static constexpr uint32_t CycleWave14DaysBp(uint64_t sim_sec) noexcept {
+        constexpr uint64_t PERIOD_SEC = 14ULL * 86400ULL;
+        constexpr uint64_t STEP_SEC = 43200ULL; // 12 hours per slot (28 slots = 14 days)
+        const uint64_t phase_sec = sim_sec % PERIOD_SEC;
+        const size_t idx0 = static_cast<size_t>(phase_sec / STEP_SEC) % 28U;
+        const size_t idx1 = (idx0 + 1U) % 28U;
+        const uint64_t rem = phase_sec % STEP_SEC;
+        const int64_t v0 = static_cast<int64_t>(kSinWave28Bp[idx0]);
+        const int64_t v1 = static_cast<int64_t>(kSinWave28Bp[idx1]);
+        const int64_t interp = v0 + (((v1 - v0) * static_cast<int64_t>(rem)) / static_cast<int64_t>(STEP_SEC));
+        return static_cast<uint32_t>(std::clamp<int64_t>(interp, 0LL, 10000LL));
+    }
+
+    [[nodiscard]] static LegacyDistressIndex FromFactorsBp(
+        int32_t cpi_spike_bp,
+        int32_t grid_blackout_bp,
         ThreatLevel level,
-        float climate_shock = 0.0f) noexcept {
+        int32_t climate_shock_bp = 0) noexcept {
         LegacyDistressIndex idx{};
-        idx.cpi_inflation_shock = SanitizeUnitScalar(cpi_spike);
-        idx.grid_blackout_severity = SanitizeUnitScalar(grid_blackout);
-        idx.climate_shock_severity = SanitizeUnitScalar(climate_shock);
-        idx.threat_level_weight = ThreatBaselineWeight(level);
+        idx.cpi_inflation_shock_bp = SanitizeUnitBp(cpi_spike_bp);
+        idx.grid_blackout_severity_bp = SanitizeUnitBp(grid_blackout_bp);
+        idx.climate_shock_severity_bp = SanitizeUnitBp(climate_shock_bp);
+        idx.threat_level_weight_bp = ThreatBaselineWeightBp(level);
 
-        const float raw_composite =
-            0.40f * idx.threat_level_weight +
-            0.30f * idx.cpi_inflation_shock +
-            0.20f * idx.grid_blackout_severity +
-            0.10f * idx.climate_shock_severity;
-        idx.value = SanitizeUnitScalar(raw_composite);
+        const uint32_t raw_composite =
+            (40U * idx.threat_level_weight_bp +
+             30U * idx.cpi_inflation_shock_bp +
+             20U * idx.grid_blackout_severity_bp +
+             10U * idx.climate_shock_severity_bp) / 100U;
+        idx.value_bp = SanitizeUnitBp(static_cast<int32_t>(raw_composite));
 
-        if (idx.grid_blackout_severity > idx.cpi_inflation_shock &&
-            idx.grid_blackout_severity >= idx.climate_shock_severity) {
+        if (idx.grid_blackout_severity_bp > idx.cpi_inflation_shock_bp &&
+            idx.grid_blackout_severity_bp >= idx.climate_shock_severity_bp) {
             idx.dominant_trigger_code = static_cast<uint8_t>(oasis::uhai::MigrationTriggerReason::GRID_BLACKOUT);
-        } else if (idx.climate_shock_severity > idx.cpi_inflation_shock &&
-                   idx.climate_shock_severity > idx.grid_blackout_severity) {
+        } else if (idx.climate_shock_severity_bp > idx.cpi_inflation_shock_bp &&
+                   idx.climate_shock_severity_bp > idx.grid_blackout_severity_bp) {
             idx.dominant_trigger_code = static_cast<uint8_t>(oasis::uhai::MigrationTriggerReason::CLIMATE_SHOCK);
         } else {
             idx.dominant_trigger_code = static_cast<uint8_t>(oasis::uhai::MigrationTriggerReason::FIAT_INFLATION);
@@ -276,112 +345,123 @@ struct LegacyDistressIndex {
         return idx;
     }
 
-    [[nodiscard]] static LegacyDistressIndex Evaluate(
+    [[nodiscard]] static LegacyDistressIndex EvaluateAtSec(
         ThreatLevel level,
         uint64_t random_seed,
-        double sim_day,
-        float cpi_override = -1.0f,
-        float blackout_override = -1.0f,
-        float climate_override = -1.0f) noexcept {
-        const double clamped_day = (std::isnan(sim_day) || std::isinf(sim_day) || sim_day < 0.0) ? 0.0 : sim_day;
-        const uint64_t day_bucket = static_cast<uint64_t>(clamped_day * 10.0);
+        uint64_t sim_sec,
+        int32_t cpi_override_bp = -1,
+        int32_t blackout_override_bp = -1,
+        int32_t climate_override_bp = -1) noexcept {
+        const uint64_t day_bucket = (sim_sec * 10ULL) / 86400ULL;
         PcgXshRr32 prng(random_seed ^ (day_bucket * 0x9E3779B97F4A7C15ULL), 77ULL);
 
-        float level_scale = 0.0f;
-        float level_floor = 0.0f;
+        uint32_t level_scale_bp = 0U;
+        uint32_t level_floor_bp = 0U;
         switch (level) {
             case ThreatLevel::LEVEL_0_BENIGN:
-                level_scale = 0.20f;
-                level_floor = 0.05f;
+                level_scale_bp = 2000U;
+                level_floor_bp = 500U;
                 break;
             case ThreatLevel::LEVEL_1_STANDARD:
-                level_scale = 0.62f;
-                level_floor = 0.42f;
+                level_scale_bp = 6200U;
+                level_floor_bp = 4200U;
                 break;
             case ThreatLevel::LEVEL_2_HOSTILE:
-                level_scale = 0.85f;
-                level_floor = 0.66f;
+                level_scale_bp = 8500U;
+                level_floor_bp = 6600U;
                 break;
             case ThreatLevel::LEVEL_3_SIEGE:
-                level_scale = 0.98f;
-                level_floor = 0.82f;
+                level_scale_bp = 9800U;
+                level_floor_bp = 8200U;
                 break;
         }
 
-        const float u_cpi = static_cast<float>(prng.NextDouble());
-        const float u_blk = static_cast<float>(prng.NextDouble());
-        const float u_clm = static_cast<float>(prng.NextDouble());
+        const uint32_t u_cpi = prng.NextUnitBp();
+        const uint32_t u_blk = prng.NextUnitBp();
+        const uint32_t u_clm = prng.NextUnitBp();
+        const uint32_t cycle_wave = CycleWave14DaysBp(sim_sec);
+        const uint32_t span = level_scale_bp - level_floor_bp;
 
-        // Periodic macroeconomic shock wave modulation (14-day inflation/blackout cycle)
-        const float cycle_wave = 0.5f * (1.0f + std::sin(static_cast<float>(clamped_day) * 0.44879895f));
+        const uint32_t mix_cpi = (55U * u_cpi + 45U * cycle_wave) / 100U;
+        const uint32_t mix_blk = (50U * u_blk + 50U * cycle_wave) / 100U;
 
-        const float cpi = (cpi_override >= 0.0f)
-            ? SanitizeUnitScalar(cpi_override)
-            : SanitizeUnitScalar(level_floor + (level_scale - level_floor) * (0.55f * u_cpi + 0.45f * cycle_wave));
-        const float blackout = (blackout_override >= 0.0f)
-            ? SanitizeUnitScalar(blackout_override)
-            : SanitizeUnitScalar(level_floor + (level_scale - level_floor) * (0.50f * u_blk + 0.50f * cycle_wave));
-        const float climate = (climate_override >= 0.0f)
-            ? SanitizeUnitScalar(climate_override)
-            : SanitizeUnitScalar(level_floor * 0.85f + (level_scale - level_floor) * u_clm);
+        const int32_t cpi_bp = (cpi_override_bp >= 0)
+            ? static_cast<int32_t>(SanitizeUnitBp(cpi_override_bp))
+            : static_cast<int32_t>(level_floor_bp + ((span * mix_cpi) / 10000U));
+        const int32_t blackout_bp = (blackout_override_bp >= 0)
+            ? static_cast<int32_t>(SanitizeUnitBp(blackout_override_bp))
+            : static_cast<int32_t>(level_floor_bp + ((span * mix_blk) / 10000U));
+        const int32_t climate_bp = (climate_override_bp >= 0)
+            ? static_cast<int32_t>(SanitizeUnitBp(climate_override_bp))
+            : static_cast<int32_t>(((level_floor_bp * 85U) / 100U) + ((span * u_clm) / 10000U));
 
-        LegacyDistressIndex idx = FromFactors(cpi, blackout, level, climate);
-        if (cpi_override < 0.0f && blackout_override < 0.0f && climate_override < 0.0f) {
+        LegacyDistressIndex idx = FromFactorsBp(cpi_bp, blackout_bp, level, climate_bp);
+        if (cpi_override_bp < 0 && blackout_override_bp < 0 && climate_override_bp < 0) {
             if (level == ThreatLevel::LEVEL_0_BENIGN) {
-                idx.value = std::min(idx.value, 0.35f);
-            } else if (level == ThreatLevel::LEVEL_2_HOSTILE && cycle_wave >= 0.45f) {
-                idx.value = std::max(idx.value, 0.68f);
+                idx.value_bp = std::min(idx.value_bp, 3500U);
+            } else if (level == ThreatLevel::LEVEL_2_HOSTILE && cycle_wave >= 4500U) {
+                idx.value_bp = std::max(idx.value_bp, 6800U);
             } else if (level == ThreatLevel::LEVEL_3_SIEGE) {
-                idx.value = std::max(idx.value, 0.82f);
+                idx.value_bp = std::max(idx.value_bp, 8200U);
             }
         }
         return idx;
     }
 
-    [[nodiscard]] static float Compute(ThreatLevel level, uint64_t random_seed, double sim_day) noexcept {
-        return Evaluate(level, random_seed, sim_day).value;
+    [[nodiscard]] static LegacyDistressIndex Evaluate(
+        ThreatLevel level,
+        uint64_t random_seed,
+        uint64_t sim_day,
+        int32_t cpi_override_bp = -1,
+        int32_t blackout_override_bp = -1,
+        int32_t climate_override_bp = -1) noexcept {
+        return EvaluateAtSec(
+            level, random_seed, sim_day * 86400ULL,
+            cpi_override_bp, blackout_override_bp, climate_override_bp);
+    }
+
+    [[nodiscard]] static uint32_t ComputeBp(ThreatLevel level, uint64_t random_seed, uint64_t sim_day) noexcept {
+        return Evaluate(level, random_seed, sim_day).value_bp;
     }
 
     [[nodiscard]] constexpr bool IsAboveThreshold() const noexcept {
-        return value >= MIGRATION_DISTRESS_THRESHOLD;
+        return value_bp >= MIGRATION_DISTRESS_THRESHOLD_BP;
     }
 
-    constexpr operator float() const noexcept {
-        return value;
+    constexpr operator uint32_t() const noexcept {
+        return value_bp;
     }
 };
 
-[[nodiscard]] inline float ComputeLegacyDistressIndex(
+[[nodiscard]] inline uint32_t ComputeLegacyDistressBp(
     ThreatLevel level,
     uint64_t random_seed,
-    double sim_day) noexcept {
-    return LegacyDistressIndex::Compute(level, random_seed, sim_day);
+    uint64_t sim_day) noexcept {
+    return LegacyDistressIndex::ComputeBp(level, random_seed, sim_day);
 }
 
-[[nodiscard]] inline float ComputeLegacyDistressIndex(
-    float cpi_inflation_spike,
-    float grid_blackout_severity,
+[[nodiscard]] inline uint32_t ComputeLegacyDistressBp(
+    int32_t cpi_inflation_spike_bp,
+    int32_t grid_blackout_severity_bp,
     ThreatLevel level,
-    float climate_shock = 0.0f) noexcept {
-    return LegacyDistressIndex::FromFactors(
-               cpi_inflation_spike, grid_blackout_severity, level, climate_shock)
-        .value;
+    int32_t climate_shock_bp = 0) noexcept {
+    return LegacyDistressIndex::FromFactorsBp(
+               cpi_inflation_spike_bp, grid_blackout_severity_bp, level, climate_shock_bp)
+        .value_bp;
 }
 
 [[nodiscard]] inline oasis::uhai::MigrationWaveArrivalEvent SanitizeMigrationWaveEvent(
     oasis::uhai::MigrationWaveArrivalEvent ev) noexcept {
-    ev.legacy_distress_index = LegacyDistressIndex::SanitizeUnitScalar(ev.legacy_distress_index);
+    ev.legacy_distress_bp = LegacyDistressIndex::SanitizeUnitBp(static_cast<int32_t>(ev.legacy_distress_bp));
+    ev.initial_stress_mean_bp = std::clamp(ev.initial_stress_mean_bp, 5000U, 8500U);
 
-    if (std::isnan(ev.initial_stress_mean) || std::isinf(ev.initial_stress_mean)) {
-        ev.initial_stress_mean = 0.65f;
+    constexpr int64_t MIN_CALORIC_DEFICIT_UJ = 418'400'000'000LL;     // 100 kcal
+    constexpr int64_t DEFAULT_CALORIC_DEFICIT_UJ = 2'510'400'000'000LL; // 600 kcal
+    constexpr int64_t MAX_CALORIC_DEFICIT_UJ = 20'920'000'000'000LL;  // 5,000 kcal
+    if (ev.caloric_deficit_uj <= 0LL) {
+        ev.caloric_deficit_uj = DEFAULT_CALORIC_DEFICIT_UJ;
     } else {
-        ev.initial_stress_mean = std::clamp(ev.initial_stress_mean, 0.50f, 0.85f);
-    }
-
-    if (std::isnan(ev.caloric_deficit_kcal) || std::isinf(ev.caloric_deficit_kcal) || ev.caloric_deficit_kcal <= 0.0f) {
-        ev.caloric_deficit_kcal = 600.0f;
-    } else {
-        ev.caloric_deficit_kcal = std::clamp(ev.caloric_deficit_kcal, 100.0f, 5000.0f);
+        ev.caloric_deficit_uj = std::clamp(ev.caloric_deficit_uj, MIN_CALORIC_DEFICIT_UJ, MAX_CALORIC_DEFICIT_UJ);
     }
 
     if (ev.cohort_size < MIN_MIGRATION_COHORT_SIZE) {
@@ -400,25 +480,35 @@ struct LegacyDistressIndex {
     return ev;
 }
 
-[[nodiscard]] inline oasis::uhai::MigrationWaveArrivalEvent BuildMigrationWaveEvent(
+[[nodiscard]] inline oasis::uhai::MigrationWaveArrivalEvent BuildMigrationWaveEventAtSec(
     uint32_t wave_id,
     uint64_t random_seed,
-    double sim_day,
+    uint64_t physical_sec,
     const LegacyDistressIndex& distress,
     ThreatLevel level) noexcept {
     PcgXshRr32 prng(random_seed ^ (static_cast<uint64_t>(wave_id) * 0xBF58476D1CE4E5B9ULL), 88ULL);
 
     oasis::uhai::MigrationWaveArrivalEvent ev{};
-    const double clamped_day = (std::isnan(sim_day) || std::isinf(sim_day) || sim_day < 0.0) ? 0.0 : sim_day;
-    const uint64_t physical_sec = static_cast<uint64_t>(clamped_day * 86400.0);
     ev.timestamp_hlc = (physical_sec << 16u) | static_cast<uint64_t>(wave_id & 0xFFFFu);
     ev.wave_id = (wave_id == 0) ? 1u : wave_id;
     ev.deterministic_seed = prng.Next();
-    ev.legacy_distress_index = std::clamp(distress.value, 0.0f, 1.0f);
+    ev.legacy_distress_bp = std::min(distress.value_bp, 10000U);
 
-    const float excess = std::clamp((ev.legacy_distress_index - MIGRATION_DISTRESS_THRESHOLD) / 0.35f, 0.0f, 1.0f);
-    ev.initial_stress_mean = std::clamp(0.50f + 0.35f * excess, 0.50f, 0.85f);
-    ev.caloric_deficit_kcal = std::clamp(500.0f + 400.0f * excess, 500.0f, 900.0f);
+    const int64_t clamped_distress = static_cast<int64_t>(ev.legacy_distress_bp);
+    const int64_t excess_bp = std::clamp<int64_t>(
+        ((clamped_distress - static_cast<int64_t>(MIGRATION_DISTRESS_THRESHOLD_BP)) * 10000LL) / 3500LL,
+        0LL,
+        10000LL);
+    ev.initial_stress_mean_bp = static_cast<uint32_t>(
+        std::clamp<int64_t>(5000LL + ((3500LL * excess_bp) / 10000LL), 5000LL, 8500LL));
+
+    constexpr int64_t BASE_500_KCAL_UJ = 2'092'000'000'000LL; // 500 kcal * 4.184e9 uJ/kcal
+    constexpr int64_t SPAN_400_KCAL_UJ = 1'673'600'000'000LL; // 400 kcal * 4.184e9 uJ/kcal
+    constexpr int64_t MAX_900_KCAL_UJ  = 3'765'600'000'000LL; // 900 kcal
+    ev.caloric_deficit_uj = std::clamp<int64_t>(
+        BASE_500_KCAL_UJ + ((SPAN_400_KCAL_UJ * excess_bp) / 10000LL),
+        BASE_500_KCAL_UJ,
+        MAX_900_KCAL_UJ);
 
     uint16_t min_cohort = 1;
     uint16_t max_cohort = 4;
@@ -443,6 +533,15 @@ struct LegacyDistressIndex {
     ev.trigger_reason_code = distress.dominant_trigger_code;
 
     return SanitizeMigrationWaveEvent(ev);
+}
+
+[[nodiscard]] inline oasis::uhai::MigrationWaveArrivalEvent BuildMigrationWaveEvent(
+    uint32_t wave_id,
+    uint64_t random_seed,
+    uint64_t sim_day,
+    const LegacyDistressIndex& distress,
+    ThreatLevel level) noexcept {
+    return BuildMigrationWaveEventAtSec(wave_id, random_seed, sim_day * 86400ULL, distress, level);
 }
 
 struct LayerAdjacencyHop {
@@ -502,9 +601,8 @@ inline MigrationWavePropagationResult PropagateMigrationWaveInward(
         return result;
     }
 
-    // Require macroeconomic distress threshold D_legacy(t) >= 0.65f
-    if (std::isnan(raw_event.legacy_distress_index) ||
-        raw_event.legacy_distress_index < MIGRATION_DISTRESS_THRESHOLD) {
+    // Require macroeconomic distress threshold D_legacy(t) >= 6500 bp
+    if (raw_event.legacy_distress_bp < MIGRATION_DISTRESS_THRESHOLD_BP) {
         result.success = false;
         return result;
     }
@@ -550,13 +648,12 @@ struct DesEngineStats {
     uint64_t merchant_reserve_holds{0};
     uint64_t bank_account_freezes{0};
     uint64_t regulatory_raids{0};
-    double total_fines_levied_usd{0.0};
+    int64_t  total_fines_levied_cents{0};
 };
 
 struct ScheduledMigrationWave {
     uint64_t timestamp_sec{0};
     oasis::uhai::MigrationWaveArrivalEvent event{};
-    [[maybe_unused]] uint32_t reserved{0};
 
     bool operator>(const ScheduledMigrationWave& other) const noexcept {
         if (timestamp_sec != other.timestamp_sec) {
@@ -581,7 +678,7 @@ public:
     [[nodiscard]] const AdversaryConfig& GetConfig() const noexcept { return config_; }
     [[nodiscard]] const DesEngineStats& GetStats() const noexcept { return stats_; }
     [[nodiscard]] uint64_t GetCurrentSimTimeSec() const noexcept { return current_sim_time_sec_; }
-    [[nodiscard]] double GetCurrentSimDay() const noexcept { return static_cast<double>(current_sim_time_sec_) / 86400.0; }
+    [[nodiscard]] uint64_t GetCurrentSimDay() const noexcept { return current_sim_time_sec_ / 86400ULL; }
     [[nodiscard]] size_t PendingEventsCount() const noexcept { return queue_.size(); }
     [[nodiscard]] size_t EventCount() const noexcept { return queue_.size(); }
     [[nodiscard]] bool HasNextEvent() const noexcept { return !queue_.empty(); }
@@ -598,27 +695,28 @@ public:
     }
 
     [[nodiscard]] LegacyDistressIndex EvaluateDistressAtDay(
-        double sim_day,
-        float cpi_override = -1.0f,
-        float blackout_override = -1.0f,
-        float climate_override = -1.0f) const noexcept {
+        uint64_t sim_day,
+        int32_t cpi_override_bp = -1,
+        int32_t blackout_override_bp = -1,
+        int32_t climate_override_bp = -1) const noexcept {
         return LegacyDistressIndex::Evaluate(
             config_.threat_level, config_.random_seed, sim_day,
-            cpi_override, blackout_override, climate_override);
+            cpi_override_bp, blackout_override_bp, climate_override_bp);
     }
 
-    [[nodiscard]] float GetCurrentLegacyDistressIndex() const noexcept {
-        return EvaluateDistressAtDay(GetCurrentSimDay()).value;
+    [[nodiscard]] uint32_t GetCurrentLegacyDistressBp() const noexcept {
+        return LegacyDistressIndex::EvaluateAtSec(
+            config_.threat_level, config_.random_seed, current_sim_time_sec_).value_bp;
     }
 
     std::optional<oasis::uhai::MigrationWaveArrivalEvent> TryEmitMigrationWave(
-        double sim_day,
-        float distress_override = -1.0f) {
+        uint64_t sim_day,
+        int32_t distress_override_bp = -1) {
         LegacyDistressIndex distress = EvaluateDistressAtDay(sim_day);
-        if (distress_override >= 0.0f) {
-            distress.value = LegacyDistressIndex::SanitizeUnitScalar(distress_override);
+        if (distress_override_bp >= 0) {
+            distress.value_bp = LegacyDistressIndex::SanitizeUnitBp(distress_override_bp);
         }
-        if (distress.value < MIGRATION_DISTRESS_THRESHOLD) {
+        if (distress.value_bp < MIGRATION_DISTRESS_THRESHOLD_BP) {
             return std::nullopt;
         }
         const uint32_t wave_id = next_wave_id_++;
@@ -636,8 +734,8 @@ public:
         next_wave_id_ = 1;
         stats_ = {};
         fsm_state_ = MunicipalFsmState::STATE_IDLE;
-        ScheduleInitialStreams(static_cast<double>(config_.simulation_days));
-        ScheduleMigrationWaves(static_cast<double>(config_.simulation_days));
+        ScheduleInitialStreams(config_.simulation_days);
+        ScheduleMigrationWaves(config_.simulation_days);
     }
 
     void GenerateEvents() {
@@ -698,82 +796,85 @@ public:
     }
 
     // Convenience method to advance virtual calendar days
-    std::vector<AdversaryEvent> AdvanceDays(double virtual_days) {
-        uint64_t target_sec = static_cast<uint64_t>(virtual_days * 86400.0);
-        return AdvanceTo(target_sec);
+    std::vector<AdversaryEvent> AdvanceDays(uint64_t virtual_days) {
+        return AdvanceTo(virtual_days * 86400ULL);
     }
 
 private:
-    void ScheduleMigrationWaves(double horizon_days) {
-        if (config_.threat_level == ThreatLevel::LEVEL_0_BENIGN) {
-            return; // Benign environment stays below 0.65 distress threshold
+    void ScheduleMigrationWaves(uint64_t horizon_days) {
+        if (config_.threat_level == ThreatLevel::LEVEL_0_BENIGN || horizon_days == 0ULL) {
+            return; // Benign environment stays below 6500 bp distress threshold
         }
 
         PcgXshRr32 prng_mig(config_.random_seed, 7ULL);
-        double mean_wave_interval_days = 28.0;
+        uint64_t mean_wave_interval_sec = 28ULL * 86400ULL;
         switch (config_.threat_level) {
             case ThreatLevel::LEVEL_0_BENIGN:   return;
-            case ThreatLevel::LEVEL_1_STANDARD: mean_wave_interval_days = 35.0; break;
-            case ThreatLevel::LEVEL_2_HOSTILE:  mean_wave_interval_days = 18.0; break;
-            case ThreatLevel::LEVEL_3_SIEGE:    mean_wave_interval_days = 9.0;  break;
+            case ThreatLevel::LEVEL_1_STANDARD: mean_wave_interval_sec = 35ULL * 86400ULL; break;
+            case ThreatLevel::LEVEL_2_HOSTILE:  mean_wave_interval_sec = 18ULL * 86400ULL; break;
+            case ThreatLevel::LEVEL_3_SIEGE:    mean_wave_interval_sec = 9ULL * 86400ULL;  break;
         }
 
-        double t_m = 0.0;
+        const uint64_t horizon_sec = horizon_days * 86400ULL;
+        uint64_t t_m_sec = 0ULL;
         while (true) {
-            t_m += prng_mig.NextExponential(mean_wave_interval_days);
-            if (t_m >= horizon_days) break;
+            t_m_sec += prng_mig.NextExponentialUnits(mean_wave_interval_sec);
+            if (t_m_sec >= horizon_sec) break;
 
-            // At scheduled shock points, evaluate macroeconomic distress (with inflation/blackout spike)
-            const float shock_boost = (config_.threat_level == ThreatLevel::LEVEL_1_STANDARD) ? 0.85f : -1.0f;
-            LegacyDistressIndex distress = EvaluateDistressAtDay(t_m, shock_boost, shock_boost);
-            if (distress.value >= MIGRATION_DISTRESS_THRESHOLD) {
+            const int32_t shock_boost_bp = (config_.threat_level == ThreatLevel::LEVEL_1_STANDARD) ? 8500 : -1;
+            LegacyDistressIndex distress = LegacyDistressIndex::EvaluateAtSec(
+                config_.threat_level, config_.random_seed, t_m_sec, shock_boost_bp, shock_boost_bp);
+            if (distress.value_bp >= MIGRATION_DISTRESS_THRESHOLD_BP) {
                 const uint32_t wave_id = next_wave_id_++;
                 ScheduledMigrationWave mw{};
-                mw.timestamp_sec = static_cast<uint64_t>(t_m * 86400.0);
-                mw.event = BuildMigrationWaveEvent(wave_id, config_.random_seed, t_m, distress, config_.threat_level);
+                mw.timestamp_sec = t_m_sec;
+                mw.event = BuildMigrationWaveEventAtSec(wave_id, config_.random_seed, t_m_sec, distress, config_.threat_level);
                 migration_wave_queue_.push(mw);
             }
         }
     }
 
-    void ScheduleInitialStreams(double horizon_days) {
-        double scale = 1.0;
+    void ScheduleInitialStreams(uint64_t horizon_days) {
+        if (horizon_days == 0ULL) return;
+        const uint64_t horizon_sec = horizon_days * 86400ULL;
+        uint64_t scale_bp = 10000ULL;
         switch (config_.threat_level) {
-            case ThreatLevel::LEVEL_0_BENIGN:   scale = 4.0; break;
-            case ThreatLevel::LEVEL_1_STANDARD: scale = 2.0; break;
-            case ThreatLevel::LEVEL_2_HOSTILE:  scale = 1.0; break;
-            case ThreatLevel::LEVEL_3_SIEGE:    scale = 0.3; break;
+            case ThreatLevel::LEVEL_0_BENIGN:   scale_bp = 40000ULL; break;
+            case ThreatLevel::LEVEL_1_STANDARD: scale_bp = 20000ULL; break;
+            case ThreatLevel::LEVEL_2_HOSTILE:  scale_bp = 10000ULL; break;
+            case ThreatLevel::LEVEL_3_SIEGE:    scale_bp = 3000ULL;  break;
         }
 
         // Stream 1: Utility Monopolies (AmeriGrid / MetroPower)
         PcgXshRr32 prng_utility(config_.random_seed, 1ULL);
-        double t_u = 0.0;
-        constexpr double BASE_MEAN_UTILITY_DAYS = 80.0; // Calibrated for Story 7.1 golden output
+        uint64_t t_u_sec = 0ULL;
+        constexpr uint64_t BASE_MEAN_UTILITY_SEC = 80ULL * 86400ULL; // Calibrated for Story 7.1 golden output
+        const uint64_t mean_utility_sec = (BASE_MEAN_UTILITY_SEC * scale_bp) / 10000ULL;
         while (true) {
-            t_u += prng_utility.NextExponential(BASE_MEAN_UTILITY_DAYS * scale);
-            if (t_u >= horizon_days) break;
+            t_u_sec += prng_utility.NextExponentialUnits(mean_utility_sec);
+            if (t_u_sec >= horizon_sec) break;
 
             AdversaryEvent ev;
             ev.event_id = next_event_id_++;
-            ev.timestamp_sec = static_cast<uint64_t>(t_u * 86400.0);
-            ev.sim_day = t_u;
+            ev.timestamp_sec = t_u_sec;
+            ev.sim_day = t_u_sec / 86400ULL;
             ev.type = AdversaryEventType::UTILITY_SURPRISE_RATE_ADJUSTMENT;
             ev.agency_or_monopoly = (prng_utility.Next() % 2 == 0) ? "AmeriGrid" : "MetroPower";
             ev.description = "Unannounced peak-demand tariff surge and standby rider debit";
-            ev.financial_impact_fiat_usd = 120.0 * config_.utility_rate_multiplier;
+            ev.financial_impact_cents = (12000LL * static_cast<int64_t>(config_.utility_rate_multiplier_bp)) / 10000LL;
             ev.SyncAliases();
             queue_.push(ev);
 
-            // In LEVEL_3_SIEGE, escalate into utility shutoff order
+            // In LEVEL_3_SIEGE, escalate into utility shutoff order (+0.5 day = +43,200s)
             if (config_.threat_level == ThreatLevel::LEVEL_3_SIEGE) {
                 AdversaryEvent shutoff_ev;
                 shutoff_ev.event_id = next_event_id_++;
-                shutoff_ev.timestamp_sec = ev.timestamp_sec + static_cast<uint64_t>(0.5 * 86400.0);
-                shutoff_ev.sim_day = ev.sim_day + 0.5;
+                shutoff_ev.timestamp_sec = ev.timestamp_sec + 43200ULL;
+                shutoff_ev.sim_day = shutoff_ev.timestamp_sec / 86400ULL;
                 shutoff_ev.type = AdversaryEventType::UTILITY_DISCONNECT_ORDER;
                 shutoff_ev.agency_or_monopoly = ev.agency_or_monopoly;
                 shutoff_ev.description = "Immediate grid cutoff order: Remote ATS contactor trip notice";
-                shutoff_ev.financial_impact_fiat_usd = 1500.0;
+                shutoff_ev.financial_impact_cents = 150000LL;
                 shutoff_ev.SyncAliases();
                 queue_.push(shutoff_ev);
             }
@@ -781,47 +882,48 @@ private:
 
         // Stream 2: Municipal Code & Zoning Enforcement (Story 7.3)
         PcgXshRr32 prng_insp(config_.random_seed, 2ULL);
-        double t_i = 0.0;
-        constexpr double BASE_MEAN_INSP_DAYS = 22.0; // Calibrated for Story 7.1 golden output
+        uint64_t t_i_sec = 0ULL;
+        constexpr uint64_t BASE_MEAN_INSP_SEC = 22ULL * 86400ULL; // Calibrated for Story 7.1 golden output
+        const uint64_t mean_insp_sec = (BASE_MEAN_INSP_SEC * scale_bp) / 10000ULL;
         while (true) {
-            t_i += prng_insp.NextExponential(BASE_MEAN_INSP_DAYS * scale);
-            if (t_i >= horizon_days) break;
+            t_i_sec += prng_insp.NextExponentialUnits(mean_insp_sec);
+            if (t_i_sec >= horizon_sec) break;
 
             AdversaryEvent ev;
             ev.event_id = next_event_id_++;
-            ev.timestamp_sec = static_cast<uint64_t>(t_i * 86400.0);
-            ev.sim_day = t_i;
+            ev.timestamp_sec = t_i_sec;
+            ev.sim_day = t_i_sec / 86400ULL;
             ev.type = AdversaryEventType::MUNICIPAL_INSPECTION_SCHEDULED;
             ev.agency_or_monopoly = "Municipal Department of Building Inspection";
             ev.description = "Unannounced building and zoning compliance inspection notice";
-            ev.financial_impact_fiat_usd = 250.0 * config_.municipal_fine_multiplier;
+            ev.financial_impact_cents = (25000LL * static_cast<int64_t>(config_.municipal_fine_multiplier_bp)) / 10000LL;
             ev.cure_period_days = 30;
             ev.fsm_state = MunicipalFsmState::STATE_INSPECTION_SCHEDULED;
             ev.SyncAliases();
             queue_.push(ev);
 
-            // In LEVEL_3_SIEGE, schedule multi-agency regulatory raid and tax liens
+            // In LEVEL_3_SIEGE, schedule multi-agency regulatory raid (+0.3d = 25920s) and tax liens (+0.6d = 51840s)
             if (config_.threat_level == ThreatLevel::LEVEL_3_SIEGE) {
                 AdversaryEvent raid_ev;
                 raid_ev.event_id = next_event_id_++;
-                raid_ev.timestamp_sec = ev.timestamp_sec + static_cast<uint64_t>(0.3 * 86400.0);
-                raid_ev.sim_day = ev.sim_day + 0.3;
+                raid_ev.timestamp_sec = ev.timestamp_sec + 25920ULL;
+                raid_ev.sim_day = raid_ev.timestamp_sec / 86400ULL;
                 raid_ev.type = AdversaryEventType::REGULATORY_MULTI_AGENCY_RAID;
                 raid_ev.agency_or_monopoly = "Joint Municipal & Environmental Code Taskforce";
                 raid_ev.description = "Multi-Agency Taskforce Code Raid with immediate Stop-Work red tag";
-                raid_ev.financial_impact_fiat_usd = 5000.0;
+                raid_ev.financial_impact_cents = 500000LL;
                 raid_ev.fsm_state = MunicipalFsmState::STATE_STOP_WORK_ORDER;
                 raid_ev.SyncAliases();
                 queue_.push(raid_ev);
 
                 AdversaryEvent lien_ev;
                 lien_ev.event_id = next_event_id_++;
-                lien_ev.timestamp_sec = ev.timestamp_sec + static_cast<uint64_t>(0.6 * 86400.0);
-                lien_ev.sim_day = ev.sim_day + 0.6;
+                lien_ev.timestamp_sec = ev.timestamp_sec + 51840ULL;
+                lien_ev.sim_day = lien_ev.timestamp_sec / 86400ULL;
                 lien_ev.type = AdversaryEventType::REGULATORY_TAX_LIEN;
                 lien_ev.agency_or_monopoly = "County Assessor & Tax Collector";
                 lien_ev.description = "Ad Valorem Special Assessment Municipal Tax Lien";
-                lien_ev.financial_impact_fiat_usd = 3500.0;
+                lien_ev.financial_impact_cents = 350000LL;
                 lien_ev.SyncAliases();
                 queue_.push(lien_ev);
             }
@@ -829,46 +931,47 @@ private:
 
         // Stream 3: Predatory Fiat Banking & Merchant Holds (Story 7.4)
         PcgXshRr32 prng_hold(config_.random_seed, 3ULL);
-        double t_h = 0.0;
-        constexpr double BASE_MEAN_HOLD_DAYS = 40.5; // Calibrated for Story 7.1 golden output
+        uint64_t t_h_sec = 0ULL;
+        constexpr uint64_t BASE_MEAN_HOLD_SEC = (40ULL * 86400ULL) + 43200ULL; // 40.5 days = 3,499,200s
+        const uint64_t mean_hold_sec = (BASE_MEAN_HOLD_SEC * scale_bp) / 10000ULL;
         while (true) {
-            t_h += prng_hold.NextExponential(BASE_MEAN_HOLD_DAYS * scale);
-            if (t_h >= horizon_days) break;
+            t_h_sec += prng_hold.NextExponentialUnits(mean_hold_sec);
+            if (t_h_sec >= horizon_sec) break;
 
             AdversaryEvent ev;
             ev.event_id = next_event_id_++;
-            ev.timestamp_sec = static_cast<uint64_t>(t_h * 86400.0);
-            ev.sim_day = t_h;
+            ev.timestamp_sec = t_h_sec;
+            ev.sim_day = t_h_sec / 86400ULL;
             ev.type = AdversaryEventType::BANKING_MERCHANT_RESERVE_HOLD;
             ev.agency_or_monopoly = "Stripe / Commercial Fiat Gateway";
             ev.description = "Algorithmic 20% rolling merchant reserve hold (180-day lock)";
-            ev.financial_impact_fiat_usd = 1500.0;
+            ev.financial_impact_cents = 150000LL;
             ev.cure_period_days = 180;
             ev.SyncAliases();
             queue_.push(ev);
 
-            // In LEVEL_3_SIEGE, execute complete 100% account freeze and civil injunction
+            // In LEVEL_3_SIEGE, execute complete 100% account freeze (+0.2d = 17280s) and civil injunction (+0.4d = 34560s)
             if (config_.threat_level == ThreatLevel::LEVEL_3_SIEGE) {
                 AdversaryEvent freeze_ev;
                 freeze_ev.event_id = next_event_id_++;
-                freeze_ev.timestamp_sec = ev.timestamp_sec + static_cast<uint64_t>(0.2 * 86400.0);
-                freeze_ev.sim_day = ev.sim_day + 0.2;
+                freeze_ev.timestamp_sec = ev.timestamp_sec + 17280ULL;
+                freeze_ev.sim_day = freeze_ev.timestamp_sec / 86400ULL;
                 freeze_ev.type = AdversaryEventType::BANKING_ALGORITHMIC_FREEZE;
                 freeze_ev.agency_or_monopoly = "Plaid / Banking Clearinghouse";
                 freeze_ev.description = "Municipal Asset Freezing Order (100% Fiat account lock)";
-                freeze_ev.financial_impact_fiat_usd = 12000.0;
+                freeze_ev.financial_impact_cents = 1200000LL;
                 freeze_ev.cure_period_days = 14;
                 freeze_ev.SyncAliases();
                 queue_.push(freeze_ev);
 
                 AdversaryEvent inj_ev;
                 inj_ev.event_id = next_event_id_++;
-                inj_ev.timestamp_sec = ev.timestamp_sec + static_cast<uint64_t>(0.4 * 86400.0);
-                inj_ev.sim_day = ev.sim_day + 0.4;
+                inj_ev.timestamp_sec = ev.timestamp_sec + 34560ULL;
+                inj_ev.sim_day = inj_ev.timestamp_sec / 86400ULL;
                 inj_ev.type = AdversaryEventType::REGULATORY_CIVIL_INJUNCTION;
                 inj_ev.agency_or_monopoly = "Superior Court Clerk";
                 inj_ev.description = "Superior Court Temporary Restraining Order and Injunction";
-                inj_ev.financial_impact_fiat_usd = 2500.0;
+                inj_ev.financial_impact_cents = 250000LL;
                 inj_ev.SyncAliases();
                 queue_.push(inj_ev);
             }
@@ -877,7 +980,7 @@ private:
 
     void ProcessEvent(const AdversaryEvent& ev) {
         stats_.total_events_emitted++;
-        stats_.total_fines_levied_usd += ev.financial_impact_fiat_usd;
+        stats_.total_fines_levied_cents += ev.financial_impact_cents;
 
         switch (ev.type) {
             case AdversaryEventType::UTILITY_SURPRISE_RATE_ADJUSTMENT:
@@ -938,14 +1041,15 @@ namespace oasis::adversary {
     using collective::l7::MunicipalFsmState;
     using collective::l7::AdversaryEvent;
     using collective::l7::PcgXshRr32;
-    using collective::l7::MIGRATION_DISTRESS_THRESHOLD;
+    using collective::l7::MIGRATION_DISTRESS_THRESHOLD_BP;
     using collective::l7::UNVERIFIED_MIGRANT_TRUST_RING;
     using collective::l7::MIN_MIGRATION_COHORT_SIZE;
     using collective::l7::MAX_MIGRATION_COHORT_SIZE;
     using collective::l7::LegacyDistressIndex;
-    using collective::l7::ComputeLegacyDistressIndex;
+    using collective::l7::ComputeLegacyDistressBp;
     using collective::l7::SanitizeMigrationWaveEvent;
     using collective::l7::BuildMigrationWaveEvent;
+    using collective::l7::BuildMigrationWaveEventAtSec;
     using collective::l7::LayerAdjacencyHop;
     using collective::l7::MigrationWavePropagationResult;
     using collective::l7::PropagateMigrationWaveInward;

@@ -175,13 +175,33 @@ struct RicardianTreaty {
     std::string bpmn_invariants;
     std::string expected_cid;
 
+    static void FeedLengthPrefixedField(crypto::Sha256& hasher, std::string_view field) noexcept {
+        const uint64_t len = static_cast<uint64_t>(field.size());
+        const uint8_t be_len[8]{
+            static_cast<uint8_t>((len >> 56U) & 0xFFU),
+            static_cast<uint8_t>((len >> 48U) & 0xFFU),
+            static_cast<uint8_t>((len >> 40U) & 0xFFU),
+            static_cast<uint8_t>((len >> 32U) & 0xFFU),
+            static_cast<uint8_t>((len >> 24U) & 0xFFU),
+            static_cast<uint8_t>((len >> 16U) & 0xFFU),
+            static_cast<uint8_t>((len >> 8U) & 0xFFU),
+            static_cast<uint8_t>(len & 0xFFU)
+        };
+        hasher.Update(be_len, sizeof(be_len));
+        if (!field.empty()) {
+            hasher.Update(reinterpret_cast<const uint8_t*>(field.data()), field.size());
+        }
+    }
+
     [[nodiscard]] std::string ComputeCID() const {
         crypto::Sha256 hasher;
-        hasher.Update(legal_prose);
-        hasher.Update("|");
-        hasher.Update(jsonld_schema);
-        hasher.Update("|");
-        hasher.Update(bpmn_invariants);
+        static constexpr uint8_t DOMAIN_TAG[16] = {
+            'C', 'O', 'L', '-', 'T', 'R', 'E', 'A', 'T', 'Y', '-', 'V', '5', '.', '0', '\0'
+        };
+        hasher.Update(DOMAIN_TAG, sizeof(DOMAIN_TAG));
+        FeedLengthPrefixedField(hasher, legal_prose);
+        FeedLengthPrefixedField(hasher, jsonld_schema);
+        FeedLengthPrefixedField(hasher, bpmn_invariants);
         auto digest = hasher.Final();
         return crypto::Sha256::DigestToHex(digest);
     }
@@ -200,8 +220,9 @@ struct JsonLdIntent {
     std::string type;
     std::string author_did;
     std::string schema_uri;
-    double exergy_mj{0.0};
+    int64_t exergy_uj{0};
     bool is_valid{false};
+    [[maybe_unused]] uint8_t pad_tail_[7]{0};
 
     static JsonLdIntent ParseStub(std::string_view json_str) {
         JsonLdIntent intent;
@@ -226,17 +247,18 @@ struct JsonLdIntent {
 struct AgoraOrder {
     uint64_t id{0};
     std::string trader_did;
-    double price_exergy_mj{0.0}; // Price per unit in Exergy Credits (3.6 MJ)
-    double quantity_kwh{0.0};
+    int64_t price_uj_per_kwh{0}; // Microjoules per kWh (1 MJ = 10^12 uJ)
+    int64_t quantity_wh{0};      // Watt-hours (1 kWh = 1,000 Wh)
     bool is_bid{true};           // true = Buy bid, false = Sell ask
+    [[maybe_unused]] uint8_t pad_tail_[7]{0};
 };
 
 struct AgoraExecution {
     uint64_t execution_id{0};
     uint64_t bid_id{0};
     uint64_t ask_id{0};
-    double clearing_price_mj{0.0};
-    double quantity_cleared_kwh{0.0};
+    int64_t clearing_price_uj_per_kwh{0};
+    int64_t quantity_cleared_wh{0};
     std::string treaty_cid;
 };
 
@@ -249,13 +271,13 @@ public:
             bids_.push_back(order);
             // Sort bids descending by price (highest bid first)
             std::sort(bids_.begin(), bids_.end(), [](const AgoraOrder& a, const AgoraOrder& b) {
-                return a.price_exergy_mj > b.price_exergy_mj;
+                return a.price_uj_per_kwh > b.price_uj_per_kwh;
             });
         } else {
             asks_.push_back(order);
             // Sort asks ascending by price (lowest ask first)
             std::sort(asks_.begin(), asks_.end(), [](const AgoraOrder& a, const AgoraOrder& b) {
-                return a.price_exergy_mj < b.price_exergy_mj;
+                return a.price_uj_per_kwh < b.price_uj_per_kwh;
             });
         }
     }
@@ -268,13 +290,14 @@ public:
             auto& top_ask = asks_.front();
 
             // Double auction condition: Bid must meet or exceed Ask
-            if (top_bid.price_exergy_mj < top_ask.price_exergy_mj) {
+            if (top_bid.price_uj_per_kwh < top_ask.price_uj_per_kwh) {
                 break; // Spread is not crossed
             }
 
-            // Midpoint clearing price formula: P_clear = (P_bid + P_ask) / 2.0
-            double clearing_price = (top_bid.price_exergy_mj + top_ask.price_exergy_mj) / 2.0;
-            double trade_qty = std::min(top_bid.quantity_kwh, top_ask.quantity_kwh);
+            // Midpoint clearing price formula in overflow-safe integer uJ/kWh
+            const int64_t clearing_price =
+                top_ask.price_uj_per_kwh + ((top_bid.price_uj_per_kwh - top_ask.price_uj_per_kwh) / 2);
+            const int64_t trade_qty = std::min(top_bid.quantity_wh, top_ask.quantity_wh);
 
             next_exec_id_++;
             executions.push_back({
@@ -286,11 +309,11 @@ public:
                 active_treaty_cid
             });
 
-            top_bid.quantity_kwh -= trade_qty;
-            top_ask.quantity_kwh -= trade_qty;
+            top_bid.quantity_wh -= trade_qty;
+            top_ask.quantity_wh -= trade_qty;
 
-            if (top_bid.quantity_kwh <= 0.0001) bids_.erase(bids_.begin());
-            if (top_ask.quantity_kwh <= 0.0001) asks_.erase(asks_.begin());
+            if (top_bid.quantity_wh <= 0) bids_.erase(bids_.begin());
+            if (top_ask.quantity_wh <= 0) asks_.erase(asks_.begin());
         }
 
         total_executions_ += executions.size();
@@ -317,7 +340,7 @@ struct MigrationWaveAgoraRelay {
     static constexpr const char* OUTBOUND_SOCKET = "l5_l6.sock"; // To L5 col-kmsd (R6 guest tag)
 
     static bool RelayInwardToL5(oasis::uhai::MigrationWaveArrivalEvent& wave) noexcept {
-        if (std::isnan(wave.legacy_distress_index) || wave.legacy_distress_index < 0.65f) {
+        if (wave.legacy_distress_bp < 6500u) {
             return false;
         }
         wave.cohort_size = std::clamp<uint16_t>(wave.cohort_size, 1u, 12u);
@@ -328,6 +351,7 @@ struct MigrationWaveAgoraRelay {
 
 } // namespace oasis::commons
 
+#ifndef COL_COMMONSD_NO_MAIN
 static std::atomic<bool> g_running{true};
 
 static void SignalHandler(int signum) {
@@ -444,10 +468,10 @@ int main(int argc, char* argv[]) {
     uint64_t total_orders_matched = 0;
 
     // Simulate initial Bioregional Agora order book for autonomous exergy balancing
-    auction.PlaceOrder({1, "did:key:z6MkhaXG1", 3.80, 50.0, true});   // Bid: 3.80 MJ, 50 kWh
-    auction.PlaceOrder({2, "did:key:z6MkhaXG2", 3.70, 75.0, true});   // Bid: 3.70 MJ, 75 kWh
-    auction.PlaceOrder({3, "did:key:z6MkhaXG3", 3.50, 60.0, false});  // Ask: 3.50 MJ, 60 kWh
-    auction.PlaceOrder({4, "did:key:z6MkhaXG4", 3.65, 40.0, false});  // Ask: 3.65 MJ, 40 kWh
+    auction.PlaceOrder({1, "did:key:z6MkhaXG1", 3'800'000'000'000LL, 50'000LL, true});   // Bid: 3.80 MJ/kWh, 50,000 Wh
+    auction.PlaceOrder({2, "did:key:z6MkhaXG2", 3'700'000'000'000LL, 75'000LL, true});   // Bid: 3.70 MJ/kWh, 75,000 Wh
+    auction.PlaceOrder({3, "did:key:z6MkhaXG3", 3'500'000'000'000LL, 60'000LL, false});  // Ask: 3.50 MJ/kWh, 60,000 Wh
+    auction.PlaceOrder({4, "did:key:z6MkhaXG4", 3'650'000'000'000LL, 40'000LL, false});  // Ask: 3.65 MJ/kWh, 40,000 Wh
 
     while (g_running.load(std::memory_order_relaxed)) {
         agora_tick++;
@@ -462,10 +486,12 @@ int main(int argc, char* argv[]) {
 
         // Inject dynamic simulated Agora trade demand every 5 ticks
         if (agora_tick % 5 == 0) {
-            double dynamic_bid = 3.60 + 0.05 * static_cast<double>(agora_tick % 7);
-            double dynamic_ask = 3.50 + 0.04 * static_cast<double>(agora_tick % 5);
-            auction.PlaceOrder({100 + agora_tick, "did:key:z6MkWNodeA", dynamic_bid, 25.0, true});
-            auction.PlaceOrder({200 + agora_tick, "did:key:z6MkWNodeB", dynamic_ask, 25.0, false});
+            const int64_t dynamic_bid =
+                3'600'000'000'000LL + 50'000'000'000LL * static_cast<int64_t>(agora_tick % 7);
+            const int64_t dynamic_ask =
+                3'500'000'000'000LL + 40'000'000'000LL * static_cast<int64_t>(agora_tick % 5);
+            auction.PlaceOrder({100 + agora_tick, "did:key:z6MkWNodeA", dynamic_bid, 25'000LL, true});
+            auction.PlaceOrder({200 + agora_tick, "did:key:z6MkWNodeB", dynamic_ask, 25'000LL, false});
         }
 
         // Run double-auction matching tick
@@ -473,8 +499,8 @@ int main(int argc, char* argv[]) {
         total_orders_matched += executions.size();
 
         for (const auto& exec : executions) {
-            spdlog::info("[col-commonsd] [AGORA MATCH] Execution #{}: Cleared {:>5.1f} kWh @ {:>5.3f} Exergy MJ | Treaty: {}",
-                         exec.execution_id, exec.quantity_cleared_kwh, exec.clearing_price_mj,
+            spdlog::info("[col-commonsd] [AGORA MATCH] Execution #{}: Cleared {:>5} Wh @ {} uJ/kWh | Treaty: {}",
+                         exec.execution_id, exec.quantity_cleared_wh, exec.clearing_price_uj_per_kwh,
                          exec.treaty_cid.substr(0, 12) + "...");
         }
 
@@ -508,3 +534,4 @@ int main(int argc, char* argv[]) {
 
     return 0;
 }
+#endif // COL_COMMONSD_NO_MAIN

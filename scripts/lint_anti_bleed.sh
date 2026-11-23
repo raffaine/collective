@@ -14,16 +14,20 @@ if grep -rnE '#[[:space:]]*include[[:space:]]+[<"](SDL|SDL2|SDL3|webgpu|dawn|fle
     FAIL=1
 fi
 
-# 2. Enforce zero IEEE-754 float/double in hardened Sprint 23 paths (gateway_server.hpp, execd_self_host.hpp, airgap_filter.hpp)
+# 2. Enforce zero IEEE-754 float/double across all 6 hardened Sovereign Stack & UHAI headers
 for hdr in \
+    "core/1_simulation/src/uhai/uhai_ring_buffer.hpp" \
     "src/daemons/col-gatewayd/gateway_server.hpp" \
     "src/daemons/col-execd/execd_self_host.hpp" \
-    "src/daemons/col-telemetryd/airgap_filter.hpp"; do
+    "src/daemons/col-telemetryd/airgap_filter.hpp" \
+    "src/daemons/col-kmsd/kms_assimilation.hpp" \
+    "src/daemons/col-adversaryd/adversary_engine.hpp"; do
     if python3 - "${REPO_ROOT}/${hdr}" <<'PY'
 import re, sys
 p = sys.argv[1]
 txt = open(p, encoding="utf-8").read()
-code = "\n".join(l.split("//")[0] for l in txt.splitlines())
+no_block = re.sub(r"/\*.*?\*/", "", txt, flags=re.S)
+code = "\n".join(l.split("//")[0] for l in no_block.splitlines())
 hits = [(i+1, l.strip()) for i, l in enumerate(code.splitlines()) if re.search(r"\b(float|double)\b", l)]
 if hits:
     print(f"ERROR: IEEE-754 float/double found in {p}: {hits}", file=sys.stderr)
@@ -36,10 +40,13 @@ PY
     fi
 done
 
-# 3. Verify QualityFlags orthogonal layout (0x01..0x20), immutable SHM sizes & zero-float ActuatorCommand <= 96B
+# 3. Verify UHAI V5 ABI lockstep (UHAI_VERSION == 2, sizeof invariants), QualityFlags (0x01..0x20), & ActuatorCommand <= 96B
 if ! python3 - "${REPO_ROOT}/core/1_simulation/src/uhai/uhai_ring_buffer.hpp" <<'PY'
 import re, sys
 txt = open(sys.argv[1], encoding="utf-8").read()
+if not re.search(r"constexpr\s+uint32_t\s+UHAI_VERSION\s*=\s*2\s*;", txt):
+    print("ERROR: UHAI_VERSION must be 2 in V5 uhai_ring_buffer.hpp", file=sys.stderr)
+    sys.exit(1)
 expected = {
     "QUALITY_SIMULATED": "0x01",
     "QUALITY_HARDWARE_ROOT": "0x02",
@@ -52,7 +59,18 @@ for k, v in expected.items():
     if not re.search(rf"constexpr\s+uint8_t\s+{k}\s*=\s*{v}\s*;", txt):
         print(f"ERROR: Missing or drifted {k} == {v} in uhai_ring_buffer.hpp", file=sys.stderr)
         sys.exit(1)
-for inv in ("TOTAL_SHM_SIZE == 65728", "TOTAL_SPATIAL_INTENT_SHM_SIZE == 327872", "sizeof(ActuatorCommand) <= 96", "sizeof(ActuatorSlot) == 128"):
+for inv in (
+    "TOTAL_SHM_SIZE == 65728",
+    "TOTAL_SPATIAL_INTENT_SHM_SIZE == 327872",
+    "sizeof(TelemetrySample) == 40",
+    "sizeof(SpatialIntentPayload) == 288",
+    "sizeof(FlowContract) == 64",
+    "sizeof(L4ExecutionTelemetry) == 104",
+    "sizeof(MigrationWaveArrivalEvent) == 40",
+    "sizeof(TrustRingPromotionEvent) == 40",
+    "sizeof(ActuatorCommand) <= 96",
+    "sizeof(ActuatorSlot) == 128",
+):
     if inv not in txt:
         print(f"ERROR: Missing UHAI invariant '{inv}'", file=sys.stderr)
         sys.exit(1)
@@ -64,6 +82,20 @@ PY
 then
     FAIL=1
 fi
+
+# 3b. Strict C++20 -Wpadded -Werror compile gate on standalone zero-float Sovereign headers
+for hdr in \
+    "core/1_simulation/src/uhai/uhai_ring_buffer.hpp" \
+    "src/daemons/col-telemetryd/airgap_filter.hpp" \
+    "src/daemons/col-kmsd/kms_assimilation.hpp" \
+    "src/daemons/col-adversaryd/adversary_engine.hpp"; do
+    if ! clang++ -std=c++20 -Wall -Wextra -Wpadded -Werror \
+        -I"${REPO_ROOT}/core/1_simulation/src" \
+        -x c++-header -fsyntax-only "${REPO_ROOT}/${hdr}"; then
+        echo "ERROR: -Wpadded -Werror check failed on ${hdr}!" >&2
+        FAIL=1
+    fi
+done
 
 # 4. Enforce L6 Intent U-Turn (no is_legacy_sprint10_l5_test bypass, no active POST /api/v1/command dispatcher)
 if grep -q "is_legacy_sprint10_l5_test" "${REPO_ROOT}/src/daemons/col-gatewayd/gateway_server.hpp"; then

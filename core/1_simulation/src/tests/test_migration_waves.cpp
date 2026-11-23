@@ -23,20 +23,21 @@ using namespace oasis::migration;
 // ============================================================================
 
 TEST_CASE("SS-EP7-007: MigrationWaveArrivalEvent & MigrationWaveSlot Binary Layout", "[ss-ep7-007][layout]") {
-    REQUIRE(sizeof(MigrationWaveArrivalEvent) == 32);
+    REQUIRE(sizeof(MigrationWaveArrivalEvent) == 40);
     REQUIRE(alignof(MigrationWaveArrivalEvent) == 8);
     REQUIRE(std::is_standard_layout_v<MigrationWaveArrivalEvent>);
     REQUIRE(std::is_trivially_copyable_v<MigrationWaveArrivalEvent>);
 
     REQUIRE(offsetof(MigrationWaveArrivalEvent, timestamp_hlc) == 0);
-    REQUIRE(offsetof(MigrationWaveArrivalEvent, wave_id) == 8);
-    REQUIRE(offsetof(MigrationWaveArrivalEvent, deterministic_seed) == 12);
-    REQUIRE(offsetof(MigrationWaveArrivalEvent, legacy_distress_index) == 16);
-    REQUIRE(offsetof(MigrationWaveArrivalEvent, initial_stress_mean) == 20);
-    REQUIRE(offsetof(MigrationWaveArrivalEvent, caloric_deficit_kcal) == 24);
-    REQUIRE(offsetof(MigrationWaveArrivalEvent, cohort_size) == 28);
-    REQUIRE(offsetof(MigrationWaveArrivalEvent, initial_trust_ring) == 30);
-    REQUIRE(offsetof(MigrationWaveArrivalEvent, trigger_reason_code) == 31);
+    REQUIRE(offsetof(MigrationWaveArrivalEvent, caloric_deficit_uj) == 8);
+    REQUIRE(offsetof(MigrationWaveArrivalEvent, wave_id) == 16);
+    REQUIRE(offsetof(MigrationWaveArrivalEvent, deterministic_seed) == 20);
+    REQUIRE(offsetof(MigrationWaveArrivalEvent, legacy_distress_bp) == 24);
+    REQUIRE(offsetof(MigrationWaveArrivalEvent, initial_stress_mean_bp) == 28);
+    REQUIRE(offsetof(MigrationWaveArrivalEvent, cohort_size) == 32);
+    REQUIRE(offsetof(MigrationWaveArrivalEvent, initial_trust_ring) == 34);
+    REQUIRE(offsetof(MigrationWaveArrivalEvent, trigger_reason_code) == 35);
+    REQUIRE(offsetof(MigrationWaveArrivalEvent, reserved) == 36);
 
     REQUIRE(sizeof(MigrationWaveSlot) == 64);
     REQUIRE(alignof(MigrationWaveSlot) == 64);
@@ -50,26 +51,23 @@ TEST_CASE("SS-EP7-007: MigrationWaveArrivalEvent & MigrationWaveSlot Binary Layo
 // ============================================================================
 
 TEST_CASE("SS-EP7-007: LegacyDistressIndex & Deterministic DES Migration Wave Scheduling", "[ss-ep7-007][des]") {
-    SECTION("LegacyDistressIndex scales monotonically with ThreatLevel and sanitizes NaN/Inf") {
-        const float d_benign   = LegacyDistressIndex::Compute(ThreatLevel::LEVEL_0_BENIGN, 1337ULL, 10.0);
-        const float d_standard = LegacyDistressIndex::Compute(ThreatLevel::LEVEL_1_STANDARD, 1337ULL, 10.0);
-        const float d_hostile  = LegacyDistressIndex::Compute(ThreatLevel::LEVEL_2_HOSTILE, 1337ULL, 10.0);
-        const float d_siege    = LegacyDistressIndex::Compute(ThreatLevel::LEVEL_3_SIEGE, 1337ULL, 10.0);
+    SECTION("LegacyDistressIndex scales monotonically with ThreatLevel and clamps out-of-range inputs") {
+        const uint32_t d_benign   = LegacyDistressIndex::ComputeBp(ThreatLevel::LEVEL_0_BENIGN, 1337ULL, 10ULL);
+        const uint32_t d_standard = LegacyDistressIndex::ComputeBp(ThreatLevel::LEVEL_1_STANDARD, 1337ULL, 10ULL);
+        const uint32_t d_hostile  = LegacyDistressIndex::ComputeBp(ThreatLevel::LEVEL_2_HOSTILE, 1337ULL, 10ULL);
+        const uint32_t d_siege    = LegacyDistressIndex::ComputeBp(ThreatLevel::LEVEL_3_SIEGE, 1337ULL, 10ULL);
 
-        REQUIRE(d_benign < MIGRATION_DISTRESS_THRESHOLD);
+        REQUIRE(d_benign < MIGRATION_DISTRESS_THRESHOLD_BP);
         REQUIRE(d_benign < d_standard);
         REQUIRE(d_standard <= d_hostile);
         REQUIRE(d_hostile <= d_siege);
-        REQUIRE(d_siege >= MIGRATION_DISTRESS_THRESHOLD);
+        REQUIRE(d_siege >= MIGRATION_DISTRESS_THRESHOLD_BP);
 
-        // NaN/Inf sanitization
-        const float nan_val = std::numeric_limits<float>::quiet_NaN();
-        const float inf_val = std::numeric_limits<float>::infinity();
-        const auto sanitized = LegacyDistressIndex::FromFactors(nan_val, inf_val, ThreatLevel::LEVEL_2_HOSTILE, -5.0f);
-        REQUIRE_FALSE(std::isnan(sanitized.value));
-        REQUIRE_FALSE(std::isinf(sanitized.value));
-        REQUIRE(sanitized.value >= 0.0f);
-        REQUIRE(sanitized.value <= 1.0f);
+        // Out-of-bounds integer sanitization
+        const auto sanitized = LegacyDistressIndex::FromFactorsBp(-50000, 999999, ThreatLevel::LEVEL_2_HOSTILE, -5000);
+        REQUIRE(sanitized.cpi_inflation_shock_bp == 0U);
+        REQUIRE(sanitized.grid_blackout_severity_bp == 10000U);
+        REQUIRE(sanitized.value_bp <= 10000U);
     }
 
     SECTION("AdversaryDesEngine produces bit-exact deterministic MigrationWaveArrivalEvents with Ring R6 and cohort [1..12]") {
@@ -79,8 +77,8 @@ TEST_CASE("SS-EP7-007: LegacyDistressIndex & Deterministic DES Migration Wave Sc
         AdversaryDesEngine engine_a(cfg_a);
         AdversaryDesEngine engine_b(cfg_b);
 
-        engine_a.AdvanceDays(90.0);
-        engine_b.AdvanceDays(90.0);
+        engine_a.AdvanceDays(90ULL);
+        engine_b.AdvanceDays(90ULL);
 
         const auto& waves_a = engine_a.GetEmittedMigrationWaves();
         const auto& waves_b = engine_b.GetEmittedMigrationWaves();
@@ -93,16 +91,16 @@ TEST_CASE("SS-EP7-007: LegacyDistressIndex & Deterministic DES Migration Wave Sc
             REQUIRE(waves_a[i].initial_trust_ring == 6); // Ring R6: Unverified Migrant
             REQUIRE(waves_a[i].cohort_size >= 1);
             REQUIRE(waves_a[i].cohort_size <= 12);
-            REQUIRE(waves_a[i].legacy_distress_index >= MIGRATION_DISTRESS_THRESHOLD);
-            REQUIRE(waves_a[i].initial_stress_mean >= 0.50f);
-            REQUIRE(waves_a[i].initial_stress_mean <= 0.85f);
+            REQUIRE(waves_a[i].legacy_distress_bp >= MIGRATION_DISTRESS_THRESHOLD_BP);
+            REQUIRE(waves_a[i].initial_stress_mean_bp >= 5000U);
+            REQUIRE(waves_a[i].initial_stress_mean_bp <= 8500U);
             REQUIRE(waves_a[i].trigger_reason_code >= 1);
             REQUIRE(waves_a[i].trigger_reason_code <= 3);
         }
 
         // Benign threat level emits zero migration waves
         AdversaryDesEngine engine_benign(AdversaryConfig::CreateDefault(ThreatLevel::LEVEL_0_BENIGN, 9001ULL, 90));
-        engine_benign.AdvanceDays(90.0);
+        engine_benign.AdvanceDays(90ULL);
         REQUIRE(engine_benign.GetEmittedMigrationWaves().empty());
     }
 }
@@ -115,8 +113,8 @@ TEST_CASE("SS-EP7-007: PropagateMigrationWaveInward Strict Layer Adjacency & Air
     UhaiMigrationWaveChannel channel(UhaiMigrationWaveChannel::ChannelMode::VirtualInMemory, "/test_migration_waves_s12");
     REQUIRE(channel.IsValid());
 
-    LegacyDistressIndex distress = LegacyDistressIndex::FromFactors(0.90f, 0.85f, ThreatLevel::LEVEL_3_SIEGE, 0.75f);
-    MigrationWaveArrivalEvent wave = BuildMigrationWaveEvent(1u, 4242ULL, 14.0, distress, ThreatLevel::LEVEL_3_SIEGE);
+    LegacyDistressIndex distress = LegacyDistressIndex::FromFactorsBp(9000, 8500, ThreatLevel::LEVEL_3_SIEGE, 7500);
+    MigrationWaveArrivalEvent wave = BuildMigrationWaveEvent(1u, 4242ULL, 14ULL, distress, ThreatLevel::LEVEL_3_SIEGE);
 
     SECTION("Blocks direct L7 write to /uhai_telemetry or bus.sock (Anti-Bleed & Airgap Isolation)") {
         auto blocked_uhai = PropagateMigrationWaveInward(wave, &channel, "/uhai_telemetry");
@@ -164,7 +162,7 @@ TEST_CASE("SS-EP7-007: PropagateMigrationWaveInward Strict Layer Adjacency & Air
         REQUIRE(popped.wave_id == 1u);
         REQUIRE(popped.initial_trust_ring == 6); // Strictly R6
         REQUIRE(popped.cohort_size == 12);       // Clamped to MAX_MIGRATION_COHORT_SIZE
-        REQUIRE(popped.legacy_distress_index >= MIGRATION_DISTRESS_THRESHOLD);
+        REQUIRE(popped.legacy_distress_bp >= MIGRATION_DISTRESS_THRESHOLD_BP);
     }
 }
 
@@ -174,22 +172,22 @@ TEST_CASE("SS-EP7-007: PropagateMigrationWaveInward Strict Layer Adjacency & Air
 
 TEST_CASE("SS-EP5-007: TrustRingPromotionEvent Binary Layout & KmsAssimilationEngine (R6 -> R3 -> R1)", "[ss-ep5-007][kms]") {
     SECTION("TrustRingPromotionEvent & TrustRingPromotionSlot binary layout and cache-line alignment") {
-        REQUIRE(sizeof(TrustRingPromotionEvent) == 32);
+        REQUIRE(sizeof(TrustRingPromotionEvent) == 40);
         REQUIRE(alignof(TrustRingPromotionEvent) == 8);
         REQUIRE(std::is_standard_layout_v<TrustRingPromotionEvent>);
         REQUIRE(std::is_trivially_copyable_v<TrustRingPromotionEvent>);
 
         REQUIRE(offsetof(TrustRingPromotionEvent, timestamp_hlc) == 0);
         REQUIRE(offsetof(TrustRingPromotionEvent, migrant_did_hash) == 8);
-        REQUIRE(offsetof(TrustRingPromotionEvent, verified_sweat_equity_mj) == 16);
-        REQUIRE(offsetof(TrustRingPromotionEvent, sheltered_days) == 20);
-        REQUIRE(offsetof(TrustRingPromotionEvent, from_ring) == 22);
-        REQUIRE(offsetof(TrustRingPromotionEvent, to_ring) == 23);
-        REQUIRE(offsetof(TrustRingPromotionEvent, frost_quorum_signers) == 24);
-        REQUIRE(offsetof(TrustRingPromotionEvent, quality_flag) == 25);
-        REQUIRE(offsetof(TrustRingPromotionEvent, regression_frozen) == 26);
-        REQUIRE(offsetof(TrustRingPromotionEvent, has_bt_survival_floor) == 27);
-        REQUIRE(offsetof(TrustRingPromotionEvent, reserved_pad) == 28);
+        REQUIRE(offsetof(TrustRingPromotionEvent, verified_sweat_equity_uj) == 16);
+        REQUIRE(offsetof(TrustRingPromotionEvent, sheltered_days) == 24);
+        REQUIRE(offsetof(TrustRingPromotionEvent, from_ring) == 26);
+        REQUIRE(offsetof(TrustRingPromotionEvent, to_ring) == 27);
+        REQUIRE(offsetof(TrustRingPromotionEvent, frost_quorum_signers) == 28);
+        REQUIRE(offsetof(TrustRingPromotionEvent, quality_flag) == 29);
+        REQUIRE(offsetof(TrustRingPromotionEvent, regression_frozen) == 30);
+        REQUIRE(offsetof(TrustRingPromotionEvent, has_bt_survival_floor) == 31);
+        REQUIRE(offsetof(TrustRingPromotionEvent, reserved_pad) == 32);
 
         REQUIRE(sizeof(TrustRingPromotionSlot) == 64);
         REQUIRE(alignof(TrustRingPromotionSlot) == 64);
@@ -208,7 +206,7 @@ TEST_CASE("SS-EP5-007: TrustRingPromotionEvent Binary Layout & KmsAssimilationEn
         wave.wave_id = 42;
         wave.timestamp_hlc = 5000ULL;
         wave.cohort_size = 3;
-        wave.legacy_distress_index = 0.80f;
+        wave.legacy_distress_bp = 8000U;
         wave.initial_trust_ring = 6;
 
         // 1. Stage 1: RegisterMigrantCohortFromWave initializes at Ring R6 with B_t floor and 0 credit/vote
@@ -216,22 +214,22 @@ TEST_CASE("SS-EP5-007: TrustRingPromotionEvent Binary Layout & KmsAssimilationEn
         REQUIRE(cohort.size() == 3);
         for (const auto& m : cohort) {
             REQUIRE(m.current_ring == 6);
-            REQUIRE(m.bcc_credit_limit_ec == Approx(0.0));
-            REQUIRE(m.voting_weight == Approx(0.0));
+            REQUIRE(m.bcc_credit_limit_uj == 0LL);
+            REQUIRE(m.voting_weight_bp == 0LL);
             REQUIRE(m.has_bt_survival_floor);
             REQUIRE_FALSE(m.bbs_plus_steward_credential_issued);
         }
 
         const uint64_t did_hash = cohort[0].migrant_did_hash;
 
-        // 2. Anti-Passive-Promotion Invariant: 14 sheltered days with 0.0 MJ (or 35.9 MJ) passive rest stays at R6
-        REQUIRE_FALSE(kms.RecordLayer3HomeostasisAndPoTWAttestation(did_hash, 14, 0.0f, 5100ULL, &promo_channel));
-        REQUIRE_FALSE(kms.RecordLayer3HomeostasisAndPoTWAttestation(did_hash, 14, 35.9f, 5101ULL, &promo_channel));
+        // 2. Anti-Passive-Promotion Invariant: 14 sheltered days with 0 uJ (or 35.9e12 uJ) passive rest stays at R6
+        REQUIRE_FALSE(kms.RecordLayer3HomeostasisAndPoTWAttestation(did_hash, 14, 0LL, 5100ULL, &promo_channel));
+        REQUIRE_FALSE(kms.RecordLayer3HomeostasisAndPoTWAttestation(did_hash, 14, 35'900'000'000'000LL, 5101ULL, &promo_channel));
         REQUIRE(kms.GetMigrantState(did_hash)->current_ring == 6);
         REQUIRE(promo_channel.GetRing()->IsEmpty());
 
         // Also 6 sheltered days with 50.0 MJ stays at R6
-        REQUIRE_FALSE(kms.RecordLayer3HomeostasisAndPoTWAttestation(did_hash, 6, 50.0f, 5102ULL, &promo_channel));
+        REQUIRE_FALSE(kms.RecordLayer3HomeostasisAndPoTWAttestation(did_hash, 6, 50'000'000'000'000LL, 5102ULL, &promo_channel));
         REQUIRE(kms.GetMigrantState(did_hash)->current_ring == 6);
 
         // 3. Behavioral Regression / Conflict freezes R6 -> R3 promotion while strictly preserving B_t survival floor
@@ -241,20 +239,20 @@ TEST_CASE("SS-EP5-007: TrustRingPromotionEvent Binary Layout & KmsAssimilationEn
         REQUIRE(frozen_state->regression_frozen);
         REQUIRE(frozen_state->restorative_triage_emitted);
         REQUIRE(frozen_state->has_bt_survival_floor); // Inviolable humanitarian floor B_t preserved!
-        REQUIRE_FALSE(kms.RecordLayer3HomeostasisAndPoTWAttestation(did_hash, 7, 36.0f, 5103ULL, &promo_channel));
+        REQUIRE_FALSE(kms.RecordLayer3HomeostasisAndPoTWAttestation(did_hash, 7, 36'000'000'000'000LL, 5103ULL, &promo_channel));
         REQUIRE(kms.GetMigrantState(did_hash)->current_ring == 6);
 
         // Clear via restorative justice mediation
         REQUIRE(kms.ResolveRestorativeMediation(did_hash));
         REQUIRE_FALSE(kms.GetMigrantState(did_hash)->regression_frozen);
 
-        // 4. Stage 2 (R6 -> R3): sheltered_days >= 7 AND sweat_equity_mj >= 36.0f promotes to R3
-        REQUIRE(kms.RecordLayer3HomeostasisAndPoTWAttestation(did_hash, 7, 36.0f, 5200ULL, &promo_channel));
+        // 4. Stage 2 (R6 -> R3): sheltered_days >= 7 AND sweat_equity_uj >= 36e12 promotes to R3
+        REQUIRE(kms.RecordLayer3HomeostasisAndPoTWAttestation(did_hash, 7, 36'000'000'000'000LL, 5200ULL, &promo_channel));
         auto r3_state = kms.GetMigrantState(did_hash);
         REQUIRE(r3_state.has_value());
         REQUIRE(r3_state->current_ring == 3);
-        REQUIRE(r3_state->bcc_credit_limit_ec == Approx(25.0));
-        REQUIRE(r3_state->voting_weight == Approx(0.0));
+        REQUIRE(r3_state->bcc_credit_limit_uj == 90'000'000'000'000LL);
+        REQUIRE(r3_state->voting_weight_bp == 0LL);
         REQUIRE(r3_state->has_bt_survival_floor);
 
         TrustRingPromotionEvent popped_r3{};
@@ -263,7 +261,7 @@ TEST_CASE("SS-EP5-007: TrustRingPromotionEvent Binary Layout & KmsAssimilationEn
         REQUIRE(popped_r3.from_ring == 6);
         REQUIRE(popped_r3.to_ring == 3);
         REQUIRE(popped_r3.sheltered_days == 7);
-        REQUIRE(popped_r3.verified_sweat_equity_mj == Approx(36.0f));
+        REQUIRE(popped_r3.verified_sweat_equity_uj == 36'000'000'000'000LL);
         REQUIRE(popped_r3.quality_flag == 0x01);
         REQUIRE(popped_r3.has_bt_survival_floor == 1);
 
@@ -284,8 +282,8 @@ TEST_CASE("SS-EP5-007: TrustRingPromotionEvent Binary Layout & KmsAssimilationEn
         auto r1_state = kms.GetMigrantState(did_hash);
         REQUIRE(r1_state.has_value());
         REQUIRE(r1_state->current_ring == 1);
-        REQUIRE(r1_state->voting_weight == Approx(1.0));
-        REQUIRE(r1_state->bcc_credit_limit_ec == Approx(100.0));
+        REQUIRE(r1_state->voting_weight_bp == 10'000LL);
+        REQUIRE(r1_state->bcc_credit_limit_uj == 360'000'000'000'000LL);
         REQUIRE(r1_state->bbs_plus_steward_credential_issued);
         REQUIRE(r1_state->has_bt_survival_floor);
 
@@ -313,9 +311,9 @@ TEST_CASE("STORY-11.1: SpawnMigrationWaveInOasis Emergency Warp Brake & MAX_PARC
     MigrationWaveArrivalEvent wave{};
     wave.wave_id = 1;
     wave.deterministic_seed = 777;
-    wave.legacy_distress_index = 0.78f;
-    wave.initial_stress_mean = 0.60f;
-    wave.caloric_deficit_kcal = 500.0f;
+    wave.legacy_distress_bp = 7800U;
+    wave.initial_stress_mean_bp = 6000U;
+    wave.caloric_deficit_uj = 2'092'000'000'000LL; // 500 kcal in uJ
     wave.cohort_size = 8;
     wave.initial_trust_ring = 6;
 

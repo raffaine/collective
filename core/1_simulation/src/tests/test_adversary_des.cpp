@@ -8,7 +8,7 @@ TEST_CASE("Layer 7 col-adversaryd DES Threat Level Controller", "[layer7][advers
     SECTION("Story 7.1 Golden Output: LEVEL_2_HOSTILE 90-day calibrated event counts") {
         auto cfg2 = AdversaryConfig::CreateDefault(ThreatLevel::LEVEL_2_HOSTILE, 1337, 90);
         AdversaryDesEngine des(cfg2);
-        auto fired = des.AdvanceDays(90.0);
+        auto fired = des.AdvanceDays(90ULL);
 
         const auto& stats = des.GetStats();
         REQUIRE(stats.utility_rate_adjustments == 3);
@@ -98,7 +98,7 @@ TEST_CASE("Layer 7 col-adversaryd DES Threat Level Controller", "[layer7][advers
             auto evB = desB.PopNextEvent();
             REQUIRE(evA.timestamp_seconds == evB.timestamp_seconds);
             REQUIRE(evA.event_type == evB.event_type);
-            REQUIRE(evA.financial_penalty == evB.financial_penalty);
+            REQUIRE(evA.financial_penalty_cents == evB.financial_penalty_cents);
         }
     }
 }

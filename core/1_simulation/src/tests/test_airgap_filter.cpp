@@ -248,8 +248,8 @@ TEST_CASE("Test 4: SPSC Ring Buffer queue drainage and packet partitioning", "[a
         TelemetrySample s{};
         s.frame_count = i;
         s.timestamp_ns = 1'000'000'000ULL + i * 16'666'666ULL;
-        s.fps = 60.0f;
-        s.founder_stress = 0.25f;
+        s.sample_rate_mhz = 60'000LL;
+        s.homeostatic_strain_bp = 2'500LL;
         s.memory_slot_count = static_cast<uint32_t>(i % 16);
         s.biome_id = 0;
         // Even indices: QUALITY_SIMULATED (0x01)
@@ -333,8 +333,8 @@ TEST_CASE("Test 5: Circuit breaker actuation protection under SITL simulation ov
         TelemetrySample synthetic_emergency{};
         synthetic_emergency.frame_count = i;
         synthetic_emergency.timestamp_ns = 2'000'000'000ULL + i * 1'000'000ULL;
-        synthetic_emergency.fps = 0.0f;               // Simulation engine stalled
-        synthetic_emergency.founder_stress = 1.0f;    // Catastrophic stress alarm
+        synthetic_emergency.sample_rate_mhz = 0LL;           // Simulation engine stalled
+        synthetic_emergency.homeostatic_strain_bp = 10'000LL; // Catastrophic stress alarm
         synthetic_emergency.biome_id = 0;
         synthetic_emergency.quality_flag = QUALITY_SIMULATED; // 0x01: Tagged as SITL synthetic
 
@@ -357,8 +357,8 @@ TEST_CASE("Test 5: Circuit breaker actuation protection under SITL simulation ov
         TelemetrySample genuine_hardware{};
         genuine_hardware.frame_count = SITL_OVERLOAD_COUNT + i;
         genuine_hardware.timestamp_ns = 3'000'000'000ULL + i * 1'000'000ULL;
-        genuine_hardware.fps = 60.0f;
-        genuine_hardware.founder_stress = 0.95f;      // High stress alarm from physical sensor
+        genuine_hardware.sample_rate_mhz = 60'000LL;
+        genuine_hardware.homeostatic_strain_bp = 9'500LL;   // High stress alarm from physical sensor
         genuine_hardware.biome_id = 1;
         genuine_hardware.quality_flag = QUALITY_HARDWARE_ROOT; // 0x02: Hardware secure element signed
 
@@ -417,8 +417,8 @@ TEST_CASE("Test 6: Multi-threaded concurrent producer-consumer stress testing", 
         for (uint64_t i = 0; i < TOTAL_STRESS_FRAMES; ++i) {
             sample.frame_count = i;
             sample.timestamp_ns = i * 1'000ULL;
-            sample.fps = 60.0f;
-            sample.founder_stress = 0.5f;
+            sample.sample_rate_mhz = 60'000LL;
+            sample.homeostatic_strain_bp = 5'000LL;
             sample.memory_slot_count = static_cast<uint32_t>(i % 32);
             sample.biome_id = 0;
 

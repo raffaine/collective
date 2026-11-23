@@ -20,6 +20,9 @@ BACKLOG_PATH = ROOT / "SOVEREIGN_STACK_BACKLOG.md"
 UHAI_PATH = ROOT / "core/1_simulation/src/uhai/uhai_ring_buffer.hpp"
 GATEWAY_PATH = ROOT / "src/daemons/col-gatewayd/gateway_server.hpp"
 EXECD_PATH = ROOT / "src/daemons/col-execd/execd_self_host.hpp"
+AIRGAP_PATH = ROOT / "src/daemons/col-telemetryd/airgap_filter.hpp"
+KMS_PATH = ROOT / "src/daemons/col-kmsd/kms_assimilation.hpp"
+ADVERSARY_PATH = ROOT / "src/daemons/col-adversaryd/adversary_engine.hpp"
 COMPANION_L6_PATH = ROOT / "core/1_simulation/src/web/js/companion_l6.js"
 DAEMON_CLIENT_PATH = ROOT / "core/1_simulation/src/web/js/daemon_client.js"
 
@@ -34,6 +37,11 @@ FORBIDDEN_FIAT_TOKENS = [
 ]
 
 
+def strip_cpp_comments(text: str) -> str:
+    no_block = re.sub(r"/\*.*?\*/", "", text, flags=re.S)
+    return "\n".join(line.split("//")[0] for line in no_block.splitlines())
+
+
 class TestAntiBleedContainment(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -42,11 +50,19 @@ class TestAntiBleedContainment(unittest.TestCase):
         cls.uhai_text = UHAI_PATH.read_text(encoding="utf-8")
         cls.gateway_text = GATEWAY_PATH.read_text(encoding="utf-8")
         cls.execd_text = EXECD_PATH.read_text(encoding="utf-8")
+        cls.airgap_text = AIRGAP_PATH.read_text(encoding="utf-8")
+        cls.kms_text = KMS_PATH.read_text(encoding="utf-8")
+        cls.adversary_text = ADVERSARY_PATH.read_text(encoding="utf-8")
         cls.companion_l6_text = COMPANION_L6_PATH.read_text(encoding="utf-8")
         cls.daemon_client_text = DAEMON_CLIENT_PATH.read_text(encoding="utf-8")
 
     def test_uhai_quality_flags_and_actuator_command_invariants(self):
-        """S23-UHAI-QF-02: Orthogonal QualityFlags (0x01..0x20), immutable SHM sizes, zero-float ActuatorCommand <= 96B."""
+        """S24-UHAI-V5-01 & S23-UHAI-QF-02: UHAI_VERSION == 2, V5 struct sizes, QualityFlags (0x01..0x20), zero-float ActuatorCommand <= 96B."""
+        self.assertRegex(
+            self.uhai_text,
+            r"constexpr\s+uint32_t\s+UHAI_VERSION\s*=\s*2\s*;",
+            "UHAI_VERSION must be bumped to 2 in V5 lockstep",
+        )
         flags = {
             "QUALITY_SIMULATED": "0x01",
             "QUALITY_HARDWARE_ROOT": "0x02",
@@ -64,6 +80,15 @@ class TestAntiBleedContainment(unittest.TestCase):
 
         self.assertIn("TOTAL_SHM_SIZE == 65728", self.uhai_text)
         self.assertIn("TOTAL_SPATIAL_INTENT_SHM_SIZE == 327872", self.uhai_text)
+        for sz in (
+            "sizeof(TelemetrySample) == 40",
+            "sizeof(SpatialIntentPayload) == 288",
+            "sizeof(FlowContract) == 64",
+            "sizeof(L4ExecutionTelemetry) == 104",
+            "sizeof(MigrationWaveArrivalEvent) == 40",
+            "sizeof(TrustRingPromotionEvent) == 40",
+        ):
+            self.assertIn(sz, self.uhai_text)
 
         act_match = re.search(
             r"struct\s+alignas\(8\)\s+ActuatorCommand\s*\{(.*?)\};",
@@ -71,13 +96,30 @@ class TestAntiBleedContainment(unittest.TestCase):
             re.DOTALL,
         )
         self.assertIsNotNone(act_match, "ActuatorCommand definition must exist in uhai_ring_buffer.hpp")
-        act_body = "\n".join(line.split("//")[0] for line in act_match.group(1).splitlines())
+        act_body = strip_cpp_comments(act_match.group(1))
         self.assertIsNone(
             re.search(r"\b(float|double)\b", act_body),
             "ActuatorCommand must contain zero IEEE-754 float/double fields",
         )
         self.assertIn("static_assert(sizeof(ActuatorCommand) <= 96", self.uhai_text)
         self.assertIn("static_assert(sizeof(ActuatorSlot) == 128", self.uhai_text)
+
+    def test_zero_ieee754_floats_across_hardened_headers(self):
+        """S24-SI-LINT-02: Zero IEEE-754 float/double declarations or casts across all 6 hardened Sovereign headers."""
+        headers = {
+            "uhai_ring_buffer.hpp": self.uhai_text,
+            "gateway_server.hpp": self.gateway_text,
+            "execd_self_host.hpp": self.execd_text,
+            "airgap_filter.hpp": self.airgap_text,
+            "kms_assimilation.hpp": self.kms_text,
+            "adversary_engine.hpp": self.adversary_text,
+        }
+        for name, text in headers.items():
+            code = strip_cpp_comments(text)
+            self.assertIsNone(
+                re.search(r"\b(float|double)\b", code),
+                f"{name} must contain zero IEEE-754 float/double types or casts",
+            )
 
     def test_strict_l6_intent_uturn_and_no_legacy_command_bypass(self):
         """S23-SI-L6-01: Gateway retires /api/v1/command & is_legacy_sprint10_l5_test and serves zero-float /api/l6/v1/*."""
@@ -114,7 +156,7 @@ class TestAntiBleedContainment(unittest.TestCase):
         self.assertIn("cid:anon:l4-execd-bom-lease", self.execd_text)
 
         self.assertIn("/ 1e12", self.companion_l6_text)
-        self.assertIn("mj * 1e12", self.companion_l6_text)
+        self.assertRegex(self.companion_l6_text, r"\*\s*1e12\b")
         self.assertNotIn("/ 1e9", self.companion_l6_text)
         self.assertNotIn("* 1e9", self.companion_l6_text)
 

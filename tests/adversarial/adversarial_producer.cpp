@@ -48,8 +48,8 @@ int main(int argc, char* argv[]) {
         oasis::uhai::TelemetrySample sample{};
         sample.frame_count = i;
         sample.timestamp_ns = 1'000'000'000ULL + i * 16'666'666ULL;
-        sample.fps = 60.0f;
-        sample.founder_stress = 0.25f + static_cast<float>(i % 10) * 0.05f;
+        sample.sample_rate_mhz = 60'000LL;
+        sample.homeostatic_strain_bp = 2500LL + static_cast<int64_t>(i % 10ULL) * 500LL;
         sample.memory_slot_count = static_cast<uint32_t>(i % 32);
         sample.biome_id = static_cast<uint8_t>(i % 3);
         sample.quality_flags = 0x01;

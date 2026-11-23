@@ -132,9 +132,9 @@ int main(int argc, char* argv[]) {
             total_drained++;
             last_drain_time = std::chrono::steady_clock::now();
 
-            spdlog::info("[col-telemetryd] Frame: {:>6} | FPS: {:>5.1f} | Stress: {:>4.2f} | "
+            spdlog::info("[col-telemetryd] Frame: {:>6} | Rate: {:>6} mHz | Strain: {:>5} bp | "
                          "Memories: {:>2} | Biome: {} | Quality: 0x{:02x} | TS: {} ns",
-                         sample.frame_count, sample.fps, sample.founder_stress,
+                         sample.frame_count, sample.sample_rate_mhz, sample.homeostatic_strain_bp,
                          sample.memory_slot_count, sample.biome_id, sample.quality_flags,
                          sample.timestamp_ns);
 

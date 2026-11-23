@@ -6,12 +6,17 @@
 #include <cmath>
 #include <cstdint>
 #include <cstring>
+#include <fstream>
+#include <sstream>
+#include <string>
 #include <vector>
 
 #include "core/arcball_camera.hpp"
 #include "core/spatial_designator.hpp"
 #include "core/raycaster.hpp"
 #include "core/fabrication.hpp"
+#include "engine/app/oasis_application.hpp"
+#include "shaders/raymarch_wgsl.hpp"
 #include "uhai/uhai_ring_buffer.hpp"
 
 using Catch::Approx;
@@ -255,13 +260,14 @@ TEST_CASE("STORY-8.2: Right-Click Voxel Context Evaluator", "[story-8.2][context
 
         const auto* swale_spec = menu.FindAction("[Dig Swale]");
         REQUIRE(swale_spec != nullptr);
-        REQUIRE(swale_spec->kcal_cost > 0.0);
-        REQUIRE(swale_spec->focus_cost > 0.0f);
+        REQUIRE(swale_spec->exergy_cost_uj == 753'120'000'000LL);
+        REQUIRE(swale_spec->focus_cost_bp == 1000u);
 
         const auto* haul_spec = menu.FindAction("[Designate Haul Zone]");
         REQUIRE(haul_spec != nullptr);
         REQUIRE(haul_spec->is_zero_labor_zone);
-        REQUIRE(haul_spec->kcal_cost == Approx(0.0));
+        REQUIRE(haul_spec->exergy_cost_uj == 0LL);
+        REQUIRE(haul_spec->focus_cost_bp == 0u);
     }
 
     SECTION("Foundation/Roof voxels (mat == 1, 3, 5, 6) return hardware/roof/solar actions") {
@@ -356,8 +362,8 @@ TEST_CASE("STORY-8.3: Designation Volume Cap, Loose Item Hauling & UHAI SpatialI
         REQUIRE(loose_items_count == 1);
     }
 
-    SECTION("BuildSpatialIntentPayload produces 264-byte payload that round-trips through LockFreeSpscRing<SpatialIntentSlot>") {
-        REQUIRE(sizeof(SpatialIntentPayload) == 264);
+    SECTION("BuildSpatialIntentPayload produces 288-byte payload that round-trips through LockFreeSpscRing<SpatialIntentSlot>") {
+        REQUIRE(sizeof(SpatialIntentPayload) == 288);
         REQUIRE(sizeof(SpatialIntentSlot) == 320);
         REQUIRE(alignof(SpatialIntentSlot) == 64);
 
@@ -370,12 +376,12 @@ TEST_CASE("STORY-8.3: Designation Volume Cap, Loose Item Hauling & UHAI SpatialI
 
         REQUIRE(pkt.quality_flag == QUALITY_SIMULATED); // 0x01
         REQUIRE(pkt.intent_type == static_cast<uint16_t>(IntentType::SPATIAL_AFFORDANCE));
-        REQUIRE(pkt.spatial_origin[0] == Approx(10.0f));
-        REQUIRE(pkt.spatial_origin[1] == Approx(0.0f));
-        REQUIRE(pkt.spatial_origin[2] == Approx(12.0f));
-        REQUIRE(pkt.spatial_extents[0] == Approx(4.0f));
-        REQUIRE(pkt.spatial_extents[1] == Approx(1.0f));
-        REQUIRE(pkt.spatial_extents[2] == Approx(4.0f));
+        REQUIRE(pkt.spatial_origin_mm[0] == 10'000LL);
+        REQUIRE(pkt.spatial_origin_mm[1] == 0LL);
+        REQUIRE(pkt.spatial_origin_mm[2] == 12'000LL);
+        REQUIRE(pkt.spatial_extents_mm[0] == 4'000LL);
+        REQUIRE(pkt.spatial_extents_mm[1] == 1'000LL);
+        REQUIRE(pkt.spatial_extents_mm[2] == 4'000LL);
         REQUIRE(pkt.payload_bytes > 0);
 
         UhaiSpatialIntentChannel channel(UhaiSpatialIntentChannel::ChannelMode::VirtualInMemory, "/test_spatial_intent_s11");
@@ -389,4 +395,124 @@ TEST_CASE("STORY-8.3: Designation Volume Cap, Loose Item Hauling & UHAI SpatialI
         REQUIRE(std::memcmp(popped.intent_cid, pkt.intent_cid, 32) == 0);
         REQUIRE(std::string(popped.payload_jsonld) == std::string(pkt.payload_jsonld));
     }
+}
+
+// ============================================================================
+// STORY-9.1 & STORY-8.3 (Sprint 24 Phase 2): Headless OasisApplication Runtime,
+// F1-F4 Info-Views + WGSL Lockstep, & Live 3D DESIGNATOR_PAINT_MODE Drag Commit
+// ============================================================================
+
+TEST_CASE("STORY-9.1: OasisApplication F1-F4 Info-View hotkeys, Escape reset, and WGSL zero-stress-color lockstep",
+          "[story-9.1][info-view][wgsl]") {
+    oasis::engine::app::OasisAppConfig cfg{};
+    cfg.headless_ci = true;
+    cfg.max_ticks = 4u;
+    oasis::engine::app::OasisApplication app{cfg};
+    REQUIRE(app.Initialize());
+    REQUIRE(app.OverlayMode() == 0u);
+    REQUIRE_FALSE(app.DesignatorPaintModeActive());
+
+    // Verify F1..F4 toggle modes 1..4 on and back to 0 when pressed again
+    app.HandleKeyDownForTest(SDLK_F1);
+    REQUIRE(app.OverlayMode() == 1u);
+    app.HandleKeyDownForTest(SDLK_F1);
+    REQUIRE(app.OverlayMode() == 0u);
+
+    app.HandleKeyDownForTest(SDLK_F2);
+    REQUIRE(app.OverlayMode() == 2u);
+    app.HandleKeyDownForTest(SDLK_F2);
+    REQUIRE(app.OverlayMode() == 0u);
+
+    app.HandleKeyDownForTest(SDLK_F3);
+    REQUIRE(app.OverlayMode() == 3u);
+    app.HandleKeyDownForTest(SDLK_F3);
+    REQUIRE(app.OverlayMode() == 0u);
+
+    app.HandleKeyDownForTest(SDLK_F4);
+    REQUIRE(app.OverlayMode() == 4u);
+    app.HandleKeyDownForTest(SDLK_F4);
+    REQUIRE(app.OverlayMode() == 0u);
+
+    // Cross-hotkey transition & Escape reset + 'B' Paint Mode toggle
+    app.HandleKeyDownForTest(SDLK_F1);
+    REQUIRE(app.OverlayMode() == 1u);
+    app.HandleKeyDownForTest(SDLK_F4);
+    REQUIRE(app.OverlayMode() == 4u);
+    app.HandleKeyDownForTest(SDLK_b);
+    REQUIRE(app.DesignatorPaintModeActive());
+    app.HandleKeyDownForTest(SDLK_ESCAPE);
+    REQUIRE_FALSE(app.DesignatorPaintModeActive());
+    REQUIRE(app.OverlayMode() == 4u);
+    app.HandleKeyDownForTest(SDLK_ESCAPE);
+    REQUIRE(app.OverlayMode() == 0u);
+
+    // Verify raymarch.wgsl on disk matches RAYMARCH_WGSL byte-for-byte with zero Plumbob stress coloring
+    std::string wgsl_disk;
+    bool loaded_wgsl = false;
+    for (const char* candidate : {
+             "core/1_simulation/src/shaders/raymarch.wgsl",
+             "../shaders/raymarch.wgsl",
+             "shaders/raymarch.wgsl",
+         }) {
+        std::ifstream ifs(candidate, std::ios::binary);
+        if (ifs.is_open()) {
+            std::ostringstream oss;
+            oss << ifs.rdbuf();
+            wgsl_disk = oss.str();
+            loaded_wgsl = true;
+            break;
+        }
+    }
+    REQUIRE(loaded_wgsl);
+    REQUIRE_FALSE(wgsl_disk.empty());
+    REQUIRE(wgsl_disk == std::string(oasis::shaders::RAYMARCH_WGSL));
+    REQUIRE(wgsl_disk.find("overlay_mode == 4u") != std::string::npos);
+    REQUIRE(wgsl_disk.find("avatar_params.y") == std::string::npos);
+}
+
+TEST_CASE("STORY-8.3: OasisApplication DESIGNATOR_PAINT_MODE drag commits V5 SpatialIntentPayload and rejects oversized drags",
+          "[story-8.3][paint-mode][uhai-v5]") {
+    oasis::engine::app::OasisAppConfig cfg{};
+    cfg.headless_ci = true;
+    cfg.max_ticks = 4u;
+    oasis::engine::app::OasisApplication app{cfg};
+    REQUIRE(app.Initialize());
+    REQUIRE(app.DispatchedSpatialIntentCount() == 0u);
+
+    app.HandleKeyDownForTest(SDLK_b);
+    REQUIRE(app.DesignatorPaintModeActive());
+    app.SetDesignatorPaintMode(true, static_cast<uint16_t>(DesignatorActionId::DIG_SWALE));
+
+    // 1. Valid 4x1x4 = 16-voxel drag commits V5 SpatialIntentPayload (288B, _mm, quality_flag == 0x01)
+    REQUIRE(app.CommitDesignationVolumeForTest(glm::ivec3(18, 0, 4), glm::ivec3(21, 0, 7)));
+    REQUIRE(app.DispatchedSpatialIntentCount() == 1u);
+
+    static_assert(sizeof(SpatialIntentPayload) == 288u);
+    SpatialIntentPayload popped{};
+    REQUIRE(app.PopDispatchedSpatialIntentForTest(popped));
+    REQUIRE(popped.quality_flag == QUALITY_SIMULATED);
+    REQUIRE(popped.intent_type == static_cast<uint16_t>(IntentType::SPATIAL_AFFORDANCE));
+    REQUIRE(popped.spatial_origin_mm[0] == 18'000LL);
+    REQUIRE(popped.spatial_origin_mm[1] == 0LL);
+    REQUIRE(popped.spatial_origin_mm[2] == 4'000LL);
+    REQUIRE(popped.spatial_extents_mm[0] == 4'000LL);
+    REQUIRE(popped.spatial_extents_mm[1] == 1'000LL);
+    REQUIRE(popped.spatial_extents_mm[2] == 4'000LL);
+    REQUIRE(std::memcmp(popped.intent_cid, app.LastDispatchedSpatialIntent().intent_cid, 32) == 0);
+
+    // 2. Exact 256-voxel parcel boundary (16x1x16) succeeds cleanly
+    REQUIRE(app.CommitDesignationVolumeForTest(glm::ivec3(0, 0, 0), glm::ivec3(15, 0, 15)));
+    REQUIRE(app.DispatchedSpatialIntentCount() == 2u);
+    SpatialIntentPayload popped_max{};
+    REQUIRE(app.PopDispatchedSpatialIntentForTest(popped_max));
+    REQUIRE(popped_max.spatial_extents_mm[0] == 16'000LL);
+    REQUIRE(popped_max.spatial_extents_mm[1] == 1'000LL);
+    REQUIRE(popped_max.spatial_extents_mm[2] == 16'000LL);
+
+    // 3. Oversized drags (17x1x16 = 272 voxels, 20x1x20 = 400 voxels) reject safely with ZERO UHAI push
+    REQUIRE_FALSE(app.CommitDesignationVolumeForTest(glm::ivec3(0, 0, 0), glm::ivec3(16, 0, 15)));
+    REQUIRE_FALSE(app.CommitDesignationVolumeForTest(glm::ivec3(0, 0, 0), glm::ivec3(19, 0, 19)));
+    REQUIRE(app.DispatchedSpatialIntentCount() == 2u);
+    SpatialIntentPayload unexpected{};
+    REQUIRE_FALSE(app.PopDispatchedSpatialIntentForTest(unexpected));
 }

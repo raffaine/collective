@@ -156,9 +156,9 @@ int main(int argc, char* argv[]) {
 
         // Layer 4 BPMN VM deterministic execution step stub
         if ((max_ticks > 0 && max_ticks <= 50) || (l4_tick % 10 == 0) || drained_any) {
-            spdlog::info("[col-execd] Tick: {:>6} ({} Hz) | Frame: {:>6} | FPS: {:>5.1f} | Stress: {:>4.2f} | Drained: {}",
-                         l4_tick, frequency_hz, latest_sample.frame_count, latest_sample.fps,
-                         latest_sample.founder_stress, total_telemetry_drained);
+            spdlog::info("[col-execd] Tick: {:>6} ({} Hz) | Frame: {:>6} | Rate: {:>6} mHz | Strain: {:>5} bp | Drained: {}",
+                         l4_tick, frequency_hz, latest_sample.frame_count, latest_sample.sample_rate_mhz,
+                         latest_sample.homeostatic_strain_bp, total_telemetry_drained);
         }
 
         if (max_ticks > 0 && l4_tick >= max_ticks) {

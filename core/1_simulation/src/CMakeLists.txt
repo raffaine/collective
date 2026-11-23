@@ -432,6 +432,8 @@ else()
         target_link_libraries(test_arcball_and_designator PRIVATE 
             Catch2::Catch2WithMain
             $<IF:$<TARGET_EXISTS:flecs::flecs>,flecs::flecs,flecs::flecs_static>
+            $<TARGET_NAME_IF_EXISTS:SDL2::SDL2main>
+            $<IF:$<TARGET_EXISTS:SDL2::SDL2>,SDL2::SDL2,SDL2::SDL2-static>
             glm::glm
             spdlog::spdlog
             $<$<PLATFORM_ID:Linux>:rt>
@@ -571,6 +573,30 @@ else()
             $<$<PLATFORM_ID:Linux>:rt>
         )
         add_test(NAME SocraticPillarsOfActionTests COMMAND test_socratic_pillars_of_action)
+    endif()
+
+    # Native Catch2 Fixed-Point SI, UHAI V5 ABI Lockstep & Layer 6 Localization Tests (Sprint 24 - 21st CTest Suite)
+    if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/tests/test_fixed_point_si_and_l6_localization.cpp")
+        add_executable(test_fixed_point_si_and_l6_localization tests/test_fixed_point_si_and_l6_localization.cpp)
+        target_include_directories(test_fixed_point_si_and_l6_localization PRIVATE
+            ${CMAKE_CURRENT_SOURCE_DIR}
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/stack
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-gatewayd
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-swarmd
+        )
+        target_compile_options(test_fixed_point_si_and_l6_localization PRIVATE
+            -Wall
+            -Wextra
+            -Wpadded
+            -Werror
+        )
+        target_link_libraries(test_fixed_point_si_and_l6_localization PRIVATE
+            Catch2::Catch2WithMain
+            spdlog::spdlog
+            $<$<PLATFORM_ID:Linux>:rt>
+        )
+        add_test(NAME FixedPointSiAndL6LocalizationTests COMMAND test_fixed_point_si_and_l6_localization)
     endif()
 endif()
 

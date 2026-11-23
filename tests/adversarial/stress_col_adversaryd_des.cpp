@@ -352,12 +352,13 @@ BenchmarkResults TestPrngOrthogonalityAndBoundarySeeds() {
             }
         }
 
-        // 2E. Exponential distribution sanity check
+        // 2E. Exponential distribution sanity check (via fixed-point Q30 -ln(1-u) sampler)
         PcgXshRr32 exp_rng(seed, 1ULL);
         double mean_exp = 50.0;
         double sum_exp = 0.0;
         for (size_t i = 0; i < N_SAMPLES; ++i) {
-            double v = exp_rng.NextExponential(mean_exp);
+            const uint64_t neg_ln_q30 = exp_rng.NextNegLn1MinusUQ30();
+            const double v = (static_cast<double>(neg_ln_q30) / static_cast<double>(PcgXshRr32::Q30_ONE)) * mean_exp;
             if (std::isnan(v) || std::isinf(v) || v <= 0.0) {
                 res.passed = false;
                 res.details += "Invalid exponential value: " + std::to_string(v) + "\n";
@@ -400,7 +401,7 @@ BenchmarkResults TestSiegeSaturationAndThroughput() {
         std::cout << "--> Subtest 3A: Verifying Siege Event Escalation Breakdown...\n";
         auto cfg90 = AdversaryConfig::CreateDefault(ThreatLevel::LEVEL_3_SIEGE, 1337, 90);
         AdversaryDesEngine des90(cfg90);
-        auto fired90 = des90.AdvanceDays(90.0);
+        auto fired90 = des90.AdvanceDays(90ULL);
         const auto& s90 = des90.GetStats();
 
         std::cout << "    [Level 3 @ 90 days] Total: " << s90.total_events_emitted
@@ -410,7 +411,7 @@ BenchmarkResults TestSiegeSaturationAndThroughput() {
                   << " | Raids: " << s90.regulatory_raids
                   << " | ReserveHolds: " << s90.merchant_reserve_holds
                   << " | AccountFreezes: " << s90.bank_account_freezes
-                  << " | Total Fines: $" << std::fixed << std::setprecision(2) << s90.total_fines_levied_usd << "\n";
+                  << " | Total Fines: " << s90.total_fines_levied_cents << " cents\n";
 
         if (s90.total_events_emitted < 35) {
             res.passed = false;
@@ -482,7 +483,7 @@ BenchmarkResults TestSiegeSaturationAndThroughput() {
         AdversaryDesEngine desCycle(cfgCycle);
 
         for (int cycle = 0; cycle < 1000; ++cycle) {
-            desCycle.AdvanceDays(365.0);
+            desCycle.AdvanceDays(365ULL);
             desCycle.Reset();
         }
 

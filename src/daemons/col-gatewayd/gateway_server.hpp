@@ -13,6 +13,7 @@
 #include <functional>
 #include <iomanip>
 #include <iostream>
+#include <limits>
 #include <memory>
 #include <sstream>
 #include <string>
@@ -418,6 +419,233 @@ public:
         }
 
         return req;
+    }
+};
+
+// ============================================================================
+// Pure-Integer Layer 6 QUDT Edge SI Normalizer & Context Canonicalizer (S24-SI-LINT-02)
+// ============================================================================
+
+struct NormalizedSiMeasurement {
+    int64_t canonical_value{0};
+    std::string canonical_unit;
+    std::string context_uri;
+    bool valid{false};
+    [[maybe_unused]] uint8_t pad_tail_[7]{0};
+};
+
+class QudtEdgeSiNormalizer {
+public:
+    static constexpr int64_t UJ_PER_JOULE      = 1'000'000LL;
+    static constexpr int64_t UJ_PER_MEGAJOULE  = 1'000'000'000'000LL;
+    static constexpr int64_t UJ_PER_KWH        = 3'600'000'000'000LL;
+    static constexpr int64_t UJ_PER_KCAL       = 4'184'000'000LL;
+    static constexpr int64_t MS_PER_SECOND     = 1'000LL;
+    static constexpr int64_t MG_PER_KILOGRAM   = 1'000'000LL;
+    static constexpr int64_t MK_ZERO_CELSIUS   = 273'150LL;
+
+    [[nodiscard]] static const std::array<std::string_view, 17>& CanonicalQudtUnits() noexcept {
+        static const std::array<std::string_view, 17> kUnits{{
+            "uJ", "mW", "mV", "mK", "mg", "mL", "um", "mm", "cm3",
+            "bp", "cB", "ms", "cents", "mpH", "ppm", "ug_m3", "ug_rms"
+        }};
+        return kUnits;
+    }
+
+    [[nodiscard]] static bool ValidateCanonicalQudtUnit(std::string_view unit_code) noexcept {
+        for (const std::string_view canonical : CanonicalQudtUnits()) {
+            if (unit_code == canonical) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    [[nodiscard]] static std::string CanonicalizeContextUri(std::string_view uri) {
+        static constexpr std::string_view kCanonicalPrefix = "https://w3id.org/collective/v1/";
+        static constexpr std::array<std::string_view, 3> kLegacyPrefixes{{
+            "https://schema.collective.org/v5/",
+            "http://schema.collective.org/v5/",
+            "schema.collective.org/v5/"
+        }};
+        for (const std::string_view prefix : kLegacyPrefixes) {
+            if (uri.size() >= prefix.size() && uri.substr(0, prefix.size()) == prefix) {
+                return std::string(kCanonicalPrefix) + std::string(uri.substr(prefix.size()));
+            }
+        }
+        if (uri == "https://schema.collective.org/v5" ||
+            uri == "http://schema.collective.org/v5" ||
+            uri == "schema.collective.org/v5") {
+            return std::string(kCanonicalPrefix);
+        }
+        return std::string(uri);
+    }
+
+    // Bidirectional L6 cultural/craft localization (all pure 64-bit integers)
+    [[nodiscard]] static constexpr int64_t CbToTenthDba(int64_t cb) noexcept {
+        return cb; // 1 cB = 0.1 dBA (380 cB -> 38.0 dBA = 380 tenth-dBA)
+    }
+
+    [[nodiscard]] static constexpr int64_t TenthDbaToCb(int64_t tenth_dba) noexcept {
+        return tenth_dba;
+    }
+
+    [[nodiscard]] static constexpr int64_t MkToTenthC(int64_t mk) noexcept {
+        const int64_t diff = mk - MK_ZERO_CELSIUS;
+        return RoundDiv(diff, 100LL);
+    }
+
+    [[nodiscard]] static constexpr int64_t TenthCToMk(int64_t tenth_c) noexcept {
+        return (tenth_c * 100LL) + MK_ZERO_CELSIUS;
+    }
+
+    [[nodiscard]] static constexpr int64_t MkToTenthF(int64_t mk) noexcept {
+        const int64_t diff = mk - MK_ZERO_CELSIUS;
+        return RoundDiv(diff * 9LL, 500LL) + 320LL;
+    }
+
+    [[nodiscard]] static constexpr int64_t TenthFToMk(int64_t tenth_f) noexcept {
+        const int64_t diff = (tenth_f - 320LL) * 500LL;
+        return MK_ZERO_CELSIUS + RoundDiv(diff, 9LL);
+    }
+
+    [[nodiscard]] static constexpr int64_t MmToTenthIn(int64_t mm) noexcept {
+        return RoundDiv(mm * 100LL, 254LL);
+    }
+
+    [[nodiscard]] static constexpr int64_t TenthInToMm(int64_t tenth_in) noexcept {
+        return RoundDiv(tenth_in * 254LL, 100LL);
+    }
+
+    [[nodiscard]] static constexpr int64_t BpToHundredthPct(int64_t bp) noexcept {
+        return bp; // 100 bp = 1.00% = 100 hundredth-percent
+    }
+
+    [[nodiscard]] static constexpr int64_t HundredthPctToBp(int64_t hundredth_pct) noexcept {
+        return hundredth_pct;
+    }
+
+    [[nodiscard]] static NormalizedSiMeasurement NormalizeEdgeToCanonicalSi(
+        int64_t raw_value,
+        std::string_view edge_unit,
+        std::string_view context_uri = "https://w3id.org/collective/v1/") {
+        NormalizedSiMeasurement out{};
+        out.context_uri = CanonicalizeContextUri(context_uri);
+
+        if (ValidateCanonicalQudtUnit(edge_unit)) {
+            out.canonical_value = raw_value;
+            out.canonical_unit = std::string(edge_unit);
+            out.valid = true;
+            return out;
+        }
+
+        if (edge_unit == "mB") {
+            out.canonical_value = raw_value / 10LL;
+            out.canonical_unit = "cB";
+            out.valid = true;
+            return out;
+        }
+        if (edge_unit == "J") {
+            return ScaleExact(raw_value, UJ_PER_JOULE, "uJ", out.context_uri);
+        }
+        if (edge_unit == "MJ") {
+            return ScaleExact(raw_value, UJ_PER_MEGAJOULE, "uJ", out.context_uri);
+        }
+        if (edge_unit == "kWh") {
+            return ScaleExact(raw_value, UJ_PER_KWH, "uJ", out.context_uri);
+        }
+        if (edge_unit == "kcal") {
+            return ScaleExact(raw_value, UJ_PER_KCAL, "uJ", out.context_uri);
+        }
+        if (edge_unit == "s") {
+            return ScaleExact(raw_value, MS_PER_SECOND, "ms", out.context_uri);
+        }
+        if (edge_unit == "ng_m3" || edge_unit == "ng/m3" || edge_unit == "ng/m^3") {
+            out.canonical_value = raw_value / 1000LL;
+            out.canonical_unit = "ug_m3";
+            out.valid = true;
+            return out;
+        }
+        if (edge_unit == "kg") {
+            return ScaleExact(raw_value, MG_PER_KILOGRAM, "mg", out.context_uri);
+        }
+        if (edge_unit == "g") {
+            return ScaleExact(raw_value, 1000LL, "mg", out.context_uri);
+        }
+        if (edge_unit == "L") {
+            return ScaleExact(raw_value, 1000LL, "mL", out.context_uri);
+        }
+        if (edge_unit == "m") {
+            return ScaleExact(raw_value, 1000LL, "mm", out.context_uri);
+        }
+        if (edge_unit == "W") {
+            return ScaleExact(raw_value, 1000LL, "mW", out.context_uri);
+        }
+        if (edge_unit == "V") {
+            return ScaleExact(raw_value, 1000LL, "mV", out.context_uri);
+        }
+        if (edge_unit == "minorUnits" || edge_unit == "minor_units") {
+            out.canonical_value = raw_value;
+            out.canonical_unit = "cents";
+            out.valid = true;
+            return out;
+        }
+        if (edge_unit == "tenth_dBA" || edge_unit == "tenth-dBA") {
+            out.canonical_value = TenthDbaToCb(raw_value);
+            out.canonical_unit = "cB";
+            out.valid = true;
+            return out;
+        }
+        if (edge_unit == "tenth_C" || edge_unit == "tenth-C") {
+            out.canonical_value = TenthCToMk(raw_value);
+            out.canonical_unit = "mK";
+            out.valid = true;
+            return out;
+        }
+        if (edge_unit == "tenth_F" || edge_unit == "tenth-F") {
+            out.canonical_value = TenthFToMk(raw_value);
+            out.canonical_unit = "mK";
+            out.valid = true;
+            return out;
+        }
+        if (edge_unit == "tenth_in" || edge_unit == "tenth-in") {
+            out.canonical_value = TenthInToMm(raw_value);
+            out.canonical_unit = "mm";
+            out.valid = true;
+            return out;
+        }
+        if (edge_unit == "hundredth_pct" || edge_unit == "hundredth-%") {
+            out.canonical_value = HundredthPctToBp(raw_value);
+            out.canonical_unit = "bp";
+            out.valid = true;
+            return out;
+        }
+
+        out.valid = false;
+        return out;
+    }
+
+private:
+    [[nodiscard]] static constexpr int64_t RoundDiv(int64_t num, int64_t den) noexcept {
+        return (num >= 0LL) ? ((num + (den / 2LL)) / den) : ((num - (den / 2LL)) / den);
+    }
+
+    [[nodiscard]] static NormalizedSiMeasurement ScaleExact(
+        int64_t raw_value,
+        int64_t factor,
+        std::string_view unit,
+        std::string context_uri) {
+        NormalizedSiMeasurement res{};
+        res.context_uri = std::move(context_uri);
+        if (raw_value > (std::numeric_limits<int64_t>::max() / factor) ||
+            raw_value < (std::numeric_limits<int64_t>::min() / factor)) {
+            res.valid = false;
+            return res;
+        }
+        res.canonical_value = raw_value * factor;
+        res.canonical_unit = std::string(unit);
+        res.valid = true;
+        return res;
     }
 };
 
@@ -875,11 +1103,11 @@ public:
 
 private:
     void InitializeDefaultState() {
-        // Seed default L2 sample (simulated 60fps baseline)
+        // Seed default L2 sample (simulated 60,000 mHz baseline)
         latest_l2_.frame_count = 1;
         latest_l2_.timestamp_ns = 1728750000000000000ULL;
-        latest_l2_.fps = 60.0f;
-        latest_l2_.founder_stress = 0.05f;
+        latest_l2_.sample_rate_mhz = 60'000LL;
+        latest_l2_.homeostatic_strain_bp = 500LL;
         latest_l2_.memory_slot_count = 1024;
         latest_l2_.biome_id = 2; // Permaculture
         latest_l2_.quality_flags = oasis::uhai::QUALITY_SIMULATED;
@@ -899,7 +1127,7 @@ private:
         latest_l4_.queue_depth[2] = 1;
         latest_l4_.queue_depth[3] = 0;
         latest_l4_.queue_depth[4] = 0;
-        latest_l4_.vm_tick_rate_hz = 10.0f;
+        latest_l4_.vm_tick_rate_mhz = 10'000u;
         latest_l4_.shedding_active = 0;
         latest_l4_.sandbox_flags = 0x01;
         has_l4_ = true;
@@ -1187,8 +1415,8 @@ private:
             << "    \"l2_membrane\": {\n"
             << "      \"status\": \"STREAMING\",\n"
             << "      \"frame_count\": " << latest_l2_.frame_count << ",\n"
-            << "      \"fps\": " << std::fixed << std::setprecision(2) << latest_l2_.fps << ",\n"
-            << "      \"founder_stress\": " << std::fixed << std::setprecision(3) << latest_l2_.founder_stress << ",\n"
+            << "      \"sample_rate_mhz\": " << latest_l2_.sample_rate_mhz << ",\n"
+            << "      \"homeostatic_strain_bp\": " << latest_l2_.homeostatic_strain_bp << ",\n"
             << "      \"memory_slot_count\": " << latest_l2_.memory_slot_count << ",\n"
             << "      \"biome_id\": " << static_cast<int>(latest_l2_.biome_id) << ",\n"
             << "      \"quality_flags\": " << static_cast<int>(latest_l2_.quality_flags) << "\n"
@@ -1205,7 +1433,7 @@ private:
             << "      \"active_workflows\": " << latest_l4_.active_workflow_count << ",\n"
             << "      \"active_tokens\": " << latest_l4_.active_token_count << ",\n"
             << "      \"instruction_fuel_remaining\": " << latest_l4_.instruction_fuel_remaining << ",\n"
-            << "      \"vm_tick_rate_hz\": " << std::fixed << std::setprecision(1) << latest_l4_.vm_tick_rate_hz << ",\n"
+            << "      \"vm_tick_rate_mhz\": " << latest_l4_.vm_tick_rate_mhz << ",\n"
             << "      \"shedding_active\": " << (latest_l4_.shedding_active ? "true" : "false") << "\n"
             << "    },\n"
             << "    \"l5_governance\": {\n"
@@ -1243,8 +1471,8 @@ private:
         oss << "{\n"
             << "  \"frame_count\": " << latest_l2_.frame_count << ",\n"
             << "  \"timestamp_ns\": " << latest_l2_.timestamp_ns << ",\n"
-            << "  \"fps\": " << std::fixed << std::setprecision(2) << latest_l2_.fps << ",\n"
-            << "  \"founder_stress\": " << std::fixed << std::setprecision(4) << latest_l2_.founder_stress << ",\n"
+            << "  \"sample_rate_mhz\": " << latest_l2_.sample_rate_mhz << ",\n"
+            << "  \"homeostatic_strain_bp\": " << latest_l2_.homeostatic_strain_bp << ",\n"
             << "  \"memory_slot_count\": " << latest_l2_.memory_slot_count << ",\n"
             << "  \"biome_id\": " << static_cast<int>(latest_l2_.biome_id) << ",\n"
             << "  \"quality_flags\": " << static_cast<int>(latest_l2_.quality_flags) << ",\n"
@@ -1288,7 +1516,7 @@ private:
             << "  \"instruction_fuel_budget\": " << latest_l4_.instruction_fuel_budget << ",\n"
             << "  \"memory_fuel_bytes_used\": " << latest_l4_.memory_fuel_bytes_used << ",\n"
             << "  \"memory_fuel_bytes_limit\": " << latest_l4_.memory_fuel_bytes_limit << ",\n"
-            << "  \"vm_tick_rate_hz\": " << std::fixed << std::setprecision(1) << latest_l4_.vm_tick_rate_hz << ",\n"
+            << "  \"vm_tick_rate_mhz\": " << latest_l4_.vm_tick_rate_mhz << ",\n"
             << "  \"shedding_active\": " << (latest_l4_.shedding_active ? "true" : "false") << ",\n"
             << "  \"queue_depth\": ["
             << latest_l4_.queue_depth[0] << ", " << latest_l4_.queue_depth[1] << ", "
@@ -1653,3 +1881,8 @@ private:
 };
 
 } // namespace oasis::gateway
+
+namespace collective::l6 {
+    using oasis::gateway::NormalizedSiMeasurement;
+    using oasis::gateway::QudtEdgeSiNormalizer;
+} // namespace collective::l6

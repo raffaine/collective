@@ -133,7 +133,7 @@ public:
             contract.consumer_node_id = 0x0001; // Local human node
             contract.start_logical_tick = 50;
             contract.end_logical_tick = 500;
-            contract.rate_per_tick = 0.050; // 0.05 kWh per logical tick
+            contract.rate_uj_per_tick = 180'000'000'000LL; // 0.050 kWh = 180,000,000,000 uJ per logical tick
             contract.resource_type = static_cast<uint16_t>(oasis::uhai::FlowResourceType::ELECTRICITY);
             contract.status = static_cast<uint8_t>(oasis::uhai::FlowContractStatus::ACTIVE);
             contract.quality_flags = oasis::uhai::QualityFlags::QUALITY_SIMULATED; // Gate G6
@@ -142,7 +142,7 @@ public:
 
             inbound_queue_.push(contract);
             spdlog::info("[GhostMeshTransport] [100x Ghost Node 0x100A] Emitted ELECTRICITY contract ID: {} "
-                         "([50..500) @ 0.050 kWh/tick)", contract.contract_id);
+                         "([50..500) @ 180000000000 uJ/tick)", contract.contract_id);
         }
 
         // At tick 2: If >= 2 agents, Ghost Agent 2 (Node 0x100B) issues a water flow contract
@@ -154,7 +154,7 @@ public:
             contract.consumer_node_id = 0x0001;
             contract.start_logical_tick = 100;
             contract.end_logical_tick = 600;
-            contract.rate_per_tick = 2.500; // 2.50 Liters per logical tick
+            contract.rate_si_per_tick = 2'500LL; // 2.500 Liters = 2,500 mL per logical tick
             contract.resource_type = static_cast<uint16_t>(oasis::uhai::FlowResourceType::WATER);
             contract.status = static_cast<uint8_t>(oasis::uhai::FlowContractStatus::ACTIVE);
             contract.quality_flags = oasis::uhai::QualityFlags::QUALITY_SIMULATED; // Gate G6
@@ -163,7 +163,7 @@ public:
 
             inbound_queue_.push(contract);
             spdlog::info("[GhostMeshTransport] [100x Ghost Node 0x100B] Emitted WATER contract ID: {} "
-                         "([100..600) @ 2.500 L/tick)", contract.contract_id);
+                         "([100..600) @ 2500 mL/tick)", contract.contract_id);
         }
 
         // At tick 3: If >= 3 agents, Ghost Agent 3 (Node 0x100C) issues a calories flow contract
@@ -175,7 +175,7 @@ public:
             contract.consumer_node_id = 0x0001;
             contract.start_logical_tick = 150;
             contract.end_logical_tick = 450;
-            contract.rate_per_tick = 10.000; // 10 kcal per logical tick
+            contract.rate_uj_per_tick = 41'840'000'000LL; // 10 kcal = 41,840,000,000 uJ per logical tick
             contract.resource_type = static_cast<uint16_t>(oasis::uhai::FlowResourceType::CALORIES);
             contract.status = static_cast<uint8_t>(oasis::uhai::FlowContractStatus::ACTIVE);
             contract.quality_flags = oasis::uhai::QualityFlags::QUALITY_SIMULATED; // Gate G6
@@ -184,7 +184,7 @@ public:
 
             inbound_queue_.push(contract);
             spdlog::info("[GhostMeshTransport] [100x Ghost Node 0x100C] Emitted CALORIES contract ID: {} "
-                         "([150..450) @ 10.000 kcal/tick)", contract.contract_id);
+                         "([150..450) @ 41840000000 uJ/tick)", contract.contract_id);
         }
 
         // Abrupt future contract termination trigger:
@@ -199,7 +199,7 @@ public:
             contract.consumer_node_id = 0x0001;
             contract.start_logical_tick = 50;
             contract.end_logical_tick = abort_tick_; // Clamped delivery horizon
-            contract.rate_per_tick = 0.050;
+            contract.rate_uj_per_tick = 180'000'000'000LL;
             contract.resource_type = static_cast<uint16_t>(oasis::uhai::FlowResourceType::ELECTRICITY);
             contract.status = static_cast<uint8_t>(oasis::uhai::FlowContractStatus::TERMINATED); // Revoked early
             contract.quality_flags = oasis::uhai::QualityFlags::QUALITY_SIMULATED;
@@ -236,7 +236,7 @@ public:
     static bool RelayMigrationWaveToUhai(
         const oasis::uhai::MigrationWaveArrivalEvent& in_wave,
         oasis::uhai::UhaiMigrationWaveChannel& out_channel) {
-        if (std::isnan(in_wave.legacy_distress_index) || in_wave.legacy_distress_index < 0.65f) {
+        if (in_wave.legacy_distress_bp < 6500u) {
             return false;
         }
         oasis::uhai::MigrationWaveArrivalEvent sanitized = in_wave;
@@ -474,9 +474,9 @@ int main(int argc, char* argv[]) {
                 const char* status_str = (contract.status == static_cast<uint8_t>(oasis::uhai::FlowContractStatus::ACTIVE)) ? "ACTIVE" :
                                          (contract.status == static_cast<uint8_t>(oasis::uhai::FlowContractStatus::TERMINATED)) ? "TERMINATED" : "COMPLETED";
                 spdlog::info("[col-meshd] Published Mesh FlowContract: ID: {:>4} | Sender: 0x{:04x} | Resource: {} | "
-                             "Rate: {:>6.3f}/tick | Window: [{:>4}..{:>4}) | Status: {} | Quality: 0x{:02x}",
+                             "Rate: {} SI/tick | Window: [{:>4}..{:>4}) | Status: {} | Quality: 0x{:02x}",
                              contract.contract_id, contract.sender_node_id, contract.resource_type,
-                             contract.rate_per_tick, contract.start_logical_tick, contract.end_logical_tick,
+                             contract.rate_si_per_tick, contract.start_logical_tick, contract.end_logical_tick,
                              status_str, contract.quality_flags);
             } else {
                 spdlog::warn("[col-meshd] Flow ring buffer full! Contract ID: {} dropped.", contract.contract_id);

@@ -167,7 +167,7 @@ void Test3_StructCorruptionAndEdgeValues() {
 
     // Verify union memory layout and size invariants
     TelemetrySample s{};
-    ADV_ASSERT(sizeof(TelemetrySample) == 32, "TelemetrySample must be 32 bytes");
+    ADV_ASSERT(sizeof(TelemetrySample) == 40, "TelemetrySample must be 40 bytes");
     ADV_ASSERT(alignof(TelemetrySample) == 8, "TelemetrySample must be 8-byte aligned");
 
     // Verify union coherence between quality_flag and quality_flags
@@ -176,24 +176,23 @@ void Test3_StructCorruptionAndEdgeValues() {
     s.quality_flags = 0x02;
     ADV_ASSERT(s.quality_flag == 0x02, "Union member quality_flag must mirror quality_flags");
 
-    // Corrupt all numerical fields with extreme / boundary values
-    const std::vector<float> extreme_floats = {
-        std::numeric_limits<float>::quiet_NaN(),
-        std::numeric_limits<float>::infinity(),
-        -std::numeric_limits<float>::infinity(),
-        -9999999.0f,
-        0.0f,
-        std::numeric_limits<float>::max(),
-        std::numeric_limits<float>::denorm_min()
+    // Corrupt all numerical fields with extreme / boundary int64 values
+    const std::vector<int64_t> extreme_ints = {
+        std::numeric_limits<int64_t>::min(),
+        -9'999'999LL,
+        -1LL,
+        0LL,
+        1LL,
+        std::numeric_limits<int64_t>::max()
     };
 
-    for (float bad_fps : extreme_floats) {
-        for (float bad_stress : extreme_floats) {
+    for (int64_t bad_rate : extreme_ints) {
+        for (int64_t bad_stress : extreme_ints) {
             TelemetrySample bad_sample{};
             bad_sample.frame_count = std::numeric_limits<uint64_t>::max();
             bad_sample.timestamp_ns = std::numeric_limits<uint64_t>::max();
-            bad_sample.fps = bad_fps;
-            bad_sample.founder_stress = bad_stress;
+            bad_sample.sample_rate_mhz = bad_rate;
+            bad_sample.homeostatic_strain_bp = bad_stress;
             bad_sample.memory_slot_count = std::numeric_limits<uint32_t>::max();
             bad_sample.biome_id = 255;
             bad_sample.quality_flag = QUALITY_SIMULATED; // 0x01
@@ -247,8 +246,8 @@ void Test4_PhysicalActuatorOverloadOracle() {
     for (uint64_t i = 0; i < OVERLOAD_FLOOD; ++i) {
         TelemetrySample flood_sample{};
         flood_sample.frame_count = i;
-        flood_sample.fps = 0.0f;
-        flood_sample.founder_stress = 1.0f; // Critical stress signal
+        flood_sample.sample_rate_mhz = 0LL;
+        flood_sample.homeostatic_strain_bp = 10'000LL; // Critical stress signal
 
         // In 70% of cases, tag as QUALITY_SIMULATED (0x01)
         // In 30% of cases, tag as adversarial spoof (0x03, 0x07, random noise with 0x01)
@@ -494,8 +493,8 @@ void Test8_MassiveConcurrentStress() {
         for (uint64_t i = 0; i < TOTAL_FRAMES; ++i) {
             s.frame_count = i;
             s.timestamp_ns = i * 16'666'666ULL;
-            s.fps = 60.0f;
-            s.founder_stress = 0.35f;
+            s.sample_rate_mhz = 60'000LL;
+            s.homeostatic_strain_bp = 3'500LL;
 
             uint64_t mod = i % 10;
             if (mod < 2) {

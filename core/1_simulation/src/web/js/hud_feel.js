@@ -521,15 +521,53 @@
         }
       }
 
+      const OVERLAY_BADGES = {
+        1: '🌡️ F1 Thermal',
+        2: '⚡ F2 Exergy/Water',
+        3: '📦 F3 Stockpile/Haul',
+        4: '🛡️ F4 Trust Ring'
+      };
+
       const haulBadgeEl = document.getElementById('hud-hauling-badge');
       if (haulBadgeEl) {
         const toolKey = frame.equipped_tool_id || frame.hauling_tool || frame.haul_modality || '';
         const toolLabel = frame.equipped_tool_label || HAUL_BADGES[toolKey] || (toolKey && toolKey !== 'NONE' ? `🧰 ${toolKey}` : '');
-        if (toolLabel) {
-          haulBadgeEl.textContent = toolLabel;
+        const des = frame.designator && typeof frame.designator === 'object' ? frame.designator : null;
+        let designatorBadge = '';
+        let designatorOverCap = false;
+        if (des && (des.active || des.painting || Number(des.count ?? des.voxel_count ?? 0) > 0)) {
+          const cnt = Math.max(0, Math.round(Number(des.count ?? des.voxel_count ?? 0)));
+          const cap = Math.max(1, Math.round(Number(des.max_voxels ?? 256)));
+          designatorOverCap = Boolean(des.over_cap) || cnt > cap;
+          designatorBadge = designatorOverCap ? `⚠️ Over ${cap} cap` : `📐 Paint: ${cnt}/${cap}`;
+        }
+        const combinedBadge = [designatorBadge, toolLabel].filter(Boolean).join(' · ');
+        if (combinedBadge) {
+          haulBadgeEl.textContent = combinedBadge;
+          haulBadgeEl.style.borderColor = designatorOverCap ? 'rgba(248, 113, 113, 0.75)' : '';
           haulBadgeEl.classList.remove('hidden');
         } else {
+          haulBadgeEl.style.borderColor = '';
           haulBadgeEl.classList.add('hidden');
+        }
+
+        const modeNum = Number(frame.overlay_mode || 0);
+        const overlayLabel = OVERLAY_BADGES[modeNum] || '';
+        let overlayBadgeEl = document.getElementById('hud-overlay-badge');
+        if (!overlayBadgeEl && overlayLabel && haulBadgeEl.parentNode) {
+          overlayBadgeEl = document.createElement('span');
+          overlayBadgeEl.id = 'hud-overlay-badge';
+          overlayBadgeEl.className = 'hud-tag l2-active hidden';
+          haulBadgeEl.parentNode.insertBefore(overlayBadgeEl, haulBadgeEl);
+        }
+        if (overlayBadgeEl) {
+          if (overlayLabel) {
+            overlayBadgeEl.textContent = overlayLabel;
+            overlayBadgeEl.classList.remove('hidden');
+          } else {
+            overlayBadgeEl.textContent = '';
+            overlayBadgeEl.classList.add('hidden');
+          }
         }
       }
 

@@ -838,7 +838,7 @@ TEST_CASE("Story21_3_WaveABInfrastructurePillarsAndHomesteadSigmaCounter", "[sto
     REQUIRE(app.StewardStressBp() == stress_before); // D-5 invariant: zero penalty
 
     // 6. SBR-3 / SBR-5 Cognitive RAM Isolation & OasisApplication Owl-Shadow Hook
-    static_assert(sizeof(oasis::uhai::TelemetrySample) == 32u);
+    static_assert(sizeof(oasis::uhai::TelemetrySample) == 40u);
     static_assert(oasis::uhai::TOTAL_SHM_SIZE == 65728u);
     static_assert(oasis::uhai::TOTAL_SPATIAL_INTENT_SHM_SIZE == 327872u);
     static_assert(sizeof(oasis::engine::app::OasisApplication) % 8u == 0u);

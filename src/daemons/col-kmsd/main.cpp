@@ -96,7 +96,7 @@ int main(int argc, char* argv[]) {
         oasis::uhai::MigrationWaveArrivalEvent demo_wave{};
         demo_wave.wave_id = 1;
         demo_wave.timestamp_hlc = 1000;
-        demo_wave.legacy_distress_index = 0.82f;
+        demo_wave.legacy_distress_bp = 8200u;
         demo_wave.cohort_size = 3;
         demo_wave.trigger_reason_code = static_cast<uint8_t>(
             oasis::uhai::MigrationTriggerReason::CLIMATE_SHOCK);
@@ -106,7 +106,7 @@ int main(int argc, char* argv[]) {
         if (!cohort.empty()) {
             const uint64_t lead_did_hash = cohort.front().migrant_did_hash;
             engine.RecordLayer3HomeostasisAndPoTWAttestation(
-                lead_did_hash, 7, 36.0f, 1007, &promotion_channel);
+                lead_did_hash, 7, 36'000'000'000'000LL, 1007, &promotion_channel);
             engine.ExecuteFrostStewardVouchCeremony(
                 lead_did_hash,
                 30,

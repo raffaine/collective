@@ -250,13 +250,13 @@ public:
         camera_uniforms_.avatar_params = glm::vec4(action_state_code, stress_norm, focus_norm, 1.0f);
     }
 
-    void SetCursorHighlight(int32_t vx, int32_t vy, int32_t vz, bool active) noexcept {
+    void SetCursorHighlight(int32_t vx, int32_t vy, int32_t vz, bool active, float mode_w = 1.0f) noexcept {
         if (active) {
             camera_uniforms_.cursor_highlight = glm::vec4(
                 static_cast<float>(vx),
                 static_cast<float>(vy),
                 static_cast<float>(vz),
-                1.0f
+                mode_w
             );
         } else {
             camera_uniforms_.cursor_highlight = glm::vec4(0.0f);

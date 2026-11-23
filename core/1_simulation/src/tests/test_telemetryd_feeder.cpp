@@ -42,21 +42,21 @@ int main() {
     oasis::uhai::TelemetrySample s1{};
     s1.frame_count = 1;
     s1.quality_flags = oasis::uhai::QUALITY_SIMULATED;
-    s1.fps = 60.0f;
+    s1.sample_rate_mhz = 60'000LL;
     ring.Push(s1);
 
     // Frame 2: QUALITY_HARDWARE_ROOT (0x02) -> MUST BE ACCEPTED FOR PHYSICAL HAL
     oasis::uhai::TelemetrySample s2{};
     s2.frame_count = 2;
     s2.quality_flags = oasis::uhai::QUALITY_HARDWARE_ROOT;
-    s2.fps = 60.0f;
+    s2.sample_rate_mhz = 60'000LL;
     ring.Push(s2);
 
     // Frame 3: QUALITY_SIMULATED | QUALITY_HARDWARE_ROOT (0x03) -> MUST BE DROPPED AS INVALID
     oasis::uhai::TelemetrySample s3{};
     s3.frame_count = 3;
     s3.quality_flags = 0x03;
-    s3.fps = 60.0f;
+    s3.sample_rate_mhz = 60'000LL;
     ring.Push(s3);
 
     std::cout << "Successfully pushed 3 test frames to " << shm_name << std::endl;

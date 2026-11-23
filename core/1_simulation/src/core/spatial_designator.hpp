@@ -54,11 +54,13 @@ enum class DesignatorActionId : uint16_t {
     CANCEL_DESIGNATION = 99
 };
 
+inline constexpr int64_t kMicroJoulesPerKcal = 4'184'000'000LL; // Canonical SI factor: 1 kcal == 4.184e9 uJ
+
 struct DesignatorToolSpec {
     uint16_t action_id{0};
     std::string name{};
-    double kcal_cost{0.0};
-    float focus_cost{0.0f};
+    int64_t exergy_cost_uj{0}; // Canonical 64-bit SI uJ
+    uint32_t focus_cost_bp{0}; // Canonical basis points (1.00 == 10,000 bp)
     uint8_t target_material_id{0};
     bool is_zero_labor_zone{false};
     oasis::fabrication::InfrastructureType infra_type{oasis::fabrication::InfrastructureType::NONE};
@@ -68,37 +70,37 @@ struct DesignatorToolSpec {
     using oasis::fabrication::InfrastructureType;
     switch (action_id) {
         case static_cast<uint16_t>(DesignatorActionId::DIG_SWALE):
-            return {1, "[Dig Swale]", 180.0, 0.10f, 18u, false, InfrastructureType::SWALE};
+            return {1, "[Dig Swale]", 180LL * kMicroJoulesPerKcal, 1000u, 18u, false, InfrastructureType::SWALE};
         case static_cast<uint16_t>(DesignatorActionId::PLANT_COVER_CROP):
-            return {2, "[Plant Cover Crop]", 90.0, 0.05f, 19u, false, InfrastructureType::COVER_CROP};
+            return {2, "[Plant Cover Crop]", 90LL * kMicroJoulesPerKcal, 500u, 19u, false, InfrastructureType::COVER_CROP};
         case static_cast<uint16_t>(DesignatorActionId::DESIGNATE_HAUL_ZONE):
-            return {3, "[Designate Haul Zone]", 0.0, 0.0f, 20u, true, InfrastructureType::HAUL_ZONE};
+            return {3, "[Designate Haul Zone]", 0LL, 0u, 20u, true, InfrastructureType::HAUL_ZONE};
         case static_cast<uint16_t>(DesignatorActionId::BUILD_WALL_COB):
-            return {4, "[Build Wall: Cob]", 220.0, 0.12f, 13u, false, InfrastructureType::WALL_COB};
+            return {4, "[Build Wall: Cob]", 220LL * kMicroJoulesPerKcal, 1200u, 13u, false, InfrastructureType::WALL_COB};
         case static_cast<uint16_t>(DesignatorActionId::BUILD_WALL_URBANITE):
-            return {5, "[Build Wall: Urbanite]", 240.0, 0.14f, 14u, false, InfrastructureType::WALL_URBANITE};
+            return {5, "[Build Wall: Urbanite]", 240LL * kMicroJoulesPerKcal, 1400u, 14u, false, InfrastructureType::WALL_URBANITE};
         case static_cast<uint16_t>(DesignatorActionId::INSTALL_DOOR_TIMBER):
-            return {6, "[Install Door: Insulated Timber]", 150.0, 0.08f, 15u, false, InfrastructureType::DOOR_TIMBER};
+            return {6, "[Install Door: Insulated Timber]", 150LL * kMicroJoulesPerKcal, 800u, 15u, false, InfrastructureType::DOOR_TIMBER};
         case static_cast<uint16_t>(DesignatorActionId::BUILD_HEARTH):
-            return {7, "[Build Hearth]", 300.0, 0.15f, 16u, false, InfrastructureType::ROCKET_MASS_HEATER};
+            return {7, "[Build Hearth]", 300LL * kMicroJoulesPerKcal, 1500u, 16u, false, InfrastructureType::ROCKET_MASS_HEATER};
         case static_cast<uint16_t>(DesignatorActionId::DESIGNATE_SLEEP_ZONE):
-            return {8, "[Designate Sleep Zone]", 0.0, 0.0f, 21u, true, InfrastructureType::SLEEP_ZONE};
+            return {8, "[Designate Sleep Zone]", 0LL, 0u, 21u, true, InfrastructureType::SLEEP_ZONE};
         case static_cast<uint16_t>(DesignatorActionId::DESIGNATE_RECREATION_ZONE):
-            return {9, "[Designate Recreation Zone]", 0.0, 0.0f, 22u, true, InfrastructureType::RECREATION_ZONE};
+            return {9, "[Designate Recreation Zone]", 0LL, 0u, 22u, true, InfrastructureType::RECREATION_ZONE};
         case static_cast<uint16_t>(DesignatorActionId::INSTALL_INVERTER):
-            return {10, "[Install Hardware: Inverter]", 250.0, 0.15f, 12u, false, InfrastructureType::RAINWATER_CATCHMENT};
+            return {10, "[Install Hardware: Inverter]", 250LL * kMicroJoulesPerKcal, 1500u, 12u, false, InfrastructureType::RAINWATER_CATCHMENT};
         case static_cast<uint16_t>(DesignatorActionId::ERECT_SOLAR_BLUEPRINT):
-            return {11, "[Erect Solar Blueprint]", 500.0, 0.20f, 11u, false, InfrastructureType::SOLAR_PANEL};
+            return {11, "[Erect Solar Blueprint]", 500LL * kMicroJoulesPerKcal, 2000u, 11u, false, InfrastructureType::SOLAR_PANEL};
         case static_cast<uint16_t>(DesignatorActionId::BUILD_ROOF):
-            return {12, "[Build Roof]", 200.0, 0.10f, 17u, false, InfrastructureType::ROOF_TIMBER};
+            return {12, "[Build Roof]", 200LL * kMicroJoulesPerKcal, 1000u, 17u, false, InfrastructureType::ROOF_TIMBER};
         case static_cast<uint16_t>(DesignatorActionId::HARVEST_GARDEN):
-            return {13, "[Harvest Garden]", 40.0, 0.03f, 19u, true, InfrastructureType::COVER_CROP};
+            return {13, "[Harvest Garden]", 40LL * kMicroJoulesPerKcal, 300u, 19u, true, InfrastructureType::COVER_CROP};
         case static_cast<uint16_t>(DesignatorActionId::COOK_MEAL_KITCHEN):
-            return {14, "[Cook Meal (Scenario Γ)]", 0.0, 0.02f, 24u, true, InfrastructureType::NONE};
+            return {14, "[Cook Meal (Scenario Γ)]", 0LL, 200u, 24u, true, InfrastructureType::NONE};
         case static_cast<uint16_t>(DesignatorActionId::CANCEL_DESIGNATION):
-            return {99, "[Cancel Designation]", 0.0, 0.0f, 0u, true, InfrastructureType::NONE};
+            return {99, "[Cancel Designation]", 0LL, 0u, 0u, true, InfrastructureType::NONE};
         default:
-            return {4, "[Build Wall: Cob]", 220.0, 0.12f, 13u, false, InfrastructureType::WALL_COB};
+            return {4, "[Build Wall: Cob]", 220LL * kMicroJoulesPerKcal, 1200u, 13u, false, InfrastructureType::WALL_COB};
     }
 }
 
@@ -166,121 +168,45 @@ using VoxelContextEvaluation = VoxelContextMenu;
         (mat == 4u) && IsInsideLot402HouseInterior(hit.voxel_pos.x, hit.voxel_pos.y, hit.voxel_pos.z) &&
         (ax >= 10 && ax <= 16) && (local_z >= 3 && local_z <= 9);
 
+    const auto push_spec = [&](DesignatorActionId id) {
+        menu.actions.push_back(GetDesignatorToolSpecById(static_cast<uint16_t>(id)));
+    };
+
     // Outdoor Dirt / Lawn / Swale / Cover Crop / Mature Crop (34u)
     if (!is_indoor_floor && (mat == 4u || mat == 18u || mat == 19u || mat == 34u)) {
         menu.category = VoxelContextCategory::TERRAIN_DIRT;
         if (mat == 34u) {
-            menu.actions.push_back({
-                static_cast<uint16_t>(DesignatorActionId::HARVEST_GARDEN),
-                "[Harvest Garden]", 40.0, 0.03f, 19u, true,
-                oasis::fabrication::InfrastructureType::COVER_CROP
-            });
+            push_spec(DesignatorActionId::HARVEST_GARDEN);
         }
-        menu.actions.push_back({
-            static_cast<uint16_t>(DesignatorActionId::DIG_SWALE),
-            "[Dig Swale]", 180.0, 0.10f, 18u, false,
-            oasis::fabrication::InfrastructureType::SWALE
-        });
-        menu.actions.push_back({
-            static_cast<uint16_t>(DesignatorActionId::PLANT_COVER_CROP),
-            "[Plant Cover Crop]", 90.0, 0.05f, 19u, false,
-            oasis::fabrication::InfrastructureType::COVER_CROP
-        });
-        menu.actions.push_back({
-            static_cast<uint16_t>(DesignatorActionId::DESIGNATE_HAUL_ZONE),
-            "[Designate Haul Zone]", 0.0, 0.0f, 20u, true,
-            oasis::fabrication::InfrastructureType::HAUL_ZONE
-        });
-        menu.actions.push_back({
-            static_cast<uint16_t>(DesignatorActionId::BUILD_WALL_COB),
-            "[Build Wall: Cob]", 220.0, 0.12f, 13u, false,
-            oasis::fabrication::InfrastructureType::WALL_COB
-        });
-        menu.actions.push_back({
-            static_cast<uint16_t>(DesignatorActionId::BUILD_WALL_URBANITE),
-            "[Build Wall: Urbanite]", 240.0, 0.14f, 14u, false,
-            oasis::fabrication::InfrastructureType::WALL_URBANITE
-        });
-        menu.actions.push_back({
-            static_cast<uint16_t>(DesignatorActionId::INSTALL_DOOR_TIMBER),
-            "[Install Door: Insulated Timber]", 150.0, 0.08f, 15u, false,
-            oasis::fabrication::InfrastructureType::DOOR_TIMBER
-        });
-        menu.actions.push_back({
-            static_cast<uint16_t>(DesignatorActionId::BUILD_HEARTH),
-            "[Build Hearth]", 300.0, 0.15f, 16u, false,
-            oasis::fabrication::InfrastructureType::ROCKET_MASS_HEATER
-        });
-        menu.actions.push_back({
-            static_cast<uint16_t>(DesignatorActionId::DESIGNATE_SLEEP_ZONE),
-            "[Designate Sleep Zone]", 0.0, 0.0f, 21u, true,
-            oasis::fabrication::InfrastructureType::SLEEP_ZONE
-        });
-        menu.actions.push_back({
-            static_cast<uint16_t>(DesignatorActionId::DESIGNATE_RECREATION_ZONE),
-            "[Designate Recreation Zone]", 0.0, 0.0f, 22u, true,
-            oasis::fabrication::InfrastructureType::RECREATION_ZONE
-        });
+        push_spec(DesignatorActionId::DIG_SWALE);
+        push_spec(DesignatorActionId::PLANT_COVER_CROP);
+        push_spec(DesignatorActionId::DESIGNATE_HAUL_ZONE);
+        push_spec(DesignatorActionId::BUILD_WALL_COB);
+        push_spec(DesignatorActionId::BUILD_WALL_URBANITE);
+        push_spec(DesignatorActionId::INSTALL_DOOR_TIMBER);
+        push_spec(DesignatorActionId::BUILD_HEARTH);
+        push_spec(DesignatorActionId::DESIGNATE_SLEEP_ZONE);
+        push_spec(DesignatorActionId::DESIGNATE_RECREATION_ZONE);
     } else if (mat == 1u || mat == 2u || mat == 3u || mat == 5u || mat == 6u || mat == 13u || mat == 14u) {
         // Foundation / Concrete / Siding / Roof
         menu.category = VoxelContextCategory::FOUNDATION_ROOF;
-        menu.actions.push_back({
-            static_cast<uint16_t>(DesignatorActionId::INSTALL_INVERTER),
-            "[Install Hardware: Inverter]", 250.0, 0.15f, 12u, false,
-            oasis::fabrication::InfrastructureType::RAINWATER_CATCHMENT
-        });
-        menu.actions.push_back({
-            static_cast<uint16_t>(DesignatorActionId::ERECT_SOLAR_BLUEPRINT),
-            "[Erect Solar Blueprint]", 500.0, 0.20f, 11u, false,
-            oasis::fabrication::InfrastructureType::SOLAR_PANEL
-        });
-        menu.actions.push_back({
-            static_cast<uint16_t>(DesignatorActionId::BUILD_ROOF),
-            "[Build Roof]", 200.0, 0.10f, 17u, false,
-            oasis::fabrication::InfrastructureType::ROOF_TIMBER
-        });
-        menu.actions.push_back({
-            static_cast<uint16_t>(DesignatorActionId::BUILD_WALL_COB),
-            "[Build Wall: Cob]", 220.0, 0.12f, 13u, false,
-            oasis::fabrication::InfrastructureType::WALL_COB
-        });
+        push_spec(DesignatorActionId::INSTALL_INVERTER);
+        push_spec(DesignatorActionId::ERECT_SOLAR_BLUEPRINT);
+        push_spec(DesignatorActionId::BUILD_ROOF);
+        push_spec(DesignatorActionId::BUILD_WALL_COB);
     } else if (mat == MAT_CLAY_COB_LUMP || mat == MAT_URBANITE_CHUNK) {
         menu.category = VoxelContextCategory::LOOSE_ITEM;
-        menu.actions.push_back({
-            static_cast<uint16_t>(DesignatorActionId::DESIGNATE_HAUL_ZONE),
-            "[Designate Haul Zone]", 0.0, 0.0f, 20u, true,
-            oasis::fabrication::InfrastructureType::HAUL_ZONE
-        });
+        push_spec(DesignatorActionId::DESIGNATE_HAUL_ZONE);
     } else {
         menu.category = VoxelContextCategory::ROOM_CLEARING;
         if (mat == 24u || is_indoor_floor) {
-            menu.actions.push_back({
-                static_cast<uint16_t>(DesignatorActionId::COOK_MEAL_KITCHEN),
-                "[Cook Meal (Scenario Γ)]", 0.0, 0.02f, 24u, true,
-                oasis::fabrication::InfrastructureType::NONE
-            });
+            push_spec(DesignatorActionId::COOK_MEAL_KITCHEN);
         }
-        menu.actions.push_back({
-            static_cast<uint16_t>(DesignatorActionId::DESIGNATE_SLEEP_ZONE),
-            "[Designate Sleep Zone]", 0.0, 0.0f, 21u, true,
-            oasis::fabrication::InfrastructureType::SLEEP_ZONE
-        });
-        menu.actions.push_back({
-            static_cast<uint16_t>(DesignatorActionId::DESIGNATE_RECREATION_ZONE),
-            "[Designate Recreation Zone]", 0.0, 0.0f, 22u, true,
-            oasis::fabrication::InfrastructureType::RECREATION_ZONE
-        });
+        push_spec(DesignatorActionId::DESIGNATE_SLEEP_ZONE);
+        push_spec(DesignatorActionId::DESIGNATE_RECREATION_ZONE);
         if (is_indoor_floor) {
-            menu.actions.push_back({
-                static_cast<uint16_t>(DesignatorActionId::BUILD_WALL_COB),
-                "[Build Wall: Cob]", 220.0, 0.12f, 13u, false,
-                oasis::fabrication::InfrastructureType::WALL_COB
-            });
-            menu.actions.push_back({
-                static_cast<uint16_t>(DesignatorActionId::INSTALL_DOOR_TIMBER),
-                "[Install Door: Insulated Timber]", 150.0, 0.08f, 15u, false,
-                oasis::fabrication::InfrastructureType::DOOR_TIMBER
-            });
+            push_spec(DesignatorActionId::BUILD_WALL_COB);
+            push_spec(DesignatorActionId::INSTALL_DOOR_TIMBER);
         }
     }
 
@@ -288,11 +214,7 @@ using VoxelContextEvaluation = VoxelContextMenu;
         if (menu.category == VoxelContextCategory::NONE) {
             menu.category = VoxelContextCategory::EXISTING_BLUEPRINT;
         }
-        menu.actions.push_back({
-            static_cast<uint16_t>(DesignatorActionId::CANCEL_DESIGNATION),
-            "[Cancel Designation]", 0.0, 0.0f, 0u, true,
-            oasis::fabrication::InfrastructureType::NONE
-        });
+        push_spec(DesignatorActionId::CANCEL_DESIGNATION);
     }
 
     return menu;
@@ -349,13 +271,13 @@ using DesignationVolumeResult = DesignationVolume;
     pkt.quality_flag = oasis::uhai::QUALITY_SIMULATED; // 0x01
     pkt.status = 1; // Validated
 
-    pkt.spatial_origin[0] = static_cast<float>(origin.x);
-    pkt.spatial_origin[1] = static_cast<float>(origin.y);
-    pkt.spatial_origin[2] = static_cast<float>(origin.z);
+    pkt.spatial_origin_mm[0] = static_cast<int64_t>(origin.x) * 1000LL;
+    pkt.spatial_origin_mm[1] = static_cast<int64_t>(origin.y) * 1000LL;
+    pkt.spatial_origin_mm[2] = static_cast<int64_t>(origin.z) * 1000LL;
 
-    pkt.spatial_extents[0] = static_cast<float>(extents.x);
-    pkt.spatial_extents[1] = static_cast<float>(extents.y);
-    pkt.spatial_extents[2] = static_cast<float>(extents.z);
+    pkt.spatial_extents_mm[0] = static_cast<int64_t>(extents.x) * 1000LL;
+    pkt.spatial_extents_mm[1] = static_cast<int64_t>(extents.y) * 1000LL;
+    pkt.spatial_extents_mm[2] = static_cast<int64_t>(extents.z) * 1000LL;
 
     std::strncpy(pkt.schema_uri, "uhai://schema/spatial-intent/v1", sizeof(pkt.schema_uri) - 1);
     std::strncpy(reinterpret_cast<char*>(pkt.author_did), "did:key:z6MkFounderOasisSitl01", sizeof(pkt.author_did) - 1);

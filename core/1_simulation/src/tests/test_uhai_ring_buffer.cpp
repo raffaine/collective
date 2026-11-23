@@ -17,7 +17,7 @@ TEST_CASE("UHAI Memory Layout and Cacheline Isolation", "[layout]") {
         REQUIRE(sizeof(SharedRingHeader) == 192);
         REQUIRE(alignof(SharedRingHeader) == 64);
 
-        REQUIRE(sizeof(TelemetrySample) == 32);
+        REQUIRE(sizeof(TelemetrySample) == 40);
         REQUIRE(alignof(TelemetrySample) == 8);
 
         REQUIRE(sizeof(TelemetrySlot) == 64);
@@ -110,8 +110,8 @@ TEST_CASE("UHAI SPSC FIFO Ordering and Data Integrity", "[fifo]") {
         TelemetrySample s{};
         s.frame_count = i;
         s.timestamp_ns = 1'000'000'000ULL + i;
-        s.fps = 60.0f + static_cast<float>(i % 10);
-        s.founder_stress = 0.1f * static_cast<float>(i % 5);
+        s.sample_rate_mhz = 60'000LL + static_cast<int64_t>(i % 10ULL) * 1'000LL;
+        s.homeostatic_strain_bp = 1'000LL * static_cast<int64_t>(i % 5ULL);
         s.memory_slot_count = static_cast<uint32_t>(i % 32);
         s.biome_id = static_cast<uint8_t>(i % 3);
         s.quality_flags = 0x01;
@@ -128,7 +128,7 @@ TEST_CASE("UHAI SPSC FIFO Ordering and Data Integrity", "[fifo]") {
         REQUIRE(ring.Pop(s) == true);
         REQUIRE(s.frame_count == i);
         REQUIRE(s.timestamp_ns == 1'000'000'000ULL + i);
-        REQUIRE(s.fps == 60.0f + static_cast<float>(i % 10));
+        REQUIRE(s.sample_rate_mhz == 60'000LL + static_cast<int64_t>(i % 10ULL) * 1'000LL);
         REQUIRE(s.memory_slot_count == (i % 32));
         REQUIRE(s.biome_id == (i % 3));
         REQUIRE(s.quality_flags == 0x01);
@@ -181,8 +181,8 @@ TEST_CASE("UHAI SPSC Multi-Threaded Concurrency (1,000,000 frames)", "[concurren
         for (uint64_t i = 0; i < TOTAL_FRAMES; ++i) {
             s.frame_count = i;
             s.timestamp_ns = i * 1000;
-            s.fps = 60.0f;
-            s.founder_stress = 0.5f;
+            s.sample_rate_mhz = 60'000LL;
+            s.homeostatic_strain_bp = 5'000LL;
             s.memory_slot_count = static_cast<uint32_t>(i % 32);
             s.biome_id = 0;
             s.quality_flags = 1;
@@ -360,7 +360,7 @@ TEST_CASE("UHAI POSIX Shared Memory Attachment and Channel IPC", "[shm][channel]
         for (uint64_t i = 1; i <= 10; ++i) {
             TelemetrySample s{};
             s.frame_count = i;
-            s.fps = 60.0f;
+            s.sample_rate_mhz = 60'000LL;
             REQUIRE(producer.Push(s) == true);
         }
 
@@ -369,7 +369,7 @@ TEST_CASE("UHAI POSIX Shared Memory Attachment and Channel IPC", "[shm][channel]
             TelemetrySample s{};
             REQUIRE(consumer.Pop(s) == true);
             REQUIRE(s.frame_count == i);
-            REQUIRE(s.fps == 60.0f);
+            REQUIRE(s.sample_rate_mhz == 60'000LL);
         }
 
         // Ensure consumer ring is now empty

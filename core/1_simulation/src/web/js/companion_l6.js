@@ -58,6 +58,70 @@
     return `${sign}$${Math.abs(n).toFixed(2)}`;
   }
 
+  // Canonical L6 Edge SI Localization Helpers (17-code QUDT Fixed-Point SI Dictionary)
+  function mjToMicroJoules(mj) {
+    return Math.round(Number(mj || 0) * 1e12);
+  }
+
+  function formatNoiseCentiBelToDba(cb, decimals = 1) {
+    return `${(Number(cb || 0) / 10).toFixed(decimals)} dBA`;
+  }
+
+  function dbaToCentiBel(dba) {
+    return Math.round(Number(dba || 0) * 10);
+  }
+
+  function formatMilliKelvinToCelsius(mk, decimals = 1) {
+    return `${(Number(mk || 0) / 1000 - 273.15).toFixed(decimals)}°C`;
+  }
+
+  function formatMilliKelvinToFahrenheit(mk, decimals = 1) {
+    const c = Number(mk || 0) / 1000 - 273.15;
+    return `${((c * 9) / 5 + 32).toFixed(decimals)}°F`;
+  }
+
+  function celsiusToMilliKelvin(celsius) {
+    return Math.round((Number(celsius || 0) + 273.15) * 1000);
+  }
+
+  function fahrenheitToMilliKelvin(fahrenheit) {
+    const c = ((Number(fahrenheit || 0) - 32) * 5) / 9;
+    return Math.round((c + 273.15) * 1000);
+  }
+
+  function formatMilliMetersToInches(mm, decimals = 1) {
+    return `${(Number(mm || 0) / 25.4).toFixed(decimals)} in`;
+  }
+
+  function inchesToMilliMeters(inches) {
+    return Math.round(Number(inches || 0) * 25.4);
+  }
+
+  function formatBpToPercent(bp, decimals = 1) {
+    return `${(Number(bp || 0) / 100).toFixed(decimals)}%`;
+  }
+
+  function percentToBp(pct) {
+    return Math.round(Number(pct || 0) * 100);
+  }
+
+  const OasisQudtSiLocalizer = {
+    formatExergyMj,
+    formatSignedExergyMj,
+    mjToMicroJoules,
+    formatNoiseCentiBelToDba,
+    dbaToCentiBel,
+    formatMilliKelvinToCelsius,
+    formatMilliKelvinToFahrenheit,
+    celsiusToMilliKelvin,
+    fahrenheitToMilliKelvin,
+    formatMilliMetersToInches,
+    inchesToMilliMeters,
+    formatBpToPercent,
+    percentToBp,
+    formatUsdCents
+  };
+
   function sourcingPillClass(mode) {
     if (mode === 'R0_LOCAL_WORKFLOWS') return 'emerald';
     if (mode === 'R1_MESH_PEERS') return 'cyan';
@@ -352,7 +416,7 @@
               category: (catEl && catEl.value.trim()) || 'Community Defined Commons',
               l7_channel_label: (l7El && l7El.value.trim()) || 'L7 Legacy Supply Channel',
               local_channel_label: (locEl && locEl.value.trim()) || 'Local L5 Stewarded Workflow ($0.00)',
-              exergy_cost_uj: Math.round(mj * 1e12),
+              exergy_cost_uj: mjToMicroJoules(mj),
               l7_unit_cost_cents: Math.round(usd * 100)
             },
             `Defined "${title}" in col-commonsd and emitted a new L5 Governance Decision!`
@@ -1802,10 +1866,13 @@
         : `<div class="l6-card">${regs.map((reg) => {
             const readings = [];
             if (reg.temperature_mk > 0) {
-              readings.push(`Temp ${(reg.temperature_mk / 1000 - 273.15).toFixed(1)}°C`);
+              readings.push(`Temp ${formatMilliKelvinToCelsius(reg.temperature_mk, 1)}`);
             }
             if (reg.moisture_bp > 0 || String(reg.hardware_modality).includes('SOIL')) {
-              readings.push(`Moisture ${(Number(reg.moisture_bp || 0) / 100).toFixed(1)}% VWC`);
+              readings.push(`Moisture ${formatBpToPercent(reg.moisture_bp, 1)} VWC`);
+            }
+            if (reg.noise_cb > 0) {
+              readings.push(`Noise ${formatNoiseCentiBelToDba(reg.noise_cb, 1)}`);
             }
             if (reg.concentration_ppm > 0) {
               readings.push(`${reg.concentration_ppm} ppm`);
@@ -1814,7 +1881,7 @@
               readings.push(`Hold ${(reg.hold_duration_ms / 1000).toFixed(0)}s`);
             }
             if (reg.is_actuator) {
-              readings.push(`Actuator: ${reg.actuator_commanded_on ? 'ON' : 'OFF'} (${(Number(reg.actuator_level_bp || 0) / 100).toFixed(0)}%)`);
+              readings.push(`Actuator: ${reg.actuator_commanded_on ? 'ON' : 'OFF'} (${formatBpToPercent(reg.actuator_level_bp, 0)})`);
             }
 
             return `
@@ -1832,6 +1899,7 @@
     }
   };
 
+  window.OasisQudtSiLocalizer = OasisQudtSiLocalizer;
   window.OasisCompanionL6 = OasisCompanionL6;
 
   document.addEventListener('DOMContentLoaded', () => {

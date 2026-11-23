@@ -126,8 +126,8 @@ TEST_CASE("STORY-10.1: Once-Per-Frame UHAI Telemetry Aggregation at 10x", "[stor
         TelemetrySample sample{};
         sample.frame_count = logical_tick;
         sample.timestamp_ns = render_frame * 16'666'667ULL;
-        sample.fps = 60.0f;
-        sample.founder_stress = psych.stress;
+        sample.sample_rate_mhz = 60'000LL;
+        sample.homeostatic_strain_bp = static_cast<int64_t>(psych.stress * 10000.0f);
         sample.memory_slot_count = 16;
         sample.biome_id = 0;
         sample.quality_flag = QUALITY_SIMULATED;
@@ -226,17 +226,17 @@ TEST_CASE("SPRINT-14: Asynchronous Node Proxies & BPMN Bounty Fulfillment", "[sp
     REQUIRE(net.peer_nodes.size() == 3);
     REQUIRE(net.collective_value_tokens == 25u);
 
-    // Step async node proxies and verify deficits exist before bounty fulfillment
+    // Step async node proxies and verify SI deficits exist before bounty fulfillment
     StepAsyncNodeProxies(net, 1200ULL);
-    REQUIRE(net.peer_nodes[0].exergy_balance_kwh < 0.0);
-    REQUIRE(net.peer_nodes[1].water_balance_l < 0.0);
-    REQUIRE(net.peer_nodes[2].caloric_balance_kcal < 0.0);
+    REQUIRE(net.peer_nodes[0].exergy_balance_uj < 0LL);
+    REQUIRE(net.peer_nodes[1].water_balance_ml < 0LL);
+    REQUIRE(net.peer_nodes[2].caloric_balance_uj < 0LL);
 
     // Fulfill Task 1 (Roof Solar for Maya Node 01 - Lot 404)
     const uint32_t initial_cob = stock.cob_earth_lumps;
     REQUIRE(FulfillBpmnBountyForTask(net, 1u, stock));
     REQUIRE(net.peer_nodes[0].bounty_fulfilled);
-    REQUIRE(net.peer_nodes[0].exergy_balance_kwh > 0.0);
+    REQUIRE(net.peer_nodes[0].exergy_balance_uj > 0LL);
     REQUIRE(net.collective_value_tokens == 40u); // 25 + 15 VT
     REQUIRE(stock.cob_earth_lumps == initial_cob + 2u);
 
@@ -244,7 +244,7 @@ TEST_CASE("SPRINT-14: Asynchronous Node Proxies & BPMN Bounty Fulfillment", "[sp
     const uint32_t initial_seeds = stock.seed_packs_remaining;
     REQUIRE(FulfillBpmnBountyForTask(net, 2u, stock));
     REQUIRE(net.peer_nodes[1].bounty_fulfilled);
-    REQUIRE(net.peer_nodes[1].water_balance_l > 0.0);
+    REQUIRE(net.peer_nodes[1].water_balance_ml > 0LL);
     REQUIRE(net.collective_value_tokens == 52u); // 40 + 12 VT
     REQUIRE(stock.seed_packs_remaining == initial_seeds + 2u);
 
@@ -252,7 +252,7 @@ TEST_CASE("SPRINT-14: Asynchronous Node Proxies & BPMN Bounty Fulfillment", "[sp
     const uint32_t initial_kits = stock.solar_kits_remaining;
     REQUIRE(FulfillBpmnBountyForTask(net, 3u, stock));
     REQUIRE(net.peer_nodes[2].bounty_fulfilled);
-    REQUIRE(net.peer_nodes[2].caloric_balance_kcal > 0.0);
+    REQUIRE(net.peer_nodes[2].caloric_balance_uj > 0LL);
     REQUIRE(net.collective_value_tokens == 72u); // 52 + 20 VT
     REQUIRE(stock.solar_kits_remaining == initial_kits + 1u);
 }

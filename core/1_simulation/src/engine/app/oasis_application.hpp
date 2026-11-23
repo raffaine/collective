@@ -34,6 +34,7 @@
 #endif
 
 #include "../../core/chill_loop.hpp"
+#include "../../core/spatial_designator.hpp"
 #include "../../uhai/uhai_ring_buffer.hpp"
 #include "../ai/utility_autonomy.hpp"
 #include "../clock/simulation_clock.hpp"
@@ -466,6 +467,11 @@ public:
           telemetry_channel_(std::make_unique<oasis::uhai::UhaiTelemetryChannel>(
               oasis::uhai::UhaiTelemetryChannel::ChannelMode::Producer
           )),
+          spatial_intent_channel_(std::make_unique<oasis::uhai::UhaiSpatialIntentChannel>(
+              config_.headless_ci
+                  ? oasis::uhai::UhaiSpatialIntentChannel::ChannelMode::VirtualInMemory
+                  : oasis::uhai::UhaiSpatialIntentChannel::ChannelMode::Producer
+          )),
           world_grid_(
               render::kChunkOriginX,
               render::kChunkOriginX + static_cast<int32_t>(render::kChunkSizeX) - 1,
@@ -725,6 +731,148 @@ public:
     [[nodiscard]] const ContentRegistry& Registry() const noexcept { return registry_; }
     void StepSimulationForTest(uint32_t sim_dt_ms) { StepSimulationSubsystems(sim_dt_ms); }
     void ApplyCompletedAffordanceForTest() { ApplyCompletedAffordanceEffects(); }
+
+    // STORY-8.3 & STORY-9.1 runtime + headless controls
+    void ToggleOverlayKey(uint32_t mode) noexcept {
+        if (mode == 0u || mode > 4u) {
+            renderer_->SetOverlayMode(0u);
+            return;
+        }
+        renderer_->SetOverlayMode(renderer_->OverlayMode() == mode ? 0u : mode);
+    }
+
+    void SetOverlayModeForTest(uint32_t mode) noexcept {
+        renderer_->SetOverlayMode(std::min(mode, 4u));
+    }
+
+    [[nodiscard]] uint32_t OverlayMode() const noexcept {
+        return renderer_->OverlayMode();
+    }
+
+    void SetDesignatorPaintMode(bool active, uint16_t action_id = 0u) noexcept {
+        designator_paint_mode_ = active;
+        if (action_id != 0u) {
+            selected_designator_action_id_ = action_id;
+        } else if (selected_designator_action_id_ == 0u) {
+            selected_designator_action_id_ = static_cast<uint16_t>(designator::DesignatorActionId::DIG_SWALE);
+        }
+        if (!active) {
+            dragging_designation_ = false;
+            renderer_->SetCursorHighlight(0, 0, 0, false);
+        }
+    }
+
+    [[nodiscard]] bool DesignatorPaintModeActive() const noexcept {
+        return designator_paint_mode_;
+    }
+
+    void HandleKeyDownEvent(SDL_Keycode sym) noexcept {
+        if (sym == SDLK_TAB) {
+            renderer_->ToggleCameraProjectionMode();
+        } else if (sym == SDLK_LSHIFT || sym == SDLK_RSHIFT) {
+            shift_down_ = true;
+        } else if (sym == SDLK_PAGEUP) {
+            renderer_->AdjustRoofCutaway(+1);
+        } else if (sym == SDLK_PAGEDOWN) {
+            renderer_->AdjustRoofCutaway(-1);
+        } else if (sym == SDLK_PLUS || sym == SDLK_EQUALS || sym == SDLK_KP_PLUS) {
+            renderer_->Zoom(2.0f);
+        } else if (sym == SDLK_MINUS || sym == SDLK_KP_MINUS) {
+            renderer_->Zoom(-2.0f);
+        } else if (sym == SDLK_w || sym == SDLK_UP) {
+            renderer_->PanByKey(0.0f, 1.0f);
+        } else if (sym == SDLK_s || sym == SDLK_DOWN) {
+            renderer_->PanByKey(0.0f, -1.0f);
+        } else if (sym == SDLK_d || sym == SDLK_RIGHT) {
+            renderer_->PanByKey(1.0f, 0.0f);
+        } else if (sym == SDLK_a || sym == SDLK_LEFT) {
+            renderer_->PanByKey(-1.0f, 0.0f);
+        } else if (sym == SDLK_0) {
+            clock_.SetWarpMultiplier(0u);
+        } else if (sym == SDLK_1) {
+            clock_.SetWarpMultiplier(1u);
+        } else if (sym == SDLK_2) {
+            clock_.SetWarpMultiplier(2u);
+        } else if (sym == SDLK_3) {
+            clock_.SetWarpMultiplier(5u);
+        } else if (sym == SDLK_4) {
+            clock_.SetWarpMultiplier(10u);
+        } else if (sym == SDLK_F1) {
+            ToggleOverlayKey(1u);
+        } else if (sym == SDLK_F2) {
+            ToggleOverlayKey(2u);
+        } else if (sym == SDLK_F3) {
+            ToggleOverlayKey(3u);
+        } else if (sym == SDLK_F4) {
+            ToggleOverlayKey(4u);
+        } else if (sym == SDLK_b) {
+            SetDesignatorPaintMode(!designator_paint_mode_, selected_designator_action_id_);
+        } else if (sym == SDLK_ESCAPE) {
+            if (dragging_designation_) {
+                dragging_designation_ = false;
+                renderer_->SetCursorHighlight(0, 0, 0, false);
+            } else if (designator_paint_mode_) {
+                SetDesignatorPaintMode(false, selected_designator_action_id_);
+            } else if (renderer_->OverlayMode() != 0u) {
+                renderer_->SetOverlayMode(0u);
+            }
+        }
+    }
+
+    void HandleKeyDownForTest(SDL_Keycode sym) noexcept {
+        HandleKeyDownEvent(sym);
+    }
+
+    bool CommitDesignationDrag(glm::ivec3 start_voxel, glm::ivec3 end_voxel) {
+        const designator::DesignationVolume vol =
+            designator::ComputeDesignationVolume(start_voxel, end_voxel);
+        if (vol.exceeds_cap || !vol.is_valid) {
+            if (vol.exceeds_cap) {
+                inner_thought_ = "That designation exceeds the 256-voxel parcel limit — shrink the drag box before staking.";
+            }
+            return false;
+        }
+
+        const uint16_t action_id = (selected_designator_action_id_ != 0u)
+            ? selected_designator_action_id_
+            : static_cast<uint16_t>(designator::DesignatorActionId::DIG_SWALE);
+        const auto spec = designator::GetDesignatorToolSpecById(action_id);
+        const uint64_t ts_ns = static_cast<uint64_t>(
+            std::chrono::duration_cast<std::chrono::nanoseconds>(
+                std::chrono::steady_clock::now().time_since_epoch()
+            ).count()
+        );
+        const oasis::uhai::SpatialIntentPayload payload = designator::BuildSpatialIntentPayload(
+            action_id, vol.min_bound, vol.extents, ts_ns
+        );
+        if (!spatial_intent_channel_ || !spatial_intent_channel_->IsValid()) {
+            return false;
+        }
+        if (!spatial_intent_channel_->Push(payload)) {
+            return false;
+        }
+        last_dispatched_spatial_intent_ = payload;
+        ++dispatched_spatial_intent_count_;
+        inner_thought_ = "Staked " + spec.name + " across " +
+                         std::to_string(vol.total_voxels) + " voxels for the homestead workflow.";
+        return true;
+    }
+
+    [[nodiscard]] bool CommitDesignationVolumeForTest(glm::ivec3 start, glm::ivec3 end) {
+        return CommitDesignationDrag(start, end);
+    }
+
+    [[nodiscard]] const oasis::uhai::SpatialIntentPayload& LastDispatchedSpatialIntent() const noexcept {
+        return last_dispatched_spatial_intent_;
+    }
+
+    [[nodiscard]] uint32_t DispatchedSpatialIntentCount() const noexcept {
+        return dispatched_spatial_intent_count_;
+    }
+
+    [[nodiscard]] bool PopDispatchedSpatialIntentForTest(oasis::uhai::SpatialIntentPayload& out) {
+        return spatial_intent_channel_ && spatial_intent_channel_->Pop(out);
+    }
 
 private:
     [[nodiscard]] bool TryLoadModBundleFile(std::string_view file_path) {
@@ -2940,8 +3088,11 @@ private:
                 std::chrono::steady_clock::now().time_since_epoch()
             ).count()
         );
-        sample.fps               = 60.0f;
-        sample.founder_stress    = 1.0f - (static_cast<float>(steward_drives_.leisure_bp) / 10000.0f);
+        const int64_t raw_leisure_bp = static_cast<int64_t>(steward_drives_.leisure_bp);
+        const int64_t clamped_leisure_bp =
+            (raw_leisure_bp < 0LL) ? 0LL : ((raw_leisure_bp > 10'000LL) ? 10'000LL : raw_leisure_bp);
+        sample.sample_rate_mhz       = 60'000LL;
+        sample.homeostatic_strain_bp = 10'000LL - clamped_leisure_bp;
         sample.memory_slot_count = steward_autonomy_.transition_count;
         sample.biome_id          = 0u;
         sample.quality_flags     = oasis::uhai::QUALITY_SIMULATED;
@@ -2956,42 +3107,7 @@ private:
                 return;
             }
             if (ev.type == SDL_KEYDOWN) {
-                const SDL_Keycode sym = ev.key.keysym.sym;
-                if (sym == SDLK_TAB) {
-                    renderer_->ToggleCameraProjectionMode();
-                } else if (sym == SDLK_LSHIFT || sym == SDLK_RSHIFT) {
-                    shift_down_ = true;
-                } else if (sym == SDLK_PAGEUP) {
-                    renderer_->AdjustRoofCutaway(+1);
-                } else if (sym == SDLK_PAGEDOWN) {
-                    renderer_->AdjustRoofCutaway(-1);
-                } else if (sym == SDLK_PLUS || sym == SDLK_EQUALS || sym == SDLK_KP_PLUS) {
-                    renderer_->Zoom(2.0f);
-                } else if (sym == SDLK_MINUS || sym == SDLK_KP_MINUS) {
-                    renderer_->Zoom(-2.0f);
-                } else if (sym == SDLK_w || sym == SDLK_UP) {
-                    renderer_->PanByKey(0.0f, 1.0f);
-                } else if (sym == SDLK_s || sym == SDLK_DOWN) {
-                    renderer_->PanByKey(0.0f, -1.0f);
-                } else if (sym == SDLK_d || sym == SDLK_RIGHT) {
-                    renderer_->PanByKey(1.0f, 0.0f);
-                } else if (sym == SDLK_a || sym == SDLK_LEFT) {
-                    renderer_->PanByKey(-1.0f, 0.0f);
-                } else if (sym == SDLK_0) {
-                    clock_.SetWarpMultiplier(0u);
-                } else if (sym == SDLK_1) {
-                    clock_.SetWarpMultiplier(1u);
-                } else if (sym == SDLK_2) {
-                    clock_.SetWarpMultiplier(2u);
-                } else if (sym == SDLK_3) {
-                    clock_.SetWarpMultiplier(5u);
-                } else if (sym == SDLK_4) {
-                    clock_.SetWarpMultiplier(10u);
-                } else if (sym == SDLK_F1) {
-                    renderer_->SetOverlayMode(renderer_->OverlayMode() == 1u ? 0u : 1u);
-                } else if (sym == SDLK_F2) {
-                    renderer_->SetOverlayMode(renderer_->OverlayMode() == 2u ? 0u : 2u);
-                }
+                HandleKeyDownEvent(ev.key.keysym.sym);
             } else if (ev.type == SDL_KEYUP) {
                 if (ev.key.keysym.sym == SDLK_LSHIFT || ev.key.keysym.sym == SDLK_RSHIFT) {
                     shift_down_ = false;
@@ -3024,9 +3140,24 @@ private:
                     last_mouse_y_  = ev.motion.y;
                     renderer_->PanMouseOrWheel(dx, dy, false);
                     renderer_->SetCursorHighlight(0, 0, 0, false);
+                } else if (dragging_designation_) {
+                    const auto hit = renderer_->RaycastWorldGrid(ev.motion.x, ev.motion.y, world_grid_);
+                    if (hit.hit) {
+                        drag_end_voxel_ = glm::ivec3(hit.vx, hit.vy, hit.vz);
+                    }
+                    const auto vol = designator::ComputeDesignationVolume(drag_start_voxel_, drag_end_voxel_);
+                    renderer_->SetCursorHighlight(
+                        drag_end_voxel_.x,
+                        drag_end_voxel_.y,
+                        drag_end_voxel_.z,
+                        true,
+                        vol.is_valid ? 2.0f : 3.0f
+                    );
                 } else {
                     const auto hit = renderer_->RaycastWorldGrid(ev.motion.x, ev.motion.y, world_grid_);
-                    renderer_->SetCursorHighlight(hit.vx, hit.vy, hit.vz, hit.hit);
+                    renderer_->SetCursorHighlight(
+                        hit.vx, hit.vy, hit.vz, hit.hit, designator_paint_mode_ ? 2.0f : 1.0f
+                    );
                 }
             } else if (ev.type == SDL_MOUSEBUTTONDOWN) {
                 const SDL_Keymod mod      = SDL_GetModState();
@@ -3040,6 +3171,14 @@ private:
                     if (hit.hit) {
                         renderer_->LockPoi(hit.vx, hit.vy, hit.vz);
                     }
+                } else if (ev.button.button == SDL_BUTTON_LEFT && designator_paint_mode_ && !is_shift) {
+                    const auto hit = renderer_->RaycastWorldGrid(ev.button.x, ev.button.y, world_grid_);
+                    if (hit.hit) {
+                        dragging_designation_ = true;
+                        drag_start_voxel_     = glm::ivec3(hit.vx, hit.vy, hit.vz);
+                        drag_end_voxel_       = drag_start_voxel_;
+                        renderer_->SetCursorHighlight(hit.vx, hit.vy, hit.vz, true, 2.0f);
+                    }
                 } else if (ev.button.button == SDL_BUTTON_MIDDLE ||
                            (ev.button.button == SDL_BUTTON_LEFT && is_shift) ||
                            ev.button.button == SDL_BUTTON_LEFT) {
@@ -3051,7 +3190,14 @@ private:
                     }
                 }
             } else if (ev.type == SDL_MOUSEBUTTONUP) {
-                if (ev.button.button == SDL_BUTTON_LEFT || ev.button.button == SDL_BUTTON_MIDDLE) {
+                if (ev.button.button == SDL_BUTTON_LEFT) {
+                    if (dragging_designation_) {
+                        dragging_designation_ = false;
+                        (void)CommitDesignationDrag(drag_start_voxel_, drag_end_voxel_);
+                        renderer_->SetCursorHighlight(0, 0, 0, false);
+                    }
+                    panning_camera_ = false;
+                } else if (ev.button.button == SDL_BUTTON_MIDDLE) {
                     panning_camera_ = false;
                 } else if (ev.button.button == SDL_BUTTON_RIGHT) {
                     orbiting_camera_ = false;
@@ -3469,6 +3615,20 @@ private:
                 health.skill_tier      = has_l2 ? AgronomySkillTier::L2_AUTOMATED : steward_agronomy_skill_tier_;
                 health.diagnosed_issue = FilterIssueByEpistemicSkill(health.true_issue, health.skill_tier);
             }
+        } else if (cmd_type == "set_overlay_mode") {
+            int64_t mode_val = 0;
+            if (json_util::ReadInt64(cmd_json, "mode", mode_val)) {
+                renderer_->SetOverlayMode(static_cast<uint32_t>(std::clamp<int64_t>(mode_val, 0, 4)));
+            }
+        } else if (cmd_type == "set_designator_mode") {
+            bool active_val = false;
+            (void)json_util::ReadBool(cmd_json, "active", active_val);
+            int64_t act_id = static_cast<int64_t>(selected_designator_action_id_);
+            (void)json_util::ReadInt64(cmd_json, "action_id", act_id);
+            SetDesignatorPaintMode(
+                active_val,
+                static_cast<uint16_t>(std::clamp<int64_t>(act_id, 0, 65535))
+            );
         } else if (cmd_type == "sync_bpmn_tokens") {
             std::string synced_cultivar_id;
             if (json_util::ReadString(cmd_json, "cultivar_id", synced_cultivar_id) ||
@@ -3621,6 +3781,9 @@ private:
         const HaulingToolDef* equipped_def = steward_equipped_tool_.ResolveTool(registry_);
         const std::string_view equipped_label =
             (equipped_def != nullptr) ? std::string_view(equipped_def->display_name) : std::string_view{};
+        const designator::DesignationVolume live_des = dragging_designation_
+            ? designator::ComputeDesignationVolume(drag_start_voxel_, drag_end_voxel_)
+            : designator::DesignationVolume{};
 
         std::ostringstream oss;
         oss << "{"
@@ -3635,6 +3798,17 @@ private:
             << "\"warp_multiplier\":" << static_cast<unsigned>(clock_.WarpMultiplier()) << ","
             << "\"time_warp\":" << static_cast<unsigned>(clock_.WarpMultiplier()) << ","
             << "\"cutaway_z\":" << renderer_->CutawayLevel() << ","
+            << "\"overlay_mode\":" << renderer_->OverlayMode() << ","
+            << "\"designator\":{"
+            << "\"active\":" << (designator_paint_mode_ ? "true" : "false") << ","
+            << "\"painting\":" << (dragging_designation_ ? "true" : "false") << ","
+            << "\"action_id\":" << static_cast<unsigned>(selected_designator_action_id_) << ","
+            << "\"voxels\":" << live_des.total_voxels << ","
+            << "\"count\":" << live_des.total_voxels << ","
+            << "\"valid\":" << (live_des.is_valid ? "true" : "false") << ","
+            << "\"exceeds_cap\":" << (live_des.exceeds_cap ? "true" : "false") << ","
+            << "\"over_cap\":" << (live_des.exceeds_cap ? "true" : "false")
+            << "},"
             << "\"map_generator\":\"" << (procedural_mode_active_ ? "procedural" : "static") << "\","
             << "\"active_cultivar_id\":\"" << detail::JsonEscape(CultivarIdFromCode(active_cultivar_code_)) << "\","
             << "\"active_cultivar_name\":\"" << detail::JsonEscape(CultivarDisplayNameFromCode(active_cultivar_code_)) << "\","
@@ -3765,6 +3939,7 @@ private:
     ai::AgentMonotonyRing                                steward_monotony_ring_{};
     ai::SocraticResolutionOutcome                        last_socratic_outcome_{};
     ai::SocraticResolutionOutcome                        last_hen_socratic_outcome_{};
+    oasis::uhai::SpatialIntentPayload                    last_dispatched_spatial_intent_{};
     uint64_t                                             socratic_rng_state_{0x50C2A71C01D04021ULL};
     uint64_t                                             tick_count_{0ULL};
     uint64_t                                             next_entity_uid_{100ULL};
@@ -3772,6 +3947,7 @@ private:
     // 2. Pointer / STL-container aligned members (alignof == 8 on 64-bit native, alignof == 4 on 32-bit wasm32)
     std::unique_ptr<render::WebGpuRenderer>              renderer_{};
     std::unique_ptr<oasis::uhai::UhaiTelemetryChannel>   telemetry_channel_{};
+    std::unique_ptr<oasis::uhai::UhaiSpatialIntentChannel> spatial_intent_channel_{};
     flecs::world                                         ecs_{};
     WorldGrid                                            world_grid_;
     VirtualPinBus                                        pin_bus_{};
@@ -3791,6 +3967,8 @@ private:
 
     // 3. 4-byte aligned spatial & input fields + explicit tail padding
     glm::vec3                steward_pos_{12.0f, 1.0f, 6.0f};
+    glm::ivec3               drag_start_voxel_{0};
+    glm::ivec3               drag_end_voxel_{0};
     uint32_t                 domain_sub_sec_ms_{0u};
     uint32_t                 built_bed_count_{0u};
     uint32_t                 last_observed_garden_growth_bp_{0u};
@@ -3805,8 +3983,10 @@ private:
     uint32_t                 steward_minor_sprain_remaining_sim_s_{0u};
     uint32_t                 steward_skill_xp_bp_{0u};
     uint32_t                 homestead_ergonomic_drop_counter_{0u};
+    uint32_t                 dispatched_spatial_intent_count_{0u};
     uint16_t                 pasture_predator_hazard_bp_{0u};
     uint16_t                 environmental_hazard_bp_{0u};
+    uint16_t                 selected_designator_action_id_{static_cast<uint16_t>(designator::DesignatorActionId::DIG_SWALE)};
     bool                     running_{false};
     bool                     procedural_mode_active_{false};
     bool                     shift_down_{false};
@@ -3819,9 +3999,9 @@ private:
     uint8_t                  socratic_infra_flags_{SocraticInfraFlags::NONE};
     bool                     sigma_drudgery_quest_triggered_{false};
     bool                     quiet_hours_override_for_test_{false};
-#if !defined(__EMSCRIPTEN__) && !defined(__wasm__)
-    [[maybe_unused]] uint8_t app_pad_[4]{0u, 0u, 0u, 0u};
-#endif
+    bool                     designator_paint_mode_{false};
+    bool                     dragging_designation_{false};
+    [[maybe_unused]] uint8_t app_pad_[4]{};
 };
 
 } // namespace oasis::engine::app

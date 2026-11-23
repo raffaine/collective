@@ -19,18 +19,18 @@ using namespace oasis::uhai;
 
 TEST_CASE("Tier 1: UHAI Memory Layout & Standard Layout Verification", "[tier1][layout]") {
     SECTION("TelemetrySample (Layer 2) binary layout & alignment") {
-        REQUIRE(sizeof(TelemetrySample) == 32);
+        REQUIRE(sizeof(TelemetrySample) == 40);
         REQUIRE(alignof(TelemetrySample) == 8);
         REQUIRE(std::is_standard_layout_v<TelemetrySample>);
         REQUIRE(std::is_trivially_copyable_v<TelemetrySample>);
 
         REQUIRE(offsetof(TelemetrySample, frame_count) == 0);
         REQUIRE(offsetof(TelemetrySample, timestamp_ns) == 8);
-        REQUIRE(offsetof(TelemetrySample, fps) == 16);
-        REQUIRE(offsetof(TelemetrySample, founder_stress) == 20);
-        REQUIRE(offsetof(TelemetrySample, memory_slot_count) == 24);
-        REQUIRE(offsetof(TelemetrySample, biome_id) == 28);
-        REQUIRE(offsetof(TelemetrySample, quality_flags) == 29);
+        REQUIRE(offsetof(TelemetrySample, sample_rate_mhz) == 16);
+        REQUIRE(offsetof(TelemetrySample, homeostatic_strain_bp) == 24);
+        REQUIRE(offsetof(TelemetrySample, memory_slot_count) == 32);
+        REQUIRE(offsetof(TelemetrySample, biome_id) == 36);
+        REQUIRE(offsetof(TelemetrySample, quality_flags) == 37);
     }
 
     SECTION("L4ExecutionTelemetry (Layer 4) binary layout & alignment") {
@@ -49,7 +49,7 @@ TEST_CASE("Tier 1: UHAI Memory Layout & Standard Layout Verification", "[tier1][
         REQUIRE(offsetof(L4ExecutionTelemetry, active_token_count) == 52);
         REQUIRE(offsetof(L4ExecutionTelemetry, queue_depth) == 56);
         REQUIRE(offsetof(L4ExecutionTelemetry, queue_dropped) == 76);
-        REQUIRE(offsetof(L4ExecutionTelemetry, vm_tick_rate_hz) == 96);
+        REQUIRE(offsetof(L4ExecutionTelemetry, vm_tick_rate_mhz) == 96);
         REQUIRE(offsetof(L4ExecutionTelemetry, shedding_active) == 100);
         REQUIRE(offsetof(L4ExecutionTelemetry, sandbox_flags) == 101);
     }
@@ -91,8 +91,10 @@ TEST_CASE("Tier 1: UHAI Memory Layout & Standard Layout Verification", "[tier1][
     }
 
     SECTION("SpatialIntentPayload (Layer 6) binary layout & alignment") {
-        REQUIRE(sizeof(SpatialIntentPayload) == 264);
+        REQUIRE(sizeof(SpatialIntentPayload) == 288);
         REQUIRE(alignof(SpatialIntentPayload) == 8);
+        REQUIRE(offsetof(SpatialIntentPayload, spatial_origin_mm) == 80);
+        REQUIRE(offsetof(SpatialIntentPayload, spatial_extents_mm) == 104);
         REQUIRE(std::is_standard_layout_v<SpatialIntentPayload>);
         REQUIRE(std::is_trivially_copyable_v<SpatialIntentPayload>);
     }
@@ -105,8 +107,8 @@ TEST_CASE("Tier 1: GatewayServer UHAI Parsing & State Mutation Verification", "[
         TelemetrySample sample{};
         sample.frame_count = 12045;
         sample.timestamp_ns = 1728751234567890000ULL;
-        sample.fps = 59.94f;
-        sample.founder_stress = 0.1234f;
+        sample.sample_rate_mhz = 59'940LL;
+        sample.homeostatic_strain_bp = 1'234LL;
         sample.memory_slot_count = 512;
         sample.biome_id = 1; // Urban
         sample.quality_flags = QUALITY_HARDWARE_ROOT;
@@ -116,8 +118,8 @@ TEST_CASE("Tier 1: GatewayServer UHAI Parsing & State Mutation Verification", "[
         const auto& retrieved = server.GetL2Sample();
         REQUIRE(retrieved.frame_count == 12045);
         REQUIRE(retrieved.timestamp_ns == 1728751234567890000ULL);
-        REQUIRE(retrieved.fps == 59.94f);
-        REQUIRE(retrieved.founder_stress == 0.1234f);
+        REQUIRE(retrieved.sample_rate_mhz == 59'940LL);
+        REQUIRE(retrieved.homeostatic_strain_bp == 1'234LL);
         REQUIRE(retrieved.memory_slot_count == 512);
         REQUIRE(retrieved.biome_id == 1);
         REQUIRE(retrieved.quality_flags == QUALITY_HARDWARE_ROOT);
@@ -129,8 +131,8 @@ TEST_CASE("Tier 1: GatewayServer UHAI Parsing & State Mutation Verification", "[
 
         REQUIRE(res.status_code == 200);
         REQUIRE(res.body.find("\"frame_count\": 12045") != std::string::npos);
-        REQUIRE(res.body.find("\"fps\": 59.94") != std::string::npos);
-        REQUIRE(res.body.find("\"founder_stress\": 0.1234") != std::string::npos);
+        REQUIRE(res.body.find("\"sample_rate_mhz\": 59940") != std::string::npos);
+        REQUIRE(res.body.find("\"homeostatic_strain_bp\": 1234") != std::string::npos);
         REQUIRE(res.body.find("\"quality_flag_label\": \"QUALITY_HARDWARE_ROOT\"") != std::string::npos);
     }
 
@@ -149,7 +151,7 @@ TEST_CASE("Tier 1: GatewayServer UHAI Parsing & State Mutation Verification", "[
         l4.queue_depth[2] = 3; // Tier 3 Mutual Aid
         l4.queue_depth[3] = 1; // Tier 4 Discretionary
         l4.queue_depth[4] = 0; // Tier 5 Legacy Export
-        l4.vm_tick_rate_hz = 10.0f;
+        l4.vm_tick_rate_mhz = 10'000u;
         l4.shedding_active = 0;
         l4.sandbox_flags = 0x03;
 
@@ -169,6 +171,7 @@ TEST_CASE("Tier 1: GatewayServer UHAI Parsing & State Mutation Verification", "[
         REQUIRE(res.body.find("\"active_workflow_count\": 4") != std::string::npos);
         REQUIRE(res.body.find("\"active_token_count\": 7") != std::string::npos);
         REQUIRE(res.body.find("\"instruction_fuel_remaining\": 1450000") != std::string::npos);
+        REQUIRE(res.body.find("\"vm_tick_rate_mhz\": 10000") != std::string::npos);
         REQUIRE(res.body.find("\"is_read_only\": true") != std::string::npos);
     }
 
@@ -254,8 +257,8 @@ TEST_CASE("Tier 2: Diagnostic GET Endpoints Comprehensive Verification", "[tier2
         REQUIRE(res.status_code == 200);
         REQUIRE(res.body.find("\"frame_count\":") != std::string::npos);
         REQUIRE(res.body.find("\"timestamp_ns\":") != std::string::npos);
-        REQUIRE(res.body.find("\"fps\":") != std::string::npos);
-        REQUIRE(res.body.find("\"founder_stress\":") != std::string::npos);
+        REQUIRE(res.body.find("\"sample_rate_mhz\":") != std::string::npos);
+        REQUIRE(res.body.find("\"homeostatic_strain_bp\":") != std::string::npos);
         REQUIRE(res.body.find("\"memory_slot_count\":") != std::string::npos);
         REQUIRE(res.body.find("\"biome_id\":") != std::string::npos);
         REQUIRE(res.body.find("\"quality_flags\":") != std::string::npos);

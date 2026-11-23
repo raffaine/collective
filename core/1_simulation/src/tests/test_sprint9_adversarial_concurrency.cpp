@@ -43,7 +43,7 @@ TEST_CASE("Adversarial: SPSC Overrun Accounting & Spin-Push Flakiness Reproducti
                 c.consumer_node_id = 0x0001;
                 c.start_logical_tick = i;
                 c.end_logical_tick = i + 100;
-                c.rate_per_tick = 0.05;
+                c.rate_uj_per_tick = 180'000'000'000LL;
                 c.resource_type = static_cast<uint16_t>(FlowResourceType::ELECTRICITY);
                 c.status = static_cast<uint8_t>(FlowContractStatus::ACTIVE);
                 c.quality_flags = QualityFlags::QUALITY_SIMULATED;
@@ -109,7 +109,7 @@ TEST_CASE("Adversarial: SPSC Overrun Accounting & Spin-Push Flakiness Reproducti
         for (uint64_t i = 1; i <= BURST_ATTEMPTS; ++i) {
             FlowContract c{};
             c.contract_id = i;
-            c.rate_per_tick = 1.0;
+            c.rate_uj_per_tick = 1'000'000'000'000LL;
             if (channel.Push(c)) {
                 successful_pushes++;
             } else {
@@ -172,7 +172,7 @@ TEST_CASE("Adversarial: SPSC Stress Test Under Extreme Saturated Contention (1,0
                 c.consumer_node_id = 0x0001;
                 c.start_logical_tick = i;
                 c.end_logical_tick = i + 500;
-                c.rate_per_tick = static_cast<double>(i) * 0.0001;
+                c.rate_uj_per_tick = static_cast<int64_t>(i) * 100'000'000LL;
                 c.resource_type = static_cast<uint16_t>(FlowResourceType::ELECTRICITY);
                 c.status = static_cast<uint8_t>(FlowContractStatus::ACTIVE);
                 c.quality_flags = QualityFlags::QUALITY_SIMULATED;
@@ -243,7 +243,7 @@ TEST_CASE("Adversarial: Abrupt Future Termination Semantics & Edge Cases", "[adv
         terminated_contract.contract_id = 901;
         terminated_contract.start_logical_tick = 10;
         terminated_contract.end_logical_tick = 50;
-        terminated_contract.rate_per_tick = 2.0;
+        terminated_contract.rate_uj_per_tick = 2'000'000'000'000LL;
         terminated_contract.resource_type = static_cast<uint16_t>(FlowResourceType::ELECTRICITY);
         terminated_contract.status = static_cast<uint8_t>(FlowContractStatus::TERMINATED);
 
@@ -252,15 +252,15 @@ TEST_CASE("Adversarial: Abrupt Future Termination Semantics & Edge Cases", "[adv
         REQUIRE(added);
         REQUIRE(comp.active_count == 1);
 
-        double solar = 0.0, rain = 0.0, calories = 0.0;
+        int64_t solar = 0, rain = 0, calories = 0;
         // Step tick 20: current_tick is in [10..50)
         comp.StepTick(20, solar, rain, calories);
 
         // VULNERABILITY DEMONSTRATION:
         // Even though status == TERMINATED, StepTick does NOT check status and accrues solar power!
         // This confirms that StepTick relies exclusively on end_logical_tick, not status!
-        spdlog::warn("[Adversarial Challenge 3] Solar accrued on contract with status=TERMINATED: {} kWh", solar);
-        CHECK(solar == 2.0); // Documents the semantic behavior
+        spdlog::warn("[Adversarial Challenge 3] Solar accrued on contract with status=TERMINATED: {} uJ", solar);
+        CHECK(solar == 2'000'000'000'000LL); // Documents the semantic behavior
     }
 
     SECTION("Flaw 2: Revocation packet with end_logical_tick >= original end does not clamp delivery") {
@@ -270,18 +270,18 @@ TEST_CASE("Adversarial: Abrupt Future Termination Semantics & Edge Cases", "[adv
         initial.contract_id = 902;
         initial.start_logical_tick = 10;
         initial.end_logical_tick = 100;
-        initial.rate_per_tick = 1.0;
+        initial.rate_uj_per_tick = 1'000'000'000'000LL;
         initial.resource_type = static_cast<uint16_t>(FlowResourceType::ELECTRICITY);
         initial.status = static_cast<uint8_t>(FlowContractStatus::ACTIVE);
 
         comp.AddOrUpdateContract(initial, 0);
 
         // Step ticks [0..20)
-        double solar = 0.0, rain = 0.0, calories = 0.0;
+        int64_t solar = 0, rain = 0, calories = 0;
         for (uint64_t t = 0; t < 20; ++t) {
             comp.StepTick(t, solar, rain, calories);
         }
-        REQUIRE_THAT(solar, WithinAbs(10.0, 1e-9)); // 10 ticks in [10..20)
+        REQUIRE(solar == 10'000'000'000'000LL); // 10 ticks in [10..20)
 
         // At tick 20, sender sends revocation with status = TERMINATED,
         // but sender left end_logical_tick = 100 (the original scheduled end)
@@ -305,9 +305,9 @@ TEST_CASE("Adversarial: Abrupt Future Termination Semantics & Edge Cases", "[adv
 
         // HARDENED BEHAVIOR CONFIRMATION:
         // Resource stopped accruing after clamped revocation!
-        spdlog::info("[Adversarial Challenge 3] Solar accrued after clamped revocation: {} kWh (expected 10.0, got {})",
+        spdlog::info("[Adversarial Challenge 3] Solar accrued after clamped revocation: {} uJ (expected 10000000000000, got {})",
                      solar, solar);
-        CHECK(solar == 10.0);
+        CHECK(solar == 10'000'000'000'000LL);
     }
 
     SECTION("Flaw 3: Out-of-order packet arrival resurrects TERMINATED contract to ACTIVE") {
@@ -318,7 +318,7 @@ TEST_CASE("Adversarial: Abrupt Future Termination Semantics & Edge Cases", "[adv
         term.contract_id = 903;
         term.start_logical_tick = 5;
         term.end_logical_tick = 15;
-        term.rate_per_tick = 3.0;
+        term.rate_uj_per_tick = 3'000'000'000'000LL;
         term.resource_type = static_cast<uint16_t>(FlowResourceType::ELECTRICITY);
         term.status = static_cast<uint8_t>(FlowContractStatus::TERMINATED);
 
@@ -331,8 +331,7 @@ TEST_CASE("Adversarial: Abrupt Future Termination Semantics & Edge Cases", "[adv
         active.contract_id = 903;
         active.start_logical_tick = 5;
         active.end_logical_tick = 500;
-        active.rate_per_tick = 3.0;
-        active.resource_type = static_cast<uint16_t>(FlowResourceType::ELECTRICITY);
+        active.rate_uj_per_tick = 3'000'000'000'000LL;
         active.status = static_cast<uint8_t>(FlowContractStatus::ACTIVE);
 
         comp.AddOrUpdateContract(active, 11);
@@ -368,7 +367,7 @@ TEST_CASE("Adversarial: Concurrent Rapid Emission & Abrupt Future Termination Un
                 c.consumer_node_id = 0x0001;
                 c.start_logical_tick = i;
                 c.end_logical_tick = i + 200;
-                c.rate_per_tick = 0.010;
+                c.rate_uj_per_tick = 10'000'000'000LL;
                 c.resource_type = static_cast<uint16_t>(FlowResourceType::ELECTRICITY);
                 c.status = static_cast<uint8_t>(FlowContractStatus::ACTIVE);
                 c.quality_flags = QualityFlags::QUALITY_SIMULATED;
@@ -387,7 +386,7 @@ TEST_CASE("Adversarial: Concurrent Rapid Emission & Abrupt Future Termination Un
                     revoke.consumer_node_id = 0x0001;
                     revoke.start_logical_tick = target_id;
                     revoke.end_logical_tick = target_id + 50; // Abruptly cut horizon from +200 to +50
-                    revoke.rate_per_tick = 0.010;
+                    revoke.rate_uj_per_tick = 10'000'000'000LL;
                     revoke.resource_type = static_cast<uint16_t>(FlowResourceType::ELECTRICITY);
                     revoke.status = static_cast<uint8_t>(FlowContractStatus::TERMINATED);
                     revoke.quality_flags = QualityFlags::QUALITY_SIMULATED;
@@ -403,9 +402,9 @@ TEST_CASE("Adversarial: Concurrent Rapid Emission & Abrupt Future Termination Un
 
         // Consumer simulation engine running tick-by-tick
         TemporalFlowContractComponent flow_comp{};
-        double total_solar = 0.0;
-        double total_rain = 0.0;
-        double total_cal = 0.0;
+        int64_t total_solar = 0;
+        int64_t total_rain = 0;
+        int64_t total_cal = 0;
         uint64_t max_active_observed = 0;
         uint64_t engine_tick = 0;
 
@@ -448,7 +447,7 @@ TEST_CASE("Adversarial: Concurrent Rapid Emission & Abrupt Future Termination Un
         t_prod.join();
         t_cons.join();
 
-        spdlog::info("[Adversarial Challenge 4] Stress test finished at tick {}. Max concurrent active contracts: {} (limit: {}). Total solar: {:.3f} kWh",
+        spdlog::info("[Adversarial Challenge 4] Stress test finished at tick {}. Max concurrent active contracts: {} (limit: {}). Total solar: {} uJ",
                      engine_tick, max_active_observed, TemporalFlowContractComponent::MAX_CONTRACTS, total_solar);
 
         // Verification invariants:
@@ -456,10 +455,8 @@ TEST_CASE("Adversarial: Concurrent Rapid Emission & Abrupt Future Termination Un
         REQUIRE(max_active_observed <= TemporalFlowContractComponent::MAX_CONTRACTS);
         // 2. All contracts eventually retired without lingering memory leak
         REQUIRE(flow_comp.active_count == 0);
-        // 3. Finite, non-negative, non-NaN resource accumulation
-        REQUIRE(total_solar > 0.0);
-        REQUIRE_FALSE(std::isnan(total_solar));
-        REQUIRE_FALSE(std::isinf(total_solar));
+        // 3. Strictly positive finite integer resource accumulation
+        REQUIRE(total_solar > 0LL);
     }
 }
 
@@ -491,7 +488,7 @@ TEST_CASE("Adversarial: Multi-Process POSIX IPC Abrupt Termination & Recovery", 
                     FlowContract c{};
                     c.contract_id = counter++;
                     c.sender_node_id = 0xBEEF;
-                    c.rate_per_tick = 1.0;
+                    c.rate_uj_per_tick = 1'000'000'000'000LL;
                     c.resource_type = static_cast<uint16_t>(FlowResourceType::ELECTRICITY);
                     c.status = static_cast<uint8_t>(FlowContractStatus::ACTIVE);
                     c.quality_flags = QualityFlags::QUALITY_SIMULATED;

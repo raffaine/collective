@@ -1,7 +1,6 @@
 #pragma once
 
 #include <atomic>
-#include <cmath>
 #include <cstddef>
 #include <cstdint>
 #include <cstdlib>
@@ -39,7 +38,7 @@ constexpr uint8_t QUALITY_SPOOF_SUSPECT     = QualityFlags::QUALITY_SPOOF_SUSPEC
 constexpr size_t CACHE_LINE_SIZE = 64;
 constexpr size_t RING_CAPACITY = 1024; // Power of 2
 constexpr uint32_t UHAI_MAGIC = 0x55484149; // "UHAI" (0x55484149)
-constexpr uint32_t UHAI_VERSION = 1;
+constexpr uint32_t UHAI_VERSION = 2;
 constexpr const char* DEFAULT_SHM_NAME = "/uhai_telemetry";
 constexpr const char* DEFAULT_GATEWAY_SHM_NAME = "/uhai_telemetry_gateway";
 
@@ -47,8 +46,14 @@ constexpr const char* DEFAULT_GATEWAY_SHM_NAME = "/uhai_telemetry_gateway";
 struct alignas(8) TelemetrySample {
     uint64_t frame_count{0};        // Monotonic engine simulation/render frame count (8 bytes)
     uint64_t timestamp_ns{0};       // Nanosecond timestamp (HLC or steady_clock) (8 bytes)
-    float    fps{0.0f};             // Current frame rate (4 bytes)
-    float    founder_stress{0.0f};  // Founder psychological stress accumulator (4 bytes)
+    union {
+        int64_t sample_rate_mhz{0}; // Canonical mHz sample/frame rate (60 Hz = 60,000 mHz) (8 bytes)
+        int64_t fps_milli;          // mHz alias (8 bytes)
+    };
+    union {
+        int64_t homeostatic_strain_bp{0}; // Canonical homeostatic strain [0..10,000 bp] (8 bytes)
+        int64_t founder_stress_bp;        // Basis-points alias [0..10,000 bp] (8 bytes)
+    };
     uint32_t memory_slot_count{0};  // Founder episodic memory ring buffer count (4 bytes)
     uint8_t  biome_id{0};           // Active legacy biome: 0=Suburban, 1=Urban, 2=Permaculture (1 byte)
     union {
@@ -58,7 +63,7 @@ struct alignas(8) TelemetrySample {
     uint16_t reserved{0};           // Struct padding for strict 8-byte alignment (2 bytes)
 };
 #pragma pack(pop)
-static_assert(sizeof(TelemetrySample) == 32, "TelemetrySample must be exactly 32 bytes.");
+static_assert(sizeof(TelemetrySample) == 40, "TelemetrySample must be exactly 40 bytes.");
 
 // Story 5.5: Upward Compilation Loop Intent Data Structures (Anti-Bleed Invariant 4)
 enum class IntentType : uint16_t {
@@ -71,24 +76,24 @@ enum class IntentType : uint16_t {
 
 #pragma pack(push, 8)
 struct alignas(8) SpatialIntentPayload {
-    uint8_t  intent_cid[32]{};     // SHA256 / CID digest of JSON-LD schema or treaty specification (32 bytes)
-    uint8_t  author_did[32]{};     // Opaque 32-byte founder DID handle (Anti-Bleed Inv 2) (32 bytes)
-    uint64_t timestamp_ns{0};      // Nanosecond epoch timestamp (8 bytes)
-    uint16_t intent_type{0};       // IntentType enum (2 bytes)
-    uint8_t  quality_flag{0x01};   // QUALITY_SIMULATED (0x01) or QUALITY_HARDWARE_ROOT (0x02) (1 byte)
-    uint8_t  status{0};            // Lifecycle status: 0=Draft, 1=Validated, 2=Compiled (1 byte)
-    uint32_t payload_bytes{0};     // Byte length of inline JSON-LD payload (4 bytes)
-    float    spatial_origin[3]{};  // 3D Voxel coordinates (x, y, z) for Cadastral anchor (12 bytes)
-    float    spatial_extents[3]{}; // Voxel bounding box extents (dx, dy, dz) (12 bytes)
-    char     schema_uri[32]{};     // JSON-LD schema or target URI (32 bytes)
-    char     payload_jsonld[128]{};// Compact canonical JSON-LD intent payload (128 bytes)
+    uint8_t  intent_cid[32]{};        // SHA256 / CID digest of JSON-LD schema or treaty specification (32 bytes)
+    uint8_t  author_did[32]{};        // Opaque 32-byte founder DID handle (Anti-Bleed Inv 2) (32 bytes)
+    uint64_t timestamp_ns{0};         // Nanosecond epoch timestamp (8 bytes)
+    uint16_t intent_type{0};          // IntentType enum (2 bytes)
+    uint8_t  quality_flag{0x01};      // QUALITY_SIMULATED (0x01) or QUALITY_HARDWARE_ROOT (0x02) (1 byte)
+    uint8_t  status{0};               // Lifecycle status: 0=Draft, 1=Validated, 2=Compiled (1 byte)
+    uint32_t payload_bytes{0};        // Byte length of inline JSON-LD payload (4 bytes)
+    int64_t  spatial_origin_mm[3]{};  // 3D origin in millimeters (1 voxel = 1,000 mm) (24 bytes)
+    int64_t  spatial_extents_mm[3]{}; // Bounding box extents in millimeters (1 voxel = 1,000 mm) (24 bytes)
+    char     schema_uri[32]{};        // JSON-LD schema or target URI (32 bytes)
+    char     payload_jsonld[128]{};   // Compact canonical JSON-LD intent payload (128 bytes)
 };
 #pragma pack(pop)
-static_assert(sizeof(SpatialIntentPayload) == 264, "SpatialIntentPayload must be exactly 264 bytes.");
+static_assert(sizeof(SpatialIntentPayload) == 288, "SpatialIntentPayload must be exactly 288 bytes.");
 
 struct alignas(CACHE_LINE_SIZE) SpatialIntentSlot {
     SpatialIntentPayload intent;
-    uint8_t pad[56]{}; // Pads 264 bytes to 320 bytes (5 CPU cache lines)
+    uint8_t pad[32]{}; // Pads 288 bytes to 320 bytes (5 CPU cache lines)
 };
 static_assert(sizeof(SpatialIntentSlot) == 320, "SpatialIntentSlot must occupy 5 cache lines (320 bytes).");
 static_assert(std::is_standard_layout_v<SpatialIntentSlot>, "SpatialIntentSlot must be standard layout.");
@@ -130,17 +135,17 @@ static_assert(std::is_trivially_copyable_v<GatewaySecurityConfig>, "GatewaySecur
 
 struct alignas(CACHE_LINE_SIZE) TelemetrySlot {
     TelemetrySample sample;
-    uint8_t pad[32]; // Pads 32 bytes to 64 bytes (1 CPU cache line)
+    uint8_t pad[24]{}; // Pads 40 bytes to 64 bytes (1 CPU cache line)
 };
 static_assert(sizeof(TelemetrySlot) == 64, "TelemetrySlot must be exactly 64 bytes.");
 
 // Dual Sprint 9: Temporal Flow Contracts (Story 2.4, Anti-Bleed Invariant 3)
 enum class FlowResourceType : uint16_t {
     UNKNOWN        = 0,
-    ELECTRICITY    = 1, // kWh per tick (accrues to solar_stored_kwh)
-    WATER          = 2, // Liters per tick (accrues to rain_stored_liters)
-    CALORIES       = 3, // kcal per tick (accrues to somatic caloric_reserve)
-    DATA_BANDWIDTH = 4  // Routing exergy
+    ELECTRICITY    = 1, // uJ per tick (1 kWh = 3,600,000,000,000 uJ)
+    WATER          = 2, // mL per tick (1 L = 1,000 mL)
+    CALORIES       = 3, // uJ per tick (1 kcal = 4,184,000,000 uJ)
+    DATA_BANDWIDTH = 4  // Routing exergy (uJ per tick)
 };
 
 enum class FlowContractStatus : uint8_t {
@@ -156,7 +161,10 @@ struct alignas(8) FlowContract {
     uint64_t consumer_node_id{0};     // 8 bytes
     uint64_t start_logical_tick{0};   // 8 bytes
     uint64_t end_logical_tick{0};     // 8 bytes
-    double   rate_per_tick{0.0};      // 8 bytes
+    union {
+        int64_t rate_uj_per_tick{0};  // 8 bytes (Canonical microjoules per tick)
+        int64_t rate_si_per_tick;     // 8 bytes (Unit-aware canonical SI: uJ or mL per tick)
+    };
     uint16_t resource_type{0};        // 2 bytes
     uint8_t  status{0};               // 1 byte
     uint8_t  quality_flags{0x01};     // 1 byte (0x01 = QUALITY_SIMULATED)
@@ -201,7 +209,7 @@ struct alignas(8) L4ExecutionTelemetry {
     uint32_t active_token_count{0};          // Executing Wasmtime tokens across DAGs
     uint32_t queue_depth[5]{0};              // 5-Tier Priority Queue load (Tier 1..5)
     uint32_t queue_dropped[5]{0};            // 5-Tier Priority Queue dropped/shed count
-    float    vm_tick_rate_hz{10.0f};         // Nominal VM tick rate (10 Hz)
+    uint32_t vm_tick_rate_mhz{10000u};       // Nominal VM tick rate in mHz (10 Hz = 10,000 mHz)
     uint8_t  shedding_active{0};             // 1 if load shedding is engaged
     uint8_t  sandbox_flags{0x01};            // 0x01 = Sandboxed, 0x02 = Deterministic
     uint16_t reserved{0};                    // 8-byte alignment padding
@@ -332,25 +340,26 @@ enum class MigrationTriggerReason : uint8_t {
 
 #pragma pack(push, 8)
 struct alignas(8) MigrationWaveArrivalEvent {
-    uint64_t timestamp_hlc{0};          // 8B: HLC timestamp of wave arrival
-    uint32_t wave_id{0};                // 4B: Monotonic wave sequence identifier
-    uint32_t deterministic_seed{0};     // 4B: PRNG sub-seed for reproducible cohort traits
-    float    legacy_distress_index{0.0f}; // 4B: Macro distress scalar [0.0 - 1.0]
-    float    initial_stress_mean{0.65f};  // 4B: Baseline cohort stress scalar [0.50 - 0.85]
-    float    caloric_deficit_kcal{600.0f}; // 4B: Immediate per-capita caloric need upon arrival
-    uint16_t cohort_size{1};            // 2B: Number of arriving migrants (1..12)
-    uint8_t  initial_trust_ring{6};     // 1B: Defaults to 6 (Ring R6: Unverified Migrant)
-    uint8_t  trigger_reason_code{1};    // 1B: 1=FiatInflation, 2=GridBlackout, 3=ClimateShock
+    uint64_t timestamp_hlc{0};                        // 8B (0..7): HLC timestamp of wave arrival
+    int64_t  caloric_deficit_uj{2'510'400'000'000LL}; // 8B (8..15): Immediate per-capita caloric need in uJ (600 kcal * 4,184,000,000)
+    uint32_t wave_id{0};                              // 4B (16..19): Monotonic wave sequence identifier
+    uint32_t deterministic_seed{0};                   // 4B (20..23): PRNG sub-seed for reproducible cohort traits
+    uint32_t legacy_distress_bp{0};                   // 4B (24..27): Macro distress scalar [0..10,000 bp]
+    uint32_t initial_stress_mean_bp{6500u};           // 4B (28..31): Baseline cohort stress scalar [5,000..8,500 bp]
+    uint16_t cohort_size{1};                          // 2B (32..33): Number of arriving migrants (1..12)
+    uint8_t  initial_trust_ring{6};                   // 1B (34): Defaults to 6 (Ring R6: Unverified Migrant)
+    uint8_t  trigger_reason_code{1};                  // 1B (35): 1=FiatInflation, 2=GridBlackout, 3=ClimateShock
+    uint32_t reserved{0};                             // 4B (36..39): 8-byte alignment tail padding
 };
 #pragma pack(pop)
-static_assert(sizeof(MigrationWaveArrivalEvent) == 32, "MigrationWaveArrivalEvent must be exactly 32 bytes.");
+static_assert(sizeof(MigrationWaveArrivalEvent) == 40, "MigrationWaveArrivalEvent must be exactly 40 bytes.");
 static_assert(alignof(MigrationWaveArrivalEvent) == 8, "MigrationWaveArrivalEvent must align to 8 bytes.");
 static_assert(std::is_standard_layout_v<MigrationWaveArrivalEvent>, "MigrationWaveArrivalEvent must be standard layout.");
 static_assert(std::is_trivially_copyable_v<MigrationWaveArrivalEvent>, "MigrationWaveArrivalEvent must be trivially copyable.");
 
 struct alignas(CACHE_LINE_SIZE) MigrationWaveSlot {
     MigrationWaveArrivalEvent event{};
-    uint8_t pad[32]{}; // 32B explicit cache-line padding -> 64 bytes
+    uint8_t pad[24]{}; // 24B explicit cache-line padding -> 64 bytes
 };
 static_assert(sizeof(MigrationWaveSlot) == 64, "MigrationWaveSlot must occupy 1 cache line (64 bytes).");
 static_assert(std::is_standard_layout_v<MigrationWaveSlot>, "MigrationWaveSlot must be standard layout.");
@@ -368,27 +377,27 @@ enum class TrustRingTier : uint8_t {
 
 #pragma pack(push, 8)
 struct alignas(8) TrustRingPromotionEvent {
-    uint64_t timestamp_hlc{0};          // Offset 0 (8B)
-    uint64_t migrant_did_hash{0};       // Offset 8 (8B)
-    float verified_sweat_equity_mj{0.0f}; // Offset 16 (4B)
-    uint16_t sheltered_days{0};         // Offset 20 (2B)
-    uint8_t from_ring{6};               // Offset 22 (1B: e.g. 6 or 3)
-    uint8_t to_ring{6};                 // Offset 23 (1B: e.g. 3 or 1)
-    uint8_t frost_quorum_signers{0};    // Offset 24 (1B: >=2 for R3->R1)
-    uint8_t quality_flag{QUALITY_SIMULATED}; // Offset 25 (1B: 0x01)
-    uint8_t regression_frozen{0};       // Offset 26 (1B)
-    uint8_t has_bt_survival_floor{1};   // Offset 27 (1B: always 1)
-    uint32_t reserved_pad{0};           // Offset 28 (4B -> 32B total)
+    uint64_t timestamp_hlc{0};                // Offset 0 (8B)
+    uint64_t migrant_did_hash{0};             // Offset 8 (8B)
+    int64_t  verified_sweat_equity_uj{0};     // Offset 16 (8B: 1 MJ = 10^12 uJ)
+    uint16_t sheltered_days{0};               // Offset 24 (2B)
+    uint8_t  from_ring{6};                    // Offset 26 (1B: e.g. 6 or 3)
+    uint8_t  to_ring{6};                      // Offset 27 (1B: e.g. 3 or 1)
+    uint8_t  frost_quorum_signers{0};         // Offset 28 (1B: >=2 for R3->R1)
+    uint8_t  quality_flag{QUALITY_SIMULATED}; // Offset 29 (1B: 0x01)
+    uint8_t  regression_frozen{0};            // Offset 30 (1B)
+    uint8_t  has_bt_survival_floor{1};        // Offset 31 (1B: always 1)
+    uint64_t reserved_pad{0};                 // Offset 32 (8B -> 40B total)
 };
 #pragma pack(pop)
-static_assert(sizeof(TrustRingPromotionEvent) == 32, "TrustRingPromotionEvent must be 32 bytes.");
+static_assert(sizeof(TrustRingPromotionEvent) == 40, "TrustRingPromotionEvent must be 40 bytes.");
 static_assert(alignof(TrustRingPromotionEvent) == 8, "TrustRingPromotionEvent must be 8-byte aligned.");
 static_assert(std::is_standard_layout_v<TrustRingPromotionEvent>, "TrustRingPromotionEvent must be standard layout.");
 static_assert(std::is_trivially_copyable_v<TrustRingPromotionEvent>, "TrustRingPromotionEvent must be trivially copyable.");
 
 struct alignas(CACHE_LINE_SIZE) TrustRingPromotionSlot {
     TrustRingPromotionEvent promotion{};
-    uint8_t pad[32]{};
+    uint8_t pad[24]{};
 };
 static_assert(sizeof(TrustRingPromotionSlot) == 64, "TrustRingPromotionSlot must occupy 1 cache line (64 bytes).");
 static_assert(std::is_standard_layout_v<TrustRingPromotionSlot>, "TrustRingPromotionSlot must be standard layout.");
@@ -1212,12 +1221,12 @@ struct TemporalFlowContractComponent {
     static constexpr size_t MAX_CONTRACTS = 64;
     oasis::uhai::FlowContract contracts[MAX_CONTRACTS]{};
     size_t active_count{0};
-    double total_electricity_received{0.0};
-    double total_water_received{0.0};
-    double total_calories_received{0.0};
+    int64_t total_electricity_received_uj{0};
+    int64_t total_water_received_ml{0};
+    int64_t total_calories_received_uj{0};
 
     bool AddOrUpdateContract(const oasis::uhai::FlowContract& incoming, uint64_t current_tick = 0) {
-        if (std::isnan(incoming.rate_per_tick) || std::isinf(incoming.rate_per_tick) || incoming.rate_per_tick < 0.0) {
+        if (incoming.rate_si_per_tick < 0) {
             return false;
         }
 
@@ -1265,7 +1274,7 @@ struct TemporalFlowContractComponent {
         return false;
     }
 
-    void StepTick(uint64_t current_tick, double& out_solar_kwh, double& out_rain_liters, double& out_calories) {
+    void StepTick(uint64_t current_tick, int64_t& out_solar_uj, int64_t& out_rain_ml, int64_t& out_calories_uj) {
         for (size_t i = 0; i < active_count; ) {
             auto& c = contracts[i];
             if (current_tick >= c.end_logical_tick ||
@@ -1277,14 +1286,14 @@ struct TemporalFlowContractComponent {
 
             if (current_tick >= c.start_logical_tick && current_tick < c.end_logical_tick) {
                 if (c.resource_type == static_cast<uint16_t>(oasis::uhai::FlowResourceType::ELECTRICITY)) {
-                    out_solar_kwh += c.rate_per_tick;
-                    total_electricity_received += c.rate_per_tick;
+                    out_solar_uj += c.rate_si_per_tick;
+                    total_electricity_received_uj += c.rate_si_per_tick;
                 } else if (c.resource_type == static_cast<uint16_t>(oasis::uhai::FlowResourceType::WATER)) {
-                    out_rain_liters += c.rate_per_tick;
-                    total_water_received += c.rate_per_tick;
+                    out_rain_ml += c.rate_si_per_tick;
+                    total_water_received_ml += c.rate_si_per_tick;
                 } else if (c.resource_type == static_cast<uint16_t>(oasis::uhai::FlowResourceType::CALORIES)) {
-                    out_calories += c.rate_per_tick;
-                    total_calories_received += c.rate_per_tick;
+                    out_calories_uj += c.rate_si_per_tick;
+                    total_calories_received_uj += c.rate_si_per_tick;
                 }
             }
             ++i;

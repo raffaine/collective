@@ -2,13 +2,40 @@
 
 #include <algorithm>
 #include <array>
-#include <cmath>
 #include <cstdint>
 #include <string>
 
 #include "core/chill_loop.hpp"
 
 namespace oasis::orchestrator {
+
+inline constexpr int64_t kMicroJoulesPerKwh  = 3'600'000'000'000LL; // 1 kWh = 3.6 MJ = 3.6e12 uJ
+inline constexpr int64_t kMicroJoulesPerKcal = 4'184'000'000LL;     // 1 kcal = 4,184 J = 4.184e9 uJ
+
+// Pure-integer deterministic triangle wave in [-10000, +10000] bp (0 IEEE-754 floats)
+[[nodiscard]] constexpr int64_t DeterministicCycleWaveBp(
+    uint64_t sim_tick,
+    uint64_t period_ticks = 28800ULL,
+    uint64_t phase_offset_ticks = 0ULL
+) noexcept {
+    if (period_ticks == 0ULL) {
+        return 0LL;
+    }
+    const uint64_t pos     = (sim_tick + phase_offset_ticks) % period_ticks;
+    const uint64_t quarter = period_ticks / 4ULL;
+    const uint64_t half    = period_ticks / 2ULL;
+    const uint64_t three_q = quarter * 3ULL;
+    if (quarter == 0ULL) {
+        return 0LL;
+    }
+    if (pos < quarter) {
+        return static_cast<int64_t>((pos * 10000ULL) / quarter);
+    }
+    if (pos < three_q) {
+        return 10000LL - static_cast<int64_t>(((pos - quarter) * 20000ULL) / half);
+    }
+    return -10000LL + static_cast<int64_t>(((pos - three_q) * 10000ULL) / (period_ticks - three_q));
+}
 
 // ============================================================================
 // PILLAR 1: Asynchronous Node Proxies (Semi-Stochastic Single-Player Multiplayer)
@@ -20,9 +47,9 @@ struct AsyncNodeProxy {
     std::string steward_name{"Maya (Node 01 - Lot 404)"};
     std::string role_label{"Biochar & Kiln Steward"};
     uint8_t trust_ring{1}; // R1 or R3
-    double exergy_balance_kwh{-4.5}; // Negative = deficit!
-    double water_balance_l{12.0};
-    double caloric_balance_kcal{400.0};
+    int64_t exergy_balance_uj{-16'200'000'000'000LL};  // Canonical 64-bit SI uJ (-4.5 kWh)
+    int64_t water_balance_ml{12'000LL};                // Canonical 64-bit SI mL (12.0 L)
+    int64_t caloric_balance_uj{1'673'600'000'000LL};   // Canonical 64-bit SI uJ (400 kcal)
     int32_t cob_biochar_balance{4};
     uint16_t active_bounty_task_id{1}; // 1=Roof Solar, 2=Backyard Swale, 3=Harvest&Cook, 4=Salvage Exchange
     std::string active_bounty_title{"BPMN #B-101: Supply +4.5 kWh Roof Solar to Lot 404 Kiln"};
@@ -39,9 +66,9 @@ struct CollectiveNetworkState {
             "Maya (Node 01 - Lot 404)",
             "Biochar & Kiln Steward",
             1u,
-            -4.5,
-            12.0,
-            400.0,
+            -16'200'000'000'000LL,
+            12'000LL,
+            1'673'600'000'000LL,
             4,
             1u,
             "BPMN #B-101: Supply +4.5 kWh Roof Solar to Lot 404 Kiln",
@@ -55,9 +82,9 @@ struct CollectiveNetworkState {
             "Kael (Node 02 - Lot 406)",
             "Hydro & Seed Bank Steward",
             1u,
-            6.0,
-            -8.0,
-            650.0,
+            21'600'000'000'000LL,
+            -8'000LL,
+            2'719'600'000'000LL,
             2,
             2u,
             "BPMN #B-102: Dig +8.0 L/d Backyard Swale Catchment for Lot 406",
@@ -71,9 +98,9 @@ struct CollectiveNetworkState {
             "Soren (Node 03 - Lot 408)",
             "Microgrid Forge Steward",
             3u,
-            9.5,
-            14.0,
-            -1600.0,
+            34'200'000'000'000LL,
+            14'000LL,
+            -6'694'400'000'000LL,
             3,
             3u,
             "BPMN #B-103: Harvest & Cook 2 Sovereign Meals (+1,600 kcal) for Lot 408",
@@ -90,42 +117,37 @@ struct CollectiveNetworkState {
     return CollectiveNetworkState{};
 }
 
-// Semi-stochastically updates peer node balances over time (deterministic function of sim_tick)
-// so the broader server's production and deficits feel alive and consistent.
+// Pure-integer deterministic updates of peer node SI balances (no floating-point sin/cos).
 inline void StepAsyncNodeProxies(CollectiveNetworkState& net, uint64_t sim_tick) noexcept {
-    const double phase = static_cast<double>(sim_tick % 28800ULL) / 28800.0;
-    const double wave_a = std::sin(phase * 6.28318530718);
-    const double wave_b = std::cos(phase * 6.28318530718);
+    const int64_t wave_a_bp = DeterministicCycleWaveBp(sim_tick, 28800ULL, 0ULL);
+    const int64_t wave_b_bp = DeterministicCycleWaveBp(sim_tick, 28800ULL, 7200ULL);
 
     // Node 01: Maya (Lot 404 — Biochar & Kiln)
     auto& maya = net.peer_nodes[0];
-    if (!maya.bounty_fulfilled) {
-        maya.exergy_balance_kwh = -4.5 + 0.35 * wave_a;
-    } else {
-        maya.exergy_balance_kwh = 2.4 + 0.35 * wave_a;
-    }
-    maya.water_balance_l = 12.0 + 1.2 * wave_b;
-    maya.caloric_balance_kcal = 400.0 + 45.0 * wave_a;
+    const int64_t maya_exergy_delta_uj = (1'260'000'000'000LL * wave_a_bp) / 10000LL; // +/-0.35 kWh
+    maya.exergy_balance_uj = (!maya.bounty_fulfilled)
+        ? (-16'200'000'000'000LL + maya_exergy_delta_uj)
+        : (8'640'000'000'000LL + maya_exergy_delta_uj);
+    maya.water_balance_ml   = 12'000LL + (1'200LL * wave_b_bp) / 10000LL;
+    maya.caloric_balance_uj = 1'673'600'000'000LL + (188'280'000'000LL * wave_a_bp) / 10000LL;
 
     // Node 02: Kael (Lot 406 — Hydro & Seed Bank)
     auto& kael = net.peer_nodes[1];
-    kael.exergy_balance_kwh = 6.0 + 0.40 * wave_b;
-    if (!kael.bounty_fulfilled) {
-        kael.water_balance_l = -8.0 + 0.45 * wave_a;
-    } else {
-        kael.water_balance_l = 4.5 + 0.45 * wave_a;
-    }
-    kael.caloric_balance_kcal = 650.0 + 50.0 * wave_b;
+    kael.exergy_balance_uj = 21'600'000'000'000LL + (1'440'000'000'000LL * wave_b_bp) / 10000LL;
+    const int64_t kael_water_delta_ml = (450LL * wave_a_bp) / 10000LL;
+    kael.water_balance_ml = (!kael.bounty_fulfilled)
+        ? (-8'000LL + kael_water_delta_ml)
+        : (4'500LL + kael_water_delta_ml);
+    kael.caloric_balance_uj = 2'719'600'000'000LL + (209'200'000'000LL * wave_b_bp) / 10000LL;
 
     // Node 03: Soren (Lot 408 — Microgrid Forge)
     auto& soren = net.peer_nodes[2];
-    soren.exergy_balance_kwh = 9.5 + 0.60 * wave_a;
-    soren.water_balance_l = 14.0 + 0.80 * wave_b;
-    if (!soren.bounty_fulfilled) {
-        soren.caloric_balance_kcal = -1600.0 + 75.0 * wave_b;
-    } else {
-        soren.caloric_balance_kcal = 520.0 + 60.0 * wave_b;
-    }
+    soren.exergy_balance_uj = 34'200'000'000'000LL + (2'160'000'000'000LL * wave_a_bp) / 10000LL;
+    soren.water_balance_ml  = 14'000LL + (800LL * wave_b_bp) / 10000LL;
+    const int64_t soren_cal_delta_uj = (313'800'000'000LL * wave_b_bp) / 10000LL;
+    soren.caloric_balance_uj = (!soren.bounty_fulfilled)
+        ? (-6'694'400'000'000LL + soren_cal_delta_uj)
+        : (2'175'680'000'000LL + (251'040'000'000LL * wave_b_bp) / 10000LL);
 }
 
 // Marks the matching peer Node Proxy's bounty as fulfilled, awards reward_value_tokens to
@@ -141,16 +163,16 @@ inline bool FulfillBpmnBountyForTask(
             net.collective_value_tokens += node.reward_value_tokens;
 
             if (completed_task_id == 1u) {
-                // Maya (Node 01): +2 Cob/Biochar lumps & resolves solar deficit
-                node.exergy_balance_kwh = 2.4;
+                // Maya (Node 01): +2 Cob/Biochar lumps & resolves solar deficit (+2.4 kWh)
+                node.exergy_balance_uj = 8'640'000'000'000LL;
                 stock.cob_earth_lumps += 2u;
             } else if (completed_task_id == 2u) {
-                // Kael (Node 02): +2 Seed Packs & resolves swale catchment deficit
-                node.water_balance_l = 4.5;
+                // Kael (Node 02): +2 Seed Packs & resolves swale catchment deficit (+4.5 L)
+                node.water_balance_ml = 4'500LL;
                 stock.seed_packs_remaining += 2u;
             } else if (completed_task_id == 3u) {
-                // Soren (Node 03): +1 Solar PV Kit & resolves kitchen meal deficit
-                node.caloric_balance_kcal = 520.0;
+                // Soren (Node 03): +1 Solar PV Kit & resolves kitchen meal deficit (+520 kcal)
+                node.caloric_balance_uj = 2'175'680'000'000LL;
                 stock.solar_kits_remaining += 1u;
             }
             return true;

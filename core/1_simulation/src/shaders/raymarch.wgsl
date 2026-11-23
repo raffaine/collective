@@ -1271,15 +1271,9 @@ fn fs_main(in : VertexOutput) -> @location(0) vec4<f32> {
             } else if (action_state == 2u) {
                 plumbob_base = vec3<f32>(0.95, 0.75, 0.05);
                 plumbob_glow = vec3<f32>(1.00, 0.90, 0.40);
-            } else if (action_state == 4u || camera.avatar_params.y > 0.75) {
+            } else if (action_state == 4u) {
                 plumbob_base = vec3<f32>(0.95, 0.10, 0.15);
                 plumbob_glow = vec3<f32>(1.00, 0.40, 0.45);
-            }
-
-            if (overlay_mode == 4u) {
-                let stress_t = clamp(camera.avatar_params.y, 0.0, 1.0);
-                plumbob_base = mix(vec3<f32>(0.00, 0.95, 0.50), vec3<f32>(1.00, 0.10, 0.20), stress_t);
-                plumbob_glow = mix(vec3<f32>(0.40, 1.00, 0.75), vec3<f32>(1.00, 0.35, 0.45), stress_t);
             }
 
             let half_v = normalize(light_dir + view_dir);
@@ -2262,22 +2256,21 @@ fn fs_main(in : VertexOutput) -> @location(0) vec4<f32> {
             lit_color = lit_color * 0.45;
         }
     } else if (overlay_mode == 4u) {
-        let stress_lvl = clamp(camera.avatar_params.y, 0.0, 1.0);
-        let stress_col = mix(vec3<f32>(0.10, 0.95, 0.55), vec3<f32>(1.00, 0.15, 0.25), stress_lvl);
+        // Epistemic Trust Ring & Civic Commons overlay (zero biometric stress coloring)
         if (hit_mat == 27u) {
-            lit_color = mix(lit_color, vec3<f32>(1.0, 0.30, 0.15), 0.85);
+            lit_color = mix(lit_color, vec3<f32>(0.95, 0.58, 0.22), 0.85);
         } else if (hit_mat == 28u) {
-            lit_color = mix(lit_color, vec3<f32>(0.10, 0.85, 1.0), 0.85);
+            lit_color = mix(lit_color, vec3<f32>(0.15, 0.82, 0.96), 0.85);
         } else if (hit_mat == 29u) {
-            lit_color = mix(lit_color, vec3<f32>(0.20, 0.95, 0.45), 0.85);
+            lit_color = mix(lit_color, vec3<f32>(0.20, 0.90, 0.52), 0.85);
         } else if (hit_mat == 21u || hit_mat == 22u || hit_mat == 20u || hit_mat == 23u ||
                    (hit_mat >= 48u && hit_mat <= 51u)) {
-            lit_color = mix(lit_color, stress_col, 0.70);
+            lit_color = mix(lit_color, vec3<f32>(0.28, 0.72, 0.88), 0.70);
         }
         let hit_world = ro + rd * hit_dist;
         let ring_d = abs(length(hit_world.xz - camera.avatar_pos.xz) - 1.5);
         if (ring_d < 0.18 && mapPos.y == 0) {
-            lit_color = mix(lit_color, stress_col, 0.85);
+            lit_color = mix(lit_color, vec3<f32>(0.25, 0.88, 0.62), 0.85);
         }
     }
 

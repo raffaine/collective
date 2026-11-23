@@ -42,9 +42,9 @@ struct MigrantAssimilationState {
     uint64_t migrant_did_hash{0};
     uint64_t wave_id{0};
     uint64_t last_transition_hlc{0};
-    double bcc_credit_limit_ec{0.0};
-    double voting_weight{0.0};
-    float verified_sweat_equity_mj{0.0f};
+    int64_t bcc_credit_limit_uj{0};
+    int64_t voting_weight_bp{0};
+    int64_t verified_sweat_equity_uj{0};
     uint32_t unresolved_mediations{0};
     uint16_t sheltered_days_consecutive{0};
     uint16_t days_in_r3_consecutive{0};
@@ -53,7 +53,7 @@ struct MigrantAssimilationState {
     bool restorative_triage_emitted{false};
     bool has_bt_survival_floor{true}; // Inviolable humanitarian floor B_t (NEVER revoked)
     bool bbs_plus_steward_credential_issued{false};
-    [[maybe_unused]] uint8_t pad_tail_[7]{0};
+    [[maybe_unused]] uint8_t pad_tail_[3]{0};
 };
 
 /**
@@ -63,7 +63,7 @@ struct MigrantAssimilationState {
  *  - Stage 1 (R6: Unverified Migrant): Initial cohort onboarding with inviolable B_t survival floor,
  *    zero BCC credit limit, and zero L5 voting weight.
  *  - Stage 2 (R6 -> R3: Probationary Resident): Requires >= 7 consecutive sheltered days (L3 homeostasis)
- *    AND >= 36.0 MJ (10.0 Exergy Credits) verified PoTW sweat equity (L4 ledger). Passive rest never promotes.
+ *    AND >= 36,000,000,000,000 uJ (36 MJ / 10 Exergy Credits) verified PoTW sweat equity (L4 ledger). Passive rest never promotes.
  *    Behavioral regression freezes R6 -> R3 promotion and emits L5 restorative triage while preserving B_t.
  *  - Stage 3 (R3 -> R1: Vouched Steward): Requires >= 30 consecutive days in R3, zero unresolved conflict
  *    mediations, and a 2-of-3 FROST threshold signing ceremony (SCN-TAU-GENESIS) by existing R1 Stewards.
@@ -71,13 +71,14 @@ struct MigrantAssimilationState {
 class KmsAssimilationEngine {
 public:
     static constexpr uint16_t REQUIRED_SHELTERED_DAYS_FOR_R3 = 7;
-    static constexpr float REQUIRED_SWEAT_EQUITY_MJ_FOR_R3 = 36.0f; // 10.0 Exergy Credits
-    static constexpr double REQUIRED_EXERGY_CREDITS_FOR_R3 = 10.0;
+    static constexpr int64_t REQUIRED_SWEAT_EQUITY_UJ_FOR_R3 = 36'000'000'000'000LL; // 36 MJ = 10 Exergy Credits
+    static constexpr int64_t REQUIRED_EXERGY_CREDITS_UJ_FOR_R3 = 36'000'000'000'000LL;
     static constexpr uint16_t REQUIRED_R3_DAYS_FOR_R1 = 30;
     static constexpr size_t REQUIRED_FROST_QUORUM_SIGNERS = 2; // 2-of-3 FROST threshold ceremony
-    static constexpr double R6_BCC_CREDIT_LIMIT_EC = 0.0;
-    static constexpr double R3_BCC_CREDIT_LIMIT_EC = 25.0;
-    static constexpr double R1_BCC_CREDIT_LIMIT_EC = 100.0;
+    static constexpr int64_t R6_BCC_CREDIT_LIMIT_UJ = 0LL;
+    static constexpr int64_t R3_BCC_CREDIT_LIMIT_UJ = 90'000'000'000'000LL;  // 25 EC (kWh) in uJ
+    static constexpr int64_t R1_BCC_CREDIT_LIMIT_UJ = 360'000'000'000'000LL; // 100 EC (kWh) in uJ
+    static constexpr int64_t R1_VOTING_WEIGHT_BP = 10'000LL;
 
     KmsAssimilationEngine() = default;
 
@@ -103,8 +104,8 @@ public:
         state.wave_id = wave_id;
         state.last_transition_hlc = timestamp_hlc;
         state.current_ring = static_cast<uint8_t>(oasis::uhai::TrustRingTier::RING_R6_UNVERIFIED_MIGRANT);
-        state.bcc_credit_limit_ec = R6_BCC_CREDIT_LIMIT_EC;
-        state.voting_weight = 0.0;
+        state.bcc_credit_limit_uj = R6_BCC_CREDIT_LIMIT_UJ;
+        state.voting_weight_bp = 0LL;
         state.has_bt_survival_floor = true;
         state.bbs_plus_steward_credential_issued = false;
 
@@ -116,7 +117,7 @@ public:
      * @brief Stage 1: Onboard an incoming migrant cohort into Ring R6 (Unverified Migrant).
      *
      * Regardless of external wave metadata, every newly arrived migrant is strictly onboarded
-     * at Ring R6 with an inviolable B_t survival floor, 0.0 BCC credit limit, and 0.0 voting weight.
+     * at Ring R6 with an inviolable B_t survival floor, 0 uJ BCC credit limit, and 0 bp voting weight.
      */
     std::vector<MigrantAssimilationState> RegisterMigrantCohortFromWave(
         const oasis::uhai::MigrationWaveArrivalEvent& wave) {
@@ -135,15 +136,15 @@ public:
     }
 
     /**
-     * @brief Stage 2: Evaluate L3 Homeostasis (>= 7 sheltered days) + L4 PoTW Sweat Equity (>= 36.0 MJ).
+     * @brief Stage 2: Evaluate L3 Homeostasis (>= 7 sheltered days) + L4 PoTW Sweat Equity (>= 36e12 uJ).
      *
-     * Passive rest (sweat_equity_mj < 36.0f) NEVER triggers R6 -> R3 promotion even if sheltered_days >= 7.
+     * Passive rest (sweat_equity_uj < 36,000,000,000,000) NEVER triggers R6 -> R3 promotion even if sheltered_days >= 7.
      * Behavioral regression freeze blocks promotion until restorative mediation is resolved.
      */
     bool RecordLayer3HomeostasisAndPoTWAttestation(
         uint64_t migrant_did_hash,
         uint16_t sheltered_days,
-        float sweat_equity_mj,
+        int64_t sweat_equity_uj,
         uint64_t timestamp_hlc = 0,
         oasis::uhai::UhaiTrustPromotionChannel* out_channel = nullptr) {
         auto it = migrants_.find(migrant_did_hash);
@@ -155,7 +156,7 @@ public:
         MigrantAssimilationState& state = it->second;
         state.has_bt_survival_floor = true; // Inviolable humanitarian floor B_t
         state.sheltered_days_consecutive = sheltered_days;
-        state.verified_sweat_equity_mj = sweat_equity_mj;
+        state.verified_sweat_equity_uj = (sweat_equity_uj < 0LL) ? 0LL : sweat_equity_uj;
 
         if (state.current_ring != static_cast<uint8_t>(oasis::uhai::TrustRingTier::RING_R6_UNVERIFIED_MIGRANT)) {
             return false;
@@ -167,19 +168,19 @@ public:
 
         // Strict Anti-Passive-Promotion Guard: BOTH homeostasis duration AND verified PoTW work are required
         if (state.sheltered_days_consecutive < REQUIRED_SHELTERED_DAYS_FOR_R3 ||
-            state.verified_sweat_equity_mj < REQUIRED_SWEAT_EQUITY_MJ_FOR_R3) {
+            state.verified_sweat_equity_uj < REQUIRED_SWEAT_EQUITY_UJ_FOR_R3) {
             return false;
         }
 
         state.current_ring = static_cast<uint8_t>(oasis::uhai::TrustRingTier::RING_R3_PROBATIONARY_RESIDENT);
-        state.bcc_credit_limit_ec = R3_BCC_CREDIT_LIMIT_EC;
-        state.voting_weight = 0.0;
+        state.bcc_credit_limit_uj = R3_BCC_CREDIT_LIMIT_UJ;
+        state.voting_weight_bp = 0LL;
         state.last_transition_hlc = timestamp_hlc;
 
         oasis::uhai::TrustRingPromotionEvent ev{};
         ev.timestamp_hlc = timestamp_hlc;
         ev.migrant_did_hash = state.migrant_did_hash;
-        ev.verified_sweat_equity_mj = state.verified_sweat_equity_mj;
+        ev.verified_sweat_equity_uj = state.verified_sweat_equity_uj;
         ev.sheltered_days = state.sheltered_days_consecutive;
         ev.from_ring = static_cast<uint8_t>(oasis::uhai::TrustRingTier::RING_R6_UNVERIFIED_MIGRANT);
         ev.to_ring = static_cast<uint8_t>(oasis::uhai::TrustRingTier::RING_R3_PROBATIONARY_RESIDENT);
@@ -218,7 +219,7 @@ public:
             state.unresolved_mediations += 1;
         }
         if (state.current_ring == static_cast<uint8_t>(oasis::uhai::TrustRingTier::RING_R6_UNVERIFIED_MIGRANT)) {
-            state.bcc_credit_limit_ec = R6_BCC_CREDIT_LIMIT_EC;
+            state.bcc_credit_limit_uj = R6_BCC_CREDIT_LIMIT_UJ;
         }
         return true;
     }
@@ -290,15 +291,15 @@ public:
 
         state.current_ring = static_cast<uint8_t>(oasis::uhai::TrustRingTier::RING_R1_VOUCHED_STEWARD);
         state.bbs_plus_steward_credential_issued = true;
-        state.voting_weight = 1.0;
-        state.bcc_credit_limit_ec = R1_BCC_CREDIT_LIMIT_EC;
+        state.voting_weight_bp = R1_VOTING_WEIGHT_BP;
+        state.bcc_credit_limit_uj = R1_BCC_CREDIT_LIMIT_UJ;
         state.vouching_steward_dids = unique_signers;
         state.last_transition_hlc = timestamp_hlc;
 
         oasis::uhai::TrustRingPromotionEvent ev{};
         ev.timestamp_hlc = timestamp_hlc;
         ev.migrant_did_hash = state.migrant_did_hash;
-        ev.verified_sweat_equity_mj = state.verified_sweat_equity_mj;
+        ev.verified_sweat_equity_uj = state.verified_sweat_equity_uj;
         ev.sheltered_days = state.sheltered_days_consecutive;
         ev.from_ring = static_cast<uint8_t>(oasis::uhai::TrustRingTier::RING_R3_PROBATIONARY_RESIDENT);
         ev.to_ring = static_cast<uint8_t>(oasis::uhai::TrustRingTier::RING_R1_VOUCHED_STEWARD);

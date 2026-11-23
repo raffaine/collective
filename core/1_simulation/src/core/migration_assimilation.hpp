@@ -425,14 +425,16 @@ inline uint32_t SpawnMigrationWaveInOasis(
         mig.patrol_target = glm::vec3(static_cast<float>(vx), 1.0f, (idx % 2u == 0u) ? 22.0f : -10.0f);
 
         oasis::fabrication::SomaticStateComponent som{};
-        som.caloric_reserve = std::clamp(2200.0 - static_cast<double>(wave.caloric_deficit_kcal), 900.0, 2200.0);
+        const double deficit_kcal = static_cast<double>(wave.caloric_deficit_uj) / 4184000000.0;
+        som.caloric_reserve = std::clamp(2200.0 - deficit_kcal, 900.0, 2200.0);
         som.hydration = 0.65f;
         som.focus = 0.70f;
         som.stamina = 0.80f;
         som.ambient_temp_c = 20.0f;
 
         oasis::psychology::PsychologyComponent psy{};
-        psy.stress = std::clamp(wave.initial_stress_mean, 0.45f, 0.85f);
+        const float initial_stress_mean = static_cast<float>(wave.initial_stress_mean_bp) / 10000.0f;
+        psy.stress = std::clamp(initial_stress_mean, 0.45f, 0.85f);
         psy.focus = 0.70f;
         psy.mood = 0.35f;
         if (psy.stress >= 0.75f) {

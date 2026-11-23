@@ -21,7 +21,7 @@ COMMONSD_BIN = os.path.join(BUILD_DIR, "col_commonsd")
 TOTAL_SHM_SIZE = 65728
 RING_CAPACITY = 1024
 UHAI_MAGIC = 0x55484149
-UHAI_VERSION = 1
+UHAI_VERSION = 2
 CACHE_LINE_SIZE = 64
 
 QUALITY_SIMULATED = 0x01
@@ -59,7 +59,7 @@ def test_commonsd_ticks():
     assert_true(proc.returncode == 0, "col-commonsd exits cleanly with code 0 after 10 ticks")
     assert_true("Ricardian Treaty validated!" in proc.stdout or "Ricardian Treaty validated!" in proc.stderr,
                 "Treaty CID validation reported in logs")
-    assert_true("9ec184a0368b350de54a951cd06dc8113e3ef03cb277398946ff32ee28c87802" in (proc.stdout + proc.stderr),
+    assert_true("0f92fb3af8c692ea173d085c82cfcf994a010c7f67e09b5a684809cd65cb52cb" in (proc.stdout + proc.stderr),
                 "Expected Treaty_CID hash present in logs")
     assert_true("[AGORA MATCH]" in (proc.stdout + proc.stderr), "Agora double-auction match logged")
 
@@ -129,8 +129,8 @@ def test_real_shm_airgap_filtering():
         struct.pack_into("<Q", shm.buf, 64, 0)     # read_index = 0
         struct.pack_into("<IIII", shm.buf, 128, RING_CAPACITY, 64, UHAI_MAGIC, UHAI_VERSION)
 
-        # Write 20 TelemetrySlots starting at offset 192
-        sample_fmt = "<QQffIBBH32s"
+        # Write 20 TelemetrySlots (64B each, V5 zero-float layout) starting at offset 192
+        sample_fmt = "<QQqqIBBH24s"
         assert struct.calcsize(sample_fmt) == 64, "Slot size must be 64 bytes"
 
         for i in range(20):
@@ -146,13 +146,13 @@ def test_real_shm_airgap_filtering():
                 sample_fmt,
                 i,                      # frame_count
                 1000000000 + i * 16000, # timestamp_ns
-                60.0,                   # fps
-                0.25,                   # founder_stress
+                60000,                  # sample_rate_mhz (60 Hz = 60,000 mHz)
+                2500,                   # homeostatic_strain_bp (0.25 = 2,500 bp)
                 i % 16,                 # memory_slot_count
                 0,                      # biome_id
                 q_flag,                 # quality_flags
                 0,                      # reserved
-                b'\x00' * 32            # pad
+                b'\x00' * 24            # pad
             )
             shm.buf[slot_offset:slot_offset+64] = bytearray(slot_data)
 

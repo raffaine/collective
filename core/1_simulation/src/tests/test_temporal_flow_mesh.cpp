@@ -40,7 +40,8 @@ TEST_CASE("Tier 1: FlowContract Struct Memory Layout & Serialization Invariants"
         REQUIRE(offsetof(FlowContract, consumer_node_id) == 16);
         REQUIRE(offsetof(FlowContract, start_logical_tick) == 24);
         REQUIRE(offsetof(FlowContract, end_logical_tick) == 32);
-        REQUIRE(offsetof(FlowContract, rate_per_tick) == 40);
+        REQUIRE(offsetof(FlowContract, rate_uj_per_tick) == 40);
+        REQUIRE(offsetof(FlowContract, rate_si_per_tick) == 40);
         REQUIRE(offsetof(FlowContract, resource_type) == 48);
         REQUIRE(offsetof(FlowContract, status) == 50);
         REQUIRE(offsetof(FlowContract, quality_flags) == 51);
@@ -121,7 +122,7 @@ TEST_CASE("Tier 2: UHAI Flow Queue Boundary & Corner Cases", "[tier2][boundary][
         for (uint64_t i = 0; i < 1024; ++i) {
             FlowContract c{};
             c.contract_id = 1000 + i;
-            c.rate_per_tick = 1.0;
+            c.rate_uj_per_tick = 1'000'000'000'000LL;
             REQUIRE(channel.Push(c) == true);
         }
 
@@ -158,13 +159,13 @@ TEST_CASE("Tier 2: UHAI Flow Queue Boundary & Corner Cases", "[tier2][boundary][
         for (uint64_t i = 1; i <= TEST_CYCLES; ++i) {
             FlowContract in_c{};
             in_c.contract_id = i;
-            in_c.rate_per_tick = static_cast<double>(i) * 0.1;
+            in_c.rate_si_per_tick = static_cast<int64_t>(i) * 100'000'000'000LL;
             REQUIRE(channel.Push(in_c) == true);
 
             FlowContract out_c{};
             REQUIRE(channel.Pop(out_c) == true);
             REQUIRE(out_c.contract_id == i);
-            REQUIRE_THAT(out_c.rate_per_tick, WithinAbs(static_cast<double>(i) * 0.1, 1e-9));
+            REQUIRE(out_c.rate_si_per_tick == static_cast<int64_t>(i) * 100'000'000'000LL);
         }
 
         const auto* hdr = channel.GetHeader();
@@ -179,20 +180,20 @@ TEST_CASE("Tier 2: UHAI Flow Queue Boundary & Corner Cases", "[tier2][boundary][
         c.contract_id = 501;
         c.start_logical_tick = 10;
         c.end_logical_tick = 50;
-        c.rate_per_tick = 0.0; // zero rate
+        c.rate_si_per_tick = 0LL; // zero rate
         c.resource_type = static_cast<uint16_t>(FlowResourceType::ELECTRICITY);
         c.status = static_cast<uint8_t>(FlowContractStatus::ACTIVE);
 
         REQUIRE(comp.AddOrUpdateContract(c, 0) == true);
 
-        double solar = 0.0, rain = 0.0, calories = 0.0;
+        int64_t solar = 0, rain = 0, calories = 0;
         for (uint64_t t = 0; t <= 60; ++t) {
             comp.StepTick(t, solar, rain, calories);
         }
 
-        REQUIRE(solar == 0.0);
-        REQUIRE(rain == 0.0);
-        REQUIRE(calories == 0.0);
+        REQUIRE(solar == 0LL);
+        REQUIRE(rain == 0LL);
+        REQUIRE(calories == 0LL);
         REQUIRE(comp.active_count == 0); // cleanly retired
     }
 
@@ -202,18 +203,18 @@ TEST_CASE("Tier 2: UHAI Flow Queue Boundary & Corner Cases", "[tier2][boundary][
         c.contract_id = 502;
         c.start_logical_tick = 100;
         c.end_logical_tick = 50; // inverted window
-        c.rate_per_tick = 10.0;
+        c.rate_uj_per_tick = 10'000'000'000LL;
         c.resource_type = static_cast<uint16_t>(FlowResourceType::CALORIES);
         c.status = static_cast<uint8_t>(FlowContractStatus::ACTIVE);
 
         comp.AddOrUpdateContract(c, 0);
 
-        double solar = 0.0, rain = 0.0, calories = 0.0;
+        int64_t solar = 0, rain = 0, calories = 0;
         for (uint64_t t = 0; t <= 120; ++t) {
             comp.StepTick(t, solar, rain, calories);
         }
 
-        REQUIRE(calories == 0.0);
+        REQUIRE(calories == 0LL);
     }
 
     SECTION("Unknown resource type (UNKNOWN = 0) is ignored safely") {
@@ -222,20 +223,20 @@ TEST_CASE("Tier 2: UHAI Flow Queue Boundary & Corner Cases", "[tier2][boundary][
         c.contract_id = 503;
         c.start_logical_tick = 5;
         c.end_logical_tick = 15;
-        c.rate_per_tick = 5.0;
+        c.rate_si_per_tick = 5'000LL;
         c.resource_type = static_cast<uint16_t>(FlowResourceType::UNKNOWN);
         c.status = static_cast<uint8_t>(FlowContractStatus::ACTIVE);
 
         REQUIRE(comp.AddOrUpdateContract(c, 0) == true);
 
-        double solar = 0.0, rain = 0.0, calories = 0.0;
+        int64_t solar = 0, rain = 0, calories = 0;
         for (uint64_t t = 0; t <= 20; ++t) {
             comp.StepTick(t, solar, rain, calories);
         }
 
-        REQUIRE(solar == 0.0);
-        REQUIRE(rain == 0.0);
-        REQUIRE(calories == 0.0);
+        REQUIRE(solar == 0LL);
+        REQUIRE(rain == 0LL);
+        REQUIRE(calories == 0LL);
         REQUIRE(comp.active_count == 0);
     }
 
@@ -246,7 +247,7 @@ TEST_CASE("Tier 2: UHAI Flow Queue Boundary & Corner Cases", "[tier2][boundary][
             c.contract_id = i;
             c.start_logical_tick = 10;
             c.end_logical_tick = 100;
-            c.rate_per_tick = 0.1;
+            c.rate_uj_per_tick = 100'000'000'000LL;
             c.resource_type = static_cast<uint16_t>(FlowResourceType::ELECTRICITY);
             c.status = static_cast<uint8_t>(FlowContractStatus::ACTIVE);
             REQUIRE(comp.AddOrUpdateContract(c, 0) == true);
@@ -258,7 +259,7 @@ TEST_CASE("Tier 2: UHAI Flow Queue Boundary & Corner Cases", "[tier2][boundary][
         extra.contract_id = 999;
         extra.start_logical_tick = 10;
         extra.end_logical_tick = 100;
-        extra.rate_per_tick = 0.1;
+        extra.rate_uj_per_tick = 100'000'000'000LL;
         extra.resource_type = static_cast<uint16_t>(FlowResourceType::ELECTRICITY);
         extra.status = static_cast<uint8_t>(FlowContractStatus::ACTIVE);
         REQUIRE_FALSE(comp.AddOrUpdateContract(extra, 0));
@@ -273,40 +274,40 @@ TEST_CASE("Tier 3: Time-Agnostic Rate Resolution (100x Ghost vs 1x Local Engine)
     SECTION("Exact mathematical conservation of resources across distinct resource types") {
         TemporalFlowContractComponent comp{};
 
-        // Contract 101: 100x Ghost Node A emits Electricity contract [100..500) @ 0.050 kWh/tick
+        // Contract 101: 100x Ghost Node A emits Electricity contract [100..500) @ 0.050 kWh/tick (180e9 uJ/tick)
         FlowContract c_elec{};
         c_elec.contract_id = 101;
         c_elec.sender_node_id = 0x100A;
         c_elec.consumer_node_id = 0x0001;
         c_elec.start_logical_tick = 100;
         c_elec.end_logical_tick = 500;
-        c_elec.rate_per_tick = 0.050; // Total expected: (500 - 100) * 0.050 = 20.000 kWh
+        c_elec.rate_uj_per_tick = 180'000'000'000LL; // Total expected: 400 * 180e9 = 72,000,000,000,000 uJ (20 kWh)
         c_elec.resource_type = static_cast<uint16_t>(FlowResourceType::ELECTRICITY);
         c_elec.status = static_cast<uint8_t>(FlowContractStatus::ACTIVE);
         c_elec.quality_flags = QualityFlags::QUALITY_SIMULATED;
         std::memcpy(c_elec.auth_signature, "GHOST100", 8);
 
-        // Contract 102: 100x Ghost Node B emits Water contract [150..350) @ 2.500 L/tick
+        // Contract 102: 100x Ghost Node B emits Water contract [150..350) @ 2,500 mL/tick
         FlowContract c_water{};
         c_water.contract_id = 102;
         c_water.sender_node_id = 0x100B;
         c_water.consumer_node_id = 0x0001;
         c_water.start_logical_tick = 150;
         c_water.end_logical_tick = 350;
-        c_water.rate_per_tick = 2.500; // Total expected: (350 - 150) * 2.500 = 500.000 L
+        c_water.rate_si_per_tick = 2'500LL; // Total expected: 200 * 2,500 = 500,000 mL (500 L)
         c_water.resource_type = static_cast<uint16_t>(FlowResourceType::WATER);
         c_water.status = static_cast<uint8_t>(FlowContractStatus::ACTIVE);
         c_water.quality_flags = QualityFlags::QUALITY_SIMULATED;
         std::memcpy(c_water.auth_signature, "GHOST100", 8);
 
-        // Contract 103: 100x Ghost Node C emits Calories contract [200..300) @ 10.000 kcal/tick
+        // Contract 103: 100x Ghost Node C emits Calories contract [200..300) @ 10 kcal/tick (41.84e9 uJ/tick)
         FlowContract c_cal{};
         c_cal.contract_id = 103;
         c_cal.sender_node_id = 0x100C;
         c_cal.consumer_node_id = 0x0001;
         c_cal.start_logical_tick = 200;
         c_cal.end_logical_tick = 300;
-        c_cal.rate_per_tick = 10.000; // Total expected: (300 - 200) * 10.000 = 1000.000 kcal
+        c_cal.rate_uj_per_tick = 41'840'000'000LL; // Total expected: 100 * 41.84e9 = 4,184,000,000,000 uJ (1000 kcal)
         c_cal.resource_type = static_cast<uint16_t>(FlowResourceType::CALORIES);
         c_cal.status = static_cast<uint8_t>(FlowContractStatus::ACTIVE);
         c_cal.quality_flags = QualityFlags::QUALITY_SIMULATED;
@@ -318,79 +319,79 @@ TEST_CASE("Tier 3: Time-Agnostic Rate Resolution (100x Ghost vs 1x Local Engine)
         REQUIRE(comp.AddOrUpdateContract(c_cal, 0) == true);
         REQUIRE(comp.active_count == 3);
 
-        double solar_kwh = 0.0;
-        double rain_liters = 0.0;
-        double calories = 0.0;
+        int64_t solar_uj = 0;
+        int64_t rain_ml = 0;
+        int64_t calories_uj = 0;
 
         // Step ticks [0..99]: Nothing active yet
         for (uint64_t t = 0; t < 100; ++t) {
-            comp.StepTick(t, solar_kwh, rain_liters, calories);
+            comp.StepTick(t, solar_uj, rain_ml, calories_uj);
         }
-        REQUIRE_THAT(solar_kwh, WithinAbs(0.0, 1e-9));
-        REQUIRE_THAT(rain_liters, WithinAbs(0.0, 1e-9));
-        REQUIRE_THAT(calories, WithinAbs(0.0, 1e-9));
+        REQUIRE(solar_uj == 0LL);
+        REQUIRE(rain_ml == 0LL);
+        REQUIRE(calories_uj == 0LL);
 
-        // Step ticks [100..149]: Electricity active (50 ticks @ 0.050 = 2.50 kWh)
+        // Step ticks [100..149]: Electricity active (50 ticks @ 180e9 = 9e12 uJ)
         for (uint64_t t = 100; t < 150; ++t) {
-            comp.StepTick(t, solar_kwh, rain_liters, calories);
+            comp.StepTick(t, solar_uj, rain_ml, calories_uj);
         }
-        REQUIRE_THAT(solar_kwh, WithinAbs(2.50, 1e-6));
-        REQUIRE_THAT(rain_liters, WithinAbs(0.0, 1e-9));
-        REQUIRE_THAT(calories, WithinAbs(0.0, 1e-9));
+        REQUIRE(solar_uj == 9'000'000'000'000LL);
+        REQUIRE(rain_ml == 0LL);
+        REQUIRE(calories_uj == 0LL);
 
         // Step ticks [150..199]: Electricity + Water active
         for (uint64_t t = 150; t < 200; ++t) {
-            comp.StepTick(t, solar_kwh, rain_liters, calories);
+            comp.StepTick(t, solar_uj, rain_ml, calories_uj);
         }
-        REQUIRE_THAT(solar_kwh, WithinAbs(5.00, 1e-6));
-        REQUIRE_THAT(rain_liters, WithinAbs(125.00, 1e-6)); // 50 ticks * 2.5
-        REQUIRE_THAT(calories, WithinAbs(0.0, 1e-9));
+        REQUIRE(solar_uj == 18'000'000'000'000LL);
+        REQUIRE(rain_ml == 125'000LL);
+        REQUIRE(calories_uj == 0LL);
 
         // Step ticks [200..299]: All three active
         for (uint64_t t = 200; t < 300; ++t) {
-            comp.StepTick(t, solar_kwh, rain_liters, calories);
+            comp.StepTick(t, solar_uj, rain_ml, calories_uj);
         }
-        REQUIRE_THAT(solar_kwh, WithinAbs(10.00, 1e-6));
-        REQUIRE_THAT(rain_liters, WithinAbs(375.00, 1e-6)); // 150 ticks * 2.5
-        REQUIRE_THAT(calories, WithinAbs(1000.00, 1e-6));   // 100 ticks * 10.0
+        REQUIRE(solar_uj == 36'000'000'000'000LL);
+        REQUIRE(rain_ml == 375'000LL);
+        REQUIRE(calories_uj == 4'184'000'000'000LL);
 
         // Step tick 300: Calories contract expires and retires
-        comp.StepTick(300, solar_kwh, rain_liters, calories);
+        comp.StepTick(300, solar_uj, rain_ml, calories_uj);
         REQUIRE(comp.active_count == 2); // 103 retired!
 
         // Step ticks [301..349]: Electricity + Water active
         for (uint64_t t = 301; t < 350; ++t) {
-            comp.StepTick(t, solar_kwh, rain_liters, calories);
+            comp.StepTick(t, solar_uj, rain_ml, calories_uj);
         }
-        REQUIRE_THAT(calories, WithinAbs(1000.00, 1e-6)); // calories accrual stopped
-        REQUIRE_THAT(rain_liters, WithinAbs(500.00, 1e-6)); // (350 - 150) * 2.5 = 500
+        REQUIRE(calories_uj == 4'184'000'000'000LL);
+        REQUIRE(rain_ml == 500'000LL);
 
         // Step tick 350: Water contract expires and retires
-        comp.StepTick(350, solar_kwh, rain_liters, calories);
+        comp.StepTick(350, solar_uj, rain_ml, calories_uj);
         REQUIRE(comp.active_count == 1); // 102 retired!
 
         // Step ticks [351..499]: Electricity only active
         for (uint64_t t = 351; t < 500; ++t) {
-            comp.StepTick(t, solar_kwh, rain_liters, calories);
+            comp.StepTick(t, solar_uj, rain_ml, calories_uj);
         }
-        REQUIRE_THAT(solar_kwh, WithinAbs(20.00, 1e-6)); // 400 ticks * 0.05 = 20
+        REQUIRE(solar_uj == 72'000'000'000'000LL);
 
         // Step tick 500: Electricity contract expires and retires
-        comp.StepTick(500, solar_kwh, rain_liters, calories);
+        comp.StepTick(500, solar_uj, rain_ml, calories_uj);
         REQUIRE(comp.active_count == 0); // all retired!
 
         // Step ticks [501..600]: Inactive post-window, zero accrual
         for (uint64_t t = 501; t <= 600; ++t) {
-            comp.StepTick(t, solar_kwh, rain_liters, calories);
+            comp.StepTick(t, solar_uj, rain_ml, calories_uj);
         }
 
-        // Final conservation check
-        REQUIRE_THAT(solar_kwh, WithinAbs(20.00, 1e-6));
-        REQUIRE_THAT(rain_liters, WithinAbs(500.00, 1e-6));
-        REQUIRE_THAT(calories, WithinAbs(1000.00, 1e-6));
-        REQUIRE_THAT(comp.total_electricity_received, WithinAbs(20.00, 1e-6));
-        REQUIRE_THAT(comp.total_water_received, WithinAbs(500.00, 1e-6));
-        REQUIRE_THAT(comp.total_calories_received, WithinAbs(1000.00, 1e-6));
+        // Final exact conservation check
+        REQUIRE(solar_uj == 72'000'000'000'000LL);
+        REQUIRE(rain_ml == 500'000LL);
+        REQUIRE(calories_uj == 4'184'000'000'000LL);
+        REQUIRE(comp.total_electricity_received_uj == 72'000'000'000'000LL);
+        REQUIRE(comp.total_water_received_ml == 500'000LL);
+        REQUIRE(comp.total_calories_received_uj == 4'184'000'000'000LL);
         REQUIRE(comp.active_count == 0);
     }
 
@@ -405,7 +406,7 @@ TEST_CASE("Tier 3: Time-Agnostic Rate Resolution (100x Ghost vs 1x Local Engine)
             c.consumer_node_id = 0x0001;
             c.start_logical_tick = i * 10;
             c.end_logical_tick = i * 10 + 50;
-            c.rate_per_tick = 0.5; // 50 ticks * 0.5 = 25.0 kWh each
+            c.rate_uj_per_tick = 1'800'000'000'000LL; // 50 ticks * 0.5 kWh = 25 kWh = 90e12 uJ each
             c.resource_type = static_cast<uint16_t>(FlowResourceType::ELECTRICITY);
             c.status = static_cast<uint8_t>(FlowContractStatus::ACTIVE);
             c.quality_flags = QualityFlags::QUALITY_SIMULATED;
@@ -424,13 +425,13 @@ TEST_CASE("Tier 3: Time-Agnostic Rate Resolution (100x Ghost vs 1x Local Engine)
         REQUIRE(comp.active_count == 20);
 
         // Local engine advances monotonically tick by tick (1x pace)
-        double solar = 0.0, rain = 0.0, cal = 0.0;
+        int64_t solar_uj = 0, rain_ml = 0, cal_uj = 0;
         for (uint64_t tick = 0; tick <= 300; ++tick) {
-            comp.StepTick(tick, solar, rain, cal);
+            comp.StepTick(tick, solar_uj, rain_ml, cal_uj);
         }
 
-        // Total electricity must equal 20 * 25.0 = 500.0 kWh
-        REQUIRE_THAT(solar, WithinAbs(500.00, 1e-6));
+        // Total electricity must equal 20 * 90e12 = 1,800,000,000,000,000 uJ (500 kWh)
+        REQUIRE(solar_uj == 1'800'000'000'000'000LL);
         REQUIRE(comp.active_count == 0);
     }
 
@@ -473,16 +474,22 @@ TEST_CASE("Tier 3: Time-Agnostic Rate Resolution (100x Ghost vs 1x Local Engine)
                 while (test_channel.Pop(pkt)) {
                     flow.AddOrUpdateContract(pkt, sim_tick);
                 }
-                // Step tick
-                flow.StepTick(sim_tick, infra.solar_stored_kwh, infra.rain_stored_liters, somatic.caloric_reserve);
+                // Step tick in canonical integer SI and bridge into L1/L2 ECS floats
+                int64_t delta_solar_uj = 0;
+                int64_t delta_rain_ml = 0;
+                int64_t delta_cal_uj = 0;
+                flow.StepTick(sim_tick, delta_solar_uj, delta_rain_ml, delta_cal_uj);
+                infra.solar_stored_kwh += static_cast<double>(delta_solar_uj) / 3'600'000'000'000.0;
+                infra.rain_stored_liters += static_cast<double>(delta_rain_ml) / 1'000.0;
+                somatic.caloric_reserve += static_cast<double>(delta_cal_uj) / 4'184'000'000.0;
             });
 
-        // 100x Ghost agent pushes contract [10..60) @ 1.0 kWh/tick
+        // 100x Ghost agent pushes contract [10..60) @ 1.0 kWh/tick (3.6e12 uJ/tick)
         FlowContract c{};
         c.contract_id = 999;
         c.start_logical_tick = 10;
         c.end_logical_tick = 60;
-        c.rate_per_tick = 1.0;
+        c.rate_uj_per_tick = 3'600'000'000'000LL;
         c.resource_type = static_cast<uint16_t>(FlowResourceType::ELECTRICITY);
         c.status = static_cast<uint8_t>(FlowContractStatus::ACTIVE);
         test_channel.Push(c);
@@ -505,15 +512,14 @@ TEST_CASE("Tier 4: Abrupt Future Contract Termination Resolution", "[tier4][term
     SECTION("Mid-execution revocation packet clamps delivery horizon at termination tick") {
         TemporalFlowContractComponent comp{};
 
-        // Contract 201: Electricity [100..1000) @ 0.050 kWh/tick
-        // Scheduled total: 900 ticks * 0.050 = 45.000 kWh
+        // Contract 201: Electricity [100..1000) @ 0.050 kWh/tick (180e9 uJ/tick)
         FlowContract initial_contract{};
         initial_contract.contract_id = 201;
         initial_contract.sender_node_id = 0x100A;
         initial_contract.consumer_node_id = 0x0001;
         initial_contract.start_logical_tick = 100;
         initial_contract.end_logical_tick = 1000;
-        initial_contract.rate_per_tick = 0.050;
+        initial_contract.rate_uj_per_tick = 180'000'000'000LL;
         initial_contract.resource_type = static_cast<uint16_t>(FlowResourceType::ELECTRICITY);
         initial_contract.status = static_cast<uint8_t>(FlowContractStatus::ACTIVE);
         initial_contract.quality_flags = QualityFlags::QUALITY_SIMULATED;
@@ -522,17 +528,17 @@ TEST_CASE("Tier 4: Abrupt Future Contract Termination Resolution", "[tier4][term
         REQUIRE(comp.AddOrUpdateContract(initial_contract, 0) == true);
         REQUIRE(comp.active_count == 1);
 
-        double solar_kwh = 0.0;
-        double rain_liters = 0.0;
-        double calories = 0.0;
+        int64_t solar_uj = 0;
+        int64_t rain_ml = 0;
+        int64_t calories_uj = 0;
 
         // Run simulation ticks 0 to 249
         for (uint64_t t = 0; t < 250; ++t) {
-            comp.StepTick(t, solar_kwh, rain_liters, calories);
+            comp.StepTick(t, solar_uj, rain_ml, calories_uj);
         }
 
-        // Expected up to tick 249: (250 - 100) * 0.050 = 150 * 0.050 = 7.50 kWh
-        REQUIRE_THAT(solar_kwh, WithinAbs(7.50, 1e-6));
+        // Expected up to tick 249: (250 - 100) * 180e9 = 27,000,000,000,000 uJ (7.50 kWh)
+        REQUIRE(solar_uj == 27'000'000'000'000LL);
 
         // At tick 250: Ghost Agent abruptly aborts contract 201!
         // Publishes revocation packet with status = TERMINATED and end_logical_tick = 250
@@ -542,7 +548,7 @@ TEST_CASE("Tier 4: Abrupt Future Contract Termination Resolution", "[tier4][term
         revoke_packet.consumer_node_id = 0x0001;
         revoke_packet.start_logical_tick = 100;
         revoke_packet.end_logical_tick = 250; // clamped to 250
-        revoke_packet.rate_per_tick = 0.050;
+        revoke_packet.rate_uj_per_tick = 180'000'000'000LL;
         revoke_packet.resource_type = static_cast<uint16_t>(FlowResourceType::ELECTRICITY);
         revoke_packet.status = static_cast<uint8_t>(FlowContractStatus::TERMINATED);
         revoke_packet.quality_flags = QualityFlags::QUALITY_SIMULATED;
@@ -557,37 +563,36 @@ TEST_CASE("Tier 4: Abrupt Future Contract Termination Resolution", "[tier4][term
         REQUIRE(found->end_logical_tick == 250);
 
         // Step tick 250: current_tick >= end_logical_tick (250 >= 250) -> contract cleanly retired!
-        comp.StepTick(250, solar_kwh, rain_liters, calories);
+        comp.StepTick(250, solar_uj, rain_ml, calories_uj);
         REQUIRE(comp.active_count == 0); // No memory leak, active count is 0
 
         // Continue running through scheduled horizon [251..1000]
         for (uint64_t t = 251; t <= 1000; ++t) {
-            comp.StepTick(t, solar_kwh, rain_liters, calories);
+            comp.StepTick(t, solar_uj, rain_ml, calories_uj);
         }
 
-        // EXACT INVARIANT: Exactly 0.00 kWh accrued between tick 250 and 1000.
-        // Total electricity accrued MUST remain exactly 7.50 kWh, NOT 45.00 kWh.
-        REQUIRE_THAT(solar_kwh, WithinAbs(7.50, 1e-6));
-        REQUIRE_THAT(comp.total_electricity_received, WithinAbs(7.50, 1e-6));
+        // EXACT INVARIANT: 0 uJ accrued between tick 250 and 1000.
+        REQUIRE(solar_uj == 27'000'000'000'000LL);
+        REQUIRE(comp.total_electricity_received_uj == 27'000'000'000'000LL);
         REQUIRE(comp.active_count == 0);
     }
 
     SECTION("Premature revocation before contract start tick yields zero accrual") {
         TemporalFlowContractComponent comp{};
 
-        // Contract 202: Water [500..1000) @ 2.0 L/tick
+        // Contract 202: Water [500..1000) @ 2,000 mL/tick
         FlowContract initial{};
         initial.contract_id = 202;
         initial.start_logical_tick = 500;
         initial.end_logical_tick = 1000;
-        initial.rate_per_tick = 2.0;
+        initial.rate_si_per_tick = 2'000LL;
         initial.resource_type = static_cast<uint16_t>(FlowResourceType::WATER);
         initial.status = static_cast<uint8_t>(FlowContractStatus::ACTIVE);
 
         comp.AddOrUpdateContract(initial, 0);
 
         // Step ticks [0..300]
-        double solar = 0.0, rain = 0.0, cal = 0.0;
+        int64_t solar = 0, rain = 0, cal = 0;
         for (uint64_t t = 0; t < 300; ++t) {
             comp.StepTick(t, solar, rain, cal);
         }
@@ -597,7 +602,7 @@ TEST_CASE("Tier 4: Abrupt Future Contract Termination Resolution", "[tier4][term
         cancel.contract_id = 202;
         cancel.start_logical_tick = 500;
         cancel.end_logical_tick = 300;
-        cancel.rate_per_tick = 2.0;
+        cancel.rate_si_per_tick = 2'000LL;
         cancel.resource_type = static_cast<uint16_t>(FlowResourceType::WATER);
         cancel.status = static_cast<uint8_t>(FlowContractStatus::TERMINATED);
 
@@ -608,8 +613,8 @@ TEST_CASE("Tier 4: Abrupt Future Contract Termination Resolution", "[tier4][term
             comp.StepTick(t, solar, rain, cal);
         }
 
-        // Total water accrued across entire run MUST be exactly 0.0
-        REQUIRE_THAT(rain, WithinAbs(0.0, 1e-9));
+        // Total water accrued across entire run MUST be exactly 0 mL
+        REQUIRE(rain == 0LL);
         REQUIRE(comp.active_count == 0);
     }
 
@@ -620,18 +625,18 @@ TEST_CASE("Tier 4: Abrupt Future Contract Termination Resolution", "[tier4][term
         initial.contract_id = 203;
         initial.start_logical_tick = 50;
         initial.end_logical_tick = 500;
-        initial.rate_per_tick = 10.0;
+        initial.rate_uj_per_tick = 41'840'000'000LL; // 10 kcal/tick
         initial.resource_type = static_cast<uint16_t>(FlowResourceType::CALORIES);
         initial.status = static_cast<uint8_t>(FlowContractStatus::ACTIVE);
 
         comp.AddOrUpdateContract(initial, 0);
 
-        double solar = 0.0, rain = 0.0, cal = 0.0;
+        int64_t solar = 0, rain = 0, cal = 0;
         for (uint64_t t = 0; t < 100; ++t) {
             comp.StepTick(t, solar, rain, cal);
         }
-        // (100 - 50) * 10 = 500 kcal
-        REQUIRE_THAT(cal, WithinAbs(500.0, 1e-6));
+        // (100 - 50) * 41.84e9 = 2,092,000,000,000 uJ (500 kcal)
+        REQUIRE(cal == 2'092'000'000'000LL);
 
         // Instant revocation with end_logical_tick = 0 at tick 100
         FlowContract instant_cancel{};
@@ -649,7 +654,7 @@ TEST_CASE("Tier 4: Abrupt Future Contract Termination Resolution", "[tier4][term
         for (uint64_t t = 101; t <= 500; ++t) {
             comp.StepTick(t, solar, rain, cal);
         }
-        REQUIRE_THAT(cal, WithinAbs(500.0, 1e-6));
+        REQUIRE(cal == 2'092'000'000'000LL);
     }
 }
 
@@ -674,7 +679,7 @@ TEST_CASE("Tier 5: Multi-Threaded SPSC Concurrency & POSIX IPC Integrity", "[tie
                 c.consumer_node_id = 0x0001;
                 c.start_logical_tick = i;
                 c.end_logical_tick = i + 100;
-                c.rate_per_tick = static_cast<double>(i) * 0.001;
+                c.rate_uj_per_tick = static_cast<int64_t>(i) * 1'000'000'000LL;
                 c.resource_type = static_cast<uint16_t>(FlowResourceType::ELECTRICITY);
                 c.status = static_cast<uint8_t>(FlowContractStatus::ACTIVE);
                 c.quality_flags = QualityFlags::QUALITY_SIMULATED;
@@ -754,7 +759,7 @@ TEST_CASE("Tier 5: Multi-Threaded SPSC Concurrency & POSIX IPC Integrity", "[tie
             for (uint64_t i = 1; i <= 25; ++i) {
                 FlowContract c{};
                 c.contract_id = 700 + i;
-                c.rate_per_tick = static_cast<double>(i) * 0.25;
+                c.rate_si_per_tick = static_cast<int64_t>(i) * 250LL;
                 c.resource_type = static_cast<uint16_t>(FlowResourceType::WATER);
                 c.status = static_cast<uint8_t>(FlowContractStatus::ACTIVE);
                 c.quality_flags = QualityFlags::QUALITY_SIMULATED;
@@ -766,7 +771,7 @@ TEST_CASE("Tier 5: Multi-Threaded SPSC Concurrency & POSIX IPC Integrity", "[tie
                 FlowContract c{};
                 REQUIRE(consumer.Pop(c) == true);
                 REQUIRE(c.contract_id == 700 + i);
-                REQUIRE_THAT(c.rate_per_tick, WithinAbs(static_cast<double>(i) * 0.25, 1e-9));
+                REQUIRE(c.rate_si_per_tick == static_cast<int64_t>(i) * 250LL);
                 REQUIRE(c.resource_type == static_cast<uint16_t>(FlowResourceType::WATER));
                 REQUIRE(c.quality_flags == QualityFlags::QUALITY_SIMULATED);
             }

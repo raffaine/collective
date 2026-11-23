@@ -47,7 +47,7 @@ void Challenge1_HighEventCountScale() {
         ev.event_id = i + 1;
         ev.timestamp_sec = dist_time(rng);
         ev.type = AdversaryEventType::UTILITY_SURPRISE_RATE_ADJUSTMENT;
-        ev.financial_impact_fiat_usd = 100.0;
+        ev.financial_impact_cents = 10000LL;
         engine.ScheduleEvent(ev);
     }
     auto end_push = std::chrono::high_resolution_clock::now();
@@ -375,11 +375,11 @@ void Challenge5_StepVsBatchInvariance() {
     AdversaryDesEngine des_step(cfg_step);
 
     // des_batch advances 180 days in one call
-    auto batch_events = des_batch.AdvanceDays(180.0);
+    auto batch_events = des_batch.AdvanceDays(180ULL);
 
     // des_step advances in 10-day increments
     std::vector<AdversaryEvent> step_events;
-    for (double day = 10.0; day <= 180.0; day += 10.0) {
+    for (uint64_t day = 10ULL; day <= 180ULL; day += 10ULL) {
         auto fired = des_step.AdvanceDays(day);
         step_events.insert(step_events.end(), fired.begin(), fired.end());
     }
@@ -393,7 +393,7 @@ void Challenge5_StepVsBatchInvariance() {
         if (batch_events[i].event_id != step_events[i].event_id ||
             batch_events[i].timestamp_sec != step_events[i].timestamp_sec ||
             batch_events[i].type != step_events[i].type ||
-            batch_events[i].financial_impact_fiat_usd != step_events[i].financial_impact_fiat_usd) {
+            batch_events[i].financial_impact_cents != step_events[i].financial_impact_cents) {
             identical_stream = false;
             std::cerr << "Mismatch at event index " << i << "\n";
             break;
@@ -410,7 +410,7 @@ void Challenge5_StepVsBatchInvariance() {
     CHALLENGE_ASSERT(stats_batch.merchant_reserve_holds == stats_step.merchant_reserve_holds, "Stats reserve holds match");
     CHALLENGE_ASSERT(stats_batch.bank_account_freezes == stats_step.bank_account_freezes, "Stats bank freezes match");
     CHALLENGE_ASSERT(stats_batch.regulatory_raids == stats_step.regulatory_raids, "Stats regulatory raids match");
-    CHALLENGE_ASSERT(std::abs(stats_batch.total_fines_levied_usd - stats_step.total_fines_levied_usd) < 1e-6, "Stats total fines match");
+    CHALLENGE_ASSERT(stats_batch.total_fines_levied_cents == stats_step.total_fines_levied_cents, "Stats total fines match");
 
     std::cout << "  [PASS] 180-day batch leap vs 18 10-day step increments are bit-for-bit identical ("
               << batch_events.size() << " events).\n";
@@ -433,9 +433,11 @@ void Challenge6_PrngUniformityAndExponentialMoments() {
     double max_val = 0.0;
 
     for (size_t i = 0; i < N_SAMPLES; ++i) {
-        double u = prng.NextDouble();
-        CHALLENGE_ASSERT(u >= 1e-12 && u <= (1.0 - 1e-12), "NextDouble() must stay strictly within clamped bounds");
-        CHALLENGE_ASSERT(!std::isnan(u) && !std::isinf(u), "NextDouble() must never be NaN or Inf");
+        const uint64_t q30 = prng.NextUnitQ30();
+        CHALLENGE_ASSERT(q30 >= 1ULL && q30 <= (PcgXshRr32::Q30_ONE - 1ULL),
+                         "NextUnitQ30() must stay strictly inside (0, 2^30)");
+        double u = static_cast<double>(q30) / static_cast<double>(PcgXshRr32::Q30_ONE);
+        CHALLENGE_ASSERT(!std::isnan(u) && !std::isinf(u), "Scaled unit sample must never be NaN or Inf");
         sum += u;
         sum_sq += u * u;
         if (u < min_val) min_val = u;
@@ -453,13 +455,14 @@ void Challenge6_PrngUniformityAndExponentialMoments() {
     CHALLENGE_ASSERT(std::abs(mean - 0.5) < 0.002, "Empirical mean must be within 0.2% of 0.5");
     CHALLENGE_ASSERT(std::abs(variance - (1.0 / 12.0)) < 0.002, "Empirical variance must be within 0.2% of 1/12");
 
-    // Exponential inter-arrival moments test
+    // Exponential inter-arrival moments test (via Q30 fixed-point -ln(1-u) sampler)
     PcgXshRr32 prng_exp(987654321ULL, 2ULL);
     constexpr double TARGET_MEAN_DAYS = 25.0;
     double exp_sum = 0.0;
     constexpr size_t EXP_SAMPLES = 200000;
     for (size_t i = 0; i < EXP_SAMPLES; ++i) {
-        double interval = prng_exp.NextExponential(TARGET_MEAN_DAYS);
+        const uint64_t neg_ln_q30 = prng_exp.NextNegLn1MinusUQ30();
+        double interval = (static_cast<double>(neg_ln_q30) / static_cast<double>(PcgXshRr32::Q30_ONE)) * TARGET_MEAN_DAYS;
         CHALLENGE_ASSERT(interval >= 0.0, "Exponential interval must be non-negative");
         CHALLENGE_ASSERT(!std::isnan(interval) && !std::isinf(interval), "Exponential interval must not be NaN/Inf");
         exp_sum += interval;
@@ -485,33 +488,33 @@ void Challenge7_FinancialPenaltiesEscalation() {
     auto cfg2 = AdversaryConfig::CreateDefault(ThreatLevel::LEVEL_2_HOSTILE, 2026, 365);
     auto cfg3 = AdversaryConfig::CreateDefault(ThreatLevel::LEVEL_3_SIEGE, 2026, 365);
 
-    AdversaryDesEngine des0(cfg0); auto ev0 = des0.AdvanceDays(365.0);
-    AdversaryDesEngine des1(cfg1); auto ev1 = des1.AdvanceDays(365.0);
-    AdversaryDesEngine des2(cfg2); auto ev2 = des2.AdvanceDays(365.0);
-    AdversaryDesEngine des3(cfg3); auto ev3 = des3.AdvanceDays(365.0);
+    AdversaryDesEngine des0(cfg0); auto ev0 = des0.AdvanceDays(365ULL);
+    AdversaryDesEngine des1(cfg1); auto ev1 = des1.AdvanceDays(365ULL);
+    AdversaryDesEngine des2(cfg2); auto ev2 = des2.AdvanceDays(365ULL);
+    AdversaryDesEngine des3(cfg3); auto ev3 = des3.AdvanceDays(365ULL);
 
-    double fines0 = des0.GetStats().total_fines_levied_usd;
-    double fines1 = des1.GetStats().total_fines_levied_usd;
-    double fines2 = des2.GetStats().total_fines_levied_usd;
-    double fines3 = des3.GetStats().total_fines_levied_usd;
+    const int64_t fines0 = des0.GetStats().total_fines_levied_cents;
+    const int64_t fines1 = des1.GetStats().total_fines_levied_cents;
+    const int64_t fines2 = des2.GetStats().total_fines_levied_cents;
+    const int64_t fines3 = des3.GetStats().total_fines_levied_cents;
 
-    std::cout << "  365-Day Total Levied Fiat Fines & Tariffs:\n";
-    std::cout << "    LEVEL_0_BENIGN:   $" << std::fixed << std::setprecision(2) << fines0 << "\n";
-    std::cout << "    LEVEL_1_STANDARD: $" << fines1 << "\n";
-    std::cout << "    LEVEL_2_HOSTILE:  $" << fines2 << "\n";
-    std::cout << "    LEVEL_3_SIEGE:    $" << fines3 << "\n";
+    std::cout << "  365-Day Total Levied Fiat Fines & Tariffs (USD cents):\n";
+    std::cout << "    LEVEL_0_BENIGN:   " << fines0 << " cents\n";
+    std::cout << "    LEVEL_1_STANDARD: " << fines1 << " cents\n";
+    std::cout << "    LEVEL_2_HOSTILE:  " << fines2 << " cents\n";
+    std::cout << "    LEVEL_3_SIEGE:    " << fines3 << " cents\n";
 
     CHALLENGE_ASSERT(fines0 < fines1, "Fines must escalate monotonically: L0 < L1");
     CHALLENGE_ASSERT(fines1 < fines2, "Fines must escalate monotonically: L1 < L2");
     CHALLENGE_ASSERT(fines2 < fines3, "Fines must escalate monotonically: L2 < L3");
-    CHALLENGE_ASSERT(fines3 > 100000.0, "Level 3 Siege must exert existential financial pressure (> $100,000 USD)");
+    CHALLENGE_ASSERT(fines3 > 10'000'000LL, "Level 3 Siege must exert existential financial pressure (> $100,000 USD)");
 
     // Accumulator invariant check on Level 3 events
-    double manual_sum = 0.0;
+    int64_t manual_sum = 0;
     for (const auto& ev : ev3) {
-        manual_sum += ev.financial_impact_fiat_usd;
+        manual_sum += ev.financial_impact_cents;
     }
-    CHALLENGE_ASSERT(std::abs(manual_sum - fines3) < 1e-4, "Accumulated fines in stats must exactly match sum of events");
+    CHALLENGE_ASSERT(manual_sum == fines3, "Accumulated fines in stats must exactly match sum of events");
 
     std::cout << "  [PASS] Financial escalation and accumulator invariants verified.\n";
 }
@@ -527,8 +530,8 @@ void Challenge8_EngineResetAndNullBoundaries() {
     auto cfg = AdversaryConfig::CreateDefault(ThreatLevel::LEVEL_3_SIEGE, 1337, 30);
     AdversaryDesEngine engine(cfg);
 
-    // Test AdvanceDays(0.0)
-    auto zero_advance = engine.AdvanceDays(0.0);
+    // Test AdvanceDays(0)
+    auto zero_advance = engine.AdvanceDays(0ULL);
     CHALLENGE_ASSERT(zero_advance.empty(), "AdvanceDays(0.0) must return 0 events when initial events are at t > 0");
 
     // Drain engine completely
