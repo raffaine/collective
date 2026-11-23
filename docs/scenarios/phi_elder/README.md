@@ -3,8 +3,9 @@
 * **Identifier:** `SCN-PHI-ELDER`
 * **Horizontal Wave:** Wave F (Health, Resilience, Elder Care, Justice & Terminal Decoupling)
 * **Versioned Full-Stack Specification:** [versions/v1_full_stack_spec.md](./versions/v1_full_stack_spec.md)
+* **Detailed 6-Module Engineering Suite (v3.3):** [detailed/README.md](./detailed/README.md)
 * **Architectural Decision Log:** [CHANGELOG.md](./CHANGELOG.md)
-* **Edição Brasil & Lusofonia (PT-BR):** [bra/README.md](./bra/README.md)
+* **Edição Brasil & Lusofonia (PT-BR):** [bra/README.md](./bra/README.md) | [Suíte Detalhada PT-BR](./bra/detailed/README.md)
 
 ---
 
@@ -44,10 +45,12 @@ Scenario Phi replaces institutional warehousing and invasive cameras with five f
 ## 4. The Layer 6 Surface: Needs, Intents, Semantic Representations & Application Lenses
 
 ### A. Human Needs & Canonical Intents
-* **`ElderStewardshipAndWisdomIntent`:** Transitioning to `T4_Emeritus_Sage` standing, requesting a ground-floor accessible `Scenario Zeta` suite, or configuring a rotational intergenerational care pod ($\le 2000\,\mathrm{bp}$ per caregiver cap).
-* **`LongHorizonMemoryConsultation`:** Inviting Emeritus Sages to attach recorded or written historical/ecological context (e.g., where the creek flooded in 1996 or how an earlier guild solved a metallurgical flaw) to a major `Scenario Eta`, `Xi`, or `Upsilon` proposal.
-* **`AdvanceDirectiveAndHospiceIntent`:** Authoring and hardware-signing an Advance Healthcare Directive, palliative comfort-care plan, `Omicron` heirloom bequest, and preferred terramation/memorial grove ceremony.
-* **`ElderSafetyAttestation` (Edge mmWave Reflex):** Local 1-bit posture-drop alert emitted by the edge radar MCU to the on-call care/medic ring with zero image or audio payload.
+* **`ElderStewardshipAndWisdomIntent`:** Transitioning to `T4_Emeritus_Sage` standing (`wisdomDecayRateBp == 0`, `coerciveCommandRankBp == 0`), requesting a ground-floor accessible `Scenario Zeta`/`Xi` suite ($295{,}150\,\mathrm{mK}$ hydronic floor warmth), or configuring a rotational intergenerational care pod ($\le 2{,}000\,\mathrm{bp}$ per caregiver cap, `domesticCareTokenMintingBp == 0`).
+* **`LongHorizonMemoryConsultation`:** Inviting Emeritus Sages to attach recorded or written historical/ecological context (e.g., where the creek flooded in 1996 or how an earlier guild solved a metallurgical flaw) to a major `Scenario Eta`, `Xi`, `Upsilon`, or `Psi` proposal.
+* **`CommunalElderComfortAndMobilitySignalIntent` (`AnonymousElderCareAndMobilityAppetiteLeaseV50`):** Blinded $k$-anonymized ($k \ge 5$, `CCI-2`) need-gathering signal allowing elders to indicate desire for home PT/OT mobility visits (`Scenario Chi`), custom grab-bar/ramp fabrication (`Scenario Alpha`/`Xi`), afternoon reading/tea companionship, or gentle somatic courtyard activities without exposing any elder's frailty, loneliness, or diagnosis to public scrutiny (`elderDiagnosisToPublicIdentityLinked == false`).
+* **`AdvanceDirectiveAndHospiceIntent`:** Authoring and hardware-signing a Sovereign Advance Healthcare Directive (`POLST` / `DNR` / chosen-kin proxies from `Scenario Omicron`), activating the 100% Unmediated Hospice Vigil Sanctuary switch (`unmediatedHospiceVigilLatchActive == true`), and specifying zero-formaldehyde (`formaldehydeAndToxicEmbalmingMg == 0`) ecological **Terramation / Natural Organic Reduction** or organic linen-shroud burial (`Scenario Nu`) in a `Scenario Eta` **Memorial Coppice Grove**.
+* **`ElderSafetyAttestation` (Edge mmWave Reflex):** Local 1-bit posture-drop alert emitted by the $60\,\mathrm{GHz}$ mmWave ceiling radar MCU to the on-call care/medic ring in `< 500 ms` with zero image or audio payload (`opticalCameraAndContinuousMicCount == 0`).
+* **Autopoietic Node & Ontology Lifecycle Intents (`v3.3`):** `NodeGenesisIntent` (Pathway A `LOCAL_MESH_SEED`, Pathway B `LEGACY_BEACON_BOOTSTRAP`, and Pathway 4 Walk-In Elder & Palliative Sanctuary `AnonymousElderAndPalliativeSanctuaryPassV50`), `NodeEvolutionIntent` (5-pillar Intent-Serving Fitness $\mathcal{F}_{\mathrm{node}}$ and Stage I$\to$III hardware liberation), `NodeDecommissionIntent` (6-Gate Clean Termination with perpetual Memorial Grove protection), and `OntologyLifecycleIntent` (6-Stage Operational Ontology Lifecycle), orchestrated across **`IntergenerationalCourtyardAndEmeritusCareMontageV50`** and **`UnmediatedHospiceVigilToMemorialGroveMontageV50`** (`storageVolumeCm3`, `transportMassMg`).
 
 ### B. Semantic Representations & Deterministic Read-Backs
 * **Zero-Decay Emeritus Invariant (`wisdom_decay_rate_bp == 0`):** In `col-kmsd` and `col-commonsd`, transitioning a steward's profile to `T4_Emeritus_Sage` permanently zeroes out time-based reputational decay while enforcing `coerciveCommandRankBp: 0` and preserving $10{,}000\,\mathrm{bp}$ $B_{\mathrm{baseline}}$ priority.
@@ -95,11 +98,12 @@ Scenario Phi is the human cornerstone of the **Non-Decaying Universal Civic Base
 
 ---
 
-## 7. Horizon Council v3.2 Architectural Binding (*The Architecture of Boundless Time* — D1–D8)
+## 7. Horizon Council v3.2 & Autopoietic v3.3 Architectural Binding (*The Architecture of Boundless Time* — D1–D8)
 
 | Horizon Council Dimension | Scenario Phi (`SCN-PHI-ELDER` / `phi_elder`) Binding |
 | :--- | :--- |
-| **Node Membership Regime ($N_s$) & Unified Voice $V_i(t) = 1 + R_i(t)$** | $N_s = 6 \to 30$ elder-care stewards & senior residents ($B=1$ non-decaying civic voice for elders whose active $\dot{r}_i(\tau) \to 0$). |
-| **Primary Layer 6 Lens & Need-Capture Mode** | ***The Pantry Lens*** (medication/nutrition Arrhenius TTL) + ***The Enveloping Node Hypervisor Lens*** (sanctuary acoustic/thermal shields). |
-| **Enveloping Node Hypervisor Lease (`cB`, `mW`, `mK`, `mm`)** | **Elder Sanctuary Envelope** (`4,000 cB` quiet shield, `295,150 mK` thermal comfort floor, priority backup `mW` power for assistive devices). |
-| **L4 3-Tier Cascade & Stage I$\to$III Hardware Retrofit Archetype** | Human cornerstone of the **Non-Decaying Universal Civic Baseline ($B=1$, `D3`, `D8`)**: retired elders whose physical work rate $\dot{r}_i(\tau) \to 0$ never lose their full $B=1$ constitutional voice. |
+| **Dual-Domain Node Classes & Pathway 4 Sanctuary** | **Domain A:** `PhiIntergenerationalCourtyardAndEmeritusNode` + **Domain B:** `PhiUnmediatedHospiceAndMemorialGroveNode` + **Pathway 4:** `AnonymousElderAndPalliativeSanctuaryPassV50` (`R0_GUEST`) + **Blinded $k \ge 5$ Elder Comfort Lease:** `AnonymousElderCareAndMobilityAppetiteLeaseV50`. |
+| **Node Membership Regime ($N_s$) & Unified Voice $V_i(t) = 1 + R_i(t)$** | $N_s = 6 \to 30$ elder-care stewards & senior residents ($B=1$ non-decaying civic voice for elders whose active $\dot{r}_i(\tau) \to 0$, paired with `T4_Emeritus_Sage` `wisdomDecayRateBp == 0` and `coerciveCommandRankBp == 0`). |
+| **Primary Layer 6 Lens & Need-Capture Mode** | ***The Pantry Lens*** (medication/nutrition Arrhenius TTL & blinded $k \ge 5$ comfort/mobility need-gathering) + ***The Enveloping Node Hypervisor Lens*** (sanctuary acoustic/thermal shields & `WCAG 2.2 AAA` Tactile/Voice Companion). |
+| **Enveloping Node Hypervisor Lease (`cB`, `mW`, `mK`, `mm`)** | **Elder Sanctuary Envelope (`EnvelopingBoundaryLeaseV50`)** (`4,000 cB` quiet shield, `295,150 mK` thermal comfort floor, priority backup `mW` power for assistive devices, `0 mm` zero-step threshold). |
+| **L4 3-Tier Cascade, Cross-Scenario Montages & Stage I$\to$III Hardware Liberation** | Human cornerstone of the **Non-Decaying Universal Civic Baseline ($B=1$, `D3`, `D8`)**; executes `IntergenerationalCourtyardAndEmeritusCareMontageV50` and `UnmediatedHospiceVigilToMemorialGroveMontageV50` (`storageVolumeCm3`, `transportMassMg`) and reduces Layer 7 dependency $D_t: 8{,}200\,\mathrm{bp} \to 2{,}200\,\mathrm{bp} \to 0\,\mathrm{bp}$ (**Zero-Stat Liberation**). |

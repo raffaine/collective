@@ -2,7 +2,8 @@
 
 * **Identificador:** `SCN-PHI-ELDER`
 * **Onda Horizontal:** Onda F (Saúde, Resiliência, Envelhecimento, Justiça Transformativa & Desacoplamento Terminal)
-* **Versão em Inglês:** [../README.md](../README.md)
+* **Versão em Inglês:** [../README.md](../README.md) | [Detailed English Suite](../detailed/README.md)
+* **Suíte Detalhada de Engenharia em 6 Módulos (v3.3):** [detailed/README.md](./detailed/README.md)
 * **Especificação Full-Stack Versionada:** [../versions/v1_full_stack_spec.md](../versions/v1_full_stack_spec.md)
 * **Registro de Decisões Arquiteturais:** [../CHANGELOG.md](../CHANGELOG.md)
 * **Dossiê-Fonte da Rádio Lambda Brasil (Ep. 09):** [../../../../doc/podcast/pt-br/episodes/ep09_source_pack.md](../../../../doc/podcast/pt-br/episodes/ep09_source_pack.md)
@@ -45,10 +46,12 @@ O Cenário Fi substitui o confinamento geriátrico e as câmeras invasivas por c
 ## 4. A Superfície da Camada 6: Necessidades, Intenções, Representações Semânticas & Lentes de Aplicação
 
 ### A. Necessidades Humanas & Intenções Canônicas
-* **`ElderStewardshipAndWisdomIntent`:** Transição para o estatuto de `T4_Emeritus_Sage`, solicitação de suíte térrea acessível sem degraus no `Cenário Zeta` ou configuração de uma roda intergeracional de cuidado (com teto $\le 2.000\,\mathrm{bp}$ por cuidador).
-* **`LongHorizonMemoryConsultation`:** Convite aos Sábios Eméritos para anexar contexto histórico ou ecológico oral/escrito (ex.: onde o riacho transbordou na grande chuva de 1998 ou como uma geração anterior resolveu um defeito metalúrgico) a uma proposta maior dos `Cenários Eta`, `Ksi` ou `Ípsilon`.
-* **`AdvanceDirectiveAndHospiceIntent`:** Autoria e assinatura física do Testamento Vital / Diretivas Antecipadas de Vontade (`Resolução CFM 1.995/2012`), plano de conforto paliativo domiciliar, legado de relíquias afetivas (`Cenário Ômicron`) e cerimônia escolhida no Bosque Memorial.
-* **`ElderSafetyAttestation` (Reflexo de Borda mmWave):** Alerta local de `1 bit` de queda postural emitido pelo microcontrolador de radar para o anel de cuidado/socorristas com zero imagem ou áudio anexado.
+* **`ElderStewardshipAndWisdomIntent`:** Transição para o estatuto de `T4_Emeritus_Sage` (`wisdomDecayRateBp == 0`, `coerciveCommandRankBp == 0`), solicitação de suíte térrea acessível sem degraus no `Cenário Zeta`/`Ksi` ($295{,}150\,\mathrm{mK}$ de piso aquecido) ou configuração de uma roda intergeracional de cuidado (com teto $\le 2.000\,\mathrm{bp}$ por cuidador, `domesticCareTokenMintingBp == 0`).
+* **`LongHorizonMemoryConsultation`:** Convite aos Sábios Eméritos para anexar contexto histórico ou ecológico oral/escrito (ex.: onde o riacho transbordou na grande chuva de 1998 ou como uma geração anterior resolveu um defeito metalúrgico) a uma proposta maior dos `Cenários Eta`, `Ksi`, `Ípsilon` ou `Psi`.
+* **`CommunalElderComfortAndMobilitySignalIntent` (`AnonymousElderCareAndMobilityAppetiteLeaseV50`):** Sinalização cega de necessidades $k$-anonimizada ($k \ge 5$, `CCI-2`) permitindo que pessoas idosas indiquem desejo de visitas domiciliares de fisioterapia/terapia ocupacional (`Cenário Qui`), barras de apoio/rampas sob medida (`Cenário Alfa`/`Ksi`), companhia vespertina para leitura/chá ou atividades somáticas suaves no pátio sem expor publicamente a fragilidade, solidão ou diagnóstico de nenhum idoso (`elderDiagnosisToPublicIdentityLinked == false`).
+* **`AdvanceDirectiveAndHospiceIntent`:** Autoria e assinatura física do Testamento Vital / Diretivas Antecipadas de Vontade (`Resolução CFM 1.995/2012` / `POLST`), ativação da chave física de latão do Santuário de Vigília Paliativa 100% Não-Mediada (`unmediatedHospiceVigilLatchActive == true`), plano de conforto paliativo domiciliar com procuradores de parentesco escolhido (`Cenário Ômicron`) e retorno ecológico à terra com zero formol (`formaldehydeAndToxicEmbalmingMg == 0`) via **Terramação / Redução Orgânica Natural** ou mortalha de linho orgânico (`Cenário Ni`) no **Bosque Memorial de Ipês, Castanheiras e Jequitibás (`Cenário Eta`)**.
+* **`ElderSafetyAttestation` (Reflexo de Borda mmWave):** Alerta local de `1 bit` de queda postural emitido pelo microcontrolador de radar de $60\,\mathrm{GHz}$ para o anel de cuidado/socorristas em `< 500 ms` com zero imagem ou áudio anexado (`opticalCameraAndContinuousMicCount == 0`).
+* **Intenções do Ciclo de Vida Autopoiético de Nós & Ontologias (`v3.3`):** `NodeGenesisIntent` (Via A `LOCAL_MESH_SEED`, Via B `LEGACY_BEACON_BOOTSTRAP` e Santuário da Via 4 para Idosos e Cuidados Paliativos `AnonymousElderAndPalliativeSanctuaryPassV50`), `NodeEvolutionIntent` (Adequação de Atendimento em 5 Pilares $\mathcal{F}_{\mathrm{node}}$ e libertação de hardware Estágio I$\to$III), `NodeDecommissionIntent` (Terminação Limpa em 6 Portões com conservação perpétua do Bosque Memorial) e `OntologyLifecycleIntent` (Ciclo de Vida Operacional de Ontologias em 6 Estágios), orquestradas através de **`IntergenerationalCourtyardAndEmeritusCareMontageV50`** e **`UnmediatedHospiceVigilToMemorialGroveMontageV50`** (`storageVolumeCm3`, `transportMassMg`).
 
 ### B. Representações Semânticas & Leituras Determinísticas (*Read-Backs*)
 * **Invariante Emérito de Decaimento Zero (`wisdom_decay_rate_bp == 0`):** No `col-kmsd` e no `col-commonsd`, a transição de um guardião para `T4_Emeritus_Sage` zera permanentemente o decaimento reputacional baseado no tempo no Livro-Contábil, mantendo `coerciveCommandRankBp: 0` e prioridade integral $10.000\,\mathrm{bp}$ no piso $B_{\mathrm{baseline}}$.
@@ -96,11 +99,12 @@ O Cenário Fi é a pedra angular humana da **Base Cívica Universal Não-Decaív
 
 ---
 
-## 7. Vinculação Arquitetural do Conselho Horizonte v3.2 (*A Arquitetura do Tempo Ilimitado* — D1–D8)
+## 7. Vinculação Arquitetural do Conselho Horizonte v3.2 & Autopoiética v3.3 (*A Arquitetura do Tempo Ilimitado* — D1–D8)
 
 | Dimensão do Conselho Horizonte | Vinculação no Cenário Fi (`SCN-PHI-ELDER` / `phi_elder`) |
 | :--- | :--- |
-| **Regime de Membros do Nó ($N_s$) & Voz Unificada $V_i(t) = 1 + R_i(t)$** | $N_s = 6 \to 30$ guardiões do cuidado gerontológico e moradores idosos (voz cívica não-decaível $B=1$ para idosos cuja taxa de trabalho físico $\dot{r}_i(\tau) \to 0$). |
-| **Lente Primária da Camada 6 & Modo de Captura de Necessidades** | ***A Lente da Despensa*** (TTL de Arrhenius para medicamentos/nutrição) + ***A Lente do Hipervisor de Nó Envolvente*** (escudos acústicos e térmicos do santuário). |
-| **Concessão do Hipervisor de Nó Envolvente (`cB`, `mW`, `mK`, `mm`)** | **Envelope do Santuário da Longevidade** (escudo de silêncio de `4.000 cB`, piso térmico de `295.150 mK`, energia `mW` prioritária para equipamentos assistivos). |
-| **Cascata L4 de 3 Níveis & Arquétipo de Retrofit de Hardware Estágio I$\to$III** | Pedra angular humana da **Base Cívica Universal Não-Decaível ($B=1$, `D3`, `D8`)**: idosos aposentados cujo trabalho físico $\dot{r}_i(\tau) \to 0$ jamais perdem sua voz constitucional plena $B=1$. |
+| **Classes de Nó de Domínio Duplo & Santuário da Via 4** | **Domínio A:** `PhiIntergenerationalCourtyardAndEmeritusNode` + **Domínio B:** `PhiUnmediatedHospiceAndMemorialGroveNode` + **Via 4:** `AnonymousElderAndPalliativeSanctuaryPassV50` (`R0_GUEST`) + **Concessão Cega $k \ge 5$ de Conforto & Mobilidade:** `AnonymousElderCareAndMobilityAppetiteLeaseV50`. |
+| **Regime de Membros do Nó ($N_s$) & Voz Unificada $V_i(t) = 1 + R_i(t)$** | $N_s = 6 \to 30$ guardiões do cuidado gerontológico e moradores idosos (voz cívica não-decaível $B=1$ para idosos cuja taxa de trabalho físico $\dot{r}_i(\tau) \to 0$, pareada com `T4_Emeritus_Sage` `wisdomDecayRateBp == 0` e `coerciveCommandRankBp == 0`). |
+| **Lente Primária da Camada 6 & Modo de Captura de Necessidades** | ***A Lente da Despensa*** (TTL de Arrhenius para medicamentos/nutrição e coleta cega $k \ge 5$ de necessidades de conforto/mobilidade) + ***A Lente do Hipervisor de Nó Envolvente*** (escudos acústicos/térmicos do santuário e Companheiro Tátil/Voz `WCAG 2.2 AAA`). |
+| **Concessão do Hipervisor de Nó Envolvente (`cB`, `mW`, `mK`, `mm`)** | **Envelope do Santuário da Longevidade (`EnvelopingBoundaryLeaseV50`)** (escudo de silêncio de `4.000 cB`, piso térmico de `295.150 mK`, energia `mW` prioritária para equipamentos assistivos, soleira zero-degrau `0 mm`). |
+| **Cascata L4 de 3 Níveis, Montagens Trans-Cenários & Libertação de Hardware Estágio I$\to$III** | Pedra angular humana da **Base Cívica Universal Não-Decaível ($B=1$, `D3`, `D8`)**; executa `IntergenerationalCourtyardAndEmeritusCareMontageV50` e `UnmediatedHospiceVigilToMemorialGroveMontageV50` (`storageVolumeCm3`, `transportMassMg`) e reduz a dependência da Camada 7 $D_t: 8.200\,\mathrm{bp} \to 2.200\,\mathrm{bp} \to 0\,\mathrm{bp}$ (**Libertação Zero-Stat**). |
