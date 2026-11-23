@@ -474,6 +474,39 @@
         if (thought) {
           thoughtEl.textContent = `“${thought}”`;
         }
+        const soc = frame.socratic_state;
+        if (soc && typeof soc === 'object') {
+          const reason = String(soc.reason || 'ACTED_CLEAN');
+          const bottleneck = String(soc.bottleneck || 'NONE');
+          const sprainActive = Boolean(soc.sprain_active);
+          if (reason === 'BLOCKED_ABILITY_ZERO' || reason === 'HESITATED_LOW_JUDGMENT') {
+            thoughtEl.style.borderLeftColor = '#f87171';
+          } else if (
+            sprainActive ||
+            reason.startsWith('HESITATED_') ||
+            reason === 'ACTED_WITH_ABILITY_STRAIN' ||
+            reason === 'ACTED_TRIPLE_NEGATION_SURGE'
+          ) {
+            thoughtEl.style.borderLeftColor = '#fbbf24';
+          } else {
+            thoughtEl.style.borderLeftColor = 'var(--cyan)';
+          }
+          const titleParts = [];
+          if (bottleneck && bottleneck !== 'NONE') {
+            const nicePillar = bottleneck.charAt(0) + bottleneck.slice(1).toLowerCase();
+            titleParts.push(`Socratic bottleneck: ${nicePillar}`);
+          }
+          if (sprainActive) {
+            titleParts.push('Minor strain active — resting helps');
+          } else if (soc.suggest_learning_pivot) {
+            titleParts.push('Studying or inspecting will help first');
+          }
+          if (titleParts.length > 0) {
+            thoughtEl.title = titleParts.join(' · ');
+          } else {
+            thoughtEl.removeAttribute('title');
+          }
+        }
       }
 
       const actLabelEl = document.getElementById('hud-activity-label');

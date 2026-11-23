@@ -210,6 +210,8 @@
             const l4TaskId = aff.l4_task_id || '';
             const disabledReason = aff.disabled_reason || aff.locked_reason || (aff.enabled === false ? 'Requirements unmet' : '');
             const isDisabled = Boolean(disabledReason) || aff.enabled === false;
+            const socraticLabel = aff.socratic_readiness_label || '';
+            const socraticTone = aff.socratic_readiness_tone || 'ready';
 
             const badges = [];
             if (l4TaskId) {
@@ -219,6 +221,17 @@
             if (haul) badges.push(`<span class="hud-tag l2-active">${escapeHtml(haul)}</span>`);
             if (disabledReason) {
               badges.push(`<span class="hud-tag" style="border-color:rgba(251,191,36,0.55);color:#fde68a;">🔒 ${escapeHtml(disabledReason)}</span>`);
+            }
+            if (socraticLabel && socraticTone !== 'ready') {
+              if (socraticTone === 'blocked') {
+                badges.push(`<span class="hud-tag" style="border-color:rgba(244,63,94,0.65);color:#fda4af;">🚫 ${escapeHtml(socraticLabel)}</span>`);
+              } else if (socraticTone === 'danger') {
+                badges.push(`<span class="hud-tag" style="border-color:rgba(239,68,68,0.75);color:#fca5a5;">⛔ ${escapeHtml(socraticLabel)}</span>`);
+              } else if (socraticTone === 'warn') {
+                badges.push(`<span class="hud-tag" style="border-color:rgba(251,191,36,0.60);color:#fde68a;">⚠️ ${escapeHtml(socraticLabel)}</span>`);
+              } else {
+                badges.push(`<span class="hud-tag l2-active">📖 ${escapeHtml(socraticLabel)}</span>`);
+              }
             }
 
             return `

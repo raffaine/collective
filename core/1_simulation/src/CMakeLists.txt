@@ -548,6 +548,30 @@ else()
         )
         add_test(NAME ModularEngineAndNativeStackTests COMMAND test_modular_engine_and_native_stack)
     endif()
+
+    # Native Catch2 Four Socratic Pillars of Action Tests (STORY-21.1 - Suite #44)
+    if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/tests/test_socratic_pillars_of_action.cpp")
+        add_executable(test_socratic_pillars_of_action tests/test_socratic_pillars_of_action.cpp)
+        target_include_directories(test_socratic_pillars_of_action PRIVATE
+            ${CMAKE_CURRENT_SOURCE_DIR}
+        )
+        target_compile_options(test_socratic_pillars_of_action PRIVATE
+            -Wall
+            -Wextra
+            -Wpadded
+            -Werror
+        )
+        target_link_libraries(test_socratic_pillars_of_action PRIVATE
+            Catch2::Catch2WithMain
+            $<IF:$<TARGET_EXISTS:flecs::flecs>,flecs::flecs,flecs::flecs_static>
+            $<TARGET_NAME_IF_EXISTS:SDL2::SDL2main>
+            $<IF:$<TARGET_EXISTS:SDL2::SDL2>,SDL2::SDL2,SDL2::SDL2-static>
+            glm::glm
+            spdlog::spdlog
+            $<$<PLATFORM_ID:Linux>:rt>
+        )
+        add_test(NAME SocraticPillarsOfActionTests COMMAND test_socratic_pillars_of_action)
+    endif()
 endif()
 
 

@@ -49,6 +49,7 @@
 #pragma clang diagnostic pop
 #endif
 
+#include "../ai/socratic_action_engine.hpp"
 #include "../render/webgpu_renderer.hpp"
 
 namespace oasis::engine::app {
@@ -121,22 +122,24 @@ enum class TaskStage : uint8_t {
 };
 
 struct alignas(8) ActiveStewardTask {
-    ActivityTimer          work_timer{};
-    std::string            affordance_id{};
-    std::string            label{};
-    std::string            target_entity_id{};
-    std::string            required_tool_entity_id{};
-    std::string            required_tool_id{};
-    std::string            l4_task_id{};
-    std::vector<GridCoord> current_path{};
-    size_t                 path_cursor{0u};
-    int32_t                target_x{12};
-    int32_t                target_y{1};
-    int32_t                target_z{6};
-    uint32_t               walk_speed_bp{kNominalWalkSpeedBp};
-    TaskStage                stage{TaskStage::IDLE};
-    bool                     auto_park_tool_after{false};
-    [[maybe_unused]] uint8_t pad_[6]{0u, 0u, 0u, 0u, 0u, 0u};
+    ActivityTimer                 work_timer{};
+    ai::ActionOverrideConsequence socratic_consequence{};
+    std::string                   affordance_id{};
+    std::string                   label{};
+    std::string                   target_entity_id{};
+    std::string                   required_tool_entity_id{};
+    std::string                   required_tool_id{};
+    std::string                   l4_task_id{};
+    std::vector<GridCoord>        current_path{};
+    size_t                        path_cursor{0u};
+    int32_t                       target_x{12};
+    int32_t                       target_y{1};
+    int32_t                       target_z{6};
+    uint32_t                      walk_speed_bp{kNominalWalkSpeedBp};
+    TaskStage                     stage{TaskStage::IDLE};
+    bool                          auto_park_tool_after{false};
+    ai::SocraticReasonCode        socratic_reason{ai::SocraticReasonCode::ACTED_CLEAN};
+    [[maybe_unused]] uint8_t      pad_[5]{0u, 0u, 0u, 0u, 0u};
 };
 
 namespace detail {
@@ -575,6 +578,101 @@ public:
     [[nodiscard]] bool IsRunning() const noexcept { return running_; }
     [[nodiscard]] uint64_t TickCount() const noexcept { return tick_count_; }
 
+    struct QualitativeReadinessCue {
+        std::string_view label{};
+        std::string_view tone{};
+        std::string_view bottleneck{};
+    };
+
+    [[nodiscard]] const ai::SocraticResolutionOutcome& LastSocraticOutcome() const noexcept {
+        return last_socratic_outcome_;
+    }
+    [[nodiscard]] const ai::AgentMonotonyRing& StewardMonotonyRing() const noexcept {
+        return steward_monotony_ring_;
+    }
+    [[nodiscard]] uint32_t StewardStressBp() const noexcept { return steward_stress_bp_; }
+    void SetStewardStressBpForTest(uint32_t bp) noexcept { steward_stress_bp_ = std::min(ai::kBpScale, bp); }
+    [[nodiscard]] uint32_t StewardSprainRemainingSimS() const noexcept {
+        return steward_minor_sprain_remaining_sim_s_;
+    }
+    [[nodiscard]] uint32_t StewardSkillXpBp() const noexcept { return steward_skill_xp_bp_; }
+    [[nodiscard]] uint32_t HomesteadErgonomicDropCounter() const noexcept {
+        return homestead_ergonomic_drop_counter_;
+    }
+    [[nodiscard]] bool IsPlayerTaskLocked() const noexcept { return steward_autonomy_.player_task_locked; }
+    [[nodiscard]] AgentDrivesComponent& MutableStewardDrivesForTest() noexcept { return steward_drives_; }
+    [[nodiscard]] std::string_view InnerThought() const noexcept { return inner_thought_; }
+
+    [[nodiscard]] static QualitativeReadinessCue FormatQualitativeReadinessCue(
+        const ai::SocraticActionContext& ctx
+    ) noexcept {
+        if ((ctx.context_flags & ai::SocraticContextFlags::EXEMPT_OBSERVE) != 0u) {
+            return QualitativeReadinessCue{"", "ready", "NONE"};
+        }
+        if (ctx.pillars.ability_bp == 0u) {
+            return QualitativeReadinessCue{"Cannot Do (Missing Setup)", "blocked", "ABILITY"};
+        }
+        if ((ctx.context_flags & ai::SocraticContextFlags::LETHAL_MORTALITY_THREAT) != 0u &&
+            ctx.pillars.judgment_bp < 3500u) {
+            return QualitativeReadinessCue{"Lethal Danger", "danger", "JUDGMENT"};
+        }
+        if (ctx.pillars.ability_bp < 3000u) {
+            return QualitativeReadinessCue{"Straining · Sprain Risk", "warn", "ABILITY"};
+        }
+        if (ctx.pillars.skill_bp < 2000u) {
+            return QualitativeReadinessCue{"Unfamiliar · Ruin Risk", "warn", "SKILL"};
+        }
+        if (ctx.pillars.skill_bp < 3500u) {
+            return QualitativeReadinessCue{"Still Learning", "info", "SKILL"};
+        }
+        if ((ctx.context_flags & ai::SocraticContextFlags::BURNED_OUT) != 0u ||
+            ctx.monotony_penalty_bp >= 4000u ||
+            ctx.pillars.will_bp <= (ctx.monotony_penalty_bp + 2500u)) {
+            return QualitativeReadinessCue{"Drained / Monotonous", "warn", "WILL"};
+        }
+        if ((ctx.context_flags & ai::SocraticContextFlags::QUIET_SHIELD_ACTIVE) != 0u &&
+            ctx.pillars.judgment_bp < 3500u) {
+            return QualitativeReadinessCue{"Quiet Hours", "warn", "JUDGMENT"};
+        }
+        return QualitativeReadinessCue{"Ready", "ready", "NONE"};
+    }
+
+    [[nodiscard]] static std::string FormatDiegeticSocraticThought(
+        const ai::SocraticResolutionOutcome& out,
+        std::string_view action_label
+    ) {
+        const std::string label = action_label.empty() ? std::string("this") : std::string(action_label);
+        switch (out.reason_code) {
+            case ai::SocraticReasonCode::BLOCKED_ABILITY_ZERO:
+                return "I don't have the right tools or physical setup for " + label + " yet.";
+            case ai::SocraticReasonCode::HESITATED_PARTIAL_ABILITY:
+                return "My body is too strained right now to push through " + label + ".";
+            case ai::SocraticReasonCode::HESITATED_LOW_SKILL:
+                return "I don't know the technique well enough for " + label + " yet — maybe inspect or read the field guide first.";
+            case ai::SocraticReasonCode::HESITATED_LOW_WILL:
+                return "Honestly, I can't bring myself to do " + label + " again right now — maybe something varied or assistive would help.";
+            case ai::SocraticReasonCode::HESITATED_LOW_JUDGMENT:
+                return "Something tells me " + label + " isn't the wise call right now.";
+            case ai::SocraticReasonCode::ACTED_WITH_ABILITY_STRAIN:
+                return "Pushing through fatigue to finish " + label + " — taking it slow so I don't sprain anything.";
+            case ai::SocraticReasonCode::ACTED_UNSKILLED_IMPROVISED:
+                return "Improvising my way through " + label + " — paying close attention so I learn the feel of it.";
+            case ai::SocraticReasonCode::ACTED_RELUCTANT_RESENTMENT:
+                return "Doing " + label + " anyway, even though the routine feels heavy.";
+            case ai::SocraticReasonCode::ACTED_IMPULSIVE_JUDGMENT:
+                return "Going ahead with " + label + ", though my gut says to tread carefully.";
+            case ai::SocraticReasonCode::ACTED_TRIPLE_NEGATION_SURGE:
+                return "Under real pressure here — forcing " + label + " through despite fatigue, nerves, and thin know-how.";
+            case ai::SocraticReasonCode::ACTED_CLEAN:
+            default:
+                return "Ready to work calmly on " + label + ".";
+        }
+    }
+
+    [[nodiscard]] const ContentRegistry& Registry() const noexcept { return registry_; }
+    void StepSimulationForTest(uint32_t sim_dt_ms) { StepSimulationSubsystems(sim_dt_ms); }
+    void ApplyCompletedAffordanceForTest() { ApplyCompletedAffordanceEffects(); }
+
 private:
     [[nodiscard]] bool TryLoadModBundleFile(std::string_view file_path) {
         std::ifstream ifs{std::string(file_path), std::ios::in | std::ios::binary};
@@ -660,6 +758,9 @@ private:
         active_task_           = ActiveStewardTask{};
         steward_equipped_tool_ = EquippedHaulingToolComponent{};
         steward_autonomy_.player_task_locked = false;
+        steward_monotony_ring_ = ai::AgentMonotonyRing{};
+        last_socratic_outcome_ = ai::SocraticResolutionOutcome{};
+        steward_minor_sprain_remaining_sim_s_ = 0u;
 
         std::vector<PlacedEntitySeed> seeds;
         bool loaded_static_json = false;
@@ -1179,6 +1280,7 @@ private:
         return GridCoord{20, 1, 6};
     }
 
+public:
     // Consults HaulingPhysics::EvaluateHaulPlan to determine if an affordance requires a garage hauling tool.
     struct ResolvedHaulRequirement {
         std::string              tool_entity_id{};
@@ -1279,6 +1381,122 @@ private:
         return req;
     }
 
+    [[nodiscard]] ai::SocraticActionContext BuildStewardSocraticContext(
+        std::string_view affordance_id,
+        const AffordanceDef& aff,
+        const ResolvedHaulRequirement& haul_req,
+        uint32_t player_nudge_bp = ai::kDefaultPlayerNudgeBp
+    ) const noexcept {
+        ai::SocraticActionContext ctx{};
+        ctx.affordance_hash     = ai::HashAffordanceId(affordance_id);
+        ctx.agent_kind          = ai::AgentArchetypeKind::FOUNDER_01;
+        ctx.stress_bp           = steward_stress_bp_;
+        ctx.player_nudge_bp     = player_nudge_bp;
+        ctx.monotony_penalty_bp = steward_monotony_ring_.ComputeMonotonyPenaltyBp(ctx.affordance_hash);
+
+        if (affordance_id == "aff.look" || affordance_id == kAffordanceLookId ||
+            affordance_id == "aff.inspect" || affordance_id == kAffordanceInspectId) {
+            ctx.context_flags |= ai::SocraticContextFlags::EXEMPT_OBSERVE;
+            return ctx;
+        }
+
+        const bool is_restorative =
+            (affordance_id == "aff.sleep_in_bed" ||
+             affordance_id == "aff.eat_nourished_meal" ||
+             affordance_id == "aff.take_warm_shower" ||
+             affordance_id == "aff.decompress_living_room");
+        const bool is_study_or_pickup =
+            (affordance_id == "aff.study_at_workstation" ||
+             affordance_id == "aff.study_agronomy_field_guide" ||
+             affordance_id == "aff.pickup_hauling_tool");
+
+        // Pillar 1: Ability ("Can you do this?")
+        if ((affordance_id == "aff.mill_raised_bed_frame" && !plot_scope_defined_) ||
+            (!aff.required_capability_tag.empty() && !steward_caps_.HasCapability(aff.required_capability_tag))) {
+            ctx.pillars.ability_bp = 0u;
+        } else {
+            uint32_t ability = ai::kBpScale;
+            if (!is_restorative && steward_drives_.energy_bp < 2500u) {
+                ability = std::max(1000u, 1000u + steward_drives_.energy_bp);
+            }
+            const bool is_physical_task =
+                haul_req.needs_tool_fetch ||
+                detail::IsWorkflowGovernedAffordance(affordance_id) ||
+                affordance_id == "aff.excavate_earthwork_tile";
+            if (is_physical_task && steward_minor_sprain_remaining_sim_s_ > 0u) {
+                ability = (ability > 4500u) ? (ability - 4500u) : 1000u;
+                ability = std::max(1000u, ability);
+            }
+            ctx.pillars.ability_bp = ability;
+        }
+
+        // Pillar 2: Skill / Knowledge ("Do you know how to do this?")
+        if (is_restorative || is_study_or_pickup) {
+            ctx.pillars.skill_bp = ai::kBpScale;
+        } else if (steward_agronomy_skill_tier_ == AgronomySkillTier::L2_AUTOMATED) {
+            ctx.pillars.skill_bp = 9500u;
+        } else if (steward_agronomy_skill_tier_ == AgronomySkillTier::EXPERIENCED) {
+            ctx.pillars.skill_bp = 7800u;
+        } else {
+            ctx.pillars.skill_bp = std::min(3400u, 2200u + steward_skill_xp_bp_);
+        }
+
+        // Pillar 3: Will ("Do you want to do this?")
+        if (is_restorative) {
+            uint32_t need_bp = 3000u;
+            if (affordance_id == "aff.eat_nourished_meal") {
+                need_bp = kDriveMaxBp - std::min(kDriveMaxBp, steward_drives_.hunger_bp);
+            } else if (affordance_id == "aff.sleep_in_bed") {
+                need_bp = kDriveMaxBp - std::min(kDriveMaxBp, steward_drives_.energy_bp);
+            } else {
+                need_bp = kDriveMaxBp - std::min(kDriveMaxBp, steward_drives_.leisure_bp);
+            }
+            ctx.pillars.will_bp = std::clamp(7500u + (need_bp / 4u), 7500u, ai::kBpScale);
+        } else {
+            ctx.pillars.will_bp = std::clamp(
+                3500u + (steward_drives_.energy_bp / 3u) + (steward_drives_.leisure_bp / 4u),
+                2500u,
+                9000u
+            );
+        }
+
+        if (steward_drives_.hunger_bp < 2000u) {
+            ctx.context_flags |= ai::SocraticContextFlags::STARVATION_EMERGENCY;
+        }
+        if (steward_stress_bp_ >= 7000u || steward_drives_.energy_bp < 1500u) {
+            ctx.context_flags |= ai::SocraticContextFlags::BURNED_OUT;
+        }
+
+        // Pillar 4: Judgment ("Is this the right thing to do?")
+        ctx.pillars.judgment_bp = 8800u;
+        const CalendarTimestamp cal = clock_.CurrentCalendar();
+        const bool is_quiet_hours = (cal.hour >= 22u || cal.hour < 6u);
+        const bool is_loud_task =
+            (affordance_id == "aff.mill_raised_bed_frame" ||
+             affordance_id == "aff.assemble_compost_and_kiln" ||
+             affordance_id == "aff.build_poultry_coop" ||
+             affordance_id == "aff.fulfill_l7_woodwork" ||
+             affordance_id == "aff.pyrolyze_and_quench_biochar");
+        if (is_quiet_hours && is_loud_task) {
+            ctx.context_flags |= ai::SocraticContextFlags::QUIET_SHIELD_ACTIVE;
+            ctx.pillars.judgment_bp = 1800u;
+        }
+
+        return ctx;
+    }
+
+    [[nodiscard]] ai::SocraticResolutionOutcome EvaluatePlayerNudge(
+        std::string_view affordance_id,
+        const AffordanceDef& aff,
+        const ResolvedHaulRequirement& haul_req,
+        uint32_t nudge_bp = ai::kDefaultPlayerNudgeBp
+    ) noexcept {
+        const ai::SocraticActionContext ctx =
+            BuildStewardSocraticContext(affordance_id, aff, haul_req, nudge_bp);
+        last_socratic_outcome_ = ai::ResolveSocraticAction(ctx, steward_personality_, socratic_rng_state_);
+        return last_socratic_outcome_;
+    }
+
     bool StartAffordanceExecution(
         std::string_view affordance_id,
         std::string_view target_entity_id,
@@ -1287,6 +1505,12 @@ private:
         int32_t          vz
     ) {
         if (affordance_id == "aff.look" || affordance_id == kAffordanceLookId) {
+            AffordanceDef observe_aff{};
+            observe_aff.affordance_id = std::string(affordance_id);
+            observe_aff.label         = "Look";
+            (void)EvaluatePlayerNudge(
+                observe_aff.affordance_id, observe_aff, ResolvedHaulRequirement{}, ai::kDefaultPlayerNudgeBp
+            );
             flecs::entity target = !target_entity_id.empty() ? FindEntityById(target_entity_id) : FindEntityAtVoxel(vx, vy, vz);
             if (target.is_alive() && target.has<EntitySpatialMetaComponent>()) {
                 const auto* arch = registry_.FindArchetype(target.get<EntitySpatialMetaComponent>().archetype_id);
@@ -1295,11 +1519,6 @@ private:
                 }
             }
             return true;
-        }
-
-        if (affordance_id == "aff.mill_raised_bed_frame" && !plot_scope_defined_) {
-            inner_thought_ = "Before I can mill and set the raised garden bed, please designate where (X, Z) and how big (W x L m) the backyard plot should be — right-click a backyard grass tile or use the Plot Scope card!";
-            return false;
         }
 
         const AffordanceDef* aff = registry_.FindAffordance(affordance_id);
@@ -1344,15 +1563,40 @@ private:
 
         const ResolvedHaulRequirement haul_req = EvaluateAffordanceHaulRequirement(*aff, haul_check_x, haul_check_z);
 
+        // Evaluate Four Socratic Pillars via Gentle Autonomy (D-2); retire unconditional task-locking.
+        const ai::SocraticResolutionOutcome socratic_outcome =
+            EvaluatePlayerNudge(aff->affordance_id, *aff, haul_req, ai::kDefaultPlayerNudgeBp);
+        if (socratic_outcome.acted == 0u) {
+            if (affordance_id == "aff.mill_raised_bed_frame" && !plot_scope_defined_) {
+                inner_thought_ = "Before I can mill and set the raised garden bed, please designate where (X, Z) and how big (W x L m) the backyard plot should be — right-click a backyard grass tile or use the Plot Scope card!";
+            } else {
+                inner_thought_ = FormatDiegeticSocraticThought(socratic_outcome, aff->label);
+            }
+            if (ai::ShouldIncrementHomesteadDrudgeryCounter(
+                    ai::AgentArchetypeKind::FOUNDER_01, socratic_outcome.consequence.override_flags)) {
+                ++homestead_ergonomic_drop_counter_;
+            }
+            return false;
+        }
+
+        const bool is_observe =
+            (affordance_id == "aff.inspect" || affordance_id == kAffordanceInspectId ||
+             affordance_id == "aff.look" || affordance_id == kAffordanceLookId);
+        if (!is_observe) {
+            steward_monotony_ring_.RecordAction(ai::HashAffordanceId(aff->affordance_id));
+        }
+
         ActiveStewardTask task{};
-        task.affordance_id    = aff->affordance_id;
-        task.label            = aff->label;
-        task.target_entity_id = resolved_target_id;
-        task.l4_task_id       = FindActiveBpmnTaskForAffordance(aff->affordance_id);
-        task.target_x         = tx;
-        task.target_y         = ty;
-        task.target_z         = tz;
-        task.walk_speed_bp    = (haul_req.effective_speed_bp > 0u) ? haul_req.effective_speed_bp : kNominalWalkSpeedBp;
+        task.socratic_consequence = socratic_outcome.consequence;
+        task.socratic_reason      = socratic_outcome.reason_code;
+        task.affordance_id        = aff->affordance_id;
+        task.label                = aff->label;
+        task.target_entity_id     = resolved_target_id;
+        task.l4_task_id           = FindActiveBpmnTaskForAffordance(aff->affordance_id);
+        task.target_x             = tx;
+        task.target_y             = ty;
+        task.target_z             = tz;
+        task.walk_speed_bp        = (haul_req.effective_speed_bp > 0u) ? haul_req.effective_speed_bp : kNominalWalkSpeedBp;
 
         const uint32_t capped_sim_s = std::clamp(aff->duration_sim_s, 15u, 900u);
         task.work_timer.Start(capped_sim_s * kSimMsPerSecond);
@@ -1375,6 +1619,8 @@ private:
                 task.path_cursor             = 0u;
                 inner_thought_               = "Heading to the garage bay to grab the " + tm.hauling_tool_id + " first.";
             }
+        } else if (socratic_outcome.reason_code != ai::SocraticReasonCode::ACTED_CLEAN) {
+            inner_thought_ = FormatDiegeticSocraticThought(socratic_outcome, aff->label);
         }
 
         if (task.stage == TaskStage::IDLE) {
@@ -1387,6 +1633,8 @@ private:
         steward_autonomy_.player_task_locked = true;
         return true;
     }
+
+private:
 
     // Routes an incoming Layer 4 workflow task / col:// URI through UnmodeledStepAdapter + HaulingPhysics!
     void ExecuteL4TaskCommand(std::string_view task_id, std::string_view uri_override) {
@@ -1546,6 +1794,11 @@ private:
         domain_sub_sec_ms_ %= kSimMsPerSecond;
 
         if (whole_sim_s > 0u) {
+            if (steward_minor_sprain_remaining_sim_s_ > 0u) {
+                steward_minor_sprain_remaining_sim_s_ = (whole_sim_s >= steward_minor_sprain_remaining_sim_s_)
+                    ? 0u
+                    : (steward_minor_sprain_remaining_sim_s_ - whole_sim_s);
+            }
             RefreshVirtualPinBusEndpoints();
             pin_bus_.StepBoundDomains(clock_.AmbientTempMilliKelvin(), whole_sim_s);
 
@@ -1592,7 +1845,7 @@ private:
         // 2. Step active Steward task & hauling physics state machine
         StepStewardActiveTask(sim_dt_ms);
 
-        // 3. Step Steward UtilityAutonomySystem (20-40 sim-min calm dwells & ThoughtRuleDef introspection)
+        // 3. Step Steward UtilityAutonomySystem (20-40 sim-min calm dwells & Socratic monotony filter)
         std::string new_thought;
         const AutonomousActivity prev_act = steward_autonomy_.current_activity;
         const AutonomousActivity cur_act  = UtilityAutonomySystem::StepHumanAutonomy(
@@ -1600,7 +1853,10 @@ private:
             steward_autonomy_,
             sim_dt_ms,
             &registry_,
-            &new_thought
+            &new_thought,
+            &steward_monotony_ring_,
+            &steward_personality_,
+            &last_socratic_outcome_
         );
         if (!new_thought.empty()) {
             inner_thought_ = new_thought;
@@ -1848,6 +2104,89 @@ private:
     }
 
     void ApplyCompletedAffordanceEffects() {
+        const ai::ActionOverrideConsequence cons = active_task_.socratic_consequence;
+        const std::string completed_aff_id       = active_task_.affordance_id;
+        ApplyCompletedAffordanceCore();
+        ApplySocraticPostActionConsequences(completed_aff_id, cons);
+    }
+
+    void ApplySocraticPostActionConsequences(
+        std::string_view aff_id,
+        const ai::ActionOverrideConsequence& cons
+    ) {
+        const auto sub_sat = [](uint32_t cur, uint32_t drop) noexcept -> uint32_t {
+            return (drop >= cur) ? 0u : (cur - drop);
+        };
+
+        // 1. Restorative relief lowers accumulated cognitive stress
+        if (aff_id == "aff.sleep_in_bed" ||
+            aff_id == "aff.decompress_living_room" ||
+            aff_id == "aff.take_warm_shower" ||
+            aff_id == "aff.eat_nourished_meal") {
+            steward_stress_bp_ = sub_sat(steward_stress_bp_, 1800u);
+        }
+
+        // 2. Ability-strain extra physical fatigue
+        if ((cons.override_flags & ai::OverrideFlags::ABILITY_STRAIN) != 0u && cons.extra_fatigue_bp > 0u) {
+            steward_drives_.energy_bp = sub_sat(steward_drives_.energy_bp, cons.extra_fatigue_bp / 4u);
+        }
+
+        // 3. Rare acute sprain roll (D-3: <= 12% when 0 < A < 3000 -> 12-24 sim-hr minor sprain)
+        if ((cons.override_flags & ai::OverrideFlags::ACUTE_SPRAIN_RISK) != 0u &&
+            cons.acute_sprain_chance_bp > 0u &&
+            (ai::NextSplitMix64(socratic_rng_state_) % ai::kBpScale) < cons.acute_sprain_chance_bp) {
+            steward_minor_sprain_remaining_sim_s_ =
+                43200u + static_cast<uint32_t>(ai::NextSplitMix64(socratic_rng_state_) % 43201ULL);
+            inner_thought_ += " Strained my wrist pushing through fatigue — I should ease up until it recovers.";
+        }
+
+        // 4. Experiential Skill XP gain (D-3: always granted even if improvised batch fails)
+        if ((cons.override_flags & ai::OverrideFlags::GRANTS_EXPERIENTIAL_XP) != 0u && cons.skill_xp_gain_bp > 0u) {
+            steward_skill_xp_bp_ = std::min(10000u, steward_skill_xp_bp_ + cons.skill_xp_gain_bp);
+            if (steward_skill_xp_bp_ >= 1000u && steward_agronomy_skill_tier_ == AgronomySkillTier::NOVICE) {
+                steward_agronomy_skill_tier_ = AgronomySkillTier::EXPERIENCED;
+                steward_caps_.GrantCapability("cap.agronomy_experienced");
+            }
+        }
+
+        // 5. Rare ruined batch roll (D-3: <= 15% when K < 2000; preserves XP awarded above)
+        if ((cons.override_flags & ai::OverrideFlags::RUINED_BATCH_RISK) != 0u &&
+            cons.ruined_batch_chance_bp > 0u &&
+            (ai::NextSplitMix64(socratic_rng_state_) % ai::kBpScale) < cons.ruined_batch_chance_bp) {
+            if (steward_inventory_.CountItem("item.pea_soup") > 0u) {
+                (void)steward_inventory_.RemoveItem("item.pea_soup", 1u);
+            } else if (steward_inventory_.CountItem("item.bone_broth") > 0u) {
+                (void)steward_inventory_.RemoveItem("item.bone_broth", 1u);
+            } else if (steward_inventory_.CountItem("item.fresh_pea_pods") > 0u) {
+                (void)steward_inventory_.RemoveItem("item.fresh_pea_pods", 1u);
+            }
+            inner_thought_ += " The batch didn't quite come together — still, I picked up real technique for next time.";
+        }
+
+        // 6. Apply Will/Judgment override stress delta
+        if (cons.stress_delta_bp != 0) {
+            const int64_t next_stress = std::clamp<int64_t>(
+                static_cast<int64_t>(steward_stress_bp_) + static_cast<int64_t>(cons.stress_delta_bp),
+                0,
+                static_cast<int64_t>(ai::kBpScale)
+            );
+            steward_stress_bp_ = static_cast<uint32_t>(next_stress);
+        }
+
+        // 7. Homestead-wide Sigma auto-quest drudgery attribution (D-5)
+        if (ai::ShouldIncrementHomesteadDrudgeryCounter(ai::AgentArchetypeKind::FOUNDER_01, cons.override_flags)) {
+            ++homestead_ergonomic_drop_counter_;
+        }
+
+        // 8. Starvation spoiled-consumable somatic illness hazard (D-4)
+        if ((cons.override_flags & ai::OverrideFlags::FOOD_ILLNESS_HAZARD) != 0u) {
+            steward_drives_.energy_bp = sub_sat(steward_drives_.energy_bp, 1200u);
+            steward_stress_bp_        = std::min(ai::kBpScale, steward_stress_bp_ + 800u);
+            inner_thought_ += " That spoiled food sat terribly on my stomach — I need clean water and rest.";
+        }
+    }
+
+    void ApplyCompletedAffordanceCore() {
         const std::string& aff_id = active_task_.affordance_id;
         flecs::entity      target = FindEntityById(active_task_.target_entity_id);
 
@@ -2772,6 +3111,10 @@ private:
             }
             const auto        haul_note  = EvaluateAffordanceHaulRequirement(aff, hx, hz);
             const std::string l4_task_id = FindActiveBpmnTaskForAffordance(aff.affordance_id);
+            const auto        s_ctx      = BuildStewardSocraticContext(
+                aff.affordance_id, aff, haul_note, ai::kDefaultPlayerNudgeBp
+            );
+            const auto        s_cue      = FormatQualitativeReadinessCue(s_ctx);
             if (i > 0u) oss << ",";
             oss << "{"
                 << "\"id\":\"" << detail::JsonEscape(aff.affordance_id) << "\","
@@ -2783,7 +3126,10 @@ private:
                 << "\"hauling_badge\":\"" << detail::JsonEscape(haul_note.ui_note) << "\","
                 << "\"hauling_note\":\"" << detail::JsonEscape(haul_note.ui_note) << "\","
                 << "\"hauling_tool_id\":\"" << detail::JsonEscape(haul_note.tool_id) << "\","
-                << "\"requires_tool\":\"" << detail::JsonEscape(haul_note.tool_id) << "\""
+                << "\"requires_tool\":\"" << detail::JsonEscape(haul_note.tool_id) << "\","
+                << "\"socratic_readiness_label\":\"" << detail::JsonEscape(s_cue.label) << "\","
+                << "\"socratic_readiness_tone\":\"" << detail::JsonEscape(s_cue.tone) << "\","
+                << "\"socratic_bottleneck\":\"" << detail::JsonEscape(s_cue.bottleneck) << "\""
                 << "}";
         }
         oss << "]}";
@@ -3243,6 +3589,13 @@ private:
             << "\"progress_pct\":" << progress_pct << ","
             << "\"equipped_tool\":\"" << detail::JsonEscape(steward_equipped_tool_.tool_id) << "\""
             << "},"
+            << "\"socratic_state\":{"
+            << "\"reason\":\"" << detail::JsonEscape(ai::SocraticReasonLabel(last_socratic_outcome_.reason_code)) << "\","
+            << "\"bottleneck\":\"" << detail::JsonEscape(ai::SocraticPillarLabel(last_socratic_outcome_.dominant_bottleneck)) << "\","
+            << "\"sprain_active\":" << (steward_minor_sprain_remaining_sim_s_ > 0u ? "true" : "false") << ","
+            << "\"suggest_learning_pivot\":" << (last_socratic_outcome_.suggest_learning_pivot != 0u ? "true" : "false") << ","
+            << "\"drudgery_drops\":" << homestead_ergonomic_drop_counter_
+            << "},"
             << "\"flock\":{"
             << "\"coop_built\":" << (coop.is_alive() ? "true" : "false") << ","
             << "\"hen_count\":" << hens_.size() << ","
@@ -3309,6 +3662,10 @@ private:
     AgentDrivesComponent                                 steward_drives_{};
     AutonomyStateComponent                               steward_autonomy_{};
     ActiveStewardTask                                    active_task_{};
+    ai::SocraticPersonalityWeights                       steward_personality_{};
+    ai::AgentMonotonyRing                                steward_monotony_ring_{};
+    ai::SocraticResolutionOutcome                        last_socratic_outcome_{};
+    uint64_t                                             socratic_rng_state_{0x50C2A71C01D04021ULL};
     uint64_t                                             tick_count_{0ULL};
     uint64_t                                             next_entity_uid_{100ULL};
 
@@ -3343,6 +3700,10 @@ private:
     int32_t                  plot_scope_origin_z_{4};
     int32_t                  plot_scope_width_tiles_{1};
     int32_t                  plot_scope_length_tiles_{2};
+    uint32_t                 steward_stress_bp_{1500u};
+    uint32_t                 steward_minor_sprain_remaining_sim_s_{0u};
+    uint32_t                 steward_skill_xp_bp_{0u};
+    uint32_t                 homestead_ergonomic_drop_counter_{0u};
     bool                     running_{false};
     bool                     procedural_mode_active_{false};
     bool                     shift_down_{false};

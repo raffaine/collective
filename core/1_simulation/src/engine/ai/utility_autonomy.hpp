@@ -8,6 +8,7 @@
 #include "../clock/simulation_clock.hpp"
 #include "../content/content_registry.hpp"
 #include "../ecs/affordance_system.hpp"
+#include "socratic_action_engine.hpp"
 
 namespace oasis::engine {
 
@@ -128,7 +129,10 @@ public:
         AutonomyStateComponent& state,
         uint32_t sim_dt_ms,
         const ContentRegistry* registry = nullptr,
-        std::string* out_thought_text = nullptr
+        std::string* out_thought_text = nullptr,
+        ai::AgentMonotonyRing* monotony_ring = nullptr,
+        const ai::SocraticPersonalityWeights* personality = nullptr,
+        ai::SocraticResolutionOutcome* out_outcome = nullptr
     ) {
         drives.species = AgentSpecies::HUMAN;
         StepDriveDecay(drives, sim_dt_ms);
@@ -153,7 +157,53 @@ public:
         }
 
         if (state.current_activity == AutonomousActivity::IDLE || timer_done || physiological_emergency) {
-            const AutonomousActivity next = SelectBestHumanActivity(drives, state.rng_state);
+            AutonomousActivity next = SelectBestHumanActivity(drives, state.rng_state);
+            if (monotony_ring != nullptr) {
+                ai::SocraticActionContext ctx{};
+                ctx.agent_kind          = ai::AgentArchetypeKind::FOUNDER_01;
+                ctx.affordance_hash     = ai::HashAffordanceId(HumanActivityKey(next));
+                ctx.monotony_penalty_bp = monotony_ring->ComputeMonotonyPenaltyBp(ctx.affordance_hash);
+                ctx.stress_bp           = kDriveMaxBp - std::min(kDriveMaxBp, drives.leisure_bp);
+                ctx.pillars.ability_bp  = (drives.energy_bp < 500u && next != AutonomousActivity::HUMAN_SLEEP_REST)
+                    ? 2000u
+                    : ai::kBpScale;
+                ctx.pillars.skill_bp    = ai::kBpScale;
+                ctx.pillars.will_bp     = ComputeAutonomousActivityWillBp(drives, next);
+                ctx.pillars.judgment_bp = 9000u;
+                if (drives.hunger_bp < 2000u) {
+                    ctx.context_flags |= ai::SocraticContextFlags::STARVATION_EMERGENCY;
+                }
+                if (physiological_emergency) {
+                    ctx.context_flags |= ai::SocraticContextFlags::URGENT_CRISIS;
+                }
+
+                const ai::SocraticPersonalityWeights pers =
+                    (personality != nullptr) ? *personality : ai::SocraticPersonalityWeights{};
+                const ai::SocraticResolutionOutcome outcome =
+                    ai::ResolveSocraticAction(ctx, pers, state.rng_state);
+                if (out_outcome != nullptr) {
+                    *out_outcome = outcome;
+                }
+                if (outcome.acted == 0u && !physiological_emergency) {
+                    AutonomousActivity pivoted = AutonomousActivity::HUMAN_INTROSPECTION;
+                    for (const AutonomousActivity candidate : {
+                             AutonomousActivity::HUMAN_INTROSPECTION,
+                             AutonomousActivity::HUMAN_READING,
+                             AutonomousActivity::HUMAN_SOCIAL_CHAT,
+                             AutonomousActivity::HUMAN_SLEEP_REST}) {
+                        if (candidate == next) {
+                            continue;
+                        }
+                        if (monotony_ring->ComputeMonotonyPenaltyBp(
+                                ai::HashAffordanceId(HumanActivityKey(candidate))) == 0u) {
+                            pivoted = candidate;
+                            break;
+                        }
+                    }
+                    next = pivoted;
+                }
+                monotony_ring->RecordAction(ai::HashAffordanceId(HumanActivityKey(next)));
+            }
             const uint32_t dwell_ms = ComputeHumanActivityDwellMs(next, state.rng_state);
             state.current_activity = next;
             state.dwell_timer.Start(dwell_ms, dwell_ms);
@@ -347,6 +397,51 @@ private:
         if (act == AutonomousActivity::HUMAN_SOCIAL_CHAT) return "Catching up over conversation.";
         if (act == AutonomousActivity::HUMAN_INTROSPECTION) return "Reflecting quietly on plans for the homestead.";
         return "";
+    }
+
+    [[nodiscard]] static constexpr std::string_view HumanActivityKey(AutonomousActivity act) noexcept {
+        switch (act) {
+            case AutonomousActivity::HUMAN_READING:       return "auto.human_reading";
+            case AutonomousActivity::HUMAN_GAMING_MEDIA:  return "auto.human_gaming_media";
+            case AutonomousActivity::HUMAN_SOCIAL_CHAT:   return "auto.human_social_chat";
+            case AutonomousActivity::HUMAN_INTROSPECTION: return "auto.human_introspection";
+            case AutonomousActivity::HUMAN_MEAL:          return "auto.human_meal";
+            case AutonomousActivity::HUMAN_HYDRATE:       return "auto.human_hydrate";
+            case AutonomousActivity::HUMAN_SLEEP_REST:    return "auto.human_sleep_rest";
+            default:                                      return "auto.idle";
+        }
+    }
+
+    [[nodiscard]] static constexpr uint32_t ComputeAutonomousActivityWillBp(
+        const AgentDrivesComponent& drives,
+        AutonomousActivity act
+    ) noexcept {
+        uint32_t need_bp = 0u;
+        switch (act) {
+            case AutonomousActivity::HUMAN_HYDRATE:
+                need_bp = kDriveMaxBp - std::min(kDriveMaxBp, drives.hydration_bp);
+                break;
+            case AutonomousActivity::HUMAN_MEAL:
+                need_bp = kDriveMaxBp - std::min(kDriveMaxBp, drives.hunger_bp);
+                break;
+            case AutonomousActivity::HUMAN_SLEEP_REST:
+                need_bp = kDriveMaxBp - std::min(kDriveMaxBp, drives.energy_bp);
+                break;
+            case AutonomousActivity::HUMAN_SOCIAL_CHAT:
+                need_bp = kDriveMaxBp - std::min(kDriveMaxBp, drives.social_bp);
+                break;
+            case AutonomousActivity::HUMAN_INTROSPECTION:
+                need_bp = kDriveMaxBp - std::min(kDriveMaxBp, drives.introspection_bp);
+                break;
+            case AutonomousActivity::HUMAN_READING:
+            case AutonomousActivity::HUMAN_GAMING_MEDIA:
+                need_bp = kDriveMaxBp - std::min(kDriveMaxBp, drives.leisure_bp);
+                break;
+            default:
+                need_bp = 2000u;
+                break;
+        }
+        return std::clamp(4500u + (need_bp * 5500u) / kDriveMaxBp, 4500u, ai::kBpScale);
     }
 };
 
