@@ -1,0 +1,204 @@
+# Module 01: Identities, Ontologies & Operational Ontology Lifecycle — Scenario Xi (`SCN-XI-ARCH`)
+
+* **Scenario:** Scenario Xi — Two-Track Parametric Open Building & Kigumi Barn-Raising (`SCN-XI-ARCH`)
+* **Master Detailed Index:** [./README.md](./README.md)
+* **Portuguese Mirror:** [../bra/detailed/01_identities_and_ontologies.md](../bra/detailed/01_identities_and_ontologies.md)
+
+---
+
+## 1. Dual-Domain Sovereign Node Identities & Pathway 4 Sanctuary Passes
+
+Scenario Xi separates collective load-bearing structural engineering, reversible CNC *Kigumi* timber framing, and Enveloping Node partition certification (Habraken Track 1) from zero-telemetry household interior customization and Stage-1 suburban backyard fence unification / envelope retrofits (Habraken Track 2) using two distinct sovereign Layer 6 node classes over `col-commonsd`:
+
+| Ontological Class / Identity | Domain & Ring Scope | Core Constitutional & Physical Responsibilities |
+| :--- | :--- | :--- |
+| **`XiTrack1KigumiSupportAndBarnRaisingNode`** | **Domain A** (`R1_STEWARD` .. `R4_BIOREGION`) | Engineers Habraken Track-1 communal structural `Support` frames (`feaSafetyFactorMinBp >= 25000`, `timberMoistureMaxBp <= 1200`, `motherTreeSanctuaryEncroachmentCount == 0`), 100% reversible nail-free CNC *Kigumi* / *Sambladura* mortise-and-tenon joinery (`Scenario Alpha`/`Eta`/`Mu`), carbon-negative hemp-lime, straw-clay, mycelial (`Scenario Nu`), and compressed earth block (`CEB`/`BTC` stabilized with `Scenario Theta` slaked lime) envelopes, Enveloping Node Hypervisor acoustic (`cB`) and thermal (`mK`) partition certification (`EnvelopingBoundaryLeaseV50`), and choreographed weekend community barn-raisings (`Scenario Pi`/`Sigma`/`Kappa`). |
+| **`XiTrack2SovereignInfillAndSuburbanRetrofitNode`** | **Domain B** (`R0_SELF` .. `R2_NEIGHBORHOOD`) | Guarantees Habraken Track-2 sovereign household `Infill` (`R0_INTERIOR_DARK`, `track2InteriorInfillTelemetryEnabled == false`, zero HOA-style aesthetic committees, local-only room/cabinet sketchpads `r0:local_only`), life-stage interior partition reconfiguration (`Scenario Delta` newborn cocoons, `Scenario Omicron` kinship hearths, `Scenario Phi` elder ground-floor suites), and Stage-1 suburban blower-door envelope retrofits & voluntary backyard fence unification (`FenceUnificationAndRetrofitIntent`). |
+| **`AnonymousWeatherizationAndStructuralSanctuaryPassV50`** | **Pathway 4 Sanctuary** (`R0_GUEST`, zero-surveillance) | Grants walk-in non-member households, storm-damaged neighbors, and vulnerable tenants immediate anonymous access from tick zero to: (a) emergency roof tarping, window glazing, and structural safety shoring, (b) non-invasive thermal-camera heat-loss and `XRF` lead-paint / dampness / mold inspection with `0` disk retention of home layouts, and (c) breathable lime-wash and hemp/mycelial weatherization kits (`AnonymousAppetiteLeaseV50`, `CCI-2`). |
+| **`KigumiTimberAndEarthBlockStockLotV50`** | **Physical Stock Lot** (`R1` .. `R4`) | Tracks every CNC-milled *Kigumi* beam (with chiseled Roman-numeral marriage marks), salvaged stone/urbanite footing pallet, compressed earth block (`CEB`/`BTC`) lot, hemp-lime / mycelial panel crate, and electric barn-raising hoist kit with explicit 64-bit integer **`storageVolumeCm3`**, **`transportMassMg`**, **`timberMoistureMaxBp`**, and **`feaSafetyFactorMinBp`**. |
+| **`AnonymizedTrack2InfillPatternV50`** | **Privacy-Preserving Interior Design Pattern** (`R0_SELF` $\xrightarrow{\text{one-way sanitize}}$ `R2`..`R4` Sovereign Libraries; plus `R1/R2` Common Areas) | Reusable parametric interior-design pattern created via the one-way sanitization functor **`OP_SANITIZE_AND_PUBLISH_INFILL_PATTERN`** (`ShareAnonymizedInfillDesignIntent`). Cryptographically strips $100\%$ of household identity, lot address, geolocation, personal belongings, and door-lock coordinates (`r0ResidenceLocationAndIdentityStripped == true`), projecting functional interior solutions—such as demountable *Kigumi* room dividers, fold-away Murphy/loft beds (`Scenario Alpha`), acoustic felt/mycelial baffles (`Scenario Nu`), and daylight-bounce mineral pigment layouts (`Scenario Theta`/`Eta`)—onto an **Abstract Normalized Track-1 Bay Envelope** (`normalizedBayWidthMm`, `normalizedBayDepthMm`, `normalizedBayHeightMm`) with full fabrication BOM (`storageVolumeCm3`, `transportMassMg`). Explicitly distinguishes **Private Track-2 `Infill` (`PRIVATE_R0_SANITIZED_INFILL_PATTERN`)** from **Collaborative Common-Area Interior Design (`COLLABORATIVE_R2_COMMON_AREA_INTERIOR`)**. |
+| **`KigumiSupportAndBarnRaisingMontageV50`** | **Cross-Scenario Montage 1** (`Eta`, `Mu`, `Theta`, `Nu`, `Alpha`, `Beta` $\leftrightarrow$ `Xi` Domain A $\leftrightarrow$ `Pi`, `Kappa`, `Zeta`) | Orchestrates `Scenario Eta` solar-kilned coppice timber ($\le 1{,}200\,\mathrm{bp}$ moisture) + `Scenario Mu` de-nailed salvaged heartwood beams + `Scenario Theta` slaked lime ($\mathrm{Ca(OH)_2}$) and bronze shear pins + `Scenario Nu` mycelial rag-insulation $\to$ `Scenario Alpha` 5-axis CNC *Kigumi* tenon milling (`storageVolumeCm3`, `transportMassMg`) $\to$ `Scenario Beta` electric flatbed delivery $\to$ weekend community barn-raising work-bee (`Scenario Pi`/`Sigma` with `Scenario Kappa` fall-arrest safety interlocks) led by `XiTrack1KigumiSupportAndBarnRaisingNode` $\to$ delivers a multi-century Track-1 structural shell to `Scenario Zeta`, `Delta`, or `Epsilon`. |
+| **`SuburbanFenceUnificationAndTrack2AdaptiveInfillMontageV50`** | **Cross-Scenario Montage 2** (`Zeta`, `Omicron` $\leftrightarrow$ `Xi` Domain B $\leftrightarrow$ `Mu`, `Eta`, `Gamma`, `Theta`, `Nu`, `Delta`, `Phi`) | Orchestrates contiguous suburban households (`Scenario Zeta`/`Omicron`) $\to$ `FenceUnificationAndRetrofitIntent` in `XiTrack2SovereignInfillAndSuburbanRetrofitNode` $\to$ `Scenario Mu` surgical unbuilding of dividing backyard fences + collaborative $R_1/R_2$ common-area courtyard design with `Scenario Eta`/`Gamma` + `Scenario Theta`/`Nu` breathable lime and mycelial attic insulation retrofit (`storageVolumeCm3`, `transportMassMg`) $\to$ zero-telemetry Track-2 $R_0$ demountable interior partition reconfiguration (`track2InteriorInfillTelemetryEnabled == false`) pulling or publishing an **`AnonymizedTrack2InfillPatternV50`** (`OP_SANITIZE_AND_PUBLISH_INFILL_PATTERN`) for `Scenario Delta` newborn cocoons, `Scenario Kappa` study lofts, or `Scenario Phi` elder suites. |
+
+---
+
+## 2. Canonical W3C `SHACL` Shapes & 64-Bit Integer SI Constraints
+
+All payloads ingested by `col-commonsd` for `XiTrack1KigumiSupportAndBarnRaisingNode` and `XiTrack2SovereignInfillAndSuburbanRetrofitNode` are validated against closed W3C `SHACL` shapes (`@vocab: null`, `sh:closed true`):
+
+```turtle
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix col: <https://w3id.org/collective/v1/> .
+
+col:ParametricSupportAndTwoTrackArchitectureShape
+    a sh:NodeShape ;
+    sh:targetClass col:ParametricSupportBuildIntent ;
+    sh:closed true ;
+    sh:property [
+        sh:path col:intentId ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:nodeClass ;
+        sh:in ( "XiTrack1KigumiSupportAndBarnRaisingNode" "XiTrack2SovereignInfillAndSuburbanRetrofitNode" ) ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:habrakenOpenBuildingTrack ;
+        sh:in ( "TRACK_1_COMMUNAL_STRUCTURAL_SUPPORT" "TRACK_2_SOVEREIGN_R0_HOUSEHOLD_INFILL" ) ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:feaSafetyFactorMinBp ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 25000 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:timberMoistureMaxBp ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 400 ;
+        sh:maxInclusive 1200 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:kigumiReversibleNailFreeJoineryVerified ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:motherTreeSanctuaryEncroachmentCount ;
+        sh:datatype xsd:long ;
+        sh:hasValue 0 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:track2InteriorInfillTelemetryEnabled ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue false ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:partitionAcousticAttenuationMinCb ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 5500 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:storageVolumeCm3 ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:transportMassMg ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] .
+
+col:AnonymizedTrack2InfillPatternShape
+    a sh:NodeShape ;
+    sh:targetClass col:AnonymizedTrack2InfillPatternV50 ;
+    sh:closed true ;
+    sh:property [
+        sh:path col:patternId ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:interiorSpaceScope ;
+        sh:in ( "PRIVATE_R0_SANITIZED_INFILL_PATTERN" "COLLABORATIVE_R2_COMMON_AREA_INTERIOR" ) ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:sanitizationOpCode ;
+        sh:hasValue "OP_SANITIZE_AND_PUBLISH_INFILL_PATTERN" ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:r0ResidenceLocationAndIdentityStripped ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:track2InteriorInfillTelemetryEnabled ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue false ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:ergonomicUseCaseCategory ;
+        sh:in (
+            "NEWBORN_POSTPARTUM_COCOON_INFILL"
+            "CHILD_DOUBLE_LOFT_AND_STUDY_NOOK"
+            "ELDER_ZERO_THRESHOLD_ACCESSIBLE_SUITE"
+            "ACOUSTIC_HOME_ATELIER_AND_HEARTH"
+            "COMMUNAL_HEARTH_AND_PORTAL_COMMON_ROOM"
+        ) ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:normalizedBayWidthMm ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1200 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:normalizedBayDepthMm ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1200 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:normalizedBayHeightMm ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 2200 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:storageVolumeCm3 ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:transportMassMg ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] .
+```
+
+### Constitutional Cross-Property `SHACL-SPARQL` Invariants
+1. **Track-1 Structural `FEA` & Timber Cure Gate (`ERR_STRUCTURAL_FEA_BELOW_SAFETY_FACTOR` / `ERR_GREEN_TIMBER_MOISTURE_EXCEEDED`):** No Track-1 structural frame can be released for CNC cutting or barn-raising unless `feaSafetyFactorMinBp >= 25000` ($2.50\times$), `timberMoistureMaxBp <= 1200` ($12.0\%$), `kigumiReversibleNailFreeJoineryVerified == true`, and `motherTreeSanctuaryEncroachmentCount == 0`.
+2. **Track-2 $R_0$ Domestic Non-Interference Invariant (`SCHEMA_VIOLATION_MORALISTIC_OVERREACH`):** `track2InteriorInfillTelemetryEnabled` is permanently locked to `false`; any payload attempting to upload interior $R_0$ room geometries or subject Track-2 interior aesthetics to collective voting is rejected at Layer 6 ingestion.
+3. **Adjoining-Household Unanimity on Fence Removal (`ERR_ADJOINING_BOUNDARY_CONSENT_REQUIRED`):** Any `FenceUnificationAndRetrofitIntent` modifying a shared lot line between contiguous parcels requires cryptographic co-signatures from $100\%$ of directly adjoining households.
+
+---
+
+## 3. Six-Stage Operational Lifecycle of Semantic Intents, Meanings & Ontologies (`OntologyLifecycleIntent`)
+
+To complement the static algebraic proofs in the Layer 6 Companion Volume ([doc/book_layer6/chapters/02_uniform_semantic_foundation.tex](../../../../doc/book_layer6/chapters/02_uniform_semantic_foundation.tex)), Scenario Xi executes the **6-Stage Operational Ontology Lifecycle**:
+
+```mermaid
+flowchart LR
+    S1["Stage 1: Vernacular Emergence in G_dialect^(k)\n(e.g. 'sambladura rabo-de-andorinha em Peroba-Rosa', 'taipa estabilizada com cal', 'abertura de quintais')"]
+    S2["Stage 2: Edge SI Localization Functor & QUDT/SHACL Binding\n(mm, cm3, mg, mK, mW, Pa, cB, bp; storageVolumeCm3 & transportMassMg)"]
+    S3["Stage 3: @vocab:null, Zero-Float, RDFC-1.0 & 10,000-Tick Oasis Canary\n(3-Tier L4 Cascade stress test with seismic load spike & salvaged beam dimension variance)"]
+    S4["Stage 4: Working-Group Ratification V_i(t) = 1 + R_i(t)\n& Offline Context_CID Pinning in Three Sovereign Libraries"]
+    S5["Stage 5: Downward Compilation, Dormant Equilibrium (TeX Asymptote)\n& Upward Substrate Drift Semantic Diff Decompilation"]
+    S6["Stage 6: Stigmergic Thermodynamic Ranking\n& Non-Breaking @context Aliasing"]
+    S1 --> S2 --> S3 --> S4 --> S5 --> S6
+```
+
+1. **Stage 1 — Vernacular Emergence in the Local Dialect Graph ($G_{\mathrm{dialect}}^{(k)}$):** Timber framers, earth masons, and structural engineers coin local vernacular terms—such as *"sambladura mão-de-amigo com cavilha de Ipê"* (keyed scarf joint with Ipê peg), *"parede de BTC com cal de concha"* (compressed earth block wall with shell/limestone slaked lime), or *"corredor agroflorestal de fundos de lote"* (unified backyard food-forest corridor)—inside their node's local dialect graph.
+2. **Stage 2 — Edge SI Localization Functor & QUDT 64-Bit Integer SI / W3C `SHACL` Binding:** The Layer 6 Edge SI Localization Functor maps legacy construction units (inches, board-feet, PSI, R-value floats, dBA floats, `%` moisture) into canonical 64-bit integer SI properties (`feaSafetyFactorMinBp` in `bp`, `timberMoistureMaxBp` in `bp`, `partitionAcousticAttenuationMinCb` in `cB`, `storageVolumeCm3`, `transportMassMg`).
+3. **Stage 3 — `@vocab: null` Closure, Zero-Float Proof, `RDFC-1.0` Isomorphism & 10,000-Tick Oasis Canary:** Candidate schemas undergo deterministic `RDFC-1.0` canonicalization (`floats == []`) and a **10,000-tick Oasis (`Layer 1b`, `0x01`) simulation** testing the **3-Tier Layer 4 BPMN Cascade** against simulated wind/seismic gust spikes, salvaged beam cross-section variations (`192x195 mm` vs. `200x200 mm`), and Enveloping Node acoustic bleed tests.
+4. **Stage 4 — Working-Group Ratification under $V_i(t) = 1 + R_i(t)$ & Offline `Context_CID` Pinning:** The bioregional open-building, timber-framing, and bioclimatic architecture working group ratifies the schema under $V_i(t) = 1 + R_i(t)$ (enforcing $N_s > R_i(t) + 2$), pinning the immutable `Context_CID` across all **Three Sovereign Libraries** for 100% offline verification.
+5. **Stage 5 — Downward Compilation, Dormant Equilibrium ("The $\TeX$ Asymptote") & Upward Substrate Drift Decompilation:** Ratified ontologies compile downward into Layer 4 BPMN CNC/barn-raising guards, Layer 3 $\lambda_{\mathrm{ERC}}$ embodied-carbon equations, and Layer 2 hoist/anemometer safety cutoffs. Once stable, the ontology enters **Dormant Equilibrium ("The $\TeX$ Asymptote")** with zero governance overhead until physical **Substrate Drift** (e.g., a new regional bamboo-laminated structural beam or geopolymer pozzolan mix requiring updated integer `FEA` shear moduli) triggers an upward **Semantic Diff Proposal** decompiled back into Layer 6.
+6. **Stage 6 — Stigmergic Thermodynamic Ranking & Non-Breaking `@context` Aliasing:** *Kigumi* joint templates and wall assemblies that maximize acoustic/thermal isolation (`cB`, `mK`), speed of weekend barn-raising assembly, and zero-waste deconstructability rise stigmergically in the Sovereign Library catalog, while legacy property names remain permanently resolvable via non-breaking `@context` aliases.

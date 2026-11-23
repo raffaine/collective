@@ -1,0 +1,87 @@
+# Módulo 05: Fluxos BPMN 2.0 Executáveis, Cascata L4 de 3 Níveis & Montagens Trans-Cenários — Cenário Ksi (`SCN-XI-ARCH`)
+
+* **Cenário:** Cenário Ksi — Edificação Aberta Paramétrica em Duas Vias & Mutirão *Kigumi* (`SCN-XI-ARCH`)
+* **Índice Detalhado Mestre:** [./README.md](./README.md)
+* **Espelho em Inglês:** [../../detailed/05_bpmn_workflows.md](../../detailed/05_bpmn_workflows.md)
+
+---
+
+## 1. Fluxo Operacional dos Domínios A & B e Máquina de Estado de Separação em Duas Vias de Habraken
+
+O diagrama abaixo especifica a execução acoplada do **Domínio A (`XiTrack1KigumiSupportAndBarnRaisingNode`)** e do **Domínio B (`XiTrack2SovereignInfillAndSuburbanRetrofitNode`)**, impondo `FEA` inteiro $\ge 25.000\,\mathrm{bp}$, umidade da madeira $\le 1.200\,\mathrm{bp}$ e a fronteira rígida de zero telemetria na Via 2 ($R_0$):
+
+```mermaid
+stateDiagram-v2
+    [*] --> ArchitecturalIntentClassification
+    state "Domínio A: XiTrack1KigumiSupportAndBarnRaisingNode (Via 1 Suporte)" as DomainA {
+        ArchitecturalIntentClassification: Classifica Requisição: Via-1 Suporte Estrutural vs. Via-2 Recheio R0
+        FeaAndMoistureGate: Executa Solucionador FEA Inteiro 64-Bit (Fator de Segurança >= 25.000 bp)\nVerifica Umidade da Madeira <= 1.200 bp & Invasão de Árvore-Mãe == 0
+        CncKigumiMilling: Usina Espigas Kigumi Reversíveis Sem Pregos & Algarismos Romanos no Cenário Alfa\n(Calcula storageVolumeCm3 & transportMassMg)
+        ChoreographedBarnRaising: Mutirão Comunitário de Fim de Semana (Cenário Pi/Sigma + Capa NR-35)\nApiloa Paredes Respiráveis de Cânhamo-Cal / BTC + Certifica Isolamento Acústico >= 5.500 cB
+        ArchitecturalIntentClassification --> FeaAndMoistureGate: Via 1 (Esqueleto Estrutural Comunitário)
+        FeaAndMoistureGate --> CncKigumiMilling: FEA >= 25.000 bp & Umidade <= 1.200 bp
+        CncKigumiMilling --> ChoreographedBarnRaising
+    }
+
+    state "Domínio B: XiTrack2SovereignInfillAndSuburbanRetrofitNode (Via 2 Recheio & Retrofit)" as DomainB {
+        SuburbanFenceUnification: Unificação Voluntária de Quintais de Fase 1 (FenceUnificationAndRetrofitIntent)\nVerifica 100% Assinaturas Confrontantes -> Desconstrução de Muros pelo Cenário Mi\n+ Vedação Blower-Door & Plantio de Pátio Agroflorestal (storageVolumeCm3, transportMassMg)
+        Track2ZeroTelemetryInfill: Reconfiguração Estritamente Local de Divisórias & Armários R0\n(track2InteriorInfillTelemetryEnabled == false — Zero Upload no Grafo)\nVerifica Apenas Desobstrução de Saída de Incêndio e Registro da Prumada
+        ArchitecturalIntentClassification --> SuburbanFenceUnification: Unificação de Divisas Fase 1
+        ArchitecturalIntentClassification --> Track2ZeroTelemetryInfill: Via 2 (Interior Doméstico R0)
+        SuburbanFenceUnification --> Track2ZeroTelemetryInfill
+    }
+```
+
+---
+
+## 2. Cascata de Adaptação BPMN de Três Níveis da Camada 4 (Verificada em 10.000 Ticks no Oasis)
+
+Quando ocorrem restrições de recursos ou variações físicas durante a execução no `XiTrack1KigumiSupportAndBarnRaisingNode` ou no `XiTrack2SovereignInfillAndSuburbanRetrofitNode`, o `col-curationd` aplica a **Cascata de Adaptação BPMN de 3 Níveis da Camada 4**:
+
+| Nível da Cascata | Condição de Gatilho no Cenário Ksi | Comportamento Determinístico de Adaptação na Camada 4 |
+| :--- | :--- | :--- |
+| **Nível 1: Escalonamento Automático de Parâmetros SI** | Seção transversal de viga de Peroba-Rosa resgatada pelo `Cenário Mi` varia levemente da bitola nominal (`194x196 mm` vs. `200x200 mm`), ou pressão admissível do solo varia em $\pm 10\%$. | Reescalona automaticamente os rebaixos paramétricos dos ombros da fura/espiga *Kigumi* (`mm`) no percurso CNC de 5 eixos e amplia a área das sapatas de pedra (`mm2`) preservando `feaSafetyFactorMinBp >= 25000`. |
+| **Nível 2: Substituição Governada de Macro-Subprocesso** | Lote de madeira de talhadia ainda está com `1.350 bp` ($13{,}5\%$) de umidade na estufa solar, ou rajadas de vento diurno excedem `12.000 mm/s` ($12\,\mathrm{m/s}$) durante o içamento de um mutirão. | Substitui por macro-subprocesso BPMN pré-ratificado: (a) substitui a lista de materiais estruturais por vigas centenárias de Peroba-Rosa já curadas do estoque do `Cenário Mi` (`<= 1.100 bp` de umidade, `storageVolumeCm3`, `transportMassMg`); (b) pausa o içamento aéreo de vigas e desloca a equipe do mutirão para o apiloamento de cânhamo-cal e assentamento de blocos `BTC` no nível do solo até o vento amainar. |
+| **Nível 3: Bloqueio Rígido Constitucional de Restrição Verdadeira** | Tentativa de erguer estrutura da Via 1 com `feaSafetyFactorMinBp < 25000`, madeira verde `> 1.200 bp`, invasão de Santuário de Árvore-Mãe, ou ativar telemetria interna da Via 2 (`SCHEMA_VIOLATION_MORALISTIC_OVERREACH`). | **Bloqueio rígido imediato.** A geração de código G do CNC e a compilação de alvará são abortadas; os soquetes de rede da Via 2 permanecem fisicamente desconectados. |
+
+---
+
+## 3. Orquestrações BPMN das Montagens Trans-Cenários
+
+### 3.1 Montagem 1: `KigumiSupportAndBarnRaisingMontageV50` (Madeira Resgatada/Talhadia do Domínio A $\to$ CNC *Kigumi* $\to$ Mutirão de Fim de Semana)
+
+```mermaid
+flowchart TD
+    TimberAndLime["Madeira de Talhadia Seca em Estufa Solar do Cenário Eta (<= 1.200 bp Umidade)\n+ Vigas Centenárias de Peroba-Rosa Despregadas & Sapatas de Pedra do Cenário Mi\n+ Cal Hidratada Ca(OH)2 & Pinos de Bronze do Cenário Teta + Painéis de Micélio do Cenário Ni"]
+    AlphaCnc["Cenário Alfa (alpha_fabrication)\nUsinagem CNC de 5 Eixos dos Encaixes Reversíveis Kigumi + Algarismos Romanos Entalhados\n(storageVolumeCm3, transportMassMg)"]
+    BetaDelivery["Cenário Beta (beta_transit)\nEntrega em Caminhão Elétrico Prancha até o Canteiro"]
+    XiBarnRaising["Cenário Ksi Domínio A (XiTrack1KigumiSupportAndBarnRaisingNode)\nFEA Inteiro >= 25.000 bp + Mutirão de Fim de Semana (Cenário Pi/Sigma + Segurança NR-35 Capa)\n+ Certificação de Divisórias do Nó Envolvente (>= 5.500 cB Isolamento Acústico)"]
+    ZetaShell["Cenário Zeta (Moradia TTC/CLT), Cenário Delta (Ciranda) & Cenário Épsilon (Café-Portal)\nEntrega do Esqueleto Estrutural Multissecular Reversível da Via 1"]
+
+    TimberAndLime --> AlphaCnc --> BetaDelivery --> XiBarnRaising --> ZetaShell
+```
+
+### 3.2 Montagem 2: `SuburbanFenceUnificationAndTrack2AdaptiveInfillMontageV50` (Abertura de Quintais de Fase 1, Design Colaborativo de Áreas Comuns & Compartilhamento Anonimizado de Design de Interiores Via-2 em $R_0$)
+
+```mermaid
+flowchart TD
+    AdjoiningLots["Domicílios Vizinhos Contíguos (Cenário Zeta / Cenário Ômicron)\n100% Co-Assinatura Unânime das Famílias Confrontantes no FenceUnificationAndRetrofitIntent"]
+    MuFenceRemoval["Cenário Mi (mu_extraction)\nDesconstrução Cirúrgica dos Muros e Cercas Divisórias de Quintal (storageVolumeCm3, transportMassMg)"]
+    CourtyardAndRetrofit["Design Colaborativo de Áreas Comuns R1/R2 & Pátio Agroflorestal Sombreado (Cenários Eta/Gama/Delta)\n+ Vedação Blower-Door no Cenário Ksi Domínio B & Isolamento de Forro com Cal/Micélio (Teta/Ni)"]
+    Track2Infill["Cenário Ksi Domínio B (XiTrack2SovereignInfillAndSuburbanRetrofitNode)\nReconfiguração Estritamente Local das Divisórias Desmontáveis da Via 2 (track2InteriorInfillTelemetryEnabled = false)\nAdapta Cômodos para Casulo Pós-Parto (Cenário Delta), Mezanino de Estudos (Capa) ou Suíte de Idosos (Cenário Fi)"]
+    AnonymizedShare["Publicação Voluntária OP_SANITIZE_AND_PUBLISH_INFILL_PATTERN (AnonymizedTrack2InfillPatternV50)\nRemove 100% da Identidade Familiar & Localização do Lote (r0ResidenceLocationAndIdentityStripped = true)\nProjeta Design Funcional de Interiores & BOM Alfa/Ni sobre Vão Abstrato Normalizado da Via 1"]
+
+    AdjoiningLots --> MuFenceRemoval --> CourtyardAndRetrofit --> Track2Infill --> AnonymizedShare
+```
+
+---
+
+## 4. Fluxo BPMN do Ciclo de Vida Autopoiético do Nó (`NodeGenesisIntent` $\to$ `NodeEvolutionIntent` $\to$ `NodeDecommissionIntent`)
+
+```mermaid
+flowchart LR
+    G["NodeGenesisIntent\nVia A: LOCAL_MESH_SEED (Três Bibliotecas Soberanas)\nVia B: LEGACY_BEACON_BOOTSTRAP (Coop. de Carpintaria/ATHIS HTML5 -> Aparelho DIN)\n+ Via 4 R0_GUEST Santuário de Reparo Emergencial de Telhado & Vistoria de Salubridade desde o Tick 0"]
+    E["NodeEvolutionIntent\nEscala (Delta N_s, Delta N_p) + Adequação em 5 Pilares F_node em [0, 10.000 bp]\n+ Estágio I -> II -> III Liberação Zero-Stat (Canário de 10.000 Ticks no Oasis)"]
+    D["NodeDecommissionIntent (Terminação Limpa em 6 Portões)\n1. Desmonte Reversível Kigumi (0 Entulho) | 2. Auditoria de 0 Plantas Via-2\n3. Doação de Vigas/BTC | 4. FEA/ART/RRT & Exportação BBS+ | 5. L3=0 & Fronteira | 6. KMS <100ms"]
+    G --> E --> D
+```
