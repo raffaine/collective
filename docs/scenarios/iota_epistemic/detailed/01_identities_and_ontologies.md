@@ -1,0 +1,137 @@
+# Module 01: Identities, Ontologies & Operational Ontology Lifecycle — Scenario Iota (`SCN-IOTA-EPISTEMIC`)
+
+* **Scenario:** Scenario Iota — Epistemic Open Science, Metrology Replication & Alexandria Commons (`SCN-IOTA-EPISTEMIC`)
+* **Master Detailed Index:** [./README.md](./README.md)
+* **Portuguese Mirror:** [../bra/detailed/01_identities_and_ontologies.md](../bra/detailed/01_identities_and_ontologies.md)
+
+---
+
+## 1. Dual-Domain Sovereign Node Identities & Pathway 4 Sanctuary Passes
+
+Scenario Iota separates vibration-isolated metrology calibration, pre-registered wet-lab experiments, and $N \ge 3$ multi-node ontological parameter canonization from the offline content-addressed Alexandria Mesh Library, $R_0$-private Socratic Inquiry Circles, and the 300-year rag-paper bookbindery using two distinct sovereign Layer 6 node classes over `col-commonsd`:
+
+| Ontological Class / Identity | Domain & Ring Scope | Core Constitutional & Physical Responsibilities |
+| :--- | :--- | :--- |
+| **`IotaEpistemicMetrologyAndReplicationNode`** | **Domain A** (`R1_STEWARD` .. `R5_PLANETARY`) | Operates the vibration-isolated metrology reference vault (`instrumentCalibrationDriftMaxBp <= 50` / $0.5\%$ drift gate cascaded from primary NIST/INMETRO standards), pre-registered epistemic lab notebooks (`EpistemicResearchAndCurriculumIntent`), $N \ge 3$ multi-node replication verification (`ReplicationDatasetAttestation`, `independentReplicationNodeCountN >= 3`) with $100\%$ equal prominence for null and negative results (`nullResultPublicationParityVerified == true`), self-calibrating ontological updates (`OntologicalParameterCalibrationProposal`) across the **Three Sovereign Libraries**, and the **Hard Biosafety & Dual-Use Protocol of Refusal**. |
+| **`IotaAlexandriaCommonsAndRagBinderyNode`** | **Domain B** (`R0_SELF` .. `R4_BIOREGION`) | Maintains the offline content-addressed **Alexandria Commons** (`IPFS`/`IPLD` shards synced via `Scenario Beta` fiber and DTN cargo-trike NVMe sneakernet), local open-weight Socratic tutor with $R_0$ query privacy (`studentQueryR0PrivateVerified == true`), grade-free multi-age Inquiry Circles (`Scenario Delta` $\to$ `Iota` $\to$ `Kappa` $\to$ `Phi` paired with 3D `Oasis` physics sandboxes), and the **300-Year Archival Rag-Paper Mill & Smyth-Sewn Bookbindery** (`AlexandriaArchivalPrintIntent`, pulping `Scenario Nu` end-of-life linen/cotton rags with `Scenario Theta` alkaline lime at `[7500, 8500] mpH`). |
+| **`AnonymousAlexandriaAndMetrologySanctuaryPassV50`** | **Pathway 4 Sanctuary** (`R0_GUEST`, zero-surveillance) | Grants walk-in neighbors, students, independent farmers, and teachers immediate anonymous access from tick zero to: (a) full reading and rag-paper printing access to the offline Alexandria library with zero paywalls, (b) 10-minute calibration of personal pH meters, thermometers, and scales against $\le 50\,\mathrm{bp}$ secondary working standards, and (c) citizen-science water and soil testing (`AnonymousAppetiteLeaseV50`, `CCI-2`). |
+| **`MetrologyStandardAndArchivalBookStockLotV50`** | **Physical Stock Lot** (`R1` .. `R4`) | Tracks every calibrated secondary working standard set (mass weights, PT100 reference probes, buffer solutions), `Scenario Theta` borosilicate 3.3 labware crate, 300-year acid-free rag-paper ream, bound archival manual lot, and DTN sneakernet NVMe cartridge with explicit 64-bit integer **`storageVolumeCm3`**, **`transportMassMg`**, and **`instrumentCalibrationDriftMaxBp`**. |
+| **`MultiNodeReplicationToOntologyCalibrationMontageV50`** | **Cross-Scenario Montage 1** (`Eta`, `Gamma`, `Theta`, `Chi` $\leftrightarrow$ `Iota` Domain A $\leftrightarrow$ `Epsilon`, `Zero`, `Omega`) | Orchestrates pre-registered empirical trials across `Eta`/`Gamma`/`Theta`/`Chi` $\to$ $\le 50\,\mathrm{bp}$ metrology calibration gate in `IotaEpistemicMetrologyAndReplicationNode` $\to$ $N \ge 3$ independent node replication and `Scenario Epsilon` liquid-cooled compute simulation (`storageVolumeCm3`, `transportMassMg`) $\to$ updates the **Three Sovereign Libraries** (`OntologicalParameterCalibrationProposal`) and broadcasts timestamped **Defensive Prior Art** (`Planetary Lighthouse` / `INPI`). |
+| **`AlexandriaRagPaperBinderyAndInquiryMontageV50`** | **Cross-Scenario Montage 2** (`Nu`, `Theta`, `Eta` $\leftrightarrow$ `Iota` Domain B $\leftrightarrow$ `Beta`, `Delta`, `Kappa`, `Lambda`, `Phi`) | Orchestrates end-of-life natural linen/cotton rags from `Scenario Nu` + alkaline lime buffer from `Scenario Theta` + rosin sizing from `Scenario Eta` $\to$ Hollander rag pulping, vegetable-ink printing, and Smyth-sewn bookbinding in `IotaAlexandriaCommonsAndRagBinderyNode` (`storageVolumeCm3`, `transportMassMg`) $\to$ distributes 300-year physical field manuals, `Scenario Lambda` musical scores, and `IPFS`/`IPLD` NVMe sneakernet drives via `Scenario Beta` to multi-age Inquiry Circles (`Delta` $\to$ `Iota` $\to$ `Kappa` $\to$ `Phi`). |
+
+---
+
+## 2. Canonical W3C `SHACL` Shapes & 64-Bit Integer SI Constraints
+
+All payloads ingested by `col-commonsd` for `IotaEpistemicMetrologyAndReplicationNode` and `IotaAlexandriaCommonsAndRagBinderyNode` are validated against closed W3C `SHACL` shapes (`@vocab: null`, `sh:closed true`):
+
+```turtle
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix col: <https://w3id.org/collective/v1/> .
+
+col:EpistemicReplicationAndAlexandriaShape
+    a sh:NodeShape ;
+    sh:targetClass col:OntologicalParameterCalibrationProposal ;
+    sh:closed true ;
+    sh:property [
+        sh:path col:intentId ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:nodeClass ;
+        sh:in ( "IotaEpistemicMetrologyAndReplicationNode" "IotaAlexandriaCommonsAndRagBinderyNode" ) ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:preRegisteredHypothesisHash ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:instrumentCalibrationDriftMaxBp ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 0 ;
+        sh:maxInclusive 50 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:independentReplicationNodeCountN ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 3 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:nullResultPublicationParityVerified ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:dualUsePathogenOrWeaponVetoActive ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:studentQueryR0PrivateVerified ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:archivalPaperLongevityMinYears ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 300 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:paperPhMpH ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 7500 ;
+        sh:maxInclusive 8500 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:storageVolumeCm3 ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:transportMassMg ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] .
+```
+
+### Constitutional Cross-Property `SHACL-SPARQL` Invariants
+1. **$\le 50\,\mathrm{bp}$ Metrology Calibration Gate (`ERR_METROLOGY_DRIFT_EXCEEDS_50BP`):** Any `ReplicationDatasetAttestation` or `OntologicalParameterCalibrationProposal` with `instrumentCalibrationDriftMaxBp > 50` ($> 0.5\%$ drift) is rejected at Layer 6 ingestion and spawns an automated calibration job.
+2. **$N \ge 3$ Replication & 100% Null-Result Parity (`ERR_INSUFFICIENT_REPLICATION_NODES`):** Shared ontological constants in the **Three Sovereign Libraries** cannot be updated unless `independentReplicationNodeCountN >= 3` and `nullResultPublicationParityVerified == true`.
+3. **Hard Biosafety & Dual-Use Protocol of Refusal (`ERR_DUAL_USE_BIOSAFETY_VETO`):** Any protocol where `dualUsePathogenOrWeaponVetoActive == false` (gain-of-function pathogens, ecological gene drives, weaponizable chemistry) is permanently blocked in hardware and `SHACL`.
+
+---
+
+## 3. Six-Stage Operational Lifecycle of Semantic Intents, Meanings & Ontologies (`OntologyLifecycleIntent`)
+
+Scenario Iota is the **federation's custodial anchor** for the 6-stage operational ontology lifecycle that complements the static mathematical proofs in the Layer 6 Companion Volume ([doc/book_layer6/chapters/02_uniform_semantic_foundation.tex](../../../../doc/book_layer6/chapters/02_uniform_semantic_foundation.tex)):
+
+```mermaid
+flowchart LR
+    S1["Stage 1: Vernacular Emergence in G_dialect^(k)\n(e.g. 'ensaio de Terra Preta replicado', 'papel de trapo 300 anos', 'resultado nulo canonizado')"]
+    S2["Stage 2: Edge SI Localization Functor & QUDT/SHACL Binding\n(mK, mpH, mg, mm, cm3, ms, bp <= 50; storageVolumeCm3 & transportMassMg)"]
+    S3["Stage 3: @vocab:null, Zero-Float, RDFC-1.0 & 10,000-Tick Oasis Canary\n(3-Tier L4 Cascade stress test with 65bp sensor drift & N=3 null replication)"]
+    S4["Stage 4: Working-Group Ratification V_i(t) = 1 + R_i(t)\n& Offline Context_CID Pinning in Three Sovereign Libraries"]
+    S5["Stage 5: Downward Compilation, Dormant Equilibrium (TeX Asymptote)\n& Upward Substrate Drift Semantic Diff Decompilation"]
+    S6["Stage 6: Stigmergic Thermodynamic Ranking\n& Non-Breaking @context Aliasing"]
+    S1 --> S2 --> S3 --> S4 --> S5 --> S6
+```
+
+1. **Stage 1 — Vernacular Emergence in the Local Dialect Graph ($G_{\mathrm{dialect}}^{(k)}$):** Citizen scientists, inquiry facilitators, and bookbinders coin local vernacular terms—such as *"ensaio pareado de biocarvão com resultado nulo"* (paired biochar trial with null result), *"padrão secundário RBC de pH"* (RBC secondary pH working standard), or *"caderno costurado em papel de trapo de linho"* (Smyth-sewn linen-rag field notebook)—inside their node's local dialect graph.
+2. **Stage 2 — Edge SI Localization Functor & QUDT 64-Bit Integer SI / W3C `SHACL` Binding:** Maps legacy scientific units (floating-point p-values, `%` error floats, pH floats, gsm paper weights) into canonical 64-bit integer SI properties (`instrumentCalibrationDriftMaxBp` in `bp`, `replicationPValueBp` in `bp`, `paperPhMpH` in `mpH`, `storageVolumeCm3`, `transportMassMg`).
+3. **Stage 3 — `@vocab: null` Closure, Zero-Float Proof, `RDFC-1.0` Isomorphism & 10,000-Tick Oasis Canary:** Candidate schemas undergo deterministic `RDFC-1.0` canonicalization (`floats == []`) and a **10,000-tick Oasis (`Layer 1b`, `0x01`) simulation** testing the **3-Tier Layer 4 BPMN Cascade** against simulated `65 bp` spectrometer calibration drift and $N = 3$ negative-result replication cohorts.
+4. **Stage 4 — Working-Group Ratification under $V_i(t) = 1 + R_i(t)$ & Offline `Context_CID` Pinning:** The bioregional Epistemic & Metrology Guild ratifies the schema under $V_i(t) = 1 + R_i(t)$ (enforcing $N_s > R_i(t) + 2$), pinning the immutable `Context_CID` across all **Three Sovereign Libraries** for 100% offline verification.
+5. **Stage 5 — Downward Compilation, Dormant Equilibrium ("The $\TeX$ Asymptote") & Upward Substrate Drift Decompilation:** Ratified ontologies compile downward into Layer 4 BPMN guards and Layer 3 $\lambda_{\mathrm{ERC}}$ constants. Mature physical and mathematical ontologies enter **Dormant Equilibrium ("The $\TeX$ Asymptote")**—remaining 100% protected by the $B=1$ civic floor even after decades of zero edits ($\dot{r}_i(\tau) \to 0$)—until empirical **Substrate Drift** ($N \ge 3$ nodes measuring a shifted microclimatic or material constant) triggers an upward **Semantic Diff Proposal** decompiled back into Layer 6.
+6. **Stage 6 — Stigmergic Thermodynamic Ranking & Non-Breaking `@context` Aliasing:** Replicated protocols and datasets (both positive and null) rise stigmergically in the Alexandria catalog based on empirical replication count and thermodynamic savings, while legacy property names remain permanently resolvable via non-breaking `@context` aliases.

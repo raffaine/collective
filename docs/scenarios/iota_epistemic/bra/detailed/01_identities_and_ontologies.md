@@ -1,0 +1,137 @@
+# Módulo 01: Identidades, Ontologias & Ciclo de Vida Operacional de Ontologias — Cenário Iota (`SCN-IOTA-EPISTEMIC`)
+
+* **Cenário:** Cenário Iota — Ciência Aberta Epistêmica, Replicação Metrológica $N \ge 3$ & Biblioteca de Alexandria (`SCN-IOTA-EPISTEMIC`)
+* **Índice Detalhado Mestre:** [./README.md](./README.md)
+* **Espelho em Inglês:** [../../detailed/01_identities_and_ontologies.md](../../detailed/01_identities_and_ontologies.md)
+
+---
+
+## 1. Identidades Soberanas de Nó de Domínio Duplo & Passes de Santuário da Via 4
+
+O Cenário Iota separa a calibração metrológica isolada de vibração, os experimentos pré-registrados de laboratório e a canonização ontológica multi-nó ($N \ge 3$) da Biblioteca de Alexandria Offline em malha, dos Círculos de Investigação Socrática privados em $R_0$ e da encadernadora em papel de trapo de 300 anos utilizando duas classes distintas de nós soberanos na Camada 6 sobre o `col-commonsd`:
+
+| Classe Ontológica / Identidade | Domínio & Escopo de Anel | Responsabilidades Constitucionais & Físicas Centrais |
+| :--- | :--- | :--- |
+| **`IotaEpistemicMetrologyAndReplicationNode`** | **Domínio A** (`R1_STEWARD` .. `R5_PLANETARY`) | Opera o cofre de referência metrológica isolado de vibração (`instrumentCalibrationDriftMaxBp <= 50` / trava de $0{,}5\%$ de deriva em cascata a partir de padrões primários `INMETRO`/`RBC`/NIST), cadernos de laboratório pré-registrados (`EpistemicResearchAndCurriculumIntent`), verificação de replicação multi-nó $N \ge 3$ (`ReplicationDatasetAttestation`, `independentReplicationNodeCountN >= 3`) com $100\%$ de paridade para resultados nulos e negativos (`nullResultPublicationParityVerified == true`), atualizações ontológicas autocalibráveis (`OntologicalParameterCalibrationProposal`) nas **Três Bibliotecas Soberanas**, e o **Protocolo Duro de Recusa em Biossegurança & Uso Dual**. |
+| **`IotaAlexandriaCommonsAndRagBinderyNode`** | **Domínio B** (`R0_SELF` .. `R4_BIOREGION`) | Mantém a **Biblioteca de Alexandria Offline** endereçada por conteúdo (blocos `IPFS`/`IPLD` sincronizados via fibra do `Cenário Beta` e *sneakernet* NVMe em triciclos de carga), tutor socrático local de pesos abertos com privacidade $R_0$ (`studentQueryR0PrivateVerified == true`), Círculos de Investigação Multi-Idades sem notas punitivas (`Cenário Delta` $\to$ `Iota` $\to$ `Capa` $\to$ `Fi` aliados aos sandboxes físicos 3D do `Oasis`), e o **Moinho de Papel de Trapo Livre de Ácido de 300 Anos & Encadernadora Costurada** (`AlexandriaArchivalPrintIntent`, desfibrando trapos naturais do `Cenário Ni` com cal alcalina do `Cenário Teta` entre `[7500, 8500] mpH`). |
+| **`AnonymousAlexandriaAndMetrologySanctuaryPassV50`** | **Santuário da Via 4** (`R0_GUEST`, zero vigilância) | Concede a vizinhos externos, estudantes, agricultores familiares e professores acesso anônimo imediato desde o tick zero a: (a) leitura integral e impressão em papel de trapo na Biblioteca de Alexandria offline com zero paywalls, (b) aferição gratuita em 10 minutos de pHmetros, termômetros e balanças pessoais frente aos padrões secundários $\le 50\,\mathrm{bp}$, e (c) ensaios cidadãos de água e solo (`AnonymousAppetiteLeaseV50`, `CCI-2`). |
+| **`MetrologyStandardAndArchivalBookStockLotV50`** | **Lote Físico de Estoque** (`R1` .. `R4`) | Rastreia cada jogo de padrões secundários de trabalho (massas-padrão, sondas PT100 de referência, soluções-tampão), engradado de vidraria borossilicato 3.3 do `Cenário Teta`, resma de papel de trapo de 300 anos, lote de manuais encadernados e cartucho NVMe *sneakernet* DTN no Livro-Contábil com inteiros explícitos de 64 bits **`storageVolumeCm3`**, **`transportMassMg`** e **`instrumentCalibrationDriftMaxBp`**. |
+| **`MultiNodeReplicationToOntologyCalibrationMontageV50`** | **Montagem Trans-Cenários 1** (`Eta`, `Gama`, `Teta`, `Qui` $\leftrightarrow$ `Iota` Domínio A $\leftrightarrow$ `Épsilon`, `Zero`, `Ômega`) | Orquestra ensaios empíricos pré-registrados entre `Eta`/`Gama`/`Teta`/`Qui` $\to$ trava de calibração metrológica $\le 50\,\mathrm{bp}$ no `IotaEpistemicMetrologyAndReplicationNode` $\to$ replicação em $N \ge 3$ nós independentes e simulação nos racks refrigerados a líquido do `Cenário Épsilon` (`storageVolumeCm3`, `transportMassMg`) $\to$ atualiza as **Três Bibliotecas Soberanas** (`OntologicalParameterCalibrationProposal`) e publica **Estado da Técnica (*Prior Art*) Defensivo** (`Farol Planetário` / `INPI`). |
+| **`AlexandriaRagPaperBinderyAndInquiryMontageV50`** | **Montagem Trans-Cenários 2** (`Ni`, `Teta`, `Eta` $\leftrightarrow$ `Iota` Domínio B $\leftrightarrow$ `Beta`, `Delta`, `Capa`, `Lambda`, `Fi`) | Orquestra trapos naturais de linho e algodão em fim de vida do `Cenário Ni` + reserva alcalina de cal do `Cenário Teta` + colagem de breu do `Cenário Eta` $\to$ desfibração em pila holandesa, impressão com tinta vegetal e encadernação costurada no `IotaAlexandriaCommonsAndRagBinderyNode` (`storageVolumeCm3`, `transportMassMg`) $\to$ distribui manuais físicos de 300 anos, partituras do `Cenário Lambda` e drives NVMe *sneakernet* `IPFS`/`IPLD` via `Cenário Beta` para os Círculos de Investigação Multi-Idades (`Delta` $\to$ `Iota` $\to$ `Capa` $\to$ `Fi`). |
+
+---
+
+## 2. Formas Canônicas W3C `SHACL` & Restrições Inteiras SI de 64 Bits
+
+Todas as cargas ingeridas pelo `col-commonsd` para `IotaEpistemicMetrologyAndReplicationNode` e `IotaAlexandriaCommonsAndRagBinderyNode` são validadas contra formas W3C `SHACL` fechadas (`@vocab: null`, `sh:closed true`):
+
+```turtle
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix col: <https://w3id.org/collective/v1/> .
+
+col:EpistemicReplicationAndAlexandriaShape
+    a sh:NodeShape ;
+    sh:targetClass col:OntologicalParameterCalibrationProposal ;
+    sh:closed true ;
+    sh:property [
+        sh:path col:intentId ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:nodeClass ;
+        sh:in ( "IotaEpistemicMetrologyAndReplicationNode" "IotaAlexandriaCommonsAndRagBinderyNode" ) ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:preRegisteredHypothesisHash ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:instrumentCalibrationDriftMaxBp ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 0 ;
+        sh:maxInclusive 50 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:independentReplicationNodeCountN ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 3 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:nullResultPublicationParityVerified ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:dualUsePathogenOrWeaponVetoActive ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:studentQueryR0PrivateVerified ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:archivalPaperLongevityMinYears ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 300 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:paperPhMpH ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 7500 ;
+        sh:maxInclusive 8500 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:storageVolumeCm3 ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:transportMassMg ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] .
+```
+
+### Invariantes Constitucionais Entre Propriedades (`SHACL-SPARQL`)
+1. **Trava de Calibração Metrológica $\le 50\,\mathrm{bp}$ (`ERR_METROLOGY_DRIFT_EXCEEDS_50BP`):** Qualquer `ReplicationDatasetAttestation` ou `OntologicalParameterCalibrationProposal` com `instrumentCalibrationDriftMaxBp > 50` ($> 0{,}5\%$ de deriva) é rejeitado na ingestão da Camada 6 e dispara uma ordem automática de aferição.
+2. **Replicação $N \ge 3$ & 100% de Paridade para Resultados Nulos (`ERR_INSUFFICIENT_REPLICATION_NODES`):** Constantes ontológicas compartilhadas nas **Três Bibliotecas Soberanas** não podem ser atualizadas a menos que `independentReplicationNodeCountN >= 3` e `nullResultPublicationParityVerified == true`.
+3. **Protocolo Duro de Recusa em Biossegurança & Uso Dual (`ERR_DUAL_USE_BIOSAFETY_VETO`):** Qualquer protocolo em que `dualUsePathogenOrWeaponVetoActive == false` (ganho de função em patógenos, *gene drives* ecológicos, química bélica) é permanentemente bloqueado em hardware e no `SHACL`.
+
+---
+
+## 3. Ciclo de Vida Operacional em Seis Estágios de Intenções Semânticas, Significados & Ontologias (`OntologyLifecycleIntent`)
+
+O Cenário Iota é a **âncora curatorial da federação** para o ciclo de vida operacional de ontologias em 6 estágios que complementa as provas matemáticas estáticas no Volume Companheiro da Camada 6 ([doc/book_layer6/chapters/02_uniform_semantic_foundation.tex](../../../../../doc/book_layer6/chapters/02_uniform_semantic_foundation.tex)):
+
+```mermaid
+flowchart LR
+    S1["Estágio 1: Emergência Vernácula em G_dialect^(k)\n(ex.: 'ensaio de Terra Preta replicado', 'papel de trapo 300 anos', 'resultado nulo canonizado')"]
+    S2["Estágio 2: Functor de Localização SI de Borda & Vinculação QUDT/SHACL\n(mK, mpH, mg, mm, cm3, ms, bp <= 50; storageVolumeCm3 & transportMassMg)"]
+    S3["Estágio 3: @vocab:null, Zero-Float, RDFC-1.0 & Canário de 10.000 Ticks no Oasis\n(Teste da Cascata L4 de 3 Níveis com deriva de 65bp & replicação nula N=3)"]
+    S4["Estágio 4: Ratificação pelo Grupo de Trabalho V_i(t) = 1 + R_i(t)\n& Fixação Offline de Context_CID nas Três Bibliotecas Soberanas"]
+    S5["Estágio 5: Compilação Descendente, Equilíbrio Dormente (Assíntota TeX)\n& Descompilação Ascendente de Diferencial Semântico (Substrate Drift)"]
+    S6["Estágio 6: Ranqueamento Termodinâmico Estigmérgico\n& Apelidos @context Sem Quebra"]
+    S1 --> S2 --> S3 --> S4 --> S5 --> S6
+```
+
+1. **Estágio 1 — Emergência Vernácula no Grafo Dialetal Local ($G_{\mathrm{dialect}}^{(k)}$):** Cientistas cidadãos, educadores e encadernadores cunham termos vernáculos locais—como *"ensaio pareado de biocarvão com resultado nulo"*, *"padrão secundário RBC de pH"* ou *"caderno costurado em papel de trapo de linho"*—dentro do grafo dialetal local de seu nó.
+2. **Estágio 2 — Functor de Localização SI de Borda & Vinculação Inteira QUDT de 64 Bits / W3C `SHACL`:** Mapeia unidades científicas legadas (p-valores em ponto flutuante, `%` de erro decimal, pH decimal, gramatura de papel) para propriedades inteiras SI canônicas de 64 bits (`instrumentCalibrationDriftMaxBp` em `bp`, `replicationPValueBp` em `bp`, `paperPhMpH` em `mpH`, `storageVolumeCm3`, `transportMassMg`).
+3. **Estágio 3 — Fechamento `@vocab: null`, Prova Zero-Float, Isomorfismo `RDFC-1.0` & Canário de 10.000 Ticks no Oasis:** Esquemas candidatos passam por canonização determinística `RDFC-1.0` (`floats == []`) e uma **simulação de 10.000 ticks no Oasis (`Camada 1b`, `0x01`)** testando a **Cascata BPMN de 3 Níveis da Camada 4** contra derivas simuladas de `65 bp` em espectrômetros e coortes de replicação de resultado nulo ($N = 3$).
+4. **Estágio 4 — Ratificação pelo Grupo de Trabalho sob $V_i(t) = 1 + R_i(t)$ & Fixação Offline de `Context_CID`:** A Guilda Epistêmica e Metrológica biorregional ratifica o esquema sob $V_i(t) = 1 + R_i(t)$ (impondo $N_s > R_i(t) + 2$), fixando o `Context_CID` imutável nas **Três Bibliotecas Soberanas** para verificação $100\%$ offline.
+5. **Estágio 5 — Compilação Descendente, Equilíbrio Dormente ("A Assíntota $\TeX$") & Descompilação Ascendente de *Substrate Drift*:** Ontologias ratificadas compilam descendentemente para guardas BPMN da Camada 4 e constantes $\lambda_{\mathrm{ERC}}$ do Livro-Contábil da Camada 3. Ontologias físicas e matemáticas maduras entram em **Equilíbrio Dormente ("A Assíntota $\TeX$")**—permanecendo $100\%$ protegidas pelo piso cívico $B=1$ mesmo após décadas sem edições ($\dot{r}_i(\tau) \to 0$)—até que uma **Deriva de Substrato (*Substrate Drift*)** empírica ($N \ge 3$ nós medindo uma constante microclimática ou material deslocada) dispare uma **Proposta de Diferencial Semântico** descompilada de volta à Camada 6.
+6. **Estágio 6 — Ranqueamento Termodinâmico Estigmérgico & Apelidos `@context` Sem Quebra:** Protocolos e séries de dados replicados (tanto positivos quanto nulos) sobem estigmergicamente no catálogo de Alexandria conforme o número de replicações e a economia termodinâmica, enquanto nomes legados permanecem solucionáveis via apelidos `@context` sem quebra.

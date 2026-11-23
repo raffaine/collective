@@ -1,0 +1,52 @@
+# Módulo 03: UI/UX da Camada 6, Constelação de Lentes de Aplicação & Modalidades Sem Tela — Cenário Iota (`SCN-IOTA-EPISTEMIC`)
+
+* **Cenário:** Cenário Iota — Ciência Aberta Epistêmica, Replicação Metrológica $N \ge 3$ & Biblioteca de Alexandria (`SCN-IOTA-EPISTEMIC`)
+* **Índice Detalhado Mestre:** [./README.md](./README.md)
+* **Espelho em Inglês:** [../../detailed/03_ui_ux_and_lenses.md](../../detailed/03_ui_ux_and_lenses.md)
+
+---
+
+## 1. Filosofia de Design Atenuadora de Variedade & Paridade de Resultados Nulos para Laboratórios, Observatórios & Salas de Leitura
+
+Pesquisadores pipetando reagentes em bancada úmida, agricultores medindo umidade de solo entre vales e jovens explorando matemática em um Círculo de Investigação Socrática precisam de **instrumentos calmos e sem distrações que celebrem descobertas nulas honestas e jamais exponham as dúvidas dos estudantes**. A superfície da Camada 6 do Cenário Iota (`col-commonsd` + `col-gatewayd`) impõe **atenuação de variedade controlada por metrologia e curiosidade privada em $R_0$** tanto no `IotaEpistemicMetrologyAndReplicationNode` (Domínio A) quanto no `IotaAlexandriaCommonsAndRagBinderyNode` (Domínio B):
+
+* **Preempção Automática de Calibração $\le 50\,\mathrm{bp}$ (Zero Poluição de Séries de Dados):** Quando um pesquisador conecta um pHmetro, balança analítica ou espectrômetro ao Caderno de Laboratório Epistêmico, a Camada 6 verifica silenciosamente seu último carimbo de aferição e deriva (`<= 50 bp` / $0{,}5\%$). Se a deriva exceder $50\,\mathrm{bp}$, a entrada de dados bloqueia-se com calma e guia o operador por uma calibração de 2 pontos com soluções-tampão de referência antes que uma única leitura ruidosa entre no grafo.
+* **Destaque Visual de Primeira Classe para Hipóteses Refutadas & Resultados Nulos:** Na Bancada de Replicação Multi-Nó, hipóteses refutadas e ensaios nulos ($p \ge 100\,\mathrm{bp}$) recebem exatamente o mesmo selo tipográfico e peso de reputação no Livro-Contábil que descobertas positivas—extinguindo para sempre o viés de gaveta.
+
+---
+
+## 2. Constelação de Lentes de Aplicação da Camada 6 & Modalidades Sem Tela
+
+| Lente de Aplicação / Modalidade Sem Tela | Domínio-Alvo & Escopo RBAC | Experiência Humana, Controles Físicos & Atenuação de Variedade |
+| :--- | :--- | :--- |
+| **1. Caderno de Laboratório Epistêmico Pré-Registrado (*A Lente da Oficina*)** | **Domínio A (`IotaEpistemicMetrologyAndReplicationNode`)** (`iota:researcher`, `crdt:sync`, modo de aferição `R0_GUEST`) | Lousa E-Ink de laboratório e campo conectada via USB/Modbus a balanças analíticas, pHmetros e espectrômetros `XRF`/`NIR`. Exige pré-registro (`preRegisteredHypothesisHash`) e deriva metrológica $\le 50\,\mathrm{bp}$ antes de liberar a captura de dados. Inclui um botão dedicado de **Modo Santuário de Ciência Cidadã da Via 4 (`AnonymousAlexandriaAndMetrologySanctuaryPassV50`)** para aferição gratuita de instrumentos de vizinhos e análises de água/solo. |
+| **2. Bancada de Replicação Multi-Nó & Três Bibliotecas Soberanas (*Lente do Estúdio Forja do Cenário Zero*)** | **Domínio A (`IotaEpistemicMetrologyAndReplicationNode`)** (`iota:canonizer`, `gov:ratify`, `zero:forge`) | Comparador lado a lado de curvas de replicação entre $N \ge 3$ nós independentes (`storageVolumeCm3`, `transportMassMg`). Compila a **Leitura Determinística (*Read-Back*)** para `OntologicalParameterCalibrationProposal`, acompanha a **Adequação de Atendimento às Intenções ($\mathcal{F}_{\mathrm{node}}$)** em 5 pilares e orquestra **`MultiNodeReplicationToOntologyCalibrationMontageV50`** e **`AlexandriaRagPaperBinderyAndInquiryMontageV50`**. |
+| **3. Leitor Offline de Alexandria, Sandbox Físico 3D `Oasis` & Tutor Socrático Privado em $R_0$** | **Domínio B (`IotaAlexandriaCommonsAndRagBinderyNode`)** (`crdt:read`, `r0:local_only`) | Busca sem distrações em milhões de livros, artigos e plantas `IPFS`/`IPLD` offline, aliada a simulações ecológicas/físicas 3D no `Oasis` e a um tutor socrático local de pesos abertos que cita os parágrafos exatos dos livros mantendo as perguntas dos estudantes $100\%$ privadas em $R_0$ (`studentQueryR0PrivateVerified == true`). |
+| **4. Manuais de Campo & Cadernos de Bancada em Papel de Trapo de 300 Anos** | **Domínio B (`IotaAlexandriaCommonsAndRagBinderyNode`)** (`iota:bindery`, livros físicos sem tela) | Livros físicos sem tela em papel alcalino livre de ácido (`7.500..8.500 mpH`) feito de trapos de linho/algodão do `Cenário Ni` e cal do `Cenário Teta`, costurados à mão e carimbados com âncoras QR (`alexandriaContentCid`) para hortas barrentas, dosséis florestais e bancadas com solventes. |
+
+---
+
+## 3. Leituras Determinísticas Obrigatórias (*Read-Backs* — Wireframe ASCII)
+
+Antes de canonizar uma atualização empírica de parâmetro nas **Três Bibliotecas Soberanas** via `IotaEpistemicMetrologyAndReplicationNode` (pareado com a encadernação arquivística e publicação de estado da técnica do `IotaAlexandriaCommonsAndRagBinderyNode`), os guardiões da guilda confirmam uma **Leitura Determinística de Replicação $N \ge 3$ & Metrologia** atestada em hardware:
+
+```text
++------------------------------------------------------------------------------+
+| [SCN-IOTA-EPISTEMIC] LEITURA DETERMINÍSTICA DE REPLICAÇÃO N>=3 & METROLOGIA  |
++------------------------------------------------------------------------------+
+| NÓ      : IotaEpistemicMetrologyAndReplicationNode & IotaAlexandriaCommonsAndRagBinderyNode
+| MONTAGEM: MultiNodeReplicationToOntologyCalibrationMontageV50 & AlexandriaRagPaperBinderyAndInquiryMontageV50
+| ALVO    : https://w3id.org/collective/v1/soil_vwc_retention_baseline_bp      |
++------------------------------------------------------------------------------+
+| 1. PRÉ-REGISTRO & BIOSSEGUR. : b3:iota-prereg-terrapreta... | Veto Dual: OK  |
+| 2. TRAVA DE DERIVA (<=50 bp) : Deriva Máx: 18 bp (0,18% <= limite 50 bp) [OK]|
+| 3. REPLICAÇÃO EM N >= 3 NÓS  : N = 4 Nós Independentes | p-valor: 35 bp (<1%)|
+|    Contraevidência Nula      : 0 coortes nulas contraditórias (Paridade: SIM)|
+| 4. ATUALIZAÇÃO DE PARÂMETRO  : Antigo: 3.400 bp -> Novo Replicado: 4.150 bp  |
+| 5. LOGÍSTICA PAPEL TRAPO/LAB : storageVolumeCm3 = 140.000 cm3 | 300 Anos pH 8|
+|                                transportMassMg  = 92.000.000 mg (92,0 kg)    |
+| 6. PRIOR ART DEFENSIVO (INPI): bafybeiiotapriorartterrapretastruvite2026v33  |
++------------------------------------------------------------------------------+
+| [ CO-ASSINAR COM CHAVES FÍSICAS PARA ATUALIZAR BIBLIOTECAS E PUBLICAR ARTE ] |
++------------------------------------------------------------------------------+
+```
