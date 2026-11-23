@@ -1,0 +1,180 @@
+# Módulo 01: Identidades, Ontologias de Domínio Duplo, Shapes SHACL e Ciclo de Vida Ontológico de 6 Estágios — Cenário Ípsilon (`SCN-UPSILON-SHOCK`)
+
+* **Cenário:** Cenário Ípsilon — Amortecimento de Choques Ecológicos, Microgrids *Black-Start* em `< 16 ms` e Refúgio de Lareira Aberta (`SCN-UPSILON-SHOCK`)
+* **Índice Detalhado Mestre:** [./README.md](./README.md)
+* **Espelho em Inglês:** [../../detailed/01_identities_and_ontologies.md](../../detailed/01_identities_and_ontologies.md)
+
+---
+
+## 1. Identidade de Nó de Domínio Duplo e Credenciais Criptográficas (`did:col:upsilon`)
+
+Cada estação de microgrid *black-start*, núcleo hidrológico Keyline e salão de Refúgio de Lareira Aberta no Cenário Ípsilon cunha uma identidade soberana Ed25519 / BBS+ (`did:col:upsilon:...`) escopada a um ou ambos os domínios operacionais de nó do Cenário Ípsilon:
+
+1. **Domínio A — `UpsilonSub16msBlackStartAndWatershedSpongeNode`:**
+   * **Âncoras Físicas e Criptográficas:** Disjuntor de ilhamento `IEEE 1547` de estado sólido/mecânico sub-$16\,\mathrm{ms}$ e inversor formador de rede (`islandingBreakerTripMaxMs <= 16`), contatores de barramento de corte de carga em 5 níveis, piezômetros de valas-esponja Keyline com biocarvão e medidores de vazão de riacho (`instreamEcologicalFlowFloorMinBp >= 8000`), insufladores de ar limpo `MERV-16/HEPA` em pressão positiva contra fumaça, consoles murais E-Ink biestáveis de 1 bit (`0 mW`) e pagers de texto `LoRa Reticulum` $915\,\mathrm{MHz}$ com 14 dias de bateria (`EmergencyResilienceAndRefugeStockLotV50`: `storageVolumeCm3`, `transportMassMg`).
+   * **Papéis de Guardião e Capacidades `BBS+`:** Engenheiro de Microgrid *Black-Start* e Interligação (`cap:upsilon:microgrid_steward`) e Guardião de Hidrologia Keyline e Aceiros Verdes (`cap:upsilon:watershed_firebreak`).
+2. **Domínio B — `UpsilonOpenHearthRefugeAnd72hSunsetJubileeNode`:**
+   * **Âncoras Físicas e Criptográficas:** Vestíbulo voltado para a rua do Refúgio de Lareira Aberta (`openHearthNeighborRefugeFeeUj == 0`), quadro de despacho de ronda de 30 minutos para idosos (`Cenário Fi`) e bebês (`Cenário Delta`), relógio monotônico em hardware de contagem regressiva de 72 horas ($259{,}200\,\mathrm{s}$) (`emergencyDurationMaxSec <= 259200`) e o motor de Jubileu dos Comuns Verificado por Choque no Livro-Contábil (`ShockVerifiedJubileeRatification`).
+   * **Papéis de Guardião e Capacidades `BBS+`:** Coordenador do Refúgio de Lareira Aberta e Defesa Civil (`cap:upsilon:nudec_refuge_host`) e Auditor de Jubileu dos Comuns (`cap:upsilon:jubilee_auditor`).
+
+---
+
+## 2. Shapes W3C `SHACL` Canônicos (`https://w3id.org/collective/v1/`)
+
+Todos os shapes impõem `@vocab: null`, zero valores de ponto flutuante IEEE 754 (`floats == []`) e unidades SI inteiras de 64 bits / pontos-base (`bp`):
+
+```turtle
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix col: <https://w3id.org/collective/v1/> .
+
+col:UpsilonSub16msBlackStartAndWatershedSpongeNodeShape a sh:NodeShape ;
+    sh:targetClass col:UpsilonSub16msBlackStartAndWatershedSpongeNode ;
+    sh:closed true ;
+    sh:property [
+        sh:path col:islandingBreakerTripMaxMs ;
+        sh:datatype xsd:long ;
+        sh:maxInclusive 16 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Abertura sub-16 ms (menos de um ciclo AC de 60 Hz) do disjuntor de ilhamento IEEE 1547 e transição black-start."
+    ] ;
+    sh:property [
+        sh:path col:tier1Tier2AutonomyMinSec ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 259200 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Mínimo de 259.200 s (72 horas) de autonomia de sobrevivência sem sol para Nível 1 (cadeia fria Qui, ar HEPA, água) e Nível 2 (sopa Gama, zonas térmicas Fi/Delta)."
+    ] ;
+    sh:property [
+        sh:path col:instreamEcologicalFlowFloorMinBp ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 8000 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Piso ecológico inviolável >= 8.000 bp (80%) de vazão do curso d'água protegido pelas valas-esponja Keyline com biocarvão."
+    ] ;
+    sh:property [
+        sh:path col:subsurfaceCisternAndSoilSpongeAutonomyDays ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 180 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Autonomia mínima de 180 dias contra secas prolongadas via barragens subterrâneas de areia, cisternas sombreadas, reciclagem >= 8.500 bp de águas cinzas, ollas de barro enterradas e banheiros secos zero-água do Cenário Mi."
+    ] ;
+    sh:property [
+        sh:path col:greywaterRecyclingLoopEfficiencyBp ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 8500 ;
+        sh:minCount 1 ; sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path col:lethalPoisonAndTrapWildlifeControlBanned ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Proibição constitucional de raticidas anticoagulantes, iscas de veneno e armadilhas letais contra a fauna; utiliza barreiras não-letais de colmeias/capsaicina/bioacústica e translocação humanitária."
+    ] ;
+    sh:property [
+        sh:path col:wildlifeWaterOasisAndCorridorBufferActive ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Garante que os oásis externos de dessedentação de fauna e cinturões de frutos nativos permaneçam abastecidos durante secas/queimadas para proteger os animais silvestres sem que precisem entrar nas áreas residenciais."
+    ] .
+
+col:UpsilonOpenHearthRefugeAnd72hSunsetJubileeNodeShape a sh:NodeShape ;
+    sh:targetClass col:UpsilonOpenHearthRefugeAnd72hSunsetJubileeNode ;
+    sh:closed true ;
+    sh:property [
+        sh:path col:openHearthNeighborRefugeFeeUj ;
+        sh:datatype xsd:long ;
+        sh:hasValue 0 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Taxa incondicional de 0 uJ (R$ 0,00 / 0 tokens no Livro-Contábil) para vizinhos externos da Camada 7 acolhidos no Refúgio de Lareira Aberta."
+    ] ;
+    sh:property [
+        sh:path col:emergencyDurationMaxSec ;
+        sh:datatype xsd:long ;
+        sh:maxInclusive 259200 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Pôr-do-sol constitucional cravado em hardware de 259.200 s (72 horas) sobre qualquer postura de coordenação de emergência."
+    ] ;
+    sh:property [
+        sh:path col:martialLawCivicSuspensionBanned ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Garantia constitucional: coordenadores de emergência jamais podem suspender o piso cívico B=1 ou requisitar propriedade privada R0."
+    ] ;
+    sh:property [
+        sh:path col:elderAndInfantWelfareCheckMaxSec ;
+        sh:datatype xsd:long ;
+        sh:maxInclusive 1800 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Visita presencial obrigatória em <= 1.800 s (30 minutos) a todos os anciãos do Cenário Fi e bebês do Cenário Delta durante um choque."
+    ] .
+
+col:EmergencyResilienceAndRefugeStockLotV50Shape a sh:NodeShape ;
+    sh:targetClass col:EmergencyResilienceAndRefugeStockLotV50 ;
+    sh:closed true ;
+    sh:property [
+        sh:path col:stockLotId ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ; sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path col:storageVolumeCm3 ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Volume físico de deslocamento em centímetros cúbicos inteiros de 64 bits (cm3) para racks de bateria 48V íon-sódio/LiFePO4, caixas de filtros MERV-16/HEPA, kits de pagers LoRa e cisternas/caldeirões de emergência."
+    ] ;
+    sh:property [
+        sh:path col:transportMassMg ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Massa de transporte em miligramas inteiros de 64 bits (mg) para despacho de reboques de microgrid móvel e comboios de socorro do Cenário Beta."
+    ] .
+
+col:Sub16msBlackStartToOpenHearthNeighborRefugeMontageV50Shape a sh:NodeShape ;
+    sh:targetClass col:Sub16msBlackStartToOpenHearthNeighborRefugeMontageV50 ;
+    sh:closed true ;
+    sh:property [ sh:path col:islandingBreakerTripMaxMs ; sh:datatype xsd:long ; sh:maxInclusive 16 ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path col:gammaHotSoupAndChiTriageLotId ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path col:phiDeltaWelfareCheckCompletedSec ; sh:datatype xsd:long ; sh:maxInclusive 1800 ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path col:storageVolumeCm3 ; sh:datatype xsd:long ; sh:minInclusive 1 ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path col:transportMassMg ; sh:datatype xsd:long ; sh:minInclusive 1 ; sh:minCount 1 ; sh:maxCount 1 ] .
+
+col:WatershedSpongeToShockVerifiedCommonsJubileeMontageV50Shape a sh:NodeShape ;
+    sh:targetClass col:WatershedSpongeToShockVerifiedCommonsJubileeMontageV50 ;
+    sh:closed true ;
+    sh:property [ sh:path col:muBiocharKeylineSwaleAttestationCid ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path col:forgivenBccDeficitResetToZeroUj ; sh:datatype xsd:long ; sh:hasValue 0 ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path col:piReconstructionSwarmCharterCid ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path col:storageVolumeCm3 ; sh:datatype xsd:long ; sh:minInclusive 1 ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path col:transportMassMg ; sh:datatype xsd:long ; sh:minInclusive 1 ; sh:minCount 1 ; sh:maxCount 1 ] .
+
+col:AnonymousOpenHearthDisasterRefugePassV50Shape a sh:NodeShape ;
+    sh:targetClass col:AnonymousOpenHearthDisasterRefugePassV50 ;
+    sh:closed true ;
+    sh:property [
+        sh:path col:ephemeralBlindedGuestToken ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Token R0_GUEST da Via 4 acolhendo qualquer vizinho ou desabrigado no salão filtrado por HEPA do Refúgio de Lareira Aberta com abrigo aquecido, sopa quente, recarga de celular e primeiros socorros com zero documento e taxa de 0 uJ."
+    ] .
+```
+
+---
+
+## 3. Ciclo de Vida Operacional de Seis Estágios de Intenções Semânticas, Significados e Ontologias
+
+Complementando as provas matemáticas estáticas do Volume Companheiro da Camada 6 ([Capítulo 2: Fundação Semântica Uniforme](../../../../doc/book_layer6/chapters/02_uniform_semantic_foundation.tex)), o Cenário Ípsilon executa o **Ciclo de Vida Operacional de 6 Estágios**:
+
+| Estágio do Ciclo de Vida | Realização Operacional no Cenário Ípsilon (`UpsilonSub16msBlackStartAndWatershedSpongeNode` e `UpsilonOpenHearthRefugeAnd72hSunsetJubileeNode`) |
+| :--- | :--- |
+| **Estágio 1: Emergência Vernacular no Subgrafo de Dialeto Local ($G_{\mathrm{dialect}}^{(k)}$)** | Um engenheiro de microgrid ou guardião da bacia propõe uma métrica local de amortecimento de choque em $G_{\mathrm{dialect}}^{(k)}$ (ex.: coluna de infiltração de vala Keyline com biocarvão durante trombas d'água tropicais ou atenuação de particulados `HEPA` em pressão positiva durante domos de fumaça). |
+| **Estágio 2: Funtor de Localização SI de Borda e Vínculo QUDT SI Inteiro de 64 Bits / `SHACL`** | O Funtor de Localização SI de Borda vincula unidades humanas (`11 ms abertura disjuntor`, `96 horas autonomia bateria`, `8 ug/m3 PM2.5 interno`, `reboque de bateria 420 kg`) a propriedades SI inteiras de 64 bits (`islandingBreakerTripMaxMs: 11`, `tier1Tier2AutonomyMinSec: 345600`, `storageVolumeCm3`, `transportMassMg`). |
+| **Estágio 3: `@vocab: null`, Zero-Float, Isomorfismo `RDFC-1.0` e Canário Oasis de 10.000 Ticks** | O `col-curationd` verifica `@vocab: null`, `floats == []` e hashes canônicos `RDFC-1.0`, e então reproduz 10.000 ticks no Oasis (`Camada 1b`, `0x01`) através de choques combinados de 72 horas de apagão, enchente e fumaça. |
+| **Estágio 4: Ratificação por Grupo de Trabalho Sob $V_i(t) = 1 + R_i(t)$ e Fixação Offline de `Context_CID`** | Ratificado pelo Grupo de Trabalho de Resiliência, Microgrid e Bacia Hidrográfica ($N_s > R_i(t) + 2$) e fixado offline via `IPFS`/`IPLD` e `LoRa Reticulum`. |
+| **Estágio 5: Compilação Descendente, Equilíbrio Dormente ("A Assíntota $\TeX$") e Descompilação de Deriva de Substrato** | Compila no `col-execd` de Camada 4. Se uma carga indutiva inesperada desarmar um barramento de Nível 2 durante uma tempestade, o corte de carga de Via Rápida de Camada 2 protege imediatamente as geladeiras clínicas de Nível 1 do `Cenário Qui` enquanto o `col-execd` descompila o log de deriva em um **Semantic Diff Visual de Camada 6** (`+ Escalonar partida suave do caldeirão de sopa do Nível 2 em 15 s após ilhamento black-start`). Regras maduras de ilhamento `< 16 ms` e pôr-do-sol de 72 horas entram em **Equilíbrio Dormente ("A Assíntota $\TeX$")**. |
+| **Estágio 6: Ranqueamento Termodinâmico Estigmérgico e Aliasing `@context` Não-Quebrante** | Ranqueia topologias de microgrid e valas Keyline pela sobrevivência comprovada a choques de múltiplos dias no Livro-Contábil, aposentando campos legados via aliases `@context` não-quebrantes. |

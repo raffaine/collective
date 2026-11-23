@@ -1,0 +1,83 @@
+# Módulo 05: Fluxos de Trabalho BPMN 2.0 Executáveis, Ilhamento *Black-Start* em `< 16 ms`, Refúgio de Lareira Aberta e Montagens Entre Cenários — Cenário Ípsilon (`SCN-UPSILON-SHOCK`)
+
+* **Cenário:** Cenário Ípsilon — Amortecimento de Choques Ecológicos, Microgrids *Black-Start* em `< 16 ms` e Refúgio de Lareira Aberta (`SCN-UPSILON-SHOCK`)
+* **Índice Detalhado Mestre:** [./README.md](./README.md)
+* **Espelho em Inglês:** [../../detailed/05_bpmn_workflows.md](../../detailed/05_bpmn_workflows.md)
+
+---
+
+## 1. Fluxo Operacional dos Domínios A e B, Ilhamento `< 16 ms`, Corte em 5 Níveis e Máquina de Estados do Pôr-do-Sol de 72 Horas
+
+O diagrama abaixo especifica a execução acoplada do **Domínio A (`UpsilonSub16msBlackStartAndWatershedSpongeNode`)** e do **Domínio B (`UpsilonOpenHearthRefugeAnd72hSunsetJubileeNode`)**, aplicando o ilhamento em estado sólido em `< 16 ms`, o corte determinístico de carga em 5 níveis, a hospitalidade sem crachá do Refúgio de Lareira Aberta, as visitas presenciais em `< 30 min` a idosos/bebês e o pôr-do-sol constitucional de 72 horas ($259{,}200\,\mathrm{s}$) em hardware:
+
+```mermaid
+stateDiagram-v2
+    [*] --> DetectGridOrClimateShock
+    state "Domínio A: UpsilonSub16msBlackStartAndWatershedSpongeNode" as DomainA {
+        DetectGridOrClimateShock: Falha de Frequência de Rede L2 OU Enchente / Domo de Fumaça Detectado\nAbrir Disjuntor de Ilhamento IEEE 1547 em Estado Sólido em <= 16 ms (islandingBreakerTripMaxMs <= 16)
+        FiveTierLoadShedding: Desligar Níveis 3..5 (Indução Teta, CNC Alfa, Clusters Build Zero)\nTravar Nível 1 (Cadeia Fria 2..4°C Qui, Ar HEPA Pressão Positiva, Água) e Nível 2 (Sopa Gama, Zonas Térmicas Fi/Delta)\nVerificar Autonomia >= 259.200 s (72h) e Vazão Ecológica >= 8.000 bp
+        ZeroMwEInkAndLoRaMesh: Ativar Consoles E-Ink Biestáveis de 1 Bit (0 mW) e Pagers LoRa Reticulum 915 MHz de 14 Dias
+        DetectGridOrClimateShock --> FiveTierLoadShedding
+        FiveTierLoadShedding --> ZeroMwEInkAndLoRaMesh
+    }
+
+    state "Domínio B: UpsilonOpenHearthRefugeAnd72hSunsetJubileeNode" as DomainB {
+        OpenHearthNeighborRefuge: Abrir Salão HEPA, Sopa Quente do Cenário Gama e Socorro do Cenário Qui a Todos os Vizinhos\n(openHearthNeighborRefugeFeeUj == 0; Sem Crachá; Quartos R0 dos Moradores Trancados)
+        ElderAndInfantWelfareChecks: Despachar Guardiões p/ Visitar Presencialmente Anciãos (Cenário Fi) e Bebês (Cenário Delta)\nem <= 1.800 s (30 Minutos)
+        Hard72hSunsetAndJubilee: Relógio Monotônico de Hardware Impõe Pôr-do-Sol <= 259.200 s (72h) (martialLawCivicSuspensionBanned == true)\nRatificar ShockVerifiedJubileeRatification (Zerar Déficit BCC de Nó Irmão Atingido a 0 uJ no Livro-Contábil)
+        OpenHearthNeighborRefuge --> ElderAndInfantWelfareChecks
+        ElderAndInfantWelfareChecks --> Hard72hSunsetAndJubilee
+    }
+```
+
+---
+
+## 2. Cascata de Adaptação BPMN de Camada 4 de Três Níveis (Verificada em 10.000 Ticks no Oasis)
+
+Quando ocorrem choques combinados de múltiplos dias ou depleção de baterias durante a execução em `UpsilonSub16msBlackStartAndWatershedSpongeNode` ou `UpsilonOpenHearthRefugeAnd72hSunsetJubileeNode`, o `col-curationd` aplica a **Cascata de Adaptação BPMN de Camada 4 de 3 Níveis**:
+
+| Nível da Cascata | Condição de Disparo no Cenário Ípsilon | Comportamento Determinístico de Adaptação de Camada 4 |
+| :--- | :--- | :--- |
+| **Nível 1: Escalonamento Automático de Parâmetros SI** | Fumaça externa de queimadas PM2.5 excede `250 ug/m3` ou `SoC_bp` da bateria cai abaixo de `4,500 bp` ($45\%$) no Dia 3 de uma tempestade. | Aumenta automaticamente o diferencial de pressão positiva dos dampers `MERV-16/HEPA` (`Pa`) para manter o PM2.5 interno `< 10 ug/m3`, e modula a climatização de corredores de Nível 2 mantendo as cadeias frias clínicas `[275.150, 277.150] mK` do `Cenário Qui` (Nível 1) travadas em $100\%$. |
+| **Nível 2: Substituição Governada de Macro-Subprocesso** | Um nó irmão sofre dano verificado de enchente/incêndio (`MicrogridIslandingAndLandscapeAttestation`), ou a autonomia local de bateria de Nível 1 cai para `24 horas` durante um apagão regional prolongado. | Substitui por macro-subprocesso BPMN pré-ratificado: (a) ratifica a `ShockVerifiedJubileeRatification` zerando o déficit `BCC` do nó irmão atingido no Livro-Contábil (`0 uJ`) e convoca um enxame autodissolúvel de reconstrução do `Cenário Pi`/`Ksi` (`storageVolumeCm3`, `transportMassMg`); (b) despacha um reboque móvel de bateria V2G do `Cenário Beta` a partir de um nó de serra não atingido. |
+| **Nível 3: Bloqueio Rígido Constitucional de Restrição Verdadeira** | Tentativa de estender delegações de emergência além de `259,200 s` (72 horas) sem re-ratificação da assembleia (`ERR_72H_EMERGENCY_SUNSET_EXPIRED`), suspender o piso cívico $B=1$ ou requisitar quartos privados $R_0$ (`ERR_MARTIAL_LAW_OR_R0_REQUISITION_BANNED`), cobrar dinheiro/tokens no Refúgio de Lareira Aberta (`ERR_DISASTER_REFUGE_MONETIZATION_VETO`), usar raticidas anticoagulantes ou armadilhas letais contra a fauna (`ERR_LETHAL_WILDLIFE_POISON_OR_TRAP_VETO`), cortar a água dos oásis externos de fauna durante uma seca (`ERR_WILDLIFE_OASIS_DEPRIVATION_BLOCKED`) ou captar água do riacho abaixo de `8,000 bp` (`ERR_INSTREAM_ECO_FLOW_BREACH`). | **Bloqueio rígido imediato.** O relógio monotônico de hardware reverte as permissões de emergência às regras de tempo de paz em $t = 259{,}200\,\mathrm{s}$, as portas do refúgio permanecem incondicionalmente gratuitas (`0 uJ`), intenções de veneno/armadilha são rejeitadas e as bombas de captação travam para proteger a bacia e os oásis de fauna. |
+
+---
+
+## 3. Orquestrações BPMN de Montagens Entre Cenários
+
+### 3.1 Montagem 1: `Sub16msBlackStartToOpenHearthNeighborRefugeMontageV50` (Ilhamento `< 16 ms` e Corte em 5 Níveis $\to$ Portal `Epsilon` + Sopa Quente `Gamma` + Socorro `Chi` $\to$ Ronda `< 30 min` de Idosos `Phi` / Bebês `Delta`)
+
+```mermaid
+flowchart TD
+    GridFault["Domínio A do Cenário Ípsilon (UpsilonSub16msBlackStartAndWatershedSpongeNode)\nAbre Disjuntor de Ilhamento em Estado Sólido em 11 ms (<= 16 ms) e Executa Corte de Carga em 5 Níveis\n(Preserva Cadeia Fria 2..4°C do Cenário Qui, Ar HEPA e Caldeirões de Sopa do Cenário Gama por >= 72 Horas)"]
+    OpenHearth["Domínio B do Cenário Ípsilon (UpsilonOpenHearthRefugeAnd72hSunsetJubileeNode) + Portal do Cenário Épsilon\nComuta Vestíbulo de Rua para Refúgio de Lareira Aberta Sem Crachá (0 uJ / R$ 0,00 Cobrados)\n+ 200 L de Sopa Quente do Cenário Gama e Primeiros Socorros do Cenário Qui (storageVolumeCm3, transportMassMg)"]
+    WelfareChecks["Malha LoRa Reticulum de 14 Dias Despacha Guardiões da Quadra\n100% dos Anciãos do Cenário Fi e Bebês do Cenário Delta Visitados Presencialmente em <= 1.800 s (30 Min)"]
+    HardwareSunset["Relógio Monotônico de Hardware Impõe Pôr-do-Sol Antiautoritário de 259.200 s (72 Horas)\n(Piso Cívico B = 1 Intacto; Quartos Privados R0 Trancados)"]
+
+    GridFault --> OpenHearth --> WelfareChecks --> HardwareSunset
+```
+
+### 3.2 Montagem 2: `WatershedSpongeToShockVerifiedCommonsJubileeMontageV50` (Biocarvão `Mu` + Esponja Keyline e Aceiro `Eta` $\to$ Prova de Choque L2 $\to$ Jubileu `BCC` a `0 uJ` $\to$ Enxame Autodissolúvel de Reconstrução `Pi`/`Xi`/`Beta`)
+
+```mermaid
+flowchart TD
+    KeylineBuffer["Biocarvão Terra Preta do Cenário Mi (mu_extraction) + Valas-Esponja Keyline e Aceiros Folhosos Irrigados\ndo Cenário Eta (eta_coppice) Amortecem Enxurradas Preservando >= 8.000 bp de Vazão Ecológica"]
+    L2DamageProof["Telemetria de Hardware de Camada 2 (MicrogridIslandingAndLandscapeAttestation)\nVerifica Dano Assimétrico de Enchente/Vendaval no Nó Irmão (did:col:eta:east-ridge-coppice-node-04)"]
+    CommonsJubilee["Domínio B do Cenário Ípsilon Ratifica ShockVerifiedJubileeRatification\nPerdoa o Déficit Bilateral BCC do Nó Irmão Atingido de Volta a 0 uJ no Livro-Contábil"]
+    RebuildSwarm["Cenário Pi (pi_guild) Convoca Enxame Efêmero Autodissolúvel de Reconstrução (autoDissolveOnCompletion: true)\ncom Madeira Kigumi do Cenário Ksi e Reboques de Microgrid Móvel do Cenário Beta (storageVolumeCm3, transportMassMg)"]
+
+    KeylineBuffer --> L2DamageProof --> CommonsJubilee --> RebuildSwarm
+```
+
+---
+
+## 4. Fluxo de Trabalho BPMN do Ciclo de Vida Autopoético do Nó (`NodeGenesisIntent` $\to$ `NodeEvolutionIntent` $\to$ `NodeDecommissionIntent`)
+
+```mermaid
+flowchart LR
+    G["NodeGenesisIntent\nVia A: LOCAL_MESH_SEED (Três Bibliotecas Soberanas)\nVia B: LEGACY_BEACON_BOOTSTRAP (Associação de Quadra / NUDEC HTML5 -> Appliance DIN)\n+ Santuário Incondicional da Via 4 R0_GUEST do Refúgio de Lareira Aberta desde o Tick 0"]
+    E["NodeEvolutionIntent\nEscala (Delta N_s, Delta N_p) + Adequação de 5 Pilares F_node em [0, 10.000 bp]\n+ Libertação Zero-Stat Estágio I -> II -> III (Canário Oasis de 10.000 Ticks)"]
+    D["NodeDecommissionIntent (Descomissionamento Limpo de 6 Portões)\n1. Continuidade de Refúgio e Ronda de Idosos | 2. 0 Poderes Emergenciais Residuais\n3. Dotação Zero-Desperdício Bateria/HEPA/Despensa | 4. Três Bibliotecas e BBS+ | 5. L3=0 | 6. KMS <100ms"]
+    G --> E --> D
+```

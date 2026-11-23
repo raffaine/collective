@@ -4,6 +4,15 @@ This log records why architectural changes were made across versions of `SCN-UPS
 
 ---
 
+## `v3.3` (2026-11-23) — Autopoietic Node & Ontological Lifecycle Philosophy + Detailed Bilingual Engineering Suite
+* **What Changed:** Upgraded Scenario Upsilon (`SCN-UPSILON-SHOCK`) to the `v3.3` standard in both the global English ([README.md](./README.md), [detailed/](./detailed/README.md)) and Brazilian & Lusophone Portuguese ([bra/README.md](./bra/README.md), [bra/detailed/](./bra/detailed/README.md)) editions.
+* **Key Architectural Additions Recorded in `v3.3`:**
+  1. **Dual-Domain Operational Node Architecture (`UpsilonSub16msBlackStartAndWatershedSpongeNode` & `UpsilonOpenHearthRefugeAnd72hSunsetJubileeNode`):** Formally separated pre-emptive Keyline biochar sponge swales (`Scenario Mu`/`Eta`), **multi-year drought buffering (`DroughtBufferingAndAquiferRechargeIntent`: subsurface sand dams, shaded cisterns $\ge 180\text{ days}$, buried terracotta *ollas*, $\ge 8{,}500\,\mathrm{bp}$ greywater reed-bed recycling, and `Scenario Mu` zero-water UDDT toilets)**, **mutualistic wildlife protection (`MutualisticWildlifeCoexistenceAndBufferIntent`: outer-corridor wildlife watering oases `wildlifeWaterOasisAndCorridorBufferActive == true`, non-lethal beehive/capsaicin/bio-acoustic perimeters, `0 mg` poison silos `lethalPoisonAndTrapWildlifeControlBanned == true`, and humane venomous-fauna translocation)**, `< 16 ms` `IEEE 1547` microgrid islanding, and 5-tier electrical/hydrological shedding (Domain A) from the Zero-ID Open-Hearth Neighbor Refuge (`0 uJ` / `$0` charged), `< 30 min` elder (`Scenario Phi`) and infant (`Scenario Delta`) welfare checks, the hard-coded $259{,}200\,\mathrm{s}$ (72-hour) anti-authoritarian hardware sunset, and the Shock-Verified Commons Jubilee (Domain B).
+  2. **Autopoietic Node Lifecycle (`NodeGenesisIntent`, `NodeEvolutionIntent`, `NodeDecommissionIntent`):** Specified Pathway A (`LOCAL_MESH_SEED`), Pathway B (`LEGACY_BEACON_BOOTSTRAP`), Pathway 4 Unconditional Open-Hearth Disaster Refuge, Clean-Air & Hot-Soup Sanctuary (`R0_GUEST`, `AnonymousOpenHearthDisasterRefugePassV50`), the 5-pillar integer Intent-Serving Fitness equation ($\mathcal{F}_{\mathrm{node}} \in [0, 10{,}000\,\mathrm{bp}]$), and the 6-Gate Clean Termination sequence.
+  3. **6-Stage Operational Ontology Lifecycle & Cross-Scenario Intent Montages (`OntologyLifecycleIntent`):** Defined the 6-stage operational ontology lifecycle alongside two multi-scenario montages (`Sub16msBlackStartToOpenHearthNeighborRefugeMontageV50` and `WatershedSpongeToShockVerifiedCommonsJubileeMontageV50`).
+
+---
+
 ## `v3.2` (2026-11-20) — Horizon Council Alignment (*The Architecture of Boundless Time*: D1–D8 & CCI-1..CCI-6)
 * **What Changed:** Applied the Horizon Council v3.2 architectural recommendations ([docs/COUNCIL_GUIDANCE_SOVEREIGN_STACK_AND_BOOKS.md](../../COUNCIL_GUIDANCE_SOVEREIGN_STACK_AND_BOOKS.md)) to both the global English specification ([README.md](./README.md)) and the Brazilian & Lusophone Portuguese edition ([bra/README.md](./bra/README.md)).
 * **Key Architectural Bindings Recorded in `v3.2`:**
