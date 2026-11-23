@@ -1,0 +1,237 @@
+# Módulo 02: Intenções Semânticas Canônicas de Camada 6 e Payloads JSON-LD Zero-Float — Cenário Qui (`SCN-CHI-PARAMEDIC`)
+
+* **Cenário:** Cenário Qui — Triagem Clínica Zero-LLM, Atenção Primária, Luta Antimanicomial e Farmacopeia Aberta (`SCN-CHI-PARAMEDIC`)
+* **Índice Detalhado Mestre:** [./README.md](./README.md)
+* **Espelho em Inglês:** [../../detailed/02_semantic_intents.md](../../detailed/02_semantic_intents.md)
+
+---
+
+## 1. Intenções Operacionais do Domínio A (`ChiZeroLlmTraumaPrimaryAndPeerRespiteClinicNode`)
+
+### 1.1 `EmergencyTraumaDispatchIntent` (Alerta Classe 1 Zero-LLM `< 500 ms` e Chegada à Cabeceira `< 180 s`)
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "col": "https://w3id.org/collective/v1/",
+    "intentId": "col:intentId",
+    "intentType": "@type",
+    "targetNodeDid": "col:targetNodeDid",
+    "nodeDomainArchetype": "col:nodeDomainArchetype",
+    "triggerHardwareSource": "col:triggerHardwareSource",
+    "zeroLlmDeterministicTriageVerified": "col:zeroLlmDeterministicTriageVerified",
+    "traumaPagerAlertMaxLatencyMs": "col:traumaPagerAlertMaxLatencyMs",
+    "bedsideArrivalElapsedSec": "col:bedsideArrivalElapsedSec",
+    "fastPathPriorityPreemptionLevel": "col:fastPathPriorityPreemptionLevel",
+    "domesticCareTokenMinting": "col:domesticCareTokenMinting"
+  },
+  "intentId": "urn:uuid:3c501011-9d01-4f50-9b11-000100020001",
+  "intentType": "col:EmergencyTraumaDispatchIntent",
+  "targetNodeDid": "did:col:chi:sanctuary-clinic-01",
+  "nodeDomainArchetype": "col:ChiZeroLlmTraumaPrimaryAndPeerRespiteClinicNode",
+  "triggerHardwareSource": "RED_WALL_PULL_CORD_AND_PHI_60GHZ_MMWAVE_FALL_RADAR",
+  "zeroLlmDeterministicTriageVerified": true,
+  "traumaPagerAlertMaxLatencyMs": 310,
+  "bedsideArrivalElapsedSec": 142,
+  "fastPathPriorityPreemptionLevel": 999,
+  "domesticCareTokenMinting": 0
+}
+```
+
+### 1.2 `ClinicalAndPharmacopoeiaIntent` e `TertiaryHospitalEscalationPacket` (Atenção Primária/Preventiva Criptografada em $R_0$, Acolhimento Antimanicomial e Transferência `HL7/FHIR` ao `SAMU 192` / `SUS`)
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "col": "https://w3id.org/collective/v1/",
+    "intentId": "col:intentId",
+    "intentType": "@type",
+    "targetNodeDid": "col:targetNodeDid",
+    "clinicalModality": "col:clinicalModality",
+    "r0ClinicalEnclaveEncryptedVerified": "col:r0ClinicalEnclaveEncryptedVerified",
+    "nonCarceralPeerRespiteZeroPoliceVerified": "col:nonCarceralPeerRespiteZeroPoliceVerified",
+    "lambdaPreventiveSomaticResilienceLinked": "col:lambdaPreventiveSomaticResilienceLinked",
+    "omicronChosenKinFhirPacketCid": "col:omicronChosenKinFhirPacketCid",
+    "domesticCareTokenMinting": "col:domesticCareTokenMinting"
+  },
+  "intentId": "urn:uuid:3c501012-9d01-4f50-9b11-000100020002",
+  "intentType": "col:ClinicalAndPharmacopoeiaIntent",
+  "targetNodeDid": "did:col:chi:sanctuary-clinic-01",
+  "clinicalModality": "PRIMARY_PREVENTIVE_DENTAL_MIDWIFERY_AND_ANTI_ASYLUM_PEER_RESPITE",
+  "r0ClinicalEnclaveEncryptedVerified": true,
+  "nonCarceralPeerRespiteZeroPoliceVerified": true,
+  "lambdaPreventiveSomaticResilienceLinked": true,
+  "omicronChosenKinFhirPacketCid": "bafybeichiomicronfhirhandoffsamu192packet",
+  "domesticCareTokenMinting": 0
+}
+```
+
+### 1.3 `HolisticAndRehabilitativeTherapyIntent` e `CommunalHealthAndHygieneNeedSignalIntent` (`AnonymousCareAndHygieneAppetiteLeaseV50` — Captura Cega $k \ge 5$ de Necessidades para Saúde Holística, Fisioterapia/Terapia Ocupacional e Higiene/Cosméticos)
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "col": "https://w3id.org/collective/v1/",
+    "intentId": "col:intentId",
+    "intentType": "@type",
+    "targetNodeDid": "col:targetNodeDid",
+    "depersonalizedCareTherapyOrHygieneVector": "col:depersonalizedCareTherapyOrHygieneVector",
+    "holisticPreventiveAndPtOtTherapiesEnabled": "col:holisticPreventiveAndPtOtTherapiesEnabled",
+    "kAnonymityBatchMinMembers": "col:kAnonymityBatchMinMembers",
+    "memberR0HealthAndHygieneProfileZeroRetentionVerified": "col:memberR0HealthAndHygieneProfileZeroRetentionVerified",
+    "endocrineDisruptorPfasParabenPhthalateMg": "col:endocrineDisruptorPfasParabenPhthalateMg",
+    "communalNeedDensityBp": "col:communalNeedDensityBp",
+    "domesticCareTokenMinting": "col:domesticCareTokenMinting"
+  },
+  "intentId": "urn:uuid:3c501016-9d01-4f50-9b11-000100020006",
+  "intentType": "col:CommunalHealthAndHygieneNeedSignalIntent",
+  "targetNodeDid": "did:col:chi:sanctuary-clinic-01",
+  "depersonalizedCareTherapyOrHygieneVector": "ERGONOMIC_LOWER_BACK_PT_OT_CIRCLE_AND_BABASSU_CALENDULA_ZINC_SUNSCREEN_APOTHECARY_BATCH",
+  "holisticPreventiveAndPtOtTherapiesEnabled": true,
+  "kAnonymityBatchMinMembers": 16,
+  "memberR0HealthAndHygieneProfileZeroRetentionVerified": true,
+  "endocrineDisruptorPfasParabenPhthalateMg": 0,
+  "communalNeedDensityBp": 8850,
+  "domesticCareTokenMinting": 0
+}
+```
+
+---
+
+## 2. Intenções Operacionais do Domínio B (`ChiAssayGatedPharmacopoeiaAndFarmaciaVivaNode`)
+
+### 2.1 `TriageAndAnalyticalAssayAttestation` (Portão de Pureza Dupla `HPLC` + `GC-MS` $\ge 9.950\,\mathrm{bp}$ e Destravamento de Cadeia Fria $[275.150,\, 277.150]\,\mathrm{mK}$)
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "col": "https://w3id.org/collective/v1/",
+    "intentId": "col:intentId",
+    "intentType": "@type",
+    "targetNodeDid": "col:targetNodeDid",
+    "nodeDomainArchetype": "col:nodeDomainArchetype",
+    "stockLotId": "col:stockLotId",
+    "pharmaceuticalCompoundName": "col:pharmaceuticalCompoundName",
+    "hplcGcMsPurityMinBp": "col:hplcGcMsPurityMinBp",
+    "activeConcentrationDeviationBp": "col:activeConcentrationDeviationBp",
+    "endotoxinMaxMeuPerMl": "col:endotoxinMaxMeuPerMl",
+    "coldChainTempMinMk": "col:coldChainTempMinMk",
+    "coldChainTempMaxMk": "col:coldChainTempMaxMk",
+    "independentChemistPharmacistDualSignVerified": "col:independentChemistPharmacistDualSignVerified",
+    "storageVolumeCm3": "col:storageVolumeCm3",
+    "transportMassMg": "col:transportMassMg"
+  },
+  "intentId": "urn:uuid:3c501013-9d01-4f50-9b11-000100020003",
+  "intentType": "col:TriageAndAnalyticalAssayAttestation",
+  "targetNodeDid": "did:col:chi:pharmacopoeia-wetlab-01",
+  "nodeDomainArchetype": "col:ChiAssayGatedPharmacopoeiaAndFarmaciaVivaNode",
+  "stockLotId": "LOT-CHI-OPEN-INSULIN-GLARGINE-AND-FARMACIA-VIVA-2026-11",
+  "pharmaceuticalCompoundName": "OPEN_INSULIN_STERILE_VIAL_CASSETTE_100IU_ML",
+  "hplcGcMsPurityMinBp": 9972,
+  "activeConcentrationDeviationBp": 45,
+  "endotoxinMaxMeuPerMl": 180,
+  "coldChainTempMinMk": 275650,
+  "coldChainTempMaxMk": 276450,
+  "independentChemistPharmacistDualSignVerified": true,
+  "storageVolumeCm3": 4500,
+  "transportMassMg": 1850000
+}
+```
+
+---
+
+## 3. Intenções de Montagens Entre Cenários (`v3.3`)
+
+### 3.1 Montagem 1: `ZeroLlmTraumaDispatchToTertiaryFhirAndSigmaDecompressionMontageV50` (Radar de Queda `Phi` / Cordão Vermelho $\to$ Chegada `< 180 s` Socorrista `Chi`/`Beta` $\to$ Pacote `HL7/FHIR` `Omicron` p/ `SAMU 192` $\to$ Descompressão `Sigma`/`Zeta`)
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "col": "https://w3id.org/collective/v1/",
+    "intentId": "col:intentId",
+    "intentType": "@type",
+    "emergencyTraumaDispatchId": "col:emergencyTraumaDispatchId",
+    "bedsideArrivalElapsedSec": "col:bedsideArrivalElapsedSec",
+    "omicronChosenKinFhirPacketCid": "col:omicronChosenKinFhirPacketCid",
+    "sigmaResponderDecompressionHoldId": "col:sigmaResponderDecompressionHoldId",
+    "storageVolumeCm3": "col:storageVolumeCm3",
+    "transportMassMg": "col:transportMassMg"
+  },
+  "intentId": "urn:uuid:3c501014-9d01-4f50-9b11-000100020004",
+  "intentType": "col:ZeroLlmTraumaDispatchToTertiaryFhirAndSigmaDecompressionMontageV50",
+  "emergencyTraumaDispatchId": "TRAUMA-CHI-CLASS1-2026-11-23-009",
+  "bedsideArrivalElapsedSec": 142,
+  "omicronChosenKinFhirPacketCid": "bafybeichiomicronfhirhandoffsamu192packet",
+  "sigmaResponderDecompressionHoldId": "SIGMA-DECOMPRESSION-HOLD-MEDIC-RING-04",
+  "storageVolumeCm3": 32000,
+  "transportMassMg": 9400000
+}
+```
+
+### 3.2 Montagem 2: `FarmaciaVivaAndOpenInsulinToDualHplcDispenseMontageV50` (Flora Medicinal `Eta` + Borossilicato 3.3 `Theta` + Precursores $R_5/R_6$ `Pi` $\to$ Biorreator `Chi` $\to$ Portão Duplo `HPLC`/`GC-MS` $\ge 9.950\,\mathrm{bp}$ `Iota`/`Kappa`)
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "col": "https://w3id.org/collective/v1/",
+    "intentId": "col:intentId",
+    "intentType": "@type",
+    "etaMedicinalFloraOrPiPrecursorCid": "col:etaMedicinalFloraOrPiPrecursorCid",
+    "thetaBorosilicateReactorRunId": "col:thetaBorosilicateReactorRunId",
+    "hplcGcMsPurityMinBp": "col:hplcGcMsPurityMinBp",
+    "independentChemistPharmacistDualSignVerified": "col:independentChemistPharmacistDualSignVerified",
+    "storageVolumeCm3": "col:storageVolumeCm3",
+    "transportMassMg": "col:transportMassMg"
+  },
+  "intentId": "urn:uuid:3c501015-9d01-4f50-9b11-000100020005",
+  "intentType": "col:FarmaciaVivaAndOpenInsulinToDualHplcDispenseMontageV50",
+  "etaMedicinalFloraOrPiPrecursorCid": "bafybeietaanalgesicrenisusandpiopeninsulinprecursor",
+  "thetaBorosilicateReactorRunId": "THETA-BORO33-BIOREACTOR-VESSEL-014",
+  "hplcGcMsPurityMinBp": 9972,
+  "independentChemistPharmacistDualSignVerified": true,
+  "storageVolumeCm3": 18500,
+  "transportMassMg": 6200000
+}
+```
+
+---
+
+## 4. Intenções Autopoéticas do Ciclo de Vida do Nó e da Ontologia (`v3.3`)
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "col": "https://w3id.org/collective/v1/",
+    "genesis": "col:NodeGenesisIntent",
+    "evolution": "col:NodeEvolutionIntent",
+    "decommission": "col:NodeDecommissionIntent",
+    "ontologyLifecycle": "col:OntologyLifecycleIntent",
+    "bootstrapPathway": "col:bootstrapPathway",
+    "pathway4GuestSanctuaryEnabled": "col:pathway4GuestSanctuaryEnabled",
+    "intentServingFitnessBp": "col:intentServingFitnessBp",
+    "layer7DependencyRatioBp": "col:layer7DependencyRatioBp",
+    "unencryptedR0ClinicalRecordsCount": "col:unencryptedR0ClinicalRecordsCount",
+    "layer3LedgerBalanceBcc": "col:layer3LedgerBalanceBcc",
+    "kmsEnclaveZeroizationDurationMs": "col:kmsEnclaveZeroizationDurationMs",
+    "oasisCanarySimulationTicks": "col:oasisCanarySimulationTicks"
+  },
+  "genesis": {
+    "bootstrapPathway": "LOCAL_MESH_SEED",
+    "pathway4GuestSanctuaryEnabled": true
+  },
+  "evolution": {
+    "intentServingFitnessBp": 9820,
+    "layer7DependencyRatioBp": 290,
+    "oasisCanarySimulationTicks": 10000
+  },
+  "decommission": {
+    "unencryptedR0ClinicalRecordsCount": 0,
+    "layer3LedgerBalanceBcc": 0,
+    "kmsEnclaveZeroizationDurationMs": 34
+  },
+  "ontologyLifecycle": {
+    "oasisCanarySimulationTicks": 10000
+  }
+}
+```

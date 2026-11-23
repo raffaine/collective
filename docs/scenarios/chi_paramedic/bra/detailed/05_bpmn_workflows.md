@@ -1,0 +1,87 @@
+# Módulo 05: Fluxos de Trabalho BPMN 2.0 Executáveis, Despacho de Trauma Zero-LLM, Farmacopeia Travada por Ensaio e Montagens Entre Cenários — Cenário Qui (`SCN-CHI-PARAMEDIC`)
+
+* **Cenário:** Cenário Qui — Triagem Clínica Zero-LLM, Atenção Primária, Luta Antimanicomial e Farmacopeia Aberta (`SCN-CHI-PARAMEDIC`)
+* **Índice Detalhado Mestre:** [./README.md](./README.md)
+* **Espelho em Inglês:** [../../detailed/05_bpmn_workflows.md](../../detailed/05_bpmn_workflows.md)
+
+---
+
+## 1. Fluxo Operacional dos Domínios A e B, Despacho Zero-LLM `< 500 ms` e Portão Duplo `HPLC`/`GC-MS` $\ge 9.950\,\mathrm{bp}$
+
+O diagrama abaixo especifica a execução acoplada do **Domínio A (`ChiZeroLlmTraumaPrimaryAndPeerRespiteClinicNode`)** e do **Domínio B (`ChiAssayGatedPharmacopoeiaAndFarmaciaVivaNode`)**, aplicando o despacho determinístico de trauma Zero-LLM, o acolhimento psíquico antimanicomial, a descompressão automática do socorrista no `Cenário Sigma` e a liberação farmacêutica travada por solenoide mediante ensaio duplo `HPLC`/`GC-MS` $\ge 9.950\,\mathrm{bp}$:
+
+```mermaid
+stateDiagram-v2
+    [*] --> ZeroLlmHardwareTrigger
+    state "Domínio A: ChiZeroLlmTraumaPrimaryAndPeerRespiteClinicNode" as DomainA {
+        ZeroLlmHardwareTrigger: Cordão Vermelho Físico / Botão de Emergência / Radar de Queda 60 GHz do Cenário Fi\nCaminho 100% Determinístico (zeroLlmDeterministicTriageVerified == true; Alerta Pager <500 ms)
+        FastPathMedicArrival: Preempção L2 de Via Rápida (priority: 999) Retém Elevadores e Portas de Corredor\nSocorristas Capa T2/T3 Chegam em <180 s com Maleta de Trauma/DEA Lacrada via NFC (storageVolumeCm3, transportMassMg)
+        StabilizeOrTertiaryFhir: Estabilizar em R0_CLINICAL_ENCLAVE (domesticCareTokenMinting == 0 no Livro-Contábil)\nOU Exportar HL7/FHIR Minimizado + Procuração Ômicron p/ SAMU 192 / Hospital Terciário SUS
+        AutoSigmaDecompression: Acionar Automaticamente Pausa de Descompressão no Cenário Sigma e Casa de Banhos Cenário Zeta
+        ZeroLlmHardwareTrigger --> FastPathMedicArrival
+        FastPathMedicArrival --> StabilizeOrTertiaryFhir
+        StabilizeOrTertiaryFhir --> AutoSigmaDecompression
+    }
+
+    state "Domínio B: ChiAssayGatedPharmacopoeiaAndFarmaciaVivaNode" as DomainB {
+        BioreactorAndBotanicalRun: Sintetizar Open-Insulin / Antibióticos ou Manipular Extrato de Farmácia Viva do Cenário Eta\nem Vidraria de Borossilicato 3.3 do Cenário Teta
+        DualHplcGcMsPurityGate: Químico Analítico + Farmacêutico Capa T3 Independentes Executam HPLC e GC-MS Duplos + LAL Endotoxina\n(Pureza >= 9.950 bp / 99,5%? Desvio Ativo <= +/-200 bp? Endotoxina <= 500 mEU/mL? Cadeia Fria 275.150..277.150 mK?)
+        UnlockDispensarySolenoid: Destravar Solenoide do Gabinete Farmacêutico (storageVolumeCm3, transportMassMg; Custo 0 Tokens)
+        QuarantineToMuPyrolysis: Trancar Solenoide! Desviar Lote Fora de Especificação p/ Pirólise do Cenário Mi (material_id = 99)
+        BioreactorAndBotanicalRun --> DualHplcGcMsPurityGate
+        DualHplcGcMsPurityGate --> UnlockDispensarySolenoid: Todos os Portões Aprovados + Co-Assinatura Dupla T3
+        DualHplcGcMsPurityGate --> QuarantineToMuPyrolysis: Pureza < 9.950 bp OU Excursão Térmica
+    }
+```
+
+---
+
+## 2. Cascata de Adaptação BPMN de Camada 4 de Três Níveis (Verificada em 10.000 Ticks no Oasis)
+
+Quando ocorrem picos clínicos ou anomalias de cadeia fria durante a execução em `ChiZeroLlmTraumaPrimaryAndPeerRespiteClinicNode` ou `ChiAssayGatedPharmacopoeiaAndFarmaciaVivaNode`, o `col-curationd` aplica a **Cascata de Adaptação BPMN de Camada 4 de 3 Níveis**:
+
+| Nível da Cascata | Condição de Disparo no Cenário Qui | Comportamento Determinístico de Adaptação de Camada 4 |
+| :--- | :--- | :--- |
+| **Nível 1: Escalonamento Automático de Parâmetros SI** | Onda de calor de verão aumenta a carga térmica sobre o cofre de cadeia fria `[275.150, 277.150] mK` ($2{,}0\text{–}4{,}0^\circ\mathrm{C}$) de insulina e vacinas. | Aumenta automaticamente o ciclo de trabalho do compressor/Peltier de $48\,\mathrm{V}$ DC (`mW`) e aciona o banco de gelo de mudança de fase, mantendo a temperatura interna travada em `275,950 mK` ($2{,}8^\circ\mathrm{C}$). |
+| **Nível 2: Substituição Governada de Macro-Subprocesso** | O anel primário de socorristas do bairro já está em atendimento quando um segundo alerta Classe 1 dispara, ou um paciente exige cirurgia/UTI terciária além do escopo da clínica local. | Substitui por macro-subprocesso BPMN pré-ratificado: (a) aciona imediatamente o anel reserva de socorristas $R_2$ adjacente e despacha um triciclo elétrico paramédico do `Cenário Beta` (`storageVolumeCm3`, `transportMassMg`); (b) compila um pacote `HL7/FHIR` `TertiaryHospitalEscalationPacket` minimizado em dados + procuração de parentesco escolhido do `Cenário Ômicron` para transferência ao `SAMU 192` / `SUS`. |
+| **Nível 3: Bloqueio Rígido Constitucional de Restrição Verdadeira** | Tentativa de rotear triagem de emergência por um chatbot LLM (`ERR_STOCHASTIC_LLM_TRIAGE_BANNED`), dispensar medicamento manipulado com `hplcGcMsPurityMinBp < 9950` ou sem co-assinatura dupla químico/farmacêutico (`ERR_UNASSAYED_PHARMA_DISPENSE_BLOCKED`), introduzir disruptores endócrinos (`PFAS`/parabenos/ftalatos) em produtos de higiene ou cosméticos (`ERR_ENDOCRINE_DISRUPTOR_COSMETIC_VETO`), reter perfis pessoais de pedidos de saúde/higiene em $R_0$ (`ERR_R0_HEALTH_HYGIENE_PROFILE_BREACH`), acionar polícia para crise de saúde mental (`ERR_CARCERAL_MENTAL_HEALTH_RESPONSE_VETO`) ou cobrar tokens por cuidado de saúde (`ERR_CARE_MONETIZATION_FORBIDDEN`). | **Bloqueio rígido imediato.** O solenoide do gabinete farmacêutico permanece mecanicamente trancado, frascos fora de especificação vão para pirólise no `Cenário Mi` (`material_id = 99`) e o cuidado clínico/higiene permanece $100\%$ gratuito, privado e incondicional. |
+
+---
+
+## 3. Orquestrações BPMN de Montagens Entre Cenários
+
+### 3.1 Montagem 1: `ZeroLlmTraumaDispatchToTertiaryFhirAndSigmaDecompressionMontageV50` (Radar de Queda `Phi` / Cordão Vermelho $\to$ Chegada `< 180 s` Socorrista `Chi`/`Beta` $\to$ Pacote `HL7/FHIR` `Omicron` p/ `SAMU 192` $\to$ Descompressão `Sigma`/`Zeta`)
+
+```mermaid
+flowchart TD
+    Trigger["Radar de Queda mmWave 60 GHz do Cenário Fi (phi_elder) OU Cordão Vermelho Físico na Parede\nDispara EmergencyTraumaDispatchIntent Zero-LLM (Alerta Pager < 500 ms, Via Rápida L2 priority: 999)"]
+    MedicArrival["Domínio A do Cenário Qui (ChiZeroLlmTraumaPrimaryAndPeerRespiteClinicNode) + Triciclo Paramédico Elétrico do Cenário Beta\nChegam à Cabeceira em < 180 s com Maleta de Trauma/DEA Lacrada via NFC (storageVolumeCm3, transportMassMg)"]
+    OmicronFhir["Estabilizar em R0_CLINICAL_ENCLAVE (0 Tokens) OU Exportar HL7/FHIR Minimizado em Dados\n+ Procuração de Parentesco Escolhido do Cenário Ômicron (omicron_kinship) p/ SAMU 192 / Hospital Terciário SUS"]
+    SigmaDecomp["Cenário Sigma (sigma_burnout) + Cenário Zeta (zeta_lodging)\nAuto-Armam Escudo de Descompressão Pós-Chamado e Horário de Hidroterapia Quente p/ o Anel de Socorristas"]
+
+    Trigger --> MedicArrival --> OmicronFhir --> SigmaDecomp
+```
+
+### 3.2 Montagem 2: `FarmaciaVivaAndOpenInsulinToDualHplcDispenseMontageV50` (Flora Medicinal `Eta` + Borossilicato 3.3 `Theta` + Precursores $R_5/R_6$ `Pi` $\to$ Biorreator `Chi` $\to$ Portão Duplo `HPLC`/`GC-MS` $\ge 9.950\,\mathrm{bp}$ `Iota`/`Kappa`)
+
+```mermaid
+flowchart TD
+    Precursors["Flora Medicinal Padronizada do Cenário Eta (eta_coppice) (Farmácias Vivas RENISUS)\n+ Reatores de Borossilicato 3.3 e Soro USP do Cenário Teta + Precursores Essenciais R5/R6 do Cenário Pi"]
+    ChiWetLab["Domínio B do Cenário Qui (ChiAssayGatedPharmacopoeiaAndFarmaciaVivaNode)\nSíntese de Open-Insulin / Antibióticos em Biorreator e Padronização Fitoterápica"]
+    DualAssay["Químico Analítico + Farmacêutico Capa T3 Independentes (Cenário Iota/Capa) Co-Assinam HPLC e GC-MS Duplos\n(Pureza >= 9.950 bp, Endotoxina <= 500 mEU/mL, Cadeia Fria 275.150..277.150 mK, storageVolumeCm3, transportMassMg)"]
+    DispenseOrMu["Aprovado: Destravar Solenoide do Gabinete Farmacêutico p/ Dispensação Gratuita (domesticCareTokenMinting == 0)\nReprovado: Auto-Quarentena p/ Pirólise de Alta Temperatura do Cenário Mi (mu_extraction, material_id = 99)"]
+
+    Precursors --> ChiWetLab --> DualAssay --> DispenseOrMu
+```
+
+---
+
+## 4. Fluxo de Trabalho BPMN do Ciclo de Vida Autopoético do Nó (`NodeGenesisIntent` $\to$ `NodeEvolutionIntent` $\to$ `NodeDecommissionIntent`)
+
+```mermaid
+flowchart LR
+    G["NodeGenesisIntent\nVia A: LOCAL_MESH_SEED (Três Bibliotecas Soberanas)\nVia B: LEGACY_BEACON_BOOTSTRAP (Socorristas Populares / Ambulatório HTML5 -> Appliance DIN)\n+ Santuário Universal da Via 4 R0_GUEST de Emergência, Atenção Primária e Acolhimento desde o Tick 0"]
+    E["NodeEvolutionIntent\nEscala (Delta N_s, Delta N_p) + Adequação de 5 Pilares F_node em [0, 10.000 bp]\n+ Libertação Zero-Stat Estágio I -> II -> III (Canário Oasis de 10.000 Ticks)"]
+    D["NodeDecommissionIntent (Descomissionamento Limpo de 6 Portões)\n1. Continuidade de Pacientes Ativos | 2. Dotação em Cadeia Fria e Pirólise Mi\n3. 0 Prontuários R0 Abertos | 4. Três Bibliotecas e BBS+ | 5. L3=0 | 6. KMS <100ms"]
+    G --> E --> D
+```

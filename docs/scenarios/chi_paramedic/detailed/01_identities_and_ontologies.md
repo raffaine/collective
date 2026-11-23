@@ -1,0 +1,211 @@
+# Module 01: Identities, Dual-Domain Ontologies, SHACL Shapes & 6-Stage Ontological Lifecycle — Scenario Chi (`SCN-CHI-PARAMEDIC`)
+
+* **Scenario:** Scenario Chi — Zero-LLM Clinical Triage, Primary Care & Assay-Gated Pharmacopoeia (`SCN-CHI-PARAMEDIC`)
+* **Master Detailed Index:** [./README.md](./README.md)
+* **Portuguese Mirror:** [../bra/detailed/01_identities_and_ontologies.md](../bra/detailed/01_identities_and_ontologies.md)
+
+---
+
+## 1. Dual-Domain Node Identity & Cryptographic Credentials (`did:col:chi`)
+
+Every clinical sanctuary and analytical pharmacopoeia wet-lab in Scenario Chi mints an Ed25519 / BBS+ sovereign identity (`did:col:chi:...`) scoped to one or both of Scenario Chi's operational node domains:
+
+1. **Domain A — `ChiZeroLlmTraumaPrimaryAndPeerRespiteClinicNode`:**
+   * **Physical & Cryptographic Anchors:** Hardware-wired Zero-LLM red emergency pull-cords and sub-$500\,\mathrm{ms}$ LoRa/UWB trauma pagers, NFC-sealed trauma/AED bags, primary-care / dental / midwifery exam suites, camera-free non-carceral peer-respite garden rooms (`Lei 10.216/2001`), patient-keyed `R0_CLINICAL_ENCLAVE` storage, and a `priority: 999` `EnvelopingBoundaryLeaseV50`.
+   * **Steward Roles & `BBS+` Capabilities:** Street Medic / Paramedic (`cap:chi:t2_paramedic`), Physician / RN / Midwife / Dentist (`cap:chi:t3_clinician`), and Trauma-Informed Peer-Respite Counselor (`cap:chi:peer_respite`).
+2. **Domain B — `ChiAssayGatedPharmacopoeiaAndFarmaciaVivaNode`:**
+   * **Physical & Cryptographic Anchors:** `Scenario Theta` borosilicate 3.3 bioreactor and compounding suite, dual `HPLC` and `GC-MS` analytical chromatography instruments, Limulus Amebocyte Lysate (`LAL`) endotoxin reader, solenoid-interlocked $[275{,}150,\, 277{,}150]\,\mathrm{mK}$ ($2.0\text{–}4.0^\circ\mathrm{C}$) cold-chain pharmacy vaults (`PharmacopoeiaAndColdChainStockLotV50`: `storageVolumeCm3`, `transportMassMg`), and automated `Scenario Mu` pyrolysis quarantine chute (`material_id = 99`).
+   * **Steward Roles & `BBS+` Capabilities:** Bioreactor & *Farmácia Viva* Compounding Pharmacist (`cap:chi:t3_pharmacist`) and Independent Analytical Chemist (`cap:chi:t3_analytical_chemist`).
+
+---
+
+## 2. Canonical W3C `SHACL` Shapes (`https://w3id.org/collective/v1/`)
+
+All shapes enforce `@vocab: null`, zero IEEE 754 floating-point values (`floats == []`), and 64-bit integer SI / basis-point (`bp`) units:
+
+```turtle
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix col: <https://w3id.org/collective/v1/> .
+
+col:ChiZeroLlmTraumaPrimaryAndPeerRespiteClinicNodeShape a sh:NodeShape ;
+    sh:targetClass col:ChiZeroLlmTraumaPrimaryAndPeerRespiteClinicNode ;
+    sh:closed true ;
+    sh:property [
+        sh:path col:zeroLlmDeterministicTriageVerified ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "100% deterministic hardware/firmware emergency triage path (0 stochastic LLM/NLU code)."
+    ] ;
+    sh:property [
+        sh:path col:traumaPagerAlertMaxLatencyMs ;
+        sh:datatype xsd:long ;
+        sh:maxInclusive 500 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Maximum sub-500 ms alert propagation latency from red pull-cord or mmWave fall radar to on-call medic pagers."
+    ] ;
+    sh:property [
+        sh:path col:domesticCareTokenMinting ;
+        sh:datatype xsd:long ;
+        sh:hasValue 0 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Unconditional constitutional guarantee: all clinical, dental, midwifery, and mental-health care mints 0 tokens."
+    ] ;
+    sh:property [
+        sh:path col:nonCarceralPeerRespiteZeroPoliceVerified ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Guarantees acute mental-health crises route strictly to trauma-informed peer-respite medics (Lei 10.216/2001), never armed police."
+    ] ;
+    sh:property [
+        sh:path col:holisticPreventiveAndPtOtTherapiesEnabled ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Verifies active operation of holistic/integrative preventive care circles (PNPIC) and medical, physical, speech, and occupational therapies (PT/OT)."
+    ] .
+
+col:ChiAssayGatedPharmacopoeiaAndFarmaciaVivaNodeShape a sh:NodeShape ;
+    sh:targetClass col:ChiAssayGatedPharmacopoeiaAndFarmaciaVivaNode ;
+    sh:closed true ;
+    sh:property [
+        sh:path col:hplcGcMsPurityMinBp ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 9950 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Mandatory >= 9,950 bp (99.5%) analytical purity gate verified by dual HPLC and GC-MS before pharmacy solenoid unlock."
+    ] ;
+    sh:property [
+        sh:path col:endotoxinMaxMeuPerMl ;
+        sh:datatype xsd:long ;
+        sh:maxInclusive 500 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Maximum bacterial endotoxin ceiling of <= 500 mEU/mL for injectable/parenteral batches."
+    ] ;
+    sh:property [
+        sh:path col:endocrineDisruptorPfasParabenPhthalateMg ;
+        sh:datatype xsd:long ;
+        sh:hasValue 0 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Strict 0 mg tolerance for PFAS, parabens, phthalates, or heavy metals in daily hygiene, oral-care, and dermatological cosmetics."
+    ] ;
+    sh:property [
+        sh:path col:independentChemistPharmacistDualSignVerified ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Separation-of-duties invariant: synthesis team cannot self-clear; independent Kappa T3 analytical chemist + pharmacist must co-sign."
+    ] .
+
+col:AnonymousCareAndHygieneAppetiteLeaseV50Shape a sh:NodeShape ;
+    sh:targetClass col:AnonymousCareAndHygieneAppetiteLeaseV50 ;
+    sh:closed true ;
+    sh:property [
+        sh:path col:depersonalizedCareTherapyOrHygieneVector ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Blinded community need signal for holistic preventive circles, physical/occupational therapy workshops, or hygiene/cosmetic formulations."
+    ] ;
+    sh:property [
+        sh:path col:kAnonymityBatchMinMembers ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 5 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Minimum k >= 5 aggregation threshold before surfacing a care, therapy, or hygiene demand signal."
+    ] ;
+    sh:property [
+        sh:path col:memberR0HealthAndHygieneProfileZeroRetentionVerified ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Guarantees 0% retention of individual R0 health, rehabilitation, or cosmetic/hygiene requests."
+    ] ;
+    sh:property [
+        sh:path col:communalNeedDensityBp ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 0 ; sh:maxInclusive 10000 ;
+        sh:minCount 1 ; sh:maxCount 1
+    ] .
+
+col:PharmacopoeiaAndColdChainStockLotV50Shape a sh:NodeShape ;
+    sh:targetClass col:PharmacopoeiaAndColdChainStockLotV50 ;
+    sh:closed true ;
+    sh:property [
+        sh:path col:stockLotId ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ; sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path col:storageVolumeCm3 ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "64-bit integer physical displacement volume in cubic centimeters (cm3) for insulated cold-chain vial cassettes, trauma bags, and borosilicate carboys."
+    ] ;
+    sh:property [
+        sh:path col:transportMassMg ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "64-bit integer transport mass in milligrams (mg) for Scenario Beta paramedic e-trike and cold-chain drone/shuttle routing."
+    ] ;
+    sh:property [
+        sh:path col:coldChainTempMinMk ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 275150 ;
+        sh:minCount 1 ; sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path col:coldChainTempMaxMk ;
+        sh:datatype xsd:long ;
+        sh:maxInclusive 277150 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Uninterrupted [275,150, 277,150] mK (2.0..4.0 C) cold-chain envelope for insulin, vaccines, and biologics."
+    ] .
+
+col:ZeroLlmTraumaDispatchToTertiaryFhirAndSigmaDecompressionMontageV50Shape a sh:NodeShape ;
+    sh:targetClass col:ZeroLlmTraumaDispatchToTertiaryFhirAndSigmaDecompressionMontageV50 ;
+    sh:closed true ;
+    sh:property [ sh:path col:emergencyTraumaDispatchId ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path col:bedsideArrivalElapsedSec ; sh:datatype xsd:long ; sh:maxInclusive 180 ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path col:omicronChosenKinFhirPacketCid ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path col:sigmaResponderDecompressionHoldId ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path col:storageVolumeCm3 ; sh:datatype xsd:long ; sh:minInclusive 1 ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path col:transportMassMg ; sh:datatype xsd:long ; sh:minInclusive 1 ; sh:minCount 1 ; sh:maxCount 1 ] .
+
+col:FarmaciaVivaAndOpenInsulinToDualHplcDispenseMontageV50Shape a sh:NodeShape ;
+    sh:targetClass col:FarmaciaVivaAndOpenInsulinToDualHplcDispenseMontageV50 ;
+    sh:closed true ;
+    sh:property [ sh:path col:etaMedicinalFloraOrPiPrecursorCid ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path col:thetaBorosilicateReactorRunId ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path col:hplcGcMsPurityMinBp ; sh:datatype xsd:long ; sh:minInclusive 9950 ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path col:storageVolumeCm3 ; sh:datatype xsd:long ; sh:minInclusive 1 ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path col:transportMassMg ; sh:datatype xsd:long ; sh:minInclusive 1 ; sh:minCount 1 ; sh:maxCount 1 ] .
+
+col:AnonymousClinicalAndEmergencySanctuaryPassV50Shape a sh:NodeShape ;
+    sh:targetClass col:AnonymousClinicalAndEmergencySanctuaryPassV50 ;
+    sh:closed true ;
+    sh:property [
+        sh:path col:ephemeralBlindedGuestToken ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Pathway 4 R0_GUEST token guaranteeing unconditional emergency trauma, primary/dental/midwifery care, essential medicines, and non-carceral peer respite with zero identity registration and 0 billing."
+    ] .
+```
+
+---
+
+## 3. Six-Stage Operational Lifecycle of Semantic Intents, Meanings & Ontologies
+
+Complementing the static mathematical proofs in the Layer 6 Companion Volume ([Chapter 2: Uniform Semantic Foundation](../../../../doc/book_layer6/chapters/02_uniform_semantic_foundation.tex)), Scenario Chi executes the **6-Stage Operational Lifecycle**:
+
+| Lifecycle Stage | Scenario Chi Operational Realization (`ChiZeroLlmTraumaPrimaryAndPeerRespiteClinicNode` & `ChiAssayGatedPharmacopoeiaAndFarmaciaVivaNode`) |
+| :--- | :--- |
+| **Stage 1: Vernacular Emergence in Local Dialect Subgraph ($G_{\mathrm{dialect}}^{(k)}$)** | A midwife, street medic, or analytical chemist proposes a clinical or *Farmácia Viva* protocol refinement in $G_{\mathrm{dialect}}^{(k)}$ (e.g., an `HPLC` marker peak for standardized *Mikania glomerata* / guaco bronchodilator syrup or a post-match sports hydration protocol with `Scenario Lambda`). |
+| **Stage 2: Edge SI Localization Functor & QUDT 64-Bit Integer SI / `SHACL` Binding** | The Edge SI Localization Functor binds clinical units (`99.65% HPLC purity`, `2.8 °C cold chain`, `140 s arrival`, `4.2 kg trauma bag`) to 64-bit integer SI properties (`hplcGcMsPurityMinBp: 9965`, `coldChainTempMk: 275950`, `bedsideArrivalElapsedSec: 140`, `storageVolumeCm3`, `transportMassMg`). |
+| **Stage 3: `@vocab: null`, Zero-Float, `RDFC-1.0` Isomorphism & 10,000-Tick Oasis Canary** | `col-curationd` verifies `@vocab: null`, `floats == []`, and `zeroLlmDeterministicTriageVerified == true`, requires $N \ge 3$ multi-node replication (`Scenario Iota`), and replays 10,000 ticks in Oasis (`Layer 1b`, `0x01`) including mass-casualty and cold-chain power-loss drills. |
+| **Stage 4: Working-Group Ratification Under $V_i(t) = 1 + R_i(t)$ & Offline `Context_CID` Pinning** | Ratified by the Clinical & Analytical Pharmacopoeia Working Group ($N_s > R_i(t) + 2$, paired with Pillar II `Kappa T3` clinical/chemical safety verification) and pinned offline across Alexandria. |
+| **Stage 5: Downward Compilation, Dormant Equilibrium ("The $\TeX$ Asymptote") & Substrate Drift Decompilation** | Compiles into Layer 4 `col-execd`. If a refrigerated insulin cassette experiences a `281,150 mK` ($8.0^\circ\mathrm{C}$) thermal excursion, `col-execd` immediately locks the dispensation solenoid (Tier 3 Hard-Block) and decompiles the drift log into a visual **Layer 6 Semantic Diff**. Mature ACLS resuscitation and WHO Essential Medicine monographs enter **Dormant Equilibrium ("The $\TeX$ Asymptote")**. |
+| **Stage 6: Stigmergic Thermodynamic Ranking & Non-Breaking `@context` Aliasing** | Ranks synthesis and extraction protocols by verified `HPLC` yield and clinical safety across peered nodes, retiring legacy fields via non-breaking `@context` aliases. |

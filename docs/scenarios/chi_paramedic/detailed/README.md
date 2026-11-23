@@ -1,0 +1,33 @@
+# Detailed Engineering Specification Suite (`v3.3`) — Scenario Chi: Zero-LLM Clinical Triage, Primary Care & Assay-Gated Pharmacopoeia (`SCN-CHI-PARAMEDIC`)
+
+* **Scenario Identifier:** `SCN-CHI-PARAMEDIC`
+* **Horizontal Wave:** Wave F (Health, Resilience, Elder Care, Justice & Terminal Decoupling)
+* **Conceptual Overview:** [../README.md](../README.md)
+* **Versioned Full-Stack Specification:** [../versions/v1_full_stack_spec.md](../versions/v1_full_stack_spec.md)
+* **Portuguese Edition (Suíte Detalhada PT-BR):** [../bra/detailed/README.md](../bra/detailed/README.md)
+
+---
+
+## 1. Dual-Domain Operational Node Architecture
+
+To prevent clinical emergency response and private patient care from ever being compromised by unverified pharmaceutical synthesis—or vice versa—Scenario Chi separates its operational surface into two specialized node archetypes:
+
+1. **Domain A — Zero-LLM Deterministic Trauma Dispatch, Primary/Preventive Clinic & Non-Carceral Peer-Respite Sanctuary (`ChiZeroLlmTraumaPrimaryAndPeerRespiteClinicNode`):**
+   * **Core Responsibility:** Governs **Zero-LLM Deterministic Emergency Trauma & Cardiac Triage (`EmergencyTraumaDispatchIntent`, `< 500 ms` red pull-cord alert, `< 180 s` bedside arrival)**, **Comprehensive Primary Care, Preventive Medicine (`Scenario Lambda` biomechanical resilience bridge), Atraumatic Restorative Dentistry & Midwifery (`ClinicalAndPharmacopoeiaIntent`, `domesticCareTokenMinting == 0`)**, **Non-Carceral Anti-Asylum Peer-Respite Sanctuary Suites (`Lei Federal nº 10.216/2001` Nise da Silveira legacy, zero police dispatch)**, **Responder-Ring Encrypted Clinical Enclaves (`R0_CLINICAL_ENCLAVE`)**, **Automatic Post-Call Responder Decompression (`Scenario Sigma`/`Zeta`)**, and **Data-Minimized Tertiary `HL7/FHIR` Hospital / `SUS SAMU 192` Escalation (`TertiaryHospitalEscalationPacket`)**.
+   * **Constitutional Invariants:** $100\%$ deterministic hardware/firmware emergency triage path (`zeroLlmDeterministicTriageVerified == true`), unconditional zero-token care (`domesticCareTokenMinting == 0`), zero armed police response to mental-health crises (`nonCarceralPeerRespiteZeroPoliceVerified == true`), and patient-held $R_0$ clinical encryption.
+2. **Domain B — Assay-Gated Open Pharmacopoeia, Bioreactor Synthesis & *Farmácia Viva* Wet-Lab (`ChiAssayGatedPharmacopoeiaAndFarmaciaVivaNode`):**
+   * **Core Responsibility:** Governs synthesis and compounding of WHO Essential Medicines (`Open-Insulin`, antibiotics, analgesics, oral rehydration salts, local anesthetics) and standardized *Farmácias Vivas* (`RENISUS`, `Scenario Eta` medicinal flora) locked behind mandatory dual independent `HPLC` and `GC-MS` analytical purity gates (`TriageAndAnalyticalAssayAttestation`, `PharmacopoeiaAndColdChainStockLotV50`: `storageVolumeCm3`, `transportMassMg`, `hplcGcMsPurityMinBp >= 9950`, `endotoxinMaxMeuPerMl <= 500`, `coldChainTempMinMk: 275150`, `coldChainTempMaxMk: 277150`).
+   * **Constitutional Invariants:** Hard Layer 2 solenoid interlock barring dispensation until an independent `Kappa T3` analytical chemist and `Kappa T3` pharmacist co-sign the $\ge 9{,}950\,\mathrm{bp}$ ($99.5\%$) purity and endotoxin assay (`independentChemistPharmacistDualSignVerified == true`); out-of-spec or thermally degraded vials automatically route to `Scenario Mu` high-temperature pyrolysis (`material_id = 99`).
+
+---
+
+## 2. Modular Engineering Index
+
+| Module | File Link | Engineering Scope & Verification Focus |
+| :--- | :--- | :--- |
+| **Module 01: Identities, Ontologies & SHACL** | [01_identities_and_ontologies.md](./01_identities_and_ontologies.md) | Dual-Domain `SHACL` shapes (`ChiZeroLlmTraumaPrimaryAndPeerRespiteClinicNode`, `ChiAssayGatedPharmacopoeiaAndFarmaciaVivaNode`), `PharmacopoeiaAndColdChainStockLotV50` (`storageVolumeCm3`, `transportMassMg`), `ZeroLlmTraumaDispatchToTertiaryFhirAndSigmaDecompressionMontageV50`, `FarmaciaVivaAndOpenInsulinToDualHplcDispenseMontageV50`, `AnonymousClinicalAndEmergencySanctuaryPassV50`, and the 6-Stage Ontology Lifecycle. |
+| **Module 02: Semantic Intents & Payloads** | [02_semantic_intents.md](./02_semantic_intents.md) | Zero-float, `@vocab: null` JSON-LD payloads for `EmergencyTraumaDispatchIntent`, `ClinicalAndPharmacopoeiaIntent`, `TriageAndAnalyticalAssayAttestation`, `TertiaryHospitalEscalationPacket`, the two cross-scenario montage intents, and the 4 lifecycle intents. |
+| **Module 03: UI/UX, Lenses & Screenless Modalities** | [03_ui_ux_and_lenses.md](./03_ui_ux_and_lenses.md) | 6 Sovereign Operational Lenses (Zero-LLM Trauma Pager & Red Pull-Cord, `HPLC`/`GC-MS` Open-Pharmacopoeia Assay Slate, Private $R_0$ Clinical/Midwifery Chart & `HL7/FHIR` Exporter, Non-Carceral Peer-Respite Sanctuary Console, Trauma Kit NFC Seal, and Pathway 4 Universal Care Kiosk), Edge SI Localization, and 4 ASCII wireframes. |
+| **Module 04: Scale-Adaptive Governance & Fitness** | [04_governance_models.md](./04_governance_models.md) | Unified voting weight $V_i(t) = 1 + R_i(t)$ paired with Pillar II `T3` clinical licensure interlocks, Fast-Path `priority: 999` Medical Preemption, 5-Pillar Intent-Serving Fitness ($\mathcal{F}_{\mathrm{node}} \in [0, 10{,}000\,\mathrm{bp}]$), and 6-Gate Clean Termination. |
+| **Module 05: Executable BPMN 2.0 Workflows** | [05_bpmn_workflows.md](./05_bpmn_workflows.md) | Mermaid state machines and flowcharts for the Zero-LLM `< 500 ms` Trauma Dispatch, Solenoid-Locked `HPLC`/`GC-MS` $\ge 9{,}950\,\mathrm{bp}$ Pharmacopoeia Gate, 3-Tier L4 BPMN Cascade, Cross-Scenario Montages, and Autopoietic Node Lifecycle. |
+| **Module 06: Layer 7 Providers, APIs & Retrofits** | [06_layer7_providers_and_apis.md](./06_layer7_providers_and_apis.md) | `SUS` (`Lei 8.080/1990`) & `SAMU 192` tertiary `HL7/FHIR` bridge, *Farmácias Vivas* (`Decreto 5.813/2006` / `RDC 18/2013`), Anti-Asylum Psychiatric Reform (`Lei 10.216/2001`), `R0_CLINICAL_ENCLAVE` subpoena immunity, Mundane Semantic Camouflage Filter, and Stage I $\to$ Stage III Zero-Stat Liberation. |

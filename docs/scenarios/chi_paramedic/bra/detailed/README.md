@@ -1,0 +1,33 @@
+# Suíte de Especificação de Engenharia Detalhada (`v3.3`) — Cenário Qui: Triagem Clínica Zero-LLM, Atenção Primária, Luta Antimanicomial e Farmacopeia Aberta (`SCN-CHI-PARAMEDIC`)
+
+* **Identificador do Cenário:** `SCN-CHI-PARAMEDIC`
+* **Onda Horizontal:** Onda F (Saúde, Resiliência, Envelhecimento, Justiça Transformativa e Desacoplamento Terminal)
+* **Visão Conceitual:** [../README.md](../README.md)
+* **Especificação Full-Stack Versionada:** [../../versions/v1_full_stack_spec.md](../../versions/v1_full_stack_spec.md)
+* **Edição em Inglês (Detailed Suite EN):** [../../detailed/README.md](../../detailed/README.md)
+
+---
+
+## 1. Arquitetura Operacional de Nó de Domínio Duplo
+
+Para evitar que a resposta clínica de emergência e o cuidado privado ao paciente sejam comprometidos por síntese farmacêutica sem ensaio — ou vice-versa —, o Cenário Qui separa sua superfície operacional em dois arquétipos de nó especializados:
+
+1. **Domínio A — Despacho Determinístico de Trauma Zero-LLM, Clínica de Atenção Primária/Preventiva e Santuário de Acolhimento Antimanicomial (`ChiZeroLlmTraumaPrimaryAndPeerRespiteClinicNode`):**
+   * **Responsabilidade Central:** Governa a **Triagem Aguda Determinística de Trauma e Emergência Cardíaca Zero-LLM (`EmergencyTraumaDispatchIntent`, alerta `< 500 ms` por cordão vermelho físico, chegada à cabeceira em `< 180 s`)**, a **Atenção Primária Integral, Medicina Preventiva (ponte de resiliência biomecânica com o `Cenário Lambda`), Odontologia Restauradora Atraumática e Obstetrícia/Parto Humanizado (`ClinicalAndPharmacopoeiaIntent`, `domesticCareTokenMinting == 0` no Livro-Contábil)**, as **Suítes de Acolhimento Psíquico Não-Carcerário (`Lei Federal nº 10.216/2001` — Reforma Psiquiátrica e Luta Antimanicomial legada por Nise da Silveira, zero despacho policial)**, os **Enclaves Clínicos Criptografados em $R_0$ (`R0_CLINICAL_ENCLAVE`)**, a **Descompressão Automática Pós-Chamado do Socorrista (`Cenário Sigma`/`Zeta`)** e o **Escalonamento Terciário `HL7/FHIR` Minimizado em Dados para o `SUS` / `SAMU 192` (`TertiaryHospitalEscalationPacket`)**.
+   * **Invariantes Constitucionais:** Caminho de triagem de emergência $100\%$ determinístico em hardware/firmware (`zeroLlmDeterministicTriageVerified == true`), cuidado incondicional com custo zero (`domesticCareTokenMinting == 0`), zero resposta policial armada a crises de saúde mental (`nonCarceralPeerRespiteZeroPoliceVerified == true`) e criptografia clínica $R_0$ sob chave do paciente.
+2. **Domínio B — Farmacopeia Aberta Travada por Ensaio Analítico, Biorreatores de Síntese e Laboratório de *Farmácia Viva* (`ChiAssayGatedPharmacopoeiaAndFarmaciaVivaNode`):**
+   * **Responsabilidade Central:** Governa a síntese e manipulação magistral de Medicamentos Essenciais da OMS (`Open-Insulin`, antibióticos, analgésicos, sais de reidratação oral, anestésicos locais) e fitoterápicos padronizados das *Farmácias Vivas* (`RENISUS`, flora medicinal do `Cenário Eta`) travadas atrás de portões obrigatórios de pureza analítica dupla independente de `HPLC` e `GC-MS` (`TriageAndAnalyticalAssayAttestation`, `PharmacopoeiaAndColdChainStockLotV50`: `storageVolumeCm3`, `transportMassMg`, `hplcGcMsPurityMinBp >= 9950`, `endotoxinMaxMeuPerMl <= 500`, `coldChainTempMinMk: 275150`, `coldChainTempMaxMk: 277150`).
+   * **Invariantes Constitucionais:** Intertravamento físico por solenoide de Camada 2 impedindo a dispensação até que um químico analítico `Capa T3` independente e um farmacêutico `Capa T3` (`CRF`) co-assinem o ensaio de pureza $\ge 9.950\,\mathrm{bp}$ ($99{,}5\%$) e endotoxinas (`independentChemistPharmacistDualSignVerified == true`); frascos fora de especificação ou com excursão térmica são desviados automaticamente para a pirólise de alta temperatura do `Cenário Mi` (`material_id = 99`).
+
+---
+
+## 2. Índice Modular de Engenharia
+
+| Módulo | Link do Arquivo | Escopo de Engenharia e Foco de Verificação |
+| :--- | :--- | :--- |
+| **Módulo 01: Identidades, Ontologias e SHACL** | [01_identities_and_ontologies.md](./01_identities_and_ontologies.md) | Shapes `SHACL` de Domínio Duplo (`ChiZeroLlmTraumaPrimaryAndPeerRespiteClinicNode`, `ChiAssayGatedPharmacopoeiaAndFarmaciaVivaNode`), `PharmacopoeiaAndColdChainStockLotV50` (`storageVolumeCm3`, `transportMassMg`), `ZeroLlmTraumaDispatchToTertiaryFhirAndSigmaDecompressionMontageV50`, `FarmaciaVivaAndOpenInsulinToDualHplcDispenseMontageV50`, `AnonymousClinicalAndEmergencySanctuaryPassV50` e o Ciclo de Vida Ontológico de 6 Estágios. |
+| **Módulo 02: Intenções Semânticas e Payloads** | [02_semantic_intents.md](./02_semantic_intents.md) | Payloads JSON-LD zero-float, `@vocab: null` para `EmergencyTraumaDispatchIntent`, `ClinicalAndPharmacopoeiaIntent`, `TriageAndAnalyticalAssayAttestation`, `TertiaryHospitalEscalationPacket`, as duas intenções de montagem entre cenários e as 4 intenções de ciclo de vida. |
+| **Módulo 03: UI/UX, Lentes e Modalidades Sem Tela** | [03_ui_ux_and_lenses.md](./03_ui_ux_and_lenses.md) | 6 Lentes Operacionais Soberanas (Pager de Trauma Zero-LLM e Cordão Vermelho, Lousa de Ensaio `HPLC`/`GC-MS` da Farmacopeia Aberta, Prontuário Clínico/Obstétrico $R_0$ e Exportador `HL7/FHIR`, Console de Acolhimento Antimanicomial, Lacre NFC de Trauma e Quiosque Universal da Via 4), Localização SI de Borda e 4 wireframes ASCII. |
+| **Módulo 04: Governança Adaptativa e Adequação** | [04_governance_models.md](./04_governance_models.md) | Peso de voto unificado $V_i(t) = 1 + R_i(t)$ combinado com travas clínicas `T3` do Pilar II, Preempção Médica de Via Rápida `priority: 999`, Adequação de 5 Pilares ($\mathcal{F}_{\mathrm{node}} \in [0, 10{,}000\,\mathrm{bp}]$) e Descomissionamento Limpo de 6 Portões. |
+| **Módulo 05: Fluxos de Trabalho BPMN 2.0 Executáveis** | [05_bpmn_workflows.md](./05_bpmn_workflows.md) | Máquinas de estado e fluxogramas Mermaid para o Despacho de Trauma Zero-LLM `< 500 ms`, Portão Solenoide `HPLC`/`GC-MS` $\ge 9.950\,\mathrm{bp}$, Cascata BPMN L4 de 3 Níveis, Montagens Entre Cenários e Ciclo de Vida Autopoético do Nó. |
+| **Módulo 06: Provedores Camada 7, APIs e Retrofits** | [06_layer7_providers_and_apis.md](./06_layer7_providers_and_apis.md) | Ponte terciária `HL7/FHIR` com o `SUS` (`Lei 8.080/1990`) e `SAMU 192`, *Farmácias Vivas* (`Decreto 5.813/2006` / `RDC 18/2013`), Reforma Psiquiátrica Antimanicomial (`Lei 10.216/2001`), imunidade de prontuários `R0_CLINICAL_ENCLAVE`, Filtro de Camuflagem Semântica Mundana e Libertação Zero-Stat Estágio I $\to$ Estágio III. |

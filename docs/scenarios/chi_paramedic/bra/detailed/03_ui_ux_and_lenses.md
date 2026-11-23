@@ -1,0 +1,101 @@
+# Módulo 03: UI/UX de Camada 6, Lentes Operacionais Soberanas, Localização SI de Borda e Wireframes ASCII — Cenário Qui (`SCN-CHI-PARAMEDIC`)
+
+* **Cenário:** Cenário Qui — Triagem Clínica Zero-LLM, Atenção Primária, Luta Antimanicomial e Farmacopeia Aberta (`SCN-CHI-PARAMEDIC`)
+* **Índice Detalhado Mestre:** [./README.md](./README.md)
+* **Espelho em Inglês:** [../../detailed/03_ui_ux_and_lenses.md](../../detailed/03_ui_ux_and_lenses.md)
+
+---
+
+## 1. Constelação de 6 Lentes Operacionais Soberanas e Modalidades Sem Tela
+
+| ID da Lente | Nome da Lente Operacional | Domínio de Nó Alvo e Persona | Garantia Constitucional de UI/UX e Atenuação de Variedade |
+| :--- | :--- | :--- | :--- |
+| **`LENS-CHI-01`** | **Pager Determinístico de Trauma Zero-LLM, Cordão Vermelho e Console de Descompressão do Socorrista** | Domínio A (`ChiZeroLlmTraumaPrimaryAndPeerRespiteClinicNode`) — Socorristas e Clínicos de Trauma | Despacho $100\%$ determinístico em hardware/firmware (`< 500 ms` alerta, `< 180 s` chegada à cabeceira, `zeroLlmDeterministicTriageVerified == true`); aciona automaticamente pausa de descompressão no `Cenário Sigma` (`ZeroLlmTraumaDispatchToTertiaryFhirAndSigmaDecompressionMontageV50`). |
+| **`LENS-CHI-02`** | **Lousa de Ensaio Duplo `HPLC` / `GC-MS` $\ge 9.950\,\mathrm{bp}$ da Farmacopeia Aberta, *Farmácia Viva* e Botica de Higiene/Cosméticos** | Domínio B (`ChiAssayGatedPharmacopoeiaAndFarmaciaVivaNode`) — Químicos Analíticos e Farmacêuticos (`CRF`) | Impõe co-assinatura dupla independente de químico + farmacêutico sobre pureza `HPLC`/`GC-MS` ($\ge 9.950\,\mathrm{bp}$), endotoxinas ($\le 500\,\mathrm{mEU/mL}$), `0 mg` de `PFAS`/parabenos/ftalatos em higiene/cosméticos (`endocrineDisruptorPfasParabenPhthalateMg == 0`) e cadeia fria $[275.150,\, 277.150]\,\mathrm{mK}$ (`FarmaciaVivaAndOpenInsulinToDualHplcDispenseMontageV50`, `storageVolumeCm3`, `transportMassMg`). |
+| **`LENS-CHI-03`** | **Prontuário Clínico, Holístico (`PNPIC`), Fisioterapia/Terapia Ocupacional (`CREFITO`) e Obstétrico Privado em $R_0$ + Exportador `HL7/FHIR`** | Domínio A (`ChiZeroLlmTraumaPrimaryAndPeerRespiteClinicNode`) — Pacientes, Parteiras, Dentistas, Fisioterapeutas/Terapeutas Ocupacionais e Médicos | Prontuário `R0_CLINICAL_ENCLAVE` sob chave do paciente vinculando cuidado preventivo holístico, reabilitação ergonômica/musculoesquelética (`Cenário Alfa`/`Ksi`/`Lambda`), cuidado odontológico/obstétrico e exportação `HL7/FHIR` + procuração `Cenário Ômicron` em um toque para o `SAMU 192` / `SUS`. |
+| **`LENS-CHI-04`** | **Console do Santuário de Acolhimento Antimanicomial Não-Carcerário (`Lei 10.216/2001`)** | Domínio A (`ChiZeroLlmTraumaPrimaryAndPeerRespiteClinicNode`) — Terapeutas Ocupacionais, Pares de Acolhimento e Hóspedes em Crise | Coordena suítes de jardim calmas e sem câmeras e ateliês de ergoterapia expressiva (legado de Nise da Silveira) para sofrimento psíquico ou sensorial agudo com zero acionamento policial (`nonCarceralPeerRespiteZeroPoliceVerified == true`). |
+| **`LENS-CHI-05`** | **Mapa Cego de Necessidades de Saúde, Terapias e Higiene/Cosméticos (`AnonymousCareAndHygieneAppetiteLeaseV50`) e Lacre NFC de Trauma** | Domínio A e B — Clínicos, Fisioterapeutas/TOs, Farmacêuticos e Moradores | Exibe vetores cegos $k \ge 5$ de demanda comunitária por rodas holísticas preventivas, oficinas de fisioterapia/terapia ocupacional e sabonetes/protetores solares/bálsamos sem toxinas (`memberR0HealthAndHygieneProfileZeroRetentionVerified == true`) ao lado dos lacres NFC de trauma. |
+| **`LENS-CHI-06`** | **Quiosque de Santuário Universal da Via 4 de Emergência, Atenção Primária e Medicamentos Essenciais (`R0_GUEST`)** | Domínio A e B — Visitantes em Crise Médica ou Psíquica | Placa sem login emitindo `AnonymousClinicalAndEmergencySanctuaryPassV50` para cuidado incondicional e dispensação de medicamentos essenciais (`domesticCareTokenMinting == 0` no Livro-Contábil) desde o tick zero. |
+
+---
+
+## 2. Funtor de Localização SI de Borda e Leituras Determinísticas
+
+Todos os payloads de fio permanecem estritamente em unidades SI inteiras de 64 bits / pontos-base (`bp`) (`ms`, `s`, `bp`, `mK`, `mEU/mL`, `mg`, `cm3`), enquanto o **Funtor de Localização SI de Borda** renderiza exibições claras para clínicos e químicos:
+
+* **`zeroLlmDeterministicTriageVerified: true`, `traumaPagerAlertMaxLatencyMs: 310`, `bedsideArrivalElapsedSec: 142` $\longrightarrow$** `[DESPACHO DE TRAUMA CLASSE 1 DETERMINÍSTICO ZERO-LLM — Alerta no Pager: 310 ms (<= 500 ms) | Chegada à Cabeceira: 2 min 22 s (142 s <= 180 s)]`
+* **`hplcGcMsPurityMinBp: 9972`, `endotoxinMaxMeuPerMl: 180`, `coldChainTempMinMk: 275650`, `coldChainTempMaxMk: 276450` $\longrightarrow$** `"Pureza Dupla HPLC/GC-MS: 99,72% (Portão >= 99,50%) | Endotoxina (LAL): 0,180 EU/mL (<= 0,500 EU/mL) | Cadeia Fria: 2,50 °C..3,30 °C"`
+* **`storageVolumeCm3: 4500`, `transportMassMg: 1850000` $\longrightarrow$** `"Cassete Térmico de Insulina em Cadeia Fria: 4,50 L (4.500 cm³) | Massa de Transporte: 1,85 kg (1.850.000 mg)"`
+
+---
+
+## 3. Wireframes ASCII para as Principais Lentes Operacionais
+
+### 3.1 `LENS-CHI-01`: Pager Determinístico de Trauma Zero-LLM e Console de Descompressão Automática do Socorrista (`Domínio A`)
+```text
++------------------------------------------------------------------------------+
+| [LENS-CHI-01] DESPACHO DE TRAUMA DETERMINÍSTICO ZERO-LLM (did:col:chi)       |
++------------------------------------------------------------------------------+
+| [!] ALERTA EMERGÊNCIA CLASSE 1: Cordão Vermelho Físico / Radar Queda 60 GHz  |
+| CAMINHO DETERMINÍSTICO        : 100% Hardware/Firmware (0 Código LLM / NLU!) |
+| LATÊNCIA PAGER / CHEGADA      : Alerta 310 ms | Chegada 142 s (<180 s Máx)   |
+| PREEMPÇÃO L2 DE VIA RÁPIDA    : priority: 999 (Portas e Elevador Retidos)    |
+| GEOMETRIA MALETA DE TRAUMA    : Volume 32.000 cm3 (32 L) | Massa 9.400.000 mg|
++------------------------------------------------------------------------------+
+| CUIDADO AUTOMÁTICO PÓS-CHAMADO AO SOCORRISTA E ESCALONAMENTO TERCIÁRIO:      |
+|  • Pausa de Descompressão Cenário Sigma : AUTO-ARMADA p/ Anel de Socorristas |
+|  [ Exportar Pacote HL7/FHIR + Procuração Ômicron p/ SAMU 192 / Hospital SUS ]|
++------------------------------------------------------------------------------+
+```
+
+### 3.2 `LENS-CHI-02`: Lousa de Ensaio Duplo `HPLC` / `GC-MS` $\ge 9.950\,\mathrm{bp}$ da Farmacopeia Aberta e *Farmácia Viva* (`Domínio B`)
+```text
++------------------------------------------------------------------------------+
+| [LENS-CHI-02] LOUSA DE ENSAIO DUPLO HPLC/GC-MS E FARMÁCIA VIVA (RENISUS)     |
++------------------------------------------------------------------------------+
+| LOTE FARMACÊUTICO: LOT-CHI-OPEN-INSULIN-GLARGINE-AND-FARMACIA-VIVA-2026-11   |
+| LINHAGEM         : Flora Medicinal Cenário Eta + Borossilicato 3.3 Cen. Teta |
+| PORTÃO HPLC/GC-MS: Pureza 9.972 bp (99,72% >= 9.950 bp / 99,50% Mín)[APROVADO]|
+| DESVIO CONC.ATIV.: +/- 45 bp (0,45% <= 200 bp / 2,00% Máx)          [APROVADO]|
+| ENDOTOXINA (LAL) : 180 mEU/mL (<= 500 mEU/mL Teto)                  [APROVADO]|
+| CADEIA FRIA      : 275.650..276.450 mK (2,50..3,30 °C Ininterrupto) [APROVADO]|
+| GEOMETRIA DO LOTE: Volume 4.500 cm3 (4,5 L) | Massa 1.850.000 mg (1,85 kg)   |
++------------------------------------------------------------------------------+
+| CO-ASSINATURA OBRIGATÓRIA DE SEGREGAÇÃO DE FUNÇÕES (Destrava Solenoide):     |
+|  [x] Químico Analítico Capa T3 Independente   [x] Farmacêutico Capa T3 (CRF) |
+|  (Se Pureza < 9.950 bp ou Temp > 277.150 mK -> Pirólise Cenário Mi ID = 99)  |
++------------------------------------------------------------------------------+
+```
+
+### 3.3 `LENS-CHI-03` e `LENS-CHI-04`: Enclave Clínico Privado $R_0$, Ponte Preventiva Somática e Suíte de Acolhimento Antimanicomial
+```text
++------------------------------------------------------------------------------+
+| [LENS-CHI-03/04] ENCLAVE CLÍNICO R0, PREVENÇÃO E ACOLHIMENTO ANTIMANICOMIAL  |
++------------------------------------------------------------------------------+
+| ESCOPO CRIPTOGRÁFICO: R0_CLINICAL_ENCLAVE (Chave Física Paciente + Anel)     |
+| LIVRO-CONTÁBIL      : domesticCareTokenMinting == 0 (Direito 100% Gratuito)  |
+| PONTE PREVENTIVA    : Esporte Convivial Cenário Lambda (Osso Cortical e VFC) |
++------------------------------------------------------------------------------+
+| SANTUÁRIO DE ACOLHIMENTO ANTIMANICOMIAL (Lei 10.216/2001 — Nise da Silveira):|
+|  • Despacho Policial: BLOQUEADO (nonCarceralPeerRespiteZeroPolice == true)   |
+|  • Suíte Ativa      : Quarto de Jardim 2 (Sem Câmeras, Acolhimento Humano)   |
++------------------------------------------------------------------------------+
+```
+
+### 3.4 `LENS-CHI-05` e `LENS-CHI-06`: Mapa Cego de Necessidades de Saúde, Terapias e Higiene (`AnonymousCareAndHygieneAppetiteLeaseV50`) e Quiosque Universal da Via 4
+```text
++------------------------------------------------------------------------------+
+| [LENS-CHI-05/06] MAPA CEGO DE SAÚDE/TERAPIAS/HIGIENE E SANTUÁRIO DA VIA 4    |
++------------------------------------------------------------------------------+
+| MAPA CEGO DE RESSONÂNCIA DE SAÚDE, FISIO/TO E HIGIENE (k >= 5 | 0 Perfil R0):|
+|  • Roda Holística de Sono, Acupuntura e Chá de Mulungu : 8.400 bp (k=19)     |
+|  • Clínica Ergonômica Lombar/Punho de Fisio e TO       : 8.850 bp (k=16)     |
+|  • Protetor Solar Zinco Não-Nano e Bálsamo Babaçu      : 9.200 bp (0 mg PFAS)|
+|  • Creme Dental Remineralizante Hidroxiapatita/Própolis: 8.700 bp Botica     |
+|  [ Emitir Necessidade Cega Saúde/Terapia/Higiene (AnonymousCareAndHygiene) ] |
++------------------------------------------------------------------------------+
+| SANTUÁRIO UNIVERSAL DA VIA 4 DE EMERGÊNCIA, TERAPIAS E HIGIENE (R0_GUEST):   |
+|  • Token: AnonymousClinicalAndEmergencySanctuaryPassV50 (0 Tokens Cobrados)  |
+|  [ Puxar Cordão p/ Socorrista <180s ]  [ Retirar Kit Gratuito de Higiene ]   |
++------------------------------------------------------------------------------+
+```

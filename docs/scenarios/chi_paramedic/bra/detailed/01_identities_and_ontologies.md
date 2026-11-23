@@ -1,0 +1,211 @@
+# Módulo 01: Identidades, Ontologias de Domínio Duplo, Shapes SHACL e Ciclo de Vida Ontológico de 6 Estágios — Cenário Qui (`SCN-CHI-PARAMEDIC`)
+
+* **Cenário:** Cenário Qui — Triagem Clínica Zero-LLM, Atenção Primária, Luta Antimanicomial e Farmacopeia Aberta (`SCN-CHI-PARAMEDIC`)
+* **Índice Detalhado Mestre:** [./README.md](./README.md)
+* **Espelho em Inglês:** [../../detailed/01_identities_and_ontologies.md](../../detailed/01_identities_and_ontologies.md)
+
+---
+
+## 1. Identidade de Nó de Domínio Duplo e Credenciais Criptográficas (`did:col:chi`)
+
+Cada clínica-santuário e laboratório analítico de farmacopeia no Cenário Qui cunha uma identidade soberana Ed25519 / BBS+ (`did:col:chi:...`) escopada a um ou ambos os domínios operacionais de nó do Cenário Qui:
+
+1. **Domínio A — `ChiZeroLlmTraumaPrimaryAndPeerRespiteClinicNode`:**
+   * **Âncoras Físicas e Criptográficas:** Cordões vermelhos de emergência Zero-LLM cabeados em hardware e pagers de trauma LoRa/UWB sub-$500\,\mathrm{ms}$, bolsas de trauma/DEA com lacre NFC, consultórios de atenção primária / odontologia / parto humanizado, suítes de jardim de acolhimento antimanicomial sem câmeras (`Lei 10.216/2001`), armazenamento `R0_CLINICAL_ENCLAVE` sob chave do paciente e concessão `EnvelopingBoundaryLeaseV50` com `priority: 999`.
+   * **Papéis de Guardião e Capacidades `BBS+`:** Socorrista / Paramédico (`cap:chi:t2_paramedic`), Médico / Enfermeiro / Obstetriz / Cirurgião-Dentista (`cap:chi:t3_clinician`) e Terapeuta de Acolhimento Antimanicomial (`cap:chi:peer_respite`).
+2. **Domínio B — `ChiAssayGatedPharmacopoeiaAndFarmaciaVivaNode`:**
+   * **Âncoras Físicas e Criptográficas:** Suíte de biorreatores e manipulação em borossilicato 3.3 do `Cenário Teta`, instrumentos duplos de cromatografia analítica `HPLC` e `GC-MS`, leitor de endotoxinas `LAL`, cofres farmacêuticos de cadeia fria $[275{,}150,\, 277{,}150]\,\mathrm{mK}$ ($2{,}0\text{–}4{,}0^\circ\mathrm{C}$) travados por solenoide (`PharmacopoeiaAndColdChainStockLotV50`: `storageVolumeCm3`, `transportMassMg`) e duto automatizado de quarentena para pirólise no `Cenário Mi` (`material_id = 99`).
+   * **Papéis de Guardião e Capacidades `BBS+`:** Farmacêutico de Biorreator e *Farmácia Viva* (`cap:chi:t3_pharmacist`) e Químico Analítico Independente (`cap:chi:t3_analytical_chemist`).
+
+---
+
+## 2. Shapes W3C `SHACL` Canônicos (`https://w3id.org/collective/v1/`)
+
+Todos os shapes impõem `@vocab: null`, zero valores de ponto flutuante IEEE 754 (`floats == []`) e unidades SI inteiras de 64 bits / pontos-base (`bp`):
+
+```turtle
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix col: <https://w3id.org/collective/v1/> .
+
+col:ChiZeroLlmTraumaPrimaryAndPeerRespiteClinicNodeShape a sh:NodeShape ;
+    sh:targetClass col:ChiZeroLlmTraumaPrimaryAndPeerRespiteClinicNode ;
+    sh:closed true ;
+    sh:property [
+        sh:path col:zeroLlmDeterministicTriageVerified ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Caminho de triagem de emergência 100% determinístico em hardware/firmware (0 código estocástico LLM/NLU)."
+    ] ;
+    sh:property [
+        sh:path col:traumaPagerAlertMaxLatencyMs ;
+        sh:datatype xsd:long ;
+        sh:maxInclusive 500 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Latência máxima sub-500 ms de propagação de alerta do cordão vermelho ou radar de queda mmWave aos pagers dos socorristas."
+    ] ;
+    sh:property [
+        sh:path col:domesticCareTokenMinting ;
+        sh:datatype xsd:long ;
+        sh:hasValue 0 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Garantia constitucional incondicional: todo cuidado clínico, odontológico, obstétrico e de saúde mental cunha 0 tokens no Livro-Contábil."
+    ] ;
+    sh:property [
+        sh:path col:nonCarceralPeerRespiteZeroPoliceVerified ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Garante que crises agudas de saúde mental sejam atendidas estritamente por equipes de acolhimento antimanicomial (Lei 10.216/2001), jamais por polícia armada."
+    ] ;
+    sh:property [
+        sh:path col:holisticPreventiveAndPtOtTherapiesEnabled ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Verifica a operação ativa de rodas de cuidado preventivo holístico/integrativo (PNPIC) e terapias médicas, fisioterapia, fonoaudiologia e terapia ocupacional (CREFITO)."
+    ] .
+
+col:ChiAssayGatedPharmacopoeiaAndFarmaciaVivaNodeShape a sh:NodeShape ;
+    sh:targetClass col:ChiAssayGatedPharmacopoeiaAndFarmaciaVivaNode ;
+    sh:closed true ;
+    sh:property [
+        sh:path col:hplcGcMsPurityMinBp ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 9950 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Portão obrigatório de pureza analítica >= 9.950 bp (99,5%) verificado por HPLC e GC-MS duplos antes do destravamento do solenoide."
+    ] ;
+    sh:property [
+        sh:path col:endotoxinMaxMeuPerMl ;
+        sh:datatype xsd:long ;
+        sh:maxInclusive 500 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Teto máximo de endotoxina bacteriana <= 500 mEU/mL para lotes injetáveis/parenterais."
+    ] ;
+    sh:property [
+        sh:path col:endocrineDisruptorPfasParabenPhthalateMg ;
+        sh:datatype xsd:long ;
+        sh:hasValue 0 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Tolerância estrita de 0 mg para PFAS, parabenos, ftalatos ou metais pesados em produtos diários de higiene pessoal, saúde bucal e cosméticos dermatológicos."
+    ] ;
+    sh:property [
+        sh:path col:independentChemistPharmacistDualSignVerified ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Invariante de segregação de funções: a equipe de síntese jamais pode autoliberar; químico analítico + farmacêutico Capa T3 independentes devem co-assinar."
+    ] .
+
+col:AnonymousCareAndHygieneAppetiteLeaseV50Shape a sh:NodeShape ;
+    sh:targetClass col:AnonymousCareAndHygieneAppetiteLeaseV50 ;
+    sh:closed true ;
+    sh:property [
+        sh:path col:depersonalizedCareTherapyOrHygieneVector ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Sinal cego de necessidade comunitária para rodas preventivas holísticas, oficinas de fisioterapia/terapia ocupacional ou formulações de higiene/cosméticos."
+    ] ;
+    sh:property [
+        sh:path col:kAnonymityBatchMinMembers ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 5 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Limiar mínimo de agregação k >= 5 antes de exibir um sinal de demanda de cuidado, terapia ou higiene."
+    ] ;
+    sh:property [
+        sh:path col:memberR0HealthAndHygieneProfileZeroRetentionVerified ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Garante 0% de retenção de solicitações individuais de saúde, reabilitação ou higiene/cosméticos em R0."
+    ] ;
+    sh:property [
+        sh:path col:communalNeedDensityBp ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 0 ; sh:maxInclusive 10000 ;
+        sh:minCount 1 ; sh:maxCount 1
+    ] .
+
+col:PharmacopoeiaAndColdChainStockLotV50Shape a sh:NodeShape ;
+    sh:targetClass col:PharmacopoeiaAndColdChainStockLotV50 ;
+    sh:closed true ;
+    sh:property [
+        sh:path col:stockLotId ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ; sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path col:storageVolumeCm3 ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Volume físico de deslocamento em centímetros cúbicos inteiros de 64 bits (cm3) para cassetes térmicos de cadeia fria, bolsas de trauma e bombonas de borossilicato."
+    ] ;
+    sh:property [
+        sh:path col:transportMassMg ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Massa de transporte em miligramas inteiros de 64 bits (mg) para roteamento em triciclos elétricos de socorro do Cenário Beta."
+    ] ;
+    sh:property [
+        sh:path col:coldChainTempMinMk ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 275150 ;
+        sh:minCount 1 ; sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path col:coldChainTempMaxMk ;
+        sh:datatype xsd:long ;
+        sh:maxInclusive 277150 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Envelope ininterrupto de cadeia fria [275.150, 277.150] mK (2,0..4,0 C) para insulina, vacinas e biológicos."
+    ] .
+
+col:ZeroLlmTraumaDispatchToTertiaryFhirAndSigmaDecompressionMontageV50Shape a sh:NodeShape ;
+    sh:targetClass col:ZeroLlmTraumaDispatchToTertiaryFhirAndSigmaDecompressionMontageV50 ;
+    sh:closed true ;
+    sh:property [ sh:path col:emergencyTraumaDispatchId ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path col:bedsideArrivalElapsedSec ; sh:datatype xsd:long ; sh:maxInclusive 180 ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path col:omicronChosenKinFhirPacketCid ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path col:sigmaResponderDecompressionHoldId ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path col:storageVolumeCm3 ; sh:datatype xsd:long ; sh:minInclusive 1 ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path col:transportMassMg ; sh:datatype xsd:long ; sh:minInclusive 1 ; sh:minCount 1 ; sh:maxCount 1 ] .
+
+col:FarmaciaVivaAndOpenInsulinToDualHplcDispenseMontageV50Shape a sh:NodeShape ;
+    sh:targetClass col:FarmaciaVivaAndOpenInsulinToDualHplcDispenseMontageV50 ;
+    sh:closed true ;
+    sh:property [ sh:path col:etaMedicinalFloraOrPiPrecursorCid ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path col:thetaBorosilicateReactorRunId ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path col:hplcGcMsPurityMinBp ; sh:datatype xsd:long ; sh:minInclusive 9950 ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path col:storageVolumeCm3 ; sh:datatype xsd:long ; sh:minInclusive 1 ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path col:transportMassMg ; sh:datatype xsd:long ; sh:minInclusive 1 ; sh:minCount 1 ; sh:maxCount 1 ] .
+
+col:AnonymousClinicalAndEmergencySanctuaryPassV50Shape a sh:NodeShape ;
+    sh:targetClass col:AnonymousClinicalAndEmergencySanctuaryPassV50 ;
+    sh:closed true ;
+    sh:property [
+        sh:path col:ephemeralBlindedGuestToken ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Token R0_GUEST da Via 4 garantindo atendimento incondicional de trauma, atenção primária/odontológica/obstétrica, medicamentos essenciais e acolhimento antimanicomial com zero registro de identidade e 0 cobrança."
+    ] .
+```
+
+---
+
+## 3. Ciclo de Vida Operacional de Seis Estágios de Intenções Semânticas, Significados e Ontologias
+
+Complementando as provas matemáticas estáticas do Volume Companheiro da Camada 6 ([Capítulo 2: Fundação Semântica Uniforme](../../../../doc/book_layer6/chapters/02_uniform_semantic_foundation.tex)), o Cenário Qui executa o **Ciclo de Vida Operacional de 6 Estágios**:
+
+| Estágio do Ciclo de Vida | Realização Operacional no Cenário Qui (`ChiZeroLlmTraumaPrimaryAndPeerRespiteClinicNode` e `ChiAssayGatedPharmacopoeiaAndFarmaciaVivaNode`) |
+| :--- | :--- |
+| **Estágio 1: Emergência Vernacular no Subgrafo de Dialeto Local ($G_{\mathrm{dialect}}^{(k)}$)** | Uma parteira, socorrista ou químico analítico propõe um refinamento de protocolo clínico ou de *Farmácia Viva* em $G_{\mathrm{dialect}}^{(k)}$ (ex.: pico marcador `HPLC` para xarope broncodilatador padronizado de *Mikania glomerata* / guaco ou protocolo de hidratação pós-jogo de *futebol-arte* com o `Cenário Lambda`). |
+| **Estágio 2: Funtor de Localização SI de Borda e Vínculo QUDT SI Inteiro de 64 Bits / `SHACL`** | O Funtor de Localização SI de Borda vincula unidades clínicas (`99,72% pureza HPLC`, `2,8 °C cadeia fria`, `142 s chegada`, `maleta de trauma 9,4 kg`) a propriedades SI inteiras de 64 bits (`hplcGcMsPurityMinBp: 9972`, `coldChainTempMk: 275950`, `bedsideArrivalElapsedSec: 142`, `storageVolumeCm3`, `transportMassMg`). |
+| **Estágio 3: `@vocab: null`, Zero-Float, Isomorfismo `RDFC-1.0` e Canário Oasis de 10.000 Ticks** | O `col-curationd` verifica `@vocab: null`, `floats == []` e `zeroLlmDeterministicTriageVerified == true`, exige replicação multi-nó $N \ge 3$ (`Cenário Iota`) e reproduz 10.000 ticks no Oasis (`Camada 1b`, `0x01`) incluindo simulações de múltiplas vítimas e perda de energia de cadeia fria. |
+| **Estágio 4: Ratificação por Grupo de Trabalho Sob $V_i(t) = 1 + R_i(t)$ e Fixação Offline de `Context_CID`** | Ratificado pelo Grupo de Trabalho Clínico e de Farmacopeia Analítica ($N_s > R_i(t) + 2$, pareado com verificação de segurança `Capa T3` do Pilar II) e fixado offline em Alexandria. |
+| **Estágio 5: Compilação Descendente, Equilíbrio Dormente ("A Assíntota $\TeX$") e Descompilação de Deriva de Substrato** | Compila no `col-execd` de Camada 4. Se um cassete refrigerado de insulina sofrer excursão térmica para `281,150 mK` ($8{,}0^\circ\mathrm{C}$), o `col-execd` trava imediatamente o solenoide de dispensação (Bloqueio Rígido de Nível 3) e descompila o log de deriva em um **Semantic Diff Visual de Camada 6**. Monografias maduras de ressuscitação ACLS e Medicamentos Essenciais da OMS entram em **Equilíbrio Dormente ("A Assíntota $\TeX$")**. |
+| **Estágio 6: Ranqueamento Termodinâmico Estigmérgico e Aliasing `@context` Não-Quebrante** | Ranqueia protocolos de síntese e extração pelo rendimento `HPLC` verificado no Livro-Contábil e segurança clínica, aposentando campos legados via aliases `@context` não-quebrantes. |

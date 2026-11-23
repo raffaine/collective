@@ -1,0 +1,69 @@
+# Módulo 04: Governança Adaptativa de Escala, Preempção Médica de Via Rápida, Adequação de Atendimento de Intenções ($\mathcal{F}_{\mathrm{node}}$) e Descomissionamento Limpo de 6 Portões — Cenário Qui (`SCN-CHI-PARAMEDIC`)
+
+* **Cenário:** Cenário Qui — Triagem Clínica Zero-LLM, Atenção Primária, Luta Antimanicomial e Farmacopeia Aberta (`SCN-CHI-PARAMEDIC`)
+* **Índice Detalhado Mestre:** [./README.md](./README.md)
+* **Espelho em Inglês:** [../../detailed/04_governance_models.md](../../detailed/04_governance_models.md)
+
+---
+
+## 1. Voz Unificada de Camada 5 Através das Escalas Humanas ($N=1 \longrightarrow N_s \ge 1, N_p > 1 \longrightarrow N_s > 1, N_p > 1$)
+
+Em ambos o **Domínio A (`ChiZeroLlmTraumaPrimaryAndPeerRespiteClinicNode`)** e o **Domínio B (`ChiAssayGatedPharmacopoeiaAndFarmaciaVivaNode`)**, a governança de Camada 5 ancora-se na equação unificada de peso de voto estritamente escopada à **Membresia do Nó ($N_s$)**:
+
+$$V_i(t) = B + R_i(t) = 1 + R_i(t) \qquad \left(V_{i,\mathrm{bp}}(t) = 10{,}000 + R_{i,\mathrm{bp}}(t)\right)$$
+
+onde $B = 1$ ($10{,}000\,\mathrm{bp}$) é o **Piso Cívico Universal** não-decaível e $R_i(t)$ é a reputação com decaimento temporal ($\tau_{1/2}$) de guarda clínica, de socorrista, obstétrica e de química analítica no Livro-Contábil, sujeita ao piso anticaptura $N_s > R_i(t) + 2$ e combinada com os intertravamentos de segurança clínica `Capa T2/T3` do Pilar II:
+
+1. **Escala de Guardião Solo ($N = 1 \implies N_s = 1, N_p = 1$):**
+   * *Contexto:* Um sítio ou morador solo mantendo uma maleta de trauma/DEA abastecida, medicamentos essenciais pessoais em uma geladeira médica de cadeia fria em bateria de $48\,\mathrm{V}$ ($275{,}150\text{–}277{,}150\,\mathrm{mK}$) e um botão vestível de emergência pareado com sítios vizinhos.
+   * *Governança:* **Guardião automatizado de validade e cadeia fria.** A Camada 6 permanece completamente silenciosa até que uma caneta de epinefrina ou antibiótico se aproxime do vencimento ou a temperatura da geladeira oscile, enquanto pressionar o botão de emergência dispara alertas Zero-LLM em `< 500 ms` para vizinhos pareados em $R_1$ e o `SAMU 192`.
+2. **Anel de Socorristas de Bairro Atendendo a um Círculo Maior ($N_s = 2\text{–}6\text{ socorristas/enfermeiros}, N_p > 1\text{ núcleo de bairro}$):**
+   * *Contexto:* Um anel de socorristas e posto de primeiros socorros/*Farmácia Viva* atendendo a $10\text{–}40$ famílias ($N_p > 1$) mais visitantes do **Santuário da Via 4 (`AnonymousClinicalAndEmergencySanctuaryPassV50`)**.
+   * *Governança:*
+     * **Rodízio de Sobreaviso e Descompressão Automática Pós-Chamado (`Cenário Sigma`):** Os socorristas alternam o sobreaviso do pager para que nenhum enfermeiro ou paramédico fique atrelado 24/7; todo chamado de emergência concede automaticamente um escudo de descanso no `Cenário Sigma` e horário reservado na Casa de Banhos (`Cenário Zeta`).
+     * **Escopo Clínico Estrito e Disciplina de Escalonamento:** As credenciais do `Cenário Capa` definem fronteiras clínicas claras (`T1` Primeiros Socorros/RCP $\to$ `T2` Socorrista/Técnico de Enfermagem $\to$ `T3` Enfermeiro/Obstetriz/Médico/Dentista/Farmacêutico); qualquer caso além do escopo local aciona transferência imediata `HL7/FHIR` ao hospital terciário do `SUS` sem hesitação ou ego.
+3. **Clínica-Santuário Multi-Guardiões e Guilda de Farmacopeia ($N_s > 1\text{ guardiões}, N_p > 1\text{ comunidade e nós pareados}$):**
+   * *Contexto:* Uma Clínica-Santuário Regional, Consultório Odontológico, Centro de Acolhimento Antimanicomial e Guilda de Farmacopeia Analítica ($N_s = 20\text{–}150+$ médicos, enfermeiros, parteiras, dentistas, terapeutas, farmacêuticos e químicos analíticos) atendendo a $500\text{–}5{,}000+$ moradores através de $R_2 \dots R_5$.
+   * *Governança:*
+     * **Separação Absoluta entre Cuidado e Saldos no Livro-Contábil (`domesticCareTokenMinting == 0`):** Todo tratamento clínico, escalonamento cirúrgico, roda preventiva holística (`PNPIC`), sessão de fisioterapia ou terapia ocupacional (`CREFITO`), estadia de acolhimento psíquico, restauração odontológica, medicamento manipulado e item diário de higiene pessoal/cosmético é um direito incondicional $B = 1$ ($10{,}000\,\mathrm{bp}$) — jamais cobrado ou racionado por reputação.
+     * **Captura Cega de Necessidades de Saúde, Terapias e Higiene/Cosméticos (`AnonymousCareAndHygieneAppetiteLeaseV50`):** Segue o mesmo ethos de tokens cegos Chaumianos com $k$-anonimato ($k \ge 5$) do `Cenário Lambda` e `Cenário Gama` (`memberR0HealthAndHygieneProfileZeroRetentionVerified == true`) para que os moradores orientem a clínica e a botica sobre rodas holísticas, sessões de reabilitação `Fisio/TO` e formulações dermatológicas/higiene (`endocrineDisruptorPfasParabenPhthalateMg == 0`) necessárias, com zero estigma e zero perfilamento pessoal.
+     * **Segregação Obrigatória de Funções na Química Analítica (`independentChemistPharmacistDualSignVerified == true`):** A equipe que sintetiza um lote farmacêutico (`Open-Insulin` ou antibióticos) **jamais** pode liberar unilateralmente seu próprio lote para o dispensário; um químico analítico `Capa T3` independente e um farmacêutico `Capa T3` (`CRF`) devem co-assinar o ensaio `HPLC`/`GC-MS` $\ge 9{,}950\,\mathrm{bp}$.
+     * **Equilíbrio Dormente ("A Assíntota $\TeX$"):** Algoritmos validados de ressuscitação ACLS e monografias de Medicamentos Essenciais da OMS entram em **Equilíbrio Dormente ("A Assíntota $\TeX$")**, protegidos pelo piso cívico $B=1$ mesmo quando commits ativos $\dot{r}_i(\tau) \to 0$.
+
+---
+
+## 2. Arrendamento do Hipervisor de Nó Envolvente de Duas Velocidades (`EnvelopingBoundaryLeaseV50`, `priority: 999`)
+
+Durante emergências ativas de trauma ou parada cardíaca, o `ChiZeroLlmTraumaPrimaryAndPeerRespiteClinicNode` exerce o nível máximo de **Preempção de Perigo de Camada 2 de Via Rápida (`priority: 999`, `D4`)**:
+
+* **Preempção de Corredores de Emergência, Elevadores e Microgrid:** Retém instantaneamente elevadores prediais, destrava portas de corredores de emergência (`mm`), silencia oficinas adjacentes de altos decibéis (`cB`) e garante energia ininterrupta (`mW`) do microgrid para focos cirúrgicos, ventiladores e bancos de insulina/sangue em cadeia fria $[275{,}150,\, 277{,}150]\,\mathrm{mK}$.
+
+---
+
+## 3. Equação de Adequação de Atendimento de Intenções de Cinco Pilares em Inteiros de 64 Bits ($\mathcal{F}_{\mathrm{node}} \in [0, 10{,}000\,\mathrm{bp}]$)
+
+Durante a `NodeEvolutionIntent`, o `col-curationd` avalia a **Adequação de Atendimento de Intenções ($\mathcal{F}_{\mathrm{node}}$)** do nó utilizando aritmética pura de pontos-base inteiros de 64 bits:
+
+$$\mathcal{F}_{\mathrm{node}} = \frac{2500 \cdot F_{\mathrm{trauma}} + 2500 \cdot F_{\mathrm{hplc}} + 2000 \cdot F_{\mathrm{care}} + 1500 \cdot F_{\mathrm{decomp}} + 1500 \cdot (10000 - D_t)}{10000}$$
+
+onde cada pilar é limitado a $[0, 10{,}000\,\mathrm{bp}]$:
+1. **$F_{\mathrm{trauma}}$ (Fidelidade de Despacho Zero-LLM `< 500 ms` e Chegada à Cabeceira `< 180 s` — peso $25\%$):** $10{,}000\,\mathrm{bp}$ quando $100\%$ dos alertas Classe 1 verificam `zeroLlmDeterministicTriageVerified == true`, entrega no pager `< 500 ms` e chegada do socorrista à cabeceira `< 180 s`.
+2. **$F_{\mathrm{hplc}}$ (Pureza Dupla `HPLC`/`GC-MS` $\ge 9{,}950\,\mathrm{bp}$ e Integridade da Cadeia Fria $[275{,}150,\, 277{,}150]\,\mathrm{mK}$ — peso $25\%$):** $10{,}000\,\mathrm{bp}$ quando $100\%$ dos medicamentos dispensados cumprem ensaios duplos independentes `HPLC`/`GC-MS` $\ge 9{,}950\,\mathrm{bp}$ e telemetria ininterrupta de cadeia fria.
+3. **$F_{\mathrm{care}}$ (Atenção Primária/Preventiva, Acolhimento Antimanicomial e Sigilo Clínico $R_0$ — peso $20\%$):** Mede desfechos de resiliência somática preventiva (ponte com o `Cenário Lambda`), `nonCarceralPeerRespiteZeroPoliceVerified == true` e $100\%$ de privacidade `R0_CLINICAL_ENCLAVE`.
+4. **$F_{\mathrm{decomp}}$ (Conformidade de Descompressão Pós-Chamado do Socorrista — peso $15\%$):** Mede $100\%$ de cumprimento das pausas de descompressão de socorristas no `Cenário Sigma`/`Zeta`.
+5. **$10000 - D_t$ (Independência Farmacêutica da Camada 7 e Libertação Zero-Stat de Estágio III — peso $15\%$):** Rastreia a síntese local de Medicamentos Essenciais da OMS e *Farmácias Vivas* ($D_t \to 0\,\mathrm{bp}$).
+
+---
+
+## 4. Sequência de Descomissionamento Limpo de Seis Portões (`NodeDecommissionIntent`)
+
+Quando um `ChiZeroLlmTraumaPrimaryAndPeerRespiteClinicNode` ou `ChiAssayGatedPharmacopoeiaAndFarmaciaVivaNode` se funde (`CELLULAR_NODE_MERGER`), muda de local ou é encerrado, ele cumpre todos os **6 Portões**:
+
+| Portão | Invariante de Verificação Constitucional |
+| :--- | :--- |
+| **Portão 1: Transferência Contínua de Pacientes em Cuidado Ativo, Obstetrícia e Acolhimento Psíquico** | $100\%$ dos pacientes ativos, gestantes e hóspedes de acolhimento psíquico são transferidos para clínicas pareadas do `Cenário Qui` com cobertura ininterrupta de sobreaviso de trauma. |
+| **Portão 2: Dotação de Medicamentos em Cadeia Fria $[275{,}150,\, 277{,}150]\,\mathrm{mK}$ e Pirólise no `Cenário Mi`** | Todos os medicamentos certificados por `HPLC`/`GC-MS` e biorreatores (`PharmacopoeiaAndColdChainStockLotV50`: `storageVolumeCm3`, `transportMassMg`) são transferidos em contêineres ativos de cadeia fria, e reagentes vencidos seguem para pirólise no `Cenário Mi` (`material_id = 99`). |
+| **Portão 3: Verificação Criptográfica de Zero Prontuários Clínicos $R_0$ Não-Criptografados** | Auditoria de armazenamento confirma `unencryptedR0ClinicalRecordsCount == 0`; todos os prontuários permanecem estritamente sob chaves físicas dos pacientes. |
+| **Portão 4: Arquivamento de Proveniência da Farmacopeia Aberta e Exportação Portátil `BBS+`** | Monografias validadas de síntese `HPLC`/`GC-MS` são arquivadas nas **Três Bibliotecas Soberanas**, e clínicos/químicos exportam credenciais portáteis `BBS+` (`Cenário Capa`). |
+| **Portão 5: Liquidação a Zero no Livro-Contábil Termodinâmico de Camada 3 e Liberação de Fronteira** | Todos os saldos de `BCC` e $\lambda_{\mathrm{ERC}}$ de Camada 3 liquidam a `0` no Livro-Contábil (`domesticCareTokenMinting == 0`), liberando a `EnvelopingBoundaryLeaseV50` `priority: 999`. |
+| **Portão 6: Desmontagem do Gateway Hospitalar `HL7/FHIR` de Camada 7 e Zeroização `< 100 ms` do `col-kmsd`** | Todos os soquetes externos hospitalares/GPO fecham ($\Phi_t = 0$), e o `col-kmsd` zera as chaves de enclave de hardware em `< 100 ms`. |
