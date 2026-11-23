@@ -18,14 +18,22 @@ Kael and Jax are both working nomadically spreading The Collective across the co
     *   **Zeta:** Micro-Lodging Mesh (The decentralized living arrangements Gabe traverses).
     *   **Gamma:** The Commons Kitchen (The community gathering).
 
-### Chapter 2: The Newcomers & The Genesis Memory
+### Chapter 2: Beyond the Turnstile
+*   **Plot:** On a Sunday off from their apprentice shifts, sixteen-year-old Gabe, his partner Maya, and their friends Leo, Sam, and Lyra draw cash and plastic transit fare cards from the South Gate reserve, ride touring bicycles down County Road Nine, and board the suburban commuter rail into the metro core to visit Devon, a nineteen-year-old former valley apprentice now working as a logistics analyst in a twelfth-floor glass micro-loft. Though Devon is materially comfortable and still anonymously routes battery cells and medical supplies to Priya's urban neighborhood kitchens through third-party commercial charity brokers and licensed platform couriers so his employer's geofence audits don't void his lease, the visit exposes the hollow isolation and anxious status-posturing of his new life and friends. Moved by the smell of Commons walnut sourdough and a brass caliper locking pin machined for him by Master Tobin, Devon promises to take leave next month and return home to visit his kin. On the return trip at the Overlake Transfer platform at dusk, a group of city teenagers led by Rory confronts and tries to humiliate Gabe's group; when Gabe, Maya, and their friends deflect the provocation with calm, unshakable solidarity, two exhausted teens at the back of the city group, Tessa and Eli, break away from Rory's crew, drawn toward the quiet light of what Gabe's group has, and accept a jar of blackberry jam and a wooden Saturday farm-stand token before the foothill train departs.
+*   **Characters:** Gabe, Maya, Sam, Lyra, Leo, Silas, Devon, Vance, Chloe, Rory, Tessa, Eli.
+*   **Scenarios Showcased:**
+    *   **Beta:** Peri-urban bicycle and public-transit membrane interface.
+    *   **Omicron:** Enduring kinship ties and the open door for those who exited to the legacy world.
+    *   **Rho:** Non-escalatory de-escalation under municipal surveillance and quiet cultural magnetism across the boundary.
+
+### Chapter 3: The Newcomers & The Genesis Memory
 *   **Plot:** A group of refugees fleeing the deteriorating Legacy system arrives at the perimeter. Elara takes charge of bringing them into the Collective. This triggers a structured flashback narrative for Elara, recalling the "Genesis Protocol" from 5-10 years ago—the struggles of starting the community, correcting the initial architectural errors from the *System Call* era.
 *   **Characters:** Elara, Newcomers.
 *   **Scenarios Showcased:** 
     *   **Tau:** Steward Genesis (Character Creation & the onboarding of the newcomers).
     *   **Omicron:** The Kinship Protocol (Trust Rings validating the refugees).
 
-### Chapter 3: Friction and Threads
+### Chapter 4: Friction and Threads
 *   **Plot:** Silas is introduced working in the fabrication and textile hubs. He and Elara begin to develop a new romantic connection. It is revealed Silas had a previous relationship with someone else in the community, allowing the narrative to explore how the Collective doesn't force people into legacy boundaries or jealousies regarding love. Meanwhile, a minor municipal probe (Legacy code enforcers) attempts a perimeter breach, making Elara's fears concrete.
 *   **Characters:** Elara, Silas, Silas's former partner.
 *   **Scenarios Showcased:**
@@ -35,7 +43,7 @@ Kael and Jax are both working nomadically spreading The Collective across the co
 
 ## Part II: The Immune Response
 
-### Chapter 4: Nourishing the Resistance
+### Chapter 5: Nourishing the Resistance
 *   **Plot:** Following the municipal probe, the community focuses on securing their ecological base. Silas and Elara bond while working on the biochar kilns. A minor injury highlights the community's decentralized healthcare. The narrative emphasizes the physical effort, the dirt, and the thermodynamic realities of their survival, avoiding overly academic terminology.
 *   **Characters:** Elara, Silas, Healers.
 *   **Scenarios Showcased:**
@@ -43,7 +51,7 @@ Kael and Jax are both working nomadically spreading The Collective across the co
     *   **Eta:** Coppice & Carbon Commons (Securing fuel and carbon sequestration).
     *   **Chi:** Paramedic Mesh & Pharmacopeia (Treating injuries natively).
 
-### Chapter 5: Re-architecting the Space
+### Chapter 6: Re-architecting the Space
 *   **Plot:** To accommodate the growing population, Elara leads a physical retrofit of an abandoned industrial block. Instead of relying on abstract jargon, the focus is on the sweat, grinding metal, and communal effort of the builders. They establish new coworking and communal spaces, their romance deepening naturally.
 *   **Characters:** Elara, Silas, Gabe.
 *   **Scenarios Showcased:**
@@ -51,7 +59,7 @@ Kael and Jax are both working nomadically spreading The Collective across the co
     *   **Epsilon:** Sovereign Third Place (Creating new coworking hubs).
     *   **Beta:** Decentralized Transit & Logistics (Coordinating the material transport).
 
-### Chapter 6: Learning and Unlearning
+### Chapter 7: Learning and Unlearning
 *   **Plot:** The perspective shifts to Gabe. Gabe and his team of friends are deep into formal integration, working as apprentices. Under the supervision of different R&D experts, they are tasked with hardening multiple layers of the Sovereign Stack to increase the protection of the village against the rising, perceived aggressiveness of the Legacy world. The scene showcases youth contributing tangible value to the community's defense against coercion.
 *   **Characters:** Gabe, Gabe's friends (the apprentices), R&D Stewards (Experts).
 *   **Scenarios Showcased:**
@@ -59,7 +67,7 @@ Kael and Jax are both working nomadically spreading The Collective across the co
     *   **Iota:** The Epistemic Mesh (R&D efforts to block the surveillance).
     *   **Rho:** The Adversarial Mesh (Defeating Intimate Coercion and digital tracking).
 
-### Chapter 7: The Heat of the Foundry
+### Chapter 8: The Heat of the Foundry
 *   **Plot:** To achieve independence, the community scales their heavy infrastructure at the Foundry. The narrative highlights the intense heat, the thermodynamic costs, and the heroism of maintenance. Amidst this labor, Elara's sense of collective responsibility is tested; she knows that if they fail here, the entire community will suffer. Silas and Elara's relationship solidifies.
 *   **Characters:** Elara, Silas, Guild Members.
 *   **Scenarios Showcased:**
@@ -68,13 +76,13 @@ Kael and Jax are both working nomadically spreading The Collective across the co
 
 ## Part III: The Cracks in the Utopia
 
-### Chapter 8: The Permaculture Dilemma
+### Chapter 9: The Permaculture Dilemma
 *   **Plot:** The narrative shifts to internal conflict, cracking the utopian illusion with a grounding sense of realism. A fierce dispute erupts within the community regarding their relationship with the environment and animals. One faction argues for strict veganism, associating any animal use with the normalized violence of industrial capitalism. Another faction, rooted in deep permaculture design, argues for the ethical integration of animals (for soil management, fiber, and sustenance) in ways that are ecologically consistent and non-exploitative. The debate threatens to fracture the node, exposing the raw difficulty of unlearning legacy morality.
 *   **Characters:** Elara, Silas, Agricultural Stewards, Dissenting Faction.
 *   **Scenarios Showcased:**
     *   **Psi:** Restorative Justice & Conflict Resolution (Layer 5 meta-governance).
 
-### Chapter 9: The Soil and the Soul
+### Chapter 10: The Soil and the Soul
 *   **Plot:** Elara and the stewards work through the messy ethical discussions. They pilot a new holistic grazing and integration system that honors the animals' existence outside of industrial paradigms, proving that permaculture can embrace natural cycles without cruelty. The internal rift heals, grounding the community in a deeper realism.
 *   **Characters:** Elara, Silas, Agricultural Stewards.
 *   **Scenarios Showcased:**
@@ -82,14 +90,14 @@ Kael and Jax are both working nomadically spreading The Collective across the co
 
 ## Part IV: The Bioregional Commonwealth
 
-### Chapter 10: The Politics of Collapse
+### Chapter 11: The Politics of Collapse
 *   **Plot:** The narrative zooms out to the bioregional level as winter metro failures push thousands of displaced families outward. A fierce assembly convenes across the Polycentric Bioregional Commonwealth. While Coastal Port crews (Malik), Urban Retrofit blocks (Priya), Riverine landings, and Elara's valley argue for coordinated intake and mutual aid, fearful interior enclaves—including Iron Creek mining/timber camps (Harken), Blackwood Siding's rail machine shop (Brenner), and Northern Plateau orchard hamlets—push to sever ties and hoard winter reserves.
 *   **Characters:** Elara, Silas, Thorne (Northern Ridge), Malik, Priya, Harken, Brenner.
 *   **Scenarios Showcased:**
     *   **Lambda:** Cultural Commons (Navigating bioregional identity and politics).
     *   **Psi:** Restorative Justice & Conflict Resolution (applied at a multinode scale).
 
-### Chapter 11: The Federated Resolution
+### Chapter 12: The Federated Resolution
 *   **Plot:** Roughly 82% of the watershed signs a 34-pact load-balancing trade ring, preserving local floors while absorbing displaced urban families. However, three rebel clusters detach via distinct governance failure modes, triggering structural deterrents: Northern Plateau "Floor-Gamers" inflate local reserve numbers to claim zero surplus (triggering audit throttling and 19 young mechanics/nurses walking out via Individual Right of Exit); Iron Creek "Walled Garden" camps formally secede, taking two tons of vanadium-chromium turbine alloy offline; and Blackwood Siding executes an unlawful hard-fork shutoff of its outer sanctuary tap, resulting in sortition revocation of its network keys.
 *   **Characters:** Elara, Silas, Thorne, Malik, Priya, Harken, Brenner.
 *   **Scenarios Showcased:**
@@ -97,33 +105,33 @@ Kael and Jax are both working nomadically spreading The Collective across the co
 
 ## Part V: The Breaking Point
 
-### Chapter 12: Ignition and Echoes
+### Chapter 13: Ignition and Echoes
 *   **Plot:** Following the grueling assembly and the onset of winter preparations, the long-simmering tension between Elara and Silas finally ignites into explicit adult intimacy. Interwoven with their night together are grounded flashbacks to the legacy-world losses that shaped them—Elara's exhausted years in municipal systems and Silas's brother lost to corporate warehouse negligence.
 *   **Characters:** Elara, Silas.
 *   **Scenarios Showcased:**
     *   **Zeta:** The Sovereign Third Place (intimate, vulnerable human shelter).
 
-### Chapter 13: Maintenance and Entropy
+### Chapter 14: Maintenance and Entropy
 *   **Plot:** Because Iron Creek's secession cut off high-grade vanadium-chromium alloy, Silas and veteran machinist Tobin had to cast replacement blades for Creek Turbine One from brittle truck-axle carbon steel. During a brutal January blizzard, anchor ice shatters the brittle runner and cracks the scroll case—permanently costing the valley 40% of its winter hydro capacity and forcing 52°F cabin curfews and freezing split-night kiln shifts. During the emergency sluice drop, a skipping chain hoist crushes Tobin's left hand, costing him three fingers and ending his fine lathe career. Three days later, collapsed Iron Creek begs for rescue over unencrypted VHF after an ice-slide crushes its lone penstock; Silas, Jace, and Lin haul 19 frostbitten survivors (including Harken) out of the dead camp.
 *   **Characters:** Elara, Silas, Tobin, Jace, Lin, Harken.
 *   **Scenarios Showcased:**
     *   **Sigma:** The Maintenance Commons (Thermodynamic attrition, material scarcity, and irreversible physical cost).
 
-### Chapter 14: The Elder Wisdom
+### Chapter 15: The Elder Wisdom
 *   **Plot:** Amidst the 40% winter power ration, master toolmaker Olander passes away peacefully. His precision micrometers and knowledge pass to Gabe and the apprentice bench (supervised by recovering Tobin) without legacy probate, while the community gathers in the kiln arches for music, warmth, and mourning—even as exhaustion festers among the lower-kiln night crews.
 *   **Characters:** Elara, Silas, Gabe, Tobin, Miriam, Corin.
 *   **Scenarios Showcased:**
     *   **Phi:** The Elder Commons (Passing on wisdom and tools).
     *   **Lambda:** Cultural Commons (Communal mourning and craft).
 
-### Chapter 15: The Anatomy of Conflict
+### Chapter 16: The Anatomy of Conflict
 *   **Plot:** Six weeks of freezing midnight kiln shifts and power rations boil over when exhausted kiln stoker Vane strikes young master potter Aris with an iron bar during a heated dispute. Lin and Tomas perform emergency burr-hole decompression in the clinic; Aris survives, but with permanent partial right-side paralysis and severe expressive aphasia. Crucially, Vane does NOT repent—bitter and defiant, he blames uphill schedulers for breaking the kiln crews.
 *   **Characters:** Elara, Silas, Aris, Vane, Doran, Lin, Tomas.
 *   **Scenarios Showcased:**
     *   **Chi:** The Care Mesh (Emergency neurotrauma care).
     *   **Psi:** Restorative containment without police or economic starvation weapons.
 
-### Chapter 16: Fracture Lines
+### Chapter 17: Fracture Lines
 *   **Plot:** Rather than healing overnight, Vane's assault threatens to tear the valley in two. Nine burned-out kiln and sawmill workers (Marek, Cole) hole up around an unrepentant Vane in Lodge Four, colliding on a sleety night with a vigilante crew led by Aris's bench partner Doran carrying iron bars. Elara, Silas, Miriam, and Jace physically interpose on the lower bridge. A 12-person sortition review jury rebukes uphill shift scheduling, brings Vane face-to-face with Aris in Clinic Room Two, and sets binding accompaniment terms. Seven lodge workers return, three irreconcilable households walk out via Right of Exit, Vane remains sullen under 24-hour watch in the north woodlot cabin, and a permanent scar lingers across the valley.
 *   **Characters:** Elara, Silas, Miriam, Jace, Vane, Doran, Marek, Aris.
 *   **Scenarios Showcased:**
@@ -131,19 +139,19 @@ Kael and Jax are both working nomadically spreading The Collective across the co
 
 ## Part VI: The Sovereign Singularity
 
-### Chapter 17: New Growth
+### Chapter 18: New Growth
 *   **Plot:** In the bruised quiet of early spring, seventeen-year-old Gabe—exhausted from sharing night watch at Vane's cabin alongside recovering addict Jace, while Aris practices squeezing therapy clay on the clinic porch—welcomes the birth of his and Maya's daughter, Clara. Jace carves a small red cherry-wood bird for the newborn, grounding fragile new life inside a scarred, working community that handles addiction recovery through purpose and harm reduction rather than prohibition.
 *   **Characters:** Gabe, Maya, Clara, Jace, Lin, Elara, Silas.
 *   **Scenarios Showcased:**
     *   **Omicron:** Kinship Protocol & Harm-Reduction Care.
 
-### Chapter 18: The Brink of Severance
+### Chapter 19: The Brink of Severance
 *   **Plot:** Stranded Blackwood Siding betrays the eastern rail flank, leasing its yard to Meridian Asset Protection contractors for diesel and scrip ahead of the state's omnibus Emergency Reclamation Act. While sympathetic county clerks and Priya's mobile urban soup trikes quietly sabotage state logistics from within, Kael and Jax arrive in an armored waste-oil convoy from the interior plains—bringing grim news that half the prairie nodes burned or failed, along with a daring legal gambit: dissolving their corporate shells to enroll the watershed under the unextinguished 1854 Sovereign Treaties alongside Tahoma and twelve tribal chairs.
 *   **Characters:** Elara, Silas, Gabe, Maya, Kael, Jax, Priya, Tahoma.
 *   **Scenarios Showcased:**
     *   **Rho:** Adversarial resilience, insider civil solidarity, and sovereign treaty alignment.
 
-### Chapter 19: Terminal Decoupling
+### Chapter 20: Terminal Decoupling
 *   **Plot:** Four hundred and eighty unarmed residents and twenty-four tribal elders link arms across County Road Nine at dawn. Tear gas and riot shields crash into the line, snapping Silas's collarbone—until Silas unmasks local Trooper Dan Miller and reservation troopers kneel before Tahoma's eagle staff, stalling the state ranks. Seeing the troopers falter, sixty badge-less Meridian contractors charge the left-center seam firing point-blank 40mm kinetic slugs that drop Gabe on the asphalt. Jace throws himself over Gabe's body and is killed by contractor truncheons and kinetic fire moments before a horrified nineteen-year-old National Guard corporal and Trooper Miller turn their weapons on the mercenaries and the Joint Federal-State Appellate Bench voids the seizure writ under the 1854 Treaty Compact. In grim silence, Foundry saws sever the last four utility cables at Milepost Twelve.
 *   **Characters:** Elara, Silas, Gabe, Jace, Tahoma, Trooper Dan Miller, Lin, Doran, Marek.
 *   **Scenarios Showcased:**
