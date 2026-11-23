@@ -1,0 +1,181 @@
+# Módulo 01: Identidades Semânticas, Concessões do Hipervisor Envolvente & O Ciclo de Vida Ontológico de 6 Estágios (`SCN-ZETA-LODGE`)
+
+* **Cenário:** Cenário Zeta — Moradia Desmercantilizada em Termo Territorial Coletivo & Casas de Banhos Regenerativas (`SCN-ZETA-LODGE`)
+* **Índice Pai:** [bra/detailed/README.md](./README.md) · [README Principal (PT-BR)](../README.md)
+
+---
+
+## 1. Identidades Criptográficas & Âncoras de Confiança nos Dois Domínios Acoplados
+
+O Cenário Zeta impõe a **Fronteira Arquitetônica da Não-Representação (`R0_INTERIOR_DARK`, `r0InteriorSensorsPermitted == false`)** dentro das moradias privadas enquanto governa as fronteiras compartilhadas do edifício (`EnvelopingBoundaryLeaseV50`) e a termodinâmica em ciclo fechado da Casa de Banhos e do saneamento.
+
+| Classe de Identidade | Identificador / Formato | Domínio Vinculado & Finalidade Criptográfica |
+| :--- | :--- | :--- |
+| **1. Identidade do Nó Domínio A (`ZetaDecommodifiedShelterNode`)** | `did:collective:node:zeta-decommodified-shelter:<bacia>-<quadra-id>` (enclave de hardware `Ed25519` + `X25519` em `col-kmsd`) | Assina pactos vitalícios de guarda residencial em `TTC`/`CDRU` (`internalRentBcc == 0` no Livro-Contábil), governa **Concessões de Fronteira do Nó Envolvente** (`EnvelopingBoundaryLeaseV50`), mantém a **Reserva Permanente de Refúgio** ($\ge 500\,\mathrm{bp}$) e registra **Retrofits Estágio II** (`ProofOfStewardshipRetrofitRecordV50`). |
+| **2. Identidade do Nó Domínio B (`ZetaRegenerativeBathhouseNode`)** | `did:collective:node:zeta-regenerative-bathhouse:<bacia>-<banho-id>` (`Ed25519` + enclave CLP hidrônico e sanitário na `VLAN 20`) | Atesta eficiência da serpentina de cobre `DWHR` (`dwhrEfficiencyMinBp >= 5500`), Tempo de Retenção Hidráulica de 72h do Jardim Filtrante (`wetlandHrtMinS >= 259200`), pressão negativa da câmara de biocarvão (`compostVaultMaxPressurePa <= -25`) e entrega de lotes de biocarvão-estruvita (`Scenario Mu`/`Eta`). |
+| **3. Identidade CLP do Hipervisor Predial, Serpentina `DWHR`, Jardim Filtrante & Dispensador de Chaves `< 500 ms`** | `did:collective:hw:zeta-utility:<classe>-<serial-cid>` (MCU RISC-V aberto + `ATECC608A` na borda externa/subsolo do edifício na `VLAN 20`) | Executa Preempção de Perigo L2 de Via Rápida (`priority: 999` para cano estourado / incêndio), dispensa chaves físicas de latão em `< 500 ms` para suítes de Porto Seguro / Via 4 e registra apenas sensores agregados na borda externa (zero sensores no interior de $R_0$). |
+| **4. Identidade de Morador(a), Anfitrião(ã) de Hospitalidade & Guardião(ã) Hidrônico(a) (`N_s`)** | `did:peer:4z...` (DID pseudônimo par-a-par) + credenciais `BBS+` do **Pilar II (`collective:WorkCapabilityMatrix`)** (`Scenario Kappa`) | Ancora o peso de voto na assembleia de moradores $V_i(t) = 1 + R_i(t)$ ($B=1$ por morador impedindo poder de senhorio quando $N_s > R_i(t) + 2$) e certifica manutenção hidrônica (`TIER_1_RETROFIT_APPRENTICE`, `TIER_2_HOSPITALITY_AND_BATHHOUSE_STEWARD`, `TIER_3_ENVELOPING_HYPERVISOR_AND_WETLAND_ENGINEER`). |
+| **5. Chave Residencial `TTC`/`CDRU` & Token de Par Visitante Federado (`N_p`)** | Chave física de latão + tag NFC offline `ATECC608A` (`did:peer:4z...`) | Garante acesso à suíte privada $R_0$, piso incondicional de $43{,}2\,\mathrm{MJ/dia}$ (`dailyUtilityBaselineMj: 43`) de conforto e hospedagem recíproca gratuita entre nós pareados $R_2\text{–}R_4$. |
+| **6. Passe Via 4 de Santuário para Pessoas Desabrigadas, Refugiados Climáticos & Crise (`R0_GUEST`)** | `urn:collective:ephemeral:zeta-sanctuary-key:<nonce-cego>` (`AnonymousShelterAndBathhouseSanctuaryPassV50`) | Dispensa uma chave física de latão para uma suíte privada aquecida em `< 500 ms` com **zero documento de identidade, zero reputação ($R_i = 0$) e zero aluguel (`internalRentBcc == 0` no Livro-Contábil)**, liberando Casa de Banhos, roupas limpas (`Scenario Nu`) e refeição quente (`Scenario Gamma`). |
+
+---
+
+## 2. Níveis de Zeladoria Habitacional, de Nó Envolvente & Hidrônica (`Scenario Kappa`)
+
+1. **Nível 0 — Morador(a) do Edifício, Visitante de Nó Par & Hóspede Via 4 (`TIER_0_RESIDENT_AND_GUEST_COMMONS`):**
+   * *Escopo:* Direito incondicional a moradia aluguel-zero sob `TTC`/`CDRU` (`internalRentBcc == 0`), piso de $43{,}2\,\mathrm{MJ/dia}$ de conforto elétrico/hidrônico, privacidade `R0_INTERIOR_DARK` 100% sem telas, sessões de hidroterapia na Casa de Banhos e piso cívico $B = 1$ ($10.000\,\mathrm{bp}$) na governança das fronteiras do edifício.
+2. **Nível 1 — Aprendiz de Retrofit Estágio II de Serpentina `DWHR`, Exaustor de Biocarvão & Dispensador de Chaves (`TIER_1_RETROFIT_APPRENTICE`):**
+   * *Escopo:* Parceria com o `Scenario Alpha` e o `Scenario Kappa` para fabricar serpentinas de cobre de recuperação de calor de dreno (`OpenDWHR-55`), exaustores CC brushless de pressão negativa (`OpenVault-Neg25Pa`) e dispensadores `< 500 ms` `ATECC608A` de chaves de latão.
+   * *Integração a Frio de Reputação ($R_i(0) = 0$):* Cada retrofit verificado emite um `ProofOfStewardshipRetrofitRecordV50`, concedendo $+\Delta R_i(t)$ (`+250 bp` a `+500 bp` no Livro-Contábil).
+3. **Nível 2 — Anfitrião(ã) da Casa de Banhos & Guardião(ã) Rotativo(a) do Pátio (`TIER_2_HOSPITALITY_AND_BATHHOUSE_STEWARD`):**
+   * *Escopo:* Execução da ronda técnica semanal de 15 minutos (condensando 290+ verificações hidrônicas, `DWHR`, jardim filtrante de 72h e pressão $\le -25\,\mathrm{Pa}$), reabastecimento sob custódia cega das suítes de reserva $\ge 500\,\mathrm{bp}$ e preparo de toalhas/sauna.
+4. **Nível 3 — Arquiteto(a) do Hipervisor de Nó Envolvente & Comissário(a) de Saneamento / `TTC` (`TIER_3_ENVELOPING_HYPERVISOR_AND_WETLAND_ENGINEER`):**
+   * *Escopo:* Calibra envelopes de fronteira de Duas Velocidades (`EnvelopingBoundaryLeaseV50`), homologa retenção hidráulica de 72 horas do jardim filtrante (`ABNT NBR 13969` / `NSF-41`) e mantém escrituras antiespeculativas do `TTC (Lei 13.465/2017)` / `CDRU`.
+
+---
+
+## 3. Jurisprudência de Duas Velocidades do Nó Envolvente, `R0_INTERIOR_DARK` & Montagens Entre Cenários
+
+1. **Hipervisor Primário de Nó Envolvente de Edifício e Quadra (`EnvelopingBoundaryLeaseV50`) & Jurisprudência de Duas Velocidades:**
+   * O Cenário Zeta atua como o envelope físico cego ao domínio para todos os nós-filhos internos (`Scenario Gamma` padaria térrea, `Scenario Delta` ala infantil com escudo de soneca Prioridade `950` $\le 4.000\,\mathrm{cB}$, `Scenario Lambda` estúdio musical, `Scenario Alpha` ateliê e suítes $R_0$).
+   * **Via Rápida (`priority: 999` Preempção de Perigo na Camada 2):** Canos estourados, sensores de inundação ou alarmes de incêndio preemptam imediatamente em hardware (`< 10 ms`) as concessões normais para acionar bombas de emergência ou fechar registros gerais.
+   * **Via Lenta (Compilação de Precedentes via *Semantic Diff*):** Quando o horário desejado por um nó-filho conflita com o silêncio noturno do edifício (`nightQuietCeilingCb: 4000`), o `col-execd` emite um **Diff Semântico** na Camada 6 para que os $N_s$ moradores ratifiquem um precedente sob $V_i(t) = 1 + R_i(t)$.
+2. **Montagem 1 — A Montagem de Moradia Adaptativa pelo Ciclo da Vida & Hospitalidade Inter-Assentamentos (`zeta:AdaptiveShelterAndHospitalityMontageV50`):**
+   * Orquestra transições habitacionais sem atrito ao longo da vida humana sem mercado imobiliário:
+     * **`Scenario Zeta` (Domínio A):** Aloca ou adapta suítes aluguel-zero sob `TTC`/`CDRU` e ajusta partições `EnvelopingBoundaryLeaseV50`.
+     * **`Scenario Xi` & `Scenario Alpha` (Arquitetura Modular Kigumi & Mobiliário):** Reconfigura divisórias não-estruturais de madeira Kigumi (unindo ou dividindo suítes adjacentes em uma tarde) e fabrica móveis sob medida, rastreando painéis e mudanças via `storageVolumeCm3` e `transportMassMg`.
+     * **`Scenario Omicron`, `Scenario Delta`, `Scenario Tau` & `Scenario Phi` (Gatilhos do Ciclo da Vida):** Responde automaticamente ao nascimento de um bebê (expansão do quarto para o casulo de 90 dias no `Scenario Delta`), à formação ou saída de um pacto familiar (`Scenario Omicron`), à graduação de maioridade no Estágio IV (`Scenario Tau` primeiro estúdio independente) ou à transição de um idoso para suíte térrea sem degraus (`Scenario Phi`).
+     * **`Scenario Beta`, `Scenario Gamma` & `Scenario Lambda` (Mudança Convivial & Hospitalidade Cultural):** Despacha triciclos de carga do `Scenario Beta` (`storageVolumeCm3`, `transportMassMg`), entrega marmitas de boas-vindas do `Scenario Gamma` e acolhe saraus ou oficinas voluntárias (`SkillOfferingBarterIntent`) de visitantes do `Scenario Lambda`/`Iota`.
+3. **Montagem 2 — A Montagem de Cascata Termodinâmica de Calor Residual, Casa de Banhos Somática & Ciclo Fechado de Nutrientes (`zeta:ThermodynamicBathhouseAndNutrientMontageV50`):**
+   * Encadeia **`Scenario Zero` / `Epsilon` / `Gamma` / `Theta`** (calor residual de $55\text{–}65\,^\circ\mathrm{C}$ de servidores, fornos e fundições) $\to$ **`Scenario Zeta` Domínio B Casa de Banhos & Serpentina de Cobre `DWHR` ($\ge 5.500\,\mathrm{bp}$)** (piscinas de hidroterapia a $313.150\,\mathrm{mK}$ / $40{,}0\,^\circ\mathrm{C}$, saunas de cedro a $358.150\,\mathrm{mK}$ / $85{,}0\,^\circ\mathrm{C}$ e lavanderia a ozônio para recuperação somática do `Scenario Sigma`) $\to$ **`Scenario Nu`** (toalhas e roupões de algodão orgânico) $\to$ **Jardins Filtrantes de 72 Horas (`wetlandHrtMinS >= 259200`) & Câmaras de Biocarvão a Pressão Negativa ($\le -25\,\mathrm{Pa}$)** $\to$ **`Scenario Beta` / `Mu` / `Eta`** (transporte de lotes curados de biocarvão-estruvita rastreados por `storageVolumeCm3` e `transportMassMg` para biorrefinarias e pomares sintrópicos).
+
+---
+
+## 4. O Ciclo de Vida Operacional de 6 Estágios das Intenções Semânticas, Ontologias de Moradia/Nó Envolvente & Montagens
+
+```mermaid
+flowchart TD
+    S1["Estágio 1: Emergência Vernacular em G_dialect^(k)<br/>('Suíte térrea Kigumi sem degraus para avó', 'casa de banhos a 40C com 55% DWHR e jardim 72h')"]
+    S2["Estágio 2: Funtor de Localização SI de Borda & Vínculo QUDT / SHACL<br/>(internalRentBcc: 0, dwhrEfficiencyMinBp >= 5500, wetlandHrtMinS >= 259200, câmara <= -25 Pa)"]
+    S3["Estágio 3: Fronteira @vocab: null, Cascata L4 de 3 Níveis & Canário Oasis 10.000 Ticks<br/>(Nível 1 modulação térmica; Nível 2 divisórias Kigumi e transbordo entre quadras-irmãs)"]
+    S4["Estágio 4: Ratificação pela Assembleia de Moradores V_i(t) = 1 + R_i(t)<br/>(Pisos Constitucionais: internalRentBcc == 0, r0InteriorSensors == false, refúgio >= 500 bp)"]
+    S5["Estágio 5: Compilação Descendente do Hipervisor de Duas Velocidades & Montagens<br/>(Deriva Ascendente do Substrato: Perigo L2 / Excursão de Fronteira -> Diff Semântico L6)"]
+    S6["Estágio 6: Linhagem Estigmérgica Hidrônica & de Nó Envolvente & Aliasing @context<br/>(Provas empíricas de recuperação DWHR, pureza 72h e harmonia acústica atualizam thermodynamicProof)"]
+
+    S1 --> S2 --> S3 --> S4 --> S5 --> S6
+    S5 -- "Excursão de Fronteira Nível 3 / Diff Semântico de Via Lenta" --> S2
+    S6 -- "Feedback da Assembleia de Moradores & Guardiões Hidrônicos" --> S1
+```
+
+---
+
+## 5. `@context` JSON-LD Offline & Shapes W3C `SHACL` (`SCN-ZETA-LODGE`)
+
+### 5.1 `@context` JSON-LD Offline Endereçado por Conteúdo (`urn:cid:bafkreizeta33contextv50`)
+```json
+{
+  "@context": {
+    "@version": 1.1,
+    "@vocab": null,
+    "collective": "https://schema.collective.org/v5/",
+    "zeta": "https://schema.collective.org/v5/zeta/",
+    "alpha": "https://schema.collective.org/v5/alpha/",
+    "qudt": "http://qudt.org/schema/qudt/",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "id": "@id",
+    "type": "@type",
+    "ZetaDecommodifiedShelterNode": "zeta:ZetaDecommodifiedShelterNode",
+    "ZetaRegenerativeBathhouseNode": "zeta:ZetaRegenerativeBathhouseNode",
+    "AdaptiveShelterAndHospitalityMontageV50": "zeta:AdaptiveShelterAndHospitalityMontageV50",
+    "ThermodynamicBathhouseAndNutrientMontageV50": "zeta:ThermodynamicBathhouseAndNutrientMontageV50",
+    "EnvelopingBoundaryLeaseV50": "collective:EnvelopingBoundaryLeaseV50",
+    "AnonymousShelterAndBathhouseSanctuaryPassV50": "zeta:AnonymousShelterAndBathhouseSanctuaryPassV50",
+    "ProofOfStewardshipRetrofitRecordV50": "alpha:ProofOfStewardshipRetrofitRecordV50",
+    "NodeGenesisIntent": "collective:NodeGenesisIntent",
+    "NodeEvolutionIntent": "collective:NodeEvolutionIntent",
+    "NodeDecommissionIntent": "collective:NodeDecommissionIntent",
+    "OntologyLifecycleIntent": "collective:OntologyLifecycleIntent",
+    "HousingStewardshipIntent": "zeta:HousingStewardshipIntent",
+    "LodgingIntent": "zeta:LodgingIntent",
+    "BathhouseAndLaundrySlotIntent": "zeta:BathhouseAndLaundrySlotIntent",
+    "SkillOfferingBarterIntent": "zeta:SkillOfferingBarterIntent",
+    "internalRentBcc": { "@id": "zeta:internalRentBcc", "@type": "xsd:long" },
+    "dailyUtilityBaselineMj": { "@id": "zeta:dailyUtilityBaselineMj", "@type": "xsd:long" },
+    "standingRefugeReserveMinBp": { "@id": "zeta:standingRefugeReserveMinBp", "@type": "xsd:long" },
+    "dwhrEfficiencyMinBp": { "@id": "zeta:dwhrEfficiencyMinBp", "@type": "xsd:long" },
+    "wetlandHrtMinS": { "@id": "zeta:wetlandHrtMinS", "@type": "xsd:long" },
+    "compostVaultMaxPressurePa": { "@id": "zeta:compostVaultMaxPressurePa", "@type": "xsd:long" },
+    "bathhousePoolTempMk": { "@id": "zeta:bathhousePoolTempMk", "@type": "xsd:long" },
+    "nightQuietCeilingCb": { "@id": "zeta:nightQuietCeilingCb", "@type": "xsd:long" },
+    "r0InteriorSensorsPermitted": { "@id": "zeta:r0InteriorSensorsPermitted", "@type": "xsd:boolean" },
+    "storageVolumeCm3": { "@id": "alpha:storageVolumeCm3", "@type": "xsd:long" },
+    "transportMassMg": { "@id": "alpha:transportMassMg", "@type": "xsd:long" }
+  }
+}
+```
+
+### 5.2 Shapes de Validação W3C `SHACL` (`zeta_lodging_shapes.ttl`)
+```turtle
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix zeta: <https://schema.collective.org/v5/zeta/> .
+@prefix collective: <https://schema.collective.org/v5/> .
+
+zeta:HousingStewardshipIntentShape a sh:NodeShape ;
+    sh:targetClass zeta:HousingStewardshipIntent ;
+    sh:closed true ;
+    sh:ignoredProperties ( <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ) ;
+    sh:property [
+        sh:path zeta:internalRentBcc ;
+        sh:hasValue 0 ;
+        sh:datatype xsd:long ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Invariante de Moradia Desmercantilizada: internalRentBcc DEVE ser igual a 0 no Livro-Contabil."
+    ] ;
+    sh:property [
+        sh:path zeta:dailyUtilityBaselineMj ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 43 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Toda moradia deve garantir >= 43 MJ/dia (12 kWh/dia) de conforto eletrico e hidronico."
+    ] ;
+    sh:property [
+        sh:path zeta:r0InteriorSensorsPermitted ;
+        sh:hasValue false ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Invariante R0_INTERIOR_DARK: Sensores de rede, cameras e microfones dentro das moradias privadas R0 sao estritamente proibidos."
+    ] .
+
+zeta:BathhouseAndSanitationShape a sh:NodeShape ;
+    sh:targetClass zeta:BathhouseAndLaundrySlotIntent ;
+    sh:closed true ;
+    sh:ignoredProperties ( <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ) ;
+    sh:property [
+        sh:path zeta:dwhrEfficiencyMinBp ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 5500 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "A eficiencia da serpentina de cobre DWHR deve ser >= 5.500 bp (55,0%)."
+    ] ;
+    sh:property [
+        sh:path zeta:wetlandHrtMinS ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 259200 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "O Tempo de Retencao Hidraulica (HRT) do jardim filtrante deve ser >= 259.200 segundos (72 horas)."
+    ] ;
+    sh:property [
+        sh:path zeta:compostVaultMaxPressurePa ;
+        sh:datatype xsd:long ;
+        sh:maxInclusive -25 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "A pressao da camara de compostagem com biocarvao deve ser <= -25 Pa (pressao negativa 100% sem odor)."
+    ] .
+```
