@@ -1,0 +1,265 @@
+# Módulo 02: Intenções Semânticas Canônicas de Camada 6 e Payloads JSON-LD Zero-Float — Cenário Pi (`SCN-PI-GUILD`)
+
+* **Cenário:** Cenário Pi — Mosaico Policêntrico de Guildas, Sinalizadores de Demanda e Tratados Ricardianos (`SCN-PI-GUILD`)
+* **Índice Detalhado Mestre:** [./README.md](./README.md)
+* **Espelho em Inglês:** [../../detailed/02_semantic_intents.md](../../detailed/02_semantic_intents.md)
+
+---
+
+## 1. Intenções Operacionais do Domínio A (`PiPolycentricTreatyAndDemandBeaconNode`)
+
+### 1.1 `PolycentricMultiPartyRicardianTreaty` (`Treaty_CID` Tripartite de 4 Estágios + Co-Assinatura por Limiar `FROST`)
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "col": "https://w3id.org/collective/v1/",
+    "intentId": "col:intentId",
+    "intentType": "@type",
+    "targetNodeDid": "col:targetNodeDid",
+    "nodeDomainArchetype": "col:nodeDomainArchetype",
+    "tripartiteRicardianTreatyCid": "col:tripartiteRicardianTreatyCid",
+    "frostThresholdSignatureScheme": "col:frostThresholdSignatureScheme",
+    "localSurvivalAndEcoFloorProtectedVerified": "col:localSurvivalAndEcoFloorProtectedVerified",
+    "pairwiseBccChannelNetSumUj": "col:pairwiseBccChannelNetSumUj",
+    "reciprocalHeadroomExpansionBp": "col:reciprocalHeadroomExpansionBp",
+    "unilateralExitNoticeWindowHours": "col:unilateralExitNoticeWindowHours"
+  },
+  "intentId": "urn:uuid:2b401011-8c01-4e40-8a11-000100020001",
+  "intentType": "col:PolycentricMultiPartyRicardianTreaty",
+  "targetNodeDid": "did:col:pi:watershed-treaty-agora-01",
+  "nodeDomainArchetype": "col:PiPolycentricTreatyAndDemandBeaconNode",
+  "tripartiteRicardianTreatyCid": "sha256:7d91c4e82100f982b1c40928374650918273645511a2b3c4d5e6f70819203142",
+  "frostThresholdSignatureScheme": "FROST_3_OF_5_MULTI_GUILD_HARDWARE_THRESHOLD",
+  "localSurvivalAndEcoFloorProtectedVerified": true,
+  "pairwiseBccChannelNetSumUj": 0,
+  "reciprocalHeadroomExpansionBp": 1000,
+  "unilateralExitNoticeWindowHours": 168
+}
+```
+
+### 1.2 `AggregatedIntentDemandSignal` e `MeshGrowthBeacon` (Redundância Produtiva $k \ge 3$ e Farol de Economia de Exergia de Transporte)
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "col": "https://w3id.org/collective/v1/",
+    "intentId": "col:intentId",
+    "intentType": "@type",
+    "targetNodeDid": "col:targetNodeDid",
+    "meshGrowthBeaconId": "col:meshGrowthBeaconId",
+    "neededGuildCapability": "col:neededGuildCapability",
+    "currentRegionalProducerCountK": "col:currentRegionalProducerCountK",
+    "minRegionalProducerRedundancyK": "col:minRegionalProducerRedundancyK",
+    "haulExergySavingsBp": "col:haulExergySavingsBp",
+    "layer7ImportSubstitutionReductionBp": "col:layer7ImportSubstitutionReductionBp"
+  },
+  "intentId": "urn:uuid:2b401012-8c01-4e40-8a11-000100020002",
+  "intentType": "col:MeshGrowthBeacon",
+  "targetNodeDid": "did:col:pi:watershed-treaty-agora-01",
+  "meshGrowthBeaconId": "BEACON-PI-BOROSILICATE-AND-BEARING-GRINDER-VALLEY-SOUTH",
+  "neededGuildCapability": "STAGE_2_PRECISION_BEARING_AND_BOROSILICATE_SEAL_WORKSHOP",
+  "currentRegionalProducerCountK": 1,
+  "minRegionalProducerRedundancyK": 3,
+  "haulExergySavingsBp": 7500,
+  "layer7ImportSubstitutionReductionBp": 6800
+}
+```
+
+### 1.3 `PerennialMacroGuildCovenantIntent` (Macroguilda Perene Continental $R_5$ e Planetária $R_6$ Coordenando Necessidades Superiores da Sociedade)
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "col": "https://w3id.org/collective/v1/",
+    "intentId": "col:intentId",
+    "intentType": "@type",
+    "targetNodeDid": "col:targetNodeDid",
+    "macroGuildName": "col:macroGuildName",
+    "trustRingScopeR5R6": "col:trustRingScopeR5R6",
+    "coordinatedHigherSocietalDomains": "col:coordinatedHigherSocietalDomains",
+    "r5R6ZeroTerritorialCoercionVerified": "col:r5R6ZeroTerritorialCoercionVerified",
+    "localSurvivalAndEcoFloorProtectedVerified": "col:localSurvivalAndEcoFloorProtectedVerified",
+    "deepTimeStewardshipHorizonYears": "col:deepTimeStewardshipHorizonYears",
+    "dormantEquilibriumTexAsymptoteEnabled": "col:dormantEquilibriumTexAsymptoteEnabled"
+  },
+  "intentId": "urn:uuid:2b401016-8c01-4e40-8a11-000100020006",
+  "intentType": "col:PerennialMacroGuildCovenantIntent",
+  "targetNodeDid": "did:col:pi:watershed-treaty-agora-01",
+  "macroGuildName": "R5_R6_PERENNIAL_SEED_ARK_SI_METROLOGY_AND_ESSENTIAL_MEDICINE_COMMONWEALTH",
+  "trustRingScopeR5R6": "R5_CONTINENTAL_MACRO_BIOME_AND_R6_PLANETARY_COMMONS",
+  "coordinatedHigherSocietalDomains": "THREE_SOVEREIGN_LIBRARIES_PRIMARY_SI_METROLOGY_TRANS_BIOME_SEED_ARK_INSULIN_AND_OPEN_SILICON_PRECURSORS",
+  "r5R6ZeroTerritorialCoercionVerified": true,
+  "localSurvivalAndEcoFloorProtectedVerified": true,
+  "deepTimeStewardshipHorizonYears": 300,
+  "dormantEquilibriumTexAsymptoteEnabled": true
+}
+```
+
+---
+
+## 2. Intenções Operacionais do Domínio B (`PiEphemeralSwarmAndStage2RetrofitForgeNode`)
+
+### 2.1 `WorkBeeSwarmCharter` e `BPVPCapabilityAdvertisement` (Enxame Autodissolúvel e Lote de Kit de Retrofit Direito-ao-Reparo de Estágio II)
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "col": "https://w3id.org/collective/v1/",
+    "intentId": "col:intentId",
+    "intentType": "@type",
+    "targetNodeDid": "col:targetNodeDid",
+    "nodeDomainArchetype": "col:nodeDomainArchetype",
+    "stockLotId": "col:stockLotId",
+    "workBeeSwarmCharterCid": "col:workBeeSwarmCharterCid",
+    "autoDissolveOnCompletion": "col:autoDissolveOnCompletion",
+    "openHardwareRiscVRetrofitVerified": "col:openHardwareRiscVRetrofitVerified",
+    "franchiseRoyaltyAndRentBp": "col:franchiseRoyaltyAndRentBp",
+    "haulExergySavingsBp": "col:haulExergySavingsBp",
+    "storageVolumeCm3": "col:storageVolumeCm3",
+    "transportMassMg": "col:transportMassMg"
+  },
+  "intentId": "urn:uuid:2b401013-8c01-4e40-8a11-000100020003",
+  "intentType": "col:WorkBeeSwarmCharter",
+  "targetNodeDid": "did:col:pi:swarm-and-retrofit-forge-01",
+  "nodeDomainArchetype": "col:PiEphemeralSwarmAndStage2RetrofitForgeNode",
+  "stockLotId": "LOT-PI-STAGE2-RISCV-RETROFIT-KIT-CNC-TRACTOR-044",
+  "workBeeSwarmCharterCid": "bafybeipiswarmcharterchiclinicbarnraising044",
+  "autoDissolveOnCompletion": true,
+  "openHardwareRiscVRetrofitVerified": true,
+  "franchiseRoyaltyAndRentBp": 0,
+  "haulExergySavingsBp": 7500,
+  "storageVolumeCm3": 48000,
+  "transportMassMg": 14200000
+}
+```
+
+---
+
+## 3. Intenções de Montagens Entre Cenários (`v3.3`)
+
+### 3.1 Montagem 1: `DemandBeaconToAutopoieticFranchiseAndRedundancyMontageV50` (Farol de Demanda `Pi` $\to$ Kit de Retrofit de Estágio II + Mestre Itinerante `Kappa` $\to$ Gênese de Nó Irmão $k \ge 3$ `Tau`)
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "col": "https://w3id.org/collective/v1/",
+    "intentId": "col:intentId",
+    "intentType": "@type",
+    "meshGrowthBeaconId": "col:meshGrowthBeaconId",
+    "stage2RetrofitKitLotId": "col:stage2RetrofitKitLotId",
+    "kappaMentorshipFellowshipId": "col:kappaMentorshipFellowshipId",
+    "tauSeededSisterNodeDid": "col:tauSeededSisterNodeDid",
+    "minRegionalProducerRedundancyK": "col:minRegionalProducerRedundancyK",
+    "franchiseRoyaltyAndRentBp": "col:franchiseRoyaltyAndRentBp",
+    "storageVolumeCm3": "col:storageVolumeCm3",
+    "transportMassMg": "col:transportMassMg"
+  },
+  "intentId": "urn:uuid:2b401014-8c01-4e40-8a11-000100020004",
+  "intentType": "col:DemandBeaconToAutopoieticFranchiseAndRedundancyMontageV50",
+  "meshGrowthBeaconId": "BEACON-PI-BOROSILICATE-AND-BEARING-GRINDER-VALLEY-SOUTH",
+  "stage2RetrofitKitLotId": "LOT-PI-STAGE2-RISCV-RETROFIT-KIT-CNC-TRACTOR-044",
+  "kappaMentorshipFellowshipId": "KAPPA-FELLOWSHIP-TRAVELLING-MASTER-MACHINIST-09",
+  "tauSeededSisterNodeDid": "did:col:tau:south-valley-guild-seed-03",
+  "minRegionalProducerRedundancyK": 3,
+  "franchiseRoyaltyAndRentBp": 0,
+  "storageVolumeCm3": 195000,
+  "transportMassMg": 68400000
+}
+```
+
+### 3.2 Montagem 2: `EphemeralMultiGuildWorkBeeSwarmAutoDissolveMontageV50` (Carta `Pi` $\to$ Madeira `Xi` + CNC `Alpha` + Guindaste `Beta` + Marmitas `Gamma` + Música/Futebol-Arte `Lambda` $\to$ Autodissolução Instantânea)
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "col": "https://w3id.org/collective/v1/",
+    "intentId": "col:intentId",
+    "intentType": "@type",
+    "workBeeSwarmCharterCid": "col:workBeeSwarmCharterCid",
+    "participatingGuildCount": "col:participatingGuildCount",
+    "autoDissolveOnCompletion": "col:autoDissolveOnCompletion",
+    "pairwiseBccChannelNetSumUj": "col:pairwiseBccChannelNetSumUj",
+    "storageVolumeCm3": "col:storageVolumeCm3",
+    "transportMassMg": "col:transportMassMg"
+  },
+  "intentId": "urn:uuid:2b401015-8c01-4e40-8a11-000100020005",
+  "intentType": "col:EphemeralMultiGuildWorkBeeSwarmAutoDissolveMontageV50",
+  "workBeeSwarmCharterCid": "bafybeipiswarmcharterchiclinicbarnraising044",
+  "participatingGuildCount": 5,
+  "autoDissolveOnCompletion": true,
+  "pairwiseBccChannelNetSumUj": 0,
+  "storageVolumeCm3": 420000,
+  "transportMassMg": 185000000
+}
+```
+
+### 3.3 Montagem 3: `UniversalCrossScenarioEphemeralSwarmMontageV50` (Enxame de Produção Teatral e Ópera Itinerante de Solstício em 9 Cenários $\to$ Autodissolução Instantânea ao Fechar a Cortina)
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "col": "https://w3id.org/collective/v1/",
+    "intentId": "col:intentId",
+    "intentType": "@type",
+    "workBeeSwarmCharterCid": "col:workBeeSwarmCharterCid",
+    "swarmEndeavorArchetype": "col:swarmEndeavorArchetype",
+    "participatingScenarioSlugs": "col:participatingScenarioSlugs",
+    "participatingGuildCount": "col:participatingGuildCount",
+    "autoDissolveOnCompletion": "col:autoDissolveOnCompletion",
+    "storageVolumeCm3": "col:storageVolumeCm3",
+    "transportMassMg": "col:transportMassMg"
+  },
+  "intentId": "urn:uuid:2b401017-8c01-4e40-8a11-000100020007",
+  "intentType": "col:UniversalCrossScenarioEphemeralSwarmMontageV50",
+  "workBeeSwarmCharterCid": "bafybeipiswarmtheateroperasolstice9scenarios",
+  "swarmEndeavorArchetype": "NINE_SCENARIO_TRAVELING_THEATER_PLAY_AND_SOLSTICE_OPERA",
+  "participatingScenarioSlugs": "lambda_cultural,nu_fashion,xi_architecture,alpha_fabrication,theta_foundry,iota_epistemic,gamma_kitchen,zeta_lodging,beta_transit",
+  "participatingGuildCount": 9,
+  "autoDissolveOnCompletion": true,
+  "storageVolumeCm3": 860000,
+  "transportMassMg": 310000000
+}
+```
+
+---
+
+## 4. Intenções Autopoéticas do Ciclo de Vida do Nó e da Ontologia (`v3.3`)
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "col": "https://w3id.org/collective/v1/",
+    "genesis": "col:NodeGenesisIntent",
+    "evolution": "col:NodeEvolutionIntent",
+    "decommission": "col:NodeDecommissionIntent",
+    "ontologyLifecycle": "col:OntologyLifecycleIntent",
+    "bootstrapPathway": "col:bootstrapPathway",
+    "pathway4GuestSanctuaryEnabled": "col:pathway4GuestSanctuaryEnabled",
+    "intentServingFitnessBp": "col:intentServingFitnessBp",
+    "layer7DependencyRatioBp": "col:layer7DependencyRatioBp",
+    "residualOssifiedSwarmCommitteesCount": "col:residualOssifiedSwarmCommitteesCount",
+    "layer3LedgerBalanceBcc": "col:layer3LedgerBalanceBcc",
+    "kmsEnclaveZeroizationDurationMs": "col:kmsEnclaveZeroizationDurationMs",
+    "oasisCanarySimulationTicks": "col:oasisCanarySimulationTicks"
+  },
+  "genesis": {
+    "bootstrapPathway": "LOCAL_MESH_SEED",
+    "pathway4GuestSanctuaryEnabled": true
+  },
+  "evolution": {
+    "intentServingFitnessBp": 9740,
+    "layer7DependencyRatioBp": 180,
+    "oasisCanarySimulationTicks": 10000
+  },
+  "decommission": {
+    "residualOssifiedSwarmCommitteesCount": 0,
+    "layer3LedgerBalanceBcc": 0,
+    "kmsEnclaveZeroizationDurationMs": 36
+  },
+  "ontologyLifecycle": {
+    "oasisCanarySimulationTicks": 10000
+  }
+}
+```

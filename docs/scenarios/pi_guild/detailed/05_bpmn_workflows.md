@@ -1,0 +1,84 @@
+# Module 05: Executable BPMN 2.0 Workflows, 4-Stage Ricardian Treaties, Auto-Dissolving Swarms & Cross-Scenario Montages — Scenario Pi (`SCN-PI-GUILD`)
+
+* **Scenario:** Scenario Pi — Polycentric Guild Patchwork, Demand-Capture Beacons & Ricardian Treaties (`SCN-PI-GUILD`)
+* **Master Detailed Index:** [./README.md](./README.md)
+* **Portuguese Mirror:** [../bra/detailed/05_bpmn_workflows.md](../bra/detailed/05_bpmn_workflows.md)
+
+---
+
+## 1. Domain A & Domain B Operational Workflow, 4-Stage Ricardian Treaty & Auto-Dissolving Swarm State Machine
+
+The diagram below specifies the coupled execution of **Domain A (`PiPolycentricTreatyAndDemandBeaconNode`)** and **Domain B (`PiEphemeralSwarmAndStage2RetrofitForgeNode`)**, enforcing tripartite Ricardian equivalence (`Treaty_CID`), 10,000-tick Oasis $F_{\mathrm{eco}} + B_{\mathrm{baseline}}$ verification, stigmergic `MeshGrowthBeacon` $k \ge 3$ redundancy seeding, auto-dissolving work-bee swarms (`autoDissolveOnCompletion == true`), and Stage II Right-to-Repair Hybrid Retrofit Kit fabrication:
+
+```mermaid
+stateDiagram-v2
+    [*] --> AggregateDemandAndBeacons
+    state "Domain A: PiPolycentricTreatyAndDemandBeaconNode" as DomainA {
+        AggregateDemandAndBeacons: Aggregate Unmet Local Intents, L7 D_t Fallbacks & Scenario Beta High-Haul Routes\nEmit MeshGrowthBeacon When Regional Producer Redundancy k < 3 (haulExergySavingsBp)
+        FourStageRicardianStudio: Compose Tripartite Treaty_CID (Human Prose || Canonical JSON-LD || Layer 4 BPMN)\nReplay 10,000 Ticks in Oasis (0x01) -> Verify localSurvivalAndEcoFloorProtectedVerified == true
+        ThresholdFrostAndPairwiseBcc: Co-Sign via Threshold FROST Hardware Keys (2-of-3 / 3-of-5)\nClear Across Pairwise Zero-Sum BCC Channels (B_uv + B_vu == 0 uJ; +1,000 bp Reciprocal Headroom)
+        AggregateDemandAndBeacons --> FourStageRicardianStudio
+        FourStageRicardianStudio --> ThresholdFrostAndPairwiseBcc: Oasis 10k-Tick Proof Passed
+    }
+
+    state "Domain B: PiEphemeralSwarmAndStage2RetrofitForgeNode" as DomainB {
+        Stage2RetrofitKitForge: Fabricate Open RISC-V Stage II Right-to-Repair Hybrid Retrofit Kits\n(storageVolumeCm3, transportMassMg, franchiseRoyaltyAndRentBp == 0)
+        ConveneWorkBeeSwarm: Charter Multi-Guild Ephemeral Work-Bee Swarm (Xi + Alpha + Beta + Gamma + Lambda)\n(autoDissolveOnCompletion == true)
+        InstantCryptoDissolution: Co-Sign WorkBeeSwarmDeliveryReceipt -> Immediately Dissolve Committee Authority\n(residualOssifiedSwarmCommitteesCount == 0)
+        Stage2RetrofitKitForge --> ConveneWorkBeeSwarm
+        ConveneWorkBeeSwarm --> InstantCryptoDissolution: Delivery Receipt Signed
+    }
+```
+
+---
+
+## 2. Three-Tier Layer 4 BPMN Adaptation Cascade (Oasis 10,000-Tick Verified)
+
+When supply-chain friction or peering imbalances occur during execution in `PiPolycentricTreatyAndDemandBeaconNode` or `PiEphemeralSwarmAndStage2RetrofitForgeNode`, `col-curationd` applies the **3-Tier Layer 4 BPMN Adaptation Cascade**:
+
+| Cascade Tier | Trigger Condition in Scenario Pi | Deterministic Layer 4 Adaptation Behavior |
+| :--- | :--- | :--- |
+| **Tier 1: Automatic SI Parameter Scaling** | Active reciprocal deliveries between two peered valleys exceed baseline cadence for 4 consecutive cycles, or an external peer's unreciprocated credit draw approaches $85\%$ of its channel window. | Automatically expands pairwise `BCC` reciprocal credit headroom by $+1{,}000\,\mathrm{bp}$ for active collaborators, or applies smooth Anti-Siphon credit window throttling / Anti-Isolationism surplus demurrage while keeping $B_{u \to v} + B_{v \to u} = 0\,\mu\mathrm{J}$. |
+| **Tier 2: Governed Macro-Subprocess Substitution** | Regional producer redundancy for a critical component drops to $k = 1$ (`currentRegionalProducerCountK < 3`), or a mountain road closes during a bilateral treaty delivery. | Substitutes pre-ratified BPMN macro-subprocess: (a) emits a high-priority `MeshGrowthBeacon`, packages a turnkey **Stage II Right-to-Repair Hybrid Retrofit Kit** (`storageVolumeCm3`, `transportMassMg`, `franchiseRoyaltyAndRentBp == 0`), and dispatches a `Scenario Kappa` travelling master to seed a $k=2, 3$ sister guild node; (b) reroutes treaty cargo via `Scenario Beta` lowland river-barge/rail multi-hop HTLC. |
+| **Tier 3: Constitutional True-Constraint Hard-Block** | Attempt to ratify a treaty that could breach local $F_{\mathrm{eco}} + B_{\mathrm{baseline}}$ reserves (`ERR_SURVIVAL_OR_ECO_FLOOR_BREACH`), keep a Work-Bee Swarm committee alive after project delivery (`ERR_SWARM_BUREAUCRACY_OSSIFICATION_BLOCKED`), or charge franchise rent on a Sovereign Library recipe (`ERR_FRANCHISE_RENT_EXTRACTION_VETO`). | **Immediate hard-block.** `Treaty_CID` ratification aborts, expired swarm capability tokens are cryptographically revoked, and rent-seeking payloads are rejected at the `SHACL` gate. |
+
+---
+
+## 3. Cross-Scenario Montage BPMN Orchestrations
+
+### 3.1 Montage 1: `DemandBeaconToAutopoieticFranchiseAndRedundancyMontageV50` (Domain A `MeshGrowthBeacon` $\to$ Domain B Stage II Retrofit Kit + `Kappa` Traveling Master $\to$ `Tau` $k \ge 3$ Sister Node Genesis)
+
+```mermaid
+flowchart TD
+    DemandCapture["Scenario Pi Domain A (PiPolycentricTreatyAndDemandBeaconNode)\nDetects L7 D_t Import Hotspot, High Scenario Beta Haul Exergy, or k < 3 Producer Gap\n-> Emits Privacy-Preserving MeshGrowthBeacon (haulExergySavingsBp = 7,500 bp)"]
+    RetrofitAndKappa["Scenario Pi Domain B (PiEphemeralSwarmAndStage2RetrofitForgeNode) + Scenario Alpha / Zero\nPackages Turnkey Open-Source Franchise + Stage II Right-to-Repair RISC-V Retrofit Kit\n(storageVolumeCm3, transportMassMg, franchiseRoyaltyAndRentBp == 0) + Scenario Kappa Travelling Master"]
+    TauSisterSeed["Scenario Tau (tau_genesis) & Peered Valley Stewards\nExecute LOCAL_MESH_SEED to Stand Up Redundant k >= 3 Guild Workshop"]
+    RicardianTreaty["4-Stage Tripartite Ricardian Treaty (Treaty_CID + Threshold FROST)\nClears Reciprocal Supply Across Pairwise Zero-Sum BCC Channels (B_uv + B_vu == 0 uJ)"]
+
+    DemandCapture --> RetrofitAndKappa --> TauSisterSeed --> RicardianTreaty
+```
+
+### 3.2 Montage 2: `EphemeralMultiGuildWorkBeeSwarmAutoDissolveMontageV50` & `UniversalCrossScenarioEphemeralSwarmMontageV50` (Versatile Cross-Scenario Ephemeral Swarms: 9-Scenario Traveling Theater Play & 5-Guild Clinic Barn-Raising $\to$ Instant Auto-Dissolution)
+
+```mermaid
+flowchart TD
+    CharterSwarm["Scenario Pi Domain B (PiEphemeralSwarmAndStage2RetrofitForgeNode)\nMints WorkBeeSwarmCharter (autoDissolveOnCompletion == true) for Any Cross-Scenario Endeavor"]
+    TheaterSwarm["Archetype A — 9-Scenario Traveling Theater Play & Solstice Opera (UniversalCrossScenarioEphemeralSwarmMontageV50):\n• Lambda Drama/Score + Nu 0-Toxin Costumes + Xi/Alpha Kigumi Stage Sets + Theta Bronze Bells/Glass Lanterns\n• Iota 300-Yr Rag-Paper Playbills + Gamma Intermission Feasts + Zeta Troupe Lodging + Beta Electric River Barge\n(storageVolumeCm3: 860,000 cm3, transportMassMg: 310,000,000 mg)"]
+    BarnRaiseSwarm["Archetype B — 5-Guild Scenario Chi Clinic Barn-Raising (EphemeralMultiGuildWorkBeeSwarmAutoDissolveMontageV50):\n• Xi Timber Framers + Alpha CNC + Beta Crane/Microgrid + Gamma Hot Tiffins + Lambda Work-Bee Brass & Futebol-Arte\n(storageVolumeCm3: 420,000 cm3, transportMassMg: 185,000,000 mg)"]
+    SignReceiptAndDissolve["Co-Sign WorkBeeSwarmDeliveryReceipt at Final Curtain Call or Last Oak Peg Driven\n-> Return Reusable Sets/Costumes/Tools to Commons Libraries & Dissolve Swarm Authority in < 1 ms (0 Bureaucracy)"]
+
+    CharterSwarm --> TheaterSwarm --> SignReceiptAndDissolve
+    CharterSwarm --> BarnRaiseSwarm --> SignReceiptAndDissolve
+```
+
+---
+
+## 4. Autopoietic Node Lifecycle BPMN Workflow (`NodeGenesisIntent` $\to$ `NodeEvolutionIntent` $\to$ `NodeDecommissionIntent`)
+
+```mermaid
+flowchart LR
+    G["NodeGenesisIntent\nPathway A: LOCAL_MESH_SEED (Three Sovereign Libraries)\nPathway B: LEGACY_BEACON_BOOTSTRAP (Co-op Federation / Right-to-Repair HTML5 -> DIN Appliance)\n+ Pathway 4 R0_GUEST Visiting Co-op Delegate & Open-Source Franchise Sanctuary from Tick 0"]
+    E["NodeEvolutionIntent\nScale (Delta N_s, Delta N_p) + 5-Pillar Fitness F_node in [0, 10,000 bp]\n+ Stage I -> II (RISC-V Retrofit Kits) -> III Zero-Stat Liberation (10,000-Tick Oasis Canary)"]
+    D["NodeDecommissionIntent (6-Gate Clean Termination)\n1. Auto-Dissolve Active Swarms | 2. Novate/Sunset Ricardian Treaties\n3. Zero-Waste Stage II Kit Endowment | 4. Three Libraries & BBS+ | 5. BCC=0 | 6. <100ms KMS"]
+    G --> E --> D
+```

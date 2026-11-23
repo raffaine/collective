@@ -1,0 +1,198 @@
+# Module 01: Identities, Dual-Domain Ontologies, SHACL Shapes & 6-Stage Ontological Lifecycle — Scenario Pi (`SCN-PI-GUILD`)
+
+* **Scenario:** Scenario Pi — Polycentric Guild Patchwork, Demand-Capture Beacons & Ricardian Treaties (`SCN-PI-GUILD`)
+* **Master Detailed Index:** [./README.md](./README.md)
+* **Portuguese Mirror:** [../bra/detailed/01_identities_and_ontologies.md](../bra/detailed/01_identities_and_ontologies.md)
+
+---
+
+## 1. Dual-Domain Node Identity & Cryptographic Credentials (`did:col:pi`)
+
+Every polycentric guild hub and retrofit forge in Scenario Pi mints an Ed25519 / BBS+ / threshold `FROST` sovereign identity (`did:col:pi:...`) scoped to one or both of Scenario Pi's operational node domains:
+
+1. **Domain A — `PiPolycentricTreatyAndDemandBeaconNode`:**
+   * **Physical & Cryptographic Anchors:** Multi-party threshold `FROST` hardware signing console (`2-of-3` / `3-of-5`), tripartite Ricardian Treaty Studio (`Treaty_CID` binding human prose + canonical W3C JSON-LD + Layer 4 BPMN), privacy-preserving `MeshGrowthBeacon` observatory ($k \ge 3$ regional redundancy & `Scenario Beta` haul-exergy heatmap), and Pairwise Bilateral Clearing Channels (`BCC`: $B_{u \to v}(t) + B_{v \to u}(t) = 0\,\mu\mathrm{J}$).
+   * **Steward Roles & `BBS+` Capabilities:** Ricardian Treaty Drafter & Arbitrator (`cap:pi:treaty_steward`), Bioregional Demand & Redundancy Analyst (`cap:pi:beacon_analyst`), and Inter-Cooperative Liaison (`cap:pi:coop_liaison`).
+2. **Domain B — `PiEphemeralSwarmAndStage2RetrofitForgeNode`:**
+   * **Physical & Cryptographic Anchors:** Auto-dissolving Ephemeral Work-Bee Swarm dispatcher (`autoDissolveOnCompletion == true`), ESD-protected electronics & mechanical retrofit lab (`EnvelopingBoundaryLeaseV50`: `7,200 cB`, `3,500,000 mW`, particulate `ug` interlocks), and the **Stage II Right-to-Repair Hybrid Retrofit Kit Forge** (`Stage2RetrofitKitAndFranchiseLotV50`: `storageVolumeCm3`, `transportMassMg`, `openHardwareRiscVRetrofitVerified == true`, `franchiseRoyaltyAndRentBp == 0`).
+   * **Steward Roles & `BBS+` Capabilities:** Work-Bee Swarm Coordinator (`cap:pi:swarm_coordinator`), Stage II Right-to-Repair PCB & Firmware Engineer (`cap:pi:retrofit_engineer`), and Open-Source Franchise Librarian (`cap:pi:franchise_curator`).
+
+---
+
+## 2. Canonical W3C `SHACL` Shapes (`https://w3id.org/collective/v1/`)
+
+All shapes enforce `@vocab: null`, zero IEEE 754 floating-point values (`floats == []`), and 64-bit integer SI / basis-point (`bp`) units:
+
+```turtle
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix col: <https://w3id.org/collective/v1/> .
+
+col:PiPolycentricTreatyAndDemandBeaconNodeShape a sh:NodeShape ;
+    sh:targetClass col:PiPolycentricTreatyAndDemandBeaconNode ;
+    sh:closed true ;
+    sh:property [
+        sh:path col:tripartiteRicardianTreatyCid ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "SHA-256 Treaty_CID binding human prose, canonical JCS/RDFC-1.0 JSON-LD schema, and deterministic Layer 4 BPMN state machine."
+    ] ;
+    sh:property [
+        sh:path col:localSurvivalAndEcoFloorProtectedVerified ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Mandatory 10,000-tick Oasis proof that the treaty can never breach local F_eco + B_baseline survival reserves."
+    ] ;
+    sh:property [
+        sh:path col:minRegionalProducerRedundancyK ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 3 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Target regional producer redundancy (k >= 3 independent guild nodes) before a MeshGrowthBeacon is satisfied."
+    ] ;
+    sh:property [
+        sh:path col:pairwiseBccChannelNetSumUj ;
+        sh:datatype xsd:long ;
+        sh:hasValue 0 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Exact zero-sum invariant (B_uv + B_vu == 0 uJ) across every Pairwise Bilateral Clearing Channel."
+    ] ;
+    sh:property [
+        sh:path col:r5R6ZeroTerritorialCoercionVerified ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Guarantees that Perennial Macro-Guilds in Trust Rings R5 (Continental / Macro-Biome) and R6 (Planetary Commons) coordinate higher societal needs (metrology, seed arks, essential medicines, open-silicon precursors) with zero coercive territorial authority over local R1..R3 nodes."
+    ] ;
+    sh:property [
+        sh:path col:deepTimeStewardshipHorizonYears ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 100 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Multi-generational stewardship horizon (>= 100..300 years) for R5/R6 Perennial Macro-Guild covenants (PerennialMacroGuildCovenantIntent)."
+    ] .
+
+col:PiEphemeralSwarmAndStage2RetrofitForgeNodeShape a sh:NodeShape ;
+    sh:targetClass col:PiEphemeralSwarmAndStage2RetrofitForgeNode ;
+    sh:closed true ;
+    sh:property [
+        sh:path col:autoDissolveOnCompletion ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Cryptographic sunset that automatically dissolves an Ephemeral Work-Bee Swarm committee the instant WorkBeeSwarmDeliveryReceipt is co-signed."
+    ] ;
+    sh:property [
+        sh:path col:openHardwareRiscVRetrofitVerified ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Verifies that Stage II Right-to-Repair Hybrid Retrofit Kits use 100% open-source RISC-V / STM32 schematics and libre firmware."
+    ] ;
+    sh:property [
+        sh:path col:franchiseRoyaltyAndRentBp ;
+        sh:datatype xsd:long ;
+        sh:hasValue 0 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Strict 0 bp royalty/rent on all Open-Source Franchise packages across the Three Sovereign Libraries."
+    ] .
+
+col:Stage2RetrofitKitAndFranchiseLotV50Shape a sh:NodeShape ;
+    sh:targetClass col:Stage2RetrofitKitAndFranchiseLotV50 ;
+    sh:closed true ;
+    sh:property [
+        sh:path col:stockLotId ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ; sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path col:storageVolumeCm3 ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "64-bit integer physical displacement volume in cubic centimeters (cm3) for ESD-boxed Stage II RISC-V retrofit kits, metric harness crates, and work-bee tool chests."
+    ] ;
+    sh:property [
+        sh:path col:transportMassMg ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "64-bit integer dry transport mass in milligrams (mg) for Scenario Beta inter-node delivery."
+    ] ;
+    sh:property [
+        sh:path col:haulExergySavingsBp ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 0 ; sh:maxInclusive 10000 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Projected or realized haul-exergy / Layer 7 dependency reduction in basis points (0..10,000 bp)."
+    ] .
+
+col:DemandBeaconToAutopoieticFranchiseAndRedundancyMontageV50Shape a sh:NodeShape ;
+    sh:targetClass col:DemandBeaconToAutopoieticFranchiseAndRedundancyMontageV50 ;
+    sh:closed true ;
+    sh:property [ sh:path col:meshGrowthBeaconId ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path col:stage2RetrofitKitLotId ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path col:kappaMentorshipFellowshipId ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path col:tauSeededSisterNodeDid ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path col:storageVolumeCm3 ; sh:datatype xsd:long ; sh:minInclusive 1 ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path col:transportMassMg ; sh:datatype xsd:long ; sh:minInclusive 1 ; sh:minCount 1 ; sh:maxCount 1 ] .
+
+col:EphemeralMultiGuildWorkBeeSwarmAutoDissolveMontageV50Shape a sh:NodeShape ;
+    sh:targetClass col:EphemeralMultiGuildWorkBeeSwarmAutoDissolveMontageV50 ;
+    sh:closed true ;
+    sh:property [ sh:path col:workBeeSwarmCharterCid ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path col:participatingGuildCount ; sh:datatype xsd:long ; sh:minInclusive 2 ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path col:autoDissolveOnCompletion ; sh:datatype xsd:boolean ; sh:hasValue true ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path col:storageVolumeCm3 ; sh:datatype xsd:long ; sh:minInclusive 1 ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path col:transportMassMg ; sh:datatype xsd:long ; sh:minInclusive 1 ; sh:minCount 1 ; sh:maxCount 1 ] .
+
+col:UniversalCrossScenarioEphemeralSwarmMontageV50Shape a sh:NodeShape ;
+    sh:targetClass col:UniversalCrossScenarioEphemeralSwarmMontageV50 ;
+    sh:closed true ;
+    sh:property [
+        sh:path col:swarmEndeavorArchetype ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Versatile cross-scenario swarm endeavor (e.g., NINE_SCENARIO_TRAVELING_THEATER_PLAY_AND_SOLSTICE_OPERA, WATERSHED_SEED_EXPEDITION, or MULTI_GUILD_BARN_RAISING)."
+    ] ;
+    sh:property [
+        sh:path col:participatingScenarioSlugs ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Comma-delimited list of scenarios woven by the ephemeral swarm (e.g., lambda_cultural,nu_fashion,xi_architecture,alpha_fabrication,theta_foundry,iota_epistemic,gamma_kitchen,zeta_lodging,beta_transit)."
+    ] ;
+    sh:property [
+        sh:path col:autoDissolveOnCompletion ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1
+    ] ;
+    sh:property [ sh:path col:storageVolumeCm3 ; sh:datatype xsd:long ; sh:minInclusive 1 ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path col:transportMassMg ; sh:datatype xsd:long ; sh:minInclusive 1 ; sh:minCount 1 ; sh:maxCount 1 ] .
+
+col:AnonymousGuildAgoraAndRetrofitDiscoveryPassV50Shape a sh:NodeShape ;
+    sh:targetClass col:AnonymousGuildAgoraAndRetrofitDiscoveryPassV50 ;
+    sh:closed true ;
+    sh:property [
+        sh:path col:ephemeralBlindedGuestToken ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Pathway 4 R0_GUEST token allowing visiting cooperative delegates and artisans to browse Stage II Retrofit Kits and Open-Source Franchise packages with zero identity registration."
+    ] .
+```
+
+---
+
+## 3. Six-Stage Operational Lifecycle of Semantic Intents, Meanings & Ontologies
+
+Complementing the static mathematical proofs in the Layer 6 Companion Volume ([Chapter 2: Uniform Semantic Foundation](../../../../doc/book_layer6/chapters/02_uniform_semantic_foundation.tex)), Scenario Pi executes the **6-Stage Operational Lifecycle**:
+
+| Lifecycle Stage | Scenario Pi Operational Realization (`PiPolycentricTreatyAndDemandBeaconNode` & `PiEphemeralSwarmAndStage2RetrofitForgeNode`) |
+| :--- | :--- |
+| **Stage 1: Vernacular Emergence in Local Dialect Subgraph ($G_{\mathrm{dialect}}^{(k)}$)** | A guild steward or electronics engineer proposes a local treaty clause or Stage II retrofit pinout in $G_{\mathrm{dialect}}^{(k)}$ (e.g., a seasonal counter-trade clause between upland timber coppices and lowland grain mills, or an open RISC-V Modbus bridge for a scavenged CNC spindle). |
+| **Stage 2: Edge SI Localization Functor & QUDT 64-Bit Integer SI / `SHACL` Binding** | The Edge SI Localization Functor binds human terms (`75% haul exergy saved`, `0 uJ net channel sum`, `12.4 kg retrofit crate`) to 64-bit integer SI properties (`haulExergySavingsBp: 7500`, `pairwiseBccChannelNetSumUj: 0`, `storageVolumeCm3`, `transportMassMg`). |
+| **Stage 3: `@vocab: null`, Zero-Float, `RDFC-1.0` Isomorphism & 10,000-Tick Oasis Canary** | `col-curationd` verifies tripartite Ricardian equivalence (`Treaty_CID`) and replays 10,000 ticks in Oasis (`Layer 1b`, `0x01`) across multi-valley shocks to prove `localSurvivalAndEcoFloorProtectedVerified == true`. |
+| **Stage 4: Working-Group Ratification Under $V_i(t) = 1 + R_i(t)$ & Offline `Context_CID` Pinning** | The Polycentric Guild & Retrofit Working Group ratifies the schema under $V_i(t) = 1 + R_i(t)$ ($N_s > R_i(t) + 2$) and pins the immutable `Context_CID` across the **Three Sovereign Libraries**. |
+| **Stage 5: Downward Compilation, Dormant Equilibrium ("The $\TeX$ Asymptote") & Substrate Drift Decompilation** | Compiles into Layer 4 `col-execd`. When a winter flood blocks an upland road during a bilateral treaty delivery, `col-execd` decompiles the Layer 4 drift log upward into a visual **Layer 6 Semantic Diff** (`+ Authorize river-barge rerouting with +48h demurrage exemption when pass wind/flood interlock trips`). Mature treaty primitives and Stage II PCB pinouts enter **Dormant Equilibrium ("The $\TeX$ Asymptote")**. |
+| **Stage 6: Stigmergic Thermodynamic Ranking & Non-Breaking `@context` Aliasing** | Ranks Stage II Retrofit Kits and franchise packages by verified $D_t$ reduction across adopting nodes, retiring legacy fields via non-breaking `@context` aliases. |

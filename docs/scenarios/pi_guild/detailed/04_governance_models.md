@@ -1,0 +1,68 @@
+# Module 04: Scale-Adaptive Governance, Spatial $\times$ Non-Spatial Bicameral Subsidiarity, Intent-Serving Fitness ($\mathcal{F}_{\mathrm{node}}$) & 6-Gate Clean Termination — Scenario Pi (`SCN-PI-GUILD`)
+
+* **Scenario:** Scenario Pi — Polycentric Guild Patchwork, Demand-Capture Beacons & Ricardian Treaties (`SCN-PI-GUILD`)
+* **Master Detailed Index:** [./README.md](./README.md)
+* **Portuguese Mirror:** [../bra/detailed/04_governance_models.md](../bra/detailed/04_governance_models.md)
+
+---
+
+## 1. Unified Layer 5 Voice Across Human Scales ($N=1 \longrightarrow N_s \ge 1, N_p > 1 \longrightarrow N_s > 1, N_p > 1$)
+
+Across both **Domain A (`PiPolycentricTreatyAndDemandBeaconNode`)** and **Domain B (`PiEphemeralSwarmAndStage2RetrofitForgeNode`)**, Layer 5 governance is anchored in the unified voting weight equation scoped strictly to **Node Membership ($N_s$)**:
+
+$$V_i(t) = B + R_i(t) = 1 + R_i(t) \qquad \left(V_{i,\mathrm{bp}}(t) = 10{,}000 + R_{i,\mathrm{bp}}(t)\right)$$
+
+where $B = 1$ ($10{,}000\,\mathrm{bp}$) is the non-decaying **Universal Civic Baseline** and $R_i(t)$ is time-decaying ($\tau_{1/2}$) craft, electronics retrofit, and treaty stewardship reputation, subject to the anti-capture floor $N_s > R_i(t) + 2$:
+
+1. **Solo Steward Scale ($N = 1 \implies N_s = 1, N_p = 1$):**
+   * *Context:* A solo homesteader or artisan node peering for the first time with 3–4 neighboring households ($R_1$).
+   * *Governance:* **1-of-1 Sovereign Peering & Instant Demand Discovery.** The solo steward holds their own key (backed by a 2-of-3 social-recovery split via `Scenario Tau`), peers bilaterally via lightweight zero-sum `BCC` channels, and consults the **`MeshGrowthBeacon` Map** to discover what local neighbors need most without waiting for any central planning committee.
+2. **Small Neighborhood Guild Pod Serving a Wider Circle ($N_s = 2\text{–}5\text{ guild stewards}, N_p > 1\text{ neighborhood pod}$):**
+   * *Context:* A neighborhood baking, fabrication, or electronics retrofit pod ($N_s = 2\text{–}5$) serving $15\text{–}50$ residents ($N_p > 1$) plus **Pathway 4 Sanctuary (`AnonymousGuildAgoraAndRetrofitDiscoveryPassV50`)** visiting cooperative delegates.
+   * *Governance:*
+     * **Threshold `FROST` Co-Signing (2-of-3 / 3-of-5):** External guild commitments and federated `GPO` pools require threshold hardware multi-signatures so no single steward can accidentally over-commit the pod's workshop or larder.
+     * **Automatic $k \ge 3$ Producer Redundancy Seeding:** If the pod is the sole producer ($k = 1$) of a vital good in the valley, `col-commonsd` automatically emits a `MeshGrowthBeacon` and a `Scenario Kappa` travelling master fellowship to help a second and third pod stand up redundant capacity—preventing monopoly power and protecting stewards from burnout (`Scenario Sigma`).
+3. **Multi-Steward Polycentric Commonwealth ($N_s > 1\text{ overlapping guilds}, N_p > 1\text{ bioregional federation}$):**
+   * *Context:* Dozens of spatial neighborhoods and non-spatial craft guilds ($N_p = 500\text{–}10{,}000+$ residents across $R_2 \dots R_5$).
+   * *Governance:*
+     * **Spatial $\times$ Non-Spatial Bicameral Subsidiarity:** Neither the spatial neighborhood nor the non-spatial craft guild rules over the other: the **Non-Spatial Guild** (Stewardship Chamber) governs *how* a craft or Stage II retrofit is practiced safely and well, while the **Spatial Polity** (Commons Chamber) governs *where* physical impacts, land use, and ecological floors ($F_{\mathrm{eco}}$) touch the local watershed.
+     * **Perennial $R_5/R_6$ Macro-Guilds for Higher Societal & Planetary Needs (`PerennialMacroGuildCovenantIntent`):** In **Trust Ring $R_5$ (Continental / Macro-Biome)** and **Trust Ring $R_6$ (Planetary Commons)**, perennial macro-guilds coordinate multi-century civilizational goods (`deepTimeStewardshipHorizonYears >= 100`): the **Three Sovereign Libraries** and primary SI metrology (`Scenario Iota`/`Zero`), trans-continental seed arks and migratory corridors (`Scenario Eta`/`Mu`), essential-medicine and open-silicon precursors (`Scenario Chi`/`Theta`), and trans-regional disaster relief (`Scenario Upsilon`). They remain immune to imperial centralization because they hold **zero coercive territorial sovereignty (`r5R6ZeroTerritorialCoercionVerified == true`)**, operate under $N_s > R_i(t) + 2$ anti-capture with frictionless fork rights, and rest their mature standards in **Dormant Equilibrium ("The $\TeX$ Asymptote")**.
+     * **Versatile Auto-Dissolving Ephemeral Swarms (`autoDissolveOnCompletion == true`, `UniversalCrossScenarioEphemeralSwarmMontageV50`):** Every temporary cross-scenario endeavor—whether a **9-Scenario Traveling Theater Production & Solstice Opera** (`Lambda` + `Nu` + `Xi` + `Alpha` + `Theta` + `Iota` + `Gamma` + `Zeta` + `Beta`), a watershed seed expedition, or a clinic barn-raising—runs as an **Ephemeral Swarm** that cryptographically dissolves the instant `WorkBeeSwarmDeliveryReceipt` is signed, preventing the Iron Law of Oligarchy.
+
+---
+
+## 2. Two-Speed Enveloping Node Hypervisor Lease (`EnvelopingBoundaryLeaseV50`)
+
+Both `PiPolycentricTreatyAndDemandBeaconNode` and `PiEphemeralSwarmAndStage2RetrofitForgeNode` operate inside a physical boundary envelope leased from the settlement's Enveloping Node Hypervisor:
+
+* **Acoustic, Power & ESD Envelope:** Guild hall and precision electronics retrofit lab acoustic cap of `7,200 cB` ($72.0\,\mathrm{dBA}$), continuous power envelope of `3,500,000 mW` ($3.5\,\mathrm{kW}$), and hardware ESD grounding and solder-fume particulate (`ug/m3`) extraction interlocks verified in Layer 2.
+
+---
+
+## 3. Five-Pillar 64-Bit Integer Intent-Serving Fitness Equation ($\mathcal{F}_{\mathrm{node}} \in [0, 10{,}000\,\mathrm{bp}]$)
+
+During `NodeEvolutionIntent`, `col-curationd` evaluates the node's **Intent-Serving Fitness ($\mathcal{F}_{\mathrm{node}}$)** using pure 64-bit integer basis-point arithmetic:
+
+$$\mathcal{F}_{\mathrm{node}} = \frac{2500 \cdot F_{\mathrm{treaty}} + 2500 \cdot F_{\mathrm{beacon}} + 2000 \cdot F_{\mathrm{swarm}} + 1500 \cdot F_{\mathrm{retro}} + 1500 \cdot (10000 - D_t)}{10000}$$
+
+where each pillar is clamped to $[0, 10{,}000\,\mathrm{bp}]$:
+1. **$F_{\mathrm{treaty}}$ (Tripartite Ricardian Treaty Integrity & $F_{\mathrm{eco}} + B_{\mathrm{baseline}}$ Protection — weight $25\%$):** $10{,}000\,\mathrm{bp}$ when $100\%$ of active treaties verify tripartite `Treaty_CID` equivalence, `localSurvivalAndEcoFloorProtectedVerified == true`, and exact zero-sum pairwise `BCC` clearing ($B_{u \to v} + B_{v \to u} = 0\,\mu\mathrm{J}$).
+2. **$F_{\mathrm{beacon}}$ (Stigmergic `MeshGrowthBeacon` Fulfillment & $k \ge 3$ Producer Redundancy — weight $25\%$):** Measures how rapidly regional $k < 3$ single-point-of-failure gaps and high-haul-exergy routes are resolved via zero-rent open-source franchising.
+3. **$F_{\mathrm{swarm}}$ (Ephemeral Work-Bee Swarm Auto-Dissolution Fidelity — weight $20\%$):** $10{,}000\,\mathrm{bp}$ when $100\%$ of completed swarms dissolve with zero residual bureaucratic committees (`autoDissolveOnCompletion == true`).
+4. **$F_{\mathrm{retro}}$ (Stage II Right-to-Repair Hybrid Retrofit Kit Output — weight $15\%$):** Measures fabrication and adoption of open RISC-V Stage II retrofit kits (`openHardwareRiscVRetrofitVerified == true`, `franchiseRoyaltyAndRentBp == 0`).
+5. **$10000 - D_t$ (Layer 7 Supply-Chain Independence & Stage III Zero-Stat Liberation — weight $15\%$):** Tracks federation-wide import substitution ($D_t \to 0\,\mathrm{bp}$).
+
+---
+
+## 4. Six-Gate Clean Termination Sequence (`NodeDecommissionIntent`)
+
+When a `PiPolycentricTreatyAndDemandBeaconNode` or `PiEphemeralSwarmAndStage2RetrofitForgeNode` merges (`CELLULAR_NODE_MERGER`), splits into specialized sub-guilds, or terminates, it clears all **6 Gates**:
+
+| Gate | Constitutional Verification Invariant |
+| :--- | :--- |
+| **Gate 1: Active Ephemeral Work-Bee Swarm Completion & Automatic Dissolution** | All active work-bee swarms complete or hand over to peer coordinators, and temporary swarm charters dissolve (`residualOssifiedSwarmCommitteesCount == 0`). |
+| **Gate 2: Ricardian Treaty Orderly Novation or Unilateral Sunset Execution** | Active `Treaty_CID` covenants novate to redundant $k \ge 3$ sister guilds or execute their non-punitive unilateral sunset window while preserving $F_{\mathrm{eco}} + B_{\mathrm{baseline}}$. |
+| **Gate 3: Zero-Waste Stage II Retrofit Kit, RISC-V PCB & Tooling Endowment** | All Stage II Right-to-Repair retrofit kits, SMD components, and test jigs (`Stage2RetrofitKitAndFranchiseLotV50`: `storageVolumeCm3`, `transportMassMg`) transfer to peered `Scenario Pi`/`Alpha`/`Zero` nodes or CLT/TTC trusts. |
+| **Gate 4: Open-Source Franchise Archival & Portable `BBS+` Credential Export** | All ratified `Treaty_CID` templates and Stage II Retrofit Kit recipes are pinned across $\ge 3$ nodes of the **Three Sovereign Libraries**, and members export portable `BBS+` credentials (`Scenario Kappa`). |
+| **Gate 5: Pairwise Zero-Sum `BCC` Channel Settlement to Zero & Boundary Release** | All pairwise `BCC` channels ($B_{u \to v} + B_{v \to u} = 0\,\mu\mathrm{J}$) and $\lambda_{\mathrm{ERC}}$ balances settle to `0`, releasing the `7,200 cB` `EnvelopingBoundaryLeaseV50`. |
+| **Gate 6: Layer 7 Multi-Entity Shell Teardown & `< 100 ms` `col-kmsd` Zeroization** | All external inter-cooperative clearing sockets close ($\Phi_t = 0$), and `col-kmsd` zeroizes threshold `FROST` hardware enclave shares in `< 100 ms`. |

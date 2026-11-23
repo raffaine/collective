@@ -1,0 +1,84 @@
+# Módulo 05: Fluxos de Trabalho BPMN 2.0 Executáveis, Tratados Ricardianos de 4 Estágios, Enxames Autodissolúveis e Montagens Entre Cenários — Cenário Pi (`SCN-PI-GUILD`)
+
+* **Cenário:** Cenário Pi — Mosaico Policêntrico de Guildas, Sinalizadores de Demanda e Tratados Ricardianos (`SCN-PI-GUILD`)
+* **Índice Detalhado Mestre:** [./README.md](./README.md)
+* **Espelho em Inglês:** [../../detailed/05_bpmn_workflows.md](../../detailed/05_bpmn_workflows.md)
+
+---
+
+## 1. Fluxo Operacional dos Domínios A e B, Tratado Ricardiano de 4 Estágios e Máquina de Estados de Enxame Autodissolúvel
+
+O diagrama abaixo especifica a execução acoplada do **Domínio A (`PiPolycentricTreatyAndDemandBeaconNode`)** e do **Domínio B (`PiEphemeralSwarmAndStage2RetrofitForgeNode`)**, aplicando a equivalência Ricardiana tripartite (`Treaty_CID`), a verificação Oasis de 10.000 ticks de $F_{\mathrm{eco}} + B_{\mathrm{baseline}}$, a semeadura estigmérgica de redundância $k \ge 3$ via `MeshGrowthBeacon`, os enxames de mutirão autodissolúveis (`autoDissolveOnCompletion == true`) e a fabricação de Kits Híbridos de Retrofit Direito-ao-Reparo de Estágio II:
+
+```mermaid
+stateDiagram-v2
+    [*] --> AggregateDemandAndBeacons
+    state "Domínio A: PiPolycentricTreatyAndDemandBeaconNode" as DomainA {
+        AggregateDemandAndBeacons: Agregar Intenções Locais Não-Atendidas, Fallbacks L7 D_t e Rotas Pesadas do Cenário Beta\nEmitir MeshGrowthBeacon Quando Redundância Produtiva Regional k < 3 (haulExergySavingsBp)
+        FourStageRicardianStudio: Compor Treaty_CID Tripartite (Prosa em Português || JSON-LD Canônico || BPMN Camada 4)\nReproduzir 10.000 Ticks no Oasis (0x01) -> Verificar localSurvivalAndEcoFloorProtectedVerified == true
+        ThresholdFrostAndPairwiseBcc: Co-Assinar via Chaves Físicas de Limiar FROST (2-de-3 / 3-de-5)\nCompensar no Livro-Contábil via Canais Bilaterais BCC de Soma Zero (B_uv + B_vu == 0 uJ; +1.000 bp Margem)
+        AggregateDemandAndBeacons --> FourStageRicardianStudio
+        FourStageRicardianStudio --> ThresholdFrostAndPairwiseBcc: Prova Oasis 10k-Ticks Aprovada
+    }
+
+    state "Domínio B: PiEphemeralSwarmAndStage2RetrofitForgeNode" as DomainB {
+        Stage2RetrofitKitForge: Fabricar Kits Híbridos Abertos RISC-V de Retrofit Direito-ao-Reparo de Estágio II\n(storageVolumeCm3, transportMassMg, franchiseRoyaltyAndRentBp == 0)
+        ConveneWorkBeeSwarm: Convocar Enxame Efêmero de Mutirão Multi-Guildas (Xi + Alpha + Beta + Gamma + Lambda)\n(autoDissolveOnCompletion == true)
+        InstantCryptoDissolution: Co-Assinar WorkBeeSwarmDeliveryReceipt -> Dissolver Imediatamente Autoridade do Comitê\n(residualOssifiedSwarmCommitteesCount == 0)
+        Stage2RetrofitKitForge --> ConveneWorkBeeSwarm
+        ConveneWorkBeeSwarm --> InstantCryptoDissolution: Recibo de Entrega Assinado
+    }
+```
+
+---
+
+## 2. Cascata de Adaptação BPMN de Camada 4 de Três Níveis (Verificada em 10.000 Ticks no Oasis)
+
+Quando ocorrem atritos na cadeia de suprimentos ou desequilíbrios de pareamento durante a execução em `PiPolycentricTreatyAndDemandBeaconNode` ou `PiEphemeralSwarmAndStage2RetrofitForgeNode`, o `col-curationd` aplica a **Cascata de Adaptação BPMN de Camada 4 de 3 Níveis**:
+
+| Nível da Cascata | Condição de Disparo no Cenário Pi | Comportamento Determinístico de Adaptação de Camada 4 |
+| :--- | :--- | :--- |
+| **Nível 1: Escalonamento Automático de Parâmetros SI** | Entregas recíprocas ativas entre dois vales pareados excedem a cadência base por 4 ciclos consecutivos, ou o saque de crédito não-reciprocado de um par externo atinge $85\%$ de sua janela de canal. | Expande automaticamente a margem bilateral de crédito recíproco `BCC` em $+1{,}000\,\mathrm{bp}$ para colaboradores ativos, ou aplica estrangulamento suave Anti-Sifão / demurrage de excedente Anti-Isolacionismo mantendo $B_{u \to v} + B_{v \to u} = 0\,\mu\mathrm{J}$ no Livro-Contábil. |
+| **Nível 2: Substituição Governada de Macro-Subprocesso** | Redundância produtiva regional para um componente crítico cai para $k = 1$ (`currentRegionalProducerCountK < 3`), ou uma estrada de serra fecha durante uma entrega bilateral de tratado. | Substitui por macro-subprocesso BPMN pré-ratificado: (a) emite um `MeshGrowthBeacon` de alta prioridade, empacota um **Kit Híbrido de Retrofit Direito-ao-Reparo de Estágio II** (`storageVolumeCm3`, `transportMassMg`, `franchiseRoyaltyAndRentBp == 0`) e despacha um mestre itinerante do `Cenário Kappa` para semear um nó irmão $k=2, 3$; (b) redireciona a carga do tratado via barcaça fluvial/ferrovia multi-salto HTLC do `Cenário Beta`. |
+| **Nível 3: Bloqueio Rígido Constitucional de Restrição Verdadeira** | Tentativa de ratificar um tratado que possa violar as reservas locais $F_{\mathrm{eco}} + B_{\mathrm{baseline}}$ (`ERR_SURVIVAL_OR_ECO_FLOOR_BREACH`), manter um comitê de Enxame de Mutirão ativo após a entrega da obra (`ERR_SWARM_BUREAUCRACY_OSSIFICATION_BLOCKED`) ou cobrar aluguel de franquia sobre uma receita das Bibliotecas Soberanas (`ERR_FRANCHISE_RENT_EXTRACTION_VETO`). | **Bloqueio rígido imediato.** A ratificação do `Treaty_CID` é abortada, tokens expirados de capacidade de enxame são revogados criptograficamente e payloads de cobrança de aluguel são rejeitados no portão `SHACL`. |
+
+---
+
+## 3. Orquestrações BPMN de Montagens Entre Cenários
+
+### 3.1 Montagem 1: `DemandBeaconToAutopoieticFranchiseAndRedundancyMontageV50` (Domínio A `MeshGrowthBeacon` $\to$ Domínio B Kit de Retrofit de Estágio II + Mestre Itinerante `Kappa` $\to$ Gênese de Nó Irmão $k \ge 3$ `Tau`)
+
+```mermaid
+flowchart TD
+    DemandCapture["Domínio A do Cenário Pi (PiPolycentricTreatyAndDemandBeaconNode)\nDetecta Ponto Quente de Importação L7 D_t, Alto Gasto de Transporte no Cenário Beta ou Lacuna k < 3\n-> Emite MeshGrowthBeacon Preservador de Privacidade (haulExergySavingsBp = 7.500 bp)"]
+    RetrofitAndKappa["Domínio B do Cenário Pi (PiEphemeralSwarmAndStage2RetrofitForgeNode) + Cenário Alpha / Zero\nEmpacota Franquia de Código Aberto + Kit de Retrofit RISC-V Direito-ao-Reparo de Estágio II\n(storageVolumeCm3, transportMassMg, franchiseRoyaltyAndRentBp == 0) + Mestre Itinerante do Cenário Kappa"]
+    TauSisterSeed["Cenário Tau (tau_genesis) e Guardiões do Vale Pareado\nExecutam LOCAL_MESH_SEED para Erguer Oficina de Guilda Redundante k >= 3"]
+    RicardianTreaty["Tratado Ricardiano Tripartite de 4 Estágios (Treaty_CID + Limiar FROST)\nCompensa Fornecimento Recíproco via Canais Bilaterais BCC de Soma Zero (B_uv + B_vu == 0 uJ)"]
+
+    DemandCapture --> RetrofitAndKappa --> TauSisterSeed --> RicardianTreaty
+```
+
+### 3.2 Montagem 2: `EphemeralMultiGuildWorkBeeSwarmAutoDissolveMontageV50` e `UniversalCrossScenarioEphemeralSwarmMontageV50` (Enxames Efêmeros Versáteis Entre Cenários: Peça de Teatro Itinerante em 9 Cenários e Levantamento de Clínica em 5 Guildas $\to$ Autodissolução Instantânea)
+
+```mermaid
+flowchart TD
+    CharterSwarm["Domínio B do Cenário Pi (PiEphemeralSwarmAndStage2RetrofitForgeNode)\nCunha WorkBeeSwarmCharter (autoDissolveOnCompletion == true) para Qualquer Empreendimento Entre Cenários"]
+    TheaterSwarm["Arquétipo A — Peça de Teatro e Ópera Itinerante de Solstício em 9 Cenários (UniversalCrossScenarioEphemeralSwarmMontageV50):\n• Dramaturgia/Música Lambda + Figurinos 0-Toxina Nu + Cenários Modulares Kigumi Xi/Alpha + Sinos/Lanternas Theta\n• Roteiros Papel Trapo 300 Anos Iota + Banquetes Gamma + Hospedagem Zeta + Barcaça Fluvial Elétrica Beta\n(storageVolumeCm3: 860.000 cm3, transportMassMg: 310.000.000 mg)"]
+    BarnRaiseSwarm["Arquétipo B — Levantamento de Clínica do Cenário Chi em 5 Guildas (EphemeralMultiGuildWorkBeeSwarmAutoDissolveMontageV50):\n• Carpinteiros Xi + CNC Alpha + Guindaste/Microgrid Beta + Marmitas Quentes Gamma + Banda e Futebol-Arte Lambda\n(storageVolumeCm3: 420.000 cm3, transportMassMg: 185.000.000 mg)"]
+    SignReceiptAndDissolve["Co-Assinar WorkBeeSwarmDeliveryReceipt ao Fechar a Cortina Final ou Bater a Última Cavilha\n-> Devolver Cenários/Figurinos/Ferramentas ao Acervo Comum e Dissolver Autoridade do Enxame em < 1 ms (0 Burocracia)"]
+
+    CharterSwarm --> TheaterSwarm --> SignReceiptAndDissolve
+    CharterSwarm --> BarnRaiseSwarm --> SignReceiptAndDissolve
+```
+
+---
+
+## 4. Fluxo de Trabalho BPMN do Ciclo de Vida Autopoético do Nó (`NodeGenesisIntent` $\to$ `NodeEvolutionIntent` $\to$ `NodeDecommissionIntent`)
+
+```mermaid
+flowchart LR
+    G["NodeGenesisIntent\nVia A: LOCAL_MESH_SEED (Três Bibliotecas Soberanas)\nVia B: LEGACY_BEACON_BOOTSTRAP (Federação Cooperativa / Direito-ao-Reparo HTML5 -> Appliance DIN)\n+ Santuário da Via 4 R0_GUEST para Delegados Cooperativos e Franquias Abertas desde o Tick 0"]
+    E["NodeEvolutionIntent\nEscala (Delta N_s, Delta N_p) + Adequação de 5 Pilares F_node em [0, 10.000 bp]\n+ Libertação Zero-Stat Estágio I -> II (Kits Retrofit RISC-V) -> III (Canário Oasis de 10.000 Ticks)"]
+    D["NodeDecommissionIntent (Descomissionamento Limpo de 6 Portões)\n1. Autodissolver Enxames Ativos | 2. Novar/Sunset Tratados Ricardianos\n3. Dotação Zero-Desperdício de Kits Estágio II | 4. Três Bibliotecas e BBS+ | 5. BCC=0 | 6. KMS <100ms"]
+    G --> E --> D
+```

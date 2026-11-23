@@ -1,0 +1,33 @@
+# Detailed Engineering Specification Suite (`v3.3`) — Scenario Pi: Polycentric Guild Patchwork, Demand-Capture Beacons & Ricardian Treaties (`SCN-PI-GUILD`)
+
+* **Scenario Identifier:** `SCN-PI-GUILD`
+* **Horizontal Wave:** Wave E (Third Place, Epistemic R&D, Culture & Polycentric Guilds)
+* **Conceptual Overview:** [../README.md](../README.md)
+* **Versioned Full-Stack Specification:** [../versions/v1_full_stack_spec.md](../versions/v1_full_stack_spec.md)
+* **Portuguese Edition (Suíte Detalhada PT-BR):** [../bra/detailed/README.md](../bra/detailed/README.md)
+
+---
+
+## 1. Dual-Domain Operational Node Architecture
+
+To prevent inter-valley treaty governance and demand aggregation from hardening into a centralized state bureaucracy over temporary field task forces and hardware retrofit labs, Scenario Pi separates its operational surface into two specialized node archetypes:
+
+1. **Domain A — Polycentric Ricardian Treaty Studio, Stigmergic Demand Beacon & Pairwise `BCC` Clearing (`PiPolycentricTreatyAndDemandBeaconNode`):**
+   * **Core Responsibility:** Governs the 3D polycentric patchwork (Spatial Polities $\times$ Non-Spatial Craft Guilds), the **4-Stage Multi-Party Ricardian Treaty Studio (`PolycentricMultiPartyRicardianTreaty`, `Treaty_CID` + threshold `FROST` hardware co-signing)**, privacy-preserving demand capture (`AggregatedIntentDemandSignal` $\to$ `MeshGrowthBeacon`), Pairwise Zero-Sum Bilateral Clearing Channels (`BCC`: $B_{u \to v}(t) + B_{v \to u}(t) = 0\,\mu\mathrm{J}$), and the Dual Integrity Guards (Anti-Isolationism Demurrage & Anti-Siphon Throttling).
+   * **Constitutional Invariants:** Tripartite Ricardian Equivalence (`Treaty_CID` binding human prose + canonical W3C JSON-LD + deterministic Layer 4 BPMN), mandatory 10,000-tick Oasis (`Layer 1b`, `0x01`) stress-test proving local $F_{\mathrm{eco}} + B_{\mathrm{baseline}}$ reserves cannot be breached (`localSurvivalAndEcoFloorProtectedVerified == true`), and $k \ge 3$ regional producer redundancy targets (`minRegionalProducerRedundancyK >= 3`).
+2. **Domain B — Auto-Dissolving Ephemeral Work-Bee Swarm & Stage II Right-to-Repair Retrofit Forge (`PiEphemeralSwarmAndStage2RetrofitForgeNode`):**
+   * **Core Responsibility:** Governs **Ephemeral Work-Bee Swarms (`WorkBeeSwarmCharter`, `WorkBeeSwarmDeliveryReceipt` with `autoDissolveOnCompletion == true`)** that assemble multi-guild teams for barn-raisings, harvests, or infrastructure builds and dissolve automatically upon completion, alongside the federation's **Stage II Right-to-Repair Hybrid Retrofit Kit & Open-Source Franchising Forge (`BPVPCapabilityAdvertisement`, `Stage2RetrofitKitAndFranchiseLotV50`: `storageVolumeCm3`, `transportMassMg`, `openHardwareRiscVRetrofitVerified == true`, `franchiseRoyaltyAndRentBp == 0`)** (`D5`, `D7`).
+   * **Constitutional Invariants:** Zero permanent committee ossification (`autoDissolveOnCompletion == true` destroys the Iron Law of Oligarchy at the cryptographic level), and $0\,\mathrm{bp}$ franchise rent across all open-source RISC-V retrofit kits and guild constitutions.
+
+---
+
+## 2. Modular Engineering Index
+
+| Module | File Link | Engineering Scope & Verification Focus |
+| :--- | :--- | :--- |
+| **Module 01: Identities, Ontologies & SHACL** | [01_identities_and_ontologies.md](./01_identities_and_ontologies.md) | Dual-Domain `SHACL` shapes (`PiPolycentricTreatyAndDemandBeaconNode`, `PiEphemeralSwarmAndStage2RetrofitForgeNode`), `Stage2RetrofitKitAndFranchiseLotV50` (`storageVolumeCm3`, `transportMassMg`), `DemandBeaconToAutopoieticFranchiseAndRedundancyMontageV50`, `EphemeralMultiGuildWorkBeeSwarmAutoDissolveMontageV50`, `AnonymousGuildAgoraAndRetrofitDiscoveryPassV50`, and the 6-Stage Ontology Lifecycle. |
+| **Module 02: Semantic Intents & Payloads** | [02_semantic_intents.md](./02_semantic_intents.md) | Zero-float, `@vocab: null` JSON-LD payloads for `PolycentricMultiPartyRicardianTreaty`, `MeshGrowthBeacon`, `WorkBeeSwarmCharter`, `BPVPCapabilityAdvertisement`, the two cross-scenario montage intents, and the 4 lifecycle intents (`NodeGenesisIntent`, `NodeEvolutionIntent`, `NodeDecommissionIntent`, `OntologyLifecycleIntent`). |
+| **Module 03: UI/UX, Lenses & Screenless Modalities** | [03_ui_ux_and_lenses.md](./03_ui_ux_and_lenses.md) | 6 Sovereign Operational Lenses (4-Stage Ricardian Treaty Studio, Stigmergic `MeshGrowthBeacon` Map, Auto-Dissolving Work-Bee Swarm Board, Stage II Right-to-Repair Retrofit Forge Workbench, Pairwise `BCC` Reciprocity Gauge, and Pathway 4 Liaison Kiosk), Edge SI Localization, and 4 ASCII wireframes. |
+| **Module 04: Scale-Adaptive Governance & Fitness** | [04_governance_models.md](./04_governance_models.md) | Unified voting weight $V_i(t) = 1 + R_i(t)$ across $N=1 \to N_s=2\text{–}5 \to N_s > 1, N_p > 1$, Spatial $\times$ Non-Spatial Bicameral Subsidiarity, Dual Integrity Guards, 5-Pillar Intent-Serving Fitness ($\mathcal{F}_{\mathrm{node}} \in [0, 10{,}000\,\mathrm{bp}]$), and 6-Gate Clean Termination. |
+| **Module 05: Executable BPMN 2.0 Workflows** | [05_bpmn_workflows.md](./05_bpmn_workflows.md) | Mermaid state machines and flowcharts for the 4-Stage Ricardian Treaty & `MeshGrowthBeacon` Loop, Auto-Dissolving Work-Bee Swarm & Stage II Retrofit Kit Forge, 3-Tier L4 BPMN Cascade, Cross-Scenario Montages, and Autopoietic Node Lifecycle. |
+| **Module 06: Layer 7 Providers, APIs & Retrofits** | [06_layer7_providers_and_apis.md](./06_layer7_providers_and_apis.md) | Multi-entity anti-contagion legal compartmentalization (`CLT`/`TTC`, `UUNAA`/`Associação Civil`, `Lei 5.764/1971 Art. 6–8`, `Lei de Arbitragem 9.307/1996`), solidarity-economy clearing, Mundane Semantic Camouflage Filter, and Stage I $\to$ Stage III Zero-Stat Liberation. |

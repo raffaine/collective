@@ -1,0 +1,103 @@
+# Module 03: Layer 6 UI/UX, Sovereign Operational Lenses, Edge SI Localization & ASCII Wireframes — Scenario Pi (`SCN-PI-GUILD`)
+
+* **Scenario:** Scenario Pi — Polycentric Guild Patchwork, Demand-Capture Beacons & Ricardian Treaties (`SCN-PI-GUILD`)
+* **Master Detailed Index:** [./README.md](./README.md)
+* **Portuguese Mirror:** [../bra/detailed/03_ui_ux_and_lenses.md](../bra/detailed/03_ui_ux_and_lenses.md)
+
+---
+
+## 1. Constellation of 6 Sovereign Operational Lenses & Screenless Modalities
+
+| Lens ID | Operational Lens Name | Target Node Domain & Persona | Key Constitutional UI/UX & Variety-Attenuation Guarantee |
+| :--- | :--- | :--- | :--- |
+| **`LENS-PI-01`** | **4-Stage Tripartite Ricardian Treaty Studio, Threshold `FROST` Console & $R_5/R_6$ Perennial Macro-Guild Charter Board** | Domain A (`PiPolycentricTreatyAndDemandBeaconNode`) — Guild Delegates & $R_5/R_6$ Macro-Guild Stewards | Side-by-side human prose, canonical JSON-LD, and visual BPMN flow editor with 10,000-tick Oasis (`0x01`) verification that $F_{\mathrm{eco}} + B_{\mathrm{baseline}}$ cannot be breached (`localSurvivalAndEcoFloorProtectedVerified == true`, `r5R6ZeroTerritorialCoercionVerified == true`, `PerennialMacroGuildCovenantIntent`). |
+| **`LENS-PI-02`** | **Stigmergic `MeshGrowthBeacon` & $k \ge 3$ Producer Redundancy Observatory** | Domain A (`PiPolycentricTreatyAndDemandBeaconNode`) — Young Guilds & Regional Planners | Watershed contour map highlighting high-haul-exergy bottlenecks (`haulExergySavingsBp`), $D_t$ import-substitution hotspots, and $k < 3$ single-point-of-failure gaps (`DemandBeaconToAutopoieticFranchiseAndRedundancyMontageV50`). |
+| **`LENS-PI-03`** | **Pairwise Zero-Sum `BCC` Reciprocity & Dual Integrity Guard Gauge** | Domain A (`PiPolycentricTreatyAndDemandBeaconNode`) — Inter-Valley Stewards | Calm thermometer view of pairwise bilateral channel balances ($B_{u \to v} + B_{v \to u} = 0\,\mu\mathrm{J}$), $+1,000\,\mathrm{bp}$ reciprocal headroom expansion, and Anti-Isolationism / Anti-Siphon guard status. |
+| **`LENS-PI-04`** | **Universal Cross-Scenario Auto-Dissolving Ephemeral Swarm Board** | Domain B (`PiEphemeralSwarmAndStage2RetrofitForgeNode`) — Multi-Scenario Creative, Cultural, Field & Construction Swarms | Choreographs any temporary cross-scenario endeavor—from a **9-Scenario Traveling Theater Play & Solstice Opera** (`UniversalCrossScenarioEphemeralSwarmMontageV50`: `Lambda` + `Nu` + `Xi` + `Alpha` + `Theta` + `Iota` + `Gamma` + `Zeta` + `Beta`) to a clinic barn-raising (`EphemeralMultiGuildWorkBeeSwarmAutoDissolveMontageV50`)—and visibly dissolves the swarm committee when `WorkBeeSwarmDeliveryReceipt` is signed (`autoDissolveOnCompletion == true`). |
+| **`LENS-PI-05`** | **Stage II Right-to-Repair Hybrid Retrofit Kit & Open-Source Franchise Forge** | Domain B (`PiEphemeralSwarmAndStage2RetrofitForgeNode`) — Electronics & Mechanical Engineers | Designs and packages open-hardware RISC-V sensor/actuator retrofit kits (`Stage2RetrofitKitAndFranchiseLotV50`: `storageVolumeCm3`, `transportMassMg`, `franchiseRoyaltyAndRentBp == 0`). |
+| **`LENS-PI-06`** | **Pathway 4 Visiting Co-op Delegate & Open-Source Franchise Kiosk (`R0_GUEST`)** | Domain A & B — External Worker-Co-op Visitors & Artisans | Zero-login e-ink terminal issuing `AnonymousGuildAgoraAndRetrofitDiscoveryPassV50` to export zero-rent guild constitutions and Stage II Right-to-Repair PCB schematics from tick zero. |
+
+---
+
+## 2. Edge SI Localization Functor & Deterministic Read-Backs
+
+All wire payloads remain strictly 64-bit integer SI / basis-point (`bp`) units (`uJ`, `bp`, `mg`, `cm3`), while the **Edge SI Localization Functor** renders clear operational summaries:
+
+* **`tripartiteRicardianTreatyCid: "sha256:7d91..."`, `localSurvivalAndEcoFloorProtectedVerified: true` $\longrightarrow$** `[TRIPARTITE RICARDIAN EQUIVALENCE VERIFIED — 10,000-Tick Oasis Proof: Local F_eco + B_baseline Reserves 100% Protected]`
+* **`currentRegionalProducerCountK: 1`, `minRegionalProducerRedundancyK: 3`, `haulExergySavingsBp: 7500` $\longrightarrow$** `"MeshGrowthBeacon Alert: Producer Redundancy k = 1 (Target k >= 3) | Seeding Local Workshop Saves 75.00% Haul Exergy"`
+* **`storageVolumeCm3: 48000`, `transportMassMg: 14200000`, `franchiseRoyaltyAndRentBp: 0` $\longrightarrow$** `"Stage II RISC-V Right-to-Repair Retrofit Crate: 48.0 L (48,000 cm³) | Mass: 14.20 kg (14,200,000 mg) | Franchise Rent: 0.00%"`
+
+---
+
+## 3. ASCII Wireframes for Key Operational Lenses
+
+### 3.1 `LENS-PI-01`: 4-Stage Tripartite Ricardian Treaty Studio & Threshold `FROST` Co-Sign
+```text
++------------------------------------------------------------------------------+
+| [LENS-PI-01] 4-STAGE RICARDIAN TREATY STUDIO (did:col:pi:watershed-agora-01) |
++------------------------------------------------------------------------------+
+| [1. HUMAN PROSE]        | [2. W3C JSON-LD (JCS)] | [3. LAYER 4 BPMN MACHINE] |
+| Bilateral Timber-to-    | pairwiseBccNetSum: 0 uJ| State: DispatchBarge ->   |
+| Castings Covenant       | headroomExp: +1,000 bp | VerifyXrf -> ClearBccZero |
++------------------------------------------------------------------------------+
+| [4. MANDATORY DETERMINISTIC READ-BACK & 10,000-TICK OASIS CANARY (0x01)]:    |
+|  • Treaty_CID : sha256:7d91c4e82100f982b1c40928374650918273645511a2b3c4...   |
+|  • F_eco + B_baseline Floor Protected : TRUE (0 Survival Breach in 10k Ticks)|
+|  • Unilateral Exit / Sunset Notice    : 168 Hours (7 Days) Non-Punitive      |
+|  • Threshold FROST Hardware Co-Sign   : [x] 1/5  [x] 2/5  [x] 3/5 (QUORUM!)  |
++------------------------------------------------------------------------------+
+```
+
+### 3.2 `LENS-PI-02` & `LENS-PI-03`: Stigmergic `MeshGrowthBeacon` Observatory & Pairwise `BCC` Gauge
+```text
++------------------------------------------------------------------------------+
+| [LENS-PI-02/03] STIGMERGIC MESH GROWTH BEACON & PAIRWISE BCC RECIPROCITY     |
++------------------------------------------------------------------------------+
+| ACTIVE MESH GROWTH BEACON : BEACON-PI-BOROSILICATE-AND-BEARING-VALLEY-SOUTH  |
+|  • Redundancy Gap         : Current k = 1 Producer (Target k >= 3 Guilds)    |
+|  • Exergy & L7 Savings    : 7,500 bp (75% Haul Saved) | 6,800 bp L7 Import Cut|
+|  • Turnkey Franchise Pack : Stage II Retrofit Kit + Kappa Master Fellowship  |
++------------------------------------------------------------------------------+
+| PAIRWISE BILATERAL CLEARING CHANNELS (B_uv + B_vu == 0 uJ Exact Zero-Sum):   |
+|  • Valley North <-> Valley South : NetSum = 0 uJ | Headroom: +1,000 bp Active|
+|  • Dual Integrity Guards         : Anti-Isolationism OK | Anti-Siphon OK     |
++------------------------------------------------------------------------------+
+```
+
+### 3.3 `LENS-PI-04`: Universal Cross-Scenario Auto-Dissolving Ephemeral Swarm Board (`Domain B`)
+```text
++------------------------------------------------------------------------------+
+| [LENS-PI-04] UNIVERSAL CROSS-SCENARIO EPHEMERAL SWARM BOARD (autoDissolve)   |
++------------------------------------------------------------------------------+
+| ACTIVE SWARM 1 (CULTURAL MONTAGE): UniversalCrossScenarioEphemeralSwarmV50   |
+|  • Endeavor  : 9-Scenario Traveling Theater Play & Solstice Opera Tour       |
+|  • 9 Scenarios: Lambda (Drama/Score) + Nu (0-Toxin Costumes) + Xi/Alpha      |
+|                 (Kigumi Stage Sets) + Theta (Bronze Bells/Glass Lanterns) +  |
+|                 Iota (300-Yr Rag-Paper Playbills) + Gamma (Feasts) + Zeta    |
+|                 (Troupe Lodging) + Beta (Electric River Barge Tour)          |
+|  • Logistics : Volume 860,000 cm3 (860 L) | Mass 310,000,000 mg (310 kg)     |
++------------------------------------------------------------------------------+
+| ACTIVE SWARM 2 (INFRASTRUCTURE) : Scenario Chi Neighborhood Clinic Raising   |
+|  • 5 Guilds  : Xi + Alpha + Beta + Gamma + Lambda (420,000 cm3 | 185 kg)     |
++------------------------------------------------------------------------------+
+| CRYPTOGRAPHIC ANTI-BUREAUCRACY SUNSET STATUS:                                |
+|  [ Co-Sign Final Curtain / Delivery Receipt ] -> DISSOLVES SWARM IN < 1 ms   |
+|  (Sets/Costumes Return to Commons Libraries | Residual Bureaucracy = 0)      |
++------------------------------------------------------------------------------+
+```
+
+### 3.4 `LENS-PI-05` & `LENS-PI-06`: Stage II Right-to-Repair Hybrid Retrofit Forge & Pathway 4 Co-op Kiosk
+```text
++------------------------------------------------------------------------------+
+| [LENS-PI-05/06] STAGE II RIGHT-TO-REPAIR RETROFIT FORGE & FRANCHISE KIOSK    |
++------------------------------------------------------------------------------+
+| ACTIVE RETROFIT LOT : LOT-PI-STAGE2-RISCV-RETROFIT-KIT-CNC-TRACTOR-044       |
+| HARDWARE ARCHITECTURE: Open RISC-V Sensor/Actuator PCB + Modbus/CAN Harness  |
+| STOCK GEOMETRY       : Volume 48,000 cm3 (48.0 L) | Mass 14,200,000 mg       |
+| FRANCHISE ROYALTY    : 0 bp (0.00% Rent — Three Sovereign Libraries Public)  |
++------------------------------------------------------------------------------+
+| PATHWAY 4 VISITING CO-OP DELEGATE & ARTISAN SANCTUARY (R0_GUEST — Zero ID):  |
+|  • Token: AnonymousGuildAgoraAndRetrofitDiscoveryPassV50                     |
+|  [ Export Turnkey Guild Constitution & Stage II Gerber/Firmware to USB/NVMe ]|
++------------------------------------------------------------------------------+
+```

@@ -1,0 +1,103 @@
+# Módulo 03: UI/UX de Camada 6, Lentes Operacionais Soberanas, Localização SI de Borda e Wireframes ASCII — Cenário Pi (`SCN-PI-GUILD`)
+
+* **Cenário:** Cenário Pi — Mosaico Policêntrico de Guildas, Sinalizadores de Demanda e Tratados Ricardianos (`SCN-PI-GUILD`)
+* **Índice Detalhado Mestre:** [./README.md](./README.md)
+* **Espelho em Inglês:** [../../detailed/03_ui_ux_and_lenses.md](../../detailed/03_ui_ux_and_lenses.md)
+
+---
+
+## 1. Constelação de 6 Lentes Operacionais Soberanas e Modalidades Sem Tela
+
+| ID da Lente | Nome da Lente Operacional | Domínio de Nó Alvo e Persona | Garantia Constitucional de UI/UX e Atenuação de Variedade |
+| :--- | :--- | :--- | :--- |
+| **`LENS-PI-01`** | **Estúdio de Tratados Ricardianos Tripartites de 4 Estágios, Console `FROST` e Quadro de Cartas de Macroguildas Perenes $R_5/R_6$** | Domínio A (`PiPolycentricTreatyAndDemandBeaconNode`) — Delegados de Guilda e Guardiões de Macroguildas $R_5/R_6$ | Editor lado a lado de prosa em português, JSON-LD canônico e fluxo visual BPMN com verificação de 10.000 ticks no Oasis (`0x01`) comprovando que $F_{\mathrm{eco}} + B_{\mathrm{baseline}}$ jamais pode ser violado (`localSurvivalAndEcoFloorProtectedVerified == true`, `r5R6ZeroTerritorialCoercionVerified == true`, `PerennialMacroGuildCovenantIntent`). |
+| **`LENS-PI-02`** | **Observatório Estigmérgico `MeshGrowthBeacon` e Redundância Produtiva $k \ge 3$** | Domínio A (`PiPolycentricTreatyAndDemandBeaconNode`) — Jovens Guildas e Planejadores Regionais | Mapa de contorno da bacia hidrográfica destacando gargalos de exergia de transporte (`haulExergySavingsBp`), pontos quentes de substituição de importações $D_t$ e lacunas de ponto único de falha $k < 3$ (`DemandBeaconToAutopoieticFranchiseAndRedundancyMontageV50`). |
+| **`LENS-PI-03`** | **Termômetro de Reciprocidade Bilateral `BCC` de Soma Zero e Dupla Guarda de Integridade** | Domínio A (`PiPolycentricTreatyAndDemandBeaconNode`) — Guardiões Inter-Vales | Visão calma de termômetro dos saldos nos canais bilaterais no Livro-Contábil ($B_{u \to v} + B_{v \to u} = 0\,\mu\mathrm{J}$), expansão recíproca de margem $+1.000\,\mathrm{bp}$ e status Anti-Isolacionismo / Anti-Sifão. |
+| **`LENS-PI-04`** | **Quadro Universal de Enxames Efêmeros Autodissolúveis Entre Cenários** | Domínio B (`PiEphemeralSwarmAndStage2RetrofitForgeNode`) — Enxames Criativos, Culturais, de Campo e de Construção | Coreografa qualquer empreendimento temporário entre cenários — desde uma **Peça de Teatro e Ópera Itinerante de Solstício em 9 Cenários** (`UniversalCrossScenarioEphemeralSwarmMontageV50`: `Lambda` + `Nu` + `Xi` + `Alpha` + `Theta` + `Iota` + `Gamma` + `Zeta` + `Beta`) até o levantamento de uma clínica (`EphemeralMultiGuildWorkBeeSwarmAutoDissolveMontageV50`) — dissolvendo visivelmente o comitê quando `WorkBeeSwarmDeliveryReceipt` é assinado (`autoDissolveOnCompletion == true`). |
+| **`LENS-PI-05`** | **Forja de Kits Híbridos de Retrofit Direito-ao-Reparo de Estágio II e Franquias de Código Aberto** | Domínio B (`PiEphemeralSwarmAndStage2RetrofitForgeNode`) — Engenheiros Eletrônicos e Mecânicos | Projeta e empacota kits open-hardware RISC-V de sensores/atuadores (`Stage2RetrofitKitAndFranchiseLotV50`: `storageVolumeCm3`, `transportMassMg`, `franchiseRoyaltyAndRentBp == 0`). |
+| **`LENS-PI-06`** | **Quiosque da Via 4 para Delegados Cooperativos Visitantes e Franquias Abertas (`R0_GUEST`)** | Domínio A e B — Visitantes de Cooperativas de Trabalho e Artesãos | Terminal e-ink sem login emitindo `AnonymousGuildAgoraAndRetrofitDiscoveryPassV50` para exportar constituições de guilda com zero aluguel e esquemáticos de PCBs de Estágio II desde o tick zero. |
+
+---
+
+## 2. Funtor de Localização SI de Borda e Leituras Determinísticas
+
+Todos os payloads de fio permanecem estritamente em unidades SI inteiras de 64 bits / pontos-base (`bp`) (`uJ`, `bp`, `mg`, `cm3`), enquanto o **Funtor de Localização SI de Borda** renderiza resumos operacionais claros:
+
+* **`tripartiteRicardianTreatyCid: "sha256:7d91..."`, `localSurvivalAndEcoFloorProtectedVerified: true` $\longrightarrow$** `[EQUIVALÊNCIA RICARDIANA TRIPARTITE VERIFICADA — Prova Oasis 10.000 Ticks: Reservas Locais F_eco + B_baseline 100% Protegidas]`
+* **`currentRegionalProducerCountK: 1`, `minRegionalProducerRedundancyK: 3`, `haulExergySavingsBp: 7500` $\longrightarrow$** `"Alerta MeshGrowthBeacon: Redundância Produtiva k = 1 (Alvo k >= 3) | Semear Oficina Local Poupa 75,00% de Exergia de Transporte"`
+* **`storageVolumeCm3: 48000`, `transportMassMg: 14200000`, `franchiseRoyaltyAndRentBp: 0` $\longrightarrow$** `"Caixa de Retrofit RISC-V Direito-ao-Reparo Estágio II: 48,0 L (48.000 cm³) | Massa: 14,20 kg (14.200.000 mg) | Aluguel de Franquia: 0,00%"`
+
+---
+
+## 3. Wireframes ASCII para as Principais Lentes Operacionais
+
+### 3.1 `LENS-PI-01`: Estúdio de Tratados Ricardianos Tripartites de 4 Estágios e Co-Assinatura por Limiar `FROST`
+```text
++------------------------------------------------------------------------------+
+| [LENS-PI-01] ESTÚDIO DE TRATADOS RICARDIANOS DE 4 ESTÁGIOS (did:col:pi)      |
++------------------------------------------------------------------------------+
+| [1. PROSA EM PORTUGUÊS] | [2. W3C JSON-LD (JCS)] | [3. MÁQUINA BPMN CAMADA 4]|
+| Pacto Bilateral Madeira | pairwiseBccNetSum: 0 uJ| Estado: DespacharBarcaca->|
+| por Fundidos de Ferro   | headroomExp: +1.000 bp | VerificarXrf -> ZerarBcc  |
++------------------------------------------------------------------------------+
+| [4. LEITURA DETERMINÍSTICA OBRIGATÓRIA E CANÁRIO OASIS 10.000 TICKS (0x01)]: |
+|  • Treaty_CID : sha256:7d91c4e82100f982b1c40928374650918273645511a2b3c4...   |
+|  • Piso F_eco + B_baseline Protegido : VERDADEIRO (0 Violação em 10k Ticks)  |
+|  • Aviso de Saída Unilateral / Sunset: 168 Horas (7 Dias) Não-Punitivo       |
+|  • Co-Assinatura Física Limiar FROST : [x] 1/5  [x] 2/5  [x] 3/5 (QUÓRUM!)   |
++------------------------------------------------------------------------------+
+```
+
+### 3.2 `LENS-PI-02` e `LENS-PI-03`: Observatório Estigmérgico `MeshGrowthBeacon` e Termômetro Bilateral `BCC`
+```text
++------------------------------------------------------------------------------+
+| [LENS-PI-02/03] FAROL ESTIGMÉRGICO MESHGROWTHBEACON E RECIPROCIDADE BCC      |
++------------------------------------------------------------------------------+
+| FAROL ATIVO DE CRESCIMENTO : BEACON-PI-BOROSILICATE-AND-BEARING-VALLEY-SOUTH |
+|  • Lacuna de Redundância   : Produtor Atual k = 1 (Alvo k >= 3 Guildas)      |
+|  • Economia Exergia e L7   : 7.500 bp (75% Transporte) | 6.800 bp Corte L7   |
+|  • Pacote de Franquia      : Kit Retrofit Estágio II + Bolsa Mestre Cen.Kappa|
++------------------------------------------------------------------------------+
+| CANAIS BILATERAIS DE COMPENSAÇÃO NO LIVRO-CONTÁBIL (B_uv + B_vu == 0 uJ):    |
+|  • Vale Norte <-> Vale Sul : Soma Líquida = 0 uJ | Margem: +1.000 bp Ativa   |
+|  • Dupla Guarda Integridade: Anti-Isolacionismo OK | Anti-Sifão OK           |
++------------------------------------------------------------------------------+
+```
+
+### 3.3 `LENS-PI-04`: Quadro Universal de Enxames Efêmeros Autodissolúveis Entre Cenários (`Domínio B`)
+```text
++------------------------------------------------------------------------------+
+| [LENS-PI-04] QUADRO UNIVERSAL DE ENXAMES EFÊMEROS ENTRE CENÁRIOS (autoDissol)|
++------------------------------------------------------------------------------+
+| ENXAME ATIVO 1 (MONTAGEM CULTURAL): UniversalCrossScenarioEphemeralSwarmV50  |
+|  • Missão    : Peça de Teatro e Ópera Itinerante de Solstício em 9 Cenários  |
+|  • 9 Cenários: Lambda (Dramaturgia/Música) + Nu (Figurinos 0-Toxina) +       |
+|                Xi/Alpha (Cenários Modulares Kigumi) + Theta (Sinos/Lanternas)|
+|                + Iota (Roteiros Papel Trapo 300 Anos) + Gamma (Banquetes) +  |
+|                Zeta (Hospedagem da Trupe) + Beta (Barcaça Fluvial Elétrica)  |
+|  • Logística : Volume 860.000 cm3 (860 L) | Massa 310.000.000 mg (310 kg)    |
++------------------------------------------------------------------------------+
+| ENXAME ATIVO 2 (INFRAESTRUTURA)   : Levantamento da Clínica do Cenário Chi   |
+|  • 5 Guildas : Xi + Alpha + Beta + Gamma + Lambda (420.000 cm3 | 185 kg)     |
++------------------------------------------------------------------------------+
+| STATUS DA CLÁUSULA RESOLUTIVA ANTIBUROCRACIA:                                |
+|  [ Co-Assinar Cortina Final / Recibo de Entrega ] -> DISSOLVE EM < 1 ms      |
+|  (Cenários/Figurinos Retornam ao Acervo Comum | Burocracia Residual = 0)     |
++------------------------------------------------------------------------------+
+```
+
+### 3.4 `LENS-PI-05` e `LENS-PI-06`: Forja de Kits de Retrofit Direito-ao-Reparo de Estágio II e Quiosque Cooperativo da Via 4
+```text
++------------------------------------------------------------------------------+
+| [LENS-PI-05/06] FORJA DE RETROFIT ESTÁGIO II E QUIOSQUE DE FRANQUIA ABERTA   |
++------------------------------------------------------------------------------+
+| LOTE DE RETROFIT ATIVO: LOT-PI-STAGE2-RISCV-RETROFIT-KIT-CNC-TRACTOR-044     |
+| ARQUITETURA HARDWARE  : PCB RISC-V Aberta Sensor/Atuador + Chicote Modbus/CAN|
+| GEOMETRIA DO LOTE     : Volume 48.000 cm3 (48,0 L) | Massa 14.200.000 mg     |
+| ROYALTY DE FRANQUIA   : 0 bp (0,00% Aluguel — Três Bibliotecas Soberanas)    |
++------------------------------------------------------------------------------+
+| SANTUÁRIO DA VIA 4 PARA DELEGADOS COOPERATIVOS E ARTESÃOS (R0_GUEST—Zero ID):|
+|  • Token: AnonymousGuildAgoraAndRetrofitDiscoveryPassV50                     |
+|  [ Exportar Constituição de Guilda e Gerber/Firmware Estágio II p/ USB/NVMe ]|
++------------------------------------------------------------------------------+
+```
