@@ -2,7 +2,8 @@
 
 * **Identificador:** `SCN-RHO-ADVERSARIAL`
 * **Onda Horizontal:** Onda F (Saúde, Resiliência, Envelhecimento, Justiça Transformativa & Desacoplamento Terminal)
-* **Versão em Inglês:** [../README.md](../README.md)
+* **Versão em Inglês:** [../README.md](../README.md) | [Detailed English Suite](../detailed/README.md)
+* **Suíte Detalhada de Engenharia em 6 Módulos (v3.3):** [detailed/README.md](./detailed/README.md)
 * **Especificação Full-Stack Versionada:** [../versions/v1_full_stack_spec.md](../versions/v1_full_stack_spec.md)
 * **Registro de Decisões Arquiteturais:** [../CHANGELOG.md](../CHANGELOG.md)
 * **Dossiê-Fonte da Rádio Lambda Brasil (Ep. 10):** [../../../../doc/podcast/pt-br/episodes/ep10_source_pack.md](../../../../doc/podcast/pt-br/episodes/ep10_source_pack.md)
@@ -47,10 +48,12 @@ O Cenário Rô neutraliza tanto os cercos externos quanto a paranoia autoimune i
 ## 4. A Superfície da Camada 6: Necessidades, Intenções, Representações Semânticas & Lentes de Aplicação
 
 ### A. Necessidades Humanas & Intenções Canônicas
-* **`TelemetryDivergenceAttestation` (Verificação *"Falha Antes de Malícia"*):** Gerada automaticamente quando leis físicas de conservação ($\sum I_{\mathrm{ramal}} = I_{\mathrm{barramento}}$) divergem além da tolerância—agendando uma aferição física não-acusatória em dupla técnica.
-* **`SecurityAnomalyIntent` & `QuarantineDispositionIntent`:** Inspeção e descarte seguro ou higienização de um documento externo malformado/hostil retido no diodo de quarentena da `VLAN 40`.
-* **`SubpoenaImmunityAuditReport`:** Prova criptográfica contínua confirmando `0` vazamento de DIDs internos ou grafos sociais pelo soquete `l6_l7.sock`.
-* **`CarapaceFailoverIntent`:** Rotação de endpoints bancários cooperativos, domínios ou representantes formais no `col-adversaryd` quando uma contraparte da Camada 7 torna-se hostil.
+* **`TelemetryDivergenceAttestation` (Verificação *"Falha Antes de Malícia"*):** Gerada automaticamente no `RhoFaultBeforeMaliceAndAntiAutoimmuneNode` quando leis físicas de conservação ($\sum I_{\mathrm{ramal}} = I_{\mathrm{barramento}}$ ou $\left| P_{\mathrm{elec}} - \dot{Q} \right| \le \epsilon_{\mathrm{thermo}}$) divergem além da tolerância—ativando Quarentena Passiva não-punitiva (`r0SurvivalBaselineSevered == false`, `faultBeforeMaliceDiagnosticVerified == true`) e agendando uma aferição física não-acusatória em dupla técnica (`Cenário Alfa`/`Beta`/`Iota`).
+* **`CommunalInfrastructureAnomalySignalIntent` (`AnonymousInfrastructureAnomalySignalLeaseV50`):** Sinalização cega de anomalia $k$-anonimizada ($k \ge 5$, `CCI-2`) permitindo que guardiões e moradores relatem desgaste sutil de equipamentos, leituras estranhas de sensores ou deriva de rede sem medo de serem culpados ou penalizados (`personalBlameOrAccusationAttached == false`).
+* **`SecurityAnomalyIntent` & `QuarantineDispositionIntent`:** Inspeção e descarte seguro ou higienização de um documento externo malformado/hostil retido no diodo de quarentena da `VLAN 40` (`RhoVlan40QuarantineAndSubpoenaCarapaceNode`, `vlan40ToolCallAuthorityCount == 0`).
+* **`SubpoenaImmunityAuditReport`:** Prova criptográfica contínua confirmando `0` vazamento de DIDs internos ou grafos sociais pelo soquete `l6_l7.sock` (`layer7StoredMemberDidAndBallotCount == 0`).
+* **`CarapaceFailoverIntent`:** Rotação de endpoints bancários cooperativos, domínios ou representantes formais no `col-adversaryd` em `< 60 s` quando uma contraparte da Camada 7 torna-se hostil (`singleExternalBankMaxShareBp <= 3300`).
+* **Intenções do Ciclo de Vida Autopoiético de Nós & Ontologias (`v3.3`):** `NodeGenesisIntent` (Via A `LOCAL_MESH_SEED`, Via B `LEGACY_BEACON_BOOTSTRAP` e Santuário da Via 4 de Refúgio Digital e Detox de Stalkerware `AnonymousWhistleblowerAndDigitalRefugePassV50`), `NodeEvolutionIntent` (Adequação de Atendimento em 5 Pilares $\mathcal{F}_{\mathrm{node}}$ e libertação de hardware Estágio I$\to$III), `NodeDecommissionIntent` (Terminação Limpa em 6 Portões) e `OntologyLifecycleIntent` (Ciclo de Vida Operacional de Ontologias em 6 Estágios), orquestradas através de **`FaultBeforeMaliceCalibrationAndAntiCartelMontageV50`** e **`Vlan40QuarantineAndSubpoenaCarapaceFailoverMontageV50`** (`storageVolumeCm3`, `transportMassMg`).
 
 ### B. Representações Semânticas & Leituras Determinísticas (*Read-Backs*)
 * **Proibição Arquitetônica Rígida de Vigilância Interna (`AntiAutoimmuneGuardrail`):** O `col-commonsd` rejeita já na validação de esquema SHACL qualquer intenção ou manifesto de lente que solicite reconhecimento facial, rastreamento contínuo de localização de moradores, canais secretos não-auditados de denúncia ou bloqueio automatizado de atuadores em moradias privadas $R_0$.
@@ -98,11 +101,12 @@ O Cenário Rô valida matematicamente a imunidade da federação contra o **Sequ
 
 ---
 
-## 7. Vinculação Arquitetural do Conselho Horizonte v3.2 (*A Arquitetura do Tempo Ilimitado* — D1–D8)
+## 7. Vinculação Arquitetural do Conselho Horizonte v3.2 & Autopoiética v3.3 (*A Arquitetura do Tempo Ilimitado* — D1–D8)
 
 | Dimensão do Conselho Horizonte | Vinculação no Cenário Rô (`SCN-RHO-ADVERSARIAL` / `rho_adversarial`) |
 | :--- | :--- |
-| **Regime de Membros do Nó ($N_s$) & Voz Unificada $V_i(t) = 1 + R_i(t)$** | Nó completo sob estresse bizantino e teste de captura *red-team* (`col-adversaryd`); prova matemática de que o piso $B=1$ entre os $N_s$ membros derrota oligarquias de alto $R_i$ e sequestro de nós dormentes. |
-| **Lente Primária da Camada 6 & Modo de Captura de Necessidades** | ***Lente do Estúdio de Forja do Cenário Zero*** + ***A Lente do Hipervisor de Nó Envolvente*** (painel de defesa contra anomalias, ataques Sybil e captura). |
-| **Concessão do Hipervisor de Nó Envolvente (`cB`, `mW`, `mK`, `mm`)** | **Envelope de Quarentena Endurecido** (isolamento automático por intertravamento físico na Camada 2 & diodo de separação da `VLAN 40`). |
-| **Cascata L4 de 3 Níveis & Arquétipo de Retrofit de Hardware Estágio I$\to$III** | Valida a imunidade ao **Sequestro de Nó Dormente por Mantenedor Único (`D3`, `D8`)** ($B=1$ derrota $\Delta R$ do atacante quando $\sum R_j \to 0$), resistência a Sybil e contenção de falhas em *shims* de Estágio I. |
+| **Classes de Nó de Domínio Duplo & Santuário da Via 4** | **Domínio A:** `RhoFaultBeforeMaliceAndAntiAutoimmuneNode` + **Domínio B:** `RhoVlan40QuarantineAndSubpoenaCarapaceNode` + **Via 4:** `AnonymousWhistleblowerAndDigitalRefugePassV50` (`R0_GUEST`) + **Concessão Cega $k \ge 5$ de Anomalia:** `AnonymousInfrastructureAnomalySignalLeaseV50`. |
+| **Regime de Membros do Nó ($N_s$) & Voz Unificada $V_i(t) = 1 + R_i(t)$** | Nó completo sob estresse bizantino e teste de captura *red-team* (`col-adversaryd`); prova matemática de que o piso $B=1$ entre os $N_s$ membros derrota oligarquias de alto $R_i$ e sequestro de nós dormentes ($N_s > \Delta R_{\mathrm{atacante}} + 2$). |
+| **Lente Primária da Camada 6 & Modo de Captura de Necessidades** | ***Lente do Estúdio de Forja do Cenário Zero*** + ***A Lente do Hipervisor de Nó Envolvente*** (calibração *Falha Antes de Malícia*, inspetor hex da `VLAN 40`, radar cego $k \ge 5$ de anomalias & Auditor de Vazamento Zero `LGPD`). |
+| **Concessão do Hipervisor de Nó Envolvente (`cB`, `mW`, `mK`, `mm`)** | **Envelope de Quarentena Endurecido (`EnvelopingBoundaryLeaseV50`)** (Quarentena Passiva na Camada 2, zeroização SRAM antiviolação em `< 5 ms` & diodo óptico isolado da `VLAN 40`). |
+| **Cascata L4 de 3 Níveis, Montagens Trans-Cenários & Libertação de Hardware Estágio I$\to$III** | Valida a imunidade ao **Sequestro de Nó Dormente por Mantenedor Único (`D3`, `D8`)**; executa `FaultBeforeMaliceCalibrationAndAntiCartelMontageV50` e `Vlan40QuarantineAndSubpoenaCarapaceFailoverMontageV50` (`storageVolumeCm3`, `transportMassMg`) e reduz a dependência da Camada 7 $D_t: 7.900\,\mathrm{bp} \to 1.900\,\mathrm{bp} \to 0\,\mathrm{bp}$ (**Libertação Zero-Stat**). |

@@ -3,8 +3,9 @@
 * **Identifier:** `SCN-RHO-ADVERSARIAL`
 * **Horizontal Wave:** Wave F (Health, Resilience, Elder Care, Justice & Terminal Decoupling)
 * **Versioned Full-Stack Specification:** [versions/v1_full_stack_spec.md](./versions/v1_full_stack_spec.md)
+* **Detailed 6-Module Engineering Suite (v3.3):** [detailed/README.md](./detailed/README.md)
 * **Architectural Decision Log:** [CHANGELOG.md](./CHANGELOG.md)
-* **Edição Brasil & Lusofonia (PT-BR):** [bra/README.md](./bra/README.md)
+* **Edição Brasil & Lusofonia (PT-BR):** [bra/README.md](./bra/README.md) | [Suíte Detalhada PT-BR](./bra/detailed/README.md)
 
 ---
 
@@ -46,10 +47,12 @@ Scenario Rho neutralizes both external sieges and internal autoimmune paranoia t
 ## 4. The Layer 6 Surface: Needs, Intents, Semantic Representations & Application Lenses
 
 ### A. Human Needs & Canonical Intents
-* **`TelemetryDivergenceAttestation` ("Fault-Before-Malice" Check):** Automatically generated when physical conservation laws ($\sum I_{\mathrm{branch}} = I_{\mathrm{bus}}$) diverge beyond tolerance—queuing a non-accusatory two-person hardware calibration check.
-* **`SecurityAnomalyIntent` & `QuarantineDispositionIntent`:** Inspecting and safely discarding or sanitizing a malformed/hostile external filing caught in the VLAN 40 intake quarantine diode.
-* **`SubpoenaImmunityAuditReport`:** Continuous cryptographic proof verifying `0` internal DID or social-graph leakage across `l6_l7.sock`.
-* **`CarapaceFailoverIntent`:** Rotating external cooperative banking, domain, or registered-agent endpoints in `col-adversaryd` when a Layer 7 counterparty turns hostile.
+* **`TelemetryDivergenceAttestation` ("Fault-Before-Malice" Check):** Automatically generated in `RhoFaultBeforeMaliceAndAntiAutoimmuneNode` when physical conservation laws ($\sum I_{\mathrm{branch}} = I_{\mathrm{bus}}$ or $\left| P_{\mathrm{elec}} - \dot{Q} \right| \le \epsilon_{\mathrm{thermo}}$) diverge beyond tolerance—enacting non-punitive Passive Quarantine (`r0SurvivalBaselineSevered == false`, `faultBeforeMaliceDiagnosticVerified == true`) and queuing a non-accusatory two-person `Scenario Alpha`/`Beta`/`Iota` hardware calibration check.
+* **`CommunalInfrastructureAnomalySignalIntent` (`AnonymousInfrastructureAnomalySignalLeaseV50`):** Blinded $k$-anonymized ($k \ge 5$, `CCI-2`) blame-free anomaly signal allowing stewards and residents to report subtle equipment wear, strange sensor readings, or network drift without fear of being blamed or penalized (`personalBlameOrAccusationAttached == false`).
+* **`SecurityAnomalyIntent` & `QuarantineDispositionIntent`:** Inspecting and safely discarding or sanitizing a malformed/hostile external filing caught in the `VLAN 40` intake quarantine diode (`RhoVlan40QuarantineAndSubpoenaCarapaceNode`, `vlan40ToolCallAuthorityCount == 0`).
+* **`SubpoenaImmunityAuditReport`:** Continuous cryptographic proof verifying `0` internal DID or social-graph leakage across `l6_l7.sock` (`layer7StoredMemberDidAndBallotCount == 0`).
+* **`CarapaceFailoverIntent`:** Rotating external cooperative banking, domain, or registered-agent endpoints in `col-adversaryd` in `< 60 s` when a Layer 7 counterparty turns hostile (`singleExternalBankMaxShareBp <= 3300`).
+* **Autopoietic Node & Ontology Lifecycle Intents (`v3.3`):** `NodeGenesisIntent` (Pathway A `LOCAL_MESH_SEED`, Pathway B `LEGACY_BEACON_BOOTSTRAP`, and Pathway 4 Walk-In Whistleblower & Stalkerware-Detox Digital Refuge `AnonymousWhistleblowerAndDigitalRefugePassV50`), `NodeEvolutionIntent` (5-pillar Intent-Serving Fitness $\mathcal{F}_{\mathrm{node}}$ and Stage I$\to$III hardware liberation), `NodeDecommissionIntent` (6-Gate Clean Termination), and `OntologyLifecycleIntent` (6-Stage Operational Ontology Lifecycle), orchestrated across **`FaultBeforeMaliceCalibrationAndAntiCartelMontageV50`** and **`Vlan40QuarantineAndSubpoenaCarapaceFailoverMontageV50`** (`storageVolumeCm3`, `transportMassMg`).
 
 ### B. Semantic Representations & Deterministic Read-Backs
 * **Hard Architectural Prohibition on Internal Surveillance (`AntiAutoimmuneGuardrail`):** `col-commonsd` rejects at schema-validation time any intent or lens manifest requesting facial recognition, continuous location tracking of residents, secret un-audited accusation channels, or automated actuator lockouts of $R_0$ dwellings.
@@ -97,11 +100,12 @@ Scenario Rho mathematically validates the federation's immunity to **Dormant-Nod
 
 ---
 
-## 7. Horizon Council v3.2 Architectural Binding (*The Architecture of Boundless Time* — D1–D8)
+## 7. Horizon Council v3.2 & Autopoietic v3.3 Architectural Binding (*The Architecture of Boundless Time* — D1–D8)
 
 | Horizon Council Dimension | Scenario Rho (`SCN-RHO-ADVERSARIAL` / `rho_adversarial`) Binding |
 | :--- | :--- |
-| **Node Membership Regime ($N_s$) & Unified Voice $V_i(t) = 1 + R_i(t)$** | Full node under red-team Byzantine & capture stress (`col-adversaryd`); mathematical proof that $B=1$ across $N_s$ members defeats high-$R_i$ oligarchy and dormant-node hijack. |
-| **Primary Layer 6 Lens & Need-Capture Mode** | ***Scenario Zero Forge Studio Lens*** + ***The Enveloping Node Hypervisor Lens*** (anomaly, Sybil & capture-defense dashboard). |
-| **Enveloping Node Hypervisor Lease (`cB`, `mW`, `mK`, `mm`)** | **Hardened Quarantine Envelope** (automated Layer 2 hardware interlock isolation & VLAN 40 diode air-gap). |
-| **L4 3-Tier Cascade & Stage I$\to$III Hardware Retrofit Archetype** | Validates immunity to **Dormant-Node Single-Maintainer Hijack (`D3`, `D8`)** ($B=1$ defeats attacker $\Delta R$ when $\sum R_j \to 0$), Sybil flood resistance, and Stage I shim fault containment. |
+| **Dual-Domain Node Classes & Pathway 4 Sanctuary** | **Domain A:** `RhoFaultBeforeMaliceAndAntiAutoimmuneNode` + **Domain B:** `RhoVlan40QuarantineAndSubpoenaCarapaceNode` + **Pathway 4:** `AnonymousWhistleblowerAndDigitalRefugePassV50` (`R0_GUEST`) + **Blinded $k \ge 5$ Anomaly Lease:** `AnonymousInfrastructureAnomalySignalLeaseV50`. |
+| **Node Membership Regime ($N_s$) & Unified Voice $V_i(t) = 1 + R_i(t)$** | Full node under red-team Byzantine & capture stress (`col-adversaryd`); mathematical proof that $B=1$ across $N_s$ members defeats high-$R_i$ oligarchy and dormant-node hijack ($N_s > \Delta R_{\mathrm{attacker}} + 2$). |
+| **Primary Layer 6 Lens & Need-Capture Mode** | ***Scenario Zero Forge Studio Lens*** + ***The Enveloping Node Hypervisor Lens*** (Fault-Before-Malice calibration, `VLAN 40` quarantine hex inspector, blinded $k \ge 5$ anomaly radar & *NAACP v. Alabama* Zero-Leakage Auditor). |
+| **Enveloping Node Hypervisor Lease (`cB`, `mW`, `mK`, `mm`)** | **Hardened Quarantine Envelope (`EnvelopingBoundaryLeaseV50`)** (Passive Quarantine Layer 2 hardware interlock isolation, `< 5 ms` SRAM tamper zeroization & `VLAN 40` optical diode air-gap). |
+| **L4 3-Tier Cascade, Cross-Scenario Montages & Stage I$\to$III Hardware Liberation** | Validates immunity to **Dormant-Node Single-Maintainer Hijack (`D3`, `D8`)**; executes `FaultBeforeMaliceCalibrationAndAntiCartelMontageV50` and `Vlan40QuarantineAndSubpoenaCarapaceFailoverMontageV50` (`storageVolumeCm3`, `transportMassMg`) and reduces Layer 7 dependency $D_t: 7{,}900\,\mathrm{bp} \to 1{,}900\,\mathrm{bp} \to 0\,\mathrm{bp}$ (**Zero-Stat Liberation**). |
