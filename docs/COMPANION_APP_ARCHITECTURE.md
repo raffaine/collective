@@ -1,21 +1,21 @@
-# Layer 6 Semantic Surface & Constellation of Application Lenses Architecture Specification (V3.0)
+# Layer 6 Semantic Surface & Constellation of Application Lenses Architecture Specification (V3.1)
 
-**Document Title:** Layer 6 Semantic Surface & Constellation of Application Lenses Architecture Specification (V3.0)  
-**Document Identifier:** `SPEC-COMPANION-APP-V3.0`  
-**Version:** 3.0 (Horizon Council V3.0 Authoritative Release)  
-**Date:** 2026-11-22  
-**Status:** Approved by Unanimous Horizon Council Consensus  
+**Document Title:** Layer 6 Semantic Surface & Constellation of Application Lenses Architecture Specification (V3.1)  
+**Document Identifier:** `SPEC-COMPANION-APP-V3.1`  
+**Version:** 3.1 (`AMEND-WAVES-AB-V3.3` Wave A & B `v3.3` Enactment over Horizon Council V3.0)  
+**Date:** `2026-11-22`  
+**Status:** Approved by Unanimous Horizon Council Consensus (`AMEND-WAVES-AB-V3.3` Enacted)  
 **Classification:** Authoritative Technical Specification & Cybernetic Systems Architecture  
 **Working Directory:** `/Users/raffaine/dev/collective/docs`  
 **Target Repository Path:** `docs/COMPANION_APP_ARCHITECTURE.md`  
-**Authoring Body:** Horizon Council (`oasis-senior-eng`, `oasis-designer`, `stack-architect`, `scenario-steward`)  
+**Authoring Body:** Horizon Council (`oasis-senior-eng`, `oasis-designer`, `stack-architect`, `combined-po`, `scenario-steward`)  
 
 ---
 
 ## 1. Architectural Council Consensus Charter & Inviolable Principles
 
 ### 1.1. Unanimous Consensus Declaration & Retirement of the Monolithic Super-App
-On this date, `2026-11-22`, the Horizon Council convened to upgrade `SPEC-COMPANION-APP-V2.0` to **`SPEC-COMPANION-APP-V3.0`**, incorporating the eight architectural breakthroughs of *The Architecture of Boundless Time* (Dialogues D1–D8), the live Phase 3B / `SharedStackRuntime` codebase, the 25 reorganized scenarios (`docs/03_SCENARIOS.md`), and the ratified Layer 5 / Layer 6 monographs (`doc/book_layer5/`, `doc/book_layer6/`).
+On this date, `2026-11-22`, the Horizon Council upgraded `SPEC-COMPANION-APP-V2.0` to `V3.0` and enacted **`SPEC-COMPANION-APP-V3.1`** (`AMEND-WAVES-AB-V3.3`), incorporating the eight architectural breakthroughs of *The Architecture of Boundless Time* (Dialogues D1–D8), the Wave A & B `v3.3` engineering suites (`zero_software`, `tau_genesis`, `sigma_burnout`, `gamma_kitchen`, `alpha_fabrication`, `beta_transit`), the live Phase 3B / `SharedStackRuntime` codebase, the 25 reorganized scenarios (`docs/03_SCENARIOS.md` `v3.3`), and the ratified Layer 5 / Layer 6 monographs (`doc/book_layer5/`, `doc/book_layer6/`).
 
 While V2.0 established strict 7-layer adjacency, the Intent U-Turn, read-only Layer 4 diagnostics, and Layer 5 approval supremacy, it still framed Layer 6 around a **single monolithic mobile UI ("Cadastral Slate")**. V3.0 formally **retires the monolithic super-app paradigm**:
 * **The HTTP Protocol Analogy (Layer 6 as Semantic Protocol):** Just as HTTP is not "one giant website" but a uniform transport and representation protocol serving millions of distinct websites, **Layer 6 (`col-commonsd` + `col-gatewayd`) is not a single UI**. Layer 6 is the **Local Semantic Daemon**, **Upward Lifting Surface ($\Pi_{\mathrm{up}}$)**, **Downward Societal Compiler ($\Pi_{\mathrm{down}}: \mathrm{L6} \to \mathrm{L5} \to \mathrm{L4}$)**, **Human Edge SI Localization Lens**, and **Upward Semantic Diff Decompiler ($\mathrm{L4} \to \mathrm{L5} \to \mathrm{L6}$)**.
@@ -31,9 +31,9 @@ While V2.0 established strict 7-layer adjacency, the Intent U-Turn, read-only La
 
 ```
 ┌────────────────────────────────────────────────────────────────────────────────────────────────────────┐
-│                           HORIZON COUNCIL V3.0 SPECIFICATION RATIFICATION                              │
+│                           HORIZON COUNCIL V3.1 SPECIFICATION RATIFICATION                              │
 ├───────────────────────────────┬───────────────────────────────┬────────────────────────────────────────┤
-│ Persona / Role                │ Domain Ownership              │ V3.0 Ratification Signing Statement    │
+│ Persona / Role                │ Domain Ownership              │ V3.1 Ratification Signing Statement    │
 ├───────────────────────────────┼───────────────────────────────┼────────────────────────────────────────┤
 │ oasis-senior-eng              │ L1b/L6 Bridge, Schemas &      │ "Ratified. Monolithic UI retired into  │
 │ (Senior Engine & Companion)   │ Multi-Lens Architecture       │  Local L6 Semantic Daemon + 6 Lenses   │
@@ -117,7 +117,7 @@ All software components, network boundaries, and user interfaces deriving from t
 
 ### 2.1. The 9-Daemon POSIX Topology & Strictly Adjacent Socket Map
 
-The Sovereign Stack executes across **9 standalone POSIX daemons** communicating via authenticated, strictly adjacent Unix Domain Sockets (`AF_UNIX` `SOCK_SEQPACKET`) and dedicated 1:1 Single-Producer Single-Consumer (`LockFreeSpscRing`) fixed-point SI shared memory segments:
+The Sovereign Stack executes across **9 standalone POSIX daemons** communicating via authenticated, strictly adjacent Unix Domain Sockets (`AF_UNIX` `SOCK_SEQPACKET`) and dedicated 1:1 Single-Producer Single-Consumer (`LockFreeSpscRing`) fixed-point SI shared memory segments. Any conceptual workflow role labels appearing in Wave A/B scenario specs map strictly onto these 9 canonical binaries with **zero extra daemon processes**: `col-orchestratord` $\to$ `col-execd`; `col-councild` $\to$ `col-kmsd`; `col-hypervisord` $\to$ `col-kmsd` + `col-telemetryd`; `col-librariand`/`col-ledgerd` $\to$ `col-storaged` + `col-swarmd`; `col-plcd` $\to$ `col-telemetryd`; and `col-oasisd` $\to$ `OasisApplication Layer 1b` (`0x01` outward SITL canary only):
 
 | Layer | Daemon Binary | Network / IPC Endpoint | Primary Role & Responsibilities |
 |:---|:---|:---|:---|
@@ -515,17 +515,23 @@ All API endpoints are served by `col-gatewayd` on **VLAN 30 Port 8443 (TLS 1.3 H
 | `/api/v1/l5/credit-limits` | `GET` | `gov:review` | Bilateral mutual credit allowances $[-C_{u \to v}, +C_{v \to u}]$ (`_uj`). | `col-kmsd` |
 | `/api/v1/l5/assemblies/active` | `GET` | `ballot:voter` | Active node membership ($N_s$) ballots & Slow-Path precedent dockets. | `col-kmsd` |
 | `/api/v1/l5/assemblies/:id/vote` | `POST` | `ballot:voter` | Submit signed zero-knowledge BBS+ or $V_i(t)$ referendum vote. | `col-kmsd` |
-| **Layer 6 Multi-Lens Semantic Surface (HTTP-Like Protocol & Sovereign Lenses)** | | | | |
+| **Layer 6 Multi-Lens Semantic Surface & Scenario HTML5 Shells (`AMEND-WAVES-AB-V3.3`)** | | | | |
+| `/l6/zero/genesis` | `GET` | `lens:zero.genesis` | Vanilla HTML5 Genesis Beacon / Bootstrap wizard (`<= 256 MiB` OS / `<= 512 MiB` app RAM). Served over HTTPS in `LEGACY_BEACON_BOOTSTRAP` until local VLAN 30 Merkle + Three Sovereign Libraries sync triggers `< 100 ms` `col-kmsd` key zeroization & `64 MiB` stateless proxy demotion (`/actions/rebuild`). | `col-gatewayd` / `col-adversaryd` |
+| `/l6/{tau,sigma,gamma,alpha,beta}/*` | `GET` | Scenario Shells | Vanilla HTML5 WebComponent shells (`zero` external framework runtime): `tau/{onboard,recovery,evolution,decommission}`, `sigma/{genesis,rest,workbee,evolution,decommission}`, `gamma/{cultivation,cultivation-genesis,pantry,hearth,evolution,decommission}`, `alpha/workshop`, `beta/{courier,mobility,montage}`. | `col-gatewayd` |
 | `/api/l6/v1/frame?lens=<id>` | `GET` | `intent:author` | JSON-LD 1.1 `@frame` projection filtered to a registered `AppCapabilityManifestV1`. | `col-commonsd` |
-| `/api/l6/v1/shacl/<intent_type>` | `GET` | `intent:author` | Declarative SHACL fixed-point SI input schema & edge unit-localization rules. | `col-commonsd` |
+| `/api/l6/v1/shacl/<intent_type>` | `GET` | `intent:author` | Declarative SHACL fixed-point SI input schema & edge unit-localization rules (`@vocab: null`). | `col-commonsd` |
 | `/api/l6/v1/semantic-diffs` | `GET` | `intent:author` | Decompiled Layer 4 hard-blocks & Layer 5 Slow-Path jurisprudence diffs. | `col-commonsd` |
-| `/api/l6/v1/pantry` | `GET` / `POST` | `lens:pantry` | *The Pantry* Lens: Arrhenius TTL lots, weekend-detour throttle, `L6AnonymousDemandLease`, `L3SurplusOffer`. | `col-commonsd` / `col-storaged` |
-| `/api/l6/v1/workshop` | `GET` / `POST` | `lens:workshop` | *The Workshop* Lens: usage wear, `ToolCheckoutIntent`, $R_0$ `PersonalSlotIntent`, $\mathbf{C}_{\mathrm{prod}}$, retrofit kits. | `col-commonsd` / `col-execd` |
-| `/api/l6/v1/bakery` | `GET` / `POST` | `lens:bakery` | *The Bakery/Hearth* Lens: Dual-Loop $N_s$/$N_p$, 85/15 *montage* schedule, Bigelow $F_0$, BBS+ allergen latches. | `col-commonsd` / `col-kmsd` |
+| `/api/l6/v1/lifecycle` | `GET` / `POST` | `lens:lifecycle.v1` | Autopoietic Node Lifecycle Triad: `NodeGenesisIntent`, `NodeEvolutionIntent` (`NodePolicyProfileV50` + `NodeFitnessVectorV50` + 10k-tick Oasis canary hash, Pareto `>5000 bp` vs `>=6667 bp`), & 6-Gate `NodeDecommissionIntent` (`CELLULAR_NODE_MERGER`, `TombstoneAndSuccessorManifestV50`, `<100 ms` KMS wipe). | `col-commonsd` / `col-kmsd` / `col-execd` |
+| `/api/l6/v1/ontology` | `GET` / `POST` | `lens:ontology.v1` | 6-Stage `OntologyLifecycleIntent` (`OntologyLifecycleRecordV50`: `G_dialect`, `@vocab: null` QUDT/SHACL, `RDFC-1.0`, `Context_CID` + 72h Ethical Design Veto, Substrate Drift & Sigma `>= 3` `UNCLAIM_GUILT_FREE` $\to$ `DrudgeryAutomationQuestIntent`, Stage 6 `@context` aliases). | `col-commonsd` / `col-storaged` |
+| `/api/l6/v1/mobility` | `GET` / `POST` | `lens:beta.mobility.v1` | Domain C `PassengerMobilityIntent` (unconditional single-rider `accessibilityPriorityOverride == true`, `0 BCC`, `<= 15,000 um` step, `<= 833 bp` slope, `<= 510–550 cB` cabin, `< 500 ms` `Omicron` exit), `SharedMobilityCustodyLeaseV50` (`gpsTrackingHardwareInstalled == false`), `NoTransitPolygonAmendment`, & `L7-BETA-GTFS-05` feed. | `col-commonsd` / `col-execd` |
+| `/api/l6/v1/montage` | `GET` / `POST` | `lens:beta.montage.v1` | `VehicleCustodyLeaseIntent` (`AutonomousRoamLeaseV50`, Faraday GNSS switch `ROAM_FREE_ZERO_GPS_TELEMETRY_R0`) and 2PC atomic 4-scenario `ConvivialExcursionMontageV50` (`Beta` + `Alpha` + `Gamma` + `Eta`/`Zeta`). | `col-commonsd` / `col-execd` / `col-storaged` |
+| `/api/l6/v1/pantry` | `GET` / `POST` | `lens:pantry` | *The Pantry* Lens + Gamma additive `@graph`: Arrhenius TTL lots, weekend-detour `L6AnonymousDemandLease`, `L3SurplusOffer`, `AnonymousSanctuaryTicketV50` (`R0_GUEST`), `agro:` $\leftrightarrow$ `need:` `GN 1/1` crates & `coverCropLivingSoilSealed`. | `col-commonsd` / `col-storaged` |
+| `/api/l6/v1/workshop` | `GET` / `POST` | `lens:workshop` | *The Workshop* Lens + Alpha additive `@graph`: usage wear (`ug_rms`), `ToolCheckoutIntent`, $R_0$ `PersonalSlotIntent`, $\mathbf{C}_{\mathrm{prod}}$, `MaterialStockLotV50` (`pre_cut_bypass_flag`, offcuts), `VisualArtifactBundleV50`, `RecursiveCompositeNodeV50`, & `AnonymousRepairSanctuaryTicketV50`. | `col-commonsd` / `col-execd` |
+| `/api/l6/v1/bakery` | `GET` / `POST` | `lens:bakery` | *The Bakery/Hearth* Lens + Gamma additive `@graph`: Dual-Loop $N_s$/$N_p$, 85/15 *montage*, Bigelow $F_0$, BBS+ allergen latches, & `agro:` $\leftrightarrow$ `need:` stoichiometric demand manifests. | `col-commonsd` / `col-kmsd` |
 | `/api/l6/v1/scenario-zero` | `GET` / `POST` | `lens:zero` | *Scenario Zero Forge Studio*: Khronos L5 WG RFCs, 5-phase BPMN, $\lambda$ entropy, TeX Asymptote, Substrate Drift. | `col-commonsd` / `col-kmsd` |
-| `/api/l6/v1/envelope` | `GET` / `POST` | `lens:envelope` | *Enveloping Node Hypervisor* Lens: `cB`/`mW`/`mK`/`GardenPlotScope` leases, Fast-Path preemptions, Slow-Path votes. | `col-commonsd` / `col-kmsd` |
-| `/api/v1/l6/intent/author` | `POST` | `intent:author` | Author, localize edge units to fixed-point SI, and commit Two-Phase Read-Back Intent. | `col-commonsd` |
-| `/api/v1/l6/bounties` | `GET` | `intent:author` | Discover active commons work bounties (`bounty.jsonld`). | `col-commonsd` |
+| `/api/l6/v1/envelope` | `GET` / `POST` | `lens:envelope` | *Enveloping Node Hypervisor* Lens: `cB`/`mW`/`mK`/`GardenPlotScope` leases, `<100 ms` Fast-Path preemptions, Slow-Path votes. | `col-commonsd` / `col-kmsd` |
+| `/api/v1/l6/intent/author` | `POST` | `intent:author` | Author, localize edge units to fixed-point SI (`17`-code QUDT), and commit Two-Phase Read-Back Intent. | `col-commonsd` |
+| `/api/v1/l6/bounties` | `GET` | `intent:author` | Discover active commons work & `DrudgeryAutomationQuestIntent` bounties (`bounty.jsonld`). | `col-commonsd` |
 | **Layer 7 Legacy Carapace & Green Amazon Wrapper (Strictly Isolated DMZ)** | | | | |
 | `/api/v1/l7/status` | `GET` | `proxy:read` | Cooperative Carapace status, `BANK-LOT402-CHECKING` (`_cents`), tax reserves. | `col-adversaryd` |
 | `/api/v1/l7/grid/curtailment` | `GET` | `proxy:read` | Utility grid intertie status, physical breaker state, export (`_mw`). | `col-adversaryd` |
@@ -671,9 +677,9 @@ Every specialized Application Lens (whether web PWA, workshop e-ink tablet, or s
    * Lenses discover `_collective._tcp.local` on VLAN 30 (`:8443`), extract the fragment-only `#pair_token`, generate a non-exportable Web Crypto Ed25519 keypair (`extractable: false`), and receive a `did:peer` session token whose scopes are intersected strictly with the lens's `AppCapabilityManifestV1`.
 3. **Part 3 — W3C JSON-LD `@frame` Projection & `/ws/v1` Topic Deltas:**
    * Rather than pulling raw database dumps, lenses fetch `/api/l6/v1/frame?lens=<id>` using W3C JSON-LD 1.1 `@frame` documents and subscribe to HLC-ordered `/ws/v1` topic deltas (`pantry`, `workshop`, `bakery`, `envelope`, `scenario_zero`, `proxy`). Lenses hold **zero authoritative business logic**.
-4. **Part 4 — Declarative SHACL Fixed-Point SI Inputs & Edge SI Localization Functor:**
-   * Lenses render forms directly from `/api/l6/v1/shacl/<intent_type>` shapes.
-   * **Edge Localization Functor ($\mathcal{U}_{\mathrm{loc}} \leftrightarrow \mathrm{SI}_{\mathrm{fixed}}$):** Humans work comfortably in craft units at the Layer 6 edge (`78.00%` baker's hydration, `1.50 inches`, `165.2 °F / 74.0 °C`, `42.0 dBA`, `1.30 kWh`), which the lens and `col-commonsd` deterministically convert into canonical fixed-point SI integers (`7,800 bp`, `38,100 um`, `347,150 mK`, `420 cB`, `4,680,000,000,000 uJ`) before leaving Layer 6.
+4. **Part 4 — Declarative SHACL Fixed-Point SI Inputs & Edge SI Localization Functor (`17`-Code Unified Dictionary):**
+   * Lenses render forms directly from `/api/l6/v1/shacl/<intent_type>` shapes (`@vocab: null`).
+   * **Edge Localization Functor ($\mathcal{U}_{\mathrm{loc}} \leftrightarrow \mathrm{SI}_{\mathrm{fixed}}$):** Humans work comfortably in craft units at the Layer 6 edge (`78.00%` baker's hydration, `1.50 inches`, `165.2 °F / 74.0 °C`, `42.0 dBA`, `1.30 kWh`), which the lens and `col-gatewayd` deterministically normalize into the **Unified 17-Code QUDT 64-Bit Fixed-Point SI Dictionary** (`uJ`, `mW`, `mV`, `mK`, `mg`, `mL`, `um`, `mm`, `cm3`, `bp`, `cB`, `ms`, `cents`, `mpH`, `ppm`, `ug_m3`, `ug_rms`) — converting `mB` (`0.01 dBA`) $\to$ `cB` (`/ 10`), `J` $\to$ `uJ` (`* 10^6`), `s` $\to$ `ms` (`* 1000`), `ng/m^3` $\to$ `ug/m^3` (`/ 1000`), `kg` $\to$ `mg` (`* 10^6`), `minorUnits` $\to$ `cents`, and `schema.collective.org/v5/*` $\to$ `w3id.org/collective/v1/` before leaving Layer 6. (Web Remediation Note tracked under `STORY-19.2`: update [core/1_simulation/src/web/js/companion_l6.js:46,51](file:///Users/raffaine/dev/collective/core/1_simulation/src/web/js/companion_l6.js#L46-L51) `formatExergyMj` & `formatSignedExergyMj` from `/ 1e9` to `/ 1e12` for exact `uJ -> MJ`, matching `execd_self_host.hpp:324`).
 5. **Part 5 — Two-Phase `Draft -> Deterministic Read-Back -> Hardware Sign` Commit & Domain B Outbox:**
    * No action commits in one blind tap. Every intent traverses: (1) **Draft**, (2) **Deterministic Read-Back** displaying *both* localized craft expressions and canonical SI integers (`"Hold core temp >= 74.0 °C (347,150 mK) for 120,000 ms"`), and (3) **Hardware/Web Crypto Signature** (`500 ms` hold for treaties/allocations).
    * Offline field lenses enqueue signed intents into the **Domain B Automerge CRDT Outbox** tagged with monotonic `X-Collective-Sequence` and causal dependency vectors for deterministic replay upon mesh reconnect.
@@ -962,15 +968,19 @@ static_assert(sizeof(TreatyRatificationPayload) == 280, "TreatyRatificationPaylo
 
 Layer 6 is the HTTP-like semantic protocol, lifting surface ($\Pi_{\mathrm{up}}$), and societal compiler/decompiler. It assumes Layer 7 does not exist internally:
 
-- **Local W3C JSON-LD 1.1 / SHACL Ontological Graph ($\mathcal{G}_{\mathrm{surface}}$):** Maintains sovereign definitions of needs, items, cultivars, recipes, tools, capability nutrition labels, and content-addressed blueprints across the three **Sovereign Libraries** (*Ontological Graph*, *Orchestration Registry*, *Physics Baseline*). Serves filtered `@frame` slices to plural Application Lenses (§3.8).
-- **Zero-Surveillance Cohort Demand & Commons Work Bounties (`bounty.jsonld`):** Replaces speculative continuous double-auction trading with zero-knowledge-stripped `AnonymousAppetiteLeaseV50` aggregation, cooperative mutual-aid matching in canonical `_uj`, and pull-only commons work discovery.
-- **Human Edge SI Localization & Deterministic Read-Back:** Translates human craft idioms (`%` hydration, `inches`, `°C`/`°F`, `dBA`) into canonical 64-bit fixed-point SI integers (`bp`, `um`, `mK`, `cB`, `uJ`, `ms`), rendering both forms in the mandatory Stage 4 Read-Back prior to hardware/Web Crypto signing.
+- **Local W3C JSON-LD 1.1 / SHACL Ontological Graph ($\mathcal{G}_{\mathrm{surface}}$) & 6-Stage `OntologyLifecycleIntent`:** Maintains sovereign `@vocab: null` definitions of needs, items, cultivars, recipes, tools, capability nutrition labels, and content-addressed blueprints across the three **Sovereign Libraries** (*Ontological Graph*, *Orchestration Registry*, *Physics Baseline*). Executes Stage 1 (`G_dialect` with explicit `ICD`/`DSM` and biometric bans), Stage 2 (`17`-code QUDT SI binding), Stage 3 (`RDFC-1.0` + 10k-tick canary), Stage 4 (`Context_CID` pinning + 72h $N_p$ Ethical Design Veto), Stage 5 (Dormant Equilibrium & Substrate-Drift / Sigma `>= 3` `UNCLAIM_GUILT_FREE` $\to$ `DrudgeryAutomationQuestIntent`), and Stage 6 (`@context` aliases for legacy URIs).
+- **Zero-Surveillance Cohort Demand & Commons Work Bounties (`bounty.jsonld`):** Replaces speculative continuous double-auction trading with zero-knowledge-stripped `AnonymousAppetiteLeaseV50` aggregation, `AnonymousSanctuaryTicketV50` (`R0_GUEST`, `0 bp`, `0 BCC`), cooperative mutual-aid matching in canonical `_uj`, and pull-only commons work discovery.
+- **Human Edge SI Localization & Deterministic Read-Back:** Translates human craft idioms (`%` hydration, `inches`, `°C`/`°F`, `dBA`, `mB`) into the unified `17`-code fixed-point SI dictionary (`uJ`, `mW`, `mV`, `mK`, `mg`, `mL`, `um`, `mm`, `cm3`, `bp`, `cB`, `ms`, `cents`, `mpH`, `ppm`, `ug_m3`, `ug_rms` with canonical `1 cB = 0.1 dBA`), rendering both forms in the mandatory Stage 4 Read-Back prior to hardware/Web Crypto signing.
 - **Semantic Diff Decompiler (`L4 -> L5 -> L6`):** Translates machine `UpwardYieldPacket` hard-blocks (`SUBSTRATE_DRIFT_ADAPTER_REQUIRED`, `ENVELOPE_LEASE_CONTENTION`, `TRUE_CONSTRAINT_HARDWARE_GAP`, `SCAVENGED_L7_BLIND_HARDBLOCK`) into clear human-readable decision cards with 1-tap resolution options.
+- **8 Ratified Wave A/B Vanilla HTML5 WebComponents (`<= 256 MiB / 512 MiB` RAM Ceiling):** Zero third-party JS frameworks or npm runtime telemetry: `<zero-genesis-beacon>`, `<sigma-sanctuary-latch>`, `<gamma-cultivation-hearth>`, `<alpha-parametric-bom-inspector>`, `<alpha-recursive-composite-composer>`, `<alpha-r0-privacy-shutter>`, `<beta-passenger-mobility-lens>`, `<beta-roaming-montage-composer>` (plus `<beta-no-transit-polygon-editor>` & `<beta-red-lever-intertie-panel>`).
 - **Split Model Prompt-Injection Airgap & Mundane Semantic Camouflage Filter:** Untrusted external intake documents execute in an isolated quarantine sandbox; outward intents crossing `/run/collective/ipc/l6_l7.sock` translate into conventional cooperative and non-profit filings.
 
-### 3.7. Layer 7: Legacy Proxy & Protective Carapace Visualizer (`col-adversaryd`)
+### 3.7. Layer 7: Legacy Proxy, Unidirectional Diodes & Protective Carapace Visualizer (`col-adversaryd`)
 
-Layer 7 is the ablative protective boundary sandboxed in DMZ VLAN 40. It absorbs friction from the legacy state, municipal regulators, and fiat utilities while strictly shielding Layers 1–5.
+Layer 7 is the ablative protective boundary sandboxed in DMZ VLAN 40. It absorbs friction from the legacy state, municipal regulators, and fiat utilities while strictly shielding Layers 1–5. In V3.1 (`AMEND-WAVES-AB-V3.3`), `col-adversaryd` enforces three standardized Wave A/B interfaces across `l6_l7.sock`:
+* **`L7-BETA-GTFS-05` Unidirectional Regional Transit Diode (`VLAN 40`):** Strictly inbound read-only `GTFS` / `GTFS-RT` departure & `realtime_delay_offset_s` ingestion (`outboundRiderIdentitiesTransmitted == 0`, `outboundCohortTokensTransmitted == 0`) so Domain C kneeling shuttles guarantee $\ge 420\,\mathrm{s}$ transfer buffers without ever leaking rider trips outward.
+* **Legacy Beacon Demotion (`/actions/rebuild` & `< 100 ms` Zeroization):** During `LEGACY_BEACON_BOOTSTRAP`, once local VLAN 30 hardware verifies Merkle-CRDT root match on all Three Sovereign Libraries, `col-kmsd` shreds cloud keys in `< 100 ms` and rebuilds the cloud host into a `64 MiB` read-only keyless `StatelessRendezvousProxyV32`.
+* **Unified Idempotent Gate 5 Decommission Teardown:** Closes external compute/ACME/DNSSEC (`_tombstone` TXT), GPO, and utility/fiscal endpoints to `l7_teardown_phi_t_cents == 0` ($\Phi_t = 0$), emitting cryptographic attestations of `zeroOutboundMemberRosterVerified` (*NAACP v. Alabama* / `LGPD`) and `zeroOutboundSomaticDataVerified`.
 
 #### 1. Corporate Carapace & Legal Shield Monitor
 - **Tripartite Legal Chassis Status:** Monitors active legal covenants:
@@ -1571,6 +1581,13 @@ All six specialized Application Lenses project declarative JSON-LD `@frame` view
 }
 ```
 
+#### V3.1 Wave A & B (`v3.3`) Lens Route Extensions & `collective::v51` Bindings (`AMEND-WAVES-AB-V3.3`)
+To support the Autopoietic Node Lifecycle Triad, 6-Stage Ontological Evolution, Alpha Dual-Domain Material Stock / Recursive BPMN, and Beta Tri-Domain Convivial Mobility without breaking existing `pantry`/`workshop`/`bakery` consumers, V3.1 registers four additive L6 endpoints alongside backward-compatible `@graph` extensions:
+* **`lens:lifecycle.v1` (`/api/l6/v1/lifecycle`, Wireframe 12):** Binds `NodePolicyProfileV50` (`80B`), `NodeFitnessVectorV50` (`128B`, 10k-tick Oasis `0x01` canary proof & Pareto `>5000 bp` vs `>=6667 bp` cuts), and `TombstoneAndSuccessorManifestV50` (`192B`, 6-Gate `CELLULAR_NODE_MERGER`, Gate 5 `Phi_t==0`, `<100 ms` `col-kmsd` key zeroization).
+* **`lens:ontology.v1` (`/api/l6/v1/ontology`, Wireframe 13):** Binds `OntologyLifecycleRecordV50` (`144B`, Stages 1–6, `G_dialect`, `@vocab: null`, zero `ICD`/`DSM`, `RDFC-1.0`, Substrate Drift & Sigma `>= 3` `UNCLAIM_GUILT_FREE` drops $\to$ `DrudgeryAutomationQuestIntent`, Stage 6 `@context` aliases).
+* **Additive `workshop` / `pantry` / `bakery` Extensions (Wireframe 14):** Projects `MaterialStockLotV50` (`128B`), `VisualArtifactBundleV50` (`144B`), `RecursiveCompositeNodeV50` (`128B`, `pre_cut_bypass_flag`), `AnonymousRepairSanctuaryTicketV50` (`80B`, `R0_GUEST`), and `GammaCultivationNode` $\leftrightarrow$ `GammaHearthNode` `GN 1/1` crates & `coverCropLivingSoilSealed`.
+* **`lens:beta.mobility.v1` & `lens:beta.montage.v1` (`/api/l6/v1/{mobility,montage}`, Wireframe 15):** Projects Domain C `PassengerMobilityIntent` (`accessibilityPriorityOverride == true`, `0 BCC`, `<= 15,000 um` step, `<= 833 bp` slope, `<= 510–550 cB` cabin, `< 500 ms` `Omicron` exit, `gpsTrackingHardwareInstalled == false`), `NoTransitPolygonV50`, `L7-BETA-GTFS-05`, `AutonomousRoamLeaseV50` (`96B`, Faraday GNSS switch), and 2PC atomic 4-scenario `ConvivialExcursionMontageV50` (`224B`). All JSON-LD properties strictly enforce fixed-point `xsd:long` / `"type": "integer"` with zero floating-point numeric schema types.
+
 ---
 
 ## 4. Mobile UX/UI Design & Remediated Wireframes
@@ -1618,9 +1635,9 @@ $$\text{L2} \longleftrightarrow \text{L3} \longleftrightarrow \text{L4} \longlef
 
 ---
 
-### 4.2. Complete V3.0 High-Fidelity ASCII Wireframes (Starter Slate + 4 Specialized Lens Screens)
+### 4.2. Complete V3.1 High-Fidelity ASCII Wireframes (Starter Slate + Specialized & Wave A/B Lenses)
 
-Every wireframe below (Wireframes 1–11 + Wireframe 5B) is calibrated to an exact 83-character column boundary (`len(line) == 83`), with zero visual raggedness and pixel-perfect framing.
+Every wireframe below (Wireframes 1–15 + Wireframe 5B — **16 exact 83-column screens**) is calibrated to an exact 83-character column boundary (`len(line) == 83`), with zero visual raggedness and pixel-perfect framing. Wireframes 12–15 ratify `AMEND-WAVES-AB-V3.3` across `tau_genesis`, `sigma_burnout`, `alpha_fabrication`, and `beta_transit`.
 
 ```
 ====================================================================================================
@@ -2149,6 +2166,118 @@ WIREFRAME 11: SCENARIO ZERO FORGE STUDIO LENS (lens:zero.forge.v1)
 │ └─────────────────────────────────────────────────────────────────────────────┘ │
 │                                                                                 │
 │ [ L6 PANTRY ]  [ L6 WORKSHOP ]  [ L6 ENVELOPE ]  [ L1/L6 SCEN-0 ]  [ L7 PROXY ] │
+└─────────────────────────────────────────────────────────────────────────────────┘
+
+====================================================================================================
+WIREFRAME 12: AUTOPOIETIC NODE LIFECYCLE & 10K CANARY LENS (/api/l6/v1/lifecycle)
+====================================================================================================
+┌─────────────────────────────────────────────────────────────────────────────────┐
+│ [●●●] 100% 09:30      AUTOPOIETIC NODE LIFECYCLE LENS (/l6)       [VLAN 30]     │
+├─────────────────────────────────────────────────────────────────────────────────┤
+│ Node: node-02:cascadia-alpha-01  [LOCAL_MESH_SEED]  Mode: [V_i(t)=10,000+R_i]   │
+│ Beacon Demotion: [PROXY_64MiB_OK]   KMS Wipe SLA: [42 ms < 100 ms PASS]         │
+├─────────────────────────────────────────────────────────────────────────────────┤
+│ NODE EVOLUTION & 10,000-TICK OASIS CANARY (0x01 OUTWARD ONLY)                   │
+│ ┌───────────────────────────────────────┬─────────────────────────────────────┐ │
+│ │ 5-Pillar NodeFitnessVectorV50 (Alpha) │ Canaries & Constitutional Gates     │ │
+│ │ S_tol  Tolerance :  8,850 bp (w:2500) │ Oasis 0x01 Ticks : 10,000 / 10,000  │ │
+│ │ S_tool Crib Up   :  8,600 bp (w:2000) │ Baseline -> Proj : 8,120 -> 8,495bp │ │
+│ │ S_circ Circular  :  8,200 bp (w:2000) │ Floor Guard      : >= 8,000 bp [OK] │ │
+│ │ S_safe Interlock :  8,500 bp (w:2000) │ Delta D_t L7 Cut : 1,800 -> 1,100bp │ │
+│ │ S_sanc R0 Reserve:  8,300 bp (w:1500) │ Sigma Pacing     : 12.4 <= 15.0h[OK]│ │
+│ │ Regime: PARETO (>5,000 bp)            │ Soil/Larder Gate : 92d >= 90d  [OK] │ │
+│ └───────────────────────────────────────┴─────────────────────────────────────┘ │
+│ SIX-GATE CLEAN DECOMMISSION / CELLULAR_NODE_MERGER (QUORUM: 7,820 / 7,500 bp)   │
+│  [1] Zero Stranding (Residents/Care/R0): [OK]  [2] Assets/Alexandria r>=3: [OK] │
+│  [3] BCC Novation (0 uJ) & PoTW Snap   : [OK]  [4] CoverCropSoil + Weir  : [OK] │
+│  [5] L7 Teardown Phi_t=0 & Zero-Roster : [OK]  [6] col-kmsd Wipe (<100ms):[WAIT]│
+├─────────────────────────────────────────────────────────────────────────────────┤
+│  [ EXECUTE GENESIS / CANARY ]     [ RATIFY EVOLUTION ]     [ TRIGGER MERGER ]   │
+├─────────────────────────────────────────────────────────────────────────────────┤
+│  [HOME]     [LIFECYCLE]   [ONTOLOGY]   [WORKSHOP]    [MOBILITY]      [EXIT]     │
+└─────────────────────────────────────────────────────────────────────────────────┘
+
+====================================================================================================
+WIREFRAME 13: 6-STAGE ONTOLOGY LIFECYCLE & DRUDGERY AUTO-QUEST (/api/l6/v1/ontology)
+====================================================================================================
+┌─────────────────────────────────────────────────────────────────────────────────┐
+│ [●●●] 100% 10:15        SEMANTIC ONTOLOGY LIFECYCLE LENS          [VLAN 30]     │
+├─────────────────────────────────────────────────────────────────────────────────┤
+│ Schema: collective:root_washer_dialect   CID: bafkrei7x..9q2   Stage: [5 / 6]   │
+│ Closed-World: [@vocab: null OK]   Medicalized ICD/DSM: [ABSENT]   Equil: [WAKE] │
+├─────────────────────────────────────────────────────────────────────────────────┤
+│ SIX-STAGE PIPELINE & SIGMA STIGMERGIC DRUDGERY FEEDBACK                         │
+│ ┌───────────────────────────────────────┬─────────────────────────────────────┐ │
+│ │ Stage Progress (w3id.org/collective)  │ Empirical Metrics & Auto-Quest Wake │ │
+│ │ [1] G_dialect Emergence     [DONE]    │ Idiom: "3/4in ply" -> 19,050 um     │ │
+│ │ [2] Edge SI (17 QUDT Codes) [DONE]    │ Normalized: J->uJ, s->ms, mB->cB    │ │
+│ │ [3] RDFC-1.0 + 10k Canary   [DONE]    │ Oasis 0x01 Checks: 10,000 PASS      │ │
+│ │ [4] Context_CID + 72h Veto  [DONE]    │ Quorum: 7,120 bp (Alpha >=5500 OK)  │ │
+│ │ [5] Dormant <-> Upward Wake [ACTIVE]  │ UNCLAIM_GUILT_FREE Drops: [ 3 / 3 ] │ │
+│ │ [6] Thermodynamic + @alias  [READY]   │ Quest: DrudgeryAutomationQuestIntent│ │
+│ └───────────────────────────────────────┴─────────────────────────────────────┘ │
+│ COMPILED CROSS-GUILD BOUNTY -> SCN-ALPHA-FAB & SCN-ZERO-SOFTWARE                │
+│  Target Chores: 80,000,000 mg Root Crop Scrubbing | Reputation Penalty: 0 bp    │
+│  Compiled Artifact Goal: 24V DC Brushless Rotary Root Washer | Target Max: 420cB│
+├─────────────────────────────────────────────────────────────────────────────────┤
+│  [ INSPECT SHACL ]   [ TEST 10K CANARY ]   [ DISPATCH TO ALPHA ]   [ @ALIAS ]   │
+├─────────────────────────────────────────────────────────────────────────────────┤
+│  [HOME]     [LIFECYCLE]   [ONTOLOGY]   [WORKSHOP]    [MOBILITY]      [EXIT]     │
+└─────────────────────────────────────────────────────────────────────────────────┘
+
+====================================================================================================
+WIREFRAME 14: ALPHA DUAL-DOMAIN STOCK & RECURSIVE BPMN (/api/l6/v1/workshop)
+====================================================================================================
+┌─────────────────────────────────────────────────────────────────────────────────┐
+│ [●●●] 100% 11:00   ALPHA FABRICATION & TOOL CRIB LENS (DUAL)      [VLAN 30]     │
+├─────────────────────────────────────────────────────────────────────────────────┤
+│ Domain A: AlphaFabShopNode (Bay-01)   │ Domain B: AlphaToolLibraryNode (Crib)   │
+│ Acoustic Limit: 850 cB (Day) [412 cB] │ R0_GUEST Reserve: 1,500 bp [OK]         │
+├─────────────────────────────────────────────────────────────────────────────────┤
+│ MATERIAL STOCK MATURITY (MaterialStockLotV50) & RECURSIVE COMPOSITE DAG         │
+│ ┌───────────────────────────────────────┬─────────────────────────────────────┐ │
+│ │ Active Lot & Pre-Cut Bypass Engine    │ VisualArtifactBundleV50 Projections │ │
+│ │ Lot: euc-strut-40x60x850mm            │ [glTF] Exploded Hologram  : 148 MiB │ │
+│ │ State: DEVELOPED_INTERMEDIATE [BYPASS]│ [SVG ] 2D Sheet Nesting   : 12% Off │ │
+│ │ Mass: 1,420,000 mg | Offcut:185,000mg │ [EINK] 4.2" 1-bit Station : Synced  │ │
+│ │ BBox: 850,000 x 60,000 x 40,000 um    │ [STEP] B-Rep CAD(CAM-Only): Isolated│ │
+│ │ Volume: 2,040 cm3 | Tote: ISO_600X400 │ Bearing Vibration: 1,180,000 ug_rms │ │
+│ │ BPMN Cascade: SKIPPED Rough Rip-Saw!  │ Swap Trigger: >=1,500,000 ug_rms    │ │
+│ └───────────────────────────────────────┴─────────────────────────────────────┘ │
+│ PATHWAY 4 R0_GUEST SANCTUARY & OFF-PEAK PERSONAL PRIVACY SLOT                   │
+│  [Ticket #R0-441]: Walk-in Wheelchair Axle Fix (<4h, 0 ID, 0 bp, 0 BCC) [ACTIVE]│
+│  [PersonalSlot  ]: ZERO_ARTIFACT_TELEMETRY_R0 (Cam/Mic Physical Open-Circuit)   │
+├─────────────────────────────────────────────────────────────────────────────────┤
+│  [ PRE-CUT BYPASS ]   [ LOG OFFCUT ]   [ PRINT E-INK CARD ]   [ R0 CRISIS FIX ] │
+├─────────────────────────────────────────────────────────────────────────────────┤
+│  [HOME]     [LIFECYCLE]   [ONTOLOGY]   [WORKSHOP]    [MOBILITY]      [EXIT]     │
+└─────────────────────────────────────────────────────────────────────────────────┘
+
+====================================================================================================
+WIREFRAME 15: BETA DOMAIN C MOBILITY & EXCURSION MONTAGE (/api/l6/v1/{mobility,montage})
+====================================================================================================
+┌─────────────────────────────────────────────────────────────────────────────────┐
+│ [●●●] 100% 14:20    BETA DOMAIN C MOBILITY & EXCURSION MONTAGE    [VLAN 30]     │
+├─────────────────────────────────────────────────────────────────────────────────┤
+│ Tri-Domain: Depot [eta:72%] | Intertie [RedLever:ARMED 84% Weir] | Domain C [OK]│
+│ L7-BETA-GTFS-05 Diode: [INBOUND RAIL +120s]  Outbound Rider Leaks: [ 0 BYTES ]  │
+├─────────────────────────────────────────────────────────────────────────────────┤
+│ DOMAIN C CONVIVIAL PASSENGER MOBILITY & FOUR-SCENARIO EXCURSION MONTAGE         │
+│ ┌───────────────────────────────────────┬─────────────────────────────────────┐ │
+│ │ Accessible & GPS-Free Active Fleet    │ ConvivialExcursionMontageV50 (4Node)│ │
+│ │ Priority: SINGLE_RIDER_ACCESSIBILITY  │ [1] BETA : Trail Wagon + 4-Bike Rack│ │
+│ │ Fare: 0 BCC | Step Gap: 12,000<=15k   │     Faraday GNSS: [OPEN_CIRCUIT R0] │ │
+│ │ Ramp: 790<=833 bp | Cabin: 510<=550cB │ [2] ALPHA: 4p Tent+Gear (145k cm3)  │ │
+│ │ Bike/Chair GPS Hardware: [ABSENT]     │ [3] GAMMA: Stew + 15L H2O ( 65k cm3)│ │
+│ │ Totem: Braille/0mW E-Ink + Piper TTS  │ [4] ETA/ZETA: Offline Maps + BBS+ OK│ │
+│ │ No-Transit: [ChildPod, SigmaRest]     │ Trunk: 210k/420k cm3|52500k/180M mg │ │
+│ └───────────────────────────────────────┴─────────────────────────────────────┘ │
+│ ANONYMOUS TRANSIT SANCTUARY PASS (AnonymousTransitSanctuaryPassV50 / R0_GUEST)  │
+│  Physical Totem Button: [DISPATCHED kneeling-shuttle-01] (0 ID, 380ms Omicron)  │
+├─────────────────────────────────────────────────────────────────────────────────┤
+│  [ ACCESS PRIORITY ]  [ NO-TRANSIT ZONE ]  [ FARADAY LOCK ]  [ COMMIT MONTAGE ] │
+├─────────────────────────────────────────────────────────────────────────────────┤
+│  [HOME]     [LIFECYCLE]   [ONTOLOGY]   [WORKSHOP]    [MOBILITY]      [EXIT]     │
 └─────────────────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -2702,43 +2831,43 @@ The Sovereign Stack operates an ablative legal carapace sandboxed in Layer 7 (`c
    - **Progressive Siphon:** $S(V_s) = V_s(1 - e^{-\lambda V_s})$ automatically channels revenue above living threshold $\tau_{\text{live}}$ into the commons.
    - **Dependency Ratio & Scenario Omega:** $D_t = E^{\text{fiat}}_t / E^{\text{in}}_t \to 0$. When autarky is sustained ($D_t = 0.0$ for 12 lunar cycles), Scenario Omega dissolves the corporate carapace into a Perpetual Purpose Trust.
 
-### 6.3. 7-Phase Multi-Lens PWA & Native Client Implementation Roadmap
+### 6.3. 7-Phase Multi-Lens PWA & Native Client Implementation Roadmap (`V3.1`)
 
-The **Cadastral Slate Starter Reference Lens** and **Constellation of 6 Specialized Application Lenses** are scaffolded under `web/companion/` and `web/js/` across seven development phases:
+The **Cadastral Slate Starter Reference Lens** and **Constellation of Application Lenses** (`Zero`, `Tau`, `Sigma`, `Gamma`, `Alpha`, `Beta`, `Pantry`, `Workshop`, `Bakery`, `Envelope`, `L7 Carapace`) are scaffolded under `core/1_simulation/src/web/` (`companion/`, `js/companion_l6.js`, `components/`) as **8+ frameworkless Vanilla HTML5 WebComponents** (`<= 256 MiB` PWA heap / `<= 512 MiB` E-Ink native lens RSS; `Zero` Beacon demotion to `<= 64 MiB` pure proxy on `POST /actions/rebuild`) across seven development phases:
 
-- **Phase 1: Shell, Trust Onboarding, Keystore & Five-Part Contract Core:** Service Worker PWA manifest; Sovereign Root CA profile trust enrollment (`.mobileconfig` for iOS, `.crt` for Android); Web Crypto non-exportable Ed25519 keypair generation in IndexedDB; QR `#pair_token` `did:peer` session scanner; `AppCapabilityManifestV1` validator; offline Domain B Automerge CRDT mutation outbox with `X-Collective-Sequence`.
-- **Phase 2: Layer 1 & 2 Membrane Telemetry Deck & Hypervisor Fast-Path:** WebSocket topic subscriptions over `wss://collective.local:8443/ws/v1`; edge SI unit localization functor (`_mw`, `_mk`, `_uj`, `_cb`, `_bp`, `_ms` rendered deterministically); folded-normal Mahalanobis innovation residual gauges; Gate G6 provenance badges (`0x02` Root vs `0x01` SITL); `< 100 ms` Fast-Path hazard preemption monitor.
-- **Phase 3: Layer 3 Thermodynamic Ledger & Cohort Storage Deck:** Automerge CRDT state vector inspector + `col-swarmd` chunk sync state; bilateral credit window sliders ($[-C_{u \to v}, +C_{v \to u}]$ in `_uj`); Proof-of-Thermodynamic-Work (PoTW) minting & Right-to-Repair BOM logs; Asymptotic ERC pre-clamp monitor.
-- **Phase 4: Layer 4 Deterministic Orchestrator Deck (Strictly Read-Only):** Interactive SVG BPMN 2.0 DAG inspector; 3-Tier Hardware Cascade outcome viewer (`AdaptWorkflowToLocalHardware()`); live Wasmtime fuel counters (`floating_point_opcodes == 0`); 5-Tier Priority Queue load-shedding meters; Upward Yield Inspector card. *(ZERO interactive mutation buttons).*
-- **Phase 5: Layer 5 Polycentric Governance, Voice & Precedent Deck:** Dedicated Upward-Yield Task Gate Approval cards (`[✕ REJECT]` and `[✓ RATIFY & RELEASE ESCROW]`); Concentric Trust Ring radar ($R_0 \to R_6$); BBS+ zero-knowledge credentials; Tripartite Ricardian Treaty reviewer with Two-Phase `Draft -> Read-Back -> Biometric Hardware Sign` (500 ms); Slow-Path Semantic Diff precedent ballot deck enforcing $V_i(t) = 1 + R_i(t)$ (`NodeMemberVoiceStateV50`).
-- **Phase 6: Constellation of 6 Specialized Layer 6 Application Lenses:** Rollout of all six domain lenses via `/api/l6/v1/{pantry,workshop,bakery,scenario-zero,envelope}` plus the `L7 Carapace Wrapper` — replacing speculative continuous double-auction orderbooks with *The Pantry* (Arrhenius TTL & Weekend-Detour `L6AnonymousDemandLease`), *The Workshop* (wear/drift, $R_0$ private slot, Right-to-Repair retrofits), *The Bakery* (Dual-Loop $N_s$/$N_p$, 85/15 split, $F_0$), *The Enveloping Node Hypervisor* (fractal `cB`/`mW`/`mK`/`GardenPlotScope` envelopes), *Scenario Zero Forge Studio* (Khronos L5 WG, 5-phase pipeline, Reputational Entropy $\lambda$, Dormant Equilibrium "TeX Asymptote", Substrate Drift diffs, $\ge 80\%$ hydronic recovery), and pull-only commons work bounties (`bounty.jsonld`).
-- **Phase 7: Layer 7 Legacy Proxy & Carapace Wrapper (`BANK-LOT402-CHECKING` & Scenario Omega):** Green Amazon BOM procurement & surplus sales ledger (`/api/v1/green_amazon/*`), `$20,000` (`2,000,000 cents`) initial BOM liquidity reserve tracking, Cooperative Legal Carapace health & DES threat radar (Levels 0..3), progressive siphon gauge, Dependency Ratio ($D_t$) telemetry, and Scenario Omega decoupling trigger.
+- **Phase 1: Shell, Trust Onboarding, Keystore & Five-Part Contract Core:** Service Worker PWA manifest; Sovereign Root CA profile trust enrollment (`.mobileconfig` for iOS, `.crt` for Android); Web Crypto non-exportable Ed25519 keypair generation in IndexedDB; QR `#pair_token` `did:peer` session scanner; `AppCapabilityManifestV1` validator; offline Domain B Automerge CRDT mutation outbox with `X-Collective-Sequence`; **Unified 17-Code QUDT SI Dictionary** edge localization functor + `core/1_simulation/src/web/js/companion_l6.js#L46-L51` (`/ 1e12`) fix (`STORY-19.2`).
+- **Phase 2: Layer 1 & 2 Membrane Telemetry Deck & Hypervisor Fast-Path:** WebSocket topic subscriptions over `wss://collective.local:8443/ws/v1`; Edge Unit Normalizer (`mB -> cB` at canonical `1 cB = 0.1 dBA`, `J -> uJ`, `s -> ms`, `ng_m3 -> ug_m3`, `kg -> mg`, `minorUnits -> cents`); folded-normal Mahalanobis innovation residual gauges; Gate G6 provenance badges (`0x02` Root vs `0x01` SITL); `< 100 ms` Fast-Path hazard preemption monitor + `POST /actions/rebuild` Beacon demotion.
+- **Phase 3: Layer 3 Thermodynamic Ledger & Cohort Storage Deck:** Automerge CRDT state vector inspector + `col-swarmd` chunk sync state; bilateral credit window sliders ($[-C_{u \to v}, +C_{v \to u}]$ in `_uj`); Proof-of-Thermodynamic-Work (PoTW) minting & Right-to-Repair BOM logs; Asymptotic ERC pre-clamp monitor; Six-Gate novation & `r >= 3` Alexandria artifact verification.
+- **Phase 4: Layer 4 Deterministic Orchestrator Deck (Strictly Read-Only):** Interactive SVG BPMN 2.0 DAG inspector (`Depth <= 8` bounded recursion & `PreCutBypass` status); 3-Tier Hardware Cascade outcome viewer (`AdaptWorkflowToLocalHardware()`); live Wasmtime fuel counters (`floating_point_opcodes == 0`); 5-Tier Priority Queue load-shedding meters; Upward Yield Inspector card. *(ZERO interactive mutation buttons).*
+- **Phase 5: Layer 5 Polycentric Governance, Voice & Precedent Deck:** Dedicated Upward-Yield Task Gate Approval cards (`[✕ REJECT]` and `[✓ RATIFY & RELEASE ESCROW]`); Concentric Trust Ring radar ($R_0 \to R_6$); BBS+ zero-knowledge credentials (`Medicalized ICD/DSM == ABSENT`); Tripartite Ricardian Treaty reviewer with Two-Phase `Draft -> Read-Back -> Biometric Hardware Sign` (500 ms); Slow-Path Semantic Diff precedent ballot deck enforcing $V_i(t) = 1 + R_i(t)$ (bootstrap `V_i(t) = 10,000 + R_i(t)` fixed-point scale), `7,500 bp` merger supermajority, and `>= 5,500 bp` 72h ontology ratification.
+- **Phase 6: Constellation of Domain & Wave A/B Lenses:** Rollout of all core & Wave A/B lenses via `/l6/zero/genesis`, `/l6/{tau,sigma,gamma,alpha,beta}/*`, `/api/l6/v1/{pantry,workshop,bakery,scenario-zero,envelope}`, and `/api/l6/v1/{lifecycle,ontology,mobility,montage}` (Wireframes 8–15) — powering *The Pantry*, *The Workshop* (Alpha Dual-Domain + `MaterialStockLotV50` + `VisualArtifactBundleV50` + `AnonymousRepairSanctuaryTicketV50`), *The Bakery* (Dual-Loop $N_s$/$N_p$, 85/15 split, $F_0$), *The Enveloping Node Hypervisor* (fractal `cB`/`mW`/`mK`/`GardenPlotScope`), *Scenario Zero Forge Studio*, *Autopoietic Node Lifecycle Lens* (`NodeFitnessVectorV50`, 10,000-Tick Headless Oasis `0x01` Canary, 6-Gate Merger), *6-Stage Semantic Ontology Lifecycle & Sigma Drudgery Auto-Quest*, and *Beta Domain C Mobility & 4-Scenario Excursion Montage* (`L7-BETA-GTFS-05` unidirectional diode + `AnonymousTransitSanctuaryPassV50`).
+- **Phase 7: Layer 7 Legacy Proxy & Carapace Wrapper (`BANK-LOT402-CHECKING` & Scenario Omega):** Green Amazon BOM procurement & surplus sales ledger (`/api/v1/green_amazon/*`), `$20,000` (`2,000,000 cents`) initial BOM liquidity reserve tracking, `L7-BETA-GTFS-05` outbound-zero GTFS ingest diode, Gate 5 idempotent L7 teardown (`Phi_t = 0`), Cooperative Legal Carapace health & DES threat radar (Levels 0..3), progressive siphon gauge, Dependency Ratio ($D_t$) telemetry, and Scenario Omega decoupling trigger.
 
-### 6.4. Acceptance Verification Checklist
+### 6.4. Acceptance Verification Checklist (`AMEND-WAVES-AB-V3.3`)
 
 Prior to production deployment, any build of the Layer 6 Application Lenses, Cadastral Slate Starter Reference Lens, and Sovereign Node must satisfy:
 
-- [x] **Invariant Adherence:** Anti-Bleed Invariants 1 through 10 (`SBR-1`..`SBR-5` and `CCI-1`..`CCI-6`) fully codified and enforced across all modules.
-- [x] **9-Daemon Topology:** All 9 POSIX daemons (`col-telemetryd`, `col-storaged`, `col-execd`, `col-kmsd`, `col-commonsd`, `col-gatewayd`, `col-swarmd`, `col-meshd`, `col-adversaryd`) mapped with dedicated network segments and IPC endpoints.
-- [x] **Strict Adjacency Socket Map & `HTTP 405` Guardrails:** Point-to-point sockets $L_{N-1} \leftrightarrow L_N \leftrightarrow L_{N+1}$ strictly enforced; `POST /api/telemetry`, `POST /api/v1/l4/.../step`, and direct L1–L5/L7 HTTP writes fail closed with `HTTP 405 Method Not Allowed`.
+- [x] **Invariant Adherence:** Anti-Bleed Invariants 1 through 11 (`SBR-1`..`SBR-5` and `CCI-1`..`CCI-6`) fully codified and enforced across all modules.
+- [x] **9-Daemon Topology:** All 9 POSIX daemons (`col-telemetryd`, `col-storaged`, `col-execd`, `col-kmsd`, `col-commonsd`, `col-gatewayd`, `col-swarmd`, `col-meshd`, `col-adversaryd`) mapped with canonical aliases and dedicated IPC endpoints.
+- [x] **Strict Adjacency Socket Map & `HTTP 405` Guardrails:** Point-to-point sockets $L_{N-1} \leftrightarrow L_N \leftrightarrow L_{N+1}$ strictly enforced; `POST /api/telemetry`, `POST /api/v1/l4/.../step`, and mutating `/api/v1/l{1,2,3,4,5,7}/*` HTTP writes fail closed with `HTTP 405 Method Not Allowed`.
 - [x] **Zero Direct `l4_l7.sock`:** Sockets between Layer 4 and Layer 7 prohibited; AppArmor and kernel aborts active.
 - [x] **Intent U-Turn & Semantic Diff Decompiler Enforced:** Downstream ($L6 \to L5 \to L4$), Upward Yield ($L4 \to L5 \to L6 \to L7$), and Semantic Diff Decompilation ($L4 \to L5 \to L6$) validated.
-- [x] **Five-Part Layer 6 Lens Developer Contract & Constellation of 6 Lenses:** `AppCapabilityManifestV1`, VLAN 30 `#pair_token` `did:peer` session, JSON-LD `@frame` + `/ws/v1` deltas, declarative SHACL fixed-point SI schema + edge unit localization functor, and Two-Phase `Draft -> Deterministic Read-Back -> Hardware Sign` + Domain B CRDT outbox verified across `/api/l6/v1/{pantry,workshop,bakery,scenario-zero,envelope}` and `L7 Carapace Wrapper`.
-- [x] **Zero-Float Fixed-Point SI Wire Invariant (`CCI-4`):** Zero IEEE-754 `float`/`double` fields or JSON `"type": "number"` across all UHAI and L2–L7 daemon contracts (`uJ`, `mW`, `mK`, `mg`, `mL`, `mm`, `bp`, `cB`, `ms`, `cents`).
-- [x] **SBR-5 Outward-Only Oasis & Hardware Root Separation:** Physical `0x02` telemetry stays in `col-telemetryd -> col-gatewayd -> L6 Lenses`; Oasis emits strictly `0x01` SITL packets (zero 60 Hz physical SCADA loopback into Oasis).
-- [x] **25 Canonical Scenarios Indexed (`Waves A–F`):** All 25 scenarios (`SCN-ZERO-SOFTWARE` through `SCN-OMEGA-DECOUPLE`, aligned with `docs/03_SCENARIOS.md`) mapped across Waves A–F and specialized lenses.
-- [x] **Cooperative Carapace & Non-Speculative Framing:** Zero legacy coercive or 60 Hz SCADA feedback metaphors; speculative orderbooks retired in favor of zero-surveillance cohort demand and mutual-aid matching.
-- [x] **Universal 6-Layer Navigation Dock:** Fixed dock `[ L2: HW ] [ L3: LEDGER ] [ L4: EXEC ] [ L5: GOV ] [ L6: INTENT ] [ L7: PROXY ]` (and cross-lens quick switcher) pinned across Starter Slate and specialized views.
+- [x] **Five-Part Layer 6 Lens Developer Contract & Vanilla WebComponent Budget:** `AppCapabilityManifestV1`, VLAN 30 `#pair_token` `did:peer` session, JSON-LD `@frame` (`@vocab: null`, closed-world) + `/ws/v1` deltas, declarative SHACL fixed-point SI schema + edge unit normalizers, Two-Phase `Draft -> Deterministic Read-Back -> Hardware Sign` + Domain B CRDT outbox, and 8+ Vanilla HTML5 WebComponents (`<= 256 MiB` heap / `<= 512 MiB` E-Ink RSS; Beacon demotion `<= 64 MiB`) verified across `/l6/*` and `/api/l6/v1/*`.
+- [x] **Zero-Float Fixed-Point SI Wire Invariant (`CCI-4`):** Zero IEEE-754 `float`/`double` fields or non-integer floating-point JSON numeric types across all UHAI, `collective::v51`, and L2–L7 daemon contracts (**17 canonical QUDT SI codes:** `uJ`, `mW`, `mV`, `mK`, `mg`, `mL`, `um`, `mm`, `cm3`, `bp`, `cB`, `ms`, `cents`, `mpH`, `ppm`, `ug_m3`, `ug_rms`; canonical acoustic `1 cB = 0.1 dBA`).
+- [x] **`SBR-5` Outward-Only Oasis & Hardware Root Separation:** Physical `0x02` telemetry stays in `col-telemetryd -> col-gatewayd -> L6 Lenses`; Oasis (`0x01`) emits strictly outward SITL packets (zero 60 Hz physical SCADA loopback into Oasis), including for the 10,000-Tick Headless Oasis Canary Runner.
+- [x] **25 Canonical Scenarios Indexed (`Waves A–F` + Wave A/B `v3.3`):** All 25 scenarios (`SCN-ZERO-SOFTWARE` through `SCN-OMEGA-DECOUPLE`, aligned with `docs/03_SCENARIOS.md v3.3`) mapped across Waves A–F and specialized lenses.
+- [x] **Cooperative Carapace & Non-Speculative Framing:** Zero legacy coercive or 60 Hz SCADA feedback metaphors; speculative orderbooks retired in favor of zero-surveillance cohort demand, zero-medicalization `UNCLAIM_GUILT_FREE` stigmergy, and `R0_GUEST` Sanctuary paths (`Ticket` + `Pass`).
+- [x] **Universal 6-Layer Navigation Dock:** Fixed dock `[ L2: HW ] [ L3: LEDGER ] [ L4: EXEC ] [ L5: GOV ] [ L6: INTENT ] [ L7: PROXY ]` (and cross-lens switcher `[HOME][LIFECYCLE][ONTOLOGY][WORKSHOP][MOBILITY][EXIT]`) verified across Starter Slate and specialized lenses.
 - [x] **Layer 4 Read-Only:** Layer 4 wireframe (Wireframe 5) is 100% read-only diagnostics with ZERO approval buttons.
 - [x] **Dedicated Layer 5 & Layer 7 Screens:** Wireframe 5B (`V_i(t) = 1 + R_i(t)`, Upward Yield Approvals, Trust Rings, Treaty Signing) and Wireframe 7 (`L7 Carapace`, BOM cash reserve, DES Radar, Decoupling Meters) verified.
-- [x] **All 12 ASCII Wireframes Formatted (`Wireframes 1–11 + Wireframe 5B`):** Exact 83-character column width (`len(line) == 83`) across Starter Reference Slate and the 4 Specialized Lens screens (*The Pantry*, *The Workshop*, *The Enveloping Node Hypervisor*, *Scenario Zero Forge Studio*).
-- [x] **Memory-Aligned C++20 Structs & Lens JSON Schemas:** Fixed-point `UpwardYieldPacket` (456B), `GovernanceResolutionPacket` (416B), `TreatyRatificationPayload`, `NodeMemberVoiceStateV50`, `EnvelopingBoundaryLeaseV50`, `LegacyProxyStatusPayload` (96B), `ExternalActuationCommand` (288B), and all 6 canonical `schema_lens_*.json` schemas defined.
-- [x] **Native Test Suites & Sprint 15–18 Targets:** All **19 live Catch2 CTest targets** defined in `core/1_simulation/src/CMakeLists.txt` (`UhaiRingBufferTests`, `BoundaryMathTests`, `AirgapFilterTests`, `ConstructionCaloricBurnTests`, `AdversaryDesTests`, `CameraSsboTests`, `Sprint6AdversarialTests`, `AvatarVitalsTests`, `HomeostasisLoopTests`, `TemporalFlowMeshTests`, `Sprint9AdversarialConcurrencyTests`, `ColGatewaydTests`, `ArcballAndDesignatorTests`, `TimeWarpAndThrottlingTests`, `ChillLoopHomeostasisTests`, `MigrationWavesTests`, `PathfindingHaulingAndKitchenTests`, `ScenarioZeroAndBlueprintRealignmentTests`, `ModularEngineAndNativeStackTests`) indexed alongside the **15 Sprint 15–18 Horizon Catch2 targets** scheduled in `PRODUCT_BACKLOG_V7.md` §6.1.
+- [x] **All 16 ASCII Wireframes Formatted (`Wireframes 1–15 + Wireframe 5B`):** Exact 83-character column width (`len(line) == 83`) across Starter Reference Slate, Specialized Lens screens (`8–11`), and Wave A/B `v3.3` screens (`12–15`).
+- [x] **Memory-Aligned C++20 Structs & Lens JSON Schemas:** Fixed-point `UpwardYieldPacket` (456B), `GovernanceResolutionPacket` (416B), `TreatyRatificationPayload`, `NodeMemberVoiceStateV50`, `EnvelopingBoundaryLeaseV50`, `LegacyProxyStatusPayload` (96B), `ExternalActuationCommand` (288B), all **11 `collective::v51` structs** (`NodePolicyProfileV50`..`AnonymousSanctuaryTicketV50`), and all canonical `schema_lens_*.json` schemas defined with zero floating-point types.
+- [x] **Native Catch2 & Playwright Verification (`43` Total Catch2 Targets):** All **19 live Catch2 CTest targets** in `core/1_simulation/src/CMakeLists.txt` (`UhaiRingBufferTests`..`ModularEngineAndNativeStackTests`), **15 Sprint 15–18 Horizon Catch2 targets**, and **9 Wave A/B Sprint 19–21 Catch2 targets** (`AutopoieticNodeLifecycleTests`, `OntologyPipelineAndAutoQuestTests`, `AlphaDualDomainStockTests`, `AlphaRecursiveBpmnAndStepGuardTests`, `BetaTriDomainAndGtfsDiodeTests`, `ConvivialExcursionMontageTests`, `EdgeUnitNormalizer17CodesTests`, `CompanionL6ZeroApiAndDemotionTests`, `SovereignStackCompanionContractTests`) plus Playwright browser E2E (`WebGPU` + Beacon demotion + `/l6/*` + `HTTP 405`).
 
 ---
 
 ## 7. Formal Council Adoption Statement
 
-This specification (`SPEC-COMPANION-APP-V3.0`) represents the authoritative Horizon V3.0 upgrade of Layer 6 and the Companion Application Architecture. All 9-daemon interfaces, fixed-point SI wire contracts, `SBR-5` airgap boundaries, Five-Part Lens Developer Contract definitions, 6 Specialized Application Lenses, Cadastral Slate Starter Reference Lens specifications, and 12 verified 83-column wireframes are ratified for Sovereign Stack and Oasis engineering execution.
+This specification (`SPEC-COMPANION-APP-V3.1`, incorporating **`AMEND-WAVES-AB-V3.3`**) represents the authoritative Horizon V3.1 upgrade of Layer 6 and the Companion Application Architecture. All 9-daemon interfaces, fixed-point SI wire contracts (17-code QUDT SI dictionary, canonical `1 cB = 0.1 dBA`, and 11 `collective::v51` structs), `SBR-5` outward-only `0x01` boundaries, Five-Part Lens Developer Contract definitions, 8+ Vanilla WebComponent resource budgets, all specialized & Wave A/B `/l6/*` routes, and all **16 verified 83-column wireframes (`Wireframes 1–15 + Wireframe 5B`)** are ratified for Sovereign Stack and Oasis engineering execution.
 
-**Final Council Status:** **Architecture V3.0 Ratified (`SPEC-COMPANION-APP-V3.0`)** (Date: `2026-11-22`, Unanimous Consensus, Horizon Council).
+**Final Council Status:** **Architecture V3.1 Ratified (`SPEC-COMPANION-APP-V3.1` — `AMEND-WAVES-AB-V3.3` Enacted)** (Date: `2026-11-22`, Unanimous Consensus, Horizon Council).

@@ -1,10 +1,10 @@
 # OASIS ENGINE ARCHITECTURE & TECHNICAL SPECIFICATION
-**Document ID:** `OASIS-ARCH-V5.0`  
+**Document ID:** `OASIS-ARCH-V5.2`  
 **Date:** `2026-11-22`  
-**Milestone:** Modular Phase 3B Engine, Fixed-Point SI UHAI, Enveloping Node & 3-Tier Fleet Edition  
+**Milestone:** Modular Phase 3B Engine, Fixed-Point SI UHAI, Wave A/B `v3.3` Fleet & Four Socratic Pillars of Action Edition  
 **Classification:** Authoritative Technical Systems Specification  
 **Standard:** C++20 (`-std=c++20`) / WebGPU (WGSL) / Flecs ECS / Canonical 64-Bit Fixed-Point SI UHAI IPC  
-**Status:** Horizon Council Ratified (Unanimous Consensus — V5.0)  
+**Status:** Horizon Council Ratified (`AMEND-WAVES-AB-V3.3` + `COUNCIL-SOCRATIC-PILLARS-V1` [`D-1..D-5`] Enacted — V5.2)  
 
 ---
 
@@ -13,15 +13,16 @@
 ### 1.1. Architectural Mandate & System Boundaries
 The Oasis Game Engine is the interactive visual and physical simulation vanguard (`Layer 1b`) of The Collective. It functions as both a rich, emergent client simulator and a strict outward **Software-In-The-Loop (SITL) shadow proving ground (`QUALITY_SIMULATED = 0x01`)**. Per `SBR-5` and `CCI-1`, Oasis (`Layer 1b`) is strictly an outward producer of simulated Layer 1/Layer 2 physical state and consumer of downward Layer 4 actuations—it **never** ingests live physical telemetry (`0x02`) or converts into a production SCADA controller.
 
-In the Horizon Council V5.0 update (building on Round 2/3 SoC invariants and *The Architecture of Boundless Time* Dialogues D1–D8), the architecture enforces **Strict Separation of Concerns (SoC) across Oasis (`Layer 1b`) and the 9-Daemon Sovereign Stack (Layers 1 through 7)**:
+In the Horizon Council **V5.2 (`AMEND-WAVES-AB-V3.3` + `COUNCIL-SOCRATIC-PILLARS-V1` [`D-1..D-5`])** update (extending V5.1, V5.0, Round 2/3 SoC invariants, and *The Architecture of Boundless Time* Dialogues D1–D8 across the Wave A & B `v3.3` scenario specifications), the architecture enforces **Strict Separation of Concerns (SoC) across Oasis (`Layer 1b`) and the canonical 9-Daemon Sovereign Stack (Layers 1 through 7)** under the **Unified 17-Code QUDT SI Dictionary** (`1 cB = 0.1 dBA`, zero IEEE-754 floats) and unifies Founder 01, NPC, and Animal agency under the **Four Socratic Pillars of Action Engine (`socratic_action_engine.hpp`)**:
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────────────────────────┐
 │                         OASIS CLIENT & OUTWARD-ONLY SITL SIMULATOR (Layer 1b)                    │
 │  - Modular Phase 3B C++20 Core (`OasisApplication`, `ContentRegistry`, `AffordanceSystem`)       │
 │  - WebGPU 3D DDA Compute Ray-Marcher (Dawn / emdawnwebgpu) & Flecs ECS                           │
-│  - D1: Dwarf Fortress Psychology (Bounded 64B struct, 32-slot ring buffer, fixed-point Q16.16)   │
-│  - D2: Indirect Steward Agency (1-to-5 Qualitative Feel Strip, Look/Inspect, Epistemic Privacy)   │
+│  - D1: Dwarf Fortress Psychology + Four Socratic Pillars Engine (P1 Ability->P2 Skill->P3 Will   │
+│        ->P4 Judgment, 72B AgentMonotonyRing, 32-slot EpisodicMemoryRing, 0 floats, client-RAM)   │
+│  - D2: Indirect Steward Agency (Gentle Autonomy +2k Nudge, 1-to-5 Feel Strip, Look/Inspect)      │
 │  - D3: Cooperative Infrastructure Reclamation & Salvage Bridging (Lot 402, Suburban, Bioregional)  │
 │  - D4: Stochastic Boundary Interface, Matter-Phase Hauling & 3-Tier Hardware Fleet Physics       │
 └─────────────────────────────────┬──────────────────────────────▲─────────────────────────────────┘
@@ -53,12 +54,12 @@ In the Horizon Council V5.0 update (building on Round 2/3 SoC invariants and *Th
 
 ### 1.2. The Anti-Bleed Invariants (`SBR-1`..`SBR-5` & `CCI-1`..`CCI-6`)
 To prevent monolithic coupling, the Oasis codebase enforces the following architectural boundaries:
-1. **Zero Embedded Daemons (`SBR-1`):** Oasis never embeds, compiles, or statically links any of the 9 Sovereign Stack POSIX daemons (`col-telemetryd`, `col-meshd`, `col-storaged`, `col-swarmd`, `col-execd`, `col-kmsd`, `col-commonsd`, `col-gatewayd`, `col-adversaryd`).
+1. **Zero Embedded Daemons (`SBR-1`) & Canonical 9-Daemon Mapping:** Oasis never embeds, compiles, or statically links any of the 9 Sovereign Stack POSIX daemons (`col-telemetryd`, `col-meshd`, `col-storaged`, `col-swarmd`, `col-execd`, `col-kmsd`, `col-commonsd`, `col-gatewayd`, `col-adversaryd`). Conceptual role aliases in Wave A/B scenario workflows map strictly onto these 9 binaries with zero extra daemons: `col-orchestratord` $\to$ `col-execd`; `col-councild` $\to$ `col-kmsd`; `col-hypervisord` $\to$ `col-kmsd` + `col-telemetryd`; `col-librariand`/`col-ledgerd` $\to$ `col-storaged` + `col-swarmd`; `col-plcd` $\to$ `col-telemetryd`; and `col-oasisd` $\to$ `OasisApplication Layer 1b` (`0x01` SITL canary only).
 2. **Zero In-Engine Cryptographic Keys:** Oasis never touches raw Ed25519, FROST, or BBS+ private keys. Private keys reside exclusively in `col-kmsd` (Layer 5) with `mlockall()` memory protection or hardware secure elements (`ATECC608A` / Web Crypto). Oasis holds only an opaque 32-byte `founder_did_handle`.
 3. **Zero Custom P2P Networking:** Oasis contains zero libp2p, zero WebRTC sockets, zero LoRa packet decoders, and zero custom P2P networking code. All multiplayer and peer-cluster transport routes through Layer 2 (`col-meshd`) and Layer 3 (`col-storaged` + `col-swarmd`).
-4. **Zero In-Engine BPMN XML Parsers:** Oasis emits compact fixed-point binary `SpatialIntentPayload` structs (`spatial_origin_mm[3]`, `spatial_extents_mm[3]`); Layer 4 (`col-execd`) compiles BPMN 2.0 schemas, evaluates the 3-Tier Hardware Adaptation Cascade, and returns executable `WorkToken` packets while remaining strictly blind and keyless (`ClaimHandle`s only, zero `l4_l7.sock`).
-5. **Zero In-Engine Fiat Accounting:** Oasis simulates physical exergy (`uJ`, `mW`, `mK`, `mg`, `mL`, `mm`, `cB`); Layer 7 (`col-adversaryd`) models cooperative legal carapaces, good-faith DES regulatory shocks, utility tariffs, and hardware tribute friction, while `SharedStackRuntime` + `col-gatewayd` track the Lot 402 `$20,000.00` (`2,000,000 cents`) reserve and Green Amazon procurement carapace.
-6. **Outward-Only SITL Producer & Zero-Float IPC (`SBR-2`..`SBR-5`):** Oasis (`Layer 1b`) is strictly an outward producer of `QUALITY_SIMULATED (0x01)` telemetry and never ingests live `0x02` physical telemetry. All UHAI ring buffers and L2–L7 daemon structs use canonical fixed-point SI integers with zero IEEE-754 `float`/`double` fields.
+4. **Zero In-Engine BPMN XML / `STEP` Parsers:** Oasis emits compact fixed-point binary `SpatialIntentPayload` structs (`spatial_origin_mm[3]`, `spatial_extents_mm[3]`); compilation into BPMN 2.0 schemas, bounded-depth (`<= 8`) recursive multi-modal DAG resolution, `STEP` B-Rep CAD/CAM generation, and 3-Tier Hardware Cascade evaluation occur strictly inside `col-execd` using 64-bit fixed-point SI integers (zero IEEE-754 floats in UHAI or L2–L7 daemons).
+5. **Zero In-Engine Fiat Accounting:** Oasis simulates physical exergy (`uJ`, `mW`, `mK`, `mg`, `mL`, `um`, `mm`, `cm3`, `bp`, `cB`, `ms`, `cents`, `mpH`, `ppm`, `ug_m3`, `ug_rms` — the Unified 17-Code QUDT SI Dictionary, locking canonical `1 cB = 0.1 dBA`); Layer 7 (`col-adversaryd`) models cooperative legal carapaces, good-faith DES regulatory shocks, utility tariffs, and hardware tribute friction, while `SharedStackRuntime` + `col-gatewayd` track the Lot 402 `$20,000.00` (`2,000,000 cents`) reserve and Green Amazon procurement carapace.
+6. **Outward-Only SITL Producer & Zero-Float IPC (`SBR-2`..`SBR-5`):** Oasis (`Layer 1b`) is strictly an outward producer of `QUALITY_SIMULATED (0x01)` telemetry and never ingests live `0x02` physical telemetry. All UHAI ring buffers (`TOTAL_SHM_SIZE == 65,728`, `TOTAL_SPATIAL_INTENT_SHM_SIZE == 327,872`) and L2–L7 daemon structs use canonical fixed-point SI integers with zero IEEE-754 `float`/`double` fields.
 
 ---
 
@@ -391,6 +392,7 @@ Oasis has evolved beyond an early monolithic `main.cpp` prototype into a strictl
 | **Application Orchestrator**<br>`core/1_simulation/src/engine/app/oasis_application.hpp` | `OasisApplication`, `OasisAppConfig`, `EntitySpatialMetaComponent`, `ActiveStewardTask` (`TaskStage`: `IDLE`, `WALK_TO_FETCH_TOOL`, `WALK_TO_STATION`, `PERFORM_WORK`, `WALK_TO_PARK_TOOL`), `PastureHenAgent` (96B trophic pest-suppression flock), `StaticJsonMapProvider` (`suburban_lot_402.json`), `ProceduralSuburbanEarthworksGenerator` (`map_provider.hpp`). | 8-byte aligned member ordering (`sizeof % 8 == 0` across native 64-bit & `wasm32`). Coordinates `SimulationClock` (`WarpSpeed`), `WorldGrid`, `WebGpuRenderer`, and outward `UhaiTelemetryChannel`. |
 | **Data-Driven Content Registry**<br>`core/1_simulation/src/engine/content/content_registry.hpp`<br>`core/1_simulation/data/content/core_catalog.json` | `ContentRegistry` loads `core_catalog.json` (and `SeedHomesteadCoreCatalog` for WASM parity): **28 `ItemDef`** items (`MatterPhase`: `DISCRETE_SOLID`, `GRANULAR_PARTICULATE`, `LIQUID`), **7 `HaulingToolDef`** tools (`HaulingToolClass`), **31 `EntityArchetypeDef`** archetypes (26 primary stations/world objects—including `arch.sovereign_node_rack`, `arch.homelab_cad_workstation`, `arch.warm_shower_stall`, `arch.woodshop_joinery_workbench`, `arch.refrigerator_larder`, `arch.induction_hearth_stove`, `arch.raised_garden_bed`—plus 5 hauling-tool archetypes), **31 `AffordanceDef`** affordances, and **10 `ThoughtRuleDef`** rules. | Zero hardcoded world coordinates in context menus (`context_menu.js`). Every archetype declares `capabilities_provided`, `compatible_l2_schemas`, `inspect_properties`, and `affordances`. |
 | **Diegetic Affordance & Privacy System**<br>`core/1_simulation/src/engine/ecs/affordance_system.hpp` | `InventoryComponent`, `PropertyBagComponent`, `AgentCapabilitiesComponent`, `QueryEntityAffordances()`. Always prepends universal `affordance.look` (instant glance) and `affordance.inspect` (30 sim-s walk-and-observe) ahead of capability- and hauling-filtered station actions. | Enforces the **Epistemic Privacy Law** (`web/js/hud_feel.js`): exposes a 1-to-5 Qualitative Biological Feel Strip (`Hunger`, `Energy`, `Focus`, `Mood`, `Social`) and hides raw numeric `kcal`/chemistry until `l2_biometric_installed` or L2 probes come online. |
+| **Four Socratic Pillars AI & Agency Engine (`V5.2`)**<br>`core/1_simulation/src/engine/ai/socratic_action_engine.hpp`<br>`core/1_simulation/src/engine/ai/utility_autonomy.hpp` | `ResolveSocraticAction()`, `ShouldIncrementHomesteadDrudgeryCounter()`, `SocraticPillarVector` (`16B`), `SocraticPersonalityWeights` (`24B`), `SocraticActionContext` (`48B`), `ActionOverrideConsequence` (`32B`), `SocraticResolutionOutcome` (`64B`), `AgentMonotonyRing` (`72B`), `UtilityAutonomySystem` (`AgentDrivesComponent` `32B`, `AutonomyStateComponent` `48B`, `NextDeterministicU64()`). | Pure integer fixed-point SI (`0..10,000 bp`, **0 struct floats**, `SplitMix64`); enforces $0 = P(A=0) < P(\text{partial } A) < P(\neg K) < P(\neg W) < P(\neg J) < 10{,}000\,\mathrm{bp}$ plus gentle `+2,000 bp` autonomy (`D-2`) and `D-1..D-5` locking; isolated 100% inside `Layer 1b` RAM (`SBR-3`/`SBR-5`, zero UHAI emission; `PastureHenAgent` `96B` preserved). |
 | **Parameterized Agronomy & Epistemic Curve**<br>`core/1_simulation/src/engine/domains/crop_cultivar.hpp` | `CultivarPhysicsSpec` (64B exact) for 4 Fabaceae varieties (`chrono_virtual_pea`, `little_marvel_pea`, `alderman_telephone_pea`, `kentucky_wonder_bean`); `StepCultivarSoilPhysics()`; `CropPhenologyStage`; `AgronomySkillTier` (`NOVICE` $\pm 28\%$ / `2,800 bp` masking `NUTRIENT_DEFICIENCY` & `SOIL_INSULATION_FLOW`, `EXPERIENCED` $\pm 9\%$ / `900 bp`, `L2_AUTOMATED` $\pm 1.5\%$ / `150 bp`); 7 `GardenIssueCode` stressors (incl. `OVERWATERED_ROOT_ROT`); `SoilColorObservation`; 4 `HarvestOutcomeTier` bands. | Pure integer fixed-point SI (`mk`, `bp`, `ppm`, `ml`, `mm`, `sim_s`). Demonstrates Dialogue 8 **Tier 1 SI Parameter Scaling** across heterogeneous cultivars and diagnostic uncertainty tiers. |
 | **Soil Physics & Biochar Thermodynamics**<br>`core/1_simulation/src/engine/domains/soil_physics.hpp` | `SoilCellRegisters` (40B exact), `StepSoilPhysics()`, `ComputeSoilFieldCapacityBp()` (`2,500 bp` degraded mineral soil $\to$ `4,800 bp` Terra Preta biochar), `ComputeSoilThermalTauSeconds()`, `AmendSoilWithBiochar()`, `AmendSoilWithCompost()`. | `kSoilRootZoneVolumeMl = 250,000 ml`, `moisture_vwc_bp`, `soil_temp_mk`, `organic_carbon_bp`, `ph_centi`, with deterministic sub-tick remainder accumulators (`growth_sub_accum`, `nitrogen_sub_accum`, `moisture_sub_accum`). |
 | **Thermal Vessel & Bigelow Lethality**<br>`core/1_simulation/src/engine/domains/thermal_vessel.hpp` | `ThermalVesselRegisters` (32B exact), `ComputeBigelowLethalityRateMsPerSec()` ($z = 5{,}000\,\mathrm{mK}$ above `kBigelowPasteurizationTempMk = 347,150 mK` [$74.0^\circ\mathrm{C}$]), `StepThermalVesselSubchunk()`, closed vs. open lid thermal conductance (`900` vs. `2,600 mW/K`), boiling clamp (`373,150 mK`). | Pure integer thermodynamics (`kWaterSpecificHeatMjPerMlK = 4184 mJ/(ml·K)`). Backs *The Bakery/Hearth* Bigelow $F_0$ safety invariants (`PasteurizationComplete` gate). |
@@ -559,8 +561,8 @@ Communication between Oasis (`Layer 1b`, outward-only `QUALITY_SIMULATED = 0x01`
 └─────────────────────────────────────────────────────────────────────────────────────────────────┘
 ```
 
-### 5.2. Native Lock-Free SPSC Shared Memory Ring Buffer (`uhai_ring_buffer.hpp` V5.0 Fixed-Point SI)
-All remaining IEEE-754 `float` and `double` fields in `core/1_simulation/src/uhai/uhai_ring_buffer.hpp` (`TelemetrySample`, `SpatialIntentPayload`, `FlowContract`, `L4ExecutionTelemetry`, `MigrationWaveArrivalEvent`, `TrustRingPromotionEvent`) are replaced by canonical 64-bit / 32-bit fixed-point SI integers (`uJ`, `mW`, `mK`, `cB`, `ms`, `mm`, `bp`, `mhz`, `cents`), enforcing `SBR-2` (no render frame concepts in stack rings), `SBR-3` (no game-entity psychology leaks into L2–L7), and exact cache-line slot sizes (`TOTAL_SHM_SIZE == 65,728`, `TOTAL_SPATIAL_INTENT_SHM_SIZE == 327,872`):
+### 5.2. Native Lock-Free SPSC Shared Memory Ring Buffer (`uhai_ring_buffer.hpp` V5.2 Fixed-Point SI)
+All IEEE-754 `float` and `double` fields specified out of `core/1_simulation/src/uhai/uhai_ring_buffer.hpp` (`TelemetrySample`, `SpatialIntentPayload`, `FlowContract`, `L4ExecutionTelemetry`, `MigrationWaveArrivalEvent`, `TrustRingPromotionEvent`) use canonical 64-bit / 32-bit fixed-point SI integers (`uJ`, `mW`, `mK`, `cB`, `ms`, `mm`, `bp`, `mhz`, `cents`), enforcing `SBR-2` (no render frame concepts in stack rings), `SBR-3` (no game-entity psychology leaks into L2–L7), and **bit-exact immutable cache-line slot sizes**: `TOTAL_SHM_SIZE == 65,728` (`TelemetrySlot == 64B`, `FlowContractSlot == 64B`), `TOTAL_SPATIAL_INTENT_SHM_SIZE == 327,872` (`SpatialIntentSlot == 320B`), and `ActuatorSlot == 128B` (accommodating `ActuatorCommand <= 96B`, bridging `80B` wire layout and `SOVEREIGN_STACK_BACKLOG.md` `96B` projection). Note: any residual legacy `float` fields in the checked-in `core/1_simulation/src/uhai/uhai_ring_buffer.hpp` (`TelemetrySample` 32B at `:55` and `MigrationWaveArrivalEvent` at `:332–334`) are queued for final removal under Stack Sprint 19 (`SS-EP13-001` / `SS-EP15-002`); all 11 Wave A/B `v3.3` structs (§5.4b) cross exclusively via `SharedStackRuntime` IPC and L4–L6 UDS frames without increasing UHAI ring sizes. Furthermore, all **Four Socratic Pillars of Action (`V5.2` §8.7)** cognitive fields (`SocraticPillarVector`, `will_bp`, `judgment_bp`, `SocraticPersonalityWeights`, `AgentMonotonyRing`, `EpisodicMemoryRing`, `#hud-steward-thought`) remain **strictly local to Layer 1b client simulation RAM** (`SBR-3` / `SBR-5`) and are **never** serialized onto UHAI ring slots or persisted into L2–L7 daemons (aside from opt-in anonymized node `ergonomic_drop_counter >= 3` triggers to Sigma's `DrudgeryAutomationQuestIntent` at `0 bp` penalty):
 
 ```cpp
 namespace oasis::uhai {
@@ -827,6 +829,241 @@ To guarantee 100% deterministic parity between the native 9-daemon cluster and b
 * **Three-Role Dynamic BPMN Child-Workflow Spawning (`EvaluateBpmnTokensAndDependencies()`):** Approving an L5 decision spawns only `WorkflowRole::PRIMARY_PRODUCTION`; missing cross-node physical assets (`raised_bed_frames_built_ == 0`), missing BOM stock (`pea_seed_packets_`, `compost_amendment_bags_`), or diagnosed stressors (`diagnosed_issue_code != 0`) dynamically spawn and retire `WorkflowRole::INPUT_SOURCING` and `WorkflowRole::ISSUE_REMEDIATION` child workflows.
 * **Lot 402 Reserve & Autonomous 12h Grocery Drain (`StepDailyStewardLivingAndL7Bills()`):** Models `BANK-LOT402-CHECKING` starting at `$20,000.00` (`2,000,000 cents`), `$220.00/mo` (`22,000 cents`) baseline legacy utility/tax bills, and 12-hour (`43,200 sim-s`) household meals (`pantry_grocery_meals_` auto-ordering `$36.00` Green Amazon 6-meal packs and tracking `dietary_variety_score_bp_` until local Commons workflows replace L7 bills).
 * **V5.0 Boundless-Time Runtime Extensions:** Hosts `L6PantryInventorySlot`, `L6AnonymousDemandLease` (`AnonymousAppetiteLeaseV50`), `L6WorkshopAssetRecord`, `EnvelopingNodeHypervisor` + `EnvelopeBoundaryLease`, `HardwareFleetTier`, `EvaluateBpmnHardwareCascadeV50()`, and `ComputeMemberVotingWeightBp()` (§8).
+* **V5.1 Wave A/B (`v3.3`) `collective::v51` IPC Extensions:** Routes all 11 structs defined in §5.4b (`NodePolicyProfileV50`, `NodeFitnessVectorV50`, `TombstoneAndSuccessorManifestV50`, `OntologyLifecycleRecordV50`, `MaterialStockLotV50`, `VisualArtifactBundleV50`, `RecursiveCompositeNodeV50`, `CargoManifestLotV50`, `AutonomousRoamLeaseV50`, `ConvivialExcursionMontageV50`, `AnonymousSanctuaryTicketV50` / aliases) strictly over `SharedStackRuntime` IPC / `AF_UNIX` L4–L6 control-plane frames and `GovernanceResolutionPacket` / `UpwardYieldPacket` references, leaving UHAI SPSC shared-memory slot bounds untouched.
+
+### 5.4b. Canonical Wave A & B (`v3.3`) Fixed-Point SI C++20 Structs (`namespace collective::v51`)
+All Wave A & B `v3.3` structs compile cleanly under `clang++ -std=c++20 -Wall -Wextra -Wpadded -Werror` with `alignas(8)`, `#pragma pack(push, 8)`, `std::is_trivially_copyable_v`, canonical `1 cB = 0.1 dBA` internal units, and **zero IEEE-754 `float`/`double` fields**:
+
+```cpp
+#pragma once
+#include <cstdint>
+#include <type_traits>
+
+namespace collective::v51 {
+
+#pragma pack(push, 8)
+
+// 1. Universal Parameterizable Policy Profile (Waves A-F Reusable) — 80 Bytes
+struct alignas(8) NodePolicyProfileV50 {
+    uint32_t scenario_domain_id{0};           // Scenario enum (0=Zero..5=Beta, 6..24=Waves C-F)
+    uint32_t min_fitness_floor_bp{7000};      // 7000 Zero, 7500 Tau, 8000 Sigma/Gamma/Alpha/Beta
+    uint32_t evolution_pareto_quorum_bp{5001};// >5000 bp Pareto (6667 in Alpha)
+    uint32_t evolution_tradeoff_quorum_bp{6667}; // >=6667 bp sacrificial D_t cut
+    uint32_t decommission_voice_quorum_bp{8000}; // 8000 bp Wave A+Gamma; 7500 bp Alpha+Beta
+    uint32_t decommission_headcount_quorum_bp{7500}; // 7500 bp B=1 headcount (Wave A); 0 if not req.
+    uint32_t ontology_ratify_quorum_bp{6667}; // 6667 bp standard; 5500 bp Alpha (+72h Np veto)
+    uint32_t ethical_veto_window_s{0};        // 259200 s (72h) in Alpha N_p veto window
+    uint32_t recall_window_days{0};           // 30 days in Alpha decommission
+    uint32_t r0_sanctuary_reserve_bp{500};    // 500 Tau, 1000 Gamma, 1500 Alpha/Beta
+    uint32_t max_steward_concentration_bp{4000}; // <=2500 target; 4000 hard Anti-Martyrdom cap
+    uint32_t min_cross_trained_stewards_k{3}; // Minimum k >= 3 cross-trained stewards
+    uint32_t max_weekly_steward_time_ms{54000000}; // 15.00 h/wk in milliseconds
+    uint32_t max_weekly_steward_hours_bp{150000};  // 15.00 h/wk in basis-point hours
+    uint32_t pillar_weights_bp[5]{0};         // Sum strictly == 10000 bp
+    uint32_t hard_locked_pillar_mask{0};      // Bitmask of F_i == 10000 bp invariants (Tau/Gamma)
+};
+static_assert(sizeof(NodePolicyProfileV50) == 80, "NodePolicyProfileV50 must be 80 bytes.");
+static_assert(alignof(NodePolicyProfileV50) == 8 && std::is_trivially_copyable_v<NodePolicyProfileV50>);
+
+// 2. Universal 5-Pillar Node Evolution Fitness & 10,000-Tick Canary Vector — 128 Bytes
+struct alignas(8) NodeFitnessVectorV50 {
+    int64_t  hlc_epoch_ms{0};
+    uint32_t scenario_domain_id{0};
+    uint32_t scale_stewards_ns{0};
+    uint32_t cohort_participants_np{0};
+    uint32_t prior_l7_dependency_bp{10000};
+    uint32_t projected_l7_dependency_bp{10000};
+    uint32_t constitutional_floor_bp{7000};
+    uint32_t pillar_scores_bp[5]{0};
+    uint32_t pillar_weights_bp[5]{0};         // Sum == 10000 bp
+    uint32_t baseline_fitness_bp{0};
+    uint32_t projected_fitness_bp{0};
+    uint32_t canary_ticks_executed{0};        // Must be >= 10000 ticks before ratification
+    uint32_t required_quorum_bp{5001};        // 5001 Pareto vs >=6667 D_t sacrificial cut
+    uint32_t hard_gate_bitmask{0};            // Bit0=SigmaPacing, Bit1=SoilMaturity, Bit2=90dLarder, Bit3=HardPillar
+    uint32_t reserved{0};
+    uint8_t  canary_pass_sha256[32]{0};
+};
+static_assert(sizeof(NodeFitnessVectorV50) == 128, "NodeFitnessVectorV50 must be 128 bytes.");
+static_assert(alignof(NodeFitnessVectorV50) == 8 && std::is_trivially_copyable_v<NodeFitnessVectorV50>);
+
+// 3. Universal 6-Gate Clean Decommission & Cellular Merger Tombstone — 192 Bytes
+struct alignas(8) TombstoneAndSuccessorManifestV50 {
+    uint8_t  decommissioned_node_did_hash[32]{0};
+    uint8_t  successor_node_did_hash[32]{0};
+    uint8_t  final_merkle_root_cid[32]{0};
+    uint8_t  frost_threshold_signature[64]{0};
+    uint64_t l7_teardown_phi_t_cents{0};      // Gate 5 requires == 0 cents ($0.00/mo)
+    uint64_t hlc_epoch_ms{0};
+    uint32_t kms_zeroization_deadline_ms{100};// Gate 6 SLA strictly <= 100 ms
+    uint16_t six_gate_bitmask{0};             // Bits 0..5=Gates 1..6; Bit6=coverCropLivingSoilSealed; Bit7=zeroRoster/Somatic
+    uint8_t  decommission_mode{0};            // 0=GRACEFUL_DORMANT_ARCHIVAL, 1=CELLULAR_NODE_MERGER, 2=EMERGENCY_HOSTILE_ZEROIZATION
+    uint8_t  archival_replication_count{0};   // Gate 2/3 requires r >= 3 Alexandria peers
+    uint32_t final_headcount_ns{0};
+    uint32_t ratified_voice_quorum_bp{0};
+};
+static_assert(sizeof(TombstoneAndSuccessorManifestV50) == 192, "TombstoneAndSuccessorManifestV50 must be 192 bytes.");
+static_assert(alignof(TombstoneAndSuccessorManifestV50) == 8 && std::is_trivially_copyable_v<TombstoneAndSuccessorManifestV50>);
+
+// 4. Universal 6-Stage Ontology Lifecycle & Sigma Drudgery Auto-Quest Record — 144 Bytes
+struct alignas(8) OntologyLifecycleRecordV50 {
+    uint8_t  ontology_cid[32]{0};             // Content-addressed RDFC-1.0 Context_CID
+    uint8_t  parent_ontology_cid[32]{0};      // Prior version for Stage 6 @context aliasing
+    uint8_t  linked_quest_cid[32]{0};         // Auto-compiled DrudgeryAutomationQuestIntent CID
+    int64_t  hlc_stage_entered_ms{0};
+    int64_t  observed_mtbf_s{0};              // Stage 6 empirical reliability in seconds
+    int64_t  unit_thermodynamic_cost_uj{0};   // Stage 6 empirical collective:thermodynamicProof
+    uint32_t lifecycle_stage{1};              // Stages 1..6
+    uint32_t scenario_domain_id{0};
+    uint32_t canary_ticks_verified{0};        // Stage 3 requires >= 10000 ticks
+    uint32_t ratification_voice_bp{0};        // Stage 4 quorum
+    uint16_t ergonomic_drop_counter{0};       // >= 3 UNCLAIM_GUILT_FREE drops triggers DrudgeryAutomationQuestIntent
+    uint8_t  vocab_null_verified{0};          // @vocab: null closed-world SHACL verified
+    uint8_t  icd_dsm_absent_verified{0};      // Zero ICD/DSM pathologizing in tau/a11y/sigma
+    uint8_t  iota_rho_privacy_attested{0};    // Cross-guild privacy sign-off
+    uint8_t  dormant_equilibrium_flag{0};     // Stage 5 "TeX Asymptote" dormant state
+    uint8_t  non_breaking_alias_active{0};    // Stage 6 @context alias preserved
+    uint8_t  reserved{0};
+};
+static_assert(sizeof(OntologyLifecycleRecordV50) == 144, "OntologyLifecycleRecordV50 must be 144 bytes.");
+static_assert(alignof(OntologyLifecycleRecordV50) == 8 && std::is_trivially_copyable_v<OntologyLifecycleRecordV50>);
+
+// 5. Wave B Alpha/Beta 4-Tier Material Stock Maturity & Volumetric Lot — 128 Bytes
+struct alignas(8) MaterialStockLotV50 {
+    uint8_t  lot_cid[32]{0};
+    uint8_t  remnant_lot_cid[32]{0};          // Auto-cataloged Salvage Crib offcut CID
+    int64_t  consumed_mass_mg{0};
+    int64_t  remnant_offcut_mass_mg{0};
+    int64_t  linear_consumed_um{0};
+    int64_t  storage_volume_cm3{0};
+    int64_t  transport_mass_mg{0};
+    uint32_t bounding_box_um[3]{0};           // X, Y, Z dimensions in micrometers
+    uint32_t humidity_ceiling_rh_bp{6500};    // Relative humidity limit in bp
+    uint32_t thermal_ceiling_mk{318150};      // Thermal ceiling in millikelvin
+    uint8_t  maturity_state{0};               // 0=RAW_FEEDSTOCK, 1=DEVELOPED_INTERMEDIATE, 2=COMPOSITE_SUBASSEMBLY, 3=FINISHED_DURABLE_ARTIFACT
+    uint8_t  transit_container_class{0};      // 0=ISO_600X400_EURO_TOTE, 1=GN_1_1_CRATE, 2=OVERSIZE_RACK
+    uint8_t  rack_slot_class{0};
+    uint8_t  precut_short_circuit_eligible{0};// 1 if pre-cut blank bypasses rough sawing/planing
+};
+static_assert(sizeof(MaterialStockLotV50) == 128, "MaterialStockLotV50 must be 128 bytes.");
+static_assert(alignof(MaterialStockLotV50) == 8 && std::is_trivially_copyable_v<MaterialStockLotV50>);
+
+// 6. Diegetic Visual Artifact Projection Bundle (Oasis L1b & Workshop Lens) — 144 Bytes
+struct alignas(8) VisualArtifactBundleV50 {
+    uint8_t  gltf_exploded_view_cid[32]{0};   // Quantized 3D workbench hologram
+    uint8_t  step_cad_geometry_cid[32]{0};    // Exact B-Rep CAD (never loaded inside Oasis L1b)
+    uint8_t  svg_nesting_layout_cid[32]{0};   // 2D sheet/timber nesting optimization
+    uint8_t  e_ink_assembly_card_cid[32]{0};  // 4.2-inch 1-bit bistable E-Ink station manual
+    int64_t  rdfc_canonical_hlc_ms{0};
+    uint32_t gltf_vertex_budget{0};
+    uint32_t max_app_ram_kib{524288};         // Hard <= 512 MiB application RAM ceiling
+};
+static_assert(sizeof(VisualArtifactBundleV50) == 144, "VisualArtifactBundleV50 must be 144 bytes.");
+static_assert(alignof(VisualArtifactBundleV50) == 8 && std::is_trivially_copyable_v<VisualArtifactBundleV50>);
+
+// 7. Bounded-Depth (<= 8) Recursive Multi-Modal BPMN Composite Tuple — 128 Bytes
+struct alignas(8) RecursiveCompositeNodeV50 {
+    uint8_t  node_cid[32]{0};
+    uint8_t  parent_node_cid[32]{0};
+    uint8_t  bpmn_sub_process_cid[32]{0};
+    int64_t  required_exergy_uj{0};
+    int64_t  staged_volume_cm3{0};
+    int64_t  expected_transport_mass_mg{0};
+    uint32_t assigned_workcell_slot{0};
+    uint16_t child_count{0};
+    uint8_t  modality_class{0};               // 0=POLYMER_3D, 1=TIMBER_CNC, 2=METAL_LATHE, 3=JOINERY_ASSEMBLY
+    uint8_t  pre_cut_bypass_flag{0};          // 1 if DEVELOPED_INTERMEDIATE short-circuit activated
+};
+static_assert(sizeof(RecursiveCompositeNodeV50) == 128, "RecursiveCompositeNodeV50 must be 128 bytes.");
+static_assert(alignof(RecursiveCompositeNodeV50) == 8 && std::is_trivially_copyable_v<RecursiveCompositeNodeV50>);
+
+// 8. Beta Domain A Cargo Manifest & Cold/Hot-Chain Euro-Tote Lot — 112 Bytes
+struct alignas(8) CargoManifestLotV50 {
+    uint8_t  lot_cid[32]{0};
+    uint8_t  htlc_preimage_hash[32]{0};       // Dual-NFC courier handover HTLC lock
+    int64_t  storage_volume_cm3{0};
+    int64_t  transport_mass_mg{0};
+    int64_t  piggybacked_dtn_bytes{0};        // Artery 5 4.0 TB NVMe sneakernet payload
+    uint32_t bounding_box_um[3]{0};
+    uint32_t thermal_window_min_mk{275150};   // Cold chain [275150, 277150] mK
+    uint32_t thermal_window_max_mk{277150};   // Hot hold >= 333150 mK when hot
+    uint8_t  cargo_maturity_class{0};
+    uint8_t  transit_container_class{0};      // 0=ISO_600X400_EURO_TOTE, 1=GN_1_1_CRATE
+    uint8_t  thermal_partition{0};            // 0=AMBIENT, 1=COLD_2C_4C, 2=HOT_60C_PLUS
+    uint8_t  pathway4_guest_flag{0};
+};
+static_assert(sizeof(CargoManifestLotV50) == 112, "CargoManifestLotV50 must be 112 bytes.");
+static_assert(alignof(CargoManifestLotV50) == 8 && std::is_trivially_copyable_v<CargoManifestLotV50>);
+
+// 9. Beta Domain C Free-Roaming Family/Trail Lease (Faraday GNSS Switch) — 96 Bytes
+struct alignas(8) AutonomousRoamLeaseV50 {
+    uint8_t  lease_cid[32]{0};
+    int64_t  lease_duration_ms{0};            // Normalized s * 1000 at col-gatewayd ingress
+    int64_t  odometer_allowance_mm{0};
+    int64_t  start_odometer_mm{0};
+    int64_t  recharged_exergy_uj{0};          // Normalized J * 1e6 at col-gatewayd ingress
+    int64_t  trunk_volume_capacity_cm3{420000};
+    int64_t  trunk_payload_capacity_mg{180000000};
+    int64_t  hlc_expiry_ms{0};
+    uint8_t  roam_vehicle_class{0};           // 0=ELECTRIC_FAMILY_TRAIL_WAGON
+    uint8_t  modular_attachment_class{0};     // 0=NONE, 1=HITCH_4_BIKE_TRAIL_RACK
+    uint8_t  attached_active_bikes_count{0};
+    uint8_t  faraday_gnss_open_circuit{1};    // Must == 1 (ROAM_FREE_ZERO_GPS_TELEMETRY_R0)
+    uint8_t  gps_hardware_absent{1};          // 1 when active bikes/wheelchairs lack GPS hardware
+    uint8_t  passenger_count{0};
+    uint8_t  child_seats_isofix{0};
+    uint8_t  reserved{0};
+};
+static_assert(sizeof(AutonomousRoamLeaseV50) == 96, "AutonomousRoamLeaseV50 must be 96 bytes.");
+static_assert(alignof(AutonomousRoamLeaseV50) == 8 && std::is_trivially_copyable_v<AutonomousRoamLeaseV50>);
+
+// 10. 4-Scenario Cross-Domain Convivial Excursion Montage Coordinator — 224 Bytes
+struct alignas(8) ConvivialExcursionMontageV50 {
+    uint8_t  montage_cid[32]{0};
+    uint8_t  beta_roam_lease_cid[32]{0};      // SCN-BETA-TRANSIT vehicle + bike rack
+    uint8_t  alpha_gear_lease_cid[32]{0};     // SCN-ALPHA-FAB tent/sleeping/lantern crib lease
+    uint8_t  gamma_provisions_cid[32]{0};     // SCN-GAMMA-KITCHEN sourdough/stew/15L water
+    uint8_t  eta_offline_map_cid[32]{0};      // SCN-ETA/ZETA contour maps + BBS+ camp token
+    int64_t  alpha_volume_cm3{0};
+    int64_t  alpha_mass_mg{0};
+    int64_t  gamma_volume_cm3{0};
+    int64_t  gamma_mass_mg{0};
+    int64_t  combined_volume_cm3{0};
+    int64_t  combined_mass_mg{0};
+    int64_t  hlc_departure_ms{0};
+    uint8_t  faraday_open_verified{0};        // Must == 1 prior to 2PC Commit
+    uint8_t  two_phase_commit_state{0};       // 0=INIT, 1=ALL_RESERVED, 2=COMMITTED, 3=ROLLED_BACK
+    uint8_t  reserved[6]{0};
+};
+static_assert(sizeof(ConvivialExcursionMontageV50) == 224, "ConvivialExcursionMontageV50 must be 224 bytes.");
+static_assert(alignof(ConvivialExcursionMontageV50) == 8 && std::is_trivially_copyable_v<ConvivialExcursionMontageV50>);
+
+// 11. Universal Pathway 4 R0_GUEST Ephemeral Sanctuary Ticket — 80 Bytes
+// Aliased cleanly as AnonymousRepairSanctuaryTicketV50 (Alpha) & AnonymousTransitSanctuaryPassV50 (Beta)
+struct alignas(8) AnonymousSanctuaryTicketV50 {
+    uint8_t  ephemeral_nonce_hash[32]{0};     // Stored strictly in volatile/ephemeral col-commonsd RAM
+    int64_t  r0_reserve_exergy_uj{0};
+    int64_t  hlc_expiry_ms{0};
+    int64_t  fare_or_bcc_charge_uj{0};        // Hard invariant == 0 uJ
+    uint32_t reputation_floor_bp{0};          // Hard invariant == 0 bp
+    uint32_t max_step_gap_um{15000};          // <= 15,000 um (15 mm ADA/ABNT NBR 9050)
+    uint32_t max_ramp_slope_bp{833};          // <= 833 bp (1:12 wheelchair slope)
+    uint32_t max_cabin_acoustic_cb{550};      // Canonical 1 cB=0.1 dBA (550 cB = 55.0 dBA)
+    uint32_t max_exit_latency_ms{500};        // <= 500 ms safe-harbor / brass-key issuance
+    uint8_t  sanctuary_domain_kind{0};        // 0=TAU_SUITE, 1=GAMMA_HARVEST, 2=ALPHA_REPAIR, 3=BETA_TRANSIT
+    uint8_t  accessibility_priority_override{0}; // 1 = unconditional single-rider dispatch
+    uint8_t  zero_id_retention_verified{1};   // Zero persistent col-storaged identity row
+    uint8_t  reserved{0};
+};
+static_assert(sizeof(AnonymousSanctuaryTicketV50) == 80, "AnonymousSanctuaryTicketV50 must be 80 bytes.");
+static_assert(alignof(AnonymousSanctuaryTicketV50) == 8 && std::is_trivially_copyable_v<AnonymousSanctuaryTicketV50>);
+
+using AnonymousRepairSanctuaryTicketV50 = AnonymousSanctuaryTicketV50;
+using AnonymousTransitSanctuaryPassV50  = AnonymousSanctuaryTicketV50;
+
+#pragma pack(pop)
+} // namespace collective::v51
+```
 
 ---
 
@@ -1117,3 +1354,401 @@ Rejecting arbitrary RPG "+25% speed" tech trees, all station archetypes (`core_c
 * **Reputational Entropy ($\lambda$), Dormant Equilibrium ("The TeX Asymptote") & Substrate Drift:**
   * Operational reputation decays exponentially via integer half-life $\tau_{1/2}$: $R_{i,\mathrm{bp}}(t + \Delta t) = \lfloor R_{i,\mathrm{bp}}(t) \cdot 2^{-\Delta t / \tau_{1/2}} \rfloor$. When a stable WASM/JSON-LD artifact experiences zero servicing incidents, $R_i(t) \to 0$ and the Working Group rests in **Dormant Equilibrium ("The TeX Asymptote")**—eliminating maintainer servitude while preserving $V_{i,\mathrm{bp}}(t) = 10{,}000 + R_{i,\mathrm{bp}}(t)$ across $N=1$, $N=2$, and $N \gg 2$ ($N > R + 2$, immune to Dormant-Node Single-Maintainer Hijack).
   * When external Layer 2 silicon or sensor revisions change (**Substrate Drift**), telemetry triggers an L4 hard-block $\to$ L5 $\to$ L6 **Semantic Diff**, waking the Working Group only long enough to ratify the hardware adapter before returning peacefully to dormancy.
+
+### 8.4. Deterministic 10,000-Tick Headless Oasis (`0x01`) Canary Runner & Autopoietic Lifecycle Triad
+Per `AMEND-WAVES-AB-V3.3` (`Part I §1.1–§1.2`, `§1.9`), every `NodeEvolutionIntent` (Scale $\times$ 5-Pillar `NodeFitnessVectorV50` $\times$ Layer 7 Dependency $D_t$) and Stage 3 `OntologyLifecycleIntent` (`@vocab: null`, `RDFC-1.0`) must pass a headless **10,000-tick Oasis (`Layer 1b`, `0x01`) Canary Rehearsal** inside `OasisApplication`:
+* **Deterministic Sandboxed Fork (`<= 256 MiB` WASM Heap):** Clones the active fixed-point parcel voxel state under deterministic `Seed_u64` (20-Year Salvaged Hardware Mandate: `<= 256 MiB` base OS RAM / `<= 512 MiB` app arena), steps `10,000` ticks across stress/drought/cold-snap/workload injections, and emits `NodeFitnessVectorV50` + `canary_pass_sha256` strictly as `QUALITY_SIMULATED (0x01)` outward diagnostics (`SBR-5`).
+* **Tier A/B/C Forward-Compatibility Contract (Waves C–F Ready):** `NodePolicyProfileV50` parameterizes each scenario's constitutional floor (`7,000 bp` Zero, `7,500 bp` + hard `F_baseline == 10,000 bp` Tau, `8,000 bp` Sigma/Gamma/Alpha/Beta), pillar weights, Pareto (`> 5,000 bp`) vs. sacrificial `D_t`-cut (`>= 6,667 bp`) supermajority (`6,667 bp` default in Alpha), decommission quorum (`>= 8,000 bp` voice & `>= 7,500 bp` raw headcount in Wave A + Gamma; `>= 7,500 bp` + 30-day recall in Alpha/Beta), 6-Stage ontology rules (including `>= 3` `UNCLAIM_GUILT_FREE` drops $\to$ `DrudgeryAutomationQuestIntent`), and 6-Gate `CELLULAR_NODE_MERGER` (`TombstoneAndSuccessorManifestV50`, `< 100 ms` Beacon/KMS zeroization).
+
+### 8.5. Bounded-Depth (`<= 8`) Multi-Modal Recursive BPMN Executor & `VisualArtifactBundleV50` Pipeline
+* **Bounded-Depth Recursive BPMN (`col-execd` + `col-storaged`):** `AlphaRecursiveCompositeBlueprintProcess` compiles `RecursiveCompositeNodeV50` DAG tuples as a flat Wasmtime table bounded at depth `<= 8` (zero unbounded heap recursion). Before allocating workcells, `col-execd` verifies `col-storaged`'s `CribStorageCapacityGate` (`staged_volume_cm3` across `MaterialStockLotV50` vs. free rack `cm^3`), activates `pre_cut_bypass_flag == 1` to short-circuit rough rip-sawing and 4-side planing whenever a matching `DEVELOPED_INTERMEDIATE` pre-cut blank exists in stock, and automatically commits usable `remnant_offcut_mass_mg` (`remnant_lot_cid`) back to the Salvage Crib.
+* **Diegetic `VisualArtifactBundleV50` Pipeline (`SBR-2`/`SBR-4` Safe):** `ContentRegistry` loads content-addressed quantized `glTF` exploded bench holograms (`gltf_exploded_view_cid`), `SVG` 2D cut-nesting overlays (`svg_nesting_layout_cid`), and `4.2-inch` `1-bit` bistable `E-Ink` workcards (`e_ink_assembly_card_cid`) strictly within `max_app_ram_kib <= 524,288 KiB` (`512 MiB`); exact B-Rep `STEP` geometry (`step_cad_geometry_cid`) and raw G-code remain permanently isolated inside `col-execd` CAM modules outside Oasis (`Layer 1b`).
+
+### 8.6. Wave A & B (`v3.3`) Multi-Domain HAL, Acoustic `1 cB = 0.1 dBA` Unification & Voxel Couplings
+* **Canonical `1 cB = 0.1 dBA` Internal Core & `17`-Code QUDT SI Dictionary (`Resolution C-1`/`C-2`):** All L2–L5 C++20 structs use canonical centibels (`300 cB = 30.0 dBA`, `380 cB = 38.0 dBA`, `420 cB = 42.0 dBA`, `510 cB = 51.0 dBA`, `550 cB = 55.0 dBA`, `820 cB = 82.0 dBA`, `850 cB = 85.0 dBA`), while `col-gatewayd`'s Edge Localization normalizes legacy `mB` (`0.01 dBA`) scenario JSON-LD literals (`/ 10`) alongside `J -> uJ (* 10^6)`, `s -> ms (* 1000)`, `kg -> mg (* 10^6)`, `ng/m^3 -> ug/m^3 (/ 1000)`, `minorUnits -> cents`, and `schema.collective.org/v5/* -> w3id.org/collective/v1/` over the unified **17-code fixed-point SI dictionary** (`uJ`, `mW`, `mV`, `mK`, `mg`, `mL`, `um`, `mm`, `cm3`, `bp`, `cB`, `ms`, `cents`, `mpH`, `ppm`, `ug_m3`, `ug_rms`).
+* **Wave A/B HAL & Voxel Physical Grounding:**
+  * **Sigma (`SCN-SIGMA-BURNOUT`):** `< 50 ms` physical wooden/brass `reed-switch` GPIO emits 1-bit `RestIntent` (`STEWARD_UNAVAILABLE_RESTING`, `300 cB` [`30.0 dBA`] bedroom latch shield); steady single-steward target `<= 2,500 bp` bounded by the `<= 4,000 bp` Constitutional Anti-Martyrdom Breaker (`minCrossTrainedStewardsK >= 3`) and `<= 54,000,000 ms/wk` (`15.00 h/wk`) Anti-Burnout Pacing Gate.
+  * **Tau & Gamma (`SCN-TAU-GENESIS`, `SCN-GAMMA-KITCHEN`):** `< 40 mm` NFC pairing & `3-of-5` Shamir shards; Dual-Domain `GammaCultivationNode` $\leftrightarrow$ `GammaHearthNode` `GN 1/1` (`530 x 325 mm`) crates (`humanEdibleGrainFedMg == 0`, `syntheticPesticideAndHerbicideUg == 0`, `35-day` pasture rest, `Soil-Maturity` & `90-Day Larder` gates) and Gate 4 nitrogen-fixing cover-crop voxel sealing (`coverCropLivingSoilSealed == true`).
+  * **Beta Tri-Domain (`SCN-BETA-TRANSIT`):** `BetaTransitDepotNode` (`CargoManifestLotV50` CVRP + HTLC + `4 TB` DTN), `BetaArteryIntertieNode` (`< 5 ms` Mechanical Red-Lever galvanic islanding + `>= 3,000 bp` battery floor + hardware-interlocked `>= 8,000 bp` creek instream weir), and **`BetaPassengerMobilityNode` Domain C** (`accessibilityPriorityOverride == true`, `0 BCC`, `<= 15,000 um` step, `<= 833 bp` slope, `<= 510–550 cB` cabin, `gpsTrackingHardwareInstalled == false`, `NoTransitPolygonV50`, `L7-BETA-GTFS-05` inbound diode, `AutonomousRoamLeaseV50` hardware Faraday GNSS switch, and 2PC atomic `ConvivialExcursionMontageV50`).
+
+### 8.7. Four Socratic Pillars of Action Engine (`socratic_action_engine.hpp` — `OASIS-ARCH-V5.2` `D-1..D-5` Enacted)
+Per ratified Council Proposal [`COUNCIL_PROPOSAL_SOCRATIC_PILLARS_OF_ACTION.md`](file:///Users/raffaine/dev/collective/docs/COUNCIL_PROPOSAL_SOCRATIC_PILLARS_OF_ACTION.md) (`COUNCIL-SOCRATIC-PILLARS-V1`, `D-1..D-5` user-locked), Oasis (`Layer 1b`) unifies decision-making across **Founder 01 (`Dr_Sofia`)**, **Human NPCs (`migration_assimilation.hpp` `R6 -> R3 -> R1`)**, and **Animal Agents (`PastureHenAgent` `96B`)** inside a single deterministic, zero-float, zero-heap-allocation fixed-point C++20 engine (`core/1_simulation/src/engine/ai/socratic_action_engine.hpp`).
+
+#### 8.7.1. Canonical Header Specification (`core/1_simulation/src/engine/ai/socratic_action_engine.hpp`)
+Compiled cleanly under `clang++ -std=c++20 -Wall -Wextra -Wpadded -Werror` (`0` warnings, `0` implicit padding bytes, `0` struct `float`/`double` fields):
+
+```cpp
+#pragma once
+
+#include <algorithm>
+#include <array>
+#include <cstdint>
+#include <type_traits>
+
+namespace oasis::engine::ai {
+
+inline constexpr uint32_t kBpScale              = 10000u;
+inline constexpr uint32_t kDefaultPlayerNudgeBp = 2000u; // User-locked D-2 Gentle Autonomy
+
+[[nodiscard]] constexpr uint64_t NextSplitMix64(uint64_t& state) noexcept {
+    state += 0x9E3779B97F4A7C15ULL;
+    uint64_t z = state;
+    z = (z ^ (z >> 30u)) * 0xBF58476D1CE4E5B9ULL;
+    z = (z ^ (z >> 27u)) * 0x94D049BB133111EBULL;
+    return z ^ (z >> 31u);
+}
+
+enum class AgentArchetypeKind : uint8_t { FOUNDER_01 = 0, HUMAN_NPC = 1, ANIMAL = 2 };
+enum class SocraticPillarId   : uint8_t { NONE = 0, ABILITY = 1, SKILL = 2, WILL = 3, JUDGMENT = 4 };
+enum class SocraticReasonCode : uint8_t {
+    ACTED_CLEAN                 = 0,
+    ACTED_WITH_ABILITY_STRAIN   = 1,
+    ACTED_UNSKILLED_IMPROVISED  = 2,
+    ACTED_RELUCTANT_RESENTMENT  = 3,
+    ACTED_IMPULSIVE_JUDGMENT    = 4,
+    ACTED_TRIPLE_NEGATION_SURGE = 5,
+    BLOCKED_ABILITY_ZERO        = 6,
+    HESITATED_PARTIAL_ABILITY   = 7,
+    HESITATED_LOW_SKILL         = 8,
+    HESITATED_LOW_WILL          = 9,
+    HESITATED_LOW_JUDGMENT      = 10
+};
+
+namespace SocraticContextFlags {
+    inline constexpr uint8_t NONE                    = 0u;
+    inline constexpr uint8_t URGENT_CRISIS           = 1u << 0;
+    inline constexpr uint8_t QUIET_SHIELD_ACTIVE     = 1u << 1;
+    inline constexpr uint8_t BURNED_OUT              = 1u << 2;
+    inline constexpr uint8_t EXEMPT_OBSERVE          = 1u << 3;
+    inline constexpr uint8_t LETHAL_MORTALITY_THREAT = 1u << 4; // D-1: instinctual survival Will-damping
+    inline constexpr uint8_t STARVATION_EMERGENCY    = 1u << 5; // D-4: hunger_bp < 2000 monotony bypass
+    inline constexpr uint8_t SPOILED_CONSUMABLE      = 1u << 6; // D-4: +6,500 bp surge -> FOOD_ILLNESS_HAZARD
+}
+
+namespace OverrideFlags {
+    inline constexpr uint16_t NONE                   = 0u;
+    inline constexpr uint16_t ABILITY_STRAIN         = 1u << 0;
+    inline constexpr uint16_t SKILL_IMPROVISED       = 1u << 1;
+    inline constexpr uint16_t WILL_RELUCTANCE        = 1u << 2;
+    inline constexpr uint16_t JUDGMENT_RECKLESS      = 1u << 3;
+    inline constexpr uint16_t EMITS_QUIET_BREACH     = 1u << 4;
+    inline constexpr uint16_t TRIGGERS_DRUDGERY_DROP = 1u << 5;
+    inline constexpr uint16_t GRANTS_EXPERIENTIAL_XP = 1u << 6;
+    inline constexpr uint16_t HIGH_ACCIDENT_HAZARD   = 1u << 7;
+    inline constexpr uint16_t ACUTE_SPRAIN_RISK      = 1u << 8;  // D-3: up to 1200 bp (12%) when 0 < A < 3000
+    inline constexpr uint16_t RUINED_BATCH_RISK      = 1u << 9;  // D-3: up to 1500 bp (15%) when K < 2000
+    inline constexpr uint16_t FOOD_ILLNESS_HAZARD    = 1u << 10; // D-4: somatic foodborne illness hazard
+}
+
+#pragma pack(push, 8)
+
+struct alignas(8) SocraticPillarVector {
+    uint32_t ability_bp{kBpScale};
+    uint32_t skill_bp{kBpScale};
+    uint32_t will_bp{kBpScale};
+    uint32_t judgment_bp{kBpScale};
+};
+static_assert(sizeof(SocraticPillarVector) == 16 && alignof(SocraticPillarVector) == 8 && std::is_trivially_copyable_v<SocraticPillarVector>);
+
+struct alignas(8) SocraticPersonalityWeights {
+    uint32_t openness_bp{8000u};
+    uint32_t conscientiousness_bp{9000u};
+    uint32_t extraversion_bp{6000u};
+    uint32_t agreeableness_bp{7000u};
+    uint32_t neuroticism_bp{3000u};
+    uint32_t grit_bonus_bp{0u};
+};
+static_assert(sizeof(SocraticPersonalityWeights) == 24 && alignof(SocraticPersonalityWeights) == 8 && std::is_trivially_copyable_v<SocraticPersonalityWeights>);
+
+struct alignas(8) SocraticActionContext {
+    uint64_t             affordance_hash{0ULL};
+    uint64_t             target_entity_uid{0ULL};
+    SocraticPillarVector pillars{};
+    uint32_t             stress_bp{1500u};
+    uint32_t             player_nudge_bp{0u};
+    uint32_t             monotony_penalty_bp{0u};
+    uint16_t             environmental_hazard_bp{0u};
+    AgentArchetypeKind   agent_kind{AgentArchetypeKind::FOUNDER_01};
+    uint8_t              context_flags{0u};
+};
+static_assert(sizeof(SocraticActionContext) == 48 && alignof(SocraticActionContext) == 8 && std::is_trivially_copyable_v<SocraticActionContext>);
+
+struct alignas(8) ActionOverrideConsequence {
+    uint32_t yield_scale_bp{kBpScale};
+    uint32_t extra_fatigue_bp{0u};
+    uint32_t spoilage_or_error_bp{0u};
+    uint32_t skill_xp_gain_bp{0u};
+    int32_t  stress_delta_bp{0};
+    uint32_t accident_risk_bp{0u};
+    uint16_t override_flags{0u};
+    int16_t  memory_valence{0};
+    uint16_t acute_sprain_chance_bp{0u}; // D-3: ((3000u - a) * 1200u) / 3000u when 0 < a < 3000
+    uint16_t ruined_batch_chance_bp{0u}; // D-3: ((2000u - k) * 1500u) / 2000u when k < 2000
+};
+static_assert(sizeof(ActionOverrideConsequence) == 32 && alignof(ActionOverrideConsequence) == 8 && std::is_trivially_copyable_v<ActionOverrideConsequence>);
+
+struct alignas(8) SocraticResolutionOutcome {
+    ActionOverrideConsequence consequence{};
+    uint32_t                  t_ability_bp{0u};
+    uint32_t                  t_skill_bp{0u};
+    uint32_t                  t_will_bp{0u};
+    uint32_t                  t_judgment_bp{0u};
+    uint32_t                  final_act_prob_bp{0u};
+    uint32_t                  rolled_bp{0u};
+    SocraticReasonCode        reason_code{SocraticReasonCode::ACTED_CLEAN};
+    SocraticPillarId          dominant_bottleneck{SocraticPillarId::NONE};
+    uint8_t                   acted{0u};
+    uint8_t                   suggest_learning_pivot{0u};
+    uint32_t                  reserved{0u};
+};
+static_assert(sizeof(SocraticResolutionOutcome) == 64 && alignof(SocraticResolutionOutcome) == 8 && std::is_trivially_copyable_v<SocraticResolutionOutcome>);
+
+struct alignas(8) AgentMonotonyRing {
+    static constexpr uint32_t CAPACITY = 8u;
+    uint64_t recent_hashes[CAPACITY]{0ULL};
+    uint32_t cursor{0u};
+    uint32_t filled{0u};
+
+    constexpr void RecordAction(uint64_t affordance_hash) noexcept {
+        recent_hashes[cursor] = affordance_hash;
+        cursor = (cursor + 1u) % CAPACITY;
+        if (filled < CAPACITY) ++filled;
+    }
+
+    [[nodiscard]] constexpr uint32_t ComputeMonotonyPenaltyBp(uint64_t affordance_hash) const noexcept {
+        if (affordance_hash == 0ULL) return 0u;
+        uint32_t matches = 0u;
+        for (uint32_t i = 0u; i < filled; ++i) {
+            if (recent_hashes[i] == affordance_hash) ++matches;
+        }
+        return (matches <= 1u) ? 0u : std::min(8000u, (matches - 1u) * 2000u);
+    }
+};
+static_assert(sizeof(AgentMonotonyRing) == 72 && alignof(AgentMonotonyRing) == 8 && std::is_trivially_copyable_v<AgentMonotonyRing>);
+
+#pragma pack(pop)
+
+// D-5: Homestead-wide Sigma auto-quest attribution (FOUNDER_01 + HUMAN_NPC -> node ergonomic_drop_counter)
+[[nodiscard]] constexpr bool ShouldIncrementHomesteadDrudgeryCounter(
+    AgentArchetypeKind kind,
+    uint16_t override_flags
+) noexcept {
+    return (kind == AgentArchetypeKind::FOUNDER_01 || kind == AgentArchetypeKind::HUMAN_NPC) &&
+           ((override_flags & OverrideFlags::TRIGGERS_DRUDGERY_DROP) != 0u);
+}
+
+// Boundary adapters for legacy float PersonalityFacets & SomaticVitalsComponent (preserves existing CTest ABI untouched)
+[[nodiscard]] inline uint32_t ClampFromUnitFloatBp(float v) noexcept {
+    if (!(v > 0.0f)) return 0u;
+    if (v >= 1.0f) return kBpScale;
+    return static_cast<uint32_t>(v * 10000.0f + 0.5f);
+}
+
+[[nodiscard]] inline SocraticPersonalityWeights ToPersonalityWeightsFixed(
+    float openness, float conscientiousness, float extraversion, float agreeableness, float neuroticism, uint32_t grit_bp = 0u
+) noexcept {
+    return SocraticPersonalityWeights{
+        ClampFromUnitFloatBp(openness), ClampFromUnitFloatBp(conscientiousness),
+        ClampFromUnitFloatBp(extraversion), ClampFromUnitFloatBp(agreeableness),
+        ClampFromUnitFloatBp(neuroticism), std::min(1000u, grit_bp)
+    };
+}
+
+[[nodiscard]] constexpr SocraticResolutionOutcome ResolveSocraticAction(
+    const SocraticActionContext& ctx,
+    const SocraticPersonalityWeights& pers,
+    uint64_t& rng_state
+) noexcept {
+    SocraticResolutionOutcome out{};
+
+    if ((ctx.context_flags & SocraticContextFlags::EXEMPT_OBSERVE) != 0u) {
+        out.t_ability_bp = kBpScale;
+        out.t_skill_bp = kBpScale;
+        out.t_will_bp = kBpScale;
+        out.t_judgment_bp = kBpScale;
+        out.final_act_prob_bp = kBpScale;
+        out.acted = 1u;
+        out.reason_code = SocraticReasonCode::ACTED_CLEAN;
+        return out;
+    }
+
+    const uint32_t a = std::min(ctx.pillars.ability_bp, kBpScale);
+    if (a == 0u) {
+        out.final_act_prob_bp = 0u;
+        out.acted = 0u;
+        out.dominant_bottleneck = SocraticPillarId::ABILITY;
+        out.reason_code = SocraticReasonCode::BLOCKED_ABILITY_ZERO;
+        return out;
+    }
+
+    const bool burned_out = (ctx.context_flags & SocraticContextFlags::BURNED_OUT) != 0u;
+    const bool starvation = (ctx.context_flags & SocraticContextFlags::STARVATION_EMERGENCY) != 0u;
+    const bool spoiled    = (ctx.context_flags & SocraticContextFlags::SPOILED_CONSUMABLE) != 0u;
+    const bool lethal     = ((ctx.context_flags & SocraticContextFlags::LETHAL_MORTALITY_THREAT) != 0u) && !starvation;
+    const bool urgent     = (ctx.context_flags & SocraticContextFlags::URGENT_CRISIS) != 0u;
+
+    // Advisory pre-pass (D-1 lethal Will-damping, D-2 Gentle Autonomy, D-4 Starvation override)
+    const uint32_t effective_monotony = starvation ? 0u : ctx.monotony_penalty_bp;
+    const uint32_t survival_will_damping_bp = lethal
+        ? ((static_cast<uint32_t>(ctx.environmental_hazard_bp) * 6000u) / kBpScale)
+        : 0u;
+    const uint32_t total_will_damper = effective_monotony + survival_will_damping_bp;
+    const uint32_t damped_w = (total_will_damper >= ctx.pillars.will_bp) ? 0u : (ctx.pillars.will_bp - total_will_damper);
+    const uint32_t nudge    = burned_out ? (ctx.player_nudge_bp / 4u) : ctx.player_nudge_bp;
+    const uint32_t starvation_surge_bp = (starvation && spoiled) ? 6500u : 0u;
+
+    const uint32_t k     = std::min(ctx.pillars.skill_bp, kBpScale);
+    const uint32_t w_eff = std::min(kBpScale, damped_w + nudge + starvation_surge_bp);
+    const uint32_t j_eff = std::min(kBpScale,
+        ctx.pillars.judgment_bp + std::min(1000u, nudge / 3u) + (urgent ? 500u : 0u));
+
+    const uint32_t crisis_a = urgent ? 200u : 0u;
+    const uint32_t grit     = std::min(pers.grit_bonus_bp, 150u);
+
+    const uint32_t f_a = std::clamp(500u + grit / 2u + crisis_a, 400u, 700u);
+    const uint32_t f_k = std::clamp(1800u + (pers.openness_bp / 40u) - (pers.neuroticism_bp / 50u), 1600u, 2100u);
+    const uint32_t f_w = std::clamp(3400u + (pers.conscientiousness_bp / 25u) - (ctx.stress_bp / 40u), 3000u, 3900u);
+    const uint32_t f_j = std::clamp(5800u + ((kBpScale - pers.conscientiousness_bp) / 16u) + (ctx.stress_bp / 33u) - 350u, 5000u, 6600u);
+
+    const uint64_t a2 = static_cast<uint64_t>(a) * static_cast<uint64_t>(a);
+    const uint32_t t_a = f_a + static_cast<uint32_t>((static_cast<uint64_t>(kBpScale - f_a) * a2) / 100000000ULL);
+    const uint32_t t_k = f_k + static_cast<uint32_t>((static_cast<uint64_t>(kBpScale - f_k) * k) / kBpScale);
+    const uint32_t t_w = f_w + static_cast<uint32_t>((static_cast<uint64_t>(kBpScale - f_w) * w_eff) / kBpScale);
+    const uint32_t t_j = f_j + static_cast<uint32_t>((static_cast<uint64_t>(kBpScale - f_j) * j_eff) / kBpScale);
+
+    const uint64_t p_ak   = (static_cast<uint64_t>(t_a) * static_cast<uint64_t>(t_k)) / kBpScale;
+    const uint64_t p_akw  = (p_ak * static_cast<uint64_t>(t_w)) / kBpScale;
+    const uint64_t p_akwj = (p_akw * static_cast<uint64_t>(t_j)) / kBpScale;
+
+    out.t_ability_bp      = t_a;
+    out.t_skill_bp        = t_k;
+    out.t_will_bp         = t_w;
+    out.t_judgment_bp     = t_j;
+    out.final_act_prob_bp = static_cast<uint32_t>(std::clamp<uint64_t>(p_akwj, 1ULL, 10000ULL));
+    out.rolled_bp         = static_cast<uint32_t>(NextSplitMix64(rng_state) % kBpScale);
+    out.acted             = (out.rolled_bp < out.final_act_prob_bp) ? 1u : 0u;
+
+    const uint32_t def_a = kBpScale - t_a;
+    const uint32_t def_k = kBpScale - t_k;
+    const uint32_t def_w = kBpScale - t_w;
+    const uint32_t def_j = kBpScale - t_j;
+    uint32_t max_def = def_a;
+    SocraticPillarId dom = (def_a > 0u) ? SocraticPillarId::ABILITY : SocraticPillarId::NONE;
+    if (def_k > max_def) { max_def = def_k; dom = SocraticPillarId::SKILL; }
+    if (def_w > max_def) { max_def = def_w; dom = SocraticPillarId::WILL; }
+    if (def_j > max_def) { max_def = def_j; dom = SocraticPillarId::JUDGMENT; }
+    out.dominant_bottleneck = dom;
+
+    if (out.acted == 0u) {
+        switch (dom) {
+            case SocraticPillarId::ABILITY:  out.reason_code = SocraticReasonCode::HESITATED_PARTIAL_ABILITY; break;
+            case SocraticPillarId::SKILL:
+                out.reason_code = SocraticReasonCode::HESITATED_LOW_SKILL;
+                out.suggest_learning_pivot = 1u;
+                break;
+            case SocraticPillarId::WILL:
+                out.reason_code = SocraticReasonCode::HESITATED_LOW_WILL;
+                out.consequence.override_flags |= OverrideFlags::TRIGGERS_DRUDGERY_DROP;
+                break;
+            case SocraticPillarId::JUDGMENT:
+            default:
+                out.reason_code = SocraticReasonCode::HESITATED_LOW_JUDGMENT;
+                break;
+        }
+        return out;
+    }
+
+    uint32_t low_soft = 0u;
+    if (a < 4000u) {
+        out.consequence.override_flags |= OverrideFlags::ABILITY_STRAIN;
+        out.consequence.yield_scale_bp = std::max(4000u, kBpScale - ((4000u - a) * 3u) / 2u);
+        out.consequence.extra_fatigue_bp = 4000u - a;
+        out.consequence.memory_valence -= 20;
+    }
+    if (a < 3000u) {
+        out.consequence.override_flags |= OverrideFlags::ACUTE_SPRAIN_RISK;
+        out.consequence.acute_sprain_chance_bp = static_cast<uint16_t>(((3000u - a) * 1200u) / 3000u);
+    }
+    if (k < 3500u) {
+        ++low_soft;
+        out.consequence.override_flags |= (OverrideFlags::SKILL_IMPROVISED | OverrideFlags::GRANTS_EXPERIENTIAL_XP);
+        out.consequence.spoilage_or_error_bp = 3500u - k;
+        out.consequence.skill_xp_gain_bp = 350u + ((3500u - k) * 250u) / 3500u;
+    }
+    if (k < 2000u) {
+        out.consequence.override_flags |= OverrideFlags::RUINED_BATCH_RISK;
+        out.consequence.ruined_batch_chance_bp = static_cast<uint16_t>(((2000u - k) * 1500u) / 2000u);
+    }
+    if (w_eff < 3500u) {
+        ++low_soft;
+        out.consequence.override_flags |= OverrideFlags::WILL_RELUCTANCE;
+        if (effective_monotony >= 4000u) {
+            out.consequence.override_flags |= OverrideFlags::TRIGGERS_DRUDGERY_DROP;
+        }
+        out.consequence.stress_delta_bp += static_cast<int32_t>(900u + (3500u - w_eff) / 4u);
+        out.consequence.memory_valence -= 25;
+    }
+    if (j_eff < 3500u) {
+        ++low_soft;
+        out.consequence.override_flags |= OverrideFlags::JUDGMENT_RECKLESS;
+        out.consequence.accident_risk_bp = (ctx.environmental_hazard_bp / 2u) + (3500u - j_eff) / 2u;
+        out.consequence.stress_delta_bp += 1200;
+        out.consequence.memory_valence -= 15;
+        if (ctx.environmental_hazard_bp >= 5000u) {
+            out.consequence.override_flags |= OverrideFlags::HIGH_ACCIDENT_HAZARD;
+        }
+        if ((ctx.context_flags & SocraticContextFlags::QUIET_SHIELD_ACTIVE) != 0u) {
+            out.consequence.override_flags |= OverrideFlags::EMITS_QUIET_BREACH;
+        }
+    }
+    if (starvation && spoiled) {
+        out.consequence.override_flags |= (OverrideFlags::FOOD_ILLNESS_HAZARD | OverrideFlags::JUDGMENT_RECKLESS);
+    }
+
+    if (low_soft >= 3u) {
+        out.reason_code = SocraticReasonCode::ACTED_TRIPLE_NEGATION_SURGE;
+    } else if (dom == SocraticPillarId::ABILITY && a < 4000u) {
+        out.reason_code = SocraticReasonCode::ACTED_WITH_ABILITY_STRAIN;
+    } else if (dom == SocraticPillarId::SKILL && k < 3500u) {
+        out.reason_code = SocraticReasonCode::ACTED_UNSKILLED_IMPROVISED;
+    } else if (dom == SocraticPillarId::WILL && w_eff < 3500u) {
+        out.reason_code = SocraticReasonCode::ACTED_RELUCTANT_RESENTMENT;
+    } else if (dom == SocraticPillarId::JUDGMENT && j_eff < 3500u) {
+        out.reason_code = SocraticReasonCode::ACTED_IMPULSIVE_JUDGMENT;
+    } else {
+        out.reason_code = SocraticReasonCode::ACTED_CLEAN;
+    }
+    return out;
+}
+
+} // namespace oasis::engine::ai
+```
+
+#### 8.7.2. Compiled & Verified 17-Row Numeric Truth Table (`clang++` executed, `10,000 / 10,000` Property Tests Passed)
+Default Founder 01 personality unless stated: `O=8000, C=9000, E=6000, A=7000, N=3000, grit=0, stress=1500`. Across `10,000` randomized personality/stress/grit/`partA in [1..2000]` permutations without lethal damping, **`failures = 0`**, **`min_adjacent_margin_bp = 673 bp`**, and **`min_triple_negation_bp = 326 bp`**:
+
+| # | Scenario | `t_A / t_K / t_W / t_J` (`bp`) | `P_act_bp` | Prob (`%`) | Verified `D-1..D-5` Outcome & Consequence Flags |
+| :- | :--- | :---: | :---: | :---: | :--- |
+| **1** | **Unassisted Flight (`A=0`)** | `0 / 0 / 0 / 0` | **`0 bp`** | `0.00%` | `BLOCKED_ABILITY_ZERO` (`0x000`) |
+| **2** | **Missing Plot/Seeds (`A=0, nudge=2k`)** | `0 / 0 / 0 / 0` | **`0 bp`** | `0.00%` | Gentle nudge (`D-2`) cannot override `A == 0` |
+| **3** | **Exhausted Tote (`A=1,000`)** | `595 / 10000 / 10000 / 10000` | **`595 bp`** | `5.95%` | `D-3`: `acute_sprain = 800 bp (8.00%)` (`0x101`) |
+| **4** | **Makeshift Tool (`partial A=2,000`)** | `880 / 10000 / 10000 / 10000` | **`880 bp`** | `8.80%` | `D-3`: `acute_sprain = 400 bp (4.00%)` (`0x101`) |
+| **5** | **Novice Crop/Soup (`K=0`)** | `10000 / 1940 / 10000 / 10000` | **`1,940 bp`** | `19.40%` | `D-3`: `ruined_batch = 1,500 bp`, `xp = 600 bp` (`0x242`) |
+| **6** | **Pea Soup Monotony (`W=6k, mon=6k`)** | `10000 / 10000 / 3723 / 10000` | **`3,723 bp`** | `37.23%` | `WILL_RELUCTANCE \| TRIGGERS_DRUDGERY_DROP` (`0x024`) |
+| **7** | **Busy Road Urgent (`W=10k, J=0, LETHAL hazard=8k`)** | `10000 / 10000 / 6987 / 5557` | **`3,882 bp`** | `38.82%` | `D-1`: `survival_will_damping = 4,800 -> W_eff=5,200` (`0x088`) |
+| **8** | **Busy Road Casual (`W=5.5k, J=0, LETHAL hazard=8k`)** | `10000 / 10000 / 4162 / 5557` | **`2,312 bp`** | `23.12%` | `D-1`: `W_eff = 700` (`76.88%` curb wait) (`0x08c`) |
+| **9** | **Midnight Planer Quiet Shield (`stress=6k, J=0`, non-lethal)** | `10000 / 10000 / 10000 / 5693` | **`5,693 bp`** | `56.93%` | Pure P4: `P(¬K)<P(¬W)<P(¬J)<10k`; `EMITS_QUIET_BREACH` (`0x018`) |
+| **10** | **Triple Soft Negation (`A=10k, K=W=J=0`)** | `10000 / 1940 / 3723 / 5557` | **`401 bp`** | `4.01%` | Non-zero fallthrough; `ruin = 1,500 bp`, `xp = 600 bp` (`0x24e`) |
+| **11** | **Extreme Crisis Surge (`O=7k,C=2k,N=7k,s=8k,URGENT`, `A=1k`)** | `793 / 1835 / 3280 / 6382` | **`29 bp`** | `0.29%` | `sprain = 800`, `ruin = 1,500`, `xp = 600 bp` (`0x34f`) |
+| **12** | **R6 Kael Cob (`O=2k,C=5k,N=5.5k`, `8k/1.4k/1.5k/1.8k`)** | `6580 / 2896 / 4528 / 6561` | **`565 bp`** | `5.65%` | `ruin = 450 bp`, `xp = 500 bp` (`0x24e`) |
+| **13** | **Gentle Nudge Rested (`A=9k,K=8k,W=2k,mon=2k,J=7k,+2k`)** | `8195 / 8388 / 4978 / 8963` | **`3,066 bp`** | `30.66%` | `D-2`: `W_eff = 2,000, J_eff = 7,666` (`0x004`) |
+| **14** | **Gentle Nudge Burnout (`s=7.5k, BURNED_OUT, +2k->500`)** | `8195 / 8388 / 3894 / 8792` | **`2,352 bp`** | `23.52%` | `D-2`: `W_eff = 500, J_eff = 7,166` (`76.48%` pushback) (`0x004`) |
+| **15** | **Starvation Spoiled Meal (`A=9k,W=500,mon=4k,J=500,s=6k`)** | `8195 / 10000 / 8083 / 5908` | **`3,913 bp`** | `39.13%` | `D-4`: monotony bypassed + `+6,500 surge`, `FOOD_ILLNESS_HAZARD` (`0x408`) |
+| **16** | **PastureHen Owl Shadow (`W=7.5k, J=1k`, `ANIMAL`)** | `10000 / 10000 / 8430 / 6001` | **`5,058 bp`** | `50.58%` | Shared `ANIMAL` solver (`PastureHenAgent == 96B` intact) (`0x088`) |
+| **17** | **Calm Masterwork (`A=K=W=J=10,000, s=1k`)** | `10000 / 10000 / 10000 / 10000` | **`10,000 bp`** | `100.00%` | Clean Boundless Time mastery (`0x000`) |
+
+#### 8.7.3. Call-Site Integration, `SBR-3`/`SBR-5` Client-RAM Isolation & Suite `#44` (`test_socratic_pillars_of_action.cpp`)
+1. **`OasisApplication::StartAffordanceExecution` (`oasis_application.hpp:1282-1389`):** Retires unconditional `steward_autonomy_.player_task_locked = true` (`:1387`) in favor of `EvaluatePlayerNudge()` (`kDefaultPlayerNudgeBp = 2000u`, quartered under `BURNED_OUT`, `0 bp` when `A == 0`, `EXEMPT_OBSERVE` on `aff.look`/`aff.inspect`). Attaches `ActionOverrideConsequence` onto `ActiveStewardTask` and commits yield scaling, sprain/ruined-batch rolls, `+350..600 bp` XP, stress deltas, and `EpisodicMemoryRing` (`24B`) updates inside `ApplyCompletedAffordanceEffects()` (`:1850`).
+2. **`UtilityAutonomySystem::StepHumanAutonomy` (`utility_autonomy.hpp:126-168`) & `StepChickenAutonomy` (`:171-239`):** Evaluates Founder 01 daily habits using `AgentMonotonyRing` (`72B`) and evaluates `PastureHenAgent` (`96B` immutable size) via `AgentArchetypeKind::ANIMAL` inside `StepPastureChickens` (`oasis_application.hpp:2415-2448`).
+3. **`StepLegacyFrictionSystem` (`migration_assimilation.hpp:362-480`):** Converts `PersonalityFacets` via `ToPersonalityWeightsFixed()`, updates `EpisodicMemoryRing` + per-NPC `AgentMonotonyRing`, and feeds the node's shared `ergonomic_drop_counter` via `ShouldIncrementHomesteadDrudgeryCounter()` (`FOUNDER_01 + HUMAN_NPC`, `D-5`) toward `>= 3` `DrudgeryAutomationQuestIntent`.
+4. **Strict `SBR-3`/`SBR-5` Privacy Boundary & CTest Verification (`Suite #44`):** `TOTAL_SHM_SIZE` (`65,728 B`) and `TOTAL_SPATIAL_INTENT_SHM_SIZE` (`327,872 B`) remain immutable; zero cognitive/will/judgment/monotony fields ever leave `Layer 1b` RAM. Validated by `test_socratic_pillars_of_action.cpp` (**6 tests:** ABI/zero-float layout, `A==0` hard blocker, `10,000`-trial strict ordering, triple-negation + binomial convergence, `D-1..D-5` rules [`LETHAL_MORTALITY_THREAT`, `2000u` nudge vs `BURNED_OUT`, `ACUTE_SPRAIN_RISK`/`RUINED_BATCH_RISK`, `STARVATION_EMERGENCY` + `SPOILED_CONSUMABLE`, `ShouldIncrementHomesteadDrudgeryCounter`], and `PastureHenAgent`/`UHAI` size regression).
