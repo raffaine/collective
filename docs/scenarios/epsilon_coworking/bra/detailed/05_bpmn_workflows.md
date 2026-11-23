@@ -1,0 +1,89 @@
+# Módulo 05: Fluxos BPMN 2.0 Executáveis, Cascata L4 de 3 Níveis & Montagens Trans-Cenários — Cenário Épsilon (`SCN-EPSILON-COWORK`)
+
+* **Cenário:** Cenário Épsilon — Café-Portal de Terceiro Lugar Zero-ID, Comum Computacional & Carapaça Cooperativa (`SCN-EPSILON-COWORK`)
+* **Índice Detalhado Mestre:** [./README.md](./README.md)
+* **Espelho em Inglês:** [../../detailed/05_bpmn_workflows.md](../../detailed/05_bpmn_workflows.md)
+
+---
+
+## 1. Fluxo Operacional dos Domínios A & B, Isolamento Dual-VLAN & Máquina de Estado de Jurisprudência de Piso em Duas Velocidades
+
+O diagrama abaixo especifica a execução acoplada do **Domínio A (`EpsilonThirdPlacePortalAndComputeNode`)** e do **Domínio B (`EpsilonCooperativeCarapaceAndGpoNode`)**, incluindo o isolamento físico pela chave rotativa de latão `VLAN 40/30`, a Jurisprudência de Piso em Duas Velocidades entre $K$ nós-filhos sobrepostos e a agregação atacadista `GPO` sem identidades:
+
+```mermaid
+stateDiagram-v2
+    [*] --> ThirdPlaceAndFloorplateIntake
+    state "Domínio A: EpsilonThirdPlacePortalAndComputeNode" as DomainA {
+        ThirdPlaceAndFloorplateIntake: Portal do Vizinho Zero-ID (0 Cookies) + Chave Rotativa de Latão VLAN 40/30\n(Verifica vlanCrossLeakagePacketsCount == 0 & Sala de Estudo <= 4.000 cB)
+        MultiGuildHypervisorCheck: Governa K Nós-Filhos Sobrepostos via EnvelopingBoundaryLeaseV50 (cB, mW, mK, mm)\nAtrito de Fronteira Detectado entre Nós-Filhos Adjacentes?
+        TwoSpeedJurisprudence: Via Rápida: TTL Finito & Preempção de Perigo L2\nVia Lenta: Descompila Bloqueio L4 -> Diferencial Semântico L6 -> Ratifica Precedente L4
+        HydronicComputeBatch: Executa Lotes Zero/Iota/Ksi em Racks com Blocos Frios de Cobre\nCaptura >= 8.000 bp de Calor entre 320.000..333.150 mK -> Exporta a Zeta & Gama
+        ThirdPlaceAndFloorplateIntake --> MultiGuildHypervisorCheck
+        MultiGuildHypervisorCheck --> TwoSpeedJurisprudence: Sim (Atrito Acústico/Térmico)
+        TwoSpeedJurisprudence --> HydronicComputeBatch: Precedente Compilado
+        MultiGuildHypervisorCheck --> HydronicComputeBatch: Não (Dentro do Envelope)
+    }
+
+    state "Domínio B: EpsilonCooperativeCarapaceAndGpoNode" as DomainB {
+        GpoLeafAggregation: Agrupa Requisições de Componentes-Folha de Alfa, Qui, Ni, Teta & Ksi\n(Calcula storageVolumeCm3 & transportMassMg; generalLensFiatFieldsCount == 0)
+        CamouflageAndOmegaLog: Remove 100% das Identidades did:peer (didPeerStrippedBeforeL7Socket == true)\nRegistra Razão de Dependência de 5 Domínios D_t no Cenário Ômega
+        FiduciaryMultiSigSettle: Leitura Determinística por 3-de-3 Guardiões Fiduciários (Sortição VRF)\nDespacha Pedido Atacadista GPO & Quita Boletos Mensais até Phi_t == 0
+        GpoLeafAggregation --> CamouflageAndOmegaLog
+        CamouflageAndOmegaLog --> FiduciaryMultiSigSettle
+    }
+```
+
+---
+
+## 2. Cascata de Adaptação BPMN de Três Níveis da Camada 4 (Verificada em 10.000 Ticks no Oasis)
+
+Quando ocorrem restrições de recursos ou anomalias físicas de fronteira durante a execução no `EpsilonThirdPlacePortalAndComputeNode` ou no `EpsilonCooperativeCarapaceAndGpoNode`, o `col-curationd` aplica a **Cascata de Adaptação BPMN de 3 Níveis da Camada 4**:
+
+| Nível da Cascata | Condição de Gatilho no Cenário Épsilon | Comportamento Determinístico de Adaptação na Camada 4 |
+| :--- | :--- | :--- |
+| **Nível 1: Escalonamento Automático de Parâmetros SI** | Fila de compilação não-urgente do `Cenário Zero` ou simulação do `Cenário Iota` cresce enquanto o reservatório térmico da Casa de Banhos (`Cenário Zeta`) já está com $90\%$ da capacidade. | Desloca automaticamente no tempo os lotes computacionais não-urgentes (`mW`) em $2\text{ a }4\text{ horas}$ para coincidir com o pico noturno de banhos e o excedente solar da tarde, mantendo `computeHydronicHeatRecoveryMinBp >= 8000`. |
+| **Nível 2: Substituição Governada de Macro-Subprocesso** | Fornecedor atacadista externo `GPO` na Camada 7 sofre ruptura de estoque ou alta abrupta de preço em um precursor solicitado, ou um nó-filho sobreposto precisa de uma janela extraordinária de fabricação ruidosa (`> 6.500 cB`). | Substitui por macro-subprocesso BPMN pré-ratificado: (a) redireciona o `GpoWholesaleAggregationIntent` (`storageVolumeCm3`, `transportMassMg`) para fornecedor cooperativo alternativo ou dispara missão local de substituição de importações nos `Cenários Alfa`/`Teta`; (b) agenda a tarefa ruidosa do nó-filho na janela de oficina de sexta-feira à tarde via precedente de Via Lenta. |
+| **Nível 3: Bloqueio Rígido Constitucional de Restrição Verdadeira** | Tentativa de rotear pacotes entre `VLAN 40` e `VLAN 30` (`ERR_VLAN40_TO_VLAN30_CROSS_LEAK`), expor identidades `did:peer` à Camada 7 (`ERR_DID_PEER_EXPOSED_TO_L7`), ou exibir cifrões nas lentes gerais da Camada 6 (`ERR_FIAT_LEAK_INTO_GENERAL_LENS`). | **Bloqueio rígido imediato.** O diodo físico de pacotes descarta todos os quadros; o `l6_l7.sock` aborta a transação externa até que a remoção de identidades e a verificação multi-sig fiduciária sejam concluídas. |
+
+---
+
+## 3. Orquestrações BPMN das Montagens Trans-Cenários
+
+### 3.1 Montagem 1: `ThirdPlaceComputeToHydronicBathhouseMontageV50` (Terceiro Lugar Zero-ID, Piso Multi-Guildas & Exportação Hidrônica Computacional $\ge 8.000\,\mathrm{bp}$)
+
+```mermaid
+flowchart TD
+    ComputeAndSolar["Compilações CI do Cenário Zero + Simulações Epistêmicas do Cenário Iota + FEA Inteiro do Cenário Ksi\nSincronizados com o Excedente Solar / Micro-Hídrico do Cenário Beta"]
+    EpsilonCompute["Cenário Épsilon Domínio A (EpsilonThirdPlacePortalAndComputeNode)\nRacks com Blocos Frios de Cobre (>= 8.000 bp de Captura Térmica a 320.000..333.150 mK)\n+ Bancadas de Foco Profundo <= 4.000 cB & Chave Rotativa Física de Latão VLAN 40/30"]
+    BetaHydronic["Cenário Beta (beta_transit)\nLaço Hidrônico Distrital PEX-a Isolado (storageVolumeCm3, transportMassMg)"]
+    ZetaBathhouse["Cenário Zeta (zeta_lodging) Domínio B Casa de Banhos Regenerativa & Pisos Radiantes\nChuveiros Quentes Sem Gás Fóssil & Piscinas Térmicas de Imersão"]
+    GammaCafe["Cenário Gama (gamma_kitchen)\nAquecimento Radicular de Estufas + Café Fresco Torrado & Pães para o Café-Portal"]
+
+    ComputeAndSolar --> EpsilonCompute --> BetaHydronic
+    BetaHydronic --> ZetaBathhouse
+    BetaHydronic --> GammaCafe
+```
+
+### 3.2 Montagem 2: `MultiGuildGpoAndZeroBillCarapaceMontageV50` (Agregação Multi-Guildas `GPO`, Remoção de Identidades & Liquidação da Carapaça $\Phi_t = \text{R\$ } 0,00$)
+
+```mermaid
+flowchart TD
+    GuildRequests["Requisições de Componentes-Folha Irredutíveis dos Cenários Alfa, Qui, Ni, Teta & Ksi\n(ex.: Chips RISC-V, Suturas Estéreis, Fio de Aramida, Ligas Traço, Vidro Temperado)"]
+    EpsilonGpo["Cenário Épsilon Domínio B (EpsilonCooperativeCarapaceAndGpoNode)\nGpoWholesaleAggregationIntent (40..70% Desconto Atacado | generalLensFiatFieldsCount = 0)\nRemove 100% das Identidades did:peer + Registra Dependência D_t de 5 Domínios no Cenário Ômega"]
+    BetaFreight["Cenário Beta (beta_transit)\nEntrega Consolidada por Frete Elétrico (storageVolumeCm3, transportMassMg) aos Almoxarifados das Guildas"]
+    ZeroBillSettle["CarapaceFiduciarySettlementNotice (3-de-3 Guardiões Fiduciários por Sortição VRF)\nQuita Impostos, Contas e Faturas GPO com Exportações Limitadas/Bancadas VLAN 40 até Phi_t = 0"]
+
+    GuildRequests --> EpsilonGpo --> BetaFreight --> ZeroBillSettle
+```
+
+---
+
+## 4. Fluxo BPMN do Ciclo de Vida Autopoiético do Nó (`NodeGenesisIntent` $\to$ `NodeEvolutionIntent` $\to$ `NodeDecommissionIntent`)
+
+```mermaid
+flowchart LR
+    G["NodeGenesisIntent\nVia A: LOCAL_MESH_SEED (Três Bibliotecas Soberanas)\nVia B: LEGACY_BEACON_BOOTSTRAP (Coop. de Trabalho / Clube de Compras HTML5 -> Aparelho DIN)\n+ Via 4 R0_GUEST Santuário de Café de Terceiro Lugar, Gráfica, Wi-Fi & Escuta desde o Tick 0"]
+    E["NodeEvolutionIntent\nEscala (Delta N_s, Delta N_p, K Nós-Filhos) + Adequação em 5 Pilares F_node em [0, 10.000 bp]\n+ Estágio I -> II -> III Liberação Zero-Stat (Canário de 10.000 Ticks no Oasis)"]
+    D["NodeDecommissionIntent (Terminação Limpa em 6 Portões)\n1. Migração de Computação & K-Concessões | 2. Fechamento Fiscal/GPO a 0\n3. Doação de Estoque GPO/Servidores | 4. Precedentes & BBS+ | 5. L3=0 | 6. KMS <100ms"]
+    G --> E --> D
+```

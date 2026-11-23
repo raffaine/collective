@@ -1,0 +1,283 @@
+# Module 02: Canonical Semantic Intents & JSON-LD Payloads — Scenario Epsilon (`SCN-EPSILON-COWORK`)
+
+* **Scenario:** Scenario Epsilon — Shared Third-Place Portal, Compute Commons & Subchapter T Carapace (`SCN-EPSILON-COWORK`)
+* **Master Detailed Index:** [./README.md](./README.md)
+* **Portuguese Mirror:** [../bra/detailed/02_semantic_intents.md](../bra/detailed/02_semantic_intents.md)
+
+---
+
+## 1. Domain A & Domain B Core Operational Intents (`@vocab: null`, 64-Bit Integer SI)
+
+Every intent emitted by `EpsilonThirdPlacePortalAndComputeNode` (Domain A) or `EpsilonCooperativeCarapaceAndGpoNode` (Domain B) enforces `@vocab: null`, 64-bit integer SI fields (`floats == []`), explicit physical stock geometry (`storageVolumeCm3`, `transportMassMg`), hardware Dual-VLAN isolation, and strict fiat quarantine.
+
+### 1.1 `MultiDomainWorkspaceAndCarapaceIntent` & `NeighborPetitionOrInquirySubmission` (Domain A — `EpsilonThirdPlacePortalAndComputeNode`)
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "col": "https://w3id.org/collective/v1/",
+    "intentId": "col:intentId",
+    "intentType": "col:intentType",
+    "nodeClass": "col:nodeClass",
+    "overlappingChildNodesCountK": "col:overlappingChildNodesCountK",
+    "selectedHardwareVlanMode": "col:selectedHardwareVlanMode",
+    "vlanCrossLeakagePacketsCount": "col:vlanCrossLeakagePacketsCount",
+    "zeroIdCookiesAndTrackingCount": "col:zeroIdCookiesAndTrackingCount",
+    "deepFocusAcousticCapMaxCb": "col:deepFocusAcousticCapMaxCb",
+    "actualStudyRoomAcousticCb": "col:actualStudyRoomAcousticCb",
+    "computeHydronicHeatRecoveryMinBp": "col:computeHydronicHeatRecoveryMinBp",
+    "actualComputeHeatRecoveryBp": "col:actualComputeHeatRecoveryBp",
+    "computeCoolantOutletTempMk": "col:computeCoolantOutletTempMk",
+    "hydronicHeatExportMw": "col:hydronicHeatExportMw",
+    "generalLensFiatFieldsCount": "col:generalLensFiatFieldsCount",
+    "didPeerStrippedBeforeL7Socket": "col:didPeerStrippedBeforeL7Socket",
+    "storageVolumeCm3": "col:storageVolumeCm3",
+    "transportMassMg": "col:transportMassMg",
+    "downstreamRecipientScenario": "col:downstreamRecipientScenario"
+  },
+  "intentId": "urn:uuid:10a1b2c3-d4e5-4f60-8a71-112233440001",
+  "intentType": "MultiDomainWorkspaceAndCarapaceIntent",
+  "nodeClass": "EpsilonThirdPlacePortalAndComputeNode",
+  "overlappingChildNodesCountK": 9,
+  "selectedHardwareVlanMode": "VLAN_30_SOVEREIGN_COMMONS",
+  "vlanCrossLeakagePacketsCount": 0,
+  "zeroIdCookiesAndTrackingCount": 0,
+  "deepFocusAcousticCapMaxCb": 4000,
+  "actualStudyRoomAcousticCb": 3650,
+  "computeHydronicHeatRecoveryMinBp": 8000,
+  "actualComputeHeatRecoveryBp": 8640,
+  "computeCoolantOutletTempMk": 328150,
+  "hydronicHeatExportMw": 24500000,
+  "generalLensFiatFieldsCount": 0,
+  "didPeerStrippedBeforeL7Socket": true,
+  "storageVolumeCm3": 450000,
+  "transportMassMg": 320000000,
+  "downstreamRecipientScenario": "SCN-ZETA-LODGING"
+}
+```
+
+### 1.2 `GpoWholesaleAggregationIntent` & `CarapaceFiduciarySettlementNotice` (Domain B — `EpsilonCooperativeCarapaceAndGpoNode`)
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "col": "https://w3id.org/collective/v1/",
+    "intentId": "col:intentId",
+    "intentType": "col:intentType",
+    "nodeClass": "col:nodeClass",
+    "gpoBatchId": "col:gpoBatchId",
+    "participatingGuildScenarios": "col:participatingGuildScenarios",
+    "wholesaleDiscountAchievedBp": "col:wholesaleDiscountAchievedBp",
+    "didPeerStrippedBeforeL7Socket": "col:didPeerStrippedBeforeL7Socket",
+    "generalLensFiatFieldsCount": "col:generalLensFiatFieldsCount",
+    "vrfSortitionFiduciarySignersCount": "col:vrfSortitionFiduciarySignersCount",
+    "monthlyFiatObligationRemainingMinorUnits": "col:monthlyFiatObligationRemainingMinorUnits",
+    "omegaDependencyRatioLoggedBp": "col:omegaDependencyRatioLoggedBp",
+    "storageVolumeCm3": "col:storageVolumeCm3",
+    "transportMassMg": "col:transportMassMg"
+  },
+  "intentId": "urn:uuid:20b2c3d4-e5f6-4071-9b82-223344550002",
+  "intentType": "GpoWholesaleAggregationIntent",
+  "nodeClass": "EpsilonCooperativeCarapaceAndGpoNode",
+  "gpoBatchId": "GPO-EPSILON-MULTIGUILD-2026-11B",
+  "participatingGuildScenarios": [
+    "SCN-ALPHA-FAB",
+    "SCN-CHI-PARAMEDIC",
+    "SCN-NU-TEXTILES",
+    "SCN-THETA-FOUNDRY",
+    "SCN-XI-ARCH"
+  ],
+  "wholesaleDiscountAchievedBp": 5400,
+  "didPeerStrippedBeforeL7Socket": true,
+  "generalLensFiatFieldsCount": 0,
+  "vrfSortitionFiduciarySignersCount": 3,
+  "monthlyFiatObligationRemainingMinorUnits": 0,
+  "omegaDependencyRatioLoggedBp": 410,
+  "storageVolumeCm3": 4800000,
+  "transportMassMg": 2150000000
+}
+```
+
+---
+
+## 2. Canonical Cross-Scenario Intent Montages
+
+### 2.1 Montage 1: `ThirdPlaceComputeToHydronicBathhouseMontageV50` (*Zero-ID Neighbor Portal & Multi-Guild Floorplate $\to$ Liquid-Cooled Compute Batch $\to$ $\ge 8{,}000\,\mathrm{bp}$ Hydronic Heat Export to Zeta Bathhouse & Gamma Greenhouse*)
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "col": "https://w3id.org/collective/v1/",
+    "montageId": "col:montageId",
+    "montageType": "col:montageType",
+    "anchorNodeClass": "col:anchorNodeClass",
+    "computeHydronicHeatRecoveryMinBp": "col:computeHydronicHeatRecoveryMinBp",
+    "computeCoolantOutletTempMk": "col:computeCoolantOutletTempMk",
+    "montageStages": "col:montageStages",
+    "stageOrder": "col:stageOrder",
+    "scenarioSlug": "col:scenarioSlug",
+    "intentDispatched": "col:intentDispatched",
+    "storageVolumeCm3": "col:storageVolumeCm3",
+    "transportMassMg": "col:transportMassMg"
+  },
+  "montageId": "urn:uuid:30c3d4e5-f607-4182-ac93-334455660003",
+  "montageType": "ThirdPlaceComputeToHydronicBathhouseMontageV50",
+  "anchorNodeClass": "EpsilonThirdPlacePortalAndComputeNode",
+  "computeHydronicHeatRecoveryMinBp": 8640,
+  "computeCoolantOutletTempMk": 328150,
+  "montageStages": [
+    {
+      "stageOrder": 1,
+      "scenarioSlug": "zero_software",
+      "intentDispatched": "SovereignCiBuildAndSimulationBatchIntent",
+      "storageVolumeCm3": 120000,
+      "transportMassMg": 85000000
+    },
+    {
+      "stageOrder": 2,
+      "scenarioSlug": "epsilon_coworking",
+      "intentDispatched": "MultiDomainWorkspaceAndCarapaceIntent",
+      "storageVolumeCm3": 450000,
+      "transportMassMg": 320000000
+    },
+    {
+      "stageOrder": 3,
+      "scenarioSlug": "beta_transit",
+      "intentDispatched": "PexAHydronicDistrictHeatRoutingIntent",
+      "storageVolumeCm3": 1800000,
+      "transportMassMg": 1800000000
+    },
+    {
+      "stageOrder": 4,
+      "scenarioSlug": "zeta_lodging",
+      "intentDispatched": "BathhouseAndRadiantFloorHeatIntakeIntent",
+      "storageVolumeCm3": 1200000,
+      "transportMassMg": 1200000000
+    },
+    {
+      "stageOrder": 5,
+      "scenarioSlug": "gamma_kitchen",
+      "intentDispatched": "ThirdPlaceCafeRoastAndGreenhouseHeatIntent",
+      "storageVolumeCm3": 600000,
+      "transportMassMg": 600000000
+    }
+  ]
+}
+```
+
+### 2.2 Montage 2: `MultiGuildGpoAndZeroBillCarapaceMontageV50` (*Multi-Guild Leaf-Component Aggregation $\to$ Identity-Stripped `GPO` Wholesale Order & Beta Freight $\to$ $\Phi_t = 0$ Cooperative Fiduciary Settlement & Omega Dependency Tracking*)
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "col": "https://w3id.org/collective/v1/",
+    "montageId": "col:montageId",
+    "montageType": "col:montageType",
+    "anchorNodeClass": "col:anchorNodeClass",
+    "didPeerStrippedBeforeL7Socket": "col:didPeerStrippedBeforeL7Socket",
+    "wholesaleDiscountAchievedBp": "col:wholesaleDiscountAchievedBp",
+    "montageStages": "col:montageStages",
+    "stageOrder": "col:stageOrder",
+    "scenarioSlug": "col:scenarioSlug",
+    "intentDispatched": "col:intentDispatched",
+    "storageVolumeCm3": "col:storageVolumeCm3",
+    "transportMassMg": "col:transportMassMg"
+  },
+  "montageId": "urn:uuid:40d4e5f6-0718-4293-bd04-445566770004",
+  "montageType": "MultiGuildGpoAndZeroBillCarapaceMontageV50",
+  "anchorNodeClass": "EpsilonCooperativeCarapaceAndGpoNode",
+  "didPeerStrippedBeforeL7Socket": true,
+  "wholesaleDiscountAchievedBp": 5400,
+  "montageStages": [
+    {
+      "stageOrder": 1,
+      "scenarioSlug": "alpha_fabrication",
+      "intentDispatched": "LeafPrecursorGpoRequestIntent",
+      "storageVolumeCm3": 1900000,
+      "transportMassMg": 880000000
+    },
+    {
+      "stageOrder": 2,
+      "scenarioSlug": "epsilon_coworking",
+      "intentDispatched": "GpoWholesaleAggregationIntent",
+      "storageVolumeCm3": 4800000,
+      "transportMassMg": 2150000000
+    },
+    {
+      "stageOrder": 3,
+      "scenarioSlug": "beta_transit",
+      "intentDispatched": "ConsolidatedGpoFreightDeliveryIntent",
+      "storageVolumeCm3": 4800000,
+      "transportMassMg": 2150000000
+    },
+    {
+      "stageOrder": 4,
+      "scenarioSlug": "omega_decoupling",
+      "intentDispatched": "CarapaceFiduciarySettlementNotice",
+      "storageVolumeCm3": 4800000,
+      "transportMassMg": 2150000000
+    }
+  ]
+}
+```
+
+---
+
+## 3. Autopoietic Node & Ontology Lifecycle Intents (`v3.3`)
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "col": "https://w3id.org/collective/v1/",
+    "lifecycleBundleId": "col:lifecycleBundleId",
+    "genesisIntent": "col:genesisIntent",
+    "evolutionIntent": "col:evolutionIntent",
+    "decommissionIntent": "col:decommissionIntent",
+    "ontologyLifecycleIntent": "col:ontologyLifecycleIntent"
+  },
+  "lifecycleBundleId": "urn:uuid:50e5f607-1829-43a4-ce15-556677880005",
+  "genesisIntent": {
+    "intentType": "NodeGenesisIntent",
+    "targetNodeClasses": [
+      "EpsilonThirdPlacePortalAndComputeNode",
+      "EpsilonCooperativeCarapaceAndGpoNode"
+    ],
+    "genesisPathway": "LOCAL_MESH_SEED",
+    "fallbackBeaconPathway": "LEGACY_BEACON_BOOTSTRAP",
+    "franchisePackageCid": "bafybeiepsiloncoworkingfranchisev33pkg",
+    "pathway4SanctuaryEnabled": true,
+    "pathway4PassClass": "AnonymousThirdPlaceAndPortalSanctuaryPassV50"
+  },
+  "evolutionIntent": {
+    "intentType": "NodeEvolutionIntent",
+    "stewardCountNs": 28,
+    "participantCountNp": 620,
+    "nodeFitnessScoreBp": 9680,
+    "layer7DependencyRatioBp": 350,
+    "hardwareRetrofitStage": "STAGE_III_NATIVE_OPEN_SPEC",
+    "oasisCanaryTicksVerified": 10000
+  },
+  "decommissionIntent": {
+    "intentType": "NodeDecommissionIntent",
+    "decommissionMode": "CELLULAR_NODE_MERGER",
+    "sixGateSequenceCompleted": true,
+    "activeComputeJobsOrphanedCount": 0,
+    "unsettledFiduciaryTaxOrGpoBalanceMinorUnits": 0,
+    "endowmentStockStorageVolumeCm3": 5250000,
+    "endowmentStockTransportMassMg": 2470000000,
+    "layer3LedgerBalanceBcc": 0,
+    "kmsKeyZeroizationLatencyMs": 31
+  },
+  "ontologyLifecycleIntent": {
+    "intentType": "OntologyLifecycleIntent",
+    "lifecycleStage": "STAGE_5_DORMANT_EQUILIBRIUM_AND_SUBSTRATE_DRIFT_WATCH",
+    "activeContextCid": "bafybeiepsiloncoworkingcontextv33cid",
+    "oasis3TierCascadeTicks": 10000
+  }
+}
+```
