@@ -1,5 +1,6 @@
 #pragma once
 
+#include <algorithm>
 #include <cstddef>
 #include <cstdint>
 #include <limits>
@@ -152,6 +153,28 @@ enum class BaselineCareCategory : uint16_t {
     return true;
 }
 
+// ============================================================================
+// STORY-16.1 / SS-EP12-002 — Empirical Thermodynamic Proof Lineage Ranking
+// Strictly zero floats, std::map only (zero std::unordered_map FP opcodes!)
+// ============================================================================
+
+#pragma pack(push, 8)
+struct alignas(8) ThermodynamicProofRecordV50 {
+    uint64_t blueprint_cid_hash{0ULL}; // @0
+    uint64_t timestamp_hlc{0ULL};      // @8
+    int64_t  exergy_per_mg_uj{0LL};    // @16 (lower = better efficiency)
+    uint32_t spoilage_rate_bp{0U};     // @24 (0..10000 bp, lower = better)
+    uint32_t observed_mtbf_sec{0U};    // @28 (higher = better)
+    uint32_t batch_count{0U};          // @32 (must be >= 1)
+    uint8_t  signed_proof{0U};         // @36 (1 = co-signed valid proof)
+    uint8_t  reserved[27]{0U};         // @37..63 -> exact 64B
+};
+#pragma pack(pop)
+static_assert(sizeof(ThermodynamicProofRecordV50) == 64, "ThermodynamicProofRecordV50 must be exactly 64 bytes.");
+static_assert(alignof(ThermodynamicProofRecordV50) == 8, "ThermodynamicProofRecordV50 must align to 8 bytes.");
+static_assert(std::is_standard_layout_v<ThermodynamicProofRecordV50>, "ThermodynamicProofRecordV50 must be standard layout.");
+static_assert(std::is_trivially_copyable_v<ThermodynamicProofRecordV50>, "ThermodynamicProofRecordV50 must be trivially copyable.");
+
 /**
  * @brief Deterministic Layer 3 Content-Addressed Merkle DAG & Pairwise BCC Storage Engine.
  */
@@ -179,8 +202,81 @@ public:
         return artifacts_.size();
     }
 
+    bool RecordThermodynamicProof(const ThermodynamicProofRecordV50& rec) {
+        if (rec.blueprint_cid_hash == 0ULL ||
+            rec.signed_proof == 0U ||
+            rec.batch_count == 0U ||
+            rec.spoilage_rate_bp > 10000U ||
+            rec.exergy_per_mg_uj < 0LL) {
+            return false;
+        }
+        auto it = thermodynamic_proofs_.find(rec.blueprint_cid_hash);
+        if (it == thermodynamic_proofs_.end()) {
+            thermodynamic_proofs_.emplace(rec.blueprint_cid_hash, rec);
+            return true;
+        }
+        ThermodynamicProofRecordV50& prev = it->second;
+        const uint64_t n_old = prev.batch_count;
+        const uint64_t n_new = rec.batch_count;
+        const uint64_t n_tot = n_old + n_new;
+        if (n_tot == 0ULL) {
+            return false;
+        }
+        prev.spoilage_rate_bp = static_cast<uint32_t>(
+            (static_cast<uint64_t>(prev.spoilage_rate_bp) * n_old +
+             static_cast<uint64_t>(rec.spoilage_rate_bp) * n_new) /
+            n_tot);
+        prev.exergy_per_mg_uj =
+            (prev.exergy_per_mg_uj * static_cast<int64_t>(n_old) +
+             rec.exergy_per_mg_uj * static_cast<int64_t>(n_new)) /
+            static_cast<int64_t>(n_tot);
+        prev.observed_mtbf_sec = static_cast<uint32_t>(
+            (static_cast<uint64_t>(prev.observed_mtbf_sec) * n_old +
+             static_cast<uint64_t>(rec.observed_mtbf_sec) * n_new) /
+            n_tot);
+        prev.batch_count = (n_tot > std::numeric_limits<uint32_t>::max())
+                               ? std::numeric_limits<uint32_t>::max()
+                               : static_cast<uint32_t>(n_tot);
+        prev.timestamp_hlc = std::max(prev.timestamp_hlc, rec.timestamp_hlc);
+        prev.signed_proof = 1U;
+        return true;
+    }
+
+    [[nodiscard]] std::vector<ThermodynamicProofRecordV50> RankEmpiricalLineage() const {
+        std::vector<ThermodynamicProofRecordV50> out;
+        out.reserve(thermodynamic_proofs_.size());
+        for (const auto& [cid_hash, rec] : thermodynamic_proofs_) {
+            (void)cid_hash;
+            out.push_back(rec);
+        }
+        std::sort(out.begin(), out.end(),
+                  [](const ThermodynamicProofRecordV50& a, const ThermodynamicProofRecordV50& b) noexcept {
+                      if (a.spoilage_rate_bp != b.spoilage_rate_bp) {
+                          return a.spoilage_rate_bp < b.spoilage_rate_bp;
+                      }
+                      if (a.exergy_per_mg_uj != b.exergy_per_mg_uj) {
+                          return a.exergy_per_mg_uj < b.exergy_per_mg_uj;
+                      }
+                      if (a.observed_mtbf_sec != b.observed_mtbf_sec) {
+                          return a.observed_mtbf_sec > b.observed_mtbf_sec;
+                      }
+                      return a.blueprint_cid_hash < b.blueprint_cid_hash;
+                  });
+        return out;
+    }
+
+    [[nodiscard]] const ThermodynamicProofRecordV50* FindThermodynamicProof(uint64_t cid_hash) const noexcept {
+        auto it = thermodynamic_proofs_.find(cid_hash);
+        return (it == thermodynamic_proofs_.end()) ? nullptr : &it->second;
+    }
+
+    [[nodiscard]] size_t GetThermodynamicProofCount() const noexcept {
+        return thermodynamic_proofs_.size();
+    }
+
 private:
     std::map<uint64_t, MerkleArtifactRecord> artifacts_{};
+    std::map<uint64_t, ThermodynamicProofRecordV50> thermodynamic_proofs_{};
 };
 
 } // namespace oasis::daemons::storaged

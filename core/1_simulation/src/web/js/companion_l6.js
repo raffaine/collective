@@ -305,6 +305,9 @@
               <div class="l6-section-label">🔨 Scenario Zero Forge Studio (Khronos WG · App Manifest · Rack Hydronic · Semantic Diffs)</div>
               <div id="l6-forge-studio-container"></div>
 
+              <div class="l6-section-label">📚 Sovereign Library Franchising &amp; Empirical Lineage Ranking (STORY-16.1)</div>
+              <div id="l6-franchising-container"></div>
+
               <div class="l6-section-label">Lot 402 Personal Homestead Cluster (4 Sovereign Nodes · R0)</div>
               <div id="l6-cluster-nodes-container"></div>
 
@@ -484,6 +487,7 @@
 
       const submeta = document.getElementById('l6-node-submeta');
       this._renderForgeStudioSection(snapshot, isOnline);
+      this._renderFranchisingSection(snapshot, isOnline);
 
       if (!snapshot) {
         if (submeta) {
@@ -2108,6 +2112,258 @@
       bindSzCmd('l6-sz-advance-btn', 'scenario_zero_advance_phase', { lens: 'scenario-zero' }, 'Requested Khronos WG phase advance.');
       bindSzCmd('l6-sz-drift-btn', 'scenario_zero_trigger_substrate_drift', { lens: 'scenario-zero' }, 'Triggered Substrate Drift governance alert.');
       bindSzCmd('l6-sz-ratify-btn', 'scenario_zero_ratify_adapter', { lens: 'scenario-zero' }, 'Ratified substrate adapter & restored equilibrium.');
+    },
+
+    _renderFranchisingSection(snapshot, isOnline) {
+      const container = document.getElementById('l6-franchising-container');
+      if (!container || hasFocusedInputInside(container)) return;
+
+      const client = window.OasisDaemonClient || null;
+      const franchiseData = (client && client.latestFranchises) ||
+        (snapshot && snapshot.franchises_state) ||
+        null;
+
+      const franchiseHash = JSON.stringify({ isOnline: Boolean(isOnline), franchiseData });
+      if (this._sectionHashes.franchising === franchiseHash) return;
+      this._sectionHashes.franchising = franchiseHash;
+
+      const franchises = Array.isArray(franchiseData && franchiseData.franchises) ? franchiseData.franchises : [];
+      const rankings = Array.isArray(franchiseData && franchiseData.lineage_ranking)
+        ? franchiseData.lineage_ranking
+        : (Array.isArray(franchiseData && franchiseData.rankings) ? franchiseData.rankings : []);
+      const montages = Array.isArray(franchiseData && franchiseData.montages) ? franchiseData.montages : [];
+      const offloads = Array.isArray(franchiseData && franchiseData.offload_receipts) ? franchiseData.offload_receipts : [];
+      const transportLabel = String((franchiseData && franchiseData.transport) || 'gw_l6.sock');
+
+      const primaryBpId = (franchises[0] && franchises[0].blueprint_id) || 'bp_franchise_burger_ferment_kitchen';
+
+      container.innerHTML = `
+        <div class="l6-card cyan">
+          <div class="l6-card-header">
+            <div>
+              <div class="l6-card-title">📚 Sovereign Library Turnkey Franchising &amp; Lineage</div>
+              <div style="font-family:var(--font-mono);font-size:8.8px;color:var(--text-muted);">
+                Modes 1–4 (${franchises.length} blueprints · ${rankings.length} empirical proofs · ${montages.length} montages)
+              </div>
+            </div>
+            <span class="l6-pill emerald">🔒 Transport: ${escapeHtml(transportLabel)}</span>
+          </div>
+
+          <div class="l6-section-label" style="margin-top:4px;">Mode 1 &amp; Mode 2 · Turnkey Bundles &amp; Safety-Locked Forks</div>
+          ${franchises.length === 0 ? `
+            <div class="l6-meta-row">
+              <span class="l6-pill">Awaiting GET /api/l6/v1/franchises (${isOnline ? 'querying :8090' : 'daemons offline'})</span>
+            </div>
+          ` : franchises.map((fr) => {
+            const bpId = fr.blueprint_id || '';
+            const killMk = Number(fr.min_kill_temp_mk ?? 347150);
+            const coldMk = Number(fr.max_cold_chain_temp_mk ?? 277150);
+            const haccpLocked = fr.haccp_locked !== false;
+            const lotoLocked = fr.loto_locked !== false && fr.loto_interlock_required !== false;
+            const subs = Array.isArray(fr.substitutions) ? fr.substitutions : [];
+            return `
+              <div class="l6-task-row" style="padding:6px 8px;">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6px;flex-wrap:wrap;">
+                  <div>
+                    <strong style="font-family:var(--font-mono);font-size:9.5px;">${escapeHtml(fr.title || bpId)}</strong>
+                    <div style="font-family:var(--font-mono);font-size:8.4px;color:var(--text-muted);">
+                      <code>${escapeHtml(bpId)}</code>${fr.parent_blueprint_id ? ` · prov:wasDerivedFrom <code>${escapeHtml(fr.parent_blueprint_id)}</code>` : ''}
+                    </div>
+                  </div>
+                  ${isOnline ? `
+                    <button type="button" class="hud-btn" data-franchise-turnkey="${escapeHtml(bpId)}">
+                      ${fr.instantiated ? '↻ Re-Instantiate Turnkey' : '⚡ Instantiate Turnkey'}
+                    </button>
+                  ` : ''}
+                </div>
+                <div class="l6-meta-row" style="margin-top:4px;margin-bottom:0;">
+                  <span class="l6-pill ${haccpLocked ? 'emerald' : 'amber'}">🔒 HACCP &ge; ${OasisQudtSiLocalizer.formatMilliKelvinToCelsius(killMk, 1)}</span>
+                  <span class="l6-pill ${haccpLocked ? 'emerald' : 'amber'}">❄️ Cold &le; ${OasisQudtSiLocalizer.formatMilliKelvinToCelsius(coldMk, 1)}</span>
+                  <span class="l6-pill ${lotoLocked ? 'emerald' : 'amber'}">🛡️ LOTO ${lotoLocked ? 'LOCKED' : 'OPEN'}</span>
+                  ${fr.instantiated ? `<span class="l6-pill cyan">📍 ${escapeHtml(fr.node_id || 'node-00:lot402')}</span>` : ''}
+                  ${fr.is_fork ? '<span class="l6-pill violet">🔀 Localized Fork</span>' : ''}
+                  ${subs.length > 0 ? `<span class="l6-pill">Subs: ${escapeHtml(subs.slice(0, 2).join(', '))}</span>` : ''}
+                </div>
+              </div>
+            `;
+          }).join('')}
+
+          ${isOnline ? `
+            <div class="l6-task-row" style="margin-top:6px;">
+              <div style="font-family:var(--font-mono);font-size:9.2px;font-weight:700;margin-bottom:4px;">🔀 Mode 2 · Fork Localized Delta (HACCP &amp; LOTO Invariants Enforced)</div>
+              <div class="l6-form-grid">
+                <div>
+                  <label class="l6-kv-label" for="l6-fork-parent">Parent Blueprint</label>
+                  <input type="text" id="l6-fork-parent" class="l6-input" value="${escapeHtml(primaryBpId)}" />
+                </div>
+                <div>
+                  <label class="l6-kv-label" for="l6-fork-id">Fork Blueprint ID</label>
+                  <input type="text" id="l6-fork-id" class="l6-input" value="bp_franchise_local_delta_v1" />
+                </div>
+                <div>
+                  <label class="l6-kv-label" for="l6-fork-sub-from">Substitute Out</label>
+                  <input type="text" id="l6-fork-sub-from" class="l6-input" value="dairy_butter" />
+                </div>
+                <div>
+                  <label class="l6-kv-label" for="l6-fork-sub-to">Substitute In</label>
+                  <input type="text" id="l6-fork-sub-to" class="l6-input" value="sunflower_oil" />
+                </div>
+                <div>
+                  <label class="l6-kv-label" for="l6-fork-kill-c">Proposed Kill (&deg;C &ge; 74.0)</label>
+                  <input type="number" id="l6-fork-kill-c" class="l6-input" value="74.0" step="0.5" />
+                </div>
+                <div>
+                  <label class="l6-kv-label" for="l6-fork-cold-c">Proposed Cold (&deg;C &le; 4.0)</label>
+                  <input type="number" id="l6-fork-cold-c" class="l6-input" value="4.0" step="0.5" />
+                </div>
+              </div>
+              <div class="l6-btn-row" style="margin-top:5px;">
+                <button type="button" class="hud-btn" id="l6-franchise-fork-btn">🔀 Fork Delta (L5 Guarded)</button>
+                <button type="button" class="hud-btn" id="l6-franchise-proof-btn">📊 Record Batch Proof</button>
+                <button type="button" class="hud-btn" id="l6-franchise-montage-btn">🎨 Publish 15% Montage</button>
+                <button type="button" class="hud-btn" id="l6-franchise-offload-btn">↗ Offload Tier-3 Task</button>
+              </div>
+            </div>
+          ` : ''}
+
+          <div class="l6-section-label" style="margin-top:8px;">Mode 3 · Empirical Lineage Ranking (ThermodynamicProofRecordV50)</div>
+          ${rankings.length === 0 ? `
+            <div class="l6-meta-row"><span class="l6-pill">No signed thermodynamic batch proofs recorded yet.</span></div>
+          ` : rankings.slice(0, 5).map((r, idx) => {
+            const spoilageBp = Number(r.spoilage_rate_bp ?? 0);
+            const exergyPerMgUj = Number(r.exergy_per_mg_uj ?? 0);
+            const exergyMjPerKg = (exergyPerMgUj / 1e6).toFixed(2);
+            const mtbfSec = Number(r.observed_mtbf_sec ?? 0);
+            const mtbfHours = Math.round(mtbfSec / 3600);
+            return `
+              <div class="l6-task-row" style="padding:5px 7px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+                  <strong style="font-family:var(--font-mono);font-size:9.2px;">#${r.rank ?? (idx + 1)} · <code>${escapeHtml(r.blueprint_id || '')}</code></strong>
+                  <span class="l6-pill ${r.signed_proof !== false ? 'emerald' : 'amber'}">${r.signed_proof !== false ? '✅ ATECC608A Signed' : '⚠️ Unsigned'}</span>
+                </div>
+                <div class="l6-meta-row" style="margin-top:4px;margin-bottom:0;">
+                  <span class="l6-pill ${spoilageBp <= 200 ? 'emerald' : 'amber'}">Spoilage ${OasisQudtSiLocalizer.formatBpToPercent(spoilageBp, 2)}</span>
+                  <span class="l6-pill cyan">Intensity ${exergyMjPerKg} MJ/kg (${exergyPerMgUj} uJ/mg)</span>
+                  <span class="l6-pill">MTBF ${mtbfHours}h (${mtbfSec}s)</span>
+                  <span class="l6-pill">Batches ${r.batch_count ?? 0}</span>
+                </div>
+              </div>
+            `;
+          }).join('')}
+
+          <div class="l6-section-label" style="margin-top:8px;">Mode 4 · Greenfield Montage &amp; Tier-3 Swarm Offload Receipts</div>
+          <div class="l6-meta-row" style="margin-bottom:0;">
+            ${montages.length === 0 && offloads.length === 0
+              ? '<span class="l6-pill">15.0% Montage reserve ready · 0 active Tier-3 offload receipts</span>'
+              : ''}
+            ${montages.slice(0, 4).map((m) => `
+              <span class="l6-pill violet">🎨 ${escapeHtml(m.title || m.montage_id || '')} (${OasisQudtSiLocalizer.formatBpToPercent(m.surface_reserve_bp ?? 1500, 0)} Reserve · 🔒 HACCP/LOTO)</span>
+            `).join('')}
+            ${offloads.slice(0, 4).map((of) => `
+              <span class="l6-pill ${of.accepted ? 'emerald' : 'amber'}">↗ ${escapeHtml(of.task_id || '')} &rarr; ${escapeHtml(of.target_cluster_id || 'peer')} (${of.claim_handle_verified ? 'Handle Verified' : 'Rejected'})</span>
+            `).join('')}
+          </div>
+        </div>
+      `;
+
+      const refreshFranchises = async () => {
+        if (window.OasisDaemonClient && typeof window.OasisDaemonClient.fetchFranchises === 'function') {
+          await window.OasisDaemonClient.fetchFranchises().catch(() => {});
+          this._renderFranchisingSection(window.OasisDaemonClient.latestSnapshot, window.OasisDaemonClient.isOnline);
+        }
+      };
+
+      container.querySelectorAll('[data-franchise-turnkey]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const bpId = btn.getAttribute('data-franchise-turnkey');
+          await this.dispatchDaemonCommand(
+            'franchise_instantiate_turnkey',
+            { blueprint_id: bpId, node_id: 'node-00:lot402' },
+            `Instantiated turnkey blueprint ${bpId} onto node-00:lot402.`
+          );
+          await refreshFranchises();
+        });
+      });
+
+      const forkBtn = document.getElementById('l6-franchise-fork-btn');
+      if (forkBtn) {
+        forkBtn.addEventListener('click', async () => {
+          const parentId = (document.getElementById('l6-fork-parent')?.value || primaryBpId).trim();
+          const newId = (document.getElementById('l6-fork-id')?.value || 'bp_franchise_local_delta_v1').trim();
+          const subFrom = (document.getElementById('l6-fork-sub-from')?.value || '').trim();
+          const subTo = (document.getElementById('l6-fork-sub-to')?.value || '').trim();
+          const killC = Number(document.getElementById('l6-fork-kill-c')?.value ?? 74.0);
+          const coldC = Number(document.getElementById('l6-fork-cold-c')?.value ?? 4.0);
+          await this.dispatchDaemonCommand(
+            'franchise_fork_delta',
+            {
+              parent_blueprint_id: parentId,
+              new_blueprint_id: newId,
+              title: `Local Fork: ${newId}`,
+              substitution_from: subFrom,
+              substitution_to: subTo,
+              proposed_kill_temp_mk: OasisQudtSiLocalizer.celsiusToMilliKelvin(killC),
+              proposed_cold_chain_temp_mk: OasisQudtSiLocalizer.celsiusToMilliKelvin(coldC),
+              proposed_loto_enabled: true
+            },
+            `Forked localized blueprint ${newId} with HACCP/LOTO invariants preserved.`
+          );
+          await refreshFranchises();
+        });
+      }
+
+      const proofBtn = document.getElementById('l6-franchise-proof-btn');
+      if (proofBtn) {
+        proofBtn.addEventListener('click', async () => {
+          await this.dispatchDaemonCommand(
+            'franchise_record_proof',
+            {
+              blueprint_id: primaryBpId,
+              batch_count: 12,
+              spoilage_rate_bp: 120,
+              exergy_per_mg_uj: 4200000000,
+              observed_mtbf_sec: 864000,
+              signed_proof: true
+            },
+            `Recorded ATECC608A-signed ThermodynamicProofRecordV50 for ${primaryBpId}.`
+          );
+          await refreshFranchises();
+        });
+      }
+
+      const montageBtn = document.getElementById('l6-franchise-montage-btn');
+      if (montageBtn) {
+        montageBtn.addEventListener('click', async () => {
+          await this.dispatchDaemonCommand(
+            'franchise_publish_montage',
+            {
+              blueprint_id: primaryBpId,
+              montage_id: `montage-${Date.now()}`,
+              title: '15% Regional Harvest Fermentation Montage',
+              surface_reserve_bp: 1500
+            },
+            'Published 15% Greenfield Montage inside HACCP/LOTO guardrails.'
+          );
+          await refreshFranchises();
+        });
+      }
+
+      const offloadBtn = document.getElementById('l6-franchise-offload-btn');
+      if (offloadBtn) {
+        offloadBtn.addEventListener('click', async () => {
+          await this.dispatchDaemonCommand(
+            'franchise_offload_tier3',
+            {
+              task_id: `task-tier3-${Date.now()}`,
+              required_capability: 'precision_cnc_3axis',
+              required_capability_mask: 4,
+              claimed_exergy_uj: 3600000000000
+            },
+            'Submitted Tier-3 hard-block offload via col-swarmd ClaimHandle.'
+          );
+          await refreshFranchises();
+        });
+      }
     }
   };
 

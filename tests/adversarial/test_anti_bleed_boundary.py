@@ -19,6 +19,8 @@ ROOT = Path("/Users/raffaine/dev/collective")
 BACKLOG_PATH = ROOT / "SOVEREIGN_STACK_BACKLOG.md"
 UHAI_PATH = ROOT / "core/1_simulation/src/uhai/uhai_ring_buffer.hpp"
 GATEWAY_PATH = ROOT / "src/daemons/col-gatewayd/gateway_server.hpp"
+COMMONS_PATH = ROOT / "src/daemons/col-commonsd/commons_engine.hpp"
+SWARM_PATH = ROOT / "src/daemons/col-swarmd/swarm_engine.hpp"
 EXECD_PATH = ROOT / "src/daemons/col-execd/execd_self_host.hpp"
 STORAGED_PATH = ROOT / "src/daemons/col-storaged/storaged_engine.hpp"
 STORAGED_MAIN_PATH = ROOT / "src/daemons/col-storaged/main.cpp"
@@ -53,6 +55,8 @@ class TestAntiBleedContainment(unittest.TestCase):
         cls.backlog_lines = cls.backlog_text.splitlines()
         cls.uhai_text = UHAI_PATH.read_text(encoding="utf-8")
         cls.gateway_text = GATEWAY_PATH.read_text(encoding="utf-8")
+        cls.commons_text = COMMONS_PATH.read_text(encoding="utf-8")
+        cls.swarm_text = SWARM_PATH.read_text(encoding="utf-8")
         cls.execd_text = EXECD_PATH.read_text(encoding="utf-8")
         cls.storaged_text = STORAGED_PATH.read_text(encoding="utf-8")
         cls.storaged_main_text = STORAGED_MAIN_PATH.read_text(encoding="utf-8")
@@ -93,10 +97,17 @@ class TestAntiBleedContainment(unittest.TestCase):
             "sizeof(SpatialIntentPayload) == 288",
             "sizeof(FlowContract) == 64",
             "sizeof(L4ExecutionTelemetry) == 104",
+            "sizeof(ClaimHandle) == 24",
+            "sizeof(UpwardYieldPacket) == 456",
             "sizeof(MigrationWaveArrivalEvent) == 40",
             "sizeof(TrustRingPromotionEvent) == 40",
         ):
             self.assertIn(sz, self.uhai_text)
+        self.assertNotIn("claimant_did", self.uhai_text)
+        self.assertNotIn("required_exergy_mj", self.uhai_text)
+        self.assertNotIn("claimant_did", self.gateway_text)
+        self.assertNotIn("claimant_did", self.execd_text)
+        self.assertNotIn("claimant_did", self.kms_text)
 
         act_match = re.search(
             r"struct\s+alignas\(8\)\s+ActuatorCommand\s*\{(.*?)\};",
@@ -117,6 +128,8 @@ class TestAntiBleedContainment(unittest.TestCase):
         headers = {
             "uhai_ring_buffer.hpp": self.uhai_text,
             "gateway_server.hpp": self.gateway_text,
+            "commons_engine.hpp": self.commons_text,
+            "swarm_engine.hpp": self.swarm_text,
             "execd_self_host.hpp": self.execd_text,
             "storaged_engine.hpp": self.storaged_text,
             "col-storaged/main.cpp": self.storaged_main_text,

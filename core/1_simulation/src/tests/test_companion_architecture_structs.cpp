@@ -21,6 +21,12 @@ enum class ApprovalStatus : uint8_t {
     ESCALATED_ASSEMBLY = 0x03
 };
 
+struct alignas(8) ClaimHandle {
+    uint8_t  prf_tag[16];      // Pseudorandom cryptographic claim handle tag (zero plaintext DID)
+    uint32_t capability_mask;  // Authorized Layer 4/2 hardware capability bitmask
+    uint32_t expiry_tick;      // Monotonic expiration tick
+};
+
 // Memory-aligned packet received across l4_l5.sock
 struct alignas(8) UpwardYieldPacket {
     uint64_t yield_id;                  // Monotonic yield identifier
@@ -30,8 +36,10 @@ struct alignas(8) UpwardYieldPacket {
     uint8_t priority_tier;              // 1 to 5
     uint8_t reserved[6];                // Alignment padding
     char task_gate_id[64];              // BPMN activity ID (e.g. "Gate_Quality_Inspect")
-    char claimant_did[64];              // Claiming steward's DID
-    int64_t required_exergy_mj;         // Escrow amount (in 3.6 MJ Exergy Credits * 1000)
+    uint8_t anonymous_lease_cid[32];    // Blinded content-addressed L6/L4 lease CID
+    ClaimHandle claim_handle;           // 24B zero-DID PRF capability claim handle
+    uint8_t reserved_handle[8];         // Alignment padding to offset 160
+    int64_t saved_exergy_uj;            // Escrow amount strictly in microjoules (1 MJ = 10^12 uJ)
     char description[256];              // Human-readable task description
     uint8_t sha256_spec_digest[32];     // Hash of task specification
 };
@@ -152,8 +160,10 @@ int main() {
     std::cout << "priority_tier offset: " << offsetof(UpwardYieldPacket, priority_tier) << std::endl;
     std::cout << "reserved offset: " << offsetof(UpwardYieldPacket, reserved) << std::endl;
     std::cout << "task_gate_id offset: " << offsetof(UpwardYieldPacket, task_gate_id) << std::endl;
-    std::cout << "claimant_did offset: " << offsetof(UpwardYieldPacket, claimant_did) << std::endl;
-    std::cout << "required_exergy_mj offset: " << offsetof(UpwardYieldPacket, required_exergy_mj) << std::endl;
+    std::cout << "anonymous_lease_cid offset: " << offsetof(UpwardYieldPacket, anonymous_lease_cid) << std::endl;
+    std::cout << "claim_handle offset: " << offsetof(UpwardYieldPacket, claim_handle) << std::endl;
+    std::cout << "reserved_handle offset: " << offsetof(UpwardYieldPacket, reserved_handle) << std::endl;
+    std::cout << "saved_exergy_uj offset: " << offsetof(UpwardYieldPacket, saved_exergy_uj) << std::endl;
     std::cout << "description offset: " << offsetof(UpwardYieldPacket, description) << std::endl;
     std::cout << "sha256_spec_digest offset: " << offsetof(UpwardYieldPacket, sha256_spec_digest) << std::endl;
 

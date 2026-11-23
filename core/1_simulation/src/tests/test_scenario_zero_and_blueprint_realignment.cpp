@@ -229,12 +229,15 @@ TEST_CASE("Law 2.1: Canonical JSON-LD Blueprints & Stage-1 Artifact Catalog Boot
 
     const auto bp_dir = FindBlueprintDir();
 
-    const std::array<std::string, 5> facility_blueprints = {
+    const std::array<std::string, 8> facility_blueprints = {
         "bp_alpha_stage1_solar_array.jsonld",
         "bp_zero_stage1_homelab_workstation.jsonld",
         "bp_gamma_stage1_hearth_and_garden.jsonld",
         "bp_beta_stage1_cargo_trike_depot.jsonld",
-        "bp_delta_stage1_childcare_pod.jsonld"
+        "bp_delta_stage1_childcare_pod.jsonld",
+        "bp_franchise_burger_ferment_kitchen.jsonld",
+        "bp_franchise_keyline_pea_soup_hearth.jsonld",
+        "bp_franchise_solar_joinery_microfab.jsonld"
     };
 
     for (const auto& filename : facility_blueprints) {
@@ -243,6 +246,7 @@ TEST_CASE("Law 2.1: Canonical JSON-LD Blueprints & Stage-1 Artifact Catalog Boot
         REQUIRE(std::filesystem::exists(full_path));
         const std::string content = ReadFileToString(full_path);
         REQUIRE_FALSE(content.empty());
+        REQUIRE(content.find("\"@context\"") != std::string::npos);
         REQUIRE(content.find("\"realWorldEngineeringSpec\"") != std::string::npos);
         REQUIRE(content.find("\"oasisSimulationProjection\"") != std::string::npos);
     }
@@ -265,18 +269,24 @@ TEST_CASE("Law 2.1: Canonical JSON-LD Blueprints & Stage-1 Artifact Catalog Boot
     ArtifactRegistry reg{};
     BootstrapDefaultStage1ArtifactCatalog(reg);
     const std::size_t loaded_from_disk = LoadBlueprintCatalogFromDirectory(reg, bp_dir.string());
-    REQUIRE(loaded_from_disk == 5U);
-    REQUIRE(reg.blueprint_count == 5U);
+    REQUIRE(loaded_from_disk == 8U);
+    REQUIRE(reg.blueprint_count == 8U);
     REQUIRE(reg.FindBlueprintByName("Stage1_Solar_Array_400W") != nullptr);
     REQUIRE(reg.FindBlueprintByName("bp_alpha_stage1_solar_array") != nullptr);
     REQUIRE(reg.FindBlueprintByName("Stage1_Zero_Homelab_Workstation") != nullptr);
     REQUIRE(reg.FindBlueprintByName("Stage1_Gamma_Hearth_And_Garden") != nullptr);
     REQUIRE(reg.FindBlueprintByName("Stage1_Beta_Cargo_ETrike_Depot") != nullptr);
     REQUIRE(reg.FindBlueprintByName("Stage1_Delta_Childcare_Pod") != nullptr);
+    REQUIRE(reg.FindBlueprintByName("bp_franchise_burger_ferment_kitchen") != nullptr);
+    REQUIRE(reg.FindBlueprintByName("bp_franchise_keyline_pea_soup_hearth") != nullptr);
+    REQUIRE(reg.FindBlueprintByName("bp_franchise_solar_joinery_microfab") != nullptr);
 
     const std::string serialized_json = SerializeArtifactCatalogToJson(reg);
     REQUIRE(serialized_json.find("Stage1_Solar_Array_400W") != std::string::npos);
     REQUIRE(serialized_json.find("Stage1_Delta_Childcare_Pod") != std::string::npos);
+    REQUIRE(serialized_json.find("bp_franchise_burger_ferment_kitchen") != std::string::npos);
+    REQUIRE(serialized_json.find("bp_franchise_keyline_pea_soup_hearth") != std::string::npos);
+    REQUIRE(serialized_json.find("bp_franchise_solar_joinery_microfab") != std::string::npos);
 }
 
 TEST_CASE("Law 2.2: Zero-C++-Touch Synthetic Blueprint E2E Invariant", "[blueprints][synthetic][law2]") {

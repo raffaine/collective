@@ -111,8 +111,13 @@ TEST_CASE("STORY-16.2: 3-Tier BPMN Hardware Adaptation Cascade (Zero IEEE-754 Fl
         REQUIRE(pkt.yield_id == 42ULL);
         REQUIRE(pkt.workflow_token_id == 303ULL);
         REQUIRE(pkt.reason == YieldReason::TRUE_CONSTRAINT_HARD_BLOCK);
-        REQUIRE(std::string(pkt.claimant_did) == "cid:anon:l4-execd-bom-lease");
-        REQUIRE(pkt.required_exergy_mj == 3LL);
+        REQUIRE(std::memcmp(
+                    pkt.anonymous_lease_cid,
+                    oasis::uhai::MakeAnonymousLeaseCid("cid:anon:l4-execd-bom-lease").data(),
+                    sizeof(pkt.anonymous_lease_cid)) == 0);
+        REQUIRE(pkt.claim_handle.capability_mask == 0x04U);
+        REQUIRE(pkt.claim_handle.expiry_tick > 42U);
+        REQUIRE(pkt.saved_exergy_uj == 3000000000000LL);
 
         REQUIRE(res.semantic_diff.yield_reason == YieldReason::TRUE_CONSTRAINT_HARD_BLOCK);
         REQUIRE(res.semantic_diff.cascade_tier == 3U);

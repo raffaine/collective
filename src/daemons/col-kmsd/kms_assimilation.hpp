@@ -685,8 +685,11 @@ static_assert(alignof(SubstrateDriftAlert) == 8, "SubstrateDriftAlert must be 8-
         out_yield_packet->priority_tier = 2U;
         std::snprintf(out_yield_packet->task_gate_id, sizeof(out_yield_packet->task_gate_id),
                       "%s", "Gate_Substrate_Drift_Adapter");
-        std::snprintf(out_yield_packet->claimant_did, sizeof(out_yield_packet->claimant_did),
-                      "%s", "cid:anon:l5-kmsd-substrate-drift");
+        const auto anon_cid = oasis::uhai::MakeAnonymousLeaseCid("cid:anon:l5-kmsd-substrate-drift");
+        std::memcpy(out_yield_packet->anonymous_lease_cid, anon_cid.data(), anon_cid.size());
+        out_yield_packet->claim_handle = oasis::uhai::MakeClaimHandle(
+            "cid:anon:l5-kmsd-substrate-drift", 0x02U, 864000U);
+        out_yield_packet->saved_exergy_uj = 0LL;
         std::snprintf(out_yield_packet->description, sizeof(out_yield_packet->description),
                       "%s", alert.summary.c_str());
     }

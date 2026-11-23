@@ -2,7 +2,10 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
+#include <map>
 #include <string>
+#include <string_view>
 #include <vector>
 
 #if __has_include("stack/shared_stack_runtime.hpp")
@@ -54,11 +57,33 @@ struct alignas(8) SwarmClusterNode {
     uint32_t    l6_requests_published{0U};
     uint32_t    l3_surplus_offers_posted{0U};
     [[maybe_unused]] uint8_t pad_[4]{0U};
+    int64_t     max_thermal_power_mw{3000000LL};
+    int64_t     max_temp_mk{523150LL};
+    uint32_t    hardware_capability_mask{0x03U};
+    uint32_t    proofs_gossiped_count{0U};
+    bool        has_sterile_autoclave{false};
+    bool        has_convection_oven{true};
+    [[maybe_unused]] uint8_t cap_pad_[6]{0U};
 };
 static_assert(alignof(SwarmClusterNode) == 8, "SwarmClusterNode must be 8-byte aligned.");
 
+struct alignas(8) Tier3OffloadReceipt {
+    uint64_t yield_id{0ULL};
+    uint32_t required_capability_mask{0U};
+    bool     claim_handle_verified{false};
+    bool     accepted{false};
+    [[maybe_unused]] uint8_t pad_0_[2]{0U};
+    std::string offload_id{};
+    std::string task_id{};
+    std::string target_cluster_id{};
+    std::string reason{};
+};
+static_assert(alignof(Tier3OffloadReceipt) == 8, "Tier3OffloadReceipt must be 8-byte aligned.");
+
 struct alignas(8) SwarmState {
-    std::vector<SwarmClusterNode> clusters{};
+    std::vector<SwarmClusterNode>   clusters{};
+    std::map<uint64_t, uint64_t>    gossiped_proof_ticks{};
+    std::vector<Tier3OffloadReceipt> offload_receipts{};
     SplitMix64                    rng{0xC011EC717E2026ULL};
     uint64_t                      last_stepped_tick{0ULL};
     uint64_t                      total_events_emitted{0ULL};
@@ -83,6 +108,11 @@ struct alignas(8) SwarmState {
             north_oak.title = "North-Oak 5-Household Garden & Kitchen Cluster";
             north_oak.specialty_domain = "AGROECOLOGY_AND_SOIL";
             north_oak.household_count = 5U;
+            north_oak.hardware_capability_mask = 0x03U;
+            north_oak.max_thermal_power_mw = 2400000LL;
+            north_oak.max_temp_mk = 523150LL;
+            north_oak.has_convection_oven = true;
+            north_oak.has_sterile_autoclave = false;
             clusters.push_back(north_oak);
         }
         {
@@ -91,6 +121,11 @@ struct alignas(8) SwarmState {
             creekside.title = "Creekside 4-Garage Tool & Timber Cluster";
             creekside.specialty_domain = "JOINERY_AND_HEAVY_HAUL";
             creekside.household_count = 4U;
+            creekside.hardware_capability_mask = 0x02U;
+            creekside.max_thermal_power_mw = 6000000LL;
+            creekside.max_temp_mk = 1573150LL;
+            creekside.has_convection_oven = false;
+            creekside.has_sterile_autoclave = false;
             clusters.push_back(creekside);
         }
         {
@@ -99,6 +134,11 @@ struct alignas(8) SwarmState {
             sunnyside.title = "Sunnyside 6-Family Care & Hearth Cluster";
             sunnyside.specialty_domain = "HEARTH_TIFFINS_AND_CARE";
             sunnyside.household_count = 6U;
+            sunnyside.hardware_capability_mask = 0x05U; // includes sterile autoclave capability (bit 2 = 0x04)
+            sunnyside.max_thermal_power_mw = 4000000LL;
+            sunnyside.max_temp_mk = 523150LL;
+            sunnyside.has_convection_oven = true;
+            sunnyside.has_sterile_autoclave = true;
             clusters.push_back(sunnyside);
         }
     }
@@ -376,6 +416,107 @@ inline void StepPeerClusterSwarm(
     }
 }
 
+// ============================================================================
+// SS-EP12-002 — ClaimHandle Check, Thermodynamic Proof Gossip & Tier 3 Offload
+// ============================================================================
+
+[[nodiscard]] inline bool VerifyClaimHandleForTask(
+    const oasis::uhai::ClaimHandle& handle,
+    uint32_t required_capability_mask,
+    uint32_t current_tick = 1U) noexcept {
+    bool non_zero_prf = false;
+    for (uint8_t b : handle.prf_tag) {
+        if (b != 0U) {
+            non_zero_prf = true;
+            break;
+        }
+    }
+    if (!non_zero_prf) {
+        return false;
+    }
+    if (handle.expiry_tick <= current_tick) {
+        return false;
+    }
+    if ((handle.capability_mask & required_capability_mask) != required_capability_mask) {
+        return false;
+    }
+    return true;
+}
+
+[[nodiscard]] inline bool GossipThermodynamicProof(
+    oasis::stack::SharedStackRuntime& target_node,
+    SwarmState& swarm,
+    uint64_t blueprint_cid_hash,
+    uint32_t spoilage_rate_bp,
+    int64_t exergy_per_mg_uj,
+    uint32_t observed_mtbf_sec,
+    uint64_t tick) {
+    if (blueprint_cid_hash == 0ULL) {
+        return false;
+    }
+    swarm.InitializeDefaultClusters();
+    swarm.gossiped_proof_ticks[blueprint_cid_hash] = tick;
+    for (auto& c : swarm.clusters) {
+        ++c.proofs_gossiped_count;
+    }
+    ++swarm.total_events_emitted;
+
+    oasis::stack::L3MeshWeatherEvent ev{};
+    ev.event_id = "sw_proof:" + std::to_string(swarm.total_events_emitted);
+    ev.cluster_id = swarm.clusters.empty() ? "cluster:mesh" : swarm.clusters.front().cluster_id;
+    ev.cluster_title = "Federated Lineage Proof Gossip";
+    ev.event_category = "THERMODYNAMIC_PROOF_GOSSIP";
+    ev.summary = "Gossiped empirical proof CID=0x" + std::to_string(blueprint_cid_hash) +
+                 " (spoilage=" + std::to_string(spoilage_rate_bp) +
+                 " bp, mtbf=" + std::to_string(observed_mtbf_sec) + " s)";
+    ev.exergy_delta_uj = (exergy_per_mg_uj >= 0LL) ? static_cast<uint64_t>(exergy_per_mg_uj) : 0ULL;
+    ev.tick = tick;
+    target_node.PushMeshWeatherEvent(ev);
+    return true;
+}
+
+[[nodiscard]] inline Tier3OffloadReceipt RouteTier3HardBlockOffload(
+    const oasis::uhai::UpwardYieldPacket& yield_pkt,
+    SwarmState& swarm,
+    uint32_t required_capability_mask,
+    uint64_t current_tick = 1U) {
+    swarm.InitializeDefaultClusters();
+    Tier3OffloadReceipt receipt{};
+    receipt.yield_id = yield_pkt.yield_id;
+    receipt.required_capability_mask = required_capability_mask;
+    receipt.task_id = std::string(yield_pkt.task_gate_id);
+    receipt.offload_id = "offload_" + std::to_string(swarm.offload_receipts.size() + 1U);
+
+    if (!VerifyClaimHandleForTask(
+            yield_pkt.claim_handle,
+            required_capability_mask,
+            static_cast<uint32_t>(current_tick))) {
+        receipt.claim_handle_verified = false;
+        receipt.accepted = false;
+        receipt.reason = "CLAIM_HANDLE_INVALID_OR_SCOPE_MISMATCH";
+        swarm.offload_receipts.push_back(receipt);
+        return receipt;
+    }
+
+    receipt.claim_handle_verified = true;
+    for (auto& cluster : swarm.clusters) {
+        if ((cluster.hardware_capability_mask & required_capability_mask) == required_capability_mask) {
+            ++cluster.tasks_claimed_count;
+            ++swarm.total_events_emitted;
+            receipt.accepted = true;
+            receipt.target_cluster_id = cluster.cluster_id;
+            receipt.reason = "ACCEPTED_BY_CAPABLE_FEDERATED_PEER";
+            swarm.offload_receipts.push_back(receipt);
+            return receipt;
+        }
+    }
+
+    receipt.accepted = false;
+    receipt.reason = "NO_FEDERATED_PEER_WITH_REQUIRED_CAPABILITY";
+    swarm.offload_receipts.push_back(receipt);
+    return receipt;
+}
+
 } // namespace oasis::swarm
 
 namespace oasis::daemons::swarmd {
@@ -385,6 +526,10 @@ using namespace oasis::swarm;
 namespace oasis::stack {
 using oasis::swarm::SplitMix64;
 using oasis::swarm::SwarmClusterNode;
+using oasis::swarm::Tier3OffloadReceipt;
 using oasis::swarm::SwarmState;
 using oasis::swarm::StepPeerClusterSwarm;
+using oasis::swarm::VerifyClaimHandleForTask;
+using oasis::swarm::GossipThermodynamicProof;
+using oasis::swarm::RouteTier3HardBlockOffload;
 } // namespace oasis::stack

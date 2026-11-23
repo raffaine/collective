@@ -25,6 +25,18 @@
 #include "daemons/col-kmsd/kms_assimilation.hpp"
 #endif
 
+#if __has_include("../daemons/col-storaged/storaged_engine.hpp")
+#include "../daemons/col-storaged/storaged_engine.hpp"
+#elif __has_include("daemons/col-storaged/storaged_engine.hpp")
+#include "daemons/col-storaged/storaged_engine.hpp"
+#endif
+
+#if __has_include("../daemons/col-commonsd/commons_engine.hpp")
+#include "../daemons/col-commonsd/commons_engine.hpp"
+#elif __has_include("daemons/col-commonsd/commons_engine.hpp")
+#include "daemons/col-commonsd/commons_engine.hpp"
+#endif
+
 namespace oasis::stack {
 
 // ============================================================================
@@ -1199,6 +1211,7 @@ public:
         TryEnrichNeedsFromJsonLd(jsonld_hint_path);
         InitializeGenesisDecisionsAndWorkflows();
         InitializeScenarioZeroSoftwareIdentity();
+        InitializeFranchiseRegistry();
         EvaluateBpmnTokensAndDependencies();
         RefreshL4AutomationModalities();
         RefreshClusterNodeSummaries();
@@ -1465,6 +1478,181 @@ public:
             << "  \"semantic_diffs\": ";
         AppendSemanticDiffArrayJson(oss, 2U);
         oss << "\n"
+            << "}\n";
+        return oss.str();
+    }
+
+    // ------------------------------------------------------------------------
+    // Sprint 26 — Sovereign Library Open-Source Franchising Modes 1–4
+    // ------------------------------------------------------------------------
+
+    [[nodiscard]] const oasis::commons::FranchiseRegistryEngine& FranchiseRegistry() const noexcept {
+        return franchise_registry_;
+    }
+
+    [[nodiscard]] oasis::commons::FranchiseRegistryEngine& MutableFranchiseRegistry() noexcept {
+        return franchise_registry_;
+    }
+
+    [[nodiscard]] const oasis::daemons::storaged::StoragedEngine& StoragedEngine() const noexcept {
+        return storaged_engine_;
+    }
+
+    [[nodiscard]] oasis::daemons::storaged::StoragedEngine& MutableStoragedEngine() noexcept {
+        return storaged_engine_;
+    }
+
+    [[nodiscard]] bool InstantiateFranchiseTurnkey(
+        std::string_view blueprint_id,
+        std::string_view node_id = "node-00:lot402") {
+        return franchise_registry_.InstantiateTurnkeyBlueprint(blueprint_id, node_id);
+    }
+
+    [[nodiscard]] bool ForkFranchiseDelta(
+        std::string_view parent_blueprint_id,
+        std::string_view new_blueprint_id,
+        std::string_view new_title,
+        std::string_view substitution_from,
+        std::string_view substitution_to,
+        int64_t proposed_kill_temp_mk = oasis::commons::kBigelowMinKillTempMk,
+        int64_t proposed_cold_chain_temp_mk = oasis::commons::kMaxColdChainTempMk,
+        bool proposed_loto_enabled = true) {
+        return franchise_registry_.ForkBlueprintLocalizedDelta(
+            parent_blueprint_id,
+            new_blueprint_id,
+            new_title,
+            substitution_from,
+            substitution_to,
+            proposed_kill_temp_mk,
+            proposed_cold_chain_temp_mk,
+            proposed_loto_enabled);
+    }
+
+    [[nodiscard]] bool RecordFranchiseBatchProof(
+        std::string_view blueprint_id,
+        uint32_t batch_count,
+        uint32_t spoilage_rate_bp,
+        int64_t exergy_per_mg_uj,
+        uint32_t observed_mtbf_sec,
+        bool signed_proof,
+        uint64_t explicit_cid_hash = 0ULL) {
+        uint64_t cid_hash = explicit_cid_hash;
+        if (cid_hash == 0ULL && !blueprint_id.empty()) {
+            if (const auto* bp = franchise_registry_.FindBlueprint(blueprint_id)) {
+                cid_hash = bp->blueprint_cid_hash;
+            } else {
+                cid_hash = oasis::commons::HashBlueprintId64(blueprint_id);
+            }
+        }
+        oasis::daemons::storaged::ThermodynamicProofRecordV50 rec{};
+        rec.blueprint_cid_hash = cid_hash;
+        rec.timestamp_hlc = 1728750000000000000ULL + (current_tick_ * 1000000000ULL);
+        rec.exergy_per_mg_uj = exergy_per_mg_uj;
+        rec.spoilage_rate_bp = spoilage_rate_bp;
+        rec.observed_mtbf_sec = observed_mtbf_sec;
+        rec.batch_count = batch_count;
+        rec.signed_proof = signed_proof ? 1U : 0U;
+        return storaged_engine_.RecordThermodynamicProof(rec);
+    }
+
+    [[nodiscard]] std::vector<oasis::daemons::storaged::ThermodynamicProofRecordV50> GetFranchiseLineageRanking() const {
+        return storaged_engine_.RankEmpiricalLineage();
+    }
+
+    [[nodiscard]] bool PublishFranchiseMontage(
+        std::string_view blueprint_id,
+        std::string_view montage_id,
+        std::string_view title,
+        uint32_t surface_reserve_bp = 1500U) {
+        return franchise_registry_.PublishGreenfieldMontage(
+            blueprint_id, montage_id, title, surface_reserve_bp);
+    }
+
+    [[nodiscard]] std::string SerializeFranchisesJson(
+        std::string_view transport = "in_process",
+        std::string_view offload_receipts_json = "[]") const {
+        const auto& bps = franchise_registry_.AllBlueprints();
+        const auto rankings = storaged_engine_.RankEmpiricalLineage();
+        const auto& montages = franchise_registry_.AllMontages();
+
+        std::ostringstream oss;
+        oss << "{\n"
+            << "  \"layer\": 6,\n"
+            << "  \"lens\": \"franchises\",\n"
+            << "  \"endpoint\": \"/api/l6/v1/franchises\",\n"
+            << "  \"read_only\": false,\n"
+            << "  \"qudt_si_core\": true,\n"
+            << "  \"transport\": \"" << json_util::Escape(transport) << "\",\n"
+            << "  \"last_command_status\": \"" << json_util::Escape(last_command_status_) << "\",\n"
+            << "  \"franchises\": [\n";
+        size_t bp_idx = 0U;
+        for (const auto& [bp_id, rec] : bps) {
+            (void)bp_id;
+            oss << "    {\n"
+                << "      \"blueprint_id\": \"" << json_util::Escape(rec.blueprint_id) << "\",\n"
+                << "      \"parent_blueprint_id\": \"" << json_util::Escape(rec.parent_blueprint_id) << "\",\n"
+                << "      \"prov_was_derived_from\": \"" << json_util::Escape(rec.prov_was_derived_from) << "\",\n"
+                << "      \"blueprint_cid\": \"" << json_util::Escape(rec.blueprint_cid) << "\",\n"
+                << "      \"blueprint_cid_hash\": " << rec.blueprint_cid_hash << ",\n"
+                << "      \"title\": \"" << json_util::Escape(rec.title) << "\",\n"
+                << "      \"domain\": \"" << json_util::Escape(rec.domain) << "\",\n"
+                << "      \"node_id\": \"" << json_util::Escape(rec.node_id) << "\",\n"
+                << "      \"instantiated\": " << (rec.instantiated ? "true" : "false") << ",\n"
+                << "      \"is_fork\": " << (rec.is_fork ? "true" : "false") << ",\n"
+                << "      \"min_kill_temp_mk\": " << rec.min_kill_temp_mk << ",\n"
+                << "      \"max_cold_chain_temp_mk\": " << rec.max_cold_chain_temp_mk << ",\n"
+                << "      \"loto_interlock_required\": " << (rec.loto_interlock_required ? "true" : "false") << ",\n"
+                << "      \"haccp_locked\": " << (rec.haccp_locked ? "true" : "false") << ",\n"
+                << "      \"loto_locked\": " << (rec.loto_locked ? "true" : "false") << ",\n"
+                << "      \"montage_published\": " << (rec.montage_published ? "true" : "false") << ",\n"
+                << "      \"montage_surface_reserve_bp\": " << rec.montage_surface_reserve_bp << ",\n"
+                << "      \"substitutions\": [";
+            for (size_t s = 0U; s < rec.substitutions.size(); ++s) {
+                oss << "\"" << json_util::Escape(rec.substitutions[s]) << "\""
+                    << (s + 1U < rec.substitutions.size() ? ", " : "");
+            }
+            oss << "]\n"
+                << "    }" << (++bp_idx < bps.size() ? ",\n" : "\n");
+        }
+        oss << "  ],\n"
+            << "  \"lineage_ranking\": [\n";
+        for (size_t i = 0U; i < rankings.size(); ++i) {
+            const auto& r = rankings[i];
+            const auto* bp = franchise_registry_.FindByCidHash(r.blueprint_cid_hash);
+            const std::string resolved_id = (bp != nullptr)
+                ? bp->blueprint_id
+                : ("cid_hash_" + std::to_string(r.blueprint_cid_hash));
+            const std::string resolved_cid = (bp != nullptr)
+                ? bp->blueprint_cid
+                : ("cid:hash:" + std::to_string(r.blueprint_cid_hash));
+            oss << "    {\n"
+                << "      \"rank\": " << (i + 1U) << ",\n"
+                << "      \"blueprint_id\": \"" << json_util::Escape(resolved_id) << "\",\n"
+                << "      \"blueprint_cid\": \"" << json_util::Escape(resolved_cid) << "\",\n"
+                << "      \"blueprint_cid_hash\": " << r.blueprint_cid_hash << ",\n"
+                << "      \"spoilage_rate_bp\": " << r.spoilage_rate_bp << ",\n"
+                << "      \"exergy_per_mg_uj\": " << r.exergy_per_mg_uj << ",\n"
+                << "      \"observed_mtbf_sec\": " << r.observed_mtbf_sec << ",\n"
+                << "      \"batch_count\": " << r.batch_count << ",\n"
+                << "      \"signed_proof\": " << (r.signed_proof != 0U ? "true" : "false") << "\n"
+                << "    }" << (i + 1U < rankings.size() ? ",\n" : "\n");
+        }
+        oss << "  ],\n"
+            << "  \"montages\": [\n";
+        for (size_t m = 0U; m < montages.size(); ++m) {
+            const auto& mt = montages[m];
+            oss << "    {\n"
+                << "      \"montage_id\": \"" << json_util::Escape(mt.montage_id) << "\",\n"
+                << "      \"blueprint_id\": \"" << json_util::Escape(mt.blueprint_id) << "\",\n"
+                << "      \"title\": \"" << json_util::Escape(mt.title) << "\",\n"
+                << "      \"surface_reserve_bp\": " << mt.surface_reserve_bp << ",\n"
+                << "      \"haccp_locked\": " << (mt.haccp_locked ? "true" : "false") << ",\n"
+                << "      \"loto_locked\": " << (mt.loto_locked ? "true" : "false") << ",\n"
+                << "      \"status\": \"" << json_util::Escape(mt.status) << "\"\n"
+                << "    }" << (m + 1U < montages.size() ? ",\n" : "\n");
+        }
+        oss << "  ],\n"
+            << "  \"offload_receipts\": " << offload_receipts_json << "\n"
             << "}\n";
         return oss.str();
     }
@@ -3570,6 +3758,91 @@ public:
             return SerializeFullNodeSnapshotJson();
         }
 
+        if (resolved_action == "franchise_instantiate_turnkey") {
+            const std::string blueprint_id = json_util::ExtractString(
+                args, "blueprint_id", "bp_franchise_burger_ferment_kitchen");
+            const std::string node_id = json_util::ExtractString(args, "node_id", "node-00:lot402");
+            const bool ok = InstantiateFranchiseTurnkey(blueprint_id, node_id);
+            if (!ok) {
+                last_command_status_ = franchise_registry_.LastError();
+                return "{\n  \"ok\": false,\n  \"error\": \"" +
+                       json_util::Escape(last_command_status_) +
+                       "\",\n  \"action\": \"franchise_instantiate_turnkey\"\n}\n";
+            }
+            last_command_status_ = "OK";
+            return SerializeFullNodeSnapshotJson();
+        }
+
+        if (resolved_action == "franchise_fork_delta") {
+            const std::string parent_id = json_util::ExtractString(
+                args, "parent_blueprint_id", "bp_franchise_burger_ferment_kitchen");
+            const std::string new_id = json_util::ExtractString(
+                args, "new_blueprint_id", "bp_franchise_local_delta_v1");
+            std::string title = json_util::ExtractString(args, "new_title");
+            if (title.empty()) {
+                title = json_util::ExtractString(args, "title", new_id);
+            }
+            const std::string sub_from = json_util::ExtractString(args, "substitution_from");
+            const std::string sub_to = json_util::ExtractString(args, "substitution_to");
+            const int64_t kill_mk = json_util::ExtractInt64(
+                args, "proposed_kill_temp_mk", oasis::commons::kBigelowMinKillTempMk);
+            const int64_t cold_mk = json_util::ExtractInt64(
+                args, "proposed_cold_chain_temp_mk", oasis::commons::kMaxColdChainTempMk);
+            const bool loto_ok = json_util::ExtractBool(args, "proposed_loto_enabled", true);
+            const bool ok = ForkFranchiseDelta(
+                parent_id, new_id, title, sub_from, sub_to, kill_mk, cold_mk, loto_ok);
+            if (!ok) {
+                last_command_status_ = franchise_registry_.LastError();
+                return "{\n  \"ok\": false,\n  \"error\": \"" +
+                       json_util::Escape(last_command_status_) +
+                       "\",\n  \"action\": \"franchise_fork_delta\"\n}\n";
+            }
+            last_command_status_ = "OK";
+            return SerializeFullNodeSnapshotJson();
+        }
+
+        if (resolved_action == "franchise_record_proof") {
+            const std::string blueprint_id = json_util::ExtractString(
+                args, "blueprint_id", "bp_franchise_burger_ferment_kitchen");
+            const uint32_t batch_count = static_cast<uint32_t>(
+                json_util::ExtractUint64(args, "batch_count", 1ULL));
+            const uint32_t spoilage_bp = static_cast<uint32_t>(
+                json_util::ExtractUint64(args, "spoilage_rate_bp", 150ULL));
+            const int64_t exergy_uj = json_util::ExtractInt64(args, "exergy_per_mg_uj", 2000000LL);
+            const uint32_t mtbf_sec = static_cast<uint32_t>(
+                json_util::ExtractUint64(args, "observed_mtbf_sec", 604800ULL));
+            const bool signed_proof = json_util::ExtractBool(args, "signed_proof", false);
+            const uint64_t cid_hash = json_util::ExtractUint64(args, "blueprint_cid_hash", 0ULL);
+            const bool ok = RecordFranchiseBatchProof(
+                blueprint_id, batch_count, spoilage_bp, exergy_uj, mtbf_sec, signed_proof, cid_hash);
+            if (!ok) {
+                last_command_status_ = "THERMODYNAMIC_PROOF_REJECTED";
+                return "{\n  \"ok\": false,\n  \"error\": \"THERMODYNAMIC_PROOF_REJECTED\",\n"
+                       "  \"action\": \"franchise_record_proof\"\n}\n";
+            }
+            last_command_status_ = "OK";
+            return SerializeFullNodeSnapshotJson();
+        }
+
+        if (resolved_action == "franchise_publish_montage") {
+            const std::string blueprint_id = json_util::ExtractString(
+                args, "blueprint_id", "bp_franchise_burger_ferment_kitchen");
+            const std::string montage_id = json_util::ExtractString(args, "montage_id");
+            const std::string title = json_util::ExtractString(
+                args, "title", "Greenfield Regional Fermentation Montage");
+            const uint32_t reserve_bp = static_cast<uint32_t>(
+                json_util::ExtractUint64(args, "surface_reserve_bp", 1500ULL));
+            const bool ok = PublishFranchiseMontage(blueprint_id, montage_id, title, reserve_bp);
+            if (!ok) {
+                last_command_status_ = franchise_registry_.LastError();
+                return "{\n  \"ok\": false,\n  \"error\": \"" +
+                       json_util::Escape(last_command_status_) +
+                       "\",\n  \"action\": \"franchise_publish_montage\"\n}\n";
+            }
+            last_command_status_ = "OK";
+            return SerializeFullNodeSnapshotJson();
+        }
+
         if (resolved_action == "reset_homestead_cluster" ||
             resolved_action == "reset_solo_new_player_start" ||
             resolved_action == "RESET_SOLO_NEW_PLAYER_START" ||
@@ -4144,6 +4417,19 @@ private:
         sz_drift_alert_ = collective::l5::SubstrateDriftAlert{};
         sz_last_cascade_ = oasis::daemons::execd::BpmnCascadeAdaptationResult{};
         sz_pending_yields_.clear();
+    }
+
+    void InitializeFranchiseRegistry() {
+        franchise_registry_.BootstrapDefaults();
+        storaged_engine_ = oasis::daemons::storaged::StoragedEngine{};
+
+        // Seed 3 empirical baseline proofs corresponding to the 3 Sovereign Library Turnkey bundles.
+        (void)RecordFranchiseBatchProof(
+            "bp_franchise_keyline_pea_soup_hearth", 12U, 120U, 1800000LL, 864000U, true);
+        (void)RecordFranchiseBatchProof(
+            "bp_franchise_burger_ferment_kitchen", 8U, 180U, 2400000LL, 604800U, true);
+        (void)RecordFranchiseBatchProof(
+            "bp_franchise_solar_joinery_microfab", 6U, 210U, 2900000LL, 1209600U, true);
     }
 
     void AppendAppCapabilityManifestJson(std::ostringstream& oss, size_t indent) const {
@@ -7153,6 +7439,8 @@ private:
     std::vector<collective::l5::NodeMemberVoiceStateV50>            sz_voice_members_{};
     oasis::daemons::execd::BpmnCascadeAdaptationResult              sz_last_cascade_{};
     std::vector<oasis::uhai::UpwardYieldPacket>                     sz_pending_yields_{};
+    oasis::commons::FranchiseRegistryEngine                         franchise_registry_{};
+    oasis::daemons::storaged::StoragedEngine                        storaged_engine_{};
 };
 static_assert(alignof(SharedStackRuntime) == 8, "SharedStackRuntime must be 8-byte aligned.");
 

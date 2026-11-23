@@ -57,6 +57,17 @@ else()
         $<IF:$<TARGET_EXISTS:SDL2::SDL2>,SDL2::SDL2,SDL2::SDL2-static>
     )
 
+    # OpenSSL 3 for Layer 6 Gateway TLS 1.3 + Ed25519 capability verification ONLY
+    # (Strictly excluded from L2-L5 daemons and WebAssembly oasis_engine!)
+    if(NOT DEFINED OPENSSL_ROOT_DIR)
+        if(EXISTS "/opt/homebrew/opt/openssl@3/include/openssl/ssl.h")
+            set(OPENSSL_ROOT_DIR "/opt/homebrew/opt/openssl@3")
+        elseif(EXISTS "/usr/local/opt/openssl@3/include/openssl/ssl.h")
+            set(OPENSSL_ROOT_DIR "/usr/local/opt/openssl@3")
+        endif()
+    endif()
+    find_package(OpenSSL REQUIRED)
+
     enable_testing()
 
     # Sovereign Stack Native Targets
@@ -90,6 +101,13 @@ else()
         add_executable(col_commonsd "${COL_COMMONSD_SRC}")
         target_include_directories(col_commonsd PRIVATE 
             ${CMAKE_CURRENT_SOURCE_DIR}
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-commonsd
+        )
+        target_compile_options(col_commonsd PRIVATE
+            -Wall
+            -Wextra
+            -Wpadded
+            -Werror
         )
         target_link_libraries(col_commonsd PRIVATE 
             spdlog::spdlog
@@ -186,8 +204,17 @@ else()
             ${CMAKE_CURRENT_SOURCE_DIR}
             ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-gatewayd
         )
+        target_compile_definitions(col_gatewayd PRIVATE OASIS_HAS_OPENSSL=1)
+        target_compile_options(col_gatewayd PRIVATE
+            -Wall
+            -Wextra
+            -Wpadded
+            -Werror
+        )
         target_link_libraries(col_gatewayd PRIVATE 
             spdlog::spdlog
+            OpenSSL::SSL
+            OpenSSL::Crypto
             $<$<PLATFORM_ID:Linux>:rt>
         )
         # Create col-gatewayd symlink so both hyphenated and underscored names work
@@ -416,9 +443,12 @@ else()
             ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-gatewayd
             ${CMAKE_CURRENT_SOURCE_DIR}/src/daemons/col-gatewayd
         )
+        target_compile_definitions(test_col_gatewayd PRIVATE OASIS_HAS_OPENSSL=1)
         target_link_libraries(test_col_gatewayd PRIVATE 
             Catch2::Catch2WithMain
             spdlog::spdlog
+            OpenSSL::SSL
+            OpenSSL::Crypto
             $<$<PLATFORM_ID:Linux>:rt>
         )
         add_test(NAME ColGatewaydTests COMMAND test_col_gatewayd)
@@ -586,6 +616,7 @@ else()
             ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-gatewayd
             ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-swarmd
         )
+        target_compile_definitions(test_fixed_point_si_and_l6_localization PRIVATE OASIS_HAS_OPENSSL=1)
         target_compile_options(test_fixed_point_si_and_l6_localization PRIVATE
             -Wall
             -Wextra
@@ -595,6 +626,8 @@ else()
         target_link_libraries(test_fixed_point_si_and_l6_localization PRIVATE
             Catch2::Catch2WithMain
             spdlog::spdlog
+            OpenSSL::SSL
+            OpenSSL::Crypto
             $<$<PLATFORM_ID:Linux>:rt>
         )
         add_test(NAME FixedPointSiAndL6LocalizationTests COMMAND test_fixed_point_si_and_l6_localization)
@@ -700,6 +733,64 @@ else()
             $<$<PLATFORM_ID:Linux>:rt>
         )
         add_test(NAME UniversalBaselineVotingRegimesTests COMMAND test_universal_baseline_voting_regimes)
+    endif()
+
+    # Native Catch2 Gateway L6 Lens Routes, TLS 1.3, Ed25519 Capability & gw_l6.sock Tests (Sprint 26 - Suite #26)
+    if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/tests/test_gateway_l6_lens_routes_and_405_guard.cpp")
+        add_executable(test_gateway_l6_lens_routes_and_405_guard tests/test_gateway_l6_lens_routes_and_405_guard.cpp)
+        target_include_directories(test_gateway_l6_lens_routes_and_405_guard PRIVATE
+            ${CMAKE_CURRENT_SOURCE_DIR}
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/stack
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-gatewayd
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-commonsd
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-storaged
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-swarmd
+        )
+        target_compile_definitions(test_gateway_l6_lens_routes_and_405_guard PRIVATE OASIS_HAS_OPENSSL=1)
+        target_compile_options(test_gateway_l6_lens_routes_and_405_guard PRIVATE
+            -Wall
+            -Wextra
+            -Wpadded
+            -Werror
+        )
+        target_link_libraries(test_gateway_l6_lens_routes_and_405_guard PRIVATE
+            Catch2::Catch2WithMain
+            spdlog::spdlog
+            OpenSSL::SSL
+            OpenSSL::Crypto
+            $<$<PLATFORM_ID:Linux>:rt>
+        )
+        add_test(NAME GatewayL6LensRoutesAnd405GuardTests COMMAND test_gateway_l6_lens_routes_and_405_guard)
+    endif()
+
+    # Native Catch2 Turnkey Blueprint Franchising Modes 1-4 & Empirical Lineage Tests (Sprint 26 - Suite #27)
+    if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/tests/test_turnkey_blueprint_franchising.cpp")
+        add_executable(test_turnkey_blueprint_franchising tests/test_turnkey_blueprint_franchising.cpp)
+        target_include_directories(test_turnkey_blueprint_franchising PRIVATE
+            ${CMAKE_CURRENT_SOURCE_DIR}
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/stack
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-gatewayd
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-commonsd
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-storaged
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-swarmd
+        )
+        target_compile_definitions(test_turnkey_blueprint_franchising PRIVATE OASIS_HAS_OPENSSL=1)
+        target_compile_options(test_turnkey_blueprint_franchising PRIVATE
+            -Wall
+            -Wextra
+            -Wpadded
+            -Werror
+        )
+        target_link_libraries(test_turnkey_blueprint_franchising PRIVATE
+            Catch2::Catch2WithMain
+            spdlog::spdlog
+            OpenSSL::SSL
+            OpenSSL::Crypto
+            $<$<PLATFORM_ID:Linux>:rt>
+        )
+        add_test(NAME TurnkeyBlueprintFranchisingTests COMMAND test_turnkey_blueprint_franchising)
     endif()
 endif()
 

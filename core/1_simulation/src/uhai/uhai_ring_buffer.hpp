@@ -1,5 +1,6 @@
 #pragma once
 
+#include <array>
 #include <atomic>
 #include <cstddef>
 #include <cstdint>
@@ -8,6 +9,7 @@
 #include <memory>
 #include <optional>
 #include <string>
+#include <string_view>
 #include <type_traits>
 
 #ifndef __EMSCRIPTEN__
@@ -232,6 +234,81 @@ static_assert(std::is_standard_layout_v<L4WorkflowSlot>, "L4WorkflowSlot must be
 static_assert(std::is_trivially_copyable_v<L4WorkflowSlot>, "L4WorkflowSlot must be trivially copyable.");
 
 #pragma pack(push, 8)
+struct alignas(8) ClaimHandle {
+    uint8_t  prf_tag[16]{0};      // Pseudorandom cryptographic claim handle tag (zero plaintext DID!)
+    uint32_t capability_mask{0};  // Authorized Layer 4/2 hardware capability bitmask
+    uint32_t expiry_tick{0};      // Monotonic expiration tick
+};
+#pragma pack(pop)
+static_assert(sizeof(ClaimHandle) == 24, "ClaimHandle must be exactly 24 bytes.");
+static_assert(alignof(ClaimHandle) == 8, "ClaimHandle must align to 8 bytes.");
+static_assert(std::is_standard_layout_v<ClaimHandle>, "ClaimHandle must be standard layout.");
+static_assert(std::is_trivially_copyable_v<ClaimHandle>, "ClaimHandle must be trivially copyable.");
+
+namespace detail {
+
+[[nodiscard]] constexpr uint64_t MixSeedBytesU64(std::string_view seed, uint64_t lane) noexcept {
+    uint64_t h = 0xCBF29CE484222325ULL ^ (lane * 0x9E3779B97F4A7C15ULL);
+    for (unsigned char c : seed) {
+        h ^= static_cast<uint64_t>(c);
+        h *= 0x100000001B3ULL;
+    }
+    h ^= (h >> 30U);
+    h *= 0xBF58476D1CE4E5B9ULL;
+    h ^= (h >> 27U);
+    h *= 0x94D049BB133111EBULL;
+    h ^= (h >> 31U);
+    return h;
+}
+
+} // namespace detail
+
+[[nodiscard]] constexpr std::array<uint8_t, 32> MakeAnonymousLeaseCid(std::string_view seed) noexcept {
+    std::array<uint8_t, 32> cid{};
+    for (uint64_t lane = 0ULL; lane < 4ULL; ++lane) {
+        const uint64_t v = detail::MixSeedBytesU64(seed, lane + 1ULL);
+        for (uint64_t b = 0ULL; b < 8ULL; ++b) {
+            cid[static_cast<size_t>(lane * 8ULL + b)] =
+                static_cast<uint8_t>((v >> ((7ULL - b) * 8ULL)) & 0xFFULL);
+        }
+    }
+    return cid;
+}
+
+[[nodiscard]] constexpr ClaimHandle MakeClaimHandle(
+    std::string_view seed,
+    uint32_t capability_mask = 0x01U,
+    uint32_t expiry_tick = 864000U) noexcept {
+    ClaimHandle handle{};
+    for (uint64_t lane = 0ULL; lane < 2ULL; ++lane) {
+        const uint64_t v = detail::MixSeedBytesU64(seed, lane + 0x101ULL);
+        for (uint64_t b = 0ULL; b < 8ULL; ++b) {
+            handle.prf_tag[static_cast<size_t>(lane * 8ULL + b)] =
+                static_cast<uint8_t>((v >> ((7ULL - b) * 8ULL)) & 0xFFULL);
+        }
+    }
+    handle.capability_mask = capability_mask;
+    handle.expiry_tick = expiry_tick;
+    return handle;
+}
+
+[[nodiscard]] inline std::string FormatBytesHex(const uint8_t* bytes, size_t count) {
+    static constexpr char kHex[] = "0123456789abcdef";
+    std::string out(count * 2U, '0');
+    for (size_t i = 0U; i < count; ++i) {
+        const uint8_t b = (bytes != nullptr) ? bytes[i] : 0U;
+        out[i * 2U] = kHex[(b >> 4U) & 0x0FU];
+        out[i * 2U + 1U] = kHex[b & 0x0FU];
+    }
+    return out;
+}
+
+template <size_t N>
+[[nodiscard]] inline std::string FormatBytesHex(const std::array<uint8_t, N>& arr) {
+    return FormatBytesHex(arr.data(), arr.size());
+}
+
+#pragma pack(push, 8)
 struct alignas(8) UpwardYieldPacket {
     uint64_t yield_id{0};                  // Monotonic yield identifier
     uint64_t workflow_token_id{0};         // BPMN execution token ID in col-execd
@@ -240,14 +317,22 @@ struct alignas(8) UpwardYieldPacket {
     uint8_t priority_tier{1};              // 1 to 5
     uint8_t reserved[6]{0};                // Alignment padding
     char task_gate_id[64]{0};              // BPMN activity ID (e.g. "Gate_Quality_Inspect")
-    char claimant_did[64]{0};              // Claiming steward's DID
-    int64_t required_exergy_mj{0};         // Escrow amount (in 3.6 MJ Exergy Credits * 1000)
-    char description[256]{0};              // Human-readable task description
-    uint8_t sha256_spec_digest[32]{0};     // Hash of task specification
+    uint8_t anonymous_lease_cid[32]{0};    // @96: Blinded content-addressed L6/L4 lease CID
+    ClaimHandle claim_handle{};            // @128: 24B zero-DID PRF capability claim handle
+    uint8_t reserved_handle[8]{0};         // @152: Alignment padding to offset 160
+    int64_t saved_exergy_uj{0};            // @160: Escrow amount strictly in microjoules (1 MJ = 10^12 uJ)
+    char description[256]{0};              // @168: Human-readable task description
+    uint8_t sha256_spec_digest[32]{0};     // @424: Hash of task specification
 };
 #pragma pack(pop)
 static_assert(sizeof(UpwardYieldPacket) == 456, "UpwardYieldPacket must be exactly 456 bytes.");
 static_assert(alignof(UpwardYieldPacket) == 8, "UpwardYieldPacket must align to 8 bytes.");
+static_assert(offsetof(UpwardYieldPacket, anonymous_lease_cid) == 96, "anonymous_lease_cid offset must be 96.");
+static_assert(offsetof(UpwardYieldPacket, claim_handle) == 128, "claim_handle offset must be 128.");
+static_assert(offsetof(UpwardYieldPacket, reserved_handle) == 152, "reserved_handle offset must be 152.");
+static_assert(offsetof(UpwardYieldPacket, saved_exergy_uj) == 160, "saved_exergy_uj offset must be 160.");
+static_assert(offsetof(UpwardYieldPacket, description) == 168, "description offset must be 168.");
+static_assert(offsetof(UpwardYieldPacket, sha256_spec_digest) == 424, "sha256_spec_digest offset must be 424.");
 static_assert(std::is_standard_layout_v<UpwardYieldPacket>, "UpwardYieldPacket must be standard layout.");
 static_assert(std::is_trivially_copyable_v<UpwardYieldPacket>, "UpwardYieldPacket must be trivially copyable.");
 
@@ -1387,6 +1472,10 @@ namespace uhai {
     using oasis::uhai::ApprovalStatus;
     using oasis::uhai::L4ExecutionTelemetry;
     using oasis::uhai::L4WorkflowSlot;
+    using oasis::uhai::ClaimHandle;
+    using oasis::uhai::MakeAnonymousLeaseCid;
+    using oasis::uhai::MakeClaimHandle;
+    using oasis::uhai::FormatBytesHex;
     using oasis::uhai::UpwardYieldPacket;
     using oasis::uhai::UpwardYieldSlot;
     using oasis::uhai::GovernanceResolutionPacket;
@@ -1406,6 +1495,10 @@ namespace collective::uhai {
 namespace collective::governance {
     using oasis::uhai::YieldReason;
     using oasis::uhai::ApprovalStatus;
+    using oasis::uhai::ClaimHandle;
+    using oasis::uhai::MakeAnonymousLeaseCid;
+    using oasis::uhai::MakeClaimHandle;
+    using oasis::uhai::FormatBytesHex;
     using oasis::uhai::UpwardYieldPacket;
     using oasis::uhai::UpwardYieldSlot;
     using oasis::uhai::GovernanceResolutionPacket;

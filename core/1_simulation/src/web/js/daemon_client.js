@@ -42,6 +42,7 @@
     latestSemanticDiffs: null,
     latestScenarioZero: null,
     latestScenarioZeroRack: null,
+    latestFranchises: null,
     lastError: null,
     lastAppliedActuators: {
       irrigation_valve_open: null,
@@ -320,6 +321,47 @@
       return state;
     },
 
+    async fetchFranchises() {
+      const data = await this._fetchJson('/api/l6/v1/franchises', { method: 'GET' });
+      if (data && typeof data === 'object') {
+        this.latestFranchises = data;
+      }
+      return data;
+    },
+
+    async instantiateFranchiseTurnkey(blueprintId, nodeId = 'node-00:lot402') {
+      const snap = await this.sendCommand('franchise_instantiate_turnkey', {
+        blueprint_id: String(blueprintId || ''),
+        node_id: String(nodeId || 'node-00:lot402')
+      });
+      await this.fetchFranchises().catch(() => {});
+      return snap;
+    },
+
+    async forkFranchiseDelta(forkSpec) {
+      const snap = await this.sendCommand('franchise_fork_delta', forkSpec || {});
+      await this.fetchFranchises().catch(() => {});
+      return snap;
+    },
+
+    async recordFranchiseProof(proofSpec) {
+      const snap = await this.sendCommand('franchise_record_proof', proofSpec || {});
+      await this.fetchFranchises().catch(() => {});
+      return snap;
+    },
+
+    async publishFranchiseMontage(montageSpec) {
+      const snap = await this.sendCommand('franchise_publish_montage', montageSpec || {});
+      await this.fetchFranchises().catch(() => {});
+      return snap;
+    },
+
+    async offloadFranchiseTier3(offloadSpec) {
+      const snap = await this.sendCommand('franchise_offload_tier3', offloadSpec || {});
+      await this.fetchFranchises().catch(() => {});
+      return snap;
+    },
+
     async pollOnce() {
       if (this._pollInFlight) return this.latestSnapshot;
       this._pollInFlight = true;
@@ -335,7 +377,8 @@
         await Promise.allSettled([
           this.fetchL6Frame('scenario-zero'),
           this.fetchSemanticDiffs(),
-          this.fetchScenarioZero()
+          this.fetchScenarioZero(),
+          this.fetchFranchises()
         ]);
         this._ingestSnapshot(snap, false);
         return snap;

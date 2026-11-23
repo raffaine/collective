@@ -1,0 +1,125 @@
+{
+  "@context": [
+    "https://schema.org/",
+    "https://collective.network/ontology/v1/",
+    "https://w3id.org/collective/v1/"
+  ],
+  "@type": "NodeFacilityBlueprint",
+  "identifier": "urn:uuid:f1000402-8a11-4c9b-9003-3b7e4a100003",
+  "blueprintId": "bp_franchise_solar_joinery_microfab",
+  "scenarioRef": [
+    "SCN-ALPHA-FAB",
+    "SCN-ZERO-SOFTWARE"
+  ],
+  "stage": 1,
+  "title": "Franchise Bundle: 48V Solar Timber Joinery & Right-to-Repair Micro-Fab",
+  "versionTag": "v5.4.0-franchise",
+  "treatyCid": "bafybeihdwdcefgh4dqkjv67uzcmw7ojee6xedeet6wfvikrwho3qnwjxye",
+  "prov:wasDerivedFrom": "urn:uuid:a1010402-58cc-4372-a567-0e02b2c3d401",
+  "franchisingSpecification": {
+    "packageTier": "TURNKEY_FRANCHISE_V5",
+    "supportsTurnkeyInstant": true,
+    "supportsLocalizedDeltaFork": true,
+    "lineageProofRecordSchema": "ThermodynamicProofRecordV50",
+    "montageSurfaceReserveBp": 1500,
+    "safetyInvariants": {
+      "haccpLocked": true,
+      "lotoLocked": true,
+      "minKillTempMilliKelvin": 347150,
+      "maxColdChainTempMilliKelvin": 277150,
+      "lotoInterlockRequired": true,
+      "mechanicalRedLeverCutoutRequired": true
+    },
+    "customizableLocalParameters": [
+      "regional_salvaged_hardwood_species",
+      "cnc_spindle_vs_hand_joinery_tier",
+      "battery_reserve_amp_hours"
+    ]
+  },
+  "realWorldEngineeringSpec": {
+    "nominalPvPowerMilliwatts": 800000,
+    "nominalBusVoltageMillivolts": 48000,
+    "batteryStorageCapacityMicrojoules": 14400000000000,
+    "expectedDailyYieldMicrojoules": 18000000000000,
+    "perimeterAcousticCeilingCb": 550,
+    "billOfMaterials": [
+      {
+        "componentId": "salvaged_timber_joinery_bench_and_loto_breaker",
+        "description": "Mortised Black Locust joinery bench equipped with mechanical Red Lever LOTO disconnect, spindle guard interlock, and HEPA cyclone shroud",
+        "modalityRequired": "WOODSHOP_CNC_ROUTER_3AXIS_OR_HAND_JOINERY",
+        "materialClass": "HARDWOOD_BLACK_LOCUST_AND_STEEL_LOTO",
+        "sourceRing": "R1_LOCAL_STOCK_OR_SCN_ETA_COPPICE",
+        "massMilligrams": 92000000000,
+        "l7FallbackSku": null,
+        "l7FallbackCostUsdCents": 0
+      },
+      {
+        "componentId": "solar_800w_48v_lifepo4_inverter_core",
+        "description": "800W PV array, 48V 4.0kWh LiFePO4 prismatic bank, INA226 current shunt, ATECC608A PoTW oracle, and pure-sine off-grid inverter",
+        "modalityRequired": "IRREDUCIBLE_SEMICONDUCTOR_AND_CELL_IMPORT",
+        "materialClass": "SILICON_PV_AND_LIFEPO4_PRISMATIC",
+        "sourceRing": "L7_GPO_FALLBACK_PROCUREMENT",
+        "massMilligrams": 64000000000,
+        "l7FallbackSku": "GPO-FRAN-SOLAR-JOINERY-V5",
+        "l7FallbackCostUsdCents": 168000
+      }
+    ]
+  },
+  "layer5GovernancePolicy": {
+    "legalCarapace": "UUNAA_SECTION_6_PRIVATE_FRATERNAL_ASSOCIATION",
+    "perimeterAcousticCeilingCb": 550,
+    "quietHoursLockoutWindow": "20:00-07:00",
+    "requiredBbsPlusCredential": "JoinerySafetyAndMicrogrid_L1",
+    "immutableSafetyFloorLock": "Mechanical LOTO Red Lever interlock and <= 550 cB acoustic ceiling cannot be disabled in any local fork.",
+    "dependencyRatioDeltaBp": -1950,
+    "reputationalWealthCreditBp": 140
+  },
+  "layer4CustomizableWorkflow": {
+    "workflowId": "wf_franchise_solar_joinery_microfab_v5",
+    "intentUTurnCompliant": true,
+    "customizableSteps": [
+      {
+        "stepId": "STEP_1_VERIFY_48V_BUS_AND_LOTO_LOCKOUT",
+        "layerTraversal": "L4 -> L5 -> L6 -> L7 (Intent U-Turn)",
+        "action": "Confirm Red Lever LOTO lockout switch and HEPA dust shroud sensor online before energizing shop tools."
+      },
+      {
+        "stepId": "STEP_2_MILL_LOCAL_HARDWOOD_AND_OFFLOAD_TIER3",
+        "layerTraversal": "L4 -> L3 -> L2 -> L1",
+        "action": "Execute joinery passes within <= 550 cB acoustic envelope; if local spindle capacity misses spec, offload via signed ClaimHandle through col-swarmd."
+      },
+      {
+        "stepId": "STEP_3_RESERVE_MONTAGE_PROTOTYPE_SLOTS",
+        "layerTraversal": "L4 -> L3 -> L2 -> L1",
+        "action": "Reserve 1500 bp (15%) shop machine hours for community right-to-repair retrofit fixtures and greenfield montage jigs."
+      },
+      {
+        "stepId": "STEP_4_RECORD_MTBF_AND_POTW_PROOF",
+        "layerTraversal": "L1 -> L2 -> L3 -> L4 -> L5",
+        "action": "Commit signed ThermodynamicProofRecordV50 spindle MTBF, batch exergy efficiency, and ATECC608A PoTW proof into col-storaged."
+      }
+    ]
+  },
+  "oasisSimulationProjection": {
+    "supportedFidelityModes": [
+      "MACRO_ABSTRACTED",
+      "MULTI_STAGE_SUBSET",
+      "FULL_STOICHIOMETRIC_HIL"
+    ],
+    "defaultFidelityMode": "MULTI_STAGE_SUBSET",
+    "designatorActionId": 11,
+    "voxelMaterialIds": [
+      11,
+      15
+    ],
+    "boundingBoxDecimeters": [
+      20,
+      12,
+      20
+    ],
+    "somaticCaloricCostKcal": 390,
+    "netDailyExergyYieldMicrojoules": 15120000000000,
+    "scrapsLegacyElectricUtilityBaseline": true,
+    "qualityFlagEnforced": 1
+  }
+}

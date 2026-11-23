@@ -66,8 +66,10 @@ TEST_CASE("Tier 1: UHAI Memory Layout & Standard Layout Verification", "[tier1][
         REQUIRE(offsetof(UpwardYieldPacket, reason) == 24);
         REQUIRE(offsetof(UpwardYieldPacket, priority_tier) == 25);
         REQUIRE(offsetof(UpwardYieldPacket, task_gate_id) == 32);
-        REQUIRE(offsetof(UpwardYieldPacket, claimant_did) == 96);
-        REQUIRE(offsetof(UpwardYieldPacket, required_exergy_mj) == 160);
+        REQUIRE(offsetof(UpwardYieldPacket, anonymous_lease_cid) == 96);
+        REQUIRE(offsetof(UpwardYieldPacket, claim_handle) == 128);
+        REQUIRE(offsetof(UpwardYieldPacket, reserved_handle) == 152);
+        REQUIRE(offsetof(UpwardYieldPacket, saved_exergy_uj) == 160);
         REQUIRE(offsetof(UpwardYieldPacket, description) == 168);
         REQUIRE(offsetof(UpwardYieldPacket, sha256_spec_digest) == 424);
     }
@@ -197,8 +199,10 @@ TEST_CASE("Tier 1: GatewayServer UHAI Parsing & State Mutation Verification", "[
         yield_pkt.reason = YieldReason::HUMAN_TASK_GATE_COMPLETION;
         yield_pkt.priority_tier = 3;
         std::strncpy(yield_pkt.task_gate_id, "Gate_Compost_Aeration", sizeof(yield_pkt.task_gate_id) - 1);
-        std::strncpy(yield_pkt.claimant_did, "did:mesh:node07:permaculture", sizeof(yield_pkt.claimant_did) - 1);
-        yield_pkt.required_exergy_mj = 18000; // 18.0 MJ
+        const auto compost_cid = oasis::uhai::MakeAnonymousLeaseCid("cid:anon:node07:permaculture");
+        std::memcpy(yield_pkt.anonymous_lease_cid, compost_cid.data(), compost_cid.size());
+        yield_pkt.claim_handle = oasis::uhai::MakeClaimHandle("secret:node07:permaculture", 0x03U, 999999U);
+        yield_pkt.saved_exergy_uj = 18000000000000LL; // 18.0 MJ (10^12 uJ/MJ)
         std::strncpy(yield_pkt.description, "Turn and moisture-meter bioreactor bay 3 compost pile.", sizeof(yield_pkt.description) - 1);
 
         server.AddPendingYield(yield_pkt);
@@ -214,9 +218,13 @@ TEST_CASE("Tier 1: GatewayServer UHAI Parsing & State Mutation Verification", "[
         REQUIRE(res.body.find("\"yield_id\": \"y_902100\"") != std::string::npos);
         REQUIRE(res.body.find("\"workflow_token_id\": \"tok_44102\"") != std::string::npos);
         REQUIRE(res.body.find("\"gate_id\": \"Gate_Compost_Aeration\"") != std::string::npos);
-        REQUIRE(res.body.find("\"claimant_did\": \"did:mesh:node07:permaculture\"") != std::string::npos);
+        REQUIRE(res.body.find("\"anonymous_lease_cid\": \"cid:anon:") != std::string::npos);
+        REQUIRE(res.body.find("\"claim_handle\": \"prf:") != std::string::npos);
+        REQUIRE(res.body.find("\"capability_mask\": 3") != std::string::npos);
+        REQUIRE(res.body.find("\"saved_exergy_uj\": 18000000000000") != std::string::npos);
         REQUIRE(res.body.find("\"escrow_uj\": 18000000000000") != std::string::npos);
         REQUIRE(res.body.find("\"escrow_mj\": 18.0") != std::string::npos);
+        REQUIRE(res.body.find("claimant_did") == std::string::npos);
     }
 }
 

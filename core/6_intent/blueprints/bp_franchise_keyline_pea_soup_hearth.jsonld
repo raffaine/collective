@@ -1,0 +1,128 @@
+{
+  "@context": [
+    "https://schema.org/",
+    "https://collective.network/ontology/v1/",
+    "https://w3id.org/collective/v1/"
+  ],
+  "@type": "NodeFacilityBlueprint",
+  "identifier": "urn:uuid:f1000402-8a11-4c9b-9002-3b7e4a100002",
+  "blueprintId": "bp_franchise_keyline_pea_soup_hearth",
+  "scenarioRef": [
+    "SCN-GAMMA-KITCH",
+    "SCN-MU-EXTRACTION"
+  ],
+  "stage": 1,
+  "title": "Franchise Bundle: Turnkey Keyline Pea-Soup Hearth & Zero-Waste Nutrient Loop",
+  "versionTag": "v5.4.0-franchise",
+  "treatyCid": "bafybeihdwdcefgh4dqkjv67uzcmw7ojee6xedeet6wfvikrwho3qnwjxye",
+  "prov:wasDerivedFrom": "urn:uuid:c9e10402-5678-1234-abcd-987654321003",
+  "franchisingSpecification": {
+    "packageTier": "TURNKEY_FRANCHISE_V5",
+    "supportsTurnkeyInstant": true,
+    "supportsLocalizedDeltaFork": true,
+    "lineageProofRecordSchema": "ThermodynamicProofRecordV50",
+    "montageSurfaceReserveBp": 1500,
+    "safetyInvariants": {
+      "haccpLocked": true,
+      "lotoLocked": true,
+      "minKillTempMilliKelvin": 347150,
+      "minKillHoldMs": 120000,
+      "maxColdChainTempMilliKelvin": 277150,
+      "lotoInterlockRequired": true
+    },
+    "customizableLocalParameters": [
+      "regional_nitrogen_fixing_legume_variety",
+      "root_mirepoix_seasonal_blend",
+      "tiffin_distribution_radius_meters"
+    ]
+  },
+  "realWorldEngineeringSpec": {
+    "gardenBedAreaSquareMeters": 24,
+    "hearthBatchPortions": 24,
+    "targetLethalityMillikelvin": 347150,
+    "minLethalityHoldMs": 120000,
+    "coldChainCeilingMillikelvin": 277150,
+    "nominalPowerMilliwatts": 1800000,
+    "perimeterAcousticCeilingCb": 480,
+    "caloricMicrojoulesPerBatch": 65270400000,
+    "billOfMaterials": [
+      {
+        "componentId": "keyline_legume_beds_and_biochar_loop",
+        "description": "Turnkey 24 m2 keyline raised beds with biochar sponge soil amendment and drip solenoid manifold",
+        "modalityRequired": "MANUAL_EARTHWORKS_AND_CARPENTRY",
+        "materialClass": "SOIL_BIOCHAR_AND_SALVAGED_TIMBER",
+        "sourceRing": "R0_R1_LOCAL_LAND_AND_STOCK",
+        "massMilligrams": 420000000000,
+        "l7FallbackSku": null,
+        "l7FallbackCostUsdCents": 0
+      },
+      {
+        "componentId": "insulated_induction_cauldron_and_tiffin_pack",
+        "description": "304 stainless vacuum-jacketed induction kettle with PT100 RTD probe, LOTO thermal relay, and NFC returnable tiffin stack",
+        "modalityRequired": "CULINARY_HEARTH_INSTALLATION",
+        "materialClass": "STAINLESS_304_INDUCTION_AND_DRY_PULSE_BUFFER",
+        "sourceRing": "L7_GPO_FALLBACK_PROCUREMENT",
+        "massMilligrams": 110000000000,
+        "l7FallbackSku": "GPO-FRAN-PEA-HEARTH-V5",
+        "l7FallbackCostUsdCents": 82000
+      }
+    ]
+  },
+  "layer5GovernancePolicy": {
+    "legalCarapace": "UUNAA_SECTION_6_PRIVATE_FOOD_CLUB_AND_RIGHT_TO_GARDEN",
+    "perimeterAcousticCeilingCb": 480,
+    "quietHoursLockoutWindow": "20:00-07:00",
+    "requiredBbsPlusCredential": "Food_Safety_Steward_L1",
+    "immutableSafetyFloorLock": "Bigelow >= 347150 mK, cold-chain <= 277150 mK, and LOTO interlock cannot be relaxed in derived forks.",
+    "dependencyRatioDeltaBp": -2300,
+    "reputationalWealthCreditBp": 150
+  },
+  "layer4CustomizableWorkflow": {
+    "workflowId": "wf_franchise_keyline_pea_soup_hearth_v5",
+    "intentUTurnCompliant": true,
+    "customizableSteps": [
+      {
+        "stepId": "STEP_1_STAGE_KEYLINE_LEGUMES_AND_L2_PINS",
+        "layerTraversal": "L4 -> L3 -> L2 -> L1",
+        "action": "Bind FDR soil probe and PT100 vessel RTD pins; verify dry split-pea / mirepoix buffer stocks."
+      },
+      {
+        "stepId": "STEP_2_SIMMER_STAPLE_AND_RESERVE_MONTAGE",
+        "layerTraversal": "L4 -> L3 -> L2 -> L1",
+        "action": "Allocate 8500 bp (85%) throughput to unconditional R0 pea soup staple and 1500 bp (15%) to greenfield culinary montage testing."
+      },
+      {
+        "stepId": "STEP_3_PASTEURIZATION_AND_COLD_TIFFIN_HOLD",
+        "layerTraversal": "L4 -> L3 -> L2 -> L1",
+        "action": "Maintain >= 347150 mK core hold for 120000 ms before cooling chilled reserves <= 277150 mK."
+      },
+      {
+        "stepId": "STEP_4_EMIT_LINEAGE_PROOF_TO_SWARM",
+        "layerTraversal": "L1 -> L2 -> L3 -> L4 -> L5",
+        "action": "Record ThermodynamicProofRecordV50 yield, exergy per mg, and spoilage rate in col-storaged and gossip across peer trust rings."
+      }
+    ]
+  },
+  "oasisSimulationProjection": {
+    "supportedFidelityModes": [
+      "MACRO_ABSTRACTED",
+      "MULTI_STAGE_SUBSET",
+      "FULL_STOICHIOMETRIC_HIL"
+    ],
+    "defaultFidelityMode": "MULTI_STAGE_SUBSET",
+    "designatorActionId": 14,
+    "voxelMaterialIds": [
+      22,
+      23
+    ],
+    "boundingBoxDecimeters": [
+      24,
+      12,
+      24
+    ],
+    "somaticCaloricCostKcal": 250,
+    "caloricYieldKcalPerBatch": 15600,
+    "scrapsLegacyGroceryBillBaseline": true,
+    "qualityFlagEnforced": 1
+  }
+}

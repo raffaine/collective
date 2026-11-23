@@ -18,6 +18,8 @@ fi
 for hdr in \
     "core/1_simulation/src/uhai/uhai_ring_buffer.hpp" \
     "src/daemons/col-gatewayd/gateway_server.hpp" \
+    "src/daemons/col-commonsd/commons_engine.hpp" \
+    "src/daemons/col-swarmd/swarm_engine.hpp" \
     "src/daemons/col-execd/execd_self_host.hpp" \
     "src/daemons/col-storaged/storaged_engine.hpp" \
     "src/daemons/col-storaged/main.cpp" \
@@ -71,12 +73,17 @@ for inv in (
     "sizeof(L4ExecutionTelemetry) == 104",
     "sizeof(MigrationWaveArrivalEvent) == 40",
     "sizeof(TrustRingPromotionEvent) == 40",
+    "sizeof(ClaimHandle) == 24",
+    "sizeof(UpwardYieldPacket) == 456",
     "sizeof(ActuatorCommand) <= 96",
     "sizeof(ActuatorSlot) == 128",
 ):
     if inv not in txt:
         print(f"ERROR: Missing UHAI invariant '{inv}'", file=sys.stderr)
         sys.exit(1)
+if "claimant_did" in txt or "required_exergy_mj" in txt:
+    print("ERROR: Legacy claimant_did or required_exergy_mj still in uhai_ring_buffer.hpp", file=sys.stderr)
+    sys.exit(1)
 m = re.search(r"struct\s+alignas\(8\)\s+ActuatorCommand\s*\{(.*?)\};", txt, re.S)
 if not m or re.search(r"\b(float|double)\b", "\n".join(l.split("//")[0] for l in m.group(1).splitlines())):
     print("ERROR: ActuatorCommand invalid or contains IEEE-754 float/double!", file=sys.stderr)
@@ -91,6 +98,8 @@ for hdr in \
     "core/1_simulation/src/uhai/uhai_ring_buffer.hpp" \
     "src/daemons/col-telemetryd/airgap_filter.hpp" \
     "src/daemons/col-storaged/storaged_engine.hpp" \
+    "src/daemons/col-commonsd/commons_engine.hpp" \
+    "src/daemons/col-swarmd/swarm_engine.hpp" \
     "src/daemons/col-execd/execd_self_host.hpp" \
     "src/daemons/col-kmsd/kms_assimilation.hpp" \
     "src/daemons/col-adversaryd/adversary_engine.hpp" \
@@ -98,6 +107,9 @@ for hdr in \
     if ! clang++ -std=c++20 -Wall -Wextra -Wpadded -Werror \
         -I"${REPO_ROOT}/core/1_simulation/src" \
         -I"${REPO_ROOT}/src/stack" \
+        -I"${REPO_ROOT}/src/daemons/col-storaged" \
+        -I"${REPO_ROOT}/src/daemons/col-commonsd" \
+        -I"${REPO_ROOT}/src/daemons/col-swarmd" \
         -x c++-header -fsyntax-only "${REPO_ROOT}/${hdr}"; then
         echo "ERROR: -Wpadded -Werror check failed on ${hdr}!" >&2
         FAIL=1

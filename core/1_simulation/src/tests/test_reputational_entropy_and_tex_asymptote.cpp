@@ -90,7 +90,12 @@ TEST_CASE("STORY-17.2: Pure-Integer Reputational Entropy Decay & The TeX Asympto
         REQUIRE_FALSE(members[0].dormant_equilibrium);
         REQUIRE(members[0].active_in_working_group);
         REQUIRE(pkt.reason == YieldReason::SUBSTRATE_DRIFT_ADAPTER_REQUIRED);
-        REQUIRE(std::string(pkt.claimant_did) == "cid:anon:l5-kmsd-substrate-drift");
+        REQUIRE(std::memcmp(
+                    pkt.anonymous_lease_cid,
+                    oasis::uhai::MakeAnonymousLeaseCid("cid:anon:l5-kmsd-substrate-drift").data(),
+                    sizeof(pkt.anonymous_lease_cid)) == 0);
+        REQUIRE(pkt.claim_handle.capability_mask == 0x02U);
+        REQUIRE(pkt.saved_exergy_uj == 0LL);
 
         // Empty adapter CID cannot ratify
         REQUIRE_FALSE(RatifySubstrateDriftAdapter(alert, members, "", 1500U, true));

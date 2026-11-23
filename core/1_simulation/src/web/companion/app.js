@@ -621,13 +621,16 @@
   function handleChoreClaim(button) {
     const choreId = button.getAttribute('data-chore-id');
     const choreTitle = button.getAttribute('data-chore-title');
-    const escrow = parseFloat(button.getAttribute('data-escrow'));
+    const escrowMj = parseFloat(button.getAttribute('data-escrow'));
+    const escrowUj = Math.round((Number.isFinite(escrowMj) ? escrowMj : 0) * 1e12);
+    const anonHandle = `0xfa88910e4c21a09b338172de901a4472c80911fe2b30${String(choreId || '8492').slice(-4).padStart(4, '0')}`;
 
     dispatchL6Intent('CHORE_CLAIM', {
       chore_id: choreId,
       task_title: choreTitle,
-      escrow_mj: escrow,
-      claimant_did: CONFIG.localDid
+      escrow_uj: escrowUj,
+      anonymous_lease_cid: `cid:anon:l6-chore-${choreId || '8492'}`,
+      claim_handle: anonHandle
     });
 
     if (choreId === 'chore-8492') {
@@ -814,14 +817,17 @@
         const bountyId = el.getAttribute('data-bounty-id') || 'B-101';
         const taskId = Number(el.getAttribute('data-task-id')) || 1;
         const requiredVc = el.getAttribute('data-vc') || 'Solar_Grid_Apprentice_VC';
-        const escrow = parseFloat(el.getAttribute('data-escrow') || '12.0');
+        const escrowMj = parseFloat(el.getAttribute('data-escrow') || '12.0');
+        const escrowUj = Math.round((Number.isFinite(escrowMj) ? escrowMj : 0) * 1e12);
+        const anonHandle = `0xfa88910e4c21a09b338172de901a4472c80911fe2b30${String(taskId).padStart(4, '0')}`;
 
         dispatchL6Intent('CHORE_CLAIM', {
           bounty_id: bountyId,
           oasis_task_id: taskId,
           required_vc: requiredVc,
-          escrow_mj: escrow,
-          claimant_did: CONFIG.localDid
+          escrow_uj: escrowUj,
+          anonymous_lease_cid: `cid:anon:l6-bounty-${bountyId}`,
+          claim_handle: anonHandle
         });
 
         broadcastOasisCompanionTask(

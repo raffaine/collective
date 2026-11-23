@@ -96,13 +96,15 @@ def test_json_blocks():
             except Exception as e:
                 print(f"  Error validating l7_sample: {e}")
 
-        # Let's construct a conforming L5 sample and validate it
+        # Let's construct a conforming L5 sample (V3.0 fixed-point SI + keyless ClaimHandle) and validate it
         sample_l5 = {
             "layer": 5,
-            "timestamp_hlc": "2026-10-12T16:15:00.000Z",
+            "timestamp_hlc_ms": 1795364100000,
             "trust_ring_summary": {
                 "local_did": "did:mesh:node01",
                 "active_peers_count": 5,
+                "civic_baseline_bp": 10000,
+                "steward_reputation_bp": 1500,
                 "ring_counts": {
                     "R0_HOME": 1,
                     "R1_NODE": 4
@@ -113,8 +115,8 @@ def test_json_blocks():
                     "yield_id": "y_8492_01",
                     "workflow_token_id": "tok_99182",
                     "gate_id": "Gate_Quality_Inspection",
-                    "claimant_did": "did:mesh:node04:steward77",
-                    "escrow_mj": 12.5,
+                    "claim_handle": "0xfa88910e4c21a09b338172de901a4472c80911fe2b308812",
+                    "escrow_uj": 45000000000000,
                     "status": "PENDING_REVIEW"
                 }
             ],
@@ -123,7 +125,7 @@ def test_json_blocks():
                     "treaty_cid": "bafyreib249182",
                     "title": "Water Sharing Pact",
                     "cid_verified": True,
-                    "bilateral_credit_limit_mj": 500.0,
+                    "bilateral_credit_limit_uj": 500000000000000,
                     "status": "ACTIVE"
                 }
             ]
@@ -132,11 +134,69 @@ def test_json_blocks():
         v5_errs = list(v5.iter_errors(sample_l5))
         if v5_errs:
             print(f"  L5 test sample failed validation: {v5_errs}")
+            sys.exit(1)
         else:
             print("  L5 schema correctly validates conforming Layer 5 telemetry payload.")
 
     except ImportError:
         print("jsonschema not installed, tested syntax only.")
 
+
+def test_franchise_blueprint_bundles():
+    import os
+    repo_root = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../../.."))
+    blueprints_dir = os.path.join(repo_root, "core/6_intent/blueprints")
+    expected_bundles = [
+        "bp_franchise_burger_ferment_kitchen",
+        "bp_franchise_keyline_pea_soup_hearth",
+        "bp_franchise_solar_joinery_microfab",
+    ]
+    forbidden_tokens = (
+        "fiat_value",
+        "usd_price",
+        "sales_tax",
+        "zoning_violation",
+        "utility_bill",
+        "monetary_cents",
+        "fiat_escrow",
+        "claimant_did",
+        "escrow_mj",
+    )
+
+    for bp_id in expected_bundles:
+        path = os.path.join(blueprints_dir, f"{bp_id}.jsonld")
+        assert os.path.isfile(path), f"Missing franchise bundle: {path}"
+        with open(path, "r", encoding="utf-8") as f:
+            raw = f.read()
+        for tok in forbidden_tokens:
+            assert tok not in raw, f"Forbidden legacy token '{tok}' in {path}"
+        doc = json.loads(raw)
+        assert "@context" in doc and isinstance(doc["@context"], list), f"Missing @context list in {bp_id}"
+        assert doc.get("blueprintId") == bp_id, f"blueprintId mismatch in {bp_id}"
+        assert "prov:wasDerivedFrom" in doc, f"Missing prov:wasDerivedFrom in {bp_id}"
+        assert "realWorldEngineeringSpec" in doc, f"Missing realWorldEngineeringSpec in {bp_id}"
+        assert "oasisSimulationProjection" in doc, f"Missing oasisSimulationProjection in {bp_id}"
+        assert "layer5GovernancePolicy" in doc and "layer4CustomizableWorkflow" in doc
+
+        fran = doc.get("franchisingSpecification", {})
+        assert fran.get("supportsTurnkeyInstant") is True
+        assert fran.get("supportsLocalizedDeltaFork") is True
+        assert fran.get("lineageProofRecordSchema") == "ThermodynamicProofRecordV50"
+        assert fran.get("montageSurfaceReserveBp") == 1500
+        inv = fran.get("safetyInvariants", {})
+        assert inv.get("haccpLocked") is True
+        assert inv.get("lotoLocked") is True
+        assert int(inv.get("minKillTempMilliKelvin", 0)) >= 347150
+        assert int(inv.get("maxColdChainTempMilliKelvin", 999999)) <= 277150
+        assert inv.get("lotoInterlockRequired") is True
+
+    app_js_path = os.path.join(repo_root, "core/1_simulation/src/web/companion/app.js")
+    with open(app_js_path, "r", encoding="utf-8") as f:
+        app_js = f.read()
+    assert "claimant_did" not in app_js, "Legacy claimant_did must not remain in companion/app.js"
+    assert "escrow_mj" not in app_js, "Legacy float escrow_mj must not remain in companion/app.js"
+    print(f"Validated {len(expected_bundles)} Sovereign Library franchise JSON-LD bundles and L6/V5 client payload hygiene.")
+
 if __name__ == "__main__":
     test_json_blocks()
+    test_franchise_blueprint_bundles()

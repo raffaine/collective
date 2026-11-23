@@ -318,17 +318,21 @@ inline BomResolutionTier ResolveRecursiveBomNode(
 
     // Tier 3: Unresolved locally and on mesh -> emit UpwardYieldPacket to L5 -> L6 -> L7 GPO Carapace
     if (out_yield_packet != nullptr) {
+        constexpr uint64_t kMicrojoulesPerMegajoule = 1000000000000ULL;
         std::memset(out_yield_packet, 0, sizeof(oasis::uhai::UpwardYieldPacket));
         out_yield_packet->yield_id = (component_cid_hash != 0) ? component_cid_hash : 1ULL;
         out_yield_packet->workflow_token_id = component_cid_hash;
         out_yield_packet->timestamp_hlc = 1000ULL;
         out_yield_packet->reason = oasis::uhai::YieldReason::RESOURCE_DEFICIT_CURTAILMENT;
         out_yield_packet->priority_tier = 2U;
-        out_yield_packet->required_exergy_mj = static_cast<int64_t>(required_exergy_uj / 1000000000000ULL);
+        (void)kMicrojoulesPerMegajoule;
+        out_yield_packet->saved_exergy_uj = static_cast<int64_t>(required_exergy_uj);
         std::snprintf(out_yield_packet->task_gate_id, sizeof(out_yield_packet->task_gate_id),
                       "Gate_L7_GPO_Procurement");
-        std::snprintf(out_yield_packet->claimant_did, sizeof(out_yield_packet->claimant_did),
-                      "cid:anon:l4-execd-bom-lease");
+        const auto anon_cid = oasis::uhai::MakeAnonymousLeaseCid("cid:anon:l4-execd-bom-lease");
+        std::memcpy(out_yield_packet->anonymous_lease_cid, anon_cid.data(), anon_cid.size());
+        out_yield_packet->claim_handle = oasis::uhai::MakeClaimHandle(
+            "cid:anon:l4-execd-bom-lease", 0x01U, 864000U);
         std::snprintf(out_yield_packet->description, sizeof(out_yield_packet->description),
                       "Tier 3 BOM leaf import required via L5->L6->L7 GPO for CID 0x%llx",
                       static_cast<unsigned long long>(component_cid_hash));
@@ -650,9 +654,12 @@ static_assert(alignof(BpmnCascadeAdaptationResult) == 8, "BpmnCascadeAdaptationR
         out_yield_packet->priority_tier = 1U;
         std::snprintf(out_yield_packet->task_gate_id, sizeof(out_yield_packet->task_gate_id),
                       "%s", req.activity_id.c_str());
-        std::snprintf(out_yield_packet->claimant_did, sizeof(out_yield_packet->claimant_did),
-                      "%s", "cid:anon:l4-execd-bom-lease");
-        out_yield_packet->required_exergy_mj = req.required_exergy_uj / 1000000000000LL;
+        const auto anon_cid = oasis::uhai::MakeAnonymousLeaseCid("cid:anon:l4-execd-bom-lease");
+        std::memcpy(out_yield_packet->anonymous_lease_cid, anon_cid.data(), anon_cid.size());
+        const uint32_t cap_mask = req.requires_sterile_autoclave ? 0x04U : 0x01U;
+        out_yield_packet->claim_handle = oasis::uhai::MakeClaimHandle(
+            "cid:anon:l4-execd-bom-lease", cap_mask, 864000U);
+        out_yield_packet->saved_exergy_uj = req.required_exergy_uj;
         std::snprintf(out_yield_packet->description, sizeof(out_yield_packet->description),
                       "Tier 3 Hard-Block [%s]: capability %s unmet on %s",
                       req.activity_id.c_str(), req.required_capability.c_str(), hw.node_id.c_str());

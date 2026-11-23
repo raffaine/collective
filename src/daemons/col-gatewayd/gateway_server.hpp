@@ -33,6 +33,28 @@
 #include <unistd.h>
 #endif
 
+#if !defined(__EMSCRIPTEN__) && defined(OASIS_HAS_OPENSSL)
+#if defined(__clang__)
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wpadded"
+#elif defined(__GNUC__)
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wpadded"
+#endif
+#include <openssl/bio.h>
+#include <openssl/ec.h>
+#include <openssl/err.h>
+#include <openssl/evp.h>
+#include <openssl/pem.h>
+#include <openssl/ssl.h>
+#include <openssl/x509.h>
+#if defined(__clang__)
+#pragma clang diagnostic pop
+#elif defined(__GNUC__)
+#pragma GCC diagnostic pop
+#endif
+#endif
+
 #include <spdlog/spdlog.h>
 #include "uhai/uhai_ring_buffer.hpp"
 
@@ -42,6 +64,14 @@
 #include "../../stack/shared_stack_runtime.hpp"
 #else
 #include "../../../src/stack/shared_stack_runtime.hpp"
+#endif
+
+#if __has_include("../col-commonsd/commons_engine.hpp")
+#include "../col-commonsd/commons_engine.hpp"
+#elif __has_include("daemons/col-commonsd/commons_engine.hpp")
+#include "daemons/col-commonsd/commons_engine.hpp"
+#else
+#include "../../../src/daemons/col-commonsd/commons_engine.hpp"
 #endif
 
 #if __has_include("../col-swarmd/swarm_engine.hpp")
@@ -199,6 +229,357 @@ private:
     uint8_t  buffer_[64]{};
 };
 
+// RFC 4648 Section 5 Base64url (unpadded, pure-integer)
+[[nodiscard]] inline std::string Base64UrlEncode(const uint8_t* data, size_t len) {
+    static constexpr char kAlphabet[] =
+        "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
+    if (data == nullptr || len == 0U) {
+        return {};
+    }
+    std::string out;
+    out.reserve(((len * 4U) + 2U) / 3U);
+    size_t i = 0U;
+    while (i < len) {
+        const uint32_t b0 = data[i++];
+        const bool has_b1 = (i < len);
+        const uint32_t b1 = has_b1 ? data[i++] : 0U;
+        const bool has_b2 = (i < len);
+        const uint32_t b2 = has_b2 ? data[i++] : 0U;
+        const uint32_t triple = (b0 << 16U) | (b1 << 8U) | b2;
+
+        out.push_back(kAlphabet[(triple >> 18U) & 0x3FU]);
+        out.push_back(kAlphabet[(triple >> 12U) & 0x3FU]);
+        if (has_b1) {
+            out.push_back(kAlphabet[(triple >> 6U) & 0x3FU]);
+        }
+        if (has_b2) {
+            out.push_back(kAlphabet[triple & 0x3FU]);
+        }
+    }
+    return out;
+}
+
+[[nodiscard]] inline std::string Base64UrlEncode(std::string_view text) {
+    return Base64UrlEncode(reinterpret_cast<const uint8_t*>(text.data()), text.size());
+}
+
+[[nodiscard]] inline int Base64UrlDecodeChar(unsigned char c) noexcept {
+    if (c >= 'A' && c <= 'Z') return static_cast<int>(c - 'A');
+    if (c >= 'a' && c <= 'z') return static_cast<int>(c - 'a') + 26;
+    if (c >= '0' && c <= '9') return static_cast<int>(c - '0') + 52;
+    if (c == '-' || c == '+') return 62;
+    if (c == '_' || c == '/') return 63;
+    return -1;
+}
+
+[[nodiscard]] inline bool Base64UrlDecode(std::string_view input, std::vector<uint8_t>& out) {
+    out.clear();
+    while (!input.empty() && input.back() == '=') {
+        input.remove_suffix(1U);
+    }
+    if ((input.size() % 4U) == 1U) {
+        return false;
+    }
+    out.reserve((input.size() * 3U) / 4U);
+    uint32_t accum = 0U;
+    uint32_t bits = 0U;
+    for (unsigned char ch : input) {
+        const int val = Base64UrlDecodeChar(ch);
+        if (val < 0) {
+            out.clear();
+            return false;
+        }
+        accum = (accum << 6U) | static_cast<uint32_t>(val);
+        bits += 6U;
+        if (bits >= 8U) {
+            bits -= 8U;
+            out.push_back(static_cast<uint8_t>((accum >> bits) & 0xFFU));
+        }
+    }
+    if (bits > 0U && ((accum & ((1U << bits) - 1U)) != 0U)) {
+        out.clear();
+        return false;
+    }
+    return true;
+}
+
+enum class CapabilityVerifyStatus : uint8_t {
+    VALID             = 0,
+    INVALID_SIGNATURE = 1,
+    SCOPE_MISMATCH    = 2
+};
+
+[[nodiscard]] inline bool ClaimsGrantLensAccess(
+    std::string_view claims_json,
+    std::string_view required_lens) noexcept {
+    if (required_lens.empty()) {
+        return true;
+    }
+    const std::string lens_claim = oasis::stack::json_util::ExtractString(claims_json, "lens");
+    if (lens_claim == required_lens || lens_claim == "*" || lens_claim == "all") {
+        return true;
+    }
+    const std::string scope_claim = oasis::stack::json_util::ExtractString(claims_json, "scope");
+    if (scope_claim == "*" || scope_claim == "all") {
+        return true;
+    }
+    // Check quoted entry inside optional "lenses": ["pantry", "bakery", ...] array
+    const size_t key_pos = claims_json.find("\"lenses\"");
+    if (key_pos != std::string_view::npos) {
+        const size_t lbrack = claims_json.find('[', key_pos);
+        const size_t rbrack = (lbrack != std::string_view::npos)
+                                  ? claims_json.find(']', lbrack)
+                                  : std::string_view::npos;
+        if (lbrack != std::string_view::npos && rbrack != std::string_view::npos) {
+            const std::string_view arr = claims_json.substr(lbrack, rbrack - lbrack + 1U);
+            const std::string target = "\"" + std::string(required_lens) + "\"";
+            if (arr.find(target) != std::string_view::npos ||
+                arr.find("\"*\"") != std::string_view::npos ||
+                arr.find("\"all\"") != std::string_view::npos) {
+                return true;
+            }
+        }
+    }
+    return false;
+}
+
+#if !defined(__EMSCRIPTEN__) && defined(OASIS_HAS_OPENSSL)
+
+class Ed25519CapabilityEngine {
+public:
+    [[nodiscard]] static bool GenerateKeypair(
+        std::array<uint8_t, 32>& out_priv,
+        std::array<uint8_t, 32>& out_pub) noexcept {
+        EVP_PKEY_CTX* pctx = ::EVP_PKEY_CTX_new_id(EVP_PKEY_ED25519, nullptr);
+        if (pctx == nullptr) {
+            return false;
+        }
+        EVP_PKEY* pkey = nullptr;
+        bool ok = (::EVP_PKEY_keygen_init(pctx) == 1) &&
+                  (::EVP_PKEY_keygen(pctx, &pkey) == 1) &&
+                  (pkey != nullptr);
+        ::EVP_PKEY_CTX_free(pctx);
+        if (!ok) {
+            if (pkey != nullptr) ::EVP_PKEY_free(pkey);
+            return false;
+        }
+        size_t priv_len = out_priv.size();
+        size_t pub_len = out_pub.size();
+        ok = (::EVP_PKEY_get_raw_private_key(pkey, out_priv.data(), &priv_len) == 1) &&
+             (priv_len == out_priv.size()) &&
+             (::EVP_PKEY_get_raw_public_key(pkey, out_pub.data(), &pub_len) == 1) &&
+             (pub_len == out_pub.size());
+        ::EVP_PKEY_free(pkey);
+        return ok;
+    }
+
+    [[nodiscard]] static std::string SignToken(
+        std::string_view claims_json,
+        const std::array<uint8_t, 32>& priv_raw) {
+        const std::string claims_b64 = Base64UrlEncode(claims_json);
+        if (claims_b64.empty()) {
+            return {};
+        }
+        EVP_PKEY* pkey = ::EVP_PKEY_new_raw_private_key(
+            EVP_PKEY_ED25519, nullptr, priv_raw.data(), priv_raw.size());
+        if (pkey == nullptr) {
+            return {};
+        }
+        EVP_MD_CTX* mctx = ::EVP_MD_CTX_new();
+        std::array<uint8_t, 64> sig{};
+        size_t sig_len = sig.size();
+        const bool ok =
+            (mctx != nullptr) &&
+            (::EVP_DigestSignInit(mctx, nullptr, nullptr, nullptr, pkey) == 1) &&
+            (::EVP_DigestSign(
+                 mctx,
+                 sig.data(),
+                 &sig_len,
+                 reinterpret_cast<const uint8_t*>(claims_b64.data()),
+                 claims_b64.size()) == 1) &&
+            (sig_len == sig.size());
+        if (mctx != nullptr) ::EVP_MD_CTX_free(mctx);
+        ::EVP_PKEY_free(pkey);
+        if (!ok) {
+            return {};
+        }
+        return claims_b64 + "." + Base64UrlEncode(sig.data(), sig.size());
+    }
+
+    [[nodiscard]] static CapabilityVerifyStatus VerifyToken(
+        std::string_view token,
+        const std::array<uint8_t, 32>& pub_raw,
+        std::string_view required_lens,
+        std::string* out_claims_json = nullptr) {
+        const size_t dot = token.find('.');
+        if (dot == std::string_view::npos || dot == 0U || dot + 1U >= token.size() ||
+            token.find('.', dot + 1U) != std::string_view::npos) {
+            return CapabilityVerifyStatus::INVALID_SIGNATURE;
+        }
+        const std::string_view claims_b64 = token.substr(0U, dot);
+        const std::string_view sig_b64 = token.substr(dot + 1U);
+
+        std::vector<uint8_t> claims_bytes;
+        std::vector<uint8_t> sig_bytes;
+        if (!Base64UrlDecode(claims_b64, claims_bytes) ||
+            !Base64UrlDecode(sig_b64, sig_bytes) ||
+            sig_bytes.size() != 64U) {
+            return CapabilityVerifyStatus::INVALID_SIGNATURE;
+        }
+
+        EVP_PKEY* pkey = ::EVP_PKEY_new_raw_public_key(
+            EVP_PKEY_ED25519, nullptr, pub_raw.data(), pub_raw.size());
+        if (pkey == nullptr) {
+            return CapabilityVerifyStatus::INVALID_SIGNATURE;
+        }
+        EVP_MD_CTX* mctx = ::EVP_MD_CTX_new();
+        const bool sig_ok =
+            (mctx != nullptr) &&
+            (::EVP_DigestVerifyInit(mctx, nullptr, nullptr, nullptr, pkey) == 1) &&
+            (::EVP_DigestVerify(
+                 mctx,
+                 sig_bytes.data(),
+                 sig_bytes.size(),
+                 reinterpret_cast<const uint8_t*>(claims_b64.data()),
+                 claims_b64.size()) == 1);
+        if (mctx != nullptr) ::EVP_MD_CTX_free(mctx);
+        ::EVP_PKEY_free(pkey);
+        if (!sig_ok) {
+            return CapabilityVerifyStatus::INVALID_SIGNATURE;
+        }
+
+        const std::string claims_json(
+            reinterpret_cast<const char*>(claims_bytes.data()), claims_bytes.size());
+        if (out_claims_json != nullptr) {
+            *out_claims_json = claims_json;
+        }
+        const uint64_t exp_s = oasis::stack::json_util::ExtractUint64(claims_json, "exp", 0ULL);
+        const uint64_t expiry_hlc = oasis::stack::json_util::ExtractUint64(claims_json, "expiry_hlc", 0ULL);
+        if (exp_s > 0ULL || expiry_hlc > 0ULL) {
+            const auto now_tp = std::chrono::system_clock::now().time_since_epoch();
+            const int64_t now_s_raw = std::chrono::duration_cast<std::chrono::seconds>(now_tp).count();
+            const int64_t now_ns_raw = std::chrono::duration_cast<std::chrono::nanoseconds>(now_tp).count();
+            const uint64_t now_s = (now_s_raw > 0LL) ? static_cast<uint64_t>(now_s_raw) : 0ULL;
+            const uint64_t now_ns = (now_ns_raw > 0LL) ? static_cast<uint64_t>(now_ns_raw) : 0ULL;
+            if ((exp_s > 0ULL && exp_s <= now_s) ||
+                (expiry_hlc > 0ULL && expiry_hlc <= now_ns)) {
+                return CapabilityVerifyStatus::INVALID_SIGNATURE;
+            }
+        }
+        if (!ClaimsGrantLensAccess(claims_json, required_lens)) {
+            return CapabilityVerifyStatus::SCOPE_MISMATCH;
+        }
+        return CapabilityVerifyStatus::VALID;
+    }
+};
+
+class TlsServerContext {
+public:
+    TlsServerContext() = default;
+    ~TlsServerContext() { Reset(); }
+
+    TlsServerContext(const TlsServerContext&) = delete;
+    TlsServerContext& operator=(const TlsServerContext&) = delete;
+
+    void Reset() noexcept {
+        if (ctx_ != nullptr) {
+            ::SSL_CTX_free(ctx_);
+            ctx_ = nullptr;
+        }
+    }
+
+    [[nodiscard]] bool Initialize(
+        std::string_view cert_path = "",
+        std::string_view key_path = "") noexcept {
+        Reset();
+        SSL_CTX* ctx = ::SSL_CTX_new(::TLS_server_method());
+        if (ctx == nullptr) {
+            return false;
+        }
+        if (::SSL_CTX_set_min_proto_version(ctx, TLS1_3_VERSION) != 1 ||
+            ::SSL_CTX_set_max_proto_version(ctx, TLS1_3_VERSION) != 1) {
+            ::SSL_CTX_free(ctx);
+            return false;
+        }
+        if (!cert_path.empty() && !key_path.empty()) {
+            const std::string cert_str(cert_path);
+            const std::string key_str(key_path);
+            if (::SSL_CTX_use_certificate_chain_file(ctx, cert_str.c_str()) != 1 ||
+                ::SSL_CTX_use_PrivateKey_file(ctx, key_str.c_str(), SSL_FILETYPE_PEM) != 1 ||
+                ::SSL_CTX_check_private_key(ctx) != 1) {
+                ::SSL_CTX_free(ctx);
+                return false;
+            }
+            ctx_ = ctx;
+            return true;
+        }
+
+        // Ephemeral in-memory ECDSA P-256 self-signed fallback for local loopback/tests
+        EVP_PKEY_CTX* pctx = ::EVP_PKEY_CTX_new_id(EVP_PKEY_EC, nullptr);
+        if (pctx == nullptr) {
+            ::SSL_CTX_free(ctx);
+            return false;
+        }
+        EVP_PKEY* pkey = nullptr;
+        const bool key_ok =
+            (::EVP_PKEY_keygen_init(pctx) == 1) &&
+            (::EVP_PKEY_CTX_set_ec_paramgen_curve_nid(pctx, NID_X9_62_prime256v1) == 1) &&
+            (::EVP_PKEY_keygen(pctx, &pkey) == 1) &&
+            (pkey != nullptr);
+        ::EVP_PKEY_CTX_free(pctx);
+        if (!key_ok) {
+            if (pkey != nullptr) ::EVP_PKEY_free(pkey);
+            ::SSL_CTX_free(ctx);
+            return false;
+        }
+        X509* cert = ::X509_new();
+        if (cert == nullptr) {
+            ::EVP_PKEY_free(pkey);
+            ::SSL_CTX_free(ctx);
+            return false;
+        }
+        bool cert_ok = (::X509_set_version(cert, 2) == 1) &&
+                       (::ASN1_INTEGER_set(::X509_get_serialNumber(cert), 1) == 1) &&
+                       (::X509_gmtime_adj(::X509_getm_notBefore(cert), 0) != nullptr) &&
+                       (::X509_gmtime_adj(::X509_getm_notAfter(cert), 31536000L) != nullptr) &&
+                       (::X509_set_pubkey(cert, pkey) == 1);
+        if (cert_ok) {
+            X509_NAME* name = ::X509_get_subject_name(cert);
+            cert_ok = (name != nullptr) &&
+                      (::X509_NAME_add_entry_by_txt(
+                           name,
+                           "CN",
+                           MBSTRING_ASC,
+                           reinterpret_cast<const unsigned char*>("col-gatewayd.collective.local"),
+                           -1,
+                           -1,
+                           0) == 1) &&
+                      (::X509_set_issuer_name(cert, name) == 1) &&
+                      (::X509_sign(cert, pkey, ::EVP_sha256()) > 0);
+        }
+        const bool loaded = cert_ok &&
+                            (::SSL_CTX_use_certificate(ctx, cert) == 1) &&
+                            (::SSL_CTX_use_PrivateKey(ctx, pkey) == 1) &&
+                            (::SSL_CTX_check_private_key(ctx) == 1);
+        ::X509_free(cert);
+        ::EVP_PKEY_free(pkey);
+        if (!loaded) {
+            ::SSL_CTX_free(ctx);
+            return false;
+        }
+        ctx_ = ctx;
+        return true;
+    }
+
+    [[nodiscard]] bool IsReady() const noexcept { return ctx_ != nullptr; }
+    [[nodiscard]] SSL_CTX* NativeContext() const noexcept { return ctx_; }
+
+private:
+    SSL_CTX* ctx_{nullptr};
+};
+
+#endif // !__EMSCRIPTEN__ && OASIS_HAS_OPENSSL
+
 } // namespace crypto
 
 // ============================================================================
@@ -245,7 +626,8 @@ struct alignas(8) HttpResponse {
         res.headers["Content-Type"] = "application/json; charset=utf-8";
         res.headers["Access-Control-Allow-Origin"] = "*";
         res.headers["Access-Control-Allow-Methods"] = "GET, POST, PUT, DELETE, OPTIONS";
-        res.headers["Access-Control-Allow-Headers"] = "Content-Type, Authorization, X-Collective-Signature";
+        res.headers["Access-Control-Allow-Headers"] =
+            "Content-Type, Authorization, X-Collective-Signature, X-Collective-Capability-Token";
         res.body = json_body;
         return res;
     }
@@ -257,7 +639,8 @@ struct alignas(8) HttpResponse {
         res.headers["Content-Type"] = content_type;
         res.headers["Access-Control-Allow-Origin"] = "*";
         res.headers["Access-Control-Allow-Methods"] = "GET, POST, PUT, DELETE, OPTIONS";
-        res.headers["Access-Control-Allow-Headers"] = "Content-Type, Authorization, X-Collective-Signature";
+        res.headers["Access-Control-Allow-Headers"] =
+            "Content-Type, Authorization, X-Collective-Signature, X-Collective-Capability-Token";
         res.body = text;
         return res;
     }
@@ -275,6 +658,25 @@ struct alignas(8) HttpResponse {
         oss << "{\n"
             << "  \"error\": \"" << error_id << "\",\n"
             << "  \"status\": 405,\n"
+            << "  \"message\": \"" << message << "\"\n"
+            << "}\n";
+        res.body = oss.str();
+        return res;
+    }
+
+    static HttpResponse Unauthorized(const std::string& error_id = "UNAUTHORIZED",
+                                     const std::string& message = "Unauthorized") {
+        HttpResponse res;
+        res.status_code = 401;
+        res.status_text = "Unauthorized";
+        res.headers["Content-Type"] = "application/json; charset=utf-8";
+        res.headers["Access-Control-Allow-Origin"] = "*";
+        res.headers["Access-Control-Allow-Headers"] =
+            "Content-Type, Authorization, X-Collective-Signature, X-Collective-Capability-Token";
+        std::ostringstream oss;
+        oss << "{\n"
+            << "  \"error\": \"" << error_id << "\",\n"
+            << "  \"status\": 401,\n"
             << "  \"message\": \"" << message << "\"\n"
             << "}\n";
         res.body = oss.str();
@@ -715,6 +1117,82 @@ public:
         security_config_ = cfg;
     }
 
+    void SetCommonsUdsPath(std::string_view uds_path) {
+        commons_uds_path_ = std::string(uds_path);
+        last_transport_mode_ = commons_uds_path_.empty() ? "in_process" : "gw_l6.sock";
+    }
+
+    void SetCommonsUdsFdForTest(int fd) noexcept {
+        commons_uds_fd_ = fd;
+        last_transport_mode_ = (fd >= 0 || !commons_uds_path_.empty()) ? "gw_l6.sock" : "in_process";
+    }
+
+    [[nodiscard]] const std::string& CommonsUdsPath() const noexcept {
+        return commons_uds_path_;
+    }
+
+    [[nodiscard]] const std::string& LastTransportMode() const noexcept {
+        return last_transport_mode_;
+    }
+
+    void SetDevHttpOnly(bool dev_http_only) noexcept {
+        dev_http_only_ = dev_http_only;
+    }
+
+    [[nodiscard]] bool DevHttpOnly() const noexcept {
+        return dev_http_only_;
+    }
+
+    void SetRequireCapabilityToken(bool required) noexcept {
+        require_capability_token_ = required;
+    }
+
+    [[nodiscard]] bool RequireCapabilityToken() const noexcept {
+        return require_capability_token_;
+    }
+
+    void SetEd25519RawPublicKey(const std::array<uint8_t, 32>& pub_raw) noexcept {
+        ed25519_pubkey_ = pub_raw;
+        has_ed25519_pubkey_ = true;
+    }
+
+#if !defined(__EMSCRIPTEN__) && defined(OASIS_HAS_OPENSSL)
+    [[nodiscard]] bool ConfigureTlsServer(
+        std::string_view cert_path = "",
+        std::string_view key_path = "") noexcept {
+        tls_cert_path_ = std::string(cert_path);
+        tls_key_path_ = std::string(key_path);
+        return tls_ctx_.Initialize(tls_cert_path_, tls_key_path_);
+    }
+
+    [[nodiscard]] bool IsTlsServerReady() const noexcept {
+        return tls_ctx_.IsReady();
+    }
+
+    [[nodiscard]] SSL_CTX* TlsNativeContext() const noexcept {
+        return tls_ctx_.NativeContext();
+    }
+
+    [[nodiscard]] static bool GenerateEd25519KeypairForTest(
+        std::array<uint8_t, 32>& out_priv,
+        std::array<uint8_t, 32>& out_pub) noexcept {
+        return crypto::Ed25519CapabilityEngine::GenerateKeypair(out_priv, out_pub);
+    }
+
+    [[nodiscard]] static std::string SignCapabilityTokenForTest(
+        std::string_view claims_json,
+        const std::array<uint8_t, 32>& priv_raw) {
+        return crypto::Ed25519CapabilityEngine::SignToken(claims_json, priv_raw);
+    }
+
+    bool ServeOneTlsClientFdForTest(int client_fd) {
+        if (!tls_ctx_.IsReady() && !tls_ctx_.Initialize(tls_cert_path_, tls_key_path_)) {
+            return false;
+        }
+        return HandleTlsClientSocket(client_fd);
+    }
+#endif
+
     [[nodiscard]] uint64_t GetTotalRequestsHandled() const noexcept {
         return total_requests_handled_.load(std::memory_order_relaxed);
     }
@@ -844,6 +1322,11 @@ public:
                 action == "scenario_zero_trigger_substrate_drift" ||
                 action == "scenario_zero_ratify_adapter" ||
                 action == "scenario_zero_evaluate_cascade" ||
+                action == "franchise_instantiate_turnkey" ||
+                action == "franchise_fork_delta" ||
+                action == "franchise_record_proof" ||
+                action == "franchise_publish_montage" ||
+                action == "franchise_offload_tier3" ||
                 action == "reset_homestead_cluster" || action == "reset_solo_new_player_start" ||
                 action == "RESET_SOLO_NEW_PLAYER_START" || action == "reset");
     }
@@ -860,7 +1343,8 @@ public:
             res.status_text = "No Content";
             res.headers["Access-Control-Allow-Origin"] = "*";
             res.headers["Access-Control-Allow-Methods"] = "GET, POST, PUT, DELETE, OPTIONS";
-            res.headers["Access-Control-Allow-Headers"] = "Content-Type, Authorization, X-Collective-Signature";
+            res.headers["Access-Control-Allow-Headers"] =
+                "Content-Type, Authorization, X-Collective-Signature, X-Collective-Capability-Token";
             res.headers["Access-Control-Max-Age"] = "86400";
             return res;
         }
@@ -930,11 +1414,56 @@ public:
             }
         }
 
+        // 2b. SS-EP10-001: RFC 8032 Ed25519 Capability Token Verification on Layer 6 Routes
+        {
+            const std::string lens_route = ExtractL6LensName(request.path);
+            const bool is_l6_route = (!lens_route.empty() ||
+                                      request.path == "/api/l6/v1/intent" ||
+                                      request.path == "/api/l6/v1/franchises" ||
+                                      request.path == "/api/v1/l6/intent" ||
+                                      request.path == "/api/v1/l6/intent/author");
+            if (is_l6_route) {
+                const std::string cap_token = request.GetHeader("X-Collective-Capability-Token");
+                if (!cap_token.empty() || require_capability_token_) {
+                    if (cap_token.empty()) {
+                        return HttpResponse::Unauthorized(
+                            "MISSING_CAPABILITY_TOKEN",
+                            "X-Collective-Capability-Token header is required for Layer 6 routes.");
+                    }
+                    std::string required_lens = lens_route;
+                    if (required_lens.empty()) {
+                        if (request.path == "/api/l6/v1/franchises") {
+                            required_lens = "franchises";
+                        } else {
+                            required_lens = oasis::stack::json_util::ExtractString(request.body, "lens");
+                            if (required_lens.empty()) {
+                                required_lens = "intent";
+                            }
+                        }
+                    }
+                    const auto auth_status = VerifyCapabilityHeader(cap_token, required_lens);
+                    if (auth_status == crypto::CapabilityVerifyStatus::INVALID_SIGNATURE) {
+                        return HttpResponse::Unauthorized(
+                            "INVALID_CAPABILITY_SIGNATURE",
+                            "Ed25519 signature check failed on X-Collective-Capability-Token.");
+                    }
+                    if (auth_status == crypto::CapabilityVerifyStatus::SCOPE_MISMATCH) {
+                        return HttpResponse::Forbidden(
+                            "LENS_CAPABILITY_SCOPE_MISMATCH",
+                            "Capability token does not grant access to requested Layer 6 lens '" +
+                                required_lens + "'.");
+                    }
+                }
+            }
+        }
+
         // 3. Routing: Diagnostic, Layer 6 Plural Lenses & Live Stack Snapshot GET Endpoints
         if (request.method == "GET" || request.method == "HEAD") {
             const std::string lens = ExtractL6LensName(request.path);
             if (!lens.empty()) {
                 return HandleL6LensGet(lens);
+            } else if (request.path == "/api/l6/v1/franchises") {
+                return HandleL6FranchisesGet();
             } else if (request.path == "/api/v1/snapshot") {
                 return HandleStackSnapshot();
             } else if (request.path == "/api/v1/l6/frame") {
@@ -1020,9 +1549,24 @@ public:
     }
 
     // Socket server execution loop using POSIX sockets and poll()
-    int RunSocketServer(int port, int max_ticks = 0, std::atomic<bool>* running = nullptr, int secondary_http_port = 0) {
+    int RunSocketServer(int port,
+                        int max_ticks = 0,
+                        std::atomic<bool>* running = nullptr,
+                        int secondary_http_port = 0,
+                        bool primary_tls = false,
+                        bool secondary_tls = false) {
 #ifndef __EMSCRIPTEN__
-        auto bind_nonblocking_listener = [&](int listen_port) -> int {
+        const bool use_primary_tls = primary_tls && !dev_http_only_;
+        const bool use_secondary_tls = secondary_tls && !dev_http_only_;
+#ifdef OASIS_HAS_OPENSSL
+        if ((use_primary_tls || use_secondary_tls) && !tls_ctx_.IsReady()) {
+            if (!tls_ctx_.Initialize(tls_cert_path_, tls_key_path_)) {
+                spdlog::error("[col-gatewayd] Failed to initialize TLS 1.3 server context.");
+                return 1;
+            }
+        }
+#endif
+        auto bind_nonblocking_listener = [&](int listen_port, bool is_tls) -> int {
             if (listen_port <= 0) {
                 return -1;
             }
@@ -1057,13 +1601,16 @@ public:
                 ::close(fd);
                 return -1;
             }
-            spdlog::info("[col-gatewayd] HTTP JSON-RPC gateway listening on 0.0.0.0:{} (shm: '{}')", listen_port, shm_name_);
+            spdlog::info("[col-gatewayd] {} JSON-RPC gateway listening on 0.0.0.0:{} (shm: '{}')",
+                         is_tls ? "HTTPS (TLS 1.3)" : "HTTP",
+                         listen_port,
+                         shm_name_);
             return fd;
         };
 
-        int primary_fd = bind_nonblocking_listener(port);
+        int primary_fd = bind_nonblocking_listener(port, use_primary_tls);
         int secondary_fd = (secondary_http_port > 0 && secondary_http_port != port)
-                               ? bind_nonblocking_listener(secondary_http_port)
+                               ? bind_nonblocking_listener(secondary_http_port, use_secondary_tls)
                                : -1;
 
         uint64_t tick_count = 0;
@@ -1080,15 +1627,18 @@ public:
             }
 
             std::array<pollfd, 2> pfds{};
+            std::array<bool, 2> pfd_is_tls{{false, false}};
             nfds_t nfds = 0;
             if (primary_fd >= 0) {
                 pfds[nfds].fd = primary_fd;
                 pfds[nfds].events = POLLIN;
+                pfd_is_tls[nfds] = use_primary_tls;
                 ++nfds;
             }
             if (secondary_fd >= 0) {
                 pfds[nfds].fd = secondary_fd;
                 pfds[nfds].events = POLLIN;
+                pfd_is_tls[nfds] = use_secondary_tls;
                 ++nfds;
             }
 
@@ -1104,7 +1654,16 @@ public:
                                 if (client_fd < 0) {
                                     break;
                                 }
+#ifdef OASIS_HAS_OPENSSL
+                                if (pfd_is_tls[i] && tls_ctx_.IsReady()) {
+                                    (void)HandleTlsClientSocket(client_fd);
+                                } else {
+                                    HandleClientSocket(client_fd);
+                                }
+#else
+                                (void)pfd_is_tls;
                                 HandleClientSocket(client_fd);
+#endif
                                 ::close(client_fd);
                             }
                         }
@@ -1132,6 +1691,8 @@ public:
         (void)max_ticks;
         (void)running;
         (void)secondary_http_port;
+        (void)primary_tls;
+        (void)secondary_tls;
         return 0;
 #endif
     }
@@ -1188,8 +1749,11 @@ private:
         seed_yield.reason = oasis::uhai::YieldReason::HUMAN_TASK_GATE_COMPLETION;
         seed_yield.priority_tier = 4;
         std::strncpy(seed_yield.task_gate_id, "Gate_Quality_Inspection", sizeof(seed_yield.task_gate_id) - 1);
-        std::strncpy(seed_yield.claimant_did, "did:mesh:node04:steward77", sizeof(seed_yield.claimant_did) - 1);
-        seed_yield.required_exergy_mj = 12500; // 12.5 Exergy Credits
+        const auto seed_cid = oasis::uhai::MakeAnonymousLeaseCid("cid:anon:node04:steward77");
+        std::memcpy(seed_yield.anonymous_lease_cid, seed_cid.data(), seed_cid.size());
+        seed_yield.claim_handle = oasis::uhai::MakeClaimHandle(
+            "secret:node04:steward77:quality-inspect", 0x07U, 1000000U);
+        seed_yield.saved_exergy_uj = 12500000000000LL; // 12.5 MJ = 12.5e12 uJ
         std::strncpy(seed_yield.description, "Physically inspect 5x 3D-printed PETG irrigation valves for dimensional fit.", sizeof(seed_yield.description) - 1);
         pending_yields_.push_back(seed_yield);
     }
@@ -1326,7 +1890,207 @@ private:
             total_sent += static_cast<size_t>(sent);
         }
     }
+
+#ifdef OASIS_HAS_OPENSSL
+    bool HandleTlsClientSocket(int client_fd) {
+        if (!tls_ctx_.IsReady()) {
+            return false;
+        }
+#ifdef SO_NOSIGPIPE
+        int no_sigpipe = 1;
+        ::setsockopt(client_fd, SOL_SOCKET, SO_NOSIGPIPE, &no_sigpipe, sizeof(no_sigpipe));
 #endif
+        int flags = ::fcntl(client_fd, F_GETFL, 0);
+        if (flags >= 0) {
+            ::fcntl(client_fd, F_SETFL, flags | O_NONBLOCK);
+        }
+
+        SSL* ssl = ::SSL_new(tls_ctx_.NativeContext());
+        if (ssl == nullptr) {
+            return false;
+        }
+        ::SSL_set_fd(ssl, client_fd);
+
+        bool handshake_ok = false;
+        for (int attempt = 0; attempt < 80; ++attempt) {
+            const int rc = ::SSL_accept(ssl);
+            if (rc == 1) {
+                handshake_ok = true;
+                break;
+            }
+            const int err = ::SSL_get_error(ssl, rc);
+            if (err == SSL_ERROR_WANT_READ || err == SSL_ERROR_WANT_WRITE) {
+                pollfd pfd{};
+                pfd.fd = client_fd;
+                pfd.events = (err == SSL_ERROR_WANT_READ) ? POLLIN : POLLOUT;
+                if (::poll(&pfd, 1, 25) < 0) {
+                    break;
+                }
+                continue;
+            }
+            break;
+        }
+        if (!handshake_ok) {
+            ::SSL_free(ssl);
+            return false;
+        }
+
+        std::string raw_req;
+        raw_req.reserve(4096U);
+        std::array<char, 8192> chunk{};
+        size_t header_end_pos = std::string::npos;
+        size_t expected_total_bytes = 0U;
+
+        for (int attempt = 0; attempt < 60 && raw_req.size() < 65536U; ++attempt) {
+            const int n = ::SSL_read(ssl, chunk.data(), static_cast<int>(chunk.size()));
+            if (n > 0) {
+                raw_req.append(chunk.data(), static_cast<size_t>(n));
+                if (header_end_pos == std::string::npos) {
+                    const size_t crlf = raw_req.find("\r\n\r\n");
+                    if (crlf != std::string::npos) {
+                        header_end_pos = crlf + 4U;
+                        const HttpRequest header_probe =
+                            HttpParser::Parse(std::string_view(raw_req.data(), header_end_pos));
+                        const std::string cl_str = header_probe.GetHeader("Content-Length");
+                        size_t content_len = 0U;
+                        if (!cl_str.empty()) {
+                            content_len = static_cast<size_t>(std::strtoull(cl_str.c_str(), nullptr, 10));
+                        }
+                        expected_total_bytes = header_end_pos + content_len;
+                    }
+                }
+                if (header_end_pos != std::string::npos && raw_req.size() >= expected_total_bytes) {
+                    break;
+                }
+                continue;
+            }
+            const int err = ::SSL_get_error(ssl, n);
+            if (err == SSL_ERROR_WANT_READ || err == SSL_ERROR_WANT_WRITE) {
+                if (header_end_pos != std::string::npos && raw_req.size() >= expected_total_bytes) {
+                    break;
+                }
+                pollfd pfd{};
+                pfd.fd = client_fd;
+                pfd.events = (err == SSL_ERROR_WANT_READ) ? POLLIN : POLLOUT;
+                if (::poll(&pfd, 1, 25) <= 0) {
+                    if (header_end_pos != std::string::npos) {
+                        break;
+                    }
+                }
+                continue;
+            }
+            break;
+        }
+
+        if (raw_req.empty()) {
+            ::SSL_free(ssl);
+            return false;
+        }
+
+        const HttpRequest request = HttpParser::Parse(raw_req);
+        const HttpResponse response = HandleRequest(request);
+        const std::string raw_resp = response.ToString();
+
+        size_t total_sent = 0U;
+        for (int attempt = 0; attempt < 80 && total_sent < raw_resp.size(); ++attempt) {
+            const int sent = ::SSL_write(
+                ssl,
+                raw_resp.data() + total_sent,
+                static_cast<int>(raw_resp.size() - total_sent));
+            if (sent > 0) {
+                total_sent += static_cast<size_t>(sent);
+                continue;
+            }
+            const int err = ::SSL_get_error(ssl, sent);
+            if (err == SSL_ERROR_WANT_READ || err == SSL_ERROR_WANT_WRITE) {
+                pollfd pfd{};
+                pfd.fd = client_fd;
+                pfd.events = (err == SSL_ERROR_WANT_READ) ? POLLIN : POLLOUT;
+                (void)::poll(&pfd, 1, 25);
+                continue;
+            }
+            break;
+        }
+        (void)::SSL_shutdown(ssl);
+        ::SSL_free(ssl);
+        return (total_sent == raw_resp.size());
+    }
+#endif
+#endif
+
+    [[nodiscard]] crypto::CapabilityVerifyStatus VerifyCapabilityHeader(
+        std::string_view token,
+        std::string_view required_lens) const {
+#if !defined(__EMSCRIPTEN__) && defined(OASIS_HAS_OPENSSL)
+        if (!has_ed25519_pubkey_) {
+            return crypto::CapabilityVerifyStatus::INVALID_SIGNATURE;
+        }
+        return crypto::Ed25519CapabilityEngine::VerifyToken(token, ed25519_pubkey_, required_lens);
+#else
+        (void)token;
+        (void)required_lens;
+        return has_ed25519_pubkey_
+                   ? crypto::CapabilityVerifyStatus::VALID
+                   : crypto::CapabilityVerifyStatus::INVALID_SIGNATURE;
+#endif
+    }
+
+    bool TryForwardIntentOverUds(std::string_view raw_json_body, std::string& out_reply) {
+#ifndef __EMSCRIPTEN__
+        if (commons_uds_fd_ >= 0) {
+            if (oasis::commons::GwL6UnixSocketClient::SendAndReceiveFd(
+                    commons_uds_fd_, raw_json_body, out_reply, 350)) {
+                last_transport_mode_ = "gw_l6.sock";
+                return true;
+            }
+            last_transport_mode_ = "in_process_fallback";
+            return false;
+        }
+        if (commons_uds_path_.empty()) {
+            last_transport_mode_ = "in_process";
+            return false;
+        }
+        if (oasis::commons::GwL6UnixSocketClient::SendAndReceive(
+                commons_uds_path_, raw_json_body, out_reply, 350)) {
+            last_transport_mode_ = "gw_l6.sock";
+            return true;
+        }
+        last_transport_mode_ = "in_process_fallback";
+        return false;
+#else
+        (void)raw_json_body;
+        (void)out_reply;
+        last_transport_mode_ = "in_process";
+        return false;
+#endif
+    }
+
+    [[nodiscard]] std::string SerializeOffloadReceiptsJson() const {
+        std::ostringstream oss;
+        oss << "[";
+        for (size_t i = 0U; i < swarm_state_.offload_receipts.size(); ++i) {
+            const auto& r = swarm_state_.offload_receipts[i];
+            oss << "{"
+                << "\"offload_id\":\"" << oasis::stack::json_util::Escape(r.offload_id) << "\","
+                << "\"yield_id\":" << r.yield_id << ","
+                << "\"task_id\":\"" << oasis::stack::json_util::Escape(r.task_id) << "\","
+                << "\"target_cluster_id\":\"" << oasis::stack::json_util::Escape(r.target_cluster_id) << "\","
+                << "\"required_capability_mask\":" << r.required_capability_mask << ","
+                << "\"claim_handle_verified\":" << (r.claim_handle_verified ? "true" : "false") << ","
+                << "\"accepted\":" << (r.accepted ? "true" : "false") << ","
+                << "\"reason\":\"" << oasis::stack::json_util::Escape(r.reason) << "\""
+                << "}" << (i + 1U < swarm_state_.offload_receipts.size() ? "," : "");
+        }
+        oss << "]";
+        return oss.str();
+    }
+
+    HttpResponse HandleL6FranchisesGet() const {
+        return HttpResponse::Json(
+            200,
+            stack_runtime_.SerializeFranchisesJson(
+                last_transport_mode_, SerializeOffloadReceiptsJson()));
+    }
 
     // ========================================================================
     // Endpoint Implementation Handlers
@@ -1369,9 +2133,60 @@ private:
             return HttpResponse::BadRequest("Empty or malformed JSON payload for /api/l6/v1/intent");
         }
         const std::string action = oasis::stack::json_util::ExtractString(request.body, "action");
+        if (action == "franchise_offload_tier3") {
+            (void)RecordL6IntentSubmission(request.body);
+            std::string uds_reply;
+            (void)TryForwardIntentOverUds(request.body, uds_reply);
+
+            const std::string_view nested = oasis::stack::json_util::ExtractObjectSlice(request.body, "payload");
+            const std::string_view args = !nested.empty() ? nested : std::string_view(request.body);
+            const std::string task_id = oasis::stack::json_util::ExtractString(args, "task_id", "task_tier3_autoclave");
+            const uint32_t req_mask = static_cast<uint32_t>(
+                oasis::stack::json_util::ExtractUint64(args, "required_capability_mask", 4ULL));
+            const uint32_t granted_mask = static_cast<uint32_t>(
+                oasis::stack::json_util::ExtractUint64(args, "granted_capability_mask", req_mask));
+            const bool claim_valid = oasis::stack::json_util::ExtractBool(args, "claim_handle_valid", true);
+            const uint32_t expiry_tick = static_cast<uint32_t>(
+                oasis::stack::json_util::ExtractUint64(args, "expiry_tick", stack_runtime_.CurrentTick() + 1000ULL));
+            const int64_t claimed_exergy_uj =
+                oasis::stack::json_util::ExtractInt64(args, "claimed_exergy_uj", 3600000000000LL);
+
+            oasis::uhai::UpwardYieldPacket pkt{};
+            pkt.yield_id = 900001ULL + swarm_state_.offload_receipts.size();
+            pkt.workflow_token_id = stack_runtime_.CurrentTick();
+            pkt.timestamp_hlc = 1728750000000000000ULL;
+            pkt.reason = oasis::uhai::YieldReason::HUMAN_TASK_GATE_COMPLETION;
+            std::strncpy(pkt.task_gate_id, task_id.c_str(), sizeof(pkt.task_gate_id) - 1U);
+            const auto lease_cid = oasis::uhai::MakeAnonymousLeaseCid("cid:anon:tier3:" + task_id);
+            std::memcpy(pkt.anonymous_lease_cid, lease_cid.data(), lease_cid.size());
+            pkt.saved_exergy_uj = claimed_exergy_uj;
+            if (claim_valid) {
+                pkt.claim_handle = oasis::uhai::MakeClaimHandle(
+                    "claim:" + task_id, granted_mask, expiry_tick);
+            }
+
+            const auto receipt = oasis::swarm::RouteTier3HardBlockOffload(
+                pkt, swarm_state_, req_mask, stack_runtime_.CurrentTick());
+
+            std::ostringstream oss;
+            oss << "{\n"
+                << "  \"ok\": " << (receipt.accepted ? "true" : "false") << ",\n"
+                << "  \"action\": \"franchise_offload_tier3\",\n"
+                << "  \"transport\": \"" << oasis::stack::json_util::Escape(last_transport_mode_) << "\",\n"
+                << "  \"offload_id\": \"" << oasis::stack::json_util::Escape(receipt.offload_id) << "\",\n"
+                << "  \"task_id\": \"" << oasis::stack::json_util::Escape(receipt.task_id) << "\",\n"
+                << "  \"target_cluster_id\": \"" << oasis::stack::json_util::Escape(receipt.target_cluster_id) << "\",\n"
+                << "  \"claim_handle_verified\": " << (receipt.claim_handle_verified ? "true" : "false") << ",\n"
+                << "  \"accepted\": " << (receipt.accepted ? "true" : "false") << ",\n"
+                << "  \"reason\": \"" << oasis::stack::json_util::Escape(receipt.reason) << "\"\n"
+                << "}\n";
+            return HttpResponse::Json(receipt.accepted ? 200 : 400, oss.str());
+        }
         if (!action.empty() &&
             (oasis::stack::json_util::HasKey(request.body, "payload") || IsStackRuntimeCommandAction(action))) {
             (void)RecordL6IntentSubmission(request.body);
+            std::string uds_reply;
+            (void)TryForwardIntentOverUds(request.body, uds_reply);
             const std::string out_json = stack_runtime_.DispatchJsonCommand(action, request.body);
             for (const auto& yp : stack_runtime_.TakeScenarioZeroPendingYields()) {
                 pending_yields_.push_back(yp);
@@ -1425,12 +2240,20 @@ private:
     }
 
     HttpResponse HandleSecurityConfig() {
+        bool tls_active = false;
+#if !defined(__EMSCRIPTEN__) && defined(OASIS_HAS_OPENSSL)
+        tls_active = (!dev_http_only_ && tls_ctx_.IsReady());
+#endif
         std::ostringstream oss;
         oss << "{\n"
             << "  \"port\": " << security_config_.port << ",\n"
             << "  \"vlan_id\": " << security_config_.vlan_id << ",\n"
             << "  \"tls_1_3_enforced\": " << (security_config_.tls_1_3_enforced ? "true" : "false") << ",\n"
             << "  \"did_auth_required\": " << (security_config_.did_auth_required ? "true" : "false") << ",\n"
+            << "  \"tls_1_3_active\": " << (tls_active ? "true" : "false") << ",\n"
+            << "  \"tls_min_version\": \"TLSv1.3\",\n"
+            << "  \"gw_l6_uds_path\": \"" << oasis::stack::json_util::Escape(commons_uds_path_) << "\",\n"
+            << "  \"ed25519_verifier_active\": " << (has_ed25519_pubkey_ ? "true" : "false") << ",\n"
             << "  \"intent_u_turn\": \"Human -> L6 -> L5 -> L4 -> [upward-yield] -> L5 -> L6 -> L7\",\n"
             << "  \"read_only_hood_layers\": [\"l2\", \"l3\", \"l4\", \"l5\", \"l7\"]\n"
             << "}\n";
@@ -1610,25 +2433,33 @@ private:
 
         for (size_t i = 0; i < pending_yields_.size(); ++i) {
             const auto& py = pending_yields_[i];
-            const int64_t escrow_uj = py.required_exergy_mj * 1000000000LL;
-            const bool is_neg = (py.required_exergy_mj < 0);
-            const int64_t abs_millicredits = is_neg ? -py.required_exergy_mj : py.required_exergy_mj;
-            const int64_t rounded_tenths = (abs_millicredits + 50) / 100;
-            const int64_t whole_mj = rounded_tenths / 10;
-            const int64_t tenths_mj = rounded_tenths % 10;
+            const int64_t escrow_uj = py.saved_exergy_uj;
+            const bool is_neg = (escrow_uj < 0LL);
+            const int64_t abs_uj = is_neg ? -escrow_uj : escrow_uj;
+            const int64_t rounded_tenths = (abs_uj + 50000000000LL) / 100000000000LL;
+            const int64_t whole_mj = rounded_tenths / 10LL;
+            const int64_t tenths_mj = rounded_tenths % 10LL;
+            const std::string cid_str =
+                "cid:anon:" + oasis::uhai::FormatBytesHex(py.anonymous_lease_cid, sizeof(py.anonymous_lease_cid));
+            const std::string prf_str =
+                "prf:" + oasis::uhai::FormatBytesHex(py.claim_handle.prf_tag, sizeof(py.claim_handle.prf_tag));
             oss << "    {\n"
                 << "      \"yield_id\": \"y_" << py.yield_id << "\",\n"
                 << "      \"workflow_id\": \"Workflow_Chore_" << (py.yield_id / 100) << "\",\n"
                 << "      \"workflow_token_id\": \"tok_" << py.workflow_token_id << "\",\n"
                 << "      \"gate_id\": \"" << py.task_gate_id << "\",\n"
                 << "      \"title\": \"Chore #" << (py.yield_id / 100) << ": " << py.task_gate_id << "\",\n"
-                << "      \"claimant_did\": \"" << py.claimant_did << "\",\n"
+                << "      \"anonymous_lease_cid\": \"" << cid_str << "\",\n"
+                << "      \"claim_handle\": \"" << prf_str << "\",\n"
+                << "      \"capability_mask\": " << py.claim_handle.capability_mask << ",\n"
+                << "      \"claim_handle_expiry_tick\": " << py.claim_handle.expiry_tick << ",\n"
                 << "      \"description\": \"" << py.description << "\",\n"
+                << "      \"saved_exergy_uj\": " << escrow_uj << ",\n"
                 << "      \"escrow_uj\": " << escrow_uj << ",\n"
                 << "      \"escrow_mj\": " << (is_neg ? "-" : "") << whole_mj << "." << tenths_mj << ",\n"
                 << "      \"priority_tier\": " << static_cast<int>(py.priority_tier) << ",\n"
                 << "      \"plain_language_read_back\": \"You are ratifying the successful completion of Chore #"
-                << (py.yield_id / 100) << " by " << py.claimant_did
+                << (py.yield_id / 100) << " for lease " << cid_str
                 << ". Approving will disburse " << (is_neg ? "-" : "") << whole_mj << "." << tenths_mj
                 << " MJ (" << escrow_uj << " uJ) Exergy Credits and advance the workflow.\"\n"
                 << "    }" << (i + 1 < pending_yields_.size() ? ",\n" : "\n");
@@ -1750,6 +2581,8 @@ private:
         }
         std::string raw_payload = request.body;
         const std::string cid = RecordL6IntentSubmission(raw_payload);
+        std::string uds_reply;
+        (void)TryForwardIntentOverUds(raw_payload, uds_reply);
 
         // SS-EP6-006 Strict Intent U-Turn:
         // Human -> L6 -> L5 -> L4 -> [upward-yield] -> L5 -> L6 -> L7
@@ -1783,7 +2616,8 @@ private:
                 ? static_cast<uint8_t>(oasis::uhai::TrustRingTier::RING_R1_VOUCHED_STEWARD)
                 : latest_l5_.steward_trust_ring;
             std::strncpy(res_pkt.steward_approver_did, "did:mesh:node01:steward", sizeof(res_pkt.steward_approver_did) - 1);
-            res_pkt.released_escrow_mj = pending_yields_.empty() ? 12500 : pending_yields_.front().required_exergy_mj;
+            res_pkt.released_escrow_mj =
+                pending_yields_.empty() ? 12500LL : (pending_yields_.front().saved_exergy_uj / 1000000000LL);
             std::strncpy(res_pkt.resolution_rationale,
                          is_frost_vouch_ceremony
                              ? "2-of-3 FROST Steward Vouch Ceremony (SCN-TAU-GENESIS: R3 -> R1) routed via L6 Intent U-Turn"
@@ -1805,6 +2639,7 @@ private:
                 << "  \"layer\": 6,\n";
         }
         oss << "  \"intent_cid\": \"" << cid << "\",\n"
+            << "  \"transport\": \"" << oasis::stack::json_util::Escape(last_transport_mode_) << "\",\n"
             << "  \"intent_type\": 1,\n"
             << "  \"schema_uri\": \"https://schema.collective.local/v1/intent.jsonld\",\n"
             << "  \"plain_language_read_back\": \"Compiled semantic intent successfully validated against airgap schema.\",\n"
@@ -1898,7 +2733,15 @@ private:
     }
 
     std::string shm_name_;
+    std::string commons_uds_path_{};
+    std::string last_transport_mode_{"in_process"};
+    std::string tls_cert_path_{};
+    std::string tls_key_path_{};
     GatewaySecurityConfig security_config_{};
+    std::array<uint8_t, 32> ed25519_pubkey_{};
+#if !defined(__EMSCRIPTEN__) && defined(OASIS_HAS_OPENSSL)
+    crypto::TlsServerContext tls_ctx_{};
+#endif
     std::unique_ptr<oasis::uhai::UhaiTelemetryChannel> l2_channel_{nullptr};
     std::unique_ptr<oasis::uhai::UhaiChannel<oasis::uhai::L4WorkflowSlot>> l4_channel_{nullptr};
     std::unique_ptr<oasis::uhai::UhaiChannel<oasis::uhai::L5GovernanceSlot>> l5_channel_{nullptr};
@@ -1917,11 +2760,16 @@ private:
     oasis::swarm::SwarmState swarm_state_{};
     std::atomic<uint64_t> total_requests_handled_{0};
     uint64_t swarm_tick_{0ULL};
+    int commons_uds_fd_{-1};
+    [[maybe_unused]] int pad_uds_fd_{0};
 
     bool has_l2_{false};
     bool has_l4_{false};
     bool has_l5_{false};
-    [[maybe_unused]] uint8_t pad_flags_[5]{0};
+    bool has_ed25519_pubkey_{false};
+    bool require_capability_token_{false};
+    bool dev_http_only_{false};
+    [[maybe_unused]] uint8_t pad_flags_[2]{0};
 };
 
 } // namespace oasis::gateway
