@@ -2785,18 +2785,51 @@
       const checkouts = Array.isArray(workshop.active_checkouts) ? workshop.active_checkouts : [];
       const r0Slot = workshop.personal_r0_slot || {};
       const cprod = workshop.c_prod_preview || {};
+      const fleet = workshop.hardware_fleet || {};
+      const potwRecords = Array.isArray(fleet.retrofit_potw_records) ? fleet.retrofit_potw_records : [];
       const primaryAssetId = (assets[0] && assets[0].asset_id) || 'tool.router_spindle_01';
 
+      const validAssetIds = new Set(assets.map((a) => String(a.asset_id || '')));
+      const defaultFleetAsset =
+        assets.find((a) => String(a.fleet_tier || '') === 'SCAVENGED_L7_SHIMMED') ||
+        assets.find((a) => String(a.fleet_tier || '') !== 'NATIVE_OPEN_SPEC') ||
+        assets[0] ||
+        null;
+      const defaultFleetAssetId = (defaultFleetAsset && defaultFleetAsset.asset_id) || 'tool.sealed_laser_03';
+      const selectedFleetAssetId = (this.workshopSelectedFleetAssetId && validAssetIds.has(this.workshopSelectedFleetAssetId))
+        ? this.workshopSelectedFleetAssetId
+        : defaultFleetAssetId;
+      this.workshopSelectedFleetAssetId = selectedFleetAssetId;
+
+      const totalStandbyMw = Number(fleet.total_parasitic_standby_mw ?? assets.reduce((acc, a) => acc + Number(a.parasitic_shim_mw ?? 0), 0));
+      const zeroNetBill = Boolean(fleet.zero_net_bill_achieved);
+      const bankCheckingCents = Number(fleet.bank_checking_cents ?? 2000000);
+      const bankRunwayMonths = Number(fleet.bank_runway_months ?? (zeroNetBill ? 999 : 0));
+      const runwayLabel = bankRunwayMonths >= 999 ? '999+ mo' : `${bankRunwayMonths} mo`;
+      const potwExergyUj = Number(fleet.cumulative_potw_exergy_uj ?? 0);
+      const stewardBonusBp = Number(fleet.steward_bonus_bp_total ?? 0);
+      const pantryTtlMs = Number(fleet.pantry_ttl_remaining_ms ?? 0);
+      const pantryTtlHours = (pantryTtlMs / 3600000).toFixed(1);
+      const lastChaos = String(fleet.last_chaos_verified || '');
+
       container.innerHTML = `
-        <div class="l6-card cyan">
+        <div class="l6-card ${assets.some((a) => a.blind_hardblock_active) ? 'amber' : (zeroNetBill ? 'emerald' : 'cyan')}">
           <div class="l6-card-header">
             <div>
-              <div class="l6-card-title">🛠️ The Workshop · Durable Custody &amp; Zero Calendar Wear</div>
+              <div class="l6-card-title">🛠️ The Workshop · 3-Tier Hardware Fleet &amp; Right-to-Repair PoTW</div>
               <div style="font-family:var(--font-mono);font-size:8.6px;color:var(--text-muted);">
                 <code>${escapeHtml(workshop.lens_id || 'lens:workshop.durable.v1')}</code> · <code>idle_days == 0 bp</code>
               </div>
             </div>
-            <span class="l6-pill emerald">🛡️ R0 Zero Craft Telemetry</span>
+            <span class="l6-pill ${zeroNetBill ? 'emerald' : 'amber'}">${zeroNetBill ? '🚀 Zero-Stat Liberation ($0.00/mo)' : '⚡ L7 Fleet Parasitic Bleed'}</span>
+          </div>
+
+          <div class="l6-meta-row">
+            <span class="l6-pill ${totalStandbyMw === 0 ? 'emerald' : 'amber'}">🔌 Standby ${(totalStandbyMw / 1000).toFixed(1)} W (${totalStandbyMw} mW)</span>
+            <span class="l6-pill cyan">🏦 Bank ${formatUsdCents(bankCheckingCents, false)} · Runway ${escapeHtml(runwayLabel)}</span>
+            <span class="l6-pill emerald">♻️ PoTW ${OasisQudtSiLocalizer.formatExergyMj(potwExergyUj)} · +${OasisQudtSiLocalizer.formatBpToPercent(stewardBonusBp, 2)} L5 ΔR_i</span>
+            ${pantryTtlMs > 0 ? `<span class="l6-pill">🍲 Pantry TTL ${pantryTtlHours}h</span>` : ''}
+            ${lastChaos ? `<span class="l6-pill emerald">🧪 Chaos ${escapeHtml(lastChaos)}</span>` : ''}
           </div>
 
           ${assets.map((a) => {
@@ -2806,24 +2839,48 @@
             const tierCls = tier === 'NATIVE_OPEN_SPEC' ? 'emerald' : (tier === 'RIGHT_TO_REPAIR_HYBRID' ? 'cyan' : 'amber');
             const noiseCb = Number(a.acoustic_cb ?? 480);
             const kerfMm = Number(a.spec_mm ?? 38);
+            const shimMw = Number(a.parasitic_shim_mw ?? 0);
+            const uncertBp = Number(a.diagnostic_uncertainty_bp ?? (tier === 'NATIVE_OPEN_SPEC' ? 50 : (tier === 'RIGHT_TO_REPAIR_HYBRID' ? 300 : 1800)));
+            const lagS = Number(a.thermal_lag_sim_s ?? (tier === 'SCAVENGED_L7_SHIMMED' ? 180 : 0));
+            const qFlags = Number(a.quality_flags ?? (tier === 'NATIVE_OPEN_SPEC' ? 0x02 : (tier === 'RIGHT_TO_REPAIR_HYBRID' ? 0x08 : 0x04)));
+            const tributeCents = Number(a.l7_tribute_cents_ytd ?? 0);
+            const scrapBp = Number(a.erc_scrap_penalty_bp ?? 0);
             return `
               <div class="l6-task-row" style="padding:5px 7px;">
                 <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
-                  <strong style="font-family:var(--font-mono);font-size:9.2px;">🔧 ${escapeHtml(a.title || a.asset_id)}</strong>
+                  <strong style="font-family:var(--font-mono);font-size:9.2px;">🔧 ${escapeHtml(a.title || a.asset_id)} (<code>0x${qFlags.toString(16).padStart(2, '0')}</code>)</strong>
                   <span class="l6-pill ${tierCls}">${escapeHtml(tier)}</span>
                 </div>
                 <div class="l6-meta-row" style="margin-top:4px;margin-bottom:0;">
                   <span class="l6-pill ${wearBp >= 8500 ? 'amber' : 'emerald'}">Wear ${OasisQudtSiLocalizer.formatBpToPercent(wearBp, 1)}</span>
                   <span class="l6-pill ${driftBp >= 500 ? 'amber' : ''}">Drift ${OasisQudtSiLocalizer.formatBpToPercent(driftBp, 2)}</span>
+                  <span class="l6-pill">±${OasisQudtSiLocalizer.formatBpToPercent(uncertBp, 1)} Uncert</span>
+                  <span class="l6-pill ${shimMw === 0 ? 'emerald' : 'amber'}">Standby ${(shimMw / 1000).toFixed(1)} W</span>
+                  ${lagS > 0 ? `<span class="l6-pill amber">🌡️ Lag ${lagS}s</span>` : ''}
                   <span class="l6-pill cyan">ERC/cyc ${OasisQudtSiLocalizer.formatExergyMj(a.erc_per_cycle_uj ?? 0)}</span>
                   <span class="l6-pill">🔊 ${OasisQudtSiLocalizer.formatNoiseCentiBelToDba(noiseCb, 1)}</span>
                   <span class="l6-pill">📏 ${OasisQudtSiLocalizer.formatMilliMetersToInches(kerfMm, 2)}</span>
                   <span class="l6-pill">MTBF ${Math.round(Number(a.observed_mtbf_sec ?? 0) / 3600)}h</span>
+                  ${tributeCents > 0 ? `<span class="l6-pill amber">💸 L7 Tribute ${formatUsdCents(tributeCents, false)}</span>` : ''}
+                  ${scrapBp > 0 ? `<span class="l6-pill amber">🗑️ ERC Scrap +${OasisQudtSiLocalizer.formatBpToPercent(scrapBp, 1)}</span>` : ''}
+                  ${a.blind_hardblock_active ? '<span class="l6-pill amber">🚨 0x08 Blind Hard-Block</span>' : ''}
+                  ${a.predictive_swap_scheduled ? '<span class="l6-pill emerald">⏱️ 300s Predictive Swap</span>' : ''}
                   ${a.calibration_due ? '<span class="l6-pill amber">⚠️ Calibration Due</span>' : ''}
                 </div>
               </div>
             `;
           }).join('')}
+
+          ${potwRecords.length > 0 ? `
+            <div class="l6-task-row" style="margin-top:6px;">
+              <div style="font-family:var(--font-mono);font-size:9.0px;font-weight:700;">📜 136B Proof-of-Stewardship Retrofit Receipts (${potwRecords.length})</div>
+              <div class="l6-meta-row" style="margin-top:4px;margin-bottom:0;">
+                ${potwRecords.map((rec) => `
+                  <span class="l6-pill emerald">✅ ${escapeHtml(String(rec.retrofit_tx_cid || rec.asset_id || 'potw').slice(0, 22))} · +${OasisQudtSiLocalizer.formatExergyMj(rec.rescued_chassis_embodied_exergy_uj ?? 0)} · +${OasisQudtSiLocalizer.formatBpToPercent(rec.minted_stewardship_bonus_bp ?? 240, 2)} ΔR_i</span>
+                `).join('')}
+              </div>
+            </div>
+          ` : ''}
 
           <div class="l6-task-row" style="margin-top:6px;">
             <div style="font-family:var(--font-mono);font-size:9.1px;font-weight:700;">📋 Stage 4 Pre-Sign C_prod Vector &amp; R0 Personal Slot</div>
@@ -2838,6 +2895,18 @@
           </div>
 
           ${isOnline ? `
+            <div class="l6-btn-row" style="margin-top:6px;align-items:center;">
+              <select class="l6-select" id="l6-ws-fleet-asset-select" style="width:auto;min-width:190px;">
+                ${assets.map((a) => `
+                  <option value="${escapeHtml(a.asset_id)}" ${String(a.asset_id) === String(selectedFleetAssetId) ? 'selected' : ''}>
+                    ${escapeHtml(a.title || a.asset_id)} (${escapeHtml(a.fleet_tier || 'NATIVE_OPEN_SPEC')})
+                  </option>
+                `).join('')}
+              </select>
+              <button type="button" class="hud-btn" id="l6-ws-fault-btn">⚠️ Step Scavenged Fault</button>
+              <button type="button" class="hud-btn" id="l6-ws-retrofit-btn">🔧 Install Retrofit Kit (+PoTW)</button>
+              <button type="button" class="hud-btn" id="l6-ws-openspec-btn">✨ Upgrade Native Open-Spec</button>
+            </div>
             <div class="l6-btn-row" style="margin-top:6px;">
               <button type="button" class="hud-btn" id="l6-ws-usage-btn">⚙️ Record Duty Cycle (+Wear)</button>
               <button type="button" class="hud-btn" id="l6-ws-idle-btn">🗓️ Verify 30 Idle Days (0 Wear)</button>
@@ -2850,6 +2919,17 @@
       `;
 
       const refreshWs = () => this._renderWorkshopLens(window.OasisDaemonClient?.latestWorkshop, window.OasisDaemonClient?.isOnline);
+      const fleetSel = document.getElementById('l6-ws-fleet-asset-select');
+      if (fleetSel) {
+        fleetSel.addEventListener('change', () => {
+          this.workshopSelectedFleetAssetId = fleetSel.value;
+        });
+      }
+      const getSelectedFleetAssetId = () => {
+        const sel = document.getElementById('l6-ws-fleet-asset-select');
+        return (sel && sel.value) || this.workshopSelectedFleetAssetId || selectedFleetAssetId;
+      };
+
       const bindWs = (id, fn, msg) => {
         const el = document.getElementById(id);
         if (!el) return;
@@ -2859,6 +2939,20 @@
           refreshWs();
         });
       };
+      bindWs('l6-ws-fault-btn', () => window.OasisDaemonClient.stepWorkshopFleetFault({
+        asset_id: getSelectedFleetAssetId(), tribute_cents: 18000, tiffins_empty: true, scrap_discard: true
+      }), 'Recorded Scavenged L7 friction penalty & blind mid-batch hard-block state.');
+      bindWs('l6-ws-retrofit-btn', () => window.OasisDaemonClient.installWorkshopRetrofitKit({
+        asset_id: getSelectedFleetAssetId(),
+        rescued_chassis_embodied_exergy_uj: 4500000000000,
+        pre_retrofit_erc_per_cycle_uj: 4200000000000,
+        post_retrofit_erc_per_cycle_uj: 580000000000,
+        eliminated_l7_tribute_cents_per_yr: 18000,
+        steward_id: 'steward:lot402:founder'
+      }), 'Installed Right-to-Repair retrofit kit (136B PoTW ΔV + +240 bp L5 ΔR_i).');
+      bindWs('l6-ws-openspec-btn', () => window.OasisDaemonClient.upgradeWorkshopOpenSpec({
+        asset_id: getSelectedFleetAssetId(), trigger_predictive_swap_wear_bp: 9000
+      }), 'Upgraded asset to Native Open-Spec (0 mW shim, predictive 300s swap).');
       bindWs('l6-ws-usage-btn', () => window.OasisDaemonClient.recordWorkshopUsage({
         asset_id: primaryAssetId, spindle_exergy_uj: 500000000000, wear_delta_bp: 150, drift_delta_bp: 25
       }), 'Recorded duty-cycle wear against WorkshopDurableToolTwinV50.');

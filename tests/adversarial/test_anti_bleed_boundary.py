@@ -116,6 +116,8 @@ class TestAntiBleedContainment(unittest.TestCase):
         self.assertIn("static_assert(sizeof(EnvelopingPartitionTelemetryFrameV50) == 64", self.airgap_text)
         self.assertIn("static_assert(sizeof(EnvelopingBoundaryLeaseV50) == 200", self.kms_text)
         self.assertIn("static_assert(sizeof(StateDeltaOp) == 24", self.storaged_text)
+        self.assertIn("static_assert(sizeof(ProofOfStewardshipRetrofitRecordV50) == 136", self.storaged_text)
+        self.assertIn("SCAVENGED_L7_BLIND_HARDBLOCK", self.uhai_text)
         uds_hdr_text = (ROOT / "src/stack/uds_ipc_transport.hpp").read_text(encoding="utf-8")
         for p_name, p_text in (
             ("airgap_filter.hpp", self.airgap_text),

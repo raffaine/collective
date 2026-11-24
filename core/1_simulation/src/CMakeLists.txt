@@ -1034,6 +1034,103 @@ else()
         )
         add_test(NAME ZeroAllocTickAndBpmnSyncTests COMMAND test_zero_alloc_tick_and_bpmn_sync)
     endif()
+
+    # Native Catch2 Stage I Scavenged L7 Hardware Friction Tests (Sprint 29 - Suite #36)
+    if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/tests/test_scavenged_l7_hardware_friction.cpp")
+        add_executable(test_scavenged_l7_hardware_friction tests/test_scavenged_l7_hardware_friction.cpp)
+        target_include_directories(test_scavenged_l7_hardware_friction PRIVATE
+            ${CMAKE_CURRENT_SOURCE_DIR}
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/stack
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-gatewayd
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-telemetryd
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-commonsd
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-storaged
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-kmsd
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-execd
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-swarmd
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-adversaryd
+        )
+        target_compile_definitions(test_scavenged_l7_hardware_friction PRIVATE OASIS_HAS_OPENSSL=1)
+        target_compile_options(test_scavenged_l7_hardware_friction PRIVATE
+            -Wall
+            -Wextra
+            -Wpadded
+            -Werror
+        )
+        target_link_libraries(test_scavenged_l7_hardware_friction PRIVATE
+            Catch2::Catch2WithMain
+            spdlog::spdlog
+            OpenSSL::SSL
+            OpenSSL::Crypto
+            $<$<PLATFORM_ID:Linux>:rt>
+        )
+        add_test(NAME ScavengedL7HardwareFrictionTests COMMAND test_scavenged_l7_hardware_friction)
+    endif()
+
+    # Native Catch2 Stage II Right-to-Repair Hybrid PoTW Tests (Sprint 29 - Suite #37)
+    if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/tests/test_right_to_repair_hybrid_potw.cpp")
+        add_executable(test_right_to_repair_hybrid_potw tests/test_right_to_repair_hybrid_potw.cpp)
+        target_include_directories(test_right_to_repair_hybrid_potw PRIVATE
+            ${CMAKE_CURRENT_SOURCE_DIR}
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/stack
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-gatewayd
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-telemetryd
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-commonsd
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-storaged
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-kmsd
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-execd
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-swarmd
+        )
+        target_compile_definitions(test_right_to_repair_hybrid_potw PRIVATE OASIS_HAS_OPENSSL=1)
+        target_compile_options(test_right_to_repair_hybrid_potw PRIVATE
+            -Wall
+            -Wextra
+            -Wpadded
+            -Werror
+        )
+        target_link_libraries(test_right_to_repair_hybrid_potw PRIVATE
+            Catch2::Catch2WithMain
+            spdlog::spdlog
+            OpenSSL::SSL
+            OpenSSL::Crypto
+            $<$<PLATFORM_ID:Linux>:rt>
+        )
+        add_test(NAME RightToRepairHybridPotwTests COMMAND test_right_to_repair_hybrid_potw)
+    endif()
+
+    # Native Catch2 Stage III Native Open-Spec Zero-Stat Liberation Tests (Sprint 29 - Suite #38)
+    if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/tests/test_native_open_spec_zero_stat_liberation.cpp")
+        add_executable(test_native_open_spec_zero_stat_liberation tests/test_native_open_spec_zero_stat_liberation.cpp)
+        target_include_directories(test_native_open_spec_zero_stat_liberation PRIVATE
+            ${CMAKE_CURRENT_SOURCE_DIR}
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/stack
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-gatewayd
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-telemetryd
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-commonsd
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-storaged
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-kmsd
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-execd
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-swarmd
+        )
+        target_compile_definitions(test_native_open_spec_zero_stat_liberation PRIVATE OASIS_HAS_OPENSSL=1)
+        target_compile_options(test_native_open_spec_zero_stat_liberation PRIVATE
+            -Wall
+            -Wextra
+            -Wpadded
+            -Werror
+        )
+        target_link_libraries(test_native_open_spec_zero_stat_liberation PRIVATE
+            Catch2::Catch2WithMain
+            spdlog::spdlog
+            OpenSSL::SSL
+            OpenSSL::Crypto
+            $<$<PLATFORM_ID:Linux>:rt>
+        )
+        add_test(NAME NativeOpenSpecZeroStatLiberationTests COMMAND test_native_open_spec_zero_stat_liberation)
+    endif()
 endif()
 
 

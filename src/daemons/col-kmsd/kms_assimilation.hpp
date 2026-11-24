@@ -724,6 +724,31 @@ static_assert(alignof(SubstrateDriftAlert) == 8, "SubstrateDriftAlert must be 8-
 }
 
 /**
+ * @brief Credit verified Right-to-Repair Proof-of-Stewardship reputation (+240 bp baseline)
+ *        into Layer 5 `NodeMemberVoiceStateV50` (`SS-EP13-003`). Requires `0x08` hybrid provenance,
+ *        positive embodied exergy rescue, and strict ERC reduction (pre > post).
+ */
+[[nodiscard]] inline bool CreditStewardRightToRepairBonusBp(
+    NodeMemberVoiceStateV50& member,
+    uint8_t verified_quality_flags,
+    int64_t rescued_chassis_embodied_exergy_uj,
+    int64_t erc_reduction_per_cycle_uj,
+    uint32_t bonus_bp = 240U) noexcept {
+    if (verified_quality_flags != oasis::uhai::QUALITY_RETROFIT_HYBRID ||
+        rescued_chassis_embodied_exergy_uj <= 0LL ||
+        erc_reduction_per_cycle_uj <= 0LL ||
+        bonus_bp == 0U ||
+        bonus_bp > 1000U) {
+        return false;
+    }
+    member.l2_l3_erc_spike_bp = 0U;
+    member.reputation_bp += bonus_bp;
+    member.dormant_equilibrium = false;
+    member.active_in_working_group = true;
+    return true;
+}
+
+/**
  * @brief Ratify a thin Substrate Drift adapter, minting fresh earned R_i(t) to verified stewards
  *        and returning the group cleanly to Dormant Equilibrium ("The TeX Asymptote").
  */

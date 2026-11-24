@@ -30,6 +30,29 @@ enum class HaulingToolClass : uint8_t {
     FORKLIFT                = 6
 };
 
+enum class HardwareFleetTierCode : uint8_t {
+    SCAVENGED_L7_SHIMMED   = 0,
+    RIGHT_TO_REPAIR_HYBRID = 1,
+    NATIVE_OPEN_SPEC       = 2
+};
+
+// Pure-integer EPIC-15 tool twin capability metadata loaded from core_catalog.json at startup (0 steady-state allocs).
+struct alignas(8) ToolTwinCapabilityV50 {
+    int64_t               erc_amortized_per_cycle_uj{506'000'000'000LL};
+    int64_t               parasitic_shim_overhead_mw{0LL};
+    int64_t               l7_tribute_cents_yr{0LL};
+    int32_t               diagnostic_uncertainty_bp{50};
+    uint32_t              thermal_lag_sim_s{0u};
+    uint16_t              unscheduled_fault_prob_bp{10u};
+    uint16_t              early_alert_threshold_bp{9000u};
+    HardwareFleetTierCode hardware_fleet_tier{HardwareFleetTierCode::NATIVE_OPEN_SPEC};
+    uint8_t               quality_flags{0x02u};
+    bool                  has_twin_spec{false};
+    uint8_t               pad_[1]{0u};
+};
+static_assert(sizeof(ToolTwinCapabilityV50) == 40u, "ToolTwinCapabilityV50 must be 40 bytes with zero implicit padding.");
+static_assert(alignof(ToolTwinCapabilityV50) == 8u, "ToolTwinCapabilityV50 must be 8-byte aligned.");
+
 struct alignas(8) ItemDef {
     uint64_t    exergy_per_unit_uj{0ULL};
     std::string item_id{};
@@ -82,6 +105,7 @@ struct alignas(8) EntityArchetypeDef {
     bool                     is_passable{false};
     bool                     is_airtight{false};
     uint8_t                  pad_[4]{0u, 0u, 0u, 0u};
+    ToolTwinCapabilityV50    tool_twin_capability{};
 };
 
 struct alignas(8) ThoughtRuleDef {
@@ -450,6 +474,13 @@ public:
         return (it != archetype_idx_.end()) ? &archetypes_[it->second] : nullptr;
     }
 
+    [[nodiscard]] const ToolTwinCapabilityV50* FindToolTwinCapability(std::string_view archetype_id) const noexcept {
+        const EntityArchetypeDef* arch = FindArchetype(archetype_id);
+        return (arch != nullptr && arch->tool_twin_capability.has_twin_spec)
+            ? &arch->tool_twin_capability
+            : nullptr;
+    }
+
     [[nodiscard]] const ThoughtRuleDef* FindThoughtRule(std::string_view rule_id) const noexcept {
         const auto it = thought_idx_.find(std::string(rule_id));
         return (it != thought_idx_.end()) ? &thoughts_[it->second] : nullptr;
@@ -749,6 +780,54 @@ public:
                 d.affordance_ids = json_util::ReadStringArray(obj, "affordance_ids");
                 if (d.affordance_ids.empty()) {
                     d.affordance_ids = json_util::ReadStringArray(obj, "affordances");
+                }
+                const size_t twin_pos = json_util::FindKeyValPos(obj, "tool_twin_capability");
+                if (twin_pos != std::string_view::npos && twin_pos < obj.size() && obj[twin_pos] == '{') {
+                    const size_t twin_end = json_util::FindMatchingBracket(obj, twin_pos, '{', '}');
+                    if (twin_end != std::string_view::npos) {
+                        const std::string_view twin_obj = obj.substr(twin_pos, (twin_end - twin_pos) + 1u);
+                        ToolTwinCapabilityV50 twin{};
+                        twin.has_twin_spec = true;
+                        int64_t tv = 0;
+                        if (json_util::ReadInt64(twin_obj, "hardware_fleet_tier", tv) && tv >= 0 && tv <= 2) {
+                            twin.hardware_fleet_tier = static_cast<HardwareFleetTierCode>(tv);
+                        } else {
+                            std::string tier_label;
+                            if (json_util::ReadString(twin_obj, "hardware_fleet_tier", tier_label) ||
+                                json_util::ReadString(twin_obj, "fleet_tier_label", tier_label)) {
+                                if (tier_label == "SCAVENGED_L7_SHIMMED") {
+                                    twin.hardware_fleet_tier = HardwareFleetTierCode::SCAVENGED_L7_SHIMMED;
+                                } else if (tier_label == "RIGHT_TO_REPAIR_HYBRID") {
+                                    twin.hardware_fleet_tier = HardwareFleetTierCode::RIGHT_TO_REPAIR_HYBRID;
+                                } else {
+                                    twin.hardware_fleet_tier = HardwareFleetTierCode::NATIVE_OPEN_SPEC;
+                                }
+                            }
+                        }
+                        if (json_util::ReadInt64(twin_obj, "quality_flags", tv) && tv >= 0 && tv <= 255) {
+                            twin.quality_flags = static_cast<uint8_t>(tv);
+                        } else {
+                            twin.quality_flags =
+                                (twin.hardware_fleet_tier == HardwareFleetTierCode::SCAVENGED_L7_SHIMMED) ? 0x04u :
+                                (twin.hardware_fleet_tier == HardwareFleetTierCode::RIGHT_TO_REPAIR_HYBRID ? 0x08u : 0x02u);
+                        }
+                        (void)json_util::ReadInt64(twin_obj, "parasitic_shim_overhead_mw", twin.parasitic_shim_overhead_mw);
+                        (void)json_util::ReadInt64(twin_obj, "erc_amortized_per_cycle_uj", twin.erc_amortized_per_cycle_uj);
+                        (void)json_util::ReadInt64(twin_obj, "l7_tribute_cents_yr", twin.l7_tribute_cents_yr);
+                        if (json_util::ReadInt64(twin_obj, "diagnostic_uncertainty_bp", tv)) {
+                            twin.diagnostic_uncertainty_bp = static_cast<int32_t>(tv);
+                        }
+                        if (json_util::ReadInt64(twin_obj, "thermal_lag_sim_s", tv) && tv >= 0) {
+                            twin.thermal_lag_sim_s = static_cast<uint32_t>(tv);
+                        }
+                        if (json_util::ReadInt64(twin_obj, "unscheduled_fault_prob_bp", tv) && tv >= 0) {
+                            twin.unscheduled_fault_prob_bp = static_cast<uint16_t>(tv);
+                        }
+                        if (json_util::ReadInt64(twin_obj, "early_alert_threshold_bp", tv) && tv >= 0) {
+                            twin.early_alert_threshold_bp = static_cast<uint16_t>(tv);
+                        }
+                        d.tool_twin_capability = twin;
+                    }
                 }
                 RegisterArchetype(std::move(d));
                 ++loaded_count;

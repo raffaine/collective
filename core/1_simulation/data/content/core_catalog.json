@@ -439,6 +439,18 @@
         "manual_sensory_cues": ["vessel_fill_level", "simmer_bubble_cadence", "aromatic_steam_bouquet"],
         "l2_telemetry_registers": ["core_temp_mk", "heater_power_mw", "volume_ml", "pasteurization_hold_s"]
       },
+      "tool_twin_capability": {
+        "hardware_fleet_tier": 1,
+        "fleet_tier_label": "RIGHT_TO_REPAIR_HYBRID",
+        "quality_flags": 8,
+        "parasitic_shim_overhead_mw": 3600,
+        "erc_amortized_per_cycle_uj": 580000000000,
+        "l7_tribute_cents_yr": 0,
+        "diagnostic_uncertainty_bp": 300,
+        "thermal_lag_sim_s": 0,
+        "unscheduled_fault_prob_bp": 120,
+        "early_alert_threshold_bp": 8500
+      },
       "affordances": ["aff.look", "aff.inspect", "aff.simmer_bone_broth", "aff.cook_pea_soup", "aff.attach_l2_culinary_controller"]
     },
     {
@@ -467,6 +479,18 @@
         "manual_sensory_cues": ["stored_food_portions", "seal_gasket_chill"],
         "l2_telemetry_registers": ["ambient_temp_mk"]
       },
+      "tool_twin_capability": {
+        "hardware_fleet_tier": 0,
+        "fleet_tier_label": "SCAVENGED_L7_SHIMMED",
+        "quality_flags": 4,
+        "parasitic_shim_overhead_mw": 18000,
+        "erc_amortized_per_cycle_uj": 4200000000000,
+        "l7_tribute_cents_yr": 18000,
+        "diagnostic_uncertainty_bp": 1800,
+        "thermal_lag_sim_s": 180,
+        "unscheduled_fault_prob_bp": 1850,
+        "early_alert_threshold_bp": 10000
+      },
       "affordances": ["aff.look", "aff.inspect", "aff.eat_nourished_meal"]
     },
     {
@@ -494,6 +518,18 @@
       "inspect_properties": {
         "manual_sensory_cues": ["blade_sharpness", "benchtop_flatness", "sawdust_sweep_state"],
         "l2_telemetry_registers": ["acoustic_cb", "ambient_temp_mk"]
+      },
+      "tool_twin_capability": {
+        "hardware_fleet_tier": 2,
+        "fleet_tier_label": "NATIVE_OPEN_SPEC",
+        "quality_flags": 2,
+        "parasitic_shim_overhead_mw": 0,
+        "erc_amortized_per_cycle_uj": 506000000000,
+        "l7_tribute_cents_yr": 0,
+        "diagnostic_uncertainty_bp": 50,
+        "thermal_lag_sim_s": 0,
+        "unscheduled_fault_prob_bp": 10,
+        "early_alert_threshold_bp": 9000
       },
       "affordances": [
         "aff.look",
@@ -641,6 +677,18 @@
       "inspect_properties": {
         "manual_sensory_cues": ["active_workflow_dags", "pending_l5_governance_prompts"],
         "l2_telemetry_registers": []
+      },
+      "tool_twin_capability": {
+        "hardware_fleet_tier": 2,
+        "fleet_tier_label": "NATIVE_OPEN_SPEC",
+        "quality_flags": 2,
+        "parasitic_shim_overhead_mw": 0,
+        "erc_amortized_per_cycle_uj": 490000000000,
+        "l7_tribute_cents_yr": 0,
+        "diagnostic_uncertainty_bp": 50,
+        "thermal_lag_sim_s": 0,
+        "unscheduled_fault_prob_bp": 10,
+        "early_alert_threshold_bp": 9000
       },
       "affordances": ["aff.look", "aff.inspect", "aff.study_at_workstation"]
     },

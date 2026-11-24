@@ -633,6 +633,30 @@
       return await this.postLensAction('workshop', 'workshop_preview_cprod', previewSpec || {});
     },
 
+    async stepWorkshopFleetFault(faultSpec) {
+      return await this.postLensAction('workshop', 'workshop_step_fleet_fault', faultSpec || {});
+    },
+
+    async installWorkshopRetrofitKit(retrofitSpec) {
+      return await this.postLensAction('workshop', 'workshop_install_retrofit_kit', retrofitSpec || {});
+    },
+
+    async upgradeWorkshopOpenSpec(upgradeSpec) {
+      return await this.postLensAction('workshop', 'workshop_upgrade_open_spec', upgradeSpec || {});
+    },
+
+    async workshopStepFleetFault(faultSpec) {
+      return await this.stepWorkshopFleetFault(faultSpec);
+    },
+
+    async workshopInstallRetrofitKit(retrofitSpec) {
+      return await this.installWorkshopRetrofitKit(retrofitSpec);
+    },
+
+    async workshopUpgradeOpenSpec(upgradeSpec) {
+      return await this.upgradeWorkshopOpenSpec(upgradeSpec);
+    },
+
     async scheduleBakeryCycle(cycleSpec) {
       return await this.postLensAction('bakery', 'bakery_schedule_cycle', cycleSpec || {});
     },

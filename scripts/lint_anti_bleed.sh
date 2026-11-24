@@ -114,6 +114,18 @@ if ! grep -q "sizeof(StateDeltaOp) == 24" "${REPO_ROOT}/src/daemons/col-storaged
     echo "ERROR: StateDeltaOp must assert sizeof == 24 in storaged_engine.hpp!" >&2
     FAIL=1
 fi
+if ! grep -q "sizeof(ProofOfStewardshipRetrofitRecordV50) == 136" "${REPO_ROOT}/src/daemons/col-storaged/storaged_engine.hpp"; then
+    echo "ERROR: ProofOfStewardshipRetrofitRecordV50 must assert sizeof == 136 in storaged_engine.hpp!" >&2
+    FAIL=1
+fi
+if ! grep -q "sizeof(WorkshopDurableToolTwinV50) == 128" "${REPO_ROOT}/src/daemons/col-storaged/storaged_engine.hpp"; then
+    echo "ERROR: WorkshopDurableToolTwinV50 must preserve sizeof == 128 in storaged_engine.hpp!" >&2
+    FAIL=1
+fi
+if ! grep -q "SCAVENGED_L7_BLIND_HARDBLOCK" "${REPO_ROOT}/core/1_simulation/src/uhai/uhai_ring_buffer.hpp"; then
+    echo "ERROR: Missing YieldReason::SCAVENGED_L7_BLIND_HARDBLOCK in uhai_ring_buffer.hpp!" >&2
+    FAIL=1
+fi
 for hdr_nomap in \
     "src/daemons/col-telemetryd/airgap_filter.hpp" \
     "src/daemons/col-execd/execd_self_host.hpp" \

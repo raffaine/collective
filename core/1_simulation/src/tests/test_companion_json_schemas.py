@@ -566,9 +566,77 @@ def test_sprint28_worker_sab_and_temporal_scheduler_hygiene():
     assert "float" not in budget_code and "double" not in budget_code, "IEEE-754 float/double forbidden in memory_partition_budget.hpp"
     print("Validated Sprint 28 Worker SAB, COOP/COEP/CORP, #l6-temporal-scheduler-container, and 256 MiB static partition hygiene.")
 
+def test_sprint29_workshop_hardware_fleet_and_catalog_hygiene():
+    import os
+    repo_root = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../../.."))
+
+    # 1. Validate core_catalog.json ToolTwinCapabilityV50 entries and zero FORBIDDEN_FIAT_TOKENS
+    cat_path = os.path.join(repo_root, "core/1_simulation/data/content/core_catalog.json")
+    raw_cat = open(cat_path, encoding="utf-8").read()
+    for forbidden in ("fiat_value", "usd_price", "sales_tax", "zoning_violation", "utility_bill", "monetary_cents", "fiat_escrow"):
+        assert forbidden not in raw_cat, f"Forbidden fiat token '{forbidden}' in core_catalog.json"
+
+    catalog = json.loads(raw_cat)
+    arch_by_id = {a["id"]: a for a in catalog.get("entity_archetypes", [])}
+    expected_twins = {
+        "arch.induction_hearth_stove": (1, 8, 3600, 300, 0),
+        "arch.refrigerator_larder": (0, 4, 18000, 1800, 180),
+        "arch.woodshop_joinery_workbench": (2, 2, 0, 50, 0),
+        "arch.homelab_cad_workstation": (2, 2, 0, 50, 0),
+    }
+    for arch_id, (tier, qflags, standby_mw, uncert_bp, lag_s) in expected_twins.items():
+        assert arch_id in arch_by_id, f"Missing {arch_id} in core_catalog.json"
+        twin = arch_by_id[arch_id].get("tool_twin_capability")
+        assert isinstance(twin, dict), f"Missing tool_twin_capability on {arch_id}"
+        assert twin["hardware_fleet_tier"] == tier
+        assert twin["quality_flags"] == qflags
+        assert twin["parasitic_shim_overhead_mw"] == standby_mw
+        assert twin["diagnostic_uncertainty_bp"] == uncert_bp
+        assert twin["thermal_lag_sim_s"] == lag_s
+
+    reg_hpp = open(os.path.join(repo_root, "core/1_simulation/src/engine/content/content_registry.hpp"), encoding="utf-8").read()
+    assert "struct alignas(8) ToolTwinCapabilityV50" in reg_hpp
+    assert "sizeof(ToolTwinCapabilityV50) == 40u" in reg_hpp
+    assert "FindToolTwinCapability" in reg_hpp
+    reg_code = "\n".join(line.split("//")[0] for line in reg_hpp.splitlines())
+    assert "float" not in reg_code and "double" not in reg_code, "IEEE-754 float/double forbidden in content_registry.hpp"
+
+    # 2. Validate Sprint 29 client/UI helpers & Workshop fleet contract keys
+    client_js = open(os.path.join(repo_root, "core/1_simulation/src/web/js/daemon_client.js"), encoding="utf-8").read()
+    companion_js = open(os.path.join(repo_root, "core/1_simulation/src/web/js/companion_l6.js"), encoding="utf-8").read()
+
+    for sym in (
+        "stepWorkshopFleetFault",
+        "installWorkshopRetrofitKit",
+        "upgradeWorkshopOpenSpec",
+        "workshop_step_fleet_fault",
+        "workshop_install_retrofit_kit",
+        "workshop_upgrade_open_spec",
+    ):
+        assert sym in client_js, f"Missing {sym} in daemon_client.js"
+
+    for sym in (
+        "hardware_fleet",
+        "l6-ws-fleet-asset-select",
+        "l6-ws-fault-btn",
+        "l6-ws-retrofit-btn",
+        "l6-ws-openspec-btn",
+        "Zero-Stat Liberation",
+        "blind_hardblock_active",
+        "predictive_swap_scheduled",
+        "retrofit_potw_records",
+    ):
+        assert sym in companion_js, f"Missing {sym} in companion_l6.js"
+
+    assert "<progress" not in companion_js, "Zero-bar invariant violated: <progress found in companion_l6.js"
+    assert "claimant_did" not in client_js and "claimant_did" not in companion_js
+    assert "escrow_mj" not in client_js and "escrow_mj" not in companion_js
+    print("Validated Sprint 29 ToolTwinCapabilityV50 catalog, zero-float ContentRegistry, and 3-Tier Workshop Hardware Fleet UI.")
+
 if __name__ == "__main__":
     test_json_blocks()
     test_franchise_blueprint_bundles()
     test_multi_lens_contracts_and_hygiene()
     test_envelope_hypervisor_contract_and_hygiene()
     test_sprint28_worker_sab_and_temporal_scheduler_hygiene()
+    test_sprint29_workshop_hardware_fleet_and_catalog_hygiene()

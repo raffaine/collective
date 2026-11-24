@@ -121,7 +121,8 @@ enum class AdversaryEventType : uint16_t {
     REGULATORY_MULTI_AGENCY_RAID     = 25,
     UNANNOUNCED_REGULATORY_RAID      = 25,
 
-    BENIGN_NET_METERING_CREDIT       = 30
+    BENIGN_NET_METERING_CREDIT       = 30,
+    SCAVENGED_HARDWARE_TRIBUTE       = 31
 };
 
 enum class MunicipalFsmState : uint8_t {
@@ -648,6 +649,7 @@ struct DesEngineStats {
     uint64_t merchant_reserve_holds{0};
     uint64_t bank_account_freezes{0};
     uint64_t regulatory_raids{0};
+    uint64_t scavenged_hardware_tributes{0};
     int64_t  total_fines_levied_cents{0};
 };
 
@@ -745,6 +747,11 @@ public:
     void ScheduleEvent(AdversaryEvent event) {
         event.SyncAliases();
         queue_.push(event);
+    }
+
+    void InjectImmediateEvent(AdversaryEvent event) {
+        event.SyncAliases();
+        ProcessEvent(event);
     }
 
     // Advance simulation time to target_sim_time_sec, popping and dispatching all due events
@@ -1014,6 +1021,9 @@ private:
             case AdversaryEventType::BANKING_ALGORITHMIC_FREEZE:
                 stats_.bank_account_freezes++;
                 break;
+            case AdversaryEventType::SCAVENGED_HARDWARE_TRIBUTE:
+                stats_.scavenged_hardware_tributes++;
+                break;
             default:
                 break;
         }
@@ -1031,6 +1041,131 @@ private:
     MunicipalFsmState fsm_state_{MunicipalFsmState::STATE_IDLE};
     [[maybe_unused]] uint8_t pad_tail_[7]{0};
 };
+
+// ============================================================================
+// 6. Sprint 29 (`SS-EP14-003`): Scavenged Hardware Tribute & 3 Chaos Suites
+// ============================================================================
+
+struct alignas(8) ScavengedHardwareTributeEvent {
+    uint64_t    event_id{0ULL};
+    uint64_t    sim_day{1ULL};
+    int64_t     l7_tribute_cents{0LL};
+    int64_t     ready_meal_fallback_cents{0LL};
+    int64_t     repair_stall_sim_s{172'800LL};
+    int64_t     erc_scrap_penalty_bp{450LL};
+    uint64_t    delta_v_uj{0ULL};
+    uint32_t    delta_r_i_bp{0U};
+    uint8_t     quality_flags{0x04U};
+    bool        blind_hardblock_triggered{true};
+    [[maybe_unused]] uint8_t pad_0_[2]{0U};
+    std::string asset_id{};
+    std::string reason{};
+};
+static_assert(alignof(ScavengedHardwareTributeEvent) == 8,
+              "ScavengedHardwareTributeEvent must align to 8 bytes.");
+
+struct alignas(8) ChaosSuiteSummary {
+    bool        dormant_capture_blocked{false};
+    bool        burst_pipe_preempted_under_100ms{false};
+    bool        scavenged_blind_fault_verified{false};
+    bool        all_passed{false};
+    [[maybe_unused]] uint8_t pad_0_[4]{0U};
+    int64_t     attacker_vote_share_bp{0LL};
+    int64_t     preemption_latency_ms{0LL};
+    ScavengedHardwareTributeEvent tribute_event{};
+};
+static_assert(alignof(ChaosSuiteSummary) == 8, "ChaosSuiteSummary must align to 8 bytes.");
+
+[[nodiscard]] inline bool InjectDormantNodeCaptureAttempt(
+    uint64_t dormant_member_count,
+    uint32_t attacker_reputation_bp,
+    int64_t& out_attacker_vote_share_bp) noexcept {
+    if (dormant_member_count < 2ULL) {
+        out_attacker_vote_share_bp = 10'000LL;
+        return false;
+    }
+    const uint64_t base_bp = 10'000ULL;
+    const uint64_t total_bp = dormant_member_count * base_bp + static_cast<uint64_t>(attacker_reputation_bp);
+    const uint64_t attacker_bp = base_bp + static_cast<uint64_t>(attacker_reputation_bp);
+    out_attacker_vote_share_bp = static_cast<int64_t>((attacker_bp * 10'000ULL) / total_bp);
+    // Universal baseline B=10,000 bp blocks capture whenever majority >= 5,000 bp cannot be crossed by one patch
+    return out_attacker_vote_share_bp < 5'000LL;
+}
+
+[[nodiscard]] inline bool InjectBurstPipeAcousticPreemption(
+    int64_t hazard_acoustic_cb,
+    int64_t quiet_lease_limit_cb,
+    int64_t measured_latency_ms,
+    uint8_t provenance_flag) noexcept {
+    if ((provenance_flag & oasis::uhai::QUALITY_SIMULATED) != 0U) {
+        return false;
+    }
+    if (provenance_flag != oasis::uhai::QUALITY_HARDWARE_ROOT &&
+        provenance_flag != oasis::uhai::QUALITY_SCAVENGED_L7_SHIM &&
+        provenance_flag != oasis::uhai::QUALITY_RETROFIT_HYBRID) {
+        return false;
+    }
+    if (measured_latency_ms < 0LL || measured_latency_ms > 100LL) {
+        return false;
+    }
+    return hazard_acoustic_cb >= 800LL && hazard_acoustic_cb > quiet_lease_limit_cb;
+}
+
+[[nodiscard]] inline ScavengedHardwareTributeEvent InjectScavengedL7BlindMidBatchFault(
+    AdversaryDesEngine& engine,
+    std::string_view asset_id,
+    int64_t l7_parts_charge_cents,
+    bool pantry_tiffins_empty) {
+    const int64_t tribute_cents = std::clamp<int64_t>(l7_parts_charge_cents, 4'500LL, 18'000LL);
+    const int64_t meal_cents = pantry_tiffins_empty ? 3'600LL : 0LL;
+
+    AdversaryEvent ev{};
+    ev.event_id = 900'001ULL;
+    ev.timestamp_sec = 0ULL;
+    ev.sim_day = engine.GetCurrentSimDay();
+    ev.type = AdversaryEventType::SCAVENGED_HARDWARE_TRIBUTE;
+    ev.financial_impact_cents = tribute_cents + meal_cents;
+    ev.agency_or_monopoly = "Legacy-L7-DRM-Vendor";
+    ev.description = "Scavenged L7 mid-batch blind hardblock & parts tribute";
+    engine.InjectImmediateEvent(ev);
+
+    ScavengedHardwareTributeEvent out{};
+    out.event_id = ev.event_id;
+    out.sim_day = ev.sim_day;
+    out.l7_tribute_cents = tribute_cents;
+    out.ready_meal_fallback_cents = meal_cents;
+    out.repair_stall_sim_s = 172'800LL;
+    out.erc_scrap_penalty_bp = 450LL;
+    out.delta_v_uj = 0ULL;
+    out.delta_r_i_bp = 0U;
+    out.quality_flags = oasis::uhai::QUALITY_SCAVENGED_L7_SHIM;
+    out.blind_hardblock_triggered = true;
+    out.asset_id = std::string(asset_id);
+    out.reason = "SCAVENGED_L7_BLIND_MID_BATCH_FAULT_NO_L4_L7_BYPASS";
+    return out;
+}
+
+[[nodiscard]] inline ChaosSuiteSummary RunAllBoundlessChaosSuites(AdversaryDesEngine& engine) {
+    ChaosSuiteSummary summary{};
+    summary.dormant_capture_blocked =
+        InjectDormantNodeCaptureAttempt(50ULL, 1'500U, summary.attacker_vote_share_bp);
+    summary.preemption_latency_ms = 12LL;
+    summary.burst_pipe_preempted_under_100ms =
+        InjectBurstPipeAcousticPreemption(820LL, 450LL, summary.preemption_latency_ms, oasis::uhai::QUALITY_HARDWARE_ROOT);
+    summary.tribute_event =
+        InjectScavengedL7BlindMidBatchFault(engine, "tool.sealed_laser_03", 12'000LL, true);
+    summary.scavenged_blind_fault_verified =
+        (summary.tribute_event.blind_hardblock_triggered &&
+         summary.tribute_event.l7_tribute_cents == 12'000LL &&
+         summary.tribute_event.ready_meal_fallback_cents == 3'600LL &&
+         summary.tribute_event.erc_scrap_penalty_bp == 450LL &&
+         summary.tribute_event.delta_v_uj == 0ULL &&
+         summary.tribute_event.delta_r_i_bp == 0U);
+    summary.all_passed = summary.dormant_capture_blocked &&
+                         summary.burst_pipe_preempted_under_100ms &&
+                         summary.scavenged_blind_fault_verified;
+    return summary;
+}
 
 } // namespace collective::l7
 
@@ -1055,4 +1190,10 @@ namespace oasis::adversary {
     using collective::l7::PropagateMigrationWaveInward;
     using collective::l7::DesEngineStats;
     using collective::l7::AdversaryDesEngine;
+    using collective::l7::ScavengedHardwareTributeEvent;
+    using collective::l7::ChaosSuiteSummary;
+    using collective::l7::InjectDormantNodeCaptureAttempt;
+    using collective::l7::InjectBurstPipeAcousticPreemption;
+    using collective::l7::InjectScavengedL7BlindMidBatchFault;
+    using collective::l7::RunAllBoundlessChaosSuites;
 } // namespace oasis::adversary

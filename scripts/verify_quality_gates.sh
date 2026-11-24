@@ -86,6 +86,9 @@ else
 fi
 
 echo "[6/6] Running Multi-Daemon UDS / Adversarial Python E2E (${MODE})..."
+if [[ -x "${NATIVE_BUILD_DIR}/col_adversaryd" ]]; then
+  "${NATIVE_BUILD_DIR}/col_adversaryd" --run-chaos-suites
+fi
 if [[ "${MODE}" == "host" ]]; then
   python3 "${REPO_ROOT}/core/1_simulation/src/tests/test_adversarial_daemons.py" --require-host-uds
 else

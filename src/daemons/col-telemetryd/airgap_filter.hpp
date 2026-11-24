@@ -187,6 +187,43 @@ public:
         return EvaluateTelemetryProvenance(frame.quality_flags);
     }
 
+    /**
+     * @brief Project reconciled Stage I/II/III physical fleet parameters (`SS-EP14-002`)
+     *        from quality_flags without altering strict 0x02-only actuator relay airgap.
+     */
+    struct alignas(8) HardwareFleetProvenanceBand {
+        int64_t  parasitic_standby_mw{0LL};
+        int64_t  diagnostic_uncertainty_bp{1'800LL};
+        int64_t  thermal_lag_sim_s{180LL};
+        int64_t  early_alert_threshold_bp{0LL};
+        int64_t  predictive_swap_threshold_bp{0LL};
+        uint8_t  quality_flags{oasis::uhai::QUALITY_SCAVENGED_L7_SHIM};
+        uint8_t  fleet_tier{0U}; // 0=ScavengedL7, 1=R2RHybrid, 2=OpenSpec
+        uint8_t  blind_mid_batch_hardblock{1U};
+        uint8_t  zero_l7_parts_tribute{0U};
+        [[maybe_unused]] uint8_t pad_0_[4]{0U};
+    };
+
+    [[nodiscard]] static constexpr HardwareFleetProvenanceBand EvaluateFleetProvenanceBand(
+        uint8_t quality_flag) noexcept {
+        if (quality_flag == oasis::uhai::QUALITY_HARDWARE_ROOT) {
+            return HardwareFleetProvenanceBand{
+                0LL, 50LL, 0LL, 8'500LL, 9'000LL,
+                oasis::uhai::QUALITY_HARDWARE_ROOT, 2U, 0U, 1U, {0U}
+            };
+        }
+        if (quality_flag == oasis::uhai::QUALITY_RETROFIT_HYBRID) {
+            return HardwareFleetProvenanceBand{
+                3'600LL, 300LL, 0LL, 8'500LL, 0LL,
+                oasis::uhai::QUALITY_RETROFIT_HYBRID, 1U, 0U, 1U, {0U}
+            };
+        }
+        return HardwareFleetProvenanceBand{
+            18'000LL, 1'800LL, 180LL, 0LL, 0LL,
+            quality_flag, 0U, 1U, 0U, {0U}
+        };
+    }
+
     void Reset() noexcept {
         stats_ = {};
         provenance_accepted_ = 0ULL;
@@ -199,12 +236,23 @@ private:
     uint64_t provenance_dropped_{0ULL};
 };
 
+using HardwareFleetProvenanceBandV50 = HardwareAirgapFilter::HardwareFleetProvenanceBand;
+static_assert(alignof(HardwareFleetProvenanceBandV50) == 8,
+              "HardwareFleetProvenanceBandV50 must align to 8 bytes.");
+
+[[nodiscard]] constexpr HardwareFleetProvenanceBandV50 EvaluateFleetProvenanceBand(
+    uint8_t quality_flag) noexcept {
+    return HardwareAirgapFilter::EvaluateFleetProvenanceBand(quality_flag);
+}
+
 } // namespace oasis::airgap
 
 namespace collective::l2 {
     using oasis::airgap::EnvelopeHazardClass;
     using oasis::airgap::EnvelopingPartitionTelemetryFrameV50;
+    using oasis::airgap::EvaluateFleetProvenanceBand;
     using oasis::airgap::HardwareAirgapFilter;
+    using oasis::airgap::HardwareFleetProvenanceBandV50;
     using oasis::airgap::ProvenanceDecision;
 } // namespace collective::l2
 
@@ -213,7 +261,9 @@ namespace oasis::uhai {
     using oasis::airgap::AirgapFilterStats;
     using oasis::airgap::EnvelopeHazardClass;
     using oasis::airgap::EnvelopingPartitionTelemetryFrameV50;
+    using oasis::airgap::EvaluateFleetProvenanceBand;
     using oasis::airgap::HardwareAirgapFilter;
+    using oasis::airgap::HardwareFleetProvenanceBandV50;
     using oasis::airgap::ProvenanceDecision;
 } // namespace oasis::uhai
 
@@ -222,6 +272,8 @@ namespace uhai {
     using oasis::airgap::AirgapFilterStats;
     using oasis::airgap::EnvelopeHazardClass;
     using oasis::airgap::EnvelopingPartitionTelemetryFrameV50;
+    using oasis::airgap::EvaluateFleetProvenanceBand;
     using oasis::airgap::HardwareAirgapFilter;
+    using oasis::airgap::HardwareFleetProvenanceBandV50;
     using oasis::airgap::ProvenanceDecision;
 } // namespace uhai

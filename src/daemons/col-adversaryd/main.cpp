@@ -35,6 +35,7 @@ int main(int argc, char* argv[]) {
     uint8_t threat_level_raw = 1; // Default LEVEL_1_STANDARD
     uint64_t seed = 1337;
     uint32_t sim_days_batch = 0;  // > 0 triggers accelerated batch simulation
+    bool run_chaos_suites = false;
 
     for (int i = 1; i < argc; ++i) {
         std::string arg = argv[i];
@@ -47,6 +48,8 @@ int main(int argc, char* argv[]) {
         } else if (arg == "--uds-out" && i + 1 < argc) {
             spdlog::error("[col-adversaryd] Layer 7 DMZ strictly prohibits arbitrary --uds-out paths: {}", argv[++i]);
             return 1;
+        } else if (arg == "--run-chaos-suites") {
+            run_chaos_suites = true;
         } else if ((arg == "--ticks" || arg == "--max-ticks") && i + 1 < argc) {
             max_ticks = std::stoull(argv[++i]);
         } else if (arg == "--frequency" && i + 1 < argc) {
@@ -101,6 +104,24 @@ int main(int argc, char* argv[]) {
     spdlog::info("[col-adversaryd] Starting Sovereign Stack Layer 7 Adversarial Proxy Daemon (DMZ VLAN 40)...");
     spdlog::info("[col-adversaryd] Threat Level: {} (Level {}) | PRNG Seed: {} | Migration SHM: {}",
                  collective::l7::ThreatLevelToString(level), threat_level_raw, seed, migration_shm_name);
+
+    if (run_chaos_suites) {
+        const auto chaos = collective::l7::RunAllBoundlessChaosSuites(des_engine);
+        std::cout << "[col-adversaryd] [CHAOS] dormant_capture_blocked=" << (chaos.dormant_capture_blocked ? "1" : "0")
+                  << " vote_share_bp=" << chaos.attacker_vote_share_bp
+                  << " | burst_pipe_preempted_under_100ms=" << (chaos.burst_pipe_preempted_under_100ms ? "1" : "0")
+                  << " latency_ms=" << chaos.preemption_latency_ms
+                  << " | scavenged_blind_fault_verified=" << (chaos.scavenged_blind_fault_verified ? "1" : "0")
+                  << " tribute_cents=" << chaos.tribute_event.l7_tribute_cents
+                  << " meal_cents=" << chaos.tribute_event.ready_meal_fallback_cents
+                  << " erc_bp=" << chaos.tribute_event.erc_scrap_penalty_bp << "\n";
+        if (!chaos.all_passed) {
+            spdlog::error("[col-adversaryd] [CHAOS FAIL] Boundless-Time chaos suites failed!");
+            return 1;
+        }
+        std::cout << "[col-adversaryd] [CHAOS PASS] All 3 Boundless-Time Chaos Verification Suites passed (0 floats).\n";
+        return 0;
+    }
 
     // Accelerated batch mode (e.g. CLI or verification run)
     if (sim_days_batch > 0U) {

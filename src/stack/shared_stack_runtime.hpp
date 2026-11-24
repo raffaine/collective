@@ -452,6 +452,9 @@ struct alignas(8) L2SensorRegister {
     std::string hardware_modality{};
     uint64_t    last_seen_tick{0};
     uint64_t    cumulative_exergy_uj{0};
+    int64_t     parasitic_shim_overhead_mw{0LL};
+    int64_t     diagnostic_uncertainty_bp{50LL};
+    int64_t     thermal_lag_sim_s{0LL};
     uint32_t    temperature_mk{293150};   // Millikelvin (293150 mK = 20.0 C)
     uint32_t    moisture_bp{0};           // Basis points (0..10000)
     uint32_t    concentration_ppm{0};     // Parts per million (e.g. mineral N ppm)
@@ -461,8 +464,9 @@ struct alignas(8) L2SensorRegister {
     uint8_t     is_online{0};             // 0 = absent/offline, 1 = active in L2TelemetryTable
     uint8_t     is_actuator{0};           // 0 = sensor, 1 = actuator
     uint8_t     actuator_commanded_on{0}; // 1 = open/energized by L4 controller
-    uint8_t     quality_flags{1};         // 1 = QUALITY_SIMULATED, 2 = QUALITY_HARDWARE_ROOT
-    [[maybe_unused]] uint8_t pad_[4]{0};
+    uint8_t     quality_flags{1};         // 1 = QUALITY_SIMULATED, 2 = QUALITY_HARDWARE_ROOT, 4 = SCAVENGED, 8 = HYBRID
+    uint8_t     hardware_fleet_tier{2};   // 0 = SCAVENGED_L7_SHIMMED, 1 = RIGHT_TO_REPAIR_HYBRID, 2 = NATIVE_OPEN_SPEC
+    [[maybe_unused]] uint8_t pad_[3]{0};
 };
 static_assert(alignof(L2SensorRegister) == 8, "L2SensorRegister must be 8-byte aligned.");
 
@@ -530,6 +534,13 @@ struct alignas(8) L6WorkshopAssetRecord {
     int64_t default_retooling_uj{600'000'000'000LL};
     int64_t default_recoverable_uj{1'800'000'000'000LL};
     int64_t reuse_cycles{10LL};
+    int64_t diagnostic_uncertainty_bp{50LL};
+    int64_t thermal_lag_sim_s{0LL};
+    int64_t l7_tribute_cents_ytd{0LL};
+    int64_t erc_scrap_penalty_bp{0LL};
+    bool    blind_hardblock_active{false};
+    bool    predictive_swap_scheduled{false};
+    [[maybe_unused]] uint8_t pad_ws_[6]{0U};
 };
 static_assert(alignof(L6WorkshopAssetRecord) == 8, "L6WorkshopAssetRecord must be 8-byte aligned.");
 
@@ -1384,6 +1395,7 @@ public:
         cultivars_.clear();
         green_amazon_catalog_.clear();
         bank_transactions_.clear();
+        storaged_engine_ = oasis::daemons::storaged::StoragedEngine{};
 
         l2_telemetry_ = L2TelemetryTable{};
         ledger_ = L3NodeLedger{};
@@ -4297,6 +4309,230 @@ public:
             return SerializeWorkshopLensJson(0U, 0U, true, resolved_action, "STAGE4_CPROD_COMMITTED");
         }
 
+        if (resolved_action == "workshop_step_fleet_fault") {
+            const std::string asset_id = json_util::ExtractString(args, "asset_id", "tool.sealed_laser_03");
+            auto* twin = storaged_engine_.FindWorkshopToolMutable(asset_id);
+            L6WorkshopAssetRecord* asset_rec = nullptr;
+            for (auto& a : workshop_assets_) {
+                if (a.asset_id == asset_id) {
+                    asset_rec = &a;
+                    break;
+                }
+            }
+            if (!twin || !asset_rec) {
+                last_command_status_ = "WORKSHOP_ASSET_NOT_FOUND";
+                return SerializeWorkshopLensJson(0U, 0U, false, resolved_action, last_command_status_);
+            }
+
+            const int64_t tribute_cents = json_util::ExtractInt64(args, "tribute_cents", 12'000LL);
+            const bool tiffins_empty = json_util::ExtractBool(args, "tiffins_empty", false);
+            const bool scrap_discard = json_util::ExtractBool(args, "scrap_discard", true);
+            (void)scrap_discard;
+
+            if (twin->quality_flags == oasis::uhai::QUALITY_SCAVENGED_L7_SHIM) {
+                twin->wear_accum_bp = 10'000LL;
+                twin->calibration_due_flag = 1U;
+                oasis::uhai::UpwardYieldPacket yield_pkt{};
+                const auto hb = oasis::daemons::execd::EvaluateScavengedBlindHardBlock(
+                    asset_id, twin->quality_flags, twin->wear_accum_bp, tribute_cents,
+                    tiffins_empty ? 0U : 2U, twin->erc_amortized_per_cycle_uj, true, &yield_pkt,
+                    910'001ULL + sz_pending_yields_.size());
+                sz_pending_yields_.push_back(yield_pkt);
+                asset_rec->blind_hardblock_active = true;
+                asset_rec->l7_tribute_cents_ytd += (hb.l7_tribute_cents + hb.fallback_meal_cents);
+                asset_rec->erc_scrap_penalty_bp = hb.erc_scrap_penalty_bp;
+                workshop_bank_checking_cents_ =
+                    std::max<int64_t>(0LL, workshop_bank_checking_cents_ - (hb.l7_tribute_cents + hb.fallback_meal_cents));
+                workshop_monthly_burn_cents_ += (hb.l7_tribute_cents + hb.fallback_meal_cents);
+                // Repair stall ticks Pantry perishable TTLs while vendor lock holds
+                for (const auto& [item_id, batch] : storaged_engine_.AllPantryBatches()) {
+                    (void)batch;
+                    (void)storaged_engine_.StepPantryBatchTtl(item_id, hb.repair_stall_sim_s * 1'000LL);
+                }
+                workshop_last_chaos_verified_ = true;
+                last_command_status_ = "SCAVENGED_L7_BLIND_HARDBLOCK";
+                return SerializeWorkshopLensJson(0U, 0U, false, resolved_action, last_command_status_);
+            }
+
+            if (twin->quality_flags == oasis::uhai::QUALITY_RETROFIT_HYBRID) {
+                twin->wear_accum_bp = std::max<int64_t>(twin->wear_accum_bp, 8'500LL);
+                twin->calibration_due_flag = 1U;
+                const auto alert = oasis::daemons::execd::EvaluateHybridAdvanceAlert(
+                    twin->quality_flags, twin->wear_accum_bp);
+                asset_rec->blind_hardblock_active = false;
+                asset_rec->diagnostic_uncertainty_bp = alert.diagnostic_uncertainty_bp;
+                last_command_status_ = "OK";
+                return SerializeWorkshopLensJson(0U, 0U, true, resolved_action, alert.reason);
+            }
+
+            twin->wear_accum_bp = std::max<int64_t>(twin->wear_accum_bp, 9'000LL);
+            const auto swap = oasis::daemons::execd::EvaluatePredictiveOpenSpecSwap(
+                twin->quality_flags, twin->wear_accum_bp, true);
+            asset_rec->blind_hardblock_active = false;
+            asset_rec->predictive_swap_scheduled = swap.swap_scheduled;
+            if (swap.swap_scheduled) {
+                ++workshop_predictive_swaps_count_;
+                workshop_last_predictive_workflow_ = swap.workflow_id;
+            }
+            last_command_status_ = "OK";
+            return SerializeWorkshopLensJson(0U, 0U, true, resolved_action, swap.reason);
+        }
+
+        if (resolved_action == "workshop_install_retrofit_kit") {
+            const std::string asset_id = json_util::ExtractString(args, "asset_id", "tool.sealed_laser_03");
+            const auto* existing_twin = storaged_engine_.FindWorkshopTool(asset_id);
+            L6WorkshopAssetRecord* asset_rec = nullptr;
+            for (auto& a : workshop_assets_) {
+                if (a.asset_id == asset_id) {
+                    asset_rec = &a;
+                    break;
+                }
+            }
+            if (!existing_twin || !asset_rec) {
+                last_command_status_ = "WORKSHOP_ASSET_NOT_FOUND";
+                return SerializeWorkshopLensJson(0U, 0U, false, resolved_action, last_command_status_);
+            }
+
+            const uint8_t kit_flags = static_cast<uint8_t>(json_util::HasKey(args, "quality_flags")
+                ? json_util::ExtractUint64(args, "quality_flags", oasis::uhai::QUALITY_RETROFIT_HYBRID)
+                : json_util::ExtractUint64(args, "target_quality_flags", oasis::uhai::QUALITY_RETROFIT_HYBRID));
+            const int64_t rescued_uj = json_util::ExtractInt64(
+                args, "rescued_chassis_embodied_exergy_uj", asset_rec->default_embodied_uj);
+            const int64_t pre_erc_uj = json_util::ExtractInt64(
+                args, "pre_retrofit_erc_per_cycle_uj", existing_twin->erc_amortized_per_cycle_uj);
+            const int64_t default_post_erc = std::max<int64_t>(500'000'000'000LL, pre_erc_uj / 4LL);
+            const int64_t post_erc_uj = json_util::ExtractInt64(
+                args, "post_retrofit_erc_per_cycle_uj", default_post_erc);
+            const int64_t elim_cents = json_util::ExtractInt64(
+                args, "eliminated_l7_tribute_cents_per_yr", 144'000LL);
+            const std::string steward_id = json_util::ExtractString(args, "steward_id", "steward:lot402:maya");
+            const uint32_t bonus_bp = static_cast<uint32_t>(
+                json_util::ExtractUint64(args, "minted_stewardship_bonus_bp", 240ULL));
+
+            oasis::daemons::storaged::ProofOfStewardshipRetrofitRecordV50 rec{};
+            rec.retrofit_tx_cid = oasis::daemons::storaged::DeriveDeterministicTagHash32(
+                "cid:potw:retrofit:" + asset_id + ":" + steward_id + ":" + std::to_string(multi_lens_hlc_ms_));
+            rec.tool_did_hash = oasis::daemons::storaged::DeriveDeterministicTagHash32("tool:" + asset_id);
+            rec.steward_did_hash = oasis::daemons::storaged::DeriveDeterministicTagHash32(steward_id);
+            rec.rescued_chassis_embodied_exergy_uj = rescued_uj;
+            rec.pre_retrofit_erc_per_cycle_uj = pre_erc_uj;
+            rec.post_retrofit_erc_per_cycle_uj = post_erc_uj;
+            rec.eliminated_l7_tribute_cents_per_yr = elim_cents;
+            rec.minted_stewardship_bonus_bp = static_cast<int64_t>(bonus_bp);
+
+            const auto val = storaged_engine_.InstallRightToRepairRetrofitKit(asset_id, kit_flags, rec);
+            if (!val.accepted) {
+                last_command_status_ = val.reason;
+                return SerializeWorkshopLensJson(0U, 0U, false, resolved_action, last_command_status_);
+            }
+            if (!collective::l5::CreditStewardRightToRepairBonusBp(
+                    workshop_steward_voice_, oasis::uhai::QUALITY_RETROFIT_HYBRID,
+                    rescued_uj, val.erc_reduction_per_cycle_uj, bonus_bp)) {
+                last_command_status_ = "L5_STEWARDSHIP_CREDIT_REJECTED";
+                return SerializeWorkshopLensJson(0U, 0U, false, resolved_action, last_command_status_);
+            }
+            workshop_steward_bonus_bp_total_ += static_cast<int64_t>(bonus_bp);
+            asset_rec->diagnostic_uncertainty_bp = 300LL;
+            asset_rec->thermal_lag_sim_s = 0LL;
+            asset_rec->blind_hardblock_active = false;
+            asset_rec->erc_scrap_penalty_bp = 0LL;
+
+            if (auto* l2 = l2_telemetry_.FindRegisterMutable(asset_id)) {
+                if (const auto* updated_twin = storaged_engine_.FindWorkshopTool(asset_id)) {
+                    l2->quality_flags = updated_twin->quality_flags;
+                    l2->hardware_fleet_tier = updated_twin->fleet_tier;
+                    l2->parasitic_shim_overhead_mw = updated_twin->parasitic_shim_overhead_mw;
+                    l2->diagnostic_uncertainty_bp = 300LL;
+                    l2->thermal_lag_sim_s = 0LL;
+                }
+            }
+            bool any_scavenged = false;
+            for (const auto& [aid, tw] : storaged_engine_.AllWorkshopTools()) {
+                (void)aid;
+                if (tw.fleet_tier == 0U) {
+                    any_scavenged = true;
+                    break;
+                }
+            }
+            if (!any_scavenged) {
+                workshop_monthly_burn_cents_ = 0LL;
+            }
+            last_command_status_ = "OK";
+            return SerializeWorkshopLensJson(0U, 0U, true, resolved_action, val.reason);
+        }
+
+        if (resolved_action == "workshop_upgrade_open_spec") {
+            const std::string asset_id = json_util::ExtractString(args, "asset_id", "tool.lathe_hybrid_02");
+            auto* twin = storaged_engine_.FindWorkshopToolMutable(asset_id);
+            L6WorkshopAssetRecord* asset_rec = nullptr;
+            for (auto& a : workshop_assets_) {
+                if (a.asset_id == asset_id) {
+                    asset_rec = &a;
+                    break;
+                }
+            }
+            if (!twin || !asset_rec) {
+                last_command_status_ = "WORKSHOP_ASSET_NOT_FOUND";
+                return SerializeWorkshopLensJson(0U, 0U, false, resolved_action, last_command_status_);
+            }
+            const uint8_t target_flags = static_cast<uint8_t>(
+                json_util::ExtractUint64(args, "quality_flags", oasis::uhai::QUALITY_HARDWARE_ROOT));
+            if (target_flags != oasis::uhai::QUALITY_HARDWARE_ROOT) {
+                last_command_status_ = "REQUIRES_HARDWARE_ROOT_0X02_OPEN_SPEC";
+                return SerializeWorkshopLensJson(0U, 0U, false, resolved_action, last_command_status_);
+            }
+            const int64_t trigger_wear = json_util::ExtractInt64(
+                args, "trigger_predictive_swap_wear_bp", std::max<int64_t>(twin->wear_accum_bp, 9'000LL));
+            const bool idle_solar = json_util::ExtractBool(args, "idle_solar_peak_ready", true);
+            const int64_t core_mk = json_util::ExtractInt64(args, "core_temp_mk", 347'150LL);
+            const int64_t hold_ms = json_util::ExtractInt64(args, "pasteurization_hold_ms", 120'000LL);
+            if (core_mk < 347'150LL || hold_ms < 120'000LL) {
+                last_command_status_ = "BIGELOW_LETHALITY_INVARIANT_VIOLATED";
+                return SerializeWorkshopLensJson(0U, 0U, false, resolved_action, last_command_status_);
+            }
+
+            twin->fleet_tier = 2U;
+            twin->quality_flags = oasis::uhai::QUALITY_HARDWARE_ROOT;
+            twin->parasitic_shim_overhead_mw = 0LL;
+            twin->observed_mtbf_sec = 1'800'000LL;
+            twin->wear_accum_bp = std::clamp<int64_t>(trigger_wear, 0LL, 10'000LL);
+            const auto band = oasis::airgap::EvaluateFleetProvenanceBand(twin->quality_flags);
+            asset_rec->diagnostic_uncertainty_bp = band.diagnostic_uncertainty_bp;
+            asset_rec->thermal_lag_sim_s = band.thermal_lag_sim_s;
+            asset_rec->blind_hardblock_active = false;
+            asset_rec->erc_scrap_penalty_bp = 0LL;
+
+            const auto swap = oasis::daemons::execd::EvaluatePredictiveOpenSpecSwap(
+                twin->quality_flags, twin->wear_accum_bp, idle_solar, core_mk, hold_ms);
+            asset_rec->predictive_swap_scheduled = swap.swap_scheduled;
+            if (swap.swap_scheduled) {
+                ++workshop_predictive_swaps_count_;
+                workshop_last_predictive_workflow_ = swap.workflow_id;
+            }
+            if (auto* l2 = l2_telemetry_.FindRegisterMutable(asset_id)) {
+                l2->quality_flags = twin->quality_flags;
+                l2->hardware_fleet_tier = twin->fleet_tier;
+                l2->parasitic_shim_overhead_mw = 0LL;
+                l2->diagnostic_uncertainty_bp = 50LL;
+                l2->thermal_lag_sim_s = 0LL;
+            }
+            bool any_scavenged = false;
+            for (const auto& [aid, tw] : storaged_engine_.AllWorkshopTools()) {
+                (void)aid;
+                if (tw.fleet_tier == 0U) {
+                    any_scavenged = true;
+                    break;
+                }
+            }
+            if (!any_scavenged) {
+                workshop_monthly_burn_cents_ = 0LL;
+            }
+            last_command_status_ = "OK";
+            return SerializeWorkshopLensJson(
+                0U, 0U, true, resolved_action,
+                swap.swap_scheduled ? swap.reason : "NATIVE_OPEN_SPEC_UPGRADED_ZERO_BLEED");
+        }
+
         if (resolved_action == "bakery_schedule_cycle") {
             const int64_t core_mk = json_util::ExtractInt64(
                 args, "core_temp_mk", oasis::commons::kBigelowMinKillTempMk);
@@ -5521,11 +5757,19 @@ public:
             const int64_t erc_uj = twin ? twin->erc_amortized_per_cycle_uj : 0LL;
             const int64_t shim_mw = twin ? twin->parasitic_shim_overhead_mw : 0LL;
             const int64_t cycles = twin ? twin->cumulative_cycles : 0LL;
+            const uint8_t qflag = twin ? twin->quality_flags : 0x02U;
             oss << (i == 0U ? "\n" : ",\n")
                 << "    {\n"
                 << "      \"asset_id\": \"" << json_util::Escape(a.asset_id) << "\",\n"
                 << "      \"title\": \"" << json_util::Escape(a.title) << "\",\n"
                 << "      \"fleet_tier\": \"" << oasis::daemons::storaged::HardwareFleetTierName(tier) << "\",\n"
+                << "      \"quality_flags\": " << static_cast<unsigned>(qflag) << ",\n"
+                << "      \"diagnostic_uncertainty_bp\": " << a.diagnostic_uncertainty_bp << ",\n"
+                << "      \"thermal_lag_sim_s\": " << a.thermal_lag_sim_s << ",\n"
+                << "      \"blind_hardblock_active\": " << (a.blind_hardblock_active ? "true" : "false") << ",\n"
+                << "      \"predictive_swap_scheduled\": " << (a.predictive_swap_scheduled ? "true" : "false") << ",\n"
+                << "      \"l7_tribute_cents_ytd\": " << a.l7_tribute_cents_ytd << ",\n"
+                << "      \"erc_scrap_penalty_bp\": " << a.erc_scrap_penalty_bp << ",\n"
                 << "      \"wear_accum_bp\": " << wear_bp << ",\n"
                 << "      \"calibration_drift_bp\": " << drift_bp << ",\n"
                 << "      \"calibration_due\": " << (cal_due ? "true" : "false") << ",\n"
@@ -5537,6 +5781,67 @@ public:
                 << "    }";
         }
         oss << (workshop_assets_.empty() ? "],\n" : "\n  ],\n");
+
+        int64_t total_standby_mw = 0LL;
+        int64_t scavenged_count = 0LL;
+        bool any_blind_hardblock = false;
+        for (const auto& a : workshop_assets_) {
+            const auto* twin = storaged_engine_.FindWorkshopTool(a.asset_id);
+            if (twin) {
+                total_standby_mw += twin->parasitic_shim_overhead_mw;
+                if (twin->fleet_tier == 0U) {
+                    ++scavenged_count;
+                }
+            }
+            if (a.blind_hardblock_active) {
+                any_blind_hardblock = true;
+            }
+        }
+        int64_t min_pantry_ttl_ms = 604'800'000LL;
+        bool has_pantry = false;
+        for (const auto& [item_id, batch] : storaged_engine_.AllPantryBatches()) {
+            (void)item_id;
+            if (!has_pantry || batch.remaining_ttl_ms < min_pantry_ttl_ms) {
+                min_pantry_ttl_ms = batch.remaining_ttl_ms;
+                has_pantry = true;
+            }
+        }
+        const bool zero_net_bill = (scavenged_count == 0LL && !any_blind_hardblock);
+        const int64_t monthly_bleed_cents = zero_net_bill
+            ? 0LL
+            : (workshop_monthly_burn_cents_ + 4'500LL * scavenged_count);
+        const int64_t runway_months = zero_net_bill
+            ? 999LL
+            : std::max<int64_t>(0LL, workshop_bank_checking_cents_ / std::max<int64_t>(1LL, monthly_bleed_cents));
+
+        oss << "  \"hardware_fleet\": {\n"
+            << "    \"total_parasitic_standby_mw\": " << total_standby_mw << ",\n"
+            << "    \"zero_net_bill_achieved\": " << (zero_net_bill ? "true" : "false") << ",\n"
+            << "    \"bank_checking_cents\": " << workshop_bank_checking_cents_ << ",\n"
+            << "    \"bank_runway_months\": " << runway_months << ",\n"
+            << "    \"cumulative_potw_exergy_uj\": " << storaged_engine_.CumulativeRescuedPotwExergyUj() << ",\n"
+            << "    \"steward_bonus_bp_total\": " << workshop_steward_bonus_bp_total_ << ",\n"
+            << "    \"pantry_ttl_remaining_ms\": " << min_pantry_ttl_ms << ",\n"
+            << "    \"last_chaos_verified\": " << (workshop_last_chaos_verified_ ? "true" : "false") << ",\n"
+            << "    \"predictive_swaps_scheduled_total\": " << workshop_predictive_swaps_count_ << ",\n"
+            << "    \"last_predictive_workflow\": \"" << json_util::Escape(workshop_last_predictive_workflow_) << "\",\n"
+            << "    \"retrofit_potw_records\": [";
+        const auto& retrofits = storaged_engine_.AllRetrofitRecords();
+        size_t r_idx = 0U;
+        for (const auto& [r_asset_id, rr] : retrofits) {
+            oss << (r_idx == 0U ? "\n" : ",\n")
+                << "      {\n"
+                << "        \"asset_id\": \"" << json_util::Escape(r_asset_id) << "\",\n"
+                << "        \"rescued_chassis_embodied_exergy_uj\": " << rr.rescued_chassis_embodied_exergy_uj << ",\n"
+                << "        \"pre_retrofit_erc_per_cycle_uj\": " << rr.pre_retrofit_erc_per_cycle_uj << ",\n"
+                << "        \"post_retrofit_erc_per_cycle_uj\": " << rr.post_retrofit_erc_per_cycle_uj << ",\n"
+                << "        \"eliminated_l7_tribute_cents_per_yr\": " << rr.eliminated_l7_tribute_cents_per_yr << ",\n"
+                << "        \"minted_stewardship_bonus_bp\": " << rr.minted_stewardship_bonus_bp << "\n"
+                << "      }";
+            ++r_idx;
+        }
+        oss << (retrofits.empty() ? "]\n" : "\n    ]\n")
+            << "  },\n";
 
         oss << "  \"active_checkouts\": [";
         for (size_t i = 0U; i < workshop_checkouts_.size(); ++i) {
@@ -5922,10 +6227,20 @@ private:
         pantry_detour_state_ = oasis::commons::PantryDetourState{};
         pantry_slots_.clear();
         lease_need_ids_.clear();
+        storaged_engine_.ResetMultiLensStores();
         workshop_assets_.clear();
         workshop_checkouts_.clear();
         bakery_batches_.clear();
         bakery_state_ = L6BakeryCycleState{};
+        workshop_bank_checking_cents_ = 2'000'000LL;
+        workshop_monthly_burn_cents_ = 0LL;
+        workshop_steward_bonus_bp_total_ = 0LL;
+        workshop_predictive_swaps_count_ = 0ULL;
+        workshop_last_predictive_workflow_.clear();
+        workshop_last_chaos_verified_ = false;
+        workshop_steward_voice_ = collective::l5::NodeMemberVoiceStateV50{};
+        workshop_steward_voice_.member_id = "steward:lot402:maya";
+        workshop_steward_voice_.reputation_bp = 1'000U;
 
         // 1. Seed Pantry Perishable & Hygro-Sealed Inventory Lots
         auto add_pantry = [&](std::string item_id, std::string title, std::string need_id,
@@ -5974,6 +6289,7 @@ private:
                             int64_t cycles, int64_t rec_uj) {
             const int64_t erc_uj = oasis::daemons::storaged::ComputeEcologicalReplacementCostUj(
                 emb_uj, trn_uj, ret_uj, cycles, rec_uj);
+            const auto band = oasis::airgap::EvaluateFleetProvenanceBand(qflag);
             L6WorkshopAssetRecord rec{};
             rec.asset_id = asset_id;
             rec.title = std::move(title);
@@ -5982,6 +6298,8 @@ private:
             rec.default_retooling_uj = ret_uj;
             rec.default_recoverable_uj = rec_uj;
             rec.reuse_cycles = cycles;
+            rec.diagnostic_uncertainty_bp = band.diagnostic_uncertainty_bp;
+            rec.thermal_lag_sim_s = band.thermal_lag_sim_s;
             workshop_assets_.push_back(std::move(rec));
 
             oasis::daemons::storaged::WorkshopDurableToolTwinV50 twin{};
@@ -5990,14 +6308,26 @@ private:
             twin.erc_amortized_per_cycle_uj = erc_uj;
             twin.parasitic_shim_overhead_mw = shim_mw;
             twin.quality_flags = qflag;
+            twin.tool_did_hash = oasis::daemons::storaged::DeriveDeterministicTagHash32("tool:" + asset_id);
             storaged_engine_.UpsertWorkshopTool(asset_id, twin);
+
+            L2SensorRegister l2{};
+            l2.register_id = asset_id;
+            l2.hardware_modality = oasis::daemons::storaged::HardwareFleetTierName(tier);
+            l2.is_online = 1U;
+            l2.quality_flags = qflag;
+            l2.hardware_fleet_tier = tier;
+            l2.parasitic_shim_overhead_mw = shim_mw;
+            l2.diagnostic_uncertainty_bp = band.diagnostic_uncertainty_bp;
+            l2.thermal_lag_sim_s = band.thermal_lag_sim_s;
+            l2_telemetry_.UpsertRegister(l2);
         };
 
         add_tool("tool.cnc_mill_01", "3-Axis Open-Spec CNC Spindle", 2U, 1'800'000LL, 0LL, 0x02U,
                  4'500'000'000'000LL, 200'000'000'000LL, 300'000'000'000LL, 50LL, 4'200'000'000'000LL);
-        add_tool("tool.lathe_hybrid_02", "Retrofitted Benchtop Lathe (ESP32 Bridge)", 1U, 900'000LL, 450LL, 0x08U,
+        add_tool("tool.lathe_hybrid_02", "Retrofitted Benchtop Lathe (ESP32 Bridge)", 1U, 900'000LL, 3'600LL, 0x08U,
                  6'000'000'000'000LL, 400'000'000'000LL, 1'200'000'000'000LL, 20LL, 5'200'000'000'000LL);
-        add_tool("tool.sealed_laser_03", "Salvaged Sealed L7 Cutter (Legacy DRM Shim)", 0U, 216'000LL, 1'800LL, 0x04U,
+        add_tool("tool.sealed_laser_03", "Salvaged Sealed L7 Cutter (Legacy DRM Shim)", 0U, 216'000LL, 18'000LL, 0x04U,
                  12'000'000'000'000LL, 900'000'000'000LL, 5'000'000'000'000LL, 2LL, 8'900'000'000'000LL);
 
         workshop_personal_slot_ = L6PersonalSlotSession{};
@@ -9294,6 +9624,14 @@ private:
     uint32_t                                                        collective_value_tokens_{25U};
     bool                                                            temporal_auto_dispatch_enabled_{true};
     [[maybe_unused]] uint8_t                                        pad_s28_[3]{0U};
+    collective::l5::NodeMemberVoiceStateV50                         workshop_steward_voice_{};
+    int64_t                                                         workshop_bank_checking_cents_{2'000'000LL};
+    int64_t                                                         workshop_monthly_burn_cents_{0LL};
+    int64_t                                                         workshop_steward_bonus_bp_total_{0LL};
+    uint64_t                                                        workshop_predictive_swaps_count_{0ULL};
+    std::string                                                     workshop_last_predictive_workflow_{};
+    bool                                                            workshop_last_chaos_verified_{false};
+    [[maybe_unused]] uint8_t                                        pad_s29_[7]{0U};
 };
 static_assert(alignof(SharedStackRuntime) == 8, "SharedStackRuntime must be 8-byte aligned.");
 

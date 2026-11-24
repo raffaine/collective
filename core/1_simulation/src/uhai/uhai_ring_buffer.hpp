@@ -192,7 +192,8 @@ enum class YieldReason : uint8_t {
     TREATY_BREACH_EXCEPTION        = 0x04,
     SUBSTRATE_DRIFT_ADAPTER_REQUIRED = 0x05,
     TRUE_CONSTRAINT_HARD_BLOCK     = 0x06,
-    ENVELOPE_LEASE_CONTENTION      = 0x07
+    ENVELOPE_LEASE_CONTENTION      = 0x07,
+    SCAVENGED_L7_BLIND_HARDBLOCK   = 0x08
 };
 
 enum class ApprovalStatus : uint8_t {

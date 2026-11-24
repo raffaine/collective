@@ -283,6 +283,68 @@ static_assert(alignof(WorkshopDurableToolTwinV50) == 8, "WorkshopDurableToolTwin
 static_assert(std::is_standard_layout_v<WorkshopDurableToolTwinV50>, "WorkshopDurableToolTwinV50 must be standard layout.");
 static_assert(std::is_trivially_copyable_v<WorkshopDurableToolTwinV50>, "WorkshopDurableToolTwinV50 must be trivially copyable.");
 
+/**
+ * @brief Exact 136-byte Right-to-Repair Proof of Stewardship Retrofit Record (`SS-EP13-003`).
+ */
+struct alignas(8) ProofOfStewardshipRetrofitRecordV50 {
+    std::array<uint8_t, 32> retrofit_tx_cid{};                    // [0..31]
+    std::array<uint8_t, 32> tool_did_hash{};                      // [32..63]
+    std::array<uint8_t, 32> steward_did_hash{};                   // [64..95]
+    int64_t rescued_chassis_embodied_exergy_uj{0LL};              // [96..103]
+    int64_t pre_retrofit_erc_per_cycle_uj{0LL};                   // [104..111]
+    int64_t post_retrofit_erc_per_cycle_uj{0LL};                  // [112..119]
+    int64_t eliminated_l7_tribute_cents_per_yr{0LL};              // [120..127]
+    int64_t minted_stewardship_bonus_bp{0LL};                     // [128..135]
+};
+static_assert(sizeof(ProofOfStewardshipRetrofitRecordV50) == 136,
+              "ProofOfStewardshipRetrofitRecordV50 must be exactly 136 bytes.");
+static_assert(alignof(ProofOfStewardshipRetrofitRecordV50) == 8,
+              "ProofOfStewardshipRetrofitRecordV50 must align to 8 bytes.");
+static_assert(std::is_standard_layout_v<ProofOfStewardshipRetrofitRecordV50>,
+              "ProofOfStewardshipRetrofitRecordV50 must be standard layout.");
+static_assert(std::is_trivially_copyable_v<ProofOfStewardshipRetrofitRecordV50>,
+              "ProofOfStewardshipRetrofitRecordV50 must be trivially copyable.");
+
+struct alignas(8) RetrofitValidationResult {
+    bool        accepted{false};
+    [[maybe_unused]] uint8_t pad_0_[7]{0U};
+    int64_t     erc_reduction_per_cycle_uj{0LL};
+    int64_t     potw_exergy_credited_uj{0LL};
+    int64_t     minted_stewardship_bonus_bp{0LL};
+    std::string reason{};
+};
+static_assert(alignof(RetrofitValidationResult) == 8, "RetrofitValidationResult must align to 8 bytes.");
+
+[[nodiscard]] inline bool IsNonZeroHash32(const std::array<uint8_t, 32>& h) noexcept {
+    uint8_t acc = 0U;
+    for (const uint8_t b : h) {
+        acc |= b;
+    }
+    return acc != 0U;
+}
+
+[[nodiscard]] inline std::array<uint8_t, 32> DeriveDeterministicTagHash32(std::string_view label) noexcept {
+    std::array<uint8_t, 32> out{};
+    uint64_t h0 = 14695981039346656037ULL;
+    uint64_t h1 = 0x9E3779B97F4A7C15ULL;
+    for (const unsigned char ch : label) {
+        h0 ^= ch;
+        h0 *= 1099511628211ULL;
+        h1 ^= static_cast<uint64_t>(ch) + 0x517CC1B727220A95ULL;
+        h1 *= 0xBF58476D1CE4E5B9ULL;
+    }
+    if (h0 == 0ULL) {
+        h0 = 1ULL;
+    }
+    for (size_t i = 0U; i < 4U; ++i) {
+        const uint64_t w = (i % 2U == 0U) ? (h0 + i * 0x9E3779B9ULL) : (h1 ^ (i * 0xBF58476DULL));
+        for (size_t b = 0U; b < 8U; ++b) {
+            out[i * 8U + b] = static_cast<uint8_t>((w >> (b * 8U)) & 0xFFU);
+        }
+    }
+    return out;
+}
+
 [[nodiscard]] constexpr int64_t ComputeArrheniusDecayMultiplierBp(int64_t storage_temp_mk) noexcept {
     struct Knot {
         int64_t temp_mk;
@@ -866,6 +928,14 @@ public:
         return appetite_leases_.size();
     }
 
+    void ResetMultiLensStores() {
+        appetite_leases_.clear();
+        pantry_batches_.clear();
+        workshop_tools_.clear();
+        retrofit_records_.clear();
+        cumulative_potw_exergy_uj_ = 0LL;
+    }
+
     // Pantry Perishable Batch store (std::map indexed by item_id)
     void UpsertPantryBatch(std::string_view item_id, const PantryPerishableBatchV50& batch) {
         pantry_batches_[std::string(item_id)] = batch;
@@ -932,6 +1002,116 @@ public:
         return true;
     }
 
+    /**
+     * @brief Record a Right-to-Repair Proof of Stewardship retrofit (`SS-EP13-003`).
+     *        Requires QUALITY_RETROFIT_HYBRID (0x08), positive embodied exergy rescue,
+     *        strict ERC reduction (pre > post), and valid non-zero CID/steward hashes.
+     */
+    [[nodiscard]] RetrofitValidationResult RecordRightToRepairRetrofit(
+        std::string_view asset_id,
+        const ProofOfStewardshipRetrofitRecordV50& rec) {
+        RetrofitValidationResult res{};
+        auto it = workshop_tools_.find(std::string(asset_id));
+        if (it == workshop_tools_.end()) {
+            res.reason = "WORKSHOP_ASSET_NOT_FOUND";
+            return res;
+        }
+        if (it->second.quality_flags != 0x08U) {
+            res.reason = "REQUIRES_RETROFIT_HYBRID_0X08_PROVENANCE";
+            return res;
+        }
+        if (!IsNonZeroHash32(rec.retrofit_tx_cid) ||
+            !IsNonZeroHash32(rec.steward_did_hash)) {
+            res.reason = "INVALID_RETROFIT_CID_OR_STEWARD_HASH";
+            return res;
+        }
+        if (rec.rescued_chassis_embodied_exergy_uj <= 0LL) {
+            res.reason = "NON_POSITIVE_RESCUED_EMBODIED_EXERGY";
+            return res;
+        }
+        if (rec.pre_retrofit_erc_per_cycle_uj <= rec.post_retrofit_erc_per_cycle_uj ||
+            rec.post_retrofit_erc_per_cycle_uj < 0LL) {
+            res.reason = "NO_ERC_REDUCTION_SYNTHETIC_REJECTED";
+            return res;
+        }
+        if (rec.minted_stewardship_bonus_bp <= 0LL) {
+            res.reason = "NON_POSITIVE_STEWARDSHIP_BONUS";
+            return res;
+        }
+        const std::string key(asset_id);
+        ProofOfStewardshipRetrofitRecordV50 stored = rec;
+        if (!IsNonZeroHash32(stored.tool_did_hash)) {
+            stored.tool_did_hash = it->second.tool_did_hash;
+        }
+        retrofit_records_[key] = stored;
+        cumulative_potw_exergy_uj_ += stored.rescued_chassis_embodied_exergy_uj;
+        res.accepted = true;
+        res.erc_reduction_per_cycle_uj =
+            stored.pre_retrofit_erc_per_cycle_uj - stored.post_retrofit_erc_per_cycle_uj;
+        res.potw_exergy_credited_uj = stored.rescued_chassis_embodied_exergy_uj;
+        res.minted_stewardship_bonus_bp = stored.minted_stewardship_bonus_bp;
+        res.reason = "RIGHT_TO_REPAIR_POTW_RECORDED";
+        return res;
+    }
+
+    /**
+     * @brief Atomically transition a Scavenged (0x04) tool to Hybrid (0x08) -80% standby
+     *        when a valid Right-to-Repair retrofit kit ProofOfStewardshipRetrofitRecordV50 passes.
+     */
+    [[nodiscard]] RetrofitValidationResult InstallRightToRepairRetrofitKit(
+        std::string_view asset_id,
+        uint8_t kit_quality_flags,
+        const ProofOfStewardshipRetrofitRecordV50& rec) {
+        RetrofitValidationResult res{};
+        auto it = workshop_tools_.find(std::string(asset_id));
+        if (it == workshop_tools_.end()) {
+            res.reason = "WORKSHOP_ASSET_NOT_FOUND";
+            return res;
+        }
+        if (kit_quality_flags != 0x08U) {
+            res.reason = "INVALID_RETROFIT_KIT_QUALITY_FLAG";
+            return res;
+        }
+        if (it->second.fleet_tier != 0U && it->second.quality_flags != 0x08U) {
+            res.reason = "ASSET_NOT_ELIGIBLE_FOR_HYBRID_RETROFIT";
+            return res;
+        }
+        const auto saved_tool = it->second;
+        it->second.quality_flags = 0x08U;
+        it->second.fleet_tier = 1U;
+        res = RecordRightToRepairRetrofit(asset_id, rec);
+        if (!res.accepted) {
+            it->second = saved_tool;
+            return res;
+        }
+        // Apply genuine Stage II hardware reliability shifts (-80% standby, lower ERC/cycle)
+        it->second.parasitic_shim_overhead_mw =
+            (saved_tool.parasitic_shim_overhead_mw > 0LL)
+                ? (saved_tool.parasitic_shim_overhead_mw / 5LL)
+                : 3'600LL;
+        it->second.erc_amortized_per_cycle_uj = rec.post_retrofit_erc_per_cycle_uj;
+        it->second.observed_mtbf_sec = 900'000LL;
+        return res;
+    }
+
+    [[nodiscard]] size_t GetRetrofitRecordCount() const noexcept {
+        return retrofit_records_.size();
+    }
+
+    [[nodiscard]] const ProofOfStewardshipRetrofitRecordV50* FindRetrofitRecord(
+        std::string_view asset_id) const {
+        auto it = retrofit_records_.find(std::string(asset_id));
+        return (it == retrofit_records_.end()) ? nullptr : &it->second;
+    }
+
+    [[nodiscard]] const std::map<std::string, ProofOfStewardshipRetrofitRecordV50>& AllRetrofitRecords() const noexcept {
+        return retrofit_records_;
+    }
+
+    [[nodiscard]] int64_t CumulativeRescuedPotwExergyUj() const noexcept {
+        return cumulative_potw_exergy_uj_;
+    }
+
     // Fast-Path Hazard Preemption Receipt store (std::map indexed by receipt_cid_hash)
     bool RecordPreemptionReceipt(const PreemptionReceiptRecordV50& rec) {
         if (rec.receipt_cid_hash == 0ULL ||
@@ -975,6 +1155,8 @@ private:
     std::map<uint64_t, AnonymousAppetiteLeaseV50> appetite_leases_{};
     std::map<std::string, PantryPerishableBatchV50> pantry_batches_{};
     std::map<std::string, WorkshopDurableToolTwinV50> workshop_tools_{};
+    std::map<std::string, ProofOfStewardshipRetrofitRecordV50> retrofit_records_{};
+    int64_t cumulative_potw_exergy_uj_{0LL};
     std::map<uint64_t, PreemptionReceiptRecordV50> preemption_receipts_{};
     DeltaCrdtLedgerEngine crdt_ledger_{};
 };

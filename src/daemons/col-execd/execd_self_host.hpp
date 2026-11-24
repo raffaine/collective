@@ -1053,6 +1053,139 @@ private:
     std::map<std::string, CompiledPrecedentRuleV50> rules_{};
 };
 
+// ============================================================================
+// Sprint 29 (`SS-EP14-002`): 3-Tier Hardware Fleet Provenance Execution Cascade
+// ============================================================================
+
+struct alignas(8) ScavengedHardBlockResult {
+    bool        hard_blocked{false};
+    uint8_t     reason_code{0U};
+    uint8_t     quality_flags{0U};
+    [[maybe_unused]] uint8_t pad_0_[5]{0U};
+    int64_t     scrap_waste_uj{0LL};
+    int64_t     erc_scrap_penalty_bp{0LL};
+    int64_t     l7_tribute_cents{0LL};
+    int64_t     repair_stall_sim_s{0LL};
+    int64_t     fallback_meal_cents{0LL};
+    std::string reason{};
+};
+static_assert(alignof(ScavengedHardBlockResult) == 8,
+              "ScavengedHardBlockResult must align to 8 bytes.");
+
+[[nodiscard]] inline ScavengedHardBlockResult EvaluateScavengedBlindHardBlock(
+    std::string_view asset_id,
+    uint8_t quality_flags,
+    int64_t wear_accum_bp,
+    int64_t l7_parts_charge_cents,
+    uint32_t pantry_tiffins_remaining,
+    int64_t batch_embodied_exergy_uj,
+    bool forced_blind_fault,
+    oasis::uhai::UpwardYieldPacket* out_yield_packet = nullptr,
+    uint64_t yield_id = 910'001ULL) {
+    ScavengedHardBlockResult out{};
+    out.quality_flags = quality_flags;
+    if (quality_flags != oasis::uhai::QUALITY_SCAVENGED_L7_SHIM) {
+        out.reason = "NOT_SCAVENGED_L7_SHIMMED";
+        return out;
+    }
+    if (!forced_blind_fault && wear_accum_bp < 10'000LL) {
+        out.reason = "BELOW_BLIND_HARDBLOCK_THRESHOLD";
+        return out;
+    }
+    out.hard_blocked = true;
+    out.reason_code = static_cast<uint8_t>(oasis::uhai::YieldReason::SCAVENGED_L7_BLIND_HARDBLOCK);
+    const int64_t clamped_tribute = std::clamp<int64_t>(l7_parts_charge_cents, 4'500LL, 18'000LL);
+    out.l7_tribute_cents = clamped_tribute;
+    out.repair_stall_sim_s = 172'800LL; // 48-hour vendor lockout
+    out.fallback_meal_cents = (pantry_tiffins_remaining == 0U) ? 3'600LL : 0LL;
+    out.erc_scrap_penalty_bp = 450LL;
+    out.scrap_waste_uj = (batch_embodied_exergy_uj > 0LL) ? batch_embodied_exergy_uj : 1'800'000'000'000LL;
+    out.reason = "SCAVENGED_L7_BLIND_HARDBLOCK";
+
+    if (out_yield_packet != nullptr) {
+        *out_yield_packet = oasis::uhai::UpwardYieldPacket{};
+        out_yield_packet->yield_id = yield_id;
+        out_yield_packet->workflow_token_id = 910'000ULL + yield_id;
+        out_yield_packet->timestamp_hlc = 1'728'750'000'000'000'000ULL;
+        out_yield_packet->reason = oasis::uhai::YieldReason::SCAVENGED_L7_BLIND_HARDBLOCK;
+        const std::string gate_id = "SCAVENGED_BLIND:" + std::string(asset_id);
+        std::strncpy(out_yield_packet->task_gate_id, gate_id.c_str(), sizeof(out_yield_packet->task_gate_id) - 1U);
+        constexpr char kAnonLease[] = "cid:anon:l4-execd-bom-lease";
+        std::memcpy(out_yield_packet->anonymous_lease_cid, kAnonLease, sizeof(kAnonLease) - 1U);
+        out_yield_packet->saved_exergy_uj = out.scrap_waste_uj;
+    }
+    return out;
+}
+
+struct alignas(8) HybridWearAlertResult {
+    bool        alert_active{false};
+    bool        zero_l7_tribute{false};
+    [[maybe_unused]] uint8_t pad_0_[6]{0U};
+    int64_t     wear_accum_bp{0LL};
+    int64_t     diagnostic_uncertainty_bp{300LL};
+    std::string reason{};
+};
+static_assert(alignof(HybridWearAlertResult) == 8, "HybridWearAlertResult must align to 8 bytes.");
+
+[[nodiscard]] inline HybridWearAlertResult EvaluateHybridAdvanceAlert(
+    uint8_t quality_flags,
+    int64_t wear_accum_bp) {
+    HybridWearAlertResult out{};
+    out.wear_accum_bp = wear_accum_bp;
+    if (quality_flags != oasis::uhai::QUALITY_RETROFIT_HYBRID) {
+        out.reason = "NOT_RIGHT_TO_REPAIR_HYBRID";
+        return out;
+    }
+    out.zero_l7_tribute = true;
+    out.diagnostic_uncertainty_bp = 300LL;
+    out.alert_active = (wear_accum_bp >= 8'500LL);
+    out.reason = out.alert_active
+        ? "HYBRID_ADVANCE_SERVICE_ALERT_ZERO_TRIBUTE"
+        : "HYBRID_NOMINAL_ZERO_TRIBUTE";
+    return out;
+}
+
+struct alignas(8) OpenSpecPredictiveSwapResult {
+    bool        swap_scheduled{false};
+    bool        mid_batch_interrupted{false};
+    bool        bigelow_invariant_preserved{true};
+    [[maybe_unused]] uint8_t pad_0_[5]{0U};
+    int64_t     swap_duration_sim_s{0LL};
+    int64_t     core_temp_mk{347'150LL};
+    int64_t     hold_duration_ms{120'000LL};
+    std::string workflow_id{};
+    std::string reason{};
+};
+static_assert(alignof(OpenSpecPredictiveSwapResult) == 8,
+              "OpenSpecPredictiveSwapResult must align to 8 bytes.");
+
+[[nodiscard]] inline OpenSpecPredictiveSwapResult EvaluatePredictiveOpenSpecSwap(
+    uint8_t quality_flags,
+    int64_t wear_accum_bp,
+    bool idle_solar_peak_ready,
+    int64_t core_temp_mk = 347'150LL,
+    int64_t hold_duration_ms = 120'000LL) {
+    OpenSpecPredictiveSwapResult out{};
+    out.core_temp_mk = core_temp_mk;
+    out.hold_duration_ms = hold_duration_ms;
+    out.bigelow_invariant_preserved =
+        (core_temp_mk >= 347'150LL && hold_duration_ms >= 120'000LL);
+    if (quality_flags != oasis::uhai::QUALITY_HARDWARE_ROOT) {
+        out.reason = "NOT_NATIVE_OPEN_SPEC_0X02";
+        return out;
+    }
+    out.mid_batch_interrupted = false;
+    if (wear_accum_bp >= 9'000LL && idle_solar_peak_ready) {
+        out.swap_scheduled = true;
+        out.swap_duration_sim_s = 300LL; // 5-minute metric swap
+        out.workflow_id = "wf:fab_predictive_metric_seal";
+        out.reason = "NATIVE_OPEN_SPEC_PREDICTIVE_5MIN_SWAP_SCHEDULED";
+    } else {
+        out.reason = "NATIVE_OPEN_SPEC_NOMINAL_ZERO_BLEED";
+    }
+    return out;
+}
+
 } // namespace oasis::daemons::execd
 
 namespace collective::scenario_zero {

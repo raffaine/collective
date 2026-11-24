@@ -1351,6 +1351,8 @@ public:
                 action == "pantry_issue_appetite_lease" || action == "pantry_consume_slot" ||
                 action == "workshop_record_usage" || action == "workshop_checkout_tool" ||
                 action == "workshop_book_personal_slot" || action == "workshop_preview_cprod" ||
+                action == "workshop_step_fleet_fault" || action == "workshop_install_retrofit_kit" ||
+                action == "workshop_upgrade_open_spec" ||
                 action == "bakery_schedule_cycle" || action == "bakery_submit_montage_clearance" ||
                 action == "bakery_cast_recipe_vote" || action == "bakery_ingest_appetite_lease" ||
                 action == "envelope_request_lease" || action == "envelope_set_baffle" ||
