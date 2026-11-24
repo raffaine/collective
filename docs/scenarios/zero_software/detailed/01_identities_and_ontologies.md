@@ -19,6 +19,8 @@ A Scenario Zero node transitions through distinct cryptographic identity posture
 | **4. Working-Group Release Threshold Identity** | `did:key:z6Mkr...` backed by **FROST (`t-of-n` Schnorr Ed25519)** | **Phase 4 Spec Ratification & Package Signing** (`col-kmsd` across $N_s$ stewards + `Scenario Rho`/`Iota` co-sign) | Produces a single deterministic 64-byte Ed25519 signature over `SoftwareAgoraPackageManifest`, `Context_CID` ontology bundles, and `TombstoneAndSuccessorManifest` without ever reconstructing a monolithic private key on any single machine. |
 | **5. Zero-Knowledge Capability & Appetite Credential** | **BBS+ Unlinkable Blind Signature** (`AppCapabilityTokenV32` / `AnonymousFrictionReportLeaseV50`) | **Runtime Lens Pairing & $N_p$ User Feedback** (`col-commonsd` + `col-gatewayd`) | Proves that a resident or apprentice holds the required Pillar II capability tier (`collective:WorkCapabilityMatrix`, e.g., `forge:detox` or `gov:ratify`) or allows an $N_p$ user to submit bug/friction telemetry without linkable identity tracking. |
 | **6. Outward Carapace Studio Identity** | `urn:collective:carapace:studio:subchapter-t` + PGP/minisign release key | **Layer 7 Egress (`l6_l7.sock`)** (`col-adversaryd` VLAN 40 enclave) | Signs public mirrors pushed to GitHub/Codeberg, Steam/itch.io game depots, or Software Heritage archives after the **Mundane Semantic Camouflage Filter** strips all internal `did:peer` commit graphs. |
+| **7. Sovereign Digital Storage Vault & Erasure-Coding Pool Identity (`PaaS` At-Rest)** | `did:peer:4z6MkZeroStoragePool...` + `ErasureCodedStorageLeaseV50` (`col-storaged` Reed-Solomon `k-of-n` shard sealer) | **All Scenarios (`Tau`..`Omega`) & Governed L7 Storage Channels** (`col-storaged` + `col-kmsd`) | Governs content-addressed (`CID`), client-side encrypted (`XChaCha20-Poly1305`, `clientSideCiphertextVerified == true`) storage at rest across NVMe/SSD/cold arrays while delegating all data transfer in motion to `Scenario Beta` (`dataTransferDelegatedToScenarioBeta == true`). Enforces blind shard encryption when contracting fallback L7 storage and pre-emptive commons priority (`commonsStoragePreemptionGuaranteed == true`) when offering archival `PaaS` to L7. |
+| **8. Specialized Compute & Compilation-as-a-Service Runner Identity (`SaaS`)** | `did:peer:4z6MkZeroComputeRunner...` + `DeterministicComputeBatchLeaseV50` (`col-execd` + `col-swarmd` hermetic sandbox) | **Internal Multi-Scenario Solvers & Governed L7 Compute Channels** (`col-execd` + `VLAN 40` isolated `WASM`/`KVM` runner) | Executes hermetic **Compilation-as-a-Service** (`x86_64`, `aarch64`, `riscv64`, `WASM`), 10,000-tick **Oasis (`0x01`)** & `Scenario Xi` integer `FEA` simulations, `Scenario Alpha` CAD/CAM post-processing, and `Scenario Iota`/`Chi` assays. Enforces bit-for-bit reproducible receipt verification (`reproducibleReceiptVerificationRequired == true`) on inbound L7 burst runners and `0`-packet sandbox escape (`l7TenantSandboxEscapePacketsCount == 0`) on outbound L7 `SaaS` tenants. |
 
 ---
 
@@ -107,6 +109,10 @@ Below is the governed offline JSON-LD `@context` extension (`https://w3id.org/co
     "NodeDecommissionIntent": "life:NodeDecommissionIntent",
     "OntologyLifecycleIntent": "life:OntologyLifecycleIntent",
     "TombstoneAndSuccessorManifest": "life:TombstoneAndSuccessorManifest",
+    "SovereignDataStorageVaultIntent": "forge:SovereignDataStorageVaultIntent",
+    "ErasureCodedStorageLeaseV50": "forge:ErasureCodedStorageLeaseV50",
+    "SpecializedComputeAndCompilationServiceIntent": "forge:SpecializedComputeAndCompilationServiceIntent",
+    "DeterministicComputeBatchLeaseV50": "forge:DeterministicComputeBatchLeaseV50",
 
     "genesisMode": { "@id": "life:genesisMode", "@type": "xsd:string" },
     "beaconOriginDid": { "@id": "life:beaconOriginDid", "@type": "@id" },
@@ -144,7 +150,24 @@ Below is the governed offline JSON-LD `@context` extension (`https://w3id.org/co
     "layer3BccChannelsSettled": { "@id": "life:layer3BccChannelsSettled", "@type": "xsd:boolean" },
     "envelopingLeaseReleased": { "@id": "life:envelopingLeaseReleased", "@type": "xsd:boolean" },
     "layer7ProvidersTerminated": { "@id": "life:layer7ProvidersTerminated", "@type": "xsd:boolean" },
-    "kmsZeroizationDeadlineMs": { "@id": "life:kmsZeroizationDeadlineMs", "@type": "xsd:long" }
+    "kmsZeroizationDeadlineMs": { "@id": "life:kmsZeroizationDeadlineMs", "@type": "xsd:long" },
+
+    "storageChannelDirection": { "@id": "forge:storageChannelDirection", "@type": "xsd:string" },
+    "storageCapacityBytes": { "@id": "forge:storageCapacityBytes", "@type": "xsd:long" },
+    "erasureCodingDataShardsK": { "@id": "forge:erasureCodingDataShardsK", "@type": "xsd:long" },
+    "erasureCodingTotalShardsN": { "@id": "forge:erasureCodingTotalShardsN", "@type": "xsd:long" },
+    "clientSideCiphertextVerified": { "@id": "forge:clientSideCiphertextVerified", "@type": "xsd:boolean" },
+    "dataTransferDelegatedToScenarioBeta": { "@id": "forge:dataTransferDelegatedToScenarioBeta", "@type": "xsd:boolean" },
+    "commonsStoragePreemptionGuaranteed": { "@id": "forge:commonsStoragePreemptionGuaranteed", "@type": "xsd:boolean" },
+
+    "computeServiceClass": { "@id": "forge:computeServiceClass", "@type": "xsd:string" },
+    "computeChannelDirection": { "@id": "forge:computeChannelDirection", "@type": "xsd:string" },
+    "computeWallClockBudgetMs": { "@id": "forge:computeWallClockBudgetMs", "@type": "xsd:long" },
+    "computeExergyBudgetUj": { "@id": "forge:computeExergyBudgetUj", "@type": "xsd:long" },
+    "deterministicOutputCid": { "@id": "forge:deterministicOutputCid", "@type": "xsd:string" },
+    "reproducibleReceiptVerificationRequired": { "@id": "forge:reproducibleReceiptVerificationRequired", "@type": "xsd:boolean" },
+    "l7TenantSandboxEscapePacketsCount": { "@id": "forge:l7TenantSandboxEscapePacketsCount", "@type": "xsd:long" },
+    "statutoryMinimumWageAndUnionFloorCompliant": { "@id": "forge:statutoryMinimumWageAndUnionFloorCompliant", "@type": "xsd:boolean" }
   }
 }
 ```
@@ -252,6 +275,63 @@ These shapes are introspected directly by the HTML5 Layer 6 Lenses to generate v
           "sh:datatype": "xsd:long",
           "sh:maxInclusive": 100,
           "sh:message": "Hardware key zeroization must complete within <= 100 ms of final teardown confirmation."
+        }
+      ]
+    },
+    {
+      "@id": "forge:SovereignDataStorageVaultIntentShape",
+      "@type": "sh:NodeShape",
+      "sh:targetClass": "forge:SovereignDataStorageVaultIntent",
+      "sh:property": [
+        {
+          "sh:path": "forge:storageChannelDirection",
+          "sh:in": [ "INTERNAL_COLLECTIVE_COMMONS_PAAS", "INBOUND_CONTRACTED_L7_BLIND_FALLBACK", "OUTBOUND_OFFERED_L7_ARCHIVAL_PAAS" ],
+          "sh:minCount": 1,
+          "sh:maxCount": 1
+        },
+        {
+          "sh:path": "forge:clientSideCiphertextVerified",
+          "sh:hasValue": true,
+          "sh:message": "Storage PaaS Invariant: All R0/R1 vaults and inbound/outbound L7 shards must be client-side encrypted (XChaCha20-Poly1305) before touching at-rest storage."
+        },
+        {
+          "sh:path": "forge:dataTransferDelegatedToScenarioBeta",
+          "sh:hasValue": true,
+          "sh:message": "Domain Separation Invariant: Scenario Zero governs digital data storage at rest; all data transfer in motion is delegated to Scenario Beta."
+        },
+        {
+          "sh:path": "forge:commonsStoragePreemptionGuaranteed",
+          "sh:hasValue": true,
+          "sh:message": "Commons Priority Invariant: Internal Collective scenario storage demands always pre-empt outbound Layer 7 archival PaaS leases."
+        }
+      ]
+    },
+    {
+      "@id": "forge:SpecializedComputeAndCompilationServiceIntentShape",
+      "@type": "sh:NodeShape",
+      "sh:targetClass": "forge:SpecializedComputeAndCompilationServiceIntent",
+      "sh:property": [
+        {
+          "sh:path": "forge:computeServiceClass",
+          "sh:in": [ "COMPILATION_AS_A_SERVICE", "OASIS_AND_FEA_SIMULATION_SAAS", "CAD_CAM_AND_MEDIA_RENDER_SAAS", "EPISTEMIC_AND_CLINICAL_COMPUTE_SAAS" ],
+          "sh:minCount": 1,
+          "sh:maxCount": 1
+        },
+        {
+          "sh:path": "forge:computeChannelDirection",
+          "sh:in": [ "INTERNAL_COLLECTIVE_COMMONS_SAAS", "INBOUND_CONTRACTED_L7_BURST_RUNNER", "OUTBOUND_OFFERED_L7_COOPERATIVE_SAAS" ],
+          "sh:minCount": 1,
+          "sh:maxCount": 1
+        },
+        {
+          "sh:path": "forge:reproducibleReceiptVerificationRequired",
+          "sh:hasValue": true,
+          "sh:message": "Compute SaaS Integrity Invariant: Every compiled binary or solver batch (especially from inbound contracted L7 burst runners) must pass deterministic output CID verification."
+        },
+        {
+          "sh:path": "forge:l7TenantSandboxEscapePacketsCount",
+          "sh:hasValue": 0,
+          "sh:message": "Outbound Compute SaaS Isolation Invariant: External Layer 7 compute jobs execute inside hardware-isolated VLAN 40 / WASM / KVM sandboxes with 0 escape packets."
         }
       ]
     }

@@ -13,6 +13,8 @@ All Scenario Zero lifecycle transitions are initiated by human stewards through 
 2. **`NodeEvolutionIntent`** — Evolves an active node along the coupled vector of **Scale** ($\Delta N_s, \Delta N_p$, Enveloping Node physical lease), **Intent-Serving Fitness** ($\mathcal{F}_{\mathrm{node}} \in [0, 10{,}000\,\mathrm{bp}]$), and **Layer 7 Dependency Reduction** ($D_t \to 0\,\mathrm{bp}$), backed by a 10,000-tick `Oasis` (`0x01`) canary proof.
 3. **`NodeDecommissionIntent` (paired with `TombstoneAndSuccessorManifest`)** — Cleanly terminates, merges, or archives a node into **Dormant Equilibrium ("The $\TeX$ Asymptote")** after verifying $r \ge 3$ artifact replication, settling Layer 3 `BCC` and Enveloping Node leases, tearing down external Layer 7 providers ($\Phi_t = 0$), and zeroizing `col-kmsd` keys in $< 100\,\mathrm{ms}$.
 4. **`OntologyLifecycleIntent`** — Governs the creation, `SHACL`/`QUDT` binding, ratification (`Context_CID`), and **Substrate Drift** wake-up patching of semantic meanings and ontologies.
+5. **`SovereignDataStorageVaultIntent` (paired with `ErasureCodedStorageLeaseV50`)** — Provisions content-addressed, Reed-Solomon erasure-coded (`k-of-n`), client-side encrypted digital data storage at rest (`PaaS`) for any Collective scenario (`Tau`, `Kappa`, `Iota`, `Alpha`, `Xi`, `Chi`, `Lambda`) or governs inbound blind Layer 7 storage contracting and outbound cooperative archival `PaaS` offerings (while delegating all data transfer in motion to `Scenario Beta`: `dataTransferDelegatedToScenarioBeta == true`).
+6. **`SpecializedComputeAndCompilationServiceIntent` (paired with `DeterministicComputeBatchLeaseV50`)** — Dispatches general or domain-specific computing power (`SaaS` — e.g., **Compilation-as-a-Service**, 10,000-tick **Oasis** / `Scenario Xi` integer `FEA` simulations, `Scenario Alpha` CAD/CAM toolpathing, and `Scenario Iota`/`Chi` formal verification & assay deconvolution) across internal solar-slaved racks or governed Layer 7 inbound/outbound compute channels.
 
 ---
 
@@ -206,3 +208,74 @@ When a new domain concept or an upward **Substrate Drift Semantic Diff** (e.g., 
   "col:hlcTimestampMs": 1799100000000
 }
 ```
+
+---
+
+## 6. Intent 5: `SovereignDataStorageVaultIntent` & `ErasureCodedStorageLeaseV50` (Digital Data Storage `PaaS` At-Rest)
+
+Scenario Zero provides content-addressed, Reed-Solomon erasure-coded (`k-of-n`), client-side encrypted digital data storage at rest (`PaaS`) to every scenario in The Collective—as well as governing inbound blind Layer 7 fallback shard storage and outbound cooperative archival `PaaS` leases—while strictly delegating all data transfer in motion (`DTN`, Reticulum, fiber/radio routing, sneakernet couriers) to `Scenario Beta` (`dataTransferDelegatedToScenarioBeta: true`):
+
+```json
+{
+  "@context": [
+    "https://w3id.org/collective/v1/",
+    "https://w3id.org/collective/v1/lifecycle#",
+    "https://w3id.org/collective/v1/zero#"
+  ],
+  "@id": "urn:cid:sha256:6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d5e",
+  "@type": [ "forge:SovereignDataStorageVaultIntent", "forge:ErasureCodedStorageLeaseV50" ],
+  "life:targetNodeDid": "did:peer:4z6MkLocalZeroNode01a9b8c7d6e5f4",
+  "forge:requestingScenarioSlug": "kappa_apprenticeship",
+  "forge:storageChannelDirection": "INTERNAL_COLLECTIVE_COMMONS_PAAS",
+  "forge:storageCapacityBytes": 107374182400,
+  "forge:erasureCodingDataShardsK": 4,
+  "forge:erasureCodingTotalShardsN": 6,
+  "forge:clientSideCiphertextVerified": true,
+  "forge:dataTransferDelegatedToScenarioBeta": true,
+  "forge:commonsStoragePreemptionGuaranteed": true,
+  "col:hlcTimestampMs": 1799500000000
+}
+```
+
+### 6.1 Deterministic Read-Back for `SovereignDataStorageVaultIntent`
+> **DETERMINISTIC READ-BACK — `SovereignDataStorageVaultIntent` (`Digital Storage PaaS At-Rest`)**
+> * **Channel & Client Scenario:** `INTERNAL_COLLECTIVE_COMMONS_PAAS` serving `Scenario Kappa` / `Scenario Iota` (`100 GiB` = `107,374,182,400 bytes` allocated at rest).
+> * **Erasure Coding & Cryptographic Sealing:** Reed-Solomon `4-of-6` (`k=4, n=6`) content-addressed shards; client-side `XChaCha20-Poly1305` ciphertext verified (`clientSideCiphertextVerified == true`).
+> * **Strict Transport Separation:** All data transfer in motion is delegated to `Scenario Beta` (`dataTransferDelegatedToScenarioBeta == true`).
+> * **Layer 7 Discipline:** If contracted inbound through Layer 7, external S3/object hosts receive only blind padded ciphertext shards; if offered outbound to Layer 7 via `Scenario Epsilon`, internal commons storage retains immediate pre-emption (`commonsStoragePreemptionGuaranteed == true`).
+
+---
+
+## 7. Intent 6: `SpecializedComputeAndCompilationServiceIntent` & `DeterministicComputeBatchLeaseV50` (Compute & Compilation-as-a-Service `SaaS`)
+
+Whether a 20-year-old salvaged ThinkPad in `Scenario Tau` offloads a multi-architecture Rust/C++20/Nix compilation batch (`COMPILATION_AS_A_SERVICE`), `Scenario Xi` dispatches an integer Finite Element Analysis (`FEA`) timber-joinery simulation (`OASIS_AND_FEA_SIMULATION_SAAS`), or an external Layer 7 open-source foundation contracts reproducible compilation via the `Scenario Epsilon` carapace (`OUTBOUND_OFFERED_L7_COOPERATIVE_SAAS`), the workload is governed by a **`SpecializedComputeAndCompilationServiceIntent`**:
+
+```json
+{
+  "@context": [
+    "https://w3id.org/collective/v1/",
+    "https://w3id.org/collective/v1/lifecycle#",
+    "https://w3id.org/collective/v1/zero#"
+  ],
+  "@id": "urn:cid:sha256:8192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f70",
+  "@type": [ "forge:SpecializedComputeAndCompilationServiceIntent", "forge:DeterministicComputeBatchLeaseV50" ],
+  "life:targetNodeDid": "did:peer:4z6MkLocalZeroNode01a9b8c7d6e5f4",
+  "forge:requestingScenarioSlug": "alpha_fabrication",
+  "forge:computeServiceClass": "COMPILATION_AS_A_SERVICE",
+  "forge:computeChannelDirection": "INTERNAL_COLLECTIVE_COMMONS_SAAS",
+  "forge:computeWallClockBudgetMs": 120000,
+  "forge:computeExergyBudgetUj": 54000000000,
+  "life:salvagedHardwareRamCeilingMib": 512,
+  "forge:deterministicOutputCid": "sha256:99a8b7c6d5e4f302112233445566778899a8b7c6d5e4f3021122334455667788",
+  "forge:reproducibleReceiptVerificationRequired": true,
+  "forge:l7TenantSandboxEscapePacketsCount": 0,
+  "forge:statutoryMinimumWageAndUnionFloorCompliant": true,
+  "col:hlcTimestampMs": 1799600000000
+}
+```
+
+### 7.1 Deterministic Read-Back for `SpecializedComputeAndCompilationServiceIntent`
+> **DETERMINISTIC READ-BACK — `SpecializedComputeAndCompilationServiceIntent` (`COMPILATION_AS_A_SERVICE`)**
+> * **Service Class & Requester:** Hermetic Multi-Arch Compilation-as-a-Service (`x86_64`, `aarch64`, `riscv64`, `WASM`) for `Scenario Alpha` Stage II open-hardware firmware (`120,000 ms` budget, `54,000,000,000 uJ` solar-peak exergy, $\ge 8{,}000\,\mathrm{bp}$ hydronic waste-heat capture to `Scenario Zeta`/`Gamma`).
+> * **Reproducibility & Inbound L7 Guard:** Output binary must match deterministic hash `sha256:99a8b7c6...` (`reproducibleReceiptVerificationRequired == true`); if burst-contracted through Layer 7, zero private $R_0/R_1$ data is transmitted and a local canary spot-check verifies the returned closure.
+> * **Outbound L7 Sandbox & Statutory Labor Guard:** When offered to external Layer 7 clients via `Scenario Epsilon`, execution is locked inside a `VLAN 40` hardware-isolated sandbox (`l7TenantSandboxEscapePacketsCount == 0`), revenue caps at $\Phi_t = 0$, and any billed human stewardship honors statutory minimum-wage/union floors (`statutoryMinimumWageAndUnionFloorCompliant == true`) routed directly to the steward's non-custodial $R_0$ Private Fiat Fund (`Scenario Tau`).
