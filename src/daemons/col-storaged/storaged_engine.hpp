@@ -409,6 +409,31 @@ inline void RecordWorkshopToolUsage(
     return (gross > rec) ? (gross - rec) : 0LL;
 }
 
+// ============================================================================
+// Sprint 27 (EPIC-14 / SS-EP11-003): Fast-Path Hazard Preemption Receipts
+// Exact 64-byte cacheline, zero floats, std::map only
+// ============================================================================
+
+struct alignas(64) PreemptionReceiptRecordV50 {
+    uint64_t receipt_cid_hash{0ULL};     // [0..7]
+    uint64_t preempted_lease_hash{0ULL}; // [8..15]
+    uint64_t hazard_frame_ts_ns{0ULL};   // [16..23]
+    int64_t  measured_acoustic_cb{0LL};  // [24..31] (1 cB = 0.1 dBA, e.g. 820 cB)
+    int64_t  measured_power_mw{0LL};     // [32..39]
+    uint32_t preemption_latency_ms{0U};  // [40..43] (<= 100 ms Fast-Path)
+    uint16_t hazard_class{0U};           // [44..45]
+    uint16_t priority_tier{0U};          // [46..47] (>= 900)
+    uint8_t  quality_flags{0x02U};       // [48]
+    uint8_t  preempted_count{0U};        // [49]
+    uint8_t  reserved_pad[14]{0U};       // [50..63] -> exact 64B cacheline
+};
+static_assert(sizeof(PreemptionReceiptRecordV50) == 64,
+              "PreemptionReceiptRecordV50 must be exactly 64 bytes.");
+static_assert(alignof(PreemptionReceiptRecordV50) == 64,
+              "PreemptionReceiptRecordV50 must align to 64 bytes.");
+static_assert(std::is_standard_layout_v<PreemptionReceiptRecordV50>);
+static_assert(std::is_trivially_copyable_v<PreemptionReceiptRecordV50>);
+
 /**
  * @brief Deterministic Layer 3 Content-Addressed Merkle DAG & Pairwise BCC Storage Engine.
  */
@@ -616,12 +641,40 @@ public:
         return true;
     }
 
+    // Fast-Path Hazard Preemption Receipt store (std::map indexed by receipt_cid_hash)
+    bool RecordPreemptionReceipt(const PreemptionReceiptRecordV50& rec) {
+        if (rec.receipt_cid_hash == 0ULL ||
+            rec.hazard_class == 0U ||
+            rec.priority_tier < 900U ||
+            rec.preemption_latency_ms > 100U ||
+            (rec.quality_flags & 0x01U) != 0U) {
+            return false;
+        }
+        preemption_receipts_[rec.receipt_cid_hash] = rec;
+        return true;
+    }
+
+    [[nodiscard]] size_t GetPreemptionReceiptCount() const noexcept {
+        return preemption_receipts_.size();
+    }
+
+    [[nodiscard]] std::vector<PreemptionReceiptRecordV50> AllPreemptionReceipts() const {
+        std::vector<PreemptionReceiptRecordV50> out;
+        out.reserve(preemption_receipts_.size());
+        for (const auto& [cid, rec] : preemption_receipts_) {
+            (void)cid;
+            out.push_back(rec);
+        }
+        return out;
+    }
+
 private:
     std::map<uint64_t, MerkleArtifactRecord> artifacts_{};
     std::map<uint64_t, ThermodynamicProofRecordV50> thermodynamic_proofs_{};
     std::map<uint64_t, AnonymousAppetiteLeaseV50> appetite_leases_{};
     std::map<std::string, PantryPerishableBatchV50> pantry_batches_{};
     std::map<std::string, WorkshopDurableToolTwinV50> workshop_tools_{};
+    std::map<uint64_t, PreemptionReceiptRecordV50> preemption_receipts_{};
 };
 
 } // namespace oasis::daemons::storaged

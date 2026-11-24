@@ -5,6 +5,7 @@
 #include <cstdint>
 #include <cstdio>
 #include <cstring>
+#include <map>
 #include <string>
 #include <string_view>
 #include <type_traits>
@@ -31,6 +32,11 @@
 #endif
 
 #include "../col-storaged/storaged_engine.hpp"
+#if __has_include("../col-telemetryd/airgap_filter.hpp")
+#include "../col-telemetryd/airgap_filter.hpp"
+#else
+#include "airgap_filter.hpp"
+#endif
 
 namespace oasis::daemons::execd {
 
@@ -891,6 +897,161 @@ struct alignas(8) ZeroSoftwareLifecycleState {
     }
 };
 static_assert(alignof(ZeroSoftwareLifecycleState) == 8, "ZeroSoftwareLifecycleState must be 8-byte aligned.");
+
+// ============================================================================
+// Sprint 27 (EPIC-14 / SS-EP11-003): Fast-Path Hazard Preemption (<= 100 ms)
+// & Slow-Path Compiled Precedent Guard Predicate Table (std::map only, 0 floats)
+// ============================================================================
+
+struct alignas(8) FastPathHazardPreemptionResult {
+    uint64_t receipt_cid_hash{0ULL};
+    int64_t  observed_latency_ms{0LL};
+    int64_t  measured_acoustic_cb{0LL};
+    int64_t  measured_power_mw{0LL};
+    uint16_t hazard_class{0U};
+    uint16_t priority_tier{0U};
+    uint8_t  quality_flags{0U};
+    bool     accepted{false};
+    bool     zero_ballot_delay{true};
+    [[maybe_unused]] uint8_t pad_0_[1]{0U};
+    std::string reason{};
+};
+static_assert(alignof(FastPathHazardPreemptionResult) == 8,
+              "FastPathHazardPreemptionResult must be 8-byte aligned.");
+
+[[nodiscard]] inline FastPathHazardPreemptionResult EvaluateFastPathHazardPreemption(
+    const oasis::airgap::EnvelopingPartitionTelemetryFrameV50& frame,
+    uint16_t preemption_priority_tier,
+    int64_t observed_latency_ms = 18LL,
+    uint64_t preempted_lease_hash = 0ULL,
+    uint8_t preempted_count = 1U,
+    oasis::daemons::storaged::PreemptionReceiptRecordV50* out_receipt = nullptr) {
+    FastPathHazardPreemptionResult out{};
+    out.observed_latency_ms = observed_latency_ms;
+    out.measured_acoustic_cb = frame.boundary_acoustic_cb;
+    out.measured_power_mw = frame.instant_power_mw;
+    out.hazard_class = frame.active_hazard_class;
+    out.priority_tier = preemption_priority_tier;
+    out.quality_flags = frame.quality_flags;
+    out.zero_ballot_delay = true;
+
+    if ((frame.quality_flags & oasis::uhai::QUALITY_SIMULATED) != 0U) {
+        out.accepted = false;
+        out.reason = "SITL_AIRGAP_VIOLATION";
+        return out;
+    }
+    if (!oasis::airgap::HardwareAirgapFilter::IsHardwareProvenanceTierFlag(frame.quality_flags)) {
+        out.accepted = false;
+        out.reason = "UNTRUSTED_HARDWARE_PROVENANCE";
+        return out;
+    }
+    if (frame.active_hazard_class == 0U) {
+        out.accepted = false;
+        out.reason = "NO_ACTIVE_HAZARD_CLASS";
+        return out;
+    }
+    if (preemption_priority_tier < 900U) {
+        out.accepted = false;
+        out.reason = "PREEMPTION_PRIORITY_BELOW_THRESHOLD";
+        return out;
+    }
+    if (observed_latency_ms < 0LL || observed_latency_ms > 100LL) {
+        out.accepted = false;
+        out.reason = "FAST_PATH_LATENCY_SLA_EXCEEDED";
+        return out;
+    }
+
+    uint64_t cid_hash = 14695981039346656037ULL;
+    cid_hash ^= frame.timestamp_ns + 1ULL;
+    cid_hash *= 1099511628211ULL;
+    cid_hash ^= frame.envelope_node_hash ^ static_cast<uint64_t>(frame.active_hazard_class);
+    cid_hash *= 1099511628211ULL;
+    cid_hash ^= static_cast<uint64_t>(preemption_priority_tier) ^ preempted_lease_hash;
+    cid_hash *= 1099511628211ULL;
+    if (cid_hash == 0ULL) {
+        cid_hash = 1ULL;
+    }
+
+    out.receipt_cid_hash = cid_hash;
+    out.accepted = true;
+    out.reason = "FAST_PATH_HAZARD_PREEMPTION_EXECUTED";
+
+    if (out_receipt != nullptr) {
+        *out_receipt = oasis::daemons::storaged::PreemptionReceiptRecordV50{};
+        out_receipt->receipt_cid_hash = cid_hash;
+        out_receipt->preempted_lease_hash = preempted_lease_hash;
+        out_receipt->hazard_frame_ts_ns = frame.timestamp_ns;
+        out_receipt->measured_acoustic_cb = frame.boundary_acoustic_cb;
+        out_receipt->measured_power_mw = frame.instant_power_mw;
+        out_receipt->preemption_latency_ms = static_cast<uint32_t>(observed_latency_ms);
+        out_receipt->hazard_class = frame.active_hazard_class;
+        out_receipt->priority_tier = preemption_priority_tier;
+        out_receipt->quality_flags = frame.quality_flags;
+        out_receipt->preempted_count = preempted_count;
+    }
+    return out;
+}
+
+struct alignas(8) CompiledPrecedentRuleV50 {
+    std::string conflict_key{};
+    std::string precedent_rule_cid{};
+    std::string resolution_code{};
+    int64_t compensation_window_ms{7'200'000LL};
+    bool requires_dual_sensor_corroboration{true};
+    bool auto_resolve_without_ballot{true};
+    [[maybe_unused]] uint8_t pad_0_[6]{0U};
+};
+static_assert(alignof(CompiledPrecedentRuleV50) == 8,
+              "CompiledPrecedentRuleV50 must be 8-byte aligned.");
+
+struct alignas(8) PrecedentGuardMatch {
+    int64_t eval_latency_us{12LL};
+    bool matched{false};
+    bool resolved_without_ballot{false};
+    [[maybe_unused]] uint8_t pad_0_[6]{0U};
+    std::string precedent_rule_cid{};
+    std::string resolution_code{};
+};
+static_assert(alignof(PrecedentGuardMatch) == 8, "PrecedentGuardMatch must be 8-byte aligned.");
+
+class PrecedentGuardPredicateTable {
+public:
+    bool InstallPrecedent(const CompiledPrecedentRuleV50& rule) {
+        if (rule.conflict_key.empty() || rule.precedent_rule_cid.empty()) {
+            return false;
+        }
+        rules_[rule.conflict_key] = rule;
+        return true;
+    }
+
+    [[nodiscard]] PrecedentGuardMatch EvaluateGuard(
+        std::string_view conflict_key,
+        bool dual_sensor_corroborated = true) const {
+        PrecedentGuardMatch out{};
+        auto it = rules_.find(std::string(conflict_key));
+        if (it == rules_.end()) {
+            return out;
+        }
+        const auto& rule = it->second;
+        out.matched = true;
+        out.precedent_rule_cid = rule.precedent_rule_cid;
+        out.resolution_code = rule.resolution_code;
+        if (rule.auto_resolve_without_ballot &&
+            (!rule.requires_dual_sensor_corroboration || dual_sensor_corroborated)) {
+            out.resolved_without_ballot = true;
+        }
+        return out;
+    }
+
+    [[nodiscard]] size_t Count() const noexcept { return rules_.size(); }
+
+    [[nodiscard]] const std::map<std::string, CompiledPrecedentRuleV50>& AllRules() const noexcept {
+        return rules_;
+    }
+
+private:
+    std::map<std::string, CompiledPrecedentRuleV50> rules_{};
+};
 
 } // namespace oasis::daemons::execd
 

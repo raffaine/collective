@@ -124,6 +124,16 @@ int main(int argc, char* argv[]) {
     oasis::airgap::HardwareAirgapFilter airgap_filter;
     oasis::uhai::TelemetrySample sample{};
 
+    // Validate nominal EnvelopingPartitionTelemetryFrameV50 provenance health at startup (SS-EP14-001)
+    oasis::airgap::EnvelopingPartitionTelemetryFrameV50 nominal_partition_frame{};
+    nominal_partition_frame.envelope_node_hash = 0x4C4F54343032ULL;
+    nominal_partition_frame.boundary_acoustic_cb = 420LL;
+    nominal_partition_frame.instant_power_mw = 850'000LL;
+    nominal_partition_frame.exhaust_delta_mk = 1'200LL;
+    nominal_partition_frame.particulate_ug_per_m3 = 12LL;
+    nominal_partition_frame.quality_flags = oasis::uhai::QUALITY_HARDWARE_ROOT;
+    (void)airgap_filter.EvaluateBoundaryTelemetryFrame(nominal_partition_frame);
+
     // Non-blocking drain loop
     while (g_running.load(std::memory_order_relaxed)) {
         bool drained_any = false;

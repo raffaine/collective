@@ -1010,7 +1010,530 @@ static_assert(alignof(DualLoopGovernanceDecision) == 8, "DualLoopGovernanceDecis
     return out;
 }
 
+// ============================================================================
+// Sprint 27 (EPIC-14 / SS-EP11-001 Closure, SS-EP11-002 & SS-EP11-003):
+// Safety-Critical R_min Gate, Four Constitutional Pillars, EnvelopingBoundaryLeaseV50
+// & Fractal Domain-Blind Enveloping Node Hypervisor (Zero Floats, std::map only)
+// ============================================================================
+
+struct alignas(8) SafetyCalibrationBallotResult {
+    CivicBallotResult civic{};
+    uint64_t participating_reputation_bp{0ULL};
+    uint64_t required_min_reputation_bp{0ULL};
+    bool reputation_floor_met{false};
+    bool safety_passed{false};
+    [[maybe_unused]] uint8_t pad_0_[6]{0U};
+};
+static_assert(alignof(SafetyCalibrationBallotResult) == 8,
+              "SafetyCalibrationBallotResult must be 8-byte aligned.");
+
+/**
+ * @brief SS-EP11-001 safety-critical calibration quorum gate:
+ *        Requires BOTH V_i(t) = 1 + R_i(t) quorum AND sum_{yes} R_{i,bp}(t) >= R_{min,safety}.
+ */
+[[nodiscard]] inline SafetyCalibrationBallotResult EvaluateSafetyCriticalCalibrationBallot(
+    const std::vector<NodeMemberVoiceStateV50>& members,
+    const std::vector<bool>& yes_votes,
+    uint64_t min_safety_reputation_bp) {
+    SafetyCalibrationBallotResult out{};
+    out.civic = EvaluateCivicBaselineBallot(members, yes_votes);
+    out.required_min_reputation_bp = min_safety_reputation_bp;
+    const size_t n = members.size();
+    if (n == 0U || yes_votes.size() != n) {
+        return out;
+    }
+
+    uint64_t yes_reputation_bp = 0ULL;
+    for (size_t i = 0U; i < n; ++i) {
+        if (yes_votes[i]) {
+            yes_reputation_bp += static_cast<uint64_t>(members[i].reputation_bp);
+        }
+    }
+    out.participating_reputation_bp = yes_reputation_bp;
+    out.reputation_floor_met = (yes_reputation_bp >= min_safety_reputation_bp);
+    out.safety_passed = out.civic.passed && out.reputation_floor_met;
+    return out;
+}
+
+enum class LeasePriorityTier : uint8_t {
+    TIER_0_LIFE_AND_STRUCTURAL_SAFETY      = 0,
+    TIER_1_COLD_CHAIN_AND_CRITICAL_SANITATION = 1,
+    TIER_2_QUIET_FOCUS_AND_PRODUCTION      = 2,
+    TIER_3_DISCRETIONARY_SOLAR_BATCH       = 3
+};
+
+enum class EnvelopeScaleTier : uint8_t {
+    HOUSE_ENVELOPE     = 0,
+    STREET_ENVELOPE    = 1,
+    WATERSHED_ENVELOPE = 2
+};
+
+[[nodiscard]] inline const char* EnvelopeScaleTierName(EnvelopeScaleTier t) noexcept {
+    switch (t) {
+    case EnvelopeScaleTier::HOUSE_ENVELOPE:
+        return "HOUSE_ENVELOPE";
+    case EnvelopeScaleTier::STREET_ENVELOPE:
+        return "STREET_ENVELOPE";
+    case EnvelopeScaleTier::WATERSHED_ENVELOPE:
+        return "WATERSHED_ENVELOPE";
+    }
+    return "HOUSE_ENVELOPE";
+}
+
+enum class SurfacePriorityClass : uint8_t {
+    F_ECO_WATERSHED      = 0,
+    B_BASELINE_HUMAN     = 1,
+    FEDERATED_MUTUAL_AID = 2,
+    LOCAL_DISCRETIONARY  = 3,
+    PHI_T_LEGACY_EXPORT  = 4
+};
+
+struct alignas(8) EnvelopingBoundaryLeaseV50 {
+    std::array<uint8_t, 32> lease_cid{};
+    std::array<uint8_t, 32> enveloping_node_id{};
+    std::array<uint8_t, 32> child_node_id{};
+    int64_t lease_start_ms{0LL};
+    int64_t lease_ttl_ms{7'200'000LL};                  // Mandatory finite TTL (7200s default)
+    int64_t max_acoustic_cb{550LL};                     // 1 cB = 0.1 dBA (55.0 dBA day cap)
+    int64_t max_power_mw{1'500'000LL};                  // Milliwatts (1.5 kW default)
+    int64_t max_exergy_budget_uj{5'400'000'000'000LL};  // Microjoules (5.4 MJ budget)
+    int64_t max_thermal_delta_mk{3'000LL};              // +3.0 K exhaust delta cap
+    int64_t bounding_box_mm[6]{0LL, 0LL, 0LL, 0LL, 0LL, 0LL};
+    uint16_t preemption_priority_tier{100U};            // Hazards carry >= 900
+    uint8_t  preempted_by_hazard{0U};
+    uint8_t  lease_priority_tier{2U};
+    uint8_t  reserved_pad[4]{0U};
+};
+static_assert(sizeof(EnvelopingBoundaryLeaseV50) == 200,
+              "EnvelopingBoundaryLeaseV50 must be exactly 200 bytes.");
+static_assert(alignof(EnvelopingBoundaryLeaseV50) == 8,
+              "EnvelopingBoundaryLeaseV50 must be 8-byte aligned.");
+
+struct alignas(8) L5SurfaceAllocationPolicy {
+    int64_t default_lease_ttl_sim_s{7'200LL};
+    int64_t default_lease_ttl_ms{7'200'000LL};
+    int64_t house_breaker_cap_mw{9'600'000LL};
+    int64_t quiet_focus_ceiling_cb{420LL};
+    int64_t day_workshop_ceiling_cb{550LL};
+    int64_t night_curfew_ceiling_cb{380LL};
+    int64_t garage_baffle_attenuation_cb{350LL};
+    int64_t street_feeder_cap_mw{50'000'000LL};
+    int64_t street_night_curfew_cb{380LL};
+    int64_t watershed_f_eco_floor_bp{8'000LL};
+    SurfacePriorityClass priority_order[5]{
+        SurfacePriorityClass::F_ECO_WATERSHED,
+        SurfacePriorityClass::B_BASELINE_HUMAN,
+        SurfacePriorityClass::FEDERATED_MUTUAL_AID,
+        SurfacePriorityClass::LOCAL_DISCRETIONARY,
+        SurfacePriorityClass::PHI_T_LEGACY_EXPORT
+    };
+    [[maybe_unused]] uint8_t pad_0_[3]{0U};
+};
+static_assert(alignof(L5SurfaceAllocationPolicy) == 8, "L5SurfaceAllocationPolicy must be 8-byte aligned.");
+
+struct alignas(8) Pillar2InterlockResult {
+    uint32_t worker_reputation_bp{0U};
+    uint8_t  task_tier{0U};
+    bool     mentor_cosigned{false};
+    bool     authorized{false};
+    bool     r0_onboarding_safe{true};
+    std::string worker_id{};
+    std::string reason{};
+};
+static_assert(alignof(Pillar2InterlockResult) == 8, "Pillar2InterlockResult must be 8-byte aligned.");
+
+struct alignas(8) L5WorkCapabilityMatrix {
+    uint32_t tier0_unsupervised_max_power_mw{1'200'000U};
+    bool require_mentor_cosign_for_tier1{true};
+    [[maybe_unused]] uint8_t pad_0_[3]{0U};
+
+    [[nodiscard]] Pillar2InterlockResult EvaluateDualKeyInterlock(
+        std::string_view worker_id,
+        uint32_t worker_reputation_bp,
+        uint8_t task_tier,
+        bool mentor_cosigned) const {
+        Pillar2InterlockResult out{};
+        out.worker_id = worker_id.empty() ? std::string("steward:apprentice") : std::string(worker_id);
+        out.worker_reputation_bp = worker_reputation_bp;
+        out.task_tier = task_tier;
+        out.mentor_cosigned = mentor_cosigned;
+        out.r0_onboarding_safe = true;
+        if (task_tier == 0U) {
+            out.authorized = true;
+            out.reason = "PILLAR2_TIER0_UNSUPERVISED_AUTHORIZED";
+            return out;
+        }
+        if (require_mentor_cosign_for_tier1 && !mentor_cosigned) {
+            out.authorized = false;
+            out.reason = "PILLAR2_MENTOR_COSIGN_REQUIRED";
+            return out;
+        }
+        out.authorized = true;
+        out.reason = "PILLAR2_TIER1_MENTOR_COSIGNED";
+        return out;
+    }
+};
+static_assert(alignof(L5WorkCapabilityMatrix) == 8, "L5WorkCapabilityMatrix must be 8-byte aligned.");
+
+struct alignas(8) L5ProcessVoiceCharter {
+    uint64_t safety_min_reputation_bp{5'000ULL};
+    uint32_t max_liquid_delegation_bp{2'000U};
+    bool scoped_strictly_to_ns{true};
+    [[maybe_unused]] uint8_t pad_0_[3]{0U};
+};
+static_assert(alignof(L5ProcessVoiceCharter) == 8, "L5ProcessVoiceCharter must be 8-byte aligned.");
+
+struct alignas(8) L5JurisprudenceKernel {
+    int64_t  fast_path_max_latency_ms{100LL};
+    uint16_t preemption_priority_threshold{900U};
+    bool     slow_path_compiles_to_execd{true};
+    [[maybe_unused]] uint8_t pad_0_[5]{0U};
+};
+static_assert(alignof(L5JurisprudenceKernel) == 8, "L5JurisprudenceKernel must be 8-byte aligned.");
+
+struct alignas(8) EnvelopeLeaseRecord {
+    std::string lease_id{};
+    std::string holder_child_node_id{};
+    std::string enveloping_node_id{"node-00:lot402-envelope"};
+    std::string conflict_key{};
+    EnvelopingBoundaryLeaseV50 wire_lease{};
+    int64_t issued_sim_s{28'800LL};
+    int64_t ttl_sim_s{7'200LL};
+    int64_t expires_sim_s{36'000LL};
+    int64_t allocated_power_mw{0LL};
+    int64_t emitted_acoustic_cb{0LL};
+    int64_t effective_acoustic_cb{0LL};
+    int64_t thermal_delta_mk{0LL};
+    int64_t bounding_box_mm[6]{0LL, 0LL, 0LL, 0LL, 0LL, 0LL};
+    uint8_t priority_tier{2U};
+    bool    preempted_by_hazard{false};
+    bool    quiet_focus_lease{false};
+    [[maybe_unused]] uint8_t pad_0_[5]{0U};
+};
+static_assert(alignof(EnvelopeLeaseRecord) == 8, "EnvelopeLeaseRecord must be 8-byte aligned.");
+
+struct alignas(8) EnvelopeLeaseDecision {
+    bool    accepted{false};
+    bool    coalesced_duplicate{false};
+    bool    domain_blind_verified{true};
+    [[maybe_unused]] uint8_t pad_0_[5]{0U};
+    int64_t effective_acoustic_cb{0LL};
+    int64_t active_ceiling_cb{550LL};
+    int64_t total_house_draw_mw{0LL};
+    oasis::uhai::YieldReason yield_reason{oasis::uhai::YieldReason::ENVELOPE_LEASE_CONTENTION};
+    [[maybe_unused]] uint8_t pad_1_[7]{0U};
+    std::string reason{};
+    std::string lease_id{};
+};
+static_assert(alignof(EnvelopeLeaseDecision) == 8, "EnvelopeLeaseDecision must be 8-byte aligned.");
+
+[[nodiscard]] constexpr bool BoundingBoxesOverlap3dMm(
+    const int64_t (&a)[6],
+    const int64_t (&b)[6]) noexcept {
+    const bool a_nonempty = (a[3] > a[0] && a[4] > a[1] && a[5] > a[2]);
+    const bool b_nonempty = (b[3] > b[0] && b[4] > b[1] && b[5] > b[2]);
+    if (!a_nonempty || !b_nonempty) {
+        return false;
+    }
+    return (a[0] < b[3] && b[0] < a[3]) &&
+           (a[1] < b[4] && b[1] < a[4]) &&
+           (a[2] < b[5] && b[2] < a[5]);
+}
+
+/**
+ * @brief Domain-blind 3-tier Fractal Enveloping Node Hypervisor (House -> Street -> Watershed).
+ *        Strictly inspects boundary vectors ONLY (zero G-code, recipe, CAD, or pantry internals).
+ */
+class EnvelopingNodeHypervisorEngine {
+public:
+    EnvelopingNodeHypervisorEngine() = default;
+
+    L5SurfaceAllocationPolicy pillar1_surface{};
+    L5WorkCapabilityMatrix    pillar2_capabilities{};
+    L5ProcessVoiceCharter     pillar3_voice{};
+    L5JurisprudenceKernel     pillar4_jurisprudence{};
+
+    void Reset(int64_t start_sim_s = 28'800LL) {
+        sim_clock_s_ = start_sim_s;
+        lease_seq_ = 0ULL;
+        garage_baffle_closed_ = false;
+        night_curfew_active_ = false;
+        fast_path_hazard_active_ = false;
+        street_external_draw_mw_ = 12'400'000LL;
+        watershed_f_eco_bp_ = 8'600LL;
+        leases_.clear();
+        coalesced_yields_.clear();
+    }
+
+    void SetGarageBaffleClosed(bool closed) noexcept { garage_baffle_closed_ = closed; }
+    [[nodiscard]] bool IsGarageBaffleClosed() const noexcept { return garage_baffle_closed_; }
+    void SetNightCurfewActive(bool night) noexcept { night_curfew_active_ = night; }
+    [[nodiscard]] bool IsNightCurfewActive() const noexcept { return night_curfew_active_; }
+    [[nodiscard]] bool IsFastPathHazardActive() const noexcept { return fast_path_hazard_active_; }
+    [[nodiscard]] int64_t SimClockSeconds() const noexcept { return sim_clock_s_; }
+
+    [[nodiscard]] int64_t ActiveAcousticCeilingCb() const noexcept {
+        if (night_curfew_active_) {
+            return pillar1_surface.night_curfew_ceiling_cb; // 380 cB
+        }
+        for (const auto& [id, rec] : leases_) {
+            (void)id;
+            if (!rec.preempted_by_hazard && rec.quiet_focus_lease) {
+                return pillar1_surface.quiet_focus_ceiling_cb; // 420 cB
+            }
+        }
+        return pillar1_surface.day_workshop_ceiling_cb; // 550 cB
+    }
+
+    [[nodiscard]] int64_t CurrentHousePowerDrawMw() const noexcept {
+        int64_t sum = 0LL;
+        for (const auto& [id, rec] : leases_) {
+            (void)id;
+            if (!rec.preempted_by_hazard) {
+                sum += rec.allocated_power_mw;
+            }
+        }
+        return sum;
+    }
+
+    bool RegisterOrCoalesceYield(std::string_view key) {
+        const std::string k(key);
+        auto it = coalesced_yields_.find(k);
+        if (it == coalesced_yields_.end()) {
+            coalesced_yields_[k] = 1ULL;
+            return true;
+        }
+        ++it->second;
+        return false;
+    }
+
+    void ClearCoalescedYield(std::string_view key) {
+        coalesced_yields_.erase(std::string(key));
+    }
+
+    [[nodiscard]] uint64_t CoalescedCount(std::string_view key) const {
+        auto it = coalesced_yields_.find(std::string(key));
+        return (it == coalesced_yields_.end()) ? 0ULL : it->second;
+    }
+
+    [[nodiscard]] EnvelopeLeaseDecision RequestBoundaryLease(
+        std::string_view holder_child_node_id,
+        uint8_t priority_tier,
+        int64_t allocated_power_mw,
+        int64_t emitted_acoustic_cb,
+        int64_t thermal_delta_mk = 1'200LL,
+        int64_t ttl_sim_s = 0LL,
+        bool quiet_focus_lease = false,
+        const std::array<int64_t, 6>& bbox_mm = {0LL, 0LL, 0LL, 0LL, 0LL, 0LL},
+        bool precedent_auto_resolved = false) {
+        EnvelopeLeaseDecision out{};
+        out.domain_blind_verified = true;
+        const int64_t ceiling_cb = ActiveAcousticCeilingCb();
+        out.active_ceiling_cb = ceiling_cb;
+
+        const bool apply_baffle =
+            garage_baffle_closed_ && (emitted_acoustic_cb > pillar1_surface.quiet_focus_ceiling_cb);
+        const int64_t effective_cb = apply_baffle
+            ? std::max<int64_t>(0LL, emitted_acoustic_cb - pillar1_surface.garage_baffle_attenuation_cb)
+            : emitted_acoustic_cb;
+        out.effective_acoustic_cb = effective_cb;
+
+        const int64_t existing_draw_mw = CurrentHousePowerDrawMw();
+        out.total_house_draw_mw = existing_draw_mw + std::max<int64_t>(0LL, allocated_power_mw);
+
+        // Domain-blind spatial non-overlap check across different child nodes
+        const int64_t req_box[6]{bbox_mm[0], bbox_mm[1], bbox_mm[2], bbox_mm[3], bbox_mm[4], bbox_mm[5]};
+        for (const auto& [id, rec] : leases_) {
+            (void)id;
+            if (!rec.preempted_by_hazard &&
+                rec.holder_child_node_id != holder_child_node_id &&
+                BoundingBoxesOverlap3dMm(rec.bounding_box_mm, req_box)) {
+                const bool first_emit = RegisterOrCoalesceYield(
+                    std::string(holder_child_node_id) + "|SPATIAL_OVERLAP");
+                out.coalesced_duplicate = !first_emit;
+                out.yield_reason = oasis::uhai::YieldReason::ENVELOPE_LEASE_CONTENTION;
+                out.reason = "SPATIAL_BOUNDING_BOX_OVERLAP_CONTENTION";
+                return out;
+            }
+        }
+
+        // Breaker ceiling (House <= 9,600,000 mW & Street feeder <= 50,000,000 mW)
+        if (out.total_house_draw_mw > pillar1_surface.house_breaker_cap_mw ||
+            (street_external_draw_mw_ + out.total_house_draw_mw) > pillar1_surface.street_feeder_cap_mw) {
+            const bool first_emit = RegisterOrCoalesceYield(
+                std::string(holder_child_node_id) + "|BREAKER_CAP");
+            out.coalesced_duplicate = !first_emit;
+            out.yield_reason = oasis::uhai::YieldReason::ENVELOPE_LEASE_CONTENTION;
+            out.reason = "ENVELOPE_BREAKER_CAP_EXCEEDED";
+            return out;
+        }
+
+        // Acoustic boundary enforcement (skip blocking only when explicit compiled precedent resolves)
+        if (!precedent_auto_resolved && effective_cb > ceiling_cb) {
+            const bool first_emit = RegisterOrCoalesceYield(
+                std::string(holder_child_node_id) + "|ACOUSTIC_CEILING");
+            out.coalesced_duplicate = !first_emit;
+            out.yield_reason = oasis::uhai::YieldReason::ENVELOPE_LEASE_CONTENTION;
+            out.reason = "ENVELOPE_LEASE_CONTENTION";
+            return out;
+        }
+
+        ++lease_seq_;
+        const int64_t effective_ttl_s =
+            (ttl_sim_s > 0LL) ? ttl_sim_s : pillar1_surface.default_lease_ttl_sim_s;
+        EnvelopeLeaseRecord rec{};
+        rec.lease_id = "envlease:" + std::string(holder_child_node_id) + ":" + std::to_string(lease_seq_);
+        rec.holder_child_node_id = std::string(holder_child_node_id);
+        rec.enveloping_node_id = "node-00:lot402-envelope";
+        rec.issued_sim_s = sim_clock_s_;
+        rec.ttl_sim_s = effective_ttl_s;
+        rec.expires_sim_s = sim_clock_s_ + effective_ttl_s;
+        rec.allocated_power_mw = std::max<int64_t>(0LL, allocated_power_mw);
+        rec.emitted_acoustic_cb = emitted_acoustic_cb;
+        rec.effective_acoustic_cb = effective_cb;
+        rec.thermal_delta_mk = thermal_delta_mk;
+        for (size_t i = 0U; i < 6U; ++i) {
+            rec.bounding_box_mm[i] = req_box[i];
+            rec.wire_lease.bounding_box_mm[i] = req_box[i];
+        }
+        rec.priority_tier = priority_tier;
+        rec.quiet_focus_lease = quiet_focus_lease;
+        rec.preempted_by_hazard = false;
+        rec.wire_lease.lease_start_ms = sim_clock_s_ * 1000LL;
+        rec.wire_lease.lease_ttl_ms = effective_ttl_s * 1000LL;
+        rec.wire_lease.max_acoustic_cb = ceiling_cb;
+        rec.wire_lease.max_power_mw = rec.allocated_power_mw;
+        rec.wire_lease.max_thermal_delta_mk = thermal_delta_mk;
+        rec.wire_lease.lease_priority_tier = priority_tier;
+        rec.wire_lease.preemption_priority_tier = (priority_tier == 0U) ? 950U : 100U;
+
+        leases_[rec.lease_id] = rec;
+        out.accepted = true;
+        out.lease_id = rec.lease_id;
+        out.total_house_draw_mw = CurrentHousePowerDrawMw();
+        out.reason = precedent_auto_resolved ? "PRECEDENT_AUTO_RESOLVED" : "ENVELOPE_LEASE_GRANTED";
+        return out;
+    }
+
+    size_t ReapExpiredLeases(int64_t delta_sim_s) {
+        if (delta_sim_s > 0LL) {
+            sim_clock_s_ += delta_sim_s;
+        }
+        size_t reaped = 0U;
+        for (auto it = leases_.begin(); it != leases_.end();) {
+            if (it->second.expires_sim_s <= sim_clock_s_) {
+                it = leases_.erase(it);
+                ++reaped;
+            } else {
+                ++it;
+            }
+        }
+        if (reaped > 0U) {
+            bool any_hazard = false;
+            for (const auto& [id, rec] : leases_) {
+                (void)id;
+                if (!rec.preempted_by_hazard &&
+                    rec.priority_tier == 0U &&
+                    rec.wire_lease.preemption_priority_tier >= 900U) {
+                    any_hazard = true;
+                    break;
+                }
+            }
+            fast_path_hazard_active_ = any_hazard;
+        }
+        return reaped;
+    }
+
+    size_t ApplyFastPathPreemption(
+        int64_t emergency_acoustic_cb = 820LL,
+        int64_t emergency_power_mw = 1'800'000LL) {
+        size_t preempted = 0U;
+        for (auto& [id, rec] : leases_) {
+            (void)id;
+            if (!rec.preempted_by_hazard && rec.priority_tier >= 2U) {
+                rec.preempted_by_hazard = true;
+                rec.wire_lease.preempted_by_hazard = 1U;
+                ++preempted;
+            }
+        }
+        fast_path_hazard_active_ = true;
+        ++lease_seq_;
+        EnvelopeLeaseRecord emerg{};
+        emerg.lease_id = "envlease:emergency-hazard:" + std::to_string(lease_seq_);
+        emerg.holder_child_node_id = "node-00:hazard-response";
+        emerg.enveloping_node_id = "node-00:lot402-envelope";
+        emerg.issued_sim_s = sim_clock_s_;
+        emerg.ttl_sim_s = 1'800LL;
+        emerg.expires_sim_s = sim_clock_s_ + 1'800LL;
+        emerg.allocated_power_mw = emergency_power_mw;
+        emerg.emitted_acoustic_cb = emergency_acoustic_cb;
+        emerg.effective_acoustic_cb = emergency_acoustic_cb;
+        emerg.thermal_delta_mk = 1'000LL;
+        emerg.priority_tier = 0U;
+        emerg.quiet_focus_lease = false;
+        emerg.preempted_by_hazard = false;
+        emerg.wire_lease.lease_start_ms = sim_clock_s_ * 1000LL;
+        emerg.wire_lease.lease_ttl_ms = 1'800'000LL;
+        emerg.wire_lease.max_acoustic_cb = emergency_acoustic_cb;
+        emerg.wire_lease.max_power_mw = emergency_power_mw;
+        emerg.wire_lease.lease_priority_tier = 0U;
+        emerg.wire_lease.preemption_priority_tier = 950U;
+        leases_[emerg.lease_id] = emerg;
+        return preempted;
+    }
+
+    [[nodiscard]] bool VerifyFractalHierarchyCaps(
+        int64_t house_draw_mw,
+        int64_t house_acoustic_cb,
+        int64_t street_draw_mw,
+        int64_t street_night_cb,
+        int64_t watershed_f_eco_bp) const noexcept {
+        if (house_draw_mw > pillar1_surface.house_breaker_cap_mw) {
+            return false;
+        }
+        if (house_acoustic_cb > ActiveAcousticCeilingCb()) {
+            return false;
+        }
+        if (street_draw_mw > pillar1_surface.street_feeder_cap_mw ||
+            house_draw_mw > street_draw_mw) {
+            return false;
+        }
+        if (street_night_cb > pillar1_surface.street_night_curfew_cb) {
+            return false;
+        }
+        if (watershed_f_eco_bp < pillar1_surface.watershed_f_eco_floor_bp) {
+            return false;
+        }
+        return true;
+    }
+
+    [[nodiscard]] const std::map<std::string, EnvelopeLeaseRecord>& ActiveLeases() const noexcept {
+        return leases_;
+    }
+
+    void SetStreetExternalDrawMw(int64_t mw) noexcept { street_external_draw_mw_ = mw; }
+    [[nodiscard]] int64_t StreetExternalDrawMw() const noexcept { return street_external_draw_mw_; }
+    void SetWatershedFEcoBp(int64_t bp) noexcept { watershed_f_eco_bp_ = bp; }
+    [[nodiscard]] int64_t WatershedFEcoBp() const noexcept { return watershed_f_eco_bp_; }
+
+private:
+    std::map<std::string, EnvelopeLeaseRecord> leases_{};
+    std::map<std::string, uint64_t> coalesced_yields_{};
+    int64_t  sim_clock_s_{28'800LL};
+    int64_t  street_external_draw_mw_{12'400'000LL};
+    int64_t  watershed_f_eco_bp_{8'600LL};
+    uint64_t lease_seq_{0ULL};
+    bool     garage_baffle_closed_{false};
+    bool     night_curfew_active_{false};
+    bool     fast_path_hazard_active_{false};
+    [[maybe_unused]] uint8_t pad_tail_[5]{0U};
+};
+
 } // namespace collective::l5
+
+namespace collective::layer5 {
+using namespace collective::l5;
+} // namespace collective::layer5
 
 namespace oasis::daemons::kmsd {
 using namespace collective::l5;

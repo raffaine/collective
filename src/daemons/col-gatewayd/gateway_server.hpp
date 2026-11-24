@@ -1333,6 +1333,10 @@ public:
                 action == "workshop_book_personal_slot" || action == "workshop_preview_cprod" ||
                 action == "bakery_schedule_cycle" || action == "bakery_submit_montage_clearance" ||
                 action == "bakery_cast_recipe_vote" || action == "bakery_ingest_appetite_lease" ||
+                action == "envelope_request_lease" || action == "envelope_set_baffle" ||
+                action == "envelope_step_ttl" || action == "envelope_trigger_hazard_preemption" ||
+                action == "envelope_escalate_conflict" || action == "envelope_ratify_precedent" ||
+                action == "envelope_verify_fractal_caps" || action == "envelope_check_pillar2_interlock" ||
                 action == "reset_homestead_cluster" || action == "reset_solo_new_player_start" ||
                 action == "RESET_SOLO_NEW_PLAYER_START" || action == "reset");
     }
@@ -1349,6 +1353,9 @@ public:
         }
         if (lens == "bakery") {
             return action.rfind("bakery_", 0U) == 0U;
+        }
+        if (lens == "envelope") {
+            return action.rfind("envelope_", 0U) == 0U;
         }
         if (lens == "scenario-zero") {
             return action.rfind("scenario_zero_", 0U) == 0U;
@@ -2248,6 +2255,12 @@ private:
             return HttpResponse::Json(
                 200,
                 stack_runtime_.SerializeBakeryLensJson(
+                    pending_yields_.size(), submitted_intents_.size()));
+        }
+        if (lens == "envelope") {
+            return HttpResponse::Json(
+                200,
+                stack_runtime_.SerializeEnvelopeLensJson(
                     pending_yields_.size(), submitted_intents_.size()));
         }
         const char* domain = "sovereign_semantic_lens";

@@ -97,7 +97,21 @@ if ! grep -q "sizeof(AnonymousAppetiteLeaseV50) == 64" "${REPO_ROOT}/src/daemons
     echo "ERROR: AnonymousAppetiteLeaseV50 must assert sizeof == 64 in storaged_engine.hpp!" >&2
     FAIL=1
 fi
+if ! grep -q "sizeof(PreemptionReceiptRecordV50) == 64" "${REPO_ROOT}/src/daemons/col-storaged/storaged_engine.hpp"; then
+    echo "ERROR: PreemptionReceiptRecordV50 must assert sizeof == 64 in storaged_engine.hpp!" >&2
+    FAIL=1
+fi
+if ! grep -q "sizeof(EnvelopingPartitionTelemetryFrameV50) == 64" "${REPO_ROOT}/src/daemons/col-telemetryd/airgap_filter.hpp"; then
+    echo "ERROR: EnvelopingPartitionTelemetryFrameV50 must assert sizeof == 64 in airgap_filter.hpp!" >&2
+    FAIL=1
+fi
+if ! grep -q "sizeof(EnvelopingBoundaryLeaseV50) == 200" "${REPO_ROOT}/src/daemons/col-kmsd/kms_assimilation.hpp"; then
+    echo "ERROR: EnvelopingBoundaryLeaseV50 must assert sizeof == 200 in kms_assimilation.hpp!" >&2
+    FAIL=1
+fi
 for hdr_nomap in \
+    "src/daemons/col-telemetryd/airgap_filter.hpp" \
+    "src/daemons/col-execd/execd_self_host.hpp" \
     "src/daemons/col-storaged/storaged_engine.hpp" \
     "src/daemons/col-kmsd/kms_assimilation.hpp" \
     "src/daemons/col-commonsd/commons_engine.hpp" \

@@ -317,6 +317,9 @@
               <div class="l6-section-label">🍞 Lens 3 · The Bakery &amp; Hearth (85/15 &amp; N_s vs N_p)</div>
               <div id="l6-bakery-lens-container"></div>
 
+              <div class="l6-section-label">🏛️ Lens 4 · Enveloping Node Hypervisor (House → Street → Watershed)</div>
+              <div id="l6-envelope-lens-container"></div>
+
               <div class="l6-section-label">Lot 402 Personal Homestead Cluster (4 Sovereign Nodes · R0)</div>
               <div id="l6-cluster-nodes-container"></div>
 
@@ -2381,11 +2384,13 @@
       this._renderPantryLens(client && client.latestPantry, isOnline);
       this._renderWorkshopLens(client && client.latestWorkshop, isOnline);
       this._renderBakeryLens(client && client.latestBakery, isOnline);
+      this._renderEnvelopeLens(client && client.latestEnvelope, isOnline);
     },
 
     _handleLensActionResponse(res, successMsg) {
       if (!res || res.ok === false) {
-        const msg = (res && res.reason) ? `Blocked: ${res.reason}` : 'Action blocked by L5/L4 invariant.';
+        const reason = res && (res.reason || res.reason_code || res.error);
+        const msg = reason ? `Blocked: ${reason}` : 'Action blocked by L5/L4 invariant.';
         this.showToast(msg, true);
         return false;
       }
@@ -2720,6 +2725,219 @@
       bindBk('l6-bk-vote-np-btn', () => window.OasisDaemonClient.castBakeryRecipeVote({
         member_id: 'cohort:external:consumer', is_guild_member_ns: false, reputation_bp: 5000
       }), 'Unexpectedly accepted N_p vote.');
+    },
+
+    _renderEnvelopeLens(env, isOnline) {
+      const container = document.getElementById('l6-envelope-lens-container');
+      if (!container || hasFocusedInputInside(container)) return;
+
+      const hash = JSON.stringify({ isOnline: Boolean(isOnline), env });
+      if (this._sectionHashes.envelope === hash) return;
+      this._sectionHashes.envelope = hash;
+
+      if (!env) {
+        container.innerHTML = `<div class="l6-card"><div class="l6-meta-row"><span class="l6-pill">Awaiting GET /api/l6/v1/envelope (${isOnline ? 'querying :8090' : 'daemons offline'})</span></div></div>`;
+        return;
+      }
+
+      const leases = Array.isArray(env.active_leases) ? env.active_leases : [];
+      const dockets = Array.isArray(env.slow_path_precedent_dockets) ? env.slow_path_precedent_dockets : [];
+      const fractal = Array.isArray(env.fractal_hierarchy) ? env.fractal_hierarchy : [];
+      const receipts = Array.isArray(env.preemption_receipts) ? env.preemption_receipts : [];
+      const precedents = Array.isArray(env.compiled_precedents) ? env.compiled_precedents : [];
+      const pillars = env.constitutional_pillars || {};
+      const bt = env.boundary_telemetry || {};
+
+      const baffleClosed = Boolean(env.garage_baffle_closed);
+      const hazardActive = Boolean(env.fast_path_hazard_active);
+      const breakerKw = (Number(env.breaker_cap_mw ?? 9600000) / 1000000).toFixed(2);
+      const drawKw = (Number(env.current_draw_mw ?? 0) / 1000000).toFixed(2);
+      const ceilingCb = Number(env.acoustic_ceiling_cb ?? 420);
+      const fEcoBp = Number(env.f_eco_watershed_bp ?? 8000);
+      const pillar2Ok = (pillars.pillar2_interlock_ok ?? env.pillar2_interlock_ok) !== false;
+
+      const pendingDocket = dockets.find((d) => !d.ratified) || dockets[0] || null;
+
+      container.innerHTML = `
+        <div class="l6-card ${hazardActive ? 'amber' : (dockets.some((d) => !d.ratified) ? 'cyan' : 'emerald')}">
+          <div class="l6-card-header">
+            <div>
+              <div class="l6-card-title">🏛️ Enveloping Node Hypervisor · Two-Speed Jurisprudence</div>
+              <div style="font-family:var(--font-mono);font-size:8.6px;color:var(--text-muted);">
+                <code>${escapeHtml(env.envelope_node_id || 'node-00:lot402-envelope')}</code> &rarr; <code>${escapeHtml(env.parent_envelope_id || 'envelope:oak-cul-de-sac-street')}</code> &rarr; <code>${escapeHtml(env.watershed_envelope_id || 'envelope:cascadia-watershed')}</code>
+              </div>
+            </div>
+            <span class="l6-pill ${hazardActive ? 'amber' : 'emerald'}">
+              ${hazardActive ? `🚨 Fast-Path Preemption (${Number(env.fast_path_latency_ms ?? 18)}ms)` : '🛡️ Domain-Blind Envelope OK'}
+            </span>
+          </div>
+
+          <div class="l6-meta-row">
+            <span class="l6-pill cyan">⚡ Breaker ${drawKw} / ${breakerKw} kW (${env.current_draw_mw ?? 0} mW)</span>
+            <span class="l6-pill ${ceilingCb <= 420 ? 'emerald' : ''}">🔊 Ceiling ${OasisQudtSiLocalizer.formatNoiseCentiBelToDba(ceilingCb, 1)}</span>
+            <span class="l6-pill ${baffleClosed ? 'emerald' : 'amber'}">${baffleClosed ? '🚪 Baffle Closed (-35.0 dBA)' : '🚪 Baffle Open (0 dBA)'}</span>
+            <span class="l6-pill ${fEcoBp >= 8000 ? 'emerald' : 'amber'}">🌊 F_eco ${OasisQudtSiLocalizer.formatBpToPercent(fEcoBp, 1)}</span>
+            <span class="l6-pill ${pillar2Ok ? 'emerald' : 'amber'}">${pillar2Ok ? '🔑 Pillar II Mentor OK' : '⚠️ Pillar II Mentor Lock'}</span>
+            <span class="l6-pill">⚖️ Precedents: ${env.compiled_precedent_count ?? precedents.length} · Receipts: ${env.preemption_receipt_count ?? receipts.length}</span>
+          </div>
+
+          ${bt && bt.boundary_acoustic_cb !== undefined ? `
+            <div class="l6-meta-row">
+              <span class="l6-pill">📡 Perimeter ${OasisQudtSiLocalizer.formatNoiseCentiBelToDba(bt.boundary_acoustic_cb, 1)}</span>
+              <span class="l6-pill">🔌 ${(Number(bt.instant_power_mw ?? 0) / 1000).toFixed(0)} W</span>
+              <span class="l6-pill">🌡️ ΔT +${(Number(bt.exhaust_delta_mk ?? 0) / 1000).toFixed(1)}°C</span>
+              <span class="l6-pill">🌫️ PM ${bt.particulate_ug_per_m3 ?? 0} ug/m3</span>
+              <span class="l6-pill">🏷️ Flags 0x${Number(bt.quality_flags ?? 2).toString(16).padStart(2, '0')}</span>
+            </div>
+          ` : ''}
+
+          ${fractal.length > 0 ? `
+            <div class="l6-section-label" style="margin-top:4px;">Fractal Caps (Domain-Blind: Child CAD/Recipes Stripped)</div>
+            <div class="l6-meta-row">
+              ${fractal.map((ft) => `
+                <span class="l6-pill ${ft.within_cap !== false ? 'emerald' : 'amber'}">
+                  ${escapeHtml(ft.scale_tier)}: ${(Number(ft.current_draw_mw ?? 0) / 1000000).toFixed(1)}/${(Number(ft.breaker_cap_mw ?? 0) / 1000000).toFixed(1)} kW · &le;${OasisQudtSiLocalizer.formatNoiseCentiBelToDba(ft.acoustic_ceiling_cb ?? 380, 1)}
+                </span>
+              `).join('')}
+            </div>
+          ` : ''}
+
+          <div class="l6-section-label" style="margin-top:6px;">Active Child Boundary Leases (${leases.length})</div>
+          ${leases.length === 0 ? '<div class="l6-meta-row"><span class="l6-pill">No active child boundary leases.</span></div>' : leases.map((ls) => {
+            const effCb = Number(ls.effective_acoustic_cb ?? ls.emitted_acoustic_cb ?? 0);
+            const lsKw = (Number(ls.allocated_power_mw ?? 0) / 1000000).toFixed(2);
+            return `
+              <div class="l6-task-row" style="padding:5px 7px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+                  <strong style="font-family:var(--font-mono);font-size:9.2px;">📜 <code>${escapeHtml(ls.holder_child_node_id || '')}</code> (<code>${escapeHtml(ls.lease_id || '')}</code> · Tier ${ls.priority_tier ?? 2})</strong>
+                  <span class="l6-pill ${ls.preempted_by_hazard ? 'amber' : 'emerald'}">${ls.preempted_by_hazard ? '🚨 PREEMPTED BY HAZARD' : '✅ LEASE ACTIVE'}</span>
+                </div>
+                <div class="l6-meta-row" style="margin-top:4px;margin-bottom:0;">
+                  <span class="l6-pill cyan">⚡ ${lsKw} kW</span>
+                  <span class="l6-pill">🔊 Effective ${OasisQudtSiLocalizer.formatNoiseCentiBelToDba(effCb, 1)} (Raw ${OasisQudtSiLocalizer.formatNoiseCentiBelToDba(ls.emitted_acoustic_cb ?? effCb, 1)})</span>
+                  <span class="l6-pill">⏳ Exp ${ls.expires_sim_s ?? 0}s</span>
+                </div>
+              </div>
+            `;
+          }).join('')}
+
+          <div class="l6-section-label" style="margin-top:6px;">Slow-Path Semantic Diff Precedent Dockets (${dockets.length})</div>
+          ${dockets.length === 0 ? '<div class="l6-meta-row"><span class="l6-pill emerald">✅ Zero Unresolved Boundary Contentions</span></div>' : dockets.map((dk) => {
+            const opts = Array.isArray(dk.options) ? dk.options : [];
+            return `
+              <div class="l6-task-row" style="padding:5px 7px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+                  <strong style="font-family:var(--font-mono);font-size:9.2px;">⚖️ <code>${escapeHtml(dk.docket_id)}</code> · ${escapeHtml(dk.reason_code || 'ENVELOPE_LEASE_CONTENTION')}</strong>
+                  <span class="l6-pill ${dk.ratified ? 'emerald' : 'amber'}">${dk.ratified ? `✅ RATIFIED (${escapeHtml(dk.chosen_resolution || '')})` : '⏳ BALLOT OPEN'}</span>
+                </div>
+                <div style="font-family:var(--font-mono);font-size:8.5px;color:var(--text-secondary);margin-top:2px;">
+                  ${escapeHtml(dk.semantic_diff_summary || '')}
+                </div>
+                <div class="l6-meta-row" style="margin-top:4px;margin-bottom:0;">
+                  <span class="l6-pill cyan">🗳️ V_i(t) ${OasisQudtSiLocalizer.formatBpToPercent(dk.total_voting_weight_bp ?? 10000, 0)} (N_s=${dk.member_count_ns ?? 1})</span>
+                  ${dk.precedent_rule_cid ? `<span class="l6-pill emerald">CID <code>${escapeHtml(String(dk.precedent_rule_cid).slice(0, 18))}...</code></span>` : ''}
+                  ${isOnline && !dk.ratified ? opts.map((opt) => {
+                    const code = typeof opt === 'string' ? opt : (opt.resolution_code || opt.code || '');
+                    const label = typeof opt === 'string' ? opt : (opt.label || code);
+                    return `<button type="button" class="hud-btn" data-env-ratify="${escapeHtml(dk.docket_id)}" data-env-res="${escapeHtml(code)}">✅ ${escapeHtml(label)}</button>`;
+                  }).join('') : ''}
+                </div>
+              </div>
+            `;
+          }).join('')}
+
+          ${isOnline ? `
+            <div class="l6-btn-row" style="margin-top:6px;">
+              <button type="button" class="hud-btn" id="l6-env-baffle-btn">${baffleClosed ? '🚪 Open Garage Baffle' : '🚪 Close -35 dBA Baffle'}</button>
+              <button type="button" class="hud-btn" id="l6-env-lease-btn">📜 Request 75.0 dBA Lease</button>
+              <button type="button" class="hud-btn" id="l6-env-ttl-btn">⏱️ Step Lease TTL +1h</button>
+              <button type="button" class="hud-btn" id="l6-env-hazard-btn">🚨 82.0 dBA Wet-Vac Emergency</button>
+              <button type="button" class="hud-btn" id="l6-env-sitl-btn">🛡️ Test 0x01 SITL Drop</button>
+              <button type="button" class="hud-btn" id="l6-env-escalate-btn">⚡ Escalate Conflict</button>
+              <button type="button" class="hud-btn" id="l6-env-fractal-btn">⚖️ Verify Fractal Caps</button>
+              <button type="button" class="hud-btn" id="l6-env-pillar2-btn">🔑 Check Pillar II Mentor</button>
+              ${pendingDocket && (!pendingDocket.options || pendingDocket.options.length === 0) && !pendingDocket.ratified ? `<button type="button" class="hud-btn" id="l6-env-ratify-default-btn">✅ Ratify Baffle Precedent</button>` : ''}
+            </div>
+          ` : ''}
+        </div>
+      `;
+
+      const refreshEnv = () => this._renderEnvelopeLens(window.OasisDaemonClient?.latestEnvelope, window.OasisDaemonClient?.isOnline);
+      const bindEnv = (id, fn, msg) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.addEventListener('click', async () => {
+          const res = await fn();
+          this._handleLensActionResponse(res, msg);
+          refreshEnv();
+        });
+      };
+
+      container.querySelectorAll('[data-env-ratify]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const docketId = btn.getAttribute('data-env-ratify');
+          const resCode = btn.getAttribute('data-env-res');
+          const res = await window.OasisDaemonClient.ratifyEnvelopePrecedent({
+            docket_id: docketId,
+            resolution_code: resCode,
+            member_count_ns: 2,
+            total_voting_weight_bp: 25000,
+            safety_critical: false
+          });
+          this._handleLensActionResponse(res, `Ratified precedent ${resCode} for docket ${docketId}.`);
+          refreshEnv();
+        });
+      });
+
+      bindEnv('l6-env-baffle-btn', () => window.OasisDaemonClient.setEnvelopeBaffle(!baffleClosed),
+        !baffleClosed ? 'Closed garage acoustic baffle (-35.0 dBA attenuation active).' : 'Opened garage acoustic baffle.');
+      bindEnv('l6-env-lease-btn', () => window.OasisDaemonClient.requestEnvelopeLease({
+        holder_child_node_id: 'node-02:woodshop',
+        priority_tier: 2,
+        allocated_power_mw: 1800000,
+        emitted_acoustic_cb: 750,
+        ttl_sim_s: 3600,
+        conflict_key: 'conflict:node02:planer_vs_quiet'
+      }), 'Granted 75.0 dBA lease (baffle-mitigated to <= 42.0 dBA).');
+      bindEnv('l6-env-ttl-btn', () => window.OasisDaemonClient.stepEnvelopeTtl(3600),
+        'Advanced Enveloping Node clock +3600s and reaped expired leases.');
+      bindEnv('l6-env-hazard-btn', () => window.OasisDaemonClient.triggerEnvelopeHazardPreemption({
+        hazard_class: 1,
+        priority_tier: 950,
+        acoustic_cb: 820,
+        power_mw: 1200000,
+        quality_flags: 0x02
+      }), 'Executed <100ms Fast-Path Tier-0 Water-Ingress Preemption (82.0 dBA wet-vac).');
+      bindEnv('l6-env-sitl-btn', () => window.OasisDaemonClient.triggerEnvelopeHazardPreemption({
+        hazard_class: 1,
+        priority_tier: 950,
+        acoustic_cb: 820,
+        quality_flags: 0x01
+      }), 'Unexpectedly accepted 0x01 simulated hazard packet.');
+      bindEnv('l6-env-escalate-btn', () => window.OasisDaemonClient.escalateEnvelopeConflict(
+        'node-02:woodshop',
+        'conflict:node02:planer_vs_quiet',
+        'Room 104 focus quiet lease (42.0 dBA) collided with 75.0 dBA planer draw'
+      ), 'Opened single-flight Slow-Path Semantic Diff precedent docket.');
+      bindEnv('l6-env-fractal-btn', () => window.OasisDaemonClient.verifyEnvelopeFractalCaps({
+        house_draw_mw: 4800000,
+        house_acoustic_cb: 400,
+        street_draw_mw: 32000000,
+        street_night_cb: 360,
+        watershed_f_eco_bp: 8400
+      }), 'Verified House -> Street -> Watershed fractal boundary envelopes.');
+      bindEnv('l6-env-pillar2-btn', () => window.OasisDaemonClient.checkEnvelopePillar2Interlock({
+        worker_id: 'steward:apprentice_01',
+        worker_reputation_bp: 0,
+        task_tier: 1,
+        mentor_cosigned: true
+      }), 'Verified Pillar II Mentor-Apprentice dual-key interlock.');
+      bindEnv('l6-env-ratify-default-btn', () => window.OasisDaemonClient.ratifyEnvelopePrecedent({
+        docket_id: pendingDocket ? pendingDocket.docket_id : 'docket-1',
+        resolution_code: 'CLOSE_GARAGE_BAFFLE',
+        member_count_ns: 2,
+        total_voting_weight_bp: 25000
+      }), 'Ratified garage baffle precedent.');
     }
   };
 

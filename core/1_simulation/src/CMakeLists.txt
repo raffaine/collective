@@ -882,6 +882,102 @@ else()
         )
         add_test(NAME DualLoopBakeryMontageTests COMMAND test_dual_loop_bakery_montage)
     endif()
+
+    # Native Catch2 Enveloping Node Boundary Leases Tests (Sprint 27 - Suite #31)
+    if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/tests/test_enveloping_node_boundary_leases.cpp")
+        add_executable(test_enveloping_node_boundary_leases tests/test_enveloping_node_boundary_leases.cpp)
+        target_include_directories(test_enveloping_node_boundary_leases PRIVATE
+            ${CMAKE_CURRENT_SOURCE_DIR}
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/stack
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-gatewayd
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-telemetryd
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-commonsd
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-storaged
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-kmsd
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-execd
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-swarmd
+        )
+        target_compile_definitions(test_enveloping_node_boundary_leases PRIVATE OASIS_HAS_OPENSSL=1)
+        target_compile_options(test_enveloping_node_boundary_leases PRIVATE
+            -Wall
+            -Wextra
+            -Wpadded
+            -Werror
+        )
+        target_link_libraries(test_enveloping_node_boundary_leases PRIVATE
+            Catch2::Catch2WithMain
+            spdlog::spdlog
+            OpenSSL::SSL
+            OpenSSL::Crypto
+            $<$<PLATFORM_ID:Linux>:rt>
+        )
+        add_test(NAME EnvelopingNodeBoundaryLeasesTests COMMAND test_enveloping_node_boundary_leases)
+    endif()
+
+    # Native Catch2 L5 Fast-Path Hazard Preemption Tests (Sprint 27 - Suite #32)
+    if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/tests/test_l5_fast_path_hazard_preemption.cpp")
+        add_executable(test_l5_fast_path_hazard_preemption tests/test_l5_fast_path_hazard_preemption.cpp)
+        target_include_directories(test_l5_fast_path_hazard_preemption PRIVATE
+            ${CMAKE_CURRENT_SOURCE_DIR}
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/stack
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-gatewayd
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-telemetryd
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-commonsd
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-storaged
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-kmsd
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-execd
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-swarmd
+        )
+        target_compile_definitions(test_l5_fast_path_hazard_preemption PRIVATE OASIS_HAS_OPENSSL=1)
+        target_compile_options(test_l5_fast_path_hazard_preemption PRIVATE
+            -Wall
+            -Wextra
+            -Wpadded
+            -Werror
+        )
+        target_link_libraries(test_l5_fast_path_hazard_preemption PRIVATE
+            Catch2::Catch2WithMain
+            spdlog::spdlog
+            OpenSSL::SSL
+            OpenSSL::Crypto
+            $<$<PLATFORM_ID:Linux>:rt>
+        )
+        add_test(NAME L5FastPathHazardPreemptionTests COMMAND test_l5_fast_path_hazard_preemption)
+    endif()
+
+    # Native Catch2 L5 Slow-Path Precedent Compilation Tests (Sprint 27 - Suite #33)
+    if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/tests/test_l5_slow_path_precedent_compilation.cpp")
+        add_executable(test_l5_slow_path_precedent_compilation tests/test_l5_slow_path_precedent_compilation.cpp)
+        target_include_directories(test_l5_slow_path_precedent_compilation PRIVATE
+            ${CMAKE_CURRENT_SOURCE_DIR}
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/stack
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-gatewayd
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-telemetryd
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-commonsd
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-storaged
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-kmsd
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-execd
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-swarmd
+        )
+        target_compile_definitions(test_l5_slow_path_precedent_compilation PRIVATE OASIS_HAS_OPENSSL=1)
+        target_compile_options(test_l5_slow_path_precedent_compilation PRIVATE
+            -Wall
+            -Wextra
+            -Wpadded
+            -Werror
+        )
+        target_link_libraries(test_l5_slow_path_precedent_compilation PRIVATE
+            Catch2::Catch2WithMain
+            spdlog::spdlog
+            OpenSSL::SSL
+            OpenSSL::Crypto
+            $<$<PLATFORM_ID:Linux>:rt>
+        )
+        add_test(NAME L5SlowPathPrecedentCompilationTests COMMAND test_l5_slow_path_precedent_compilation)
+    endif()
 endif()
 
 

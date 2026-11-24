@@ -2,9 +2,54 @@
 
 #include <cstdint>
 #include <string_view>
+#include <type_traits>
 #include "uhai/uhai_ring_buffer.hpp"
 
 namespace oasis::airgap {
+
+/**
+ * @brief Non-panoptic physical hazard categories for L2 partition boundary frames (SS-EP14-001).
+ */
+enum class EnvelopeHazardClass : uint16_t {
+    NONE                 = 0,
+    WATER_INGRESS        = 1,
+    THERMAL_RUNAWAY      = 2,
+    TRAUMA               = 3,
+    COLD_CHAIN_EXCURSION = 4,
+    BIGELOW_F0_EXCURSION = 5
+};
+
+/**
+ * @brief Exact 64-byte cache-line L2 Enveloping Partition Boundary Telemetry Frame (SS-EP14-001).
+ *        Canonical acoustics strictly in centibels (1 cB = 0.1 dBA); zero optical/person tracking.
+ */
+struct alignas(64) EnvelopingPartitionTelemetryFrameV50 {
+    uint64_t timestamp_ns{0ULL};          // [0..7]
+    uint64_t envelope_node_hash{0ULL};    // [8..15]
+    int64_t  boundary_acoustic_cb{0LL};   // [16..23] (1 cB = 0.1 dBA)
+    int64_t  instant_power_mw{0LL};       // [24..31] Real power in mW
+    int64_t  exhaust_delta_mk{0LL};       // [32..39] Partition exhaust delta in mK
+    int64_t  particulate_ug_per_m3{0LL};  // [40..47] PM2.5 mass concentration in ug/m^3
+    uint32_t sensor_device_id{0U};        // [48..51] Hardware transducer ID
+    uint16_t active_hazard_class{0U};     // [52..53] EnvelopeHazardClass
+    uint8_t  hardware_fleet_tier{2U};     // [54] 0=ScavengedL7, 1=R2RHybrid, 2=OpenSpec
+    uint8_t  quality_flags{0x02U};        // [55] Bit-plane QualityFlags (0x01 SITL blocked)
+    uint8_t  reserved_pad[8]{0U};         // [56..63] Explicit cacheline padding
+};
+static_assert(sizeof(EnvelopingPartitionTelemetryFrameV50) == 64,
+              "EnvelopingPartitionTelemetryFrameV50 must occupy exactly 1 cache line (64 bytes).");
+static_assert(alignof(EnvelopingPartitionTelemetryFrameV50) == 64,
+              "EnvelopingPartitionTelemetryFrameV50 must align to 64 bytes.");
+static_assert(std::is_standard_layout_v<EnvelopingPartitionTelemetryFrameV50>);
+static_assert(std::is_trivially_copyable_v<EnvelopingPartitionTelemetryFrameV50>);
+
+enum class ProvenanceDecision : uint8_t {
+    ACCEPTED_HARDWARE_ROOT              = 0, // 0x02: Native Open-Spec / Hardware RoT
+    ACCEPTED_SCAVENGED_L7_SHIM          = 1, // 0x04: Stage I L2 shim telemetry only
+    ACCEPTED_RETROFIT_HYBRID            = 2, // 0x08: Stage II Right-to-Repair ESP32/RISC-V
+    DROPPED_SIMULATED_SECURITY_VIOLATION = 3, // 0x01: SITL barred from physical boundary bus
+    DROPPED_INVALID_OR_UNTRUSTED        = 4  // 0x10 / 0x20 / 0x00 / composites rejected
+};
 
 /**
  * @brief Discrete evaluation decisions produced by the Hardware Airgap Filter.
@@ -111,23 +156,72 @@ public:
     [[nodiscard]] uint64_t GetAcceptedHardware() const noexcept { return stats_.accepted_hardware; }
     [[nodiscard]] uint64_t GetDroppedSimulated() const noexcept { return stats_.dropped_simulated; }
     [[nodiscard]] uint64_t GetDroppedInvalid() const noexcept { return stats_.dropped_invalid; }
+    [[nodiscard]] uint64_t GetProvenanceAccepted() const noexcept { return provenance_accepted_; }
+    [[nodiscard]] uint64_t GetProvenanceDropped() const noexcept { return provenance_dropped_; }
 
-    void Reset() noexcept { stats_ = {}; }
+    /**
+     * @brief Evaluate provenance telemetry tiers (0x02, 0x04, 0x08) for Layer 2 observation
+     *        while keeping physical actuator relay authorization IsAuthorized() strictly 0x02-only.
+     */
+    ProvenanceDecision EvaluateTelemetryProvenance(uint8_t quality_flag) noexcept {
+        if ((quality_flag & oasis::uhai::QUALITY_SIMULATED) != 0U) {
+            ++provenance_dropped_;
+            return ProvenanceDecision::DROPPED_SIMULATED_SECURITY_VIOLATION;
+        }
+        if (!IsHardwareProvenanceTierFlag(quality_flag)) {
+            ++provenance_dropped_;
+            return ProvenanceDecision::DROPPED_INVALID_OR_UNTRUSTED;
+        }
+        ++provenance_accepted_;
+        if (quality_flag == oasis::uhai::QUALITY_SCAVENGED_L7_SHIM) {
+            return ProvenanceDecision::ACCEPTED_SCAVENGED_L7_SHIM;
+        }
+        if (quality_flag == oasis::uhai::QUALITY_RETROFIT_HYBRID) {
+            return ProvenanceDecision::ACCEPTED_RETROFIT_HYBRID;
+        }
+        return ProvenanceDecision::ACCEPTED_HARDWARE_ROOT;
+    }
+
+    ProvenanceDecision EvaluateBoundaryTelemetryFrame(
+        const EnvelopingPartitionTelemetryFrameV50& frame) noexcept {
+        return EvaluateTelemetryProvenance(frame.quality_flags);
+    }
+
+    void Reset() noexcept {
+        stats_ = {};
+        provenance_accepted_ = 0ULL;
+        provenance_dropped_ = 0ULL;
+    }
 
 private:
     AirgapFilterStats stats_{};
+    uint64_t provenance_accepted_{0ULL};
+    uint64_t provenance_dropped_{0ULL};
 };
 
 } // namespace oasis::airgap
 
+namespace collective::l2 {
+    using oasis::airgap::EnvelopeHazardClass;
+    using oasis::airgap::EnvelopingPartitionTelemetryFrameV50;
+    using oasis::airgap::HardwareAirgapFilter;
+    using oasis::airgap::ProvenanceDecision;
+} // namespace collective::l2
+
 namespace oasis::uhai {
     using oasis::airgap::AirgapDecision;
     using oasis::airgap::AirgapFilterStats;
+    using oasis::airgap::EnvelopeHazardClass;
+    using oasis::airgap::EnvelopingPartitionTelemetryFrameV50;
     using oasis::airgap::HardwareAirgapFilter;
+    using oasis::airgap::ProvenanceDecision;
 } // namespace oasis::uhai
 
 namespace uhai {
     using oasis::airgap::AirgapDecision;
     using oasis::airgap::AirgapFilterStats;
+    using oasis::airgap::EnvelopeHazardClass;
+    using oasis::airgap::EnvelopingPartitionTelemetryFrameV50;
     using oasis::airgap::HardwareAirgapFilter;
+    using oasis::airgap::ProvenanceDecision;
 } // namespace uhai

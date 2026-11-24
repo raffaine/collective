@@ -1248,4 +1248,137 @@ static_assert(alignof(PersonalSlotReservationResult) == 8, "PersonalSlotReservat
     return out;
 }
 
+// ============================================================================
+// Sprint 27 (EPIC-14 / SS-EP11-003): Slow-Path Envelope Precedent Compiler
+// Formats ENVELOPE_LEASE_CONTENTION (3 options) & UNMAPPED_POLICY_CONFLICT,
+// evaluates 1 + R_i(t) ballots, and compiles "COL-PRECEDENT-V5.0\0" SHA-256 CIDs
+// ============================================================================
+
+struct alignas(8) PrecedentOptionEntry {
+    std::string option_id{};
+    std::string label{};
+};
+static_assert(alignof(PrecedentOptionEntry) == 8, "PrecedentOptionEntry must be 8-byte aligned.");
+
+struct alignas(8) CompiledEnvelopePrecedent {
+    std::string docket_id{};
+    std::string conflict_key{};
+    std::string reason_code{};
+    std::string semantic_diff_summary{};
+    std::string chosen_resolution{};
+    std::string precedent_rule_cid{};
+    std::vector<PrecedentOptionEntry> options{};
+    uint64_t total_voting_weight_bp{0ULL};
+    uint64_t participating_reputation_bp{0ULL};
+    uint64_t required_safety_reputation_bp{0ULL};
+    uint32_t member_count_ns{0U};
+    bool ratified{false};
+    bool safety_floor_met{true};
+    [[maybe_unused]] uint8_t pad_0_[2]{0U};
+};
+static_assert(alignof(CompiledEnvelopePrecedent) == 8,
+              "CompiledEnvelopePrecedent must be 8-byte aligned.");
+
+class EnvelopePrecedentCompiler {
+public:
+    [[nodiscard]] static CompiledEnvelopePrecedent FormatContentionDocket(
+        std::string_view docket_id,
+        std::string_view conflict_key,
+        std::string_view holder_child_node_id,
+        int64_t emitted_acoustic_cb,
+        int64_t ceiling_cb) {
+        CompiledEnvelopePrecedent out{};
+        out.docket_id = std::string(docket_id);
+        out.conflict_key = std::string(conflict_key);
+        out.reason_code = "ENVELOPE_LEASE_CONTENTION";
+        out.semantic_diff_summary =
+            "Child node " + std::string(holder_child_node_id) + " requested " +
+            std::to_string(emitted_acoustic_cb) + " cB exceeding partition ceiling " +
+            std::to_string(ceiling_cb) + " cB.";
+        out.options.push_back(PrecedentOptionEntry{
+            "QUEUE_UNTIL_QUIET_TTL_EXPIRES",
+            "Queue request until active Studio Quiet Lease TTL expires"
+        });
+        out.options.push_back(PrecedentOptionEntry{
+            "CLOSE_GARAGE_BAFFLE_350_CB",
+            "Attest & close -350 cB acoustic baffle (<= quiet partition ceiling)"
+        });
+        out.options.push_back(PrecedentOptionEntry{
+            "SUBSTITUTE_QUIET_HAND_TOOL_360_CB",
+            "Substitute 360 cB quiet hand tool workflow"
+        });
+        return out;
+    }
+
+    [[nodiscard]] static CompiledEnvelopePrecedent FormatUnmappedConflictDocket(
+        std::string_view docket_id,
+        std::string_view conflict_key,
+        std::string_view summary) {
+        CompiledEnvelopePrecedent out{};
+        out.docket_id = std::string(docket_id);
+        out.conflict_key = std::string(conflict_key);
+        out.reason_code = "UNMAPPED_POLICY_CONFLICT";
+        out.semantic_diff_summary = std::string(summary);
+        out.options.push_back(PrecedentOptionEntry{
+            "REQUIRE_DUAL_SENSOR_AND_120M_COMPENSATION",
+            "Require dual-sensor corroboration + 120-min compensation precedent"
+        });
+        out.options.push_back(PrecedentOptionEntry{
+            "COORDINATED_COURTYARD_WINDOW_ROTATION",
+            "Compile scheduled staggered window rotation into Layer 4 guard table"
+        });
+        return out;
+    }
+
+    [[nodiscard]] static bool EvaluateAndCompilePrecedent(
+        CompiledEnvelopePrecedent& docket,
+        std::string_view resolution_code,
+        const std::vector<uint32_t>& member_reputations_bp,
+        const std::vector<bool>& yes_votes,
+        uint64_t min_safety_reputation_bp = 0ULL) {
+        if (resolution_code.empty() ||
+            member_reputations_bp.empty() ||
+            member_reputations_bp.size() != yes_votes.size()) {
+            return false;
+        }
+        uint64_t total_w = 0ULL;
+        uint64_t yes_w = 0ULL;
+        uint64_t yes_rep = 0ULL;
+        for (size_t i = 0U; i < member_reputations_bp.size(); ++i) {
+            const uint64_t rep = static_cast<uint64_t>(member_reputations_bp[i]);
+            const uint64_t w = 10'000ULL + rep; // Unified 1 + R_i(t)
+            total_w += w;
+            if (yes_votes[i]) {
+                yes_w += w;
+                yes_rep += rep;
+            }
+        }
+        docket.member_count_ns = static_cast<uint32_t>(member_reputations_bp.size());
+        docket.total_voting_weight_bp = total_w;
+        docket.participating_reputation_bp = yes_rep;
+        docket.required_safety_reputation_bp = min_safety_reputation_bp;
+        docket.safety_floor_met = (yes_rep >= min_safety_reputation_bp);
+
+        const bool quorum_passed = (total_w > 0ULL) && ((yes_w * 2ULL) > total_w);
+        if (!quorum_passed || !docket.safety_floor_met) {
+            docket.ratified = false;
+            return false;
+        }
+
+        docket.chosen_resolution = std::string(resolution_code);
+        docket.ratified = true;
+
+        crypto::Sha256 hasher;
+        static constexpr uint8_t DOMAIN_TAG[19] = {
+            'C', 'O', 'L', '-', 'P', 'R', 'E', 'C', 'E', 'D', 'E', 'N', 'T', '-', 'V', '5', '.', '0', '\0'
+        };
+        hasher.Update(DOMAIN_TAG, sizeof(DOMAIN_TAG));
+        RicardianTreaty::FeedLengthPrefixedField(hasher, docket.docket_id);
+        RicardianTreaty::FeedLengthPrefixedField(hasher, docket.conflict_key);
+        RicardianTreaty::FeedLengthPrefixedField(hasher, docket.chosen_resolution);
+        docket.precedent_rule_cid = "cid:sha256:" + crypto::Sha256::DigestToHex(hasher.Final());
+        return true;
+    }
+};
+
 } // namespace oasis::commons

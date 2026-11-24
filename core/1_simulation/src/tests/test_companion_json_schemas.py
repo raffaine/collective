@@ -378,7 +378,130 @@ def test_multi_lens_contracts_and_hygiene():
         assert sym in companion_l6_js, f"Missing {sym} in companion_l6.js"
     print("Validated Multi-Lens Pantry, Workshop & Bakery contracts and zero-bar/zero-DID hygiene.")
 
+
+def test_envelope_hypervisor_contract_and_hygiene():
+    import os
+    repo_root = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../../.."))
+    doc_path = os.path.join(repo_root, "docs/COMPANION_APP_ARCHITECTURE.md")
+    with open(doc_path, "r", encoding="utf-8") as f:
+        doc_text = f.read()
+    blocks = re.findall(r"```json\s*(.*?)\s*```", doc_text, re.DOTALL)
+    env_schema = None
+    for b in blocks:
+        obj = json.loads(b)
+        if isinstance(obj, dict) and obj.get("title") == "LensEnvelopeHypervisorState":
+            env_schema = obj
+            break
+    assert env_schema is not None, "Missing LensEnvelopeHypervisorState schema in docs/COMPANION_APP_ARCHITECTURE.md"
+
+    sample_envelope = {
+        "layer": 6,
+        "lens": "envelope",
+        "domain": "enveloping_partition_lease",
+        "endpoint": "/api/l6/v1/envelope",
+        "read_only": False,
+        "qudt_si_core": True,
+        "si_exergy_unit": "1e12_uj_per_mj",
+        "u_turn_path": "Human -> L6 -> L5 -> L4 -> [upward-yield] -> L5 -> L6 -> L7",
+        "pending_yield_count": 0,
+        "submitted_intents_total": 1,
+        "total_exergy_accounted_uj": 0,
+        "lens_id": "lens:envelope.hypervisor.v1",
+        "timestamp_hlc_ms": 1795364100000,
+        "envelope_sim_s": 3600,
+        "envelope_node_id": "node-00:lot402-envelope",
+        "parent_envelope_id": "envelope:oak-cul-de-sac-street",
+        "watershed_envelope_id": "envelope:cascadia-watershed",
+        "scale_tier": "HOUSE_ENVELOPE",
+        "breaker_cap_mw": 9600000,
+        "current_draw_mw": 3200000,
+        "acoustic_ceiling_cb": 420,
+        "garage_baffle_closed": True,
+        "baffle_attenuation_cb": 350,
+        "fast_path_hazard_active": True,
+        "fast_path_hazard_class": 1,
+        "fast_path_latency_ms": 18,
+        "preemption_receipt_count": 1,
+        "compiled_precedent_count": 1,
+        "f_eco_watershed_bp": 8400,
+        "pillar2_interlock_ok": True,
+        "active_leases": [
+            {
+                "lease_id": "lease-wetvac-tier0",
+                "holder_child_node_id": "node-02:wetvac_pump",
+                "priority_tier": 0,
+                "allocated_power_mw": 1200000,
+                "emitted_acoustic_cb": 820,
+                "effective_acoustic_cb": 820,
+                "expires_sim_s": 7200,
+                "preempted_by_hazard": False,
+            },
+            {
+                "lease_id": "lease-studio-focus",
+                "holder_child_node_id": "node-01:studio",
+                "priority_tier": 2,
+                "allocated_power_mw": 450000,
+                "emitted_acoustic_cb": 360,
+                "effective_acoustic_cb": 360,
+                "expires_sim_s": 10800,
+                "preempted_by_hazard": True,
+            },
+        ],
+        "slow_path_precedent_dockets": [
+            {
+                "docket_id": "docket-baffle-01",
+                "reason_code": "ENVELOPE_LEASE_CONTENTION",
+                "semantic_diff_summary": "Room 104 Quiet Lease (42.0 dBA) collided with 75.0 dBA planer; baffle mitigation reduces to 40.0 dBA",
+                "total_voting_weight_bp": 25000,
+                "member_count_ns": 2,
+                "ratified": True,
+                "chosen_resolution": "CLOSE_GARAGE_BAFFLE",
+                "precedent_rule_cid": "cid:sha256:abcdef0123456789",
+            }
+        ],
+    }
+
+    for key in env_schema.get("required", []):
+        assert key in sample_envelope, f"LensEnvelopeHypervisorState missing required key {key}"
+    try:
+        import jsonschema
+        jsonschema.Draft202012Validator(env_schema).validate(sample_envelope)
+    except ImportError:
+        pass
+
+    daemon_client_js = open(os.path.join(repo_root, "core/1_simulation/src/web/js/daemon_client.js"), encoding="utf-8").read()
+    companion_l6_js = open(os.path.join(repo_root, "core/1_simulation/src/web/js/companion_l6.js"), encoding="utf-8").read()
+    for sym in (
+        "fetchEnvelope",
+        "/api/l6/v1/envelope",
+        "envelope_request_lease",
+        "envelope_set_baffle",
+        "envelope_step_ttl",
+        "envelope_trigger_hazard_preemption",
+        "envelope_escalate_conflict",
+        "envelope_ratify_precedent",
+        "envelope_verify_fractal_caps",
+        "envelope_check_pillar2_interlock",
+    ):
+        assert sym in daemon_client_js, f"Missing {sym} in daemon_client.js"
+
+    for sym in (
+        "l6-envelope-lens-container",
+        "_renderEnvelopeLens",
+        "formatNoiseCentiBelToDba",
+        "82.0 dBA",
+        "42.0 dBA",
+    ):
+        assert sym in companion_l6_js, f"Missing {sym} in companion_l6.js"
+
+    assert "8200" not in companion_l6_js.split("_renderEnvelopeLens", 1)[1], "Typo 8200 cB must never appear in Envelope Lens UI"
+    assert "<progress" not in companion_l6_js, "Zero-bar invariant violated: <progress found in companion_l6.js"
+    assert "claimant_did" not in daemon_client_js and "claimant_did" not in companion_l6_js
+    assert "escrow_mj" not in daemon_client_js and "escrow_mj" not in companion_l6_js
+    print("Validated LensEnvelopeHypervisorState contract, 1 cB = 0.1 dBA telemetry, and zero-bar/zero-DID hygiene.")
+
 if __name__ == "__main__":
     test_json_blocks()
     test_franchise_blueprint_bundles()
     test_multi_lens_contracts_and_hygiene()
+    test_envelope_hypervisor_contract_and_hygiene()

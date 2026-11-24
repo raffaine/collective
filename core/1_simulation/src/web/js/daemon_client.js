@@ -46,6 +46,7 @@
     latestPantry: null,
     latestWorkshop: null,
     latestBakery: null,
+    latestEnvelope: null,
     lastError: null,
     lastAppliedActuators: {
       irrigation_valve_open: null,
@@ -389,6 +390,12 @@
           this.latestWorkshop = data;
         } else if (normalizedLens === 'bakery' && data.thermal_safety) {
           this.latestBakery = data;
+        } else if (normalizedLens === 'envelope') {
+          if (data.envelope && typeof data.envelope === 'object') {
+            this.latestEnvelope = data.envelope;
+          } else if (data.active_leases || data.envelope_node_id) {
+            this.latestEnvelope = data;
+          }
         }
         this._setOnlineState(true, null);
         this._notifySubscribers();
@@ -463,6 +470,55 @@
       return await this.postLensAction('bakery', 'bakery_ingest_appetite_lease', leaseSpec || {});
     },
 
+    async fetchEnvelope() {
+      const data = await this._fetchJson('/api/l6/v1/envelope', { method: 'GET' });
+      if (data && typeof data === 'object') {
+        this.latestEnvelope = data;
+      }
+      return data;
+    },
+
+    async requestEnvelopeLease(leaseSpec) {
+      return await this.postLensAction('envelope', 'envelope_request_lease', leaseSpec || {});
+    },
+
+    async setEnvelopeBaffle(closed) {
+      return await this.postLensAction('envelope', 'envelope_set_baffle', {
+        closed: Boolean(closed)
+      });
+    },
+
+    async stepEnvelopeTtl(deltaSimS) {
+      return await this.postLensAction('envelope', 'envelope_step_ttl', {
+        delta_sim_s: Number(deltaSimS || 1800)
+      });
+    },
+
+    async triggerEnvelopeHazardPreemption(hazardSpec) {
+      return await this.postLensAction('envelope', 'envelope_trigger_hazard_preemption', hazardSpec || {});
+    },
+
+    async escalateEnvelopeConflict(holderChildNodeId, conflictKey, summary) {
+      return await this.postLensAction('envelope', 'envelope_escalate_conflict', {
+        holder_child_node_id: String(holderChildNodeId || 'node-02:maker'),
+        conflict_key: String(conflictKey || 'conflict:acoustic'),
+        semantic_diff_summary: String(summary || ''),
+        summary: String(summary || '')
+      });
+    },
+
+    async ratifyEnvelopePrecedent(ratifySpec) {
+      return await this.postLensAction('envelope', 'envelope_ratify_precedent', ratifySpec || {});
+    },
+
+    async verifyEnvelopeFractalCaps(capsSpec) {
+      return await this.postLensAction('envelope', 'envelope_verify_fractal_caps', capsSpec || {});
+    },
+
+    async checkEnvelopePillar2Interlock(interlockSpec) {
+      return await this.postLensAction('envelope', 'envelope_check_pillar2_interlock', interlockSpec || {});
+    },
+
     async instantiateFranchiseTurnkey(blueprintId, nodeId = 'node-00:lot402') {
       const snap = await this.sendCommand('franchise_instantiate_turnkey', {
         blueprint_id: String(blueprintId || ''),
@@ -515,7 +571,8 @@
           this.fetchFranchises(),
           this.fetchPantry(),
           this.fetchWorkshop(),
-          this.fetchBakery()
+          this.fetchBakery(),
+          this.fetchEnvelope()
         ]);
         this._ingestSnapshot(snap, false);
         return snap;

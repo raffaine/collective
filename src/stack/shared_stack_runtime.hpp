@@ -626,6 +626,66 @@ static_assert(alignof(L6BakeryCycleState) == 8, "L6BakeryCycleState must be 8-by
     return result;
 }
 
+struct alignas(8) L6BoundaryTelemetrySummary {
+    uint64_t timestamp_ns{0ULL};
+    uint64_t envelope_node_hash{0x4C4F54343032ULL};
+    int64_t  boundary_acoustic_cb{420LL};
+    int64_t  instant_power_mw{1'000'000LL};
+    int64_t  exhaust_delta_mk{1'200LL};
+    int64_t  particulate_ug_per_m3{12LL};
+    uint32_t sensor_device_id{40201U};
+    uint16_t active_hazard_class{0U};
+    uint8_t  hardware_fleet_tier{2U};
+    uint8_t  quality_flags{oasis::uhai::QUALITY_HARDWARE_ROOT};
+};
+static_assert(sizeof(L6BoundaryTelemetrySummary) == 56 && alignof(L6BoundaryTelemetrySummary) == 8,
+              "L6BoundaryTelemetrySummary must be 56B 8-byte aligned.");
+
+[[nodiscard]] inline std::array<int64_t, 6> ParseBoundingBoxMmJson(std::string_view args) noexcept {
+    std::array<int64_t, 6> out{0LL, 0LL, 0LL, 0LL, 0LL, 0LL};
+    size_t pos = args.find("\"bounding_box_mm\"");
+    if (pos == std::string_view::npos) {
+        pos = args.find("\"bbox_mm\"");
+    }
+    if (pos == std::string_view::npos) {
+        return out;
+    }
+    const size_t open_b = args.find('[', pos);
+    const size_t close_b = (open_b != std::string_view::npos) ? args.find(']', open_b) : std::string_view::npos;
+    if (open_b == std::string_view::npos || close_b == std::string_view::npos) {
+        return out;
+    }
+    std::string_view slice = args.substr(open_b + 1U, close_b - open_b - 1U);
+    size_t idx = 0U;
+    size_t i = 0U;
+    while (i < slice.size() && idx < 6U) {
+        while (i < slice.size() && (std::isspace(static_cast<unsigned char>(slice[i])) || slice[i] == ',')) {
+            ++i;
+        }
+        if (i >= slice.size()) {
+            break;
+        }
+        bool neg = false;
+        if (slice[i] == '-') {
+            neg = true;
+            ++i;
+        }
+        int64_t val = 0LL;
+        bool has_digit = false;
+        while (i < slice.size() && slice[i] >= '0' && slice[i] <= '9') {
+            has_digit = true;
+            val = val * 10LL + static_cast<int64_t>(slice[i] - '0');
+            ++i;
+        }
+        if (has_digit) {
+            out[idx++] = neg ? -val : val;
+        } else {
+            ++i;
+        }
+    }
+    return out;
+}
+
 [[nodiscard]] inline std::string FormatSimDurationCompact(uint64_t sim_s) {
     if (sim_s == 0ULL) {
         return "due now";
@@ -1339,6 +1399,7 @@ public:
         InitializeScenarioZeroSoftwareIdentity();
         InitializeFranchiseRegistry();
         InitializeMultiLensCommons();
+        InitializeEnvelopingHypervisor();
         EvaluateBpmnTokensAndDependencies();
         RefreshL4AutomationModalities();
         RefreshClusterNodeSummaries();
@@ -4327,6 +4388,267 @@ public:
             return SerializeBakeryLensJson(0U, 0U, true, resolved_action, "ZK_APPETITE_LEASE_INGESTED");
         }
 
+        // --------------------------------------------------------------------
+        // Sprint 27 (EPIC-14 / SS-EP11-002..003 / SS-EP14-001):
+        // Enveloping Node Hypervisor & Two-Speed Jurisprudence Actions
+        // --------------------------------------------------------------------
+
+        if (resolved_action == "envelope_request_lease") {
+            std::string holder = json_util::ExtractString(args, "holder_child_node_id");
+            if (holder.empty()) {
+                holder = json_util::ExtractString(args, "child_node_id", "node-02:garage-fab");
+            }
+            const uint8_t priority_tier = static_cast<uint8_t>(
+                json_util::ExtractUint64(args, "priority_tier", 2ULL));
+            const int64_t alloc_power_mw = json_util::HasKey(args, "allocated_power_mw")
+                ? json_util::ExtractInt64(args, "allocated_power_mw", 1'500'000LL)
+                : json_util::ExtractInt64(args, "requested_power_mw", 1'500'000LL);
+            const int64_t acoustic_cb = json_util::ExtractInt64(args, "emitted_acoustic_cb", 500LL);
+            const int64_t thermal_mk = json_util::ExtractInt64(args, "thermal_delta_mk", 1'500LL);
+            int64_t ttl_s = json_util::ExtractInt64(args, "ttl_sim_s", 0LL);
+            if (ttl_s <= 0LL && json_util::HasKey(args, "ttl_ms")) {
+                ttl_s = std::max<int64_t>(1LL, json_util::ExtractInt64(args, "ttl_ms", 7'200'000LL) / 1000LL);
+            }
+            const bool quiet_focus = json_util::ExtractBool(args, "quiet_focus_lease", false);
+            const std::array<int64_t, 6> bbox = ParseBoundingBoxMmJson(args);
+            const std::string conflict_key = json_util::ExtractString(
+                args, "conflict_key", holder + "|ACOUSTIC_CEILING");
+
+            const auto guard_match = envelope_precedents_.EvaluateGuard(conflict_key, true);
+            const auto decision = envelope_hypervisor_.RequestBoundaryLease(
+                holder,
+                priority_tier,
+                alloc_power_mw,
+                acoustic_cb,
+                thermal_mk,
+                ttl_s,
+                quiet_focus,
+                bbox,
+                guard_match.resolved_without_ballot);
+
+            if (!decision.accepted) {
+                if (!decision.coalesced_duplicate) {
+                    const std::string docket_id = "docket:" + conflict_key + ":" + std::to_string(envelope_dockets_.size() + 1U);
+                    envelope_dockets_.push_back(
+                        oasis::commons::EnvelopePrecedentCompiler::FormatContentionDocket(
+                            docket_id, conflict_key, holder, acoustic_cb, decision.active_ceiling_cb));
+                    oasis::uhai::UpwardYieldPacket yp{};
+                    yp.yield_id = 910'001ULL + sz_pending_yields_.size();
+                    yp.workflow_token_id = current_tick_;
+                    yp.timestamp_hlc = envelope_hlc_ms_ * 1'000'000ULL;
+                    yp.reason = decision.yield_reason;
+                    std::strncpy(yp.task_gate_id, docket_id.c_str(), sizeof(yp.task_gate_id) - 1U);
+                    const auto cid = oasis::uhai::MakeAnonymousLeaseCid("cid:anon:envelope:" + holder);
+                    std::memcpy(yp.anonymous_lease_cid, cid.data(), cid.size());
+                    yp.saved_exergy_uj = 0LL;
+                    sz_pending_yields_.push_back(yp);
+                }
+                last_command_status_ = decision.reason;
+                return SerializeEnvelopeLensJson(0U, 0U, false, resolved_action, decision.reason);
+            }
+
+            envelope_boundary_summary_.boundary_acoustic_cb =
+                std::max(envelope_boundary_summary_.boundary_acoustic_cb, decision.effective_acoustic_cb);
+            envelope_boundary_summary_.instant_power_mw = decision.total_house_draw_mw;
+            last_command_status_ = "OK";
+            return SerializeEnvelopeLensJson(0U, 0U, true, resolved_action, decision.reason);
+        }
+
+        if (resolved_action == "envelope_set_baffle") {
+            const bool closed = json_util::ExtractBool(
+                args, "closed", !envelope_hypervisor_.IsGarageBaffleClosed());
+            envelope_hypervisor_.SetGarageBaffleClosed(closed);
+            last_command_status_ = "OK";
+            return SerializeEnvelopeLensJson(
+                0U, 0U, true, resolved_action,
+                closed ? "GARAGE_BAFFLE_CLOSED" : "GARAGE_BAFFLE_OPEN");
+        }
+
+        if (resolved_action == "envelope_step_ttl") {
+            const int64_t delta_s = json_util::HasKey(args, "delta_sim_s")
+                ? json_util::ExtractInt64(args, "delta_sim_s", 600LL)
+                : std::max<int64_t>(0LL, json_util::ExtractInt64(args, "delta_ms", 600'000LL) / 1000LL);
+            (void)envelope_hypervisor_.ReapExpiredLeases(delta_s);
+            if (delta_s > 0LL) {
+                envelope_hlc_ms_ += static_cast<uint64_t>(delta_s) * 1000ULL;
+            }
+            envelope_boundary_summary_.instant_power_mw = envelope_hypervisor_.CurrentHousePowerDrawMw();
+            if (!envelope_hypervisor_.IsFastPathHazardActive()) {
+                envelope_boundary_summary_.active_hazard_class = 0U;
+                envelope_fast_path_hazard_class_ = 0U;
+            }
+            last_command_status_ = "OK";
+            return SerializeEnvelopeLensJson(0U, 0U, true, resolved_action, "ENVELOPE_TTL_STEPPED");
+        }
+
+        if (resolved_action == "envelope_trigger_hazard_preemption") {
+            const uint16_t hazard_class = static_cast<uint16_t>(
+                json_util::ExtractUint64(args, "hazard_class", 1ULL));
+            const uint16_t prio_tier = static_cast<uint16_t>(
+                json_util::ExtractUint64(args, "priority_tier", 950ULL));
+            const int64_t acoustic_cb = json_util::HasKey(args, "acoustic_cb")
+                ? json_util::ExtractInt64(args, "acoustic_cb", 820LL)
+                : json_util::ExtractInt64(args, "measured_acoustic_cb", 820LL);
+            const int64_t power_mw = json_util::ExtractInt64(args, "power_mw", 1'800'000LL);
+            const uint8_t qflag = static_cast<uint8_t>(
+                json_util::ExtractUint64(args, "quality_flags", oasis::uhai::QUALITY_HARDWARE_ROOT));
+
+            oasis::airgap::EnvelopingPartitionTelemetryFrameV50 frame{};
+            frame.timestamp_ns = envelope_hlc_ms_ * 1'000'000ULL;
+            frame.envelope_node_hash = 0x4C4F54343032ULL;
+            frame.boundary_acoustic_cb = acoustic_cb;
+            frame.instant_power_mw = power_mw;
+            frame.exhaust_delta_mk = 1'500LL;
+            frame.particulate_ug_per_m3 = 20LL;
+            frame.sensor_device_id = 40201U;
+            frame.active_hazard_class = hazard_class;
+            frame.hardware_fleet_tier = 2U;
+            frame.quality_flags = qflag;
+
+            oasis::daemons::storaged::PreemptionReceiptRecordV50 receipt{};
+            const auto res = oasis::daemons::execd::EvaluateFastPathHazardPreemption(
+                frame, prio_tier, 14LL, 0xA402ULL, 1U, &receipt);
+            if (!res.accepted) {
+                last_command_status_ = res.reason;
+                return SerializeEnvelopeLensJson(0U, 0U, false, resolved_action, res.reason);
+            }
+
+            const size_t preempted = envelope_hypervisor_.ApplyFastPathPreemption(acoustic_cb, power_mw);
+            receipt.preempted_count = static_cast<uint8_t>(std::min<size_t>(255U, preempted));
+            (void)storaged_engine_.RecordPreemptionReceipt(receipt);
+            envelope_fast_path_hazard_class_ = hazard_class;
+            envelope_fast_path_latency_ms_ = res.observed_latency_ms;
+            envelope_boundary_summary_.boundary_acoustic_cb = acoustic_cb;
+            envelope_boundary_summary_.instant_power_mw = envelope_hypervisor_.CurrentHousePowerDrawMw();
+            envelope_boundary_summary_.active_hazard_class = hazard_class;
+            envelope_boundary_summary_.quality_flags = qflag;
+            last_command_status_ = "OK";
+            return SerializeEnvelopeLensJson(0U, 0U, true, resolved_action, res.reason);
+        }
+
+        if (resolved_action == "envelope_escalate_conflict") {
+            std::string holder = json_util::ExtractString(args, "holder_child_node_id");
+            if (holder.empty()) {
+                holder = json_util::ExtractString(args, "child_node_id", "node-02:garage-fab");
+            }
+            const std::string conflict_key = json_util::ExtractString(
+                args, "conflict_key", "unmapped:" + holder);
+            std::string summary = json_util::ExtractString(args, "semantic_diff_summary");
+            if (summary.empty()) {
+                summary = json_util::ExtractString(
+                    args, "summary", "Unmapped courtyard contention escalated to Slow-Path docket");
+            }
+            const bool first_emit = envelope_hypervisor_.RegisterOrCoalesceYield(conflict_key);
+            if (first_emit) {
+                const std::string did = "docket:" + conflict_key + ":" + std::to_string(envelope_dockets_.size() + 1U);
+                envelope_dockets_.push_back(
+                    oasis::commons::EnvelopePrecedentCompiler::FormatUnmappedConflictDocket(
+                        did, conflict_key, summary));
+            }
+            last_command_status_ = "OK";
+            return SerializeEnvelopeLensJson(
+                0U, 0U, true, resolved_action,
+                first_emit ? "SLOW_PATH_DOCKET_OPENED" : "SLOW_PATH_DOCKET_COALESCED");
+        }
+
+        if (resolved_action == "envelope_ratify_precedent") {
+            const std::string docket_id = json_util::ExtractString(
+                args, "docket_id", "docket:courtyard-01");
+            std::string res_code = json_util::ExtractString(args, "chosen_resolution");
+            if (res_code.empty()) {
+                res_code = json_util::ExtractString(
+                    args, "resolution_code", "REQUIRE_DUAL_SENSOR_AND_120M_COMPENSATION");
+            }
+            const bool safety_critical = json_util::ExtractBool(args, "safety_critical", false);
+            const uint64_t safety_floor_bp = json_util::HasKey(args, "safety_min_reputation_bp")
+                ? json_util::ExtractUint64(args, "safety_min_reputation_bp", 0ULL)
+                : (safety_critical ? envelope_hypervisor_.pillar3_voice.safety_min_reputation_bp : 0ULL);
+            const uint64_t total_rep_bp = json_util::ExtractUint64(args, "total_reputation_bp", 6'000ULL);
+            const uint32_t member_count = static_cast<uint32_t>(
+                std::max<uint64_t>(1ULL, json_util::ExtractUint64(args, "member_count_ns", 3ULL)));
+
+            oasis::commons::CompiledEnvelopePrecedent* target_docket = nullptr;
+            for (auto& d : envelope_dockets_) {
+                if (d.docket_id == docket_id || d.conflict_key == docket_id) {
+                    target_docket = &d;
+                    break;
+                }
+            }
+            if (!target_docket) {
+                last_command_status_ = "ENVELOPE_DOCKET_NOT_FOUND";
+                return SerializeEnvelopeLensJson(0U, 0U, false, resolved_action, last_command_status_);
+            }
+
+            std::vector<uint32_t> reps(member_count, static_cast<uint32_t>(total_rep_bp / member_count));
+            reps.back() += static_cast<uint32_t>(total_rep_bp % member_count);
+            std::vector<bool> yes(member_count, true);
+            const bool compiled_ok = oasis::commons::EnvelopePrecedentCompiler::EvaluateAndCompilePrecedent(
+                *target_docket, res_code, reps, yes, safety_floor_bp);
+            if (!compiled_ok) {
+                last_command_status_ = "SAFETY_CALIBRATION_QUORUM_FAILED";
+                return SerializeEnvelopeLensJson(0U, 0U, false, resolved_action, last_command_status_);
+            }
+
+            oasis::daemons::execd::CompiledPrecedentRuleV50 rule{};
+            rule.conflict_key = target_docket->conflict_key;
+            rule.precedent_rule_cid = target_docket->precedent_rule_cid;
+            rule.resolution_code = res_code;
+            rule.requires_dual_sensor_corroboration = true;
+            rule.auto_resolve_without_ballot = true;
+            (void)envelope_precedents_.InstallPrecedent(rule);
+            envelope_hypervisor_.ClearCoalescedYield(target_docket->conflict_key);
+
+            last_command_status_ = "OK";
+            return SerializeEnvelopeLensJson(0U, 0U, true, resolved_action, "SLOW_PATH_PRECEDENT_COMPILED");
+        }
+
+        if (resolved_action == "envelope_verify_fractal_caps") {
+            const int64_t house_draw_mw = json_util::ExtractInt64(
+                args, "house_draw_mw", envelope_hypervisor_.CurrentHousePowerDrawMw());
+            const int64_t house_acoustic_cb = json_util::ExtractInt64(
+                args, "house_acoustic_cb", envelope_boundary_summary_.boundary_acoustic_cb);
+            const int64_t street_draw_mw = json_util::ExtractInt64(
+                args, "street_draw_mw", envelope_hypervisor_.StreetExternalDrawMw() + house_draw_mw);
+            const int64_t street_night_cb = json_util::HasKey(args, "street_night_cb")
+                ? json_util::ExtractInt64(args, "street_night_cb", 380LL)
+                : json_util::ExtractInt64(args, "street_acoustic_cb", 380LL);
+            const int64_t f_eco_bp = json_util::HasKey(args, "watershed_f_eco_bp")
+                ? json_util::ExtractInt64(args, "watershed_f_eco_bp", envelope_f_eco_watershed_bp_)
+                : json_util::ExtractInt64(args, "f_eco_bp", envelope_f_eco_watershed_bp_);
+
+            envelope_f_eco_watershed_bp_ = f_eco_bp;
+            envelope_hypervisor_.SetWatershedFEcoBp(f_eco_bp);
+            const bool caps_ok = envelope_hypervisor_.VerifyFractalHierarchyCaps(
+                house_draw_mw, house_acoustic_cb, street_draw_mw, street_night_cb, f_eco_bp);
+            if (!caps_ok) {
+                last_command_status_ = "FRACTAL_ENVELOPE_CAP_VIOLATION";
+                return SerializeEnvelopeLensJson(0U, 0U, false, resolved_action, last_command_status_);
+            }
+            last_command_status_ = "OK";
+            return SerializeEnvelopeLensJson(0U, 0U, true, resolved_action, "FRACTAL_ENVELOPE_CAPS_VERIFIED");
+        }
+
+        if (resolved_action == "envelope_check_pillar2_interlock") {
+            std::string worker_id = json_util::ExtractString(args, "worker_id");
+            if (worker_id.empty()) {
+                worker_id = json_util::ExtractString(args, "steward_id", "steward:apprentice-01");
+            }
+            const uint32_t worker_rep = static_cast<uint32_t>(json_util::HasKey(args, "worker_reputation_bp")
+                ? json_util::ExtractUint64(args, "worker_reputation_bp", 0ULL)
+                : json_util::ExtractUint64(args, "reputation_bp", 0ULL));
+            const uint8_t task_tier = static_cast<uint8_t>(json_util::HasKey(args, "task_tier")
+                ? json_util::ExtractUint64(args, "task_tier", 1ULL)
+                : json_util::ExtractUint64(args, "tier_level", 1ULL));
+            const bool mentor_cosigned = json_util::ExtractBool(args, "mentor_cosigned", false);
+
+            const auto res = envelope_hypervisor_.pillar2_capabilities.EvaluateDualKeyInterlock(
+                worker_id, worker_rep, task_tier, mentor_cosigned);
+            envelope_pillar2_ok_ = res.authorized;
+            envelope_last_pillar2_reason_ = res.reason;
+            last_command_status_ = res.authorized ? "OK" : res.reason;
+            return SerializeEnvelopeLensJson(0U, 0U, res.authorized, resolved_action, res.reason);
+        }
+
         if (resolved_action == "reset_homestead_cluster" ||
             resolved_action == "reset_solo_new_player_start" ||
             resolved_action == "RESET_SOLO_NEW_PLAYER_START" ||
@@ -5115,6 +5437,217 @@ public:
         return oss.str();
     }
 
+    [[nodiscard]] std::string SerializeEnvelopeLensJson(
+        size_t pending_yield_count = 0U,
+        size_t submitted_intents_total = 0U,
+        std::optional<bool> action_ok = std::nullopt,
+        std::string_view action_name = "",
+        std::string_view reason = "") const {
+        const auto& active_leases_map = envelope_hypervisor_.ActiveLeases();
+        const int64_t current_draw_mw = envelope_hypervisor_.CurrentHousePowerDrawMw();
+        const int64_t ceiling_cb = envelope_hypervisor_.ActiveAcousticCeilingCb();
+        const auto receipts = storaged_engine_.AllPreemptionReceipts();
+        const auto& compiled_rules = envelope_precedents_.AllRules();
+        const int64_t street_total_mw =
+            envelope_hypervisor_.StreetExternalDrawMw() + current_draw_mw;
+        const bool house_ok =
+            current_draw_mw <= envelope_hypervisor_.pillar1_surface.house_breaker_cap_mw &&
+            envelope_boundary_summary_.boundary_acoustic_cb <= ceiling_cb;
+        const bool street_ok =
+            street_total_mw <= envelope_hypervisor_.pillar1_surface.street_feeder_cap_mw;
+        const bool watershed_ok =
+            envelope_f_eco_watershed_bp_ >=
+            envelope_hypervisor_.pillar1_surface.watershed_f_eco_floor_bp;
+
+        std::ostringstream oss;
+        oss << "{\n";
+        if (action_ok.has_value()) {
+            oss << "  \"ok\": " << (*action_ok ? "true" : "false") << ",\n"
+                << "  \"action\": \"" << json_util::Escape(action_name) << "\",\n"
+                << "  \"transport\": \"" << json_util::Escape(gateway_transport_mode_) << "\",\n"
+                << "  \"reason\": \"" << json_util::Escape(reason) << "\",\n";
+        }
+        oss << "  \"layer\": 6,\n"
+            << "  \"lens\": \"envelope\",\n"
+            << "  \"lens_id\": \"lens:envelope.hypervisor.v1\",\n"
+            << "  \"domain\": \"enveloping_partition_lease\",\n"
+            << "  \"endpoint\": \"/api/l6/v1/envelope\",\n"
+            << "  \"read_only\": false,\n"
+            << "  \"qudt_si_core\": true,\n"
+            << "  \"si_exergy_unit\": \"1e12_uj_per_mj\",\n"
+            << "  \"u_turn_path\": \"Human -> L6 -> L5 -> L4 -> [upward-yield] -> L5 -> L6 -> L7\",\n"
+            << "  \"pending_yield_count\": " << pending_yield_count << ",\n"
+            << "  \"submitted_intents_total\": " << submitted_intents_total << ",\n"
+            << "  \"total_exergy_accounted_uj\": " << ledger_.total_exergy_accounted_uj << ",\n"
+            << "  \"timestamp_hlc_ms\": " << envelope_hlc_ms_ << ",\n"
+            << "  \"envelope_sim_s\": " << envelope_hypervisor_.SimClockSeconds() << ",\n"
+            << "  \"envelope_node_id\": \"node-00:lot402-envelope\",\n"
+            << "  \"parent_envelope_id\": \"envelope:oak-cul-de-sac-street\",\n"
+            << "  \"watershed_envelope_id\": \"envelope:cascadia-watershed\",\n"
+            << "  \"scale_tier\": \"HOUSE_ENVELOPE\",\n"
+            << "  \"breaker_cap_mw\": " << envelope_hypervisor_.pillar1_surface.house_breaker_cap_mw << ",\n"
+            << "  \"current_draw_mw\": " << current_draw_mw << ",\n"
+            << "  \"acoustic_ceiling_cb\": " << ceiling_cb << ",\n"
+            << "  \"garage_baffle_closed\": " << (envelope_hypervisor_.IsGarageBaffleClosed() ? "true" : "false") << ",\n"
+            << "  \"baffle_attenuation_cb\": " << envelope_hypervisor_.pillar1_surface.garage_baffle_attenuation_cb << ",\n"
+            << "  \"fast_path_hazard_active\": " << (envelope_hypervisor_.IsFastPathHazardActive() ? "true" : "false") << ",\n"
+            << "  \"fast_path_hazard_class\": " << envelope_fast_path_hazard_class_ << ",\n"
+            << "  \"fast_path_latency_ms\": " << envelope_fast_path_latency_ms_ << ",\n"
+            << "  \"preemption_receipt_count\": " << receipts.size() << ",\n"
+            << "  \"compiled_precedent_count\": " << compiled_rules.size() << ",\n"
+            << "  \"f_eco_watershed_bp\": " << envelope_f_eco_watershed_bp_ << ",\n"
+            << "  \"pillar2_interlock_ok\": " << (envelope_pillar2_ok_ ? "true" : "false") << ",\n"
+            << "  \"last_pillar2_reason\": \"" << json_util::Escape(envelope_last_pillar2_reason_) << "\",\n"
+            << "  \"active_leases\": [";
+
+        size_t lease_idx = 0U;
+        for (const auto& [lid, rec] : active_leases_map) {
+            (void)lid;
+            oss << (lease_idx == 0U ? "\n" : ",\n")
+                << "    {\n"
+                << "      \"lease_id\": \"" << json_util::Escape(rec.lease_id) << "\",\n"
+                << "      \"holder_child_node_id\": \"" << json_util::Escape(rec.holder_child_node_id) << "\",\n"
+                << "      \"priority_tier\": " << static_cast<uint32_t>(rec.priority_tier) << ",\n"
+                << "      \"allocated_power_mw\": " << rec.allocated_power_mw << ",\n"
+                << "      \"emitted_acoustic_cb\": " << rec.emitted_acoustic_cb << ",\n"
+                << "      \"effective_acoustic_cb\": " << rec.effective_acoustic_cb << ",\n"
+                << "      \"thermal_delta_mk\": " << rec.thermal_delta_mk << ",\n"
+                << "      \"expires_sim_s\": " << rec.expires_sim_s << ",\n"
+                << "      \"ttl_sim_s\": " << rec.ttl_sim_s << ",\n"
+                << "      \"bounding_box_mm\": [" << rec.bounding_box_mm[0] << ", " << rec.bounding_box_mm[1]
+                << ", " << rec.bounding_box_mm[2] << ", " << rec.bounding_box_mm[3] << ", "
+                << rec.bounding_box_mm[4] << ", " << rec.bounding_box_mm[5] << "],\n"
+                << "      \"preempted_by_hazard\": " << (rec.preempted_by_hazard ? "true" : "false") << "\n"
+                << "    }";
+            ++lease_idx;
+        }
+        oss << (active_leases_map.empty() ? "],\n" : "\n  ],\n");
+
+        oss << "  \"slow_path_precedent_dockets\": [";
+        for (size_t i = 0U; i < envelope_dockets_.size(); ++i) {
+            const auto& d = envelope_dockets_[i];
+            oss << (i == 0U ? "\n" : ",\n")
+                << "    {\n"
+                << "      \"docket_id\": \"" << json_util::Escape(d.docket_id) << "\",\n"
+                << "      \"conflict_key\": \"" << json_util::Escape(d.conflict_key) << "\",\n"
+                << "      \"reason_code\": \"" << json_util::Escape(d.reason_code) << "\",\n"
+                << "      \"semantic_diff_summary\": \"" << json_util::Escape(d.semantic_diff_summary) << "\",\n"
+                << "      \"options\": [";
+            for (size_t k = 0U; k < d.options.size(); ++k) {
+                oss << (k == 0U ? "" : ", ")
+                    << "{\"option_id\": \"" << json_util::Escape(d.options[k].option_id)
+                    << "\", \"label\": \"" << json_util::Escape(d.options[k].label) << "\"}";
+            }
+            oss << "],\n"
+                << "      \"total_voting_weight_bp\": " << d.total_voting_weight_bp << ",\n"
+                << "      \"member_count_ns\": " << d.member_count_ns << ",\n"
+                << "      \"safety_min_reputation_bp\": " << d.required_safety_reputation_bp << ",\n"
+                << "      \"ratified\": " << (d.ratified ? "true" : "false") << ",\n"
+                << "      \"chosen_resolution\": \"" << json_util::Escape(d.chosen_resolution) << "\",\n"
+                << "      \"precedent_rule_cid\": \"" << json_util::Escape(d.precedent_rule_cid) << "\"\n"
+                << "    }";
+        }
+        oss << (envelope_dockets_.empty() ? "],\n" : "\n  ],\n");
+
+        oss << "  \"fractal_hierarchy\": [\n"
+            << "    {\n"
+            << "      \"envelope_id\": \"node-00:lot402-envelope\",\n"
+            << "      \"parent_envelope_id\": \"envelope:oak-cul-de-sac-street\",\n"
+            << "      \"scale_tier\": \"HOUSE_ENVELOPE\",\n"
+            << "      \"breaker_cap_mw\": " << envelope_hypervisor_.pillar1_surface.house_breaker_cap_mw << ",\n"
+            << "      \"current_draw_mw\": " << current_draw_mw << ",\n"
+            << "      \"acoustic_ceiling_cb\": " << ceiling_cb << ",\n"
+            << "      \"f_eco_floor_bp\": 8000,\n"
+            << "      \"within_cap\": " << (house_ok ? "true" : "false") << ",\n"
+            << "      \"domain_blind\": true\n"
+            << "    },\n"
+            << "    {\n"
+            << "      \"envelope_id\": \"envelope:oak-cul-de-sac-street\",\n"
+            << "      \"parent_envelope_id\": \"envelope:cascadia-watershed\",\n"
+            << "      \"scale_tier\": \"STREET_ENVELOPE\",\n"
+            << "      \"breaker_cap_mw\": " << envelope_hypervisor_.pillar1_surface.street_feeder_cap_mw << ",\n"
+            << "      \"current_draw_mw\": " << street_total_mw << ",\n"
+            << "      \"acoustic_ceiling_cb\": " << envelope_hypervisor_.pillar1_surface.street_night_curfew_cb << ",\n"
+            << "      \"f_eco_floor_bp\": 8000,\n"
+            << "      \"within_cap\": " << (street_ok ? "true" : "false") << ",\n"
+            << "      \"domain_blind\": true\n"
+            << "    },\n"
+            << "    {\n"
+            << "      \"envelope_id\": \"envelope:cascadia-watershed\",\n"
+            << "      \"parent_envelope_id\": \"urn:collective:bioregion:cascadia\",\n"
+            << "      \"scale_tier\": \"WATERSHED_ENVELOPE\",\n"
+            << "      \"breaker_cap_mw\": 500000000,\n"
+            << "      \"current_draw_mw\": " << street_total_mw << ",\n"
+            << "      \"acoustic_ceiling_cb\": 550,\n"
+            << "      \"f_eco_floor_bp\": " << envelope_hypervisor_.pillar1_surface.watershed_f_eco_floor_bp << ",\n"
+            << "      \"within_cap\": " << (watershed_ok ? "true" : "false") << ",\n"
+            << "      \"domain_blind\": true\n"
+            << "    }\n"
+            << "  ],\n"
+            << "  \"constitutional_pillars\": {\n"
+            << "    \"pillar1_surface_allocation\": {\n"
+            << "      \"default_lease_ttl_sim_s\": " << envelope_hypervisor_.pillar1_surface.default_lease_ttl_sim_s << ",\n"
+            << "      \"priority_order\": [\"F_ECO\", \"B_BASELINE\", \"MUTUAL_AID\", \"DISCRETIONARY\", \"PHI_T_EXPORT\"]\n"
+            << "    },\n"
+            << "    \"pillar2_work_capabilities\": {\n"
+            << "      \"mentor_apprentice_dual_key_required\": true,\n"
+            << "      \"r0_zero_onboarding_safe\": true,\n"
+            << "      \"last_interlock_ok\": " << (envelope_pillar2_ok_ ? "true" : "false") << "\n"
+            << "    },\n"
+            << "    \"pillar3_process_voice\": {\n"
+            << "      \"scoped_strictly_to_ns\": true,\n"
+            << "      \"max_delegation_bp\": " << envelope_hypervisor_.pillar3_voice.max_liquid_delegation_bp << ",\n"
+            << "      \"safety_min_reputation_bp\": " << envelope_hypervisor_.pillar3_voice.safety_min_reputation_bp << "\n"
+            << "    },\n"
+            << "    \"pillar4_jurisprudence\": {\n"
+            << "      \"fast_path_max_latency_ms\": " << envelope_hypervisor_.pillar4_jurisprudence.fast_path_max_latency_ms << ",\n"
+            << "      \"preemption_threshold_tier\": " << envelope_hypervisor_.pillar4_jurisprudence.preemption_priority_threshold << ",\n"
+            << "      \"active_precedent_count\": " << compiled_rules.size() << "\n"
+            << "    }\n"
+            << "  },\n"
+            << "  \"preemption_receipts\": [";
+        for (size_t i = 0U; i < receipts.size(); ++i) {
+            const auto& r = receipts[i];
+            oss << (i == 0U ? "\n" : ",\n")
+                << "    {\n"
+                << "      \"receipt_cid_hash\": \"" << FormatHexUint64(r.receipt_cid_hash) << "\",\n"
+                << "      \"hazard_class\": " << r.hazard_class << ",\n"
+                << "      \"priority_tier\": " << r.priority_tier << ",\n"
+                << "      \"preemption_latency_ms\": " << r.preemption_latency_ms << ",\n"
+                << "      \"measured_acoustic_cb\": " << r.measured_acoustic_cb << ",\n"
+                << "      \"preempted_count\": " << static_cast<uint32_t>(r.preempted_count) << "\n"
+                << "    }";
+        }
+        oss << (receipts.empty() ? "],\n" : "\n  ],\n");
+
+        oss << "  \"compiled_precedents\": [";
+        size_t r_idx = 0U;
+        for (const auto& [ck, rule] : compiled_rules) {
+            (void)ck;
+            oss << (r_idx == 0U ? "\n" : ",\n")
+                << "    {\n"
+                << "      \"conflict_key\": \"" << json_util::Escape(rule.conflict_key) << "\",\n"
+                << "      \"resolution_code\": \"" << json_util::Escape(rule.resolution_code) << "\",\n"
+                << "      \"precedent_rule_cid\": \"" << json_util::Escape(rule.precedent_rule_cid) << "\",\n"
+                << "      \"eval_latency_us\": 12\n"
+                << "    }";
+            ++r_idx;
+        }
+        oss << (compiled_rules.empty() ? "],\n" : "\n  ],\n");
+
+        oss << "  \"boundary_telemetry\": {\n"
+            << "    \"boundary_acoustic_cb\": " << envelope_boundary_summary_.boundary_acoustic_cb << ",\n"
+            << "    \"instant_power_mw\": " << envelope_boundary_summary_.instant_power_mw << ",\n"
+            << "    \"exhaust_delta_mk\": " << envelope_boundary_summary_.exhaust_delta_mk << ",\n"
+            << "    \"particulate_ug_per_m3\": " << envelope_boundary_summary_.particulate_ug_per_m3 << ",\n"
+            << "    \"active_hazard_class\": " << envelope_boundary_summary_.active_hazard_class << ",\n"
+            << "    \"hardware_fleet_tier\": " << static_cast<uint32_t>(envelope_boundary_summary_.hardware_fleet_tier) << ",\n"
+            << "    \"quality_flags\": " << static_cast<uint32_t>(envelope_boundary_summary_.quality_flags) << "\n"
+            << "  }\n"
+            << "}\n";
+        return oss.str();
+    }
+
 private:
     void InitializeScenarioZeroSoftwareIdentity() {
         sz_lifecycle_ = oasis::daemons::execd::ZeroSoftwareLifecycleState{};
@@ -5285,6 +5818,48 @@ private:
             "batch.ferment_rye_02", "recipe:experiment_koji_rye", "MONTAGE_15",
             0x02U, 3U, 7200U, 120U, true, false, {0U}
         });
+    }
+
+    void InitializeEnvelopingHypervisor() {
+        envelope_hlc_ms_ = 1'728'750'000'000ULL;
+        envelope_fast_path_hazard_class_ = 0U;
+        envelope_fast_path_latency_ms_ = 0LL;
+        envelope_f_eco_watershed_bp_ = 8'600LL;
+        envelope_pillar2_ok_ = true;
+        envelope_last_pillar2_reason_ = "PILLAR2_TIER0_UNSUPERVISED_AUTHORIZED";
+        envelope_boundary_summary_ = L6BoundaryTelemetrySummary{};
+        envelope_dockets_.clear();
+        envelope_precedents_ = oasis::daemons::execd::PrecedentGuardPredicateTable{};
+        envelope_hypervisor_.Reset(28'800LL);
+
+        // Seed Room 104 / Office Studio holding 420 cB Quiet Focus Lease + Backyard Plot Scope
+        (void)envelope_hypervisor_.RequestBoundaryLease(
+            "node-01:office-coordinator",
+            2U,
+            850'000LL,
+            420LL,
+            1'200LL,
+            7'200LL,
+            true,
+            {0LL, 0LL, 0LL, 4'000LL, 4'000LL, 3'000LL},
+            false);
+        (void)envelope_hypervisor_.RequestBoundaryLease(
+            "node-03:garden-agro",
+            3U,
+            150'000LL,
+            360LL,
+            500LL,
+            7'200LL,
+            false,
+            {20'000LL, 4'000LL, 0LL, 22'000LL, 6'000LL, 2'500LL},
+            false);
+
+        envelope_boundary_summary_.instant_power_mw = envelope_hypervisor_.CurrentHousePowerDrawMw();
+        envelope_dockets_.push_back(
+            oasis::commons::EnvelopePrecedentCompiler::FormatUnmappedConflictDocket(
+                "docket:courtyard-01",
+                "courtyard_shared_power",
+                "Saturday courtyard kiln + carpentry shared feeder policy conflict awaiting Two-Speed ratification."));
     }
 
     void AppendAppCapabilityManifestJson(std::ostringstream& oss, size_t indent) const {
@@ -8308,6 +8883,17 @@ private:
     std::vector<L6BakeryBatchRecord>                                bakery_batches_{};
     uint64_t                                                        multi_lens_hlc_ms_{1'728'750'000'000ULL};
     uint64_t                                                        multi_lens_seq_{0ULL};
+    collective::l5::EnvelopingNodeHypervisorEngine                  envelope_hypervisor_{};
+    oasis::daemons::execd::PrecedentGuardPredicateTable             envelope_precedents_{};
+    std::vector<oasis::commons::CompiledEnvelopePrecedent>          envelope_dockets_{};
+    L6BoundaryTelemetrySummary                                      envelope_boundary_summary_{};
+    std::string                                                     envelope_last_pillar2_reason_{"PILLAR2_TIER0_UNSUPERVISED_AUTHORIZED"};
+    uint64_t                                                        envelope_hlc_ms_{1'728'750'000'000ULL};
+    int64_t                                                         envelope_fast_path_latency_ms_{0LL};
+    int64_t                                                         envelope_f_eco_watershed_bp_{8'600LL};
+    uint16_t                                                        envelope_fast_path_hazard_class_{0U};
+    bool                                                            envelope_pillar2_ok_{true};
+    [[maybe_unused]] uint8_t                                        pad_env_[5]{0U};
 };
 static_assert(alignof(SharedStackRuntime) == 8, "SharedStackRuntime must be 8-byte aligned.");
 

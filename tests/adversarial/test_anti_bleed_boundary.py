@@ -112,7 +112,12 @@ class TestAntiBleedContainment(unittest.TestCase):
         self.assertIn("static_assert(sizeof(AnonymousAppetiteLeaseV50) == 64", self.storaged_text)
         self.assertIn("static_assert(sizeof(PantryPerishableBatchV50) == 128", self.storaged_text)
         self.assertIn("static_assert(sizeof(WorkshopDurableToolTwinV50) == 128", self.storaged_text)
+        self.assertIn("static_assert(sizeof(PreemptionReceiptRecordV50) == 64", self.storaged_text)
+        self.assertIn("static_assert(sizeof(EnvelopingPartitionTelemetryFrameV50) == 64", self.airgap_text)
+        self.assertIn("static_assert(sizeof(EnvelopingBoundaryLeaseV50) == 200", self.kms_text)
         for p_name, p_text in (
+            ("airgap_filter.hpp", self.airgap_text),
+            ("execd_self_host.hpp", self.execd_text),
             ("storaged_engine.hpp", self.storaged_text),
             ("kms_assimilation.hpp", self.kms_text),
             ("commons_engine.hpp", self.commons_text),
