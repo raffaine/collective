@@ -1,9 +1,12 @@
 #pragma once
 
 #include <algorithm>
+#include <array>
 #include <cstdint>
+#include <limits>
 #include <string>
 #include <string_view>
+#include <type_traits>
 #include <utility>
 #include <vector>
 
@@ -490,6 +493,306 @@ namespace detail {
     (void)archetype;
     return rep;
 }
+
+// ============================================================================
+// STORY-2.3: Pure-Integer AffordanceDescriptor & 8x8x8 dm Spatial Hash Grid
+// Zero IEEE-754 floats, zero std::unordered_map, zero steady-state allocations.
+// ============================================================================
+inline constexpr int32_t  kSpatialHashCellSizeMm   = 800;      // 8 dm = 800 mm per spatial hash bucket axis
+inline constexpr uint32_t kColdSeekThresholdMk     = 268'150u; // -5.0 C in milli-Kelvin
+inline constexpr uint32_t kDefaultThermalHeaterMk  = 318'150u; // +45.0 C rocket mass heater / thermal hearth core
+
+namespace AffordanceCategoryMask {
+    inline constexpr uint16_t NONE           = 0u;
+    inline constexpr uint16_t THERMAL_WARMTH = 1u << 0;
+    inline constexpr uint16_t HAULING_WORK   = 1u << 1;
+    inline constexpr uint16_t RESTORATIVE    = 1u << 2;
+    inline constexpr uint16_t AGRARIAN       = 1u << 3;
+}
+
+#pragma pack(push, 8)
+
+struct alignas(8) AffordanceSpatialTransformMm {
+    int32_t x_mm{0};
+    int32_t y_mm{0};
+    int32_t z_mm{0};
+    int32_t stand_voxel_x{0};
+    int32_t stand_voxel_y{1};
+    int32_t stand_voxel_z{0};
+};
+static_assert(sizeof(AffordanceSpatialTransformMm) == 24 &&
+              alignof(AffordanceSpatialTransformMm) == 8 &&
+              std::is_trivially_copyable_v<AffordanceSpatialTransformMm>);
+
+struct alignas(8) AffordanceDescriptor {
+    uint64_t                     affordance_hash{0ULL};
+    uint64_t                     entity_uid{0ULL};
+    int64_t                      exergy_cost_uj{0LL};
+    int64_t                      caloric_cost_uj{0LL};
+    AffordanceSpatialTransformMm transform{};
+    uint32_t                     required_skill_k_bp{0u};
+    uint32_t                     focus_drain_bp{0u};
+    int32_t                      valence_bp{0};
+    uint32_t                     warmth_emission_mk{0u};
+    uint32_t                     utility_base_bp{5000u};
+    uint16_t                     category_mask{AffordanceCategoryMask::NONE};
+    uint8_t                      requires_tool{0u};
+    uint8_t                      occupied{0u};
+};
+static_assert(sizeof(AffordanceDescriptor) == 80 &&
+              alignof(AffordanceDescriptor) == 8 &&
+              std::is_trivially_copyable_v<AffordanceDescriptor>);
+
+struct alignas(8) AffordanceCellCoord {
+    int32_t cx{0};
+    int32_t cy{0};
+    int32_t cz{0};
+    int32_t reserved{0};
+
+    [[nodiscard]] constexpr bool operator==(const AffordanceCellCoord& rhs) const noexcept {
+        return cx == rhs.cx && cy == rhs.cy && cz == rhs.cz;
+    }
+};
+static_assert(sizeof(AffordanceCellCoord) == 16 &&
+              alignof(AffordanceCellCoord) == 8 &&
+              std::is_trivially_copyable_v<AffordanceCellCoord>);
+
+struct alignas(8) AffordanceSpatialHashGrid {
+    static constexpr int32_t  kCellSizeMm  = kSpatialHashCellSizeMm;
+    static constexpr uint32_t kBucketCount = 256u; // Power-of-two bucket table
+    static constexpr uint32_t kMaxEntries  = 128u; // Fixed pool -> zero tick heap allocs
+
+    std::array<AffordanceDescriptor, kMaxEntries> entries_{};
+    std::array<int32_t, kMaxEntries>              entry_cell_x_{};
+    std::array<int32_t, kMaxEntries>              entry_cell_y_{};
+    std::array<int32_t, kMaxEntries>              entry_cell_z_{};
+    // 1-based intrusive slot indices (0u == null sentinel) so zero-init is an empty hash table.
+    std::array<uint16_t, kBucketCount>            bucket_head_one_based_{};
+    std::array<uint16_t, kMaxEntries>             next_one_based_{};
+    uint32_t                                      entry_count_{0u};
+    uint32_t                                      rejected_overflow_count_{0u};
+
+    [[nodiscard]] static constexpr int32_t FloorDivToCell(int32_t coord_mm) noexcept {
+        if (coord_mm >= 0) {
+            return coord_mm / kCellSizeMm;
+        }
+        const int64_t pos_mag = -static_cast<int64_t>(coord_mm);
+        return -static_cast<int32_t>((pos_mag + static_cast<int64_t>(kCellSizeMm) - 1LL) /
+                                     static_cast<int64_t>(kCellSizeMm));
+    }
+
+    [[nodiscard]] static constexpr AffordanceCellCoord WorldMmToCell(
+        int32_t x_mm,
+        int32_t y_mm,
+        int32_t z_mm
+    ) noexcept {
+        return AffordanceCellCoord{
+            FloorDivToCell(x_mm),
+            FloorDivToCell(y_mm),
+            FloorDivToCell(z_mm),
+            0
+        };
+    }
+
+    [[nodiscard]] static constexpr uint32_t HashCellBucket(
+        int32_t cx,
+        int32_t cy,
+        int32_t cz
+    ) noexcept {
+        uint32_t h = static_cast<uint32_t>(cx) * 73856093u;
+        h ^= static_cast<uint32_t>(cy) * 19349663u;
+        h ^= static_cast<uint32_t>(cz) * 83492791u;
+        h ^= (h >> 16u);
+        return h & (kBucketCount - 1u);
+    }
+
+    [[nodiscard]] static constexpr bool IsColdThermalEmergency(uint32_t ambient_temp_mk) noexcept {
+        return ambient_temp_mk <= kColdSeekThresholdMk;
+    }
+
+    constexpr void Clear() noexcept {
+        bucket_head_one_based_.fill(0u);
+        next_one_based_.fill(0u);
+        for (uint32_t i = 0u; i < entry_count_ && i < kMaxEntries; ++i) {
+            entries_[i]      = AffordanceDescriptor{};
+            entry_cell_x_[i] = 0;
+            entry_cell_y_[i] = 0;
+            entry_cell_z_[i] = 0;
+        }
+        entry_count_             = 0u;
+        rejected_overflow_count_ = 0u;
+    }
+
+    constexpr void ReindexBuckets() noexcept {
+        bucket_head_one_based_.fill(0u);
+        next_one_based_.fill(0u);
+        for (uint32_t i = 0u; i < entry_count_ && i < kMaxEntries; ++i) {
+            const uint32_t b            = HashCellBucket(entry_cell_x_[i], entry_cell_y_[i], entry_cell_z_[i]);
+            next_one_based_[i]          = bucket_head_one_based_[b];
+            bucket_head_one_based_[b]   = static_cast<uint16_t>(i + 1u);
+        }
+    }
+
+    constexpr bool InsertOrUpdate(const AffordanceDescriptor& raw_desc) noexcept {
+        AffordanceDescriptor desc = raw_desc;
+        desc.occupied             = 1u;
+        const AffordanceCellCoord cell = WorldMmToCell(
+            desc.transform.x_mm,
+            desc.transform.y_mm,
+            desc.transform.z_mm
+        );
+
+        for (uint32_t i = 0u; i < entry_count_ && i < kMaxEntries; ++i) {
+            if (entries_[i].entity_uid == desc.entity_uid &&
+                entries_[i].affordance_hash == desc.affordance_hash) {
+                const bool same_cell =
+                    (entry_cell_x_[i] == cell.cx &&
+                     entry_cell_y_[i] == cell.cy &&
+                     entry_cell_z_[i] == cell.cz);
+                entries_[i] = desc;
+                if (!same_cell) {
+                    entry_cell_x_[i] = cell.cx;
+                    entry_cell_y_[i] = cell.cy;
+                    entry_cell_z_[i] = cell.cz;
+                    ReindexBuckets();
+                }
+                return true;
+            }
+        }
+
+        if (entry_count_ >= kMaxEntries) {
+            ++rejected_overflow_count_;
+            return false;
+        }
+
+        const uint32_t idx        = entry_count_++;
+        entries_[idx]             = desc;
+        entry_cell_x_[idx]        = cell.cx;
+        entry_cell_y_[idx]        = cell.cy;
+        entry_cell_z_[idx]        = cell.cz;
+        const uint32_t b          = HashCellBucket(cell.cx, cell.cy, cell.cz);
+        next_one_based_[idx]      = bucket_head_one_based_[b];
+        bucket_head_one_based_[b] = static_cast<uint16_t>(idx + 1u);
+        return true;
+    }
+
+    [[nodiscard]] constexpr uint32_t EntryCount() const noexcept { return entry_count_; }
+
+    template <size_t N>
+    [[nodiscard]] constexpr size_t QueryExactCell(
+        int32_t                                x_mm,
+        int32_t                                y_mm,
+        int32_t                                z_mm,
+        std::array<AffordanceDescriptor, N>&   out,
+        uint16_t                               required_category_mask = 0u
+    ) const noexcept {
+        const AffordanceCellCoord cell = WorldMmToCell(x_mm, y_mm, z_mm);
+        const uint32_t            b    = HashCellBucket(cell.cx, cell.cy, cell.cz);
+        size_t                    n    = 0u;
+        uint16_t                  cur  = bucket_head_one_based_[b];
+        while (cur != 0u && n < N) {
+            const uint32_t idx = static_cast<uint32_t>(cur - 1u);
+            if (idx >= entry_count_) {
+                break;
+            }
+            if (entry_cell_x_[idx] == cell.cx &&
+                entry_cell_y_[idx] == cell.cy &&
+                entry_cell_z_[idx] == cell.cz &&
+                entries_[idx].occupied != 0u &&
+                (required_category_mask == 0u ||
+                 (entries_[idx].category_mask & required_category_mask) == required_category_mask)) {
+                out[n++] = entries_[idx];
+            }
+            cur = next_one_based_[idx];
+        }
+        return n;
+    }
+
+    template <size_t N>
+    [[nodiscard]] constexpr size_t QueryRadiusCells(
+        int32_t                                center_x_mm,
+        int32_t                                center_y_mm,
+        int32_t                                center_z_mm,
+        int32_t                                cell_radius,
+        std::array<AffordanceDescriptor, N>&   out,
+        uint16_t                               required_category_mask = 0u
+    ) const noexcept {
+        if (cell_radius < 0) {
+            return 0u;
+        }
+        const AffordanceCellCoord center = WorldMmToCell(center_x_mm, center_y_mm, center_z_mm);
+        size_t                    n      = 0u;
+        for (int32_t dz = -cell_radius; dz <= cell_radius && n < N; ++dz) {
+            for (int32_t dy = -cell_radius; dy <= cell_radius && n < N; ++dy) {
+                for (int32_t dx = -cell_radius; dx <= cell_radius && n < N; ++dx) {
+                    const int32_t  cx  = center.cx + dx;
+                    const int32_t  cy  = center.cy + dy;
+                    const int32_t  cz  = center.cz + dz;
+                    const uint32_t b   = HashCellBucket(cx, cy, cz);
+                    uint16_t       cur = bucket_head_one_based_[b];
+                    while (cur != 0u && n < N) {
+                        const uint32_t idx = static_cast<uint32_t>(cur - 1u);
+                        if (idx >= entry_count_) {
+                            break;
+                        }
+                        if (entry_cell_x_[idx] == cx &&
+                            entry_cell_y_[idx] == cy &&
+                            entry_cell_z_[idx] == cz &&
+                            entries_[idx].occupied != 0u &&
+                            (required_category_mask == 0u ||
+                             (entries_[idx].category_mask & required_category_mask) == required_category_mask)) {
+                            out[n++] = entries_[idx];
+                        }
+                        cur = next_one_based_[idx];
+                    }
+                }
+            }
+        }
+        return n;
+    }
+
+    [[nodiscard]] constexpr bool FindNearestWarmthSource(
+        int32_t               agent_x_mm,
+        int32_t               agent_y_mm,
+        int32_t               agent_z_mm,
+        uint32_t              min_warmth_mk,
+        AffordanceDescriptor& out_best,
+        uint64_t*             out_dist_sq_mm2 = nullptr
+    ) const noexcept {
+        bool     found        = false;
+        uint64_t best_dist_sq = std::numeric_limits<uint64_t>::max();
+        for (uint32_t i = 0u; i < entry_count_ && i < kMaxEntries; ++i) {
+            const AffordanceDescriptor& cand = entries_[i];
+            if (cand.occupied == 0u ||
+                (cand.category_mask & AffordanceCategoryMask::THERMAL_WARMTH) == 0u ||
+                cand.warmth_emission_mk < min_warmth_mk) {
+                continue;
+            }
+            const int64_t dx = static_cast<int64_t>(cand.transform.x_mm) - static_cast<int64_t>(agent_x_mm);
+            const int64_t dy = static_cast<int64_t>(cand.transform.y_mm) - static_cast<int64_t>(agent_y_mm);
+            const int64_t dz = static_cast<int64_t>(cand.transform.z_mm) - static_cast<int64_t>(agent_z_mm);
+            const uint64_t dist_sq =
+                static_cast<uint64_t>(dx * dx) +
+                static_cast<uint64_t>(dy * dy) +
+                static_cast<uint64_t>(dz * dz);
+            if (!found || dist_sq < best_dist_sq ||
+                (dist_sq == best_dist_sq && cand.warmth_emission_mk > out_best.warmth_emission_mk)) {
+                found        = true;
+                best_dist_sq = dist_sq;
+                out_best     = cand;
+            }
+        }
+        if (found && out_dist_sq_mm2 != nullptr) {
+            *out_dist_sq_mm2 = best_dist_sq;
+        }
+        return found;
+    }
+};
+static_assert((sizeof(AffordanceSpatialHashGrid) % 8u) == 0u &&
+              alignof(AffordanceSpatialHashGrid) == 8u &&
+              std::is_trivially_copyable_v<AffordanceSpatialHashGrid>);
+
+#pragma pack(pop)
 
 } // namespace oasis::engine
 

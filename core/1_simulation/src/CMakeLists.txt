@@ -1131,6 +1131,55 @@ else()
         )
         add_test(NAME NativeOpenSpecZeroStatLiberationTests COMMAND test_native_open_spec_zero_stat_liberation)
     endif()
+
+    # Native Catch2 Layer 3 Demurrage/ERC/Johnson & Layer 4 Priority/Saga WAL Tests (Sprint 30 - Suite #39)
+    if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/tests/test_l3_ledger_demurrage_erc_johnson_and_l4_saga.cpp")
+        add_executable(test_l3_ledger_demurrage_erc_johnson_and_l4_saga tests/test_l3_ledger_demurrage_erc_johnson_and_l4_saga.cpp)
+        target_include_directories(test_l3_ledger_demurrage_erc_johnson_and_l4_saga PRIVATE
+            ${CMAKE_CURRENT_SOURCE_DIR}
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/stack
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-telemetryd
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-storaged
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-execd
+        )
+        target_compile_options(test_l3_ledger_demurrage_erc_johnson_and_l4_saga PRIVATE
+            -Wall
+            -Wextra
+            -Wpadded
+            -Werror
+        )
+        target_link_libraries(test_l3_ledger_demurrage_erc_johnson_and_l4_saga PRIVATE
+            Catch2::Catch2WithMain
+            spdlog::spdlog
+            $<$<PLATFORM_ID:Linux>:rt>
+        )
+        add_test(NAME L3LedgerDemurrageErcJohnsonAndL4SagaTests COMMAND test_l3_ledger_demurrage_erc_johnson_and_l4_saga)
+    endif()
+
+    # Native Catch2 Epic 2 Autonomy, Spatial Hash & Hysteresis Tests (Sprint 30 - Suite #40)
+    if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/tests/test_epic2_autonomy_hysteresis_and_spatial_hash.cpp")
+        add_executable(test_epic2_autonomy_hysteresis_and_spatial_hash tests/test_epic2_autonomy_hysteresis_and_spatial_hash.cpp)
+        target_include_directories(test_epic2_autonomy_hysteresis_and_spatial_hash PRIVATE
+            ${CMAKE_CURRENT_SOURCE_DIR}
+        )
+        target_compile_options(test_epic2_autonomy_hysteresis_and_spatial_hash PRIVATE
+            -Wall
+            -Wextra
+            -Wpadded
+            -Werror
+        )
+        target_link_libraries(test_epic2_autonomy_hysteresis_and_spatial_hash PRIVATE
+            Catch2::Catch2WithMain
+            $<IF:$<TARGET_EXISTS:flecs::flecs>,flecs::flecs,flecs::flecs_static>
+            $<TARGET_NAME_IF_EXISTS:SDL2::SDL2main>
+            $<IF:$<TARGET_EXISTS:SDL2::SDL2>,SDL2::SDL2,SDL2::SDL2-static>
+            glm::glm
+            spdlog::spdlog
+            $<$<PLATFORM_ID:Linux>:rt>
+        )
+        add_test(NAME Epic2AutonomyHysteresisAndSpatialHashTests COMMAND test_epic2_autonomy_hysteresis_and_spatial_hash)
+    endif()
 endif()
 
 

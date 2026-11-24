@@ -11,6 +11,12 @@
 #include <type_traits>
 #include <vector>
 
+#ifndef __EMSCRIPTEN__
+#include <cerrno>
+#include <fcntl.h>
+#include <unistd.h>
+#endif
+
 #if defined(__clang__)
 #pragma clang diagnostic push
 #pragma clang diagnostic ignored "-Wpadded"
@@ -1185,6 +1191,652 @@ static_assert(alignof(OpenSpecPredictiveSwapResult) == 8,
     }
     return out;
 }
+
+// ============================================================================
+// Sprint 30 (`SS-EP4-002` & `SS-EP4-004`):
+// Six-Tier Inviolable Priority Shedding (F_t -> B_t -> C_t -> O_t -> E_t -> R_t)
+// & Checksummed 64B Durable POSIX fsync Saga Transaction WAL
+// Zero IEEE-754 floats, zero std::function, zero unordered_map, -Wpadded -Werror
+// ============================================================================
+
+enum class PriorityClass : uint8_t {
+    FT_ECOLOGICAL_FLOOR = 0U, // Inviolable: battery thermal, river minimum, soil moisture (NEVER shed)
+    BT_BASIC_NEEDS      = 1U, // Survival basics: medical refrigeration, hearth, potable water
+    CT_COMMONS          = 2U, // Shared commons infrastructure workflows
+    OT_ORDINARY         = 3U, // Ordinary stewardship tasks
+    ET_ENHANCEMENTS     = 4U, // Workshop & discretionary enhancements
+    RT_EXPORT           = 5U  // Layer 7 commercial / grid export (shed FIRST)
+};
+
+struct alignas(8) PriorityLoadTask {
+    uint64_t      task_id_hash{0ULL};
+    int64_t       required_exergy_uj{0LL};
+    PriorityClass priority_class{PriorityClass::OT_ORDINARY};
+    [[maybe_unused]] uint8_t pad_0_[7]{0U};
+};
+static_assert(sizeof(PriorityLoadTask) == 24, "PriorityLoadTask must be exactly 24 bytes.");
+static_assert(alignof(PriorityLoadTask) == 8, "PriorityLoadTask must align to 8 bytes.");
+static_assert(std::is_standard_layout_v<PriorityLoadTask>, "PriorityLoadTask must be standard layout.");
+static_assert(std::is_trivially_copyable_v<PriorityLoadTask>, "PriorityLoadTask must be trivially copyable.");
+
+struct alignas(8) PrioritySheddingPlan {
+    int64_t  available_reserve_uj{0LL};
+    int64_t  total_requested_uj{0LL};
+    int64_t  retained_uj{0LL};
+    int64_t  shed_uj{0LL};
+    int64_t  ft_required_uj{0LL};
+    uint32_t retained_count{0U};
+    uint32_t shed_count{0U};
+    uint32_t ft_total_count{0U};
+    uint32_t ft_shed_count{0U}; // Constitutional Invariant: ALWAYS 0U
+    bool     upward_yield_needed{false};
+    bool     ft_exceeds_reserve{false};
+    [[maybe_unused]] uint8_t pad_0_[6]{0U};
+    std::array<uint32_t, 6> retained_per_tier{};
+    std::array<uint32_t, 6> shed_per_tier{};
+    std::vector<uint64_t>   retained_task_ids{};
+    std::vector<uint64_t>   shed_task_ids{};
+    oasis::uhai::UpwardYieldPacket emergency_yield_packet{};
+};
+static_assert(alignof(PrioritySheddingPlan) == 8, "PrioritySheddingPlan must align to 8 bytes.");
+
+/**
+ * @brief Evaluate deterministic six-tier priority shedding (SS-EP4-002).
+ *        Retains 100% of FT_ECOLOGICAL_FLOOR tasks under ANY deficit (even 0 reserve),
+ *        allocating remaining reserves top-down (B_t -> C_t -> O_t -> E_t -> R_t),
+ *        which sheds strictly bottom-up (R_t -> E_t -> O_t -> C_t -> B_t).
+ */
+[[nodiscard]] inline PrioritySheddingPlan EvaluateSixTierPriorityShedding(
+    const std::vector<PriorityLoadTask>& tasks,
+    int64_t available_reserve_uj,
+    oasis::uhai::UpwardYieldPacket* out_yield_packet = nullptr) {
+    PrioritySheddingPlan plan{};
+    const int64_t clamped_reserve = (available_reserve_uj > 0LL) ? available_reserve_uj : 0LL;
+    plan.available_reserve_uj = clamped_reserve;
+
+    std::array<std::vector<PriorityLoadTask>, 6> buckets{};
+    for (const auto& t : tasks) {
+        const size_t idx = std::min<size_t>(static_cast<size_t>(t.priority_class), 5U);
+        const int64_t req = (t.required_exergy_uj > 0LL) ? t.required_exergy_uj : 0LL;
+        PriorityLoadTask clean = t;
+        clean.required_exergy_uj = req;
+        plan.total_requested_uj += req;
+        buckets[idx].push_back(clean);
+    }
+
+    // Tier 0 (F_t): Inviolable Ecological Floor — NEVER shed under ANY deficit.
+    for (const auto& ft : buckets[0]) {
+        ++plan.ft_total_count;
+        plan.ft_required_uj += ft.required_exergy_uj;
+        plan.retained_uj += ft.required_exergy_uj;
+        ++plan.retained_count;
+        ++plan.retained_per_tier[0];
+        plan.retained_task_ids.push_back(ft.task_id_hash);
+    }
+    plan.ft_shed_count = 0U;
+
+    int64_t remaining_budget = 0LL;
+    if (plan.ft_required_uj > clamped_reserve) {
+        plan.ft_exceeds_reserve = true;
+        plan.upward_yield_needed = true;
+    } else {
+        remaining_budget = clamped_reserve - plan.ft_required_uj;
+    }
+
+    // Tiers 1..5 (B_t .. R_t): Retain higher tiers first; excess lower tiers are shed.
+    for (size_t tier = 1U; tier <= 5U; ++tier) {
+        for (const auto& t : buckets[tier]) {
+            if (t.required_exergy_uj <= remaining_budget) {
+                remaining_budget -= t.required_exergy_uj;
+                plan.retained_uj += t.required_exergy_uj;
+                ++plan.retained_count;
+                ++plan.retained_per_tier[tier];
+                plan.retained_task_ids.push_back(t.task_id_hash);
+            } else {
+                plan.shed_uj += t.required_exergy_uj;
+                ++plan.shed_count;
+                ++plan.shed_per_tier[tier];
+                plan.shed_task_ids.push_back(t.task_id_hash);
+                plan.upward_yield_needed = true;
+            }
+        }
+    }
+
+    if (plan.upward_yield_needed) {
+        plan.emergency_yield_packet.yield_id = 940'001ULL;
+        plan.emergency_yield_packet.workflow_token_id =
+            plan.shed_task_ids.empty() ? 940'001ULL : plan.shed_task_ids.front();
+        plan.emergency_yield_packet.timestamp_hlc = 1'728'750'000'000'000'000ULL;
+        plan.emergency_yield_packet.reason = oasis::uhai::YieldReason::RESOURCE_DEFICIT_CURTAILMENT;
+        plan.emergency_yield_packet.priority_tier = 1U;
+        plan.emergency_yield_packet.saved_exergy_uj = plan.shed_uj;
+        std::snprintf(plan.emergency_yield_packet.task_gate_id,
+                      sizeof(plan.emergency_yield_packet.task_gate_id),
+                      "Gate_L4_SixTier_Shedding");
+        const auto anon_cid = oasis::uhai::MakeAnonymousLeaseCid("cid:anon:l4-execd-bom-lease");
+        std::memcpy(plan.emergency_yield_packet.anonymous_lease_cid, anon_cid.data(), anon_cid.size());
+        plan.emergency_yield_packet.claim_handle =
+            oasis::uhai::MakeClaimHandle("cid:anon:l4-execd-bom-lease", 0x02U, 3600U);
+        std::snprintf(plan.emergency_yield_packet.description,
+                      sizeof(plan.emergency_yield_packet.description),
+                      "L4 shedding retained F_t=%u tasks (%lld uJ); shed=%u tasks (%lld uJ)",
+                      plan.ft_total_count,
+                      static_cast<long long>(plan.ft_required_uj),
+                      plan.shed_count,
+                      static_cast<long long>(plan.shed_uj));
+        if (out_yield_packet != nullptr) {
+            *out_yield_packet = plan.emergency_yield_packet;
+        }
+    }
+    return plan;
+}
+
+[[nodiscard]] inline PrioritySheddingPlan EvaluateMultiTierPrioritySheddingFromL3(
+    const std::vector<PriorityLoadTask>& tasks,
+    const oasis::daemons::storaged::StoragedEngine& storaged,
+    uint64_t steward_node_hash = 0ULL,
+    oasis::uhai::UpwardYieldPacket* out_yield_packet = nullptr) {
+    const int64_t available_reserve_uj = storaged.QueryAvailableExergyReserveUj(steward_node_hash);
+    return EvaluateSixTierPriorityShedding(tasks, available_reserve_uj, out_yield_packet);
+}
+
+// ---- `SS-EP4-004` Checksummed 64B SagaWalEntry & Durable POSIX fsync Journal ----
+
+enum class SagaWalRecordType : uint8_t {
+    BEGIN            = 1U,
+    PREPARE          = 2U,
+    COMMIT_STEP      = 3U,
+    FAIL_STEP        = 4U,
+    COMPENSATE_DONE  = 5U,
+    SAGA_COMMITTED   = 6U,
+    SAGA_ROLLED_BACK = 7U
+};
+
+enum class SagaExecutionState : uint8_t {
+    INIT           = 0U,
+    IN_PROGRESS    = 1U,
+    COMPENSATING   = 2U,
+    COMMITTED      = 3U,
+    ROLLED_BACK    = 4U,
+    FAILED_CORRUPT = 5U
+};
+
+struct alignas(8) SagaWalEntry {
+    uint64_t magic_version{0x5341474157414C31ULL}; // [0..7]   "SAGAWAL1"
+    uint64_t saga_id{0ULL};                        // [8..15]
+    uint64_t seq_no{0ULL};                         // [16..23]
+    int64_t  exergy_delta_uj{0LL};                 // [24..31]
+    uint64_t resource_id_hash{0ULL};               // [32..39]
+    uint32_t step_index{0U};                       // [40..43]
+    uint32_t total_steps{0U};                      // [44..47]
+    uint16_t forward_action_code{0U};              // [48..49]
+    uint16_t compensate_action_code{0U};           // [50..51]
+    uint8_t  record_type{0U};                      // [52]     SagaWalRecordType
+    uint8_t  saga_state{0U};                       // [53]     SagaExecutionState
+    uint8_t  reserved_pad[2]{0U, 0U};              // [54..55]
+    uint32_t flags{0U};                            // [56..59]
+    uint32_t crc32_checksum{0U};                   // [60..63] IEEE CRC-32 over bytes [0..59]
+};
+static_assert(sizeof(SagaWalEntry) == 64, "SagaWalEntry must be exactly 64 bytes.");
+static_assert(alignof(SagaWalEntry) == 8, "SagaWalEntry must align to 8 bytes.");
+static_assert(std::is_standard_layout_v<SagaWalEntry>, "SagaWalEntry must be standard layout.");
+static_assert(std::is_trivially_copyable_v<SagaWalEntry>, "SagaWalEntry must be trivially copyable.");
+
+namespace detail {
+
+[[nodiscard]] constexpr std::array<uint32_t, 256> MakeCrc32Table() noexcept {
+    std::array<uint32_t, 256> tbl{};
+    for (uint32_t i = 0U; i < 256U; ++i) {
+        uint32_t c = i;
+        for (uint32_t b = 0U; b < 8U; ++b) {
+            c = ((c & 1U) != 0U) ? (0xEDB88320U ^ (c >> 1U)) : (c >> 1U);
+        }
+        tbl[i] = c;
+    }
+    return tbl;
+}
+
+inline constexpr std::array<uint32_t, 256> kSagaCrc32Table = MakeCrc32Table();
+
+} // namespace detail
+
+[[nodiscard]] inline uint32_t ComputeSagaEntryCrc32(const SagaWalEntry& entry) noexcept {
+    std::array<uint8_t, 64> raw{};
+    std::memcpy(raw.data(), &entry, sizeof(SagaWalEntry));
+    uint32_t crc = 0xFFFFFFFFU;
+    for (size_t i = 0U; i < 60U; ++i) {
+        const uint8_t idx = static_cast<uint8_t>((crc ^ raw[i]) & 0xFFU);
+        crc = detail::kSagaCrc32Table[idx] ^ (crc >> 8U);
+    }
+    return crc ^ 0xFFFFFFFFU;
+}
+
+[[nodiscard]] inline bool VerifySagaEntryChecksum(const SagaWalEntry& entry) noexcept {
+    if (entry.magic_version != 0x5341474157414C31ULL) {
+        return false;
+    }
+    return entry.crc32_checksum == ComputeSagaEntryCrc32(entry);
+}
+
+struct alignas(8) SagaWalReadReport {
+    bool     torn_tail_detected{false};
+    bool     corrupt_record_detected{false};
+    [[maybe_unused]] uint8_t pad_0_[2]{0U, 0U};
+    uint32_t rejected_corrupt_entries{0U};
+    uint64_t torn_tail_bytes{0ULL};
+    std::vector<SagaWalEntry> entries{};
+};
+static_assert(alignof(SagaWalReadReport) == 8, "SagaWalReadReport must align to 8 bytes.");
+
+class SagaWalJournal {
+public:
+    explicit SagaWalJournal(std::string wal_path = "/var/lib/collective/l4/saga_wal.log")
+        : wal_path_(std::move(wal_path)) {}
+
+    [[nodiscard]] const std::string& WalPath() const noexcept { return wal_path_; }
+    [[nodiscard]] uint64_t FsyncCount() const noexcept { return fsync_count_; }
+
+    bool Append(SagaWalEntry entry) {
+        entry.magic_version = 0x5341474157414C31ULL;
+        entry.crc32_checksum = ComputeSagaEntryCrc32(entry);
+#ifndef __EMSCRIPTEN__
+        const int fd = ::open(wal_path_.c_str(), O_WRONLY | O_CREAT | O_APPEND, 0640);
+        if (fd < 0) {
+            return false;
+        }
+        std::array<uint8_t, 64> wire{};
+        std::memcpy(wire.data(), &entry, sizeof(SagaWalEntry));
+        size_t off = 0U;
+        while (off < wire.size()) {
+            const ssize_t wrote = ::write(fd, wire.data() + off, wire.size() - off);
+            if (wrote < 0) {
+                if (errno == EINTR) {
+                    continue;
+                }
+                ::close(fd);
+                return false;
+            }
+            off += static_cast<size_t>(wrote);
+        }
+        if (::fsync(fd) != 0 && errno != EINVAL) {
+            ::close(fd);
+            return false;
+        }
+        ++fsync_count_;
+        ::close(fd);
+        return true;
+#else
+        emscripten_entries_.push_back(entry);
+        ++fsync_count_;
+        return true;
+#endif
+    }
+
+    [[nodiscard]] SagaWalReadReport ReadAndValidate() const {
+        SagaWalReadReport report{};
+#ifndef __EMSCRIPTEN__
+        const int fd = ::open(wal_path_.c_str(), O_RDONLY);
+        if (fd < 0) {
+            return report;
+        }
+        std::array<uint8_t, 64> buf{};
+        while (true) {
+            size_t got = 0U;
+            bool eof = false;
+            while (got < buf.size()) {
+                const ssize_t r = ::read(fd, buf.data() + got, buf.size() - got);
+                if (r < 0) {
+                    if (errno == EINTR) {
+                        continue;
+                    }
+                    ::close(fd);
+                    return report;
+                }
+                if (r == 0) {
+                    eof = true;
+                    break;
+                }
+                got += static_cast<size_t>(r);
+            }
+            if (got == 0U && eof) {
+                break;
+            }
+            if (got < buf.size()) {
+                report.torn_tail_detected = true;
+                report.torn_tail_bytes = got;
+                break;
+            }
+            SagaWalEntry rec{};
+            std::memcpy(&rec, buf.data(), sizeof(SagaWalEntry));
+            if (!VerifySagaEntryChecksum(rec)) {
+                report.corrupt_record_detected = true;
+                ++report.rejected_corrupt_entries;
+                break;
+            }
+            report.entries.push_back(rec);
+        }
+        ::close(fd);
+        return report;
+#else
+        for (const auto& rec : emscripten_entries_) {
+            if (!VerifySagaEntryChecksum(rec)) {
+                report.corrupt_record_detected = true;
+                ++report.rejected_corrupt_entries;
+                break;
+            }
+            report.entries.push_back(rec);
+        }
+        return report;
+#endif
+    }
+
+    void RemoveBackingFileIfExists() {
+#ifndef __EMSCRIPTEN__
+        (void)::unlink(wal_path_.c_str());
+#else
+        emscripten_entries_.clear();
+#endif
+    }
+
+private:
+    std::string wal_path_{};
+    uint64_t    fsync_count_{0ULL};
+#ifdef __EMSCRIPTEN__
+    std::vector<SagaWalEntry> emscripten_entries_{};
+#endif
+};
+
+struct alignas(8) SagaStepDescriptor {
+    bool     (*forward_fn)(void*, const SagaStepDescriptor&){nullptr};
+    void     (*compensate_fn)(void*, const SagaStepDescriptor&){nullptr};
+    int64_t  exergy_delta_uj{0LL};
+    uint64_t resource_id_hash{0ULL};
+    uint32_t step_index{0U};
+    uint16_t forward_action_code{0U};
+    uint16_t compensate_action_code{0U};
+};
+static_assert(alignof(SagaStepDescriptor) == 8, "SagaStepDescriptor must align to 8 bytes.");
+
+struct alignas(8) SagaExecutionSummary {
+    bool     committed{false};
+    bool     rolled_back{false};
+    bool     already_terminal{false};
+    bool     wal_io_error{false};
+    uint32_t completed_steps{0U};
+    uint32_t compensated_steps{0U};
+    uint32_t rejected_corrupt_entries{0U};
+    std::vector<uint16_t> executed_forward_codes{};
+    std::vector<uint16_t> executed_compensate_codes{};
+    std::string reason{};
+};
+static_assert(alignof(SagaExecutionSummary) == 8, "SagaExecutionSummary must align to 8 bytes.");
+
+class SagaCoordinator {
+public:
+    explicit SagaCoordinator(SagaWalJournal& journal) : journal_(journal) {}
+
+    [[nodiscard]] SagaExecutionSummary ExecuteSaga(
+        uint64_t saga_id,
+        const std::vector<SagaStepDescriptor>& steps,
+        void* context = nullptr) {
+        return ExecuteInternal(saga_id, steps, context, -1LL);
+    }
+
+    /**
+     * @brief Fault-injection helper: commits steps [0..crash_after_step_idx] to fsync'd WAL
+     *        and exits immediately without committing terminal state or running compensation.
+     */
+    [[nodiscard]] SagaExecutionSummary ExecuteUntilStepAndSimulateCrash(
+        uint64_t saga_id,
+        const std::vector<SagaStepDescriptor>& steps,
+        uint32_t crash_after_step_idx,
+        void* context = nullptr) {
+        return ExecuteInternal(saga_id, steps, context, static_cast<int64_t>(crash_after_step_idx));
+    }
+
+    /**
+     * @brief Idempotent crash-recovery pass: scans verified WAL records for `saga_id`,
+     *        replays reverse-order compensations C_{k-1}..C_1 for all COMMIT_STEP entries
+     *        not yet paired with COMPENSATE_DONE, and seals SAGA_ROLLED_BACK.
+     */
+    [[nodiscard]] SagaExecutionSummary RecoverSaga(
+        uint64_t saga_id,
+        const std::vector<SagaStepDescriptor>& steps,
+        void* context = nullptr) {
+        SagaExecutionSummary summary{};
+        const SagaWalReadReport log = journal_.ReadAndValidate();
+        summary.rejected_corrupt_entries = log.rejected_corrupt_entries;
+
+        bool saw_begin = false;
+        bool saw_terminal = false;
+        uint64_t max_seq = 0ULL;
+        std::map<uint32_t, bool> committed_steps;
+        std::map<uint32_t, bool> compensated_steps;
+
+        for (const auto& rec : log.entries) {
+            if (rec.saga_id != saga_id) {
+                continue;
+            }
+            max_seq = std::max(max_seq, rec.seq_no + 1ULL);
+            const auto rtype = static_cast<SagaWalRecordType>(rec.record_type);
+            if (rtype == SagaWalRecordType::BEGIN) {
+                saw_begin = true;
+            } else if (rtype == SagaWalRecordType::COMMIT_STEP) {
+                committed_steps[rec.step_index] = true;
+            } else if (rtype == SagaWalRecordType::COMPENSATE_DONE) {
+                compensated_steps[rec.step_index] = true;
+            } else if (rtype == SagaWalRecordType::SAGA_COMMITTED) {
+                saw_terminal = true;
+                summary.committed = true;
+                summary.already_terminal = true;
+                summary.reason = "SAGA_ALREADY_COMMITTED_IDEMPOTENT";
+            } else if (rtype == SagaWalRecordType::SAGA_ROLLED_BACK) {
+                saw_terminal = true;
+                summary.rolled_back = true;
+                summary.already_terminal = true;
+                summary.reason = "SAGA_ALREADY_ROLLED_BACK_IDEMPOTENT";
+            }
+        }
+
+        if (!saw_begin) {
+            summary.reason = "SAGA_ID_NOT_FOUND_IN_WAL";
+            return summary;
+        }
+        if (saw_terminal) {
+            return summary;
+        }
+
+        const uint32_t total_steps = static_cast<uint32_t>(steps.size());
+        uint64_t seq = max_seq;
+        // Reverse-order compensation from highest committed step index downward.
+        for (auto it = committed_steps.rbegin(); it != committed_steps.rend(); ++it) {
+            const uint32_t step_idx = it->first;
+            if (!it->second || compensated_steps[step_idx]) {
+                continue;
+            }
+            SagaStepDescriptor desc{};
+            if (step_idx < steps.size()) {
+                desc = steps[step_idx];
+            } else {
+                desc.step_index = step_idx;
+            }
+            if (desc.compensate_fn != nullptr) {
+                desc.compensate_fn(context, desc);
+            }
+            summary.executed_compensate_codes.push_back(desc.compensate_action_code);
+            ++summary.compensated_steps;
+
+            SagaWalEntry comp{};
+            comp.saga_id = saga_id;
+            comp.seq_no = seq++;
+            comp.exergy_delta_uj = -desc.exergy_delta_uj;
+            comp.resource_id_hash = desc.resource_id_hash;
+            comp.step_index = step_idx;
+            comp.total_steps = total_steps;
+            comp.forward_action_code = desc.forward_action_code;
+            comp.compensate_action_code = desc.compensate_action_code;
+            comp.record_type = static_cast<uint8_t>(SagaWalRecordType::COMPENSATE_DONE);
+            comp.saga_state = static_cast<uint8_t>(SagaExecutionState::COMPENSATING);
+            if (!journal_.Append(comp)) {
+                summary.wal_io_error = true;
+                summary.reason = "WAL_APPEND_IO_ERROR";
+                return summary;
+            }
+        }
+
+        SagaWalEntry done{};
+        done.saga_id = saga_id;
+        done.seq_no = seq;
+        done.total_steps = total_steps;
+        done.record_type = static_cast<uint8_t>(SagaWalRecordType::SAGA_ROLLED_BACK);
+        done.saga_state = static_cast<uint8_t>(SagaExecutionState::ROLLED_BACK);
+        if (!journal_.Append(done)) {
+            summary.wal_io_error = true;
+            summary.reason = "WAL_APPEND_IO_ERROR";
+            return summary;
+        }
+        summary.rolled_back = true;
+        summary.reason = log.corrupt_record_detected
+                             ? "SAGA_RECOVERED_STOPPING_AT_CORRUPT_TAIL"
+                             : "SAGA_CRASH_RECOVERED_ROLLED_BACK";
+        return summary;
+    }
+
+private:
+    [[nodiscard]] SagaExecutionSummary ExecuteInternal(
+        uint64_t saga_id,
+        const std::vector<SagaStepDescriptor>& steps,
+        void* context,
+        int64_t crash_after_step_idx) {
+        SagaExecutionSummary summary{};
+        const uint32_t total_steps = static_cast<uint32_t>(steps.size());
+        uint64_t seq = 0ULL;
+
+        SagaWalEntry begin{};
+        begin.saga_id = saga_id;
+        begin.seq_no = seq++;
+        begin.total_steps = total_steps;
+        begin.record_type = static_cast<uint8_t>(SagaWalRecordType::BEGIN);
+        begin.saga_state = static_cast<uint8_t>(SagaExecutionState::IN_PROGRESS);
+        if (!journal_.Append(begin)) {
+            summary.wal_io_error = true;
+            summary.reason = "WAL_APPEND_IO_ERROR";
+            return summary;
+        }
+
+        std::vector<SagaStepDescriptor> committed_stack;
+        for (size_t i = 0U; i < steps.size(); ++i) {
+            const SagaStepDescriptor& step = steps[i];
+            const uint32_t idx = (step.step_index != 0U || i == 0U) ? step.step_index : static_cast<uint32_t>(i);
+
+            SagaWalEntry prep{};
+            prep.saga_id = saga_id;
+            prep.seq_no = seq++;
+            prep.exergy_delta_uj = step.exergy_delta_uj;
+            prep.resource_id_hash = step.resource_id_hash;
+            prep.step_index = idx;
+            prep.total_steps = total_steps;
+            prep.forward_action_code = step.forward_action_code;
+            prep.compensate_action_code = step.compensate_action_code;
+            prep.record_type = static_cast<uint8_t>(SagaWalRecordType::PREPARE);
+            prep.saga_state = static_cast<uint8_t>(SagaExecutionState::IN_PROGRESS);
+            if (!journal_.Append(prep)) {
+                summary.wal_io_error = true;
+                summary.reason = "WAL_APPEND_IO_ERROR";
+                return summary;
+            }
+
+            const bool ok = (step.forward_fn == nullptr) ? true : step.forward_fn(context, step);
+            if (ok) {
+                summary.executed_forward_codes.push_back(step.forward_action_code);
+                ++summary.completed_steps;
+                SagaWalEntry commit_step = prep;
+                commit_step.seq_no = seq++;
+                commit_step.record_type = static_cast<uint8_t>(SagaWalRecordType::COMMIT_STEP);
+                if (!journal_.Append(commit_step)) {
+                    summary.wal_io_error = true;
+                    summary.reason = "WAL_APPEND_IO_ERROR";
+                    return summary;
+                }
+                SagaStepDescriptor committed_desc = step;
+                committed_desc.step_index = idx;
+                committed_stack.push_back(committed_desc);
+
+                if (crash_after_step_idx >= 0LL && static_cast<int64_t>(i) == crash_after_step_idx) {
+                    summary.reason = "SIMULATED_MID_SAGA_CRASH";
+                    return summary;
+                }
+            } else {
+                SagaWalEntry fail_step = prep;
+                fail_step.seq_no = seq++;
+                fail_step.record_type = static_cast<uint8_t>(SagaWalRecordType::FAIL_STEP);
+                fail_step.saga_state = static_cast<uint8_t>(SagaExecutionState::COMPENSATING);
+                if (!journal_.Append(fail_step)) {
+                    summary.wal_io_error = true;
+                    summary.reason = "WAL_APPEND_IO_ERROR";
+                    return summary;
+                }
+
+                for (auto it = committed_stack.rbegin(); it != committed_stack.rend(); ++it) {
+                    if (it->compensate_fn != nullptr) {
+                        it->compensate_fn(context, *it);
+                    }
+                    summary.executed_compensate_codes.push_back(it->compensate_action_code);
+                    ++summary.compensated_steps;
+
+                    SagaWalEntry comp{};
+                    comp.saga_id = saga_id;
+                    comp.seq_no = seq++;
+                    comp.exergy_delta_uj = -it->exergy_delta_uj;
+                    comp.resource_id_hash = it->resource_id_hash;
+                    comp.step_index = it->step_index;
+                    comp.total_steps = total_steps;
+                    comp.forward_action_code = it->forward_action_code;
+                    comp.compensate_action_code = it->compensate_action_code;
+                    comp.record_type = static_cast<uint8_t>(SagaWalRecordType::COMPENSATE_DONE);
+                    comp.saga_state = static_cast<uint8_t>(SagaExecutionState::COMPENSATING);
+                    if (!journal_.Append(comp)) {
+                        summary.wal_io_error = true;
+                        summary.reason = "WAL_APPEND_IO_ERROR";
+                        return summary;
+                    }
+                }
+
+                SagaWalEntry rolled{};
+                rolled.saga_id = saga_id;
+                rolled.seq_no = seq;
+                rolled.total_steps = total_steps;
+                rolled.record_type = static_cast<uint8_t>(SagaWalRecordType::SAGA_ROLLED_BACK);
+                rolled.saga_state = static_cast<uint8_t>(SagaExecutionState::ROLLED_BACK);
+                if (!journal_.Append(rolled)) {
+                    summary.wal_io_error = true;
+                    summary.reason = "WAL_APPEND_IO_ERROR";
+                    return summary;
+                }
+                summary.rolled_back = true;
+                summary.reason = "SAGA_STEP_FAILED_COMPENSATED";
+                return summary;
+            }
+        }
+
+        SagaWalEntry done{};
+        done.saga_id = saga_id;
+        done.seq_no = seq;
+        done.total_steps = total_steps;
+        done.record_type = static_cast<uint8_t>(SagaWalRecordType::SAGA_COMMITTED);
+        done.saga_state = static_cast<uint8_t>(SagaExecutionState::COMMITTED);
+        if (!journal_.Append(done)) {
+            summary.wal_io_error = true;
+            summary.reason = "WAL_APPEND_IO_ERROR";
+            return summary;
+        }
+        summary.committed = true;
+        summary.reason = "SAGA_COMMITTED";
+        return summary;
+    }
+
+    SagaWalJournal& journal_;
+};
 
 } // namespace oasis::daemons::execd
 

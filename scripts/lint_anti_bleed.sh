@@ -118,6 +118,14 @@ if ! grep -q "sizeof(ProofOfStewardshipRetrofitRecordV50) == 136" "${REPO_ROOT}/
     echo "ERROR: ProofOfStewardshipRetrofitRecordV50 must assert sizeof == 136 in storaged_engine.hpp!" >&2
     FAIL=1
 fi
+if ! grep -q "sizeof(PotwMintRequestV50) == 64" "${REPO_ROOT}/src/daemons/col-storaged/storaged_engine.hpp"; then
+    echo "ERROR: PotwMintRequestV50 must assert sizeof == 64 in storaged_engine.hpp!" >&2
+    FAIL=1
+fi
+if ! grep -q "sizeof(SagaWalEntry) == 64" "${REPO_ROOT}/src/daemons/col-execd/execd_self_host.hpp"; then
+    echo "ERROR: SagaWalEntry must assert sizeof == 64 in execd_self_host.hpp!" >&2
+    FAIL=1
+fi
 if ! grep -q "sizeof(WorkshopDurableToolTwinV50) == 128" "${REPO_ROOT}/src/daemons/col-storaged/storaged_engine.hpp"; then
     echo "ERROR: WorkshopDurableToolTwinV50 must preserve sizeof == 128 in storaged_engine.hpp!" >&2
     FAIL=1

@@ -7,6 +7,7 @@
 #include <cstring>
 #include <limits>
 #include <map>
+#include <set>
 #include <string>
 #include <string_view>
 #include <tuple>
@@ -787,6 +788,734 @@ private:
     std::map<std::tuple<uint32_t, uint16_t, uint64_t>, ElementEntry> lww_elements_{};
 };
 
+// ============================================================================
+// Sprint 30 (`SS-EP3-003`, `SS-EP3-004`, `SS-EP3-005`):
+// PoTW Negentropy Minting, Q32.32 Exponential LUT Demurrage Decay,
+// Asymptotic lambda_ERC Firewall & Johnson's Cycle-Canceling + Commons Jubilee
+// Zero IEEE-754 floats, zero <cmath>, zero std::unordered_map, -Wpadded -Werror
+// ============================================================================
+
+__extension__ using storaged_int128_t = __int128;
+__extension__ using storaged_uint128_t = unsigned __int128;
+
+enum class PotwClaimKind : uint32_t {
+    PHYSICAL_NEGENTROPY = 1U,
+    SPECULATIVE_TRADE   = 2U,
+    HASH_WORK           = 3U
+};
+
+struct alignas(8) PotwMintRequestV50 {
+    uint64_t mint_claim_cid_hash{0ULL};      // [0..7]
+    uint64_t hardware_attestation_hash{0ULL};// [8..15]
+    int64_t  phi_in_uj{0LL};                 // [16..23] Useful exergy delivered (uJ, 1 MJ = 10^12 uJ)
+    int64_t  phi_out_uj{0LL};                // [24..31] Exergy consumed / dissipated (uJ)
+    int64_t  lambda_erc_bp{10'000LL};        // [32..39] Ecological replacement cost multiplier (10,000 = 1.0x)
+    uint32_t claim_source_kind{static_cast<uint32_t>(PotwClaimKind::PHYSICAL_NEGENTROPY)}; // [40..43]
+    uint32_t spatial_corroborators{0U};      // [44..47] Adjacent node spatial checks (>= 2 required)
+    uint8_t  quality_flags{0x02U};           // [48]     0x02 Hardware Root / 0x08 R2R Hybrid (0x01 rejected)
+    uint8_t  hardware_signature_valid{0U};   // [49]     Must be 1
+    uint8_t  spatial_cross_check_passed{0U}; // [50]     Must be 1
+    uint8_t  pad_0_[5]{0U, 0U, 0U, 0U, 0U};  // [51..55]
+    uint64_t steward_node_hash{0ULL};        // [56..63] Target stewardship pool node hash
+};
+static_assert(sizeof(PotwMintRequestV50) == 64, "PotwMintRequestV50 must be exactly 64 bytes.");
+static_assert(alignof(PotwMintRequestV50) == 8, "PotwMintRequestV50 must align to 8 bytes.");
+static_assert(std::is_standard_layout_v<PotwMintRequestV50>, "PotwMintRequestV50 must be standard layout.");
+static_assert(std::is_trivially_copyable_v<PotwMintRequestV50>, "PotwMintRequestV50 must be trivially copyable.");
+
+struct alignas(8) PotwMintResult {
+    bool        accepted{false};
+    [[maybe_unused]] uint8_t pad_0_[7]{0U};
+    int64_t     net_exergy_uj{0LL};
+    int64_t     minted_credits_uj{0LL};
+    std::string reason{};
+};
+static_assert(alignof(PotwMintResult) == 8, "PotwMintResult must align to 8 bytes.");
+
+[[nodiscard]] inline PotwMintResult MintPotwNegentropy(
+    const PotwMintRequestV50& req,
+    bool erc_firewall_tripped = false) {
+    PotwMintResult res{};
+    if (erc_firewall_tripped || req.lambda_erc_bp > 10'000'000LL) {
+        res.reason = "REJECTED_ERC_FIREWALL_BREACHED";
+        return res;
+    }
+    if (req.claim_source_kind != static_cast<uint32_t>(PotwClaimKind::PHYSICAL_NEGENTROPY)) {
+        res.reason = "REJECTED_NON_THERMODYNAMIC_CLAIM";
+        return res;
+    }
+    if ((req.quality_flags & 0x01U) != 0U ||
+        (req.quality_flags & 0x30U) != 0U ||
+        (req.quality_flags != 0x02U && req.quality_flags != 0x08U)) {
+        res.reason = "REJECTED_PROVENANCE_AIRGAP_OR_SIMULATED";
+        return res;
+    }
+    if (req.mint_claim_cid_hash == 0ULL ||
+        req.hardware_attestation_hash == 0ULL ||
+        req.hardware_signature_valid == 0U ||
+        req.spatial_cross_check_passed == 0U ||
+        req.spatial_corroborators < 2U) {
+        res.reason = "REJECTED_UNVERIFIED_ATTESTATION_OR_SPATIAL_CHECK";
+        return res;
+    }
+    if (req.phi_out_uj < 0LL || req.phi_in_uj <= req.phi_out_uj || req.lambda_erc_bp <= 0LL) {
+        res.reason = "REJECTED_NON_POSITIVE_NEGENTROPY";
+        return res;
+    }
+    const int64_t net_uj = req.phi_in_uj - req.phi_out_uj;
+    const storaged_int128_t raw =
+        (static_cast<storaged_int128_t>(net_uj) * static_cast<storaged_int128_t>(req.lambda_erc_bp)) /
+        static_cast<storaged_int128_t>(10'000LL);
+    constexpr int64_t kMaxI64 = std::numeric_limits<int64_t>::max();
+    const int64_t minted_uj = (raw > static_cast<storaged_int128_t>(kMaxI64))
+                                  ? kMaxI64
+                                  : static_cast<int64_t>(raw);
+    if (minted_uj <= 0LL) {
+        res.reason = "REJECTED_ZERO_MINT_AMOUNT";
+        return res;
+    }
+    res.accepted = true;
+    res.net_exergy_uj = net_uj;
+    res.minted_credits_uj = minted_uj;
+    res.reason = "POTW_NEGENTROPY_MINTED";
+    return res;
+}
+
+// 56-entry pure-integer Q32.32 fixed-point e^{-x} LUT:
+// kExpNegIntQ32[24] = round(e^{-i} * 2^32) for i in [0..23]
+inline constexpr std::array<uint64_t, 24> kExpNegIntQ32 = {
+    4294967296ULL, 1580030169ULL, 581260615ULL, 213833830ULL,
+    78665070ULL,   28939262ULL,   10646160ULL,  3916503ULL,
+    1440801ULL,    530041ULL,     194991ULL,    71733ULL,
+    26389ULL,      9708ULL,       3571ULL,      1314ULL,
+    483ULL,        178ULL,        65ULL,        24ULL,
+    9ULL,          3ULL,          1ULL,         0ULL
+};
+
+// kExpNegNib1Q32[16] = round(e^{-i / 16} * 2^32) for i in [0..15]
+inline constexpr std::array<uint64_t, 16> kExpNegNib1Q32 = {
+    4294967296ULL, 4034748382ULL, 3790295335ULL, 3560652950ULL,
+    3344923893ULL, 3142265200ULL, 2951884975ULL, 2773039306ULL,
+    2605029347ULL, 2447198598ULL, 2298930330ULL, 2159645183ULL,
+    2028798896ULL, 1905880184ULL, 1790408741ULL, 1681933360ULL
+};
+
+// kExpNegNib2Q32[16] = round(e^{-i / 256} * 2^32) for i in [0..15]
+inline constexpr std::array<uint64_t, 16> kExpNegNib2Q32 = {
+    4294967296ULL, 4278222805ULL, 4261543595ULL, 4244929411ULL,
+    4228380000ULL, 4211895109ULL, 4195474486ULL, 4179117881ULL,
+    4162825044ULL, 4146595727ULL, 4130429683ULL, 4114326664ULL,
+    4098286424ULL, 4082308719ULL, 4066393306ULL, 4050539941ULL
+};
+
+[[nodiscard]] constexpr uint64_t MulQ32Rounded(uint64_t a_q32, uint64_t b_q32) noexcept {
+    const storaged_uint128_t prod =
+        static_cast<storaged_uint128_t>(a_q32) * static_cast<storaged_uint128_t>(b_q32);
+    return static_cast<uint64_t>((prod + (storaged_uint128_t{1} << 31)) >> 32);
+}
+
+/**
+ * @brief Deterministic pure-integer Q32.32 evaluation of exp(-x) for x in [0, 24), 0 floats.
+ *        Combines 24+16+16 LUT with degree-4 Taylor series on residual < 2^-8.
+ */
+[[nodiscard]] constexpr uint64_t ComputeExpNegQ32(uint64_t x_q32) noexcept {
+    const uint64_t int_part = x_q32 >> 32;
+    if (int_part >= kExpNegIntQ32.size()) {
+        return 0ULL;
+    }
+    const uint32_t frac = static_cast<uint32_t>(x_q32 & 0xFFFFFFFFULL);
+    const uint32_t nib1 = (frac >> 28) & 0xFU;
+    const uint32_t nib2 = (frac >> 24) & 0xFU;
+    const uint64_t r1 = static_cast<uint64_t>(frac & 0x00FFFFFFULL); // < 2^24 => r < 2^-8
+
+    constexpr uint64_t kOneQ32 = 1ULL << 32;
+    const storaged_uint128_t r1_u = static_cast<storaged_uint128_t>(r1);
+    const storaged_uint128_t r2_u = r1_u * r1_u;
+    const uint64_t r2_half = static_cast<uint64_t>((r2_u + (storaged_uint128_t{1} << 32)) >> 33);
+    const storaged_uint128_t r3_q40 = (r2_u * r1_u) >> 56;
+    const uint64_t r3_sixth = static_cast<uint64_t>((r3_q40 + 768ULL) / 1536ULL);
+    const storaged_uint128_t r4_q48 = (r2_u * r2_u) >> 80;
+    const uint64_t r4_24th = static_cast<uint64_t>((r4_q48 + 786432ULL) / 1572864ULL);
+
+    const uint64_t exp_r_q32 = kOneQ32 - r1 + r2_half - r3_sixth + r4_24th;
+
+    uint64_t acc = MulQ32Rounded(kExpNegIntQ32[int_part], kExpNegNib1Q32[nib1]);
+    acc = MulQ32Rounded(acc, kExpNegNib2Q32[nib2]);
+    return MulQ32Rounded(acc, exp_r_q32);
+}
+
+[[nodiscard]] constexpr uint64_t ComputeExpNegFactorQ32ForDaysBp(
+    uint32_t delta_bp_per_day,
+    uint64_t elapsed_days) noexcept {
+    const storaged_uint128_t num =
+        ((static_cast<storaged_uint128_t>(delta_bp_per_day) * static_cast<storaged_uint128_t>(elapsed_days)) << 32) +
+        5'000ULL;
+    const storaged_uint128_t x_q32_u128 = num / 10'000ULL;
+    const uint64_t max_x = static_cast<uint64_t>(24ULL) << 32;
+    const uint64_t x_q32 = (x_q32_u128 >= max_x) ? max_x : static_cast<uint64_t>(x_q32_u128);
+    return ComputeExpNegQ32(x_q32);
+}
+
+struct alignas(8) DemurrageDecayResult {
+    int64_t  initial_balance_uj{0LL};
+    int64_t  remaining_balance_uj{0LL};
+    int64_t  recycled_maintenance_uj{0LL};
+    int64_t  retained_ratio_bp{10'000LL};
+    uint64_t factor_q32{1ULL << 32};
+};
+static_assert(sizeof(DemurrageDecayResult) == 40, "DemurrageDecayResult must be 40 bytes.");
+static_assert(alignof(DemurrageDecayResult) == 8, "DemurrageDecayResult must align to 8 bytes.");
+
+[[nodiscard]] constexpr DemurrageDecayResult ApplyContinuousDemurrageDecay(
+    int64_t balance_uj,
+    uint32_t delta_bp_per_day,
+    uint64_t elapsed_days) noexcept {
+    DemurrageDecayResult out{};
+    if (balance_uj <= 0LL) {
+        return out;
+    }
+    out.initial_balance_uj = balance_uj;
+    out.factor_q32 = ComputeExpNegFactorQ32ForDaysBp(delta_bp_per_day, elapsed_days);
+    const storaged_uint128_t scaled =
+        (static_cast<storaged_uint128_t>(balance_uj) * static_cast<storaged_uint128_t>(out.factor_q32) +
+         (storaged_uint128_t{1} << 31)) >> 32;
+    const int64_t rem = (scaled > static_cast<storaged_uint128_t>(balance_uj))
+                            ? balance_uj
+                            : static_cast<int64_t>(scaled);
+    out.remaining_balance_uj = rem;
+    out.recycled_maintenance_uj = balance_uj - rem;
+    out.retained_ratio_bp = static_cast<int64_t>(
+        (static_cast<storaged_uint128_t>(10'000ULL) * out.factor_q32 + (storaged_uint128_t{1} << 31)) >> 32);
+    return out;
+}
+
+struct alignas(8) EcologicalResourceConfig {
+    uint64_t resource_id_hash{0ULL};     // [0..7]
+    int64_t  capacity{0LL};              // [8..15] Carrying capacity (L, mg, uJ)
+    int64_t  current_draw{0LL};          // [16..23] Current extracted volume
+    int64_t  base_lambda_erc_bp{10'000LL}; // [24..31] Baseline multiplier (bp)
+    int64_t  max_multiplier_x{1'000LL};  // [32..39] Firewall cut-off multiple (> 1,000x default)
+    uint32_t gamma{2U};                  // [40..43] Asymptotic exponent >= 2
+    uint32_t hard_cap_bp{9'900U};        // [44..47] Hard extraction ratio ceiling (9,900 bp = 0.99)
+};
+static_assert(sizeof(EcologicalResourceConfig) == 48, "EcologicalResourceConfig must be exactly 48 bytes.");
+static_assert(alignof(EcologicalResourceConfig) == 8, "EcologicalResourceConfig must align to 8 bytes.");
+
+struct alignas(8) AsymptoticErcEvaluationResult {
+    bool        allowed{false};
+    bool        firewall_tripped{false};
+    [[maybe_unused]] uint8_t pad_0_[6]{0U};
+    int64_t     projected_draw{0LL};
+    int64_t     extraction_ratio_bp{0LL};
+    int64_t     lambda_erc_bp{0LL};
+    std::string reason{};
+};
+static_assert(alignof(AsymptoticErcEvaluationResult) == 8, "AsymptoticErcEvaluationResult must align to 8 bytes.");
+
+[[nodiscard]] constexpr int64_t ComputeAsymptoticLambdaErcBp(
+    int64_t base_lambda_erc_bp,
+    int64_t projected_draw,
+    int64_t capacity,
+    uint32_t gamma = 2U) noexcept {
+    constexpr int64_t kMaxI64 = std::numeric_limits<int64_t>::max();
+    if (capacity <= 0LL || projected_draw < 0LL || base_lambda_erc_bp <= 0LL || gamma < 2U) {
+        return kMaxI64;
+    }
+    if (projected_draw >= capacity) {
+        return kMaxI64;
+    }
+    if (projected_draw == 0LL) {
+        return base_lambda_erc_bp;
+    }
+    const storaged_uint128_t q_r =
+        (static_cast<storaged_uint128_t>(projected_draw) << 32) / static_cast<storaged_uint128_t>(capacity);
+    storaged_uint128_t q_pow = q_r;
+    for (uint32_t i = 1U; i < gamma; ++i) {
+        q_pow = (q_pow * q_r + (storaged_uint128_t{1} << 31)) >> 32;
+    }
+    constexpr storaged_uint128_t kOneQ32 = storaged_uint128_t{1} << 32;
+    if (q_pow >= kOneQ32) {
+        return kMaxI64;
+    }
+    const storaged_uint128_t denom = kOneQ32 - q_pow;
+    const storaged_uint128_t scaled =
+        ((static_cast<storaged_uint128_t>(base_lambda_erc_bp) << 32) + (denom >> 1)) / denom;
+    return (scaled > static_cast<storaged_uint128_t>(kMaxI64)) ? kMaxI64 : static_cast<int64_t>(scaled);
+}
+
+[[nodiscard]] inline AsymptoticErcEvaluationResult EvaluateAsymptoticErcDebit(
+    const EcologicalResourceConfig& cfg,
+    int64_t requested_delta) {
+    AsymptoticErcEvaluationResult out{};
+    if (cfg.capacity <= 0LL || cfg.gamma < 2U || requested_delta < 0LL ||
+        cfg.current_draw < 0LL || cfg.base_lambda_erc_bp <= 0LL) {
+        out.firewall_tripped = true;
+        out.lambda_erc_bp = std::numeric_limits<int64_t>::max();
+        out.reason = "INVALID_ECOLOGICAL_RESOURCE_OR_DELTA";
+        return out;
+    }
+    constexpr int64_t kMaxI64 = std::numeric_limits<int64_t>::max();
+    if (cfg.current_draw > kMaxI64 - requested_delta) {
+        out.firewall_tripped = true;
+        out.projected_draw = kMaxI64;
+        out.extraction_ratio_bp = 10'000LL;
+        out.lambda_erc_bp = kMaxI64;
+        out.reason = "ERC_FIREWALL_CARRYING_CAPACITY_EXCEEDED";
+        return out;
+    }
+    out.projected_draw = cfg.current_draw + requested_delta;
+    const storaged_uint128_t ratio_u =
+        (static_cast<storaged_uint128_t>(out.projected_draw) * 10'000ULL) /
+        static_cast<storaged_uint128_t>(cfg.capacity);
+    out.extraction_ratio_bp = (ratio_u > static_cast<storaged_uint128_t>(kMaxI64))
+                                  ? kMaxI64
+                                  : static_cast<int64_t>(ratio_u);
+    out.lambda_erc_bp = ComputeAsymptoticLambdaErcBp(
+        cfg.base_lambda_erc_bp, out.projected_draw, cfg.capacity, cfg.gamma);
+
+    if (out.projected_draw >= cfg.capacity) {
+        out.firewall_tripped = true;
+        out.reason = "ERC_FIREWALL_CARRYING_CAPACITY_EXCEEDED";
+        return out;
+    }
+    if (out.extraction_ratio_bp >= static_cast<int64_t>(cfg.hard_cap_bp)) {
+        out.firewall_tripped = true;
+        out.reason = "ERC_FIREWALL_HARD_CAP_RATIO_BREACHED";
+        return out;
+    }
+    const storaged_uint128_t limit_lambda =
+        static_cast<storaged_uint128_t>(cfg.base_lambda_erc_bp) *
+        static_cast<storaged_uint128_t>(std::max<int64_t>(1LL, cfg.max_multiplier_x));
+    if (static_cast<storaged_uint128_t>(out.lambda_erc_bp) > limit_lambda) {
+        out.firewall_tripped = true;
+        out.reason = "ERC_FIREWALL_ASYMPTOTIC_MULTIPLIER_BREACHED";
+        return out;
+    }
+    out.allowed = true;
+    out.reason = "ERC_DEBIT_AUTHORIZED";
+    return out;
+}
+
+struct alignas(8) BccCycleClearingResult {
+    bool     zero_sum_preserved{true};
+    bool     per_node_net_preserved{true};
+    [[maybe_unused]] uint8_t pad_0_[6]{0U};
+    uint32_t elementary_cycles_detected{0U};
+    uint32_t cycles_cleared{0U};
+    int64_t  total_debt_cleared_uj{0LL};
+    int64_t  global_balance_sum_uj{0LL};
+};
+static_assert(sizeof(BccCycleClearingResult) == 32, "BccCycleClearingResult must be 32 bytes.");
+static_assert(alignof(BccCycleClearingResult) == 8, "BccCycleClearingResult must align to 8 bytes.");
+
+[[nodiscard]] inline std::map<uint64_t, int64_t> ComputeBccNodeNetBalancesUj(
+    const std::map<std::pair<uint64_t, uint64_t>, PairwiseBccChannel>& channels) {
+    std::map<uint64_t, int64_t> net;
+    for (const auto& [uv, ch] : channels) {
+        net[uv.first] -= ch.balance_u_to_v_uj;
+        net[uv.second] -= ch.balance_v_to_u_uj;
+    }
+    return net;
+}
+
+namespace detail {
+
+class JohnsonCycleFinder {
+public:
+    explicit JohnsonCycleFinder(size_t n)
+        : n_(n), adj_(n), blocked_(n, 0U), b_lists_(n) {}
+
+    void AddDirectedEdge(size_t u, size_t v) {
+        if (u < n_ && v < n_ && u != v) {
+            adj_[u].insert(v);
+        }
+    }
+
+    [[nodiscard]] std::vector<std::vector<size_t>> FindAllElementaryCycles(size_t max_cycles = 4096U) {
+        cycles_.clear();
+        max_cycles_ = max_cycles;
+        for (size_t s = 0U; s < n_; ++s) {
+            if (cycles_.size() >= max_cycles_) {
+                break;
+            }
+            const auto scc_info = FindLeastNonTrivialScc(s);
+            if (!scc_info.found) {
+                break;
+            }
+            s = scc_info.least_vertex;
+            scc_adj_.assign(n_, {});
+            for (size_t u : scc_info.members) {
+                blocked_[u] = 0U;
+                b_lists_[u].clear();
+                for (size_t w : adj_[u]) {
+                    if (scc_info.in_scc[w] != 0U) {
+                        scc_adj_[u].push_back(w);
+                    }
+                }
+            }
+            stack_.clear();
+            (void)Circuit(s, s);
+        }
+        return cycles_;
+    }
+
+private:
+    struct SccResult {
+        bool                 found{false};
+        [[maybe_unused]] uint8_t pad_0_[7]{0U};
+        size_t               least_vertex{0U};
+        std::vector<size_t>  members{};
+        std::vector<uint8_t> in_scc{};
+    };
+
+    [[nodiscard]] SccResult FindLeastNonTrivialScc(size_t start_s) const {
+        std::vector<int64_t> index(n_, -1);
+        std::vector<int64_t> lowlink(n_, -1);
+        std::vector<uint8_t> on_stack(n_, 0U);
+        std::vector<size_t> tstack;
+        tstack.reserve(n_);
+        int64_t next_idx = 0;
+
+        SccResult best{};
+        best.least_vertex = n_;
+
+        struct TarjanRunner {
+            const JohnsonCycleFinder& self;
+            size_t start_s;
+            std::vector<int64_t>& index;
+            std::vector<int64_t>& lowlink;
+            std::vector<uint8_t>& on_stack;
+            std::vector<size_t>& tstack;
+            int64_t& next_idx;
+            SccResult& best;
+
+            void StrongConnect(size_t v) {
+                index[v] = next_idx;
+                lowlink[v] = next_idx;
+                ++next_idx;
+                tstack.push_back(v);
+                on_stack[v] = 1U;
+
+                for (size_t w : self.adj_[v]) {
+                    if (w < start_s) {
+                        continue;
+                    }
+                    if (index[w] == -1) {
+                        StrongConnect(w);
+                        lowlink[v] = std::min(lowlink[v], lowlink[w]);
+                    } else if (on_stack[w] != 0U) {
+                        lowlink[v] = std::min(lowlink[v], index[w]);
+                    }
+                }
+
+                if (lowlink[v] == index[v]) {
+                    std::vector<size_t> comp;
+                    size_t w = 0U;
+                    do {
+                        w = tstack.back();
+                        tstack.pop_back();
+                        on_stack[w] = 0U;
+                        comp.push_back(w);
+                    } while (w != v);
+
+                    if (comp.size() > 1U) {
+                        size_t mn = comp[0];
+                        for (size_t x : comp) {
+                            mn = std::min(mn, x);
+                        }
+                        if (!best.found || mn < best.least_vertex) {
+                            best.found = true;
+                            best.least_vertex = mn;
+                            best.members = std::move(comp);
+                        }
+                    }
+                }
+            }
+        } runner{*this, start_s, index, lowlink, on_stack, tstack, next_idx, best};
+
+        for (size_t v = start_s; v < n_; ++v) {
+            if (index[v] == -1) {
+                runner.StrongConnect(v);
+            }
+        }
+        if (best.found) {
+            best.in_scc.assign(n_, 0U);
+            for (size_t x : best.members) {
+                best.in_scc[x] = 1U;
+            }
+        }
+        return best;
+    }
+
+    void Unblock(size_t u) {
+        blocked_[u] = 0U;
+        while (!b_lists_[u].empty()) {
+            const size_t w = *b_lists_[u].begin();
+            b_lists_[u].erase(b_lists_[u].begin());
+            if (blocked_[w] != 0U) {
+                Unblock(w);
+            }
+        }
+    }
+
+    bool Circuit(size_t v, size_t start_s) {
+        bool f = false;
+        stack_.push_back(v);
+        blocked_[v] = 1U;
+
+        for (size_t w : scc_adj_[v]) {
+            if (cycles_.size() >= max_cycles_) {
+                break;
+            }
+            if (w == start_s) {
+                cycles_.push_back(stack_);
+                f = true;
+            } else if (blocked_[w] == 0U) {
+                if (Circuit(w, start_s)) {
+                    f = true;
+                }
+            }
+        }
+
+        if (f) {
+            Unblock(v);
+        } else {
+            for (size_t w : scc_adj_[v]) {
+                b_lists_[w].insert(v);
+            }
+        }
+        stack_.pop_back();
+        return f;
+    }
+
+    size_t n_{0U};
+    size_t max_cycles_{4096U};
+    std::vector<std::set<size_t>> adj_{};
+    std::vector<std::vector<size_t>> scc_adj_{};
+    std::vector<uint8_t> blocked_{};
+    std::vector<std::set<size_t>> b_lists_{};
+    std::vector<size_t> stack_{};
+    std::vector<std::vector<size_t>> cycles_{};
+};
+
+} // namespace detail
+
+/**
+ * @brief Johnson's O((V+E)(c+1)) elementary directed cycle detection & cancellation over
+ *        Pairwise Bilateral Clearing Channels (std::map/std::set/std::vector only, 0 floats).
+ */
+[[nodiscard]] inline BccCycleClearingResult ExecuteBccCycleClearingPass(
+    std::map<std::pair<uint64_t, uint64_t>, PairwiseBccChannel>& channels) {
+    BccCycleClearingResult res{};
+    for (const auto& [uv, ch] : channels) {
+        (void)uv;
+        if ((ch.balance_u_to_v_uj + ch.balance_v_to_u_uj) != 0LL) {
+            res.zero_sum_preserved = false;
+            return res;
+        }
+    }
+
+    const auto net_before = ComputeBccNodeNetBalancesUj(channels);
+
+    const size_t max_rounds = channels.size() + 2U;
+    for (size_t round = 0U; round < max_rounds; ++round) {
+        std::set<uint64_t> nodes;
+        struct DirectedRef {
+            std::pair<uint64_t, uint64_t> key{};
+            bool u_to_v{true};
+            [[maybe_unused]] uint8_t pad_0_[7]{0U};
+        };
+        std::map<std::pair<uint64_t, uint64_t>, std::vector<DirectedRef>> edge_refs;
+
+        for (const auto& [uv, ch] : channels) {
+            if (uv.first == uv.second) {
+                continue;
+            }
+            if (ch.balance_u_to_v_uj > 0LL) {
+                nodes.insert(uv.first);
+                nodes.insert(uv.second);
+                edge_refs[{uv.first, uv.second}].push_back(DirectedRef{uv, true, {0U}});
+            } else if (ch.balance_v_to_u_uj > 0LL) {
+                nodes.insert(uv.first);
+                nodes.insert(uv.second);
+                edge_refs[{uv.second, uv.first}].push_back(DirectedRef{uv, false, {0U}});
+            }
+        }
+
+        if (nodes.size() < 2U) {
+            break;
+        }
+
+        std::vector<uint64_t> idx_to_node(nodes.begin(), nodes.end());
+        std::map<uint64_t, size_t> node_to_idx;
+        for (size_t i = 0U; i < idx_to_node.size(); ++i) {
+            node_to_idx[idx_to_node[i]] = i;
+        }
+
+        detail::JohnsonCycleFinder finder(idx_to_node.size());
+        for (const auto& [dir_uv, refs] : edge_refs) {
+            (void)refs;
+            finder.AddDirectedEdge(node_to_idx[dir_uv.first], node_to_idx[dir_uv.second]);
+        }
+
+        const auto cycles = finder.FindAllElementaryCycles();
+        if (round == 0U) {
+            res.elementary_cycles_detected = static_cast<uint32_t>(cycles.size());
+        }
+        if (cycles.empty()) {
+            break;
+        }
+
+        bool cleared_any_in_round = false;
+        for (const auto& cyc : cycles) {
+            if (cyc.size() < 2U) {
+                continue;
+            }
+            int64_t bottleneck = std::numeric_limits<int64_t>::max();
+            for (size_t i = 0U; i < cyc.size(); ++i) {
+                const uint64_t from = idx_to_node[cyc[i]];
+                const uint64_t to = idx_to_node[cyc[(i + 1U) % cyc.size()]];
+                const auto it_refs = edge_refs.find({from, to});
+                if (it_refs == edge_refs.end()) {
+                    bottleneck = 0LL;
+                    break;
+                }
+                int64_t edge_avail = 0LL;
+                for (const auto& ref : it_refs->second) {
+                    const auto& ch = channels[ref.key];
+                    const int64_t w = ref.u_to_v ? ch.balance_u_to_v_uj : ch.balance_v_to_u_uj;
+                    if (w > edge_avail) {
+                        edge_avail = w;
+                    }
+                }
+                bottleneck = std::min(bottleneck, edge_avail);
+                if (bottleneck <= 0LL) {
+                    break;
+                }
+            }
+            if (bottleneck <= 0LL || bottleneck == std::numeric_limits<int64_t>::max()) {
+                continue;
+            }
+            for (size_t i = 0U; i < cyc.size(); ++i) {
+                const uint64_t from = idx_to_node[cyc[i]];
+                const uint64_t to = idx_to_node[cyc[(i + 1U) % cyc.size()]];
+                for (const auto& ref : edge_refs[{from, to}]) {
+                    auto& ch = channels[ref.key];
+                    const int64_t w = ref.u_to_v ? ch.balance_u_to_v_uj : ch.balance_v_to_u_uj;
+                    if (w >= bottleneck) {
+                        if (ref.u_to_v) {
+                            ch.balance_u_to_v_uj -= bottleneck;
+                            ch.balance_v_to_u_uj += bottleneck;
+                        } else {
+                            ch.balance_v_to_u_uj -= bottleneck;
+                            ch.balance_u_to_v_uj += bottleneck;
+                        }
+                        break;
+                    }
+                }
+            }
+            ++res.cycles_cleared;
+            res.total_debt_cleared_uj += bottleneck;
+            cleared_any_in_round = true;
+        }
+        if (!cleared_any_in_round) {
+            break;
+        }
+    }
+
+    for (const auto& [uv, ch] : channels) {
+        (void)uv;
+        if ((ch.balance_u_to_v_uj + ch.balance_v_to_u_uj) != 0LL) {
+            res.zero_sum_preserved = false;
+        }
+        res.global_balance_sum_uj += (ch.balance_u_to_v_uj + ch.balance_v_to_u_uj);
+    }
+
+    const auto net_after = ComputeBccNodeNetBalancesUj(channels);
+    for (const auto& [node, bal] : net_before) {
+        const auto it = net_after.find(node);
+        const int64_t bal_after = (it == net_after.end()) ? 0LL : it->second;
+        if (bal != bal_after) {
+            res.per_node_net_preserved = false;
+            break;
+        }
+    }
+    return res;
+}
+
+struct alignas(8) CommonsJubileeRequest {
+    uint64_t resolution_cid_hash{0ULL};
+    uint32_t council_quorum_signatures{0U};
+    uint32_t required_quorum{3U};
+    uint8_t  council_ratified{0U};
+    uint8_t  structural_crisis_declared{0U};
+    uint8_t  bankruptcy_litigation_invoked{0U}; // Must be 0 (strict constitutional non-litigation guard)
+    [[maybe_unused]] uint8_t pad_0_[5]{0U};
+    std::vector<std::pair<uint64_t, uint64_t>> target_channels{};
+};
+static_assert(alignof(CommonsJubileeRequest) == 8, "CommonsJubileeRequest must align to 8 bytes.");
+
+struct alignas(8) CommonsJubileeResult {
+    bool        executed{false};
+    [[maybe_unused]] uint8_t pad_0_[3]{0U};
+    uint32_t    channels_reset{0U};
+    int64_t     gross_reset_volume_uj{0LL};
+    std::string reason{};
+};
+static_assert(alignof(CommonsJubileeResult) == 8, "CommonsJubileeResult must align to 8 bytes.");
+
+[[nodiscard]] inline CommonsJubileeResult ExecuteCommonsJubilee(
+    std::map<std::pair<uint64_t, uint64_t>, PairwiseBccChannel>& channels,
+    const CommonsJubileeRequest& req) {
+    CommonsJubileeResult out{};
+    if (req.bankruptcy_litigation_invoked != 0U) {
+        out.reason = "REJECTED_BANKRUPTCY_LITIGATION_PROHIBITED";
+        return out;
+    }
+    if (req.resolution_cid_hash == 0ULL ||
+        req.council_ratified == 0U ||
+        req.structural_crisis_declared == 0U) {
+        out.reason = "REJECTED_UNRATIFIED_OR_NO_CRISIS_DECLARATION";
+        return out;
+    }
+    const uint32_t min_quorum = std::max<uint32_t>(3U, req.required_quorum);
+    if (req.council_quorum_signatures < min_quorum) {
+        out.reason = "REJECTED_INSUFFICIENT_COUNCIL_QUORUM";
+        return out;
+    }
+
+    auto reset_channel = [&](PairwiseBccChannel& ch) {
+        if (ch.balance_u_to_v_uj != 0LL || ch.balance_v_to_u_uj != 0LL) {
+            const int64_t mag = (ch.balance_u_to_v_uj >= 0LL)
+                                    ? ch.balance_u_to_v_uj
+                                    : ch.balance_v_to_u_uj;
+            out.gross_reset_volume_uj += mag;
+            ch.balance_u_to_v_uj = 0LL;
+            ch.balance_v_to_u_uj = 0LL;
+            ++out.channels_reset;
+        }
+    };
+
+    if (req.target_channels.empty()) {
+        for (auto& [uv, ch] : channels) {
+            (void)uv;
+            reset_channel(ch);
+        }
+    } else {
+        for (const auto& uv : req.target_channels) {
+            if (auto it = channels.find(uv); it != channels.end()) {
+                reset_channel(it->second);
+            } else if (auto rev = channels.find({uv.second, uv.first}); rev != channels.end()) {
+                reset_channel(rev->second);
+            }
+        }
+    }
+
+    out.executed = true;
+    out.reason = "COMMONS_JUBILEE_EXECUTED_ZERO_SUM";
+    return out;
+}
+
 /**
  * @brief Deterministic Layer 3 Content-Addressed Merkle DAG & Pairwise BCC Storage Engine.
  */
@@ -1149,6 +1878,156 @@ public:
         return crdt_ledger_.ComputeConvergenceDigest();
     }
 
+    // ---- Sprint 30 (`SS-EP3-003`, `SS-EP3-004`, `SS-EP3-005`) Engine Methods ----
+
+    [[nodiscard]] PotwMintResult MintPotwNegentropy(
+        const PotwMintRequestV50& req,
+        uint64_t resource_id_hash = 0ULL) {
+        const bool tripped = (resource_id_hash != 0ULL)
+                                 ? IsErcFirewallTripped(resource_id_hash)
+                                 : AnyErcFirewallTripped();
+        const PotwMintResult res = oasis::daemons::storaged::MintPotwNegentropy(req, tripped);
+        if (res.accepted) {
+            stewardship_pool_uj_ += res.minted_credits_uj;
+            if (req.steward_node_hash != 0ULL) {
+                steward_balances_uj_[req.steward_node_hash] += res.minted_credits_uj;
+            }
+        }
+        return res;
+    }
+
+    void SetStewardBalanceUj(uint64_t steward_node_hash, int64_t balance_uj) {
+        const int64_t clamped = std::max<int64_t>(0LL, balance_uj);
+        const int64_t prev = steward_balances_uj_[steward_node_hash];
+        steward_balances_uj_[steward_node_hash] = clamped;
+        stewardship_pool_uj_ += (clamped - prev);
+    }
+
+    [[nodiscard]] DemurrageDecayResult ApplyDailyDemurrageToSteward(
+        uint64_t steward_node_hash,
+        uint32_t delta_bp_per_day,
+        uint64_t elapsed_days) {
+        auto it = steward_balances_uj_.find(steward_node_hash);
+        if (it == steward_balances_uj_.end() || it->second <= 0LL) {
+            return DemurrageDecayResult{};
+        }
+        const DemurrageDecayResult decay =
+            ApplyContinuousDemurrageDecay(it->second, delta_bp_per_day, elapsed_days);
+        it->second = decay.remaining_balance_uj;
+        stewardship_pool_uj_ = std::max<int64_t>(0LL, stewardship_pool_uj_ - decay.recycled_maintenance_uj);
+        ecological_maintenance_fund_uj_ += decay.recycled_maintenance_uj;
+        return decay;
+    }
+
+    [[nodiscard]] int64_t StewardshipPoolExergyUj() const noexcept {
+        return stewardship_pool_uj_;
+    }
+
+    [[nodiscard]] int64_t EcologicalMaintenanceFundUj() const noexcept {
+        return ecological_maintenance_fund_uj_;
+    }
+
+    [[nodiscard]] int64_t StewardBalanceUj(uint64_t steward_node_hash) const noexcept {
+        auto it = steward_balances_uj_.find(steward_node_hash);
+        return (it == steward_balances_uj_.end()) ? 0LL : it->second;
+    }
+
+    [[nodiscard]] int64_t QueryAvailableExergyReserveUj(uint64_t steward_node_hash = 0ULL) const noexcept {
+        if (steward_node_hash == 0ULL) {
+            return stewardship_pool_uj_;
+        }
+        return StewardBalanceUj(steward_node_hash);
+    }
+
+    void ConfigureEcologicalResource(const EcologicalResourceConfig& cfg) {
+        if (cfg.resource_id_hash == 0ULL) {
+            return;
+        }
+        ecological_resources_[cfg.resource_id_hash] = cfg;
+        erc_firewall_tripped_[cfg.resource_id_hash] = false;
+    }
+
+    [[nodiscard]] AsymptoticErcEvaluationResult RequestResourceExtractionDebit(
+        uint64_t resource_id_hash,
+        int64_t requested_delta) {
+        auto it = ecological_resources_.find(resource_id_hash);
+        if (it == ecological_resources_.end()) {
+            AsymptoticErcEvaluationResult out{};
+            out.firewall_tripped = true;
+            out.reason = "ECOLOGICAL_RESOURCE_NOT_FOUND";
+            return out;
+        }
+        AsymptoticErcEvaluationResult eval = EvaluateAsymptoticErcDebit(it->second, requested_delta);
+        if (eval.allowed) {
+            it->second.current_draw = eval.projected_draw;
+            erc_firewall_tripped_[resource_id_hash] = false;
+        } else {
+            erc_firewall_tripped_[resource_id_hash] = true;
+        }
+        return eval;
+    }
+
+    [[nodiscard]] const EcologicalResourceConfig* GetEcologicalResource(uint64_t resource_id_hash) const noexcept {
+        auto it = ecological_resources_.find(resource_id_hash);
+        return (it == ecological_resources_.end()) ? nullptr : &it->second;
+    }
+
+    [[nodiscard]] bool IsErcFirewallTripped(uint64_t resource_id_hash) const noexcept {
+        auto it = erc_firewall_tripped_.find(resource_id_hash);
+        return (it != erc_firewall_tripped_.end()) && it->second;
+    }
+
+    [[nodiscard]] bool AnyErcFirewallTripped() const noexcept {
+        for (const auto& [rid, tripped] : erc_firewall_tripped_) {
+            (void)rid;
+            if (tripped) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    void ClearEcologicalFirewall(uint64_t resource_id_hash) {
+        erc_firewall_tripped_[resource_id_hash] = false;
+    }
+
+    bool UpsertBccChannel(uint64_t u_node_hash, uint64_t v_node_hash, const PairwiseBccChannel& ch) {
+        if (u_node_hash == v_node_hash || (ch.balance_u_to_v_uj + ch.balance_v_to_u_uj) != 0LL) {
+            return false;
+        }
+        if (u_node_hash < v_node_hash) {
+            bcc_channels_[{u_node_hash, v_node_hash}] = ch;
+        } else {
+            PairwiseBccChannel flipped = ch;
+            flipped.balance_u_to_v_uj = ch.balance_v_to_u_uj;
+            flipped.balance_v_to_u_uj = ch.balance_u_to_v_uj;
+            flipped.credit_limit_u_to_v_uj = ch.credit_limit_v_to_u_uj;
+            flipped.credit_limit_v_to_u_uj = ch.credit_limit_u_to_v_uj;
+            bcc_channels_[{v_node_hash, u_node_hash}] = flipped;
+        }
+        return true;
+    }
+
+    [[nodiscard]] BccCycleClearingResult ExecuteCycleClearingPass() {
+        return ExecuteBccCycleClearingPass(bcc_channels_);
+    }
+
+    [[nodiscard]] CommonsJubileeResult ExecuteCommonsJubilee(const CommonsJubileeRequest& req) {
+        const CommonsJubileeResult res = oasis::daemons::storaged::ExecuteCommonsJubilee(bcc_channels_, req);
+        if (res.executed) {
+            ++jubilee_history_count_;
+        }
+        return res;
+    }
+
+    [[nodiscard]] const std::map<std::pair<uint64_t, uint64_t>, PairwiseBccChannel>& AllBccChannels() const noexcept {
+        return bcc_channels_;
+    }
+
+    [[nodiscard]] uint32_t JubileeCount() const noexcept {
+        return jubilee_history_count_;
+    }
+
 private:
     std::map<uint64_t, MerkleArtifactRecord> artifacts_{};
     std::map<uint64_t, ThermodynamicProofRecordV50> thermodynamic_proofs_{};
@@ -1157,8 +2036,16 @@ private:
     std::map<std::string, WorkshopDurableToolTwinV50> workshop_tools_{};
     std::map<std::string, ProofOfStewardshipRetrofitRecordV50> retrofit_records_{};
     int64_t cumulative_potw_exergy_uj_{0LL};
+    int64_t stewardship_pool_uj_{0LL};
+    int64_t ecological_maintenance_fund_uj_{0LL};
+    std::map<uint64_t, int64_t> steward_balances_uj_{};
+    std::map<uint64_t, EcologicalResourceConfig> ecological_resources_{};
+    std::map<uint64_t, bool> erc_firewall_tripped_{};
+    std::map<std::pair<uint64_t, uint64_t>, PairwiseBccChannel> bcc_channels_{};
     std::map<uint64_t, PreemptionReceiptRecordV50> preemption_receipts_{};
     DeltaCrdtLedgerEngine crdt_ledger_{};
+    uint32_t jubilee_history_count_{0U};
+    [[maybe_unused]] uint8_t pad_tail_[4]{0U};
 };
 
 } // namespace oasis::daemons::storaged

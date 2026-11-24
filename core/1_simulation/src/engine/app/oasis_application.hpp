@@ -144,8 +144,25 @@ enum class TaskStage : uint8_t {
     WALK_TO_FETCH_TOOL = 1,
     WALK_TO_STATION    = 2,
     PERFORM_WORK       = 3,
-    WALK_TO_PARK_TOOL  = 4
+    WALK_TO_PARK_TOOL  = 4,
+    ACTION_BLOCKED     = 5
 };
+
+struct alignas(8) Epic2StewardRuntimeState {
+    uint64_t      active_target_entity_uid{0ULL};
+    uint32_t      focus_bp{7400u};
+    uint32_t      ambient_temp_override_mk{0u};
+    uint32_t      whim_interval_accum_ms{0u};
+    uint32_t      active_whim_focus_restore_bp{0u};
+    uint32_t      active_whim_stress_drain_bp{0u};
+    IntentionKind active_intention_kind{IntentionKind::NONE};
+    uint8_t       whim_generation_enabled{1u};
+    uint8_t       cold_seek_triggered{0u};
+    uint8_t       pad_{0u};
+};
+static_assert(sizeof(Epic2StewardRuntimeState) == 32u &&
+              alignof(Epic2StewardRuntimeState) == 8u &&
+              std::is_trivially_copyable_v<Epic2StewardRuntimeState>);
 
 struct alignas(8) ActiveStewardTask {
     ActivityTimer                 work_timer{};
@@ -560,6 +577,12 @@ public:
         inner_thought_.reserve(512u);
         step_thought_scratch_.reserve(512u);
         last_completed_l4_task_id_.reserve(128u);
+        active_task_.affordance_id.reserve(64u);
+        active_task_.label.reserve(96u);
+        active_task_.target_entity_id.reserve(64u);
+        active_task_.required_tool_entity_id.reserve(64u);
+        active_task_.required_tool_id.reserve(64u);
+        active_task_.l4_task_id.reserve(64u);
         bfs_parent_buf_.reserve(grid_cells);
         bfs_visited_buf_.reserve(grid_cells);
         bfs_queue_buf_.reserve(grid_cells);
@@ -697,6 +720,116 @@ public:
     [[nodiscard]] AgentDrivesComponent& MutableStewardDrivesForTest() noexcept { return steward_drives_; }
     [[nodiscard]] std::string_view InnerThought() const noexcept { return inner_thought_; }
 
+    // EPIC-2 (STORY-2.2, STORY-2.3, STORY-2.5) zero-float / zero-alloc state accessors & controls
+    [[nodiscard]] uint32_t CurrentAmbientTempMilliKelvin() const noexcept {
+        return (epic2_runtime_.ambient_temp_override_mk > 0u)
+            ? epic2_runtime_.ambient_temp_override_mk
+            : clock_.AmbientTempMilliKelvin();
+    }
+    void SetAmbientTempOverrideMkForTest(uint32_t temp_mk) noexcept {
+        epic2_runtime_.ambient_temp_override_mk = temp_mk;
+    }
+    [[nodiscard]] uint32_t StewardFocusBp() const noexcept { return epic2_runtime_.focus_bp; }
+    void SetStewardFocusBpForTest(uint32_t bp) noexcept {
+        epic2_runtime_.focus_bp = std::min(ai::kBpScale, bp);
+    }
+    void SetWhimGenerationEnabledForTest(bool enabled) noexcept {
+        epic2_runtime_.whim_generation_enabled = enabled ? 1u : 0u;
+    }
+    [[nodiscard]] bool ColdWarmthSeekTriggered() const noexcept {
+        return epic2_runtime_.cold_seek_triggered != 0u;
+    }
+    [[nodiscard]] const AdvisoryIntentionQueue& StewardAdvisoryQueue() const noexcept {
+        return advisory_intention_queue_;
+    }
+    [[nodiscard]] AdvisoryIntentionQueue& MutableAdvisoryQueueForTest() noexcept {
+        return advisory_intention_queue_;
+    }
+    [[nodiscard]] const AffordanceSpatialHashGrid& SpatialAffordanceGrid() const noexcept {
+        return spatial_affordance_grid_;
+    }
+    [[nodiscard]] AffordanceSpatialHashGrid& MutableSpatialAffordanceGridForTest() noexcept {
+        return spatial_affordance_grid_;
+    }
+    [[nodiscard]] const TaskProgressWatchdog& StewardTaskWatchdog() const noexcept {
+        return task_watchdog_;
+    }
+    [[nodiscard]] TaskProgressWatchdog& MutableTaskWatchdogForTest() noexcept {
+        return task_watchdog_;
+    }
+    [[nodiscard]] WorldGrid& MutableWorldGridForTest() noexcept {
+        return world_grid_;
+    }
+    [[nodiscard]] const HumanAutonomyMetrics& StewardAutonomyMetrics() const noexcept {
+        return steward_autonomy_metrics_;
+    }
+    [[nodiscard]] const ActiveStewardTask& StewardActiveTask() const noexcept {
+        return active_task_;
+    }
+    [[nodiscard]] TaskStage StewardTaskStage() const noexcept {
+        return active_task_.stage;
+    }
+    [[nodiscard]] glm::vec3 StewardPos() const noexcept { return steward_pos_; }
+    void SetStewardPosForTest(int32_t x, int32_t y, int32_t z) noexcept {
+        steward_pos_ = glm::vec3(static_cast<float>(x), static_cast<float>(y), static_cast<float>(z));
+    }
+    [[nodiscard]] const std::vector<GridCoord>& AutonomyWalkPath() const noexcept {
+        return autonomy_walk_path_;
+    }
+
+    bool RegisterSpatialThermalEmitter(
+        uint64_t entity_uid,
+        int32_t  x_mm,
+        int32_t  y_mm,
+        int32_t  z_mm,
+        int32_t  stand_x,
+        int32_t  stand_y,
+        int32_t  stand_z,
+        uint32_t warmth_emission_mk = kDefaultThermalHeaterMk
+    ) noexcept {
+        AffordanceDescriptor desc{};
+        desc.affordance_hash         = ai::HashAffordanceId("aff.seek_warmth");
+        desc.entity_uid              = entity_uid;
+        desc.exergy_cost_uj          = 0LL;
+        desc.caloric_cost_uj         = 120'000LL;
+        desc.transform               = AffordanceSpatialTransformMm{x_mm, y_mm, z_mm, stand_x, stand_y, stand_z};
+        desc.required_skill_k_bp     = 0u;
+        desc.focus_drain_bp          = 0u;
+        desc.valence_bp              = 2200;
+        desc.warmth_emission_mk      = warmth_emission_mk;
+        desc.utility_base_bp         = 9200u;
+        desc.category_mask           = AffordanceCategoryMask::THERMAL_WARMTH | AffordanceCategoryMask::RESTORATIVE;
+        desc.requires_tool           = 0u;
+        desc.occupied                = 1u;
+        return spatial_affordance_grid_.InsertOrUpdate(desc);
+    }
+
+    bool EnqueuePlayerAdvisoryChore(
+        std::string_view aff_id,
+        std::string_view label,
+        std::string_view target_entity_id,
+        int32_t          tx,
+        int32_t          ty,
+        int32_t          tz,
+        uint32_t         utility_bp = 6000u,
+        uint32_t         nudge_bp = ai::kDefaultPlayerNudgeBp
+    ) noexcept {
+        return advisory_intention_queue_.EnqueueAdvisory(
+            aff_id, label, target_entity_id, tx, ty, tz, nudge_bp, utility_bp
+        );
+    }
+
+    bool DispatchNextAdvisoryOrWhimIfIdle() noexcept {
+        if (active_task_.stage != TaskStage::IDLE || advisory_intention_queue_.Empty()) {
+            return false;
+        }
+        AdvisoryIntentionSlot slot{};
+        if (!advisory_intention_queue_.PopFront(slot)) {
+            return false;
+        }
+        return DispatchIntentionSlotZeroAlloc(slot);
+    }
+
     [[nodiscard]] static QualitativeReadinessCue FormatQualitativeReadinessCue(
         const ai::SocraticActionContext& ctx
     ) noexcept {
@@ -729,6 +862,36 @@ public:
             return QualitativeReadinessCue{"Quiet Hours", "warn", "JUDGMENT"};
         }
         return QualitativeReadinessCue{"Ready", "ready", "NONE"};
+    }
+
+    [[nodiscard]] static constexpr std::string_view FormatDiegeticSocraticThoughtView(
+        const ai::SocraticResolutionOutcome& out
+    ) noexcept {
+        switch (out.reason_code) {
+            case ai::SocraticReasonCode::BLOCKED_ABILITY_ZERO:
+                return "I don't have the right tools or physical setup for this yet.";
+            case ai::SocraticReasonCode::HESITATED_PARTIAL_ABILITY:
+                return "My body is too strained right now to push through this.";
+            case ai::SocraticReasonCode::HESITATED_LOW_SKILL:
+                return "I don't know the technique well enough yet — maybe inspect or read the field guide first.";
+            case ai::SocraticReasonCode::HESITATED_LOW_WILL:
+                return "Honestly, I can't bring myself to repeat that again right now — maybe something varied or assistive would help.";
+            case ai::SocraticReasonCode::HESITATED_LOW_JUDGMENT:
+                return "Something tells me that isn't the wise call right now.";
+            case ai::SocraticReasonCode::ACTED_WITH_ABILITY_STRAIN:
+                return "Pushing through fatigue to finish — taking it slow so I don't sprain anything.";
+            case ai::SocraticReasonCode::ACTED_UNSKILLED_IMPROVISED:
+                return "Improvising my way through — paying close attention so I learn the feel of it.";
+            case ai::SocraticReasonCode::ACTED_RELUCTANT_RESENTMENT:
+                return "Doing this anyway, even though the routine feels heavy.";
+            case ai::SocraticReasonCode::ACTED_IMPULSIVE_JUDGMENT:
+                return "Going ahead, though my gut says to tread carefully.";
+            case ai::SocraticReasonCode::ACTED_TRIPLE_NEGATION_SURGE:
+                return "Under real pressure here — forcing this through despite fatigue, nerves, and thin know-how.";
+            case ai::SocraticReasonCode::ACTED_CLEAN:
+            default:
+                return "Ready to work calmly on the next task.";
+        }
     }
 
     [[nodiscard]] static std::string FormatDiegeticSocraticThought(
@@ -1154,6 +1317,7 @@ private:
         }
 
         EnsureContinuousChunkApronAndCompleteHomestead(seeds, use_procedural);
+        spatial_affordance_grid_.Clear();
         SpawnEntitiesFromSeeds(seeds);
         RefreshVirtualPinBusEndpoints();
         renderer_->SyncWorldChunkFromGrid(world_grid_, 1u);
@@ -1392,6 +1556,50 @@ private:
         }
 
         map_entities_.push_back(e);
+
+        // Register pure-integer spatial affordance descriptors into 8x8x8 dm AffordanceSpatialHashGrid (STORY-2.3)
+        if (const EntityArchetypeDef* arch_def = registry_.FindArchetype(seed.archetype_id)) {
+            for (const std::string& aid : arch_def->affordance_ids) {
+                const AffordanceDef* a_def = registry_.FindAffordance(aid);
+                AffordanceDescriptor desc{};
+                desc.affordance_hash = ai::HashAffordanceId(aid);
+                desc.entity_uid      = uid;
+                desc.transform       = AffordanceSpatialTransformMm{
+                    seed.x * 1000,
+                    seed.y * 1000,
+                    seed.z * 1000,
+                    meta.stand_x,
+                    meta.stand_y,
+                    meta.stand_z
+                };
+                if (a_def != nullptr) {
+                    desc.exergy_cost_uj  = static_cast<int64_t>(a_def->duration_sim_s) * 1'000LL;
+                    desc.caloric_cost_uj = static_cast<int64_t>(a_def->duration_sim_s) * 250LL;
+                    desc.requires_tool   = (!a_def->input_item_id.empty() || !a_def->output_item_id.empty()) ? 1u : 0u;
+                    desc.valence_bp      = static_cast<int32_t>(a_def->drive_delta_bp);
+                    if (a_def->drive_satisfied == "hunger" || a_def->drive_satisfied == "leisure" ||
+                        a_def->drive_satisfied == "energy" || a_def->drive_satisfied == "introspection") {
+                        desc.category_mask |= AffordanceCategoryMask::RESTORATIVE;
+                    } else if (desc.requires_tool != 0u) {
+                        desc.category_mask |= AffordanceCategoryMask::HAULING_WORK;
+                    }
+                }
+                desc.occupied = 1u;
+                (void)spatial_affordance_grid_.InsertOrUpdate(desc);
+            }
+        }
+        if (seed.archetype_id == "arch.induction_hearth_stove") {
+            (void)RegisterSpatialThermalEmitter(
+                uid,
+                seed.x * 1000,
+                seed.y * 1000,
+                seed.z * 1000,
+                meta.stand_x,
+                meta.stand_y,
+                meta.stand_z,
+                313'150u
+            );
+        }
         return e;
     }
 
@@ -1651,21 +1859,49 @@ public:
         [[maybe_unused]] uint8_t pad_[3]{0u, 0u, 0u};
     };
 
+    [[nodiscard]] const AffordanceDef* FindAffordanceNoAlloc(std::string_view aff_id) const noexcept {
+        for (const AffordanceDef& a : registry_.Affordances()) {
+            if (a.affordance_id == aff_id) {
+                return &a;
+            }
+        }
+        return nullptr;
+    }
+
+    [[nodiscard]] const ItemDef* FindItemNoAlloc(std::string_view item_id) const noexcept {
+        for (const ItemDef& it : registry_.Items()) {
+            if (it.item_id == item_id) {
+                return &it;
+            }
+        }
+        return nullptr;
+    }
+
+    [[nodiscard]] const HaulingToolDef* FindHaulingToolNoAlloc(std::string_view tool_id) const noexcept {
+        for (const HaulingToolDef& t : registry_.HaulingTools()) {
+            if (t.tool_id == tool_id) {
+                return &t;
+            }
+        }
+        return nullptr;
+    }
+
     [[nodiscard]] ResolvedHaulRequirement EvaluateAffordanceHaulRequirement(
         const AffordanceDef& aff,
         int32_t              target_x,
-        int32_t              target_z
+        int32_t              target_z,
+        bool                 build_ui_note = true
     ) const {
         ResolvedHaulRequirement req{};
         const ItemDef*          governing_item = nullptr;
         uint32_t                governing_qty  = 0u;
 
         if (!aff.input_item_id.empty() && aff.input_qty > 0u) {
-            governing_item = registry_.FindItem(aff.input_item_id);
+            governing_item = build_ui_note ? registry_.FindItem(aff.input_item_id) : FindItemNoAlloc(aff.input_item_id);
             governing_qty  = aff.input_qty;
         }
         if (!aff.output_item_id.empty() && aff.output_qty > 0u) {
-            const ItemDef* out_item = registry_.FindItem(aff.output_item_id);
+            const ItemDef* out_item = build_ui_note ? registry_.FindItem(aff.output_item_id) : FindItemNoAlloc(aff.output_item_id);
             if (out_item != nullptr &&
                 (governing_item == nullptr ||
                  out_item->matter_phase == MatterPhase::LIQUID ||
@@ -1687,7 +1923,9 @@ public:
             cur_eval.feasibility == HaulFeasibility::FEASIBLE) {
             req.effective_speed_bp = cur_eval.effective_speed_bp;
             req.tool_id            = currently_equipped->tool_id;
-            req.ui_note            = "Equipped " + currently_equipped->display_name;
+            if (build_ui_note) {
+                req.ui_note = "Equipped " + currently_equipped->display_name;
+            }
             return req;
         }
 
@@ -1713,7 +1951,9 @@ public:
             if (m.hauling_tool_id.empty() || !m.is_parked_in_world) {
                 continue;
             }
-            const HaulingToolDef* cand_def = registry_.FindHaulingTool(m.hauling_tool_id);
+            const HaulingToolDef* cand_def = build_ui_note
+                ? registry_.FindHaulingTool(m.hauling_tool_id)
+                : FindHaulingToolNoAlloc(m.hauling_tool_id);
             if (cand_def == nullptr) {
                 continue;
             }
@@ -1730,10 +1970,12 @@ public:
                 req.tool_id            = m.hauling_tool_id;
                 req.effective_speed_bp = eval.effective_speed_bp;
                 req.needs_tool_fetch   = true;
-                if (governing_item->matter_phase == MatterPhase::LIQUID) {
-                    req.ui_note = "Requires " + cand_def->display_name + " (Liquid)";
-                } else {
-                    req.ui_note = "Uses " + cand_def->display_name + " (" + std::to_string(std::max<uint64_t>(1ULL, total_mass_kg)) + " kg)";
+                if (build_ui_note) {
+                    if (governing_item->matter_phase == MatterPhase::LIQUID) {
+                        req.ui_note = "Requires " + cand_def->display_name + " (Liquid)";
+                    } else {
+                        req.ui_note = "Uses " + cand_def->display_name + " (" + std::to_string(std::max<uint64_t>(1ULL, total_mass_kg)) + " kg)";
+                    }
                 }
                 return req;
             }
@@ -1837,7 +2079,7 @@ public:
         ctx.environmental_hazard_bp = environmental_hazard_bp_;
         if (environmental_hazard_bp_ >= 5000u ||
             (!is_restorative &&
-             (steward_drives_.hydration_bp < 800u || clock_.AmbientTempMilliKelvin() <= 273150u))) {
+             (steward_drives_.hydration_bp < 800u || CurrentAmbientTempMilliKelvin() <= 273150u))) {
             ctx.context_flags |= ai::SocraticContextFlags::LETHAL_MORTALITY_THREAT;
             if (ctx.environmental_hazard_bp < 5000u) {
                 ctx.environmental_hazard_bp = 6000u;
@@ -1944,6 +2186,16 @@ public:
 
         const ResolvedHaulRequirement haul_req = EvaluateAffordanceHaulRequirement(*aff, haul_check_x, haul_check_z);
 
+        uint64_t resolved_target_uid = 0ULL;
+        if (target.is_alive() && target.has<EntitySpatialMetaComponent>()) {
+            resolved_target_uid = target.get<EntitySpatialMetaComponent>().entity_uid;
+        }
+        const uint64_t aff_hash = ai::HashAffordanceId(aff->affordance_id);
+        if (task_watchdog_.IsInBackoff(aff_hash, resolved_target_uid)) {
+            inner_thought_.assign("Still cooling down before retrying that blocked spot.");
+            return false;
+        }
+
         // Evaluate Four Socratic Pillars via Gentle Autonomy (D-2); retire unconditional task-locking.
         const ai::SocraticResolutionOutcome socratic_outcome =
             EvaluatePlayerNudge(aff->affordance_id, *aff, haul_req, ai::kDefaultPlayerNudgeBp);
@@ -1957,6 +2209,7 @@ public:
                 ai::AgentArchetypeKind::FOUNDER_01,
                 socratic_outcome.consequence.override_flags
             );
+            steward_autonomy_.player_task_locked = false;
             return false;
         }
 
@@ -1964,23 +2217,8 @@ public:
             (affordance_id == "aff.inspect" || affordance_id == kAffordanceInspectId ||
              affordance_id == "aff.look" || affordance_id == kAffordanceLookId);
         if (!is_observe) {
-            steward_monotony_ring_.RecordAction(ai::HashAffordanceId(aff->affordance_id));
+            steward_monotony_ring_.RecordAction(aff_hash);
         }
-
-        ActiveStewardTask task{};
-        task.socratic_consequence = socratic_outcome.consequence;
-        task.socratic_reason      = socratic_outcome.reason_code;
-        task.affordance_id        = aff->affordance_id;
-        task.label                = aff->label;
-        task.target_entity_id     = resolved_target_id;
-        task.l4_task_id           = FindActiveBpmnTaskForAffordance(aff->affordance_id);
-        task.target_x             = tx;
-        task.target_y             = ty;
-        task.target_z             = tz;
-        task.walk_speed_bp        = (haul_req.effective_speed_bp > 0u) ? haul_req.effective_speed_bp : kNominalWalkSpeedBp;
-
-        const uint32_t capped_sim_s = std::clamp(aff->duration_sim_s, 15u, 900u);
-        task.work_timer.Start(capped_sim_s * kSimMsPerSecond);
 
         const GridCoord cur_grid{
             static_cast<int32_t>(std::lround(steward_pos_.x)),
@@ -1988,30 +2226,195 @@ public:
             static_cast<int32_t>(std::lround(steward_pos_.z))
         };
 
+        // Reset active_task_ fields in-place to preserve pre-reserved heap capacities.
+        active_task_.socratic_consequence = socratic_outcome.consequence;
+        active_task_.socratic_reason      = socratic_outcome.reason_code;
+        active_task_.affordance_id.assign(aff->affordance_id);
+        active_task_.label.assign(aff->label);
+        active_task_.target_entity_id.assign(resolved_target_id);
+        active_task_.required_tool_entity_id.clear();
+        active_task_.required_tool_id.clear();
+        active_task_.l4_task_id.assign(FindActiveBpmnTaskForAffordance(aff->affordance_id));
+        active_task_.current_path.clear();
+        active_task_.path_cursor          = 0u;
+        active_task_.target_x             = tx;
+        active_task_.target_y             = ty;
+        active_task_.target_z             = tz;
+        active_task_.walk_speed_bp        = (haul_req.effective_speed_bp > 0u) ? haul_req.effective_speed_bp : kNominalWalkSpeedBp;
+        active_task_.stage                = TaskStage::IDLE;
+        active_task_.auto_park_tool_after = false;
+
+        const uint32_t capped_sim_s = std::clamp(aff->duration_sim_s, 15u, 900u);
+        active_task_.work_timer.Start(capped_sim_s * kSimMsPerSecond);
+
+        GridCoord first_goal{tx, 1, tz};
         if (haul_req.needs_tool_fetch && !haul_req.tool_entity_id.empty()) {
             flecs::entity tool_ent = FindEntityById(haul_req.tool_entity_id);
             if (tool_ent.is_alive() && tool_ent.has<EntitySpatialMetaComponent>()) {
                 const auto& tm              = tool_ent.get<EntitySpatialMetaComponent>();
-                task.required_tool_entity_id = tm.entity_id;
-                task.required_tool_id        = tm.hauling_tool_id;
-                task.auto_park_tool_after    = true;
-                task.stage                   = TaskStage::WALK_TO_FETCH_TOOL;
-                task.current_path            = ComputePathOnWorldGrid(cur_grid, GridCoord{tm.stand_x, 1, tm.stand_z});
-                task.path_cursor             = 0u;
-                inner_thought_               = "Heading to the garage bay to grab the " + tm.hauling_tool_id + " first.";
+                active_task_.required_tool_entity_id.assign(tm.entity_id);
+                active_task_.required_tool_id.assign(tm.hauling_tool_id);
+                active_task_.auto_park_tool_after = true;
+                active_task_.stage                = TaskStage::WALK_TO_FETCH_TOOL;
+                first_goal                        = GridCoord{tm.stand_x, 1, tm.stand_z};
+                ComputePathIntoBuffer(cur_grid, first_goal, active_task_.current_path);
+                active_task_.path_cursor          = 0u;
+                inner_thought_.assign("Heading to the garage bay to grab the ");
+                inner_thought_.append(tm.hauling_tool_id);
+                inner_thought_.append(" first.");
             }
         } else if (socratic_outcome.reason_code != ai::SocraticReasonCode::ACTED_CLEAN) {
             inner_thought_ = FormatDiegeticSocraticThought(socratic_outcome, aff->label);
         }
 
-        if (task.stage == TaskStage::IDLE) {
-            task.stage        = TaskStage::WALK_TO_STATION;
-            task.current_path = ComputePathOnWorldGrid(cur_grid, GridCoord{tx, 1, tz});
-            task.path_cursor  = 0u;
+        if (active_task_.stage == TaskStage::IDLE) {
+            active_task_.stage = TaskStage::WALK_TO_STATION;
+            ComputePathIntoBuffer(cur_grid, first_goal, active_task_.current_path);
+            active_task_.path_cursor = 0u;
         }
 
-        active_task_                         = std::move(task);
+        const uint32_t manhattan_d = static_cast<uint32_t>(
+            std::abs(first_goal.x - cur_grid.x) + std::abs(first_goal.z - cur_grid.z)
+        );
+        const int32_t sx_mm = static_cast<int32_t>(std::lround(steward_pos_.x * 1000.0f));
+        const int32_t sz_mm = static_cast<int32_t>(std::lround(steward_pos_.z * 1000.0f));
+        epic2_runtime_.active_target_entity_uid      = resolved_target_uid;
+        epic2_runtime_.active_intention_kind         = IntentionKind::PLAYER_ADVISORY;
+        epic2_runtime_.active_whim_focus_restore_bp  = 0u;
+        epic2_runtime_.active_whim_stress_drain_bp   = 0u;
+        task_watchdog_.BeginTask(
+            aff_hash,
+            resolved_target_uid,
+            std::max<uint32_t>(manhattan_d, static_cast<uint32_t>(active_task_.current_path.size())),
+            sx_mm,
+            sz_mm,
+            static_cast<uint8_t>(active_task_.stage)
+        );
+
         steward_autonomy_.player_task_locked = true;
+        return true;
+    }
+
+    // Zero-allocation dispatch for bounded AdvisoryIntentionQueue & Personal Whim items inside steady-state ticks.
+    bool DispatchIntentionSlotZeroAlloc(const AdvisoryIntentionSlot& slot) noexcept {
+        if (slot.active == 0u || active_task_.stage != TaskStage::IDLE) {
+            return false;
+        }
+        const std::string_view aff_id = slot.AffordanceIdView();
+        const AffordanceDef* aff = FindAffordanceNoAlloc(aff_id);
+        const AffordanceDef empty_aff{};
+        const AffordanceDef& eff_aff = (aff != nullptr) ? *aff : empty_aff;
+
+        const std::string_view target_view = slot.TargetEntityIdView();
+        flecs::entity target = !target_view.empty()
+            ? FindEntityById(target_view)
+            : FindEntityAtVoxel(slot.target_x, slot.target_y, slot.target_z);
+        int32_t  tx = slot.target_x;
+        int32_t  ty = std::max<int32_t>(1, slot.target_y);
+        int32_t  tz = slot.target_z;
+        uint64_t target_uid = 0ULL;
+
+        active_task_.target_entity_id.clear();
+        if (target.is_alive() && target.has<EntitySpatialMetaComponent>()) {
+            const auto& m = target.get<EntitySpatialMetaComponent>();
+            target_uid    = m.entity_uid;
+            tx            = m.stand_x;
+            ty            = m.stand_y;
+            tz            = m.stand_z;
+            active_task_.target_entity_id.assign(m.entity_id);
+        } else {
+            const GridCoord stand = FindBestAdjacentStandTile(tx, 1, tz);
+            tx = stand.x;
+            ty = stand.y;
+            tz = stand.z;
+            active_task_.target_entity_id.assign(target_view);
+        }
+
+        const uint64_t aff_hash = (slot.affordance_hash != 0ULL) ? slot.affordance_hash : ai::HashAffordanceId(aff_id);
+        if (task_watchdog_.IsInBackoff(aff_hash, target_uid)) {
+            return false;
+        }
+
+        const ResolvedHaulRequirement haul_req =
+            EvaluateAffordanceHaulRequirement(eff_aff, tx, tz, false);
+        const ai::SocraticResolutionOutcome socratic_outcome =
+            EvaluatePlayerNudge(aff_id, eff_aff, haul_req, slot.nudge_bp);
+        if (slot.kind != IntentionKind::PERSONAL_WHIM && socratic_outcome.acted == 0u) {
+            inner_thought_.assign(FormatDiegeticSocraticThoughtView(socratic_outcome));
+            RecordHomesteadDrudgeryDrop(
+                ai::AgentArchetypeKind::FOUNDER_01,
+                socratic_outcome.consequence.override_flags
+            );
+            steward_autonomy_.player_task_locked = false;
+            return false;
+        }
+
+        steward_monotony_ring_.RecordAction(aff_hash);
+
+        const GridCoord cur_grid{
+            static_cast<int32_t>(std::lround(steward_pos_.x)),
+            1,
+            static_cast<int32_t>(std::lround(steward_pos_.z))
+        };
+
+        active_task_.socratic_consequence = socratic_outcome.consequence;
+        active_task_.socratic_reason      = socratic_outcome.reason_code;
+        active_task_.affordance_id.assign(aff_id);
+        active_task_.label.assign(slot.LabelView().empty() ? aff_id : slot.LabelView());
+        active_task_.required_tool_entity_id.clear();
+        active_task_.required_tool_id.clear();
+        active_task_.l4_task_id.clear();
+        active_task_.current_path.clear();
+        active_task_.path_cursor          = 0u;
+        active_task_.target_x             = tx;
+        active_task_.target_y             = ty;
+        active_task_.target_z             = tz;
+        active_task_.walk_speed_bp        = (haul_req.effective_speed_bp > 0u) ? haul_req.effective_speed_bp : kNominalWalkSpeedBp;
+        active_task_.auto_park_tool_after = false;
+
+        const uint32_t base_dur_s   = (aff != nullptr) ? aff->duration_sim_s : 180u;
+        const uint32_t capped_sim_s = (slot.kind == IntentionKind::PERSONAL_WHIM)
+            ? std::clamp(base_dur_s, 15u, 300u)
+            : std::clamp(base_dur_s, 15u, 900u);
+        active_task_.work_timer.Start(capped_sim_s * kSimMsPerSecond);
+
+        GridCoord first_goal{tx, 1, tz};
+        active_task_.stage = TaskStage::WALK_TO_STATION;
+        if (haul_req.needs_tool_fetch && !haul_req.tool_entity_id.empty()) {
+            flecs::entity tool_ent = FindEntityById(haul_req.tool_entity_id);
+            if (tool_ent.is_alive() && tool_ent.has<EntitySpatialMetaComponent>()) {
+                const auto& tm              = tool_ent.get<EntitySpatialMetaComponent>();
+                active_task_.required_tool_entity_id.assign(tm.entity_id);
+                active_task_.required_tool_id.assign(tm.hauling_tool_id);
+                active_task_.auto_park_tool_after = true;
+                active_task_.stage                = TaskStage::WALK_TO_FETCH_TOOL;
+                first_goal                        = GridCoord{tm.stand_x, 1, tm.stand_z};
+            }
+        }
+        ComputePathIntoBuffer(cur_grid, first_goal, active_task_.current_path);
+
+        const uint32_t manhattan_d = static_cast<uint32_t>(
+            std::abs(first_goal.x - cur_grid.x) + std::abs(first_goal.z - cur_grid.z)
+        );
+        const int32_t sx_mm = static_cast<int32_t>(std::lround(steward_pos_.x * 1000.0f));
+        const int32_t sz_mm = static_cast<int32_t>(std::lround(steward_pos_.z * 1000.0f));
+        epic2_runtime_.active_target_entity_uid     = target_uid;
+        epic2_runtime_.active_intention_kind        = slot.kind;
+        epic2_runtime_.active_whim_focus_restore_bp = slot.focus_restore_bp;
+        epic2_runtime_.active_whim_stress_drain_bp  = slot.stress_reduction_bp;
+        task_watchdog_.BeginTask(
+            aff_hash,
+            target_uid,
+            std::max<uint32_t>(manhattan_d, static_cast<uint32_t>(active_task_.current_path.size())),
+            sx_mm,
+            sz_mm,
+            static_cast<uint8_t>(active_task_.stage)
+        );
+
+        steward_autonomy_.player_task_locked = true;
+        if (!slot.LabelView().empty()) {
+            inner_thought_.assign(slot.LabelView());
+        }
         return true;
     }
 
@@ -2181,7 +2584,7 @@ private:
                     : (steward_minor_sprain_remaining_sim_s_ - whole_sim_s);
             }
             RefreshVirtualPinBusEndpoints();
-            pin_bus_.StepBoundDomains(clock_.AmbientTempMilliKelvin(), whole_sim_s);
+            pin_bus_.StepBoundDomains(CurrentAmbientTempMilliKelvin(), whole_sim_s);
 
             for (flecs::entity e : map_entities_) {
                 if (!e.is_alive() || !e.has<EntitySpatialMetaComponent>() ||
@@ -2224,10 +2627,38 @@ private:
             }
         }
 
-        // 2. Step active Steward task & hauling physics state machine
+        // 2. Step active Steward task, stall/lease watchdog, & bounded advisory/whim queue (zero alloc)
+        task_watchdog_.AdvanceCooldowns(sim_dt_ms);
         StepStewardActiveTask(sim_dt_ms);
 
-        // 3. Step Steward UtilityAutonomySystem (20-40 sim-min calm dwells & Socratic monotony filter)
+        if (epic2_runtime_.whim_generation_enabled != 0u &&
+            active_task_.stage != TaskStage::ACTION_BLOCKED &&
+            !advisory_intention_queue_.Full()) {
+            epic2_runtime_.whim_interval_accum_ms += sim_dt_ms;
+            if (epic2_runtime_.whim_interval_accum_ms >= (5u * kSimMsPerMinute)) {
+                epic2_runtime_.whim_interval_accum_ms = 0u;
+                AdvisoryIntentionSlot whim{};
+                if (UtilityAutonomySystem::TryGenerateSpontaneousWhim(
+                        steward_drives_,
+                        steward_personality_,
+                        steward_monotony_ring_,
+                        epic2_runtime_.focus_bp,
+                        steward_stress_bp_,
+                        socratic_rng_state_,
+                        whim,
+                        4500u)) {
+                    (void)advisory_intention_queue_.InterleaveWhim(whim);
+                }
+            }
+        }
+        const uint32_t ambient_mk = CurrentAmbientTempMilliKelvin();
+        if (active_task_.stage == TaskStage::IDLE &&
+            !advisory_intention_queue_.Empty() &&
+            !aff_cold_override_check_suppressed(ambient_mk)) {
+            (void)DispatchNextAdvisoryOrWhimIfIdle();
+        }
+
+        // 3. Step Steward UtilityAutonomySystem (20-40 sim-min calm dwells, Socratic monotony & 25% hysteresis)
         step_thought_scratch_.clear();
         const AutonomousActivity prev_act = steward_autonomy_.current_activity;
         const AutonomousActivity cur_act  = UtilityAutonomySystem::StepHumanAutonomy(
@@ -2238,7 +2669,9 @@ private:
             &step_thought_scratch_,
             &steward_monotony_ring_,
             &steward_personality_,
-            &last_socratic_outcome_
+            &last_socratic_outcome_,
+            ambient_mk,
+            &steward_autonomy_metrics_
         );
         if (!step_thought_scratch_.empty()) {
             inner_thought_.assign(step_thought_scratch_);
@@ -2266,9 +2699,36 @@ private:
         }
     }
 
+    [[nodiscard]] static constexpr bool aff_cold_override_check_suppressed(uint32_t ambient_mk) noexcept {
+        return AffordanceSpatialHashGrid::IsColdThermalEmergency(ambient_mk);
+    }
+
     void RouteStewardToAutonomousHabitStation(AutonomousActivity act) {
+        if (act == AutonomousActivity::HUMAN_SEEK_WARMTH) {
+            epic2_runtime_.cold_seek_triggered = 1u;
+            const int32_t sx_mm = static_cast<int32_t>(std::lround(steward_pos_.x * 1000.0f));
+            const int32_t sy_mm = static_cast<int32_t>(std::lround(steward_pos_.y * 1000.0f));
+            const int32_t sz_mm = static_cast<int32_t>(std::lround(steward_pos_.z * 1000.0f));
+            AffordanceDescriptor best_warmth{};
+            if (spatial_affordance_grid_.FindNearestWarmthSource(sx_mm, sy_mm, sz_mm, 290'000u, best_warmth)) {
+                const GridCoord cur{
+                    static_cast<int32_t>(std::lround(steward_pos_.x)),
+                    1,
+                    static_cast<int32_t>(std::lround(steward_pos_.z))
+                };
+                ComputePathIntoBuffer(
+                    cur,
+                    GridCoord{best_warmth.transform.stand_voxel_x, 1, best_warmth.transform.stand_voxel_z},
+                    autonomy_walk_path_
+                );
+                autonomy_walk_cursor_ = 0u;
+                return;
+            }
+        }
+
         std::string_view target_arch = "arch.living_room_couch";
         switch (act) {
+            case AutonomousActivity::HUMAN_SEEK_WARMTH:   target_arch = "arch.induction_hearth_stove"; break;
             case AutonomousActivity::HUMAN_READING:       target_arch = "arch.reference_archive_shelf"; break;
             case AutonomousActivity::HUMAN_GAMING_MEDIA:  target_arch = "arch.living_room_couch"; break;
             case AutonomousActivity::HUMAN_SOCIAL_CHAT:   target_arch = "arch.homelab_cad_workstation"; break;
@@ -2298,6 +2758,9 @@ private:
         uint32_t                      sim_dt_ms,
         uint32_t                      speed_bp
     ) noexcept {
+        if (speed_bp == 0u || sim_dt_ms == 0u) {
+            return cursor >= path.size();
+        }
         if (cursor >= path.size()) {
             return true;
         }
@@ -2325,13 +2788,49 @@ private:
         return cursor >= path.size();
     }
 
+    [[nodiscard]] bool IsNextPathStepObstructed() const noexcept {
+        if (active_task_.path_cursor >= active_task_.current_path.size()) {
+            return false;
+        }
+        const GridCoord& wp = active_task_.current_path[active_task_.path_cursor];
+        if (!world_grid_.InBounds(wp.x, 1, wp.z) ||
+            world_grid_.GetVoxel(wp.x, 0, wp.z) == MAT_VOXEL_AIR ||
+            !detail::IsVoxelPassableForAgent(world_grid_.GetVoxel(wp.x, 1, wp.z))) {
+            return true;
+        }
+        // Detect unroutable BFS fallback jump (> 1 tile discontinuity when BFS failed)
+        if (active_task_.current_path.size() == 1u) {
+            const int32_t cx = static_cast<int32_t>(std::lround(steward_pos_.x));
+            const int32_t cz = static_cast<int32_t>(std::lround(steward_pos_.z));
+            const int32_t manhattan = std::abs(wp.x - cx) + std::abs(wp.z - cz);
+            if (manhattan > 1) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    void TransitionActiveTaskToBlocked() noexcept {
+        if (!steward_equipped_tool_.source_rack_entity_id.empty()) {
+            ParkEquippedHaulingTool();
+        }
+        active_task_.current_path.clear();
+        active_task_.path_cursor             = 0u;
+        active_task_.stage                   = TaskStage::ACTION_BLOCKED;
+        epic2_runtime_.active_intention_kind = IntentionKind::NONE;
+        steward_autonomy_.player_task_locked = false;
+        inner_thought_.assign("Blocked on the way — releasing task lock and waiting before retrying.");
+    }
+
     void StepStewardActiveTask(uint32_t sim_dt_ms) {
-        if (active_task_.stage == TaskStage::IDLE) {
+        if (active_task_.stage == TaskStage::IDLE ||
+            active_task_.stage == TaskStage::ACTION_BLOCKED) {
             return;
         }
 
         if (active_task_.stage == TaskStage::WALK_TO_FETCH_TOOL) {
-            if (AdvanceAgentAlongPath(
+            if (active_task_.walk_speed_bp > 0u && !IsNextPathStepObstructed() &&
+                AdvanceAgentAlongPath(
                     steward_pos_,
                     active_task_.current_path,
                     active_task_.path_cursor,
@@ -2351,11 +2850,9 @@ private:
                 active_task_.path_cursor = 0u;
                 active_task_.stage       = TaskStage::WALK_TO_STATION;
             }
-            return;
-        }
-
-        if (active_task_.stage == TaskStage::WALK_TO_STATION) {
-            if (AdvanceAgentAlongPath(
+        } else if (active_task_.stage == TaskStage::WALK_TO_STATION) {
+            if (!IsNextPathStepObstructed() &&
+                AdvanceAgentAlongPath(
                     steward_pos_,
                     active_task_.current_path,
                     active_task_.path_cursor,
@@ -2363,10 +2860,7 @@ private:
                     active_task_.walk_speed_bp)) {
                 active_task_.stage = TaskStage::PERFORM_WORK;
             }
-            return;
-        }
-
-        if (active_task_.stage == TaskStage::PERFORM_WORK) {
+        } else if (active_task_.stage == TaskStage::PERFORM_WORK) {
             if (active_task_.work_timer.Advance(sim_dt_ms)) {
                 ApplyCompletedAffordanceEffects();
                 if (active_task_.auto_park_tool_after && !steward_equipped_tool_.source_rack_entity_id.empty()) {
@@ -2385,16 +2879,18 @@ private:
                         );
                         active_task_.path_cursor = 0u;
                         active_task_.stage       = TaskStage::WALK_TO_PARK_TOOL;
+                    } else {
+                        FinishActiveTask();
                         return;
                     }
+                } else {
+                    FinishActiveTask();
+                    return;
                 }
-                FinishActiveTask();
             }
-            return;
-        }
-
-        if (active_task_.stage == TaskStage::WALK_TO_PARK_TOOL) {
-            if (AdvanceAgentAlongPath(
+        } else if (active_task_.stage == TaskStage::WALK_TO_PARK_TOOL) {
+            if (!IsNextPathStepObstructed() &&
+                AdvanceAgentAlongPath(
                     steward_pos_,
                     active_task_.current_path,
                     active_task_.path_cursor,
@@ -2402,7 +2898,23 @@ private:
                     kNominalWalkSpeedBp)) {
                 ParkEquippedHaulingTool();
                 FinishActiveTask();
+                return;
             }
+        }
+
+        // Evaluate 30-tick progress watchdog & DistanceAdaptiveLease heartbeat
+        const int32_t cur_x_mm = static_cast<int32_t>(std::lround(steward_pos_.x * 1000.0f));
+        const int32_t cur_z_mm = static_cast<int32_t>(std::lround(steward_pos_.z * 1000.0f));
+        const uint32_t rem_path_tiles = (active_task_.path_cursor < active_task_.current_path.size())
+            ? static_cast<uint32_t>(active_task_.current_path.size() - active_task_.path_cursor)
+            : 0u;
+        if (!task_watchdog_.StepActiveTaskProgress(
+                cur_x_mm,
+                cur_z_mm,
+                active_task_.work_timer.elapsed_sim_ms,
+                static_cast<uint8_t>(active_task_.stage),
+                rem_path_tiles)) {
+            TransitionActiveTaskToBlocked();
         }
     }
 
@@ -2445,10 +2957,49 @@ private:
         if (!active_task_.l4_task_id.empty()) {
             last_completed_l4_task_id_.assign(active_task_.l4_task_id);
         }
-        std::vector<GridCoord> saved_path = std::move(active_task_.current_path);
-        saved_path.clear();
-        active_task_                         = ActiveStewardTask{};
-        active_task_.current_path            = std::move(saved_path);
+        const uint64_t completed_hash = ai::HashAffordanceId(active_task_.affordance_id);
+        task_watchdog_.ClearBackoff(completed_hash, epic2_runtime_.active_target_entity_uid);
+        task_watchdog_.StopWatchingCleanly();
+
+        if (epic2_runtime_.active_intention_kind == IntentionKind::PERSONAL_WHIM) {
+            AdvisoryIntentionSlot whim_reward{};
+            whim_reward.kind                = IntentionKind::PERSONAL_WHIM;
+            whim_reward.focus_restore_bp    = (epic2_runtime_.active_whim_focus_restore_bp > 0u)
+                ? epic2_runtime_.active_whim_focus_restore_bp
+                : kWhimFocusRestoreBp;
+            whim_reward.stress_reduction_bp = (epic2_runtime_.active_whim_stress_drain_bp > 0u)
+                ? epic2_runtime_.active_whim_stress_drain_bp
+                : kWhimStressDrainBp;
+            UtilityAutonomySystem::ApplyWhimCompletionEffects(
+                epic2_runtime_.focus_bp,
+                steward_stress_bp_,
+                &steward_drives_,
+                whim_reward
+            );
+            advisory_intention_queue_.MarkSlotCompleted(IntentionKind::PERSONAL_WHIM);
+        } else if (epic2_runtime_.active_intention_kind == IntentionKind::PLAYER_ADVISORY) {
+            advisory_intention_queue_.MarkSlotCompleted(IntentionKind::PLAYER_ADVISORY);
+        }
+
+        epic2_runtime_.active_target_entity_uid     = 0ULL;
+        epic2_runtime_.active_intention_kind        = IntentionKind::NONE;
+        epic2_runtime_.active_whim_focus_restore_bp = 0u;
+        epic2_runtime_.active_whim_stress_drain_bp  = 0u;
+
+        active_task_.work_timer.Reset();
+        active_task_.socratic_consequence = ai::ActionOverrideConsequence{};
+        active_task_.affordance_id.clear();
+        active_task_.label.clear();
+        active_task_.target_entity_id.clear();
+        active_task_.required_tool_entity_id.clear();
+        active_task_.required_tool_id.clear();
+        active_task_.l4_task_id.clear();
+        active_task_.current_path.clear();
+        active_task_.path_cursor          = 0u;
+        active_task_.walk_speed_bp        = kNominalWalkSpeedBp;
+        active_task_.stage                = TaskStage::IDLE;
+        active_task_.auto_park_tool_after = false;
+        active_task_.socratic_reason      = ai::SocraticReasonCode::ACTED_CLEAN;
         steward_autonomy_.player_task_locked = false;
     }
 
@@ -2495,7 +3046,7 @@ private:
 
     void ApplyCompletedAffordanceEffects() {
         const ai::ActionOverrideConsequence cons = active_task_.socratic_consequence;
-        const std::string completed_aff_id       = active_task_.affordance_id;
+        const std::string_view completed_aff_id  = active_task_.affordance_id;
         ApplyCompletedAffordanceCore();
         ApplySocraticPostActionConsequences(completed_aff_id, cons);
     }
@@ -3896,6 +4447,9 @@ private:
                 stage_str       = "WORKING";
                 progress_pct    = 20u + ((active_task_.work_timer.ProgressBasisPoints() * 75u) / 10000u);
                 remaining_sim_s = active_task_.work_timer.RemainingSimMs() / kSimMsPerSecond;
+            } else if (active_task_.stage == TaskStage::ACTION_BLOCKED) {
+                stage_str    = "ACTION_BLOCKED";
+                progress_pct = 0u;
             } else {
                 stage_str    = "PARKING_TOOL";
                 progress_pct = 97u;
@@ -4136,6 +4690,11 @@ private:
     ai::SocraticResolutionOutcome                        last_hen_socratic_outcome_{};
     oasis::uhai::SpatialIntentPayload                    last_dispatched_spatial_intent_{};
     ScenarioZeroRackState                                scenario_zero_rack_{};
+    AffordanceSpatialHashGrid                            spatial_affordance_grid_{};
+    AdvisoryIntentionQueue                               advisory_intention_queue_{};
+    TaskProgressWatchdog                                 task_watchdog_{};
+    Epic2StewardRuntimeState                             epic2_runtime_{};
+    HumanAutonomyMetrics                                 steward_autonomy_metrics_{};
     int64_t                                              scenario_zero_shower_energy_rem_uj_{0LL};
     int64_t                                              scenario_zero_office_energy_rem_uj_{0LL};
     uint64_t                                             scenario_zero_wear_rem_uj_{0ULL};
