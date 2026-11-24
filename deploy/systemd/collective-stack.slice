@@ -1,0 +1,14 @@
+[Unit]
+Description=Collective Sovereign Stack 9-Daemon Cgroups v2 Resource Slice
+Documentation=file:///Users/raffaine/dev/collective/SOVEREIGN_STACK_BACKLOG.md
+Before=slices.target
+
+[Slice]
+MemoryAccounting=true
+CPUAccounting=true
+IOAccounting=true
+TasksAccounting=true
+MemoryHigh=300M
+MemoryMax=320M
+MemorySwapMax=0
+CPUQuota=400%

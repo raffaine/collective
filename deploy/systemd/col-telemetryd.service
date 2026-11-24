@@ -1,0 +1,27 @@
+[Unit]
+Description=Collective Sovereign Stack L1/L2 UHAI Telemetry & Airgap Filter Daemon
+After=local-fs.target
+PartOf=collective-stack.slice
+
+[Service]
+Type=simple
+Slice=collective-stack.slice
+MemoryAccounting=true
+MemoryHigh=20M
+MemoryMax=24M
+MemorySwapMax=0
+CPUQuota=50%
+OOMScoreAdjust=-300
+RuntimeDirectory=collective_sockets
+RuntimeDirectoryMode=0750
+ExecStart=/usr/local/bin/col_telemetryd
+Restart=on-failure
+RestartSec=2s
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/dev/shm %t/collective_sockets
+
+[Install]
+WantedBy=multi-user.target

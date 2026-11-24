@@ -17,6 +17,7 @@
 #include <spdlog/spdlog.h>
 #include "uhai/uhai_ring_buffer.hpp"
 #include "adversary_engine.hpp"
+#include "../../stack/uds_ipc_transport.hpp"
 
 static std::atomic<bool> g_running{true};
 
@@ -28,6 +29,7 @@ static void SignalHandler(int signum) {
 int main(int argc, char* argv[]) {
     std::string shm_name = oasis::uhai::DEFAULT_SHM_NAME;
     std::string migration_shm_name = oasis::uhai::DEFAULT_MIGRATION_WAVE_SHM_NAME;
+    std::string uds_in_path{};
     uint64_t max_ticks = 0;
     int frequency_hz = 10;
     uint8_t threat_level_raw = 1; // Default LEVEL_1_STANDARD
@@ -40,6 +42,11 @@ int main(int argc, char* argv[]) {
             shm_name = argv[++i];
         } else if (arg == "--migration-shm" && i + 1 < argc) {
             migration_shm_name = argv[++i];
+        } else if (arg == "--uds-in" && i + 1 < argc) {
+            uds_in_path = argv[++i];
+        } else if (arg == "--uds-out" && i + 1 < argc) {
+            spdlog::error("[col-adversaryd] Layer 7 DMZ strictly prohibits arbitrary --uds-out paths: {}", argv[++i]);
+            return 1;
         } else if ((arg == "--ticks" || arg == "--max-ticks") && i + 1 < argc) {
             max_ticks = std::stoull(argv[++i]);
         } else if (arg == "--frequency" && i + 1 < argc) {
@@ -57,6 +64,7 @@ int main(int argc, char* argv[]) {
             std::cout << "Usage: col-adversaryd [options]\n"
                       << "  --shm-name <name>      Shared memory object name (default: " << oasis::uhai::DEFAULT_SHM_NAME << ")\n"
                       << "  --migration-shm <name> Migration wave SHM channel (default: " << oasis::uhai::DEFAULT_MIGRATION_WAVE_SHM_NAME << ")\n"
+                      << "  --uds-in <path>        Optional adjacent UDS server socket (e.g. l6_l7.sock)\n"
                       << "  --max-ticks <N>        Exit cleanly after executing N real-time ticks\n"
                       << "  --ticks <N>            Alias for --max-ticks\n"
                       << "  --frequency <Hz>       Tick frequency in Hz (default: 10)\n"
@@ -66,6 +74,19 @@ int main(int argc, char* argv[]) {
                       << "  --help                 Display this help message\n";
             return 0;
         }
+    }
+
+    if (!uds_in_path.empty() && !oasis::stack::ipc::IsAllowedAdjacentSocketPath(uds_in_path)) {
+        spdlog::error("[col-adversaryd] Rejected non-adjacent --uds-in socket path: {}", uds_in_path);
+        return 1;
+    }
+    oasis::stack::ipc::UdsServerSocket uds_in_server;
+    if (!uds_in_path.empty()) {
+        if (!uds_in_server.Listen(uds_in_path)) {
+            spdlog::error("[col-adversaryd] Failed to listen on --uds-in '{}'", uds_in_path);
+            return 1;
+        }
+        spdlog::info("[col-adversaryd] Listening on adjacent UDS socket: {}", uds_in_path);
     }
 
     std::signal(SIGINT, SignalHandler);
@@ -173,6 +194,13 @@ int main(int argc, char* argv[]) {
 
     while (g_running.load(std::memory_order_relaxed)) {
         adv_tick++;
+
+        if (uds_in_server.IsListening()) {
+            (void)uds_in_server.StepAcceptAndProcessOnce(0, [&](std::string_view frame) {
+                spdlog::info("[col-adversaryd] UDS RX {}: {}", uds_in_path, frame);
+                return std::string("ACK|COL-ADVERSARYD");
+            });
+        }
 
         // Drain telemetry from UHAI buffer
         oasis::uhai::TelemetrySample sample{};

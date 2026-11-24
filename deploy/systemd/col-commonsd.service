@@ -1,0 +1,27 @@
+[Unit]
+Description=Collective Sovereign Stack L5/L6 Polycentric Commons & Agora Clearing Daemon
+After=col-kmsd.service
+Requires=col-kmsd.service
+PartOf=collective-stack.slice
+
+[Service]
+Type=simple
+Slice=collective-stack.slice
+MemoryAccounting=true
+MemoryHigh=38M
+MemoryMax=44M
+MemorySwapMax=0
+CPUQuota=60%
+RuntimeDirectory=collective_sockets
+RuntimeDirectoryMode=0750
+ExecStart=/usr/local/bin/col_commonsd --frequency 5 --uds-socket %t/collective_sockets/gw_l6.sock --uds-in %t/collective_sockets/l5_l6.sock --uds-out %t/collective_sockets/l6_l7.sock
+Restart=on-failure
+RestartSec=2s
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=%t/collective_sockets
+
+[Install]
+WantedBy=multi-user.target

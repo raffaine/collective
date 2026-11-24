@@ -1,0 +1,27 @@
+[Unit]
+Description=Collective Sovereign Stack L5 Cryptographic Trust-Ring & FROST Key Management Daemon
+After=col-execd.service
+Requires=col-execd.service
+PartOf=collective-stack.slice
+
+[Service]
+Type=simple
+Slice=collective-stack.slice
+MemoryAccounting=true
+MemoryHigh=36M
+MemoryMax=40M
+MemorySwapMax=0
+CPUQuota=50%
+RuntimeDirectory=collective_sockets
+RuntimeDirectoryMode=0750
+ExecStart=/usr/local/bin/col_kmsd --frequency 5 --uds-in %t/collective_sockets/l4_l5.sock --uds-out %t/collective_sockets/l5_l6.sock
+Restart=on-failure
+RestartSec=2s
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=%t/collective_sockets /var/lib/collective/kmsd
+
+[Install]
+WantedBy=multi-user.target

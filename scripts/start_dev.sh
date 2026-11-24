@@ -14,6 +14,7 @@ echo "[1/4] Cleaning up previous background processes..."
 pkill -f "col-gatewayd" || true
 pkill -f "col_gatewayd" || true
 pkill -f "col-meshd" || true
+pkill -f "dev_http_server.py" || true
 pkill -f "http.server 8080" || true
 pkill -f "http.server 8081" || true
 
@@ -30,19 +31,20 @@ cd "$REPO_ROOT/core/1_simulation/src/build_native"
 GATEWAY_PID=$!
 echo "  -> col-gatewayd running on port 8443 (PID: $GATEWAY_PID)"
 
-# 4. Launch the UIs (bound to 127.0.0.1 so Chrome treats localhost as a Secure Context for WebGPU)
-echo "[4/4] Starting Local Web Servers..."
-python3 -m http.server 8080 --bind 127.0.0.1 --directory "$REPO_ROOT/core/1_simulation/src/build_wasm" &
+# 4. Launch the UIs with COOP/COEP/CORP isolation on 127.0.0.1 (WebGPU + SharedArrayBuffer)
+echo "[4/4] Starting Cross-Origin Isolated Local Web Servers..."
+python3 "$REPO_ROOT/scripts/dev_http_server.py" --bind 127.0.0.1 --port 8080 --directory "$REPO_ROOT/core/1_simulation/src/build_wasm" &
 OASIS_PID=$!
 echo "  -> Oasis Engine (Layer 1) running at:  http://localhost:8080/oasis_engine.html"
 
-python3 -m http.server 8081 --bind 127.0.0.1 --directory "$REPO_ROOT/core/1_simulation/src/web/companion" &
+python3 "$REPO_ROOT/scripts/dev_http_server.py" --bind 127.0.0.1 --port 8081 --directory "$REPO_ROOT/core/1_simulation/src/web" &
 COMPANION_PID=$!
-echo "  -> Companion App (Layer 6) running at: http://localhost:8081"
+echo "  -> Companion App (Layer 6) running at: http://localhost:8081/companion/index.html"
 
 echo "========================================="
 echo " ✅ Dev Loop Active!"
 echo " - Open http://localhost:8080/oasis_engine.html in Google Chrome"
+echo " - Standalone L6 Companion: http://localhost:8081/companion/index.html"
 echo " - Press Ctrl+C to shutdown all services."
 echo "========================================="
 

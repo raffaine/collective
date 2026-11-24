@@ -619,6 +619,12 @@ struct alignas(8) HttpResponse {
     std::unordered_map<std::string, std::string> headers;
     std::string body;
 
+    static void ApplyCrossOriginIsolationHeaders(HttpResponse& res) {
+        res.headers["Cross-Origin-Opener-Policy"] = "same-origin";
+        res.headers["Cross-Origin-Embedder-Policy"] = "require-corp";
+        res.headers["Cross-Origin-Resource-Policy"] = "cross-origin";
+    }
+
     static HttpResponse Json(int status, const std::string& json_body) {
         HttpResponse res;
         res.status_code = status;
@@ -628,6 +634,7 @@ struct alignas(8) HttpResponse {
         res.headers["Access-Control-Allow-Methods"] = "GET, POST, PUT, DELETE, OPTIONS";
         res.headers["Access-Control-Allow-Headers"] =
             "Content-Type, Authorization, X-Collective-Signature, X-Collective-Capability-Token";
+        ApplyCrossOriginIsolationHeaders(res);
         res.body = json_body;
         return res;
     }
@@ -641,6 +648,7 @@ struct alignas(8) HttpResponse {
         res.headers["Access-Control-Allow-Methods"] = "GET, POST, PUT, DELETE, OPTIONS";
         res.headers["Access-Control-Allow-Headers"] =
             "Content-Type, Authorization, X-Collective-Signature, X-Collective-Capability-Token";
+        ApplyCrossOriginIsolationHeaders(res);
         res.body = text;
         return res;
     }
@@ -654,6 +662,7 @@ struct alignas(8) HttpResponse {
         res.headers["Access-Control-Allow-Origin"] = "*";
         res.headers["Access-Control-Allow-Methods"] = "GET, OPTIONS";
         res.headers["Allow"] = "GET, OPTIONS";
+        ApplyCrossOriginIsolationHeaders(res);
         std::ostringstream oss;
         oss << "{\n"
             << "  \"error\": \"" << error_id << "\",\n"
@@ -673,6 +682,7 @@ struct alignas(8) HttpResponse {
         res.headers["Access-Control-Allow-Origin"] = "*";
         res.headers["Access-Control-Allow-Headers"] =
             "Content-Type, Authorization, X-Collective-Signature, X-Collective-Capability-Token";
+        ApplyCrossOriginIsolationHeaders(res);
         std::ostringstream oss;
         oss << "{\n"
             << "  \"error\": \"" << error_id << "\",\n"
@@ -690,6 +700,7 @@ struct alignas(8) HttpResponse {
         res.status_text = "Forbidden";
         res.headers["Content-Type"] = "application/json; charset=utf-8";
         res.headers["Access-Control-Allow-Origin"] = "*";
+        ApplyCrossOriginIsolationHeaders(res);
         std::ostringstream oss;
         oss << "{\n"
             << "  \"error\": \"" << error_id << "\",\n"
@@ -713,6 +724,15 @@ struct alignas(8) HttpResponse {
         oss << "HTTP/1.1 " << status_code << " " << status_text << "\r\n";
         for (const auto& [k, v] : headers) {
             oss << k << ": " << v << "\r\n";
+        }
+        if (headers.find("Cross-Origin-Opener-Policy") == headers.end()) {
+            oss << "Cross-Origin-Opener-Policy: same-origin\r\n";
+        }
+        if (headers.find("Cross-Origin-Embedder-Policy") == headers.end()) {
+            oss << "Cross-Origin-Embedder-Policy: require-corp\r\n";
+        }
+        if (headers.find("Cross-Origin-Resource-Policy") == headers.end()) {
+            oss << "Cross-Origin-Resource-Policy: cross-origin\r\n";
         }
         if (headers.find("Content-Length") == headers.end()) {
             oss << "Content-Length: " << body.size() << "\r\n";
@@ -1337,6 +1357,8 @@ public:
                 action == "envelope_step_ttl" || action == "envelope_trigger_hazard_preemption" ||
                 action == "envelope_escalate_conflict" || action == "envelope_ratify_precedent" ||
                 action == "envelope_verify_fractal_caps" || action == "envelope_check_pillar2_interlock" ||
+                action == "schedule_update_slot" || action == "schedule_lock_l5_gates" ||
+                action == "schedule_complete_task" || action == "proxy_apply_crdt_delta" ||
                 action == "reset_homestead_cluster" || action == "reset_solo_new_player_start" ||
                 action == "RESET_SOLO_NEW_PLAYER_START" || action == "reset");
     }
@@ -1368,7 +1390,7 @@ public:
         total_requests_handled_.fetch_add(1, std::memory_order_relaxed);
         PollRingBuffers();
 
-        // 1. CORS Preflight
+        // 1. CORS Preflight + Cross-Origin Isolation
         if (request.method == "OPTIONS") {
             HttpResponse res;
             res.status_code = 204;
@@ -1378,6 +1400,7 @@ public:
             res.headers["Access-Control-Allow-Headers"] =
                 "Content-Type, Authorization, X-Collective-Signature, X-Collective-Capability-Token";
             res.headers["Access-Control-Max-Age"] = "86400";
+            HttpResponse::ApplyCrossOriginIsolationHeaders(res);
             return res;
         }
 

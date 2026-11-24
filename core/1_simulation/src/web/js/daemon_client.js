@@ -10,6 +10,24 @@
   const DEFAULT_GATEWAY_URL = 'http://127.0.0.1:8090';
   const POLL_INTERVAL_MS = 1500;
   const FETCH_TIMEOUT_MS = 1400;
+  const SAB_HEADER_WORDS = 16;
+  const SAB_HEADER_BYTES = SAB_HEADER_WORDS * 4;
+  const SAB_DEFAULT_BYTES = 512 * 1024;
+  const SCRIPT_SRC = (typeof document !== 'undefined' && document.currentScript && document.currentScript.src)
+    ? document.currentScript.src
+    : '';
+
+  function resolveDaemonWorkerUrl() {
+    const base = SCRIPT_SRC ||
+      (typeof window !== 'undefined' && window.location && window.location.href
+        ? window.location.href
+        : 'http://127.0.0.1:8080/web/js/');
+    try {
+      return new URL('daemon_worker.js', base).toString();
+    } catch (_) {
+      return 'web/js/daemon_worker.js';
+    }
+  }
 
   function resolveGatewayBaseUrl() {
     try {
@@ -59,6 +77,22 @@
     _l2SyncInFlight: false,
     _channel: null,
     _lastSyncedBpmnTokenSig: '',
+    workerSupported: typeof Worker === 'function',
+    sabSupported: Boolean(
+      typeof SharedArrayBuffer !== 'undefined' &&
+      typeof Atomics !== 'undefined' &&
+      typeof window !== 'undefined' &&
+      window.crossOriginIsolated
+    ),
+    transportMode: 'direct_fetch',
+    _worker: null,
+    _sab: null,
+    _sabHeader: null,
+    _sabPayload: null,
+    _sabDecoder: typeof TextDecoder !== 'undefined' ? new TextDecoder() : null,
+    _lastSabSeq: 0,
+    _workerPendingCommands: new Map(),
+    _nextWorkerCmdSeq: 1,
 
     init() {
       ensureEngineQueue();
@@ -101,6 +135,9 @@
       } catch (_) {}
 
       const startPollingLoop = () => {
+        if (this._initWorkerTransport()) {
+          return;
+        }
         this.pollOnce();
         if (!this._pollTimer) {
           this._pollTimer = window.setInterval(() => {
@@ -119,6 +156,148 @@
       } else {
         startPollingLoop();
       }
+    },
+
+    _initWorkerTransport() {
+      if (typeof Worker !== 'function') {
+        this.transportMode = 'direct_fetch';
+        return false;
+      }
+      if (this._worker) {
+        return true;
+      }
+      try {
+        const worker = new Worker(resolveDaemonWorkerUrl());
+        const useSab = Boolean(
+          typeof SharedArrayBuffer !== 'undefined' &&
+          typeof Atomics !== 'undefined' &&
+          typeof window !== 'undefined' &&
+          window.crossOriginIsolated
+        );
+        this.workerSupported = true;
+        this.sabSupported = useSab;
+
+        if (useSab) {
+          this._sab = new SharedArrayBuffer(SAB_DEFAULT_BYTES);
+          this._sabHeader = new Int32Array(this._sab, 0, SAB_HEADER_WORDS);
+          this._sabPayload = new Uint8Array(this._sab, SAB_HEADER_BYTES);
+          this.transportMode = 'worker_sab';
+        } else {
+          this._sab = null;
+          this._sabHeader = null;
+          this._sabPayload = null;
+          this.transportMode = 'worker_postmessage';
+        }
+
+        worker.onmessage = (ev) => {
+          this._handleWorkerMessage(ev && ev.data);
+        };
+        worker.onerror = () => {
+          this._teardownWorkerToDirectFallback();
+        };
+        this._worker = worker;
+        worker.postMessage({
+          type: 'init',
+          baseUrl: this.baseUrl,
+          pollIntervalMs: POLL_INTERVAL_MS,
+          fetchTimeoutMs: FETCH_TIMEOUT_MS,
+          sab: this._sab
+        });
+        return true;
+      } catch (_) {
+        this._teardownWorkerToDirectFallback();
+        return false;
+      }
+    },
+
+    _teardownWorkerToDirectFallback() {
+      if (this._worker && typeof this._worker.terminate === 'function') {
+        try {
+          this._worker.terminate();
+        } catch (_) {}
+      }
+      this._worker = null;
+      this.transportMode = 'direct_fetch';
+      if (!this._pollTimer) {
+        this.pollOnce();
+        this._pollTimer = window.setInterval(() => {
+          this.pollOnce();
+        }, POLL_INTERVAL_MS);
+      }
+    },
+
+    _readSnapshotFromSab() {
+      if (!this._sabHeader || !this._sabPayload || !this._sabDecoder || typeof Atomics === 'undefined') {
+        return null;
+      }
+      const seq = Atomics.load(this._sabHeader, 0);
+      const len = Atomics.load(this._sabHeader, 3);
+      if (len <= 0 || len > this._sabPayload.byteLength) {
+        return null;
+      }
+      // Copy slice out of SharedArrayBuffer before TextDecoder.decode (required by TextDecoder spec)
+      const copy = new Uint8Array(len);
+      copy.set(this._sabPayload.subarray(0, len));
+      const seqAfter = Atomics.load(this._sabHeader, 0);
+      if (seqAfter !== seq) {
+        return null;
+      }
+      this._lastSabSeq = seqAfter;
+      try {
+        return JSON.parse(this._sabDecoder.decode(copy));
+      } catch (_) {
+        return null;
+      }
+    },
+
+    _handleWorkerMessage(msg) {
+      if (!msg || typeof msg !== 'object') return;
+      if (msg.type === 'poll_bundle') {
+        const ex = msg.extras || {};
+        if (ex.l6FrameScenarioZero) this.latestL6Frames['scenario-zero'] = ex.l6FrameScenarioZero;
+        if (ex.semanticDiffs) this.latestSemanticDiffs = ex.semanticDiffs;
+        if (ex.scenarioZero) this.latestScenarioZero = ex.scenarioZero;
+        if (ex.franchises) this.latestFranchises = ex.franchises;
+        if (ex.pantry) this.latestPantry = ex.pantry;
+        if (ex.workshop) this.latestWorkshop = ex.workshop;
+        if (ex.bakery) this.latestBakery = ex.bakery;
+        if (ex.envelope) this.latestEnvelope = ex.envelope;
+
+        const snap = msg.useSab ? (this._readSnapshotFromSab() || msg.snapshot) : msg.snapshot;
+        this._syncEngineRackSnapshot();
+        if (snap && typeof snap === 'object') {
+          this._ingestSnapshot(snap, false);
+        }
+      } else if (msg.type === 'poll_error') {
+        this._syncEngineRackSnapshot();
+        this._setOnlineState(false, msg.error || 'Connection refused');
+      } else if (msg.type === 'command_result' && msg.reqId !== undefined) {
+        const pending = this._workerPendingCommands.get(msg.reqId);
+        if (pending) {
+          this._workerPendingCommands.delete(msg.reqId);
+          pending(msg);
+        }
+      }
+    },
+
+    getWorkerTransportTelemetry() {
+      const headerWords = (this._sabHeader && typeof Atomics !== 'undefined')
+        ? [
+            Atomics.load(this._sabHeader, 0),
+            Atomics.load(this._sabHeader, 1),
+            Atomics.load(this._sabHeader, 4),
+            Atomics.load(this._sabHeader, 6),
+            Atomics.load(this._sabHeader, 7)
+          ]
+        : [];
+      return {
+        transportMode: this.transportMode,
+        workerSupported: this.workerSupported,
+        sabSupported: this.sabSupported,
+        crossOriginIsolated: Boolean(typeof window !== 'undefined' && window.crossOriginIsolated),
+        lastSabSeq: this._lastSabSeq,
+        headerWords
+      };
     },
 
     subscribe(fn) {
@@ -589,21 +768,87 @@
       if (!action || typeof action !== 'string') {
         throw new Error('Command action is required');
       }
+      const controller = new AbortController();
+      const timer = window.setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
       try {
-        const snap = await this._fetchJson('/api/l6/v1/intent', {
+        const res = await fetch(`${this.baseUrl}/api/l6/v1/intent`, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          signal: controller.signal,
+          headers: {
+            Accept: 'application/json',
+            'Content-Type': 'application/json'
+          },
           body: JSON.stringify({
             action: action,
             payload: payload || {}
           })
         });
+        const text = await res.text();
+        let snap = {};
+        try {
+          snap = text ? JSON.parse(text) : {};
+        } catch (_) {
+          snap = {};
+        }
+        if (!res.ok) {
+          if (res.status >= 400 && res.status < 500) {
+            this._setOnlineState(true, null);
+          } else {
+            this._setOnlineState(false, `HTTP ${res.status}`);
+          }
+          const err = new Error(
+            (snap && (snap.reason || snap.reason_code || snap.error)) || `HTTP ${res.status}`
+          );
+          err.httpStatus = res.status;
+          err.payload = snap;
+          throw err;
+        }
         this._ingestSnapshot(snap, true);
         return snap;
       } catch (err) {
-        this._setOnlineState(false, err && err.message ? err.message : 'Command failed');
+        if (!err || typeof err.httpStatus !== 'number' || err.httpStatus >= 500) {
+          this._setOnlineState(false, err && err.message ? err.message : 'Command failed');
+        }
         throw err;
+      } finally {
+        clearTimeout(timer);
       }
+    },
+
+    async updateScheduleSlot(day, taskId) {
+      return await this.sendCommand('schedule_update_slot', {
+        day: Number(day),
+        task_id: Number(taskId)
+      });
+    },
+
+    async lockScheduleL5Gates(trustRing = 1) {
+      return await this.sendCommand('schedule_lock_l5_gates', {
+        trust_ring: Number(trustRing)
+      });
+    },
+
+    async scheduleCompleteTask(taskId, day) {
+      return await this.sendCommand('schedule_complete_task', {
+        task_id: Number(taskId),
+        ...(day !== undefined ? { day: Number(day) } : {})
+      });
+    },
+
+    async applyProxyCrdtDelta(deltaSpec) {
+      const spec = deltaSpec || {};
+      const payload = {
+        entity_id: Number(spec.entity_id ?? 1),
+        property_id: Number(spec.property_id ?? 1),
+        op_type: Number(spec.op_type ?? 1),
+        value_payload: Number(spec.value_payload ?? 0)
+      };
+      if (spec.hlc_timestamp !== undefined && spec.hlc_timestamp !== null) {
+        payload.hlc_timestamp = Number(spec.hlc_timestamp);
+      } else if (spec.hlc_timestamp_ms !== undefined && spec.hlc_timestamp_ms !== null) {
+        payload.hlc_timestamp_ms = Number(spec.hlc_timestamp_ms);
+      }
+      return await this.sendCommand('proxy_apply_crdt_delta', payload);
     },
 
     async setAgronomySkillTier(skillTier) {

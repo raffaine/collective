@@ -7,7 +7,10 @@
 #include <thread>
 #include <vector>
 
+#include <time.h>
+
 #include "kms_assimilation.hpp"
+#include "../../stack/uds_ipc_transport.hpp"
 
 /**
  * =============================================================================
@@ -45,6 +48,9 @@ void PrintHelp(const char* prog_name) {
               << "  --once                Execute a single assimilation verification cycle and exit\n"
               << "  --ticks <N>           Run for N ticks then terminate cleanly (0 = run forever)\n"
               << "  --max-ticks <N>       Alias for --ticks\n"
+              << "  --frequency <Hz>      Tick frequency in Hz (default: 10)\n"
+              << "  --uds-in <path>       Optional adjacent UDS server socket (e.g. l4_l5.sock)\n"
+              << "  --uds-out <path>      Optional adjacent UDS client socket (e.g. l5_l6.sock)\n"
               << "  --shm-name <name>     UHAI trust promotion SHM name (default: "
               << oasis::uhai::DEFAULT_TRUST_PROMOTION_SHM_NAME << ")\n"
               << "  --help, -h            Display this help message\n";
@@ -54,7 +60,10 @@ void PrintHelp(const char* prog_name) {
 int main(int argc, char* argv[]) {
     bool run_once = false;
     int max_ticks = 0;
+    int frequency_hz = 10;
     std::string promotion_shm_name = oasis::uhai::DEFAULT_TRUST_PROMOTION_SHM_NAME;
+    std::string uds_in_path{};
+    std::string uds_out_path{};
 
     for (int i = 1; i < argc; ++i) {
         std::string arg = argv[i];
@@ -66,6 +75,13 @@ int main(int argc, char* argv[]) {
             max_ticks = 1;
         } else if ((arg == "--ticks" || arg == "--max-ticks") && i + 1 < argc) {
             max_ticks = std::atoi(argv[++i]);
+        } else if (arg == "--frequency" && i + 1 < argc) {
+            frequency_hz = std::atoi(argv[++i]);
+            if (frequency_hz <= 0 || frequency_hz > 1000) frequency_hz = 10;
+        } else if (arg == "--uds-in" && i + 1 < argc) {
+            uds_in_path = argv[++i];
+        } else if (arg == "--uds-out" && i + 1 < argc) {
+            uds_out_path = argv[++i];
         } else if (arg == "--shm-name" && i + 1 < argc) {
             promotion_shm_name = argv[++i];
         } else {
@@ -73,6 +89,24 @@ int main(int argc, char* argv[]) {
             PrintHelp(argv[0]);
             return 1;
         }
+    }
+
+    if (!uds_in_path.empty() && !oasis::stack::ipc::IsAllowedAdjacentSocketPath(uds_in_path)) {
+        std::cerr << "[col-kmsd] ERROR: Rejected non-adjacent --uds-in socket path: " << uds_in_path << "\n";
+        return 1;
+    }
+    if (!uds_out_path.empty() && !oasis::stack::ipc::IsAllowedAdjacentSocketPath(uds_out_path)) {
+        std::cerr << "[col-kmsd] ERROR: Rejected non-adjacent --uds-out socket path: " << uds_out_path << "\n";
+        return 1;
+    }
+
+    oasis::stack::ipc::UdsServerSocket uds_in_server;
+    if (!uds_in_path.empty()) {
+        if (!uds_in_server.Listen(uds_in_path)) {
+            std::cerr << "[col-kmsd] ERROR: Failed to listen on --uds-in " << uds_in_path << "\n";
+            return 1;
+        }
+        std::cout << "[col-kmsd] Listening on adjacent UDS socket: " << uds_in_path << "\n";
     }
 
     std::signal(SIGINT, SignalHandler);
@@ -123,16 +157,38 @@ int main(int argc, char* argv[]) {
         return 0;
     }
 
+    const uint64_t tick_ns_total = 1'000'000'000ULL / static_cast<uint64_t>(frequency_hz);
+    struct timespec tick_ts{};
+    tick_ts.tv_sec = static_cast<time_t>(tick_ns_total / 1'000'000'000ULL);
+    tick_ts.tv_nsec = static_cast<long>(tick_ns_total % 1'000'000'000ULL);
+    bool has_pending_relay = false;
+    std::string pending_relay_frame{};
     int tick = 0;
     while (g_running.load(std::memory_order_acquire)) {
         while (auto wave_opt = wave_channel.Pop()) {
             engine.RegisterMigrantCohortFromWave(*wave_opt);
         }
+        if (uds_in_server.IsListening()) {
+            (void)uds_in_server.StepAcceptAndProcessOnce(0, [&](std::string_view frame) {
+                pending_relay_frame = "UDS_HOP|L5_KMSD->L6_COMMONSD|GATE=R1_VERIFIED|" + std::string(frame);
+                has_pending_relay = true;
+                std::cout << "[col-kmsd] UDS RX " << uds_in_path << ": " << frame << "\n";
+                return std::string("ACK|COL-KMSD");
+            });
+        }
+        if (has_pending_relay && !uds_out_path.empty()) {
+            std::string reply;
+            if (oasis::stack::ipc::UdsClientSocket::SendAndReceive(
+                    uds_out_path, pending_relay_frame, reply, 250)) {
+                has_pending_relay = false;
+                std::cout << "[col-kmsd] UDS TX " << uds_out_path << " -> " << reply << "\n";
+            }
+        }
         ++tick;
         if (max_ticks > 0 && tick >= max_ticks) {
             break;
         }
-        std::this_thread::sleep_for(std::chrono::milliseconds(100));
+        (void)::nanosleep(&tick_ts, nullptr);
     }
 
     return 0;

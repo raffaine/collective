@@ -1,0 +1,27 @@
+[Unit]
+Description=Collective Sovereign Stack L3 Deterministic Exergy & CRDT Delta Ledger Daemon
+After=col-meshd.service
+Requires=col-meshd.service
+PartOf=collective-stack.slice
+
+[Service]
+Type=simple
+Slice=collective-stack.slice
+MemoryAccounting=true
+MemoryHigh=42M
+MemoryMax=48M
+MemorySwapMax=0
+CPUQuota=75%
+RuntimeDirectory=collective_sockets
+RuntimeDirectoryMode=0750
+ExecStart=/usr/local/bin/col_storaged --frequency 5 --uds-in %t/collective_sockets/l2_l3.sock --uds-out %t/collective_sockets/l3_l4.sock
+Restart=on-failure
+RestartSec=2s
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=%t/collective_sockets /var/lib/collective/storaged
+
+[Install]
+WantedBy=multi-user.target

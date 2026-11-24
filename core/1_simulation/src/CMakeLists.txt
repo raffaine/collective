@@ -978,6 +978,62 @@ else()
         )
         add_test(NAME L5SlowPathPrecedentCompilationTests COMMAND test_l5_slow_path_precedent_compilation)
     endif()
+
+    # Native Catch2 Multi-Daemon UDS IPC, CRDT Delta Sync & Cgroups v2 Tests (Sprint 28 - Suite #34)
+    if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/tests/test_uds_multi_daemon_ipc_and_crdt.cpp")
+        add_executable(test_uds_multi_daemon_ipc_and_crdt tests/test_uds_multi_daemon_ipc_and_crdt.cpp)
+        target_include_directories(test_uds_multi_daemon_ipc_and_crdt PRIVATE
+            ${CMAKE_CURRENT_SOURCE_DIR}
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/stack
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-gatewayd
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-telemetryd
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-commonsd
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-storaged
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-kmsd
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-execd
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-swarmd
+        )
+        target_compile_definitions(test_uds_multi_daemon_ipc_and_crdt PRIVATE OASIS_HAS_OPENSSL=1)
+        target_compile_options(test_uds_multi_daemon_ipc_and_crdt PRIVATE
+            -Wall
+            -Wextra
+            -Wpadded
+            -Werror
+        )
+        target_link_libraries(test_uds_multi_daemon_ipc_and_crdt PRIVATE
+            Catch2::Catch2WithMain
+            spdlog::spdlog
+            OpenSSL::SSL
+            OpenSSL::Crypto
+            $<$<PLATFORM_ID:Linux>:rt>
+        )
+        add_test(NAME UdsMultiDaemonIpcAndCrdtTests COMMAND test_uds_multi_daemon_ipc_and_crdt)
+    endif()
+
+    # Native Catch2 Zero-Alloc Tick, Memory Partition Budget & BPMN Sync Tests (Sprint 28 - Suite #35, Track B)
+    if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/tests/test_zero_alloc_tick_and_bpmn_sync.cpp")
+        add_executable(test_zero_alloc_tick_and_bpmn_sync tests/test_zero_alloc_tick_and_bpmn_sync.cpp)
+        target_include_directories(test_zero_alloc_tick_and_bpmn_sync PRIVATE
+            ${CMAKE_CURRENT_SOURCE_DIR}
+        )
+        target_compile_options(test_zero_alloc_tick_and_bpmn_sync PRIVATE
+            -Wall
+            -Wextra
+            -Wpadded
+            -Werror
+        )
+        target_link_libraries(test_zero_alloc_tick_and_bpmn_sync PRIVATE
+            Catch2::Catch2WithMain
+            $<IF:$<TARGET_EXISTS:flecs::flecs>,flecs::flecs,flecs::flecs_static>
+            $<TARGET_NAME_IF_EXISTS:SDL2::SDL2main>
+            $<IF:$<TARGET_EXISTS:SDL2::SDL2>,SDL2::SDL2,SDL2::SDL2-static>
+            glm::glm
+            spdlog::spdlog
+            $<$<PLATFORM_ID:Linux>:rt>
+        )
+        add_test(NAME ZeroAllocTickAndBpmnSyncTests COMMAND test_zero_alloc_tick_and_bpmn_sync)
+    endif()
 endif()
 
 

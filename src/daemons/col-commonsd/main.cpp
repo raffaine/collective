@@ -21,6 +21,7 @@
 #include <spdlog/spdlog.h>
 #include "uhai/uhai_ring_buffer.hpp"
 #include "commons_engine.hpp"
+#include "../../stack/uds_ipc_transport.hpp"
 
 #ifndef COL_COMMONSD_NO_MAIN
 static std::atomic<bool> g_running{true};
@@ -33,6 +34,8 @@ static void SignalHandler(int signum) {
 int main(int argc, char* argv[]) {
     std::string shm_name = oasis::uhai::DEFAULT_SHM_NAME;
     std::string uds_socket_path{};
+    std::string uds_in_path{};
+    std::string uds_out_path{};
     uint64_t max_ticks = 0;
     int frequency_hz = 10;
 
@@ -42,6 +45,10 @@ int main(int argc, char* argv[]) {
             shm_name = argv[++i];
         } else if (arg == "--uds-socket" && i + 1 < argc) {
             uds_socket_path = argv[++i];
+        } else if (arg == "--uds-in" && i + 1 < argc) {
+            uds_in_path = argv[++i];
+        } else if (arg == "--uds-out" && i + 1 < argc) {
+            uds_out_path = argv[++i];
         } else if ((arg == "--ticks" || arg == "--max-ticks") && i + 1 < argc) {
             max_ticks = std::stoull(argv[++i]);
         } else if (arg == "--frequency" && i + 1 < argc) {
@@ -52,12 +59,23 @@ int main(int argc, char* argv[]) {
                       << "  --shm-name <name>    Shared memory object name (default: "
                       << oasis::uhai::DEFAULT_SHM_NAME << ")\n"
                       << "  --uds-socket <path>  Optional AF_UNIX gateway bridge socket path (e.g. gw_l6.sock)\n"
+                      << "  --uds-in <path>      Optional adjacent UDS server path (e.g. l5_l6.sock)\n"
+                      << "  --uds-out <path>     Optional adjacent UDS client path (e.g. l6_l7.sock)\n"
                       << "  --max-ticks <N>      Exit cleanly after executing N deterministic Agora ticks\n"
                       << "  --ticks <N>          Alias for --max-ticks\n"
                       << "  --frequency <Hz>     Tick frequency in Hz (default: 10)\n"
                       << "  --help               Display this help message\n";
             return 0;
         }
+    }
+
+    if (!uds_in_path.empty() && !oasis::stack::ipc::IsAllowedAdjacentSocketPath(uds_in_path)) {
+        spdlog::error("[col-commonsd] Rejected non-adjacent --uds-in socket path: {}", uds_in_path);
+        return 1;
+    }
+    if (!uds_out_path.empty() && !oasis::stack::ipc::IsAllowedAdjacentSocketPath(uds_out_path)) {
+        spdlog::error("[col-commonsd] Rejected non-adjacent --uds-out socket path: {}", uds_out_path);
+        return 1;
     }
 
     oasis::commons::GwL6UnixSocketServer uds_server;
@@ -67,6 +85,14 @@ int main(int argc, char* argv[]) {
         } else {
             spdlog::warn("[col-commonsd] Failed to bind UDS socket '{}', continuing without UDS.", uds_socket_path);
         }
+    }
+    oasis::stack::ipc::UdsServerSocket uds_in_server;
+    if (!uds_in_path.empty()) {
+        if (!uds_in_server.Listen(uds_in_path)) {
+            spdlog::error("[col-commonsd] Failed to listen on --uds-in '{}'", uds_in_path);
+            return 1;
+        }
+        spdlog::info("[col-commonsd] Listening on adjacent UDS socket: {}", uds_in_path);
     }
 
     std::signal(SIGINT, SignalHandler);
@@ -150,6 +176,8 @@ int main(int argc, char* argv[]) {
     uint64_t agora_tick = 0;
     uint64_t total_telemetry_drained = 0;
     uint64_t total_orders_matched = 0;
+    bool has_pending_relay = false;
+    std::string pending_relay_frame{};
 
     // Simulate initial Bioregional Agora order book for autonomous exergy balancing
     auction.PlaceOrder({1, "did:key:z6MkhaXG1", 3'800'000'000'000LL, 50'000LL, true});   // Bid: 3.80 MJ/kWh, 50,000 Wh
@@ -172,6 +200,24 @@ int main(int argc, char* argv[]) {
             (void)uds_server.StepAcceptAndProcessOnce(0, [](std::string_view frame) {
                 return oasis::commons::GwL6UnixSocketServer::DefaultCompileIntentReply(frame);
             });
+        }
+
+        if (uds_in_server.IsListening()) {
+            (void)uds_in_server.StepAcceptAndProcessOnce(0, [&](std::string_view frame) {
+                pending_relay_frame = "UDS_HOP|L6_COMMONSD->L7_ADVERSARYD|CARAPACE_BLINDED|" + std::string(frame);
+                has_pending_relay = true;
+                spdlog::info("[col-commonsd] UDS RX {}: {}", uds_in_path, frame);
+                return std::string("ACK|COL-COMMONSD");
+            });
+        }
+
+        if (has_pending_relay && !uds_out_path.empty()) {
+            std::string reply;
+            if (oasis::stack::ipc::UdsClientSocket::SendAndReceive(
+                    uds_out_path, pending_relay_frame, reply, 250)) {
+                has_pending_relay = false;
+                spdlog::info("[col-commonsd] UDS TX {} -> {}", uds_out_path, reply);
+            }
         }
 
         // Inject dynamic simulated Agora trade demand every 5 ticks

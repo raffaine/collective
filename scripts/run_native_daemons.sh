@@ -23,6 +23,11 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
 BUILD_DIR="${COL_BUILD_DIR:-${REPO_ROOT}/core/1_simulation/src/build_native}"
 RUN_DIR="${COL_RUN_DIR:-${BUILD_DIR}/run}"
+SOCK_DIR="${COL_SOCK_DIR:-${TMPDIR:-/tmp}/collective_sockets}"
+SOCK_DIR="${SOCK_DIR%/}"
+if [[ ${#SOCK_DIR} -ge 84 ]]; then
+  SOCK_DIR="/tmp/collective_sockets"
+fi
 HTTP_PORT="${COL_GATEWAY_HTTP_PORT:-8090}"
 
 DAEMONS=(
@@ -37,7 +42,7 @@ DAEMONS=(
   "col_gatewayd"
 )
 
-mkdir -p "${RUN_DIR}"
+mkdir -p "${RUN_DIR}" "${SOCK_DIR}"
 
 ensure_binaries_built() {
   mkdir -p "${BUILD_DIR}"
@@ -82,13 +87,31 @@ is_daemon_running() {
 daemon_args_for() {
   local name="$1"
   case "${name}" in
+    col_storaged)
+      printf -- "--frequency 5 --uds-in %s/l2_l3.sock --uds-out %s/l3_l4.sock" "${SOCK_DIR}" "${SOCK_DIR}"
+      ;;
+    col_meshd)
+      printf -- "--frequency 5 --uds-out %s/l2_l3.sock" "${SOCK_DIR}"
+      ;;
+    col_execd)
+      printf -- "--frequency 5 --uds-in %s/l3_l4.sock --uds-out %s/l4_l5.sock" "${SOCK_DIR}" "${SOCK_DIR}"
+      ;;
+    col_kmsd)
+      printf -- "--frequency 5 --uds-in %s/l4_l5.sock --uds-out %s/l5_l6.sock" "${SOCK_DIR}" "${SOCK_DIR}"
+      ;;
+    col_commonsd)
+      printf -- "--frequency 5 --uds-socket %s/gw_l6.sock --uds-in %s/l5_l6.sock --uds-out %s/l6_l7.sock" "${SOCK_DIR}" "${SOCK_DIR}" "${SOCK_DIR}"
+      ;;
+    col_adversaryd)
+      printf -- "--frequency 5 --uds-in %s/l6_l7.sock" "${SOCK_DIR}"
+      ;;
     col_gatewayd)
-      printf -- "--http-port %s --frequency 10" "${HTTP_PORT}"
+      printf -- "--http-port %s --frequency 10 --uds-socket %s/gw_l6.sock" "${HTTP_PORT}" "${SOCK_DIR}"
       ;;
     col_swarmd)
       printf -- "--frequency 2"
       ;;
-    col_telemetryd|col_kmsd)
+    col_telemetryd)
       printf -- ""
       ;;
     *)
@@ -99,7 +122,7 @@ daemon_args_for() {
 
 start_daemons() {
   ensure_binaries_built
-  mkdir -p "${RUN_DIR}"
+  mkdir -p "${RUN_DIR}" "${SOCK_DIR}" "${SOCK_DIR}"
 
   local started=0
   local skipped=0
@@ -187,6 +210,7 @@ stop_daemons() {
     fi
   done
 
+  rm -f "${SOCK_DIR}/"l[1-6]_l[2-7].sock "${SOCK_DIR}/gw_l6.sock"
   echo "[daemons] Shutdown summary: ${stopped} daemon(s) stopped."
 }
 
@@ -221,6 +245,7 @@ Usage: $0 {start|stop|status|restart}
 Environment overrides:
   COL_BUILD_DIR          Path to native build binaries (default: core/1_simulation/src/build_native)
   COL_RUN_DIR            Path for PID and log files (default: \$COL_BUILD_DIR/run)
+  COL_SOCK_DIR           Path for adjacent AF_UNIX sockets (<84 chars; fallback: /tmp/collective_sockets)
   COL_GATEWAY_HTTP_PORT  Live HTTP JSON-RPC port for col_gatewayd (default: 8090)
 EOF
 }

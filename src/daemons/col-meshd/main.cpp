@@ -18,6 +18,7 @@
 
 #include <spdlog/spdlog.h>
 #include "uhai/uhai_ring_buffer.hpp"
+#include "../../stack/uds_ipc_transport.hpp"
 
 /**
  * =============================================================================
@@ -304,6 +305,8 @@ private:
 int main(int argc, char* argv[]) {
     std::string shm_name = oasis::uhai::DEFAULT_FLOW_SHM_NAME;
     std::string migration_shm_name = oasis::uhai::DEFAULT_MIGRATION_WAVE_SHM_NAME;
+    std::string uds_in_path{};
+    std::string uds_out_path{};
     uint64_t max_ticks = 0;
     int frequency_hz = 10;
     uint32_t ghost_agents = 1;
@@ -315,6 +318,10 @@ int main(int argc, char* argv[]) {
             shm_name = argv[++i];
         } else if (arg == "--migration-shm" && i + 1 < argc) {
             migration_shm_name = argv[++i];
+        } else if (arg == "--uds-in" && i + 1 < argc) {
+            uds_in_path = argv[++i];
+        } else if (arg == "--uds-out" && i + 1 < argc) {
+            uds_out_path = argv[++i];
         } else if ((arg == "--ticks" || arg == "--max-ticks") && i + 1 < argc) {
             max_ticks = std::stoull(argv[++i]);
         } else if (arg == "--frequency" && i + 1 < argc) {
@@ -332,6 +339,8 @@ int main(int argc, char* argv[]) {
                       << oasis::uhai::DEFAULT_FLOW_SHM_NAME << ")\n"
                       << "  --migration-shm <name> Migration wave SHM channel (default: "
                       << oasis::uhai::DEFAULT_MIGRATION_WAVE_SHM_NAME << ")\n"
+                      << "  --uds-in <path>        Optional adjacent UDS server path (e.g. l1_l2.sock)\n"
+                      << "  --uds-out <path>       Optional adjacent UDS client path (e.g. l2_l3.sock)\n"
                       << "  --frequency <Hz>       Tick frequency in Hz (default: 10)\n"
                       << "  --ticks <N>            Exit cleanly after executing N ticks (0 = run indefinitely)\n"
                       << "  --max-ticks <N>        Alias for --ticks\n"
@@ -340,6 +349,24 @@ int main(int argc, char* argv[]) {
                       << "  --help, -h             Display this help message\n";
             return 0;
         }
+    }
+
+    if (!uds_in_path.empty() && !oasis::stack::ipc::IsAllowedAdjacentSocketPath(uds_in_path)) {
+        spdlog::error("[col-meshd] Rejected non-adjacent --uds-in socket path: {}", uds_in_path);
+        return 1;
+    }
+    if (!uds_out_path.empty() && !oasis::stack::ipc::IsAllowedAdjacentSocketPath(uds_out_path)) {
+        spdlog::error("[col-meshd] Rejected non-adjacent --uds-out socket path: {}", uds_out_path);
+        return 1;
+    }
+
+    oasis::stack::ipc::UdsServerSocket uds_in_server;
+    if (!uds_in_path.empty()) {
+        if (!uds_in_server.Listen(uds_in_path)) {
+            spdlog::error("[col-meshd] Failed to listen on --uds-in '{}'", uds_in_path);
+            return 1;
+        }
+        spdlog::info("[col-meshd] Listening on adjacent UDS socket: {}", uds_in_path);
     }
 
     // Register POSIX signal handlers
@@ -456,11 +483,23 @@ int main(int argc, char* argv[]) {
 
     uint64_t daemon_tick = 0;
     uint64_t published_contracts = 0;
+    bool uds_out_sent = false;
+    std::string pending_l2_frame =
+        "UDS_HOP|L2_MESHD->L3_STORAGED|CRDT_DELTA|entity=1|prop=1|op=1|val=3600000000000";
 
     spdlog::info("[col-meshd] Drift-free POSIX execution loop started (target: {} Hz).", frequency_hz);
 
     while (g_running.load(std::memory_order_relaxed)) {
         daemon_tick++;
+
+        if (uds_in_server.IsListening()) {
+            (void)uds_in_server.StepAcceptAndProcessOnce(0, [&](std::string_view frame) {
+                pending_l2_frame = std::string(frame);
+                uds_out_sent = false;
+                spdlog::info("[col-meshd] UDS RX {}: {}", uds_in_path, frame);
+                return std::string("ACK|COL-MESHD");
+            });
+        }
 
         // Step ghost transport simulation
         ghost_transport->Step(daemon_tick);
@@ -480,6 +519,15 @@ int main(int argc, char* argv[]) {
                              status_str, contract.quality_flags);
             } else {
                 spdlog::warn("[col-meshd] Flow ring buffer full! Contract ID: {} dropped.", contract.contract_id);
+            }
+        }
+
+        if (!uds_out_path.empty() && !uds_out_sent) {
+            std::string reply;
+            if (oasis::stack::ipc::UdsClientSocket::SendAndReceive(
+                    uds_out_path, pending_l2_frame, reply, 250)) {
+                uds_out_sent = true;
+                spdlog::info("[col-meshd] UDS TX {} -> {}", uds_out_path, reply);
             }
         }
 

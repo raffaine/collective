@@ -1,0 +1,27 @@
+[Unit]
+Description=Collective Sovereign Stack L3/L4/L6 Peer-Cluster Swarm Engine Daemon
+After=col-storaged.service
+Wants=col-storaged.service
+PartOf=collective-stack.slice
+
+[Service]
+Type=simple
+Slice=collective-stack.slice
+MemoryAccounting=true
+MemoryHigh=24M
+MemoryMax=28M
+MemorySwapMax=0
+CPUQuota=40%
+RuntimeDirectory=collective_sockets
+RuntimeDirectoryMode=0750
+ExecStart=/usr/local/bin/col_swarmd --frequency 2
+Restart=on-failure
+RestartSec=2s
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=%t/collective_sockets
+
+[Install]
+WantedBy=multi-user.target

@@ -26,7 +26,8 @@ for hdr in \
     "src/daemons/col-telemetryd/airgap_filter.hpp" \
     "src/daemons/col-kmsd/kms_assimilation.hpp" \
     "src/daemons/col-kmsd/main.cpp" \
-    "src/daemons/col-adversaryd/adversary_engine.hpp"; do
+    "src/daemons/col-adversaryd/adversary_engine.hpp" \
+    "src/stack/uds_ipc_transport.hpp"; do
     if python3 - "${REPO_ROOT}/${hdr}" <<'PY'
 import re, sys
 p = sys.argv[1]
@@ -109,13 +110,18 @@ if ! grep -q "sizeof(EnvelopingBoundaryLeaseV50) == 200" "${REPO_ROOT}/src/daemo
     echo "ERROR: EnvelopingBoundaryLeaseV50 must assert sizeof == 200 in kms_assimilation.hpp!" >&2
     FAIL=1
 fi
+if ! grep -q "sizeof(StateDeltaOp) == 24" "${REPO_ROOT}/src/daemons/col-storaged/storaged_engine.hpp"; then
+    echo "ERROR: StateDeltaOp must assert sizeof == 24 in storaged_engine.hpp!" >&2
+    FAIL=1
+fi
 for hdr_nomap in \
     "src/daemons/col-telemetryd/airgap_filter.hpp" \
     "src/daemons/col-execd/execd_self_host.hpp" \
     "src/daemons/col-storaged/storaged_engine.hpp" \
     "src/daemons/col-kmsd/kms_assimilation.hpp" \
     "src/daemons/col-commonsd/commons_engine.hpp" \
-    "src/stack/shared_stack_runtime.hpp"; do
+    "src/stack/shared_stack_runtime.hpp" \
+    "src/stack/uds_ipc_transport.hpp"; do
     if ! python3 - "${REPO_ROOT}/${hdr_nomap}" <<'PY'
 import re, sys
 p = sys.argv[1]
@@ -141,7 +147,8 @@ for hdr in \
     "src/daemons/col-execd/execd_self_host.hpp" \
     "src/daemons/col-kmsd/kms_assimilation.hpp" \
     "src/daemons/col-adversaryd/adversary_engine.hpp" \
-    "src/stack/shared_stack_runtime.hpp"; do
+    "src/stack/shared_stack_runtime.hpp" \
+    "src/stack/uds_ipc_transport.hpp"; do
     if ! clang++ -std=c++20 -Wall -Wextra -Wpadded -Werror \
         -I"${REPO_ROOT}/core/1_simulation/src" \
         -I"${REPO_ROOT}/src/stack" \
@@ -163,7 +170,7 @@ if grep -q "HandleStackCommand(" "${REPO_ROOT}/src/daemons/col-gatewayd/gateway_
     echo "ERROR: Legacy HandleStackCommand dispatcher still present in gateway_server.hpp!" >&2
     FAIL=1
 fi
-if ! grep -q "'/api/l6/v1/intent'" "${REPO_ROOT}/core/1_simulation/src/web/js/daemon_client.js"; then
+if ! grep -q "/api/l6/v1/intent" "${REPO_ROOT}/core/1_simulation/src/web/js/daemon_client.js"; then
     echo "ERROR: daemon_client.js does not target POST /api/l6/v1/intent!" >&2
     FAIL=1
 fi
@@ -184,8 +191,11 @@ if ! python3 "${REPO_ROOT}/tests/adversarial/test_anti_bleed_boundary.py"; then
     FAIL=1
 fi
 
-# 7. Run SDD Compiler manifest validation (+ binary zero-float opcode verification if build_native is populated)
+# 7. Run SDD Compiler manifest & cgroups v2 validation (+ binary zero-float opcode verification if build_native is populated)
 if ! python3 "${REPO_ROOT}/tools/sdd_compiler/sdd_compiler.py" validate-manifest --repo-root "${REPO_ROOT}"; then
+    FAIL=1
+fi
+if ! python3 "${REPO_ROOT}/tools/sdd_compiler/sdd_compiler.py" validate-cgroups --repo-root "${REPO_ROOT}"; then
     FAIL=1
 fi
 if [ -d "${REPO_ROOT}/core/1_simulation/src/build_native/CMakeFiles/col_telemetryd.dir" ]; then

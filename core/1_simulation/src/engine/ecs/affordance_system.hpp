@@ -102,12 +102,18 @@ struct alignas(8) PropertyEntry {
 struct PropertyBagComponent {
     std::vector<PropertyEntry> entries{};
 
+    void Reserve(size_t count) {
+        if (entries.capacity() < count) {
+            entries.reserve(count);
+        }
+    }
+
     void Set(std::string_view key, int64_t value, std::string_view unit_hint = "") {
         for (auto& e : entries) {
             if (e.key == key) {
                 e.value = value;
-                if (!unit_hint.empty()) {
-                    e.unit_hint = std::string(unit_hint);
+                if (!unit_hint.empty() && e.unit_hint != unit_hint) {
+                    e.unit_hint.assign(unit_hint);
                 }
                 return;
             }

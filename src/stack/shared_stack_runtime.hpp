@@ -641,6 +641,41 @@ struct alignas(8) L6BoundaryTelemetrySummary {
 static_assert(sizeof(L6BoundaryTelemetrySummary) == 56 && alignof(L6BoundaryTelemetrySummary) == 8,
               "L6BoundaryTelemetrySummary must be 56B 8-byte aligned.");
 
+struct alignas(8) L6TemporalSlotState {
+    std::string task_label{};
+    std::string required_l5_vc{};
+    std::string bpmn_stage{"L3_ESCROW_LOCK"};
+    uint32_t    scheduled_day{1U};
+    uint16_t    task_id{2U};
+    bool        l5_gate_locked{true};
+    bool        l3_escrow_locked{true};
+    bool        dispatched_to_founder{false};
+    bool        completed{false};
+    [[maybe_unused]] uint8_t pad_[6]{0U};
+};
+static_assert(alignof(L6TemporalSlotState) == 8, "L6TemporalSlotState must be 8-byte aligned.");
+
+struct alignas(8) L6AsyncPeerProxyState {
+    std::string node_id{};
+    std::string did{};
+    std::string steward_name{};
+    std::string role_label{};
+    std::string active_bounty_title{};
+    std::string required_l5_vc{};
+    int64_t     exergy_balance_uj{0LL};
+    int64_t     water_balance_ml{0LL};
+    int64_t     caloric_balance_uj{0LL};
+    int64_t     cob_biochar_balance{0LL};
+    uint64_t    hlc_timestamp_ms{1'728'750'000'000ULL};
+    uint32_t    entity_id{1U};
+    uint32_t    reward_value_tokens{15U};
+    uint16_t    active_bounty_task_id{1U};
+    uint8_t     trust_ring{1U};
+    bool        bounty_fulfilled{false};
+    [[maybe_unused]] uint8_t pad_[4]{0U};
+};
+static_assert(alignof(L6AsyncPeerProxyState) == 8, "L6AsyncPeerProxyState must be 8-byte aligned.");
+
 [[nodiscard]] inline std::array<int64_t, 6> ParseBoundingBoxMmJson(std::string_view args) noexcept {
     std::array<int64_t, 6> out{0LL, 0LL, 0LL, 0LL, 0LL, 0LL};
     size_t pos = args.find("\"bounding_box_mm\"");
@@ -1400,6 +1435,7 @@ public:
         InitializeFranchiseRegistry();
         InitializeMultiLensCommons();
         InitializeEnvelopingHypervisor();
+        InitializeTemporalScheduleAndProxies();
         EvaluateBpmnTokensAndDependencies();
         RefreshL4AutomationModalities();
         RefreshClusterNodeSummaries();
@@ -4649,6 +4685,162 @@ public:
             return SerializeEnvelopeLensJson(0U, 0U, res.authorized, resolved_action, res.reason);
         }
 
+        if (resolved_action == "schedule_update_slot") {
+            const uint32_t day = static_cast<uint32_t>(json_util::HasKey(args, "day")
+                ? json_util::ExtractUint64(args, "day", 0ULL)
+                : json_util::ExtractUint64(args, "scheduled_day", 0ULL));
+            const uint16_t task_id = static_cast<uint16_t>(
+                json_util::ExtractUint64(args, "task_id", 0ULL));
+            if (day < 1U || day > temporal_slots_.size() || task_id < 1U || task_id > 5U) {
+                last_command_status_ = "INVALID_SCHEDULE_SLOT";
+                return "{\n  \"ok\": false,\n  \"error\": \"INVALID_SCHEDULE_SLOT\",\n  \"action\": \"schedule_update_slot\"\n}\n";
+            }
+            auto& slot = temporal_slots_[day - 1U];
+            slot.scheduled_day = day;
+            slot.task_id = task_id;
+            AssignTemporalTaskMetadata(slot, task_id);
+            slot.l5_gate_locked = true;
+            slot.l3_escrow_locked = true;
+            slot.dispatched_to_founder = false;
+            slot.completed = false;
+            slot.bpmn_stage = "L3_ESCROW_LOCK";
+            last_command_status_ = "OK";
+            return SerializeFullNodeSnapshotJson();
+        }
+
+        if (resolved_action == "schedule_lock_l5_gates") {
+            const uint64_t trust_ring = json_util::HasKey(args, "trust_ring")
+                ? json_util::ExtractUint64(args, "trust_ring", 1ULL)
+                : json_util::ExtractUint64(args, "founder_trust_ring", 1ULL);
+            if (trust_ring < 1ULL || trust_ring > 3ULL) {
+                for (auto& slot : temporal_slots_) {
+                    if (!slot.completed && !slot.dispatched_to_founder) {
+                        slot.l5_gate_locked = false;
+                        slot.l3_escrow_locked = false;
+                        slot.bpmn_stage = "L5_TRUST_GATE";
+                    }
+                }
+                last_command_status_ = "TRUST_RING_INSUFFICIENT";
+                return "{\n  \"ok\": false,\n  \"error\": \"TRUST_RING_INSUFFICIENT\",\n  \"action\": \"schedule_lock_l5_gates\",\n  \"trust_ring\": " +
+                    std::to_string(trust_ring) + "\n}\n";
+            }
+            for (auto& slot : temporal_slots_) {
+                if (!slot.completed) {
+                    slot.l5_gate_locked = true;
+                    slot.l3_escrow_locked = true;
+                    if (!slot.dispatched_to_founder) {
+                        slot.bpmn_stage = "L3_ESCROW_LOCK";
+                    }
+                }
+            }
+            last_command_status_ = "OK";
+            return SerializeFullNodeSnapshotJson();
+        }
+
+        if (resolved_action == "schedule_complete_task") {
+            const uint16_t task_id = static_cast<uint16_t>(
+                json_util::ExtractUint64(args, "task_id", 0ULL));
+            const uint32_t day = static_cast<uint32_t>(json_util::HasKey(args, "day")
+                ? json_util::ExtractUint64(args, "day", 0ULL)
+                : json_util::ExtractUint64(args, "scheduled_day", 0ULL));
+            const bool valid_task = (task_id >= 1U && task_id <= 5U);
+            const bool valid_day = (day >= 1U && day <= temporal_slots_.size());
+            if (!valid_task && !valid_day) {
+                last_command_status_ = "INVALID_TASK_OR_DAY";
+                return "{\n  \"ok\": false,\n  \"error\": \"INVALID_TASK_OR_DAY\",\n  \"action\": \"schedule_complete_task\"\n}\n";
+            }
+            uint16_t settled_task_id = task_id;
+            bool matched_slot = false;
+            for (auto& slot : temporal_slots_) {
+                const bool match_day = !valid_day || (slot.scheduled_day == day);
+                const bool match_task = !valid_task || (slot.task_id == task_id);
+                if (match_day && match_task && !slot.completed) {
+                    slot.l5_gate_locked = true;
+                    slot.l3_escrow_locked = true;
+                    slot.completed = true;
+                    slot.bpmn_stage = "L3_SETTLED";
+                    settled_task_id = slot.task_id;
+                    matched_slot = true;
+                    break;
+                }
+            }
+            if (!matched_slot && valid_day) {
+                auto& slot = temporal_slots_[day - 1U];
+                slot.l5_gate_locked = true;
+                slot.l3_escrow_locked = true;
+                slot.completed = true;
+                slot.bpmn_stage = "L3_SETTLED";
+                settled_task_id = slot.task_id;
+                matched_slot = true;
+            }
+            if (!matched_slot && !valid_task) {
+                last_command_status_ = "SCHEDULE_SLOT_NOT_FOUND";
+                return "{\n  \"ok\": false,\n  \"error\": \"SCHEDULE_SLOT_NOT_FOUND\",\n  \"action\": \"schedule_complete_task\"\n}\n";
+            }
+            for (auto& peer : async_peer_proxies_) {
+                if (peer.active_bounty_task_id == settled_task_id && !peer.bounty_fulfilled) {
+                    peer.bounty_fulfilled = true;
+                    collective_value_tokens_ += peer.reward_value_tokens;
+                    oasis::daemons::storaged::StateDeltaOp bounty_op{};
+                    bounty_op.hlc_timestamp = storaged_engine_.CrdtLedger().Clock().NextTimestamp();
+                    bounty_op.entity_id = peer.entity_id;
+                    bounty_op.property_id = static_cast<uint16_t>(
+                        oasis::daemons::storaged::StateDeltaPropertyId::BOUNTY_FULFILLED);
+                    bounty_op.op_type = static_cast<uint8_t>(
+                        oasis::daemons::storaged::CrdtOpType::REGISTER_SET);
+                    bounty_op.value_payload = 1ULL;
+                    (void)storaged_engine_.ApplyStateDelta(bounty_op);
+                    peer.hlc_timestamp_ms =
+                        oasis::daemons::storaged::HlcClock::ExtractPhysicalMs(bounty_op.hlc_timestamp);
+                }
+            }
+            last_command_status_ = "OK";
+            return SerializeFullNodeSnapshotJson();
+        }
+
+        if (resolved_action == "proxy_apply_crdt_delta") {
+            const uint32_t entity_id = static_cast<uint32_t>(
+                json_util::ExtractUint64(args, "entity_id", 0ULL));
+            const uint16_t property_id = static_cast<uint16_t>(json_util::HasKey(args, "property_id")
+                ? json_util::ExtractUint64(args, "property_id", 0ULL)
+                : json_util::ExtractUint64(args, "field_tag", 0ULL));
+            const uint8_t op_type = static_cast<uint8_t>(
+                json_util::ExtractUint64(args, "op_type", 1ULL));
+            const int64_t signed_val = json_util::ExtractInt64(args, "value_payload", 0LL);
+            uint64_t hlc_ts = 0ULL;
+            if (json_util::HasKey(args, "hlc_timestamp")) {
+                hlc_ts = json_util::ExtractUint64(args, "hlc_timestamp", 0ULL);
+            } else if (json_util::HasKey(args, "hlc_timestamp_ms")) {
+                hlc_ts = oasis::daemons::storaged::HlcClock::MakeTimestamp(
+                    json_util::ExtractUint64(args, "hlc_timestamp_ms", 0ULL), 0U);
+            } else {
+                hlc_ts = storaged_engine_.CrdtLedger().Clock().NextTimestamp();
+            }
+
+            if (entity_id < 1U || entity_id > async_peer_proxies_.size()) {
+                last_command_status_ = "INVALID_PROXY_ENTITY_ID";
+                return "{\n  \"ok\": false,\n  \"error\": \"INVALID_PROXY_ENTITY_ID\",\n  \"action\": \"proxy_apply_crdt_delta\"\n}\n";
+            }
+
+            oasis::daemons::storaged::StateDeltaOp op{};
+            op.hlc_timestamp = hlc_ts;
+            op.entity_id = entity_id;
+            op.property_id = property_id;
+            op.op_type = op_type;
+            op.value_payload = oasis::daemons::storaged::PackSignedDeltaPayload(signed_val);
+
+            if (!storaged_engine_.ApplyStateDelta(op)) {
+                last_command_status_ = "CRDT_DELTA_REJECTED_DRIFT_OR_INVALID";
+                return "{\n  \"ok\": false,\n  \"error\": \"CRDT_DELTA_REJECTED_DRIFT_OR_INVALID\",\n  \"action\": \"proxy_apply_crdt_delta\",\n  \"entity_id\": " +
+                    std::to_string(entity_id) + ",\n  \"property_id\": " +
+                    std::to_string(property_id) + "\n}\n";
+            }
+
+            SyncPeerProxiesFromCrdtLedger(entity_id, hlc_ts);
+            last_command_status_ = "OK";
+            return SerializeFullNodeSnapshotJson();
+        }
+
         if (resolved_action == "reset_homestead_cluster" ||
             resolved_action == "reset_solo_new_player_start" ||
             resolved_action == "RESET_SOLO_NEW_PLAYER_START" ||
@@ -5163,6 +5355,12 @@ public:
         oss << ",\n"
             << "  \"l7_green_amazon\": ";
         AppendGreenAmazonJson(oss, 2U);
+        oss << ",\n"
+            << "  \"temporal_schedule\": ";
+        AppendTemporalScheduleJson(oss, 2U);
+        oss << ",\n"
+            << "  \"async_proxies\": ";
+        AppendAsyncProxiesJson(oss, 2U);
         oss << "\n"
             << "}\n";
         return oss.str();
@@ -5860,6 +6058,202 @@ private:
                 "docket:courtyard-01",
                 "courtyard_shared_power",
                 "Saturday courtyard kiln + carpentry shared feeder policy conflict awaiting Two-Speed ratification."));
+    }
+
+    static void AssignTemporalTaskMetadata(L6TemporalSlotState& slot, uint16_t task_id) {
+        switch (task_id) {
+            case 1U:
+                slot.task_label = "Mount Roof Solar Panel";
+                slot.required_l5_vc = "Solar_Grid_Apprentice_VC";
+                break;
+            case 2U:
+                slot.task_label = "Dig Backyard Rain Swale";
+                slot.required_l5_vc = "Hydro_Earthworks_VC";
+                break;
+            case 3U:
+                slot.task_label = "Harvest Garden & Cook 2 Meals";
+                slot.required_l5_vc = "Sovereign_Kitchen_Steward_VC";
+                break;
+            case 4U:
+                slot.task_label = "Settle L3 Escrow & Requisition +2 PV Kits";
+                slot.required_l5_vc = "Solar_Grid_Apprentice_VC";
+                break;
+            case 5U:
+            default:
+                slot.task_label = "mesh:RestIntent — Patio Hearth Rest & Recovery";
+                slot.required_l5_vc = "None_Inalienable_Rest_Right";
+                break;
+        }
+    }
+
+    void InitializeTemporalScheduleAndProxies() {
+        temporal_auto_dispatch_enabled_ = true;
+        collective_value_tokens_ = 25U;
+        proxy_storage_mode_ = "L3 std::map CRDT Ledger (Archive -> RocksDB)";
+        temporal_slots_.clear();
+        static constexpr uint16_t kDefaultTasks[4]{2U, 1U, 3U, 4U};
+        for (uint32_t d = 1U; d <= 4U; ++d) {
+            L6TemporalSlotState s{};
+            s.scheduled_day = d;
+            s.task_id = kDefaultTasks[d - 1U];
+            AssignTemporalTaskMetadata(s, s.task_id);
+            s.l5_gate_locked = true;
+            s.l3_escrow_locked = true;
+            s.dispatched_to_founder = false;
+            s.completed = false;
+            s.bpmn_stage = "L3_ESCROW_LOCK";
+            temporal_slots_.push_back(s);
+        }
+
+        async_peer_proxies_.clear();
+        storaged_engine_.CrdtLedger() = oasis::daemons::storaged::DeltaCrdtLedgerEngine{};
+        constexpr uint64_t kSeedMs = 1'728'750'000'000ULL;
+        const uint64_t seed_hlc = oasis::daemons::storaged::HlcClock::MakeTimestamp(kSeedMs, 0U);
+
+        auto add_peer = [&](uint32_t id,
+                            const char* nid,
+                            const char* did,
+                            const char* name,
+                            const char* role,
+                            uint8_t ring,
+                            int64_t exergy_uj,
+                            int64_t water_ml,
+                            int64_t caloric_uj,
+                            int64_t cob,
+                            uint16_t btask,
+                            const char* btitle,
+                            const char* req_vc,
+                            uint32_t reward) {
+            L6AsyncPeerProxyState p{};
+            p.entity_id = id;
+            p.node_id = nid;
+            p.did = did;
+            p.steward_name = name;
+            p.role_label = role;
+            p.trust_ring = ring;
+            p.exergy_balance_uj = exergy_uj;
+            p.water_balance_ml = water_ml;
+            p.caloric_balance_uj = caloric_uj;
+            p.cob_biochar_balance = cob;
+            p.active_bounty_task_id = btask;
+            p.active_bounty_title = btitle;
+            p.required_l5_vc = req_vc;
+            p.reward_value_tokens = reward;
+            p.bounty_fulfilled = false;
+            p.hlc_timestamp_ms = kSeedMs;
+            async_peer_proxies_.push_back(p);
+
+            const int64_t vals[5]{exergy_uj, water_ml, caloric_uj, cob, 0LL};
+            for (uint16_t prop = 1U; prop <= 5U; ++prop) {
+                oasis::daemons::storaged::StateDeltaOp op{};
+                op.hlc_timestamp = seed_hlc;
+                op.entity_id = id;
+                op.property_id = prop;
+                op.op_type = static_cast<uint8_t>(oasis::daemons::storaged::CrdtOpType::REGISTER_SET);
+                op.value_payload = oasis::daemons::storaged::PackSignedDeltaPayload(vals[prop - 1U]);
+                (void)storaged_engine_.ApplyStateDelta(op);
+            }
+        };
+
+        add_peer(1U, "node-01:maya", "did:mesh:node01:maya", "Maya (Node 01 - Lot 404)",
+                 "Biochar & Kiln Steward", 1U,
+                 -16'200'000'000'000LL, 12'000LL, 1'673'600'000'000LL, 4LL,
+                 1U, "BPMN #B-101: Supply +4.5 kWh Roof Solar to Lot 404 Kiln",
+                 "Solar_Grid_Apprentice_VC", 15U);
+        add_peer(2U, "node-02:kael", "did:mesh:node02:kael", "Kael (Node 02 - Lot 406)",
+                 "Hydro & Seed Bank Steward", 1U,
+                 21'600'000'000'000LL, -8'000LL, 2'719'600'000'000LL, 2LL,
+                 2U, "BPMN #B-102: Dig +8.0 L/d Backyard Swale Catchment for Lot 406",
+                 "Hydro_Earthworks_VC", 12U);
+        add_peer(3U, "node-03:soren", "did:mesh:node03:soren", "Soren (Node 03 - Lot 408)",
+                 "Microgrid Forge Steward", 3U,
+                 34'200'000'000'000LL, 14'000LL, -6'694'400'000'000LL, 3LL,
+                 3U, "BPMN #B-103: Harvest & Cook 2 Sovereign Meals (+1,600 kcal) for Lot 408",
+                 "Sovereign_Kitchen_Steward_VC", 20U);
+    }
+
+    void SyncPeerProxiesFromCrdtLedger(uint32_t entity_id, uint64_t hlc_ts) {
+        if (entity_id < 1U || entity_id > async_peer_proxies_.size()) {
+            return;
+        }
+        auto& p = async_peer_proxies_[entity_id - 1U];
+        const auto& ledger = storaged_engine_.CrdtLedger();
+        p.exergy_balance_uj = ledger.GetEffectiveSignedValue(entity_id, 1U);
+        p.water_balance_ml = ledger.GetEffectiveSignedValue(entity_id, 2U);
+        p.caloric_balance_uj = ledger.GetEffectiveSignedValue(entity_id, 3U);
+        p.cob_biochar_balance = ledger.GetEffectiveSignedValue(entity_id, 4U);
+        const bool was_fulfilled = p.bounty_fulfilled;
+        const bool now_fulfilled = (ledger.GetEffectiveSignedValue(entity_id, 5U) != 0LL);
+        p.bounty_fulfilled = now_fulfilled;
+        if (!was_fulfilled && now_fulfilled) {
+            collective_value_tokens_ += p.reward_value_tokens;
+        }
+        p.hlc_timestamp_ms = oasis::daemons::storaged::HlcClock::ExtractPhysicalMs(hlc_ts);
+    }
+
+    void AppendTemporalScheduleJson(std::ostringstream& oss, size_t indent) const {
+        const std::string pad(indent, ' ');
+        const std::string pad2(indent + 2U, ' ');
+        const std::string pad4(indent + 4U, ' ');
+        oss << "{\n"
+            << pad2 << "\"calendar_days\": " << temporal_slots_.size() << ",\n"
+            << pad2 << "\"auto_dispatch_enabled\": " << (temporal_auto_dispatch_enabled_ ? "true" : "false") << ",\n"
+            << pad2 << "\"days\": [";
+        for (size_t i = 0U; i < temporal_slots_.size(); ++i) {
+            const auto& s = temporal_slots_[i];
+            oss << (i == 0U ? "\n" : ",\n")
+                << pad4 << "{\n"
+                << pad4 << "  \"scheduled_day\": " << s.scheduled_day << ",\n"
+                << pad4 << "  \"day\": " << s.scheduled_day << ",\n"
+                << pad4 << "  \"task_id\": " << s.task_id << ",\n"
+                << pad4 << "  \"task_label\": \"" << json_util::Escape(s.task_label) << "\",\n"
+                << pad4 << "  \"required_l5_vc\": \"" << json_util::Escape(s.required_l5_vc) << "\",\n"
+                << pad4 << "  \"l5_gate_locked\": " << (s.l5_gate_locked ? "true" : "false") << ",\n"
+                << pad4 << "  \"l3_escrow_locked\": " << (s.l3_escrow_locked ? "true" : "false") << ",\n"
+                << pad4 << "  \"dispatched_to_founder\": " << (s.dispatched_to_founder ? "true" : "false") << ",\n"
+                << pad4 << "  \"completed\": " << (s.completed ? "true" : "false") << ",\n"
+                << pad4 << "  \"bpmn_stage\": \"" << json_util::Escape(s.bpmn_stage) << "\"\n"
+                << pad4 << "}";
+        }
+        oss << (temporal_slots_.empty() ? "]\n" : "\n" + pad2 + "]\n")
+            << pad << "}";
+    }
+
+    void AppendAsyncProxiesJson(std::ostringstream& oss, size_t indent) const {
+        const std::string pad(indent, ' ');
+        const std::string pad2(indent + 2U, ' ');
+        const std::string pad4(indent + 4U, ' ');
+        const auto& ledger = storaged_engine_.CrdtLedger();
+        oss << "{\n"
+            << pad2 << "\"collective_value_tokens\": " << collective_value_tokens_ << ",\n"
+            << pad2 << "\"storage_mode\": \"" << json_util::Escape(proxy_storage_mode_) << "\",\n"
+            << pad2 << "\"crdt_digest_hex\": \"" << ledger.ComputeConvergenceDigestHex() << "\",\n"
+            << pad2 << "\"crdt_ops_merged\": " << ledger.AcceptedOpsCount() << ",\n"
+            << pad2 << "\"peer_nodes\": [";
+        for (size_t i = 0U; i < async_peer_proxies_.size(); ++i) {
+            const auto& p = async_peer_proxies_[i];
+            oss << (i == 0U ? "\n" : ",\n")
+                << pad4 << "{\n"
+                << pad4 << "  \"entity_id\": " << p.entity_id << ",\n"
+                << pad4 << "  \"node_id\": \"" << json_util::Escape(p.node_id) << "\",\n"
+                << pad4 << "  \"did\": \"" << json_util::Escape(p.did) << "\",\n"
+                << pad4 << "  \"steward_name\": \"" << json_util::Escape(p.steward_name) << "\",\n"
+                << pad4 << "  \"role_label\": \"" << json_util::Escape(p.role_label) << "\",\n"
+                << pad4 << "  \"trust_ring\": " << static_cast<uint32_t>(p.trust_ring) << ",\n"
+                << pad4 << "  \"exergy_balance_uj\": " << p.exergy_balance_uj << ",\n"
+                << pad4 << "  \"water_balance_ml\": " << p.water_balance_ml << ",\n"
+                << pad4 << "  \"caloric_balance_uj\": " << p.caloric_balance_uj << ",\n"
+                << pad4 << "  \"cob_biochar_balance\": " << p.cob_biochar_balance << ",\n"
+                << pad4 << "  \"active_bounty_task_id\": " << p.active_bounty_task_id << ",\n"
+                << pad4 << "  \"active_bounty_title\": \"" << json_util::Escape(p.active_bounty_title) << "\",\n"
+                << pad4 << "  \"required_l5_vc\": \"" << json_util::Escape(p.required_l5_vc) << "\",\n"
+                << pad4 << "  \"reward_value_tokens\": " << p.reward_value_tokens << ",\n"
+                << pad4 << "  \"bounty_fulfilled\": " << (p.bounty_fulfilled ? "true" : "false") << ",\n"
+                << pad4 << "  \"hlc_timestamp_ms\": " << p.hlc_timestamp_ms << "\n"
+                << pad4 << "}";
+        }
+        oss << (async_peer_proxies_.empty() ? "]\n" : "\n" + pad2 + "]\n")
+            << pad << "}";
     }
 
     void AppendAppCapabilityManifestJson(std::ostringstream& oss, size_t indent) const {
@@ -8894,6 +9288,12 @@ private:
     uint16_t                                                        envelope_fast_path_hazard_class_{0U};
     bool                                                            envelope_pillar2_ok_{true};
     [[maybe_unused]] uint8_t                                        pad_env_[5]{0U};
+    std::vector<L6TemporalSlotState>                                temporal_slots_{};
+    std::vector<L6AsyncPeerProxyState>                              async_peer_proxies_{};
+    std::string                                                     proxy_storage_mode_{"L3 std::map CRDT Ledger (Archive -> RocksDB)"};
+    uint32_t                                                        collective_value_tokens_{25U};
+    bool                                                            temporal_auto_dispatch_enabled_{true};
+    [[maybe_unused]] uint8_t                                        pad_s28_[3]{0U};
 };
 static_assert(alignof(SharedStackRuntime) == 8, "SharedStackRuntime must be 8-byte aligned.");
 

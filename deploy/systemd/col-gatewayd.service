@@ -1,0 +1,28 @@
+[Unit]
+Description=Collective Sovereign Stack L6 Live POSIX HTTP/JSON-RPC & COOP/COEP Gateway Daemon
+After=col-commonsd.service network-online.target
+Wants=network-online.target
+Requires=col-commonsd.service
+PartOf=collective-stack.slice
+
+[Service]
+Type=simple
+Slice=collective-stack.slice
+MemoryAccounting=true
+MemoryHigh=36M
+MemoryMax=40M
+MemorySwapMax=0
+CPUQuota=60%
+RuntimeDirectory=collective_sockets
+RuntimeDirectoryMode=0750
+ExecStart=/usr/local/bin/col_gatewayd --http-port 8090 --frequency 10 --uds-socket %t/collective_sockets/gw_l6.sock
+Restart=on-failure
+RestartSec=2s
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=%t/collective_sockets
+
+[Install]
+WantedBy=multi-user.target

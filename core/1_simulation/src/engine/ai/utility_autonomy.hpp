@@ -210,7 +210,7 @@ public:
             ++state.transition_count;
 
             if (out_thought_text != nullptr) {
-                *out_thought_text = ResolveHumanThought(registry, next, drives);
+                out_thought_text->assign(ResolveHumanThoughtView(registry, next, drives));
             }
         }
 
@@ -430,11 +430,11 @@ private:
         return SampleDwellSimMs(rng_state, kMinCalmDwellSimMs, kMaxCalmDwellSimMs);
     }
 
-    [[nodiscard]] static inline std::string ResolveHumanThought(
+    [[nodiscard]] static inline std::string_view ResolveHumanThoughtView(
         const ContentRegistry* registry,
         AutonomousActivity act,
         const AgentDrivesComponent& drives
-    ) {
+    ) noexcept {
         if (registry != nullptr) {
             const std::string_view key = (act == AutonomousActivity::HUMAN_INTROSPECTION)
                 ? std::string_view("introspection")
@@ -453,6 +453,14 @@ private:
         if (act == AutonomousActivity::HUMAN_SOCIAL_CHAT) return "Catching up over conversation.";
         if (act == AutonomousActivity::HUMAN_INTROSPECTION) return "Reflecting quietly on plans for the homestead.";
         return "";
+    }
+
+    [[nodiscard]] static inline std::string ResolveHumanThought(
+        const ContentRegistry* registry,
+        AutonomousActivity act,
+        const AgentDrivesComponent& drives
+    ) {
+        return std::string(ResolveHumanThoughtView(registry, act, drives));
     }
 
     [[nodiscard]] static constexpr std::string_view HumanActivityKey(AutonomousActivity act) noexcept {

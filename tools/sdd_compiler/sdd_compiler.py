@@ -318,10 +318,114 @@ def build_arg_parser() -> argparse.ArgumentParser:
     vb = sub.add_parser("verify-binaries", parents=[common], help="Verify 0 float opcodes in L2-L5 daemon .o files via objdump -d.")
     vb.add_argument("--build-dir", type=Path, required=True, help="CMake native build directory containing CMakeFiles/")
 
+    sub.add_parser("validate-cgroups", parents=[common], help="Validate deploy/systemd cgroups v2 320 MiB slice, 9 daemon .service units, and adjacent UDS DAG.")
+
     cp = sub.add_parser("compile-policy", parents=[common], help="Compile JSON/JSON-LD policy into RFC 8785 canonical form with manifest_cid.")
     cp.add_argument("--input", type=Path, required=True, help="Input JSON or JSON-LD path.")
     cp.add_argument("--out", type=Path, required=True, help="Output canonical JSON artifact path.")
     return parser
+
+
+def _parse_systemd_mem_mib(raw_val: str) -> int | None:
+    val = raw_val.strip()
+    if val.endswith("M") and val[:-1].isdigit():
+        return int(val[:-1])
+    if val.endswith("G") and val[:-1].isdigit():
+        return int(val[:-1]) * 1024
+    if val.endswith("K") and val[:-1].isdigit():
+        return max(1, int(val[:-1]) // 1024)
+    return None
+
+
+def cmd_validate_cgroups(repo_root: Path) -> int:
+    errors: list[str] = []
+    systemd_dir = repo_root / "deploy/systemd"
+    slice_path = systemd_dir / "collective-stack.slice"
+    expected_units = (
+        ("col-telemetryd.service", 24),
+        ("col-meshd.service", 32),
+        ("col-storaged.service", 48),
+        ("col-swarmd.service", 28),
+        ("col-execd.service", 40),
+        ("col-kmsd.service", 40),
+        ("col-commonsd.service", 44),
+        ("col-gatewayd.service", 40),
+        ("col-adversaryd.service", 24),
+    )
+    allowed_sockets = {
+        "l1_l2.sock",
+        "l2_l3.sock",
+        "l3_l4.sock",
+        "l4_l5.sock",
+        "l5_l6.sock",
+        "l6_l7.sock",
+        "gw_l6.sock",
+    }
+
+    if not slice_path.is_file():
+        errors.append("Missing deploy/systemd/collective-stack.slice")
+        slice_max_mib = 320
+    else:
+        slice_txt = slice_path.read_text(encoding="utf-8")
+        if "[Slice]" not in slice_txt:
+            errors.append("collective-stack.slice missing [Slice] section")
+        if "MemoryAccounting=true" not in slice_txt:
+            errors.append("collective-stack.slice missing MemoryAccounting=true")
+        m_max = [line.split("=", 1)[1].strip() for line in slice_txt.splitlines() if line.startswith("MemoryMax=")]
+        m_high = [line.split("=", 1)[1].strip() for line in slice_txt.splitlines() if line.startswith("MemoryHigh=")]
+        slice_max_mib = _parse_systemd_mem_mib(m_max[0]) if m_max else None
+        slice_high_mib = _parse_systemd_mem_mib(m_high[0]) if m_high else None
+        if slice_max_mib is None or slice_max_mib > 320:
+            errors.append(f"collective-stack.slice MemoryMax must be <= 320M (got {m_max})")
+            slice_max_mib = 320
+        if slice_high_mib is None or slice_high_mib > slice_max_mib:
+            errors.append(f"collective-stack.slice MemoryHigh must be <= MemoryMax (got {m_high})")
+
+    total_unit_mem_mib = 0
+    import re as _re
+    sock_re = _re.compile(r"([a-z0-9_]+\.sock)\b")
+
+    for unit_name, expected_cap_mib in expected_units:
+        unit_path = systemd_dir / unit_name
+        if not unit_path.is_file():
+            errors.append(f"Missing systemd unit deploy/systemd/{unit_name}")
+            continue
+        txt = unit_path.read_text(encoding="utf-8")
+        if "Slice=collective-stack.slice" not in txt:
+            errors.append(f"{unit_name} missing Slice=collective-stack.slice")
+        if "MemoryAccounting=true" not in txt:
+            errors.append(f"{unit_name} missing MemoryAccounting=true")
+        u_max = [line.split("=", 1)[1].strip() for line in txt.splitlines() if line.startswith("MemoryMax=")]
+        unit_mib = _parse_systemd_mem_mib(u_max[0]) if u_max else None
+        if unit_mib is None or unit_mib <= 0:
+            errors.append(f"{unit_name} missing valid MemoryMax= (got {u_max})")
+        else:
+            total_unit_mem_mib += unit_mib
+            if unit_name == "col-adversaryd.service" and unit_mib > 24:
+                errors.append(f"col-adversaryd.service MemoryMax must be <= 24M (got {unit_mib}M)")
+            if unit_mib > expected_cap_mib:
+                errors.append(f"{unit_name} MemoryMax={unit_mib}M exceeds partition cap {expected_cap_mib}M")
+        for sock in sock_re.findall(txt):
+            if sock not in allowed_sockets:
+                errors.append(f"{unit_name} references forbidden non-adjacent socket {sock}")
+        if unit_name == "col-adversaryd.service" and "--uds-out" in txt:
+            errors.append("col-adversaryd.service (L7) must never define --uds-out")
+
+    if total_unit_mem_mib > slice_max_mib:
+        errors.append(
+            f"Aggregate per-daemon MemoryMax ({total_unit_mem_mib}M) exceeds collective-stack.slice MemoryMax ({slice_max_mib}M)"
+        )
+
+    if errors:
+        for err in errors:
+            print(f"[sdd_compiler] ERROR: {err}", file=sys.stderr)
+        return 1
+
+    print(
+        f"[sdd_compiler] validate-cgroups OK: collective-stack.slice ({slice_max_mib}M), "
+        f"9 daemon units sum={total_unit_mem_mib}M <= {slice_max_mib}M, adversaryd<=24M, 0 non-adjacent sockets."
+    )
+    return 0
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -331,6 +435,8 @@ def main(argv: list[str] | None = None) -> int:
         return cmd_validate_manifest(repo_root)
     if args.command == "verify-binaries":
         return cmd_verify_binaries(repo_root, args.build_dir.resolve())
+    if args.command == "validate-cgroups":
+        return cmd_validate_cgroups(repo_root)
     if args.command == "compile-policy":
         return cmd_compile_policy(args.input.resolve(), args.out.resolve())
     return 1

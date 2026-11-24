@@ -34,6 +34,7 @@
 #endif
 
 #include "../../core/chill_loop.hpp"
+#include "../../core/memory_partition_budget.hpp"
 #include "../../core/spatial_designator.hpp"
 #include "../../uhai/uhai_ring_buffer.hpp"
 #include "../ai/utility_autonomy.hpp"
@@ -545,9 +546,28 @@ public:
         // 6. Populate WorldGrid & Flecs ECS entities from IMapProvider and upload WorldChunkGpuBuffer (@binding 2)
         RebuildWorldFromMapProvider(procedural_mode_active_);
 
-        inner_thought_ = "Morning light across Lot 402 — open backyard turf, stocked woodshop in the garage, and calm hours ahead.";
-        running_       = true;
+        ReserveSteadyStateBuffers();
+        inner_thought_.assign("Morning light across Lot 402 — open backyard turf, stocked woodshop in the garage, and calm hours ahead.");
+        running_ = true;
         return true;
+    }
+
+    void ReserveSteadyStateBuffers() {
+        const size_t sx = static_cast<size_t>((world_grid_.MaxX() - world_grid_.MinX()) + 1);
+        const size_t sz = static_cast<size_t>((world_grid_.MaxZ() - world_grid_.MinZ()) + 1);
+        const size_t grid_cells = std::max<size_t>(1u, sx * sz);
+
+        inner_thought_.reserve(512u);
+        step_thought_scratch_.reserve(512u);
+        last_completed_l4_task_id_.reserve(128u);
+        bfs_parent_buf_.reserve(grid_cells);
+        bfs_visited_buf_.reserve(grid_cells);
+        bfs_queue_buf_.reserve(grid_cells);
+        autonomy_walk_path_.reserve(grid_cells);
+        active_task_.current_path.reserve(grid_cells);
+        hens_.reserve(8u);
+        hen_personalities_.reserve(8u);
+        pin_bus_.ReserveCapacity(map_entities_.size() + 16u);
     }
 
     // Executes one 60 Hz frame: input + JS queue -> SimulationClock -> Domains & Autonomy -> WebGPU render -> L1b/UHAI telemetry.
@@ -1455,20 +1475,20 @@ private:
         return GridCoord{vx, vy, vz};
     }
 
-    // Map-agnostic 2D/ground-floor BFS/A* pathfinder over WorldGrid (zero hardcoded room coordinates!).
-    [[nodiscard]] std::vector<GridCoord> ComputePathOnWorldGrid(GridCoord start, GridCoord goal) const {
-        std::vector<GridCoord> path;
+    // Map-agnostic 2D/ground-floor BFS pathfinder over WorldGrid using pre-reserved scratch buffers (zero steady-state alloc).
+    void ComputePathIntoBuffer(GridCoord start, GridCoord goal, std::vector<GridCoord>& path) const {
+        path.clear();
         start.y = 1;
         goal.y  = 1;
         if (!world_grid_.InBounds(goal.x, 1, goal.z)) {
-            return path;
+            return;
         }
         if (!detail::IsVoxelPassableForAgent(world_grid_.GetVoxel(goal.x, 1, goal.z))) {
             goal = FindBestAdjacentStandTile(goal.x, 1, goal.z);
         }
         if (start == goal) {
             path.push_back(goal);
-            return path;
+            return;
         }
 
         const int32_t min_x = world_grid_.MinX();
@@ -1479,18 +1499,18 @@ private:
             return static_cast<size_t>((z - min_z) * sx + (x - min_x));
         };
 
-        const size_t         total = static_cast<size_t>(sx * sz);
-        std::vector<int32_t> parent(total, -1);
-        std::vector<uint8_t> visited(total, 0u);
-        std::queue<GridCoord> q;
+        const size_t total = static_cast<size_t>(sx * sz);
+        bfs_parent_buf_.assign(total, -1);
+        bfs_visited_buf_.assign(total, 0u);
+        bfs_queue_buf_.clear();
 
         if (!world_grid_.InBounds(start.x, 1, start.z)) {
             path.push_back(goal);
-            return path;
+            return;
         }
         const size_t start_idx = idx_of(start.x, start.z);
-        visited[start_idx]     = 1u;
-        q.push(start);
+        bfs_visited_buf_[start_idx] = 1u;
+        bfs_queue_buf_.push_back(start);
 
         constexpr std::array<std::pair<int32_t, int32_t>, 4> kNeighbors = {
             std::pair<int32_t, int32_t>{1, 0},
@@ -1499,10 +1519,10 @@ private:
             std::pair<int32_t, int32_t>{0, -1}
         };
 
-        bool found = false;
-        while (!q.empty()) {
-            const GridCoord cur = q.front();
-            q.pop();
+        bool   found  = false;
+        size_t q_head = 0u;
+        while (q_head < bfs_queue_buf_.size()) {
+            const GridCoord cur = bfs_queue_buf_[q_head++];
             if (cur.x == goal.x && cur.z == goal.z) {
                 found = true;
                 break;
@@ -1515,7 +1535,7 @@ private:
                     continue;
                 }
                 const size_t n_idx = idx_of(nx, nz);
-                if (visited[n_idx] != 0u) {
+                if (bfs_visited_buf_[n_idx] != 0u) {
                     continue;
                 }
                 if (world_grid_.GetVoxel(nx, 0, nz) == MAT_VOXEL_AIR) {
@@ -1524,15 +1544,15 @@ private:
                 if (!detail::IsVoxelPassableForAgent(world_grid_.GetVoxel(nx, 1, nz))) {
                     continue;
                 }
-                visited[n_idx] = 1u;
-                parent[n_idx]  = cur_flat;
-                q.push(GridCoord{nx, 1, nz});
+                bfs_visited_buf_[n_idx] = 1u;
+                bfs_parent_buf_[n_idx]  = cur_flat;
+                bfs_queue_buf_.push_back(GridCoord{nx, 1, nz});
             }
         }
 
         if (!found) {
             path.push_back(goal);
-            return path;
+            return;
         }
 
         int32_t trace = static_cast<int32_t>(idx_of(goal.x, goal.z));
@@ -1540,9 +1560,14 @@ private:
             const int32_t tx = min_x + (trace % sx);
             const int32_t tz = min_z + (trace / sx);
             path.push_back(GridCoord{tx, 1, tz});
-            trace = parent[static_cast<size_t>(trace)];
+            trace = bfs_parent_buf_[static_cast<size_t>(trace)];
         }
         std::reverse(path.begin(), path.end());
+    }
+
+    [[nodiscard]] std::vector<GridCoord> ComputePathOnWorldGrid(GridCoord start, GridCoord goal) const {
+        std::vector<GridCoord> path;
+        ComputePathIntoBuffer(start, goal, path);
         return path;
     }
 
@@ -2191,8 +2216,9 @@ private:
                 if (soil.crop_planted != 0u && props.Get("bed_stage", 0) == 3) {
                     if (soil.crop_growth_bp >= spec.harvest_mature_bp) {
                         props.Set("bed_stage", 4, "stage");
-                        inner_thought_ = "The " + std::string(CultivarDisplayNameFromCode(c_code)) +
-                                         " vines on the backyard trellis have reached full pod maturity — ready to harvest!";
+                        inner_thought_.assign("The ");
+                        inner_thought_.append(CultivarDisplayNameFromCode(c_code));
+                        inner_thought_.append(" vines on the backyard trellis have reached full pod maturity — ready to harvest!");
                     }
                 }
             }
@@ -2202,20 +2228,20 @@ private:
         StepStewardActiveTask(sim_dt_ms);
 
         // 3. Step Steward UtilityAutonomySystem (20-40 sim-min calm dwells & Socratic monotony filter)
-        std::string new_thought;
+        step_thought_scratch_.clear();
         const AutonomousActivity prev_act = steward_autonomy_.current_activity;
         const AutonomousActivity cur_act  = UtilityAutonomySystem::StepHumanAutonomy(
             steward_drives_,
             steward_autonomy_,
             sim_dt_ms,
             &registry_,
-            &new_thought,
+            &step_thought_scratch_,
             &steward_monotony_ring_,
             &steward_personality_,
             &last_socratic_outcome_
         );
-        if (!new_thought.empty()) {
-            inner_thought_ = new_thought;
+        if (!step_thought_scratch_.empty()) {
+            inner_thought_.assign(step_thought_scratch_);
         }
         if (!steward_autonomy_.player_task_locked && cur_act != prev_act) {
             RouteStewardToAutonomousHabitStation(cur_act);
@@ -2236,7 +2262,7 @@ private:
              steward_drives_.hydration_bp < kEmergencyInterruptBp ||
              steward_drives_.energy_bp < 1000u)) {
             clock_.EmergencyDownshiftTo1x();
-            inner_thought_ = "Slowing down to 1x — need water, food, and a breather.";
+            inner_thought_.assign("Slowing down to 1x — need water, food, and a breather.");
         }
     }
 
@@ -2260,7 +2286,7 @@ private:
                 1,
                 static_cast<int32_t>(std::lround(steward_pos_.z))
             };
-            autonomy_walk_path_   = ComputePathOnWorldGrid(cur, GridCoord{m.stand_x, 1, m.stand_z});
+            ComputePathIntoBuffer(cur, GridCoord{m.stand_x, 1, m.stand_z}, autonomy_walk_path_);
             autonomy_walk_cursor_ = 0u;
         }
     }
@@ -2317,9 +2343,10 @@ private:
                     1,
                     static_cast<int32_t>(std::lround(steward_pos_.z))
                 };
-                active_task_.current_path = ComputePathOnWorldGrid(
+                ComputePathIntoBuffer(
                     cur,
-                    GridCoord{active_task_.target_x, 1, active_task_.target_z}
+                    GridCoord{active_task_.target_x, 1, active_task_.target_z},
+                    active_task_.current_path
                 );
                 active_task_.path_cursor = 0u;
                 active_task_.stage       = TaskStage::WALK_TO_STATION;
@@ -2351,9 +2378,10 @@ private:
                             1,
                             static_cast<int32_t>(std::lround(steward_pos_.z))
                         };
-                        active_task_.current_path = ComputePathOnWorldGrid(
+                        ComputePathIntoBuffer(
                             cur,
-                            GridCoord{tm.stand_x, 1, tm.stand_z}
+                            GridCoord{tm.stand_x, 1, tm.stand_z},
+                            active_task_.current_path
                         );
                         active_task_.path_cursor = 0u;
                         active_task_.stage       = TaskStage::WALK_TO_PARK_TOOL;
@@ -2415,9 +2443,12 @@ private:
 
     void FinishActiveTask() noexcept {
         if (!active_task_.l4_task_id.empty()) {
-            last_completed_l4_task_id_ = active_task_.l4_task_id;
+            last_completed_l4_task_id_.assign(active_task_.l4_task_id);
         }
+        std::vector<GridCoord> saved_path = std::move(active_task_.current_path);
+        saved_path.clear();
         active_task_                         = ActiveStewardTask{};
+        active_task_.current_path            = std::move(saved_path);
         steward_autonomy_.player_task_locked = false;
     }
 
@@ -4127,9 +4158,13 @@ private:
     std::vector<PastureHenAgent>                         hens_{};
     std::vector<ai::SocraticPersonalityWeights>          hen_personalities_{};
     std::vector<GridCoord>                               autonomy_walk_path_{};
+    mutable std::vector<int32_t>                         bfs_parent_buf_{};
+    mutable std::vector<uint8_t>                         bfs_visited_buf_{};
+    mutable std::vector<GridCoord>                       bfs_queue_buf_{};
     std::vector<std::pair<std::string, std::string>>     active_bpmn_affordance_to_task_{};
     size_t                                               autonomy_walk_cursor_{0u};
     std::string                                          inner_thought_{};
+    std::string                                          step_thought_scratch_{};
     std::string                                          last_completed_l4_task_id_{};
     std::string                                          pending_inspection_report_json_{};
     [[maybe_unused]] std::uintptr_t                      abi_ptr_parity_pad_{0u}; // Ensures 0 mod 8 size on both 64-bit native and 32-bit wasm32

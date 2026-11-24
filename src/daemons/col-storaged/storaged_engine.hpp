@@ -4,11 +4,14 @@
 #include <array>
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 #include <limits>
 #include <map>
 #include <string>
 #include <string_view>
+#include <tuple>
 #include <type_traits>
+#include <utility>
 #include <vector>
 
 namespace oasis::daemons::storaged {
@@ -434,6 +437,294 @@ static_assert(alignof(PreemptionReceiptRecordV50) == 64,
 static_assert(std::is_standard_layout_v<PreemptionReceiptRecordV50>);
 static_assert(std::is_trivially_copyable_v<PreemptionReceiptRecordV50>);
 
+// ============================================================================
+// Sprint 28 (STACK-EPIC-9 / SS-EP3-001): 24B StateDeltaOp, HLC <= 500ms Drift
+// & Deterministic std::map CRDT Ledger Engine (Zero Floats, Zero OpenSSL)
+// ============================================================================
+
+enum class CrdtOpType : uint8_t {
+    REGISTER_SET = 0U,
+    COUNTER_ADD  = 1U,
+    SET_INSERT   = 2U,
+    SET_REMOVE   = 3U
+};
+
+enum class StateDeltaPropertyId : uint16_t {
+    EXERGY_BALANCE_UJ   = 1U,
+    WATER_BALANCE_ML    = 2U,
+    CALORIC_BALANCE_UJ  = 3U,
+    COB_BIOCHAR_BALANCE = 4U,
+    BOUNTY_FULFILLED    = 5U
+};
+
+struct alignas(8) StateDeltaOp {
+    uint64_t hlc_timestamp{0ULL}; // [0..7]   48-bit physical ms << 16 | 16-bit logical counter
+    uint32_t entity_id{0U};       // [8..11]  1..3 peer node ID or general entity
+    uint16_t property_id{0U};     // [12..13] 1..5 (StateDeltaPropertyId)
+    uint8_t  op_type{0U};         // [14]     CrdtOpType (0..3)
+    uint8_t  padding{0U};         // [15]     Explicit zero
+    uint64_t value_payload{0ULL}; // [16..23] Two's-complement bit-cast int64_t or unsigned register/CID
+};
+static_assert(sizeof(StateDeltaOp) == 24, "StateDeltaOp must be exactly 24 bytes.");
+static_assert(alignof(StateDeltaOp) == 8, "StateDeltaOp must align to 8 bytes.");
+static_assert(std::is_standard_layout_v<StateDeltaOp>);
+static_assert(std::is_trivially_copyable_v<StateDeltaOp>);
+
+[[nodiscard]] inline uint64_t PackSignedDeltaPayload(int64_t val) noexcept {
+    uint64_t out = 0ULL;
+    std::memcpy(&out, &val, sizeof(out));
+    return out;
+}
+
+[[nodiscard]] inline int64_t UnpackSignedDeltaPayload(uint64_t raw) noexcept {
+    int64_t out = 0LL;
+    std::memcpy(&out, &raw, sizeof(out));
+    return out;
+}
+
+class HlcClock {
+public:
+    static constexpr uint64_t kMaxFutureDriftMs = 500ULL;
+
+    explicit constexpr HlcClock(uint64_t initial_physical_ms = 1'728'750'000'000ULL) noexcept
+        : physical_ms_(initial_physical_ms) {}
+
+    [[nodiscard]] static constexpr uint64_t MakeTimestamp(uint64_t physical_ms, uint16_t logical = 0U) noexcept {
+        return (physical_ms << 16U) | static_cast<uint64_t>(logical);
+    }
+
+    [[nodiscard]] static constexpr uint64_t ExtractPhysicalMs(uint64_t hlc_ts) noexcept {
+        return hlc_ts >> 16U;
+    }
+
+    [[nodiscard]] static constexpr uint16_t ExtractLogical(uint64_t hlc_ts) noexcept {
+        return static_cast<uint16_t>(hlc_ts & 0xFFFFULL);
+    }
+
+    void SetPhysicalMs(uint64_t physical_ms) noexcept {
+        if (physical_ms > physical_ms_) {
+            physical_ms_ = physical_ms;
+            logical_ = 0U;
+        }
+    }
+
+    [[nodiscard]] uint64_t NextTimestamp() noexcept {
+        if (logical_ == 0xFFFFU) {
+            ++physical_ms_;
+            logical_ = 0U;
+        } else {
+            ++logical_;
+        }
+        return MakeTimestamp(physical_ms_, logical_);
+    }
+
+    [[nodiscard]] bool IsWithinDriftBound(uint64_t remote_hlc_ts, uint64_t reference_physical_ms) const noexcept {
+        return ExtractPhysicalMs(remote_hlc_ts) <= (reference_physical_ms + kMaxFutureDriftMs);
+    }
+
+    [[nodiscard]] bool IsWithinDriftBound(uint64_t remote_hlc_ts) const noexcept {
+        return IsWithinDriftBound(remote_hlc_ts, physical_ms_);
+    }
+
+    [[nodiscard]] uint64_t PhysicalMs() const noexcept { return physical_ms_; }
+    [[nodiscard]] uint16_t Logical() const noexcept { return logical_; }
+
+private:
+    uint64_t physical_ms_{1'728'750'000'000ULL};
+    uint16_t logical_{0U};
+    [[maybe_unused]] uint8_t pad_hlc_[6]{0U};
+};
+
+class DeltaCrdtLedgerEngine {
+public:
+    explicit DeltaCrdtLedgerEngine(uint64_t initial_physical_ms = 1'728'750'000'000ULL) noexcept
+        : clock_(initial_physical_ms) {}
+
+    [[nodiscard]] bool ApplyDelta(const StateDeltaOp& op, int64_t override_reference_ms = -1LL) {
+        if (op.entity_id == 0U ||
+            op.property_id < static_cast<uint16_t>(StateDeltaPropertyId::EXERGY_BALANCE_UJ) ||
+            op.property_id > static_cast<uint16_t>(StateDeltaPropertyId::BOUNTY_FULFILLED) ||
+            op.op_type > static_cast<uint8_t>(CrdtOpType::SET_REMOVE)) {
+            ++rejected_invalid_ops_;
+            return false;
+        }
+        const uint64_t ref_ms = (override_reference_ms >= 0LL)
+            ? static_cast<uint64_t>(override_reference_ms)
+            : clock_.PhysicalMs();
+        if (!clock_.IsWithinDriftBound(op.hlc_timestamp, ref_ms)) {
+            ++rejected_drift_ops_;
+            return false;
+        }
+
+        const auto reg_key = std::make_pair(op.entity_id, op.property_id);
+        const auto op_mode = static_cast<CrdtOpType>(op.op_type);
+        switch (op_mode) {
+            case CrdtOpType::REGISTER_SET: {
+                auto it = registers_.find(reg_key);
+                if (it == registers_.end() ||
+                    op.hlc_timestamp > it->second.hlc_timestamp ||
+                    (op.hlc_timestamp == it->second.hlc_timestamp &&
+                     op.value_payload > it->second.value_payload)) {
+                    registers_[reg_key] = RegisterEntry{op.hlc_timestamp, op.value_payload};
+                }
+                break;
+            }
+            case CrdtOpType::COUNTER_ADD: {
+                const auto op_key = std::make_tuple(op.entity_id, op.property_id, op.hlc_timestamp);
+                const int64_t delta = UnpackSignedDeltaPayload(op.value_payload);
+                auto it = counter_ops_.find(op_key);
+                if (it == counter_ops_.end()) {
+                    counter_ops_[op_key] = delta;
+                    counter_totals_[reg_key] += delta;
+                } else if (delta > it->second) {
+                    counter_totals_[reg_key] += (delta - it->second);
+                    it->second = delta;
+                }
+                break;
+            }
+            case CrdtOpType::SET_INSERT:
+            case CrdtOpType::SET_REMOVE: {
+                const bool want_present = (op_mode == CrdtOpType::SET_INSERT);
+                const auto elem_key = std::make_tuple(op.entity_id, op.property_id, op.value_payload);
+                auto it = lww_elements_.find(elem_key);
+                if (it == lww_elements_.end() ||
+                    op.hlc_timestamp > it->second.hlc_timestamp ||
+                    (op.hlc_timestamp == it->second.hlc_timestamp && want_present && !it->second.present)) {
+                    lww_elements_[elem_key] = ElementEntry{op.hlc_timestamp, want_present, {0U}};
+                }
+                break;
+            }
+        }
+        ++accepted_ops_;
+        return true;
+    }
+
+    size_t MergeBatch(const std::vector<StateDeltaOp>& ops, int64_t override_reference_ms = -1LL) {
+        size_t applied = 0U;
+        for (const auto& op : ops) {
+            if (ApplyDelta(op, override_reference_ms)) {
+                ++applied;
+            }
+        }
+        return applied;
+    }
+
+    [[nodiscard]] int64_t GetCounterTotal(uint32_t entity_id, uint16_t property_id) const noexcept {
+        auto it = counter_totals_.find(std::make_pair(entity_id, property_id));
+        return (it == counter_totals_.end()) ? 0LL : it->second;
+    }
+
+    [[nodiscard]] bool TryGetRegisterValue(
+        uint32_t entity_id,
+        uint16_t property_id,
+        uint64_t& out_value) const noexcept {
+        auto it = registers_.find(std::make_pair(entity_id, property_id));
+        if (it == registers_.end()) {
+            return false;
+        }
+        out_value = it->second.value_payload;
+        return true;
+    }
+
+    [[nodiscard]] int64_t GetEffectiveSignedValue(uint32_t entity_id, uint16_t property_id) const noexcept {
+        const auto reg_key = std::make_pair(entity_id, property_id);
+        auto rit = registers_.find(reg_key);
+        auto cit = counter_totals_.find(reg_key);
+        const int64_t base = (rit != registers_.end())
+            ? UnpackSignedDeltaPayload(rit->second.value_payload)
+            : 0LL;
+        const int64_t sum = (cit != counter_totals_.end()) ? cit->second : 0LL;
+        return base + sum;
+    }
+
+    [[nodiscard]] bool IsSetElementPresent(
+        uint32_t entity_id,
+        uint16_t property_id,
+        uint64_t element) const noexcept {
+        auto it = lww_elements_.find(std::make_tuple(entity_id, property_id, element));
+        return (it != lww_elements_.end()) && it->second.present;
+    }
+
+    [[nodiscard]] size_t ActiveSetElementCount(uint32_t entity_id, uint16_t property_id) const noexcept {
+        size_t count = 0U;
+        for (const auto& [k, e] : lww_elements_) {
+            if (std::get<0>(k) == entity_id && std::get<1>(k) == property_id && e.present) {
+                ++count;
+            }
+        }
+        return count;
+    }
+
+    [[nodiscard]] uint64_t ComputeConvergenceDigest() const noexcept {
+        uint64_t h = 14695981039346656037ULL;
+        auto mix_u64 = [&h](uint64_t v) noexcept {
+            for (int b = 0; b < 8; ++b) {
+                h ^= static_cast<uint64_t>((v >> (b * 8)) & 0xFFULL);
+                h *= 1099511628211ULL;
+            }
+        };
+        for (const auto& [k, r] : registers_) {
+            mix_u64(1ULL);
+            mix_u64((static_cast<uint64_t>(k.first) << 16U) | k.second);
+            mix_u64(r.hlc_timestamp);
+            mix_u64(r.value_payload);
+        }
+        for (const auto& [k, d] : counter_ops_) {
+            mix_u64(2ULL);
+            mix_u64((static_cast<uint64_t>(std::get<0>(k)) << 16U) | std::get<1>(k));
+            mix_u64(std::get<2>(k));
+            mix_u64(PackSignedDeltaPayload(d));
+        }
+        for (const auto& [k, e] : lww_elements_) {
+            mix_u64(3ULL);
+            mix_u64((static_cast<uint64_t>(std::get<0>(k)) << 16U) | std::get<1>(k));
+            mix_u64(std::get<2>(k));
+            mix_u64(e.hlc_timestamp);
+            mix_u64(e.present ? 1ULL : 0ULL);
+        }
+        return h;
+    }
+
+    [[nodiscard]] std::string ComputeConvergenceDigestHex() const {
+        static constexpr char kHex[] = "0123456789abcdef";
+        const uint64_t d = ComputeConvergenceDigest();
+        std::string out(16U, '0');
+        for (size_t i = 0U; i < 16U; ++i) {
+            const unsigned shift = static_cast<unsigned>((15U - i) * 4U);
+            out[i] = kHex[(d >> shift) & 0xFULL];
+        }
+        return out;
+    }
+
+    [[nodiscard]] HlcClock& Clock() noexcept { return clock_; }
+    [[nodiscard]] const HlcClock& Clock() const noexcept { return clock_; }
+    [[nodiscard]] uint64_t AcceptedOpsCount() const noexcept { return accepted_ops_; }
+    [[nodiscard]] uint64_t RejectedDriftOpsCount() const noexcept { return rejected_drift_ops_; }
+    [[nodiscard]] uint64_t RejectedInvalidOpsCount() const noexcept { return rejected_invalid_ops_; }
+    [[nodiscard]] size_t DedupCounterOpsSize() const noexcept { return counter_ops_.size(); }
+
+private:
+    struct alignas(8) RegisterEntry {
+        uint64_t hlc_timestamp{0ULL};
+        uint64_t value_payload{0ULL};
+    };
+
+    struct alignas(8) ElementEntry {
+        uint64_t hlc_timestamp{0ULL};
+        bool     present{false};
+        [[maybe_unused]] uint8_t pad_[7]{0U};
+    };
+
+    HlcClock clock_{};
+    uint64_t accepted_ops_{0ULL};
+    uint64_t rejected_drift_ops_{0ULL};
+    uint64_t rejected_invalid_ops_{0ULL};
+    std::map<std::pair<uint32_t, uint16_t>, RegisterEntry> registers_{};
+    std::map<std::tuple<uint32_t, uint16_t, uint64_t>, int64_t> counter_ops_{};
+    std::map<std::pair<uint32_t, uint16_t>, int64_t> counter_totals_{};
+    std::map<std::tuple<uint32_t, uint16_t, uint64_t>, ElementEntry> lww_elements_{};
+};
+
 /**
  * @brief Deterministic Layer 3 Content-Addressed Merkle DAG & Pairwise BCC Storage Engine.
  */
@@ -668,6 +959,16 @@ public:
         return out;
     }
 
+    [[nodiscard]] bool ApplyStateDelta(const StateDeltaOp& op, int64_t override_reference_ms = -1LL) {
+        return crdt_ledger_.ApplyDelta(op, override_reference_ms);
+    }
+
+    [[nodiscard]] DeltaCrdtLedgerEngine& CrdtLedger() noexcept { return crdt_ledger_; }
+    [[nodiscard]] const DeltaCrdtLedgerEngine& CrdtLedger() const noexcept { return crdt_ledger_; }
+    [[nodiscard]] uint64_t ComputeConvergenceDigest() const noexcept {
+        return crdt_ledger_.ComputeConvergenceDigest();
+    }
+
 private:
     std::map<uint64_t, MerkleArtifactRecord> artifacts_{};
     std::map<uint64_t, ThermodynamicProofRecordV50> thermodynamic_proofs_{};
@@ -675,6 +976,7 @@ private:
     std::map<std::string, PantryPerishableBatchV50> pantry_batches_{};
     std::map<std::string, WorkshopDurableToolTwinV50> workshop_tools_{};
     std::map<uint64_t, PreemptionReceiptRecordV50> preemption_receipts_{};
+    DeltaCrdtLedgerEngine crdt_ledger_{};
 };
 
 } // namespace oasis::daemons::storaged

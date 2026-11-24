@@ -8,6 +8,7 @@
 #include <time.h>
 
 #include "storaged_engine.hpp"
+#include "../../stack/uds_ipc_transport.hpp"
 
 /**
  * =============================================================================
@@ -38,6 +39,8 @@ void PrintHelp(const char* prog_name) {
               << "  --max-ticks <N>       Exit cleanly after executing N deterministic ticks\n"
               << "  --ticks <N>           Alias for --max-ticks\n"
               << "  --frequency <Hz>      Tick frequency in Hz (default: 10)\n"
+              << "  --uds-in <path>       Optional adjacent UDS server socket (e.g. l2_l3.sock)\n"
+              << "  --uds-out <path>      Optional adjacent UDS client socket (e.g. l3_l4.sock)\n"
               << "  --help, -h            Display this help message\n";
 }
 } // namespace
@@ -45,6 +48,8 @@ void PrintHelp(const char* prog_name) {
 int main(int argc, char* argv[]) {
     uint64_t max_ticks = 0;
     int frequency_hz = 10;
+    std::string uds_in_path{};
+    std::string uds_out_path{};
 
     for (int i = 1; i < argc; ++i) {
         std::string arg = argv[i];
@@ -60,7 +65,29 @@ int main(int argc, char* argv[]) {
             if (frequency_hz <= 0 || frequency_hz > 1000) {
                 frequency_hz = 10;
             }
+        } else if (arg == "--uds-in" && i + 1 < argc) {
+            uds_in_path = argv[++i];
+        } else if (arg == "--uds-out" && i + 1 < argc) {
+            uds_out_path = argv[++i];
         }
+    }
+
+    if (!uds_in_path.empty() && !oasis::stack::ipc::IsAllowedAdjacentSocketPath(uds_in_path)) {
+        std::cerr << "[col-storaged] ERROR: Rejected non-adjacent --uds-in socket path: " << uds_in_path << "\n";
+        return 1;
+    }
+    if (!uds_out_path.empty() && !oasis::stack::ipc::IsAllowedAdjacentSocketPath(uds_out_path)) {
+        std::cerr << "[col-storaged] ERROR: Rejected non-adjacent --uds-out socket path: " << uds_out_path << "\n";
+        return 1;
+    }
+
+    oasis::stack::ipc::UdsServerSocket uds_in_server;
+    if (!uds_in_path.empty()) {
+        if (!uds_in_server.Listen(uds_in_path)) {
+            std::cerr << "[col-storaged] ERROR: Failed to listen on --uds-in " << uds_in_path << "\n";
+            return 1;
+        }
+        std::cout << "[col-storaged] Listening on adjacent UDS socket: " << uds_in_path << "\n";
     }
 
     std::signal(SIGINT, SignalHandler);
@@ -89,10 +116,45 @@ int main(int argc, char* argv[]) {
     tick_ts.tv_sec = static_cast<time_t>(tick_ns_total / 1'000'000'000ULL);
     tick_ts.tv_nsec = static_cast<long>(tick_ns_total % 1'000'000'000ULL);
     uint64_t tick = 0;
+    bool has_pending_relay = false;
+    std::string pending_relay_frame{};
 
     while (g_running.load(std::memory_order_acquire)) {
         ++tick;
         (void)oasis::daemons::storaged::SettlePairwiseBccTransfer(channel, 3600000ULL);
+
+        if (uds_in_server.IsListening()) {
+            (void)uds_in_server.StepAcceptAndProcessOnce(0, [&](std::string_view frame) {
+                oasis::daemons::storaged::StateDeltaOp op{};
+                op.hlc_timestamp = engine.CrdtLedger().Clock().NextTimestamp();
+                op.entity_id = 1U;
+                op.property_id = static_cast<uint16_t>(
+                    oasis::daemons::storaged::StateDeltaPropertyId::EXERGY_BALANCE_UJ);
+                op.op_type = static_cast<uint8_t>(
+                    oasis::daemons::storaged::CrdtOpType::COUNTER_ADD);
+                op.value_payload = oasis::daemons::storaged::PackSignedDeltaPayload(3'600'000'000'000LL);
+                (void)engine.ApplyStateDelta(op);
+                const std::string digest_hex = engine.CrdtLedger().ComputeConvergenceDigestHex();
+                pending_relay_frame =
+                    "UDS_HOP|L3_STORAGED->L4_EXECD|CRDT_DIGEST=" + digest_hex +
+                    "|AcceptedOps=" + std::to_string(engine.CrdtLedger().AcceptedOpsCount()) +
+                    "|SRC=" + std::string(frame);
+                has_pending_relay = true;
+                std::cout << "[col-storaged] UDS RX " << uds_in_path
+                          << " | CRDT_DIGEST=" << digest_hex
+                          << " | AcceptedOps=" << engine.CrdtLedger().AcceptedOpsCount() << "\n";
+                return std::string("ACK|COL-STORAGED|CRDT_DIGEST=") + digest_hex;
+            });
+        }
+
+        if (has_pending_relay && !uds_out_path.empty()) {
+            std::string reply;
+            if (oasis::stack::ipc::UdsClientSocket::SendAndReceive(
+                    uds_out_path, pending_relay_frame, reply, 250)) {
+                has_pending_relay = false;
+                std::cout << "[col-storaged] UDS TX " << uds_out_path << " -> " << reply << "\n";
+            }
+        }
 
         if (max_ticks > 0 && tick >= max_ticks) {
             break;

@@ -154,6 +154,15 @@ public:
 
     // --- Endpoint-routed virtual pin bus registry ---
 
+    void ReserveCapacity(size_t endpoint_capacity) {
+        if (soil_endpoints_.capacity() < endpoint_capacity) {
+            soil_endpoints_.reserve(endpoint_capacity);
+        }
+        if (thermal_endpoints_.capacity() < endpoint_capacity) {
+            thermal_endpoints_.reserve(endpoint_capacity);
+        }
+    }
+
     void BindSoilEntity(
         uint64_t entity_uid,
         const SensorAttachmentComponent* sensor,

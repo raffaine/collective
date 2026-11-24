@@ -1,0 +1,27 @@
+[Unit]
+Description=Collective Sovereign Stack L4 Deterministic Execution Engine Daemon
+After=col-storaged.service col-telemetryd.service
+Requires=col-storaged.service
+PartOf=collective-stack.slice
+
+[Service]
+Type=simple
+Slice=collective-stack.slice
+MemoryAccounting=true
+MemoryHigh=36M
+MemoryMax=40M
+MemorySwapMax=0
+CPUQuota=75%
+RuntimeDirectory=collective_sockets
+RuntimeDirectoryMode=0750
+ExecStart=/usr/local/bin/col_execd --frequency 5 --uds-in %t/collective_sockets/l3_l4.sock --uds-out %t/collective_sockets/l4_l5.sock
+Restart=on-failure
+RestartSec=2s
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/dev/shm %t/collective_sockets
+
+[Install]
+WantedBy=multi-user.target

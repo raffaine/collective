@@ -1,0 +1,28 @@
+[Unit]
+Description=Collective Sovereign Stack L7 Corporate Carapace & Adversarial Stress Daemon
+After=col-commonsd.service
+Requires=col-commonsd.service
+PartOf=collective-stack.slice
+
+[Service]
+Type=simple
+Slice=collective-stack.slice
+MemoryAccounting=true
+MemoryHigh=20M
+MemoryMax=24M
+MemorySwapMax=0
+CPUQuota=25%
+OOMScoreAdjust=500
+RuntimeDirectory=collective_sockets
+RuntimeDirectoryMode=0750
+ExecStart=/usr/local/bin/col_adversaryd --frequency 5 --uds-in %t/collective_sockets/l6_l7.sock
+Restart=on-failure
+RestartSec=2s
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=%t/collective_sockets
+
+[Install]
+WantedBy=multi-user.target

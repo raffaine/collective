@@ -16,7 +16,12 @@ from multiprocessing import shared_memory
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 BUILD_DIR = os.path.join(SCRIPT_DIR, "../build_native")
 TELEMETRYD_BIN = os.path.join(BUILD_DIR, "col_telemetryd")
+MESHD_BIN = os.path.join(BUILD_DIR, "col_meshd")
+STORAGED_BIN = os.path.join(BUILD_DIR, "col_storaged")
+EXECD_BIN = os.path.join(BUILD_DIR, "col_execd")
+KMSD_BIN = os.path.join(BUILD_DIR, "col_kmsd")
 COMMONSD_BIN = os.path.join(BUILD_DIR, "col_commonsd")
+ADVERSARYD_BIN = os.path.join(BUILD_DIR, "col_adversaryd")
 
 TOTAL_SHM_SIZE = 65728
 RING_CAPACITY = 1024
@@ -180,10 +185,154 @@ def test_real_shm_airgap_filtering():
         shm.close()
         shm.unlink()
 
+def _probe_af_unix_connect_allowed(sock_dir):
+    import socket
+    probe_sock = os.path.join(sock_dir, "l1_l2.sock")
+    srv = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+    cli = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+    try:
+        srv.bind(probe_sock)
+        srv.listen(1)
+        cli.connect(probe_sock)
+        return True
+    except PermissionError:
+        return False
+    finally:
+        cli.close()
+        srv.close()
+        if os.path.exists(probe_sock):
+            os.unlink(probe_sock)
+
+
+def test_multi_daemon_uds_chain_and_crdt(require_host_uds=False):
+    import tempfile
+
+    print("\n[TEST G] Multi-Daemon Adjacent UDS IPC Chain (L2->L3->L4->L5->L6->L7) & CRDT Digest...")
+    required_bins = [
+        ("col_meshd", MESHD_BIN),
+        ("col_storaged", STORAGED_BIN),
+        ("col_execd", EXECD_BIN),
+        ("col_kmsd", KMSD_BIN),
+        ("col_commonsd", COMMONSD_BIN),
+        ("col_adversaryd", ADVERSARYD_BIN),
+    ]
+    for label, path in required_bins:
+        assert_true(os.path.exists(path), f"Daemon binary present for UDS chain: {label} ({path})")
+        if not os.path.exists(path):
+            return
+
+    with tempfile.TemporaryDirectory(dir="/tmp", prefix="col_adv_") as sock_dir:
+        can_connect_uds = _probe_af_unix_connect_allowed(sock_dir)
+        # 1. Verify CLI strict adjacent socket rejection (forbid l4_l7.sock and adversaryd --uds-out)
+        bad_execd = subprocess.run(
+            [EXECD_BIN, "--uds-in", os.path.join(sock_dir, "l4_l7.sock")],
+            capture_output=True, text=True, check=False, timeout=5,
+        )
+        assert_true(bad_execd.returncode != 0, "col_execd rejects non-adjacent l4_l7.sock")
+
+        bad_kmsd = subprocess.run(
+            [KMSD_BIN, "--uds-out", os.path.join(sock_dir, "l4_l7.sock")],
+            capture_output=True, text=True, check=False, timeout=5,
+        )
+        assert_true(bad_kmsd.returncode != 0, "col_kmsd rejects non-adjacent l4_l7.sock")
+
+        bad_adv = subprocess.run(
+            [ADVERSARYD_BIN, "--uds-out", os.path.join(sock_dir, "l6_l7.sock")],
+            capture_output=True, text=True, check=False, timeout=5,
+        )
+        assert_true(bad_adv.returncode != 0, "col_adversaryd (L7) rejects --uds-out")
+
+        # 2. Launch 6-daemon downstream-first adjacent UDS pipeline
+        l2_l3 = os.path.join(sock_dir, "l2_l3.sock")
+        l3_l4 = os.path.join(sock_dir, "l3_l4.sock")
+        l4_l5 = os.path.join(sock_dir, "l4_l5.sock")
+        l5_l6 = os.path.join(sock_dir, "l5_l6.sock")
+        l6_l7 = os.path.join(sock_dir, "l6_l7.sock")
+        gw_l6 = os.path.join(sock_dir, "gw_l6.sock")
+
+        launch_specs = [
+            ("col_adversaryd", [ADVERSARYD_BIN, "--frequency", "20", "--uds-in", l6_l7]),
+            ("col_commonsd", [COMMONSD_BIN, "--frequency", "20", "--uds-socket", gw_l6, "--uds-in", l5_l6, "--uds-out", l6_l7]),
+            ("col_kmsd", [KMSD_BIN, "--frequency", "20", "--uds-in", l4_l5, "--uds-out", l5_l6]),
+            ("col_execd", [EXECD_BIN, "--frequency", "20", "--uds-in", l3_l4, "--uds-out", l4_l5]),
+            ("col_storaged", [STORAGED_BIN, "--frequency", "20", "--uds-in", l2_l3, "--uds-out", l3_l4]),
+            ("col_meshd", [MESHD_BIN, "--frequency", "20", "--uds-out", l2_l3]),
+        ]
+
+        procs = []
+        outputs = {}
+        try:
+            for name, cmd in launch_specs:
+                proc = subprocess.Popen(
+                    cmd,
+                    stdout=subprocess.PIPE,
+                    stderr=subprocess.STDOUT,
+                    text=True,
+                )
+                procs.append((name, proc))
+                time.sleep(0.05)
+
+            expected_socks = [l2_l3, l3_l4, l4_l5, l5_l6, l6_l7, gw_l6]
+            deadline = time.time() + 3.0
+            while time.time() < deadline:
+                if all(os.path.exists(s) for s in expected_socks):
+                    break
+                time.sleep(0.05)
+
+            for s in expected_socks:
+                assert_true(os.path.exists(s), f"Expected adjacent UDS socket bound: {os.path.basename(s)}")
+            assert_true(
+                not os.path.exists(os.path.join(sock_dir, "l4_l7.sock")),
+                "Forbidden non-adjacent l4_l7.sock never created",
+            )
+
+            # Let multi-hop UDS frames flow across all 6 daemons for ~1.0s
+            time.sleep(1.0)
+        finally:
+            for name, proc in procs:
+                if proc.poll() is None:
+                    proc.terminate()
+            for name, proc in procs:
+                try:
+                    out, _ = proc.communicate(timeout=4)
+                except subprocess.TimeoutExpired:
+                    proc.kill()
+                    out, _ = proc.communicate(timeout=4)
+                outputs[name] = out or ""
+                assert_true(
+                    proc.returncode in (0, -15, 143, -2, 130),
+                    f"{name} clean exit on SIGTERM (rc={proc.returncode})",
+                )
+
+        storaged_out = outputs.get("col_storaged", "")
+        if can_connect_uds or require_host_uds:
+            assert_true("CRDT_DIGEST=" in storaged_out, "col_storaged emitted live CRDT_DIGEST over UDS relay")
+        else:
+            print("  [SANDBOX-INFO] AF_UNIX connect() blocked by OS sandbox (EPERM); live multi-hop RX/TX CRDT_DIGEST requires host run (--require-host-uds).")
+        for peer_name in ("col_meshd", "col_execd", "col_kmsd", "col_commonsd", "col_adversaryd"):
+            assert_true(
+                len(outputs.get(peer_name, "").strip()) > 0,
+                f"{peer_name} produced live telemetry/UDS output during chain run",
+            )
+
+
 def main():
     print("=================================================================")
     print("=== Empirical Challenger: Daemon Lifecycle & Concurrency Suite ===")
     print("=================================================================")
+
+    require_host_uds = "--require-host-uds" in sys.argv
+    if "--only-uds" in sys.argv:
+        test_multi_daemon_uds_chain_and_crdt(require_host_uds=require_host_uds)
+        print("\n=================================================================")
+        if failures == 0:
+            print(">>> UDS MULTI-DAEMON ADVERSARIAL TEST PASSED (0 FAILURES) <<<")
+            print("=================================================================")
+            return 0
+        else:
+            print(f">>> UDS MULTI-DAEMON TEST FAILED: {failures} failures! <<<", file=sys.stderr)
+            print("=================================================================")
+            return 1
 
     if not os.path.exists(TELEMETRYD_BIN) or not os.path.exists(COMMONSD_BIN):
         print(f"ERROR: Binaries not found in {BUILD_DIR}", file=sys.stderr)
@@ -195,6 +344,7 @@ def main():
     test_telemetryd_timeout()
     test_rapid_signal_cycles()
     test_real_shm_airgap_filtering()
+    test_multi_daemon_uds_chain_and_crdt(require_host_uds=require_host_uds)
 
     print("\n=================================================================")
     if failures == 0:

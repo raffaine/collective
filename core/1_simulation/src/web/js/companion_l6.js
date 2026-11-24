@@ -105,9 +105,24 @@
     return Math.round(Number(pct || 0) * 100);
   }
 
+  function formatExergyKwh(uj, decimals = 2) {
+    return `${(Number(uj || 0) / 3.6e12).toFixed(decimals)} kWh`;
+  }
+
+  function formatWaterMlToLiters(ml, decimals = 1) {
+    return `${(Number(ml || 0) / 1000).toFixed(decimals)} L`;
+  }
+
+  function formatCaloricUjToKcal(uj) {
+    return `${Math.round(Number(uj || 0) / 4.184e9)} kcal`;
+  }
+
   const OasisQudtSiLocalizer = {
     formatExergyMj,
     formatSignedExergyMj,
+    formatExergyKwh,
+    formatWaterMlToLiters,
+    formatCaloricUjToKcal,
     mjToMicroJoules,
     formatNoiseCentiBelToDba,
     dbaToCentiBel,
@@ -298,6 +313,9 @@
             <div class="l6-tab-panel" id="l6-panel-workflows">
               <div class="l6-section-label">BPMN 2.0 Token-Sequenced Workflows &amp; Cross-Node Choreography (col-execd)</div>
               <div id="l6-workflows-list-container"></div>
+
+              <div class="l6-section-label" style="margin-top:10px;">🗓️ Multi-Day Temporal Workflow Scheduler &amp; Async Node Proxies (L3 CRDT · STORY-12.3)</div>
+              <div id="l6-temporal-scheduler-container"></div>
             </div>
 
             <!-- TAB 4: CLUSTER, L3 & BILLS -->
@@ -501,6 +519,7 @@
       this._renderForgeStudioSection(snapshot, isOnline);
       this._renderFranchisingSection(snapshot, isOnline);
       this._renderMultiLensSection(snapshot, isOnline);
+      this._renderTemporalSchedulerSection(snapshot, isOnline);
 
       if (!snapshot) {
         if (submeta) {
@@ -1589,6 +1608,229 @@
           );
         });
       });
+    },
+
+    _renderTemporalSchedulerSection(snapshot, isOnline) {
+      const container = document.getElementById('l6-temporal-scheduler-container');
+      if (!container || hasFocusedInputInside(container)) return;
+
+      const sched = (snapshot && snapshot.temporal_schedule) || null;
+      const proxies = (snapshot && snapshot.async_proxies) || null;
+      const transport = (window.OasisDaemonClient && typeof window.OasisDaemonClient.getWorkerTransportTelemetry === 'function')
+        ? window.OasisDaemonClient.getWorkerTransportTelemetry()
+        : { transportMode: 'direct_fetch', crossOriginIsolated: false };
+
+      const hash = JSON.stringify({ isOnline: Boolean(isOnline), transport, sched, proxies });
+      if (this._sectionHashes.temporal_scheduler === hash) return;
+      this._sectionHashes.temporal_scheduler = hash;
+
+      if (!snapshot || (!sched && !proxies)) {
+        container.innerHTML = `<div class="l6-card"><div class="l6-meta-row"><span class="l6-pill">Awaiting temporal_schedule &amp; async_proxies from GET /api/v1/snapshot (${isOnline ? 'querying :8090' : 'daemons offline'})</span></div></div>`;
+        return;
+      }
+
+      const days = sched
+        ? (Array.isArray(sched.days) ? sched.days : (Array.isArray(sched.slots) ? sched.slots : []))
+        : [];
+      const peerNodes = proxies
+        ? (Array.isArray(proxies) ? proxies : (Array.isArray(proxies.peer_nodes) ? proxies.peer_nodes : []))
+        : [];
+      const storageMode = (proxies && proxies.storage_mode) || 'L3 24B StateDeltaOp CRDT';
+      const crdtDigest = (proxies && (proxies.crdt_digest_hex || proxies.crdt_convergence_digest)) || '0x0';
+      const crdtOps = Number((proxies && proxies.crdt_ops_merged) || 0);
+      const valueTokens = Number((proxies && proxies.collective_value_tokens) || 0);
+
+      const transportBadge = transport.transportMode === 'worker_sab'
+        ? '⚡ Worker SharedArrayBuffer + Atomics'
+        : (transport.transportMode === 'worker_postmessage'
+          ? '🛰️ Worker postMessage Fallback'
+          : '🌐 Direct Fetch Fallback');
+
+      const mapLifecycleBadge = (stage, completed) => {
+        if (completed || stage === 'L3_SETTLED' || stage === '[FULFILLED]') return { text: '[FULFILLED]', cls: 'emerald' };
+        if (stage === 'REJECTED' || stage === '[REJECTED]') return { text: '[REJECTED]', cls: 'violet' };
+        if (stage === 'L1B_ACTUATION' || stage === '[ACTUATING]') return { text: '[ACTUATING]', cls: 'cyan' };
+        if (stage === 'L3_ESCROW_LOCK' || stage === '[ESCROWED]') return { text: '[ESCROWED]', cls: 'emerald' };
+        return { text: '[PENDING]', cls: 'amber' };
+      };
+
+      container.innerHTML = `
+        <div class="l6-card cyan">
+          <div class="l6-card-header">
+            <div>
+              <div class="l6-card-title">🗓️ 4-Day Temporal Schedule &amp; Async Mesh CRDT Proxies</div>
+              <div style="font-family:var(--font-mono);font-size:8.5px;color:var(--text-muted);">
+                Strict L6 → col-gatewayd (:8090 POST /api/l6/v1/intent) · ${escapeHtml(storageMode)}
+              </div>
+            </div>
+            <span class="l6-pill ${transport.transportMode === 'worker_sab' ? 'emerald' : 'cyan'}">${transportBadge}</span>
+          </div>
+
+          <div class="l6-meta-row">
+            <span class="l6-pill emerald">🪙 ${valueTokens} VT (ValueTokens)</span>
+            <span class="l6-pill cyan">🔄 CRDT Ops ${crdtOps} · Digest <code>${escapeHtml(String(crdtDigest).slice(0, 18))}</code></span>
+            <span class="l6-pill">${days.length} Schedule Days · ${peerNodes.length} Peer Proxies</span>
+            <span class="l6-pill">${sched && sched.auto_dispatch_enabled ? '⚙️ Auto-Dispatch ON' : '⏸ Auto-Dispatch PAUSED'}</span>
+          </div>
+
+          <div class="l6-section-label" style="margin-top:4px;">Scheduled Workflow Slots (Day 1–4 · Task 1–5)</div>
+          ${days.length === 0 ? '<div class="l6-meta-row"><span class="l6-pill">No scheduled slots.</span></div>' : days.map((slot) => {
+            const dayNum = Number(slot.scheduled_day ?? slot.day ?? 1);
+            const taskId = Number(slot.task_id ?? 1);
+            const badge = mapLifecycleBadge(String(slot.bpmn_stage || ''), Boolean(slot.completed));
+            return `
+              <div class="l6-task-row" style="padding:5px 7px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+                  <strong style="font-family:var(--font-mono);font-size:9.2px;">Day ${dayNum} · Task #${taskId}: ${escapeHtml(slot.task_label || slot.workflow_id || '')}</strong>
+                  <span class="l6-pill ${badge.cls}">${badge.text}</span>
+                </div>
+                <div class="l6-meta-row" style="margin-top:4px;margin-bottom:0;">
+                  <span class="l6-pill">🪪 ${escapeHtml(slot.required_l5_vc || 'None')}</span>
+                  <span class="l6-pill ${slot.l5_gate_locked ? 'emerald' : 'amber'}">${slot.l5_gate_locked ? '🔐 L5 Locked' : '⏳ L5 Unlocked'}</span>
+                  <span class="l6-pill">${slot.completed ? '✅ Settled' : (slot.dispatched_to_founder ? '🏃 Dispatched' : '📅 Queued')}</span>
+                  ${isOnline && !slot.completed ? `<button type="button" class="hud-btn" data-sched-complete="${taskId}" data-sched-day="${dayNum}">✅ Complete Task #${taskId}</button>` : ''}
+                </div>
+              </div>
+            `;
+          }).join('')}
+
+          ${isOnline ? `
+            <div class="l6-btn-row" style="margin-top:6px;align-items:center;">
+              <select class="l6-select" id="l6-sched-day-select" style="width:auto;min-width:90px;">
+                <option value="1">Day 1</option>
+                <option value="2">Day 2</option>
+                <option value="3">Day 3</option>
+                <option value="4">Day 4</option>
+              </select>
+              <select class="l6-select" id="l6-sched-task-select" style="width:auto;min-width:170px;">
+                <option value="1">Task 1 · Roof Solar</option>
+                <option value="2">Task 2 · Backyard Swale</option>
+                <option value="3">Task 3 · Harvest &amp; Cook</option>
+                <option value="4">Task 4 · Requisition PV Kits</option>
+                <option value="5">Task 5 · mesh:RestIntent</option>
+              </select>
+              <button type="button" class="hud-btn" id="l6-sched-assign-btn">🗓️ Assign Slot</button>
+              <select class="l6-select" id="l6-sched-ring-select" style="width:auto;min-width:110px;">
+                <option value="1">Ring R1 (Trusted)</option>
+                <option value="2">Ring R2 (Valley)</option>
+                <option value="3">Ring R3 (Probation)</option>
+              </select>
+              <button type="button" class="hud-btn" id="l6-sched-lock-btn">🔐 Lock L5 Gates</button>
+            </div>
+          ` : ''}
+
+          <div class="l6-section-label" style="margin-top:8px;">Asynchronous Peer Node Proxies (QUDT Fixed-Point SI)</div>
+          ${peerNodes.length === 0 ? '<div class="l6-meta-row"><span class="l6-pill">SOLO_AUTARKIC (0 remote peers)</span></div>' : peerNodes.map((n) => {
+            const nodeId = Number(n.node_id ?? n.entity_id ?? 1);
+            const did = n.did || n.node_did || '';
+            const name = n.steward_name || n.label || `Node ${nodeId}`;
+            const ring = Number(n.trust_ring ?? 1);
+            return `
+              <div class="l6-task-row" style="padding:5px 7px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+                  <strong style="font-family:var(--font-mono);font-size:9.2px;">🏠 ${escapeHtml(name)} (<code>${escapeHtml(did)}</code> · R${ring})</strong>
+                  <span class="l6-pill ${n.bounty_fulfilled ? 'emerald' : 'amber'}">${n.bounty_fulfilled ? '✅ Bounty Settled' : `🎯 Task #${n.active_bounty_task_id ?? '?'} (+${n.reward_value_tokens ?? 0} VT)`}</span>
+                </div>
+                <div class="l6-meta-row" style="margin-top:4px;margin-bottom:0;">
+                  <span class="l6-pill cyan">⚡ ${OasisQudtSiLocalizer.formatExergyMj(n.exergy_balance_uj)} (${OasisQudtSiLocalizer.formatExergyKwh(n.exergy_balance_uj, 2)})</span>
+                  <span class="l6-pill">💧 ${OasisQudtSiLocalizer.formatWaterMlToLiters(n.water_balance_ml, 1)}</span>
+                  <span class="l6-pill">🍲 ${OasisQudtSiLocalizer.formatCaloricUjToKcal(n.caloric_balance_uj)}</span>
+                  <span class="l6-pill">🧱 Cob/Biochar ${n.cob_biochar_balance ?? 0}</span>
+                  <span class="l6-pill">🪪 ${escapeHtml(n.required_l5_vc || '')}</span>
+                </div>
+              </div>
+            `;
+          }).join('')}
+
+          ${isOnline ? `
+            <div class="l6-btn-row" style="margin-top:6px;">
+              <button type="button" class="hud-btn" id="l6-proxy-crdt-sync-btn">🔄 Apply 24B CRDT Delta (+0.30 MJ)</button>
+              <button type="button" class="hud-btn" id="l6-proxy-crdt-drift-btn">🛡️ Test HLC +900ms Drift Clamp</button>
+            </div>
+          ` : ''}
+        </div>
+      `;
+
+      const assignBtn = document.getElementById('l6-sched-assign-btn');
+      if (assignBtn) {
+        assignBtn.addEventListener('click', async () => {
+          const dayEl = document.getElementById('l6-sched-day-select');
+          const taskEl = document.getElementById('l6-sched-task-select');
+          const dayVal = Number((dayEl && dayEl.value) || 1);
+          const taskVal = Number((taskEl && taskEl.value) || 1);
+          try {
+            await window.OasisDaemonClient.updateScheduleSlot(dayVal, taskVal);
+            this.showToast(`Assigned Day ${dayVal} to Task #${taskVal} via L6 col-gatewayd.`, false);
+          } catch (err) {
+            this.showToast(`Blocked: ${(err && err.message) || 'Schedule update rejected'}`, true);
+          }
+        });
+      }
+
+      const lockBtn = document.getElementById('l6-sched-lock-btn');
+      if (lockBtn) {
+        lockBtn.addEventListener('click', async () => {
+          const ringEl = document.getElementById('l6-sched-ring-select');
+          const ringVal = Number((ringEl && ringEl.value) || 1);
+          try {
+            await window.OasisDaemonClient.lockScheduleL5Gates(ringVal);
+            this.showToast(`Evaluated L5 Trust Ring R${ringVal} gates across 4-day schedule.`, false);
+          } catch (err) {
+            this.showToast(`Blocked: ${(err && err.message) || 'Trust gate rejected'}`, true);
+          }
+        });
+      }
+
+      container.querySelectorAll('[data-sched-complete]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const taskId = Number(btn.getAttribute('data-sched-complete') || 1);
+          const dayNum = Number(btn.getAttribute('data-sched-day') || 1);
+          try {
+            await window.OasisDaemonClient.scheduleCompleteTask(taskId, dayNum);
+            this.showToast(`Settled Day ${dayNum} Task #${taskId} in L3 escrow ledger.`, false);
+          } catch (err) {
+            this.showToast(`Blocked: ${(err && err.message) || 'Task settlement rejected'}`, true);
+          }
+        });
+      });
+
+      const rawHlc = Number((peerNodes[0] && (peerNodes[0].hlc_timestamp_ms ?? peerNodes[0].hlc_timestamp)) || 1728750000000);
+      const baseHlcMs = rawHlc > 1e14 ? Math.floor(rawHlc / 65536) : rawHlc;
+
+      const crdtSyncBtn = document.getElementById('l6-proxy-crdt-sync-btn');
+      if (crdtSyncBtn) {
+        crdtSyncBtn.addEventListener('click', async () => {
+          try {
+            await window.OasisDaemonClient.applyProxyCrdtDelta({
+              entity_id: 1,
+              property_id: 1,
+              op_type: 1,
+              value_payload: 300000000000
+            });
+            this.showToast('Applied 24B StateDeltaOp CRDT delta (+0.30 MJ) via L6 gateway.', false);
+          } catch (err) {
+            this.showToast(`Blocked: ${(err && err.message) || 'CRDT delta rejected'}`, true);
+          }
+        });
+      }
+
+      const crdtDriftBtn = document.getElementById('l6-proxy-crdt-drift-btn');
+      if (crdtDriftBtn) {
+        crdtDriftBtn.addEventListener('click', async () => {
+          try {
+            await window.OasisDaemonClient.applyProxyCrdtDelta({
+              entity_id: 1,
+              property_id: 1,
+              op_type: 1,
+              value_payload: 1000,
+              hlc_timestamp_ms: baseHlcMs + 900
+            });
+            this.showToast('Unexpectedly accepted +900ms future-drift CRDT op.', true);
+          } catch (err) {
+            this.showToast(`Blocked: ${(err && err.message) || 'HLC >500ms drift rejected'}`, true);
+          }
+        });
+      }
     },
 
     /* ------------------------------------------------------------------------

@@ -1,0 +1,27 @@
+[Unit]
+Description=Collective Sovereign Stack L2/L3 Peer Mesh Transport Daemon
+After=col-telemetryd.service network.target
+Requires=col-telemetryd.service
+PartOf=collective-stack.slice
+
+[Service]
+Type=simple
+Slice=collective-stack.slice
+MemoryAccounting=true
+MemoryHigh=28M
+MemoryMax=32M
+MemorySwapMax=0
+CPUQuota=50%
+RuntimeDirectory=collective_sockets
+RuntimeDirectoryMode=0750
+ExecStart=/usr/local/bin/col_meshd --frequency 5 --uds-out %t/collective_sockets/l2_l3.sock
+Restart=on-failure
+RestartSec=2s
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=%t/collective_sockets
+
+[Install]
+WantedBy=multi-user.target

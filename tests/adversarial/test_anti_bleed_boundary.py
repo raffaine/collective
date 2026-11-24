@@ -115,6 +115,8 @@ class TestAntiBleedContainment(unittest.TestCase):
         self.assertIn("static_assert(sizeof(PreemptionReceiptRecordV50) == 64", self.storaged_text)
         self.assertIn("static_assert(sizeof(EnvelopingPartitionTelemetryFrameV50) == 64", self.airgap_text)
         self.assertIn("static_assert(sizeof(EnvelopingBoundaryLeaseV50) == 200", self.kms_text)
+        self.assertIn("static_assert(sizeof(StateDeltaOp) == 24", self.storaged_text)
+        uds_hdr_text = (ROOT / "src/stack/uds_ipc_transport.hpp").read_text(encoding="utf-8")
         for p_name, p_text in (
             ("airgap_filter.hpp", self.airgap_text),
             ("execd_self_host.hpp", self.execd_text),
@@ -122,6 +124,7 @@ class TestAntiBleedContainment(unittest.TestCase):
             ("kms_assimilation.hpp", self.kms_text),
             ("commons_engine.hpp", self.commons_text),
             ("shared_stack_runtime.hpp", (ROOT / "src/stack/shared_stack_runtime.hpp").read_text(encoding="utf-8")),
+            ("uds_ipc_transport.hpp", uds_hdr_text),
         ):
             self.assertNotIn("unordered_map", strip_cpp_comments(p_text), f"{p_name} must use std::map only (zero FP opcodes)")
 
@@ -152,6 +155,7 @@ class TestAntiBleedContainment(unittest.TestCase):
             "airgap_filter.hpp": self.airgap_text,
             "kms_assimilation.hpp": self.kms_text,
             "adversary_engine.hpp": self.adversary_text,
+            "uds_ipc_transport.hpp": (ROOT / "src/stack/uds_ipc_transport.hpp").read_text(encoding="utf-8"),
         }
         for name, text in headers.items():
             code = strip_cpp_comments(text)
@@ -181,8 +185,8 @@ class TestAntiBleedContainment(unittest.TestCase):
         dc_code = "\n".join(
             line for line in self.daemon_client_text.splitlines() if not line.strip().startswith("*")
         )
-        self.assertNotIn("'/api/v1/command'", dc_code)
-        self.assertIn("'/api/l6/v1/intent'", dc_code)
+        self.assertNotIn("/api/v1/command", dc_code)
+        self.assertIn("/api/l6/v1/intent", dc_code)
 
         # traversal equation in SOVEREIGN_STACK_BACKLOG.md §1.3 strictly preserves Layer 7 absence from downward intent chain
         self.assertIn("Human -> L6 -> L5 -> L4 -> [upward-yield] -> L5 -> L6 -> L7", self.gateway_text)
@@ -241,6 +245,47 @@ class TestAntiBleedContainment(unittest.TestCase):
         self.assertIn("The_Sovereign_Stack_9_Daemons_And_Oasis_Engine_Autopoietic_Suite", self.manifest_text)
         self.assertIn('"col_swarmd"', self.manifest_text)
         self.assertIn("268435456", self.manifest_text)
+
+    def test_s28_uds_adjacency_coop_coep_and_systemd_cgroups(self):
+        """S28 Track A: Adjacent UDS DAG only, COOP/COEP headers on gateway, and 320M cgroups v2 validation."""
+        import subprocess
+        import sys
+
+        uds_text = (ROOT / "src/stack/uds_ipc_transport.hpp").read_text(encoding="utf-8")
+        for allowed_sock in ("l1_l2.sock", "l2_l3.sock", "l3_l4.sock", "l4_l5.sock", "l5_l6.sock", "l6_l7.sock", "gw_l6.sock"):
+            self.assertIn(allowed_sock, uds_text)
+
+        # Ensure zero non-adjacent l4_l7.sock anywhere in non-comment daemon, stack, or systemd code
+        forbidden_hits = []
+        for base in (ROOT / "src/daemons", ROOT / "src/stack", ROOT / "deploy/systemd"):
+            for path in base.rglob("*"):
+                if not path.is_file():
+                    continue
+                txt = path.read_text(encoding="utf-8")
+                if path.suffix in (".hpp", ".h", ".cpp"):
+                    txt = strip_cpp_comments(txt)
+                if "l4_l7.sock" in txt:
+                    forbidden_hits.append(str(path.relative_to(ROOT)))
+        self.assertEqual(forbidden_hits, [], f"Forbidden l4_l7.sock references found: {forbidden_hits}")
+
+        # Verify COOP/COEP/CORP headers for SAB support are present on col-gatewayd
+        self.assertIn("Cross-Origin-Opener-Policy: same-origin", self.gateway_text)
+        self.assertIn("Cross-Origin-Embedder-Policy: require-corp", self.gateway_text)
+        self.assertIn("Cross-Origin-Resource-Policy: cross-origin", self.gateway_text)
+
+        # Verify shared_stack_runtime.hpp and storaged_engine.hpp never include client engine / chill_loop / bpmn_scheduler
+        for hdr_path in (ROOT / "src/stack/shared_stack_runtime.hpp", ROOT / "src/daemons/col-storaged/storaged_engine.hpp"):
+            txt = hdr_path.read_text(encoding="utf-8")
+            self.assertNotIn("bpmn_scheduler.hpp", txt)
+            self.assertNotIn("chill_loop.hpp", txt)
+
+        res = subprocess.run(
+            [sys.executable, str(ROOT / "tools/sdd_compiler/sdd_compiler.py"), "validate-cgroups", "--repo-root", str(ROOT)],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        self.assertEqual(res.returncode, 0, f"validate-cgroups failed: {res.stdout}\n{res.stderr}")
 
 
 if __name__ == "__main__":

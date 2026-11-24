@@ -500,8 +500,75 @@ def test_envelope_hypervisor_contract_and_hygiene():
     assert "escrow_mj" not in daemon_client_js and "escrow_mj" not in companion_l6_js
     print("Validated LensEnvelopeHypervisorState contract, 1 cB = 0.1 dBA telemetry, and zero-bar/zero-DID hygiene.")
 
+def test_sprint28_worker_sab_and_temporal_scheduler_hygiene():
+    import os
+    repo_root = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../../.."))
+    worker_js = open(os.path.join(repo_root, "core/1_simulation/src/web/js/daemon_worker.js"), encoding="utf-8").read()
+    client_js = open(os.path.join(repo_root, "core/1_simulation/src/web/js/daemon_client.js"), encoding="utf-8").read()
+    companion_js = open(os.path.join(repo_root, "core/1_simulation/src/web/js/companion_l6.js"), encoding="utf-8").read()
+    dev_srv_py = open(os.path.join(repo_root, "scripts/dev_http_server.py"), encoding="utf-8").read()
+    start_dev_sh = open(os.path.join(repo_root, "scripts/start_dev.sh"), encoding="utf-8").read()
+    budget_hpp = open(os.path.join(repo_root, "core/1_simulation/src/core/memory_partition_budget.hpp"), encoding="utf-8").read()
+
+    for sym in ("SAB_HEADER_WORDS", "Atomics.store", "Atomics.load", "Atomics.notify", "postMessage", "/api/v1/snapshot"):
+        assert sym in worker_js, f"Missing {sym} in daemon_worker.js"
+    assert "Atomics.wait" not in client_js, "Main thread daemon_client.js must never call blocking Atomics.wait"
+
+    for sym in (
+        "resolveDaemonWorkerUrl",
+        "SharedArrayBuffer",
+        "getWorkerTransportTelemetry",
+        "updateScheduleSlot",
+        "lockScheduleL5Gates",
+        "scheduleCompleteTask",
+        "applyProxyCrdtDelta",
+        "schedule_update_slot",
+        "schedule_lock_l5_gates",
+        "schedule_complete_task",
+        "proxy_apply_crdt_delta",
+    ):
+        assert sym in client_js, f"Missing {sym} in daemon_client.js"
+
+    for sym in (
+        "l6-temporal-scheduler-container",
+        "_renderTemporalSchedulerSection",
+        "OasisQudtSiLocalizer.formatExergyKwh",
+        "OasisQudtSiLocalizer.formatWaterMlToLiters",
+        "OasisQudtSiLocalizer.formatCaloricUjToKcal",
+        "l6-sched-assign-btn",
+        "l6-sched-lock-btn",
+        "l6-proxy-crdt-sync-btn",
+        "l6-proxy-crdt-drift-btn",
+    ):
+        assert sym in companion_js, f"Missing {sym} in companion_l6.js"
+
+    assert "<progress" not in companion_js, "Zero-bar invariant violated: <progress found in companion_l6.js"
+    assert "Date.now() * 65536" not in client_js and "Date.now() * 65536" not in companion_js, "JS Number.MAX_SAFE_INTEGER HLC overflow forbidden"
+    assert "hlc_timestamp_ms" in client_js and "hlc_timestamp_ms" in companion_js, "Expected seeded hlc_timestamp_ms support in client/companion"
+    assert "claimant_did" not in client_js and "claimant_did" not in companion_js
+    assert "escrow_mj" not in client_js and "escrow_mj" not in companion_js
+
+    for hdr in (
+        "Cross-Origin-Opener-Policy",
+        "same-origin",
+        "Cross-Origin-Embedder-Policy",
+        "require-corp",
+        "Cross-Origin-Resource-Policy",
+        "cross-origin",
+        "application/wasm",
+    ):
+        assert hdr in dev_srv_py, f"Missing isolation/MIME directive {hdr} in scripts/dev_http_server.py"
+    assert "dev_http_server.py" in start_dev_sh
+    assert "core/1_simulation/src/web\"" in start_dev_sh
+
+    budget_code = "\n".join(line.split("//")[0] for line in budget_hpp.splitlines())
+    assert "268'435'456ULL" in budget_hpp
+    assert "float" not in budget_code and "double" not in budget_code, "IEEE-754 float/double forbidden in memory_partition_budget.hpp"
+    print("Validated Sprint 28 Worker SAB, COOP/COEP/CORP, #l6-temporal-scheduler-container, and 256 MiB static partition hygiene.")
+
 if __name__ == "__main__":
     test_json_blocks()
     test_franchise_blueprint_bundles()
     test_multi_lens_contracts_and_hygiene()
     test_envelope_hypervisor_contract_and_hygiene()
+    test_sprint28_worker_sab_and_temporal_scheduler_hygiene()
