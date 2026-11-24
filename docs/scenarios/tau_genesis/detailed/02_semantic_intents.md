@@ -83,6 +83,9 @@ Once the Scenario Tau hearth node is active, every newcomer arriving via Pathway
   "tau:fiatSeedContributionCents": 0,
   "tau:fiatGovernanceWeightMintedBp": 0,
   "tau:nfcTapProximityMm": 18,
+  "tau:companionIntent": "NonHumanCompanionGenesisAndDignityIntent",
+  "tau:companionAnimalSeveranceOrPetRentBanned": true,
+  "tau:nonHumanCompanionSentientKinshipStandingVerified": true,
   "tau:vouchingStewardDids": [
     "did:peer:2.Ez6LSStewardHouseA01",
     "did:peer:2.Ez6LSStewardHouseB02"

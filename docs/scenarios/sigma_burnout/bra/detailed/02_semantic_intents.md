@@ -18,7 +18,7 @@ Instanciada no Dia 0 ao lado do [Cenário Zero](../../../zero_software/bra/detai
 
 ## 2. Intenção 2: `RestIntent` (Zero Fricção) & `DrudgeryAutomationQuestIntent`
 
-1. **`RestIntent` de 1 Bit (Zero Modal de Confirmação por Desenho Constitucional):** Fechar o ferrolho físico de madeira e latão na porta do quarto ou tocar em `Descansar Agora` emite instantaneamente `"sigma:availabilityProjection1Bit": "STEWARD_UNAVAILABLE_RESTING"`, `"sigma:sanctuaryAcousticCeilingCb": 3000` e `"sigma:reputationPenaltyBp": 0` no Livro-Contábil Termodinâmico.
+1. **`RestIntent` de 1 Bit (Zero Modal de Confirmação por Desenho Constitucional):** Fechar o ferrolho físico de madeira e latão na porta do quarto ou tocar em `Descansar Agora` emite instantaneamente `"sigma:availabilityProjection1Bit": "STEWARD_UNAVAILABLE_RESTING"`, `"sigma:sanctuaryAcousticCeilingCb": 3000` e `"sigma:reputationPenaltyBp": 0` no Livro-Contábil Termodinâmico, além de honrar a co-regulação somática não-social com animais companheiros (`NonHumanCompanionSomaticCoRegulationIntent`, `CompanionAnimalCareAndSomaticBondLeaseV50`, `nonVerbalNonPerformativeBondingRecognized: true`, `mandatoryGroupSocializationForRecoveryBanned: true`, `companionCareReliefPodBacked: true`, `companionVeterinaryAndBereavementLeaveProtected: true`).
 2. **`DrudgeryAutomationQuestIntent` (Escalonando Esforço Repetitivo para a Oficina `Alfa` e o `Cenário Zero`):** Quando a lavagem manual de $80\,\mathrm{kg}$ (`80.000.000 mg`) de mandioca e batata-doce na chuva fria acumula `ergonomicDropCounter: 4` devoluções anônimas `UNCLAIM_GUILT_FREE`, o `col-commonsd` compila automaticamente a missão para fabricar o lavador rotativo de raízes em inox com motor brushless 24V CC.
 
 ---

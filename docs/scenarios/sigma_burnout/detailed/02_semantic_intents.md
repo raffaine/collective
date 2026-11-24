@@ -62,6 +62,12 @@ Sliding the wooden-and-brass bedroom Sanctuary Latch closed or tapping `Rest Now
   "sigma:sanctuaryLatchClosed": true,
   "sigma:sanctuaryAcousticCeilingCb": 3000,
   "sigma:reputationPenaltyBp": 0,
+  "sigma:companionIntent": "NonHumanCompanionSomaticCoRegulationIntent",
+  "sigma:companionLeaseType": "CompanionAnimalCareAndSomaticBondLeaseV50",
+  "sigma:nonVerbalNonPerformativeBondingRecognized": true,
+  "sigma:mandatoryGroupSocializationForRecoveryBanned": true,
+  "sigma:companionCareReliefPodBacked": true,
+  "sigma:companionVeterinaryAndBereavementLeaveProtected": true,
   "col:hlcTimestampMs": 1796100000000
 }
 ```
