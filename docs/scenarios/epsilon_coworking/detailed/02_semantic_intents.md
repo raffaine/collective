@@ -75,6 +75,12 @@ Every intent emitted by `EpsilonThirdPlacePortalAndComputeNode` (Domain A) or `E
     "vrfSortitionFiduciarySignersCount": "col:vrfSortitionFiduciarySignersCount",
     "monthlyFiatObligationRemainingMinorUnits": "col:monthlyFiatObligationRemainingMinorUnits",
     "omegaDependencyRatioLoggedBp": "col:omegaDependencyRatioLoggedBp",
+    "statutoryMinimumWageAndUnionFloorCompliant": "col:statutoryMinimumWageAndUnionFloorCompliant",
+    "r0PersonalFiatCustodyByCollectiveForbidden": "col:r0PersonalFiatCustodyByCollectiveForbidden",
+    "collectiveFiduciaryLiabilityZero": "col:collectiveFiduciaryLiabilityZero",
+    "layer7FreePassPersonalBufferEnabled": "col:layer7FreePassPersonalBufferEnabled",
+    "indenturedServitudeAndFinancialLockInBanned": "col:indenturedServitudeAndFinancialLockInBanned",
+    "r0CivilLicensePublicGraphExposureCount": "col:r0CivilLicensePublicGraphExposureCount",
     "storageVolumeCm3": "col:storageVolumeCm3",
     "transportMassMg": "col:transportMassMg"
   },
@@ -95,6 +101,12 @@ Every intent emitted by `EpsilonThirdPlacePortalAndComputeNode` (Domain A) or `E
   "vrfSortitionFiduciarySignersCount": 3,
   "monthlyFiatObligationRemainingMinorUnits": 0,
   "omegaDependencyRatioLoggedBp": 410,
+  "statutoryMinimumWageAndUnionFloorCompliant": true,
+  "r0PersonalFiatCustodyByCollectiveForbidden": true,
+  "collectiveFiduciaryLiabilityZero": true,
+  "layer7FreePassPersonalBufferEnabled": true,
+  "indenturedServitudeAndFinancialLockInBanned": true,
+  "r0CivilLicensePublicGraphExposureCount": 0,
   "storageVolumeCm3": 4800000,
   "transportMassMg": 2150000000
 }

@@ -122,6 +122,7 @@ Co-signed simultaneously via NFC by `capstonePanelSignatoriesCount: 3` independe
   "recencyWindowS": 15552000,
   "tuitionFeeBcc": 0,
   "publicMistakeTelemetryPermitted": false,
+  "r0CivilLicensePublicGraphExposureCount": 0,
   "storageVolumeCm3": 16200,
   "transportMassMg": 12800000
 }
@@ -150,6 +151,23 @@ Published automatically whenever `Scenario Sigma` / `Scenario Pi` detects that a
   "id": "urn:uuid:7a01a008-3300-4000-8000-000000000008",
   "type": ["MentorshipFellowshipOffer", "AnonymousLearnerCuriosityPassV50"],
   "localBktMasteryBp": 9500,
+  "tuitionFeeBcc": 0,
+  "publicMistakeTelemetryPermitted": false
+}
+```
+
+### 2.5 `StatutoryLicenseAndUnionComplianceProof` (Domain A/B $\leftrightarrow$ `Scenario Tau` $R_0$ Vault & `Scenario Epsilon` Regulated Commercial Carapace)
+Projected selectively from the steward's private $R_0$ enclave (`R0StatutoryLicenseAndUnionVaultV50`, `r0CivilLicensePublicGraphExposureCount: 0`) to `Scenario Epsilon` (`EpsilonCooperativeCarapaceAndGpoNode`) when the steward voluntarily participates in a regulated external Layer 7 commercial service contract (`statutoryMinimumWageAndUnionFloorCompliant: true`), attesting active professional board licensure (`CREA`, `CAU`, `CRM`, `COREN`, `OAB`, `NR-10`/`NR-12`/`NR-35`, PE/Contractor/RN), union standing, and employment/worker-cooperative documentation while routing statutory/union compensation directly to the steward's non-custodial $R_0$ Private Fiat Fund.
+
+```json
+{
+  "@context": "urn:cid:bafkreikappa33contextv50",
+  "id": "urn:uuid:7a01a009-3300-4000-8000-000000000009",
+  "type": ["StatutoryLicenseAndUnionComplianceProof", "R0StatutoryLicenseAndUnionVaultV50"],
+  "localBktMasteryBp": 9650,
+  "r0CivilLicensePublicGraphExposureCount": 0,
+  "statutoryMinimumWageAndUnionFloorCompliant": true,
+  "recencyWindowS": 15552000,
   "tuitionFeeBcc": 0,
   "publicMistakeTelemetryPermitted": false
 }

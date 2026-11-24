@@ -17,6 +17,7 @@ Scenario Kappa is the canonical anchor of **Constitutional Pillar II (`collectiv
 | **4. Master Mentor, Emeritus Sage & Capstone Examiner Identity (`N_s`)** | `did:peer:4z...` (pairwise pseudonymous DID) + **Pillar II (`collective:WorkCapabilityMatrix`)** `T3_Guild_Steward` / `T4_Master_Mentor` / `T4_Emeritus_Sage` `BBS+` credentials | Broadcasts encrypted BLE mentor tether to `T1` novices, sits on 3-of-3 non-kin Capstone panels, authors syllabus modules, and anchors voting weight $V_i(t) = 1 + R_i(t)$. |
 | **5. Apprentice $R_0$-Private `BKT` Workbook & Unlinkable `BBS+` Tool-Unlock Card (`N_p`)** | Local $R_0$ enclave + passive/active NFC/UWB badge carrying blinded `BBS+` `T1`–`T4` capability proofs | Stores 64-bit integer Bayesian Knowledge Tracing mastery $P(L_t) \in [0, 10{,}000\,\mathrm{bp}]$ strictly in $R_0$ (`localBktMasteryBp`) and presents zero-knowledge `BBS+` proofs at shop machines without logging operator identity. |
 | **6. Pathway 4 Non-Member Walk-In Learner, Displaced Worker & Youth Curiosity Token (`R0_GUEST`)** | `urn:collective:ephemeral:kappa-curiosity-pass:<blind-nonce>` (`AnonymousLearnerCuriosityPassV50`) | Issued with **zero ID, zero reputation ($R_i = 0$), and zero tuition (`tuitionFeeBcc == 0`)** to any non-member, displaced Layer 7 worker, or youth—unlocking `Scenario Iota` open courseware, `Oasis` hazard drills, Tier-0/Tier-1 starter benches, and `Scenario Gamma` workshop meals. |
+| **7. Steward's $R_0$-Private Statutory License, Union & Commercial Qualification Vault (`R0StatutoryLicenseAndUnionVaultV50` / `StatutoryLicenseAndUnionComplianceProof`)** | Strictly Local $R_0$ Encrypted Enclave (`r0:local_only`, `r0CivilLicensePublicGraphExposureCount == 0`) + Selective-Disclosure `StatutoryLicenseAndUnionComplianceProof` (`Scenario Tau` $\leftrightarrow$ `Kappa` $\leftrightarrow$ `Epsilon`) | Houses personal Layer 7 statutory licenses (`CREA`, `CAU`, `CRM`, `COREN`, `OAB`, `NR-10`/`NR-12`/`NR-35`, PE/Contractor/RN), union cards, and employment/worker-cooperative documentation strictly in $R_0$, privately tracking renewal intervals and projecting zero-leakage compliance proofs to `Scenario Epsilon` only when the steward voluntarily performs regulated external commercial services (`statutoryMinimumWageAndUnionFloorCompliant == true`). |
 
 ---
 
@@ -91,6 +92,8 @@ flowchart TD
     "PolymathicApprenticeshipMontageV50": "kappa:PolymathicApprenticeshipMontageV50",
     "CapstoneAndToolSovereigntyMontageV50": "kappa:CapstoneAndToolSovereigntyMontageV50",
     "AnonymousLearnerCuriosityPassV50": "kappa:AnonymousLearnerCuriosityPassV50",
+    "R0StatutoryLicenseAndUnionVaultV50": "kappa:R0StatutoryLicenseAndUnionVaultV50",
+    "StatutoryLicenseAndUnionComplianceProof": "kappa:StatutoryLicenseAndUnionComplianceProof",
     "ProofOfStewardshipRetrofitRecordV50": "alpha:ProofOfStewardshipRetrofitRecordV50",
     "NodeGenesisIntent": "collective:NodeGenesisIntent",
     "NodeEvolutionIntent": "collective:NodeEvolutionIntent",
@@ -108,6 +111,8 @@ flowchart TD
     "recencyWindowS": { "@id": "kappa:recencyWindowS", "@type": "xsd:long" },
     "tuitionFeeBcc": { "@id": "kappa:tuitionFeeBcc", "@type": "xsd:long" },
     "publicMistakeTelemetryPermitted": { "@id": "kappa:publicMistakeTelemetryPermitted", "@type": "xsd:boolean" },
+    "r0CivilLicensePublicGraphExposureCount": { "@id": "kappa:r0CivilLicensePublicGraphExposureCount", "@type": "xsd:long" },
+    "statutoryMinimumWageAndUnionFloorCompliant": { "@id": "kappa:statutoryMinimumWageAndUnionFloorCompliant", "@type": "xsd:boolean" },
     "storageVolumeCm3": { "@id": "alpha:storageVolumeCm3", "@type": "xsd:long" },
     "transportMassMg": { "@id": "alpha:transportMassMg", "@type": "xsd:long" }
   }
@@ -164,6 +169,14 @@ kappa:SociologicalCapstoneAttestationShape a sh:NodeShape ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
         sh:message "R0 Learner Privacy Invariant: publicMistakeTelemetryPermitted MUST be false."
+    ] ;
+    sh:property [
+        sh:path kappa:r0CivilLicensePublicGraphExposureCount ;
+        sh:hasValue 0 ;
+        sh:datatype xsd:long ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "R0 Statutory License Vault Privacy Invariant: Regulated civil licenses, union cards, and employment documents stay strictly in R0 with 0 public commons graph exposure."
     ] .
 
 kappa:ZeroKnowledgeToolUnlockIntentShape a sh:NodeShape ;

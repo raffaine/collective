@@ -13,7 +13,7 @@ Scenario Epsilon separates the street-facing civic Third-Place hospitality, Dual
 | Ontological Class / Identity | Domain & Ring Scope | Core Constitutional & Physical Responsibilities |
 | :--- | :--- | :--- |
 | **`EpsilonThirdPlacePortalAndComputeNode`** | **Domain A** (`R0_GUEST` .. `R4_BIOREGION`) | Operates the street-facing **Zero-ID Open Municipal Neighbor Portal** (`zeroIdCookiesAndTrackingCount == 0`), hardware rotary-switched **Dual-VLAN Coworking** (`VLAN 40` External DMZ vs. `VLAN 30` Sovereign Commons, `vlanCrossLeakagePacketsCount == 0`), $\le 4{,}000\,\mathrm{cB}$ ($40.0\,\mathrm{dBA}$) deep-focus reading/coding rooms (`deepFocusAcousticCapMaxCb <= 4000`), the **Multi-Guild Floorplate Enveloping Hypervisor** (`EnvelopingBoundaryLeaseV50` governing $K$ overlapping child nodes under Two-Speed Jurisprudence), and the **Liquid-Cooled Compute Commons** capturing $\ge 8{,}000\,\mathrm{bp}$ ($80\%$) of server waste heat at $320{,}000\text{–}333{,}150\,\mathrm{mK}$ into `Scenario Zeta`/`Gamma` hydronic loops. |
-| **`EpsilonCooperativeCarapaceAndGpoNode`** | **Domain B** (`R1_STEWARD` .. `R4_BIOREGION`, `carapace:fiduciary`) | Operates **`Carapace-as-a-Service`** (`col-adversaryd` under IRC Subchapter T / Brazilian `Lei 5.764/1971` *Ato Cooperativo*), quarantining $100\%$ of fiat fields out of general Layer 6 lenses (`generalLensFiatFieldsCount == 0`), aggregating multi-guild leaf-component orders into wholesale **Group Purchasing Organization (`GPO`)** procurements (`GpoWholesaleAggregationIntent`), maintaining master cooperative liability insurance, logging 5-domain Layer 7 dependencies ($D_t$) to `Scenario Omega`, and settling monthly node tax/utility bills to $\Phi_t = 0$ with complete `did:peer` identity stripping. |
+| **`EpsilonCooperativeCarapaceAndGpoNode`** | **Domain B** (`R1_STEWARD` .. `R4_BIOREGION`, `carapace:fiduciary`) | Operates **`Carapace-as-a-Service`** (`col-adversaryd` under IRC Subchapter T / Brazilian `Lei 5.764/1971` *Ato Cooperativo* & `Lei 12.690/2012` *Cooperativas de Trabalho*), quarantining $100\%$ of fiat fields out of general Layer 6 lenses (`generalLensFiatFieldsCount == 0`), aggregating multi-guild leaf-component orders into wholesale **Group Purchasing Organization (`GPO`)** procurements (`GpoWholesaleAggregationIntent`), verifying regulated professional/union credentials from `Scenario Kappa`'s private $R_0$ vault (`StatutoryLicenseAndUnionComplianceProof`, `r0CivilLicensePublicGraphExposureCount == 0`), routing statutory minimum-wage and union collective-bargaining compensation (`statutoryMinimumWageAndUnionFloorCompliant == true`) directly to each steward's non-custodial **$R_0$ Private Fiat Fund** (`Scenario Tau`, `r0PersonalFiatCustodyByCollectiveForbidden == true`, `collectiveFiduciaryLiabilityZero == true`, `layer7FreePassPersonalBufferEnabled == true`, `indenturedServitudeAndFinancialLockInBanned == true`), maintaining master cooperative liability insurance, logging 5-domain Layer 7 dependencies ($D_t$) to `Scenario Omega`, and settling monthly node tax/utility bills to $\Phi_t = 0$ with complete `did:peer` identity stripping. |
 | **`AnonymousThirdPlaceAndPortalSanctuaryPassV50`** | **Pathway 4 Sanctuary** (`R0_GUEST`, zero-surveillance) | Grants walk-in non-member neighbors, students, travelers, and gig workers immediate anonymous access from tick zero to: (a) Third-Place café hospitality (`Scenario Gamma` coffee, tea, and hearth tables with zero purchase obligation), (b) isolated `VLAN 40` guest Wi-Fi, $\le 4{,}000\,\mathrm{cB}$ study desks, and community printshop access, and (c) zero-ID `NeighborPetitionOrInquirySubmission` & live perimeter decibel/air-quality inspection (`AnonymousAppetiteLeaseV50`, `CCI-2`). |
 | **`GpoWholesaleAndPrintStockLotV50`** | **Physical Stock Lot** (`R1` .. `R4`) | Tracks every consolidated `GPO` wholesale pallet (electronics, medical precursors, aramid threads, specialty hardware), community printshop paper/ink lot (`Scenario Iota`/`Nu`), and Third-Place café supply crate with explicit 64-bit integer **`storageVolumeCm3`**, **`transportMassMg`**, and **`omegaDependencyDomainCode`**. |
 | **`ThirdPlaceComputeToHydronicBathhouseMontageV50`** | **Cross-Scenario Montage 1** (`Zero`, `Iota`, `Xi`, `Beta` $\leftrightarrow$ `Epsilon` Domain A $\leftrightarrow$ `Zeta`, `Gamma`, `Lambda`) | Orchestrates `Scenario Zero` CI builds, `Scenario Iota` simulations, and `Scenario Xi` integer `FEA` jobs + `Scenario Beta` solar/hydro surplus $\to$ copper cold-plate liquid-cooled compute racks in `EpsilonThirdPlacePortalAndComputeNode` ($\ge 8{,}000\,\mathrm{bp}$ heat recovery at $320{,}000\text{–}333{,}150\,\mathrm{mK}$) $\to$ exports hot hydronic water via `Scenario Beta` PEX-a loops to `Scenario Zeta` bathhouse showers and `Scenario Gamma` greenhouses while serving `Scenario Gamma` coffee (`storageVolumeCm3`, `transportMassMg`) and $\le 4{,}000\,\mathrm{cB}$ desks in the Third Place. |
@@ -90,6 +90,36 @@ col:ThirdPlaceComputeAndCarapaceShape
     ] ;
     sh:property [
         sh:path col:didPeerStrippedBeforeL7Socket ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:statutoryMinimumWageAndUnionFloorCompliant ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:r0PersonalFiatCustodyByCollectiveForbidden ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:collectiveFiduciaryLiabilityZero ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:layer7FreePassPersonalBufferEnabled ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:indenturedServitudeAndFinancialLockInBanned ;
         sh:datatype xsd:boolean ;
         sh:hasValue true ;
         sh:minCount 1 ; sh:maxCount 1 ;

@@ -19,6 +19,7 @@ Scenario Tau strictly separates **the unconditional right to human survival and 
 | **3. Pathway 3 — Visiting Guild Artisan / Seasonal Scholar** | Federated **BBS+ Zero-Knowledge Skill Proof** (`KappaEquivalenceClaim`) + temporary local `did:peer` lease | Full $B_{\mathrm{baseline}} = 10{,}000\,\mathrm{bp}$ hospitality (`Scenario Zeta`) + Pillar II tool unlock (`T1`–`T3`) | Verifies federated $R_2\text{–}R_4$ trade mastery without revealing historical work logs or legal identity; fast-tracks practical `Scenario Kappa` tool checkout. |
 | **4. Pathway 4 — Zero-Device / Crisis Sanctuary Guest (`R0_GUEST`)** | **Purely Physical Brass Door Key & Unnumbered Passive NFC Tiffin Fob** (`urn:collective:r0:guest:ephemeral`) | Unconditional $B_{\mathrm{baseline}} = 10{,}000\,\mathrm{bp}$ (warm suite, hot meals, bathhouse, clinical care) | **Zero DID, zero biometrics, zero name intake, and zero screen required.** Dispensed in $< 500\,\mathrm{ms}$ at the welcoming vestibule. When the guest departs or transitions to Pathway 2, the ephemeral slot counter resets with zero historical trail. |
 | **5. Domesticated Non-Human Companion Kin (`NonHumanCompanionGenesisAndDignityIntent`)** | Household $R_0/R_1$ Sentient Kinship Bond + Optional Passive Collar Tag (Zero GPS Surveillance) + `Scenario Omicron` Backup Guardian Link | Unconditional $B_{\mathrm{baseline}} = 10{,}000\,\mathrm{bp}$ species-appropriate nutrition (`Scenario Gamma`), veterinary care (`Scenario Chi`), and courtyard/suite co-residency (`companionAnimalSeveranceOrPetRentBanned == true`) | Recognized as sentient $R_0/R_1$ kin, never chattel property (`nonHumanCompanionSentientKinshipStandingVerified == true`). Co-onboarded across all 4 pathways (including Pathway 4 `R0_GUEST` crisis suites) and bridged with `Scenario Sigma` for wordless somatic co-regulation and rotational care relief. |
+| **6. Steward's Sovereign $R_0$ Private Fiat Fund, Non-Custodial Wealth-Management Tool & Statutory License Vault (`R0PersonalFiatVaultAndStatutoryComplianceIntent` / `R0StatutoryLicenseAndUnionVaultV50`)** | Strictly Local $R_0$ Encrypted Personal Enclave (`r0:local_only`, `r0PersonalFiatCustodyByCollectiveForbidden == true`) + Zero-Knowledge Selective-Disclosure `StatutoryLicenseAndUnionComplianceProof` (`Scenario Kappa`/`Epsilon`) | $100\%$ personal steward ownership & zero Collective custodial liability (`collectiveFiduciaryLiabilityZero == true`) + unmonitored **Layer 7 "Free-Pass" Mobility Buffer** (`layer7FreePassPersonalBufferEnabled == true`, `indenturedServitudeAndFinancialLockInBanned == true`) | Operates purely as local personal wealth-management software executing the steward's own governance rules for statutory minimum-wage/union payroll intake (`statutoryMinimumWageAndUnionFloorCompliant == true`), tax/social-security withholdings, and voluntary $\Phi_t$ cost-sharing, while keeping civil licenses (`CREA`, `CAU`, `CRM`, `COREN`, `OAB`, `NR-10`/`NR-12`/`NR-35`, PE/RN, union cards) strictly in $R_0$ (`r0CivilLicensePublicGraphExposureCount == 0`). |
 
 ---
 
@@ -72,6 +73,8 @@ stateDiagram-v2
 
     "TauNodeGenesisIntent": "tau:TauNodeGenesisIntent",
     "GenesisOnboardingIntent": "tau:GenesisOnboardingIntent",
+    "R0PersonalFiatVaultAndStatutoryComplianceIntent": "tau:R0PersonalFiatVaultAndStatutoryComplianceIntent",
+    "R0StatutoryLicenseAndUnionVaultV50": "tau:R0StatutoryLicenseAndUnionVaultV50",
     "AccessibilityAndSensoryManifest": "a11y:AccessibilityAndSensoryManifest",
     "TauNodeEvolutionIntent": "tau:TauNodeEvolutionIntent",
     "TauNodeDecommissionIntent": "tau:TauNodeDecommissionIntent",
@@ -105,7 +108,12 @@ stateDiagram-v2
     "projectedInclusionFitnessBp": { "@id": "tau:projectedInclusionFitnessBp", "@type": "xsd:long" },
     "successorHearthDid": { "@id": "tau:successorHearthDid", "@type": "@id" },
     "allResidentsAndGuestsHandedOver": { "@id": "tau:allResidentsAndGuestsHandedOver", "@type": "xsd:boolean" },
-    "zeroOutboundMemberRosterVerified": { "@id": "tau:zeroOutboundMemberRosterVerified", "@type": "xsd:boolean" }
+    "zeroOutboundMemberRosterVerified": { "@id": "tau:zeroOutboundMemberRosterVerified", "@type": "xsd:boolean" },
+    "r0PersonalFiatCustodyByCollectiveForbidden": { "@id": "tau:r0PersonalFiatCustodyByCollectiveForbidden", "@type": "xsd:boolean" },
+    "collectiveFiduciaryLiabilityZero": { "@id": "tau:collectiveFiduciaryLiabilityZero", "@type": "xsd:boolean" },
+    "layer7FreePassPersonalBufferEnabled": { "@id": "tau:layer7FreePassPersonalBufferEnabled", "@type": "xsd:boolean" },
+    "indenturedServitudeAndFinancialLockInBanned": { "@id": "tau:indenturedServitudeAndFinancialLockInBanned", "@type": "xsd:boolean" },
+    "r0CivilLicensePublicGraphExposureCount": { "@id": "tau:r0CivilLicensePublicGraphExposureCount", "@type": "xsd:long" }
   }
 }
 ```
@@ -150,6 +158,31 @@ stateDiagram-v2
           "sh:datatype": "xsd:long",
           "sh:maxInclusive": 40,
           "sh:message": "In-person vouching requires physical NFC contact within <= 40 mm to prevent remote Sybil injection."
+        },
+        {
+          "sh:path": "tau:r0PersonalFiatCustodyByCollectiveForbidden",
+          "sh:hasValue": true,
+          "sh:message": "Non-Custodial R0 Private Fund Invariant: The Collective never takes custody of a steward's personal R0 fiat funds."
+        },
+        {
+          "sh:path": "tau:collectiveFiduciaryLiabilityZero",
+          "sh:hasValue": true,
+          "sh:message": "Personal Wealth-Management Tool Invariant: The R0 software tool acts purely as user-governed personal wealth management with zero Collective custodial liability."
+        },
+        {
+          "sh:path": "tau:layer7FreePassPersonalBufferEnabled",
+          "sh:hasValue": true,
+          "sh:message": "Anti-Indenture Free-Pass Invariant: Every steward maintains a personal R0 fiat buffer to engage freely with the legacy world."
+        },
+        {
+          "sh:path": "tau:indenturedServitudeAndFinancialLockInBanned",
+          "sh:hasValue": true,
+          "sh:message": "Constitutional Anti-Indenture Floor: Financial trapping or indentured dependence on the Collective carapace is strictly banned."
+        },
+        {
+          "sh:path": "tau:r0CivilLicensePublicGraphExposureCount",
+          "sh:hasValue": 0,
+          "sh:message": "R0 Statutory License Vault Privacy: Civil professional licenses, union cards, and employment documents stay strictly in R0 with 0 public graph exposure."
         }
       ]
     },

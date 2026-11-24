@@ -17,6 +17,7 @@ O Cenário Capa é a âncora canônica do **Pilar Constitucional II (`collective
 | **4. Identidade de Mestre Mentor, Sábio Emérito & Examinador de Banca (`N_s`)** | `did:peer:4z...` (DID pseudônimo par-a-par) + credenciais `BBS+` `T3_Guild_Steward` / `T4_Master_Mentor` / `T4_Emeritus_Sage` do **Pilar II** | Transmite coleira `BLE` criptografada para novatos `T1`, integra bancas `3-de-3` sem parentesco, elabora módulos de currículo e ancora o peso de voto $V_i(t) = 1 + R_i(t)$ no Livro-Contábil. |
 | **5. Caderno `BKT` Privado em $R_0$ do Aprendiz & Cartão `BBS+` Não-Rastreável (`N_p`)** | Enclave local $R_0$ + crachá NFC/UWB portando provas cegas `BBS+` de graus `T1`–`T4` | Armazena a probabilidade de domínio Bayesiano $P(L_t) \in [0, 10.000\,\mathrm{bp}]$ estritamente em $R_0$ (`localBktMasteryBp`) e apresenta provas zero-knowledge `BBS+` nas máquinas sem registrar a identidade do operador. |
 | **6. Passe Via 4 de Aprendizagem Livre para Não-Membros, Trabalhadores Deslocados & Juventude (`R0_GUEST`)** | `urn:collective:ephemeral:kappa-curiosity-pass:<nonce-cego>` (`AnonymousLearnerCuriosityPassV50`) | Emitido com **zero documento de identidade, zero reputação ($R_i = 0$) e zero mensalidade (`tuitionFeeBcc == 0` no Livro-Contábil)** a qualquer não-membro, trabalhador deslocado ou jovem — liberando acervo do `Scenario Iota`, ensaios no `Oasis`, bancadas iniciais e refeições do `Scenario Gamma`. |
+| **7. Cofre Privado em $R_0$ de Habilitações Profissionais, Sindicais e Trabalhistas (`R0StatutoryLicenseAndUnionVaultV50` / `StatutoryLicenseAndUnionComplianceProof`)** | Enclave Criptografado Estritamente Local em $R_0$ (`r0:local_only`, `r0CivilLicensePublicGraphExposureCount == 0`) + Prova Seletiva `StatutoryLicenseAndUnionComplianceProof` (`Cenário Tau` $\leftrightarrow$ `Capa` $\leftrightarrow$ `Épsilon`) | Guarda registros de conselhos profissionais (`CREA`, `CAU`, `CRM`, `COREN`, `OAB`), certificações (`NR-10`, `NR-12`, `NR-35`), carteira sindical e documentação trabalhista/cooperativa (`CTPS Digital` / `eSocial`) estritamente em $R_0$, acompanhando reciclagens privadas em $R_0$ e projetando provas de conformidade ao `Cenário Épsilon` apenas quando o guardião participa voluntariamente de contratos comerciais externos regulamentados (`statutoryMinimumWageAndUnionFloorCompliant == true`). |
 
 ---
 
@@ -91,6 +92,8 @@ flowchart TD
     "PolymathicApprenticeshipMontageV50": "kappa:PolymathicApprenticeshipMontageV50",
     "CapstoneAndToolSovereigntyMontageV50": "kappa:CapstoneAndToolSovereigntyMontageV50",
     "AnonymousLearnerCuriosityPassV50": "kappa:AnonymousLearnerCuriosityPassV50",
+    "R0StatutoryLicenseAndUnionVaultV50": "kappa:R0StatutoryLicenseAndUnionVaultV50",
+    "StatutoryLicenseAndUnionComplianceProof": "kappa:StatutoryLicenseAndUnionComplianceProof",
     "ProofOfStewardshipRetrofitRecordV50": "alpha:ProofOfStewardshipRetrofitRecordV50",
     "NodeGenesisIntent": "collective:NodeGenesisIntent",
     "NodeEvolutionIntent": "collective:NodeEvolutionIntent",
@@ -108,6 +111,8 @@ flowchart TD
     "recencyWindowS": { "@id": "kappa:recencyWindowS", "@type": "xsd:long" },
     "tuitionFeeBcc": { "@id": "kappa:tuitionFeeBcc", "@type": "xsd:long" },
     "publicMistakeTelemetryPermitted": { "@id": "kappa:publicMistakeTelemetryPermitted", "@type": "xsd:boolean" },
+    "r0CivilLicensePublicGraphExposureCount": { "@id": "kappa:r0CivilLicensePublicGraphExposureCount", "@type": "xsd:long" },
+    "statutoryMinimumWageAndUnionFloorCompliant": { "@id": "kappa:statutoryMinimumWageAndUnionFloorCompliant", "@type": "xsd:boolean" },
     "storageVolumeCm3": { "@id": "alpha:storageVolumeCm3", "@type": "xsd:long" },
     "transportMassMg": { "@id": "alpha:transportMassMg", "@type": "xsd:long" }
   }
@@ -164,6 +169,14 @@ kappa:SociologicalCapstoneAttestationShape a sh:NodeShape ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
         sh:message "Invariante de Privacidade do Aprendiz em R0: publicMistakeTelemetryPermitted DEVE ser false."
+    ] ;
+    sh:property [
+        sh:path kappa:r0CivilLicensePublicGraphExposureCount ;
+        sh:hasValue 0 ;
+        sh:datatype xsd:long ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Invariante do Cofre R0 de Habilitacoes: Registros profissionais, sindicais e trabalhistas permanecem estritamente em R0 com 0 exposicao no grafo publico do comum."
     ] .
 
 kappa:ZeroKnowledgeToolUnlockIntentShape a sh:NodeShape ;

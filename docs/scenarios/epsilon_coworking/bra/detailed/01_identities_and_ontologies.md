@@ -13,7 +13,7 @@ O Cenário Épsilon separa a hospitalidade cívica do Café-Portal de Terceiro L
 | Classe Ontológica / Identidade | Domínio & Escopo de Anel | Responsabilidades Constitucionais & Físicas Centrais |
 | :--- | :--- | :--- |
 | **`EpsilonThirdPlacePortalAndComputeNode`** | **Domínio A** (`R0_GUEST` .. `R4_BIOREGION`) | Opera o **Portal Municipal Aberto do Vizinho Zero-ID** voltado para a calçada (`zeroIdCookiesAndTrackingCount == 0`), o **Coworking Dual-VLAN** com chave rotativa física de latão (`VLAN 40` DMZ Externa vs. `VLAN 30` Comum Soberano, `vlanCrossLeakagePacketsCount == 0`), salas silenciosas de leitura e programação a $\le 4.000\,\mathrm{cB}$ ($40{,}0\,\mathrm{dBA}$, `deepFocusAcousticCapMaxCb <= 4000`), o **Hipervisor Envolvente de Piso Multi-Guildas** (`EnvelopingBoundaryLeaseV50` governando $K$ nós-filhos sobrepostos sob Jurisprudência de Duas Velocidades), e o **Comum Computacional Refrigerado a Líquido** capturando $\ge 8.000\,\mathrm{bp}$ ($80\%$) do calor dos servidores entre $320.000\text{ e }333.150\,\mathrm{mK}$ para os laços hidrônicos dos `Cenários Zeta`/`Gama`. |
-| **`EpsilonCooperativeCarapaceAndGpoNode`** | **Domínio B** (`R1_STEWARD` .. `R4_BIOREGION`, `carapace:fiduciary`) | Opera a **`Carapaça-como-Serviço`** (`col-adversaryd` sob o *Ato Cooperativo* da `Lei 5.764/1971` / IRC Subchapter T), mantendo $100\%$ dos campos em moeda fiduciária fora das lentes gerais da Camada 6 (`generalLensFiatFieldsCount == 0`), agrupando pedidos de componentes-folha em compras consolidadas no atacado (**`GPO`**, `GpoWholesaleAggregationIntent`), mantendo seguro cooperativo guarda-chuva, registrando dependências da Camada 7 ($D_t$) no Livro-Contábil do `Cenário Ômega` e quitando boletos mensais do nó até $\Phi_t = 0$ com remoção total das identidades `did:peer`. |
+| **`EpsilonCooperativeCarapaceAndGpoNode`** | **Domínio B** (`R1_STEWARD` .. `R4_BIOREGION`, `carapace:fiduciary`) | Opera a **`Carapaça-como-Serviço`** (`col-adversaryd` sob o *Ato Cooperativo* da `Lei 5.764/1971`, a `Lei 12.690/2012` das *Cooperativas de Trabalho* e o IRC Subchapter T), mantendo $100\%$ dos campos em moeda fiduciária fora das lentes gerais da Camada 6 (`generalLensFiatFieldsCount == 0`), agrupando pedidos de componentes-folha em compras consolidadas no atacado (**`GPO`**, `GpoWholesaleAggregationIntent`), verificando habilitações profissionais e sindicais no cofre privado $R_0$ do `Cenário Capa` (`StatutoryLicenseAndUnionComplianceProof`, `r0CivilLicensePublicGraphExposureCount == 0`), direcionando a remuneração compatível com o salário mínimo legal e a convenção coletiva do sindicato (`statutoryMinimumWageAndUnionFloorCompliant == true`) diretamente ao **Fundo Fiduciário Privado não-custodial em $R_0$** de cada guardião (`Cenário Tau`, `r0PersonalFiatCustodyByCollectiveForbidden == true`, `collectiveFiduciaryLiabilityZero == true`, `layer7FreePassPersonalBufferEnabled == true`, `indenturedServitudeAndFinancialLockInBanned == true`), mantendo seguro cooperativo guarda-chuva, registrando dependências da Camada 7 ($D_t$) no Livro-Contábil do `Cenário Ômega` e quitando boletos mensais do nó até $\Phi_t = 0$ com remoção total das identidades `did:peer`. |
 | **`AnonymousThirdPlaceAndPortalSanctuaryPassV50`** | **Santuário da Via 4** (`R0_GUEST`, zero vigilância) | Concede a vizinhos externos, estudantes, viajantes e trabalhadores precarizados acesso anônimo imediato desde o tick zero a: (a) hospitalidade do Café de Terceiro Lugar (café fresco, chá e mesas do `Cenário Gama` sem obrigação de compra), (b) Wi-Fi isolado de visitantes na `VLAN 40`, bancadas silenciosas de estudo ($\le 4.000\,\mathrm{cB}$) e uso da gráfica comunitária, e (c) envio Zero-ID de `NeighborPetitionOrInquirySubmission` & inspeção ao vivo dos sensores de ruído/ar na divisa (`AnonymousAppetiteLeaseV50`, `CCI-2`). |
 | **`GpoWholesaleAndPrintStockLotV50`** | **Lote Físico de Estoque** (`R1` .. `R4`) | Rastreia cada palete consolidado de atacado `GPO` (eletrônicos, insumos clínicos, fios de aramida, ferragens especiais), lote de papel/tinta vegetal da gráfica comunitária (`Cenários Iota`/`Ni`) e engradado de suprimentos do Café-Portal no Livro-Contábil com inteiros explícitos de 64 bits **`storageVolumeCm3`**, **`transportMassMg`** e **`omegaDependencyDomainCode`**. |
 | **`ThirdPlaceComputeToHydronicBathhouseMontageV50`** | **Montagem Trans-Cenários 1** (`Zero`, `Iota`, `Ksi`, `Beta` $\leftrightarrow$ `Épsilon` Domínio A $\leftrightarrow$ `Zeta`, `Gama`, `Lambda`) | Orquestra compilações do `Cenário Zero`, simulações do `Cenário Iota` e cálculos `FEA` inteiros do `Cenário Ksi` + excedente solar/hídrico do `Cenário Beta` $\to$ racks com blocos frios de cobre no `EpsilonThirdPlacePortalAndComputeNode` ($\ge 8.000\,\mathrm{bp}$ de recuperação térmica entre $320.000\text{ e }333.150\,\mathrm{mK}$) $\to$ exporta água quente hidrônica via laços PEX-a do `Cenário Beta` para a Casa de Banhos do `Cenário Zeta` e estufas do `Cenário Gama` enquanto serve café fresco (`storageVolumeCm3`, `transportMassMg`) e bancadas $\le 4.000\,\mathrm{cB}$ no Terceiro Lugar. |
@@ -90,6 +90,36 @@ col:ThirdPlaceComputeAndCarapaceShape
     ] ;
     sh:property [
         sh:path col:didPeerStrippedBeforeL7Socket ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:statutoryMinimumWageAndUnionFloorCompliant ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:r0PersonalFiatCustodyByCollectiveForbidden ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:collectiveFiduciaryLiabilityZero ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:layer7FreePassPersonalBufferEnabled ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:indenturedServitudeAndFinancialLockInBanned ;
         sh:datatype xsd:boolean ;
         sh:hasValue true ;
         sh:minCount 1 ; sh:maxCount 1 ;

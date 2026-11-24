@@ -122,6 +122,7 @@ Co-assinado simultaneamente via NFC por `capstonePanelSignatoriesCount: 3` exami
   "recencyWindowS": 15552000,
   "tuitionFeeBcc": 0,
   "publicMistakeTelemetryPermitted": false,
+  "r0CivilLicensePublicGraphExposureCount": 0,
   "storageVolumeCm3": 16200,
   "transportMassMg": 12800000
 }
@@ -150,6 +151,23 @@ Publicado automaticamente no Livro-Contábil sempre que o `Scenario Sigma` / `Sc
   "id": "urn:uuid:7a01a008-3300-4000-8000-000000000008",
   "type": ["MentorshipFellowshipOffer", "AnonymousLearnerCuriosityPassV50"],
   "localBktMasteryBp": 9500,
+  "tuitionFeeBcc": 0,
+  "publicMistakeTelemetryPermitted": false
+}
+```
+
+### 2.5 `StatutoryLicenseAndUnionComplianceProof` (Domínio A/B $\leftrightarrow$ Cofre $R_0$ do `Cenário Tau` & Carapaça Comercial Regulamentada do `Cenário Épsilon`)
+Projetado seletivamente a partir do enclave privado $R_0$ do guardião (`R0StatutoryLicenseAndUnionVaultV50`, `r0CivilLicensePublicGraphExposureCount: 0`) para o `Cenário Épsilon` (`EpsilonCooperativeCarapaceAndGpoNode`) quando o guardião participa voluntariamente de um contrato comercial externo regulamentado na Camada 7 (`statutoryMinimumWageAndUnionFloorCompliant: true`), atestando registro ativo em conselho de classe (`CREA`, `CAU`, `CRM`, `COREN`, `OAB`), certificação (`NR-10`/`NR-12`/`NR-35`), regularidade sindical e documentação trabalhista/cooperativa enquanto direciona a remuneração compatível com o salário mínimo e piso sindical diretamente ao Fundo Fiduciário Privado não-custodial em $R_0$ do guardião.
+
+```json
+{
+  "@context": "urn:cid:bafkreikappa33contextv50",
+  "id": "urn:uuid:7a01a009-3300-4000-8000-000000000009",
+  "type": ["StatutoryLicenseAndUnionComplianceProof", "R0StatutoryLicenseAndUnionVaultV50"],
+  "localBktMasteryBp": 9650,
+  "r0CivilLicensePublicGraphExposureCount": 0,
+  "statutoryMinimumWageAndUnionFloorCompliant": true,
+  "recencyWindowS": 15552000,
   "tuitionFeeBcc": 0,
   "publicMistakeTelemetryPermitted": false
 }

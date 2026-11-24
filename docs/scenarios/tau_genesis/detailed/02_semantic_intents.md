@@ -86,6 +86,13 @@ Once the Scenario Tau hearth node is active, every newcomer arriving via Pathway
   "tau:companionIntent": "NonHumanCompanionGenesisAndDignityIntent",
   "tau:companionAnimalSeveranceOrPetRentBanned": true,
   "tau:nonHumanCompanionSentientKinshipStandingVerified": true,
+  "tau:r0PersonalFiatVaultIntent": "R0PersonalFiatVaultAndStatutoryComplianceIntent",
+  "tau:r0StatutoryLicenseVaultClass": "R0StatutoryLicenseAndUnionVaultV50",
+  "tau:r0PersonalFiatCustodyByCollectiveForbidden": true,
+  "tau:collectiveFiduciaryLiabilityZero": true,
+  "tau:layer7FreePassPersonalBufferEnabled": true,
+  "tau:indenturedServitudeAndFinancialLockInBanned": true,
+  "tau:r0CivilLicensePublicGraphExposureCount": 0,
   "tau:vouchingStewardDids": [
     "did:peer:2.Ez6LSStewardHouseA01",
     "did:peer:2.Ez6LSStewardHouseB02"
