@@ -93,6 +93,30 @@ then
     FAIL=1
 fi
 
+if ! grep -q "sizeof(AnonymousAppetiteLeaseV50) == 64" "${REPO_ROOT}/src/daemons/col-storaged/storaged_engine.hpp"; then
+    echo "ERROR: AnonymousAppetiteLeaseV50 must assert sizeof == 64 in storaged_engine.hpp!" >&2
+    FAIL=1
+fi
+for hdr_nomap in \
+    "src/daemons/col-storaged/storaged_engine.hpp" \
+    "src/daemons/col-kmsd/kms_assimilation.hpp" \
+    "src/daemons/col-commonsd/commons_engine.hpp" \
+    "src/stack/shared_stack_runtime.hpp"; do
+    if ! python3 - "${REPO_ROOT}/${hdr_nomap}" <<'PY'
+import re, sys
+p = sys.argv[1]
+txt = open(p, encoding="utf-8").read()
+no_block = re.sub(r"/\*.*?\*/", "", txt, flags=re.S)
+code = "\n".join(l.split("//")[0] for l in no_block.splitlines())
+if re.search(r"\bunordered_map\b", code):
+    print(f"ERROR: Prohibited std::unordered_map found in {p} (use std::map for zero FP opcodes)!", file=sys.stderr)
+    sys.exit(1)
+PY
+    then
+        FAIL=1
+    fi
+done
+
 # 3b. Strict C++20 -Wpadded -Werror compile gate on standalone zero-float Sovereign headers
 for hdr in \
     "core/1_simulation/src/uhai/uhai_ring_buffer.hpp" \

@@ -197,6 +197,188 @@ def test_franchise_blueprint_bundles():
     assert "escrow_mj" not in app_js, "Legacy float escrow_mj must not remain in companion/app.js"
     print(f"Validated {len(expected_bundles)} Sovereign Library franchise JSON-LD bundles and L6/V5 client payload hygiene.")
 
+
+def test_multi_lens_contracts_and_hygiene():
+    import os
+    repo_root = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../../.."))
+    doc_path = os.path.join(repo_root, "docs/COMPANION_APP_ARCHITECTURE.md")
+    with open(doc_path, "r", encoding="utf-8") as f:
+        doc_text = f.read()
+    blocks = re.findall(r"```json\s*(.*?)\s*```", doc_text, re.DOTALL)
+    schemas = {}
+    for b in blocks:
+        obj = json.loads(b)
+        if isinstance(obj, dict) and obj.get("title") in (
+            "LensPantryPerishableState",
+            "LensWorkshopDurableState",
+            "LensHearthBakeryState",
+        ):
+            schemas[obj["title"]] = obj
+    assert len(schemas) == 3, f"Expected 3 Multi-Lens schemas in doc, got {list(schemas.keys())}"
+
+    sample_pantry = {
+        "layer": 6,
+        "lens": "pantry",
+        "domain": "perishable_biological_larder",
+        "endpoint": "/api/l6/v1/pantry",
+        "read_only": False,
+        "qudt_si_core": True,
+        "si_exergy_unit": "1e12_uj_per_mj",
+        "u_turn_path": "Human -> L6 -> L5 -> L4 -> [upward-yield] -> L5 -> L6 -> L7",
+        "pending_yield_count": 0,
+        "submitted_intents_total": 1,
+        "total_exergy_accounted_uj": 0,
+        "lens_id": "lens:pantry.perishable.v1",
+        "timestamp_hlc_ms": 1795364100000,
+        "detour_mode_active": False,
+        "inventory_lots": [{
+            "item_id": "item.pea_soup",
+            "title": "Split-Pea & Root Stew",
+            "batch_minted_sim_s": 1000,
+            "nominal_ttl_sim_s": 172800,
+            "remaining_ttl_sim_s": 86400,
+            "remaining_ttl_ms": 86400000,
+            "storage_temp_mk": 277150,
+            "moisture_content_bp": 6500,
+            "spoilage_hazard_bp": 500,
+            "quantity_units": 4,
+            "mass_remaining_mg": 2000000,
+            "replenish_threshold_units": 2,
+            "detour_paused": False,
+            "surplus_lease_offered": True,
+        }],
+        "demand_leases": [{
+            "lease_nonce_hash": "0xab12cd34ef560011",
+            "need_id": "item.pea_soup",
+            "issued_hlc_ms": 1795364000000,
+            "expiry_hlc_ms": 1795407200000,
+            "requested_mass_mg": 450000,
+            "allergen_exclusion_mask": 0,
+            "taste_affinity_bp": 8000,
+            "tier": "AMBIENT_TASTE_AFFINITY",
+            "zk_membership_verified": True,
+        }],
+        "surplus_offers": [{
+            "offer_id": "offer-1",
+            "item_id": "item.pea_soup",
+            "remaining_ttl_sim_s": 43200,
+            "quantity_units": 2,
+            "ring_scope": "R1_NEIGHBORS",
+        }],
+    }
+    sample_workshop = {
+        "layer": 6,
+        "lens": "workshop",
+        "domain": "durable_tool_custody",
+        "endpoint": "/api/l6/v1/workshop",
+        "read_only": False,
+        "qudt_si_core": True,
+        "si_exergy_unit": "1e12_uj_per_mj",
+        "u_turn_path": "Human -> L6 -> L5 -> L4 -> [upward-yield] -> L5 -> L6 -> L7",
+        "pending_yield_count": 0,
+        "submitted_intents_total": 1,
+        "total_exergy_accounted_uj": 0,
+        "lens_id": "lens:workshop.durable.v1",
+        "timestamp_hlc_ms": 1795364100000,
+        "durable_assets": [{
+            "asset_id": "tool.router_spindle_01",
+            "title": "Brushless 48V CNC Joinery Spindle",
+            "fleet_tier": "NATIVE_OPEN_SPEC",
+            "wear_accum_bp": 1200,
+            "calibration_drift_bp": 45,
+            "calibration_due": False,
+            "observed_mtbf_sec": 3600000,
+            "erc_per_cycle_uj": 240000000000,
+            "parasitic_shim_mw": 0,
+            "total_spindle_exergy_uj": 4800000000000,
+            "cumulative_cycles": 20,
+        }],
+        "active_checkouts": [{
+            "intent_type": "ToolCheckoutIntent",
+            "tool_id": "tool.router_spindle_01",
+            "claim_handle": "0xfa88910e4c21a09b338172de901a4472c80911fe2b308812",
+            "return_ttl_ms": 14400000,
+        }],
+        "personal_r0_slot": {
+            "intent_type": "PersonalSlotIntent",
+            "zero_craft_telemetry": True,
+            "session_active": False,
+            "spindle_budget_uj": 1200000000000,
+            "slot_ttl_ms": 7200000,
+        },
+        "c_prod_preview": {
+            "spindle_exergy_uj": 1800000000000,
+            "stock_mass_mg": 2400000,
+            "erc_overhead_uj": 240000000000,
+            "machine_time_ms": 900000,
+        },
+    }
+    sample_bakery = {
+        "layer": 6,
+        "lens": "bakery",
+        "domain": "hearth_nutrition_and_thermal",
+        "endpoint": "/api/l6/v1/bakery",
+        "read_only": False,
+        "qudt_si_core": True,
+        "si_exergy_unit": "1e12_uj_per_mj",
+        "u_turn_path": "Human -> L6 -> L5 -> L4 -> [upward-yield] -> L5 -> L6 -> L7",
+        "pending_yield_count": 0,
+        "submitted_intents_total": 1,
+        "total_exergy_accounted_uj": 0,
+        "lens_id": "lens:hearth.craft.v1",
+        "timestamp_hlc_ms": 1795364100000,
+        "guild_member_count_ns": 3,
+        "consumer_cohort_np": 18,
+        "staple_allocation_bp": 8500,
+        "montage_allocation_bp": 1500,
+        "thermal_safety": {
+            "core_temp_mk": 349150,
+            "bigelow_min_mk": 347150,
+            "pasteurization_hold_ms": 150000,
+            "bbs_allergen_disjoint_ok": True,
+        },
+        "active_batches": [{
+            "batch_id": "batch-montage-01",
+            "recipe_id": "recipe.sprouted_rye_montage",
+            "track": "MONTAGE_15",
+            "anonymous_lease_count": 12,
+            "shelf_clearance_bp": 9000,
+            "spoilage_bp": 100,
+            "bigelow_verified": True,
+            "montage_graduated": True,
+        }],
+    }
+
+    required_lens_pairs = (
+        ("LensPantryPerishableState", sample_pantry),
+        ("LensWorkshopDurableState", sample_workshop),
+        ("LensHearthBakeryState", sample_bakery),
+    )
+    for title, sample in required_lens_pairs:
+        schema = schemas[title]
+        for key in schema.get("required", []):
+            assert key in sample, f"{title} sample missing required key {key}"
+
+    try:
+        import jsonschema
+        for title, sample in required_lens_pairs:
+            jsonschema.Draft202012Validator(schemas[title]).validate(sample)
+    except ImportError:
+        pass
+
+    daemon_client_js = open(os.path.join(repo_root, "core/1_simulation/src/web/js/daemon_client.js"), encoding="utf-8").read()
+    companion_l6_js = open(os.path.join(repo_root, "core/1_simulation/src/web/js/companion_l6.js"), encoding="utf-8").read()
+    for fname, txt in (("daemon_client.js", daemon_client_js), ("companion_l6.js", companion_l6_js)):
+        assert "claimant_did" not in txt, f"claimant_did found in {fname}"
+        assert "escrow_mj" not in txt, f"escrow_mj found in {fname}"
+    assert "<progress" not in companion_l6_js, "Zero-bar invariant violated: <progress found in companion_l6.js"
+    for sym in ("fetchPantry", "fetchWorkshop", "fetchBakery", "/api/l6/v1/pantry", "/api/l6/v1/workshop", "/api/l6/v1/bakery"):
+        assert sym in daemon_client_js, f"Missing {sym} in daemon_client.js"
+    for sym in ("l6-pantry-lens-container", "l6-workshop-lens-container", "l6-bakery-lens-container", "OasisQudtSiLocalizer"):
+        assert sym in companion_l6_js, f"Missing {sym} in companion_l6.js"
+    print("Validated Multi-Lens Pantry, Workshop & Bakery contracts and zero-bar/zero-DID hygiene.")
+
 if __name__ == "__main__":
     test_json_blocks()
     test_franchise_blueprint_bundles()
+    test_multi_lens_contracts_and_hygiene()

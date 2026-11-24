@@ -43,6 +43,9 @@
     latestScenarioZero: null,
     latestScenarioZeroRack: null,
     latestFranchises: null,
+    latestPantry: null,
+    latestWorkshop: null,
+    latestBakery: null,
     lastError: null,
     lastAppliedActuators: {
       irrigation_valve_open: null,
@@ -329,6 +332,137 @@
       return data;
     },
 
+    async fetchPantry() {
+      const data = await this._fetchJson('/api/l6/v1/pantry', { method: 'GET' });
+      if (data && typeof data === 'object') {
+        this.latestPantry = data;
+      }
+      return data;
+    },
+
+    async fetchWorkshop() {
+      const data = await this._fetchJson('/api/l6/v1/workshop', { method: 'GET' });
+      if (data && typeof data === 'object') {
+        this.latestWorkshop = data;
+      }
+      return data;
+    },
+
+    async fetchBakery() {
+      const data = await this._fetchJson('/api/l6/v1/bakery', { method: 'GET' });
+      if (data && typeof data === 'object') {
+        this.latestBakery = data;
+      }
+      return data;
+    },
+
+    async postLensAction(lens, action, payload) {
+      const normalizedLens = String(lens || '').trim();
+      if (!normalizedLens || !action) {
+        throw new Error('Lens and action are required');
+      }
+      const controller = new AbortController();
+      const timer = window.setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
+      try {
+        const res = await fetch(`${this.baseUrl}/api/l6/v1/${encodeURIComponent(normalizedLens)}`, {
+          method: 'POST',
+          signal: controller.signal,
+          headers: {
+            Accept: 'application/json',
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            action: action,
+            payload: payload || {}
+          })
+        });
+        const text = await res.text();
+        let data = {};
+        try {
+          data = text ? JSON.parse(text) : {};
+        } catch (_) {
+          data = { ok: false, reason: `Malformed JSON (HTTP ${res.status})` };
+        }
+        if (normalizedLens === 'pantry' && data.inventory_lots) {
+          this.latestPantry = data;
+        } else if (normalizedLens === 'workshop' && data.durable_assets) {
+          this.latestWorkshop = data;
+        } else if (normalizedLens === 'bakery' && data.thermal_safety) {
+          this.latestBakery = data;
+        }
+        this._setOnlineState(true, null);
+        this._notifySubscribers();
+        return { httpStatus: res.status, ...data };
+      } catch (err) {
+        this._setOnlineState(false, err && err.message ? err.message : 'Connection refused');
+        throw err;
+      } finally {
+        clearTimeout(timer);
+      }
+    },
+
+    async stepPantryTtl(deltaMs, itemId, storageTempMk) {
+      return await this.postLensAction('pantry', 'pantry_step_ttl', {
+        delta_ms: Number(deltaMs || 21600000),
+        ...(itemId ? { item_id: String(itemId) } : {}),
+        ...(storageTempMk !== undefined ? { storage_temp_mk: Number(storageTempMk) } : {})
+      });
+    },
+
+    async setPantryDetour(active, detourTtlMs) {
+      return await this.postLensAction('pantry', 'pantry_set_detour', {
+        active: Boolean(active),
+        ...(detourTtlMs !== undefined ? { detour_ttl_ms: Number(detourTtlMs) } : {})
+      });
+    },
+
+    async issuePantryAppetiteLease(leaseSpec) {
+      return await this.postLensAction('pantry', 'pantry_issue_appetite_lease', leaseSpec || {});
+    },
+
+    async consumePantrySlot(itemId, units = 1) {
+      return await this.postLensAction('pantry', 'pantry_consume_slot', {
+        item_id: String(itemId || ''),
+        units: Number(units || 1)
+      });
+    },
+
+    async recordWorkshopUsage(usageSpec) {
+      return await this.postLensAction('workshop', 'workshop_record_usage', usageSpec || {});
+    },
+
+    async checkoutWorkshopTool(toolId, claimHandle, returnTtlMs = 14400000) {
+      return await this.postLensAction('workshop', 'workshop_checkout_tool', {
+        tool_id: String(toolId || ''),
+        ...(claimHandle ? { claim_handle: String(claimHandle) } : {}),
+        return_ttl_ms: Number(returnTtlMs || 14400000)
+      });
+    },
+
+    async bookPersonalWorkshopSlot(slotSpec) {
+      return await this.postLensAction('workshop', 'workshop_book_personal_slot', slotSpec || {});
+    },
+
+    async previewWorkshopCprod(previewSpec) {
+      return await this.postLensAction('workshop', 'workshop_preview_cprod', previewSpec || {});
+    },
+
+    async scheduleBakeryCycle(cycleSpec) {
+      return await this.postLensAction('bakery', 'bakery_schedule_cycle', cycleSpec || {});
+    },
+
+    async submitBakeryMontageClearance(clearanceSpec) {
+      return await this.postLensAction('bakery', 'bakery_submit_montage_clearance', clearanceSpec || {});
+    },
+
+    async castBakeryRecipeVote(voteSpec) {
+      return await this.postLensAction('bakery', 'bakery_cast_recipe_vote', voteSpec || {});
+    },
+
+    async ingestBakeryAppetiteLease(leaseSpec) {
+      return await this.postLensAction('bakery', 'bakery_ingest_appetite_lease', leaseSpec || {});
+    },
+
     async instantiateFranchiseTurnkey(blueprintId, nodeId = 'node-00:lot402') {
       const snap = await this.sendCommand('franchise_instantiate_turnkey', {
         blueprint_id: String(blueprintId || ''),
@@ -378,7 +512,10 @@
           this.fetchL6Frame('scenario-zero'),
           this.fetchSemanticDiffs(),
           this.fetchScenarioZero(),
-          this.fetchFranchises()
+          this.fetchFranchises(),
+          this.fetchPantry(),
+          this.fetchWorkshop(),
+          this.fetchBakery()
         ]);
         this._ingestSnapshot(snap, false);
         return snap;

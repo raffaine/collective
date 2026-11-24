@@ -24,6 +24,12 @@
 #include "../../../core/1_simulation/src/uhai/uhai_ring_buffer.hpp"
 #endif
 
+#if __has_include("../col-storaged/storaged_engine.hpp")
+#include "../col-storaged/storaged_engine.hpp"
+#else
+#include "storaged_engine.hpp"
+#endif
+
 #if defined(__clang__)
 #pragma clang diagnostic pop
 #elif defined(__GNUC__)
@@ -885,6 +891,123 @@ static_assert(alignof(CivicBallotResult) == 8, "CivicBallotResult must be 8-byte
         (n > 1U) ? (res.max_single_member_share_bp <= 5000ULL) : false;
     res.passed = (res.yes_weight_bp * 10000ULL) > (res.total_effective_weight_bp * res.quorum_bp);
     return res;
+}
+
+// ============================================================================
+// Sprint 26 Part B (SS-EP10-003 / SS-EP11-001 / CCI-2 Dual-Loop Firewall):
+// BBS+ ZK DID Stripping for AnonymousAppetiteLeaseV50 & N_p vs N_s Firewall
+// ============================================================================
+
+inline constexpr uint64_t DEFAULT_APPETITE_LEASE_TTL_MS = 43'200'000ULL; // 12h silent expiration
+
+[[nodiscard]] inline uint64_t HashCidPrefix64(std::string_view text) noexcept {
+    uint64_t h = 14695981039346656037ULL;
+    for (const char ch : text) {
+        h ^= static_cast<uint8_t>(ch);
+        h *= 1099511628211ULL;
+    }
+    return (h == 0ULL) ? 1ULL : h;
+}
+
+[[nodiscard]] inline uint64_t DeriveDeterministicZkRingTag(
+    std::string_view consumer_did,
+    uint64_t cohort_salt,
+    uint64_t issued_hlc_ms) noexcept {
+    uint64_t h = 14695981039346656037ULL ^ (cohort_salt + 0x9e3779b97f4a7c15ULL);
+    for (const char ch : consumer_did) {
+        h ^= static_cast<uint8_t>(ch);
+        h *= 1099511628211ULL;
+    }
+    h ^= issued_hlc_ms;
+    h *= 1099511628211ULL;
+    h ^= 0x5A4B5F52494E47ULL;
+    h *= 1099511628211ULL;
+    return (h == 0ULL) ? 1ULL : h;
+}
+
+[[nodiscard]] inline oasis::daemons::storaged::AnonymousAppetiteLeaseV50 StripDidAndMintZkAppetiteLease(
+    std::string_view plaintext_consumer_did,
+    std::string_view need_id,
+    uint64_t issued_hlc_ms,
+    uint32_t requested_mass_mg,
+    uint32_t allergen_exclusion_mask = 0U,
+    uint16_t taste_affinity_bp = 5000U,
+    uint16_t cohort_zone_id = 1U,
+    oasis::daemons::storaged::DemandCommitmentTier tier =
+        oasis::daemons::storaged::DemandCommitmentTier::SHORT_LIVED_PICKUP_LEASE,
+    uint64_t ttl_ms = DEFAULT_APPETITE_LEASE_TTL_MS,
+    uint8_t auto_throttled_by_detour = 0U) noexcept {
+    oasis::daemons::storaged::AnonymousAppetiteLeaseV50 lease{};
+    const uint64_t effective_ttl_ms = (ttl_ms == 0ULL) ? DEFAULT_APPETITE_LEASE_TTL_MS : ttl_ms;
+    const uint64_t zk_tag = DeriveDeterministicZkRingTag(
+        plaintext_consumer_did,
+        static_cast<uint64_t>(cohort_zone_id) ^ HashCidPrefix64(need_id),
+        issued_hlc_ms);
+    uint64_t nonce = zk_tag ^ issued_hlc_ms ^ (static_cast<uint64_t>(requested_mass_mg) << 32U);
+    nonce *= 1099511628211ULL;
+    if (nonce == 0ULL) {
+        nonce = zk_tag;
+    }
+    lease.lease_nonce_hash = nonce;
+    lease.target_need_cid_prefix = HashCidPrefix64(need_id);
+    lease.issued_hlc_ms = issued_hlc_ms;
+    lease.expiry_hlc_ms = issued_hlc_ms + effective_ttl_ms;
+    lease.zk_ring_membership_tag = zk_tag;
+    lease.requested_mass_mg = requested_mass_mg;
+    lease.allergen_exclusion_mask = allergen_exclusion_mask;
+    lease.taste_affinity_bp = taste_affinity_bp;
+    lease.target_cohort_zone_id = cohort_zone_id;
+    lease.tier = tier;
+    lease.auto_throttled_by_detour = auto_throttled_by_detour;
+    lease.quality_flags = 0x02U;
+    return lease;
+}
+
+[[nodiscard]] constexpr bool VerifyZkAppetiteLeaseDisjointness(
+    const oasis::daemons::storaged::AnonymousAppetiteLeaseV50& lease,
+    uint32_t batch_allergen_mask) noexcept {
+    return lease.lease_nonce_hash != 0ULL &&
+           lease.zk_ring_membership_tag != 0ULL &&
+           (lease.allergen_exclusion_mask & batch_allergen_mask) == 0U;
+}
+
+enum class LoopCohortRole : uint8_t {
+    EXTERNAL_CONSUMER_NP = 0,
+    NODE_MEMBER_NS       = 1
+};
+
+struct alignas(8) DualLoopGovernanceDecision {
+    uint64_t voting_weight_bp{0ULL};
+    LoopCohortRole role{LoopCohortRole::EXTERNAL_CONSUMER_NP};
+    bool ballot_accepted{false};
+    [[maybe_unused]] uint8_t pad_0_[6]{0U};
+};
+static_assert(alignof(DualLoopGovernanceDecision) == 8, "DualLoopGovernanceDecision must be 8-byte aligned.");
+
+[[nodiscard]] constexpr uint64_t EvaluateNodeScopedGovernanceWeightBp(
+    bool is_node_member_ns,
+    uint32_t reputation_bp) noexcept {
+    return is_node_member_ns ? static_cast<uint64_t>(ComputeMemberVotingWeightBp(reputation_bp)) : 0ULL;
+}
+
+[[nodiscard]] constexpr bool CanCastInternalNodeBallot(bool is_node_member_ns) noexcept {
+    return is_node_member_ns;
+}
+
+[[nodiscard]] constexpr DualLoopGovernanceDecision EvaluateDualLoopRecipeGovernanceVote(
+    bool is_node_member_ns,
+    uint32_t reputation_bp) noexcept {
+    DualLoopGovernanceDecision out{};
+    if (!is_node_member_ns) {
+        out.role = LoopCohortRole::EXTERNAL_CONSUMER_NP;
+        out.voting_weight_bp = 0ULL;
+        out.ballot_accepted = false;
+        return out;
+    }
+    out.role = LoopCohortRole::NODE_MEMBER_NS;
+    out.voting_weight_bp = static_cast<uint64_t>(ComputeMemberVotingWeightBp(reputation_bp));
+    out.ballot_accepted = (out.voting_weight_bp >= 10'000ULL);
+    return out;
 }
 
 } // namespace collective::l5

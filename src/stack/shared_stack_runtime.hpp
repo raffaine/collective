@@ -7,6 +7,8 @@
 #include <cstdlib>
 #include <fstream>
 #include <limits>
+#include <map>
+#include <optional>
 #include <sstream>
 #include <string>
 #include <string_view>
@@ -499,6 +501,130 @@ struct alignas(8) CultivarWorkflowSpec {
     [[maybe_unused]] uint8_t pad_{0U};
 };
 static_assert(alignof(CultivarWorkflowSpec) == 8, "CultivarWorkflowSpec must be 8-byte aligned.");
+
+// ============================================================================
+// Sprint 26 Part B (Multi-Lens Pantry, Workshop & Bakery State Models)
+// Strictly Zero Floats & -Wpadded Clean
+// ============================================================================
+
+struct alignas(8) L6PantryInventorySlot {
+    std::string item_id{};
+    std::string title{};
+    std::string need_id{};
+    int64_t batch_minted_sim_s{0LL};
+    int64_t nominal_ttl_sim_s{604800LL};
+    int64_t unit_mass_mg{250000LL};
+    uint32_t quantity_units{4U};
+    uint32_t replenish_threshold_units{2U};
+    uint8_t detour_paused{0U};
+    [[maybe_unused]] uint8_t pad_0_[7]{0U};
+};
+static_assert(alignof(L6PantryInventorySlot) == 8, "L6PantryInventorySlot must be 8-byte aligned.");
+
+struct alignas(8) L6WorkshopAssetRecord {
+    std::string asset_id{};
+    std::string title{};
+    int64_t total_spindle_exergy_uj{0LL};
+    int64_t default_embodied_uj{2'000'000'000'000LL};
+    int64_t default_transport_uj{300'000'000'000LL};
+    int64_t default_retooling_uj{600'000'000'000LL};
+    int64_t default_recoverable_uj{1'800'000'000'000LL};
+    int64_t reuse_cycles{10LL};
+};
+static_assert(alignof(L6WorkshopAssetRecord) == 8, "L6WorkshopAssetRecord must be 8-byte aligned.");
+
+struct alignas(8) L6ToolCheckoutRecord {
+    std::string tool_id{};
+    std::string claim_handle{};
+    uint64_t return_ttl_ms{43'200'000ULL};
+};
+static_assert(alignof(L6ToolCheckoutRecord) == 8, "L6ToolCheckoutRecord must be 8-byte aligned.");
+
+struct alignas(8) L6PersonalSlotSession {
+    int64_t spindle_budget_uj{1'200'000'000'000LL};
+    uint64_t slot_ttl_ms{3'600'000ULL};
+    std::string last_claim_handle{"claim:r0:studio:idle"};
+    bool session_active{false};
+    [[maybe_unused]] uint8_t pad_0_[7]{0U};
+};
+static_assert(alignof(L6PersonalSlotSession) == 8, "L6PersonalSlotSession must be 8-byte aligned.");
+
+struct alignas(8) L6BakeryBatchRecord {
+    std::string batch_id{};
+    std::string recipe_id{};
+    std::string track{"STAPLE_85"};
+    uint32_t allergen_mask{0U};
+    uint32_t anonymous_lease_count{0U};
+    uint32_t shelf_clearance_bp{9100U};
+    uint32_t spoilage_bp{50U};
+    bool bigelow_verified{true};
+    bool montage_graduated{false};
+    [[maybe_unused]] uint8_t pad_0_[6]{0U};
+};
+static_assert(alignof(L6BakeryBatchRecord) == 8, "L6BakeryBatchRecord must be 8-byte aligned.");
+
+struct alignas(8) L6BakeryCycleState {
+    int64_t core_temp_mk{oasis::commons::kBigelowMinKillTempMk};
+    int64_t pasteurization_hold_ms{oasis::commons::kBigelowMinHoldMs};
+    uint32_t guild_member_count_ns{5U};
+    uint32_t consumer_cohort_np{28U};
+    uint32_t staple_allocation_bp{oasis::commons::kBakeryStapleAllocationBp};
+    uint32_t montage_allocation_bp{oasis::commons::kBakeryMontageAllocationBp};
+    uint32_t batch_allergen_mask{0U};
+    uint32_t last_vote_weight_bp{10'000U};
+    bool bbs_allergen_disjoint_ok{true};
+    bool last_vote_accepted{true};
+    [[maybe_unused]] uint8_t pad_0_[6]{0U};
+    std::string last_voter_role{"NODE_MEMBER_NS"};
+    std::string last_vote_reason{"UNIVERSAL_BASELINE_ACCEPTED"};
+};
+static_assert(alignof(L6BakeryCycleState) == 8, "L6BakeryCycleState must be 8-byte aligned.");
+
+[[nodiscard]] inline std::string FormatHexUint64(uint64_t val) {
+    static constexpr char kHex[] = "0123456789abcdef";
+    std::string out("0x");
+    out.resize(18U);
+    for (size_t i = 0U; i < 16U; ++i) {
+        const unsigned shift = static_cast<unsigned>((15U - i) * 4U);
+        out[2U + i] = kHex[(val >> shift) & 0xFU];
+    }
+    return out;
+}
+
+[[nodiscard]] inline uint64_t ParseUint64OrHex(std::string_view text, uint64_t fallback = 0ULL) noexcept {
+    while (!text.empty() && std::isspace(static_cast<unsigned char>(text.front()))) {
+        text.remove_prefix(1U);
+    }
+    while (!text.empty() && std::isspace(static_cast<unsigned char>(text.back()))) {
+        text.remove_suffix(1U);
+    }
+    if (text.empty()) {
+        return fallback;
+    }
+    int base = 10;
+    if (text.size() >= 2U && text[0] == '0' && (text[1] == 'x' || text[1] == 'X')) {
+        base = 16;
+        text.remove_prefix(2U);
+    }
+    if (text.empty()) {
+        return fallback;
+    }
+    uint64_t result = 0ULL;
+    for (char ch : text) {
+        uint64_t digit = 0ULL;
+        if (ch >= '0' && ch <= '9') {
+            digit = static_cast<uint64_t>(ch - '0');
+        } else if (base == 16 && ch >= 'a' && ch <= 'f') {
+            digit = static_cast<uint64_t>(10 + (ch - 'a'));
+        } else if (base == 16 && ch >= 'A' && ch <= 'F') {
+            digit = static_cast<uint64_t>(10 + (ch - 'A'));
+        } else {
+            return fallback;
+        }
+        result = result * static_cast<uint64_t>(base) + digit;
+    }
+    return result;
+}
 
 [[nodiscard]] inline std::string FormatSimDurationCompact(uint64_t sim_s) {
     if (sim_s == 0ULL) {
@@ -1212,6 +1338,7 @@ public:
         InitializeGenesisDecisionsAndWorkflows();
         InitializeScenarioZeroSoftwareIdentity();
         InitializeFranchiseRegistry();
+        InitializeMultiLensCommons();
         EvaluateBpmnTokensAndDependencies();
         RefreshL4AutomationModalities();
         RefreshClusterNodeSummaries();
@@ -1461,6 +1588,7 @@ public:
         return oss.str();
     }
 
+
     [[nodiscard]] std::string SerializeSemanticDiffsJson() const {
         size_t unresolved = 0U;
         for (const auto& d : sz_lifecycle_.semantic_diffs) {
@@ -1481,6 +1609,7 @@ public:
             << "}\n";
         return oss.str();
     }
+
 
     // ------------------------------------------------------------------------
     // Sprint 26 — Sovereign Library Open-Source Franchising Modes 1–4
@@ -3843,6 +3972,361 @@ public:
             return SerializeFullNodeSnapshotJson();
         }
 
+        // --------------------------------------------------------------------
+        // Sprint 26 Part B: Multi-Lens Pantry, Workshop & Bakery Actions
+        // --------------------------------------------------------------------
+
+        if (resolved_action == "pantry_step_ttl") {
+            const int64_t delta_ms = json_util::ExtractInt64(args, "delta_ms", 3'600'000LL);
+            const std::string item_id = json_util::ExtractString(args, "item_id");
+            const int64_t temp_mk = json_util::ExtractInt64(args, "storage_temp_mk", -1LL);
+            if (delta_ms > 0LL) {
+                multi_lens_hlc_ms_ += static_cast<uint64_t>(delta_ms);
+            }
+            (void)oasis::commons::ReapAndSyncDetourState(
+                pantry_detour_state_, storaged_engine_, multi_lens_hlc_ms_);
+            if (!item_id.empty()) {
+                if (!storaged_engine_.StepPantryBatchTtl(item_id, delta_ms, temp_mk)) {
+                    last_command_status_ = "PANTRY_ITEM_NOT_FOUND";
+                    return SerializePantryLensJson(0U, 0U, false, resolved_action, last_command_status_);
+                }
+            } else {
+                for (const auto& slot : pantry_slots_) {
+                    (void)storaged_engine_.StepPantryBatchTtl(slot.item_id, delta_ms, temp_mk);
+                }
+            }
+            for (auto& slot : pantry_slots_) {
+                slot.detour_paused = pantry_detour_state_.detour_paused ? 1U : 0U;
+            }
+            last_command_status_ = "OK";
+            return SerializePantryLensJson(0U, 0U, true, resolved_action, "PANTRY_TTL_STEPPED");
+        }
+
+        if (resolved_action == "pantry_set_detour") {
+            const bool active = json_util::ExtractBool(args, "active", !pantry_detour_state_.detour_paused);
+            const uint64_t detour_ttl_ms = json_util::ExtractUint64(args, "detour_ttl_ms", 172'800'000ULL);
+            auto leases = storaged_engine_.GetActiveAppetiteLeases(multi_lens_hlc_ms_);
+            oasis::commons::SetPantryDetourPaused(
+                pantry_detour_state_, leases, active, multi_lens_hlc_ms_, detour_ttl_ms);
+            for (const auto& l : leases) {
+                (void)storaged_engine_.StoreAnonymousAppetiteLease(l);
+            }
+            for (auto& slot : pantry_slots_) {
+                slot.detour_paused = active ? 1U : 0U;
+            }
+            last_command_status_ = "OK";
+            return SerializePantryLensJson(
+                0U, 0U, true, resolved_action,
+                active ? "WEEKEND_DETOUR_PAUSED" : "WEEKEND_DETOUR_RESUMED");
+        }
+
+        if (resolved_action == "pantry_issue_appetite_lease") {
+            const std::string need_id = json_util::ExtractString(args, "need_id", "need:pea_soup");
+            const uint32_t mass_mg = static_cast<uint32_t>(
+                json_util::ExtractUint64(args, "requested_mass_mg", 500'000ULL));
+            const uint64_t ttl_ms = json_util::ExtractUint64(
+                args, "ttl_ms", collective::l5::DEFAULT_APPETITE_LEASE_TTL_MS);
+            const uint32_t excl_mask = static_cast<uint32_t>(
+                json_util::ExtractUint64(args, "allergen_exclusion_mask", 0ULL));
+            const uint16_t affinity_bp = static_cast<uint16_t>(
+                json_util::ExtractUint64(args, "taste_affinity_bp", 6500ULL));
+            const uint16_t zone_id = static_cast<uint16_t>(
+                json_util::ExtractUint64(args, "target_cohort_zone_id", 1ULL));
+            const std::string tier_str = json_util::ExtractString(args, "tier");
+            oasis::daemons::storaged::DemandCommitmentTier tier =
+                oasis::daemons::storaged::DemandCommitmentTier::SHORT_LIVED_PICKUP_LEASE;
+            if (tier_str == "AMBIENT_TASTE_AFFINITY") {
+                tier = oasis::daemons::storaged::DemandCommitmentTier::AMBIENT_TASTE_AFFINITY;
+            } else if (tier_str == "MONTAGE_TASTE_FEEDBACK") {
+                tier = oasis::daemons::storaged::DemandCommitmentTier::MONTAGE_TASTE_FEEDBACK;
+            } else if (tier_str.empty()) {
+                const uint64_t tier_num = json_util::ExtractUint64(args, "tier", 1ULL);
+                if (tier_num == 0ULL) {
+                    tier = oasis::daemons::storaged::DemandCommitmentTier::AMBIENT_TASTE_AFFINITY;
+                } else if (tier_num == 2ULL) {
+                    tier = oasis::daemons::storaged::DemandCommitmentTier::MONTAGE_TASTE_FEEDBACK;
+                }
+            }
+            if (mass_mg == 0U) {
+                last_command_status_ = "INVALID_APPETITE_LEASE_MASS";
+                return SerializePantryLensJson(0U, 0U, false, resolved_action, last_command_status_);
+            }
+            std::string caller_did = json_util::ExtractString(args, "requester_did");
+            if (caller_did.empty()) {
+                caller_did = json_util::ExtractString(args, "claimant_did", "did:mesh:anon:cohort");
+            }
+            ++multi_lens_seq_;
+            const auto lease = collective::l5::StripDidAndMintZkAppetiteLease(
+                caller_did,
+                need_id,
+                multi_lens_hlc_ms_ + multi_lens_seq_,
+                mass_mg,
+                excl_mask,
+                affinity_bp,
+                zone_id,
+                tier,
+                ttl_ms,
+                pantry_detour_state_.detour_paused ? 1U : 0U);
+            (void)storaged_engine_.StoreAnonymousAppetiteLease(lease);
+            lease_need_ids_[lease.lease_nonce_hash] = need_id;
+            last_command_status_ = "OK";
+            return SerializePantryLensJson(0U, 0U, true, resolved_action, "ZK_APPETITE_LEASE_ISSUED");
+        }
+
+        if (resolved_action == "pantry_consume_slot") {
+            const std::string item_id = json_util::ExtractString(args, "item_id", "item.kefir_cultured");
+            const uint32_t units = static_cast<uint32_t>(json_util::ExtractUint64(args, "units", 1ULL));
+            L6PantryInventorySlot* target_slot = nullptr;
+            for (auto& s : pantry_slots_) {
+                if (s.item_id == item_id) {
+                    target_slot = &s;
+                    break;
+                }
+            }
+            auto* batch = storaged_engine_.FindPantryBatchMutable(item_id);
+            if (!target_slot || !batch || units == 0U || target_slot->quantity_units < units) {
+                last_command_status_ = "INSUFFICIENT_OR_MISSING_PANTRY_SLOT";
+                return SerializePantryLensJson(0U, 0U, false, resolved_action, last_command_status_);
+            }
+            target_slot->quantity_units -= units;
+            const int64_t consumed_mg = static_cast<int64_t>(units) * target_slot->unit_mass_mg;
+            batch->mass_remaining_mg = std::max<int64_t>(0LL, batch->mass_remaining_mg - consumed_mg);
+            oasis::daemons::storaged::StepPantryArrheniusTtlDecay(*batch, 0LL);
+            if (target_slot->quantity_units <= target_slot->replenish_threshold_units &&
+                !pantry_detour_state_.detour_paused) {
+                ++multi_lens_seq_;
+                const auto restock = collective::l5::StripDidAndMintZkAppetiteLease(
+                    "did:mesh:larder:auto",
+                    target_slot->need_id,
+                    multi_lens_hlc_ms_ + multi_lens_seq_,
+                    static_cast<uint32_t>(std::max<int64_t>(100'000LL, target_slot->unit_mass_mg * 2LL)),
+                    0U, 7500U, 1U,
+                    oasis::daemons::storaged::DemandCommitmentTier::SHORT_LIVED_PICKUP_LEASE);
+                (void)storaged_engine_.StoreAnonymousAppetiteLease(restock);
+                lease_need_ids_[restock.lease_nonce_hash] = target_slot->need_id;
+            }
+            last_command_status_ = "OK";
+            return SerializePantryLensJson(0U, 0U, true, resolved_action, "PANTRY_SLOT_CONSUMED");
+        }
+
+        if (resolved_action == "workshop_record_usage") {
+            const std::string asset_id = json_util::ExtractString(args, "asset_id", "tool.cnc_mill_01");
+            const int64_t spindle_uj = json_util::ExtractInt64(args, "spindle_exergy_uj", 0LL);
+            const int64_t wear_bp = json_util::ExtractInt64(args, "wear_delta_bp", 0LL);
+            const int64_t drift_bp = json_util::ExtractInt64(args, "drift_delta_bp", 0LL);
+            const int64_t idle_days = json_util::ExtractInt64(args, "idle_days", 0LL);
+            const int64_t cycles_delta = json_util::ExtractInt64(
+                args, "cycles_delta", (wear_bp > 0LL || spindle_uj > 0LL) ? 1LL : 0LL);
+            const int64_t use_ms = json_util::ExtractInt64(
+                args, "use_delta_ms", (spindle_uj > 0LL || wear_bp > 0LL) ? 60'000LL : 0LL);
+            if (!storaged_engine_.RecordWorkshopUsage(
+                    asset_id, use_ms, cycles_delta, wear_bp, drift_bp, idle_days)) {
+                last_command_status_ = "WORKSHOP_ASSET_NOT_FOUND";
+                return SerializeWorkshopLensJson(0U, 0U, false, resolved_action, last_command_status_);
+            }
+            for (auto& a : workshop_assets_) {
+                if (a.asset_id == asset_id && spindle_uj > 0LL) {
+                    a.total_spindle_exergy_uj += spindle_uj;
+                    break;
+                }
+            }
+            last_command_status_ = "OK";
+            return SerializeWorkshopLensJson(0U, 0U, true, resolved_action, "WORKSHOP_USAGE_RECORDED");
+        }
+
+        if (resolved_action == "workshop_checkout_tool") {
+            const std::string tool_id = json_util::ExtractString(args, "tool_id", "tool.cnc_mill_01");
+            if (!storaged_engine_.FindWorkshopTool(tool_id)) {
+                last_command_status_ = "WORKSHOP_ASSET_NOT_FOUND";
+                return SerializeWorkshopLensJson(0U, 0U, false, resolved_action, last_command_status_);
+            }
+            ++multi_lens_seq_;
+            std::string claim = json_util::ExtractString(args, "claim_handle");
+            if (claim.empty()) {
+                claim = "claim:tool:" + tool_id + ":" + FormatHexUint64(multi_lens_hlc_ms_ + multi_lens_seq_);
+            }
+            const uint64_t ttl_ms = json_util::ExtractUint64(args, "return_ttl_ms", 43'200'000ULL);
+            bool updated = false;
+            for (auto& c : workshop_checkouts_) {
+                if (c.tool_id == tool_id) {
+                    c.claim_handle = claim;
+                    c.return_ttl_ms = ttl_ms;
+                    updated = true;
+                    break;
+                }
+            }
+            if (!updated) {
+                workshop_checkouts_.push_back(L6ToolCheckoutRecord{tool_id, claim, ttl_ms});
+            }
+            last_command_status_ = "OK";
+            return SerializeWorkshopLensJson(0U, 0U, true, resolved_action, "TOOL_CHECKOUT_ISSUED");
+        }
+
+        if (resolved_action == "workshop_book_personal_slot") {
+            const int64_t budget_uj = json_util::ExtractInt64(args, "spindle_budget_uj", 1'200'000'000'000LL);
+            const uint64_t slot_ttl = json_util::ExtractUint64(args, "slot_ttl_ms", 3'600'000ULL);
+            const std::string claim = json_util::ExtractString(args, "claim_handle");
+            const std::string craft_ignored = json_util::ExtractString(args, "craft_object_label");
+            const auto res = oasis::commons::AuthorizePersonalSlotIntent(
+                budget_uj, 0LL, slot_ttl, claim, craft_ignored);
+            if (!res.accepted) {
+                last_command_status_ = "INVALID_SPINDLE_BUDGET";
+                return SerializeWorkshopLensJson(0U, 0U, false, resolved_action, last_command_status_);
+            }
+            workshop_personal_slot_.session_active = true;
+            workshop_personal_slot_.spindle_budget_uj = res.spindle_budget_uj;
+            workshop_personal_slot_.slot_ttl_ms = res.duration_ms;
+            workshop_personal_slot_.last_claim_handle = res.claim_handle;
+            last_command_status_ = "OK";
+            return SerializeWorkshopLensJson(
+                0U, 0U, true, resolved_action,
+                res.craft_object_stripped ? "PERSONAL_R0_SLOT_BOOKED_CRAFT_TELEMETRY_STRIPPED"
+                                          : "PERSONAL_R0_SLOT_BOOKED");
+        }
+
+        if (resolved_action == "workshop_preview_cprod") {
+            const std::string asset_id = json_util::ExtractString(args, "asset_id", "tool.cnc_mill_01");
+            const auto* twin = storaged_engine_.FindWorkshopTool(asset_id);
+            if (!twin) {
+                last_command_status_ = "WORKSHOP_ASSET_NOT_FOUND";
+                return SerializeWorkshopLensJson(0U, 0U, false, resolved_action, last_command_status_);
+            }
+            const int64_t stock_mg = json_util::ExtractInt64(args, "stock_mass_mg", 500'000LL);
+            const int64_t time_ms = json_util::ExtractInt64(args, "machine_time_ms", 180'000LL);
+            const int64_t spindle_uj = json_util::ExtractInt64(args, "spindle_exergy_uj", 240'000'000'000LL);
+            workshop_cprod_preview_ = oasis::commons::ComputeTotalProductionCostVector(
+                asset_id, spindle_uj, stock_mg, twin->erc_amortized_per_cycle_uj, time_ms);
+            last_command_status_ = "OK";
+            return SerializeWorkshopLensJson(0U, 0U, true, resolved_action, "STAGE4_CPROD_COMMITTED");
+        }
+
+        if (resolved_action == "bakery_schedule_cycle") {
+            const int64_t core_mk = json_util::ExtractInt64(
+                args, "core_temp_mk", oasis::commons::kBigelowMinKillTempMk);
+            const int64_t hold_ms = json_util::ExtractInt64(
+                args, "pasteurization_hold_ms", oasis::commons::kBigelowMinHoldMs);
+            const uint32_t allergen_mask = static_cast<uint32_t>(
+                json_util::ExtractUint64(args, "allergen_mask", 0ULL));
+            const auto leases = storaged_engine_.GetActiveAppetiteLeases(multi_lens_hlc_ms_);
+            const auto res = oasis::commons::ScheduleDualLoopBakeryCycle(
+                core_mk, hold_ms, allergen_mask, leases, 20U);
+            bakery_state_.core_temp_mk = core_mk;
+            bakery_state_.pasteurization_hold_ms = hold_ms;
+            bakery_state_.batch_allergen_mask = allergen_mask;
+            bakery_state_.staple_allocation_bp = res.staple_allocation_bp;
+            bakery_state_.montage_allocation_bp = res.montage_allocation_bp;
+            bakery_state_.bbs_allergen_disjoint_ok = res.bbs_allergen_disjoint_ok;
+            if (!res.accepted) {
+                last_command_status_ = res.rejection_reason;
+                return SerializeBakeryLensJson(0U, 0U, false, resolved_action, last_command_status_);
+            }
+            last_command_status_ = "OK";
+            return SerializeBakeryLensJson(0U, 0U, true, resolved_action, "DUAL_LOOP_BAKERY_CYCLE_SCHEDULED");
+        }
+
+        if (resolved_action == "bakery_submit_montage_clearance") {
+            const std::string batch_id = json_util::ExtractString(args, "batch_id", "batch.ferment_rye_02");
+            const uint32_t clearance_bp = static_cast<uint32_t>(
+                json_util::ExtractUint64(args, "shelf_clearance_bp", 8800ULL));
+            const uint32_t spoilage_bp = static_cast<uint32_t>(
+                json_util::ExtractUint64(args, "spoilage_bp", 100ULL));
+            const bool bigelow_ok = json_util::ExtractBool(args, "bigelow_f0_verified", true);
+            L6BakeryBatchRecord* target_batch = nullptr;
+            for (auto& b : bakery_batches_) {
+                if (b.batch_id == batch_id) {
+                    target_batch = &b;
+                    break;
+                }
+            }
+            if (!target_batch) {
+                last_command_status_ = "BAKERY_BATCH_NOT_FOUND";
+                return SerializeBakeryLensJson(0U, 0U, false, resolved_action, last_command_status_);
+            }
+            const auto decision = oasis::commons::EvaluateMontageShelfClearance(
+                clearance_bp, spoilage_bp, bigelow_ok);
+            target_batch->shelf_clearance_bp = clearance_bp;
+            target_batch->spoilage_bp = spoilage_bp;
+            target_batch->bigelow_verified = bigelow_ok;
+            target_batch->montage_graduated = decision.graduated_to_montage;
+            if (!bigelow_ok) {
+                last_command_status_ = decision.reason;
+                return SerializeBakeryLensJson(0U, 0U, false, resolved_action, last_command_status_);
+            }
+            last_command_status_ = "OK";
+            return SerializeBakeryLensJson(0U, 0U, true, resolved_action, decision.reason);
+        }
+
+        if (resolved_action == "bakery_cast_recipe_vote") {
+            const bool is_ns = json_util::ExtractBool(args, "is_guild_member_ns", false);
+            const uint32_t rep_bp = static_cast<uint32_t>(
+                json_util::ExtractUint64(args, "reputation_bp", 0ULL));
+            const auto decision = collective::l5::EvaluateDualLoopRecipeGovernanceVote(is_ns, rep_bp);
+            bakery_state_.last_voter_role =
+                is_ns ? "NODE_MEMBER_NS" : "EXTERNAL_CONSUMER_NP";
+            bakery_state_.last_vote_accepted = decision.ballot_accepted;
+            bakery_state_.last_vote_weight_bp = static_cast<uint32_t>(decision.voting_weight_bp);
+            bakery_state_.last_vote_reason =
+                decision.ballot_accepted ? "NS_GUILD_BALLOT_RECORDED" : "NP_GOVERNANCE_FIREWALL_BLOCKED";
+            last_command_status_ = bakery_state_.last_vote_reason;
+            return SerializeBakeryLensJson(
+                0U, 0U, decision.ballot_accepted, resolved_action, bakery_state_.last_vote_reason);
+        }
+
+        if (resolved_action == "bakery_ingest_appetite_lease") {
+            const std::string nonce_str = json_util::ExtractString(args, "lease_nonce_hash");
+            uint64_t nonce = ParseUint64OrHex(nonce_str, 0ULL);
+            if (nonce == 0ULL) {
+                nonce = json_util::ExtractUint64(args, "lease_nonce_hash", 0ULL);
+            }
+            const std::string tier_str = json_util::ExtractString(args, "tier", "MONTAGE_TASTE_FEEDBACK");
+            const uint32_t arg_mask = static_cast<uint32_t>(
+                json_util::ExtractUint64(args, "allergen_mask", 0ULL));
+            const uint32_t arg_excl = static_cast<uint32_t>(
+                json_util::ExtractUint64(args, "allergen_exclusion_mask", 0ULL));
+            const std::string batch_id = json_util::ExtractString(
+                args, "batch_id",
+                (tier_str == "MONTAGE_TASTE_FEEDBACK") ? "batch.ferment_rye_02" : "batch.pea_soup_01");
+
+            L6BakeryBatchRecord* target_batch = nullptr;
+            for (auto& b : bakery_batches_) {
+                if (b.batch_id == batch_id) {
+                    target_batch = &b;
+                    break;
+                }
+            }
+            if (!target_batch) {
+                last_command_status_ = "BAKERY_BATCH_NOT_FOUND";
+                return SerializeBakeryLensJson(0U, 0U, false, resolved_action, last_command_status_);
+            }
+
+            oasis::daemons::storaged::AnonymousAppetiteLeaseV50 lease{};
+            bool found_active = false;
+            for (const auto& l : storaged_engine_.GetActiveAppetiteLeases(multi_lens_hlc_ms_)) {
+                if (nonce == 0ULL || l.lease_nonce_hash == nonce) {
+                    lease = l;
+                    found_active = true;
+                    break;
+                }
+            }
+            if (!found_active && nonce != 0ULL) {
+                lease.lease_nonce_hash = nonce;
+                lease.zk_ring_membership_tag = nonce ^ 0x5A4BULL;
+                lease.requested_mass_mg = 250'000U;
+                lease.allergen_exclusion_mask = arg_excl;
+            }
+            lease.allergen_exclusion_mask |= arg_excl;
+            const uint32_t eff_batch_mask = target_batch->allergen_mask | arg_mask;
+            const bool disjoint = collective::l5::VerifyZkAppetiteLeaseDisjointness(lease, eff_batch_mask);
+            bakery_state_.bbs_allergen_disjoint_ok = disjoint;
+            if (!disjoint) {
+                last_command_status_ = "BBS_ALLERGEN_COLLISION_BLOCKED";
+                return SerializeBakeryLensJson(0U, 0U, false, resolved_action, last_command_status_);
+            }
+            ++target_batch->anonymous_lease_count;
+            last_command_status_ = "OK";
+            return SerializeBakeryLensJson(0U, 0U, true, resolved_action, "ZK_APPETITE_LEASE_INGESTED");
+        }
+
         if (resolved_action == "reset_homestead_cluster" ||
             resolved_action == "reset_solo_new_player_start" ||
             resolved_action == "RESET_SOLO_NEW_PLAYER_START" ||
@@ -4362,6 +4846,275 @@ public:
         return oss.str();
     }
 
+    void SetGatewayTransportMode(std::string_view mode) {
+        if (!mode.empty()) {
+            gateway_transport_mode_ = std::string(mode);
+        }
+    }
+
+    [[nodiscard]] std::string SerializePantryLensJson(
+        size_t pending_yield_count = 0U,
+        size_t submitted_intents_total = 0U,
+        std::optional<bool> action_ok = std::nullopt,
+        std::string_view action_name = "",
+        std::string_view reason = "") const {
+        std::ostringstream oss;
+        oss << "{\n";
+        if (action_ok.has_value()) {
+            oss << "  \"ok\": " << (*action_ok ? "true" : "false") << ",\n"
+                << "  \"action\": \"" << json_util::Escape(action_name) << "\",\n"
+                << "  \"transport\": \"" << json_util::Escape(gateway_transport_mode_) << "\",\n"
+                << "  \"reason\": \"" << json_util::Escape(reason) << "\",\n";
+        }
+        oss << "  \"layer\": 6,\n"
+            << "  \"lens\": \"pantry\",\n"
+            << "  \"lens_id\": \"lens:pantry.perishable.v1\",\n"
+            << "  \"domain\": \"perishable_biological_larder\",\n"
+            << "  \"endpoint\": \"/api/l6/v1/pantry\",\n"
+            << "  \"read_only\": false,\n"
+            << "  \"qudt_si_core\": true,\n"
+            << "  \"si_exergy_unit\": \"1e12_uj_per_mj\",\n"
+            << "  \"u_turn_path\": \"Human -> L6 -> L5 -> L4 -> [upward-yield] -> L5 -> L6 -> L7\",\n"
+            << "  \"pending_yield_count\": " << pending_yield_count << ",\n"
+            << "  \"submitted_intents_total\": " << submitted_intents_total << ",\n"
+            << "  \"total_exergy_accounted_uj\": " << ledger_.total_exergy_accounted_uj << ",\n"
+            << "  \"timestamp_hlc_ms\": " << multi_lens_hlc_ms_ << ",\n"
+            << "  \"detour_mode_active\": " << (pantry_detour_state_.detour_paused ? "true" : "false") << ",\n"
+            << "  \"inventory_lots\": [";
+        std::vector<std::pair<std::string, int64_t>> surplus_offers;
+        for (size_t i = 0U; i < pantry_slots_.size(); ++i) {
+            const auto& slot = pantry_slots_[i];
+            const auto* batch = storaged_engine_.FindPantryBatch(slot.item_id);
+            const int64_t rem_ttl_ms = batch ? batch->remaining_ttl_ms : (slot.nominal_ttl_sim_s * 1000LL);
+            const int64_t rem_ttl_s = rem_ttl_ms / 1000LL;
+            const int64_t temp_mk = batch ? batch->storage_temp_mk : 277150LL;
+            const int64_t moist_bp = batch ? batch->moisture_bp : 1400LL;
+            const int64_t hazard_bp = batch ? batch->spoilage_hazard_bp : 0LL;
+            const int64_t mass_mg = batch ? batch->mass_remaining_mg : (static_cast<int64_t>(slot.quantity_units) * slot.unit_mass_mg);
+            const bool surplus = (batch && batch->auto_surplus_offered != 0U);
+            if (surplus && slot.quantity_units > 0U) {
+                surplus_offers.emplace_back(slot.item_id, rem_ttl_s);
+            }
+            oss << (i == 0U ? "\n" : ",\n")
+                << "    {\n"
+                << "      \"item_id\": \"" << json_util::Escape(slot.item_id) << "\",\n"
+                << "      \"title\": \"" << json_util::Escape(slot.title) << "\",\n"
+                << "      \"batch_minted_sim_s\": " << slot.batch_minted_sim_s << ",\n"
+                << "      \"nominal_ttl_sim_s\": " << slot.nominal_ttl_sim_s << ",\n"
+                << "      \"remaining_ttl_sim_s\": " << rem_ttl_s << ",\n"
+                << "      \"remaining_ttl_ms\": " << rem_ttl_ms << ",\n"
+                << "      \"storage_temp_mk\": " << temp_mk << ",\n"
+                << "      \"moisture_content_bp\": " << moist_bp << ",\n"
+                << "      \"spoilage_hazard_bp\": " << hazard_bp << ",\n"
+                << "      \"quantity_units\": " << slot.quantity_units << ",\n"
+                << "      \"mass_remaining_mg\": " << mass_mg << ",\n"
+                << "      \"replenish_threshold_units\": " << slot.replenish_threshold_units << ",\n"
+                << "      \"detour_paused\": " << ((slot.detour_paused != 0U || pantry_detour_state_.detour_paused) ? "true" : "false") << ",\n"
+                << "      \"surplus_lease_offered\": " << (surplus ? "true" : "false") << "\n"
+                << "    }";
+        }
+        oss << (pantry_slots_.empty() ? "],\n" : "\n  ],\n");
+
+        const auto active_leases = storaged_engine_.GetActiveAppetiteLeases(multi_lens_hlc_ms_);
+        oss << "  \"demand_leases\": [";
+        for (size_t i = 0U; i < active_leases.size(); ++i) {
+            const auto& lease = active_leases[i];
+            std::string need_id = "need:pea_soup";
+            if (auto it = lease_need_ids_.find(lease.lease_nonce_hash); it != lease_need_ids_.end()) {
+                need_id = it->second;
+            }
+            oss << (i == 0U ? "\n" : ",\n")
+                << "    {\n"
+                << "      \"lease_nonce_hash\": \"" << FormatHexUint64(lease.lease_nonce_hash) << "\",\n"
+                << "      \"need_id\": \"" << json_util::Escape(need_id) << "\",\n"
+                << "      \"issued_hlc_ms\": " << lease.issued_hlc_ms << ",\n"
+                << "      \"expiry_hlc_ms\": " << lease.expiry_hlc_ms << ",\n"
+                << "      \"requested_mass_mg\": " << lease.requested_mass_mg << ",\n"
+                << "      \"allergen_exclusion_mask\": " << lease.allergen_exclusion_mask << ",\n"
+                << "      \"taste_affinity_bp\": " << lease.taste_affinity_bp << ",\n"
+                << "      \"tier\": \"" << oasis::daemons::storaged::DemandCommitmentTierName(lease.tier) << "\",\n"
+                << "      \"auto_throttled_by_detour\": " << (lease.auto_throttled_by_detour != 0U ? "true" : "false") << ",\n"
+                << "      \"zk_membership_verified\": true\n"
+                << "    }";
+        }
+        oss << (active_leases.empty() ? "],\n" : "\n  ],\n");
+
+        oss << "  \"surplus_offers\": [";
+        for (size_t i = 0U; i < surplus_offers.size(); ++i) {
+            uint32_t qty = 1U;
+            for (const auto& s : pantry_slots_) {
+                if (s.item_id == surplus_offers[i].first) {
+                    qty = s.quantity_units;
+                    break;
+                }
+            }
+            oss << (i == 0U ? "\n" : ",\n")
+                << "    {\n"
+                << "      \"offer_id\": \"surplus:" << json_util::Escape(surplus_offers[i].first) << "\",\n"
+                << "      \"item_id\": \"" << json_util::Escape(surplus_offers[i].first) << "\",\n"
+                << "      \"remaining_ttl_sim_s\": " << surplus_offers[i].second << ",\n"
+                << "      \"quantity_units\": " << qty << ",\n"
+                << "      \"ring_scope\": \"R1_NEIGHBORS\"\n"
+                << "    }";
+        }
+        oss << (surplus_offers.empty() ? "]\n" : "\n  ]\n")
+            << "}\n";
+        return oss.str();
+    }
+
+    [[nodiscard]] std::string SerializeWorkshopLensJson(
+        size_t pending_yield_count = 0U,
+        size_t submitted_intents_total = 0U,
+        std::optional<bool> action_ok = std::nullopt,
+        std::string_view action_name = "",
+        std::string_view reason = "") const {
+        std::ostringstream oss;
+        oss << "{\n";
+        if (action_ok.has_value()) {
+            oss << "  \"ok\": " << (*action_ok ? "true" : "false") << ",\n"
+                << "  \"action\": \"" << json_util::Escape(action_name) << "\",\n"
+                << "  \"transport\": \"" << json_util::Escape(gateway_transport_mode_) << "\",\n"
+                << "  \"reason\": \"" << json_util::Escape(reason) << "\",\n";
+        }
+        oss << "  \"layer\": 6,\n"
+            << "  \"lens\": \"workshop\",\n"
+            << "  \"lens_id\": \"lens:workshop.durable.v1\",\n"
+            << "  \"domain\": \"durable_tool_custody\",\n"
+            << "  \"endpoint\": \"/api/l6/v1/workshop\",\n"
+            << "  \"read_only\": false,\n"
+            << "  \"qudt_si_core\": true,\n"
+            << "  \"si_exergy_unit\": \"1e12_uj_per_mj\",\n"
+            << "  \"u_turn_path\": \"Human -> L6 -> L5 -> L4 -> [upward-yield] -> L5 -> L6 -> L7\",\n"
+            << "  \"pending_yield_count\": " << pending_yield_count << ",\n"
+            << "  \"submitted_intents_total\": " << submitted_intents_total << ",\n"
+            << "  \"total_exergy_accounted_uj\": " << ledger_.total_exergy_accounted_uj << ",\n"
+            << "  \"timestamp_hlc_ms\": " << multi_lens_hlc_ms_ << ",\n"
+            << "  \"durable_assets\": [";
+        for (size_t i = 0U; i < workshop_assets_.size(); ++i) {
+            const auto& a = workshop_assets_[i];
+            const auto* twin = storaged_engine_.FindWorkshopTool(a.asset_id);
+            const uint8_t tier = twin ? twin->fleet_tier : 2U;
+            const int64_t wear_bp = twin ? twin->wear_accum_bp : 0LL;
+            const int64_t drift_bp = twin ? twin->calibration_drift_bp : 0LL;
+            const bool cal_due = (twin && twin->calibration_due_flag != 0U);
+            const int64_t mtbf = twin ? twin->observed_mtbf_sec : 0LL;
+            const int64_t erc_uj = twin ? twin->erc_amortized_per_cycle_uj : 0LL;
+            const int64_t shim_mw = twin ? twin->parasitic_shim_overhead_mw : 0LL;
+            const int64_t cycles = twin ? twin->cumulative_cycles : 0LL;
+            oss << (i == 0U ? "\n" : ",\n")
+                << "    {\n"
+                << "      \"asset_id\": \"" << json_util::Escape(a.asset_id) << "\",\n"
+                << "      \"title\": \"" << json_util::Escape(a.title) << "\",\n"
+                << "      \"fleet_tier\": \"" << oasis::daemons::storaged::HardwareFleetTierName(tier) << "\",\n"
+                << "      \"wear_accum_bp\": " << wear_bp << ",\n"
+                << "      \"calibration_drift_bp\": " << drift_bp << ",\n"
+                << "      \"calibration_due\": " << (cal_due ? "true" : "false") << ",\n"
+                << "      \"observed_mtbf_sec\": " << mtbf << ",\n"
+                << "      \"erc_per_cycle_uj\": " << erc_uj << ",\n"
+                << "      \"parasitic_shim_mw\": " << shim_mw << ",\n"
+                << "      \"total_spindle_exergy_uj\": " << a.total_spindle_exergy_uj << ",\n"
+                << "      \"cumulative_cycles\": " << cycles << "\n"
+                << "    }";
+        }
+        oss << (workshop_assets_.empty() ? "],\n" : "\n  ],\n");
+
+        oss << "  \"active_checkouts\": [";
+        for (size_t i = 0U; i < workshop_checkouts_.size(); ++i) {
+            const auto& c = workshop_checkouts_[i];
+            oss << (i == 0U ? "\n" : ",\n")
+                << "    {\n"
+                << "      \"intent_type\": \"ToolCheckoutIntent\",\n"
+                << "      \"tool_id\": \"" << json_util::Escape(c.tool_id) << "\",\n"
+                << "      \"claim_handle\": \"" << json_util::Escape(c.claim_handle) << "\",\n"
+                << "      \"return_ttl_ms\": " << c.return_ttl_ms << "\n"
+                << "    }";
+        }
+        oss << (workshop_checkouts_.empty() ? "],\n" : "\n  ],\n");
+
+        oss << "  \"personal_r0_slot\": {\n"
+            << "    \"intent_type\": \"PersonalSlotIntent\",\n"
+            << "    \"zero_craft_telemetry\": true,\n"
+            << "    \"session_active\": " << (workshop_personal_slot_.session_active ? "true" : "false") << ",\n"
+            << "    \"spindle_budget_uj\": " << workshop_personal_slot_.spindle_budget_uj << ",\n"
+            << "    \"slot_ttl_ms\": " << workshop_personal_slot_.slot_ttl_ms << ",\n"
+            << "    \"last_claim_handle\": \"" << json_util::Escape(workshop_personal_slot_.last_claim_handle) << "\"\n"
+            << "  },\n"
+            << "  \"c_prod_preview\": {\n"
+            << "    \"asset_id\": \"" << json_util::Escape(workshop_cprod_preview_.asset_id) << "\",\n"
+            << "    \"spindle_exergy_uj\": " << workshop_cprod_preview_.spindle_exergy_uj << ",\n"
+            << "    \"stock_mass_mg\": " << workshop_cprod_preview_.stock_mass_mg << ",\n"
+            << "    \"erc_overhead_uj\": " << workshop_cprod_preview_.erc_overhead_uj << ",\n"
+            << "    \"machine_time_ms\": " << workshop_cprod_preview_.machine_time_ms << ",\n"
+            << "    \"cprod_digest_cid\": \"" << json_util::Escape(workshop_cprod_preview_.cprod_digest_cid) << "\"\n"
+            << "  }\n"
+            << "}\n";
+        return oss.str();
+    }
+
+    [[nodiscard]] std::string SerializeBakeryLensJson(
+        size_t pending_yield_count = 0U,
+        size_t submitted_intents_total = 0U,
+        std::optional<bool> action_ok = std::nullopt,
+        std::string_view action_name = "",
+        std::string_view reason = "") const {
+        std::ostringstream oss;
+        oss << "{\n";
+        if (action_ok.has_value()) {
+            oss << "  \"ok\": " << (*action_ok ? "true" : "false") << ",\n"
+                << "  \"action\": \"" << json_util::Escape(action_name) << "\",\n"
+                << "  \"transport\": \"" << json_util::Escape(gateway_transport_mode_) << "\",\n"
+                << "  \"reason\": \"" << json_util::Escape(reason) << "\",\n";
+        }
+        oss << "  \"layer\": 6,\n"
+            << "  \"lens\": \"bakery\",\n"
+            << "  \"lens_id\": \"lens:hearth.craft.v1\",\n"
+            << "  \"domain\": \"hearth_nutrition_and_thermal\",\n"
+            << "  \"endpoint\": \"/api/l6/v1/bakery\",\n"
+            << "  \"read_only\": false,\n"
+            << "  \"qudt_si_core\": true,\n"
+            << "  \"si_exergy_unit\": \"1e12_uj_per_mj\",\n"
+            << "  \"u_turn_path\": \"Human -> L6 -> L5 -> L4 -> [upward-yield] -> L5 -> L6 -> L7\",\n"
+            << "  \"pending_yield_count\": " << pending_yield_count << ",\n"
+            << "  \"submitted_intents_total\": " << submitted_intents_total << ",\n"
+            << "  \"total_exergy_accounted_uj\": " << ledger_.total_exergy_accounted_uj << ",\n"
+            << "  \"timestamp_hlc_ms\": " << multi_lens_hlc_ms_ << ",\n"
+            << "  \"guild_member_count_ns\": " << bakery_state_.guild_member_count_ns << ",\n"
+            << "  \"consumer_cohort_np\": " << bakery_state_.consumer_cohort_np << ",\n"
+            << "  \"staple_allocation_bp\": " << bakery_state_.staple_allocation_bp << ",\n"
+            << "  \"montage_allocation_bp\": " << bakery_state_.montage_allocation_bp << ",\n"
+            << "  \"thermal_safety\": {\n"
+            << "    \"core_temp_mk\": " << bakery_state_.core_temp_mk << ",\n"
+            << "    \"bigelow_min_mk\": " << oasis::commons::kBigelowMinKillTempMk << ",\n"
+            << "    \"pasteurization_hold_ms\": " << bakery_state_.pasteurization_hold_ms << ",\n"
+            << "    \"bbs_allergen_disjoint_ok\": " << (bakery_state_.bbs_allergen_disjoint_ok ? "true" : "false") << "\n"
+            << "  },\n"
+            << "  \"active_batches\": [";
+        for (size_t i = 0U; i < bakery_batches_.size(); ++i) {
+            const auto& b = bakery_batches_[i];
+            oss << (i == 0U ? "\n" : ",\n")
+                << "    {\n"
+                << "      \"batch_id\": \"" << json_util::Escape(b.batch_id) << "\",\n"
+                << "      \"recipe_id\": \"" << json_util::Escape(b.recipe_id) << "\",\n"
+                << "      \"track\": \"" << json_util::Escape(b.track) << "\",\n"
+                << "      \"anonymous_lease_count\": " << b.anonymous_lease_count << ",\n"
+                << "      \"shelf_clearance_bp\": " << b.shelf_clearance_bp << ",\n"
+                << "      \"spoilage_bp\": " << b.spoilage_bp << ",\n"
+                << "      \"bigelow_verified\": " << (b.bigelow_verified ? "true" : "false") << ",\n"
+                << "      \"montage_graduated\": " << (b.montage_graduated ? "true" : "false") << "\n"
+                << "    }";
+        }
+        oss << (bakery_batches_.empty() ? "],\n" : "\n  ],\n");
+
+        oss << "  \"last_vote\": {\n"
+            << "    \"voter_role\": \"" << json_util::Escape(bakery_state_.last_voter_role) << "\",\n"
+            << "    \"accepted\": " << (bakery_state_.last_vote_accepted ? "true" : "false") << ",\n"
+            << "    \"weight_bp\": " << bakery_state_.last_vote_weight_bp << ",\n"
+            << "    \"reason\": \"" << json_util::Escape(bakery_state_.last_vote_reason) << "\"\n"
+            << "  }\n"
+            << "}\n";
+        return oss.str();
+    }
+
 private:
     void InitializeScenarioZeroSoftwareIdentity() {
         sz_lifecycle_ = oasis::daemons::execd::ZeroSoftwareLifecycleState{};
@@ -4430,6 +5183,108 @@ private:
             "bp_franchise_burger_ferment_kitchen", 8U, 180U, 2400000LL, 604800U, true);
         (void)RecordFranchiseBatchProof(
             "bp_franchise_solar_joinery_microfab", 6U, 210U, 2900000LL, 1209600U, true);
+    }
+
+    void InitializeMultiLensCommons() {
+        multi_lens_hlc_ms_ = 1'728'750'000'000ULL;
+        multi_lens_seq_ = 0ULL;
+        pantry_detour_state_ = oasis::commons::PantryDetourState{};
+        pantry_slots_.clear();
+        lease_need_ids_.clear();
+        workshop_assets_.clear();
+        workshop_checkouts_.clear();
+        bakery_batches_.clear();
+        bakery_state_ = L6BakeryCycleState{};
+
+        // 1. Seed Pantry Perishable & Hygro-Sealed Inventory Lots
+        auto add_pantry = [&](std::string item_id, std::string title, std::string need_id,
+                              int64_t temp_mk, int64_t moisture_bp, int64_t nominal_s,
+                              uint32_t qty, uint32_t thresh, int64_t unit_mass_mg) {
+            L6PantryInventorySlot slot{};
+            slot.item_id = item_id;
+            slot.title = std::move(title);
+            slot.need_id = std::move(need_id);
+            slot.batch_minted_sim_s = static_cast<int64_t>(sim_clock_seconds_);
+            slot.nominal_ttl_sim_s = nominal_s;
+            slot.unit_mass_mg = unit_mass_mg;
+            slot.quantity_units = qty;
+            slot.replenish_threshold_units = thresh;
+            pantry_slots_.push_back(std::move(slot));
+
+            oasis::daemons::storaged::PantryPerishableBatchV50 batch{};
+            batch.mass_remaining_mg = static_cast<int64_t>(qty) * unit_mass_mg;
+            batch.storage_temp_mk = temp_mk;
+            batch.moisture_bp = moisture_bp;
+            batch.remaining_ttl_ms = nominal_s * 1000LL;
+            batch.drawdown_rate_mg_per_day = unit_mass_mg;
+            batch.surplus_share_window_ms = 86'400'000LL;
+            oasis::daemons::storaged::StepPantryArrheniusTtlDecay(batch, 0LL);
+            storaged_engine_.UpsertPantryBatch(item_id, batch);
+        };
+
+        add_pantry("item.kefir_cultured", "Fermented Raw Kefir (Cooler 4°C)", "need:kefir",
+                   277'150LL, 8'800LL, 604'800LL, 8U, 2U, 250'000LL);
+        add_pantry("item.tomato_fresh", "Garden Roma Tomatoes (Cooler 4°C)", "need:tomato",
+                   277'150LL, 9'400LL, 432'000LL, 6U, 2U, 500'000LL);
+        add_pantry("item.split_peas_dry", "Dry Yellow Split Peas (Hygro-Sealed)", "need:pea_soup",
+                   293'150LL, 1'150LL, 31'536'000LL, 20U, 4U, 500'000LL);
+
+        const auto seed_lease = collective::l5::StripDidAndMintZkAppetiteLease(
+            "did:mesh:member:seed01", "need:kefir", multi_lens_hlc_ms_,
+            500'000U, 0U, 7200U, 1U,
+            oasis::daemons::storaged::DemandCommitmentTier::AMBIENT_TASTE_AFFINITY);
+        (void)storaged_engine_.StoreAnonymousAppetiteLease(seed_lease);
+        lease_need_ids_[seed_lease.lease_nonce_hash] = "need:kefir";
+
+        // 2. Seed Workshop Durable Assets Across All 3 HardwareFleetTier Rings
+        auto add_tool = [&](std::string asset_id, std::string title, uint8_t tier,
+                            int64_t mtbf_sec, int64_t shim_mw, uint8_t qflag,
+                            int64_t emb_uj, int64_t trn_uj, int64_t ret_uj,
+                            int64_t cycles, int64_t rec_uj) {
+            const int64_t erc_uj = oasis::daemons::storaged::ComputeEcologicalReplacementCostUj(
+                emb_uj, trn_uj, ret_uj, cycles, rec_uj);
+            L6WorkshopAssetRecord rec{};
+            rec.asset_id = asset_id;
+            rec.title = std::move(title);
+            rec.default_embodied_uj = emb_uj;
+            rec.default_transport_uj = trn_uj;
+            rec.default_retooling_uj = ret_uj;
+            rec.default_recoverable_uj = rec_uj;
+            rec.reuse_cycles = cycles;
+            workshop_assets_.push_back(std::move(rec));
+
+            oasis::daemons::storaged::WorkshopDurableToolTwinV50 twin{};
+            twin.fleet_tier = tier;
+            twin.observed_mtbf_sec = mtbf_sec;
+            twin.erc_amortized_per_cycle_uj = erc_uj;
+            twin.parasitic_shim_overhead_mw = shim_mw;
+            twin.quality_flags = qflag;
+            storaged_engine_.UpsertWorkshopTool(asset_id, twin);
+        };
+
+        add_tool("tool.cnc_mill_01", "3-Axis Open-Spec CNC Spindle", 2U, 1'800'000LL, 0LL, 0x02U,
+                 4'500'000'000'000LL, 200'000'000'000LL, 300'000'000'000LL, 50LL, 4'200'000'000'000LL);
+        add_tool("tool.lathe_hybrid_02", "Retrofitted Benchtop Lathe (ESP32 Bridge)", 1U, 900'000LL, 450LL, 0x08U,
+                 6'000'000'000'000LL, 400'000'000'000LL, 1'200'000'000'000LL, 20LL, 5'200'000'000'000LL);
+        add_tool("tool.sealed_laser_03", "Salvaged Sealed L7 Cutter (Legacy DRM Shim)", 0U, 216'000LL, 1'800LL, 0x04U,
+                 12'000'000'000'000LL, 900'000'000'000LL, 5'000'000'000'000LL, 2LL, 8'900'000'000'000LL);
+
+        workshop_personal_slot_ = L6PersonalSlotSession{};
+        if (const auto* cnc = storaged_engine_.FindWorkshopTool("tool.cnc_mill_01")) {
+            workshop_cprod_preview_ = oasis::commons::ComputeTotalProductionCostVector(
+                "tool.cnc_mill_01", 240'000'000'000LL, 450'000LL,
+                cnc->erc_amortized_per_cycle_uj, 180'000LL);
+        }
+
+        // 3. Seed Bakery & Hearth 85% Staple / 15% Montage Batches
+        bakery_batches_.push_back(L6BakeryBatchRecord{
+            "batch.pea_soup_01", "recipe:keyline_pea_soup", "STAPLE_85",
+            0x00U, 14U, 9600U, 40U, true, true, {0U}
+        });
+        bakery_batches_.push_back(L6BakeryBatchRecord{
+            "batch.ferment_rye_02", "recipe:experiment_koji_rye", "MONTAGE_15",
+            0x02U, 3U, 7200U, 120U, true, false, {0U}
+        });
     }
 
     void AppendAppCapabilityManifestJson(std::ostringstream& oss, size_t indent) const {
@@ -7441,6 +8296,18 @@ private:
     std::vector<oasis::uhai::UpwardYieldPacket>                     sz_pending_yields_{};
     oasis::commons::FranchiseRegistryEngine                         franchise_registry_{};
     oasis::daemons::storaged::StoragedEngine                        storaged_engine_{};
+    std::string                                                     gateway_transport_mode_{"IN_PROCESS"};
+    std::vector<L6PantryInventorySlot>                              pantry_slots_{};
+    std::map<uint64_t, std::string>                                 lease_need_ids_{};
+    std::vector<L6WorkshopAssetRecord>                              workshop_assets_{};
+    std::vector<L6ToolCheckoutRecord>                               workshop_checkouts_{};
+    L6PersonalSlotSession                                           workshop_personal_slot_{};
+    oasis::commons::ProductionCostVectorCommitment                  workshop_cprod_preview_{};
+    oasis::commons::PantryDetourState                               pantry_detour_state_{};
+    L6BakeryCycleState                                              bakery_state_{};
+    std::vector<L6BakeryBatchRecord>                                bakery_batches_{};
+    uint64_t                                                        multi_lens_hlc_ms_{1'728'750'000'000ULL};
+    uint64_t                                                        multi_lens_seq_{0ULL};
 };
 static_assert(alignof(SharedStackRuntime) == 8, "SharedStackRuntime must be 8-byte aligned.");
 

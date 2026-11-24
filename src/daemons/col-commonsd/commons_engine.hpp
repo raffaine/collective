@@ -30,6 +30,12 @@
 #include "../../../core/1_simulation/src/uhai/uhai_ring_buffer.hpp"
 #endif
 
+#if __has_include("../col-storaged/storaged_engine.hpp")
+#include "../col-storaged/storaged_engine.hpp"
+#else
+#include "storaged_engine.hpp"
+#endif
+
 namespace oasis::commons {
 
 // ============================================================================
@@ -1009,5 +1015,237 @@ private:
     std::vector<GreenfieldMontageRecord> montages_{};
     std::string last_error_{};
 };
+
+// ============================================================================
+// Sprint 26 Part B (EPIC-13 / SS-EP10-003):
+// Zero-Surveillance Pantry Detour Engine, Dual-Loop 85/15 Bakery Scheduler,
+// Workshop C_prod Stage 4 Read-Back & PersonalSlotIntent R_0 Creative Privacy
+// ============================================================================
+
+struct alignas(8) PantryDetourState {
+    uint64_t detour_started_hlc_ms{0ULL};
+    uint64_t detour_expiry_hlc_ms{0ULL};
+    bool detour_paused{false};
+    [[maybe_unused]] uint8_t pad_0_[7]{0U};
+};
+static_assert(alignof(PantryDetourState) == 8, "PantryDetourState must be 8-byte aligned.");
+
+inline void SetPantryDetourPaused(
+    PantryDetourState& state,
+    std::vector<daemons::storaged::AnonymousAppetiteLeaseV50>& leases,
+    bool pause,
+    uint64_t now_hlc_ms,
+    uint64_t detour_window_ms = 172'800'000ULL) noexcept {
+    state.detour_paused = pause;
+    if (pause) {
+        state.detour_started_hlc_ms = now_hlc_ms;
+        state.detour_expiry_hlc_ms = now_hlc_ms + detour_window_ms;
+    } else {
+        state.detour_started_hlc_ms = 0ULL;
+        state.detour_expiry_hlc_ms = 0ULL;
+    }
+    for (auto& lease : leases) {
+        lease.auto_throttled_by_detour = pause ? 1U : 0U;
+    }
+}
+
+inline size_t ReapAndSyncDetourState(
+    PantryDetourState& state,
+    daemons::storaged::StoragedEngine& storaged_engine,
+    uint64_t now_hlc_ms) {
+    const size_t reaped = storaged_engine.ReapExpiredAppetiteLeases(now_hlc_ms);
+    if (state.detour_paused && state.detour_expiry_hlc_ms > 0ULL &&
+        now_hlc_ms >= state.detour_expiry_hlc_ms) {
+        state.detour_paused = false;
+        state.detour_started_hlc_ms = 0ULL;
+        state.detour_expiry_hlc_ms = 0ULL;
+    }
+    return reaped;
+}
+
+inline constexpr uint32_t kBakeryStapleAllocationBp = 8500U;
+inline constexpr uint32_t kBakeryMontageAllocationBp = 1500U;
+inline constexpr int64_t  kBigelowMinHoldMs = 120'000LL;
+inline constexpr uint32_t kMontageClearanceThresholdBp = 8500U;
+inline constexpr uint32_t kMontageMaxSpoilageBp = 200U;
+
+struct alignas(8) DualLoopBakeryScheduleResult {
+    uint64_t hearth_cycle_cid_hash{0ULL};
+    int64_t  scheduled_core_temp_mk{kBigelowMinKillTempMk};
+    int64_t  pasteurization_hold_ms{kBigelowMinHoldMs};
+    uint32_t staple_allocation_bp{kBakeryStapleAllocationBp};
+    uint32_t montage_allocation_bp{kBakeryMontageAllocationBp};
+    uint32_t total_slots{20U};
+    uint32_t staple_slots{17U};
+    uint32_t montage_slots{3U};
+    uint32_t accepted_lease_count{0U};
+    uint32_t blocked_allergen_leases{0U};
+    bool     accepted{false};
+    bool     bigelow_f0_verified{false};
+    bool     bbs_allergen_disjoint_ok{true};
+    [[maybe_unused]] uint8_t pad_0_[1]{0U};
+    std::string rejection_reason{};
+};
+static_assert(alignof(DualLoopBakeryScheduleResult) == 8, "DualLoopBakeryScheduleResult must be 8-byte aligned.");
+
+[[nodiscard]] inline DualLoopBakeryScheduleResult ScheduleDualLoopBakeryCycle(
+    int64_t core_temp_mk,
+    int64_t pasteurization_hold_ms,
+    uint32_t batch_allergen_mask,
+    const std::vector<daemons::storaged::AnonymousAppetiteLeaseV50>& leases,
+    uint32_t total_slots = 20U) {
+    DualLoopBakeryScheduleResult out{};
+    out.staple_allocation_bp = kBakeryStapleAllocationBp;
+    out.montage_allocation_bp = kBakeryMontageAllocationBp;
+    out.total_slots = (total_slots == 0U) ? 20U : total_slots;
+    out.staple_slots = (out.total_slots * kBakeryStapleAllocationBp) / 10000U;
+    out.montage_slots = out.total_slots - out.staple_slots;
+    out.scheduled_core_temp_mk = core_temp_mk;
+    out.pasteurization_hold_ms = pasteurization_hold_ms;
+
+    if (core_temp_mk < kBigelowMinKillTempMk || pasteurization_hold_ms < kBigelowMinHoldMs) {
+        out.accepted = false;
+        out.bigelow_f0_verified = false;
+        out.rejection_reason = "BIGELOW_F0_LETHALITY_GATE_FAILED";
+        return out;
+    }
+
+    out.bigelow_f0_verified = true;
+    for (const auto& lease : leases) {
+        if ((lease.allergen_exclusion_mask & batch_allergen_mask) != 0U) {
+            ++out.blocked_allergen_leases;
+            continue;
+        }
+        ++out.accepted_lease_count;
+    }
+    out.bbs_allergen_disjoint_ok = (out.blocked_allergen_leases == 0U);
+    out.accepted = true;
+    out.hearth_cycle_cid_hash = HashBlueprintId64(
+        "bakery_cycle|" + std::to_string(core_temp_mk) + "|" +
+        std::to_string(pasteurization_hold_ms) + "|" +
+        std::to_string(out.accepted_lease_count));
+    return out;
+}
+
+struct alignas(8) MontageGraduationDecision {
+    uint32_t shelf_clearance_bp{0U};
+    uint32_t spoilage_bp{0U};
+    bool     bigelow_f0_verified{false};
+    bool     graduated_to_montage{false};
+    bool     retained_in_experimental_slot{false};
+    [[maybe_unused]] uint8_t pad_0_[5]{0U};
+    std::string reason{};
+};
+static_assert(alignof(MontageGraduationDecision) == 8, "MontageGraduationDecision must be 8-byte aligned.");
+
+[[nodiscard]] inline MontageGraduationDecision EvaluateMontageShelfClearance(
+    uint32_t shelf_clearance_bp,
+    uint32_t spoilage_bp,
+    bool bigelow_f0_verified) {
+    MontageGraduationDecision out{};
+    out.shelf_clearance_bp = shelf_clearance_bp;
+    out.spoilage_bp = spoilage_bp;
+    out.bigelow_f0_verified = bigelow_f0_verified;
+
+    if (!bigelow_f0_verified) {
+        out.graduated_to_montage = false;
+        out.retained_in_experimental_slot = false;
+        out.reason = "BIGELOW_F0_UNVERIFIED_SAFETY_BLOCK";
+        return out;
+    }
+    if (shelf_clearance_bp >= kMontageClearanceThresholdBp && spoilage_bp <= kMontageMaxSpoilageBp) {
+        out.graduated_to_montage = true;
+        out.retained_in_experimental_slot = false;
+        out.reason = "L2_SHELF_CLEARANCE_GRADUATED";
+        return out;
+    }
+    out.graduated_to_montage = false;
+    out.retained_in_experimental_slot = true;
+    out.reason = "BELOW_MONTAGE_GRADUATION_THRESHOLD";
+    return out;
+}
+
+struct alignas(8) ProductionCostVectorCommitment {
+    int64_t spindle_exergy_uj{0LL};
+    int64_t stock_mass_mg{0LL};
+    int64_t erc_overhead_uj{0LL};
+    int64_t machine_time_ms{0LL};
+    std::string asset_id{};
+    std::string canonical_json{};
+    std::string cprod_digest_cid{};
+};
+static_assert(alignof(ProductionCostVectorCommitment) == 8, "ProductionCostVectorCommitment must be 8-byte aligned.");
+
+[[nodiscard]] inline ProductionCostVectorCommitment ComputeTotalProductionCostVector(
+    std::string_view asset_id,
+    int64_t spindle_exergy_uj,
+    int64_t stock_mass_mg,
+    int64_t erc_overhead_uj,
+    int64_t machine_time_ms) {
+    ProductionCostVectorCommitment out{};
+    out.asset_id = std::string(asset_id);
+    out.spindle_exergy_uj = std::max<int64_t>(0LL, spindle_exergy_uj);
+    out.stock_mass_mg = std::max<int64_t>(0LL, stock_mass_mg);
+    out.erc_overhead_uj = std::max<int64_t>(0LL, erc_overhead_uj);
+    out.machine_time_ms = std::max<int64_t>(0LL, machine_time_ms);
+
+    std::ostringstream oss;
+    oss << "{\"asset_id\":\"" << out.asset_id << "\","
+        << "\"spindle_exergy_uj\":" << out.spindle_exergy_uj << ","
+        << "\"stock_mass_mg\":" << out.stock_mass_mg << ","
+        << "\"erc_overhead_uj\":" << out.erc_overhead_uj << ","
+        << "\"machine_time_ms\":" << out.machine_time_ms << "}";
+    out.canonical_json = oss.str();
+
+    crypto::Sha256 hasher;
+    static constexpr uint8_t DOMAIN_TAG[15] = {
+        'C', 'O', 'L', '-', 'C', 'P', 'R', 'O', 'D', '-', 'V', '5', '.', '0', '\0'
+    };
+    hasher.Update(DOMAIN_TAG, sizeof(DOMAIN_TAG));
+    RicardianTreaty::FeedLengthPrefixedField(hasher, out.asset_id);
+    RicardianTreaty::FeedLengthPrefixedField(hasher, out.canonical_json);
+    out.cprod_digest_cid = "cid:sha256:" + crypto::Sha256::DigestToHex(hasher.Final());
+    return out;
+}
+
+struct alignas(8) PersonalSlotReservationResult {
+    int64_t  spindle_budget_uj{0LL};
+    int64_t  wear_delta_bp{0LL};
+    uint64_t duration_ms{0ULL};
+    bool     accepted{false};
+    bool     zero_craft_telemetry{true};
+    bool     craft_object_stripped{false};
+    [[maybe_unused]] uint8_t pad_0_[5]{0U};
+    std::string claim_handle{};
+    std::string canonical_meter_json{};
+};
+static_assert(alignof(PersonalSlotReservationResult) == 8, "PersonalSlotReservationResult must be 8-byte aligned.");
+
+[[nodiscard]] inline PersonalSlotReservationResult AuthorizePersonalSlotIntent(
+    int64_t spindle_budget_uj,
+    int64_t wear_delta_bp,
+    uint64_t duration_ms,
+    std::string_view claim_handle,
+    std::string_view craft_object_label_ignored = "") {
+    PersonalSlotReservationResult out{};
+    out.craft_object_stripped = !craft_object_label_ignored.empty();
+    // Explicitly ignore craft_object_label_ignored: R_0 Creative Privacy forbids logging what is crafted.
+    out.spindle_budget_uj = std::max<int64_t>(0LL, spindle_budget_uj);
+    out.wear_delta_bp = std::clamp<int64_t>(wear_delta_bp, 0LL, 10'000LL);
+    out.duration_ms = (duration_ms == 0ULL) ? 3'600'000ULL : duration_ms;
+    out.claim_handle = claim_handle.empty() ? std::string("claim:r0:studio:blinded") : std::string(claim_handle);
+    out.zero_craft_telemetry = true;
+    out.accepted = (out.spindle_budget_uj > 0LL && out.duration_ms > 0ULL);
+
+    std::ostringstream oss;
+    oss << "{\"intent_type\":\"PersonalSlotIntent\","
+        << "\"zero_craft_telemetry\":true,"
+        << "\"claim_handle\":\"" << out.claim_handle << "\","
+        << "\"spindle_budget_uj\":" << out.spindle_budget_uj << ","
+        << "\"wear_delta_bp\":" << out.wear_delta_bp << ","
+        << "\"duration_ms\":" << out.duration_ms << "}";
+    out.canonical_meter_json = oss.str();
+    return out;
+}
 
 } // namespace oasis::commons

@@ -108,6 +108,17 @@ class TestAntiBleedContainment(unittest.TestCase):
         self.assertNotIn("claimant_did", self.gateway_text)
         self.assertNotIn("claimant_did", self.execd_text)
         self.assertNotIn("claimant_did", self.kms_text)
+        self.assertNotIn("claimant_did", self.storaged_text)
+        self.assertIn("static_assert(sizeof(AnonymousAppetiteLeaseV50) == 64", self.storaged_text)
+        self.assertIn("static_assert(sizeof(PantryPerishableBatchV50) == 128", self.storaged_text)
+        self.assertIn("static_assert(sizeof(WorkshopDurableToolTwinV50) == 128", self.storaged_text)
+        for p_name, p_text in (
+            ("storaged_engine.hpp", self.storaged_text),
+            ("kms_assimilation.hpp", self.kms_text),
+            ("commons_engine.hpp", self.commons_text),
+            ("shared_stack_runtime.hpp", (ROOT / "src/stack/shared_stack_runtime.hpp").read_text(encoding="utf-8")),
+        ):
+            self.assertNotIn("unordered_map", strip_cpp_comments(p_text), f"{p_name} must use std::map only (zero FP opcodes)")
 
         act_match = re.search(
             r"struct\s+alignas\(8\)\s+ActuatorCommand\s*\{(.*?)\};",

@@ -1327,8 +1327,33 @@ public:
                 action == "franchise_record_proof" ||
                 action == "franchise_publish_montage" ||
                 action == "franchise_offload_tier3" ||
+                action == "pantry_step_ttl" || action == "pantry_set_detour" ||
+                action == "pantry_issue_appetite_lease" || action == "pantry_consume_slot" ||
+                action == "workshop_record_usage" || action == "workshop_checkout_tool" ||
+                action == "workshop_book_personal_slot" || action == "workshop_preview_cprod" ||
+                action == "bakery_schedule_cycle" || action == "bakery_submit_montage_clearance" ||
+                action == "bakery_cast_recipe_vote" || action == "bakery_ingest_appetite_lease" ||
                 action == "reset_homestead_cluster" || action == "reset_solo_new_player_start" ||
                 action == "RESET_SOLO_NEW_PLAYER_START" || action == "reset");
+    }
+
+    static bool IsActionPermittedForLens(std::string_view action, std::string_view lens) noexcept {
+        if (lens.empty()) {
+            return true;
+        }
+        if (lens == "pantry") {
+            return action.rfind("pantry_", 0U) == 0U;
+        }
+        if (lens == "workshop") {
+            return action.rfind("workshop_", 0U) == 0U;
+        }
+        if (lens == "bakery") {
+            return action.rfind("bakery_", 0U) == 0U;
+        }
+        if (lens == "scenario-zero") {
+            return action.rfind("scenario_zero_", 0U) == 0U;
+        }
+        return false;
     }
 
     // Core synchronous request dispatcher
@@ -2187,6 +2212,7 @@ private:
             (void)RecordL6IntentSubmission(request.body);
             std::string uds_reply;
             (void)TryForwardIntentOverUds(request.body, uds_reply);
+            stack_runtime_.SetGatewayTransportMode(last_transport_mode_);
             const std::string out_json = stack_runtime_.DispatchJsonCommand(action, request.body);
             for (const auto& yp : stack_runtime_.TakeScenarioZeroPendingYields()) {
                 pending_yields_.push_back(yp);
@@ -2204,6 +2230,24 @@ private:
             return HttpResponse::Json(
                 200,
                 stack_runtime_.SerializeScenarioZeroLensJson(
+                    pending_yields_.size(), submitted_intents_.size()));
+        }
+        if (lens == "pantry") {
+            return HttpResponse::Json(
+                200,
+                stack_runtime_.SerializePantryLensJson(
+                    pending_yields_.size(), submitted_intents_.size()));
+        }
+        if (lens == "workshop") {
+            return HttpResponse::Json(
+                200,
+                stack_runtime_.SerializeWorkshopLensJson(
+                    pending_yields_.size(), submitted_intents_.size()));
+        }
+        if (lens == "bakery") {
+            return HttpResponse::Json(
+                200,
+                stack_runtime_.SerializeBakeryLensJson(
                     pending_yields_.size(), submitted_intents_.size()));
         }
         const char* domain = "sovereign_semantic_lens";
@@ -2580,6 +2624,28 @@ private:
             return HttpResponse::BadRequest("Empty or malformed JSON payload for intent");
         }
         std::string raw_payload = request.body;
+        const std::string action = oasis::stack::json_util::ExtractString(raw_payload, "action");
+        if (!action.empty() &&
+            (IsStackRuntimeCommandAction(action) || oasis::stack::json_util::HasKey(raw_payload, "payload"))) {
+            if (!IsActionPermittedForLens(action, lens)) {
+                return HttpResponse::Json(
+                    400,
+                    "{\n  \"ok\": false,\n  \"error\": \"LENS_ACTION_SCOPE_MISMATCH\",\n  \"lens\": \"" +
+                        oasis::stack::json_util::Escape(lens) + "\",\n  \"action\": \"" +
+                        oasis::stack::json_util::Escape(action) + "\"\n}\n");
+            }
+            (void)RecordL6IntentSubmission(raw_payload);
+            std::string uds_reply;
+            (void)TryForwardIntentOverUds(raw_payload, uds_reply);
+            stack_runtime_.SetGatewayTransportMode(last_transport_mode_);
+            const std::string out_json = stack_runtime_.DispatchJsonCommand(action, raw_payload);
+            for (const auto& yp : stack_runtime_.TakeScenarioZeroPendingYields()) {
+                pending_yields_.push_back(yp);
+            }
+            return HttpResponse::Json(
+                (out_json.find("\"ok\": false") != std::string::npos) ? 400 : 200,
+                out_json);
+        }
         const std::string cid = RecordL6IntentSubmission(raw_payload);
         std::string uds_reply;
         (void)TryForwardIntentOverUds(raw_payload, uds_reply);

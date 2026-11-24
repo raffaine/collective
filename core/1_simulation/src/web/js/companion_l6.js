@@ -308,6 +308,15 @@
               <div class="l6-section-label">📚 Sovereign Library Franchising &amp; Empirical Lineage Ranking (STORY-16.1)</div>
               <div id="l6-franchising-container"></div>
 
+              <div class="l6-section-label">🥗 Lens 1 · The Pantry (Arrhenius TTL &amp; Detour Leases)</div>
+              <div id="l6-pantry-lens-container"></div>
+
+              <div class="l6-section-label">🛠️ Lens 2 · The Workshop (Wear, R0 Privacy &amp; C_prod)</div>
+              <div id="l6-workshop-lens-container"></div>
+
+              <div class="l6-section-label">🍞 Lens 3 · The Bakery &amp; Hearth (85/15 &amp; N_s vs N_p)</div>
+              <div id="l6-bakery-lens-container"></div>
+
               <div class="l6-section-label">Lot 402 Personal Homestead Cluster (4 Sovereign Nodes · R0)</div>
               <div id="l6-cluster-nodes-container"></div>
 
@@ -488,6 +497,7 @@
       const submeta = document.getElementById('l6-node-submeta');
       this._renderForgeStudioSection(snapshot, isOnline);
       this._renderFranchisingSection(snapshot, isOnline);
+      this._renderMultiLensSection(snapshot, isOnline);
 
       if (!snapshot) {
         if (submeta) {
@@ -2364,6 +2374,352 @@
           await refreshFranchises();
         });
       }
+    },
+
+    _renderMultiLensSection(snapshot, isOnline) {
+      const client = window.OasisDaemonClient || null;
+      this._renderPantryLens(client && client.latestPantry, isOnline);
+      this._renderWorkshopLens(client && client.latestWorkshop, isOnline);
+      this._renderBakeryLens(client && client.latestBakery, isOnline);
+    },
+
+    _handleLensActionResponse(res, successMsg) {
+      if (!res || res.ok === false) {
+        const msg = (res && res.reason) ? `Blocked: ${res.reason}` : 'Action blocked by L5/L4 invariant.';
+        this.showToast(msg, true);
+        return false;
+      }
+      if (window.OasisAudio) window.OasisAudio.playClick();
+      if (successMsg) this.showToast(successMsg, false);
+      return true;
+    },
+
+    _renderPantryLens(pantry, isOnline) {
+      const container = document.getElementById('l6-pantry-lens-container');
+      if (!container || hasFocusedInputInside(container)) return;
+
+      const hash = JSON.stringify({ isOnline: Boolean(isOnline), pantry });
+      if (this._sectionHashes.pantry === hash) return;
+      this._sectionHashes.pantry = hash;
+
+      if (!pantry) {
+        container.innerHTML = `<div class="l6-card"><div class="l6-meta-row"><span class="l6-pill">Awaiting GET /api/l6/v1/pantry (${isOnline ? 'querying :8090' : 'daemons offline'})</span></div></div>`;
+        return;
+      }
+
+      const detourOn = Boolean(pantry.detour_mode_active);
+      const lots = Array.isArray(pantry.inventory_lots) ? pantry.inventory_lots : [];
+      const leases = Array.isArray(pantry.demand_leases) ? pantry.demand_leases : [];
+      const offers = Array.isArray(pantry.surplus_offers) ? pantry.surplus_offers : [];
+      const primaryItem = (lots[0] && lots[0].item_id) || 'item.pea_soup';
+
+      container.innerHTML = `
+        <div class="l6-card ${offers.length > 0 ? 'amber' : 'emerald'}">
+          <div class="l6-card-header">
+            <div>
+              <div class="l6-card-title">🥗 The Pantry · Perishable Biological Entropy</div>
+              <div style="font-family:var(--font-mono);font-size:8.6px;color:var(--text-muted);">
+                <code>${escapeHtml(pantry.lens_id || 'lens:pantry.perishable.v1')}</code> · Zero GPS · Zero Calendar Surveillance
+              </div>
+            </div>
+            <span class="l6-pill ${detourOn ? 'cyan' : 'emerald'}">${detourOn ? '🏔️ Detour Paused (Silent)' : '✅ Larder Active'}</span>
+          </div>
+
+          <div class="l6-meta-row">
+            <span class="l6-pill">📦 Lots: ${lots.length}</span>
+            <span class="l6-pill cyan">🎫 ZK Leases: ${leases.length}</span>
+            <span class="l6-pill ${offers.length > 0 ? 'amber' : ''}">🎁 R1 Surplus: ${offers.length}</span>
+          </div>
+
+          ${lots.map((lot) => {
+            const tempMk = Number(lot.storage_temp_mk ?? 277150);
+            const moistBp = Number(lot.moisture_content_bp ?? 0);
+            const hazBp = Number(lot.spoilage_hazard_bp ?? 0);
+            const remS = Number(lot.remaining_ttl_sim_s ?? 0);
+            const remHours = (remS / 3600).toFixed(1);
+            const isCuredDry = moistBp < 1400;
+            return `
+              <div class="l6-task-row" style="padding:5px 7px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+                  <strong style="font-family:var(--font-mono);font-size:9.2px;">${escapeHtml(lot.title || lot.item_id)} (×${lot.quantity_units ?? 0})</strong>
+                  <div style="display:flex;gap:4px;">
+                    ${isOnline ? `<button type="button" class="hud-btn" data-pantry-consume="${escapeHtml(lot.item_id)}">🍽️ Consume 1</button>` : ''}
+                  </div>
+                </div>
+                <div class="l6-meta-row" style="margin-top:4px;margin-bottom:0;">
+                  <span class="l6-pill cyan">⏳ TTL ${remHours}h (${remS}s)</span>
+                  <span class="l6-pill">🌡️ ${OasisQudtSiLocalizer.formatMilliKelvinToCelsius(tempMk, 1)} (${OasisQudtSiLocalizer.formatMilliKelvinToFahrenheit(tempMk, 1)})</span>
+                  <span class="l6-pill ${isCuredDry ? 'emerald' : ''}">💧 ${OasisQudtSiLocalizer.formatBpToPercent(moistBp, 1)}${isCuredDry ? ' Cured Dry' : ''}</span>
+                  <span class="l6-pill ${hazBp >= 5000 ? 'amber' : ''}">⚠️ Hazard ${OasisQudtSiLocalizer.formatBpToPercent(hazBp, 1)}</span>
+                  ${lot.detour_paused ? '<span class="l6-pill cyan">🏔️ Paused</span>' : ''}
+                  ${lot.surplus_lease_offered ? '<span class="l6-pill amber">🎁 Surplus Offered</span>' : ''}
+                </div>
+              </div>
+            `;
+          }).join('')}
+
+          ${leases.slice(0, 4).map((ls) => `
+            <div class="l6-meta-row" style="margin-top:4px;margin-bottom:2px;">
+              <span class="l6-pill cyan">🔐 ${escapeHtml(ls.need_id)} · ${escapeHtml(ls.tier)} · ${ls.requested_mass_mg ?? 0} mg · ${ls.zk_membership_verified ? 'ZK BBS+ Verified' : 'Pending'}</span>
+            </div>
+          `).join('')}
+
+          ${offers.slice(0, 3).map((of) => `
+            <div class="l6-meta-row" style="margin-top:4px;margin-bottom:2px;">
+              <span class="l6-pill amber">🎁 R1 Surplus Offer: ${escapeHtml(of.item_id)} ×${of.quantity_units ?? 0} (${of.ring_scope || 'R1_NEIGHBORS'})</span>
+            </div>
+          `).join('')}
+
+          ${isOnline ? `
+            <div class="l6-btn-row" style="margin-top:6px;">
+              <button type="button" class="hud-btn" id="l6-pantry-detour-btn">${detourOn ? '🏡 End Weekend Detour' : '🏔️ Toggle Weekend Detour'}</button>
+              <button type="button" class="hud-btn" id="l6-pantry-ttl-btn">⏱️ Step Arrhenius +6h</button>
+              <button type="button" class="hud-btn" id="l6-pantry-lease-btn">🔐 Issue ZK Appetite Lease</button>
+            </div>
+          ` : ''}
+        </div>
+      `;
+
+      const refreshPantry = () => this._renderPantryLens(window.OasisDaemonClient?.latestPantry, window.OasisDaemonClient?.isOnline);
+      container.querySelectorAll('[data-pantry-consume]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const itemId = btn.getAttribute('data-pantry-consume');
+          const res = await window.OasisDaemonClient.consumePantrySlot(itemId, 1);
+          this._handleLensActionResponse(res, `Consumed 1 unit of ${itemId}.`);
+          refreshPantry();
+        });
+      });
+
+      const detourBtn = document.getElementById('l6-pantry-detour-btn');
+      if (detourBtn) {
+        detourBtn.addEventListener('click', async () => {
+          const res = await window.OasisDaemonClient.setPantryDetour(!detourOn, 172800000);
+          this._handleLensActionResponse(res, !detourOn ? 'Weekend detour paused silently (zero calendar/GPS telemetry).' : 'Resumed domestic larder curve.');
+          refreshPantry();
+        });
+      }
+      const ttlBtn = document.getElementById('l6-pantry-ttl-btn');
+      if (ttlBtn) {
+        ttlBtn.addEventListener('click', async () => {
+          const res = await window.OasisDaemonClient.stepPantryTtl(21600000);
+          this._handleLensActionResponse(res, 'Stepped Pantry Arrhenius TTL +6h.');
+          refreshPantry();
+        });
+      }
+      const leaseBtn = document.getElementById('l6-pantry-lease-btn');
+      if (leaseBtn) {
+        leaseBtn.addEventListener('click', async () => {
+          const res = await window.OasisDaemonClient.issuePantryAppetiteLease({
+            need_id: primaryItem,
+            requested_mass_mg: 450000,
+            tier: 'AMBIENT_TASTE_AFFINITY',
+            ttl_ms: 43200000
+          });
+          this._handleLensActionResponse(res, 'Issued 12h zero-DID ZK AnonymousAppetiteLeaseV50.');
+          refreshPantry();
+        });
+      }
+    },
+
+    _renderWorkshopLens(workshop, isOnline) {
+      const container = document.getElementById('l6-workshop-lens-container');
+      if (!container || hasFocusedInputInside(container)) return;
+
+      const hash = JSON.stringify({ isOnline: Boolean(isOnline), workshop });
+      if (this._sectionHashes.workshop === hash) return;
+      this._sectionHashes.workshop = hash;
+
+      if (!workshop) {
+        container.innerHTML = `<div class="l6-card"><div class="l6-meta-row"><span class="l6-pill">Awaiting GET /api/l6/v1/workshop (${isOnline ? 'querying :8090' : 'daemons offline'})</span></div></div>`;
+        return;
+      }
+
+      const assets = Array.isArray(workshop.durable_assets) ? workshop.durable_assets : [];
+      const checkouts = Array.isArray(workshop.active_checkouts) ? workshop.active_checkouts : [];
+      const r0Slot = workshop.personal_r0_slot || {};
+      const cprod = workshop.c_prod_preview || {};
+      const primaryAssetId = (assets[0] && assets[0].asset_id) || 'tool.router_spindle_01';
+
+      container.innerHTML = `
+        <div class="l6-card cyan">
+          <div class="l6-card-header">
+            <div>
+              <div class="l6-card-title">🛠️ The Workshop · Durable Custody &amp; Zero Calendar Wear</div>
+              <div style="font-family:var(--font-mono);font-size:8.6px;color:var(--text-muted);">
+                <code>${escapeHtml(workshop.lens_id || 'lens:workshop.durable.v1')}</code> · <code>idle_days == 0 bp</code>
+              </div>
+            </div>
+            <span class="l6-pill emerald">🛡️ R0 Zero Craft Telemetry</span>
+          </div>
+
+          ${assets.map((a) => {
+            const wearBp = Number(a.wear_accum_bp ?? 0);
+            const driftBp = Number(a.calibration_drift_bp ?? 0);
+            const tier = String(a.fleet_tier || 'NATIVE_OPEN_SPEC');
+            const tierCls = tier === 'NATIVE_OPEN_SPEC' ? 'emerald' : (tier === 'RIGHT_TO_REPAIR_HYBRID' ? 'cyan' : 'amber');
+            const noiseCb = Number(a.acoustic_cb ?? 480);
+            const kerfMm = Number(a.spec_mm ?? 38);
+            return `
+              <div class="l6-task-row" style="padding:5px 7px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+                  <strong style="font-family:var(--font-mono);font-size:9.2px;">🔧 ${escapeHtml(a.title || a.asset_id)}</strong>
+                  <span class="l6-pill ${tierCls}">${escapeHtml(tier)}</span>
+                </div>
+                <div class="l6-meta-row" style="margin-top:4px;margin-bottom:0;">
+                  <span class="l6-pill ${wearBp >= 8500 ? 'amber' : 'emerald'}">Wear ${OasisQudtSiLocalizer.formatBpToPercent(wearBp, 1)}</span>
+                  <span class="l6-pill ${driftBp >= 500 ? 'amber' : ''}">Drift ${OasisQudtSiLocalizer.formatBpToPercent(driftBp, 2)}</span>
+                  <span class="l6-pill cyan">ERC/cyc ${OasisQudtSiLocalizer.formatExergyMj(a.erc_per_cycle_uj ?? 0)}</span>
+                  <span class="l6-pill">🔊 ${OasisQudtSiLocalizer.formatNoiseCentiBelToDba(noiseCb, 1)}</span>
+                  <span class="l6-pill">📏 ${OasisQudtSiLocalizer.formatMilliMetersToInches(kerfMm, 2)}</span>
+                  <span class="l6-pill">MTBF ${Math.round(Number(a.observed_mtbf_sec ?? 0) / 3600)}h</span>
+                  ${a.calibration_due ? '<span class="l6-pill amber">⚠️ Calibration Due</span>' : ''}
+                </div>
+              </div>
+            `;
+          }).join('')}
+
+          <div class="l6-task-row" style="margin-top:6px;">
+            <div style="font-family:var(--font-mono);font-size:9.1px;font-weight:700;">📋 Stage 4 Pre-Sign C_prod Vector &amp; R0 Personal Slot</div>
+            <div class="l6-meta-row" style="margin-top:4px;margin-bottom:0;">
+              <span class="l6-pill cyan">⚡ Spindle ${OasisQudtSiLocalizer.formatExergyMj(cprod.spindle_exergy_uj ?? 0)}</span>
+              <span class="l6-pill">🪨 Stock ${cprod.stock_mass_mg ?? 0} mg</span>
+              <span class="l6-pill">♻️ ERC ${OasisQudtSiLocalizer.formatExergyMj(cprod.erc_overhead_uj ?? 0)}</span>
+              <span class="l6-pill">⏱️ ${Math.round(Number(cprod.machine_time_ms ?? 0) / 1000)}s</span>
+              <span class="l6-pill ${r0Slot.session_active ? 'emerald' : ''}">🛡️ R0 Slot: ${r0Slot.session_active ? 'Active' : 'Ready'} (${OasisQudtSiLocalizer.formatExergyMj(r0Slot.spindle_budget_uj ?? 0)})</span>
+              <span class="l6-pill">🔑 Checkouts: ${checkouts.length}</span>
+            </div>
+          </div>
+
+          ${isOnline ? `
+            <div class="l6-btn-row" style="margin-top:6px;">
+              <button type="button" class="hud-btn" id="l6-ws-usage-btn">⚙️ Record Duty Cycle (+Wear)</button>
+              <button type="button" class="hud-btn" id="l6-ws-idle-btn">🗓️ Verify 30 Idle Days (0 Wear)</button>
+              <button type="button" class="hud-btn" id="l6-ws-checkout-btn">🔑 Checkout ClaimHandle</button>
+              <button type="button" class="hud-btn" id="l6-ws-r0-btn">🛡️ Book R0 Private Slot</button>
+              <button type="button" class="hud-btn" id="l6-ws-cprod-btn">📋 Preview C_prod</button>
+            </div>
+          ` : ''}
+        </div>
+      `;
+
+      const refreshWs = () => this._renderWorkshopLens(window.OasisDaemonClient?.latestWorkshop, window.OasisDaemonClient?.isOnline);
+      const bindWs = (id, fn, msg) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.addEventListener('click', async () => {
+          const res = await fn();
+          this._handleLensActionResponse(res, msg);
+          refreshWs();
+        });
+      };
+      bindWs('l6-ws-usage-btn', () => window.OasisDaemonClient.recordWorkshopUsage({
+        asset_id: primaryAssetId, spindle_exergy_uj: 500000000000, wear_delta_bp: 150, drift_delta_bp: 25
+      }), 'Recorded duty-cycle wear against WorkshopDurableToolTwinV50.');
+      bindWs('l6-ws-idle-btn', () => window.OasisDaemonClient.recordWorkshopUsage({
+        asset_id: primaryAssetId, spindle_exergy_uj: 0, wear_delta_bp: 0, idle_days: 30
+      }), 'Verified zero calendar decay across 30 idle days.');
+      bindWs('l6-ws-checkout-btn', () => window.OasisDaemonClient.checkoutWorkshopTool(primaryAssetId), 'Checked out tool via blinded ClaimHandle.');
+      bindWs('l6-ws-r0-btn', () => window.OasisDaemonClient.bookPersonalWorkshopSlot({
+        spindle_budget_uj: 1200000000000, slot_ttl_ms: 7200000
+      }), 'Booked R0 Private PersonalSlotIntent (zero craft-object telemetry).');
+      bindWs('l6-ws-cprod-btn', () => window.OasisDaemonClient.previewWorkshopCprod({
+        asset_id: primaryAssetId, stock_mass_mg: 2400000, machine_time_ms: 900000, spindle_exergy_uj: 1800000000000
+      }), 'Compiled Stage 4 C_prod production cost vector preview.');
+    },
+
+    _renderBakeryLens(bakery, isOnline) {
+      const container = document.getElementById('l6-bakery-lens-container');
+      if (!container || hasFocusedInputInside(container)) return;
+
+      const hash = JSON.stringify({ isOnline: Boolean(isOnline), bakery });
+      if (this._sectionHashes.bakery === hash) return;
+      this._sectionHashes.bakery = hash;
+
+      if (!bakery) {
+        container.innerHTML = `<div class="l6-card"><div class="l6-meta-row"><span class="l6-pill">Awaiting GET /api/l6/v1/bakery (${isOnline ? 'querying :8090' : 'daemons offline'})</span></div></div>`;
+        return;
+      }
+
+      const safety = bakery.thermal_safety || {};
+      const batches = Array.isArray(bakery.active_batches) ? bakery.active_batches : [];
+      const lastVote = bakery.last_vote || null;
+      const coreMk = Number(safety.core_temp_mk ?? 348150);
+      const minMk = Number(safety.bigelow_min_mk ?? 347150);
+      const montageBatch = batches.find((b) => b.track === 'MONTAGE_15') || batches[0] || {};
+      const targetBatchId = montageBatch.batch_id || 'batch-montage-01';
+
+      container.innerHTML = `
+        <div class="l6-card ${coreMk >= minMk && safety.bbs_allergen_disjoint_ok !== false ? 'emerald' : 'amber'}">
+          <div class="l6-card-header">
+            <div>
+              <div class="l6-card-title">🍞 The Bakery &amp; Hearth · Dual-Loop Commons</div>
+              <div style="font-family:var(--font-mono);font-size:8.6px;color:var(--text-muted);">
+                <code>${escapeHtml(bakery.lens_id || 'lens:hearth.craft.v1')}</code> · N_s Guild Governance vs N_p Zero-Weight Cohort
+              </div>
+            </div>
+            <span class="l6-pill cyan">Split ${OasisQudtSiLocalizer.formatBpToPercent(bakery.staple_allocation_bp ?? 8500, 0)} / ${OasisQudtSiLocalizer.formatBpToPercent(bakery.montage_allocation_bp ?? 1500, 0)}</span>
+          </div>
+
+          <div class="l6-meta-row">
+            <span class="l6-pill emerald">👥 N_s Guild: ${bakery.guild_member_count_ns ?? 1} (10000+R_i bp)</span>
+            <span class="l6-pill">🧺 N_p Cohort: ${bakery.consumer_cohort_np ?? 0} (0 bp Vote)</span>
+            <span class="l6-pill ${coreMk >= minMk ? 'emerald' : 'amber'}">🌡️ F_0 Core: ${OasisQudtSiLocalizer.formatMilliKelvinToCelsius(coreMk, 1)} (${OasisQudtSiLocalizer.formatMilliKelvinToFahrenheit(coreMk, 1)})</span>
+            <span class="l6-pill ${safety.bbs_allergen_disjoint_ok !== false ? 'emerald' : 'amber'}">${safety.bbs_allergen_disjoint_ok !== false ? '✅ BBS+ Allergen Latch OK' : '⚠️ Allergen Alert'}</span>
+          </div>
+
+          ${batches.map((b) => `
+            <div class="l6-task-row" style="padding:5px 7px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+                <strong style="font-family:var(--font-mono);font-size:9.2px;">🥖 <code>${escapeHtml(b.batch_id)}</code> (${escapeHtml(b.recipe_id || b.track)})</strong>
+                <span class="l6-pill ${b.track === 'MONTAGE_15' ? 'violet' : 'emerald'}">${escapeHtml(b.track)}${b.montage_graduated ? ' → STAPLE GRADUATED' : ''}</span>
+              </div>
+              <div class="l6-meta-row" style="margin-top:4px;margin-bottom:0;">
+                <span class="l6-pill cyan">🎫 Leases: ${b.anonymous_lease_count ?? 0}</span>
+                <span class="l6-pill ${Number(b.shelf_clearance_bp ?? 0) >= 8500 ? 'emerald' : ''}">📈 Clearance ${OasisQudtSiLocalizer.formatBpToPercent(b.shelf_clearance_bp ?? 0, 1)}</span>
+                <span class="l6-pill ${b.bigelow_verified ? 'emerald' : 'amber'}">${b.bigelow_verified ? '✅ Bigelow F_0 OK' : '⏳ Pending F_0'}</span>
+              </div>
+            </div>
+          `).join('')}
+
+          ${lastVote && lastVote.voter_role ? `
+            <div class="l6-meta-row" style="margin-top:4px;margin-bottom:0;">
+              <span class="l6-pill ${lastVote.accepted ? 'emerald' : 'amber'}">🗳️ Last Vote (${escapeHtml(lastVote.voter_role)}): ${lastVote.accepted ? 'Accepted' : 'Firewall Blocked'} · Weight ${lastVote.weight_bp ?? 0} bp</span>
+            </div>
+          ` : ''}
+
+          ${isOnline ? `
+            <div class="l6-btn-row" style="margin-top:6px;">
+              <button type="button" class="hud-btn" id="l6-bk-sched-btn">🔥 Bake F_0 Verified (76°C)</button>
+              <button type="button" class="hud-btn" id="l6-bk-montage-btn">🎓 Graduate Montage (90%)</button>
+              <button type="button" class="hud-btn" id="l6-bk-vote-ns-btn">🗳️ Cast N_s Guild Vote</button>
+              <button type="button" class="hud-btn" id="l6-bk-vote-np-btn">🛡️ Test N_p Block (0 bp)</button>
+            </div>
+          ` : ''}
+        </div>
+      `;
+
+      const refreshBk = () => this._renderBakeryLens(window.OasisDaemonClient?.latestBakery, window.OasisDaemonClient?.isOnline);
+      const bindBk = (id, fn, msg) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.addEventListener('click', async () => {
+          const res = await fn();
+          this._handleLensActionResponse(res, msg);
+          refreshBk();
+        });
+      };
+      bindBk('l6-bk-sched-btn', () => window.OasisDaemonClient.scheduleBakeryCycle({
+        core_temp_mk: 349150, pasteurization_hold_ms: 150000
+      }), 'Scheduled 85/15 Dual-Loop cycle with Bigelow F_0 compliance.');
+      bindBk('l6-bk-montage-btn', () => window.OasisDaemonClient.submitBakeryMontageClearance({
+        batch_id: targetBatchId, shelf_clearance_bp: 9000, spoilage_bp: 120, bigelow_f0_verified: true
+      }), `Promoted ${targetBatchId} via L2 shelf clearance graduation.`);
+      bindBk('l6-bk-vote-ns-btn', () => window.OasisDaemonClient.castBakeryRecipeVote({
+        member_id: 'steward:node04:baker', is_guild_member_ns: true, reputation_bp: 2500
+      }), 'Cast N_s guild vote (10,000 + R_i bp).');
+      bindBk('l6-bk-vote-np-btn', () => window.OasisDaemonClient.castBakeryRecipeVote({
+        member_id: 'cohort:external:consumer', is_guild_member_ns: false, reputation_bp: 5000
+      }), 'Unexpectedly accepted N_p vote.');
     }
   };
 

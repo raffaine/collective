@@ -792,6 +792,96 @@ else()
         )
         add_test(NAME TurnkeyBlueprintFranchisingTests COMMAND test_turnkey_blueprint_franchising)
     endif()
+
+    # Native Catch2 Pantry TTL & Detour Leases Tests (Sprint 26 Part B - Suite #28)
+    if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/tests/test_pantry_ttl_and_detour_leases.cpp")
+        add_executable(test_pantry_ttl_and_detour_leases tests/test_pantry_ttl_and_detour_leases.cpp)
+        target_include_directories(test_pantry_ttl_and_detour_leases PRIVATE
+            ${CMAKE_CURRENT_SOURCE_DIR}
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/stack
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-gatewayd
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-commonsd
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-storaged
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-kmsd
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-swarmd
+        )
+        target_compile_definitions(test_pantry_ttl_and_detour_leases PRIVATE OASIS_HAS_OPENSSL=1)
+        target_compile_options(test_pantry_ttl_and_detour_leases PRIVATE
+            -Wall
+            -Wextra
+            -Wpadded
+            -Werror
+        )
+        target_link_libraries(test_pantry_ttl_and_detour_leases PRIVATE
+            Catch2::Catch2WithMain
+            spdlog::spdlog
+            OpenSSL::SSL
+            OpenSSL::Crypto
+            $<$<PLATFORM_ID:Linux>:rt>
+        )
+        add_test(NAME PantryTtlAndDetourLeasesTests COMMAND test_pantry_ttl_and_detour_leases)
+    endif()
+
+    # Native Catch2 Workshop Durable Wear & Personal Slot Tests (Sprint 26 Part B - Suite #29)
+    if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/tests/test_workshop_wear_and_personal_slot.cpp")
+        add_executable(test_workshop_wear_and_personal_slot tests/test_workshop_wear_and_personal_slot.cpp)
+        target_include_directories(test_workshop_wear_and_personal_slot PRIVATE
+            ${CMAKE_CURRENT_SOURCE_DIR}
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/stack
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-gatewayd
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-commonsd
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-storaged
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-kmsd
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-swarmd
+        )
+        target_compile_definitions(test_workshop_wear_and_personal_slot PRIVATE OASIS_HAS_OPENSSL=1)
+        target_compile_options(test_workshop_wear_and_personal_slot PRIVATE
+            -Wall
+            -Wextra
+            -Wpadded
+            -Werror
+        )
+        target_link_libraries(test_workshop_wear_and_personal_slot PRIVATE
+            Catch2::Catch2WithMain
+            spdlog::spdlog
+            OpenSSL::SSL
+            OpenSSL::Crypto
+            $<$<PLATFORM_ID:Linux>:rt>
+        )
+        add_test(NAME WorkshopWearAndPersonalSlotTests COMMAND test_workshop_wear_and_personal_slot)
+    endif()
+
+    # Native Catch2 Dual-Loop Bakery & Montage Tests (Sprint 26 Part B - Suite #30)
+    if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/tests/test_dual_loop_bakery_montage.cpp")
+        add_executable(test_dual_loop_bakery_montage tests/test_dual_loop_bakery_montage.cpp)
+        target_include_directories(test_dual_loop_bakery_montage PRIVATE
+            ${CMAKE_CURRENT_SOURCE_DIR}
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/stack
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-gatewayd
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-commonsd
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-storaged
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-kmsd
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-swarmd
+        )
+        target_compile_definitions(test_dual_loop_bakery_montage PRIVATE OASIS_HAS_OPENSSL=1)
+        target_compile_options(test_dual_loop_bakery_montage PRIVATE
+            -Wall
+            -Wextra
+            -Wpadded
+            -Werror
+        )
+        target_link_libraries(test_dual_loop_bakery_montage PRIVATE
+            Catch2::Catch2WithMain
+            spdlog::spdlog
+            OpenSSL::SSL
+            OpenSSL::Crypto
+            $<$<PLATFORM_ID:Linux>:rt>
+        )
+        add_test(NAME DualLoopBakeryMontageTests COMMAND test_dual_loop_bakery_montage)
+    endif()
 endif()
 
 
