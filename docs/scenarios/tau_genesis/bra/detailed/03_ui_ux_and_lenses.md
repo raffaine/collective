@@ -93,3 +93,71 @@ Por ser a **porta de entrada humana n'O Coletivo**, as Lentes de Aplicação da 
 ## 4. Lente 3: Lente de Descomissionamento em 6 Portões com Prioridade Humana (`/l6/tau/decommission`)
 
 Verifica os **6 Portões Obrigatórios** antes de permitir a fusão celular (`CELLULAR_NODE_MERGER`) ou encerramento da varanda: (1) 100% dos moradores, vizinhos do Caminho 1 e hóspedes do Caminho 4 acolhidos em `did:peer:4z6MkZetaCourtyardHearth01`; (2) 100% das cadeiras de rodas, lousas `CAA` e equipamentos sensoriais travados sob título pessoal inviolável em $R_0$ e 60 cotas Shamir reancoradas; (3) canais `BCC` liquidados no Livro-Contábil com zero retomada plutocrática; (4) concessão de `9,6 kW` / `55 dBA` devolvida e garras CT-clamp removidas; (5) contas residuais de luz/água encerradas ($\text{R\$ } 0{,}00$) com prova criptográfica de inexistência de lista de associados na Camada 7; e (6) zeroização das chaves locais do `col-kmsd` em `< 100 ms`.
+
+---
+
+## 5. Lente 4: "Terceiro Olho" (*Third Eye*) — A Lente Pessoal $R_0$ de 5 Pilares & Fidelidade Epistêmica (`/l6/tau/third-eye`)
+
+### 5.1 Filosofia de Design & Paleta de Nomes Conviviais (Substituindo o Jargão Técnico *"LifeOS"*)
+Para abandonar o som tecnocrático de sistema operacional de *"LifeOS"*, esta lente de reflexão e guarda da própria vida $100\%$ local em $R_0$ (`r0:local_only`, `r0PersonalLifeModelPublicExposureCount == 0`) adota o título **"Terceiro Olho" (*Third Eye*)** — simbolizando percepção interior e honestidade epistêmica — enquanto permite que cada guardião escolha em seu grafo local $G_{\mathrm{dialect}}$ entre sugestões de nomes calorosos e não-corporativos:
+* ***Terceiro Olho (Third Eye)*** — visão interior capaz de distinguir a realidade material vivida de uma ilusão puramente virtual.
+* ***A Bússola Interior (The Inner Compass)*** — orientação autônoma alinhada ao norte escolhido pela própria pessoa, livre de relógios produtivistas externos.
+* ***As Cinco Lareiras (The Five Hearths)*** — o cuidado cotidiano com as cinco chamas da vida (corpo, mente, vínculos, sabedoria e autonomia material).
+* ***O Astrolábio Pessoal (Personal Astrolabe)*** — instrumento para mirar onde se está em relação à própria constelação de ambições e estilo de vida.
+* ***O Espelho Calmo (The Quiet Mirror)*** — reflete tanto o estado atual quanto há quanto tempo não se toca a base material de cada ativo.
+
+### 5.2 Os Quatro Pilares Arquiteturais do "Terceiro Olho": Uso Opcional, Ativos Governados pelos Domínios, Modelos como Filtros de Projeção & Soberania Real de Independência da Camada 7
+1. **Ferramenta de Síntese 100% Opcional (`thirdEyeUsageStrictlyOptional == true`):**
+   * **Ninguém jamais é obrigado a usar o Terceiro Olho.** Todas as informações subjacentes estão sempre disponíveis diretamente através das lentes nativas da Camada 6 de cada domínio (lente clínica do `Cenário Qui`, despensa/cozinha do `Cenário Gama`, caderno $R_0$ do `Cenário Capa`, lente de descanso do `Cenário Sigma`, etc.). O Terceiro Olho é simplesmente uma síntese opcional para quem deseja uma bússola de 5 indicadores no dia a dia.
+2. **Ativos Definidos & Governados pelos Cenários de Domínio (`domainScenarioManagedAssets == true`):**
+   * O Terceiro Olho não inventa métricas arbitrárias de autoajuda; os próprios cenários de domínio definem quais são os **Ativos (`PersonalStewardshipAssetV50`)**, em qual nível de decaimento operam (`TIER_0_INVARIANT_ANCHOR` a `TIER_3_METABOLIC_DAILY_ASSET`) e como a **Fidelidade Epistêmica da Aferição ($F_k(t)$)** cai sem reavaliação (em certos ativos estruturais, de vínculo ou de ofício a fidelidade quase não cai por longos períodos, enquanto marcadores metabólicos ou clínicos exigem base material mais recente):
+     * **1. Vitalidade (*Bem-Estar Físico*):** Conduzida pelo **`Cenário Qui`** (ativos clínicos e biomarcadores), **`Cenário Sigma`** (recuperação ergonômica e sono) e **`Cenário Gama`** (alimentação saudável e metabolismo).
+     * **2. Equilíbrio (*Bem-Estar Mental e Somático*):** Conduzido pelo **`Cenário Qui`** e **`Cenário Sigma`** (calma do sistema nervoso, imunidade ao burnout e co-regulação somática com animais companheiros), além do **`Cenário Lambda`** (catarse musical/artística), **`Cenário Eta`** (imersão florestal) e **`Cenário Psi`** (paz relacional).
+     * **3. Ressonância (*Bem-Estar Social e Afetivo*):** Conduzida pelo **`Cenário Ômicron`** (parentesco escolhido e núcleos de cuidado), **`Cenário Delta`** & **`Cenário Fi`** (laços intergeracionais com crianças e anciãos), **`Cenário Lambda`** (festas e rodas de música) e **`Cenário Psi`** (convivialidade sem atrito).
+     * **4. Iluminação / Florescimento (*Enlightening — Bem-Estar Intelectual, Criativo e Cultural*):** Conduzida pelo **`Cenário Iota`** (ciência aberta e Biblioteca de Alexandria), **`Cenário Capa`** (mestria polímata `BKT` privada em $R_0$) e **`Cenário Lambda`** / **`Cenário Ni`** (criação cultural e indumentária).
+     * **5. Soberania (*Interdependência Material e Planetária Real vs. a Ilusão da Soberania Financeira*, `trueSovereigntyMeasuresLayer7Independence == true`):** Conduzida pelo **`Cenário Tau`** (piso $B_{\mathrm{baseline}}$, permanência assistiva em $R_0$ e reserva transitória Passe-Livre), **`Cenário Zeta`** & **`Cenário Ksi`** (moradia desmercantilizada), **`Cenário Alfa`**, **`Cenário Teta`** & **`Cenário Mi`** (ferramentas e circularidade material), **`Cenário Eta`** & **`Cenário Ípsilon`** (harmonia ecológica viva com o planeta) e **`Cenário Ômega`** (independência da Camada 7: $10.000 - D_t$).
+3. **Modelos como Simples Filtros Somente-Leitura de Projeção (`PersonalLifestyleAmbitionModelV50`, `modelIsReadOnlyProjectionFilter == true`, `normativeProductivityTyrannyBanned == true`):**
+   * Um **Modelo (`FivePillarPersonalStewardshipModelV50`)** jamais altera a realidade subjacente dos Ativos; ele apenas lê o estado desses Ativos e aplica um filtro personalizado (ex.: *Minimalista Contemplativo & Artesão Polímata*, *Provedor Familiar Híbrido*, *Temporada de Cura e Restauração*) para projetar os 5 indicadores que guiam o dia a dia.
+4. **A Verdadeira Soberania Reflete a Independência da Camada 7 & a Vida Coletiva com Humanos e o Planeta (`trueSovereigntyMeasuresLayer7Independence == true`):**
+   * Na mentalidade legada da Camada 7, "soberania material" é confundida com riqueza financeira — mas **a soberania financeira é uma ilusão que nos conduz ao caminho errado**. No Terceiro Olho, a **Soberania** mede **quão independente da Camada 7 você é ($10.000 - D_t$)**, pois a verdadeira soberania e a verdadeira liberdade residem na experiência de vida coletiva com outros humanos e com o planeta. A reserva fiduciária pessoal em $R_0$ (`R0PersonalFiatVaultAndStatutoryComplianceIntent`) aparece apenas como uma ponte transitória cujo peso diminui à medida que a soberania coletiva e ecológica se aproxima de $10.000\,\mathrm{bp}$.
+5. **Dinâmica do Vetor Duplo dos Ativos (`PersonalStewardshipAssetV50`: $\vec{A}_k(t) = \langle S_k(t), F_k(t) \rangle$) & Eventos Planejados/Não-Planejados (`ThirdEyePersonalStewardshipManifestIntent`, `PersonalStewardshipEventIntent`):**
+   * **Estado $S_k(t)$ (`assetStateScoreBp`):** Decai segundo o nível governado pelo domínio (`TIER_0` invariante a `TIER_3` metabólico diário) e é atualizado por **Eventos Planejados de Atuação (`PLANNED_ACTUATION_EVENT`)** ou **Eventos / Choques Não-Planejados (`UNPLANNED_LIFE_SHOCK_EVENT`)**.
+   * **Fidelidade Epistêmica da Aferição $F_k(t)$ (`assetFidelityScoreBp`):** Acompanha `lastMaterialGroundingElapsedMs` conforme a curva do domínio (mudando para uma **névoa pontilhada de "Miragem Virtual" `[NÉVOA!]`** quando um ativo que exige aferição material ficou puramente virtual).
+
+```
++-----------------------------------------------------------------------------------+
+| [COLETIVO L6 — R0 PRIVADO & OPCIONAL] "TERCEIRO OLHO" (A BÚSSOLA INTERIOR)  [v3.3]|
+| Filtro Somente-Leitura: [Minimalista Contemplativo & Artesão] | Exposição: 0      |
++-----------------------------------------------------------------------------------+
+| BÚSSOLA DOS 5 PILARES (Projetada dos Ativos dos Domínios — Uso 100% Opcional):    |
+|  1. VITALIDADE (Qui/Sigma/Gama)      [==================--] 91,0% | Fidel: 97,5%[M]|
+|  2. EQUILÍBRIO (Qui/Sigma/Lambda)    [=================== ] 94,5% | Fidel: 96,0%[M]|
+|  3. RESSONÂNCIA (Ômicron/Delta/Fi)   [=================---] 88,0% | Fidel: 95,0%[M]|
+|  4. ILUMINAÇÃO (Iota/Capa/Lambda)    [=================== ] 96,0% | Fidel: 99,0%[M]|
+|  5. SOBERANIA (Ômega/Zeta/Eta/Tau)   [=================== ] 98,0% | Fidel: 94,0%[M]|
+|     (Soberania Real = 96,5% Independência da L7 [10.000 - D_t] pela vida coletiva |
+|      com humanos e o planeta; Reserva Passe-Livre R0 tratada como ponte menor)    |
++-----------------------------------------------------------------------------------+
+| ATIVOS GOVERNADOS PELOS DOMÍNIOS — VETOR DUPLO: ESTADO S_k(t) vs. FIDELIDADE F_k  |
+|  +-----------------------------------+--------+---------+----------+------------+ |
+|  | Ativo Governado pelo Domínio      | Nível  | Estado S| Fidel. F | Base Mater.| |
+|  |-----------------------------------+--------+---------+----------+------------| |
+|  | Vida Coletiva & Planeta (Ômega/Et)| TIER_0 |  98,50% | 100,00%  | Invariante | |
+|  | Vigor & Nutrição (Gama/Sigma)     | TIER_3 |  91,00% |  97,50%  | Há 4h  [M] | |
+|  | Co-Regulação c/ Cão (Sigma/Lambda)| TIER_3 |  96,00% |  99,00%  | Há 2h  [M] | |
+|  | Marcenaria CNC & Luthieria (Capa) | TIER_2 |  95,00% |  99,00%  | Queda Lenta| |
+|  | Exame de Sangue & Pressão (Qui)   | TIER_1 |  89,00% |  38,00%  | 7m [NÉVOA!]| |
+|  | Ponte Transitória Passe-Livre(Tau)| TIER_1 |  94,00% |  64,00%  | 28d    [~] | |
+|  +-----------------------------------+--------+---------+----------+------------+ |
+|  [NÉVOA!] Aviso de Honestidade Epistêmica: O Estado de "Exame de Sangue & Pressão"|
+|           no Cenário Qui (89%) é uma PROJEÇÃO VIRTUAL (Fidelidade 38%). Toque para|
+|           abrir a lente nativa do Cenário Qui se desejar reancorar na matéria.    |
++-----------------------------------------------------------------------------------+
+| EVENTOS DE VIDA RECENTES & PLANEJADOS (PersonalStewardshipEventIntent):           |
+|  • [PLANNED_ACTUATION_EVENT] Corrida na Trilha & Café da Manhã Gama (+450 bp Vit) |
+|  • [UNPLANNED_LIFE_SHOCK_EVENT] Queda Leve de Bicicleta (-300 bp Vitalidade;      |
+|    apoio opcional de 1 toque do Cenário Qui/Sigma disponível se desejar)          |
++-----------------------------------------------------------------------------------+
+|   [ Abrir Lentes Nativas dos Domínios (Qui/Gama/Capa) ]  [ Trocar Filtro Modelo ] |
++-----------------------------------------------------------------------------------+
+```

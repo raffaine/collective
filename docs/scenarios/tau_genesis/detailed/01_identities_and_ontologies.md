@@ -20,6 +20,7 @@ Scenario Tau strictly separates **the unconditional right to human survival and 
 | **4. Pathway 4 — Zero-Device / Crisis Sanctuary Guest (`R0_GUEST`)** | **Purely Physical Brass Door Key & Unnumbered Passive NFC Tiffin Fob** (`urn:collective:r0:guest:ephemeral`) | Unconditional $B_{\mathrm{baseline}} = 10{,}000\,\mathrm{bp}$ (warm suite, hot meals, bathhouse, clinical care) | **Zero DID, zero biometrics, zero name intake, and zero screen required.** Dispensed in $< 500\,\mathrm{ms}$ at the welcoming vestibule. When the guest departs or transitions to Pathway 2, the ephemeral slot counter resets with zero historical trail. |
 | **5. Domesticated Non-Human Companion Kin (`NonHumanCompanionGenesisAndDignityIntent`)** | Household $R_0/R_1$ Sentient Kinship Bond + Optional Passive Collar Tag (Zero GPS Surveillance) + `Scenario Omicron` Backup Guardian Link | Unconditional $B_{\mathrm{baseline}} = 10{,}000\,\mathrm{bp}$ species-appropriate nutrition (`Scenario Gamma`), veterinary care (`Scenario Chi`), and courtyard/suite co-residency (`companionAnimalSeveranceOrPetRentBanned == true`) | Recognized as sentient $R_0/R_1$ kin, never chattel property (`nonHumanCompanionSentientKinshipStandingVerified == true`). Co-onboarded across all 4 pathways (including Pathway 4 `R0_GUEST` crisis suites) and bridged with `Scenario Sigma` for wordless somatic co-regulation and rotational care relief. |
 | **6. Steward's Sovereign $R_0$ Private Fiat Fund, Non-Custodial Wealth-Management Tool & Statutory License Vault (`R0PersonalFiatVaultAndStatutoryComplianceIntent` / `R0StatutoryLicenseAndUnionVaultV50`)** | Strictly Local $R_0$ Encrypted Personal Enclave (`r0:local_only`, `r0PersonalFiatCustodyByCollectiveForbidden == true`) + Zero-Knowledge Selective-Disclosure `StatutoryLicenseAndUnionComplianceProof` (`Scenario Kappa`/`Epsilon`) | $100\%$ personal steward ownership & zero Collective custodial liability (`collectiveFiduciaryLiabilityZero == true`) + unmonitored **Layer 7 "Free-Pass" Mobility Buffer** (`layer7FreePassPersonalBufferEnabled == true`, `indenturedServitudeAndFinancialLockInBanned == true`) | Operates purely as local personal wealth-management software executing the steward's own governance rules for statutory minimum-wage/union payroll intake (`statutoryMinimumWageAndUnionFloorCompliant == true`), tax/social-security withholdings, and voluntary $\Phi_t$ cost-sharing, while keeping civil licenses (`CREA`, `CAU`, `CRM`, `COREN`, `OAB`, `NR-10`/`NR-12`/`NR-35`, PE/RN, union cards) strictly in $R_0$ (`r0CivilLicensePublicGraphExposureCount == 0`). |
+| **7. "Third Eye" Optional 5-Pillar $R_0$ Life-Stewardship Projection Lens (`ThirdEyePersonalStewardshipManifestIntent` / `FivePillarPersonalStewardshipModelV50` / `PersonalStewardshipAssetV50`)** | Strictly Optional & Local $R_0$ Read-Only Filter (`r0:local_only`, `thirdEyeUsageStrictlyOptional == true`, `modelIsReadOnlyProjectionFilter == true`, `r0PersonalLifeModelPublicExposureCount == 0`) over Domain-Managed Assets (`domainScenarioManagedAssets == true`) | Self-chosen **Lifestyle & Ambition Model (`PersonalLifestyleAmbitionModelV50`)** projecting **Vitality** (`Chi`/`Sigma`/`Gamma`), **Equilibrium** (`Chi`/`Sigma`/`Lambda`/`Eta`), **Resonance** (`Omicron`/`Delta`/`Phi`/`Lambda`/`Psi`), **Enlightening** (`Iota`/`Kappa`/`Lambda`/`Nu`), and **Sovereignty** (`Tau`/`Zeta`/`Alpha`/`Eta`/`Omega`) | No one is required to use Third Eye (all data is always accessible in native domain lenses). Domain scenarios govern Asset tiers (`TIER_0`–`TIER_3`), Dual-Vector State/Fidelity curves (`assetStateScoreBp`, `assetFidelityScoreBp`), and events (`PersonalStewardshipEventIntent`), while **Sovereignty** measures real Layer 7 independence ($10{,}000 - D_t$) and collective living with humans and the planet rather than the illusion of financial wealth (`trueSovereigntyMeasuresLayer7Independence == true`). |
 
 ---
 
@@ -75,6 +76,11 @@ stateDiagram-v2
     "GenesisOnboardingIntent": "tau:GenesisOnboardingIntent",
     "R0PersonalFiatVaultAndStatutoryComplianceIntent": "tau:R0PersonalFiatVaultAndStatutoryComplianceIntent",
     "R0StatutoryLicenseAndUnionVaultV50": "tau:R0StatutoryLicenseAndUnionVaultV50",
+    "ThirdEyePersonalStewardshipManifestIntent": "tau:ThirdEyePersonalStewardshipManifestIntent",
+    "FivePillarPersonalStewardshipModelV50": "tau:FivePillarPersonalStewardshipModelV50",
+    "PersonalLifestyleAmbitionModelV50": "tau:PersonalLifestyleAmbitionModelV50",
+    "PersonalStewardshipAssetV50": "tau:PersonalStewardshipAssetV50",
+    "PersonalStewardshipEventIntent": "tau:PersonalStewardshipEventIntent",
     "AccessibilityAndSensoryManifest": "a11y:AccessibilityAndSensoryManifest",
     "TauNodeEvolutionIntent": "tau:TauNodeEvolutionIntent",
     "TauNodeDecommissionIntent": "tau:TauNodeDecommissionIntent",
@@ -113,7 +119,24 @@ stateDiagram-v2
     "collectiveFiduciaryLiabilityZero": { "@id": "tau:collectiveFiduciaryLiabilityZero", "@type": "xsd:boolean" },
     "layer7FreePassPersonalBufferEnabled": { "@id": "tau:layer7FreePassPersonalBufferEnabled", "@type": "xsd:boolean" },
     "indenturedServitudeAndFinancialLockInBanned": { "@id": "tau:indenturedServitudeAndFinancialLockInBanned", "@type": "xsd:boolean" },
-    "r0CivilLicensePublicGraphExposureCount": { "@id": "tau:r0CivilLicensePublicGraphExposureCount", "@type": "xsd:long" }
+    "r0CivilLicensePublicGraphExposureCount": { "@id": "tau:r0CivilLicensePublicGraphExposureCount", "@type": "xsd:long" },
+    "r0PersonalLifeModelPublicExposureCount": { "@id": "tau:r0PersonalLifeModelPublicExposureCount", "@type": "xsd:long" },
+    "thirdEyeUsageStrictlyOptional": { "@id": "tau:thirdEyeUsageStrictlyOptional", "@type": "xsd:boolean" },
+    "domainScenarioManagedAssets": { "@id": "tau:domainScenarioManagedAssets", "@type": "xsd:boolean" },
+    "modelIsReadOnlyProjectionFilter": { "@id": "tau:modelIsReadOnlyProjectionFilter", "@type": "xsd:boolean" },
+    "trueSovereigntyMeasuresLayer7Independence": { "@id": "tau:trueSovereigntyMeasuresLayer7Independence", "@type": "xsd:boolean" },
+    "normativeProductivityTyrannyBanned": { "@id": "tau:normativeProductivityTyrannyBanned", "@type": "xsd:boolean" },
+    "lifestyleAmbitionArchetype": { "@id": "tau:lifestyleAmbitionArchetype", "@type": "xsd:string" },
+    "pillarVitalityHealthBp": { "@id": "tau:pillarVitalityHealthBp", "@type": "xsd:long" },
+    "pillarEquilibriumHealthBp": { "@id": "tau:pillarEquilibriumHealthBp", "@type": "xsd:long" },
+    "pillarResonanceHealthBp": { "@id": "tau:pillarResonanceHealthBp", "@type": "xsd:long" },
+    "pillarEnlighteningHealthBp": { "@id": "tau:pillarEnlighteningHealthBp", "@type": "xsd:long" },
+    "pillarSovereigntyHealthBp": { "@id": "tau:pillarSovereigntyHealthBp", "@type": "xsd:long" },
+    "assetDecayTier": { "@id": "tau:assetDecayTier", "@type": "xsd:string" },
+    "assetStateScoreBp": { "@id": "tau:assetStateScoreBp", "@type": "xsd:long" },
+    "assetFidelityScoreBp": { "@id": "tau:assetFidelityScoreBp", "@type": "xsd:long" },
+    "lastMaterialGroundingElapsedMs": { "@id": "tau:lastMaterialGroundingElapsedMs", "@type": "xsd:long" },
+    "eventClassification": { "@id": "tau:eventClassification", "@type": "xsd:string" }
   }
 }
 ```
@@ -230,6 +253,66 @@ stateDiagram-v2
           "sh:path": "tau:zeroOutboundMemberRosterVerified",
           "sh:hasValue": true,
           "sh:message": "Gate 5 Invariant: col-adversaryd must verify zero member rosters ever existed or crossed l6_l7.sock."
+        }
+      ]
+    },
+    {
+      "@id": "tau:ThirdEyePersonalStewardshipManifestIntentShape",
+      "@type": "sh:NodeShape",
+      "sh:targetClass": "tau:ThirdEyePersonalStewardshipManifestIntent",
+      "sh:property": [
+        {
+          "sh:path": "tau:r0PersonalLifeModelPublicExposureCount",
+          "sh:hasValue": 0,
+          "sh:message": "Third Eye R0 Privacy Invariant: A steward's 5-Pillar life model, assets, and events exist strictly in R0 with 0 public graph exposure."
+        },
+        {
+          "sh:path": "tau:thirdEyeUsageStrictlyOptional",
+          "sh:hasValue": true,
+          "sh:message": "Optional Synthesis Invariant: No steward is ever required to use Third Eye; all domain information remains directly accessible in its native Layer 6 lenses."
+        },
+        {
+          "sh:path": "tau:domainScenarioManagedAssets",
+          "sh:hasValue": true,
+          "sh:message": "Domain-Managed Asset Invariant: Assets, their decay tiers, and their measurement fidelity curves are governed by their native scenarios (Chi, Sigma, Gamma, Lambda, Iota, Kappa, Omicron, Zeta, Omega)."
+        },
+        {
+          "sh:path": "tau:modelIsReadOnlyProjectionFilter",
+          "sh:hasValue": true,
+          "sh:message": "Read-Only Model Projection Invariant: Lifestyle Models read domain Asset states and project a 5-indicator compass without mutating underlying domain truth."
+        },
+        {
+          "sh:path": "tau:trueSovereigntyMeasuresLayer7Independence",
+          "sh:hasValue": true,
+          "sh:message": "True Sovereignty Invariant: Sovereignty measures independence from Layer 7 and rootedness in collective human and planetary living, rejecting the illusion of financial sovereignty."
+        },
+        {
+          "sh:path": "tau:normativeProductivityTyrannyBanned",
+          "sh:hasValue": true,
+          "sh:message": "Subjective Lifestyle Model Invariant: Pillar health is evaluated strictly through the steward's chosen Lifestyle & Ambition Model (never imposing capitalist growth imperatives on minimalist lifestyles)."
+        },
+        {
+          "sh:path": "tau:assetDecayTier",
+          "sh:in": [ "TIER_0_INVARIANT_ANCHOR", "TIER_1_SLOW_STRUCTURAL_ASSET", "TIER_2_RHYTHMIC_PRACTICE_ASSET", "TIER_3_METABOLIC_DAILY_ASSET" ],
+          "sh:minCount": 1
+        },
+        {
+          "sh:path": "tau:assetStateScoreBp",
+          "sh:datatype": "xsd:long",
+          "sh:minInclusive": 0,
+          "sh:maxInclusive": 10000,
+          "sh:message": "Dual-Vector Component 1 (Asset State S_k(t)) must be a 64-bit integer in [0, 10,000 bp]."
+        },
+        {
+          "sh:path": "tau:assetFidelityScoreBp",
+          "sh:datatype": "xsd:long",
+          "sh:minInclusive": 0,
+          "sh:maxInclusive": 10000,
+          "sh:message": "Dual-Vector Component 2 (Epistemic Measurement Fidelity F_k(t)) must be a 64-bit integer in [0, 10,000 bp] reflecting material grounding recency."
+        },
+        {
+          "sh:path": "tau:eventClassification",
+          "sh:in": [ "PLANNED_ACTUATION_EVENT", "UNPLANNED_LIFE_SHOCK_EVENT" ]
         }
       ]
     }

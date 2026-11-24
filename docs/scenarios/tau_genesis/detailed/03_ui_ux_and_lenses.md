@@ -123,3 +123,71 @@ Visualizes the 10,000-tick **Oasis (`Layer 1b`, `0x01`)** canary rehearsal when 
 |   [ Co-Sign Clean Hearth Merger & Zeroize Local KMS Keys (<100 ms) ]              |
 +-----------------------------------------------------------------------------------+
 ```
+
+---
+
+## 5. Lens 4: "Third Eye" — The 5-Pillar $R_0$ Personal Life-Stewardship & Epistemic Fidelity Lens (`/l6/tau/third-eye`)
+
+### 5.1 Design Philosophy & Convivial Naming Palette (Replacing Technocratic *"LifeOS"*)
+To strip away the cold, operating-system sound of *"LifeOS"*, this $100\%$ $R_0$-local personal reflection and life-stewardship lens (`r0:local_only`, `r0PersonalLifeModelPublicExposureCount == 0`) uses the working title **"Third Eye"** (*O Terceiro Olho*)—representing inward clarity and epistemic honesty—while allowing the steward to choose from a palette of warm, non-corporate alternative lens titles in their local $G_{\mathrm{dialect}}$ profile:
+* ***Third Eye*** (*O Terceiro Olho*) — inward perception that distinguishes lived material truth from virtual illusion.
+* ***The Inner Compass*** (*A Bússola Interior*) — self-directed orientation aligned with one's own north star rather than external productivity clocks.
+* ***The Five Hearths*** (*As Cinco Lareiras*) — tending the five flames of one's life (body, mind, bond, wisdom, and material shelter) at one's own seasonal rhythm.
+* ***Personal Astrolabe*** (*O Astrolábio Pessoal*) — an instrument for sighting where one stands relative to one's chosen lifestyle constellation.
+* ***The Quiet Mirror*** (*O Espelho Calmo*) — reflects both current state and how long it has been since one actually touched material reality.
+
+### 5.2 Four Architectural Pillars of "Third Eye": Optionality, Domain-Managed Assets, Read-Only Projection Models & True Layer 7 Independence Sovereignty
+1. **100% Optional Synthesis Tool (`thirdEyeUsageStrictlyOptional == true`):**
+   * **No one is ever required to use Third Eye.** All underlying domain information is always directly available through its native Layer 6 lenses (`Scenario Chi` clinical lens, `Scenario Gamma` hearth/pantry lens, `Scenario Kappa` $R_0$ workbook, `Scenario Sigma` rest lens, etc.). Third Eye is simply an optional high-level personal dashboard for stewards who want a unified 5-indicator compass to guide their day-to-day.
+2. **Assets Are Defined & Managed by Their Native Domain Scenarios (`domainScenarioManagedAssets == true`):**
+   * Third Eye does not invent isolated self-help metrics; each domain scenario defines what the **Assets (`PersonalStewardshipAssetV50`)** are, what decay tier they operate in (`TIER_0_INVARIANT_ANCHOR` to `TIER_3_METABOLIC_DAILY_ASSET`), and how fast or slowly their **Epistemic Measurement Fidelity ($F_k(t)$)** drops without reassessment (in some structural, kinship, or craft cases, fidelity barely drops over long periods, whereas acute metabolic or clinical markers require fresher grounding):
+     * **Vitality (*Physical Well-Being*):** Driven by **`Scenario Chi`** (clinical/biomarker assets), **`Scenario Sigma`** (ergonomic recovery & sleep), and **`Scenario Gamma`** (nourishment & metabolic intake).
+     * **Equilibrium (*Mental & Somatic Well-Being*):** Driven by **`Scenario Chi`** and **`Scenario Sigma`** (nervous-system calm, burnout immunity, companion-animal somatic co-regulation), plus **`Scenario Lambda`** (musical/artistic catharsis), **`Scenario Eta`** (forest immersion), and **`Scenario Psi`** (relational peace).
+     * **Resonance (*Social & Relational Well-Being*):** Driven by **`Scenario Omicron`** (chosen kinship & care pods), **`Scenario Delta`** & **`Scenario Phi`** (intergenerational youth/elder bonds), **`Scenario Lambda`** (feasts & jam circles), and **`Scenario Psi`** (convivial harmony).
+     * **Enlightening (*Intellectual, Creative & Cultural Well-Being*):** Driven by **`Scenario Iota`** (Alexandria epistemic inquiry), **`Scenario Kappa`** ($R_0$-private `BKT` polymathic craft mastery), and **`Scenario Lambda`** / **`Scenario Nu`** (cultural & sartorial creation).
+     * **Sovereignty (*True Material & Planetary Interdependence vs. the Illusion of Financial Sovereignty*, `trueSovereigntyMeasuresLayer7Independence == true`):** Driven by **`Scenario Tau`** ($B_{\mathrm{baseline}}$ guarantee, $R_0$ assistive permanence, and transitional $R_0$ Free-Pass buffer), **`Scenario Zeta`** & **`Scenario Xi`** (decommodified shelter), **`Scenario Alpha`**, **`Scenario Theta`** & **`Scenario Mu`** (tools & circular materiality), **`Scenario Eta`** & **`Scenario Upsilon`** (living ecological harmony with the planet), and **`Scenario Omega`** (Layer 7 independence $10{,}000 - D_t$).
+3. **Models Are Purely Read-Only Projection Filters (`FivePillarPersonalStewardshipModelV50`, `PersonalLifestyleAmbitionModelV50`, `modelIsReadOnlyProjectionFilter == true`, `normativeProductivityTyrannyBanned == true`):**
+   * A **Model** never mutates the underlying domain Assets; it is a simple **read-only filter on the underlying reality** that projects the state of those Assets into 5 day-to-day indicators according to the person's chosen lifestyle (e.g., *Minimalist Contemplative & Artisan*, *Hybrid Family Provider*, *Restorative Healing Season*).
+4. **Sovereignty Reflects Independence from Layer 7 & Collective Planetary Living (`trueSovereigntyMeasuresLayer7Independence == true`):**
+   * In a pure Layer 7 mindset, "material sovereignty" is equated with financial accumulation—yet **financial sovereignty is an illusion leading humanity down the wrong path**. In Third Eye, **Sovereignty** measures **how independent of Layer 7 you are ($10{,}000 - D_t$)** because real sovereignty and real freedom lie in the collective living experience with other humans and with the planet. Personal Layer 7 fiat reserves (`R0PersonalFiatVaultAndStatutoryComplianceIntent`) are displayed only as a transitional bridge asset whose weight fades as collective and ecological sovereignty approaches $10{,}000\,\mathrm{bp}$.
+5. **Dual-Vector Asset Dynamics (`PersonalStewardshipAssetV50`: $\vec{A}_k(t) = \langle S_k(t), F_k(t) \rangle$) & Planned/Unplanned Events (`ThirdEyePersonalStewardshipManifestIntent`, `PersonalStewardshipEventIntent`):**
+   * **State $S_k(t)$ (`assetStateScoreBp`):** Decays according to its domain-governed tier (`TIER_0` invariant to `TIER_3` daily metabolic) and is updated by **Planned Actuation Events (`PLANNED_ACTUATION_EVENT`)** or **Unplanned Life Shocks (`UNPLANNED_LIFE_SHOCK_EVENT`)**.
+   * **Epistemic Measurement Fidelity $F_k(t)$ (`assetFidelityScoreBp`):** Tracks `lastMaterialGroundingElapsedMs` according to the domain's reassessment curve (shifting to a dotted translucent **"Virtual Mirage" fog `[FOG!]`** when an asset that requires material measurement has drifted into a purely virtual assumption).
+
+```
++-----------------------------------------------------------------------------------+
+| [COLLECTIVE L6 — R0 PRIVATE & OPTIONAL] "THIRD EYE" (THE INNER COMPASS)     [v3.3]|
+| Read-Only Lifestyle Filter: [Minimalist Contemplative & Artisan] | Public Leak: 0 |
++-----------------------------------------------------------------------------------+
+| FIVE-PILLAR COMPASS (Filtered from Domain-Managed Assets — 100% Optional View):   |
+|  1. VITALITY (Chi/Sigma/Gamma)       [==================--] 91.0% | Fidel: 97.5%[G]|
+|  2. EQUILIBRIUM (Chi/Sigma/Lambda)   [=================== ] 94.5% | Fidel: 96.0%[G]|
+|  3. RESONANCE (Omicron/Delta/Phi/Psi)[=================---] 88.0% | Fidel: 95.0%[G]|
+|  4. ENLIGHTENING (Iota/Kappa/Lambda) [=================== ] 96.0% | Fidel: 99.0%[G]|
+|  5. SOVEREIGNTY (Omega/Zeta/Eta/Tau) [=================== ] 98.0% | Fidel: 94.0%[G]|
+|     (True Sovereignty = 96.5% L7 Independence [10,000 - D_t] via collective human |
+|      & planetary living; R0 L7 Free-Pass Fiat Buffer weighted as minor bridge)    |
++-----------------------------------------------------------------------------------+
+| DOMAIN-MANAGED PERSONAL ASSETS — DUAL VECTOR: STATE S_k(t) vs. FIDELITY F_k(t)    |
+|  +-----------------------------------+--------+---------+----------+------------+ |
+|  | Domain-Managed Asset (Driver)     | Tier   | State S | Fidel. F | Grounded   | |
+|  |-----------------------------------+--------+---------+----------+------------| |
+|  | Collective & Planetary (Omega/Eta)| TIER_0 |  98.50% | 100.00%  | Invariant  | |
+|  | Aerobic & Nourishment (Gamma/Sig) | TIER_3 |  91.00% |  97.50%  | 4h ago [G] | |
+|  | Companion Dog Co-Reg (Sigma/Lambda| TIER_3 |  96.00% |  99.00%  | 2h ago [G] | |
+|  | Timber CNC & Luthiery (Kappa/Iota)| TIER_2 |  95.00% |  99.00%  | Slow-Drop  | |
+|  | Blood Panel & BP Check (Chi)      | TIER_1 |  89.00% |  38.00%  | 7mo [FOG!] | |
+|  | Transitional R0 Free-Pass (Tau/Ep)| TIER_1 |  94.00% |  64.00%  | 28d [~]    | |
+|  +-----------------------------------+--------+---------+----------+------------+ |
+|  [FOG!] Epistemic Honesty Notice: Scenario Chi "Blood Panel & BP Check" State     |
+|         (89%) is a VIRTUAL PROJECTION (Fidelity 38%). Tap to open the native      |
+|         Scenario Chi lens if you wish to re-ground this asset in material reality.|
++-----------------------------------------------------------------------------------+
+| RECENT & UPCOMING LIFE EVENTS (PersonalStewardshipEventIntent):                   |
+|  • [PLANNED_ACTUATION_EVENT] Morning Forest Run & Gamma Breakfast (+450 bp Vital) |
+|  • [UNPLANNED_LIFE_SHOCK_EVENT] Logged Minor Bike Slip (-300 bp Vital; 1-Tap      |
+|    optional Scenario Chi/Sigma care-pod support available if desired)             |
++-----------------------------------------------------------------------------------+
+|   [ Open Native Domain Lenses (Chi/Gamma/Kappa) ]  [ Switch Lifestyle Filter ]    |
++-----------------------------------------------------------------------------------+
+```

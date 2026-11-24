@@ -187,3 +187,59 @@ where:
   "col:hlcTimestampMs": 1804500000000
 }
 ```
+
+---
+
+## 5. Intent 5: `ThirdEyePersonalStewardshipManifestIntent` & `PersonalStewardshipEventIntent` ("Third Eye" Optional 5-Pillar $R_0$ Projection Filter Over Domain-Managed Assets & True Layer 7 Independence Sovereignty)
+
+Strictly inside the steward's private $R_0$ enclave (`r0:local_only`, `r0PersonalLifeModelPublicExposureCount: 0`), **"Third Eye"** (also referenced by convivial alternative names ***The Inner Compass***, ***The Five Hearths***, ***Personal Astrolabe***, or ***The Quiet Mirror***) is a **100% optional read-only projection lens (`thirdEyeUsageStrictlyOptional: true`, `modelIsReadOnlyProjectionFilter: true`)**—no one is ever required to use it, as all underlying information is always available directly in each scenario's native Layer 6 lenses. Rather than inventing disconnected metrics, **the Assets (`PersonalStewardshipAssetV50`), their decay tiers (`TIER_0`–`TIER_3`), and their Epistemic Fidelity decay curves (which in some structural or craft cases barely drop without reassessment) are driven by their native domain scenarios (`domainScenarioManagedAssets: true`)**:
+* **Vitality** (*Physical Well-Being*): Driven by `Scenario Chi`, `Scenario Sigma`, and `Scenario Gamma`.
+* **Equilibrium** (*Mental & Somatic Well-Being*): Driven by `Scenario Chi`, `Scenario Sigma`, `Scenario Lambda`, `Scenario Eta`, and `Scenario Psi`.
+* **Resonance** (*Social & Relational Well-Being*): Driven by `Scenario Omicron`, `Scenario Delta`, `Scenario Phi`, `Scenario Lambda`, and `Scenario Psi`.
+* **Enlightening** (*Intellectual, Creative & Cultural Well-Being*): Driven by `Scenario Iota`, `Scenario Kappa`, `Scenario Lambda`, and `Scenario Nu`.
+* **Sovereignty** (*True Material & Planetary Interdependence vs. the Illusion of Financial Sovereignty*, `trueSovereigntyMeasuresLayer7Independence: true`): Driven by `Scenario Tau`, `Scenario Zeta`, `Scenario Alpha`, `Scenario Eta`, and `Scenario Omega` ($10{,}000 - D_t$)—recognizing that **financial sovereignty is an illusion leading humanity down the wrong path**, and that real sovereignty and freedom lie in the collective living experience with other humans and with the planet:
+
+```json
+{
+  "@context": [
+    "https://w3id.org/collective/v1/",
+    "https://w3id.org/collective/v1/genesis#",
+    "https://w3id.org/collective/v1/accessibility#"
+  ],
+  "@id": "urn:cid:sha256:5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c45",
+  "@type": [
+    "tau:ThirdEyePersonalStewardshipManifestIntent",
+    "tau:FivePillarPersonalStewardshipModelV50",
+    "tau:PersonalLifestyleAmbitionModelV50",
+    "tau:PersonalStewardshipAssetV50",
+    "tau:PersonalStewardshipEventIntent"
+  ],
+  "tau:r0PersonalLifeModelPublicExposureCount": 0,
+  "tau:thirdEyeUsageStrictlyOptional": true,
+  "tau:domainScenarioManagedAssets": true,
+  "tau:modelIsReadOnlyProjectionFilter": true,
+  "tau:trueSovereigntyMeasuresLayer7Independence": true,
+  "tau:normativeProductivityTyrannyBanned": true,
+  "tau:lifestyleAmbitionArchetype": "MINIMALIST_CONTEMPLATIVE_AND_POLYMATH_ARTISAN",
+  "tau:pillarVitalityHealthBp": 9100,
+  "tau:pillarEquilibriumHealthBp": 9450,
+  "tau:pillarResonanceHealthBp": 8800,
+  "tau:pillarEnlighteningHealthBp": 9600,
+  "tau:pillarSovereigntyHealthBp": 9800,
+  "tau:assetDecayTier": "TIER_3_METABOLIC_DAILY_ASSET",
+  "tau:assetStateScoreBp": 9100,
+  "tau:assetFidelityScoreBp": 9750,
+  "tau:lastMaterialGroundingElapsedMs": 14400000,
+  "tau:eventClassification": "PLANNED_ACTUATION_EVENT",
+  "col:hlcTimestampMs": 1804600000000
+}
+```
+
+### 5.1 Deterministic Read-Back Presented on the Personal $R_0$ "Third Eye" Lens
+> **DETERMINISTIC READ-BACK — `ThirdEyePersonalStewardshipManifestIntent` (`100% Optional Local R0 Filter`)**
+> * **Optionality & Read-Only Filter Guarantee:** Using Third Eye is 100% optional (`thirdEyeUsageStrictlyOptional == true`); all underlying Assets are managed by their native domain scenarios (`Chi`, `Sigma`, `Gamma`, `Lambda`, `Omicron`, `Iota`, `Kappa`, `Zeta`, `Omega`) and remain accessible in their own Layer 6 lenses. Your chosen Model (`MINIMALIST_CONTEMPLATIVE_AND_POLYMATH_ARTISAN`, `modelIsReadOnlyProjectionFilter == true`) simply filters those Assets into 5 day-to-day indicators.
+> * **True Sovereignty vs. the Financial Illusion (`trueSovereigntyMeasuresLayer7Independence == true`):** Your **Sovereignty** pillar (`9,800 bp`) reflects your real independence from Layer 7 ($10{,}000 - D_t$) and rootedness in collective human and planetary living ($B_{\mathrm{baseline}} = 10{,}000\,\mathrm{bp}$, decommodified shelter, shared tools, and regenerative ecology)—treating your $R_0$ Layer 7 "Free-Pass" fiat buffer purely as a transitional bridge rather than an end in itself.
+> * **Dual-Vector Asset Check (`State S_k(t)` vs. `Measurement Fidelity F_k(t)`):**
+>   * **State ($S_k(t) = 9{,}100\,\mathrm{bp}$):** Updated via `PLANNED_ACTUATION_EVENT` (morning trail walk with companion dog + `Scenario Gamma` hearth breakfast) or `UNPLANNED_LIFE_SHOCK_EVENT` (unexpected disruptions).
+>   * **Material Fidelity ($F_k(t) = 9{,}750\,\mathrm{bp}$, grounded `4.0 hours` ago):** Managed by each domain scenario's reassessment curve (some structural/craft assets barely drop in fidelity over months, while metabolic/clinical assets fade into translucent fog `[FOG!]` when unmeasured).
+> * **Absolute $R_0$ Privacy:** `0` bytes of this 5-pillar projection ever leave your personal $R_0$ device (`r0PersonalLifeModelPublicExposureCount == 0`).
