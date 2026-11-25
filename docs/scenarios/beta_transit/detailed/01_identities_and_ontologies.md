@@ -12,7 +12,7 @@ Scenario Beta separates depot/grid/passenger-hub infrastructure identities from 
 | Identity Class | Identifier / Format | Bound Domain & Cryptographic Purpose |
 | :--- | :--- | :--- |
 | **1. Domain A Node Identity (`BetaTransitDepotNode`)** | `did:collective:node:beta-transit-depot:<watershed>-<depot-id>` (`Ed25519` + `X25519` hardware enclave in `col-kmsd`) | Signs consolidated Clarke-Wright `CVRP` freight milk-run manifests (`etaRouteBp >= 6000`), perimeter `VLAN 40` break-bulk receipts, two-phase `HTLC` cold-chain delivery preimages, and **Stage II Open-BMS / VESC Retrofit Certificates** (`ProofOfStewardshipRetrofitRecordV50`). |
-| **2. Domain B Node Identity (`BetaArteryIntertieNode`)** | `did:collective:node:beta-artery-intertie:<watershed>-<bus-id>` (`Ed25519` + DIN-rail PLC enclave on `VLAN 20`) | Signs peer-to-peer $48\,\mathrm{V}/380\,\mathrm{V}$ DC exergy transfers, rainwater/greywater reed-bed cascade logs, hardware-signed $\ge 8{,}000\,\mathrm{bp}$ river instream flow attestations, and $915\,\mathrm{MHz}$ LoRa Reticulum / `DTN` routing tables. |
+| **2. Domain B Node Identity (`BetaArteryIntertieNode`)** | `did:collective:node:beta-artery-intertie:<watershed>-<bus-id>` (`Ed25519` + DIN-rail PLC enclave on `VLAN 20`) | Signs peer-to-peer $48\,\mathrm{V}/380\,\mathrm{V}$ DC exergy transfers, rainwater/greywater reed-bed cascade logs, hardware-signed $\ge 8{,}000\,\mathrm{bp}$ river instream flow attestations, $915\,\mathrm{MHz}$ LoRa Reticulum / `DTN` routing tables, and neighborhood `OpenWRT` / `B.A.T.M.A.N.-adv` Wi-Fi 6E/7 & $60\,\mathrm{GHz}$ mesh multi-WAN `CAKE` QoS leases (`SharedBackhaulAndSqmQosLeaseV50`). |
 | **3. Domain C Node Identity (`BetaPassengerMobilityNode`)** | `did:collective:node:beta-passenger-mobility:<watershed>-<hub-id>` (`Ed25519` + tactile Braille/E-Ink shelter totem keypair) | Signs neighborhood passenger shuttle and solar river-ferry timetables, zero-knowledge cohort dispatch authorizations, perimeter `VLAN 40` commuter-rail/bus `GTFS-RT` transfer holds, and GPS-free active mobility crib custody leases (`SharedMobilityCustodyLeaseV50`). |
 | **4. Kneeling Passenger Shuttle, Solar Ferry, Cargo E-Trike & Smart Euro-Tote Identity** | `did:collective:hw:beta-fleet:<vehicle-or-tote-id>` (bound to open VESC/BMS MCU + `ATECC608A` sensor logger) | For Domain C shuttles/ferries: attests step-free kneeling height ($\le 15{,}000\,\mu\mathrm{m}$), wheelchair ramp slope ($\le 833\,\mathrm{bp}$), sensory-calm cabin noise ($\le 5{,}500\,\mathrm{cB}$), and hardware-absent GPS on borrowed e-bikes/*bakfiets*. For Domain A cargo trikes/totes: signs cold-chain (`[275,150, 277,150] mK`) and hot-hold (`>= 333,150 mK`) logs, payload mass ($\pm 5{,}000\,\mathrm{mg}$), wheel-bearing harmonics (`ug_rms`), and 4 TB NVMe `DTN` caches. |
 | **5. Shuttle Driver, Ferry Pilot, Courier, Mechanic & Microgrid Steward Identity (`N_s`)** | `did:peer:4z...` (pairwise pseudonymous DID) + **Pillar II (`collective:WorkCapabilityMatrix`)** `BBS+` selective-disclosure credentials (`Scenario Kappa`) | Proves operational competency (`TIER_1_APPRENTICE_COURIER`, `TIER_2_SHUTTLE_DRIVER_AND_48V_STEWARD`, `TIER_3_HVDC_AND_BARGE_MASTER`) to operate passenger shuttles, unlock cargo trikes, perform Stage II BMS/VESC retrofits, or switch $380\,\mathrm{V}$ HVDC contactors; anchors voting weight $V_i(t) = 1 + R_i(t)$. |
@@ -81,6 +81,25 @@ To guarantee that moving people (Artery 1 — `BetaPassengerMobilityNode`) is tr
 
 ---
 
+## 3.6 Domain B (Artery 5): Neighborhood Wi-Fi / 60 GHz Mesh Sharing, Multi-WAN `CAKE` Anti-Bufferbloat QoS, Data-in-Motion Transport for `Scenario Zero` & The 3-Stage Cooperative Community WISP / ISP Ontology
+
+To complete the architectural division of labor with **`Scenario Zero`**—where `Scenario Zero` governs digital data storage at rest (`PaaS`) and deterministic compute (`SaaS`) while delegating **all data transfer in motion** to `Scenario Beta`—and to bridge the neighborhood with the public Internet at $80\text{–}90\%$ lower cost with superior bandwidth and ultra-low latency, Domain B (`BetaArteryIntertieNode`) defines **`beta:NeighborhoodWifiMeshAndCooperativeIspIntent`** and **`beta:SharedBackhaulAndSqmQosLeaseV50`**:
+
+1. **Multi-WAN Fiber Pooling & $80\text{–}90\%$ Neighborhood Cost Collapse (`beta:neighborhoodInternetCostReductionBp >= 8000`):**
+   * Rather than 20–30 adjacent households each paying $\$60\text{–}\$100/\text{mo}$ (`R$ 120–R$ 200/mês`) to commercial ISP oligopolies for redundant fiber lines sitting at $< 5\%$ average utilization, the neighborhood pod pools $2\text{–}3$ diverse symmetric fiber or LEO satellite uplinks (`pooledUpstreamWanLinksCount`, `aggregateSymmetricBandwidthMbps`) across an open-source **`OpenWRT` / `B.A.T.M.A.N.-adv` (`802.11s`) Wi-Fi 6E/7 & $60\,\mathrm{GHz}$ (`802.11ay`) rooftop/courtyard mesh**.
+2. **Deterministic `CAKE` / `FQ-CoDel` Anti-Bufferbloat Smart Queue Management (`beta:sqmCakeMaxBufferbloatLatencyDeltaMs <= 5`) & Local CID LAN Cache:**
+   * Commercial home routers suffer $100\text{–}500\,\mathrm{ms}$ latency spikes (*bufferbloat*) whenever a single device uploads or downloads a large file. Scenario Beta's `OpenWRT` edge gateways enforce **`CAKE` (`Common Applications Kept Enhanced`)** active queue management with `triple-isolate` per-host/per-flow fairness and `DiffServ4` prioritization—guaranteeing that one neighbor's bulk download never adds more than $\le 5\,\mathrm{ms}$ of latency jitter (`sqmCakeMaxBufferbloatLatencyDeltaMs <= 5`) to another neighbor's interactive session or video call.
+   * Simultaneously, a local **`Scenario Zero` / `Scenario Iota` Content-Addressed LAN Cache** (`localContentAddressedLanCacheHitRatioBp`) serves software builds, OS updates, and Alexandria media across the neighborhood LAN at $1\text{–}10\,\mathrm{Gbps}$ ($< 1\,\mathrm{ms}$ LAN latency and zero external WAN traffic).
+3. **Hardware Dual-VLAN Air-Gap (`beta:vlanCrossLeakagePacketsCount == 0`) & Multi-Hop WireGuard DPI Blinding (`beta:ispDeepPacketInspectionBlinded == true`):**
+   * Enforces strict physical and cryptographic separation between **`VLAN 30` (Internal Sovereign Commons Mesh — `col-meshd`, Reticulum, Layer 6 lenses, and `Scenario Zero` data-in-motion replication `beta:dataTransferForScenarioZeroEnabled == true`, 100% air-gapped from the public Internet)** and **`VLAN 40` (Shared External Internet Egress DMZ)**, alongside an open **`R0_GUEST` Street-Side Sanctuary Wi-Fi SSID**.
+   * All outbound `VLAN 40` traffic exits through encrypted multi-hop cooperative `WireGuard` and `DNSSEC`/`DoH` tunnels so upstream commercial ISPs are completely blinded to individual household browsing or Deep Packet Inspection (`ispDeepPacketInspectionBlinded == true`).
+4. **3-Stage Cooperative Community WISP / ISP Progression (`beta:cooperativeIspRegulatoryStage`):**
+   * `"STAGE_1_NEIGHBORHOOD_WIFI_MESH_COST_SHARING"` ($2\text{–}50$ homes): License-free neighborhood Wi-Fi/rooftop mesh pooling 2–3 commercial fiber uplinks via `Scenario Epsilon` `GPO` cost-sharing.
+   * `"STAGE_2_LICENSE_EXEMPT_COMMUNITY_WISP_ANATEL_SCM_DISPENSADO_OR_FCC_PART15"` ($50\text{–}5{,}000$ homes): Neighborhood or valley-wide cooperative Wireless ISP (`WISP`) operating unlicensed point-to-multipoint rooftop sectors ($5\,\mathrm{GHz}$ / $6\,\mathrm{GHz}$ / $24\,\mathrm{GHz}$ / $60\,\mathrm{GHz}$) and community dark fiber under Brazil's **`ANATEL Resolução nº 680/2017 & Resolução nº 614/2013 (Dispensa de Outorga SCM para até 5.000 acessos)`** or US/EU **`FCC Part 15` + `UUNAA` / `Subchapter T` cooperative utility easements** (following the real-world architecture of **Guifi.net**, **NYC Mesh**, **Freifunk**, and **B4RN**).
+   * `"STAGE_3_AUTONOMOUS_COOPERATIVE_ISP_BGP_ASN_IXP_IXBR_PEERING"` ($500\text{–}50{,}000+$ homes): Full autonomous cooperative ISP holding an Autonomous System Number (`ASN` via `NIC.br / Registro.br`, `ARIN`, or `RIPE`) and peering directly via `BGP` at public **Internet Exchange Points (`IX.br PTTMetro` in Brazil or regional `IXPs` globally)**.
+
+---
+
 ## 4. The 6-Stage Operational Lifecycle of Semantic Intents, Multi-Artery Ontologies & Volumetric Manifests
 
 ```mermaid
@@ -135,7 +154,18 @@ flowchart TD
     "FreightCourierIntent": "beta:FreightCourierIntent",
     "ExergyIntertieIntent": "beta:ExergyIntertieIntent",
     "HydroTransferIntent": "beta:HydroTransferIntent",
+    "NeighborhoodWifiMeshAndCooperativeIspIntent": "beta:NeighborhoodWifiMeshAndCooperativeIspIntent",
+    "SharedBackhaulAndSqmQosLeaseV50": "beta:SharedBackhaulAndSqmQosLeaseV50",
     "NoTransitPolygonAmendment": "beta:NoTransitPolygonAmendment",
+    "cooperativeIspRegulatoryStage": { "@id": "beta:cooperativeIspRegulatoryStage", "@type": "xsd:string" },
+    "pooledUpstreamWanLinksCount": { "@id": "beta:pooledUpstreamWanLinksCount", "@type": "xsd:long" },
+    "aggregateSymmetricBandwidthMbps": { "@id": "beta:aggregateSymmetricBandwidthMbps", "@type": "xsd:long" },
+    "sqmCakeMaxBufferbloatLatencyDeltaMs": { "@id": "beta:sqmCakeMaxBufferbloatLatencyDeltaMs", "@type": "xsd:long" },
+    "neighborhoodInternetCostReductionBp": { "@id": "beta:neighborhoodInternetCostReductionBp", "@type": "xsd:long" },
+    "localContentAddressedLanCacheHitRatioBp": { "@id": "beta:localContentAddressedLanCacheHitRatioBp", "@type": "xsd:long" },
+    "vlanCrossLeakagePacketsCount": { "@id": "beta:vlanCrossLeakagePacketsCount", "@type": "xsd:long" },
+    "ispDeepPacketInspectionBlinded": { "@id": "beta:ispDeepPacketInspectionBlinded", "@type": "xsd:boolean" },
+    "dataTransferForScenarioZeroEnabled": { "@id": "beta:dataTransferForScenarioZeroEnabled", "@type": "xsd:boolean" },
     "roamVehicleClass": { "@id": "beta:roamVehicleClass", "@type": "xsd:string" },
     "modularAttachmentClass": { "@id": "beta:modularAttachmentClass", "@type": "xsd:string" },
     "attachedActiveBikesCount": { "@id": "beta:attachedActiveBikesCount", "@type": "xsd:long" },
@@ -327,5 +357,51 @@ beta:ExergyIntertieIntentShape a sh:NodeShape ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
         sh:message "Mechanical Red-Lever physical islanding latency must be <= 5 ms."
+    ] .
+
+beta:NeighborhoodWifiMeshAndCooperativeIspIntentShape a sh:NodeShape ;
+    sh:targetClass beta:NeighborhoodWifiMeshAndCooperativeIspIntent ;
+    sh:closed true ;
+    sh:ignoredProperties ( <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ) ;
+    sh:property [
+        sh:path beta:sqmCakeMaxBufferbloatLatencyDeltaMs ;
+        sh:datatype xsd:long ;
+        sh:maxInclusive 5 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "CAKE / FQ-CoDel Smart Queue Management on shared neighborhood Wi-Fi mesh gateways MUST cap bufferbloat latency spikes at <= 5 ms."
+    ] ;
+    sh:property [
+        sh:path beta:neighborhoodInternetCostReductionBp ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 8000 ;
+        sh:maxInclusive 10000 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Multi-WAN neighborhood Wi-Fi pooling must achieve >= 8000 bp (80%) per-household internet cost reduction compared to isolated retail ISP contracts."
+    ] ;
+    sh:property [
+        sh:path beta:vlanCrossLeakagePacketsCount ;
+        sh:hasValue 0 ;
+        sh:datatype xsd:long ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Hardware Dual-VLAN air-gap MUST enforce 0 packet leakage between VLAN 30 (Sovereign Intranet) and VLAN 40 (Shared Internet Egress)."
+    ] ;
+    sh:property [
+        sh:path beta:ispDeepPacketInspectionBlinded ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "All outbound VLAN 40 Internet traffic must route through encrypted multi-hop WireGuard + DoH tunnels blinding upstream ISP Deep Packet Inspection."
+    ] ;
+    sh:property [
+        sh:path beta:dataTransferForScenarioZeroEnabled ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Scenario Beta Artery 5 must serve as the data-in-motion transport backbone for Scenario Zero storage and compute nodes."
     ] .
 ```

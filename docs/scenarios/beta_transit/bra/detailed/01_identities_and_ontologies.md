@@ -12,7 +12,7 @@ O Cenário Beta separa as identidades de infraestrutura de pátio, microgrid e p
 | Classe de Identidade | Identificador / Formato | Domínio Vinculado & Propósito Criptográfico |
 | :--- | :--- | :--- |
 | **1. Identidade do Nó Domínio A (`BetaTransitDepotNode`)** | `did:collective:node:beta-transit-depot:<bacia>-<patio-id>` (enclave de hardware `Ed25519` + `X25519` no `col-kmsd`) | Assina manifestos consolidados `CVRP` de carga (`etaRouteBp >= 6000`), recibos da Doca de Fracionamento na Borda (`VLAN 40`), pré-imagens `HTLC` de cadeia fria em duas fases e **Certificados de Retrofit Estágio II de BMS/VESC Abertos** (`ProofOfStewardshipRetrofitRecordV50`). |
-| **2. Identidade do Nó Domínio B (`BetaArteryIntertieNode`)** | `did:collective:node:beta-artery-intertie:<bacia>-<barramento-id>` (`Ed25519` + enclave de CLP em trilho DIN na `VLAN 20`) | Assina transferências par-a-par de exergia CC $48\,\mathrm{V}/380\,\mathrm{V}$, registros de cascata de águas cinzas de 72h em jardins filtrantes, atestados assinados em hardware de $\ge 8.000\,\mathrm{bp}$ de vazão preservada no rio e tabelas de roteamento `LoRa 915 MHz` Reticulum / `DTN`. |
+| **2. Identidade do Nó Domínio B (`BetaArteryIntertieNode`)** | `did:collective:node:beta-artery-intertie:<bacia>-<barramento-id>` (`Ed25519` + enclave de CLP em trilho DIN na `VLAN 20`) | Assina transferências par-a-par de exergia CC $48\,\mathrm{V}/380\,\mathrm{V}$, registros de cascata de águas cinzas de 72h em jardins filtrantes, atestados assinados em hardware de $\ge 8.000\,\mathrm{bp}$ de vazão preservada no rio, tabelas de roteamento `LoRa 915 MHz` Reticulum / `DTN` e concessões de malha Wi-Fi 6E/7 & $60\,\mathrm{GHz}$ `OpenWRT` / `B.A.T.M.A.N.-adv` com agrupamento Multi-WAN e QoS `CAKE` (`SharedBackhaulAndSqmQosLeaseV50`). |
 | **3. Identidade do Nó Domínio C (`BetaPassengerMobilityNode`)** | `did:collective:node:beta-passenger-mobility:<bacia>-<ponto-id>` (`Ed25519` + par de chaves do totem de parada Braille/E-Ink) | Assina grades horárias de micro-vans e barcos solares de passageiros, autorizações de despacho por coorte de conhecimento-zero, retenções de conexão com trens/ônibus na borda `VLAN 40` (`GTFS-RT`) e termos de comodato do bicicletário ativo sem GPS (`SharedMobilityCustodyLeaseV50`). |
 | **4. Identidade de Micro-Van Acessível, Barco Solar, Triciclo de Carga & Caixa Euro-Tote** | `did:collective:hw:beta-fleet:<veiculo-ou-caixa-id>` (vinculado à MCU aberta VESC/BMS + registrador `ATECC608A`) | No Domínio C (vans/barcos): atesta altura de embarque ajoelhável ($\le 15.000\,\mu\mathrm{m}$), inclinação de rampa ($\le 833\,\mathrm{bp}$), silêncio interno de cabine ($\le 5.500\,\mathrm{cB}$) e ausência física de GPS nas e-bikes/*bakfiets*. No Domínio A (triciclos/caixas): assina logs de cadeia fria (`[275.150, 277.150] mK`) e quente (`>= 333.150 mK`), massa ($\pm 5.000\,\mathrm{mg}$), harmônicas de rolamento (`ug_rms`) e caches `DTN` NVMe de 4 TB. |
 | **5. Identidade de Motorista/Barqueiro, Mensageiro, Mecânico & Guardião de Microgrid (`N_s`)** | `did:peer:4z...` (DID pseudônimo par-a-par) + credenciais `BBS+` do **Pilar II (`collective:WorkCapabilityMatrix`, `Cenário Capa`)** | Comprova habilitação operacional (`TIER_1_APPRENTICE_COURIER`, `TIER_2_SHUTTLE_DRIVER_AND_48V_STEWARD`, `TIER_3_HVDC_AND_BARGE_MASTER`) para conduzir micro-vans de passageiros, destravar triciclos, executar retrofits Estágio II de BMS/VESC ou manobrar contatores HVDC de $380\,\mathrm{V}$; ancora o peso de voto $V_i(t) = 1 + R_i(t)$ no Livro-Contábil. |
@@ -81,6 +81,25 @@ Para garantir que o transporte de pessoas (Artéria 1 — `BetaPassengerMobility
 
 ---
 
+## 3.6 Ontologia do Domínio B (Artéria 5): Compartilhamento Wi-Fi / Malha de $60\,\mathrm{GHz}$ no Bairro, QoS `CAKE` Anti-*Bufferbloat* Multi-WAN, Transporte de Dados em Movimento para o `Cenário Zero` & Provedor Comunitário Cooperativo em 3 Estágios
+
+Para completar a divisão arquitetural de trabalho com o **`Cenário Zero`**—em que o `Cenário Zero` governa o armazenamento digital em repouso (`PaaS`) e a computação determinística (`SaaS`) delegando **toda a transferência de dados em movimento** ao `Cenário Beta`—e para conectar o bairro à Internet pública com redução de $80\text{–}90\%$ nos custos mensais, altíssima largura de banda e latência ultrabaixa, o Domínio B (`BetaArteryIntertieNode`) define **`beta:NeighborhoodWifiMeshAndCooperativeIspIntent`** e **`beta:SharedBackhaulAndSqmQosLeaseV50`**:
+
+1. **Agrupamento Multi-WAN de Fibra & Colapso de $80\text{–}90\%$ no Custo Mensal de Internet do Bairro (`beta:neighborhoodInternetCostReductionBp >= 8000`):**
+   * Em vez de 20 a 30 famílias vizinhas pagarem `R$ 120–R$ 200/mês` ($\$60\text{–}\$100/\text{mês}$) cada uma a oligopólios de telecomunicações por links de fibra redundantes cuja utilização média fica abaixo de $5\%$, a quadra agrupa $2\text{ a }3$ links simétricos de fibra ou satélite (`pooledUpstreamWanLinksCount`, `aggregateSymmetricBandwidthMbps`) sobre uma malha aberta de telhados e pátios **`OpenWRT` / `B.A.T.M.A.N.-adv` (`802.11s`) em Wi-Fi 6E/7 e $60\,\mathrm{GHz}$ (`802.11ay`)**.
+2. **Gerenciamento Inteligente de Filas `CAKE` / `FQ-CoDel` Anti-*Bufferbloat* (`beta:sqmCakeMaxBufferbloatLatencyDeltaMs <= 5`) & Cache LAN Local Endereçado por Conteúdo:**
+   * Roteadores comerciais domésticos sofrem picos de latência de $100\text{–}500\,\mathrm{ms}$ (*bufferbloat*) sempre que alguém envia ou baixa um arquivo grande. Os gateways `OpenWRT` do Cenário Beta aplicam gerenciamento ativo de filas **`CAKE` (`Common Applications Kept Enhanced`)** com justiça estrita por domicílio/fluxo (`triple-isolate`) e priorização `DiffServ4`—garantindo que o download pesado de um vizinho jamais adicione mais de $\le 5\,\mathrm{ms}$ de variação de latência (`sqmCakeMaxBufferbloatLatencyDeltaMs <= 5`) à videochamada ou sessão interativa de outra casa.
+   * Simultaneamente, um **Cache LAN Local Endereçado por Conteúdo (`Cenário Zero` / `Cenário Iota`)** (`localContentAddressedLanCacheHitRatioBp`) entrega pacotes de software, atualizações de sistema e acervos da Biblioteca de Alexandria pela rede local a $1\text{–}10\,\mathrm{Gbps}$ ($< 1\,\mathrm{ms}$ de latência LAN e zero consumo de link externo).
+3. **Isolamento Físico Dual-VLAN (`beta:vlanCrossLeakagePacketsCount == 0`) & Blindagem Multi-Salto WireGuard contra `DPI` (`beta:ispDeepPacketInspectionBlinded == true`):**
+   * Impõe separação física e criptográfica estrita entre a **`VLAN 30` (Malha Soberana Interna dos Comuns — `col-meshd`, Reticulum, lentes da Camada 6 e replicação de dados em movimento para o `Cenário Zero` `beta:dataTransferForScenarioZeroEnabled == true`, $100\%$ isolada da Internet pública)** e a **`VLAN 40` (DMZ de Saída Compartilhada para a Internet)**, além de um SSID aberto de calçada **`R0_GUEST` de Santuário Wi-Fi**.
+   * Todo o tráfego externo da `VLAN 40` sai através de túneis multi-salto `WireGuard` e `DNSSEC`/`DoH` da cooperativa para cegar completamente a inspeção profunda de pacotes (`DPI`) das operadoras comerciais (`ispDeepPacketInspectionBlinded == true`).
+4. **Progressão em 3 Estágios para Provedor Comunitário Cooperativo (`beta:cooperativeIspRegulatoryStage`):**
+   * `"STAGE_1_NEIGHBORHOOD_WIFI_MESH_COST_SHARING"` ($2\text{–}50$ casas): Malha Wi-Fi de vizinhança sem necessidade de outorga, agrupando 2–3 fibras comerciais via rateio associativo `GPO` no `Cenário Épsilon`.
+   * `"STAGE_2_LICENSE_EXEMPT_COMMUNITY_WISP_ANATEL_SCM_DISPENSADO_OR_FCC_PART15"` ($50\text{–}5.000$ casas): Provedor Comunitário Cooperativo (`WISP`) operando setoriais ponto-multiponto em telhados ($5\,\mathrm{GHz}$ / $6\,\mathrm{GHz}$ / $24\,\mathrm{GHz}$ / $60\,\mathrm{GHz}$) e fibra escura comunitária sob a **`Resolução ANATEL nº 680/2017 e Resolução nº 614/2013 (Art. 10-A — Dispensa de Outorga de SCM para até 5.000 acessos com radiação restrita e/ou meios confinados)`** ou **`FCC Part 15`** nos EUA/Global (seguindo a arquitetura real da **Guifi.net**, **NYC Mesh**, **Freifunk** e **B4RN**).
+   * `"STAGE_3_AUTONOMOUS_COOPERATIVE_ISP_BGP_ASN_IXP_IXBR_PEERING"` ($500\text{–}50.000+$ casas): Provedor Cooperativo Autônomo detentor de um Número de Sistema Autônomo (`ASN` junto ao `NIC.br / Registro.br`, `ARIN` ou `RIPE`) com *peering* `BGP` direto nos **Pontos de Troca de Tráfego do `IX.br` (`PTTMetro`)** ou `IXPs` regionais.
+
+---
+
 ## 4. O Ciclo de Vida Operacional de 6 Estágios das Intenções Semânticas, Ontologias Multi-Artéria & Manifestos Volumétricos
 
 ```mermaid
@@ -135,7 +154,18 @@ flowchart TD
     "FreightCourierIntent": "beta:FreightCourierIntent",
     "ExergyIntertieIntent": "beta:ExergyIntertieIntent",
     "HydroTransferIntent": "beta:HydroTransferIntent",
+    "NeighborhoodWifiMeshAndCooperativeIspIntent": "beta:NeighborhoodWifiMeshAndCooperativeIspIntent",
+    "SharedBackhaulAndSqmQosLeaseV50": "beta:SharedBackhaulAndSqmQosLeaseV50",
     "NoTransitPolygonAmendment": "beta:NoTransitPolygonAmendment",
+    "cooperativeIspRegulatoryStage": { "@id": "beta:cooperativeIspRegulatoryStage", "@type": "xsd:string" },
+    "pooledUpstreamWanLinksCount": { "@id": "beta:pooledUpstreamWanLinksCount", "@type": "xsd:long" },
+    "aggregateSymmetricBandwidthMbps": { "@id": "beta:aggregateSymmetricBandwidthMbps", "@type": "xsd:long" },
+    "sqmCakeMaxBufferbloatLatencyDeltaMs": { "@id": "beta:sqmCakeMaxBufferbloatLatencyDeltaMs", "@type": "xsd:long" },
+    "neighborhoodInternetCostReductionBp": { "@id": "beta:neighborhoodInternetCostReductionBp", "@type": "xsd:long" },
+    "localContentAddressedLanCacheHitRatioBp": { "@id": "beta:localContentAddressedLanCacheHitRatioBp", "@type": "xsd:long" },
+    "vlanCrossLeakagePacketsCount": { "@id": "beta:vlanCrossLeakagePacketsCount", "@type": "xsd:long" },
+    "ispDeepPacketInspectionBlinded": { "@id": "beta:ispDeepPacketInspectionBlinded", "@type": "xsd:boolean" },
+    "dataTransferForScenarioZeroEnabled": { "@id": "beta:dataTransferForScenarioZeroEnabled", "@type": "xsd:boolean" },
     "roamVehicleClass": { "@id": "beta:roamVehicleClass", "@type": "xsd:string" },
     "modularAttachmentClass": { "@id": "beta:modularAttachmentClass", "@type": "xsd:string" },
     "attachedActiveBikesCount": { "@id": "beta:attachedActiveBikesCount", "@type": "xsd:long" },
@@ -327,5 +357,51 @@ beta:ExergyIntertieIntentShape a sh:NodeShape ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
         sh:message "A latencia de ilhamento fisico pela Alavanca Vermelha Mecanica deve ser <= 5 ms."
+    ] .
+
+beta:NeighborhoodWifiMeshAndCooperativeIspIntentShape a sh:NodeShape ;
+    sh:targetClass beta:NeighborhoodWifiMeshAndCooperativeIspIntent ;
+    sh:closed true ;
+    sh:ignoredProperties ( <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ) ;
+    sh:property [
+        sh:path beta:sqmCakeMaxBufferbloatLatencyDeltaMs ;
+        sh:datatype xsd:long ;
+        sh:maxInclusive 5 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "O gerenciamento de filas CAKE / FQ-CoDel nos gateways da malha Wi-Fi do bairro DEVE limitar o jitter de bufferbloat sob carga a <= 5 ms."
+    ] ;
+    sh:property [
+        sh:path beta:neighborhoodInternetCostReductionBp ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 8000 ;
+        sh:maxInclusive 10000 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "O agrupamento Multi-WAN de Wi-Fi no bairro deve atingir >= 8000 bp (80%) de reducao no custo mensal por domicilio frente a contratos isolados."
+    ] ;
+    sh:property [
+        sh:path beta:vlanCrossLeakagePacketsCount ;
+        sh:hasValue 0 ;
+        sh:datatype xsd:long ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "O isolamento Dual-VLAN em hardware DEVE garantir 0 vazamento de pacotes entre a VLAN 30 (Intranet Soberana) e a VLAN 40 (Saida Compartilhada para a Internet)."
+    ] ;
+    sh:property [
+        sh:path beta:ispDeepPacketInspectionBlinded ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Todo o trafego de saida na VLAN 40 deve atravessar tuneis multi-salto WireGuard + DoH cegando a inspecao profunda de pacotes (DPI) das operadoras."
+    ] ;
+    sh:property [
+        sh:path beta:dataTransferForScenarioZeroEnabled ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "A Arteria 5 do Cenario Beta deve atuar como espinha dorsal de transporte de dados em movimento para o armazenamento e computacao do Cenario Zero."
     ] .
 ```

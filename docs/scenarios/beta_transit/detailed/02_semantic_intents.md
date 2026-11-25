@@ -20,6 +20,7 @@ Every intent in Scenario Beta crosses the Layer 6 boundary (`col-gatewayd` $\to$
 | **`FreightCourierIntent`** | Domain A (`BetaTransitDepotNode` — Arteries 2 & 5: Moving Goods) | Schedules a Clarke-Wright consolidated milk-run ($\eta_{\mathrm{route}} \ge 6{,}000\,\mathrm{bp}$) packing Scenario Alpha `MaterialStockLotV50` items (spools, pre-cut wood blanks, composite artifacts by `storageVolumeCm3` and `transportMassMg`), Scenario Gamma cold/hot tiffins (`[275,150, 277,150] mK` / $\ge 333{,}150\,\mathrm{mK}$), and piggybacked 4 TB NVMe `DTN` sneakernet bundles. |
 | **`ExergyIntertieIntent`** | Domain B (`BetaArteryIntertieNode` — Artery 3) | Authorizes peer-to-peer $48\,\mathrm{V}/380\,\mathrm{V}$ DC watt-hour sharing while guaranteeing household $R_0$ survival battery reserve (`householdSurvivalSocFloorBp >= 3000`) and `< 5 ms` Mechanical Red-Lever physical islanding. |
 | **`HydroTransferIntent`** | Domain B (`BetaArteryIntertieNode` — Artery 4) | Balances rainwater cisterns, 72-hour banana/papyrus greywater reed-bed cascades, and PEX-a hydronic loops while enforcing `instreamFlowPreservedBp >= 8000` ($80\%$ natural creek flow for fish). |
+| **`NeighborhoodWifiMeshAndCooperativeIspIntent`** | Domain B (`BetaArteryIntertieNode` — Artery 5: Data-in-Motion, Neighborhood Wi-Fi Sharing & Cooperative WISP/ISP) | Pools multi-WAN fiber/satellite uplinks across an `OpenWRT` / `B.A.T.M.A.N.-adv` Wi-Fi 6E/7 & $60\,\mathrm{GHz}$ rooftop mesh (`SharedBackhaulAndSqmQosLeaseV50`), reducing per-household internet costs by $\ge 8{,}000\,\mathrm{bp}$ ($80\text{–}90\%$), capping bufferbloat latency spikes via deterministic `CAKE` QoS (`sqmCakeMaxBufferbloatLatencyDeltaMs <= 5`), serving as the data-in-motion transport backbone for `Scenario Zero` (`dataTransferForScenarioZeroEnabled == true`), enforcing a zero-leakage hardware Dual-VLAN air-gap between `VLAN 30` (internal sovereign intranet) and `VLAN 40` (WireGuard-camouflaged external Internet egress, `vlanCrossLeakagePacketsCount == 0`, `ispDeepPacketInspectionBlinded == true`), and governing the 3-stage progression to a license-exempt community WISP (`ANATEL SCM-Dispensado <= 5,000 accesses` / `FCC Part 15`) and `IXP`/`IX.br` `BGP ASN` cooperative ISP. |
 | **`NoTransitPolygonAmendment`** | Domains A & C + Constituent Neighborhood ($N_p$) | Ratifies or updates a cryptographic `No-Transit` sanctuary polygon barring heavy freight or unauthorized vehicles from quiet residential/childcare/ecological zones (with human-steered `Scenario Chi`/`Upsilon` emergency and creeping accessible wheelchair-shuttle override). |
 
 ---
@@ -377,3 +378,44 @@ $$\mathcal{F}_{\mathrm{beta}} = \frac{2500 \cdot S_{\mathrm{route}} + 2000 \cdot
   > *2. **`Scenario Alpha` Tool & Outfitter Library (`cascadia-crib-01`):** Staged 4-person canvas tent, sleeping pads, solar lantern, water filter, and trail bike repair kit (`145,000 cm^3`, `24.50 kg`).*
   > *3. **`Scenario Gamma` Hearth & Pantry (`cascadia-01`):** Staged 3-day sourdough & dehydrated trail food crate + 15 L stainless water jug (`65,000 cm^3`, `28.00 kg`). Combined trunk packing verified: `210,000 / 420,000 cm^3` (50.00% trunk volume) and `52.50 / 180.00 kg` payload.*
   > *4. **`Scenario Eta` Forest Commons (`north-ridge-watershed-01`):** Synced offline topographic trail map (`bafybeinorthridgetrailmapofflinev50`) to cabin slate and issued unlinkable backcountry camp token (`9182`) with zero identity tracking."*
+
+---
+
+### 3.8 `NeighborhoodWifiMeshAndCooperativeIspIntent` & `SharedBackhaulAndSqmQosLeaseV50` (Domain B — Artery 5: Multi-WAN Neighborhood Wi-Fi / 60 GHz Mesh Sharing, `CAKE` Anti-Bufferbloat QoS $\le 5\,\mathrm{ms}$, Data-in-Motion Transport for `Scenario Zero` & 3-Stage Cooperative Community WISP/ISP)
+```json
+{
+  "@context": "urn:cid:bafkreibeta33contextv50",
+  "id": "urn:uuid:8b22c301-5520-4d8a-9c02-000000000208",
+  "type": "NeighborhoodWifiMeshAndCooperativeIspIntent",
+  "intertieNodeDid": "did:collective:node:beta-artery-intertie:cascadia-bus-01",
+  "peeredScenarioZeroStorageAndComputeNodeDid": "did:collective:node:zero-forge:cascadia-01",
+  "cooperativeIspRegulatoryStage": "STAGE_2_LICENSE_EXEMPT_COMMUNITY_WISP_ANATEL_SCM_DISPENSADO_OR_FCC_PART15",
+  "pooledUpstreamWanLinksCount": 3,
+  "aggregateSymmetricBandwidthMbps": 3000,
+  "sqmCakeMaxBufferbloatLatencyDeltaMs": 4,
+  "neighborhoodInternetCostReductionBp": 8650,
+  "localContentAddressedLanCacheHitRatioBp": 6400,
+  "vlanCrossLeakagePacketsCount": 0,
+  "ispDeepPacketInspectionBlinded": true,
+  "dataTransferForScenarioZeroEnabled": true,
+  "sharedBackhaulAndSqmQosLease": {
+    "type": "SharedBackhaulAndSqmQosLeaseV50",
+    "leaseId": "urn:lease:beta:neighborhood-wifi-mesh-sqm-cascadia-01",
+    "connectedHouseholdsCountNp": 24,
+    "rooftopMeshProtocol": "OPENWRT_BATMAN_ADV_80211S_WIFI6E_AND_60GHZ_80211AY",
+    "activeQueueManagementDiscipline": "CAKE_TRIPLE_ISOLATE_DIFFSERV4_PER_HOST_FAIRNESS",
+    "unloadedBaseRttMs": 6,
+    "loaded99thPercentileRttMs": 10,
+    "internalSovereignCommonsVlan": 30,
+    "externalSharedInternetEgressDmzVlan": 40,
+    "r0GuestStreetSanctuaryWifiEnabled": true,
+    "multiHopWireguardAndDohEgressTunnelActive": true,
+    "scenarioZeroContentAddressedLanCacheCapacityBytes": 16000000000000
+  }
+}
+```
+* **Stage 4 Deterministic Read-Back (EN):**
+  > *"Activating Scenario Beta Artery 5 Neighborhood Wi-Fi / 60 GHz Rooftop Mesh & Cooperative WISP Bridge on `cascadia-bus-01` (`SharedBackhaulAndSqmQosLeaseV50`, Stage 2 License-Exempt Community WISP — `ANATEL SCM-Dispensado <= 5,000 accesses` / `FCC Part 15`):*
+  > *• **Multi-WAN Pooling & 86.50% Cost Collapse:** Pooling `3` symmetric fiber/LEO uplinks (`3,000 Mbps` / `3.0 Gbps` aggregate bandwidth) across `24` neighborhood households over an `OpenWRT` / `B.A.T.M.A.N.-adv` (`802.11s`) Wi-Fi 6E/7 & `60 GHz` (`802.11ay`) mesh—slashing per-household monthly internet bills by `86.50%` (`8,650 bp` >= `8,000 bp` floor).*
+  > *• **Deterministic `CAKE` Anti-Bufferbloat Low Latency (`<= 5 ms`) & Local `Scenario Zero` CID Cache:** `CAKE` (`triple-isolate` per-host fair queueing) holds 99th-percentile loaded latency jitter to `+4 ms` (`6 ms` unloaded -> `10 ms` under full saturation), while the local `16.0 TB` content-addressed LAN cache serves `64.00%` (`6,400 bp`) of `Scenario Zero` (`PaaS`/`SaaS`) software/data transfers and `Scenario Iota` media locally at `10 Gbps` (`< 1 ms` LAN latency, `dataTransferForScenarioZeroEnabled: true`).*
+  > *• **Hardware Dual-VLAN Air-Gap & WireGuard DPI Shielding:** `0` packet cross-leakage (`vlanCrossLeakagePacketsCount: 0`) between `VLAN 30` (100% air-gapped Sovereign Commons Intranet) and `VLAN 40` (Shared Internet Egress DMZ + free `R0_GUEST` street sanctuary Wi-Fi), with all external traffic routed through multi-hop cooperative `WireGuard` + `DoH` tunnels (`ispDeepPacketInspectionBlinded: true`)."*

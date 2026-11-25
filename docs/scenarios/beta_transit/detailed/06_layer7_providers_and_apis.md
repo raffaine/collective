@@ -16,6 +16,7 @@ Whenever Scenario Beta reaches across `l6_l7.sock` into the legacy world, `col-a
 | **`L7-BETA-BAILMENT-03` (Gratuitous Bailment & Associative Waybill Compiler)** | Automated statutory document generator inside `col-adversaryd`. | **Purely Defensive Reach:** Generates printable and QR-verifiable **Gratuitous Neighbor Bailment Bills of Lading** (`$0.00` / `R$ 0,00` commercial tariff) for e-trikes crossing public municipal roads between neighborhood parcels. | Prevents commercial common-carrier classification or state tax/tariff harassment (`ICMS`/`ISS` exempt non-commercial mutual aid). |
 | **`L7-BETA-BEACON-04` (Genesis Beacon & encrypted DTN Relay)** | Stateless HTTPS reverse proxy / WireGuard + Reticulum relay on legacy VPS infrastructure during Pathway B Genesis. | **Transitional Bootstrap (`NodeGenesisIntent`):** Serves *The Workshop Lens* and *Anonymous Transit Appetite Lens* until the local depot DIN-rail appliance comes online. | Demoted to a zero-key encrypted packet relay once local `col-kmsd` enclave ownership is established. |
 | **`L7-BETA-GTFS-05` (Domain C Regional Rail & Public Bus `GTFS-RT` One-Way Diode)** | Municipal commuter rail, metro, ferry, and regional bus open-data feeds (`GTFS` / `GTFS-RT`, e.g., Sound Transit / Amtrak / TriMet or CPTM / Metrô /SPTrans / EMTU feeds). | **Inbound Read-Only Diode (`VLAN 40` Perimeter Mobility Hub):** Ingests live departure and delay offsets (`s`) from legacy public transit at the settlement perimeter so Domain C kneeling shuttles and solar ferries synchronize transfer arrivals. | **Strictly Unidirectional Inbound (`0` Outbound Rider Telemetry):** Never transmits rider counts, passenger identities, or internal cohort requests back to municipal transit agencies or commercial mobility platforms. |
+| **`L7-BETA-WISP-06` (Multi-WAN Neighborhood Wi-Fi Sharing, Cooperative WISP & `IXP`/`IX.br` BGP Peering Adapter)** | Stage 1 pooled commercial fiber/LEO uplinks (via `Scenario Epsilon` GPO cost-sharing); Stage 2 license-exempt community WISP (`ANATEL SCM-Dispensado` / `FCC Part 15`); Stage 3 `BGP ASN` direct wholesale peering at **`IX.br` (`PTTMetro`)** or regional **Internet Exchange Points (`IXPs`)** (following **Guifi.net**, **NYC Mesh**, **Freifunk**, and **B4RN**). | **Bidirectional `VLAN 40` Egress DMZ (`SharedBackhaulAndSqmQosLeaseV50`):** Bridges the neighborhood `OpenWRT` / `B.A.T.M.A.N.-adv` Wi-Fi 6E/7 & $60\,\mathrm{GHz}$ mesh to the global Internet with deterministic `CAKE` anti-bufferbloat QoS ($\le 5\,\mathrm{ms}$) and multi-hop `WireGuard` + `DoH` DPI blinding, while serving as the data-in-motion transport layer for `Scenario Zero`. | Slashes per-household monthly ISP tribute by $80\text{–}90\%$ (`neighborhoodInternetCostReductionBp >= 8000`), offloads $60\%+$ of traffic to local `Scenario Zero`/`Iota` content-addressed LAN caches ($1\text{–}10\,\mathrm{Gbps}$, $< 1\,\mathrm{ms}$), and enforces a hardware Dual-VLAN air-gap (`vlanCrossLeakagePacketsCount == 0` between `VLAN 30` and `VLAN 40`). |
 
 ---
 
@@ -90,6 +91,35 @@ Whenever Scenario Beta reaches across `l6_l7.sock` into the legacy world, `col-a
 }
 ```
 
+### 2.4 Multi-WAN Neighborhood Wi-Fi Sharing, `CAKE` Anti-Bufferbloat QoS & Cooperative WISP / `IXP` Peering (`L7-BETA-WISP-06`)
+```json
+{
+  "adapterId": "L7-BETA-WISP-06",
+  "transportSocket": "/run/collective/l6_l7.sock",
+  "egressZone": "VLAN_40_SHARED_INTERNET_EGRESS_DMZ",
+  "cooperativeIspRegulatoryStage": "STAGE_2_LICENSE_EXEMPT_COMMUNITY_WISP_ANATEL_SCM_DISPENSADO_OR_FCC_PART15",
+  "statutoryShieldUS": "FCC Part 15 Unlicensed Wireless (5/6/24/60 GHz) + 47 U.S.C. Section 230 / DMCA 17 U.S.C. Section 512(a) Transitory Digital Network Communications Safe-Harbor + UUNAA Cooperative Cost-Sharing",
+  "statutoryShieldBR": "Dispensa de Outorga SCM para ate 5.000 Acessos (ANATEL Resolucao 680/2017 & Resolucao 614/2013 Art. 10-A via Cadastro Mosaico) + Marco Civil da Internet (Lei 12.965/2014 Art. 18 - Isencao de Responsabilidade de Provedor de Conexao)",
+  "multiWanAndSqmTelemetry": {
+    "connectedHouseholdsCountNp": 24,
+    "pooledUpstreamWanLinksCount": 3,
+    "aggregateSymmetricBandwidthMbps": 3000,
+    "sqmDiscipline": "CAKE_TRIPLE_ISOLATE_DIFFSERV4",
+    "sqmCakeMaxBufferbloatLatencyDeltaMs": 4,
+    "neighborhoodInternetCostReductionBp": 8650,
+    "localContentAddressedLanCacheHitRatioBp": 6400
+  },
+  "airGapAndPrivacyAttestation": {
+    "internalSovereignVlan": 30,
+    "externalEgressVlan": 40,
+    "vlanCrossLeakagePacketsCount": 0,
+    "ispDeepPacketInspectionBlinded": true,
+    "multiHopWireguardAndDohActive": true,
+    "dataTransferForScenarioZeroEnabled": true
+  }
+}
+```
+
 ---
 
 ## 3. The 3-Stage Fleet & Microgrid Hardware Liberation Progression (`CCI-6`)
@@ -112,4 +142,4 @@ Scenario Beta works hand-in-hand with `Scenario Alpha` to liberate transit vehic
 | **2. Artery 2 (Domain A): Cargo-Trike Milk-Runs & Cold-Chain Handoffs** | **UUNAA Section 6 Gratuitous Neighbor Bailment (`$0.00` For-Hire Tariff):** Member-to-member cargo totes travel under private custodial bailment waybills outside commercial freight regulation. | **Transporte Associativo Próprio de Cargas + Depósito Gratuito (Arts. 627 a 646 do Código Civil — Lei 10.406/2002):** Circulação interna de bens dos próprios cooperados/associados sem fato gerador de `ICMS` ou `ISS` de frete mercantil. |
 | **3. Artery 3 (Domain B): Shared $48\,\mathrm{V}/380\,\mathrm{V}$ DC Microgrid & Solar/Battery Intertie** | **Uniform Conservation Easement Act (`UCEA`) Cross-Lot Utility Easements + `IEEE 1547` / `UL 1741` Galvanic Islanding:** Mechanical Red-Lever (`< 5 ms`) and solid-state contactors prevent any backfeed into municipal AC lines. | **Marco Legal da Geração Distribuída (Lei 14.300/2022 & REN ANEEL 1.000/2021 — `EMUC` / Cooperativa de Geração Compartilhada):** Conformidade técnica integral com **`ABNT NBR 16149`** e **`PRODIST Módulo 3`**, com seccionamento galvânico físico em `< 5 ms` pela Alavanca Vermelha. |
 | **4. Artery 4 (Domain B): Rainwater Cisterns, 72h Greywater Reed-Beds & $\ge 80\%$ River Flow Floor** | **Prior-Appropriation / Riparian Instream Flow Dedication & Onsite Greywater Reuse Permits:** Hardware-locked $\ge 8{,}000\,\mathrm{bp}$ ($80\%$) instream flow floor exceeds statutory environmental flow mandates. | **Política Nacional de Recursos Hídricos (Lei das Águas — Lei 9.433/1997) & Reúso Agrícola Local:** O piso travado em hardware de $\ge 80\%$ de vazão natural preservada no córrego supera com folga as exigências de vazão ecológica ($Q_{7,10}$ / $Q_{90}$) dos Comitês de Bacia Hidrográfica. |
-| **5. Artery 5 (Domains A, B & C): $915\,\mathrm{MHz}$ LoRa Reticulum Mesh, Dark Fiber & Handlebar DTN Sneakernet** | **FCC Part 15 Unlicensed ISM Band ($902\text{–}928\,\mathrm{MHz}$) + Private Right-of-Way Dark Fiber Easements:** Encrypted end-to-end Reticulum packets and physical NVMe courier drives require zero ISP licensing. | **Radiação Restrita Homologada `ANATEL` (Resolução 680/2017 — Faixa ISM $915\,\mathrm{MHz}$) + Rede Privada Associativa (SCM Isento para Uso Próprio Fechado):** Enlaces LoRa e sincronização física via *Sneakernet* NVMe operam $100\%$ dentro dos limites de potência irradiada sem depender de operadoras comerciais. |
+| **5. Artery 5 (Domains A, B & C): Neighborhood Wi-Fi 6E/7 & $60\,\mathrm{GHz}$ Mesh Sharing, Multi-WAN Cooperative WISP / `IXP` Peering, $915\,\mathrm{MHz}$ LoRa Reticulum, Dark Fiber & Handlebar DTN Sneakernet** | **3-Stage US/Global Cooperative WISP & Safe-Harbor Carapace:**<br>• *Stage 1 (Neighborhood Wi-Fi Cost-Sharing Pod):* **UUNAA Section 6 Cooperative Expense-Sharing + `47 U.S.C. § 230` & DMCA `17 U.S.C. § 512(a)` Transitory Digital Network Conduit Safe-Harbor** (immunizing the cooperative node from civil liability for third-party or `R0_GUEST` traffic, while multi-hop `WireGuard` blinds upstream ISP DPI).<br>• *Stage 2 (License-Exempt Community WISP):* **FCC Part 15 Unlicensed Spectrum ($902\text{–}928\,\mathrm{MHz}$ LoRa, $5\,\mathrm{GHz}$, $6\,\mathrm{GHz}$, $24\,\mathrm{GHz}$, $60\,\mathrm{GHz}$ `802.11ay`) + `UCEA` / Cooperative Utility Dark-Fiber Easements** (following the **NYC Mesh** / **Guifi.net** / **B4RN** commons network model with zero spectrum license fees).<br>• *Stage 3 (Autonomous Cooperative ISP):* **`Subchapter T` Telecom Cooperative + `ARIN`/`RIPE` Autonomous System Number (`BGP ASN`)** peering directly at regional **Internet Exchange Points (`IXPs`)** for wholesale transit. | **Chassi Brasileiro em 3 Estágios de Compartilhamento Wi-Fi Comunitário, Provedor Comunitário `SCM-Dispensado` & Peering no `IX.br` (`PTTMetro`):**<br>• *Estágio 1 (Rateio de Fibra & Malha Wi-Fi de Quadra):* **Rateio Associativo de Despesas sem Fins Lucrativos (Art. 53 CC) + `Marco Civil da Internet (Lei nº 12.965/2014, Art. 18)`** (*"O provedor de conexão à internet não será responsabilizado civilmente por danos decorrentes de conteúdo gerado por terceiros"*), blindado por túneis `WireGuard` + `DoH` contra inspeção profunda de pacotes (`DPI`).<br>• *Estágio 2 (Provedor Comunitário / Cooperativo Isento de Outorga):* **`ANATEL Resolução nº 680/2017` e `Resolução nº 614/2013 (Art. 10-A — Dispensa de Outorga de SCM para redes de até 5.000 acessos utilizando equipamentos de radiação restrita e/ou meios confinados)`**, exigindo apenas cadastro declaratório eletrônico simples no sistema `Mosaico` da ANATEL (custo zero de outorga de telecomunicações para atender até $5.000$ domicílios via malha `OpenWRT` Wi-Fi 6E/7, enlaces de $60\,\mathrm{GHz}$, fibra escura e `LoRa 915 MHz`).<br>• *Estágio 3 (Provedor Cooperativo Autônomo no `IX.br`):* **Sistema Autônomo (`ASN` junto ao `NIC.br / Registro.br`)** com *peering* `BGP` direto nos **Pontos de Troca de Tráfego do `IX.br` (`PTTMetro`)** para trânsito IP atacadista a uma fração do preço de varejo. |

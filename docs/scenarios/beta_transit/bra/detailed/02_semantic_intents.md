@@ -20,6 +20,7 @@ Toda intenção no Cenário Beta cruza a fronteira da Camada 6 (`col-gatewayd` $
 | **`FreightCourierIntent`** | Domínio A (`BetaTransitDepotNode` — Artérias 2 & 5: Transportando Cargas) | Agenda uma rota *milk-run* consolidada de Clarke-Wright ($\eta_{\mathrm{route}} \ge 6.000\,\mathrm{bp}$) empacotando itens `MaterialStockLotV50` do `Cenário Alfa` (carretéis, madeira já pré-cortada, artefatos compostos por `storageVolumeCm3` e `transportMassMg`), marmitas frias/quentes do `Cenário Gama` (`[275.150, 277.150] mK` / $\ge 333.150\,\mathrm{mK}$) e pacotes *sneakernet* do drive `DTN` NVMe de 4 TB. |
 | **`ExergyIntertieIntent`** | Domínio B (`BetaArteryIntertieNode` — Artéria 3) | Autoriza partilha par-a-par de watt-horas em barramento CC $48\,\mathrm{V}/380\,\mathrm{V}$ garantindo a reserva doméstica de sobrevivência em $R_0$ (`householdSurvivalSocFloorBp >= 3000`) e ilhamento físico `< 5 ms` pela Alavanca Vermelha Mecânica. |
 | **`HydroTransferIntent`** | Domínio B (`BetaArteryIntertieNode` — Artéria 4) | Balanceia cisternas de água de chuva, cascatas de águas cinzas de 72h em jardins filtrantes de bananeiras/papiros e laços hidrônicos PEX-a, impondo `instreamFlowPreservedBp >= 8000` ($80\%$ da vazão natural do rio). |
+| **`NeighborhoodWifiMeshAndCooperativeIspIntent`** | Domínio B (`BetaArteryIntertieNode` — Artéria 5: Dados em Movimento, Compartilhamento Wi-Fi de Bairro & Provedor Comunitário Cooperativo `WISP`/`ISP`) | Agrupa links Multi-WAN de fibra/satélite sobre uma malha de telhados `OpenWRT` / `B.A.T.M.A.N.-adv` Wi-Fi 6E/7 & $60\,\mathrm{GHz}$ (`SharedBackhaulAndSqmQosLeaseV50`), reduzindo o custo mensal de internet por domicílio em $\ge 8.000\,\mathrm{bp}$ ($80\text{–}90\%$), limitando picos de latência (*bufferbloat*) via QoS determinístico `CAKE` (`sqmCakeMaxBufferbloatLatencyDeltaMs <= 5`), servindo como espinha dorsal de transporte de dados em movimento para o `Cenário Zero` (`dataTransferForScenarioZeroEnabled == true`), impondo isolamento físico Dual-VLAN sem vazamento entre a `VLAN 30` (intranet soberana interna) e a `VLAN 40` (saída compartilhada para a Internet camuflada via WireGuard, `vlanCrossLeakagePacketsCount == 0`, `ispDeepPacketInspectionBlinded == true`), e governando a progressão em 3 estágios até um provedor comunitário isento de outorga (`ANATEL SCM-Dispensado <= 5.000 acessos` / `FCC Part 15`) e provedor cooperativo autônomo com `ASN BGP` no `IX.br` (`PTTMetro`). |
 | **`NoTransitPolygonAmendment`** | Domínios A & C + Quadra Constituinte ($N_p$) | Ratifica ou atualiza um polígono criptográfico de santuário `No-Transit` que proíbe carga pesada ou veículos não autorizados de atravessar zonas residenciais, infantis ou ecológicas silenciosas (com exceção para ambulâncias do `Cenário Qui`/`Ípsilon` conduzidas por humanos e micro-vans acessíveis em passo lento). |
 
 ---
@@ -377,3 +378,44 @@ $$\mathcal{F}_{\mathrm{beta}} = \frac{2500 \cdot S_{\mathrm{route}} + 2000 \cdot
   > *2. **`Cenário Alfa` Biblioteca de Ferramentas & Equipamentos de Campo (`mantiqueira-almox-01`):** Separados barraca de lona para 4 pessoas, isolantes térmicos, lampião solar, filtro de água e kit de reparo de trilha (`145.000 cm^3`, `24,50 kg`).*
   > *3. **`Cenário Gama` Cozinha & Despensa (`mantiqueira-01`):** Separada caixa de provisões de trilha para 3 dias + bombona de inox de 15 L de água potável (`65.000 cm^3`, `28,00 kg`). Empacotamento do porta-malas verificado: `210.000 / 420.000 cm^3` (50,00% do volume) e `52,50 / 180,00 kg` de carga útil.*
   > *4. **`Cenário Eta` Comum Florestal (`mantiqueira-crista-norte-01`):** Mapa topográfico offline (`bafybeimantiqueiratrailmapofflinev50`) sincronizado na tela da cabine e ficha não-vinculável de acampamento (`9182`) emitida com zero rastreamento de identidade."*
+
+---
+
+### 3.8 `NeighborhoodWifiMeshAndCooperativeIspIntent` & `SharedBackhaulAndSqmQosLeaseV50` (Domínio B — Artéria 5: Compartilhamento Wi-Fi / Malha de $60\,\mathrm{GHz}$ Multi-WAN no Bairro, QoS `CAKE` Anti-*Bufferbloat* $\le 5\,\mathrm{ms}$, Transporte de Dados em Movimento para o `Cenário Zero` & Provedor Comunitário Cooperativo em 3 Estágios)
+```json
+{
+  "@context": "urn:cid:bafkreibeta33contextv50",
+  "id": "urn:uuid:8b22c301-5520-4d8a-9c02-000000000208",
+  "type": "NeighborhoodWifiMeshAndCooperativeIspIntent",
+  "intertieNodeDid": "did:collective:node:beta-artery-intertie:mantiqueira-bus-01",
+  "peeredScenarioZeroStorageAndComputeNodeDid": "did:collective:node:zero-forge:mantiqueira-01",
+  "cooperativeIspRegulatoryStage": "STAGE_2_LICENSE_EXEMPT_COMMUNITY_WISP_ANATEL_SCM_DISPENSADO_OR_FCC_PART15",
+  "pooledUpstreamWanLinksCount": 3,
+  "aggregateSymmetricBandwidthMbps": 3000,
+  "sqmCakeMaxBufferbloatLatencyDeltaMs": 4,
+  "neighborhoodInternetCostReductionBp": 8650,
+  "localContentAddressedLanCacheHitRatioBp": 6400,
+  "vlanCrossLeakagePacketsCount": 0,
+  "ispDeepPacketInspectionBlinded": true,
+  "dataTransferForScenarioZeroEnabled": true,
+  "sharedBackhaulAndSqmQosLease": {
+    "type": "SharedBackhaulAndSqmQosLeaseV50",
+    "leaseId": "urn:lease:beta:neighborhood-wifi-mesh-sqm-mantiqueira-01",
+    "connectedHouseholdsCountNp": 24,
+    "rooftopMeshProtocol": "OPENWRT_BATMAN_ADV_80211S_WIFI6E_AND_60GHZ_80211AY",
+    "activeQueueManagementDiscipline": "CAKE_TRIPLE_ISOLATE_DIFFSERV4_PER_HOST_FAIRNESS",
+    "unloadedBaseRttMs": 6,
+    "loaded99thPercentileRttMs": 10,
+    "internalSovereignCommonsVlan": 30,
+    "externalSharedInternetEgressDmzVlan": 40,
+    "r0GuestStreetSanctuaryWifiEnabled": true,
+    "multiHopWireguardAndDohEgressTunnelActive": true,
+    "scenarioZeroContentAddressedLanCacheCapacityBytes": 16000000000000
+  }
+}
+```
+* **Leitura Determinística de Estágio 4 (PT-BR):**
+  > *"Ativando Ponte Comunitária de Malha Wi-Fi / 60 GHz de Telhados & Provedor Comunitário Cooperativo da Artéria 5 do Cenário Beta em `mantiqueira-bus-01` (`SharedBackhaulAndSqmQosLeaseV50`, Estágio 2: Provedor Comunitário Isento de Outorga — `ANATEL SCM-Dispensado <= 5.000 acessos` / `FCC Part 15`):*
+  > *• **Agrupamento Multi-WAN & Colapso de 86,50% no Custo Mensal:** Agrupando `3` links simétricos de fibra/satélite (`3.000 Mbps` / `3,0 Gbps` de banda agregada) entre `24` domicílios do bairro sobre uma malha `OpenWRT` / `B.A.T.M.A.N.-adv` (`802.11s`) Wi-Fi 6E/7 e `60 GHz` (`802.11ay`)—derrubando a conta mensal de internet por família em `86,50%` (`8.650 bp` >= piso de `8.000 bp`).*
+  > *• **Latência Ultrabaixa Determinística `CAKE` Anti-Bufferbloat (`<= 5 ms`) & Cache LAN Local do `Cenário Zero`:** O escalonador `CAKE` (`triple-isolate` com justiça estrita por domicílio) mantém a variação de latência no percentil 99 sob saturação máxima em `+4 ms` (`6 ms` em repouso -> `10 ms` sob carga máxima), enquanto o cache LAN local endereçado por conteúdo de `16,0 TB` atende `64,00%` (`6.400 bp`) das transferências de dados/pacotes do `Cenário Zero` (`PaaS`/`SaaS`) e acervos do `Cenário Iota` localmente a `10 Gbps` (`< 1 ms` de latência LAN, `dataTransferForScenarioZeroEnabled: true`).*
+  > *• **Isolamento Físico Dual-VLAN & Blindagem WireGuard contra DPI:** `0` vazamento de pacotes entre redes (`vlanCrossLeakagePacketsCount: 0`) separando a `VLAN 30` (Intranet Soberana dos Comuns $100\%$ isolada) da `VLAN 40` (DMZ de Saída Compartilhada para a Internet + Wi-Fi aberto de calçada para o santuário `R0_GUEST`), com todo o tráfego externo roteado por túneis multi-salto `WireGuard` + `DoH` (`ispDeepPacketInspectionBlinded: true`)."*
