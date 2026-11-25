@@ -359,3 +359,101 @@ flowchart TD
   </process>
 </definitions>
 ```
+
+---
+
+### 2.6 Plantas Pareadas do Laço de Descanso como Fluxos BPMN: Cama Desmontável de Madeira Kigumi & Colchão Modular Federado de Molas sem Cola (`AlphaRestLoopBedAndMattressCompositeProcess`)
+
+Para sustentar o **Laço Fundamental de Descanso & Recuperação** na simulação Oásis (`Camada 1b`, jogo & ambiente canário) e nos quartos domésticos e abrigos do território (`Cenário Zeta`, `Cenário Sigma` e atuação restauradora do sono nos ativos de `Vitalidade` e `Equilíbrio` d'***O Terceiro Olho*** no `Cenário Tau`), o `col-orchestratord` executa o fluxo BPMN federado abaixo—reunindo insumos do **`Cenário Eta`** (madeira de manejo), **`Cenário Mi`** (aço-mola `SAE 1070` recuperado e carretéis de TPU 95A reciclado), **`Cenário Teta`** (384 molas helicoidais temperadas), **`Cenário Ni`** (bolsos costurados de cânhamo/algodão, manta de lã de ovelha + fibra de coco e capa em linho com zíper $360^\circ$) e do próprio **`Cenário Alfa`** (longarinas e ripas já pré-cortadas `DEVELOPED_INTERMEDIATE` com atalho de serra bruta, amortecedores e bordas giroide em TPU 3D e montagem em costura pesada), entregando o conjunto completo de `61,30 kg` pelo **`Cenário Beta`**:
+
+```mermaid
+flowchart TD
+    Start["Receber Ordem Pareada do Laço de Descanso:<br/>1. SimpleKigumiWoodFrameBedBlueprintV50 (bafkreibedframewoodkigumiv50)<br/>2. ModularSpringSupportedMattressBlueprintV50 (bafkreimattressmodularspringv50)"] --> ForkBedMattress["Divisão Paralela: Fabricação da Cama & do Colchão de Molas"]
+
+    subgraph BED["Planta 1: Cama Desmontável de Madeira Kigumi (34,50 kg, 98.000 cm^3)"]
+        B_Wood{"Longarinas (40x140x2080) & 14 Ripas<br/>Pré-Cortadas DEVELOPED_INTERMEDIATE no Almoxarifado?"}
+        B_Wood -- "Sim (Estoque Eta -> Alfa)" --> B_Kigumi["Pular Serra Bruta & Plaina!<br/>Usinar Furas e Cunhas Cônicas Kigumi (cell-cnc-gantry-01)<br/>+ Recatalogar 900g de Sobras p/ Cunhas"]
+        B_Wood -- "Não (Puxar Prancha Eta Bruta)" --> B_Saw["Desdobrar & Aparelhar Prancha conforme Mapa SVG"] --> B_Kigumi
+        B_TPU["Extrusar 800g de TPU 95A Reciclado do Cenário Mi<br/>4x Sapatas de Piso + 28x Amortecedores Antirrangido (<= 22,0 dBA)"] --> B_Join["Acabamento Zero-COV (Linhaça/Cera) & Pacote Plano<br/>(toolFreeDisassemblyTimeS: 240 s <= 300 s)"]
+        B_Kigumi --> B_Join
+    end
+
+    subgraph MAT["Planta 2: Colchão Modular de Molas Ensacadas sem Cola (26,80 kg, 176.000 cm^3, glueMassMg == 0)"]
+        M_Theta["Sucata SAE 1070 Cenário Mi -> Trefilação Cenário Teta<br/>& Têmpera a 533.150 mK: 384x Molas Helicoidais de 3 Zonas (13,40 kg)"]
+        M_Nu["Tecelagem Cenário Ni: Costurar Bolsos Respiráveis de Cânhamo/Algodão,<br/>Cardar Manta 40mm de Lã + Fibra de Coco & Capa em Linho Zíper 360° (11,20 kg)"]
+        M_AlphaTPU["TPU Reciclado Cenário Mi -> Alfa cell-3dprint-voron-01:<br/>Imprimir Bordas Perimetrais Respiráveis em Treliça Giroide (2,20 kg)"]
+        M_Theta --> M_Assemble["Bancada Têxtil Alfa (cell-textile-walkingfoot-03):<br/>Inserir 384 Molas nos Bolsos de Cânhamo, Encaixar Quadro Giroide TPU (0 mg Cola),<br/>Assentar Manta de Lã/Coco & Fechar Zíper 360°"]
+        M_Nu --> M_Assemble
+        M_AlphaTPU --> M_Assemble
+    end
+
+    ForkBedMattress --> B_Wood
+    ForkBedMattress --> B_TPU
+    ForkBedMattress --> M_Theta
+    ForkBedMattress --> M_Nu
+    ForkBedMattress --> M_AlphaTPU
+
+    B_Join --> Metrology["Portão de Metrologia & Deflexão Ergonômica do Laço de Descanso:<br/>Validar Rigidez Lombar (4.200 N/m), 0 COV & Encaixe < 5 min Sem Ferramentas"]
+    M_Assemble --> Metrology
+    Metrology --> BetaHandoff["Entrega em Viagem Única pelo Cenário Beta (ARTICULATED_TRIKE_TRAILER_180KG):<br/>Total 61.300.000 mg (61,30 kg) & 274.000 cm^3 -> Ativa Laço de Descanso em Zeta / Sigma / Tau Terceiro Olho"]
+```
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL"
+             xmlns:collective="https://schema.collective.org/v5/bpmn"
+             id="Definitions_AlphaRestLoopBedAndMattress_v33"
+             targetNamespace="https://schema.collective.org/v5/alpha/bpmn">
+
+  <process id="AlphaRestLoopBedAndMattressCompositeProcess" name="Plantas Pareadas do Laço de Descanso: Cama Desmontável de Madeira Kigumi &amp; Colchão Modular Federado de Molas sem Cola" isExecutable="true">
+    <extensionElements>
+      <collective:invariants floatAllowed="false" glueMassMg="0" maxToolFreeDisassemblyTimeS="300" restLoopActuation="true" />
+    </extensionElements>
+
+    <startEvent id="Start_RestLoopPairBuild" name="Receber ArtifactFabricationIntents Pareados de Cama &amp; Colchão de Molas" />
+
+    <parallelGateway id="Gateway_ForkBedAndMattress" name="Dividir Fluxos Paralelos de Cama de Madeira &amp; Colchão Federado de Molas" />
+    <sequenceFlow id="Flow_RL01" sourceRef="Start_RestLoopPairBuild" targetRef="Gateway_ForkBedAndMattress" />
+
+    <!-- Fluxo A: SimpleKigumiWoodFrameBedBlueprintV50 (Madeira Eta / Atalho Pré-Cortado Alfa + Amortecedores TPU Mi) -->
+    <serviceTask id="Task_BedFrame_MillKigumiRailsAndSlats" name="Fluxo Cama (cell-cnc-gantry-01): Atalho de Serra Bruta Usando Longarinas Pré-Cortadas (2080mm) &amp; 14 Ripas Abauladas + Recatalogar 900g de Sobras"
+                 collective:daemon="col-plcd" />
+    <sequenceFlow id="Flow_RL02_BedWood" sourceRef="Gateway_ForkBedAndMattress" targetRef="Task_BedFrame_MillKigumiRailsAndSlats" />
+
+    <serviceTask id="Task_BedFrame_3DPrintTpuAcousticDampers" name="Fluxo Cama (cell-3dprint-voron-01): Extrusar 800000 mg de TPU 95A Reciclado do Cenário Mi em 4 Sapatas &amp; 28 Amortecedores de Ripas (&lt;= 2200 cB)"
+                 collective:daemon="col-plcd" />
+    <sequenceFlow id="Flow_RL02_BedTpu" sourceRef="Gateway_ForkBedAndMattress" targetRef="Task_BedFrame_3DPrintTpuAcousticDampers" />
+
+    <!-- Fluxo B: ModularSpringSupportedMattressBlueprintV50 (Mi -> Teta 384 Molas + Ni Lã/Coco/Capa + Alfa Borda Giroide TPU) -->
+    <serviceTask id="Task_Mattress_ReceiveThetaTemperedSprings" name="Fluxo Colchão (Cenário Mi -&gt; Cenário Teta): Receber 384 Molas Helicoidais Temperadas SAE 1070 de 3 Zonas (arame 2000 um, 13400000 mg, 42000 cm3)"
+                 collective:daemon="col-commonsd" />
+    <sequenceFlow id="Flow_RL02_MatSprings" sourceRef="Gateway_ForkBedAndMattress" targetRef="Task_Mattress_ReceiveThetaTemperedSprings" />
+
+    <serviceTask id="Task_Mattress_ReceiveNuPocketSleevesAndWoolTicking" name="Fluxo Colchão (Cenário Ni): Receber Bolsos de Cânhamo Costurados, Manta 40mm de Lã + Fibra de Coco &amp; Capa em Linho Zíper 360° (11200000 mg, 96000 cm3)"
+                 collective:daemon="col-commonsd" />
+    <sequenceFlow id="Flow_RL02_MatTextiles" sourceRef="Gateway_ForkBedAndMattress" targetRef="Task_Mattress_ReceiveNuPocketSleevesAndWoolTicking" />
+
+    <serviceTask id="Task_Mattress_3DPrintGyroidEdgeBolsters" name="Fluxo Colchão (cell-3dprint-voron-01): Extrusar 2200000 mg de TPU 95A Reciclado do Cenário Mi em Bordas Perimetrais Respiráveis Giroide"
+                 collective:daemon="col-plcd" />
+    <sequenceFlow id="Flow_RL02_MatTpu" sourceRef="Gateway_ForkBedAndMattress" targetRef="Task_Mattress_3DPrintGyroidEdgeBolsters" />
+
+    <parallelGateway id="Gateway_JoinBedAndMattressStreams" name="Unir Subcomponentes da Cama &amp; do Colchão" />
+    <sequenceFlow id="Flow_RL03_B1" sourceRef="Task_BedFrame_MillKigumiRailsAndSlats" targetRef="Gateway_JoinBedAndMattressStreams" />
+    <sequenceFlow id="Flow_RL03_B2" sourceRef="Task_BedFrame_3DPrintTpuAcousticDampers" targetRef="Gateway_JoinBedAndMattressStreams" />
+    <sequenceFlow id="Flow_RL03_M1" sourceRef="Task_Mattress_ReceiveThetaTemperedSprings" targetRef="Gateway_JoinBedAndMattressStreams" />
+    <sequenceFlow id="Flow_RL03_M2" sourceRef="Task_Mattress_ReceiveNuPocketSleevesAndWoolTicking" targetRef="Gateway_JoinBedAndMattressStreams" />
+    <sequenceFlow id="Flow_RL03_M3" sourceRef="Task_Mattress_3DPrintGyroidEdgeBolsters" targetRef="Gateway_JoinBedAndMattressStreams" />
+
+    <serviceTask id="Task_AssembleGlueFreeMattressAndFlatPackBed" name="Montar Matriz de Molas Ensacadas Sem Cola (glueMassMg == 0, Zíper 360°) em cell-textile-walkingfoot-03 &amp; Embalar Cama Kigumi Plana (240s)"
+                 collective:daemon="col-commonsd" />
+    <sequenceFlow id="Flow_RL04" sourceRef="Gateway_JoinBedAndMattressStreams" targetRef="Task_AssembleGlueFreeMattressAndFlatPackBed" />
+
+    <serviceTask id="Task_QueueScenarioBetaSingleTrikeDeliveryAndBindRestLoop" name="Agendar Entrega Única no Cenário Beta ARTICULATED_TRIKE_TRAILER_180KG (61300000 mg, 274000 cm3) &amp; Registrar Ativo do Laço de Descanso p/ Zeta/Sigma/Tau"
+                 collective:daemon="col-orchestratord" />
+    <sequenceFlow id="Flow_RL05" sourceRef="Task_AssembleGlueFreeMattressAndFlatPackBed" targetRef="Task_QueueScenarioBetaSingleTrikeDeliveryAndBindRestLoop" />
+
+    <endEvent id="End_RestLoopBedAndMattressDelivered" name="Cama de Madeira Kigumi &amp; Colchão Modular de Molas Prontos para o Laço de Descanso no Oásis e na Vida Real" />
+    <sequenceFlow id="Flow_RL06" sourceRef="Task_QueueScenarioBetaSingleTrikeDeliveryAndBindRestLoop" targetRef="End_RestLoopBedAndMattressDelivered" />
+  </process>
+</definitions>
+```

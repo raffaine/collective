@@ -359,3 +359,101 @@ flowchart TD
   </process>
 </definitions>
 ```
+
+---
+
+### 2.6 Rest-Loop Paired Blueprints-as-Workflows: Knock-Down Kigumi Wood-Frame Bed & Federated Glue-Free Spring-Supported Mattress (`AlphaRestLoopBedAndMattressCompositeProcess`)
+
+To support the initial **Rest & Recovery Loop** in the Oasis simulation (`Layer 1b` game/canary) and in real-life domestic/sanctuary bedrooms (`Scenario Zeta`, `Scenario Sigma`, and `Scenario Tau`'s ***Third Eye*** `Vitality` & `Equilibrium` restorative-sleep actuation), `col-orchestratord` executes the federated cross-scenario BPMN workflow below—sourcing inputs from **`Scenario Eta`** (managed timber), **`Scenario Mu`** (salvaged `SAE 1070` spring steel & recycled TPU 95A spools), **`Scenario Theta`** (384 stress-relief tempered helical coil springs), **`Scenario Nu`** (sewn hemp/cotton pocket sleeves, carded sheep's wool + coconut-coir comfort batting & 360-degree zippered linen ticking), and **`Scenario Alpha`** (`DEVELOPED_INTERMEDIATE` pre-cut bed rails/slats with rough-saw bypass, 3D-printed TPU dampers & gyroid edge bolsters, and walking-foot assembly), and handing off the complete `61.30 kg` bed + mattress bundle to **`Scenario Beta`**:
+
+```mermaid
+flowchart TD
+    Start["Receive Paired Rest-Loop Fabrication Order:<br/>1. SimpleKigumiWoodFrameBedBlueprintV50 (bafkreibedframewoodkigumiv50)<br/>2. ModularSpringSupportedMattressBlueprintV50 (bafkreimattressmodularspringv50)"] --> ForkBedMattress["Parallel Fork: Bed Frame & Spring Mattress Builds"]
+
+    subgraph BED["Blueprint 1: Simple Knock-Down Kigumi Wood-Frame Bed (34.50 kg, 98,000 cm^3)"]
+        B_Wood{"Pre-Cut DEVELOPED_INTERMEDIATE<br/>Rails (40x140x2080) & 14 Slats in Crib?"}
+        B_Wood -- "Yes (Eta -> Alpha Crib Stock)" --> B_Kigumi["Bypass Rip-Saw & Planer!<br/>Mill Tapered Kigumi Mortises & Wedges (cell-cnc-gantry-01)<br/>+ Auto-Catalog 900g Wedge Offcuts"]
+        B_Wood -- "No (Pull Raw Eta Plank)" --> B_Saw["Rip-Saw & Plane Raw Timber per SVG Map"] --> B_Kigumi
+        B_TPU["Extrude 800g Scenario Mu Recycled TPU 95A<br/>4x Floor Pads + 28x Anti-Creak Slat Dampers (<= 22.0 dBA)"] --> B_Join["Zero-VOC Linseed/Beeswax Finish & Flat-Pack Bundle<br/>(toolFreeDisassemblyTimeS: 240 s <= 300 s)"]
+        B_Kigumi --> B_Join
+    end
+
+    subgraph MAT["Blueprint 2: Glue-Free Modular Pocket-Spring Mattress (26.80 kg, 176,000 cm^3, glueMassMg == 0)"]
+        M_Theta["Scenario Mu SAE 1070 Scrap -> Scenario Theta Wire Drawing<br/>& 533,150 mK Tempering: 384x 3-Zone Helical Coil Springs (13.40 kg)"]
+        M_Nu["Scenario Nu Textile Mill: Sew Breathable Hemp/Cotton Pocket Sleeves,<br/>Card 40mm Wool + Coconut Coir Topper & 360-Zip Linen Ticking (11.20 kg)"]
+        M_AlphaTPU["Scenario Mu Recycled TPU -> Alpha cell-3dprint-voron-01:<br/>Print Breathable Open-Cell Gyroid Perimeter Edge Bolsters (2.20 kg)"]
+        M_Theta --> M_Assemble["Alpha Walking-Foot Bay (cell-textile-walkingfoot-03):<br/>Insert 384 Coils into Hemp Pockets, Clip into TPU Gyroid Frame (0 mg Glue),<br/>Layer Wool/Coir Topper & Zip 360-Degree Cover"]
+        M_Nu --> M_Assemble
+        M_AlphaTPU --> M_Assemble
+    end
+
+    ForkBedMattress --> B_Wood
+    ForkBedMattress --> B_TPU
+    ForkBedMattress --> M_Theta
+    ForkBedMattress --> M_Nu
+    ForkBedMattress --> M_AlphaTPU
+
+    B_Join --> Metrology["Rest-Loop Metrology & Ergonomic Deflection Gate:<br/>Verify 3-Zone Lumbar Stiffness (4,200 N/m), 0 VOC & < 5 min Knock-Down Fit"]
+    M_Assemble --> Metrology
+    Metrology --> BetaHandoff["Single-Trip Scenario Beta Milk-Run Handoff (ARTICULATED_TRIKE_TRAILER_180KG):<br/>Combined 61,300,000 mg (61.30 kg) & 274,000 cm^3 -> Actuates Zeta / Sigma / Tau Third Eye Rest Loop"]
+```
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL"
+             xmlns:collective="https://schema.collective.org/v5/bpmn"
+             id="Definitions_AlphaRestLoopBedAndMattress_v33"
+             targetNamespace="https://schema.collective.org/v5/alpha/bpmn">
+
+  <process id="AlphaRestLoopBedAndMattressCompositeProcess" name="Rest-Loop Paired Blueprints: Knock-Down Kigumi Wood-Frame Bed &amp; Federated Glue-Free Spring Mattress" isExecutable="true">
+    <extensionElements>
+      <collective:invariants floatAllowed="false" glueMassMg="0" maxToolFreeDisassemblyTimeS="300" restLoopActuation="true" />
+    </extensionElements>
+
+    <startEvent id="Start_RestLoopPairBuild" name="Receive Paired Bed Frame &amp; Spring Mattress ArtifactFabricationIntents" />
+
+    <parallelGateway id="Gateway_ForkBedAndMattress" name="Fork Parallel Bed Frame &amp; Federated Spring Mattress Streams" />
+    <sequenceFlow id="Flow_RL01" sourceRef="Start_RestLoopPairBuild" targetRef="Gateway_ForkBedAndMattress" />
+
+    <!-- Stream A: SimpleKigumiWoodFrameBedBlueprintV50 (Eta Timber / Alpha Pre-Cut Short-Circuit + Mu Recycled TPU Dampers) -->
+    <serviceTask id="Task_BedFrame_MillKigumiRailsAndSlats" name="Bed Stream (cell-cnc-gantry-01): Short-Circuit Rough Saw Using Pre-Cut Eucalyptus Rails (2080mm) &amp; 14 Cambered Slats + Re-Catalog 900g Wedge Offcuts"
+                 collective:daemon="col-plcd" />
+    <sequenceFlow id="Flow_RL02_BedWood" sourceRef="Gateway_ForkBedAndMattress" targetRef="Task_BedFrame_MillKigumiRailsAndSlats" />
+
+    <serviceTask id="Task_BedFrame_3DPrintTpuAcousticDampers" name="Bed Stream (cell-3dprint-voron-01): Extrude 800000 mg Scenario Mu Recycled TPU 95A into 4 Floor Pads &amp; 28 Slat Pocket Dampers (&lt;= 2200 cB)"
+                 collective:daemon="col-plcd" />
+    <sequenceFlow id="Flow_RL02_BedTpu" sourceRef="Gateway_ForkBedAndMattress" targetRef="Task_BedFrame_3DPrintTpuAcousticDampers" />
+
+    <!-- Stream B: ModularSpringSupportedMattressBlueprintV50 (Mu -> Theta 384 Coils + Nu Wool/Coir/Ticking + Alpha TPU Gyroid Edge) -->
+    <serviceTask id="Task_Mattress_ReceiveThetaTemperedSprings" name="Mattress Stream (Scenario Mu -&gt; Scenario Theta): Intake 384 Tempered SAE 1070 3-Zone Helical Coil Springs (2000 um wire, 13400000 mg, 42000 cm3)"
+                 collective:daemon="col-commonsd" />
+    <sequenceFlow id="Flow_RL02_MatSprings" sourceRef="Gateway_ForkBedAndMattress" targetRef="Task_Mattress_ReceiveThetaTemperedSprings" />
+
+    <serviceTask id="Task_Mattress_ReceiveNuPocketSleevesAndWoolTicking" name="Mattress Stream (Scenario Nu): Intake Sewn Hemp Pocket Sleeves, 40mm Carded Wool + Coconut Coir Topper &amp; 360-Zip Linen Ticking (11200000 mg, 96000 cm3)"
+                 collective:daemon="col-commonsd" />
+    <sequenceFlow id="Flow_RL02_MatTextiles" sourceRef="Gateway_ForkBedAndMattress" targetRef="Task_Mattress_ReceiveNuPocketSleevesAndWoolTicking" />
+
+    <serviceTask id="Task_Mattress_3DPrintGyroidEdgeBolsters" name="Mattress Stream (cell-3dprint-voron-01): Extrude 2200000 mg Scenario Mu Recycled TPU 95A into Breathable Open-Cell Gyroid Perimeter Edge Bolsters"
+                 collective:daemon="col-plcd" />
+    <sequenceFlow id="Flow_RL02_MatTpu" sourceRef="Gateway_ForkBedAndMattress" targetRef="Task_Mattress_3DPrintGyroidEdgeBolsters" />
+
+    <parallelGateway id="Gateway_JoinBedAndMattressStreams" name="Join Bed &amp; Mattress Sub-Components" />
+    <sequenceFlow id="Flow_RL03_B1" sourceRef="Task_BedFrame_MillKigumiRailsAndSlats" targetRef="Gateway_JoinBedAndMattressStreams" />
+    <sequenceFlow id="Flow_RL03_B2" sourceRef="Task_BedFrame_3DPrintTpuAcousticDampers" targetRef="Gateway_JoinBedAndMattressStreams" />
+    <sequenceFlow id="Flow_RL03_M1" sourceRef="Task_Mattress_ReceiveThetaTemperedSprings" targetRef="Gateway_JoinBedAndMattressStreams" />
+    <sequenceFlow id="Flow_RL03_M2" sourceRef="Task_Mattress_ReceiveNuPocketSleevesAndWoolTicking" targetRef="Gateway_JoinBedAndMattressStreams" />
+    <sequenceFlow id="Flow_RL03_M3" sourceRef="Task_Mattress_3DPrintGyroidEdgeBolsters" targetRef="Gateway_JoinBedAndMattressStreams" />
+
+    <serviceTask id="Task_AssembleGlueFreeMattressAndFlatPackBed" name="Assemble Glue-Free Pocket-Spring Matrix (glueMassMg == 0, 360-Zipper) on cell-textile-walkingfoot-03 &amp; Flat-Pack Kigumi Bed Frame (240s Knock-Down)"
+                 collective:daemon="col-commonsd" />
+    <sequenceFlow id="Flow_RL04" sourceRef="Gateway_JoinBedAndMattressStreams" targetRef="Task_AssembleGlueFreeMattressAndFlatPackBed" />
+
+    <serviceTask id="Task_QueueScenarioBetaSingleTrikeDeliveryAndBindRestLoop" name="Queue Single-Trip Scenario Beta ARTICULATED_TRIKE_TRAILER_180KG (61300000 mg, 274000 cm3) &amp; Register Rest-Loop Asset for Zeta/Sigma/Tau Third Eye"
+                 collective:daemon="col-orchestratord" />
+    <sequenceFlow id="Flow_RL05" sourceRef="Task_AssembleGlueFreeMattressAndFlatPackBed" targetRef="Task_QueueScenarioBetaSingleTrikeDeliveryAndBindRestLoop" />
+
+    <endEvent id="End_RestLoopBedAndMattressDelivered" name="Kigumi Wood Bed &amp; Modular Spring Mattress Ready for Oasis &amp; Real-Life Rest Loop" />
+    <sequenceFlow id="Flow_RL06" sourceRef="Task_QueueScenarioBetaSingleTrikeDeliveryAndBindRestLoop" targetRef="End_RestLoopBedAndMattressDelivered" />
+  </process>
+</definitions>
+```

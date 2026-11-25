@@ -400,3 +400,266 @@ $$\mathcal{F}_{\mathrm{alpha}} = \frac{2500 \cdot S_{\mathrm{tol}} + 2000 \cdot 
   > *2. **Timber Joinery Branch (`cell-cnc-gantry-01`):** Found matching `DEVELOPED_INTERMEDIATE` pre-cut Eucalyptus blank `40x60x850 mm` (`2,040 cm^3`, `1.68 kg`) in Cantilever Rack — **dynamically bypassing rough-sawing and 4-side planing tasks**. Usable 140 mm offcut remnant (`280.0 g`, `336 cm^3`) will be automatically re-cataloged into Domain B Crib as `precut-eucalyptus-remnant-40x60x140-014r`.*
   > *3. **CNC Metal Branch (`cell-lathe-mill-02`):** Turning 6061-T6 aluminum bearing sleeve (`38.100 mm` OD bar `RAW_FEEDSTOCK`, `520.0 g` consumed, `450 cm^3`).*
   > *4. **Composite Joinery, Storage & Transport Envelope:** Assembling 3D-printed housing + pre-cut wood strut + machined aluminum sleeve into finished composite artifact (`750x120x40 mm`). Occupied crib storage space: `3,600 cm^3` (staged inputs `4,890 cm^3` <= `142,000 cm^3` free rack capacity). Gross transport weight: `2.150 kg` (`2,150,000 mg`), assigned to `CARGO_BIKE_EURO_TOTE_45KG` for `Scenario Beta` delivery."*
+
+---
+
+### 3.8 `ArtifactFabricationIntent` — Blueprint 1: Simple Knock-Down Kigumi Wood-Frame Bed (`SimpleKigumiWoodFrameBedBlueprintV50`: `Scenario Eta` Managed Timber / `Scenario Alpha` Pre-Cut Rails & Slats + `Scenario Mu` Recycled TPU Anti-Creak Dampers)
+```json
+{
+  "@context": "urn:cid:bafkreialpha33contextv50",
+  "id": "urn:uuid:7a11b201-4410-4c9a-9b01-000000000108",
+  "type": "ArtifactFabricationIntent",
+  "blueprintClass": "SimpleKigumiWoodFrameBedBlueprintV50",
+  "blueprintSpecificationCid": "urn:cid:bafkreibedframewoodkigumiv50",
+  "executableBpmnProcessId": "AlphaKigumiWoodFrameBedBlueprintProcess",
+  "restLoopVitalityAndEquilibriumActuationEnabled": true,
+  "toolFreeDisassemblyTimeS": 240,
+  "acousticCreakFloorCb": 2200,
+  "visualArtifactBundle": {
+    "type": "VisualArtifactBundleV50",
+    "gltfExplodedViewCid": "urn:cid:bafybeigltfkigumibedframeexplodedv50",
+    "stepCadGeometryCid": "urn:cid:bafybeistepkigumibedframebrepv50",
+    "svgNestingLayoutCid": "urn:cid:bafybeisvgbedrailsandslatsnestingv50",
+    "eInkAssemblyCardCid": "urn:cid:bafkreieink1bitkigumibedcardv50"
+  },
+  "recursiveCompositeBuildTree": {
+    "type": "RecursiveCompositeNodeV50",
+    "nodeId": "root-simple-kigumi-wood-frame-bed-2080x1460",
+    "modalityClass": "MULTI_MATERIAL_COMPOSITE_ASSEMBLY",
+    "bpmnSubProcessId": "SubProcess_BedFrameKigumiJoineryAndMetrology",
+    "childCompositeNodes": [
+      {
+        "nodeId": "subnode-01-precut-hardwood-side-rails-and-corner-posts",
+        "modalityClass": "TIMBER_JOINERY_WOOD",
+        "assignedWorkcellId": "cell-cnc-gantry-01",
+        "bpmnSubProcessId": "SubProcess_TimberJoineryBypassRoughSaw",
+        "sourceScenario": "SCN-ETA-FORESTRY_VIA_SCN-ALPHA-FAB_CRIB",
+        "preCutDevelopedStockShortCircuit": true,
+        "skippedRoughSawingAndPlaningTasks": [
+          "Task_RipSawRoughTimberPlank",
+          "Task_FourSideThicknessPlaner"
+        ],
+        "consumedMaterialLot": {
+          "type": "MaterialStockLotV50",
+          "lotId": "urn:stock:alpha-precut-eucalyptus-bed-rails-40x140x2080-lot-05",
+          "materialClass": "KILN_DRIED_EUCALYPTUS_PRECUT_BED_RAILS_AND_POSTS",
+          "materialMaturityState": "DEVELOPED_INTERMEDIATE",
+          "consumedMassMg": 21800000,
+          "remnantOffcutMassMg": 900000,
+          "reCatalogedRemnantLotId": "urn:stock:precut-eucalyptus-kigumi-wedge-blanks-05r",
+          "storageVolumeCm3": 58000,
+          "boundingBoxXUm": 2080000,
+          "boundingBoxYUm": 280000,
+          "boundingBoxZUm": 100000,
+          "rackSlotClass": "CANTILEVER_TIMBER_RACK",
+          "humidityCeilingRhBp": 5500,
+          "transportMassMg": 21800000
+        }
+      },
+      {
+        "nodeId": "subnode-02-fourteen-breathable-cambered-hardwood-slats",
+        "modalityClass": "TIMBER_JOINERY_WOOD",
+        "assignedWorkcellId": "cell-cnc-gantry-01",
+        "bpmnSubProcessId": "SubProcess_CamberedBedSlatsMilling",
+        "sourceScenario": "SCN-ETA-FORESTRY_VIA_SCN-ALPHA-FAB_CRIB",
+        "preCutDevelopedStockShortCircuit": true,
+        "consumedMaterialLot": {
+          "type": "MaterialStockLotV50",
+          "lotId": "urn:stock:alpha-precut-slats-20x70x1380-14pack-09",
+          "materialClass": "KILN_DRIED_FLEX_HARDWOOD_SLAT_BUNDLE_14X",
+          "materialMaturityState": "DEVELOPED_INTERMEDIATE",
+          "consumedMassMg": 11900000,
+          "remnantOffcutMassMg": 0,
+          "storageVolumeCm3": 36000,
+          "boundingBoxXUm": 1380000,
+          "boundingBoxYUm": 280000,
+          "boundingBoxZUm": 95000,
+          "rackSlotClass": "CANTILEVER_TIMBER_RACK",
+          "humidityCeilingRhBp": 5500,
+          "transportMassMg": 11900000
+        }
+      },
+      {
+        "nodeId": "subnode-03-3dprinted-tpu-anticreak-foot-pads-and-slat-dampers",
+        "modalityClass": "ADDITIVE_3D_POLYMER",
+        "assignedWorkcellId": "cell-3dprint-voron-01",
+        "bpmnSubProcessId": "SubProcess_AdditiveTpuDampers",
+        "sourceScenario": "SCN-MU-CIRCULAR_RECYCLED_TPU_SPOOL",
+        "consumedMaterialLot": {
+          "type": "MaterialStockLotV50",
+          "lotId": "urn:stock:mu-recycled-tpu95a-1750um-drybox-12",
+          "materialClass": "RECYCLED_TPU_95A_ELASTOMER_1750UM_SPOOL",
+          "materialMaturityState": "RAW_FEEDSTOCK",
+          "filamentDiameterUm": 1750,
+          "linearConsumedUm": 265000000,
+          "consumedMassMg": 800000,
+          "remainingSpoolMassAfterMg": 1200000,
+          "storageVolumeCm3": 4000,
+          "boundingBoxXUm": 250000,
+          "boundingBoxYUm": 250000,
+          "boundingBoxZUm": 64000,
+          "rackSlotClass": "DRYBOX_FILAMENT_CAROUSEL",
+          "humidityCeilingRhBp": 1500,
+          "transportMassMg": 800000
+        }
+      }
+    ]
+  },
+  "finishedCompositeArtifactEnvelope": {
+    "type": "MaterialStockLotV50",
+    "lotId": "urn:artifact:finished-kigumi-wood-frame-bed-2026-301",
+    "materialMaturityState": "FINISHED_DURABLE_ARTIFACT",
+    "assembledFootprintXUm": 2080000,
+    "assembledFootprintYUm": 1460000,
+    "assembledFootprintZUm": 850000,
+    "consumedMassMg": 34500000,
+    "storageVolumeCm3": 98000,
+    "boundingBoxXUm": 2080000,
+    "boundingBoxYUm": 350000,
+    "boundingBoxZUm": 135000,
+    "rackSlotClass": "CANTILEVER_TIMBER_RACK",
+    "transportMassMg": 34500000,
+    "transitContainerClass": "ARTICULATED_TRIKE_TRAILER_180KG",
+    "scenarioBetaTransitHandoffReady": true
+  },
+  "cribStorageAndExergyVerification": {
+    "totalStagedInputStorageVolumeCm3": 98000,
+    "cribAvailableFreeRackVolumeCm3": 450000,
+    "totalExergyBudgetJ": 4200000
+  }
+}
+```
+* **Stage 4 Deterministic Read-Back (EN):**
+  > *"Executing Rest-Loop Blueprint 1 `SimpleKigumiWoodFrameBedBlueprintV50` (`bafkreibedframewoodkigumiv50`, assembled double bed `2080x1460x850 mm`, tool-free knock-down disassembly in `240 s` <= `300 s`):*
+  > *1. **Timber Frame & Slat Branches (`cell-cnc-gantry-01`, `Scenario Eta` -> `Scenario Alpha` Pre-Cut Crib Stock):** Found matching `DEVELOPED_INTERMEDIATE` pre-cut kiln-dried Eucalyptus bed rails/corner posts (`58,000 cm^3`, `21.80 kg`) and 14 cambered breathable slats (`36,000 cm^3`, `11.90 kg`) — **dynamically bypassing rough-sawing and 4-side planing**. Milling interlocking tapered Kigumi mortises & wedges and re-cataloging `900.0 g` of offcuts as wedge blanks (`05r`). Sealed with zero-VOC linseed oil & beeswax.*
+  > *2. **Recycled TPU Acoustic Damper Branch (`cell-3dprint-voron-01`, `Scenario Mu` Feedstock):** Extruding `800.0 g` (`265.0 m`) of recycled TPU 95A into 4 floor isolation pads and 28 slat-pocket dampers (`acousticCreakFloorCb: 2,200 cB` / `22.0 dBA`).*
+  > *3. **Flat-Pack Storage, `Scenario Beta` Delivery & Rest-Loop Actuation:** Flat-packs into `98,000 cm^3` at `34.50 kg` (`34,500,000 mg`), staged for `Scenario Beta` `ARTICULATED_TRIKE_TRAILER_180KG` delivery alongside the spring mattress (`restLoopVitalityAndEquilibriumActuationEnabled: true` for Oasis `Layer 1b`, `Scenario Zeta`/`Sigma`, and `Scenario Tau` Third Eye)."*
+
+---
+
+### 3.9 `ArtifactFabricationIntent` — Blueprint 2: Glue-Free Modular Pocket-Spring Supported Mattress (`ModularSpringSupportedMattressBlueprintV50`: `Scenario Mu` Secondary Steel/TPU $\to$ `Scenario Theta` 384 Tempered Coil Springs + `Scenario Nu` Cotton/Hemp Pockets, Wool/Coir Batting & Zippered Linen Ticking $\to$ `Scenario Alpha` Assembly)
+```json
+{
+  "@context": "urn:cid:bafkreialpha33contextv50",
+  "id": "urn:uuid:7a11b201-4410-4c9a-9b01-000000000109",
+  "type": "ArtifactFabricationIntent",
+  "blueprintClass": "ModularSpringSupportedMattressBlueprintV50",
+  "blueprintSpecificationCid": "urn:cid:bafkreimattressmodularspringv50",
+  "executableBpmnProcessId": "AlphaModularSpringMattressBlueprintProcess",
+  "glueMassMg": 0,
+  "zipperedModularRepairAccess": true,
+  "temperedHelicalSpringsCount": 384,
+  "lumbarZoneStiffnessNPerM": 4200,
+  "restLoopVitalityAndEquilibriumActuationEnabled": true,
+  "visualArtifactBundle": {
+    "type": "VisualArtifactBundleV50",
+    "gltfExplodedViewCid": "urn:cid:bafybeigltfmodularspringmattressexplodedv50",
+    "stepCadGeometryCid": "urn:cid:bafybeisteppocketcoilmatrixbrepv50",
+    "svgNestingLayoutCid": "urn:cid:bafybeisvgtickingandpocketsnestingv50",
+    "eInkAssemblyCardCid": "urn:cid:bafkreieink1bitmattresszoningcardv50"
+  },
+  "recursiveCompositeBuildTree": {
+    "type": "RecursiveCompositeNodeV50",
+    "nodeId": "root-modular-pocket-spring-mattress-2000x1400x220",
+    "modalityClass": "MULTI_MATERIAL_COMPOSITE_ASSEMBLY",
+    "bpmnSubProcessId": "SubProcess_GlueFreeSpringMattressAssemblyAndMetrology",
+    "childCompositeNodes": [
+      {
+        "nodeId": "subnode-01-theta-384-tempered-3zone-helical-coil-springs",
+        "modalityClass": "CNC_METALWORKING",
+        "assignedWorkcellId": "cell-spring-matrix-fixture-02",
+        "bpmnSubProcessId": "SubProcess_VerifyThetaTemperedCoilSprings",
+        "sourceScenario": "SCN-THETA-FOUNDRY_FROM_SCN-MU-CIRCULAR_SAE1070_STEEL",
+        "consumedMaterialLot": {
+          "type": "MaterialStockLotV50",
+          "lotId": "urn:stock:theta-tempered-coil-springs-1070-384pack-08",
+          "materialClass": "TEMPERED_SAE1070_HIGH_CARBON_3ZONE_HELICAL_SPRINGS_2000UM",
+          "materialMaturityState": "DEVELOPED_INTERMEDIATE",
+          "consumedMassMg": 13400000,
+          "remnantOffcutMassMg": 0,
+          "storageVolumeCm3": 42000,
+          "boundingBoxXUm": 600000,
+          "boundingBoxYUm": 400000,
+          "boundingBoxZUm": 175000,
+          "rackSlotClass": "EURO_TOTE_400X300",
+          "transportMassMg": 13400000
+        }
+      },
+      {
+        "nodeId": "subnode-02-nu-cotton-hemp-pocket-sleeves-wool-coir-topper-and-zippered-ticking",
+        "modalityClass": "TEXTILE_AND_BIOCOMPOSITE_ASSEMBLY",
+        "assignedWorkcellId": "cell-textile-walkingfoot-03",
+        "bpmnSubProcessId": "SubProcess_PocketInsertionAndZipperedTicking",
+        "sourceScenario": "SCN-NU-TEXTILES",
+        "consumedMaterialLot": {
+          "type": "MaterialStockLotV50",
+          "lotId": "urn:stock:nu-pocket-sleeves-wool-coir-and-linen-ticking-19",
+          "materialClass": "UNBLEACHED_HEMP_POCKET_SLEEVES_CARDED_WOOL_COIR_40MM_AND_360ZIP_LINEN_TICKING",
+          "materialMaturityState": "DEVELOPED_INTERMEDIATE",
+          "consumedMassMg": 11200000,
+          "remnantOffcutMassMg": 0,
+          "storageVolumeCm3": 96000,
+          "boundingBoxXUm": 1400000,
+          "boundingBoxYUm": 400000,
+          "boundingBoxZUm": 172000,
+          "rackSlotClass": "CANTILEVER_TIMBER_RACK",
+          "humidityCeilingRhBp": 5500,
+          "transportMassMg": 11200000
+        }
+      },
+      {
+        "nodeId": "subnode-03-alpha-3dprinted-recycled-tpu-gyroid-perimeter-edge-bolsters",
+        "modalityClass": "ADDITIVE_3D_POLYMER",
+        "assignedWorkcellId": "cell-3dprint-voron-01",
+        "bpmnSubProcessId": "SubProcess_PrintGyroidEdgeSupportBolsters",
+        "sourceScenario": "SCN-MU-CIRCULAR_RECYCLED_TPU_VIA_SCN-ALPHA-FAB",
+        "consumedMaterialLot": {
+          "type": "MaterialStockLotV50",
+          "lotId": "urn:stock:mu-recycled-tpu95a-1750um-drybox-14",
+          "materialClass": "RECYCLED_TPU_95A_OPEN_CELL_GYROID_EDGE_LATTICE",
+          "materialMaturityState": "RAW_FEEDSTOCK",
+          "filamentDiameterUm": 1750,
+          "linearConsumedUm": 730000000,
+          "consumedMassMg": 2200000,
+          "remainingSpoolMassAfterMg": 800000,
+          "storageVolumeCm3": 7200,
+          "boundingBoxXUm": 300000,
+          "boundingBoxYUm": 300000,
+          "boundingBoxZUm": 80000,
+          "rackSlotClass": "DRYBOX_FILAMENT_CAROUSEL",
+          "humidityCeilingRhBp": 1500,
+          "transportMassMg": 2200000
+        }
+      }
+    ]
+  },
+  "finishedCompositeArtifactEnvelope": {
+    "type": "MaterialStockLotV50",
+    "lotId": "urn:artifact:finished-modular-spring-mattress-2026-302",
+    "materialMaturityState": "FINISHED_DURABLE_ARTIFACT",
+    "expandedDimensionsXUm": 2000000,
+    "expandedDimensionsYUm": 1400000,
+    "expandedDimensionsZUm": 220000,
+    "consumedMassMg": 26800000,
+    "storageVolumeCm3": 176000,
+    "boundingBoxXUm": 1400000,
+    "boundingBoxYUm": 400000,
+    "boundingBoxZUm": 400000,
+    "rackSlotClass": "CANTILEVER_TIMBER_RACK",
+    "transportMassMg": 26800000,
+    "transitContainerClass": "ARTICULATED_TRIKE_TRAILER_180KG",
+    "scenarioBetaTransitHandoffReady": true
+  },
+  "cribStorageAndExergyVerification": {
+    "totalStagedInputStorageVolumeCm3": 145200,
+    "cribAvailableFreeRackVolumeCm3": 450000,
+    "totalExergyBudgetJ": 5100000
+  }
+}
+```
+* **Stage 4 Deterministic Read-Back (EN):**
+  > *"Executing Rest-Loop Blueprint 2 `ModularSpringSupportedMattressBlueprintV50` (`bafkreimattressmodularspringv50`, expanded double mattress `2000x1400x220 mm`, 100% Glue-Free `glueMassMg: 0`, 360-degree zippered repair access):*
+  > *1. **Tempered Pocket-Spring Core (`Scenario Mu` -> `Scenario Theta` `DEVELOPED_INTERMEDIATE`):** Staging `384` stress-relief tempered (`260°C` / `533,150 mK`) high-carbon `SAE 1070` helical springs (`2.0 mm` lumbar zone `4,200 N/m` / `1.8 mm` shoulder-leg zones; `13.40 kg`, `42,000 cm^3`) drawn and coiled by `Scenario Theta` from `Scenario Mu` secondary steel.*
+  > *2. **Natural Fiber Pocket Sleeves, Wool/Coir Topper & Zippered Ticking (`Scenario Nu` `DEVELOPED_INTERMEDIATE` -> `cell-textile-walkingfoot-03`):** Inserting the 384 coils into unbleached hemp/cotton pocket rows, topping with a `40 mm` carded sheep's wool + needled coconut-coir comfort layer (naturally flame-resistant with zero toxic chemicals), and enclosing inside a 360-degree brass-zippered heavy linen/hemp ticking cover (`11.20 kg`, `96,000 cm^3`).*
+  > *3. **3D-Printed Gyroid Perimeter Edge Support (`Scenario Mu` -> `Scenario Alpha` `cell-3dprint-voron-01`):** Extruding `2.20 kg` (`730.0 m`) of recycled TPU 95A into breathable open-cell gyroid perimeter edge bolsters clipped mechanically around the spring matrix (`0 mg` adhesive).*
+  > *4. **Roll-Pack Envelope & Paired `Scenario Beta` Milk-Run Delivery:** Roll-packs into `176,000 cm^3` at `26.80 kg` (`26,800,000 mg`). Bundled with the `34.50 kg` flat-packed Kigumi Wood-Frame Bed (`61.30 kg` / `274,000 cm^3` total <= `180.00 kg` / `600,000 cm^3` `ARTICULATED_TRIKE_TRAILER_180KG` capacity) for single-trip `Scenario Beta` delivery to activate the household/sanctuary Rest Loop."*

@@ -116,6 +116,25 @@ Para garantir que as plantas paramétricas estejam fisicamente ancoradas no inve
 
 ---
 
+## 3.6 Ontologias das Plantas Canônicas do Laço de Descanso (`SimpleKigumiWoodFrameBedBlueprintV50` & `ModularSpringSupportedMattressBlueprintV50`) & Linhagem Federada `fBOM` Trans-Cenários
+
+Para ancorar o **Laço Fundamental de Descanso & Recuperação** tanto na simulação Oásis (`Camada 1b`, jogo & ambiente canário) quanto na vida física do território (quartos domésticos e abrigos de santuário `R0_GUEST` do `Cenário Zeta`, escudos de recuperação circadiana do `Cenário Sigma` e atuação restauradora do sono sobre os ativos de `Vitalidade` e `Equilíbrio` d'***O Terceiro Olho*** no `Cenário Tau`), o Cenário Alfa define duas classes ontológicas de plantas multi-cenário:
+
+1. **Cama Simples Desmontável de Madeira com Encaixes Kigumi (`alpha:SimpleKigumiWoodFrameBedBlueprintV50`, `urn:cid:bafkreibedframewoodkigumiv50`):**
+   * **Atalho Intra-Alfa de Madeira Pré-Cortada `DEVELOPED_INTERMEDIATE` & Linhagem Florestal do `Cenário Eta`:** Consome madeira de manejo seca em estufa originada no `Cenário Eta` (`SCN-ETA-FORESTRY`). Quando o Almoxarifado do Domínio B do `Cenário Alfa` já detém longarinas de cama pré-cortadas `DEVELOPED_INTERMEDIATE` (`40.000 x 140.000 x 2.080.000 um`), pés de canto (`90.000 x 90.000 x 850.000 um`) e 14 ripas abauladas de estrado (`20.000 x 70.000 x 1.380.000 um`), o processo `AlphaKigumiWoodFrameBedBlueprintProcess` ignora a serra bruta e a plaina de 4 faces (`preCutDevelopedStockShortCircuit == true`) e usina diretamente as furas e cunhas cônicas Kigumi.
+   * **Amortecedores Acústicos Impressos em 3D em TPU Reciclado (`Cenário Mi` $\to$ `Cenário Alfa`):** Extrusa 4 sapatas de isolamento de piso e 28 amortecedores antirrangido para as ripas do estrado a partir de carretéis de TPU 95A reciclado no `Cenário Mi`, garantindo `acousticCreakFloorCb <= 2500` ($25{,}0\,\mathrm{dBA}$) e desmontagem sem ferramentas em `toolFreeDisassemblyTimeS <= 300` ($5\text{ minutos}$).
+   * **Pronta para Substituição de Macro-Atividade de Nível 2:** Se uma oficina dispuser apenas de madeira mais macia em estoque, a Cascata L4 em 3 Níveis insere automaticamente cantoneiras de aço cortadas a laser (`Cenário Alfa`/`Teta`) e buchas roscadas `M8` em substituição aos encaixes puros madeira-madeira.
+
+2. **Colchão Modular Reparável de Molas Ensacadas sem Cola (`alpha:ModularSpringSupportedMattressBlueprintV50`, `urn:cid:bafkreimattressmodularspringv50`):**
+   * **Invariante Constitucional de Zero Cola & Reparabilidade por Mola Individual (`alpha:glueMassMg == 0`):** Proíbe adesivos tóxicos de laminação de espuma de poliuretano e retardantes químicos de chama. Um zíper pesado de latão em $360^\circ$ (`zipperedModularRepairAccess == true`) permite abrir o colchão e trocar molas individuais cansadas ou renovar a manta de lã/coco em 10 minutos via `LifecycleRepairIntent`.
+   * **Cadeia de Suprimentos `fBOM` Federada em 4 Cenários (`Mi` $\to$ `Teta` + `Ni` $\to$ `Alfa`):**
+     * **`Cenário Mi` (`SCN-MU-CIRCULAR`):** Fornece aço-mola alto-carbono secundário (`SAE 1070 / 1080`) e carretéis de filamento flexível TPU 95A reciclado.
+     * **`Cenário Teta` (`SCN-THETA-FOUNDRY`):** Trefila arame de $2.000\,\mu\mathrm{m}$ ($2{,}0\,\mathrm{mm}$ zona lombar / $1{,}8\,\mathrm{mm}$ ombros-pernas), enrola a frio e tempera ($533.150\,\mathrm{mK}$) `temperedHelicalSpringsCount: 384` molas helicoidais de 3 zonas (`DEVELOPED_INTERMEDIATE`).
+     * **`Cenário Ni` (`SCN-NU-TEXTILES`):** Costura as fileiras de bolsos respiráveis em algodão/cânhamo cru para as 384 molas, carda uma manta superior de conforto de $40.000\,\mu\mathrm{m}$ ($40\,\mathrm{mm}$) de lã de ovelha lavada + fibra de coco agulhada (`DEVELOPED_INTERMEDIATE`) e confecciona a capa externa removível em linho/cânhamo com zíper $360^\circ$.
+     * **`Cenário Alfa` (`SCN-ALPHA-FAB`):** Imprime em 3D as bordas perimetrais respiráveis em treliça giroide de célula aberta em TPU 95A reciclado (`cell-3dprint-voron-01`), monta a matriz de molas sem cola e as camadas de conforto na bancada têxtil de transporte triplo (`cell-textile-walkingfoot-03`), valida a rigidez lombar (`lumbarZoneStiffnessNPerM`) e vincula tanto a cama embalada plana (`34.500.000 mg`, `98.000 cm^3`) quanto o colchão enrolado (`26.800.000 mg`, `176.000 cm^3`) em uma única entrega de reboque de triciclo do `Cenário Beta` (`ARTICULATED_TRIKE_TRAILER_180KG`, `restLoopVitalityAndEquilibriumActuationEnabled == true`).
+
+---
+
 ## 4. `@context` JSON-LD Offline & Formas W3C `SHACL` (`SCN-ALPHA-FAB`)
 
 ### 4.1 `@context` JSON-LD Offline Endereçado por Conteúdo (`urn:cid:bafkreialpha33contextv50`)
@@ -137,7 +156,15 @@ Para garantir que as plantas paramétricas estejam fisicamente ancoradas no inve
     "MaterialStockLotV50": "alpha:MaterialStockLotV50",
     "VisualArtifactBundleV50": "alpha:VisualArtifactBundleV50",
     "RecursiveCompositeNodeV50": "alpha:RecursiveCompositeNodeV50",
+    "SimpleKigumiWoodFrameBedBlueprintV50": "alpha:SimpleKigumiWoodFrameBedBlueprintV50",
+    "ModularSpringSupportedMattressBlueprintV50": "alpha:ModularSpringSupportedMattressBlueprintV50",
     "ToolCustodyLeaseV50": "alpha:ToolCustodyLeaseV50",
+    "glueMassMg": { "@id": "alpha:glueMassMg", "@type": "xsd:long" },
+    "toolFreeDisassemblyTimeS": { "@id": "alpha:toolFreeDisassemblyTimeS", "@type": "xsd:long" },
+    "temperedHelicalSpringsCount": { "@id": "alpha:temperedHelicalSpringsCount", "@type": "xsd:long" },
+    "lumbarZoneStiffnessNPerM": { "@id": "alpha:lumbarZoneStiffnessNPerM", "@type": "xsd:long" },
+    "zipperedModularRepairAccess": { "@id": "alpha:zipperedModularRepairAccess", "@type": "xsd:boolean" },
+    "restLoopVitalityAndEquilibriumActuationEnabled": { "@id": "alpha:restLoopVitalityAndEquilibriumActuationEnabled", "@type": "xsd:boolean" },
     "AnonymousRepairSanctuaryTicketV50": "alpha:AnonymousRepairSanctuaryTicketV50",
     "ProofOfStewardshipRetrofitRecordV50": "alpha:ProofOfStewardshipRetrofitRecordV50",
     "NodeGenesisIntent": "collective:NodeGenesisIntent",
@@ -319,5 +346,62 @@ alpha:AnonymousRepairSanctuaryTicketShape a sh:NodeShape ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
         sh:message "Tiquetes de santuario de reparo emergencial Via 4 exigem exatamente 0 pontos-base de reputacao."
+    ] .
+
+alpha:SimpleKigumiWoodFrameBedBlueprintShape a sh:NodeShape ;
+    sh:targetClass alpha:SimpleKigumiWoodFrameBedBlueprintV50 ;
+    sh:closed true ;
+    sh:ignoredProperties ( <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ) ;
+    sh:property [
+        sh:path alpha:toolFreeDisassemblyTimeS ;
+        sh:datatype xsd:long ;
+        sh:maxInclusive 300 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Camas desmontaveis de madeira Kigumi DEVEM permitir montagem/desmontagem sem ferramentas em <= 300 segundos (5 minutos)."
+    ] ;
+    sh:property [
+        sh:path alpha:restLoopVitalityAndEquilibriumActuationEnabled ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Estruturas de cama do laco de descanso devem vincular a atuacao de sono restaurador para o Cenario Sigma e os ativos de Vitalidade/Equilibrio d'O Terceiro Olho no Cenario Tau."
+    ] .
+
+alpha:ModularSpringSupportedMattressBlueprintShape a sh:NodeShape ;
+    sh:targetClass alpha:ModularSpringSupportedMattressBlueprintV50 ;
+    sh:closed true ;
+    sh:ignoredProperties ( <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ) ;
+    sh:property [
+        sh:path alpha:glueMassMg ;
+        sh:hasValue 0 ;
+        sh:datatype xsd:long ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Colchoes modulares de molas DEVEM ser 100% livres de cola (glueMassMg == 0) para que molas individuais do Cenario Teta e mantas de la/coco do Cenario Ni possam ser consertadas ou recicladas."
+    ] ;
+    sh:property [
+        sh:path alpha:zipperedModularRepairAccess ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "A capa externa do colchao deve possuir ziper 360 graus para troca de molas ou manta de conforto em 10 minutos."
+    ] ;
+    sh:property [
+        sh:path alpha:temperedHelicalSpringsCount ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 180 ;
+        sh:maxInclusive 1200 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path alpha:restLoopVitalityAndEquilibriumActuationEnabled ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
     ] .
 ```

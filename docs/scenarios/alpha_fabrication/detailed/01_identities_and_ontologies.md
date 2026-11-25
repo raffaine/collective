@@ -116,6 +116,25 @@ To ensure that parametric blueprints are physically grounded in shop-floor inven
 
 ---
 
+## 3.6 Canonical Rest-Loop Blueprint Ontologies (`SimpleKigumiWoodFrameBedBlueprintV50` & `ModularSpringSupportedMattressBlueprintV50`) & Cross-Scenario Federated `fBOM` Lineage
+
+To ground the initial **Rest & Recovery Loop** across the Oasis simulation (`Layer 1b` game/canary) and physical settlement life (`Scenario Zeta` bedrooms & `R0_GUEST` crisis shelters, `Scenario Sigma` circadian recovery shields, and `Scenario Tau`'s ***Third Eye*** `Vitality` and `Equilibrium` restorative-sleep actuation), Scenario Alpha defines two canonical multi-scenario blueprint classes:
+
+1. **Simple Knock-Down Kigumi Wood-Frame Bed (`alpha:SimpleKigumiWoodFrameBedBlueprintV50`, `urn:cid:bafkreibedframewoodkigumiv50`):**
+   * **Intra-Alpha `DEVELOPED_INTERMEDIATE` Pre-Cut Wood Short-Circuit & `Scenario Eta` Timber Lineage:** Consumes kiln-dried hardwood/softwood originating from `Scenario Eta` (`SCN-ETA-FORESTRY`). When `Scenario Alpha`'s Domain B Crib holds pre-dimensioned `DEVELOPED_INTERMEDIATE` bed rails (`40,000 x 140,000 x 2,000,000 um`), corner posts (`90,000 x 90,000 x 850,000 um`), and 14 cambered spring slats (`20,000 x 70,000 x 1,380,000 um`), `AlphaKigumiWoodFrameBedBlueprintProcess` bypasses rough-sawing and 4-side planing (`preCutDevelopedStockShortCircuit == true`) and mills interlocking tapered Kigumi mortise-and-tenon joints directly.
+   * **3D-Printed Recycled-TPU Acoustic Dampers (`Scenario Mu` $\to$ `Scenario Alpha`):** Extrudes 4 floor-isolation foot pads and 28 slat-pocket anti-creak dampers from `Scenario Mu` recycled TPU 95A filament spools, guaranteeing `acousticCreakFloorCb <= 2500` ($25.0\,\mathrm{dBA}$) and tool-free knock-down disassembly in `toolFreeDisassemblyTimeS <= 300` ($5\text{ minutes}$).
+   * **Tier 2 Macro-Activity Substitution Ready:** If a workshop only has lower-density softwood in stock, the Layer 4 3-Tier Cascade automatically splices `Scenario Alpha`/`Theta` laser-cut steel corner brackets and `M8` threaded inserts in place of pure wood-on-wood mortises.
+
+2. **Glue-Free Modular Pocket-Spring Supported Mattress (`alpha:ModularSpringSupportedMattressBlueprintV50`, `urn:cid:bafkreimattressmodularspringv50`):**
+   * **Constitutional Zero-Glue & Individual-Spring Repairability Invariant (`alpha:glueMassMg == 0`):** Prohibits toxic polyurethane foam lamination adhesives and chemical flame retardants. A 360-degree heavy brass zipper (`zipperedModularRepairAccess == true`) allows any resident to open the mattress and replace individual fatigued springs or refresh the wool/coir comfort layer via a 10-minute `LifecycleRepairIntent`.
+   * **4-Scenario Federated `fBOM` Supply Chain (`Mu` $\to$ `Theta` + `Nu` $\to$ `Alpha`):**
+     * **`Scenario Mu` (`SCN-MU-CIRCULAR`):** Supplies secondary high-carbon spring steel (`SAE 1070 / 1080`) and recycled flexible TPU 95A filament spools.
+     * **`Scenario Theta` (`SCN-THETA-FOUNDRY`):** Draws $2{,}000\,\mu\mathrm{m}$ ($2.0\,\mathrm{mm}$ lumbar / $1.8\,\mathrm{mm}$ head-foot) wire, cold-coils, and stress-relief tempers ($533{,}150\,\mathrm{mK}$) `temperedHelicalSpringsCount: 384` 3-zone pocket coils (`DEVELOPED_INTERMEDIATE`).
+     * **`Scenario Nu` (`SCN-NU-TEXTILES`):** Sews breathable unbleached cotton/hemp fabric pocket sleeves for the 384 springs, cards a $40{,}000\,\mu\mathrm{m}$ ($40\,\mathrm{mm}$) naturally fire-resistant scoured sheep's wool + needled coconut-coir comfort layer (`DEVELOPED_INTERMEDIATE`), and tailors the removable zippered hemp/linen outer ticking cover.
+     * **`Scenario Alpha` (`SCN-ALPHA-FAB`):** 3D-prints breathable open-cell gyroid perimeter edge-support bolsters in recycled TPU 95A (`cell-3dprint-voron-01`), assembles the unglued pocket-coil matrix and comfort layers on the walking-foot textile workcell (`cell-textile-walkingfoot-03`), verifies 3-zone lumbar stiffness (`lumbarZoneStiffnessNPerM`), and binds both the flat-packed bed (`34,500,000 mg`, `98,000 cm^3`) and roll-packed mattress (`26,800,000 mg`, `176,000 cm^3`) into a single `Scenario Beta` `ARTICULATED_TRIKE_TRAILER_180KG` delivery (`restLoopVitalityAndEquilibriumActuationEnabled == true`).
+
+---
+
 ## 4. Offline JSON-LD `@context` & W3C `SHACL` Shapes (`SCN-ALPHA-FAB`)
 
 ### 4.1 Offline Content-Addressed JSON-LD `@context` (`urn:cid:bafkreialpha33contextv50`)
@@ -137,7 +156,15 @@ To ensure that parametric blueprints are physically grounded in shop-floor inven
     "MaterialStockLotV50": "alpha:MaterialStockLotV50",
     "VisualArtifactBundleV50": "alpha:VisualArtifactBundleV50",
     "RecursiveCompositeNodeV50": "alpha:RecursiveCompositeNodeV50",
+    "SimpleKigumiWoodFrameBedBlueprintV50": "alpha:SimpleKigumiWoodFrameBedBlueprintV50",
+    "ModularSpringSupportedMattressBlueprintV50": "alpha:ModularSpringSupportedMattressBlueprintV50",
     "ToolCustodyLeaseV50": "alpha:ToolCustodyLeaseV50",
+    "glueMassMg": { "@id": "alpha:glueMassMg", "@type": "xsd:long" },
+    "toolFreeDisassemblyTimeS": { "@id": "alpha:toolFreeDisassemblyTimeS", "@type": "xsd:long" },
+    "temperedHelicalSpringsCount": { "@id": "alpha:temperedHelicalSpringsCount", "@type": "xsd:long" },
+    "lumbarZoneStiffnessNPerM": { "@id": "alpha:lumbarZoneStiffnessNPerM", "@type": "xsd:long" },
+    "zipperedModularRepairAccess": { "@id": "alpha:zipperedModularRepairAccess", "@type": "xsd:boolean" },
+    "restLoopVitalityAndEquilibriumActuationEnabled": { "@id": "alpha:restLoopVitalityAndEquilibriumActuationEnabled", "@type": "xsd:boolean" },
     "AnonymousRepairSanctuaryTicketV50": "alpha:AnonymousRepairSanctuaryTicketV50",
     "ProofOfStewardshipRetrofitRecordV50": "alpha:ProofOfStewardshipRetrofitRecordV50",
     "NodeGenesisIntent": "collective:NodeGenesisIntent",
@@ -319,5 +346,62 @@ alpha:AnonymousRepairSanctuaryTicketShape a sh:NodeShape ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
         sh:message "Pathway 4 crisis repair sanctuary tickets require exactly 0 reputation basis points."
+    ] .
+
+alpha:SimpleKigumiWoodFrameBedBlueprintShape a sh:NodeShape ;
+    sh:targetClass alpha:SimpleKigumiWoodFrameBedBlueprintV50 ;
+    sh:closed true ;
+    sh:ignoredProperties ( <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ) ;
+    sh:property [
+        sh:path alpha:toolFreeDisassemblyTimeS ;
+        sh:datatype xsd:long ;
+        sh:maxInclusive 300 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Knock-down Kigumi wood-frame beds MUST support tool-free assembly/disassembly in <= 300 seconds (5 minutes)."
+    ] ;
+    sh:property [
+        sh:path alpha:restLoopVitalityAndEquilibriumActuationEnabled ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Rest-loop bed frames must bind restorative sleep actuation for Scenario Sigma and Scenario Tau Third Eye Vitality/Equilibrium assets."
+    ] .
+
+alpha:ModularSpringSupportedMattressBlueprintShape a sh:NodeShape ;
+    sh:targetClass alpha:ModularSpringSupportedMattressBlueprintV50 ;
+    sh:closed true ;
+    sh:ignoredProperties ( <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ) ;
+    sh:property [
+        sh:path alpha:glueMassMg ;
+        sh:hasValue 0 ;
+        sh:datatype xsd:long ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Modular spring-supported mattresses MUST be 100% glue-free (glueMassMg == 0) so individual Scenario Theta coils and Scenario Nu wool/coir layers can be repaired or recycled."
+    ] ;
+    sh:property [
+        sh:path alpha:zipperedModularRepairAccess ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Mattress outer ticking must feature a 360-degree zipper for 10-minute single-spring or comfort-layer replacement."
+    ] ;
+    sh:property [
+        sh:path alpha:temperedHelicalSpringsCount ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 180 ;
+        sh:maxInclusive 1200 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path alpha:restLoopVitalityAndEquilibriumActuationEnabled ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
     ] .
 ```
