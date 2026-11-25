@@ -93,6 +93,9 @@
     _lastSabSeq: 0,
     _workerPendingCommands: new Map(),
     _nextWorkerCmdSeq: 1,
+    _authorKeyPair: null,
+    _authorKeyMode: 'uninitialized',
+    _authorPubKeyHex: '',
 
     init() {
       ensureEngineQueue();
@@ -1113,6 +1116,127 @@
           });
         } catch (_) {}
       }
+    },
+
+    async ensureAuthorKeypair() {
+      if (this._authorKeyPair && this._authorPubKeyHex) {
+        return {
+          mode: this._authorKeyMode,
+          pubkeyHex: this._authorPubKeyHex
+        };
+      }
+      const bytesToHex = (bytes) => Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
+      if (typeof window !== 'undefined' && window.crypto && window.crypto.subtle &&
+          typeof window.crypto.subtle.generateKey === 'function') {
+        try {
+          const kp = await window.crypto.subtle.generateKey(
+            { name: 'Ed25519' },
+            true,
+            ['sign', 'verify']
+          );
+          const rawPub = new Uint8Array(await window.crypto.subtle.exportKey('raw', kp.publicKey));
+          this._authorKeyPair = kp;
+          this._authorKeyMode = 'webcrypto_ed25519';
+          this._authorPubKeyHex = bytesToHex(rawPub);
+          return { mode: this._authorKeyMode, pubkeyHex: this._authorPubKeyHex };
+        } catch (_) {
+          // Headless / browser fallback when Web Crypto Ed25519 is unavailable
+        }
+      }
+      this._authorKeyPair = { fallbackSeed: 'col-l6-dev-author-seed-v1' };
+      this._authorKeyMode = 'dev_fallback';
+      this._authorPubKeyHex = 'd75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a';
+      return { mode: this._authorKeyMode, pubkeyHex: this._authorPubKeyHex };
+    },
+
+    async signSixStagePayload(canonicalText) {
+      const textStr = String(canonicalText || '');
+      const keyInfo = await this.ensureAuthorKeypair();
+      const bytesToHex = (bytes) => Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
+      if (keyInfo.mode === 'webcrypto_ed25519' && this._authorKeyPair && this._authorKeyPair.privateKey &&
+          typeof TextEncoder !== 'undefined' && window.crypto && window.crypto.subtle) {
+        try {
+          const msgBytes = new TextEncoder().encode(textStr);
+          const sigBuf = await window.crypto.subtle.sign('Ed25519', this._authorKeyPair.privateKey, msgBytes);
+          return {
+            mode: 'webcrypto_ed25519',
+            pubkeyHex: keyInfo.pubkeyHex,
+            signatureHex: bytesToHex(new Uint8Array(sigBuf))
+          };
+        } catch (_) {
+          // Fall back cleanly if sign fails in constrained WebView
+        }
+      }
+      let h1 = 0x811c9dc5;
+      let h2 = 0x9e3779b9;
+      for (let i = 0; i < textStr.length; i += 1) {
+        const ch = textStr.charCodeAt(i);
+        h1 = Math.imul(h1 ^ ch, 0x01000193) >>> 0;
+        h2 = Math.imul(h2 ^ ((ch + i) & 0xff), 0x85ebca6b) >>> 0;
+      }
+      const pad8 = (n) => (n >>> 0).toString(16).padStart(8, '0');
+      const fallbackSig = (pad8(h1) + pad8(h2)).repeat(8);
+      return {
+        mode: 'dev_fallback',
+        pubkeyHex: keyInfo.pubkeyHex,
+        signatureHex: fallbackSig
+      };
+    },
+
+    async requestL6ReadBack(spec) {
+      const body = spec && typeof spec === 'object' ? spec : {};
+      const res = await fetch(`${this.baseUrl}/api/l6/v1/readback`, {
+        method: 'POST',
+        headers: {
+          Accept: 'application/json',
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(body)
+      });
+      const text = await res.text();
+      let data = {};
+      try {
+        data = text ? JSON.parse(text) : {};
+      } catch (_) {
+        data = { ok: false, reason: `Malformed JSON (HTTP ${res.status})` };
+      }
+      return { httpStatus: res.status, ...data };
+    },
+
+    async submitSignedSixStageIntent(lens, action, payload, readbackRes, sigRes, capabilityToken) {
+      const normalizedLens = String(lens || 'bakery').trim() || 'bakery';
+      const headers = {
+        Accept: 'application/json',
+        'Content-Type': 'application/json'
+      };
+      if (capabilityToken && String(capabilityToken).trim()) {
+        headers['X-Collective-Capability-Token'] = String(capabilityToken).trim();
+      }
+      const enrichedPayload = {
+        ...(payload && typeof payload === 'object' ? payload : {}),
+        six_stage_mode: 'DRAFT_READBACK_SIGN',
+        author_stage: 6,
+        readback_cid: String((readbackRes && readbackRes.readback_cid) || ''),
+        author_pubkey: String((sigRes && sigRes.pubkeyHex) || ''),
+        author_signature: String((sigRes && sigRes.signatureHex) || ''),
+        signature_mode: String((sigRes && sigRes.mode) || 'dev_fallback')
+      };
+      const res = await fetch(`${this.baseUrl}/api/l6/v1/${encodeURIComponent(normalizedLens)}`, {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({
+          action: action || 'bakery_schedule_cycle',
+          payload: enrichedPayload
+        })
+      });
+      const text = await res.text();
+      let data = {};
+      try {
+        data = text ? JSON.parse(text) : {};
+      } catch (_) {
+        data = { ok: false, reason: `Malformed JSON (HTTP ${res.status})` };
+      }
+      return { httpStatus: res.status, ...data };
     }
   };
 

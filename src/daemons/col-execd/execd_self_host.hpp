@@ -1838,6 +1838,187 @@ private:
     SagaWalJournal& journal_;
 };
 
+// ============================================================================
+// Sprint 33 (SS-EP4-003): Cryptographically Bounded Fixed-Point SI
+// SignedActuatorCommandEnvelope (96B) / SignedActuatorSlot (128B) & Pulse Timer
+// (Preserves uhai_ring_buffer.hpp untouched; zero OpenSSL, zero floats, zero fmov)
+// ============================================================================
+
+struct alignas(8) SignedActuatorCommandEnvelope {
+    uint64_t command_id{0ULL};            // [0..7]
+    int64_t  target_value_si{0LL};        // [8..15] Fixed-point SI setpoint (mL/s, mW, bp)
+    int64_t  slew_rate_si_per_sec{0LL};   // [16..23] Bounded rate of change in SI/s
+    uint32_t device_id{0U};               // [24..27] Hardware solenoid/relay ID (e.g. 0x12)
+    uint32_t duration_ms{0U};             // [28..31] Strictly clamped [1..60,000 ms]
+    std::array<uint8_t, 64> ed25519_sig{}; // [32..95] RFC 8032 Ed25519 signature -> 96B exact
+};
+static_assert(sizeof(SignedActuatorCommandEnvelope) == 96,
+              "SignedActuatorCommandEnvelope must be exactly 96 bytes.");
+static_assert(alignof(SignedActuatorCommandEnvelope) == 8);
+static_assert(std::is_standard_layout_v<SignedActuatorCommandEnvelope>);
+static_assert(std::is_trivially_copyable_v<SignedActuatorCommandEnvelope>);
+
+struct alignas(64) SignedActuatorSlot {
+    SignedActuatorCommandEnvelope envelope{};     // [0..95]
+    std::array<uint8_t, 32> slot_padding{};       // [96..127] Explicit dual-cache-line tail
+};
+static_assert(sizeof(SignedActuatorSlot) == 128, "SignedActuatorSlot must be exactly 128 bytes.");
+static_assert(alignof(SignedActuatorSlot) == 64);
+static_assert(std::is_standard_layout_v<SignedActuatorSlot>);
+static_assert(std::is_trivially_copyable_v<SignedActuatorSlot>);
+
+struct alignas(8) ActuatorPulseDeviceState {
+    uint64_t active_command_id{0ULL};
+    uint64_t started_ms{0ULL};
+    uint64_t expires_at_ms{0ULL};
+    int64_t  target_value_si{0LL};
+    int64_t  slew_rate_si_per_sec{0LL};
+    uint64_t pulses_activated{0ULL};
+    uint64_t auto_closed_count{0ULL};
+    uint32_t device_id{0U};
+    uint32_t active_duration_ms{0U};
+    bool     is_open{false};
+    [[maybe_unused]] uint8_t pad_[7]{0U};
+};
+
+class ActuatorCommandSignerVerifier {
+public:
+    static constexpr uint32_t kMaxPulseDurationMs = 60000U;
+
+    [[nodiscard]] static std::array<uint8_t, 48> BuildCanonicalPayload(
+        const SignedActuatorCommandEnvelope& env) noexcept {
+        std::array<uint8_t, 48> buf{};
+        static constexpr char kTag[17] = "COL-ACTUATOR-V5\0";
+        oasis::stack::crypto::ScalarCopyBytes(
+            buf.data(), reinterpret_cast<const uint8_t*>(kTag), 16U);
+        auto write_le64 = [&](size_t off, uint64_t v) noexcept {
+            for (size_t i = 0U; i < 8U; ++i) {
+                buf[off + i] = static_cast<uint8_t>((v >> (i * 8U)) & 0xffULL);
+            }
+        };
+        auto write_le32 = [&](size_t off, uint32_t v) noexcept {
+            for (size_t i = 0U; i < 4U; ++i) {
+                buf[off + i] = static_cast<uint8_t>((v >> (i * 8U)) & 0xffU);
+            }
+        };
+        uint64_t raw_target = 0ULL;
+        uint64_t raw_slew = 0ULL;
+        std::memcpy(&raw_target, &env.target_value_si, sizeof(raw_target));
+        std::memcpy(&raw_slew, &env.slew_rate_si_per_sec, sizeof(raw_slew));
+        write_le64(16U, env.command_id);
+        write_le64(24U, raw_target);
+        write_le64(32U, raw_slew);
+        write_le32(40U, env.device_id);
+        write_le32(44U, env.duration_ms);
+        return buf;
+    }
+
+    [[nodiscard]] static bool SignEnvelope(
+        SignedActuatorCommandEnvelope& env,
+        const std::array<uint8_t, 32>& l4_priv_seed) noexcept {
+        if (env.command_id == 0ULL || env.device_id == 0U ||
+            env.duration_ms == 0U || env.duration_ms > kMaxPulseDurationMs) {
+            return false;
+        }
+        const std::array<uint8_t, 48> msg = BuildCanonicalPayload(env);
+        env.ed25519_sig = oasis::stack::crypto::Ed25519::Sign(
+            l4_priv_seed, msg.data(), msg.size());
+        return true;
+    }
+
+    [[nodiscard]] static bool VerifyEnvelope(
+        const SignedActuatorCommandEnvelope& env,
+        const std::array<uint8_t, 32>& l4_pubkey) noexcept {
+        if (env.command_id == 0ULL || env.device_id == 0U ||
+            env.duration_ms == 0U || env.duration_ms > kMaxPulseDurationMs) {
+            return false;
+        }
+        const std::array<uint8_t, 48> msg = BuildCanonicalPayload(env);
+        return oasis::stack::crypto::Ed25519::Verify(
+            l4_pubkey, msg.data(), msg.size(), env.ed25519_sig);
+    }
+
+    [[nodiscard]] static oasis::uhai::ActuatorCommand ToUhaiActuatorCommand(
+        const SignedActuatorCommandEnvelope& env,
+        uint64_t workflow_token_id = 0ULL,
+        uint64_t timestamp_hlc = 0ULL) noexcept {
+        oasis::uhai::ActuatorCommand cmd{};
+        cmd.command_id = env.command_id;
+        cmd.workflow_token_id = workflow_token_id;
+        cmd.timestamp_hlc = timestamp_hlc;
+        cmd.target_actuator_id = env.device_id;
+        cmd.action_code = (env.target_value_si > 0LL) ? 1U : 0U;
+        cmd.quality_flag = oasis::uhai::QualityFlags::QUALITY_HARDWARE_ROOT;
+        cmd.target_value_si = env.target_value_si;
+        cmd.slew_rate_si_per_sec = env.slew_rate_si_per_sec;
+        oasis::stack::crypto::ScalarCopyBytes(cmd.ed25519_sig_prefix, env.ed25519_sig.data(), 32U);
+        return cmd;
+    }
+
+    [[nodiscard]] bool VerifyAndPulseActuator(
+        const SignedActuatorCommandEnvelope& env,
+        const std::array<uint8_t, 32>& l4_pubkey,
+        uint64_t now_ms) {
+        if (env.command_id == 0ULL || env.device_id == 0U ||
+            env.duration_ms == 0U || env.duration_ms > kMaxPulseDurationMs) {
+            ++rejected_duration_count_;
+            return false;
+        }
+        if (!VerifyEnvelope(env, l4_pubkey)) {
+            ++rejected_signature_count_;
+            return false;
+        }
+        auto& dev = devices_[env.device_id];
+        dev.device_id = env.device_id;
+        dev.active_command_id = env.command_id;
+        dev.started_ms = now_ms;
+        dev.expires_at_ms = now_ms + static_cast<uint64_t>(env.duration_ms);
+        dev.target_value_si = env.target_value_si;
+        dev.slew_rate_si_per_sec = env.slew_rate_si_per_sec;
+        dev.active_duration_ms = env.duration_ms;
+        dev.is_open = true;
+        ++dev.pulses_activated;
+        ++accepted_dispatch_count_;
+        return true;
+    }
+
+    size_t StepHardwareTimers(uint64_t now_ms) noexcept {
+        size_t closed_now = 0U;
+        for (auto& [dev_id, st] : devices_) {
+            (void)dev_id;
+            if (st.is_open && now_ms >= st.expires_at_ms) {
+                st.is_open = false;
+                st.target_value_si = 0LL;
+                st.slew_rate_si_per_sec = 0LL;
+                st.active_duration_ms = 0U;
+                ++st.auto_closed_count;
+                ++closed_now;
+            }
+        }
+        return closed_now;
+    }
+
+    [[nodiscard]] bool IsDeviceOpen(uint32_t device_id) const noexcept {
+        auto it = devices_.find(device_id);
+        return (it != devices_.end()) && it->second.is_open;
+    }
+
+    [[nodiscard]] ActuatorPulseDeviceState GetDeviceState(uint32_t device_id) const noexcept {
+        auto it = devices_.find(device_id);
+        return (it != devices_.end()) ? it->second : ActuatorPulseDeviceState{};
+    }
+
+    [[nodiscard]] uint64_t AcceptedDispatchCount() const noexcept { return accepted_dispatch_count_; }
+    [[nodiscard]] uint64_t RejectedSignatureCount() const noexcept { return rejected_signature_count_; }
+    [[nodiscard]] uint64_t RejectedDurationCount() const noexcept { return rejected_duration_count_; }
+
+private:
+    std::map<uint32_t, ActuatorPulseDeviceState> devices_{};
+    uint64_t accepted_dispatch_count_{0ULL};
+    uint64_t rejected_signature_count_{0ULL};
+    uint64_t rejected_duration_count_{0ULL};
+};
+
 } // namespace oasis::daemons::execd
 
 namespace collective::scenario_zero {

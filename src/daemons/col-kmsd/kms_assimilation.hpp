@@ -1934,6 +1934,191 @@ private:
     std::map<uint64_t, bool> no_transit_vetoes_{};
 };
 
+// ============================================================================
+// Sprint 33 (SS-EP5-003): FROST Threshold Multi-Signatures & Shamir (m, n)
+// Social Key Recovery (Zero OpenSSL, Zero Floats, Zero fmov, -Wpadded clean)
+// ============================================================================
+
+struct alignas(8) StewardIdentityRecoveryRecord {
+    std::string steward_id{};
+    std::vector<uint64_t> soulbound_credentials{};
+    uint64_t recovery_epoch{0ULL};
+    uint32_t threshold_m{3U};
+    uint32_t total_n{5U};
+    uint32_t reputation_bp{0U};
+    uint32_t trust_ring{1U};
+    std::array<uint8_t, 32> master_pubkey{};
+    std::array<uint8_t, 32> bound_hardware_pubkey{};
+};
+
+struct alignas(8) SocialRecoveryResult {
+    std::vector<uint64_t> preserved_credentials{};
+    std::string reason{};
+    uint32_t preserved_reputation_bp{0U};
+    uint32_t shards_presented{0U};
+    uint32_t shards_required{0U};
+    bool succeeded{false};
+    bool master_key_verified{false};
+    bool binding_signature_valid{false};
+    [[maybe_unused]] uint8_t pad_[1]{0U};
+    std::array<uint8_t, 32> master_pubkey{};
+    std::array<uint8_t, 32> previous_hardware_pubkey{};
+    std::array<uint8_t, 32> new_hardware_pubkey{};
+    std::array<uint8_t, 64> binding_certificate_sig{};
+};
+
+class ShamirSocialRecoveryEngine {
+public:
+    [[nodiscard]] bool RegisterStewardIdentity(
+        std::string_view steward_id,
+        const std::array<uint8_t, 32>& master_seed,
+        uint32_t threshold_m,
+        uint32_t total_n,
+        uint32_t initial_reputation_bp,
+        uint32_t trust_ring,
+        std::vector<uint64_t> soulbound_credentials,
+        std::vector<oasis::stack::crypto::ShamirShare>& out_shards,
+        uint64_t prng_seed = 0x5348414d49523333ULL) {
+        out_shards.clear();
+        if (steward_id.empty() || threshold_m == 0U || total_n == 0U || threshold_m > total_n) {
+            return false;
+        }
+        std::array<uint8_t, 32> master_pub{};
+        const std::array<uint8_t, 32> master_scalar =
+            oasis::stack::crypto::Ed25519::ScalarModLFromSeed(master_seed, &master_pub);
+        if (!oasis::stack::crypto::ShamirSecretSharing::SplitScalar(
+                master_scalar, threshold_m, total_n, prng_seed, out_shards)) {
+            return false;
+        }
+        StewardIdentityRecoveryRecord rec{};
+        rec.steward_id = std::string(steward_id);
+        rec.soulbound_credentials = std::move(soulbound_credentials);
+        rec.recovery_epoch = 0ULL;
+        rec.threshold_m = threshold_m;
+        rec.total_n = total_n;
+        rec.reputation_bp = initial_reputation_bp;
+        rec.trust_ring = trust_ring;
+        rec.master_pubkey = master_pub;
+        rec.bound_hardware_pubkey = master_pub;
+        stewards_[rec.steward_id] = std::move(rec);
+        return true;
+    }
+
+    [[nodiscard]] SocialRecoveryResult ExecuteSocialKeyRecovery(
+        std::string_view steward_id,
+        const std::vector<oasis::stack::crypto::ShamirShare>& presented_shards,
+        const std::array<uint8_t, 32>& new_hardware_seed) {
+        SocialRecoveryResult res{};
+        const std::string sid(steward_id);
+        auto it = stewards_.find(sid);
+        if (it == stewards_.end()) {
+            res.reason = "STEWARD_NOT_FOUND";
+            return res;
+        }
+        StewardIdentityRecoveryRecord& rec = it->second;
+        res.shards_presented = static_cast<uint32_t>(presented_shards.size());
+        res.shards_required = rec.threshold_m;
+        res.master_pubkey = rec.master_pubkey;
+        res.previous_hardware_pubkey = rec.bound_hardware_pubkey;
+
+        // Also mathematically verify whether unconstrained interpolation matches master pubkey
+        if (presented_shards.size() < static_cast<size_t>(rec.threshold_m)) {
+            std::array<uint8_t, 32> partial_scalar{};
+            if (oasis::stack::crypto::ShamirSecretSharing::InterpolateAtZeroUnchecked(
+                    presented_shards, partial_scalar)) {
+                res.master_key_verified = oasis::stack::crypto::Ed25519::ValidateScalarPubkeyPair(
+                    partial_scalar, rec.master_pubkey);
+            }
+            res.reason = "INSUFFICIENT_SHAMIR_SHARDS";
+            return res;
+        }
+
+        std::array<uint8_t, 32> recovered_scalar{};
+        if (!oasis::stack::crypto::ShamirSecretSharing::ReconstructScalar(
+                rec.threshold_m, presented_shards, recovered_scalar)) {
+            res.reason = "SHAMIR_RECONSTRUCTION_FAILED";
+            return res;
+        }
+        if (!oasis::stack::crypto::Ed25519::ValidateScalarPubkeyPair(
+                recovered_scalar, rec.master_pubkey)) {
+            res.reason = "MASTER_PUBKEY_MISMATCH";
+            return res;
+        }
+        res.master_key_verified = true;
+
+        const std::array<uint8_t, 32> new_hw_pub =
+            oasis::stack::crypto::Ed25519::PublicKeyFromSeed(new_hardware_seed);
+        res.new_hardware_pubkey = new_hw_pub;
+
+        const std::array<uint8_t, 32> nonce_prefix = oasis::stack::crypto::Sha256::Hash(
+            std::string("COL-REKEY-PREFIX:") + rec.steward_id + ":" + std::to_string(rec.recovery_epoch));
+        const std::string bind_msg =
+            "COL-KEY-REBIND|" + rec.steward_id + "|epoch=" + std::to_string(rec.recovery_epoch + 1ULL) +
+            "|hw=" + oasis::stack::crypto::Sha256::DigestToHex(new_hw_pub);
+        res.binding_certificate_sig = oasis::stack::crypto::Ed25519::SignWithScalar(
+            recovered_scalar,
+            nonce_prefix,
+            rec.master_pubkey,
+            reinterpret_cast<const uint8_t*>(bind_msg.data()),
+            bind_msg.size());
+        res.binding_signature_valid = oasis::stack::crypto::Ed25519::Verify(
+            rec.master_pubkey, bind_msg, res.binding_certificate_sig);
+        if (!res.binding_signature_valid) {
+            res.reason = "BINDING_SIGNATURE_VERIFY_FAILED";
+            return res;
+        }
+
+        rec.bound_hardware_pubkey = new_hw_pub;
+        ++rec.recovery_epoch;
+        res.preserved_reputation_bp = rec.reputation_bp;
+        res.preserved_credentials = rec.soulbound_credentials;
+        res.succeeded = true;
+        res.reason = "REBOUND_WITH_FULL_CREDENTIALS";
+        return res;
+    }
+
+    [[nodiscard]] const StewardIdentityRecoveryRecord* FindSteward(std::string_view steward_id) const {
+        auto it = stewards_.find(std::string(steward_id));
+        return (it == stewards_.end()) ? nullptr : &it->second;
+    }
+
+private:
+    std::map<std::string, StewardIdentityRecoveryRecord> stewards_{};
+};
+
+class FrostThresholdCeremonyEngine {
+public:
+    [[nodiscard]] static bool ExecuteTwoRoundQuorumSign(
+        uint32_t threshold_t,
+        const std::array<uint8_t, 32>& group_pub,
+        std::string_view msg,
+        const std::vector<oasis::stack::crypto::FrostParticipantSecret>& signing_quorum,
+        const std::vector<oasis::stack::crypto::FrostParticipantSecret>& all_participants,
+        uint64_t session_nonce,
+        std::array<uint8_t, 64>& out_ed25519_sig) {
+        if (signing_quorum.size() < static_cast<size_t>(threshold_t) || threshold_t == 0U) {
+            return false;
+        }
+        std::vector<oasis::stack::crypto::FrostRound1NonceState> nonces(signing_quorum.size());
+        std::vector<oasis::stack::crypto::FrostRound1Commitment> commits(signing_quorum.size());
+        for (size_t i = 0U; i < signing_quorum.size(); ++i) {
+            if (!oasis::stack::crypto::FrostThreshold::Round1Commit(
+                    signing_quorum[i], session_nonce, nonces[i], commits[i])) {
+                return false;
+            }
+        }
+        std::vector<oasis::stack::crypto::FrostRound2Share> r2_shares(signing_quorum.size());
+        for (size_t i = 0U; i < signing_quorum.size(); ++i) {
+            if (!oasis::stack::crypto::FrostThreshold::Round2SignShare(
+                    signing_quorum[i], nonces[i], group_pub, msg, commits, r2_shares[i])) {
+                return false;
+            }
+        }
+        return oasis::stack::crypto::FrostThreshold::AggregateSignature(
+            threshold_t, group_pub, msg, commits, r2_shares, all_participants, out_ed25519_sig);
+    }
+};
+
 } // namespace collective::l5
 
 namespace collective::layer5 {

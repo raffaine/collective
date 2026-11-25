@@ -1,0 +1,104 @@
+name: Sovereign Stack Cross-Platform Deterministic Parity (SS-EP8-001)
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-and-hash-parity:
+    name: Build & Deterministic Hash (${{ matrix.arch }})
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: x86_64
+            runner: ubuntu-24.04
+          - arch: arm64
+            runner: ubuntu-24.04-arm
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Sovereign Stack build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            build-essential cmake ninja-build clang pkg-config \
+            libssl-dev libsqlite3-dev libspdlog-dev catch2
+
+      - name: Configure native Sovereign Stack headless targets
+        run: |
+          CCACHE_DISABLE=1 cmake -S core/1_simulation/src -B build_parity_${{ matrix.arch }} \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_CXX_COMPILER=clang++
+
+      - name: Build col_test_runner & headless L3-L6 crypto/daemon tests
+        run: |
+          CCACHE_DISABLE=1 cmake --build build_parity_${{ matrix.arch }} -j4 --target \
+            col_test_runner \
+            col_telemetryd \
+            col_meshd \
+            col_storaged \
+            col_execd \
+            col_kmsd \
+            test_l3_l5_crypto_oracle_and_runner \
+            test_gateway_l6_lens_routes_and_405_guard
+
+      - name: Execute 10-node 10,000-tick deterministic cluster & record SHA-256 roots
+        run: |
+          ./build_parity_${{ matrix.arch }}/col_test_runner \
+            --nodes 10 --ticks 10000 --seed 1337 --min-tps 1000 \
+            | tee parity_${{ matrix.arch }}.txt
+          grep -o 'sha256_merkle_root=[0-9a-f]\{64\}' parity_${{ matrix.arch }}.txt \
+            > sha256_root_${{ matrix.arch }}.txt
+          grep -o 'l3_merkle_root=[0-9a-f]\{64\}' parity_${{ matrix.arch }}.txt \
+            >> sha256_root_${{ matrix.arch }}.txt
+          grep -o 'l4_state_root=[0-9a-f]\{64\}' parity_${{ matrix.arch }}.txt \
+            >> sha256_root_${{ matrix.arch }}.txt
+
+      - name: Run Catch2 Suite #45 and Suite #26
+        run: |
+          ./build_parity_${{ matrix.arch }}/test_l3_l5_crypto_oracle_and_runner --reporter compact
+          ./build_parity_${{ matrix.arch }}/test_gateway_l6_lens_routes_and_405_guard --reporter compact
+
+      - name: Upload parity root artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: parity-root-${{ matrix.arch }}
+          path: |
+            parity_${{ matrix.arch }}.txt
+            sha256_root_${{ matrix.arch }}.txt
+
+  compare-arm64-x86_64-roots:
+    name: Assert Bit-Exact ARM64 vs x86_64 SHA-256 Parity & Anti-Bleed
+    needs: build-and-hash-parity
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Download x86_64 parity artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: parity-root-x86_64
+          path: artifacts/x86_64
+
+      - name: Download ARM64 parity artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: parity-root-arm64
+          path: artifacts/arm64
+
+      - name: Verify bit-exact Layer 3 / Layer 4 SHA-256 Merkle roots across x86_64 and ARM64
+        run: |
+          diff -u artifacts/x86_64/sha256_root_x86_64.txt artifacts/arm64/sha256_root_arm64.txt
+          echo "[parity] Bit-exact SHA-256 state hash parity verified across ARM64 and x86_64:"
+          cat artifacts/x86_64/sha256_root_x86_64.txt
+
+      - name: Run anti-bleed & binary opcode linter
+        run: |
+          bash scripts/lint_anti_bleed.sh

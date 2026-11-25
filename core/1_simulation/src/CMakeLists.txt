@@ -93,6 +93,7 @@ else()
         add_executable(col_execd "${COL_EXECD_SRC}")
         target_include_directories(col_execd PRIVATE 
             ${CMAKE_CURRENT_SOURCE_DIR}
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/stack
         )
         target_link_libraries(col_execd PRIVATE 
             spdlog::spdlog
@@ -190,6 +191,7 @@ else()
         add_executable(col_meshd "${COL_MESHD_SRC}")
         target_include_directories(col_meshd PRIVATE 
             ${CMAKE_CURRENT_SOURCE_DIR}
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/stack
             ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-meshd
         )
         target_link_libraries(col_meshd PRIVATE 
@@ -248,6 +250,7 @@ else()
         target_include_directories(col_kmsd PRIVATE 
             ${CMAKE_CURRENT_SOURCE_DIR}
             ${CMAKE_CURRENT_SOURCE_DIR}/uhai
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/stack
             ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-kmsd
         )
         target_link_libraries(col_kmsd PRIVATE 
@@ -273,6 +276,7 @@ else()
         target_include_directories(col_storaged PRIVATE 
             ${CMAKE_CURRENT_SOURCE_DIR}
             ${CMAKE_CURRENT_SOURCE_DIR}/uhai
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/stack
             ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-storaged
         )
         target_link_libraries(col_storaged PRIVATE 
@@ -1290,6 +1294,84 @@ else()
             $<$<PLATFORM_ID:Linux>:rt>
         )
         add_test(NAME Epic6CorePhysicsAndBoundaryTests COMMAND test_epic6_core_physics_and_boundary)
+    endif()
+
+    # Sovereign Stack Cross-Stack Headless Multi-Node Runner (SS-EP8-001)
+    set(COL_TEST_RUNNER_SRC "${CMAKE_CURRENT_SOURCE_DIR}/../../../tools/sovereign_runner.cpp")
+    if(EXISTS "${COL_TEST_RUNNER_SRC}")
+        add_executable(col_test_runner "${COL_TEST_RUNNER_SRC}")
+        target_include_directories(col_test_runner PRIVATE
+            ${CMAKE_CURRENT_SOURCE_DIR}
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/stack
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-storaged
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-execd
+        )
+        target_compile_options(col_test_runner PRIVATE
+            -Wall
+            -Wextra
+            -Wpadded
+            -Werror
+        )
+        target_link_libraries(col_test_runner PRIVATE
+            $<$<PLATFORM_ID:Linux>:rt>
+        )
+        add_custom_command(TARGET col_test_runner POST_BUILD
+            COMMAND ${CMAKE_COMMAND} -E create_symlink
+                $<TARGET_FILE_NAME:col_test_runner>
+                ${CMAKE_CURRENT_BINARY_DIR}/col-test-runner
+            COMMENT "Creating col-test-runner symlink"
+        )
+    endif()
+
+    # Native Catch2 L2-L5 Ed25519 Scalar/FROST/Shamir, Spatial Oracle, Pulse Timer & Headless Runner Tests (Sprint 33 - Suite #45)
+    if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/tests/test_l3_l5_crypto_oracle_and_runner.cpp")
+        add_executable(test_l3_l5_crypto_oracle_and_runner tests/test_l3_l5_crypto_oracle_and_runner.cpp)
+        target_include_directories(test_l3_l5_crypto_oracle_and_runner PRIVATE
+            ${CMAKE_CURRENT_SOURCE_DIR}
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../tools
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/stack
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-storaged
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-execd
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-kmsd
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-meshd
+        )
+        target_compile_options(test_l3_l5_crypto_oracle_and_runner PRIVATE
+            -Wall
+            -Wextra
+            -Wpadded
+            -Werror
+        )
+        target_link_libraries(test_l3_l5_crypto_oracle_and_runner PRIVATE
+            Catch2::Catch2WithMain
+            spdlog::spdlog
+            $<$<PLATFORM_ID:Linux>:rt>
+        )
+        add_test(NAME L3L5CryptoOracleAndRunnerTests COMMAND test_l3_l5_crypto_oracle_and_runner)
+    endif()
+
+    # Native Catch2 Epic 3 Macro Reclamation, Biomes & Federation Tests (Sprint 33 - Suite #46)
+    if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/tests/test_epic3_macro_reclamation_biomes_and_federation.cpp")
+        add_executable(test_epic3_macro_reclamation_biomes_and_federation tests/test_epic3_macro_reclamation_biomes_and_federation.cpp)
+        target_include_directories(test_epic3_macro_reclamation_biomes_and_federation PRIVATE
+            ${CMAKE_CURRENT_SOURCE_DIR}
+        )
+        target_compile_options(test_epic3_macro_reclamation_biomes_and_federation PRIVATE
+            -Wall
+            -Wextra
+            -Wpadded
+            -Werror
+        )
+        target_link_libraries(test_epic3_macro_reclamation_biomes_and_federation PRIVATE
+            Catch2::Catch2WithMain
+            $<IF:$<TARGET_EXISTS:flecs::flecs>,flecs::flecs,flecs::flecs_static>
+            $<TARGET_NAME_IF_EXISTS:SDL2::SDL2main>
+            $<IF:$<TARGET_EXISTS:SDL2::SDL2>,SDL2::SDL2,SDL2::SDL2-static>
+            glm::glm
+            spdlog::spdlog
+            $<$<PLATFORM_ID:Linux>:rt>
+        )
+        add_test(NAME Epic3MacroReclamationBiomesAndFederationTests COMMAND test_epic3_macro_reclamation_biomes_and_federation)
     endif()
 endif()
 

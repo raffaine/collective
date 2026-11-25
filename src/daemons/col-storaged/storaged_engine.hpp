@@ -15,6 +15,12 @@
 #include <utility>
 #include <vector>
 
+#if __has_include("ed25519_scalar.hpp")
+#include "ed25519_scalar.hpp"
+#else
+#include "../../stack/ed25519_scalar.hpp"
+#endif
+
 namespace oasis::daemons::storaged {
 
 /**
@@ -2046,6 +2052,313 @@ private:
     DeltaCrdtLedgerEngine crdt_ledger_{};
     uint32_t jubilee_history_count_{0U};
     [[maybe_unused]] uint8_t pad_tail_[4]{0U};
+};
+
+// ============================================================================
+// Sprint 33 (SS-EP3-006): Pre-Partition Localized Microgrid State Trie Sharding
+// & Meshed Spatial Correlation Oracle Engine (Zero Floats, Zero OpenSSL, Zero fmov)
+// ============================================================================
+
+struct alignas(8) MicrogridPartitionOp {
+    uint64_t microgrid_domain_id{0ULL}; // [0..7]
+    uint64_t asset_key_hash{0ULL};      // [8..15]
+    uint64_t hlc_timestamp{0ULL};       // [16..23]
+    uint64_t op_seq{0ULL};              // [24..31] Monotonic sequence/nonce preventing double-spend
+    int64_t  delta_value_uj{0LL};       // [32..39]
+    uint32_t origin_partition_id{0U};   // [40..43]
+    uint8_t  op_type{1U};               // [44] 1=LOCAL_CREDIT_DELTA
+    [[maybe_unused]] uint8_t pad_[3]{0U}; // [45..47]
+};
+static_assert(sizeof(MicrogridPartitionOp) == 48, "MicrogridPartitionOp must be 48 bytes.");
+static_assert(alignof(MicrogridPartitionOp) == 8);
+static_assert(std::is_standard_layout_v<MicrogridPartitionOp>);
+static_assert(std::is_trivially_copyable_v<MicrogridPartitionOp>);
+
+struct alignas(8) MicrogridShardState {
+    std::array<uint8_t, 32> merkle_root_sha256{}; // [0..31]
+    uint64_t microgrid_domain_id{0ULL};           // [32..39]
+    uint64_t accepted_ops{0ULL};                  // [40..47]
+    uint64_t rejected_double_spends{0ULL};        // [48..55]
+    int64_t  total_domain_balance_uj{0LL};        // [56..63]
+};
+static_assert(sizeof(MicrogridShardState) == 64, "MicrogridShardState must be 64 bytes.");
+static_assert(alignof(MicrogridShardState) == 8);
+static_assert(std::is_standard_layout_v<MicrogridShardState>);
+static_assert(std::is_trivially_copyable_v<MicrogridShardState>);
+
+class LocalizedMicrogridStateTrieEngine {
+public:
+    [[nodiscard]] bool ApplyLocalOperation(const MicrogridPartitionOp& op) {
+        if (op.microgrid_domain_id == 0ULL || op.asset_key_hash == 0ULL || op.op_seq == 0ULL) {
+            return false;
+        }
+        auto& domain = domains_[op.microgrid_domain_id];
+        domain.state.microgrid_domain_id = op.microgrid_domain_id;
+
+        const auto op_key = std::make_tuple(op.origin_partition_id, op.asset_key_hash, op.op_seq);
+        if (domain.seen_ops.find(op_key) != domain.seen_ops.end()) {
+            ++domain.state.rejected_double_spends;
+            return false;
+        }
+        const int64_t cur_balance = domain.asset_balances_uj[op.asset_key_hash];
+        // Prevent negative double-spend overdraw inside partitioned microgrid domain
+        if (op.delta_value_uj < 0LL) {
+            if (cur_balance + op.delta_value_uj < 0LL) {
+                ++domain.state.rejected_double_spends;
+                return false;
+            }
+        }
+        domain.seen_ops.insert(op_key);
+        domain.asset_balances_uj[op.asset_key_hash] = cur_balance + op.delta_value_uj;
+        domain.state.total_domain_balance_uj += op.delta_value_uj;
+        ++domain.state.accepted_ops;
+        RecomputeDomainRoot(domain);
+        return true;
+    }
+
+    [[nodiscard]] int64_t GetAssetBalanceUj(uint64_t domain_id, uint64_t asset_key_hash) const noexcept {
+        auto dit = domains_.find(domain_id);
+        if (dit == domains_.end()) {
+            return 0LL;
+        }
+        auto ait = dit->second.asset_balances_uj.find(asset_key_hash);
+        return (ait == dit->second.asset_balances_uj.end()) ? 0LL : ait->second;
+    }
+
+    [[nodiscard]] MicrogridShardState GetShardState(uint64_t domain_id) const noexcept {
+        auto dit = domains_.find(domain_id);
+        if (dit == domains_.end()) {
+            MicrogridShardState empty{};
+            empty.microgrid_domain_id = domain_id;
+            return empty;
+        }
+        return dit->second.state;
+    }
+
+    [[nodiscard]] std::array<uint8_t, 32> ComputeGlobalShardDirectoryRoot() const {
+        oasis::stack::crypto::Sha256 h;
+        static constexpr char kTag[] = "COL-L3-SHARD-DIR-V1";
+        h.Update(kTag, sizeof(kTag) - 1U);
+        for (const auto& [domain_id, d] : domains_) {
+            std::array<uint8_t, 8> le{};
+            for (size_t i = 0U; i < 8U; ++i) {
+                le[i] = static_cast<uint8_t>((domain_id >> (i * 8U)) & 0xffULL);
+            }
+            h.Update(le.data(), le.size());
+            h.Update(d.state.merkle_root_sha256.data(), d.state.merkle_root_sha256.size());
+        }
+        return h.Final();
+    }
+
+private:
+    struct DomainShard {
+        MicrogridShardState state{};
+        std::map<uint64_t, int64_t> asset_balances_uj{};
+        std::set<std::tuple<uint32_t, uint64_t, uint64_t>> seen_ops{};
+    };
+
+    static void WriteLe64(uint8_t dst[8], uint64_t v) noexcept {
+        for (size_t i = 0U; i < 8U; ++i) {
+            dst[i] = static_cast<uint8_t>((v >> (i * 8U)) & 0xffULL);
+        }
+    }
+
+    static void RecomputeDomainRoot(DomainShard& d) {
+        oasis::stack::crypto::Sha256 h;
+        static constexpr char kTag[] = "COL-L3-LOCAL-TRIE-V1";
+        h.Update(kTag, sizeof(kTag) - 1U);
+        uint8_t buf[16]{};
+        WriteLe64(buf, d.state.microgrid_domain_id);
+        h.Update(buf, 8U);
+        for (const auto& [asset_hash, bal_uj] : d.asset_balances_uj) {
+            WriteLe64(buf, asset_hash);
+            uint64_t raw_bal = 0ULL;
+            std::memcpy(&raw_bal, &bal_uj, sizeof(raw_bal));
+            WriteLe64(buf + 8U, raw_bal);
+            h.Update(buf, 16U);
+        }
+        d.state.merkle_root_sha256 = h.Final();
+    }
+
+    std::map<uint64_t, DomainShard> domains_{};
+};
+
+enum class OracleClaimKind : uint8_t {
+    SOLAR_ARRAY   = 1U,
+    WIND_TURBINE  = 2U,
+    BOREHOLE_PUMP = 3U,
+    BATTERY_BANK  = 4U
+};
+
+struct alignas(8) SpatialOracleTelemetryClaim {
+    uint64_t node_id_hash{0ULL};              // [0..7]
+    uint64_t microgrid_domain_id{0ULL};       // [8..15]
+    uint64_t timestamp_hlc{0ULL};             // [16..23]
+    int64_t  claimed_power_mw{0LL};           // [24..31] Reported power (mW)
+    int64_t  rated_capacity_mw{0LL};          // [32..39] Physical nameplate cap (mW)
+    int64_t  claimed_water_flow_ml_per_s{0LL}; // [40..47] Reported water pump output (mL/s)
+    int64_t  measured_inverter_current_ma{0LL}; // [48..55] Measured electrical draw (mA)
+    uint32_t sample_duration_s{1U};           // [56..59] Window (s)
+    uint32_t irradiance_bp{0U};               // [60..63] Local irradiance [0..10000 bp] (0 = midnight)
+    uint32_t neighbor_irradiance_bp{0U};      // [64..67] Peer irradiance [0..10000 bp]
+    uint32_t wind_speed_mm_per_s{0U};         // [68..71] Ambient wind (mm/s)
+    uint8_t  claim_kind{1U};                  // [72] OracleClaimKind
+    uint8_t  source_quality_flags{0x02U};     // [73] Ingress QualityFlags
+    [[maybe_unused]] uint8_t pad_[6]{0U};     // [74..79]
+};
+static_assert(sizeof(SpatialOracleTelemetryClaim) == 80, "SpatialOracleTelemetryClaim must be 80 bytes.");
+static_assert(alignof(SpatialOracleTelemetryClaim) == 8);
+static_assert(std::is_standard_layout_v<SpatialOracleTelemetryClaim>);
+static_assert(std::is_trivially_copyable_v<SpatialOracleTelemetryClaim>);
+
+struct alignas(8) SpatialOracleDecision {
+    int64_t  minted_exergy_credits_uj{0LL}; // [0..7]
+    int64_t  physical_upper_bound_mw{0LL};  // [8..15]
+    uint8_t  resulting_quality_flags{0U};   // [16] 0x20 QUALITY_SPOOF_SUSPECT when quarantined
+    bool     valid{false};                  // [17]
+    bool     quarantined{false};            // [18]
+    uint8_t  rejection_code{0U};            // [19] 0=OK,1=SOLAR_IRR,2=NAMEPLATE,3=PUMP_0MA,4=NEIGHBOR,5=WIND,6=INPUT
+    [[maybe_unused]] uint8_t pad_[4]{0U};   // [20..23]
+};
+static_assert(sizeof(SpatialOracleDecision) == 24, "SpatialOracleDecision must be 24 bytes.");
+static_assert(alignof(SpatialOracleDecision) == 8);
+static_assert(std::is_standard_layout_v<SpatialOracleDecision>);
+static_assert(std::is_trivially_copyable_v<SpatialOracleDecision>);
+
+class SpatialCorrelationOracleValidator {
+public:
+    static constexpr uint8_t kQualityHardwareRoot = 0x02U;
+    static constexpr uint8_t kQualitySpoofSuspect = 0x20U;
+
+    [[nodiscard]] SpatialOracleDecision ValidateClaim(const SpatialOracleTelemetryClaim& claim) {
+        SpatialOracleDecision dec{};
+        if (claim.node_id_hash == 0ULL || claim.rated_capacity_mw < 0LL ||
+            claim.claimed_power_mw < 0LL || claim.sample_duration_s == 0U ||
+            claim.irradiance_bp > 10000U || claim.neighbor_irradiance_bp > 10000U) {
+            dec.quarantined = true;
+            dec.resulting_quality_flags = kQualitySpoofSuspect;
+            dec.rejection_code = 6U;
+            ++quarantined_count_;
+            return dec;
+        }
+        if ((claim.source_quality_flags & kQualitySpoofSuspect) != 0U ||
+            claim.source_quality_flags == 0x01U) {
+            dec.quarantined = true;
+            dec.resulting_quality_flags = kQualitySpoofSuspect;
+            dec.rejection_code = 6U;
+            ++quarantined_count_;
+            return dec;
+        }
+
+        const auto kind = static_cast<OracleClaimKind>(claim.claim_kind);
+        if (kind == OracleClaimKind::SOLAR_ARRAY) {
+            const uint32_t irr_diff = (claim.irradiance_bp >= claim.neighbor_irradiance_bp)
+                ? (claim.irradiance_bp - claim.neighbor_irradiance_bp)
+                : (claim.neighbor_irradiance_bp - claim.irradiance_bp);
+            if (irr_diff > 3500U && claim.claimed_power_mw > 0LL) {
+                dec.quarantined = true;
+                dec.resulting_quality_flags = kQualitySpoofSuspect;
+                dec.rejection_code = 4U;
+                ++quarantined_count_;
+                return dec;
+            }
+            const __int128 max_by_irr = (claim.irradiance_bp <= 50U || claim.neighbor_irradiance_bp <= 50U)
+                ? 0
+                : ((static_cast<__int128>(claim.rated_capacity_mw) *
+                    static_cast<__int128>(claim.irradiance_bp + 500U)) / 10000);
+            const __int128 nameplate_cap = (static_cast<__int128>(claim.rated_capacity_mw) * 11000) / 10000;
+            const int64_t upper_mw = static_cast<int64_t>(std::min(max_by_irr, nameplate_cap));
+            dec.physical_upper_bound_mw = upper_mw;
+            if (claim.claimed_power_mw > upper_mw) {
+                dec.quarantined = true;
+                dec.resulting_quality_flags = kQualitySpoofSuspect;
+                dec.rejection_code = (claim.claimed_power_mw > claim.rated_capacity_mw) ? 2U : 1U;
+                ++quarantined_count_;
+                return dec;
+            }
+        } else if (kind == OracleClaimKind::BOREHOLE_PUMP) {
+            if (claim.claimed_water_flow_ml_per_s > 0LL && claim.measured_inverter_current_ma <= 100LL) {
+                dec.quarantined = true;
+                dec.resulting_quality_flags = kQualitySpoofSuspect;
+                dec.rejection_code = 3U;
+                ++quarantined_count_;
+                return dec;
+            }
+            dec.physical_upper_bound_mw = claim.rated_capacity_mw;
+            if (claim.claimed_power_mw > claim.rated_capacity_mw) {
+                dec.quarantined = true;
+                dec.resulting_quality_flags = kQualitySpoofSuspect;
+                dec.rejection_code = 2U;
+                ++quarantined_count_;
+                return dec;
+            }
+        } else if (kind == OracleClaimKind::WIND_TURBINE) {
+            if ((claim.wind_speed_mm_per_s < 2000U && claim.claimed_power_mw > 50000LL) ||
+                claim.claimed_power_mw > (claim.rated_capacity_mw * 11LL) / 10LL) {
+                dec.quarantined = true;
+                dec.resulting_quality_flags = kQualitySpoofSuspect;
+                dec.rejection_code = 5U;
+                ++quarantined_count_;
+                return dec;
+            }
+            dec.physical_upper_bound_mw = (claim.rated_capacity_mw * 11LL) / 10LL;
+        } else {
+            dec.physical_upper_bound_mw = (claim.rated_capacity_mw * 11LL) / 10LL;
+            if (claim.claimed_power_mw > dec.physical_upper_bound_mw ||
+                (claim.claimed_power_mw > 0LL && claim.measured_inverter_current_ma <= 0LL)) {
+                dec.quarantined = true;
+                dec.resulting_quality_flags = kQualitySpoofSuspect;
+                dec.rejection_code = 2U;
+                ++quarantined_count_;
+                return dec;
+            }
+        }
+
+        // 1 mW * 1 s = 1,000 uJ exact integer conversion
+        const __int128 credit_uj = static_cast<__int128>(claim.claimed_power_mw) *
+                                   1000 * static_cast<__int128>(claim.sample_duration_s);
+        dec.minted_exergy_credits_uj = static_cast<int64_t>(credit_uj);
+        dec.resulting_quality_flags = claim.source_quality_flags;
+        dec.valid = true;
+        dec.quarantined = false;
+        dec.rejection_code = 0U;
+        ++accepted_count_;
+        return dec;
+    }
+
+    [[nodiscard]] SpatialOracleDecision ValidateAndCommitToShard(
+        const SpatialOracleTelemetryClaim& claim,
+        LocalizedMicrogridStateTrieEngine& sharded_trie,
+        uint64_t op_seq) {
+        const SpatialOracleDecision dec = ValidateClaim(claim);
+        if (!dec.valid || dec.quarantined || dec.minted_exergy_credits_uj <= 0LL) {
+            return dec;
+        }
+        MicrogridPartitionOp op{};
+        op.microgrid_domain_id = claim.microgrid_domain_id;
+        op.asset_key_hash = claim.node_id_hash;
+        op.hlc_timestamp = claim.timestamp_hlc;
+        op.op_seq = op_seq;
+        op.delta_value_uj = dec.minted_exergy_credits_uj;
+        op.origin_partition_id = static_cast<uint32_t>(claim.microgrid_domain_id & 0xffffffffULL);
+        op.op_type = 1U;
+        if (!sharded_trie.ApplyLocalOperation(op)) {
+            SpatialOracleDecision fail = dec;
+            fail.valid = false;
+            fail.quarantined = true;
+            fail.minted_exergy_credits_uj = 0LL;
+            fail.rejection_code = 6U;
+            return fail;
+        }
+        return dec;
+    }
+
+    [[nodiscard]] uint64_t QuarantinedCount() const noexcept { return quarantined_count_; }
+    [[nodiscard]] uint64_t AcceptedCount() const noexcept { return accepted_count_; }
+
+private:
+    uint64_t quarantined_count_{0ULL};
+    uint64_t accepted_count_{0ULL};
 };
 
 } // namespace oasis::daemons::storaged

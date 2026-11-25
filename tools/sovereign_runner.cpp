@@ -1,0 +1,357 @@
+#include <array>
+#include <chrono>
+#include <cstdint>
+#include <cstdlib>
+#include <cstring>
+#include <iostream>
+#include <string>
+#include <string_view>
+#include <vector>
+
+#include "ed25519_scalar.hpp"
+#include "storaged_engine.hpp"
+#include "execd_self_host.hpp"
+
+namespace oasis::tools::runner {
+
+struct ClusterConfig {
+    uint64_t seed{1337ULL};
+    uint64_t min_ticks_per_sec{1000ULL};
+    uint32_t nodes{10U};
+    uint32_t ticks{10000U};
+};
+static_assert(sizeof(ClusterConfig) == 24);
+
+struct ClusterParityResult {
+    std::string l3_merkle_root_hex{};
+    std::string l4_state_root_hex{};
+    std::string combined_sha256_hex{};
+    std::array<uint8_t, 32> l3_merkle_root{};
+    std::array<uint8_t, 32> l4_state_root{};
+    std::array<uint8_t, 32> combined_sha256{};
+    uint64_t total_node_ticks{0ULL};
+    uint64_t total_l3_ops{0ULL};
+    uint64_t total_l4_pulses{0ULL};
+    uint64_t total_l4_auto_closes{0ULL};
+    int64_t  total_cluster_exergy_uj{0LL};
+    uint64_t elapsed_us{0ULL};
+    uint64_t ticks_per_sec{0ULL};
+    uint32_t nodes{0U};
+    uint32_t ticks{0U};
+    bool     passed{false};
+    [[maybe_unused]] uint8_t pad_[7]{0U};
+};
+
+namespace detail {
+
+[[nodiscard]] inline uint64_t SplitMix64(uint64_t& state) noexcept {
+    state += 0x9e3779b97f4a7c15ULL;
+    uint64_t z = state;
+    z = (z ^ (z >> 30U)) * 0xbf58476d1ce4e5b9ULL;
+    z = (z ^ (z >> 27U)) * 0x94d049bb133111ebULL;
+    return z ^ (z >> 31U);
+}
+
+inline void AppendLe32(oasis::stack::crypto::Sha256& h, uint32_t v) noexcept {
+    const std::array<uint8_t, 4> buf = {
+        static_cast<uint8_t>(v & 0xffU),
+        static_cast<uint8_t>((v >> 8U) & 0xffU),
+        static_cast<uint8_t>((v >> 16U) & 0xffU),
+        static_cast<uint8_t>((v >> 24U) & 0xffU)
+    };
+    h.Update(buf.data(), buf.size());
+}
+
+inline void AppendLe64(oasis::stack::crypto::Sha256& h, uint64_t v) noexcept {
+    std::array<uint8_t, 8> buf{};
+    for (size_t i = 0U; i < 8U; ++i) {
+        buf[i] = static_cast<uint8_t>((v >> (i * 8U)) & 0xffULL);
+    }
+    h.Update(buf.data(), buf.size());
+}
+
+inline void AppendSignedLe64(oasis::stack::crypto::Sha256& h, int64_t v) noexcept {
+    uint64_t raw = 0ULL;
+    std::memcpy(&raw, &v, sizeof(raw));
+    AppendLe64(h, raw);
+}
+
+[[nodiscard]] inline std::array<uint8_t, 32> ComputeBinaryMerkleRoot(
+    const std::vector<std::array<uint8_t, 32>>& leaves) {
+    if (leaves.empty()) {
+        return oasis::stack::crypto::Sha256::Hash("COL-EMPTY-MERKLE-V1");
+    }
+    std::vector<std::array<uint8_t, 32>> level = leaves;
+    while (level.size() > 1U) {
+        std::vector<std::array<uint8_t, 32>> next;
+        next.reserve((level.size() + 1U) / 2U);
+        for (size_t i = 0U; i < level.size(); i += 2U) {
+            const auto& left = level[i];
+            const auto& right = (i + 1U < level.size()) ? level[i + 1U] : level[i];
+            oasis::stack::crypto::Sha256 node_hasher;
+            const uint8_t tag = 0x01U;
+            node_hasher.Update(&tag, 1U);
+            node_hasher.Update(left.data(), left.size());
+            node_hasher.Update(right.data(), right.size());
+            next.push_back(node_hasher.Final());
+        }
+        level = std::move(next);
+    }
+    return level[0];
+}
+
+struct VirtualNodeState {
+    oasis::daemons::storaged::DeltaCrdtLedgerEngine crdt{1'728'750'000'000ULL};
+    oasis::daemons::storaged::LocalizedMicrogridStateTrieEngine shard_trie{};
+    oasis::daemons::execd::ActuatorCommandSignerVerifier execd_verifier{};
+    std::array<uint8_t, 32> l4_seed{};
+    std::array<uint8_t, 32> l4_pubkey{};
+    uint64_t rng_state{0ULL};
+    uint64_t crdt_op_seq{0ULL};
+    uint64_t shard_op_seq{0ULL};
+    uint64_t actuator_cmd_seq{0ULL};
+    uint32_t node_id{0U};
+    uint32_t domain_id{0U};
+};
+
+} // namespace detail
+
+[[nodiscard]] inline ClusterParityResult RunDeterministicClusterParity(const ClusterConfig& cfg) {
+    ClusterParityResult res{};
+    res.nodes = cfg.nodes;
+    res.ticks = cfg.ticks;
+    if (cfg.nodes == 0U || cfg.ticks == 0U) {
+        return res;
+    }
+
+    static constexpr uint64_t kBasePhysicalMs = 1'728'750'000'000ULL;
+    static constexpr uint64_t kTickDurationMs = 100ULL;
+    static constexpr uint32_t kAssetsPerNode = 4U;
+
+    std::vector<detail::VirtualNodeState> nodes(cfg.nodes);
+    for (uint32_t n = 0U; n < cfg.nodes; ++n) {
+        auto& node = nodes[n];
+        node.node_id = n + 1U;
+        node.domain_id = 100U + n;
+        node.rng_state = cfg.seed ^ (static_cast<uint64_t>(node.node_id) * 0x9e3779b97f4a7c15ULL);
+
+        oasis::stack::crypto::Sha256 seed_hasher;
+        static constexpr char kSeedTag[] = "COL-NODE-L4-SEED-V1";
+        seed_hasher.Update(kSeedTag, sizeof(kSeedTag) - 1U);
+        detail::AppendLe64(seed_hasher, cfg.seed);
+        detail::AppendLe32(seed_hasher, node.node_id);
+        node.l4_seed = seed_hasher.Final();
+        node.l4_pubkey = oasis::stack::crypto::Ed25519::PublicKeyFromSeed(node.l4_seed);
+    }
+
+    const auto start_tp = std::chrono::steady_clock::now();
+
+    for (uint32_t t = 0U; t < cfg.ticks; ++t) {
+        const uint64_t now_ms = kBasePhysicalMs + static_cast<uint64_t>(t) * kTickDurationMs;
+        for (uint32_t n = 0U; n < cfg.nodes; ++n) {
+            auto& node = nodes[n];
+            const uint64_t rnd = detail::SplitMix64(node.rng_state);
+            const uint32_t slot = static_cast<uint32_t>(rnd & (kAssetsPerNode - 1U)) + 1U;
+            const uint64_t hlc = oasis::daemons::storaged::HlcClock::MakeTimestamp(
+                now_ms, static_cast<uint16_t>((t & 0xfffU) + n + 1U));
+
+            // 1. L3 Delta-CRDT deterministic ledger update
+            oasis::daemons::storaged::StateDeltaOp dop{};
+            dop.hlc_timestamp = hlc;
+            dop.entity_id = node.node_id * 16U + slot;
+            dop.property_id = static_cast<uint16_t>(
+                oasis::daemons::storaged::StateDeltaPropertyId::EXERGY_BALANCE_UJ);
+            dop.op_type = static_cast<uint8_t>(
+                oasis::daemons::storaged::CrdtOpType::COUNTER_ADD);
+            const int64_t crdt_delta = static_cast<int64_t>((rnd >> 8U) & 0xfffULL) + 100LL;
+            dop.value_payload = oasis::daemons::storaged::PackSignedDeltaPayload(crdt_delta);
+            if (node.crdt.ApplyDelta(dop, static_cast<int64_t>(now_ms))) {
+                ++node.crdt_op_seq;
+            }
+
+            // 2. L3 Localized Microgrid State Trie sharded operation
+            oasis::daemons::storaged::MicrogridPartitionOp mop{};
+            mop.microgrid_domain_id = node.domain_id;
+            mop.asset_key_hash = static_cast<uint64_t>(node.domain_id) * 1000ULL + slot;
+            mop.hlc_timestamp = hlc;
+            mop.op_seq = ++node.shard_op_seq;
+            mop.delta_value_uj = static_cast<int64_t>((rnd >> 20U) & 0x7ffULL) + 250LL;
+            mop.origin_partition_id = node.node_id;
+            mop.op_type = 1U;
+            (void)node.shard_trie.ApplyLocalOperation(mop);
+
+            // 3. L4 Ed25519 SignedActuatorCommandEnvelope pulse dispatch + deterministic timer expiry
+            if ((t % 500U) == 0U) {
+                oasis::daemons::execd::SignedActuatorCommandEnvelope env{};
+                env.command_id = ++node.actuator_cmd_seq;
+                env.target_value_si = static_cast<int64_t>((rnd >> 32U) & 0x3ffULL) + 50LL;
+                env.slew_rate_si_per_sec = 500LL;
+                env.device_id = 0x10U + slot - 1U;
+                env.duration_ms = 25000U;
+                if (oasis::daemons::execd::ActuatorCommandSignerVerifier::SignEnvelope(env, node.l4_seed)) {
+                    (void)node.execd_verifier.VerifyAndPulseActuator(env, node.l4_pubkey, now_ms);
+                }
+            }
+            (void)node.execd_verifier.StepHardwareTimers(now_ms);
+        }
+    }
+
+    const auto end_tp = std::chrono::steady_clock::now();
+    const int64_t raw_us = std::chrono::duration_cast<std::chrono::microseconds>(end_tp - start_tp).count();
+    res.elapsed_us = (raw_us > 0LL) ? static_cast<uint64_t>(raw_us) : 1ULL;
+    res.total_node_ticks = static_cast<uint64_t>(cfg.nodes) * static_cast<uint64_t>(cfg.ticks);
+    res.ticks_per_sec = (static_cast<uint64_t>(cfg.ticks) * 1'000'000ULL) / res.elapsed_us;
+
+    std::vector<std::array<uint8_t, 32>> l3_leaves;
+    std::vector<std::array<uint8_t, 32>> l4_leaves;
+    l3_leaves.reserve(cfg.nodes);
+    l4_leaves.reserve(cfg.nodes);
+
+    for (uint32_t n = 0U; n < cfg.nodes; ++n) {
+        const auto& node = nodes[n];
+        const auto shard = node.shard_trie.GetShardState(node.domain_id);
+        res.total_l3_ops += shard.accepted_ops;
+        res.total_cluster_exergy_uj += shard.total_domain_balance_uj;
+
+        oasis::stack::crypto::Sha256 l3h;
+        static constexpr char kL3Tag[] = "COL-L3-NODE-LEAF-V1";
+        l3h.Update(kL3Tag, sizeof(kL3Tag) - 1U);
+        detail::AppendLe32(l3h, node.node_id);
+        detail::AppendLe32(l3h, node.domain_id);
+        l3h.Update(shard.merkle_root_sha256.data(), shard.merkle_root_sha256.size());
+        detail::AppendLe64(l3h, shard.accepted_ops);
+        detail::AppendLe64(l3h, shard.rejected_double_spends);
+        detail::AppendSignedLe64(l3h, shard.total_domain_balance_uj);
+        for (uint32_t s = 1U; s <= kAssetsPerNode; ++s) {
+            const uint32_t eid = node.node_id * 16U + s;
+            const int64_t crdt_bal = node.crdt.GetCounterTotal(
+                eid,
+                static_cast<uint16_t>(oasis::daemons::storaged::StateDeltaPropertyId::EXERGY_BALANCE_UJ));
+            const int64_t shard_bal = node.shard_trie.GetAssetBalanceUj(
+                node.domain_id, static_cast<uint64_t>(node.domain_id) * 1000ULL + s);
+            detail::AppendLe32(l3h, eid);
+            detail::AppendSignedLe64(l3h, crdt_bal);
+            detail::AppendSignedLe64(l3h, shard_bal);
+        }
+        l3_leaves.push_back(l3h.Final());
+
+        res.total_l4_pulses += node.execd_verifier.AcceptedDispatchCount();
+        oasis::stack::crypto::Sha256 l4h;
+        static constexpr char kL4Tag[] = "COL-L4-NODE-LEAF-V1";
+        l4h.Update(kL4Tag, sizeof(kL4Tag) - 1U);
+        detail::AppendLe32(l4h, node.node_id);
+        detail::AppendLe64(l4h, node.execd_verifier.AcceptedDispatchCount());
+        detail::AppendLe64(l4h, node.execd_verifier.RejectedSignatureCount());
+        detail::AppendLe64(l4h, node.execd_verifier.RejectedDurationCount());
+        for (uint32_t s = 0U; s < kAssetsPerNode; ++s) {
+            const uint32_t dev_id = 0x10U + s;
+            const auto st = node.execd_verifier.GetDeviceState(dev_id);
+            res.total_l4_auto_closes += st.auto_closed_count;
+            detail::AppendLe32(l4h, dev_id);
+            detail::AppendLe64(l4h, st.active_command_id);
+            detail::AppendLe64(l4h, st.started_ms);
+            detail::AppendLe64(l4h, st.expires_at_ms);
+            detail::AppendSignedLe64(l4h, st.target_value_si);
+            detail::AppendSignedLe64(l4h, st.slew_rate_si_per_sec);
+            detail::AppendLe64(l4h, st.pulses_activated);
+            detail::AppendLe64(l4h, st.auto_closed_count);
+            detail::AppendLe32(l4h, st.active_duration_ms);
+            const uint8_t open_byte = st.is_open ? 1U : 0U;
+            l4h.Update(&open_byte, 1U);
+        }
+        l4_leaves.push_back(l4h.Final());
+    }
+
+    res.l3_merkle_root = detail::ComputeBinaryMerkleRoot(l3_leaves);
+    res.l4_state_root = detail::ComputeBinaryMerkleRoot(l4_leaves);
+
+    oasis::stack::crypto::Sha256 comb;
+    static constexpr char kCombTag[] = "COL-SOVEREIGN-PARITY-ROOT-V1";
+    comb.Update(kCombTag, sizeof(kCombTag) - 1U);
+    detail::AppendLe32(comb, cfg.nodes);
+    detail::AppendLe32(comb, cfg.ticks);
+    detail::AppendLe64(comb, cfg.seed);
+    comb.Update(res.l3_merkle_root.data(), res.l3_merkle_root.size());
+    comb.Update(res.l4_state_root.data(), res.l4_state_root.size());
+    res.combined_sha256 = comb.Final();
+
+    res.l3_merkle_root_hex = oasis::stack::crypto::Sha256::DigestToHex(res.l3_merkle_root);
+    res.l4_state_root_hex = oasis::stack::crypto::Sha256::DigestToHex(res.l4_state_root);
+    res.combined_sha256_hex = oasis::stack::crypto::Sha256::DigestToHex(res.combined_sha256);
+    res.passed = (res.ticks_per_sec >= cfg.min_ticks_per_sec);
+    return res;
+}
+
+} // namespace oasis::tools::runner
+
+#ifndef SOVEREIGN_RUNNER_NO_MAIN
+int main(int argc, char* argv[]) {
+    oasis::tools::runner::ClusterConfig cfg{};
+    for (int i = 1; i < argc; ++i) {
+        const std::string_view arg(argv[i]);
+        auto next_u64 = [&](uint64_t& out) -> bool {
+            if (i + 1 >= argc) {
+                return false;
+            }
+            char* end_ptr = nullptr;
+            const unsigned long long parsed = std::strtoull(argv[++i], &end_ptr, 10);
+            if (end_ptr == argv[i] || *end_ptr != '\0') {
+                return false;
+            }
+            out = static_cast<uint64_t>(parsed);
+            return true;
+        };
+
+        if (arg == "--nodes") {
+            uint64_t v = 0ULL;
+            if (!next_u64(v) || v == 0ULL || v > 4096ULL) {
+                std::cerr << "[col-test-runner] ERROR: invalid --nodes value\n";
+                return 2;
+            }
+            cfg.nodes = static_cast<uint32_t>(v);
+        } else if (arg == "--ticks") {
+            uint64_t v = 0ULL;
+            if (!next_u64(v) || v == 0ULL || v > 10000000ULL) {
+                std::cerr << "[col-test-runner] ERROR: invalid --ticks value\n";
+                return 2;
+            }
+            cfg.ticks = static_cast<uint32_t>(v);
+        } else if (arg == "--seed") {
+            if (!next_u64(cfg.seed)) {
+                std::cerr << "[col-test-runner] ERROR: invalid --seed value\n";
+                return 2;
+            }
+        } else if (arg == "--min-tps") {
+            if (!next_u64(cfg.min_ticks_per_sec)) {
+                std::cerr << "[col-test-runner] ERROR: invalid --min-tps value\n";
+                return 2;
+            }
+        } else if (arg == "--help" || arg == "-h") {
+            std::cout << "Usage: col_test_runner [--nodes 10] [--ticks 10000] [--seed 1337] [--min-tps 1000]\n";
+            return 0;
+        } else {
+            std::cerr << "[col-test-runner] ERROR: unknown argument '" << arg << "'\n";
+            return 2;
+        }
+    }
+
+    const auto r = oasis::tools::runner::RunDeterministicClusterParity(cfg);
+    std::cout << "[col-test-runner]"
+              << " nodes=" << r.nodes
+              << " ticks=" << r.ticks
+              << " seed=" << cfg.seed
+              << " elapsed_us=" << r.elapsed_us
+              << " ticks_per_sec=" << r.ticks_per_sec
+              << " l3_ops=" << r.total_l3_ops
+              << " l4_pulses=" << r.total_l4_pulses
+              << " l4_auto_closes=" << r.total_l4_auto_closes
+              << " total_exergy_uj=" << r.total_cluster_exergy_uj
+              << " l3_merkle_root=" << r.l3_merkle_root_hex
+              << " l4_state_root=" << r.l4_state_root_hex
+              << " sha256_merkle_root=" << r.combined_sha256_hex
+              << " status=" << (r.passed ? "PASS" : "FAIL")
+              << "\n";
+
+    return r.passed ? 0 : 3;
+}
+#endif

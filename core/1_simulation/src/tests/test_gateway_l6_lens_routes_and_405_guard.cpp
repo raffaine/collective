@@ -29,6 +29,7 @@
 
 #include "gateway_server.hpp"
 #include "commons_engine.hpp"
+#include "ed25519_scalar.hpp"
 
 using oasis::commons::Stage4ReadBackCommitment;
 using oasis::commons::Stage4ReadBackFormatter;
@@ -385,4 +386,85 @@ TEST_CASE("SS-EP6-006: Plural Layer 6 lens routes & 405 Method Not Allowed conta
             REQUIRE(res.status_code == 405);
         }
     }
+}
+
+TEST_CASE("SS-EP10-001: POST /api/l6/v1/readback & OpenSSL <-> ed25519_scalar cross-interop", "[s33][l6][readback][ed25519]") {
+#if !defined(__EMSCRIPTEN__) && defined(OASIS_HAS_OPENSSL)
+    using oasis::stack::crypto::Ed25519;
+
+    GatewayServer server("/oasis_s33_readback_unit");
+    server.SetRequireCapabilityToken(true);
+
+    std::array<uint8_t, 32> scalar_seed{};
+    for (size_t i = 0U; i < scalar_seed.size(); ++i) {
+        scalar_seed[i] = static_cast<uint8_t>(0x30U + i);
+    }
+    const std::array<uint8_t, 32> scalar_pub = Ed25519::PublicKeyFromSeed(scalar_seed);
+    server.SetEd25519RawPublicKey(scalar_pub);
+
+    // 1. Missing token rejected with 401
+    {
+        HttpRequest no_tok{};
+        no_tok.method = "POST";
+        no_tok.path = "/api/l6/v1/readback";
+        no_tok.body = R"({"lens":"bakery","action":"bakery_schedule_cycle"})";
+        REQUIRE(server.HandleRequest(no_tok).status_code == 401);
+    }
+
+    // 2. Pure-integer ed25519_scalar signs token -> Gateway (OpenSSL EVP_DigestVerify) accepts it!
+    const std::string claims_bakery = R"({"sub":"steward","lens":"bakery","exp":4102444800})";
+    const std::string claims_b64 = oasis::gateway::crypto::Base64UrlEncode(claims_bakery);
+    const std::array<uint8_t, 64> scalar_sig = Ed25519::Sign(scalar_seed, claims_b64);
+    const std::string scalar_token =
+        claims_b64 + "." + oasis::gateway::crypto::Base64UrlEncode(scalar_sig.data(), scalar_sig.size());
+
+    {
+        HttpRequest rb_req{};
+        rb_req.method = "POST";
+        rb_req.path = "/api/l6/v1/readback";
+        rb_req.headers["X-Collective-Capability-Token"] = scalar_token;
+        rb_req.body =
+            R"({"lens":"bakery","action":"bakery_schedule_cycle","hydration":"78.0%","temperature":"446.0 F","acoustic":"42.0 dBA","length":"1.50 in","exergy":"1.30 kWh"})";
+        const HttpResponse rb_res = server.HandleRequest(rb_req);
+        REQUIRE(rb_res.status_code == 200);
+        REQUIRE(rb_res.body.find("\"status\": \"STAGE_4_READBACK_READY\"") != std::string::npos);
+        REQUIRE(rb_res.body.find("\"hydration_bp\": 7800") != std::string::npos);
+        REQUIRE(rb_res.body.find("\"temperature_mk\": 503150") != std::string::npos);
+        REQUIRE(rb_res.body.find("\"acoustic_cb\": 420") != std::string::npos);
+        REQUIRE(rb_res.body.find("\"length_um\": 38100") != std::string::npos);
+        REQUIRE(rb_res.body.find("\"exergy_uj\": 4680000000000") != std::string::npos);
+        REQUIRE(rb_res.body.find("\"readback_cid\": \"cid:sha256:") != std::string::npos);
+    }
+
+    // Wrong lens scope -> 403
+    {
+        HttpRequest bad_scope{};
+        bad_scope.method = "POST";
+        bad_scope.path = "/api/l6/v1/readback";
+        bad_scope.headers["X-Collective-Capability-Token"] = scalar_token;
+        bad_scope.body = R"({"lens":"pantry","action":"pantry_step_ttl"})";
+        REQUIRE(server.HandleRequest(bad_scope).status_code == 403);
+    }
+
+    // 3. Reverse direction: OpenSSL signs token -> pure-integer ed25519_scalar verifies it!
+    std::array<uint8_t, 32> ossl_priv{};
+    std::array<uint8_t, 32> ossl_pub{};
+    REQUIRE(GatewayServer::GenerateEd25519KeypairForTest(ossl_priv, ossl_pub));
+    const std::string ossl_token =
+        GatewayServer::SignCapabilityTokenForTest(R"({"sub":"steward","lens":"*","exp":4102444800})", ossl_priv);
+    const size_t dot = ossl_token.find('.');
+    REQUIRE(dot != std::string::npos);
+    const std::string ossl_claims_b64 = ossl_token.substr(0U, dot);
+    std::vector<uint8_t> decoded_sig;
+    REQUIRE(oasis::gateway::crypto::Base64UrlDecode(ossl_token.substr(dot + 1U), decoded_sig));
+    REQUIRE(decoded_sig.size() == 64U);
+    std::array<uint8_t, 64> ossl_sig_arr{};
+    std::memcpy(ossl_sig_arr.data(), decoded_sig.data(), 64U);
+    REQUIRE(Ed25519::Verify(ossl_pub, ossl_claims_b64, ossl_sig_arr));
+
+    // Tampered token claim rejected by scalar Ed25519 verifier
+    std::string tampered = ossl_claims_b64;
+    tampered[0] = (tampered[0] == 'A') ? 'B' : 'A';
+    REQUIRE_FALSE(Ed25519::Verify(ossl_pub, tampered, ossl_sig_arr));
+#endif
 }

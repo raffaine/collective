@@ -305,6 +305,19 @@ class TestAntiBleedContainment(unittest.TestCase):
         )
         self.assertEqual(res.returncode, 0, f"validate-cgroups failed: {res.stdout}\n{res.stderr}")
 
+    def test_s33_crypto_and_actuator_bounds_anti_bleed(self):
+        """S33 Track A: Pure-integer ed25519_scalar.hpp & col_test_runner stay zero-float, zero-OpenSSL, and 96B/128B aligned."""
+        crypto_text = strip_cpp_comments((ROOT / "src/stack/ed25519_scalar.hpp").read_text(encoding="utf-8"))
+        runner_text = strip_cpp_comments((ROOT / "tools/sovereign_runner.cpp").read_text(encoding="utf-8"))
+
+        for label, body in (("ed25519_scalar.hpp", crypto_text), ("tools/sovereign_runner.cpp", runner_text)):
+            self.assertIsNone(re.search(r"\b(float|double)\b", body), f"IEEE-754 float/double found in {label}")
+            self.assertIsNone(re.search(r"\bopenssl/", body), f"OpenSSL import found in {label}")
+            self.assertIsNone(re.search(r"\bunordered_map\b", body), f"unordered_map found in {label}")
+
+        self.assertIn("sizeof(SignedActuatorCommandEnvelope) == 96", self.execd_text)
+        self.assertIn("sizeof(SignedActuatorSlot) == 128", self.execd_text)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -28,7 +28,9 @@ for hdr in \
     "src/daemons/col-kmsd/main.cpp" \
     "src/daemons/col-adversaryd/adversary_engine.hpp" \
     "src/daemons/col-adversaryd/adversary_sqlite_ledger.hpp" \
-    "src/stack/uds_ipc_transport.hpp"; do
+    "src/stack/uds_ipc_transport.hpp" \
+    "src/stack/ed25519_scalar.hpp" \
+    "tools/sovereign_runner.cpp"; do
     if python3 - "${REPO_ROOT}/${hdr}" <<'PY'
 import re, sys
 p = sys.argv[1]
@@ -147,6 +149,14 @@ if ! grep -q "sizeof(MigrationPipelineRelayReport) == 24" "${REPO_ROOT}/src/stac
     echo "ERROR: MigrationPipelineRelayReport must assert sizeof == 24 in uds_ipc_transport.hpp!" >&2
     FAIL=1
 fi
+if ! grep -q "sizeof(SignedActuatorCommandEnvelope) == 96" "${REPO_ROOT}/src/daemons/col-execd/execd_self_host.hpp"; then
+    echo "ERROR: SignedActuatorCommandEnvelope must assert sizeof == 96 in execd_self_host.hpp!" >&2
+    FAIL=1
+fi
+if ! grep -q "sizeof(SignedActuatorSlot) == 128" "${REPO_ROOT}/src/daemons/col-execd/execd_self_host.hpp"; then
+    echo "ERROR: SignedActuatorSlot must assert sizeof == 128 in execd_self_host.hpp!" >&2
+    FAIL=1
+fi
 if grep -q "sqlite3" "${REPO_ROOT}/src/daemons/col-adversaryd/adversary_engine.hpp"; then
     echo "ERROR: adversary_engine.hpp must stay sqlite3-free (quarantined in adversary_sqlite_ledger.hpp)!" >&2
     FAIL=1
@@ -167,6 +177,7 @@ for hdr_nomap in \
     "src/daemons/col-commonsd/commons_engine.hpp" \
     "src/stack/shared_stack_runtime.hpp" \
     "src/stack/uds_ipc_transport.hpp" \
+    "src/stack/ed25519_scalar.hpp" \
     "src/daemons/col-adversaryd/adversary_sqlite_ledger.hpp"; do
     if ! python3 - "${REPO_ROOT}/${hdr_nomap}" <<'PY'
 import re, sys
@@ -195,7 +206,8 @@ for hdr in \
     "src/daemons/col-adversaryd/adversary_engine.hpp" \
     "src/daemons/col-adversaryd/adversary_sqlite_ledger.hpp" \
     "src/stack/shared_stack_runtime.hpp" \
-    "src/stack/uds_ipc_transport.hpp"; do
+    "src/stack/uds_ipc_transport.hpp" \
+    "src/stack/ed25519_scalar.hpp"; do
     if ! clang++ -std=c++20 -Wall -Wextra -Wpadded -Werror \
         -I"${REPO_ROOT}/core/1_simulation/src" \
         -I"${REPO_ROOT}/src/stack" \

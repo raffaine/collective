@@ -67,12 +67,14 @@
  * =============================================================================
  */
 
+#ifndef COL_MESHD_NO_MAIN
 static std::atomic<bool> g_running{true};
 
 static void SignalHandler(int signum) {
     (void)signum;
     g_running.store(false, std::memory_order_release);
 }
+#endif
 
 /**
  * =============================================================================
@@ -302,6 +304,38 @@ private:
  * =============================================================================
  */
 
+namespace oasis::daemons::meshd {
+
+// Pure-integer speed-of-light distance-bounding check in L2 col-meshd:
+// d_AB = c * (rtt_ns - delay_ns) / (2 * 10^9), c = 299,792,458 m/s, delay_ns <= 1 ns.
+[[nodiscard]] inline bool VerifyMeshDistanceBoundingNs(
+    uint64_t rtt_ns,
+    uint64_t delay_ns,
+    uint64_t max_distance_m = 50000ULL,
+    uint64_t* out_distance_m = nullptr) noexcept {
+    static constexpr uint64_t kSpeedOfLightMps = 299'792'458ULL;
+    static constexpr uint64_t kMaxHardwareDelayNs = 1ULL;
+    if (delay_ns > kMaxHardwareDelayNs || rtt_ns < delay_ns) {
+        if (out_distance_m != nullptr) {
+            *out_distance_m = UINT64_MAX;
+        }
+        return false;
+    }
+    const unsigned __int128 flight_ns = static_cast<unsigned __int128>(rtt_ns - delay_ns);
+    const unsigned __int128 distance_m =
+        (flight_ns * static_cast<unsigned __int128>(kSpeedOfLightMps)) /
+        static_cast<unsigned __int128>(2'000'000'000ULL);
+    if (out_distance_m != nullptr) {
+        *out_distance_m = (distance_m > static_cast<unsigned __int128>(UINT64_MAX))
+                              ? UINT64_MAX
+                              : static_cast<uint64_t>(distance_m);
+    }
+    return distance_m <= static_cast<unsigned __int128>(max_distance_m);
+}
+
+} // namespace oasis::daemons::meshd
+
+#ifndef COL_MESHD_NO_MAIN
 int main(int argc, char* argv[]) {
     std::string shm_name = oasis::uhai::DEFAULT_FLOW_SHM_NAME;
     std::string migration_shm_name = oasis::uhai::DEFAULT_MIGRATION_WAVE_SHM_NAME;
@@ -311,6 +345,10 @@ int main(int argc, char* argv[]) {
     int frequency_hz = 10;
     uint32_t ghost_agents = 1;
     uint64_t abort_tick = 0;
+    bool verify_distance_mode = false;
+    uint64_t probe_rtt_ns = 0;
+    uint64_t probe_delay_ns = 0;
+    uint64_t probe_max_distance_m = 50000ULL;
 
     for (int i = 1; i < argc; ++i) {
         std::string arg = argv[i];
@@ -318,6 +356,13 @@ int main(int argc, char* argv[]) {
             shm_name = argv[++i];
         } else if (arg == "--migration-shm" && i + 1 < argc) {
             migration_shm_name = argv[++i];
+        } else if (arg == "--verify-distance-rtt-ns" && i + 1 < argc) {
+            verify_distance_mode = true;
+            probe_rtt_ns = std::stoull(argv[++i]);
+        } else if (arg == "--delay-ns" && i + 1 < argc) {
+            probe_delay_ns = std::stoull(argv[++i]);
+        } else if (arg == "--max-distance-m" && i + 1 < argc) {
+            probe_max_distance_m = std::stoull(argv[++i]);
         } else if (arg == "--uds-in" && i + 1 < argc) {
             uds_in_path = argv[++i];
         } else if (arg == "--uds-out" && i + 1 < argc) {
@@ -349,6 +394,16 @@ int main(int argc, char* argv[]) {
                       << "  --help, -h             Display this help message\n";
             return 0;
         }
+    }
+
+    if (verify_distance_mode) {
+        uint64_t distance_m = 0ULL;
+        const bool ok = oasis::daemons::meshd::VerifyMeshDistanceBoundingNs(
+            probe_rtt_ns, probe_delay_ns, probe_max_distance_m, &distance_m);
+        std::cout << (ok ? "PROXIMITY_OK" : "LOCAL_PROXIMITY_DENIED")
+                  << "|distance_m=" << distance_m
+                  << "|max_distance_m=" << probe_max_distance_m << "\n";
+        return ok ? 0 : 2;
     }
 
     if (!uds_in_path.empty() && !oasis::stack::ipc::IsAllowedAdjacentSocketPath(uds_in_path)) {
@@ -564,3 +619,4 @@ int main(int argc, char* argv[]) {
 
     return 0;
 }
+#endif // COL_MESHD_NO_MAIN

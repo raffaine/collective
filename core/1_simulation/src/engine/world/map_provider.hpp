@@ -41,6 +41,60 @@ inline constexpr uint16_t STRATA_CONCRETE_FOOTING_SLAB  = 66u;
 inline constexpr uint16_t STRATA_TOPSOIL_LOAM           = 67u;
 inline constexpr uint16_t STRATA_UTILITY_CONDUIT_TRENCH = 68u;
 
+// Sprint 33 Multi-Biome & Urbanite Masonry Voxel Material IDs (STORY-3.4, STORY-3.5)
+inline constexpr uint16_t MAT_DENSE_URBAN_CANYON_WALL   = 80u;
+inline constexpr uint16_t MAT_STEAM_TUNNEL_PIPE         = 81u;
+inline constexpr uint16_t MAT_COB_EARTHEN_WALL          = 82u;
+inline constexpr uint16_t MAT_KEYLINE_SWALE_WATER       = 83u;
+inline constexpr uint16_t MAT_BIOCHAR_EARTHWORK         = 84u;
+inline constexpr uint16_t MAT_URBANITE_MASONRY          = 85u;
+
+enum class BiomeProfileKind : uint8_t {
+    SUBURBAN_SPRAWL          = 0, // 128 x 128 x 16 dm (Lot 402 default)
+    DENSE_URBAN_BLOCK        = 1, //  64 x  64 x 64 dm (vertical canyons, conduit vaults, steam tunnels)
+    PERMACULTURE_ECO_VILLAGE = 2  //  96 x  96 x 32 dm (contoured keyline swales, cob, biochar)
+};
+
+struct alignas(8) BiomeProfileSpec {
+    uint32_t         extent_dm_x{128u};
+    uint32_t         extent_dm_z{128u};
+    uint32_t         height_dm_y{16u};
+    uint32_t         watershed_allocation_liters_day{400u};
+    uint32_t         initial_water_liters{12u};
+    uint32_t         regulatory_pressure_bp{2'000u}; // Proportional to regime lambda_0 * 100,000
+    BiomeProfileKind kind{BiomeProfileKind::SUBURBAN_SPRAWL};
+    uint8_t          default_regime_code{1u}; // 0=SubRadar, 1=UnderScrutiny, 2=Adversarial, 3=ActiveSiege
+    uint8_t          has_hoa_tariff_exposure{1u};
+    uint8_t          has_conduit_vaults{0u};
+    uint8_t          has_steam_tunnels{0u};
+    uint8_t          has_keyline_swales{0u};
+    uint8_t          has_cob_biochar{0u};
+    uint8_t          pad_[1]{0u};
+};
+static_assert(sizeof(BiomeProfileSpec) == 32u, "BiomeProfileSpec must be 32 bytes.");
+static_assert(alignof(BiomeProfileSpec) == 8u, "BiomeProfileSpec must be 8-byte aligned.");
+
+[[nodiscard]] constexpr BiomeProfileSpec GetBiomeProfileSpec(BiomeProfileKind kind) noexcept {
+    switch (kind) {
+        case BiomeProfileKind::DENSE_URBAN_BLOCK:
+            return BiomeProfileSpec{
+                64u, 64u, 64u, 250u, 8u, 8'000u,
+                BiomeProfileKind::DENSE_URBAN_BLOCK, 2u, 0u, 1u, 1u, 0u, 0u, {0u}
+            };
+        case BiomeProfileKind::PERMACULTURE_ECO_VILLAGE:
+            return BiomeProfileSpec{
+                96u, 96u, 32u, 1'200u, 24u, 500u,
+                BiomeProfileKind::PERMACULTURE_ECO_VILLAGE, 0u, 0u, 0u, 0u, 1u, 1u, {0u}
+            };
+        case BiomeProfileKind::SUBURBAN_SPRAWL:
+        default:
+            return BiomeProfileSpec{
+                128u, 128u, 16u, 400u, 12u, 2'000u,
+                BiomeProfileKind::SUBURBAN_SPRAWL, 1u, 1u, 0u, 0u, 0u, 0u, {0u}
+            };
+    }
+}
+
 struct alignas(8) ExcavationResult {
     std::string      yielded_item_id{};
     std::string      strata_label{};
@@ -518,6 +572,103 @@ public:
 private:
     int32_t lot_number_{402};
     int32_t reserved_cfg_{0};
+};
+
+// STORY-3.5: Dense Urban Block profile (64 x 64 x 64 dm envelope: vertical canyon walls, conduit vaults, steam tunnels)
+class ProceduralDenseUrbanGenerator final : public IMapProvider {
+public:
+    constexpr explicit ProceduralDenseUrbanGenerator(int32_t block_id = 1) noexcept
+        : block_id_(block_id),
+          reserved_(0) {}
+
+    bool PopulateWorld(WorldGrid& out_grid, std::vector<PlacedEntitySeed>& out_entities) override {
+        (void)block_id_;
+        (void)reserved_;
+        out_grid.Clear(MAT_VOXEL_AIR);
+        out_entities.clear();
+
+        const int32_t gx0 = out_grid.MinX();
+        const int32_t gx1 = out_grid.MaxX();
+        const int32_t gz0 = out_grid.MinZ();
+        const int32_t gz1 = out_grid.MaxZ();
+
+        // Subsurface concrete vault + steam tunnel strata (y = -2, -1)
+        out_grid.FillBox(gx0, -2, gz0, gx1, -2, gz1, STRATA_CONCRETE_FOOTING_SLAB);
+        out_grid.FillBox(-2, -2, gz0, 2, -2, gz1, MAT_STEAM_TUNNEL_PIPE);
+        out_grid.FillBox(gx0, -1, gz0, gx1, -1, gz1, STRATA_COMPACTED_GRAVEL_PAD);
+        out_grid.FillBox(4, -1, gz0, 14, -1, gz1, STRATA_UTILITY_CONDUIT_TRENCH);
+
+        // Asphalt street canyon floor (y = 0) + reinforced urban concrete plaza
+        out_grid.FillBox(gx0, 0, gz0, gx1, 0, gz1, MAT_ASPHALT_ROAD);
+        out_grid.FillBox(4, 0, gz0, 26, 0, gz1, MAT_CONCRETE_PAVEMENT);
+
+        // Vertical urban masonry canyon towers framing narrow daylight corridor (y in [1..6] inside grid cap)
+        out_grid.FillHollowPerimeterXZ(8, 1, 2, 18, 6, 12, MAT_DENSE_URBAN_CANYON_WALL);
+        out_grid.FillHollowPerimeterXZ(20, 1, 2, 26, 6, 12, MAT_DENSE_URBAN_CANYON_WALL);
+        out_grid.FillBox(8, 1, 6, 8, 2, 6, MAT_INSULATED_TIMBER_DOOR);
+        out_grid.FillBox(18, 1, 6, 18, 2, 6, MAT_INSULATED_TIMBER_DOOR);
+        (void)out_grid.SetVoxel(12, 0, 6, MAT_CONCRETE_PAVEMENT);
+
+        out_entities.push_back(PlacedEntitySeed{"entity.kitchen_fridge", "arch.refrigerator_larder", "room.kitchen_dining", "item.potable_water", 10, 1, 3, 8u, 40u, false});
+        out_entities.push_back(PlacedEntitySeed{"entity.kitchen_induction_hearth", "arch.induction_hearth_stove", "room.kitchen_dining", "", 11, 1, 3, 0u, 41u, false});
+        out_entities.push_back(PlacedEntitySeed{"entity.office_workstation", "arch.homelab_cad_workstation", "room.office_homelab", "", 13, 1, 3, 0u, 120u, false});
+        out_entities.push_back(PlacedEntitySeed{"entity.bedroom_bed", "arch.insulated_bed_mattress", "room.bedroom", "", 15, 1, 9, 0u, 23u, false});
+        out_entities.push_back(PlacedEntitySeed{"entity.garage_workbench", "arch.woodshop_joinery_workbench", "room.attached_garage", "", 9, 1, 11, 0u, 54u, false});
+        out_entities.push_back(PlacedEntitySeed{"entity.garage_material_rack", "arch.garage_lumber_and_seed_rack", "room.attached_garage", "item.cedar_plank", 11, 1, 11, 10u, 56u, false});
+        return true;
+    }
+
+private:
+    int32_t block_id_{1};
+    int32_t reserved_{0};
+};
+
+// STORY-3.5: Permaculture Eco-Village profile (96 x 96 x 32 dm envelope: keyline swales, cob walls, biochar soil)
+class ProceduralPermacultureEcoVillageGenerator final : public IMapProvider {
+public:
+    constexpr explicit ProceduralPermacultureEcoVillageGenerator(int32_t watershed_id = 1) noexcept
+        : watershed_id_(watershed_id),
+          reserved_(0) {}
+
+    bool PopulateWorld(WorldGrid& out_grid, std::vector<PlacedEntitySeed>& out_entities) override {
+        (void)watershed_id_;
+        (void)reserved_;
+        out_grid.Clear(MAT_VOXEL_AIR);
+        out_entities.clear();
+
+        const int32_t gx0 = out_grid.MinX();
+        const int32_t gx1 = out_grid.MaxX();
+        const int32_t gz0 = out_grid.MinZ();
+        const int32_t gz1 = out_grid.MaxZ();
+
+        // Deep clay & biochar-amended topsoil horizons (y = -2, -1, 0)
+        out_grid.FillBox(gx0, -2, gz0, gx1, -2, gz1, STRATA_CLAY_SUBSOIL);
+        out_grid.FillBox(gx0, -1, gz0, gx1, -1, gz1, MAT_BIOCHAR_EARTHWORK);
+        out_grid.FillBox(gx0, 0, gz0, gx1, 0, gz1, STRATA_TOPSOIL_LOAM);
+
+        // Contoured keyline swale trenches capturing watershed runoff
+        out_grid.FillBox(16, 0, 2, 24, 0, 2, MAT_KEYLINE_SWALE_WATER);
+        out_grid.FillBox(16, 0, 12, 24, 0, 12, MAT_KEYLINE_SWALE_WATER);
+        out_grid.FillBox(18, 0, 5, 22, 0, 9, MAT_TILLED_GARDEN_SOIL);
+
+        // Earthen cob homestead enclosure
+        out_grid.FillHollowPerimeterXZ(9, 1, 3, 15, 3, 9, MAT_COB_EARTHEN_WALL);
+        out_grid.FillBox(9, 1, 6, 9, 2, 6, MAT_INSULATED_TIMBER_DOOR);
+        out_grid.FillBox(15, 1, 6, 15, 2, 6, MAT_INSULATED_TIMBER_DOOR);
+
+        out_entities.push_back(PlacedEntitySeed{"entity.kitchen_fridge", "arch.refrigerator_larder", "room.kitchen_dining", "item.potable_water", 10, 1, 4, 24u, 40u, false});
+        out_entities.push_back(PlacedEntitySeed{"entity.kitchen_induction_hearth", "arch.induction_hearth_stove", "room.kitchen_dining", "", 11, 1, 4, 0u, 41u, false});
+        out_entities.push_back(PlacedEntitySeed{"entity.office_workstation", "arch.homelab_cad_workstation", "room.office_homelab", "", 13, 1, 4, 0u, 120u, false});
+        out_entities.push_back(PlacedEntitySeed{"entity.bedroom_bed", "arch.insulated_bed_mattress", "room.bedroom", "", 14, 1, 8, 0u, 23u, false});
+        out_entities.push_back(PlacedEntitySeed{"entity.garage_workbench", "arch.woodshop_joinery_workbench", "room.attached_garage", "", 10, 1, 11, 0u, 54u, false});
+        out_entities.push_back(PlacedEntitySeed{"entity.garage_material_rack", "arch.garage_lumber_and_seed_rack", "room.attached_garage", "item.cedar_plank", 12, 1, 11, 16u, 56u, false});
+        out_entities.push_back(PlacedEntitySeed{"entity.backyard_compost_drum", "arch.thermophilic_compost_drum", "zone.fenced_backyard", "", 17, 1, 6, 0u, 62u, false});
+        return true;
+    }
+
+private:
+    int32_t watershed_id_{1};
+    int32_t reserved_{0};
 };
 
 } // namespace oasis::engine

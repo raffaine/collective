@@ -180,6 +180,19 @@
     promptDrafts: {},
     needScheduleDays: {},
     needQuantities: {},
+    sixStageState: {
+      stage: 1,
+      lens: 'bakery',
+      action: 'bakery_schedule_cycle',
+      hydration: '78.0%',
+      temperature: '446.0 F',
+      acoustic: '42.0 dBA',
+      length: '1.50 in',
+      exergy: '1.30 kWh',
+      readback: null,
+      signature: null,
+      receipt: null
+    },
     _sectionHashes: {},
     _toastTimer: null,
 
@@ -2302,6 +2315,47 @@
             </div>
           </div>
 
+          <div class="l6-section-label" style="margin-top:8px;">✍️ Six-Stage Civic Authorship (Draft → Read-Back → Ed25519 Sign)</div>
+          <div class="l6-task-row" id="l6-six-stage-author-card" style="padding:7px 9px;">
+            <div class="l6-meta-row" style="margin-bottom:6px;">
+              <span class="l6-pill ${this.sixStageState.stage >= 1 ? 'emerald' : ''}">1 Draft</span>
+              <span class="l6-pill ${this.sixStageState.stage >= 2 ? 'emerald' : ''}">2 Normalize</span>
+              <span class="l6-pill ${this.sixStageState.stage >= 3 ? 'emerald' : ''}">3 Validate</span>
+              <span class="l6-pill ${this.sixStageState.stage >= 4 ? 'emerald' : ''}">4 Read-Back</span>
+              <span class="l6-pill ${this.sixStageState.stage >= 5 ? 'emerald' : ''}">5 Sign</span>
+              <span class="l6-pill ${this.sixStageState.stage >= 6 ? 'emerald' : ''}">6 Submit</span>
+            </div>
+            <div class="l6-meta-row" style="margin-bottom:5px;">
+              <select class="l6-select" id="l6-author-lens-select" style="width:auto;min-width:120px;">
+                <option value="bakery" ${this.sixStageState.lens === 'bakery' ? 'selected' : ''}>Lens: bakery</option>
+                <option value="pantry" ${this.sixStageState.lens === 'pantry' ? 'selected' : ''}>Lens: pantry</option>
+                <option value="workshop" ${this.sixStageState.lens === 'workshop' ? 'selected' : ''}>Lens: workshop</option>
+                <option value="scenario-zero" ${this.sixStageState.lens === 'scenario-zero' ? 'selected' : ''}>Lens: scenario-zero</option>
+                <option value="envelope" ${this.sixStageState.lens === 'envelope' ? 'selected' : ''}>Lens: envelope</option>
+              </select>
+              <input class="l6-input" id="l6-author-hydration-input" value="${escapeHtml(this.sixStageState.hydration)}" style="width:74px;" title="Hydration %" />
+              <input class="l6-input" id="l6-author-temp-input" value="${escapeHtml(this.sixStageState.temperature)}" style="width:82px;" title="Temperature" />
+              <input class="l6-input" id="l6-author-exergy-input" value="${escapeHtml(this.sixStageState.exergy)}" style="width:82px;" title="Energy kWh" />
+            </div>
+            ${this.sixStageState.readback ? `
+              <div style="font-family:var(--font-mono);font-size:8.8px;color:var(--text-secondary);margin-bottom:4px;">
+                📋 ${escapeHtml(this.sixStageState.readback.plain_language_read_back || '')}
+                <br/><code>${escapeHtml(String(this.sixStageState.readback.readback_cid || '').slice(0, 32))}</code>
+              </div>
+            ` : ''}
+            ${this.sixStageState.signature ? `
+              <div class="l6-meta-row" style="margin-bottom:4px;">
+                <span class="l6-pill cyan">🔑 ${escapeHtml(this.sixStageState.signature.mode)}</span>
+                <span class="l6-pill">sig <code>${escapeHtml(String(this.sixStageState.signature.signatureHex || '').slice(0, 16))}...</code></span>
+              </div>
+            ` : ''}
+            <div class="l6-btn-row">
+              <button type="button" class="hud-btn" id="l6-author-readback-btn">📋 Stage 4 Read-Back</button>
+              <button type="button" class="hud-btn" id="l6-author-sign-btn">🔑 Stage 5 Ed25519 Sign</button>
+              ${isOnline ? `<button type="button" class="hud-btn" id="l6-author-submit-btn">🚀 Stage 6 Submit Intent</button>` : ''}
+            </div>
+          </div>
+
           <div class="l6-section-label" style="margin-top:8px;">Live Semantic Diff Alerts (${openDiffs.length} Open / ${diffs.length} Total)</div>
           ${diffs.length === 0 ? `
             <div class="l6-meta-row" style="margin-bottom:0;">
@@ -2367,6 +2421,99 @@
       bindSzCmd('l6-sz-advance-btn', 'scenario_zero_advance_phase', { lens: 'scenario-zero' }, 'Requested Khronos WG phase advance.');
       bindSzCmd('l6-sz-drift-btn', 'scenario_zero_trigger_substrate_drift', { lens: 'scenario-zero' }, 'Triggered Substrate Drift governance alert.');
       bindSzCmd('l6-sz-ratify-btn', 'scenario_zero_ratify_adapter', { lens: 'scenario-zero' }, 'Ratified substrate adapter & restored equilibrium.');
+
+      const syncAuthorDraftInputs = () => {
+        const lensEl = document.getElementById('l6-author-lens-select');
+        const hydEl = document.getElementById('l6-author-hydration-input');
+        const tempEl = document.getElementById('l6-author-temp-input');
+        const exEl = document.getElementById('l6-author-exergy-input');
+        if (lensEl) this.sixStageState.lens = lensEl.value || 'bakery';
+        if (hydEl) this.sixStageState.hydration = hydEl.value || '78.0%';
+        if (tempEl) this.sixStageState.temperature = tempEl.value || '446.0 F';
+        if (exEl) this.sixStageState.exergy = exEl.value || '1.30 kWh';
+      };
+
+      const rbBtn = document.getElementById('l6-author-readback-btn');
+      if (rbBtn) {
+        rbBtn.addEventListener('click', async () => {
+          syncAuthorDraftInputs();
+          const draftReq = {
+            lens: this.sixStageState.lens,
+            action: this.sixStageState.lens === 'bakery' ? 'bakery_schedule_cycle' : `${this.sixStageState.lens}_intent_author`,
+            hydration: this.sixStageState.hydration,
+            temperature: this.sixStageState.temperature,
+            acoustic: this.sixStageState.acoustic,
+            length: this.sixStageState.length,
+            exergy: this.sixStageState.exergy
+          };
+          let rb = null;
+          if (window.OasisDaemonClient && window.OasisDaemonClient.isOnline) {
+            try {
+              rb = await window.OasisDaemonClient.requestL6ReadBack(draftReq);
+            } catch (_) {
+              rb = null;
+            }
+          }
+          if (!rb || !rb.readback_cid) {
+            rb = {
+              ok: true,
+              readback_cid: 'cid:offline:stage4-readback-preview',
+              plain_language_read_back: `Confirm ${draftReq.action} (${draftReq.lens}): hydration=${draftReq.hydration}, temp=${draftReq.temperature}, energy=${draftReq.exergy}`
+            };
+          }
+          this.sixStageState.readback = rb;
+          this.sixStageState.signature = null;
+          this.sixStageState.stage = 4;
+          this._sectionHashes.forgeStudio = '';
+          this._renderForgeStudioSection(window.OasisDaemonClient?.latestSnapshot, window.OasisDaemonClient?.isOnline);
+          this.showToast('Stage 4 Pure-Integer SI Read-Back prepared.', false);
+        });
+      }
+
+      const signBtn = document.getElementById('l6-author-sign-btn');
+      if (signBtn) {
+        signBtn.addEventListener('click', async () => {
+          syncAuthorDraftInputs();
+          if (!this.sixStageState.readback) {
+            this.showToast('Complete Stage 4 Read-Back before Stage 5 Ed25519 sign-off.', true);
+            return;
+          }
+          const canonText = `${this.sixStageState.lens}|${this.sixStageState.readback.readback_cid}`;
+          const sigRes = await window.OasisDaemonClient.signSixStagePayload(canonText);
+          this.sixStageState.signature = sigRes;
+          this.sixStageState.stage = 5;
+          this._sectionHashes.forgeStudio = '';
+          this._renderForgeStudioSection(window.OasisDaemonClient?.latestSnapshot, window.OasisDaemonClient?.isOnline);
+          this.showToast(`Stage 5 signature ready (${sigRes.mode}).`, false);
+        });
+      }
+
+      const subBtn = document.getElementById('l6-author-submit-btn');
+      if (subBtn) {
+        subBtn.addEventListener('click', async () => {
+          syncAuthorDraftInputs();
+          if (!this.sixStageState.readback || !this.sixStageState.signature) {
+            this.showToast('Complete Stage 4 Read-Back and Stage 5 Ed25519 Sign first.', true);
+            return;
+          }
+          const actionByLens = {
+            bakery: 'bakery_schedule_cycle',
+            pantry: 'pantry_step_ttl',
+            workshop: 'workshop_step_fleet_fault',
+            'scenario-zero': 'scenario_zero_advance_phase',
+            envelope: 'envelope_step_ttl'
+          };
+          const act = actionByLens[this.sixStageState.lens] || 'bakery_schedule_cycle';
+          const out = await window.OasisDaemonClient.submitSignedSixStageIntent(
+            this.sixStageState.lens, act, {}, this.sixStageState.readback, this.sixStageState.signature
+          );
+          this.sixStageState.receipt = out;
+          this.sixStageState.stage = 6;
+          this._sectionHashes.forgeStudio = '';
+          this._renderForgeStudioSection(window.OasisDaemonClient?.latestSnapshot, window.OasisDaemonClient?.isOnline);
+          this.showToast(`Stage 6 signed L6 intent dispatched (${act}).`, false);
+        });
+      }
     },
 
     _renderFranchisingSection(snapshot, isOnline) {

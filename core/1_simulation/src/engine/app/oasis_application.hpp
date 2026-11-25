@@ -37,8 +37,10 @@
 #include "../../core/chunk_manager.hpp"
 #include "../../core/electrical_sor_solver.hpp"
 #include "../../core/frame_budget_profiler.hpp"
+#include "../../core/macro_infrastructure_reclamation.hpp"
 #include "../../core/memory_partition_budget.hpp"
 #include "../../core/spatial_designator.hpp"
+#include "../../core/spatial_federation_and_bounding.hpp"
 #include "../../core/stochastic_boundary.hpp"
 #include "../../uhai/uhai_ring_buffer.hpp"
 #include "../ai/cognitive_psychology.hpp"
@@ -329,6 +331,8 @@ inline void SeedHomesteadCoreCatalog(ContentRegistry& reg) {
     reg.RegisterItem(ItemDef{500000ULL, "item.l2_soil_probe", "FDR Capacitive Soil Moisture & NPK/Temp Probe", 320u, 240u, 0u, MatterPhase::DISCRETE_SOLID});
     reg.RegisterItem(ItemDef{600000ULL, "item.l2_irrigation_valve", "24V Latching Drip-Line Solenoid Valve", 480u, 350u, 0u, MatterPhase::DISCRETE_SOLID});
     reg.RegisterItem(ItemDef{700000ULL, "item.l2_culinary_rtd_controller", "PT100 RTD Probe & Induction PID Controller", 410u, 310u, 0u, MatterPhase::DISCRETE_SOLID});
+    reg.RegisterItem(ItemDef{25000ULL, "item.urbanite_block", "Reclaimed Urbanite Masonry Block (25 kg)", 25000u, 38000u, 0u, MatterPhase::DISCRETE_SOLID});
+    reg.RegisterItem(ItemDef{3000ULL, "item.scrap_rebar_steel", "Reclaimed Scrap Rebar Steel (3 kg)", 3000u, 1500u, 0u, MatterPhase::DISCRETE_SOLID});
 
     // Ensure bucket supports both LIQUID (15L) and GRANULAR (20kg) and wheelbarrow supports 140kg matching core_catalog.json
     reg.RegisterHaulingTool(HaulingToolDef{"bucket", "15L Galvanized Homestead Bucket", 20000u, 15000u, 20000u, 9200u, HaulingToolClass::GRANULAR_BUCKET_OR_SACK, false});
@@ -558,9 +562,15 @@ public:
         frame_budget_profiler_->Reset();
         electrical_solver_->Reset(0u);
         peripheral_step_cap_           = oasis::core::profiling::kDefaultPeripheralStepCap;
-        dom_input_focused_             = false;
+        dom_input_focused_              = false;
         boundary_stock_override_active_ = false;
-        boundary_interface_            = oasis::boundary::BoundaryInterfaceComponent{};
+        boundary_interface_             = oasis::boundary::BoundaryInterfaceComponent{};
+        transformer_bridge_.Reset();
+        water_fiber_state_              = oasis::core::reclamation::WaterAndFiberReclamationState{};
+        urbanite_quarry_state_          = oasis::core::reclamation::UrbaniteQuarryingState{};
+        last_distance_bounding_         = oasis::core::federation::DistanceBoundingResult{};
+        federation_consolidation_       = oasis::core::federation::FederationConsolidationResult{};
+        active_biome_profile_           = BiomeProfileKind::SUBURBAN_SPRAWL;
         (void)active_chunk_window_->InitializePool(0, 0);
         cognition::InitializeDefaultFounderPsychology(*steward_psychology_, 1ULL);
         steward_psychology_->psych.focus_bp = static_cast<uint16_t>(epic2_runtime_.focus_bp);
@@ -626,6 +636,7 @@ public:
         active_task_.current_path.reserve(grid_cells);
         hens_.reserve(8u);
         hen_personalities_.reserve(8u);
+        steward_inventory_.stacks.reserve(16u);
         pin_bus_.ReserveCapacity(map_entities_.size() + 16u);
     }
 
@@ -1163,6 +1174,249 @@ public:
     [[nodiscard]] const oasis::boundary::BoundaryInterfaceComponent& BoundaryInterface() const noexcept {
         return boundary_interface_;
     }
+
+    // EPIC-3 (STORY-3.1, 3.3, 3.4, 3.5) & EPIC-4 (STORY-4.4, 4.5) Macro-Infrastructure, Biomes & Federation
+    [[nodiscard]] BiomeProfileKind ActiveBiomeProfile() const noexcept { return active_biome_profile_; }
+    [[nodiscard]] BiomeProfileSpec ActiveBiomeSpec() const noexcept {
+        return GetBiomeProfileSpec(active_biome_profile_);
+    }
+    void SwitchBiomeProfile(BiomeProfileKind kind, bool seed_entities = true) {
+        RebuildWorldForBiomeProfile(kind, procedural_mode_active_, seed_entities);
+        if (!boundary_stock_override_active_) {
+            (void)EvaluateLiveBoundaryAttenuation();
+        }
+    }
+
+    // STORY-3.1: Transformer Reclamation Thermal Bridge & DES Escalation
+    [[nodiscard]] oasis::core::reclamation::BridgeConnectOutcome ConnectTransformerBridgeForTest(
+        bool upstream_disconnect_verified,
+        bool equipment_grounded,
+        bool wet_environment
+    ) noexcept {
+        const auto outcome = transformer_bridge_.ConnectOrBridgeLugs(
+            upstream_disconnect_verified, equipment_grounded, wet_environment
+        );
+        if (outcome.electrical_fault_triggered) {
+            steward_stress_bp_ = std::min<uint32_t>(10'000u, steward_stress_bp_ + 2'500u);
+            if (outcome.wet_ungrounded_shock) {
+                steward_drives_.energy_bp = (steward_drives_.energy_bp > 1'800u)
+                    ? (steward_drives_.energy_bp - 1'800u)
+                    : 0u;
+                inner_thought_.assign(
+                    "Wet ungrounded transformer lugs sparked an electrical shock hazard — verify upstream disconnect and ground clamp first."
+                );
+            } else {
+                inner_thought_.assign(
+                    "Live transformer lugs are hot without verified upstream disconnect — aborting bridge work."
+                );
+            }
+        }
+        return outcome;
+    }
+    void StepTransformerThermalForTest(uint32_t draw_ma, uint32_t sim_dt_s) noexcept {
+        transformer_bridge_.StepThermalLoad(draw_ma, sim_dt_s);
+    }
+    [[nodiscard]] const oasis::core::reclamation::TransformerReclamationState& TransformerState() const noexcept {
+        return transformer_bridge_.State();
+    }
+
+    // STORY-3.3: Municipal Water Main, Biochar Stormwater Swale & Dark Fiber UHAI Splicing
+    [[nodiscard]] bool ExcavateWaterMainTrenchForTest(int32_t x, int32_t z) {
+        if (!oasis::core::reclamation::WaterAndDarkFiberReclamation::ExcavateTrenchForWaterMain(
+                water_fiber_state_, world_grid_, x, z)) {
+            return false;
+        }
+        if (renderer_) {
+            renderer_->SyncWorldChunkFromGrid(world_grid_, 1u);
+        }
+        return true;
+    }
+    [[nodiscard]] bool InstallWaterSaddleValveForTest(uint32_t regulated_psi, uint32_t flow_lpm) noexcept {
+        return oasis::core::reclamation::WaterAndDarkFiberReclamation::InstallPressureRegulatedSaddleValve(
+            water_fiber_state_, regulated_psi, flow_lpm
+        );
+    }
+    void InstallBiocharSwaleForTest(bool enabled = true) noexcept {
+        oasis::core::reclamation::WaterAndDarkFiberReclamation::InstallBiocharReedSwale(water_fiber_state_, enabled);
+    }
+    [[nodiscard]] oasis::core::reclamation::WaterMainHydraulicsOutcome StepWaterMainAndStormwaterForTest(
+        uint32_t requested_flow_lpm,
+        uint32_t sim_dt_s,
+        uint32_t stormwater_runoff_ml = 0u
+    ) noexcept {
+        const auto out = oasis::core::reclamation::WaterAndDarkFiberReclamation::StepHydraulicsAndStormwater(
+            water_fiber_state_, requested_flow_lpm, sim_dt_s, stormwater_runoff_ml
+        );
+        if (out.soil_contaminated) {
+            for (flecs::entity e : map_entities_) {
+                if (!e.is_alive() || !e.has<EntitySpatialMetaComponent>()) {
+                    continue;
+                }
+                if (e.get<EntitySpatialMetaComponent>().archetype_id == "arch.raised_garden_bed") {
+                    if (e.has<SoilCellRegisters>()) {
+                        auto& soil = e.get_mut<SoilCellRegisters>();
+                        soil.organic_carbon_bp = (soil.organic_carbon_bp > out.contamination_added_bp)
+                            ? (soil.organic_carbon_bp - out.contamination_added_bp)
+                            : 0u;
+                        soil.ph_centi = std::min<uint32_t>(880u, soil.ph_centi + 25u);
+                    }
+                    if (e.has<GardenBedHealthState>()) {
+                        auto& health = e.get_mut<GardenBedHealthState>();
+                        health.crop_health_bp = (health.crop_health_bp > out.contamination_added_bp)
+                            ? (health.crop_health_bp - out.contamination_added_bp)
+                            : 0u;
+                        health.true_issue = GardenIssueCode::SOIL_INSULATION_FLOW;
+                    }
+                }
+            }
+        }
+        return out;
+    }
+    [[nodiscard]] oasis::core::reclamation::DarkFiberSpliceTelemetry SpliceDarkFiberForTest(
+        uint32_t measured_otdr_loss_mb,
+        uint32_t optical_rtt_us
+    ) noexcept {
+        const auto tel = oasis::core::reclamation::WaterAndDarkFiberReclamation::SpliceDarkFiberAndEmitUhai(
+            water_fiber_state_, measured_otdr_loss_mb, optical_rtt_us
+        );
+        if (tel.otdr_compliant && tel.sub_millisecond && telemetry_channel_ && telemetry_channel_->IsValid()) {
+            oasis::uhai::TelemetrySample sample{};
+            sample.frame_count           = renderer_ ? renderer_->FrameCount() : tick_count_;
+            sample.timestamp_ns          = clock_.TotalSimSeconds() * 1'000'000'000ULL;
+            sample.sample_rate_mhz       = 60'000LL;
+            sample.homeostatic_strain_bp = static_cast<int64_t>(steward_stress_bp_);
+            sample.memory_slot_count     = water_fiber_state_.optical_telemetry_packets;
+            sample.biome_id              = static_cast<uint8_t>(active_biome_profile_);
+            sample.quality_flags         = static_cast<uint8_t>(tel.uhai_quality_flag);
+            (void)telemetry_channel_->Push(sample);
+        }
+        return tel;
+    }
+    [[nodiscard]] const oasis::core::reclamation::WaterAndFiberReclamationState& WaterAndFiberState() const noexcept {
+        return water_fiber_state_;
+    }
+    [[nodiscard]] const oasis::uhai::UhaiTelemetryChannel* TelemetryChannelForTest() const noexcept {
+        return telemetry_channel_.get();
+    }
+    [[nodiscard]] bool PopTelemetrySampleForTest(oasis::uhai::TelemetrySample& out) noexcept {
+        return telemetry_channel_ && telemetry_channel_->Pop(out);
+    }
+    [[nodiscard]] bool SpawnRaisedGardenBedForTest(int32_t x, int32_t z) {
+        if (!world_grid_.InBounds(x, 1, z)) {
+            return false;
+        }
+        (void)world_grid_.SetVoxel(x, 1, z, MAT_TILLED_GARDEN_SOIL);
+        const std::string bed_id = "entity.garden_bed_test_" + std::to_string(++built_bed_count_);
+        SpawnSingleEntity(PlacedEntitySeed{
+            bed_id, "arch.raised_garden_bed", "zone.fenced_backyard", "", x, 1, z, 0u, MAT_TILLED_GARDEN_SOIL, false
+        });
+        return true;
+    }
+    [[nodiscard]] GardenBedHealthState PrimaryGardenBedHealthForTest() const noexcept {
+        for (flecs::entity e : map_entities_) {
+            if (e.is_alive() && e.has<EntitySpatialMetaComponent>() &&
+                e.get<EntitySpatialMetaComponent>().archetype_id == "arch.raised_garden_bed" &&
+                e.has<GardenBedHealthState>()) {
+                return e.get<GardenBedHealthState>();
+            }
+        }
+        return GardenBedHealthState{};
+    }
+
+    // STORY-3.4: Urbanite Concrete & Asphalt Quarrying
+    [[nodiscard]] oasis::core::reclamation::UrbaniteQuarryResult QuarryUrbaniteVoxelForTest(
+        int32_t x,
+        int32_t y,
+        int32_t z,
+        bool    wearing_dust_mask
+    ) {
+        const auto res = oasis::core::reclamation::UrbaniteQuarryingSystem::QuarryBlock(
+            urbanite_quarry_state_, world_grid_, x, y, z, wearing_dust_mask
+        );
+        if (res.quarried) {
+            steward_inventory_.AddItem("item.urbanite_block", res.urbanite_qty);
+            if (res.rebar_qty > 0u) {
+                steward_inventory_.AddItem("item.scrap_rebar_steel", res.rebar_qty);
+            }
+            steward_drives_.energy_bp = (steward_drives_.energy_bp > res.fatigue_delta_bp)
+                ? (steward_drives_.energy_bp - res.fatigue_delta_bp)
+                : 0u;
+            inner_thought_.assign(
+                res.unmasked_silica_triggered
+                    ? oasis::core::reclamation::kThoughtUnmaskedSilicaDust
+                    : oasis::core::reclamation::kThoughtMaskedUrbaniteQuarry
+            );
+            if (renderer_) {
+                renderer_->SyncWorldChunkFromGrid(world_grid_, 1u);
+            }
+        }
+        return res;
+    }
+    [[nodiscard]] bool PlaceUrbaniteVoxelForTest(
+        int32_t x,
+        int32_t y,
+        int32_t z,
+        oasis::core::reclamation::UrbaniteStructureKind kind
+    ) {
+        if (!steward_inventory_.RemoveItem("item.urbanite_block", 1u)) {
+            return false;
+        }
+        if (!oasis::core::reclamation::UrbaniteQuarryingSystem::PlaceUrbaniteStructure(
+                urbanite_quarry_state_, world_grid_, x, y, z, kind)) {
+            steward_inventory_.AddItem("item.urbanite_block", 1u);
+            return false;
+        }
+        inner_thought_.assign(oasis::core::reclamation::kThoughtUrbanitePlaced);
+        if (renderer_) {
+            renderer_->SyncWorldChunkFromGrid(world_grid_, 1u);
+        }
+        return true;
+    }
+    [[nodiscard]] const oasis::core::reclamation::UrbaniteQuarryingState& UrbaniteQuarryState() const noexcept {
+        return urbanite_quarry_state_;
+    }
+
+    // STORY-4.4: Cryptographic Speed-of-Light Distance Bounding
+    [[nodiscard]] oasis::core::federation::DistanceBoundingResult VerifyPeerDistanceBoundForTest(
+        uint64_t rtt_ns,
+        uint64_t processing_delay_ns = oasis::core::federation::kMaxHardwareDelayNs
+    ) noexcept {
+        last_distance_bounding_ = oasis::core::federation::DistanceBoundingVerifier::VerifySpeedOfLightBound(
+            rtt_ns, processing_delay_ns
+        );
+        return last_distance_bounding_;
+    }
+    [[nodiscard]] const oasis::core::federation::DistanceBoundingResult& LastDistanceBoundingResult() const noexcept {
+        return last_distance_bounding_;
+    }
+
+    // STORY-4.5: Isoperimetric Federation Consolidation & Commons Corridor
+    [[nodiscard]] oasis::core::federation::FederationConsolidationResult RatifyMutualAidFederationForTest(
+        double   parcel_area_sqm,
+        uint32_t federated_citizens,
+        int32_t  border_x = 25,
+        int32_t  z_min    = 2,
+        int32_t  z_max    = 14
+    ) {
+        federation_consolidation_ = oasis::core::federation::IsoperimetricFederationSolver::ConsolidateAdjacentParcels(
+            world_grid_, parcel_area_sqm, federated_citizens, border_x, z_min, z_max
+        );
+        peer_mutual_aid_bp_for_test_ = std::max<uint64_t>(
+            peer_mutual_aid_bp_for_test_,
+            static_cast<uint64_t>(federated_citizens) * 100ULL
+        );
+        if (!boundary_stock_override_active_) {
+            (void)EvaluateLiveBoundaryAttenuation();
+        }
+        if (renderer_) {
+            renderer_->SyncWorldChunkFromGrid(world_grid_, 1u);
+        }
+        return federation_consolidation_;
+    }
+    [[nodiscard]] const oasis::core::federation::FederationConsolidationResult& FederationConsolidation() const noexcept {
+        return federation_consolidation_;
+    }
+
     [[nodiscard]] const std::vector<GridCoord>& AutonomyWalkPath() const noexcept {
         return autonomy_walk_path_;
     }
@@ -1655,6 +1909,11 @@ private:
     }
 
     void RebuildWorldFromMapProvider(bool use_procedural) {
+        RebuildWorldForBiomeProfile(active_biome_profile_, use_procedural, true);
+    }
+
+    void RebuildWorldForBiomeProfile(BiomeProfileKind kind, bool use_procedural, bool seed_entities) {
+        active_biome_profile_   = kind;
         procedural_mode_active_ = use_procedural;
 
         // Destroy previous map entities cleanly before re-seeding
@@ -1674,46 +1933,64 @@ private:
         steward_minor_sprain_remaining_sim_s_ = 0u;
 
         std::vector<PlacedEntitySeed> seeds;
-        bool loaded_static_json = false;
+        if (kind == BiomeProfileKind::DENSE_URBAN_BLOCK) {
+            ProceduralDenseUrbanGenerator urban_gen(1);
+            (void)urban_gen.PopulateWorld(world_grid_, seeds);
+            spdlog::info("[Oasis MapProvider] Generated Dense Urban Block biome profile (64x64x64 dm).");
+        } else if (kind == BiomeProfileKind::PERMACULTURE_ECO_VILLAGE) {
+            ProceduralPermacultureEcoVillageGenerator eco_gen(1);
+            (void)eco_gen.PopulateWorld(world_grid_, seeds);
+            spdlog::info("[Oasis MapProvider] Generated Permaculture Eco-Village biome profile (96x96x32 dm).");
+        } else {
+            bool loaded_static_json = false;
 
-        if (!use_procedural) {
-            std::vector<std::string> map_candidates;
-            if (!config_.map_path.empty()) {
-                map_candidates.push_back(config_.map_path);
-            }
-            map_candidates.emplace_back("data/environments/suburban_lot_402.json");
-            map_candidates.emplace_back("../data/environments/suburban_lot_402.json");
-            map_candidates.emplace_back("../../data/environments/suburban_lot_402.json");
-            map_candidates.emplace_back("../../../core/1_simulation/data/environments/suburban_lot_402.json");
-            map_candidates.emplace_back("core/1_simulation/data/environments/suburban_lot_402.json");
+            if (!use_procedural) {
+                std::vector<std::string> map_candidates;
+                if (!config_.map_path.empty()) {
+                    map_candidates.push_back(config_.map_path);
+                }
+                map_candidates.emplace_back("data/environments/suburban_lot_402.json");
+                map_candidates.emplace_back("../data/environments/suburban_lot_402.json");
+                map_candidates.emplace_back("../../data/environments/suburban_lot_402.json");
+                map_candidates.emplace_back("../../../core/1_simulation/data/environments/suburban_lot_402.json");
+                map_candidates.emplace_back("core/1_simulation/data/environments/suburban_lot_402.json");
 
-            for (const std::string& candidate : map_candidates) {
-                StaticJsonMapProvider static_provider(candidate);
-                if (static_provider.PopulateWorld(world_grid_, seeds)) {
-                    loaded_static_json = true;
-                    spdlog::info("[Oasis MapProvider] Loaded static JSON map from '{}'.", candidate);
-                    break;
+                for (const std::string& candidate : map_candidates) {
+                    StaticJsonMapProvider static_provider(candidate);
+                    if (static_provider.PopulateWorld(world_grid_, seeds)) {
+                        loaded_static_json = true;
+                        spdlog::info("[Oasis MapProvider] Loaded static JSON map from '{}'.", candidate);
+                        break;
+                    }
                 }
             }
-        }
 
-        if (!loaded_static_json) {
-            ProceduralSuburbanEarthworksGenerator proc_gen(402);
-            (void)proc_gen.PopulateWorld(world_grid_, seeds);
-            if (!use_procedural) {
-                // Static Lot 402 fallback in WASM (without embedded FS): finished lawn/floor surface (4u) over full subsurface strata
-                ConvertProceduralGradeToFinishedStaticLot402();
-                spdlog::info("[Oasis MapProvider] Populated Static Lot 402 layout (WASM memory bootstrap).");
-            } else {
-                spdlog::info("[Oasis MapProvider] Generated Procedural Suburban Earthworks parcel.");
+            if (!loaded_static_json) {
+                ProceduralSuburbanEarthworksGenerator proc_gen(402);
+                (void)proc_gen.PopulateWorld(world_grid_, seeds);
+                if (!use_procedural) {
+                    // Static Lot 402 fallback in WASM (without embedded FS): finished lawn/floor surface (4u) over full subsurface strata
+                    ConvertProceduralGradeToFinishedStaticLot402();
+                    spdlog::info("[Oasis MapProvider] Populated Static Lot 402 layout (WASM memory bootstrap).");
+                } else {
+                    spdlog::info("[Oasis MapProvider] Generated Procedural Suburban Earthworks parcel.");
+                }
             }
+
+            EnsureContinuousChunkApronAndCompleteHomestead(seeds, use_procedural);
         }
 
-        EnsureContinuousChunkApronAndCompleteHomestead(seeds, use_procedural);
+        boundary_interface_.regime =
+            static_cast<oasis::boundary::LegacyRegime>(GetBiomeProfileSpec(kind).default_regime_code);
+
         spatial_affordance_grid_.Clear();
-        SpawnEntitiesFromSeeds(seeds);
+        if (seed_entities) {
+            SpawnEntitiesFromSeeds(seeds);
+        }
         RefreshVirtualPinBusEndpoints();
-        renderer_->SyncWorldChunkFromGrid(world_grid_, 1u);
+        if (renderer_) {
+            renderer_->SyncWorldChunkFromGrid(world_grid_, 1u);
+        }
 
         steward_pos_ = glm::vec3(12.0f, 1.0f, 6.0f);
     }
@@ -4584,9 +4861,9 @@ private:
             (raw_leisure_bp < 0LL) ? 0LL : ((raw_leisure_bp > 10'000LL) ? 10'000LL : raw_leisure_bp);
         sample.sample_rate_mhz       = 60'000LL;
         sample.homeostatic_strain_bp = 10'000LL - clamped_leisure_bp;
-        sample.memory_slot_count = steward_autonomy_.transition_count;
-        sample.biome_id          = 0u;
-        sample.quality_flags     = oasis::uhai::QUALITY_SIMULATED;
+        sample.memory_slot_count     = steward_autonomy_.transition_count;
+        sample.biome_id              = static_cast<uint8_t>(active_biome_profile_);
+        sample.quality_flags         = oasis::uhai::QUALITY_SIMULATED;
         (void)telemetry_channel_->Push(sample);
     }
 
@@ -5492,6 +5769,11 @@ private:
     oasis::boundary::ParcelBoundaryStocks                boundary_stock_overrides_{};
     oasis::boundary::BoundaryAttenuationSnapshot         last_boundary_attenuation_{};
     oasis::core::electrical::SorSolveResult              last_electrical_solve_{};
+    oasis::core::reclamation::TransformerReclamationBridge transformer_bridge_{};
+    oasis::core::reclamation::WaterAndFiberReclamationState water_fiber_state_{};
+    oasis::core::reclamation::UrbaniteQuarryingState      urbanite_quarry_state_{};
+    oasis::core::federation::DistanceBoundingResult       last_distance_bounding_{};
+    oasis::core::federation::FederationConsolidationResult federation_consolidation_{};
     uint64_t                                             psych_elapsed_sim_s_{0ULL};
     uint64_t                                             peer_mutual_aid_bp_for_test_{0ULL};
     int64_t                                              scenario_zero_shower_energy_rem_uj_{0LL};
@@ -5570,7 +5852,8 @@ private:
     bool                     dragging_designation_{false};
     bool                     dom_input_focused_{false};
     bool                     boundary_stock_override_active_{false};
-    [[maybe_unused]] uint8_t app_pad_[6]{};
+    BiomeProfileKind         active_biome_profile_{BiomeProfileKind::SUBURBAN_SPRAWL};
+    [[maybe_unused]] uint8_t app_pad_[5]{};
 };
 
 } // namespace oasis::engine::app

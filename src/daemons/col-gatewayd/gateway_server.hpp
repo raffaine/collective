@@ -1476,6 +1476,7 @@ public:
             const std::string lens_route = ExtractL6LensName(request.path);
             const bool is_l6_route = (!lens_route.empty() ||
                                       request.path == "/api/l6/v1/intent" ||
+                                      request.path == "/api/l6/v1/readback" ||
                                       request.path == "/api/l6/v1/franchises" ||
                                       request.path == "/api/v1/l6/intent" ||
                                       request.path == "/api/v1/l6/intent/author");
@@ -1581,6 +1582,8 @@ public:
                 return HandleL6Intent(request, lens);
             } else if (request.path == "/api/l6/v1/intent") {
                 return HandleUnifiedL6Intent(request);
+            } else if (request.path == "/api/l6/v1/readback") {
+                return HandleL6ReadBack(request);
             } else if (request.path == "/api/v1/green_amazon/purchase") {
                 const std::string out_json = stack_runtime_.DispatchJsonCommand("green_amazon_buy", request.body);
                 return HttpResponse::Json(out_json.find("\"ok\": false") != std::string::npos ? 400 : 200, out_json);
@@ -2650,6 +2653,54 @@ private:
             << "    \"operating_cash_usd\": 14250.80,\n"
             << "    \"tax_reserve_usd\": 3850.00,\n"
             << "    \"labor_bifurcation_compliant\": true\n"
+            << "  }\n"
+            << "}\n";
+        return HttpResponse::Json(200, oss.str());
+    }
+
+    HttpResponse HandleL6ReadBack(const HttpRequest& request) {
+        std::string_view body_view = request.body;
+        const size_t first = body_view.find_first_not_of(" \t\n\r");
+        if (first == std::string_view::npos || (body_view[first] != '{' && body_view[first] != '[')) {
+            return HttpResponse::BadRequest("Empty or malformed JSON payload for /api/l6/v1/readback");
+        }
+        const std::string lens = oasis::stack::json_util::ExtractString(request.body, "lens", "bakery");
+        const std::string action = oasis::stack::json_util::ExtractString(request.body, "action", "civic_intent_draft");
+        const std::string hydration_text = oasis::stack::json_util::ExtractString(request.body, "hydration", "78.0%");
+        const std::string temperature_text = oasis::stack::json_util::ExtractString(request.body, "temperature", "446.0 F");
+        const std::string acoustic_text = oasis::stack::json_util::ExtractString(request.body, "acoustic", "42.0 dBA");
+        const std::string length_text = oasis::stack::json_util::ExtractString(request.body, "length", "1.50 in");
+        const std::string exergy_text = oasis::stack::json_util::ExtractString(request.body, "exergy", "1.30 kWh");
+
+        const auto rb = oasis::commons::Stage4ReadBackFormatter::FormatAndCommit(
+            hydration_text, temperature_text, acoustic_text, length_text, exergy_text);
+        if (!rb.valid) {
+            return HttpResponse::BadRequest("Invalid craft units for pure-integer Layer 6 SI read-back.");
+        }
+
+        std::ostringstream summary;
+        summary << "Confirm " << action << " (" << lens << "): hydration="
+                << rb.hydration_bp << " bp, temp=" << rb.temperature_mk << " mK, acoustic="
+                << rb.acoustic_cb << " cB, length=" << rb.length_um << " um, energy="
+                << rb.exergy_uj << " uJ.";
+
+        std::ostringstream oss;
+        oss << "{\n"
+            << "  \"ok\": true,\n"
+            << "  \"status\": \"STAGE_4_READBACK_READY\",\n"
+            << "  \"stage\": 4,\n"
+            << "  \"layer\": 6,\n"
+            << "  \"lens\": \"" << oasis::stack::json_util::Escape(lens) << "\",\n"
+            << "  \"action\": \"" << oasis::stack::json_util::Escape(action) << "\",\n"
+            << "  \"readback_cid\": \"" << oasis::stack::json_util::Escape(rb.readback_cid) << "\",\n"
+            << "  \"plain_language_read_back\": \"" << oasis::stack::json_util::Escape(summary.str()) << "\",\n"
+            << "  \"canonical_si\": {\n"
+            << "    \"hydration_bp\": " << rb.hydration_bp << ",\n"
+            << "    \"temperature_mk\": " << rb.temperature_mk << ",\n"
+            << "    \"acoustic_cb\": " << rb.acoustic_cb << ",\n"
+            << "    \"length_mm\": " << rb.length_mm << ",\n"
+            << "    \"length_um\": " << rb.length_um << ",\n"
+            << "    \"exergy_uj\": " << rb.exergy_uj << "\n"
             << "  }\n"
             << "}\n";
         return HttpResponse::Json(200, oss.str());
