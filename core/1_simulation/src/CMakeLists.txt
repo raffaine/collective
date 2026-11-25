@@ -1180,6 +1180,56 @@ else()
         )
         add_test(NAME Epic2AutonomyHysteresisAndSpatialHashTests COMMAND test_epic2_autonomy_hysteresis_and_spatial_hash)
     endif()
+
+    # Native Catch2 L5 BPVP/Sovereignty & L6 Semantic/Ricardian Tests (Sprint 31 - Suite #41)
+    if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/tests/test_l5_bpvp_sovereignty_and_l6_semantic_ricardian.cpp")
+        add_executable(test_l5_bpvp_sovereignty_and_l6_semantic_ricardian tests/test_l5_bpvp_sovereignty_and_l6_semantic_ricardian.cpp)
+        target_include_directories(test_l5_bpvp_sovereignty_and_l6_semantic_ricardian PRIVATE
+            ${CMAKE_CURRENT_SOURCE_DIR}
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/stack
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-telemetryd
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-storaged
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-kmsd
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-commonsd
+        )
+        target_compile_options(test_l5_bpvp_sovereignty_and_l6_semantic_ricardian PRIVATE
+            -Wall
+            -Wextra
+            -Wpadded
+            -Werror
+        )
+        target_link_libraries(test_l5_bpvp_sovereignty_and_l6_semantic_ricardian PRIVATE
+            Catch2::Catch2WithMain
+            spdlog::spdlog
+            $<$<PLATFORM_ID:Linux>:rt>
+        )
+        add_test(NAME L5BpvpSovereigntyAndL6SemanticRicardianTests COMMAND test_l5_bpvp_sovereignty_and_l6_semantic_ricardian)
+    endif()
+
+    # Native Catch2 Epic 1 Cognitive Psychology, Lyapunov & Strange Mood Tests (Sprint 31 - Suite #42)
+    if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/tests/test_epic1_cognitive_psychology_lyapunov_and_strange_mood.cpp")
+        add_executable(test_epic1_cognitive_psychology_lyapunov_and_strange_mood tests/test_epic1_cognitive_psychology_lyapunov_and_strange_mood.cpp)
+        target_include_directories(test_epic1_cognitive_psychology_lyapunov_and_strange_mood PRIVATE
+            ${CMAKE_CURRENT_SOURCE_DIR}
+        )
+        target_compile_options(test_epic1_cognitive_psychology_lyapunov_and_strange_mood PRIVATE
+            -Wall
+            -Wextra
+            -Wpadded
+            -Werror
+        )
+        target_link_libraries(test_epic1_cognitive_psychology_lyapunov_and_strange_mood PRIVATE
+            Catch2::Catch2WithMain
+            $<IF:$<TARGET_EXISTS:flecs::flecs>,flecs::flecs,flecs::flecs_static>
+            $<TARGET_NAME_IF_EXISTS:SDL2::SDL2main>
+            $<IF:$<TARGET_EXISTS:SDL2::SDL2>,SDL2::SDL2,SDL2::SDL2-static>
+            glm::glm
+            spdlog::spdlog
+            $<$<PLATFORM_ID:Linux>:rt>
+        )
+        add_test(NAME Epic1CognitivePsychologyLyapunovAndStrangeMoodTests COMMAND test_epic1_cognitive_psychology_lyapunov_and_strange_mood)
+    endif()
 endif()
 
 

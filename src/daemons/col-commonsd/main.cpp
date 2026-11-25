@@ -115,6 +115,44 @@ int main(int argc, char* argv[]) {
         spdlog::error("[col-commonsd] Ricardian Treaty CID mismatch!");
     }
 
+    const oasis::commons::RicardianTreatyBundle blake3_bundle =
+        oasis::commons::RicardianTreatyBundler::CompileBundle(
+            treaty.treaty_id,
+            treaty.legal_prose,
+            treaty.jsonld_schema,
+            treaty.bpmn_invariants);
+    if (oasis::commons::RicardianTreatyBundler::VerifyBundle(blake3_bundle)) {
+        spdlog::info("[col-commonsd] [B3-TREATY] BLAKE3 Treaty_CID: {}", blake3_bundle.treaty_cid_hex);
+    }
+
+    oasis::commons::FixedPointSiMutualClearingMatcher si_matcher;
+    {
+        oasis::daemons::storaged::AnonymousAppetiteLeaseV50 boot_lease{};
+        boot_lease.lease_nonce_hash = 0xA11CE5001ULL;
+        boot_lease.requested_mass_mg = 10'000'000U;
+        boot_lease.taste_affinity_bp = 7000U;
+        boot_lease.quality_flags = 0x02U;
+
+        oasis::daemons::storaged::ThermodynamicProofRecordV50 boot_proof{};
+        boot_proof.blueprint_cid_hash = 0xB300F5001ULL;
+        boot_proof.exergy_per_mg_uj = 1'440'000LL;
+        boot_proof.spoilage_rate_bp = 50U;
+        boot_proof.observed_mtbf_sec = 86'400U;
+        boot_proof.batch_count = 4U;
+        boot_proof.signed_proof = 1U;
+
+        const uint64_t flour_hash = oasis::commons::HashBlueprintId64("res.staple.flour");
+        const auto d0 = oasis::commons::FixedPointSiMutualClearingMatcher::MakeDemandFromAppetiteLease(
+            1ULL, flour_hash, 18'000'000'000'000LL, boot_lease, 1000ULL);
+        const auto o0 = oasis::commons::FixedPointSiMutualClearingMatcher::MakeOfferFromThermodynamicProof(
+            1ULL, flour_hash, 14'400'000'000'000LL, 10'000'000LL, boot_proof);
+        const auto cleared = si_matcher.Match({d0}, {o0});
+        for (const auto& exec : cleared) {
+            spdlog::info("[col-commonsd] [SI-MUTUAL-CLEAR] MutualClearing #{}: {} mg @ {} uJ | ProvenanceSigned=1",
+                         exec.clearing_id, exec.cleared_mass_mg, exec.cleared_exergy_uj);
+        }
+    }
+
     // Attach to UHAI Shared Memory with graceful in-memory fallback
     void* raw_ptr = nullptr;
     int fd = -1;

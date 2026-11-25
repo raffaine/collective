@@ -37,6 +37,7 @@
 #include "../../core/memory_partition_budget.hpp"
 #include "../../core/spatial_designator.hpp"
 #include "../../uhai/uhai_ring_buffer.hpp"
+#include "../ai/cognitive_psychology.hpp"
 #include "../ai/utility_autonomy.hpp"
 #include "../clock/simulation_clock.hpp"
 #include "../content/content_registry.hpp"
@@ -388,6 +389,7 @@ inline void SeedHomesteadCoreCatalog(ContentRegistry& reg) {
     reg_aff("aff.study_agronomy_field_guide", "Study Agronomy & Soil Diagnostics Field Guide (Unlock Tier-2 Inspection)", 480u, "", 0u, "", 0u, "introspection", 2600);
     reg_aff("aff.sleep_in_bed", "Sleep Circadian Rest", 3600u, "", 0u, "", 0u, "energy", 4500);
     reg_aff("aff.excavate_earthwork_tile", "Excavate Subsurface Earthwork Horizon (110 kg Spoil)", 600u, "", 0u, "item.topsoil_loam", 110u);
+    reg_aff("aff.craft_masterwork_artifact", "Craft Sovereign Masterwork Artifact", 180u, "", 0u, "", 0u, "introspection", 3000);
 
     ApplyStagePreconditionsToCatalog(reg);
 
@@ -511,6 +513,7 @@ public:
               render::kChunkOriginZ,
               render::kChunkOriginZ + static_cast<int32_t>(render::kChunkSizeZ) - 1
           ),
+          steward_psychology_(std::make_unique<cognition::UnifiedPsychologyBundle>()),
           procedural_mode_active_(config_.procedural_map) {}
 
     bool Initialize() {
@@ -532,6 +535,15 @@ public:
         ecs_.component<AutonomyStateComponent>();
         ecs_.component<AgentCapabilitiesComponent>();
         ecs_.component<EquippedHaulingToolComponent>();
+        cognition::RegisterCognitivePsychologyComponents(ecs_);
+        if (!steward_psychology_) {
+            steward_psychology_ = std::make_unique<cognition::UnifiedPsychologyBundle>();
+        }
+        cognition::InitializeDefaultFounderPsychology(*steward_psychology_, 1ULL);
+        steward_psychology_->psych.focus_bp = static_cast<uint16_t>(epic2_runtime_.focus_bp);
+        steward_personality_ = cognition::ToSocraticPersonalityWeights(steward_psychology_->psych.facets);
+        psych_elapsed_sim_s_ = clock_.TotalSimSeconds();
+        strange_mood_state_.last_daily_check_day = clock_.CurrentCalendar().day;
 
         // 2. Bootstrap moddable ContentRegistry (inline baseline + core_catalog.json + --mod bundles)
         registry_.BootstrapCoreCatalog();
@@ -667,7 +679,13 @@ public:
         return steward_monotony_ring_;
     }
     [[nodiscard]] uint32_t StewardStressBp() const noexcept { return steward_stress_bp_; }
-    void SetStewardStressBpForTest(uint32_t bp) noexcept { steward_stress_bp_ = std::min(ai::kBpScale, bp); }
+    void SetStewardStressBpForTest(uint32_t bp) noexcept {
+        const uint32_t clamped = std::min(ai::kBpScale, bp);
+        steward_stress_bp_ = clamped;
+        if (steward_psychology_) {
+            cognition::SetAbsoluteStressBp(steward_psychology_->psych, clamped);
+        }
+    }
     [[nodiscard]] uint32_t StewardSprainRemainingSimS() const noexcept {
         return steward_minor_sprain_remaining_sim_s_;
     }
@@ -718,6 +736,7 @@ public:
     }
     [[nodiscard]] bool IsPlayerTaskLocked() const noexcept { return steward_autonomy_.player_task_locked; }
     [[nodiscard]] AgentDrivesComponent& MutableStewardDrivesForTest() noexcept { return steward_drives_; }
+    [[nodiscard]] InventoryComponent& MutableStewardInventoryForTest() noexcept { return steward_inventory_; }
     [[nodiscard]] std::string_view InnerThought() const noexcept { return inner_thought_; }
 
     // EPIC-2 (STORY-2.2, STORY-2.3, STORY-2.5) zero-float / zero-alloc state accessors & controls
@@ -731,7 +750,135 @@ public:
     }
     [[nodiscard]] uint32_t StewardFocusBp() const noexcept { return epic2_runtime_.focus_bp; }
     void SetStewardFocusBpForTest(uint32_t bp) noexcept {
-        epic2_runtime_.focus_bp = std::min(ai::kBpScale, bp);
+        const uint32_t clamped = std::min(ai::kBpScale, bp);
+        epic2_runtime_.focus_bp = clamped;
+        if (steward_psychology_) {
+            steward_psychology_->psych.focus_bp = static_cast<uint16_t>(clamped);
+        }
+    }
+
+    // EPIC-1 (STORY-1.1 .. STORY-1.5) Cognitive Psychology, Lyapunov Stress, Breakdown Tiers & Strange Mood accessors
+    [[nodiscard]] const cognition::UnifiedPsychologyBundle& StewardPsychology() const noexcept {
+        return *steward_psychology_;
+    }
+    [[nodiscard]] cognition::UnifiedPsychologyBundle& MutableStewardPsychologyForTest() noexcept {
+        return *steward_psychology_;
+    }
+    [[nodiscard]] const cognition::StrangeMoodState& StewardStrangeMood() const noexcept {
+        return strange_mood_state_;
+    }
+    [[nodiscard]] cognition::StrangeMoodState& MutableStrangeMoodForTest() noexcept {
+        return strange_mood_state_;
+    }
+    void TriggerPeerNursingForTest() noexcept {
+        if (steward_psychology_) {
+            cognition::TriggerNursingImpulse(steward_psychology_->psych);
+        }
+    }
+    void SetPeerMutualAidBpForTest(uint32_t bp) noexcept {
+        peer_mutual_aid_bp_for_test_ = std::min(bp, ai::kBpScale);
+    }
+    void EnableStrangeMoodBaselineForTest(bool enable = true) noexcept {
+        if (!steward_psychology_) {
+            return;
+        }
+        if (enable) {
+            steward_psychology_->psych.facets.artistic_drive = 85u;
+            steward_psychology_->psych.values.v[static_cast<size_t>(cognition::CoreValueId::AUTONOMY)] = 55;
+            SetStewardFocusBpForTest(8500u);
+        } else {
+            steward_psychology_->psych.facets.artistic_drive = 50u;
+            steward_psychology_->psych.values.v[static_cast<size_t>(cognition::CoreValueId::AUTONOMY)] = 25;
+        }
+    }
+    [[nodiscard]] bool TryTriggerStrangeMood(bool force_roll = false) noexcept {
+        if (!steward_psychology_) {
+            return false;
+        }
+        auto& psych = steward_psychology_->psych;
+        if (strange_mood_state_.phase != cognition::StrangeMoodPhase::DORMANT ||
+            strange_mood_state_.cooldown_remaining_ms > 0u) {
+            return false;
+        }
+        if (psych.facets.artistic_drive < 70u ||
+            psych.values.v[static_cast<size_t>(cognition::CoreValueId::AUTONOMY)] < 40 ||
+            epic2_runtime_.focus_bp < 7000u ||
+            psych.breakdown_tier != cognition::BreakdownTier::STABLE) {
+            return false;
+        }
+        const uint64_t roll = ai::NextSplitMix64(psych.rng_state);
+        if (!force_roll && (roll % 100ULL) >= 35ULL) {
+            return false;
+        }
+        AffordanceDescriptor bench_desc{};
+        const int32_t sx_mm = static_cast<int32_t>(std::lround(steward_pos_.x * 1000.0f));
+        const int32_t sy_mm = static_cast<int32_t>(std::lround(steward_pos_.y * 1000.0f));
+        const int32_t sz_mm = static_cast<int32_t>(std::lround(steward_pos_.z * 1000.0f));
+        if (!spatial_affordance_grid_.FindNearestByCategoryMask(
+                sx_mm, sy_mm, sz_mm, AffordanceCategoryMask::FABRICATION_BENCH, bench_desc)) {
+            return false;
+        }
+
+        strange_mood_state_.claimed_bench_entity_uid = bench_desc.entity_uid;
+        strange_mood_state_.claimed_bench_voxel_x    = bench_desc.transform.x_mm / 1000;
+        strange_mood_state_.claimed_bench_voxel_y    = bench_desc.transform.y_mm / 1000;
+        strange_mood_state_.claimed_bench_voxel_z    = bench_desc.transform.z_mm / 1000;
+        strange_mood_state_.claimed_bench_stand_x    = bench_desc.transform.stand_voxel_x;
+        strange_mood_state_.claimed_bench_stand_y    = bench_desc.transform.stand_voxel_y;
+        strange_mood_state_.claimed_bench_stand_z    = bench_desc.transform.stand_voxel_z;
+        strange_mood_state_.remaining_countdown_ms   = cognition::kStrangeMoodCountdownMs;
+        strange_mood_state_.demand_check_accum_ms    = 0u;
+        strange_mood_state_.craft_duration_ms        = 180'000u;
+        strange_mood_state_.craft_dispatched         = 0u;
+        strange_mood_state_.consumed_items           = 0u;
+        strange_mood_state_.phase                    = cognition::StrangeMoodPhase::GATHERING;
+
+        const uint64_t r2 = ai::NextSplitMix64(psych.rng_state);
+        strange_mood_state_.demand_count = static_cast<uint8_t>(3u + (r2 & 1ULL));
+        const uint8_t start_idx = static_cast<uint8_t>((r2 >> 8u) % cognition::kStrangeMoodMaterialIds.size());
+        for (uint8_t k = 0u; k < 4u; ++k) {
+            strange_mood_state_.demand_indices[k]   = static_cast<uint8_t>((start_idx + k) % cognition::kStrangeMoodMaterialIds.size());
+            strange_mood_state_.demand_satisfied[k] = 0u;
+        }
+        psych.flags |= cognition::AgentPsychFlags::STRANGE_MOOD_ACTIVE;
+        inner_thought_.assign(cognition::kThoughtStrangeMoodStart);
+        return true;
+    }
+    [[nodiscard]] bool RecordTraumaMemoryForTest(
+        uint32_t timestamp_s,
+        uint16_t event_type,
+        uint16_t subject_entity_id,
+        int16_t  valence_bp,
+        uint16_t salience,
+        uint16_t voxel_dm_x,
+        uint16_t voxel_dm_y,
+        uint16_t voxel_dm_z
+    ) noexcept {
+        if (!steward_psychology_) {
+            return false;
+        }
+        return cognition::RecordSpatialEpisodicMemory(
+            steward_psychology_->memory_ring,
+            timestamp_s,
+            event_type,
+            subject_entity_id,
+            valence_bp,
+            salience,
+            voxel_dm_x,
+            voxel_dm_y,
+            voxel_dm_z
+        );
+    }
+    [[nodiscard]] uint32_t MasterworkCount() const noexcept {
+        return strange_mood_state_.completed_masterwork_count;
+    }
+    [[nodiscard]] bool HasMasterworkArtifact() const noexcept {
+        for (flecs::entity e : map_entities_) {
+            if (e.is_alive() && e.has<cognition::MasterworkArtifactComponent>()) {
+                return true;
+            }
+        }
+        return false;
     }
     void SetWhimGenerationEnabledForTest(bool enabled) noexcept {
         epic2_runtime_.whim_generation_enabled = enabled ? 1u : 0u;
@@ -1599,6 +1746,22 @@ private:
                 meta.stand_z,
                 313'150u
             );
+        } else if (seed.archetype_id == "arch.woodshop_joinery_workbench") {
+            AffordanceDescriptor bench_desc{};
+            bench_desc.affordance_hash = ai::HashAffordanceId("aff.craft_masterwork_artifact");
+            bench_desc.entity_uid      = uid;
+            bench_desc.transform       = AffordanceSpatialTransformMm{
+                seed.x * 1000,
+                seed.y * 1000,
+                seed.z * 1000,
+                meta.stand_x,
+                meta.stand_y,
+                meta.stand_z
+            };
+            bench_desc.category_mask   = AffordanceCategoryMask::FABRICATION_BENCH;
+            bench_desc.utility_base_bp = 7000u;
+            bench_desc.occupied        = 1u;
+            (void)spatial_affordance_grid_.InsertOrUpdate(bench_desc);
         }
         return e;
     }
@@ -2244,8 +2407,9 @@ public:
         active_task_.stage                = TaskStage::IDLE;
         active_task_.auto_park_tool_after = false;
 
-        const uint32_t capped_sim_s = std::clamp(aff->duration_sim_s, 15u, 900u);
-        active_task_.work_timer.Start(capped_sim_s * kSimMsPerSecond);
+        const uint32_t base_capped_s = std::clamp(aff->duration_sim_s, 15u, 900u);
+        const uint32_t scaled_ms = ComputeMasterworkScaledDurationMs(aff->affordance_id, base_capped_s * kSimMsPerSecond);
+        active_task_.work_timer.Start(scaled_ms);
 
         GridCoord first_goal{tx, 1, tz};
         if (haul_req.needs_tool_fetch && !haul_req.tool_entity_id.empty()) {
@@ -2339,7 +2503,9 @@ public:
             EvaluateAffordanceHaulRequirement(eff_aff, tx, tz, false);
         const ai::SocraticResolutionOutcome socratic_outcome =
             EvaluatePlayerNudge(aff_id, eff_aff, haul_req, slot.nudge_bp);
-        if (slot.kind != IntentionKind::PERSONAL_WHIM && socratic_outcome.acted == 0u) {
+        if (slot.kind != IntentionKind::PERSONAL_WHIM &&
+            slot.kind != IntentionKind::STRANGE_MOOD_CRAFT &&
+            socratic_outcome.acted == 0u) {
             inner_thought_.assign(FormatDiegeticSocraticThoughtView(socratic_outcome));
             RecordHomesteadDrudgeryDrop(
                 ai::AgentArchetypeKind::FOUNDER_01,
@@ -2376,7 +2542,8 @@ public:
         const uint32_t capped_sim_s = (slot.kind == IntentionKind::PERSONAL_WHIM)
             ? std::clamp(base_dur_s, 15u, 300u)
             : std::clamp(base_dur_s, 15u, 900u);
-        active_task_.work_timer.Start(capped_sim_s * kSimMsPerSecond);
+        const uint32_t scaled_ms = ComputeMasterworkScaledDurationMs(aff_id, capped_sim_s * kSimMsPerSecond);
+        active_task_.work_timer.Start(scaled_ms);
 
         GridCoord first_goal{tx, 1, tz};
         active_task_.stage = TaskStage::WALK_TO_STATION;
@@ -2411,7 +2578,8 @@ public:
             static_cast<uint8_t>(active_task_.stage)
         );
 
-        steward_autonomy_.player_task_locked = true;
+        // Strange Mood never player-task-locks the Steward.
+        steward_autonomy_.player_task_locked = (slot.kind != IntentionKind::STRANGE_MOOD_CRAFT);
         if (!slot.LabelView().empty()) {
             inner_thought_.assign(slot.LabelView());
         }
@@ -2567,6 +2735,289 @@ private:
         }
     }
 
+    [[nodiscard]] uint32_t ComputeMasterworkScaledDurationMs(
+        std::string_view aff_id,
+        uint32_t         raw_duration_ms
+    ) const noexcept {
+        if (strange_mood_state_.completed_masterwork_count == 0u) {
+            return raw_duration_ms;
+        }
+        const bool is_fab =
+            (aff_id == "aff.mill_raised_bed_frame" ||
+             aff_id == "aff.assemble_compost_and_kiln" ||
+             aff_id == "aff.build_poultry_coop" ||
+             aff_id == "aff.fulfill_l7_woodwork" ||
+             aff_id == "aff.pyrolyze_and_quench_biochar" ||
+             aff_id == "aff.turn_and_harvest_compost" ||
+             aff_id == "aff.craft_masterwork_artifact");
+        if (!is_fab) {
+            return raw_duration_ms;
+        }
+        return static_cast<uint32_t>(
+            (static_cast<uint64_t>(raw_duration_ms) * static_cast<uint64_t>(cognition::kMasterworkDurationScaleBp)) /
+            10'000ULL
+        );
+    }
+
+    [[nodiscard]] uint32_t CountParcelItemNoAlloc(std::string_view item_id) const noexcept {
+        uint32_t total = steward_inventory_.CountItem(item_id);
+        for (flecs::entity e : map_entities_) {
+            if (e.is_alive() && e.has<InventoryComponent>()) {
+                total += e.get<InventoryComponent>().CountItem(item_id);
+            }
+        }
+        return total;
+    }
+
+    void ReleaseStrangeMoodOnInterrupt() noexcept {
+        if (!steward_psychology_) {
+            return;
+        }
+        if (strange_mood_state_.phase == cognition::StrangeMoodPhase::GATHERING ||
+            strange_mood_state_.phase == cognition::StrangeMoodPhase::CRAFTING) {
+            strange_mood_state_.claimed_bench_entity_uid = 0ULL;
+            strange_mood_state_.craft_dispatched         = 0u;
+            strange_mood_state_.phase                    = cognition::StrangeMoodPhase::DORMANT;
+            steward_psychology_->psych.flags &= static_cast<uint8_t>(~cognition::AgentPsychFlags::STRANGE_MOOD_ACTIVE);
+            if (epic2_runtime_.active_intention_kind == IntentionKind::STRANGE_MOOD_CRAFT) {
+                task_watchdog_.StopWatchingCleanly();
+                epic2_runtime_.active_target_entity_uid = 0ULL;
+                epic2_runtime_.active_intention_kind    = IntentionKind::NONE;
+                active_task_.work_timer.Reset();
+                active_task_.affordance_id.clear();
+                active_task_.label.clear();
+                active_task_.target_entity_id.clear();
+                active_task_.current_path.clear();
+                active_task_.path_cursor          = 0u;
+                active_task_.stage                = TaskStage::IDLE;
+                steward_autonomy_.player_task_locked = false;
+            }
+        }
+    }
+
+    void SpawnMasterworkArtifactEntity() {
+        flecs::entity art = ecs_.entity();
+        cognition::MasterworkArtifactComponent comp{};
+        comp.artifact_uid               = strange_mood_state_.masterwork_uid_seed++;
+        comp.creator_uid                = 1ULL;
+        comp.workbench_entity_uid       = strange_mood_state_.claimed_bench_entity_uid;
+        comp.parcel_efficiency_bonus_bp = 2000u;
+        comp.craftsmanship_quality_bp   = 10'000u;
+        comp.created_sim_s              = static_cast<uint32_t>(psych_elapsed_sim_s_);
+        art.set<cognition::MasterworkArtifactComponent>(comp);
+        map_entities_.push_back(art);
+    }
+
+    void StepStrangeMood(uint32_t sim_dt_ms, uint32_t ambient_mk) noexcept {
+        if (!steward_psychology_) {
+            return;
+        }
+        auto& psych = steward_psychology_->psych;
+        if (strange_mood_state_.cooldown_remaining_ms > 0u) {
+            strange_mood_state_.cooldown_remaining_ms = (sim_dt_ms >= strange_mood_state_.cooldown_remaining_ms)
+                ? 0u
+                : (strange_mood_state_.cooldown_remaining_ms - sim_dt_ms);
+            if (strange_mood_state_.cooldown_remaining_ms == 0u &&
+                strange_mood_state_.phase == cognition::StrangeMoodPhase::EXHAUSTED) {
+                strange_mood_state_.phase = cognition::StrangeMoodPhase::DORMANT;
+            }
+        }
+
+        const uint32_t sim_day = static_cast<uint32_t>(
+            std::max<uint64_t>(clock_.CurrentCalendar().day, 1ULL + (psych_elapsed_sim_s_ / 86'400ULL))
+        );
+        if (strange_mood_state_.phase == cognition::StrangeMoodPhase::DORMANT &&
+            sim_day > strange_mood_state_.last_daily_check_day) {
+            strange_mood_state_.last_daily_check_day = sim_day;
+            (void)TryTriggerStrangeMood(false);
+        }
+
+        if (strange_mood_state_.phase != cognition::StrangeMoodPhase::GATHERING &&
+            strange_mood_state_.phase != cognition::StrangeMoodPhase::CRAFTING) {
+            return;
+        }
+
+        // Physiological & cold emergencies safely interrupt an ongoing Strange Mood
+        const bool phys_or_cold_emergency =
+            AffordanceSpatialHashGrid::IsColdThermalEmergency(ambient_mk) ||
+            steward_drives_.hydration_bp < kEmergencyInterruptBp ||
+            steward_drives_.hunger_bp < kEmergencyInterruptBp ||
+            steward_drives_.energy_bp < 1000u ||
+            psych.breakdown_tier >= cognition::BreakdownTier::MELANCHOLY;
+        if (phys_or_cold_emergency) {
+            ReleaseStrangeMoodOnInterrupt();
+            return;
+        }
+
+        // 72-hour (259,200,000 ms) countdown
+        if (sim_dt_ms >= strange_mood_state_.remaining_countdown_ms) {
+            strange_mood_state_.remaining_countdown_ms   = 0u;
+            strange_mood_state_.claimed_bench_entity_uid = 0ULL;
+            strange_mood_state_.craft_dispatched         = 0u;
+            strange_mood_state_.cooldown_remaining_ms    = cognition::kStrangeMoodCooldownMs;
+            strange_mood_state_.phase                    = cognition::StrangeMoodPhase::EXHAUSTED;
+            psych.flags &= static_cast<uint8_t>(~cognition::AgentPsychFlags::STRANGE_MOOD_ACTIVE);
+
+            // +1,500 bp acute stress shock on exhaustion timeout
+            const uint64_t next_acute = static_cast<uint64_t>(psych.acute_stress_ubp) +
+                static_cast<uint64_t>(cognition::kStrangeMoodTimeoutShockBp) * static_cast<uint64_t>(cognition::kUbpPerBp);
+            psych.acute_stress_ubp = static_cast<uint32_t>(
+                std::min<uint64_t>(next_acute, static_cast<uint64_t>(cognition::kMaxStressUbp))
+            );
+            cognition::PublishStressBp(psych);
+            steward_stress_bp_ = psych.stress_bp;
+
+            if (epic2_runtime_.active_intention_kind == IntentionKind::STRANGE_MOOD_CRAFT) {
+                task_watchdog_.StopWatchingCleanly();
+                epic2_runtime_.active_target_entity_uid = 0ULL;
+                epic2_runtime_.active_intention_kind    = IntentionKind::NONE;
+                active_task_.work_timer.Reset();
+                active_task_.affordance_id.clear();
+                active_task_.label.clear();
+                active_task_.target_entity_id.clear();
+                active_task_.current_path.clear();
+                active_task_.path_cursor = 0u;
+                active_task_.stage       = TaskStage::IDLE;
+            }
+            steward_autonomy_.player_task_locked = false; // Never lock player
+            inner_thought_.assign(cognition::kThoughtStrangeMoodTimeout);
+            return;
+        }
+        strange_mood_state_.remaining_countdown_ms -= sim_dt_ms;
+
+        if (strange_mood_state_.phase == cognition::StrangeMoodPhase::GATHERING) {
+            strange_mood_state_.demand_check_accum_ms += sim_dt_ms;
+            if (strange_mood_state_.demand_check_accum_ms >= kSimMsPerMinute) {
+                strange_mood_state_.demand_check_accum_ms %= kSimMsPerMinute;
+                bool all_ready = (strange_mood_state_.demand_count >= 3u);
+                for (uint8_t k = 0u; k < strange_mood_state_.demand_count && k < 4u; ++k) {
+                    const uint8_t idx = strange_mood_state_.demand_indices[k];
+                    const std::string_view item_id = cognition::kStrangeMoodMaterialIds[
+                        idx % cognition::kStrangeMoodMaterialIds.size()
+                    ];
+                    if (CountParcelItemNoAlloc(item_id) > 0u) {
+                        strange_mood_state_.demand_satisfied[k] = 1u;
+                    } else {
+                        strange_mood_state_.demand_satisfied[k] = 0u;
+                        all_ready = false;
+                    }
+                }
+                if (all_ready) {
+                    for (uint8_t k = 0u; k < strange_mood_state_.demand_count && k < 4u; ++k) {
+                        const uint8_t idx = strange_mood_state_.demand_indices[k];
+                        const std::string_view item_id = cognition::kStrangeMoodMaterialIds[
+                            idx % cognition::kStrangeMoodMaterialIds.size()
+                        ];
+                        ConsumeItemFromParcel(item_id, 1u);
+                    }
+                    strange_mood_state_.consumed_items = 1u;
+                    strange_mood_state_.phase          = cognition::StrangeMoodPhase::CRAFTING;
+                }
+            }
+        }
+
+        if (strange_mood_state_.phase == cognition::StrangeMoodPhase::CRAFTING &&
+            strange_mood_state_.craft_dispatched == 0u &&
+            active_task_.stage == TaskStage::IDLE) {
+            AdvisoryIntentionSlot craft_slot{};
+            craft_slot.kind            = IntentionKind::STRANGE_MOOD_CRAFT;
+            craft_slot.affordance_hash = ai::HashAffordanceId("aff.craft_masterwork_artifact");
+            craft_slot.target_x        = strange_mood_state_.claimed_bench_stand_x;
+            craft_slot.target_y        = strange_mood_state_.claimed_bench_stand_y;
+            craft_slot.target_z        = strange_mood_state_.claimed_bench_stand_z;
+            craft_slot.nudge_bp        = ai::kBpScale;
+            craft_slot.active          = 1u;
+            CopyAsciiBounded(craft_slot.affordance_id, sizeof(craft_slot.affordance_id), "aff.craft_masterwork_artifact");
+            CopyAsciiBounded(craft_slot.target_entity_id, sizeof(craft_slot.target_entity_id), "entity.garage_workbench");
+            CopyAsciiBounded(craft_slot.label, sizeof(craft_slot.label), "Forge Masterwork Artifact");
+            if (DispatchIntentionSlotZeroAlloc(craft_slot)) {
+                strange_mood_state_.craft_dispatched = 1u;
+                inner_thought_.assign(cognition::kThoughtStrangeMoodWork);
+            }
+        }
+    }
+
+    bool StepCognitivePsychologyAndDecay(uint32_t whole_sim_s) noexcept {
+        if (!steward_psychology_ || whole_sim_s == 0u) {
+            return false;
+        }
+        auto& psych = steward_psychology_->psych;
+        const uint64_t prev_day = 1ULL + (psych_elapsed_sim_s_ / 86'400ULL);
+        psych_elapsed_sim_s_ += static_cast<uint64_t>(whole_sim_s);
+        const uint64_t cur_day  = 1ULL + (psych_elapsed_sim_s_ / 86'400ULL);
+
+        // 1. Bidirectional stress & focus sync before Lyapunov ODE
+        cognition::SyncExternalStressDelta(psych, steward_stress_bp_);
+        psych.focus_bp = static_cast<uint16_t>(std::min<uint32_t>(epic2_runtime_.focus_bp, ai::kBpScale));
+
+        const cognition::BreakdownTier prev_tier = psych.breakdown_tier;
+        const uint32_t peer_aid = (!hens_.empty() && peer_mutual_aid_bp_for_test_ == 0ULL)
+            ? 500u
+            : static_cast<uint32_t>(peer_mutual_aid_bp_for_test_);
+        cognition::StepLyapunovStress(psych, whole_sim_s, peer_aid);
+        steward_stress_bp_ = psych.stress_bp;
+
+        // 2. Diurnal Ebbinghaus decay across midnight boundary
+        for (uint64_t d = prev_day; d < cur_day; ++d) {
+            cognition::ApplyMidnightEbbinghausDecay(steward_psychology_->memory_ring);
+        }
+
+        bool protect_cognitive_thought = false;
+
+        // 3. 4-dm spatial trauma flashback check
+        const uint16_t dm_x = static_cast<uint16_t>(std::max<int32_t>(0, static_cast<int32_t>(std::lround(steward_pos_.x * 10.0f))));
+        const uint16_t dm_y = static_cast<uint16_t>(std::max<int32_t>(0, static_cast<int32_t>(std::lround(steward_pos_.y * 10.0f))));
+        const uint16_t dm_z = static_cast<uint16_t>(std::max<int32_t>(0, static_cast<int32_t>(std::lround(steward_pos_.z * 10.0f))));
+        const uint32_t now_s = static_cast<uint32_t>(psych_elapsed_sim_s_);
+        const cognition::FlashbackEvalResult fb = cognition::EvaluateSpatialTraumaFlashback(
+            *steward_psychology_, now_s, dm_x, dm_y, dm_z
+        );
+        if (fb.triggered != 0u) {
+            epic2_runtime_.focus_bp = (epic2_runtime_.focus_bp > fb.focus_drop_bp)
+                ? (epic2_runtime_.focus_bp - fb.focus_drop_bp)
+                : 0u;
+            psych.focus_bp     = static_cast<uint16_t>(epic2_runtime_.focus_bp);
+            steward_stress_bp_ = psych.stress_bp;
+            inner_thought_.assign(cognition::kThoughtComplianceTrauma);
+            protect_cognitive_thought = true;
+        }
+
+        // 4. Tier >= MELANCHOLY automatic control & lock release (WITHOUT RecordBlockAndArmBackoff)
+        if (prev_tier < cognition::BreakdownTier::MELANCHOLY &&
+            psych.breakdown_tier >= cognition::BreakdownTier::MELANCHOLY) {
+            if (!steward_equipped_tool_.source_rack_entity_id.empty()) {
+                ParkEquippedHaulingTool();
+            }
+            active_task_.l4_task_id.clear();
+            task_watchdog_.StopWatchingCleanly();
+            epic2_runtime_.active_target_entity_uid     = 0ULL;
+            epic2_runtime_.active_intention_kind        = IntentionKind::NONE;
+            epic2_runtime_.active_whim_focus_restore_bp = 0u;
+            epic2_runtime_.active_whim_stress_drain_bp  = 0u;
+            active_task_.work_timer.Reset();
+            active_task_.affordance_id.clear();
+            active_task_.label.clear();
+            active_task_.target_entity_id.clear();
+            active_task_.required_tool_entity_id.clear();
+            active_task_.required_tool_id.clear();
+            active_task_.current_path.clear();
+            active_task_.path_cursor          = 0u;
+            active_task_.stage                = TaskStage::IDLE;
+            active_task_.auto_park_tool_after = false;
+            steward_autonomy_.player_task_locked = false;
+
+            if (psych.breakdown_tier == cognition::BreakdownTier::CATATONIA) {
+                inner_thought_.assign(cognition::kThoughtCatatonicFreeze);
+            } else if (psych.breakdown_tier == cognition::BreakdownTier::TANTRUM) {
+                inner_thought_.assign(cognition::kThoughtTantrumRelease);
+            } else {
+                inner_thought_.assign(cognition::kThoughtMelancholyWithdraw);
+            }
+            protect_cognitive_thought = true;
+        }
+        return protect_cognitive_thought;
+    }
+
     void StepSimulationSubsystems(uint32_t sim_dt_ms) {
         if (sim_dt_ms == 0u) {
             return;
@@ -2576,6 +3027,7 @@ private:
         domain_sub_sec_ms_ += sim_dt_ms;
         const uint32_t whole_sim_s = domain_sub_sec_ms_ / kSimMsPerSecond;
         domain_sub_sec_ms_ %= kSimMsPerSecond;
+        bool protect_cognitive_thought = false;
 
         if (whole_sim_s > 0u) {
             if (steward_minor_sprain_remaining_sim_s_ > 0u) {
@@ -2625,14 +3077,29 @@ private:
                     }
                 }
             }
+
+            // Step pure-integer Cognitive Core: Lyapunov stress ODE, diurnal Ebbinghaus, flashbacks & breakdown release
+            protect_cognitive_thought = StepCognitivePsychologyAndDecay(whole_sim_s);
         }
 
-        // 2. Step active Steward task, stall/lease watchdog, & bounded advisory/whim queue (zero alloc)
+        // 2. Step active Steward task, stall/lease watchdog, Strange Mood, & bounded advisory/whim queue (zero alloc)
         task_watchdog_.AdvanceCooldowns(sim_dt_ms);
         StepStewardActiveTask(sim_dt_ms);
+        const uint32_t ambient_mk = CurrentAmbientTempMilliKelvin();
+        StepStrangeMood(sim_dt_ms, ambient_mk);
+        if (steward_psychology_ &&
+            (steward_psychology_->psych.breakdown_tier >= cognition::BreakdownTier::MELANCHOLY ||
+             strange_mood_state_.phase == cognition::StrangeMoodPhase::GATHERING ||
+             strange_mood_state_.phase == cognition::StrangeMoodPhase::CRAFTING ||
+             strange_mood_state_.phase == cognition::StrangeMoodPhase::EXHAUSTED)) {
+            protect_cognitive_thought = true;
+        }
 
         if (epic2_runtime_.whim_generation_enabled != 0u &&
             active_task_.stage != TaskStage::ACTION_BLOCKED &&
+            (strange_mood_state_.phase != cognition::StrangeMoodPhase::GATHERING &&
+             strange_mood_state_.phase != cognition::StrangeMoodPhase::CRAFTING) &&
+            (!steward_psychology_ || steward_psychology_->psych.breakdown_tier < cognition::BreakdownTier::MELANCHOLY) &&
             !advisory_intention_queue_.Full()) {
             epic2_runtime_.whim_interval_accum_ms += sim_dt_ms;
             if (epic2_runtime_.whim_interval_accum_ms >= (5u * kSimMsPerMinute)) {
@@ -2651,9 +3118,9 @@ private:
                 }
             }
         }
-        const uint32_t ambient_mk = CurrentAmbientTempMilliKelvin();
         if (active_task_.stage == TaskStage::IDLE &&
             !advisory_intention_queue_.Empty() &&
+            (!steward_psychology_ || steward_psychology_->psych.breakdown_tier < cognition::BreakdownTier::MELANCHOLY) &&
             !aff_cold_override_check_suppressed(ambient_mk)) {
             (void)DispatchNextAdvisoryOrWhimIfIdle();
         }
@@ -2673,13 +3140,13 @@ private:
             ambient_mk,
             &steward_autonomy_metrics_
         );
-        if (!step_thought_scratch_.empty()) {
+        if (!protect_cognitive_thought && !step_thought_scratch_.empty()) {
             inner_thought_.assign(step_thought_scratch_);
         }
-        if (!steward_autonomy_.player_task_locked && cur_act != prev_act) {
+        if (!steward_autonomy_.player_task_locked && active_task_.stage == TaskStage::IDLE && cur_act != prev_act) {
             RouteStewardToAutonomousHabitStation(cur_act);
         }
-        if (!steward_autonomy_.player_task_locked && !autonomy_walk_path_.empty()) {
+        if (!steward_autonomy_.player_task_locked && active_task_.stage == TaskStage::IDLE && !autonomy_walk_path_.empty()) {
             AdvanceAgentAlongPath(steward_pos_, autonomy_walk_path_, autonomy_walk_cursor_, sim_dt_ms, kNominalWalkSpeedBp);
         }
 
@@ -2979,6 +3446,29 @@ private:
             advisory_intention_queue_.MarkSlotCompleted(IntentionKind::PERSONAL_WHIM);
         } else if (epic2_runtime_.active_intention_kind == IntentionKind::PLAYER_ADVISORY) {
             advisory_intention_queue_.MarkSlotCompleted(IntentionKind::PLAYER_ADVISORY);
+        } else if (epic2_runtime_.active_intention_kind == IntentionKind::STRANGE_MOOD_CRAFT) {
+            strange_mood_state_.phase = cognition::StrangeMoodPhase::DONE;
+            ++strange_mood_state_.completed_masterwork_count;
+            strange_mood_state_.craft_dispatched = 0u;
+            SpawnMasterworkArtifactEntity();
+            if (steward_psychology_) {
+                auto& psych = steward_psychology_->psych;
+                psych.flags &= static_cast<uint8_t>(~cognition::AgentPsychFlags::STRANGE_MOOD_ACTIVE);
+                const uint32_t next_stoic = std::min<uint32_t>(
+                    100u,
+                    static_cast<uint32_t>(psych.facets.stoicism) + static_cast<uint32_t>(cognition::kMasterworkStoicismBonus)
+                );
+                psych.facets.stoicism = static_cast<uint8_t>(next_stoic);
+                steward_personality_  = cognition::ToSocraticPersonalityWeights(psych.facets);
+                const uint32_t drop_ubp = cognition::kMasterworkStressReliefBp * cognition::kUbpPerBp;
+                psych.baseline_stress_ubp = (psych.baseline_stress_ubp > drop_ubp)
+                    ? (psych.baseline_stress_ubp - drop_ubp)
+                    : 0u;
+                cognition::PublishStressBp(psych);
+                steward_stress_bp_ = psych.stress_bp;
+            }
+            advisory_intention_queue_.MarkSlotCompleted(IntentionKind::STRANGE_MOOD_CRAFT);
+            inner_thought_.assign(cognition::kThoughtStrangeMoodDone);
         }
 
         epic2_runtime_.active_target_entity_uid     = 0ULL;
@@ -3076,6 +3566,9 @@ private:
             aff_id == "aff.take_warm_shower" ||
             aff_id == "aff.eat_nourished_meal") {
             steward_stress_bp_ = sub_sat(steward_stress_bp_, 1800u);
+            if (steward_psychology_) {
+                cognition::TriggerNursingImpulse(steward_psychology_->psych);
+            }
         }
         if ((socratic_infra_flags_ & SocraticInfraFlags::GAMMA_MONTAGE_ACTIVE) != 0u &&
             (aff_id == "aff.simmer_bone_broth" ||
@@ -3771,10 +4264,21 @@ private:
             act_code = 1.0f;
         } else if (active_task_.stage == TaskStage::PERFORM_WORK) {
             act_code = 2.0f;
+        } else if (steward_psychology_) {
+            const uint8_t pf = steward_psychology_->psych.flags;
+            if ((pf & cognition::AgentPsychFlags::ANIM_CATATONIC_FREEZE) != 0u) {
+                act_code = 5.0f;
+            } else if ((pf & cognition::AgentPsychFlags::ANIM_AGITATED_PACE) != 0u) {
+                act_code = 4.0f;
+            } else if ((pf & cognition::AgentPsychFlags::ANIM_SLUMPED_POSTURE) != 0u) {
+                act_code = 3.0f;
+            }
         }
 
-        const float stress_norm = 1.0f - (static_cast<float>(steward_drives_.leisure_bp) / 10000.0f);
-        const float focus_norm  = static_cast<float>(steward_drives_.introspection_bp) / 10000.0f;
+        const float stress_norm = steward_psychology_
+            ? (static_cast<float>(steward_psychology_->psych.stress_bp) / 10000.0f)
+            : (1.0f - (static_cast<float>(steward_drives_.leisure_bp) / 10000.0f));
+        const float focus_norm  = static_cast<float>(epic2_runtime_.focus_bp) / 10000.0f;
         const float anim_sec    = static_cast<float>(tick_count_) / 60.0f;
         renderer_->SetAvatarState(steward_pos_, anim_sec, carrying, act_code, stress_norm, focus_norm);
     }
@@ -4695,6 +5199,9 @@ private:
     TaskProgressWatchdog                                 task_watchdog_{};
     Epic2StewardRuntimeState                             epic2_runtime_{};
     HumanAutonomyMetrics                                 steward_autonomy_metrics_{};
+    cognition::StrangeMoodState                          strange_mood_state_{};
+    uint64_t                                             psych_elapsed_sim_s_{0ULL};
+    uint64_t                                             peer_mutual_aid_bp_for_test_{0ULL};
     int64_t                                              scenario_zero_shower_energy_rem_uj_{0LL};
     int64_t                                              scenario_zero_office_energy_rem_uj_{0LL};
     uint64_t                                             scenario_zero_wear_rem_uj_{0ULL};
@@ -4726,7 +5233,7 @@ private:
     std::string                                          step_thought_scratch_{};
     std::string                                          last_completed_l4_task_id_{};
     std::string                                          pending_inspection_report_json_{};
-    [[maybe_unused]] std::uintptr_t                      abi_ptr_parity_pad_{0u}; // Ensures 0 mod 8 size on both 64-bit native and 32-bit wasm32
+    std::unique_ptr<cognition::UnifiedPsychologyBundle>  steward_psychology_{}; // Allocated once on init; 0 mod 8 ABI parity on native & wasm32
 
     // 3. 4-byte aligned spatial & input fields + explicit tail padding
     glm::vec3                steward_pos_{12.0f, 1.0f, 6.0f};

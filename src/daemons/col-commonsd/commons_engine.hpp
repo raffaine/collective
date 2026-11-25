@@ -189,6 +189,357 @@ private:
     uint8_t buffer_[64]{};
 };
 
+// ============================================================================
+// Portable Scalar Pure-Integer BLAKE3 (SS-EP6-005 / SS-EP6-001)
+// Zero SIMD intrinsics, zero floats, zero OpenSSL, arbitrary multi-chunk tree
+// ============================================================================
+
+class Blake3 {
+public:
+    static constexpr uint32_t CHUNK_LEN     = 1024U;
+    static constexpr uint32_t BLOCK_LEN     = 64U;
+    static constexpr uint8_t  FLAG_CHUNK_START = 1U << 0U;
+    static constexpr uint8_t  FLAG_CHUNK_END   = 1U << 1U;
+    static constexpr uint8_t  FLAG_PARENT      = 1U << 2U;
+    static constexpr uint8_t  FLAG_ROOT        = 1U << 3U;
+
+    Blake3() noexcept { Reset(); }
+
+    void Reset() noexcept {
+        key_words_ = IV();
+        chunk_.Reset(key_words_, 0ULL, 0U);
+        cv_stack_len_ = 0U;
+        flags_ = 0U;
+    }
+
+    void Update(const void* data, size_t len) noexcept {
+        if (len == 0U || data == nullptr) {
+            return;
+        }
+        const uint8_t* ptr = static_cast<const uint8_t*>(data);
+        while (len > 0U) {
+            if (chunk_.Len() == CHUNK_LEN) {
+                const std::array<uint32_t, 8> chunk_cv = chunk_.MakeOutput().ChainingValue();
+                const uint64_t total_chunks = chunk_.chunk_counter + 1ULL;
+                AddChunkChainingValue(chunk_cv, total_chunks);
+                chunk_.Reset(key_words_, total_chunks, flags_);
+            }
+            const size_t want = static_cast<size_t>(CHUNK_LEN) - chunk_.Len();
+            const size_t take = std::min(want, len);
+            chunk_.Update(ptr, take);
+            ptr += take;
+            len -= take;
+        }
+    }
+
+    void Update(std::string_view text) noexcept {
+        if (!text.empty()) {
+            Update(text.data(), text.size());
+        }
+    }
+
+    [[nodiscard]] std::array<uint8_t, 32> Final() const noexcept {
+        Output current = chunk_.MakeOutput();
+        size_t parent_nodes_remaining = static_cast<size_t>(cv_stack_len_);
+        while (parent_nodes_remaining > 0U) {
+            --parent_nodes_remaining;
+            current = ParentOutput(
+                cv_stack_[parent_nodes_remaining],
+                current.ChainingValue(),
+                key_words_,
+                flags_);
+        }
+        std::array<uint8_t, 32> out{};
+        current.RootOutputBytes(out.data(), out.size());
+        return out;
+    }
+
+    [[nodiscard]] static std::string DigestToHex(const std::array<uint8_t, 32>& digest) {
+        static constexpr char kHexDigits[17] = "0123456789abcdef";
+        std::string out(64U, '0');
+        for (size_t i = 0U; i < 32U; ++i) {
+            const uint8_t b = digest[i];
+            out[i * 2U + 0U] = kHexDigits[(b >> 4U) & 0x0FU];
+            out[i * 2U + 1U] = kHexDigits[b & 0x0FU];
+        }
+        return out;
+    }
+
+    [[nodiscard]] static std::array<uint8_t, 32> HashBytes(const void* data, size_t len) noexcept {
+        Blake3 h;
+        h.Update(data, len);
+        return h.Final();
+    }
+
+    [[nodiscard]] static std::string HashString(std::string_view text) {
+        Blake3 h;
+        h.Update(text);
+        return DigestToHex(h.Final());
+    }
+
+private:
+    static constexpr std::array<uint32_t, 8> IV() noexcept {
+        return {
+            0x6A09E667U, 0xBB67AE85U, 0x3C6EF372U, 0xA54FF53AU,
+            0x510E527FU, 0x9B05688CU, 0x1F83D9ABU, 0x5BE0CD19U
+        };
+    }
+
+    static constexpr uint32_t ROR32(uint32_t x, uint32_t n) noexcept {
+        return (x >> n) | (x << (32U - n));
+    }
+
+    static constexpr void G(
+        std::array<uint32_t, 16>& st,
+        size_t a, size_t b, size_t c, size_t d,
+        uint32_t mx, uint32_t my) noexcept {
+        st[a] = st[a] + st[b] + mx;
+        st[d] = ROR32(st[d] ^ st[a], 16U);
+        st[c] = st[c] + st[d];
+        st[b] = ROR32(st[b] ^ st[c], 12U);
+        st[a] = st[a] + st[b] + my;
+        st[d] = ROR32(st[d] ^ st[a], 8U);
+        st[c] = st[c] + st[d];
+        st[b] = ROR32(st[b] ^ st[c], 7U);
+    }
+
+    static constexpr void Round(
+        std::array<uint32_t, 16>& st,
+        const std::array<uint32_t, 16>& m) noexcept {
+        G(st, 0U, 4U, 8U,  12U, m[0],  m[1]);
+        G(st, 1U, 5U, 9U,  13U, m[2],  m[3]);
+        G(st, 2U, 6U, 10U, 14U, m[4],  m[5]);
+        G(st, 3U, 7U, 11U, 15U, m[6],  m[7]);
+        G(st, 0U, 5U, 10U, 15U, m[8],  m[9]);
+        G(st, 1U, 6U, 11U, 12U, m[10], m[11]);
+        G(st, 2U, 7U, 8U,  13U, m[12], m[13]);
+        G(st, 3U, 4U, 9U,  14U, m[14], m[15]);
+    }
+
+    static constexpr void PermuteMsg(std::array<uint32_t, 16>& m) noexcept {
+        constexpr std::array<uint8_t, 16> kPerm = {
+            2U, 6U, 3U, 10U, 7U, 0U, 4U, 13U,
+            1U, 11U, 12U, 5U, 9U, 14U, 15U, 8U
+        };
+        std::array<uint32_t, 16> permuted{};
+        for (size_t i = 0U; i < 16U; ++i) {
+            permuted[i] = m[kPerm[i]];
+        }
+        m = permuted;
+    }
+
+    static constexpr uint32_t LoadLE32(const uint8_t* p) noexcept {
+        return static_cast<uint32_t>(p[0]) |
+               (static_cast<uint32_t>(p[1]) << 8U) |
+               (static_cast<uint32_t>(p[2]) << 16U) |
+               (static_cast<uint32_t>(p[3]) << 24U);
+    }
+
+    static constexpr void StoreLE32(uint8_t* p, uint32_t v) noexcept {
+        p[0] = static_cast<uint8_t>(v & 0xFFU);
+        p[1] = static_cast<uint8_t>((v >> 8U) & 0xFFU);
+        p[2] = static_cast<uint8_t>((v >> 16U) & 0xFFU);
+        p[3] = static_cast<uint8_t>((v >> 24U) & 0xFFU);
+    }
+
+    static constexpr void LoadBlockWordsLE(
+        const std::array<uint8_t, 64>& block,
+        std::array<uint32_t, 16>& out_words) noexcept {
+        for (size_t i = 0U; i < 16U; ++i) {
+            out_words[i] = LoadLE32(&block[i * 4U]);
+        }
+    }
+
+    static constexpr void Compress(
+        const std::array<uint32_t, 8>& cv,
+        const std::array<uint8_t, 64>& block,
+        uint64_t counter,
+        uint32_t block_len,
+        uint8_t flags,
+        std::array<uint32_t, 16>& out_state) noexcept {
+        std::array<uint32_t, 16> msg{};
+        LoadBlockWordsLE(block, msg);
+
+        const std::array<uint32_t, 8> iv = IV();
+        std::array<uint32_t, 16> st = {
+            cv[0], cv[1], cv[2], cv[3],
+            cv[4], cv[5], cv[6], cv[7],
+            iv[0], iv[1], iv[2], iv[3],
+            static_cast<uint32_t>(counter & 0xFFFFFFFFULL),
+            static_cast<uint32_t>((counter >> 32U) & 0xFFFFFFFFULL),
+            block_len,
+            static_cast<uint32_t>(flags)
+        };
+
+        for (size_t r = 0U; r < 7U; ++r) {
+            Round(st, msg);
+            if (r < 6U) {
+                PermuteMsg(msg);
+            }
+        }
+
+        for (size_t i = 0U; i < 8U; ++i) {
+            st[i] ^= st[i + 8U];
+            st[i + 8U] ^= cv[i];
+        }
+        out_state = st;
+    }
+
+    struct Output {
+        std::array<uint32_t, 8> input_cv{};
+        uint64_t counter{0ULL};
+        std::array<uint8_t, 64> block{};
+        uint32_t block_len{0U};
+        uint8_t  flags{0U};
+        [[maybe_unused]] uint8_t pad_0_[3]{0U};
+
+        [[nodiscard]] std::array<uint32_t, 8> ChainingValue() const noexcept {
+            std::array<uint32_t, 16> compressed{};
+            Compress(input_cv, block, counter, block_len, flags, compressed);
+            std::array<uint32_t, 8> cv{};
+            for (size_t i = 0U; i < 8U; ++i) {
+                cv[i] = compressed[i];
+            }
+            return cv;
+        }
+
+        void RootOutputBytes(uint8_t* out, size_t out_len) const noexcept {
+            uint64_t output_block_counter = 0ULL;
+            size_t offset = 0U;
+            while (offset < out_len) {
+                std::array<uint32_t, 16> words{};
+                Compress(
+                    input_cv,
+                    block,
+                    output_block_counter,
+                    block_len,
+                    static_cast<uint8_t>(flags | FLAG_ROOT),
+                    words);
+                uint8_t block_bytes[64]{};
+                for (size_t i = 0U; i < 16U; ++i) {
+                    StoreLE32(&block_bytes[i * 4U], words[i]);
+                }
+                const size_t take = std::min<size_t>(64U, out_len - offset);
+                std::memcpy(out + offset, block_bytes, take);
+                offset += take;
+                ++output_block_counter;
+            }
+        }
+    };
+
+    struct ChunkState {
+        std::array<uint32_t, 8> cv{};
+        uint64_t chunk_counter{0ULL};
+        std::array<uint8_t, 64> buf{};
+        uint8_t  buf_len{0U};
+        uint8_t  blocks_compressed{0U};
+        uint8_t  flags{0U};
+        [[maybe_unused]] uint8_t pad_0_[5]{0U};
+
+        void Reset(const std::array<uint32_t, 8>& key_words, uint64_t counter, uint8_t base_flags) noexcept {
+            cv = key_words;
+            chunk_counter = counter;
+            buf.fill(0U);
+            buf_len = 0U;
+            blocks_compressed = 0U;
+            flags = base_flags;
+        }
+
+        [[nodiscard]] size_t Len() const noexcept {
+            return static_cast<size_t>(BLOCK_LEN) * static_cast<size_t>(blocks_compressed) +
+                   static_cast<size_t>(buf_len);
+        }
+
+        [[nodiscard]] uint8_t StartFlag() const noexcept {
+            return (blocks_compressed == 0U) ? FLAG_CHUNK_START : 0U;
+        }
+
+        void Update(const uint8_t* ptr, size_t len) noexcept {
+            while (len > 0U) {
+                if (buf_len == BLOCK_LEN) {
+                    std::array<uint32_t, 16> compressed{};
+                    Compress(
+                        cv,
+                        buf,
+                        chunk_counter,
+                        BLOCK_LEN,
+                        static_cast<uint8_t>(flags | StartFlag()),
+                        compressed);
+                    for (size_t i = 0U; i < 8U; ++i) {
+                        cv[i] = compressed[i];
+                    }
+                    ++blocks_compressed;
+                    buf.fill(0U);
+                    buf_len = 0U;
+                }
+                const size_t want = static_cast<size_t>(BLOCK_LEN) - static_cast<size_t>(buf_len);
+                const size_t take = std::min(want, len);
+                std::memcpy(buf.data() + buf_len, ptr, take);
+                buf_len = static_cast<uint8_t>(buf_len + take);
+                ptr += take;
+                len -= take;
+            }
+        }
+
+        [[nodiscard]] Output MakeOutput() const noexcept {
+            Output out{};
+            out.input_cv = cv;
+            out.counter = chunk_counter;
+            out.block = buf;
+            out.block_len = static_cast<uint32_t>(buf_len);
+            out.flags = static_cast<uint8_t>(flags | StartFlag() | FLAG_CHUNK_END);
+            return out;
+        }
+    };
+
+    [[nodiscard]] static Output ParentOutput(
+        const std::array<uint32_t, 8>& left_cv,
+        const std::array<uint32_t, 8>& right_cv,
+        const std::array<uint32_t, 8>& key_words,
+        uint8_t base_flags) noexcept {
+        Output out{};
+        out.input_cv = key_words;
+        out.counter = 0ULL;
+        for (size_t i = 0U; i < 8U; ++i) {
+            StoreLE32(&out.block[i * 4U], left_cv[i]);
+            StoreLE32(&out.block[32U + i * 4U], right_cv[i]);
+        }
+        out.block_len = BLOCK_LEN;
+        out.flags = static_cast<uint8_t>(base_flags | FLAG_PARENT);
+        return out;
+    }
+
+    void PushCv(const std::array<uint32_t, 8>& cv) noexcept {
+        if (cv_stack_len_ < 54U) {
+            cv_stack_[cv_stack_len_] = cv;
+            ++cv_stack_len_;
+        }
+    }
+
+    [[nodiscard]] std::array<uint32_t, 8> PopCv() noexcept {
+        if (cv_stack_len_ > 0U) {
+            --cv_stack_len_;
+            return cv_stack_[cv_stack_len_];
+        }
+        return {};
+    }
+
+    void AddChunkChainingValue(std::array<uint32_t, 8> new_cv, uint64_t total_chunks) noexcept {
+        while ((total_chunks & 1ULL) == 0ULL) {
+            new_cv = ParentOutput(PopCv(), new_cv, key_words_, flags_).ChainingValue();
+            total_chunks >>= 1U;
+        }
+        PushCv(new_cv);
+    }
+
+    std::array<uint32_t, 8> key_words_{};
+    ChunkState chunk_{};
+    std::array<std::array<uint32_t, 8>, 54> cv_stack_{};
+    uint8_t cv_stack_len_{0U};
+    uint8_t flags_{0U};
+    [[maybe_unused]] uint8_t pad_0_[6]{0U};
+};
+
 } // namespace crypto
 
 [[nodiscard]] constexpr uint64_t HashBlueprintId64(std::string_view id) noexcept {
@@ -1378,6 +1729,721 @@ public:
         RicardianTreaty::FeedLengthPrefixedField(hasher, docket.chosen_resolution);
         docket.precedent_rule_cid = "cid:sha256:" + crypto::Sha256::DigestToHex(hasher.Final());
         return true;
+    }
+};
+
+// ============================================================================
+// Sprint 31 — SS-EP6-005: Ricardian Treaty Bundler (BLAKE3 Treaty_CID)
+// Binds Markdown prose + JSON-LD + BPMN 2.0 XML while preserving legacy SHA-256
+// RicardianTreaty::ComputeCID() untouched for Test C / Suite #21
+// ============================================================================
+
+struct alignas(8) RicardianTreatyBundle {
+    std::string treaty_id{};
+    std::string legal_prose_md{};
+    std::string jsonld_parameters{};
+    std::string bpmn_xml{};
+    std::string treaty_cid_hex{};
+    std::array<uint8_t, 32> treaty_cid_blake3{};
+    bool valid{false};
+    [[maybe_unused]] uint8_t pad_0_[7]{0U};
+};
+static_assert(alignof(RicardianTreatyBundle) == 8, "RicardianTreatyBundle must be 8-byte aligned.");
+
+class RicardianTreatyBundler {
+public:
+    static void FeedLengthPrefixedField(crypto::Blake3& hasher, std::string_view field) noexcept {
+        const uint64_t len = static_cast<uint64_t>(field.size());
+        const uint8_t be_len[8]{
+            static_cast<uint8_t>((len >> 56U) & 0xFFU),
+            static_cast<uint8_t>((len >> 48U) & 0xFFU),
+            static_cast<uint8_t>((len >> 40U) & 0xFFU),
+            static_cast<uint8_t>((len >> 32U) & 0xFFU),
+            static_cast<uint8_t>((len >> 24U) & 0xFFU),
+            static_cast<uint8_t>((len >> 16U) & 0xFFU),
+            static_cast<uint8_t>((len >> 8U) & 0xFFU),
+            static_cast<uint8_t>(len & 0xFFU)
+        };
+        hasher.Update(be_len, sizeof(be_len));
+        if (!field.empty()) {
+            hasher.Update(field.data(), field.size());
+        }
+    }
+
+    [[nodiscard]] static std::array<uint8_t, 32> ComputeTreatyCid(
+        std::string_view legal_prose_md,
+        std::string_view jsonld_parameters,
+        std::string_view bpmn_xml) noexcept {
+        static constexpr uint8_t DOMAIN_TAG[26] = {
+            'C', 'O', 'L', '-', 'R', 'I', 'C', 'A', 'R', 'I', 'A', 'N', '-',
+            'B', 'L', 'A', 'K', 'E', '3', '-', 'V', '1', '.', '0', '\0', '\0'
+        };
+        crypto::Blake3 hasher;
+        hasher.Update(DOMAIN_TAG, sizeof(DOMAIN_TAG));
+        FeedLengthPrefixedField(hasher, legal_prose_md);
+        FeedLengthPrefixedField(hasher, jsonld_parameters);
+        FeedLengthPrefixedField(hasher, bpmn_xml);
+        return hasher.Final();
+    }
+
+    [[nodiscard]] static RicardianTreatyBundle CompileBundle(
+        std::string_view treaty_id,
+        std::string_view legal_prose_md,
+        std::string_view jsonld_parameters,
+        std::string_view bpmn_xml) {
+        RicardianTreatyBundle bundle{};
+        bundle.treaty_id         = std::string(treaty_id);
+        bundle.legal_prose_md    = std::string(legal_prose_md);
+        bundle.jsonld_parameters = std::string(jsonld_parameters);
+        bundle.bpmn_xml          = std::string(bpmn_xml);
+        bundle.valid = !bundle.treaty_id.empty() &&
+                       !bundle.legal_prose_md.empty() &&
+                       !bundle.jsonld_parameters.empty() &&
+                       !bundle.bpmn_xml.empty();
+        bundle.treaty_cid_blake3 = ComputeTreatyCid(legal_prose_md, jsonld_parameters, bpmn_xml);
+        bundle.treaty_cid_hex    = crypto::Blake3::DigestToHex(bundle.treaty_cid_blake3);
+        return bundle;
+    }
+
+    [[nodiscard]] static bool VerifyBundle(const RicardianTreatyBundle& bundle) noexcept {
+        if (!bundle.valid ||
+            bundle.legal_prose_md.empty() ||
+            bundle.jsonld_parameters.empty() ||
+            bundle.bpmn_xml.empty()) {
+            return false;
+        }
+        const std::array<uint8_t, 32> recomputed =
+            ComputeTreatyCid(bundle.legal_prose_md, bundle.jsonld_parameters, bundle.bpmn_xml);
+        uint8_t diff = 0U;
+        for (size_t i = 0U; i < 32U; ++i) {
+            diff |= static_cast<uint8_t>(recomputed[i] ^ bundle.treaty_cid_blake3[i]);
+        }
+        if (diff != 0U) {
+            return false;
+        }
+        if (!bundle.treaty_cid_hex.empty()) {
+            const std::string expected_hex = crypto::Blake3::DigestToHex(recomputed);
+            if (bundle.treaty_cid_hex != expected_hex) {
+                return false;
+            }
+        }
+        return true;
+    }
+};
+
+// ============================================================================
+// Sprint 31 — SS-EP6-001: W3C JSON-LD Semantic Intent Compiler,
+// Pure-Integer Calm Tech Read-Back & Draft Expiration Reaper
+// (Pure C++20, 0 Rust/Oxigraph FFI, 0 OpenSSL, 0 float/double; JsonLdIntent::ParseStub intact)
+// ============================================================================
+
+struct alignas(8) CompiledSemanticIntent {
+    int64_t  quantity_ml{0LL};
+    int64_t  max_exergy_uj{0LL};
+    int64_t  exergy_units_tenths{0LL};
+    uint64_t created_at_ms{0ULL};
+    uint64_t expires_at_ms{0ULL};
+    std::array<uint8_t, 32> signoff_commitment_blake3{};
+    bool     valid{false};
+    bool     confirmed{false};
+    bool     expired{false};
+    bool     forwarded_to_l5{false};
+    [[maybe_unused]] uint8_t pad_0_[4]{0U};
+    std::string intent_id{};
+    std::string context_uri{};
+    std::string type{};
+    std::string actor_did{};
+    std::string resource_type{};
+    std::string required_by{};
+    std::string plain_language_readback{};
+    std::string signoff_commitment_hex{};
+    // Honest scope marker: col-commonsd is OpenSSL-free; BLAKE3 local commitment binds
+    // (readback, actor_did) here while real RFC 8032 Ed25519 did:key verification stays in col-gatewayd.
+    std::string signoff_mode{"BLAKE3_LOCAL_COMMITMENT_GATEWAY_ED25519_DEFERRED"};
+    std::string validation_error{};
+};
+static_assert(alignof(CompiledSemanticIntent) == 8, "CompiledSemanticIntent must be 8-byte aligned.");
+
+class SemanticIntentCompiler {
+public:
+    static constexpr uint64_t kDefaultDraftTtlMs = 300'000ULL;
+    static constexpr int64_t  kExergyUjPerUnit   = 3'600'000'000'000LL; // 3.6 MJ = 1 Exergy Credit
+    static constexpr int64_t  kExergyUjPerTenth  =   360'000'000'000LL; // 0.1 Credit
+
+    static void AppendInt64(std::string& out, int64_t value) {
+        if (value == 0LL) {
+            out.push_back('0');
+            return;
+        }
+        uint64_t mag = 0ULL;
+        if (value < 0LL) {
+            out.push_back('-');
+            mag = static_cast<uint64_t>(-(value + 1LL)) + 1ULL;
+        } else {
+            mag = static_cast<uint64_t>(value);
+        }
+        char buf[32]{};
+        size_t pos = 0U;
+        while (mag > 0ULL) {
+            buf[pos++] = static_cast<char>('0' + (mag % 10ULL));
+            mag /= 10ULL;
+        }
+        while (pos > 0U) {
+            out.push_back(buf[--pos]);
+        }
+    }
+
+    [[nodiscard]] static std::string FormatReadBackSummary(
+        int64_t max_exergy_uj,
+        int64_t quantity_ml,
+        std::string_view resource_type) {
+        // Pure integer / and % formatting — zero floats, zero iomanip
+        const int64_t tenths = max_exergy_uj / kExergyUjPerTenth;
+        const int64_t whole_credits = tenths / 10LL;
+        const int64_t frac_credits  = tenths % 10LL;
+
+        std::string out = "Confirm transfer of ";
+        AppendInt64(out, whole_credits);
+        out.push_back('.');
+        AppendInt64(out, frac_credits);
+        out += " Credits for ";
+
+        if (quantity_ml >= 1000LL && (quantity_ml % 1000LL) == 0LL) {
+            AppendInt64(out, quantity_ml / 1000LL);
+            out.push_back('L');
+        } else if (quantity_ml >= 1000LL) {
+            AppendInt64(out, quantity_ml / 1000LL);
+            out.push_back('.');
+            const int64_t rem = quantity_ml % 1000LL;
+            if (rem < 100LL) {
+                out.push_back('0');
+            }
+            if (rem < 10LL) {
+                out.push_back('0');
+            }
+            AppendInt64(out, rem);
+            out.push_back('L');
+        } else {
+            AppendInt64(out, quantity_ml);
+            out += "mL";
+        }
+
+        out.push_back(' ');
+        if (resource_type == "PotableWater") {
+            out += "water";
+        } else if (resource_type == "FlourStock") {
+            out += "flour";
+        } else {
+            for (unsigned char ch : resource_type) {
+                out.push_back(static_cast<char>(std::tolower(ch)));
+            }
+        }
+        return out;
+    }
+
+    [[nodiscard]] CompiledSemanticIntent CompileDraft(
+        std::string_view intent_id,
+        std::string_view json_ld,
+        uint64_t now_ms,
+        uint64_t ttl_ms = kDefaultDraftTtlMs) {
+        CompiledSemanticIntent out{};
+        out.intent_id = std::string(intent_id);
+        out.created_at_ms = now_ms;
+        out.expires_at_ms = now_ms + ((ttl_ms > 0ULL) ? ttl_ms : kDefaultDraftTtlMs);
+
+        if (intent_id.empty() || json_ld.empty()) {
+            out.validation_error = "EMPTY_INPUT";
+            return out;
+        }
+        if (json_ld.find("\"@context\"") == std::string_view::npos ||
+            json_ld.find("https://w3id.org/collective/v1") == std::string_view::npos) {
+            out.validation_error = "MISSING_COLLECTIVE_V1_CONTEXT";
+            return out;
+        }
+        out.context_uri = "https://w3id.org/collective/v1";
+
+        std::string parsed_type{};
+        if (!ExtractJsonStringField(json_ld, "type", parsed_type) &&
+            !ExtractJsonStringField(json_ld, "@type", parsed_type)) {
+            out.validation_error = "MISSING_INTENT_TYPE";
+            return out;
+        }
+        if (parsed_type != "ResourceRequestIntent") {
+            out.validation_error = "UNSUPPORTED_INTENT_TYPE";
+            return out;
+        }
+        out.type = parsed_type;
+
+        if (!ExtractJsonStringField(json_ld, "actor", out.actor_did) ||
+            out.actor_did.rfind("did:", 0U) != 0U) {
+            out.validation_error = "INVALID_ACTOR_DID";
+            return out;
+        }
+        if (!ExtractJsonStringField(json_ld, "resourceType", out.resource_type) ||
+            out.resource_type.empty()) {
+            out.validation_error = "MISSING_RESOURCE_TYPE";
+            return out;
+        }
+        (void)ExtractJsonStringField(json_ld, "requiredBy", out.required_by);
+
+        if (!ExtractJsonStrictPositiveInt64(json_ld, "quantityMl", out.quantity_ml)) {
+            out.validation_error = "INVALID_OR_FLOAT_QUANTITY_ML";
+            return out;
+        }
+        if (!ExtractJsonStrictPositiveInt64(json_ld, "maxExergyUj", out.max_exergy_uj)) {
+            out.validation_error = "INVALID_OR_FLOAT_MAX_EXERGY_UJ";
+            return out;
+        }
+
+        out.exergy_units_tenths = out.max_exergy_uj / kExergyUjPerTenth;
+        out.plain_language_readback =
+            FormatReadBackSummary(out.max_exergy_uj, out.quantity_ml, out.resource_type);
+        out.valid = true;
+
+        drafts_[out.intent_id] = out;
+        return out;
+    }
+
+    [[nodiscard]] bool ConfirmAndSignDraft(
+        std::string_view intent_id,
+        std::string_view steward_did,
+        uint64_t now_ms) {
+        (void)ReapExpiredDrafts(now_ms);
+        const auto it = drafts_.find(std::string(intent_id));
+        if (it == drafts_.end()) {
+            return false;
+        }
+        CompiledSemanticIntent& draft = it->second;
+        if (!draft.valid || draft.expired || now_ms >= draft.expires_at_ms) {
+            return false;
+        }
+        if (steward_did.empty() || steward_did != draft.actor_did) {
+            return false;
+        }
+
+        static constexpr uint8_t SIGNOFF_TAG[24] = {
+            'C', 'O', 'L', '-', 'L', '6', '-', 'S', 'I', 'G', 'N', 'O',
+            'F', 'F', '-', 'B', '3', '-', 'V', '1', '.', '0', '\0', '\0'
+        };
+        crypto::Blake3 hasher;
+        hasher.Update(SIGNOFF_TAG, sizeof(SIGNOFF_TAG));
+        RicardianTreatyBundler::FeedLengthPrefixedField(hasher, draft.plain_language_readback);
+        RicardianTreatyBundler::FeedLengthPrefixedField(hasher, steward_did);
+        draft.signoff_commitment_blake3 = hasher.Final();
+        draft.signoff_commitment_hex = crypto::Blake3::DigestToHex(draft.signoff_commitment_blake3);
+        draft.confirmed = true;
+        draft.forwarded_to_l5 = true;
+
+        std::string l5_frame = "L6_CONFIRMED|";
+        l5_frame += draft.intent_id;
+        l5_frame.push_back('|');
+        l5_frame += draft.signoff_commitment_hex;
+        emitted_to_l5_.push_back(std::move(l5_frame));
+        return true;
+    }
+
+    size_t ReapExpiredDrafts(uint64_t now_ms) {
+        size_t reaped = 0U;
+        for (auto it = drafts_.begin(); it != drafts_.end();) {
+            if (!it->second.confirmed && now_ms >= it->second.expires_at_ms) {
+                expired_ids_.push_back(it->first);
+                it = drafts_.erase(it);
+                ++reaped;
+            } else {
+                ++it;
+            }
+        }
+        return reaped;
+    }
+
+    [[nodiscard]] const CompiledSemanticIntent* FindDraft(std::string_view intent_id) const {
+        const auto it = drafts_.find(std::string(intent_id));
+        return (it != drafts_.end()) ? &it->second : nullptr;
+    }
+
+    [[nodiscard]] size_t ActiveDraftCount() const noexcept { return drafts_.size(); }
+    [[nodiscard]] const std::vector<std::string>& EmittedL5Frames() const noexcept { return emitted_to_l5_; }
+    [[nodiscard]] const std::vector<std::string>& ExpiredDraftIds() const noexcept { return expired_ids_; }
+
+private:
+    static bool FindJsonKeyColonPos(std::string_view json, std::string_view key, size_t& out_val_start) noexcept {
+        std::string needle;
+        needle.reserve(key.size() + 2U);
+        needle.push_back('"');
+        needle.append(key);
+        needle.push_back('"');
+        size_t pos = json.find(needle);
+        while (pos != std::string_view::npos) {
+            size_t cursor = pos + needle.size();
+            while (cursor < json.size() && std::isspace(static_cast<unsigned char>(json[cursor]))) {
+                ++cursor;
+            }
+            if (cursor < json.size() && json[cursor] == ':') {
+                ++cursor;
+                while (cursor < json.size() && std::isspace(static_cast<unsigned char>(json[cursor]))) {
+                    ++cursor;
+                }
+                out_val_start = cursor;
+                return true;
+            }
+            pos = json.find(needle, pos + 1U);
+        }
+        return false;
+    }
+
+    static bool ExtractJsonStringField(
+        std::string_view json,
+        std::string_view key,
+        std::string& out_value) {
+        size_t pos = 0U;
+        if (!FindJsonKeyColonPos(json, key, pos)) {
+            return false;
+        }
+        if (pos >= json.size() || json[pos] != '"') {
+            return false;
+        }
+        ++pos;
+        const size_t end = json.find('"', pos);
+        if (end == std::string_view::npos) {
+            return false;
+        }
+        out_value.assign(json.substr(pos, end - pos));
+        return true;
+    }
+
+    static bool ExtractJsonStrictPositiveInt64(
+        std::string_view json,
+        std::string_view key,
+        int64_t& out_value) noexcept {
+        size_t pos = 0U;
+        if (!FindJsonKeyColonPos(json, key, pos)) {
+            return false;
+        }
+        if (pos >= json.size()) {
+            return false;
+        }
+        if (!std::isdigit(static_cast<unsigned char>(json[pos]))) {
+            return false;
+        }
+        uint64_t acc = 0ULL;
+        size_t cursor = pos;
+        while (cursor < json.size() && std::isdigit(static_cast<unsigned char>(json[cursor]))) {
+            const uint64_t d = static_cast<uint64_t>(json[cursor] - '0');
+            if (acc > (static_cast<uint64_t>(std::numeric_limits<int64_t>::max()) - d) / 10ULL) {
+                return false;
+            }
+            acc = acc * 10ULL + d;
+            ++cursor;
+        }
+        if (cursor < json.size()) {
+            const char tail = json[cursor];
+            if (tail == '.' || tail == 'e' || tail == 'E' || tail == '"') {
+                return false;
+            }
+            if (tail != ',' && tail != '}' && tail != ']' &&
+                !std::isspace(static_cast<unsigned char>(tail))) {
+                return false;
+            }
+        }
+        if (acc == 0ULL) {
+            return false;
+        }
+        out_value = static_cast<int64_t>(acc);
+        return true;
+    }
+
+    std::map<std::string, CompiledSemanticIntent> drafts_{};
+    std::vector<std::string> emitted_to_l5_{};
+    std::vector<std::string> expired_ids_{};
+};
+
+// ============================================================================
+// Sprint 31 — SS-EP6-003: Fixed-Point SI Mutual-Clearing Resource Matcher &
+// Sovereign Library Template Compiler
+// (Zero-float, order-independent canonical sorting, ContinuousDoubleAuction untouched)
+// ============================================================================
+
+struct alignas(8) MutualClearingDemand {
+    uint64_t demand_id{0ULL};
+    uint64_t resource_type_hash{0ULL};
+    uint64_t lease_nonce_hash{0ULL};
+    uint64_t expiry_hlc_ms{0ULL};
+    int64_t  exergy_uj{0LL};
+    int64_t  mass_mg{0LL};
+    uint32_t clearing_ratio_bp{5000U};
+    uint32_t min_taste_affinity_bp{0U};
+    uint8_t  quality_flags{0x02U};
+    uint8_t  detour_paused{0U};
+    [[maybe_unused]] uint8_t pad_0_[6]{0U};
+};
+static_assert(sizeof(MutualClearingDemand) == 64, "MutualClearingDemand must be 64 bytes.");
+static_assert(alignof(MutualClearingDemand) == 8, "MutualClearingDemand must align to 8 bytes.");
+
+struct alignas(8) MutualClearingOffer {
+    uint64_t offer_id{0ULL};
+    uint64_t resource_type_hash{0ULL};
+    uint64_t proof_blueprint_cid_hash{0ULL};
+    int64_t  exergy_uj{0LL};
+    int64_t  mass_mg{0LL};
+    int64_t  proof_exergy_per_mg_uj{0LL};
+    uint32_t proof_spoilage_rate_bp{0U};
+    uint32_t proof_observed_mtbf_sec{0U};
+    uint32_t clearing_ratio_bp{5000U};
+    uint8_t  proof_signed{0U};
+    uint8_t  quality_flags{0x02U};
+    [[maybe_unused]] uint8_t pad_0_[2]{0U};
+};
+static_assert(sizeof(MutualClearingOffer) == 64, "MutualClearingOffer must be 64 bytes.");
+static_assert(alignof(MutualClearingOffer) == 8, "MutualClearingOffer must align to 8 bytes.");
+
+struct alignas(8) MutualClearingExecution {
+    uint64_t clearing_id{0ULL};
+    uint64_t demand_id{0ULL};
+    uint64_t offer_id{0ULL};
+    int64_t  cleared_exergy_uj{0LL};
+    int64_t  cleared_mass_mg{0LL};
+    uint32_t clearing_ratio_bp{5000U};
+    [[maybe_unused]] uint32_t pad_0_{0U};
+};
+static_assert(sizeof(MutualClearingExecution) == 48, "MutualClearingExecution must be 48 bytes.");
+static_assert(alignof(MutualClearingExecution) == 8, "MutualClearingExecution must align to 8 bytes.");
+
+class FixedPointSiMutualClearingMatcher {
+public:
+    [[nodiscard]] static MutualClearingDemand MakeDemandFromAppetiteLease(
+        uint64_t demand_id,
+        uint64_t resource_type_hash,
+        int64_t max_exergy_uj,
+        const daemons::storaged::AnonymousAppetiteLeaseV50& lease,
+        uint64_t now_hlc_ms,
+        uint32_t clearing_ratio_bp = 5000U) noexcept {
+        MutualClearingDemand d{};
+        d.demand_id             = demand_id;
+        d.resource_type_hash    = resource_type_hash;
+        d.lease_nonce_hash      = lease.lease_nonce_hash;
+        d.expiry_hlc_ms         = lease.expiry_hlc_ms;
+        d.exergy_uj             = max_exergy_uj;
+        d.mass_mg               = static_cast<int64_t>(lease.requested_mass_mg);
+        d.clearing_ratio_bp     = (clearing_ratio_bp <= 10000U) ? clearing_ratio_bp : 10000U;
+        d.min_taste_affinity_bp = lease.taste_affinity_bp;
+        d.quality_flags         = lease.quality_flags;
+        d.detour_paused         = (lease.auto_throttled_by_detour != 0U ||
+                                   (lease.expiry_hlc_ms > 0ULL && now_hlc_ms >= lease.expiry_hlc_ms))
+                                      ? 1U
+                                      : 0U;
+        return d;
+    }
+
+    [[nodiscard]] static MutualClearingOffer MakeOfferFromThermodynamicProof(
+        uint64_t offer_id,
+        uint64_t resource_type_hash,
+        int64_t min_exergy_uj,
+        int64_t avail_mass_mg,
+        const daemons::storaged::ThermodynamicProofRecordV50& proof,
+        uint32_t clearing_ratio_bp = 5000U) noexcept {
+        MutualClearingOffer o{};
+        o.offer_id                 = offer_id;
+        o.resource_type_hash       = resource_type_hash;
+        o.proof_blueprint_cid_hash = proof.blueprint_cid_hash;
+        o.exergy_uj                = min_exergy_uj;
+        o.mass_mg                  = avail_mass_mg;
+        o.proof_exergy_per_mg_uj   = proof.exergy_per_mg_uj;
+        o.proof_spoilage_rate_bp   = proof.spoilage_rate_bp;
+        o.proof_observed_mtbf_sec  = proof.observed_mtbf_sec;
+        o.clearing_ratio_bp        = (clearing_ratio_bp <= 10000U) ? clearing_ratio_bp : 10000U;
+        o.proof_signed             = proof.signed_proof;
+        o.quality_flags            = 0x02U;
+        return o;
+    }
+
+    [[nodiscard]] std::vector<MutualClearingExecution> Match(
+        const std::vector<MutualClearingDemand>& raw_demands,
+        const std::vector<MutualClearingOffer>& raw_offers) {
+        std::vector<MutualClearingDemand> demands;
+        demands.reserve(raw_demands.size());
+        for (const auto& d : raw_demands) {
+            if (d.exergy_uj > 0LL && d.mass_mg > 0LL &&
+                d.quality_flags == 0x02U && d.detour_paused == 0U) {
+                demands.push_back(d);
+            }
+        }
+
+        std::vector<MutualClearingOffer> offers;
+        offers.reserve(raw_offers.size());
+        for (const auto& o : raw_offers) {
+            if (o.exergy_uj > 0LL && o.mass_mg > 0LL &&
+                o.proof_signed != 0U && o.quality_flags == 0x02U) {
+                offers.push_back(o);
+            }
+        }
+
+        // Canonical sort ensures bit-exact results regardless of caller offer/demand insertion order
+        std::sort(demands.begin(), demands.end(), [](const MutualClearingDemand& a, const MutualClearingDemand& b) {
+            if (a.resource_type_hash != b.resource_type_hash) {
+                return a.resource_type_hash < b.resource_type_hash;
+            }
+            if (a.exergy_uj != b.exergy_uj) {
+                return a.exergy_uj > b.exergy_uj;
+            }
+            if (a.mass_mg != b.mass_mg) {
+                return a.mass_mg > b.mass_mg;
+            }
+            return a.demand_id < b.demand_id;
+        });
+
+        // Rank offers by empirical ThermodynamicProofRecordV50 efficiency first
+        std::sort(offers.begin(), offers.end(), [](const MutualClearingOffer& a, const MutualClearingOffer& b) {
+            if (a.resource_type_hash != b.resource_type_hash) {
+                return a.resource_type_hash < b.resource_type_hash;
+            }
+            if (a.proof_exergy_per_mg_uj != b.proof_exergy_per_mg_uj) {
+                return a.proof_exergy_per_mg_uj < b.proof_exergy_per_mg_uj;
+            }
+            if (a.proof_spoilage_rate_bp != b.proof_spoilage_rate_bp) {
+                return a.proof_spoilage_rate_bp < b.proof_spoilage_rate_bp;
+            }
+            if (a.proof_observed_mtbf_sec != b.proof_observed_mtbf_sec) {
+                return a.proof_observed_mtbf_sec > b.proof_observed_mtbf_sec;
+            }
+            if (a.exergy_uj != b.exergy_uj) {
+                return a.exergy_uj < b.exergy_uj;
+            }
+            return a.offer_id < b.offer_id;
+        });
+
+        std::vector<MutualClearingExecution> executions;
+        for (auto& d : demands) {
+            if (d.mass_mg <= 0LL) {
+                continue;
+            }
+            for (auto& o : offers) {
+                if (o.mass_mg <= 0LL ||
+                    o.resource_type_hash != d.resource_type_hash ||
+                    d.exergy_uj < o.exergy_uj) {
+                    continue;
+                }
+                const uint32_t d_ratio = (d.clearing_ratio_bp <= 10000U) ? d.clearing_ratio_bp : 10000U;
+                const uint32_t o_ratio = (o.clearing_ratio_bp <= 10000U) ? o.clearing_ratio_bp : 10000U;
+                const uint32_t eff_ratio = (d_ratio + o_ratio) / 2U;
+
+                const __int128 spread = static_cast<__int128>(d.exergy_uj) - static_cast<__int128>(o.exergy_uj);
+                const int64_t cleared_uj =
+                    o.exergy_uj + static_cast<int64_t>((spread * static_cast<__int128>(eff_ratio)) / 10000);
+                const int64_t cleared_mass = std::min(d.mass_mg, o.mass_mg);
+
+                ++next_clearing_id_;
+                executions.push_back(MutualClearingExecution{
+                    next_clearing_id_,
+                    d.demand_id,
+                    o.offer_id,
+                    cleared_uj,
+                    cleared_mass,
+                    eff_ratio,
+                    0U
+                });
+                d.mass_mg -= cleared_mass;
+                o.mass_mg -= cleared_mass;
+                ++total_clearings_;
+                if (d.mass_mg <= 0LL) {
+                    break;
+                }
+            }
+        }
+        return executions;
+    }
+
+    [[nodiscard]] uint64_t TotalClearings() const noexcept { return total_clearings_; }
+
+private:
+    uint64_t next_clearing_id_{0ULL};
+    uint64_t total_clearings_{0ULL};
+};
+
+struct alignas(8) CompiledSovereignTemplate {
+    int64_t  physics_energy_floor_uj{0LL};
+    int64_t  physics_mass_mg{0LL};
+    int64_t  proof_exergy_per_mg_uj{0LL};
+    uint32_t proof_spoilage_rate_bp{0U};
+    uint32_t proof_observed_mtbf_sec{0U};
+    std::array<uint8_t, 32> template_cid_blake3{};
+    bool     valid{false};
+    [[maybe_unused]] uint8_t pad_0_[7]{0U};
+    std::string template_id{};
+    std::string ontological_graph_uri{};
+    std::string orchestration_bpmn_ref{};
+    std::string template_cid_hex{};
+    std::string validation_error{};
+};
+static_assert(alignof(CompiledSovereignTemplate) == 8, "CompiledSovereignTemplate must be 8-byte aligned.");
+
+class SovereignLibraryTemplateCompiler {
+public:
+    [[nodiscard]] static CompiledSovereignTemplate CompileFromThreeLibraries(
+        std::string_view template_id,
+        std::string_view ontological_graph_uri,
+        std::string_view orchestration_bpmn_ref,
+        int64_t physics_energy_floor_uj,
+        int64_t physics_mass_mg,
+        const daemons::storaged::ThermodynamicProofRecordV50& proof) {
+        CompiledSovereignTemplate out{};
+        out.template_id             = std::string(template_id);
+        out.ontological_graph_uri   = std::string(ontological_graph_uri);
+        out.orchestration_bpmn_ref  = std::string(orchestration_bpmn_ref);
+        out.physics_energy_floor_uj = physics_energy_floor_uj;
+        out.physics_mass_mg         = physics_mass_mg;
+        out.proof_exergy_per_mg_uj  = proof.exergy_per_mg_uj;
+        out.proof_spoilage_rate_bp  = proof.spoilage_rate_bp;
+        out.proof_observed_mtbf_sec = proof.observed_mtbf_sec;
+
+        if (template_id.empty() || ontological_graph_uri.empty() || orchestration_bpmn_ref.empty()) {
+            out.validation_error = "MISSING_LIBRARY_REFERENCE";
+            return out;
+        }
+        if (ontological_graph_uri.find("https://w3id.org/collective/") == std::string_view::npos) {
+            out.validation_error = "UNRECOGNIZED_ONTOLOGY_NAMESPACE";
+            return out;
+        }
+        if (physics_energy_floor_uj <= 0LL || physics_mass_mg <= 0LL) {
+            out.validation_error = "NON_POSITIVE_PHYSICS_BASELINE";
+            return out;
+        }
+        if (proof.signed_proof == 0U || proof.batch_count == 0U) {
+            out.validation_error = "UNSIGNED_THERMODYNAMIC_PROOF";
+            return out;
+        }
+
+        static constexpr uint8_t TAG[24] = {
+            'C', 'O', 'L', '-', 'S', 'O', 'V', '-', 'L', 'I', 'B', '-',
+            'T', 'M', 'P', 'L', '-', 'V', '1', '.', '0', '\0', '\0', '\0'
+        };
+        crypto::Blake3 hasher;
+        hasher.Update(TAG, sizeof(TAG));
+        RicardianTreatyBundler::FeedLengthPrefixedField(hasher, template_id);
+        RicardianTreatyBundler::FeedLengthPrefixedField(hasher, ontological_graph_uri);
+        RicardianTreatyBundler::FeedLengthPrefixedField(hasher, orchestration_bpmn_ref);
+        const uint8_t phys_le[16] = {
+            static_cast<uint8_t>((static_cast<uint64_t>(physics_energy_floor_uj) >> 0U)  & 0xFFU),
+            static_cast<uint8_t>((static_cast<uint64_t>(physics_energy_floor_uj) >> 8U)  & 0xFFU),
+            static_cast<uint8_t>((static_cast<uint64_t>(physics_energy_floor_uj) >> 16U) & 0xFFU),
+            static_cast<uint8_t>((static_cast<uint64_t>(physics_energy_floor_uj) >> 24U) & 0xFFU),
+            static_cast<uint8_t>((static_cast<uint64_t>(physics_energy_floor_uj) >> 32U) & 0xFFU),
+            static_cast<uint8_t>((static_cast<uint64_t>(physics_energy_floor_uj) >> 40U) & 0xFFU),
+            static_cast<uint8_t>((static_cast<uint64_t>(physics_energy_floor_uj) >> 48U) & 0xFFU),
+            static_cast<uint8_t>((static_cast<uint64_t>(physics_energy_floor_uj) >> 56U) & 0xFFU),
+            static_cast<uint8_t>((static_cast<uint64_t>(physics_mass_mg) >> 0U)  & 0xFFU),
+            static_cast<uint8_t>((static_cast<uint64_t>(physics_mass_mg) >> 8U)  & 0xFFU),
+            static_cast<uint8_t>((static_cast<uint64_t>(physics_mass_mg) >> 16U) & 0xFFU),
+            static_cast<uint8_t>((static_cast<uint64_t>(physics_mass_mg) >> 24U) & 0xFFU),
+            static_cast<uint8_t>((static_cast<uint64_t>(physics_mass_mg) >> 32U) & 0xFFU),
+            static_cast<uint8_t>((static_cast<uint64_t>(physics_mass_mg) >> 40U) & 0xFFU),
+            static_cast<uint8_t>((static_cast<uint64_t>(physics_mass_mg) >> 48U) & 0xFFU),
+            static_cast<uint8_t>((static_cast<uint64_t>(physics_mass_mg) >> 56U) & 0xFFU)
+        };
+        hasher.Update(phys_le, sizeof(phys_le));
+        out.template_cid_blake3 = hasher.Final();
+        out.template_cid_hex    = crypto::Blake3::DigestToHex(out.template_cid_blake3);
+        out.valid = true;
+        return out;
     }
 };
 

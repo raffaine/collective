@@ -503,11 +503,12 @@ inline constexpr uint32_t kColdSeekThresholdMk     = 268'150u; // -5.0 C in mill
 inline constexpr uint32_t kDefaultThermalHeaterMk  = 318'150u; // +45.0 C rocket mass heater / thermal hearth core
 
 namespace AffordanceCategoryMask {
-    inline constexpr uint16_t NONE           = 0u;
-    inline constexpr uint16_t THERMAL_WARMTH = 1u << 0;
-    inline constexpr uint16_t HAULING_WORK   = 1u << 1;
-    inline constexpr uint16_t RESTORATIVE    = 1u << 2;
-    inline constexpr uint16_t AGRARIAN       = 1u << 3;
+    inline constexpr uint16_t NONE              = 0u;
+    inline constexpr uint16_t THERMAL_WARMTH    = 1u << 0;
+    inline constexpr uint16_t HAULING_WORK      = 1u << 1;
+    inline constexpr uint16_t RESTORATIVE       = 1u << 2;
+    inline constexpr uint16_t AGRARIAN          = 1u << 3;
+    inline constexpr uint16_t FABRICATION_BENCH = 1u << 4;
 }
 
 #pragma pack(push, 8)
@@ -777,6 +778,42 @@ struct alignas(8) AffordanceSpatialHashGrid {
                 static_cast<uint64_t>(dz * dz);
             if (!found || dist_sq < best_dist_sq ||
                 (dist_sq == best_dist_sq && cand.warmth_emission_mk > out_best.warmth_emission_mk)) {
+                found        = true;
+                best_dist_sq = dist_sq;
+                out_best     = cand;
+            }
+        }
+        if (found && out_dist_sq_mm2 != nullptr) {
+            *out_dist_sq_mm2 = best_dist_sq;
+        }
+        return found;
+    }
+
+    [[nodiscard]] constexpr bool FindNearestByCategoryMask(
+        int32_t               agent_x_mm,
+        int32_t               agent_y_mm,
+        int32_t               agent_z_mm,
+        uint16_t              required_category_mask,
+        AffordanceDescriptor& out_best,
+        uint64_t*             out_dist_sq_mm2 = nullptr
+    ) const noexcept {
+        bool     found        = false;
+        uint64_t best_dist_sq = std::numeric_limits<uint64_t>::max();
+        for (uint32_t i = 0u; i < entry_count_ && i < kMaxEntries; ++i) {
+            const AffordanceDescriptor& cand = entries_[i];
+            if (cand.occupied == 0u ||
+                required_category_mask == 0u ||
+                (cand.category_mask & required_category_mask) != required_category_mask) {
+                continue;
+            }
+            const int64_t dx = static_cast<int64_t>(cand.transform.x_mm) - static_cast<int64_t>(agent_x_mm);
+            const int64_t dy = static_cast<int64_t>(cand.transform.y_mm) - static_cast<int64_t>(agent_y_mm);
+            const int64_t dz = static_cast<int64_t>(cand.transform.z_mm) - static_cast<int64_t>(agent_z_mm);
+            const uint64_t dist_sq =
+                static_cast<uint64_t>(dx * dx) +
+                static_cast<uint64_t>(dy * dy) +
+                static_cast<uint64_t>(dz * dz);
+            if (!found || dist_sq < best_dist_sq) {
                 found        = true;
                 best_dist_sq = dist_sq;
                 out_best     = cand;

@@ -1554,6 +1554,386 @@ private:
     [[maybe_unused]] uint8_t pad_tail_[5]{0U};
 };
 
+// ============================================================================
+// Sprint 31 (SS-EP5-004 / SS-EP5-005 / SS-EP5-006):
+// Bioregional Path-Vector Protocol (BPVP / FRRP), R0->R4 Request Cascade,
+// Constitutional Sovereignty Firewall, Autonomous Transit Veto (No-Transit),
+// and Capped Reputational Anti-Oligopoly Verification (Zero-Float)
+// ============================================================================
+
+enum class BpvpTrustRing : uint8_t {
+    R0 = 0U,
+    R1 = 1U,
+    R2 = 2U,
+    R3 = 3U,
+    R4 = 4U,
+    R5 = 5U,
+    R6 = 6U
+};
+
+inline constexpr uint32_t kBpvpMaxPathHops     = 8U;
+inline constexpr uint32_t kBpvpMinEfficiencyBp = 6000U; // 0.60 minimum route efficiency
+inline constexpr uint8_t  kBpvpMaxTtlHops      = 8U;
+inline constexpr uint32_t kBpvpStandingCapBp   = 10000U;
+inline constexpr uint32_t kBpvpMaxVotingDisparityBp = 40000U; // <= 4x ceiling
+
+enum class BpvpRouteStatus : uint8_t {
+    ACCEPTED                 = 0U,
+    REJECTED_LOOP_DETECTED   = 1U,
+    REJECTED_LOW_EFFICIENCY  = 2U,
+    REJECTED_NO_TRANSIT_VETO = 3U,
+    REJECTED_TTL_EXPIRED     = 4U,
+    REJECTED_INVALID_INPUT   = 5U
+};
+
+struct alignas(8) BpvpPathHop {
+    uint64_t node_id_hash{0ULL};         // @0..7
+    int64_t  transport_exergy_uj{0LL};   // @8..15
+    uint16_t loss_lambda_bp{0U};         // @16..17 (0..10000 bp)
+    BpvpTrustRing trust_ring{BpvpTrustRing::R0}; // @18
+    uint8_t  transit_vetoed{0U};         // @19
+    [[maybe_unused]] uint8_t pad_0_[4]{0U}; // @20..23 -> exact 24B
+};
+static_assert(sizeof(BpvpPathHop) == 24, "BpvpPathHop must be 24 bytes.");
+static_assert(alignof(BpvpPathHop) == 8, "BpvpPathHop must align to 8 bytes.");
+static_assert(std::is_standard_layout_v<BpvpPathHop>, "BpvpPathHop must be standard layout.");
+static_assert(std::is_trivially_copyable_v<BpvpPathHop>, "BpvpPathHop must be trivially copyable.");
+
+struct alignas(8) BpvpCapabilityAdvertisement {
+    uint64_t adv_id{0ULL};                             // @0..7
+    uint64_t origin_node_hash{0ULL};                   // @8..15
+    uint64_t resource_type_hash{0ULL};                 // @16..23
+    int64_t  offered_exergy_uj{0LL};                   // @24..31 (E_0)
+    int64_t  quantity_avail_si{0LL};                   // @32..39 (Q_avail)
+    uint64_t time_window_start_ms{0ULL};               // @40..47
+    uint64_t time_window_end_ms{0ULL};                 // @48..55
+    uint64_t signature_tag{0ULL};                      // @56..63
+    std::array<BpvpPathHop, kBpvpMaxPathHops> path_vector{}; // @64..255 (8 * 24 = 192B)
+    int64_t  delivered_effective_exergy_uj{0LL};       // @256..263 (E_eff)
+    uint32_t route_efficiency_bp{0U};                  // @264..267 (eta_route in bp)
+    uint16_t unit_code_id{0U};                         // @268..269
+    uint8_t  path_len{0U};                             // @270 (<= 8)
+    uint8_t  hop_ttl{kBpvpMaxTtlHops};                 // @271
+};
+static_assert(sizeof(BpvpCapabilityAdvertisement) == 272, "BpvpCapabilityAdvertisement must be 272 bytes.");
+static_assert(alignof(BpvpCapabilityAdvertisement) == 8, "BpvpCapabilityAdvertisement must align to 8 bytes.");
+static_assert(std::is_standard_layout_v<BpvpCapabilityAdvertisement>,
+              "BpvpCapabilityAdvertisement must be standard layout.");
+static_assert(std::is_trivially_copyable_v<BpvpCapabilityAdvertisement>,
+              "BpvpCapabilityAdvertisement must be trivially copyable.");
+
+struct alignas(8) BpvpRouteEvaluation {
+    int64_t  initial_exergy_uj{0LL};             // @0..7
+    int64_t  delivered_effective_exergy_uj{0LL}; // @8..15
+    uint32_t route_efficiency_bp{0U};            // @16..19
+    BpvpRouteStatus status{BpvpRouteStatus::ACCEPTED}; // @20
+    uint8_t  loops_checked_hops{0U};             // @21
+    [[maybe_unused]] uint8_t pad_0_[2]{0U};      // @22..23
+    uint64_t rejecting_node_hash{0ULL};          // @24..31 -> exact 32B
+};
+static_assert(sizeof(BpvpRouteEvaluation) == 32, "BpvpRouteEvaluation must be 32 bytes.");
+static_assert(alignof(BpvpRouteEvaluation) == 8, "BpvpRouteEvaluation must align to 8 bytes.");
+static_assert(std::is_standard_layout_v<BpvpRouteEvaluation>, "BpvpRouteEvaluation must be standard layout.");
+static_assert(std::is_trivially_copyable_v<BpvpRouteEvaluation>, "BpvpRouteEvaluation must be trivially copyable.");
+
+[[nodiscard]] constexpr bool HasBpvpLoop(
+    uint64_t recipient_node_hash,
+    const BpvpCapabilityAdvertisement& adv,
+    uint8_t* out_hops_scanned = nullptr) noexcept {
+    const uint8_t active_hops =
+        (adv.path_len <= kBpvpMaxPathHops) ? adv.path_len : static_cast<uint8_t>(kBpvpMaxPathHops);
+    for (uint8_t i = 0U; i < active_hops; ++i) {
+        if (out_hops_scanned != nullptr) {
+            *out_hops_scanned = static_cast<uint8_t>(i + 1U);
+        }
+        if (adv.path_vector[i].node_id_hash == recipient_node_hash) {
+            return true;
+        }
+    }
+    return false;
+}
+
+[[nodiscard]] constexpr BpvpRouteEvaluation EvaluateBpvpAdvertisementPure(
+    uint64_t recipient_node_hash,
+    const BpvpCapabilityAdvertisement& adv) noexcept {
+    BpvpRouteEvaluation eval{};
+    eval.initial_exergy_uj = adv.offered_exergy_uj;
+
+    if (adv.offered_exergy_uj <= 0LL || adv.path_len > kBpvpMaxPathHops) {
+        eval.status = BpvpRouteStatus::REJECTED_INVALID_INPUT;
+        return eval;
+    }
+    if (adv.hop_ttl == 0U) {
+        eval.status = BpvpRouteStatus::REJECTED_TTL_EXPIRED;
+        return eval;
+    }
+
+    // 1. O(D) LoopCheck(w, P)
+    if (HasBpvpLoop(recipient_node_hash, adv, &eval.loops_checked_hops)) {
+        eval.status = BpvpRouteStatus::REJECTED_LOOP_DETECTED;
+        eval.rejecting_node_hash = recipient_node_hash;
+        return eval;
+    }
+
+    // 2. Transit Veto check on embedded hops
+    for (uint8_t i = 0U; i < adv.path_len; ++i) {
+        if (adv.path_vector[i].transit_vetoed != 0U) {
+            eval.status = BpvpRouteStatus::REJECTED_NO_TRANSIT_VETO;
+            eval.rejecting_node_hash = adv.path_vector[i].node_id_hash;
+            return eval;
+        }
+    }
+
+    // 3. E_eff(P) = E_0 * prod(10000 - lambda_k) / 10000 - sum(E_transport(e_k))
+    __int128 attenuated = static_cast<__int128>(adv.offered_exergy_uj);
+    __int128 transport_sum = 0;
+    for (uint8_t i = 0U; i < adv.path_len; ++i) {
+        const uint16_t raw_lambda = adv.path_vector[i].loss_lambda_bp;
+        const int64_t clamped_lambda = (raw_lambda <= 10000U) ? static_cast<int64_t>(raw_lambda) : 10000LL;
+        attenuated = (attenuated * static_cast<__int128>(10000LL - clamped_lambda)) / 10000;
+        if (adv.path_vector[i].transport_exergy_uj > 0LL) {
+            transport_sum += static_cast<__int128>(adv.path_vector[i].transport_exergy_uj);
+        }
+    }
+
+    const __int128 eff_128 = attenuated - transport_sum;
+    if (eff_128 <= 0) {
+        eval.delivered_effective_exergy_uj = 0LL;
+        eval.route_efficiency_bp = 0U;
+        eval.status = BpvpRouteStatus::REJECTED_LOW_EFFICIENCY;
+        return eval;
+    }
+
+    eval.delivered_effective_exergy_uj = static_cast<int64_t>(eff_128);
+    const __int128 eta_128 =
+        (eff_128 * static_cast<__int128>(10000)) / static_cast<__int128>(adv.offered_exergy_uj);
+    eval.route_efficiency_bp =
+        (eta_128 <= 0) ? 0U : ((eta_128 > 10000) ? 10000U : static_cast<uint32_t>(eta_128));
+
+    if (eval.route_efficiency_bp < kBpvpMinEfficiencyBp) {
+        eval.status = BpvpRouteStatus::REJECTED_LOW_EFFICIENCY;
+        return eval;
+    }
+
+    eval.status = BpvpRouteStatus::ACCEPTED;
+    return eval;
+}
+
+struct alignas(8) RingReserveState {
+    uint64_t node_id_hash{0ULL};
+    int64_t  local_reserve_si{0LL};
+    int64_t  baseline_floor_si{0LL};   // B_baseline
+    int64_t  ecological_floor_si{0LL}; // F_eco
+    BpvpTrustRing ring{BpvpTrustRing::R0};
+    uint8_t  transit_vetoed{0U};
+    [[maybe_unused]] uint8_t pad_0_[6]{0U};
+};
+static_assert(sizeof(RingReserveState) == 40, "RingReserveState must be 40 bytes.");
+static_assert(alignof(RingReserveState) == 8, "RingReserveState must align to 8 bytes.");
+
+struct alignas(8) CascadeAllocationResult {
+    int64_t requested_si{0LL};
+    int64_t fulfilled_total_si{0LL};
+    int64_t unmet_si{0LL};
+    std::array<int64_t, 7> fulfilled_by_ring_si{}; // R0..R6 (R5 & R6 remain strictly 0)
+    std::array<uint8_t, 7> ring_consulted{};
+    bool highest_ring_r4_capped{true};
+};
+static_assert(alignof(CascadeAllocationResult) == 8, "CascadeAllocationResult must align to 8 bytes.");
+
+struct alignas(8) ConstitutionalFirewallDecision {
+    int64_t  requested_export_si{0LL};
+    int64_t  reserve_before_si{0LL};
+    int64_t  reserve_after_si{0LL};
+    int64_t  protected_floor_si{0LL};
+    BpvpTrustRing requester_ring{BpvpTrustRing::R3};
+    bool     approved{false};
+    bool     blocked_by_baseline_floor{false};
+    bool     blocked_by_ecological_floor{false};
+    bool     blocked_by_no_transit_veto{false};
+    bool     blocked_by_external_ring_cap{false};
+    [[maybe_unused]] uint8_t pad_0_[2]{0U};
+};
+static_assert(sizeof(ConstitutionalFirewallDecision) == 40, "ConstitutionalFirewallDecision must be 40 bytes.");
+static_assert(alignof(ConstitutionalFirewallDecision) == 8, "ConstitutionalFirewallDecision must align to 8 bytes.");
+
+struct alignas(8) AntiOligopolyBoundResult {
+    uint32_t raw_founder_reputation_bp{0U};
+    uint32_t raw_novice_reputation_bp{0U};
+    uint32_t founder_capped_reputation_bp{0U};
+    uint32_t novice_capped_reputation_bp{0U};
+    uint32_t founder_weight_bp{10000U};
+    uint32_t novice_weight_bp{10000U};
+    uint32_t disparity_ratio_bp{10000U}; // founder / novice * 10000 bp (20000 = 2.00x)
+    bool     within_two_x_unified_cap{true};
+    bool     within_four_x_bound{true};
+    [[maybe_unused]] uint8_t pad_0_[2]{0U};
+};
+static_assert(sizeof(AntiOligopolyBoundResult) == 32, "AntiOligopolyBoundResult must be 32 bytes.");
+static_assert(alignof(AntiOligopolyBoundResult) == 8, "AntiOligopolyBoundResult must align to 8 bytes.");
+
+[[nodiscard]] constexpr uint32_t ComputeCappedCivicVotingWeightBp(uint32_t raw_reputation_bp) noexcept {
+    const uint32_t capped = (raw_reputation_bp > kBpvpStandingCapBp) ? kBpvpStandingCapBp : raw_reputation_bp;
+    return 10000U + capped;
+}
+
+[[nodiscard]] constexpr AntiOligopolyBoundResult VerifyAntiOligopolyVotingBoundBp(
+    uint32_t raw_founder_reputation_bp,
+    uint32_t raw_novice_reputation_bp) noexcept {
+    AntiOligopolyBoundResult res{};
+    res.raw_founder_reputation_bp = raw_founder_reputation_bp;
+    res.raw_novice_reputation_bp  = raw_novice_reputation_bp;
+    res.founder_capped_reputation_bp =
+        (raw_founder_reputation_bp > kBpvpStandingCapBp) ? kBpvpStandingCapBp : raw_founder_reputation_bp;
+    res.novice_capped_reputation_bp =
+        (raw_novice_reputation_bp > kBpvpStandingCapBp) ? kBpvpStandingCapBp : raw_novice_reputation_bp;
+    res.founder_weight_bp = ComputeCappedCivicVotingWeightBp(raw_founder_reputation_bp);
+    res.novice_weight_bp  = ComputeCappedCivicVotingWeightBp(raw_novice_reputation_bp);
+    res.disparity_ratio_bp = static_cast<uint32_t>(
+        (static_cast<uint64_t>(res.founder_weight_bp) * 10000ULL) /
+        static_cast<uint64_t>(res.novice_weight_bp));
+    res.within_two_x_unified_cap = (res.disparity_ratio_bp <= 20000U);
+    res.within_four_x_bound      = (res.disparity_ratio_bp <= kBpvpMaxVotingDisparityBp);
+    return res;
+}
+
+class BpvpSovereigntyRouter {
+public:
+    void SetNoTransitVeto(uint64_t node_or_glade_hash, bool vetoed) {
+        if (vetoed) {
+            no_transit_vetoes_[node_or_glade_hash] = true;
+        } else {
+            no_transit_vetoes_.erase(node_or_glade_hash);
+        }
+    }
+
+    [[nodiscard]] bool HasNoTransitVeto(uint64_t node_or_glade_hash) const {
+        const auto it = no_transit_vetoes_.find(node_or_glade_hash);
+        return (it != no_transit_vetoes_.end()) && it->second;
+    }
+
+    [[nodiscard]] BpvpRouteEvaluation EvaluateAdvertisement(
+        uint64_t recipient_node_hash,
+        const BpvpCapabilityAdvertisement& adv) const {
+        BpvpRouteEvaluation eval = EvaluateBpvpAdvertisementPure(recipient_node_hash, adv);
+        if (eval.status != BpvpRouteStatus::ACCEPTED) {
+            return eval;
+        }
+        // Check router-level Autonomous Transit Veto across origin and every hop in P
+        if (HasNoTransitVeto(adv.origin_node_hash)) {
+            eval.status = BpvpRouteStatus::REJECTED_NO_TRANSIT_VETO;
+            eval.rejecting_node_hash = adv.origin_node_hash;
+            eval.delivered_effective_exergy_uj = 0LL;
+            eval.route_efficiency_bp = 0U;
+            return eval;
+        }
+        for (uint8_t i = 0U; i < adv.path_len; ++i) {
+            if (HasNoTransitVeto(adv.path_vector[i].node_id_hash)) {
+                eval.status = BpvpRouteStatus::REJECTED_NO_TRANSIT_VETO;
+                eval.rejecting_node_hash = adv.path_vector[i].node_id_hash;
+                eval.delivered_effective_exergy_uj = 0LL;
+                eval.route_efficiency_bp = 0U;
+                return eval;
+            }
+        }
+        return eval;
+    }
+
+    [[nodiscard]] ConstitutionalFirewallDecision EvaluateConstitutionalExportRequest(
+        RingReserveState& local_state,
+        BpvpTrustRing requester_ring,
+        int64_t requested_export_si,
+        const BpvpCapabilityAdvertisement* opt_route = nullptr) const {
+        ConstitutionalFirewallDecision decision{};
+        decision.requested_export_si = requested_export_si;
+        decision.requester_ring      = requester_ring;
+        decision.reserve_before_si   = local_state.local_reserve_si;
+        decision.reserve_after_si    = local_state.local_reserve_si;
+        decision.protected_floor_si  =
+            std::max(local_state.baseline_floor_si, local_state.ecological_floor_si);
+
+        if (requested_export_si <= 0LL) {
+            return decision;
+        }
+
+        // Autonomous Transit Veto cannot be bypassed by ring or demand priority
+        if (local_state.transit_vetoed != 0U || HasNoTransitVeto(local_state.node_id_hash)) {
+            decision.blocked_by_no_transit_veto = true;
+            return decision;
+        }
+        if (opt_route != nullptr) {
+            for (uint8_t i = 0U; i < opt_route->path_len && i < kBpvpMaxPathHops; ++i) {
+                if (opt_route->path_vector[i].transit_vetoed != 0U ||
+                    HasNoTransitVeto(opt_route->path_vector[i].node_id_hash)) {
+                    decision.blocked_by_no_transit_veto = true;
+                    return decision;
+                }
+            }
+        }
+
+        // Constitutional Sovereignty Firewall: external requests (ring >= R2) must not push below B_baseline or F_eco
+        const bool is_external = static_cast<uint8_t>(requester_ring) >= static_cast<uint8_t>(BpvpTrustRing::R2);
+        const int64_t projected = local_state.local_reserve_si - requested_export_si;
+        if (is_external) {
+            if (projected < local_state.baseline_floor_si) {
+                decision.blocked_by_baseline_floor = true;
+            }
+            if (projected < local_state.ecological_floor_si) {
+                decision.blocked_by_ecological_floor = true;
+            }
+            if (decision.blocked_by_baseline_floor || decision.blocked_by_ecological_floor) {
+                decision.approved = false;
+                decision.reserve_after_si = local_state.local_reserve_si; // 100% preserved
+                return decision;
+            }
+        } else if (projected < 0LL) {
+            decision.blocked_by_baseline_floor = true;
+            return decision;
+        }
+
+        local_state.local_reserve_si = projected;
+        decision.reserve_after_si = projected;
+        decision.approved = true;
+        return decision;
+    }
+
+    [[nodiscard]] CascadeAllocationResult CascadeRequestR0ToR4(
+        int64_t requested_si,
+        std::array<RingReserveState, 7>& ring_states) const {
+        CascadeAllocationResult out{};
+        out.requested_si = requested_si;
+        out.highest_ring_r4_capped = true;
+        if (requested_si <= 0LL) {
+            out.unmet_si = 0LL;
+            return out;
+        }
+
+        int64_t remaining = requested_si;
+        // Progressive concentric cascade strictly R0 -> R1 -> R2 -> R3 -> R4; R5 & R6 never sourced
+        for (size_t r = 0U; r <= static_cast<size_t>(BpvpTrustRing::R4) && remaining > 0LL; ++r) {
+            RingReserveState& st = ring_states[r];
+            if (st.transit_vetoed != 0U || HasNoTransitVeto(st.node_id_hash)) {
+                continue;
+            }
+            out.ring_consulted[r] = 1U;
+            const int64_t floor_si = std::max(st.baseline_floor_si, st.ecological_floor_si);
+            const int64_t exportable = (st.local_reserve_si > floor_si) ? (st.local_reserve_si - floor_si) : 0LL;
+            const int64_t take = std::min(remaining, exportable);
+            if (take > 0LL) {
+                st.local_reserve_si -= take;
+                out.fulfilled_by_ring_si[r] = take;
+                out.fulfilled_total_si += take;
+                remaining -= take;
+            }
+        }
+        out.unmet_si = remaining;
+        return out;
+    }
+
+private:
+    std::map<uint64_t, bool> no_transit_vetoes_{};
+};
+
 } // namespace collective::l5
 
 namespace collective::layer5 {

@@ -85,9 +85,10 @@ static_assert(sizeof(AutonomyStateComponent) == 48, "AutonomyStateComponent must
 #pragma pack(push, 8)
 
 enum class IntentionKind : uint8_t {
-    NONE            = 0,
-    PLAYER_ADVISORY = 1,
-    PERSONAL_WHIM   = 2
+    NONE               = 0,
+    PLAYER_ADVISORY    = 1,
+    PERSONAL_WHIM      = 2,
+    STRANGE_MOOD_CRAFT = 3
 };
 
 inline void CopyAsciiBounded(char* dst, size_t cap, std::string_view src) noexcept {

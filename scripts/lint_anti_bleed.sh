@@ -126,6 +126,14 @@ if ! grep -q "sizeof(SagaWalEntry) == 64" "${REPO_ROOT}/src/daemons/col-execd/ex
     echo "ERROR: SagaWalEntry must assert sizeof == 64 in execd_self_host.hpp!" >&2
     FAIL=1
 fi
+if ! grep -q "sizeof(BpvpCapabilityAdvertisement) == 272" "${REPO_ROOT}/src/daemons/col-kmsd/kms_assimilation.hpp"; then
+    echo "ERROR: BpvpCapabilityAdvertisement must assert sizeof == 272 in kms_assimilation.hpp!" >&2
+    FAIL=1
+fi
+if ! grep -q "sizeof(MutualClearingExecution) == 48" "${REPO_ROOT}/src/daemons/col-commonsd/commons_engine.hpp"; then
+    echo "ERROR: MutualClearingExecution must assert sizeof == 48 in commons_engine.hpp!" >&2
+    FAIL=1
+fi
 if ! grep -q "sizeof(WorkshopDurableToolTwinV50) == 128" "${REPO_ROOT}/src/daemons/col-storaged/storaged_engine.hpp"; then
     echo "ERROR: WorkshopDurableToolTwinV50 must preserve sizeof == 128 in storaged_engine.hpp!" >&2
     FAIL=1

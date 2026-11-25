@@ -119,6 +119,11 @@ class TestAntiBleedContainment(unittest.TestCase):
         self.assertIn("static_assert(sizeof(ProofOfStewardshipRetrofitRecordV50) == 136", self.storaged_text)
         self.assertIn("static_assert(sizeof(PotwMintRequestV50) == 64", self.storaged_text)
         self.assertIn("static_assert(sizeof(SagaWalEntry) == 64", self.execd_text)
+        self.assertIn("static_assert(sizeof(BpvpPathHop) == 24", self.kms_text)
+        self.assertIn("static_assert(sizeof(BpvpCapabilityAdvertisement) == 272", self.kms_text)
+        self.assertIn("static_assert(sizeof(MutualClearingDemand) == 64", self.commons_text)
+        self.assertIn("static_assert(sizeof(MutualClearingOffer) == 64", self.commons_text)
+        self.assertIn("static_assert(sizeof(MutualClearingExecution) == 48", self.commons_text)
         self.assertIn("SCAVENGED_L7_BLIND_HARDBLOCK", self.uhai_text)
         uds_hdr_text = (ROOT / "src/stack/uds_ipc_transport.hpp").read_text(encoding="utf-8")
         for p_name, p_text in (
