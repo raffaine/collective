@@ -75,7 +75,20 @@ In legacy food chains, farmers plant blind commodity monocultures while restaura
     "AgroPastoralBatchAttestation": "agro:AgroPastoralBatchAttestation",
     "AnonymousAppetiteLeaseV50": "need:AnonymousAppetiteLeaseV50",
     "MealOffering": "need:MealOffering",
+    "CrispyFluffyFrenchBreadRecipeV50": "need:CrispyFluffyFrenchBreadRecipeV50",
+    "PeaSoupAndFrenchBreadPairingOfferingV50": "need:PeaSoupAndFrenchBreadPairingOfferingV50",
     "GammaHearthNodeEvolutionIntent": "need:GammaHearthNodeEvolutionIntent",
+    "bakerHydrationRatioBp": { "@id": "need:bakerHydrationRatioBp", "@type": "xsd:long" },
+    "yeastInoculationRatioBp": { "@id": "need:yeastInoculationRatioBp", "@type": "xsd:long" },
+    "seaSaltRatioBp": { "@id": "need:seaSaltRatioBp", "@type": "xsd:long" },
+    "poolishFermentationDurationMs": { "@id": "need:poolishFermentationDurationMs", "@type": "xsd:long" },
+    "doughSweetCrumbAcidityMph": { "@id": "need:doughSweetCrumbAcidityMph", "@type": "xsd:long" },
+    "steamInjectionBurstDurationMs": { "@id": "need:steamInjectionBurstDurationMs", "@type": "xsd:long" },
+    "fluffyCrumbSpecificVolumeMm3PerG": { "@id": "need:fluffyCrumbSpecificVolumeMm3PerG", "@type": "xsd:long" },
+    "crustThicknessUm": { "@id": "need:crustThicknessUm", "@type": "xsd:long" },
+    "deckOvenBakeTempMk": { "@id": "need:deckOvenBakeTempMk", "@type": "xsd:long" },
+    "crumbCorePasteurizationTempMk": { "@id": "need:crumbCorePasteurizationTempMk", "@type": "xsd:long" },
+    "completeLegumeGrainAminoAcidProfileVerified": { "@id": "need:completeLegumeGrainAminoAcidProfileVerified", "@type": "xsd:boolean" },
     "GammaCultivationNodeEvolutionIntent": "agro:GammaCultivationNodeEvolutionIntent",
     "GammaHearthNodeDecommissionIntent": "need:GammaHearthNodeDecommissionIntent",
     "GammaCultivationNodeDecommissionIntent": "agro:GammaCultivationNodeDecommissionIntent",
@@ -218,6 +231,44 @@ In legacy food chains, farmers plant blind commodity monocultures while restaura
           "sh:path": "need:bigelowHoldDurationMs",
           "sh:datatype": "xsd:long",
           "sh:minInclusive": 120000
+        }
+      ]
+    },
+    {
+      "@id": "need:CrispyFluffyFrenchBreadRecipeShape",
+      "@type": "sh:NodeShape",
+      "sh:targetClass": "need:CrispyFluffyFrenchBreadRecipeV50",
+      "sh:property": [
+        {
+          "sh:path": "need:domesticCareTokenMinting",
+          "sh:hasValue": 0,
+          "sh:message": "Constitutional Pillar I Invariant: daily French bread and soup pairings are shared at exact zero internal price (0 tokens)."
+        },
+        {
+          "sh:path": "need:bakerHydrationRatioBp",
+          "sh:datatype": "xsd:long",
+          "sh:minInclusive": 6000,
+          "sh:maxInclusive": 7500,
+          "sh:message": "Edge-localized French bread hydration must be expressed in integer basis points (e.g., 6700 bp = 67.00% water-to-flour mass ratio)."
+        },
+        {
+          "sh:path": "need:doughSweetCrumbAcidityMph",
+          "sh:datatype": "xsd:long",
+          "sh:minInclusive": 5200,
+          "sh:maxInclusive": 6000,
+          "sh:message": "Sweet poolish French bread fermentation must stay in the non-sour pH window (5,200 to 6,000 mpH / pH 5.20-6.00) to guarantee a sweet, pillowy-fluffy crumb."
+        },
+        {
+          "sh:path": "need:fluffyCrumbSpecificVolumeMm3PerG",
+          "sh:datatype": "xsd:long",
+          "sh:minInclusive": 4500,
+          "sh:message": "Baked French bread must achieve specific crumb volume >= 4,500 mm^3/g (4.5 cm^3/g) for an airy, cottony interior fluff."
+        },
+        {
+          "sh:path": "need:crumbCorePasteurizationTempMk",
+          "sh:datatype": "xsd:long",
+          "sh:minInclusive": 367150,
+          "sh:message": "Baked loaf internal crumb core temperature must reach >= 367,150 mK (94.0 C) for complete starch gelatinization and thermal safety."
         }
       ]
     }

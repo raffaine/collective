@@ -53,3 +53,37 @@ Executa em sequência estrita no `col-execd`:
 4. `Gate4_CoverCropSoilSealAndDeShim` (**sela o solo vivo semeando um tapete de adubação verde fixadora de nitrogênio `coverCropLivingSoilSealed == true`**, libera concessões do Nó Envolvente e remove *shims* LoRa/PT100 de Estágio I/II);
 5. `Gate5_TeardownL7AndVerifyZeroLeak` (encerra contas de água agrícola, `GPO` e `PNAE` via `l6_l7.sock` com custo recorrente $\text{R\$ } 0{,}00$ e atesta zero vazamento de perfis dietéticos ou guardiões de sementes sob a `LGPD`);
 6. `Gate6_ZeroizeKms` (destruição física em `< 100 ms` das chaves locais do Caderno de Campo e da Cozinha no `col-kmsd`).
+
+---
+
+## 4. Fluxo 4: Pareamento Diário de Pão Francês de Casca Crocante e Miolo Macio (`CrispyFluffyFrenchBreadRecipeV50`) & Caldo de Ervilha/Feijão (`PeaSoupAndFrenchBreadPairingOfferingV50`) com Cascata de Forno em 3 Níveis (`wf_gamma_french_bread_and_soup_pairing_v33.bpmn`)
+
+```mermaid
+flowchart TD
+    Start(["1. Agrega Vetores AnonymousAppetiteLeaseV50 das Últimas 12h\n(Auto-Amortecido p/ Viagens de Fim de Semana; 85% Básico / 15% Montagem)"]) --> Localize["2. Localização SI na Lente da Padaria:\n100% Farinha (10 kg), 67% Água (6.700 bp), 1,5% Fermento (150 bp), 2% Sal (200 bp)"]
+
+    Localize --> ForkPair["Divisão Paralela: Massa de Pão Francês em Poolish Suave & Caldeirão de Sopa"]
+
+    subgraph BreadLoop["Fluxo A: Pão Francês Crocante de Miolo Macio (CrispyFluffyFrenchBreadRecipeV50)"]
+        B1["Poolish Suave de 3,5h (12.600.000 ms), Dobras de Glúten & Modelagem\n(Sem Acidez Azeda)"] --> B2{"Portão de pH Suave:\n5.200 <= doughSweetCrumbAcidityMph <= 6.000?"}
+        B2 -- "Sim (5.500 mpH Suave)" --> B3{"Cascata de Forno 3 Níveis:\nForno de Lastro com Jato de Vapor?"}
+        B3 -- "Nível 0/1: Forno a Vapor" --> B4A["Corte de Pestana 30° & Assamento a 503.150 mK (230 C)\ncom Jato de Vapor de 15.000 ms p/ Salto de Forno e Miolo de Nuvem"]
+        B3 -- "Nível 2: Sem Injetor de Vapor" --> B4B["Substituição Nível 2: Bandeja de Ferro Fundido a Vapor /\nCampânula GN 1/1 Tampada (10m Vapor + 10m Dourar Pestana)"]
+        B4A --> B5["Validar Miolo Aerado >= 4.500 mm^3/g, Núcleo >= 367.150 mK (94 C)\n& Isolar Pãozinho Francês Sem Glúten Arroz/Polvilho/Psyllium GN 1/1 (mask: 0)"]
+        B4B --> B5
+    end
+
+    subgraph SoupLoop["Fluxo B: Caldo de Ervilha, Feijão e Raízes (PeaSoupAndFrenchBreadPairingOfferingV50)"]
+        S1["Receber Caixas GN 1/1 do Nó de Cultivo\n(Ervilha/Feijão Fabaceae + Raízes + Ervas)"] --> S2["Cozinhar & Validar Portão Físico Bigelow F_0:\nNúcleo >= 347.150 mK (74 C) por >= 120.000 ms"]
+        S2 --> S3["Envasar Marmitas Térmicas de Inox 304\n(Conservação Quente >= 333.150 mK / 60 C)"]
+    end
+
+    ForkPair --> B1
+    ForkPair --> S1
+
+    B5 --> PairJoin["3. Pareamento de Aminoácidos Completos (Lisina Fabaceae + Metionina do Trigo)\nEmbalar Pães Quentinhos em Saquinhos de Linho do Cenário Ni Junto às Marmitas de Sopa"]
+    S3 --> PairJoin
+    PairJoin --> Dispense(["4. Disponibilizar no Armário NFC BBS+ & Rota Milk-Run do Cenário Beta\n(domesticCareTokenMinting: 0)"])
+```
+
+*(A definição XML BPMN 2.0 executável completa `wf_gamma_french_bread_and_soup_pairing_v33.bpmn` com as tarefas `Task_FermentSweetPoolishAndShapeFluffyRolls`, `Task_BakeSteamBurstDeckOven`, `Task_BakeTier2CastIronSteamTrayOrLiddedGn11` e `Task_PackLinenBagsAndStageTiffinLocker` encontra-se na [Seção 4 da especificação em inglês](../../detailed/05_bpmn_workflows.md)).*

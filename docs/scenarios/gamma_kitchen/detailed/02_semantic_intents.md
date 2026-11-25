@@ -149,6 +149,66 @@ When a founding agroecology team ($N_{s,\mathrm{cult}} = 4$ growers) seeds a **C
 }
 ```
 
+### 2.3 `CrispyFluffyFrenchBreadRecipeV50` & `PeaSoupAndFrenchBreadPairingOfferingV50` (The Canonical Crispy-Crust, Fluffy-Crumb French Bread & Pea/Bean Soup Staple Pairing)
+
+```json
+{
+  "@context": [
+    "https://w3id.org/collective/v1/",
+    "https://w3id.org/collective/v1/needs#",
+    "https://w3id.org/collective/v1/agro#"
+  ],
+  "@id": "urn:cid:bafkreigammafrenchbreadrecipev50",
+  "@type": [ "need:MealOffering", "need:CrispyFluffyFrenchBreadRecipeV50", "need:PeaSoupAndFrenchBreadPairingOfferingV50" ],
+  "life:targetNodeDid": "did:peer:4z6MkGammaNeighborhoodHearth01",
+  "need:peeredCultivationNodeDids": [ "did:peer:4z6MkGammaKeylineCultivationNode01" ],
+  "need:domesticCareTokenMinting": 0,
+  "need:stapleAllocationShareBp": 8500,
+  "need:montageExperimentShareBp": 1500,
+  "need:bakerHydrationRatioBp": 6700,
+  "need:yeastInoculationRatioBp": 150,
+  "need:seaSaltRatioBp": 200,
+  "need:poolishFermentationDurationMs": 12600000,
+  "need:doughSweetCrumbAcidityMph": 5500,
+  "need:steamInjectionBurstDurationMs": 15000,
+  "need:fluffyCrumbSpecificVolumeMm3PerG": 4800,
+  "need:crustThicknessUm": 950,
+  "need:deckOvenBakeTempMk": 503150,
+  "need:crumbCorePasteurizationTempMk": 367150,
+  "need:bigelowCoreTempMk": 348150,
+  "need:bigelowHoldDurationMs": 180000,
+  "need:completeLegumeGrainAminoAcidProfileVerified": true,
+  "need:gastronormPanStandard": "GN_1_1_ISO_STAINLESS_304",
+  "need:recipeBomAllergenBitmask64": 1,
+  "need:frenchBreadAndSoupBatchBreakdown": {
+    "batchTotalBaguettesOrRollPacksCount": 40,
+    "stapleClassicFluffyFrenchLoavesCount": 34,
+    "montageHerbedAndCeliacIsolatedLoavesCount": 6,
+    "celiacIsolatedFluffyRiceCassavaPsylliumGn11RollsIncluded": true,
+    "celiacIsolatedLoafAllergenBitmask64": 0,
+    "unbleachedBreadFlourMassMg": 10000000,
+    "filteredWaterMassMg": 6700000,
+    "bakersYeastMassMg": 150000,
+    "seaSaltMassMg": 200000,
+    "diastaticMaltAndOliveOilTenderizerMassMg": 100000,
+    "singleBakedFrenchLoafOr4RollPackMassMg": 380000,
+    "singleBakedFrenchLoafStorageVolumeCm3": 1824,
+    "pairedPeaAndRootHearthSoupBatchMl": 24000,
+    "soupHotHoldTiffinTempMk": 336150,
+    "scenarioNuReusableLinenBreadBagsCount": 40,
+    "scenarioBetaMorningMilkRunReady": true
+  },
+  "col:hlcTimestampMs": 1796210000000
+}
+```
+
+#### Deterministic Read-Back Presented on *The Bakery / Hearth Craft Lens (`IP67 E-Ink`)*
+> **DETERMINISTIC READ-BACK — `CrispyFluffyFrenchBreadRecipeV50` & `PeaSoupAndFrenchBreadPairingOfferingV50`**
+> * **Edge SI Localization of Baker's Percentages (`40-Loaf / 160-Pão-Francês-Roll` Batch):** `100%` unbleached bread flour (`10.00 kg` / `10,000,000 mg`), `67.00%` (`6,700 bp`) water hydration (`6.70 L`), `1.50%` (`150 bp`) baker's yeast (`150.0 g` in a sweet 3.5-hour poolish), `2.00%` (`200 bp`) sea salt (`200.0 g`), and `1.00%` (`100.0 g`) diastatic barley malt & olive oil for feather-light interior softness.
+> * **Sweet Non-Sour Fluffy Crumb & Steam-Burst Golden Crust:** 3.5-hour sweet poolish fermentation (`12,600,000 ms`) held in the sweet non-sour window at `pH 5.50` (`5,500 mpH` in `[5,200, 6,000] mpH`). Baked at `230.0°C` (`503,150 mK`) with a `15.0 s` (`15,000 ms`) saturated steam burst yielding an airy, pillowy-fluffy interior crumb (`4.80 cm^3/g` / `4,800 mm^3/g` >= `4,500 mm^3/g` floor), a paper-thin crackling golden *pestana* crust (`0.95 mm` / `950 um` <= `1,200 um`), and an internal crumb core of `94.0°C` (`367,150 mK`).
+> * **85% Staple / 15% *Montage* & Celiac Safety:** `34` classic Fluffy French Baguettes / *Pão Francês* 4-roll packs (`380 g`, `1,824 cm^3` each, `allergenBitmask64: 1` wheat/gluten) + `6` *Montage* packs (including dedicated **Celiac-Safe Fluffy Rice-Flour, Sweet-Cassava & Psyllium French Rolls** baked in an isolated `GN 1/1` pan with `allergenBitmask64: 0`).
+> * **Complete Amino-Acid Soup Pairing & `Scenario Beta` Delivery:** Paired with `24.0 L` of Bigelow-verified (`75.0°C` / `348,150 mK` for `180 s`) *Fabaceae* Pea & Root Hearth Soup held at `63.0°C` (`336,150 mK`) in stainless tiffins + `40` breathable `Scenario Nu` linen bread bags (`domesticCareTokenMinting: 0`).
+
 ---
 
 ## 3. Dual-Domain Evolution Intents: `GammaCultivationNodeEvolutionIntent` & `GammaHearthNodeEvolutionIntent`

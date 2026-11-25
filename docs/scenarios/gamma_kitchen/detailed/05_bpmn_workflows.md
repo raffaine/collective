@@ -175,3 +175,127 @@ flowchart TD
   </bpmn:process>
 </bpmn:definitions>
 ```
+
+---
+
+## 4. Workflow 4: Crispy-Crust, Fluffy-Crumb French Bread & Pea/Bean Hearth Soup Staple Pairing with 3-Tier Oven Adaptation Cascade (`wf_gamma_french_bread_and_soup_pairing_v33.bpmn`)
+
+To make freshly baked, crackling-crusted, pillowy-fluffy French bread (`CrispyFluffyFrenchBreadRecipeV50`, `urn:cid:bafkreigammafrenchbreadrecipev50`) a first-class daily staple alongside the Hearth's Pea & Bean Soup (`PeaSoupAndFrenchBreadPairingOfferingV50`), Layer 4 orchestrates the parallel 3.5-hour sweet `poolish` fermentation (`12,600,000 ms` held in the sweet non-sour pH window `5,200 to 6,000 mpH`), the **$15\,\mathrm{s}$ High-Pressure Steam-Burst Oven-Spring Bake**, the **3-Tier Oven Adaptation Cascade** (scaling batch sizes or substituting a preheated cast-iron steam tray / lidded `GN 1/1` cloche when a steam-injection stone deck oven is absent), and the morning `Scenario Beta` warm-fluffy-bread + hot-tiffin pairing:
+
+```mermaid
+flowchart TD
+    Start(["1. Aggregate Trailing 12h AnonymousAppetiteLeaseV50 Vectors\n(Auto-Throttled for Weekend Detours; 85% Staple / 15% Montage)"]) --> Localize["2. Edge SI Localization in The Bakery Lens:\n100% Flour (10 kg), 67% Water (6,700 bp), 1.5% Yeast (150 bp), 2% Salt (200 bp)"]
+
+    Localize --> ForkPair["Parallel Fork: Sweet Poolish French Dough & Morning Soup Kettle"]
+
+    subgraph BreadLoop["Stream A: Crispy-Crust Fluffy French Bread (CrispyFluffyFrenchBreadRecipeV50)"]
+        B1["3.5h Sweet Poolish Pre-Ferment, Spiral Gluten Fold & Tension-Roll\n(poolishFermentationDurationMs: 12,600,000 ms)"] --> B2{"Sweet Crumb pH Gate:\n5,200 <= doughSweetCrumbAcidityMph <= 6,000?"}
+        B2 -- "Yes (5,500 mpH Non-Sour)" --> B3{"3-Tier Oven Cascade:\nSteam-Burst Deck Oven Available?"}
+        B3 -- "Tier 0/1: Steam Deck" --> B4A["Score 30-Deg Pestana & Bake at 503,150 mK (230 C)\nwith 15,000 ms Steam Burst for Maximum Fluffy Oven Spring"]
+        B3 -- "Tier 2: No Steam Injector" --> B4B["Tier 2 Substitution: Bake with Preheated Cast-Iron Steam Tray /\nLidded GN 1/1 Cloche (10m Steam Hood + 10m Uncovered Crisp)"]
+        B4A --> B5["Verify Fluffy Specific Volume >= 4,500 mm^3/g, Crumb Core >= 367,150 mK\n& Isolate Celiac Fluffy Rice/Cassava/Psyllium GN 1/1 Rolls (mask: 0)"]
+        B4B --> B5
+    end
+
+    subgraph SoupLoop["Stream B: Pea, Bean & Root Hearth Soup (PeaSoupAndFrenchBreadPairingOfferingV50)"]
+        S1["Intake Cultivation Node GN 1/1 Harvest Crates\n(Fabaceae Peas/Beans + Mirepoix Roots + Herbs)"] --> S2["Simmer & Verify Hardware Bigelow F_0 Gate:\nCore >= 347,150 mK (74 C) for >= 120,000 ms"]
+        S2 --> S3["Fill Insulated 304-Stainless Tiffins\n(Hot-Hold >= 333,150 mK / 60 C)"]
+    end
+
+    ForkPair --> B1
+    ForkPair --> S1
+
+    B5 --> PairJoin["3. Complete Amino-Acid Pairing (Fabaceae Lysine + Grain Methionine)\nPack Warm Fluffy French Loaves in Scenario Nu Linen Bags Alongside Hot Soup Tiffins"]
+    S3 --> PairJoin
+    PairJoin --> Dispense(["4. Stage at BBS+ ZK Allergen NFC Tiffin Locker & Scenario Beta Milk-Run\n(domesticCareTokenMinting: 0)"])
+```
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                  xmlns:col="https://w3id.org/collective/v1/bpmn#"
+                  id="Definitions_GammaFrenchBreadAndSoupPairingV33"
+                  targetNamespace="https://w3id.org/collective/v1/gamma/workflows">
+
+  <bpmn:process id="wf_gamma_french_bread_and_soup_pairing_v33" name="Scenario Gamma Crispy-Crust Fluffy French Bread &amp; Pea/Bean Soup Staple Pairing Workflow" isExecutable="true" col:zeroFloatVerified="true">
+
+    <bpmn:startEvent id="Start_FrenchBreadSoupBatch" name="Morning Hearth &amp; Dual-Loop Bakery Schedule Triggered">
+      <bpmn:outgoing>Flow_FB01</bpmn:outgoing>
+    </bpmn:startEvent>
+
+    <bpmn:serviceTask id="Task_LocalizeBakersPercentagesAndAppetite" name="Localize Baker's Percentages (6700 bp Hydration, 150 bp Yeast, 200 bp Salt) &amp; Apply 8500/1500 bp Staple/Montage Split"
+                      col:wasmModule="cid:sha256:wasm_gamma_bakers_si_localize_v33">
+      <bpmn:incoming>Flow_FB01</bpmn:incoming>
+      <bpmn:outgoing>Flow_FB02</bpmn:outgoing>
+    </bpmn:serviceTask>
+
+    <bpmn:parallelGateway id="Gateway_ForkBreadAndSoup" name="Fork Sweet Poolish French Dough &amp; Morning Soup Streams">
+      <bpmn:incoming>Flow_FB02</bpmn:incoming>
+      <bpmn:outgoing>Flow_ToBreadFerment</bpmn:outgoing>
+      <bpmn:outgoing>Flow_ToSoupSimmer</bpmn:outgoing>
+    </bpmn:parallelGateway>
+
+    <!-- STREAM A: CRISPY-CRUST FLUFFY FRENCH BREAD -->
+    <bpmn:serviceTask id="Task_FermentSweetPoolishAndShapeFluffyRolls" name="Execute 3.5h Sweet Poolish Fermentation (12600000 ms), Spiral Gluten Fold, Tension-Roll &amp; Verify Non-Sour Sweet pH (5200..6000 mpH)"
+                      col:wasmModule="cid:sha256:wasm_gamma_french_bread_poolish_v33">
+      <bpmn:incoming>Flow_ToBreadFerment</bpmn:incoming>
+      <bpmn:outgoing>Flow_ToOvenCascade</bpmn:outgoing>
+    </bpmn:serviceTask>
+
+    <bpmn:exclusiveGateway id="Gateway_SelectOvenCascadeTier" name="Evaluate Installed Oven Capability (3-Tier Cascade)">
+      <bpmn:incoming>Flow_ToOvenCascade</bpmn:incoming>
+      <bpmn:outgoing>Flow_Tier01_SteamBurstDeck</bpmn:outgoing>
+      <bpmn:outgoing>Flow_Tier2_CastIronSteamClocheGn11</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+
+    <bpmn:serviceTask id="Task_BakeSteamBurstDeckOven" name="Tier 0/1: Score 30-Deg Pestana &amp; Bake at 503150 mK (230 C) with 15000 ms Saturated Steam Burst for Pillowy Crumb (&gt;=4500 mm3/g)"
+                      col:wasmModule="cid:sha256:wasm_gamma_steam_burst_french_bake_v33">
+      <bpmn:incoming>Flow_Tier01_SteamBurstDeck</bpmn:incoming>
+      <bpmn:outgoing>Flow_BreadBakedA</bpmn:outgoing>
+    </bpmn:serviceTask>
+
+    <bpmn:serviceTask id="Task_BakeTier2CastIronSteamTrayOrLiddedGn11" name="Tier 2 Macro-Substitution: Bake with Preheated Cast-Iron Steam Tray / Lidded GN 1/1 Cloche (600000 ms Steam Hood + 600000 ms Vent Crisp)"
+                      col:wasmModule="cid:sha256:wasm_gamma_cloche_gn11_french_bake_v33">
+      <bpmn:incoming>Flow_Tier2_CastIronSteamClocheGn11</bpmn:incoming>
+      <bpmn:outgoing>Flow_BreadBakedB</bpmn:outgoing>
+    </bpmn:serviceTask>
+
+    <!-- STREAM B: PEA, BEAN & ROOT HEARTH SOUP -->
+    <bpmn:serviceTask id="Task_SimmerPeaSoupAndVerifyBigelow" name="Simmer Cultivation Node Fabaceae Pea/Bean &amp; Root Soup; Verify Bigelow F_0 (&gt;=347150 mK for &gt;=120000 ms) &amp; Fill Hot Tiffins (&gt;=333150 mK)"
+                      col:wasmModule="cid:sha256:wasm_gamma_pea_soup_bigelow_v33">
+      <bpmn:incoming>Flow_ToSoupSimmer</bpmn:incoming>
+      <bpmn:outgoing>Flow_SoupReady</bpmn:outgoing>
+    </bpmn:serviceTask>
+
+    <bpmn:parallelGateway id="Gateway_JoinBreadAndSoup" name="Converge Warm Fluffy French Loaves &amp; Hot Soup Tiffins">
+      <bpmn:incoming>Flow_BreadBakedA</bpmn:incoming>
+      <bpmn:incoming>Flow_BreadBakedB</bpmn:incoming>
+      <bpmn:incoming>Flow_SoupReady</bpmn:incoming>
+      <bpmn:outgoing>Flow_ToPackAndDispense</bpmn:outgoing>
+    </bpmn:parallelGateway>
+
+    <bpmn:serviceTask id="Task_PackLinenBagsAndStageTiffinLocker" name="Pack Warm French Loaves in Scenario Nu Linen Bags (Isolating Celiac Mask=0 Fluffy Rolls), Pair with Hot Soup Tiffins (0 Tokens) &amp; Hand Off to Scenario Beta"
+                      col:wasmModule="cid:sha256:wasm_gamma_pair_french_bread_soup_dispense_v33">
+      <bpmn:incoming>Flow_ToPackAndDispense</bpmn:incoming>
+      <bpmn:outgoing>Flow_ToEndPairing</bpmn:outgoing>
+    </bpmn:serviceTask>
+
+    <bpmn:endEvent id="End_FrenchBreadAndSoupDispensed" name="Crispy-Crust Fluffy French Bread &amp; Hearth Soup Paired and Ready for Community">
+      <bpmn:incoming>Flow_ToEndPairing</bpmn:incoming>
+    </bpmn:endEvent>
+
+    <bpmn:sequenceFlow id="Flow_FB01" sourceRef="Start_FrenchBreadSoupBatch" targetRef="Task_LocalizeBakersPercentagesAndAppetite"/>
+    <bpmn:sequenceFlow id="Flow_FB02" sourceRef="Task_LocalizeBakersPercentagesAndAppetite" targetRef="Gateway_ForkBreadAndSoup"/>
+    <bpmn:sequenceFlow id="Flow_ToBreadFerment" sourceRef="Gateway_ForkBreadAndSoup" targetRef="Task_FermentSweetPoolishAndShapeFluffyRolls"/>
+    <bpmn:sequenceFlow id="Flow_ToOvenCascade" sourceRef="Task_FermentSweetPoolishAndShapeFluffyRolls" targetRef="Gateway_SelectOvenCascadeTier"/>
+    <bpmn:sequenceFlow id="Flow_Tier01_SteamBurstDeck" sourceRef="Gateway_SelectOvenCascadeTier" targetRef="Task_BakeSteamBurstDeckOven"/>
+    <bpmn:sequenceFlow id="Flow_Tier2_CastIronSteamClocheGn11" sourceRef="Gateway_SelectOvenCascadeTier" targetRef="Task_BakeTier2CastIronSteamTrayOrLiddedGn11"/>
+    <bpmn:sequenceFlow id="Flow_BreadBakedA" sourceRef="Task_BakeSteamBurstDeckOven" targetRef="Gateway_JoinBreadAndSoup"/>
+    <bpmn:sequenceFlow id="Flow_BreadBakedB" sourceRef="Task_BakeTier2CastIronSteamTrayOrLiddedGn11" targetRef="Gateway_JoinBreadAndSoup"/>
+    <bpmn:sequenceFlow id="Flow_ToSoupSimmer" sourceRef="Gateway_ForkBreadAndSoup" targetRef="Task_SimmerPeaSoupAndVerifyBigelow"/>
+    <bpmn:sequenceFlow id="Flow_SoupReady" sourceRef="Task_SimmerPeaSoupAndVerifyBigelow" targetRef="Gateway_JoinBreadAndSoup"/>
+    <bpmn:sequenceFlow id="Flow_ToPackAndDispense" sourceRef="Gateway_JoinBreadAndSoup" targetRef="Task_PackLinenBagsAndStageTiffinLocker"/>
+    <bpmn:sequenceFlow id="Flow_ToEndPairing" sourceRef="Task_PackLinenBagsAndStageTiffinLocker" targetRef="End_FrenchBreadAndSoupDispensed"/>
+  </bpmn:process>
+</bpmn:definitions>
+```
