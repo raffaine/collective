@@ -34,8 +34,12 @@
 #endif
 
 #include "../../core/chill_loop.hpp"
+#include "../../core/chunk_manager.hpp"
+#include "../../core/electrical_sor_solver.hpp"
+#include "../../core/frame_budget_profiler.hpp"
 #include "../../core/memory_partition_budget.hpp"
 #include "../../core/spatial_designator.hpp"
+#include "../../core/stochastic_boundary.hpp"
 #include "../../uhai/uhai_ring_buffer.hpp"
 #include "../ai/cognitive_psychology.hpp"
 #include "../ai/utility_autonomy.hpp"
@@ -514,6 +518,9 @@ public:
               render::kChunkOriginZ + static_cast<int32_t>(render::kChunkSizeZ) - 1
           ),
           steward_psychology_(std::make_unique<cognition::UnifiedPsychologyBundle>()),
+          frame_budget_profiler_(std::make_unique<oasis::core::profiling::FrameBudgetProfiler>()),
+          electrical_solver_(std::make_unique<oasis::core::electrical::ElectricalSorSolver>()),
+          active_chunk_window_(std::make_unique<oasis::ActiveSectorChunkWindow>()),
           procedural_mode_active_(config_.procedural_map) {}
 
     bool Initialize() {
@@ -539,6 +546,22 @@ public:
         if (!steward_psychology_) {
             steward_psychology_ = std::make_unique<cognition::UnifiedPsychologyBundle>();
         }
+        if (!frame_budget_profiler_) {
+            frame_budget_profiler_ = std::make_unique<oasis::core::profiling::FrameBudgetProfiler>();
+        }
+        if (!electrical_solver_) {
+            electrical_solver_ = std::make_unique<oasis::core::electrical::ElectricalSorSolver>();
+        }
+        if (!active_chunk_window_) {
+            active_chunk_window_ = std::make_unique<oasis::ActiveSectorChunkWindow>();
+        }
+        frame_budget_profiler_->Reset();
+        electrical_solver_->Reset(0u);
+        peripheral_step_cap_           = oasis::core::profiling::kDefaultPeripheralStepCap;
+        dom_input_focused_             = false;
+        boundary_stock_override_active_ = false;
+        boundary_interface_            = oasis::boundary::BoundaryInterfaceComponent{};
+        (void)active_chunk_window_->InitializePool(0, 0);
         cognition::InitializeDefaultFounderPsychology(*steward_psychology_, 1ULL);
         steward_psychology_->psych.focus_bp = static_cast<uint16_t>(epic2_runtime_.focus_bp);
         steward_personality_ = cognition::ToSocraticPersonalityWeights(steward_psychology_->psych.facets);
@@ -576,6 +599,7 @@ public:
         RebuildWorldFromMapProvider(procedural_mode_active_);
 
         ReserveSteadyStateBuffers();
+        (void)EvaluateLiveBoundaryAttenuation();
         inner_thought_.assign("Morning light across Lot 402 — open backyard turf, stocked woodshop in the garage, and calm hours ahead.");
         running_ = true;
         return true;
@@ -610,6 +634,8 @@ public:
         if (!running_) {
             return false;
         }
+        using Clock = std::chrono::steady_clock;
+        const auto t_frame_start = Clock::now();
 
         if (!config_.headless_ci) {
             ProcessSdlInputEvents();
@@ -631,7 +657,22 @@ public:
 
         // Sync dynamic voxels (roaming heritage pasture hens 59u once coop exists) & avatar state to WebGPU
         SyncDynamicVoxelsAndAvatarToRenderer();
-        renderer_->RenderFrame(1.0f / 60.0f);
+        const auto t_render_prep_end = Clock::now();
+
+        oasis::core::profiling::FramePhaseTimingsUs timings{};
+        renderer_->RenderFrame(1.0f / 60.0f, &timings);
+        if (frame_budget_profiler_) {
+            const uint32_t outer_prep_us = static_cast<uint32_t>(
+                std::chrono::duration_cast<std::chrono::microseconds>(t_render_prep_end - t_frame_start).count()
+            );
+            timings.prep_us  = std::max<uint32_t>(timings.prep_us, outer_prep_us);
+            timings.total_us = std::max<uint32_t>(
+                1u,
+                timings.prep_us + timings.dda_us + timings.pbr_us + timings.overlays_us
+            );
+            frame_budget_profiler_->RecordFrame(timings);
+            peripheral_step_cap_ = frame_budget_profiler_->CurrentPeripheralStepCap();
+        }
 
         // Emit UHAI ring buffer sample & browser L1b + L2 VirtualPinBus frame snapshot
         PushUhaiTelemetrySample();
@@ -920,6 +961,208 @@ public:
     void SetStewardPosForTest(int32_t x, int32_t y, int32_t z) noexcept {
         steward_pos_ = glm::vec3(static_cast<float>(x), static_cast<float>(y), static_cast<float>(z));
     }
+
+    // =========================================================================
+    // Sprint 32 Track B (STORY-6.2, 6.5, 3.2, 3.6, 4.2): Engine Core, Physics & Boundary Hooks
+    // =========================================================================
+    [[nodiscard]] uint32_t PeripheralStepCap() const noexcept {
+        return peripheral_step_cap_;
+    }
+    [[nodiscard]] const oasis::core::profiling::FrameBudgetProfiler& FrameProfiler() const noexcept {
+        return *frame_budget_profiler_;
+    }
+    [[nodiscard]] oasis::core::profiling::FrameBudgetMetrics FrameBudgetMetrics() const noexcept {
+        return frame_budget_profiler_ ? frame_budget_profiler_->ComputeMetrics()
+                                      : oasis::core::profiling::FrameBudgetMetrics{};
+    }
+    [[nodiscard]] oasis::core::profiling::FramePhaseTimingsUs RecordFrameBudgetSampleForTest(
+        uint32_t prep_us,
+        uint32_t dda_us,
+        uint32_t pbr_us,
+        uint32_t overlays_us
+    ) noexcept {
+        oasis::core::profiling::FramePhaseTimingsUs t{};
+        t.prep_us     = prep_us;
+        t.dda_us      = dda_us;
+        t.pbr_us      = pbr_us;
+        t.overlays_us = overlays_us;
+        t.total_us    = prep_us + dda_us + pbr_us + overlays_us;
+        if (frame_budget_profiler_) {
+            frame_budget_profiler_->RecordFrame(t);
+            peripheral_step_cap_ = frame_budget_profiler_->CurrentPeripheralStepCap();
+            return frame_budget_profiler_->LatestSample();
+        }
+        return t;
+    }
+    [[nodiscard]] oasis::core::profiling::FrameBudgetMetrics ProfileHeadlessFramesForTest(uint32_t frame_count = 1'000u) {
+        if (!frame_budget_profiler_) {
+            return oasis::core::profiling::FrameBudgetMetrics{};
+        }
+        for (uint32_t i = 0u; i < frame_count; ++i) {
+            oasis::core::profiling::FramePhaseTimingsUs timings{};
+            renderer_->RenderFrame(1.0f / 60.0f, &timings);
+            frame_budget_profiler_->RecordFrame(timings);
+            peripheral_step_cap_ = frame_budget_profiler_->CurrentPeripheralStepCap();
+        }
+        return frame_budget_profiler_->ComputeMetrics();
+    }
+
+    // STORY-6.5 Cadastral Camera Mode, Vector Overlay & DOM/SDL2 Focus Isolation
+    [[nodiscard]] uint32_t CameraProjectionMode() const noexcept {
+        return renderer_->CameraProjectionMode();
+    }
+    [[nodiscard]] uint32_t TargetCameraProjectionMode() const noexcept {
+        return renderer_->TargetCameraProjectionMode();
+    }
+    [[nodiscard]] bool IsCameraTransitioning() const noexcept {
+        return renderer_->IsCameraTransitioning();
+    }
+    void SetCameraProjectionModeForTest(uint32_t mode) noexcept {
+        renderer_->SetCameraProjectionMode(mode);
+        renderer_->UpdateCameraMatrices(0.45f);
+    }
+    void AdvanceRendererCameraForTest(float dt_sec) noexcept {
+        renderer_->UpdateCameraMatrices(dt_sec);
+    }
+    void SetDomInputFocusedForTest(bool focused) noexcept {
+        dom_input_focused_ = focused;
+    }
+    [[nodiscard]] bool DomInputFocused() const noexcept {
+        return dom_input_focused_;
+    }
+    void DispatchUiCommandJsonForTest(std::string_view cmd_json) {
+        DispatchBrowserCommandJson(cmd_json);
+    }
+    template <size_t MaxSegments>
+    [[nodiscard]] uint32_t BuildCadastralOverlaySegments(
+        std::array<render::CadastralOverlaySegment, MaxSegments>& out_segments
+    ) const noexcept {
+        return renderer_->BuildCadastralOverlaySegments(world_grid_, out_segments);
+    }
+
+    // STORY-3.2 Electrical SOR Nodal Admittance Solver
+    [[nodiscard]] oasis::core::electrical::ElectricalSorSolver& MutableElectricalSolverForTest() noexcept {
+        return *electrical_solver_;
+    }
+    [[nodiscard]] const oasis::core::electrical::ElectricalSorSolver& ElectricalSolver() const noexcept {
+        return *electrical_solver_;
+    }
+    [[nodiscard]] const oasis::core::electrical::SorSolveResult& LastElectricalSolveResult() const noexcept {
+        return last_electrical_solve_;
+    }
+    [[nodiscard]] oasis::core::electrical::SorSolveResult EvaluateHomesteadMicrogrid(double solar_bus_v = 48.0) noexcept {
+        if (!electrical_solver_) {
+            return oasis::core::electrical::SorSolveResult{};
+        }
+        electrical_solver_->Reset(6u);
+        (void)electrical_solver_->AddNortonSource(0u, solar_bus_v, 200.0); // Main solar/inverter DC bus
+        (void)electrical_solver_->AddConductanceEdge(0u, 1u, 200.0);       // Copper feeder to Node 0 rack
+        (void)electrical_solver_->AddConductanceEdge(0u, 2u, 200.0);       // Copper feeder to Kitchen hearth
+        (void)electrical_solver_->AddConductanceEdge(0u, 3u, 0.125);       // LiFePO4 battery bank 1 internal drop
+        (void)electrical_solver_->AddConductanceEdge(0u, 4u, 0.125);       // LiFePO4 battery bank 2 internal drop
+        (void)electrical_solver_->AddConductanceEdge(1u, 5u, 200.0);       // Garage sub-bus feeder
+        const double rack_draw_a = static_cast<double>(scenario_zero_rack_.rack_power_mw) / (solar_bus_v * 1000.0);
+        (void)electrical_solver_->AddShuntToGround(1u, std::max(0.05, rack_draw_a / solar_bus_v));
+        (void)electrical_solver_->AddShuntToGround(2u, 0.5);
+        (void)electrical_solver_->AddShuntToGround(3u, 0.125);
+        (void)electrical_solver_->AddShuntToGround(4u, 0.125);
+        (void)electrical_solver_->AddShuntToGround(5u, 0.25);
+        last_electrical_solve_ = electrical_solver_->Solve();
+        return last_electrical_solve_;
+    }
+
+    // STORY-3.6 Active 128-Chunk Sector Visibility Window (16.38 MiB Pool, 0 Tick Allocations)
+    [[nodiscard]] const oasis::ActiveSectorChunkWindow& ChunkWindow() const noexcept {
+        return *active_chunk_window_;
+    }
+    [[nodiscard]] oasis::ActiveSectorChunkWindow& MutableChunkWindowForTest() noexcept {
+        return *active_chunk_window_;
+    }
+    void UpdateChunkWindowFocusForTest(int32_t cx, int32_t cz) noexcept {
+        if (active_chunk_window_) {
+            active_chunk_window_->UpdateWindowAroundFounder(cx, cz);
+        }
+    }
+
+    // STORY-4.2 Live Parcel Boundary Attenuation & Genesis Epsilon Guard Coupling
+    [[nodiscard]] oasis::boundary::ParcelBoundaryStocks GatherLiveParcelBoundaryStocks() const noexcept {
+        oasis::boundary::ParcelBoundaryStocks stocks{};
+        if (boundary_stock_override_active_) {
+            stocks = boundary_stock_overrides_;
+        }
+
+        uint32_t lot_tiles      = 0u;
+        uint32_t depaved_tiles  = 0u;
+        uint32_t solar_voxels   = 0u;
+        uint32_t rain_voxels    = 0u;
+
+        for (int32_t z = world_grid_.MinZ(); z <= world_grid_.MaxZ(); ++z) {
+            for (int32_t x = world_grid_.MinX(); x <= world_grid_.MaxX(); ++x) {
+                const uint16_t surf = world_grid_.GetVoxel(x, 0, z);
+                const uint16_t v1   = world_grid_.GetVoxel(x, 1, z);
+                if (x >= 4) {
+                    ++lot_tiles;
+                    if (surf == MAT_SURFACE_LAWN_OR_FLOOR ||
+                        surf == STRATA_TOPSOIL_LOAM ||
+                        surf == MAT_TILLED_GARDEN_SOIL) {
+                        ++depaved_tiles;
+                    }
+                }
+                if (v1 == 11u || surf == 11u) {
+                    ++solar_voxels;
+                }
+                if (v1 == 12u || surf == 12u) {
+                    ++rain_voxels;
+                }
+            }
+        }
+
+        if (!boundary_stock_override_active_) {
+            stocks.regime              = boundary_interface_.regime;
+            stocks.total_lot_area_sqm  = static_cast<double>(std::max<uint32_t>(1u, lot_tiles));
+            stocks.depaved_area_sqm    = static_cast<double>(depaved_tiles);
+            stocks.solar_stored_kwh    = static_cast<double>(solar_voxels) * 5.0;
+            stocks.energy_consumed_kwh = static_cast<double>(scenario_zero_rack_.total_electrical_draw_uj) / 3.6e12;
+            stocks.energy_legacy_kwh   = 0.0;
+            stocks.rain_stored_liters  = static_cast<double>(rain_voxels) * 250.0;
+            stocks.water_consumed_liters = 0.0;
+            stocks.social_trust_hours_sum =
+                (static_cast<double>(peer_mutual_aid_bp_for_test_) * 0.25) +
+                (hens_.empty() ? 0.0 : 120.0);
+            stocks.peer_mesh_raw_sum =
+                (static_cast<double>(peer_mutual_aid_bp_for_test_) / 200.0);
+            stocks.peer_mesh_max_capacity = 5.0;
+        }
+        return stocks;
+    }
+    void SetParcelBoundaryStockOverridesForTest(const oasis::boundary::ParcelBoundaryStocks& stocks) noexcept {
+        boundary_stock_overrides_      = stocks;
+        boundary_stock_override_active_ = true;
+        boundary_interface_.regime      = stocks.regime;
+    }
+    void ClearParcelBoundaryStockOverridesForTest() noexcept {
+        boundary_stock_overrides_      = oasis::boundary::ParcelBoundaryStocks{};
+        boundary_stock_override_active_ = false;
+    }
+    [[nodiscard]] oasis::boundary::BoundaryAttenuationSnapshot EvaluateLiveBoundaryAttenuation() noexcept {
+        const oasis::boundary::ParcelBoundaryStocks stocks = GatherLiveParcelBoundaryStocks();
+        last_boundary_attenuation_                          = oasis::boundary::EvaluateLiveParcelAttenuation(
+            stocks,
+            boundary_interface_.alpha,
+            boundary_interface_.beta,
+            boundary_interface_.gamma,
+            boundary_interface_.delta
+        );
+        boundary_interface_.psi    = last_boundary_attenuation_.psi;
+        boundary_interface_.lambda = last_boundary_attenuation_.lambda_attenuated;
+        return last_boundary_attenuation_;
+    }
+    [[nodiscard]] const oasis::boundary::BoundaryAttenuationSnapshot& LastBoundaryAttenuation() const noexcept {
+        return last_boundary_attenuation_;
+    }
+    [[nodiscard]] const oasis::boundary::BoundaryInterfaceComponent& BoundaryInterface() const noexcept {
+        return boundary_interface_;
+    }
     [[nodiscard]] const std::vector<GridCoord>& AutonomyWalkPath() const noexcept {
         return autonomy_walk_path_;
     }
@@ -1112,6 +1355,9 @@ public:
     }
 
     void HandleKeyDownEvent(SDL_Keycode sym) noexcept {
+        if (dom_input_focused_) {
+            return;
+        }
         if (sym == SDLK_TAB) {
             renderer_->ToggleCameraProjectionMode();
         } else if (sym == SDLK_LSHIFT || sym == SDLK_RSHIFT) {
@@ -3080,6 +3326,16 @@ private:
 
             // Step pure-integer Cognitive Core: Lyapunov stress ODE, diurnal Ebbinghaus, flashbacks & breakdown release
             protect_cognitive_thought = StepCognitivePsychologyAndDecay(whole_sim_s);
+
+            // Update live parcel boundary attenuation (STORY-4.2, zero heap allocation)
+            (void)EvaluateLiveBoundaryAttenuation();
+        }
+
+        // Update 128-chunk active visibility window around Steward's current chunk (STORY-3.6, zero heap allocation)
+        if (active_chunk_window_) {
+            const int32_t steward_cx = static_cast<int32_t>(std::floor(steward_pos_.x / static_cast<float>(oasis::CHUNK_SIZE)));
+            const int32_t steward_cz = static_cast<int32_t>(std::floor(steward_pos_.z / static_cast<float>(oasis::CHUNK_SIZE)));
+            active_chunk_window_->UpdateWindowAroundFounder(steward_cx, steward_cz);
         }
 
         // 2. Step active Steward task, stall/lease watchdog, Strange Mood, & bounded advisory/whim queue (zero alloc)
@@ -3154,7 +3410,13 @@ private:
         StepScenarioZeroRackThermalLoop(sim_dt_ms);
 
         // 5. Step autonomous heritage pasture chickens once a poultry coop entity exists
-        StepPastureChickens(sim_dt_ms);
+        // Respect STORY-6.2 watchdog peripheral step throttling (192 full, 128 half-rate, 96 quarter-rate)
+        const bool skip_peripheral_hen_step =
+            (peripheral_step_cap_ <= oasis::core::profiling::kCriticalPeripheralStepCap && (tick_count_ & 3ULL) != 0ULL) ||
+            (peripheral_step_cap_ <= oasis::core::profiling::kThrottledPeripheralStepCap && (tick_count_ & 1ULL) != 0ULL);
+        if (!skip_peripheral_hen_step) {
+            StepPastureChickens(sim_dt_ms);
+        }
 
         // 5. Emergency warp brake if physiological reserves drop critically while at >= 5x warp
         if (clock_.WarpMultiplier() >= 5u &&
@@ -4646,6 +4908,7 @@ private:
             DispatchBrowserCommandJson(cmd_json);
         }
     }
+#endif
 
     void DispatchBrowserCommandJson(std::string_view cmd_json) {
         std::string cmd_type;
@@ -4849,6 +5112,29 @@ private:
             if (json_util::ReadInt64(cmd_json, "mode", mode_val)) {
                 renderer_->SetOverlayMode(static_cast<uint32_t>(std::clamp<int64_t>(mode_val, 0, 4)));
             }
+        } else if (cmd_type == "toggle_camera_projection") {
+            renderer_->ToggleCameraProjectionMode();
+        } else if (cmd_type == "set_camera_projection" || cmd_type == "set_cadastral_mode") {
+            bool    cadastral_flag = false;
+            int64_t mode_val       = 0;
+            std::string mode_str;
+            if (json_util::ReadBool(cmd_json, "cadastral", cadastral_flag) ||
+                json_util::ReadBool(cmd_json, "enabled", cadastral_flag)) {
+                renderer_->SetCameraProjectionMode(cadastral_flag ? 1u : 0u);
+            } else if (json_util::ReadInt64(cmd_json, "mode", mode_val)) {
+                renderer_->SetCameraProjectionMode(mode_val != 0 ? 1u : 0u);
+            } else if (json_util::ReadString(cmd_json, "mode", mode_str)) {
+                const bool want_iso = (mode_str == "cadastral" || mode_str == "isometric" || mode_str == "ortho");
+                renderer_->SetCameraProjectionMode(want_iso ? 1u : 0u);
+            } else {
+                renderer_->ToggleCameraProjectionMode();
+            }
+        } else if (cmd_type == "set_dom_input_focus") {
+            bool focused = false;
+            if (!json_util::ReadBool(cmd_json, "focused", focused)) {
+                (void)json_util::ReadBool(cmd_json, "active", focused);
+            }
+            dom_input_focused_ = focused;
         } else if (cmd_type == "set_designator_mode") {
             bool active_val = false;
             (void)json_util::ReadBool(cmd_json, "active", active_val);
@@ -4904,7 +5190,6 @@ private:
             }
         }
     }
-#endif
 
     void ApplyActiveCultivarSelection(std::string_view cultivar_id) {
         const uint8_t next_code = ResolveCultivarCodeFromId(cultivar_id);
@@ -5040,6 +5325,9 @@ private:
             << "\"time_warp\":" << static_cast<unsigned>(clock_.WarpMultiplier()) << ","
             << "\"cutaway_z\":" << renderer_->CutawayLevel() << ","
             << "\"overlay_mode\":" << renderer_->OverlayMode() << ","
+            << "\"camera_mode\":" << renderer_->TargetCameraProjectionMode() << ","
+            << "\"cadastral_active\":" << (renderer_->TargetCameraProjectionMode() == 1u ? "true" : "false") << ","
+            << "\"peripheral_step_cap\":" << peripheral_step_cap_ << ","
             << "\"designator\":{"
             << "\"active\":" << (designator_paint_mode_ ? "true" : "false") << ","
             << "\"painting\":" << (dragging_designation_ ? "true" : "false") << ","
@@ -5200,6 +5488,10 @@ private:
     Epic2StewardRuntimeState                             epic2_runtime_{};
     HumanAutonomyMetrics                                 steward_autonomy_metrics_{};
     cognition::StrangeMoodState                          strange_mood_state_{};
+    oasis::boundary::BoundaryInterfaceComponent          boundary_interface_{};
+    oasis::boundary::ParcelBoundaryStocks                boundary_stock_overrides_{};
+    oasis::boundary::BoundaryAttenuationSnapshot         last_boundary_attenuation_{};
+    oasis::core::electrical::SorSolveResult              last_electrical_solve_{};
     uint64_t                                             psych_elapsed_sim_s_{0ULL};
     uint64_t                                             peer_mutual_aid_bp_for_test_{0ULL};
     int64_t                                              scenario_zero_shower_energy_rem_uj_{0LL};
@@ -5234,6 +5526,10 @@ private:
     std::string                                          last_completed_l4_task_id_{};
     std::string                                          pending_inspection_report_json_{};
     std::unique_ptr<cognition::UnifiedPsychologyBundle>  steward_psychology_{}; // Allocated once on init; 0 mod 8 ABI parity on native & wasm32
+    std::unique_ptr<oasis::core::profiling::FrameBudgetProfiler>  frame_budget_profiler_{};
+    std::unique_ptr<oasis::core::electrical::ElectricalSorSolver> electrical_solver_{};
+    std::unique_ptr<oasis::ActiveSectorChunkWindow>               active_chunk_window_{};
+    [[maybe_unused]] uintptr_t                                    s32_abi_ptr_parity_pad_{0u}; // Maintains even pointer count across native & wasm32
 
     // 3. 4-byte aligned spatial & input fields + explicit tail padding
     glm::vec3                steward_pos_{12.0f, 1.0f, 6.0f};
@@ -5254,6 +5550,7 @@ private:
     uint32_t                 steward_skill_xp_bp_{0u};
     uint32_t                 homestead_ergonomic_drop_counter_{0u};
     uint32_t                 dispatched_spatial_intent_count_{0u};
+    uint32_t                 peripheral_step_cap_{oasis::core::profiling::kDefaultPeripheralStepCap};
     uint16_t                 pasture_predator_hazard_bp_{0u};
     uint16_t                 environmental_hazard_bp_{0u};
     uint16_t                 selected_designator_action_id_{static_cast<uint16_t>(designator::DesignatorActionId::DIG_SWALE)};
@@ -5271,7 +5568,9 @@ private:
     bool                     quiet_hours_override_for_test_{false};
     bool                     designator_paint_mode_{false};
     bool                     dragging_designation_{false};
-    [[maybe_unused]] uint8_t app_pad_[4]{};
+    bool                     dom_input_focused_{false};
+    bool                     boundary_stock_override_active_{false};
+    [[maybe_unused]] uint8_t app_pad_[6]{};
 };
 
 } // namespace oasis::engine::app

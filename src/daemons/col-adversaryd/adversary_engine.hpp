@@ -1,6 +1,7 @@
 #pragma once
 
 #include <cstdint>
+#include <cstring>
 #include <string>
 #include <string_view>
 #include <vector>
@@ -1167,6 +1168,870 @@ static_assert(alignof(ChaosSuiteSummary) == 8, "ChaosSuiteSummary must align to 
     return summary;
 }
 
+// ============================================================================
+// 7. Sprint 32 (SS-EP7-001..SS-EP7-007): Complete Layer 7 Legacy Proxy,
+//    Regional Utility Tariffs, Municipal Compliance Rulebooks (NFPA 855/UPC/NEC),
+//    Stripe/Plaid Mock Gateway, Tripartite Legal Chassis, Systemic Legal
+//    Blinding & Scenario Omega Trigger Evaluation (Zero-Float, Zero-SQLite3)
+// ============================================================================
+
+inline constexpr int64_t  kAmeriGridStandbyCentsPerKw          = 5'000LL;
+inline constexpr int64_t  kAmeriGridBackfeedPenaltyCents        = 12'000LL;
+inline constexpr int64_t  kMetroPowerPeakCentsPerKwh            = 185LL;
+inline constexpr int64_t  kMetroPowerOffPeakCentsPerKwh         = 24LL;
+inline constexpr int64_t  kKeystoneFixedDeliveryCents           = 4'500LL;
+inline constexpr int64_t  kKeystonePipelineRiderCents           = 2'800LL;
+inline constexpr uint32_t kNfpa855MinBatteryClearanceMm         = 914U; // 3 feet = 914 mm
+inline constexpr uint32_t kMunicipalCurePeriodDays              = 30U;
+
+inline constexpr uint32_t kStripeInterchangeFeeBp               = 350U;   // 3.50%
+inline constexpr int64_t  kStripeFixedFeeCents                  = 30LL;   // $0.30
+inline constexpr uint32_t kStripeRollingReserveBp               = 2'000U; // 20% rolling reserve
+inline constexpr uint32_t kStripeRollingReserveDays             = 180U;
+inline constexpr int64_t  kStripeChargebackPenaltyCents         = 1'500LL; // $15.00
+inline constexpr int64_t  kStripeDailyHoldThresholdCents        = 250'000LL; // $2,500/day
+inline constexpr uint32_t kStripeHoldConsecutiveDays            = 3U;
+inline constexpr uint32_t kStripeDocumentDemandDays             = 14U;
+
+inline constexpr uint32_t kScenarioOmegaMinViabilityBp          = 12'500U; // 1.25
+inline constexpr uint32_t kScenarioOmegaMinConsecutiveDays      = 30U;
+
+namespace detail_l7 {
+
+template <size_t N>
+inline void CopyBoundedAscii(std::array<char, N>& dst, std::string_view src) noexcept {
+    dst.fill('\0');
+    if (N == 0U) {
+        return;
+    }
+    const size_t n = std::min(src.size(), N - 1U);
+    if (n > 0U) {
+        std::memcpy(dst.data(), src.data(), n);
+    }
+    dst[n] = '\0';
+}
+
+inline void AppendInt64Text(std::string& out, int64_t v) {
+    if (v == 0LL) {
+        out.push_back('0');
+        return;
+    }
+    uint64_t mag = 0ULL;
+    if (v < 0LL) {
+        out.push_back('-');
+        mag = static_cast<uint64_t>(-(v + 1LL)) + 1ULL;
+    } else {
+        mag = static_cast<uint64_t>(v);
+    }
+    char buf[32]{};
+    size_t pos = 0U;
+    while (mag > 0ULL) {
+        buf[pos++] = static_cast<char>('0' + (mag % 10ULL));
+        mag /= 10ULL;
+    }
+    while (pos > 0U) {
+        out.push_back(buf[--pos]);
+    }
+}
+
+inline void AppendUsdFromCents(std::string& out, int64_t cents) {
+    if (cents < 0LL) {
+        out.push_back('-');
+        const uint64_t abs_c = static_cast<uint64_t>(-(cents + 1LL)) + 1ULL;
+        AppendInt64Text(out, static_cast<int64_t>(abs_c / 100ULL));
+        out.push_back('.');
+        const uint64_t frac = abs_c % 100ULL;
+        if (frac < 10ULL) {
+            out.push_back('0');
+        }
+        AppendInt64Text(out, static_cast<int64_t>(frac));
+        return;
+    }
+    AppendInt64Text(out, cents / 100LL);
+    out.push_back('.');
+    const int64_t frac = cents % 100LL;
+    if (frac < 10LL) {
+        out.push_back('0');
+    }
+    AppendInt64Text(out, frac);
+}
+
+} // namespace detail_l7
+
+// --- SS-EP7-001: Golden Calibration Verification ---
+struct alignas(8) GoldenCalibrationReport {
+    uint64_t utility_rate_adjustments{0ULL};
+    uint64_t municipal_inspections{0ULL};
+    uint64_t merchant_reserve_holds{0ULL};
+    uint64_t total_events_emitted{0ULL};
+    bool exact_golden_counts{false};
+    bool deterministic_seed_match{false};
+    [[maybe_unused]] uint8_t pad_0_[6]{0U};
+};
+static_assert(sizeof(GoldenCalibrationReport) == 40, "GoldenCalibrationReport must be 40 bytes.");
+static_assert(alignof(GoldenCalibrationReport) == 8, "GoldenCalibrationReport must align to 8 bytes.");
+
+[[nodiscard]] inline GoldenCalibrationReport VerifyLevel2GoldenCalibration90Days(
+    uint64_t seed = 1337ULL) {
+    GoldenCalibrationReport rep{};
+    AdversaryDesEngine run_a(AdversaryConfig::CreateDefault(ThreatLevel::LEVEL_2_HOSTILE, seed, 90U));
+    AdversaryDesEngine run_b(AdversaryConfig::CreateDefault(ThreatLevel::LEVEL_2_HOSTILE, seed, 90U));
+    const auto ev_a = run_a.AdvanceDays(90ULL);
+    const auto ev_b = run_b.AdvanceDays(90ULL);
+    const auto& st = run_a.GetStats();
+    rep.utility_rate_adjustments = st.utility_rate_adjustments;
+    rep.municipal_inspections    = st.municipal_inspections;
+    rep.merchant_reserve_holds   = st.merchant_reserve_holds;
+    rep.total_events_emitted     = st.total_events_emitted;
+    rep.exact_golden_counts =
+        (st.utility_rate_adjustments == 3ULL &&
+         st.municipal_inspections == 2ULL &&
+         st.merchant_reserve_holds == 1ULL &&
+         st.total_events_emitted == 6ULL);
+    bool seq_eq = (ev_a.size() == ev_b.size());
+    for (size_t i = 0U; seq_eq && i < ev_a.size(); ++i) {
+        if (ev_a[i].timestamp_sec != ev_b[i].timestamp_sec ||
+            ev_a[i].type != ev_b[i].type ||
+            ev_a[i].financial_impact_cents != ev_b[i].financial_impact_cents) {
+            seq_eq = false;
+        }
+    }
+    rep.deterministic_seed_match = seq_eq;
+    return rep;
+}
+
+// --- SS-EP7-002: Regional Utility Tariff & Curtailment Emulator ---
+enum class UtilityProvider : uint8_t {
+    AMERI_GRID            = 1U,
+    METRO_POWER           = 2U,
+    KEYSTONE_GAS_ELECTRIC = 3U
+};
+
+struct alignas(8) OutstandingUtilityBillRecord {
+    uint64_t timestamp_sec{0ULL};
+    int64_t  charge_cents{0LL};
+    int64_t  penalty_cents{0LL};
+    uint32_t kwh_consumed{0U};
+    uint32_t backfeed_kwh{0U};
+    UtilityProvider provider{UtilityProvider::AMERI_GRID};
+    bool curtailment_penalty_applied{false};
+    bool disconnect_warning_emitted{false};
+    bool smart_meter_remote_disconnected{false};
+    [[maybe_unused]] uint8_t pad_0_[4]{0U};
+    std::array<char, 32> agency_name{};
+    std::array<char, 32> event_code{};
+};
+static_assert(sizeof(OutstandingUtilityBillRecord) == 104,
+              "OutstandingUtilityBillRecord must be 104 bytes.");
+static_assert(alignof(OutstandingUtilityBillRecord) == 8,
+              "OutstandingUtilityBillRecord must align to 8 bytes.");
+
+class UtilityMonopolyEmulator {
+public:
+    [[nodiscard]] static OutstandingUtilityBillRecord EvaluateCycle(
+        UtilityProvider provider,
+        uint64_t timestamp_sec,
+        ThreatLevel level,
+        uint32_t installed_solar_kw,
+        uint32_t peak_kwh,
+        uint32_t offpeak_kwh,
+        uint32_t backfeed_kwh,
+        bool during_peak_sun,
+        uint32_t power_factor_bp,
+        AdversaryDesEngine* opt_engine = nullptr,
+        std::vector<AdversaryEvent>* opt_bus_events = nullptr) {
+        OutstandingUtilityBillRecord rec{};
+        rec.timestamp_sec = timestamp_sec;
+        rec.provider      = provider;
+        rec.kwh_consumed  = peak_kwh + offpeak_kwh;
+        rec.backfeed_kwh  = backfeed_kwh;
+
+        switch (provider) {
+            case UtilityProvider::AMERI_GRID: {
+                detail_l7::CopyBoundedAscii(rec.agency_name, "AmeriGrid");
+                detail_l7::CopyBoundedAscii(rec.event_code, "TARIFF_CYCLE");
+                // $50/kW installed standby fee, 0 net-metering credit
+                rec.charge_cents = static_cast<int64_t>(installed_solar_kw) * kAmeriGridStandbyCentsPerKw +
+                                   static_cast<int64_t>(peak_kwh + offpeak_kwh) * 32LL;
+                if (static_cast<uint8_t>(level) >= static_cast<uint8_t>(ThreatLevel::LEVEL_2_HOSTILE) &&
+                    backfeed_kwh > 0U && during_peak_sun) {
+                    rec.penalty_cents = kAmeriGridBackfeedPenaltyCents;
+                    rec.curtailment_penalty_applied = true;
+                    rec.disconnect_warning_emitted  = true;
+                    detail_l7::CopyBoundedAscii(rec.event_code, "BACKFEED_CURTAILMENT_PENALTY");
+
+                    if (opt_engine != nullptr || opt_bus_events != nullptr) {
+                        AdversaryEvent curtail{};
+                        curtail.timestamp_sec = timestamp_sec;
+                        curtail.sim_day = timestamp_sec / 86400ULL;
+                        curtail.type = AdversaryEventType::UTILITY_BACKFEED_CURTAILMENT;
+                        curtail.agency_or_monopoly = "AmeriGrid";
+                        curtail.description = "Unannounced solar backfeed curtailment penalty ($120.00)";
+                        curtail.financial_impact_cents = kAmeriGridBackfeedPenaltyCents;
+                        curtail.SyncAliases();
+                        if (opt_engine != nullptr) {
+                            opt_engine->InjectImmediateEvent(curtail);
+                        }
+                        if (opt_bus_events != nullptr) {
+                            opt_bus_events->push_back(curtail);
+                        }
+
+                        AdversaryEvent warn{};
+                        warn.timestamp_sec = timestamp_sec;
+                        warn.sim_day = timestamp_sec / 86400ULL;
+                        warn.type = AdversaryEventType::UTILITY_DISCONNECT_WARNING;
+                        warn.agency_or_monopoly = "AmeriGrid";
+                        warn.description = "UtilityDisconnectionWarningEvent: Peak sun backfeed violation";
+                        warn.financial_impact_cents = 0LL;
+                        warn.SyncAliases();
+                        if (opt_engine != nullptr) {
+                            opt_engine->InjectImmediateEvent(warn);
+                        }
+                        if (opt_bus_events != nullptr) {
+                            opt_bus_events->push_back(warn);
+                        }
+                    }
+                }
+                break;
+            }
+            case UtilityProvider::METRO_POWER: {
+                detail_l7::CopyBoundedAscii(rec.agency_name, "MetroPower");
+                detail_l7::CopyBoundedAscii(rec.event_code, "PEAK_DEMAND_TOU");
+                rec.charge_cents = static_cast<int64_t>(peak_kwh) * kMetroPowerPeakCentsPerKwh +
+                                   static_cast<int64_t>(offpeak_kwh) * kMetroPowerOffPeakCentsPerKwh;
+                if (power_factor_bp < 9'500U) {
+                    rec.penalty_cents = static_cast<int64_t>(9'500U - power_factor_bp) * 10LL;
+                    detail_l7::CopyBoundedAscii(rec.event_code, "POWER_FACTOR_SURCHARGE");
+                }
+                break;
+            }
+            case UtilityProvider::KEYSTONE_GAS_ELECTRIC: {
+                detail_l7::CopyBoundedAscii(rec.agency_name, "Keystone Gas & Electric");
+                detail_l7::CopyBoundedAscii(rec.event_code, "FIXED_PIPELINE_RIDER");
+                rec.charge_cents = kKeystoneFixedDeliveryCents + kKeystonePipelineRiderCents +
+                                   static_cast<int64_t>(peak_kwh + offpeak_kwh) * 20LL;
+                break;
+            }
+        }
+        return rec;
+    }
+
+    [[nodiscard]] static OutstandingUtilityBillRecord TriggerSmartMeterRemoteDisconnect(
+        UtilityProvider provider,
+        uint64_t timestamp_sec,
+        std::string_view reason_code,
+        AdversaryDesEngine* opt_engine = nullptr,
+        std::vector<AdversaryEvent>* opt_bus_events = nullptr) {
+        OutstandingUtilityBillRecord rec{};
+        rec.timestamp_sec = timestamp_sec;
+        rec.provider = provider;
+        rec.smart_meter_remote_disconnected = true;
+        rec.disconnect_warning_emitted = true;
+        rec.penalty_cents = 15'000LL;
+        detail_l7::CopyBoundedAscii(
+            rec.agency_name,
+            (provider == UtilityProvider::AMERI_GRID)
+                ? "AmeriGrid"
+                : ((provider == UtilityProvider::METRO_POWER) ? "MetroPower" : "Keystone Gas & Electric"));
+        detail_l7::CopyBoundedAscii(rec.event_code, reason_code);
+
+        AdversaryEvent ev{};
+        ev.timestamp_sec = timestamp_sec;
+        ev.sim_day = timestamp_sec / 86400ULL;
+        ev.type = AdversaryEventType::UTILITY_DISCONNECT_ORDER;
+        ev.agency_or_monopoly = std::string(rec.agency_name.data());
+        ev.description = "Smart meter remote disconnect hook executed";
+        ev.financial_impact_cents = rec.penalty_cents;
+        ev.SyncAliases();
+        if (opt_engine != nullptr) {
+            opt_engine->InjectImmediateEvent(ev);
+        }
+        if (opt_bus_events != nullptr) {
+            opt_bus_events->push_back(ev);
+        }
+        return rec;
+    }
+};
+
+// --- SS-EP7-003: Municipal Code Rulebooks (NFPA 855, UPC, NEC §690) ---
+enum class MunicipalCodeViolationKind : uint8_t {
+    NONE                        = 0U,
+    NFPA_855_BATTERY_CLEARANCE  = 1U,
+    UPC_GREYWATER_PERMIT        = 2U,
+    NEC_690_RAPID_SHUTDOWN      = 3U
+};
+
+struct alignas(8) MunicipalSiteComplianceInput {
+    uint64_t entity_id{1ULL};
+    int32_t  battery_clearance_mm{1000};
+    int32_t  battery_capacity_kwh{0};
+    bool has_upc_greywater_permit{true};
+    bool gravity_greywater_installed{false};
+    bool nec_690_rapid_shutdown_present{true};
+    bool nec_690_certified_contractor_signed{true};
+    bool appeal_filed{false};
+    bool violation_cured{false};
+    [[maybe_unused]] uint8_t pad_0_[2]{0U};
+};
+static_assert(sizeof(MunicipalSiteComplianceInput) == 24, "MunicipalSiteComplianceInput must be 24 bytes.");
+static_assert(alignof(MunicipalSiteComplianceInput) == 8, "MunicipalSiteComplianceInput must align to 8 bytes.");
+
+struct alignas(8) MunicipalComplianceResult {
+    int64_t  fine_cents{0LL};
+    uint32_t citation_day{0U};
+    uint32_t cure_deadline_day{0U};
+    MunicipalCodeViolationKind violation{MunicipalCodeViolationKind::NONE};
+    MunicipalFsmState fsm_state{MunicipalFsmState::STATE_IDLE};
+    bool l4_construction_work_tokens_locked{false};
+    bool citation_active{false};
+    [[maybe_unused]] uint8_t pad_0_[4]{0U};
+    std::array<char, 64> code_reference{};
+};
+static_assert(sizeof(MunicipalComplianceResult) == 88, "MunicipalComplianceResult must be 88 bytes.");
+static_assert(alignof(MunicipalComplianceResult) == 8, "MunicipalComplianceResult must align to 8 bytes.");
+
+class MunicipalCodeComplianceEvaluator {
+public:
+    [[nodiscard]] MunicipalComplianceResult InspectSite(
+        const MunicipalSiteComplianceInput& in,
+        uint32_t sim_day,
+        AdversaryDesEngine* opt_engine = nullptr) {
+        current_ = MunicipalComplianceResult{};
+        current_.citation_day = sim_day;
+
+        if (!in.violation_cured &&
+            in.battery_capacity_kwh > 0 &&
+            static_cast<uint32_t>(std::max(0, in.battery_clearance_mm)) < kNfpa855MinBatteryClearanceMm) {
+            current_.violation = MunicipalCodeViolationKind::NFPA_855_BATTERY_CLEARANCE;
+            detail_l7::CopyBoundedAscii(current_.code_reference, "NFPA 855 (< 914mm / 3ft property clearance)");
+            current_.fine_cents = 25'000LL;
+        } else if (!in.violation_cured &&
+                   in.gravity_greywater_installed &&
+                   !in.has_upc_greywater_permit) {
+            current_.violation = MunicipalCodeViolationKind::UPC_GREYWATER_PERMIT;
+            detail_l7::CopyBoundedAscii(current_.code_reference, "UPC Ch. 15 Unpermitted Gravity Greywater");
+            current_.fine_cents = 18'000LL;
+        } else if (!in.violation_cured &&
+                   (!in.nec_690_rapid_shutdown_present || !in.nec_690_certified_contractor_signed)) {
+            current_.violation = MunicipalCodeViolationKind::NEC_690_RAPID_SHUTDOWN;
+            detail_l7::CopyBoundedAscii(current_.code_reference, "NEC Sec. 690 Rapid Shutdown / Certified Contractor");
+            current_.fine_cents = 30'000LL;
+        } else {
+            current_.fsm_state = MunicipalFsmState::STATE_IDLE;
+            detail_l7::CopyBoundedAscii(current_.code_reference, "COMPLIANT");
+            return current_;
+        }
+
+        current_.fsm_state = MunicipalFsmState::STATE_CITATION_ISSUED;
+        current_.citation_active = true;
+        current_.cure_deadline_day = sim_day + kMunicipalCurePeriodDays;
+        current_.l4_construction_work_tokens_locked = false;
+
+        if (opt_engine != nullptr) {
+            AdversaryEvent ev{};
+            ev.timestamp_sec = static_cast<uint64_t>(sim_day) * 86400ULL;
+            ev.sim_day = sim_day;
+            ev.type = AdversaryEventType::MUNICIPAL_CITATION_ISSUED;
+            ev.fsm_state = MunicipalFsmState::STATE_CITATION_ISSUED;
+            ev.cure_period_days = kMunicipalCurePeriodDays;
+            ev.financial_impact_cents = current_.fine_cents;
+            ev.agency_or_monopoly = "Municipal Department of Building Inspection";
+            ev.description = std::string(current_.code_reference.data());
+            ev.SyncAliases();
+            opt_engine->InjectImmediateEvent(ev);
+        }
+        return current_;
+    }
+
+    [[nodiscard]] MunicipalComplianceResult AdvanceComplianceDay(
+        uint32_t current_day,
+        const MunicipalSiteComplianceInput& in,
+        AdversaryDesEngine* opt_engine = nullptr) {
+        if (!current_.citation_active) {
+            return current_;
+        }
+        if (in.violation_cured) {
+            current_.citation_active = false;
+            current_.violation = MunicipalCodeViolationKind::NONE;
+            current_.fsm_state = MunicipalFsmState::STATE_IDLE;
+            current_.l4_construction_work_tokens_locked = false;
+            return current_;
+        }
+        if (!in.appeal_filed &&
+            current_.fsm_state == MunicipalFsmState::STATE_CITATION_ISSUED &&
+            current_day >= current_.cure_deadline_day) {
+            current_.fsm_state = MunicipalFsmState::STATE_STOP_WORK_ORDER;
+            current_.l4_construction_work_tokens_locked = true;
+            if (opt_engine != nullptr) {
+                AdversaryEvent stop{};
+                stop.timestamp_sec = static_cast<uint64_t>(current_day) * 86400ULL;
+                stop.sim_day = current_day;
+                stop.type = AdversaryEventType::MUNICIPAL_STOP_WORK_ORDER;
+                stop.fsm_state = MunicipalFsmState::STATE_STOP_WORK_ORDER;
+                stop.financial_impact_cents = current_.fine_cents;
+                stop.agency_or_monopoly = "Municipal Department of Building Inspection";
+                stop.description = "30-day cure period expired: STATE_STOP_WORK_ORDER locking L4 WorkTokens";
+                stop.SyncAliases();
+                opt_engine->InjectImmediateEvent(stop);
+            }
+        }
+        return current_;
+    }
+
+    [[nodiscard]] const MunicipalComplianceResult& Current() const noexcept { return current_; }
+
+private:
+    MunicipalComplianceResult current_{};
+};
+
+// --- SS-EP7-004: Legacy Fiat Banking Gateway (Stripe / Plaid Mock Microservice) ---
+struct alignas(8) RollingReserveTranche {
+    int64_t  amount_cents{0LL};
+    uint64_t release_day{0ULL};
+};
+static_assert(sizeof(RollingReserveTranche) == 16, "RollingReserveTranche must be 16 bytes.");
+
+struct alignas(8) FiatChargeResult {
+    int64_t  gross_cents{0LL};
+    int64_t  fee_cents{0LL};
+    int64_t  rolling_reserve_held_cents{0LL};
+    int64_t  net_settled_cents{0LL};
+    int64_t  chargeback_penalty_cents{0LL};
+    uint64_t reserve_release_day{0ULL};
+    bool     approved{false};
+    bool     account_frozen{false};
+    [[maybe_unused]] uint8_t pad_0_[6]{0U};
+};
+static_assert(sizeof(FiatChargeResult) == 56, "FiatChargeResult must be 56 bytes.");
+static_assert(alignof(FiatChargeResult) == 8, "FiatChargeResult must align to 8 bytes.");
+
+class LegacyBankingGatewayMock {
+public:
+    FiatChargeResult ProcessDailySaleBatch(
+        uint64_t sim_day,
+        int64_t gross_sale_cents,
+        AdversaryDesEngine* opt_engine = nullptr) {
+        ReleaseMaturedReserves(sim_day);
+
+        FiatChargeResult res{};
+        res.gross_cents = gross_sale_cents;
+        if (gross_sale_cents <= 0LL) {
+            return res;
+        }
+        if (account_frozen_) {
+            frozen_held_cents_ += gross_sale_cents;
+            res.account_frozen = true;
+            res.approved = false;
+            return res;
+        }
+
+        // 3.5% + $0.30 interchange fee (integer basis-point truncation)
+        res.fee_cents = (gross_sale_cents * static_cast<int64_t>(kStripeInterchangeFeeBp)) / 10'000LL +
+                        kStripeFixedFeeCents;
+        // 20% 180-day rolling reserve hold
+        res.rolling_reserve_held_cents =
+            (gross_sale_cents * static_cast<int64_t>(kStripeRollingReserveBp)) / 10'000LL;
+        res.reserve_release_day = sim_day + kStripeRollingReserveDays;
+        reserve_tranches_.push_back({res.rolling_reserve_held_cents, res.reserve_release_day});
+        rolling_reserve_total_cents_ += res.rolling_reserve_held_cents;
+
+        if (last_volume_day_ != sim_day) {
+            if (last_volume_day_ != UINT64_MAX &&
+                sim_day == last_volume_day_ + 1ULL &&
+                daily_volume_cents_ > kStripeDailyHoldThresholdCents) {
+                ++consecutive_surge_days_;
+            } else {
+                consecutive_surge_days_ = 0U;
+            }
+            last_volume_day_ = sim_day;
+            daily_volume_cents_ = 0LL;
+        }
+        daily_volume_cents_ += gross_sale_cents;
+
+        // Track current day > $2,500 threshold; freeze when active streak hits 3 consecutive days
+        uint32_t current_streak = consecutive_surge_days_;
+        if (daily_volume_cents_ > kStripeDailyHoldThresholdCents) {
+            ++current_streak;
+        } else {
+            current_streak = 0U;
+        }
+
+        if (current_streak >= kStripeHoldConsecutiveDays) {
+            account_frozen_ = true;
+            frozen_held_cents_ += (gross_sale_cents - res.fee_cents);
+            res.net_settled_cents = 0LL;
+            res.account_frozen = true;
+            res.approved = false;
+            consecutive_surge_days_ = current_streak;
+
+            if (opt_engine != nullptr) {
+                AdversaryEvent freeze_ev{};
+                freeze_ev.timestamp_sec = sim_day * 86400ULL;
+                freeze_ev.sim_day = sim_day;
+                freeze_ev.type = AdversaryEventType::BANKING_ALGORITHMIC_FREEZE;
+                freeze_ev.cure_period_days = kStripeDocumentDemandDays;
+                freeze_ev.financial_impact_cents = frozen_held_cents_;
+                freeze_ev.agency_or_monopoly = "Stripe / Plaid Commercial Gateway";
+                freeze_ev.description = "AccountFreezeEvent: 100% algorithmic fiat hold (14-day document demand notice)";
+                freeze_ev.SyncAliases();
+                opt_engine->InjectImmediateEvent(freeze_ev);
+            }
+            return res;
+        }
+
+        res.approved = true;
+        res.net_settled_cents = gross_sale_cents - res.fee_cents - res.rolling_reserve_held_cents;
+        settled_liquid_cents_ += std::max<int64_t>(0LL, res.net_settled_cents);
+        return res;
+    }
+
+    int64_t ProcessChargebackDispute(int64_t disputed_cents) noexcept {
+        if (disputed_cents <= 0LL) {
+            return 0LL;
+        }
+        const int64_t debit = disputed_cents + kStripeChargebackPenaltyCents;
+        settled_liquid_cents_ -= debit;
+        total_chargebacks_cents_ += debit;
+        return debit;
+    }
+
+    void ReleaseMaturedReserves(uint64_t sim_day) noexcept {
+        for (auto it = reserve_tranches_.begin(); it != reserve_tranches_.end();) {
+            if (sim_day >= it->release_day) {
+                rolling_reserve_total_cents_ -= it->amount_cents;
+                if (!account_frozen_) {
+                    settled_liquid_cents_ += it->amount_cents;
+                } else {
+                    frozen_held_cents_ += it->amount_cents;
+                }
+                it = reserve_tranches_.erase(it);
+            } else {
+                ++it;
+            }
+        }
+    }
+
+    [[nodiscard]] std::string HandleStripeChargeRequestJson(
+        uint64_t sim_day,
+        int64_t gross_cents,
+        AdversaryDesEngine* opt_engine = nullptr) {
+        const FiatChargeResult r = ProcessDailySaleBatch(sim_day, gross_cents, opt_engine);
+        std::string json = "{\"provider\":\"stripe_mock\",\"status\":\"";
+        json += r.account_frozen ? "frozen_hold_100pct" : (r.approved ? "succeeded" : "rejected");
+        json += "\",\"gross_cents\":";
+        detail_l7::AppendInt64Text(json, r.gross_cents);
+        json += ",\"fee_cents\":";
+        detail_l7::AppendInt64Text(json, r.fee_cents);
+        json += ",\"rolling_reserve_cents\":";
+        detail_l7::AppendInt64Text(json, r.rolling_reserve_held_cents);
+        json += ",\"net_settled_cents\":";
+        detail_l7::AppendInt64Text(json, r.net_settled_cents);
+        json += ",\"document_demand_days\":";
+        detail_l7::AppendInt64Text(json, r.account_frozen ? static_cast<int64_t>(kStripeDocumentDemandDays) : 0LL);
+        json += ",\"l3_exergy_ledger_impact\":false}";
+        return json;
+    }
+
+    [[nodiscard]] std::string HandlePlaidBalanceResponseJson() const {
+        std::string json = "{\"provider\":\"plaid_mock\",\"account_frozen\":";
+        json += account_frozen_ ? "true" : "false";
+        json += ",\"available_usd\":\"";
+        detail_l7::AppendUsdFromCents(json, settled_liquid_cents_);
+        json += "\",\"held_reserve_usd\":\"";
+        detail_l7::AppendUsdFromCents(json, rolling_reserve_total_cents_);
+        json += "\",\"frozen_balance_usd\":\"";
+        detail_l7::AppendUsdFromCents(json, frozen_held_cents_);
+        json += "\"}";
+        return json;
+    }
+
+    [[nodiscard]] bool IsAccountFrozen() const noexcept { return account_frozen_; }
+    [[nodiscard]] int64_t SettledLiquidCents() const noexcept { return settled_liquid_cents_; }
+    [[nodiscard]] int64_t RollingReserveCents() const noexcept { return rolling_reserve_total_cents_; }
+    [[nodiscard]] int64_t FrozenHeldCents() const noexcept { return frozen_held_cents_; }
+
+private:
+    std::vector<RollingReserveTranche> reserve_tranches_{};
+    int64_t  settled_liquid_cents_{0LL};
+    int64_t  rolling_reserve_total_cents_{0LL};
+    int64_t  frozen_held_cents_{0LL};
+    int64_t  total_chargebacks_cents_{0LL};
+    int64_t  daily_volume_cents_{0LL};
+    uint64_t last_volume_day_{UINT64_MAX};
+    uint32_t consecutive_surge_days_{0U};
+    bool     account_frozen_{false};
+    [[maybe_unused]] uint8_t pad_tail_[3]{0U};
+};
+
+// --- SS-EP7-005: Tripartite Legal Chassis & Five Anti-Consolidation Firewalls ---
+enum class LegalChassisKind : uint8_t {
+    BMAA_UUNAA_SEC6          = 1U,
+    SUBCHAPTER_T_SSA         = 2U,
+    UCEA_CONSERVATION_EASEMENT = 3U
+};
+
+struct alignas(8) AntiConsolidationFirewallConfig {
+    bool severed_boards_of_directors{false};
+    bool separate_eins_and_bank_accounts{false};
+    bool cross_collateralization_banned{false};
+    bool written_arms_length_ssa_signed{false};
+    bool statutory_partnership_disclaimer_present{false};
+    [[maybe_unused]] uint8_t pad_0_[3]{0U};
+    std::array<char, 32> node_a_ein{};
+    std::array<char, 32> node_b_ein{};
+};
+static_assert(sizeof(AntiConsolidationFirewallConfig) == 72,
+              "AntiConsolidationFirewallConfig must be 72 bytes.");
+static_assert(alignof(AntiConsolidationFirewallConfig) == 8,
+              "AntiConsolidationFirewallConfig must align to 8 bytes.");
+
+struct alignas(8) AntiConsolidationAuditResult {
+    bool    all_five_firewalls_passed{false};
+    bool    alter_ego_piercing_defeated{false};
+    uint8_t passed_firewall_mask{0U};
+    [[maybe_unused]] uint8_t pad_0_[5]{0U};
+};
+static_assert(sizeof(AntiConsolidationAuditResult) == 8,
+              "AntiConsolidationAuditResult must be 8 bytes.");
+
+struct alignas(8) LegalTransportManifest {
+    uint64_t manifest_id{0ULL};
+    int64_t  cost_reimbursement_cents{0LL};
+    int64_t  net_taxable_margin_cents{0LL};
+    int64_t  brokerage_tax_liability_cents{0LL};
+    int64_t  commercial_lease_excise_cents{0LL};
+    int64_t  quantity_mg{0LL};
+    LegalChassisKind chassis_kind{LegalChassisKind::SUBCHAPTER_T_SSA};
+    bool     ucc_art2_excluded{false};
+    bool     exempt_from_commercial_carrier_license{false};
+    bool     anti_consolidation_firewalls_valid{false};
+    [[maybe_unused]] uint8_t pad_0_[4]{0U};
+    std::array<char, 32>  manifest_tag{};
+    std::array<char, 128> statutory_citation{};
+    std::array<char, 256> manifest_text{};
+};
+static_assert(sizeof(LegalTransportManifest) == 472, "LegalTransportManifest must be 472 bytes.");
+static_assert(alignof(LegalTransportManifest) == 8, "LegalTransportManifest must align to 8 bytes.");
+
+class TripartiteLegalChassisEngine {
+public:
+    [[nodiscard]] static AntiConsolidationAuditResult ValidateFiveAntiConsolidationFirewalls(
+        const AntiConsolidationFirewallConfig& cfg) noexcept {
+        AntiConsolidationAuditResult out{};
+        uint8_t mask = 0U;
+        if (cfg.severed_boards_of_directors) {
+            mask |= (1U << 0U);
+        }
+        const bool eins_distinct =
+            (cfg.node_a_ein[0] != '\0') &&
+            (cfg.node_b_ein[0] != '\0') &&
+            (std::string_view(cfg.node_a_ein.data()) != std::string_view(cfg.node_b_ein.data()));
+        if (cfg.separate_eins_and_bank_accounts && eins_distinct) {
+            mask |= (1U << 1U);
+        }
+        if (cfg.cross_collateralization_banned) {
+            mask |= (1U << 2U);
+        }
+        if (cfg.written_arms_length_ssa_signed) {
+            mask |= (1U << 3U);
+        }
+        if (cfg.statutory_partnership_disclaimer_present) {
+            mask |= (1U << 4U);
+        }
+        out.passed_firewall_mask = mask;
+        out.all_five_firewalls_passed = (mask == 0x1FU);
+        out.alter_ego_piercing_defeated = out.all_five_firewalls_passed;
+        return out;
+    }
+
+    [[nodiscard]] static LegalTransportManifest GenerateBmaaManifest(
+        uint64_t manifest_id,
+        std::string_view cargo_desc,
+        int64_t quantity_mg,
+        const AntiConsolidationFirewallConfig& fw) {
+        const auto audit = ValidateFiveAntiConsolidationFirewalls(fw);
+        LegalTransportManifest m{};
+        m.manifest_id = manifest_id;
+        m.chassis_kind = LegalChassisKind::BMAA_UUNAA_SEC6;
+        m.quantity_mg = quantity_mg;
+        m.ucc_art2_excluded = true;
+        m.anti_consolidation_firewalls_valid = audit.all_five_firewalls_passed;
+        detail_l7::CopyBoundedAscii(m.manifest_tag, "BMAA_UUNAA_SEC6");
+        detail_l7::CopyBoundedAscii(m.statutory_citation, "UUNAA Sec. 6 Gratuitous Mutual-Aid Bailment (UCC Art. 2 Excluded)");
+        std::string text = "BMAA MUTUAL-AID MANIFEST | ";
+        text.append(cargo_desc);
+        text += " | margin=$0.00 | UCC-Art2-Excluded";
+        detail_l7::CopyBoundedAscii(m.manifest_text, text);
+        return m;
+    }
+
+    [[nodiscard]] static LegalTransportManifest GenerateSubchapterTSsaManifest(
+        uint64_t manifest_id,
+        std::string_view cargo_desc,
+        int64_t quantity_mg,
+        int64_t actual_cost_reimbursement_cents,
+        const AntiConsolidationFirewallConfig& fw) {
+        const auto audit = ValidateFiveAntiConsolidationFirewalls(fw);
+        LegalTransportManifest m{};
+        m.manifest_id = manifest_id;
+        m.chassis_kind = LegalChassisKind::SUBCHAPTER_T_SSA;
+        m.quantity_mg = quantity_mg;
+        m.cost_reimbursement_cents = actual_cost_reimbursement_cents;
+        m.net_taxable_margin_cents = 0LL;      // Cost-pooling zero margin
+        m.brokerage_tax_liability_cents = 0LL; // 26 U.S.C. Sec. 6045 zero brokerage/barter tax
+        m.exempt_from_commercial_carrier_license = true; // 49 U.S.C. Sec. 13505
+        m.anti_consolidation_firewalls_valid = audit.all_five_firewalls_passed;
+        detail_l7::CopyBoundedAscii(m.manifest_tag, "SUBCHAPTER_T_SSA");
+        detail_l7::CopyBoundedAscii(
+            m.statutory_citation,
+            "26 U.S.C. Secs. 1381-1388 / Sec. 6045 Zero Brokerage / 49 U.S.C. Sec. 13505 Carrier Exempt");
+        std::string text = "SUBCHAPTER-T SSA COST-POOLING MANIFEST | ";
+        text.append(cargo_desc);
+        text += " | reim_cents=";
+        detail_l7::AppendInt64Text(text, actual_cost_reimbursement_cents);
+        text += " | 26USC6045_tax=0 | 49USC13505=exempt";
+        detail_l7::CopyBoundedAscii(m.manifest_text, text);
+        return m;
+    }
+
+    [[nodiscard]] static LegalTransportManifest GenerateUceaEasementManifest(
+        uint64_t manifest_id,
+        std::string_view corridor_desc,
+        const AntiConsolidationFirewallConfig& fw) {
+        const auto audit = ValidateFiveAntiConsolidationFirewalls(fw);
+        LegalTransportManifest m{};
+        m.manifest_id = manifest_id;
+        m.chassis_kind = LegalChassisKind::UCEA_CONSERVATION_EASEMENT;
+        m.commercial_lease_excise_cents = 0LL;
+        m.anti_consolidation_firewalls_valid = audit.all_five_firewalls_passed;
+        detail_l7::CopyBoundedAscii(m.manifest_tag, "UCEA_EASEMENT");
+        detail_l7::CopyBoundedAscii(m.statutory_citation, "Uniform Conservation Easement Act Real Servitude (0 Lease Excise)");
+        std::string text = "UCEA UTILITY EASEMENT | ";
+        text.append(corridor_desc);
+        text += " | excise_cents=0";
+        detail_l7::CopyBoundedAscii(m.manifest_text, text);
+        return m;
+    }
+};
+
+// --- SS-EP7-006: Systemic Legal Blinding, IEEE 1547 Sanitizer, Residual Export & Omega ---
+inline constexpr uint32_t kNaicsAgriculturalGreenhouse = 1114U;
+inline constexpr uint32_t kNaicsItInfrastructure       = 5415U;
+inline constexpr uint32_t kNaicsElectricalContractors  = 2382U;
+
+[[nodiscard]] constexpr bool IsValidBlindNaicsCode(uint32_t naics_code) noexcept {
+    return naics_code == kNaicsAgriculturalGreenhouse ||
+           naics_code == kNaicsItInfrastructure ||
+           naics_code == kNaicsElectricalContractors;
+}
+
+struct alignas(8) UnsanitizedInternalGridFrame {
+    uint64_t timestamp_hlc_ms{0ULL};
+    int64_t  pcc_net_export_mw{0LL};
+    int64_t  pcc_voltage_mv{240'000LL};
+    int64_t  internal_battery_cell_mv{3'650LL};
+    int64_t  internal_subcircuit_kitchen_mw{1'800'000LL};
+    uint32_t grid_freq_mhz{60'000U};
+    uint32_t naics_code{kNaicsAgriculturalGreenhouse};
+    std::array<char, 64> internal_steward_did{};
+    std::array<char, 64> internal_subcircuit_log{};
+};
+static_assert(sizeof(UnsanitizedInternalGridFrame) == 176,
+              "UnsanitizedInternalGridFrame must be 176 bytes.");
+
+struct alignas(8) SanitizedIeee1547Report {
+    uint64_t timestamp_hlc_ms{0ULL};
+    int64_t  pcc_net_export_mw{0LL};
+    int64_t  pcc_voltage_mv{240'000LL};
+    uint32_t grid_freq_mhz{60'000U};
+    uint32_t naics_code{kNaicsAgriculturalGreenhouse};
+    bool     ieee1547_compliant{false};
+    bool     internal_subcircuits_stripped{false};
+    bool     battery_cell_logs_stripped{false};
+    bool     member_dids_stripped{false};
+    [[maybe_unused]] uint8_t pad_0_[4]{0U};
+    std::array<char, 64> standard_pcc_summary{};
+};
+static_assert(sizeof(SanitizedIeee1547Report) == 104, "SanitizedIeee1547Report must be 104 bytes.");
+static_assert(alignof(SanitizedIeee1547Report) == 8, "SanitizedIeee1547Report must align to 8 bytes.");
+
+[[nodiscard]] inline SanitizedIeee1547Report SanitizeTelemetryForIeee1547(
+    const UnsanitizedInternalGridFrame& internal) noexcept {
+    SanitizedIeee1547Report out{};
+    out.timestamp_hlc_ms = internal.timestamp_hlc_ms;
+    out.pcc_net_export_mw = internal.pcc_net_export_mw;
+    out.pcc_voltage_mv = internal.pcc_voltage_mv;
+    out.grid_freq_mhz = internal.grid_freq_mhz;
+    out.naics_code = IsValidBlindNaicsCode(internal.naics_code)
+                         ? internal.naics_code
+                         : kNaicsAgriculturalGreenhouse;
+    out.ieee1547_compliant =
+        (out.pcc_voltage_mv >= 211'200LL && out.pcc_voltage_mv <= 264'000LL &&
+         out.grid_freq_mhz >= 59'300U && out.grid_freq_mhz <= 60'500U);
+    // Explicitly never copy internal_subcircuit_*, internal_battery_cell_*, or internal_steward_did
+    out.internal_subcircuits_stripped = true;
+    out.battery_cell_logs_stripped    = true;
+    out.member_dids_stripped          = true;
+    detail_l7::CopyBoundedAscii(out.standard_pcc_summary, "IEEE-1547-PCC-AGGREGATE-ONLY");
+    return out;
+}
+
+[[nodiscard]] constexpr int64_t ComputeResidualExportCeiling(
+    int64_t available_a,
+    int64_t ecological_floor_f,
+    int64_t survival_baseline_b,
+    int64_t community_commitments_c,
+    int64_t operational_overhead_o,
+    int64_t maintenance_margin_m) noexcept {
+    const int64_t reserved =
+        ecological_floor_f + survival_baseline_b + community_commitments_c +
+        operational_overhead_o + maintenance_margin_m;
+    return (available_a > reserved) ? (available_a - reserved) : 0LL;
+}
+
+struct alignas(8) SubpoenaImmunityAttestation {
+    bool contains_corporate_filings{true};
+    bool contains_payroll_or_utility_logs{true};
+    bool contains_member_dids{false};
+    bool contains_private_keys{false};
+    bool contains_voting_weights{false};
+    bool contains_internal_exergy_ledgers{false};
+    bool immunity_certified{false};
+    [[maybe_unused]] uint8_t pad_0_[1]{0U};
+};
+static_assert(sizeof(SubpoenaImmunityAttestation) == 8,
+              "SubpoenaImmunityAttestation must be 8 bytes.");
+
+struct alignas(8) ScenarioOmegaDecouplingState {
+    uint32_t sustained_viability_bp{0U};
+    uint32_t consecutive_days_above_threshold{0U};
+    bool     steward_council_confirmed{false};
+    bool     trigger_disconnect{false};
+    bool     ats_contactor_tripped{false};
+    bool     l6_l7_sock_unlinked{false};
+    bool     adversary_db_shredded{false};
+    [[maybe_unused]] uint8_t pad_0_[3]{0U};
+};
+static_assert(sizeof(ScenarioOmegaDecouplingState) == 16,
+              "ScenarioOmegaDecouplingState must be 16 bytes.");
+
+[[nodiscard]] constexpr ScenarioOmegaDecouplingState EvaluateScenarioOmegaDecoupling(
+    uint32_t viability_bp,
+    uint32_t consecutive_days,
+    bool steward_council_confirmed) noexcept {
+    ScenarioOmegaDecouplingState st{};
+    st.sustained_viability_bp = viability_bp;
+    st.consecutive_days_above_threshold = consecutive_days;
+    st.steward_council_confirmed = steward_council_confirmed;
+    if (viability_bp >= kScenarioOmegaMinViabilityBp &&
+        consecutive_days >= kScenarioOmegaMinConsecutiveDays &&
+        steward_council_confirmed) {
+        st.trigger_disconnect = true;
+        st.ats_contactor_tripped = true;
+    }
+    return st;
+}
+
 } // namespace collective::l7
 
 namespace oasis::adversary {
@@ -1196,4 +2061,29 @@ namespace oasis::adversary {
     using collective::l7::InjectBurstPipeAcousticPreemption;
     using collective::l7::InjectScavengedL7BlindMidBatchFault;
     using collective::l7::RunAllBoundlessChaosSuites;
+    using collective::l7::GoldenCalibrationReport;
+    using collective::l7::VerifyLevel2GoldenCalibration90Days;
+    using collective::l7::UtilityProvider;
+    using collective::l7::OutstandingUtilityBillRecord;
+    using collective::l7::UtilityMonopolyEmulator;
+    using collective::l7::MunicipalCodeViolationKind;
+    using collective::l7::MunicipalSiteComplianceInput;
+    using collective::l7::MunicipalComplianceResult;
+    using collective::l7::MunicipalCodeComplianceEvaluator;
+    using collective::l7::RollingReserveTranche;
+    using collective::l7::FiatChargeResult;
+    using collective::l7::LegacyBankingGatewayMock;
+    using collective::l7::LegalChassisKind;
+    using collective::l7::AntiConsolidationFirewallConfig;
+    using collective::l7::AntiConsolidationAuditResult;
+    using collective::l7::LegalTransportManifest;
+    using collective::l7::TripartiteLegalChassisEngine;
+    using collective::l7::IsValidBlindNaicsCode;
+    using collective::l7::UnsanitizedInternalGridFrame;
+    using collective::l7::SanitizedIeee1547Report;
+    using collective::l7::SanitizeTelemetryForIeee1547;
+    using collective::l7::ComputeResidualExportCeiling;
+    using collective::l7::SubpoenaImmunityAttestation;
+    using collective::l7::ScenarioOmegaDecouplingState;
+    using collective::l7::EvaluateScenarioOmegaDecoupling;
 } // namespace oasis::adversary

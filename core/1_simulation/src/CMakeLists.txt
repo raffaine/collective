@@ -67,6 +67,10 @@ else()
         endif()
     endif()
     find_package(OpenSSL REQUIRED)
+    find_package(SQLite3 REQUIRED)
+    if(APPLE AND TARGET SQLite3::SQLite3)
+        set_target_properties(SQLite3::SQLite3 PROPERTIES INTERFACE_INCLUDE_DIRECTORIES "")
+    endif()
 
     enable_testing()
 
@@ -164,10 +168,18 @@ else()
         add_executable(col_adversaryd "${COL_ADVERSARYD_SRC}")
         target_include_directories(col_adversaryd PRIVATE 
             ${CMAKE_CURRENT_SOURCE_DIR}
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/stack
             ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-adversaryd
+        )
+        target_compile_options(col_adversaryd PRIVATE
+            -Wall
+            -Wextra
+            -Wpadded
+            -Werror
         )
         target_link_libraries(col_adversaryd PRIVATE 
             spdlog::spdlog
+            SQLite3::SQLite3
             $<$<PLATFORM_ID:Linux>:rt>
         )
     endif()
@@ -1229,6 +1241,55 @@ else()
             $<$<PLATFORM_ID:Linux>:rt>
         )
         add_test(NAME Epic1CognitivePsychologyLyapunovAndStrangeMoodTests COMMAND test_epic1_cognitive_psychology_lyapunov_and_strange_mood)
+    endif()
+
+    # Native Catch2 Layer 7 Legal Carapace, Tariff, SQLite3 & Systemic Blinding Tests (Sprint 32 - Suite #43)
+    if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/tests/test_l7_legal_carapace_and_blinding.cpp")
+        add_executable(test_l7_legal_carapace_and_blinding tests/test_l7_legal_carapace_and_blinding.cpp)
+        target_include_directories(test_l7_legal_carapace_and_blinding PRIVATE
+            ${CMAKE_CURRENT_SOURCE_DIR}
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/stack
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-adversaryd
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-storaged
+        )
+        target_compile_options(test_l7_legal_carapace_and_blinding PRIVATE
+            -Wall
+            -Wextra
+            -Wpadded
+            -Werror
+        )
+        target_link_libraries(test_l7_legal_carapace_and_blinding PRIVATE
+            Catch2::Catch2WithMain
+            spdlog::spdlog
+            SQLite3::SQLite3
+            $<$<PLATFORM_ID:Linux>:rt>
+        )
+        add_test(NAME L7LegalCarapaceAndBlindingTests COMMAND test_l7_legal_carapace_and_blinding)
+    endif()
+
+    # Native Catch2 Epic 6 Core Physics, Spatial Chunk & Boundary Attenuation Tests (Sprint 32 - Suite #44)
+    if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/tests/test_epic6_core_physics_and_boundary.cpp")
+        add_executable(test_epic6_core_physics_and_boundary tests/test_epic6_core_physics_and_boundary.cpp)
+        target_include_directories(test_epic6_core_physics_and_boundary PRIVATE
+            ${CMAKE_CURRENT_SOURCE_DIR}
+        )
+        target_compile_options(test_epic6_core_physics_and_boundary PRIVATE
+            -Wall
+            -Wextra
+            -Wpadded
+            -Werror
+        )
+        target_link_libraries(test_epic6_core_physics_and_boundary PRIVATE
+            Catch2::Catch2WithMain
+            $<IF:$<TARGET_EXISTS:flecs::flecs>,flecs::flecs,flecs::flecs_static>
+            $<TARGET_NAME_IF_EXISTS:SDL2::SDL2main>
+            $<IF:$<TARGET_EXISTS:SDL2::SDL2>,SDL2::SDL2,SDL2::SDL2-static>
+            glm::glm
+            spdlog::spdlog
+            $<$<PLATFORM_ID:Linux>:rt>
+        )
+        add_test(NAME Epic6CorePhysicsAndBoundaryTests COMMAND test_epic6_core_physics_and_boundary)
     endif()
 endif()
 

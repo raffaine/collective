@@ -168,6 +168,9 @@ struct SocialMutualAidComponent {
     static constexpr size_t MAX_NPCS = 16;
     NpcBond bonds[MAX_NPCS]{};
     size_t count{0};
+#if SIZE_MAX == 0xFFFFFFFFu
+    [[maybe_unused]] uint32_t wasm_pad_{0u};
+#endif
 
     [[nodiscard]] double EvaluatePhi() const noexcept {
         double sum = 0.0;
@@ -188,6 +191,9 @@ struct PeerMeshComponent {
     static constexpr double D0 = 1.0; // 1.0 km reference distance
     PeerNode peers[MAX_PEERS]{};
     size_t count{0};
+#if SIZE_MAX == 0xFFFFFFFFu
+    [[maybe_unused]] uint32_t wasm_pad_{0u};
+#endif
     double max_capacity{5.0}; // p_max = 5.0 default
 
     [[nodiscard]] double EvaluatePhi() const noexcept {
@@ -204,7 +210,6 @@ struct PeerMeshComponent {
 struct BoundaryInterfaceComponent {
     static constexpr double LAMBDA_MIN = IRREDUCIBLE_THREAT_FLOOR;
 
-    LegacyRegime regime{LegacyRegime::UnderScrutiny};
     double alpha{1.0};
     double beta{1.0};
     double gamma{1.0};
@@ -215,8 +220,10 @@ struct BoundaryInterfaceComponent {
     double countdown_timer{50.0}; // Inter-arrival timer (seconds)
     double time_to_next_shock{50.0};
     uint64_t total_shocks{0};
+    LegacyRegime regime{LegacyRegime::UnderScrutiny};
     BoundaryShockType last_shock_type{BoundaryShockType::None};
     BoundaryShockType last_shock{BoundaryShockType::None};
+    [[maybe_unused]] uint8_t pad_[5]{0u, 0u, 0u, 0u, 0u};
 
     static constexpr double GetRegimeBaseLambda(LegacyRegime r) noexcept {
         return GetRegimeBaseIntensity(r);
@@ -231,6 +238,90 @@ struct BoundaryInterfaceComponent {
         return CalculatePoissonArrivalIntensity(lambda_r, psi_val, l_min);
     }
 };
+
+// STORY-4.2 Live Parcel Stock Coupling & Day-1 Epsilon Guard Evaluation (Zero Heap Allocations)
+struct alignas(8) ParcelBoundaryStocks {
+    double       solar_stored_kwh{0.0};
+    double       energy_consumed_kwh{0.0};
+    double       energy_legacy_kwh{0.0};
+    double       rain_stored_liters{0.0};
+    double       water_consumed_liters{0.0};
+    double       depaved_area_sqm{0.0};
+    double       total_lot_area_sqm{100.0};
+    double       social_trust_hours_sum{0.0};
+    double       peer_mesh_raw_sum{0.0};
+    double       peer_mesh_max_capacity{5.0};
+    LegacyRegime regime{LegacyRegime::UnderScrutiny};
+    uint8_t      pad_[7]{0u, 0u, 0u, 0u, 0u, 0u, 0u};
+};
+static_assert(sizeof(ParcelBoundaryStocks) == 88u, "ParcelBoundaryStocks must be 88 bytes.");
+static_assert(alignof(ParcelBoundaryStocks) == 8u, "ParcelBoundaryStocks must be 8-byte aligned.");
+
+struct alignas(8) BoundaryAttenuationSnapshot {
+    double  energy_sustainability{1.0};
+    double  water_sustainability{1.0};
+    double  autarky_ratio{1.0};
+    double  phi_infrastructure{0.0};
+    double  phi_social{0.0};
+    double  phi_mesh{0.0};
+    double  psi{0.0};
+    double  lambda_base{0.020};
+    double  lambda_attenuated{0.020};
+    double  attenuation_fraction{0.0};
+    bool    is_finite{true};
+    bool    exceeds_85_pct_attenuation{false};
+    uint8_t pad_[6]{0u, 0u, 0u, 0u, 0u, 0u};
+};
+static_assert(sizeof(BoundaryAttenuationSnapshot) == 88u, "BoundaryAttenuationSnapshot must be 88 bytes.");
+static_assert(alignof(BoundaryAttenuationSnapshot) == 8u, "BoundaryAttenuationSnapshot must be 8-byte aligned.");
+
+[[nodiscard]] inline BoundaryAttenuationSnapshot EvaluateLiveParcelAttenuation(
+    const ParcelBoundaryStocks& stocks,
+    double alpha = 1.0,
+    double beta  = 1.0,
+    double gamma = 1.0,
+    double delta = 0.01
+) noexcept {
+    const double solar_stored    = std::max(0.0, stocks.solar_stored_kwh);
+    const double e_consumed      = std::max(0.0, stocks.energy_consumed_kwh);
+    const double e_legacy        = std::max(0.0, stocks.energy_legacy_kwh);
+    const double rain_stored     = std::max(0.0, stocks.rain_stored_liters);
+    const double w_consumed      = std::max(0.0, stocks.water_consumed_liters);
+    const double lot_area        = (stocks.total_lot_area_sqm > 0.0) ? stocks.total_lot_area_sqm : 100.0;
+    const double depaved_area    = std::clamp(stocks.depaved_area_sqm, 0.0, lot_area);
+    const double trust_hours     = std::max(0.0, stocks.social_trust_hours_sum);
+    const double mesh_raw        = std::max(0.0, stocks.peer_mesh_raw_sum);
+    const double mesh_cap        = (stocks.peer_mesh_max_capacity > 0.0) ? stocks.peer_mesh_max_capacity : 5.0;
+
+    BoundaryAttenuationSnapshot out{};
+    out.energy_sustainability = CalculateEnergySustainability(solar_stored, e_consumed, GENESIS_EPSILON);
+    out.water_sustainability  = CalculateWaterSustainability(rain_stored, w_consumed, GENESIS_EPSILON);
+    out.autarky_ratio         = CalculateAutarkyRatio(solar_stored, e_legacy, GENESIS_EPSILON);
+    out.phi_infrastructure    = CalculateInfrastructureAutarky(
+        solar_stored, e_consumed, rain_stored, w_consumed, depaved_area, lot_area, GENESIS_EPSILON
+    );
+    out.phi_social            = CalculateSocialIntegration(trust_hours);
+    out.phi_mesh              = CalculateMeshProximity(mesh_raw, mesh_cap);
+    out.psi                   = CalculateSovereignAttenuation(
+        out.phi_infrastructure, out.phi_social, out.phi_mesh, alpha, beta, gamma, delta
+    );
+    out.lambda_base           = GetRegimeBaseIntensity(stocks.regime);
+    out.lambda_attenuated     = CalculatePoissonArrivalIntensity(stocks.regime, out.psi, IRREDUCIBLE_THREAT_FLOOR);
+    out.attenuation_fraction  = (out.lambda_base > 0.0)
+                                    ? std::clamp((out.lambda_base - out.lambda_attenuated) / out.lambda_base, 0.0, 1.0)
+                                    : 0.0;
+    out.is_finite             = std::isfinite(out.energy_sustainability) &&
+                                std::isfinite(out.water_sustainability) &&
+                                std::isfinite(out.autarky_ratio) &&
+                                std::isfinite(out.phi_infrastructure) &&
+                                std::isfinite(out.phi_social) &&
+                                std::isfinite(out.phi_mesh) &&
+                                std::isfinite(out.psi) &&
+                                std::isfinite(out.lambda_attenuated) &&
+                                std::isfinite(out.attenuation_fraction);
+    out.exceeds_85_pct_attenuation = out.is_finite && (out.attenuation_fraction > 0.85);
+    return out;
+}
 
 } // namespace boundary
 } // namespace oasis

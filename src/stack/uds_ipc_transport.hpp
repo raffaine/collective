@@ -7,6 +7,27 @@
 #include <cstring>
 #include <string>
 #include <string_view>
+#include <utility>
+
+#if defined(__clang__)
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wpadded"
+#elif defined(__GNUC__)
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wpadded"
+#endif
+
+#if __has_include("uhai/uhai_ring_buffer.hpp")
+#include "uhai/uhai_ring_buffer.hpp"
+#else
+#include "../../core/1_simulation/src/uhai/uhai_ring_buffer.hpp"
+#endif
+
+#if defined(__clang__)
+#pragma clang diagnostic pop
+#elif defined(__GNUC__)
+#pragma GCC diagnostic pop
+#endif
 
 #ifndef __EMSCRIPTEN__
 #include <fcntl.h>
@@ -430,6 +451,395 @@ private:
     int                      listen_fd_{-1};
     [[maybe_unused]] uint32_t reserved_pad_{0U};
     std::string              socket_path_{};
+};
+
+// ============================================================================
+// Sprint 32 (SS-EP7-007): Strict Inward L7->L6->L5->L4->L3->L2->UHAI
+// Migration Wave UDS Framing & 5-Hop Relay Pipeline (Zero Non-Adjacent Hops)
+// ============================================================================
+
+inline constexpr std::string_view kMigrationWaveFramePrefix = "MIGWAVE_V1|";
+inline constexpr std::string_view kPollMigrationWaveCmd   = "POLL_MIGRATION_WAVE";
+
+namespace detail_mig {
+
+inline void AppendU64(std::string& out, uint64_t v) {
+    if (v == 0ULL) {
+        out.push_back('0');
+        return;
+    }
+    char buf[24]{};
+    size_t n = 0U;
+    while (v > 0ULL) {
+        buf[n++] = static_cast<char>('0' + (v % 10ULL));
+        v /= 10ULL;
+    }
+    while (n > 0U) {
+        out.push_back(buf[--n]);
+    }
+}
+
+inline void AppendI64(std::string& out, int64_t v) {
+    if (v < 0LL) {
+        out.push_back('-');
+        AppendU64(out, static_cast<uint64_t>(-(v + 1LL)) + 1ULL);
+        return;
+    }
+    AppendU64(out, static_cast<uint64_t>(v));
+}
+
+[[nodiscard]] inline bool ParseU64(std::string_view tok, uint64_t& out) noexcept {
+    if (tok.empty()) {
+        return false;
+    }
+    uint64_t acc = 0ULL;
+    for (unsigned char c : tok) {
+        if (c < '0' || c > '9') {
+            return false;
+        }
+        const uint64_t d = static_cast<uint64_t>(c - '0');
+        if (acc > (UINT64_MAX - d) / 10ULL) {
+            return false;
+        }
+        acc = acc * 10ULL + d;
+    }
+    out = acc;
+    return true;
+}
+
+[[nodiscard]] inline bool ParseI64(std::string_view tok, int64_t& out) noexcept {
+    if (tok.empty()) {
+        return false;
+    }
+    bool neg = false;
+    if (tok.front() == '-') {
+        neg = true;
+        tok.remove_prefix(1U);
+    }
+    uint64_t mag = 0ULL;
+    if (!ParseU64(tok, mag)) {
+        return false;
+    }
+    if (!neg) {
+        if (mag > static_cast<uint64_t>(INT64_MAX)) {
+            return false;
+        }
+        out = static_cast<int64_t>(mag);
+        return true;
+    }
+    if (mag > static_cast<uint64_t>(INT64_MAX) + 1ULL) {
+        return false;
+    }
+    if (mag == static_cast<uint64_t>(INT64_MAX) + 1ULL) {
+        out = INT64_MIN;
+    } else {
+        out = -static_cast<int64_t>(mag);
+    }
+    return true;
+}
+
+} // namespace detail_mig
+
+[[nodiscard]] inline bool EncodeMigrationWaveUdsFrame(
+    uint8_t src_layer,
+    uint8_t dst_layer,
+    const oasis::uhai::MigrationWaveArrivalEvent& ev,
+    std::string& out_frame) {
+    if (!IsValidAdjacentLayerHop(src_layer, dst_layer) ||
+        src_layer != static_cast<uint8_t>(dst_layer + 1U)) {
+        return false;
+    }
+    out_frame.clear();
+    out_frame.reserve(128U);
+    out_frame.append(kMigrationWaveFramePrefix);
+    detail_mig::AppendU64(out_frame, src_layer);
+    out_frame.push_back('|');
+    detail_mig::AppendU64(out_frame, dst_layer);
+    out_frame.push_back('|');
+    detail_mig::AppendU64(out_frame, ev.timestamp_hlc);
+    out_frame.push_back('|');
+    detail_mig::AppendI64(out_frame, ev.caloric_deficit_uj);
+    out_frame.push_back('|');
+    detail_mig::AppendU64(out_frame, ev.wave_id);
+    out_frame.push_back('|');
+    detail_mig::AppendU64(out_frame, ev.deterministic_seed);
+    out_frame.push_back('|');
+    detail_mig::AppendU64(out_frame, ev.legacy_distress_bp);
+    out_frame.push_back('|');
+    detail_mig::AppendU64(out_frame, ev.initial_stress_mean_bp);
+    out_frame.push_back('|');
+    detail_mig::AppendU64(out_frame, ev.cohort_size);
+    out_frame.push_back('|');
+    detail_mig::AppendU64(out_frame, ev.initial_trust_ring);
+    out_frame.push_back('|');
+    detail_mig::AppendU64(out_frame, ev.trigger_reason_code);
+    return true;
+}
+
+[[nodiscard]] inline bool DecodeMigrationWaveUdsFrame(
+    std::string_view frame,
+    uint8_t& out_src,
+    uint8_t& out_dst,
+    oasis::uhai::MigrationWaveArrivalEvent& out_ev) noexcept {
+    if (frame.rfind(kMigrationWaveFramePrefix, 0U) != 0U) {
+        return false;
+    }
+    frame.remove_prefix(kMigrationWaveFramePrefix.size());
+
+    std::array<std::string_view, 11> fields{};
+    for (size_t i = 0U; i < 11U; ++i) {
+        const size_t sep = frame.find('|');
+        if (i < 10U && sep == std::string_view::npos) {
+            return false;
+        }
+        if (i < 10U) {
+            fields[i] = frame.substr(0U, sep);
+            frame.remove_prefix(sep + 1U);
+        } else {
+            if (sep != std::string_view::npos) {
+                return false;
+            }
+            fields[i] = frame;
+        }
+    }
+
+    uint64_t src_v = 0ULL;
+    uint64_t dst_v = 0ULL;
+    uint64_t hlc_v = 0ULL;
+    int64_t  cal_v = 0LL;
+    uint64_t wid_v = 0ULL;
+    uint64_t seed_v = 0ULL;
+    uint64_t dis_v = 0ULL;
+    uint64_t str_v = 0ULL;
+    uint64_t coh_v = 0ULL;
+    uint64_t rng_v = 0ULL;
+    uint64_t rsn_v = 0ULL;
+
+    if (!detail_mig::ParseU64(fields[0], src_v) ||
+        !detail_mig::ParseU64(fields[1], dst_v) ||
+        !detail_mig::ParseU64(fields[2], hlc_v) ||
+        !detail_mig::ParseI64(fields[3], cal_v) ||
+        !detail_mig::ParseU64(fields[4], wid_v) ||
+        !detail_mig::ParseU64(fields[5], seed_v) ||
+        !detail_mig::ParseU64(fields[6], dis_v) ||
+        !detail_mig::ParseU64(fields[7], str_v) ||
+        !detail_mig::ParseU64(fields[8], coh_v) ||
+        !detail_mig::ParseU64(fields[9], rng_v) ||
+        !detail_mig::ParseU64(fields[10], rsn_v)) {
+        return false;
+    }
+
+    if (src_v > 7ULL || dst_v > 7ULL) {
+        return false;
+    }
+    out_src = static_cast<uint8_t>(src_v);
+    out_dst = static_cast<uint8_t>(dst_v);
+    if (!IsValidAdjacentLayerHop(out_src, out_dst) ||
+        out_src != static_cast<uint8_t>(out_dst + 1U)) {
+        return false;
+    }
+
+    out_ev = oasis::uhai::MigrationWaveArrivalEvent{};
+    out_ev.timestamp_hlc = hlc_v;
+    out_ev.caloric_deficit_uj = cal_v;
+    out_ev.wave_id = static_cast<uint32_t>(wid_v);
+    out_ev.deterministic_seed = static_cast<uint32_t>(seed_v);
+    out_ev.legacy_distress_bp = static_cast<uint32_t>(dis_v <= 10'000ULL ? dis_v : 10'000ULL);
+    out_ev.initial_stress_mean_bp = static_cast<uint32_t>(str_v <= 10'000ULL ? str_v : 10'000ULL);
+    out_ev.cohort_size = static_cast<uint16_t>((coh_v < 1ULL) ? 1ULL : ((coh_v > 12ULL) ? 12ULL : coh_v));
+    out_ev.initial_trust_ring = (rng_v >= 6ULL || rng_v == 0ULL) ? 6U : static_cast<uint8_t>(rng_v);
+    out_ev.trigger_reason_code = static_cast<uint8_t>((rsn_v >= 1ULL && rsn_v <= 3ULL) ? rsn_v : 1ULL);
+    out_ev.reserved = 0U;
+    return true;
+}
+
+struct alignas(8) MigrationPipelineRelayReport {
+    uint64_t hops_traversed{0ULL};
+    uint32_t decoded_distress_bp{0U};
+    uint16_t decoded_cohort_size{0U};
+    uint8_t  ring_assigned{6U};
+    bool     rejected_non_adjacent{false};
+    bool     terminated_in_uhai{false};
+    bool     all_hops_ok{false};
+    [[maybe_unused]] uint8_t pad_0_[6]{0U};
+};
+static_assert(sizeof(MigrationPipelineRelayReport) == 24,
+              "MigrationPipelineRelayReport must be 24 bytes.");
+static_assert(alignof(MigrationPipelineRelayReport) == 8,
+              "MigrationPipelineRelayReport must align to 8 bytes.");
+
+class UdsInwardMigrationWavePipeline {
+public:
+    static constexpr std::array<std::string_view, 5> kCanonicalInwardSockets = {
+        "l6_l7.sock",
+        "l5_l6.sock",
+        "l4_l5.sock",
+        "l3_l4.sock",
+        "l2_l3.sock"
+    };
+
+    [[nodiscard]] static bool RelaySingleHopOverSocketPair(
+        uint8_t src_layer,
+        uint8_t dst_layer,
+        std::string_view sock_path,
+        const oasis::uhai::MigrationWaveArrivalEvent& in_ev,
+        oasis::uhai::MigrationWaveArrivalEvent& out_ev) {
+        if (!IsAllowedAdjacentSocketPath(sock_path) ||
+            !IsValidAdjacentLayerHop(src_layer, dst_layer) ||
+            src_layer != static_cast<uint8_t>(dst_layer + 1U)) {
+            return false;
+        }
+#ifndef __EMSCRIPTEN__
+        std::string encoded;
+        if (!EncodeMigrationWaveUdsFrame(src_layer, dst_layer, in_ev, encoded)) {
+            return false;
+        }
+        int sv[2]{-1, -1};
+        if (::socketpair(AF_UNIX, SOCK_STREAM, 0, sv) != 0) {
+            return false;
+        }
+        detail::ConfigureSocketNoSigpipe(sv[0]);
+        detail::ConfigureSocketNoSigpipe(sv[1]);
+
+        bool ok = UdsClientSocket::WriteFrame(sv[0], encoded);
+        std::string rx;
+        if (ok) {
+            ok = UdsClientSocket::ReadFrame(sv[1], rx, 500);
+        }
+        uint8_t rx_src = 0U;
+        uint8_t rx_dst = 0U;
+        if (ok) {
+            ok = DecodeMigrationWaveUdsFrame(rx, rx_src, rx_dst, out_ev);
+        }
+        if (ok) {
+            ok = (rx_src == src_layer && rx_dst == dst_layer);
+            if (dst_layer == 5U) {
+                // Layer 5 (col-kmsd) assigns Ring R6 onboarding status
+                out_ev.initial_trust_ring = 6U;
+            }
+            (void)UdsClientSocket::WriteFrame(sv[1], "ACK|INWARD_MIGWAVE");
+            std::string ack;
+            (void)UdsClientSocket::ReadFrame(sv[0], ack, 500);
+        }
+        ::close(sv[0]);
+        ::close(sv[1]);
+        return ok;
+#else
+        (void)in_ev;
+        (void)out_ev;
+        return false;
+#endif
+    }
+
+    [[nodiscard]] static MigrationPipelineRelayReport ExecuteFiveHopInwardRelay(
+        const oasis::uhai::MigrationWaveArrivalEvent& seed_ev,
+        oasis::uhai::UhaiMigrationWaveChannel* opt_uhai_channel = nullptr,
+        const std::array<std::string_view, 5>* opt_socket_names = nullptr,
+        oasis::uhai::MigrationWaveArrivalEvent* opt_terminal_ev = nullptr) {
+        MigrationPipelineRelayReport rep{};
+        const auto& socks = (opt_socket_names != nullptr) ? *opt_socket_names : kCanonicalInwardSockets;
+
+        static constexpr std::array<std::pair<uint8_t, uint8_t>, 5> kHops = {{
+            {7U, 6U},
+            {6U, 5U},
+            {5U, 4U},
+            {4U, 3U},
+            {3U, 2U}
+        }};
+
+        oasis::uhai::MigrationWaveArrivalEvent cur = seed_ev;
+        for (size_t i = 0U; i < 5U; ++i) {
+            if (!IsAllowedAdjacentSocketPath(socks[i])) {
+                rep.rejected_non_adjacent = true;
+                return rep;
+            }
+            oasis::uhai::MigrationWaveArrivalEvent next{};
+            if (!RelaySingleHopOverSocketPair(kHops[i].first, kHops[i].second, socks[i], cur, next)) {
+                rep.rejected_non_adjacent = !IsAllowedAdjacentSocketPath(socks[i]);
+                return rep;
+            }
+            cur = next;
+            ++rep.hops_traversed;
+        }
+
+        if (opt_uhai_channel != nullptr && opt_uhai_channel->IsValid()) {
+            rep.terminated_in_uhai = opt_uhai_channel->Push(cur);
+        }
+        rep.decoded_distress_bp = cur.legacy_distress_bp;
+        rep.decoded_cohort_size = cur.cohort_size;
+        rep.ring_assigned       = cur.initial_trust_ring;
+        rep.all_hops_ok         = (rep.hops_traversed == 5ULL);
+        if (opt_terminal_ev != nullptr) {
+            *opt_terminal_ev = cur;
+        }
+        return rep;
+    }
+
+    [[nodiscard]] static bool RelaySingleHopOverNamedSocket(
+        uint8_t src_layer,
+        uint8_t dst_layer,
+        std::string_view uds_path,
+        const oasis::uhai::MigrationWaveArrivalEvent& in_ev,
+        oasis::uhai::MigrationWaveArrivalEvent& out_ev) {
+        if (!IsAllowedAdjacentSocketPath(uds_path) ||
+            !IsValidAdjacentLayerHop(src_layer, dst_layer) ||
+            src_layer != static_cast<uint8_t>(dst_layer + 1U)) {
+            return false;
+        }
+#ifndef __EMSCRIPTEN__
+        std::string encoded;
+        if (!EncodeMigrationWaveUdsFrame(src_layer, dst_layer, in_ev, encoded)) {
+            return false;
+        }
+        UdsServerSocket srv;
+        if (!srv.Listen(uds_path)) {
+            return false;
+        }
+        // Perform non-blocking client connect + server accept single-hop transfer
+        const int cfd = ::socket(AF_UNIX, SOCK_STREAM, 0);
+        if (cfd < 0) {
+            return false;
+        }
+        detail::ConfigureSocketNoSigpipe(cfd);
+        sockaddr_un addr{};
+        addr.sun_family = AF_UNIX;
+        std::memcpy(addr.sun_path, uds_path.data(), uds_path.size());
+        addr.sun_path[uds_path.size()] = '\0';
+        const int cflags = ::fcntl(cfd, F_GETFL, 0);
+        if (cflags >= 0) {
+            (void)::fcntl(cfd, F_SETFL, cflags | O_NONBLOCK);
+        }
+        if (::connect(cfd, reinterpret_cast<const sockaddr*>(&addr), static_cast<socklen_t>(sizeof(addr))) != 0 &&
+            errno != EINPROGRESS) {
+            ::close(cfd);
+            return false;
+        }
+        const bool wr = UdsClientSocket::WriteFrame(cfd, encoded);
+        bool decoded_ok = false;
+        const bool served = srv.StepAcceptAndProcessOnce(250, [&](std::string_view rx) {
+            uint8_t s = 0U, d = 0U;
+            if (DecodeMigrationWaveUdsFrame(rx, s, d, out_ev) && s == src_layer && d == dst_layer) {
+                if (dst_layer == 5U) {
+                    out_ev.initial_trust_ring = 6U;
+                }
+                decoded_ok = true;
+                return std::string("ACK|INWARD_MIGWAVE");
+            }
+            return std::string("ERR|INVALID_MIGWAVE");
+        });
+        std::string reply;
+        if (wr && served) {
+            (void)UdsClientSocket::ReadFrame(cfd, reply, 250);
+        }
+        ::close(cfd);
+        srv.Close();
+        return wr && served && decoded_ok;
+#else
+        (void)in_ev;
+        (void)out_ev;
+        return false;
+#endif
+    }
 };
 
 } // namespace oasis::stack::ipc

@@ -111,6 +111,8 @@
     timeWarp: 1,
     roofCutaway: true,
     mapMode: 'static',
+    cadastralMode: false,
+    domInputFocused: false,
     drawerOpen: false,
     availablePage: 0,
     availablePageSize: 2,
@@ -123,6 +125,7 @@
     init() {
       ensureCommandQueue();
       this._buildFeelStripSkeleton();
+      this._mountCadastralToggleButton();
       this._bindControls();
 
       if (window.OasisDaemonClient) {
@@ -130,6 +133,44 @@
           this._onDaemonSnapshot(snapshot, isOnline);
         });
       }
+    },
+
+    _mountCadastralToggleButton() {
+      if (typeof document === 'undefined') return;
+      if (document.getElementById('btn-cadastral-toggle')) return;
+      const togglesRow = document.querySelector('#hud-controls-card .toggles-row') ||
+                         document.querySelector('.toggles-row');
+      if (!togglesRow) return;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'hud-btn';
+      btn.id = 'btn-cadastral-toggle';
+      btn.style.gridColumn = '1 / -1';
+      btn.title = 'Toggle Cadastral Axonometric Grid View (Tab)';
+      btn.textContent = '📐 View: 3D';
+      togglesRow.appendChild(btn);
+    },
+
+    _isEditableDomElement(el) {
+      if (!el || typeof el.tagName !== 'string') return false;
+      const tag = el.tagName.toUpperCase();
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return true;
+      if (el.isContentEditable === true) return true;
+      if (typeof el.closest === 'function' && el.closest('#l6-companion-drawer')) {
+        return tag === 'BUTTON' || tag === 'A' || el.getAttribute('tabindex') !== null;
+      }
+      return false;
+    },
+
+    _setDomInputFocus(focused) {
+      const next = Boolean(focused);
+      if (next === this.domInputFocused) return;
+      this.domInputFocused = next;
+      this.enqueueEngineCommand({
+        type: 'set_dom_input_focus',
+        action: 'set_dom_input_focus',
+        focused: next
+      });
     },
 
     _buildFeelStripSkeleton() {
@@ -166,6 +207,32 @@
       if (mapBtn) {
         mapBtn.addEventListener('click', () => this.toggleMapMode());
       }
+
+      const cadastralBtn = document.getElementById('btn-cadastral-toggle');
+      if (cadastralBtn) {
+        cadastralBtn.addEventListener('click', () => this.toggleCadastralMode());
+      }
+
+      document.addEventListener('focusin', (ev) => {
+        if (this._isEditableDomElement(ev.target)) {
+          this._setDomInputFocus(true);
+        }
+      });
+
+      document.addEventListener('focusout', (ev) => {
+        const nextEl = ev.relatedTarget || null;
+        if (nextEl && this._isEditableDomElement(nextEl)) {
+          return;
+        }
+        if (typeof window !== 'undefined' && typeof window.setTimeout === 'function') {
+          window.setTimeout(() => {
+            const active = typeof document !== 'undefined' ? document.activeElement : null;
+            this._setDomInputFocus(this._isEditableDomElement(active));
+          }, 0);
+        } else {
+          this._setDomInputFocus(false);
+        }
+      });
 
       const audioBtn = document.getElementById('btn-audio-toggle');
       if (audioBtn) {
@@ -281,6 +348,26 @@
         type: 'set_map_mode',
         action: 'set_map_mode',
         mode: this.mapMode
+      });
+    },
+
+    _syncCadastralToggleButton() {
+      const btn = document.getElementById('btn-cadastral-toggle');
+      if (btn) {
+        btn.classList.toggle('active', this.cadastralMode);
+        btn.textContent = this.cadastralMode ? '📐 View: Cadastral' : '📐 View: 3D';
+      }
+    },
+
+    toggleCadastralMode(forceActive) {
+      this.cadastralMode = typeof forceActive === 'boolean' ? forceActive : !this.cadastralMode;
+      this._syncCadastralToggleButton();
+      if (window.OasisAudio) window.OasisAudio.playClick();
+      this.enqueueEngineCommand({
+        type: 'set_cadastral_mode',
+        action: 'set_cadastral_mode',
+        mode: this.cadastralMode ? 1 : 0,
+        cadastral: this.cadastralMode
       });
     },
 
@@ -567,6 +654,28 @@
           } else {
             overlayBadgeEl.textContent = '';
             overlayBadgeEl.classList.add('hidden');
+          }
+        }
+
+        if (typeof frame.cadastral_active === 'boolean' && frame.cadastral_active !== this.cadastralMode) {
+          this.cadastralMode = frame.cadastral_active;
+          this._syncCadastralToggleButton();
+        }
+        const cadastralActive = Boolean(frame.cadastral_active) || Number(frame.camera_mode || 0) === 1;
+        let cadastralBadgeEl = document.getElementById('hud-cadastral-badge');
+        if (!cadastralBadgeEl && cadastralActive && haulBadgeEl.parentNode) {
+          cadastralBadgeEl = document.createElement('span');
+          cadastralBadgeEl.id = 'hud-cadastral-badge';
+          cadastralBadgeEl.className = 'hud-tag l2-active hidden';
+          haulBadgeEl.parentNode.insertBefore(cadastralBadgeEl, haulBadgeEl);
+        }
+        if (cadastralBadgeEl) {
+          if (cadastralActive) {
+            cadastralBadgeEl.textContent = '📐 Cadastral Grid';
+            cadastralBadgeEl.classList.remove('hidden');
+          } else {
+            cadastralBadgeEl.textContent = '';
+            cadastralBadgeEl.classList.add('hidden');
           }
         }
       }

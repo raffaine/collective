@@ -2,6 +2,7 @@
 
 #include <algorithm>
 #include <array>
+#include <chrono>
 #include <cmath>
 #include <cstddef>
 #include <cstdint>
@@ -29,6 +30,7 @@
 
 #include "../../core/arcball_camera.hpp"
 #include "../../core/camera_uniforms.hpp"
+#include "../../core/frame_budget_profiler.hpp"
 #include "../../shaders/raymarch_wgsl.hpp"
 #if defined(__clang__)
 #pragma clang diagnostic pop
@@ -67,6 +69,15 @@ static_assert(sizeof(WorldChunkGpuBuffer) == 131104u, "WorldChunkGpuBuffer must 
 using DynamicVoxelStoreGpu = oasis::graphics::GpuDynamicVoxelBuffer;
 static_assert(sizeof(DynamicVoxelStoreGpu) == 16416u, "DynamicVoxelStoreGpu must be 16,416 bytes.");
 static_assert(sizeof(oasis::graphics::CameraUniforms) == 288u, "CameraUniforms must be 288 bytes.");
+
+struct alignas(8) CadastralOverlaySegment {
+    glm::vec3 start_world{0.0f, 0.0f, 0.0f};
+    glm::vec3 end_world{0.0f, 0.0f, 0.0f};
+    uint32_t  category_code{0u}; // 1=parcel_boundary, 2=road_easement, 3=garden_plot, 4=utility_corridor
+    uint32_t  color_rgba{0x38BDF8FFu};
+};
+static_assert(sizeof(CadastralOverlaySegment) == 32u, "CadastralOverlaySegment must be 32 bytes.");
+static_assert(alignof(CadastralOverlaySegment) == 8u, "CadastralOverlaySegment must be 8-byte aligned.");
 
 struct alignas(8) WorldRaycastHit {
     int32_t  vx{0};
@@ -264,10 +275,28 @@ public:
     }
 
     void ToggleCameraProjectionMode() noexcept {
-        target_camera_mode_     = (active_camera_mode_ == 0u) ? 1u : 0u;
+        const uint32_t current_target = is_transitioning_ ? target_camera_mode_ : active_camera_mode_;
+        target_camera_mode_           = (current_target == 0u) ? 1u : 0u;
+        is_transitioning_             = true;
+        transition_elapsed_sec_       = 0.0f;
+    }
+
+    void SetCameraProjectionMode(uint32_t mode) noexcept {
+        const uint32_t desired = (mode != 0u) ? 1u : 0u;
+        if (!is_transitioning_ && active_camera_mode_ == desired && target_camera_mode_ == desired) {
+            return;
+        }
+        if (is_transitioning_ && target_camera_mode_ == desired) {
+            return;
+        }
+        target_camera_mode_     = desired;
         is_transitioning_       = true;
         transition_elapsed_sec_ = 0.0f;
     }
+
+    [[nodiscard]] uint32_t CameraProjectionMode() const noexcept { return active_camera_mode_; }
+    [[nodiscard]] uint32_t TargetCameraProjectionMode() const noexcept { return target_camera_mode_; }
+    [[nodiscard]] bool     IsCameraTransitioning() const noexcept { return is_transitioning_; }
 
     void Orbit(float delta_theta_rad, float delta_phi_rad) noexcept {
         oasis::graphics::OrbitArcball(arcball_, delta_theta_rad, delta_phi_rad);
@@ -331,6 +360,79 @@ public:
     [[nodiscard]] uint64_t ChunkSyncGeneration() const noexcept { return chunk_sync_generation_; }
     [[nodiscard]] const WorldChunkGpuBuffer& WorldChunk() const noexcept { return world_chunk_; }
     [[nodiscard]] const oasis::graphics::CameraUniforms& Uniforms() const noexcept { return camera_uniforms_; }
+
+    // Zero-alloc Cadastral boundary vector segment builder (STORY-6.5) over live WorldGrid strata/parcel geometry.
+    template <size_t MaxSegments>
+    [[nodiscard]] uint32_t BuildCadastralOverlaySegments(
+        const WorldGrid&                                  grid,
+        std::array<CadastralOverlaySegment, MaxSegments>& out_segments
+    ) const noexcept {
+        uint32_t count = 0u;
+        auto push_seg = [&](const glm::vec3& a, const glm::vec3& b, uint32_t cat, uint32_t rgba) noexcept {
+            if (count < static_cast<uint32_t>(MaxSegments)) {
+                out_segments[count++] = CadastralOverlaySegment{a, b, cat, rgba};
+            }
+        };
+
+        const float min_x = static_cast<float>(grid.MinX());
+        const float max_x = static_cast<float>(grid.MaxX() + 1);
+        const float min_z = static_cast<float>(grid.MinZ());
+        const float max_z = static_cast<float>(grid.MaxZ() + 1);
+
+        // 1. Primary parcel perimeter border (category 1)
+        push_seg(glm::vec3(min_x, 0.08f, min_z), glm::vec3(max_x, 0.08f, min_z), 1u, 0x38BDF8FFu);
+        push_seg(glm::vec3(max_x, 0.08f, min_z), glm::vec3(max_x, 0.08f, max_z), 1u, 0x38BDF8FFu);
+        push_seg(glm::vec3(max_x, 0.08f, max_z), glm::vec3(min_x, 0.08f, max_z), 1u, 0x38BDF8FFu);
+        push_seg(glm::vec3(min_x, 0.08f, max_z), glm::vec3(min_x, 0.08f, min_z), 1u, 0x38BDF8FFu);
+
+        // 2. Scan for active road/easement bounds & tilled agricultural plot bounds without allocations
+        int32_t road_min_x = grid.MaxX() + 1;
+        int32_t road_max_x = grid.MinX() - 1;
+        bool    has_road   = false;
+        int32_t soil_min_x = grid.MaxX() + 1;
+        int32_t soil_max_x = grid.MinX() - 1;
+        int32_t soil_min_z = grid.MaxZ() + 1;
+        int32_t soil_max_z = grid.MinZ() - 1;
+        bool    has_soil   = false;
+
+        for (int32_t z = grid.MinZ(); z <= grid.MaxZ(); ++z) {
+            for (int32_t x = grid.MinX(); x <= grid.MaxX(); ++x) {
+                const uint16_t mat = grid.GetVoxel(x, 0, z);
+                if (mat == oasis::engine::MAT_ASPHALT_ROAD || mat == oasis::engine::MAT_ROAD_CENTERLINE) {
+                    has_road   = true;
+                    road_min_x = std::min(road_min_x, x);
+                    road_max_x = std::max(road_max_x, x);
+                } else if (mat == oasis::engine::MAT_TILLED_GARDEN_SOIL ||
+                           grid.GetVoxel(x, 1, z) == oasis::engine::MAT_TILLED_GARDEN_SOIL) {
+                    has_soil   = true;
+                    soil_min_x = std::min(soil_min_x, x);
+                    soil_max_x = std::max(soil_max_x, x);
+                    soil_min_z = std::min(soil_min_z, z);
+                    soil_max_z = std::max(soil_max_z, z);
+                }
+            }
+        }
+
+        if (has_road) {
+            const float rx0 = static_cast<float>(road_min_x);
+            const float rx1 = static_cast<float>(road_max_x + 1);
+            push_seg(glm::vec3(rx0, 0.08f, min_z), glm::vec3(rx0, 0.08f, max_z), 2u, 0xFBBF24FFu);
+            push_seg(glm::vec3(rx1, 0.08f, min_z), glm::vec3(rx1, 0.08f, max_z), 2u, 0xFBBF24FFu);
+        }
+
+        if (has_soil) {
+            const float sx0 = static_cast<float>(soil_min_x);
+            const float sx1 = static_cast<float>(soil_max_x + 1);
+            const float sz0 = static_cast<float>(soil_min_z);
+            const float sz1 = static_cast<float>(soil_max_z + 1);
+            push_seg(glm::vec3(sx0, 0.12f, sz0), glm::vec3(sx1, 0.12f, sz0), 3u, 0x34D399FFu);
+            push_seg(glm::vec3(sx1, 0.12f, sz0), glm::vec3(sx1, 0.12f, sz1), 3u, 0x34D399FFu);
+            push_seg(glm::vec3(sx1, 0.12f, sz1), glm::vec3(sx0, 0.12f, sz1), 3u, 0x34D399FFu);
+            push_seg(glm::vec3(sx0, 0.12f, sz1), glm::vec3(sx0, 0.12f, sz0), 3u, 0x34D399FFu);
+        }
+
+        return count;
+    }
 
     void UpdateCameraMatrices(float dt_sec) noexcept {
         if (is_transitioning_) {
@@ -529,13 +631,31 @@ public:
         return result;
     }
 
-    void RenderFrame(float dt_sec) {
+    void RenderFrame(float dt_sec, oasis::core::profiling::FramePhaseTimingsUs* out_timings = nullptr) {
+        using Clock = std::chrono::steady_clock;
+        const auto t_prep_start = Clock::now();
         UpdateCameraMatrices(dt_sec);
+        const auto t_prep_end = Clock::now();
+        const auto t_dda_start = t_prep_end;
 
 #ifdef __EMSCRIPTEN__
         if (!gpu_initialized_ || device_ == nullptr || pipeline_ == nullptr ||
             surface_ == nullptr || bind_group_ == nullptr) {
             ++frame_count_;
+            const auto t_end = Clock::now();
+            if (out_timings != nullptr) {
+                const uint32_t prep_us = static_cast<uint32_t>(
+                    std::chrono::duration_cast<std::chrono::microseconds>(t_prep_end - t_prep_start).count()
+                );
+                const uint32_t rem_us = static_cast<uint32_t>(
+                    std::chrono::duration_cast<std::chrono::microseconds>(t_end - t_prep_end).count()
+                );
+                out_timings->prep_us     = prep_us;
+                out_timings->dda_us      = rem_us;
+                out_timings->pbr_us      = 0u;
+                out_timings->overlays_us = 0u;
+                out_timings->total_us    = std::max<uint32_t>(1u, prep_us + rem_us);
+            }
             return;
         }
 
@@ -551,6 +671,7 @@ public:
             queue_.WriteBuffer(world_chunk_buffer_, 0, &world_chunk_, sizeof(WorldChunkGpuBuffer));
             world_chunk_dirty_ = false;
         }
+        const auto t_dda_end = Clock::now();
 
         wgpu::SurfaceTexture surface_tex{};
         surface_.GetCurrentTexture(&surface_tex);
@@ -586,8 +707,32 @@ public:
 
         wgpu::CommandBuffer commands = encoder.Finish();
         queue_.Submit(1, &commands);
+        const auto t_pbr_end = Clock::now();
+#else
+        const auto t_dda_end = Clock::now();
+        const auto t_pbr_end = t_dda_end;
 #endif
         ++frame_count_;
+        const auto t_ov_end = Clock::now();
+        if (out_timings != nullptr) {
+            const uint32_t prep_us = static_cast<uint32_t>(
+                std::chrono::duration_cast<std::chrono::microseconds>(t_prep_end - t_prep_start).count()
+            );
+            const uint32_t dda_us = static_cast<uint32_t>(
+                std::chrono::duration_cast<std::chrono::microseconds>(t_dda_end - t_dda_start).count()
+            );
+            const uint32_t pbr_us = static_cast<uint32_t>(
+                std::chrono::duration_cast<std::chrono::microseconds>(t_pbr_end - t_dda_end).count()
+            );
+            const uint32_t overlays_us = static_cast<uint32_t>(
+                std::chrono::duration_cast<std::chrono::microseconds>(t_ov_end - t_pbr_end).count()
+            );
+            out_timings->prep_us     = prep_us;
+            out_timings->dda_us      = dda_us;
+            out_timings->pbr_us      = pbr_us;
+            out_timings->overlays_us = overlays_us;
+            out_timings->total_us    = std::max<uint32_t>(1u, prep_us + dda_us + pbr_us + overlays_us);
+        }
     }
 
 private:

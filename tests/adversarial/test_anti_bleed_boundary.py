@@ -124,14 +124,23 @@ class TestAntiBleedContainment(unittest.TestCase):
         self.assertIn("static_assert(sizeof(MutualClearingDemand) == 64", self.commons_text)
         self.assertIn("static_assert(sizeof(MutualClearingOffer) == 64", self.commons_text)
         self.assertIn("static_assert(sizeof(MutualClearingExecution) == 48", self.commons_text)
+        self.assertIn("static_assert(sizeof(OutstandingUtilityBillRecord) == 104", self.adversary_text)
+        self.assertIn("static_assert(sizeof(LegalTransportManifest) == 472", self.adversary_text)
+        self.assertIn("static_assert(sizeof(SanitizedIeee1547Report) == 104", self.adversary_text)
+        self.assertNotIn("sqlite3", self.adversary_text, "adversary_engine.hpp must stay SQLite3-free")
         self.assertIn("SCAVENGED_L7_BLIND_HARDBLOCK", self.uhai_text)
         uds_hdr_text = (ROOT / "src/stack/uds_ipc_transport.hpp").read_text(encoding="utf-8")
+        self.assertIn("static_assert(sizeof(MigrationPipelineRelayReport) == 24", uds_hdr_text)
+        adv_sqlite_text = (ROOT / "src/daemons/col-adversaryd/adversary_sqlite_ledger.hpp").read_text(encoding="utf-8")
+        self.assertIsNone(re.search(r"\b(float|double)\b", strip_cpp_comments(adv_sqlite_text)))
         for p_name, p_text in (
             ("airgap_filter.hpp", self.airgap_text),
             ("execd_self_host.hpp", self.execd_text),
             ("storaged_engine.hpp", self.storaged_text),
             ("kms_assimilation.hpp", self.kms_text),
             ("commons_engine.hpp", self.commons_text),
+            ("adversary_engine.hpp", self.adversary_text),
+            ("adversary_sqlite_ledger.hpp", adv_sqlite_text),
             ("shared_stack_runtime.hpp", (ROOT / "src/stack/shared_stack_runtime.hpp").read_text(encoding="utf-8")),
             ("uds_ipc_transport.hpp", uds_hdr_text),
         ):

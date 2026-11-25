@@ -17,6 +17,7 @@
 #include <spdlog/spdlog.h>
 #include "uhai/uhai_ring_buffer.hpp"
 #include "adversary_engine.hpp"
+#include "adversary_sqlite_ledger.hpp"
 #include "../../stack/uds_ipc_transport.hpp"
 
 static std::atomic<bool> g_running{true};
@@ -30,6 +31,7 @@ int main(int argc, char* argv[]) {
     std::string shm_name = oasis::uhai::DEFAULT_SHM_NAME;
     std::string migration_shm_name = oasis::uhai::DEFAULT_MIGRATION_WAVE_SHM_NAME;
     std::string uds_in_path{};
+    std::string billing_db_path{};
     uint64_t max_ticks = 0;
     int frequency_hz = 10;
     uint8_t threat_level_raw = 1; // Default LEVEL_1_STANDARD
@@ -45,6 +47,8 @@ int main(int argc, char* argv[]) {
             migration_shm_name = argv[++i];
         } else if (arg == "--uds-in" && i + 1 < argc) {
             uds_in_path = argv[++i];
+        } else if (arg == "--billing-db" && i + 1 < argc) {
+            billing_db_path = argv[++i];
         } else if (arg == "--uds-out" && i + 1 < argc) {
             spdlog::error("[col-adversaryd] Layer 7 DMZ strictly prohibits arbitrary --uds-out paths: {}", argv[++i]);
             return 1;
@@ -68,6 +72,7 @@ int main(int argc, char* argv[]) {
                       << "  --shm-name <name>      Shared memory object name (default: " << oasis::uhai::DEFAULT_SHM_NAME << ")\n"
                       << "  --migration-shm <name> Migration wave SHM channel (default: " << oasis::uhai::DEFAULT_MIGRATION_WAVE_SHM_NAME << ")\n"
                       << "  --uds-in <path>        Optional adjacent UDS server socket (e.g. l6_l7.sock)\n"
+                      << "  --billing-db <path>    Optional isolated SQLite L7 utility/legal ledger DB\n"
                       << "  --max-ticks <N>        Exit cleanly after executing N real-time ticks\n"
                       << "  --ticks <N>            Alias for --max-ticks\n"
                       << "  --frequency <Hz>       Tick frequency in Hz (default: 10)\n"
@@ -127,10 +132,23 @@ int main(int argc, char* argv[]) {
     if (sim_days_batch > 0U) {
         spdlog::info("[col-adversaryd] Executing accelerated batch DES across {} virtual calendar days...", sim_days_batch);
         auto fired = des_engine.AdvanceDays(sim_days_batch);
+        collective::l7::L7SqliteLedger opt_ledger;
+        const bool db_active = !billing_db_path.empty() && opt_ledger.Open(billing_db_path);
         for (const auto& ev : fired) {
             spdlog::info("[col-adversaryd] [SIM EVENT #{} @ Day {}] Agency: {:<20} | Type: {:<4} | Impact: {} cents | {}",
                          ev.event_id, ev.sim_day, ev.agency_or_monopoly,
                          static_cast<int>(ev.type), ev.financial_impact_cents, ev.description);
+            if (db_active && ev.type == collective::l7::AdversaryEventType::UTILITY_SURPRISE_RATE_ADJUSTMENT) {
+                const auto bill = collective::l7::UtilityMonopolyEmulator::EvaluateCycle(
+                    (ev.agency_or_monopoly == "MetroPower")
+                        ? collective::l7::UtilityProvider::METRO_POWER
+                        : collective::l7::UtilityProvider::AMERI_GRID,
+                    ev.timestamp_sec, level, 5U, 40U, 60U, 20U, true, 9600U, nullptr, nullptr);
+                (void)opt_ledger.RecordUtilityBill(bill);
+            }
+        }
+        if (db_active) {
+            opt_ledger.Close();
         }
         auto migration_waves = des_engine.PopEmittedMigrationWaves();
         uint64_t waves_relayed = 0;
@@ -219,6 +237,21 @@ int main(int argc, char* argv[]) {
         if (uds_in_server.IsListening()) {
             (void)uds_in_server.StepAcceptAndProcessOnce(0, [&](std::string_view frame) {
                 spdlog::info("[col-adversaryd] UDS RX {}: {}", uds_in_path, frame);
+                if (frame == oasis::stack::ipc::kPollMigrationWaveCmd) {
+                    auto poll_wave = des_engine.TryEmitMigrationWave(
+                        des_engine.GetCurrentSimDay(),
+                        static_cast<int32_t>(collective::l7::MIGRATION_DISTRESS_THRESHOLD_BP));
+                    if (!poll_wave.has_value()) {
+                        const auto diag = collective::l7::LegacyDistressIndex::Evaluate(
+                            level, seed, des_engine.GetCurrentSimDay(), 7000, -1, -1);
+                        poll_wave = collective::l7::BuildMigrationWaveEvent(
+                            1U, seed, des_engine.GetCurrentSimDay(), diag, level);
+                    }
+                    std::string out_frame;
+                    if (oasis::stack::ipc::EncodeMigrationWaveUdsFrame(7U, 6U, *poll_wave, out_frame)) {
+                        return out_frame;
+                    }
+                }
                 return std::string("ACK|COL-ADVERSARYD");
             });
         }
