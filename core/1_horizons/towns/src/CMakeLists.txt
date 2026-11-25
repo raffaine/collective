@@ -1,0 +1,39 @@
+cmake_minimum_required(VERSION 3.20)
+project(HorizonsTowns VERSION 1.0.0 LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+
+if(CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
+    enable_testing()
+endif()
+
+set(HORIZONS_TOWNS_FLAGS
+    -Wall
+    -Wextra
+    -Wpadded
+    -Werror
+)
+
+set(HORIZONS_SHARED_INC "${CMAKE_CURRENT_SOURCE_DIR}/../../shared/src")
+
+add_executable(horizons_towns
+    main.cpp
+)
+target_include_directories(horizons_towns PRIVATE
+    ${CMAKE_CURRENT_SOURCE_DIR}
+    ${HORIZONS_SHARED_INC}
+)
+target_compile_options(horizons_towns PRIVATE ${HORIZONS_TOWNS_FLAGS})
+
+add_executable(test_horizons_towns
+    tests/test_horizons_towns.cpp
+)
+target_include_directories(test_horizons_towns PRIVATE
+    ${CMAKE_CURRENT_SOURCE_DIR}
+    ${HORIZONS_SHARED_INC}
+)
+target_compile_options(test_horizons_towns PRIVATE ${HORIZONS_TOWNS_FLAGS})
+
+add_test(NAME HorizonsTownsTests COMMAND test_horizons_towns)

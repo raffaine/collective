@@ -2,6 +2,7 @@
 
 * **Companion Master Index:** [03_SCENARIOS.md — Scenario-Driven Development (SDD) Dashboard & Cross-Scenario Maturity Matrix](./03_SCENARIOS.md)
 * **Architectural Foundation:** [COUNCIL_GUIDANCE_SOVEREIGN_STACK_AND_BOOKS.md](./COUNCIL_GUIDANCE_SOVEREIGN_STACK_AND_BOOKS.md) · [OASIS_GDD.md](./OASIS_GDD.md)
+* **Macro Ecological Counterpart (`Horizons: Towns` & `Horizons: Earth`):** [HORIZONS_NATURAL_BIOMES.md — Planetary Natural Biomes (`NBIOME-01`..`NBIOME-12`) Orthogonal to Built Habitats (`BIOME-01`..`09`)](./HORIZONS_NATURAL_BIOMES.md) · [HORIZONS_SCENARIOS.md](./HORIZONS_SCENARIOS.md)
 * **Status:** `v3.3` Baseline Taxonomy, Five-Flow Metabolic Profiles & 1–5 Off-the-Shelf Biome Readiness Scale
 
 ---

@@ -1,6 +1,7 @@
 # Scenario-Driven Development (SDD) Dashboard & Cross-Scenario Maturity Matrix
 
 * **Complementary Habitat & Context Guide:** [**`SCENARIO_BIOMES.md` — Socio-Spatial & Ecological Habitat Archetypes (`BIOME-01`..`BIOME-09`), Five-Flow Metabolic Profiles (People, Things, Water, Data, Exergy) & 1–5 Off-the-Shelf Biome Readiness Matrix**](./SCENARIO_BIOMES.md)
+* **Macro-Scale Trilogy Companions (`Horizons: Towns` & `Horizons: Earth`):** [**`HORIZONS_SCENARIOS.md` — Unified 25-Scenario Macro Roadmap (`Zero`..`Omega` Across `R3`–`R6`)**](./HORIZONS_SCENARIOS.md) · [**`HORIZONS_NATURAL_BIOMES.md` — Planetary Natural Biomes (`NBIOME-01`..`NBIOME-12`)**](./HORIZONS_NATURAL_BIOMES.md)
 
 This dashboard serves as the master navigation index for the **twenty-five Sovereign Scenarios (`Zero` through `Omega`, all upgraded to `v3.3` with complete bilingual 6-module `detailed/` & `bra/detailed/` engineering suites)**, organized across **Horizontal Waves** and **Four Incremental Maturity Tiers**:
 

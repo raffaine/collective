@@ -1,0 +1,500 @@
+{
+  "schema_id": "collective.horizons.natural_biomes.v1",
+  "version": "1.0",
+  "zero_float_policy": "enforced",
+  "basis_points_scale": 10000,
+  "natural_biomes": [
+    {
+      "id": "NBIOME-01",
+      "numeric_id": 1,
+      "slug": "tropical_moist_forests",
+      "name_en": "Tropical and Subtropical Moist Broadleaf Forests and Equatorial Basins",
+      "name_pt_br": "Florestas Tropicais Umidas e Bacias Equatoriais",
+      "precip_min_mm_yr": 1800,
+      "precip_max_mm_yr": 4500,
+      "temp_min_mk": 293150,
+      "temp_max_mk": 307150,
+      "solar_irradiance_wh_m2_day": 5200,
+      "wind_exergy_potential_bp": 2200,
+      "hydro_exergy_potential_bp": 8800,
+      "carbon_sink_mg_c_m2_yr": 950000,
+      "topsoil_resilience_bp": 3400,
+      "tipping_point_fragility_bp": 8600,
+      "moisture_export_role": "PRIMARY_CONTINENTAL_BIOTIC_PUMP_SOURCE",
+      "primary_hazards": [
+        "savannization_tipping_point",
+        "lateritic_topsoil_leaching_after_clearcut",
+        "vector_borne_epidemic_spillover",
+        "monsoon_flood_pulse_destabilization"
+      ],
+      "reference_regions": [
+        "Amazon Basin",
+        "Mata Atlantica Remnants",
+        "Congo Basin",
+        "Borneo and Sundaland"
+      ],
+      "nested_oasis_biomes_fit_bp": {
+        "BIOME-01": 7500,
+        "BIOME-02": 8200,
+        "BIOME-03": 6000,
+        "BIOME-04": 7800,
+        "BIOME-05": 8800,
+        "BIOME-06": 9800,
+        "BIOME-07": 9600,
+        "BIOME-08": 1500,
+        "BIOME-09": 8400
+      }
+    },
+    {
+      "id": "NBIOME-02",
+      "numeric_id": 2,
+      "slug": "tropical_savannas_cerrado",
+      "name_en": "Tropical Savannas, Cerrado and Seasonally Dry Grasslands",
+      "name_pt_br": "Savanas Tropicais, Cerrado e Campos Sazonais",
+      "precip_min_mm_yr": 800,
+      "precip_max_mm_yr": 1800,
+      "temp_min_mk": 291150,
+      "temp_max_mk": 308150,
+      "solar_irradiance_wh_m2_day": 5800,
+      "wind_exergy_potential_bp": 4800,
+      "hydro_exergy_potential_bp": 5400,
+      "carbon_sink_mg_c_m2_yr": 480000,
+      "topsoil_resilience_bp": 5200,
+      "tipping_point_fragility_bp": 7400,
+      "moisture_export_role": "CONTINENTAL_AQUIFER_CRADLE_AND_RECHARGE_SPONGE",
+      "primary_hazards": [
+        "dry_season_megafire_regime_shift",
+        "deep_aquifer_depletion_from_industrial_soy_pivot",
+        "gallery_forest_fragmentation",
+        "acid_oxisol_compaction"
+      ],
+      "reference_regions": [
+        "Brazilian Cerrado",
+        "East African Serengeti-Miombo",
+        "Orinoco Llanos",
+        "Northern Australian Savanna"
+      ],
+      "nested_oasis_biomes_fit_bp": {
+        "BIOME-01": 7200,
+        "BIOME-02": 8500,
+        "BIOME-03": 8000,
+        "BIOME-04": 8200,
+        "BIOME-05": 9500,
+        "BIOME-06": 9200,
+        "BIOME-07": 4500,
+        "BIOME-08": 6800,
+        "BIOME-09": 8500
+      }
+    },
+    {
+      "id": "NBIOME-03",
+      "numeric_id": 3,
+      "slug": "tropical_dry_forests_caatinga",
+      "name_en": "Tropical Dry Forests, Caatinga and Semi-Arid Steppe",
+      "name_pt_br": "Florestas Tropicais Secas, Caatinga e Semiarido",
+      "precip_min_mm_yr": 250,
+      "precip_max_mm_yr": 850,
+      "temp_min_mk": 294150,
+      "temp_max_mk": 313150,
+      "solar_irradiance_wh_m2_day": 6400,
+      "wind_exergy_potential_bp": 7600,
+      "hydro_exergy_potential_bp": 2400,
+      "carbon_sink_mg_c_m2_yr": 260000,
+      "topsoil_resilience_bp": 4100,
+      "tipping_point_fragility_bp": 8300,
+      "moisture_export_role": "EVAPORATION_SENSITIVE_DROUGHT_BUFFER",
+      "primary_hazards": [
+        "multi_year_el_nino_drought",
+        "soil_salinization_and_desertification",
+        "extreme_wet_bulb_midday_heat",
+        "intermittent_river_collapse"
+      ],
+      "reference_regions": [
+        "Caatinga and Brazilian Sertao",
+        "Sahelian Drylands",
+        "Sonoran Borderlands",
+        "Deccan Dryland Plateau"
+      ],
+      "nested_oasis_biomes_fit_bp": {
+        "BIOME-01": 6500,
+        "BIOME-02": 8400,
+        "BIOME-03": 7600,
+        "BIOME-04": 8000,
+        "BIOME-05": 8800,
+        "BIOME-06": 7500,
+        "BIOME-07": 3000,
+        "BIOME-08": 9900,
+        "BIOME-09": 8600
+      }
+    },
+    {
+      "id": "NBIOME-04",
+      "numeric_id": 4,
+      "slug": "hyper_arid_deserts_endorheic",
+      "name_en": "Hyper-Arid Deserts and Endorheic Mineral Basins",
+      "name_pt_br": "Desertos Hiperaridos e Bacias Endorreicas Minerais",
+      "precip_min_mm_yr": 10,
+      "precip_max_mm_yr": 250,
+      "temp_min_mk": 276150,
+      "temp_max_mk": 321150,
+      "solar_irradiance_wh_m2_day": 7200,
+      "wind_exergy_potential_bp": 7100,
+      "hydro_exergy_potential_bp": 600,
+      "carbon_sink_mg_c_m2_yr": 45000,
+      "topsoil_resilience_bp": 1800,
+      "tipping_point_fragility_bp": 7800,
+      "moisture_export_role": "FOSSIL_AQUIFER_AND_OASES_CONSERVATION_ZONE",
+      "primary_hazards": [
+        "fossil_aquifer_exhaustion",
+        "dust_storm_and_dune_encroachment",
+        "saline_brine_contamination_from_mining",
+        "diurnal_thermal_shock"
+      ],
+      "reference_regions": [
+        "Atacama Altiplano",
+        "Mojave and Great Basin",
+        "Sahara Oasis Belt",
+        "Arabian and Thar Drylands"
+      ],
+      "nested_oasis_biomes_fit_bp": {
+        "BIOME-01": 6200,
+        "BIOME-02": 7200,
+        "BIOME-03": 6800,
+        "BIOME-04": 8300,
+        "BIOME-05": 6500,
+        "BIOME-06": 3200,
+        "BIOME-07": 1800,
+        "BIOME-08": 9800,
+        "BIOME-09": 8100
+      }
+    },
+    {
+      "id": "NBIOME-05",
+      "numeric_id": 5,
+      "slug": "mediterranean_chaparral",
+      "name_en": "Mediterranean and Chaparral Winter-Rain Shrublands",
+      "name_pt_br": "Biomas Mediterraneos e Chaparral de Chuva Invernal",
+      "precip_min_mm_yr": 350,
+      "precip_max_mm_yr": 950,
+      "temp_min_mk": 279150,
+      "temp_max_mk": 310150,
+      "solar_irradiance_wh_m2_day": 5600,
+      "wind_exergy_potential_bp": 6100,
+      "hydro_exergy_potential_bp": 4100,
+      "carbon_sink_mg_c_m2_yr": 320000,
+      "topsoil_resilience_bp": 4900,
+      "tipping_point_fragility_bp": 8100,
+      "moisture_export_role": "SEASONAL_WINTER_STORAGE_AND_OAK_SAVANNA_BUFFER",
+      "primary_hazards": [
+        "late_summer_crown_wildfire",
+        "winter_mudslide_after_fire_scar",
+        "coastal_aquifer_salt_intrusion",
+        "polycentric_urban_wildland_interface_smoke"
+      ],
+      "reference_regions": [
+        "Iberian and Mediterranean Rim",
+        "California Chaparral",
+        "Central Chile Matorral",
+        "Cape Floristic Region"
+      ],
+      "nested_oasis_biomes_fit_bp": {
+        "BIOME-01": 8100,
+        "BIOME-02": 8600,
+        "BIOME-03": 9200,
+        "BIOME-04": 8400,
+        "BIOME-05": 9400,
+        "BIOME-06": 8500,
+        "BIOME-07": 6800,
+        "BIOME-08": 9100,
+        "BIOME-09": 8400
+      }
+    },
+    {
+      "id": "NBIOME-06",
+      "numeric_id": 6,
+      "slug": "temperate_broadleaf_mixed_forests",
+      "name_en": "Temperate Broadleaf, Mixed Forests and Humid Watersheds",
+      "name_pt_br": "Florestas Temperadas Mistas e Bacias Umidas",
+      "precip_min_mm_yr": 750,
+      "precip_max_mm_yr": 1650,
+      "temp_min_mk": 265150,
+      "temp_max_mk": 304150,
+      "solar_irradiance_wh_m2_day": 3900,
+      "wind_exergy_potential_bp": 5400,
+      "hydro_exergy_potential_bp": 7400,
+      "carbon_sink_mg_c_m2_yr": 540000,
+      "topsoil_resilience_bp": 8200,
+      "tipping_point_fragility_bp": 4800,
+      "moisture_export_role": "BALANCED_PERENNIAL_BASEFLOW_SINK_AND_RECYCLER",
+      "primary_hazards": [
+        "winter_freeze_and_grid_heating_spike",
+        "spring_snowmelt_river_flooding",
+        "bark_beetle_and_blight_in_monoculture_stands",
+        "impervious_suburban_sprawl_runoff"
+      ],
+      "reference_regions": [
+        "Appalachia and Great Lakes",
+        "Western and Central Europe",
+        "East Asian Mixed Woodlands",
+        "Araucaria Highland Transition"
+      ],
+      "nested_oasis_biomes_fit_bp": {
+        "BIOME-01": 9000,
+        "BIOME-02": 9200,
+        "BIOME-03": 9800,
+        "BIOME-04": 9100,
+        "BIOME-05": 9700,
+        "BIOME-06": 9600,
+        "BIOME-07": 7200,
+        "BIOME-08": 4000,
+        "BIOME-09": 8500
+      }
+    },
+    {
+      "id": "NBIOME-07",
+      "numeric_id": 7,
+      "slug": "temperate_rainforests_maritime",
+      "name_en": "Temperate Rainforests and Maritime Conifer Fjords",
+      "name_pt_br": "Florestas Temperadas Chuvosas e Fiordes Maritimos",
+      "precip_min_mm_yr": 1600,
+      "precip_max_mm_yr": 4200,
+      "temp_min_mk": 271150,
+      "temp_max_mk": 298150,
+      "solar_irradiance_wh_m2_day": 3200,
+      "wind_exergy_potential_bp": 6900,
+      "hydro_exergy_potential_bp": 9400,
+      "carbon_sink_mg_c_m2_yr": 840000,
+      "topsoil_resilience_bp": 8400,
+      "tipping_point_fragility_bp": 5900,
+      "moisture_export_role": "HIGH_BIOMASS_CARBON_VAULT_AND_SALMON_WATERSHED",
+      "primary_hazards": [
+        "winter_solar_trough_and_atmospheric_river_floods",
+        "summer_drought_smoke_and_conifer_crown_fire",
+        "seismic_cascadia_subduction_blackout",
+        "clearcut_slope_landslide"
+      ],
+      "reference_regions": [
+        "Cascadia and Pacific Northwest",
+        "Valdivian Rainforest",
+        "Tasmania and Fiordland",
+        "Scottish Atlantic Rainforest"
+      ],
+      "nested_oasis_biomes_fit_bp": {
+        "BIOME-01": 8800,
+        "BIOME-02": 8900,
+        "BIOME-03": 9600,
+        "BIOME-04": 9000,
+        "BIOME-05": 9500,
+        "BIOME-06": 9800,
+        "BIOME-07": 9400,
+        "BIOME-08": 3200,
+        "BIOME-09": 8200
+      }
+    },
+    {
+      "id": "NBIOME-08",
+      "numeric_id": 8,
+      "slug": "temperate_grasslands_pampas",
+      "name_en": "Temperate Grasslands, Prairies, Pampas and Steppe",
+      "name_pt_br": "Pradarias Temperadas, Pampas e Estepes",
+      "precip_min_mm_yr": 350,
+      "precip_max_mm_yr": 1000,
+      "temp_min_mk": 258150,
+      "temp_max_mk": 308150,
+      "solar_irradiance_wh_m2_day": 4600,
+      "wind_exergy_potential_bp": 9300,
+      "hydro_exergy_potential_bp": 3400,
+      "carbon_sink_mg_c_m2_yr": 520000,
+      "topsoil_resilience_bp": 8800,
+      "tipping_point_fragility_bp": 6100,
+      "moisture_export_role": "DEEP_MOLLISOL_FOODSHED_AND_WIND_CORRIDOR",
+      "primary_hazards": [
+        "industrial_tillage_dust_bowl_erosion",
+        "polar_vortex_blizzard_and_hail_shear",
+        "aquifer_drawdown_in_grain_belts",
+        "loss_of_deep_rooted_perennial_polycultures"
+      ],
+      "reference_regions": [
+        "South American Pampas",
+        "North American Great Plains",
+        "Eurasian Steppe",
+        "Canterbury Plains"
+      ],
+      "nested_oasis_biomes_fit_bp": {
+        "BIOME-01": 7400,
+        "BIOME-02": 8300,
+        "BIOME-03": 8900,
+        "BIOME-04": 8600,
+        "BIOME-05": 9800,
+        "BIOME-06": 8600,
+        "BIOME-07": 3400,
+        "BIOME-08": 7800,
+        "BIOME-09": 8400
+      }
+    },
+    {
+      "id": "NBIOME-09",
+      "numeric_id": 9,
+      "slug": "boreal_taiga_peatlands",
+      "name_en": "Boreal Forest (Taiga) and Peatland Carbon Vaults",
+      "name_pt_br": "Floresta Boreal (Taiga) e Turfeiras de Carbono",
+      "precip_min_mm_yr": 300,
+      "precip_max_mm_yr": 850,
+      "temp_min_mk": 233150,
+      "temp_max_mk": 295150,
+      "solar_irradiance_wh_m2_day": 2500,
+      "wind_exergy_potential_bp": 6500,
+      "hydro_exergy_potential_bp": 6800,
+      "carbon_sink_mg_c_m2_yr": 410000,
+      "topsoil_resilience_bp": 6900,
+      "tipping_point_fragility_bp": 9000,
+      "moisture_export_role": "PLANETARY_PEAT_CARBON_LOCK_AND_NORTHERN_WOOD_SINK",
+      "primary_hazards": [
+        "permafrost_and_peatland_methane_thaw",
+        "zombie_overwintering_boreal_wildfire",
+        "extreme_winter_photovoltaic_deficit",
+        "short_frost_free_growing_window"
+      ],
+      "reference_regions": [
+        "Canadian Shield",
+        "Fennoscandia",
+        "Siberian Taiga",
+        "Interior Alaska"
+      ],
+      "nested_oasis_biomes_fit_bp": {
+        "BIOME-01": 6200,
+        "BIOME-02": 7100,
+        "BIOME-03": 7600,
+        "BIOME-04": 7900,
+        "BIOME-05": 8400,
+        "BIOME-06": 9500,
+        "BIOME-07": 6000,
+        "BIOME-08": 2500,
+        "BIOME-09": 8200
+      }
+    },
+    {
+      "id": "NBIOME-10",
+      "numeric_id": 10,
+      "slug": "montane_highlands_cloud_forests",
+      "name_en": "Montane Highlands, Alpine Glacial Towers and Cloud Forests",
+      "name_pt_br": "Terras Altas Montanas, Geleiras e Matas Nebulares",
+      "precip_min_mm_yr": 500,
+      "precip_max_mm_yr": 3200,
+      "temp_min_mk": 253150,
+      "temp_max_mk": 293150,
+      "solar_irradiance_wh_m2_day": 5100,
+      "wind_exergy_potential_bp": 8700,
+      "hydro_exergy_potential_bp": 9600,
+      "carbon_sink_mg_c_m2_yr": 380000,
+      "topsoil_resilience_bp": 4600,
+      "tipping_point_fragility_bp": 8800,
+      "moisture_export_role": "CONTINENTAL_HEADWATER_TOWER_AND_FOG_HARVESTER",
+      "primary_hazards": [
+        "accelerated_glacial_retreat_threatening_dry_season_baseflow",
+        "glacial_lake_outburst_flood_and_landslides",
+        "cloud_belt_upward_migration_stress",
+        "steep_grade_logistics_isolation"
+      ],
+      "reference_regions": [
+        "Andean Paramo and Cloud Forest",
+        "Himalayas and Tibetan Plateau",
+        "European Alps",
+        "Cascades and Rockies"
+      ],
+      "nested_oasis_biomes_fit_bp": {
+        "BIOME-01": 4800,
+        "BIOME-02": 7800,
+        "BIOME-03": 6800,
+        "BIOME-04": 5400,
+        "BIOME-05": 8500,
+        "BIOME-06": 9400,
+        "BIOME-07": 4200,
+        "BIOME-08": 6100,
+        "BIOME-09": 8900
+      }
+    },
+    {
+      "id": "NBIOME-11",
+      "numeric_id": 11,
+      "slug": "polar_tundra_cryosphere",
+      "name_en": "Polar Tundra, Ice Sheets and Cryospheric Commons",
+      "name_pt_br": "Tundra Polar, Calotas e Comuns Criosfericos",
+      "precip_min_mm_yr": 100,
+      "precip_max_mm_yr": 450,
+      "temp_min_mk": 223150,
+      "temp_max_mk": 285150,
+      "solar_irradiance_wh_m2_day": 1900,
+      "wind_exergy_potential_bp": 9100,
+      "hydro_exergy_potential_bp": 2900,
+      "carbon_sink_mg_c_m2_yr": 180000,
+      "topsoil_resilience_bp": 2400,
+      "tipping_point_fragility_bp": 9500,
+      "moisture_export_role": "PLANETARY_ALBEDO_THERMOSTAT_AND_MIGRATORY_NURSERY",
+      "primary_hazards": [
+        "albedo_feedback_and_permafrost_slump",
+        "polar_night_zero_solar_endurance",
+        "arctic_shipping_and_resource_extraction_friction",
+        "sea_ice_loss_disrupting_coastal_subsistence"
+      ],
+      "reference_regions": [
+        "Arctic Tundra and Nunavut",
+        "Sapmi Arctic",
+        "Greenland Coastal Rim",
+        "Sub-Antarctic Commons"
+      ],
+      "nested_oasis_biomes_fit_bp": {
+        "BIOME-01": 3500,
+        "BIOME-02": 5200,
+        "BIOME-03": 4200,
+        "BIOME-04": 6400,
+        "BIOME-05": 5800,
+        "BIOME-06": 7600,
+        "BIOME-07": 8500,
+        "BIOME-08": 1500,
+        "BIOME-09": 9200
+      }
+    },
+    {
+      "id": "NBIOME-12",
+      "numeric_id": 12,
+      "slug": "pelagic_oceans_estuaries_freshwater",
+      "name_en": "Pelagic Oceans, Continental Shelves, Reefs, Estuaries and Major Freshwater Basins",
+      "name_pt_br": "Oceanos Pelagicos, Plataformas Continentais, Recifes, Estuarios e Grandes Bacias Dulcicolas",
+      "precip_min_mm_yr": 400,
+      "precip_max_mm_yr": 3600,
+      "temp_min_mk": 271150,
+      "temp_max_mk": 304150,
+      "solar_irradiance_wh_m2_day": 4400,
+      "wind_exergy_potential_bp": 9800,
+      "hydro_exergy_potential_bp": 8900,
+      "carbon_sink_mg_c_m2_yr": 760000,
+      "topsoil_resilience_bp": 6500,
+      "tipping_point_fragility_bp": 8700,
+      "moisture_export_role": "PLANETARY_HEAT_SINK_BLUE_CARBON_AND_SAIL_CORRIDOR",
+      "primary_hazards": [
+        "ocean_acidification_and_coral_bleaching",
+        "dead_zone_eutrophication_from_upstream_nitrate_runoff",
+        "saltwater_storm_surge_and_sea_level_creep",
+        "high_seas_industrial_trawling_and_bunker_fuel_spills"
+      ],
+      "reference_regions": [
+        "Mangrove and Estuarine Deltas",
+        "Kelp Forest Upwelling Coasts",
+        "Great Lakes and Amazon-Parana Mainstems",
+        "Trans-Oceanic Trade-Wind Gyres"
+      ],
+      "nested_oasis_biomes_fit_bp": {
+        "BIOME-01": 6800,
+        "BIOME-02": 7600,
+        "BIOME-03": 5400,
+        "BIOME-04": 8200,
+        "BIOME-05": 7900,
+        "BIOME-06": 7100,
+        "BIOME-07": 9900,
+        "BIOME-08": 3800,
+        "BIOME-09": 9400
+      }
+    }
+  ]
+}
