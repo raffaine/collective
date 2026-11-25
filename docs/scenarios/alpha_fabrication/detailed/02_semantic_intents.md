@@ -663,3 +663,290 @@ $$\mathcal{F}_{\mathrm{alpha}} = \frac{2500 \cdot S_{\mathrm{tol}} + 2000 \cdot 
   > *2. **Natural Fiber Pocket Sleeves, Wool/Coir Topper & Zippered Ticking (`Scenario Nu` `DEVELOPED_INTERMEDIATE` -> `cell-textile-walkingfoot-03`):** Inserting the 384 coils into unbleached hemp/cotton pocket rows, topping with a `40 mm` carded sheep's wool + needled coconut-coir comfort layer (naturally flame-resistant with zero toxic chemicals), and enclosing inside a 360-degree brass-zippered heavy linen/hemp ticking cover (`11.20 kg`, `96,000 cm^3`).*
   > *3. **3D-Printed Gyroid Perimeter Edge Support (`Scenario Mu` -> `Scenario Alpha` `cell-3dprint-voron-01`):** Extruding `2.20 kg` (`730.0 m`) of recycled TPU 95A into breathable open-cell gyroid perimeter edge bolsters clipped mechanically around the spring matrix (`0 mg` adhesive).*
   > *4. **Roll-Pack Envelope & Paired `Scenario Beta` Milk-Run Delivery:** Roll-packs into `176,000 cm^3` at `26.80 kg` (`26,800,000 mg`). Bundled with the `34.50 kg` flat-packed Kigumi Wood-Frame Bed (`61.30 kg` / `274,000 cm^3` total <= `180.00 kg` / `600,000 cm^3` `ARTICULATED_TRIKE_TRAILER_180KG` capacity) for single-trip `Scenario Beta` delivery to activate the household/sanctuary Rest Loop."*
+
+---
+
+### 3.10 `ArtifactFabricationIntent` — Blueprint 3: Mobile Wheeled Sub-Irrigated Year-Round Herb Planter (`WheeledYearRoundHerbPlanterBlueprintV50`: `Scenario Eta`/`Alpha` Pre-Cut Slats + `Scenario Mu` 3D-Printed $18.0\,\mathrm{L}$ Sub-Irrigated Wicking Reservoir & TPU Wheels + `Scenario Theta` Locking Swivel Casters + `Scenario Nu` Hemp Liner & Frost Cloche for `Scenario Gamma` *The Homestead* Dynamic Permaculture Zones)
+```json
+{
+  "@context": "urn:cid:bafkreialpha33contextv50",
+  "id": "urn:uuid:7a11b201-4410-4c9a-9b01-000000000110",
+  "type": "ArtifactFabricationIntent",
+  "blueprintClass": "WheeledYearRoundHerbPlanterBlueprintV50",
+  "blueprintSpecificationCid": "urn:cid:bafkreiwheeledyearroundherbplanterv50",
+  "executableBpmnProcessId": "AlphaWheeledYearRoundHerbPlanterBlueprintProcess",
+  "casterSwivelWheelsCount": 4,
+  "footBrakeLockingCastersCount": 2,
+  "subIrrigatedReservoirCapacityMl": 18000,
+  "wetSoilLoadCapacityMg": 120000000,
+  "removableFrostClocheCanopyIncluded": true,
+  "dynamicPermacultureZoneMobilityEnabled": true,
+  "visualArtifactBundle": {
+    "type": "VisualArtifactBundleV50",
+    "gltfExplodedViewCid": "urn:cid:bafybeigltfwheeledherbplanterexplodedv50",
+    "stepCadGeometryCid": "urn:cid:bafybeistepwheeledherbplanterbrepv50",
+    "svgNestingLayoutCid": "urn:cid:bafybeisvgherbplanterslatsnestingv50",
+    "eInkAssemblyCardCid": "urn:cid:bafkreieink1bitwheeledherbplantercardv50"
+  },
+  "recursiveCompositeBuildTree": {
+    "type": "RecursiveCompositeNodeV50",
+    "nodeId": "root-wheeled-subirrigated-year-round-herb-planter-900x500x850",
+    "modalityClass": "MULTI_MATERIAL_COMPOSITE_ASSEMBLY",
+    "bpmnSubProcessId": "SubProcess_WheeledHerbPlanterAssemblyAndMetrology",
+    "childCompositeNodes": [
+      {
+        "nodeId": "subnode-01-precut-eucalyptus-planter-box-and-wheeled-base-frame",
+        "modalityClass": "TIMBER_JOINERY_WOOD",
+        "assignedWorkcellId": "cell-cnc-gantry-01",
+        "bpmnSubProcessId": "SubProcess_TimberJoineryBypassRoughSaw",
+        "sourceScenario": "SCN-ETA-FORESTRY_VIA_SCN-ALPHA-FAB_CRIB",
+        "preCutDevelopedStockShortCircuit": true,
+        "skippedRoughSawingAndPlaningTasks": [
+          "Task_RipSawRoughTimberPlank",
+          "Task_FourSideThicknessPlaner"
+        ],
+        "consumedMaterialLot": {
+          "type": "MaterialStockLotV50",
+          "lotId": "urn:stock:alpha-precut-eucalyptus-planter-slats-25x120x900-11",
+          "materialClass": "KILN_DRIED_ROT_RESISTANT_EUCALYPTUS_PRECUT_PLANTER_SLATS",
+          "materialMaturityState": "DEVELOPED_INTERMEDIATE",
+          "consumedMassMg": 9400000,
+          "remnantOffcutMassMg": 350000,
+          "reCatalogedRemnantLotId": "urn:stock:precut-eucalyptus-herb-label-stakes-11r",
+          "storageVolumeCm3": 52000,
+          "boundingBoxXUm": 900000,
+          "boundingBoxYUm": 240000,
+          "boundingBoxZUm": 240000,
+          "rackSlotClass": "CANTILEVER_TIMBER_RACK",
+          "humidityCeilingRhBp": 5500,
+          "transportMassMg": 9400000
+        }
+      },
+      {
+        "nodeId": "subnode-02-3dprinted-petg-18l-wicking-reservoir-and-tpu-caster-treads",
+        "modalityClass": "ADDITIVE_3D_POLYMER",
+        "assignedWorkcellId": "cell-3dprint-voron-01",
+        "bpmnSubProcessId": "SubProcess_PrintSubIrrigatedWickingBasinAndTpuTires",
+        "sourceScenario": "SCN-MU-CIRCULAR_RECYCLED_PETG_AND_TPU",
+        "consumedMaterialLot": {
+          "type": "MaterialStockLotV50",
+          "lotId": "urn:stock:mu-recycled-foodsafe-petg-and-tpu95a-drybox-16",
+          "materialClass": "RECYCLED_FOOD_SAFE_PETG_SIP_BASIN_AND_TPU95A_WHEEL_TREADS",
+          "materialMaturityState": "RAW_FEEDSTOCK",
+          "filamentDiameterUm": 1750,
+          "linearConsumedUm": 860000000,
+          "consumedMassMg": 2600000,
+          "remainingSpoolMassAfterMg": 400000,
+          "storageVolumeCm3": 18000,
+          "boundingBoxXUm": 840000,
+          "boundingBoxYUm": 440000,
+          "boundingBoxZUm": 120000,
+          "rackSlotClass": "DRYBOX_FILAMENT_CAROUSEL",
+          "humidityCeilingRhBp": 1500,
+          "transportMassMg": 2600000
+        }
+      },
+      {
+        "nodeId": "subnode-03-theta-4x-locking-swivel-caster-forks-and-iso-bearings",
+        "modalityClass": "CNC_METALWORKING",
+        "assignedWorkcellId": "cell-lathe-mill-02",
+        "bpmnSubProcessId": "SubProcess_FabricateLockingSwivelCasterForks",
+        "sourceScenario": "SCN-THETA-FOUNDRY_AND_SCN-ALPHA-FAB",
+        "consumedMaterialLot": {
+          "type": "MaterialStockLotV50",
+          "lotId": "urn:stock:theta-stainless-304-caster-forks-and-6204-bearings-04",
+          "materialClass": "STAINLESS_304_SWIVEL_CASTER_FORKS_AND_ISO_6204_2RS_BEARINGS",
+          "materialMaturityState": "DEVELOPED_INTERMEDIATE",
+          "consumedMassMg": 1600000,
+          "remnantOffcutMassMg": 0,
+          "storageVolumeCm3": 4200,
+          "boundingBoxXUm": 300000,
+          "boundingBoxYUm": 200000,
+          "boundingBoxZUm": 70000,
+          "rackSlotClass": "EURO_TOTE_400X300",
+          "transportMassMg": 1600000
+        }
+      },
+      {
+        "nodeId": "subnode-04-nu-hemp-wicking-liner-and-snap-on-winter-frost-cloche",
+        "modalityClass": "TEXTILE_AND_BIOCOMPOSITE_ASSEMBLY",
+        "assignedWorkcellId": "cell-textile-walkingfoot-03",
+        "bpmnSubProcessId": "SubProcess_SewHempCapillaryLinerAndFrostCloche",
+        "sourceScenario": "SCN-NU-TEXTILES",
+        "consumedMaterialLot": {
+          "type": "MaterialStockLotV50",
+          "lotId": "urn:stock:nu-needlepunched-hemp-wicking-mat-and-frost-cloche-07",
+          "materialClass": "NEEDLE_PUNCHED_HEMP_CAPILLARY_LINER_AND_TRANSLUCENT_FROST_CLOCHE",
+          "materialMaturityState": "DEVELOPED_INTERMEDIATE",
+          "consumedMassMg": 600000,
+          "remnantOffcutMassMg": 0,
+          "storageVolumeCm3": 9800,
+          "boundingBoxXUm": 450000,
+          "boundingBoxYUm": 300000,
+          "boundingBoxZUm": 72000,
+          "rackSlotClass": "EURO_TOTE_400X300",
+          "transportMassMg": 600000
+        }
+      }
+    ]
+  },
+  "finishedCompositeArtifactEnvelope": {
+    "type": "MaterialStockLotV50",
+    "lotId": "urn:artifact:finished-wheeled-year-round-herb-planter-2026-303",
+    "materialMaturityState": "FINISHED_DURABLE_ARTIFACT",
+    "assembledFootprintXUm": 900000,
+    "assembledFootprintYUm": 500000,
+    "assembledFootprintZUm": 850000,
+    "consumedMassMg": 14200000,
+    "storageVolumeCm3": 84000,
+    "boundingBoxXUm": 900000,
+    "boundingBoxYUm": 500000,
+    "boundingBoxZUm": 186000,
+    "rackSlotClass": "CANTILEVER_TIMBER_RACK",
+    "transportMassMg": 14200000,
+    "transitContainerClass": "CARGO_BIKE_EURO_TOTE_45KG",
+    "scenarioBetaTransitHandoffReady": true
+  },
+  "cribStorageAndExergyVerification": {
+    "totalStagedInputStorageVolumeCm3": 84000,
+    "cribAvailableFreeRackVolumeCm3": 450000,
+    "totalExergyBudgetJ": 2350000
+  }
+}
+```
+* **Stage 4 Deterministic Read-Back (EN):**
+  > *"Executing Blueprint 3 `WheeledYearRoundHerbPlanterBlueprintV50` (`bafkreiwheeledyearroundherbplanterv50`, waist-high accessible `900x500x850 mm` mobile planter on 4 swivel casters with 2 foot-brakes, `120.0 kg` wet-soil rating):*
+  > *1. **Timber Box & Wheeled Base Branch (`cell-cnc-gantry-01`, `Scenario Eta` -> `Scenario Alpha` Pre-Cut Stock):** Found `DEVELOPED_INTERMEDIATE` pre-cut rot-resistant Eucalyptus slats (`52,000 cm^3`, `9.40 kg`) — **bypassing rough-sawing and 4-side planing**. Milling Kigumi dovetail planter corners, root-partitioned mint pocket, and push handle; re-cataloging `350.0 g` offcuts as herb label stakes (`11r`).*
+  > *2. **18.0 L Sub-Irrigated Wicking Basin & TPU Wheel Treads (`cell-3dprint-voron-01`, `Scenario Mu` Feedstock):** Extruding `2.60 kg` of food-safe recycled PETG and TPU 95A into an `18,000 mL` (`18.0 L`, 14-day self-watering) capillary wicking reservoir with float sight-tube and 4 non-marking caster tires.*
+  > *3. **Locking Swivel Caster Forks & Frost Cloche (`Scenario Theta` + `Scenario Nu`):** Mounting 4 stainless `304` swivel caster forks with `6204-2RS` bearings (`1.60 kg`) and fitting `Scenario Nu`'s needle-punched hemp capillary mat + snap-on winter frost cloche (`600.0 g`, `removableFrostClocheCanopyIncluded: true`).*
+  > *4. **Storage, `Scenario Beta` Delivery & Dynamic Permaculture Zone Mobility:** Nested knock-down package occupies `84,000 cm^3` at `14.20 kg` (`14,200,000 mg` <= `45.00 kg` `CARGO_BIKE_EURO_TOTE_45KG`), enabling effortless `Zone 2` <-> `Zone 1` <-> `Zone 0` microclimate relocation in `Scenario Gamma`'s *The Homestead Lens* (`dynamicPermacultureZoneMobilityEnabled: true`)."*
+
+---
+
+### 3.11 `ArtifactFabricationIntent` — Blueprint 4: Modular Scaled Wave-A Compute- & Flue-Heat Capture Hydronic Hot-Water System (`ScaledHydronicHeatCaptureManifoldBlueprintV50`: `Scenario Zero` Compute Waste Heat $\to$ `Scenario Sigma` Showers + `Scenario Gamma` *Homestead* Winter Greenhouses & Hearth Preheat + `Scenario Beta` Artery 4 PEX-a Loops)
+```json
+{
+  "@context": "urn:cid:bafkreialpha33contextv50",
+  "id": "urn:uuid:7a11b201-4410-4c9a-9b01-000000000111",
+  "type": "ArtifactFabricationIntent",
+  "blueprintClass": "ScaledHydronicHeatCaptureManifoldBlueprintV50",
+  "blueprintSpecificationCid": "urn:cid:bafkreiscaledhydronicheatcapturev50",
+  "executableBpmnProcessId": "AlphaScaledHydronicHeatCaptureBlueprintProcess",
+  "hydronicScalingStage": "STAGE_1_TO_STAGE_2_MODULAR_EXPANSION_SKID_1500W_TO_12KW",
+  "thermalCaptureCapacityMw": 4800000,
+  "thermalCaptureEfficiencyBp": 8850,
+  "modularExpansionPortsCount": 6,
+  "potableWaterGalvanicIsolationVerified": true,
+  "showerAntiScaldCutoffTempMk": 321150,
+  "legionellaPasteurizationTempMk": 333150,
+  "computeFollowsHeatDispatchEnabled": true,
+  "visualArtifactBundle": {
+    "type": "VisualArtifactBundleV50",
+    "gltfExplodedViewCid": "urn:cid:bafybeigltfhydronicheatcaptureexplodedv50",
+    "stepCadGeometryCid": "urn:cid:bafybeistepcopperand316lmanifoldbrepv50",
+    "svgNestingLayoutCid": "urn:cid:bafybeisvghydronicskidandwooljacketv50",
+    "eInkAssemblyCardCid": "urn:cid:bafkreieink1bithydronicmanifoldcardv50"
+  },
+  "recursiveCompositeBuildTree": {
+    "type": "RecursiveCompositeNodeV50",
+    "nodeId": "root-scaled-hydronic-heat-capture-manifold-skid",
+    "modalityClass": "MULTI_MATERIAL_COMPOSITE_ASSEMBLY",
+    "bpmnSubProcessId": "SubProcess_HydronicManifoldPressureTestAndMetrology",
+    "childCompositeNodes": [
+      {
+        "nodeId": "subnode-01-cnc-copper-coldplates-and-theta-316l-doublewall-bphe-headers",
+        "modalityClass": "CNC_METALWORKING",
+        "assignedWorkcellId": "cell-lathe-mill-02",
+        "bpmnSubProcessId": "SubProcess_MachineCopperColdPlatesAnd316LHeaders",
+        "sourceScenario": "SCN-MU-CIRCULAR_COPPER_VIA_SCN-THETA-FOUNDRY_BRAZING",
+        "consumedMaterialLot": {
+          "type": "MaterialStockLotV50",
+          "lotId": "urn:stock:theta-c110-copper-coldplates-and-316l-doublewall-bphe-09",
+          "materialClass": "C110_ELECTROLYTIC_COPPER_COLDPLATES_AND_316L_DOUBLEWALL_BRAZED_PLATE_HEX",
+          "materialMaturityState": "DEVELOPED_INTERMEDIATE",
+          "consumedMassMg": 11800000,
+          "remnantOffcutMassMg": 420000,
+          "storageVolumeCm3": 24000,
+          "boundingBoxXUm": 600000,
+          "boundingBoxYUm": 400000,
+          "boundingBoxZUm": 100000,
+          "rackSlotClass": "EURO_TOTE_400X300",
+          "transportMassMg": 11800000
+        }
+      },
+      {
+        "nodeId": "subnode-02-open-riscv-4zone-hydronic-plc-and-petgcf-pump-brackets",
+        "modalityClass": "ELECTRONICS_AND_ADDITIVE_POLYMER",
+        "assignedWorkcellId": "cell-retrofit-bench-01",
+        "bpmnSubProcessId": "SubProcess_AssembleRiscVHydronicPlcAnd3DPrintBrackets",
+        "sourceScenario": "SCN-ZERO-SOFTWARE_FIRMWARE_AND_SCN-MU-CIRCULAR_PETGCF",
+        "consumedMaterialLot": {
+          "type": "MaterialStockLotV50",
+          "lotId": "urn:stock:alpha-riscv-4zone-hydronic-plc-pt100-and-petgcf-mounts-03",
+          "materialClass": "OPEN_RISCV_4ZONE_HYDRONIC_PLC_8X_PT100_24V_VALVES_AND_PETGCF_MOUNTS",
+          "materialMaturityState": "COMPOSITE_SUBASSEMBLY",
+          "consumedMassMg": 2400000,
+          "remnantOffcutMassMg": 0,
+          "storageVolumeCm3": 12000,
+          "boundingBoxXUm": 400000,
+          "boundingBoxYUm": 300000,
+          "boundingBoxZUm": 100000,
+          "rackSlotClass": "EURO_TOTE_400X300",
+          "transportMassMg": 2400000
+        }
+      },
+      {
+        "nodeId": "subnode-03-precut-kigumi-equipment-skid-and-nu-60mm-wool-thermal-jacket",
+        "modalityClass": "TIMBER_AND_TEXTILE_INSULATION",
+        "assignedWorkcellId": "cell-cnc-gantry-01",
+        "bpmnSubProcessId": "SubProcess_TimberSkidBypassRoughSawAndWoolJacket",
+        "sourceScenario": "SCN-ETA-FORESTRY_PRECUT_SKID_AND_SCN-NU-TEXTILES_WOOL_JACKET",
+        "preCutDevelopedStockShortCircuit": true,
+        "consumedMaterialLot": {
+          "type": "MaterialStockLotV50",
+          "lotId": "urn:stock:alpha-precut-skid-and-nu-60mm-felted-wool-jacket-14",
+          "materialClass": "PRECUT_EUCALYPTUS_SKID_RAILS_AND_60MM_CARDED_WOOL_ZIPPERED_TANK_JACKET",
+          "materialMaturityState": "DEVELOPED_INTERMEDIATE",
+          "consumedMassMg": 6300000,
+          "remnantOffcutMassMg": 0,
+          "storageVolumeCm3": 32000,
+          "boundingBoxXUm": 800000,
+          "boundingBoxYUm": 400000,
+          "boundingBoxZUm": 100000,
+          "rackSlotClass": "CANTILEVER_TIMBER_RACK",
+          "humidityCeilingRhBp": 5500,
+          "transportMassMg": 6300000
+        }
+      }
+    ]
+  },
+  "finishedCompositeArtifactEnvelope": {
+    "type": "MaterialStockLotV50",
+    "lotId": "urn:artifact:finished-scaled-hydronic-heat-capture-skid-2026-304",
+    "materialMaturityState": "FINISHED_DURABLE_ARTIFACT",
+    "assembledFootprintXUm": 800000,
+    "assembledFootprintYUm": 500000,
+    "assembledFootprintZUm": 420000,
+    "consumedMassMg": 20500000,
+    "storageVolumeCm3": 68000,
+    "boundingBoxXUm": 800000,
+    "boundingBoxYUm": 500000,
+    "boundingBoxZUm": 170000,
+    "rackSlotClass": "EURO_TOTE_400X300",
+    "transportMassMg": 20500000,
+    "transitContainerClass": "CARGO_BIKE_EURO_TOTE_45KG",
+    "scenarioBetaTransitHandoffReady": true
+  },
+  "cribStorageAndExergyVerification": {
+    "totalStagedInputStorageVolumeCm3": 68000,
+    "cribAvailableFreeRackVolumeCm3": 450000,
+    "totalExergyBudgetJ": 3400000
+  }
+}
+```
+* **Stage 4 Deterministic Read-Back (EN):**
+  > *"Executing Blueprint 4 `ScaledHydronicHeatCaptureManifoldBlueprintV50` (`bafkreiscaledhydronicheatcapturev50`, 3-Stage Modular Wave-A Compute- & Flue-Heat Capture Hydronic System; `4.80 kW_th` / `4,800,000 mW` capture capacity at `88.50%` / `8,850 bp` efficiency; `6` quick-disconnect expansion ports):*
+  > *1. **Copper Cold-Plate & `316L` Double-Wall Brazed-Plate Heat Exchanger Branch (`cell-lathe-mill-02`, `Scenario Mu` -> `Scenario Theta`):** Machining C110 micro-channel copper server cold-plates and `25.4 mm` (`1-inch`) stainless headers coupled to a double-wall `316L` brazed-plate heat exchanger (`potableWaterGalvanicIsolationVerified: true`, `11.80 kg`).*
+  > *2. **Open RISC-V 4-Zone Hydronic PLC & Anti-Scald / Legionella Safety (`cell-retrofit-bench-01`, `Scenario Zero` + `Scenario Mu`):** Assembling 4-zone RISC-V controller with 8x `PT100` probes, 24V proportional valves, hardware thermostatic anti-scald cutoff (`<= 48.0°C` / `321,150 mK` at `Scenario Sigma` showers), weekly *Legionella* pasteurization gate (`>= 60.0°C` / `333,150 mK`), and **Compute-Follows-Heat Dispatch (`computeFollowsHeatDispatchEnabled: true`)**.*
+  > *3. **Pre-Cut Kigumi Skid & `Scenario Nu` 60 mm Sheep's-Wool Thermal Jacket (`cell-cnc-gantry-01`):** Short-circuiting rough-sawing via pre-cut Eucalyptus skid rails and wrapping buffer tank headers in `Scenario Nu`'s 60 mm zippered wool insulation jacket (`6.30 kg`).*
+  > *4. **3-Stage Scaling & `Scenario Beta` Delivery:** Starts at **Stage 1** (`150 L` single Wave-A server-to-shower & seedling-mat loop) and expands via 6 quick-disconnect ports to **Stage 2** (`500–1,000 L` pod rack + `Scenario Gamma` oven-flue skid feeding `Scenario Sigma` showers and `Scenario Gamma` *Homestead* winter greenhouses) and **Stage 3** (`Scenario Beta` Artery 4 PEX-a district grid). Core skid (`20.50 kg`, `68,000 cm^3`) ships in a single `CARGO_BIKE_EURO_TOTE_45KG`."*

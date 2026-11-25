@@ -76,6 +76,8 @@ In legacy food chains, farmers plant blind commodity monocultures while restaura
     "HomesteadPermacultureGuildAndZoneIntent": "agro:HomesteadPermacultureGuildAndZoneIntent",
     "VegetativePotatoAndTuberGuildIntent": "agro:VegetativePotatoAndTuberGuildIntent",
     "PotatoSeedTuberSelfPropagationLotV50": "agro:PotatoSeedTuberSelfPropagationLotV50",
+    "MobileZoneRelocatableHerbPlanterIntent": "agro:MobileZoneRelocatableHerbPlanterIntent",
+    "YearRoundCulinaryHerbGuildV50": "agro:YearRoundCulinaryHerbGuildV50",
     "AnonymousAppetiteLeaseV50": "need:AnonymousAppetiteLeaseV50",
     "permacultureZonePhilosophy": { "@id": "agro:permacultureZonePhilosophy", "@type": "xsd:string" },
     "permacultureAttentionZoneRing": { "@id": "agro:permacultureAttentionZoneRing", "@type": "xsd:string" },
@@ -87,6 +89,12 @@ In legacy food chains, farmers plant blind commodity monocultures while restaura
     "tuberMultiplicationYieldRatioBp": { "@id": "agro:tuberMultiplicationYieldRatioBp", "@type": "xsd:long" },
     "nextSeasonSeedTuberCellarReserveBp": { "@id": "agro:nextSeasonSeedTuberCellarReserveBp", "@type": "xsd:long" },
     "potatoFluffEnhancerRatioBp": { "@id": "need:potatoFluffEnhancerRatioBp", "@type": "xsd:long" },
+    "linkedAlphaPlanterBlueprintCid": { "@id": "agro:linkedAlphaPlanterBlueprintCid", "@type": "xsd:string" },
+    "originPermacultureZone": { "@id": "agro:originPermacultureZone", "@type": "xsd:string" },
+    "targetPermacultureZone": { "@id": "agro:targetPermacultureZone", "@type": "xsd:string" },
+    "subIrrigatedReservoirRemainingMl": { "@id": "agro:subIrrigatedReservoirRemainingMl", "@type": "xsd:long" },
+    "yearRound365DayHarvestContinuity": { "@id": "agro:yearRound365DayHarvestContinuity", "@type": "xsd:boolean" },
+    "postHarvestWiltDelayS": { "@id": "agro:postHarvestWiltDelayS", "@type": "xsd:long" },
     "MealOffering": "need:MealOffering",
     "CrispyFluffyFrenchBreadRecipeV50": "need:CrispyFluffyFrenchBreadRecipeV50",
     "PeaSoupAndFrenchBreadPairingOfferingV50": "need:PeaSoupAndFrenchBreadPairingOfferingV50",
@@ -317,6 +325,29 @@ In legacy food chains, farmers plant blind commodity monocultures while restaura
           "sh:datatype": "xsd:long",
           "sh:minInclusive": 80000,
           "sh:message": "Vegetative potato guild propagation targets >= 80,000 bp (8.0x harvest-to-seed-tuber mass multiplication)."
+        }
+      ]
+    },
+    {
+      "@id": "agro:MobileZoneRelocatableHerbPlanterShape",
+      "@type": "sh:NodeShape",
+      "sh:targetClass": "agro:MobileZoneRelocatableHerbPlanterIntent",
+      "sh:property": [
+        {
+          "sh:path": "agro:linkedAlphaPlanterBlueprintCid",
+          "sh:hasValue": "urn:cid:bafkreiwheeledyearroundherbplanterv50",
+          "sh:message": "Mobile Homestead herb planters bind directly to Scenario Alpha's WheeledYearRoundHerbPlanterBlueprintV50."
+        },
+        {
+          "sh:path": "agro:yearRound365DayHarvestContinuity",
+          "sh:hasValue": true,
+          "sh:message": "Wheeled zone relocation (Zone 2 <-> Zone 1 <-> Zone 0 frost refuge / hearth dock) must guarantee 365-day year-round fresh herb availability."
+        },
+        {
+          "sh:path": "agro:postHarvestWiltDelayS",
+          "sh:hasValue": 0,
+          "sh:datatype": "xsd:long",
+          "sh:message": "Rolling the living herb planter directly to the Zone 0 Hearth prep table enables 0-second live snipping into soup and French bread."
         }
       ]
     }

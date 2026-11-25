@@ -133,6 +133,18 @@ Para ancorar o **Laço Fundamental de Descanso & Recuperação** tanto na simula
      * **`Cenário Ni` (`SCN-NU-TEXTILES`):** Costura as fileiras de bolsos respiráveis em algodão/cânhamo cru para as 384 molas, carda uma manta superior de conforto de $40.000\,\mu\mathrm{m}$ ($40\,\mathrm{mm}$) de lã de ovelha lavada + fibra de coco agulhada (`DEVELOPED_INTERMEDIATE`) e confecciona a capa externa removível em linho/cânhamo com zíper $360^\circ$.
      * **`Cenário Alfa` (`SCN-ALPHA-FAB`):** Imprime em 3D as bordas perimetrais respiráveis em treliça giroide de célula aberta em TPU 95A reciclado (`cell-3dprint-voron-01`), monta a matriz de molas sem cola e as camadas de conforto na bancada têxtil de transporte triplo (`cell-textile-walkingfoot-03`), valida a rigidez lombar (`lumbarZoneStiffnessNPerM`) e vincula tanto a cama embalada plana (`34.500.000 mg`, `98.000 cm^3`) quanto o colchão enrolado (`26.800.000 mg`, `176.000 cm^3`) em uma única entrega de reboque de triciclo do `Cenário Beta` (`ARTICULATED_TRIKE_TRAILER_180KG`, `restLoopVitalityAndEquilibriumActuationEnabled == true`).
 
+3. **Canteiro Móvel de Ervas para o Ano Todo com Sub-Irrigação sobre Base com Rodízios (`alpha:WheeledYearRoundHerbPlanterBlueprintV50`, `urn:cid:bafkreiwheeledyearroundherbplanterv50`):**
+   * **Realocação Dinâmica entre Zonas de Permacultura (`alpha:dynamicPermacultureZoneMobilityEnabled == true`):** Projetado em parceria direta com a lente ***The Homestead / O Sítio Vivo*** (`/l6/gamma/homestead`) do `Cenário Gama`. Montado sobre base estrutural com `casterSwivelWheelsCount: 4` rodízios giratórios ($360^\circ$, incluindo `footBrakeLockingCastersCount >= 2` travas duplas de pedal) dimensionados para `wetSoilLoadCapacityMg >= 120000000` ($120\,\mathrm{kg}$ de terra úmida + água) na altura acessível de $850.000\,\mu\mathrm{m}$ ($850\,\mathrm{mm}$, `ABNT NBR 9050`). Permite rolar a guilda viva de ervas do sol da `Zona 2`/`Zona 1` direto até a bancada da Cozinha na `Zona 0` na hora de temperar a sopa e o pão francês, ou para abrigo protegido contra geadas e tempestades.
+   * **Sub-Irrigação Capilar de 14 Dias & Cúpula Anti-Geada (`alpha:subIrrigatedReservoirCapacityMl >= 15000`, `alpha:removableFrostClocheCanopyIncluded == true`):** Combina réguas pré-cortadas `DEVELOPED_INTERMEDIATE` de eucalipto/cedro (`Cenário Eta`/`Alfa` com atalho de serra bruta), reservatório inferior de sub-irrigação (`SIP`) de $18{,}0\,\mathrm{L}$ com visor de boia impresso em 3D em PETG reciclado de grau alimentício (`Cenário Mi`/`Alfa`), 4 garfos de rodízios inox `304` com rolamentos `6204-2RS` (`Cenário Teta`/`Alfa`) e manta capilar de cânhamo + cúpula translúcida anti-geada (`Cenário Ni`).
+
+4. **Sistema Hidrônico Modular Escalável de Captura de Calor da Onda A (Servidores & Exaustão) para Água Quente (`alpha:ScaledHydronicHeatCaptureManifoldBlueprintV50`, `urn:cid:bafkreiscaledhydronicheatcapturev50`):**
+   * **Ponte Termodinâmica Trans-Cenários (`Cenário Zero` $\to$ Chuveiros `Cenário Sigma` + Estufas/Cozinha `Cenário Gama` + Artéria 4 PEX-a `Cenário Beta`):** Captura o calor residual (`thermalCaptureEfficiencyBp >= 8500`) dos servidores da Onda A no `Cenário Zero` (e da chaminé do forno de pão do `Cenário Gama`) em um coletor hidrônico de água potável com isolamento físico de parede dupla (`potableWaterGalvanicIsolationVerified == true`).
+   * **Escalonamento Modular Não-Destrutivo em 3 Estágios (`alpha:hydronicScalingStage`, `alpha:modularExpansionPortsCount >= 4`):**
+     * `"STAGE_1_WAVE_A_STARTER_200W_TO_1500W"` (boiler de $150\,\mathrm{L}$, $200.000\text{–}1.500.000\,\mathrm{mW}$): Blocos frios de cobre C110 + bomba $24\,\mathrm{V}$ CC abastecendo o chuveiro restaurador (`Cenário Sigma`) e a bancada aquecida de mudas/ervas na Zona 0/1 (`Cenário Gama`).
+     * `"STAGE_2_POD_RACK_AND_HEARTH_FLUE_1500W_TO_12KW"` ($500\text{–}1.000\,\mathrm{L}$ estratificados, $1.500.000\text{–}12.000.000\,\mathrm{mW}$): Acopla coletores de engate rápido (`modularExpansionPortsCount: 6`), trocador de placas brasadas em inox `316L` (`Cenário Teta`) e serpentina de chaminé do forno para abastecer múltiplos chuveiros `Cenário Sigma`/`Zeta` ($45\text{–}48^\circ\mathrm{C}$), pré-aquecimento da Cozinha `Cenário Gama` ($55\text{–}60^\circ\mathrm{C}$) e serpentinas radiculares das estufas de inverno d'*O Sítio Vivo / Homestead* ($35\text{–}42^\circ\mathrm{C}$).
+     * `"STAGE_3_DISTRICT_HYDRONIC_GRID_12KW_TO_100KW_PLUS"` ($5.000+\,\mathrm{L}$, $> 12.000.000\,\mathrm{mW}$): Integra-se à Artéria 4 PEX-a do `Cenário Beta` com **Despacho Computação-Segue-o-Calor (`alpha:computeFollowsHeatDispatchEnabled == true`)**.
+   * **Invariantes Sanitários & Antiescaldamento em Hardware:** Impõe teto termostático físico antiescaldamento nos chuveiros (`alpha:showerAntiScaldCutoffTempMk <= 321150` / $48{,}0^\circ\mathrm{C}$) e pasteurização térmica semanal contra *Legionella* no boiler (`alpha:legionellaPasteurizationTempMk >= 333150` / $60{,}0^\circ\mathrm{C}$).
+
 ---
 
 ## 4. `@context` JSON-LD Offline & Formas W3C `SHACL` (`SCN-ALPHA-FAB`)
@@ -158,6 +170,8 @@ Para ancorar o **Laço Fundamental de Descanso & Recuperação** tanto na simula
     "RecursiveCompositeNodeV50": "alpha:RecursiveCompositeNodeV50",
     "SimpleKigumiWoodFrameBedBlueprintV50": "alpha:SimpleKigumiWoodFrameBedBlueprintV50",
     "ModularSpringSupportedMattressBlueprintV50": "alpha:ModularSpringSupportedMattressBlueprintV50",
+    "WheeledYearRoundHerbPlanterBlueprintV50": "alpha:WheeledYearRoundHerbPlanterBlueprintV50",
+    "ScaledHydronicHeatCaptureManifoldBlueprintV50": "alpha:ScaledHydronicHeatCaptureManifoldBlueprintV50",
     "ToolCustodyLeaseV50": "alpha:ToolCustodyLeaseV50",
     "glueMassMg": { "@id": "alpha:glueMassMg", "@type": "xsd:long" },
     "toolFreeDisassemblyTimeS": { "@id": "alpha:toolFreeDisassemblyTimeS", "@type": "xsd:long" },
@@ -165,6 +179,20 @@ Para ancorar o **Laço Fundamental de Descanso & Recuperação** tanto na simula
     "lumbarZoneStiffnessNPerM": { "@id": "alpha:lumbarZoneStiffnessNPerM", "@type": "xsd:long" },
     "zipperedModularRepairAccess": { "@id": "alpha:zipperedModularRepairAccess", "@type": "xsd:boolean" },
     "restLoopVitalityAndEquilibriumActuationEnabled": { "@id": "alpha:restLoopVitalityAndEquilibriumActuationEnabled", "@type": "xsd:boolean" },
+    "casterSwivelWheelsCount": { "@id": "alpha:casterSwivelWheelsCount", "@type": "xsd:long" },
+    "footBrakeLockingCastersCount": { "@id": "alpha:footBrakeLockingCastersCount", "@type": "xsd:long" },
+    "subIrrigatedReservoirCapacityMl": { "@id": "alpha:subIrrigatedReservoirCapacityMl", "@type": "xsd:long" },
+    "wetSoilLoadCapacityMg": { "@id": "alpha:wetSoilLoadCapacityMg", "@type": "xsd:long" },
+    "removableFrostClocheCanopyIncluded": { "@id": "alpha:removableFrostClocheCanopyIncluded", "@type": "xsd:boolean" },
+    "dynamicPermacultureZoneMobilityEnabled": { "@id": "alpha:dynamicPermacultureZoneMobilityEnabled", "@type": "xsd:boolean" },
+    "hydronicScalingStage": { "@id": "alpha:hydronicScalingStage", "@type": "xsd:string" },
+    "thermalCaptureCapacityMw": { "@id": "alpha:thermalCaptureCapacityMw", "@type": "xsd:long" },
+    "thermalCaptureEfficiencyBp": { "@id": "alpha:thermalCaptureEfficiencyBp", "@type": "xsd:long" },
+    "modularExpansionPortsCount": { "@id": "alpha:modularExpansionPortsCount", "@type": "xsd:long" },
+    "potableWaterGalvanicIsolationVerified": { "@id": "alpha:potableWaterGalvanicIsolationVerified", "@type": "xsd:boolean" },
+    "showerAntiScaldCutoffTempMk": { "@id": "alpha:showerAntiScaldCutoffTempMk", "@type": "xsd:long" },
+    "legionellaPasteurizationTempMk": { "@id": "alpha:legionellaPasteurizationTempMk", "@type": "xsd:long" },
+    "computeFollowsHeatDispatchEnabled": { "@id": "alpha:computeFollowsHeatDispatchEnabled", "@type": "xsd:boolean" },
     "AnonymousRepairSanctuaryTicketV50": "alpha:AnonymousRepairSanctuaryTicketV50",
     "ProofOfStewardshipRetrofitRecordV50": "alpha:ProofOfStewardshipRetrofitRecordV50",
     "NodeGenesisIntent": "collective:NodeGenesisIntent",
@@ -403,5 +431,95 @@ alpha:ModularSpringSupportedMattressBlueprintShape a sh:NodeShape ;
         sh:datatype xsd:boolean ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
+    ] .
+
+alpha:WheeledYearRoundHerbPlanterBlueprintShape a sh:NodeShape ;
+    sh:targetClass alpha:WheeledYearRoundHerbPlanterBlueprintV50 ;
+    sh:closed true ;
+    sh:ignoredProperties ( <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ) ;
+    sh:property [
+        sh:path alpha:casterSwivelWheelsCount ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 4 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Canteiros moveis de ervas DEVEM possuir ao menos 4 rodizios giratorios reforçados para deslocamento estavel."
+    ] ;
+    sh:property [
+        sh:path alpha:footBrakeLockingCastersCount ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 2 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Ao menos 2 rodizios devem contar com trava dupla de pedal para estacionamento seguro em qualquer Zona de Permacultura."
+    ] ;
+    sh:property [
+        sh:path alpha:subIrrigatedReservoirCapacityMl ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 15000 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "O reservatorio de sub-irrigacao capilar deve comportar >= 15.000 mL (15,0 L) para 10 a 14 dias de autonomia hidrica."
+    ] ;
+    sh:property [
+        sh:path alpha:removableFrostClocheCanopyIncluded ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path alpha:dynamicPermacultureZoneMobilityEnabled ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "O canteiro movel de ervas deve permitir realocacao dinamica entre as Zonas de Permacultura d'O Sitio Vivo / Homestead no Cenario Gama (Zona 2 <-> Zona 1 <-> Zona 0)."
+    ] .
+
+alpha:ScaledHydronicHeatCaptureManifoldBlueprintShape a sh:NodeShape ;
+    sh:targetClass alpha:ScaledHydronicHeatCaptureManifoldBlueprintV50 ;
+    sh:closed true ;
+    sh:ignoredProperties ( <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ) ;
+    sh:property [
+        sh:path alpha:potableWaterGalvanicIsolationVerified ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Sistemas hidronicos de captura de calor computacional DEVEM impor isolamento de parede dupla entre o fluido dos servidores e a agua potavel dos chuveiros (Cenario Sigma) e cozinha (Cenario Gama)."
+    ] ;
+    sh:property [
+        sh:path alpha:thermalCaptureEfficiencyBp ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 8500 ;
+        sh:maxInclusive 10000 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "O coletor hidronico deve recuperar >= 8500 bp (85%) do calor residual dos servidores do Cenario Zero."
+    ] ;
+    sh:property [
+        sh:path alpha:showerAntiScaldCutoffTempMk ;
+        sh:datatype xsd:long ;
+        sh:maxInclusive 321150 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "A valvula misturadora termostatica antiescaldamento nos chuveiros do Cenario Sigma DEVE limitar a agua de saida a <= 321.150 mK (48,0 C)."
+    ] ;
+    sh:property [
+        sh:path alpha:legionellaPasteurizationTempMk ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 333150 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Os tanques de acumulacao de agua quente devem executar pasteurizacao termica semanal a >= 333.150 mK (60,0 C) contra Legionella."
+    ] ;
+    sh:property [
+        sh:path alpha:modularExpansionPortsCount ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 4 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Os coletores devem fornecer >= 4 portas de expansao por engate rapido para escalar do Estagio 1 (no simples da Onda A) aos Estagios 2/3 sem descartar pecas."
     ] .
 ```

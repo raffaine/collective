@@ -24,9 +24,11 @@ Scenario Gamma serves its dual-domain agro-culinary metabolism through three spe
 | Invariants: [>=3 Functions/Element] [Zone 5 Wild Untouched] [0-Grain / 0-Pesticide]|
 +-----------------------------------------------------------------------------------+
 | 1. PERMACULTURE CONCENTRIC ATTENTION RINGS (20-MINUTE MORNING WALK):              |
-|  • ZONE 0 -> ZONE 1 (Daily Kitchen Step-Out Path — Visited 2-3x/day):             |
-|    - Kitchen Herb Spiral, Cut-and-Come-Again Greens & Chitting Seed-Potato Tray   |
-|      (88x 2-Eye Chitted Culinary Potato Divisions Curing 48h in Hearth Wood-Ash)  |
+|  • ZONE 0 <-> ZONE 1 <-> ZONE 2 (Mobile Wheeled Sub-Irrigated Herb Planter #01):  |
+|    - Scenario Alpha 900x500x850mm 4-Caster SIP Planter (14.5/18.0 L Wicking Water)|
+|    - Upper Crown: Rosemary, Thyme, Oregano, Sage | Lower: Parsley, Chives, Basil  |
+|    - [ Current Zone: ZONE 0 Hearth Prep Table & Frost Refuge (0s Live Snipping!) ]|
+|    - Chitting Seed-Potato Tray (88x 2-Eye Potato Divisions Curing 48h in Wood-Ash)|
 |  • ZONE 2 (Staple Tuber Mulch Guilds & Micro-Flock Synergy — Morning Walk):       |
 |  +-----------------------------------------------------------------------------+  |
 |  | Synergistic Permaculture Guild  | Soil VWC / Lux  | Hearth & Synergy Loop   |  |

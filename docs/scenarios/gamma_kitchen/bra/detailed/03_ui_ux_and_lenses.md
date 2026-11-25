@@ -24,9 +24,11 @@ O Cenário Gama serve seu metabolismo agroculinário em duplo domínio por meio 
 | Invariantes: [>=3 Funções/Elemento] [Zona 5 Intocada] [Zero-Grão / Zero-Veneno]   |
 +-----------------------------------------------------------------------------------+
 | 1. ANÉIS CONCÊNTRICOS DE ATENÇÃO DA PERMACULTURA (CAMINHADA MATINAL DE 20 MIN):   |
-|  • ZONA 0 -> ZONA 1 (Caminho Diário da Porta da Cozinha — Visitada 2-3x/dia):     |
-|    - Espiral de Ervas, Folhas de Salada & Bandeja de Grelamento de Batatas        |
-|      (88x Pedaços de Batata Comum Brotada c/ 2 Olhos Curando 48h em Cinza)        |
+|  • ZONA 0 <-> ZONA 1 <-> ZONA 2 (Canteiro Móvel de Ervas c/ Rodízios #01):        |
+|    - Canteiro SIP 900x500x850mm Cenário Alfa (4 Rodízios, 14,5/18,0 L Capilar)    |
+|    - Coroa Seca: Alecrim, Tomilho, Orégano, Sálvia | Base: Salsinha, Cebolinha    |
+|    - [ Zona Atual: ZONA 0 Bancada da Cozinha & Refúgio Anti-Geada (Corte 0s!) ]   |
+|    - Bandeja de Grelamento (88x Pedaços de Batata Brotada c/ 2 Olhos em Cinza)    |
 |  • ZONA 2 (Guildas de Batata em Palha Sem Cavar & Pequeno Plantel — 20 min):      |
 |  +-----------------------------------------------------------------------------+  |
 |  | Guilda Sinérgica Permacultural  | VWC Solo / Lux  | Ciclo com a Cozinha     |  |

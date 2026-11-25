@@ -457,3 +457,108 @@ flowchart TD
   </process>
 </definitions>
 ```
+
+---
+
+### 2.7 Planta-como-Fluxo: Canteiro Móvel de Ervas para o Ano Todo com Sub-Irrigação sobre Base com Rodízios (`AlphaWheeledYearRoundHerbPlanterBlueprintProcess`)
+
+Para abastecer a lente ***The Homestead / O Sítio Vivo*** (`/l6/gamma/homestead`) do `Cenário Gama` com uma guilda viva de ervas culinárias que pode ser deslocada em 30 segundos entre o sol da `Zona 2`/`Zona 1`, a bancada de preparo da Cozinha na `Zona 0` e abrigos protegidos contra geadas, o `col-orchestratord` executa o fluxo BPMN multimodal em 4 ramos abaixo:
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL"
+             xmlns:collective="https://schema.collective.org/v5/bpmn"
+             id="Definitions_AlphaWheeledHerbPlanter_v33"
+             targetNamespace="https://schema.collective.org/v5/alpha/bpmn">
+
+  <process id="AlphaWheeledYearRoundHerbPlanterBlueprintProcess" name="Planta 3: Canteiro Móvel de Ervas para o Ano Todo com Sub-Irrigação sobre Base com Rodízios para as Zonas Homestead do Cenário Gama" isExecutable="true">
+    <extensionElements>
+      <collective:invariants floatAllowed="false" minCasterSwivelWheels="4" minLockingBrakes="2" minSubIrrigatedReservoirMl="15000" dynamicZoneMobility="true" />
+    </extensionElements>
+
+    <startEvent id="Start_WheeledHerbPlanterBuild" name="Receber ArtifactFabricationIntent WheeledYearRoundHerbPlanterBlueprintV50" />
+
+    <parallelGateway id="Gateway_ForkHerbPlanterBranches" name="Dividir 4 Ramos Multimodais Paralelos" />
+    <sequenceFlow id="Flow_HP01" sourceRef="Start_WheeledHerbPlanterBuild" targetRef="Gateway_ForkHerbPlanterBranches" />
+
+    <serviceTask id="Task_HerbPlanter_MillKigumiBoxAndBase" name="Ramo 1 (cell-cnc-gantry-01): Atalho de Serra Bruta Usando Réguas Pré-Cortadas de Eucalipto (9400000 mg), Fresar Caixa Kigumi &amp; Recatalogar 350g de Sobras"
+                 collective:daemon="col-plcd" />
+    <sequenceFlow id="Flow_HP02_Wood" sourceRef="Gateway_ForkHerbPlanterBranches" targetRef="Task_HerbPlanter_MillKigumiBoxAndBase" />
+
+    <serviceTask id="Task_HerbPlanter_Print18LSipReservoirAndTpuTreads" name="Ramo 2 (cell-3dprint-voron-01): Extrusar 2600000 mg de PETG Reciclado Grau Alimentício do Cenário Mi (Reservatório SIP 18000 mL + Visor) &amp; 4 Pneus TPU 95A"
+                 collective:daemon="col-plcd" />
+    <sequenceFlow id="Flow_HP02_Polymer" sourceRef="Gateway_ForkHerbPlanterBranches" targetRef="Task_HerbPlanter_Print18LSipReservoirAndTpuTreads" />
+
+    <serviceTask id="Task_HerbPlanter_FabricateLockingSwivelCasters" name="Ramo 3 (cell-lathe-mill-02): Montar 4 Garfos Giratórios Inox 304 do Cenário Teta (2 Travas Duplas de Pedal, Rolamentos ISO 6204-2RS, Capacidade 120 kg)"
+                 collective:daemon="col-plcd" />
+    <sequenceFlow id="Flow_HP02_Metal" sourceRef="Gateway_ForkHerbPlanterBranches" targetRef="Task_HerbPlanter_FabricateLockingSwivelCasters" />
+
+    <serviceTask id="Task_HerbPlanter_SewHempWickingMatAndFrostCloche" name="Ramo 4 (cell-textile-walkingfoot-03): Instalar Manta Capilar Agulhada de Cânhamo &amp; Cúpula Translúcida Anti-Geada do Cenário Ni (600000 mg)"
+                 collective:daemon="col-commonsd" />
+    <sequenceFlow id="Flow_HP02_Textile" sourceRef="Gateway_ForkHerbPlanterBranches" targetRef="Task_HerbPlanter_SewHempWickingMatAndFrostCloche" />
+
+    <parallelGateway id="Gateway_JoinHerbPlanterBranches" name="Unir Caixa de Madeira, Bacia SIP 18L, 4 Rodízios com Trava &amp; Cúpula Anti-Geada" />
+    <sequenceFlow id="Flow_HP03_1" sourceRef="Task_HerbPlanter_MillKigumiBoxAndBase" targetRef="Gateway_JoinHerbPlanterBranches" />
+    <sequenceFlow id="Flow_HP03_2" sourceRef="Task_HerbPlanter_Print18LSipReservoirAndTpuTreads" targetRef="Gateway_JoinHerbPlanterBranches" />
+    <sequenceFlow id="Flow_HP03_3" sourceRef="Task_HerbPlanter_FabricateLockingSwivelCasters" targetRef="Gateway_JoinHerbPlanterBranches" />
+    <sequenceFlow id="Flow_HP03_4" sourceRef="Task_HerbPlanter_SewHempWickingMatAndFrostCloche" targetRef="Gateway_JoinHerbPlanterBranches" />
+
+    <serviceTask id="Task_VerifyCasterRollAndBindScenarioBetaEuroTote" name="Verificar Força de Rolagem &lt;35N, Etiquetar FINISHED_DURABLE_ARTIFACT (14200000 mg, 84000 cm3) &amp; Agendar Entrega pelo Cenário Beta ao Homestead Gama"
+                 collective:daemon="col-orchestratord" />
+    <sequenceFlow id="Flow_HP04" sourceRef="Gateway_JoinHerbPlanterBranches" targetRef="Task_VerifyCasterRollAndBindScenarioBetaEuroTote" />
+
+    <endEvent id="End_WheeledHerbPlanterReady" name="Canteiro Móvel de Ervas Pronto para Realocação Dinâmica entre Zonas de Permacultura no Livro-Contábil" />
+    <sequenceFlow id="Flow_HP05" sourceRef="Task_VerifyCasterRollAndBindScenarioBetaEuroTote" targetRef="End_WheeledHerbPlanterReady" />
+  </process>
+</definitions>
+```
+
+---
+
+### 2.8 Planta-como-Fluxo: Sistema Hidrônico Modular Escalável de Captura de Calor da Onda A (`AlphaScaledHydronicHeatCaptureBlueprintProcess`)
+
+Para capturar o calor residual dos servidores da Onda A (**`Cenário Zero`**) e da chaminé do forno de pão (**`Cenário Gama`**) e distribuir água quente sanitária para os chuveiros restauradores (**`Cenário Sigma`**), as estufas de inverno d'*O Sítio Vivo / Homestead* e a Cozinha (**`Cenário Gama`**) e os anéis PEX-a da Artéria 4 (**`Cenário Beta`**)—escalando do Estágio 1 ($150\,\mathrm{L}$) aos Estágios 2/3 sem descartar peças—, o `col-orchestratord` executa o fluxo BPMN abaixo:
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL"
+             xmlns:collective="https://schema.collective.org/v5/bpmn"
+             id="Definitions_AlphaScaledHydronicHeatCapture_v33"
+             targetNamespace="https://schema.collective.org/v5/alpha/bpmn">
+
+  <process id="AlphaScaledHydronicHeatCaptureBlueprintProcess" name="Planta 4: Sistema Hidrônico Modular Escalável de Captura de Calor da Onda A (Servidores &amp; Exaustão)" isExecutable="true">
+    <extensionElements>
+      <collective:invariants floatAllowed="false" potableWaterGalvanicIsolation="true" minThermalCaptureEfficiencyBp="8500" maxShowerAntiScaldTempMk="321150" minLegionellaPasteurizationTempMk="333150" />
+    </extensionElements>
+
+    <startEvent id="Start_ScaledHydronicBuild" name="Receber ArtifactFabricationIntent ScaledHydronicHeatCaptureManifoldBlueprintV50" />
+
+    <parallelGateway id="Gateway_ForkHydronicBranches" name="Dividir 3 Ramos Multimodais Paralelos" />
+    <sequenceFlow id="Flow_HC01" sourceRef="Start_ScaledHydronicBuild" targetRef="Gateway_ForkHydronicBranches" />
+
+    <serviceTask id="Task_Hydronic_MachineCopperColdPlatesAnd316LHeaders" name="Ramo 1 (cell-lathe-mill-02): Usinar Blocos Frios de Cobre C110 &amp; Coletores Modulares de 6 Portas Acoplados ao Trocador 316L Parede Dupla do Cenário Teta (11800000 mg)"
+                 collective:daemon="col-plcd" />
+    <sequenceFlow id="Flow_HC02_Metal" sourceRef="Gateway_ForkHydronicBranches" targetRef="Task_Hydronic_MachineCopperColdPlatesAnd316LHeaders" />
+
+    <serviceTask id="Task_Hydronic_AssembleRiscVPlcAndAntiScaldValves" name="Ramo 2 (cell-retrofit-bench-01): Montar CLP Hidrônico Aberto RISC-V de 4 Zonas (8x PT100, Antiescaldamento &lt;=321150 mK, Legionella &gt;=333150 mK, Compute-Follows-Heat)"
+                 collective:daemon="col-plcd" />
+    <sequenceFlow id="Flow_HC02_Mechatronics" sourceRef="Gateway_ForkHydronicBranches" targetRef="Task_Hydronic_AssembleRiscVPlcAndAntiScaldValves" />
+
+    <serviceTask id="Task_Hydronic_MillPreCutSkidAndFitNuWoolJacket" name="Ramo 3 (cell-cnc-gantry-01): Atalho de Serra Bruta Usando Travessas Pré-Cortadas de Eucalipto &amp; Instalar Jaqueta Térmica de Lã Cardada 60mm do Cenário Ni (6300000 mg)"
+                 collective:daemon="col-commonsd" />
+    <sequenceFlow id="Flow_HC02_SkidAndWool" sourceRef="Gateway_ForkHydronicBranches" targetRef="Task_Hydronic_MillPreCutSkidAndFitNuWoolJacket" />
+
+    <parallelGateway id="Gateway_JoinHydronicBranches" name="Unir Blocos Frios/BPHE, CLP RISC-V 4 Zonas &amp; Skid Isolado com Lã" />
+    <sequenceFlow id="Flow_HC03_1" sourceRef="Task_Hydronic_MachineCopperColdPlatesAnd316LHeaders" targetRef="Gateway_JoinHydronicBranches" />
+    <sequenceFlow id="Flow_HC03_2" sourceRef="Task_Hydronic_AssembleRiscVPlcAndAntiScaldValves" targetRef="Gateway_JoinHydronicBranches" />
+    <sequenceFlow id="Flow_HC03_3" sourceRef="Task_Hydronic_MillPreCutSkidAndFitNuWoolJacket" targetRef="Gateway_JoinHydronicBranches" />
+
+    <serviceTask id="Task_HydrostaticIsolationTestAndBindScenarioBeta" name="Testar Estanqueidade 600 kPa Parede Dupla, Etiquetar FINISHED_DURABLE_ARTIFACT (20500000 mg, 68000 cm3) &amp; Vincular Circuito Zero/Sigma/Gama/Beta"
+                 collective:daemon="col-orchestratord" />
+    <sequenceFlow id="Flow_HC04" sourceRef="Gateway_JoinHydronicBranches" targetRef="Task_HydrostaticIsolationTestAndBindScenarioBeta" />
+
+    <endEvent id="End_ScaledHydronicSystemReady" name="Sistema Hidrônico Modular Escalável Pronto no Livro-Contábil (Estágio 1 -&gt; Estágio 2 -&gt; Estágio 3)" />
+    <sequenceFlow id="Flow_HC05" sourceRef="Task_HydrostaticIsolationTestAndBindScenarioBeta" targetRef="End_ScaledHydronicSystemReady" />
+  </process>
+</definitions>
+```

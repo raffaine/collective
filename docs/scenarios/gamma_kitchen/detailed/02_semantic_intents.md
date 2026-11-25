@@ -292,6 +292,54 @@ When a founding agroecology team ($N_{s,\mathrm{cult}} = 4$ growers) seeds a **C
 > * **Zero-Barrier Bootstrap from Cheaply-Sourced Root Potatoes:** `4.00 kg` (`4,000,000 mg`) of ordinary chitted culinary potatoes divided into `88` two-eye seed pieces (`~45 g` each), dusted with `120 g` of alkaline Hearth wood-ash, callused for `48 hours` (`172,800,000 ms`), and hilled under `20.0 cm` (`200,000 um`) of no-dig straw and `Scenario Mu` compost (`solanineGreeningExposureLux: 0 Lux`).
 > * **4-Element Guild Synergy & `10.5x` Yield (`105,000 bp`):** Companion-planted with nitrogen-fixing bush peas/beans, potassium-pumping Comfrey (*chop-and-drop* mulch), and nematode-suppressing Marigolds + Zone 2 duck slug-patrol (`0 ug` synthetic pesticides). Projects `42.00 kg` harvested potatoes: `5.25 kg` (`12.50%` / `1,250 bp`) reserved in the dark root cellar as next season's free seed tubers, and `36.75 kg` routed to the Hearth for **Pea & Roasted Potato Soup** and **12.00% (`1,200 bp`) Riced-Potato Crumb-Fluff Enhancer** in `CrispyFluffyFrenchBreadRecipeV50`.
 
+### 2.5 `MobileZoneRelocatableHerbPlanterIntent` & `YearRoundCulinaryHerbGuildV50` (*The Homestead Lens* — Rolling the `Scenario Alpha` Wheeled Sub-Irrigated Herb Planter Across Permaculture Zones `Zone 2` $\leftrightarrow$ `Zone 1` $\leftrightarrow$ `Zone 0`)
+
+```json
+{
+  "@context": [
+    "https://w3id.org/collective/v1/",
+    "https://w3id.org/collective/v1/agro#",
+    "https://w3id.org/collective/v1/needs#"
+  ],
+  "@id": "urn:cid:bafkreigammamobilewheeledherbplanterzone0v50",
+  "@type": [
+    "agro:MobileZoneRelocatableHerbPlanterIntent",
+    "agro:YearRoundCulinaryHerbGuildV50"
+  ],
+  "life:targetNodeDid": "did:peer:4z6MkGammaKeylineCultivationNode01",
+  "agro:peeredHearthNodeDids": [ "did:peer:4z6MkGammaNeighborhoodHearth01" ],
+  "agro:linkedAlphaPlanterBlueprintCid": "urn:cid:bafkreiwheeledyearroundherbplanterv50",
+  "agro:permacultureZonePhilosophy": "ATTENTION_FREQUENCY_AND_METABOLIC_SYNERGY_RINGS_NOT_RIGID_GIS",
+  "agro:originPermacultureZone": "ZONE_1_SUNNY_PORCH_STEP_OUT_PATH",
+  "agro:targetPermacultureZone": "ZONE_0_HEARTH_PREP_TABLE_AND_FROST_REFUGE",
+  "agro:subIrrigatedReservoirRemainingMl": 14500,
+  "agro:yearRound365DayHarvestContinuity": true,
+  "agro:postHarvestWiltDelayS": 0,
+  "agro:syntheticPesticideAndHerbicideUg": 0,
+  "agro:twoTierMoistureGradientHerbGuild": {
+    "planterUnitId": "urn:hw:alpha:wheeled-sip-herb-planter-900x500x850-01",
+    "relocationTrigger": "OVERNIGHT_FROST_WARNING_274150_MK_AND_MORNING_SOUP_BREAD_PREP",
+    "upperMediterraneanDryCrownHerbs": [
+      "Salvia rosmarinus (Rosemary — for Herbed French Baguettes & Roasted Potatoes)",
+      "Thymus vulgaris (Thyme — for Pea & Potato Hearth Soup)",
+      "Origanum vulgare (Oregano) & Salvia officinalis (Garden Sage)"
+    ],
+    "lowerCapillaryWickingMoistHerbs": [
+      "Petroselinum crispum (Flat-Leaf Parsley — live garnish for Soup Tiffins)",
+      "Allium schoenoprasum (Chives & Garlic Chives)",
+      "Ocimum basilicum (Sweet Basil) & Coriandrum sativum (Cilantro)",
+      "Mentha spicata (Spearmint — in root-partitioned corner pocket for herbal tea)"
+    ]
+  },
+  "col:hlcTimestampMs": 1796225000000
+}
+```
+
+#### Deterministic Read-Back Presented on *The Homestead Lens (`/l6/gamma/homestead`)*
+> **DETERMINISTIC READ-BACK — `MobileZoneRelocatableHerbPlanterIntent` (`YearRoundCulinaryHerbGuildV50`)**
+> * **Cross-Scenario Hardware Binding:** Mounted in `Scenario Alpha`'s **Mobile Wheeled Sub-Irrigated Year-Round Herb Planter** (`bafkreiwheeledyearroundherbplanterv50`, waist-high `900x500x850 mm` accessible box on 4 swivel casters with 2 foot-brakes, `14.50 L` / `18.00 L` remaining in the 14-day capillary wicking reservoir).
+> * **Dynamic Permaculture Zone Shift (`ZONE_1_SUNNY_PORCH` $\to$ `ZONE_0_HEARTH_PREP_TABLE_AND_FROST_REFUGE`):** Triggered by overnight frost forecast (`1.0°C` / `274,150 mK`) and morning soup/bakery prep. Rolling the living 2-tier herb guild (`Rosemary, Thyme, Oregano, Sage` on the well-drained upper crown; `Flat-Leaf Parsley, Chives, Basil, Cilantro, Partitioned Mint` over the capillary wicking mat) directly beside the `Zone 0` Hearth prep table guarantees **365-day year-round harvest (`yearRound365DayHarvestContinuity: true`)** and **0-second live snipping (`postHarvestWiltDelayS: 0 s`)** straight into the **Pea & Roasted Potato Soup** and **Crispy-Crust Fluffy French Bread**.
+
 ---
 
 ## 3. Dual-Domain Evolution Intents: `GammaCultivationNodeEvolutionIntent` & `GammaHearthNodeEvolutionIntent`

@@ -133,6 +133,18 @@ To ground the initial **Rest & Recovery Loop** across the Oasis simulation (`Lay
      * **`Scenario Nu` (`SCN-NU-TEXTILES`):** Sews breathable unbleached cotton/hemp fabric pocket sleeves for the 384 springs, cards a $40{,}000\,\mu\mathrm{m}$ ($40\,\mathrm{mm}$) naturally fire-resistant scoured sheep's wool + needled coconut-coir comfort layer (`DEVELOPED_INTERMEDIATE`), and tailors the removable zippered hemp/linen outer ticking cover.
      * **`Scenario Alpha` (`SCN-ALPHA-FAB`):** 3D-prints breathable open-cell gyroid perimeter edge-support bolsters in recycled TPU 95A (`cell-3dprint-voron-01`), assembles the unglued pocket-coil matrix and comfort layers on the walking-foot textile workcell (`cell-textile-walkingfoot-03`), verifies 3-zone lumbar stiffness (`lumbarZoneStiffnessNPerM`), and binds both the flat-packed bed (`34,500,000 mg`, `98,000 cm^3`) and roll-packed mattress (`26,800,000 mg`, `176,000 cm^3`) into a single `Scenario Beta` `ARTICULATED_TRIKE_TRAILER_180KG` delivery (`restLoopVitalityAndEquilibriumActuationEnabled == true`).
 
+3. **Mobile Wheeled Sub-Irrigated Year-Round Herb Planter (`alpha:WheeledYearRoundHerbPlanterBlueprintV50`, `urn:cid:bafkreiwheeledyearroundherbplanterv50`):**
+   * **Dynamic Permaculture Zone Relocation (`alpha:dynamicPermacultureZoneMobilityEnabled == true`):** Designed in direct partnership with `Scenario Gamma`'s ***The Homestead Lens*** (`/l6/gamma/homestead`). Mounted on a structural wheeled base with `casterSwivelWheelsCount: 4` ($360^\circ$ swivel casters, including `footBrakeLockingCastersCount >= 2` dual-locking brakes) rated for `wetSoilLoadCapacityMg >= 120000000` ($120\,\mathrm{kg}$ saturated soil + water load) at a wheelchair-accessible $850{,}000\,\mu\mathrm{m}$ ($850\,\mathrm{mm}$) working height. Stewards can roll the living herb guild from `Zone 2`/`Zone 1` sun exposure directly to the `Zone 0` Hearth prep table during cooking or under frost/storm shelter in winter.
+   * **14-Day Sub-Irrigated Capillary Wicking & Frost Cloche (`alpha:subIrrigatedReservoirCapacityMl >= 15000`, `alpha:removableFrostClocheCanopyIncluded == true`):** Combines `Scenario Eta`/`Alpha` `DEVELOPED_INTERMEDIATE` pre-cut rot-resistant Eucalyptus/Cedar slats (bypassing rough-sawing), a `Scenario Mu`/`Alpha` 3D-printed food-safe recycled PETG $18.0\,\mathrm{L}$ sub-irrigated wicking reservoir + float sight-tube, `Scenario Theta`/`Alpha` locking caster forks with `608ZZ`/`6204-2RS` bearings and TPU 95A treads, and a `Scenario Nu` hemp capillary liner + snap-on translucent frost cloche canopy.
+
+4. **Modular Scaled Wave-A Compute- & Flue-Heat Capture Hydronic Hot-Water System (`alpha:ScaledHydronicHeatCaptureManifoldBlueprintV50`, `urn:cid:bafkreiscaledhydronicheatcapturev50`):**
+   * **Cross-Scenario Thermodynamic Bridge (`Scenario Zero` $\to$ `Scenario Sigma` Showers + `Scenario Gamma` Greenhouses/Hearth + `Scenario Beta` Artery 4 PEX-a):** Captures waste heat (`thermalCaptureEfficiencyBp >= 8500`) from Wave A `Scenario Zero` server racks (and Wave B `Scenario Gamma` bread-oven exhaust flues) into a double-wall isolated potable hot-water manifold (`potableWaterGalvanicIsolationVerified == true`).
+   * **Non-Destructive 3-Stage Modular Scaling (`alpha:hydronicScalingStage`, `alpha:modularExpansionPortsCount >= 4`):**
+     * `"STAGE_1_WAVE_A_STARTER_200W_TO_1500W"` ($150\,\mathrm{L}$ buffer tank, $200{,}000\text{–}1{,}500{,}000\,\mathrm{mW}$): Copper CPU/GPU cold-plates + $24\,\mathrm{V}$ DC pump feeding a single household's `Scenario Sigma` restorative hot shower and `Scenario Gamma` Zone 0/1 seedling/herb warming mat.
+     * `"STAGE_2_POD_RACK_AND_HEARTH_FLUE_1500W_TO_12KW"` ($500\text{–}1{,}000\,\mathrm{L}$ stratified tanks, $1{,}500{,}000\text{–}12{,}000{,}000\,\mathrm{mW}$): Bolts on quick-disconnect headers (`modularExpansionPortsCount: 6`), a `316L` brazed-plate heat exchanger (`Scenario Theta`), and an oven-flue coil to supply multi-stall `Scenario Sigma`/`Zeta` showers ($45\text{–}48^\circ\mathrm{C}$), `Scenario Gamma` Hearth soup/dishwashing preheat ($55\text{–}60^\circ\mathrm{C}$), and `Scenario Gamma` *Homestead* winter greenhouse root-zone loops ($35\text{–}42^\circ\mathrm{C}$).
+     * `"STAGE_3_DISTRICT_HYDRONIC_GRID_12KW_TO_100KW_PLUS"` ($5{,}000+\,\mathrm{L}$ district buffer, $> 12{,}000{,}000\,\mathrm{mW}$): Couples into `Scenario Beta` Artery 4 buried PEX-a interties with **Compute-Follows-Heat Dispatch (`alpha:computeFollowsHeatDispatchEnabled == true`)**.
+   * **Hardware Sanitary & Anti-Scald Invariants:** Enforces a physical thermostatic anti-scald ceiling at shower outlets (`alpha:showerAntiScaldCutoffTempMk <= 321150` / $48.0^\circ\mathrm{C}$) and automated weekly *Legionella* thermal pasteurization in the storage buffer (`alpha:legionellaPasteurizationTempMk >= 333150` / $60.0^\circ\mathrm{C}$).
+
 ---
 
 ## 4. Offline JSON-LD `@context` & W3C `SHACL` Shapes (`SCN-ALPHA-FAB`)
@@ -158,6 +170,8 @@ To ground the initial **Rest & Recovery Loop** across the Oasis simulation (`Lay
     "RecursiveCompositeNodeV50": "alpha:RecursiveCompositeNodeV50",
     "SimpleKigumiWoodFrameBedBlueprintV50": "alpha:SimpleKigumiWoodFrameBedBlueprintV50",
     "ModularSpringSupportedMattressBlueprintV50": "alpha:ModularSpringSupportedMattressBlueprintV50",
+    "WheeledYearRoundHerbPlanterBlueprintV50": "alpha:WheeledYearRoundHerbPlanterBlueprintV50",
+    "ScaledHydronicHeatCaptureManifoldBlueprintV50": "alpha:ScaledHydronicHeatCaptureManifoldBlueprintV50",
     "ToolCustodyLeaseV50": "alpha:ToolCustodyLeaseV50",
     "glueMassMg": { "@id": "alpha:glueMassMg", "@type": "xsd:long" },
     "toolFreeDisassemblyTimeS": { "@id": "alpha:toolFreeDisassemblyTimeS", "@type": "xsd:long" },
@@ -165,6 +179,20 @@ To ground the initial **Rest & Recovery Loop** across the Oasis simulation (`Lay
     "lumbarZoneStiffnessNPerM": { "@id": "alpha:lumbarZoneStiffnessNPerM", "@type": "xsd:long" },
     "zipperedModularRepairAccess": { "@id": "alpha:zipperedModularRepairAccess", "@type": "xsd:boolean" },
     "restLoopVitalityAndEquilibriumActuationEnabled": { "@id": "alpha:restLoopVitalityAndEquilibriumActuationEnabled", "@type": "xsd:boolean" },
+    "casterSwivelWheelsCount": { "@id": "alpha:casterSwivelWheelsCount", "@type": "xsd:long" },
+    "footBrakeLockingCastersCount": { "@id": "alpha:footBrakeLockingCastersCount", "@type": "xsd:long" },
+    "subIrrigatedReservoirCapacityMl": { "@id": "alpha:subIrrigatedReservoirCapacityMl", "@type": "xsd:long" },
+    "wetSoilLoadCapacityMg": { "@id": "alpha:wetSoilLoadCapacityMg", "@type": "xsd:long" },
+    "removableFrostClocheCanopyIncluded": { "@id": "alpha:removableFrostClocheCanopyIncluded", "@type": "xsd:boolean" },
+    "dynamicPermacultureZoneMobilityEnabled": { "@id": "alpha:dynamicPermacultureZoneMobilityEnabled", "@type": "xsd:boolean" },
+    "hydronicScalingStage": { "@id": "alpha:hydronicScalingStage", "@type": "xsd:string" },
+    "thermalCaptureCapacityMw": { "@id": "alpha:thermalCaptureCapacityMw", "@type": "xsd:long" },
+    "thermalCaptureEfficiencyBp": { "@id": "alpha:thermalCaptureEfficiencyBp", "@type": "xsd:long" },
+    "modularExpansionPortsCount": { "@id": "alpha:modularExpansionPortsCount", "@type": "xsd:long" },
+    "potableWaterGalvanicIsolationVerified": { "@id": "alpha:potableWaterGalvanicIsolationVerified", "@type": "xsd:boolean" },
+    "showerAntiScaldCutoffTempMk": { "@id": "alpha:showerAntiScaldCutoffTempMk", "@type": "xsd:long" },
+    "legionellaPasteurizationTempMk": { "@id": "alpha:legionellaPasteurizationTempMk", "@type": "xsd:long" },
+    "computeFollowsHeatDispatchEnabled": { "@id": "alpha:computeFollowsHeatDispatchEnabled", "@type": "xsd:boolean" },
     "AnonymousRepairSanctuaryTicketV50": "alpha:AnonymousRepairSanctuaryTicketV50",
     "ProofOfStewardshipRetrofitRecordV50": "alpha:ProofOfStewardshipRetrofitRecordV50",
     "NodeGenesisIntent": "collective:NodeGenesisIntent",
@@ -403,5 +431,95 @@ alpha:ModularSpringSupportedMattressBlueprintShape a sh:NodeShape ;
         sh:datatype xsd:boolean ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
+    ] .
+
+alpha:WheeledYearRoundHerbPlanterBlueprintShape a sh:NodeShape ;
+    sh:targetClass alpha:WheeledYearRoundHerbPlanterBlueprintV50 ;
+    sh:closed true ;
+    sh:ignoredProperties ( <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ) ;
+    sh:property [
+        sh:path alpha:casterSwivelWheelsCount ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 4 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Wheeled herb planters MUST feature at least 4 heavy-duty swivel casters for stable rolling across patio thresholds."
+    ] ;
+    sh:property [
+        sh:path alpha:footBrakeLockingCastersCount ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 2 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "At least 2 casters must feature foot-activated dual-locking brakes so the planter locks safely in any Permaculture Zone."
+    ] ;
+    sh:property [
+        sh:path alpha:subIrrigatedReservoirCapacityMl ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 15000 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Sub-irrigated wicking reservoir must hold >= 15,000 mL (15.0 L) for 10-to-14-day capillary self-watering."
+    ] ;
+    sh:property [
+        sh:path alpha:removableFrostClocheCanopyIncluded ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path alpha:dynamicPermacultureZoneMobilityEnabled ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Wheeled herb planters must enable dynamic relocation across Scenario Gamma Homestead Permaculture Zones (Zone 2 <-> Zone 1 <-> Zone 0)."
+    ] .
+
+alpha:ScaledHydronicHeatCaptureManifoldBlueprintShape a sh:NodeShape ;
+    sh:targetClass alpha:ScaledHydronicHeatCaptureManifoldBlueprintV50 ;
+    sh:closed true ;
+    sh:ignoredProperties ( <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ) ;
+    sh:property [
+        sh:path alpha:potableWaterGalvanicIsolationVerified ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Hydronic compute-heat capture systems MUST enforce double-wall galvanic/fluid isolation between server coolant and potable Scenario Sigma shower / Scenario Gamma kitchen water."
+    ] ;
+    sh:property [
+        sh:path alpha:thermalCaptureEfficiencyBp ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 8500 ;
+        sh:maxInclusive 10000 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Hydronic heat-capture manifolds must recover >= 8500 bp (85%) of Scenario Zero compute thermal exhaust."
+    ] ;
+    sh:property [
+        sh:path alpha:showerAntiScaldCutoffTempMk ;
+        sh:datatype xsd:long ;
+        sh:maxInclusive 321150 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Hardware thermostatic anti-scald mixing valve at Scenario Sigma shower outlets MUST cap delivery temperature at <= 321,150 mK (48.0 C)."
+    ] ;
+    sh:property [
+        sh:path alpha:legionellaPasteurizationTempMk ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 333150 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Hot-water storage buffer tanks must execute weekly thermal pasteurization at >= 333,150 mK (60.0 C) to prevent Legionella."
+    ] ;
+    sh:property [
+        sh:path alpha:modularExpansionPortsCount ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 4 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Manifold headers must provide >= 4 quick-disconnect expansion ports to scale from Stage 1 (single Wave-A node) to Stage 2/3 without discarding hardware."
     ] .
 ```
