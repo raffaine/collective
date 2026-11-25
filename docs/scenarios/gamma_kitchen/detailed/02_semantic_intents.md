@@ -209,6 +209,89 @@ When a founding agroecology team ($N_{s,\mathrm{cult}} = 4$ growers) seeds a **C
 > * **85% Staple / 15% *Montage* & Celiac Safety:** `34` classic Fluffy French Baguettes / *Pão Francês* 4-roll packs (`380 g`, `1,824 cm^3` each, `allergenBitmask64: 1` wheat/gluten) + `6` *Montage* packs (including dedicated **Celiac-Safe Fluffy Rice-Flour, Sweet-Cassava & Psyllium French Rolls** baked in an isolated `GN 1/1` pan with `allergenBitmask64: 0`).
 > * **Complete Amino-Acid Soup Pairing & `Scenario Beta` Delivery:** Paired with `24.0 L` of Bigelow-verified (`75.0°C` / `348,150 mK` for `180 s`) *Fabaceae* Pea & Root Hearth Soup held at `63.0°C` (`336,150 mK`) in stainless tiffins + `40` breathable `Scenario Nu` linen bread bags (`domesticCareTokenMinting: 0`).
 
+### 2.4 `HomesteadPermacultureGuildAndZoneIntent` & `VegetativePotatoAndTuberGuildIntent` (*The Homestead Lens* — Permaculture Concentric Attention Rings & Cheaply-Sourced Root-Potato Self-Propagation Guild)
+
+```json
+{
+  "@context": [
+    "https://w3id.org/collective/v1/",
+    "https://w3id.org/collective/v1/agro#",
+    "https://w3id.org/collective/v1/needs#"
+  ],
+  "@id": "urn:cid:bafkreigammahomesteadpotatoguildv50",
+  "@type": [
+    "agro:HomesteadPermacultureGuildAndZoneIntent",
+    "agro:VegetativePotatoAndTuberGuildIntent",
+    "agro:PotatoSeedTuberSelfPropagationLotV50"
+  ],
+  "life:targetNodeDid": "did:peer:4z6MkGammaKeylineCultivationNode01",
+  "agro:peeredHearthNodeDids": [ "did:peer:4z6MkGammaNeighborhoodHearth01" ],
+  "agro:permacultureZonePhilosophy": "ATTENTION_FREQUENCY_AND_METABOLIC_SYNERGY_RINGS_NOT_RIGID_GIS",
+  "agro:permacultureAttentionZoneRing": "ZONE_2_MORNING_WALK_STAPLE_MULCH_AND_MICROFLOCK_SYNERGY",
+  "agro:minFunctionsPerGuildElementCount": 3,
+  "agro:zone5WildSanctuaryUntouched": true,
+  "agro:bootstrapSeedSourceClass": "CHITTED_CULINARY_ROOT_TUBER_2_EYE_DIVISIONS",
+  "agro:suberizationCallusCureDurationMs": 172800000,
+  "agro:solanineGreeningExposureLux": 0,
+  "agro:tuberMultiplicationYieldRatioBp": 105000,
+  "agro:nextSeasonSeedTuberCellarReserveBp": 1250,
+  "agro:syntheticPesticideAndHerbicideUg": 0,
+  "agro:humanEdibleGrainFedMg": 0,
+  "need:potatoFluffEnhancerRatioBp": 1200,
+  "agro:synergisticPotatoPermacultureGuild": {
+    "guildId": "urn:guild:homestead:zone2-no-dig-straw-potato-fabaceae-comfrey-01",
+    "chittedSeedPotatoInputMassMg": 4000000,
+    "seedDivisionPiecesCount": 88,
+    "woodAshSuberizationDustMassMg": 120000,
+    "noDigStrawAndCompostMulchDepthUm": 200000,
+    "projectedHarvestedPotatoMassMg": 42000000,
+    "reservedNextSeasonSeedTubersMassMg": 5250000,
+    "routedToHearthSoupAndFluffyFrenchBreadMassMg": 36750000,
+    "guildElementsAndFunctions": [
+      {
+        "element": "Solanum tuberosum (Chitted Root Potato)",
+        "functions": [
+          "High-calorie starch & vitamin-C staple (10.5x mass multiplication)",
+          "Dense canopy shading out weed germination",
+          "Biological root-zone soil decompaction + riced starch enhancer for fluffy French bread"
+        ]
+      },
+      {
+        "element": "Pisum sativum & Phaseolus (Bush Pea & Bean Companion)",
+        "functions": [
+          "Rhizobial atmospheric N2 fixation for tuber bulking",
+          "Pea harvest for the Hearth's Pea & Roasted Potato Soup",
+          "Living ground-cover moisture retention"
+        ]
+      },
+      {
+        "element": "Symphytum officinale (Bocking 14 Comfrey Perimeter)",
+        "functions": [
+          "Deep subsoil potassium (K) and phosphorus (P) dynamic accumulator",
+          "In-situ chop-and-drop green mulch keeping potato tubers at 0 Lux (0 solanine)",
+          "Pollinator nectar attraction"
+        ]
+      },
+      {
+        "element": "Tagetes (Marigold), Tropaeolum (Nasturtium) & Zone-2 Duck Patrol",
+        "functions": [
+          "Root-knot nematode suppression via alpha-terthienyl root exudates",
+          "Trap-crop & slug/beetle foraging by zero-grain ducks",
+          "Edible flowers & leaves for Zone 1/2 salad harvest"
+        ]
+      }
+    ]
+  },
+  "col:hlcTimestampMs": 1796220000000
+}
+```
+
+#### Deterministic Read-Back Presented on *The Homestead Lens (`/l6/gamma/homestead`)*
+> **DETERMINISTIC READ-BACK — `HomesteadPermacultureGuildAndZoneIntent` & `VegetativePotatoAndTuberGuildIntent`**
+> * **Permaculture Philosophy (`ATTENTION_FREQUENCY_AND_METABOLIC_SYNERGY_RINGS_NOT_RIGID_GIS`):** Placed in **Permaculture `Zone 2` (20-Minute Morning Walk Ring)**—requiring zero rigid GIS parcel surveying while verifying that every guild species performs $\ge 3$ ecological/nutritional functions (`minFunctionsPerGuildElementCount: 3`) and that **`Zone 5` Wild Sanctuary** ($\ge 20\%$) remains untouched (`zone5WildSanctuaryUntouched: true`).
+> * **Zero-Barrier Bootstrap from Cheaply-Sourced Root Potatoes:** `4.00 kg` (`4,000,000 mg`) of ordinary chitted culinary potatoes divided into `88` two-eye seed pieces (`~45 g` each), dusted with `120 g` of alkaline Hearth wood-ash, callused for `48 hours` (`172,800,000 ms`), and hilled under `20.0 cm` (`200,000 um`) of no-dig straw and `Scenario Mu` compost (`solanineGreeningExposureLux: 0 Lux`).
+> * **4-Element Guild Synergy & `10.5x` Yield (`105,000 bp`):** Companion-planted with nitrogen-fixing bush peas/beans, potassium-pumping Comfrey (*chop-and-drop* mulch), and nematode-suppressing Marigolds + Zone 2 duck slug-patrol (`0 ug` synthetic pesticides). Projects `42.00 kg` harvested potatoes: `5.25 kg` (`12.50%` / `1,250 bp`) reserved in the dark root cellar as next season's free seed tubers, and `36.75 kg` routed to the Hearth for **Pea & Roasted Potato Soup** and **12.00% (`1,200 bp`) Riced-Potato Crumb-Fluff Enhancer** in `CrispyFluffyFrenchBreadRecipeV50`.
+
 ---
 
 ## 3. Dual-Domain Evolution Intents: `GammaCultivationNodeEvolutionIntent` & `GammaHearthNodeEvolutionIntent`

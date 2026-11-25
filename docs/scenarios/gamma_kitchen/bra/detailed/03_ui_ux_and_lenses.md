@@ -8,41 +8,46 @@
 ## 1. As Três Lentes Especializadas da Camada 6 no Cenário Gama (`D1`, `D2`, `D3`)
 
 O Cenário Gama serve seu metabolismo agroculinário em duplo domínio por meio de três Lentes de Aplicação especializadas na Camada 6, somadas ao **Armário de Marmitas Inox com Trava NFC Zero-Knowledge** na varanda:
-1. **Domínio B — *O Caderno de Campo Keyline, Sementes Crioulas & Pequenos Plantéis* (`/l6/gamma/cultivation` — Tablet / E-Ink Legível ao Sol):** Condensa mais de 96 leituras biológicas de umidade do solo (`bp` VWC), temperatura radicular (`mK`), treliças de *Fabaceae* fixadoras de nitrogênio, bioconversão `BSFL` e rotação silvipastoril de 30 dias em uma única **caminhada matinal de 20 minutos pela horta**, sincronizando estequiometricamente as colheitas (em caixas **Gastronorm GN 1/1**) com o Nó da Cozinha pareado.
+1. **Domínio B — *A Lente "The Homestead / O Sítio Vivo"* (`/l6/gamma/homestead` — Zonas Concêntricas de Atenção da Permacultura, Guildas Sinérgicas & Autopropagação de Batata/Tubérculos em Tablet / E-Ink Legível ao Sol):** Ancorada na **filosofia relacional da Permacultura** (`permacultureZonePhilosophy == "ATTENTION_FREQUENCY_AND_METABOLIC_SYNERGY_RINGS_NOT_RIGID_GIS"`) em vez de exigir mapeamento topográfico GIS rígido. Organiza o cultivo por **Anéis Concêntricos de Atenção Humana e Sinergia Metabólica (`Zona 0` Cozinha $\to$ `Zona 1` ervas e folhas diárias a poucos passos da porta $\to$ `Zona 2` Guildas de Batata + Ervilha/Feijão *Fabaceae* + Confrei + Cravo-de-Defunto em cobertura de palha sem cavar e pequenos plantéis alimentados com `BSFL` $\to$ `Zona 3` culturas de sequeiro $\to$ `Zona 4` agrofloresta $\to$ `Zona 5` santuário silvestre intocado)**, guia o plantio de baixo custo a partir de batatas comuns brotadas (`tuberMultiplicationYieldRatioBp >= 80000`) e condensa mais de 96 leituras biológicas de umidade (`bp` VWC) e temperatura radicular (`mK`) em uma **caminhada matinal calma de 20 minutos**.
 2. **Domínio A (Borda Doméstica) — *A Despensa (The Pantry Lens)* (`/l6/gamma/pantry`):** Acompanha o TTL biológico de Arrhenius na geladeira/despensa, publica excedentes no Anel $R_1$ com um toque e emite concessões `AnonymousAppetiteLeaseV50` com expiração automática em 12 horas (`0` `claimant_did`).
-3. **Domínio A (Borda da Cozinha Solidária) — *A Lente da Padaria / Cozinha Solidária* (`/l6/gamma/hearth` — E-Ink Lavável `IP67`):** Traduz `%` de hidratação, `xícaras` e `°C` para inteiros SI de 64 bits (`bp`, `mg`, `mL`, `mK`), agenda **$85\%$ de itens básicos verificados / $15\%$ de *montagem* experimental** e impõe os portões de Bigelow $F_0$ ($\ge 347.150\,\mathrm{mK}$ por $120.000\,\mathrm{ms}$) e pH ($\le 4.600\,\mathrm{mpH}$).
+3. **Domínio A (Borda da Cozinha Solidária) — *A Lente da Padaria / Cozinha Solidária* (`/l6/gamma/hearth` — E-Ink Lavável `IP67`):** Traduz `%` de hidratação, `xícaras` e `°C` para inteiros SI de 64 bits (`bp`, `mg`, `mL`, `mK`), agenda **$85\%$ de itens básicos verificados (Pão Francês de Casquinha Crocante e Miolo Macio + Caldo de Ervilha com Batata) / $15\%$ de *montagem* experimental** e impõe os portões de Bigelow $F_0$ ($\ge 347.150\,\mathrm{mK}$ por $120.000\,\mathrm{ms}$) e pH ($\le 4.600\,\mathrm{mpH}$).
 
 ---
 
-## 2. Lente 1 (Domínio B): *Caderno de Campo Keyline, Sementes Crioulas & Pequenos Plantéis* (`/l6/gamma/cultivation`)
+## 2. Lente 1 (Domínio B): *The Homestead / O Sítio Vivo* — Zonas Concêntricas de Atenção da Permacultura & Guildas Sinérgicas da Batata (`/l6/gamma/homestead`)
 
 ```
 +-----------------------------------------------------------------------------------+
-| [COLETIVO L6] CENÁRIO GAMA — LENTE DE CULTIVO, KEYLINE & PEQUENOS PLANTÉIS  [v3.2]|
+| [COLETIVO L6] CENÁRIO GAMA — LENTE PERMACULTURAL "THE HOMESTEAD"            [v3.3]|
 | Nó: did:peer:4z6MkGammaKeylineCultivationNode01 <--> Cozinha Pareada: Hearth01    |
-| Invariante Trófico: [human_edible_grain_fed_mg == 0] [syntheticPesticideUg == 0]  |
+| Filosofia: [ANÉIS CONCÊNTRICOS DE ATENÇÃO E SINERGIA (Z0..Z5) — SEM GIS RÍGIDO]   |
+| Invariantes: [>=3 Funções/Elemento] [Zona 5 Intocada] [Zero-Grão / Zero-Veneno]   |
 +-----------------------------------------------------------------------------------+
-| 1. CAMINHADA MATINAL DE 20 MIN — CANTEIROS KEYLINE & COLHEITA ESTEQUIOMÉTRICA:    |
+| 1. ANÉIS CONCÊNTRICOS DE ATENÇÃO DA PERMACULTURA (CAMINHADA MATINAL DE 20 MIN):   |
+|  • ZONA 0 -> ZONA 1 (Caminho Diário da Porta da Cozinha — Visitada 2-3x/dia):     |
+|    - Espiral de Ervas, Folhas de Salada & Bandeja de Grelamento de Batatas        |
+|      (88x Pedaços de Batata Comum Brotada c/ 2 Olhos Curando 48h em Cinza)        |
+|  • ZONA 2 (Guildas de Batata em Palha Sem Cavar & Pequeno Plantel — 20 min):      |
 |  +-----------------------------------------------------------------------------+  |
-|  | Canteiro / Consórcio        | VWC Solo / Temp | Demanda da Cozinha Pareada  |  |
-|  |-----------------------------+-----------------+-----------------------------|  |
-|  | Canteiro Keyline A1 (Guandu,| 31,0% (3.100 bp)| Colher 2 Caixas GN 1/1      |  |
-|  | Fava & Ervilha em Treliça)  | 18,0 °C         | (28,0 kg) p/ Caldo Amanhã   |  |
-|  | Canteiro Keyline B3 (Mandioca| 24,5% (2.450 bp)| Válvula Gotejamento #3 Aberta| |
-|  | Batata-Doce, Couve & Taioba)| 19,2 °C         | (420 L Água Cinza 72h Zeta) |  |
-|  | Estufa Hidrônica Baia 2     | 34,0% (3.400 bp)| Aquecida pelo Loop Hidrônico|  |
-|  | (Mudas & Micélio Shimeji)   | 23,5 °C         | dos Servidores Zero (+1,8°C)|  |
+|  | Guilda Sinérgica Permacultural  | VWC Solo / Lux  | Ciclo com a Cozinha     |  |
+|  |---------------------------------+-----------------+-------------------------|  |
+|  | Batata + Ervilha + Confrei +    | 31,0% (3.100 bp)| 4 kg Batata Brotada ->  |  |
+|  | Cravo em Palha Sem Cavar (Z2A)  | 0 Lux (0 Verde) | 42 kg Colheita (10,5x)  |  |
+|  | Treliça Fabaceae Guandu, Fava   | 29,5% (2.950 bp)| Colher 2 Caixas GN 1/1  |  |
+|  | & Ervilha Fixadora de N2 (Z2B)  | 18,0 °C         | (28,0 kg) p/ Caldo      |  |
 |  +-----------------------------------------------------------------------------+  |
-|  • Cota de Colheita Fresca para Santuário Caminho 4 (10,0% = 1.000 bp): 3,2 kg OK |
+|  • ZONA 3 (Batata de Guarda, Abóbora & Mandioca) | ZONA 4 (Agrofloresta Eta)      |
+|  • ZONA 5 (Santuário Silvestre Intocado >= 20%): [TRAVADO — Observação & Fauna]   |
 +-----------------------------------------------------------------------------------+
-| 2. PEQUENO PLANTEL EM SILVIPASTORIL ZERO-GRÃO & BIOCONVERSÃO POR LARVAS BSFL:     |
-|  • Piquete #4 (24 Galinhas Caipiras & Patos): Dia 5 de 6 -> Mover p/ #5 Amanhã    |
-|    (Repouso do Piquete #5 Verificado: 35 Dias >= Mínimo Constitucional de 30 Dias)|
-|  • Ração do Plantel Hoje: 4,2 kg de Larvas Vivas BSFL (criadas em 42 kg de cascas |
-|    da Cozinha) + Grit de Cinza Óssea | Grão Comestível por Humanos: 0,00 g TRAVADO|
+| 2. SINERGIA DA GUILDA DA BATATA (4 ELEMENTOS x >= 3 FUNÇÕES) & BANCO DE TUBÉRCULOS|
+|  • Batata (Base calórica + sombra contra mato + 12% purê p/ miolo fofo do pão)    |
+|  • Ervilha/Feijão (Fixa N2 + vagens p/ sopa) | Confrei (Bomba K + palha chop-drop)|
+|  • Cravo-de-Defunto & Patos Z2 (Escudo anti-nematoide + patrulha de lesmas, 0 ug) |
+|  • Autonomia de Batata-Semente: 12,5% (5,25 kg) reservados a 6,0 °C p/ replantio  |
 +-----------------------------------------------------------------------------------+
-| 3. SOBERANIA DE SEMENTES CRIOULAS: 98,0% de Polinização Aberta no Banco Local     |
-|   [ Registrar Colheita GN 1/1 para a Cozinha ]  [ Selar Canteiro c/ Adubo Verde ] |
+| 3. PEQUENO PLANTEL EM SILVIPASTORIL ZERO-GRÃO & BIOCONVERSÃO POR LARVAS BSFL:     |
+|  • Piquete #4 (24 Galinhas & Patos): Dia 5 de 6 (35d Repouso OK) | 0 mg Grão Hum. |
+|   [ Enviar Colheita GN 1/1 Batata e Ervilha à Cozinha ] [ Podar Confrei Mulch ]   |
 +-----------------------------------------------------------------------------------+
 ```
 
@@ -50,13 +55,13 @@ O Cenário Gama serve seu metabolismo agroculinário em duplo domínio por meio 
 
 ## 3. Lente 2 (Domínio A — Doméstica): *A Despensa (The Pantry Lens)* (`/l6/gamma/pantry`)
 
-Exibe a concessão diária de marmitas e pão *levain* com **Modo Passeio de Fim de Semana (`TTL de 12h` sem `claimant_did`)** e a tabela de entropia perecível de Arrhenius com botão de 1 toque para ofertar excedentes à prateleira da varanda do Anel $R_1$.
+Exibe a concessão diária de marmitas de Caldo de Ervilha com Batata e **Pão Francês Crocante de Miolo Macio** com **Modo Passeio de Fim de Semana (`TTL de 12h` sem `claimant_did`)** e a tabela de entropia perecível de Arrhenius (incluindo batatas na despensa escura com `150 dias` de TTL a $6{,}5^\circ\mathrm{C}$ e `0 Lux`) com botão de 1 toque para ofertar excedentes à prateleira da varanda do Anel $R_1$.
 
 ---
 
 ## 4. Lente 3 (Domínio A — Cozinha Solidária): *A Lente da Padaria / Cozinha Solidária* (`/l6/gamma/hearth`)
 
-Exibe o recebimento das caixas `GN 1/1` vindas do Nó de Cultivo pareado (`28,0 kg de Fava/Guandu + 35,0 kg de Mandioca/Raízes`), o cronograma de fornadas do **Laço Básico ($85\%$)** e do **Laço de *Montagem* Experimental ($15\%$)**, os portões físicos de pasteurização $F_0$ de Bigelow ($\ge 347.150\,\mathrm{mK}$ por $120.000\,\mathrm{ms}$) e pH ($\le 4.600\,\mathrm{mpH}$), e o roteamento de $42\,\mathrm{kg}$ de cascas pré-consumo de volta às caixas de larvas `BSFL` do Nó de Cultivo.
+Exibe o recebimento das caixas `GN 1/1` vindas d'***O Sítio Vivo / Homestead*** pareado (`28,0 kg de Ervilha/Fava + 36,75 kg de Batatas`), o cronograma de fornadas do **Laço Básico ($85\%$ — Pão Francês de Miolo Macio com `67%` de hidratação, `poolish` suave a `pH 5,50`, `12%` de batata amassada para extra maciez e jato de vapor de `15 s` + Caldo de Ervilha com Batata Assada)** e do **Laço de *Montagem* Experimental ($15\%$ — Baguetes de Alho Assado, Alecrim e Batata + Pãezinhos Franceses Sem Glúten `mask: 0` em fôrmas `GN 1/1` isoladas)**, os portões físicos de pasteurização $F_0$ de Bigelow ($\ge 347.150\,\mathrm{mK}$ por $120.000\,\mathrm{ms}$) e pH ($\le 4.600\,\mathrm{mpH}$), e o roteamento de $42\,\mathrm{kg}$ de cascas pré-consumo de volta às caixas de larvas `BSFL` da Zona 2.
 
 ---
 

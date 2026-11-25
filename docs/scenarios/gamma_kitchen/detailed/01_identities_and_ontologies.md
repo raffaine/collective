@@ -73,7 +73,20 @@ In legacy food chains, farmers plant blind commodity monocultures while restaura
     "GammaHearthNodeGenesisIntent": "need:GammaHearthNodeGenesisIntent",
     "GammaCultivationNodeGenesisIntent": "agro:GammaCultivationNodeGenesisIntent",
     "AgroPastoralBatchAttestation": "agro:AgroPastoralBatchAttestation",
+    "HomesteadPermacultureGuildAndZoneIntent": "agro:HomesteadPermacultureGuildAndZoneIntent",
+    "VegetativePotatoAndTuberGuildIntent": "agro:VegetativePotatoAndTuberGuildIntent",
+    "PotatoSeedTuberSelfPropagationLotV50": "agro:PotatoSeedTuberSelfPropagationLotV50",
     "AnonymousAppetiteLeaseV50": "need:AnonymousAppetiteLeaseV50",
+    "permacultureZonePhilosophy": { "@id": "agro:permacultureZonePhilosophy", "@type": "xsd:string" },
+    "permacultureAttentionZoneRing": { "@id": "agro:permacultureAttentionZoneRing", "@type": "xsd:string" },
+    "minFunctionsPerGuildElementCount": { "@id": "agro:minFunctionsPerGuildElementCount", "@type": "xsd:long" },
+    "zone5WildSanctuaryUntouched": { "@id": "agro:zone5WildSanctuaryUntouched", "@type": "xsd:boolean" },
+    "bootstrapSeedSourceClass": { "@id": "agro:bootstrapSeedSourceClass", "@type": "xsd:string" },
+    "suberizationCallusCureDurationMs": { "@id": "agro:suberizationCallusCureDurationMs", "@type": "xsd:long" },
+    "solanineGreeningExposureLux": { "@id": "agro:solanineGreeningExposureLux", "@type": "xsd:long" },
+    "tuberMultiplicationYieldRatioBp": { "@id": "agro:tuberMultiplicationYieldRatioBp", "@type": "xsd:long" },
+    "nextSeasonSeedTuberCellarReserveBp": { "@id": "agro:nextSeasonSeedTuberCellarReserveBp", "@type": "xsd:long" },
+    "potatoFluffEnhancerRatioBp": { "@id": "need:potatoFluffEnhancerRatioBp", "@type": "xsd:long" },
     "MealOffering": "need:MealOffering",
     "CrispyFluffyFrenchBreadRecipeV50": "need:CrispyFluffyFrenchBreadRecipeV50",
     "PeaSoupAndFrenchBreadPairingOfferingV50": "need:PeaSoupAndFrenchBreadPairingOfferingV50",
@@ -269,6 +282,41 @@ In legacy food chains, farmers plant blind commodity monocultures while restaura
           "sh:datatype": "xsd:long",
           "sh:minInclusive": 367150,
           "sh:message": "Baked loaf internal crumb core temperature must reach >= 367,150 mK (94.0 C) for complete starch gelatinization and thermal safety."
+        }
+      ]
+    },
+    {
+      "@id": "agro:HomesteadPermacultureAndPotatoGuildShape",
+      "@type": "sh:NodeShape",
+      "sh:targetClass": "agro:VegetativePotatoAndTuberGuildIntent",
+      "sh:property": [
+        {
+          "sh:path": "agro:permacultureZonePhilosophy",
+          "sh:hasValue": "ATTENTION_FREQUENCY_AND_METABOLIC_SYNERGY_RINGS_NOT_RIGID_GIS",
+          "sh:message": "The Homestead Lens organizes permaculture zones by human visit/attention frequency and metabolic synergy rather than mandatory rigid GIS surveying."
+        },
+        {
+          "sh:path": "agro:minFunctionsPerGuildElementCount",
+          "sh:datatype": "xsd:long",
+          "sh:minInclusive": 3,
+          "sh:message": "Permaculture Guild Invariant: every element in a Homestead synergistic guild must perform >= 3 ecological or nutritional functions."
+        },
+        {
+          "sh:path": "agro:zone5WildSanctuaryUntouched",
+          "sh:hasValue": true,
+          "sh:message": "Permaculture Zone 5 Invariant: the wild sanctuary zone must remain untouched by extraction as an ecological baseline and teacher."
+        },
+        {
+          "sh:path": "agro:solanineGreeningExposureLux",
+          "sh:hasValue": 0,
+          "sh:datatype": "xsd:long",
+          "sh:message": "No-dig straw and comfrey hilling must keep developing potato tubers at 0 Lux light exposure to prevent toxic solanine greening."
+        },
+        {
+          "sh:path": "agro:tuberMultiplicationYieldRatioBp",
+          "sh:datatype": "xsd:long",
+          "sh:minInclusive": 80000,
+          "sh:message": "Vegetative potato guild propagation targets >= 80,000 bp (8.0x harvest-to-seed-tuber mass multiplication)."
         }
       ]
     }

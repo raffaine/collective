@@ -8,41 +8,46 @@
 ## 1. The Three Specialized Layer 6 Lenses of Scenario Gamma (`D1`, `D2`, `D3`)
 
 Scenario Gamma serves its dual-domain agro-culinary metabolism through three specialized Layer 6 Application Lenses plus the screenless porch **Zero-Knowledge Allergen NFC Tiffin Locker**:
-1. **Domain B — *The Garden Keyline, Seed-Sovereignty & Micro-Flock Fieldbook Lens* (`/l6/gamma/cultivation` — Sunlight-Readable Offline E-Ink / Tablet):** Coalesces 96+ biological soil-moisture (`bp` VWC), root-zone temperature (`mK`), *Fabaceae* nitrogen-fixing trellis, `BSFL` bioconversion, and 30-day rotational silvopasture checks into a single **20-minute morning garden walk**, while stoichiometrically syncing harvest projections (in **Gastronorm GN 1/1** field crates) with the peered Hearth Node.
+1. **Domain B — *The Homestead Lens* (`/l6/gamma/homestead` — Permaculture Concentric Attention Zones, Synergistic Guilds & Potato/Seed-Tuber Sovereignty on Sunlight-Readable Offline E-Ink / Tablet):** Anchored in **Permaculture's relational philosophy** (`permacultureZonePhilosophy == "ATTENTION_FREQUENCY_AND_METABOLIC_SYNERGY_RINGS_NOT_RIGID_GIS"`) rather than rigid geometric GIS land surveying. Organizes cultivation by **Concentric Rings of Human Attention & Metabolic Synergy (`Zone 0` Hearth $\to$ `Zone 1` daily kitchen herbs/greens $\to$ `Zone 2` no-dig straw-mulch Potato + *Fabaceae* + Comfrey + Marigold Guilds & `BSFL`-fed micro-flocks $\to$ `Zone 3` rain-fed maincrops $\to$ `Zone 4` silvopasture forage $\to$ `Zone 5` untouched wild sanctuary)**, guides zero-barrier vegetative propagation from cheaply sourced chitted root potatoes (`tuberMultiplicationYieldRatioBp >= 80000`), and coalesces 96+ biological soil-moisture (`bp` VWC) and root-zone (`mK`) checks into a calm **20-minute morning walk**.
 2. **Domain A (Household Edge) — *The Pantry Lens* (`/l6/gamma/pantry` — Perishable Entropy & Spontaneous Weekend-Detour Throttling):** Tracks Arrhenius biological TTL decay curves on the household fridge/larder slate, shares pre-spoilage surplus to Ring $R_1$ neighbors in one tap, and emits 12-hour auto-expiring `AnonymousAppetiteLeaseV50` tokens (`0` `claimant_did`).
-3. **Domain A (Commissary Edge) — *The Bakery / Hearth Craft Lens* (`/l6/gamma/hearth` — Steam-Proof `IP67` Washable E-Ink):** Translates baker's `%` hydration, `cups`, and `°C`/`°F` into 64-bit integer SI (`bp`, `mg`, `mL`, `mK`), schedules **$85\%$ verified staples / $15\%$ *montage* culinary experiments**, and enforces Bigelow $F_0$ pasteurization ($\ge 347{,}150\,\mathrm{mK}$ for $120{,}000\,\mathrm{ms}$) and botulism pH ($\le 4{,}600\,\mathrm{mpH}$) gates.
+3. **Domain A (Commissary Edge) — *The Bakery / Hearth Craft Lens* (`/l6/gamma/hearth` — Steam-Proof `IP67` Washable E-Ink):** Translates baker's `%` hydration, `cups`, and `°C`/`°F` into 64-bit integer SI (`bp`, `mg`, `mL`, `mK`), schedules **$85\%$ verified staples (Crispy-Crust Fluffy French Bread & Pea/Potato Soup) / $15\%$ *montage* culinary experiments**, and enforces Bigelow $F_0$ pasteurization ($\ge 347{,}150\,\mathrm{mK}$ for $120{,}000\,\mathrm{ms}$) and botulism pH ($\le 4{,}600\,\mathrm{mpH}$) gates.
 
 ---
 
-## 2. Lens 1 (Domain B): *The Garden Keyline, Seed-Sovereignty & Micro-Flock Fieldbook Lens* (`/l6/gamma/cultivation`)
+## 2. Lens 1 (Domain B): *The Homestead Lens* — Permaculture Concentric Attention Zones & Synergistic Potato Guilds (`/l6/gamma/homestead`)
 
 ```
 +-----------------------------------------------------------------------------------+
-| [COLLECTIVE L6] SCENARIO GAMMA — CULTIVATION, KEYLINE & MICRO-FLOCK LENS    [v3.2]|
+| [COLLECTIVE L6] SCENARIO GAMMA — "THE HOMESTEAD" PERMACULTURE LENS          [v3.3]|
 | Node: did:peer:4z6MkGammaKeylineCultivationNode01 <--> Peered Hearth: Hearth01    |
-| Trophic Invariant: [human_edible_grain_fed_mg == 0] [syntheticPesticideUg == 0]   |
+| Philosophy: [CONCENTRIC ATTENTION & SYNERGY RINGS (Z0..Z5) — NO RIGID GIS NEEDED] |
+| Invariants: [>=3 Functions/Element] [Zone 5 Wild Untouched] [0-Grain / 0-Pesticide]|
 +-----------------------------------------------------------------------------------+
-| 1. 20-MINUTE MORNING WALK — KEYLINE BEDS & STOICHIOMETRIC HEARTH HARVEST:         |
+| 1. PERMACULTURE CONCENTRIC ATTENTION RINGS (20-MINUTE MORNING WALK):              |
+|  • ZONE 0 -> ZONE 1 (Daily Kitchen Step-Out Path — Visited 2-3x/day):             |
+|    - Kitchen Herb Spiral, Cut-and-Come-Again Greens & Chitting Seed-Potato Tray   |
+|      (88x 2-Eye Chitted Culinary Potato Divisions Curing 48h in Hearth Wood-Ash)  |
+|  • ZONE 2 (Staple Tuber Mulch Guilds & Micro-Flock Synergy — Morning Walk):       |
 |  +-----------------------------------------------------------------------------+  |
-|  | Bed / Guild Polygon         | Soil VWC / Temp | Stoichiometric Hearth Need  |  |
-|  |-----------------------------+-----------------+-----------------------------|  |
-|  | Keyline Bed A1 (Fabaceae:   | 31.0% (3,100 bp)| Harvest 2 GN 1/1 Crates     |  |
-|  | Pigeon Pea & Fava Trellis)  | 18.0 °C         | (28.0 kg) for Tomorrow Stew |  |
-|  | Keyline Bed B3 (Cassava,    | 24.5% (2,450 bp)| Gravity Drip Valve #3 Open  |  |
-|  | Sweet Potato & Kale Guild)  | 19.2 °C         | (420 L Zeta 72h Greywater)  |  |
-|  | Hydronic Greenhouse Bay 2   | 34.0% (3,400 bp)| Heated by Scenario Zero     |  |
-|  | (Seedlings & Oyster Mycelia)| 23.5 °C         | Server Loop (+1.8 °C night) |  |
+|  | Synergistic Permaculture Guild  | Soil VWC / Lux  | Hearth & Synergy Loop   |  |
+|  |---------------------------------+-----------------+-------------------------|  |
+|  | Potato + Bush Pea + Comfrey +   | 31.0% (3,100 bp)| 4 kg Chitted Tubers ->  |  |
+|  | Marigold No-Dig Straw Bed (Z2A) | 0 Lux (0 Green) | 42 kg Harvest (10.5x)   |  |
+|  | Fabaceae Pigeon Pea & Fava      | 29.5% (2,950 bp)| Harvest 2 GN 1/1 Crates |  |
+|  | Nitrogen-Fixing Trellis (Z2B)   | 18.0 °C         | (28.0 kg) for Pea Soup  |  |
 |  +-----------------------------------------------------------------------------+  |
-|  • Pathway 4 Sanctuary Fresh Harvest Share (10.0% = 1,000 bp): 3.2 kg Ready Today |
+|  • ZONE 3 (Rain-Fed Storage Potatoes, Squash & Cassava) | ZONE 4 (Eta Food Forest)|
+|  • ZONE 5 (Untouched Wild Sanctuary >= 20%): [LOCKED — Observation & Pollinators] |
 +-----------------------------------------------------------------------------------+
-| 2. ZERO-GRAIN SILVOPASTURE MICRO-FLOCK & BSFL BIOCONVERSION LOOP:                 |
-|  • Paddock #4 (24 Laying Hens & Ducks): Day 5 of 6 -> Move to Paddock #5 Tomorrow |
-|    (Paddock #5 Rest Duration Verified: 35 Days >= 30-Day Constitutional Minimum)  |
-|  • Today's Flock Ration: 4.2 kg Live BSFL Larvae (grown on 42 kg Hearth Scraps)   |
-|    + Calcined Bone-Ash Grit | Human-Edible Grain Fed: 0.00 g (0 mg LOCKED)        |
+| 2. POTATO GUILD SYNERGY (4 ELEMENTS x >= 3 FUNCTIONS EACH) & SEED CELLAR LOOP:    |
+|  • Potato (Calorie staple + weed-shade canopy + 12% riced starch for fluffy bread)|
+|  • Pea/Bean (Fixes N2 + soup pods) | Comfrey (Subsoil K pump + chop-and-drop mulch)|
+|  • Marigold & Zone-2 Ducks (Nematode exudate shield + slug patrol, 0 ug pesticide)|
+|  • Seed-Tuber Cellar Autonomy: 12.5% (5.25 kg) auto-reserved at 6.0 °C for replant|
 +-----------------------------------------------------------------------------------+
-| 3. CREOLE SEED SOVEREIGNTY (Sementes Crioulas): 98.0% Open-Pollinated Stock       |
-|   [ Log GN 1/1 Harvest to Peered Hearth ]   [ Seal Bed in Cover-Crop Fallow ]     |
+| 3. ZERO-GRAIN SILVOPASTURE MICRO-FLOCK & BSFL BIOCONVERSION LOOP:                 |
+|  • Paddock #4 (24 Hens & Ducks): Day 5 of 6 (35d Rest Verified) | 0 mg Human Grain|
+|   [ Log GN 1/1 Potato & Pea Harvest to Hearth ] [ Chop-and-Drop Comfrey Mulch ]   |
 +-----------------------------------------------------------------------------------+
 ```
 
@@ -52,19 +57,19 @@ Scenario Gamma serves its dual-domain agro-culinary metabolism through three spe
 
 ```
 +-----------------------------------------------------------------------------------+
-| [COLLECTIVE L6] SCENARIO GAMMA — THE PANTRY LENS (R0 HOUSEHOLD LARDER)      [v3.2]|
+| [COLLECTIVE L6] SCENARIO GAMMA — THE PANTRY LENS (R0 HOUSEHOLD LARDER)      [v3.3]|
 | Privacy Posture: [ZERO CLAIMANT_DID — BBS+ ANONYMOUS APPETITE LEASE (12h TTL)]    |
 +-----------------------------------------------------------------------------------+
-| 1. DAILY TIFFIN & SOURDOUGH APPETITE LEASE (Auto-Expires in 12h if Away):         |
-|  • Household Portions Today: [ 3 Adult Tiffins + 1 Sourdough Loaf ]               |
+| 1. DAILY SOUP TIFFIN & FLUFFY FRENCH BREAD APPETITE LEASE (12h Auto-Expiry):      |
+|  • Household Portions Today: [ 3 Adult Pea-Potato Soup Tiffins + 4 French Rolls ] |
 |  • Spontaneous Detour / Weekend Mode: [ AUTO-THROTTLE ON ]                        |
 |    (If you leave town spontaneously, your 12h lease expires silently with 0 nags, |
-|     automatically reducing tomorrow's 05:00 bakery dough batch!)                  |
+|     automatically reducing tomorrow's 05:00 French bread poolish batch!)          |
 |  • Local R0 Allergen Mask (Never leaves NFC card): [x] Peanut-Free  [x] Sesame-Free|
 +-----------------------------------------------------------------------------------+
 | 2. ARRHENIUS PERISHABLE ENTROPY & PRE-SPOILAGE NEIGHBOR SURPLUS (Ring R1):        |
+|  • Root-Cellar Potatoes (12.0 kg at 6.5 °C, 0 Lux): 150 days TTL -> [Stable]      |
 |  • Fresh Oyster Mushrooms (1.2 kg at 3.8 °C): 18h Arrhenius TTL -> [1-Tap Share]  |
-|  • Lacto-Fermented Sauerkraut (pH 4.1 at 14.0 °C): 142 days TTL -> [Stable]       |
 +-----------------------------------------------------------------------------------+
 ```
 
@@ -74,25 +79,26 @@ Scenario Gamma serves its dual-domain agro-culinary metabolism through three spe
 
 ```
 +-----------------------------------------------------------------------------------+
-| [COLLECTIVE L6] THE BAKERY & COMMUNAL HEARTH CRAFT LENS (IP67 E-INK)        [v3.2]|
+| [COLLECTIVE L6] THE BAKERY & COMMUNAL HEARTH CRAFT LENS (IP67 E-INK)        [v3.3]|
 | Dual-Loop Roster: N_s = 5 Bakers (V_i = 1 + R_i) | Cohort Demand: N_p = 482 Leases|
-| Peered Cultivation Delivery: [28.0 kg Fava/Peas + 35.0 kg Roots in GN 1/1 Crates] |
+| Peered Homestead Delivery: [28.0 kg Peas/Beans + 36.75 kg Potatoes in GN 1/1]     |
 +-----------------------------------------------------------------------------------+
 | 1. TODAY'S DUAL-LOOP BATCH SCHEDULE (Gastronorm GN 1/1 — 530 x 325 mm Standard):  |
 |  • PILLAR I STAPLE LOOP (85.0% = 8,500 bp Capacity — Guided by Cohort Appetite):  |
-|    - Country Levain Sourdough (75.0% hydration <-> 7,500 bp): 140 Loaves          |
-|      [L4 Tier-1 SI Cascade: Split 80 kg dough -> 4 x 20 kg Stage II PID Deck Runs]|
-|    - Yellow Pea & Smoked Root Stew (GN 1/1 Pans x 18): 460 Tiffins + 22 Pathway 4 |
+|    - Crispy-Crust Fluffy French Bread / Pao Frances (67.0% hydration <-> 6,700 bp,|
+|      3.5h sweet poolish pH 5.50, 12% Homestead riced potato fluff enhancer,       |
+|      15s steam burst -> 4.80 cm^3/g pillowy crumb) + Celiac Mask=0 GN 1/1 Rolls   |
+|    - Yellow Pea & Roasted Homestead Potato Soup (GN 1/1 x 18): 460 Tiffins        |
 |  • PILLAR I MONTAGE EXPERIMENT LOOP (15.0% = 1,500 bp Unrequested Chef Creation): |
-|    - Rosemary-Fig & Roasted Chestnut Focaccia (24 GN 1/1 Sheets)                  |
+|    - Roasted Garlic, Rosemary & Potato-Focaccia Baguettes (24 GN 1/1 Sheets)      |
 |      [Yesterday's Montage Load-Cell Resonance: 100% cleared in 38 min -> +420 bp] |
 +-----------------------------------------------------------------------------------+
 | 2. HARDWARE-ENFORCED BIGELOW F_0 PASTEURIZATION & FERMENTATION pH GATES:          |
-|  • Kettle #1 (Pea & Root Stew): Core 78.0 °C (351,150 mK) | Hold: 180s / 120s PASS|
-|  • Retort Autoclave #2 (Beans): Core 121.5 °C (394,650 mK)| Hold: 900s / 900s PASS|
-|  • Crock #7 (Cabbage Kraut):    pH 4.15 (4,150 mpH <= 4,600 mpH Botulism Gate) OK |
+|  • Kettle #1 (Pea & Potato Soup): Core 78.0 °C (351,150 mK) | Hold: 180s/120s PASS|
+|  • Retort Autoclave #2 (Beans):   Core 121.5 °C (394,650 mK)| Hold: 900s/900s PASS|
+|  • Crock #7 (Cabbage Kraut):      pH 4.15 (4,150 mpH <= 4,600 mpH Gate) PASS      |
 +-----------------------------------------------------------------------------------+
-|   [ Co-Sign Batch Release to NFC Tiffin Lockers ]   [ Route 42kg Scraps to BSFL ] |
+|   [ Co-Sign Batch Release to NFC Tiffin Lockers ]   [ Route 42kg Peels to BSFL ]  |
 +-----------------------------------------------------------------------------------+
 ```
 
