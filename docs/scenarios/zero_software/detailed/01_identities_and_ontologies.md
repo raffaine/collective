@@ -111,6 +111,7 @@ Below is the governed offline JSON-LD `@context` extension (`https://w3id.org/co
     "TombstoneAndSuccessorManifest": "life:TombstoneAndSuccessorManifest",
     "SovereignDataStorageVaultIntent": "forge:SovereignDataStorageVaultIntent",
     "ErasureCodedStorageLeaseV50": "forge:ErasureCodedStorageLeaseV50",
+    "LocalFirstR0PersonalPocketDriveV50": "forge:LocalFirstR0PersonalPocketDriveV50",
     "SpecializedComputeAndCompilationServiceIntent": "forge:SpecializedComputeAndCompilationServiceIntent",
     "DeterministicComputeBatchLeaseV50": "forge:DeterministicComputeBatchLeaseV50",
 
@@ -159,6 +160,8 @@ Below is the governed offline JSON-LD `@context` extension (`https://w3id.org/co
     "clientSideCiphertextVerified": { "@id": "forge:clientSideCiphertextVerified", "@type": "xsd:boolean" },
     "dataTransferDelegatedToScenarioBeta": { "@id": "forge:dataTransferDelegatedToScenarioBeta", "@type": "xsd:boolean" },
     "commonsStoragePreemptionGuaranteed": { "@id": "forge:commonsStoragePreemptionGuaranteed", "@type": "xsd:boolean" },
+    "localFirstPersonalDrivePrimaryCustodyVerified": { "@id": "forge:localFirstPersonalDrivePrimaryCustodyVerified", "@type": "xsd:boolean" },
+    "rightToDestroyPersonalDataGuaranteed": { "@id": "forge:rightToDestroyPersonalDataGuaranteed", "@type": "xsd:boolean" },
 
     "computeServiceClass": { "@id": "forge:computeServiceClass", "@type": "xsd:string" },
     "computeChannelDirection": { "@id": "forge:computeChannelDirection", "@type": "xsd:string" },
@@ -303,6 +306,16 @@ These shapes are introspected directly by the HTML5 Layer 6 Lenses to generate v
           "sh:path": "forge:commonsStoragePreemptionGuaranteed",
           "sh:hasValue": true,
           "sh:message": "Commons Priority Invariant: Internal Collective scenario storage demands always pre-empt outbound Layer 7 archival PaaS leases."
+        },
+        {
+          "sh:path": "forge:localFirstPersonalDrivePrimaryCustodyVerified",
+          "sh:hasValue": true,
+          "sh:message": "Local-First R0 Pocket Drive Invariant: Stewards hold primary physical custody of R0 personal data on portable pocket drives, with optional client-side encrypted Reed-Solomon shard replication."
+        },
+        {
+          "sh:path": "forge:rightToDestroyPersonalDataGuaranteed",
+          "sh:hasValue": true,
+          "sh:message": "Right-to-Destroy Invariant: Every steward can unilaterally crypto-shred or physically destroy their R0 pocket-drive data and replicated shards."
         }
       ]
     },

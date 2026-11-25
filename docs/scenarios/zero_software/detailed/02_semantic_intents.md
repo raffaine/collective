@@ -223,7 +223,7 @@ Scenario Zero provides content-addressed, Reed-Solomon erasure-coded (`k-of-n`),
     "https://w3id.org/collective/v1/zero#"
   ],
   "@id": "urn:cid:sha256:6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d5e",
-  "@type": [ "forge:SovereignDataStorageVaultIntent", "forge:ErasureCodedStorageLeaseV50" ],
+  "@type": [ "forge:SovereignDataStorageVaultIntent", "forge:ErasureCodedStorageLeaseV50", "forge:LocalFirstR0PersonalPocketDriveV50" ],
   "life:targetNodeDid": "did:peer:4z6MkLocalZeroNode01a9b8c7d6e5f4",
   "forge:requestingScenarioSlug": "kappa_apprenticeship",
   "forge:storageChannelDirection": "INTERNAL_COLLECTIVE_COMMONS_PAAS",
@@ -233,6 +233,8 @@ Scenario Zero provides content-addressed, Reed-Solomon erasure-coded (`k-of-n`),
   "forge:clientSideCiphertextVerified": true,
   "forge:dataTransferDelegatedToScenarioBeta": true,
   "forge:commonsStoragePreemptionGuaranteed": true,
+  "forge:localFirstPersonalDrivePrimaryCustodyVerified": true,
+  "forge:rightToDestroyPersonalDataGuaranteed": true,
   "col:hlcTimestampMs": 1799500000000
 }
 ```

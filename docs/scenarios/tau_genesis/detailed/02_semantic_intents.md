@@ -212,7 +212,9 @@ Strictly inside the steward's private $R_0$ enclave (`r0:local_only`, `r0Persona
     "tau:FivePillarPersonalStewardshipModelV50",
     "tau:PersonalLifestyleAmbitionModelV50",
     "tau:PersonalStewardshipAssetV50",
-    "tau:PersonalStewardshipEventIntent"
+    "tau:PersonalStewardshipEventIntent",
+    "tau:R0PersonalPocketDriveReplicationAndSovereigntyIntent",
+    "tau:LocalFirstR0PersonalPocketDriveV50"
   ],
   "tau:r0PersonalLifeModelPublicExposureCount": 0,
   "tau:thirdEyeUsageStrictlyOptional": true,
@@ -220,6 +222,9 @@ Strictly inside the steward's private $R_0$ enclave (`r0:local_only`, `r0Persona
   "tau:modelIsReadOnlyProjectionFilter": true,
   "tau:trueSovereigntyMeasuresLayer7Independence": true,
   "tau:normativeProductivityTyrannyBanned": true,
+  "tau:localFirstPersonalDrivePrimaryCustodyVerified": true,
+  "tau:selectiveR0AssetIntegrationUserControlled": true,
+  "tau:rightToDestroyPersonalDataGuaranteed": true,
   "tau:lifestyleAmbitionArchetype": "MINIMALIST_CONTEMPLATIVE_AND_POLYMATH_ARTISAN",
   "tau:pillarVitalityHealthBp": 9100,
   "tau:pillarEquilibriumHealthBp": 9450,

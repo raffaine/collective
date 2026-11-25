@@ -81,6 +81,8 @@ stateDiagram-v2
     "PersonalLifestyleAmbitionModelV50": "tau:PersonalLifestyleAmbitionModelV50",
     "PersonalStewardshipAssetV50": "tau:PersonalStewardshipAssetV50",
     "PersonalStewardshipEventIntent": "tau:PersonalStewardshipEventIntent",
+    "R0PersonalPocketDriveReplicationAndSovereigntyIntent": "tau:R0PersonalPocketDriveReplicationAndSovereigntyIntent",
+    "LocalFirstR0PersonalPocketDriveV50": "tau:LocalFirstR0PersonalPocketDriveV50",
     "AccessibilityAndSensoryManifest": "a11y:AccessibilityAndSensoryManifest",
     "TauNodeEvolutionIntent": "tau:TauNodeEvolutionIntent",
     "TauNodeDecommissionIntent": "tau:TauNodeDecommissionIntent",
@@ -136,7 +138,10 @@ stateDiagram-v2
     "assetStateScoreBp": { "@id": "tau:assetStateScoreBp", "@type": "xsd:long" },
     "assetFidelityScoreBp": { "@id": "tau:assetFidelityScoreBp", "@type": "xsd:long" },
     "lastMaterialGroundingElapsedMs": { "@id": "tau:lastMaterialGroundingElapsedMs", "@type": "xsd:long" },
-    "eventClassification": { "@id": "tau:eventClassification", "@type": "xsd:string" }
+    "eventClassification": { "@id": "tau:eventClassification", "@type": "xsd:string" },
+    "localFirstPersonalDrivePrimaryCustodyVerified": { "@id": "tau:localFirstPersonalDrivePrimaryCustodyVerified", "@type": "xsd:boolean" },
+    "selectiveR0AssetIntegrationUserControlled": { "@id": "tau:selectiveR0AssetIntegrationUserControlled", "@type": "xsd:boolean" },
+    "rightToDestroyPersonalDataGuaranteed": { "@id": "tau:rightToDestroyPersonalDataGuaranteed", "@type": "xsd:boolean" }
   }
 }
 ```
@@ -313,6 +318,21 @@ stateDiagram-v2
         {
           "sh:path": "tau:eventClassification",
           "sh:in": [ "PLANNED_ACTUATION_EVENT", "UNPLANNED_LIFE_SHOCK_EVENT" ]
+        },
+        {
+          "sh:path": "tau:localFirstPersonalDrivePrimaryCustodyVerified",
+          "sh:hasValue": true,
+          "sh:message": "Local-First Personal Pocket Drive Invariant: Primary custody of R0 personal and clinical data resides on the steward's physical pocket drive."
+        },
+        {
+          "sh:path": "tau:selectiveR0AssetIntegrationUserControlled",
+          "sh:hasValue": true,
+          "sh:message": "Selective Integration Invariant: The steward decides whether to integrate pocket-drive exam/asset payloads into their local R0 graph."
+        },
+        {
+          "sh:path": "tau:rightToDestroyPersonalDataGuaranteed",
+          "sh:hasValue": true,
+          "sh:message": "Right-to-Destroy Invariant: Every steward holds the unilateral cryptographic and physical ability to destroy their own R0 medical or personal data."
         }
       ]
     }

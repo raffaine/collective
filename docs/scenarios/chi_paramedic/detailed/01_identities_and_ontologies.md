@@ -65,6 +65,41 @@ col:ChiZeroLlmTraumaPrimaryAndPeerRespiteClinicNodeShape a sh:NodeShape ;
         sh:hasValue true ;
         sh:minCount 1 ; sh:maxCount 1 ;
         sh:description "Verifies active operation of holistic/integrative preventive care circles (PNPIC) and medical, physical, speech, and occupational therapies (PT/OT)."
+    ] ;
+    sh:property [
+        sh:path col:clinicCustodyOfPersonalMedicalDataForbidden ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Non-Custodial Clinical Handover Invariant: After consultation/exam handover to the patient's LocalFirstR0PersonalPocketDriveV50, clinic custody of identifiable personal medical records is strictly forbidden."
+    ] ;
+    sh:property [
+        sh:path col:localFirstPersonalDrivePrimaryCustodyVerified ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Verifies that collected exam data, clinical notes, and measured Vitality/Equilibrium Assets (PersonalStewardshipAssetV50) are delivered on the patient's physical R0 pocket drive."
+    ] ;
+    sh:property [
+        sh:path col:selectiveR0AssetIntegrationUserControlled ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Patient controls whether to integrate pocket-drive exam data and measured Assets into their persistent R0 chart and optional Scenario Tau Third Eye lens."
+    ] ;
+    sh:property [
+        sh:path col:rightToDestroyPersonalDataGuaranteed ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Guarantees the patient's unilateral cryptographic and physical right to destroy their own medical records."
+    ] ;
+    sh:property [
+        sh:path col:aggregatedDepersonalizedMedicalInsightRetained ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Allows clinicians to retain k >= 5 depersonalized aggregate epidemiological and clinical intelligence without holding custody of personal data (NonCustodialClinicalPocketDriveHandoverIntent)."
     ] .
 
 col:ChiAssayGatedPharmacopoeiaAndFarmaciaVivaNodeShape a sh:NodeShape ;

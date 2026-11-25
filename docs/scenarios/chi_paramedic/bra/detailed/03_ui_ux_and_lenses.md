@@ -67,14 +67,17 @@ Todos os payloads de fio permanecem estritamente em unidades SI inteiras de 64 b
 +------------------------------------------------------------------------------+
 ```
 
-### 3.3 `LENS-CHI-03` e `LENS-CHI-04`: Enclave Clínico Privado $R_0$, Ponte Preventiva Somática e Suíte de Acolhimento Antimanicomial
+### 3.3 `LENS-CHI-03` e `LENS-CHI-04`: Entrega Clínica Não-Custodial em Drive de Bolso $R_0$ (`NonCustodialClinicalPocketDriveHandoverIntent`), Direito de Destruir Dados Médicos e Suíte Antimanicomial
 ```text
 +------------------------------------------------------------------------------+
-| [LENS-CHI-03/04] ENCLAVE CLÍNICO R0, PREVENÇÃO E ACOLHIMENTO ANTIMANICOMIAL  |
+| [LENS-CHI-03/04] ENTREGA NÃO-CUSTODIAL EM DRIVE R0 E SUÍTE ANTIMANICOMIAL    |
 +------------------------------------------------------------------------------+
-| ESCOPO CRIPTOGRÁFICO: R0_CLINICAL_ENCLAVE (Chave Física Paciente + Anel)     |
-| LIVRO-CONTÁBIL      : domesticCareTokenMinting == 0 (Direito 100% Gratuito)  |
-| PONTE PREVENTIVA    : Esporte Convivial Cenário Lambda (Osso Cortical e VFC) |
+| ENTREGA NÃO-CUSTODIAL NO DRIVE DE BOLSO (LocalFirstR0PersonalPocketDriveV50):|
+|  • Custódia Clínica: PROIBIDA (clinicCustodyOfPersonalMedicalDataForbidden)  |
+|  • Entregue em Mãos: Notas + Ativos Aferidos Vitalidade/Equilíbrio(F=10000bp)|
+|  • Decisão é Sua   : [Integrar ao R0 / Terceiro Olho] ou [Destruir Dados]    |
+|  • Comum Clínico   : Apenas Contador Agregado k>=5 Retido (0 Dado Pessoal!)  |
+| LIVRO-CONTÁBIL     : domesticCareTokenMinting == 0 (Direito 100% Gratuito)   |
 +------------------------------------------------------------------------------+
 | SANTUÁRIO DE ACOLHIMENTO ANTIMANICOMIAL (Lei 10.216/2001 — Nise da Silveira):|
 |  • Despacho Policial: BLOQUEADO (nonCarceralPeerRespiteZeroPolice == true)   |

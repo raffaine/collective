@@ -67,14 +67,17 @@ All wire payloads remain strictly 64-bit integer SI / basis-point (`bp`) units (
 +------------------------------------------------------------------------------+
 ```
 
-### 3.3 `LENS-CHI-03` & `LENS-CHI-04`: Private $R_0$ Clinical Enclave, Preventive Somatic Bridge & Anti-Asylum Peer-Respite Suite
+### 3.3 `LENS-CHI-03` & `LENS-CHI-04`: Non-Custodial $R_0$ Pocket-Drive Exam Handover (`NonCustodialClinicalPocketDriveHandoverIntent`), Right-to-Destroy Medical Data & Anti-Asylum Peer-Respite Suite
 ```text
 +------------------------------------------------------------------------------+
-| [LENS-CHI-03/04] R0 CLINICAL ENCLAVE, PREVENTIVE CARE & PEER-RESPITE SUITE   |
+| [LENS-CHI-03/04] NON-CUSTODIAL R0 POCKET-DRIVE HANDOVER & PEER-RESPITE SUITE |
 +------------------------------------------------------------------------------+
-| ENCRYPTION SCOPE : R0_CLINICAL_ENCLAVE (Patient Hardware Key + Care Ring)    |
+| NON-CUSTODIAL EXAM HANDOVER (LocalFirstR0PersonalPocketDriveV50):            |
+|  • Clinic Custody : FORBIDDEN (clinicCustodyOfPersonalMedicalDataForbidden)  |
+|  • Handed to You  : Notes + Measured Vitality/Equilibrium Assets (F=10000 bp)|
+|  • Your Choice    : [Selective R0 / Third Eye Integrate] or [Destroy Data]   |
+|  • Clinical Common: Only k>=5 Aggregate Counter Retained (0 Personal Data!)  |
 | LEDGER BILLING   : domesticCareTokenMinting == 0 (100% Unconditional Right)  |
-| PREVENTIVE BRIDGE: Scenario Lambda Convivial Sports / Bone & Vagal Resilience|
 +------------------------------------------------------------------------------+
 | NON-CARCERAL PEER-RESPITE SANCTUARY (Lei 10.216/2001 — Nise da Silveira):    |
 |  • Police Dispatch : HARD-BLOCKED (nonCarceralPeerRespiteZeroPolice == true) |

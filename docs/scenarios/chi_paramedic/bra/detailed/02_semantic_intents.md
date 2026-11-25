@@ -38,7 +38,7 @@
 }
 ```
 
-### 1.2 `ClinicalAndPharmacopoeiaIntent` e `TertiaryHospitalEscalationPacket` (Atenção Primária/Preventiva Criptografada em $R_0$, Acolhimento Antimanicomial e Transferência `HL7/FHIR` ao `SAMU 192` / `SUS`)
+### 1.2 `ClinicalAndPharmacopoeiaIntent`, `NonCustodialClinicalPocketDriveHandoverIntent` e `TertiaryHospitalEscalationPacket` (Entrega Clínica Não-Custodial em Drive de Bolso $R_0$, Direito de Destruir os Próprios Dados Médicos, Inteligência Epidemiológica Agregada Sem Custódia e Transferência `HL7/FHIR` ao `SAMU 192` / `SUS`)
 ```json
 {
   "@context": {
@@ -49,16 +49,30 @@
     "targetNodeDid": "col:targetNodeDid",
     "clinicalModality": "col:clinicalModality",
     "r0ClinicalEnclaveEncryptedVerified": "col:r0ClinicalEnclaveEncryptedVerified",
+    "clinicCustodyOfPersonalMedicalDataForbidden": "col:clinicCustodyOfPersonalMedicalDataForbidden",
+    "localFirstPersonalDrivePrimaryCustodyVerified": "col:localFirstPersonalDrivePrimaryCustodyVerified",
+    "selectiveR0AssetIntegrationUserControlled": "col:selectiveR0AssetIntegrationUserControlled",
+    "rightToDestroyPersonalDataGuaranteed": "col:rightToDestroyPersonalDataGuaranteed",
+    "aggregatedDepersonalizedMedicalInsightRetained": "col:aggregatedDepersonalizedMedicalInsightRetained",
     "nonCarceralPeerRespiteZeroPoliceVerified": "col:nonCarceralPeerRespiteZeroPoliceVerified",
     "lambdaPreventiveSomaticResilienceLinked": "col:lambdaPreventiveSomaticResilienceLinked",
     "omicronChosenKinFhirPacketCid": "col:omicronChosenKinFhirPacketCid",
     "domesticCareTokenMinting": "col:domesticCareTokenMinting"
   },
   "intentId": "urn:uuid:3c501012-9d01-4f50-9b11-000100020002",
-  "intentType": "col:ClinicalAndPharmacopoeiaIntent",
+  "intentType": [
+    "col:ClinicalAndPharmacopoeiaIntent",
+    "col:NonCustodialClinicalPocketDriveHandoverIntent",
+    "col:LocalFirstR0PersonalPocketDriveV50"
+  ],
   "targetNodeDid": "did:col:chi:sanctuary-clinic-01",
   "clinicalModality": "PRIMARY_PREVENTIVE_DENTAL_MIDWIFERY_AND_ANTI_ASYLUM_PEER_RESPITE",
   "r0ClinicalEnclaveEncryptedVerified": true,
+  "clinicCustodyOfPersonalMedicalDataForbidden": true,
+  "localFirstPersonalDrivePrimaryCustodyVerified": true,
+  "selectiveR0AssetIntegrationUserControlled": true,
+  "rightToDestroyPersonalDataGuaranteed": true,
+  "aggregatedDepersonalizedMedicalInsightRetained": true,
   "nonCarceralPeerRespiteZeroPoliceVerified": true,
   "lambdaPreventiveSomaticResilienceLinked": true,
   "omicronChosenKinFhirPacketCid": "bafybeichiomicronfhirhandoffsamu192packet",

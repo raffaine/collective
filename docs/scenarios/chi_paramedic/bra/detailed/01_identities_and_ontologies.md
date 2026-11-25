@@ -65,6 +65,41 @@ col:ChiZeroLlmTraumaPrimaryAndPeerRespiteClinicNodeShape a sh:NodeShape ;
         sh:hasValue true ;
         sh:minCount 1 ; sh:maxCount 1 ;
         sh:description "Verifica a operação ativa de rodas de cuidado preventivo holístico/integrativo (PNPIC) e terapias médicas, fisioterapia, fonoaudiologia e terapia ocupacional (CREFITO)."
+    ] ;
+    sh:property [
+        sh:path col:clinicCustodyOfPersonalMedicalDataForbidden ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Invariante de Entrega Clínica Não-Custodial: Após entregar os dados da consulta/exame no LocalFirstR0PersonalPocketDriveV50 do paciente, a custódia clínica de dados médicos pessoais identificáveis é proibida."
+    ] ;
+    sh:property [
+        sh:path col:localFirstPersonalDrivePrimaryCustodyVerified ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Verifica que os dados coletados, notas médicas e Ativos aferidos de Vitalidade/Equilíbrio (PersonalStewardshipAssetV50) são entregues no drive físico de bolso R0 do paciente."
+    ] ;
+    sh:property [
+        sh:path col:selectiveR0AssetIntegrationUserControlled ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "O paciente decide livremente se integra os dados e Ativos do drive de bolso ao seu prontuário R0 e à lente opcional Terceiro Olho do Cenário Tau."
+    ] ;
+    sh:property [
+        sh:path col:rightToDestroyPersonalDataGuaranteed ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Garante o direito unilateral físico e criptográfico do paciente de destruir seus próprios dados médicos."
+    ] ;
+    sh:property [
+        sh:path col:aggregatedDepersonalizedMedicalInsightRetained ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Permite aos profissionais de saúde reter inteligência clínica e epidemiológica agregada (k >= 5) sem custodiar dados pessoais (NonCustodialClinicalPocketDriveHandoverIntent)."
     ] .
 
 col:ChiAssayGatedPharmacopoeiaAndFarmaciaVivaNodeShape a sh:NodeShape ;

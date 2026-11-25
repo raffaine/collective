@@ -158,6 +158,11 @@ Para abandonar o som tecnocrático de sistema operacional de *"LifeOS"*, esta le
 |  • [UNPLANNED_LIFE_SHOCK_EVENT] Queda Leve de Bicicleta (-300 bp Vitalidade;      |
 |    apoio opcional de 1 toque do Cenário Qui/Sigma disponível se desejar)          |
 +-----------------------------------------------------------------------------------+
+| DRIVE DE BOLSO PESSOAL R0 LOCAL-FIRST DETECTADO (LocalFirstR0PersonalPocketDriveV50):|
+|  • Origem: Entrega Não-Custodial Cenário Qui (RAM do Consultório Zerada: 0 Retido)|
+|  • Pacote: Exame de Sangue & Pressão (Fidelidade 38% [NÉVOA!] -> 100% [M])        |
+|  [ Integrar Ativo ao Grafo R0 ]  [ Replicar Shards Cegos ]  [ Destruir Registro ] |
++-----------------------------------------------------------------------------------+
 |   [ Abrir Lentes Nativas dos Domínios (Qui/Gama/Capa) ]  [ Trocar Filtro Modelo ] |
 +-----------------------------------------------------------------------------------+
 ```
