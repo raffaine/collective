@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/2010/0524/MODEL"
+                  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  id="Definitions_WaveA_ZeroSoftware"
+                  targetNamespace="https://w3id.org/collective/bpmn/zero-software">
+  <bpmn:process id="wf_zero_software_lifecycle"
+                name="Scenario Zero 5-Phase Khronos Software Lifecycle"
+                isExecutable="true">
+    <bpmn:documentation>
+      Scenario Zero (SCN-ZERO-SOFTWARE) 5-phase Khronos lifecycle ending in The TeX Asymptote
+      (DORMANT_EQUILIBRIUM) with deterministic wake-up on SUBSTRATE_DRIFT_ADAPTER_REQUIRED.
+      Enforces 3-arch reproducible builds, &lt;= 256 MiB fixed WASM ceiling, &lt;= 512 MiB RAM,
+      0 L2-L5 IEEE-754 float opcodes, 10000-tick Oasis canary soak, and &gt;= 8000 bp hydronic waste-heat capture.
+    </bpmn:documentation>
+
+    <bpmn:startEvent id="StartEvent_FrictionToRFC" name="L2/L3 ERC Friction Spike">
+      <bpmn:outgoing>Flow_Start_To_Phase1</bpmn:outgoing>
+    </bpmn:startEvent>
+
+    <bpmn:serviceTask id="ServiceTask_Phase1_FrictionToRFC"
+                      name="Phase 1: Friction to L6 SoftwareRequirementRfcIntent">
+      <bpmn:incoming>Flow_Start_To_Phase1</bpmn:incoming>
+      <bpmn:incoming>Flow_Drift_To_Phase1</bpmn:incoming>
+      <bpmn:outgoing>Flow_Phase1_To_Phase2</bpmn:outgoing>
+    </bpmn:serviceTask>
+
+    <bpmn:userTask id="UserTask_Phase2_WorkingGroupCharter"
+                   name="Phase 2: L5 Working Group Charter (V_i(t) = 1 + R_i(t))">
+      <bpmn:incoming>Flow_Phase1_To_Phase2</bpmn:incoming>
+      <bpmn:incoming>Flow_DriftWakeup_To_Phase2</bpmn:incoming>
+      <bpmn:outgoing>Flow_Phase2_To_Phase3</bpmn:outgoing>
+    </bpmn:userTask>
+
+    <bpmn:serviceTask id="ServiceTask_Phase3_InceptionAndBuild"
+                      name="Phase 3: 3-Arch Reproducible Build, 0-Float L2-L5, 256 MiB WASM &amp; 10000-Tick Canary">
+      <bpmn:incoming>Flow_Phase2_To_Phase3</bpmn:incoming>
+      <bpmn:outgoing>Flow_Phase3_To_Phase4</bpmn:outgoing>
+    </bpmn:serviceTask>
+
+    <bpmn:serviceTask id="ServiceTask_Phase4_SpecRatification"
+                      name="Phase 4: Immutable AppCapabilityManifestV1 &amp; SBOM Merkle DAG Ratification">
+      <bpmn:incoming>Flow_Phase3_To_Phase4</bpmn:incoming>
+      <bpmn:outgoing>Flow_Phase4_To_Phase5</bpmn:outgoing>
+    </bpmn:serviceTask>
+
+    <bpmn:serviceTask id="ServiceTask_Phase5_ServicingAndSubstrateDrift"
+                      name="Phase 5: Servicing, Hydronic Capture (&gt;= 8000 bp) &amp; Substrate Drift Inspection">
+      <bpmn:incoming>Flow_Phase4_To_Phase5</bpmn:incoming>
+      <bpmn:incoming>Flow_OpenIncident_To_Phase5</bpmn:incoming>
+      <bpmn:outgoing>Flow_Phase5_To_Gateway</bpmn:outgoing>
+    </bpmn:serviceTask>
+
+    <bpmn:boundaryEvent id="BoundaryEvent_SUBSTRATE_DRIFT_ADAPTER_REQUIRED"
+                        name="SUBSTRATE_DRIFT_ADAPTER_REQUIRED"
+                        attachedToRef="ServiceTask_Phase5_ServicingAndSubstrateDrift"
+                        cancelActivity="false">
+      <bpmn:outgoing>Flow_Drift_To_Phase1</bpmn:outgoing>
+    </bpmn:boundaryEvent>
+
+    <bpmn:exclusiveGateway id="ExclusiveGateway_OpenIncidents"
+                           name="Open Substrate Drift or Safety Incidents == 0?">
+      <bpmn:incoming>Flow_Phase5_To_Gateway</bpmn:incoming>
+      <bpmn:outgoing>Flow_Gateway_To_Dormant</bpmn:outgoing>
+      <bpmn:outgoing>Flow_OpenIncident_To_Phase5</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+
+    <bpmn:intermediateCatchEvent id="IntermediateCatchEvent_DORMANT_EQUILIBRIUM"
+                                 name="DORMANT_EQUILIBRIUM">
+      <bpmn:incoming>Flow_Gateway_To_Dormant</bpmn:incoming>
+      <bpmn:outgoing>Flow_DriftWakeup_To_Phase2</bpmn:outgoing>
+      <bpmn:signalEventDefinition id="SignalDef_SUBSTRATE_DRIFT_ADAPTER_REQUIRED" />
+    </bpmn:intermediateCatchEvent>
+
+    <bpmn:sequenceFlow id="Flow_Start_To_Phase1"
+                       sourceRef="StartEvent_FrictionToRFC"
+                       targetRef="ServiceTask_Phase1_FrictionToRFC" />
+    <bpmn:sequenceFlow id="Flow_Phase1_To_Phase2"
+                       sourceRef="ServiceTask_Phase1_FrictionToRFC"
+                       targetRef="UserTask_Phase2_WorkingGroupCharter" />
+    <bpmn:sequenceFlow id="Flow_Phase2_To_Phase3"
+                       sourceRef="UserTask_Phase2_WorkingGroupCharter"
+                       targetRef="ServiceTask_Phase3_InceptionAndBuild" />
+    <bpmn:sequenceFlow id="Flow_Phase3_To_Phase4"
+                       sourceRef="ServiceTask_Phase3_InceptionAndBuild"
+                       targetRef="ServiceTask_Phase4_SpecRatification" />
+    <bpmn:sequenceFlow id="Flow_Phase4_To_Phase5"
+                       sourceRef="ServiceTask_Phase4_SpecRatification"
+                       targetRef="ServiceTask_Phase5_ServicingAndSubstrateDrift" />
+    <bpmn:sequenceFlow id="Flow_Phase5_To_Gateway"
+                       sourceRef="ServiceTask_Phase5_ServicingAndSubstrateDrift"
+                       targetRef="ExclusiveGateway_OpenIncidents" />
+    <bpmn:sequenceFlow id="Flow_Gateway_To_Dormant"
+                       name="open_incidents == 0"
+                       sourceRef="ExclusiveGateway_OpenIncidents"
+                       targetRef="IntermediateCatchEvent_DORMANT_EQUILIBRIUM" />
+    <bpmn:sequenceFlow id="Flow_OpenIncident_To_Phase5"
+                       name="open_incidents &gt; 0"
+                       sourceRef="ExclusiveGateway_OpenIncidents"
+                       targetRef="ServiceTask_Phase5_ServicingAndSubstrateDrift" />
+    <bpmn:sequenceFlow id="Flow_DriftWakeup_To_Phase2"
+                       name="SUBSTRATE_DRIFT_ADAPTER_REQUIRED"
+                       sourceRef="IntermediateCatchEvent_DORMANT_EQUILIBRIUM"
+                       targetRef="UserTask_Phase2_WorkingGroupCharter" />
+    <bpmn:sequenceFlow id="Flow_Drift_To_Phase1"
+                       name="SUBSTRATE_DRIFT_ADAPTER_REQUIRED"
+                       sourceRef="BoundaryEvent_SUBSTRATE_DRIFT_ADAPTER_REQUIRED"
+                       targetRef="ServiceTask_Phase1_FrictionToRFC" />
+  </bpmn:process>
+</bpmn:definitions>

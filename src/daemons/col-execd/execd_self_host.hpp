@@ -2019,6 +2019,361 @@ private:
     uint64_t rejected_duration_count_{0ULL};
 };
 
+// ============================================================================
+// Sprint 34 (STORY-5.5 / SS-EP12-003 / SS-EP12-002): Upward Policy Validator,
+// Khronos BPMN 2.0 XML Validator & Franchise Delta Safety Gates (Zero-Float)
+// ============================================================================
+
+struct alignas(8) UpwardBundleValidationReport {
+    std::string process_id{};
+    std::string manifest_cid{};
+    std::string error_reason{};
+    uint32_t    node_count{0U};
+    uint32_t    flow_count{0U};
+    bool        valid{false};
+    bool        zero_float_verified{false};
+    bool        fiat_clean{false};
+    [[maybe_unused]] uint8_t pad_0_[5]{0U, 0U, 0U, 0U, 0U};
+};
+static_assert(alignof(UpwardBundleValidationReport) == 8,
+              "UpwardBundleValidationReport must align to 8 bytes.");
+
+struct alignas(8) KhronosBpmnXmlReport {
+    std::string process_id{};
+    std::string error_reason{};
+    uint32_t    phase_count{0U};
+    uint32_t    sequence_flow_count{0U};
+    bool        valid{false};
+    bool        has_dormant_equilibrium{false};
+    bool        has_substrate_drift_wakeup{false};
+    bool        fiat_clean{false};
+    [[maybe_unused]] uint8_t pad_0_[4]{0U, 0U, 0U, 0U};
+};
+static_assert(alignof(KhronosBpmnXmlReport) == 8,
+              "KhronosBpmnXmlReport must align to 8 bytes.");
+
+namespace detail_s34 {
+
+[[nodiscard]] inline bool ContainsForbiddenFiatToken(std::string_view text) noexcept {
+    static constexpr std::array<std::string_view, 7> kForbidden = {
+        "fiat_value",
+        "usd_price",
+        "sales_tax",
+        "zoning_violation",
+        "utility_bill",
+        "monetary_cents",
+        "fiat_escrow"
+    };
+    for (const auto tok : kForbidden) {
+        if (text.find(tok) != std::string_view::npos) {
+            return true;
+        }
+    }
+    return false;
+}
+
+[[nodiscard]] inline size_t SkipWs(std::string_view s, size_t pos) noexcept {
+    while (pos < s.size() && (s[pos] == ' ' || s[pos] == '\t' || s[pos] == '\n' || s[pos] == '\r')) {
+        ++pos;
+    }
+    return pos;
+}
+
+[[nodiscard]] inline bool ExtractJsonStringField(
+    std::string_view json,
+    std::string_view key,
+    std::string&     out_val
+) {
+    std::string needle;
+    needle.reserve(key.size() + 2U);
+    needle.push_back('"');
+    needle.append(key);
+    needle.push_back('"');
+    const size_t kpos = json.find(needle);
+    if (kpos == std::string_view::npos) {
+        return false;
+    }
+    size_t pos = SkipWs(json, kpos + needle.size());
+    if (pos >= json.size() || json[pos] != ':') {
+        return false;
+    }
+    pos = SkipWs(json, pos + 1U);
+    if (pos >= json.size() || json[pos] != '"') {
+        return false;
+    }
+    ++pos;
+    const size_t end = json.find('"', pos);
+    if (end == std::string_view::npos) {
+        return false;
+    }
+    out_val.assign(json.substr(pos, end - pos));
+    return true;
+}
+
+[[nodiscard]] inline bool ExtractJsonBoolField(
+    std::string_view json,
+    std::string_view key,
+    bool&            out_val
+) noexcept {
+    std::string needle;
+    needle.reserve(key.size() + 2U);
+    needle.push_back('"');
+    needle.append(key);
+    needle.push_back('"');
+    const size_t kpos = json.find(needle);
+    if (kpos == std::string_view::npos) {
+        return false;
+    }
+    size_t pos = SkipWs(json, kpos + needle.size());
+    if (pos >= json.size() || json[pos] != ':') {
+        return false;
+    }
+    pos = SkipWs(json, pos + 1U);
+    if (json.substr(pos, 4U) == "true") {
+        out_val = true;
+        return true;
+    }
+    if (json.substr(pos, 5U) == "false") {
+        out_val = false;
+        return true;
+    }
+    return false;
+}
+
+[[nodiscard]] inline bool ExtractBracketBlock(
+    std::string_view  json,
+    std::string_view  key,
+    char              open_ch,
+    char              close_ch,
+    std::string_view& out_block
+) noexcept {
+    std::string needle;
+    needle.reserve(key.size() + 2U);
+    needle.push_back('"');
+    needle.append(key);
+    needle.push_back('"');
+    const size_t kpos = json.find(needle);
+    if (kpos == std::string_view::npos) {
+        return false;
+    }
+    size_t pos = SkipWs(json, kpos + needle.size());
+    if (pos >= json.size() || json[pos] != ':') {
+        return false;
+    }
+    pos = SkipWs(json, pos + 1U);
+    if (pos >= json.size() || json[pos] != open_ch) {
+        return false;
+    }
+    const size_t start = pos;
+    int depth = 0;
+    bool in_str = false;
+    bool esc = false;
+    for (; pos < json.size(); ++pos) {
+        const char ch = json[pos];
+        if (esc) {
+            esc = false;
+            continue;
+        }
+        if (in_str) {
+            if (ch == '\\') {
+                esc = true;
+            } else if (ch == '"') {
+                in_str = false;
+            }
+            continue;
+        }
+        if (ch == '"') {
+            in_str = true;
+        } else if (ch == open_ch) {
+            ++depth;
+        } else if (ch == close_ch) {
+            --depth;
+            if (depth == 0) {
+                out_block = json.substr(start, (pos - start) + 1U);
+                return true;
+            }
+        }
+    }
+    return false;
+}
+
+[[nodiscard]] inline uint32_t CountSubstring(std::string_view haystack, std::string_view needle) noexcept {
+    if (needle.empty()) {
+        return 0U;
+    }
+    uint32_t count = 0U;
+    size_t pos = 0U;
+    while ((pos = haystack.find(needle, pos)) != std::string_view::npos) {
+        ++count;
+        pos += needle.size();
+    }
+    return count;
+}
+
+[[nodiscard]] inline bool HasDecimalFractionInJsonObject(std::string_view obj_block) noexcept {
+    bool in_str = false;
+    bool esc = false;
+    for (size_t i = 0U; i < obj_block.size(); ++i) {
+        const char ch = obj_block[i];
+        if (esc) {
+            esc = false;
+            continue;
+        }
+        if (in_str) {
+            if (ch == '\\') {
+                esc = true;
+            } else if (ch == '"') {
+                in_str = false;
+            }
+            continue;
+        }
+        if (ch == '"') {
+            in_str = true;
+            continue;
+        }
+        if (ch == '.') {
+            return true;
+        }
+    }
+    return false;
+}
+
+} // namespace detail_s34
+
+[[nodiscard]] inline bool ValidateCompiledUpwardBpmnBundle(
+    std::string_view             json_text,
+    UpwardBundleValidationReport& out
+) {
+    out = UpwardBundleValidationReport{};
+    if (detail_s34::ContainsForbiddenFiatToken(json_text)) {
+        out.error_reason = "FORBIDDEN_FIAT_TOKEN";
+        return false;
+    }
+    out.fiat_clean = true;
+
+    std::string bpmn_ver;
+    if (!detail_s34::ExtractJsonStringField(json_text, "bpmn_version", bpmn_ver) || bpmn_ver != "2.0") {
+        out.error_reason = "MISSING_OR_INVALID_BPMN_VERSION";
+        return false;
+    }
+    if (!detail_s34::ExtractJsonStringField(json_text, "process_id", out.process_id) || out.process_id.empty()) {
+        out.error_reason = "MISSING_PROCESS_ID";
+        return false;
+    }
+    if (!detail_s34::ExtractJsonStringField(json_text, "manifest_cid", out.manifest_cid) ||
+        out.manifest_cid.rfind("cid:sha256:", 0U) != 0U ||
+        out.manifest_cid.size() <= 20U) {
+        out.error_reason = "MISSING_OR_INVALID_MANIFEST_CID";
+        return false;
+    }
+
+    bool zero_si = false;
+    if (!detail_s34::ExtractJsonBoolField(json_text, "zero_float_si", zero_si) || !zero_si) {
+        out.error_reason = "MISSING_ZERO_FLOAT_SI_ATTESTATION";
+        return false;
+    }
+
+    std::string_view policy_limits_block;
+    if (detail_s34::ExtractBracketBlock(json_text, "policy_limits", '{', '}', policy_limits_block)) {
+        if (detail_s34::HasDecimalFractionInJsonObject(policy_limits_block)) {
+            out.error_reason = "DECIMAL_FRACTION_IN_POLICY_LIMITS";
+            return false;
+        }
+    }
+    out.zero_float_verified = true;
+
+    std::string_view nodes_block;
+    std::string_view flows_block;
+    if (!detail_s34::ExtractBracketBlock(json_text, "nodes", '[', ']', nodes_block) ||
+        !detail_s34::ExtractBracketBlock(json_text, "sequence_flows", '[', ']', flows_block)) {
+        out.error_reason = "MISSING_NODES_OR_SEQUENCE_FLOWS";
+        return false;
+    }
+    out.node_count = detail_s34::CountSubstring(nodes_block, "\"id\"");
+    out.flow_count = detail_s34::CountSubstring(flows_block, "\"id\"");
+    if (out.node_count == 0U || out.flow_count == 0U) {
+        out.error_reason = "EMPTY_NODES_OR_SEQUENCE_FLOWS";
+        return false;
+    }
+
+    out.valid = true;
+    return true;
+}
+
+[[nodiscard]] inline bool ParseAndValidateKhronosBpmnXml(
+    std::string_view     xml,
+    KhronosBpmnXmlReport& out
+) {
+    out = KhronosBpmnXmlReport{};
+    if (detail_s34::ContainsForbiddenFiatToken(xml)) {
+        out.error_reason = "FORBIDDEN_FIAT_TOKEN";
+        return false;
+    }
+    out.fiat_clean = true;
+
+    if (xml.find("<bpmn:definitions") == std::string_view::npos ||
+        xml.find("</bpmn:definitions>") == std::string_view::npos) {
+        out.error_reason = "MISSING_BPMN_DEFINITIONS";
+        return false;
+    }
+    if (xml.find("<bpmn:process") == std::string_view::npos ||
+        xml.find("id=\"wf_zero_software_lifecycle\"") == std::string_view::npos) {
+        out.error_reason = "MISSING_WF_ZERO_SOFTWARE_LIFECYCLE_PROCESS";
+        return false;
+    }
+    out.process_id = "wf_zero_software_lifecycle";
+
+    static constexpr std::array<std::string_view, 5> kPhases = {
+        "Phase1_FrictionToRFC",
+        "Phase2_WorkingGroupCharter",
+        "Phase3_InceptionAndBuild",
+        "Phase4_SpecRatification",
+        "Phase5_ServicingAndSubstrateDrift"
+    };
+    for (const auto p : kPhases) {
+        if (xml.find(p) != std::string_view::npos) {
+            ++out.phase_count;
+        }
+    }
+    if (out.phase_count != 5U) {
+        out.error_reason = "INCOMPLETE_5_PHASE_KHRONOS_GRAPH";
+        return false;
+    }
+
+    out.has_dormant_equilibrium =
+        (xml.find("DORMANT_EQUILIBRIUM") != std::string_view::npos);
+    if (!out.has_dormant_equilibrium) {
+        out.error_reason = "MISSING_DORMANT_EQUILIBRIUM";
+        return false;
+    }
+
+    out.has_substrate_drift_wakeup =
+        (xml.find("SUBSTRATE_DRIFT_ADAPTER_REQUIRED") != std::string_view::npos);
+    if (!out.has_substrate_drift_wakeup) {
+        out.error_reason = "MISSING_SUBSTRATE_DRIFT_WAKEUP";
+        return false;
+    }
+
+    out.sequence_flow_count = detail_s34::CountSubstring(xml, "<bpmn:sequenceFlow");
+    if (out.sequence_flow_count < 5U) {
+        out.error_reason = "INSUFFICIENT_SEQUENCE_FLOWS";
+        return false;
+    }
+
+    out.valid = true;
+    return true;
+}
+
+[[nodiscard]] constexpr bool ValidateFranchiseDeltaSafetyGates(
+    uint32_t haccp_temp_mk,
+    uint32_t cold_chain_temp_mk,
+    uint8_t  loto_locked
+) noexcept {
+    return (haccp_temp_mk >= 347'150U) &&
+           (cold_chain_temp_mk <= 277'150U) &&
+           (loto_locked == 1U);
+}
+
 } // namespace oasis::daemons::execd
 
 namespace collective::scenario_zero {

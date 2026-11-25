@@ -468,3 +468,180 @@ TEST_CASE("SS-EP10-001: POST /api/l6/v1/readback & OpenSSL <-> ed25519_scalar cr
     REQUIRE_FALSE(Ed25519::Verify(ossl_pub, tampered, ossl_sig_arr));
 #endif
 }
+
+TEST_CASE("SS-EP6-006: RFC 6455 WebSocket /ws/v1 Upgrade Handshake, Frame Codec & Live TLS WSS", "[s34][ss-ep6-006][ws]") {
+    using oasis::gateway::crypto::WebSocketFrame;
+    using oasis::gateway::crypto::WebSocketRfc6455;
+
+    // 1. RFC 6455 Section 1.3 canonical Sec-WebSocket-Accept test vector
+    REQUIRE(WebSocketRfc6455::ComputeAcceptKey("dGhlIHNhbXBsZSBub25jZQ==") ==
+            "s3pPLMBiTxaQ9kYGzzhZRbK+xOo=");
+
+    GatewayServer server("/oasis_s34_ws_unit");
+    const HttpResponse sec_cfg = server.HandleRequest(HttpRequest{"GET", "/api/v1/security/config", "", "HTTP/1.1", {}, ""});
+    REQUIRE(sec_cfg.status_code == 200);
+    REQUIRE(sec_cfg.body.find("\"wss_rfc6455_enabled\": true") != std::string::npos);
+
+    // 2. HTTP method/header validation on /ws/v1
+    {
+        HttpRequest post_ws{};
+        post_ws.method = "POST";
+        post_ws.path = "/ws/v1";
+        REQUIRE(server.HandleRequest(post_ws).status_code == 405);
+
+        HttpRequest missing_key{};
+        missing_key.method = "GET";
+        missing_key.path = "/ws/v1";
+        missing_key.headers["Upgrade"] = "websocket";
+        REQUIRE(server.HandleRequest(missing_key).status_code == 400);
+
+        HttpRequest ok_ws{};
+        ok_ws.method = "GET";
+        ok_ws.path = "/ws/v1";
+        ok_ws.headers["Upgrade"] = "websocket";
+        ok_ws.headers["Connection"] = "Upgrade";
+        ok_ws.headers["Sec-WebSocket-Key"] = "dGhlIHNhbXBsZSBub25jZQ==";
+        const HttpResponse ws_res = server.HandleRequest(ok_ws);
+        REQUIRE(ws_res.status_code == 101);
+        REQUIRE(ws_res.headers.at("Sec-WebSocket-Accept") == "s3pPLMBiTxaQ9kYGzzhZRbK+xOo=");
+        REQUIRE(ws_res.ToString().find("Content-Length") == std::string::npos);
+    }
+
+    // 3. Masked client PING / TEXT encode + decode round-trip
+    {
+        const std::array<uint8_t, 4> mask = {0x37U, 0xFAU, 0x21U, 0x3DU};
+        const std::string encoded = WebSocketRfc6455::EncodeMaskedClientFrame(
+            WebSocketRfc6455::kOpcodePing, "l6-hb", mask);
+        WebSocketFrame decoded{};
+        size_t consumed = 0U;
+        REQUIRE(WebSocketRfc6455::DecodeClientFrame(encoded, decoded, &consumed));
+        REQUIRE(consumed == encoded.size());
+        REQUIRE(decoded.fin);
+        REQUIRE(decoded.masked);
+        REQUIRE(decoded.opcode == WebSocketRfc6455::kOpcodePing);
+        REQUIRE(decoded.payload == "l6-hb");
+    }
+
+#ifndef __EMSCRIPTEN__
+    // 4. Live plain socketpair /ws/v1 upgrade + initial L6 JSON frame + PING/PONG + CLOSE
+    {
+        std::signal(SIGPIPE, SIG_IGN);
+        int sv[2]{-1, -1};
+        REQUIRE(::socketpair(AF_UNIX, SOCK_STREAM, 0, sv) == 0);
+        std::thread srv_thread([&]() {
+            server.ServeOnePlainClientFdForTest(sv[1]);
+            ::close(sv[1]);
+        });
+
+        const std::string req =
+            "GET /ws/v1 HTTP/1.1\r\n"
+            "Host: localhost:8443\r\n"
+            "Upgrade: websocket\r\n"
+            "Connection: Upgrade\r\n"
+            "Sec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==\r\n"
+            "Sec-WebSocket-Version: 13\r\n\r\n";
+        REQUIRE(::send(sv[0], req.data(), req.size(), 0) == static_cast<ssize_t>(req.size()));
+
+        const std::array<uint8_t, 4> mask = {0x11U, 0x22U, 0x33U, 0x44U};
+        const std::string ping_f = WebSocketRfc6455::EncodeMaskedClientFrame(
+            WebSocketRfc6455::kOpcodePing, "ping-ws", mask);
+        const std::string close_f = WebSocketRfc6455::EncodeMaskedClientFrame(
+            WebSocketRfc6455::kOpcodeClose, "", mask);
+        const std::string combined_cli = ping_f + close_f;
+        REQUIRE(::send(sv[0], combined_cli.data(), combined_cli.size(), 0) ==
+                static_cast<ssize_t>(combined_cli.size()));
+
+        std::string raw;
+        std::array<char, 4096> buf{};
+        for (;;) {
+            const ssize_t n = ::recv(sv[0], buf.data(), buf.size(), 0);
+            if (n <= 0) {
+                break;
+            }
+            raw.append(buf.data(), static_cast<size_t>(n));
+        }
+        ::close(sv[0]);
+        srv_thread.join();
+
+        const size_t hdr_end = raw.find("\r\n\r\n");
+        REQUIRE(hdr_end != std::string::npos);
+        const std::string http_hdr = raw.substr(0U, hdr_end + 4U);
+        REQUIRE(http_hdr.find("HTTP/1.1 101 Switching Protocols") != std::string::npos);
+        REQUIRE(http_hdr.find("Sec-WebSocket-Accept: s3pPLMBiTxaQ9kYGzzhZRbK+xOo=") != std::string::npos);
+
+        std::string_view frames_view(raw.data() + hdr_end + 4U, raw.size() - (hdr_end + 4U));
+        WebSocketFrame f1{}, f2{};
+        size_t c1 = 0U, c2 = 0U;
+        REQUIRE(WebSocketRfc6455::DecodeClientFrame(frames_view, f1, &c1));
+        REQUIRE(f1.opcode == WebSocketRfc6455::kOpcodeText);
+        REQUIRE(f1.payload.find("\"scenario-zero\"") != std::string::npos);
+        frames_view.remove_prefix(c1);
+        REQUIRE(WebSocketRfc6455::DecodeClientFrame(frames_view, f2, &c2));
+        REQUIRE(f2.opcode == WebSocketRfc6455::kOpcodePong);
+        REQUIRE(f2.payload == "ping-ws");
+    }
+
+#ifdef OASIS_HAS_OPENSSL
+    // 5. Live TLS 1.3 WSS /ws/v1 session over socketpair
+    {
+        REQUIRE(server.ConfigureTlsServer());
+        std::signal(SIGPIPE, SIG_IGN);
+        int sv[2]{-1, -1};
+        REQUIRE(::socketpair(AF_UNIX, SOCK_STREAM, 0, sv) == 0);
+        bool srv_ok = false;
+        std::thread srv_thread([&]() {
+            srv_ok = server.ServeOneTlsClientFdForTest(sv[1]);
+            ::close(sv[1]);
+        });
+
+        SSL_CTX* cli_ctx = ::SSL_CTX_new(::TLS_client_method());
+        REQUIRE(cli_ctx != nullptr);
+        REQUIRE(::SSL_CTX_set_min_proto_version(cli_ctx, TLS1_3_VERSION) == 1);
+        SSL* cli_ssl = ::SSL_new(cli_ctx);
+        REQUIRE(cli_ssl != nullptr);
+        ::SSL_set_fd(cli_ssl, sv[0]);
+        REQUIRE(::SSL_connect(cli_ssl) == 1);
+
+        const std::array<uint8_t, 4> mask = {0xAAU, 0xBBU, 0xCCU, 0xDDU};
+        const std::string req =
+            "GET /ws/v1 HTTP/1.1\r\n"
+            "Host: localhost:8443\r\n"
+            "Upgrade: websocket\r\n"
+            "Connection: Upgrade\r\n"
+            "Sec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==\r\n\r\n" +
+            WebSocketRfc6455::EncodeMaskedClientFrame(WebSocketRfc6455::kOpcodeText, "hello-wss", mask) +
+            WebSocketRfc6455::EncodeMaskedClientFrame(WebSocketRfc6455::kOpcodeClose, "", mask);
+        REQUIRE(::SSL_write(cli_ssl, req.data(), static_cast<int>(req.size())) == static_cast<int>(req.size()));
+
+        std::string raw;
+        std::array<char, 4096> buf{};
+        for (;;) {
+            const int n = ::SSL_read(cli_ssl, buf.data(), static_cast<int>(buf.size()));
+            if (n <= 0) {
+                break;
+            }
+            raw.append(buf.data(), static_cast<size_t>(n));
+        }
+        ::SSL_shutdown(cli_ssl);
+        ::SSL_free(cli_ssl);
+        ::SSL_CTX_free(cli_ctx);
+        ::close(sv[0]);
+        srv_thread.join();
+
+        REQUIRE(srv_ok);
+        const size_t hdr_end = raw.find("\r\n\r\n");
+        REQUIRE(hdr_end != std::string::npos);
+        REQUIRE(raw.substr(0U, hdr_end + 4U).find("HTTP/1.1 101 Switching Protocols") != std::string::npos);
+        std::string_view frames_view(raw.data() + hdr_end + 4U, raw.size() - (hdr_end + 4U));
+        WebSocketFrame f1{}, f2{};
+        size_t c1 = 0U, c2 = 0U;
+        REQUIRE(WebSocketRfc6455::DecodeClientFrame(frames_view, f1, &c1));
+        REQUIRE(f1.opcode == WebSocketRfc6455::kOpcodeText);
+        frames_view.remove_prefix(c1);
+        REQUIRE(WebSocketRfc6455::DecodeClientFrame(frames_view, f2, &c2));
+        REQUIRE(f2.opcode == WebSocketRfc6455::kOpcodeText);
+        REQUIRE(f2.payload.find("\"ws\":\"v1\"") != std::string::npos);
+    }
+#endif
+#endif
+}

@@ -323,6 +323,116 @@ public:
         return true;
     }
 
+    /**
+     * @brief Stage 3 (Cryptographic): Execute real pure-integer 2-round FROST (t=2,n=3) threshold
+     *        signing ceremony & Ed25519::Verify() for R3 -> R1 steward vouching (STORY-11.3 / SS-EP5-007).
+     */
+    [[nodiscard]] bool ExecuteCryptographicFrostStewardVouchCeremony(
+        uint64_t                                                         migrant_did_hash,
+        uint16_t                                                         days_in_r3,
+        const std::vector<std::string>&                                  r1_steward_signer_dids,
+        const std::array<uint8_t, 32>&                                   group_pubkey,
+        const std::vector<oasis::stack::crypto::FrostParticipantSecret>& signing_quorum,
+        const std::vector<oasis::stack::crypto::FrostParticipantSecret>& all_participants,
+        uint64_t                                                         session_nonce,
+        uint64_t                                                         timestamp_hlc,
+        std::array<uint8_t, 64>&                                         out_ed25519_sig,
+        oasis::uhai::UhaiTrustPromotionChannel*                          out_channel = nullptr
+    ) {
+        out_ed25519_sig.fill(0U);
+        auto it = migrants_.find(migrant_did_hash);
+        if (it == migrants_.end()) {
+            return false;
+        }
+        const MigrantAssimilationState& state = it->second;
+        if (state.current_ring != static_cast<uint8_t>(oasis::uhai::TrustRingTier::RING_R3_PROBATIONARY_RESIDENT)) {
+            return false;
+        }
+        if (state.regression_frozen || state.unresolved_mediations > 0U || days_in_r3 < REQUIRED_R3_DAYS_FOR_R1) {
+            return false;
+        }
+
+        std::vector<std::string> unique_signers;
+        for (const auto& signer_did : r1_steward_signer_dids) {
+            if (signer_did.empty() || signer_did == state.migrant_pairwise_did) {
+                continue;
+            }
+            if (std::find(unique_signers.begin(), unique_signers.end(), signer_did) == unique_signers.end()) {
+                unique_signers.push_back(signer_did);
+            }
+        }
+        if (unique_signers.size() < REQUIRED_FROST_QUORUM_SIGNERS ||
+            signing_quorum.size() < REQUIRED_FROST_QUORUM_SIGNERS) {
+            return false;
+        }
+
+        // Reject duplicate participant indices inside signing_quorum
+        std::vector<uint32_t> seen_ids;
+        seen_ids.reserve(signing_quorum.size());
+        for (const auto& part : signing_quorum) {
+            if (part.identifier == 0U ||
+                std::find(seen_ids.begin(), seen_ids.end(), part.identifier) != seen_ids.end()) {
+                return false;
+            }
+            seen_ids.push_back(part.identifier);
+        }
+
+        const std::string vouch_msg =
+            "COL-FROST-VOUCH-R3-TO-R1|migrant=" + state.migrant_pairwise_did +
+            "|hash=" + std::to_string(migrant_did_hash) +
+            "|days_r3=" + std::to_string(days_in_r3) +
+            "|hlc=" + std::to_string(timestamp_hlc);
+
+        std::vector<oasis::stack::crypto::FrostRound1NonceState> nonces(signing_quorum.size());
+        std::vector<oasis::stack::crypto::FrostRound1Commitment> commits(signing_quorum.size());
+        for (size_t i = 0U; i < signing_quorum.size(); ++i) {
+            if (!oasis::stack::crypto::FrostThreshold::Round1Commit(
+                    signing_quorum[i], session_nonce, nonces[i], commits[i])) {
+                return false;
+            }
+        }
+        std::vector<oasis::stack::crypto::FrostRound2Share> r2_shares(signing_quorum.size());
+        for (size_t i = 0U; i < signing_quorum.size(); ++i) {
+            if (!oasis::stack::crypto::FrostThreshold::Round2SignShare(
+                    signing_quorum[i], nonces[i], group_pubkey, vouch_msg, commits, r2_shares[i])) {
+                return false;
+            }
+        }
+        if (!oasis::stack::crypto::FrostThreshold::AggregateSignature(
+                static_cast<uint32_t>(REQUIRED_FROST_QUORUM_SIGNERS),
+                group_pubkey,
+                vouch_msg,
+                commits,
+                r2_shares,
+                all_participants,
+                out_ed25519_sig)) {
+            out_ed25519_sig.fill(0U);
+            return false;
+        }
+        if (!oasis::stack::crypto::Ed25519::Verify(group_pubkey, vouch_msg, out_ed25519_sig)) {
+            out_ed25519_sig.fill(0U);
+            return false;
+        }
+
+        if (!ExecuteFrostStewardVouchCeremony(
+                migrant_did_hash, days_in_r3, unique_signers, timestamp_hlc, out_channel)) {
+            out_ed25519_sig.fill(0U);
+            return false;
+        }
+        verified_frost_vouch_sigs_[migrant_did_hash] = out_ed25519_sig;
+        return true;
+    }
+
+    [[nodiscard]] std::optional<std::array<uint8_t, 64>> GetVerifiedFrostVouchSignature(
+        uint64_t migrant_did_hash
+    ) const {
+        auto it = verified_frost_vouch_sigs_.find(migrant_did_hash);
+        if (it == verified_frost_vouch_sigs_.end()) {
+            return std::nullopt;
+        }
+        return it->second;
+    }
+
     [[nodiscard]] std::optional<MigrantAssimilationState> GetMigrantState(uint64_t migrant_did_hash) const {
         auto it = migrants_.find(migrant_did_hash);
         if (it == migrants_.end()) {
@@ -342,6 +452,7 @@ public:
 private:
     std::map<uint64_t, MigrantAssimilationState> migrants_{};
     std::vector<oasis::uhai::TrustRingPromotionEvent> emitted_promotions_{};
+    std::map<uint64_t, std::array<uint8_t, 64>> verified_frost_vouch_sigs_{};
 };
 
 // ============================================================================

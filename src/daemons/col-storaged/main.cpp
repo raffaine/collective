@@ -35,13 +35,14 @@ void SignalHandler(int signum) {
 void PrintHelp(const char* prog_name) {
     std::cout << "Usage: " << prog_name << " [options]\n"
               << "Options:\n"
-              << "  --once                Execute a single Layer 3 ledger verification cycle and exit\n"
-              << "  --max-ticks <N>       Exit cleanly after executing N deterministic ticks\n"
-              << "  --ticks <N>           Alias for --max-ticks\n"
-              << "  --frequency <Hz>      Tick frequency in Hz (default: 10)\n"
-              << "  --uds-in <path>       Optional adjacent UDS server socket (e.g. l2_l3.sock)\n"
-              << "  --uds-out <path>      Optional adjacent UDS client socket (e.g. l3_l4.sock)\n"
-              << "  --help, -h            Display this help message\n";
+              << "  --once                        Execute a single Layer 3 ledger verification cycle and exit\n"
+              << "  --max-ticks <N>               Exit cleanly after executing N deterministic ticks\n"
+              << "  --ticks <N>                   Alias for --max-ticks\n"
+              << "  --frequency <Hz>              Tick frequency in Hz (default: 10)\n"
+              << "  --uds-in <path>               Optional adjacent UDS server socket (e.g. l2_l3.sock)\n"
+              << "  --uds-out <path>              Optional adjacent UDS client socket (e.g. l3_l4.sock)\n"
+              << "  --emit-potw-migrant-hash <N>  Emit L3->L4 PoTW attestation frame to --uds-out\n"
+              << "  --help, -h                    Display this help message\n";
 }
 } // namespace
 
@@ -50,6 +51,7 @@ int main(int argc, char* argv[]) {
     int frequency_hz = 10;
     std::string uds_in_path{};
     std::string uds_out_path{};
+    uint64_t emit_potw_migrant_hash = 0ULL;
 
     for (int i = 1; i < argc; ++i) {
         std::string arg = argv[i];
@@ -69,6 +71,8 @@ int main(int argc, char* argv[]) {
             uds_in_path = argv[++i];
         } else if (arg == "--uds-out" && i + 1 < argc) {
             uds_out_path = argv[++i];
+        } else if (arg == "--emit-potw-migrant-hash" && i + 1 < argc) {
+            emit_potw_migrant_hash = std::strtoull(argv[++i], nullptr, 0);
         }
     }
 
@@ -117,6 +121,7 @@ int main(int argc, char* argv[]) {
     tick_ts.tv_nsec = static_cast<long>(tick_ns_total % 1'000'000'000ULL);
     uint64_t tick = 0;
     bool has_pending_relay = false;
+    bool potw_emitted = false;
     std::string pending_relay_frame{};
 
     while (g_running.load(std::memory_order_acquire)) {
@@ -125,6 +130,31 @@ int main(int argc, char* argv[]) {
 
         if (uds_in_server.IsListening()) {
             (void)uds_in_server.StepAcceptAndProcessOnce(0, [&](std::string_view frame) {
+                if (frame.rfind(oasis::stack::ipc::kMigrationWaveFramePrefix, 0U) == 0U) {
+                    uint8_t src_l = 0U;
+                    uint8_t dst_l = 0U;
+                    oasis::uhai::MigrationWaveArrivalEvent wave_ev{};
+                    if (oasis::stack::ipc::DecodeMigrationWaveUdsFrame(frame, src_l, dst_l, wave_ev) &&
+                        src_l == 4U && dst_l == 3U) {
+                        oasis::daemons::storaged::StateDeltaOp wop{};
+                        wop.hlc_timestamp = engine.CrdtLedger().Clock().NextTimestamp();
+                        wop.entity_id = 100U + wave_ev.wave_id;
+                        wop.property_id = static_cast<uint16_t>(
+                            oasis::daemons::storaged::StateDeltaPropertyId::BOUNTY_FULFILLED);
+                        wop.op_type = static_cast<uint8_t>(
+                            oasis::daemons::storaged::CrdtOpType::REGISTER_SET);
+                        wop.value_payload = static_cast<uint64_t>(wave_ev.initial_trust_ring);
+                        (void)engine.ApplyStateDelta(wop);
+                        const std::string digest_hex = engine.CrdtLedger().ComputeConvergenceDigestHex();
+                        if (oasis::stack::ipc::EncodeMigrationWaveUdsFrame(3U, 2U, wave_ev, pending_relay_frame)) {
+                            has_pending_relay = true;
+                        }
+                        std::cout << "[col-storaged] CRDT_MIGWAVE_COMMITTED wave_id=" << wave_ev.wave_id
+                                  << " digest=" << digest_hex << std::endl;
+                        return std::string("ACK|COL-STORAGED|MIGWAVE");
+                    }
+                    return std::string("ERR|COL-STORAGED|INVALID_MIGWAVE");
+                }
                 oasis::daemons::storaged::StateDeltaOp op{};
                 op.hlc_timestamp = engine.CrdtLedger().Clock().NextTimestamp();
                 op.entity_id = 1U;
@@ -142,9 +172,23 @@ int main(int argc, char* argv[]) {
                 has_pending_relay = true;
                 std::cout << "[col-storaged] UDS RX " << uds_in_path
                           << " | CRDT_DIGEST=" << digest_hex
-                          << " | AcceptedOps=" << engine.CrdtLedger().AcceptedOpsCount() << "\n";
+                          << " | AcceptedOps=" << engine.CrdtLedger().AcceptedOpsCount() << std::endl;
                 return std::string("ACK|COL-STORAGED|CRDT_DIGEST=") + digest_hex;
             });
+        }
+
+        if (emit_potw_migrant_hash != 0ULL && !potw_emitted && !uds_out_path.empty()) {
+            std::string potw_frame;
+            if (oasis::stack::ipc::EncodePotwAttestationUdsFrame(
+                    3U, 4U, emit_potw_migrant_hash, 7U, 36'000'000'000'000LL, 5200ULL, potw_frame)) {
+                std::string reply;
+                if (oasis::stack::ipc::UdsClientSocket::SendAndReceive(
+                        uds_out_path, potw_frame, reply, 250)) {
+                    potw_emitted = true;
+                    std::cout << "[col-storaged] POTW_ATTEST_TX_L3_TO_L4 did_hash="
+                              << emit_potw_migrant_hash << " -> " << reply << std::endl;
+                }
+            }
         }
 
         if (has_pending_relay && !uds_out_path.empty()) {
@@ -152,7 +196,7 @@ int main(int argc, char* argv[]) {
             if (oasis::stack::ipc::UdsClientSocket::SendAndReceive(
                     uds_out_path, pending_relay_frame, reply, 250)) {
                 has_pending_relay = false;
-                std::cout << "[col-storaged] UDS TX " << uds_out_path << " -> " << reply << "\n";
+                std::cout << "[col-storaged] UDS TX " << uds_out_path << " -> " << reply << std::endl;
             }
         }
 

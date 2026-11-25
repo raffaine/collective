@@ -318,6 +318,26 @@ class TestAntiBleedContainment(unittest.TestCase):
         self.assertIn("sizeof(SignedActuatorCommandEnvelope) == 96", self.execd_text)
         self.assertIn("sizeof(SignedActuatorSlot) == 128", self.execd_text)
 
+    def test_s34_polish_clean_slate_anti_bleed(self):
+        """S34: DTN mmap spool zero-float/OpenSSL, BPMN XML fiat-free, and TraceRecorder 48B layout."""
+        spool_path = ROOT / "src/daemons/col-meshd/dtn_mmap_spool.hpp"
+        bpmn_path = ROOT / "core/4_orchestrator/workflows/wave_a_zero_software.bpmn"
+        trace_path = ROOT / "core/1_simulation/src/core/simulation_trace_recorder.hpp"
+
+        spool_code = strip_cpp_comments(spool_path.read_text(encoding="utf-8"))
+        self.assertIsNone(re.search(r"\b(float|double)\b", spool_code), "IEEE-754 float/double in dtn_mmap_spool.hpp")
+        self.assertIsNone(re.search(r"\bunordered_map\b", spool_code), "unordered_map in dtn_mmap_spool.hpp")
+        self.assertIsNone(re.search(r"\bopenssl/", spool_code), "OpenSSL import in dtn_mmap_spool.hpp")
+
+        bpmn_text = bpmn_path.read_text(encoding="utf-8")
+        self.assertIn("wf_zero_software_lifecycle", bpmn_text)
+        self.assertIn("DORMANT_EQUILIBRIUM", bpmn_text)
+        for tok in FORBIDDEN_FIAT_TOKENS:
+            self.assertNotIn(tok, bpmn_text, f"Forbidden fiat token '{tok}' in wave_a_zero_software.bpmn")
+
+        trace_text = trace_path.read_text(encoding="utf-8")
+        self.assertIn("sizeof(FailureTraceEvent) == 48", trace_text)
+
 
 if __name__ == "__main__":
     unittest.main()

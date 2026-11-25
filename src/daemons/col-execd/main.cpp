@@ -2,6 +2,8 @@
 #include <csignal>
 #include <atomic>
 #include <chrono>
+#include <fstream>
+#include <sstream>
 #include <thread>
 #include <string>
 #include <cstring>
@@ -28,6 +30,8 @@ int main(int argc, char* argv[]) {
     std::string shm_name = oasis::uhai::DEFAULT_SHM_NAME;
     std::string uds_in_path{};
     std::string uds_out_path{};
+    std::string validate_policy_path{};
+    std::string validate_bpmn_xml_path{};
     uint64_t max_ticks = 0;
     int frequency_hz = 10;
 
@@ -39,6 +43,10 @@ int main(int argc, char* argv[]) {
             uds_in_path = argv[++i];
         } else if (arg == "--uds-out" && i + 1 < argc) {
             uds_out_path = argv[++i];
+        } else if (arg == "--validate-policy" && i + 1 < argc) {
+            validate_policy_path = argv[++i];
+        } else if (arg == "--validate-bpmn-xml" && i + 1 < argc) {
+            validate_bpmn_xml_path = argv[++i];
         } else if ((arg == "--ticks" || arg == "--max-ticks") && i + 1 < argc) {
             max_ticks = std::stoull(argv[++i]);
         } else if (arg == "--frequency" && i + 1 < argc) {
@@ -46,16 +54,58 @@ int main(int argc, char* argv[]) {
             if (frequency_hz <= 0 || frequency_hz > 1000) frequency_hz = 10;
         } else if (arg == "--help" || arg == "-h") {
             std::cout << "Usage: col-execd [options]\n"
-                      << "  --shm-name <name>    Shared memory object name (default: "
+                      << "  --shm-name <name>           Shared memory object name (default: "
                       << oasis::uhai::DEFAULT_SHM_NAME << ")\n"
-                      << "  --uds-in <path>      Optional adjacent UDS server path (e.g. l3_l4.sock)\n"
-                      << "  --uds-out <path>     Optional adjacent UDS client path (e.g. l4_l5.sock)\n"
-                      << "  --max-ticks <N>      Exit cleanly after executing N deterministic ticks\n"
-                      << "  --ticks <N>          Alias for --max-ticks\n"
-                      << "  --frequency <Hz>     Tick frequency in Hz (default: 10)\n"
-                      << "  --help               Display this help message\n";
+                      << "  --uds-in <path>             Optional adjacent UDS server path (e.g. l3_l4.sock)\n"
+                      << "  --uds-out <path>            Optional adjacent UDS client path (e.g. l4_l5.sock)\n"
+                      << "  --validate-policy <path>    Validate compiled STORY-5.5 BPMN JSON bundle and exit\n"
+                      << "  --validate-bpmn-xml <path>  Validate Khronos BPMN 2.0 XML definition and exit\n"
+                      << "  --max-ticks <N>             Exit cleanly after executing N deterministic ticks\n"
+                      << "  --ticks <N>                 Alias for --max-ticks\n"
+                      << "  --frequency <Hz>            Tick frequency in Hz (default: 10)\n"
+                      << "  --help                      Display this help message\n";
             return 0;
         }
+    }
+
+    if (!validate_policy_path.empty()) {
+        std::ifstream ifs(validate_policy_path, std::ios::binary);
+        if (!ifs.is_open()) {
+            std::cerr << "POLICY_INVALID|error=FILE_OPEN_FAILED|path=" << validate_policy_path << "\n";
+            return 2;
+        }
+        std::ostringstream ss;
+        ss << ifs.rdbuf();
+        oasis::daemons::execd::UpwardBundleValidationReport rep{};
+        if (!oasis::daemons::execd::ValidateCompiledUpwardBpmnBundle(ss.str(), rep)) {
+            std::cerr << "POLICY_INVALID|error=" << rep.error_reason << "\n";
+            return 2;
+        }
+        std::cout << "POLICY_VALID|process_id=" << rep.process_id
+                  << "|manifest_cid=" << rep.manifest_cid
+                  << "|nodes=" << rep.node_count
+                  << "|flows=" << rep.flow_count << "\n";
+        return 0;
+    }
+
+    if (!validate_bpmn_xml_path.empty()) {
+        std::ifstream ifs(validate_bpmn_xml_path, std::ios::binary);
+        if (!ifs.is_open()) {
+            std::cerr << "BPMN_XML_INVALID|error=FILE_OPEN_FAILED|path=" << validate_bpmn_xml_path << "\n";
+            return 2;
+        }
+        std::ostringstream ss;
+        ss << ifs.rdbuf();
+        oasis::daemons::execd::KhronosBpmnXmlReport rep{};
+        if (!oasis::daemons::execd::ParseAndValidateKhronosBpmnXml(ss.str(), rep)) {
+            std::cerr << "BPMN_XML_INVALID|error=" << rep.error_reason << "\n";
+            return 2;
+        }
+        std::cout << "BPMN_XML_VALID|process_id=" << rep.process_id
+                  << "|phases=" << rep.phase_count
+                  << "|dormant=" << (rep.has_dormant_equilibrium ? 1 : 0)
+                  << "|flows=" << rep.sequence_flow_count << "\n";
+        return 0;
     }
 
     if (!uds_in_path.empty() && !oasis::stack::ipc::IsAllowedAdjacentSocketPath(uds_in_path)) {
@@ -187,6 +237,64 @@ int main(int argc, char* argv[]) {
 
         if (uds_in_server.IsListening()) {
             (void)uds_in_server.StepAcceptAndProcessOnce(0, [&](std::string_view frame) {
+                if (frame.rfind(oasis::stack::ipc::kMigrationWaveFramePrefix, 0U) == 0U) {
+                    uint8_t src_l = 0U;
+                    uint8_t dst_l = 0U;
+                    oasis::uhai::MigrationWaveArrivalEvent wave_ev{};
+                    if (oasis::stack::ipc::DecodeMigrationWaveUdsFrame(frame, src_l, dst_l, wave_ev) &&
+                        src_l == 5U && dst_l == 4U) {
+                        if (oasis::stack::ipc::EncodeMigrationWaveUdsFrame(4U, 3U, wave_ev, pending_relay_frame)) {
+                            has_pending_relay = true;
+                        }
+                        spdlog::info("[col-execd] MIGWAVE_FORWARDED_L4_TO_L3 wave_id={} cohort={}",
+                                     wave_ev.wave_id, wave_ev.cohort_size);
+                        return std::string("ACK|COL-EXECD|MIGWAVE");
+                    }
+                    return std::string("ERR|COL-EXECD|INVALID_MIGWAVE");
+                }
+                if (frame.rfind(oasis::stack::ipc::kPotwAttestationFramePrefix, 0U) == 0U) {
+                    uint8_t src_l = 0U;
+                    uint8_t dst_l = 0U;
+                    uint64_t did_hash = 0ULL;
+                    uint16_t days = 0U;
+                    int64_t sweat_uj = 0LL;
+                    uint64_t hlc = 0ULL;
+                    if (oasis::stack::ipc::DecodePotwAttestationUdsFrame(
+                            frame, src_l, dst_l, did_hash, days, sweat_uj, hlc) &&
+                        src_l == 3U && dst_l == 4U) {
+                        if (oasis::stack::ipc::EncodePotwAttestationUdsFrame(
+                                4U, 5U, did_hash, days, sweat_uj, hlc, pending_relay_frame)) {
+                            has_pending_relay = true;
+                        }
+                        spdlog::info("[col-execd] POTW_ATTEST_FORWARDED_L4_TO_L5 did_hash={}", did_hash);
+                        return std::string("ACK|COL-EXECD|POTW");
+                    }
+                    return std::string("ERR|COL-EXECD|INVALID_POTW");
+                }
+                if (frame.rfind(oasis::stack::ipc::kFranchiseDeltaFramePrefix, 0U) == 0U) {
+                    uint8_t src_l = 0U;
+                    uint8_t dst_l = 0U;
+                    uint64_t parent_h = 0ULL;
+                    uint64_t fork_h = 0ULL;
+                    uint32_t haccp_mk = 0U;
+                    uint32_t cold_mk = 0U;
+                    uint8_t loto = 0U;
+                    if (oasis::stack::ipc::DecodeFranchiseDeltaUdsFrame(
+                            frame, src_l, dst_l, parent_h, fork_h, haccp_mk, cold_mk, loto) &&
+                        src_l == 5U && dst_l == 4U) {
+                        const bool safe = oasis::daemons::execd::ValidateFranchiseDeltaSafetyGates(
+                            haccp_mk, cold_mk, loto);
+                        if (safe) {
+                            spdlog::info("[col-execd] FRANCHISE_DELTA_VERIFIED_L4 fork_cid={} haccp_mk={} cold_mk={}",
+                                         fork_h, haccp_mk, cold_mk);
+                            return std::string("ACK|COL-EXECD|FRANCHISE_DELTA_VERIFIED");
+                        }
+                        spdlog::warn("[col-execd] FRANCHISE_DELTA_REJECTED_L4 fork_cid={} haccp_mk={} cold_mk={}",
+                                     fork_h, haccp_mk, cold_mk);
+                        return std::string("ERR|SAFETY_GATE_VIOLATION");
+                    }
+                    return std::string("ERR|COL-EXECD|INVALID_FRANCHISE_DELTA");
+                }
                 pending_relay_frame = "UDS_HOP|L4_EXECD->L5_KMSD|" + std::string(frame);
                 has_pending_relay = true;
                 spdlog::info("[col-execd] UDS RX {}: {}", uds_in_path, frame);

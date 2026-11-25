@@ -36,6 +36,8 @@ int main(int argc, char* argv[]) {
     std::string uds_socket_path{};
     std::string uds_in_path{};
     std::string uds_out_path{};
+    std::string poll_l7_wave_path{};
+    bool emit_franchise_delta = false;
     uint64_t max_ticks = 0;
     int frequency_hz = 10;
 
@@ -49,6 +51,10 @@ int main(int argc, char* argv[]) {
             uds_in_path = argv[++i];
         } else if (arg == "--uds-out" && i + 1 < argc) {
             uds_out_path = argv[++i];
+        } else if (arg == "--poll-l7-wave" && i + 1 < argc) {
+            poll_l7_wave_path = argv[++i];
+        } else if (arg == "--emit-franchise-delta") {
+            emit_franchise_delta = true;
         } else if ((arg == "--ticks" || arg == "--max-ticks") && i + 1 < argc) {
             max_ticks = std::stoull(argv[++i]);
         } else if (arg == "--frequency" && i + 1 < argc) {
@@ -56,15 +62,17 @@ int main(int argc, char* argv[]) {
             if (frequency_hz <= 0 || frequency_hz > 1000) frequency_hz = 10;
         } else if (arg == "--help" || arg == "-h") {
             std::cout << "Usage: col-commonsd [options]\n"
-                      << "  --shm-name <name>    Shared memory object name (default: "
+                      << "  --shm-name <name>           Shared memory object name (default: "
                       << oasis::uhai::DEFAULT_SHM_NAME << ")\n"
-                      << "  --uds-socket <path>  Optional AF_UNIX gateway bridge socket path (e.g. gw_l6.sock)\n"
-                      << "  --uds-in <path>      Optional adjacent UDS server path (e.g. l5_l6.sock)\n"
-                      << "  --uds-out <path>     Optional adjacent UDS client path (e.g. l6_l7.sock)\n"
-                      << "  --max-ticks <N>      Exit cleanly after executing N deterministic Agora ticks\n"
-                      << "  --ticks <N>          Alias for --max-ticks\n"
-                      << "  --frequency <Hz>     Tick frequency in Hz (default: 10)\n"
-                      << "  --help               Display this help message\n";
+                      << "  --uds-socket <path>         Optional AF_UNIX gateway bridge socket path (e.g. gw_l6.sock)\n"
+                      << "  --uds-in <path>             Optional adjacent UDS server path (e.g. l5_l6.sock)\n"
+                      << "  --uds-out <path>            Optional adjacent UDS client path (e.g. l6_l7.sock)\n"
+                      << "  --poll-l7-wave <path>       Pull MigrationWave from L7 l6_l7.sock and forward inward to L5\n"
+                      << "  --emit-franchise-delta      Emit L6->L5 FRANCHISE_DELTA UDS frame to --uds-out\n"
+                      << "  --max-ticks <N>             Exit cleanly after executing N deterministic Agora ticks\n"
+                      << "  --ticks <N>                 Alias for --max-ticks\n"
+                      << "  --frequency <Hz>            Tick frequency in Hz (default: 10)\n"
+                      << "  --help                      Display this help message\n";
             return 0;
         }
     }
@@ -75,6 +83,10 @@ int main(int argc, char* argv[]) {
     }
     if (!uds_out_path.empty() && !oasis::stack::ipc::IsAllowedAdjacentSocketPath(uds_out_path)) {
         spdlog::error("[col-commonsd] Rejected non-adjacent --uds-out socket path: {}", uds_out_path);
+        return 1;
+    }
+    if (!poll_l7_wave_path.empty() && !oasis::stack::ipc::IsAllowedAdjacentSocketPath(poll_l7_wave_path)) {
+        spdlog::error("[col-commonsd] Rejected non-adjacent --poll-l7-wave socket path: {}", poll_l7_wave_path);
         return 1;
     }
 
@@ -215,6 +227,8 @@ int main(int argc, char* argv[]) {
     uint64_t total_telemetry_drained = 0;
     uint64_t total_orders_matched = 0;
     bool has_pending_relay = false;
+    bool l7_wave_polled = false;
+    bool franchise_delta_sent = false;
     std::string pending_relay_frame{};
 
     // Simulate initial Bioregional Agora order book for autonomous exergy balancing
@@ -255,6 +269,47 @@ int main(int argc, char* argv[]) {
                     uds_out_path, pending_relay_frame, reply, 250)) {
                 has_pending_relay = false;
                 spdlog::info("[col-commonsd] UDS TX {} -> {}", uds_out_path, reply);
+            }
+        }
+
+        if (!poll_l7_wave_path.empty() && !l7_wave_polled) {
+            std::string l7_reply;
+            if (oasis::stack::ipc::UdsClientSocket::SendAndReceive(
+                    poll_l7_wave_path, oasis::stack::ipc::kPollMigrationWaveCmd, l7_reply, 250)) {
+                uint8_t src_l = 0U;
+                uint8_t dst_l = 0U;
+                oasis::uhai::MigrationWaveArrivalEvent wave_ev{};
+                if (oasis::stack::ipc::DecodeMigrationWaveUdsFrame(l7_reply, src_l, dst_l, wave_ev) &&
+                    src_l == 7U && dst_l == 6U) {
+                    wave_ev.initial_trust_ring = 6U;
+                    std::string l6_to_l5_frame;
+                    if (oasis::stack::ipc::EncodeMigrationWaveUdsFrame(6U, 5U, wave_ev, l6_to_l5_frame)) {
+                        if (!uds_out_path.empty()) {
+                            std::string l5_reply;
+                            if (oasis::stack::ipc::UdsClientSocket::SendAndReceive(
+                                    uds_out_path, l6_to_l5_frame, l5_reply, 250)) {
+                                l7_wave_polled = true;
+                                spdlog::info("[col-commonsd] MIGWAVE_FORWARDED_L6_TO_L5 wave_id={} cohort={} -> {}",
+                                             wave_ev.wave_id, wave_ev.cohort_size, l5_reply);
+                            }
+                        } else {
+                            l7_wave_polled = true;
+                        }
+                    }
+                }
+            }
+        }
+
+        if (emit_franchise_delta && !franchise_delta_sent && !uds_out_path.empty()) {
+            std::string delta_frame;
+            if (oasis::stack::ipc::EncodeFranchiseDeltaUdsFrame(
+                    6U, 5U, 0xABCD1001ULL, 0xABCD2002ULL, 348150U, 276150U, 1U, delta_frame)) {
+                std::string l5_reply;
+                if (oasis::stack::ipc::UdsClientSocket::SendAndReceive(
+                        uds_out_path, delta_frame, l5_reply, 250)) {
+                    franchise_delta_sent = true;
+                    spdlog::info("[col-commonsd] FRANCHISE_DELTA_TX_L6_TO_L5 -> {}", l5_reply);
+                }
             }
         }
 

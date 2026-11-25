@@ -458,8 +458,10 @@ private:
 // Migration Wave UDS Framing & 5-Hop Relay Pipeline (Zero Non-Adjacent Hops)
 // ============================================================================
 
-inline constexpr std::string_view kMigrationWaveFramePrefix = "MIGWAVE_V1|";
-inline constexpr std::string_view kPollMigrationWaveCmd   = "POLL_MIGRATION_WAVE";
+inline constexpr std::string_view kMigrationWaveFramePrefix  = "MIGWAVE_V1|";
+inline constexpr std::string_view kPollMigrationWaveCmd    = "POLL_MIGRATION_WAVE";
+inline constexpr std::string_view kPotwAttestationFramePrefix = "POTW_ATTEST|";
+inline constexpr std::string_view kFranchiseDeltaFramePrefix  = "FRANCHISE_DELTA|";
 
 namespace detail_mig {
 
@@ -841,6 +843,200 @@ public:
 #endif
     }
 };
+
+// ============================================================================
+// Sprint 34 (EPIC-11 / SS-EP5-007 / SS-EP12-002): Outward PoTW Attestation &
+// Inward Franchise Delta Adjacent UDS Frame Codecs (Zero-Float, Zero-Skip)
+// ============================================================================
+
+[[nodiscard]] inline bool EncodePotwAttestationUdsFrame(
+    uint8_t      src_layer,
+    uint8_t      dst_layer,
+    uint64_t     migrant_did_hash,
+    uint16_t     sheltered_days,
+    int64_t      sweat_equity_uj,
+    uint64_t     timestamp_hlc,
+    std::string& out_frame
+) {
+    if (!IsValidAdjacentLayerHop(src_layer, dst_layer) ||
+        dst_layer != static_cast<uint8_t>(src_layer + 1U)) {
+        return false;
+    }
+    out_frame.clear();
+    out_frame.reserve(96U);
+    out_frame.append(kPotwAttestationFramePrefix);
+    detail_mig::AppendU64(out_frame, src_layer);
+    out_frame.push_back('|');
+    detail_mig::AppendU64(out_frame, dst_layer);
+    out_frame.push_back('|');
+    detail_mig::AppendU64(out_frame, migrant_did_hash);
+    out_frame.push_back('|');
+    detail_mig::AppendU64(out_frame, sheltered_days);
+    out_frame.push_back('|');
+    detail_mig::AppendI64(out_frame, sweat_equity_uj);
+    out_frame.push_back('|');
+    detail_mig::AppendU64(out_frame, timestamp_hlc);
+    return true;
+}
+
+[[nodiscard]] inline bool DecodePotwAttestationUdsFrame(
+    std::string_view frame,
+    uint8_t&         out_src,
+    uint8_t&         out_dst,
+    uint64_t&        out_migrant_did_hash,
+    uint16_t&        out_sheltered_days,
+    int64_t&         out_sweat_equity_uj,
+    uint64_t&        out_timestamp_hlc
+) noexcept {
+    if (frame.rfind(kPotwAttestationFramePrefix, 0U) != 0U) {
+        return false;
+    }
+    frame.remove_prefix(kPotwAttestationFramePrefix.size());
+
+    std::array<std::string_view, 6> fields{};
+    for (size_t i = 0U; i < 6U; ++i) {
+        const size_t sep = frame.find('|');
+        if (i < 5U && sep == std::string_view::npos) {
+            return false;
+        }
+        if (i < 5U) {
+            fields[i] = frame.substr(0U, sep);
+            frame.remove_prefix(sep + 1U);
+        } else {
+            if (sep != std::string_view::npos) {
+                return false;
+            }
+            fields[i] = frame;
+        }
+    }
+
+    uint64_t src_v  = 0ULL;
+    uint64_t dst_v  = 0ULL;
+    uint64_t hash_v = 0ULL;
+    uint64_t days_v = 0ULL;
+    int64_t  eq_v   = 0LL;
+    uint64_t hlc_v  = 0ULL;
+    if (!detail_mig::ParseU64(fields[0], src_v) ||
+        !detail_mig::ParseU64(fields[1], dst_v) ||
+        !detail_mig::ParseU64(fields[2], hash_v) ||
+        !detail_mig::ParseU64(fields[3], days_v) ||
+        !detail_mig::ParseI64(fields[4], eq_v) ||
+        !detail_mig::ParseU64(fields[5], hlc_v)) {
+        return false;
+    }
+    if (src_v > 7ULL || dst_v > 7ULL || days_v > 65535ULL) {
+        return false;
+    }
+    out_src = static_cast<uint8_t>(src_v);
+    out_dst = static_cast<uint8_t>(dst_v);
+    if (!IsValidAdjacentLayerHop(out_src, out_dst) ||
+        out_dst != static_cast<uint8_t>(out_src + 1U)) {
+        return false;
+    }
+    out_migrant_did_hash = hash_v;
+    out_sheltered_days   = static_cast<uint16_t>(days_v);
+    out_sweat_equity_uj  = eq_v;
+    out_timestamp_hlc    = hlc_v;
+    return true;
+}
+
+[[nodiscard]] inline bool EncodeFranchiseDeltaUdsFrame(
+    uint8_t      src_layer,
+    uint8_t      dst_layer,
+    uint64_t     parent_cid_hash,
+    uint64_t     fork_cid_hash,
+    uint32_t     haccp_temp_mk,
+    uint32_t     cold_chain_temp_mk,
+    uint8_t      loto_locked,
+    std::string& out_frame
+) {
+    if (!IsValidAdjacentLayerHop(src_layer, dst_layer) ||
+        src_layer != static_cast<uint8_t>(dst_layer + 1U)) {
+        return false;
+    }
+    out_frame.clear();
+    out_frame.reserve(96U);
+    out_frame.append(kFranchiseDeltaFramePrefix);
+    detail_mig::AppendU64(out_frame, src_layer);
+    out_frame.push_back('|');
+    detail_mig::AppendU64(out_frame, dst_layer);
+    out_frame.push_back('|');
+    detail_mig::AppendU64(out_frame, parent_cid_hash);
+    out_frame.push_back('|');
+    detail_mig::AppendU64(out_frame, fork_cid_hash);
+    out_frame.push_back('|');
+    detail_mig::AppendU64(out_frame, haccp_temp_mk);
+    out_frame.push_back('|');
+    detail_mig::AppendU64(out_frame, cold_chain_temp_mk);
+    out_frame.push_back('|');
+    detail_mig::AppendU64(out_frame, loto_locked);
+    return true;
+}
+
+[[nodiscard]] inline bool DecodeFranchiseDeltaUdsFrame(
+    std::string_view frame,
+    uint8_t&         out_src,
+    uint8_t&         out_dst,
+    uint64_t&        out_parent_cid_hash,
+    uint64_t&        out_fork_cid_hash,
+    uint32_t&        out_haccp_temp_mk,
+    uint32_t&        out_cold_chain_temp_mk,
+    uint8_t&         out_loto_locked
+) noexcept {
+    if (frame.rfind(kFranchiseDeltaFramePrefix, 0U) != 0U) {
+        return false;
+    }
+    frame.remove_prefix(kFranchiseDeltaFramePrefix.size());
+
+    std::array<std::string_view, 7> fields{};
+    for (size_t i = 0U; i < 7U; ++i) {
+        const size_t sep = frame.find('|');
+        if (i < 6U && sep == std::string_view::npos) {
+            return false;
+        }
+        if (i < 6U) {
+            fields[i] = frame.substr(0U, sep);
+            frame.remove_prefix(sep + 1U);
+        } else {
+            if (sep != std::string_view::npos) {
+                return false;
+            }
+            fields[i] = frame;
+        }
+    }
+
+    uint64_t src_v   = 0ULL;
+    uint64_t dst_v   = 0ULL;
+    uint64_t par_v   = 0ULL;
+    uint64_t fork_v  = 0ULL;
+    uint64_t haccp_v = 0ULL;
+    uint64_t cold_v  = 0ULL;
+    uint64_t loto_v  = 0ULL;
+    if (!detail_mig::ParseU64(fields[0], src_v) ||
+        !detail_mig::ParseU64(fields[1], dst_v) ||
+        !detail_mig::ParseU64(fields[2], par_v) ||
+        !detail_mig::ParseU64(fields[3], fork_v) ||
+        !detail_mig::ParseU64(fields[4], haccp_v) ||
+        !detail_mig::ParseU64(fields[5], cold_v) ||
+        !detail_mig::ParseU64(fields[6], loto_v)) {
+        return false;
+    }
+    if (src_v > 7ULL || dst_v > 7ULL || haccp_v > UINT32_MAX || cold_v > UINT32_MAX || loto_v > 255ULL) {
+        return false;
+    }
+    out_src = static_cast<uint8_t>(src_v);
+    out_dst = static_cast<uint8_t>(dst_v);
+    if (!IsValidAdjacentLayerHop(out_src, out_dst) ||
+        out_src != static_cast<uint8_t>(out_dst + 1U)) {
+        return false;
+    }
+    out_parent_cid_hash    = par_v;
+    out_fork_cid_hash      = fork_v;
+    out_haccp_temp_mk      = static_cast<uint32_t>(haccp_v);
+    out_cold_chain_temp_mk = static_cast<uint32_t>(cold_v);
+    out_loto_locked        = static_cast<uint8_t>(loto_v);
+    return true;
+}
 
 } // namespace oasis::stack::ipc
 

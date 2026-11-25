@@ -22,6 +22,7 @@ import json
 import re
 import subprocess
 import sys
+import xml.etree.ElementTree as ET
 from pathlib import Path
 from typing import Any
 
@@ -159,6 +160,19 @@ def cmd_validate_manifest(repo_root: Path) -> int:
         except json.JSONDecodeError as exc:
             errors.append(f"Invalid JSON in workflow {rel}: {exc}")
 
+    bpmn_xml_files = sorted((repo_root / "core/4_orchestrator/workflows").glob("*.bpmn"))
+    for p in bpmn_xml_files:
+        rel = str(p.relative_to(repo_root))
+        raw = p.read_text(encoding="utf-8")
+        check_forbidden_fiat_tokens(raw, rel, errors)
+        try:
+            root = ET.fromstring(raw)
+        except ET.ParseError as exc:
+            errors.append(f"Invalid BPMN XML in {rel}: {exc}")
+            continue
+        if not any(elem.tag.endswith("process") for elem in root.iter()):
+            errors.append(f"BPMN XML {rel} missing <bpmn:process> element")
+
     catalog_path = repo_root / "core/1_simulation/data/content/core_catalog.json"
     if not catalog_path.is_file():
         errors.append("Missing core/1_simulation/data/content/core_catalog.json")
@@ -179,7 +193,7 @@ def cmd_validate_manifest(repo_root: Path) -> int:
 
     print(
         f"[sdd_compiler] validate-manifest OK: 10 registered binaries ({len(jsonld_files)} JSON-LD, "
-        f"{len(workflow_files)} workflows, WASM 256 MiB fixed cap verified)."
+        f"{len(workflow_files)} workflows, {len(bpmn_xml_files)} BPMN XML, WASM 256 MiB fixed cap verified)."
     )
     return 0
 
@@ -297,6 +311,179 @@ def cmd_compile_policy(input_path: Path, output_path: Path) -> int:
     return 0
 
 
+def _check_no_floats(val: Any, path: str, errors: list[str]) -> None:
+    if isinstance(val, float):
+        errors.append(f"IEEE-754 float value '{val}' forbidden at {path}")
+    elif isinstance(val, dict):
+        for k, v in val.items():
+            _check_no_floats(v, f"{path}.{k}", errors)
+    elif isinstance(val, list):
+        for i, item in enumerate(val):
+            _check_no_floats(item, f"{path}[{i}]", errors)
+
+
+def cmd_compile_upward(trace_path: Path, out_dir: Path) -> int:
+    if not trace_path.is_file():
+        print(f"[sdd_compiler] ERROR: trace file not found: {trace_path}", file=sys.stderr)
+        return 1
+
+    raw = trace_path.read_text(encoding="utf-8")
+    errors: list[str] = []
+    check_forbidden_fiat_tokens(raw, str(trace_path), errors)
+    try:
+        trace_doc = json.loads(raw)
+    except json.JSONDecodeError as exc:
+        print(f"[sdd_compiler] ERROR: invalid trace JSON: {exc}", file=sys.stderr)
+        return 1
+
+    if not isinstance(trace_doc, dict):
+        print("[sdd_compiler] ERROR: trace document must be a JSON object", file=sys.stderr)
+        return 1
+
+    refinements = trace_doc.get("recommended_policy_refinements", {})
+    _check_no_floats(refinements, "recommended_policy_refinements", errors)
+    if errors:
+        for err in errors:
+            print(f"[sdd_compiler] ERROR: {err}", file=sys.stderr)
+        return 1
+
+    policy_limits: dict[str, int] = {
+        "soft_start_stagger_ms": 2500,
+        "inrush_limit_mw": 4500000,
+        "chore_batch_cap": 3,
+        "relief_hysteresis_bp": 2500,
+        "thermal_throttle_mk": 305150,
+        "max_wave_cohort_cap": 12,
+    }
+    if isinstance(refinements, dict):
+        for k, v in refinements.items():
+            if isinstance(v, int) and not isinstance(v, bool):
+                policy_limits[str(k)] = int(v)
+    elif isinstance(refinements, list):
+        for item in refinements:
+            if isinstance(item, dict) and "parameter" in item and isinstance(item.get("value"), int) and not isinstance(item.get("value"), bool):
+                policy_limits[str(item["parameter"])] = int(item["value"])
+
+    events = trace_doc.get("events", [])
+    if isinstance(events, list):
+        for ev in events:
+            if not isinstance(ev, dict):
+                continue
+            kind = str(ev.get("kind", ""))
+            if kind == "INVERTER_BLACK_START_OVERLOAD":
+                thresh = int(ev.get("threshold_si", 4500000))
+                if thresh > 0:
+                    tightened = max(500000, (thresh * 85) // 100)
+                    policy_limits["inrush_limit_mw"] = min(policy_limits["inrush_limit_mw"], tightened)
+                policy_limits["soft_start_stagger_ms"] = max(policy_limits["soft_start_stagger_ms"], 3500)
+            elif kind == "CHORE_ROTATION_COLLAPSE":
+                policy_limits["chore_batch_cap"] = min(policy_limits["chore_batch_cap"], 2)
+                policy_limits["relief_hysteresis_bp"] = max(policy_limits["relief_hysteresis_bp"], 3000)
+
+    source_trace_sha256 = hashlib.sha256(raw.encode("utf-8")).hexdigest()
+
+    workflow_base = {
+        "bpmn_version": "2.0",
+        "schema_version": "1.5.0-sprint34",
+        "process_id": "Process_UpwardRefinedPolicy_L4",
+        "process_name": "STORY-5.5 Upward Compiled Integer Policy Bounds",
+        "is_executable": True,
+        "zero_float_si": True,
+        "source_trace_sha256": source_trace_sha256,
+        "policy_limits": policy_limits,
+        "nodes": [
+            {
+                "id": "StartEvent_TraceIngest",
+                "bpmn_type": "bpmn:StartEvent",
+                "layer": "L4",
+                "name": "Ingest Simulation Failure Trace",
+            },
+            {
+                "id": "ServiceTask_ApplyIntegerClamp",
+                "bpmn_type": "bpmn:ServiceTask",
+                "layer": "L4",
+                "name": "Apply Zero-Float SI Actuator & Chore Limits",
+            },
+            {
+                "id": "ServiceTask_VerifyThermodynamicBounds",
+                "bpmn_type": "bpmn:ServiceTask",
+                "layer": "L3",
+                "name": "Audit Cgroups & Thermodynamic Conservation",
+            },
+            {
+                "id": "EndEvent_DeployRefinedPolicy",
+                "bpmn_type": "bpmn:EndEvent",
+                "layer": "L6",
+                "name": "Commit Refined Edge Policy Bundle",
+            },
+        ],
+        "sequence_flows": [
+            {"id": "Flow_1_to_2", "sourceRef": "StartEvent_TraceIngest", "targetRef": "ServiceTask_ApplyIntegerClamp"},
+            {"id": "Flow_2_to_3", "sourceRef": "ServiceTask_ApplyIntegerClamp", "targetRef": "ServiceTask_VerifyThermodynamicBounds"},
+            {"id": "Flow_3_to_4", "sourceRef": "ServiceTask_VerifyThermodynamicBounds", "targetRef": "EndEvent_DeployRefinedPolicy"},
+        ],
+    }
+    wf_digest = hashlib.sha256(canonical_rfc8785(workflow_base).encode("utf-8")).hexdigest()
+    manifest_cid = f"cid:sha256:{wf_digest}"
+    workflow_doc = dict(workflow_base)
+    workflow_doc["manifest_cid"] = manifest_cid
+
+    cap_manifest = {
+        "schemaVersion": 1,
+        "contextUri": "https://w3id.org/collective/v1/",
+        "appId": "urn:collective:policy:upward-refined-l4",
+        "maxWasmLinearMemoryBytes": 268435456,
+        "maxRamBudgetMiB": 320,
+        "floatingPointOpcodesL2ToL5": 0,
+        "zeroFloatL2ToL5": True,
+        "zeroLayerSkipping": True,
+        "hermeticOfflineFirst": True,
+    }
+    intent_doc = {
+        "@context": "https://w3id.org/collective/v1/",
+        "@type": "UpwardCompiledEdgePolicy",
+        "canonicalization": "RFC-8785-JCS",
+        "manifest_cid": manifest_cid,
+        "sourceTraceSha256": source_trace_sha256,
+        "appCapabilityManifest": cap_manifest,
+        "policyLimits": policy_limits,
+    }
+
+    wf_rel = Path("etc/collective/workflows/refined_policy.bpmn.json")
+    intent_rel = Path("etc/collective/intents/refined_policy.jsonld")
+    deploy_rel = Path("etc/collective/deploy_manifest.json")
+
+    wf_path = out_dir / wf_rel
+    intent_path = out_dir / intent_rel
+    deploy_path = out_dir / deploy_rel
+
+    wf_path.parent.mkdir(parents=True, exist_ok=True)
+    intent_path.parent.mkdir(parents=True, exist_ok=True)
+    deploy_path.parent.mkdir(parents=True, exist_ok=True)
+
+    wf_bytes = (canonical_rfc8785(workflow_doc) + "\n").encode("utf-8")
+    intent_bytes = (canonical_rfc8785(intent_doc) + "\n").encode("utf-8")
+    wf_path.write_bytes(wf_bytes)
+    intent_path.write_bytes(intent_bytes)
+
+    deploy_doc = {
+        "schema": "collective.baremetal.deploy.v1",
+        "slice": "collective-stack.slice",
+        "memoryMaxMiB": 320,
+        "floatingPointOpcodesL2ToL5": 0,
+        "manifest_cid": manifest_cid,
+        "source_trace_sha256": source_trace_sha256,
+        "targetUnits": ["col-execd.service", "col-commonsd.service"],
+        "artifacts": [
+            {"path": str(wf_rel), "sha256": hashlib.sha256(wf_bytes).hexdigest(), "bytes": len(wf_bytes)},
+            {"path": str(intent_rel), "sha256": hashlib.sha256(intent_bytes).hexdigest(), "bytes": len(intent_bytes)},
+        ],
+    }
+    deploy_path.write_text(canonical_rfc8785(deploy_doc) + "\n", encoding="utf-8")
+    print(f"[sdd_compiler] compile-upward OK: manifest_cid={manifest_cid} -> {out_dir}")
+    return 0
+
+
 def build_arg_parser() -> argparse.ArgumentParser:
     common = argparse.ArgumentParser(add_help=False)
     common.add_argument(
@@ -323,6 +510,10 @@ def build_arg_parser() -> argparse.ArgumentParser:
     cp = sub.add_parser("compile-policy", parents=[common], help="Compile JSON/JSON-LD policy into RFC 8785 canonical form with manifest_cid.")
     cp.add_argument("--input", type=Path, required=True, help="Input JSON or JSON-LD path.")
     cp.add_argument("--out", type=Path, required=True, help="Output canonical JSON artifact path.")
+
+    cu = sub.add_parser("compile-upward", parents=[common], help="Compile simulation failure trace JSON into bare-metal L4/L6 policy bundle.")
+    cu.add_argument("--trace", type=Path, required=True, help="Input simulation failure trace JSON path.")
+    cu.add_argument("--out-dir", type=Path, required=True, help="Output bare-metal deployment root directory.")
     return parser
 
 
@@ -439,6 +630,8 @@ def main(argv: list[str] | None = None) -> int:
         return cmd_validate_cgroups(repo_root)
     if args.command == "compile-policy":
         return cmd_compile_policy(args.input.resolve(), args.out.resolve())
+    if args.command == "compile-upward":
+        return cmd_compile_upward(args.trace.resolve(), args.out_dir.resolve())
     return 1
 
 

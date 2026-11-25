@@ -18,6 +18,7 @@
 
 #include <spdlog/spdlog.h>
 #include "uhai/uhai_ring_buffer.hpp"
+#include "dtn_mmap_spool.hpp"
 #include "../../stack/uds_ipc_transport.hpp"
 
 /**
@@ -341,6 +342,8 @@ int main(int argc, char* argv[]) {
     std::string migration_shm_name = oasis::uhai::DEFAULT_MIGRATION_WAVE_SHM_NAME;
     std::string uds_in_path{};
     std::string uds_out_path{};
+    std::string dtn_spool_path{};
+    size_t dtn_spool_bytes = oasis::daemons::meshd::kDefaultDtnSpoolCapBytes;
     uint64_t max_ticks = 0;
     int frequency_hz = 10;
     uint32_t ghost_agents = 1;
@@ -356,6 +359,10 @@ int main(int argc, char* argv[]) {
             shm_name = argv[++i];
         } else if (arg == "--migration-shm" && i + 1 < argc) {
             migration_shm_name = argv[++i];
+        } else if (arg == "--dtn-spool" && i + 1 < argc) {
+            dtn_spool_path = argv[++i];
+        } else if (arg == "--dtn-spool-bytes" && i + 1 < argc) {
+            dtn_spool_bytes = static_cast<size_t>(std::stoull(argv[++i]));
         } else if (arg == "--verify-distance-rtt-ns" && i + 1 < argc) {
             verify_distance_mode = true;
             probe_rtt_ns = std::stoull(argv[++i]);
@@ -380,18 +387,20 @@ int main(int argc, char* argv[]) {
             abort_tick = std::stoull(argv[++i]);
         } else if (arg == "--help" || arg == "-h") {
             std::cout << "Usage: col-meshd [options]\n"
-                      << "  --shm-name <name>      Shared memory object name (default: "
+                      << "  --shm-name <name>       Shared memory object name (default: "
                       << oasis::uhai::DEFAULT_FLOW_SHM_NAME << ")\n"
-                      << "  --migration-shm <name> Migration wave SHM channel (default: "
+                      << "  --migration-shm <name>  Migration wave SHM channel (default: "
                       << oasis::uhai::DEFAULT_MIGRATION_WAVE_SHM_NAME << ")\n"
-                      << "  --uds-in <path>        Optional adjacent UDS server path (e.g. l1_l2.sock)\n"
-                      << "  --uds-out <path>       Optional adjacent UDS client path (e.g. l2_l3.sock)\n"
-                      << "  --frequency <Hz>       Tick frequency in Hz (default: 10)\n"
-                      << "  --ticks <N>            Exit cleanly after executing N ticks (0 = run indefinitely)\n"
-                      << "  --max-ticks <N>        Alias for --ticks\n"
-                      << "  --ghost-agents <N>     Number of 100x ghost agents to simulate (default: 1, max: 32)\n"
-                      << "  --abort-tick <N>       Logical tick at which to publish abrupt contract termination (default: 0)\n"
-                      << "  --help, -h             Display this help message\n";
+                      << "  --dtn-spool <path>      Optional persistent mmap DTN packet spool path\n"
+                      << "  --dtn-spool-bytes <N>   DTN spool byte capacity (default: 52428800)\n"
+                      << "  --uds-in <path>         Optional adjacent UDS server path (e.g. l1_l2.sock)\n"
+                      << "  --uds-out <path>        Optional adjacent UDS client path (e.g. l2_l3.sock)\n"
+                      << "  --frequency <Hz>        Tick frequency in Hz (default: 10)\n"
+                      << "  --ticks <N>             Exit cleanly after executing N ticks (0 = run indefinitely)\n"
+                      << "  --max-ticks <N>         Alias for --ticks\n"
+                      << "  --ghost-agents <N>      Number of 100x ghost agents to simulate (default: 1, max: 32)\n"
+                      << "  --abort-tick <N>        Logical tick at which to publish abrupt contract termination (default: 0)\n"
+                      << "  --help, -h              Display this help message\n";
             return 0;
         }
     }
@@ -528,6 +537,16 @@ int main(int argc, char* argv[]) {
 
     oasis::uhai::LockFreeSpscRing<oasis::uhai::FlowContractSlot, oasis::uhai::RING_CAPACITY> ring(raw_ptr);
 
+    oasis::daemons::meshd::DtnMmapSpoolRing dtn_spool;
+    if (!dtn_spool_path.empty()) {
+        if (!dtn_spool.Open(dtn_spool_path, dtn_spool_bytes)) {
+            spdlog::warn("[col-meshd] Failed to open DTN mmap spool '{}'; continuing without spool.", dtn_spool_path);
+        } else {
+            spdlog::info("[col-meshd] Opened persistent DTN mmap spool: {} (cap={}B, existing_pkts={})",
+                         dtn_spool_path, dtn_spool.TotalCapacityBytes(), dtn_spool.PacketCount());
+        }
+    }
+
     // Instantiate and initialize transport
     auto ghost_transport = std::make_unique<GhostMeshTransport>(ghost_agents, abort_tick, frequency_hz);
     ghost_transport->Initialize();
@@ -549,6 +568,25 @@ int main(int argc, char* argv[]) {
 
         if (uds_in_server.IsListening()) {
             (void)uds_in_server.StepAcceptAndProcessOnce(0, [&](std::string_view frame) {
+                if (frame.rfind(oasis::stack::ipc::kMigrationWaveFramePrefix, 0U) == 0U) {
+                    uint8_t src_l = 0U;
+                    uint8_t dst_l = 0U;
+                    oasis::uhai::MigrationWaveArrivalEvent wave_ev{};
+                    if (oasis::stack::ipc::DecodeMigrationWaveUdsFrame(frame, src_l, dst_l, wave_ev) &&
+                        src_l == 3U && dst_l == 2U) {
+                        wave_ev.initial_trust_ring = 6U;
+                        if (migration_wave_channel.IsValid()) {
+                            (void)migration_wave_channel.Push(wave_ev);
+                        }
+                        if (dtn_spool.IsOpen()) {
+                            (void)dtn_spool.Push(frame, true, nullptr);
+                        }
+                        spdlog::info("[col-meshd] MIGWAVE_TERMINATED_UHAI wave_id={} cohort={} ring=R6",
+                                     wave_ev.wave_id, wave_ev.cohort_size);
+                        return std::string("ACK|COL-MESHD|UHAI_PUSHED");
+                    }
+                    return std::string("ERR|COL-MESHD|INVALID_MIGWAVE");
+                }
                 pending_l2_frame = std::string(frame);
                 uds_out_sent = false;
                 spdlog::info("[col-meshd] UDS RX {}: {}", uds_in_path, frame);
@@ -608,6 +646,8 @@ int main(int argc, char* argv[]) {
 
     spdlog::info("[col-meshd] Shutdown complete. Executed {} ticks, published {} flow contracts. Clean exit.",
                  daemon_tick, published_contracts);
+
+    dtn_spool.Close();
 
     // Clean unmapping and file descriptor closure
     if (is_posix_shm) {

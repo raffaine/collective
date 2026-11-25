@@ -1373,6 +1373,37 @@ else()
         )
         add_test(NAME Epic3MacroReclamationBiomesAndFederationTests COMMAND test_epic3_macro_reclamation_biomes_and_federation)
     endif()
+
+    # Native Catch2 Sprint 34 Pure-Software Polish Sweep Tests (Suite #47: STORY-5.5, SS-EP12-003, EPIC-11, SS-EP2-003)
+    if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/tests/test_sprint34_polish_clean_slate.cpp")
+        add_executable(test_sprint34_polish_clean_slate tests/test_sprint34_polish_clean_slate.cpp)
+        target_include_directories(test_sprint34_polish_clean_slate PRIVATE
+            ${CMAKE_CURRENT_SOURCE_DIR}
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/stack
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-meshd
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-storaged
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-execd
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-kmsd
+        )
+        target_compile_options(test_sprint34_polish_clean_slate PRIVATE
+            -Wall
+            -Wextra
+            -Wpadded
+            -Werror
+        )
+        target_link_libraries(test_sprint34_polish_clean_slate PRIVATE
+            Catch2::Catch2WithMain
+            $<IF:$<TARGET_EXISTS:flecs::flecs>,flecs::flecs,flecs::flecs_static>
+            $<TARGET_NAME_IF_EXISTS:SDL2::SDL2main>
+            $<IF:$<TARGET_EXISTS:SDL2::SDL2>,SDL2::SDL2,SDL2::SDL2-static>
+            glm::glm
+            spdlog::spdlog
+            $<$<PLATFORM_ID:Linux>:rt>
+        )
+        add_test(NAME Sprint34PolishCleanSlateTests COMMAND test_sprint34_polish_clean_slate)
+    endif()
 endif()
 
 

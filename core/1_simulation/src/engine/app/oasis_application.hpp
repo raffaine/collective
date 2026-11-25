@@ -39,6 +39,7 @@
 #include "../../core/frame_budget_profiler.hpp"
 #include "../../core/macro_infrastructure_reclamation.hpp"
 #include "../../core/memory_partition_budget.hpp"
+#include "../../core/simulation_trace_recorder.hpp"
 #include "../../core/spatial_designator.hpp"
 #include "../../core/spatial_federation_and_bounding.hpp"
 #include "../../core/stochastic_boundary.hpp"
@@ -89,7 +90,8 @@ struct alignas(8) OasisAppConfig {
     uint32_t                 height{720u};
     bool                     headless_ci{false};
     bool                     procedural_map{false};
-    uint8_t                  pad_[6]{0u, 0u, 0u, 0u, 0u, 0u};
+    bool                     sitl_mode{false};
+    uint8_t                  pad_[5]{0u, 0u, 0u, 0u, 0u};
 };
 
 struct alignas(4) GridCoord {
@@ -525,6 +527,7 @@ public:
           frame_budget_profiler_(std::make_unique<oasis::core::profiling::FrameBudgetProfiler>()),
           electrical_solver_(std::make_unique<oasis::core::electrical::ElectricalSorSolver>()),
           active_chunk_window_(std::make_unique<oasis::ActiveSectorChunkWindow>()),
+          trace_recorder_(std::make_unique<oasis::core::SimulationFailureTraceRecorder>()),
           procedural_mode_active_(config_.procedural_map) {}
 
     bool Initialize() {
@@ -559,6 +562,10 @@ public:
         if (!active_chunk_window_) {
             active_chunk_window_ = std::make_unique<oasis::ActiveSectorChunkWindow>();
         }
+        if (!trace_recorder_) {
+            trace_recorder_ = std::make_unique<oasis::core::SimulationFailureTraceRecorder>();
+        }
+        trace_recorder_->Clear();
         frame_budget_profiler_->Reset();
         electrical_solver_->Reset(0u);
         peripheral_step_cap_           = oasis::core::profiling::kDefaultPeripheralStepCap;
@@ -783,8 +790,31 @@ public:
             ++homestead_ergonomic_drop_counter_;
             if (homestead_ergonomic_drop_counter_ >= 3u) {
                 sigma_drudgery_quest_triggered_ = true;
+                if (trace_recorder_) {
+                    trace_recorder_->RecordChoreRotationCollapse(
+                        tick_count_,
+                        clock_.TotalSimSeconds(),
+                        homestead_ergonomic_drop_counter_,
+                        3u,
+                        1u
+                    );
+                }
             }
         }
+    }
+    [[nodiscard]] const oasis::core::SimulationFailureTraceRecorder* FailureTraceRecorder() const noexcept {
+        return trace_recorder_.get();
+    }
+    void RecordFailureTraceEvent(const oasis::core::FailureTraceEvent& ev) noexcept {
+        if (trace_recorder_) {
+            trace_recorder_->RecordFailure(ev);
+        }
+    }
+    [[nodiscard]] std::string ExportFailureTraceJson() const {
+        if (!trace_recorder_) {
+            return "{}";
+        }
+        return trace_recorder_->ExportTraceJson();
     }
     [[nodiscard]] bool IsPlayerTaskLocked() const noexcept { return steward_autonomy_.player_task_locked; }
     [[nodiscard]] AgentDrivesComponent& MutableStewardDrivesForTest() noexcept { return steward_drives_; }
@@ -5810,8 +5840,8 @@ private:
     std::unique_ptr<cognition::UnifiedPsychologyBundle>  steward_psychology_{}; // Allocated once on init; 0 mod 8 ABI parity on native & wasm32
     std::unique_ptr<oasis::core::profiling::FrameBudgetProfiler>  frame_budget_profiler_{};
     std::unique_ptr<oasis::core::electrical::ElectricalSorSolver> electrical_solver_{};
-    std::unique_ptr<oasis::ActiveSectorChunkWindow>               active_chunk_window_{};
-    [[maybe_unused]] uintptr_t                                    s32_abi_ptr_parity_pad_{0u}; // Maintains even pointer count across native & wasm32
+    std::unique_ptr<oasis::ActiveSectorChunkWindow>                  active_chunk_window_{};
+    std::unique_ptr<oasis::core::SimulationFailureTraceRecorder>     trace_recorder_{};
 
     // 3. 4-byte aligned spatial & input fields + explicit tail padding
     glm::vec3                steward_pos_{12.0f, 1.0f, 6.0f};

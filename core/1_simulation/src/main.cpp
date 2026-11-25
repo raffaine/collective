@@ -1,6 +1,7 @@
 #include <algorithm>
 #include <cstdint>
 #include <cstdlib>
+#include <fstream>
 #include <memory>
 #include <string>
 #include <string_view>
@@ -35,7 +36,11 @@ namespace {
     return static_cast<uint64_t>(parsed);
 }
 
-[[nodiscard]] oasis::engine::app::OasisAppConfig ParseCliArguments(int argc, char* argv[]) {
+[[nodiscard]] oasis::engine::app::OasisAppConfig ParseCliArguments(
+    int          argc,
+    char*        argv[],
+    std::string& out_trace_export_path
+) {
     oasis::engine::app::OasisAppConfig config{};
 
     if (const char* env_headless = std::getenv("OASIS_HEADLESS_CI");
@@ -51,12 +56,21 @@ namespace {
 
         if (arg == "--headless-ci") {
             config.headless_ci = true;
+        } else if (arg == "--sitl") {
+            config.headless_ci = true;
+            config.sitl_mode   = true;
         } else if (arg == "--procedural-map") {
             config.procedural_map = true;
-        } else if (arg == "--max-ticks" && (i + 1) < argc && argv[i + 1] != nullptr) {
+        } else if ((arg == "--max-ticks" || arg == "--ticks") && (i + 1) < argc && argv[i + 1] != nullptr) {
             config.max_ticks = ParsePositiveU64OrDefault(argv[++i], config.max_ticks);
         } else if (arg.starts_with("--max-ticks=")) {
             config.max_ticks = ParsePositiveU64OrDefault(arg.substr(12u), config.max_ticks);
+        } else if (arg.starts_with("--ticks=")) {
+            config.max_ticks = ParsePositiveU64OrDefault(arg.substr(8u), config.max_ticks);
+        } else if (arg == "--export-trace" && (i + 1) < argc && argv[i + 1] != nullptr) {
+            out_trace_export_path = std::string(argv[++i]);
+        } else if (arg.starts_with("--export-trace=")) {
+            out_trace_export_path = std::string(arg.substr(15u));
         } else if (arg == "--map" && (i + 1) < argc && argv[i + 1] != nullptr) {
             config.map_path = std::string(argv[++i]);
         } else if (arg.starts_with("--map=")) {
@@ -75,7 +89,8 @@ namespace {
 
 int main(int argc, char* argv[]) {
     spdlog::set_level(spdlog::level::info);
-    oasis::engine::app::OasisAppConfig config = ParseCliArguments(argc, argv);
+    std::string trace_export_path{};
+    oasis::engine::app::OasisAppConfig config = ParseCliArguments(argc, argv, trace_export_path);
 
 #ifdef __EMSCRIPTEN__
     auto* app = new oasis::engine::app::OasisApplication(std::move(config));
@@ -97,6 +112,17 @@ int main(int argc, char* argv[]) {
         spdlog::error("[Oasis Engine] Failed to initialize modular application.");
         return 1;
     }
-    return app->RunMainLoop();
+    const int rc = app->RunMainLoop();
+    if (!trace_export_path.empty()) {
+        std::ofstream trace_out(trace_export_path, std::ios::binary | std::ios::trunc);
+        if (!trace_out.is_open()) {
+            spdlog::error("[Oasis Engine] Failed to export failure trace JSON to {}", trace_export_path);
+            return 1;
+        }
+        trace_out << app->ExportFailureTraceJson();
+        trace_out.flush();
+        spdlog::info("[Oasis Engine] Exported simulation trace JSON to {}", trace_export_path);
+    }
+    return rc;
 #endif
 }

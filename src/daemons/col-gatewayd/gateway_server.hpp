@@ -580,6 +580,273 @@ private:
 
 #endif // !__EMSCRIPTEN__ && OASIS_HAS_OPENSSL
 
+// ============================================================================
+// Pure-Integer RFC 6455 WebSocket Codec & FIPS 180-4 SHA-1 (SS-EP6-006)
+// ============================================================================
+
+[[nodiscard]] inline std::array<uint8_t, 20> ComputeSha1(std::string_view data) noexcept {
+    constexpr auto rotl32 = [](uint32_t v, unsigned bits) noexcept -> uint32_t {
+        return (v << bits) | (v >> (32U - bits));
+    };
+
+    uint32_t h0 = 0x67452301U;
+    uint32_t h1 = 0xEFCDAB89U;
+    uint32_t h2 = 0x98BADCFEU;
+    uint32_t h3 = 0x10325476U;
+    uint32_t h4 = 0xC3D2E1F0U;
+
+    const uint64_t bit_len = static_cast<uint64_t>(data.size()) * 8ULL;
+    std::vector<uint8_t> msg(data.begin(), data.end());
+    msg.push_back(0x80U);
+    while ((msg.size() % 64U) != 56U) {
+        msg.push_back(0x00U);
+    }
+    for (int shift = 56; shift >= 0; shift -= 8) {
+        msg.push_back(static_cast<uint8_t>((bit_len >> shift) & 0xFFULL));
+    }
+
+    for (size_t offset = 0U; offset < msg.size(); offset += 64U) {
+        std::array<uint32_t, 80> w{};
+        for (size_t i = 0U; i < 16U; ++i) {
+            const size_t p = offset + (i * 4U);
+            w[i] = (static_cast<uint32_t>(msg[p]) << 24U) |
+                   (static_cast<uint32_t>(msg[p + 1U]) << 16U) |
+                   (static_cast<uint32_t>(msg[p + 2U]) << 8U) |
+                   static_cast<uint32_t>(msg[p + 3U]);
+        }
+        for (size_t i = 16U; i < 80U; ++i) {
+            w[i] = rotl32(w[i - 3U] ^ w[i - 8U] ^ w[i - 14U] ^ w[i - 16U], 1U);
+        }
+
+        uint32_t a = h0;
+        uint32_t b = h1;
+        uint32_t c = h2;
+        uint32_t d = h3;
+        uint32_t e = h4;
+
+        for (size_t i = 0U; i < 80U; ++i) {
+            uint32_t f = 0U;
+            uint32_t k = 0U;
+            if (i < 20U) {
+                f = (b & c) | ((~b) & d);
+                k = 0x5A827999U;
+            } else if (i < 40U) {
+                f = b ^ c ^ d;
+                k = 0x6ED9EBA1U;
+            } else if (i < 60U) {
+                f = (b & c) | (b & d) | (c & d);
+                k = 0x8F1BBCDCU;
+            } else {
+                f = b ^ c ^ d;
+                k = 0xCA62C1D6U;
+            }
+            const uint32_t temp = rotl32(a, 5U) + f + e + k + w[i];
+            e = d;
+            d = c;
+            c = rotl32(b, 30U);
+            b = a;
+            a = temp;
+        }
+
+        h0 += a;
+        h1 += b;
+        h2 += c;
+        h3 += d;
+        h4 += e;
+    }
+
+    std::array<uint8_t, 20> out{};
+    const std::array<uint32_t, 5> hs = {h0, h1, h2, h3, h4};
+    for (size_t i = 0U; i < 5U; ++i) {
+        out[i * 4U]      = static_cast<uint8_t>((hs[i] >> 24U) & 0xFFU);
+        out[i * 4U + 1U] = static_cast<uint8_t>((hs[i] >> 16U) & 0xFFU);
+        out[i * 4U + 2U] = static_cast<uint8_t>((hs[i] >> 8U) & 0xFFU);
+        out[i * 4U + 3U] = static_cast<uint8_t>(hs[i] & 0xFFU);
+    }
+    return out;
+}
+
+[[nodiscard]] inline std::string Base64StandardEncode(const uint8_t* data, size_t len) {
+    static constexpr char kAlphabet[] =
+        "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+    std::string out;
+    out.reserve(((len + 2U) / 3U) * 4U);
+    for (size_t i = 0U; i < len; i += 3U) {
+        const uint32_t b0 = data[i];
+        const bool has1 = (i + 1U) < len;
+        const bool has2 = (i + 2U) < len;
+        const uint32_t b1 = has1 ? data[i + 1U] : 0U;
+        const uint32_t b2 = has2 ? data[i + 2U] : 0U;
+        const uint32_t triple = (b0 << 16U) | (b1 << 8U) | b2;
+        out.push_back(kAlphabet[(triple >> 18U) & 0x3FU]);
+        out.push_back(kAlphabet[(triple >> 12U) & 0x3FU]);
+        out.push_back(has1 ? kAlphabet[(triple >> 6U) & 0x3FU] : '=');
+        out.push_back(has2 ? kAlphabet[triple & 0x3FU] : '=');
+    }
+    return out;
+}
+
+struct alignas(8) WebSocketFrame {
+    std::string payload{};
+    uint8_t     opcode{0U};
+    bool        fin{true};
+    bool        masked{false};
+    [[maybe_unused]] uint8_t pad_[5]{0U, 0U, 0U, 0U, 0U};
+};
+static_assert(alignof(WebSocketFrame) == 8U, "WebSocketFrame must align to 8 bytes.");
+
+class WebSocketRfc6455 {
+public:
+    static constexpr uint8_t kOpcodeContinuation = 0x0U;
+    static constexpr uint8_t kOpcodeText         = 0x1U;
+    static constexpr uint8_t kOpcodeBinary       = 0x2U;
+    static constexpr uint8_t kOpcodeClose        = 0x8U;
+    static constexpr uint8_t kOpcodePing         = 0x9U;
+    static constexpr uint8_t kOpcodePong         = 0xAU;
+
+    [[nodiscard]] static std::string ComputeAcceptKey(std::string_view client_key) {
+        while (!client_key.empty() &&
+               (client_key.front() == ' ' || client_key.front() == '\t')) {
+            client_key.remove_prefix(1U);
+        }
+        while (!client_key.empty() &&
+               (client_key.back() == ' ' || client_key.back() == '\t')) {
+            client_key.remove_suffix(1U);
+        }
+        static constexpr std::string_view kGuid = "258EAFA5-E914-47DA-95CA-C5AB0DC85B11";
+        std::string combined;
+        combined.reserve(client_key.size() + kGuid.size());
+        combined.append(client_key);
+        combined.append(kGuid);
+        const auto sha1 = ComputeSha1(combined);
+        return Base64StandardEncode(sha1.data(), sha1.size());
+    }
+
+    [[nodiscard]] static std::string EncodeServerFrame(
+        uint8_t          opcode,
+        std::string_view payload,
+        bool             fin = true
+    ) {
+        std::string frame;
+        frame.reserve(payload.size() + 10U);
+        frame.push_back(static_cast<char>((fin ? 0x80U : 0x00U) | (opcode & 0x0FU)));
+        const size_t len = payload.size();
+        if (len <= 125U) {
+            frame.push_back(static_cast<char>(len));
+        } else if (len <= 65535U) {
+            frame.push_back(static_cast<char>(126U));
+            frame.push_back(static_cast<char>((len >> 8U) & 0xFFU));
+            frame.push_back(static_cast<char>(len & 0xFFU));
+        } else {
+            frame.push_back(static_cast<char>(127U));
+            const uint64_t ulen = static_cast<uint64_t>(len);
+            for (int shift = 56; shift >= 0; shift -= 8) {
+                frame.push_back(static_cast<char>((ulen >> shift) & 0xFFULL));
+            }
+        }
+        frame.append(payload);
+        return frame;
+    }
+
+    [[nodiscard]] static std::string EncodeMaskedClientFrame(
+        uint8_t              opcode,
+        std::string_view     payload,
+        std::array<uint8_t, 4> mask_key,
+        bool                 fin = true
+    ) {
+        std::string frame;
+        frame.reserve(payload.size() + 14U);
+        frame.push_back(static_cast<char>((fin ? 0x80U : 0x00U) | (opcode & 0x0FU)));
+        const size_t len = payload.size();
+        if (len <= 125U) {
+            frame.push_back(static_cast<char>(0x80U | len));
+        } else if (len <= 65535U) {
+            frame.push_back(static_cast<char>(0x80U | 126U));
+            frame.push_back(static_cast<char>((len >> 8U) & 0xFFU));
+            frame.push_back(static_cast<char>(len & 0xFFU));
+        } else {
+            frame.push_back(static_cast<char>(0x80U | 127U));
+            const uint64_t ulen = static_cast<uint64_t>(len);
+            for (int shift = 56; shift >= 0; shift -= 8) {
+                frame.push_back(static_cast<char>((ulen >> shift) & 0xFFULL));
+            }
+        }
+        for (uint8_t m : mask_key) {
+            frame.push_back(static_cast<char>(m));
+        }
+        for (size_t i = 0U; i < len; ++i) {
+            const uint8_t b = static_cast<uint8_t>(payload[i]) ^ mask_key[i & 3U];
+            frame.push_back(static_cast<char>(b));
+        }
+        return frame;
+    }
+
+    [[nodiscard]] static bool DecodeClientFrame(
+        std::string_view raw,
+        WebSocketFrame&  out_frame,
+        size_t*          out_consumed = nullptr
+    ) {
+        if (raw.size() < 2U) {
+            return false;
+        }
+        const uint8_t b0 = static_cast<uint8_t>(raw[0]);
+        const uint8_t b1 = static_cast<uint8_t>(raw[1]);
+        out_frame.fin    = (b0 & 0x80U) != 0U;
+        out_frame.opcode = static_cast<uint8_t>(b0 & 0x0FU);
+        out_frame.masked = (b1 & 0x80U) != 0U;
+
+        size_t header_len  = 2U;
+        uint64_t payload_len = static_cast<uint64_t>(b1 & 0x7FU);
+        if (payload_len == 126U) {
+            if (raw.size() < 4U) {
+                return false;
+            }
+            payload_len = (static_cast<uint64_t>(static_cast<uint8_t>(raw[2])) << 8U) |
+                          static_cast<uint64_t>(static_cast<uint8_t>(raw[3]));
+            header_len = 4U;
+        } else if (payload_len == 127U) {
+            if (raw.size() < 10U) {
+                return false;
+            }
+            payload_len = 0ULL;
+            for (size_t i = 0U; i < 8U; ++i) {
+                payload_len = (payload_len << 8U) | static_cast<uint64_t>(static_cast<uint8_t>(raw[2U + i]));
+            }
+            header_len = 10U;
+        }
+
+        if (payload_len > 1048576ULL) {
+            return false;
+        }
+
+        std::array<uint8_t, 4> mask_key{};
+        if (out_frame.masked) {
+            if (raw.size() < header_len + 4U) {
+                return false;
+            }
+            for (size_t i = 0U; i < 4U; ++i) {
+                mask_key[i] = static_cast<uint8_t>(raw[header_len + i]);
+            }
+            header_len += 4U;
+        }
+
+        const size_t plen = static_cast<size_t>(payload_len);
+        if (raw.size() < header_len + plen) {
+            return false;
+        }
+
+        out_frame.payload.resize(plen);
+        for (size_t i = 0U; i < plen; ++i) {
+            const uint8_t b = static_cast<uint8_t>(raw[header_len + i]);
+            out_frame.payload[i] = static_cast<char>(out_frame.masked ? (b ^ mask_key[i & 3U]) : b);
+        }
+        if (out_consumed != nullptr) {
+            *out_consumed = header_len + plen;
+        }
+        return true;
+    }
+};
+
 } // namespace crypto
 
 // ============================================================================
@@ -734,7 +1001,8 @@ struct alignas(8) HttpResponse {
         if (headers.find("Cross-Origin-Resource-Policy") == headers.end()) {
             oss << "Cross-Origin-Resource-Policy: cross-origin\r\n";
         }
-        if (headers.find("Content-Length") == headers.end()) {
+        if (headers.find("Content-Length") == headers.end() &&
+            !(status_code >= 100 && status_code < 200)) {
             oss << "Content-Length: " << body.size() << "\r\n";
         }
         if (headers.find("Connection") == headers.end()) {
@@ -747,6 +1015,7 @@ struct alignas(8) HttpResponse {
 private:
     static std::string StatusText(int code) {
         switch (code) {
+            case 101: return "Switching Protocols";
             case 200: return "OK";
             case 201: return "Created";
             case 204: return "No Content";
@@ -1212,6 +1481,11 @@ public:
         return HandleTlsClientSocket(client_fd);
     }
 #endif
+#ifndef __EMSCRIPTEN__
+    void ServeOnePlainClientFdForTest(int client_fd) {
+        HandleClientSocket(client_fd);
+    }
+#endif
 
     [[nodiscard]] uint64_t GetTotalRequestsHandled() const noexcept {
         return total_requests_handled_.load(std::memory_order_relaxed);
@@ -1404,6 +1678,32 @@ public:
             res.headers["Access-Control-Max-Age"] = "86400";
             HttpResponse::ApplyCrossOriginIsolationHeaders(res);
             return res;
+        }
+
+        // 1b. RFC 6455 WebSocket Upgrade Endpoint (/ws/v1, SS-EP6-006)
+        if (request.path == "/ws/v1") {
+            if (request.method != "GET") {
+                return HttpResponse::MethodNotAllowed(
+                    "WS_V1_GET_ONLY",
+                    "WebSocket /ws/v1 handshake requires HTTP GET Upgrade: websocket.");
+            }
+            std::string upg = request.GetHeader("Upgrade");
+            for (char& ch : upg) {
+                ch = static_cast<char>(std::tolower(static_cast<unsigned char>(ch)));
+            }
+            const std::string ws_key = request.GetHeader("Sec-WebSocket-Key");
+            if (upg != "websocket" || ws_key.empty()) {
+                return HttpResponse::BadRequest(
+                    "WebSocket /ws/v1 requires Upgrade: websocket and Sec-WebSocket-Key headers.");
+            }
+            HttpResponse ws_res;
+            ws_res.status_code = 101;
+            ws_res.status_text = "Switching Protocols";
+            ws_res.headers["Upgrade"] = "websocket";
+            ws_res.headers["Connection"] = "Upgrade";
+            ws_res.headers["Sec-WebSocket-Accept"] = crypto::WebSocketRfc6455::ComputeAcceptKey(ws_key);
+            HttpResponse::ApplyCrossOriginIsolationHeaders(ws_res);
+            return ws_res;
         }
 
         // 2. Sovereign Stack Invariant 7, SS-EP6-006 & Sprint 23 S23-SI-L6-01 Enforcement:
@@ -1923,31 +2223,86 @@ private:
         HttpResponse response = HandleRequest(request);
         const std::string raw_resp = response.ToString();
 
-        size_t total_sent = 0U;
-        while (total_sent < raw_resp.size()) {
-            pollfd wpfd{};
-            wpfd.fd = client_fd;
-            wpfd.events = POLLOUT;
-            if (::poll(&wpfd, 1, 100) <= 0) {
-                break;
-            }
-            int send_flags = 0;
+        auto send_all_plain = [&](std::string_view out_bytes) -> bool {
+            size_t total_sent = 0U;
+            while (total_sent < out_bytes.size()) {
+                pollfd wpfd{};
+                wpfd.fd = client_fd;
+                wpfd.events = POLLOUT;
+                if (::poll(&wpfd, 1, 100) <= 0) {
+                    return false;
+                }
+                int send_flags = 0;
 #ifdef MSG_NOSIGNAL
-            send_flags |= MSG_NOSIGNAL;
+                send_flags |= MSG_NOSIGNAL;
 #endif
-            const ssize_t sent = ::send(
-                client_fd,
-                raw_resp.data() + total_sent,
-                raw_resp.size() - total_sent,
-                send_flags
-            );
-            if (sent <= 0) {
-                if (errno == EINTR || errno == EAGAIN || errno == EWOULDBLOCK) {
+                const ssize_t sent = ::send(
+                    client_fd,
+                    out_bytes.data() + total_sent,
+                    out_bytes.size() - total_sent,
+                    send_flags
+                );
+                if (sent <= 0) {
+                    if (errno == EINTR || errno == EAGAIN || errno == EWOULDBLOCK) {
+                        continue;
+                    }
+                    return false;
+                }
+                total_sent += static_cast<size_t>(sent);
+            }
+            return true;
+        };
+
+        if (!send_all_plain(raw_resp)) {
+            return;
+        }
+        if (response.status_code == 101) {
+            const std::string initial_frame = crypto::WebSocketRfc6455::EncodeServerFrame(
+                crypto::WebSocketRfc6455::kOpcodeText,
+                stack_runtime_.SerializeL6FrameJson("scenario-zero"));
+            (void)send_all_plain(initial_frame);
+
+            std::string ws_rx;
+            if (header_end_pos != std::string::npos && raw_req.size() > header_end_pos) {
+                ws_rx = raw_req.substr(header_end_pos);
+            }
+            auto process_ws_rx = [&]() -> bool {
+                crypto::WebSocketFrame in_frame{};
+                size_t consumed = 0U;
+                while (crypto::WebSocketRfc6455::DecodeClientFrame(ws_rx, in_frame, &consumed)) {
+                    ws_rx.erase(0U, consumed);
+                    std::string out_frame;
+                    bool should_close = false;
+                    BuildWebSocketReplyFrame(in_frame, out_frame, should_close);
+                    if (!out_frame.empty()) {
+                        (void)send_all_plain(out_frame);
+                    }
+                    if (should_close) {
+                        return false;
+                    }
+                }
+                return true;
+            };
+            if (!process_ws_rx()) {
+                return;
+            }
+            std::array<char, 2048> ws_chunk{};
+            for (int iter = 0; iter < 8; ++iter) {
+                pollfd rpfd{};
+                rpfd.fd = client_fd;
+                rpfd.events = POLLIN;
+                if (::poll(&rpfd, 1, 25) <= 0 || (rpfd.revents & POLLIN) == 0) {
                     continue;
                 }
-                break;
+                const ssize_t n = ::recv(client_fd, ws_chunk.data(), ws_chunk.size(), 0);
+                if (n <= 0) {
+                    break;
+                }
+                ws_rx.append(ws_chunk.data(), static_cast<size_t>(n));
+                if (!process_ws_rx()) {
+                    return;
+                }
             }
-            total_sent += static_cast<size_t>(sent);
         }
     }
 
@@ -2051,32 +2406,111 @@ private:
         const HttpResponse response = HandleRequest(request);
         const std::string raw_resp = response.ToString();
 
-        size_t total_sent = 0U;
-        for (int attempt = 0; attempt < 80 && total_sent < raw_resp.size(); ++attempt) {
-            const int sent = ::SSL_write(
-                ssl,
-                raw_resp.data() + total_sent,
-                static_cast<int>(raw_resp.size() - total_sent));
-            if (sent > 0) {
-                total_sent += static_cast<size_t>(sent);
-                continue;
+        auto send_all_tls = [&](std::string_view out_bytes) -> bool {
+            size_t total_sent = 0U;
+            for (int attempt = 0; attempt < 80 && total_sent < out_bytes.size(); ++attempt) {
+                const int sent = ::SSL_write(
+                    ssl,
+                    out_bytes.data() + total_sent,
+                    static_cast<int>(out_bytes.size() - total_sent));
+                if (sent > 0) {
+                    total_sent += static_cast<size_t>(sent);
+                    continue;
+                }
+                const int err = ::SSL_get_error(ssl, sent);
+                if (err == SSL_ERROR_WANT_READ || err == SSL_ERROR_WANT_WRITE) {
+                    pollfd pfd{};
+                    pfd.fd = client_fd;
+                    pfd.events = (err == SSL_ERROR_WANT_READ) ? POLLIN : POLLOUT;
+                    (void)::poll(&pfd, 1, 25);
+                    continue;
+                }
+                break;
             }
-            const int err = ::SSL_get_error(ssl, sent);
-            if (err == SSL_ERROR_WANT_READ || err == SSL_ERROR_WANT_WRITE) {
-                pollfd pfd{};
-                pfd.fd = client_fd;
-                pfd.events = (err == SSL_ERROR_WANT_READ) ? POLLIN : POLLOUT;
-                (void)::poll(&pfd, 1, 25);
-                continue;
+            return (total_sent == out_bytes.size());
+        };
+
+        const bool resp_sent = send_all_tls(raw_resp);
+        if (resp_sent && response.status_code == 101) {
+            const std::string initial_frame = crypto::WebSocketRfc6455::EncodeServerFrame(
+                crypto::WebSocketRfc6455::kOpcodeText,
+                stack_runtime_.SerializeL6FrameJson("scenario-zero"));
+            (void)send_all_tls(initial_frame);
+
+            std::string ws_rx;
+            if (header_end_pos != std::string::npos && raw_req.size() > header_end_pos) {
+                ws_rx = raw_req.substr(header_end_pos);
             }
-            break;
+            auto process_ws_rx_tls = [&]() -> bool {
+                crypto::WebSocketFrame in_frame{};
+                size_t consumed = 0U;
+                while (crypto::WebSocketRfc6455::DecodeClientFrame(ws_rx, in_frame, &consumed)) {
+                    ws_rx.erase(0U, consumed);
+                    std::string out_frame;
+                    bool should_close = false;
+                    BuildWebSocketReplyFrame(in_frame, out_frame, should_close);
+                    if (!out_frame.empty()) {
+                        (void)send_all_tls(out_frame);
+                    }
+                    if (should_close) {
+                        return false;
+                    }
+                }
+                return true;
+            };
+            if (process_ws_rx_tls()) {
+                std::array<char, 2048> ws_chunk{};
+                for (int iter = 0; iter < 10; ++iter) {
+                    const int n = ::SSL_read(ssl, ws_chunk.data(), static_cast<int>(ws_chunk.size()));
+                    if (n > 0) {
+                        ws_rx.append(ws_chunk.data(), static_cast<size_t>(n));
+                        if (!process_ws_rx_tls()) {
+                            break;
+                        }
+                        continue;
+                    }
+                    const int err = ::SSL_get_error(ssl, n);
+                    if (err == SSL_ERROR_WANT_READ || err == SSL_ERROR_WANT_WRITE) {
+                        pollfd pfd{};
+                        pfd.fd = client_fd;
+                        pfd.events = (err == SSL_ERROR_WANT_READ) ? POLLIN : POLLOUT;
+                        if (::poll(&pfd, 1, 25) <= 0) {
+                            break;
+                        }
+                        continue;
+                    }
+                    break;
+                }
+            }
         }
         (void)::SSL_shutdown(ssl);
         ::SSL_free(ssl);
-        return (total_sent == raw_resp.size());
+        return resp_sent;
     }
 #endif
 #endif
+
+    static void BuildWebSocketReplyFrame(
+        const crypto::WebSocketFrame& in_frame,
+        std::string&                  out_encoded_frame,
+        bool&                         out_should_close
+    ) {
+        out_encoded_frame.clear();
+        out_should_close = false;
+        if (in_frame.opcode == crypto::WebSocketRfc6455::kOpcodePing) {
+            out_encoded_frame = crypto::WebSocketRfc6455::EncodeServerFrame(
+                crypto::WebSocketRfc6455::kOpcodePong, in_frame.payload);
+        } else if (in_frame.opcode == crypto::WebSocketRfc6455::kOpcodeText) {
+            out_encoded_frame = crypto::WebSocketRfc6455::EncodeServerFrame(
+                crypto::WebSocketRfc6455::kOpcodeText,
+                std::string("{\"ok\":true,\"ws\":\"v1\",\"echo\":true,\"bytes\":") +
+                    std::to_string(in_frame.payload.size()) + "}");
+        } else if (in_frame.opcode == crypto::WebSocketRfc6455::kOpcodeClose) {
+            out_encoded_frame = crypto::WebSocketRfc6455::EncodeServerFrame(
+                crypto::WebSocketRfc6455::kOpcodeClose, "");
+            out_should_close = true;
+        }
+    }
 
     [[nodiscard]] crypto::CapabilityVerifyStatus VerifyCapabilityHeader(
         std::string_view token,
@@ -2339,6 +2773,7 @@ private:
             << "  \"tls_min_version\": \"TLSv1.3\",\n"
             << "  \"gw_l6_uds_path\": \"" << oasis::stack::json_util::Escape(commons_uds_path_) << "\",\n"
             << "  \"ed25519_verifier_active\": " << (has_ed25519_pubkey_ ? "true" : "false") << ",\n"
+            << "  \"wss_rfc6455_enabled\": true,\n"
             << "  \"intent_u_turn\": \"Human -> L6 -> L5 -> L4 -> [upward-yield] -> L5 -> L6 -> L7\",\n"
             << "  \"read_only_hood_layers\": [\"l2\", \"l3\", \"l4\", \"l5\", \"l7\"]\n"
             << "}\n";

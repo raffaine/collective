@@ -22,6 +22,10 @@ EXECD_BIN = os.path.join(BUILD_DIR, "col_execd")
 KMSD_BIN = os.path.join(BUILD_DIR, "col_kmsd")
 COMMONSD_BIN = os.path.join(BUILD_DIR, "col_commonsd")
 ADVERSARYD_BIN = os.path.join(BUILD_DIR, "col_adversaryd")
+ENGINE_BIN = os.path.join(BUILD_DIR, "oasis_engine")
+REPO_ROOT = os.path.abspath(os.path.join(SCRIPT_DIR, "../../../.."))
+SDD_COMPILER = os.path.join(REPO_ROOT, "tools/sdd_compiler/sdd_compiler.py")
+BPMN_XML = os.path.join(REPO_ROOT, "core/4_orchestrator/workflows/wave_a_zero_software.bpmn")
 
 TOTAL_SHM_SIZE = 65728
 RING_CAPACITY = 1024
@@ -316,6 +320,164 @@ def test_multi_daemon_uds_chain_and_crdt(require_host_uds=False):
             )
 
 
+def _run_uds_pipeline(launch_specs, expected_socks, duration_s=1.0):
+    procs = []
+    outputs = {}
+    try:
+        for name, cmd in launch_specs:
+            proc = subprocess.Popen(
+                cmd,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.STDOUT,
+                text=True,
+            )
+            procs.append((name, proc))
+            time.sleep(0.05)
+
+        deadline = time.time() + 3.0
+        while time.time() < deadline:
+            if all(os.path.exists(s) for s in expected_socks):
+                break
+            time.sleep(0.05)
+
+        for s in expected_socks:
+            assert_true(os.path.exists(s), f"Expected UDS socket present: {os.path.basename(s)}")
+
+        time.sleep(duration_s)
+    finally:
+        for name, proc in procs:
+            if proc.poll() is None:
+                proc.terminate()
+        for name, proc in procs:
+            try:
+                out, _ = proc.communicate(timeout=4)
+            except subprocess.TimeoutExpired:
+                proc.kill()
+                out, _ = proc.communicate(timeout=4)
+            outputs[name] = out or ""
+            assert_true(
+                proc.returncode in (0, -15, 143, -2, 130),
+                f"{name} clean exit on SIGTERM (rc={proc.returncode})",
+            )
+    return outputs
+
+
+def test_sprint34_inward_wave_potw_franchise_and_upward_compile(require_host_uds=False):
+    import tempfile
+
+    print("\n[TEST H] Sprint 34 Inward Migration Wave (L7->L2->UHAI), PoTW, Franchise Delta & Upward Compile...")
+
+    # H1: 6-daemon inward Migration Wave chain (col_adversaryd has NO --uds-out!)
+    with tempfile.TemporaryDirectory(dir="/tmp", prefix="col_h1_") as h1_dir:
+        can_connect_uds = _probe_af_unix_connect_allowed(h1_dir)
+        l2_l3 = os.path.join(h1_dir, "l2_l3.sock")
+        l3_l4 = os.path.join(h1_dir, "l3_l4.sock")
+        l4_l5 = os.path.join(h1_dir, "l4_l5.sock")
+        l5_l6 = os.path.join(h1_dir, "l5_l6.sock")
+        l6_l7 = os.path.join(h1_dir, "l6_l7.sock")
+        spool_file = os.path.join(h1_dir, "dtn_spool.dat")
+
+        h1_outputs = _run_uds_pipeline(
+            [
+                ("col_meshd", [MESHD_BIN, "--frequency", "25", "--uds-in", l2_l3, "--dtn-spool", spool_file, "--dtn-spool-bytes", "65536"]),
+                ("col_storaged", [STORAGED_BIN, "--frequency", "25", "--uds-in", l3_l4, "--uds-out", l2_l3]),
+                ("col_execd", [EXECD_BIN, "--frequency", "25", "--uds-in", l4_l5, "--uds-out", l3_l4]),
+                ("col_kmsd", [KMSD_BIN, "--frequency", "25", "--uds-in", l5_l6, "--uds-out", l4_l5]),
+                ("col_adversaryd", [ADVERSARYD_BIN, "--frequency", "25", "--uds-in", l6_l7]),
+                ("col_commonsd", [COMMONSD_BIN, "--frequency", "25", "--poll-l7-wave", l6_l7, "--uds-out", l5_l6]),
+            ],
+            [l2_l3, l3_l4, l4_l5, l5_l6, l6_l7],
+            duration_s=1.1,
+        )
+        if can_connect_uds or require_host_uds:
+            assert_true("MIGWAVE_FORWARDED_L6_TO_L5" in h1_outputs.get("col_commonsd", ""), "H1: col_commonsd polled & forwarded L7 wave to L5")
+            assert_true("MIGWAVE_ONBOARDED_R6" in h1_outputs.get("col_kmsd", ""), "H1: col_kmsd onboarded wave cohort into R6 & relayed to L4")
+            assert_true("MIGWAVE_FORWARDED_L4_TO_L3" in h1_outputs.get("col_execd", ""), "H1: col_execd forwarded wave L4->L3")
+            assert_true("CRDT_MIGWAVE_COMMITTED" in h1_outputs.get("col_storaged", ""), "H1: col_storaged committed wave delta & relayed to L2")
+            assert_true("MIGWAVE_TERMINATED_UHAI" in h1_outputs.get("col_meshd", ""), "H1: col_meshd terminated wave in UHAI & DTN spool")
+        else:
+            print("  [SANDBOX-INFO] H1 UDS hops skipped verification under Seatbelt AF_UNIX restriction.")
+
+    # H2a: Outward PoTW Attestation L3 -> L4 -> L5
+    with tempfile.TemporaryDirectory(dir="/tmp", prefix="col_h2p_") as h2p_dir:
+        can_connect_uds = _probe_af_unix_connect_allowed(h2p_dir)
+        l3_l4 = os.path.join(h2p_dir, "l3_l4.sock")
+        l4_l5 = os.path.join(h2p_dir, "l4_l5.sock")
+        h2p_outputs = _run_uds_pipeline(
+            [
+                ("col_kmsd", [KMSD_BIN, "--frequency", "25", "--uds-in", l4_l5]),
+                ("col_execd", [EXECD_BIN, "--frequency", "25", "--uds-in", l3_l4, "--uds-out", l4_l5]),
+                ("col_storaged", [STORAGED_BIN, "--frequency", "25", "--uds-out", l3_l4, "--emit-potw-migrant-hash", "777001"]),
+            ],
+            [l3_l4, l4_l5],
+            duration_s=0.6,
+        )
+        if can_connect_uds or require_host_uds:
+            assert_true("POTW_ATTEST_TX_L3_TO_L4" in h2p_outputs.get("col_storaged", ""), "H2a: col_storaged emitted POTW_ATTEST")
+            assert_true("POTW_ATTEST_FORWARDED_L4_TO_L5" in h2p_outputs.get("col_execd", ""), "H2a: col_execd forwarded POTW_ATTEST")
+            assert_true("POTW_PROMOTED_R3 did_hash=777001 ok=1" in h2p_outputs.get("col_kmsd", ""), "H2a: col_kmsd promoted R6->R3 via PoTW")
+
+    # H2b: Inward Franchise Delta L6 -> L5 -> L4
+    with tempfile.TemporaryDirectory(dir="/tmp", prefix="col_h2f_") as h2f_dir:
+        can_connect_uds = _probe_af_unix_connect_allowed(h2f_dir)
+        l4_l5 = os.path.join(h2f_dir, "l4_l5.sock")
+        l5_l6 = os.path.join(h2f_dir, "l5_l6.sock")
+        h2f_outputs = _run_uds_pipeline(
+            [
+                ("col_execd", [EXECD_BIN, "--frequency", "25", "--uds-in", l4_l5]),
+                ("col_kmsd", [KMSD_BIN, "--frequency", "25", "--uds-in", l5_l6, "--uds-out", l4_l5]),
+                ("col_commonsd", [COMMONSD_BIN, "--frequency", "25", "--emit-franchise-delta", "--uds-out", l5_l6]),
+            ],
+            [l4_l5, l5_l6],
+            duration_s=0.6,
+        )
+        if can_connect_uds or require_host_uds:
+            assert_true("FRANCHISE_DELTA_TX_L6_TO_L5" in h2f_outputs.get("col_commonsd", ""), "H2b: col_commonsd emitted FRANCHISE_DELTA")
+            assert_true("FRANCHISE_DELTA_TRUST_GATED" in h2f_outputs.get("col_kmsd", ""), "H2b: col_kmsd gated FRANCHISE_DELTA")
+            assert_true("FRANCHISE_DELTA_VERIFIED_L4" in h2f_outputs.get("col_execd", ""), "H2b: col_execd verified franchise safety gates")
+
+    # H3: STORY-5.5 & SS-EP12-003 CLI E2E (runs in BOTH sandbox and host)
+    with tempfile.TemporaryDirectory(dir="/tmp", prefix="col_h3_") as h3_dir:
+        trace_json = os.path.join(h3_dir, "trace.json")
+        bundle_dir = os.path.join(h3_dir, "bundle")
+        assert_true(os.path.exists(ENGINE_BIN), f"oasis_engine binary present ({ENGINE_BIN})")
+        p_eng = subprocess.run(
+            [ENGINE_BIN, "--sitl", "--ticks", "5", "--export-trace", trace_json],
+            capture_output=True, text=True, check=False, timeout=15,
+        )
+        assert_true(p_eng.returncode == 0 and os.path.exists(trace_json), "H3: oasis_engine --sitl --ticks 5 --export-trace succeeded")
+        with open(trace_json, encoding="utf-8") as tf:
+            assert_true("oasis.simulation_failure_trace.v1" in tf.read(), "H3: exported trace contains v1 schema")
+
+        p_comp = subprocess.run(
+            [sys.executable, SDD_COMPILER, "compile-upward", "--trace", trace_json, "--out-dir", bundle_dir],
+            capture_output=True, text=True, check=False, timeout=10,
+        )
+        assert_true(p_comp.returncode == 0, "H3: sdd_compiler.py compile-upward succeeded")
+
+        refined_wf = os.path.join(bundle_dir, "etc/collective/workflows/refined_policy.bpmn.json")
+        p_pol = subprocess.run(
+            [EXECD_BIN, "--validate-policy", refined_wf],
+            capture_output=True, text=True, check=False, timeout=5,
+        )
+        assert_true(p_pol.returncode == 0 and "POLICY_VALID|" in p_pol.stdout, "H3: col_execd --validate-policy accepted upward bundle")
+
+        p_xml = subprocess.run(
+            [EXECD_BIN, "--validate-bpmn-xml", BPMN_XML],
+            capture_output=True, text=True, check=False, timeout=5,
+        )
+        assert_true(
+            p_xml.returncode == 0 and "BPMN_XML_VALID|process_id=wf_zero_software_lifecycle|phases=5|dormant=1" in p_xml.stdout,
+            "H3: col_execd --validate-bpmn-xml verified wave_a_zero_software.bpmn",
+        )
+
+        p_kms = subprocess.run(
+            [KMSD_BIN, "--once"],
+            capture_output=True, text=True, check=False, timeout=5,
+        )
+        assert_true(p_kms.returncode == 0 and "frost_verified=1" in p_kms.stdout, "H3: col_kmsd --once verified cryptographic FROST quorum")
+
+
 def main():
     print("=================================================================")
     print("=== Empirical Challenger: Daemon Lifecycle & Concurrency Suite ===")
@@ -324,6 +486,7 @@ def main():
     require_host_uds = "--require-host-uds" in sys.argv
     if "--only-uds" in sys.argv:
         test_multi_daemon_uds_chain_and_crdt(require_host_uds=require_host_uds)
+        test_sprint34_inward_wave_potw_franchise_and_upward_compile(require_host_uds=require_host_uds)
         print("\n=================================================================")
         if failures == 0:
             print(">>> UDS MULTI-DAEMON ADVERSARIAL TEST PASSED (0 FAILURES) <<<")
@@ -345,6 +508,7 @@ def main():
     test_rapid_signal_cycles()
     test_real_shm_airgap_filtering()
     test_multi_daemon_uds_chain_and_crdt(require_host_uds=require_host_uds)
+    test_sprint34_inward_wave_potw_franchise_and_upward_compile(require_host_uds=require_host_uds)
 
     print("\n=================================================================")
     if failures == 0:

@@ -141,20 +141,47 @@ int main(int argc, char* argv[]) {
             const uint64_t lead_did_hash = cohort.front().migrant_did_hash;
             engine.RecordLayer3HomeostasisAndPoTWAttestation(
                 lead_did_hash, 7, 36'000'000'000'000LL, 1007, &promotion_channel);
-            engine.ExecuteFrostStewardVouchCeremony(
+
+            std::array<uint8_t, 32> frost_group_seed{};
+            frost_group_seed.fill(0x5AU);
+            std::array<uint8_t, 32> frost_group_pub{};
+            std::vector<oasis::stack::crypto::FrostParticipantSecret> all_stewards;
+            if (!oasis::stack::crypto::FrostThreshold::DealerKeygen(
+                    2U, 3U, frost_group_seed, frost_group_pub, all_stewards)) {
+                std::cerr << "[col-kmsd] ERROR: FROST DealerKeygen failed in --once\n";
+                return 1;
+            }
+            std::vector<oasis::stack::crypto::FrostParticipantSecret> quorum_stewards{
+                all_stewards[0], all_stewards[1]
+            };
+            std::array<uint8_t, 64> frost_sig{};
+            const bool frost_ok = engine.ExecuteCryptographicFrostStewardVouchCeremony(
                 lead_did_hash,
                 30,
                 {"did:peer:steward:alpha", "did:peer:steward:beta"},
-                1037,
+                frost_group_pub,
+                quorum_stewards,
+                all_stewards,
+                9001ULL,
+                1037ULL,
+                frost_sig,
                 &promotion_channel);
+            std::cout << "[col-kmsd] Completed single assimilation cycle (migrants="
+                      << engine.GetAllMigrants().size()
+                      << ", promotions=" << engine.GetEmittedPromotions().size()
+                      << ", r0_burn_cents=" << citizen_standing.net_monthly_fiat_burn_cents
+                      << ", can_co_sign=" << (citizen_standing.can_co_sign_domain_governance ? 1 : 0)
+                      << ", frost_verified=" << (frost_ok ? 1 : 0)
+                      << ")\n";
+            return frost_ok ? 0 : 1;
         }
         std::cout << "[col-kmsd] Completed single assimilation cycle (migrants="
                   << engine.GetAllMigrants().size()
                   << ", promotions=" << engine.GetEmittedPromotions().size()
                   << ", r0_burn_cents=" << citizen_standing.net_monthly_fiat_burn_cents
                   << ", can_co_sign=" << (citizen_standing.can_co_sign_domain_governance ? 1 : 0)
-                  << ")\n";
-        return 0;
+                  << ", frost_verified=0)\n";
+        return 1;
     }
 
     const uint64_t tick_ns_total = 1'000'000'000ULL / static_cast<uint64_t>(frequency_hz);
@@ -170,9 +197,65 @@ int main(int argc, char* argv[]) {
         }
         if (uds_in_server.IsListening()) {
             (void)uds_in_server.StepAcceptAndProcessOnce(0, [&](std::string_view frame) {
+                if (frame.rfind(oasis::stack::ipc::kMigrationWaveFramePrefix, 0U) == 0U) {
+                    uint8_t src_l = 0U;
+                    uint8_t dst_l = 0U;
+                    oasis::uhai::MigrationWaveArrivalEvent wave_ev{};
+                    if (oasis::stack::ipc::DecodeMigrationWaveUdsFrame(frame, src_l, dst_l, wave_ev) &&
+                        src_l == 6U && dst_l == 5U) {
+                        wave_ev.initial_trust_ring = 6U;
+                        (void)engine.RegisterMigrantCohortFromWave(wave_ev);
+                        if (oasis::stack::ipc::EncodeMigrationWaveUdsFrame(5U, 4U, wave_ev, pending_relay_frame)) {
+                            has_pending_relay = true;
+                        }
+                        std::cout << "[col-kmsd] MIGWAVE_ONBOARDED_R6 wave_id=" << wave_ev.wave_id
+                                  << " cohort=" << wave_ev.cohort_size << std::endl;
+                        return std::string("ACK|COL-KMSD|MIGWAVE_R6");
+                    }
+                    return std::string("ERR|COL-KMSD|INVALID_MIGWAVE");
+                }
+                if (frame.rfind(oasis::stack::ipc::kPotwAttestationFramePrefix, 0U) == 0U) {
+                    uint8_t src_l = 0U;
+                    uint8_t dst_l = 0U;
+                    uint64_t did_hash = 0ULL;
+                    uint16_t days = 0U;
+                    int64_t sweat_uj = 0LL;
+                    uint64_t hlc = 0ULL;
+                    if (oasis::stack::ipc::DecodePotwAttestationUdsFrame(
+                            frame, src_l, dst_l, did_hash, days, sweat_uj, hlc) &&
+                        src_l == 4U && dst_l == 5U) {
+                        const bool promoted = engine.RecordLayer3HomeostasisAndPoTWAttestation(
+                            did_hash, days, sweat_uj, hlc, &promotion_channel);
+                        std::cout << "[col-kmsd] POTW_PROMOTED_R3 did_hash=" << did_hash
+                                  << " ok=" << (promoted ? 1 : 0) << std::endl;
+                        return promoted ? std::string("ACK|COL-KMSD|POTW_PROMOTED_R3")
+                                        : std::string("ERR|COL-KMSD|POTW_INELIGIBLE");
+                    }
+                    return std::string("ERR|COL-KMSD|INVALID_POTW");
+                }
+                if (frame.rfind(oasis::stack::ipc::kFranchiseDeltaFramePrefix, 0U) == 0U) {
+                    uint8_t src_l = 0U;
+                    uint8_t dst_l = 0U;
+                    uint64_t parent_h = 0ULL;
+                    uint64_t fork_h = 0ULL;
+                    uint32_t haccp_mk = 0U;
+                    uint32_t cold_mk = 0U;
+                    uint8_t loto = 0U;
+                    if (oasis::stack::ipc::DecodeFranchiseDeltaUdsFrame(
+                            frame, src_l, dst_l, parent_h, fork_h, haccp_mk, cold_mk, loto) &&
+                        src_l == 6U && dst_l == 5U) {
+                        if (oasis::stack::ipc::EncodeFranchiseDeltaUdsFrame(
+                                5U, 4U, parent_h, fork_h, haccp_mk, cold_mk, loto, pending_relay_frame)) {
+                            has_pending_relay = true;
+                        }
+                        std::cout << "[col-kmsd] FRANCHISE_DELTA_TRUST_GATED fork=" << fork_h << std::endl;
+                        return std::string("ACK|COL-KMSD|FRANCHISE_DELTA");
+                    }
+                    return std::string("ERR|COL-KMSD|INVALID_FRANCHISE_DELTA");
+                }
                 pending_relay_frame = "UDS_HOP|L5_KMSD->L6_COMMONSD|GATE=R1_VERIFIED|" + std::string(frame);
                 has_pending_relay = true;
-                std::cout << "[col-kmsd] UDS RX " << uds_in_path << ": " << frame << "\n";
+                std::cout << "[col-kmsd] UDS RX " << uds_in_path << ": " << frame << std::endl;
                 return std::string("ACK|COL-KMSD");
             });
         }
