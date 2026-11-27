@@ -30,7 +30,7 @@ $$\mathcal{F}_{\mathrm{alpha}} = \frac{2500 \cdot S_{\mathrm{tol}} + 2000 \cdot 
 
 | Pillar Variable | Weight (`bp`) | 64-Bit Integer Formula & Physical Meaning |
 | :--- | :--- | :--- |
-| **$S_{\mathrm{tol}}$ (Dimensional & Thermodynamic Fidelity)** | `2500 bp` | $S_{\mathrm{tol}} = \min\!\left(10000,\; \frac{10000 \cdot N_{\mathrm{pass\_metrology}}}{N_{\mathrm{total\_artifacts}}}\right) - P_{\mathrm{exergy\_overrun\_bp}}$. Measures the fraction of fabricated and repaired artifacts passing Metrology Gate dimensional tolerances (`um`) within the blueprint's predicted embodied exergy budget (`exergyBudgetJ`). |
+| **$S_{\mathrm{tol}}$ (Dimensional & Thermodynamic Fidelity)** | `2500 bp` | $S_{\mathrm{tol}} = \min\!\left(10000,\; \frac{10000 \cdot N_{\mathrm{pass\_metrology}}}{N_{\mathrm{total\_artifacts}}}\right) - P_{\mathrm{exergy\_overrun\_bp}}$. Measures the fraction of fabricated and repaired artifacts passing Metrology Gate dimensional tolerances (`um`) within the blueprint's predicted embodied exergy budget (`exergyBudgetUj`). |
 | **$S_{\mathrm{tool}}$ (Tool Library Custody & Fleet Availability)** | `2000 bp` | $S_{\mathrm{tool}} = \frac{5000 \cdot N_{\mathrm{tools\_ready}}}{N_{\mathrm{tools\_catalog}}} + \frac{5000 \cdot N_{\mathrm{on\_time\_custody}}}{N_{\mathrm{total\_leases}}}$. Measures ready-to-borrow portable tool availability in Domain B plus predictive Stage III bearing maintenance uptime (**Zero-Stat Liberation**) in Domain A. |
 | **$S_{\mathrm{circ}}$ (Circular Material & Retrofit Autarky)** | `2000 bp` | $S_{\mathrm{circ}} = \frac{6000 \cdot M_{\mathrm{salvaged\_mg}}}{M_{\mathrm{total\_stock\_mg}}} + \frac{4000 \cdot N_{\mathrm{stage2\_3\_machines}}}{N_{\mathrm{total\_machines}}}$. Measures the mass ratio (`mg`) of salvaged/disassembled `fBOM` stock to total stock consumed, combined with the fraction of workshop machines liberated into Stage II Right-to-Repair Hybrid Retrofits or Stage III Open-Spec hardware ($10{,}000 - D_t$). |
 | **$S_{\mathrm{safety}}$ (Zero-Harm Interlock & Ergonomic Integrity)** | `2000 bp` | $S_{\mathrm{safety}} = 10000 - P_{\mathrm{interlock\_fault\_bp}} - P_{\mathrm{acoustic\_particulate\_breach\_bp}} - P_{\mathrm{sigma\_burnout\_bp}}$. Measures `< 5 ms` E-Stop readiness, zero uncredentialed tool activations, compliance with `EnvelopingBoundaryLeaseV50` (`cB`, `mW`, `ng/m^3`), and `Scenario Sigma` steward load distribution ($\le 4{,}000\,\mathrm{bp}$ per steward). |
@@ -390,7 +390,7 @@ $$\mathcal{F}_{\mathrm{alpha}} = \frac{2500 \cdot S_{\mathrm{tol}} + 2000 \cdot 
   "cribStorageAndExergyVerification": {
     "totalStagedInputStorageVolumeCm3": 4890,
     "cribAvailableFreeRackVolumeCm3": 142000,
-    "totalExergyBudgetJ": 1850000
+    "totalExergyBudgetUj": 1850000000000
   }
 }
 ```
@@ -525,7 +525,7 @@ $$\mathcal{F}_{\mathrm{alpha}} = \frac{2500 \cdot S_{\mathrm{tol}} + 2000 \cdot 
   "cribStorageAndExergyVerification": {
     "totalStagedInputStorageVolumeCm3": 98000,
     "cribAvailableFreeRackVolumeCm3": 450000,
-    "totalExergyBudgetJ": 4200000
+    "totalExergyBudgetUj": 4200000000000
   }
 }
 ```
@@ -653,7 +653,7 @@ $$\mathcal{F}_{\mathrm{alpha}} = \frac{2500 \cdot S_{\mathrm{tol}} + 2000 \cdot 
   "cribStorageAndExergyVerification": {
     "totalStagedInputStorageVolumeCm3": 145200,
     "cribAvailableFreeRackVolumeCm3": 450000,
-    "totalExergyBudgetJ": 5100000
+    "totalExergyBudgetUj": 5100000000000
   }
 }
 ```
@@ -675,16 +675,20 @@ $$\mathcal{F}_{\mathrm{alpha}} = \frac{2500 \cdot S_{\mathrm{tol}} + 2000 \cdot 
   "blueprintClass": "WheeledYearRoundHerbPlanterBlueprintV50",
   "blueprintSpecificationCid": "urn:cid:bafkreiwheeledyearroundherbplanterv50",
   "executableBpmnProcessId": "AlphaWheeledYearRoundHerbPlanterBlueprintProcess",
-  "casterSwivelWheelsCount": 4,
-  "footBrakeLockingCastersCount": 2,
-  "subIrrigatedReservoirCapacityMl": 18000,
-  "wetSoilLoadCapacityMg": 120000000,
-  "removableFrostClocheCanopyIncluded": true,
-  "dynamicPermacultureZoneMobilityEnabled": true,
+  "blueprintSpecification": {
+    "type": "WheeledYearRoundHerbPlanterBlueprintV50",
+    "casterSwivelWheelsCount": 4,
+    "footBrakeLockingCastersCount": 2,
+    "subIrrigatedReservoirCapacityMl": 18000,
+    "wetSoilLoadCapacityMg": 120000000,
+    "removableFrostClocheCanopyIncluded": true,
+    "dynamicPermacultureZoneMobilityEnabled": true
+  },
   "visualArtifactBundle": {
     "type": "VisualArtifactBundleV50",
     "gltfExplodedViewCid": "urn:cid:bafybeigltfwheeledherbplanterexplodedv50",
     "stepCadGeometryCid": "urn:cid:bafybeistepwheeledherbplanterbrepv50",
+    "stepAssetHostCamOnly": true,
     "svgNestingLayoutCid": "urn:cid:bafybeisvgherbplanterslatsnestingv50",
     "eInkAssemblyCardCid": "urn:cid:bafkreieink1bitwheeledherbplantercardv50"
   },
@@ -810,12 +814,12 @@ $$\mathcal{F}_{\mathrm{alpha}} = \frac{2500 \cdot S_{\mathrm{tol}} + 2000 \cdot 
   "cribStorageAndExergyVerification": {
     "totalStagedInputStorageVolumeCm3": 84000,
     "cribAvailableFreeRackVolumeCm3": 450000,
-    "totalExergyBudgetJ": 2350000
+    "totalExergyBudgetUj": 2350000000000
   }
 }
 ```
 * **Stage 4 Deterministic Read-Back (EN):**
-  > *"Executing Blueprint 3 `WheeledYearRoundHerbPlanterBlueprintV50` (`bafkreiwheeledyearroundherbplanterv50`, waist-high accessible `900x500x850 mm` mobile planter on 4 swivel casters with 2 foot-brakes, `120.0 kg` wet-soil rating):*
+  > *"Executing Blueprint 3 `WheeledYearRoundHerbPlanterBlueprintV50` (`bafkreiwheeledyearroundherbplanterv50`, waist-high accessible `900x500x850 mm` mobile planter on 4 swivel casters with 2 foot-brakes, `120.0 kg` wet-soil rating, exergy budget `2.35 MJ` / `2,350,000,000,000 uJ`; `0 STEP` in `L1b` WASM):*
   > *1. **Timber Box & Wheeled Base Branch (`cell-cnc-gantry-01`, `Scenario Eta` -> `Scenario Alpha` Pre-Cut Stock):** Found `DEVELOPED_INTERMEDIATE` pre-cut rot-resistant Eucalyptus slats (`52,000 cm^3`, `9.40 kg`) — **bypassing rough-sawing and 4-side planing**. Milling Kigumi dovetail planter corners, root-partitioned mint pocket, and push handle; re-cataloging `350.0 g` offcuts as herb label stakes (`11r`).*
   > *2. **18.0 L Sub-Irrigated Wicking Basin & TPU Wheel Treads (`cell-3dprint-voron-01`, `Scenario Mu` Feedstock):** Extruding `2.60 kg` of food-safe recycled PETG and TPU 95A into an `18,000 mL` (`18.0 L`, 14-day self-watering) capillary wicking reservoir with float sight-tube and 4 non-marking caster tires.*
   > *3. **Locking Swivel Caster Forks & Frost Cloche (`Scenario Theta` + `Scenario Nu`):** Mounting 4 stainless `304` swivel caster forks with `6204-2RS` bearings (`1.60 kg`) and fitting `Scenario Nu`'s needle-punched hemp capillary mat + snap-on winter frost cloche (`600.0 g`, `removableFrostClocheCanopyIncluded: true`).*
@@ -832,18 +836,24 @@ $$\mathcal{F}_{\mathrm{alpha}} = \frac{2500 \cdot S_{\mathrm{tol}} + 2000 \cdot 
   "blueprintClass": "ScaledHydronicHeatCaptureManifoldBlueprintV50",
   "blueprintSpecificationCid": "urn:cid:bafkreiscaledhydronicheatcapturev50",
   "executableBpmnProcessId": "AlphaScaledHydronicHeatCaptureBlueprintProcess",
-  "hydronicScalingStage": "STAGE_1_TO_STAGE_2_MODULAR_EXPANSION_SKID_1500W_TO_12KW",
-  "thermalCaptureCapacityMw": 4800000,
-  "thermalCaptureEfficiencyBp": 8850,
-  "modularExpansionPortsCount": 6,
-  "potableWaterGalvanicIsolationVerified": true,
-  "showerAntiScaldCutoffTempMk": 321150,
-  "legionellaPasteurizationTempMk": 333150,
-  "computeFollowsHeatDispatchEnabled": true,
+  "blueprintSpecification": {
+    "type": "ScaledHydronicHeatCaptureManifoldBlueprintV50",
+    "hydronicScalingStage": "STAGE_2_POD_RACK_AND_HEARTH_FLUE_1500W_TO_12KW",
+    "thermalCaptureCapacityMw": 4800000,
+    "thermalCaptureEfficiencyBp": 8850,
+    "modularExpansionPortsCount": 6,
+    "potableWaterGalvanicIsolationVerified": true,
+    "showerAntiScaldCutoffTempMk": 321150,
+    "legionellaPasteurizationTempMk": 333150,
+    "stage1SolarSsrPasteurizationPaired": true,
+    "nocturnalQuietVetoPriorityFloor": 980,
+    "computeFollowsHeatDispatchEnabled": true
+  },
   "visualArtifactBundle": {
     "type": "VisualArtifactBundleV50",
     "gltfExplodedViewCid": "urn:cid:bafybeigltfhydronicheatcaptureexplodedv50",
     "stepCadGeometryCid": "urn:cid:bafybeistepcopperand316lmanifoldbrepv50",
+    "stepAssetHostCamOnly": true,
     "svgNestingLayoutCid": "urn:cid:bafybeisvghydronicskidandwooljacketv50",
     "eInkAssemblyCardCid": "urn:cid:bafkreieink1bithydronicmanifoldcardv50"
   },
@@ -940,13 +950,13 @@ $$\mathcal{F}_{\mathrm{alpha}} = \frac{2500 \cdot S_{\mathrm{tol}} + 2000 \cdot 
   "cribStorageAndExergyVerification": {
     "totalStagedInputStorageVolumeCm3": 68000,
     "cribAvailableFreeRackVolumeCm3": 450000,
-    "totalExergyBudgetJ": 3400000
+    "totalExergyBudgetUj": 3400000000000
   }
 }
 ```
 * **Stage 4 Deterministic Read-Back (EN):**
-  > *"Executing Blueprint 4 `ScaledHydronicHeatCaptureManifoldBlueprintV50` (`bafkreiscaledhydronicheatcapturev50`, 3-Stage Modular Wave-A Compute- & Flue-Heat Capture Hydronic System; `4.80 kW_th` / `4,800,000 mW` capture capacity at `88.50%` / `8,850 bp` efficiency; `6` quick-disconnect expansion ports):*
+  > *"Executing Blueprint 4 `ScaledHydronicHeatCaptureManifoldBlueprintV50` (`bafkreiscaledhydronicheatcapturev50`, `STAGE_2_POD_RACK_AND_HEARTH_FLUE_1500W_TO_12KW` modular compute- & flue-heat capture hydronic system; `4.80 kW_th` / `4,800,000 mW` capacity at `88.50%` / `8,850 bp` closed liquid cold-plate + BPHE efficiency; `6` quick-disconnect expansion ports; exergy budget `3.40 MJ` / `3,400,000,000,000 uJ`; `0 STEP` loaded inside `L1b` WASM):*
   > *1. **Copper Cold-Plate & `316L` Double-Wall Brazed-Plate Heat Exchanger Branch (`cell-lathe-mill-02`, `Scenario Mu` -> `Scenario Theta`):** Machining C110 micro-channel copper server cold-plates and `25.4 mm` (`1-inch`) stainless headers coupled to a double-wall `316L` brazed-plate heat exchanger (`potableWaterGalvanicIsolationVerified: true`, `11.80 kg`).*
-  > *2. **Open RISC-V 4-Zone Hydronic PLC & Anti-Scald / Legionella Safety (`cell-retrofit-bench-01`, `Scenario Zero` + `Scenario Mu`):** Assembling 4-zone RISC-V controller with 8x `PT100` probes, 24V proportional valves, hardware thermostatic anti-scald cutoff (`<= 48.0°C` / `321,150 mK` at `Scenario Sigma` showers), weekly *Legionella* pasteurization gate (`>= 60.0°C` / `333,150 mK`), and **Compute-Follows-Heat Dispatch (`computeFollowsHeatDispatchEnabled: true`)**.*
+  > *2. **Open RISC-V 4-Zone Hydronic PLC, Passive TMV Anti-Scald & Acoustic Veto (`cell-retrofit-bench-01`, `Scenario Zero` + `Scenario Mu`):** Assembling 4-zone RISC-V controller (`8x PT100` probes, volumetric flow in `mL` per `ms` window, `< 60 s` fail-closed `0x02` actuator relays), passive series mechanical `TMV` (`<= 48.0 °C` / `321,150 mK` at `Scenario Sigma` showers downstream of the `55–60 °C` insulated supply header; safe immersion `40.5 °C`), Stage 1 solar SSR pairing with `Scenario Tau`'s `arch.hot_water_tank_ssr` for weekly *Legionella* pasteurization (`>= 60.0 °C` / `333,150 mK`), and **`Priority-999` Safety `>` `Priority-980` Nocturnal Quiet (`<= 380 cB` / `<= 65,000 mW` after `22:00`, `<= 300 cB` bedroom latch) `>` `Compute-Follows-Heat` (`computeFollowsHeatDispatchEnabled: true`)**.*
   > *3. **Pre-Cut Kigumi Skid & `Scenario Nu` 60 mm Sheep's-Wool Thermal Jacket (`cell-cnc-gantry-01`):** Short-circuiting rough-sawing via pre-cut Eucalyptus skid rails and wrapping buffer tank headers in `Scenario Nu`'s 60 mm zippered wool insulation jacket (`6.30 kg`).*
-  > *4. **3-Stage Scaling & `Scenario Beta` Delivery:** Starts at **Stage 1** (`150 L` single Wave-A server-to-shower & seedling-mat loop) and expands via 6 quick-disconnect ports to **Stage 2** (`500–1,000 L` pod rack + `Scenario Gamma` oven-flue skid feeding `Scenario Sigma` showers and `Scenario Gamma` *Homestead* winter greenhouses) and **Stage 3** (`Scenario Beta` Artery 4 PEX-a district grid). Core skid (`20.50 kg`, `68,000 cm^3`) ships in a single `CARGO_BIKE_EURO_TOTE_45KG`."*
+  > *4. **3-Stage Scaling & `Scenario Beta` Delivery:** Starts at **Stage 1** (`150 L` / `627,600 J/K` single Wave-A server-to-shower & seedling-mat starter paired with Tau's solar SSR trim) and expands via 6 quick-disconnect ports to **Stage 2** (`500–1,000 L` pod rack + `Scenario Gamma` oven-flue skid) and **Stage 3** (`Scenario Beta` Artery 4 PEX-a district grid). Core skid (`20.50 kg`, `68,000 cm^3`) ships in a single `CARGO_BIKE_EURO_TOTE_45KG`."*

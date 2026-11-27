@@ -36,7 +36,7 @@ A arquitetura de interfaces do Cenário Sigma obedece a duas leis cardeais ratif
 | TERMOSTATO SOMÁTICO VOLÁTIL EXCLUSIVO DE R0 (Jamais sai da RAM deste aparelho):   |
 |  Sensação Subjetiva Hoje: (1) Disposto  (2) Estável  (3) Cansado  (•) Descansando |
 |  Retenção por Histerese: Escudo sugerido até recuperação local <= 45,00%          |
-|  Banho Quente Reservado: Imersão de Cedro Zeta #2 disponível às 17h30 (52,0 °C)   |
+|  Banho Quente Reservado: Imersão de Cedro Zeta #2 disponível às 17h30 (40,5 °C)   |
 +-----------------------------------------------------------------------------------+
 ```
 

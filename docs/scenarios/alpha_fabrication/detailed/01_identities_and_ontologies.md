@@ -96,7 +96,7 @@ To ensure that parametric blueprints are physically grounded in shop-floor inven
        * `"FINISHED_DURABLE_ARTIFACT"` — The completed, Metrology-verified product ready for use or delivery.
      * **Storage Space, Bounding Box & Rack Class (`alpha:storageVolumeCm3`, `alpha:boundingBoxXUm/YUm/ZUm`, `alpha:rackSlotClass`):**
        * Encodes the exact 3D bounding envelope (`um`), displaced storage volume (`cm^3`), environmental storage ceiling (`alpha:humidityCeilingRhBp`, e.g., `1500 bp` / $15\%$ RH inside a sealed `DRYBOX_FILAMENT_CAROUSEL` for hygroscopic PETG/PA-CF spools, or `5500 bp` RH in a `CANTILEVER_TIMBER_RACK` for kiln-dried wood), and rack slot class (`EURO_TOTE_400X300`, `VERTICAL_SHEET_A_FRAME`, `SMALL_PARTS_DRAWER`).
-       * `col-orchestratord` enforces a hard **Crib Storage Capacity Gate**: no fabrication batch can be staged if the sum of active `storageVolumeCm3` exceeds the crib's free rack volume.
+       * `col-execd` enforces a hard **Crib Storage Capacity Gate**: no fabrication batch can be staged if the sum of active `storageVolumeCm3` exceeds the crib's free rack volume.
      * **Transport Mass & Logistics Container Binding (`alpha:transportMassMg`, `alpha:transitContainerClass`):**
        * Records gross transport weight (`mg`, including spool tare or protective tote dunnage) so that whenever a recursive build moves developed intermediates between bays or across peered neighborhood workshops, Layer 4 automatically binds the handoff to `Scenario Beta` (`SCN-BETA-TRANSIT`) logistics classes: `BACKPACK_COURIER_5KG` ($\le 5{,}000{,}000\,\mathrm{mg}$), `CARGO_BIKE_EURO_TOTE_45KG` ($\le 45{,}000{,}000\,\mathrm{mg}$), or `FLATBED_TRAILER_PALLET` ($> 45{,}000{,}000\,\mathrm{mg}$).
 
@@ -138,12 +138,12 @@ To ground the initial **Rest & Recovery Loop** across the Oasis simulation (`Lay
    * **14-Day Sub-Irrigated Capillary Wicking & Frost Cloche (`alpha:subIrrigatedReservoirCapacityMl >= 15000`, `alpha:removableFrostClocheCanopyIncluded == true`):** Combines `Scenario Eta`/`Alpha` `DEVELOPED_INTERMEDIATE` pre-cut rot-resistant Eucalyptus/Cedar slats (bypassing rough-sawing), a `Scenario Mu`/`Alpha` 3D-printed food-safe recycled PETG $18.0\,\mathrm{L}$ sub-irrigated wicking reservoir + float sight-tube, `Scenario Theta`/`Alpha` locking caster forks with `608ZZ`/`6204-2RS` bearings and TPU 95A treads, and a `Scenario Nu` hemp capillary liner + snap-on translucent frost cloche canopy.
 
 4. **Modular Scaled Wave-A Compute- & Flue-Heat Capture Hydronic Hot-Water System (`alpha:ScaledHydronicHeatCaptureManifoldBlueprintV50`, `urn:cid:bafkreiscaledhydronicheatcapturev50`):**
-   * **Cross-Scenario Thermodynamic Bridge (`Scenario Zero` $\to$ `Scenario Sigma` Showers + `Scenario Gamma` Greenhouses/Hearth + `Scenario Beta` Artery 4 PEX-a):** Captures waste heat (`thermalCaptureEfficiencyBp >= 8500`) from Wave A `Scenario Zero` server racks (and Wave B `Scenario Gamma` bread-oven exhaust flues) into a double-wall isolated potable hot-water manifold (`potableWaterGalvanicIsolationVerified == true`).
+   * **Cross-Scenario Thermodynamic Bridge (`Scenario Zero` $\to$ `Scenario Sigma` Showers + `Scenario Gamma` Greenhouses/Hearth + `Scenario Beta` Artery 4 PEX-a):** Captures waste heat from Wave A `Scenario Zero` server racks (`>= 8,000 bp` baseline air/exhaust-coil loops; `thermalCaptureEfficiencyBp >= 8500` strictly for closed liquid CNC copper cold-plate + double-wall `316L` BPHE manifolds, plus Wave B `Scenario Gamma` bread-oven exhaust flues) into a double-wall isolated potable hot-water manifold (`potableWaterGalvanicIsolationVerified == true`).
    * **Non-Destructive 3-Stage Modular Scaling (`alpha:hydronicScalingStage`, `alpha:modularExpansionPortsCount >= 4`):**
-     * `"STAGE_1_WAVE_A_STARTER_200W_TO_1500W"` ($150\,\mathrm{L}$ buffer tank, $200{,}000\text{–}1{,}500{,}000\,\mathrm{mW}$): Copper CPU/GPU cold-plates + $24\,\mathrm{V}$ DC pump feeding a single household's `Scenario Sigma` restorative hot shower and `Scenario Gamma` Zone 0/1 seedling/herb warming mat.
-     * `"STAGE_2_POD_RACK_AND_HEARTH_FLUE_1500W_TO_12KW"` ($500\text{–}1{,}000\,\mathrm{L}$ stratified tanks, $1{,}500{,}000\text{–}12{,}000{,}000\,\mathrm{mW}$): Bolts on quick-disconnect headers (`modularExpansionPortsCount: 6`), a `316L` brazed-plate heat exchanger (`Scenario Theta`), and an oven-flue coil to supply multi-stall `Scenario Sigma`/`Zeta` showers ($45\text{–}48^\circ\mathrm{C}$), `Scenario Gamma` Hearth soup/dishwashing preheat ($55\text{–}60^\circ\mathrm{C}$), and `Scenario Gamma` *Homestead* winter greenhouse root-zone loops ($35\text{–}42^\circ\mathrm{C}$).
-     * `"STAGE_3_DISTRICT_HYDRONIC_GRID_12KW_TO_100KW_PLUS"` ($5{,}000+\,\mathrm{L}$ district buffer, $> 12{,}000{,}000\,\mathrm{mW}$): Couples into `Scenario Beta` Artery 4 buried PEX-a interties with **Compute-Follows-Heat Dispatch (`alpha:computeFollowsHeatDispatchEnabled == true`)**.
-   * **Hardware Sanitary & Anti-Scald Invariants:** Enforces a physical thermostatic anti-scald ceiling at shower outlets (`alpha:showerAntiScaldCutoffTempMk <= 321150` / $48.0^\circ\mathrm{C}$) and automated weekly *Legionella* thermal pasteurization in the storage buffer (`alpha:legionellaPasteurizationTempMk >= 333150` / $60.0^\circ\mathrm{C}$).
+     * `"STAGE_1_WAVE_A_STARTER_200W_TO_1500W"` ($150\,\mathrm{L}$ buffer tank, $627{,}600\,\mathrm{J/K}$ / $627.6\,\mathrm{kJ/K}$, $200{,}000\text{–}1{,}500{,}000\,\mathrm{mW}$): Copper CPU/GPU cold-plates + $24\,\mathrm{V}$ DC pump feeding a single household's `Scenario Sigma` restorative hot shower and `Scenario Gamma` Zone 0/1 seedling/herb warming mat. Supplies $85\text{–}95\%$ of daily preheat ($45\text{–}56^\circ\mathrm{C}$ across BPHE pinch $\Delta T \approx 3\text{–}8\,\mathrm{K}$) and pairs explicitly with `Scenario Tau`'s `arch.hot_water_tank_ssr` (`alpha:stage1SolarSsrPasteurizationPaired == true`) for a weekly solar-peak $+5\text{–}15\,\mathrm{K}$ trim to $\ge 333{,}150\,\mathrm{mK}$ ($60.0^\circ\mathrm{C}$) *Legionella* pasteurization.
+     * `"STAGE_2_POD_RACK_AND_HEARTH_FLUE_1500W_TO_12KW"` ($500\text{–}1{,}000\,\mathrm{L}$ stratified tanks, $1{,}500{,}000\text{–}12{,}000{,}000\,\mathrm{mW}$): Bolts on quick-disconnect headers (`modularExpansionPortsCount: 6`), a `316L` brazed-plate heat exchanger (`Scenario Theta`), and an oven-flue coil to maintain an insulated $55\text{–}60^\circ\mathrm{C}$ supply header feeding `Scenario Gamma` Hearth soup/dishwashing preheat directly and feeding multi-stall `Scenario Sigma`/`Zeta` showers strictly upstream of a passive series mechanical `TMV` ($\le 321{,}150\,\mathrm{mK}$ / $48.0^\circ\mathrm{C}$), while return water ($35\text{–}42^\circ\mathrm{C}$) warms `Scenario Gamma` *Homestead* winter greenhouse root-zone loops.
+     * `"STAGE_3_DISTRICT_HYDRONIC_GRID_12KW_TO_100KW_PLUS"` ($5{,}000+\,\mathrm{L}$ district buffer, $> 12{,}000{,}000\,\mathrm{mW}$): Couples into `Scenario Beta` Artery 4 buried PEX-a interties with **Compute-Follows-Heat Dispatch (`alpha:computeFollowsHeatDispatchEnabled == true`)** bounded by **`Priority-999` Life-Safety `>` `Priority-980` `Scenario Sigma` Nocturnal/Sanctuary Quiet (`alpha:nocturnalQuietVetoPriorityFloor == 980`, $\le 380\,\mathrm{cB}$ / $\le 65{,}000\,\mathrm{mW}$ passive curve after `22:00`, $\le 300\,\mathrm{cB}$ closed bedroom latch) `>` `Compute-Follows-Heat`**.
+   * **Hardware Sanitary & Anti-Scald Invariants:** Enforces a passive series mechanical thermostatic anti-scald valve at shower outlets (`alpha:showerAntiScaldCutoffTempMk <= 321150` / $48.0^\circ\mathrm{C}$; safe soak $40.5^\circ\mathrm{C}$ / `313,650 mK`) and automated weekly *Legionella* thermal pasteurization in the storage buffer (`alpha:legionellaPasteurizationTempMk >= 333150` / $60.0^\circ\mathrm{C}$).
 
 ---
 
@@ -155,8 +155,8 @@ To ground the initial **Rest & Recovery Loop** across the Oasis simulation (`Lay
   "@context": {
     "@version": 1.1,
     "@vocab": null,
-    "collective": "https://schema.collective.org/v5/",
-    "alpha": "https://schema.collective.org/v5/alpha/",
+    "collective": "https://w3id.org/collective/v1/",
+    "alpha": "https://w3id.org/collective/v1/alpha#",
     "qudt": "http://qudt.org/schema/qudt/",
     "xsd": "http://www.w3.org/2001/XMLSchema#",
     "id": "@id",
@@ -173,6 +173,35 @@ To ground the initial **Rest & Recovery Loop** across the Oasis simulation (`Lay
     "WheeledYearRoundHerbPlanterBlueprintV50": "alpha:WheeledYearRoundHerbPlanterBlueprintV50",
     "ScaledHydronicHeatCaptureManifoldBlueprintV50": "alpha:ScaledHydronicHeatCaptureManifoldBlueprintV50",
     "ToolCustodyLeaseV50": "alpha:ToolCustodyLeaseV50",
+    "blueprintSpecification": { "@id": "alpha:blueprintSpecification" },
+    "visualArtifactBundle": { "@id": "alpha:visualArtifactBundle" },
+    "recursiveCompositeBuildTree": { "@id": "alpha:recursiveCompositeBuildTree" },
+    "childCompositeNodes": { "@id": "alpha:childCompositeNodes", "@container": "@list" },
+    "consumedMaterialLot": { "@id": "alpha:consumedMaterialLot" },
+    "finishedCompositeArtifactEnvelope": { "@id": "alpha:finishedCompositeArtifactEnvelope" },
+    "cribStorageAndExergyVerification": { "@id": "alpha:cribStorageAndExergyVerification" },
+    "blueprintClass": { "@id": "alpha:blueprintClass", "@type": "xsd:string" },
+    "blueprintSpecificationCid": { "@id": "alpha:blueprintSpecificationCid", "@type": "xsd:string" },
+    "stepAssetHostCamOnly": { "@id": "alpha:stepAssetHostCamOnly", "@type": "xsd:boolean" },
+    "nodeId": { "@id": "alpha:nodeId", "@type": "xsd:string" },
+    "modalityClass": { "@id": "alpha:modalityClass", "@type": "xsd:string" },
+    "bpmnSubProcessId": { "@id": "alpha:bpmnSubProcessId", "@type": "xsd:string" },
+    "assignedWorkcellId": { "@id": "alpha:assignedWorkcellId", "@type": "xsd:string" },
+    "sourceScenario": { "@id": "alpha:sourceScenario", "@type": "xsd:string" },
+    "preCutDevelopedStockShortCircuit": { "@id": "alpha:preCutDevelopedStockShortCircuit", "@type": "xsd:boolean" },
+    "skippedRoughSawingAndPlaningTasks": { "@id": "alpha:skippedRoughSawingAndPlaningTasks", "@type": "xsd:string" },
+    "lotId": { "@id": "alpha:lotId", "@type": "xsd:string" },
+    "materialClass": { "@id": "alpha:materialClass", "@type": "xsd:string" },
+    "reCatalogedRemnantLotId": { "@id": "alpha:reCatalogedRemnantLotId", "@type": "xsd:string" },
+    "filamentDiameterUm": { "@id": "alpha:filamentDiameterUm", "@type": "xsd:long" },
+    "remainingSpoolMassAfterMg": { "@id": "alpha:remainingSpoolMassAfterMg", "@type": "xsd:long" },
+    "assembledFootprintXUm": { "@id": "alpha:assembledFootprintXUm", "@type": "xsd:long" },
+    "assembledFootprintYUm": { "@id": "alpha:assembledFootprintYUm", "@type": "xsd:long" },
+    "assembledFootprintZUm": { "@id": "alpha:assembledFootprintZUm", "@type": "xsd:long" },
+    "scenarioBetaTransitHandoffReady": { "@id": "alpha:scenarioBetaTransitHandoffReady", "@type": "xsd:boolean" },
+    "totalStagedInputStorageVolumeCm3": { "@id": "alpha:totalStagedInputStorageVolumeCm3", "@type": "xsd:long" },
+    "cribAvailableFreeRackVolumeCm3": { "@id": "alpha:cribAvailableFreeRackVolumeCm3", "@type": "xsd:long" },
+    "totalExergyBudgetUj": { "@id": "alpha:totalExergyBudgetUj", "@type": "xsd:long" },
     "glueMassMg": { "@id": "alpha:glueMassMg", "@type": "xsd:long" },
     "toolFreeDisassemblyTimeS": { "@id": "alpha:toolFreeDisassemblyTimeS", "@type": "xsd:long" },
     "temperedHelicalSpringsCount": { "@id": "alpha:temperedHelicalSpringsCount", "@type": "xsd:long" },
@@ -192,6 +221,8 @@ To ground the initial **Rest & Recovery Loop** across the Oasis simulation (`Lay
     "potableWaterGalvanicIsolationVerified": { "@id": "alpha:potableWaterGalvanicIsolationVerified", "@type": "xsd:boolean" },
     "showerAntiScaldCutoffTempMk": { "@id": "alpha:showerAntiScaldCutoffTempMk", "@type": "xsd:long" },
     "legionellaPasteurizationTempMk": { "@id": "alpha:legionellaPasteurizationTempMk", "@type": "xsd:long" },
+    "stage1SolarSsrPasteurizationPaired": { "@id": "alpha:stage1SolarSsrPasteurizationPaired", "@type": "xsd:boolean" },
+    "nocturnalQuietVetoPriorityFloor": { "@id": "alpha:nocturnalQuietVetoPriorityFloor", "@type": "xsd:long" },
     "computeFollowsHeatDispatchEnabled": { "@id": "alpha:computeFollowsHeatDispatchEnabled", "@type": "xsd:boolean" },
     "AnonymousRepairSanctuaryTicketV50": "alpha:AnonymousRepairSanctuaryTicketV50",
     "ProofOfStewardshipRetrofitRecordV50": "alpha:ProofOfStewardshipRetrofitRecordV50",
@@ -227,7 +258,7 @@ To ground the initial **Rest & Recovery Loop** across the Oasis simulation (`Lay
     "acousticCeilingCb": { "@id": "alpha:acousticCeilingCb", "@type": "xsd:long" },
     "particulateCeilingNgM3": { "@id": "alpha:particulateCeilingNgM3", "@type": "xsd:long" },
     "bearingVibrationRmsUg": { "@id": "alpha:bearingVibrationRmsUg", "@type": "xsd:long" },
-    "exergyBudgetJ": { "@id": "alpha:exergyBudgetJ", "@type": "xsd:long" },
+    "exergyBudgetUj": { "@id": "alpha:exergyBudgetUj", "@type": "xsd:long" },
     "telemetryMode": { "@id": "alpha:telemetryMode", "@type": "xsd:string" }
   }
 }
@@ -237,8 +268,8 @@ To ground the initial **Rest & Recovery Loop** across the Oasis simulation (`Lay
 ```turtle
 @prefix sh: <http://www.w3.org/ns/shacl#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
-@prefix alpha: <https://schema.collective.org/v5/alpha/> .
-@prefix collective: <https://schema.collective.org/v5/> .
+@prefix alpha: <https://w3id.org/collective/v1/alpha#> .
+@prefix collective: <https://w3id.org/collective/v1/> .
 
 alpha:BlueprintSpecificationShape a sh:NodeShape ;
     sh:targetClass alpha:BlueprintSpecification ;
@@ -277,9 +308,58 @@ alpha:BlueprintSpecificationShape a sh:NodeShape ;
         sh:message "Every BlueprintSpecification must bind an executable Layer 4 BPMN 2.0 workflow ID."
     ] ;
     sh:property [
-        sh:path alpha:exergyBudgetJ ;
+        sh:path alpha:exergyBudgetUj ;
         sh:datatype xsd:long ;
-        sh:minInclusive 100 ;
+        sh:minInclusive 100000000 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Exergy budgets MUST be expressed in canonical 17-code QUDT microjoules (uJ = 10^-6 J)."
+    ] .
+
+alpha:ArtifactFabricationIntentShape a sh:NodeShape ;
+    sh:targetClass alpha:ArtifactFabricationIntent ;
+    sh:closed true ;
+    sh:ignoredProperties ( <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ) ;
+    sh:property [
+        sh:path alpha:blueprintClass ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path alpha:blueprintSpecificationCid ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path alpha:executableBpmnProcessId ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path alpha:blueprintSpecification ;
+        sh:minCount 0 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path alpha:visualArtifactBundle ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path alpha:recursiveCompositeBuildTree ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path alpha:finishedCompositeArtifactEnvelope ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path alpha:cribStorageAndExergyVerification ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
     ] .
@@ -288,6 +368,18 @@ alpha:MaterialStockLotShape a sh:NodeShape ;
     sh:targetClass alpha:MaterialStockLotV50 ;
     sh:closed true ;
     sh:ignoredProperties ( <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ) ;
+    sh:property [
+        sh:path alpha:lotId ;
+        sh:datatype xsd:string ;
+        sh:minCount 0 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path alpha:materialClass ;
+        sh:datatype xsd:string ;
+        sh:minCount 0 ;
+        sh:maxCount 1 ;
+    ] ;
     sh:property [
         sh:path alpha:materialMaturityState ;
         sh:in ( "RAW_FEEDSTOCK" "DEVELOPED_INTERMEDIATE" "COMPOSITE_SUBASSEMBLY" "FINISHED_DURABLE_ARTIFACT" ) ;
@@ -300,6 +392,19 @@ alpha:MaterialStockLotShape a sh:NodeShape ;
         sh:datatype xsd:long ;
         sh:minInclusive 1 ;
         sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path alpha:remnantOffcutMassMg ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 0 ;
+        sh:minCount 0 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path alpha:reCatalogedRemnantLotId ;
+        sh:datatype xsd:string ;
+        sh:minCount 0 ;
         sh:maxCount 1 ;
     ] ;
     sh:property [
@@ -337,6 +442,74 @@ alpha:MaterialStockLotShape a sh:NodeShape ;
         sh:datatype xsd:long ;
         sh:minInclusive 100 ;
         sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path alpha:rackSlotClass ;
+        sh:datatype xsd:string ;
+        sh:minCount 0 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path alpha:humidityCeilingRhBp ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 0 ;
+        sh:maxInclusive 10000 ;
+        sh:minCount 0 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path alpha:filamentDiameterUm ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 100 ;
+        sh:minCount 0 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path alpha:linearConsumedUm ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
+        sh:minCount 0 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path alpha:remainingSpoolMassAfterMg ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 0 ;
+        sh:minCount 0 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path alpha:assembledFootprintXUm ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 100 ;
+        sh:minCount 0 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path alpha:assembledFootprintYUm ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 100 ;
+        sh:minCount 0 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path alpha:assembledFootprintZUm ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 100 ;
+        sh:minCount 0 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path alpha:transitContainerClass ;
+        sh:datatype xsd:string ;
+        sh:minCount 0 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path alpha:scenarioBetaTransitHandoffReady ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 0 ;
         sh:maxCount 1 ;
     ] .
 
@@ -462,6 +635,14 @@ alpha:WheeledYearRoundHerbPlanterBlueprintShape a sh:NodeShape ;
         sh:message "Sub-irrigated wicking reservoir must hold >= 15,000 mL (15.0 L) for 10-to-14-day capillary self-watering."
     ] ;
     sh:property [
+        sh:path alpha:wetSoilLoadCapacityMg ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 120000000 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Structural wheeled planter frame MUST be rated for >= 120,000,000 mg (120.0 kg) saturated soil plus water load."
+    ] ;
+    sh:property [
         sh:path alpha:removableFrostClocheCanopyIncluded ;
         sh:hasValue true ;
         sh:datatype xsd:boolean ;
@@ -482,6 +663,20 @@ alpha:ScaledHydronicHeatCaptureManifoldBlueprintShape a sh:NodeShape ;
     sh:closed true ;
     sh:ignoredProperties ( <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ) ;
     sh:property [
+        sh:path alpha:hydronicScalingStage ;
+        sh:in ( "STAGE_1_WAVE_A_STARTER_200W_TO_1500W" "STAGE_2_POD_RACK_AND_HEARTH_FLUE_1500W_TO_12KW" "STAGE_3_DISTRICT_HYDRONIC_GRID_12KW_TO_100KW_PLUS" ) ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Hydronic manifold MUST declare one of the 3 valid scaling stage enums (STAGE_1_WAVE_A_STARTER_200W_TO_1500W, STAGE_2_POD_RACK_AND_HEARTH_FLUE_1500W_TO_12KW, STAGE_3_DISTRICT_HYDRONIC_GRID_12KW_TO_100KW_PLUS)."
+    ] ;
+    sh:property [
+        sh:path alpha:thermalCaptureCapacityMw ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 200000 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
         sh:path alpha:potableWaterGalvanicIsolationVerified ;
         sh:hasValue true ;
         sh:datatype xsd:boolean ;
@@ -496,23 +691,47 @@ alpha:ScaledHydronicHeatCaptureManifoldBlueprintShape a sh:NodeShape ;
         sh:maxInclusive 10000 ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
-        sh:message "Hydronic heat-capture manifolds must recover >= 8500 bp (85%) of Scenario Zero compute thermal exhaust."
+        sh:message "Closed liquid CNC copper cold-plate + double-wall 316L BPHE manifolds must recover >= 8500 bp (85%) of Scenario Zero compute thermal exhaust (air/exhaust-coil starter floor >= 8000 bp)."
     ] ;
     sh:property [
         sh:path alpha:showerAntiScaldCutoffTempMk ;
         sh:datatype xsd:long ;
+        sh:minInclusive 293150 ;
         sh:maxInclusive 321150 ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
-        sh:message "Hardware thermostatic anti-scald mixing valve at Scenario Sigma shower outlets MUST cap delivery temperature at <= 321,150 mK (48.0 C)."
+        sh:message "Passive series mechanical thermostatic mixing valve (TMV) at Scenario Sigma shower outlets MUST enforce delivery within 293,150..321,150 mK (20.0..48.0 C)."
     ] ;
     sh:property [
         sh:path alpha:legionellaPasteurizationTempMk ;
         sh:datatype xsd:long ;
         sh:minInclusive 333150 ;
+        sh:maxInclusive 368150 ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
-        sh:message "Hot-water storage buffer tanks must execute weekly thermal pasteurization at >= 333,150 mK (60.0 C) to prevent Legionella."
+        sh:message "Hot-water storage buffer tanks must execute weekly thermal pasteurization within 333,150..368,150 mK (60.0..95.0 C) to prevent Legionella (Stage 1 pairs with Scenario Tau arch.hot_water_tank_ssr solar trim)."
+    ] ;
+    sh:property [
+        sh:path alpha:stage1SolarSsrPasteurizationPaired ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Stage 1 150 L hydronic buffers fed by 50..65 C coolant MUST pair with Scenario Tau arch.hot_water_tank_ssr for weekly solar-peak >= 60.0 C pasteurization trim."
+    ] ;
+    sh:property [
+        sh:path alpha:nocturnalQuietVetoPriorityFloor ;
+        sh:hasValue 980 ;
+        sh:datatype xsd:long ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Hydronic compute-follows-heat scheduling MUST honor Priority-999 Life-Safety > Priority-980 Scenario Sigma Nocturnal/Sanctuary Quiet (<= 380 cB corridor / <= 300 cB bedroom latch)."
+    ] ;
+    sh:property [
+        sh:path alpha:computeFollowsHeatDispatchEnabled ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
     ] ;
     sh:property [
         sh:path alpha:modularExpansionPortsCount ;

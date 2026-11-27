@@ -30,7 +30,7 @@ $$\mathcal{F}_{\mathrm{alpha}} = \frac{2500 \cdot S_{\mathrm{tol}} + 2000 \cdot 
 
 | Variável do Pilar | Peso (`bp`) | Fórmula Inteira de 64 Bits & Significado Físico |
 | :--- | :--- | :--- |
-| **$S_{\mathrm{tol}}$ (Fidelidade Dimensional & Termodinâmica)** | `2500 bp` | $S_{\mathrm{tol}} = \min\!\left(10000,\; \frac{10000 \cdot N_{\mathrm{pass\_metrology}}}{N_{\mathrm{total\_artifacts}}}\right) - P_{\mathrm{exergy\_overrun\_bp}}$. Mede a fração de peças fabricadas e consertadas aprovadas nas tolerâncias dimensionais (`um`) do Portão de Metrologia dentro do orçamento exergético previsto (`exergyBudgetJ`). |
+| **$S_{\mathrm{tol}}$ (Fidelidade Dimensional & Termodinâmica)** | `2500 bp` | $S_{\mathrm{tol}} = \min\!\left(10000,\; \frac{10000 \cdot N_{\mathrm{pass\_metrology}}}{N_{\mathrm{total\_artifacts}}}\right) - P_{\mathrm{exergy\_overrun\_bp}}$. Mede a fração de peças fabricadas e consertadas aprovadas nas tolerâncias dimensionais (`um`) do Portão de Metrologia dentro do orçamento exergético previsto (`exergyBudgetUj`). |
 | **$S_{\mathrm{tool}}$ (Custódia da Biblioteca de Ferramentas & Disponibilidade da Frota)** | `2000 bp` | $S_{\mathrm{tool}} = \frac{5000 \cdot N_{\mathrm{tools\_ready}}}{N_{\mathrm{tools\_catalog}}} + \frac{5000 \cdot N_{\mathrm{on\_time\_custody}}}{N_{\mathrm{total\_leases}}}$. Mede a disponibilidade imediata de ferramentas portáteis no Domínio B somada ao tempo ativo preditivo de rolamentos de Estágio III (**Libertação Zero-Stat**) no Domínio A. |
 | **$S_{\mathrm{circ}}$ (Autarquia Circular de Materiais & Retrofits)** | `2000 bp` | $S_{\mathrm{circ}} = \frac{6000 \cdot M_{\mathrm{salvaged\_mg}}}{M_{\mathrm{total\_stock\_mg}}} + \frac{4000 \cdot N_{\mathrm{stage2\_3\_machines}}}{N_{\mathrm{total\_machines}}}$. Mede a razão em massa (`mg`) de estoque `fBOM` recuperado/desmontado frente ao total consumido, combinada à fração de máquinas da oficina libertadas via Retrofits Híbridos Estágio II ou Hardware Aberto Nativo Estágio III ($10.000 - D_t$). |
 | **$S_{\mathrm{safety}}$ (Integridade de Travas NR-12 & Equilíbrio Ergonômico)** | `2000 bp` | $S_{\mathrm{safety}} = 10000 - P_{\mathrm{interlock\_fault\_bp}} - P_{\mathrm{acoustic\_particulate\_breach\_bp}} - P_{\mathrm{sigma\_burnout\_bp}}$. Mede prontidão de parada de emergência `< 5 ms`, zero acionamentos sem credencial, conformidade com a concessão `EnvelopingBoundaryLeaseV50` (`cB`, `mW`, `ng/m^3`) e distribuição de carga do `Cenário Sigma` ($\le 4.000\,\mathrm{bp}$ por guardião). |
@@ -390,7 +390,7 @@ $$\mathcal{F}_{\mathrm{alpha}} = \frac{2500 \cdot S_{\mathrm{tol}} + 2000 \cdot 
   "cribStorageAndExergyVerification": {
     "totalStagedInputStorageVolumeCm3": 4890,
     "cribAvailableFreeRackVolumeCm3": 142000,
-    "totalExergyBudgetJ": 1850000
+    "totalExergyBudgetUj": 1850000000000
   }
 }
 ```
@@ -525,7 +525,7 @@ $$\mathcal{F}_{\mathrm{alpha}} = \frac{2500 \cdot S_{\mathrm{tol}} + 2000 \cdot 
   "cribStorageAndExergyVerification": {
     "totalStagedInputStorageVolumeCm3": 98000,
     "cribAvailableFreeRackVolumeCm3": 450000,
-    "totalExergyBudgetJ": 4200000
+    "totalExergyBudgetUj": 4200000000000
   }
 }
 ```
@@ -653,7 +653,7 @@ $$\mathcal{F}_{\mathrm{alpha}} = \frac{2500 \cdot S_{\mathrm{tol}} + 2000 \cdot 
   "cribStorageAndExergyVerification": {
     "totalStagedInputStorageVolumeCm3": 145200,
     "cribAvailableFreeRackVolumeCm3": 450000,
-    "totalExergyBudgetJ": 5100000
+    "totalExergyBudgetUj": 5100000000000
   }
 }
 ```
@@ -675,16 +675,20 @@ $$\mathcal{F}_{\mathrm{alpha}} = \frac{2500 \cdot S_{\mathrm{tol}} + 2000 \cdot 
   "blueprintClass": "WheeledYearRoundHerbPlanterBlueprintV50",
   "blueprintSpecificationCid": "urn:cid:bafkreiwheeledyearroundherbplanterv50",
   "executableBpmnProcessId": "AlphaWheeledYearRoundHerbPlanterBlueprintProcess",
-  "casterSwivelWheelsCount": 4,
-  "footBrakeLockingCastersCount": 2,
-  "subIrrigatedReservoirCapacityMl": 18000,
-  "wetSoilLoadCapacityMg": 120000000,
-  "removableFrostClocheCanopyIncluded": true,
-  "dynamicPermacultureZoneMobilityEnabled": true,
+  "blueprintSpecification": {
+    "type": "WheeledYearRoundHerbPlanterBlueprintV50",
+    "casterSwivelWheelsCount": 4,
+    "footBrakeLockingCastersCount": 2,
+    "subIrrigatedReservoirCapacityMl": 18000,
+    "wetSoilLoadCapacityMg": 120000000,
+    "removableFrostClocheCanopyIncluded": true,
+    "dynamicPermacultureZoneMobilityEnabled": true
+  },
   "visualArtifactBundle": {
     "type": "VisualArtifactBundleV50",
     "gltfExplodedViewCid": "urn:cid:bafybeigltfwheeledherbplanterexplodedv50",
     "stepCadGeometryCid": "urn:cid:bafybeistepwheeledherbplanterbrepv50",
+    "stepAssetHostCamOnly": true,
     "svgNestingLayoutCid": "urn:cid:bafybeisvgherbplanterslatsnestingv50",
     "eInkAssemblyCardCid": "urn:cid:bafkreieink1bitwheeledherbplantercardv50"
   },
@@ -810,12 +814,12 @@ $$\mathcal{F}_{\mathrm{alpha}} = \frac{2500 \cdot S_{\mathrm{tol}} + 2000 \cdot 
   "cribStorageAndExergyVerification": {
     "totalStagedInputStorageVolumeCm3": 84000,
     "cribAvailableFreeRackVolumeCm3": 450000,
-    "totalExergyBudgetJ": 2350000
+    "totalExergyBudgetUj": 2350000000000
   }
 }
 ```
 * **Leitura Determinística de Estágio 4 (PT-BR):**
-  > *"Executando Planta 3 `WheeledYearRoundHerbPlanterBlueprintV50` (`bafkreiwheeledyearroundherbplanterv50`, canteiro móvel acessível `900x500x850 mm` sobre 4 rodízios giratórios com 2 travas de pedal, capacidade para `120,0 kg` de terra úmida):*
+  > *"Executando Planta 3 `WheeledYearRoundHerbPlanterBlueprintV50` (`bafkreiwheeledyearroundherbplanterv50`, canteiro móvel acessível `900x500x850 mm` sobre 4 rodízios giratórios com 2 travas de pedal, capacidade para `120,0 kg` de terra úmida, orçamento exergético `2,35 MJ` / `2.350.000.000.000 uJ`; `0 STEP` em `L1b` WASM):*
   > *1. **Ramo de Caixa de Madeira & Base com Rodízios (`cell-cnc-gantry-01`, `Cenário Eta` -> Estoque Pré-Cortado do `Cenário Alfa`):** Encontradas réguas pré-cortadas `DEVELOPED_INTERMEDIATE` de eucalipto resistente à umidade (`52.000 cm^3`, `9,40 kg`) — **ignorando a serra bruta e a plaina de 4 faces**. Usinando encaixes rabo-de-andorinha Kigumi, divisória radicular para hortelã e barra de condução; recatalogando `350,0 g` de sobras como plaquinhas de identificação de ervas (`11r`).*
   > *2. **Reservatório Capilar Sub-Irrigado de 18,0 L & Pneus em TPU (`cell-3dprint-voron-01`, Insumo do `Cenário Mi`):** Extrusando `2,60 kg` de PETG reciclado de grau alimentício e TPU 95A na grade capilar sub-irrigada de `18.000 mL` (`18,0 L`, 14 dias de autonomia hídrica) com tubo visor de boia e 4 bandas de rodagem macias.*
   > *3. **Garfos de Rodízios com Trava & Cúpula Anti-Geada (`Cenário Teta` + `Cenário Ni`):** Montando 4 garfos giratórios em inox `304` com rolamentos `6204-2RS` (`1,60 kg`) e instalando a manta capilar agulhada de cânhamo + cúpula translúcida anti-geada do `Cenário Ni` (`600,0 g`, `removableFrostClocheCanopyIncluded: true`).*
@@ -832,18 +836,24 @@ $$\mathcal{F}_{\mathrm{alpha}} = \frac{2500 \cdot S_{\mathrm{tol}} + 2000 \cdot 
   "blueprintClass": "ScaledHydronicHeatCaptureManifoldBlueprintV50",
   "blueprintSpecificationCid": "urn:cid:bafkreiscaledhydronicheatcapturev50",
   "executableBpmnProcessId": "AlphaScaledHydronicHeatCaptureBlueprintProcess",
-  "hydronicScalingStage": "STAGE_1_TO_STAGE_2_MODULAR_EXPANSION_SKID_1500W_TO_12KW",
-  "thermalCaptureCapacityMw": 4800000,
-  "thermalCaptureEfficiencyBp": 8850,
-  "modularExpansionPortsCount": 6,
-  "potableWaterGalvanicIsolationVerified": true,
-  "showerAntiScaldCutoffTempMk": 321150,
-  "legionellaPasteurizationTempMk": 333150,
-  "computeFollowsHeatDispatchEnabled": true,
+  "blueprintSpecification": {
+    "type": "ScaledHydronicHeatCaptureManifoldBlueprintV50",
+    "hydronicScalingStage": "STAGE_2_POD_RACK_AND_HEARTH_FLUE_1500W_TO_12KW",
+    "thermalCaptureCapacityMw": 4800000,
+    "thermalCaptureEfficiencyBp": 8850,
+    "modularExpansionPortsCount": 6,
+    "potableWaterGalvanicIsolationVerified": true,
+    "showerAntiScaldCutoffTempMk": 321150,
+    "legionellaPasteurizationTempMk": 333150,
+    "stage1SolarSsrPasteurizationPaired": true,
+    "nocturnalQuietVetoPriorityFloor": 980,
+    "computeFollowsHeatDispatchEnabled": true
+  },
   "visualArtifactBundle": {
     "type": "VisualArtifactBundleV50",
     "gltfExplodedViewCid": "urn:cid:bafybeigltfhydronicheatcaptureexplodedv50",
     "stepCadGeometryCid": "urn:cid:bafybeistepcopperand316lmanifoldbrepv50",
+    "stepAssetHostCamOnly": true,
     "svgNestingLayoutCid": "urn:cid:bafybeisvghydronicskidandwooljacketv50",
     "eInkAssemblyCardCid": "urn:cid:bafkreieink1bithydronicmanifoldcardv50"
   },
@@ -940,13 +950,13 @@ $$\mathcal{F}_{\mathrm{alpha}} = \frac{2500 \cdot S_{\mathrm{tol}} + 2000 \cdot 
   "cribStorageAndExergyVerification": {
     "totalStagedInputStorageVolumeCm3": 68000,
     "cribAvailableFreeRackVolumeCm3": 450000,
-    "totalExergyBudgetJ": 3400000
+    "totalExergyBudgetUj": 3400000000000
   }
 }
 ```
 * **Leitura Determinística de Estágio 4 (PT-BR):**
-  > *"Executando Planta 4 `ScaledHydronicHeatCaptureManifoldBlueprintV50` (`bafkreiscaledhydronicheatcapturev50`, Sistema Hidrônico Modular Escalável em 3 Estágios de Captura de Calor da Onda A; capacidade `4,80 kW_th` / `4.800.000 mW` com eficiência de `88,50%` / `8.850 bp`; `6` portas de expansão por engate rápido):*
+  > *"Executando Planta 4 `ScaledHydronicHeatCaptureManifoldBlueprintV50` (`bafkreiscaledhydronicheatcapturev50`, `STAGE_2_POD_RACK_AND_HEARTH_FLUE_1500W_TO_12KW` — Sistema Hidrônico Modular de Captura de Calor Computacional & Exaustão; capacidade `4,80 kW_th` / `4.800.000 mW` com eficiência de `88,50%` / `8.850 bp` em coletor líquido fechado + BPHE; `6` portas de expansão por engate rápido; orçamento exergético `3,40 MJ` / `3.400.000.000.000 uJ`; `0 STEP` carregado na WASM de `L1b`):*
   > *1. **Ramo de Blocos Frios de Cobre & Trocador `316L` de Parede Dupla (`cell-lathe-mill-02`, `Cenário Mi` -> `Cenário Teta`):** Usinando blocos frios de microcanais em cobre C110 para servidores e coletores em inox de `25,4 mm` (`1 polegada`) acoplados ao trocador a placas brasadas `316L` de parede dupla (`potableWaterGalvanicIsolationVerified: true`, `11,80 kg`).*
-  > *2. **CLP Hidrônico Aberto RISC-V de 4 Zonas & Segurança Antiescaldamento / Legionella (`cell-retrofit-bench-01`, `Cenário Zero` + `Cenário Mi`):** Montando controladora RISC-V de 4 zonas com 8 sondas `PT100`, válvulas proporcionais 24V, trava física termostática antiescaldamento (`<= 48,0°C` / `321.150 mK` nos chuveiros do `Cenário Sigma`), pasteurização semanal contra *Legionella* (`>= 60,0°C` / `333.150 mK`) e **Despacho Computação-Segue-o-Calor (`computeFollowsHeatDispatchEnabled: true`)**.*
+  > *2. **CLP Hidrônico Aberto RISC-V de 4 Zonas, TMV Mecânica Antiescaldamento & Veto Acústico (`cell-retrofit-bench-01`, `Cenário Zero` + `Cenário Mi`):** Montando controladora RISC-V de 4 zonas (`8x sondas PT100`, vazão volumétrica em `mL` por janela `ms`, relés `0x02` fail-closed `< 60 s`), `TMV` mecânica passiva em série (`<= 48,0 °C` / `321.150 mK` nos chuveiros do `Cenário Sigma` a jusante do cabeçalho isolado a `55–60 °C`; imersão segura `40,5 °C`), pareamento do Estágio 1 com o `arch.hot_water_tank_ssr` do `Cenário Tau` para pasteurização semanal contra *Legionella* (`>= 60,0 °C` / `333.150 mK`), e **`Prioridade 999` Segurança `>` `Prioridade 980` Silêncio Noturno (`<= 380 cB` / `<= 65.000 mW` após `22h00`, `<= 300 cB` dormitório) `>` `Computação-Segue-o-Calor` (`computeFollowsHeatDispatchEnabled: true`)**.*
   > *3. **Base Kigumi Pré-Cortada & Jaqueta Térmica de Lã de Ovelha 60 mm (`cell-cnc-gantry-01`):** Atalho de serra bruta via travessas de eucalipto pré-cortadas e revestimento do boiler na jaqueta isolante com zíper de 60 mm de lã cardada do `Cenário Ni` (`6,30 kg`).*
-  > *4. **Escalonamento em 3 Estágios & Entrega pelo `Cenário Beta`:** Inicia no **Estágio 1** (boiler `150 L` ligando 1 nó de servidor da Onda A ao chuveiro e bancada de mudas) e expande pelas 6 portas de engate rápido para o **Estágio 2** (`500–1.000 L` unindo rack de servidores + chaminé do forno do `Cenário Gama` para chuveiros do `Cenário Sigma` e estufas de inverno d'*O Sítio Vivo / Homestead*) e **Estágio 3** (malha distrital PEX-a da Artéria 4 do `Cenário Beta`). Skid central (`20,50 kg`, `68.000 cm^3`) embarca em uma única caixa `CARGO_BIKE_EURO_TOTE_45KG`."*
+  > *4. **Escalonamento em 3 Estágios & Entrega pelo `Cenário Beta`:** Inicia no **Estágio 1** (boiler `150 L` / `627.600 J/K` ligando 1 nó de servidor da Onda A ao chuveiro e bancada de mudas, pareado ao reforço solar SSR do `Cenário Tau`) e expande pelas 6 portas de engate rápido para o **Estágio 2** (`500–1.000 L` unindo rack de servidores + chaminé do forno do `Cenário Gama`) e **Estágio 3** (malha distrital PEX-a da Artéria 4 do `Cenário Beta`). Skid central (`20,50 kg`, `68.000 cm^3`) embarca em uma única caixa `CARGO_BIKE_EURO_TOTE_45KG`."*

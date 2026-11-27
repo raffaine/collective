@@ -7,7 +7,7 @@
 
 ## 1. End-to-End Lifecycle & 3-Tier Adaptation Architecture
 
-Layer 4 (`col-orchestratord`) executes four deterministic, float-free BPMN 2.0 workflows across the coupled **Workshop Node (`AlphaFabShopNode`)** and **Tool Library & Repair Café Node (`AlphaToolLibraryNode`)**:
+Layer 4 (`col-execd`) executes four deterministic, float-free BPMN 2.0 workflows across the coupled **Workshop Node (`AlphaFabShopNode`)** and **Tool Library & Repair Café Node (`AlphaToolLibraryNode`)**:
 1. **`AlphaDualDomainGenesisProcess`:** Spawns both domains via local Wave A/B mesh seeding (`LOCAL_MESH_SEED`) or a standalone Genesis Beacon (`LEGACY_BEACON_BOOTSTRAP`), binds the `EnvelopingBoundaryLeaseV50`, and activates the **Pathway 4 Crisis Repair Sanctuary (`R0_GUEST`)** and **$R_0$ Zero-Telemetry Personal Slot** gates.
 2. **`AlphaThreeAxisEvolutionProcess`:** Runs the 10,000-tick Oasis (`Layer 1b`, `0x01`) canary, evaluates the 5-pillar fitness score $\mathcal{F}_{\mathrm{alpha}}$, coordinates **Stage II Right-to-Repair Hybrid Retrofits** (`ProofOfStewardshipRetrofitRecordV50`), and upgrades spatial/electrical envelopes.
 3. **`AlphaSixGateDecommissionProcess`:** Executes the 6-Gate Zero-E-Waste & Custody-Safe Termination Sequence (`GRACEFUL_SUNSET` or `CELLULAR_NODE_MERGER`).
@@ -462,103 +462,107 @@ flowchart TD
 
 ### 2.7 Blueprint-as-Workflow: Mobile Wheeled Sub-Irrigated Year-Round Herb Planter (`AlphaWheeledYearRoundHerbPlanterBlueprintProcess`)
 
-To power `Scenario Gamma`'s ***The Homestead Lens*** (`/l6/gamma/homestead`) with a living culinary herb guild that can be rolled in 30 seconds between sunny `Zone 2`/`Zone 1` patios, the `Zone 0` Hearth prep table, and indoor/overhang frost refuge, `col-orchestratord` executes the 4-branch multi-modal BPMN workflow below:
+To power `Scenario Gamma`'s ***The Homestead Lens*** (`/l6/gamma/homestead`) with a living culinary herb guild that can be rolled in 30 seconds between sunny `Zone 2`/`Zone 1` patios, the `Zone 0` Hearth prep table, and indoor/overhang frost refuge, `col-execd` orchestrates the 4-branch multi-modal BPMN workflow below:
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
-<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL"
-             xmlns:collective="https://schema.collective.org/v5/bpmn"
-             id="Definitions_AlphaWheeledHerbPlanter_v33"
-             targetNamespace="https://schema.collective.org/v5/alpha/bpmn">
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/2010/0524/MODEL"
+                  xmlns:col="https://w3id.org/collective/v1/bpmn#"
+                  id="Definitions_AlphaWheeledHerbPlanter_v33"
+                  targetNamespace="https://w3id.org/collective/v1/alpha/bpmn">
 
-  <process id="AlphaWheeledYearRoundHerbPlanterBlueprintProcess" name="Blueprint 3: Mobile Wheeled Sub-Irrigated Year-Round Herb Planter for Scenario Gamma Homestead Zones" isExecutable="true">
-    <extensionElements>
-      <collective:invariants floatAllowed="false" minCasterSwivelWheels="4" minLockingBrakes="2" minSubIrrigatedReservoirMl="15000" dynamicZoneMobility="true" />
-    </extensionElements>
+  <bpmn:process id="AlphaWheeledYearRoundHerbPlanterBlueprintProcess" name="Blueprint 3: Mobile Wheeled Sub-Irrigated Year-Round Herb Planter for Scenario Gamma Homestead Zones" isExecutable="true" col:zeroFloatVerified="true">
+    <bpmn:extensionElements>
+      <col:invariants floatAllowed="false" minCasterSwivelWheels="4" minLockingBrakes="2" minSubIrrigatedReservoirMl="15000" dynamicZoneMobility="true" />
+    </bpmn:extensionElements>
 
-    <startEvent id="Start_WheeledHerbPlanterBuild" name="Receive WheeledYearRoundHerbPlanterBlueprintV50 ArtifactFabricationIntent" />
+    <bpmn:startEvent id="Start_WheeledHerbPlanterBuild" name="Receive WheeledYearRoundHerbPlanterBlueprintV50 ArtifactFabricationIntent" />
 
-    <parallelGateway id="Gateway_ForkHerbPlanterBranches" name="Fork 4 Parallel Multi-Modal Branches" />
-    <sequenceFlow id="Flow_HP01" sourceRef="Start_WheeledHerbPlanterBuild" targetRef="Gateway_ForkHerbPlanterBranches" />
+    <bpmn:parallelGateway id="Gateway_ForkHerbPlanterBranches" name="Fork 4 Parallel Multi-Modal Branches" />
+    <bpmn:sequenceFlow id="Flow_HP01" sourceRef="Start_WheeledHerbPlanterBuild" targetRef="Gateway_ForkHerbPlanterBranches" />
 
-    <serviceTask id="Task_HerbPlanter_MillKigumiBoxAndBase" name="Branch 1 (cell-cnc-gantry-01): Short-Circuit Rough Saw Using Pre-Cut Eucalyptus Slats (9400000 mg), Mill Dovetail Box &amp; Re-Catalog 350g Herb Stake Offcuts"
-                 collective:daemon="col-plcd" />
-    <sequenceFlow id="Flow_HP02_Wood" sourceRef="Gateway_ForkHerbPlanterBranches" targetRef="Task_HerbPlanter_MillKigumiBoxAndBase" />
+    <bpmn:serviceTask id="Task_HerbPlanter_MillKigumiBoxAndBase" name="Branch 1 (cell-cnc-gantry-01): Short-Circuit Rough Saw Using Pre-Cut Eucalyptus Slats (9400000 mg), Mill Dovetail Box &amp; Re-Catalog 350g Herb Stake Offcuts"
+                      col:daemon="col-execd" />
+    <bpmn:sequenceFlow id="Flow_HP02_Wood" sourceRef="Gateway_ForkHerbPlanterBranches" targetRef="Task_HerbPlanter_MillKigumiBoxAndBase" />
 
-    <serviceTask id="Task_HerbPlanter_Print18LSipReservoirAndTpuTreads" name="Branch 2 (cell-3dprint-voron-01): Extrude 2600000 mg Scenario Mu Recycled Food-Safe PETG (18000 mL SIP Wicking Grid + Sight-Tube) &amp; 4 TPU 95A Wheel Treads"
-                 collective:daemon="col-plcd" />
-    <sequenceFlow id="Flow_HP02_Polymer" sourceRef="Gateway_ForkHerbPlanterBranches" targetRef="Task_HerbPlanter_Print18LSipReservoirAndTpuTreads" />
+    <bpmn:serviceTask id="Task_HerbPlanter_Print18LSipReservoirAndTpuTreads" name="Branch 2 (cell-3dprint-voron-01): Extrude 2600000 mg Scenario Mu Recycled Food-Safe PETG (18000 mL SIP Wicking Grid + Sight-Tube) &amp; 4 TPU 95A Wheel Treads"
+                      col:daemon="col-execd" />
+    <bpmn:sequenceFlow id="Flow_HP02_Polymer" sourceRef="Gateway_ForkHerbPlanterBranches" targetRef="Task_HerbPlanter_Print18LSipReservoirAndTpuTreads" />
 
-    <serviceTask id="Task_HerbPlanter_FabricateLockingSwivelCasters" name="Branch 3 (cell-lathe-mill-02): Assemble 4 Scenario Theta Stainless 304 Swivel Caster Forks (2 Dual-Lock Brakes, ISO 6204-2RS Bearings, 120 kg Load Rating)"
-                 collective:daemon="col-plcd" />
-    <sequenceFlow id="Flow_HP02_Metal" sourceRef="Gateway_ForkHerbPlanterBranches" targetRef="Task_HerbPlanter_FabricateLockingSwivelCasters" />
+    <bpmn:serviceTask id="Task_HerbPlanter_FabricateLockingSwivelCasters" name="Branch 3 (cell-lathe-mill-02): Assemble 4 Scenario Theta Stainless 304 Swivel Caster Forks (2 Dual-Lock Brakes, ISO 6204-2RS Bearings, 120 kg Load Rating)"
+                      col:daemon="col-execd" />
+    <bpmn:sequenceFlow id="Flow_HP02_Metal" sourceRef="Gateway_ForkHerbPlanterBranches" targetRef="Task_HerbPlanter_FabricateLockingSwivelCasters" />
 
-    <serviceTask id="Task_HerbPlanter_SewHempWickingMatAndFrostCloche" name="Branch 4 (cell-textile-walkingfoot-03): Fit Scenario Nu Needle-Punched Hemp Capillary Liner &amp; Snap-On Translucent Winter Frost Cloche (600000 mg)"
-                 collective:daemon="col-commonsd" />
-    <sequenceFlow id="Flow_HP02_Textile" sourceRef="Gateway_ForkHerbPlanterBranches" targetRef="Task_HerbPlanter_SewHempWickingMatAndFrostCloche" />
+    <bpmn:serviceTask id="Task_HerbPlanter_SewHempWickingMatAndFrostCloche" name="Branch 4 (cell-textile-walkingfoot-03): Fit Scenario Nu Needle-Punched Hemp Capillary Liner &amp; Snap-On Translucent Winter Frost Cloche (600000 mg)"
+                      col:daemon="col-execd" />
+    <bpmn:sequenceFlow id="Flow_HP02_Textile" sourceRef="Gateway_ForkHerbPlanterBranches" targetRef="Task_HerbPlanter_SewHempWickingMatAndFrostCloche" />
 
-    <parallelGateway id="Gateway_JoinHerbPlanterBranches" name="Converge Wood Box, 18L SIP Basin, 4 Locking Casters &amp; Frost Cloche" />
-    <sequenceFlow id="Flow_HP03_1" sourceRef="Task_HerbPlanter_MillKigumiBoxAndBase" targetRef="Gateway_JoinHerbPlanterBranches" />
-    <sequenceFlow id="Flow_HP03_2" sourceRef="Task_HerbPlanter_Print18LSipReservoirAndTpuTreads" targetRef="Gateway_JoinHerbPlanterBranches" />
-    <sequenceFlow id="Flow_HP03_3" sourceRef="Task_HerbPlanter_FabricateLockingSwivelCasters" targetRef="Gateway_JoinHerbPlanterBranches" />
-    <sequenceFlow id="Flow_HP03_4" sourceRef="Task_HerbPlanter_SewHempWickingMatAndFrostCloche" targetRef="Gateway_JoinHerbPlanterBranches" />
+    <bpmn:parallelGateway id="Gateway_JoinHerbPlanterBranches" name="Converge Wood Box, 18L SIP Basin, 4 Locking Casters &amp; Frost Cloche" />
+    <bpmn:sequenceFlow id="Flow_HP03_1" sourceRef="Task_HerbPlanter_MillKigumiBoxAndBase" targetRef="Gateway_JoinHerbPlanterBranches" />
+    <bpmn:sequenceFlow id="Flow_HP03_2" sourceRef="Task_HerbPlanter_Print18LSipReservoirAndTpuTreads" targetRef="Gateway_JoinHerbPlanterBranches" />
+    <bpmn:sequenceFlow id="Flow_HP03_3" sourceRef="Task_HerbPlanter_FabricateLockingSwivelCasters" targetRef="Gateway_JoinHerbPlanterBranches" />
+    <bpmn:sequenceFlow id="Flow_HP03_4" sourceRef="Task_HerbPlanter_SewHempWickingMatAndFrostCloche" targetRef="Gateway_JoinHerbPlanterBranches" />
 
-    <serviceTask id="Task_VerifyCasterRollAndBindScenarioBetaEuroTote" name="Verify &lt;35N Rolling Force, Tag FINISHED_DURABLE_ARTIFACT (14200000 mg, 84000 cm3) &amp; Queue Scenario Beta Delivery to Scenario Gamma Homestead"
-                 collective:daemon="col-orchestratord" />
-    <sequenceFlow id="Flow_HP04" sourceRef="Gateway_JoinHerbPlanterBranches" targetRef="Task_VerifyCasterRollAndBindScenarioBetaEuroTote" />
+    <bpmn:serviceTask id="Task_VerifyCasterRollAndBindScenarioBetaEuroTote" name="Verify &lt;35N Rolling Force, Tag FINISHED_DURABLE_ARTIFACT (14200000 mg, 84000 cm3) &amp; Queue Scenario Beta Delivery to Scenario Gamma Homestead"
+                      col:daemon="col-execd" />
+    <bpmn:sequenceFlow id="Flow_HP04" sourceRef="Gateway_JoinHerbPlanterBranches" targetRef="Task_VerifyCasterRollAndBindScenarioBetaEuroTote" />
 
-    <endEvent id="End_WheeledHerbPlanterReady" name="Mobile Wheeled Year-Round Herb Planter Ready for Dynamic Permaculture Zone Relocation" />
-    <sequenceFlow id="Flow_HP05" sourceRef="Task_VerifyCasterRollAndBindScenarioBetaEuroTote" targetRef="End_WheeledHerbPlanterReady" />
-  </process>
-</definitions>
+    <bpmn:endEvent id="End_WheeledHerbPlanterReady" name="Mobile Wheeled Year-Round Herb Planter Ready for Dynamic Permaculture Zone Relocation" />
+    <bpmn:sequenceFlow id="Flow_HP05" sourceRef="Task_VerifyCasterRollAndBindScenarioBetaEuroTote" targetRef="End_WheeledHerbPlanterReady" />
+  </bpmn:process>
+</bpmn:definitions>
 ```
 
 ---
 
 ### 2.8 Blueprint-as-Workflow: Modular Scaled Wave-A Compute- & Flue-Heat Capture Hydronic System (`AlphaScaledHydronicHeatCaptureBlueprintProcess`)
 
-To capture thermal exhaust from Wave A **`Scenario Zero`** compute servers (and Wave B **`Scenario Gamma`** bread-oven flues) and deliver sanitary heated water to **`Scenario Sigma`** restorative showers, **`Scenario Gamma`** *Homestead* winter greenhouses & Hearth soup/dishwashing preheat, and **`Scenario Beta`** Artery 4 PEX-a interties—while scaling cleanly from a Stage 1 single-node starter ($150\,\mathrm{L}$) to Stage 2/3 district grids—`col-orchestratord` executes the multi-modal BPMN workflow below:
+To capture thermal exhaust from Wave A **`Scenario Zero`** compute servers (and Wave B **`Scenario Gamma`** bread-oven flues) and deliver sanitary heated water to **`Scenario Sigma`** restorative showers, **`Scenario Gamma`** *Homestead* winter greenhouses & Hearth soup/dishwashing preheat, and **`Scenario Beta`** Artery 4 PEX-a interties—while scaling cleanly from a Stage 1 single-node starter ($150\,\mathrm{L}$ / $627{,}600\,\mathrm{J/K}$) to Stage 2/3 district grids—**`col-execd`** (`L4`) orchestrates the physical workcells and `&lt; 60 s` (`kMaxPulseDurationMs = 60000`) fail-closed `SignedActuatorCommandEnvelope` pulses gated on **`0x02` (`QUALITY_HARDWARE_ROOT`)** relay authorization, while **`col-telemetryd`** (`L1`) witnesses `PT100`, volumetric pulse (`mL` per `ms` window), and double-wall hydrostatic isolation telemetry; physical safety enforces passive mechanical `TMV` anti-scald fail-safe ($\le 321{,}150\,\mathrm{mK}$ / $48.0^\circ\mathrm{C}$), Stage 1 solar SSR *Legionella* pairing (`arch.hot_water_tank_ssr`, $\ge 333{,}150\,\mathrm{mK}$), and **`Priority-999` Safety `>` `Priority-980` Nocturnal Quiet `>` `Compute-Follows-Heat`**:
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
-<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL"
-             xmlns:collective="https://schema.collective.org/v5/bpmn"
-             id="Definitions_AlphaScaledHydronicHeatCapture_v33"
-             targetNamespace="https://schema.collective.org/v5/alpha/bpmn">
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/2010/0524/MODEL"
+                  xmlns:col="https://w3id.org/collective/v1/bpmn#"
+                  id="Definitions_AlphaScaledHydronicHeatCapture_v33"
+                  targetNamespace="https://w3id.org/collective/v1/alpha/bpmn">
 
-  <process id="AlphaScaledHydronicHeatCaptureBlueprintProcess" name="Blueprint 4: Modular Scaled Wave-A Compute- &amp; Flue-Heat Capture Hydronic Hot-Water System" isExecutable="true">
-    <extensionElements>
-      <collective:invariants floatAllowed="false" potableWaterGalvanicIsolation="true" minThermalCaptureEfficiencyBp="8500" maxShowerAntiScaldTempMk="321150" minLegionellaPasteurizationTempMk="333150" />
-    </extensionElements>
+  <bpmn:process id="AlphaScaledHydronicHeatCaptureBlueprintProcess" name="Blueprint 4: Modular Scaled Wave-A Compute- &amp; Flue-Heat Capture Hydronic Hot-Water System" isExecutable="true" col:zeroFloatVerified="true">
+    <bpmn:extensionElements>
+      <col:invariants floatAllowed="false" potableWaterGalvanicIsolation="true" minThermalCaptureEfficiencyBp="8500" maxShowerAntiScaldTempMk="321150" minLegionellaPasteurizationTempMk="333150" stage1SolarSsrPasteurizationPaired="true" nocturnalQuietVetoPriorityFloor="980" hardwareRootRelayQualityHex="0x02" maxActuatorPulseMs="60000" />
+    </bpmn:extensionElements>
 
-    <startEvent id="Start_ScaledHydronicBuild" name="Receive ScaledHydronicHeatCaptureManifoldBlueprintV50 ArtifactFabricationIntent" />
+    <bpmn:startEvent id="Start_ScaledHydronicBuild" name="Receive ScaledHydronicHeatCaptureManifoldBlueprintV50 ArtifactFabricationIntent" />
 
-    <parallelGateway id="Gateway_ForkHydronicBranches" name="Fork 3 Parallel Multi-Modal Fabrication Branches" />
-    <sequenceFlow id="Flow_HC01" sourceRef="Start_ScaledHydronicBuild" targetRef="Gateway_ForkHydronicBranches" />
+    <bpmn:parallelGateway id="Gateway_ForkHydronicBranches" name="Fork 3 Parallel Multi-Modal Fabrication Branches" />
+    <bpmn:sequenceFlow id="Flow_HC01" sourceRef="Start_ScaledHydronicBuild" targetRef="Gateway_ForkHydronicBranches" />
 
-    <serviceTask id="Task_Hydronic_MachineCopperColdPlatesAnd316LHeaders" name="Branch 1 (cell-lathe-mill-02): Machine C110 Copper Server Cold-Plates &amp; 6-Port Modular Headers Coupled to Scenario Theta 316L Double-Wall Brazed-Plate HEX (11800000 mg)"
-                 collective:daemon="col-plcd" />
-    <sequenceFlow id="Flow_HC02_Metal" sourceRef="Gateway_ForkHydronicBranches" targetRef="Task_Hydronic_MachineCopperColdPlatesAnd316LHeaders" />
+    <bpmn:serviceTask id="Task_Hydronic_MachineCopperColdPlatesAnd316LHeaders" name="Branch 1 (cell-lathe-mill-02): Machine C110 Copper Server Cold-Plates &amp; 6-Port Modular Headers Coupled to Scenario Theta 316L Double-Wall Brazed-Plate HEX (11800000 mg)"
+                      col:daemon="col-execd" />
+    <bpmn:sequenceFlow id="Flow_HC02_Metal" sourceRef="Gateway_ForkHydronicBranches" targetRef="Task_Hydronic_MachineCopperColdPlatesAnd316LHeaders" />
 
-    <serviceTask id="Task_Hydronic_AssembleRiscVPlcAndAntiScaldValves" name="Branch 2 (cell-retrofit-bench-01): Assemble Open RISC-V 4-Zone Hydronic PLC (8x PT100, Anti-Scald &lt;=321150 mK, Legionella &gt;=333150 mK, Compute-Follows-Heat) &amp; 3D-Print PETG-CF Mounts"
-                 collective:daemon="col-plcd" />
-    <sequenceFlow id="Flow_HC02_Mechatronics" sourceRef="Gateway_ForkHydronicBranches" targetRef="Task_Hydronic_AssembleRiscVPlcAndAntiScaldValves" />
+    <bpmn:serviceTask id="Task_Hydronic_AssembleRiscVPlcAndAntiScaldValves" name="Branch 2 (cell-retrofit-bench-01): Assemble Open RISC-V 4-Zone PLC (8x PT100, mL-per-ms Flow, 0x02 Relay Airgap, &lt;60s Fail-Closed Keepalives, Passive Mechanical TMV &lt;=321150 mK, Stage 1 arch.hot_water_tank_ssr &gt;=333150 mK, Priority-999 &gt; Priority-980 &gt; Compute-Follows-Heat)"
+                      col:daemon="col-execd" />
+    <bpmn:sequenceFlow id="Flow_HC02_Mechatronics" sourceRef="Gateway_ForkHydronicBranches" targetRef="Task_Hydronic_AssembleRiscVPlcAndAntiScaldValves" />
 
-    <serviceTask id="Task_Hydronic_MillPreCutSkidAndFitNuWoolJacket" name="Branch 3 (cell-cnc-gantry-01): Short-Circuit Rough Saw Using Pre-Cut Eucalyptus Skid Rails &amp; Fit Scenario Nu 60mm Carded Sheep-Wool Zippered Tank Jacket (6300000 mg)"
-                 collective:daemon="col-commonsd" />
-    <sequenceFlow id="Flow_HC02_SkidAndWool" sourceRef="Gateway_ForkHydronicBranches" targetRef="Task_Hydronic_MillPreCutSkidAndFitNuWoolJacket" />
+    <bpmn:serviceTask id="Task_Hydronic_MillPreCutSkidAndFitNuWoolJacket" name="Branch 3 (cell-cnc-gantry-01): Short-Circuit Rough Saw Using Pre-Cut Eucalyptus Skid Rails &amp; Fit Scenario Nu 60mm Carded Sheep-Wool Zippered Tank Jacket (6300000 mg)"
+                      col:daemon="col-execd" />
+    <bpmn:sequenceFlow id="Flow_HC02_SkidAndWool" sourceRef="Gateway_ForkHydronicBranches" targetRef="Task_Hydronic_MillPreCutSkidAndFitNuWoolJacket" />
 
-    <parallelGateway id="Gateway_JoinHydronicBranches" name="Converge Cold-Plates/BPHE, RISC-V 4-Zone PLC &amp; Wool-Insulated Skid" />
-    <sequenceFlow id="Flow_HC03_1" sourceRef="Task_Hydronic_MachineCopperColdPlatesAnd316LHeaders" targetRef="Gateway_JoinHydronicBranches" />
-    <sequenceFlow id="Flow_HC03_2" sourceRef="Task_Hydronic_AssembleRiscVPlcAndAntiScaldValves" targetRef="Gateway_JoinHydronicBranches" />
-    <sequenceFlow id="Flow_HC03_3" sourceRef="Task_Hydronic_MillPreCutSkidAndFitNuWoolJacket" targetRef="Gateway_JoinHydronicBranches" />
+    <bpmn:parallelGateway id="Gateway_JoinHydronicBranches" name="Converge Cold-Plates/BPHE, RISC-V 4-Zone PLC &amp; Wool-Insulated Skid" />
+    <bpmn:sequenceFlow id="Flow_HC03_1" sourceRef="Task_Hydronic_MachineCopperColdPlatesAnd316LHeaders" targetRef="Gateway_JoinHydronicBranches" />
+    <bpmn:sequenceFlow id="Flow_HC03_2" sourceRef="Task_Hydronic_AssembleRiscVPlcAndAntiScaldValves" targetRef="Gateway_JoinHydronicBranches" />
+    <bpmn:sequenceFlow id="Flow_HC03_3" sourceRef="Task_Hydronic_MillPreCutSkidAndFitNuWoolJacket" targetRef="Gateway_JoinHydronicBranches" />
 
-    <serviceTask id="Task_HydrostaticIsolationTestAndBindScenarioBeta" name="Verify 600 kPa Double-Wall Hydrostatic Isolation, Tag FINISHED_DURABLE_ARTIFACT (20500000 mg, 68000 cm3) &amp; Bind Scenario Zero/Sigma/Gamma/Beta Hydronic Loop"
-                 collective:daemon="col-orchestratord" />
-    <sequenceFlow id="Flow_HC04" sourceRef="Gateway_JoinHydronicBranches" targetRef="Task_HydrostaticIsolationTestAndBindScenarioBeta" />
+    <bpmn:serviceTask id="Task_Hydronic_TelemetryHydrostaticWitness" name="L1 Witness: Read-Only 600 kPa Double-Wall Hydrostatic Isolation (potableWaterGalvanicIsolationVerified == true) &amp; PT100/mL-per-ms Calibration"
+                      col:daemon="col-telemetryd" />
+    <bpmn:sequenceFlow id="Flow_HC04_Witness" sourceRef="Gateway_JoinHydronicBranches" targetRef="Task_Hydronic_TelemetryHydrostaticWitness" />
 
-    <endEvent id="End_ScaledHydronicSystemReady" name="Modular Scaled Compute-to-Shower &amp; Greenhouse Hydronic System Ready (Stage 1 -&gt; Stage 2 -&gt; Stage 3)" />
-    <sequenceFlow id="Flow_HC05" sourceRef="Task_HydrostaticIsolationTestAndBindScenarioBeta" targetRef="End_ScaledHydronicSystemReady" />
-  </process>
-</definitions>
+    <bpmn:serviceTask id="Task_HydrostaticIsolationTestAndBindScenarioBeta" name="Tag FINISHED_DURABLE_ARTIFACT (20500000 mg, 68000 cm3) &amp; Bind Zero/Tau (arch.hot_water_tank_ssr)/Sigma/Gamma/Beta Loop under 0x02 Airgap &amp; Priority-999 &gt; Priority-980 &gt; Compute-Follows-Heat"
+                      col:daemon="col-execd" />
+    <bpmn:sequenceFlow id="Flow_HC04_Bind" sourceRef="Task_Hydronic_TelemetryHydrostaticWitness" targetRef="Task_HydrostaticIsolationTestAndBindScenarioBeta" />
+
+    <bpmn:endEvent id="End_ScaledHydronicSystemReady" name="Modular Scaled Compute-to-Shower &amp; Greenhouse Hydronic System Ready (Stage 1 -&gt; Stage 2 -&gt; Stage 3)" />
+    <bpmn:sequenceFlow id="Flow_HC05" sourceRef="Task_HydrostaticIsolationTestAndBindScenarioBeta" targetRef="End_ScaledHydronicSystemReady" />
+  </bpmn:process>
+</bpmn:definitions>
 ```

@@ -36,7 +36,7 @@ Scenario Sigma's user interface architecture is governed by two cardinal laws ra
 | OPTIONAL R0-ONLY VOLATILE SOMATIC HOMEOSAT (Never leaves this device's RAM):      |
 |  Subjective Feel Today:  (1) Fresh   (2) Steady   (3) Tired   (•) Resting         |
 |  Hysteresis Hold: Shield remains suggested until local recovery <= 45.00%         |
-|  Warm Bathhouse Soak Reserved: Zeta Cedar Soak #2 available at 17:30 (52.0 °C)    |
+|  Warm Bathhouse Soak Reserved: Zeta Cedar Soak #2 available at 17:30 (40.5 °C)    |
 +-----------------------------------------------------------------------------------+
 ```
 

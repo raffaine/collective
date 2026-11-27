@@ -96,7 +96,7 @@ Para garantir que as plantas paramétricas estejam fisicamente ancoradas no inve
        * `"FINISHED_DURABLE_ARTIFACT"` — O produto final aprovado no Portão de Metrologia e pronto para uso ou entrega.
      * **Espaço de Armazenamento, Caixa Delimitadora & Classe de Estante (`alpha:storageVolumeCm3`, `alpha:boundingBoxXUm/YUm/ZUm`, `alpha:rackSlotClass`):**
        * Codifica o envelope 3D exato (`um`), o volume ocupado de armazenamento (`cm^3`), o teto ambiental de umidade (`alpha:humidityCeilingRhBp`, ex.: `1500 bp` / $15\%$ UR dentro de um carrossel selado `DRYBOX_FILAMENT_CAROUSEL` para carretéis higroscópicos de PETG/PA-CF, ou `5500 bp` UR em estante `CANTILEVER_TIMBER_RACK` para madeira seca em estufa) e a classe de posição (`EURO_TOTE_400X300`, `VERTICAL_SHEET_A_FRAME`, `SMALL_PARTS_DRAWER`).
-       * O `col-orchestratord` aplica um **Portão Duro de Capacidade Volumétrica do Almoxarifado**: nenhum lote de fabricação pode ser separado se a soma de `storageVolumeCm3` exceder o volume livre das estantes.
+       * O `col-execd` aplica um **Portão Duro de Capacidade Volumétrica do Almoxarifado**: nenhum lote de fabricação pode ser separado se a soma de `storageVolumeCm3` exceder o volume livre das estantes.
      * **Peso de Transporte & Vinculação de Contêiner Logístico (`alpha:transportMassMg`, `alpha:transitContainerClass`):**
        * Registra a massa bruta de transporte (`mg`, incluindo tara do carretel ou berço de proteção) para que, sempre que uma montagem recursiva movimentar peças intermediárias entre baias ou entre oficinas comunitárias pareadas, a Camada 4 vincule automaticamente a transferência às classes logísticas do `Cenário Beta` (`SCN-BETA-TRANSIT`): `BACKPACK_COURIER_5KG` ($\le 5.000.000\,\mathrm{mg}$), `CARGO_BIKE_EURO_TOTE_45KG` ($\le 45.000.000\,\mathrm{mg}$) ou `FLATBED_TRAILER_PALLET` ($> 45.000.000\,\mathrm{mg}$).
 
@@ -138,12 +138,12 @@ Para ancorar o **Laço Fundamental de Descanso & Recuperação** tanto na simula
    * **Sub-Irrigação Capilar de 14 Dias & Cúpula Anti-Geada (`alpha:subIrrigatedReservoirCapacityMl >= 15000`, `alpha:removableFrostClocheCanopyIncluded == true`):** Combina réguas pré-cortadas `DEVELOPED_INTERMEDIATE` de eucalipto/cedro (`Cenário Eta`/`Alfa` com atalho de serra bruta), reservatório inferior de sub-irrigação (`SIP`) de $18{,}0\,\mathrm{L}$ com visor de boia impresso em 3D em PETG reciclado de grau alimentício (`Cenário Mi`/`Alfa`), 4 garfos de rodízios inox `304` com rolamentos `6204-2RS` (`Cenário Teta`/`Alfa`) e manta capilar de cânhamo + cúpula translúcida anti-geada (`Cenário Ni`).
 
 4. **Sistema Hidrônico Modular Escalável de Captura de Calor da Onda A (Servidores & Exaustão) para Água Quente (`alpha:ScaledHydronicHeatCaptureManifoldBlueprintV50`, `urn:cid:bafkreiscaledhydronicheatcapturev50`):**
-   * **Ponte Termodinâmica Trans-Cenários (`Cenário Zero` $\to$ Chuveiros `Cenário Sigma` + Estufas/Cozinha `Cenário Gama` + Artéria 4 PEX-a `Cenário Beta`):** Captura o calor residual (`thermalCaptureEfficiencyBp >= 8500`) dos servidores da Onda A no `Cenário Zero` (e da chaminé do forno de pão do `Cenário Gama`) em um coletor hidrônico de água potável com isolamento físico de parede dupla (`potableWaterGalvanicIsolationVerified == true`).
+   * **Ponte Termodinâmica Trans-Cenários (`Cenário Zero` $\to$ Chuveiros `Cenário Sigma` + Estufas/Cozinha `Cenário Gama` + Artéria 4 PEX-a `Cenário Beta`):** Captura o calor residual dos servidores da Onda A no `Cenário Zero` (`>= 8.000 bp` em laços iniciais a ar/serpentina de exaustão; `thermalCaptureEfficiencyBp >= 8500` estritamente para coletores líquidos fechados com blocos frios de cobre CNC + trocador `316L` BPHE de parede dupla, além das chaminés de forno do `Cenário Gama` na Onda B) em um coletor hidrônico de água potável com isolamento físico de parede dupla (`potableWaterGalvanicIsolationVerified == true`).
    * **Escalonamento Modular Não-Destrutivo em 3 Estágios (`alpha:hydronicScalingStage`, `alpha:modularExpansionPortsCount >= 4`):**
-     * `"STAGE_1_WAVE_A_STARTER_200W_TO_1500W"` (boiler de $150\,\mathrm{L}$, $200.000\text{–}1.500.000\,\mathrm{mW}$): Blocos frios de cobre C110 + bomba $24\,\mathrm{V}$ CC abastecendo o chuveiro restaurador (`Cenário Sigma`) e a bancada aquecida de mudas/ervas na Zona 0/1 (`Cenário Gama`).
-     * `"STAGE_2_POD_RACK_AND_HEARTH_FLUE_1500W_TO_12KW"` ($500\text{–}1.000\,\mathrm{L}$ estratificados, $1.500.000\text{–}12.000.000\,\mathrm{mW}$): Acopla coletores de engate rápido (`modularExpansionPortsCount: 6`), trocador de placas brasadas em inox `316L` (`Cenário Teta`) e serpentina de chaminé do forno para abastecer múltiplos chuveiros `Cenário Sigma`/`Zeta` ($45\text{–}48^\circ\mathrm{C}$), pré-aquecimento da Cozinha `Cenário Gama` ($55\text{–}60^\circ\mathrm{C}$) e serpentinas radiculares das estufas de inverno d'*O Sítio Vivo / Homestead* ($35\text{–}42^\circ\mathrm{C}$).
-     * `"STAGE_3_DISTRICT_HYDRONIC_GRID_12KW_TO_100KW_PLUS"` ($5.000+\,\mathrm{L}$, $> 12.000.000\,\mathrm{mW}$): Integra-se à Artéria 4 PEX-a do `Cenário Beta` com **Despacho Computação-Segue-o-Calor (`alpha:computeFollowsHeatDispatchEnabled == true`)**.
-   * **Invariantes Sanitários & Antiescaldamento em Hardware:** Impõe teto termostático físico antiescaldamento nos chuveiros (`alpha:showerAntiScaldCutoffTempMk <= 321150` / $48{,}0^\circ\mathrm{C}$) e pasteurização térmica semanal contra *Legionella* no boiler (`alpha:legionellaPasteurizationTempMk >= 333150` / $60{,}0^\circ\mathrm{C}$).
+     * `"STAGE_1_WAVE_A_STARTER_200W_TO_1500W"` (boiler de $150\,\mathrm{L}$, $627.600\,\mathrm{J/K}$ / $627{,}6\,\mathrm{kJ/K}$, $200.000\text{–}1.500.000\,\mathrm{mW}$): Blocos frios de cobre C110 + bomba $24\,\mathrm{V}$ CC abastecendo o chuveiro restaurador (`Cenário Sigma`) e a bancada aquecida de mudas/ervas na Zona 0/1 (`Cenário Gama`). Suprindo $85\text{–}95\%$ do pré-aquecimento diário ($45\text{–}56^\circ\mathrm{C}$ através do *pinch* $\Delta T \approx 3\text{–}8\,\mathrm{K}$ do BPHE), o Estágio 1 pareia-se explicitamente com o `arch.hot_water_tank_ssr` do `Cenário Tau` (`alpha:stage1SolarSsrPasteurizationPaired == true`) para o reforço semanal solar-pico de $+5\text{–}15\,\mathrm{K}$ até $\ge 333.150\,\mathrm{mK}$ ($60{,}0^\circ\mathrm{C}$) na pasteurização contra *Legionella*.
+     * `"STAGE_2_POD_RACK_AND_HEARTH_FLUE_1500W_TO_12KW"` ($500\text{–}1.000\,\mathrm{L}$ estratificados, $1.500.000\text{–}12.000.000\,\mathrm{mW}$): Acopla coletores de engate rápido (`modularExpansionPortsCount: 6`), trocador `316L` (`Cenário Teta`) e serpentina de chaminé do forno para manter cabeçalho isolado a $55\text{–}60^\circ\mathrm{C}$ alimentando pré-aquecimento da Cozinha `Cenário Gama` diretamente e alimentando chuveiros `Cenário Sigma`/`Zeta` estritamente a montante de uma `TMV` mecânica passiva em série ($\le 321.150\,\mathrm{mK}$ / $48{,}0^\circ\mathrm{C}$), enquanto o retorno ($35\text{–}42^\circ\mathrm{C}$) aquece estufas de inverno d'*O Sítio Vivo / Homestead*.
+     * `"STAGE_3_DISTRICT_HYDRONIC_GRID_12KW_TO_100KW_PLUS"` ($5.000+\,\mathrm{L}$, $> 12.000.000\,\mathrm{mW}$): Integra-se à Artéria 4 PEX-a do `Cenário Beta` com **Despacho Computação-Segue-o-Calor (`alpha:computeFollowsHeatDispatchEnabled == true`)** regido por **`Prioridade 999` Segurança Vital `>` `Prioridade 980` Silêncio Noturno & Santuário do `Cenário Sigma` (`alpha:nocturnalQuietVetoPriorityFloor == 980`, $\le 380\,\mathrm{cB}$ / $\le 65.000\,\mathrm{mW}$ após `22h00`, $\le 300\,\mathrm{cB}$ na tranca do dormitório) `>` `Computação-Segue-o-Calor`**.
+   * **Invariantes Sanitários & Antiescaldamento em Hardware:** Impõe válvula misturadora termostática mecânica passiva em série nos chuveiros (`alpha:showerAntiScaldCutoffTempMk <= 321150` / $48{,}0^\circ\mathrm{C}$; imersão segura $40{,}5^\circ\mathrm{C}$ / `313.650 mK`) e pasteurização térmica semanal contra *Legionella* no boiler (`alpha:legionellaPasteurizationTempMk >= 333150` / $60{,}0^\circ\mathrm{C}$).
 
 ---
 
@@ -155,8 +155,8 @@ Para ancorar o **Laço Fundamental de Descanso & Recuperação** tanto na simula
   "@context": {
     "@version": 1.1,
     "@vocab": null,
-    "collective": "https://schema.collective.org/v5/",
-    "alpha": "https://schema.collective.org/v5/alpha/",
+    "collective": "https://w3id.org/collective/v1/",
+    "alpha": "https://w3id.org/collective/v1/alpha#",
     "qudt": "http://qudt.org/schema/qudt/",
     "xsd": "http://www.w3.org/2001/XMLSchema#",
     "id": "@id",
@@ -173,6 +173,35 @@ Para ancorar o **Laço Fundamental de Descanso & Recuperação** tanto na simula
     "WheeledYearRoundHerbPlanterBlueprintV50": "alpha:WheeledYearRoundHerbPlanterBlueprintV50",
     "ScaledHydronicHeatCaptureManifoldBlueprintV50": "alpha:ScaledHydronicHeatCaptureManifoldBlueprintV50",
     "ToolCustodyLeaseV50": "alpha:ToolCustodyLeaseV50",
+    "blueprintSpecification": { "@id": "alpha:blueprintSpecification" },
+    "visualArtifactBundle": { "@id": "alpha:visualArtifactBundle" },
+    "recursiveCompositeBuildTree": { "@id": "alpha:recursiveCompositeBuildTree" },
+    "childCompositeNodes": { "@id": "alpha:childCompositeNodes", "@container": "@list" },
+    "consumedMaterialLot": { "@id": "alpha:consumedMaterialLot" },
+    "finishedCompositeArtifactEnvelope": { "@id": "alpha:finishedCompositeArtifactEnvelope" },
+    "cribStorageAndExergyVerification": { "@id": "alpha:cribStorageAndExergyVerification" },
+    "blueprintClass": { "@id": "alpha:blueprintClass", "@type": "xsd:string" },
+    "blueprintSpecificationCid": { "@id": "alpha:blueprintSpecificationCid", "@type": "xsd:string" },
+    "stepAssetHostCamOnly": { "@id": "alpha:stepAssetHostCamOnly", "@type": "xsd:boolean" },
+    "nodeId": { "@id": "alpha:nodeId", "@type": "xsd:string" },
+    "modalityClass": { "@id": "alpha:modalityClass", "@type": "xsd:string" },
+    "bpmnSubProcessId": { "@id": "alpha:bpmnSubProcessId", "@type": "xsd:string" },
+    "assignedWorkcellId": { "@id": "alpha:assignedWorkcellId", "@type": "xsd:string" },
+    "sourceScenario": { "@id": "alpha:sourceScenario", "@type": "xsd:string" },
+    "preCutDevelopedStockShortCircuit": { "@id": "alpha:preCutDevelopedStockShortCircuit", "@type": "xsd:boolean" },
+    "skippedRoughSawingAndPlaningTasks": { "@id": "alpha:skippedRoughSawingAndPlaningTasks", "@type": "xsd:string" },
+    "lotId": { "@id": "alpha:lotId", "@type": "xsd:string" },
+    "materialClass": { "@id": "alpha:materialClass", "@type": "xsd:string" },
+    "reCatalogedRemnantLotId": { "@id": "alpha:reCatalogedRemnantLotId", "@type": "xsd:string" },
+    "filamentDiameterUm": { "@id": "alpha:filamentDiameterUm", "@type": "xsd:long" },
+    "remainingSpoolMassAfterMg": { "@id": "alpha:remainingSpoolMassAfterMg", "@type": "xsd:long" },
+    "assembledFootprintXUm": { "@id": "alpha:assembledFootprintXUm", "@type": "xsd:long" },
+    "assembledFootprintYUm": { "@id": "alpha:assembledFootprintYUm", "@type": "xsd:long" },
+    "assembledFootprintZUm": { "@id": "alpha:assembledFootprintZUm", "@type": "xsd:long" },
+    "scenarioBetaTransitHandoffReady": { "@id": "alpha:scenarioBetaTransitHandoffReady", "@type": "xsd:boolean" },
+    "totalStagedInputStorageVolumeCm3": { "@id": "alpha:totalStagedInputStorageVolumeCm3", "@type": "xsd:long" },
+    "cribAvailableFreeRackVolumeCm3": { "@id": "alpha:cribAvailableFreeRackVolumeCm3", "@type": "xsd:long" },
+    "totalExergyBudgetUj": { "@id": "alpha:totalExergyBudgetUj", "@type": "xsd:long" },
     "glueMassMg": { "@id": "alpha:glueMassMg", "@type": "xsd:long" },
     "toolFreeDisassemblyTimeS": { "@id": "alpha:toolFreeDisassemblyTimeS", "@type": "xsd:long" },
     "temperedHelicalSpringsCount": { "@id": "alpha:temperedHelicalSpringsCount", "@type": "xsd:long" },
@@ -192,6 +221,8 @@ Para ancorar o **Laço Fundamental de Descanso & Recuperação** tanto na simula
     "potableWaterGalvanicIsolationVerified": { "@id": "alpha:potableWaterGalvanicIsolationVerified", "@type": "xsd:boolean" },
     "showerAntiScaldCutoffTempMk": { "@id": "alpha:showerAntiScaldCutoffTempMk", "@type": "xsd:long" },
     "legionellaPasteurizationTempMk": { "@id": "alpha:legionellaPasteurizationTempMk", "@type": "xsd:long" },
+    "stage1SolarSsrPasteurizationPaired": { "@id": "alpha:stage1SolarSsrPasteurizationPaired", "@type": "xsd:boolean" },
+    "nocturnalQuietVetoPriorityFloor": { "@id": "alpha:nocturnalQuietVetoPriorityFloor", "@type": "xsd:long" },
     "computeFollowsHeatDispatchEnabled": { "@id": "alpha:computeFollowsHeatDispatchEnabled", "@type": "xsd:boolean" },
     "AnonymousRepairSanctuaryTicketV50": "alpha:AnonymousRepairSanctuaryTicketV50",
     "ProofOfStewardshipRetrofitRecordV50": "alpha:ProofOfStewardshipRetrofitRecordV50",
@@ -227,7 +258,7 @@ Para ancorar o **Laço Fundamental de Descanso & Recuperação** tanto na simula
     "acousticCeilingCb": { "@id": "alpha:acousticCeilingCb", "@type": "xsd:long" },
     "particulateCeilingNgM3": { "@id": "alpha:particulateCeilingNgM3", "@type": "xsd:long" },
     "bearingVibrationRmsUg": { "@id": "alpha:bearingVibrationRmsUg", "@type": "xsd:long" },
-    "exergyBudgetJ": { "@id": "alpha:exergyBudgetJ", "@type": "xsd:long" },
+    "exergyBudgetUj": { "@id": "alpha:exergyBudgetUj", "@type": "xsd:long" },
     "telemetryMode": { "@id": "alpha:telemetryMode", "@type": "xsd:string" }
   }
 }
@@ -237,8 +268,8 @@ Para ancorar o **Laço Fundamental de Descanso & Recuperação** tanto na simula
 ```turtle
 @prefix sh: <http://www.w3.org/ns/shacl#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
-@prefix alpha: <https://schema.collective.org/v5/alpha/> .
-@prefix collective: <https://schema.collective.org/v5/> .
+@prefix alpha: <https://w3id.org/collective/v1/alpha#> .
+@prefix collective: <https://w3id.org/collective/v1/> .
 
 alpha:BlueprintSpecificationShape a sh:NodeShape ;
     sh:targetClass alpha:BlueprintSpecification ;
@@ -277,9 +308,58 @@ alpha:BlueprintSpecificationShape a sh:NodeShape ;
         sh:message "Toda BlueprintSpecification deve vincular um ID de fluxo BPMN 2.0 executavel na Camada 4."
     ] ;
     sh:property [
-        sh:path alpha:exergyBudgetJ ;
+        sh:path alpha:exergyBudgetUj ;
         sh:datatype xsd:long ;
-        sh:minInclusive 100 ;
+        sh:minInclusive 100000000 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Orcamentos exergeticos DEVEM usar microjoules QUDT canonicos de 17 codigos (uJ = 10^-6 J)."
+    ] .
+
+alpha:ArtifactFabricationIntentShape a sh:NodeShape ;
+    sh:targetClass alpha:ArtifactFabricationIntent ;
+    sh:closed true ;
+    sh:ignoredProperties ( <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ) ;
+    sh:property [
+        sh:path alpha:blueprintClass ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path alpha:blueprintSpecificationCid ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path alpha:executableBpmnProcessId ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path alpha:blueprintSpecification ;
+        sh:minCount 0 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path alpha:visualArtifactBundle ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path alpha:recursiveCompositeBuildTree ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path alpha:finishedCompositeArtifactEnvelope ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path alpha:cribStorageAndExergyVerification ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
     ] .
@@ -288,6 +368,18 @@ alpha:MaterialStockLotShape a sh:NodeShape ;
     sh:targetClass alpha:MaterialStockLotV50 ;
     sh:closed true ;
     sh:ignoredProperties ( <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ) ;
+    sh:property [
+        sh:path alpha:lotId ;
+        sh:datatype xsd:string ;
+        sh:minCount 0 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path alpha:materialClass ;
+        sh:datatype xsd:string ;
+        sh:minCount 0 ;
+        sh:maxCount 1 ;
+    ] ;
     sh:property [
         sh:path alpha:materialMaturityState ;
         sh:in ( "RAW_FEEDSTOCK" "DEVELOPED_INTERMEDIATE" "COMPOSITE_SUBASSEMBLY" "FINISHED_DURABLE_ARTIFACT" ) ;
@@ -300,6 +392,19 @@ alpha:MaterialStockLotShape a sh:NodeShape ;
         sh:datatype xsd:long ;
         sh:minInclusive 1 ;
         sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path alpha:remnantOffcutMassMg ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 0 ;
+        sh:minCount 0 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path alpha:reCatalogedRemnantLotId ;
+        sh:datatype xsd:string ;
+        sh:minCount 0 ;
         sh:maxCount 1 ;
     ] ;
     sh:property [
@@ -337,6 +442,74 @@ alpha:MaterialStockLotShape a sh:NodeShape ;
         sh:datatype xsd:long ;
         sh:minInclusive 100 ;
         sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path alpha:rackSlotClass ;
+        sh:datatype xsd:string ;
+        sh:minCount 0 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path alpha:humidityCeilingRhBp ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 0 ;
+        sh:maxInclusive 10000 ;
+        sh:minCount 0 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path alpha:filamentDiameterUm ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 100 ;
+        sh:minCount 0 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path alpha:linearConsumedUm ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
+        sh:minCount 0 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path alpha:remainingSpoolMassAfterMg ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 0 ;
+        sh:minCount 0 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path alpha:assembledFootprintXUm ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 100 ;
+        sh:minCount 0 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path alpha:assembledFootprintYUm ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 100 ;
+        sh:minCount 0 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path alpha:assembledFootprintZUm ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 100 ;
+        sh:minCount 0 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path alpha:transitContainerClass ;
+        sh:datatype xsd:string ;
+        sh:minCount 0 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path alpha:scenarioBetaTransitHandoffReady ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 0 ;
         sh:maxCount 1 ;
     ] .
 
@@ -462,6 +635,14 @@ alpha:WheeledYearRoundHerbPlanterBlueprintShape a sh:NodeShape ;
         sh:message "O reservatorio de sub-irrigacao capilar deve comportar >= 15.000 mL (15,0 L) para 10 a 14 dias de autonomia hidrica."
     ] ;
     sh:property [
+        sh:path alpha:wetSoilLoadCapacityMg ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 120000000 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "A base com rodizios do canteiro DEVE suportar >= 120.000.000 mg (120,0 kg) de terra saturada e agua."
+    ] ;
+    sh:property [
         sh:path alpha:removableFrostClocheCanopyIncluded ;
         sh:hasValue true ;
         sh:datatype xsd:boolean ;
@@ -482,6 +663,20 @@ alpha:ScaledHydronicHeatCaptureManifoldBlueprintShape a sh:NodeShape ;
     sh:closed true ;
     sh:ignoredProperties ( <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ) ;
     sh:property [
+        sh:path alpha:hydronicScalingStage ;
+        sh:in ( "STAGE_1_WAVE_A_STARTER_200W_TO_1500W" "STAGE_2_POD_RACK_AND_HEARTH_FLUE_1500W_TO_12KW" "STAGE_3_DISTRICT_HYDRONIC_GRID_12KW_TO_100KW_PLUS" ) ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "O coletor hidronico DEVE declarar um dos 3 estagios de escalonamento validos (STAGE_1_WAVE_A_STARTER_200W_TO_1500W, STAGE_2_POD_RACK_AND_HEARTH_FLUE_1500W_TO_12KW, STAGE_3_DISTRICT_HYDRONIC_GRID_12KW_TO_100KW_PLUS)."
+    ] ;
+    sh:property [
+        sh:path alpha:thermalCaptureCapacityMw ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 200000 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
         sh:path alpha:potableWaterGalvanicIsolationVerified ;
         sh:hasValue true ;
         sh:datatype xsd:boolean ;
@@ -496,23 +691,47 @@ alpha:ScaledHydronicHeatCaptureManifoldBlueprintShape a sh:NodeShape ;
         sh:maxInclusive 10000 ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
-        sh:message "O coletor hidronico deve recuperar >= 8500 bp (85%) do calor residual dos servidores do Cenario Zero."
+        sh:message "Coletores liquidos fechados com blocos frios de cobre CNC + BPHE 316L de parede dupla devem recuperar >= 8500 bp (85%) do calor residual do Cenario Zero (piso inicial a ar >= 8000 bp)."
     ] ;
     sh:property [
         sh:path alpha:showerAntiScaldCutoffTempMk ;
         sh:datatype xsd:long ;
+        sh:minInclusive 293150 ;
         sh:maxInclusive 321150 ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
-        sh:message "A valvula misturadora termostatica antiescaldamento nos chuveiros do Cenario Sigma DEVE limitar a agua de saida a <= 321.150 mK (48,0 C)."
+        sh:message "A valvula misturadora termostatica mecanica em serie (TMV) nos chuveiros do Cenario Sigma DEVE limitar a entrega entre 293.150..321.150 mK (20,0..48,0 C)."
     ] ;
     sh:property [
         sh:path alpha:legionellaPasteurizationTempMk ;
         sh:datatype xsd:long ;
         sh:minInclusive 333150 ;
+        sh:maxInclusive 368150 ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
-        sh:message "Os tanques de acumulacao de agua quente devem executar pasteurizacao termica semanal a >= 333.150 mK (60,0 C) contra Legionella."
+        sh:message "Os tanques de acumulacao devem executar pasteurizacao termica semanal entre 333.150..368.150 mK (60,0..95,0 C) contra Legionella (Estagio 1 pareia com arch.hot_water_tank_ssr do Cenario Tau)."
+    ] ;
+    sh:property [
+        sh:path alpha:stage1SolarSsrPasteurizationPaired ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Boilers de Estagio 1 de 150 L alimentados a 50..65 C DEVEM parear com arch.hot_water_tank_ssr do Cenario Tau para reforco semanal solar-pico >= 60,0 C."
+    ] ;
+    sh:property [
+        sh:path alpha:nocturnalQuietVetoPriorityFloor ;
+        sh:hasValue 980 ;
+        sh:datatype xsd:long ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "O despacho computacao-segue-o-calor DEVE respeitar Prioridade-999 Seguranca Vital > Prioridade-980 Silencio Noturno/Santuario do Cenario Sigma (<= 380 cB corredor / <= 300 cB dormitório)."
+    ] ;
+    sh:property [
+        sh:path alpha:computeFollowsHeatDispatchEnabled ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
     ] ;
     sh:property [
         sh:path alpha:modularExpansionPortsCount ;
