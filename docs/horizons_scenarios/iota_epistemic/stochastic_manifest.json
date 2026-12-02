@@ -1,0 +1,133 @@
+{
+  "schema_version": "horizons-stochastic-manifest-v1",
+  "scenario_id": "SCN-IOTA-EPISTEMIC",
+  "slug": "iota_epistemic",
+  "wave": "E",
+  "quality_flag": 1,
+  "reference_watershed_id": "rio_claro_nbiome_06",
+  "towns_prior": {
+    "base_hazard_rate_bp": 1900,
+    "irreducible_floor_bp": 50,
+    "oasis_weight_bp": 5500,
+    "peer_weight_bp": 4500,
+    "max_nudge_delta_bp": 1700,
+    "variance_envelope_bp": 900,
+    "metrology_drift_max_bp": 50,
+    "empirical_replication_min_nodes": 3
+  },
+  "earth_prior": {
+    "base_hazard_rate_bp": 2500,
+    "irreducible_floor_bp": 100,
+    "towns_weight_bp": 5500,
+    "peer_weight_bp": 4500,
+    "max_nudge_delta_bp": 2300,
+    "variance_envelope_bp": 1300,
+    "default_regime": "NEUTRAL_BUREAUCRACY",
+    "three_sovereign_libraries_min_replicas": 3,
+    "heritage_seed_ark_min_maternal_trees": 50
+  },
+  "event_priors": {
+    "towns_metrology_drift_or_replication_gap": {
+      "base_hazard_rate_bp": 1700,
+      "irreducible_floor_bp": 50,
+      "oasis_weight_bp": 6000,
+      "peer_weight_bp": 4000,
+      "max_nudge_delta_bp": 1500,
+      "variance_envelope_bp": 800
+    },
+    "towns_assisted_migration_containment_alert": {
+      "base_hazard_rate_bp": 2100,
+      "irreducible_floor_bp": 75,
+      "oasis_weight_bp": 5000,
+      "peer_weight_bp": 5000,
+      "max_nudge_delta_bp": 1900,
+      "variance_envelope_bp": 1000
+    },
+    "earth_metrology_drift_cascade": {
+      "base_hazard_rate_bp": 2700,
+      "irreducible_floor_bp": 120,
+      "towns_weight_bp": 6000,
+      "peer_weight_bp": 4000,
+      "max_nudge_delta_bp": 2500,
+      "variance_envelope_bp": 1400
+    },
+    "earth_seed_ark_biosafety_hold": {
+      "base_hazard_rate_bp": 2800,
+      "irreducible_floor_bp": 150,
+      "towns_weight_bp": 5000,
+      "peer_weight_bp": 5000,
+      "max_nudge_delta_bp": 2600,
+      "variance_envelope_bp": 1500
+    }
+  },
+  "regime_shifts_bp": {
+    "COOPERATIVE_OPENING": -600,
+    "NEUTRAL_BUREAUCRACY": 0,
+    "REGULATORY_FRICTION": 800,
+    "TRADE_SHOCK": 1800,
+    "SYSTEMIC_CRISIS": 3200
+  },
+  "vignette_tiers": {
+    "T1": {
+      "label": "decaying_legacy_l7",
+      "dt_min_bp": 8001,
+      "f_eco_max_bp": 2999
+    },
+    "T2": {
+      "label": "seedbed_fracture",
+      "dt_min_bp": 6001,
+      "dt_max_bp": 8000,
+      "f_eco_min_bp": 3000,
+      "f_eco_max_bp": 4499
+    },
+    "T3": {
+      "label": "hybrid_spine",
+      "dt_min_bp": 3501,
+      "dt_max_bp": 6000,
+      "f_eco_min_bp": 4500,
+      "f_eco_max_bp": 6499
+    },
+    "T4": {
+      "label": "coherent_watershed",
+      "dt_min_bp": 501,
+      "dt_max_bp": 3500,
+      "f_eco_min_bp": 6500,
+      "f_eco_max_bp": 8199
+    },
+    "T5": {
+      "label": "thriving_collective",
+      "dt_max_bp": 500,
+      "f_eco_min_bp": 8200
+    }
+  },
+  "iota_epistemic_invariants": {
+    "metrology_drift_max_bp": 50,
+    "empirical_replication_min_nodes": 3,
+    "p_value_significance_max_bp": 100,
+    "null_result_publication_parity_bp": 10000,
+    "archive_metrology_quiet_max_cb": 450,
+    "optical_table_vibration_max_um_per_s": 5,
+    "vault_bedrock_density_min_kg_per_m3": 2650,
+    "three_sovereign_libraries_min_replicas": 3,
+    "context_alias_horizon_years": 300,
+    "rag_paper_archival_life_years": 300,
+    "climate_isotherm_velocity_m_per_yr": 2000,
+    "climax_tree_dispersal_max_m_per_yr": 300,
+    "assisted_migration_trial_years": 10,
+    "assisted_migration_zone3_max_spread_bp": 500,
+    "zone5_refugia_min_bp": 5000,
+    "heritage_seed_ark_min_maternal_trees": 50,
+    "dtn_chest_mass_kg": 40,
+    "dtn_chest_capacity_tb": 3200,
+    "zero_coercive_labor_scoring_verified": true
+  },
+  "compliance_invariants": {
+    "zero_floats": true,
+    "reject_hardware_root_0x02": true,
+    "virtual_only_l7": true,
+    "r5_r6_zero_territorial_coercion_verified": true,
+    "hearth_isochrone_max_m": 200,
+    "necessary_labor_cap_min_wk": 900,
+    "fresh_successor_max_rep_bp": 1500
+  }
+}
