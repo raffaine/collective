@@ -101,3 +101,57 @@ flowchart TD
   <bpmn:sequenceFlow id="f5" sourceRef="Task_ZeroKnowledgeToolUnlock" targetRef="End_UnlinkableAutonomousSteward"/>
 </bpmn:process>
 ```
+
+---
+
+## 4. Workflow 4: Discounted Layer 7 Cold-Boot Provisional Know-How & Empirical Trust Graduation (`KappaL7ColdBootAndEmpiricalGraduationProcess`)
+
+Encodes the Collective's epistemic asymmetry (**native Collective human trust `10,000 bp` > discounted Layer 7 institutional paper `<= 6,000 bp`**) so isolated/cold-starting nodes can bootstrap safely without importing legacy credentialism, and then erase provisional suspicion via realized zero-fault physical work or non-kin Collective steward corroboration:
+
+```mermaid
+flowchart TD
+    Start(["Cold-Start Skill Needed at New/Isolated Node<br/>Check Local & Visiting Collective T3/T4 Mentors"])
+    NativeGate{"Native Collective Mentor /<br/>3-of-3 Panel Available?"}
+    NativePath["Prefer Native Collective Path (10,000 bp Trust)<br/>Execute Standard KappaCapstoneAndToolSovereigntyProcess"]
+    L7Check["Verify coldBootLocalMentorShortageVerified == true<br/>Read Zero-Leakage Proof from R0StatutoryLicenseAndUnionVaultV50 (0 Public Civil Exposure)"]
+    OasisGate["Mandatory Local Safety Rehearsal:<br/>Pass Oasis (0x01) Hazard Drill (localBktMasteryBp >= 9,500 bp)"]
+    MintProv["Mint Discounted ProvisionalL7KnowHowAttestationV50<br/>Confidence <= 6,000 bp | L7 Discount >= 4,000 bp | Voting Bonus: 0 bp | TTL <= 90d<br/>canMintMasterOrCapstoneSolo == false | Heightened L2 Telemetry Watch"]
+    Probation{"Zero L2 Interlock Trips AND<br/>(>= 3 Realized Zero-Fault Batches OR<br/> >= 2 Non-Kin Steward Co-Signs)?"}
+    Freeze["L2 Safety Trip or 90d TTL Expiry:<br/>Pause Provisional Unlock -> Route to Oasis Refresher / Peer Review"]
+    Graduate["Execute CollectiveEmpiricalTrustGraduationIntent<br/>Clear L7 Suspicion (l7EpistemicDiscountBp -> 0 bp)<br/>Promote to NATIVE_COLLECTIVE_VERIFIED (10,000 bp BBS+) & Sever L7 Tie (D_cred -> 0 bp)"]
+
+    Start --> NativeGate
+    NativeGate -- "Yes (Preferred)" --> NativePath
+    NativeGate -- "No (Verified Shortage)" --> L7Check --> OasisGate --> MintProv --> Probation
+    Probation -- "Fault / Expired" --> Freeze
+    Probation -- "Corroborated" --> Graduate
+```
+
+### Executable BPMN 2.0 XML (`KappaL7ColdBootAndEmpiricalGraduationProcess`)
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/2010/0524/MODEL"
+                  xmlns:col="https://w3id.org/collective/v1/bpmn#"
+                  id="Definitions_KappaL7ColdBootGraduation_v33"
+                  targetNamespace="https://w3id.org/collective/v1/kappa/bpmn">
+  <bpmn:process id="KappaL7ColdBootAndEmpiricalGraduationProcess" name="Discounted Layer 7 Cold-Boot Provisional Know-How &amp; Empirical Trust Graduation" isExecutable="true" col:zeroFloatVerified="true">
+    <bpmn:extensionElements>
+      <col:invariants floatAllowed="false" collectiveNativeTrustPreferredOverL7="true" maxProvisionalConfidenceBp="6000" minL7EpistemicDiscountBp="4000" legacyCredentialVotingBonusBp="0" maxProvisionalTtlS="7776000" canMintMasterOrCapstoneSolo="false" minLocalBktMasteryBp="9500" />
+    </bpmn:extensionElements>
+    <bpmn:startEvent id="Start_L7ColdBootRequest" name="Receive ProvisionalL7ColdBootCapabilityIntent During Verified Local Mentor Shortage" />
+    <bpmn:serviceTask id="Task_VerifyShortageAndR0VaultProof" name="Domain A: Verify coldBootLocalMentorShortageVerified == true &amp; Zero-Leakage R0StatutoryLicenseAndUnionVaultV50 Proof (0 Public Exposure)" col:daemon="col-execd" />
+    <bpmn:serviceTask id="Task_VerifyLocalOasisRehearsal" name="Domain A: Verify Mandatory Local Oasis (0x01) Hazard Drill localBktMasteryBp &gt;= 9500" col:daemon="col-execd" />
+    <bpmn:serviceTask id="Task_MintDiscountedProvisionalToken" name="Domain B: Mint Discounted ProvisionalL7KnowHowAttestationV50 (&lt;=6000 bp, 0 bp Voting Bonus, &lt;=90d TTL, Solo Master Blocked)" col:daemon="col-execd" />
+    <bpmn:serviceTask id="Task_TelemetryWitnessRealizedWork" name="L1 Telemetry Witness: Audit Realized Physical Work Batches (&gt;=3) &amp; Verify layer2SafetyInterlockTripsCount == 0" col:daemon="col-telemetryd" />
+    <bpmn:serviceTask id="Task_EmpiricalGraduationToNativeTrust" name="Domain B: Execute CollectiveEmpiricalTrustGraduationIntent (l7EpistemicDiscountBp -&gt; 0, Promote to 10000 bp NATIVE_COLLECTIVE_VERIFIED BBS+, Sever L7 Tie)" col:daemon="col-execd" />
+    <bpmn:endEvent id="End_NativeCollectiveVerified" name="Steward Graduated to Full 10000 bp Native Collective Trust (D_cred == 0 bp)" />
+
+    <bpmn:sequenceFlow id="cb1" sourceRef="Start_L7ColdBootRequest" targetRef="Task_VerifyShortageAndR0VaultProof" />
+    <bpmn:sequenceFlow id="cb2" sourceRef="Task_VerifyShortageAndR0VaultProof" targetRef="Task_VerifyLocalOasisRehearsal" />
+    <bpmn:sequenceFlow id="cb3" sourceRef="Task_VerifyLocalOasisRehearsal" targetRef="Task_MintDiscountedProvisionalToken" />
+    <bpmn:sequenceFlow id="cb4" sourceRef="Task_MintDiscountedProvisionalToken" targetRef="Task_TelemetryWitnessRealizedWork" />
+    <bpmn:sequenceFlow id="cb5" sourceRef="Task_TelemetryWitnessRealizedWork" targetRef="Task_EmpiricalGraduationToNativeTrust" />
+    <bpmn:sequenceFlow id="cb6" sourceRef="Task_EmpiricalGraduationToNativeTrust" targetRef="End_NativeCollectiveVerified" />
+  </bpmn:process>
+</bpmn:definitions>
+```

@@ -70,6 +70,15 @@ Mounted on the physical machine tool bay on `VLAN 20`:
 +------------------------------------------------------------------------------+
 |  [ TAP ALL 3 EXAMINER NFC BADGES TO MINT T2_AUTONOMOUS BBS+ CREDENTIAL ]     |
 +------------------------------------------------------------------------------+
+| MODE 3: LAYER 7 COLD-BOOT PROVISIONAL BACKUP & EMPIRICAL GRADUATION TRACKER  |
+|  * Status: [PROVISIONAL_L7_COLD_BOOT] (Backup Only — Local Mentor Shortage)  |
+|  * Epistemic Confidence: 5,500 bp (<= 6,000 bp Cap | -4,500 bp L7 Discount)  |
+|  * Voting Bonus: 0 bp (Anti-Credentialism) | Solo Master/Capstone: [BLOCKED] |
+|  * Local Oasis Hazard Drill: 9,550 bp [PASS] | Sunset TTL: 68 days remaining |
+|  * Graduation Progress to Clear Suspicion (NATIVE_COLLECTIVE_VERIFIED 100%): |
+|    -> Path A (Realized Zero-Fault Work): 2 / 3 Batches (0 L2 Interlock Trips)|
+|    -> Path B (Peer Collective Co-Sign):  1 / 2 Non-Kin Stewards (Overlap = 0)|
++------------------------------------------------------------------------------+
 ```
 
 ### 2.3 Lens 3: Oasis (`Layer 1b`, `0x01`) Interactive Hazard Rehearsal & Calm 15-Minute Recency Refresher Lens (`KappaApprenticeshipGuildNode`)

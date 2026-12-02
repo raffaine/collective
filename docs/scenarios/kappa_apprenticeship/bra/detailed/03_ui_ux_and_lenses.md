@@ -70,6 +70,15 @@ Instalada na baia física da máquina na `VLAN 20`:
 +------------------------------------------------------------------------------+
 |  [ TOQUE OS 3 CRACHÁS NFC DOS EXAMINADORES PARA EMITIR CREDENCIAL BBS+ T2 ]  |
 +------------------------------------------------------------------------------+
+| MODO 3: RESERVA DE PARTIDA A FRIO L7 & RASTREADOR DE GRADUAÇÃO EMPÍRICA      |
+|  * Status: [PROVISIONAL_L7_COLD_BOOT] (Apenas Reserva — Sem Mentor Local)    |
+|  * Confiança Epistêmica: 5.500 bp (Teto <= 6.000 bp | Desconto L7: -4.500 bp)|
+|  * Bônus de Voto: 0 bp (Livro-Contábil) | Emitir Mestre/Banca Solo: [TRAVADO]|
+|  * Ensaio Local Oasis: 9.550 bp [OK] | Expiração Automática: 68 dias rest.   |
+|  * Progresso para Remover Suspeita (NATIVE_COLLECTIVE_VERIFIED 100%):        |
+|    -> Via A (Trabalho Físico Zero-Falha): 2 / 3 Lotes (0 Cortes Camada 2)    |
+|    -> Via B (Co-Assinatura de Pares):     1 / 2 Guardiões Sem Parentesco     |
++------------------------------------------------------------------------------+
 ```
 
 ### 2.3 Lente 3: Lente de Simulação de Riscos no Oasis (`Layer 1b`, `0x01`) & Atualização Calma de Recência em 15 Minutos (`KappaApprenticeshipGuildNode`)

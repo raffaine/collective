@@ -173,6 +173,49 @@ Projected selectively from the steward's private $R_0$ enclave (`R0StatutoryLice
 }
 ```
 
+### 2.6 `ProvisionalL7ColdBootCapabilityIntent` (Backup Cold-Start — Discounted Layer 7 Institutional Know-How Bridge)
+Used **strictly as a fallback** during node genesis or isolated cold-start when no local Collective `T3`/`T4` mentors exist (`coldBootLocalMentorShortageVerified: true`, `collectiveNativeTrustPreferredOverL7: true`). Reads a steward-authorized proof from `R0StatutoryLicenseAndUnionVaultV50` (`r0CivilLicensePublicGraphExposureCount: 0` — keeping raw license numbers private in $R_0$) **after** passing the local `Oasis` hazard rehearsal (`localBktMasteryBp: 9550 >= 9500`), issuing a strictly discounted, temporary `ProvisionalL7KnowHowAttestationV50` (`provisionalTrustConfidenceBp: 5500 <= 6000`, `l7EpistemicDiscountBp: 4500 >= 4000`, `legacyCredentialVotingBonusBp: 0`, `canMintMasterOrCapstoneSolo: false`, `provisionalColdBootTtlS: 7776000` / 90 days):
+
+```json
+{
+  "@context": "urn:cid:bafkreikappa33contextv50",
+  "id": "urn:uuid:7a01a010-3300-4000-8000-000000000010",
+  "type": ["ProvisionalL7ColdBootCapabilityIntent", "ProvisionalL7KnowHowAttestationV50"],
+  "capabilityProvenanceClass": "PROVISIONAL_L7_COLD_BOOT",
+  "collectiveNativeTrustPreferredOverL7": true,
+  "coldBootLocalMentorShortageVerified": true,
+  "localBktMasteryBp": 9550,
+  "provisionalTrustConfidenceBp": 5500,
+  "l7EpistemicDiscountBp": 4500,
+  "legacyCredentialVotingBonusBp": 0,
+  "provisionalColdBootTtlS": 7776000,
+  "canMintMasterOrCapstoneSolo": false,
+  "r0CivilLicensePublicGraphExposureCount": 0,
+  "tuitionFeeBcc": 0,
+  "publicMistakeTelemetryPermitted": false
+}
+```
+
+### 2.7 `CollectiveEmpiricalTrustGraduationIntent` (Clearing Layer 7 Suspicion via Realized Work or Peer Steward Corroboration)
+Permanently removes the Layer 7 institutional suspicion discount (`l7EpistemicDiscountBp: 0`, `provisionalTrustConfidenceBp: 10000`, `capabilityProvenanceClass: "NATIVE_COLLECTIVE_VERIFIED"`) once the steward proves embodied competence through **realized zero-fault physical work** (`realizedZeroFaultWorkBatchesCount: 4 >= 3`, `layer2SafetyInterlockTripsCount: 0`) and/or **live non-kin Collective steward corroboration** (`corroboratingCollectiveStewardsCount: 2 >= 2`, `omicronKinshipOverlapCount: 0`), severing the legacy Layer 7 link ($D_{\mathrm{cred}} \to 0\,\mathrm{bp}$):
+
+```json
+{
+  "@context": "urn:cid:bafkreikappa33contextv50",
+  "id": "urn:uuid:7a01a011-3300-4000-8000-000000000011",
+  "type": "CollectiveEmpiricalTrustGraduationIntent",
+  "capabilityProvenanceClass": "NATIVE_COLLECTIVE_VERIFIED",
+  "graduationVerificationPath": "HYBRID_WORK_AND_PEER_CORROBORATION",
+  "provisionalTrustConfidenceBp": 10000,
+  "l7EpistemicDiscountBp": 0,
+  "realizedZeroFaultWorkBatchesCount": 4,
+  "layer2SafetyInterlockTripsCount": 0,
+  "corroboratingCollectiveStewardsCount": 2,
+  "omicronKinshipOverlapCount": 0,
+  "r0CivilLicensePublicGraphExposureCount": 0
+}
+```
+
 ---
 
 ## 3. Deterministic 3-Tier Layer 4 Solver Cascade (`SCN-KAPPA-APPRENTICE`)
@@ -180,5 +223,5 @@ Projected selectively from the steward's private $R_0$ enclave (`R0StatutoryLice
 | Cascade Tier | Trigger Condition | Deterministic L4 Solver Action Across Domain A & Domain B |
 | :--- | :--- | :--- |
 | **Tier 1: Automatic Parametric Scaling** | `Scenario Sigma` Anti-Martyrdom alert shows specialist concentration $> 4{,}000\,\mathrm{bp}$ in a critical guild (e.g., microgrid switchgear or Holder milk pasteurizer repair), or youth curiosity enrollment surges. | Automatically publishes priority `MentorshipFellowshipOffer` slots, reserves additional `Scenario Alpha` training bay hours (`7,500 cB` envelope) and test-piece feedstock lots (`storageVolumeCm3`, `transportMassMg`), and pairs `T1` novices in 2-to-1 $\le 2{,}000\,\mathrm{mm}$ BLE mentor tether clusters. |
-| **Tier 2: Inter-Settlement Visiting Examiner & Emeritus Sage Dispatch** | A candidate in a small or solo node reaches `localBktMasteryBp >= 9500`, but all local `T3`/`T4` mentors share a `Scenario Omicron` household covenant with the candidate (`omicronKinshipOverlapCount > 0`). | Queries peered $R_2 / R_3$ nodes and `Scenario Phi` Emeritus Sages (`T4_Emeritus_Sage`) or itinerant `Scenario Tau` Pathway 3 master artisans, routing a `Scenario Beta` shuttle and `Scenario Zeta` guest berth to assemble a 100% household-independent 3-of-3 Capstone panel. |
+| **Tier 2: Inter-Settlement Visiting Examiner, Emeritus Sage Dispatch & Discounted L7 Cold-Boot Backup** | A candidate in a small or solo node reaches `localBktMasteryBp >= 9500`, but local `T3`/`T4` mentors either share a `Scenario Omicron` household covenant (`omicronKinshipOverlapCount > 0`) or do not yet exist in an isolated cold-starting node (`coldBootLocalMentorShortageVerified == true`). | First queries peered $R_2 / R_3$ nodes and `Scenario Phi` Emeritus Sages (`T4_Emeritus_Sage`) or itinerant `Scenario Tau` Pathway 3 master artisans to assemble a native 3-of-3 panel (`collectiveNativeTrustPreferredOverL7 == true`). Only if no Collective examiners can reach the node during cold-start may Domain B issue a strictly discounted `ProvisionalL7KnowHowAttestationV50` (`<= 6,000 bp` confidence, `<= 90 d` TTL, `0 bp` voting bonus) queued for graduation via `CollectiveEmpiricalTrustGraduationIntent`. |
 | **Tier 3: True-Constraint Hard-Block & Upward L6 Semantic Diff** | 1. `T1` mentor-apprentice BLE tether distance exceeds $2{,}000\,\mathrm{mm}$ (`mentorTetherMaxDistanceMm > 2000`).<br/>2. Capstone panel has `omicronKinshipOverlapCount > 0` or `localBktMasteryBp < 9500`.<br/>3. Expired `recencyWindowS` on a high-hazard `T2/T3` machine unlock.<br/>4. Any attempt to charge tuition (`tuitionFeeBcc > 0`) or export $R_0$ mistake logs (`publicMistakeTelemetryPermitted == true`). | **1. Immediate `< 10 ms` Hardware Spindle Pause & Parser Rejection:** Smoothly de-energizes the `ARMED_SUPERVISED` machine contactor into safe-hold, blocks Capstone credential minting, or redirects the operator to a 15-minute `Oasis` refresher drill.<br/>**2. Upward Layer 6 Semantic Diff:** Decompiles the exact physical or constitutional violation onto the bench E-Ink slate. |

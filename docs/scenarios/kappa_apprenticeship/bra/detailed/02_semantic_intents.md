@@ -173,6 +173,49 @@ Projetado seletivamente a partir do enclave privado $R_0$ do guardião (`R0Statu
 }
 ```
 
+### 2.6 `ProvisionalL7ColdBootCapabilityIntent` (Reserva de Partida a Frio — Ponte Descontada de Saber-Fazer da Camada 7)
+Acionado **estritamente como reserva de contingência** na gênese de nó novo ou isolado quando não há mentores locais `T3`/`T4` do Coletivo (`coldBootLocalMentorShortageVerified: true`, `collectiveNativeTrustPreferredOverL7: true`). Lê prova sem vazamento do `R0StatutoryLicenseAndUnionVaultV50` (`r0CivilLicensePublicGraphExposureCount: 0`) **somente após** conclusão do ensaio local de segurança no `Oasis` (`localBktMasteryBp: 9550 >= 9500`), emitindo um `ProvisionalL7KnowHowAttestationV50` estritamente descontado e temporário (`provisionalTrustConfidenceBp: 5500 <= 6000`, `l7EpistemicDiscountBp: 4500 >= 4000`, `legacyCredentialVotingBonusBp: 0`, `canMintMasterOrCapstoneSolo: false`, `provisionalColdBootTtlS: 7776000` / 90 dias):
+
+```json
+{
+  "@context": "urn:cid:bafkreikappa33contextv50",
+  "id": "urn:uuid:7a01a010-3300-4000-8000-000000000010",
+  "type": ["ProvisionalL7ColdBootCapabilityIntent", "ProvisionalL7KnowHowAttestationV50"],
+  "capabilityProvenanceClass": "PROVISIONAL_L7_COLD_BOOT",
+  "collectiveNativeTrustPreferredOverL7": true,
+  "coldBootLocalMentorShortageVerified": true,
+  "localBktMasteryBp": 9550,
+  "provisionalTrustConfidenceBp": 5500,
+  "l7EpistemicDiscountBp": 4500,
+  "legacyCredentialVotingBonusBp": 0,
+  "provisionalColdBootTtlS": 7776000,
+  "canMintMasterOrCapstoneSolo": false,
+  "r0CivilLicensePublicGraphExposureCount": 0,
+  "tuitionFeeBcc": 0,
+  "publicMistakeTelemetryPermitted": false
+}
+```
+
+### 2.7 `CollectiveEmpiricalTrustGraduationIntent` (Remoção da Suspeita da Camada 7 via Trabalho Realizado ou Corroboração de Pares)
+Elimina permanentemente o desconto epistêmico da Camada 7 (`l7EpistemicDiscountBp: 0`, `provisionalTrustConfidenceBp: 10000`, `capabilityProvenanceClass: "NATIVE_COLLECTIVE_VERIFIED"`) assim que o guardião comprova domínio corporificado por meio de **trabalho físico realizado sem falhas** (`realizedZeroFaultWorkBatchesCount: 4 >= 3`, `layer2SafetyInterlockTripsCount: 0`) e/ou **corroboração presencial de guardiões do Coletivo sem parentesco** (`corroboratingCollectiveStewardsCount: 2 >= 2`, `omicronKinshipOverlapCount: 0`), encerrando definitivamente o vínculo legado ($D_{\mathrm{cred}} \to 0\,\mathrm{bp}$):
+
+```json
+{
+  "@context": "urn:cid:bafkreikappa33contextv50",
+  "id": "urn:uuid:7a01a011-3300-4000-8000-000000000011",
+  "type": "CollectiveEmpiricalTrustGraduationIntent",
+  "capabilityProvenanceClass": "NATIVE_COLLECTIVE_VERIFIED",
+  "graduationVerificationPath": "HYBRID_WORK_AND_PEER_CORROBORATION",
+  "provisionalTrustConfidenceBp": 10000,
+  "l7EpistemicDiscountBp": 0,
+  "realizedZeroFaultWorkBatchesCount": 4,
+  "layer2SafetyInterlockTripsCount": 0,
+  "corroboratingCollectiveStewardsCount": 2,
+  "omicronKinshipOverlapCount": 0,
+  "r0CivilLicensePublicGraphExposureCount": 0
+}
+```
+
 ---
 
 ## 3. Cascata Determinística de 3 Níveis do Solver da Camada 4 (`SCN-KAPPA-APPRENTICE`)
@@ -180,5 +223,5 @@ Projetado seletivamente a partir do enclave privado $R_0$ do guardião (`R0Statu
 | Nível da Cascata | Condição de Disparo | Ação Determinística do Solver L4 nos Domínios A & B |
 | :--- | :--- | :--- |
 | **Nível 1: Escalonamento Paramétrico Automático** | Alerta Anti-Martírio do `Scenario Sigma` indica concentração de especialistas $> 4.000\,\mathrm{bp}$ em guilda crítica, ou aumento de matrículas nos laços de curiosidade juvenil. | Publica automaticamente vagas `MentorshipFellowshipOffer`, reserva horas adicionais na baia de treinamento do `Scenario Alpha` (envelope `7.500 cB`) e lotes de insumos de peças de teste (`storageVolumeCm3`, `transportMassMg`), e agrupa novatos `T1` em duplas sob coleira `BLE` $\le 2.000\,\mathrm{mm}$. |
-| **Nível 2: Despacho Inter-Assentamentos de Examinador Visitante & Sábio Emérito `Phi`** | Um candidato em nó pequeno ou solo atinge `localBktMasteryBp >= 9500`, mas os mentores locais compartilham pacto domiciliar no `Scenario Omicron` com o candidato (`omicronKinshipOverlapCount > 0`). | Consulta nós pareados $R_2 / R_3$, Sábios Eméritos do `Scenario Phi` (`T4_Emeritus_Sage`) ou mestres itinerantes do `Scenario Tau` Caminho 3, roteando transporte `Scenario Beta` e suíte `Scenario Zeta` para compor uma banca `3-de-3` com 100% de independência familiar (`omicronKinshipOverlapCount == 0`). |
+| **Nível 2: Despacho Inter-Assentamentos de Examinador Visitante, Sábio Emérito `Phi` & Reserva Descontada L7 de Partida a Frio** | Um candidato em nó pequeno ou solo atinge `localBktMasteryBp >= 9500`, mas os mentores locais compartilham pacto domiciliar no `Scenario Omicron` (`omicronKinshipOverlapCount > 0`) ou ainda não existem em um nó recém-fundado isolado (`coldBootLocalMentorShortageVerified == true`). | Primeiro consulta nós pareados $R_2 / R_3$, Sábios Eméritos do `Scenario Phi` (`T4_Emeritus_Sage`) ou mestres itinerantes do `Scenario Tau` Caminho 3 para montar uma banca nativa `3-de-3` (`collectiveNativeTrustPreferredOverL7 == true`). Somente se nenhum examinador do Coletivo puder alcançar o nó durante a partida a frio, o Domínio B emite um `ProvisionalL7KnowHowAttestationV50` estritamente descontado (`<= 6.000 bp`, validade `<= 90 dias`, `0 bp` de bônus de voto) enfileirado para graduação via `CollectiveEmpiricalTrustGraduationIntent`. |
 | **Nível 3: Bloqueio Rígido de Restrição Física & Diff Semântico Ascendente L6** | 1. Distância da coleira `BLE` mentor-aprendiz `T1` excede $2.000\,\mathrm{mm}$ (`mentorTetherMaxDistanceMm > 2000`).<br/>2. Banca com `omicronKinshipOverlapCount > 0` ou `localBktMasteryBp < 9500`.<br/>3. Janela `recencyWindowS` expirada em máquina `T2/T3` de alto risco.<br/>4. Tentativa de cobrar mensalidade (`tuitionFeeBcc > 0`) ou exportar erros de $R_0$. | **1. Pausa Imediata do Fuso em `< 10 ms` & Rejeição no Parser:** Desenergiza suavemente o contator `ARMED_SUPERVISED` para espera segura, bloqueia a emissão da credencial ou redireciona o operador para um ensaio calmo de 15 minutos no `Oasis`.<br/>**2. Diff Semântico Ascendente L6:** Descompila a violação exata na lousa E-Ink da bancada. |

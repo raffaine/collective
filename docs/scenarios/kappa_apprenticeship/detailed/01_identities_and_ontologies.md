@@ -18,6 +18,7 @@ Scenario Kappa is the canonical anchor of **Constitutional Pillar II (`collectiv
 | **5. Apprentice $R_0$-Private `BKT` Workbook & Unlinkable `BBS+` Tool-Unlock Card (`N_p`)** | Local $R_0$ enclave + passive/active NFC/UWB badge carrying blinded `BBS+` `T1`–`T4` capability proofs | Stores 64-bit integer Bayesian Knowledge Tracing mastery $P(L_t) \in [0, 10{,}000\,\mathrm{bp}]$ strictly in $R_0$ (`localBktMasteryBp`) and presents zero-knowledge `BBS+` proofs at shop machines without logging operator identity. |
 | **6. Pathway 4 Non-Member Walk-In Learner, Displaced Worker & Youth Curiosity Token (`R0_GUEST`)** | `urn:collective:ephemeral:kappa-curiosity-pass:<blind-nonce>` (`AnonymousLearnerCuriosityPassV50`) | Issued with **zero ID, zero reputation ($R_i = 0$), and zero tuition (`tuitionFeeBcc == 0`)** to any non-member, displaced Layer 7 worker, or youth—unlocking `Scenario Iota` open courseware, `Oasis` hazard drills, Tier-0/Tier-1 starter benches, and `Scenario Gamma` workshop meals. |
 | **7. Steward's $R_0$-Private Statutory License, Union & Commercial Qualification Vault (`R0StatutoryLicenseAndUnionVaultV50` / `StatutoryLicenseAndUnionComplianceProof`)** | Strictly Local $R_0$ Encrypted Enclave (`r0:local_only`, `r0CivilLicensePublicGraphExposureCount == 0`) + Selective-Disclosure `StatutoryLicenseAndUnionComplianceProof` (`Scenario Tau` $\leftrightarrow$ `Kappa` $\leftrightarrow$ `Epsilon`) | Houses personal Layer 7 statutory licenses (`CREA`, `CAU`, `CRM`, `COREN`, `OAB`, `NR-10`/`NR-12`/`NR-35`, PE/Contractor/RN), union cards, and employment/worker-cooperative documentation strictly in $R_0$, privately tracking renewal intervals and projecting zero-leakage compliance proofs to `Scenario Epsilon` only when the steward voluntarily performs regulated external commercial services (`statutoryMinimumWageAndUnionFloorCompliant == true`). |
+| **8. Provisional Layer 7 Cold-Boot Know-How Attestation (`ProvisionalL7KnowHowAttestationV50`)** | Blinded, time-limited (`<= 90 d`) provisional `BBS+` token derived privately from `R0StatutoryLicenseAndUnionVaultV50` (`r0CivilLicensePublicGraphExposureCount == 0`) | Backup-only cold-start token issued during verified local mentor shortage (`coldBootLocalMentorShortageVerified == true`) at strictly discounted confidence (`provisionalTrustConfidenceBp <= 6000`, `l7EpistemicDiscountBp >= 4000`, `legacyCredentialVotingBonusBp == 0`, `canMintMasterOrCapstoneSolo == false`). Auto-retires into a full `10,000 bp` `NATIVE_COLLECTIVE_VERIFIED` `BBS+` credential once corroborated by realized zero-fault work or non-kin Collective stewards. |
 
 ---
 
@@ -34,6 +35,9 @@ Scenario Kappa solves the **Cold-Start Reputation Paradox ($R_i(0) = 0$)** for e
    * *Scope:* Awarded once the learner's $R_0$-private `BKT` mastery reaches `localBktMasteryBp >= 9500` ($95.0\%$) and a household-independent 3-of-3 panel co-signs a `SociologicalCapstoneAttestation` (`omicronKinshipOverlapCount == 0`). Unlocks solo `< 50 ms` `ZeroKnowledgeToolUnlockIntent` across the federation.
 4. **Tier 3 & Tier 4 — Guild Safety Steward, Master Mentor & `Scenario Phi` Emeritus Sage (`T3_Guild_Steward`, `T4_Master_Mentor`, `T4_Emeritus_Sage`):**
    * *Scope:* `T3` stewards calibrate equipment and sign off on safety-critical batch releases; `T4` mentors and `Scenario Phi` Emeritus Sages tether `T1` novices, sit on 3-of-3 Capstone panels, and earn expanded reputational ceiling ($\mathcal{R}$) specifically when their mentees graduate to `T2`/`T3`.
+5. **Backup Cold-Boot Tier — Provisional Layer 7 Know-How (`T2_PROVISIONAL_L7_COLD_BOOT` $\to$ Empirical Graduation to `NATIVE_COLLECTIVE_VERIFIED`):**
+   * *Epistemic Asymmetry (Collective Trust > Legacy Paper):* Legacy diplomas and state licenses test institutional compliance rather than convivial workshop safety or ecological care. Therefore, `collectiveNativeTrustPreferredOverL7 == true` is constitutionally enforced: Layer 7 credentials are accepted **only** when a node cold-starts without local `T3`/`T4` mentors (`coldBootLocalMentorShortageVerified == true`), carrying an explicit **epistemic suspicion discount (`l7EpistemicDiscountBp >= 4000`, capping `provisionalTrustConfidenceBp <= 6000` vs. `10,000 bp` for native Collective attestation)**, **zero Layer 5 voting weight bonus (`legacyCredentialVotingBonusBp == 0`)**, mandatory local `Oasis` hazard rehearsal (`localBktMasteryBp >= 9500`), prohibition on solo master/Capstone minting (`canMintMasterOrCapstoneSolo == false`), and a `<= 90`-day sunset (`provisionalColdBootTtlS <= 7776000`).
+   * *Removing Suspicion via Realized Work or Peer Stewards:* Suspicion is completely erased (`l7EpistemicDiscountBp -> 0`, `provisionalTrustConfidenceBp -> 10000`, `capabilityProvenanceClass: "NATIVE_COLLECTIVE_VERIFIED"`) via `CollectiveEmpiricalTrustGraduationIntent` once either: **(Path A)** the steward completes `>= 3` metrology-/telemetry-verified physical work batches with `layer2SafetyInterlockTripsCount == 0` (`REALIZED_WORK_EMPIRICAL_PROOF`), OR **(Path B)** `>= 2` non-kin Collective `T2+`/`T3`/`T4` stewards directly witness their craft and co-sign (`PEER_STEWARD_EMBODIED_COSIGN`, `omicronKinshipOverlapCount == 0`). Upon graduation, the legacy Layer 7 link is cryptographically severed ($D_{\mathrm{cred}} \to 0\,\mathrm{bp}$).
 
 ---
 
@@ -94,6 +98,9 @@ flowchart TD
     "AnonymousLearnerCuriosityPassV50": "kappa:AnonymousLearnerCuriosityPassV50",
     "R0StatutoryLicenseAndUnionVaultV50": "kappa:R0StatutoryLicenseAndUnionVaultV50",
     "StatutoryLicenseAndUnionComplianceProof": "kappa:StatutoryLicenseAndUnionComplianceProof",
+    "ProvisionalL7ColdBootCapabilityIntent": "kappa:ProvisionalL7ColdBootCapabilityIntent",
+    "ProvisionalL7KnowHowAttestationV50": "kappa:ProvisionalL7KnowHowAttestationV50",
+    "CollectiveEmpiricalTrustGraduationIntent": "kappa:CollectiveEmpiricalTrustGraduationIntent",
     "ProofOfStewardshipRetrofitRecordV50": "alpha:ProofOfStewardshipRetrofitRecordV50",
     "NodeGenesisIntent": "collective:NodeGenesisIntent",
     "NodeEvolutionIntent": "collective:NodeEvolutionIntent",
@@ -113,6 +120,18 @@ flowchart TD
     "publicMistakeTelemetryPermitted": { "@id": "kappa:publicMistakeTelemetryPermitted", "@type": "xsd:boolean" },
     "r0CivilLicensePublicGraphExposureCount": { "@id": "kappa:r0CivilLicensePublicGraphExposureCount", "@type": "xsd:long" },
     "statutoryMinimumWageAndUnionFloorCompliant": { "@id": "kappa:statutoryMinimumWageAndUnionFloorCompliant", "@type": "xsd:boolean" },
+    "capabilityProvenanceClass": { "@id": "kappa:capabilityProvenanceClass", "@type": "xsd:string" },
+    "collectiveNativeTrustPreferredOverL7": { "@id": "kappa:collectiveNativeTrustPreferredOverL7", "@type": "xsd:boolean" },
+    "coldBootLocalMentorShortageVerified": { "@id": "kappa:coldBootLocalMentorShortageVerified", "@type": "xsd:boolean" },
+    "provisionalTrustConfidenceBp": { "@id": "kappa:provisionalTrustConfidenceBp", "@type": "xsd:long" },
+    "l7EpistemicDiscountBp": { "@id": "kappa:l7EpistemicDiscountBp", "@type": "xsd:long" },
+    "legacyCredentialVotingBonusBp": { "@id": "kappa:legacyCredentialVotingBonusBp", "@type": "xsd:long" },
+    "provisionalColdBootTtlS": { "@id": "kappa:provisionalColdBootTtlS", "@type": "xsd:long" },
+    "canMintMasterOrCapstoneSolo": { "@id": "kappa:canMintMasterOrCapstoneSolo", "@type": "xsd:boolean" },
+    "realizedZeroFaultWorkBatchesCount": { "@id": "kappa:realizedZeroFaultWorkBatchesCount", "@type": "xsd:long" },
+    "layer2SafetyInterlockTripsCount": { "@id": "kappa:layer2SafetyInterlockTripsCount", "@type": "xsd:long" },
+    "corroboratingCollectiveStewardsCount": { "@id": "kappa:corroboratingCollectiveStewardsCount", "@type": "xsd:long" },
+    "graduationVerificationPath": { "@id": "kappa:graduationVerificationPath", "@type": "xsd:string" },
     "storageVolumeCm3": { "@id": "alpha:storageVolumeCm3", "@type": "xsd:long" },
     "transportMassMg": { "@id": "alpha:transportMassMg", "@type": "xsd:long" }
   }
@@ -198,5 +217,174 @@ kappa:ZeroKnowledgeToolUnlockIntentShape a sh:NodeShape ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
         sh:message "Supervised T1 BLE/UWB mentor proximity tether must not exceed 2,000 mm (2.0 m)."
+    ] .
+
+kappa:ProvisionalL7ColdBootCapabilityShape a sh:NodeShape ;
+    sh:targetClass kappa:ProvisionalL7ColdBootCapabilityIntent ;
+    sh:closed true ;
+    sh:ignoredProperties ( <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ) ;
+    sh:property [
+        sh:path kappa:capabilityProvenanceClass ;
+        sh:hasValue "PROVISIONAL_L7_COLD_BOOT" ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path kappa:collectiveNativeTrustPreferredOverL7 ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Epistemic Asymmetry Invariant: Collective native human trust MUST always be preferred over Layer 7 institutional certifications."
+    ] ;
+    sh:property [
+        sh:path kappa:coldBootLocalMentorShortageVerified ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Cold-Boot Guard: Layer 7 backup credentials may only be invoked when local T3/T4 Collective mentors are unavailable."
+    ] ;
+    sh:property [
+        sh:path kappa:localBktMasteryBp ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 9500 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Legacy paper never skips local safety: candidate MUST pass local Oasis hazard rehearsal >= 9,500 bp."
+    ] ;
+    sh:property [
+        sh:path kappa:provisionalTrustConfidenceBp ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1000 ;
+        sh:maxInclusive 6000 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Layer 7 cold-booted capability confidence MUST be capped <= 6,000 bp (strictly lower than 10,000 bp native Collective attestation)."
+    ] ;
+    sh:property [
+        sh:path kappa:l7EpistemicDiscountBp ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 4000 ;
+        sh:maxInclusive 9000 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Layer 7 institutional certifications MUST carry an explicit suspicion discount >= 4,000 bp until empirically corroborated."
+    ] ;
+    sh:property [
+        sh:path kappa:legacyCredentialVotingBonusBp ;
+        sh:hasValue 0 ;
+        sh:datatype xsd:long ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Anti-Credentialism Invariant: Legacy Layer 7 diplomas/licenses MUST grant 0 bp extra Layer 5 voting weight."
+    ] ;
+    sh:property [
+        sh:path kappa:provisionalColdBootTtlS ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 86400 ;
+        sh:maxInclusive 7776000 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Provisional Layer 7 cold-boot credentials MUST auto-expire in <= 7,776,000 s (90 days) unless graduated."
+    ] ;
+    sh:property [
+        sh:path kappa:canMintMasterOrCapstoneSolo ;
+        sh:hasValue false ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Provisional Layer 7 cold-boot stewards cannot unilaterally mint T3/T4 master credentials or solo-sign 3-of-3 Capstones."
+    ] ;
+    sh:property [
+        sh:path kappa:r0CivilLicensePublicGraphExposureCount ;
+        sh:hasValue 0 ;
+        sh:datatype xsd:long ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path kappa:tuitionFeeBcc ;
+        sh:hasValue 0 ;
+        sh:datatype xsd:long ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path kappa:publicMistakeTelemetryPermitted ;
+        sh:hasValue false ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] .
+
+kappa:CollectiveEmpiricalTrustGraduationShape a sh:NodeShape ;
+    sh:targetClass kappa:CollectiveEmpiricalTrustGraduationIntent ;
+    sh:closed true ;
+    sh:ignoredProperties ( <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ) ;
+    sh:property [
+        sh:path kappa:capabilityProvenanceClass ;
+        sh:hasValue "NATIVE_COLLECTIVE_VERIFIED" ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path kappa:graduationVerificationPath ;
+        sh:in ( "REALIZED_WORK_EMPIRICAL_PROOF" "PEER_STEWARD_EMBODIED_COSIGN" "HYBRID_WORK_AND_PEER_CORROBORATION" ) ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path kappa:provisionalTrustConfidenceBp ;
+        sh:hasValue 10000 ;
+        sh:datatype xsd:long ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path kappa:l7EpistemicDiscountBp ;
+        sh:hasValue 0 ;
+        sh:datatype xsd:long ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Empirical graduation via realized work or peer steward corroboration clears l7EpistemicDiscountBp to 0."
+    ] ;
+    sh:property [
+        sh:path kappa:layer2SafetyInterlockTripsCount ;
+        sh:hasValue 0 ;
+        sh:datatype xsd:long ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Zero Layer 2 safety interlock trips permitted during provisional cold-boot probation."
+    ] ;
+    sh:property [
+        sh:path kappa:realizedZeroFaultWorkBatchesCount ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 0 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path kappa:corroboratingCollectiveStewardsCount ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 0 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path kappa:omicronKinshipOverlapCount ;
+        sh:hasValue 0 ;
+        sh:datatype xsd:long ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path kappa:r0CivilLicensePublicGraphExposureCount ;
+        sh:hasValue 0 ;
+        sh:datatype xsd:long ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
     ] .
 ```

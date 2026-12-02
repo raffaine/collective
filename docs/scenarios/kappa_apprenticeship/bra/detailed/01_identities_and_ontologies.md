@@ -18,6 +18,7 @@ O Cenário Capa é a âncora canônica do **Pilar Constitucional II (`collective
 | **5. Caderno `BKT` Privado em $R_0$ do Aprendiz & Cartão `BBS+` Não-Rastreável (`N_p`)** | Enclave local $R_0$ + crachá NFC/UWB portando provas cegas `BBS+` de graus `T1`–`T4` | Armazena a probabilidade de domínio Bayesiano $P(L_t) \in [0, 10.000\,\mathrm{bp}]$ estritamente em $R_0$ (`localBktMasteryBp`) e apresenta provas zero-knowledge `BBS+` nas máquinas sem registrar a identidade do operador. |
 | **6. Passe Via 4 de Aprendizagem Livre para Não-Membros, Trabalhadores Deslocados & Juventude (`R0_GUEST`)** | `urn:collective:ephemeral:kappa-curiosity-pass:<nonce-cego>` (`AnonymousLearnerCuriosityPassV50`) | Emitido com **zero documento de identidade, zero reputação ($R_i = 0$) e zero mensalidade (`tuitionFeeBcc == 0` no Livro-Contábil)** a qualquer não-membro, trabalhador deslocado ou jovem — liberando acervo do `Scenario Iota`, ensaios no `Oasis`, bancadas iniciais e refeições do `Scenario Gamma`. |
 | **7. Cofre Privado em $R_0$ de Habilitações Profissionais, Sindicais e Trabalhistas (`R0StatutoryLicenseAndUnionVaultV50` / `StatutoryLicenseAndUnionComplianceProof`)** | Enclave Criptografado Estritamente Local em $R_0$ (`r0:local_only`, `r0CivilLicensePublicGraphExposureCount == 0`) + Prova Seletiva `StatutoryLicenseAndUnionComplianceProof` (`Cenário Tau` $\leftrightarrow$ `Capa` $\leftrightarrow$ `Épsilon`) | Guarda registros de conselhos profissionais (`CREA`, `CAU`, `CRM`, `COREN`, `OAB`), certificações (`NR-10`, `NR-12`, `NR-35`), carteira sindical e documentação trabalhista/cooperativa (`CTPS Digital` / `eSocial`) estritamente em $R_0$, acompanhando reciclagens privadas em $R_0$ e projetando provas de conformidade ao `Cenário Épsilon` apenas quando o guardião participa voluntariamente de contratos comerciais externos regulamentados (`statutoryMinimumWageAndUnionFloorCompliant == true`). |
+| **8. Atestado Provisório de Partida a Frio via Camada 7 (`ProvisionalL7KnowHowAttestationV50`)** | Token `BBS+` provisório cego e temporário (`<= 90 dias`) derivado privadamente de `R0StatutoryLicenseAndUnionVaultV50` (`r0CivilLicensePublicGraphExposureCount == 0`) | Reserva de partida a frio emitida somente durante escassez comprovada de mentores locais (`coldBootLocalMentorShortageVerified == true`) sob confiança estritamente descontada (`provisionalTrustConfidenceBp <= 6000`, `l7EpistemicDiscountBp >= 4000`, `legacyCredentialVotingBonusBp == 0`, `canMintMasterOrCapstoneSolo == false`). Converte-se em credencial nativa `10.000 bp` `NATIVE_COLLECTIVE_VERIFIED` após corroboração por trabalho realizado sem falhas ou pares do Coletivo sem parentesco. |
 
 ---
 
@@ -34,6 +35,9 @@ O Cenário Capa resolve o **Paradoxo de Partida a Frio da Reputação ($R_i(0) =
    * *Escopo:* Concedido quando o domínio `BKT` privado em $R_0$ atinge `localBktMasteryBp >= 9500` ($95{,}0\%$) e uma banca `3-de-3` independente de parentesco co-assina um `SociologicalCapstoneAttestation` (`omicronKinshipOverlapCount == 0`). Habilita destravamentos solo em `< 50 ms` (`ZeroKnowledgeToolUnlockIntent`).
 4. **Graus 3 & 4 — Guardião de Segurança de Guilda, Mestre Mentor & Sábio Emérito `Scenario Phi` (`T3_Guild_Steward`, `T4_Master_Mentor`, `T4_Emeritus_Sage`):**
    * *Escopo:* Guardiões `T3` calibram equipamentos e homologam lotes críticos; mestres `T4` e Sábios Eméritos do `Scenario Phi` supervisionam novatos `T1`, integram bancas `3-de-3` e ampliam seu teto reputacional ($\mathcal{R}$) no Livro-Contábil especificamente quando seus aprendizes graduam-se para `T2`/`T3`.
+5. **Grau Reserva de Partida a Frio — Saber-Fazer Provisório da Camada 7 (`T2_PROVISIONAL_L7_COLD_BOOT` $\to$ Graduação Empírica para `NATIVE_COLLECTIVE_VERIFIED`):**
+   * *Assimetria Epistêmica (Confiança do Coletivo > Papel Institucional):* Diplomas e carteiras legadas medem conformidade burocrática, e não segurança convival de oficina ou cuidado ecológico. Por isso impõe-se constitucionalmente `collectiveNativeTrustPreferredOverL7 == true`: credenciais da Camada 7 são aceitas **somente** quando um nó inicializa sem mentores locais `T3`/`T4` (`coldBootLocalMentorShortageVerified == true`), carregando um **desconto epistêmico explícito de suspeita (`l7EpistemicDiscountBp >= 4000`, limitando `provisionalTrustConfidenceBp <= 6000` frente aos `10.000 bp` nativos do Coletivo)**, **zero bônus de peso de voto na Camada 5 (`legacyCredentialVotingBonusBp == 0`)**, ensaio local obrigatório no `Oasis` (`localBktMasteryBp >= 9500`), proibição de emitir graus de mestre/banca solo (`canMintMasterOrCapstoneSolo == false`) e validade máxima `<= 90 dias` (`provisionalColdBootTtlS <= 7776000`).
+   * *Remoção da Suspeita por Trabalho Realizado ou Pares do Coletivo:* A suspeita é apagada integralmente (`l7EpistemicDiscountBp -> 0`, `provisionalTrustConfidenceBp -> 10000`, `capabilityProvenanceClass: "NATIVE_COLLECTIVE_VERIFIED"`) via `CollectiveEmpiricalTrustGraduationIntent` assim que: **(Via A)** o guardião conclui `>= 3` lotes físicos aferidos por metrologia/telemetria com `layer2SafetyInterlockTripsCount == 0` (`REALIZED_WORK_EMPIRICAL_PROOF`), OU **(Via B)** `>= 2` guardiões nativos do Coletivo `T2+`/`T3`/`T4` sem parentesco observam seu trabalho ao vivo e co-assinam (`PEER_STEWARD_EMBODIED_COSIGN`, `omicronKinshipOverlapCount == 0`). Após a graduação, o vínculo com o certificado legado da Camada 7 é criptograficamente desligado ($D_{\mathrm{cred}} \to 0\,\mathrm{bp}$).
 
 ---
 
@@ -94,6 +98,9 @@ flowchart TD
     "AnonymousLearnerCuriosityPassV50": "kappa:AnonymousLearnerCuriosityPassV50",
     "R0StatutoryLicenseAndUnionVaultV50": "kappa:R0StatutoryLicenseAndUnionVaultV50",
     "StatutoryLicenseAndUnionComplianceProof": "kappa:StatutoryLicenseAndUnionComplianceProof",
+    "ProvisionalL7ColdBootCapabilityIntent": "kappa:ProvisionalL7ColdBootCapabilityIntent",
+    "ProvisionalL7KnowHowAttestationV50": "kappa:ProvisionalL7KnowHowAttestationV50",
+    "CollectiveEmpiricalTrustGraduationIntent": "kappa:CollectiveEmpiricalTrustGraduationIntent",
     "ProofOfStewardshipRetrofitRecordV50": "alpha:ProofOfStewardshipRetrofitRecordV50",
     "NodeGenesisIntent": "collective:NodeGenesisIntent",
     "NodeEvolutionIntent": "collective:NodeEvolutionIntent",
@@ -113,6 +120,18 @@ flowchart TD
     "publicMistakeTelemetryPermitted": { "@id": "kappa:publicMistakeTelemetryPermitted", "@type": "xsd:boolean" },
     "r0CivilLicensePublicGraphExposureCount": { "@id": "kappa:r0CivilLicensePublicGraphExposureCount", "@type": "xsd:long" },
     "statutoryMinimumWageAndUnionFloorCompliant": { "@id": "kappa:statutoryMinimumWageAndUnionFloorCompliant", "@type": "xsd:boolean" },
+    "capabilityProvenanceClass": { "@id": "kappa:capabilityProvenanceClass", "@type": "xsd:string" },
+    "collectiveNativeTrustPreferredOverL7": { "@id": "kappa:collectiveNativeTrustPreferredOverL7", "@type": "xsd:boolean" },
+    "coldBootLocalMentorShortageVerified": { "@id": "kappa:coldBootLocalMentorShortageVerified", "@type": "xsd:boolean" },
+    "provisionalTrustConfidenceBp": { "@id": "kappa:provisionalTrustConfidenceBp", "@type": "xsd:long" },
+    "l7EpistemicDiscountBp": { "@id": "kappa:l7EpistemicDiscountBp", "@type": "xsd:long" },
+    "legacyCredentialVotingBonusBp": { "@id": "kappa:legacyCredentialVotingBonusBp", "@type": "xsd:long" },
+    "provisionalColdBootTtlS": { "@id": "kappa:provisionalColdBootTtlS", "@type": "xsd:long" },
+    "canMintMasterOrCapstoneSolo": { "@id": "kappa:canMintMasterOrCapstoneSolo", "@type": "xsd:boolean" },
+    "realizedZeroFaultWorkBatchesCount": { "@id": "kappa:realizedZeroFaultWorkBatchesCount", "@type": "xsd:long" },
+    "layer2SafetyInterlockTripsCount": { "@id": "kappa:layer2SafetyInterlockTripsCount", "@type": "xsd:long" },
+    "corroboratingCollectiveStewardsCount": { "@id": "kappa:corroboratingCollectiveStewardsCount", "@type": "xsd:long" },
+    "graduationVerificationPath": { "@id": "kappa:graduationVerificationPath", "@type": "xsd:string" },
     "storageVolumeCm3": { "@id": "alpha:storageVolumeCm3", "@type": "xsd:long" },
     "transportMassMg": { "@id": "alpha:transportMassMg", "@type": "xsd:long" }
   }
@@ -198,5 +217,174 @@ kappa:ZeroKnowledgeToolUnlockIntentShape a sh:NodeShape ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
         sh:message "A coleira de proximidade BLE/UWB do mentor para novatos T1 nao pode exceder 2.000 mm (2,0 m)."
+    ] .
+
+kappa:ProvisionalL7ColdBootCapabilityShape a sh:NodeShape ;
+    sh:targetClass kappa:ProvisionalL7ColdBootCapabilityIntent ;
+    sh:closed true ;
+    sh:ignoredProperties ( <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ) ;
+    sh:property [
+        sh:path kappa:capabilityProvenanceClass ;
+        sh:hasValue "PROVISIONAL_L7_COLD_BOOT" ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path kappa:collectiveNativeTrustPreferredOverL7 ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Invariante de Assimetria Epistemica: A confianca humana nativa do Coletivo DEVE sempre prevalecer sobre certificacoes institucionais da Camada 7."
+    ] ;
+    sh:property [
+        sh:path kappa:coldBootLocalMentorShortageVerified ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Trava de Partida a Frio: Credenciais de reserva da Camada 7 so podem ser acionadas quando nao ha mentores locais T3/T4 do Coletivo."
+    ] ;
+    sh:property [
+        sh:path kappa:localBktMasteryBp ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 9500 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Papel legado jamais dispensa seguranca local: o candidato DEVE concluir o ensaio de risco no Oasis >= 9.500 bp."
+    ] ;
+    sh:property [
+        sh:path kappa:provisionalTrustConfidenceBp ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1000 ;
+        sh:maxInclusive 6000 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "A confianca de capacidade em partida a frio L7 DEVE ser limitada a <= 6.000 bp (estritamente inferior aos 10.000 bp nativos do Coletivo)."
+    ] ;
+    sh:property [
+        sh:path kappa:l7EpistemicDiscountBp ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 4000 ;
+        sh:maxInclusive 9000 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Certificacoes institucionais da Camada 7 DEVEM carregar desconto explicito de suspeita >= 4.000 bp ate corroboracao empirica."
+    ] ;
+    sh:property [
+        sh:path kappa:legacyCredentialVotingBonusBp ;
+        sh:hasValue 0 ;
+        sh:datatype xsd:long ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Invariante Anti-Credencialismo: Diplomas e carteiras da Camada 7 DEVEM conceder 0 bp de peso de voto extra no Livro-Contabil."
+    ] ;
+    sh:property [
+        sh:path kappa:provisionalColdBootTtlS ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 86400 ;
+        sh:maxInclusive 7776000 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Credenciais provisorias de partida a frio L7 DEVEM expirar automaticamente em <= 7.776.000 s (90 dias) caso nao sejam graduadas."
+    ] ;
+    sh:property [
+        sh:path kappa:canMintMasterOrCapstoneSolo ;
+        sh:hasValue false ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Guardioes em partida a frio L7 provisoria nao podem emitir graus T3/T4 nem assinar bancas 3-de-3 de forma unilateral."
+    ] ;
+    sh:property [
+        sh:path kappa:r0CivilLicensePublicGraphExposureCount ;
+        sh:hasValue 0 ;
+        sh:datatype xsd:long ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path kappa:tuitionFeeBcc ;
+        sh:hasValue 0 ;
+        sh:datatype xsd:long ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path kappa:publicMistakeTelemetryPermitted ;
+        sh:hasValue false ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] .
+
+kappa:CollectiveEmpiricalTrustGraduationShape a sh:NodeShape ;
+    sh:targetClass kappa:CollectiveEmpiricalTrustGraduationIntent ;
+    sh:closed true ;
+    sh:ignoredProperties ( <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ) ;
+    sh:property [
+        sh:path kappa:capabilityProvenanceClass ;
+        sh:hasValue "NATIVE_COLLECTIVE_VERIFIED" ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path kappa:graduationVerificationPath ;
+        sh:in ( "REALIZED_WORK_EMPIRICAL_PROOF" "PEER_STEWARD_EMBODIED_COSIGN" "HYBRID_WORK_AND_PEER_CORROBORATION" ) ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path kappa:provisionalTrustConfidenceBp ;
+        sh:hasValue 10000 ;
+        sh:datatype xsd:long ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path kappa:l7EpistemicDiscountBp ;
+        sh:hasValue 0 ;
+        sh:datatype xsd:long ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "A graduacao empirica por trabalho realizado ou corroboracao de pares zera l7EpistemicDiscountBp para 0."
+    ] ;
+    sh:property [
+        sh:path kappa:layer2SafetyInterlockTripsCount ;
+        sh:hasValue 0 ;
+        sh:datatype xsd:long ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Zero disparos de intertravamento de seguranca da Camada 2 permitidos durante o periodo probatorio."
+    ] ;
+    sh:property [
+        sh:path kappa:realizedZeroFaultWorkBatchesCount ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 0 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path kappa:corroboratingCollectiveStewardsCount ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 0 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path kappa:omicronKinshipOverlapCount ;
+        sh:hasValue 0 ;
+        sh:datatype xsd:long ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path kappa:r0CivilLicensePublicGraphExposureCount ;
+        sh:hasValue 0 ;
+        sh:datatype xsd:long ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
     ] .
 ```
