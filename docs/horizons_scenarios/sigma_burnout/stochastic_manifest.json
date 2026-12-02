@@ -1,0 +1,140 @@
+{
+  "schema_version": "horizons-stochastic-manifest-v1",
+  "scenario_id": "SCN-SIGMA-BURNOUT",
+  "slug": "sigma_burnout",
+  "wave": "A",
+  "quality_flag": 1,
+  "reference_watershed_id": "rio_claro_nbiome_06",
+  "towns_prior": {
+    "base_hazard_rate_bp": 2500,
+    "irreducible_floor_bp": 50,
+    "oasis_weight_bp": 6000,
+    "peer_weight_bp": 4000,
+    "max_nudge_delta_bp": 2200,
+    "variance_envelope_bp": 1000,
+    "sponge_lag_wet_runoff_max_dip_bp": 1500,
+    "dry_baseflow_weir_floor_bp": 8000
+  },
+  "earth_prior": {
+    "base_hazard_rate_bp": 2600,
+    "irreducible_floor_bp": 100,
+    "towns_weight_bp": 6000,
+    "peer_weight_bp": 4000,
+    "max_nudge_delta_bp": 2400,
+    "variance_envelope_bp": 1200,
+    "default_regime": "NEUTRAL_BUREAUCRACY",
+    "biotic_pump_canopy_floor_bp": 8000,
+    "culinary_ballast_floor_bp": 500,
+    "secondary_alloy_closure_floor_bp": 9500
+  },
+  "event_priors": {
+    "towns_steward_martyrdom_cascade": {
+      "base_hazard_rate_bp": 2500,
+      "irreducible_floor_bp": 50,
+      "oasis_weight_bp": 6000,
+      "peer_weight_bp": 4000,
+      "max_nudge_delta_bp": 2200,
+      "variance_envelope_bp": 1000
+    },
+    "towns_seasonal_care_or_heat_overload": {
+      "base_hazard_rate_bp": 2200,
+      "irreducible_floor_bp": 100,
+      "oasis_weight_bp": 5500,
+      "peer_weight_bp": 4500,
+      "max_nudge_delta_bp": 1900,
+      "variance_envelope_bp": 1100
+    },
+    "towns_stage1_drudgery_breakdown": {
+      "base_hazard_rate_bp": 1900,
+      "irreducible_floor_bp": 75,
+      "oasis_weight_bp": 6500,
+      "peer_weight_bp": 3500,
+      "max_nudge_delta_bp": 1700,
+      "variance_envelope_bp": 900
+    },
+    "earth_macro_guild_fatigue_surge": {
+      "base_hazard_rate_bp": 2600,
+      "irreducible_floor_bp": 100,
+      "towns_weight_bp": 6000,
+      "peer_weight_bp": 4000,
+      "max_nudge_delta_bp": 2400,
+      "variance_envelope_bp": 1200
+    },
+    "earth_corridor_fatigue_accident": {
+      "base_hazard_rate_bp": 1900,
+      "irreducible_floor_bp": 100,
+      "towns_weight_bp": 6000,
+      "peer_weight_bp": 4000,
+      "max_nudge_delta_bp": 1700,
+      "variance_envelope_bp": 1000
+    }
+  },
+  "regime_shifts_bp": {
+    "COOPERATIVE_OPENING": -600,
+    "NEUTRAL_BUREAUCRACY": 0,
+    "REGULATORY_FRICTION": 800,
+    "TRADE_SHOCK": 1800,
+    "SYSTEMIC_CRISIS": 3200
+  },
+  "vignette_tiers": {
+    "T1": {
+      "label": "decaying_legacy_l7",
+      "dt_min_bp": 8001,
+      "f_eco_max_bp": 2999
+    },
+    "T2": {
+      "label": "seedbed_fracture",
+      "dt_min_bp": 6001,
+      "dt_max_bp": 8000,
+      "f_eco_min_bp": 3000,
+      "f_eco_max_bp": 4499
+    },
+    "T3": {
+      "label": "hybrid_spine",
+      "dt_min_bp": 3501,
+      "dt_max_bp": 6000,
+      "f_eco_min_bp": 4500,
+      "f_eco_max_bp": 6499
+    },
+    "T4": {
+      "label": "coherent_watershed",
+      "dt_min_bp": 501,
+      "dt_max_bp": 3500,
+      "f_eco_min_bp": 6500,
+      "f_eco_max_bp": 8199
+    },
+    "T5": {
+      "label": "thriving_collective",
+      "dt_max_bp": 500,
+      "f_eco_min_bp": 8200
+    }
+  },
+  "sigma_burnout_invariants": {
+    "single_steward_concentration_max_bp": 4000,
+    "homeostatic_fitness_floor_bp": 8000,
+    "schmitt_engage_bp": 8500,
+    "schmitt_release_bp": 4500,
+    "local_floor_guard_headroom_bp": 4500,
+    "rest_intent_max_ms": 50,
+    "stage3_preventive_swap_ms": 300000,
+    "sanctuary_bedroom_max_cb": 300,
+    "sanctuary_night_max_cb": 380,
+    "wbgt_pause_mk": 301150,
+    "relief_crew_rotation_days": 14,
+    "domestic_care_token_minting": 0,
+    "zero_outbound_somatic_data_verified": true,
+    "non_verbal_non_performative_bonding_recognized": true,
+    "mandatory_group_socialization_for_recovery_banned": true,
+    "companion_care_relief_pod_backed": true,
+    "companion_veterinary_and_bereavement_leave_protected": true
+  },
+  "compliance_invariants": {
+    "zero_floats": true,
+    "reject_hardware_root_0x02": true,
+    "virtual_only_l7": true,
+    "r5_r6_zero_territorial_coercion_verified": true,
+    "hearth_isochrone_max_m": 200,
+    "necessary_labor_cap_min_wk": 900,
+    "fresh_successor_max_rep_bp": 1500
+  }
+}
