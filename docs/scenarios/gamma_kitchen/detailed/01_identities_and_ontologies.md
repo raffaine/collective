@@ -78,6 +78,8 @@ In legacy food chains, farmers plant blind commodity monocultures while restaura
     "PotatoSeedTuberSelfPropagationLotV50": "agro:PotatoSeedTuberSelfPropagationLotV50",
     "MobileZoneRelocatableHerbPlanterIntent": "agro:MobileZoneRelocatableHerbPlanterIntent",
     "YearRoundCulinaryHerbGuildV50": "agro:YearRoundCulinaryHerbGuildV50",
+    "MobilePoultryTractorRotationIntent": "agro:MobilePoultryTractorRotationIntent",
+    "ZeroGrainSilvopastureEggMobileV50": "agro:ZeroGrainSilvopastureEggMobileV50",
     "AnonymousAppetiteLeaseV50": "need:AnonymousAppetiteLeaseV50",
     "permacultureZonePhilosophy": { "@id": "agro:permacultureZonePhilosophy", "@type": "xsd:string" },
     "permacultureAttentionZoneRing": { "@id": "agro:permacultureAttentionZoneRing", "@type": "xsd:string" },
@@ -95,6 +97,12 @@ In legacy food chains, farmers plant blind commodity monocultures while restaura
     "subIrrigatedReservoirRemainingMl": { "@id": "agro:subIrrigatedReservoirRemainingMl", "@type": "xsd:long" },
     "yearRound365DayHarvestContinuity": { "@id": "agro:yearRound365DayHarvestContinuity", "@type": "xsd:boolean" },
     "postHarvestWiltDelayS": { "@id": "agro:postHarvestWiltDelayS", "@type": "xsd:long" },
+    "linkedAlphaCoopBlueprintCid": { "@id": "agro:linkedAlphaCoopBlueprintCid", "@type": "xsd:string" },
+    "poultryDeploymentScaleMode": { "@id": "agro:poultryDeploymentScaleMode", "@type": "xsd:string" },
+    "paddockRotationMoveIntervalHours": { "@id": "agro:paddockRotationMoveIntervalHours", "@type": "xsd:long" },
+    "roosterFreeResidentialAcousticComplianceVerified": { "@id": "agro:roosterFreeResidentialAcousticComplianceVerified", "@type": "xsd:boolean" },
+    "solarNettedForageAreaMm2": { "@id": "agro:solarNettedForageAreaMm2", "@type": "xsd:long" },
+    "postHarvestSanitationFollowDelayDays": { "@id": "agro:postHarvestSanitationFollowDelayDays", "@type": "xsd:long" },
     "MealOffering": "need:MealOffering",
     "CrispyFluffyFrenchBreadRecipeV50": "need:CrispyFluffyFrenchBreadRecipeV50",
     "PeaSoupAndFrenchBreadPairingOfferingV50": "need:PeaSoupAndFrenchBreadPairingOfferingV50",
@@ -348,6 +356,53 @@ In legacy food chains, farmers plant blind commodity monocultures while restaura
           "sh:hasValue": 0,
           "sh:datatype": "xsd:long",
           "sh:message": "Rolling the living herb planter directly to the Zone 0 Hearth prep table enables 0-second live snipping into soup and French bread."
+        }
+      ]
+    },
+    {
+      "@id": "agro:MobilePoultryTractorRotationShape",
+      "@type": "sh:NodeShape",
+      "sh:targetClass": "agro:MobilePoultryTractorRotationIntent",
+      "sh:property": [
+        {
+          "sh:path": "agro:linkedAlphaCoopBlueprintCid",
+          "sh:hasValue": "urn:cid:bafkreimobilechickentractorcoopv50",
+          "sh:message": "Homestead mobile poultry housing binds directly to Scenario Alpha's MobileChickenTractorAndEggMobileBlueprintV50."
+        },
+        {
+          "sh:path": "agro:poultryDeploymentScaleMode",
+          "sh:in": [
+            "STAGE_1_SINGLE_HOUSEHOLD_BACKYARD_TRACTOR_3_TO_6_HENS",
+            "STAGE_2_UNIFIED_CORRIDOR_TRACTOR_TRAIN_12_TO_24_BIRDS",
+            "STAGE_3_SILVOPASTURE_EGG_MOBILE_30_TO_60_BIRDS"
+          ],
+          "sh:minCount": 1,
+          "sh:maxCount": 1,
+          "sh:message": "Poultry deployment scale mode must declare Stage 1 backyard tractor, Stage 2 unified corridor tractor-train, or Stage 3 silvopasture egg-mobile."
+        },
+        {
+          "sh:path": "agro:paddockRotationMoveIntervalHours",
+          "sh:datatype": "xsd:long",
+          "sh:minInclusive": 12,
+          "sh:maxInclusive": 144,
+          "sh:message": "Mobile coops must relocate every 24 hours in Stage 1 residential backyards (max 144 h / 6 days in Stage 2/3 solar-netted paddocks) to prevent odor, mud, and turf burn."
+        },
+        {
+          "sh:path": "agro:roosterFreeResidentialAcousticComplianceVerified",
+          "sh:hasValue": true,
+          "sh:message": "Single-household and suburban corridor poultry units must verify rooster-free dawn acoustic compliance (<= 520 cB / 52.0 dBA)."
+        },
+        {
+          "sh:path": "agro:humanEdibleGrainFedMg",
+          "sh:hasValue": 0,
+          "sh:datatype": "xsd:long",
+          "sh:message": "Constitutional Trophic Non-Competition Invariant: mobile poultry flocks rely on forage and integrated BSFL self-harvest troughs with 0 mg human-edible grain."
+        },
+        {
+          "sh:path": "agro:silvopastureRestIntervalDays",
+          "sh:datatype": "xsd:long",
+          "sh:minInclusive": 30,
+          "sh:message": "Paddock/lawn rest interval before returning to the same ground must remain >= 30 days to break avian parasite cycles."
         }
       ]
     }

@@ -145,6 +145,13 @@ To ground the initial **Rest & Recovery Loop** across the Oasis simulation (`Lay
      * `"STAGE_3_DISTRICT_HYDRONIC_GRID_12KW_TO_100KW_PLUS"` ($5{,}000+\,\mathrm{L}$ district buffer, $> 12{,}000{,}000\,\mathrm{mW}$): Couples into `Scenario Beta` Artery 4 buried PEX-a interties with **Compute-Follows-Heat Dispatch (`alpha:computeFollowsHeatDispatchEnabled == true`)** bounded by **`Priority-999` Life-Safety `>` `Priority-980` `Scenario Sigma` Nocturnal/Sanctuary Quiet (`alpha:nocturnalQuietVetoPriorityFloor == 980`, $\le 380\,\mathrm{cB}$ / $\le 65{,}000\,\mathrm{mW}$ passive curve after `22:00`, $\le 300\,\mathrm{cB}$ closed bedroom latch) `>` `Compute-Follows-Heat`**.
    * **Hardware Sanitary & Anti-Scald Invariants:** Enforces a passive series mechanical thermostatic anti-scald valve at shower outlets (`alpha:showerAntiScaldCutoffTempMk <= 321150` / $48.0^\circ\mathrm{C}$; safe soak $40.5^\circ\mathrm{C}$ / `313,650 mK`) and automated weekly *Legionella* thermal pasteurization in the storage buffer (`alpha:legionellaPasteurizationTempMk >= 333150` / $60.0^\circ\mathrm{C}$).
 
+5. **Modular Scaled Mobile Chicken Tractor & Silvopasture Egg-Mobile Coop (`alpha:MobileChickenTractorAndEggMobileBlueprintV50`, `urn:cid:bafkreimobilechickentractorcoopv50`):**
+   * **Single-Household Backyard Compatibility $\to$ Larger-Landscape Silvopasture Scaling (`alpha:poultryHousingScaleStage`, `alpha:nonStructuralMovableImplementVerified == true`):** Designed in direct partnership with `Scenario Gamma`'s ***The Homestead Lens*** (`/l6/gamma/homestead`). Starts with a single modular knock-down Kigumi roost & external roll-away nest-box core ($2{,}400 \times 1{,}200 \times 1{,}100\,\mathrm{mm}$, $44.00\,\mathrm{kg}$ flat-pack, `148,000 cm^3`, `3.10 MJ` / `3,100,000,000,000 uJ`) that requires zero concrete foundation (`nonStructuralMovableImplementVerified == true`) and enforces rooster-free residential dawn acoustics (`alpha:dawnFlockAcousticCeilingCb <= 520` / $52.0\,\mathrm{dBA}$):
+     * `"STAGE_1_SINGLE_HOUSEHOLD_BACKYARD_TRACTOR_3_TO_6_HENS"` ($3\text{–}6$ laying hens): Equipped with one-person flip-down lever turf wheels for daily $1\text{–}2\,\mathrm{m}$ moves across a single residential lawn or fallow `Zone 2` potato bed (preventing odor, fly buildup, and turf burn), galvanized `12.7 mm` hardware cloth (`alpha:predatorProofMeshApertureUm <= 12700`) with fold-down anti-dig apron, `20.0 L` rainwater-fed nipple drinker (`alpha:gravityWatererCapacityMl >= 20000`), and integrated `BSFL` self-harvesting larvae trough (`alpha:bsflSelfHarvestTroughIntegrated == true`) so `humanEdibleGrainFedMg == 0`.
+     * `"STAGE_2_UNIFIED_CORRIDOR_TRACTOR_TRAIN_12_TO_24_BIRDS"` ($12\text{–}24$ laying hens & ducks): Docks 2–4 Stage 1 Kigumi roost cores onto a `Scenario Beta` e-trike tow-bar chassis (`alpha:towBarCouplerForScenarioBetaTrikeIncluded == true`) paired with solar portable poultry netting ($120\text{–}240\,\mathrm{m}^2$ temporary paddocks) moving across unified suburban backyard corridors (`Scenario Xi`), trailing 3 days behind `Zone 2` potato harvests for zero-pesticide sanitation.
+     * `"STAGE_3_SILVOPASTURE_EGG_MOBILE_30_TO_60_BIRDS"` ($30\text{–}60$ birds): Articulated trail axle towed by a `Scenario Beta` EV/e-trike across `Zone 3`/`Zone 4` `Scenario Eta` food-forest orchards and watershed pastures on a $\ge 30$-day parasite-break rotation (`silvopastureRestIntervalDays >= 30`), depositing evenly distributed nitrogen fertilizer without soil compaction.
+   * **Hardware Predator-Proofing & Anti-Pinch Solar Pop-Door Invariants:** Enforces `alpha:predatorProofMeshApertureUm <= 12700` ($\le 12.7\,\mathrm{mm}$ welded hardware cloth + anti-dig apron) and an open RISC-V solar dusk-to-dawn linear-actuator pop-door (`alpha:popDoorAntiPinchManualOverrideVerified == true`, stall-current anti-pinch detection, `0x02` hardware root `< 60 s` fail-closed pulses, and a zero-power mechanical gravity-latch manual handle).
+
 ---
 
 ## 4. Offline JSON-LD `@context` & W3C `SHACL` Shapes (`SCN-ALPHA-FAB`)
@@ -172,6 +179,7 @@ To ground the initial **Rest & Recovery Loop** across the Oasis simulation (`Lay
     "ModularSpringSupportedMattressBlueprintV50": "alpha:ModularSpringSupportedMattressBlueprintV50",
     "WheeledYearRoundHerbPlanterBlueprintV50": "alpha:WheeledYearRoundHerbPlanterBlueprintV50",
     "ScaledHydronicHeatCaptureManifoldBlueprintV50": "alpha:ScaledHydronicHeatCaptureManifoldBlueprintV50",
+    "MobileChickenTractorAndEggMobileBlueprintV50": "alpha:MobileChickenTractorAndEggMobileBlueprintV50",
     "ToolCustodyLeaseV50": "alpha:ToolCustodyLeaseV50",
     "blueprintSpecification": { "@id": "alpha:blueprintSpecification" },
     "visualArtifactBundle": { "@id": "alpha:visualArtifactBundle" },
@@ -224,6 +232,15 @@ To ground the initial **Rest & Recovery Loop** across the Oasis simulation (`Lay
     "stage1SolarSsrPasteurizationPaired": { "@id": "alpha:stage1SolarSsrPasteurizationPaired", "@type": "xsd:boolean" },
     "nocturnalQuietVetoPriorityFloor": { "@id": "alpha:nocturnalQuietVetoPriorityFloor", "@type": "xsd:long" },
     "computeFollowsHeatDispatchEnabled": { "@id": "alpha:computeFollowsHeatDispatchEnabled", "@type": "xsd:boolean" },
+    "poultryHousingScalingStage": { "@id": "alpha:poultryHousingScalingStage", "@type": "xsd:string" },
+    "roostCapacityBirdsCount": { "@id": "alpha:roostCapacityBirdsCount", "@type": "xsd:long" },
+    "predatorProofMeshApertureUm": { "@id": "alpha:predatorProofMeshApertureUm", "@type": "xsd:long" },
+    "dawnFlockAcousticCeilingCb": { "@id": "alpha:dawnFlockAcousticCeilingCb", "@type": "xsd:long" },
+    "nonStructuralMovableImplementVerified": { "@id": "alpha:nonStructuralMovableImplementVerified", "@type": "xsd:boolean" },
+    "gravityWatererCapacityMl": { "@id": "alpha:gravityWatererCapacityMl", "@type": "xsd:long" },
+    "bsflSelfHarvestTroughIntegrated": { "@id": "alpha:bsflSelfHarvestTroughIntegrated", "@type": "xsd:boolean" },
+    "towBarCouplerForScenarioBetaTrikeIncluded": { "@id": "alpha:towBarCouplerForScenarioBetaTrikeIncluded", "@type": "xsd:boolean" },
+    "popDoorAntiPinchManualOverrideVerified": { "@id": "alpha:popDoorAntiPinchManualOverrideVerified", "@type": "xsd:boolean" },
     "AnonymousRepairSanctuaryTicketV50": "alpha:AnonymousRepairSanctuaryTicketV50",
     "ProofOfStewardshipRetrofitRecordV50": "alpha:ProofOfStewardshipRetrofitRecordV50",
     "NodeGenesisIntent": "collective:NodeGenesisIntent",
@@ -740,5 +757,78 @@ alpha:ScaledHydronicHeatCaptureManifoldBlueprintShape a sh:NodeShape ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
         sh:message "Manifold headers must provide >= 4 quick-disconnect expansion ports to scale from Stage 1 (single Wave-A node) to Stage 2/3 without discarding hardware."
+    ] .
+
+alpha:MobileChickenTractorAndEggMobileBlueprintShape a sh:NodeShape ;
+    sh:targetClass alpha:MobileChickenTractorAndEggMobileBlueprintV50 ;
+    sh:closed true ;
+    sh:ignoredProperties ( <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ) ;
+    sh:property [
+        sh:path alpha:poultryHousingScalingStage ;
+        sh:in ( "STAGE_1_SINGLE_HOUSEHOLD_BACKYARD_TRACTOR_3_TO_6_HENS" "STAGE_2_UNIFIED_CORRIDOR_TRACTOR_TRAIN_12_TO_24_BIRDS" "STAGE_3_SILVOPASTURE_EGG_MOBILE_30_TO_60_BIRDS" ) ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path alpha:roostCapacityBirdsCount ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 3 ;
+        sh:maxInclusive 60 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path alpha:predatorProofMeshApertureUm ;
+        sh:datatype xsd:long ;
+        sh:maxInclusive 12700 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Mobile chicken tractors MUST use <= 12,700 um (12.7 mm / 1/2-inch) welded hardware cloth with anti-dig perimeter skirt."
+    ] ;
+    sh:property [
+        sh:path alpha:dawnFlockAcousticCeilingCb ;
+        sh:datatype xsd:long ;
+        sh:maxInclusive 520 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Single-household residential chicken tractors MUST enforce rooster-free dawn acoustic ceiling <= 520 cB (52.0 dBA)."
+    ] ;
+    sh:property [
+        sh:path alpha:nonStructuralMovableImplementVerified ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Mobile poultry housing must require zero concrete foundation so it qualifies as a movable garden implement under single-household constraints."
+    ] ;
+    sh:property [
+        sh:path alpha:gravityWatererCapacityMl ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 15000 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path alpha:bsflSelfHarvestTroughIntegrated ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Coop run must integrate a BSFL self-harvesting larvae trough supporting Scenario Gamma's humanEdibleGrainFedMg == 0 invariant."
+    ] ;
+    sh:property [
+        sh:path alpha:towBarCouplerForScenarioBetaTrikeIncluded ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path alpha:popDoorAntiPinchManualOverrideVerified ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Automated solar pop-door must include anti-pinch stall detection and a passive mechanical manual override handle."
     ] .
 ```

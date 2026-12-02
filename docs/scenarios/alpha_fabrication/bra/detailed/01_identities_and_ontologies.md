@@ -145,6 +145,13 @@ Para ancorar o **Laço Fundamental de Descanso & Recuperação** tanto na simula
      * `"STAGE_3_DISTRICT_HYDRONIC_GRID_12KW_TO_100KW_PLUS"` ($5.000+\,\mathrm{L}$, $> 12.000.000\,\mathrm{mW}$): Integra-se à Artéria 4 PEX-a do `Cenário Beta` com **Despacho Computação-Segue-o-Calor (`alpha:computeFollowsHeatDispatchEnabled == true`)** regido por **`Prioridade 999` Segurança Vital `>` `Prioridade 980` Silêncio Noturno & Santuário do `Cenário Sigma` (`alpha:nocturnalQuietVetoPriorityFloor == 980`, $\le 380\,\mathrm{cB}$ / $\le 65.000\,\mathrm{mW}$ após `22h00`, $\le 300\,\mathrm{cB}$ na tranca do dormitório) `>` `Computação-Segue-o-Calor`**.
    * **Invariantes Sanitários & Antiescaldamento em Hardware:** Impõe válvula misturadora termostática mecânica passiva em série nos chuveiros (`alpha:showerAntiScaldCutoffTempMk <= 321150` / $48{,}0^\circ\mathrm{C}$; imersão segura $40{,}5^\circ\mathrm{C}$ / `313.650 mK`) e pasteurização térmica semanal contra *Legionella* no boiler (`alpha:legionellaPasteurizationTempMk >= 333150` / $60{,}0^\circ\mathrm{C}$).
 
+5. **Trator de Galinhas Móvel Modular & Galinheiro Móvel Silvipastoril (`alpha:MobileChickenTractorAndEggMobileBlueprintV50`, `urn:cid:bafkreimobilechickentractorcoopv50`):**
+   * **Compatibilidade com Quintal Unifamiliar $\to$ Escala Silvipastoril na Paisagem Ampla (`alpha:poultryHousingScaleStage`, `alpha:nonStructuralMovableImplementVerified == true`):** Projetado em parceria direta com a lente ***The Homestead / O Sítio Vivo*** (`/l6/gamma/homestead`) do `Cenário Gama`. Parte de um núcleo modular desmontável em Kigumi com poleiros e ninhos de rolagem externa ($2.400 \times 1.200 \times 1.100\,\mathrm{mm}$, $44{,}00\,\mathrm{kg}$ desmontado, `148.000 cm^3`, `3,10 MJ` / `3.100.000.000.000 uJ`) sem fundação de concreto (`nonStructuralMovableImplementVerified == true`) e com teto acústico residencial matinal sem galos (`alpha:dawnFlockAcousticCeilingCb <= 520` / $52{,}0\,\mathrm{dBA}$):
+     * `"STAGE_1_SINGLE_HOUSEHOLD_BACKYARD_TRACTOR_3_TO_6_HENS"` ($3\text{–}6$ poedeiras): Equipado com alavancas retráteis de roda para gramado para deslocamentos diários de $1\text{–}2\,\mathrm{m}$ por uma única pessoa sobre o quintal ou canteiro de batata em pousio na `Zona 2` (eliminando odor, moscas e queima de grama), tela de aço soldado galvanizado `12,7 mm` (`alpha:predatorProofMeshApertureUm <= 12700`) com saia dobrável antiescavação, bebedouro por gravidade de `20,0 L` abastecido por chuva (`alpha:gravityWatererCapacityMl >= 20000`) e cocho autocolhedor integrado de larvas `BSFL` (`alpha:bsflSelfHarvestTroughIntegrated == true`), garantindo `humanEdibleGrainFedMg == 0`.
+     * `"STAGE_2_UNIFIED_CORRIDOR_TRACTOR_TRAIN_12_TO_24_BIRDS"` ($12\text{–}24$ galinhas e patos): Acopla 2 a 4 núcleos Kigumi do Estágio 1 sobre chassi com cambão de reboque para triciclo elétrico do `Cenário Beta` (`alpha:towBarCouplerForScenarioBetaTrikeIncluded == true`) mais cerca portátil solar para aves ($120\text{–}240\,\mathrm{m^2}$ por piquete) atravessando corredores de quintais unificados (`Cenário Xi`), seguindo 3 dias após a colheita de batatas na `Zona 2` para sanitização natural.
+     * `"STAGE_3_SILVOPASTURE_EGG_MOBILE_30_TO_60_BIRDS"` ($30\text{–}60$ aves): Eixo articulado de trilha rebocado por triciclo elétrico/VE do `Cenário Beta` através dos pomares de agrofloresta da `Zona 3`/`Zona 4` (`Cenário Eta`) e pastagens de bacia hidrográfica em rotação de quebra parasitária $\ge 30$ dias (`silvopastureRestIntervalDays >= 30`), distribuindo adubo nitrogenado uniformemente sem compactação do solo.
+   * **Invariantes de Hardware contra Predadores & Portinhola Solar Antiesmagamento:** Impõe `alpha:predatorProofMeshApertureUm <= 12700` (tela soldada $\le 12{,}7\,\mathrm{mm}$ + saia antiescavação) e portinhola linear solar RISC-V crepúsculo-amanhecer (`alpha:popDoorAntiPinchManualOverrideVerified == true`, detecção de corrente de travamento antiesmagamento, pulsos fail-closed `< 60 s` sob raiz `0x02` e trava mecânica manual por gravidade sem energia).
+
 ---
 
 ## 4. `@context` JSON-LD Offline & Formas W3C `SHACL` (`SCN-ALPHA-FAB`)
@@ -172,6 +179,7 @@ Para ancorar o **Laço Fundamental de Descanso & Recuperação** tanto na simula
     "ModularSpringSupportedMattressBlueprintV50": "alpha:ModularSpringSupportedMattressBlueprintV50",
     "WheeledYearRoundHerbPlanterBlueprintV50": "alpha:WheeledYearRoundHerbPlanterBlueprintV50",
     "ScaledHydronicHeatCaptureManifoldBlueprintV50": "alpha:ScaledHydronicHeatCaptureManifoldBlueprintV50",
+    "MobileChickenTractorAndEggMobileBlueprintV50": "alpha:MobileChickenTractorAndEggMobileBlueprintV50",
     "ToolCustodyLeaseV50": "alpha:ToolCustodyLeaseV50",
     "blueprintSpecification": { "@id": "alpha:blueprintSpecification" },
     "visualArtifactBundle": { "@id": "alpha:visualArtifactBundle" },
@@ -224,6 +232,15 @@ Para ancorar o **Laço Fundamental de Descanso & Recuperação** tanto na simula
     "stage1SolarSsrPasteurizationPaired": { "@id": "alpha:stage1SolarSsrPasteurizationPaired", "@type": "xsd:boolean" },
     "nocturnalQuietVetoPriorityFloor": { "@id": "alpha:nocturnalQuietVetoPriorityFloor", "@type": "xsd:long" },
     "computeFollowsHeatDispatchEnabled": { "@id": "alpha:computeFollowsHeatDispatchEnabled", "@type": "xsd:boolean" },
+    "poultryHousingScaleStage": { "@id": "alpha:poultryHousingScaleStage", "@type": "xsd:string" },
+    "flockCapacityBirdsCount": { "@id": "alpha:flockCapacityBirdsCount", "@type": "xsd:long" },
+    "predatorProofMeshApertureUm": { "@id": "alpha:predatorProofMeshApertureUm", "@type": "xsd:long" },
+    "gravityWatererCapacityMl": { "@id": "alpha:gravityWatererCapacityMl", "@type": "xsd:long" },
+    "dawnFlockAcousticCeilingCb": { "@id": "alpha:dawnFlockAcousticCeilingCb", "@type": "xsd:long" },
+    "nonStructuralMovableImplementVerified": { "@id": "alpha:nonStructuralMovableImplementVerified", "@type": "xsd:boolean" },
+    "bsflSelfHarvestTroughIntegrated": { "@id": "alpha:bsflSelfHarvestTroughIntegrated", "@type": "xsd:boolean" },
+    "towBarCouplerForScenarioBetaTrikeIncluded": { "@id": "alpha:towBarCouplerForScenarioBetaTrikeIncluded", "@type": "xsd:boolean" },
+    "popDoorAntiPinchManualOverrideVerified": { "@id": "alpha:popDoorAntiPinchManualOverrideVerified", "@type": "xsd:boolean" },
     "AnonymousRepairSanctuaryTicketV50": "alpha:AnonymousRepairSanctuaryTicketV50",
     "ProofOfStewardshipRetrofitRecordV50": "alpha:ProofOfStewardshipRetrofitRecordV50",
     "NodeGenesisIntent": "collective:NodeGenesisIntent",
@@ -740,5 +757,85 @@ alpha:ScaledHydronicHeatCaptureManifoldBlueprintShape a sh:NodeShape ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
         sh:message "Os coletores devem fornecer >= 4 portas de expansao por engate rapido para escalar do Estagio 1 (no simples da Onda A) aos Estagios 2/3 sem descartar pecas."
+    ] .
+
+alpha:MobileChickenTractorAndEggMobileBlueprintShape
+    a sh:NodeShape ;
+    sh:targetClass alpha:MobileChickenTractorAndEggMobileBlueprintV50 ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property [
+        sh:path alpha:poultryHousingScaleStage ;
+        sh:in ( "STAGE_1_SINGLE_HOUSEHOLD_BACKYARD_TRACTOR_3_TO_6_HENS" "STAGE_2_UNIFIED_CORRIDOR_TRACTOR_TRAIN_12_TO_24_BIRDS" "STAGE_3_SILVOPASTURE_EGG_MOBILE_30_TO_60_BIRDS" ) ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "O estagio de escala do alojamento movel de aves deve declarar Estagio 1 (quintal unifamiliar), Estagio 2 (comboio de corredor unificado) ou Estagio 3 (galinheiro movel silvipastoril)."
+    ] ;
+    sh:property [
+        sh:path alpha:flockCapacityBirdsCount ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 3 ;
+        sh:maxInclusive 60 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "A capacidade do plantel deve permanecer entre 3..60 aves (3..6 no Estagio 1 unifamiliar; 12..24 no Estagio 2; 30..60 no Estagio 3 silvipastoril)."
+    ] ;
+    sh:property [
+        sh:path alpha:predatorProofMeshApertureUm ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1000 ;
+        sh:maxInclusive 12700 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "A malha antipredador soldada galvanizada + saia antiescavacao DEVE ter abertura <= 12.700 um (12,7 mm)."
+    ] ;
+    sh:property [
+        sh:path alpha:gravityWatererCapacityMl ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 20000 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "O bebedouro por gravidade abastecido por chuva com bicos nipple DEVE comportar >= 20.000 mL (20,0 L) por nucleo modular."
+    ] ;
+    sh:property [
+        sh:path alpha:dawnFlockAcousticCeilingCb ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 200 ;
+        sh:maxInclusive 520 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "O alojamento movel residencial sem galos DEVE respeitar teto acustico ao amanhecer <= 520 cB (52,0 dBA)."
+    ] ;
+    sh:property [
+        sh:path alpha:nonStructuralMovableImplementVerified ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "O trator de galinhas deve ser verificado como implemento movel nao-estrutural sem fundacao de concreto para compatibilidade com restricoes residenciais unifamiliares."
+    ] ;
+    sh:property [
+        sh:path alpha:bsflSelfHarvestTroughIntegrated ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Deve integrar cocho autocolhedor de larvas BSFL para manter o invariante de zero grao comestivel humano (humanEdibleGrainFedMg == 0) do Cenario Gama."
+    ] ;
+    sh:property [
+        sh:path alpha:towBarCouplerForScenarioBetaTrikeIncluded ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Deve incluir engate modular de reboque para triciclo eletrico do Cenario Beta para escalar do Estagio 1 aos Estagios 2/3 sem descartar pecas."
+    ] ;
+    sh:property [
+        sh:path alpha:popDoorAntiPinchManualOverrideVerified ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "A portinhola solar crepusculo-amanhecer RISC-V DEVE incluir sensor de corrente antiesmagamento, pulsos fail-closed < 60 s sob raiz 0x02 e trava mecanica manual por gravidade sem energia."
     ] .
 ```

@@ -960,3 +960,164 @@ $$\mathcal{F}_{\mathrm{alpha}} = \frac{2500 \cdot S_{\mathrm{tol}} + 2000 \cdot 
   > *2. **Open RISC-V 4-Zone Hydronic PLC, Passive TMV Anti-Scald & Acoustic Veto (`cell-retrofit-bench-01`, `Scenario Zero` + `Scenario Mu`):** Assembling 4-zone RISC-V controller (`8x PT100` probes, volumetric flow in `mL` per `ms` window, `< 60 s` fail-closed `0x02` actuator relays), passive series mechanical `TMV` (`<= 48.0 °C` / `321,150 mK` at `Scenario Sigma` showers downstream of the `55–60 °C` insulated supply header; safe immersion `40.5 °C`), Stage 1 solar SSR pairing with `Scenario Tau`'s `arch.hot_water_tank_ssr` for weekly *Legionella* pasteurization (`>= 60.0 °C` / `333,150 mK`), and **`Priority-999` Safety `>` `Priority-980` Nocturnal Quiet (`<= 380 cB` / `<= 65,000 mW` after `22:00`, `<= 300 cB` bedroom latch) `>` `Compute-Follows-Heat` (`computeFollowsHeatDispatchEnabled: true`)**.*
   > *3. **Pre-Cut Kigumi Skid & `Scenario Nu` 60 mm Sheep's-Wool Thermal Jacket (`cell-cnc-gantry-01`):** Short-circuiting rough-sawing via pre-cut Eucalyptus skid rails and wrapping buffer tank headers in `Scenario Nu`'s 60 mm zippered wool insulation jacket (`6.30 kg`).*
   > *4. **3-Stage Scaling & `Scenario Beta` Delivery:** Starts at **Stage 1** (`150 L` / `627,600 J/K` single Wave-A server-to-shower & seedling-mat starter paired with Tau's solar SSR trim) and expands via 6 quick-disconnect ports to **Stage 2** (`500–1,000 L` pod rack + `Scenario Gamma` oven-flue skid) and **Stage 3** (`Scenario Beta` Artery 4 PEX-a district grid). Core skid (`20.50 kg`, `68,000 cm^3`) ships in a single `CARGO_BIKE_EURO_TOTE_45KG`."*
+
+---
+
+### 3.12 `ArtifactFabricationIntent` — Blueprint 5: Modular Scaled Mobile Chicken Tractor & Silvopasture Egg-Mobile Coop (`MobileChickenTractorAndEggMobileBlueprintV50`: Single-Household Backyard Starter $\to$ Unified Corridor & Landscape Silvopasture Rotation for `Scenario Gamma` *The Homestead*)
+```json
+{
+  "@context": "urn:cid:bafkreialpha33contextv50",
+  "id": "urn:uuid:7a11b201-4410-4c9a-9b01-000000000112",
+  "type": "ArtifactFabricationIntent",
+  "blueprintClass": "MobileChickenTractorAndEggMobileBlueprintV50",
+  "blueprintSpecificationCid": "urn:cid:bafkreimobilechickentractorcoopv50",
+  "executableBpmnProcessId": "AlphaMobileChickenTractorBlueprintProcess",
+  "blueprintSpecification": {
+    "type": "MobileChickenTractorAndEggMobileBlueprintV50",
+    "poultryHousingScalingStage": "STAGE_1_SINGLE_HOUSEHOLD_BACKYARD_TRACTOR_3_TO_6_HENS",
+    "roostCapacityBirdsCount": 6,
+    "predatorProofMeshApertureUm": 12700,
+    "dawnFlockAcousticCeilingCb": 490,
+    "nonStructuralMovableImplementVerified": true,
+    "gravityWatererCapacityMl": 20000,
+    "bsflSelfHarvestTroughIntegrated": true,
+    "towBarCouplerForScenarioBetaTrikeIncluded": true,
+    "popDoorAntiPinchManualOverrideVerified": true
+  },
+  "visualArtifactBundle": {
+    "type": "VisualArtifactBundleV50",
+    "gltfExplodedViewCid": "urn:cid:bafybeigltfmobilechickentractorv50",
+    "stepCadGeometryCid": "urn:cid:bafybeistepmobilechickentractorbrepv50",
+    "stepAssetHostCamOnly": true,
+    "svgNestingLayoutCid": "urn:cid:bafybeisvgchickentractorrailsnestingv50",
+    "eInkAssemblyCardCid": "urn:cid:bafkreieink1bitchickentractorcardv50"
+  },
+  "recursiveCompositeBuildTree": {
+    "type": "RecursiveCompositeNodeV50",
+    "nodeId": "root-mobile-chicken-tractor-and-egg-mobile-2400x1200x1100",
+    "modalityClass": "MULTI_MATERIAL_COMPOSITE_ASSEMBLY",
+    "bpmnSubProcessId": "SubProcess_MobileChickenTractorAssemblyAndMetrology",
+    "childCompositeNodes": [
+      {
+        "nodeId": "subnode-01-precut-eucalyptus-kigumi-roost-and-rollaway-nest-core",
+        "modalityClass": "TIMBER_JOINERY_WOOD",
+        "assignedWorkcellId": "cell-cnc-gantry-01",
+        "bpmnSubProcessId": "SubProcess_TimberJoineryBypassRoughSaw",
+        "sourceScenario": "SCN-ETA-FORESTRY_VIA_SCN-ALPHA-FAB_CRIB",
+        "preCutDevelopedStockShortCircuit": true,
+        "skippedRoughSawingAndPlaningTasks": [
+          "Task_RipSawRoughTimberPlank",
+          "Task_FourSideThicknessPlaner"
+        ],
+        "consumedMaterialLot": {
+          "type": "MaterialStockLotV50",
+          "lotId": "urn:stock:alpha-precut-eucalyptus-coop-rails-40x60x2400-07",
+          "materialClass": "KILN_DRIED_EUCALYPTUS_PRECUT_COOP_RAILS_AND_ROOST_BARS",
+          "materialMaturityState": "DEVELOPED_INTERMEDIATE",
+          "consumedMassMg": 25400000,
+          "remnantOffcutMassMg": 600000,
+          "reCatalogedRemnantLotId": "urn:stock:precut-eucalyptus-nest-dividers-07r",
+          "storageVolumeCm3": 92000,
+          "boundingBoxXUm": 2400000,
+          "boundingBoxYUm": 300000,
+          "boundingBoxZUm": 130000,
+          "rackSlotClass": "CANTILEVER_TIMBER_RACK",
+          "humidityCeilingRhBp": 5500,
+          "transportMassMg": 25400000
+        }
+      },
+      {
+        "nodeId": "subnode-02-theta-12700um-predator-mesh-lever-wheel-forks-and-tow-bar-coupler",
+        "modalityClass": "CNC_METALWORKING",
+        "assignedWorkcellId": "cell-lathe-mill-02",
+        "bpmnSubProcessId": "SubProcess_FabricatePredatorMeshAndTowAxle",
+        "sourceScenario": "SCN-THETA-FOUNDRY_AND_SCN-ALPHA-FAB",
+        "consumedMaterialLot": {
+          "type": "MaterialStockLotV50",
+          "lotId": "urn:stock:theta-galvanized-12700um-mesh-and-tow-bar-forks-05",
+          "materialClass": "GALVANIZED_12700UM_PREDATOR_CLOTH_DIG_SKIRT_AND_BETA_TOW_COUPLE",
+          "materialMaturityState": "DEVELOPED_INTERMEDIATE",
+          "consumedMassMg": 11200000,
+          "remnantOffcutMassMg": 0,
+          "storageVolumeCm3": 26000,
+          "boundingBoxXUm": 1200000,
+          "boundingBoxYUm": 300000,
+          "boundingBoxZUm": 75000,
+          "rackSlotClass": "EURO_TOTE_400X300",
+          "transportMassMg": 11200000
+        }
+      },
+      {
+        "nodeId": "subnode-03-mu-petg-bsfl-larvae-trough-tpu-turf-treads-and-solar-pop-door",
+        "modalityClass": "ELECTRONICS_AND_ADDITIVE_POLYMER",
+        "assignedWorkcellId": "cell-retrofit-bench-01",
+        "bpmnSubProcessId": "SubProcess_AssembleSolarPopDoorAndBsflTrough",
+        "sourceScenario": "SCN-MU-CIRCULAR_PETG_TPU_AND_SCN-ZERO-SOFTWARE_FIRMWARE",
+        "consumedMaterialLot": {
+          "type": "MaterialStockLotV50",
+          "lotId": "urn:stock:alpha-solar-popdoor-bsfl-trough-and-tpu-treads-02",
+          "materialClass": "FOOD_SAFE_PETG_BSFL_TROUGH_20L_WATERER_TPU_TREADS_AND_RISCV_POP_DOOR",
+          "materialMaturityState": "COMPOSITE_SUBASSEMBLY",
+          "consumedMassMg": 4600000,
+          "remnantOffcutMassMg": 0,
+          "storageVolumeCm3": 18000,
+          "boundingBoxXUm": 600000,
+          "boundingBoxYUm": 300000,
+          "boundingBoxZUm": 100000,
+          "rackSlotClass": "EURO_TOTE_400X300",
+          "transportMassMg": 4600000
+        }
+      },
+      {
+        "nodeId": "subnode-04-nu-waxed-hemp-weather-curtains-and-wool-nest-pads",
+        "modalityClass": "TEXTILE_AND_BIOCOMPOSITE_ASSEMBLY",
+        "assignedWorkcellId": "cell-textile-walkingfoot-03",
+        "bpmnSubProcessId": "SubProcess_SewWaxedHempWeatherCurtainsAndNestPads",
+        "sourceScenario": "SCN-NU-TEXTILES",
+        "consumedMaterialLot": {
+          "type": "MaterialStockLotV50",
+          "lotId": "urn:stock:nu-waxed-hemp-coop-curtains-and-wool-nest-pads-06",
+          "materialClass": "WAXED_HEMP_CANVAS_SHADE_RAIN_CURTAINS_AND_WASHABLE_WOOL_NEST_PADS",
+          "materialMaturityState": "DEVELOPED_INTERMEDIATE",
+          "consumedMassMg": 2800000,
+          "remnantOffcutMassMg": 0,
+          "storageVolumeCm3": 12000,
+          "boundingBoxXUm": 600000,
+          "boundingBoxYUm": 400000,
+          "boundingBoxZUm": 50000,
+          "rackSlotClass": "EURO_TOTE_400X300",
+          "transportMassMg": 2800000
+        }
+      }
+    ]
+  },
+  "finishedCompositeArtifactEnvelope": {
+    "type": "MaterialStockLotV50",
+    "lotId": "urn:artifact:finished-mobile-chicken-tractor-2026-305",
+    "materialMaturityState": "FINISHED_DURABLE_ARTIFACT",
+    "assembledFootprintXUm": 2400000,
+    "assembledFootprintYUm": 1200000,
+    "assembledFootprintZUm": 1100000,
+    "consumedMassMg": 44000000,
+    "storageVolumeCm3": 148000,
+    "boundingBoxXUm": 2400000,
+    "boundingBoxYUm": 400000,
+    "boundingBoxZUm": 155000,
+    "rackSlotClass": "CANTILEVER_TIMBER_RACK",
+    "transportMassMg": 44000000,
+    "transitContainerClass": "ARTICULATED_TRIKE_TRAILER_180KG",
+    "scenarioBetaTransitHandoffReady": true
+  },
+  "cribStorageAndExergyVerification": {
+    "totalStagedInputStorageVolumeCm3": 148000,
+    "cribAvailableFreeRackVolumeCm3": 450000,
+    "totalExergyBudgetUj": 3100000000000
+  }
+}
+```
+* **Stage 4 Deterministic Read-Back (EN):**
+  > *"Executing Blueprint 5 `MobileChickenTractorAndEggMobileBlueprintV50` (`bafkreimobilechickentractorcoopv50`, `STAGE_1_SINGLE_HOUSEHOLD_BACKYARD_TRACTOR_3_TO_6_HENS` expandable via quick-pin tow-bar chassis to Stage 2/3 `12–60` bird Silvopasture Egg-Mobile; `2400x1200x1100 mm` movable footprint; exergy budget `3.10 MJ` / `3,100,000,000,000 uJ`; `0 STEP` in `L1b` WASM):*
+  > *1. **Kigumi Timber Roost & Roll-Away Nest Core (`cell-cnc-gantry-01`, `Scenario Eta` -> `Scenario Alpha` Pre-Cut Stock):** Short-circuiting rough-sawing using pre-cut Eucalyptus rails (`25.40 kg`, `92,000 cm^3`), milling knock-down mortises, and re-cataloging `600.0 g` offcuts as nest-box dividers (`07r`). Zero concrete slab (`nonStructuralMovableImplementVerified: true`).*
+  > *2. **Predator Shield, Lever Turf Wheels & `Scenario Beta` Tow-Bar Coupler (`cell-lathe-mill-02`, `Scenario Theta`):** Mounting `12.7 mm` (`12,700 um`) welded predator hardware cloth with fold-down anti-dig skirt, flip-down lever wheel forks (`6204-2RS`), and `Scenario Beta` e-trike tow-bar hitch (`11.20 kg`).*
+  > *3. **`BSFL` Self-Harvesting Trough, `20.0 L` Waterer & Solar Dusk-to-Dawn Pop-Door (`cell-retrofit-bench-01`, `Scenario Mu` + `Scenario Zero`):** Fitting food-safe PETG `BSFL` pupation trough (`bsflSelfHarvestTroughIntegrated: true` supporting `humanEdibleGrainFedMg == 0`), `20,000 mL` rainwater nipple drinker, TPU turf treads, and `0x02`-authorized anti-pinch RISC-V pop-door with `< 60 s` fail-closed pulses + passive mechanical manual handle (`4.60 kg`).*
+  > *4. **Weather Curtains, Residential Acoustic Compliance & `Scenario Beta` Delivery:** Fitted with `Scenario Nu` waxed-hemp shade/rain curtains & washable wool nest pads (`2.80 kg`), enforcing rooster-free residential dawn acoustic ceiling `490 cB <= 520 cB` (`49.0 dBA`). Flat-packs at `44.00 kg` (`148,000 cm^3`) for `Scenario Beta` delivery to `Scenario Gamma` *The Homestead*."*

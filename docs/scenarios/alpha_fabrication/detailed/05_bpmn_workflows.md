@@ -566,3 +566,62 @@ To capture thermal exhaust from Wave A **`Scenario Zero`** compute servers (and 
   </bpmn:process>
 </bpmn:definitions>
 ```
+
+---
+
+### 2.9 Blueprint-as-Workflow: Modular Scaled Mobile Chicken Tractor & Silvopasture Egg-Mobile Coop (`AlphaMobileChickenTractorBlueprintProcess`)
+
+To equip both initial single-household backyards (`STAGE_1_SINGLE_HOUSEHOLD_BACKYARD_TRACTOR_3_TO_6_HENS`, movable non-structural implement with $\le 520\,\mathrm{cB}$ / $52.0\,\mathrm{dBA}$ rooster-free acoustics) and larger-landscape unified corridors / `Scenario Eta` silvopasture orchards (`STAGE_2`/`STAGE_3` towed via `Scenario Beta` cargo e-trike with solar portable netting on $\ge 30$-day rest rotations), `col-execd` executes the 4-branch multi-modal BPMN workflow below:
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                  xmlns:col="https://w3id.org/collective/v1/bpmn#"
+                  id="Definitions_AlphaMobileChickenTractor_v33"
+                  targetNamespace="https://w3id.org/collective/v1/alpha/bpmn">
+
+  <bpmn:process id="AlphaMobileChickenTractorBlueprintProcess" name="Blueprint 5: Modular Scaled Mobile Chicken Tractor &amp; Silvopasture Egg-Mobile Coop" isExecutable="true" col:zeroFloatVerified="true">
+    <bpmn:extensionElements>
+      <col:invariants floatAllowed="false" maxPredatorMeshApertureUm="12700" maxDawnFlockAcousticCb="520" nonStructuralMovableImplement="true" bsflSelfHarvestTroughIntegrated="true" hardwareRootRelayQualityHex="0x02" maxActuatorPulseMs="60000" />
+    </bpmn:extensionElements>
+
+    <bpmn:startEvent id="Start_MobileChickenTractorBuild" name="Receive MobileChickenTractorAndEggMobileBlueprintV50 ArtifactFabricationIntent" />
+
+    <bpmn:parallelGateway id="Gateway_ForkChickenTractorBranches" name="Fork 4 Parallel Multi-Modal Fabrication Branches" />
+    <bpmn:sequenceFlow id="Flow_CT01" sourceRef="Start_MobileChickenTractorBuild" targetRef="Gateway_ForkChickenTractorBranches" />
+
+    <bpmn:serviceTask id="Task_ChickenTractor_MillKigumiRoostCore" name="Branch 1 (cell-cnc-gantry-01): Short-Circuit Rough Saw Using Pre-Cut Eucalyptus Rails (25400000 mg), Mill Kigumi Roost/Nest Core &amp; Re-Catalog 600g Nest Divider Offcuts"
+                      col:daemon="col-execd" />
+    <bpmn:sequenceFlow id="Flow_CT02_Wood" sourceRef="Gateway_ForkChickenTractorBranches" targetRef="Task_ChickenTractor_MillKigumiRoostCore" />
+
+    <bpmn:serviceTask id="Task_ChickenTractor_FabricatePredatorMeshAndTowAxle" name="Branch 2 (cell-lathe-mill-02): Mount 12700 um Welded Predator Cloth, Fold-Down Anti-Dig Skirt, Flip-Down Lever Wheel Forks &amp; Scenario Beta Tow-Bar Coupler (11200000 mg)"
+                      col:daemon="col-execd" />
+    <bpmn:sequenceFlow id="Flow_CT02_Metal" sourceRef="Gateway_ForkChickenTractorBranches" targetRef="Task_ChickenTractor_FabricatePredatorMeshAndTowAxle" />
+
+    <bpmn:serviceTask id="Task_ChickenTractor_AssembleBsflTroughAndSolarPopDoor" name="Branch 3 (cell-retrofit-bench-01): Print Food-Safe PETG BSFL Larvae Trough, 20000 mL Rainwater Nipple Header, TPU Turf Treads &amp; 0x02 Anti-Pinch Solar RISC-V Pop-Door (&lt;60s Fail-Closed + Manual Latch)"
+                      col:daemon="col-execd" />
+    <bpmn:sequenceFlow id="Flow_CT02_PolymerElec" sourceRef="Gateway_ForkChickenTractorBranches" targetRef="Task_ChickenTractor_AssembleBsflTroughAndSolarPopDoor" />
+
+    <bpmn:serviceTask id="Task_ChickenTractor_SewWaxedHempCurtainsAndNestPads" name="Branch 4 (cell-textile-walkingfoot-03): Fit Scenario Nu Breathable Waxed-Hemp Shade/Rain Curtains &amp; Washable Wool-Felt Nest Pads (2800000 mg)"
+                      col:daemon="col-execd" />
+    <bpmn:sequenceFlow id="Flow_CT02_Textile" sourceRef="Gateway_ForkChickenTractorBranches" targetRef="Task_ChickenTractor_SewWaxedHempCurtainsAndNestPads" />
+
+    <bpmn:parallelGateway id="Gateway_JoinChickenTractorBranches" name="Converge Kigumi Roost Core, Predator Mesh/Tow-Bar, BSFL/Pop-Door &amp; Hemp Curtains" />
+    <bpmn:sequenceFlow id="Flow_CT03_1" sourceRef="Task_ChickenTractor_MillKigumiRoostCore" targetRef="Gateway_JoinChickenTractorBranches" />
+    <bpmn:sequenceFlow id="Flow_CT03_2" sourceRef="Task_ChickenTractor_FabricatePredatorMeshAndTowAxle" targetRef="Gateway_JoinChickenTractorBranches" />
+    <bpmn:sequenceFlow id="Flow_CT03_3" sourceRef="Task_ChickenTractor_AssembleBsflTroughAndSolarPopDoor" targetRef="Gateway_JoinChickenTractorBranches" />
+    <bpmn:sequenceFlow id="Flow_CT03_4" sourceRef="Task_ChickenTractor_SewWaxedHempCurtainsAndNestPads" targetRef="Gateway_JoinChickenTractorBranches" />
+
+    <bpmn:serviceTask id="Task_ChickenTractor_TelemetryAntiPinchAndRollWitness" name="L1 Witness: Read-Only Anti-Pinch Pop-Door Stall Test, 12700 um Mesh Gate &amp; One-Person Wheel-Lift Force Check"
+                      col:daemon="col-telemetryd" />
+    <bpmn:sequenceFlow id="Flow_CT04_Witness" sourceRef="Gateway_JoinChickenTractorBranches" targetRef="Task_ChickenTractor_TelemetryAntiPinchAndRollWitness" />
+
+    <bpmn:serviceTask id="Task_ChickenTractor_StageFlatPackForScenarioBetaAndHomestead" name="Tag FINISHED_DURABLE_ARTIFACT (44000000 mg, 148000 cm3) &amp; Bind Scenario Beta Delivery to Scenario Gamma Homestead (Stage 1 Backyard -&gt; Stage 2/3 Silvopasture)"
+                      col:daemon="col-execd" />
+    <bpmn:sequenceFlow id="Flow_CT04_Bind" sourceRef="Task_ChickenTractor_TelemetryAntiPinchAndRollWitness" targetRef="Task_ChickenTractor_StageFlatPackForScenarioBetaAndHomestead" />
+
+    <bpmn:endEvent id="End_MobileChickenTractorReady" name="Modular Mobile Chicken Tractor &amp; Silvopasture Egg-Mobile Ready for Oasis &amp; Real-Life Homestead Rotation" />
+    <bpmn:sequenceFlow id="Flow_CT05" sourceRef="Task_ChickenTractor_StageFlatPackForScenarioBetaAndHomestead" targetRef="End_MobileChickenTractorReady" />
+  </bpmn:process>
+</bpmn:definitions>
+```

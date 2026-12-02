@@ -47,9 +47,12 @@ Scenario Gamma serves its dual-domain agro-culinary metabolism through three spe
 |  • Marigold & Zone-2 Ducks (Nematode exudate shield + slug patrol, 0 ug pesticide)|
 |  • Seed-Tuber Cellar Autonomy: 12.5% (5.25 kg) auto-reserved at 6.0 °C for replant|
 +-----------------------------------------------------------------------------------+
-| 3. ZERO-GRAIN SILVOPASTURE MICRO-FLOCK & BSFL BIOCONVERSION LOOP:                 |
-|  • Paddock #4 (24 Hens & Ducks): Day 5 of 6 (35d Rest Verified) | 0 mg Human Grain|
-|   [ Log GN 1/1 Potato & Pea Harvest to Hearth ] [ Chop-and-Drop Comfrey Mulch ]   |
+| 3. SCALED MOBILE POULTRY HOUSING (ALPHA COOP) & ZERO-GRAIN BSFL LOOP:               |
+|  • Hardware: Alpha MobileChickenTractorAndEggMobileV50 (0 Concrete | 12.7 mm Mesh)  |
+|  • Stage 1 Single-Household Mode (3-6 Hens): 24h 1-Person Lever-Wheel Move | 490 cB |
+|  • Stage 2/3 Corridor & Silvopasture Paddock #4 (24 Hens & Ducks | 180 m2 Netting): |
+|    Day 3 of 3 (Follows Z2 Potato Harvest +3d | 35d Rest OK) | 20L Rain | 0 mg Grain |
+|   [ Log GN 1/1 Harvest to Hearth ] [ Move Tractor / Egg-Mobile ] [ Chop Comfrey ]   |
 +-----------------------------------------------------------------------------------+
 ```
 

@@ -340,6 +340,61 @@ When a founding agroecology team ($N_{s,\mathrm{cult}} = 4$ growers) seeds a **C
 > * **Cross-Scenario Hardware Binding:** Mounted in `Scenario Alpha`'s **Mobile Wheeled Sub-Irrigated Year-Round Herb Planter** (`bafkreiwheeledyearroundherbplanterv50`, waist-high `900x500x850 mm` accessible box on 4 swivel casters with 2 foot-brakes, `14.50 L` / `18.00 L` remaining in the 14-day capillary wicking reservoir).
 > * **Dynamic Permaculture Zone Shift (`ZONE_1_SUNNY_PORCH` $\to$ `ZONE_0_HEARTH_PREP_TABLE_AND_FROST_REFUGE`):** Triggered by overnight frost forecast (`1.0°C` / `274,150 mK`) and morning soup/bakery prep. Rolling the living 2-tier herb guild (`Rosemary, Thyme, Oregano, Sage` on the well-drained upper crown; `Flat-Leaf Parsley, Chives, Basil, Cilantro, Partitioned Mint` over the capillary wicking mat) directly beside the `Zone 0` Hearth prep table guarantees **365-day year-round harvest (`yearRound365DayHarvestContinuity: true`)** and **0-second live snipping (`postHarvestWiltDelayS: 0 s`)** straight into the **Pea & Roasted Potato Soup** and **Crispy-Crust Fluffy French Bread**.
 
+### 2.6 Canonical JSON-LD Payload for `MobilePoultryTractorRotationIntent` & `ZeroGrainSilvopastureEggMobileV50` (Binding *The Homestead* to `Scenario Alpha`'s Scaled Mobile Chicken Tractor & Silvopasture Egg-Mobile)
+
+This intent demonstrates how *The Homestead* orchestrates `Scenario Alpha` Blueprint 5 (`MobileChickenTractorAndEggMobileBlueprintV50`, `urn:cid:bafkreimobilechickentractorcoopv50`) across scales—serving initial single-household backyard constraints (`Stage 1`, 3–6 hens, daily `24 h` 1-person lever-wheel moves, zero concrete foundation, rooster-free $\le 520\,\mathrm{cB}$ / $52.0\,\mathrm{dBA}$) and coupling those exact same Kigumi roost modules into `Stage 2` unified corridor tractor-trains (`12–24` hens & ducks trailing `3` days behind `Zone 2` potato harvests) and `Stage 3` `Zone 3`/`Zone 4` silvopasture egg-mobiles (`30–60` birds on a $\ge 30$-day rest cycle):
+
+```json
+{
+  "@context": [
+    "https://w3id.org/collective/v1/",
+    "https://w3id.org/collective/v1/agro#",
+    "https://w3id.org/collective/v1/needs#"
+  ],
+  "@id": "urn:cid:bafkreigammamobilepoultrytractorrotationv50",
+  "@type": [
+    "agro:MobilePoultryTractorRotationIntent",
+    "agro:ZeroGrainSilvopastureEggMobileV50"
+  ],
+  "life:targetNodeDid": "did:peer:4z6MkGammaKeylineCultivationNode01",
+  "agro:peeredHearthNodeDids": [ "did:peer:4z6MkGammaNeighborhoodHearth01" ],
+  "agro:linkedAlphaCoopBlueprintCid": "urn:cid:bafkreimobilechickentractorcoopv50",
+  "agro:permacultureZonePhilosophy": "ATTENTION_FREQUENCY_AND_METABOLIC_SYNERGY_RINGS_NOT_RIGID_GIS",
+  "agro:originPermacultureZone": "ZONE_2_POTATO_MULCH_BED_POST_HARVEST_SANITATION",
+  "agro:targetPermacultureZone": "ZONE_4_ETA_FOOD_FOREST_ORCHARD_PADDOCK_05",
+  "agro:poultryDeploymentScaleMode": "STAGE_2_UNIFIED_CORRIDOR_TRACTOR_TRAIN_12_TO_24_BIRDS",
+  "agro:paddockRotationMoveIntervalHours": 72,
+  "agro:roosterFreeResidentialAcousticComplianceVerified": true,
+  "agro:solarNettedForageAreaMm2": 180000000,
+  "agro:postHarvestSanitationFollowDelayDays": 3,
+  "agro:silvopastureRestIntervalDays": 35,
+  "agro:humanEdibleGrainFedMg": 0,
+  "agro:syntheticPesticideAndHerbicideUg": 0,
+  "agro:bsflBioconversionInputScrapsMg": 42000000,
+  "agro:scaledCoopDeploymentProfile": {
+    "coopHardwareModulesLinked": [
+      "urn:artifact:finished-mobile-chicken-tractor-coop-2026-405",
+      "urn:artifact:finished-mobile-chicken-tractor-coop-2026-406",
+      "urn:artifact:finished-mobile-chicken-tractor-coop-2026-407"
+    ],
+    "stage1BackyardSingleHouseholdCompatible": true,
+    "stage1DailyMoveIntervalHours": 24,
+    "dawnAcousticTelemetryReadingCb": 490,
+    "dawnAcousticCeilingCb": 520,
+    "gravityRainwaterDrinkerPerModuleMl": 20000,
+    "predatorProofMeshApertureUm": 12700,
+    "solarPopDoorAntiPinchManualOverride": true,
+    "towVehicleScenarioBetaLink": "urn:vehicle:beta:cargo-etrike-towbar-02"
+  },
+  "col:hlcTimestampMs": 1796231000000
+}
+```
+
+#### Deterministic Read-Back Presented on *The Homestead Lens (`/l6/gamma/homestead`)*
+> **DETERMINISTIC READ-BACK — `MobilePoultryTractorRotationIntent` (`ZeroGrainSilvopastureEggMobileV50`)**
+> * **Cross-Scenario Hardware Binding:** 3 docked `Scenario Alpha` **`MobileChickenTractorAndEggMobileBlueprintV50`** modules (`bafkreimobilechickentractorcoopv50`, zero concrete foundation, `12.7 mm` hardware cloth + fold-down anti-dig apron, `20.0 L` rainwater nipple drinker & integrated `BSFL` self-harvest trough per module, anti-pinch solar RISC-V pop-door with manual gravity latch).
+> * **Single-Household $\to$ Larger-Landscape Choreography:** Operates natively in **Stage 1** as a single-household 3–6 hen backyard tractor moved every **`24 h`** by one person via lever wheels (zero odor, zero turf burn, rooster-free dawn reading **`490 cB <= 520 cB`** / `49.0 <= 52.0 dBA`), and currently coupled in **Stage 2 (`12–24` hens & ducks)** onto a `Scenario Beta` e-trike tow-bar inside **`180 m^2` (`180,000,000 mm^2`)** of portable solar poultry netting—moving every **`72 h`** (`3 days` behind `Zone 2` potato harvests for zero-pesticide beetle/slug sanitation) toward `Zone 4` `Scenario Eta` orchard Paddock #5 on a verified **`35-day` ($\ge 30$-day)** parasite-break rest cycle with **`0 mg` human-edible grain**.
+
 ---
 
 ## 3. Dual-Domain Evolution Intents: `GammaCultivationNodeEvolutionIntent` & `GammaHearthNodeEvolutionIntent`

@@ -960,3 +960,167 @@ $$\mathcal{F}_{\mathrm{alpha}} = \frac{2500 \cdot S_{\mathrm{tol}} + 2000 \cdot 
   > *2. **CLP Hidrônico Aberto RISC-V de 4 Zonas, TMV Mecânica Antiescaldamento & Veto Acústico (`cell-retrofit-bench-01`, `Cenário Zero` + `Cenário Mi`):** Montando controladora RISC-V de 4 zonas (`8x sondas PT100`, vazão volumétrica em `mL` por janela `ms`, relés `0x02` fail-closed `< 60 s`), `TMV` mecânica passiva em série (`<= 48,0 °C` / `321.150 mK` nos chuveiros do `Cenário Sigma` a jusante do cabeçalho isolado a `55–60 °C`; imersão segura `40,5 °C`), pareamento do Estágio 1 com o `arch.hot_water_tank_ssr` do `Cenário Tau` para pasteurização semanal contra *Legionella* (`>= 60,0 °C` / `333.150 mK`), e **`Prioridade 999` Segurança `>` `Prioridade 980` Silêncio Noturno (`<= 380 cB` / `<= 65.000 mW` após `22h00`, `<= 300 cB` dormitório) `>` `Computação-Segue-o-Calor` (`computeFollowsHeatDispatchEnabled: true`)**.*
   > *3. **Base Kigumi Pré-Cortada & Jaqueta Térmica de Lã de Ovelha 60 mm (`cell-cnc-gantry-01`):** Atalho de serra bruta via travessas de eucalipto pré-cortadas e revestimento do boiler na jaqueta isolante com zíper de 60 mm de lã cardada do `Cenário Ni` (`6,30 kg`).*
   > *4. **Escalonamento em 3 Estágios & Entrega pelo `Cenário Beta`:** Inicia no **Estágio 1** (boiler `150 L` / `627.600 J/K` ligando 1 nó de servidor da Onda A ao chuveiro e bancada de mudas, pareado ao reforço solar SSR do `Cenário Tau`) e expande pelas 6 portas de engate rápido para o **Estágio 2** (`500–1.000 L` unindo rack de servidores + chaminé do forno do `Cenário Gama`) e **Estágio 3** (malha distrital PEX-a da Artéria 4 do `Cenário Beta`). Skid central (`20,50 kg`, `68.000 cm^3`) embarca em uma única caixa `CARGO_BIKE_EURO_TOTE_45KG`."*
+
+---
+
+### 3.12 Planta 5 — Trator de Galinhas Móvel Modular & Galinheiro Móvel Silvipastoril (`MobileChickenTractorAndEggMobileBlueprintV50` — Integrado à Lente *O Sítio Vivo / Homestead* do `Cenário Gama`)
+
+Esta `ArtifactFabricationIntent` demonstra a fabricação multimodal de um **Núcleo Modular Desmontável de Trator de Galinhas & Galinheiro Móvel Silvipastoril** (`2.400 x 1.200 x 1.100 mm`, sem fundação de concreto), atendendo primeiro às restrições de um quintal residencial unifamiliar (`Estágio 1`, 3–6 poedeiras, `<= 520 cB` / `52,0 dBA` sem galos, movimentação diária por uma pessoa via alavancas de roda) e escalando sem descarte de peças para corredores unificados (`Estágio 2`, 12–24 aves) e pastoreio silvipastoril na paisagem ampla (`Estágio 3`, 30–60 aves rebocadas pelo triciclo elétrico do `Cenário Beta`):
+
+```json
+{
+  "@context": "urn:cid:bafkreialpha33contextv50",
+  "id": "urn:intent:alpha:fab-mobile-chicken-tractor-coop-2026-405",
+  "type": "ArtifactFabricationIntent",
+  "blueprintClass": "MobileChickenTractorAndEggMobileBlueprintV50",
+  "blueprintSpecificationCid": "urn:cid:bafkreimobilechickentractorcoopv50",
+  "blueprintSpecification": {
+    "type": "MobileChickenTractorAndEggMobileBlueprintV50",
+    "poultryHousingScaleStage": "STAGE_1_SINGLE_HOUSEHOLD_BACKYARD_TRACTOR_3_TO_6_HENS",
+    "flockCapacityBirdsCount": 5,
+    "predatorProofMeshApertureUm": 12700,
+    "gravityWatererCapacityMl": 20000,
+    "dawnFlockAcousticCeilingCb": 490,
+    "nonStructuralMovableImplementVerified": true,
+    "bsflSelfHarvestTroughIntegrated": true,
+    "towBarCouplerForScenarioBetaTrikeIncluded": true,
+    "popDoorAntiPinchManualOverrideVerified": true
+  },
+  "visualArtifactBundle": {
+    "type": "VisualArtifactBundleV50",
+    "previewImageCid": "urn:cid:bafkreimobilechickentractorpreview2026",
+    "viewportGlbCid": "urn:cid:bafkreimobilechickentractorglb2026",
+    "stepAssetHostCamOnly": true
+  },
+  "recursiveCompositeBuildTree": {
+    "type": "RecursiveCompositeNodeV50",
+    "nodeId": "root-mobile-chicken-tractor-core-v50",
+    "modalityClass": "COMPOSITE_MULTI_MODAL_ASSEMBLY",
+    "bpmnSubProcessId": "AlphaMobileChickenTractorBlueprintProcess",
+    "childCompositeNodes": [
+      {
+        "type": "RecursiveCompositeNodeV50",
+        "nodeId": "branch-1-kigumi-roost-and-rollaway-nests",
+        "modalityClass": "TIMBER_JOINERY_WOOD",
+        "assignedWorkcellId": "cell-cnc-gantry-01",
+        "sourceScenario": "SCN-ETA-SILVICULTURE",
+        "preCutDevelopedStockShortCircuit": true,
+        "skippedRoughSawingAndPlaningTasks": "SKIPPED_ROUGH_SAWING_AND_PLANING_DEVELOPED_STOCK",
+        "consumedMaterialLot": {
+          "type": "MaterialStockLotV50",
+          "lotId": "urn:lot:eta-eucalyptus-precut-coop-kigumi-2026-405a",
+          "materialClass": "EUCALYPTUS_CEDAR_PRECUT_SLATS_AND_PLY",
+          "materialMaturityState": "DEVELOPED_INTERMEDIATE",
+          "consumedMassMg": 21000000,
+          "remnantOffcutMassMg": 1200000,
+          "reCatalogedRemnantLotId": "urn:lot:alpha-eucalyptus-coop-offcut-2026-405r",
+          "storageVolumeCm3": 76000,
+          "boundingBoxXUm": 2400000,
+          "boundingBoxYUm": 600000,
+          "boundingBoxZUm": 55000,
+          "rackSlotClass": "CANTILEVER_TIMBER_RACK",
+          "humidityCeilingRhBp": 5500,
+          "transportMassMg": 21000000
+        }
+      },
+      {
+        "type": "RecursiveCompositeNodeV50",
+        "nodeId": "branch-2-lever-wheels-towbar-and-12mm-mesh",
+        "modalityClass": "CNC_METALWORKING",
+        "assignedWorkcellId": "cell-lathe-mill-02",
+        "sourceScenario": "SCN-THETA-MINERALS",
+        "consumedMaterialLot": {
+          "type": "MaterialStockLotV50",
+          "lotId": "urn:lot:theta-galv-mesh-12mm-and-axle-kit-2026-405b",
+          "materialClass": "GALVANIZED_12_7MM_MESH_AND_TUBULAR_STEEL_AXLE",
+          "materialMaturityState": "DEVELOPED_INTERMEDIATE",
+          "consumedMassMg": 14500000,
+          "remnantOffcutMassMg": 350000,
+          "reCatalogedRemnantLotId": "urn:lot:theta-remelt-steel-trim-2026-405r",
+          "storageVolumeCm3": 38000,
+          "boundingBoxXUm": 1200000,
+          "boundingBoxYUm": 500000,
+          "boundingBoxZUm": 65000,
+          "rackSlotClass": "HEAVY_METAL_BAR_RACK",
+          "humidityCeilingRhBp": 6000,
+          "transportMassMg": 14500000
+        }
+      },
+      {
+        "type": "RecursiveCompositeNodeV50",
+        "nodeId": "branch-3-waterer-bsfl-trough-and-solar-popdoor",
+        "modalityClass": "ELECTRONICS_MECHATRONICS",
+        "assignedWorkcellId": "cell-retrofit-bench-01",
+        "sourceScenario": "SCN-MU-RECOVERY",
+        "consumedMaterialLot": {
+          "type": "MaterialStockLotV50",
+          "lotId": "urn:lot:mu-petg-waterer-bsfl-and-riscv-door-2026-405c",
+          "materialClass": "RECYCLED_PETG_FOODSAFE_AND_RISCV_SOLAR_ACTUATOR",
+          "materialMaturityState": "DEVELOPED_INTERMEDIATE",
+          "consumedMassMg": 6100000,
+          "remnantOffcutMassMg": 0,
+          "filamentDiameterUm": 1750,
+          "remainingSpoolMassAfterMg": 420000,
+          "storageVolumeCm3": 22000,
+          "boundingBoxXUm": 600000,
+          "boundingBoxYUm": 400000,
+          "boundingBoxZUm": 95000,
+          "rackSlotClass": "DRY_BOX_FILAMENT_BAY",
+          "humidityCeilingRhBp": 3500,
+          "transportMassMg": 6100000
+        }
+      },
+      {
+        "type": "RecursiveCompositeNodeV50",
+        "nodeId": "branch-4-waxed-hemp-shade-and-vent-canopy",
+        "modalityClass": "TEXTILE_AND_BIOCOMPOSITE_ASSEMBLY",
+        "assignedWorkcellId": "cell-textile-walkfoot-01",
+        "sourceScenario": "SCN-NU-TEXTILES",
+        "consumedMaterialLot": {
+          "type": "MaterialStockLotV50",
+          "lotId": "urn:lot:nu-waxed-hemp-coop-canopy-2026-405d",
+          "materialClass": "WAXED_HEMP_WEATHERPROOF_SHADE_CANOPY",
+          "materialMaturityState": "DEVELOPED_INTERMEDIATE",
+          "consumedMassMg": 2400000,
+          "remnantOffcutMassMg": 0,
+          "storageVolumeCm3": 12000,
+          "boundingBoxXUm": 600000,
+          "boundingBoxYUm": 400000,
+          "boundingBoxZUm": 50000,
+          "rackSlotClass": "EURO_TOTE_400X300",
+          "humidityCeilingRhBp": 5500,
+          "transportMassMg": 2400000
+        }
+      }
+    ]
+  },
+  "finishedCompositeArtifactEnvelope": {
+    "type": "MaterialStockLotV50",
+    "lotId": "urn:artifact:finished-mobile-chicken-tractor-coop-2026-405",
+    "materialMaturityState": "FINISHED_DURABLE_ARTIFACT",
+    "assembledFootprintXUm": 2400000,
+    "assembledFootprintYUm": 1200000,
+    "assembledFootprintZUm": 1100000,
+    "consumedMassMg": 44000000,
+    "storageVolumeCm3": 148000,
+    "boundingBoxXUm": 2400000,
+    "boundingBoxYUm": 600000,
+    "boundingBoxZUm": 105000,
+    "rackSlotClass": "CANTILEVER_TIMBER_RACK",
+    "transportMassMg": 44000000,
+    "transitContainerClass": "CARGO_BIKE_LONG_FLATPACK_60KG",
+    "scenarioBetaTransitHandoffReady": true
+  },
+  "cribStorageAndExergyVerification": {
+    "totalStagedInputStorageVolumeCm3": 148000,
+    "cribAvailableFreeRackVolumeCm3": 450000,
+    "totalExergyBudgetUj": 3100000000000
+  }
+}
+```
+* **Leitura Determinística de Estágio 4 (PT-BR):**
+  > *"Executando Planta 5 `MobileChickenTractorAndEggMobileBlueprintV50` (`bafkreimobilechickentractorcoopv50`, `STAGE_1_SINGLE_HOUSEHOLD_BACKYARD_TRACTOR_3_TO_6_HENS` — Núcleo Modular Desmontável de Trator de Galinhas & Galinheiro Móvel Silvipastoril; capacidade `5` poedeiras no Estágio 1 unifamiliar sem galos, `490 cB <= 520 cB` / `49,0 <= 52,0 dBA`; implemento móvel não-estrutural sem concreto `nonStructuralMovableImplementVerified: true`; orçamento exergético `3,10 MJ` / `3.100.000.000.000 uJ`; `0 STEP` carregado na WASM de `L1b`):*
+  > *1. **Ramo de Marcenaria Kigumi & Ninhos de Rolagem (`cell-cnc-gantry-01`, `Cenário Eta`):** Atalho de serra bruta consumindo sarrafos e painéis pré-cortados de eucalipto/cedro (`21,00 kg`), fresando pórticos em `A` desmontáveis, poleiros removíveis e ninhos com acesso externo limpo (`1,20 kg` de aparas recatalogadas).*
+  > *2. **Ramo de Rodas Retráteis, Engate `Cenário Beta` & Tela `12,7 mm` (`cell-lathe-mill-02`, `Cenário Teta`):** Montando alavancas retráteis de roda para deslocamento diário por uma pessoa, engate modular de reboque para triciclo elétrico (`towBarCouplerForScenarioBetaTrikeIncluded: true`) e tela galvanizada soldada `<= 12,7 mm` (`12.700 um`) com saia dobrável antiescavação (`14,50 kg`).*
+  > *3. **Ramo de Bebedouro `20,0 L`, Cocho `BSFL` & Portinhola Solar RISC-V (`cell-retrofit-bench-01`, `Cenário Mi`):** Imprimindo reservatório de chuva de `20,0 L` com bicos *nipple* e cocho autocolhedor de larvas `BSFL` (`bsflSelfHarvestTroughIntegrated: true`, mantendo `humanEdibleGrainFedMg == 0`), mais portinhola solar crepúsculo-amanhecer RISC-V com antiesmagamento, pulsos fail-closed `< 60 s` sob raiz `0x02` e trava mecânica manual por gravidade (`6,10 kg`).*
+  > *4. **Cobertura de Cânhamo Encerado (`cell-textile-walkfoot-01`, `Cenário Ni`) & Entrega pelo `Cenário Beta`:** Costurando cobertura impermeável ventilada (`2,40 kg`). Kit desmontado (`44,00 kg`, `148.000 cm^3`) embarca em `CARGO_BIKE_LONG_FLATPACK_60KG`, pronto para escalar do Estágio 1 (quintal unifamiliar) aos Estágios 2 (comboio de corredor unificado com cerca solar) e 3 (galinheiro móvel silvipastoril na `Zona 3`/`Zona 4`)."*

@@ -47,9 +47,12 @@ O Cenário Gama serve seu metabolismo agroculinário em duplo domínio por meio 
 |  • Cravo-de-Defunto & Patos Z2 (Escudo anti-nematoide + patrulha de lesmas, 0 ug) |
 |  • Autonomia de Batata-Semente: 12,5% (5,25 kg) reservados a 6,0 °C p/ replantio  |
 +-----------------------------------------------------------------------------------+
-| 3. PEQUENO PLANTEL EM SILVIPASTORIL ZERO-GRÃO & BIOCONVERSÃO POR LARVAS BSFL:     |
-|  • Piquete #4 (24 Galinhas & Patos): Dia 5 de 6 (35d Repouso OK) | 0 mg Grão Hum. |
-|   [ Enviar Colheita GN 1/1 Batata e Ervilha à Cozinha ] [ Podar Confrei Mulch ]   |
+| 3. ALOJAMENTO MÓVEL ESCALÁVEL (PLANTA 5 ALFA) & CICLO ZERO-GRÃO BSFL:               |
+|  • Hardware: Alfa MobileChickenTractorAndEggMobileV50 (0 Concreto | Tela 12,7 mm)   |
+|  • Estágio 1 Quintal Unifamiliar (3-6 Poedeiras): Desloc. 24h (1 Pessoa) | 490 cB   |
+|  • Estágio 2/3 Corredor & Silvipastoril Piquete #4 (24 Aves | Cerca Solar 180 m2):  |
+|    Dia 3 de 3 (Segue Batata Z2 +3d | 35d Repouso OK) | Chuva 20L | 0 mg Grão Hum.   |
+|   [ Enviar GN 1/1 à Cozinha ] [ Mover Trator / Galinheiro ] [ Podar Confrei Mulch ] |
 +-----------------------------------------------------------------------------------+
 ```
 

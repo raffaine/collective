@@ -566,3 +566,62 @@ Para capturar o calor residual dos servidores da Onda A (**`Cenário Zero`**) e 
   </bpmn:process>
 </bpmn:definitions>
 ```
+
+---
+
+### 2.9 Planta-como-Fluxo: Trator de Galinhas Móvel Modular & Galinheiro Móvel Silvipastoril (`AlphaMobileChickenTractorBlueprintProcess`)
+
+Para fornecer um alojamento móvel de aves compatível desde o dia 1 com restrições de quintal residencial unifamiliar (`Estágio 1`, 3–6 poedeiras sem galos, sem fundação de concreto, deslocamento diário por 1 pessoa) e escalável sem descartar peças para corredores de quintais unificados (`Estágio 2`, 12–24 aves) e pastoreio silvipastoril em agrofloresta na `Zona 3`/`Zona 4` (`Estágio 3`, 30–60 aves rebocadas pelo triciclo elétrico do `Cenário Beta`), **`col-execd`** (`L4`) coordena quatro ramos paralelos multimodais e pulsos fail-closed `< 60 s` sob raiz **`0x02` (`QUALITY_HARDWARE_ROOT`)** para a portinhola solar antiesmagamento, enquanto **`col-telemetryd`** (`L1`) executa a inspeção testemunhal de corrente antiesmagamento, abertura de malha $\le 12.700\,\mu\mathrm{m}$, estanqueidade do bebedouro de `20,0 L` e teto acústico $\le 520\,\mathrm{cB}$ (`52,0 dBA`):
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/2010/0524/MODEL"
+                  xmlns:col="https://w3id.org/collective/v1/bpmn#"
+                  id="Definitions_AlphaMobileChickenTractor_v33"
+                  targetNamespace="https://w3id.org/collective/v1/alpha/bpmn">
+
+  <bpmn:process id="AlphaMobileChickenTractorBlueprintProcess" name="Planta 5: Trator de Galinhas Móvel Modular &amp; Galinheiro Móvel Silvipastoril" isExecutable="true" col:zeroFloatVerified="true">
+    <bpmn:extensionElements>
+      <col:invariants floatAllowed="false" maxPredatorMeshApertureUm="12700" minGravityWatererCapacityMl="20000" maxDawnFlockAcousticCeilingCb="520" nonStructuralMovableImplementVerified="true" bsflSelfHarvestTroughIntegrated="true" towBarCouplerForScenarioBetaTrikeIncluded="true" popDoorAntiPinchManualOverrideVerified="true" hardwareRootRelayQualityHex="0x02" maxActuatorPulseMs="60000" />
+    </bpmn:extensionElements>
+
+    <bpmn:startEvent id="Start_MobileChickenTractorBuild" name="Receber ArtifactFabricationIntent MobileChickenTractorAndEggMobileBlueprintV50" />
+
+    <bpmn:parallelGateway id="Gateway_ForkCoopBranches" name="Dividir 4 Ramos Multimodais Paralelos" />
+    <bpmn:sequenceFlow id="Flow_CT01" sourceRef="Start_MobileChickenTractorBuild" targetRef="Gateway_ForkCoopBranches" />
+
+    <bpmn:serviceTask id="Task_Coop_MillPreCutKigumiRoostAndNests" name="Ramo 1 (cell-cnc-gantry-01): Atalho de Serra Bruta em Eucalipto Pré-Cortado do Cenário Eta para Pórtico Kigumi, Poleiros &amp; Ninhos de Rolagem Externa (21000000 mg)"
+                      col:daemon="col-execd" />
+    <bpmn:sequenceFlow id="Flow_CT02_Wood" sourceRef="Gateway_ForkCoopBranches" targetRef="Task_Coop_MillPreCutKigumiRoostAndNests" />
+
+    <bpmn:serviceTask id="Task_Coop_FabricateLeverWheelsTowBarAndMesh" name="Ramo 2 (cell-lathe-mill-02): Fabricar Alavancas de Roda, Engate Modular Cenário Beta &amp; Tela Soldada Galvanizada &lt;=12700 um com Saia Antiescavação do Cenário Teta (14500000 mg)"
+                      col:daemon="col-execd" />
+    <bpmn:sequenceFlow id="Flow_CT02_Metal" sourceRef="Gateway_ForkCoopBranches" targetRef="Task_Coop_FabricateLeverWheelsTowBarAndMesh" />
+
+    <bpmn:serviceTask id="Task_Coop_BuildWatererBsflAndSolarPopDoor" name="Ramo 3 (cell-retrofit-bench-01): Imprimir Bebedouro de Chuva 20000 mL com Bicos Nipple &amp; Cocho BSFL do Cenário Mi + Montar Portinhola Solar RISC-V Antiesmagamento (0x02, Pulsos &lt;60s, Trava Manual Gravidade) (6100000 mg)"
+                      col:daemon="col-execd" />
+    <bpmn:sequenceFlow id="Flow_CT02_Mechatronics" sourceRef="Gateway_ForkCoopBranches" targetRef="Task_Coop_BuildWatererBsflAndSolarPopDoor" />
+
+    <bpmn:serviceTask id="Task_Coop_SewWaxedHempShadeCanopy" name="Ramo 4 (cell-textile-walkfoot-01): Costurar Cobertura Impermeável Ventilada de Lona de Cânhamo Encerado do Cenário Ni (2400000 mg)"
+                      col:daemon="col-execd" />
+    <bpmn:sequenceFlow id="Flow_CT02_Textile" sourceRef="Gateway_ForkCoopBranches" targetRef="Task_Coop_SewWaxedHempShadeCanopy" />
+
+    <bpmn:parallelGateway id="Gateway_JoinCoopBranches" name="Unir Núcleo Kigumi, Rodas/Engate/Tela 12,7mm, Bebedouro/BSFL/Portinhola &amp; Cobertura" />
+    <bpmn:sequenceFlow id="Flow_CT03_1" sourceRef="Task_Coop_MillPreCutKigumiRoostAndNests" targetRef="Gateway_JoinCoopBranches" />
+    <bpmn:sequenceFlow id="Flow_CT03_2" sourceRef="Task_Coop_FabricateLeverWheelsTowBarAndMesh" targetRef="Gateway_JoinCoopBranches" />
+    <bpmn:sequenceFlow id="Flow_CT03_3" sourceRef="Task_Coop_BuildWatererBsflAndSolarPopDoor" targetRef="Gateway_JoinCoopBranches" />
+    <bpmn:sequenceFlow id="Flow_CT03_4" sourceRef="Task_Coop_SewWaxedHempShadeCanopy" targetRef="Gateway_JoinCoopBranches" />
+
+    <bpmn:serviceTask id="Task_Coop_TelemetrySafetyAndMeshWitness" name="Testemunho L1: Verificar Limite de Corrente Antiesmagamento, Trava Manual por Gravidade, Malha &lt;=12700 um, Estanqueidade 20000 mL &amp; Teto Acústico &lt;=520 cB"
+                      col:daemon="col-telemetryd" />
+    <bpmn:sequenceFlow id="Flow_CT04_Witness" sourceRef="Gateway_JoinCoopBranches" targetRef="Task_Coop_TelemetrySafetyAndMeshWitness" />
+
+    <bpmn:serviceTask id="Task_Coop_FlatPackAndBindGammaHomestead" name="Embalar FINISHED_DURABLE_ARTIFACT (44000000 mg, 148000 cm3, CARGO_BIKE_LONG_FLATPACK_60KG) &amp; Vincular a O Sítio Vivo / Homestead do Cenário Gama"
+                      col:daemon="col-execd" />
+    <bpmn:sequenceFlow id="Flow_CT04_Bind" sourceRef="Task_Coop_TelemetrySafetyAndMeshWitness" targetRef="Task_Coop_FlatPackAndBindGammaHomestead" />
+
+    <bpmn:endEvent id="End_MobileChickenTractorReady" name="Trator de Galinhas Móvel &amp; Galinheiro Silvipastoril Pronto no Livro-Contábil (Estágio 1 -&gt; Estágio 2 -&gt; Estágio 3)" />
+    <bpmn:sequenceFlow id="Flow_CT05" sourceRef="Task_Coop_FlatPackAndBindGammaHomestead" targetRef="End_MobileChickenTractorReady" />
+  </bpmn:process>
+</bpmn:definitions>
+```
