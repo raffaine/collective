@@ -6,7 +6,7 @@
 
 ---
 
-## 1. Constelação de 6 Lentes Operacionais Soberanas e Modalidades Sem Tela
+## 1. Constelação de 7 Lentes Operacionais Soberanas e Modalidades Sem Tela
 
 | ID da Lente | Nome da Lente Operacional | Domínio de Nó Alvo e Persona | Garantia Constitucional de UI/UX e Atenuação de Variedade |
 | :--- | :--- | :--- | :--- |
@@ -16,6 +16,7 @@
 | **`LENS-PI-04`** | **Quadro Universal de Enxames Efêmeros Autodissolúveis Entre Cenários** | Domínio B (`PiEphemeralSwarmAndStage2RetrofitForgeNode`) — Enxames Criativos, Culturais, de Campo e de Construção | Coreografa qualquer empreendimento temporário entre cenários — desde uma **Peça de Teatro e Ópera Itinerante de Solstício em 9 Cenários** (`UniversalCrossScenarioEphemeralSwarmMontageV50`: `Lambda` + `Nu` + `Xi` + `Alpha` + `Theta` + `Iota` + `Gamma` + `Zeta` + `Beta`) até o levantamento de uma clínica (`EphemeralMultiGuildWorkBeeSwarmAutoDissolveMontageV50`) — dissolvendo visivelmente o comitê quando `WorkBeeSwarmDeliveryReceipt` é assinado (`autoDissolveOnCompletion == true`). |
 | **`LENS-PI-05`** | **Forja de Kits Híbridos de Retrofit Direito-ao-Reparo de Estágio II e Franquias de Código Aberto** | Domínio B (`PiEphemeralSwarmAndStage2RetrofitForgeNode`) — Engenheiros Eletrônicos e Mecânicos | Projeta e empacota kits open-hardware RISC-V de sensores/atuadores (`Stage2RetrofitKitAndFranchiseLotV50`: `storageVolumeCm3`, `transportMassMg`, `franchiseRoyaltyAndRentBp == 0`). |
 | **`LENS-PI-06`** | **Quiosque da Via 4 para Delegados Cooperativos Visitantes e Franquias Abertas (`R0_GUEST`)** | Domínio A e B — Visitantes de Cooperativas de Trabalho e Artesãos | Terminal e-ink sem login emitindo `AnonymousGuildAgoraAndRetrofitDiscoveryPassV50` para exportar constituições de guilda com zero aluguel e esquemáticos de PCBs de Estágio II desde o tick zero. |
+| **`LENS-PI-07`** | **`Sarau` (*Guilda Planetária $R_6$ de Música & Lente de Produção do Artista*, Alimentando o `Jukebox` do `Cenário Lambda`)** | Domínio A e B (`pi:sarau`, `lambda:craft`, `zero:daw`) — Músicos, Compositores, Engenheiros de Som e Luthiers | Exibe ressonância social cega ($k \ge 5$) e convites culturais `MeshGrowthBeacon`, reserva estúdios opt-in e instrumentos do `Cenário Lambda`, hospeda repositórios abertos de pistas multicanal (`SarauStemCollaborationRepoV50`), publica direto no **`Jukebox`** (`0 bp` aluguel) e renderiza a **Leitura Determinística do Firewall L7 Anti-Corrupção Metabólica em 5 Barreiras** (`SarauL7CulturalFirewallIntent`, `l7DrmAndTelemetryStrippedVerified == true`). |
 
 ---
 
@@ -99,5 +100,30 @@ Todos os payloads de fio permanecem estritamente em unidades SI inteiras de 64 b
 | SANTUÁRIO DA VIA 4 PARA DELEGADOS COOPERATIVOS E ARTESÃOS (R0_GUEST—Zero ID):|
 |  • Token: AnonymousGuildAgoraAndRetrofitDiscoveryPassV50                     |
 |  [ Exportar Constituição de Guilda e Gerber/Firmware Estágio II p/ USB/NVMe ]|
++------------------------------------------------------------------------------+
+```
+
+### 3.5 `LENS-PI-07`: `Sarau` (*Guilda Planetária $R_6$ de Música & Lente de Produção do Artista* + Leitura Determinística do Firewall L7 em 5 Barreiras)
+```text
++------------------------------------------------------------------------------+
+| [LENS-PI-07] SARAU — GUILDA PLANETÁRIA R6 DE MÚSICA & LENTE DO ARTISTA       |
++------------------------------------------------------------------------------+
+| INTERESSE CEGO DA SOCIEDADE (Ressonância k>=5 & Faróis Culturais | 0 Ego):   |
+|  • Enxame Teatral de Solstício Vale B: Busca Trilha de Rabeca + Violoncelo   |
+|  • Berçário Comunitário Cenário Delta: 7.900 bp p/ Acalantos ao Violão       |
+|  • Roda de Metais Iniciante Capa     : Pedido de Pistas Abertas (Choro Lento)|
++------------------------------------------------------------------------------+
+| MEIOS PARA PRODUZIR, ARMAZENAR E COLABORAR (SarauStemCollaborationRepoV50):  |
+|  • Estúdio        : Estúdio Lambda A (NFC Opt-In | Concessão 4.200 cB)       |
+|  • CID Pistas     : bafybeisaraumultitrackstemschoro001ccbysa (FLAC 24-bit)  |
+|  • Forks Ativos   : Salvador (7 Cordas) <-> Curitiba (Cello) <-> Lisboa (Perc)|
+|  • Distribuição   : [ Publicar Master Sem Perdas no Jukebox R1..R6 (0 bp) ]  |
++------------------------------------------------------------------------------+
+| CÂMARA DE DESCOMPRESSÃO L7 ANTI-CORRUPÇÃO METABÓLICA (Leitura Determinística)|
+|  [1] VLAN 40 / Rô          : 0 DRM | 0 SDKs Spotify/YouTube | Tag D_t Ativa  |
+|  [2] Escudo Jurídico Éps.  : ECAD/Copyright em Quarentena (0 Impacto no Nó)  |
+|  [3] Isolamento Metabólico : 0 Fiat L7 -> BCC/R_i | Direto ao Cofre R0 Tau   |
+|  [4] Diodo Anti-Vaidade    : 0 Plays Externos / Paradas Virais Importadas    |
+|  [5] Teto de Estúdio Local : Uso Comercial L7 = 1.500 bp (<= 2.000 bp / 20%) |
 +------------------------------------------------------------------------------+
 ```

@@ -71,6 +71,43 @@ flowchart TD
     CharterSwarm --> BarnRaiseSwarm --> SignReceiptAndDissolve
 ```
 
+### 3.3 Montage 3: `SarauToJukeboxPlanetaryMusicMontageV50` & `SarauL7CulturalFirewallIntent` (`Sarau` $R_6$ Planetary Music Guild $\to$ `Lambda` Studios & `Jukebox` Listener App + 5-Barrier Anti-Metabolic-Corruption Layer 7 Airlock)
+
+```mermaid
+flowchart TD
+    Resonance["Scenario Lambda Jukebox & Communal Muse Map\nBlinded k >= 5 CommunalAestheticResonanceIntent + MeshGrowthBeacon Cultural Gaps\n(0 Personal Taste Graphs | 0 Vanity Charts)"]
+    SarauStudio["Scenario Pi R6 Sarau Artist & Production Lens (LENS-PI-07)\nBooks Lambda Opt-In Studio (<= 4,200 cB) & Alpha/Eta Instruments\nCollaborates on Lossless Multitrack Stems (SarauStemCollaborationRepoV50, CC-BY-SA)"]
+    JukeboxFeed["Scenario Lambda Jukebox Listener App (LENS-LAMBDA-07)\nLossless FLAC/Opus via Scenario Zero LAN Cache & Scenario Beta DTN Sneakernet\n(< 1 ms Offline Playback | 0 BCC Free Internal Culture)"]
+    L7Airlock["5-Barrier Anti-Metabolic-Corruption L7 Cultural Airlock (SarauL7CulturalFirewallIntent)\n1. VLAN 40 + Rho Strips DRM/SDKs | 2. Epsilon Carapace Isolates PRO/Copyright Liability\n3. 0 Fiat->BCC/R_i (Direct to Tau R0 Vault) | 4. Drops L7 Vanity Metrics | 5. <= 20% Studio Cap"]
+
+    Resonance --> SarauStudio --> JukeboxFeed
+    SarauStudio <--> L7Airlock
+```
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/2010/0524/MODEL"
+                  xmlns:col="https://w3id.org/collective/v1/bpmn#"
+                  id="Definitions_SarauToJukeboxAndL7Firewall_v33"
+                  targetNamespace="https://w3id.org/collective/v1/pi/bpmn">
+  <bpmn:process id="SarauToJukeboxAndL7FirewallProcess" name="Montage 3: Sarau R6 Planetary Music Guild to Jukebox &amp; 5-Barrier Anti-Metabolic L7 Cultural Firewall" isExecutable="true" col:zeroFloatVerified="true">
+    <bpmn:extensionElements>
+      <col:invariants floatAllowed="false" r5R6ZeroTerritorialCoercionVerified="true" franchiseRoyaltyAndRentBp="0" l7DrmAndTelemetryStrippedVerified="true" nodeCommonsLegalLiabilityShielded="true" l7CopyrightIndemnityCarapaceIsolated="true" didPeerStrippedBeforeL7Socket="true" l7RevenueToInternalReputationBlocked="true" generalLensFiatFieldsCount="0" l7VanityMetricsIngressBlocked="true" artistLeaderboardAndStarMetricsBanned="true" maxL7CommercialStudioCapacityCapBp="2000" />
+    </bpmn:extensionElements>
+    <bpmn:startEvent id="Start_SarauSignal" name="Receive Blinded k&gt;=5 CommunalAestheticResonanceIntent or Cultural MeshGrowthBeacon in Sarau" />
+    <bpmn:serviceTask id="Task_Sarau_ProduceAndCollaborateStems" name="Sarau Artist Lens: Book Lambda Opt-In Studio (&lt;=4200 cB) &amp; Pin Lossless Stems in Zero/Iota (SarauStemCollaborationRepoV50)" col:daemon="col-execd" />
+    <bpmn:serviceTask id="Task_Jukebox_PinAndDistributeCommons" name="Distribute Lossless FLAC/Opus Master to Scenario Lambda Jukebox via Zero LAN Cache &amp; Beta DTN (0 bp Rent)" col:daemon="col-execd" />
+    <bpmn:serviceTask id="Task_RhoEpsilon_Enforce5BarrierL7Airlock" name="Optional L7 Sourcing/Export Airlock: Strip DRM/Vanity Metrics (Rho), Quarantine PRO/Copyright (Epsilon), Enforce &lt;=20% Studio Cap &amp; Route Payouts to Tau R0 Vault (0 BCC/R_i Leakage)" col:daemon="col-execd" />
+    <bpmn:endEvent id="End_SarauJukeboxSettled" name="Planetary Music Commons Updated in Jukebox with Zero Layer 7 Metabolic Contagion" />
+
+    <bpmn:sequenceFlow id="sj1" sourceRef="Start_SarauSignal" targetRef="Task_Sarau_ProduceAndCollaborateStems" />
+    <bpmn:sequenceFlow id="sj2" sourceRef="Task_Sarau_ProduceAndCollaborateStems" targetRef="Task_Jukebox_PinAndDistributeCommons" />
+    <bpmn:sequenceFlow id="sj3" sourceRef="Task_Jukebox_PinAndDistributeCommons" targetRef="Task_RhoEpsilon_Enforce5BarrierL7Airlock" />
+    <bpmn:sequenceFlow id="sj4" sourceRef="Task_RhoEpsilon_Enforce5BarrierL7Airlock" targetRef="End_SarauJukeboxSettled" />
+  </bpmn:process>
+</bpmn:definitions>
+```
+
 ---
 
 ## 4. Autopoietic Node Lifecycle BPMN Workflow (`NodeGenesisIntent` $\to$ `NodeEvolutionIntent` $\to$ `NodeDecommissionIntent`)

@@ -6,7 +6,7 @@
 
 ---
 
-## 1. Constellation of 6 Sovereign Operational Lenses & Screenless Modalities
+## 1. Constellation of 7 Sovereign Operational Lenses & Screenless Modalities
 
 | Lens ID | Operational Lens Name | Target Node Domain & Persona | Key Constitutional UI/UX & Variety-Attenuation Guarantee |
 | :--- | :--- | :--- | :--- |
@@ -16,6 +16,7 @@
 | **`LENS-LAMBDA-04`** | **Luthiery Tap-Tone FFT, Tonewood ($\le 800\,\mathrm{bp}$) & Non-Toxic Pigment Workbench** | Domain B (`LambdaLuthieryFineArtsAndInstrumentLibraryNode`) — Luthiers & Visual Artists | Tracks `Scenario Eta` solar-kilned tonewood moisture ($\le 800\,\mathrm{bp}$), Chladni tap-tone frequencies (`mHz`), `100% CITES-free` provenance, and `0 mg` `Cd`/`Pb` pigment batches (`BioregionalTonewoodToLuthieryAndInstrumentLibraryMontageV50`, `storageVolumeCm3`, `transportMassMg`). |
 | **`LENS-LAMBDA-05`** | **Zero-Algorithmic Chronological Cultural Broadside, Communal Muse Resonance Map, Convivial Sports Pitch Board & Shared Instrument/Athletic Library** | Domain A & B — All Community Members, Artists, Athletes & Youth Learners | Calm chronological poster board of concerts, plays, pickup *Futebol-Arte* matches, *rodas de capoeira*, and seasonal feasts paired with **The Communal Muse & Pickup Match Weather Map** (`CommunalAestheticResonanceIntent`, `ConvivialSportsAndSomaticPlayIntent`: $k \ge 5$ blinded mood/match resonance vectors, `artistLeaderboardAndStarMetricsBanned == true`, `sportsBettingAndGladiatorMonetizationBanned == true`, `openParticipationWithoutSafetyGateVerified == true`, `preventiveBiomechanicalAndCardioResilienceVerified == true`), one-tap neighborhood instrument and stitched-leather football/kettlebell borrowing, and `UnmediatedSalonToOptInDawAndAlexandriaPressMontageV50` songbook distribution. |
 | **`LENS-LAMBDA-06`** | **Pathway 4 Open Jam Session & Parlor Instrument Loan Sanctuary Kiosk (`R0_GUEST`)** | Domain A & B — Walk-In Visitors & Travelers | Zero-login e-ink placard issuing `AnonymousUnmediatedSalonAndInstrumentPassV50` so any guest can join an unmediated acoustic jam or play a parlor guitar from tick zero. |
+| **`LENS-LAMBDA-07`** | **`Jukebox` (*The Convivial Post-Spotify Music Commons App*, Fed by `Scenario Pi` `Sarau`)** | Domain A (`lambda:jukebox`) — Everyday Listeners, Homes, Cafés & Shared Listening Rooms | Frictionless lossless (`FLAC`/`Opus`) discovery, human-curated neighborhood/bioregional playlists, synchronized lyrics & `Scenario Eta` tonewood provenance, `< 1 ms` offline `Scenario Zero` LAN / `Scenario Beta` `DTN` playback, and blinded $k \ge 5$ mood resonance feedback to **`Sarau`** (`JukeboxListeningAndCatalogIntent`: `internalCommonsRoyaltyBp == 0`, `audienceR0TasteGraphZeroRetentionVerified == true`, `artistLeaderboardAndStarMetricsBanned == true`, `l7DrmAndTelemetryStrippedVerified == true`). |
 
 ---
 
@@ -109,5 +110,26 @@ All wire payloads remain strictly 64-bit integer SI / basis-point (`bp`) units (
 | PATHWAY 4 OPEN JAM & PARLOR INSTRUMENT SANCTUARY (R0_GUEST — Zero ID):       |
 |  • Token: AnonymousUnmediatedSalonAndInstrumentPassV50                       |
 |  [ Print / Tap Anonymous Parlor Jam Pass ]   [ View Rag-Paper Songbook ]     |
++------------------------------------------------------------------------------+
+```
+
+### 3.5 `LENS-LAMBDA-07`: `Jukebox` (*The Convivial Post-Spotify Music Commons App*, Fed by `Scenario Pi` **`Sarau`**)
+```text
++------------------------------------------------------------------------------+
+| [LENS-LAMBDA-07] JUKEBOX — POST-SPOTIFY MUSIC COMMONS (Fed by Pi: SARAU R6)  |
++------------------------------------------------------------------------------+
+| NOW PLAYING (LOCAL VLAN 30 LAN CACHE < 1 ms | 24-bit/48kHz FLAC 2,304 kbps): |
+|  ♫ "Choro da Serra Atlântica" — Ensemble Mata Atlântica (Salvador <-> Valley)|
+|  • Provenance : Sarau R6 Commons | 7-String Guitar (Eta Marupa 740 bp)       |
+|  • Open Stems : bafybeisarau... (CC-BY-SA-4.0 — Open in Sarau Artist Lens!)  |
+|  • Privacy    : 0 Cloud Taste Graph | 0 Play Counts | 0 Ads | 0 DRM          |
++------------------------------------------------------------------------------+
+| HUMAN-CURATED BIOREGIONAL PLAYLISTS & LISTENING ROOMS (0 Algorithmic Feeds): |
+|  • "Rainy Evening Cello & Viola Caipira"  (Curated by Zeta Tea Parlor)       |
+|  • "Harvest Work-Bee Samba & Brass"       (Curated by Gamma Hearth Kitchen)  |
+|  • "L7 Archival Library (DRM-Free)"       (Origin: L7_EXTERNAL_DRM_FREE — D_t|
+|     tagged; 0 Spotify/YouTube SDKs; 0 L7 charts/stream metrics imported!)    |
++------------------------------------------------------------------------------+
+| [ Pin to Offline R0 Player ] [ Send Blinded Mood to Sarau (k>=5) ] [ Lyrics ]|
 +------------------------------------------------------------------------------+
 ```

@@ -234,6 +234,52 @@
 }
 ```
 
+### 3.3 Montagem 3: `SarauToJukeboxPlanetaryMusicMontageV50` & `JukeboxListeningAndCatalogIntent` (Guilda Planetária $R_6$ **`Sarau`** do `Cenário Pi` $\to$ Cache Offline `Zero`/`Beta` $\to$ App Ouvinte **`Jukebox`** do `Cenário Lambda` com Firewall L7 em 5 Barreiras)
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "col": "https://w3id.org/collective/v1/",
+    "intentId": "col:intentId",
+    "intentType": "@type",
+    "montageType": "col:montageType",
+    "audioMasterCid": "col:audioMasterCid",
+    "sarauStemRepoCid": "col:sarauStemRepoCid",
+    "originLayer": "col:originLayer",
+    "losslessAudioBitrateKbps": "col:losslessAudioBitrateKbps",
+    "internalCommonsRoyaltyBp": "col:internalCommonsRoyaltyBp",
+    "offlineDtnCachePinnedVerified": "col:offlineDtnCachePinnedVerified",
+    "audienceR0TasteGraphZeroRetentionVerified": "col:audienceR0TasteGraphZeroRetentionVerified",
+    "artistLeaderboardAndStarMetricsBanned": "col:artistLeaderboardAndStarMetricsBanned",
+    "l7DrmAndTelemetryStrippedVerified": "col:l7DrmAndTelemetryStrippedVerified",
+    "l7VanityMetricsIngressBlocked": "col:l7VanityMetricsIngressBlocked",
+    "l7RevenueToInternalReputationBlocked": "col:l7RevenueToInternalReputationBlocked",
+    "nodeCommonsLegalLiabilityShielded": "col:nodeCommonsLegalLiabilityShielded",
+    "l7CommercialStudioCapacityCapBp": "col:l7CommercialStudioCapacityCapBp",
+    "storageVolumeCm3": "col:storageVolumeCm3",
+    "transportMassMg": "col:transportMassMg"
+  },
+  "intentId": "urn:uuid:1a301016-7b01-4d30-9f11-000100020006",
+  "intentType": "col:JukeboxListeningAndCatalogIntent",
+  "montageType": "SarauToJukeboxPlanetaryMusicMontageV50",
+  "audioMasterCid": "bafybeisarauflac24bit48khzatlanicchorosuite001",
+  "sarauStemRepoCid": "bafybeisaraumultitrackstemschoro001ccbysa",
+  "originLayer": "SOVEREIGN_SARAU_COMMONS",
+  "losslessAudioBitrateKbps": 2304,
+  "internalCommonsRoyaltyBp": 0,
+  "offlineDtnCachePinnedVerified": true,
+  "audienceR0TasteGraphZeroRetentionVerified": true,
+  "artistLeaderboardAndStarMetricsBanned": true,
+  "l7DrmAndTelemetryStrippedVerified": true,
+  "l7VanityMetricsIngressBlocked": true,
+  "l7RevenueToInternalReputationBlocked": true,
+  "nodeCommonsLegalLiabilityShielded": true,
+  "l7CommercialStudioCapacityCapBp": 1500,
+  "storageVolumeCm3": 180,
+  "transportMassMg": 95000
+}
+```
+
 ---
 
 ## 4. Intenções Autopoéticas do Ciclo de Vida do Nó e da Ontologia (`v3.3`)

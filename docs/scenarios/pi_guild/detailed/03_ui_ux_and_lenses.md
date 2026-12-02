@@ -6,7 +6,7 @@
 
 ---
 
-## 1. Constellation of 6 Sovereign Operational Lenses & Screenless Modalities
+## 1. Constellation of 7 Sovereign Operational Lenses & Screenless Modalities
 
 | Lens ID | Operational Lens Name | Target Node Domain & Persona | Key Constitutional UI/UX & Variety-Attenuation Guarantee |
 | :--- | :--- | :--- | :--- |
@@ -16,6 +16,7 @@
 | **`LENS-PI-04`** | **Universal Cross-Scenario Auto-Dissolving Ephemeral Swarm Board** | Domain B (`PiEphemeralSwarmAndStage2RetrofitForgeNode`) — Multi-Scenario Creative, Cultural, Field & Construction Swarms | Choreographs any temporary cross-scenario endeavor—from a **9-Scenario Traveling Theater Play & Solstice Opera** (`UniversalCrossScenarioEphemeralSwarmMontageV50`: `Lambda` + `Nu` + `Xi` + `Alpha` + `Theta` + `Iota` + `Gamma` + `Zeta` + `Beta`) to a clinic barn-raising (`EphemeralMultiGuildWorkBeeSwarmAutoDissolveMontageV50`)—and visibly dissolves the swarm committee when `WorkBeeSwarmDeliveryReceipt` is signed (`autoDissolveOnCompletion == true`). |
 | **`LENS-PI-05`** | **Stage II Right-to-Repair Hybrid Retrofit Kit & Open-Source Franchise Forge** | Domain B (`PiEphemeralSwarmAndStage2RetrofitForgeNode`) — Electronics & Mechanical Engineers | Designs and packages open-hardware RISC-V sensor/actuator retrofit kits (`Stage2RetrofitKitAndFranchiseLotV50`: `storageVolumeCm3`, `transportMassMg`, `franchiseRoyaltyAndRentBp == 0`). |
 | **`LENS-PI-06`** | **Pathway 4 Visiting Co-op Delegate & Open-Source Franchise Kiosk (`R0_GUEST`)** | Domain A & B — External Worker-Co-op Visitors & Artisans | Zero-login e-ink terminal issuing `AnonymousGuildAgoraAndRetrofitDiscoveryPassV50` to export zero-rent guild constitutions and Stage II Right-to-Repair PCB schematics from tick zero. |
+| **`LENS-PI-07`** | **`Sarau` (*Planetary $R_6$ Music Guild & Artist Production Lens*, Feeding `Scenario Lambda` `Jukebox`)** | Domain A & B (`pi:sarau`, `lambda:craft`, `zero:daw`) — Musicians, Composers, Sound Engineers & Luthiers | Surfaces blinded $k \ge 5$ societal resonance & cultural `MeshGrowthBeacon` invitations, books `Scenario Lambda` opt-in studios & instruments, hosts Git-like lossless multitrack stem collaboration repos (`SarauStemCollaborationRepoV50`), publishes straight to **`Jukebox`** (`0 bp` rent), and renders the **5-Barrier Anti-Metabolic-Corruption L7 Firewall Read-Back** (`SarauL7CulturalFirewallIntent`, `l7DrmAndTelemetryStrippedVerified == true`). |
 
 ---
 
@@ -99,5 +100,30 @@ All wire payloads remain strictly 64-bit integer SI / basis-point (`bp`) units (
 | PATHWAY 4 VISITING CO-OP DELEGATE & ARTISAN SANCTUARY (R0_GUEST — Zero ID):  |
 |  • Token: AnonymousGuildAgoraAndRetrofitDiscoveryPassV50                     |
 |  [ Export Turnkey Guild Constitution & Stage II Gerber/Firmware to USB/NVMe ]|
++------------------------------------------------------------------------------+
+```
+
+### 3.5 `LENS-PI-07`: `Sarau` (*Planetary $R_6$ Music Guild & Artist Production Lens* + 5-Barrier L7 Firewall Read-Back)
+```text
++------------------------------------------------------------------------------+
+| [LENS-PI-07] SARAU — PLANETARY R6 MUSIC GUILD & ARTIST PRODUCTION LENS       |
++------------------------------------------------------------------------------+
+| SOCIETY'S BLINDED INTEREST (k>=5 Resonance & Cultural Beacons | 0 Ego Charts)|
+|  • Valley B Solstice Theater Swarm : Seeking Rabeca + Cello Acoustic Score   |
+|  • Scenario Delta Nursery Commons  : 7,900 bp Resonance for Guitar Lullabies |
+|  • Kappa Beginner Brass Circle     : Open Stem Request (Slow Samba-Choro)    |
++------------------------------------------------------------------------------+
+| MEANS TO PRODUCE, STORE & COLLABORATE (SarauStemCollaborationRepoV50):       |
+|  • Studio Booking : Lambda Studio A (Opt-In NFC Ready | 4,200 cB Quiet Lease)|
+|  • Stem Repo CID  : bafybeisaraumultitrackstemschoro001ccbysa (24-bit FLAC)  |
+|  • Active Forks   : Salvador (7-String) <-> Curitiba (Cello) <-> Lisbon (Perc)|
+|  • Distribution   : [ Publish Lossless Master to Jukebox R1..R6 (0 bp Rent) ]|
++------------------------------------------------------------------------------+
+| 5-BARRIER LAYER 7 ANTI-METABOLIC-CORRUPTION AIRLOCK (Deterministic Read-Back)|
+|  [1] VLAN 40 / Rho Strip   : 0 DRM | 0 Spotify/YouTube SDKs | D_t Tagged     |
+|  [2] Epsilon Legal Shield  : PRO/ECAD/Copyright Quarantined (0 Node Impact)  |
+|  [3] Metabolic Airgap      : 0 L7 Fiat -> BCC/R_i | Direct to Tau R0 Vault   |
+|  [4] Anti-Vanity Diode     : 0 External Stream Counts / Viral Charts Imported|
+|  [5] Local Commons Cap     : L7 Commercial Studio Use = 1,500 bp (<= 2,000)  |
 +------------------------------------------------------------------------------+
 ```

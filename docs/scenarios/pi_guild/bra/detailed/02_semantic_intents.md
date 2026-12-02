@@ -222,6 +222,58 @@
 }
 ```
 
+### 3.4 Montagem 4: `SarauToJukeboxPlanetaryMusicMontageV50` & `SarauL7CulturalFirewallIntent` (Guilda Planetária $R_6$ **`Sarau`** & Lente do Artista $\to$ Estúdios `Lambda` & App Ouvinte **`Jukebox`** + Firewall L7 Anti-Corrupção Metabólica em 5 Barreiras)
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "col": "https://w3id.org/collective/v1/",
+    "intentId": "col:intentId",
+    "intentType": "@type",
+    "montageType": "col:montageType",
+    "sarauStemRepoCid": "col:sarauStemRepoCid",
+    "jukeboxTargetCatalogCid": "col:jukeboxTargetCatalogCid",
+    "r5R6ZeroTerritorialCoercionVerified": "col:r5R6ZeroTerritorialCoercionVerified",
+    "franchiseRoyaltyAndRentBp": "col:franchiseRoyaltyAndRentBp",
+    "l7DrmAndTelemetryStrippedVerified": "col:l7DrmAndTelemetryStrippedVerified",
+    "nodeCommonsLegalLiabilityShielded": "col:nodeCommonsLegalLiabilityShielded",
+    "l7CopyrightIndemnityCarapaceIsolated": "col:l7CopyrightIndemnityCarapaceIsolated",
+    "didPeerStrippedBeforeL7Socket": "col:didPeerStrippedBeforeL7Socket",
+    "l7RevenueToInternalReputationBlocked": "col:l7RevenueToInternalReputationBlocked",
+    "generalLensFiatFieldsCount": "col:generalLensFiatFieldsCount",
+    "r0PersonalFiatCustodyByCollectiveForbidden": "col:r0PersonalFiatCustodyByCollectiveForbidden",
+    "collectiveFiduciaryLiabilityZero": "col:collectiveFiduciaryLiabilityZero",
+    "statutoryMinimumWageAndUnionFloorCompliant": "col:statutoryMinimumWageAndUnionFloorCompliant",
+    "l7VanityMetricsIngressBlocked": "col:l7VanityMetricsIngressBlocked",
+    "artistLeaderboardAndStarMetricsBanned": "col:artistLeaderboardAndStarMetricsBanned",
+    "l7CommercialStudioCapacityCapBp": "col:l7CommercialStudioCapacityCapBp",
+    "storageVolumeCm3": "col:storageVolumeCm3",
+    "transportMassMg": "col:transportMassMg"
+  },
+  "intentId": "urn:uuid:2b401018-8c01-4e40-8a11-000100020008",
+  "intentType": "col:SarauL7CulturalFirewallIntent",
+  "montageType": "SarauToJukeboxPlanetaryMusicMontageV50",
+  "sarauStemRepoCid": "bafybeisaraumultitrackstemschoro001ccbysa",
+  "jukeboxTargetCatalogCid": "bafybeisarauflac24bit48khzatlanicchorosuite001",
+  "r5R6ZeroTerritorialCoercionVerified": true,
+  "franchiseRoyaltyAndRentBp": 0,
+  "l7DrmAndTelemetryStrippedVerified": true,
+  "nodeCommonsLegalLiabilityShielded": true,
+  "l7CopyrightIndemnityCarapaceIsolated": true,
+  "didPeerStrippedBeforeL7Socket": true,
+  "l7RevenueToInternalReputationBlocked": true,
+  "generalLensFiatFieldsCount": 0,
+  "r0PersonalFiatCustodyByCollectiveForbidden": true,
+  "collectiveFiduciaryLiabilityZero": true,
+  "statutoryMinimumWageAndUnionFloorCompliant": true,
+  "l7VanityMetricsIngressBlocked": true,
+  "artistLeaderboardAndStarMetricsBanned": true,
+  "l7CommercialStudioCapacityCapBp": 1500,
+  "storageVolumeCm3": 180,
+  "transportMassMg": 95000
+}
+```
+
 ---
 
 ## 4. Intenções Autopoéticas do Ciclo de Vida do Nó e da Ontologia (`v3.3`)

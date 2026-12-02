@@ -6,7 +6,7 @@
 
 ---
 
-## 1. Constelação de 6 Lentes Operacionais Soberanas e Modalidades Sem Tela
+## 1. Constelação de 7 Lentes Operacionais Soberanas e Modalidades Sem Tela
 
 | ID da Lente | Nome da Lente Operacional | Domínio de Nó Alvo e Persona | Garantia Constitucional de UI/UX e Atenuação de Variedade |
 | :--- | :--- | :--- | :--- |
@@ -16,6 +16,7 @@
 | **`LENS-LAMBDA-04`** | **Bancada FFT de Tap-Tone de Luthieria, Madeira Acústica ($\le 800\,\mathrm{bp}$) e Pigmentos Não-Tóxicos** | Domínio B (`LambdaLuthieryFineArtsAndInstrumentLibraryNode`) — Luthiers e Artistas Visuais | Rastreia umidade de madeiras curadas ao sol do `Cenário Eta` ($\le 800\,\mathrm{bp}$), frequências de *tap-tone* Chladni (`mHz`), proveniência `100% livre de CITES` e lotes de pigmentos com `0 mg` de `Cd`/`Pb` (`BioregionalTonewoodToLuthieryAndInstrumentLibraryMontageV50`, `storageVolumeCm3`, `transportMassMg`). |
 | **`LENS-LAMBDA-05`** | **Folheto Cultural Cronológico Zero-Algoritmo, Mapa da Musa Comunitária, Quadro de Esporte Convivial (*Futebol-Arte*) e Instrumentoteca/Biblioteca Esportiva** | Domínio A e B — Todos os Membros da Comunidade, Artistas, Atletas e Jovens Aprendizes | Lousa cronológica calma de rodas de choro, peças, peladas de *Futebol-Arte*, *rodas de capoeira* e festas da colheita combinada com o **Mapa da Musa Comunitária e de Peladas** (`CommunalAestheticResonanceIntent`, `ConvivialSportsAndSomaticPlayIntent`: vetores cegos $k \ge 5$ de clima/jogo, `artistLeaderboardAndStarMetricsBanned == true`, `sportsBettingAndGladiatorMonetizationBanned == true`, `openParticipationWithoutSafetyGateVerified == true`, `preventiveBiomechanicalAndCardioResilienceVerified == true`), empréstimo de instrumentos, bolas de couro costuradas à mão e *kettlebells* em um toque, e distribuição de cancioneiros `UnmediatedSalonToOptInDawAndAlexandriaPressMontageV50`. |
 | **`LENS-LAMBDA-06`** | **Quiosque de Santuário da Via 4 de Roda Acústica Aberta e Empréstimo no Salão (`R0_GUEST`)** | Domínio A e B — Visitantes e Viajantes | Placa e-ink sem login emitindo `AnonymousUnmediatedSalonAndInstrumentPassV50` para que qualquer visitante participe de uma roda acústica não-mediada ou toque um violão no salão desde o tick zero. |
+| **`LENS-LAMBDA-07`** | **`Jukebox` (*Aplicativo Musical Convivial Pós-Spotify*, Alimentado pelo `Sarau` do `Cenário Pi`)** | Domínio A (`lambda:jukebox`) — Ouvintes, Casas, Cafés e Salas de Escuta Coletiva | Descoberta sem atrito em áudio sem perdas (`FLAC`/`Opus`), playlists humanas de bairro/biorregião, letras sincronizadas com linhagem de madeiras do `Cenário Eta`, reprodução offline $< 1\,\mathrm{ms}$ via cache LAN `Cenário Zero` / `DTN` `Cenário Beta`, e envio de ressonância cega $k \ge 5$ de volta ao **`Sarau`** (`JukeboxListeningAndCatalogIntent`: `internalCommonsRoyaltyBp == 0`, `audienceR0TasteGraphZeroRetentionVerified == true`, `artistLeaderboardAndStarMetricsBanned == true`, `l7DrmAndTelemetryStrippedVerified == true`). |
 
 ---
 
@@ -109,5 +110,26 @@ Todos os payloads de fio permanecem estritamente em unidades SI inteiras de 64 b
 | SANTUÁRIO DA VIA 4 DE RODA ABERTA E EMPRÉSTIMO NO SALÃO (R0_GUEST — Zero ID):|
 |  • Token: AnonymousUnmediatedSalonAndInstrumentPassV50                       |
 |  [ Emitir Passe Anônimo de Roda Acústica ]  [ Ver Cancioneiro Papel Trapo ]  |
++------------------------------------------------------------------------------+
+```
+
+### 3.5 `LENS-LAMBDA-07`: `Jukebox` (*Aplicativo Musical Convivial Pós-Spotify*, Alimentado pelo **`Sarau`** do `Cenário Pi`)
+```text
++------------------------------------------------------------------------------+
+| [LENS-LAMBDA-07] JUKEBOX — COMUM MUSICAL PÓS-SPOTIFY (Via Pi: SARAU R6)      |
++------------------------------------------------------------------------------+
+| TOCANDO AGORA (CACHE LOCAL VLAN 30 < 1 ms | FLAC 24-bit/48kHz 2.304 kbps):   |
+|  ♫ "Choro da Serra Atlântica" — Conjunto Mata Atlântica (Salvador <-> Vale)  |
+|  • Linhagem   : Comum Sarau R6 | Violão 7 Cordas (Marupá Eta 740 bp)         |
+|  • Pistas     : bafybeisarau... (CC-BY-SA-4.0 — Abrir na Lente Sarau!)       |
+|  • Privacidade: 0 Grafo na Nuvem | 0 Contadores de Plays | 0 Anúncios | 0 DRM|
++------------------------------------------------------------------------------+
+| PLAYLISTS HUMANAS BIORREGIONAIS & RODAS DE ESCUTA (0 Feeds Algorítmicos):    |
+|  • "Chuva da Tarde: Violoncelo & Viola Caipira" (Curadoria: Casa de Chá Zeta)|
+|  • "Samba & Metais de Mutirão da Colheita"      (Curadoria: Cozinha Gama)    |
+|  • "Acervo Arquivístico L7 (Livre de DRM)"      (Origem: L7_EXTERNAL — tag   |
+|     D_t; 0 SDKs Spotify/YouTube; 0 paradas ou métricas L7 importadas!)       |
++------------------------------------------------------------------------------+
+| [ Fixar no Player Offline R0 ] [ Enviar Clima Cego ao Sarau (k>=5) ] [ Letra]|
 +------------------------------------------------------------------------------+
 ```

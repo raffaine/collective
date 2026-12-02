@@ -214,6 +214,88 @@ col:AnonymousUnmediatedSalonAndInstrumentPassV50Shape a sh:NodeShape ;
         sh:minCount 1 ; sh:maxCount 1 ;
         sh:description "Token R0_GUEST da Via 4 concedendo acesso a rodas acústicas não-mediadas, concertos e empréstimo de instrumentos no salão com zero registro de identidade."
     ] .
+
+col:JukeboxListeningAndCatalogShape a sh:NodeShape ;
+    sh:targetClass col:JukeboxListeningAndCatalogIntent ;
+    sh:closed true ;
+    sh:property [
+        sh:path col:intentId ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ; sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path col:audioMasterCid ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "CID endereçado por conteúdo do master FLAC/Opus sem perdas (JukeboxAudioMasterAssetV50) publicado pela guilda Sarau do Cenário Pi ou estúdio opt-in local do Cenário Lambda."
+    ] ;
+    sh:property [
+        sh:path col:sarauStemRepoCid ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Vínculo ao repositório aberto de pistas multicanal (stems) e partituras no Sarau do Cenário Pi (ou 'L7_ARCHIVAL_IMPORT_NO_STEMS' para aquisições externas blindadas da Camada 7)."
+    ] ;
+    sh:property [
+        sh:path col:originLayer ;
+        sh:in ( "SOVEREIGN_SARAU_COMMONS" "LOCAL_LAMBDA_STUDIO_OPT_IN" "L7_EXTERNAL_DRM_FREE_IMPORT" ) ;
+        sh:minCount 1 ; sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path col:losslessAudioBitrateKbps ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 320 ;
+        sh:minCount 1 ; sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path col:internalCommonsRoyaltyBp ;
+        sh:datatype xsd:long ;
+        sh:hasValue 0 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Escuta 100% gratuita na Biblioteca de Alexandria interna (0 royalties internos ou paywalls de assinatura)."
+    ] ;
+    sh:property [
+        sh:path col:offlineDtnCachePinnedVerified ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path col:audienceR0TasteGraphZeroRetentionVerified ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path col:artistLeaderboardAndStarMetricsBanned ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path col:l7DrmAndTelemetryStrippedVerified ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Impõe zero blobs de DRM, zero SDKs proprietários de streaming e zero rastreadores dentro da VLAN 30."
+    ] ;
+    sh:property [
+        sh:path col:l7VanityMetricsIngressBlocked ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path col:storageVolumeCm3 ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
+        sh:minCount 1 ; sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path col:transportMassMg ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
+        sh:minCount 1 ; sh:maxCount 1
+    ] .
 ```
 
 ---

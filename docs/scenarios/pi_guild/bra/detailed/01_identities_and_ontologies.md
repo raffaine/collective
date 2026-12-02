@@ -180,6 +180,129 @@ col:AnonymousGuildAgoraAndRetrofitDiscoveryPassV50Shape a sh:NodeShape ;
         sh:minCount 1 ; sh:maxCount 1 ;
         sh:description "Token R0_GUEST da Via 4 permitindo que delegados cooperativos e artesãos visitantes naveguem por Kits de Retrofit de Estágio II e pacotes de Franquia de Código Aberto com zero registro de identidade."
     ] .
+
+col:SarauL7CulturalFirewallShape a sh:NodeShape ;
+    sh:targetClass col:SarauL7CulturalFirewallIntent ;
+    sh:closed true ;
+    sh:property [
+        sh:path col:intentId ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ; sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path col:sarauStemRepoCid ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Repositório endereçado por conteúdo de pistas multicanal (stems) e partituras (SarauStemCollaborationRepoV50) mantido pela Guilda Planetária R6 Sarau."
+    ] ;
+    sh:property [
+        sh:path col:jukeboxTargetCatalogCid ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "CID do catálogo de masters FLAC/Opus sem perdas entregue à lente ouvinte Jukebox do Cenário Lambda."
+    ] ;
+    sh:property [
+        sh:path col:r5R6ZeroTerritorialCoercionVerified ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path col:franchiseRoyaltyAndRentBp ;
+        sh:datatype xsd:long ;
+        sh:hasValue 0 ;
+        sh:minCount 1 ; sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path col:l7DrmAndTelemetryStrippedVerified ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:message "Barreira 1: Zero SDKs proprietários de streaming, blobs DRM ou telemetria de rastreamento podem cruzar da VLAN 40 para a VLAN 30."
+    ] ;
+    sh:property [
+        sh:path col:nodeCommonsLegalLiabilityShielded ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:message "Barreira 2: Todo contrato comercial musical, licenciamento autoral e obrigação ECAD/ASCAP/BMI DEVE permanecer em quarentena na carapaça cooperativa do Cenário Épsilon."
+    ] ;
+    sh:property [
+        sh:path col:l7CopyrightIndemnityCarapaceIsolated ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path col:didPeerStrippedBeforeL7Socket ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path col:l7RevenueToInternalReputationBlocked ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:message "Barreira 3: Royalties ou vendas externas da Camada 7 JAMAIS podem converter-se em BCC interno ou inflar a reputação de governança R_i(t); rotear estritamente ao Fundo Privado não-custodial em R0 no Cenário Tau."
+    ] ;
+    sh:property [
+        sh:path col:generalLensFiatFieldsCount ;
+        sh:datatype xsd:long ;
+        sh:hasValue 0 ;
+        sh:minCount 1 ; sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path col:r0PersonalFiatCustodyByCollectiveForbidden ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path col:collectiveFiduciaryLiabilityZero ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path col:statutoryMinimumWageAndUnionFloorCompliant ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path col:l7VanityMetricsIngressBlocked ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:message "Barreira 4: Contagens externas de plays, pontuações virais e gráficos de seguidores DEVEM ser zerados no l6_l7.sock."
+    ] ;
+    sh:property [
+        sh:path col:artistLeaderboardAndStarMetricsBanned ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path col:l7CommercialStudioCapacityCapBp ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 0 ;
+        sh:maxInclusive 2000 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:message "Barreira 5: O uso comercial de estúdio/equipamentos voltado à Camada 7 NÃO PODE exceder 2.000 bp (20%) da capacidade semanal para manter soberanas as rodas locais e o santuário R0_GUEST."
+    ] ;
+    sh:property [
+        sh:path col:storageVolumeCm3 ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
+        sh:minCount 1 ; sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path col:transportMassMg ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
+        sh:minCount 1 ; sh:maxCount 1
+    ] .
 ```
 
 ---

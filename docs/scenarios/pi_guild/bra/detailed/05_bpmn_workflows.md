@@ -71,6 +71,43 @@ flowchart TD
     CharterSwarm --> BarnRaiseSwarm --> SignReceiptAndDissolve
 ```
 
+### 3.3 Montagem 3: `SarauToJukeboxPlanetaryMusicMontageV50` & `SarauL7CulturalFirewallIntent` (Guilda Planetária $R_6$ **`Sarau`** $\to$ Estúdios `Lambda` & App Ouvinte **`Jukebox`** + Câmara de Descompressão L7 Anti-Corrupção Metabólica em 5 Barreiras)
+
+```mermaid
+flowchart TD
+    Resonance["Jukebox do Cenário Lambda & Mapa da Musa Comunitária\nSinais Cegos k >= 5 CommunalAestheticResonanceIntent + Faróis Culturais MeshGrowthBeacon\n(0 Grafos Pessoais de Gosto | 0 Rankings de Vaidade)"]
+    SarauStudio["Lente do Artista & Produção Sarau R6 no Cenário Pi (LENS-PI-07)\nReserva Estúdio Opt-In Lambda (<= 4.200 cB) & Instrumentos Alfa/Eta\nColabora em Pistas Multicanal Sem Perdas (SarauStemCollaborationRepoV50, CC-BY-SA)"]
+    JukeboxFeed["Aplicativo Ouvinte Jukebox no Cenário Lambda (LENS-LAMBDA-07)\nFLAC/Opus Sem Perdas via Cache LAN Cenário Zero & Maleta DTN Cenário Beta\n(Reprodução Offline < 1 ms | 0 BCC Cultura Interna Livre)"]
+    L7Airlock["Câmara de Descompressão Cultural L7 em 5 Barreiras (SarauL7CulturalFirewallIntent)\n1. VLAN 40 + Rô Remove DRM/SDKs | 2. Carapaça Épsilon Isola ECAD/Copyright\n3. 0 Fiat->BCC/R_i (Direto ao Cofre R0 Tau) | 4. Descarta Vaidade L7 | 5. Teto <= 20% Estúdio"]
+
+    Resonance --> SarauStudio --> JukeboxFeed
+    SarauStudio <--> L7Airlock
+```
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/2010/0524/MODEL"
+                  xmlns:col="https://w3id.org/collective/v1/bpmn#"
+                  id="Definitions_SarauToJukeboxAndL7Firewall_v33_BR"
+                  targetNamespace="https://w3id.org/collective/v1/pi/bpmn">
+  <bpmn:process id="SarauToJukeboxAndL7FirewallProcess" name="Montagem 3: Guilda Planetária R6 Sarau ao Jukebox &amp; Firewall Cultural L7 Anti-Metabólico em 5 Barreiras" isExecutable="true" col:zeroFloatVerified="true">
+    <bpmn:extensionElements>
+      <col:invariants floatAllowed="false" r5R6ZeroTerritorialCoercionVerified="true" franchiseRoyaltyAndRentBp="0" l7DrmAndTelemetryStrippedVerified="true" nodeCommonsLegalLiabilityShielded="true" l7CopyrightIndemnityCarapaceIsolated="true" didPeerStrippedBeforeL7Socket="true" l7RevenueToInternalReputationBlocked="true" generalLensFiatFieldsCount="0" l7VanityMetricsIngressBlocked="true" artistLeaderboardAndStarMetricsBanned="true" maxL7CommercialStudioCapacityCapBp="2000" />
+    </bpmn:extensionElements>
+    <bpmn:startEvent id="Start_SarauSignal" name="Receber CommunalAestheticResonanceIntent Cego k&gt;=5 ou MeshGrowthBeacon Cultural no Sarau" />
+    <bpmn:serviceTask id="Task_Sarau_ProduceAndCollaborateStems" name="Lente Sarau: Reservar Estúdio Opt-In Lambda (&lt;=4200 cB) &amp; Fixar Pistas Sem Perdas no Zero/Iota (SarauStemCollaborationRepoV50)" col:daemon="col-execd" />
+    <bpmn:serviceTask id="Task_Jukebox_PinAndDistributeCommons" name="Distribuir Master FLAC/Opus Sem Perdas ao Jukebox do Cenário Lambda via Cache LAN Zero &amp; DTN Beta (0 bp Aluguel)" col:daemon="col-execd" />
+    <bpmn:serviceTask id="Task_RhoEpsilon_Enforce5BarrierL7Airlock" name="Câmara Opcional L7: Remover DRM/Vaidade (Rô), Isolar ECAD/Copyright (Épsilon), Impor Teto &lt;=20% Estúdio &amp; Rotear Pagamentos ao Cofre R0 Tau (0 Vazamento BCC/R_i)" col:daemon="col-execd" />
+    <bpmn:endEvent id="End_SarauJukeboxSettled" name="Comum Musical Planetário Atualizado no Jukebox com Zero Contágio Metabólico da Camada 7" />
+
+    <bpmn:sequenceFlow id="sj1" sourceRef="Start_SarauSignal" targetRef="Task_Sarau_ProduceAndCollaborateStems" />
+    <bpmn:sequenceFlow id="sj2" sourceRef="Task_Sarau_ProduceAndCollaborateStems" targetRef="Task_Jukebox_PinAndDistributeCommons" />
+    <bpmn:sequenceFlow id="sj3" sourceRef="Task_Jukebox_PinAndDistributeCommons" targetRef="Task_RhoEpsilon_Enforce5BarrierL7Airlock" />
+    <bpmn:sequenceFlow id="sj4" sourceRef="Task_RhoEpsilon_Enforce5BarrierL7Airlock" targetRef="End_SarauJukeboxSettled" />
+  </bpmn:process>
+</bpmn:definitions>
+```
+
 ---
 
 ## 4. Fluxo de Trabalho BPMN do Ciclo de Vida Autopoético do Nó (`NodeGenesisIntent` $\to$ `NodeEvolutionIntent` $\to$ `NodeDecommissionIntent`)
