@@ -1,18 +1,21 @@
-# THE SOVEREIGN STACK — PRODUCT BACKLOG V8 (`6.0.0-WAVE-A`: LAYERS 1–7, COLLECTIVE OASIS BEACON & HARDWARE/FFI SEPARATION)
+# THE SOVEREIGN STACK — PRODUCT BACKLOG V8 (`6.1.0-WAVES-AB`: LAYERS 1–7, COLLECTIVE OASIS BEACON, WAVE B PROTOCOLS & HARDWARE/FFI SEPARATION)
 
-**Document Version:** `6.0.0-WAVE-A` (Post-Sprint 34 Clean-Slate Pure-Software Re-Architecture over Frozen [`SOVEREIGN_STACK_BACKLOG.md`](file:///Users/raffaine/dev/collective/SOVEREIGN_STACK_BACKLOG.md) `5.14.0-RELEASE`)  
-**Date:** `2026-11-25`  
-**Git Anchor:** `arch-v2-genesis` @ `f7c608c` (`47/47` Host CTests, `0` FP / `0` `fmov` across 5 L2–L5 `.o` targets, `320M` slice / `9` POSIX daemons, RFC 6455 WSS `/ws/v1`, `50 MiB` DTN spool, `ed25519_scalar.hpp`)  
+**Document Version:** `6.1.0-WAVES-AB` (Post-Sprint 34 Clean-Slate Pure-Software Re-Architecture over Frozen [`SOVEREIGN_STACK_BACKLOG.md`](file:///Users/raffaine/dev/collective/SOVEREIGN_STACK_BACKLOG.md) `5.14.0-RELEASE`)  
+**Date:** `2026-11-28`  
+**Git Anchor:** `arch-v2-genesis` @ `db8ed90` (`47/47` Host CTests, `0` FP / `0` `fmov` across 5 L2–L5 `.o` targets, `320M` slice / `9` POSIX daemons, RFC 6455 WSS `/ws/v1`, `50 MiB` DTN spool, `ed25519_scalar.hpp`)  
 **Companion Backlogs (`0` Cross-Pillar SP Overlap):**
-- **Pillar 1 (Oasis Game `Layer 1b` Simulation):** [`PRODUCT_BACKLOG_V8.md`](file:///Users/raffaine/dev/collective/PRODUCT_BACKLOG_V8.md) (`34 SP` Wave A + `445 SP` Carried Foundation)
-- **Pillar 3 (Layer 6 Application Lenses & Sovereign Asset Base):** [`L6_LENSES_AND_ASSETS_BACKLOG_V8.md`](file:///Users/raffaine/dev/collective/L6_LENSES_AND_ASSETS_BACKLOG_V8.md) (`34 SP` Wave A)
+- **Pillar 1 (Oasis Game `Layer 1b` Simulation):** [`PRODUCT_BACKLOG_V8.md`](file:///Users/raffaine/dev/collective/PRODUCT_BACKLOG_V8.md) (`34 SP` Wave A + `42 SP` Wave B = `76 SP` + `445 SP` Carried Foundation)
+- **Pillar 3 (Layer 6 Application Lenses & Sovereign Asset Base):** [`L6_LENSES_AND_ASSETS_BACKLOG_V8.md`](file:///Users/raffaine/dev/collective/L6_LENSES_AND_ASSETS_BACKLOG_V8.md) (`34 SP` Wave A + `56 SP` Wave B = `90 SP`)
 - **Wave A Rotating Triad Record & Ratification Roll:** [`docs/BACKLOG_V8_WAVE_A_SYNTHESIS.md`](file:///Users/raffaine/dev/collective/docs/BACKLOG_V8_WAVE_A_SYNTHESIS.md) (`6/6` Council `AYE`)
+- **Wave B Rotating Triad Record & Ratification Roll:** [`docs/BACKLOG_V8_WAVE_B_SYNTHESIS.md`](file:///Users/raffaine/dev/collective/docs/BACKLOG_V8_WAVE_B_SYNTHESIS.md) (`6/6` Council `AYE`, `#425–#431`)
 
 **V8 Pillar 2 Accounting (`0` Overlap with Pillars 1 & 3):**
 - **Carried Immutable `5.14.0-RELEASE` Pure-Software Foundation:** **`40 DONE (292 SP)`** (`STACK-EPIC-7, 9, 10, 11, 13, 14` 100% Closed + `DONE` stories across `Epics 3–6, 8, 12`)
-- **Net-New Wave A Stack Pure-Software Scope:** **`3 Epics / 12 Stories / 63 SP`** (`V8-STACK-EPIC-A1` [`29 SP`, Zero + Beacon], `V8-STACK-EPIC-A2` [`20 SP`, Tau], `V8-STACK-EPIC-A3` [`14 SP`, Sigma]) — **`NOT STARTED`**
-- **Quarantined Out of Scenario Waves (Appendix A — Hardware, Kernel & External-FFI Profile):** Physical drivers (`Epics 1–2`), heavy native external FFI (`RocksDB`, `LMDB`, `SQLCipher`, `Arkworks BBS+`, `Oxigraph`, `Wasmtime C API`, `Automerge/Yrs`), & physical bench/soak suites (`G1–G4`, `AFL++`, `tc netem`, Valgrind/`systemctl`)
-- **Held Strictly for Wave B Review:** Remainder of `STACK-EPIC-16` (`Gamma` `GN 1/1`/Soil & `Alpha` `MaterialStockLotV50`/`RecursiveCompositeNodeV50`) + `STACK-EPIC-17` (`Beta` Mobility/Faraday/`GTFS-RT`)
+- **Net-New Wave A Stack Pure-Software Scope (Preserved Immutable):** **`3 Epics / 12 Stories / 63 SP`** (`V8-STACK-EPIC-A1` [`29 SP`, Zero + Beacon], `V8-STACK-EPIC-A2` [`20 SP`, Tau], `V8-STACK-EPIC-A3` [`14 SP`, Sigma]) — **`NOT STARTED`**
+- **Net-New Wave B Stack Pure-Software Scope (`Gamma`/`Alpha`/`Beta`):** **`3 Epics / 10 Stories / 54 SP`** (`V8-STACK-EPIC-B1` [`21 SP`, Gamma], `V8-STACK-EPIC-B2` [`17 SP`, Alpha], `V8-STACK-EPIC-B3` [`16 SP`, Beta]) — **`NOT STARTED`**
+- **Combined Waves A+B Stack Pure-Software Total:** **`6 Epics / 22 Stories / 117 SP`** (`0` overlap with Pillars 1 & 3; + `292 SP` carried `5.14` base = `409 SP` total software estate)
+- **Superseded Legacy Stack Scope:** Remaining `SS-EP16-002` (`Gamma`/`Alpha` slice), `SS-EP16-003` (`6 SP`), & `STACK-EPIC-17` (`18 SP`) **SUPERSEDED & REPLACED** by `V8-STACK-EPIC-B1..B3` (`54 SP`)
+- **Quarantined Out of Scenario Waves (Appendix A — Hardware, Kernel & External-FFI Profile):** Physical drivers (`Epics 1–2`), heavy native external FFI (`RocksDB`, `LMDB`, `SQLCipher`, `Arkworks BBS+`, `Oxigraph`, `Wasmtime C API`, `Automerge/Yrs`, Host `OpenCASCADE STEP` CAM), Wave B edge buses (`MAX31865`/`HX711`/`SX1262`/`ADXL355`/`GRBL`/`VESC`/Red-Lever/Faraday/OpenWRT `B.A.T.M.A.N.-adv`/live TCP `GTFS-RT`), & physical bench/soak suites (`G1–G4`, `AFL++`, `tc netem`, Valgrind/`systemctl`)
 
 ---
 
@@ -39,8 +42,8 @@
 | **`STACK-EPIC-15` (`SS-EP15-001..003`)** | `18 SP` | **SUPERSEDE & EXPAND** | Replaced cleanly by **`V8-STACK-EPIC-A1` (`SS8-W1-001..005`, `29 SP`)** (L6 WebComponents & `.jsonld`/`.bpmn` file authoring moved to Pillar 3). |
 | **`SS-EP16-001` (`5 SP`) + Sigma latch of `SS-EP16-002`** | `5 SP + slice` | **SUPERSEDE & FOLD** | Absorbed cleanly into **`SS8-W2-002`** (`Tau` `80B` volatile ticket & $\mathbb{Z}_\ell$ Shamir) + **`SS8-W3-001/002`** (`Sigma` `< 50 ms` `300 cB` latch, Dual-Freeze, Pacing Gate). |
 | **`SS-EP3-002` RS, `SS-EP6-006` L6 routes, `SS-EP12-002` SaaS** | Software slices | **FOLD PURE-SOFTWARE SLICES** | Folded into **`SS8-W1-004`**, **`SS8-W1-001/W2/W3`**, & **`SS8-W1-005`** (`0` duplicate SP). |
-| **`SS-EP16-002` Gamma/Alpha, `SS-EP16-003` (`6 SP`), `STACK-EPIC-17` (`18 SP`)** | `~24 SP` | **HELD FOR WAVE B** | Evaluated during Wave B rotating rounds (`Gamma`, `Alpha`, `Beta`). |
-| **`Epics 1–2` (`69 SP`), `SS-EP8-004/005` (`12 SP`), & native HW/FFI parts of `Epics 3–6, 8, 12`** | Separated Profile | **MOVED TO APPENDIX A** | Dedicated **Hardware, Kernel & External-FFI Target Profile** (`0` Scenario SP bloat). |
+| **`SS-EP16-002` Gamma/Alpha, `SS-EP16-003` (`6 SP`), `STACK-EPIC-17` (`18 SP`)** | `SUPERSEDED (~24 SP)` | **SUPERSEDED & REPLACED** | Replaced by `V8-STACK-EPIC-B1..B3` (`54 SP` net-new across `Gamma`, `Alpha`, `Beta`, minus shipped `BpvpSovereigntyRouter` / `TripartiteLegalChassisEngine` / `SagaWalEntry` / `DtnMmapSpoolRing`), plus Appendix A HW/FFI separation (`0` Wave B SPs). |
+| **`Epics 1–2` (`69 SP`), `SS-EP8-004/005` (`12 SP`), & native HW/FFI parts of `Epics 3–6, 8, 12, 16–17`** | Separated Profile | **MOVED TO APPENDIX A** | Dedicated **Hardware, Kernel & External-FFI Target Profile** (`0` Scenario SP bloat). |
 | **`ContinuousDoubleAuction` (`commons_engine.hpp:648`), `GF(2^8)` Shamir, legacy `mB` typos (`3000..5500`)** | Legacy specs | **SUPERSEDED / ARCHIVED** | Superseded by `FixedPointSiMutualClearingMatcher`, `Ed25519` $\mathbb{Z}_\ell$, & canonical `1 cB = 0.1 dBA`. |
 
 ---
@@ -158,13 +161,79 @@
 
 ---
 
+## 4. Wave B Stack Epics & Stories (`V8-STACK-EPIC-B1..B3` — `54 SP`, `10` Stories, `0` Wave A Edits)
+
+Wave B adds **`54 SP` (`10` stories across `3` Epics)** strictly within the immutable **`9` POSIX daemon (`<= 320M` total cgroup slice)**, pure-integer fixed-point (`0` IEEE-754 floats / `0` `fmov` in L2–L5 `.o` targets), `0x02` (`QUALITY_HARDWARE_ROOT`)-only relay airgap, and strict **`|src - dst| == 1`** adjacent UDS IPC architecture (`0` `l4_l7.sock`, `col-adversaryd <= 24M` strictly `--uds-in /run/collective/ipc/l6_l7.sock` with `0` `--uds-out`). It **100% supersedes and replaces** held **`SS-EP16-002` (`Gamma`/`Alpha` slice)**, **`SS-EP16-003` (`6 SP`, completing `100%` discharge of `STACK-EPIC-16`)**, and **`STACK-EPIC-17` (`18 SP` -> `16 SP` net-new minus shipped `BpvpSovereigntyRouter` / `TripartiteLegalChassisEngine` / `SagaWalEntry` / `DtnMmapSpoolRing`)**, plus legacy `core/5_governance/trust_gates.json`.
+
+### Wave B Disjoint Adjacent-Hop UDS Codec Registry (`12` Wave A + `12` Wave B = `24` Prefix-Disjoint Codecs)
+
+| Round | New Disjoint UDS Prefixes | Hop Polarity (`\|src - dst\| == 1`) | Key Payload & Enforcement |
+| :--- | :--- | :--- | :--- |
+| **R1 (`Gamma`)** | `STOICH_GN11\|`, `BIGELOW_GATE\|`, `TIFFIN_DISJOINT\|`, `GAMMA_L7_CLEAN\|` | `3<->4<->6`, `1->2->3->4->6`, `6->5->4`, `6->7` (`--uds-in`) | `CultivationPastoralBatchV50` (`104 B`), `HearthSafetyAndBreadBatchV50` (`96 B`), `ZkAllergenTiffinProofV50` (`152 B`), upgraded `64 B AnonymousAppetiteLeaseV50` (`64-bit` allergen mask), `Phi_t = 0` & `zeroOutboundDietaryProfileVerified`. |
+| **R2 (`Alpha`)** | `FAB_DAG_STEP\|`, `LOTO_UNLOCK\|`, `REPAIR_SANCTUARY\|`, `ALPHA_L7_CAMO\|` | `6<->5<->4<->3`, `1<->4<->5`, `6->5->3`, `6->7` (`--uds-in`) | `MaterialStockLotV50` (`128 B`), `VisualArtifactBundleV50` (`144 B`, `0 STEP` in L1b), `RecursiveCompositeNodeV50` (`128 B`, `<= 8` stack), `ToolCustodyLeaseV50` (`96 B`), Stage 2 Hydronic, `80 B AnonymousSanctuaryTicketV50` (`kind=2`), `ALPHA_L7` carapace. |
+| **R3 (`Beta`)** | `CVRP_HTLC_SYNC\|`, `ARTERY_INTERLOCK\|`, `EXCURSION_2PC\|`, `BETA_L7_DIODE\|` | `6<->4<->3<->2`, `1->4<->5`, `6->4<->3<->5`, `6->7` (`--uds-in`) | `PassengerMobilityEnvelopeV50` (`80 B`), `SpatialNoTransitPolygonV50` (`96 B`), `SharedBackhaulAndSqmQosLeaseV50` (`64 B`), `ArteryHydroExergyIntertieStateV50` (`64 B`), `CargoManifestLotV50` (`112 B`), `AutonomousRoamLeaseV50` (`96 B`), `ConvivialExcursionMontageV50` (`224 B`), `kind=3` (`R0_GUEST`), `L7-BETA-GTFS-05`, & Gate 5 L7 Teardown. |
+
+---
+
+### V8-STACK-EPIC-B1: `Scenario Gamma` Stack (`21 SP`, `4` Stories — Absorbs `Gamma` Slice of `SS-EP16-002`)
+
+- **`SS8-B1-001`: `GammaCultivationNode` (`agro:`) Engine, `104 B CultivationPastoralBatchV50` & `STOICH_GN11|` (`6 SP`)**
+  * **Daemons & ABI:** `col-telemetryd`, `col-storaged`, `col-execd` (`< 40M`), `col-commonsd`; adds `#pragma pack(push, 8)` `104 B alignas(8) CultivationPastoralBatchV50` (`[80..83] uint32_t tuber_mult_yield_ratio_bp >= 80,000` preventing `u16` overflow, `human_edible_grain_fed_mg == 0`, `synthetic_pesticide_ug == 0`, `silvopasture_rest_days >= 30`, `pathway4_fresh_reserve_bp >= 1,000`, `seed_tuber_cellar_reserve_bp = 1,250`, `wild_zone5_reserve_bp >= 2,000`, `gate_flags`).
+  * **Scope & Acceptance Criteria:** Processes `0x04`/`0x08` telemetry and enforces `0x02`-only actuation for drip valves / frost Zone `1->0` & greenhouse benches (`<= 380 cB` nocturnal cap); maintains `GN 1/1` (`530x325 mm`) `lambda_ERC` stoichiometry across `fabaceae <-> pea_to_soup <-> BSFL`; enforces `<= 320M` slice & `0` floats; unit tests verify grain/pesticide injection rejection and Gate 4 `coverCropLivingSoilSealed` lock.
+
+- **`SS8-B1-002`: `GammaHearthNode` (`need:`) Safety Cascade, `96 B HearthSafetyAndBreadBatchV50`, `BIGELOW_GATE|` & Oven-Flue Stage 2 Coupling (`5 SP`)**
+  * **Daemons & ABI:** `col-execd`, `col-telemetryd`, `col-storaged`, `col-commonsd`; adds `96 B alignas(8) HearthSafetyAndBreadBatchV50` (`bigelow_core_temp_mk >= 347,150`, timer-resetting `bigelow_continuous_hold_ms >= 120,000`, retort `>= 394,150 mK`, ferment `acidity_mph <= 4,600`, `85/15` sweet *poolish* `5,200..6,000 mpH` & `>= 367,150 mK` / `>= 4,500 mm^3/g` / `<= 1,200 um` crust, isolated celiac `mask64 == 0`, `domestic_care_tokens == 0`, `0x02` + `< 60 s` keepalives).
+  * **Scope & Acceptance Criteria:** Any core temp dip `< 347,150 mK` resets Bigelow timer to `0 ms` and withholds `DISPENSE_READY`; maintains `128 B PantryPerishableBatchV50` Arrhenius TTL + `12 h` `Weekend-Detour` auto-reap; exports `+4,500 mK` hearth flue heat to Alpha Stage 2 manifold under `Priority-999 > Priority-980 <= 380 cB > Compute-Follows-Heat`.
+
+- **`SS8-B1-003`: Zero-Grow `64 B AnonymousAppetiteLeaseV50` `64-Bit` Mask Upgrade, `152 B ZkAllergenTiffinProofV50`, `TIFFIN_DISJOINT|`, Canary & `trust_gates.json` Supersession (`5 SP`)**
+  * **Daemons & ABI:** `col-kmsd`, `col-storaged`, `col-commonsd`, `col-gatewayd`; preserves Sprint 26 `[0..54]` bytes & `sizeof/alignof == 64` of `AnonymousAppetiteLeaseV50` (`storaged_engine.hpp:234-252`) by mapping `[55] layout_flags`, `[56..59] uint32_t allergen_exclusion_mask_hi`, `[60..63] reserved_pad[4]`, + `EffectiveAllergenMask64()`; adds `152 B ZkAllergenTiffinProofV50` evaluated locally with pure-C++ `ed25519_scalar.hpp` (*Arkworks `BBS+` stays in Appendix A*).
+  * **Scope & Acceptance Criteria:** `-Wpadded -Werror` cleanly verifies zero padding hole in upgraded `64 B AnonymousAppetiteLeaseV50`; `(diner_mask64 & batch_mask64) != 0ULL` fires local `Priority-999` solenoid lockout with `0` allergen/claimant rows persisted; `Pathway 4 R0_GUEST` passive fob dispenses at `0 BCC`; `/api/l6/v1/{pantry,bakery}` enforces `520/350/680/450 cB` QUDT integers; `core/5_governance/trust_gates.json` marked `SUPERSEDED`.
+
+- **`SS8-B1-004`: `Gamma` L7 Carapace (`GAMMA_L7_CLEAN|`, `Phi_t = 0` Shutoff) & `SBR-3/5` CI Anti-Bleed Quarantine (`5 SP`)**
+  * **Daemons & Scripts:** `col-adversaryd` (`<= 24M`, `--uds-in /run/collective/ipc/l6_l7.sock`, `0` `--uds-out`), `col-commonsd`, `scripts/lint_anti_bleed.sh`.
+  * **Scope & Acceptance Criteria:** Extends `472 B LegalTransportManifest` (`TripartiteLegalChassisEngine`) with `PNAE`/`PAA` (`Lei 11.947/2009`), `Selo ARTE`, `Lei 10.711/2003`, `Lei 14.628/2023`, `42 U.S.C. § 1791`, & `LGPD Art. 11`; gates commercial surplus strictly behind `100%` baseline + `>= 1,000 bp` Pathway 4 + `90d` Larder with automatic `Phi_t = 0` monthly shutoff; scrubs `DietaryNeedIntent` & seed-vault coordinates from GPO requests and emits `zeroOutboundDietaryProfileVerified == true`; `lint_anti_bleed.sh` AST check rejects any `HealthNutrition*`, `SoilBiology*`, `soil_physics.hpp`, `crop_cultivar.hpp`, `thermal_vessel.hpp`, or plaintext `allergen_exclusion_mask` in L2–L7 or `l6_l7.sock`.
+
+---
+
+### V8-STACK-EPIC-B2: `Scenario Alpha` Stack (`17 SP`, `3` Stories — Completes `100%` Discharge of `STACK-EPIC-16`)
+
+- **`SS8-B2-001`: `128 B MaterialStockLotV50` (`0..3` Containers), `144 B VisualArtifactBundleV50` (`0 STEP` L1b), Generalized `<= 8` Khronos `wf_alpha_*` & Stage 2 Hydronics (`6 SP` — Supersedes `SS-EP16-003`)**
+  * **Daemons & ABI:** `col-execd` (`< 40M`), `col-storaged`, `col-commonsd`, `col-telemetryd`; implements `128 B MaterialStockLotV50` (widening `transit_container_class` `0..2 -> 0..3` adding `3 = ARTICULATED_TRIKE_TRAILER_180KG` for paired `61.30 kg` Bed+Mattress handoffs), `144 B VisualArtifactBundleV50` (`<= 262,144 KiB` / `256 MiB` & `0 STEP` for L1b WASM vs `<= 524,288 KiB` Host L6/CAM digest-only `step_cad_geometry_cid`), and `128 B RecursiveCompositeNodeV50` (`<= 8` iterative stack), generalizing `ParseAndValidateKhronosBpmnXml()` (`execd_self_host.hpp:2303-2365`) for `wf_alpha_*.bpmn`.
+  * **Scope & Acceptance Criteria:** Enforces `CribStorageCapacityGate` (`<= 1,500 bp` filament drybox RH vs `<= 5,500 bp` timber), `DEVELOPED_INTERMEDIATE` `Task_RipSaw`/`Planer` bypass, atomic `remnant_lot_cid` re-cataloging, and `FAB_DAG_STEP|` Stage 2 Hydronic control (`500–1,000 L`, `316L` double-wall BPHE `>= 8,500 bp`, `0x02` + `< 60 s` keepalives, `Gamma` `+4,500 mK` flue + winter greenhouse loop under `Priority-999 > Priority-980 <= 380 cB > Compute-Follows-Heat`).
+
+- **`SS8-B2-002`: `96 B ToolCustodyLeaseV50`, `LOTO_UNLOCK|`, `1,500,000 ug_rms` Swap, `$R_0$` Open-Circuit Relay & `REPAIR_SANCTUARY|` (`6 SP` — Completes `SS-EP16-002`)**
+  * **Daemons & ABI:** `col-kmsd`, `col-storaged`, `col-execd`, `col-telemetryd`, `col-commonsd`; preserves `128 B WorkshopDurableToolTwinV50` & `136 B ProofOfStewardshipRetrofitRecordV50` untouched; adds `96 B ToolCustodyLeaseV50` (`ed25519_scalar` `Kappa` `T1..T3`, `T1` dual-key apprentice co-sign).
+  * **Scope & Acceptance Criteria:** `LOTO_UNLOCK|` verifies `< 5 ms` E-Stop / `< 10 ms` blade-guard & vacuum interlocks (`Priority-999`), processes `1,500,000 ug_rms` `300 s` calm spindle swap and `> 2,650,000 ug_rms` Tier 3 semantic-diff halt without bloating `128 B` twins, enforces `ZERO_ARTIFACT_TELEMETRY_R0` physical A/V open-circuit relay on `AuthorizePersonalSlotIntent()`, routes `REPAIR_SANCTUARY|` (`kind = 2`) into volatile RAM `80 B AnonymousSanctuaryTicketV50` (`>= 1,500 bp` `$R_0$` stock, `0` DB rows, `0 BCC`), gates `EthicalDesignVeto` (`5,500 + 72 h` / `6,667 bp`), and executes Gate 6 Zero-E-Waste wipe (`< 100 ms`).
+
+- **`SS8-B2-003`: `/api/l6/v1/workshop` Extension, `COL-CPROD-V5.0` QUDT Guard & `ALPHA_L7_CAMO|` Carapace (`5 SP`)**
+  * **Daemons & Routes:** `col-gatewayd` (`gateway_server.hpp`), `col-adversaryd` (`<= 24M`, `--uds-in /run/collective/ipc/l6_l7.sock`, `0` `--uds-out`).
+  * **Scope & Acceptance Criteria:** Extends live `/api/l6/v1/workshop` (`HTTP 405` guards intact) and `QudtEdgeSiNormalizer` (`cB`/`ug_m3`/`uJ`/`cents`), normalizes `@vocab: null` `COL-CPROD-V5.0`, and wires `ALPHA_L7_CAMO|` (`L7-ALPHA-IND-01/SILICON-02/SURPLUS-03`, `Phi_t = 0` job-shop shutoff, `UUNAA §6`/`R2R`/`Subchapter T`/`CLT-TTC`, `Comodato Art. 579-585`, `Lei 5.764`, `NR-10/12`).
+
+---
+
+### V8-STACK-EPIC-B3: `Scenario Beta` Stack (`16 SP`, `3` Stories — Supersedes `STACK-EPIC-17` [`18 SP`] Minus Live Shipped Foundation)
+
+- **`SS8-B3-001`: `80 B PassengerMobilityEnvelopeV50`, `96 B SpatialNoTransitPolygonV50`, `CVRP_HTLC_SYNC|`, `/api/l6/v1/mobility` & `kind=3` `R0_GUEST` (`6 SP` — Supersedes `SS-EP17-001`)**
+  * **Daemons & ABI:** `col-kmsd` (`BpvpSovereigntyRouter` polygon extension), `col-execd`, `col-storaged`, `col-meshd`, `col-gatewayd`; adds `80 B PassengerMobilityEnvelopeV50` (`<= 15,000 um`, `<= 833 bp`, `<= 550 cB`, `0 BCC`, `< 500 ms` bypass, `gps_hardware_absent == 1`) + `96 B SpatialNoTransitPolygonV50` (`4` vertices + `Chi`/`Upsilon`/wheelchair overrides).
+  * **Scope & Acceptance Criteria:** Integer Clarke-Wright `CVRP` achieves `eta_route >= 6,000 bp`; `CVRP_HTLC_SYNC|` coordinates cold/hot Euro-Totes over `DtnMmapSpoolRing` (`50 MiB`); `R0_GUEST` passes bind into volatile `80 B AnonymousSanctuaryTicketV50` (`kind = 3`, `0` SQLite rows); `/api/l6/v1/mobility` (`405` guards, `CanonicalizeContextUri` for legacy `ontology/v1/`) enforces QUDT SI integers.
+
+- **`SS8-B3-002`: `112 B CargoManifestLotV50`, `96 B AutonomousRoamLeaseV50`, `224 B ConvivialExcursionMontageV50` (`EXCURSION_2PC|`), `/api/l6/v1/montage`, & `64 B ArteryHydroExergyIntertieStateV50` (`ARTERY_INTERLOCK|`) (`5 SP` — Supersedes `SS-EP17-002`)**
+  * **Daemons & ABI:** `col-execd` (`SagaWalEntry` 2PC), `col-telemetryd` (`0x02` + `< 60 s` keepalives), `col-kmsd`, `col-gatewayd`; locks `transit_container_class` `0..4` (`3 = ARTICULATED_TRIKE_TRAILER_180KG`), reordered `0`-padding `64 B ArteryHydroExergyIntertieStateV50` (`uint32_t pex_supply_temp_mk` preventing `u16` overflow), `96 B AutonomousRoamLeaseV50`, & `224 B ConvivialExcursionMontageV50`.
+  * **Scope & Acceptance Criteria:** `QudtEdgeSiNormalizer` converts `leaseDurationS -> ms`, `odometerAllowanceMeters -> mm`, `rechargedExergyJ -> uJ`; 2PC fails closed cleanly via `SagaWalEntry` if Faraday switch closed or capacity exceeded; `ARTERY_INTERLOCK|` enforces `< 5 ms` Red-Lever `0x02`, `>= 8,000`/`10,000 bp` river weir, Stage 3 `PEX-a` (`Priority-999 > 980 <= 380 cB > Compute-Follows-Heat`), and `1,400,000 ug_rms` `300 s` wheel swap; exposes `/api/l6/v1/montage` (`405` guarded).
+
+- **`SS8-B3-003`: `64 B SharedBackhaulAndSqmQosLeaseV50`, Strict `|src - dst| == 1` `BETA_L7_DIODE|` (`L7-BETA-GTFS-05`, `WISP-06`) & Unified Gate 5 L7 Teardown RPC (`5 SP` — Supersedes `SS-EP17-003`)**
+  * **Daemons & Topology:** `col-meshd` (`L2`, `32M`), `col-execd` (`L4`), `col-commonsd` (`L6`), `col-adversaryd` (`L7 <= 24M`, strictly `--uds-in /run/collective/ipc/l6_l7.sock`, `0` `--uds-out`, `0` direct `L2<->L7` or `l4_l7.sock` shortcuts).
+  * **Scope & Acceptance Criteria:** `col-meshd` flows `SharedBackhaulAndSqmQosLeaseV50` (`CAKE <= 5 ms`, `>= 8,000 bp`, `VLAN 30`/`40 == 0` leak, `Scenario Zero` LAN cache, `ANATEL SCM <= 5,000`/`FCC Part 15`/`BGP IXP`) strictly through `l2_l3 -> l3_l4 -> l4_l5 -> l5_l6 -> col-commonsd`, which issues `BETA_L7_DIODE|` over `l6_l7.sock` into `col-adversaryd`; supports unidirectional inbound `L7-BETA-GTFS-05` (`0` outbound rider bytes), `L7-BETA-DOCK-01`, `WISP-06` (`47 U.S.C. § 230` / `17 U.S.C. § 512(a)` / `Marco Civil Art. 18` / `ANATEL Res. 680 & 614`), `UUNAA §6`/`UCEA`, & Unified Idempotent Gate 5 L7 Teardown RPC (`Phi_t = 0`, ACME revoke, `_tombstone` TXT, zero-roster/somatic proof prior to `< 100 ms` KMS wipe), verified in Catch2 & `lint_anti_bleed.sh`.
+
+---
+
 ## Appendix A: Hardware, Kernel & External-FFI Target Profile (`0` Overlap with Scenario Waves)
 
-These items from frozen [`SOVEREIGN_STACK_BACKLOG.md`](file:///Users/raffaine/dev/collective/SOVEREIGN_STACK_BACKLOG.md) `5.14.0-RELEASE` remain essential physical-edge & native-dependency deliverables, cleanly separated from Scenario Wave software CTests so wave development stays hermetically verifiable on host/WASM:
+These items from frozen [`SOVEREIGN_STACK_BACKLOG.md`](file:///Users/raffaine/dev/collective/SOVEREIGN_STACK_BACKLOG.md) `5.14.0-RELEASE` and Waves A+B (`Gamma`/`Alpha`/`Beta`) remain essential physical-edge & native-dependency deliverables, cleanly separated from Scenario Wave software CTests so wave development stays hermetically verifiable on host/WASM (`0` Wave A/B SP bloat):
 
 | Target Domain | Legacy IDs | Deferred Hardware / OS Kernel / External-FFI Scope |
 | :--- | :--- | :--- |
-| **L1 Physical Microcontrollers & Buses** | `SS-EP1-001..005` (`35 SP`) | `ATECC608A` CryptoAuthLib I2C, `libgpiod` GPIO/ISR (`reed-switch` / emergency relays), RS-485 Modbus RTU, SocketCAN BMS, MAX31865 RTD SPI, `/dev/watchdog` hardware brownout FSM. |
-| **L2 Physical Radios, WireGuard & LMDB** | `SS-EP2-001..005` (`34 SP`), `SS-EP6-006` NIC, `SS-EP12-002` LoRa | Native Reticulum Network Stack, SX1262 LoRa SPI / Linux netlink failover, WireGuard kernel control plane & CBR padding, `LMDB` DTN peerstore (`SS-EP2-003` T2), real `SOCK_SEQPACKET` UDS & `< 50 us` ARM64 bench, physical VLAN 30 NIC binding. |
-| **L3–L6 Heavy External Native FFI Engines** | `SS-EP3-001/002`, `SS-EP4-001/005`, `SS-EP5-001/002/007-T2`, `SS-EP6-002/004` | `RocksDB` + `IPLD CAR v2`, `Automerge`/`Yrs` Rust C FFI, `Wasmtime` C API fuel metering, `SQLCipher` + `Argon2id` sealed enclave + core-dump wipe verification, `Arkworks` Rust `BBS+` pairing + SMT revocation, `Oxigraph` Rust SPARQL/RDF FFI. *(All pure-software C++20 equivalents are ALREADY shipped/active in `5.14` or Wave A!)* |
-| **Physical Edge Soak, Fuzz & Systemd Bench** | `SS-EP8-002..005` | Physical G1–G4 bench probes on real target SoC, `LibFuzzer`/`AFL++` UDS fuzzing CI, Linux `ip netns`/`tc netem` 72h partition test, automated Scenario Omega kill + `/proc/<pid>/fd/` Valgrind leak script, live Linux kernel `systemctl` deployment, remote `x86_64` GitHub Actions execution of `sovereign_parity.yml`. |
+| **L1 Physical Microcontrollers & Buses** | `SS-EP1-001..005` (`35 SP`) | `ATECC608A/B` CryptoAuthLib I2C, `libgpiod` GPIO/ISR (`reed-switch` / emergency relays), RS-485 Modbus RTU, SocketCAN BMS/VESC, MAX31865 PT100 SPI, glass pH ADC, HX711 load cells, `/dev/watchdog` brownout FSM, `ADXL355`/`IIS3DWB` SPI accelerometers, physical `GRBL`/`LinuxCNC` UART/CAN streamers, dual-channel `NR-12`/OSHA LOTO & cyclone relays, Red-Lever shunt contactors, physical Faraday GNSS cutoff switches, river weir actuators, Dual-NFC/RFID porch readers, Braille E-Ink Totem GPIO buttons. |
+| **L2 Physical Radios, WireGuard, WISP & LMDB** | `SS-EP2-001..005` (`34 SP`), `SS-EP6-006` NIC, `SS-EP12-002` LoRa, Wave B WISP HW | Native Reticulum Network Stack, `SX1262` LoRa SPI / Linux netlink failover, `OpenWRT` / `B.A.T.M.A.N.-adv` / `60 GHz` directional bridges, kernel `tc cake` SQM & `WireGuard` CBR padding, `LMDB` DTN peerstore (`SS-EP2-003` T2), real `SOCK_SEQPACKET` UDS & `< 50 us` ARM64 bench, physical `VLAN 30`/`40` NIC switch trunks, live outbound TCP `GTFS-RT` poller HW harness. |
+| **L3–L6 Heavy External Native FFI Engines** | `SS-EP3-001/002`, `SS-EP4-001/005`, `SS-EP5-001/002/007-T2`, `SS-EP6-002/004`, Wave B FFI | `RocksDB` + `IPLD CAR v2`, `Automerge`/`Yrs` Rust C FFI, **`128 MiB Wasmtime` C API** sandboxing (`col-execd` runs compiled C++20 `wf_*` `< 40M` in Waves A+B), `SQLCipher` + `Argon2id` sealed enclave + core-dump wipe verification, **`Arkworks` Rust `BBS+`** pairing + SMT revocation (`ed25519_scalar` runs local Wave B checks), `Oxigraph` Rust SPARQL/RDF FFI, and **Host `OpenCASCADE` `STEP` B-Rep CAM** slicer (`0 STEP` in `L1b <= 256 MiB` WASM). *(All pure-software C++20 equivalents are ALREADY shipped/active in `5.14` or Waves A+B!)* |
+| **Physical Edge Soak, Fuzz & Systemd Bench** | `SS-EP8-002..005` | Physical G1–G4 bench probes on real target SoC, `LibFuzzer`/`AFL++` UDS fuzzing CI, Linux `ip netns`/`tc netem` 72h partition test, automated Scenario Omega kill + `/proc/<pid>/fd/` Valgrind leak script, live Linux kernel `systemctl` deployment, thermal receipt/QR waterproof & E-Ink SPI display drivers, remote `x86_64` GitHub Actions execution of `sovereign_parity.yml`. |
