@@ -1,12 +1,12 @@
 # HORIZONS ENGINE ARCHITECTURE & TECHNICAL SPECIFICATION
 
-**Document ID:** `HORIZONS-ARCH-V2.0`  
-**Date:** `2026-11-24`  
-**Milestone:** Split Dual-Game (`Horizons: Towns` + `Horizons: Earth` + `Shared Continuity Core`), Cascading `0x01` Digests, Avatar Lineage Engine & Four Macro Lenses Edition  
+**Document ID:** `HORIZONS-ARCH-V2.1`  
+**Date:** `2026-12-02`  
+**Milestone:** Split Dual-Game (`Horizons: Towns` + `Horizons: Earth` + `Shared Continuity Core`), Event-Driven Generational Timeline, Open World-Data Interface, Virtual-Only Layer 7 & Scenario-Driven Layer 6 Lenses  
 **Classification:** Authoritative Technical Systems Specification  
 **Standard:** C++20 (`-std=c++20`) / WebGPU (`WGSL`) / Flecs ECS / Canonical 64-Bit Fixed-Point SI Core  
-**Companion Specifications:** [OASIS_ARCHITECTURE.md](./OASIS_ARCHITECTURE.md) (`OASIS-ARCH-V5.2`) · [HORIZONS_GDD.md](./HORIZONS_GDD.md) · [HORIZONS_TOWNS_GDD.md](./HORIZONS_TOWNS_GDD.md) · [HORIZONS_EARTH_GDD.md](./HORIZONS_EARTH_GDD.md) · [COMPANION_APP_ARCHITECTURE.md](./COMPANION_APP_ARCHITECTURE.md)  
-**Status:** Foundational Baseline (`v2.0`)
+**Companion Specifications:** [OASIS_ARCHITECTURE.md](./OASIS_ARCHITECTURE.md) (`OASIS-ARCH-V5.2`) · [HORIZONS_GDD.md](./HORIZONS_GDD.md) (`HORIZONS-GDD-V2.1`) · [HORIZONS_TOWNS_GDD.md](./HORIZONS_TOWNS_GDD.md) (`HORIZONS-TOWNS-GDD-V2.0`) · [HORIZONS_EARTH_GDD.md](./HORIZONS_EARTH_GDD.md) (`HORIZONS-EARTH-GDD-V1.1`) · [COMPANION_APP_ARCHITECTURE.md](./COMPANION_APP_ARCHITECTURE.md)  
+**Status:** Foundational Baseline (`v2.1`)
 
 ---
 
@@ -36,9 +36,9 @@ The simulation vanguard of The Collective consists of **three decoupled Layer 1b
                 v                                             v                                               v
 +---------------------------------------------------------------------------------------------------------------------------------+
 |                                CANONICAL 9-DAEMON SOVEREIGN STACK (ZERO EXTRA DAEMONS)                                          |
-| • L7 col-adversaryd : VLAN 40 DMZ, Good-Faith MacroGeopoliticalRegime DES, Municipal/Port/Customs Legal Carapaces               |
-| • L6 col-commonsd   : W3C JSON-LD/SHACL Graph, Micro Lenses + 4 Macro Lenses (/api/l6/v1/horizons/{watershed,corridor,          |
-|    + col-gatewayd     diplomacy,planetary}), Two-Phase Deterministic Read-Back, HTTP 405 Write Guard on L1-L5 & L7              |
+| • L7 col-adversaryd : VLAN 40 DMZ, Virtual-Only Layer 7 Representatives (Zero Live L7 Data), MacroGeopoliticalRegime DES          |
+| • L6 col-commonsd   : W3C JSON-LD/SHACL Graph, Scenario-Driven Layer 6 Lenses (0..N per scenario; GIS/Settlement Tools + Anchor   |
+|    + col-gatewayd     Routes /api/l6/v1/horizons/{watershed,corridor,diplomacy,planetary}), Read-Back, HTTP 405 Write Guard         |
 | • L5 col-kmsd       : Polycentric Governance Kernel, V_i(t) = 1 + R_i(t), FROST/BBS+, Enveloping Hypervisor, EstateLiberation   |
 | • L4 col-execd      : Blind Keyless 10 Hz Wasmtime BPMN VM, 3-Tier Hardware Cascade, Zero L7 Sockets (No l4_l7.sock)            |
 | • L3 col-storaged   : PoTW (uJ/kJ), lambda_ERC, Pairwise BCC Cycle-Canceling, IPLD CRDTs & Arcadia Peer Digest Aggregation      |
@@ -55,6 +55,7 @@ The simulation vanguard of The Collective consists of **three decoupled Layer 1b
 4. **Immutable Oasis UHAI ABI (`SBR-4`):** Oasis's `TOTAL_SHM_SIZE == 65,728` and `TOTAL_SPATIAL_INTENT_SHM_SIZE == 327,872` rings remain untouched inside `core/1_simulation/`.
 5. **Strict `0x02` Live-Telemetry Rejection (`H-SBR-6`):** `ValidateDigestAirgap` rejects any packet stamped `QUALITY_HARDWARE_ROOT (0x02)` or `!= 0x01` across both `Oasis -> Towns` and `Towns -> Earth` bridges (`REJECTED_HARDWARE_ROOT_AIRGAP`), as well as inside `GenerateCommunitySuccessionSlate`.
 6. **Strict `l4_l7.sock` Ban & `HTTP 405` Guard (`CCI-1`):** Layer 4 (`col-execd`) never contacts Layer 7 (`col-adversaryd`), and `col-gatewayd` rejects direct mutations to `/api/v1/l1..l5/*` and `/api/v1/l7/*` with `HTTP 405`.
+7. **Virtual-Only Layer 7 Representatives (`H-SBR-7`):** Horizons never plugs live real-world Layer 7 APIs, legal registries, or live external institutional feeds into the simulation. External Layer 7 entities, laws, and markets are modeled exclusively via deterministic virtual representatives inside `col-adversaryd` DES.
 
 ---
 
@@ -77,9 +78,20 @@ Because **Horizons: Towns** and **Horizons: Earth** compile as separate executab
 | **Flecs ECS & Agency Buffers** | `28 MiB` (Town parliaments + Socratic evaluation + Towns Avatar) | `36 MiB` (Bioregional polities + L7 DES + 8-Gen Envoy Lineage) |
 | **Stochastic Rings & Replays** | `16 MiB` (`Oasis -> Towns` rings + `40`-yr `SplitMix64` log) | `20 MiB` (`Towns -> Earth` rings + `300`-yr `SplitMix64` chronicle) |
 | **Biome & 25-Scenario Tables** | `12 MiB` (`NBIOME-01`..`12` + 25 Towns-scale scenario manifests) | `12 MiB` (`NBIOME-01`..`12` + 25 Earth-scale scenario manifests) |
-| **WebGPU Staging & Uniforms** | `64 MiB` (Basin relief instancing + `F1`–`F6` overlay textures) | `56 MiB` (Spherical globe projections + atmospheric/ocean shaders) |
+| **WebGPU Staging & Uniforms** | `64 MiB` (Location vignette loops/dioramas + schematic textures) | `56 MiB` (Location vignette loops/dioramas + globe schematic shaders) |
 | **Runtime Stack & Scratch** | `44 MiB` (WASM `2 MiB` stack + pthreads + serialization buffers) | `44 MiB` (WASM `2 MiB` stack + pthreads + serialization buffers) |
 | **Total Hard Ceiling** | **`256 MiB` (`268,435,456` bytes)** | **`256 MiB` (`268,435,456` bytes)** |
+
+### 2.3. Event-Driven Generational Timeline Scheduler (`engine/clock/`)
+Neither **Horizons: Towns** nor **Horizons: Earth** runs as a real-time frame-grinding city builder. Both clients execute an **Event-Driven Generational Timeline Scheduler** (comparable to generational chronicle pacing without tactical combat):
+1. **Play-Until-Event Loop:** Pressing Play advances fixed-point deterministic hydrology, corridor, metabolic, and stochastic hazard solvers across days, seasons, years, or decades while the embodied Avatar ages.
+2. **Narrative Interrupts & Epistemic Horizons:** When a stochastic hazard, personal life milestone (**The Sanctum**, **The Bedrock**, **The Soul**), or watershed/bioregional threshold fires within the Avatar's physical and Sovereign node epistemic horizon, the clock pauses and surfaces a narrative event alongside relevant **Layer 6 Application Lenses**.
+3. **Friction-Reduction Pacing:** Building infrastructure, automating routines, and delegating to trusted stewards reduces decision friction and naturally accelerates timeline passage while nudging stochastic priors toward higher resilience.
+4. **Living Location Vignette Stage:** The main visual scene behind the Chronicle Desk plays a short rendered or pre-rendered looping video of the Avatar's current location, keyed deterministically by `(natural_biome_id, socio_spatial_biome_id, season_index, collective_transition_tier)` derived from fixed-point `0x01` state (`composite_dependency_dt_bp`, `ecological_floor_f_eco_bp`). As player choices move a region toward **decaying legacy Layer 7** or **thriving Collective stewardship**, the vignette cross-fades cleanly within the `256 MiB` client memory ceiling.
+
+### 2.4. Open World-Data Sourcing Interface & Same-Avatar Dual Playthrough
+* **Open World-Data Sourcing Interface:** Both engines ingest world substrates through a uniform data interface supporting either (a) **offline real-world GIS elevation, hydrology, and biome datasets** paired with privacy-preserving statistical community approximations (zero raw personal data), or (b) **synthetic procedurally generated worlds**. Live real-world Layer 7 data is strictly excluded (`H-SBR-7`).
+* **Same-Avatar Dual Playthrough & Planned Cross-Scale Reconciliation:** A player may carry the exact same `EmbodiedAvatarProfile` from **Horizons: Towns** into **Horizons: Earth** to run a dual playthrough across scales. A planned **Cross-Scale Reconciliation** layer (epoch-stamped CRDT merge over `0x01` digests) will allow diverging `Towns` and `Earth` playthroughs sharing an Avatar lineage to converge back to a common canonical truth.
 
 ---
 
@@ -278,9 +290,11 @@ static_assert(sizeof(SuccessionSlate) == 416u);
 
 ---
 
-## 5. Layer 6 Macro Application Lens API (`col-commonsd` + `col-gatewayd`)
+## 5. Layer 6 Application Lens Plurality & Anchor API (`col-commonsd` + `col-gatewayd`)
 
-Both **Horizons: Towns** and **Horizons: Earth** export strictly simulated (`0x01`) draft proposals (`HorizonsDraftProposalPayload`) upward to the four Macro Lenses over `TLS v1.3 :8443 VLAN 30`, where real stewards perform Deterministic Read-Back and `FROST` / `V_i(t) = 1 + R_i(t)` ratification:
+Detailed GIS cartography, grade-aware corridor routing, metabolic flow atlases, and settlement management live in real, local-first **Layer 6 Application Lenses** running alongside Horizons over the game-sourced (`0x01`) Sovereign Stack reality (the exact same lenses stewards use over live `0x02` reality).
+
+**Scenario-Driven Lens Plurality (`0..N` Lenses per Scenario):** Layer 6 lenses are designed on a case-by-case basis as the 25 canonical scenarios are elaborated—a scenario may require zero lenses, one lens, or twenty specialized lenses. Both **Horizons: Towns** and **Horizons: Earth** export strictly simulated (`0x01`) draft proposals (`HorizonsDraftProposalPayload`) upward over `TLS v1.3 :8443 VLAN 30`, where stewards perform Deterministic Read-Back and `FROST` / `V_i(t) = 1 + R_i(t)` ratification. The four anchor endpoints below illustrate initial macro lens surfaces rather than a fixed total:
 
 | Paired Game | Macro Layer 6 Lens Endpoint | `AppCapabilityManifestV1` ID | Real-World Governance Scope |
 | :--- | :--- | :--- | :--- |
