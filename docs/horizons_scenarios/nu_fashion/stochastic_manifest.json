@@ -1,0 +1,130 @@
+{
+  "schema_version": "horizons-stochastic-manifest-v1",
+  "scenario_id": "SCN-NU-FASHION",
+  "slug": "nu_fashion",
+  "wave": "D",
+  "quality_flag": 1,
+  "reference_watershed_id": "rio_claro_nbiome_06",
+  "towns_prior": {
+    "base_hazard_rate_bp": 1800,
+    "irreducible_floor_bp": 75,
+    "oasis_weight_bp": 5500,
+    "peer_weight_bp": 4500,
+    "max_nudge_delta_bp": 1600,
+    "variance_envelope_bp": 900,
+    "pattern_nesting_efficiency_min_bp": 9200,
+    "microfiber_trap_capture_min_bp": 9800
+  },
+  "earth_prior": {
+    "base_hazard_rate_bp": 2300,
+    "irreducible_floor_bp": 100,
+    "towns_weight_bp": 5500,
+    "peer_weight_bp": 4500,
+    "max_nudge_delta_bp": 2100,
+    "variance_envelope_bp": 1200,
+    "default_regime": "NEUTRAL_BUREAUCRACY",
+    "pelagic_fiber_moisture_max_bp": 1100,
+    "remediation_dye_zero_pfas_mg": 0,
+    "remediation_tannery_zero_hexavalent_cr_mg": 0
+  },
+  "event_priors": {
+    "towns_bast_crop_or_dye_yield_shortfall": {
+      "base_hazard_rate_bp": 1800,
+      "irreducible_floor_bp": 75,
+      "oasis_weight_bp": 5500,
+      "peer_weight_bp": 4500,
+      "max_nudge_delta_bp": 1600,
+      "variance_envelope_bp": 900
+    },
+    "towns_ppe_or_microfiber_trap_wear": {
+      "base_hazard_rate_bp": 1500,
+      "irreducible_floor_bp": 50,
+      "oasis_weight_bp": 6000,
+      "peer_weight_bp": 4000,
+      "max_nudge_delta_bp": 1300,
+      "variance_envelope_bp": 800
+    },
+    "earth_trans_climate_fibershed_imbalance": {
+      "base_hazard_rate_bp": 2300,
+      "irreducible_floor_bp": 100,
+      "towns_weight_bp": 5500,
+      "peer_weight_bp": 4500,
+      "max_nudge_delta_bp": 2100,
+      "variance_envelope_bp": 1200
+    },
+    "earth_pelagic_fiber_corridor_shortfall": {
+      "base_hazard_rate_bp": 1700,
+      "irreducible_floor_bp": 90,
+      "towns_weight_bp": 5500,
+      "peer_weight_bp": 4500,
+      "max_nudge_delta_bp": 1500,
+      "variance_envelope_bp": 850
+    }
+  },
+  "regime_shifts_bp": {
+    "COOPERATIVE_OPENING": -600,
+    "NEUTRAL_BUREAUCRACY": 0,
+    "REGULATORY_FRICTION": 800,
+    "TRADE_SHOCK": 1800,
+    "SYSTEMIC_CRISIS": 3200
+  },
+  "vignette_tiers": {
+    "T1": {
+      "label": "decaying_legacy_l7",
+      "dt_min_bp": 8001,
+      "f_eco_max_bp": 2999
+    },
+    "T2": {
+      "label": "seedbed_fracture",
+      "dt_min_bp": 6001,
+      "dt_max_bp": 8000,
+      "f_eco_min_bp": 3000,
+      "f_eco_max_bp": 4499
+    },
+    "T3": {
+      "label": "hybrid_spine",
+      "dt_min_bp": 3501,
+      "dt_max_bp": 6000,
+      "f_eco_min_bp": 4500,
+      "f_eco_max_bp": 6499
+    },
+    "T4": {
+      "label": "coherent_watershed",
+      "dt_min_bp": 501,
+      "dt_max_bp": 3500,
+      "f_eco_min_bp": 6500,
+      "f_eco_max_bp": 8199
+    },
+    "T5": {
+      "label": "thriving_collective",
+      "dt_max_bp": 500,
+      "f_eco_min_bp": 8200
+    }
+  },
+  "nu_fashion_invariants": {
+    "pfas_max_mg": 0,
+    "hexavalent_chromium_max_mg": 0,
+    "personal_garment_rfid_count": 0,
+    "op_purge_r0_lineage_max_ms": 50,
+    "style_commons_k_anonymity_min": 5,
+    "wearer_graph_zero_retention": true,
+    "fashion_influencer_banned": true,
+    "pattern_nesting_efficiency_min_bp": 9200,
+    "functional_loom_share_bp": 8500,
+    "artistic_loom_share_bp": 1500,
+    "visible_mending_exergy_max_bp": 1500,
+    "microfiber_trap_capture_min_bp": 9800,
+    "microfiber_trap_mesh_um": 50,
+    "textile_loft_quiet_max_cb": 650,
+    "pelagic_fiber_moisture_max_bp": 1100
+  },
+  "compliance_invariants": {
+    "zero_floats": true,
+    "reject_hardware_root_0x02": true,
+    "virtual_only_l7": true,
+    "r5_r6_zero_territorial_coercion_verified": true,
+    "hearth_isochrone_max_m": 200,
+    "necessary_labor_cap_min_wk": 900,
+    "fresh_successor_max_rep_bp": 1500
+  }
+}

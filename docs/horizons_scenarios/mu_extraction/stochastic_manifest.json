@@ -1,0 +1,139 @@
+{
+  "schema_version": "horizons-stochastic-manifest-v1",
+  "scenario_id": "SCN-MU-EXTRACTION",
+  "slug": "mu_extraction",
+  "wave": "D",
+  "quality_flag": 1,
+  "reference_watershed_id": "rio_claro_nbiome_06",
+  "towns_prior": {
+    "base_hazard_rate_bp": 1900,
+    "irreducible_floor_bp": 75,
+    "oasis_weight_bp": 6000,
+    "peer_weight_bp": 4000,
+    "max_nudge_delta_bp": 1700,
+    "variance_envelope_bp": 900,
+    "sponge_lag_wet_runoff_max_dip_bp": 1500,
+    "dry_baseflow_weir_floor_bp": 8000
+  },
+  "earth_prior": {
+    "base_hazard_rate_bp": 2800,
+    "irreducible_floor_bp": 120,
+    "towns_weight_bp": 6000,
+    "peer_weight_bp": 4000,
+    "max_nudge_delta_bp": 2600,
+    "variance_envelope_bp": 1400,
+    "default_regime": "REGULATORY_FRICTION",
+    "biotic_pump_canopy_floor_bp": 8000,
+    "culinary_ballast_floor_bp": 500,
+    "secondary_alloy_closure_floor_bp": 9500
+  },
+  "event_priors": {
+    "towns_compost_thermal_or_ash_quarantine_fault": {
+      "base_hazard_rate_bp": 1900,
+      "irreducible_floor_bp": 75,
+      "oasis_weight_bp": 6000,
+      "peer_weight_bp": 4000,
+      "max_nudge_delta_bp": 1700,
+      "variance_envelope_bp": 900
+    },
+    "towns_returnable_vessel_or_nitrate_spike": {
+      "base_hazard_rate_bp": 2000,
+      "irreducible_floor_bp": 50,
+      "oasis_weight_bp": 5500,
+      "peer_weight_bp": 4500,
+      "max_nudge_delta_bp": 1800,
+      "variance_envelope_bp": 1000
+    },
+    "earth_estuarine_eutrophication_or_dumping_pressure": {
+      "base_hazard_rate_bp": 2800,
+      "irreducible_floor_bp": 120,
+      "towns_weight_bp": 6000,
+      "peer_weight_bp": 4000,
+      "max_nudge_delta_bp": 2600,
+      "variance_envelope_bp": 1400
+    },
+    "earth_ballast_nutrient_closure_lag": {
+      "base_hazard_rate_bp": 2000,
+      "irreducible_floor_bp": 110,
+      "towns_weight_bp": 5500,
+      "peer_weight_bp": 4500,
+      "max_nudge_delta_bp": 1800,
+      "variance_envelope_bp": 1000
+    }
+  },
+  "regime_shifts_bp": {
+    "COOPERATIVE_OPENING": -600,
+    "NEUTRAL_BUREAUCRACY": 0,
+    "REGULATORY_FRICTION": 800,
+    "TRADE_SHOCK": 1800,
+    "SYSTEMIC_CRISIS": 3200
+  },
+  "vignette_tiers": {
+    "T1": {
+      "label": "decaying_legacy_l7",
+      "dt_min_bp": 8001,
+      "f_eco_max_bp": 2999
+    },
+    "T2": {
+      "label": "seedbed_fracture",
+      "dt_min_bp": 6001,
+      "dt_max_bp": 8000,
+      "f_eco_min_bp": 3000,
+      "f_eco_max_bp": 4499
+    },
+    "T3": {
+      "label": "hybrid_spine",
+      "dt_min_bp": 3501,
+      "dt_max_bp": 6000,
+      "f_eco_min_bp": 4500,
+      "f_eco_max_bp": 6499
+    },
+    "T4": {
+      "label": "coherent_watershed",
+      "dt_min_bp": 501,
+      "dt_max_bp": 3500,
+      "f_eco_min_bp": 6500,
+      "f_eco_max_bp": 8199
+    },
+    "T5": {
+      "label": "thriving_collective",
+      "dt_max_bp": 500,
+      "f_eco_min_bp": 8200
+    }
+  },
+  "mu_extraction_invariants": {
+    "landfill_diversion_min_bp": 9800,
+    "epa503_compost_min_mk": 328150,
+    "epa503_compost_hold_s": 259200,
+    "struvite_p_recovery_min_bp": 9000,
+    "struvite_reactor_min_mph": 8500,
+    "struvite_reactor_max_mph": 9200,
+    "tlud_pyrolysis_min_mk": 673150,
+    "tlud_pyrolysis_max_mk": 823150,
+    "hazardous_external_export_permitted": false,
+    "uddt_liquid_separation_min_bp": 9800,
+    "uddt_vault_max_pressure_pa": -25,
+    "returnable_vessel_wash_min_mk": 355150,
+    "returnable_vessel_min_cycles": 500,
+    "returnable_vessel_return_min_bp": 9500,
+    "yard_interior_max_cb": 900,
+    "residential_edge_max_cb": 450,
+    "phyto_greenbelt_min_m": 100,
+    "nutrient_return_radius_max_km": 150,
+    "river_nitrate_max_mg_per_l": 5,
+    "terra_preta_horizon_cm": 200,
+    "saharan_dust_conveyor_t_per_yr": 22000,
+    "estuarine_struvite_elemental_p_min_bp": 2000,
+    "estuarine_struvite_return_min_bp": 9500,
+    "phosphorus_decadal_leak_max_bp": 50
+  },
+  "compliance_invariants": {
+    "zero_floats": true,
+    "reject_hardware_root_0x02": true,
+    "virtual_only_l7": true,
+    "r5_r6_zero_territorial_coercion_verified": true,
+    "hearth_isochrone_max_m": 200,
+    "necessary_labor_cap_min_wk": 900,
+    "fresh_successor_max_rep_bp": 1500
+  }
+}
