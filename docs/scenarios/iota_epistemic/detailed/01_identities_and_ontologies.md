@@ -105,6 +105,47 @@ col:EpistemicReplicationAndAlexandriaShape
         sh:minInclusive 1 ;
         sh:minCount 1 ; sh:maxCount 1 ;
     ] .
+
+col:AlmanacEpistemicSyncProjectionShape
+    a sh:NodeShape ;
+    sh:targetClass col:AlmanacLivingNetworkSyncIntent ;
+    sh:closed true ;
+    sh:property [
+        sh:path col:epistemicProtocolSyncBp ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 0 ; sh:maxInclusive 10000 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:skillNetworkSyncBp ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 0 ; sh:maxInclusive 10000 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:laborNetworkSyncBp ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 0 ; sh:maxInclusive 10000 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:studentQueryR0PrivateVerified ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:innerEyeProjectionReadOnlyVerified ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:zeroCoerciveLaborScoringVerified ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] .
 ```
 
 ### Constitutional Cross-Property `SHACL-SPARQL` Invariants

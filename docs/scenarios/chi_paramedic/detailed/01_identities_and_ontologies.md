@@ -85,7 +85,7 @@ col:ChiZeroLlmTraumaPrimaryAndPeerRespiteClinicNodeShape a sh:NodeShape ;
         sh:datatype xsd:boolean ;
         sh:hasValue true ;
         sh:minCount 1 ; sh:maxCount 1 ;
-        sh:description "Patient controls whether to integrate pocket-drive exam data and measured Assets into their persistent R0 chart and optional Scenario Tau Third Eye lens."
+        sh:description "Patient controls whether to integrate pocket-drive exam data and measured Assets into their persistent R0 chart and optional Scenario Tau Inner Eye lens."
     ] ;
     sh:property [
         sh:path col:rightToDestroyPersonalDataGuaranteed ;

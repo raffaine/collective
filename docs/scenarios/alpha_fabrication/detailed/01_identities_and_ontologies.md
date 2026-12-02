@@ -118,7 +118,7 @@ To ensure that parametric blueprints are physically grounded in shop-floor inven
 
 ## 3.6 Canonical Rest-Loop Blueprint Ontologies (`SimpleKigumiWoodFrameBedBlueprintV50` & `ModularSpringSupportedMattressBlueprintV50`) & Cross-Scenario Federated `fBOM` Lineage
 
-To ground the initial **Rest & Recovery Loop** across the Oasis simulation (`Layer 1b` game/canary) and physical settlement life (`Scenario Zeta` bedrooms & `R0_GUEST` crisis shelters, `Scenario Sigma` circadian recovery shields, and `Scenario Tau`'s ***Third Eye*** `Vitality` and `Equilibrium` restorative-sleep actuation), Scenario Alpha defines two canonical multi-scenario blueprint classes:
+To ground the initial **Rest & Recovery Loop** across the Oasis simulation (`Layer 1b` game/canary) and physical settlement life (`Scenario Zeta` bedrooms & `R0_GUEST` crisis shelters, `Scenario Sigma` circadian recovery shields, and `Scenario Tau`'s ***Inner Eye*** `Vitality` and `Equilibrium` restorative-sleep actuation), Scenario Alpha defines two canonical multi-scenario blueprint classes:
 
 1. **Simple Knock-Down Kigumi Wood-Frame Bed (`alpha:SimpleKigumiWoodFrameBedBlueprintV50`, `urn:cid:bafkreibedframewoodkigumiv50`):**
    * **Intra-Alpha `DEVELOPED_INTERMEDIATE` Pre-Cut Wood Short-Circuit & `Scenario Eta` Timber Lineage:** Consumes kiln-dried hardwood/softwood originating from `Scenario Eta` (`SCN-ETA-FORESTRY`). When `Scenario Alpha`'s Domain B Crib holds pre-dimensioned `DEVELOPED_INTERMEDIATE` bed rails (`40,000 x 140,000 x 2,000,000 um`), corner posts (`90,000 x 90,000 x 850,000 um`), and 14 cambered spring slats (`20,000 x 70,000 x 1,380,000 um`), `AlphaKigumiWoodFrameBedBlueprintProcess` bypasses rough-sawing and 4-side planing (`preCutDevelopedStockShortCircuit == true`) and mills interlocking tapered Kigumi mortise-and-tenon joints directly.
@@ -599,7 +599,7 @@ alpha:SimpleKigumiWoodFrameBedBlueprintShape a sh:NodeShape ;
         sh:datatype xsd:boolean ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
-        sh:message "Rest-loop bed frames must bind restorative sleep actuation for Scenario Sigma and Scenario Tau Third Eye Vitality/Equilibrium assets."
+        sh:message "Rest-loop bed frames must bind restorative sleep actuation for Scenario Sigma and Scenario Tau Inner Eye Vitality/Equilibrium assets."
     ] .
 
 alpha:ModularSpringSupportedMattressBlueprintShape a sh:NodeShape ;

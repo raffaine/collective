@@ -387,4 +387,65 @@ kappa:CollectiveEmpiricalTrustGraduationShape a sh:NodeShape ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
     ] .
+
+kappa:AlmanacLivingNetworkSyncShape a sh:NodeShape ;
+    sh:targetClass kappa:AlmanacLivingNetworkSyncIntent ;
+    sh:closed true ;
+    sh:ignoredProperties ( <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ) ;
+    sh:property [
+        sh:path kappa:epistemicProtocolSyncBp ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 0 ;
+        sh:maxInclusive 10000 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:description "Sincronia somente-leitura dos protocolos praticados pelo membro frente as atualizacoes replicadas N >= 3 do Cenario Iota em Alexandria (0..10.000 bp)."
+    ] ;
+    sh:property [
+        sh:path kappa:skillNetworkSyncBp ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 0 ;
+        sh:maxInclusive 10000 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:description "Sincronia privada em R0 das trilhas BKT, janelas de recencia e bolsas Anti-Martirio (0..10.000 bp)."
+    ] ;
+    sh:property [
+        sh:path kappa:laborNetworkSyncBp ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 0 ;
+        sh:maxInclusive 10000 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:description "Harmonia sazonal nao-coercitiva com os pulsos vivos de trabalho comunitario dos Cenarios Sigma/Pi (respeitando congelamento em Licenca-Cuidado; jamais uma cota)."
+    ] ;
+    sh:property [
+        sh:path kappa:innerEyeProjectionReadOnlyVerified ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path kappa:zeroCoerciveLaborScoringVerified ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "As projecoes de sincronia do Almanac e do Olho Interior (Inner Eye) JAMAIS podem impor cotas produtivistas, rankings publicos ou pontuacao coercitiva de trabalho."
+    ] ;
+    sh:property [
+        sh:path kappa:publicMistakeTelemetryPermitted ;
+        sh:hasValue false ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path kappa:r0PersonalLifeModelPublicExposureCount ;
+        sh:hasValue 0 ;
+        sh:datatype xsd:long ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] .
 ```

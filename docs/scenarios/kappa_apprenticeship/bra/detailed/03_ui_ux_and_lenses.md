@@ -89,6 +89,35 @@ Permite que aprendizes e guardiões pratiquem respostas de emergência em gêmeo
 ### 2.4 Lente 4: Lente do Ciclo de Vida do Nó, Bolsas Anti-Martírio & Retrofits Estágio II
 Exibe o score de 5 pilares $\mathcal{F}_{\mathrm{node}} \in [0, 10.000\,\mathrm{bp}]$, o quadro de bolsas prioritárias `MentorshipFellowshipOffer` (acionadas quando a concentração de especialistas excede $4.000\,\mathrm{bp}$), a emissão com 1 toque do passe Via 4 `AnonymousLearnerCuriosityPassV50` e a fila de retrofits `OpenLOTO-50ms`.
 
+### 2.5 Lente 5: `Almanac` (*O Almanaque*) — App Vivo de Epistemologia, Ofícios & Rede de Trabalho (`LENS-KAPPA-IOTA-ALMANAC`, `/l6/almanac` $\longrightarrow$ Sincronia Opcional no `Olho Interior` / `Inner Eye`)
+Unifica o **`Cenário Iota`** (comum epistemológico vivo) e o **`Cenário Capa`** (aprendizagem de ofícios e descentralização de saberes) aos pulsos não-coercitivos de trabalho comunitário (`Cenários Sigma`/`Pi`), projetando um resumo opcional e estritamente somente-leitura no **`Olho Interior` (*Inner Eye*)** do morador (`/l6/tau/inner-eye`):
+
+```text
++------------------------------------------------------------------------------+
+| [LENS-KAPPA-IOTA-ALMANAC] ALMANAC — REDE VIVA EPISTEMOLÓGICA, OFÍCIOS & TRAB.|
+| Escopo: R0_LOCAL_ONLY | 0 Cotas | 0 Notas Públicas | 0 Barras de Estresse %  |
++------------------------------------------------------------------------------+
+| 1. SINCRONIA EPISTEMOLÓGICA VIVA (Cenário Iota — Alexandria N >= 3):         |
+|  * Atualizações de Protocolo (2):                                            |
+|    -> Curva de Secagem Solar de Madeiras (Replicado em 4 Nós, <= 50 bp)      |
+|    -> Guia de Fermentação Natural a Frio (Resultado Nulo Publicado)          |
+|  * Convite Aberto de Replicação: Ensaio de Umidade em Terra Preta (2/3 Nós)  |
++------------------------------------------------------------------------------+
+| 2. SINCRONIA DE OFÍCIOS & APRENDIZAGEM (Cenário Capa — BKT Privado em R0):   |
+|  * Trilhas BKT Ativas: CNC Madeira 9.650 bp [Pronto p/ Banca] | Forno 8.900  |
+|  * Janelas de Recência: Todas Ativas (Congelamento Sigma Pronto)             |
+|  * Alerta Anti-Martírio (>4.000 bp): Pasteurizador Precisa de Novos Pares T2 |
++------------------------------------------------------------------------------+
+| 3. PULSO VIVO DE TRABALHO COMUNITÁRIO (Cenários Sigma / Pi — Não-Coercitivo):|
+|  * Mutirão da Padaria & Massas da Colheita (Sáb Manhã — 2 Guardiões)         |
+|  * Lacuna MeshGrowthBeacon: k = 1 Retífica no Vale Sul (Bolsa de Mentoria)   |
++------------------------------------------------------------------------------+
+| PROJEÇÃO OPCIONAL NO OLHO INTERIOR (IotaKappaAlmanacToInnerEyeMontageV50):   |
+|  * Projeção Somente-Leitura em R0 -> Olho Interior (/l6/tau/inner-eye) [ON]  |
+|    (Alimenta Iluminação, Ressonância & Soberania | 0 Escrita | 0 Cobranças)  |
++------------------------------------------------------------------------------+
+```
+
 ---
 
 ## 3. Funtor Determinístico de Localização SI de Borda (`SCN-KAPPA-APPRENTICE`)

@@ -245,6 +245,64 @@ Every intent emitted by `IotaEpistemicMetrologyAndReplicationNode` (Domain A) or
 }
 ```
 
+### 2.3 Montage 3: `IotaKappaAlmanacToInnerEyeMontageV50` (*`Almanac` Living Epistemic, Skill & Labor Commons Sync $\longrightarrow$ Optional Read-Only `Inner Eye` Projection*)
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "col": "https://w3id.org/collective/v1/",
+    "montageId": "col:montageId",
+    "montageType": "col:montageType",
+    "anchorNodeClass": "col:anchorNodeClass",
+    "epistemicProtocolSyncBp": "col:epistemicProtocolSyncBp",
+    "skillNetworkSyncBp": "col:skillNetworkSyncBp",
+    "laborNetworkSyncBp": "col:laborNetworkSyncBp",
+    "studentQueryR0PrivateVerified": "col:studentQueryR0PrivateVerified",
+    "innerEyeProjectionReadOnlyVerified": "col:innerEyeProjectionReadOnlyVerified",
+    "zeroCoerciveLaborScoringVerified": "col:zeroCoerciveLaborScoringVerified",
+    "montageStages": "col:montageStages",
+    "stageOrder": "col:stageOrder",
+    "scenarioSlug": "col:scenarioSlug",
+    "intentDispatched": "col:intentDispatched",
+    "storageVolumeCm3": "col:storageVolumeCm3",
+    "transportMassMg": "col:transportMassMg"
+  },
+  "montageId": "urn:uuid:47e6f504-321a-4151-bc45-546372819056",
+  "montageType": "IotaKappaAlmanacToInnerEyeMontageV50",
+  "anchorNodeClass": "IotaAlexandriaCommonsAndRagBinderyNode",
+  "epistemicProtocolSyncBp": 9200,
+  "skillNetworkSyncBp": 9500,
+  "laborNetworkSyncBp": 8850,
+  "studentQueryR0PrivateVerified": true,
+  "innerEyeProjectionReadOnlyVerified": true,
+  "zeroCoerciveLaborScoringVerified": true,
+  "montageStages": [
+    {
+      "stageOrder": 1,
+      "scenarioSlug": "iota_epistemic",
+      "intentDispatched": "OntologicalParameterCalibrationProposal",
+      "storageVolumeCm3": 1,
+      "transportMassMg": 1
+    },
+    {
+      "stageOrder": 2,
+      "scenarioSlug": "kappa_apprenticeship",
+      "intentDispatched": "AlmanacLivingNetworkSyncIntent",
+      "storageVolumeCm3": 1,
+      "transportMassMg": 1
+    },
+    {
+      "stageOrder": 3,
+      "scenarioSlug": "tau_genesis",
+      "intentDispatched": "InnerEyePersonalStewardshipManifestIntent",
+      "storageVolumeCm3": 1,
+      "transportMassMg": 1
+    }
+  ]
+}
+```
+
 ---
 
 ## 3. Autopoietic Node & Ontology Lifecycle Intents (`v3.3`)

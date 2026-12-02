@@ -96,21 +96,21 @@ Verifica os **6 Portões Obrigatórios** antes de permitir a fusão celular (`CE
 
 ---
 
-## 5. Lente 4: "Terceiro Olho" (*Third Eye*) — A Lente Pessoal $R_0$ de 5 Pilares & Fidelidade Epistêmica (`/l6/tau/third-eye`)
+## 5. Lente 4: "Olho Interior" (*Inner Eye*) — A Lente Pessoal $R_0$ de 5 Pilares & Fidelidade Epistêmica (`/l6/tau/inner-eye`)
 
 ### 5.1 Filosofia de Design & Paleta de Nomes Conviviais (Substituindo o Jargão Técnico *"LifeOS"*)
-Para abandonar o som tecnocrático de sistema operacional de *"LifeOS"*, esta lente de reflexão e guarda da própria vida $100\%$ local em $R_0$ (`r0:local_only`, `r0PersonalLifeModelPublicExposureCount == 0`) adota o título **"Terceiro Olho" (*Third Eye*)** — simbolizando percepção interior e honestidade epistêmica — enquanto permite que cada guardião escolha em seu grafo local $G_{\mathrm{dialect}}$ entre sugestões de nomes calorosos e não-corporativos:
-* ***Terceiro Olho (Third Eye)*** — visão interior capaz de distinguir a realidade material vivida de uma ilusão puramente virtual.
+Para abandonar o som tecnocrático de sistema operacional de *"LifeOS"*, esta lente de reflexão e guarda da própria vida $100\%$ local em $R_0$ (`r0:local_only`, `r0PersonalLifeModelPublicExposureCount == 0`) adota o título **"Olho Interior" (*Inner Eye*)** — simbolizando percepção interior e honestidade epistêmica — enquanto permite que cada guardião escolha em seu grafo local $G_{\mathrm{dialect}}$ entre sugestões de nomes calorosos e não-corporativos:
+* ***Olho Interior (Inner Eye)*** — visão interior capaz de distinguir a realidade material vivida de uma ilusão puramente virtual.
 * ***A Bússola Interior (The Inner Compass)*** — orientação autônoma alinhada ao norte escolhido pela própria pessoa, livre de relógios produtivistas externos.
 * ***As Cinco Lareiras (The Five Hearths)*** — o cuidado cotidiano com as cinco chamas da vida (corpo, mente, vínculos, sabedoria e autonomia material).
 * ***O Astrolábio Pessoal (Personal Astrolabe)*** — instrumento para mirar onde se está em relação à própria constelação de ambições e estilo de vida.
 * ***O Espelho Calmo (The Quiet Mirror)*** — reflete tanto o estado atual quanto há quanto tempo não se toca a base material de cada ativo.
 
-### 5.2 Os Quatro Pilares Arquiteturais do "Terceiro Olho": Uso Opcional, Ativos Governados pelos Domínios, Modelos como Filtros de Projeção & Soberania Real de Independência da Camada 7
-1. **Ferramenta de Síntese 100% Opcional (`thirdEyeUsageStrictlyOptional == true`):**
-   * **Ninguém jamais é obrigado a usar o Terceiro Olho.** Todas as informações subjacentes estão sempre disponíveis diretamente através das lentes nativas da Camada 6 de cada domínio (lente clínica do `Cenário Qui`, despensa/cozinha do `Cenário Gama`, caderno $R_0$ do `Cenário Capa`, lente de descanso do `Cenário Sigma`, etc.). O Terceiro Olho é simplesmente uma síntese opcional para quem deseja uma bússola de 5 indicadores no dia a dia.
+### 5.2 Os Quatro Pilares Arquiteturais do "Olho Interior": Uso Opcional, Ativos Governados pelos Domínios, Modelos como Filtros de Projeção & Soberania Real de Independência da Camada 7
+1. **Ferramenta de Síntese 100% Opcional (`innerEyeUsageStrictlyOptional == true`):**
+   * **Ninguém jamais é obrigado a usar o Olho Interior.** Todas as informações subjacentes estão sempre disponíveis diretamente através das lentes nativas da Camada 6 de cada domínio (lente clínica do `Cenário Qui`, despensa/cozinha do `Cenário Gama`, caderno $R_0$ do `Cenário Capa`, lente de descanso do `Cenário Sigma`, etc.). O Olho Interior é simplesmente uma síntese opcional para quem deseja uma bússola de 5 indicadores no dia a dia.
 2. **Ativos Definidos & Governados pelos Cenários de Domínio (`domainScenarioManagedAssets == true`):**
-   * O Terceiro Olho não inventa métricas arbitrárias de autoajuda; os próprios cenários de domínio definem quais são os **Ativos (`PersonalStewardshipAssetV50`)**, em qual nível de decaimento operam (`TIER_0_INVARIANT_ANCHOR` a `TIER_3_METABOLIC_DAILY_ASSET`) e como a **Fidelidade Epistêmica da Aferição ($F_k(t)$)** cai sem reavaliação (em certos ativos estruturais, de vínculo ou de ofício a fidelidade quase não cai por longos períodos, enquanto marcadores metabólicos ou clínicos exigem base material mais recente):
+   * O Olho Interior não inventa métricas arbitrárias de autoajuda; os próprios cenários de domínio definem quais são os **Ativos (`PersonalStewardshipAssetV50`)**, em qual nível de decaimento operam (`TIER_0_INVARIANT_ANCHOR` a `TIER_3_METABOLIC_DAILY_ASSET`) e como a **Fidelidade Epistêmica da Aferição ($F_k(t)$)** cai sem reavaliação (em certos ativos estruturais, de vínculo ou de ofício a fidelidade quase não cai por longos períodos, enquanto marcadores metabólicos ou clínicos exigem base material mais recente):
      * **1. Vitalidade (*Bem-Estar Físico*):** Conduzida pelo **`Cenário Qui`** (ativos clínicos e biomarcadores), **`Cenário Sigma`** (recuperação ergonômica e sono) e **`Cenário Gama`** (alimentação saudável e metabolismo).
      * **2. Equilíbrio (*Bem-Estar Mental e Somático*):** Conduzido pelo **`Cenário Qui`** e **`Cenário Sigma`** (calma do sistema nervoso, imunidade ao burnout e co-regulação somática com animais companheiros), além do **`Cenário Lambda`** (catarse musical/artística), **`Cenário Eta`** (imersão florestal) e **`Cenário Psi`** (paz relacional).
      * **3. Ressonância (*Bem-Estar Social e Afetivo*):** Conduzida pelo **`Cenário Ômicron`** (parentesco escolhido e núcleos de cuidado), **`Cenário Delta`** & **`Cenário Fi`** (laços intergeracionais com crianças e anciãos), **`Cenário Lambda`** (festas e rodas de música) e **`Cenário Psi`** (convivialidade sem atrito).
@@ -119,14 +119,14 @@ Para abandonar o som tecnocrático de sistema operacional de *"LifeOS"*, esta le
 3. **Modelos como Simples Filtros Somente-Leitura de Projeção (`PersonalLifestyleAmbitionModelV50`, `modelIsReadOnlyProjectionFilter == true`, `normativeProductivityTyrannyBanned == true`):**
    * Um **Modelo (`FivePillarPersonalStewardshipModelV50`)** jamais altera a realidade subjacente dos Ativos; ele apenas lê o estado desses Ativos e aplica um filtro personalizado (ex.: *Minimalista Contemplativo & Artesão Polímata*, *Provedor Familiar Híbrido*, *Temporada de Cura e Restauração*) para projetar os 5 indicadores que guiam o dia a dia.
 4. **A Verdadeira Soberania Reflete a Independência da Camada 7 & a Vida Coletiva com Humanos e o Planeta (`trueSovereigntyMeasuresLayer7Independence == true`):**
-   * Na mentalidade legada da Camada 7, "soberania material" é confundida com riqueza financeira — mas **a soberania financeira é uma ilusão que nos conduz ao caminho errado**. No Terceiro Olho, a **Soberania** mede **quão independente da Camada 7 você é ($10.000 - D_t$)**, pois a verdadeira soberania e a verdadeira liberdade residem na experiência de vida coletiva com outros humanos e com o planeta. A reserva fiduciária pessoal em $R_0$ (`R0PersonalFiatVaultAndStatutoryComplianceIntent`) aparece apenas como uma ponte transitória cujo peso diminui à medida que a soberania coletiva e ecológica se aproxima de $10.000\,\mathrm{bp}$.
-5. **Dinâmica do Vetor Duplo dos Ativos (`PersonalStewardshipAssetV50`: $\vec{A}_k(t) = \langle S_k(t), F_k(t) \rangle$) & Eventos Planejados/Não-Planejados (`ThirdEyePersonalStewardshipManifestIntent`, `PersonalStewardshipEventIntent`):**
+   * Na mentalidade legada da Camada 7, "soberania material" é confundida com riqueza financeira — mas **a soberania financeira é uma ilusão que nos conduz ao caminho errado**. No Olho Interior, a **Soberania** mede **quão independente da Camada 7 você é ($10.000 - D_t$)**, pois a verdadeira soberania e a verdadeira liberdade residem na experiência de vida coletiva com outros humanos e com o planeta. A reserva fiduciária pessoal em $R_0$ (`R0PersonalFiatVaultAndStatutoryComplianceIntent`) aparece apenas como uma ponte transitória cujo peso diminui à medida que a soberania coletiva e ecológica se aproxima de $10.000\,\mathrm{bp}$.
+5. **Dinâmica do Vetor Duplo dos Ativos (`PersonalStewardshipAssetV50`: $\vec{A}_k(t) = \langle S_k(t), F_k(t) \rangle$) & Eventos Planejados/Não-Planejados (`InnerEyePersonalStewardshipManifestIntent`, `PersonalStewardshipEventIntent`):**
    * **Estado $S_k(t)$ (`assetStateScoreBp`):** Decai segundo o nível governado pelo domínio (`TIER_0` invariante a `TIER_3` metabólico diário) e é atualizado por **Eventos Planejados de Atuação (`PLANNED_ACTUATION_EVENT`)** ou **Eventos / Choques Não-Planejados (`UNPLANNED_LIFE_SHOCK_EVENT`)**.
    * **Fidelidade Epistêmica da Aferição $F_k(t)$ (`assetFidelityScoreBp`):** Acompanha `lastMaterialGroundingElapsedMs` conforme a curva do domínio (mudando para uma **névoa pontilhada de "Miragem Virtual" `[NÉVOA!]`** quando um ativo que exige aferição material ficou puramente virtual).
 
 ```
 +-----------------------------------------------------------------------------------+
-| [COLETIVO L6 — R0 PRIVADO & OPCIONAL] "TERCEIRO OLHO" (A BÚSSOLA INTERIOR)  [v3.3]|
+| [COLETIVO L6 — R0 PRIVADO & OPCIONAL] "OLHO INTERIOR" (A BÚSSOLA INTERIOR)  [v3.3]|
 | Filtro Somente-Leitura: [Minimalista Contemplativo & Artesão] | Exposição: 0      |
 +-----------------------------------------------------------------------------------+
 | BÚSSOLA DOS 5 PILARES (Projetada dos Ativos dos Domínios — Uso 100% Opcional):    |
@@ -146,9 +146,12 @@ Para abandonar o som tecnocrático de sistema operacional de *"LifeOS"*, esta le
 |  | Vigor & Nutrição (Gama/Sigma)     | TIER_3 |  91,00% |  97,50%  | Há 4h  [M] | |
 |  | Co-Regulação c/ Cão (Sigma/Lambda)| TIER_3 |  96,00% |  99,00%  | Há 2h  [M] | |
 |  | Marcenaria CNC & Luthieria (Capa) | TIER_2 |  95,00% |  99,00%  | Queda Lenta| |
+|  | Rede Viva Almanac (Iota/Capa/Sig) | TIER_2 |  91,80% |  98,00%  | Só-Leitura | |
 |  | Exame de Sangue & Pressão (Qui)   | TIER_1 |  89,00% |  38,00%  | 7m [NÉVOA!]| |
 |  | Ponte Transitória Passe-Livre(Tau)| TIER_1 |  94,00% |  64,00%  | 28d    [~] | |
 |  +-----------------------------------+--------+---------+----------+------------+ |
+|  [SINCRONIA ALMANAC] Epistemologia Viva (2 Atualiz. Iota), Ofícios (BKT/Bolsas) & |
+|                      Pulso de Trabalho (Sigma/Pi) em modo somente-leitura (0 cota)|
 |  [NÉVOA!] Aviso de Honestidade Epistêmica: O Estado de "Exame de Sangue & Pressão"|
 |           no Cenário Qui (89%) é uma PROJEÇÃO VIRTUAL (Fidelidade 38%). Toque para|
 |           abrir a lente nativa do Cenário Qui se desejar reancorar na matéria.    |
@@ -163,6 +166,6 @@ Para abandonar o som tecnocrático de sistema operacional de *"LifeOS"*, esta le
 |  • Pacote: Exame de Sangue & Pressão (Fidelidade 38% [NÉVOA!] -> 100% [M])        |
 |  [ Integrar Ativo ao Grafo R0 ]  [ Replicar Shards Cegos ]  [ Destruir Registro ] |
 +-----------------------------------------------------------------------------------+
-|   [ Abrir Lentes Nativas dos Domínios (Qui/Gama/Capa) ]  [ Trocar Filtro Modelo ] |
+|   [ Abrir Almanac (/l6/almanac) ]  [ Lentes Nativas ]  [ Trocar Filtro Modelo ]   |
 +-----------------------------------------------------------------------------------+
 ```

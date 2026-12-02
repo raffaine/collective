@@ -216,6 +216,27 @@ Permanently removes the Layer 7 institutional suspicion discount (`l7EpistemicDi
 }
 ```
 
+### 2.8 `AlmanacLivingNetworkSyncIntent` (`IotaKappaAlmanacToInnerEyeMontageV50` — Optional Read-Only Projection Into `Inner Eye`)
+Bridges `Scenario Iota` (living $N \ge 3$ replicated empirical updates & inquiries), `Scenario Kappa` ($R_0$-private `BKT` skill paths, recency refreshers, Anti-Martyrdom fellowships), and `Scenario Sigma`/`Pi` (non-coercive community labor pulses) into the **`Almanac`** app (`/l6/almanac`) and projects a strictly optional, read-only, $R_0$-local sync asset (`AlmanacEpistemicSkillLaborAssetV50`) into **`Inner Eye`** (`/l6/tau/inner-eye`):
+
+```json
+{
+  "@context": "urn:cid:bafkreikappa33contextv50",
+  "id": "urn:uuid:7a01a012-3300-4000-8000-000000000012",
+  "type": ["AlmanacLivingNetworkSyncIntent", "AlmanacEpistemicSkillLaborAssetV50"],
+  "montageType": "IotaKappaAlmanacToInnerEyeMontageV50",
+  "epistemicProtocolSyncBp": 9200,
+  "skillNetworkSyncBp": 9500,
+  "laborNetworkSyncBp": 8850,
+  "pendingIotaProtocolRevisionsCount": 2,
+  "antiMartyrdomFellowshipsOpenCount": 3,
+  "innerEyeProjectionReadOnlyVerified": true,
+  "zeroCoerciveLaborScoringVerified": true,
+  "publicMistakeTelemetryPermitted": false,
+  "r0PersonalLifeModelPublicExposureCount": 0
+}
+```
+
 ---
 
 ## 3. Deterministic 3-Tier Layer 4 Solver Cascade (`SCN-KAPPA-APPRENTICE`)

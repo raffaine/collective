@@ -85,7 +85,7 @@ col:ChiZeroLlmTraumaPrimaryAndPeerRespiteClinicNodeShape a sh:NodeShape ;
         sh:datatype xsd:boolean ;
         sh:hasValue true ;
         sh:minCount 1 ; sh:maxCount 1 ;
-        sh:description "O paciente decide livremente se integra os dados e Ativos do drive de bolso ao seu prontuário R0 e à lente opcional Terceiro Olho do Cenário Tau."
+        sh:description "O paciente decide livremente se integra os dados e Ativos do drive de bolso ao seu prontuário R0 e à lente opcional Olho Interior do Cenário Tau."
     ] ;
     sh:property [
         sh:path col:rightToDestroyPersonalDataGuaranteed ;

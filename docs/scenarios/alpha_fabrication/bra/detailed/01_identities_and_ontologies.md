@@ -118,7 +118,7 @@ Para garantir que as plantas paramétricas estejam fisicamente ancoradas no inve
 
 ## 3.6 Ontologias das Plantas Canônicas do Laço de Descanso (`SimpleKigumiWoodFrameBedBlueprintV50` & `ModularSpringSupportedMattressBlueprintV50`) & Linhagem Federada `fBOM` Trans-Cenários
 
-Para ancorar o **Laço Fundamental de Descanso & Recuperação** tanto na simulação Oásis (`Camada 1b`, jogo & ambiente canário) quanto na vida física do território (quartos domésticos e abrigos de santuário `R0_GUEST` do `Cenário Zeta`, escudos de recuperação circadiana do `Cenário Sigma` e atuação restauradora do sono sobre os ativos de `Vitalidade` e `Equilíbrio` d'***O Terceiro Olho*** no `Cenário Tau`), o Cenário Alfa define duas classes ontológicas de plantas multi-cenário:
+Para ancorar o **Laço Fundamental de Descanso & Recuperação** tanto na simulação Oásis (`Camada 1b`, jogo & ambiente canário) quanto na vida física do território (quartos domésticos e abrigos de santuário `R0_GUEST` do `Cenário Zeta`, escudos de recuperação circadiana do `Cenário Sigma` e atuação restauradora do sono sobre os ativos de `Vitalidade` e `Equilíbrio` d'***O Olho Interior*** no `Cenário Tau`), o Cenário Alfa define duas classes ontológicas de plantas multi-cenário:
 
 1. **Cama Simples Desmontável de Madeira com Encaixes Kigumi (`alpha:SimpleKigumiWoodFrameBedBlueprintV50`, `urn:cid:bafkreibedframewoodkigumiv50`):**
    * **Atalho Intra-Alfa de Madeira Pré-Cortada `DEVELOPED_INTERMEDIATE` & Linhagem Florestal do `Cenário Eta`:** Consome madeira de manejo seca em estufa originada no `Cenário Eta` (`SCN-ETA-FORESTRY`). Quando o Almoxarifado do Domínio B do `Cenário Alfa` já detém longarinas de cama pré-cortadas `DEVELOPED_INTERMEDIATE` (`40.000 x 140.000 x 2.080.000 um`), pés de canto (`90.000 x 90.000 x 850.000 um`) e 14 ripas abauladas de estrado (`20.000 x 70.000 x 1.380.000 um`), o processo `AlphaKigumiWoodFrameBedBlueprintProcess` ignora a serra bruta e a plaina de 4 faces (`preCutDevelopedStockShortCircuit == true`) e usina diretamente as furas e cunhas cônicas Kigumi.
@@ -599,7 +599,7 @@ alpha:SimpleKigumiWoodFrameBedBlueprintShape a sh:NodeShape ;
         sh:datatype xsd:boolean ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
-        sh:message "Estruturas de cama do laco de descanso devem vincular a atuacao de sono restaurador para o Cenario Sigma e os ativos de Vitalidade/Equilibrio d'O Terceiro Olho no Cenario Tau."
+        sh:message "Estruturas de cama do laco de descanso devem vincular a atuacao de sono restaurador para o Cenario Sigma e os ativos de Vitalidade/Equilibrio d'O Olho Interior no Cenario Tau."
     ] .
 
 alpha:ModularSpringSupportedMattressBlueprintShape a sh:NodeShape ;

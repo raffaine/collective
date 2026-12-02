@@ -387,4 +387,65 @@ kappa:CollectiveEmpiricalTrustGraduationShape a sh:NodeShape ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
     ] .
+
+kappa:AlmanacLivingNetworkSyncShape a sh:NodeShape ;
+    sh:targetClass kappa:AlmanacLivingNetworkSyncIntent ;
+    sh:closed true ;
+    sh:ignoredProperties ( <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ) ;
+    sh:property [
+        sh:path kappa:epistemicProtocolSyncBp ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 0 ;
+        sh:maxInclusive 10000 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:description "Read-only alignment of the member's practiced protocols against newly replicated Scenario Iota N >= 3 Alexandria updates (0..10,000 bp)."
+    ] ;
+    sh:property [
+        sh:path kappa:skillNetworkSyncBp ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 0 ;
+        sh:maxInclusive 10000 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:description "Read-only R0-private alignment of BKT craft tracks, recency windows, and Anti-Martyrdom fellowship invitations (0..10,000 bp)."
+    ] ;
+    sh:property [
+        sh:path kappa:laborNetworkSyncBp ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 0 ;
+        sh:maxInclusive 10000 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:description "Non-coercive seasonal harmony with community Scenario Sigma/Pi labor pulses (honoring Care Leave freezes; never a quota)."
+    ] ;
+    sh:property [
+        sh:path kappa:innerEyeProjectionReadOnlyVerified ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path kappa:zeroCoerciveLaborScoringVerified ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Almanac and Inner Eye sync projections MUST NEVER enforce productivity quotas, public rankings, or coercive labor scores."
+    ] ;
+    sh:property [
+        sh:path kappa:publicMistakeTelemetryPermitted ;
+        sh:hasValue false ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path kappa:r0PersonalLifeModelPublicExposureCount ;
+        sh:hasValue 0 ;
+        sh:datatype xsd:long ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] .
 ```

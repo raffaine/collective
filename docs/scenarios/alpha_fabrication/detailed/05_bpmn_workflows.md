@@ -364,7 +364,7 @@ flowchart TD
 
 ### 2.6 Rest-Loop Paired Blueprints-as-Workflows: Knock-Down Kigumi Wood-Frame Bed & Federated Glue-Free Spring-Supported Mattress (`AlphaRestLoopBedAndMattressCompositeProcess`)
 
-To support the initial **Rest & Recovery Loop** in the Oasis simulation (`Layer 1b` game/canary) and in real-life domestic/sanctuary bedrooms (`Scenario Zeta`, `Scenario Sigma`, and `Scenario Tau`'s ***Third Eye*** `Vitality` & `Equilibrium` restorative-sleep actuation), `col-orchestratord` executes the federated cross-scenario BPMN workflow below—sourcing inputs from **`Scenario Eta`** (managed timber), **`Scenario Mu`** (salvaged `SAE 1070` spring steel & recycled TPU 95A spools), **`Scenario Theta`** (384 stress-relief tempered helical coil springs), **`Scenario Nu`** (sewn hemp/cotton pocket sleeves, carded sheep's wool + coconut-coir comfort batting & 360-degree zippered linen ticking), and **`Scenario Alpha`** (`DEVELOPED_INTERMEDIATE` pre-cut bed rails/slats with rough-saw bypass, 3D-printed TPU dampers & gyroid edge bolsters, and walking-foot assembly), and handing off the complete `61.30 kg` bed + mattress bundle to **`Scenario Beta`**:
+To support the initial **Rest & Recovery Loop** in the Oasis simulation (`Layer 1b` game/canary) and in real-life domestic/sanctuary bedrooms (`Scenario Zeta`, `Scenario Sigma`, and `Scenario Tau`'s ***Inner Eye*** `Vitality` & `Equilibrium` restorative-sleep actuation), `col-orchestratord` executes the federated cross-scenario BPMN workflow below—sourcing inputs from **`Scenario Eta`** (managed timber), **`Scenario Mu`** (salvaged `SAE 1070` spring steel & recycled TPU 95A spools), **`Scenario Theta`** (384 stress-relief tempered helical coil springs), **`Scenario Nu`** (sewn hemp/cotton pocket sleeves, carded sheep's wool + coconut-coir comfort batting & 360-degree zippered linen ticking), and **`Scenario Alpha`** (`DEVELOPED_INTERMEDIATE` pre-cut bed rails/slats with rough-saw bypass, 3D-printed TPU dampers & gyroid edge bolsters, and walking-foot assembly), and handing off the complete `61.30 kg` bed + mattress bundle to **`Scenario Beta`**:
 
 ```mermaid
 flowchart TD
@@ -395,7 +395,7 @@ flowchart TD
 
     B_Join --> Metrology["Rest-Loop Metrology & Ergonomic Deflection Gate:<br/>Verify 3-Zone Lumbar Stiffness (4,200 N/m), 0 VOC & < 5 min Knock-Down Fit"]
     M_Assemble --> Metrology
-    Metrology --> BetaHandoff["Single-Trip Scenario Beta Milk-Run Handoff (ARTICULATED_TRIKE_TRAILER_180KG):<br/>Combined 61,300,000 mg (61.30 kg) & 274,000 cm^3 -> Actuates Zeta / Sigma / Tau Third Eye Rest Loop"]
+    Metrology --> BetaHandoff["Single-Trip Scenario Beta Milk-Run Handoff (ARTICULATED_TRIKE_TRAILER_180KG):<br/>Combined 61,300,000 mg (61.30 kg) & 274,000 cm^3 -> Actuates Zeta / Sigma / Tau Inner Eye Rest Loop"]
 ```
 
 ```xml
@@ -448,7 +448,7 @@ flowchart TD
                  collective:daemon="col-commonsd" />
     <sequenceFlow id="Flow_RL04" sourceRef="Gateway_JoinBedAndMattressStreams" targetRef="Task_AssembleGlueFreeMattressAndFlatPackBed" />
 
-    <serviceTask id="Task_QueueScenarioBetaSingleTrikeDeliveryAndBindRestLoop" name="Queue Single-Trip Scenario Beta ARTICULATED_TRIKE_TRAILER_180KG (61300000 mg, 274000 cm3) &amp; Register Rest-Loop Asset for Zeta/Sigma/Tau Third Eye"
+    <serviceTask id="Task_QueueScenarioBetaSingleTrikeDeliveryAndBindRestLoop" name="Queue Single-Trip Scenario Beta ARTICULATED_TRIKE_TRAILER_180KG (61300000 mg, 274000 cm3) &amp; Register Rest-Loop Asset for Zeta/Sigma/Tau Inner Eye"
                  collective:daemon="col-orchestratord" />
     <sequenceFlow id="Flow_RL05" sourceRef="Task_AssembleGlueFreeMattressAndFlatPackBed" targetRef="Task_QueueScenarioBetaSingleTrikeDeliveryAndBindRestLoop" />
 

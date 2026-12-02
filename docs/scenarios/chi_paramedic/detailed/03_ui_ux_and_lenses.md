@@ -75,7 +75,7 @@ All wire payloads remain strictly 64-bit integer SI / basis-point (`bp`) units (
 | NON-CUSTODIAL EXAM HANDOVER (LocalFirstR0PersonalPocketDriveV50):            |
 |  • Clinic Custody : FORBIDDEN (clinicCustodyOfPersonalMedicalDataForbidden)  |
 |  • Handed to You  : Notes + Measured Vitality/Equilibrium Assets (F=10000 bp)|
-|  • Your Choice    : [Selective R0 / Third Eye Integrate] or [Destroy Data]   |
+|  • Your Choice    : [Selective R0 / Inner Eye Integrate] or [Destroy Data]   |
 |  • Clinical Common: Only k>=5 Aggregate Counter Retained (0 Personal Data!)  |
 | LEDGER BILLING   : domesticCareTokenMinting == 0 (100% Unconditional Right)  |
 +------------------------------------------------------------------------------+

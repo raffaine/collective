@@ -190,9 +190,9 @@ where:
 
 ---
 
-## 5. Intent 5: `ThirdEyePersonalStewardshipManifestIntent` & `PersonalStewardshipEventIntent` ("Third Eye" Optional 5-Pillar $R_0$ Projection Filter Over Domain-Managed Assets & True Layer 7 Independence Sovereignty)
+## 5. Intent 5: `InnerEyePersonalStewardshipManifestIntent` & `PersonalStewardshipEventIntent` ("Inner Eye" Optional 5-Pillar $R_0$ Projection Filter Over Domain-Managed Assets & True Layer 7 Independence Sovereignty)
 
-Strictly inside the steward's private $R_0$ enclave (`r0:local_only`, `r0PersonalLifeModelPublicExposureCount: 0`), **"Third Eye"** (also referenced by convivial alternative names ***The Inner Compass***, ***The Five Hearths***, ***Personal Astrolabe***, or ***The Quiet Mirror***) is a **100% optional read-only projection lens (`thirdEyeUsageStrictlyOptional: true`, `modelIsReadOnlyProjectionFilter: true`)**—no one is ever required to use it, as all underlying information is always available directly in each scenario's native Layer 6 lenses. Rather than inventing disconnected metrics, **the Assets (`PersonalStewardshipAssetV50`), their decay tiers (`TIER_0`–`TIER_3`), and their Epistemic Fidelity decay curves (which in some structural or craft cases barely drop without reassessment) are driven by their native domain scenarios (`domainScenarioManagedAssets: true`)**:
+Strictly inside the steward's private $R_0$ enclave (`r0:local_only`, `r0PersonalLifeModelPublicExposureCount: 0`), **"Inner Eye"** (also referenced by convivial alternative names ***The Inner Compass***, ***The Five Hearths***, ***Personal Astrolabe***, or ***The Quiet Mirror***) is a **100% optional read-only projection lens (`innerEyeUsageStrictlyOptional: true`, `modelIsReadOnlyProjectionFilter: true`)**—no one is ever required to use it, as all underlying information is always available directly in each scenario's native Layer 6 lenses. Rather than inventing disconnected metrics, **the Assets (`PersonalStewardshipAssetV50`), their decay tiers (`TIER_0`–`TIER_3`), and their Epistemic Fidelity decay curves (which in some structural or craft cases barely drop without reassessment) are driven by their native domain scenarios (`domainScenarioManagedAssets: true`)**:
 * **Vitality** (*Physical Well-Being*): Driven by `Scenario Chi`, `Scenario Sigma`, and `Scenario Gamma`.
 * **Equilibrium** (*Mental & Somatic Well-Being*): Driven by `Scenario Chi`, `Scenario Sigma`, `Scenario Lambda`, `Scenario Eta`, and `Scenario Psi`.
 * **Resonance** (*Social & Relational Well-Being*): Driven by `Scenario Omicron`, `Scenario Delta`, `Scenario Phi`, `Scenario Lambda`, and `Scenario Psi`.
@@ -208,7 +208,7 @@ Strictly inside the steward's private $R_0$ enclave (`r0:local_only`, `r0Persona
   ],
   "@id": "urn:cid:sha256:5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c45",
   "@type": [
-    "tau:ThirdEyePersonalStewardshipManifestIntent",
+    "tau:InnerEyePersonalStewardshipManifestIntent",
     "tau:FivePillarPersonalStewardshipModelV50",
     "tau:PersonalLifestyleAmbitionModelV50",
     "tau:PersonalStewardshipAssetV50",
@@ -217,7 +217,7 @@ Strictly inside the steward's private $R_0$ enclave (`r0:local_only`, `r0Persona
     "tau:LocalFirstR0PersonalPocketDriveV50"
   ],
   "tau:r0PersonalLifeModelPublicExposureCount": 0,
-  "tau:thirdEyeUsageStrictlyOptional": true,
+  "tau:innerEyeUsageStrictlyOptional": true,
   "tau:domainScenarioManagedAssets": true,
   "tau:modelIsReadOnlyProjectionFilter": true,
   "tau:trueSovereigntyMeasuresLayer7Independence": true,
@@ -240,9 +240,9 @@ Strictly inside the steward's private $R_0$ enclave (`r0:local_only`, `r0Persona
 }
 ```
 
-### 5.1 Deterministic Read-Back Presented on the Personal $R_0$ "Third Eye" Lens
-> **DETERMINISTIC READ-BACK — `ThirdEyePersonalStewardshipManifestIntent` (`100% Optional Local R0 Filter`)**
-> * **Optionality & Read-Only Filter Guarantee:** Using Third Eye is 100% optional (`thirdEyeUsageStrictlyOptional == true`); all underlying Assets are managed by their native domain scenarios (`Chi`, `Sigma`, `Gamma`, `Lambda`, `Omicron`, `Iota`, `Kappa`, `Zeta`, `Omega`) and remain accessible in their own Layer 6 lenses. Your chosen Model (`MINIMALIST_CONTEMPLATIVE_AND_POLYMATH_ARTISAN`, `modelIsReadOnlyProjectionFilter == true`) simply filters those Assets into 5 day-to-day indicators.
+### 5.1 Deterministic Read-Back Presented on the Personal $R_0$ "Inner Eye" Lens
+> **DETERMINISTIC READ-BACK — `InnerEyePersonalStewardshipManifestIntent` (`100% Optional Local R0 Filter`)**
+> * **Optionality & Read-Only Filter Guarantee:** Using Inner Eye is 100% optional (`innerEyeUsageStrictlyOptional == true`); all underlying Assets are managed by their native domain scenarios (`Chi`, `Sigma`, `Gamma`, `Lambda`, `Omicron`, `Iota`, `Kappa`, `Zeta`, `Omega`) and remain accessible in their own Layer 6 lenses. Your chosen Model (`MINIMALIST_CONTEMPLATIVE_AND_POLYMATH_ARTISAN`, `modelIsReadOnlyProjectionFilter == true`) simply filters those Assets into 5 day-to-day indicators.
 > * **True Sovereignty vs. the Financial Illusion (`trueSovereigntyMeasuresLayer7Independence == true`):** Your **Sovereignty** pillar (`9,800 bp`) reflects your real independence from Layer 7 ($10{,}000 - D_t$) and rootedness in collective human and planetary living ($B_{\mathrm{baseline}} = 10{,}000\,\mathrm{bp}$, decommodified shelter, shared tools, and regenerative ecology)—treating your $R_0$ Layer 7 "Free-Pass" fiat buffer purely as a transitional bridge rather than an end in itself.
 > * **Dual-Vector Asset Check (`State S_k(t)` vs. `Measurement Fidelity F_k(t)`):**
 >   * **State ($S_k(t) = 9{,}100\,\mathrm{bp}$):** Updated via `PLANNED_ACTUATION_EVENT` (morning trail walk with companion dog + `Scenario Gamma` hearth breakfast) or `UNPLANNED_LIFE_SHOCK_EVENT` (unexpected disruptions).

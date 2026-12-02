@@ -130,7 +130,7 @@
     "r0_assistive_equipment_permanence_locked": true,
     "r0_personal_fiat_custody_by_collective_forbidden": true,
     "indentured_servitude_and_financial_lock_in_banned": true,
-    "third_eye_usage_strictly_optional": true,
+    "inner_eye_usage_strictly_optional": true,
     "zero_member_roster_l7_export": true
   },
   "compliance_invariants": {

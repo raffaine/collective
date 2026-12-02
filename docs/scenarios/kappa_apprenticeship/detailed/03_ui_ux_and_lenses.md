@@ -14,7 +14,7 @@ Scenario Kappa's interfaces are designed to eradicate the psychological violence
 
 ---
 
-## 2. The Four Layer 6 Application Lenses (`SCN-KAPPA-APPRENTICE`)
+## 2. The Five Layer 6 Application Lenses (`SCN-KAPPA-APPRENTICE`)
 
 ### 2.1 Lens 1: $R_0$-Private `BKT` Workbook & Polymathic Cross-Guild Montage Lens (`KappaApprenticeshipGuildNode`)
 ```text
@@ -90,6 +90,35 @@ Allows learners and returning stewards to practice high-hazard emergency respons
 Displays:
 * **5-Pillar Node Fitness Score ($\mathcal{F}_{\mathrm{node}} \in [0, 10{,}000\,\mathrm{bp}]$):** Live decomposition across $S_{\mathrm{safety}}$ (zero-accident interlock & $\le 2{,}000\,\mathrm{mm}$ BLE tether fidelity), $S_{\mathrm{mastery}}$ ($R_0$-private `BKT` completion & Stage II retrofit velocity), $S_{\mathrm{anti\_martyr}}$ (cross-guild skill decentralization keeping every specialist below $4{,}000\,\mathrm{bp}$ concentration), $S_{\mathrm{somatic}}$ (anxiety-free learning & `Sigma` Care-Leave recency freezes), and $S_{\mathrm{sovereignty}}$ ($10{,}000 - D_t$).
 * **Anti-Martyrdom `MentorshipFellowshipOffer` Board & Pathway 4 Intake:** Lists high-priority bottleneck crafts seeking new apprentices and provides 1-tap `AnonymousLearnerCuriosityPassV50` issuance for walk-in learners.
+
+### 2.5 Lens 5: `Almanac` — The Living Epistemic, Skill & Labor Commons App (`LENS-KAPPA-IOTA-ALMANAC`, `/l6/almanac` $\longrightarrow$ Optional `Inner Eye` Sync)
+Unifies **`Scenario Iota`** (living epistemological commons) and **`Scenario Kappa`** (craft apprenticeship & skill decentralization) with the community's non-coercive living labor pulses (`Scenario Sigma`/`Pi`), while projecting an optional, strictly read-only sync summary into the resident's **`Inner Eye`** (`/l6/tau/inner-eye`):
+
+```text
++------------------------------------------------------------------------------+
+| [LENS-KAPPA-IOTA-ALMANAC] ALMANAC — LIVING EPISTEMIC, SKILL & LABOR NETWORK  |
+| Scope: R0_LOCAL_ONLY | 0 Quotas | 0 Public Grades | 0 Stress % Bars          |
++------------------------------------------------------------------------------+
+| 1. LIVING EPISTEMOLOGY SYNC (Scenario Iota — N >= 3 Alexandria Commons):     |
+|  * Protocol Updates Ready (2):                                               |
+|    -> Solar-Kiln Tonewood Moisture Curve (4-Node Replicated, <= 50 bp drift) |
+|    -> Sourdough Cold-Retard Hydration Guide (Null Trial Confirmed & Published)|
+|  * Open Replication Invitation: Soil Biochar VWC Assay (2/3 Nodes Ready)     |
++------------------------------------------------------------------------------+
+| 2. LIVING SKILL & APPRENTICESHIP SYNC (Scenario Kappa — R0-Private BKT):     |
+|  * Active BKT Tracks : Timber CNC 9,650 bp [Capstone Ready] | Kiln 8,900 bp  |
+|  * Recency Windows   : All Active (Sigma Care-Leave Freeze Ready)            |
+|  * Anti-Martyrdom Alerts (>4,000 bp): Holder Milk Pasteurizer Needs T2 Peers |
++------------------------------------------------------------------------------+
+| 3. LIVING COMMUNITY LABOR PULSE (Scenario Sigma / Pi — Non-Coercive):        |
+|  * Harvest Bakery & Pasta Work-Bee (Sat Morning — 2 Stewards Welcomed)       |
+|  * MeshGrowthBeacon Gap: k = 1 Bearing Grinder in South Valley (Fellowship)  |
++------------------------------------------------------------------------------+
+| OPTIONAL INNER EYE PROJECTION (IotaKappaAlmanacToInnerEyeMontageV50):        |
+|  * Read-Only R0 Projection -> Inner Eye (/l6/tau/inner-eye) [ACTIVE]         |
+|    (Feeds Enlightening, Resonance & Sovereignty | 0 Write-Back | 0 Nag Bars) |
++------------------------------------------------------------------------------+
+```
 
 ---
 

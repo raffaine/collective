@@ -364,7 +364,7 @@ flowchart TD
 
 ### 2.6 Plantas Pareadas do Laço de Descanso como Fluxos BPMN: Cama Desmontável de Madeira Kigumi & Colchão Modular Federado de Molas sem Cola (`AlphaRestLoopBedAndMattressCompositeProcess`)
 
-Para sustentar o **Laço Fundamental de Descanso & Recuperação** na simulação Oásis (`Camada 1b`, jogo & ambiente canário) e nos quartos domésticos e abrigos do território (`Cenário Zeta`, `Cenário Sigma` e atuação restauradora do sono nos ativos de `Vitalidade` e `Equilíbrio` d'***O Terceiro Olho*** no `Cenário Tau`), o `col-orchestratord` executa o fluxo BPMN federado abaixo—reunindo insumos do **`Cenário Eta`** (madeira de manejo), **`Cenário Mi`** (aço-mola `SAE 1070` recuperado e carretéis de TPU 95A reciclado), **`Cenário Teta`** (384 molas helicoidais temperadas), **`Cenário Ni`** (bolsos costurados de cânhamo/algodão, manta de lã de ovelha + fibra de coco e capa em linho com zíper $360^\circ$) e do próprio **`Cenário Alfa`** (longarinas e ripas já pré-cortadas `DEVELOPED_INTERMEDIATE` com atalho de serra bruta, amortecedores e bordas giroide em TPU 3D e montagem em costura pesada), entregando o conjunto completo de `61,30 kg` pelo **`Cenário Beta`**:
+Para sustentar o **Laço Fundamental de Descanso & Recuperação** na simulação Oásis (`Camada 1b`, jogo & ambiente canário) e nos quartos domésticos e abrigos do território (`Cenário Zeta`, `Cenário Sigma` e atuação restauradora do sono nos ativos de `Vitalidade` e `Equilíbrio` d'***O Olho Interior*** no `Cenário Tau`), o `col-orchestratord` executa o fluxo BPMN federado abaixo—reunindo insumos do **`Cenário Eta`** (madeira de manejo), **`Cenário Mi`** (aço-mola `SAE 1070` recuperado e carretéis de TPU 95A reciclado), **`Cenário Teta`** (384 molas helicoidais temperadas), **`Cenário Ni`** (bolsos costurados de cânhamo/algodão, manta de lã de ovelha + fibra de coco e capa em linho com zíper $360^\circ$) e do próprio **`Cenário Alfa`** (longarinas e ripas já pré-cortadas `DEVELOPED_INTERMEDIATE` com atalho de serra bruta, amortecedores e bordas giroide em TPU 3D e montagem em costura pesada), entregando o conjunto completo de `61,30 kg` pelo **`Cenário Beta`**:
 
 ```mermaid
 flowchart TD
@@ -395,7 +395,7 @@ flowchart TD
 
     B_Join --> Metrology["Portão de Metrologia & Deflexão Ergonômica do Laço de Descanso:<br/>Validar Rigidez Lombar (4.200 N/m), 0 COV & Encaixe < 5 min Sem Ferramentas"]
     M_Assemble --> Metrology
-    Metrology --> BetaHandoff["Entrega em Viagem Única pelo Cenário Beta (ARTICULATED_TRIKE_TRAILER_180KG):<br/>Total 61.300.000 mg (61,30 kg) & 274.000 cm^3 -> Ativa Laço de Descanso em Zeta / Sigma / Tau Terceiro Olho"]
+    Metrology --> BetaHandoff["Entrega em Viagem Única pelo Cenário Beta (ARTICULATED_TRIKE_TRAILER_180KG):<br/>Total 61.300.000 mg (61,30 kg) & 274.000 cm^3 -> Ativa Laço de Descanso em Zeta / Sigma / Tau Olho Interior"]
 ```
 
 ```xml

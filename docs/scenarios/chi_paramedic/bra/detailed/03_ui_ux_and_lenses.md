@@ -75,7 +75,7 @@ Todos os payloads de fio permanecem estritamente em unidades SI inteiras de 64 b
 | ENTREGA NÃO-CUSTODIAL NO DRIVE DE BOLSO (LocalFirstR0PersonalPocketDriveV50):|
 |  • Custódia Clínica: PROIBIDA (clinicCustodyOfPersonalMedicalDataForbidden)  |
 |  • Entregue em Mãos: Notas + Ativos Aferidos Vitalidade/Equilíbrio(F=10000bp)|
-|  • Decisão é Sua   : [Integrar ao R0 / Terceiro Olho] ou [Destruir Dados]    |
+|  • Decisão é Sua   : [Integrar ao R0 / Olho Interior] ou [Destruir Dados]    |
 |  • Comum Clínico   : Apenas Contador Agregado k>=5 Retido (0 Dado Pessoal!)  |
 | LIVRO-CONTÁBIL     : domesticCareTokenMinting == 0 (Direito 100% Gratuito)   |
 +------------------------------------------------------------------------------+
