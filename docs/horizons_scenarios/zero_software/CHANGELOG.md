@@ -1,0 +1,6 @@
+# Changelog: `SCN-ZERO-SOFTWARE` (The Sovereign Software, Game & Digital Commons)
+
+## `v1.0` (`2026-12-02`)
+* Initial flagship macro specification authored under the **9-Section Grand Stewardship Council Standard (`HORIZONS-COUNCIL-V1.0` & `HORIZONS-SDD-V3.0`)** synthesizing all 10 specialist hats (`Towns` + `Earth` + `The Cook`).
+* Scaled Oasis foundations (`20 yr` salvaged hardware `<= 256 MiB` OS, Upstream Detox Diode, **Dormant Equilibrium / The TeX Asymptote**, Substrate Drift Wake-Ups, `PaaS` erasure storage + `R0` USB-C/NFC Pocket Drives, `SaaS` solar compute, `Stage 1A -> 1B -> 1C` genesis) to the **Rio Claro / Clearwater Basin (`12,000 km2`, `4-of-7` erasure shards, `k >= 3` `<= 420`/`<= 380 cB` liquid-cooled racks, `0 L/day` evap, `0 mK` river rise, `>= 8,000 bp` waste heat to `<= 200 m` bakeries/bathhouses)** and **`Horizons: Earth` (`NBIOME-04` solar quartz `>= 9,999 bp` <= `40 t/yr` per `10,000,000` residents, `NBIOME-06`/`07` hydro fabs `>= 9,800 bp` rinse recycle, `300 yr` fused-silica/rag-paper craton vaults, `40 kg` / `14,109 Mbit/s` wind-sail `DTN` chests, `R6` optical diodes)**.
+* Calibrated zero-float `stochastic_manifest.json` (`0x01`) across all five Towns and Earth hazard streams, `T1`–`T5` Living Location Vignettes, `0..N` Layer 6 Lenses, and the **Citizen's Kitchen Table Test**.
