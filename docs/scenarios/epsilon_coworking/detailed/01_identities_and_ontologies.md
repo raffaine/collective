@@ -18,6 +18,7 @@ Scenario Epsilon separates the street-facing civic Third-Place hospitality, Dual
 | **`GpoWholesaleAndPrintStockLotV50`** | **Physical Stock Lot** (`R1` .. `R4`) | Tracks every consolidated `GPO` wholesale pallet (electronics, medical precursors, aramid threads, specialty hardware), community printshop paper/ink lot (`Scenario Iota`/`Nu`), and Third-Place café supply crate with explicit 64-bit integer **`storageVolumeCm3`**, **`transportMassMg`**, and **`omegaDependencyDomainCode`**. |
 | **`ThirdPlaceComputeToHydronicBathhouseMontageV50`** | **Cross-Scenario Montage 1** (`Zero`, `Iota`, `Xi`, `Beta` $\leftrightarrow$ `Epsilon` Domain A $\leftrightarrow$ `Zeta`, `Gamma`, `Lambda`) | Orchestrates `Scenario Zero` CI builds, `Scenario Iota` simulations, and `Scenario Xi` integer `FEA` jobs + `Scenario Beta` solar/hydro surplus $\to$ copper cold-plate liquid-cooled compute racks in `EpsilonThirdPlacePortalAndComputeNode` ($\ge 8{,}000\,\mathrm{bp}$ heat recovery at $320{,}000\text{–}333{,}150\,\mathrm{mK}$) $\to$ exports hot hydronic water via `Scenario Beta` PEX-a loops to `Scenario Zeta` bathhouse showers and `Scenario Gamma` greenhouses while serving `Scenario Gamma` coffee (`storageVolumeCm3`, `transportMassMg`) and $\le 4{,}000\,\mathrm{cB}$ desks in the Third Place. |
 | **`MultiGuildGpoAndZeroBillCarapaceMontageV50`** | **Cross-Scenario Montage 2** (`Alpha`, `Chi`, `Nu`, `Theta`, `Xi` $\leftrightarrow$ `Epsilon` Domain B $\leftrightarrow$ `Beta`, `Omega`) | Orchestrates irreducible leaf-component requests across `Alpha`, `Chi`, `Nu`, `Theta`, and `Xi` $\to$ `GpoWholesaleAggregationIntent` in `EpsilonCooperativeCarapaceAndGpoNode` (stripping all `did:peer` identities via the Mundane Semantic Camouflage Filter and logging $D_t$ to `Scenario Omega`) $\to$ consolidated wholesale freight via `Scenario Beta` (`storageVolumeCm3`, `transportMassMg`) $\to$ settles external invoices against capped guild exports and `VLAN 40` desk revenue until $\Phi_t = 0$. |
+| **`CircularReturnableL7DeliveryMontageV50` & `ReturnableDeliveryVesselLotV50`** | **Cross-Scenario Montage 3** (`Gamma`/`Alpha` $\leftrightarrow$ `Epsilon` Domain B $\leftrightarrow$ `Beta` $\leftrightarrow$ `Mu` $\leftrightarrow$ `Tau` $R_0$) | Orchestrates zero-waste Layer 7 deliveries strictly inside `EpsilonCooperativeCarapaceAndGpoNode` (`nodeCommonsLegalLiabilityShielded == true`, commercial auto/courier umbrella rider, `VLAN 40` isolation) via `Scenario Beta` consolidated electric cargo-trike milk-runs ($\eta_{\mathrm{route}} \ge 6{,}000\,\mathrm{bp}$), swapping NFC-tagged `ReturnableDeliveryVesselLotV50` stainless tiffins, `GN 1/1` crates, and `Scenario Nu` linen bags (`singleUsePackagingMassMg == 0`, `minContainerReuseCyclesCount >= 500`, `reusableContainerReturnRateBp >= 9500`) back to `Scenario Mu` wash-sanitization (`>= 82.0 °C`) & polymer re-granulation while routing guaranteed statutory minimum-wage + union pay directly to couriers' non-custodial `Scenario Tau` $R_0$ Private Fiat Funds (`collectiveFiduciaryLiabilityZero == true`). |
 
 ---
 
@@ -122,6 +123,111 @@ col:ThirdPlaceComputeAndCarapaceShape
         sh:path col:indenturedServitudeAndFinancialLockInBanned ;
         sh:datatype xsd:boolean ;
         sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:storageVolumeCm3 ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:transportMassMg ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] .
+
+col:CircularL7DeliveryDispatchShape
+    a sh:NodeShape ;
+    sh:targetClass col:CircularL7DeliveryDispatchIntent ;
+    sh:closed true ;
+    sh:property [
+        sh:path col:intentId ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:nodeCommonsLegalLiabilityShielded ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:message "Commercial L7 delivery contracts, auto/courier insurance, and employer filings MUST stay quarantined inside EpsilonCooperativeCarapaceAndGpoNode to prevent legal/tax impact on the internal node commons."
+    ] ;
+    sh:property [
+        sh:path col:singleUsePackagingMassMg ;
+        sh:datatype xsd:long ;
+        sh:hasValue 0 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:message "Circular Reusability Covenant: 0 mg of disposable cardboard, styrofoam, or single-use plastic packaging permitted."
+    ] ;
+    sh:property [
+        sh:path col:reusableContainerReturnRateBp ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 9500 ;
+        sh:maxInclusive 10000 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:minContainerReuseCyclesCount ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 500 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:sanitationRinseTempMk ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 355150 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:message "Returned food-grade vessels MUST clear >= 355,150 mK (82.0 C) wash-sanitation rinse before re-circulation."
+    ] ;
+    sh:property [
+        sh:path col:returnableVesselBackhaulIncluded ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:routeConsolidationLoadFactorBp ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 6000 ;
+        sh:maxInclusive 10000 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:statutoryMinimumWageAndUnionFloorCompliant ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:r0PersonalFiatCustodyByCollectiveForbidden ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:collectiveFiduciaryLiabilityZero ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:layer7FreePassPersonalBufferEnabled ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:didPeerStrippedBeforeL7Socket ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:generalLensFiatFieldsCount ;
+        sh:datatype xsd:long ;
+        sh:hasValue 0 ;
         sh:minCount 1 ; sh:maxCount 1 ;
     ] ;
     sh:property [

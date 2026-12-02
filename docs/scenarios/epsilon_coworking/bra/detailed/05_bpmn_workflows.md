@@ -76,6 +76,47 @@ flowchart TD
     GuildRequests --> EpsilonGpo --> BetaFreight --> ZeroBillSettle
 ```
 
+### 3.3 Montagem 3: `CircularReturnableL7DeliveryMontageV50` (Entrega Cooperativa Retornável Lixo-Zero na Camada 7, Sanitização Reversa de Vasilhames & Pagamento Não-Custodial de Salário Mínimo em $R_0$)
+
+```mermaid
+flowchart TD
+    L7Orders["Pedidos Externos de Entrega na Camada 7 via VLAN 40 (ex.: Excedente da Padaria/Massas/Pizza Gama ou Comércios Locais)\nEm Quarentena no EpsilonCooperativeCarapaceAndGpoNode (nodeCommonsLegalLiabilityShielded == true)"]
+    KappaCheck["Verificação no Cofre R0 do Cenário Capa (StatutoryLicenseAndUnionComplianceProof)\nValida Habilitação Viária/Sanitária do Entregador Privadamente (r0CivilLicensePublicGraphExposureCount == 0)"]
+    BetaRun["Cenário Beta (beta_transit) Rota Milk-Run Consolidada em Triciclo Elétrico de Carga\nFator de Carga >= 6.000 bp | ReturnableDeliveryVesselLotV50 NFC (0 mg Embalagem Descartável)\nEntrega na Ida + Recolhe Vasilhames Vazios e Recicláveis/Compostáveis Limpos na Volta"]
+    MuLoop["Cenário Mi (mu_extraction) Ciclo Circular de Vasilhames & Materiais\nEnxágue Sanitizante >= 82,0 C (Pré-Aquecido via Alfa BP4) | >= 500 Ciclos de Reuso\nCaixas Poliméricas Trincadas em Fim de Vida 100% Regranuladas para Filamento no Cenário Alfa"]
+    TauR0Pay["Cenário Tau Pagamento ao Fundo Fiduciário Privado Não-Custodial em R0\nSalário Mínimo Legal + Piso Sindical Garantido (statutoryMinimumWageAndUnionFloorCompliant == true)\nZero Custódia/Responsabilidade do Coletivo + Reserva Passe-Livre Anti-Servidão + Rateio Voluntário Phi_t"]
+
+    L7Orders --> KappaCheck --> BetaRun
+    BetaRun --> MuLoop
+    BetaRun --> TauR0Pay
+```
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/2010/0524/MODEL"
+                  xmlns:col="https://w3id.org/collective/v1/bpmn#"
+                  id="Definitions_EpsilonBetaMuCircularL7Delivery_v33_BR"
+                  targetNamespace="https://w3id.org/collective/v1/epsilon/bpmn">
+  <bpmn:process id="EpsilonBetaMuCircularL7DeliveryProcess" name="Montagem 3: Entrega Cooperativa Retornável Lixo-Zero na Camada 7 &amp; Roteamento Não-Custodial em R0" isExecutable="true" col:zeroFloatVerified="true">
+    <bpmn:extensionElements>
+      <col:invariants floatAllowed="false" nodeCommonsLegalLiabilityShielded="true" singleUsePackagingMassMg="0" minReusableContainerReturnRateBp="9500" minSanitationRinseTempMk="355150" minRouteLoadFactorBp="6000" statutoryMinimumWageAndUnionFloorCompliant="true" r0PersonalFiatCustodyByCollectiveForbidden="true" collectiveFiduciaryLiabilityZero="true" didPeerStrippedBeforeL7Socket="true" generalLensFiatFieldsCount="0" />
+    </bpmn:extensionElements>
+    <bpmn:startEvent id="Start_L7CircularDelivery" name="Receber CircularL7DeliveryDispatchIntent na Carapaça Isolada VLAN 40" />
+    <bpmn:serviceTask id="Task_Epsilon_LegalFirewallAndKappaCheck" name="Carapaça Épsilon: Vincular Apólice Guarda-Chuva Comercial, Verificar Prova R0 Capa (0 Exposição Pública) &amp; Remover did:peer" col:daemon="col-execd" />
+    <bpmn:serviceTask id="Task_Beta_ConsolidatedTrikeDeliveryAndSwap" name="Cenário Beta: Despachar Milk-Run Consolidado de Triciclo Elétrico (&gt;=6000 bp) com ReturnableDeliveryVesselLotV50 (0 mg Descartável) &amp; Retorno de Vazios" col:daemon="col-execd" />
+    <bpmn:serviceTask id="Task_Mu_TelemetrySanitationWitness" name="Testemunho L1 Cenário Mi: Verificar Enxágue Sanitizante &gt;=355150 mK (82,0 C), Contagem NFC &amp; Entrada de Regranulação Polimérica" col:daemon="col-telemetryd" />
+    <bpmn:serviceTask id="Task_Tau_NonCustodialR0WageSettlement" name="Épsilon -&gt; Cenário Tau: Rotear Salário Mínimo Legal + Piso Sindical Diretamente ao Fundo Privado Não-Custodial em R0 do Entregador (0 Custódia Coletiva)" col:daemon="col-execd" />
+    <bpmn:endEvent id="End_CircularDeliverySettled" name="Entrega Lixo-Zero na Camada 7 Concluída com Zero Exposição Jurídica do Nó &amp; Pagamento Justo em R0" />
+
+    <bpmn:sequenceFlow id="cd1" sourceRef="Start_L7CircularDelivery" targetRef="Task_Epsilon_LegalFirewallAndKappaCheck" />
+    <bpmn:sequenceFlow id="cd2" sourceRef="Task_Epsilon_LegalFirewallAndKappaCheck" targetRef="Task_Beta_ConsolidatedTrikeDeliveryAndSwap" />
+    <bpmn:sequenceFlow id="cd3" sourceRef="Task_Beta_ConsolidatedTrikeDeliveryAndSwap" targetRef="Task_Mu_TelemetrySanitationWitness" />
+    <bpmn:sequenceFlow id="cd4" sourceRef="Task_Mu_TelemetrySanitationWitness" targetRef="Task_Tau_NonCustodialR0WageSettlement" />
+    <bpmn:sequenceFlow id="cd5" sourceRef="Task_Tau_NonCustodialR0WageSettlement" targetRef="End_CircularDeliverySettled" />
+  </bpmn:process>
+</bpmn:definitions>
+```
+
 ---
 
 ## 4. Fluxo BPMN do Ciclo de Vida Autopoiético do Nó (`NodeGenesisIntent` $\to$ `NodeEvolutionIntent` $\to$ `NodeDecommissionIntent`)

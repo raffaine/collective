@@ -237,6 +237,89 @@ Every intent emitted by `EpsilonThirdPlacePortalAndComputeNode` (Domain A) or `E
 }
 ```
 
+### 2.3 Montage 3: `CircularReturnableL7DeliveryMontageV50` & `CircularL7DeliveryDispatchIntent` (*Zero-Waste Layer 7 Cooperative Delivery via `Epsilon` Carapace + `Beta` Consolidated E-Trikes + `Mu` Reusable Vessel Loop + `Tau` Non-Custodial $R_0$ Minimum-Wage Routing*)
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "col": "https://w3id.org/collective/v1/",
+    "intentId": "col:intentId",
+    "intentType": "col:intentType",
+    "montageType": "col:montageType",
+    "anchorNodeClass": "col:anchorNodeClass",
+    "nodeCommonsLegalLiabilityShielded": "col:nodeCommonsLegalLiabilityShielded",
+    "singleUsePackagingMassMg": "col:singleUsePackagingMassMg",
+    "reusableContainerReturnRateBp": "col:reusableContainerReturnRateBp",
+    "minContainerReuseCyclesCount": "col:minContainerReuseCyclesCount",
+    "sanitationRinseTempMk": "col:sanitationRinseTempMk",
+    "returnableVesselBackhaulIncluded": "col:returnableVesselBackhaulIncluded",
+    "routeConsolidationLoadFactorBp": "col:routeConsolidationLoadFactorBp",
+    "statutoryMinimumWageAndUnionFloorCompliant": "col:statutoryMinimumWageAndUnionFloorCompliant",
+    "r0PersonalFiatCustodyByCollectiveForbidden": "col:r0PersonalFiatCustodyByCollectiveForbidden",
+    "collectiveFiduciaryLiabilityZero": "col:collectiveFiduciaryLiabilityZero",
+    "layer7FreePassPersonalBufferEnabled": "col:layer7FreePassPersonalBufferEnabled",
+    "didPeerStrippedBeforeL7Socket": "col:didPeerStrippedBeforeL7Socket",
+    "generalLensFiatFieldsCount": "col:generalLensFiatFieldsCount",
+    "storageVolumeCm3": "col:storageVolumeCm3",
+    "transportMassMg": "col:transportMassMg",
+    "montageStages": "col:montageStages",
+    "stageOrder": "col:stageOrder",
+    "scenarioSlug": "col:scenarioSlug",
+    "intentDispatched": "col:intentDispatched"
+  },
+  "intentId": "urn:uuid:60f60718-293a-44b5-df26-667788990006",
+  "intentType": "CircularL7DeliveryDispatchIntent",
+  "montageType": "CircularReturnableL7DeliveryMontageV50",
+  "anchorNodeClass": "EpsilonCooperativeCarapaceAndGpoNode",
+  "nodeCommonsLegalLiabilityShielded": true,
+  "singleUsePackagingMassMg": 0,
+  "reusableContainerReturnRateBp": 9820,
+  "minContainerReuseCyclesCount": 500,
+  "sanitationRinseTempMk": 355150,
+  "returnableVesselBackhaulIncluded": true,
+  "routeConsolidationLoadFactorBp": 7850,
+  "statutoryMinimumWageAndUnionFloorCompliant": true,
+  "r0PersonalFiatCustodyByCollectiveForbidden": true,
+  "collectiveFiduciaryLiabilityZero": true,
+  "layer7FreePassPersonalBufferEnabled": true,
+  "didPeerStrippedBeforeL7Socket": true,
+  "generalLensFiatFieldsCount": 0,
+  "storageVolumeCm3": 144000,
+  "transportMassMg": 38500000,
+  "montageStages": [
+    {
+      "stageOrder": 1,
+      "scenarioSlug": "epsilon_coworking",
+      "intentDispatched": "CarapaceL7DeliveryOrderAndInsuranceIntakeIntent",
+      "storageVolumeCm3": 144000,
+      "transportMassMg": 38500000
+    },
+    {
+      "stageOrder": 2,
+      "scenarioSlug": "beta_transit",
+      "intentDispatched": "ConsolidatedL7CargoTrikeAndVesselSwapMilkRunIntent",
+      "storageVolumeCm3": 144000,
+      "transportMassMg": 38500000
+    },
+    {
+      "stageOrder": 3,
+      "scenarioSlug": "mu_extraction",
+      "intentDispatched": "ReturnableVesselSanitationAndPolymerRegranulationIntent",
+      "storageVolumeCm3": 96000,
+      "transportMassMg": 16200000
+    },
+    {
+      "stageOrder": 4,
+      "scenarioSlug": "tau_genesis",
+      "intentDispatched": "R0PersonalFiatVaultAndStatutoryComplianceIntent",
+      "storageVolumeCm3": 1,
+      "transportMassMg": 1
+    }
+  ]
+}
+```
+
 ---
 
 ## 3. Autopoietic Node & Ontology Lifecycle Intents (`v3.3`)

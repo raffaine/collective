@@ -76,6 +76,47 @@ flowchart TD
     GuildRequests --> EpsilonGpo --> BetaFreight --> ZeroBillSettle
 ```
 
+### 3.3 Montage 3: `CircularReturnableL7DeliveryMontageV50` (Zero-Waste Layer 7 Cooperative Delivery, Reverse-Logistics Vessel Sanitation & Non-Custodial $R_0$ Minimum-Wage Payout)
+
+```mermaid
+flowchart TD
+    L7Orders["External Layer 7 Delivery Orders on VLAN 40 (e.g. Gamma Bakery/Pasta/Pizza Surplus or Local Merchants)\nQuarantined Inside EpsilonCooperativeCarapaceAndGpoNode (nodeCommonsLegalLiabilityShielded == true)"]
+    KappaCheck["Scenario Kappa R0 Vault Check (StatutoryLicenseAndUnionComplianceProof)\nVerify Courier Road/Food Credentials Privately (r0CivilLicensePublicGraphExposureCount == 0)"]
+    BetaRun["Scenario Beta (beta_transit) Consolidated Electric Cargo-Trike Milk-Run\nLoad Factor >= 6,000 bp | NFC ReturnableDeliveryVesselLotV50 (0 mg Single-Use Packaging)\nDelivers Outbound + Backhauls Empty Vessels & Clean Subscriber Recyclables/Compost"]
+    MuLoop["Scenario Mu (mu_extraction) Circular Vessel & Material Loop\n>= 82.0 C Wash-Sanitization Rinse (Preheated via Alpha BP4) | >= 500 Reuse Cycles\nEnd-of-Life Cracked Polymer Totes 100% Re-Granulated Back to Alpha Filament"]
+    TauR0Pay["Scenario Tau Non-Custodial R0 Private Fiat Fund Payout\nGuaranteed Statutory Minimum Wage + Union Floor (statutoryMinimumWageAndUnionFloorCompliant == true)\nZero Collective Custody/Liability + Anti-Indenture Free-Pass Buffer + Voluntary Phi_t Share"]
+
+    L7Orders --> KappaCheck --> BetaRun
+    BetaRun --> MuLoop
+    BetaRun --> TauR0Pay
+```
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/2010/0524/MODEL"
+                  xmlns:col="https://w3id.org/collective/v1/bpmn#"
+                  id="Definitions_EpsilonBetaMuCircularL7Delivery_v33"
+                  targetNamespace="https://w3id.org/collective/v1/epsilon/bpmn">
+  <bpmn:process id="EpsilonBetaMuCircularL7DeliveryProcess" name="Montage 3: Zero-Waste Returnable Layer 7 Cooperative Delivery &amp; Non-Custodial R0 Wage Routing" isExecutable="true" col:zeroFloatVerified="true">
+    <bpmn:extensionElements>
+      <col:invariants floatAllowed="false" nodeCommonsLegalLiabilityShielded="true" singleUsePackagingMassMg="0" minReusableContainerReturnRateBp="9500" minSanitationRinseTempMk="355150" minRouteLoadFactorBp="6000" statutoryMinimumWageAndUnionFloorCompliant="true" r0PersonalFiatCustodyByCollectiveForbidden="true" collectiveFiduciaryLiabilityZero="true" didPeerStrippedBeforeL7Socket="true" generalLensFiatFieldsCount="0" />
+    </bpmn:extensionElements>
+    <bpmn:startEvent id="Start_L7CircularDelivery" name="Receive CircularL7DeliveryDispatchIntent on Isolated VLAN 40 Carapace" />
+    <bpmn:serviceTask id="Task_Epsilon_LegalFirewallAndKappaCheck" name="Epsilon Carapace: Bind Commercial Umbrella Rider, Verify Kappa R0 Courier Proof (0 Public Exposure) &amp; Strip did:peer" col:daemon="col-execd" />
+    <bpmn:serviceTask id="Task_Beta_ConsolidatedTrikeDeliveryAndSwap" name="Scenario Beta: Dispatch Consolidated E-Trike Milk-Run (&gt;=6000 bp) with ReturnableDeliveryVesselLotV50 (0 mg Single-Use) &amp; Empty-Vessel Backhaul" col:daemon="col-execd" />
+    <bpmn:serviceTask id="Task_Mu_TelemetrySanitationWitness" name="Scenario Mu L1 Witness: Verify &gt;=355150 mK (82.0 C) Vessel Sanitation Rinse, NFC Cycle Count &amp; Polymer Re-Granulation Intake" col:daemon="col-telemetryd" />
+    <bpmn:serviceTask id="Task_Tau_NonCustodialR0WageSettlement" name="Epsilon -&gt; Scenario Tau: Route Statutory Minimum-Wage + Union Floor Payout Directly to Courier Non-Custodial R0 Private Fiat Fund (0 Collective Custody)" col:daemon="col-execd" />
+    <bpmn:endEvent id="End_CircularDeliverySettled" name="Zero-Waste Layer 7 Delivery Completed with Zero Node Legal Exposure &amp; Fair R0 Courier Payout" />
+
+    <bpmn:sequenceFlow id="cd1" sourceRef="Start_L7CircularDelivery" targetRef="Task_Epsilon_LegalFirewallAndKappaCheck" />
+    <bpmn:sequenceFlow id="cd2" sourceRef="Task_Epsilon_LegalFirewallAndKappaCheck" targetRef="Task_Beta_ConsolidatedTrikeDeliveryAndSwap" />
+    <bpmn:sequenceFlow id="cd3" sourceRef="Task_Beta_ConsolidatedTrikeDeliveryAndSwap" targetRef="Task_Mu_TelemetrySanitationWitness" />
+    <bpmn:sequenceFlow id="cd4" sourceRef="Task_Mu_TelemetrySanitationWitness" targetRef="Task_Tau_NonCustodialR0WageSettlement" />
+    <bpmn:sequenceFlow id="cd5" sourceRef="Task_Tau_NonCustodialR0WageSettlement" targetRef="End_CircularDeliverySettled" />
+  </bpmn:process>
+</bpmn:definitions>
+```
+
 ---
 
 ## 4. Autopoietic Node Lifecycle BPMN Workflow (`NodeGenesisIntent` $\to$ `NodeEvolutionIntent` $\to$ `NodeDecommissionIntent`)
