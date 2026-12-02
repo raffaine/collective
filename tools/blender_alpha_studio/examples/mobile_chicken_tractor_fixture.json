@@ -1,0 +1,188 @@
+{
+  "@context": "urn:cid:bafkreialpha33contextv50",
+  "id": "urn:intent:alpha:fab-mobile-chicken-tractor-coop-2026-405",
+  "type": "ArtifactFabricationIntent",
+  "blueprintClass": "MobileChickenTractorAndEggMobileBlueprintV50",
+  "blueprintSpecificationCid": "urn:cid:bafkreimobilechickentractorcoopv50",
+  "executableBpmnProcessId": "AlphaMobileChickenTractorBlueprintProcess",
+  "blueprintSpecification": {
+    "type": "MobileChickenTractorAndEggMobileBlueprintV50",
+    "poultryHousingScalingStage": "STAGE_1_SINGLE_HOUSEHOLD_BACKYARD_TRACTOR_3_TO_6_HENS",
+    "roostCapacityBirdsCount": 5,
+    "predatorProofMeshApertureUm": 12700,
+    "dawnFlockAcousticCeilingCb": 490,
+    "nonStructuralMovableImplementVerified": true,
+    "gravityWatererCapacityMl": 20000,
+    "bsflSelfHarvestTroughIntegrated": true,
+    "towBarCouplerForScenarioBetaTrikeIncluded": true,
+    "popDoorAntiPinchManualOverrideVerified": true
+  },
+  "visualArtifactBundle": {
+    "type": "VisualArtifactBundleV50",
+    "gltfExplodedViewCid": "urn:cid:bafybeigltfmobilechickentractorv50",
+    "stepCadGeometryCid": "urn:cid:bafybeistepmobilechickentractorbrepv50",
+    "stepAssetHostCamOnly": true,
+    "svgNestingLayoutCid": "urn:cid:bafybeisvgchickentractorrailsnestingv50",
+    "eInkAssemblyCardCid": "urn:cid:bafkreieink1bitchickentractorcardv50"
+  },
+  "recursiveCompositeBuildTree": {
+    "type": "RecursiveCompositeNodeV50",
+    "nodeId": "root-mobile-chicken-tractor-core-v50",
+    "modalityClass": "COMPOSITE_MULTI_MODAL_ASSEMBLY",
+    "bpmnSubProcessId": "SubProcess_MobileChickenTractorAssemblyAndMetrology",
+    "childCompositeNodes": [
+      {
+        "nodeId": "branch-1-kigumi-roost-and-rollaway-nests",
+        "modalityClass": "TIMBER_JOINERY_WOOD",
+        "assignedWorkcellId": "cell-cnc-gantry-01",
+        "bpmnSubProcessId": "SubProcess_TimberJoineryBypassRoughSaw",
+        "sourceScenario": "SCN-ETA-SILVICULTURE",
+        "preCutDevelopedStockShortCircuit": true,
+        "skippedRoughSawingAndPlaningTasks": "SKIPPED_ROUGH_SAWING_AND_PLANING_DEVELOPED_STOCK",
+        "consumedMaterialLot": {
+          "type": "MaterialStockLotV50",
+          "lotId": "urn:lot:eta-eucalyptus-precut-coop-kigumi-2026-405a",
+          "materialClass": "EUCALYPTUS_CEDAR_PRECUT_SLATS_AND_PLY",
+          "materialMaturityState": "DEVELOPED_INTERMEDIATE",
+          "consumedMassMg": 21000000,
+          "remnantOffcutMassMg": 1200000,
+          "reCatalogedRemnantLotId": "urn:lot:alpha-eucalyptus-coop-offcut-2026-405r",
+          "storageVolumeCm3": 76000,
+          "boundingBoxXUm": 2400000,
+          "boundingBoxYUm": 600000,
+          "boundingBoxZUm": 55000,
+          "rackSlotClass": "CANTILEVER_TIMBER_RACK",
+          "humidityCeilingRhBp": 5500,
+          "transportMassMg": 21000000
+        }
+      },
+      {
+        "nodeId": "branch-2-lever-wheels-towbar-and-12mm-mesh",
+        "modalityClass": "CNC_METALWORKING",
+        "assignedWorkcellId": "cell-lathe-mill-02",
+        "bpmnSubProcessId": "SubProcess_FabricatePredatorMeshAndTowAxle",
+        "sourceScenario": "SCN-THETA-MINERALS",
+        "consumedMaterialLot": {
+          "type": "MaterialStockLotV50",
+          "lotId": "urn:lot:theta-galv-mesh-12mm-and-axle-kit-2026-405b",
+          "materialClass": "GALVANIZED_12_7MM_MESH_AND_TUBULAR_STEEL_AXLE",
+          "materialMaturityState": "DEVELOPED_INTERMEDIATE",
+          "consumedMassMg": 14500000,
+          "remnantOffcutMassMg": 350000,
+          "reCatalogedRemnantLotId": "urn:lot:theta-remelt-steel-trim-2026-405r",
+          "storageVolumeCm3": 38000,
+          "boundingBoxXUm": 1200000,
+          "boundingBoxYUm": 500000,
+          "boundingBoxZUm": 65000,
+          "rackSlotClass": "HEAVY_METAL_BAR_RACK",
+          "humidityCeilingRhBp": 6000,
+          "transportMassMg": 14500000
+        }
+      },
+      {
+        "nodeId": "branch-3-waterer-bsfl-trough-and-solar-popdoor",
+        "modalityClass": "ELECTRONICS_MECHATRONICS",
+        "assignedWorkcellId": "cell-retrofit-bench-01",
+        "bpmnSubProcessId": "SubProcess_AssembleSolarPopDoorAndBsflTrough",
+        "sourceScenario": "SCN-MU-RECOVERY",
+        "consumedMaterialLot": {
+          "type": "MaterialStockLotV50",
+          "lotId": "urn:lot:mu-petg-waterer-bsfl-and-riscv-door-2026-405c",
+          "materialClass": "RECYCLED_PETG_FOODSAFE_AND_RISCV_SOLAR_ACTUATOR",
+          "materialMaturityState": "DEVELOPED_INTERMEDIATE",
+          "consumedMassMg": 6100000,
+          "remnantOffcutMassMg": 0,
+          "filamentDiameterUm": 1750,
+          "remainingSpoolMassAfterMg": 420000,
+          "storageVolumeCm3": 22000,
+          "boundingBoxXUm": 600000,
+          "boundingBoxYUm": 400000,
+          "boundingBoxZUm": 95000,
+          "rackSlotClass": "DRY_BOX_FILAMENT_BAY",
+          "humidityCeilingRhBp": 3500,
+          "transportMassMg": 6100000
+        }
+      },
+      {
+        "nodeId": "branch-4-waxed-hemp-shade-and-vent-canopy",
+        "modalityClass": "TEXTILE_AND_BIOCOMPOSITE_ASSEMBLY",
+        "assignedWorkcellId": "cell-textile-walkfoot-01",
+        "bpmnSubProcessId": "SubProcess_SewWaxedHempWeatherCurtainsAndNestPads",
+        "sourceScenario": "SCN-NU-TEXTILES",
+        "consumedMaterialLot": {
+          "type": "MaterialStockLotV50",
+          "lotId": "urn:lot:nu-waxed-hemp-coop-canopy-2026-405d",
+          "materialClass": "WAXED_HEMP_WEATHERPROOF_SHADE_CANOPY",
+          "materialMaturityState": "DEVELOPED_INTERMEDIATE",
+          "consumedMassMg": 2400000,
+          "remnantOffcutMassMg": 0,
+          "storageVolumeCm3": 12000,
+          "boundingBoxXUm": 600000,
+          "boundingBoxYUm": 400000,
+          "boundingBoxZUm": 50000,
+          "rackSlotClass": "EURO_TOTE_400X300",
+          "humidityCeilingRhBp": 5500,
+          "transportMassMg": 2400000
+        }
+      }
+    ]
+  },
+  "finishedCompositeArtifactEnvelope": {
+    "type": "MaterialStockLotV50",
+    "lotId": "urn:artifact:finished-mobile-chicken-tractor-coop-2026-405",
+    "materialMaturityState": "FINISHED_DURABLE_ARTIFACT",
+    "assembledFootprintXUm": 2400000,
+    "assembledFootprintYUm": 1200000,
+    "assembledFootprintZUm": 1100000,
+    "consumedMassMg": 44000000,
+    "storageVolumeCm3": 148000,
+    "boundingBoxXUm": 2400000,
+    "boundingBoxYUm": 600000,
+    "boundingBoxZUm": 105000,
+    "rackSlotClass": "CANTILEVER_TIMBER_RACK",
+    "transportMassMg": 44000000,
+    "transitContainerClass": "CARGO_BIKE_LONG_FLATPACK_60KG",
+    "scenarioBetaTransitHandoffReady": true
+  },
+  "cribStorageAndExergyVerification": {
+    "totalStagedInputStorageVolumeCm3": 148000,
+    "cribAvailableFreeRackVolumeCm3": 450000,
+    "totalExergyBudgetUj": 3100000000000
+  },
+  "_studioMeta": {
+    "slug": "mobile_chicken_tractor",
+    "hasActiveActuators": true,
+    "nestingParts": [
+      {
+        "partId": "coop-aframe-rail-left",
+        "widthUm": 1150000,
+        "heightUm": 280000,
+        "materialClass": "EUCALYPTUS"
+      },
+      {
+        "partId": "coop-aframe-rail-right",
+        "widthUm": 1150000,
+        "heightUm": 280000,
+        "materialClass": "EUCALYPTUS"
+      },
+      {
+        "partId": "coop-roost-panel-a",
+        "widthUm": 1100000,
+        "heightUm": 550000,
+        "materialClass": "EUCALYPTUS"
+      },
+      {
+        "partId": "coop-nestbox-lid",
+        "widthUm": 950000,
+        "heightUm": 340000,
+        "materialClass": "EUCALYPTUS"
+      },
+      {
+        "partId": "coop-nest-divider-plate",
+        "widthUm": 420000,
+        "heightUm": 260000,
+        "materialClass": "EUCALYPTUS"
+      }
+    ]
+  }
+}

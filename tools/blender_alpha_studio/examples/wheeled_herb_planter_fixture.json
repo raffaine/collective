@@ -1,0 +1,182 @@
+{
+  "@context": "urn:cid:bafkreialpha33contextv50",
+  "id": "urn:uuid:7a11b201-4410-4c9a-9b01-000000000110",
+  "type": "ArtifactFabricationIntent",
+  "blueprintClass": "WheeledYearRoundHerbPlanterBlueprintV50",
+  "blueprintSpecificationCid": "urn:cid:bafkreiwheeledyearroundherbplanterv50",
+  "executableBpmnProcessId": "AlphaWheeledYearRoundHerbPlanterBlueprintProcess",
+  "blueprintSpecification": {
+    "type": "WheeledYearRoundHerbPlanterBlueprintV50",
+    "casterSwivelWheelsCount": 4,
+    "footBrakeLockingCastersCount": 2,
+    "subIrrigatedReservoirCapacityMl": 18000,
+    "wetSoilLoadCapacityMg": 120000000,
+    "removableFrostClocheCanopyIncluded": true,
+    "dynamicPermacultureZoneMobilityEnabled": true
+  },
+  "visualArtifactBundle": {
+    "type": "VisualArtifactBundleV50",
+    "gltfExplodedViewCid": "urn:cid:bafybeigltfwheeledherbplanterexplodedv50",
+    "stepCadGeometryCid": "urn:cid:bafybeistepwheeledherbplanterbrepv50",
+    "stepAssetHostCamOnly": true,
+    "svgNestingLayoutCid": "urn:cid:bafybeisvgherbplanterslatsnestingv50",
+    "eInkAssemblyCardCid": "urn:cid:bafkreieink1bitwheeledherbplantercardv50"
+  },
+  "recursiveCompositeBuildTree": {
+    "type": "RecursiveCompositeNodeV50",
+    "nodeId": "root-wheeled-subirrigated-year-round-herb-planter-900x500x850",
+    "modalityClass": "MULTI_MATERIAL_COMPOSITE_ASSEMBLY",
+    "bpmnSubProcessId": "SubProcess_WheeledHerbPlanterAssemblyAndMetrology",
+    "childCompositeNodes": [
+      {
+        "nodeId": "subnode-01-precut-eucalyptus-planter-box-and-wheeled-base-frame",
+        "modalityClass": "TIMBER_JOINERY_WOOD",
+        "assignedWorkcellId": "cell-cnc-gantry-01",
+        "bpmnSubProcessId": "SubProcess_TimberJoineryBypassRoughSaw",
+        "sourceScenario": "SCN-ETA-FORESTRY_VIA_SCN-ALPHA-FAB_CRIB",
+        "preCutDevelopedStockShortCircuit": true,
+        "skippedRoughSawingAndPlaningTasks": "Task_RipSawRoughTimberPlank,Task_FourSideThicknessPlaner",
+        "consumedMaterialLot": {
+          "type": "MaterialStockLotV50",
+          "lotId": "urn:stock:alpha-precut-eucalyptus-planter-slats-25x120x900-11",
+          "materialClass": "KILN_DRIED_ROT_RESISTANT_EUCALYPTUS_PRECUT_PLANTER_SLATS",
+          "materialMaturityState": "DEVELOPED_INTERMEDIATE",
+          "consumedMassMg": 9400000,
+          "remnantOffcutMassMg": 350000,
+          "reCatalogedRemnantLotId": "urn:stock:precut-eucalyptus-herb-label-stakes-11r",
+          "storageVolumeCm3": 52000,
+          "boundingBoxXUm": 900000,
+          "boundingBoxYUm": 240000,
+          "boundingBoxZUm": 240000,
+          "rackSlotClass": "CANTILEVER_TIMBER_RACK",
+          "humidityCeilingRhBp": 5500,
+          "transportMassMg": 9400000
+        }
+      },
+      {
+        "nodeId": "subnode-02-3dprinted-petg-18l-wicking-reservoir-and-tpu-caster-treads",
+        "modalityClass": "ADDITIVE_3D_POLYMER",
+        "assignedWorkcellId": "cell-3dprint-voron-01",
+        "bpmnSubProcessId": "SubProcess_PrintSubIrrigatedWickingBasinAndTpuTires",
+        "sourceScenario": "SCN-MU-CIRCULAR_RECYCLED_PETG_AND_TPU",
+        "consumedMaterialLot": {
+          "type": "MaterialStockLotV50",
+          "lotId": "urn:stock:mu-recycled-foodsafe-petg-and-tpu95a-drybox-16",
+          "materialClass": "RECYCLED_FOOD_SAFE_PETG_SIP_BASIN_AND_TPU95A_WHEEL_TREADS",
+          "materialMaturityState": "RAW_FEEDSTOCK",
+          "filamentDiameterUm": 1750,
+          "linearConsumedUm": 860000000,
+          "consumedMassMg": 2600000,
+          "remainingSpoolMassAfterMg": 400000,
+          "storageVolumeCm3": 18000,
+          "boundingBoxXUm": 840000,
+          "boundingBoxYUm": 440000,
+          "boundingBoxZUm": 120000,
+          "rackSlotClass": "DRYBOX_FILAMENT_CAROUSEL",
+          "humidityCeilingRhBp": 1500,
+          "transportMassMg": 2600000
+        }
+      },
+      {
+        "nodeId": "subnode-03-theta-4x-locking-swivel-caster-forks-and-iso-bearings",
+        "modalityClass": "CNC_METALWORKING",
+        "assignedWorkcellId": "cell-lathe-mill-02",
+        "bpmnSubProcessId": "SubProcess_FabricateLockingSwivelCasterForks",
+        "sourceScenario": "SCN-THETA-FOUNDRY_AND_SCN-ALPHA-FAB",
+        "consumedMaterialLot": {
+          "type": "MaterialStockLotV50",
+          "lotId": "urn:stock:theta-stainless-304-caster-forks-and-6204-bearings-04",
+          "materialClass": "STAINLESS_304_SWIVEL_CASTER_FORKS_AND_ISO_6204_2RS_BEARINGS",
+          "materialMaturityState": "DEVELOPED_INTERMEDIATE",
+          "consumedMassMg": 1600000,
+          "remnantOffcutMassMg": 0,
+          "storageVolumeCm3": 4200,
+          "boundingBoxXUm": 300000,
+          "boundingBoxYUm": 200000,
+          "boundingBoxZUm": 70000,
+          "rackSlotClass": "EURO_TOTE_400X300",
+          "transportMassMg": 1600000
+        }
+      },
+      {
+        "nodeId": "subnode-04-nu-hemp-wicking-liner-and-snap-on-winter-frost-cloche",
+        "modalityClass": "TEXTILE_AND_BIOCOMPOSITE_ASSEMBLY",
+        "assignedWorkcellId": "cell-textile-walkingfoot-03",
+        "bpmnSubProcessId": "SubProcess_SewHempCapillaryLinerAndFrostCloche",
+        "sourceScenario": "SCN-NU-TEXTILES",
+        "consumedMaterialLot": {
+          "type": "MaterialStockLotV50",
+          "lotId": "urn:stock:nu-needlepunched-hemp-wicking-mat-and-frost-cloche-07",
+          "materialClass": "NEEDLE_PUNCHED_HEMP_CAPILLARY_LINER_AND_TRANSLUCENT_FROST_CLOCHE",
+          "materialMaturityState": "DEVELOPED_INTERMEDIATE",
+          "consumedMassMg": 600000,
+          "remnantOffcutMassMg": 0,
+          "storageVolumeCm3": 9800,
+          "boundingBoxXUm": 450000,
+          "boundingBoxYUm": 300000,
+          "boundingBoxZUm": 72000,
+          "rackSlotClass": "EURO_TOTE_400X300",
+          "transportMassMg": 600000
+        }
+      }
+    ]
+  },
+  "finishedCompositeArtifactEnvelope": {
+    "type": "MaterialStockLotV50",
+    "lotId": "urn:artifact:finished-wheeled-year-round-herb-planter-2026-303",
+    "materialMaturityState": "FINISHED_DURABLE_ARTIFACT",
+    "assembledFootprintXUm": 900000,
+    "assembledFootprintYUm": 500000,
+    "assembledFootprintZUm": 850000,
+    "consumedMassMg": 14200000,
+    "storageVolumeCm3": 84000,
+    "boundingBoxXUm": 900000,
+    "boundingBoxYUm": 500000,
+    "boundingBoxZUm": 186000,
+    "rackSlotClass": "CANTILEVER_TIMBER_RACK",
+    "transportMassMg": 14200000,
+    "transitContainerClass": "CARGO_BIKE_EURO_TOTE_45KG",
+    "scenarioBetaTransitHandoffReady": true
+  },
+  "cribStorageAndExergyVerification": {
+    "totalStagedInputStorageVolumeCm3": 84000,
+    "cribAvailableFreeRackVolumeCm3": 450000,
+    "totalExergyBudgetUj": 2350000000000
+  },
+  "_studioMeta": {
+    "slug": "wheeled_herb_planter",
+    "hasActiveActuators": false,
+    "nestingParts": [
+      {
+        "partId": "planter-side-long-a",
+        "widthUm": 900000,
+        "heightUm": 240000,
+        "materialClass": "EUCALYPTUS"
+      },
+      {
+        "partId": "planter-side-long-b",
+        "widthUm": 900000,
+        "heightUm": 240000,
+        "materialClass": "EUCALYPTUS"
+      },
+      {
+        "partId": "planter-end-short-a",
+        "widthUm": 500000,
+        "heightUm": 240000,
+        "materialClass": "EUCALYPTUS"
+      },
+      {
+        "partId": "planter-end-short-b",
+        "widthUm": 500000,
+        "heightUm": 240000,
+        "materialClass": "EUCALYPTUS"
+      },
+      {
+        "partId": "planter-mint-divider",
+        "widthUm": 480000,
+        "heightUm": 200000,
+        "materialClass": "EUCALYPTUS"
+      }
+    ]
+  }
+}

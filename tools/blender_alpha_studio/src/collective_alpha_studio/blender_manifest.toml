@@ -1,0 +1,24 @@
+schema_version = "1.0.0"
+
+id = "collective_alpha_studio"
+version = "0.1.0"
+name = "Collective Alpha Studio"
+tagline = "Offline Sovereign Stack blueprint studio, BPMN 2.0 workflow editor & SHACL validator (SCN-ALPHA-FAB)"
+maintainer = "Collective Alpha Fabrication Stewards"
+type = "add-on"
+
+website = "https://w3id.org/collective/v1/alpha"
+tags = ["Modeling", "Import-Export", "Node", "3D View"]
+
+blender_version_min = "4.2.0"
+
+license = [
+  "SPDX:GPL-3.0-or-later",
+]
+
+copyright = [
+  "2026 Collective Contributors",
+]
+
+[permissions]
+files = "Import and export Sovereign Blueprint Bundles, glTF, SVG cut-sheets, and E-Ink cards locally"
