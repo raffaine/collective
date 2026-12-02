@@ -93,9 +93,12 @@ Scenario Gamma serves its dual-domain agro-culinary metabolism through three spe
 |    - Crispy-Crust Fluffy French Bread / Pao Frances (67.0% hydration <-> 6,700 bp,|
 |      3.5h sweet poolish pH 5.50, 12% Homestead riced potato fluff enhancer,       |
 |      15s steam burst -> 4.80 cm^3/g pillowy crumb) + Celiac Mask=0 GN 1/1 Rolls   |
+|    - Fresh Egg Tagliatelle, Bronze-Die Pasta & Homestead Potato Gnocchi (Alpha    |
+|      Toolset BP6: 1.1mm sheet | Dried <=12.0% RH / a_w 0.58) + GF/Egg-Free Mask=0 |
 |    - Yellow Pea & Roasted Homestead Potato Soup (GN 1/1 x 18): 460 Tiffins        |
 |  • PILLAR I MONTAGE EXPERIMENT LOOP (15.0% = 1,500 bp Unrequested Chef Creation): |
-|    - Roasted Garlic, Rosemary & Potato-Focaccia Baguettes (24 GN 1/1 Sheets)      |
+|    - Evening 36h Cold-Ferment Hearth Pizza (70.0% hyd, 300 °C Alpha 6mm Steel):   |
+|      Tomato-Basil & Pizza Patate e Rosmarino + Live Wheeled-Planter Herbs + GF    |
 |      [Yesterday's Montage Load-Cell Resonance: 100% cleared in 38 min -> +420 bp] |
 +-----------------------------------------------------------------------------------+
 | 2. HARDWARE-ENFORCED BIGELOW F_0 PASTEURIZATION & FERMENTATION pH GATES:          |

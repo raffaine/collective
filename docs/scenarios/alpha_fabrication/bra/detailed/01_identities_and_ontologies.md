@@ -152,6 +152,10 @@ Para ancorar o **Laço Fundamental de Descanso & Recuperação** tanto na simula
      * `"STAGE_3_SILVOPASTURE_EGG_MOBILE_30_TO_60_BIRDS"` ($30\text{–}60$ aves): Eixo articulado de trilha rebocado por triciclo elétrico/VE do `Cenário Beta` através dos pomares de agrofloresta da `Zona 3`/`Zona 4` (`Cenário Eta`) e pastagens de bacia hidrográfica em rotação de quebra parasitária $\ge 30$ dias (`silvopastureRestIntervalDays >= 30`), distribuindo adubo nitrogenado uniformemente sem compactação do solo.
    * **Invariantes de Hardware contra Predadores & Portinhola Solar Antiesmagamento:** Impõe `alpha:predatorProofMeshApertureUm <= 12700` (tela soldada $\le 12{,}7\,\mathrm{mm}$ + saia antiescavação) e portinhola linear solar RISC-V crepúsculo-amanhecer (`alpha:popDoorAntiPinchManualOverrideVerified == true`, detecção de corrente de travamento antiesmagamento, pulsos fail-closed `< 60 s` sob raiz `0x02` e trava mecânica manual por gravidade sem energia).
 
+6. **Kit Modular de Ferramentas de Padaria Artesanal, Pizza & Pastifício (`alpha:ModularArtisanBakeryAndPastaToolsetBlueprintV50`, `urn:cid:bafkreialphabakerypastatoolsetv50`):**
+   * **Progressão Convivial em 3 Estágios (`alpha:bakeryScaleStage`, `alpha:bakeryToolsetModulesCount >= 6`, `alpha:gn11StandardCompatible == true`, `alpha:foodContactSurfaceStandardVerified == true`):** Equipa a Padaria de Duplo Laço & Pastifício do `Cenário Gama` com 6 ferramentas modulares grau alimentício (`inox 304/316L`, bronze-silício sem chumbo, aço-carbono temperado, madeira tratada a óleo, zero PTFE, zero cola): Chapa de Lastro `GN 1/1` de `6,0 mm` (`bakingSteelThicknessUm >= 6000`) + Pá de Pizza Kigumi chanfrada, Cilindro Laminador de Massas em Inox `304` (manivela ou motor `24V CC` acoplável, `pastaRollerGapMinUm <= 800`) + Trefilas CNC de Bronze Sem Chumbo (`brassExtrusionDiesIncluded == true`), Estantes Empilháveis `GN 1/1` de Secagem de Massas + Panos *Couche* de Linho do `Cenário Ni`, Bandeja de Vapor em Ferro Fundido + Lame Curvo, Câmara PID de Fermentação de 10 Bandejas isolada com lã (`proofingCabinetTempAccuracyMk <= 500`) e Moinho de Pedra a Frio (`freshMilledFlourTempCeilingMk <= 313150` / `<= 40,0 °C` com manga dedicada sem glúten).
+   * **Invariantes de Segurança Alimentar & Intertravamento:** Impõe `hopperLidInterlockCutoffMs <= 10` (corte magnético `<= 10 ms` na tampa da moega em extrusoras/moinhos motorizados `24V CC`) sob pulsos fail-closed `< 60 s` na raiz `0x02`, enviando o `Estágio 1` (`18,50 kg`, `52.000 cm^3`, `2,65 MJ`) em uma única caixa `CARGO_BIKE_EURO_TOTE_45KG` do `Cenário Beta`.
+
 ---
 
 ## 4. `@context` JSON-LD Offline & Formas W3C `SHACL` (`SCN-ALPHA-FAB`)
@@ -180,6 +184,7 @@ Para ancorar o **Laço Fundamental de Descanso & Recuperação** tanto na simula
     "WheeledYearRoundHerbPlanterBlueprintV50": "alpha:WheeledYearRoundHerbPlanterBlueprintV50",
     "ScaledHydronicHeatCaptureManifoldBlueprintV50": "alpha:ScaledHydronicHeatCaptureManifoldBlueprintV50",
     "MobileChickenTractorAndEggMobileBlueprintV50": "alpha:MobileChickenTractorAndEggMobileBlueprintV50",
+    "ModularArtisanBakeryAndPastaToolsetBlueprintV50": "alpha:ModularArtisanBakeryAndPastaToolsetBlueprintV50",
     "ToolCustodyLeaseV50": "alpha:ToolCustodyLeaseV50",
     "blueprintSpecification": { "@id": "alpha:blueprintSpecification" },
     "visualArtifactBundle": { "@id": "alpha:visualArtifactBundle" },
@@ -241,6 +246,16 @@ Para ancorar o **Laço Fundamental de Descanso & Recuperação** tanto na simula
     "bsflSelfHarvestTroughIntegrated": { "@id": "alpha:bsflSelfHarvestTroughIntegrated", "@type": "xsd:boolean" },
     "towBarCouplerForScenarioBetaTrikeIncluded": { "@id": "alpha:towBarCouplerForScenarioBetaTrikeIncluded", "@type": "xsd:boolean" },
     "popDoorAntiPinchManualOverrideVerified": { "@id": "alpha:popDoorAntiPinchManualOverrideVerified", "@type": "xsd:boolean" },
+    "bakeryScaleStage": { "@id": "alpha:bakeryScaleStage", "@type": "xsd:string" },
+    "bakeryToolsetModulesCount": { "@id": "alpha:bakeryToolsetModulesCount", "@type": "xsd:long" },
+    "bakingSteelThicknessUm": { "@id": "alpha:bakingSteelThicknessUm", "@type": "xsd:long" },
+    "pastaRollerGapMinUm": { "@id": "alpha:pastaRollerGapMinUm", "@type": "xsd:long" },
+    "proofingCabinetTempAccuracyMk": { "@id": "alpha:proofingCabinetTempAccuracyMk", "@type": "xsd:long" },
+    "freshMilledFlourTempCeilingMk": { "@id": "alpha:freshMilledFlourTempCeilingMk", "@type": "xsd:long" },
+    "brassExtrusionDiesIncluded": { "@id": "alpha:brassExtrusionDiesIncluded", "@type": "xsd:boolean" },
+    "gn11StandardCompatible": { "@id": "alpha:gn11StandardCompatible", "@type": "xsd:boolean" },
+    "foodContactSurfaceStandardVerified": { "@id": "alpha:foodContactSurfaceStandardVerified", "@type": "xsd:boolean" },
+    "hopperLidInterlockCutoffMs": { "@id": "alpha:hopperLidInterlockCutoffMs", "@type": "xsd:long" },
     "AnonymousRepairSanctuaryTicketV50": "alpha:AnonymousRepairSanctuaryTicketV50",
     "ProofOfStewardshipRetrofitRecordV50": "alpha:ProofOfStewardshipRetrofitRecordV50",
     "NodeGenesisIntent": "collective:NodeGenesisIntent",
@@ -837,5 +852,89 @@ alpha:MobileChickenTractorAndEggMobileBlueprintShape
         sh:minCount 1 ;
         sh:maxCount 1 ;
         sh:message "A portinhola solar crepusculo-amanhecer RISC-V DEVE incluir sensor de corrente antiesmagamento, pulsos fail-closed < 60 s sob raiz 0x02 e trava mecanica manual por gravidade sem energia."
+    ] .
+
+alpha:ModularArtisanBakeryAndPastaToolsetBlueprintShape
+    a sh:NodeShape ;
+    sh:targetClass alpha:ModularArtisanBakeryAndPastaToolsetBlueprintV50 ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property [
+        sh:path alpha:bakeryScaleStage ;
+        sh:in ( "STAGE_1_HOUSEHOLD_ARTISAN_BAKE_KIT" "STAGE_2_NEIGHBORHOOD_BAKERY_AND_PASTIFICIO" "STAGE_3_BIOREGIONAL_COMMISSARY_MILL_AND_DECK" ) ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path alpha:bakeryToolsetModulesCount ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 6 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path alpha:bakingSteelThicknessUm ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 6000 ;
+        sh:maxInclusive 12000 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "A chapa de lastro deve ter 6.000..12.000 um (6..12 mm) de espessura para salto de forno rapido a 300 C em pizzas e paes franceses."
+    ] ;
+    sh:property [
+        sh:path alpha:pastaRollerGapMinUm ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 400 ;
+        sh:maxInclusive 800 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path alpha:proofingCabinetTempAccuracyMk ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 100 ;
+        sh:maxInclusive 500 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path alpha:freshMilledFlourTempCeilingMk ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 293150 ;
+        sh:maxInclusive 313150 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "O moinho de pedra a frio deve manter a temperatura da farinha <= 313.150 mK (40,0 C) para preservar nutrientes e enzimas."
+    ] ;
+    sh:property [
+        sh:path alpha:brassExtrusionDiesIncluded ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path alpha:gn11StandardCompatible ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path alpha:foodContactSurfaceStandardVerified ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Todas as superficies de contato alimentar devem ser inox 304/316L, bronze-silicio sem chumbo, aco temperado ou madeira sem cola tratada a oleo (0 PTFE)."
+    ] ;
+    sh:property [
+        sh:path alpha:hopperLidInterlockCutoffMs ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
+        sh:maxInclusive 10 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Moegas motorizadas 24V CC de extrusora de massa e moinho de graos devem impor corte magnetico de seguranca <= 10 ms."
     ] .
 ```

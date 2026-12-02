@@ -625,3 +625,62 @@ To equip both initial single-household backyards (`STAGE_1_SINGLE_HOUSEHOLD_BACK
   </bpmn:process>
 </bpmn:definitions>
 ```
+
+---
+
+### 2.10 Blueprint-as-Workflow: Modular Artisan Bakery, Pizza & Pasta Toolset Kit (`AlphaBakeryAndPastaToolsetBlueprintProcess`)
+
+To equip `Scenario Gamma`'s Dual-Loop Bakery & Pastificio with a complete, food-safe (`304/316L` stainless, lead-free silicon-bronze, zero-PTFE, zero-glue, `GN 1/1` compatible) bakery and pasta toolkit scaling non-destructively from `Stage 1` household kitchen (`18.50 kg`, `52,000 cm^3`) to `Stage 2` neighborhood bakery/pastificio and `Stage 3` commissary deck oven, **`col-execd`** (`L4`) orchestrates four parallel multi-modal branches while **`col-telemetryd`** (`L1`) witnesses roller-gap concentricity (`>= 600 um`), food-contact metallurgy, `< 10 ms` magnetic hopper-lid cutoff (`hopperLidInterlockCutoffMs <= 10`), `±0.5 K` proofing PID accuracy, and cold-milled flour temperature (`<= 313,150 mK` / `40.0 °C`):
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/2010/0524/MODEL"
+                  xmlns:col="https://w3id.org/collective/v1/bpmn#"
+                  id="Definitions_AlphaBakeryAndPastaToolset_v33"
+                  targetNamespace="https://w3id.org/collective/v1/alpha/bpmn">
+
+  <bpmn:process id="AlphaBakeryAndPastaToolsetBlueprintProcess" name="Blueprint 6: Modular Artisan Bakery, Pizza &amp; Pasta Toolset Kit (Stage 1 -&gt; Stage 2 -&gt; Stage 3)" isExecutable="true" col:zeroFloatVerified="true">
+    <bpmn:extensionElements>
+      <col:invariants floatAllowed="false" minBakeryToolsetModulesCount="6" minBakingSteelThicknessUm="6000" minPastaRollerGapUm="600" maxProofingTempAccuracyMk="500" maxFreshMilledFlourTempMk="313150" brassExtrusionDiesIncluded="true" gn11StandardCompatible="true" foodContactSurfaceStandardVerified="true" maxHopperLidInterlockCutoffMs="10" hardwareRootRelayQualityHex="0x02" maxActuatorPulseMs="60000" />
+    </bpmn:extensionElements>
+
+    <bpmn:startEvent id="Start_BakeryToolsetBuild" name="Receive ArtifactFabricationIntent ModularArtisanBakeryAndPastaToolsetBlueprintV50" />
+
+    <bpmn:parallelGateway id="Gateway_ForkBakeryBranches" name="Fork 4 Parallel Multi-Modal Bakery Toolset Branches" />
+    <bpmn:sequenceFlow id="Flow_BK01" sourceRef="Start_BakeryToolsetBuild" targetRef="Gateway_ForkBakeryBranches" />
+
+    <bpmn:serviceTask id="Task_Bakery_MachineBakingSteelRollersAndBronzeDies" name="Branch 1 (cell-lathe-mill-02): Machine 6000 um GN 1/1 Baking Steel, Cast-Iron Steam Tray, 304 Pasta Rollers (&gt;=600 um Gap) &amp; Lead-Free Silicon-Bronze Pasta Dies (12400000 mg)"
+                      col:daemon="col-execd" />
+    <bpmn:sequenceFlow id="Flow_BK02_Metal" sourceRef="Gateway_ForkBakeryBranches" targetRef="Task_Bakery_MachineBakingSteelRollersAndBronzeDies" />
+
+    <bpmn:serviceTask id="Task_Bakery_MillKigumiPeelAndGn11DryingRacks" name="Branch 2 (cell-cnc-gantry-01): Short-Circuit Rough-Sawing on Scenario Eta Pre-Cut Hardwood for Beveled Pizza Peel, Stackable GN 1/1 Pasta Drying Racks &amp; Gnocchi Board Offcuts (4200000 mg)"
+                      col:daemon="col-execd" />
+    <bpmn:sequenceFlow id="Flow_BK02_Wood" sourceRef="Gateway_ForkBakeryBranches" targetRef="Task_Bakery_MillKigumiPeelAndGn11DryingRacks" />
+
+    <bpmn:serviceTask id="Task_Bakery_BuildDriveCouplerInterlockAndPid" name="Branch 3 (cell-retrofit-bench-01): Print Food-Safe PETG Hoppers (Dedicated GF Sleeve) &amp; Assemble 24V DC 0x02 Fail-Closed (&lt;60s) Pasta Drive Coupler, &lt;=10 ms Lid Interlock &amp; +/-500 mK Proofing PID (1100000 mg)"
+                      col:daemon="col-execd" />
+    <bpmn:sequenceFlow id="Flow_BK02_Mechatronics" sourceRef="Gateway_ForkBakeryBranches" targetRef="Task_Bakery_BuildDriveCouplerInterlockAndPid" />
+
+    <bpmn:serviceTask id="Task_Bakery_SewLinenCouchesAndHempMesh" name="Branch 4 (cell-textile-walkfoot-01): Tailor Scenario Nu Unbleached Linen Proofing Couches &amp; Food-Safe Hemp Drying Mesh Screens (800000 mg)"
+                      col:daemon="col-execd" />
+    <bpmn:sequenceFlow id="Flow_BK02_Textile" sourceRef="Gateway_ForkBakeryBranches" targetRef="Task_Bakery_SewLinenCouchesAndHempMesh" />
+
+    <bpmn:parallelGateway id="Gateway_JoinBakeryBranches" name="Converge Steel/Rollers/Bronze Dies, Kigumi Peel/Racks, PID/Interlock &amp; Linen Couches" />
+    <bpmn:sequenceFlow id="Flow_BK03_1" sourceRef="Task_Bakery_MachineBakingSteelRollersAndBronzeDies" targetRef="Gateway_JoinBakeryBranches" />
+    <bpmn:sequenceFlow id="Flow_BK03_2" sourceRef="Task_Bakery_MillKigumiPeelAndGn11DryingRacks" targetRef="Gateway_JoinBakeryBranches" />
+    <bpmn:sequenceFlow id="Flow_BK03_3" sourceRef="Task_Bakery_BuildDriveCouplerInterlockAndPid" targetRef="Gateway_JoinBakeryBranches" />
+    <bpmn:sequenceFlow id="Flow_BK03_4" sourceRef="Task_Bakery_SewLinenCouchesAndHempMesh" targetRef="Gateway_JoinBakeryBranches" />
+
+    <bpmn:serviceTask id="Task_Bakery_TelemetryFoodSafeAndInterlockWitness" name="L1 Witness: Verify 304/Lead-Free Bronze Surface Passivation, &lt;=10 ms Hopper Lid Interlock Cutoff, Roller Concentricity &amp; +/-500 mK Proofing PID Calibration"
+                      col:daemon="col-telemetryd" />
+    <bpmn:sequenceFlow id="Flow_BK04_Witness" sourceRef="Gateway_JoinBakeryBranches" targetRef="Task_Bakery_TelemetryFoodSafeAndInterlockWitness" />
+
+    <bpmn:serviceTask id="Task_Bakery_PackEuroToteAndBindGammaBakery" name="Tag FINISHED_DURABLE_ARTIFACT (18500000 mg, 52000 cm3, CARGO_BIKE_EURO_TOTE_45KG) &amp; Dispatch via Scenario Beta to Scenario Gamma Dual-Loop Bakery"
+                      col:daemon="col-execd" />
+    <bpmn:sequenceFlow id="Flow_BK04_Bind" sourceRef="Task_Bakery_TelemetryFoodSafeAndInterlockWitness" targetRef="Task_Bakery_PackEuroToteAndBindGammaBakery" />
+
+    <bpmn:endEvent id="End_BakeryToolsetReady" name="Modular Artisan Bakery, Pizza &amp; Pasta Toolset Ready (Stage 1 -&gt; Stage 2 -&gt; Stage 3)" />
+    <bpmn:sequenceFlow id="Flow_BK05" sourceRef="Task_Bakery_PackEuroToteAndBindGammaBakery" targetRef="End_BakeryToolsetReady" />
+  </bpmn:process>
+</bpmn:definitions>
+```

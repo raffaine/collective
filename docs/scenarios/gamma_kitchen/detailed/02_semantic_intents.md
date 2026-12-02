@@ -395,6 +395,81 @@ This intent demonstrates how *The Homestead* orchestrates `Scenario Alpha` Bluep
 > * **Cross-Scenario Hardware Binding:** 3 docked `Scenario Alpha` **`MobileChickenTractorAndEggMobileBlueprintV50`** modules (`bafkreimobilechickentractorcoopv50`, zero concrete foundation, `12.7 mm` hardware cloth + fold-down anti-dig apron, `20.0 L` rainwater nipple drinker & integrated `BSFL` self-harvest trough per module, anti-pinch solar RISC-V pop-door with manual gravity latch).
 > * **Single-Household $\to$ Larger-Landscape Choreography:** Operates natively in **Stage 1** as a single-household 3–6 hen backyard tractor moved every **`24 h`** by one person via lever wheels (zero odor, zero turf burn, rooster-free dawn reading **`490 cB <= 520 cB`** / `49.0 <= 52.0 dBA`), and currently coupled in **Stage 2 (`12–24` hens & ducks)** onto a `Scenario Beta` e-trike tow-bar inside **`180 m^2` (`180,000,000 mm^2`)** of portable solar poultry netting—moving every **`72 h`** (`3 days` behind `Zone 2` potato harvests for zero-pesticide beetle/slug sanitation) toward `Zone 4` `Scenario Eta` orchard Paddock #5 on a verified **`35-day` ($\ge 30$-day)** parasite-break rest cycle with **`0 mg` human-edible grain**.
 
+### 2.7 Canonical JSON-LD Payloads for `FreshArtisanPastaAndGnocchiRecipeV50` & `NeighborhoodHearthPizzaRecipeV50` (Dual-Loop Bakery & Pastificio Equipped by `Scenario Alpha` Blueprint 6)
+
+These paired intents show how the Dual-Loop Bakery uses **`Scenario Alpha` Blueprint 6 (`ModularArtisanBakeryAndPastaToolsetBlueprintV50`)** alongside *The Homestead*'s eggs, potatoes, and wheeled herbs to add fresh/dried pasta, potato gnocchi, and blistered neighborhood hearth pizza to the daily/weekly rhythm (`domesticCareTokenMinting: 0`):
+
+```json
+{
+  "@context": [
+    "https://w3id.org/collective/v1/",
+    "https://w3id.org/collective/v1/needs#",
+    "https://w3id.org/collective/v1/agro#"
+  ],
+  "@id": "urn:cid:bafkreigammafreshpastagnocchiv50",
+  "@type": [ "need:MealOffering", "need:FreshArtisanPastaAndGnocchiRecipeV50" ],
+  "life:targetNodeDid": "did:peer:4z6MkGammaNeighborhoodHearth01",
+  "need:linkedAlphaBakeryToolsetCid": "urn:cid:bafkreialphabakerypastatoolsetv50",
+  "need:domesticCareTokenMinting": 0,
+  "need:gastronormPanStandard": "GN_1_1_530X325MM",
+  "need:eggToFlourRatioBp": 5500,
+  "need:pastaSheetThicknessUm": 1100,
+  "need:driedPastaMoistureCeilingBp": 1200,
+  "need:waterActivityMaW": 580,
+  "need:glutenFreeDedicatedGn11BatchVerified": true,
+  "need:recipeBomAllergenBitmask64": 5,
+  "need:batchCompositionSummary": {
+    "freshTagliatelleBronzeDieRigatoniMg": 16000000,
+    "homesteadPotatoGnocchiMg": 12000000,
+    "celiacSafeEggFreeChickpeaRicePastaMg": 4000000,
+    "eggSourceHomesteadUnitCid": "urn:cid:bafkreigammamobilepoultrytractorrotationv50",
+    "freshBoilDurationMs": 180000,
+    "driedPantryShelfLifeDays": 180
+  },
+  "col:hlcTimestampMs": 1796236000000
+}
+```
+
+```json
+{
+  "@context": [
+    "https://w3id.org/collective/v1/",
+    "https://w3id.org/collective/v1/needs#",
+    "https://w3id.org/collective/v1/agro#"
+  ],
+  "@id": "urn:cid:bafkreigammaneighborhoodpizzav50",
+  "@type": [ "need:MealOffering", "need:NeighborhoodHearthPizzaRecipeV50" ],
+  "life:targetNodeDid": "did:peer:4z6MkGammaNeighborhoodHearth01",
+  "need:linkedAlphaBakeryToolsetCid": "urn:cid:bafkreialphabakerypastatoolsetv50",
+  "need:domesticCareTokenMinting": 0,
+  "need:gastronormPanStandard": "GN_1_1_530X325MM",
+  "need:bakerHydrationRatioBp": 7000,
+  "need:yeastInoculationRatioBp": 30,
+  "need:seaSaltRatioBp": 250,
+  "need:coldBulkFermentationTempMk": 277150,
+  "need:coldFermentationDurationMs": 129600000,
+  "need:doughSweetCrumbAcidityMph": 5350,
+  "need:fluffyCrumbSpecificVolumeMm3PerG": 4700,
+  "need:pizzaDeckBakeTempMk": 573150,
+  "need:pizzaBakeDurationMs": 240000,
+  "need:glutenFreeDedicatedGn11BatchVerified": true,
+  "need:recipeBomAllergenBitmask64": 1,
+  "need:toppingsAndThermalCascade": {
+    "staple85ShareToppings": "Homestead Roasted Tomato-Basil + Live-Snipped Wheeled Herb Planter Oregano",
+    "montage15ShareToppings": "Pizza Patate e Rosmarino (Zone 2 Sliced Potato, Caramelized Leek & Fresh Rosemary)",
+    "celiacSafeGn11CrustMask": 0,
+    "ovenFlueHeatRecoveryLinkCid": "urn:cid:bafkreiscaledhydronicheatcapturev50"
+  },
+  "col:hlcTimestampMs": 1796237500000
+}
+```
+
+#### Deterministic Read-Back Presented on *The Bakery / Hearth Craft Lens (`/l6/gamma/hearth`)*
+> **DETERMINISTIC READ-BACK — Dual-Loop Bakery & Pastificio (`FreshArtisanPastaAndGnocchiRecipeV50` + `NeighborhoodHearthPizzaRecipeV50`)**
+> * **Hardware Binding:** Operating on `Scenario Alpha` Blueprint 6 **`ModularArtisanBakeryAndPastaToolsetBlueprintV50`** (`6.0 mm` `GN 1/1` Baking Steel + Kigumi peel + `304` stainless pasta sheeter & lead-free bronze dies + stackable `GN 1/1` drying racks + PID proofing cabinet).
+> * **Pastificio Run (`0` tokens):** `16.0 kg` fresh egg tagliatelle & bronze-die rigatoni (`55.0%` egg-to-flour from *The Homestead* Egg-Mobile, `1.1 mm` sheet; air-dried surplus verified `<= 12.0%` moisture / `a_w 0.58` for `180-day` shelf life) + `12.0 kg` *Homestead* Zone 2 Potato Gnocchi + `4.0 kg` dedicated Celiac-Safe/Egg-Free chickpea-rice pasta (`GN 1/1`, `mask: 0`).
+> * **Evening Hearth Pizza Bake (`0` tokens):** `70.0%` hydration dough cold-fermented `36 h` at `4.0 °C` (`pH 5.35`, `4.70 cm^3/g` airy blistered crust), baked `4 min` on the `300.0 °C` (`573,150 mK`) baking steel with *Homestead* tomato-basil, *Patate e Rosmarino*, live-snipped wheeled herbs, dedicated gluten-free `GN 1/1` crusts (`mask: 0`), and flue heat cascading into `Blueprint 4` hydronic storage.
+
 ---
 
 ## 3. Dual-Domain Evolution Intents: `GammaCultivationNodeEvolutionIntent` & `GammaHearthNodeEvolutionIntent`

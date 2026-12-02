@@ -625,3 +625,62 @@ Para fornecer um alojamento móvel de aves compatível desde o dia 1 com restri�
   </bpmn:process>
 </bpmn:definitions>
 ```
+
+---
+
+### 2.10 Planta-como-Fluxo: Kit Modular de Ferramentas de Padaria Artesanal, Pizza & Pastifício (`AlphaBakeryAndPastaToolsetBlueprintProcess`)
+
+Para equipar a Padaria de Duplo Laço & Pastifício do `Cenário Gama` com um conjunto completo de ferramentas grau alimentício (`inox 304/316L`, bronze-silício sem chumbo, zero PTFE, zero cola, padrão `GN 1/1`) escalável sem descarte do `Estágio 1` doméstico (`18,50 kg`, `52.000 cm^3`) aos `Estágios 2/3` comunitários, **`col-execd`** (`L4`) orquestra quatro ramos paralelos multimodais enquanto **`col-telemetryd`** (`L1`) testemunha a concentricidade dos rolos (`>= 600 um`), passivação grau alimentício, corte magnético de tampa de moega em `<= 10 ms`, precisão `±0,5 K` da câmara PID e temperatura de moagem a frio (`<= 313.150 mK` / `40,0 °C`):
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/2010/0524/MODEL"
+                  xmlns:col="https://w3id.org/collective/v1/bpmn#"
+                  id="Definitions_AlphaBakeryAndPastaToolset_v33"
+                  targetNamespace="https://w3id.org/collective/v1/alpha/bpmn">
+
+  <bpmn:process id="AlphaBakeryAndPastaToolsetBlueprintProcess" name="Planta 6: Kit Modular de Ferramentas de Padaria Artesanal, Pizza &amp; Pastifício (Estágio 1 -&gt; Estágio 2 -&gt; Estágio 3)" isExecutable="true" col:zeroFloatVerified="true">
+    <bpmn:extensionElements>
+      <col:invariants floatAllowed="false" minBakeryToolsetModulesCount="6" minBakingSteelThicknessUm="6000" minPastaRollerGapUm="600" maxProofingTempAccuracyMk="500" maxFreshMilledFlourTempMk="313150" brassExtrusionDiesIncluded="true" gn11StandardCompatible="true" foodContactSurfaceStandardVerified="true" maxHopperLidInterlockCutoffMs="10" hardwareRootRelayQualityHex="0x02" maxActuatorPulseMs="60000" />
+    </bpmn:extensionElements>
+
+    <bpmn:startEvent id="Start_BakeryToolsetBuild" name="Receber ArtifactFabricationIntent ModularArtisanBakeryAndPastaToolsetBlueprintV50" />
+
+    <bpmn:parallelGateway id="Gateway_ForkBakeryBranches" name="Dividir 4 Ramos Multimodais de Padaria e Pastifício" />
+    <bpmn:sequenceFlow id="Flow_BK01" sourceRef="Start_BakeryToolsetBuild" targetRef="Gateway_ForkBakeryBranches" />
+
+    <bpmn:serviceTask id="Task_Bakery_MachineBakingSteelRollersAndBronzeDies" name="Ramo 1 (cell-lathe-mill-02): Usinar Chapa de Lastro GN 1/1 6000 um, Bandeja de Vapor em Ferro Fundido, Rolos de Massa Inox 304 (&gt;=600 um) &amp; Trefilas em Bronze Sem Chumbo (12400000 mg)"
+                      col:daemon="col-execd" />
+    <bpmn:sequenceFlow id="Flow_BK02_Metal" sourceRef="Gateway_ForkBakeryBranches" targetRef="Task_Bakery_MachineBakingSteelRollersAndBronzeDies" />
+
+    <bpmn:serviceTask id="Task_Bakery_MillKigumiPeelAndGn11DryingRacks" name="Ramo 2 (cell-cnc-gantry-01): Atalho de Serra Bruta em Madeira Pré-Cortada do Cenário Eta para Pá de Pizza Chanfrada, Estantes Empilháveis GN 1/1 &amp; Tábuas de Nhoque de Retalhos (4200000 mg)"
+                      col:daemon="col-execd" />
+    <bpmn:sequenceFlow id="Flow_BK02_Wood" sourceRef="Gateway_ForkBakeryBranches" targetRef="Task_Bakery_MillKigumiPeelAndGn11DryingRacks" />
+
+    <bpmn:serviceTask id="Task_Bakery_BuildDriveCouplerInterlockAndPid" name="Ramo 3 (cell-retrofit-bench-01): Imprimir Moegas em PETG Alimentício (Manga Dedicada Sem Glúten) &amp; Montar Acoplador 24V CC 0x02 Fail-Closed (&lt;60s), Trava de Moega &lt;=10 ms &amp; PID +/-500 mK (1100000 mg)"
+                      col:daemon="col-execd" />
+    <bpmn:sequenceFlow id="Flow_BK02_Mechatronics" sourceRef="Gateway_ForkBakeryBranches" targetRef="Task_Bakery_BuildDriveCouplerInterlockAndPid" />
+
+    <bpmn:serviceTask id="Task_Bakery_SewLinenCouchesAndHempMesh" name="Ramo 4 (cell-textile-walkfoot-01): Confeccionar Panos Couche de Linho Cru &amp; Telas de Secagem em Cânhamo do Cenário Ni (800000 mg)"
+                      col:daemon="col-execd" />
+    <bpmn:sequenceFlow id="Flow_BK02_Textile" sourceRef="Gateway_ForkBakeryBranches" targetRef="Task_Bakery_SewLinenCouchesAndHempMesh" />
+
+    <bpmn:parallelGateway id="Gateway_JoinBakeryBranches" name="Unir Chapa/Rolos/Trefilas, Pá/Estantes Kigumi, PID/Trava &amp; Panos Couche" />
+    <bpmn:sequenceFlow id="Flow_BK03_1" sourceRef="Task_Bakery_MachineBakingSteelRollersAndBronzeDies" targetRef="Gateway_JoinBakeryBranches" />
+    <bpmn:sequenceFlow id="Flow_BK03_2" sourceRef="Task_Bakery_MillKigumiPeelAndGn11DryingRacks" targetRef="Gateway_JoinBakeryBranches" />
+    <bpmn:sequenceFlow id="Flow_BK03_3" sourceRef="Task_Bakery_BuildDriveCouplerInterlockAndPid" targetRef="Gateway_JoinBakeryBranches" />
+    <bpmn:sequenceFlow id="Flow_BK03_4" sourceRef="Task_Bakery_SewLinenCouchesAndHempMesh" targetRef="Gateway_JoinBakeryBranches" />
+
+    <bpmn:serviceTask id="Task_Bakery_TelemetryFoodSafeAndInterlockWitness" name="Testemunho L1: Verificar Passivação Inox 304/Bronze Sem Chumbo, Corte de Tampa &lt;=10 ms, Concentricidade dos Rolos &amp; Calibração PID +/-500 mK"
+                      col:daemon="col-telemetryd" />
+    <bpmn:sequenceFlow id="Flow_BK04_Witness" sourceRef="Gateway_JoinBakeryBranches" targetRef="Task_Bakery_TelemetryFoodSafeAndInterlockWitness" />
+
+    <bpmn:serviceTask id="Task_Bakery_PackEuroToteAndBindGammaBakery" name="Etiquetar FINISHED_DURABLE_ARTIFACT (18500000 mg, 52000 cm3, CARGO_BIKE_EURO_TOTE_45KG) &amp; Despachar pelo Cenário Beta à Padaria de Duplo Laço do Cenário Gama"
+                      col:daemon="col-execd" />
+    <bpmn:sequenceFlow id="Flow_BK04_Bind" sourceRef="Task_Bakery_TelemetryFoodSafeAndInterlockWitness" targetRef="Task_Bakery_PackEuroToteAndBindGammaBakery" />
+
+    <bpmn:endEvent id="End_BakeryToolsetReady" name="Kit Modular de Padaria Artesanal, Pizza &amp; Pastifício Pronto no Livro-Contábil (Estágio 1 -&gt; Estágio 2 -&gt; Estágio 3)" />
+    <bpmn:sequenceFlow id="Flow_BK05" sourceRef="Task_Bakery_PackEuroToteAndBindGammaBakery" targetRef="End_BakeryToolsetReady" />
+  </bpmn:process>
+</bpmn:definitions>
+```

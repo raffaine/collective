@@ -1124,3 +1124,168 @@ Esta `ArtifactFabricationIntent` demonstra a fabricação multimodal de um **Nú
   > *2. **Ramo de Rodas Retráteis, Engate `Cenário Beta` & Tela `12,7 mm` (`cell-lathe-mill-02`, `Cenário Teta`):** Montando alavancas retráteis de roda para deslocamento diário por uma pessoa, engate modular de reboque para triciclo elétrico (`towBarCouplerForScenarioBetaTrikeIncluded: true`) e tela galvanizada soldada `<= 12,7 mm` (`12.700 um`) com saia dobrável antiescavação (`14,50 kg`).*
   > *3. **Ramo de Bebedouro `20,0 L`, Cocho `BSFL` & Portinhola Solar RISC-V (`cell-retrofit-bench-01`, `Cenário Mi`):** Imprimindo reservatório de chuva de `20,0 L` com bicos *nipple* e cocho autocolhedor de larvas `BSFL` (`bsflSelfHarvestTroughIntegrated: true`, mantendo `humanEdibleGrainFedMg == 0`), mais portinhola solar crepúsculo-amanhecer RISC-V com antiesmagamento, pulsos fail-closed `< 60 s` sob raiz `0x02` e trava mecânica manual por gravidade (`6,10 kg`).*
   > *4. **Cobertura de Cânhamo Encerado (`cell-textile-walkfoot-01`, `Cenário Ni`) & Entrega pelo `Cenário Beta`:** Costurando cobertura impermeável ventilada (`2,40 kg`). Kit desmontado (`44,00 kg`, `148.000 cm^3`) embarca em `CARGO_BIKE_LONG_FLATPACK_60KG`, pronto para escalar do Estágio 1 (quintal unifamiliar) aos Estágios 2 (comboio de corredor unificado com cerca solar) e 3 (galinheiro móvel silvipastoril na `Zona 3`/`Zona 4`)."*
+
+---
+
+### 3.13 Planta 6 — Kit Modular de Ferramentas de Padaria Artesanal, Pizza & Pastifício (`ModularArtisanBakeryAndPastaToolsetBlueprintV50` — Equipando a Padaria de Duplo Laço & Pastifício do `Cenário Gama`)
+
+Esta `ArtifactFabricationIntent` demonstra a fabricação multimodal do **`STAGE_1_HOUSEHOLD_ARTISAN_BAKE_KIT`** (escalável sem descartar peças para o `Estágio 2` Padaria & Pastifício de Bairro com motor `24V CC` acoplável, câmara PID de 10 bandejas `GN 1/1` e moinho de pedra a frio, e `Estágio 3` Forno Modular de Múltiplos Lastros ligado à recuperação térmica de chaminé da `Planta 4`):
+
+```json
+{
+  "@context": "urn:cid:bafkreialpha33contextv50",
+  "id": "urn:intent:alpha:fab-artisan-bakery-pasta-toolset-2026-506",
+  "type": "ArtifactFabricationIntent",
+  "blueprintClass": "ModularArtisanBakeryAndPastaToolsetBlueprintV50",
+  "blueprintSpecificationCid": "urn:cid:bafkreialphabakerypastatoolsetv50",
+  "blueprintSpecification": {
+    "type": "ModularArtisanBakeryAndPastaToolsetBlueprintV50",
+    "bakeryScaleStage": "STAGE_1_HOUSEHOLD_ARTISAN_BAKE_KIT",
+    "bakeryToolsetModulesCount": 6,
+    "bakingSteelThicknessUm": 6000,
+    "pastaRollerGapMinUm": 600,
+    "proofingCabinetTempAccuracyMk": 500,
+    "freshMilledFlourTempCeilingMk": 313150,
+    "brassExtrusionDiesIncluded": true,
+    "gn11StandardCompatible": true,
+    "foodContactSurfaceStandardVerified": true,
+    "hopperLidInterlockCutoffMs": 8
+  },
+  "visualArtifactBundle": {
+    "type": "VisualArtifactBundleV50",
+    "previewImageCid": "urn:cid:bafkreialphabakerypastatoolsetpreview2026",
+    "viewportGlbCid": "urn:cid:bafkreialphabakerypastatoolsetglb2026",
+    "stepAssetHostCamOnly": true
+  },
+  "recursiveCompositeBuildTree": {
+    "type": "RecursiveCompositeNodeV50",
+    "nodeId": "root-artisan-bakery-pasta-toolset-v50",
+    "modalityClass": "COMPOSITE_MULTI_MODAL_ASSEMBLY",
+    "bpmnSubProcessId": "AlphaBakeryAndPastaToolsetBlueprintProcess",
+    "childCompositeNodes": [
+      {
+        "type": "RecursiveCompositeNodeV50",
+        "nodeId": "branch-1-baking-steel-pasta-rollers-bronze-dies",
+        "modalityClass": "CNC_METALWORKING",
+        "assignedWorkcellId": "cell-lathe-mill-02",
+        "sourceScenario": "SCN-THETA-MINERALS",
+        "consumedMaterialLot": {
+          "type": "MaterialStockLotV50",
+          "lotId": "urn:lot:theta-304-steel-baking-plate-and-bronze-dies-2026-506a",
+          "materialClass": "CARBON_STEEL_6MM_304_STAINLESS_AND_LEADFREE_BRONZE",
+          "materialMaturityState": "DEVELOPED_INTERMEDIATE",
+          "consumedMassMg": 12400000,
+          "remnantOffcutMassMg": 320000,
+          "reCatalogedRemnantLotId": "urn:lot:theta-steel-scraper-offcut-2026-506r",
+          "storageVolumeCm3": 19000,
+          "boundingBoxXUm": 530000,
+          "boundingBoxYUm": 325000,
+          "boundingBoxZUm": 110000,
+          "rackSlotClass": "HEAVY_METAL_BAR_RACK",
+          "humidityCeilingRhBp": 5500,
+          "transportMassMg": 12400000
+        }
+      },
+      {
+        "type": "RecursiveCompositeNodeV50",
+        "nodeId": "branch-2-kigumi-pizza-peel-and-gn11-drying-racks",
+        "modalityClass": "TIMBER_JOINERY_WOOD",
+        "assignedWorkcellId": "cell-cnc-gantry-01",
+        "sourceScenario": "SCN-ETA-SILVICULTURE",
+        "preCutDevelopedStockShortCircuit": true,
+        "skippedRoughSawingAndPlaningTasks": "SKIPPED_ROUGH_SAWING_AND_PLANING_DEVELOPED_STOCK",
+        "consumedMaterialLot": {
+          "type": "MaterialStockLotV50",
+          "lotId": "urn:lot:eta-precut-hardwood-peel-and-drying-racks-2026-506b",
+          "materialClass": "FOODSAFE_KILN_DRIED_MAPLE_EUCALYPTUS_PRECUT",
+          "materialMaturityState": "DEVELOPED_INTERMEDIATE",
+          "consumedMassMg": 4200000,
+          "remnantOffcutMassMg": 210000,
+          "reCatalogedRemnantLotId": "urn:lot:alpha-hardwood-gnocchi-board-offcut-2026-506r",
+          "storageVolumeCm3": 24000,
+          "boundingBoxXUm": 530000,
+          "boundingBoxYUm": 325000,
+          "boundingBoxZUm": 140000,
+          "rackSlotClass": "CANTILEVER_TIMBER_RACK",
+          "humidityCeilingRhBp": 5500,
+          "transportMassMg": 4200000
+        }
+      },
+      {
+        "type": "RecursiveCompositeNodeV50",
+        "nodeId": "branch-3-motor-coupler-interlock-and-pid-controller",
+        "modalityClass": "ELECTRONICS_MECHATRONICS",
+        "assignedWorkcellId": "cell-retrofit-bench-01",
+        "sourceScenario": "SCN-MU-RECOVERY",
+        "consumedMaterialLot": {
+          "type": "MaterialStockLotV50",
+          "lotId": "urn:lot:mu-foodsafe-petg-hoppers-and-riscv-pid-2026-506c",
+          "materialClass": "RECYCLED_FOODSAFE_PETG_AND_RISCV_INTERLOCK_PID",
+          "materialMaturityState": "DEVELOPED_INTERMEDIATE",
+          "consumedMassMg": 1100000,
+          "remnantOffcutMassMg": 0,
+          "filamentDiameterUm": 1750,
+          "remainingSpoolMassAfterMg": 650000,
+          "storageVolumeCm3": 5000,
+          "boundingBoxXUm": 260000,
+          "boundingBoxYUm": 180000,
+          "boundingBoxZUm": 105000,
+          "rackSlotClass": "DRY_BOX_FILAMENT_BAY",
+          "humidityCeilingRhBp": 3000,
+          "transportMassMg": 1100000
+        }
+      },
+      {
+        "type": "RecursiveCompositeNodeV50",
+        "nodeId": "branch-4-unbleached-linen-couches-and-mesh-screens",
+        "modalityClass": "TEXTILE_AND_BIOCOMPOSITE_ASSEMBLY",
+        "assignedWorkcellId": "cell-textile-walkfoot-01",
+        "sourceScenario": "SCN-NU-TEXTILES",
+        "consumedMaterialLot": {
+          "type": "MaterialStockLotV50",
+          "lotId": "urn:lot:nu-unbleached-linen-couches-and-hemp-mesh-2026-506d",
+          "materialClass": "UNBLEACHED_LINEN_PROOFING_COUCHE_AND_HEMP_DRY_MESH",
+          "materialMaturityState": "DEVELOPED_INTERMEDIATE",
+          "consumedMassMg": 800000,
+          "remnantOffcutMassMg": 0,
+          "storageVolumeCm3": 4000,
+          "boundingBoxXUm": 400000,
+          "boundingBoxYUm": 300000,
+          "boundingBoxZUm": 35000,
+          "rackSlotClass": "EURO_TOTE_400X300",
+          "humidityCeilingRhBp": 5500,
+          "transportMassMg": 800000
+        }
+      }
+    ]
+  },
+  "finishedCompositeArtifactEnvelope": {
+    "type": "MaterialStockLotV50",
+    "lotId": "urn:artifact:finished-artisan-bakery-pasta-toolset-2026-506",
+    "materialMaturityState": "FINISHED_DURABLE_ARTIFACT",
+    "assembledFootprintXUm": 530000,
+    "assembledFootprintYUm": 325000,
+    "assembledFootprintZUm": 300000,
+    "consumedMassMg": 18500000,
+    "storageVolumeCm3": 52000,
+    "boundingBoxXUm": 530000,
+    "boundingBoxYUm": 325000,
+    "boundingBoxZUm": 300000,
+    "rackSlotClass": "EURO_TOTE_400X300",
+    "transportMassMg": 18500000,
+    "transitContainerClass": "CARGO_BIKE_EURO_TOTE_45KG",
+    "scenarioBetaTransitHandoffReady": true
+  },
+  "cribStorageAndExergyVerification": {
+    "totalStagedInputStorageVolumeCm3": 52000,
+    "cribAvailableFreeRackVolumeCm3": 450000,
+    "totalExergyBudgetUj": 2650000000000
+  }
+}
+```
+* **Leitura Determinística de Estágio 4 (PT-BR):**
+  > *"Executando Planta 6 `ModularArtisanBakeryAndPastaToolsetBlueprintV50` (`bafkreialphabakerypastatoolsetv50`, `STAGE_1_HOUSEHOLD_ARTISAN_BAKE_KIT` escalável sem descarte para o `Estágio 2` Padaria & Pastifício de Bairro e `Estágio 3` Forno Comunitário; `6` ferramentas modulares `GN 1/1` grau alimentício livres de PTFE; orçamento exergético `2,65 MJ` / `2.650.000.000.000 uJ`; `0 STEP` carregado na WASM de `L1b`):*
+  > *1. **Chapa de Lastro, Cilindro Inox `304` & Trefilas de Bronze Sem Chumbo (`cell-lathe-mill-02`, `Cenário Teta`):** Usinando chapa de aço de `6,0 mm` (`6.000 um`) padrão `GN 1/1`, bandeja de vapor em ferro fundido, lame curvo de padeiro, rolos laminadores em inox `304` (abertura mínima `600 um`, rolamentos selados `608ZZ`) e trefilas de massa em bronze-silício (`12,40 kg`; `320 g` de retalho recatalogados como espátulas de bancada).*
+  > *2. **Pá de Pizza Kigumi & Estantes Empilháveis `GN 1/1` de Secagem de Massas (`cell-cnc-gantry-01`, `Cenário Eta`):** Atalho de serra bruta em madeira seca de manejo (`4,20 kg`; `210 g` de aparas recatalogadas como tábuas frisadas de nhoque).*
+  > *3. **Acoplador Motor `24V CC`, Trava de Moega `< 10 ms` & PID RISC-V Aberto (`cell-retrofit-bench-01`, `Cenário Mi`):** Montando moegas em PETG alimentício reciclado (com manga dedicada sem glúten), acoplador `0x02` fail-closed `< 60 s` (`hopperLidInterlockCutoffMs: 8 ms <= 10 ms`) e controlador PID `±0,5 K` para fermentação (`1,10 kg`).*
+  > *4. **Panos *Couche* de Linho (`Cenário Ni`) & Entrega pelo `Cenário Beta`:** Incluindo tecidos de linho cru e telas de secagem de cânhamo (`800 g`). Kit completo (`18,50 kg`, `52.000 cm^3`) embarca em uma única caixa `CARGO_BIKE_EURO_TOTE_45KG` para a Padaria de Duplo Laço do `Cenário Gama`."*

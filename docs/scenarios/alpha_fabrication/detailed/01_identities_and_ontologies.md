@@ -152,6 +152,10 @@ To ground the initial **Rest & Recovery Loop** across the Oasis simulation (`Lay
      * `"STAGE_3_SILVOPASTURE_EGG_MOBILE_30_TO_60_BIRDS"` ($30\text{–}60$ birds): Articulated trail axle towed by a `Scenario Beta` EV/e-trike across `Zone 3`/`Zone 4` `Scenario Eta` food-forest orchards and watershed pastures on a $\ge 30$-day parasite-break rotation (`silvopastureRestIntervalDays >= 30`), depositing evenly distributed nitrogen fertilizer without soil compaction.
    * **Hardware Predator-Proofing & Anti-Pinch Solar Pop-Door Invariants:** Enforces `alpha:predatorProofMeshApertureUm <= 12700` ($\le 12.7\,\mathrm{mm}$ welded hardware cloth + anti-dig apron) and an open RISC-V solar dusk-to-dawn linear-actuator pop-door (`alpha:popDoorAntiPinchManualOverrideVerified == true`, stall-current anti-pinch detection, `0x02` hardware root `< 60 s` fail-closed pulses, and a zero-power mechanical gravity-latch manual handle).
 
+6. **Modular Artisan Bakery, Pizza & Pasta Toolset Kit (`alpha:ModularArtisanBakeryAndPastaToolsetBlueprintV50`, `urn:cid:bafkreialphabakerypastatoolsetv50`):**
+   * **3-Stage Convivial Bakery Progression (`alpha:bakeryScaleStage`, `alpha:bakeryToolsetModulesCount >= 6`, `alpha:gn11StandardCompatible == true`, `alpha:foodContactSurfaceStandardVerified == true`):** Equips `Scenario Gamma`'s Dual-Loop Bakery & Pastificio with 6 food-safe (`304/316L` stainless, lead-free silicon-bronze, pickled carbon steel, oiled hardwood, zero-PTFE, zero-glue) modular tools: `6.0 mm` (`bakingSteelThicknessUm >= 6000`) `GN 1/1` Baking Steel + beveled Kigumi Pizza Peel, Hand-Crank / Bolt-On `24V DC` `304` Stainless Pasta Sheeter (`pastaRollerGapMinUm <= 800`) + CNC Lead-Free Bronze Pasta Dies (`brassExtrusionDiesIncluded == true`), Stackable `GN 1/1` Kigumi Pasta Drying Racks + `Scenario Nu` Linen Couche Trays, Cast-Iron Steam Tray + Curved Lame, Stage 2 Wool-Insulated 10-Tray PID Proofing Cabinet (`proofingCabinetTempAccuracyMk <= 500`), and Stage 2/3 Cold-Milled Stone Grain Mill (`freshMilledFlourTempCeilingMk <= 313150` / `<= 40.0 °C` with dedicated gluten-free sleeve).
+   * **Hardware Food-Safety & Interlock Invariants:** Enforces `hopperLidInterlockCutoffMs <= 10` (`< 10 ms` magnetic hopper-lid cutoff on motorized `24V DC` pasta extruders/grain mills) under `0x02` hardware root `< 60 s` fail-closed pulses, shipping `Stage 1` (`18.50 kg`, `52,000 cm^3`, `2.65 MJ`) in a single `Scenario Beta` `CARGO_BIKE_EURO_TOTE_45KG`.
+
 ---
 
 ## 4. Offline JSON-LD `@context` & W3C `SHACL` Shapes (`SCN-ALPHA-FAB`)
@@ -180,6 +184,7 @@ To ground the initial **Rest & Recovery Loop** across the Oasis simulation (`Lay
     "WheeledYearRoundHerbPlanterBlueprintV50": "alpha:WheeledYearRoundHerbPlanterBlueprintV50",
     "ScaledHydronicHeatCaptureManifoldBlueprintV50": "alpha:ScaledHydronicHeatCaptureManifoldBlueprintV50",
     "MobileChickenTractorAndEggMobileBlueprintV50": "alpha:MobileChickenTractorAndEggMobileBlueprintV50",
+    "ModularArtisanBakeryAndPastaToolsetBlueprintV50": "alpha:ModularArtisanBakeryAndPastaToolsetBlueprintV50",
     "ToolCustodyLeaseV50": "alpha:ToolCustodyLeaseV50",
     "blueprintSpecification": { "@id": "alpha:blueprintSpecification" },
     "visualArtifactBundle": { "@id": "alpha:visualArtifactBundle" },
@@ -241,6 +246,16 @@ To ground the initial **Rest & Recovery Loop** across the Oasis simulation (`Lay
     "bsflSelfHarvestTroughIntegrated": { "@id": "alpha:bsflSelfHarvestTroughIntegrated", "@type": "xsd:boolean" },
     "towBarCouplerForScenarioBetaTrikeIncluded": { "@id": "alpha:towBarCouplerForScenarioBetaTrikeIncluded", "@type": "xsd:boolean" },
     "popDoorAntiPinchManualOverrideVerified": { "@id": "alpha:popDoorAntiPinchManualOverrideVerified", "@type": "xsd:boolean" },
+    "bakeryScaleStage": { "@id": "alpha:bakeryScaleStage", "@type": "xsd:string" },
+    "bakeryToolsetModulesCount": { "@id": "alpha:bakeryToolsetModulesCount", "@type": "xsd:long" },
+    "bakingSteelThicknessUm": { "@id": "alpha:bakingSteelThicknessUm", "@type": "xsd:long" },
+    "pastaRollerGapMinUm": { "@id": "alpha:pastaRollerGapMinUm", "@type": "xsd:long" },
+    "proofingCabinetTempAccuracyMk": { "@id": "alpha:proofingCabinetTempAccuracyMk", "@type": "xsd:long" },
+    "freshMilledFlourTempCeilingMk": { "@id": "alpha:freshMilledFlourTempCeilingMk", "@type": "xsd:long" },
+    "brassExtrusionDiesIncluded": { "@id": "alpha:brassExtrusionDiesIncluded", "@type": "xsd:boolean" },
+    "gn11StandardCompatible": { "@id": "alpha:gn11StandardCompatible", "@type": "xsd:boolean" },
+    "foodContactSurfaceStandardVerified": { "@id": "alpha:foodContactSurfaceStandardVerified", "@type": "xsd:boolean" },
+    "hopperLidInterlockCutoffMs": { "@id": "alpha:hopperLidInterlockCutoffMs", "@type": "xsd:long" },
     "AnonymousRepairSanctuaryTicketV50": "alpha:AnonymousRepairSanctuaryTicketV50",
     "ProofOfStewardshipRetrofitRecordV50": "alpha:ProofOfStewardshipRetrofitRecordV50",
     "NodeGenesisIntent": "collective:NodeGenesisIntent",
@@ -830,5 +845,89 @@ alpha:MobileChickenTractorAndEggMobileBlueprintShape a sh:NodeShape ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
         sh:message "Automated solar pop-door must include anti-pinch stall detection and a passive mechanical manual override handle."
+    ] .
+
+alpha:ModularArtisanBakeryAndPastaToolsetBlueprintShape
+    a sh:NodeShape ;
+    sh:targetClass alpha:ModularArtisanBakeryAndPastaToolsetBlueprintV50 ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property [
+        sh:path alpha:bakeryScaleStage ;
+        sh:in ( "STAGE_1_HOUSEHOLD_ARTISAN_BAKE_KIT" "STAGE_2_NEIGHBORHOOD_BAKERY_AND_PASTIFICIO" "STAGE_3_BIOREGIONAL_COMMISSARY_MILL_AND_DECK" ) ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path alpha:bakeryToolsetModulesCount ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 6 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path alpha:bakingSteelThicknessUm ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 6000 ;
+        sh:maxInclusive 12000 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Baking steel deck must be 6,000..12,000 um (6..12 mm) thick for rapid 300 C pizza and French bread oven spring."
+    ] ;
+    sh:property [
+        sh:path alpha:pastaRollerGapMinUm ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 400 ;
+        sh:maxInclusive 800 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path alpha:proofingCabinetTempAccuracyMk ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 100 ;
+        sh:maxInclusive 500 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path alpha:freshMilledFlourTempCeilingMk ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 293150 ;
+        sh:maxInclusive 313150 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Cold-milled stone grain mill must hold flour exit temperature <= 313,150 mK (40.0 C) to preserve nutrients and enzymes."
+    ] ;
+    sh:property [
+        sh:path alpha:brassExtrusionDiesIncluded ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path alpha:gn11StandardCompatible ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path alpha:foodContactSurfaceStandardVerified ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "All food-contact bakery/pasta surfaces must be verified 304/316L stainless, lead-free silicon-bronze, seasoned steel, or zero-glue oiled hardwood (0 PTFE)."
+    ] ;
+    sh:property [
+        sh:path alpha:hopperLidInterlockCutoffMs ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
+        sh:maxInclusive 10 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Motorized 24V DC pasta extruder and grain mill hoppers must enforce <= 10 ms magnetic lid safety cutoff."
     ] .
 ```

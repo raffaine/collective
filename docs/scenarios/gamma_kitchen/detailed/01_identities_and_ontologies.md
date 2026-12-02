@@ -106,6 +106,8 @@ In legacy food chains, farmers plant blind commodity monocultures while restaura
     "MealOffering": "need:MealOffering",
     "CrispyFluffyFrenchBreadRecipeV50": "need:CrispyFluffyFrenchBreadRecipeV50",
     "PeaSoupAndFrenchBreadPairingOfferingV50": "need:PeaSoupAndFrenchBreadPairingOfferingV50",
+    "FreshArtisanPastaAndGnocchiRecipeV50": "need:FreshArtisanPastaAndGnocchiRecipeV50",
+    "NeighborhoodHearthPizzaRecipeV50": "need:NeighborhoodHearthPizzaRecipeV50",
     "GammaHearthNodeEvolutionIntent": "need:GammaHearthNodeEvolutionIntent",
     "bakerHydrationRatioBp": { "@id": "need:bakerHydrationRatioBp", "@type": "xsd:long" },
     "yeastInoculationRatioBp": { "@id": "need:yeastInoculationRatioBp", "@type": "xsd:long" },
@@ -118,6 +120,16 @@ In legacy food chains, farmers plant blind commodity monocultures while restaura
     "deckOvenBakeTempMk": { "@id": "need:deckOvenBakeTempMk", "@type": "xsd:long" },
     "crumbCorePasteurizationTempMk": { "@id": "need:crumbCorePasteurizationTempMk", "@type": "xsd:long" },
     "completeLegumeGrainAminoAcidProfileVerified": { "@id": "need:completeLegumeGrainAminoAcidProfileVerified", "@type": "xsd:boolean" },
+    "linkedAlphaBakeryToolsetCid": { "@id": "need:linkedAlphaBakeryToolsetCid", "@type": "xsd:string" },
+    "eggToFlourRatioBp": { "@id": "need:eggToFlourRatioBp", "@type": "xsd:long" },
+    "pastaSheetThicknessUm": { "@id": "need:pastaSheetThicknessUm", "@type": "xsd:long" },
+    "driedPastaMoistureCeilingBp": { "@id": "need:driedPastaMoistureCeilingBp", "@type": "xsd:long" },
+    "waterActivityMaW": { "@id": "need:waterActivityMaW", "@type": "xsd:long" },
+    "coldBulkFermentationTempMk": { "@id": "need:coldBulkFermentationTempMk", "@type": "xsd:long" },
+    "coldFermentationDurationMs": { "@id": "need:coldFermentationDurationMs", "@type": "xsd:long" },
+    "pizzaDeckBakeTempMk": { "@id": "need:pizzaDeckBakeTempMk", "@type": "xsd:long" },
+    "pizzaBakeDurationMs": { "@id": "need:pizzaBakeDurationMs", "@type": "xsd:long" },
+    "glutenFreeDedicatedGn11BatchVerified": { "@id": "need:glutenFreeDedicatedGn11BatchVerified", "@type": "xsd:boolean" },
     "GammaCultivationNodeEvolutionIntent": "agro:GammaCultivationNodeEvolutionIntent",
     "GammaHearthNodeDecommissionIntent": "need:GammaHearthNodeDecommissionIntent",
     "GammaCultivationNodeDecommissionIntent": "agro:GammaCultivationNodeDecommissionIntent",
@@ -403,6 +415,84 @@ In legacy food chains, farmers plant blind commodity monocultures while restaura
           "sh:datatype": "xsd:long",
           "sh:minInclusive": 30,
           "sh:message": "Paddock/lawn rest interval before returning to the same ground must remain >= 30 days to break avian parasite cycles."
+        }
+      ]
+    },
+    {
+      "@id": "need:FreshArtisanPastaAndGnocchiShape",
+      "@type": "sh:NodeShape",
+      "sh:targetClass": "need:FreshArtisanPastaAndGnocchiRecipeV50",
+      "sh:property": [
+        {
+          "sh:path": "need:domesticCareTokenMinting",
+          "sh:hasValue": 0,
+          "sh:message": "Constitutional Pillar I Invariant: neighborhood pasta and gnocchi batches are shared at exact zero internal price (0 tokens)."
+        },
+        {
+          "sh:path": "need:linkedAlphaBakeryToolsetCid",
+          "sh:hasValue": "urn:cid:bafkreialphabakerypastatoolsetv50",
+          "sh:message": "Pasta and gnocchi batches bind to Scenario Alpha's ModularArtisanBakeryAndPastaToolsetBlueprintV50."
+        },
+        {
+          "sh:path": "need:pastaSheetThicknessUm",
+          "sh:datatype": "xsd:long",
+          "sh:minInclusive": 600,
+          "sh:maxInclusive": 2500
+        },
+        {
+          "sh:path": "need:driedPastaMoistureCeilingBp",
+          "sh:datatype": "xsd:long",
+          "sh:maxInclusive": 1250,
+          "sh:message": "Air-dried pantry pasta must reach <= 1,250 bp (12.5% moisture) on stackable GN 1/1 drying racks for safe 180-day ambient storage."
+        },
+        {
+          "sh:path": "need:waterActivityMaW",
+          "sh:datatype": "xsd:long",
+          "sh:maxInclusive": 600,
+          "sh:message": "Dried pasta water activity must remain <= 600 maW (a_w <= 0.60) to prevent mold growth."
+        },
+        {
+          "sh:path": "need:glutenFreeDedicatedGn11BatchVerified",
+          "sh:hasValue": true
+        }
+      ]
+    },
+    {
+      "@id": "need:NeighborhoodHearthPizzaShape",
+      "@type": "sh:NodeShape",
+      "sh:targetClass": "need:NeighborhoodHearthPizzaRecipeV50",
+      "sh:property": [
+        {
+          "sh:path": "need:domesticCareTokenMinting",
+          "sh:hasValue": 0
+        },
+        {
+          "sh:path": "need:linkedAlphaBakeryToolsetCid",
+          "sh:hasValue": "urn:cid:bafkreialphabakerypastatoolsetv50"
+        },
+        {
+          "sh:path": "need:bakerHydrationRatioBp",
+          "sh:datatype": "xsd:long",
+          "sh:minInclusive": 6200,
+          "sh:maxInclusive": 7800
+        },
+        {
+          "sh:path": "need:coldBulkFermentationTempMk",
+          "sh:datatype": "xsd:long",
+          "sh:minInclusive": 275150,
+          "sh:maxInclusive": 279150,
+          "sh:message": "Cold bulk fermentation must stay between 275,150..279,150 mK (2.0..6.0 C) for airy, digestible non-sour cornicione."
+        },
+        {
+          "sh:path": "need:pizzaDeckBakeTempMk",
+          "sh:datatype": "xsd:long",
+          "sh:minInclusive": 548150,
+          "sh:maxInclusive": 723150,
+          "sh:message": "Baking steel / hearth deck temperature must reach 548,150..723,150 mK (275..450 C) for rapid blistered oven spring."
+        },
+        {
+          "sh:path": "need:glutenFreeDedicatedGn11BatchVerified",
+          "sh:hasValue": true
         }
       ]
     }
