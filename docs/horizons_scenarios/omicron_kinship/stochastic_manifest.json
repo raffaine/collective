@@ -1,0 +1,130 @@
+{
+  "schema_version": "horizons-stochastic-manifest-v1",
+  "scenario_id": "SCN-OMICRON-KIN",
+  "slug": "omicron_kinship",
+  "wave": "C",
+  "quality_flag": 1,
+  "reference_watershed_id": "rio_claro_nbiome_06",
+  "towns_prior": {
+    "base_hazard_rate_bp": 2400,
+    "irreducible_floor_bp": 50,
+    "oasis_weight_bp": 5000,
+    "peer_weight_bp": 5000,
+    "max_nudge_delta_bp": 2100,
+    "variance_envelope_bp": 1100,
+    "sponge_lag_wet_runoff_max_dip_bp": 1500,
+    "dry_baseflow_weir_floor_bp": 8000
+  },
+  "earth_prior": {
+    "base_hazard_rate_bp": 2700,
+    "irreducible_floor_bp": 120,
+    "towns_weight_bp": 5500,
+    "peer_weight_bp": 4500,
+    "max_nudge_delta_bp": 2500,
+    "variance_envelope_bp": 1400,
+    "default_regime": "REGULATORY_FRICTION",
+    "biotic_pump_canopy_floor_bp": 8000,
+    "culinary_ballast_floor_bp": 500,
+    "secondary_alloy_closure_floor_bp": 9500
+  },
+  "event_priors": {
+    "towns_l7_legal_recognition_friction": {
+      "base_hazard_rate_bp": 2400,
+      "irreducible_floor_bp": 50,
+      "oasis_weight_bp": 5000,
+      "peer_weight_bp": 5000,
+      "max_nudge_delta_bp": 2100,
+      "variance_envelope_bp": 1100
+    },
+    "towns_safe_harbor_refuge_surge": {
+      "base_hazard_rate_bp": 1900,
+      "irreducible_floor_bp": 75,
+      "oasis_weight_bp": 5500,
+      "peer_weight_bp": 4500,
+      "max_nudge_delta_bp": 1700,
+      "variance_envelope_bp": 900
+    },
+    "earth_trans_bioregional_asylum_strain": {
+      "base_hazard_rate_bp": 2700,
+      "irreducible_floor_bp": 120,
+      "towns_weight_bp": 5500,
+      "peer_weight_bp": 4500,
+      "max_nudge_delta_bp": 2500,
+      "variance_envelope_bp": 1400
+    },
+    "earth_cross_border_refuge_friction": {
+      "base_hazard_rate_bp": 2100,
+      "irreducible_floor_bp": 110,
+      "towns_weight_bp": 5000,
+      "peer_weight_bp": 5000,
+      "max_nudge_delta_bp": 1900,
+      "variance_envelope_bp": 1100
+    }
+  },
+  "regime_shifts_bp": {
+    "COOPERATIVE_OPENING": -600,
+    "NEUTRAL_BUREAUCRACY": 0,
+    "REGULATORY_FRICTION": 800,
+    "TRADE_SHOCK": 1800,
+    "SYSTEMIC_CRISIS": 3200
+  },
+  "vignette_tiers": {
+    "T1": {
+      "label": "decaying_legacy_l7",
+      "dt_min_bp": 8001,
+      "f_eco_max_bp": 2999
+    },
+    "T2": {
+      "label": "seedbed_fracture",
+      "dt_min_bp": 6001,
+      "dt_max_bp": 8000,
+      "f_eco_min_bp": 3000,
+      "f_eco_max_bp": 4499
+    },
+    "T3": {
+      "label": "hybrid_spine",
+      "dt_min_bp": 3501,
+      "dt_max_bp": 6000,
+      "f_eco_min_bp": 4500,
+      "f_eco_max_bp": 6499
+    },
+    "T4": {
+      "label": "coherent_watershed",
+      "dt_min_bp": 501,
+      "dt_max_bp": 3500,
+      "f_eco_min_bp": 6500,
+      "f_eco_max_bp": 8199
+    },
+    "T5": {
+      "label": "thriving_collective",
+      "dt_max_bp": 500,
+      "f_eco_min_bp": 8200
+    }
+  },
+  "omicron_kinship_invariants": {
+    "min_covenant_signatories": 2,
+    "safe_harbor_execution_max_ms": 500,
+    "exit_consent_quorum_required": 1,
+    "standing_refuge_buffer_min_bp": 500,
+    "refuge_spread_min_towns_k": 3,
+    "protective_no_transit_buffer_m": 150,
+    "refuge_quiet_max_cb": 400,
+    "moralistic_overreach_permitted": false,
+    "non_gossiped_refuge_partition": true,
+    "kinship_roster_l7_exposure_count": 0,
+    "relocation_heirloom_max_cm3": 2000000,
+    "relocation_heirloom_max_mg": 250000000,
+    "basin_annual_reception_cap_bp": 500,
+    "zone5_habitat_spared_min_bp": 5000,
+    "companion_severance_banned": true
+  },
+  "compliance_invariants": {
+    "zero_floats": true,
+    "reject_hardware_root_0x02": true,
+    "virtual_only_l7": true,
+    "r5_r6_zero_territorial_coercion_verified": true,
+    "hearth_isochrone_max_m": 200,
+    "necessary_labor_cap_min_wk": 900,
+    "fresh_successor_max_rep_bp": 1500
+  }
+}

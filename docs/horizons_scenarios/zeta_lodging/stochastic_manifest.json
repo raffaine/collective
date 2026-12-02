@@ -1,0 +1,142 @@
+{
+  "schema_version": "horizons-stochastic-manifest-v1",
+  "scenario_id": "SCN-ZETA-LODGE",
+  "slug": "zeta_lodging",
+  "wave": "C",
+  "quality_flag": 1,
+  "reference_watershed_id": "rio_claro_nbiome_06",
+  "towns_prior": {
+    "base_hazard_rate_bp": 2500,
+    "irreducible_floor_bp": 100,
+    "oasis_weight_bp": 5500,
+    "peer_weight_bp": 4500,
+    "max_nudge_delta_bp": 2200,
+    "variance_envelope_bp": 1100,
+    "sponge_lag_wet_runoff_max_dip_bp": 1500,
+    "dry_baseflow_weir_floor_bp": 8000
+  },
+  "earth_prior": {
+    "base_hazard_rate_bp": 2900,
+    "irreducible_floor_bp": 150,
+    "towns_weight_bp": 6000,
+    "peer_weight_bp": 4000,
+    "max_nudge_delta_bp": 2600,
+    "variance_envelope_bp": 1500,
+    "default_regime": "REGULATORY_FRICTION",
+    "biotic_pump_canopy_floor_bp": 8000,
+    "culinary_ballast_floor_bp": 500,
+    "secondary_alloy_closure_floor_bp": 9500
+  },
+  "event_priors": {
+    "towns_floodplain_or_thermal_envelope_shock": {
+      "base_hazard_rate_bp": 2500,
+      "irreducible_floor_bp": 100,
+      "oasis_weight_bp": 5500,
+      "peer_weight_bp": 4500,
+      "max_nudge_delta_bp": 2200,
+      "variance_envelope_bp": 1100
+    },
+    "towns_wetland_or_biochar_vault_fault": {
+      "base_hazard_rate_bp": 1600,
+      "irreducible_floor_bp": 50,
+      "oasis_weight_bp": 6500,
+      "peer_weight_bp": 3500,
+      "max_nudge_delta_bp": 1400,
+      "variance_envelope_bp": 800
+    },
+    "earth_climate_reception_shelter_strain": {
+      "base_hazard_rate_bp": 2900,
+      "irreducible_floor_bp": 150,
+      "towns_weight_bp": 6000,
+      "peer_weight_bp": 4000,
+      "max_nudge_delta_bp": 2600,
+      "variance_envelope_bp": 1500
+    },
+    "earth_shelter_kit_corridor_shortfall": {
+      "base_hazard_rate_bp": 2050,
+      "irreducible_floor_bp": 120,
+      "towns_weight_bp": 5500,
+      "peer_weight_bp": 4500,
+      "max_nudge_delta_bp": 1850,
+      "variance_envelope_bp": 1050
+    }
+  },
+  "regime_shifts_bp": {
+    "COOPERATIVE_OPENING": -600,
+    "NEUTRAL_BUREAUCRACY": 0,
+    "REGULATORY_FRICTION": 800,
+    "TRADE_SHOCK": 1800,
+    "SYSTEMIC_CRISIS": 3200
+  },
+  "vignette_tiers": {
+    "T1": {
+      "label": "decaying_legacy_l7",
+      "dt_min_bp": 8001,
+      "f_eco_max_bp": 2999
+    },
+    "T2": {
+      "label": "seedbed_fracture",
+      "dt_min_bp": 6001,
+      "dt_max_bp": 8000,
+      "f_eco_min_bp": 3000,
+      "f_eco_max_bp": 4499
+    },
+    "T3": {
+      "label": "hybrid_spine",
+      "dt_min_bp": 3501,
+      "dt_max_bp": 6000,
+      "f_eco_min_bp": 4500,
+      "f_eco_max_bp": 6499
+    },
+    "T4": {
+      "label": "coherent_watershed",
+      "dt_min_bp": 501,
+      "dt_max_bp": 3500,
+      "f_eco_min_bp": 6500,
+      "f_eco_max_bp": 8199
+    },
+    "T5": {
+      "label": "thriving_collective",
+      "dt_max_bp": 500,
+      "f_eco_min_bp": 8200
+    }
+  },
+  "zeta_lodging_invariants": {
+    "clt_lease_years": 99,
+    "internal_rent_bcc": 0,
+    "daily_utility_floor_kj": 43200,
+    "r0_interior_sensors_permitted": false,
+    "standing_refuge_buffer_min_bp": 500,
+    "sanctuary_dispense_max_ms": 500,
+    "dwhr_efficiency_min_bp": 5500,
+    "bathhouse_pool_mk": 313150,
+    "cedar_sauna_mk": 358150,
+    "wetland_hrt_min_s": 259200,
+    "wetland_nitrate_max_mg_per_l": 5,
+    "compost_vault_max_pressure_pa": -25,
+    "enveloping_hazard_priority_level": 999,
+    "emergency_pump_max_cb": 820,
+    "diurnal_quiet_max_cb": 400,
+    "bedroom_max_cb": 300,
+    "night_street_max_cb": 380,
+    "mainstem_floodplain_setback_min_m": 100,
+    "tributary_setback_min_m": 30,
+    "terrace_slope_max_bp": 400,
+    "corner_bathhouse_spacing_m": 200,
+    "plinth_stone_density_min_kg_per_m3": 2650,
+    "urban_nutrient_return_min_bp": 9500,
+    "wild_habitat_spared_min_bp": 5000,
+    "reception_kit_surplus_min_bp": 500,
+    "container_length_mm": 6058,
+    "wharf_rail_gauge_mm": 1435
+  },
+  "compliance_invariants": {
+    "zero_floats": true,
+    "reject_hardware_root_0x02": true,
+    "virtual_only_l7": true,
+    "r5_r6_zero_territorial_coercion_verified": true,
+    "hearth_isochrone_max_m": 200,
+    "necessary_labor_cap_min_wk": 900,
+    "fresh_successor_max_rep_bp": 1500
+  }
+}

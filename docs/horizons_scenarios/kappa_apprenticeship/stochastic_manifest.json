@@ -1,0 +1,138 @@
+{
+  "schema_version": "horizons-stochastic-manifest-v1",
+  "scenario_id": "SCN-KAPPA-APPRENTICE",
+  "slug": "kappa_apprenticeship",
+  "wave": "C",
+  "quality_flag": 1,
+  "reference_watershed_id": "rio_claro_nbiome_06",
+  "towns_prior": {
+    "base_hazard_rate_bp": 2300,
+    "irreducible_floor_bp": 50,
+    "oasis_weight_bp": 6000,
+    "peer_weight_bp": 4000,
+    "max_nudge_delta_bp": 2000,
+    "variance_envelope_bp": 1000,
+    "sponge_lag_wet_runoff_max_dip_bp": 1500,
+    "dry_baseflow_weir_floor_bp": 8000
+  },
+  "earth_prior": {
+    "base_hazard_rate_bp": 2500,
+    "irreducible_floor_bp": 100,
+    "towns_weight_bp": 5500,
+    "peer_weight_bp": 4500,
+    "max_nudge_delta_bp": 2300,
+    "variance_envelope_bp": 1200,
+    "default_regime": "NEUTRAL_BUREAUCRACY",
+    "biotic_pump_canopy_floor_bp": 8000,
+    "culinary_ballast_floor_bp": 500,
+    "secondary_alloy_closure_floor_bp": 9500
+  },
+  "event_priors": {
+    "towns_mentor_bottleneck_k_lt_3": {
+      "base_hazard_rate_bp": 2300,
+      "irreducible_floor_bp": 50,
+      "oasis_weight_bp": 6000,
+      "peer_weight_bp": 4000,
+      "max_nudge_delta_bp": 2000,
+      "variance_envelope_bp": 1000
+    },
+    "towns_l7_license_audit_friction": {
+      "base_hazard_rate_bp": 1800,
+      "irreducible_floor_bp": 50,
+      "oasis_weight_bp": 5000,
+      "peer_weight_bp": 5000,
+      "max_nudge_delta_bp": 1600,
+      "variance_envelope_bp": 900
+    },
+    "earth_perennial_guild_relay_strain": {
+      "base_hazard_rate_bp": 2500,
+      "irreducible_floor_bp": 100,
+      "towns_weight_bp": 5500,
+      "peer_weight_bp": 4500,
+      "max_nudge_delta_bp": 2300,
+      "variance_envelope_bp": 1200
+    },
+    "earth_rare_trade_relay_bottleneck": {
+      "base_hazard_rate_bp": 1850,
+      "irreducible_floor_bp": 100,
+      "towns_weight_bp": 5500,
+      "peer_weight_bp": 4500,
+      "max_nudge_delta_bp": 1700,
+      "variance_envelope_bp": 950
+    }
+  },
+  "regime_shifts_bp": {
+    "COOPERATIVE_OPENING": -600,
+    "NEUTRAL_BUREAUCRACY": 0,
+    "REGULATORY_FRICTION": 800,
+    "TRADE_SHOCK": 1800,
+    "SYSTEMIC_CRISIS": 3200
+  },
+  "vignette_tiers": {
+    "T1": {
+      "label": "decaying_legacy_l7",
+      "dt_min_bp": 8001,
+      "f_eco_max_bp": 2999
+    },
+    "T2": {
+      "label": "seedbed_fracture",
+      "dt_min_bp": 6001,
+      "dt_max_bp": 8000,
+      "f_eco_min_bp": 3000,
+      "f_eco_max_bp": 4499
+    },
+    "T3": {
+      "label": "hybrid_spine",
+      "dt_min_bp": 3501,
+      "dt_max_bp": 6000,
+      "f_eco_min_bp": 4500,
+      "f_eco_max_bp": 6499
+    },
+    "T4": {
+      "label": "coherent_watershed",
+      "dt_min_bp": 501,
+      "dt_max_bp": 3500,
+      "f_eco_min_bp": 6500,
+      "f_eco_max_bp": 8199
+    },
+    "T5": {
+      "label": "thriving_collective",
+      "dt_max_bp": 500,
+      "f_eco_min_bp": 8200
+    }
+  },
+  "kappa_apprenticeship_invariants": {
+    "tuition_fee_bcc": 0,
+    "initial_reputation_bp": 0,
+    "civic_baseline_bp": 10000,
+    "t1_uwb_ble_tether_max_mm": 2000,
+    "t2_bkt_mastery_min_bp": 9500,
+    "public_mistake_telemetry_permitted": false,
+    "bbs_tool_unlock_max_ms": 50,
+    "loto_pause_max_ms": 10,
+    "capstone_panel_signatories": 3,
+    "capstone_omicron_overlap_count": 0,
+    "civil_license_public_exposure_count": 0,
+    "provisional_l7_confidence_max_bp": 6000,
+    "l7_epistemic_discount_min_bp": 4000,
+    "legacy_credential_voting_bonus_bp": 0,
+    "provisional_cold_boot_max_days": 90,
+    "graduation_zero_fault_batches_min": 3,
+    "graduation_non_kin_cosigns_min": 2,
+    "training_bay_interior_max_cb": 750,
+    "training_bay_edge_max_cb": 450,
+    "metrology_chest_max_kg": 120,
+    "metrology_min_mk": 288150,
+    "metrology_max_mk": 303150,
+    "perennial_guild_horizon_min_years": 100
+  },
+  "compliance_invariants": {
+    "zero_floats": true,
+    "reject_hardware_root_0x02": true,
+    "virtual_only_l7": true,
+    "r5_r6_zero_territorial_coercion_verified": true,
+    "hearth_isochrone_max_m": 200,
+    "necessary_labor_cap_min_wk": 900,
+    "fresh_successor_max_rep_bp": 1500
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "schema_version": "horizons-stochastic-manifest-v1",
+  "scenario_id": "SCN-DELTA-CHILD",
+  "slug": "delta_childcare",
+  "wave": "C",
+  "quality_flag": 1,
+  "reference_watershed_id": "rio_claro_nbiome_06",
+  "towns_prior": {
+    "base_hazard_rate_bp": 2200,
+    "irreducible_floor_bp": 75,
+    "oasis_weight_bp": 6000,
+    "peer_weight_bp": 4000,
+    "max_nudge_delta_bp": 1900,
+    "variance_envelope_bp": 1000,
+    "sponge_lag_wet_runoff_max_dip_bp": 1500,
+    "dry_baseflow_weir_floor_bp": 8000
+  },
+  "earth_prior": {
+    "base_hazard_rate_bp": 2400,
+    "irreducible_floor_bp": 100,
+    "towns_weight_bp": 6000,
+    "peer_weight_bp": 4000,
+    "max_nudge_delta_bp": 2200,
+    "variance_envelope_bp": 1200,
+    "default_regime": "NEUTRAL_BUREAUCRACY",
+    "biotic_pump_canopy_floor_bp": 8000,
+    "culinary_ballast_floor_bp": 500,
+    "secondary_alloy_closure_floor_bp": 9500
+  },
+  "event_priors": {
+    "towns_pod_caregiver_ratio_strain": {
+      "base_hazard_rate_bp": 2200,
+      "irreducible_floor_bp": 75,
+      "oasis_weight_bp": 6000,
+      "peer_weight_bp": 4000,
+      "max_nudge_delta_bp": 1900,
+      "variance_envelope_bp": 1000
+    },
+    "towns_donor_milk_cold_chain_dip": {
+      "base_hazard_rate_bp": 1500,
+      "irreducible_floor_bp": 50,
+      "oasis_weight_bp": 5500,
+      "peer_weight_bp": 4500,
+      "max_nudge_delta_bp": 1300,
+      "variance_envelope_bp": 800
+    },
+    "earth_continental_perinatal_exchange_strain": {
+      "base_hazard_rate_bp": 2400,
+      "irreducible_floor_bp": 100,
+      "towns_weight_bp": 6000,
+      "peer_weight_bp": 4000,
+      "max_nudge_delta_bp": 2200,
+      "variance_envelope_bp": 1200
+    },
+    "earth_donor_milk_transit_disruption": {
+      "base_hazard_rate_bp": 1600,
+      "irreducible_floor_bp": 90,
+      "towns_weight_bp": 5500,
+      "peer_weight_bp": 4500,
+      "max_nudge_delta_bp": 1400,
+      "variance_envelope_bp": 850
+    }
+  },
+  "regime_shifts_bp": {
+    "COOPERATIVE_OPENING": -600,
+    "NEUTRAL_BUREAUCRACY": 0,
+    "REGULATORY_FRICTION": 800,
+    "TRADE_SHOCK": 1800,
+    "SYSTEMIC_CRISIS": 3200
+  },
+  "vignette_tiers": {
+    "T1": {
+      "label": "decaying_legacy_l7",
+      "dt_min_bp": 8001,
+      "f_eco_max_bp": 2999
+    },
+    "T2": {
+      "label": "seedbed_fracture",
+      "dt_min_bp": 6001,
+      "dt_max_bp": 8000,
+      "f_eco_min_bp": 3000,
+      "f_eco_max_bp": 4499
+    },
+    "T3": {
+      "label": "hybrid_spine",
+      "dt_min_bp": 3501,
+      "dt_max_bp": 6000,
+      "f_eco_min_bp": 4500,
+      "f_eco_max_bp": 6499
+    },
+    "T4": {
+      "label": "coherent_watershed",
+      "dt_min_bp": 501,
+      "dt_max_bp": 3500,
+      "f_eco_min_bp": 6500,
+      "f_eco_max_bp": 8199
+    },
+    "T5": {
+      "label": "thriving_collective",
+      "dt_max_bp": 500,
+      "f_eco_min_bp": 8200
+    }
+  },
+  "delta_childcare_invariants": {
+    "domestic_care_token_minting": 0,
+    "postpartum_cocoon_days": 90,
+    "postpartum_cocoon_s": 7776000,
+    "min_vetted_adults_present": 2,
+    "weighted_child_ceiling_per_adult_bp": 40000,
+    "infant_weight_bp": 20000,
+    "toddler_weight_bp": 10000,
+    "preschooler_weight_bp": 5000,
+    "optical_and_audio_sensors_permitted": false,
+    "anti_scald_tmv_max_mk": 311150,
+    "nursery_co2_max_ppm": 800,
+    "nap_acoustic_max_cb": 400,
+    "active_pod_acoustic_max_cb": 450,
+    "enveloping_priority_level": 950,
+    "nursery_thermal_floor_mk": 294150,
+    "diaper_thermal_sanitation_min_mk": 344150,
+    "holder_pasteurization_temp_mk": 335650,
+    "holder_pasteurization_hold_s": 1800,
+    "frozen_milk_min_mk": 253150,
+    "frozen_milk_max_mk": 255150,
+    "pediatric_pull_cord_max_ms": 500,
+    "care_reason_disclosure_required": false,
+    "p4_perinatal_reserve_min_bp": 1500,
+    "arsenic_max_ug_per_l": 10,
+    "lead_max_mg_per_kg": 50,
+    "radon_max_bq_per_m3": 100,
+    "riparian_forest_school_setback_min_m": 30
+  },
+  "compliance_invariants": {
+    "zero_floats": true,
+    "reject_hardware_root_0x02": true,
+    "virtual_only_l7": true,
+    "r5_r6_zero_territorial_coercion_verified": true,
+    "hearth_isochrone_max_m": 200,
+    "necessary_labor_cap_min_wk": 900,
+    "fresh_successor_max_rep_bp": 1500
+  }
+}
