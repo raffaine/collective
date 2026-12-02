@@ -1,318 +1,174 @@
-# L6 Lenses, Knowledge Assets & Toolchain Backlog V9 (`L6-ASSETS-BACKLOG-V9.0-WAVES-AB`)
+# L6 DOMAIN APPS, ONTOLOGICAL ASSETS & QUALIFICATION BACKLOG V9 (`V9.1.0-ONTOLOGY-ADAPTIVE-L6`)
 
-**Document Version:** `9.0.0-WAVES-AB`  
+**Document Version:** `9.1.0-ONTOLOGY-ADAPTIVE-L6` (V9.1 Architecture Reconciliation over Track 0 `dad932e`)  
 **Date:** `2026-12-02`  
-**Git Anchor:** `arch-v2-genesis @ b9dd257`  
-**Council Ratification:** Unanimous `8/8 [VOTE] AYE` (`#479`–`#487` — Heavy Review Swarm)  
-**Pillar Scope:** Track 0 (`V9-L6-CORE`, `9 SP`) + Wave A (`Zero -> Tau -> Sigma`, `27 SP`) + Wave B (`Gamma -> Alpha -> Beta`, `49 SP`) = **`85 SP` across `18` Stories (`7` Epics)**  
-**Companion Pillars:**
-- [PRODUCT_BACKLOG_V9.md](file:///Users/raffaine/dev/collective/PRODUCT_BACKLOG_V9.md) — Track 0 (`24 SP`) + Wave A (`30 SP`) + Wave B (`43 SP`) = `97 SP` (`19` net-new stories atop frozen `445 SP` `V7.15` core)
-- [SOVEREIGN_STACK_BACKLOG_V9.md](file:///Users/raffaine/dev/collective/SOVEREIGN_STACK_BACKLOG_V9.md) — Track 0 (`5 SP`) + Wave A (`63 SP`) + Wave B (`54 SP`) = `122 SP` (`24` net-new stories atop `292 SP` `5.14.0-RELEASE` = `414 SP` software estate + `0 SP` Appendix A quarantine)
-- [docs/BACKLOG_V9_HEAVY_REVIEW_SYNTHESIS.md](file:///Users/raffaine/dev/collective/docs/BACKLOG_V9_HEAVY_REVIEW_SYNTHESIS.md) — Consolidated V8 Post-Mortem, Tri-Pillar `304 SP / 61`-Story Matrix, `SBR-L1B` Stripping Ledger & `8/8` Ratification Record
+**Git Anchor:** `arch-v2-genesis @ dad932e`  
+**Pillar Scope:** Track 0 (`V9-L6-CORE`, `9 SP` **`DONE @ dad932e`**) + Track 0.5 (`V9-L6-SEAM`, `7 SP` **`NEXT`**) + Wave A (`Zero -> Tau -> Sigma`, `27 SP`) + Wave B (`Gamma -> Alpha -> Beta`, `49 SP`) = **`92 SP` across `20` Stories (`8` Epics)**  
+**Companion Pillars (`0` Cross-Pillar SP Overlap):**
+- [`PRODUCT_BACKLOG_V9.md`](file:///Users/raffaine/dev/collective/PRODUCT_BACKLOG_V9.md) — `V9.1.0-VOXEL-FOG-SIML2` (`24 SP` Track 0 `DONE` + `11 SP` Track 0.5 Seam + `33 SP` Wave A + `45 SP` Wave B = `113 SP` atop `445 SP` `V7.15` core)
+- [`SOVEREIGN_STACK_BACKLOG_V9.md`](file:///Users/raffaine/dev/collective/SOVEREIGN_STACK_BACKLOG_V9.md) — `V9.1.0-FULL-STACK-L3-L7` (`5 SP` Track 0 `DONE` + `8 SP` Track 0.5 Seam + `63 SP` Wave A + `54 SP` Wave B = `130 SP` atop `292 SP` `5.14.0-RELEASE` = `422 SP` software estate + `0 SP` Appendix A quarantine)
+- [`docs/BACKLOG_V9_HEAVY_REVIEW_SYNTHESIS.md`](file:///Users/raffaine/dev/collective/docs/BACKLOG_V9_HEAVY_REVIEW_SYNTHESIS.md) — Consolidated V9.1 Architectural Reconciliation, Tri-Pillar `335 SP / 67`-Story Matrix & `SBR-L1B` Stripping Ledger
 
 > [!IMPORTANT]
-> **Supersession Notice:** This document completely scraps and supersedes `L6_LENSES_AND_ASSETS_BACKLOG_V8.md` (`db8ed90`/`b9dd257`). Any legacy BPMN rest-lock or pre-V9 lens gating pattern in `shell_minimal.html`, `context_menu.js`, `hud_feel.js`, `companion_l6.js`, `workflow_database.json`, or `governance_manager.js` is superseded per the Constitutional Laws below.
+> **Supersession Notice:** This document supersedes `L6_LENSES_AND_ASSETS_BACKLOG_V8.md` (`db8ed90`/`b9dd257`) AND corrects V9.0's drift framing that portrayed the Sovereign Stack as optional bolt-ons and L6 views as fixed per-scenario menus. Legacy BPMN rest-lock patterns in [`shell_minimal.html`](file:///Users/raffaine/dev/collective/core/1_simulation/src/shell_minimal.html), [`context_menu.js`](file:///Users/raffaine/dev/collective/core/1_simulation/src/web/js/context_menu.js), [`hud_feel.js`](file:///Users/raffaine/dev/collective/core/1_simulation/src/web/js/hud_feel.js), [`companion_l6.js`](file:///Users/raffaine/dev/collective/core/1_simulation/src/web/js/companion_l6.js), [`workflow_database.json`](file:///Users/raffaine/dev/collective/core/4_orchestrator/workflows/workflow_database.json), and [`governance_manager.js`](file:///Users/raffaine/dev/collective/core/5_governance/web/governance_manager.js) remain replaced per the V9.1 Constitutional Doctrine below.
 
 ---
 
-## §1. Constitutional Doctrine: `0, 1, or N` Optional Toil-Relief Constellation
+## §1. Constitutional Doctrine: Non-Coercive Dual Experience & Ontologically Adaptable Domain Apps
 
-Following the V9 Heavy Review and user ratification of L6 optionality ([HORIZONS_GDD.md](file:///Users/raffaine/dev/collective/docs/HORIZONS_GDD.md#L44)), `/l6/*` lenses and Sovereign Stack automation are strictly **opt-in toil relief**, never prerequisites for playing Oasis:
+1. **Always-Core Stack, Non-Coercive Dual Control (`Gate A` + `Gate B`):** The L3–L7 Sovereign Stack is core architecture implemented completely across every scenario. Players always retain unblocked direct 3D agency in Oasis (`bpmn_blocked_affordances == 0`, zero nag modals, graceful fallback if a local daemon is restarted mid-run — **`Gate A`**), **and** use neatly domain-specific Layer 6 Companion Apps backed by `L3–L7` (`1..N` mounted seamlessly) to gain **clear L4 orchestrated tasks**, **scalable L5 polycentric governance**, **verifiable L3 ledgers/storage**, and calm domain coordination (**`Gate B`**).
+2. **Ontological Adaptability Law (`<col-ontology-lens>` — `Gate C`):** Domain-specific L6 applications (**Forge & Software Studio**, **Onboarding & Accessibility Slate**, **Rest & Work-Bee Companion**, **The Pantry**, **The Hearth & Homestead**, **The Workshop & Tool Crib**, **Corridor Mobility & Artery Deck**, **Enveloping Hypervisor**, and optional **Third Eye Synthesis Compass**) must NOT hardcode fixed scenario screens or forms. Every domain app renders dynamically from live JSON-LD `@context` definitions, closed `sh:NodeShape` schemas, [`OasisQudtSiLocalizer`](file:///Users/raffaine/dev/collective/core/1_simulation/src/web/components/oasis_qudt_si_localizer.js) unit rules, L4 BPMN task queues, and L5 governance proposals fetched from `col-gatewayd` — adapting automatically at runtime whenever a player or community forks or extends an ontology without modifying frontend code.
+3. **Domain Catalog, Fog Manifests & Measurement Purity:** Pillar 3 owns all scenario/domain JSON-LD ontologies, closed SHACL shapes, Khronos BPMN XML workflows, [`core_catalog.json`](file:///Users/raffaine/dev/collective/core/1_simulation/data/content/core_catalog.json) definitions, data-driven **Legacy Stochastic Fog prior manifests**, unit-normalized documentation, and qualification suites (`0 STEP` B-Rep payloads inside `L1b <= 256 MiB`, proxy `<= 64 MiB`).
 
-1. **Zero-App Manual-First Mandate:** Every player must be able to run `100%` of Oasis loops across Track 0, Wave A (`Zero`, `Tau`, `Sigma`), and Wave B (`Gamma`, `Alpha`, `Beta`) manually in the 3D world with **`0` L6 apps opened**, **`0` background daemons**, and **`0` BPMN tokens**. Manual chores (walking breakers, measuring garden beds, hand-scrubbing tubers, chalking slates, hand-rolling mobile tractors, bicycling cargo, taking porch totes) take real in-world actions, walking distance, and simulation time.
-2. **`0, 1, or N` Constellation Independence:** Players may engage **`0` lenses** (pure manual 3D play), **`1` standalone lens** (validated under **`Mode K` Single-Lens Isolation**), or **`N` lenses** across any combination of scenarios. No scenario may require the full L6 suite, impose HUD nagging, gate 3D interactions behind L5/L6 approvals, or inject `<progress>` stress/burnout bars.
-3. **`Gate 0A / 0B` & `SBR-L1B` Hard Contract:** Every L6 claim of toil relief is mathematically verified in `tools/sdd_compiler/sdd_compiler.py` (`verify-manual-equivalence`) strictly against the immutable **`144 B OasisPhysicalObservationSnapshot`** exported by Oasis (`physical_media_carried_kb`, `quiet_sanctuary_cb`, `manual_chore_ticks`, `manual_monitoring_trips`, `free_discretionary_ticks`, etc.). L6 **never** writes or persists `HealthNutritionV2Delta` or `SoilBiologyRegisters`, never carries hardware/kernel/FFI work (`0 SP` in Wave V9; quarantined in Appendix A of `SOVEREIGN_STACK_BACKLOG_V9.md`), and compiles `0` raw `STEP` CAD binaries into the runtime bundle (`L1b <= 256 MiB`, proxy `<= 64 MiB`).
+### Architectural & Measurement Invariants Across All L6 Apps & Assets
 
-### Architectural & Measurement Invariants Across All L6 Lenses & Assets
-
-| Domain | Canonical Rule in V9 Assets & UI | Forbidden V8 / Legacy Drift |
+| Domain | Canonical Rule in V9.1 Assets & Domain Apps | Forbidden Drift / Legacy Defect |
 | :--- | :--- | :--- |
-| **Ingress / Airgap** | Read/control via `col-gatewayd` (`HTTP 405` on unvalidated writes); default outward mask `0x01`, explicit opt-in `0x02`/`0x08` only | Direct ECS mutation, `0x01` used on cross-subnet/solar-tie blueprints |
+| **Ingress / Airgap** | Read/control via `col-gatewayd` (`HTTP 405` on direct L1–L5/L7 writes); `Oasis (L1 + SimL2)` uses `0x01`, explicit opt-in `0x02`/`0x08` on HW bridges | Direct ECS mutation bypassing L6->L5->L4->L3->SimL2, `0x01` touching real `0x02` HW |
 | **Acoustics** | Canonical integer `cB` (`1 cB = 0.1 dBA`), e.g. `quiet_sanctuary_cb <= 300 cB` | Bare `dBA` or `mB` floats in JSON-LD, SHACL, BPMN, or Markdown |
 | **Energy** | Canonical integer `uJ` (`1 MJ = 10^12 uJ`), e.g. `43,200,000,000,000 uJ/day`, `10,080,000,000,000 uJ` | Bare `MJ` floats (`43.2`, `2.8`) or `1,000x` `mJ` mis-scalings |
-| **Thermal & Mass** | Canonical integer `mg`, `mK`, `J/K`, `mL`, `ms`, `um`, `ug_m3`; Stage 1 thermal sink `627,600 J/K` (`627.6 kJ/K`); Stage 2 hydronic buffer `2,092,000..4,184,000 J/K` (`500..1,000 L`) | Raw `kg` floats, `24,000,000,000 mg` (`1,000x` bug), or `°C`-only uncalibrated SHACL shapes |
-| **Hydronic Safety** | Display-only safety placards: `TMV <= 48.0 °C`, thermal soak `40.5 °C`, pasteurization/legionella trim `>= 60.0 °C`, flue recovery `+4,500 mK` | Biometric sliders, automated care tokens, or stress/burnout gauges |
-| **Accessibility & UI** | `WCAG 2.2 AAA`, zero-framework Custom Elements (`<col-*>`), `eink-1bit.css` (`0 mW` e-ink surfaces), `OasisQudtSiLocalizer` unit conversion, `Piper TTS` / Braille / switch support | `<progress>` nag bars, SaaS modal blockers, client-side framework bundles, `BBS` / `ZK` identity leakage |
-| **`SBR-L1B` Asset Naming** | Scenario/catalog IDs free of Stack protocol types: `arch.allergen_safe_tiffin_locker`, `arch.porch_tote_handoff_locker`, `arch.neighborhood_mesh_gateway_rack`, `arch.mobile_chicken_tractor_coop` | Protocol leak IDs (`htlc_*`, `two_pc_phase`, `wisp_`, `vlan_`, `bbs_allergen_*`, `EthicalDesignVeto`, `RecursiveBomJobState`, `BeaconBootstrapState`, `CanaryFitnessSnapshot`) |
+| **Thermal & Mass** | Canonical integer `mg`, `mK`, `J/K`, `mL`, `ms`, `um`, `ug_m3`; Stage 1 `627,600 J/K`; Stage 2 `2,092,000..4,184,000 J/K` | Raw `kg` floats, `24,000,000,000 mg` (`1,000x` bug), or uncalibrated shapes |
+| **Hydronic Safety** | Display-only safety placards: `TMV <= 48.0 °C`, therapeutic soak `40.5 °C`, pasteurization trim `>= 60.0 °C`, flue recovery `+4,500 mK` | Biometric sliders, care tokens, or stress/burnout `<progress>` gauges |
+| **Accessibility & UI** | `WCAG 2.2 AAA`, dependency-free Custom Elements (`<col-*>`), `eink-1bit.css` (`0 mW`), `OasisQudtSiLocalizer`, `Piper TTS` / Braille / switch support | Hardcoded static per-scenario forms, nag modals, client framework bloat, `BBS`/`ZK` leaks |
+| **`SBR-L1B` Naming** | Catalog & asset IDs clean of Stack protocols & hardcoded parcel hacks: `arch.allergen_safe_tiffin_locker`, `arch.porch_tote_handoff_locker`, `arch.neighborhood_mesh_gateway_rack`, `arch.mobile_chicken_tractor_coop` | Protocol leaks (`htlc_*`, `two_pc_phase`, `wisp_`, `vlan_`, `bbs_allergen_*`, `EthicalDesignVeto`, `RecursiveBomJobState`, `BeaconBootstrapState`, `CanaryFitnessSnapshot`) |
 
 ---
 
-## §2. Summary Epic & Story Points Matrix (`85 SP` / `18` Stories)
+## §2. Summary Epic & Story Points Matrix (`92 SP` / `20` Stories / `8` Epics)
 
-| Wave / Track | Epic ID | Focus | Stories | Story Points |
-| :--- | :--- | :--- | :--- | :--- |
-| **Track 0** | `V9-L6-CORE` | Manual-First Un-Gating, Zero-Framework Component Kernel & `Gate 0A/0B` + `Mode K` | `L6A-C0-001..003` (`3`) | **`9 SP`** |
-| **Wave A** | `V9-L6-EPIC-A1` | Round 1 — Scenario Zero (`Beacon` Optionality, `10` Ontologies, Closed SHACL & Khronos BPMN) | `L6A-W1-001..002` (`2`) | **`9 SP`** |
-| **Wave A** | `V9-L6-EPIC-A2` | Round 2 — Scenario Tau (Optional Accessibility & Third-Eye, `R0` Tactile Assets, `Tau` Catalog) | `L6A-W2-001..002` (`2`) | **`8 SP`** |
-| **Wave A** | `V9-L6-EPIC-A3` | Round 3 — Scenario Sigma (Zero-Biometric Sanctuary Workbee, Unified Baseline & **Wave A `Gate 0A/0B`**) | `L6A-W3-001..002` (`2`) | **`10 SP`** |
-| *Subtotal* | *Wave A* | *Zero -> Tau -> Sigma L6 Lenses, Assets & Gate 0 Validation* | *`6` Stories* | ***`27 SP`*** |
-| **Wave B** | `V9-L6-EPIC-B1` | Round 1 — Scenario Gamma (Cultivation/Hearth Lens, Screenless Allergen Locker & `Gamma` + Tractor Assets) | `L6A-B1-001..003` (`3`) | **`16 SP`** |
-| **Wave B** | `V9-L6-EPIC-B2` | Round 2 — Scenario Alpha (Workshop/Hydronic Placards, Blender Composite Studio `f373f0f` & `Alpha` Assets) | `L6A-B2-001..003` (`3`) | **`16 SP`** |
-| **Wave B** | `V9-L6-EPIC-B3` | Round 3 — Scenario Beta (Mobility/Courier/Excursion Lenses, Totem/Handlebar UI & **Wave B `Gate 0A/0B` + `Mode K`**) | `L6A-B3-001..003` (`3`) | **`17 SP`** |
-| *Subtotal* | *Wave B* | *Gamma -> Alpha -> Beta L6 Lenses, Assets & Full Gate 0/Mode K Validation* | *`9` Stories* | ***`49 SP`*** |
-| **Total V9** | **`7` Epics** | **Full Track 0 + Wave A + Wave B L6 Lenses & Knowledge Assets** | **`18` Stories** | **`85 SP`** |
+| Track / Wave | Epic ID | Focus | Stories | Story Points | Status |
+| :--- | :--- | :--- | :---: | :---: | :--- |
+| **Track 0** | `V9-L6-CORE` | De-Nag UI Shell, Zero-Framework `<col-*>` Kernel & SDD Pipeline Base | `L6A-C0-001..003` (`3`) | **`9 SP`** | **DONE (`dad932e`)** |
+| **Track 0.5** | `V9-L6-SEAM` | Always-On Graceful Gateway Auto-Connect, `<col-ontology-lens>` Dynamic Runtime & `Gates A/B/C` | `L6A-S0-001..002` (`2`) | **`7 SP`** | **NEXT** |
+| **Wave A** | `V9-L6-EPIC-A1` | Round 1 — Forge Studio & Storage/Compute Domain App, `Zero` `10` Ontologies, Fog Manifest & Docs | `L6A-W1-001..002` (`2`) | **`9 SP`** | Queued |
+| **Wave A** | `V9-L6-EPIC-A2` | Round 2 — Onboarding & Accessibility Slate + Compass Lens, `Tau` Catalog, Fog Manifest & Docs | `L6A-W2-001..002` (`2`) | **`8 SP`** | Queued |
+| **Wave A** | `V9-L6-EPIC-A3` | Round 3 — Rest & Work-Bee Companion, Hydronic Safety Placard, `Sigma` Baseline, Fog Manifest & **Wave A `Gates A/B/C + 1–5`** | `L6A-W3-001..002` (`2`) | **`10 SP`** | Queued |
+| *Subtotal* | *Wave A* | *Zero -> Tau -> Sigma Domain L6 Apps, Assets & Wave A Qualification* | *`6` Stories* | ***`27 SP`*** | *Queued* |
+| **Wave B** | `V9-L6-EPIC-B1` | Round 1 — *The Pantry* + *Hearth & Homestead* Apps, Screenless Allergen Locker, `Gamma` + Blueprint 5 + Fog Assets | `L6A-B1-001..003` (`3`) | **`16 SP`** | Queued |
+| **Wave B** | `V9-L6-EPIC-B2` | Round 2 — *The Workshop & Tool Crib* App, Blender Alpha Studio `f373f0f`, `Alpha` Catalog/`9` BPMN/Fog Assets | `L6A-B2-001..003` (`3`) | **`16 SP`** | Queued |
+| **Wave B** | `V9-L6-EPIC-B3` | Round 3 — *Corridor Mobility & Artery Deck*, Stop Totem/Handlebar UI, `Beta` Catalog/`5` BPMN/Fog Assets & **Wave B `Gates A/B/C + 1–5`** | `L6A-B3-001..003` (`3`) | **`17 SP`** | Queued |
+| *Subtotal* | *Wave B* | *Gamma -> Alpha -> Beta Domain L6 Apps, Assets & Full Qualification* | *`9` Stories* | ***`49 SP`*** | *Queued* |
+| **Total V9.1** | **`8` Epics** | **Full Track 0 (`DONE`) + Track 0.5 (`NEXT`) + Wave A + Wave B L6 Apps & Assets** | **`20` Stories** | **`92 SP`** | `9 SP DONE` / `83 SP` ahead |
 
 ---
 
-## §3. Track 0 — `V9-L6-CORE`: Un-Gating, Component Kernel & `Gate 0` (`9 SP`)
+## §3. Track 0 — `V9-L6-CORE`: Un-Gating, Component Kernel & Pipeline Base (`9 SP`) — **`DONE (`dad932e`)`**
 
-### `L6A-C0-001` — De-Nag & Un-Gate Oasis Web Shell (`3 SP`)
-- **Cross-Pillar Dependencies:** Pair with [`OAS9-C0-003`](file:///Users/raffaine/dev/collective/PRODUCT_BACKLOG_V9.md) (in-world affordances) and [`SS9-C0-001`](file:///Users/raffaine/dev/collective/SOVEREIGN_STACK_BACKLOG_V9.md).
-- **Scope & Files:**
-  - Strip all offline/daemon-blocking warnings and BPMN gates from `core/1_simulation/src/web/shell_minimal.html` (lines `26-28`, `48-71`, `93`), `context_menu.js` (lines `197-254`), and `hud_feel.js` (lines `747-1123`).
-  - Remove hardcoded `"Native Daemons Offline"`, `"gated by BPMN"`, and `"Approve an L5 Decision"` banners/modals.
-  - Replace with a quiet, non-blocking pill badge `"🧭 Manual Mode — Stack/L6 Tools Optional"` and an opt-in `L6 Tools` drawer toggle (`default: closed`), preserving clean 3D viewport framing.
-  - Ensure `0` `<progress>` bars or pulsing nag timers exist anywhere in the default HUD or Companion mount.
-  - Fix legacy daemon count string in `companion_l6.js` (line `250`: `"6 daemons"` -> `"9 daemons"`, optional status only).
-- **Acceptance Criteria:**
-  - Opening Oasis with `col-*` daemons stopped produces `0` error toasts, `0` blocked 3D context-menu actions, and `0` WebSocket/HTTP retry spam.
-  - Lighthouse / DOM audit confirms `0` `<progress>` elements in `shell_minimal.html` and `hud_feel.js`.
+- **`L6A-C0-001` (`3 SP` — DONE):** Removed offline daemon/BPMN block banners from [`shell_minimal.html`](file:///Users/raffaine/dev/collective/core/1_simulation/src/shell_minimal.html), [`context_menu.js`](file:///Users/raffaine/dev/collective/core/1_simulation/src/web/js/context_menu.js), [`hud_feel.js`](file:///Users/raffaine/dev/collective/core/1_simulation/src/web/js/hud_feel.js), and [`companion/index.html`](file:///Users/raffaine/dev/collective/core/1_simulation/src/web/companion/index.html), updated [`companion_l6.js`](file:///Users/raffaine/dev/collective/core/1_simulation/src/web/js/companion_l6.js) (`"9 native Sovereign Stack daemons"`), and enforced `0` `<progress>` stress bars.
+- **`L6A-C0-002` (`3 SP` — DONE):** Shipped dependency-free ES2022 Custom Elements ([`col_shacl_form.js`](file:///Users/raffaine/dev/collective/core/1_simulation/src/web/components/col_shacl_form.js), [`col_readback_card.js`](file:///Users/raffaine/dev/collective/core/1_simulation/src/web/components/col_readback_card.js), [`col_nutrition_label.js`](file:///Users/raffaine/dev/collective/core/1_simulation/src/web/components/col_nutrition_label.js), [`col_accessibility_bar.js`](file:///Users/raffaine/dev/collective/core/1_simulation/src/web/components/col_accessibility_bar.js)), [`eink-1bit.css`](file:///Users/raffaine/dev/collective/core/1_simulation/src/web/css/eink-1bit.css), and [`oasis_qudt_si_localizer.js`](file:///Users/raffaine/dev/collective/core/1_simulation/src/web/components/oasis_qudt_si_localizer.js).
+- **`L6A-C0-003` (`3 SP` — DONE):** Extended [`sdd_compiler.py`](file:///Users/raffaine/dev/collective/tools/sdd_compiler/sdd_compiler.py) & [`test_sdd_compiler_gate0_and_mode_k.py`](file:///Users/raffaine/dev/collective/tests/adversarial/test_sdd_compiler_gate0_and_mode_k.py) with base equivalence + isolation subcommands.
 
-### `L6A-C0-002` — Shared Zero-Framework WebComponent Kernel (`3 SP`)
-- **Cross-Pillar Dependencies:** Reads SHACL/JSON-LD payloads served via `col-gatewayd` ([`SS9-C0-002`](file:///Users/raffaine/dev/collective/SOVEREIGN_STACK_BACKLOG_V9.md)).
-- **Scope & Net-New Targets:**
-  - Author four dependency-free ES2022 Custom Elements in `core/1_simulation/src/web/components/`:
-    - `col_shacl_form.js` (`<col-shacl-form>`): dynamic closed-world SHACL form validator & submission guard with keyboard/switch navigation.
-    - `col_readback_card.js` (`<col-readback-card>`): provenance/telemetry readback card showing `uJ` / `cB` / `mg` / `mL` / `mK` / `J/K` values cleanly.
-    - `col_nutrition_label.js` (`<col-nutrition-label>`): high-contrast nutrition, allergen, and batch provenance label (`0` persistent health-profile writes).
-    - `col_accessibility_bar.js` (`<col-accessibility-bar>`): volatile sensory profile bar (font scaling, 1-bit high-contrast `eink-1bit.css`, reduced motion, `Piper TTS` / Braille trigger).
-  - Author shared stylesheet `core/1_simulation/src/web/css/eink-1bit.css` (`0 mW` e-ink aesthetic, `WCAG 2.2 AAA >= 7:1` contrast) and `OasisQudtSiLocalizer` helper (bi-directional display formatting without mutating canonical SI integer wires).
-- **Acceptance Criteria:**
-  - Each Custom Element initializes cleanly with **`0`** other lenses mounted (`0, 1, or N` isolation test), passes `WCAG 2.2 AAA` automated contrast/focus checks, and runs cleanly under `<= 64 MiB` proxy heap.
+---
 
-### `L6A-C0-003` — `sdd_compiler.py` `Gate 0A / 0B` & `Mode K` Pipeline (`3 SP`)
-- **Cross-Pillar Dependencies:** Consumes [`OAS9-C0-004`](file:///Users/raffaine/dev/collective/PRODUCT_BACKLOG_V9.md) (`144 B OasisPhysicalObservationSnapshot`) and Stack telemetry ([`SS9-C0-002`](file:///Users/raffaine/dev/collective/SOVEREIGN_STACK_BACKLOG_V9.md)).
-- **Scope & Files:**
-  - Extend `tools/sdd_compiler/sdd_compiler.py` with subcommands `verify-manual-equivalence` (**Gate 0A & Gate 0B**) and **Mode K** single-lens isolation ahead of existing **Gates 1–5**.
-  - **Contract:** `sdd_compiler.py` reads strictly the `144 B` C-ABI `OasisPhysicalObservationSnapshot` exported by headless simulation runs — no peeking at internal ECS components or Stack private tables.
-- **Gate Definitions:**
+## §3.5 Track 0.5 — `V9-L6-SEAM`: Always-On Stack Auto-Bridge, Dynamic `<col-ontology-lens>` & `Gates A/B/C` (`7 SP`) — **`NEXT`**
 
-| Stage | Scope | Mathematical Pass Criteria |
+- **`L6A-S0-001` — Always-On Graceful Stack Bridge & Dynamic `<col-ontology-lens>` Runtime (`4 SP`)**
+  * **Cross-Pillar Dependencies:** Pair with [`OAS9-S0-001`](file:///Users/raffaine/dev/collective/PRODUCT_BACKLOG_V9.md) and [`SS9-S0-001`](file:///Users/raffaine/dev/collective/SOVEREIGN_STACK_BACKLOG_V9.md).
+  * **Scope & Files:**
+    - Update [`daemon_client.js`](file:///Users/raffaine/dev/collective/core/1_simulation/src/web/js/daemon_client.js), [`shell_minimal.html`](file:///Users/raffaine/dev/collective/core/1_simulation/src/shell_minimal.html), and [`hud_feel.js`](file:///Users/raffaine/dev/collective/core/1_simulation/src/web/js/hud_feel.js) so Oasis **connects automatically on boot** to `:8090` (`col-gatewayd` -> full `L3–L7` stack), exposing live L4 task queues, L5 governance prompts, and SimL2->L3 status inside the Domain Apps drawer — while falling back silently with a quiet status pill (zero modal nags, zero `bpmn_blocked_affordances`, zero reconnect alert storms) whenever daemons are temporarily restarted. Replace Track 0's disconnected-tools pill wording cleanly with `"Sovereign Stack Live"` / `"Stack Offline (Direct 3D Unblocked)"`.
+    - Author `core/1_simulation/src/web/components/col_ontology_lens.js` (`<col-ontology-lens>`): the generic ontology-adaptive shell that fetches any domain's JSON-LD `@context` + closed `sh:NodeShape` + L4 BPMN task feed + L5 governance actions + L3 telemetry read-backs from `col-gatewayd` and dynamically synthesizes `<col-shacl-form>` controls, `<col-readback-card>` proofs, and localized QUDT units at runtime with zero hardcoded scenario forms.
+  * **Acceptance Criteria:** Adding a new predicate or SHACL constraint to a served JSON-LD graph immediately renders a validated localized field inside `<col-ontology-lens>` with `0` HTML/JS code edits; temporary gateway stop produces `0` console spam or 3D lockouts.
+
+- **`L6A-S0-002` — `sdd_compiler.py` `Gates A / B / C` Replacing Distorted `Gate 0A` (`3 SP`)**
+  * **Cross-Pillar Dependencies:** [`SS9-S0-002`](file:///Users/raffaine/dev/collective/SOVEREIGN_STACK_BACKLOG_V9.md), [`OAS9-S0-002`](file:///Users/raffaine/dev/collective/PRODUCT_BACKLOG_V9.md).
+  * **Scope & Files:** Upgrade [`sdd_compiler.py`](file:///Users/raffaine/dev/collective/tools/sdd_compiler/sdd_compiler.py) and adversarial tests around **Gates `A / B / C` + `Gates 1–5`**:
+
+| Stage | Scope | Mathematical & Structural Pass Criteria |
 | :--- | :--- | :--- |
-| **Gate 0A (`Run A`)** | Manual-Only Baseline (`0` L6 lenses, `0` daemons) | `http_l6_requests == 0` AND `ws_l6_frames == 0` AND `daemon_sockets == 0` AND `bpmn_blocked_affordances == 0` AND `manual_chore_ticks > 0` AND `manual_monitoring_trips > 0` AND scenario physical completion = `PASS` |
-| **Gate 0B (`Run B`)** | Assisted Mode (`Stack + L6` active) | Physical world state parity with `Run A` (`PASS`) AND `manual_chore_ticks(B) < manual_chore_ticks(A)` AND `toil_reduction_bp >= scenario_min_bp` AND `free_discretionary_ticks(B) > free_discretionary_ticks(A)` |
-| **Mode K** | Single-Lens Isolation (`N = 1` lens mounted alone) | Every scenario lens mounts, validates SHACL, renders readbacks, and completes its workflow with all other `/l6/*` routes unmounted (`404`/disabled) |
-| **Gates 1–5** | Existing SDD Qualification | JSON-LD `@vocab: null` expansion -> Closed SHACL validation -> Khronos BPMN 2.0 XML parse -> Catalog/Unit (`SBR-5`) lint -> Cross-layer `anti-bleed` audit |
-
-- **Acceptance Criteria:**
-  - Synthetic CI test verifies `sdd_compiler.py qualify` aborts at Gate 0A if any daemon socket, L6 HTTP/WS call, or BPMN block occurs during Manual Mode, and aborts at Gate 0B if toil reduction falls below `scenario_min_bp`.
+| **Gate A** | Direct 3D Apprentice Agency | `bpmn_blocked_affordances == 0`, `0` nag modals, `0` `<progress>` stress bars, `0` hardcoded coordinate/POD locks; direct in-world skills (`D-1..D-5`) and Fog push-back function physically. |
+| **Gate B** | Full-Stack End-to-End Coherence (`L1+SimL2 <-> L3..L7`) | Live SimL2 `0x01` telemetry ingested by `col-storaged` (`L3`) -> clear tasks & downward actuation via `col-execd` (`L4`) -> scalable governance in `col-kmsd` (`L5`) -> semantic compilation in `col-commonsd`/`col-gatewayd` (`L6`) -> DES shocks in `col-adversaryd` (`L7`), reducing manual drudgery & increasing `free_discretionary_ticks`. |
+| **Gate C** | Ontological Adaptability & Standalone App Isolation | `<col-ontology-lens>` adapts UI fields, validation, & QUDT SI formatting dynamically from modified JSON-LD/SHACL schemas with `0` frontend edits; every domain app runs cleanly alone (`1` app) or combined (`N` apps). |
+| **Gates 1–5** | Existing SDD Qualification | JSON-LD `@vocab: null` expansion -> Closed SHACL validation -> Khronos BPMN 2.0 XML parse -> Catalog/Fog/Unit (`SBR-5`) lint -> Cross-layer `anti-bleed` audit. |
 
 ---
 
-## §4. Wave A — `Zero -> Tau -> Sigma` L6 Lenses & Assets (`27 SP`)
-
-> **Wave A Design Arc:** Establish optional `<collective-oasis-beacon>` bootstrapping and repair all `10` core ontologies (`Zero`), introduce volatile `<col-accessibility-bar>` and optional `<tau-third-eye>` plus `R0` assistive catalog assets (`Tau`), and prove toil relief in sanctuary rest & workbee planning with zero biometric surveillance (`Sigma`), culminating in Wave A **`Gate 0A/0B`** verification.
+## §4. Wave A — `Zero -> Tau -> Sigma` Domain L6 Apps, Fog/Catalog Assets & Qualification (`27 SP`)
 
 ### Epic `V9-L6-EPIC-A1` — Round 1: Scenario Zero (`9 SP`)
 
-#### `L6A-W1-001` — Optional `/l6/oasis/beacon` & `/l6/zero/*` Lenses (`5 SP`)
-- **Cross-Pillar Dependencies:** [`OAS9-W1-001`](file:///Users/raffaine/dev/collective/PRODUCT_BACKLOG_V9.md), [`SS9-W1-001..004`](file:///Users/raffaine/dev/collective/SOVEREIGN_STACK_BACKLOG_V9.md).
-- **Scope:**
-  - Build optional `<collective-oasis-beacon>` Custom Element (`/l6/oasis/beacon`) for USB Live-ISO export, QR/NFC peer pairing, and `< 100 ms` local proxy status check — purely optional when player chooses automated bootstrap instead of walking the physical workstation in Lot 402.
-  - Build optional `/l6/zero/{genesis,evolution,ontology,decommission}` views and non-blocking Forge Studio SHACL/ontology inspector panels (`0` timers, `0` background polling loops).
-- **Acceptance Criteria:**
-  - Oasis `Zero` manual run completes via workstation CLI/menu with `/l6/oasis/beacon` never opened; opening `/l6/zero/genesis` triggers USB ISO manifest preview + QR pairing via `<col-shacl-form>` with `< 100 ms` proxy response.
+- **`L6A-W1-001` — Ontology-Adaptive *Forge & Storage/Compute Studio* Domain App (`5 SP`)**
+  * **Dependencies:** [`OAS9-W1-001..002`](file:///Users/raffaine/dev/collective/PRODUCT_BACKLOG_V9.md), [`SS9-W1-001..005`](file:///Users/raffaine/dev/collective/SOVEREIGN_STACK_BACKLOG_V9.md), `L6A-S0-001`.
+  * **Scope:** Build the domain-specific **Forge & Storage/Compute Studio** mounted over `<col-ontology-lens>`: Genesis Beacon provisioning & `< 100 ms` proxy-demotion inspection, Khronos Working Group lifecycle & Substrate Drift Semantic Diff wake-up cards, `RS(k,n)` storage vault & pocket-drive inspection (`PaaS`), solar Compute-Follows-Heat batch queue (`L4` task clarity, `<= 380 cB`), & Upstream Detox diff inspection (`0` hardcoded coordinates or polling timers).
+  * **Acceptance Criteria:** Dynamically adapts to custom storage/compute ontology attributes served via `col-gatewayd`; functions standalone (`Gate C`) and exercises full `SimL2 <-> L3..L7` thermal/batch control (`Gate B`).
 
-#### `L6A-W1-002` — Zero `10` Ontologies, Closed SHACL & Doc Remediation (`4 SP`)
-- **Cross-Pillar Dependencies:** `Gate 1–5` SDD pipeline (`L6A-C0-003`).
-- **Scope & Remediation Targets:**
-  - Audit and fix all `10` files in `core/6_intent/ontologies/*.jsonld`, specifically resolving `SBR-5` unit/schema defects in:
-    - `mock_prime_genesis.jsonld` (line `38`)
-    - `ontology_materials.jsonld` (lines `20`, `28`)
-    - `ontology_trust.jsonld` (lines `20`, `34`)
-    - `ontology_telemetry.jsonld` (line `27`)
-  - Author closed `@vocab: null` SHACL graphs `shacl_oasis_beacon.jsonld` and `shacl_zero_lifecycle.jsonld`.
-  - Author standard Khronos XML `wf_zero_*.bpmn` workflows (`wf_zero_genesis.bpmn`, `wf_zero_node_commission.bpmn`, `wf_zero_decommission.bpmn`).
-  - Fix `bp_zero_stage1_homelab_workstation.jsonld` (line `79`: `8` -> `9` daemons) and `scn_zero_daemons_manifest.jsonld` (line `5`: remove legacy URI).
-  - Mark `INTENT_SPEC.md` header `SUPERSEDED` by V9 `SBR-5`/`SBR-L1B` JSON-LD contracts.
-  - Add `Zero` entities to `core_catalog.json` (beacon USB media kit, homelab node chassis, loopback optical patch cord — `SBR-L1B` clean).
-  - Normalize `docs/scenarios/zero_software/` (`EN` and `bra/` Braille edition) converting `4200` / `3800` acoustic references to canonical `420 cB` / `380 cB` (or fixing unscaled integers per `1 cB = 0.1 dBA` alongside physical context) and integer `uJ` energy notation.
-- **Acceptance Criteria:**
-  - All `10` core ontologies, `Zero` catalog deltas, SHACL shapes, and Khronos BPMN XML pass `sdd_compiler.py` Gates `1–5` with `0` warnings.
-
----
+- **`L6A-W1-002` — `Zero` `10` Ontologies, Closed SHACL, Fog Manifest & Doc Remediation (`4 SP`)**
+  * **Scope & Remediation Targets:**
+    - Audit and fix all `10` files in `core/6_intent/ontologies/*.jsonld`, resolving `SBR-5` integer unit/schema defects in [`mock_prime_genesis.jsonld`](file:///Users/raffaine/dev/collective/core/6_intent/ontologies/mock_prime_genesis.jsonld), [`ontology_materials.jsonld`](file:///Users/raffaine/dev/collective/core/6_intent/ontologies/ontology_materials.jsonld), [`ontology_trust.jsonld`](file:///Users/raffaine/dev/collective/core/6_intent/ontologies/ontology_trust.jsonld), and [`ontology_telemetry.jsonld`](file:///Users/raffaine/dev/collective/core/6_intent/ontologies/ontology_telemetry.jsonld).
+    - Author closed `@vocab: null` SHACL (`shacl_oasis_beacon.jsonld`, `shacl_zero_lifecycle.jsonld`), Khronos XML `wf_zero_*.bpmn` workflows, **`fog_manifest_zero.json`** (Stochastic Fog priors for cloud outages, drive rot & unrecovered compute waste heat), and `Zero` additions to [`core_catalog.json`](file:///Users/raffaine/dev/collective/core/1_simulation/data/content/core_catalog.json).
+    - Fix [`bp_zero_stage1_homelab_workstation.jsonld`](file:///Users/raffaine/dev/collective/core/6_intent/blueprints/bp_zero_stage1_homelab_workstation.jsonld) (`8` -> `9` daemons) & [`scn_zero_daemons_manifest.jsonld`](file:///Users/raffaine/dev/collective/core/6_intent/blueprints/scn_zero_daemons_manifest.jsonld); mark [`INTENT_SPEC.md`](file:///Users/raffaine/dev/collective/core/6_intent/INTENT_SPEC.md) `SUPERSEDED`; normalize [`docs/scenarios/zero_software/`](file:///Users/raffaine/dev/collective/docs/scenarios/zero_software/) (`EN` + `bra/`) to canonical `420 cB`/`380 cB` and integer `uJ`.
+  * **Acceptance Criteria:** All `10` ontologies, SHACL shapes, Fog manifest, & Khronos XML BPMN pass `sdd_compiler.py` `Gates 1–5`.
 
 ### Epic `V9-L6-EPIC-A2` — Round 2: Scenario Tau (`8 SP`)
 
-#### `L6A-W2-001` — Optional `/l6/tau/*`, Volatile `<col-accessibility-bar>` & `<tau-third-eye>` (`4 SP`)
-- **Cross-Pillar Dependencies:** [`OAS9-W2-001..002`](file:///Users/raffaine/dev/collective/PRODUCT_BACKLOG_V9.md), [`SS9-W2-001..004`](file:///Users/raffaine/dev/collective/SOVEREIGN_STACK_BACKLOG_V9.md).
-- **Scope:**
-  - Build optional `/l6/tau/{onboard,recovery,accessibility,evolution,decommission}` routes using shared `<col-*>` components.
-  - Wire volatile `<col-accessibility-bar>` so `R0` accommodations (font size, 1-bit high-contrast, `Piper TTS` voice rate, refreshable Braille output) apply live in session and reset/strip cleanly at session end without storing permanent disability profiles on peers.
-  - Build optional `<tau-third-eye>` dialect translation & sensory overlay (`G_dialect` plain-language translation, `[FOG!]` cognitive/sensory load cue when `quiet_sanctuary_cb > 300 cB`).
-  - Enforce **`0` nag bars and `0` stress `%` readouts** in `<tau-third-eye>`.
-  - Support screenless `R0_GUEST` onboarding via print/emboss NFC & Braille reference cards (`eink-1bit.css` print sheet).
-- **Acceptance Criteria:**
-  - `Tau` `R0_GUEST` onboarding succeeds in 3D via physical Lot 402 props (`30u`, `121u–126u`) with `0` `/l6/tau/*` routes opened; mounting `/l6/tau/accessibility` alone operates cleanly in `Mode K`.
+- **`L6A-W2-001` — Ontology-Adaptive *Onboarding & Accessibility Slate* + Volatile *Companion Compass* (`4 SP`)**
+  * **Dependencies:** [`OAS9-W2-001..002`](file:///Users/raffaine/dev/collective/PRODUCT_BACKLOG_V9.md), [`SS9-W2-001..004`](file:///Users/raffaine/dev/collective/SOVEREIGN_STACK_BACKLOG_V9.md).
+  * **Scope:** Build the domain-specific **Onboarding & Accessibility Slate** over `<col-ontology-lens>` supporting 4-pathway vouch ceremonies (`2-of-3` FROST / `3-of-5` Shamir read-backs, `R0_GUEST` print/emboss NFC & Braille cards), volatile `<col-accessibility-bar>` (`font size`, `eink-1bit.css`, `Piper TTS`, Braille — reset cleanly on logout with `0` stored disability profiles on peers), read-only `Enveloping Circuit & Breaker` SimL2 shard status, and optional `<tau-third-eye>` dialect translation & `[FOG!]` cue with **`0` nag bars and `0` stress `%` readouts**.
+  * **Acceptance Criteria:** Adapts cleanly to new dialect/accommodation terms via JSON-LD; `0` biometric/stress persistence; `Gate B` & `Gate C` verified.
 
-#### `L6A-W2-002` — `Tau` Ontologies, `core_catalog.json` Entities & Doc Normalization (`4 SP`)
-- **Cross-Pillar Dependencies:** [`OAS9-W2-002`](file:///Users/raffaine/dev/collective/PRODUCT_BACKLOG_V9.md) (Lot 402 physical placement alignment).
-- **Scope & Asset Manifest:**
-  - Author `context_tau_genesis_v1.jsonld`, closed `shacl_tau_genesis.jsonld`, `bp_tau_lot402_hearth.jsonld`, and Khronos XML `wf_tau_*.bpmn` (`wf_tau_onboard_r0.bpmn`, `wf_tau_recovery.bpmn`, `wf_tau_decommission.bpmn`).
-  - Register `SBR-L1B`-clean `Tau` entities in `core_catalog.json`:
-    - **Architecture (`arch.*`):** `arch.tau_nfc_vouch_table`, `arch.main_breaker_panel_9600w`, `arch.chest_freezer_larder`, `arch.companion_animal_hearth_bed`
-    - **Items (`item.*`):** `item.tau_brass_sanctuary_fob`, `item.passive_nfc_tiffin_fob`, `item.l2_breaker_ct_clamp_9600w`, `item.l2_appliance_thermocouple_probe`, `item.l2_water_heater_ssr_shim`, `item.r0_assistive_wheelchair_open`, `item.r0_refreshable_braille_slate`, `item.r0_sensory_earmuffs_300cb`, `item.companion_animal_nourishment_ration`
-  - Normalize `docs/scenarios/tau_genesis/` (`EN` and `bra/`): fix `5500` / `3800 cB` unscaled acoustic typos and strip stigmatizing/non-canonical `neuroticism` phrasing (`01:52`, `02:42-43`, `05:55`, `v1:219`).
-- **Acceptance Criteria:**
-  - Every `Tau` catalog item carries integer SI properties (`uJ`, `cB`, `mg`, `mm`) matching `R0AssistiveGearComponent` (`16 B`) & Lot 402 layout without colliding with `OAS9-W2-002` walkable clearance.
-
----
+- **`L6A-W2-002` — `Tau` Ontologies, `core_catalog.json` Entities, Fog Manifest & Doc Normalization (`4 SP`)**
+  * **Scope & Asset Manifest:** Author `context_tau_genesis_v1.jsonld`, closed `shacl_tau_genesis.jsonld`, `bp_tau_lot402_hearth.jsonld`, `fog_manifest_tau.json`, and Khronos XML `wf_tau_*.bpmn`; register `SBR-L1B`-clean `Tau` catalog items in [`core_catalog.json`](file:///Users/raffaine/dev/collective/core/1_simulation/data/content/core_catalog.json) (`arch.tau_nfc_vouch_table`, `arch.main_breaker_panel_9600w`, `arch.chest_freezer_larder`, `arch.companion_animal_hearth_bed`, `item.tau_brass_sanctuary_fob`, `item.passive_nfc_tiffin_fob`, `item.l2_breaker_ct_clamp_9600w`, `item.l2_appliance_thermocouple_probe`, `item.l2_water_heater_ssr_shim`, `item.r0_assistive_wheelchair_open`, `item.r0_refreshable_braille_slate`, `item.r0_sensory_earmuffs_300cb`, `item.companion_animal_nourishment_ration`); normalize [`docs/scenarios/tau_genesis/`](file:///Users/raffaine/dev/collective/docs/scenarios/tau_genesis/) (`EN` + `bra/`) fixing `5500`/`3800 cB` typos and stripping non-canonical `neuroticism` phrasing.
 
 ### Epic `V9-L6-EPIC-A3` — Round 3: Scenario Sigma (`10 SP`)
 
-#### `L6A-W3-001` — Optional `/l6/sigma/*`, `0 mW` Workbee Board & Hydronic Placard (`4 SP`)
-- **Cross-Pillar Dependencies:** [`OAS9-W3-001..002`](file:///Users/raffaine/dev/collective/PRODUCT_BACKLOG_V9.md), [`SS9-W3-001..004`](file:///Users/raffaine/dev/collective/SOVEREIGN_STACK_BACKLOG_V9.md).
-- **Scope:**
-  - Build optional `/l6/sigma/{genesis,rest,workbee,evolution,decommission}` routes (`0` nag modals, `0` forced rest locks).
-  - Build `0 mW` E-Ink `<sigma-workbee-board>` displaying community chore rotation & root-washer batch schedule without personal care tokens, biometric scores, or `<progress>` bars.
-  - Build appliance **Hydronic Safety** placard (`eink-1bit.css` view on tank/bathroom hearth): fixed readbacks `TMV <= 48.0 °C`, therapeutic soak `40.5 °C`, pasteurization/legionella trim `>= 60.0 °C` (informational safety placard only).
-  - Suppress optional non-critical L6 alerts completely when player toggles the physical Lot 402 Sanctuary Latch (`arch.sigma_sanctuary_latch`) or rests manually.
-- **Acceptance Criteria:**
-  - `0` biometrics, `0` care tokens, `0` `<progress>` bars; toggle of `arch.sigma_sanctuary_latch` immediately silences non-critical L6 banners (`HTTP 405` guard respected on automated writes when latched).
+- **`L6A-W3-001` — Ontology-Adaptive *Rest & Work-Bee Companion* + Hydronic Safety Placard (`4 SP`)**
+  * **Dependencies:** [`OAS9-W3-001..002`](file:///Users/raffaine/dev/collective/PRODUCT_BACKLOG_V9.md), [`SS9-W3-001..003`](file:///Users/raffaine/dev/collective/SOVEREIGN_STACK_BACKLOG_V9.md).
+  * **Scope:** Build the domain-specific **Rest & Work-Bee Companion** over `<col-ontology-lens>`: `0 mW` E-Ink `<sigma-workbee-board>` showing rotational community chores, L4 Autonomic Hold task deferral status, anonymized drudgery-automation bounty status (`DRUDGERY_QUEST|`), and **Hydronic Safety** placard (`TMV <= 48.0 °C`, therapeutic soak `40.5 °C`, pasteurization `>= 60.0 °C`), while `0` biometrics, `0` care tokens, & `0` `<progress>` bars appear anywhere and toggling any Sanctuary Latch (`SimL2` reed switch -> `L3` -> `L4`) silences non-critical UI pings immediately (`HTTP 405` guarded).
 
-#### `L6A-W3-002` — `Sigma` Assets, `stage1_tau_sigma_baseline.json` & **Wave A `Gate 0A/0B`** (`6 SP`)
-- **Cross-Pillar Dependencies:** Completes Wave A certification across [`PRODUCT_BACKLOG_V9.md`](file:///Users/raffaine/dev/collective/PRODUCT_BACKLOG_V9.md) and [`SOVEREIGN_STACK_BACKLOG_V9.md`](file:///Users/raffaine/dev/collective/SOVEREIGN_STACK_BACKLOG_V9.md).
-- **Scope & Certification:**
-  - Author `context_sigma_homeostasis_v1.jsonld`, closed `shacl_sigma_homeostasis.jsonld` (fixing `sigma_burnout/01:132` `3800` -> `380 cB`), `bp_sigma_sanctuary_latch.jsonld`, and Khronos XML `wf_sigma_*.bpmn`.
-  - Author unified Stage 1 energy baseline fixture `stage1_tau_sigma_baseline.json` locked to canonical integer `43,200,000,000,000 uJ/day` (`43.2 MJ/day`).
-  - Add `Sigma` `core_catalog.json` entities: `arch.sigma_sanctuary_latch`, `item.reed_switch_latch_kit`, `item.rotary_root_washer_24v`.
-  - Supersede coercive `wf-rest-lock-sigma-v1` in `workflow_database.json` (lines `300-360`) and `governance_manager.js` (lines `20`, `51`, `56`) with optional advisory sanctuary-latch observation.
-  - Normalize `docs/scenarios/sigma_burnout/` (`EN` and `bra/`) to canonical `cB`, `uJ`, `J/K` (`627,600 J/K`), and manual-first phrasing.
-  - **Execute Wave A `Gate 0A/0B` + `Mode K` + `Gates 1–5`** via `tools/sdd_compiler/sdd_compiler.py` against Track 0 + Wave A headless `144 B OasisPhysicalObservationSnapshot` logs:
-    - `Zero`: `toil_reduction_bp >= 3,000` (`>= 30%`)
-    - `Tau`: `toil_reduction_bp >= 2,500` (`>= 25%`)
-    - `Sigma`: `toil_reduction_bp >= 3,500` (`>= 35%`), `quiet_sanctuary_cb <= 300 cB`
-- **Acceptance Criteria:**
-  - `sdd_compiler.py qualify --wave A` exits `0` on `Gate 0A`, `Gate 0B`, `Mode K`, and `Gates 1–5` across `Zero`, `Tau`, and `Sigma`.
+- **`L6A-W3-002` — `Sigma` Assets, `stage1_tau_sigma_baseline.json`, Fog Manifest & Wave A `Gates A/B/C + 1–5` (`6 SP`)**
+  * **Scope & Certification:** Author `context_sigma_homeostasis_v1.jsonld`, closed `shacl_sigma_homeostasis.jsonld` (fixing `3800 -> 380 cB`), `bp_sigma_sanctuary_latch.jsonld`, `fog_manifest_sigma.json`, Khronos XML `wf_sigma_*.bpmn`, & unified integer `stage1_tau_sigma_baseline.json` (`43,200,000,000,000 uJ/day`); add `Sigma` catalog items (`arch.sigma_sanctuary_latch`, `item.reed_switch_latch_kit`, `item.rotary_root_washer_24v`); replace coercive `wf-rest-lock-sigma-v1` in [`workflow_database.json`](file:///Users/raffaine/dev/collective/core/4_orchestrator/workflows/workflow_database.json) & [`governance_manager.js`](file:///Users/raffaine/dev/collective/core/5_governance/web/governance_manager.js); normalize [`docs/scenarios/sigma_burnout/`](file:///Users/raffaine/dev/collective/docs/scenarios/sigma_burnout/) (`EN` + `bra/`).
+  * **Wave A Certification:** Execute `sdd_compiler.py qualify --wave A` passing **Gate A**, **Gate B** (full `L1+SimL2 <-> L3..L7` end-to-end across `Zero`, `Tau`, `Sigma`, proving toil relief & `quiet_sanctuary_cb <= 300 cB`), **Gate C** (live ontology adaptation + standalone app isolation), & **Gates 1–5**.
 
 ---
 
-## §5. Wave B — `Gamma -> Alpha -> Beta` L6 Lenses & Assets (`49 SP`)
-
-> **Wave B Design Arc:** Extend the optional L6 constellation across biological kitchen/soil stewardship and mobile poultry pasture (`Gamma`), recursive micro-fab joinery & Stage 2 hydronic thermal capture with headless Blender asset generation (`Alpha`), and multi-mode neighborhood cargo/excursion/mesh transit across the `384x384 m` 3-Zone Corridor (`Beta`), culminating in Wave B **`Gate 0A/0B` + `Mode K` + `Gates 1–5`** certification.
+## §5. Wave B — `Gamma -> Alpha -> Beta` Domain L6 Apps, Fog/Catalog Assets & Qualification (`49 SP`)
 
 ### Epic `V9-L6-EPIC-B1` — Round 1: Scenario Gamma (`16 SP`)
 
-#### `L6A-B1-001` — Optional `/l6/gamma/*` Cultivation & Hearth Lens (`6 SP`)
-- **Cross-Pillar Dependencies:** [`OAS9-B1-001..003`](file:///Users/raffaine/dev/collective/PRODUCT_BACKLOG_V9.md), [`SS9-B1-001..003`](file:///Users/raffaine/dev/collective/SOVEREIGN_STACK_BACKLOG_V9.md).
-- **Scope:**
-  - Build optional `/l6/gamma/{cultivation,homestead,pantry,hearth,evolution,decommission}` routes upgrading legacy views in `companion_l6.js` (lines `2791`, `3118`) onto `<col-shacl-form>`, `<col-readback-card>`, and `<col-nutrition-label>`.
-  - Extend `OasisQudtSiLocalizer` with culinary & soil display formatting (`baker's %`, `cups`/`tbsp <-> mL`, `mpH <-> pH` and microbial/moisture readbacks) while keeping canonical SI integer telemetry underneath.
-  - **Privacy & Separation Lock:** Enforce **`0` persistence** of `HealthNutritionV2Delta` or `SoilBiologyRegisters` inside L6 browser storage, IndexedDB, or JSON-LD logs — L6 only renders transient optional projections over `col-gatewayd` readbacks and `144 B` physical observations.
-- **Acceptance Criteria:**
-  - Soil seeding, composting, stewing, and allergen labeling all work 100% manually in 3D with `/l6/gamma/*` closed; mounting `/l6/gamma/pantry` alone satisfies `Mode K` with zero health-register persistence.
+- **`L6A-B1-001` — Ontology-Adaptive *The Pantry* & *The Hearth & Homestead* Domain Apps (`6 SP`)**
+  * **Dependencies:** [`OAS9-B1-001..003`](file:///Users/raffaine/dev/collective/PRODUCT_BACKLOG_V9.md), [`SS9-B1-001..004`](file:///Users/raffaine/dev/collective/SOVEREIGN_STACK_BACKLOG_V9.md).
+  * **Scope:** Upgrade legacy pantry/kitchen/garden views in [`companion_l6.js`](file:///Users/raffaine/dev/collective/core/1_simulation/src/web/js/companion_l6.js) onto `<col-ontology-lens>` across two clean domain apps: ***The Pantry*** (Arrhenius TTL entropy, anonymous detour throttle, Ring `R1` surplus offers, `<col-nutrition-label>`) and ***The Hearth & Homestead*** (85/15 staple/*montage* schedule, Bigelow `F_0` / pH safety gates driven by SimL2 PT100->L3->L4, Permaculture `Zone 0–5` morning-walk L4 task digest). Extend [`oasis_qudt_si_localizer.js`](file:///Users/raffaine/dev/collective/core/1_simulation/src/web/components/oasis_qudt_si_localizer.js) with culinary/soil formatting (`baker's %`, `cups`/`tbsp`, `pH <-> mpH`). Enforce **`0` persistence** of `HealthNutritionV2Delta` or `SoilBiologyRegisters` in L6 browser storage/JSON-LD.
 
-#### `L6A-B1-002` — Screenless Porch Allergen Locker UI & QR Batch Traveler (`4 SP`)
-- **Cross-Pillar Dependencies:** [`OAS9-B1-002`](file:///Users/raffaine/dev/collective/PRODUCT_BACKLOG_V9.md), [`SS9-B1-003`](file:///Users/raffaine/dev/collective/SOVEREIGN_STACK_BACKLOG_V9.md).
-- **Scope:**
-  - Build screenless 1-bit Porch Allergen Locker UI (`eink-1bit.css` faceplate for `arch.allergen_safe_tiffin_locker`) showing physical bay bitmask compatibility (`allergen_exclusion_mask64` summary -> safe/unsafe bay indicator) with **`0` user IDs, `0` crypto tokens, and `0` PII**.
-  - Build printable **Waterproof QR Batch Traveler** sheet (`@media print` SVG + high-contrast batch ID, ingredient list, harvest timestamp, allergen exclusions).
-  - Package `Gamma` `VisualArtifactBundleV50` (`SVG`/`glTF`/`e-ink` icons & botanical sprites) keeping `L1b <= 256 MiB` and **`0` raw `STEP` files** inside the runtime bundle.
-- **Acceptance Criteria:**
-  - Porch locker UI operates offline as static 1-bit card without user sign-in; bundle size verification confirms `0 .step/.stp` binaries and `<= 256 MiB` native / `<= 64 MiB` proxy footprint.
+- **`L6A-B1-002` — Screenless Porch Allergen Locker UI & Waterproof QR Batch Traveler (`4 SP`)**
+  * **Scope:** Build `eink-1bit.css` screenless bay indicator for `arch.allergen_safe_tiffin_locker` (reflecting `L5/L3 -> SimL2` solenoid compatibility verdict with `0` user IDs/PII), `@media print` SVG **Waterproof QR Batch Traveler**, & `Gamma` `VisualArtifactBundleV50` (`SVG`/`glTF`/`e-ink` <= `256 MiB` native / `<= 64 MiB` proxy, `0` `.step`).
 
-#### `L6A-B1-003` — `Gamma` + Blueprint 5 Catalog, SHACL, BPMN & Doc Fixes (`6 SP`)
-- **Cross-Pillar Dependencies:** [`OAS9-B1-003`](file:///Users/raffaine/dev/collective/PRODUCT_BACKLOG_V9.md) (Blueprint 5 `MobileChickenTractor`), [`SOVEREIGN_STACK_BACKLOG_V9.md`](file:///Users/raffaine/dev/collective/SOVEREIGN_STACK_BACKLOG_V9.md).
-- **Scope & Remediation Targets:**
-  - Fix `fabaceae_cultivars.jsonld` (lines `20-21`: `SBR-5` integer units).
-  - Fix `pea_to_soup_needs.jsonld` (`5` MJ floats -> canonical integer `uJ`).
-  - Fix `bp_gamma_stage1.jsonld` (lines `76`, `168`) and `bp_franchise_keyline.jsonld` (lines `47`, `126`): repair `1,000x mJ -> uJ` unit scaling bug and change default `0x01` outward airgap mask to `0x02`/`0x08` explicit opt-in where inter-lot sharing applies.
-  - Add `SBR-L1B`-clean `Gamma` & Blueprint 5 (`5ceeb72`) entities to `core_catalog.json`:
-    - `arch.allergen_safe_tiffin_locker`, garden hearth/rotary washer fixtures
-    - **Blueprint 5 (`MobileChickenTractor`):** `arch.mobile_chicken_tractor_coop`, `item.mobile_chicken_tractor_flatpack`, `item.anti_dig_hardware_cloth_kit`, `aff.roll_and_tow_chicken_tractor`
-  - Author closed SHACL shapes (`shacl_gamma_*.jsonld`) and `4` Khronos XML BPMN workflows (`wf_gamma_seed_to_bed.bpmn`, `wf_gamma_harvest_wash.bpmn`, `wf_gamma_hearth_stew.bpmn`, `wf_gamma_chicken_tractor_rotation.bpmn`), marking `pea_garden_and_soup_lifecycles.bpmn.json` `SUPERSEDED`.
-  - Normalize `docs/scenarios/gamma_kitchen/` (`EN` and `bra/`): convert `mB` -> `cB` (`1 cB = 0.1 dBA`), floats -> integer `mL` / `ms` / `uJ`.
-- **Acceptance Criteria:**
-  - All `Gamma` + Blueprint 5 JSON-LD, SHACL, catalog deltas, and Khronos BPMN XML pass `sdd_compiler.py` Gates `1–5` and `lint_anti_bleed.sh`.
-
----
+- **`L6A-B1-003` — `Gamma` + Blueprint 5 Catalog, Closed SHACL, `4` Khronos BPMN, Fog Manifest & Docs (`6 SP`)**
+  * **Scope:** Fix [`fabaceae_cultivars.jsonld`](file:///Users/raffaine/dev/collective/core/6_intent/cultivars/fabaceae_cultivars.jsonld), [`pea_to_soup_needs.jsonld`](file:///Users/raffaine/dev/collective/core/6_intent/needs/pea_to_soup_needs.jsonld) (`MJ` floats -> `uJ`), [`bp_gamma_stage1_hearth_and_garden.jsonld`](file:///Users/raffaine/dev/collective/core/6_intent/blueprints/bp_gamma_stage1_hearth_and_garden.jsonld), and [`bp_franchise_keyline_pea_soup_hearth.jsonld`](file:///Users/raffaine/dev/collective/core/6_intent/blueprints/bp_franchise_keyline_pea_soup_hearth.jsonld) (`1,000x mJ -> uJ` scaling + airgap flags); add `Gamma` + Blueprint 5 (`5ceeb72`) catalog items (`arch.allergen_safe_tiffin_locker`, `arch.mobile_chicken_tractor_coop`, `item.mobile_chicken_tractor_flatpack`, `item.anti_dig_hardware_cloth_kit`, `aff.roll_and_tow_chicken_tractor`); author closed SHACL shapes, `fog_manifest_gamma.json`, `4` Khronos XML `wf_gamma_*.bpmn` (marking [`pea_garden_and_soup_lifecycles.bpmn.json`](file:///Users/raffaine/dev/collective/core/4_orchestrator/workflows/pea_garden_and_soup_lifecycles.bpmn.json) `SUPERSEDED`); normalize [`docs/scenarios/gamma_kitchen/`](file:///Users/raffaine/dev/collective/docs/scenarios/gamma_kitchen/) (`mB -> cB`, floats -> integers).
 
 ### Epic `V9-L6-EPIC-B2` — Round 2: Scenario Alpha (`16 SP`)
 
-#### `L6A-B2-001` — Optional `/l6/alpha/*` Micro-Fab Lens & Shop Floor Placards (`5 SP`)
-- **Cross-Pillar Dependencies:** [`OAS9-B2-001..003`](file:///Users/raffaine/dev/collective/PRODUCT_BACKLOG_V9.md), [`SS9-B2-001..003`](file:///Users/raffaine/dev/collective/SOVEREIGN_STACK_BACKLOG_V9.md).
-- **Scope:**
-  - Build optional `/l6/alpha/{genesis,workshop,crib,evolution,decommission}` routes upgrading `companion_l6.js` (line `2918`) onto shared `<col-*>` components.
-  - Extend `OasisQudtSiLocalizer` for workshop tolerances & safety units (`in`/fractions/`AWG`/`chapa <-> um`, `mg`, `ug_rms` dust/particulate & vibration display without changing canonical integers).
-  - Build `4.2" 0 mW` E-Ink workcell placards (`eink-1bit.css`), dual-key physical NFC interlock readout view (for gated shop power awareness), printable QR Paper Batch Traveler, and hands-free `Piper TTS` + foot-pedal step navigation.
-- **Acceptance Criteria:**
-  - Player can saw, plane, mortise, assemble, and install wood/metal components manually in 3D with `/l6/alpha/*` closed; workshop L6 placards operate independently in `Mode K`.
+- **`L6A-B2-001` — Ontology-Adaptive *The Workshop & Tool Crib* Domain App & `4.2"` E-Ink Placards (`5 SP`)**
+  * **Dependencies:** [`OAS9-B2-001..003`](file:///Users/raffaine/dev/collective/PRODUCT_BACKLOG_V9.md), [`SS9-B2-001..003`](file:///Users/raffaine/dev/collective/SOVEREIGN_STACK_BACKLOG_V9.md).
+  * **Scope:** Upgrade legacy workshop views in [`companion_l6.js`](file:///Users/raffaine/dev/collective/core/1_simulation/src/web/js/companion_l6.js) into an ontology-adaptive **Workshop & Tool Crib** app (`<col-ontology-lens>`): displays L4 decomposed step-by-step build tasks (`DEVELOPED_INTERMEDIATE` bypass when matching stock exists in L3), L5 `Kappa`/Tool-Custody approvals, solar batch scheduling, and `4.2" 0 mW` shop-floor E-Ink LOTO/NFC placards with printable QR Batch Travelers & `Piper TTS` / foot-pedal navigation. Extend `OasisQudtSiLocalizer` for tolerances/dust/vibration (`in`/`AWG`/`um`, `ug_m3`, `ug_rms`).
 
-#### `L6A-B2-002` — Recursive Composite Composer, Blender Studio `f373f0f` & Hydronic UI (`5 SP`)
-- **Cross-Pillar Dependencies:** [`OAS9-B2-002`](file:///Users/raffaine/dev/collective/PRODUCT_BACKLOG_V9.md) (heat capture & crib/tractor builds), `tools/blender_alpha_studio/`.
-- **Scope:**
-  - Build optional `<alpha-recursive-composite-composer>` (`glTF`/`SVG`/`E-Ink`, max DAG depth `<= 8`, zero heap bloat).
-  - Integrate headless `tools/blender_alpha_studio/` pipeline (`f373f0f`, context URI `urn:cid:bafkreialpha33contextv50`):
-    - Bind `ScenarioBetaContainerClassifier` (`transit_container_class` `0..4`: Bulk Pallet, Cargo Trike Crate, Insulated Tiffin Tote, Backpack/Manual Carry, Oversize Flatpack).
-    - Include `examples/*_fixture.json` verification fixtures (including Blueprint 5 chicken tractor flatpack/coop assembly).
-    - Enforce `stepAssetHostCamOnly: true` so raw `STEP` geometry stays strictly on host CAM workstations (`0 STEP` binaries in runtime `L1b <= 256 MiB`).
-  - Wire `<col-readback-card>` and `<alpha-substrate-drift-modal>` (advisory tolerance mismatch prompt — never blocking manual chisel/cut retries).
-  - Build Stage 2 Hydronic Capture UI panel (`eink-1bit.css`): displays `500–1,000 L` (`2,092,000..4,184,000 J/K`) insulated buffer telemetry, `Gamma` hearth flue recovery (`+4,500 mK`), greenhouse heated root-bench loop, and `TMV <= 48.0 °C` safety ceiling (no biometrics or stress gauges).
-- **Acceptance Criteria:**
-  - `tools/blender_alpha_studio/` fixture regression check passes with `stepAssetHostCamOnly: true` and `0 .step/.stp` entries inside runtime bundle manifests.
+- **`L6A-B2-002` — Recursive Composite Composer, Blender Studio `f373f0f` & Stage 2 Hydronics Panel (`5 SP`)**
+  * **Dependencies:** [`OAS9-B2-002`](file:///Users/raffaine/dev/collective/PRODUCT_BACKLOG_V9.md), [`tools/blender_alpha_studio/`](file:///Users/raffaine/dev/collective/tools/blender_alpha_studio/README.md).
+  * **Scope:** Wire `<alpha-recursive-composite-composer>` (`glTF`/`SVG`/`e-ink`, depth `<= 8`), integrate headless [`tools/blender_alpha_studio/`](file:///Users/raffaine/dev/collective/tools/blender_alpha_studio/README.md) (`ScenarioBetaContainerClassifier 0..4`, `examples/*_fixture.json`, Blueprint 5 tractor kit, `stepAssetHostCamOnly: true`, `0 STEP` in runtime bundle), `<col-readback-card>` pre-sign `C_prod` read-backs, advisory Substrate Drift modal, & `eink-1bit.css` Stage 2 Hydronic Capture placard (`500–1,000 L`, `+4,500 mK` flue, `TMV <= 48.0 °C`).
 
-#### `L6A-B2-003` — `Alpha` Catalog, Closed SHACL, `9` Khronos BPMN & Doc Fixes (`6 SP`)
-- **Cross-Pillar Dependencies:** [`OAS9-B2-001..003`](file:///Users/raffaine/dev/collective/PRODUCT_BACKLOG_V9.md), [`SS9-B2-001..003`](file:///Users/raffaine/dev/collective/SOVEREIGN_STACK_BACKLOG_V9.md).
-- **Scope & Remediation Targets:**
-  - Fix `bp_alpha_stage1_solar_array.jsonld` (lines `119`, `121`: `2.8` MJ float -> `10080000000000 uJ`, default `0x01` -> `0x02`/`0x08`) and `bp_franchise_solar_joinery_microfab.jsonld`.
-  - Mark `collective_homestead_bounties.bpmn.json` `SUPERSEDED`.
-  - Add `SBR-L1B`-clean `Alpha` + Blueprint 5 fabrication shapes to `core_catalog.json` (solar hydronic collector frame, insulated `500–1,000 L` buffer tank, CNC/joinery bench jig, flatpack chicken tractor kit).
-  - Author closed `shacl_alpha_*.jsonld` shapes, flagship `bp_alpha_*.jsonld` blueprints, `8` Khronos XML `wf_alpha_*.bpmn` workflows, PLUS `wf_alpha_mobile_tractor.bpmn`.
-  - Normalize `docs/scenarios/alpha_fabrication/` (`EN` and `bra/`): acoustic integers `850` / `500` / `380` / `250` / `220` / `120` / `712` -> canonical `cB`, energy -> integer `uJ`, dust -> `ug_m3`, socket path -> `/run/collective/ipc/l6_l7.sock`, daemon count -> `9` daemons, and XML BPMN citations.
-- **Acceptance Criteria:**
-  - All `Alpha` ontologies, SHACL shapes, flagship blueprints, and `9` Khronos XML BPMN workflows (`8` core + `wf_alpha_mobile_tractor.bpmn`) pass `sdd_compiler.py` Gates `1–5` with `0` anti-bleed hits.
-
----
+- **`L6A-B2-003` — `Alpha` Catalog, Closed SHACL, `9` Khronos BPMN, Fog Manifest & Docs (`6 SP`)**
+  * **Scope:** Fix [`bp_alpha_stage1_solar_array.jsonld`](file:///Users/raffaine/dev/collective/core/6_intent/blueprints/bp_alpha_stage1_solar_array.jsonld) & [`bp_franchise_solar_joinery_microfab.jsonld`](file:///Users/raffaine/dev/collective/core/6_intent/blueprints/bp_franchise_solar_joinery_microfab.jsonld); mark [`collective_homestead_bounties.bpmn.json`](file:///Users/raffaine/dev/collective/core/4_orchestrator/workflows/collective_homestead_bounties.bpmn.json) `SUPERSEDED`; add `Alpha` + Blueprint 5 catalog entries; author closed `shacl_alpha_*.jsonld`, `bp_alpha_*.jsonld`, `fog_manifest_alpha.json`, & `9` Khronos XML `wf_alpha_*.bpmn` (incl. `wf_alpha_mobile_tractor.bpmn`); normalize [`docs/scenarios/alpha_fabrication/`](file:///Users/raffaine/dev/collective/docs/scenarios/alpha_fabrication/) (`EN` + `bra/`) to canonical `cB`, `uJ`, `ug_m3`, `/run/collective/ipc/l6_l7.sock`, `9` daemons.
 
 ### Epic `V9-L6-EPIC-B3` — Round 3: Scenario Beta (`17 SP`)
 
-#### `L6A-B3-001` — Optional `/l6/beta/*` Transit, Intertie, Excursion & Mesh Lens (`5 SP`)
-- **Cross-Pillar Dependencies:** [`OAS9-B3-001..003`](file:///Users/raffaine/dev/collective/PRODUCT_BACKLOG_V9.md), [`SS9-B3-001..004`](file:///Users/raffaine/dev/collective/SOVEREIGN_STACK_BACKLOG_V9.md).
-- **Scope:**
-  - Build optional `/l6/beta/{mobility,courier,intertie,notransit,excursion,mesh-isp,evolution,decommission}` routes as independent Custom Elements (`Mode K` tested).
-  - Extend `OasisQudtSiLocalizer` for regional logistics & neighborhood mesh display formatting (`lbs`/`gal`/`mi`/`km`/`Gbps`/`Mbps` plus acoustic `820`/`550`/`450`/`380 cB` readbacks) atop canonical integer SI telemetry (`mg`, `mL`, `mm`, `cB`, `uJ`).
-- **Acceptance Criteria:**
-  - Walking the `384x384 m` 3-Zone Corridor (West Cul-de-Sac `[-128..3]` -> Lot 402 `[4..31]` -> East Creek & Trail `[32..255]`), wheeling totes, riding cargo e-trikes, and tending the creek mesh relay work 100% manually with `/l6/beta/*` unmounted.
+- **`L6A-B3-001` — Ontology-Adaptive *Corridor Mobility, Excursion & Enveloping Hypervisor* Domain Apps (`5 SP`)**
+  * **Dependencies:** [`OAS9-B3-001..003`](file:///Users/raffaine/dev/collective/PRODUCT_BACKLOG_V9.md), [`SS9-B3-001..003`](file:///Users/raffaine/dev/collective/SOVEREIGN_STACK_BACKLOG_V9.md).
+  * **Scope:** Deliver domain apps over `<col-ontology-lens>` for **Corridor Mobility & Artery Deck** (CVRP milk-run task coordination, `No-Transit` map polygon editor for L5 governance, accessible transit & Creek Excursion planner linking transport + Alpha gear + Gamma provisions, neighbourhood WISP/CAKE health readback) & **Enveloping Hypervisor** (House -> Street -> Watershed nested resource envelopes & Two-Speed leases). Extend `OasisQudtSiLocalizer` (`lbs`/`gal`/`mi`/`km`/`Gbps`/`Mbps` + acoustic `cB`).
 
-#### `L6A-B3-002` — Screenless Stop Totem, Gloved Courier Deck & Tote Reader (`5 SP`)
-- **Cross-Pillar Dependencies:** [`OAS9-B3-001..002`](file:///Users/raffaine/dev/collective/PRODUCT_BACKLOG_V9.md).
-- **Scope:**
-  - Build screenless **Braille + E-Ink Stop Totem** UI (`eink-1bit.css` + `Piper TTS` audio cue + large tactile shuttle request button) for Zone-East Creek/Trail & Zone-West Cul-de-Sac stops.
-  - Build `>= 64x64 px` touch-target **Gloved Handlebar Courier Deck** (route waypoint, battery `uJ` range, cargo weight `mg`, `0` distractive animation while moving).
-  - Build Red-Lever `0 mW` E-Ink **Intertie Cutoff Gauge** and **Porch Cold-Chain Tote Reader** (`arch.porch_tote_handoff_locker` thermal/dwell timer & seal check, `0` rider tracking).
-- **Acceptance Criteria:**
-  - Minimum hit target audit verifies `>= 64x64 px` on all handlebar controls, `WCAG 2.2 AAA` contrast on e-ink panels, and `0` PII in cold-chain tote readbacks.
+- **`L6A-B3-002` — Screenless Stop Totem, Gloved Handlebar Courier Deck & Cold-Chain Tote Reader (`5 SP`)**
+  * **Scope:** Build `eink-1bit.css` **Braille + E-Ink Stop Totem** (`Piper TTS` + `>= 64 px` accessible shuttle request), `>= 64x64 px` **Gloved Handlebar Courier Deck** (route L4 waypoints, battery `uJ`, cargo mass `mg`, DTN bundle sync), `0 mW` Red-Lever intertie panel, & **Porch Cold-Chain Tote Reader** (`arch.porch_tote_handoff_locker`, `WCAG 2.2 AAA`, `0` rider tracking).
 
-#### `L6A-B3-003` — `Beta` Assets, `SBR-L1B`-Clean Catalog IDs, Docs & **Wave B `Gate 0A/0B`** (`7 SP`)
-- **Cross-Pillar Dependencies:** Closes Wave B certification across [`PRODUCT_BACKLOG_V9.md`](file:///Users/raffaine/dev/collective/PRODUCT_BACKLOG_V9.md) and [`SOVEREIGN_STACK_BACKLOG_V9.md`](file:///Users/raffaine/dev/collective/SOVEREIGN_STACK_BACKLOG_V9.md).
-- **Scope & Remediation Targets:**
-  - Fix `bp_beta_stage1_cargo_trike_depot.jsonld` (lines `4`, `32`, `42`, `52`, `62`, `118-124`, `127`): repair `1,000x` mass bug (`24,000,000,000` -> `24,000,000 mg`), add QUDT integer units, and update airgap mask `0x01` -> `0x02`/`0x08` where depot/neighbor coordination applies.
-  - Fix `core_catalog.json` (lines `409-424`) raw float values on `cargo_etrike` and `forklift` -> canonical integer `bp` (basis points) / `mg` / `uJ`.
-  - Mark `workflow_database.json` (lines `120-157`) legacy `Beta` workflow entries `SUPERSEDED`.
-  - Add **`SBR-L1B`-clean `Beta` `core_catalog.json` IDs** (strictly preserving existing IDs `cargo_etrike`, `forklift`, `tiffin_carrier`, `wheelbarrow`, `hand_dolly`):
-    - `arch.porch_tote_handoff_locker`
-    - `aff.handoff_insulated_tote`
-    - `arch.neighborhood_mesh_gateway_rack`
-    - `aff.stage_trail_excursion`
-  - Author closed `shacl_beta_*.jsonld` shapes and `5` Khronos XML `wf_beta_*.bpmn` workflows.
-  - Normalize `docs/scenarios/beta_transit/` (`EN` and `bra/`): acoustic integers `550` / `510` / `520` / `820` / `450 cB` (explicitly fixing `01:243`, `246`), socket path `/run/collective/ipc/l6_l7.sock`, daemon count `9` daemons, and XML BPMN citations.
-  - **Execute Wave B `Gate 0A/0B` + `Mode K` + `Gates 1–5`** via `tools/sdd_compiler/sdd_compiler.py` against full Track 0 + Wave A + Wave B headless `144 B OasisPhysicalObservationSnapshot` runs:
-    - `Gamma`: `toil_reduction_bp >= 3,000` (`>= 30%`)
-    - `Alpha`: `toil_reduction_bp >= 3,000` (`>= 30%`)
-    - `Beta`: `toil_reduction_bp >= 3,500` (`>= 35%`)
-    - `Mode K`: Every individual lens route (`/l6/oasis/beacon`, `/l6/zero/*`, `/l6/tau/*`, `/l6/sigma/*`, `/l6/gamma/*`, `/l6/alpha/*`, `/l6/beta/*`) passes single-lens isolation independently (`0` required neighbor lenses).
-- **Acceptance Criteria:**
-  - `sdd_compiler.py qualify --wave B --mode-k` exits `0` across all `6` scenarios (`Zero`, `Tau`, `Sigma`, `Gamma`, `Alpha`, `Beta`), with `0` `SBR-L1B` boundary violations and `<= 256 MiB` native / `<= 64 MiB` proxy bundle compliance.
+- **`L6A-B3-003` — `Beta` Assets, `SBR-L1B`-Clean IDs, Fog Manifest, Docs & Full Wave B `Gates A/B/C + 1–5` (`7 SP`)**
+  * **Scope:** Fix [`bp_beta_stage1_cargo_trike_depot.jsonld`](file:///Users/raffaine/dev/collective/core/6_intent/blueprints/bp_beta_stage1_cargo_trike_depot.jsonld) (`24,000,000,000 -> 24,000,000 mg`, QUDT integers, `0x02`/`0x08` where inter-parcel relay applies) & [`core_catalog.json`](file:///Users/raffaine/dev/collective/core/1_simulation/data/content/core_catalog.json) floats on `cargo_etrike`/`forklift`; supersede legacy `Beta` workflows in [`workflow_database.json`](file:///Users/raffaine/dev/collective/core/4_orchestrator/workflows/workflow_database.json); add `Beta` catalog IDs (`arch.porch_tote_handoff_locker`, `aff.handoff_insulated_tote`, `arch.neighborhood_mesh_gateway_rack`, `aff.stage_trail_excursion`); author closed `shacl_beta_*.jsonld`, `fog_manifest_beta.json`, & `5` Khronos XML `wf_beta_*.bpmn`; normalize [`docs/scenarios/beta_transit/`](file:///Users/raffaine/dev/collective/docs/scenarios/beta_transit/) (`EN` + `bra/`).
+  * **Wave B Certification:** Execute `sdd_compiler.py qualify --wave B` across all 6 scenarios (`Zero`, `Tau`, `Sigma`, `Gamma`, `Alpha`, `Beta`) passing **Gates A, B, C & 1–5** with `0` `SBR-L1B` violations.
 
 ---
 
-## §6. Complete SDD `Gate 0A/0B` + `Mode K` + `Gates 1–5` Qualification Matrix
+## §6. Complete SDD `Gates A / B / C` + `1–5` Qualification Matrix
 
-| Scenario | Manual-First Loop (`Gate 0A`: `0` Apps, `0` Daemons) | Assisted Toil Relief Target (`Gate 0B` Minimum) | `Mode K` Standalone Route Check | Canonical World/Audio/SBR Locks |
+| Scenario | **Gate A:** Direct 3D Agency & Apprentice Play (`0` Locks) | **Gate B:** Full `SimL2 <-> L3..L7` Coherence | **Gate C:** Ontological Adaptability & Standalone Domain App | Canonical Unit, Audio & `SBR-L1B` Locks |
 | :--- | :--- | :--- | :--- | :--- |
-| **Zero** | Walk workstation, inspect local node, copy/flash Live-ISO media, pair via CLI (`physical_media_carried_kb > 0`) | `toil_reduction_bp >= 3,000` (`>= 30%`) | `/l6/oasis/beacon` & `/l6/zero/*` alone | `9` daemons, `SBR-5` `10` core ontologies, `380`/`420 cB` |
-| **Tau** | Walk Lot 402 props (`30u`, `121u–126u`), test breakers/freezer manually, equip wheelchair/Braille/earmuffs | `toil_reduction_bp >= 2,500` (`>= 25%`) | `/l6/tau/*` + `<tau-third-eye>` alone | `16 B` `R0AssistiveGearComponent`, volatile bar, `0` stress `%` |
-| **Sigma** | Engage `arch.sigma_sanctuary_latch`, run manual root-washing/rest, inspect hearth tank safety placard | `toil_reduction_bp >= 3,500` (`>= 35%`), `quiet_sanctuary_cb <= 300 cB` | `/l6/sigma/*` + `<sigma-workbee-board>` alone | `43.2e12 uJ/d`, `627,600 J/K`, `TMV <= 48.0 °C`, `0` biometrics |
-| **Gamma** | Turn beds, test `SoilBiologyRegisters`, roll `MobileChickenTractor`, stew peas, label & stock `allergen_safe_tiffin_locker` | `toil_reduction_bp >= 3,000` (`>= 30%`) | `/l6/gamma/*` alone (`0` reg persistence) | `0` `bbs_`/`zk_` IDs, `4` Khronos XML BPMN, `0 STEP` in `L1b` |
-| **Alpha** | Cut/plane/join workshop frames, rig Stage 2 `500–1,000 L` hydronic loop & flue recovery, assemble flatpacks | `toil_reduction_bp >= 3,000` (`>= 30%`) | `/l6/alpha/*` + composer alone | `2,092,000..4,184,000 J/K`, `+4,500 mK` flue, `9` Khronos BPMN, `f373f0f` |
-| **Beta** | Haul totes/crates/trikes across `384x384 m` 3-Zone Corridor (`West [-128..3]` / `Lot 402 [4..31]` / `East [32..255]`), inspect creek mesh | `toil_reduction_bp >= 3,500` (`>= 35%`) | `/l6/beta/*` alone (totem/deck/tote) | `24,000,000 mg`, `5` Khronos BPMN, `mesh_antenna_acoustic_cb`, `SBR-L1B` clean |
+| **Zero** | Apprentice builds/throtles racks, copies offline media (`physical_media_carried_kb`), seeds clover over degraded beds | `SimL2` thermal/vault telemetry -> `L3 RS(k,n)` & PoTW -> `L4` nocturnal Compute-Follows-Heat -> `L5 V_i(t)` -> `L7` DES lockout Fog priors | *Forge & Storage/Compute Studio* adapts dynamically to custom ontology predicates; runs standalone or grouped | `9` daemons, `SBR-5` `10` core ontologies, `380`/`420 cB`, `uJ`, `fog_manifest_zero` |
+| **Tau** | Steward welcomes street arrivals (`R0_GUEST`), equips permanent assistive gear, calms companion, resets overloaded breakers | `SimL2` `0x04->0x08->0x02` & CT-clamp shed -> `L3` -> `L4` < 100 ms shed + task clarity -> `L5` FROST/Shamir & `R0` fiat boundary -> `L7` UUNAA/DES | *Onboarding & Accessibility Slate* + volatile `<tau-third-eye>` (`0` `%` bars) adapt dynamically to dialect schemas | `16 B` `R0AssistiveGearComponent`, volatile bar, `fog_manifest_tau` |
+| **Sigma** | Steward slides passable latch (`<= 300 cB`), bonds in `0`-token Work-Bees, unlocks workbench rotary washer after `D-5` drops | `SimL2` reed switch -> `L3` -> `L4` Autonomic Hold & `DRUDGERY_QUEST|` -> `L5` `<= 15 h/wk` Pacing & `<= 4,000 bp` cap -> `L7` PFML/DES | *Rest & Work-Bee Companion* + Hydronic Placard silence non-critical alerts when latched & run standalone | `43.2e12 uJ/d`, `627,600 J/K`, `TMV <= 48.0 °C`, `0` biometrics, `fog_manifest_sigma` |
+| **Gamma** | Steward tends cultivars `0..7`, shelves frost planters, tows Blueprint 5 tractor, cooks/learns `D-3`, checks porcelain/porch tags | `SimL2` PT100/pH/NFC solenoid -> `L3` (`0` health rows) -> `L4` Bigelow gate & morning-walk L4 tasks -> `L5` ZK allergen proof -> `L7` PNAE/DES | *The Pantry* + *The Hearth & Homestead* dynamically localize & render new cultivars/recipes (`0` nutrition persistence) | `0` `bbs_`/`zk_` IDs, `4` Khronos XML BPMN, `0 STEP`, `fog_manifest_gamma` |
+| **Alpha** | Steward sorts drybox stock & offcuts, stops tool chatter via E-Stop, builds `kigumi` bed/kits, uses privacy shutter | `SimL2` crib RFID/RH & `< 5/10 ms` LOTO -> `L3` stock ledger -> `L4 <= 8` recursive DAG build tasks -> `L5` `Kappa` + Ethical Veto -> `L7` R2R/DES | *The Workshop & Tool Crib* + Composer dynamically surface forked BOM properties (`stepAssetHostCamOnly: true`) | `2,092,000..4,184,000 J/K`, `+4,500 mK`, `9` Khronos BPMN, `f373f0f`, `fog_manifest_alpha` |
+| **Beta** | Steward hauls corridor totes/trikes past `D-1` vans, pulls Red-Lever, watches weir flow & drives free-roam creek excursion | `SimL2` Red-Lever/weir/mesh/Faraday -> `L3` HTLC/DTN -> `L4` CVRP & 2PC Excursion -> `L5` `No-Transit` & dignity priority -> `L7` `BETA_L7_DIODE|` | *Corridor Mobility & Artery Deck* + Totem/Handlebar UI (`>= 64 px`) & *Enveloping Hypervisor* isolate cleanly | `24,000,000 mg`, `5` Khronos BPMN, `mesh_antenna_acoustic_cb`, `fog_manifest_beta` |
