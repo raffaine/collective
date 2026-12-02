@@ -3,7 +3,7 @@ schema_version = "1.0.0"
 id = "collective_alpha_studio"
 version = "0.1.0"
 name = "Collective Alpha Studio"
-tagline = "Offline Sovereign Stack blueprint studio, BPMN 2.0 workflow editor & SHACL validator (SCN-ALPHA-FAB)"
+tagline = "Offline Sovereign Stack blueprint, BPMN 2.0 & SHACL studio"
 maintainer = "Collective Alpha Fabrication Stewards"
 type = "add-on"
 
@@ -21,4 +21,4 @@ copyright = [
 ]
 
 [permissions]
-files = "Import and export Sovereign Blueprint Bundles, glTF, SVG cut-sheets, and E-Ink cards locally"
+files = "Import and export Sovereign Blueprint Bundles locally"
