@@ -132,11 +132,34 @@
 
       const hasEngineCanvas = Boolean(document.getElementById('canvas'));
       let preserveDaemonState = false;
+      let connectStackOptIn = !hasEngineCanvas;
       try {
         const params = new URLSearchParams(window.location.search || '');
         preserveDaemonState = params.get('preserve_daemon_state') === '1';
+        if (params.get('connect_stack') === '1') {
+          connectStackOptIn = true;
+        }
       } catch (_) {}
 
+      const badge = document.getElementById('daemon-status-badge');
+      if (badge && hasEngineCanvas && !badge.dataset.connectBound) {
+        badge.dataset.connectBound = '1';
+        badge.style.cursor = 'pointer';
+        badge.title = 'Click to connect optional Native Sovereign Stack (:8090)';
+        badge.addEventListener('click', () => {
+          if (!this.isOnline) {
+            this.connectStack(preserveDaemonState);
+          }
+        });
+      }
+
+      if (connectStackOptIn) {
+        this.connectStack(preserveDaemonState);
+      }
+    },
+
+    connectStack(preserveDaemonState) {
+      const hasEngineCanvas = Boolean(document.getElementById('canvas'));
       const startPollingLoop = () => {
         if (this._initWorkerTransport()) {
           return;
@@ -387,7 +410,7 @@
         : `🟢 4-Node Homestead Cluster (${portLabel})`;
       const text = this.isOnline
         ? onlineText
-        : '🟠 Native Daemons Offline — Run ./scripts/run_native_daemons.sh start';
+        : '🧭 Manual Mode — Stack/L6 Tools Optional';
 
       const targets = new Set();
       const byId = document.getElementById('daemon-status-badge');

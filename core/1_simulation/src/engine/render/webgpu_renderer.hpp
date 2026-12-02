@@ -36,39 +36,91 @@
 #pragma clang diagnostic pop
 #endif
 
+#include "../../core/chunk_manager.hpp"
 #include "../world/map_provider.hpp"
 
 namespace oasis::engine::render {
 
-inline constexpr int32_t  kChunkOriginX   = -16;
-inline constexpr int32_t  kChunkOriginY   = -2;
-inline constexpr int32_t  kChunkOriginZ   = -8;
-inline constexpr uint32_t kChunkSizeX     = 64u;
-inline constexpr uint32_t kChunkSizeY     = 16u;
-inline constexpr uint32_t kChunkSizeZ     = 32u;
-inline constexpr size_t   kChunkCellCount =
-    static_cast<size_t>(kChunkSizeX) *
-    static_cast<size_t>(kChunkSizeY) *
-    static_cast<size_t>(kChunkSizeZ); // 32,768 cells
+// Legacy Lot 402 WorldGrid bounding constants (preserved for compatibility across #2..#47)
+inline constexpr int32_t  kChunkOriginX = -16;
+inline constexpr int32_t  kChunkOriginY = oasis::kChunkOriginY;
+inline constexpr int32_t  kChunkOriginZ = -8;
+inline constexpr uint32_t kChunkSizeX   = 64u;
+inline constexpr uint32_t kChunkSizeY   = 16u;
+inline constexpr uint32_t kChunkSizeZ   = 32u;
 
-// Matches @group(0) @binding(2) var<storage, read> world_chunk : WorldChunkBuffer in raymarch.wgsl
-struct alignas(16) WorldChunkGpuBuffer {
+// Matches @group(0) @binding(2) var<storage, read> chunk_meta : ChunkWindowMeta in raymarch.wgsl (2,112 B)
+struct alignas(16) ChunkWindowMeta {
     uint32_t is_loaded{1u};
-    int32_t  origin_x{kChunkOriginX};
-    int32_t  origin_y{kChunkOriginY};
-    int32_t  origin_z{kChunkOriginZ};
-    uint32_t size_x{kChunkSizeX};
-    uint32_t size_y{kChunkSizeY};
-    uint32_t size_z{kChunkSizeZ};
-    uint32_t flags{1u}; // bit 0: enable distant neighbor horizon silhouettes outside loaded chunk
-    uint32_t cells[kChunkCellCount]{};
+    int32_t  origin_y{oasis::kChunkOriginY}; // -2 (y in [-2..29])
+    int32_t  window_min_cx{-8};
+    int32_t  window_min_cz{-8};
+    uint32_t dim_cx{16u};
+    uint32_t dim_cy{2u};
+    uint32_t dim_cz{16u};
+    uint32_t active_chunk_count{0u};
+    uint32_t flags{1u};                  // bit 0: enable receding Fog of Legacy outside cleared radius
+    uint32_t fog_receded_radius_m{48u};
+    uint32_t horizon_flare_bp{0u};
+    uint32_t epoch_wave_phase_bp{0u};
+    int32_t  founder_cx{0};
+    int32_t  founder_cz{0};
+    uint32_t generation{0u};
+    uint32_t reserved_u32{0u};
+    uint32_t page_table[512]{};          // ((cy * 16 + gz) * 16 + gx) -> slab_slot_idx or 0xFFFFFFFFu
 };
-static_assert(sizeof(WorldChunkGpuBuffer) == 131104u, "WorldChunkGpuBuffer must be 131,104 bytes.");
-
-// Matches @group(0) @binding(1) var<storage, read> dynamic_voxels : DynamicVoxelStore in raymarch.wgsl
-using DynamicVoxelStoreGpu = oasis::graphics::GpuDynamicVoxelBuffer;
-static_assert(sizeof(DynamicVoxelStoreGpu) == 16416u, "DynamicVoxelStoreGpu must be 16,416 bytes.");
+static_assert(sizeof(ChunkWindowMeta) == 2112u, "ChunkWindowMeta must be 2,112 bytes.");
+static_assert(alignof(ChunkWindowMeta) == 16u, "ChunkWindowMeta must be 16-byte aligned.");
 static_assert(sizeof(oasis::graphics::CameraUniforms) == 288u, "CameraUniforms must be 288 bytes.");
+
+enum class RenderEntityKind : uint32_t {
+    HUMAN_RESIDENT               = 0u,
+    COMPANION_DOG                = 1u,
+    COMPANION_CAT                = 2u,
+    PASTURE_HEN                  = 3u,
+    CARGO_ETRIKE_WITH_TRAILER    = 4u,
+    KNEELING_SHUTTLE_OR_FERRY    = 5u,
+    ELECTRIC_TRAIL_WAGON         = 6u,
+    LEGACY_DELIVERY_TRUCK        = 7u,
+    WHEELED_HERB_PLANTER         = 8u,
+    LIVING_CROP_BED              = 9u,
+    HYDRONIC_PIPE_SEGMENT        = 10u,
+    CREEK_WEIR_GATE              = 11u,
+    WORKBENCH_OR_FIXTURE_PROP    = 12u,
+    EXCURSION_CAMP_AND_MESH_PROP = 13u
+};
+
+struct alignas(16) RenderEntityGpu {
+    glm::vec4  pos_yaw{0.0f, 0.0f, 0.0f, 0.0f};      // xyz world center, w = yaw_rad
+    glm::vec4  vel_anim{0.0f, 0.0f, 0.0f, 0.0f};     // xz velocity, y = anim_phase, w = state/posture
+    glm::uvec4 kind_state{0u, 0u, 0u, 0u};           // x=RenderEntityKind(0..13), y=uid_lo, z=trust/flags, w=accent
+    glm::vec4  extra_vec{0.35f, 0.85f, 0.35f, 0.0f}; // xyz OBB half-extents (m), w = scalar metric
+};
+static_assert(sizeof(RenderEntityGpu) == 64u, "RenderEntityGpu must be 64 bytes.");
+static_assert(alignof(RenderEntityGpu) == 16u, "RenderEntityGpu must be 16-byte aligned.");
+
+inline constexpr size_t   kMaxRenderEntities      = 256u;
+inline constexpr uint32_t kEntityTileGridSide     = 16u;
+inline constexpr uint32_t kEntityTileWordsPerCell = 8u;   // 8 x uint32_t = 256 bits per tile
+inline constexpr int32_t  kEntityTileOriginX      = -128;
+inline constexpr int32_t  kEntityTileOriginZ      = -128;
+inline constexpr int32_t  kEntityTileSizeM        = 24;   // 16 * 24 = 384 m covering [-128..256)
+
+// Matches @group(0) @binding(4) var<storage, read> entity_store : RenderEntityStoreGpu in raymarch.wgsl (24,608 B)
+struct alignas(16) RenderEntityStoreGpu {
+    uint32_t        count{0u};
+    uint32_t        selected_idx{0u};
+    int32_t         tile_origin_x{kEntityTileOriginX};
+    int32_t         tile_origin_z{kEntityTileOriginZ};
+    uint32_t        tile_size_m{static_cast<uint32_t>(kEntityTileSizeM)};
+    uint32_t        generation{0u};
+    uint32_t        flags{0u};
+    uint32_t        reserved_u32{0u};
+    uint32_t        tile_bitmask[256u * kEntityTileWordsPerCell]{}; // 8,192 B (16 x 16 coarse XZ tiles)
+    RenderEntityGpu entities[kMaxRenderEntities]{};                 // 16,384 B
+};
+static_assert(sizeof(RenderEntityStoreGpu) == 24608u, "RenderEntityStoreGpu must be 24,608 bytes.");
+static_assert(alignof(RenderEntityStoreGpu) == 16u, "RenderEntityStoreGpu must be 16-byte aligned.");
 
 struct alignas(8) CadastralOverlaySegment {
     glm::vec3 start_world{0.0f, 0.0f, 0.0f};
@@ -175,78 +227,186 @@ public:
 #endif
     }
 
-    // Populates WorldChunkGpuBuffer directly from WorldGrid and marks it dirty for immediate GPU upload.
-    void SyncWorldChunkFromGrid(const WorldGrid& grid, uint32_t chunk_flags = 1u) noexcept {
-        world_chunk_.is_loaded = 1u;
-        world_chunk_.origin_x  = kChunkOriginX;
-        world_chunk_.origin_y  = kChunkOriginY;
-        world_chunk_.origin_z  = kChunkOriginZ;
-        world_chunk_.size_x    = kChunkSizeX;
-        world_chunk_.size_y    = kChunkSizeY;
-        world_chunk_.size_z    = kChunkSizeZ;
-        world_chunk_.flags     = chunk_flags;
+    void BindChunkWindow(oasis::ActiveSectorChunkWindow* window) noexcept {
+        bound_chunk_window_ = window;
+        RefreshChunkWindowMeta(1u);
+    }
 
-        for (uint32_t ly = 0u; ly < kChunkSizeY; ++ly) {
-            const int32_t wy = kChunkOriginY + static_cast<int32_t>(ly);
-            for (uint32_t lz = 0u; lz < kChunkSizeZ; ++lz) {
-                const int32_t wz = kChunkOriginZ + static_cast<int32_t>(lz);
-                const size_t row_base =
-                    (static_cast<size_t>(ly) * static_cast<size_t>(kChunkSizeZ) + static_cast<size_t>(lz)) *
-                    static_cast<size_t>(kChunkSizeX);
-                for (uint32_t lx = 0u; lx < kChunkSizeX; ++lx) {
-                    const int32_t wx = kChunkOriginX + static_cast<int32_t>(lx);
-                    world_chunk_.cells[row_base + static_cast<size_t>(lx)] =
-                        static_cast<uint32_t>(grid.GetVoxel(wx, wy, wz));
+    void SetCorridorSkyAndFogState(
+        uint32_t fog_receded_radius_m,
+        uint32_t horizon_flare_bp,
+        uint32_t epoch_wave_phase_bp
+    ) noexcept {
+        chunk_meta_.fog_receded_radius_m = std::max<uint32_t>(24u, fog_receded_radius_m);
+        chunk_meta_.horizon_flare_bp     = std::min<uint32_t>(10000u, horizon_flare_bp);
+        chunk_meta_.epoch_wave_phase_bp  = std::min<uint32_t>(10000u, epoch_wave_phase_bp);
+        chunk_meta_dirty_                = true;
+    }
+
+    void RefreshChunkWindowMeta(uint32_t chunk_flags = 1u) noexcept {
+        chunk_meta_.origin_y = oasis::kChunkOriginY;
+        chunk_meta_.dim_cx   = 16u;
+        chunk_meta_.dim_cy   = 2u;
+        chunk_meta_.dim_cz   = 16u;
+        chunk_meta_.flags    = chunk_flags;
+        std::fill_n(chunk_meta_.page_table, 512u, 0xFFFFFFFFu);
+
+        if (bound_chunk_window_ == nullptr || !bound_chunk_window_->Initialized()) {
+            chunk_meta_.is_loaded          = 0u;
+            chunk_meta_.active_chunk_count = 0u;
+            chunk_meta_dirty_              = true;
+            return;
+        }
+
+        chunk_meta_.is_loaded          = 1u;
+        chunk_meta_.founder_cx         = bound_chunk_window_->FounderChunkX();
+        chunk_meta_.founder_cz         = bound_chunk_window_->FounderChunkZ();
+        chunk_meta_.window_min_cx      = chunk_meta_.founder_cx - 8;
+        chunk_meta_.window_min_cz      = chunk_meta_.founder_cz - 8;
+        chunk_meta_.generation         = bound_chunk_window_->Generation();
+        chunk_meta_.active_chunk_count = static_cast<uint32_t>(bound_chunk_window_->ActiveCount());
+
+        for (size_t i = 0u; i < bound_chunk_window_->ActiveCount(); ++i) {
+            const auto& slot = bound_chunk_window_->SlotMeta(i);
+            if (slot.resident == 0u) {
+                continue;
+            }
+            const int32_t gx = slot.chunk_x - chunk_meta_.window_min_cx;
+            const int32_t gz = slot.chunk_z - chunk_meta_.window_min_cz;
+            if (gx >= 0 && gx < 16 && gz >= 0 && gz < 16) {
+                const size_t pt_idx = (static_cast<size_t>(gz) * 16u) + static_cast<size_t>(gx);
+                chunk_meta_.page_table[pt_idx] = slot.slab_slot_idx;
+            }
+        }
+        chunk_meta_dirty_ = true;
+    }
+
+    // Overlays WorldGrid onto the bound 16 MiB ActiveSectorChunkWindow slab & schedules bounded GPU atlas upload.
+    void SyncWorldChunkFromGrid(const WorldGrid& grid, uint32_t chunk_flags = 1u) noexcept {
+        if (bound_chunk_window_ != nullptr && bound_chunk_window_->Initialized()) {
+            for (int32_t wy = grid.MinY(); wy <= grid.MaxY(); ++wy) {
+                for (int32_t wz = grid.MinZ(); wz <= grid.MaxZ(); ++wz) {
+                    for (int32_t wx = grid.MinX(); wx <= grid.MaxX(); ++wx) {
+                        const uint16_t mat = grid.GetVoxel(wx, wy, wz);
+                        (void)bound_chunk_window_->SetWorldVoxel(
+                            wx,
+                            wy,
+                            wz,
+                            oasis::Voxel{static_cast<uint8_t>(mat & 0xFFu), 96u, 118u, 1u},
+                            false
+                        );
+                    }
                 }
             }
         }
+        RefreshChunkWindowMeta(chunk_flags);
         ++chunk_sync_generation_;
-        world_chunk_dirty_ = true;
+        FlushDirtyChunksToAtlas(
+            bound_chunk_window_ != nullptr && bound_chunk_window_->ConsumeBootCoreSyncPending()
+        );
+    }
+
+    uint32_t FlushDirtyChunksToAtlas(bool sync_boot_4x4 = false) noexcept {
+        const auto t_start = std::chrono::steady_clock::now();
+        if (bound_chunk_window_ == nullptr || !bound_chunk_window_->Initialized() ||
+            bound_chunk_window_->SlabVoxels() == nullptr) {
+            last_uploaded_chunks_ = 0u;
+            last_upload_us_       = 0u;
+            return 0u;
+        }
+
+        std::array<uint32_t, 16u> ranks{};
+        const uint32_t max_batch = sync_boot_4x4 ? 16u : oasis::kSteadyStateChunkBudget;
+        const uint32_t count = sync_boot_4x4
+            ? bound_chunk_window_->CollectBootCore4x4Slots(ranks.data(), max_batch, true)
+            : bound_chunk_window_->CollectDirtySlots(ranks.data(), max_batch, true);
 
 #ifdef __EMSCRIPTEN__
-        if (gpu_initialized_ && queue_ != nullptr && world_chunk_buffer_ != nullptr) {
-            queue_.WriteBuffer(world_chunk_buffer_, 0, &world_chunk_, sizeof(WorldChunkGpuBuffer));
-            world_chunk_dirty_ = false;
+        if (gpu_initialized_ && queue_ != nullptr) {
+            if (chunk_meta_buffer_ != nullptr && chunk_meta_dirty_) {
+                queue_.WriteBuffer(chunk_meta_buffer_, 0, &chunk_meta_, sizeof(ChunkWindowMeta));
+                chunk_meta_dirty_ = false;
+            }
+            if (chunk_atlas_buffer_ != nullptr && count > 0u) {
+                const auto* slab_base = bound_chunk_window_->SlabVoxels();
+                for (uint32_t i = 0u; i < count; ++i) {
+                    const uint32_t slab_idx = bound_chunk_window_->SlotMeta(ranks[i]).slab_slot_idx;
+                    const size_t   off      = bound_chunk_window_->ChunkOffsetBytes(slab_idx);
+                    queue_.WriteBuffer(
+                        chunk_atlas_buffer_,
+                        off,
+                        slab_base + (static_cast<size_t>(slab_idx) * oasis::kVoxelsPerChunk),
+                        oasis::kBytesPerChunk
+                    );
+                }
+            }
         }
 #endif
+        const auto t_end = std::chrono::steady_clock::now();
+        last_uploaded_chunks_ = count;
+        total_uploaded_chunks_ += count;
+        if (sync_boot_4x4) {
+            ++boot_core_sync_count_;
+        }
+        last_upload_us_ = static_cast<uint32_t>(
+            std::chrono::duration_cast<std::chrono::microseconds>(t_end - t_start).count()
+        );
+        return count;
     }
 
     void ClearDynamicVoxels() noexcept {
-        dynamic_voxels_.count = 0u;
-        dynamic_voxels_.min_x = 0;
-        dynamic_voxels_.min_y = 0;
-        dynamic_voxels_.min_z = 0;
-        dynamic_voxels_.max_x = 0;
-        dynamic_voxels_.max_y = 0;
-        dynamic_voxels_.max_z = 0;
+        ClearRenderEntities();
+    }
+    void PushDynamicVoxel(int32_t, int32_t, int32_t, uint32_t) noexcept {}
+
+    void ClearRenderEntities() noexcept {
+        entity_store_.count      = 0u;
+        entity_store_.generation = entity_store_.generation + 1u;
+        std::fill_n(entity_store_.tile_bitmask, 256u * kEntityTileWordsPerCell, 0u);
+        entity_store_dirty_ = true;
     }
 
-    void PushDynamicVoxel(int32_t x, int32_t y, int32_t z, uint32_t material_id) noexcept {
-        if (material_id == 0u || dynamic_voxels_.count >= oasis::graphics::MAX_GPU_DYNAMIC_VOXELS) {
+    void PushRenderEntity(const RenderEntityGpu& ent) noexcept {
+        if (entity_store_.count >= static_cast<uint32_t>(kMaxRenderEntities)) {
             return;
         }
-        const uint32_t idx = dynamic_voxels_.count;
-        dynamic_voxels_.voxels[idx].x           = x;
-        dynamic_voxels_.voxels[idx].y           = y;
-        dynamic_voxels_.voxels[idx].z           = z;
-        dynamic_voxels_.voxels[idx].material_id = material_id;
-        if (idx == 0u) {
-            dynamic_voxels_.min_x = x;
-            dynamic_voxels_.min_y = y;
-            dynamic_voxels_.min_z = z;
-            dynamic_voxels_.max_x = x;
-            dynamic_voxels_.max_y = y;
-            dynamic_voxels_.max_z = z;
-        } else {
-            dynamic_voxels_.min_x = std::min(dynamic_voxels_.min_x, x);
-            dynamic_voxels_.min_y = std::min(dynamic_voxels_.min_y, y);
-            dynamic_voxels_.min_z = std::min(dynamic_voxels_.min_z, z);
-            dynamic_voxels_.max_x = std::max(dynamic_voxels_.max_x, x);
-            dynamic_voxels_.max_y = std::max(dynamic_voxels_.max_y, y);
-            dynamic_voxels_.max_z = std::max(dynamic_voxels_.max_z, z);
+        const uint32_t idx        = entity_store_.count++;
+        entity_store_.entities[idx] = ent;
+
+        const float   radius_xz = std::max(ent.extra_vec.x, ent.extra_vec.z) + 0.75f;
+        const int32_t x0        = static_cast<int32_t>(std::floor(ent.pos_yaw.x - radius_xz));
+        const int32_t x1        = static_cast<int32_t>(std::floor(ent.pos_yaw.x + radius_xz));
+        const int32_t z0        = static_cast<int32_t>(std::floor(ent.pos_yaw.z - radius_xz));
+        const int32_t z1        = static_cast<int32_t>(std::floor(ent.pos_yaw.z + radius_xz));
+        auto to_tile_x = [](int32_t wx) noexcept -> int32_t {
+            return std::clamp<int32_t>((wx - kEntityTileOriginX) / kEntityTileSizeM, 0, 15);
+        };
+        auto to_tile_z = [](int32_t wz) noexcept -> int32_t {
+            return std::clamp<int32_t>((wz - kEntityTileOriginZ) / kEntityTileSizeM, 0, 15);
+        };
+        const int32_t tx0  = to_tile_x(x0);
+        const int32_t tx1  = to_tile_x(x1);
+        const int32_t tz0  = to_tile_z(z0);
+        const int32_t tz1  = to_tile_z(z1);
+        const uint32_t word = idx >> 5u;
+        const uint32_t bit  = 1u << (idx & 31u);
+        for (int32_t tz = tz0; tz <= tz1; ++tz) {
+            for (int32_t tx = tx0; tx <= tx1; ++tx) {
+                const size_t base =
+                    (static_cast<size_t>(tz) * kEntityTileGridSide + static_cast<size_t>(tx)) *
+                    kEntityTileWordsPerCell;
+                entity_store_.tile_bitmask[base + word] |= bit;
+            }
         }
-        dynamic_voxels_.count = idx + 1u;
+        entity_store_dirty_ = true;
     }
+
+    void SetSelectedRenderEntity(uint32_t idx) noexcept {
+        entity_store_.selected_idx = idx;
+        entity_store_dirty_        = true;
+    }
+
+    [[nodiscard]] const RenderEntityStoreGpu& RenderEntityStore() const noexcept { return entity_store_; }
 
     void SetAvatarState(
         const glm::vec3& world_pos,
@@ -309,14 +469,14 @@ public:
     void PanMouseOrWheel(float delta_x, float delta_y, bool is_wheel) noexcept {
         const float scale = is_wheel ? 0.035f : 0.030f;
         oasis::graphics::PanArcballPoi(arcball_, -delta_x * scale, delta_y * scale);
-        camera_offset_.x = std::clamp(camera_offset_.x - delta_x * scale, -45.0f, 45.0f);
-        camera_offset_.z = std::clamp(camera_offset_.z + delta_y * scale, -45.0f, 50.0f);
+        camera_offset_.x = std::clamp(camera_offset_.x - delta_x * scale, -192.0f, 256.0f);
+        camera_offset_.z = std::clamp(camera_offset_.z + delta_y * scale, -192.0f, 256.0f);
     }
 
     void PanByKey(float right_units, float fwd_units) noexcept {
         oasis::graphics::PanArcballPoi(arcball_, right_units, fwd_units);
-        camera_offset_.x = std::clamp(camera_offset_.x + right_units, -45.0f, 45.0f);
-        camera_offset_.z = std::clamp(camera_offset_.z + fwd_units, -45.0f, 50.0f);
+        camera_offset_.x = std::clamp(camera_offset_.x + right_units, -192.0f, 256.0f);
+        camera_offset_.z = std::clamp(camera_offset_.z + fwd_units, -192.0f, 256.0f);
     }
 
     void LockPoi(int32_t vx, int32_t vy, int32_t vz) noexcept {
@@ -358,7 +518,12 @@ public:
     [[nodiscard]] uint32_t Height() const noexcept { return height_; }
     [[nodiscard]] uint64_t FrameCount() const noexcept { return frame_count_; }
     [[nodiscard]] uint64_t ChunkSyncGeneration() const noexcept { return chunk_sync_generation_; }
-    [[nodiscard]] const WorldChunkGpuBuffer& WorldChunk() const noexcept { return world_chunk_; }
+    [[nodiscard]] const ChunkWindowMeta& WindowMeta() const noexcept { return chunk_meta_; }
+    [[nodiscard]] const oasis::ActiveSectorChunkWindow* BoundChunkWindow() const noexcept { return bound_chunk_window_; }
+    [[nodiscard]] uint32_t LastUploadedChunksCount() const noexcept { return last_uploaded_chunks_; }
+    [[nodiscard]] uint32_t TotalUploadedChunksCount() const noexcept { return total_uploaded_chunks_; }
+    [[nodiscard]] uint32_t LastUploadUs() const noexcept { return last_upload_us_; }
+    [[nodiscard]] uint32_t BootCoreSyncCount() const noexcept { return boot_core_sync_count_; }
     [[nodiscard]] const oasis::graphics::CameraUniforms& Uniforms() const noexcept { return camera_uniforms_; }
 
     // Zero-alloc Cadastral boundary vector segment builder (STORY-6.5) over live WorldGrid strata/parcel geometry.
@@ -467,7 +632,7 @@ public:
             target_persp = arcball_.poi_origin;
         }
         const glm::mat4 view_persp   = glm::lookAt(eye_persp, target_persp, glm::vec3(0.0f, 1.0f, 0.0f));
-        const glm::mat4 proj_persp   = glm::perspective(glm::radians(53.13f), aspect, 0.1f, 120.0f);
+        const glm::mat4 proj_persp   = glm::perspective(glm::radians(53.13f), aspect, 0.1f, 420.0f);
         const glm::mat4 inv_vp_persp = glm::inverse(proj_persp * view_persp);
 
         // Mode 1: Cadastral Axonometric / Isometric
@@ -475,7 +640,7 @@ public:
         const glm::mat4 proj_iso   = glm::ortho(
             -ortho_size * aspect, ortho_size * aspect,
             -ortho_size, ortho_size,
-            -60.0f, 60.0f
+            -220.0f, 220.0f
         );
         const glm::vec3 iso_center = arcball_.has_poi_lock
                                          ? glm::vec3(arcball_.poi_origin.x, 0.0f, arcball_.poi_origin.z)
@@ -501,13 +666,17 @@ public:
         );
     }
 
-    // Map-agnostic 3D Amanatides-Woo DDA raycast against WorldGrid (y >= 0, respecting z_cutaway_level).
+    // Map-agnostic 3D Amanatides-Woo DDA + multi-chunk RenderEntity OBB raycast (respects z_cutaway_level).
     [[nodiscard]] WorldRaycastHit RaycastWorldGrid(
         int32_t          mouse_x,
         int32_t          mouse_y,
         const WorldGrid& grid,
-        int32_t          max_steps = 220
+        int32_t          max_steps          = 320,
+        int32_t*         out_hit_entity_idx = nullptr
     ) const noexcept {
+        if (out_hit_entity_idx != nullptr) {
+            *out_hit_entity_idx = -1;
+        }
         WorldRaycastHit result{};
         if (width_ == 0u || height_ == 0u) {
             return result;
@@ -533,14 +702,65 @@ public:
         const glm::vec3 ro_ortho = p_near;
         const glm::vec3 rd_ortho = glm::normalize(p_far - p_near);
 
-        glm::vec3       ro = glm::mix(ro_persp, ro_ortho, t);
-        const glm::vec3 rd = glm::normalize(glm::mix(rd_persp, rd_ortho, t));
+        const glm::vec3 ro_orig = glm::mix(ro_persp, ro_ortho, t);
+        const glm::vec3 rd      = glm::normalize(glm::mix(rd_persp, rd_ortho, t));
+
+        // 1. Multi-chunk RenderEntity OBB ray picking in world space
+        float   best_ent_t   = 1e9f;
+        int32_t best_ent_idx = -1;
+        glm::vec3 best_ent_n{0.0f, 1.0f, 0.0f};
+        const int32_t  cutaway_y = static_cast<int32_t>(arcball_.z_cutaway_level);
+        const uint32_t ent_limit = std::min<uint32_t>(entity_store_.count, static_cast<uint32_t>(kMaxRenderEntities));
+        for (uint32_t ei = 0u; ei < ent_limit; ++ei) {
+            const auto& ent = entity_store_.entities[ei];
+            if (static_cast<int32_t>(std::floor(ent.pos_yaw.y)) >= cutaway_y && cutaway_y < 16) {
+                continue;
+            }
+            const float     cy  = std::cos(-ent.pos_yaw.w);
+            const float     sy  = std::sin(-ent.pos_yaw.w);
+            const glm::vec3 rel = ro_orig - glm::vec3(ent.pos_yaw.x, ent.pos_yaw.y, ent.pos_yaw.z);
+            const glm::vec3 lro(rel.x * cy - rel.z * sy, rel.y, rel.x * sy + rel.z * cy);
+            const glm::vec3 lrd(rd.x * cy - rd.z * sy, rd.y, rd.x * sy + rd.z * cy);
+            const glm::vec3 he(
+                std::max(0.15f, ent.extra_vec.x),
+                std::max(0.15f, ent.extra_vec.y),
+                std::max(0.15f, ent.extra_vec.z)
+            );
+            const glm::vec3 inv_d(
+                (std::abs(lrd.x) > 1e-6f) ? (1.0f / lrd.x) : 1e30f,
+                (std::abs(lrd.y) > 1e-6f) ? (1.0f / lrd.y) : 1e30f,
+                (std::abs(lrd.z) > 1e-6f) ? (1.0f / lrd.z) : 1e30f
+            );
+            const glm::vec3 t0 = (-he - lro) * inv_d;
+            const glm::vec3 t1 = (he - lro) * inv_d;
+            const glm::vec3 ts = glm::min(t0, t1);
+            const glm::vec3 tb = glm::max(t0, t1);
+            const float     t_enter = std::max(ts.x, std::max(ts.y, ts.z));
+            const float     t_exit  = std::min(tb.x, std::min(tb.y, tb.z));
+            if (t_enter <= t_exit && t_exit > 0.0f) {
+                const float th = std::max(0.001f, t_enter);
+                if (th < best_ent_t) {
+                    best_ent_t   = th;
+                    best_ent_idx = static_cast<int32_t>(ei);
+                    glm::vec3 ln{0.0f, 1.0f, 0.0f};
+                    if (ts.x >= ts.y && ts.x >= ts.z) ln = glm::vec3((lrd.x >= 0.0f) ? -1.0f : 1.0f, 0.0f, 0.0f);
+                    else if (ts.y >= ts.x && ts.y >= ts.z) ln = glm::vec3(0.0f, (lrd.y >= 0.0f) ? -1.0f : 1.0f, 0.0f);
+                    else ln = glm::vec3(0.0f, 0.0f, (lrd.z >= 0.0f) ? -1.0f : 1.0f);
+                    const float rcy = std::cos(ent.pos_yaw.w);
+                    const float rsy = std::sin(ent.pos_yaw.w);
+                    best_ent_n = glm::vec3(ln.x * rcy - ln.z * rsy, ln.y, ln.x * rsy + ln.z * rcy);
+                }
+            }
+        }
 
         // Advance ray into bounded volume y <= 15 if camera starts high above parcel
+        glm::vec3 ro      = ro_orig;
+        float     t_start = 0.0f;
         if (ro.y > 15.5f && rd.y < -1e-5f) {
             const float t_top = (15.5f - ro.y) / rd.y;
             if (t_top > 0.0f) {
                 ro += rd * t_top;
+                t_start = t_top;
             }
         }
 
@@ -566,46 +786,56 @@ public:
                            ? (static_cast<float>(map_z + 1) - ro.z) * delta_z
                            : (ro.z - static_cast<float>(map_z)) * delta_z;
 
-        int32_t last_nx = 0;
-        int32_t last_ny = 1;
-        int32_t last_nz = 0;
-
-        const int32_t cutaway_y = static_cast<int32_t>(arcball_.z_cutaway_level);
+        int32_t last_nx    = 0;
+        int32_t last_ny    = 1;
+        int32_t last_nz    = 0;
+        float   voxel_t    = t_start;
+        bool    voxel_hit  = false;
+        WorldRaycastHit vres{};
 
         for (int32_t i = 0; i < max_steps; ++i) {
             if (map_y < 0 && step_y < 0) {
                 break;
             }
+            if (best_ent_idx >= 0 && voxel_t > best_ent_t + 0.1f) {
+                break;
+            }
 
             if (map_y >= 0 && map_y < cutaway_y) {
-                uint16_t mat = LookupDynamicVoxel(map_x, map_y, map_z);
+                uint16_t mat = 0u;
+                if (bound_chunk_window_ != nullptr && bound_chunk_window_->Initialized()) {
+                    mat = static_cast<uint16_t>(bound_chunk_window_->GetWorldVoxel(map_x, map_y, map_z).material_id);
+                }
                 if (mat == 0u) {
                     mat = grid.GetVoxel(map_x, map_y, map_z);
                 }
                 if (mat != 0u) {
-                    result.hit         = true;
-                    result.vx          = map_x;
-                    result.vy          = map_y;
-                    result.vz          = map_z;
-                    result.material_id = mat;
-                    result.normal_x    = last_nx;
-                    result.normal_y    = last_ny;
-                    result.normal_z    = last_nz;
-                    result.place_x     = map_x + last_nx;
-                    result.place_y     = std::max<int32_t>(1, map_y + last_ny);
-                    result.place_z     = map_z + last_nz;
-                    return result;
+                    voxel_hit        = true;
+                    vres.hit         = true;
+                    vres.vx          = map_x;
+                    vres.vy          = map_y;
+                    vres.vz          = map_z;
+                    vres.material_id = mat;
+                    vres.normal_x    = last_nx;
+                    vres.normal_y    = last_ny;
+                    vres.normal_z    = last_nz;
+                    vres.place_x     = map_x + last_nx;
+                    vres.place_y     = std::max<int32_t>(1, map_y + last_ny);
+                    vres.place_z     = map_z + last_nz;
+                    break;
                 }
             }
 
             if (side_x < side_y) {
                 if (side_x < side_z) {
+                    voxel_t = t_start + side_x;
                     side_x += delta_x;
                     map_x += step_x;
                     last_nx = -step_x;
                     last_ny = 0;
                     last_nz = 0;
                 } else {
+                    voxel_t = t_start + side_z;
                     side_z += delta_z;
                     map_z += step_z;
                     last_nx = 0;
@@ -614,12 +844,14 @@ public:
                 }
             } else {
                 if (side_y < side_z) {
+                    voxel_t = t_start + side_y;
                     side_y += delta_y;
                     map_y += step_y;
                     last_nx = 0;
                     last_ny = -step_y;
                     last_nz = 0;
                 } else {
+                    voxel_t = t_start + side_z;
                     side_z += delta_z;
                     map_z += step_z;
                     last_nx = 0;
@@ -628,7 +860,29 @@ public:
                 }
             }
         }
-        return result;
+
+        if (best_ent_idx >= 0 && (!voxel_hit || best_ent_t <= voxel_t + 0.05f)) {
+            if (out_hit_entity_idx != nullptr) {
+                *out_hit_entity_idx = best_ent_idx;
+            }
+            const auto&     ent    = entity_store_.entities[static_cast<size_t>(best_ent_idx)];
+            const glm::vec3 p_hit  = ro_orig + rd * best_ent_t;
+            result.hit             = true;
+            result.vx              = static_cast<int32_t>(std::floor(ent.pos_yaw.x));
+            result.vy              = std::max<int32_t>(1, static_cast<int32_t>(std::floor(p_hit.y)));
+            result.vz              = static_cast<int32_t>(std::floor(ent.pos_yaw.z));
+            result.normal_x        = static_cast<int32_t>(std::lround(best_ent_n.x));
+            result.normal_y        = static_cast<int32_t>(std::lround(best_ent_n.y));
+            result.normal_z        = static_cast<int32_t>(std::lround(best_ent_n.z));
+            result.place_x         = result.vx + result.normal_x;
+            result.place_y         = std::max<int32_t>(1, result.vy + result.normal_y);
+            result.place_z         = result.vz + result.normal_z;
+            result.material_id     = (ent.kind_state.x == static_cast<uint32_t>(RenderEntityKind::PASTURE_HEN))
+                ? 59u
+                : static_cast<uint16_t>(27u + (ent.kind_state.x & 0x0Fu));
+            return result;
+        }
+        return vres;
     }
 
     void RenderFrame(float dt_sec, oasis::core::profiling::FramePhaseTimingsUs* out_timings = nullptr) {
@@ -660,16 +914,10 @@ public:
         }
 
         queue_.WriteBuffer(camera_buffer_, 0, &camera_uniforms_, sizeof(oasis::graphics::CameraUniforms));
-
-        const size_t dyn_upload_bytes = std::min(
-            static_cast<size_t>(32u) + static_cast<size_t>(dynamic_voxels_.count) * sizeof(oasis::graphics::GpuDynamicVoxel),
-            sizeof(DynamicVoxelStoreGpu)
-        );
-        queue_.WriteBuffer(dynamic_voxel_buffer_, 0, &dynamic_voxels_, dyn_upload_bytes);
-
-        if (world_chunk_dirty_) {
-            queue_.WriteBuffer(world_chunk_buffer_, 0, &world_chunk_, sizeof(WorldChunkGpuBuffer));
-            world_chunk_dirty_ = false;
+        (void)FlushDirtyChunksToAtlas(false);
+        if (entity_store_dirty_ && entity_store_buffer_ != nullptr) {
+            queue_.WriteBuffer(entity_store_buffer_, 0, &entity_store_, sizeof(RenderEntityStoreGpu));
+            entity_store_dirty_ = false;
         }
         const auto t_dda_end = Clock::now();
 
@@ -709,6 +957,7 @@ public:
         queue_.Submit(1, &commands);
         const auto t_pbr_end = Clock::now();
 #else
+        (void)FlushDirtyChunksToAtlas(false);
         const auto t_dda_end = Clock::now();
         const auto t_pbr_end = t_dda_end;
 #endif
@@ -736,26 +985,6 @@ public:
     }
 
 private:
-    [[nodiscard]] uint16_t LookupDynamicVoxel(int32_t x, int32_t y, int32_t z) const noexcept {
-        if (dynamic_voxels_.count == 0u) {
-            return 0u;
-        }
-        if (x < dynamic_voxels_.min_x || x > dynamic_voxels_.max_x ||
-            y < dynamic_voxels_.min_y || y > dynamic_voxels_.max_y ||
-            z < dynamic_voxels_.min_z || z > dynamic_voxels_.max_z) {
-            return 0u;
-        }
-        const uint32_t limit =
-            std::min(dynamic_voxels_.count, static_cast<uint32_t>(oasis::graphics::MAX_GPU_DYNAMIC_VOXELS));
-        for (uint32_t i = 0u; i < limit; ++i) {
-            const auto& v = dynamic_voxels_.voxels[i];
-            if (v.x == x && v.y == y && v.z == z) {
-                return static_cast<uint16_t>(v.material_id & 0xFFFFu);
-            }
-        }
-        return 0u;
-    }
-
 #ifdef __EMSCRIPTEN__
     void SetupPipelineAndBuffers() {
         const std::string_view shader_src = oasis::shaders::RAYMARCH_WGSL;
@@ -767,25 +996,31 @@ private:
         sm_desc.nextInChain              = &wgsl_desc;
         wgpu::ShaderModule shader_module = device_.CreateShaderModule(&sm_desc);
 
-        // Explicit 3-binding layout matching raymarch.wgsl:
-        // @binding(0): CameraUniforms (Uniform, Vertex | Fragment)
-        // @binding(1): DynamicVoxelStore (ReadOnlyStorage, Fragment)
-        // @binding(2): WorldChunkBuffer (ReadOnlyStorage, Fragment)
-        std::array<wgpu::BindGroupLayoutEntry, 3> bgl_entries{};
+        // Bindings:
+        // @binding(0): CameraUniforms (288 B Uniform)
+        // @binding(2): ChunkWindowMeta (2,112 B ReadOnlyStorage)
+        // @binding(3): ChunkAtlasBuffer (16,777,216 B GPU VRAM ReadOnlyStorage)
+        // @binding(4): RenderEntityStoreGpu (24,608 B ReadOnlyStorage)
+        std::array<wgpu::BindGroupLayoutEntry, 4> bgl_entries{};
         bgl_entries[0].binding               = 0;
         bgl_entries[0].visibility            = wgpu::ShaderStage::Vertex | wgpu::ShaderStage::Fragment;
         bgl_entries[0].buffer.type           = wgpu::BufferBindingType::Uniform;
         bgl_entries[0].buffer.minBindingSize = sizeof(oasis::graphics::CameraUniforms);
 
-        bgl_entries[1].binding               = 1;
+        bgl_entries[1].binding               = 2;
         bgl_entries[1].visibility            = wgpu::ShaderStage::Fragment;
         bgl_entries[1].buffer.type           = wgpu::BufferBindingType::ReadOnlyStorage;
-        bgl_entries[1].buffer.minBindingSize = sizeof(DynamicVoxelStoreGpu);
+        bgl_entries[1].buffer.minBindingSize = sizeof(ChunkWindowMeta);
 
-        bgl_entries[2].binding               = 2;
+        bgl_entries[2].binding               = 3;
         bgl_entries[2].visibility            = wgpu::ShaderStage::Fragment;
         bgl_entries[2].buffer.type           = wgpu::BufferBindingType::ReadOnlyStorage;
-        bgl_entries[2].buffer.minBindingSize = sizeof(WorldChunkGpuBuffer);
+        bgl_entries[2].buffer.minBindingSize = oasis::kActiveSectorPoolBytes;
+
+        bgl_entries[3].binding               = 4;
+        bgl_entries[3].visibility            = wgpu::ShaderStage::Fragment;
+        bgl_entries[3].buffer.type           = wgpu::BufferBindingType::ReadOnlyStorage;
+        bgl_entries[3].buffer.minBindingSize = sizeof(RenderEntityStoreGpu);
 
         wgpu::BindGroupLayoutDescriptor bgl_desc{};
         bgl_desc.entryCount = bgl_entries.size();
@@ -828,33 +1063,44 @@ private:
         cam_buf_desc.usage = wgpu::BufferUsage::Uniform | wgpu::BufferUsage::CopyDst;
         camera_buffer_     = device_.CreateBuffer(&cam_buf_desc);
 
-        wgpu::BufferDescriptor dyn_buf_desc{};
-        dyn_buf_desc.label    = wgpu::StringView{"DynamicVoxelStorageBuffer"};
-        dyn_buf_desc.size     = sizeof(DynamicVoxelStoreGpu);
-        dyn_buf_desc.usage    = wgpu::BufferUsage::Storage | wgpu::BufferUsage::CopyDst;
-        dynamic_voxel_buffer_ = device_.CreateBuffer(&dyn_buf_desc);
+        wgpu::BufferDescriptor meta_buf_desc{};
+        meta_buf_desc.label  = wgpu::StringView{"ChunkWindowMetaBuffer"};
+        meta_buf_desc.size   = sizeof(ChunkWindowMeta);
+        meta_buf_desc.usage  = wgpu::BufferUsage::Storage | wgpu::BufferUsage::CopyDst;
+        chunk_meta_buffer_   = device_.CreateBuffer(&meta_buf_desc);
 
-        wgpu::BufferDescriptor chunk_buf_desc{};
-        chunk_buf_desc.label = wgpu::StringView{"WorldChunkStorageBuffer"};
-        chunk_buf_desc.size  = sizeof(WorldChunkGpuBuffer);
-        chunk_buf_desc.usage = wgpu::BufferUsage::Storage | wgpu::BufferUsage::CopyDst;
-        world_chunk_buffer_  = device_.CreateBuffer(&chunk_buf_desc);
+        wgpu::BufferDescriptor atlas_buf_desc{};
+        atlas_buf_desc.label = wgpu::StringView{"ChunkAtlasStorageBuffer"};
+        atlas_buf_desc.size  = oasis::kActiveSectorPoolBytes;
+        atlas_buf_desc.usage = wgpu::BufferUsage::Storage | wgpu::BufferUsage::CopyDst;
+        chunk_atlas_buffer_  = device_.CreateBuffer(&atlas_buf_desc);
 
-        std::array<wgpu::BindGroupEntry, 3> bg_entries{};
+        wgpu::BufferDescriptor ent_buf_desc{};
+        ent_buf_desc.label   = wgpu::StringView{"RenderEntityStoreBuffer"};
+        ent_buf_desc.size    = sizeof(RenderEntityStoreGpu);
+        ent_buf_desc.usage   = wgpu::BufferUsage::Storage | wgpu::BufferUsage::CopyDst;
+        entity_store_buffer_ = device_.CreateBuffer(&ent_buf_desc);
+
+        std::array<wgpu::BindGroupEntry, 4> bg_entries{};
         bg_entries[0].binding = 0;
         bg_entries[0].buffer  = camera_buffer_;
         bg_entries[0].offset  = 0;
         bg_entries[0].size    = sizeof(oasis::graphics::CameraUniforms);
 
-        bg_entries[1].binding = 1;
-        bg_entries[1].buffer  = dynamic_voxel_buffer_;
+        bg_entries[1].binding = 2;
+        bg_entries[1].buffer  = chunk_meta_buffer_;
         bg_entries[1].offset  = 0;
-        bg_entries[1].size    = sizeof(DynamicVoxelStoreGpu);
+        bg_entries[1].size    = sizeof(ChunkWindowMeta);
 
-        bg_entries[2].binding = 2;
-        bg_entries[2].buffer  = world_chunk_buffer_;
+        bg_entries[2].binding = 3;
+        bg_entries[2].buffer  = chunk_atlas_buffer_;
         bg_entries[2].offset  = 0;
-        bg_entries[2].size    = sizeof(WorldChunkGpuBuffer);
+        bg_entries[2].size    = oasis::kActiveSectorPoolBytes;
+
+        bg_entries[3].binding = 4;
+        bg_entries[3].buffer  = entity_store_buffer_;
+        bg_entries[3].offset  = 0;
+        bg_entries[3].size    = sizeof(RenderEntityStoreGpu);
 
         wgpu::BindGroupDescriptor bg_desc{};
         bg_desc.layout     = bind_group_layout_;
@@ -862,8 +1108,9 @@ private:
         bg_desc.entries    = bg_entries.data();
         bind_group_        = device_.CreateBindGroup(&bg_desc);
 
-        queue_.WriteBuffer(world_chunk_buffer_, 0, &world_chunk_, sizeof(WorldChunkGpuBuffer));
-        world_chunk_dirty_ = false;
+        (void)FlushDirtyChunksToAtlas(true);
+        queue_.WriteBuffer(entity_store_buffer_, 0, &entity_store_, sizeof(RenderEntityStoreGpu));
+        entity_store_dirty_ = false;
     }
 
     void InitWebGpuAsync() {
@@ -964,17 +1211,18 @@ private:
     }
 #endif
 
-    // 16-byte aligned GPU payload mirrors (offset 0 .. 147,808)
+    // 16-byte aligned GPU payload mirrors (27,008 B total — saves 88,032 B net CPU RAM w/ persistence ring)
     oasis::graphics::CameraUniforms camera_uniforms_{};
-    DynamicVoxelStoreGpu            dynamic_voxels_{};
-    WorldChunkGpuBuffer             world_chunk_{};
+    ChunkWindowMeta                 chunk_meta_{};
+    RenderEntityStoreGpu            entity_store_{};
 
     // 16-byte block: monotonic counters
     uint64_t frame_count_{0ULL};
     uint64_t chunk_sync_generation_{0ULL};
 
     // Pointer / handle block (exact multiple of 16 bytes on both 64-bit native and 32-bit wasm32)
-    SDL_Window* sdl_window_{nullptr};
+    SDL_Window*                     sdl_window_{nullptr};
+    oasis::ActiveSectorChunkWindow* bound_chunk_window_{nullptr};
 #ifdef __EMSCRIPTEN__
     wgpu::Instance        instance_{nullptr};
     wgpu::Adapter         adapter_{nullptr};
@@ -983,15 +1231,15 @@ private:
     wgpu::Surface         surface_{nullptr};
     wgpu::RenderPipeline  pipeline_{nullptr};
     wgpu::Buffer          camera_buffer_{nullptr};
-    wgpu::Buffer          dynamic_voxel_buffer_{nullptr};
-    wgpu::Buffer          world_chunk_buffer_{nullptr};
+    wgpu::Buffer          chunk_meta_buffer_{nullptr};
+    wgpu::Buffer          chunk_atlas_buffer_{nullptr};
+    wgpu::Buffer          entity_store_buffer_{nullptr};
     wgpu::BindGroupLayout bind_group_layout_{nullptr};
     wgpu::BindGroup       bind_group_{nullptr};
-#else
-    [[maybe_unused]] uint64_t native_ptr_pad_{0ULL};
+    [[maybe_unused]] uint32_t em_ptr_pad_[2]{0u, 0u};
 #endif
 
-    // 112-byte camera & viewport block (60 + 12 + 16 + 24 = 112 bytes)
+    // 128-byte camera, viewport & streaming telemetry block
     oasis::graphics::ArcballCameraState  arcball_{};
     glm::vec3                            camera_offset_{0.0f, 0.0f, 0.0f};
     [[maybe_unused]] float               clear_color_[4]{0.05f, 0.07f, 0.11f, 1.0f};
@@ -1001,6 +1249,10 @@ private:
     uint32_t                             target_camera_mode_{0u};
     uint32_t                             overlay_mode_{0u};
     float                                transition_elapsed_sec_{0.0f};
+    uint32_t                             last_uploaded_chunks_{0u};
+    uint32_t                             total_uploaded_chunks_{0u};
+    uint32_t                             last_upload_us_{0u};
+    uint32_t                             boot_core_sync_count_{0u};
 
 #ifdef __EMSCRIPTEN__
     wgpu::TextureFormat                  format_{wgpu::TextureFormat::Undefined};
@@ -1011,8 +1263,9 @@ private:
     bool                     sdl_initialized_{false};
     bool                     gpu_initialized_{false};
     bool                     is_transitioning_{false};
-    bool                     world_chunk_dirty_{true};
-    [[maybe_unused]] uint8_t tail_pad_[12]{};
+    bool                     chunk_meta_dirty_{true};
+    bool                     entity_store_dirty_{true};
+    [[maybe_unused]] uint8_t tail_pad_[11]{};
 };
 
 } // namespace oasis::engine::render

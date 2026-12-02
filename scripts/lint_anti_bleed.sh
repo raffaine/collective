@@ -178,6 +178,8 @@ for hdr_nomap in \
     "src/stack/shared_stack_runtime.hpp" \
     "src/stack/uds_ipc_transport.hpp" \
     "src/stack/ed25519_scalar.hpp" \
+    "src/stack/v51_observation_ingestor.hpp" \
+    "core/1_simulation/src/uhai/oasis_physical_observation.hpp" \
     "src/daemons/col-adversaryd/adversary_sqlite_ledger.hpp"; do
     if ! python3 - "${REPO_ROOT}/${hdr_nomap}" <<'PY'
 import re, sys
@@ -197,6 +199,7 @@ done
 # 3b. Strict C++20 -Wpadded -Werror compile gate on standalone zero-float Sovereign headers
 for hdr in \
     "core/1_simulation/src/uhai/uhai_ring_buffer.hpp" \
+    "core/1_simulation/src/uhai/oasis_physical_observation.hpp" \
     "src/daemons/col-telemetryd/airgap_filter.hpp" \
     "src/daemons/col-storaged/storaged_engine.hpp" \
     "src/daemons/col-commonsd/commons_engine.hpp" \
@@ -207,7 +210,8 @@ for hdr in \
     "src/daemons/col-adversaryd/adversary_sqlite_ledger.hpp" \
     "src/stack/shared_stack_runtime.hpp" \
     "src/stack/uds_ipc_transport.hpp" \
-    "src/stack/ed25519_scalar.hpp"; do
+    "src/stack/ed25519_scalar.hpp" \
+    "src/stack/v51_observation_ingestor.hpp"; do
     if ! clang++ -std=c++20 -Wall -Wextra -Wpadded -Werror \
         -I"${REPO_ROOT}/core/1_simulation/src" \
         -I"${REPO_ROOT}/src/stack" \
@@ -246,16 +250,68 @@ if grep -qE '(/|\*)[[:space:]]*1e9' "${REPO_ROOT}/core/1_simulation/src/web/js/c
     FAIL=1
 fi
 
-# 6. Run Python adversarial anti-bleed unit test suite
-if ! python3 "${REPO_ROOT}/tests/adversarial/test_anti_bleed_boundary.py"; then
+# 5b. Bidirectional SBR-L1B isolation (Stack/Governance must not enter engine/; Biological/Somatic must not enter stack/daemons/uhai/)
+if ! python3 - "${REPO_ROOT}" <<'PY'
+import pathlib, re, sys
+root = pathlib.Path(sys.argv[1])
+def strip_cpp(txt):
+    no_blk = re.sub(r"/\*.*?\*/", "", txt, flags=re.S)
+    return "\n".join(l.split("//")[0] for l in no_blk.splitlines())
+
+rev_tokens = (
+    "CanaryFitnessSnapshot", "htlc_preimage", "two_pc_phase",
+    "locked_resource_bitmap", "wisp_", "vlan_cross_leakage", "sqm_cake_",
+    "EthicalDesignVeto", "bbs_allergen_", "zk_allergen_",
+    "fiat_vote_weight", "RecursiveBomJobState", "BeaconBootstrapState",
+)
+fwd_tokens = (
+    "SomaticAudioStateFrame", "SomaticAudio", "UnifiedPsychologyBundle",
+    "AgentDrivesComponent", "StrangeMoodState", "hunger_bp",
+    "mood_bp", "heart_rate_bpm", "biological_feel", "steward_drives_",
+)
+errs = []
+for p in sorted((root / "core/1_simulation/src/engine").rglob("*.hpp")):
+    code = strip_cpp(p.read_text(encoding="utf-8"))
+    for tok in rev_tokens:
+        if tok in code:
+            errs.append(f"SBR-L1B reverse bleed in {p.relative_to(root)}: {tok}")
+for base in (root / "src/daemons", root / "src/stack", root / "core/1_simulation/src/uhai"):
+    for p in sorted(list(base.rglob("*.hpp")) + list(base.rglob("*.cpp"))):
+        code = strip_cpp(p.read_text(encoding="utf-8"))
+        for tok in fwd_tokens:
+            if tok in code:
+                errs.append(f"SBR-L1B forward bleed in {p.relative_to(root)}: {tok}")
+for rel in ("core/1_simulation/src/uhai/oasis_physical_observation.hpp", "src/stack/v51_observation_ingestor.hpp"):
+    code = strip_cpp((root / rel).read_text(encoding="utf-8"))
+    if "stress_bp" in code:
+        errs.append(f"SBR-L1B somatic leakage in {rel}: stress_bp")
+    if re.search(r"\b(float|double)\b", code):
+        errs.append(f"IEEE-754 float/double prohibited in {rel}")
+if errs:
+    for e in errs:
+        print(f"ERROR: {e}", file=sys.stderr)
+    sys.exit(1)
+PY
+then
     FAIL=1
 fi
 
-# 7. Run SDD Compiler manifest & cgroups v2 validation (+ binary zero-float opcode verification if build_native is populated)
+# 6. Run Python adversarial anti-bleed & SDD Gate 0 / Mode K unit test suites
+if ! python3 "${REPO_ROOT}/tests/adversarial/test_anti_bleed_boundary.py"; then
+    FAIL=1
+fi
+if ! python3 "${REPO_ROOT}/tests/adversarial/test_sdd_compiler_gate0_and_mode_k.py"; then
+    FAIL=1
+fi
+
+# 7. Run SDD Compiler manifest, cgroups v2 & Mode K validation (+ binary zero-float opcode verification if build_native is populated)
 if ! python3 "${REPO_ROOT}/tools/sdd_compiler/sdd_compiler.py" validate-manifest --repo-root "${REPO_ROOT}"; then
     FAIL=1
 fi
 if ! python3 "${REPO_ROOT}/tools/sdd_compiler/sdd_compiler.py" validate-cgroups --repo-root "${REPO_ROOT}"; then
+    FAIL=1
+fi
+if ! python3 "${REPO_ROOT}/tools/sdd_compiler/sdd_compiler.py" verify-mode-k --repo-root "${REPO_ROOT}"; then
     FAIL=1
 fi
 if [ -d "${REPO_ROOT}/core/1_simulation/src/build_native/CMakeFiles/col_telemetryd.dir" ]; then

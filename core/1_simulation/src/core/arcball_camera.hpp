@@ -132,8 +132,8 @@ inline void PanArcballPoi(ArcballCameraState& cam, float right_step, float fwd_s
     const glm::vec3 right_ground = glm::cross(fwd_ground, glm::vec3(0.0f, 1.0f, 0.0f));
     const glm::vec3 delta = right_ground * right_step + fwd_ground * fwd_step;
 
-    cam.target_poi.x = std::clamp(cam.target_poi.x + delta.x, -45.0f, 45.0f);
-    cam.target_poi.z = std::clamp(cam.target_poi.z + delta.z, -45.0f, 50.0f);
+    cam.target_poi.x = std::clamp(cam.target_poi.x + delta.x, -192.0f, 256.0f);
+    cam.target_poi.z = std::clamp(cam.target_poi.z + delta.z, -192.0f, 256.0f);
 }
 
 } // namespace oasis::graphics

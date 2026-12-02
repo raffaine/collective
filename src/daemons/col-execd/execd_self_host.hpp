@@ -43,6 +43,13 @@
 #else
 #include "airgap_filter.hpp"
 #endif
+#if __has_include("v51_observation_ingestor.hpp")
+#include "v51_observation_ingestor.hpp"
+#elif __has_include("../../stack/v51_observation_ingestor.hpp")
+#include "../../stack/v51_observation_ingestor.hpp"
+#else
+#include "../../../src/stack/v51_observation_ingestor.hpp"
+#endif
 
 namespace oasis::daemons::execd {
 
@@ -2372,6 +2379,23 @@ namespace detail_s34 {
     return (haccp_temp_mk >= 347'150U) &&
            (cold_chain_temp_mk <= 277'150U) &&
            (loto_locked == 1U);
+}
+
+[[nodiscard]] inline oasis::uhai::ActuatorCommand EvaluateSitlAutomationPlan(
+    const oasis::stack::NodeFitnessVectorV50& fitness,
+    const oasis::stack::NodePolicyProfileV50& policy
+) noexcept {
+    oasis::uhai::ActuatorCommand cmd{};
+    cmd.workflow_token_id   = fitness.sim_ticks;
+    cmd.timestamp_hlc       = fitness.sim_time_s * 1000ULL;
+    cmd.target_actuator_id  = (fitness.recommended_device_id != 0u) ? fitness.recommended_device_id : 0x0101u;
+    cmd.action_code         = static_cast<uint16_t>(fitness.automation_recommended != 0u ? 1u : 0u);
+    cmd.quality_flag        = oasis::uhai::QUALITY_SIMULATED;
+    cmd.target_value_si     = (fitness.recommended_target_si != 0)
+        ? static_cast<int64_t>(fitness.recommended_target_si)
+        : static_cast<int64_t>(policy.target_soil_moisture_bp);
+    cmd.slew_rate_si_per_sec = 500LL;
+    return cmd;
 }
 
 } // namespace oasis::daemons::execd

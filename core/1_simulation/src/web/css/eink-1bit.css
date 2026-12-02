@@ -1,0 +1,70 @@
+/* ============================================================================
+ * L6A-C0-002 / Mode K: WCAG 2.2 AAA High-Contrast 1-Bit E-Ink Theme
+ * Pure #000000 ink on #ffffff paper (21:1 contrast ratio).
+ * Zero animations, zero gradients, zero drop-shadows, >= 44x44px hit targets,
+ * and 3px solid #000000 keyboard focus outlines.
+ * ============================================================================ */
+
+:root[data-theme="eink-1bit"],
+[data-theme="eink-1bit"] {
+  --bg-primary: #ffffff;
+  --bg-panel: #ffffff;
+  --text-primary: #000000;
+  --text-secondary: #000000;
+  --text-muted: #000000;
+  --cyan: #000000;
+  --amber: #000000;
+  --emerald: #000000;
+  --border-subtle: #000000;
+  --border-amber: #000000;
+  background-color: #ffffff !important;
+  color: #000000 !important;
+}
+
+[data-theme="eink-1bit"] *,
+[data-theme="eink-1bit"] *::before,
+[data-theme="eink-1bit"] *::after {
+  animation: none !important;
+  transition: none !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  background-image: none !important;
+}
+
+[data-theme="eink-1bit"] .hud-panel,
+[data-theme="eink-1bit"] .daemon-badge,
+[data-theme="eink-1bit"] .l6-card,
+[data-theme="eink-1bit"] .l6-shell-root,
+[data-theme="eink-1bit"] #l6-companion-drawer,
+[data-theme="eink-1bit"] #oasis-context-menu {
+  background: #ffffff !important;
+  color: #000000 !important;
+  border: 2px solid #000000 !important;
+}
+
+[data-theme="eink-1bit"] button,
+[data-theme="eink-1bit"] input,
+[data-theme="eink-1bit"] select,
+[data-theme="eink-1bit"] textarea,
+[data-theme="eink-1bit"] a,
+[data-theme="eink-1bit"] [role="button"],
+[data-theme="eink-1bit"] [role="tab"] {
+  min-height: 44px;
+  min-width: 44px;
+  background: #ffffff !important;
+  color: #000000 !important;
+  border: 2px solid #000000 !important;
+  border-radius: 2px !important;
+}
+
+[data-theme="eink-1bit"] button.active,
+[data-theme="eink-1bit"] [aria-pressed="true"],
+[data-theme="eink-1bit"] [aria-selected="true"] {
+  background: #000000 !important;
+  color: #ffffff !important;
+}
+
+[data-theme="eink-1bit"] :focus-visible {
+  outline: 3px solid #000000 !important;
+  outline-offset: 3px !important;
+}

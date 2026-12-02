@@ -57,6 +57,13 @@
 
 #include <spdlog/spdlog.h>
 #include "uhai/uhai_ring_buffer.hpp"
+#if __has_include("v51_observation_ingestor.hpp")
+#include "v51_observation_ingestor.hpp"
+#elif __has_include("../../stack/v51_observation_ingestor.hpp")
+#include "../../stack/v51_observation_ingestor.hpp"
+#else
+#include "../../../src/stack/v51_observation_ingestor.hpp"
+#endif
 
 #if __has_include("stack/shared_stack_runtime.hpp")
 #include "stack/shared_stack_runtime.hpp"
@@ -3361,6 +3368,24 @@ private:
     bool dev_http_only_{false};
     [[maybe_unused]] uint8_t pad_flags_[2]{0};
 };
+
+[[nodiscard]] inline std::string RenderFitnessTelemetryJson(
+    const oasis::stack::NodeFitnessVectorV50& fitness
+) {
+    std::ostringstream oss;
+    oss << "{"
+        << "\"sim_ticks\":" << fitness.sim_ticks << ","
+        << "\"exergy_net_surplus_uj\":" << fitness.exergy_net_surplus_uj << ","
+        << "\"water_margin_ml\":" << fitness.water_margin_ml << ","
+        << "\"labor_time_ratio_bp\":" << fitness.labor_time_ratio_bp << ","
+        << "\"toil_liberation_bp\":" << fitness.toil_liberation_bp << ","
+        << "\"burnout_risk_bp\":" << fitness.burnout_risk_bp << ","
+        << "\"manual_viable\":" << (fitness.manual_viable != 0u ? "true" : "false") << ","
+        << "\"determinism_ok\":" << (fitness.determinism_ok != 0u ? "true" : "false") << ","
+        << "\"quality_flag\":" << static_cast<uint32_t>(fitness.quality_flag)
+        << "}";
+    return oss.str();
+}
 
 } // namespace oasis::gateway
 

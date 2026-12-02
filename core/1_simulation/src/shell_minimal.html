@@ -4,7 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>The Collective — Oasis Layer 1b Homestead &amp; L6 Commons</title>
-  <link rel="stylesheet" href="web/css/oasis.css?v=pillar9_scope">
+  <link rel="stylesheet" href="web/css/oasis.css?v=v9_track0">
+  <link rel="stylesheet" href="web/css/eink-1bit.css?v=v9_track0">
 </head>
 <body class="oasis-shell-body">
   <main class="oasis-viewport-container">
@@ -21,10 +22,10 @@
         <div id="hud-l2-biometric-box" class="hidden"></div>
       </section>
 
-      <!-- Top-Right: Native Daemon Badge, Sim Clock, Warp/Toggles & Committed Tasks -->
+      <!-- Top-Right: Optional Stack Mode Badge, Sim Clock, Warp/Toggles & Committed Tasks -->
       <section id="hud-top-right" class="hud-interactive" aria-label="Simulation Controls and Committed Tasks">
         <div id="daemon-status-badge" class="daemon-badge offline daemon-status-badge">
-          🟠 Native Daemons Offline — Run ./scripts/run_native_daemons.sh start
+          🧭 Manual Mode — Stack/L6 Tools Optional
         </div>
 
         <div id="hud-controls-card" class="hud-panel">
@@ -42,6 +43,7 @@
             <button type="button" class="hud-btn active" id="btn-roof-toggle">🏠 Roof</button>
             <button type="button" class="hud-btn" id="btn-map-toggle">🗺️ Map: Static</button>
             <button type="button" class="hud-btn" id="btn-audio-toggle">🔇 Audio</button>
+            <col-accessibility-bar></col-accessibility-bar>
           </div>
         </div>
 
@@ -56,7 +58,7 @@
             </div>
           </div>
           <div id="hud-available-list">
-            <div class="committed-empty">Syncing available BPMN tokens (:8090)...</div>
+            <div class="committed-empty">🧭 Manual Mode active — click any world station in 3D or optionally connect Stack (:8090).</div>
           </div>
         </div>
 
@@ -66,7 +68,7 @@
             <span id="hud-committed-count" class="hud-tag">0</span>
           </div>
           <div id="hud-committed-list">
-            <div class="committed-empty">Syncing with col-gatewayd (:8090)...</div>
+            <div class="committed-empty">🧭 Manual Mode active — Stack task sync (:8090) is optional.</div>
           </div>
         </div>
       </section>
@@ -87,10 +89,10 @@
         <div id="hud-inspection-toast" class="hidden"></div>
       </section>
 
-      <!-- Bottom-Right: Live Pending L6 Decision Pill & Companion Drawer Toggle -->
+      <!-- Bottom-Right: Optional Stack / L6 Companion Drawer Toggle -->
       <section id="hud-bottom-right" class="hud-interactive" aria-label="L6 Companion Launcher">
         <button type="button" id="hud-decision-pill" class="decision-pill-btn">
-          🔔 Syncing L6 Decisions (:8090)...
+          🧭 Manual Mode — Stack/L6 Tools Optional
         </button>
         <button type="button" id="btn-companion-toggle" class="companion-launch-btn">
           📱 L6 Companion
@@ -121,11 +123,16 @@
     <textarea id="output" rows="5" readonly></textarea>
   </details>
 
-  <script src="web/js/audio.js?v=pillar9_scope"></script>
-  <script src="web/js/daemon_client.js?v=pillar9_scope"></script>
-  <script src="web/js/hud_feel.js?v=pillar9_scope"></script>
-  <script src="web/js/context_menu.js?v=pillar9_scope"></script>
-  <script src="web/js/companion_l6.js?v=pillar9_scope"></script>
+  <script src="web/components/oasis_qudt_si_localizer.js?v=v9_track0"></script>
+  <script src="web/components/col_accessibility_bar.js?v=v9_track0"></script>
+  <script src="web/components/col_nutrition_label.js?v=v9_track0"></script>
+  <script src="web/components/col_readback_card.js?v=v9_track0"></script>
+  <script src="web/components/col_shacl_form.js?v=v9_track0"></script>
+  <script src="web/js/audio.js?v=v9_track0"></script>
+  <script src="web/js/daemon_client.js?v=v9_track0"></script>
+  <script src="web/js/hud_feel.js?v=v9_track0"></script>
+  <script src="web/js/context_menu.js?v=v9_track0"></script>
+  <script src="web/js/companion_l6.js?v=v9_track0"></script>
   <script>
     var statusElement = document.getElementById('status');
     var outputElement = document.getElementById('output');

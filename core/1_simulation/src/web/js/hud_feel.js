@@ -432,6 +432,11 @@
         }).catch(() => {});
       }
 
+      // 5c. Sync Layer 1b-only SomaticAudioStateFrame (exterior/interior latch attenuation & event mask)
+      if (frame.somatic_audio && window.OasisAudio && typeof window.OasisAudio.applySomaticFrame === 'function') {
+        window.OasisAudio.applySomaticFrame(frame.somatic_audio);
+      }
+
       // 6. Check L4 committed task completion lifecycle
       this._checkCommittedTaskLifecycle(frame);
     },
@@ -520,10 +525,15 @@
 
     _renderClock(frame) {
       const clockEl = document.getElementById('hud-sim-clock');
-      if (!clockEl) return;
+      let resolvedHour = null;
 
       if (frame.clock_label) {
-        clockEl.textContent = String(frame.clock_label);
+        const labelStr = String(frame.clock_label);
+        if (clockEl) clockEl.textContent = labelStr;
+        const m = labelStr.match(/(\d{1,2}):(\d{2})/);
+        if (m) {
+          resolvedHour = Number(m[1]);
+        }
       } else if (
         frame.sim_day !== undefined ||
         frame.day !== undefined ||
@@ -542,12 +552,20 @@
 
         const hh = String(Math.max(0, Math.min(23, Math.floor(hour)))).padStart(2, '0');
         const mm = String(Math.max(0, Math.min(59, Math.floor(minute)))).padStart(2, '0');
-        clockEl.textContent = `Day ${day} · ${hh}:${mm}`;
-        if (window.OasisAudio) window.OasisAudio.setDayPhase(hour);
+        if (clockEl) clockEl.textContent = `Day ${day} · ${hh}:${mm}`;
+        resolvedHour = hour;
+      }
+
+      if (resolvedHour === null && typeof frame.sim_hour === 'number') {
+        resolvedHour = frame.sim_hour;
+      }
+      if (window.OasisAudio && resolvedHour !== null) {
+        window.OasisAudio.setDayPhase(resolvedHour);
       }
 
       if (typeof frame.time_warp === 'number' && frame.time_warp !== this.timeWarp) {
         this.timeWarp = frame.time_warp;
+        if (window.OasisAudio) window.OasisAudio.setTimeWarp(this.timeWarp);
         document.querySelectorAll('[data-warp]').forEach((btn) => {
           btn.classList.toggle('active', Number(btn.getAttribute('data-warp')) === this.timeWarp);
         });
@@ -609,10 +627,10 @@
       }
 
       const OVERLAY_BADGES = {
-        1: '🌡️ F1 Thermal',
-        2: '⚡ F2 Exergy/Water',
-        3: '📦 F3 Stockpile/Haul',
-        4: '🛡️ F4 Trust Ring'
+        1: '🌡️ F1 Thermal & Hydronics',
+        2: '⚡ F2 SOR Electrical Bus',
+        3: '💧 F3 Keyline Hydrology & Living Soil',
+        4: '🔔 F4 Acoustic Leases & Trust Rings'
       };
 
       const haulBadgeEl = document.getElementById('hud-hauling-badge');
@@ -757,7 +775,7 @@
         if (availPageEl) availPageEl.textContent = '1/1';
         if (prevBtn) prevBtn.disabled = true;
         if (nextBtn) nextBtn.disabled = true;
-        availListEl.innerHTML = '<div class="committed-empty">Start native POSIX daemons (./scripts/run_native_daemons.sh start) to browse available BPMN tasks.</div>';
+        availListEl.innerHTML = '<div class="committed-empty">🧭 Manual Mode active — Stack BPMN automation (:8090) is optional.</div>';
         return;
       }
 
@@ -1015,11 +1033,11 @@
 
       if (!isOnline || !snapshot) {
         if (pillBtn) {
-          pillBtn.textContent = '🟠 L6 Daemons Offline (:8090)';
+          pillBtn.textContent = '🧭 Manual Mode — Stack/L6 Tools Optional';
           pillBtn.classList.remove('all-clear');
         }
         if (listEl && this.committedTasksById.size === 0) {
-          listEl.innerHTML = '<div class="committed-empty">Start native POSIX daemons (./scripts/run_native_daemons.sh start) to sync committed L4 tasks.</div>';
+          listEl.innerHTML = '<div class="committed-empty">🧭 Manual Mode active — execute tasks directly in 3D or connect Stack (:8090).</div>';
         }
         return;
       }

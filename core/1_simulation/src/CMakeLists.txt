@@ -80,6 +80,7 @@ else()
         add_executable(col_telemetryd "${COL_TELEMETRYD_SRC}")
         target_include_directories(col_telemetryd PRIVATE 
             ${CMAKE_CURRENT_SOURCE_DIR}
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/stack
             ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-telemetryd
         )
         target_link_libraries(col_telemetryd PRIVATE 
@@ -106,6 +107,7 @@ else()
         add_executable(col_commonsd "${COL_COMMONSD_SRC}")
         target_include_directories(col_commonsd PRIVATE 
             ${CMAKE_CURRENT_SOURCE_DIR}
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/stack
             ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-commonsd
         )
         target_compile_options(col_commonsd PRIVATE
@@ -216,6 +218,7 @@ else()
         add_executable(col_gatewayd "${COL_GATEWAYD_SRC}")
         target_include_directories(col_gatewayd PRIVATE 
             ${CMAKE_CURRENT_SOURCE_DIR}
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/stack
             ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-gatewayd
         )
         target_compile_definitions(col_gatewayd PRIVATE OASIS_HAS_OPENSSL=1)
@@ -1403,6 +1406,98 @@ else()
             $<$<PLATFORM_ID:Linux>:rt>
         )
         add_test(NAME Sprint34PolishCleanSlateTests COMMAND test_sprint34_polish_clean_slate)
+    endif()
+
+    # V9 Track 0 OAS9-C0-001 Manual Unblock & Multi-Resident Agency Tests (Suite #48)
+    if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/tests/test_v9_core_manual_unblock_and_resident_agency.cpp")
+        add_executable(test_v9_core_manual_unblock_and_resident_agency tests/test_v9_core_manual_unblock_and_resident_agency.cpp)
+        target_include_directories(test_v9_core_manual_unblock_and_resident_agency PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+        target_compile_options(test_v9_core_manual_unblock_and_resident_agency PRIVATE -Wall -Wextra -Wpadded -Werror)
+        target_link_libraries(test_v9_core_manual_unblock_and_resident_agency PRIVATE
+            Catch2::Catch2WithMain
+            $<IF:$<TARGET_EXISTS:flecs::flecs>,flecs::flecs,flecs::flecs_static>
+            $<TARGET_NAME_IF_EXISTS:SDL2::SDL2main>
+            $<IF:$<TARGET_EXISTS:SDL2::SDL2>,SDL2::SDL2,SDL2::SDL2-static>
+            glm::glm
+            spdlog::spdlog
+            $<$<PLATFORM_ID:Linux>:rt>
+        )
+        add_test(NAME V9CoreManualUnblockAndResidentAgencyTests COMMAND test_v9_core_manual_unblock_and_resident_agency)
+    endif()
+
+    # V9 Track 0 OAS9-C0-002 ActiveSectorChunkWindow Streaming & 384m Corridor Tests (Suite #49)
+    if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/tests/test_v9_core_chunk_streaming_and_corridor.cpp")
+        add_executable(test_v9_core_chunk_streaming_and_corridor tests/test_v9_core_chunk_streaming_and_corridor.cpp)
+        target_include_directories(test_v9_core_chunk_streaming_and_corridor PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+        target_compile_options(test_v9_core_chunk_streaming_and_corridor PRIVATE -Wall -Wextra -Wpadded -Werror)
+        target_link_libraries(test_v9_core_chunk_streaming_and_corridor PRIVATE
+            Catch2::Catch2WithMain
+            $<IF:$<TARGET_EXISTS:flecs::flecs>,flecs::flecs,flecs::flecs_static>
+            $<TARGET_NAME_IF_EXISTS:SDL2::SDL2main>
+            $<IF:$<TARGET_EXISTS:SDL2::SDL2>,SDL2::SDL2,SDL2::SDL2-static>
+            glm::glm
+            spdlog::spdlog
+            $<$<PLATFORM_ID:Linux>:rt>
+        )
+        add_test(NAME V9CoreChunkStreamingAndCorridorTests COMMAND test_v9_core_chunk_streaming_and_corridor)
+    endif()
+
+    # V9 Track 0 OAS9-C0-003 Generalized Render Entities, Tile Bitmask, Picking & F1-F4 Tests (Suite #50)
+    if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/tests/test_v9_core_render_entities_and_f1_f4_picking.cpp")
+        add_executable(test_v9_core_render_entities_and_f1_f4_picking tests/test_v9_core_render_entities_and_f1_f4_picking.cpp)
+        target_include_directories(test_v9_core_render_entities_and_f1_f4_picking PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+        target_compile_options(test_v9_core_render_entities_and_f1_f4_picking PRIVATE -Wall -Wextra -Wpadded -Werror)
+        target_link_libraries(test_v9_core_render_entities_and_f1_f4_picking PRIVATE
+            Catch2::Catch2WithMain
+            $<IF:$<TARGET_EXISTS:flecs::flecs>,flecs::flecs,flecs::flecs_static>
+            $<TARGET_NAME_IF_EXISTS:SDL2::SDL2main>
+            $<IF:$<TARGET_EXISTS:SDL2::SDL2>,SDL2::SDL2,SDL2::SDL2-static>
+            glm::glm
+            spdlog::spdlog
+            $<$<PLATFORM_ID:Linux>:rt>
+        )
+        add_test(NAME V9CoreRenderEntitiesAndF1F4PickingTests COMMAND test_v9_core_render_entities_and_f1_f4_picking)
+    endif()
+
+    # V9 Track 0 OAS9-C0-004 144 B Physical Observation & 32 B Somatic Audio Tests (Suite #51)
+    if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/tests/test_v9_core_somatic_audio_and_sitl_snapshot.cpp")
+        add_executable(test_v9_core_somatic_audio_and_sitl_snapshot tests/test_v9_core_somatic_audio_and_sitl_snapshot.cpp)
+        target_include_directories(test_v9_core_somatic_audio_and_sitl_snapshot PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+        target_compile_options(test_v9_core_somatic_audio_and_sitl_snapshot PRIVATE -Wall -Wextra -Wpadded -Werror)
+        target_link_libraries(test_v9_core_somatic_audio_and_sitl_snapshot PRIVATE
+            Catch2::Catch2WithMain
+            $<IF:$<TARGET_EXISTS:flecs::flecs>,flecs::flecs,flecs::flecs_static>
+            $<TARGET_NAME_IF_EXISTS:SDL2::SDL2main>
+            $<IF:$<TARGET_EXISTS:SDL2::SDL2>,SDL2::SDL2,SDL2::SDL2-static>
+            glm::glm
+            spdlog::spdlog
+            $<$<PLATFORM_ID:Linux>:rt>
+        )
+        add_test(NAME V9CoreSomaticAudioAndSitlSnapshotTests COMMAND test_v9_core_somatic_audio_and_sitl_snapshot)
+    endif()
+
+    # V9 Track 0 SS9-C0-001/002 Stack Physical Ingestor, Daemon Separation & Mode Parity Tests (Suite #52)
+    if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/tests/test_v9_core_stack_ingestor_and_parity.cpp")
+        add_executable(test_v9_core_stack_ingestor_and_parity tests/test_v9_core_stack_ingestor_and_parity.cpp)
+        target_include_directories(test_v9_core_stack_ingestor_and_parity PRIVATE
+            ${CMAKE_CURRENT_SOURCE_DIR}
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../tools
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/stack
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-telemetryd
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-execd
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-kmsd
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-commonsd
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-storaged
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-swarmd
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-gatewayd
+        )
+        target_compile_options(test_v9_core_stack_ingestor_and_parity PRIVATE -Wall -Wextra -Wpadded -Werror)
+        target_link_libraries(test_v9_core_stack_ingestor_and_parity PRIVATE
+            Catch2::Catch2WithMain
+            spdlog::spdlog
+            $<$<PLATFORM_ID:Linux>:rt>
+        )
+        add_test(NAME V9CoreStackIngestorAndParityTests COMMAND test_v9_core_stack_ingestor_and_parity)
     endif()
 endif()
 

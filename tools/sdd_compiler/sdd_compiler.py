@@ -20,6 +20,7 @@ import argparse
 import hashlib
 import json
 import re
+import struct
 import subprocess
 import sys
 import xml.etree.ElementTree as ET
@@ -514,6 +515,18 @@ def build_arg_parser() -> argparse.ArgumentParser:
     cu = sub.add_parser("compile-upward", parents=[common], help="Compile simulation failure trace JSON into bare-metal L4/L6 policy bundle.")
     cu.add_argument("--trace", type=Path, required=True, help="Input simulation failure trace JSON path.")
     cu.add_argument("--out-dir", type=Path, required=True, help="Output bare-metal deployment root directory.")
+
+    vme = sub.add_parser("verify-manual-equivalence", parents=[common], help="Verify Track 0 Gate 0A (manual viability) & Gate 0B (earned toil liberation).")
+    vme.add_argument("--manual", type=Path, required=True, help="Mode 0 manual observation (.bin 144 B or .json).")
+    vme.add_argument("--automated", type=Path, required=True, help="Mode 1 automated observation (.bin 144 B or .json).")
+
+    sub.add_parser("verify-mode-k", parents=[common], help="Verify Mode K WCAG 2.2 AAA e-ink CSS, 4 <col-*> WebComponents, QUDT SI localizer, & shell de-nag.")
+
+    qf = sub.add_parser("qualify", parents=[common], help="Run full Track 0 SDD qualification suite (manifest, cgroups, Mode K, optional binaries & Gate 0).")
+    qf.add_argument("--build-dir", type=Path, required=False, default=None, help="Optional native CMake build directory for objdump zero-float check.")
+    qf.add_argument("--manual", type=Path, required=False, default=None, help="Optional Mode 0 observation for Gate 0A/0B.")
+    qf.add_argument("--automated", type=Path, required=False, default=None, help="Optional Mode 1 observation for Gate 0A/0B.")
+    qf.add_argument("--out", type=Path, required=False, default=None, help="Optional canonical RFC-8785 qualification report JSON output path.")
     return parser
 
 
@@ -619,6 +632,207 @@ def cmd_validate_cgroups(repo_root: Path) -> int:
     return 0
 
 
+OBS_STRUCT = struct.Struct("<9Q13I2H8H")
+OBS_FIELDS = (
+    "sim_ticks", "sim_time_s", "exergy_gen_uj", "exergy_load_uj",
+    "water_stored_ml", "water_consumed_ml", "ergonomic_work_mg_s",
+    "wasm_heap_bytes", "world_sha256_prefix",
+    "food_kcal_available", "transport_cargo_mg", "spoilage_mg",
+    "physical_media_carried_kb", "soil_organic_bp", "soil_moisture_bp",
+    "min_enclosed_temp_mk", "peak_acoustic_cb", "manual_chore_ticks",
+    "free_discretionary_ticks", "manual_monitoring_trips", "frame_p99_us",
+    "tick_alloc_delta", "quiet_sanctuary_cb", "reserved_u16",
+    "resident_count", "r0_guest_assisted_count", "active_burnout_count",
+    "ergonomic_drop_count", "ruined_batch_count", "sprain_event_count",
+    "active_chunk_count", "render_entity_count",
+)
+
+
+def _load_physical_observation(path: Path) -> dict[str, Any]:
+    if not path.is_file():
+        raise FileNotFoundError(f"Observation file not found: {path}")
+    raw = path.read_bytes()
+    if len(raw) == OBS_STRUCT.size and raw[:1] != b"{":
+        vals = OBS_STRUCT.unpack(raw)
+        return dict(zip(OBS_FIELDS, vals))
+    doc = json.loads(raw.decode("utf-8"))
+    if not isinstance(doc, dict):
+        raise ValueError(f"Observation JSON must be an object: {path}")
+    return doc
+
+
+def cmd_verify_manual_equivalence(manual_path: Path, automated_path: Path) -> int:
+    errors: list[str] = []
+    try:
+        m0 = _load_physical_observation(manual_path)
+        m1 = _load_physical_observation(automated_path)
+    except Exception as exc:
+        print(f"[sdd_compiler] ERROR: {exc}", file=sys.stderr)
+        return 1
+
+    # Gate 0A: Mode 0 manual gameplay viability & zero-alloc/WASM ceiling invariants
+    if int(m0.get("sim_ticks", 0)) <= 0:
+        errors.append("Gate 0A failed: Mode 0 sim_ticks must be > 0")
+    if int(m0.get("tick_alloc_delta", 1)) != 0:
+        errors.append(f"Gate 0A failed: Mode 0 tick_alloc_delta must be 0 (got {m0.get('tick_alloc_delta')})")
+    if int(m0.get("wasm_heap_bytes", 0)) > 268435456:
+        errors.append(f"Gate 0A failed: Mode 0 wasm_heap_bytes exceeds 256 MiB ({m0.get('wasm_heap_bytes')})")
+    if int(m0.get("food_kcal_available", 0)) < 1800:
+        errors.append(f"Gate 0A failed: Mode 0 food_kcal_available below 1800 ({m0.get('food_kcal_available')})")
+    if int(m0.get("min_enclosed_temp_mk", 0)) < 285150:
+        errors.append(f"Gate 0A failed: Mode 0 min_enclosed_temp_mk below 285150 mK ({m0.get('min_enclosed_temp_mk')})")
+    if int(m0.get("active_burnout_count", 0)) != 0:
+        errors.append(f"Gate 0A failed: Mode 0 active_burnout_count must be 0 ({m0.get('active_burnout_count')})")
+
+    # Gate 0B: Mode 1 automation viability + earned toil liberation vs Mode 0
+    if int(m1.get("sim_ticks", 0)) <= 0:
+        errors.append("Gate 0B failed: Mode 1 sim_ticks must be > 0")
+    if int(m1.get("tick_alloc_delta", 1)) != 0:
+        errors.append(f"Gate 0B failed: Mode 1 tick_alloc_delta must be 0 ({m1.get('tick_alloc_delta')})")
+    if int(m1.get("wasm_heap_bytes", 0)) > 268435456:
+        errors.append(f"Gate 0B failed: Mode 1 wasm_heap_bytes exceeds 256 MiB ({m1.get('wasm_heap_bytes')})")
+    if int(m1.get("food_kcal_available", 0)) < 1800:
+        errors.append(f"Gate 0B failed: Mode 1 food_kcal_available below 1800 ({m1.get('food_kcal_available')})")
+    if int(m1.get("min_enclosed_temp_mk", 0)) < 285150:
+        errors.append(f"Gate 0B failed: Mode 1 min_enclosed_temp_mk below 285150 mK ({m1.get('min_enclosed_temp_mk')})")
+    if int(m1.get("manual_chore_ticks", 0)) >= int(m0.get("manual_chore_ticks", 0)):
+        errors.append("Gate 0B failed: Mode 1 must strictly reduce manual_chore_ticks relative to Mode 0")
+    if int(m1.get("manual_monitoring_trips", 0)) > int(m0.get("manual_monitoring_trips", 0)):
+        errors.append("Gate 0B failed: Mode 1 must not increase manual_monitoring_trips relative to Mode 0")
+    if int(m1.get("free_discretionary_ticks", 0)) <= int(m0.get("free_discretionary_ticks", 0)):
+        errors.append("Gate 0B failed: Mode 1 must strictly increase free_discretionary_ticks relative to Mode 0")
+
+    if errors:
+        for err in errors:
+            print(f"[sdd_compiler] ERROR: {err}", file=sys.stderr)
+        return 1
+
+    print(
+        f"[sdd_compiler] verify-manual-equivalence OK: Gate 0A (Mode 0 viable, 0 alloc, <=256MiB) "
+        f"& Gate 0B (chore_ticks {m0.get('manual_chore_ticks')}->{m1.get('manual_chore_ticks')}, "
+        f"discretionary {m0.get('free_discretionary_ticks')}->{m1.get('free_discretionary_ticks')}) PASSED."
+    )
+    return 0
+
+
+def cmd_verify_mode_k(repo_root: Path) -> int:
+    errors: list[str] = []
+    web_root = repo_root / "core/1_simulation/src/web"
+    eink_css = web_root / "css/eink-1bit.css"
+    required_components = (
+        web_root / "components/oasis_qudt_si_localizer.js",
+        web_root / "components/col_shacl_form.js",
+        web_root / "components/col_readback_card.js",
+        web_root / "components/col_nutrition_label.js",
+        web_root / "components/col_accessibility_bar.js",
+    )
+
+    if not eink_css.is_file():
+        errors.append(f"Missing Mode K stylesheet: {eink_css}")
+    else:
+        css_txt = eink_css.read_text(encoding="utf-8")
+        for tok in ('data-theme="eink-1bit"', "#000000", "#ffffff", "44px"):
+            if tok not in css_txt:
+                errors.append(f"eink-1bit.css missing WCAG 2.2 AAA token '{tok}'")
+
+    for comp_path in required_components:
+        if not comp_path.is_file():
+            errors.append(f"Missing WebComponent kernel asset: {comp_path}")
+        else:
+            txt = comp_path.read_text(encoding="utf-8")
+            if "<progress" in txt:
+                errors.append(f"Prohibited <progress tag found in {comp_path.name}")
+
+    loc_js = web_root / "components/oasis_qudt_si_localizer.js"
+    if loc_js.is_file():
+        loc_txt = loc_js.read_text(encoding="utf-8")
+        if "1000000000000" not in loc_txt or "3600000000000" not in loc_txt:
+            errors.append("oasis_qudt_si_localizer.js missing exact 10^12 uJ/MJ or 3.6e12 uJ/kWh constants")
+
+    shell_html = repo_root / "core/1_simulation/src/shell_minimal.html"
+    companion_html = web_root / "companion/index.html"
+    companion_js = web_root / "js/companion_l6.js"
+    daemon_js = web_root / "js/daemon_client.js"
+    build_wasm_sh = repo_root / "core/1_simulation/src/build_wasm.sh"
+
+    for html_path in (shell_html, companion_html):
+        if not html_path.is_file():
+            errors.append(f"Missing HTML shell: {html_path}")
+            continue
+        html_txt = html_path.read_text(encoding="utf-8")
+        if "eink-1bit.css" not in html_txt:
+            errors.append(f"{html_path.name} does not link eink-1bit.css")
+        if "<progress" in html_txt:
+            errors.append(f"Prohibited <progress tag found in {html_path.name}")
+
+    if shell_html.is_file() and "Manual Mode" not in shell_html.read_text(encoding="utf-8"):
+        errors.append("shell_minimal.html missing calm Manual Mode badge copy")
+    if daemon_js.is_file():
+        dtxt = daemon_js.read_text(encoding="utf-8")
+        if "connectStack" not in dtxt or "Manual Mode" not in dtxt:
+            errors.append("daemon_client.js missing opt-in connectStack / Manual Mode badge")
+    if companion_js.is_file():
+        ctxt = companion_js.read_text(encoding="utf-8")
+        if "Start the 6 native daemons" in ctxt:
+            errors.append("companion_l6.js retains stale 'Start the 6 native daemons' nag string")
+        if "Connect the 9 native Sovereign Stack daemons" not in ctxt:
+            errors.append("companion_l6.js missing 'Connect the 9 native Sovereign Stack daemons' copy")
+        if "<progress" in ctxt:
+            errors.append("Prohibited <progress tag found in companion_l6.js")
+    if build_wasm_sh.is_file() and "web/components" not in build_wasm_sh.read_text(encoding="utf-8"):
+        errors.append("build_wasm.sh does not bundle web/components/")
+
+    if errors:
+        for err in errors:
+            print(f"[sdd_compiler] ERROR: {err}", file=sys.stderr)
+        return 1
+
+    print("[sdd_compiler] verify-mode-k OK: WCAG 2.2 AAA e-ink CSS, 4 <col-*> WebComponents, QUDT SI localizer, 0 <progress>, de-nagged shell verified.")
+    return 0
+
+
+def cmd_qualify(
+    repo_root: Path,
+    build_dir: Path | None,
+    manual_path: Path | None,
+    automated_path: Path | None,
+    out_path: Path | None,
+) -> int:
+    if cmd_validate_manifest(repo_root) != 0:
+        return 1
+    if cmd_validate_cgroups(repo_root) != 0:
+        return 1
+    if cmd_verify_mode_k(repo_root) != 0:
+        return 1
+
+    binaries_ok = False
+    if build_dir is not None and (build_dir / "CMakeFiles/col_telemetryd.dir").is_dir():
+        if cmd_verify_binaries(repo_root, build_dir) != 0:
+            return 1
+        binaries_ok = True
+
+    gate0_ok = False
+    if manual_path is not None and automated_path is not None:
+        if cmd_verify_manual_equivalence(manual_path, automated_path) != 0:
+            return 1
+        gate0_ok = True
+
+    report = {
+        "schema": "collective.sdd_qualify.v1",
+        "manifestVerified": True,
+        "cgroupsVerified": True,
+        "modeKVerified": True,
+        "binariesVerified": binaries_ok,
+        "gate0Verified": gate0_ok,
+        "passed": True,
+    }
+    if out_path is not None:
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        out_path.write_text(canonical_rfc8785(report) + "\n", encoding="utf-8")
+    print(f"[sdd_compiler] qualify OK: manifest=1 cgroups=1 modeK=1 binaries={int(binaries_ok)} gate0={int(gate0_ok)}")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     args = build_arg_parser().parse_args(argv)
     repo_root = args.repo_root.resolve()
@@ -632,6 +846,18 @@ def main(argv: list[str] | None = None) -> int:
         return cmd_compile_policy(args.input.resolve(), args.out.resolve())
     if args.command == "compile-upward":
         return cmd_compile_upward(args.trace.resolve(), args.out_dir.resolve())
+    if args.command == "verify-manual-equivalence":
+        return cmd_verify_manual_equivalence(args.manual.resolve(), args.automated.resolve())
+    if args.command == "verify-mode-k":
+        return cmd_verify_mode_k(repo_root)
+    if args.command == "qualify":
+        return cmd_qualify(
+            repo_root,
+            args.build_dir.resolve() if args.build_dir else None,
+            args.manual.resolve() if args.manual else None,
+            args.automated.resolve() if args.automated else None,
+            args.out.resolve() if args.out else None,
+        )
     return 1
 
 

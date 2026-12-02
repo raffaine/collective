@@ -246,10 +246,10 @@
 
           <div class="l6-tab-viewport">
             <div id="l6-offline-banner" class="l6-offline-banner hidden">
-              <div style="font-weight:800;margin-bottom:4px;">🟠 Native POSIX Daemons Offline (:8090)</div>
-              <div>Start the 6 native daemons to populate live L2–L7 state:</div>
+              <div style="font-weight:800;margin-bottom:4px;">🧭 Manual Mode — Stack/L6 Tools Optional (:8090)</div>
+              <div>Connect the 9 native Sovereign Stack daemons (optional — Oasis runs fully in Manual Mode):</div>
               <code style="display:block;margin:6px 0;padding:5px 7px;background:rgba(0,0,0,0.45);border-radius:4px;color:#a7f3d0;">./scripts/run_native_daemons.sh start</code>
-              <button type="button" class="l6-btn amber" id="l6-retry-conn-btn">↻ Retry Connection Now</button>
+              <button type="button" class="l6-btn amber" id="l6-retry-conn-btn">↻ Connect Optional Stack</button>
             </div>
 
             <!-- TAB 1: NEEDS & REQUESTS -->

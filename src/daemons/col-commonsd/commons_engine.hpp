@@ -36,6 +36,14 @@
 #include "storaged_engine.hpp"
 #endif
 
+#if __has_include("v51_observation_ingestor.hpp")
+#include "v51_observation_ingestor.hpp"
+#elif __has_include("../../stack/v51_observation_ingestor.hpp")
+#include "../../stack/v51_observation_ingestor.hpp"
+#else
+#include "../../../src/stack/v51_observation_ingestor.hpp"
+#endif
+
 namespace oasis::commons {
 
 // ============================================================================
@@ -2445,6 +2453,27 @@ public:
         out.valid = true;
         return out;
     }
+};
+
+class CommonsFitnessArchive {
+public:
+    void RecordFitnessSnapshot(const oasis::stack::NodeFitnessVectorV50& fitness) {
+        archive_[fitness.sim_ticks] = fitness;
+    }
+
+    [[nodiscard]] size_t Count() const noexcept { return archive_.size(); }
+
+    [[nodiscard]] bool TryGet(uint64_t tick, oasis::stack::NodeFitnessVectorV50& out) const noexcept {
+        const auto it = archive_.find(tick);
+        if (it == archive_.end()) {
+            return false;
+        }
+        out = it->second;
+        return true;
+    }
+
+private:
+    std::map<uint64_t, oasis::stack::NodeFitnessVectorV50> archive_{};
 };
 
 } // namespace oasis::commons

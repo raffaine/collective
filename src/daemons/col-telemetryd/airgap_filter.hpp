@@ -4,6 +4,13 @@
 #include <string_view>
 #include <type_traits>
 #include "uhai/uhai_ring_buffer.hpp"
+#if __has_include("v51_observation_ingestor.hpp")
+#include "v51_observation_ingestor.hpp"
+#elif __has_include("../../stack/v51_observation_ingestor.hpp")
+#include "../../stack/v51_observation_ingestor.hpp"
+#else
+#include "../../../src/stack/v51_observation_ingestor.hpp"
+#endif
 
 namespace oasis::airgap {
 
@@ -245,12 +252,20 @@ static_assert(alignof(HardwareFleetProvenanceBandV50) == 8,
     return HardwareAirgapFilter::EvaluateFleetProvenanceBand(quality_flag);
 }
 
+[[nodiscard]] inline AirgapDecision EvaluateSitlObservationIsolation(
+    HardwareAirgapFilter&               filter,
+    const oasis::uhai::ActuatorCommand& cmd
+) noexcept {
+    return filter.Evaluate(cmd.quality_flag);
+}
+
 } // namespace oasis::airgap
 
 namespace collective::l2 {
     using oasis::airgap::EnvelopeHazardClass;
     using oasis::airgap::EnvelopingPartitionTelemetryFrameV50;
     using oasis::airgap::EvaluateFleetProvenanceBand;
+    using oasis::airgap::EvaluateSitlObservationIsolation;
     using oasis::airgap::HardwareAirgapFilter;
     using oasis::airgap::HardwareFleetProvenanceBandV50;
     using oasis::airgap::ProvenanceDecision;
@@ -262,6 +277,7 @@ namespace oasis::uhai {
     using oasis::airgap::EnvelopeHazardClass;
     using oasis::airgap::EnvelopingPartitionTelemetryFrameV50;
     using oasis::airgap::EvaluateFleetProvenanceBand;
+    using oasis::airgap::EvaluateSitlObservationIsolation;
     using oasis::airgap::HardwareAirgapFilter;
     using oasis::airgap::HardwareFleetProvenanceBandV50;
     using oasis::airgap::ProvenanceDecision;
@@ -273,6 +289,7 @@ namespace uhai {
     using oasis::airgap::EnvelopeHazardClass;
     using oasis::airgap::EnvelopingPartitionTelemetryFrameV50;
     using oasis::airgap::EvaluateFleetProvenanceBand;
+    using oasis::airgap::EvaluateSitlObservationIsolation;
     using oasis::airgap::HardwareAirgapFilter;
     using oasis::airgap::HardwareFleetProvenanceBandV50;
     using oasis::airgap::ProvenanceDecision;

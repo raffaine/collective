@@ -36,6 +36,14 @@
 #pragma GCC diagnostic pop
 #endif
 
+#if __has_include("v51_observation_ingestor.hpp")
+#include "v51_observation_ingestor.hpp"
+#elif __has_include("../../stack/v51_observation_ingestor.hpp")
+#include "../../stack/v51_observation_ingestor.hpp"
+#else
+#include "../../../src/stack/v51_observation_ingestor.hpp"
+#endif
+
 namespace collective::l5 {
 
 /**
@@ -2229,6 +2237,22 @@ public:
             threshold_t, group_pub, msg, commits, r2_shares, all_participants, out_ed25519_sig);
     }
 };
+
+[[nodiscard]] inline uint64_t AttestNodePolicyProfile(
+    const oasis::stack::NodePolicyProfileV50& policy
+) noexcept {
+    uint64_t h = oasis::stack::SimPhysicalObservationIngestor::ComputeFnv1aMix(
+        policy.node_id_hash,
+        policy.policy_cid_prefix
+    );
+    h = oasis::stack::SimPhysicalObservationIngestor::ComputeFnv1aMix(h, policy.min_food_kcal_reserve);
+    h = oasis::stack::SimPhysicalObservationIngestor::ComputeFnv1aMix(h, policy.min_water_reserve_ml);
+    h = oasis::stack::SimPhysicalObservationIngestor::ComputeFnv1aMix(
+        h,
+        (static_cast<uint64_t>(policy.quorum_tier) << 32u) | policy.policy_epoch
+    );
+    return h;
+}
 
 } // namespace collective::l5
 

@@ -194,13 +194,8 @@
         return !isLookId(id) && !isInspectId(id);
       });
 
-      const bpmnBlockedCount = Number(data.bpmn_blocked_count || 0);
-      const bpmnChoreographyNote = bpmnBlockedCount > 0
-        ? `<div class="committed-empty" style="margin-top:6px;border-top:1px dashed rgba(148,163,184,0.18);padding-top:6px;">🔒 ${bpmnBlockedCount} production step${bpmnBlockedCount === 1 ? '' : 's'} gated by BPMN workflow tokens — approve a Decision or check the active step in L6 Companion.</div>`
-        : '';
-
       const affordanceButtonsHtml = domainAffordances.length === 0
-        ? `<div class="committed-empty">No physical actions currently unlocked at this station. Use Look or Inspect above.</div>${bpmnChoreographyNote}`
+        ? `<div class="committed-empty">No physical actions currently available at this station. Use Look or Inspect above.</div>`
         : domainAffordances.map((aff, idx) => {
             const affId = aff.affordance_id || aff.id || `aff_${idx}`;
             const label = aff.label || aff.title || affId;
@@ -268,16 +263,25 @@
                 ${badges.length > 0 ? `<div class="ctx-aff-badges">${badges.join('')}</div>` : ''}
               </button>
             `;
-          }).join('') + bpmnChoreographyNote;
+          }).join('');
 
+      const isOutdoorSoilOrTurfMat =
+        Number(data.material_id) === 4 ||
+        Number(data.material_id) === 67 ||
+        Number(data.material_id) === 19;
+      const roomTagStr = String(data.room_tag || '').toLowerCase();
       const isBackyardLawnTile =
         coords.x !== null &&
         coords.z !== null &&
-        coords.x >= 18 &&
-        coords.x <= 24 &&
-        coords.z >= 2 &&
-        coords.z <= 14 &&
-        (!data.archetype_id || data.archetype_id === '' || data.archetype_id === 'arch.raised_garden_bed');
+        coords.x >= -128 &&
+        coords.x <= 255 &&
+        coords.z >= -128 &&
+        coords.z <= 255 &&
+        roomTagStr.indexOf('room.') !== 0 &&
+        (data.archetype_id === 'arch.yard_earthwork_plot' ||
+          data.archetype_id === 'arch.raised_garden_bed' ||
+          ((!data.archetype_id || data.archetype_id === '' || data.archetype_id === 'arch.structural_voxel') &&
+            isOutdoorSoilOrTurfMat));
 
       const backyardPlotStakeHtml = isBackyardLawnTile
         ? `
@@ -366,8 +370,8 @@
           const dims = String(btn.getAttribute('data-stake-plot') || '1x2').split('x');
           const w = Math.max(1, Math.min(4, Number(dims[0] || 1)));
           const l = Math.max(1, Math.min(4, Number(dims[1] || 2)));
-          const ox = Math.max(18, Math.min(24, Number(coords.x || 20)));
-          const oz = Math.max(2, Math.min(14, Number(coords.z || 4)));
+          const ox = Math.max(-128, Math.min(255, Number(coords.x ?? 20)));
+          const oz = Math.max(-128, Math.min(255, Number(coords.z ?? 4)));
           if (window.OasisDaemonClient && typeof window.OasisDaemonClient.setGardenPlotScope === 'function') {
             window.OasisDaemonClient.setGardenPlotScope(ox, oz, w, l);
           }

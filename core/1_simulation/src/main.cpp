@@ -39,7 +39,9 @@ namespace {
 [[nodiscard]] oasis::engine::app::OasisAppConfig ParseCliArguments(
     int          argc,
     char*        argv[],
-    std::string& out_trace_export_path
+    std::string& out_trace_export_path,
+    std::string& out_obs_json_path,
+    std::string& out_obs_bin_path
 ) {
     oasis::engine::app::OasisAppConfig config{};
 
@@ -71,6 +73,14 @@ namespace {
             out_trace_export_path = std::string(argv[++i]);
         } else if (arg.starts_with("--export-trace=")) {
             out_trace_export_path = std::string(arg.substr(15u));
+        } else if (arg == "--export-obs-json" && (i + 1) < argc && argv[i + 1] != nullptr) {
+            out_obs_json_path = std::string(argv[++i]);
+        } else if (arg.starts_with("--export-obs-json=")) {
+            out_obs_json_path = std::string(arg.substr(18u));
+        } else if (arg == "--export-obs-bin" && (i + 1) < argc && argv[i + 1] != nullptr) {
+            out_obs_bin_path = std::string(argv[++i]);
+        } else if (arg.starts_with("--export-obs-bin=")) {
+            out_obs_bin_path = std::string(arg.substr(17u));
         } else if (arg == "--map" && (i + 1) < argc && argv[i + 1] != nullptr) {
             config.map_path = std::string(argv[++i]);
         } else if (arg.starts_with("--map=")) {
@@ -90,7 +100,11 @@ namespace {
 int main(int argc, char* argv[]) {
     spdlog::set_level(spdlog::level::info);
     std::string trace_export_path{};
-    oasis::engine::app::OasisAppConfig config = ParseCliArguments(argc, argv, trace_export_path);
+    std::string obs_json_path{};
+    std::string obs_bin_path{};
+    oasis::engine::app::OasisAppConfig config = ParseCliArguments(
+        argc, argv, trace_export_path, obs_json_path, obs_bin_path
+    );
 
 #ifdef __EMSCRIPTEN__
     auto* app = new oasis::engine::app::OasisApplication(std::move(config));
@@ -122,6 +136,30 @@ int main(int argc, char* argv[]) {
         trace_out << app->ExportFailureTraceJson();
         trace_out.flush();
         spdlog::info("[Oasis Engine] Exported simulation trace JSON to {}", trace_export_path);
+    }
+    if (!obs_json_path.empty() || !obs_bin_path.empty()) {
+        const auto obs = app->CapturePhysicalObservationSnapshot();
+        if (!obs_json_path.empty()) {
+            std::ofstream obs_json_out(obs_json_path, std::ios::binary | std::ios::trunc);
+            if (!obs_json_out.is_open()) {
+                spdlog::error("[Oasis Engine] Failed to export observation JSON to {}", obs_json_path);
+                return 1;
+            }
+            obs_json_out << oasis::uhai::SerializeObservationJson(obs);
+            obs_json_out.flush();
+            spdlog::info("[Oasis Engine] Exported 144 B observation JSON to {}", obs_json_path);
+        }
+        if (!obs_bin_path.empty()) {
+            std::ofstream obs_bin_out(obs_bin_path, std::ios::binary | std::ios::trunc);
+            if (!obs_bin_out.is_open()) {
+                spdlog::error("[Oasis Engine] Failed to export observation binary to {}", obs_bin_path);
+                return 1;
+            }
+            const auto bytes = oasis::uhai::SerializeObservationBytes(obs);
+            obs_bin_out.write(reinterpret_cast<const char*>(bytes.data()), static_cast<std::streamsize>(bytes.size()));
+            obs_bin_out.flush();
+            spdlog::info("[Oasis Engine] Exported 144 B observation binary to {}", obs_bin_path);
+        }
     }
     return rc;
 #endif

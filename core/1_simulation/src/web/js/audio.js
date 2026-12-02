@@ -11,11 +11,16 @@
   const OasisAudio = {
     ctx: null,
     masterGain: null,
+    exteriorGain: null,
+    exteriorLowpass: null,
+    interiorGain: null,
     windGain: null,
     windFilter: null,
     enabled: false,
+    latchClosed: true,
     timeWarp: 1,
     isDaytime: true,
+    lastSomaticFrame: null,
     _ambientTimer: null,
     _birdTimer: null,
 
@@ -27,6 +32,21 @@
         this.masterGain = this.ctx.createGain();
         this.masterGain.gain.value = 0.0;
         this.masterGain.connect(this.ctx.destination);
+
+        this.interiorGain = this.ctx.createGain();
+        this.interiorGain.gain.value = 1.0;
+        this.interiorGain.connect(this.masterGain);
+
+        this.exteriorLowpass = this.ctx.createBiquadFilter();
+        this.exteriorLowpass.type = 'lowpass';
+        this.exteriorLowpass.frequency.value = this.latchClosed ? 190 : 18000;
+        this.exteriorLowpass.Q.value = 0.707;
+
+        this.exteriorGain = this.ctx.createGain();
+        this.exteriorGain.gain.value = this.latchClosed ? 0.10 : 1.0;
+
+        this.exteriorLowpass.connect(this.exteriorGain);
+        this.exteriorGain.connect(this.masterGain);
         this._setupWindLayer();
       }
       if (this.ctx.state === 'suspended') {
@@ -70,7 +90,7 @@
 
       source.connect(this.windFilter);
       this.windFilter.connect(this.windGain);
-      this.windGain.connect(this.masterGain);
+      this.windGain.connect(this.exteriorLowpass || this.masterGain);
       source.start();
     },
 
@@ -131,7 +151,7 @@
       osc.connect(gain);
       overtone.connect(overtoneGain);
       overtoneGain.connect(gain);
-      gain.connect(this.masterGain);
+      gain.connect(this.interiorGain || this.masterGain);
 
       osc.start(now);
       overtone.start(now);
@@ -156,7 +176,7 @@
       gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.16);
 
       osc.connect(gain);
-      gain.connect(this.masterGain);
+      gain.connect(this.exteriorLowpass || this.masterGain);
       osc.start(now);
       osc.stop(now + 0.18);
     },
@@ -199,6 +219,113 @@
       }
     },
 
+    setLatchClosed(closed) {
+      const next = Boolean(closed);
+      const changed = this.latchClosed !== next;
+      this.latchClosed = next;
+      if (this.ctx && this.exteriorLowpass && this.exteriorGain) {
+        const now = this.ctx.currentTime;
+        const targetHz = this.latchClosed ? 190 : 18000;
+        const targetGain = this.latchClosed ? 0.10 : 1.0;
+        try {
+          this.exteriorLowpass.frequency.setValueAtTime(this.exteriorLowpass.frequency.value, now);
+          this.exteriorLowpass.frequency.linearRampToValueAtTime(targetHz, now + 0.045);
+          this.exteriorGain.gain.setValueAtTime(this.exteriorGain.gain.value, now);
+          this.exteriorGain.gain.linearRampToValueAtTime(targetGain, now + 0.045);
+        } catch (_) {
+          this.exteriorLowpass.frequency.value = targetHz;
+          this.exteriorGain.gain.value = targetGain;
+        }
+      }
+      if (changed && this.enabled) {
+        this.playEventBit(0);
+      }
+      return this.latchClosed;
+    },
+
+    applySomaticFrame(frame) {
+      if (!frame || typeof frame !== 'object') return;
+      this.lastSomaticFrame = frame;
+      if (frame.day_hour !== undefined) {
+        this.setDayPhase(frame.day_hour);
+      }
+      if (frame.warp_multiplier !== undefined) {
+        this.setTimeWarp(frame.warp_multiplier);
+      }
+      if (frame.latch_closed !== undefined) {
+        const closed = Boolean(frame.latch_closed);
+        if (closed !== this.latchClosed) {
+          this.setLatchClosed(closed);
+        }
+      }
+      const mask = Number(frame.event_mask || 0) >>> 0;
+      if (mask !== 0 && this.enabled && this._ensureContext()) {
+        for (let b = 0; b <= 9; b += 1) {
+          if ((mask & (1 << b)) !== 0) {
+            this.playEventBit(b);
+          }
+        }
+      }
+    },
+
+    playEventBit(bitIndex) {
+      if (!this.enabled || !this._ensureContext()) return;
+      const now = this.ctx.currentTime;
+      const destInterior = this.interiorGain || this.masterGain;
+      const destExterior = this.exteriorLowpass || this.masterGain;
+      const tone = (freqA, freqB, dur, type, peak, bus) => {
+        const osc = this.ctx.createOscillator();
+        const g = this.ctx.createGain();
+        osc.type = type || 'sine';
+        osc.frequency.setValueAtTime(freqA, now);
+        osc.frequency.exponentialRampToValueAtTime(Math.max(40, freqB), now + dur);
+        g.gain.setValueAtTime(peak || 0.06, now);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + dur + 0.02);
+        osc.connect(g);
+        g.connect(bus || destInterior);
+        osc.start(now);
+        osc.stop(now + dur + 0.03);
+      };
+      switch (Number(bitIndex)) {
+        case 0: // BRASS_LATCH_CLICK
+          tone(1420, 480, 0.04, 'triangle', 0.09, destInterior);
+          break;
+        case 1: // BOWL_DOWNSHIFT_CHIME
+          tone(660, 440, 0.22, 'sine', 0.07, destInterior);
+          break;
+        case 2: // BURNOUT_EXHALE_CLATTER
+          tone(210, 95, 0.16, 'triangle', 0.08, destInterior);
+          break;
+        case 3: // SCORCH_HISS
+          tone(2400, 950, 0.14, 'sawtooth', 0.04, destInterior);
+          break;
+        case 4: // WORK_BEE_STRUM
+          this._playMarimbaNote(392.00, 0.07);
+          window.setTimeout(() => this._playMarimbaNote(493.88, 0.065), 60);
+          window.setTimeout(() => this._playMarimbaNote(587.33, 0.07), 120);
+          break;
+        case 5: // MONTAGE_CHORD
+          this._playMarimbaNote(261.63, 0.075);
+          this._playMarimbaNote(329.63, 0.065);
+          this._playMarimbaNote(392.00, 0.065);
+          break;
+        case 6: // COMPANION_CALM
+          tone(523.25, 392.00, 0.28, 'sine', 0.055, destInterior);
+          break;
+        case 7: // BREAKER_CLACK
+          tone(920, 260, 0.05, 'square', 0.05, destInterior);
+          break;
+        case 8: // TRUCK_DOPPLER_HORN (routed through exterior lowpass!)
+          tone(265, 228, 0.24, 'sawtooth', 0.055, destExterior);
+          break;
+        case 9: // D5_DROP_CLATTER
+          tone(160, 72, 0.14, 'triangle', 0.085, destInterior);
+          break;
+        default:
+          break;
+      }
+    },
+
     syncToggleButtons() {
       const btn = document.getElementById('btn-audio-toggle');
       if (btn) {
@@ -218,7 +345,7 @@
       gain.gain.setValueAtTime(0.05, now);
       gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.055);
       osc.connect(gain);
-      gain.connect(this.masterGain);
+      gain.connect(this.interiorGain || this.masterGain);
       osc.start(now);
       osc.stop(now + 0.06);
     },
@@ -247,7 +374,7 @@
       gain.gain.setValueAtTime(0.11, now);
       gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.11);
       osc.connect(gain);
-      gain.connect(this.masterGain);
+      gain.connect(this.interiorGain || this.masterGain);
       osc.start(now);
       osc.stop(now + 0.12);
     },
@@ -263,7 +390,7 @@
       gain.gain.setValueAtTime(0.06, now);
       gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.11);
       osc.connect(gain);
-      gain.connect(this.masterGain);
+      gain.connect(this.interiorGain || this.masterGain);
       osc.start(now);
       osc.stop(now + 0.12);
     },

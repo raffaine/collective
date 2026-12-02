@@ -13,100 +13,94 @@ struct CameraUniforms {
 @group(0) @binding(0)
 var<uniform> camera : CameraUniforms;
 
-struct DynamicVoxel {
-    pos : vec3<i32>,
-    material_id : u32,
-};
-
-struct DynamicVoxelStore {
-    count : u32,
-    min_x : i32,
-    min_y : i32,
-    min_z : i32,
-    max_x : i32,
-    max_y : i32,
-    max_z : i32,
-    _pad : u32,
-    voxels : array<DynamicVoxel, 1024>,
-};
-
-@group(0) @binding(1)
-var<storage, read> dynamic_voxels : DynamicVoxelStore;
-
-struct WorldChunkBuffer {
-    is_loaded : u32,      // 1u when populated by IMapProvider (Static JSON or Procedural Generator)
-    origin_x  : i32,      // e.g. -16
-    origin_y  : i32,      // e.g. -2 (includes subsurface strata y = -2..-1!)
-    origin_z  : i32,      // e.g. -8
-    size_x    : u32,      // 64
-    size_y    : u32,      // 16 (covers y in [-2..13])
-    size_z    : u32,      // 32 (covers z in [-8..23])
-    flags     : u32,      // bit 0: enable distant neighbor fog silhouettes outside loaded chunk
-    cells     : array<u32, 32768>, // 64 * 16 * 32 = 32,768 O(1) voxel material IDs
+struct ChunkWindowMeta {
+    is_loaded : u32,
+    origin_y : i32,
+    window_min_cx : i32,
+    window_min_cz : i32,
+    dim_cx : u32,
+    dim_cy : u32,
+    dim_cz : u32,
+    active_chunk_count : u32,
+    flags : u32,
+    fog_receded_radius_m : u32,
+    horizon_flare_bp : u32,
+    epoch_wave_phase_bp : u32,
+    founder_cx : i32,
+    founder_cz : i32,
+    generation : u32,
+    reserved_u32 : u32,
+    page_table : array<u32, 512>,
 };
 
 @group(0) @binding(2)
-var<storage, read> world_chunk : WorldChunkBuffer;
+var<storage, read> chunk_meta : ChunkWindowMeta;
 
-fn is_inside_loaded_chunk(pos: vec3<i32>) -> bool {
-    if (world_chunk.is_loaded == 0u) {
-        return false;
+@group(0) @binding(3)
+var<storage, read> chunk_atlas : array<u32>;
+
+struct RenderEntityGpu {
+    pos_yaw : vec4<f32>,
+    vel_anim : vec4<f32>,
+    kind_state : vec4<u32>,
+    extra_vec : vec4<f32>,
+};
+
+struct RenderEntityStoreGpu {
+    count : u32,
+    selected_idx : u32,
+    tile_origin_x : i32,
+    tile_origin_z : i32,
+    tile_size_m : u32,
+    generation : u32,
+    flags : u32,
+    reserved_u32 : u32,
+    tile_bitmask : array<u32, 2048>,
+    entities : array<RenderEntityGpu, 256>,
+};
+
+@group(0) @binding(4)
+var<storage, read> entity_store : RenderEntityStoreGpu;
+
+fn entity_tile_active_for_pos(px: f32, pz: f32, ei: u32) -> bool {
+    let ts = max(1, i32(entity_store.tile_size_m));
+    let tx = clamp(i32(floor((px - f32(entity_store.tile_origin_x)) / f32(ts))), 0, 15);
+    let tz = clamp(i32(floor((pz - f32(entity_store.tile_origin_z)) / f32(ts))), 0, 15);
+    let base = (u32(tz) * 16u + u32(tx)) * 8u;
+    let word = ei >> 5u;
+    let bit = 1u << (ei & 31u);
+    return (entity_store.tile_bitmask[base + word] & bit) != 0u;
+}
+
+fn floor_div32(v: i32) -> i32 {
+    return select((v - 31) / 32, v / 32, v >= 0);
+}
+
+fn get_chunk_slot(cx: i32, cz: i32) -> u32 {
+    if (chunk_meta.is_loaded == 0u) {
+        return 0xFFFFFFFFu;
     }
-    let lx = pos.x - world_chunk.origin_x;
-    let ly = pos.y - world_chunk.origin_y;
-    let lz = pos.z - world_chunk.origin_z;
-    return lx >= 0 && lx < i32(world_chunk.size_x) &&
-           ly >= 0 && ly < i32(world_chunk.size_y) &&
-           lz >= 0 && lz < i32(world_chunk.size_z);
+    let gx = cx - chunk_meta.window_min_cx;
+    let gz = cz - chunk_meta.window_min_cz;
+    if (gx < 0 || gx >= i32(chunk_meta.dim_cx) || gz < 0 || gz >= i32(chunk_meta.dim_cz)) {
+        return 0xFFFFFFFFu;
+    }
+    let pt_idx = u32(gz) * chunk_meta.dim_cx + u32(gx);
+    if (pt_idx >= 512u) {
+        return 0xFFFFFFFFu;
+    }
+    return chunk_meta.page_table[pt_idx];
 }
 
 fn is_inside_loaded_chunk_xz(pos: vec3<i32>) -> bool {
-    if (world_chunk.is_loaded == 0u) {
-        return false;
-    }
-    let lx = pos.x - world_chunk.origin_x;
-    let lz = pos.z - world_chunk.origin_z;
-    return lx >= 0 && lx < i32(world_chunk.size_x) &&
-           lz >= 0 && lz < i32(world_chunk.size_z);
-}
-
-fn get_loaded_chunk_material(pos: vec3<i32>) -> u32 {
-    let lx = u32(pos.x - world_chunk.origin_x);
-    let ly = u32(pos.y - world_chunk.origin_y);
-    let lz = u32(pos.z - world_chunk.origin_z);
-    let idx = (ly * world_chunk.size_z + lz) * world_chunk.size_x + lx;
-    if (idx >= 32768u) {
-        return 0u;
-    }
-    return world_chunk.cells[idx] & 0xFFu;
+    return get_chunk_slot(floor_div32(pos.x), floor_div32(pos.z)) != 0xFFFFFFFFu;
 }
 
 fn is_playable_chunk_cell(pos: vec3<i32>) -> bool {
-    if (world_chunk.is_loaded != 0u) {
+    if (chunk_meta.is_loaded != 0u) {
         return is_inside_loaded_chunk_xz(pos);
     }
     return pos.x >= 4 && pos.x <= 26 && pos.z >= 0 && pos.z <= 15;
-}
-
-fn get_dynamic_voxel_material(pos : vec3<i32>) -> u32 {
-    let count = dynamic_voxels.count;
-    if (count == 0u) {
-        return 0u;
-    }
-    // Fast AABB early rejection
-    if (pos.x < dynamic_voxels.min_x || pos.x > dynamic_voxels.max_x ||
-        pos.y < dynamic_voxels.min_y || pos.y > dynamic_voxels.max_y ||
-        pos.z < dynamic_voxels.min_z || pos.z > dynamic_voxels.max_z) {
-        return 0u;
-    }
-    let limit = min(count, 1024u);
-    for (var i = 0u; i < limit; i = i + 1u) {
-        let v = dynamic_voxels.voxels[i];
-        if (v.pos.x == pos.x && v.pos.y == pos.y && v.pos.z == pos.z) {
-            return v.material_id;
-        }
-    }
-    return 0u;
 }
 
 struct VertexOutput {
@@ -133,132 +127,40 @@ fn vs_main(@builtin(vertex_index) vertex_index : u32) -> VertexOutput {
     return out;
 }
 
-// Generic Sealed Exterior Neighbor Silhouettes for Distant Horizon Fog (outside loaded WorldChunkBuffer)
-fn get_distant_neighbor_silhouette_material(pos: vec3<i32>) -> u32 {
-    let absX = abs(pos.x);
-    if (absX > 64) {
+// 16 MiB ChunkAtlasBuffer Voxel Lookup (ZERO fake neighbor silhouettes)
+fn get_voxel_material(pos: vec3<i32>) -> u32 {
+    if (chunk_meta.is_loaded == 0u) {
         return 0u;
     }
-    let lotZ = (pos.z % 16 + 16) % 16;
-
-    // Subsurface Horizon Continuity outside loaded chunk
-    if (pos.y == -2) {
-        return 64u; // STRATA_CLAY_SUBSOIL
+    let ly = pos.y - chunk_meta.origin_y;
+    if (ly < 0 || ly >= 32) {
+        return 0u;
     }
-    if (pos.y == -1) {
-        if (absX <= 5) {
-            return 65u; // STRATA_COMPACTED_GRAVEL_PAD
-        }
-        return 67u; // STRATA_TOPSOIL_LOAM
+    let cx = floor_div32(pos.x);
+    let cz = floor_div32(pos.z);
+    let slot = get_chunk_slot(cx, cz);
+    if (slot == 0xFFFFFFFFu) {
+        return 0u;
     }
-
-    // Layer 0: Street, Sidewalks, Driveways & Distant Neighbor Lawn
-    if (pos.y == 0) {
-        if (absX <= 3) {
-            if (pos.x == 0 && (pos.z % 4 >= 2 || pos.z % 4 <= -2)) {
-                return 2u; // Yellow centerline
-            }
-            return 1u; // Asphalt roadway
-        }
-        if (absX == 4 || absX == 5) {
-            return 3u; // Concrete sidewalk/curbs
-        }
-        if (absX >= 6 && absX <= 8 && lotZ >= 1 && lotZ <= 3) {
-            return 3u; // Concrete driveway
-        }
-        return 4u; // Neighbor lawn ground
-    }
-
-    // Distant Electrical Grid Infrastructure in Fog
-    if (pos.y >= 1 && pos.y <= 8 && (pos.z < -2 || pos.z > 14)) {
-        if (pos.x == 5 && lotZ == 0 && pos.y <= 7) {
-            return 8u;
-        }
-        if (pos.x >= 4 && pos.x <= 6 && lotZ == 0 && pos.y == 7) {
-            return 8u;
-        }
-        if (pos.x == 5 && lotZ == 1 && pos.y == 6) {
-            return 9u;
-        }
-        if (pos.x == 4 && pos.y == 7 && pos.z >= -10 && pos.z <= 40) {
-            return 9u;
-        }
-    }
-
-    // Generic Sealed Exterior Neighbor House Shells (zero interior furniture)
-    if (absX >= 9 && absX <= 17 && lotZ >= 2 && lotZ <= 10) {
-        if (pos.y >= 4 && pos.y <= 6) {
-            let roof_inset = pos.y - 3;
-            if (absX >= (9 + roof_inset) && absX <= (17 - roof_inset) &&
-                lotZ >= (2 + roof_inset) && lotZ <= (10 - roof_inset)) {
-                return 6u;
-            }
-        }
-        if (pos.y >= 1 && pos.y <= 3) {
-            if ((absX == 9 || absX == 17) && lotZ == 6 && pos.y <= 2) {
-                return 15u;
-            }
-            if (pos.y == 2 &&
-                (((absX == 9 || absX == 17) && (lotZ == 4 || lotZ == 8)) ||
-                 ((lotZ == 2 || lotZ == 10) && (absX == 11 || absX == 15)))) {
-                return 7u;
-            }
-            if (absX == 9 || absX == 17 || lotZ == 2 || lotZ == 10) {
-                return 5u;
-            }
-        }
-    }
-
-    // Distant Neighbor Boundary Fences & Trees/Shrubs
-    if (pos.y == 1 && (lotZ == 15 || lotZ == 1) && absX >= 7 && absX <= 20) {
-        return 10u;
-    }
-    if (pos.y >= 1 && pos.y <= 3) {
-        let is_tree_xz = (absX == 7 && lotZ == 14) ||
-                         (absX == 21 && (lotZ == 4 || lotZ == 12));
-        if (is_tree_xz) {
-            if (pos.y == 1) { return 35u; }
-            return 36u;
-        }
-        if (pos.y == 1 && absX == 8 && (lotZ == 11 || lotZ == 12)) {
-            return 38u;
-        }
-    }
-
-    return 0u;
-}
-
-// Map-Agnostic O(1) Voxel Material Lookup via WorldChunkBuffer + DynamicVoxelStore
-fn get_voxel_material(pos: vec3<i32>) -> u32 {
-    let dyn_mat = get_dynamic_voxel_material(pos);
-    if (dyn_mat != 0u) {
-        return dyn_mat;
-    }
-
-    if (is_inside_loaded_chunk(pos)) {
-        return get_loaded_chunk_material(pos);
-    }
-
-    if (world_chunk.is_loaded != 0u) {
-        if (is_inside_loaded_chunk_xz(pos) || (world_chunk.flags & 1u) == 0u) {
-            return 0u;
-        }
-    }
-
-    return get_distant_neighbor_silhouette_material(pos);
+    let lx = u32(pos.x - cx * 32);
+    let lz = u32(pos.z - cz * 32);
+    let idx = slot * 32768u + lx + u32(ly) * 32u + lz * 1024u;
+    return chunk_atlas[idx] & 0xFFu;
 }
 
 fn get_sky_color(rd: vec3<f32>) -> vec3<f32> {
     let diurnal_phase = sin(camera.avatar_pos.w * 0.01308997) * 0.5 + 0.5;
+    let flare_w = clamp(f32(chunk_meta.horizon_flare_bp) / 10000.0, 0.0, 1.0);
+    let epoch_w = clamp(f32(chunk_meta.epoch_wave_phase_bp) / 10000.0, 0.0, 1.0);
     let day_top = vec3<f32>(0.18, 0.44, 0.78);
     let dusk_top = vec3<f32>(0.10, 0.18, 0.38);
     let day_horizon = vec3<f32>(0.72, 0.85, 0.96);
     let dusk_horizon = vec3<f32>(0.84, 0.54, 0.40);
-    let sky_top = mix(dusk_top, day_top, diurnal_phase);
-    let sky_horizon = mix(dusk_horizon, day_horizon, diurnal_phase);
+    let sky_top = mix(dusk_top, day_top, diurnal_phase) + vec3<f32>(0.02, 0.06, 0.12) * epoch_w;
+    let sky_horizon = mix(dusk_horizon, day_horizon, diurnal_phase) + vec3<f32>(0.14, 0.08, 0.02) * flare_w;
     let t = clamp(rd.y * 0.5 + 0.5, 0.0, 1.0);
     let sun_dir = normalize(vec3<f32>(0.5, 0.8, -0.4));
-    let sun_glow = pow(max(dot(rd, sun_dir), 0.0), 24.0) * 0.38 * diurnal_phase;
+    let sun_glow = pow(max(dot(rd, sun_dir), 0.0), 24.0) * (0.38 * diurnal_phase + 0.22 * flare_w);
     return mix(sky_horizon, sky_top, t) + vec3<f32>(1.0, 0.94, 0.78) * sun_glow;
 }
 
@@ -952,7 +854,7 @@ fn trace_sun_shadow(origin: vec3<f32>, sun_dir: vec3<f32>, z_cutaway: i32) -> f3
     if (sStep.z > 0) { sSide.z = (f32(sPos.z + 1) - origin.z) * sDelta.z; }
     else { sSide.z = (origin.z - f32(sPos.z)) * sDelta.z; }
 
-    let min_shadow_y = select(-2, min(-2, world_chunk.origin_y), world_chunk.is_loaded != 0u);
+    let min_shadow_y = select(-2, min(-2, chunk_meta.origin_y), chunk_meta.is_loaded != 0u);
     var shadow_atten: f32 = 1.0;
     for (var s = 0; s < 16; s++) {
         if (sSide.x < sSide.y) {
@@ -1048,9 +950,9 @@ fn fs_main(in : VertexOutput) -> @location(0) vec4<f32> {
     // Roof / Wall Cutaway level encoded in camera.camera_target.w when in (1.5, 31.5)
     let cutaway_active = camera.camera_target.w > 1.5 && camera.camera_target.w < 31.5;
     let z_cutaway_level = select(32, i32(floor(camera.camera_target.w + 0.5)), cutaway_active);
-    let min_voxel_y = select(-2, min(-2, world_chunk.origin_y), world_chunk.is_loaded != 0u);
+    let min_voxel_y = select(-2, min(-2, chunk_meta.origin_y), chunk_meta.is_loaded != 0u);
 
-    const MAX_STEPS: i32 = 192;
+    const MAX_STEPS: i32 = 384;
     for (var i = 0; i < MAX_STEPS; i++) {
         // Step along axis with minimum distance to next voxel boundary
         if (sideDist.x < sideDist.y) {
@@ -1079,11 +981,36 @@ fn fs_main(in : VertexOutput) -> @location(0) vec4<f32> {
             }
         }
 
-        // Bounding space early exit: volume y in [min_voxel_y, 32], z in [-64, 64], |x| <= 64
+        // Bounding space early exit across continuous 384 x 384 m 3-Zone Corridor: x,z in [-128, 255]
         if ((mapPos.y > 32 && dda_step.y > 0) || (mapPos.y < min_voxel_y && dda_step.y < 0) ||
-            (mapPos.z > 64 && dda_step.z > 0) || (mapPos.z < -64 && dda_step.z < 0) ||
-            (mapPos.x > 64 && dda_step.x > 0) || (mapPos.x < -64 && dda_step.x < 0)) {
+            (mapPos.z > 255 && dda_step.z > 0) || (mapPos.z < -128 && dda_step.z < 0) ||
+            (mapPos.x > 255 && dda_step.x > 0) || (mapPos.x < -128 && dda_step.x < 0)) {
             break;
+        }
+
+        // Coarse 32-voxel chunk air-skip DDA for unmapped outer corridor chunks
+        let cx_cur = floor_div32(mapPos.x);
+        let cz_cur = floor_div32(mapPos.z);
+        if (get_chunk_slot(cx_cur, cz_cur) == 0xFFFFFFFFu) {
+            let bx_plane = f32(select(cx_cur * 32, (cx_cur + 1) * 32, dda_step.x > 0));
+            let bz_plane = f32(select(cz_cur * 32, (cz_cur + 1) * 32, dda_step.z > 0));
+            let tx_chunk = select(1e9, (bx_plane - ro.x) / rd.x, abs(rd.x) > 1e-5);
+            let tz_chunk = select(1e9, (bz_plane - ro.z) / rd.z, abs(rd.z) > 1e-5);
+            let t_exit = min(tx_chunk, tz_chunk);
+            if (t_exit > hit_dist + 0.05 && t_exit < 380.0) {
+                let t_jump = t_exit + 0.002;
+                let p_next = ro + rd * t_jump;
+                mapPos = vec3<i32>(floor(p_next));
+                hit_dist = t_jump;
+                sideDist.x = t_jump + select(p_next.x - f32(mapPos.x), f32(mapPos.x + 1) - p_next.x, dda_step.x > 0) * deltaDist.x;
+                sideDist.y = t_jump + select(p_next.y - f32(mapPos.y), f32(mapPos.y + 1) - p_next.y, dda_step.y > 0) * deltaDist.y;
+                sideDist.z = t_jump + select(p_next.z - f32(mapPos.z), f32(mapPos.z + 1) - p_next.z, dda_step.z > 0) * deltaDist.z;
+                if (tx_chunk < tz_chunk) {
+                    hit_normal = vec3<f32>(-f32(dda_step.x), 0.0, 0.0);
+                } else {
+                    hit_normal = vec3<f32>(0.0, 0.0, -f32(dda_step.z));
+                }
+            }
         }
 
         var mat: u32 = 0u;
@@ -1315,6 +1242,72 @@ fn fs_main(in : VertexOutput) -> @location(0) vec4<f32> {
             let fog = 1.0 - exp(-t_avatar * 0.022);
             let final_avatar = aces_tonemap(mix(lit_avatar, sky, fog) * 1.08);
             return vec4<f32>(final_avatar, 1.0);
+        }
+    }
+
+    // Dynamic Multi-Resident, Companion, Vehicle & Corridor Entity Raymarch across Kinds 0..13 (@binding(4) RenderEntityStoreGpu)
+    let ent_count = min(entity_store.count, 256u);
+    if (ent_count > 1u) {
+        var best_ent_t: f32 = voxel_dist;
+        var best_ent_idx: u32 = 0xFFFFFFFFu;
+        var best_ent_norm = vec3<f32>(0.0, 1.0, 0.0);
+        for (var ei: u32 = 1u; ei < ent_count; ei = ei + 1u) {
+            let ent = entity_store.entities[ei];
+            if (!entity_tile_active_for_pos(ent.pos_yaw.x, ent.pos_yaw.z, ei)) {
+                continue;
+            }
+            let he = max(ent.extra_vec.xyz, vec3<f32>(0.18, 0.18, 0.18));
+            let bmin = ent.pos_yaw.xyz - he;
+            let bmax = ent.pos_yaw.xyz + he;
+            let hit_e = intersect_aabb_normal(ro, rd, bmin, bmax);
+            if (hit_e.w > 0.0 && hit_e.w < best_ent_t) {
+                best_ent_t = hit_e.w;
+                best_ent_idx = ei;
+                best_ent_norm = hit_e.xyz;
+            }
+        }
+        if (best_ent_idx != 0xFFFFFFFFu) {
+            let ent = entity_store.entities[best_ent_idx];
+            let kind = ent.kind_state.x;
+            var ecol = vec3<f32>(0.55, 0.65, 0.72);
+            if (kind == 0u) {
+                ecol = select(vec3<f32>(0.22, 0.68, 0.78), vec3<f32>(0.92, 0.62, 0.24), (ent.kind_state.z & 0x200u) != 0u);
+                if ((ent.kind_state.z & 0x400u) != 0u) { ecol = vec3<f32>(0.22, 0.76, 0.56); }
+            } else if (kind == 1u || kind == 2u) {
+                ecol = select(vec3<f32>(0.76, 0.54, 0.30), vec3<f32>(0.84, 0.78, 0.70), kind == 2u);
+            } else if (kind == 3u) {
+                ecol = vec3<f32>(0.90, 0.66, 0.30);
+            } else if (kind == 4u) {
+                ecol = vec3<f32>(0.16, 0.64, 0.42);
+            } else if (kind == 5u || kind == 6u) {
+                ecol = vec3<f32>(0.22, 0.54, 0.82);
+            } else if (kind == 7u) {
+                ecol = vec3<f32>(0.72, 0.26, 0.22);
+            } else if (kind == 8u || kind == 9u) {
+                ecol = vec3<f32>(0.28, 0.66, 0.24);
+            } else if (kind == 10u) {
+                ecol = vec3<f32>(0.86, 0.46, 0.16);
+            } else if (kind == 11u) {
+                ecol = vec3<f32>(0.18, 0.54, 0.72);
+            } else if (kind == 12u || kind == 13u) {
+                ecol = vec3<f32>(0.68, 0.48, 0.26);
+            }
+            if (overlay_mode == 1u && kind == 10u) {
+                ecol = vec3<f32>(1.0, 0.48, 0.10);
+            } else if (overlay_mode == 2u && (kind == 4u || kind == 5u)) {
+                ecol = vec3<f32>(1.0, 0.85, 0.15);
+            } else if (overlay_mode == 3u && (kind == 8u || kind == 9u || kind == 11u)) {
+                ecol = vec3<f32>(0.0, 0.92, 0.75);
+            } else if (overlay_mode == 4u && kind == 0u) {
+                let ring = ent.kind_state.z & 7u;
+                ecol = select(vec3<f32>(0.20, 0.90, 0.52), vec3<f32>(0.95, 0.58, 0.22), ring == 0u);
+            }
+            let light_d = normalize(vec3<f32>(0.5, 0.8, -0.4));
+            let diff_e = 0.42 + 0.58 * max(dot(best_ent_norm, light_d), 0.0);
+            let sel_rim = select(0.0, 0.35, best_ent_idx == entity_store.selected_idx);
+            let lit_e = ecol * diff_e + vec3<f32>(0.2, 0.9, 0.8) * sel_rim;
+            let fog_e = 1.0 - exp(-best_ent_t * 0.0028);
+            return vec4<f32>(aces_tonemap(mix(lit_e, get_sky_color(rd), fog_e) * 1.08), 1.0);
         }
     }
 
@@ -2223,54 +2216,55 @@ fn fs_main(in : VertexOutput) -> @location(0) vec4<f32> {
 
     var lit_color = (base_color * (hemi_ambient + vec3<f32>(0.96, 0.92, 0.84) * stylized_diff * sun_shadow) + spec_light + refl_sky + rim_light) * edge_ao + emissive;
 
-    // F1-F4 Info-View Shader Overlays (STORY-9.1)
+    // GDD §8.1 F1-F4 Info-View Shader Overlays (F1 Thermal | F2 SOR Electrical Bus | F3 Keyline Hydrology & Soil | F4 Acoustic Leases & Trust Rings)
     if (overlay_mode == 1u) {
+        // F1: Thermal & Hydronics (amber rooms/hearth/pipes, cyan envelope leaks)
         let leak_pulse = 0.65 + 0.35 * sin(camera.avatar_pos.w * 8.0);
         if (hit_mat == 25u || hit_mat == 7u) {
             lit_color = mix(lit_color, vec3<f32>(0.20, 0.85, 1.00), leak_pulse);
-        } else if (hit_mat == 16u || hit_mat == 22u || hit_mat == 41u || hit_mat == 60u) {
-            lit_color = mix(lit_color, vec3<f32>(1.00, 0.50, 0.10), 0.75);
-        } else if (hit_mat == 23u || hit_mat == 21u || hit_mat == 5u || hit_mat == 6u ||
-                   hit_mat == 13u || hit_mat == 14u || hit_mat == 15u || hit_mat == 17u ||
-                   hit_mat == 57u || hit_mat == 66u) {
-            lit_color = mix(lit_color, vec3<f32>(0.15, 0.92, 0.55), 0.65);
+        } else if (hit_mat == 16u || hit_mat == 22u || hit_mat == 41u || hit_mat == 45u || hit_mat == 60u) {
+            lit_color = mix(lit_color, vec3<f32>(1.00, 0.50, 0.10), 0.78);
+        } else if (hit_mat == 5u || hit_mat == 6u || hit_mat == 15u || hit_mat == 57u) {
+            lit_color = mix(lit_color, vec3<f32>(0.18, 0.88, 0.52), 0.55);
         } else {
             lit_color = lit_color * 0.45;
         }
     } else if (overlay_mode == 2u) {
-        if (hit_mat == 11u || hit_mat == 8u || hit_mat == 9u || hit_mat == 120u || hit_mat == 49u) {
-            lit_color = mix(lit_color, vec3<f32>(1.00, 0.85, 0.15), 0.70);
-        } else if (hit_mat == 12u || hit_mat == 18u || hit_mat == 19u || hit_mat == 34u ||
-                   hit_mat == 42u || hit_mat == 45u || hit_mat == 46u || hit_mat == 47u ||
-                   (hit_mat >= 58u && hit_mat <= 62u) || hit_mat == 68u || hit_mat == 71u) {
-            lit_color = mix(lit_color, vec3<f32>(0.00, 0.92, 1.00), 0.70);
+        // F2: SOR Electrical Bus strictly (0 hydrology/garden color bleed)
+        if (hit_mat == 8u || hit_mat == 9u || hit_mat == 11u || hit_mat == 30u || hit_mat == 49u || hit_mat == 120u || hit_mat == 122u) {
+            lit_color = mix(lit_color, vec3<f32>(1.00, 0.85, 0.15), 0.78);
+        } else if (hit_mat == 41u || hit_mat == 40u || hit_mat == 50u) {
+            lit_color = mix(lit_color, vec3<f32>(0.20, 0.82, 1.00), 0.65);
         } else {
-            lit_color = lit_color * 0.45;
+            lit_color = lit_color * 0.42;
         }
     } else if (overlay_mode == 3u) {
-        if (hit_mat == 19u || hit_mat == 20u || hit_mat == 24u || hit_mat == 33u || hit_mat == 34u ||
-            (hit_mat >= 40u && hit_mat <= 44u) || (hit_mat >= 54u && hit_mat <= 62u) ||
-            hit_mat == 67u || (hit_mat >= 70u && hit_mat <= 72u)) {
-            lit_color = mix(lit_color, vec3<f32>(0.00, 0.98, 0.75), 0.75);
+        // F3: Keyline Hydrology & Living Soil (swales, creek/weir water, raised cover crops, loam & compost)
+        if (hit_mat == 12u || hit_mat == 18u || hit_mat == 42u || hit_mat == 45u || hit_mat == 46u || hit_mat == 47u || hit_mat == 71u) {
+            lit_color = mix(lit_color, vec3<f32>(0.10, 0.78, 0.98), 0.78);
+        } else if (hit_mat == 19u || hit_mat == 34u || hit_mat == 61u || hit_mat == 62u || hit_mat == 67u) {
+            lit_color = mix(lit_color, vec3<f32>(0.14, 0.92, 0.48), 0.78);
         } else {
-            lit_color = lit_color * 0.45;
+            lit_color = lit_color * 0.42;
         }
     } else if (overlay_mode == 4u) {
-        // Epistemic Trust Ring & Civic Commons overlay (zero biometric stress coloring)
+        // F4: Acoustic Leases (300/380/550/850 cB) & Trust Rings (R0..R6, 0 biometric % bars)
         if (hit_mat == 27u) {
             lit_color = mix(lit_color, vec3<f32>(0.95, 0.58, 0.22), 0.85);
         } else if (hit_mat == 28u) {
             lit_color = mix(lit_color, vec3<f32>(0.15, 0.82, 0.96), 0.85);
         } else if (hit_mat == 29u) {
             lit_color = mix(lit_color, vec3<f32>(0.20, 0.90, 0.52), 0.85);
-        } else if (hit_mat == 21u || hit_mat == 22u || hit_mat == 20u || hit_mat == 23u ||
-                   (hit_mat >= 48u && hit_mat <= 51u)) {
+        } else if (hit_mat == 21u || hit_mat == 22u || hit_mat == 23u || (hit_mat >= 48u && hit_mat <= 51u)) {
             lit_color = mix(lit_color, vec3<f32>(0.28, 0.72, 0.88), 0.70);
+        } else {
+            lit_color = lit_color * 0.60;
         }
         let hit_world = ro + rd * hit_dist;
-        let ring_d = abs(length(hit_world.xz - camera.avatar_pos.xz) - 1.5);
-        if (ring_d < 0.18 && mapPos.y == 0) {
-            lit_color = mix(lit_color, vec3<f32>(0.25, 0.88, 0.62), 0.85);
+        let d_sanctuary = length(hit_world.xz - vec2<f32>(14.5, 7.5));
+        let lease_ring = abs(d_sanctuary - 6.0) < 0.22 || abs(d_sanctuary - 14.0) < 0.22;
+        if (lease_ring && mapPos.y == 0) {
+            lit_color = mix(lit_color, vec3<f32>(0.25, 0.88, 0.62), 0.80);
         }
     }
 
@@ -2319,12 +2313,17 @@ fn fs_main(in : VertexOutput) -> @location(0) vec4<f32> {
         }
     }
 
-    // Distance fog blend into horizon & Neighbor Fog Envelope (active loaded map chunk stays crystal-clear)
+    // Volumetric Fog of Legacy: recedes dynamically with cleared parcels & community bonds (zero static fog wall)
     let sky = get_sky_color(rd);
-    var fog = 1.0 - exp(-hit_dist * 0.0075);
-    if (!in_playable_chunk && abs(mapPos.x) >= 6) {
-        let neighbor_fog = clamp(fog + 0.42, 0.0, 0.86);
-        fog = neighbor_fog;
+    var fog = 1.0 - exp(-hit_dist * 0.0028);
+    if ((chunk_meta.flags & 1u) != 0u) {
+        let hit_world_pos = ro + rd * hit_dist;
+        let radial_dist = length(hit_world_pos.xz - vec2<f32>(14.5, 6.5));
+        let cleared_r = f32(chunk_meta.fog_receded_radius_m);
+        if (radial_dist > cleared_r) {
+            let extra_haze = clamp((radial_dist - cleared_r) / 140.0, 0.0, 0.42);
+            fog = clamp(fog + extra_haze, 0.0, 0.68);
+        }
     }
     let toned_color = aces_tonemap(lit_color * 1.12);
     let final_color = mix(toned_color, sky, fog);

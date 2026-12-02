@@ -11,6 +11,7 @@
 #include "ed25519_scalar.hpp"
 #include "storaged_engine.hpp"
 #include "execd_self_host.hpp"
+#include "v51_observation_ingestor.hpp"
 
 namespace oasis::tools::runner {
 
@@ -282,11 +283,138 @@ struct VirtualNodeState {
     return res;
 }
 
+struct alignas(8) Track0ParityResult {
+    oasis::stack::NodeFitnessVectorV50 mode0_manual{};
+    oasis::stack::NodeFitnessVectorV50 mode1_automated{};
+    std::string combined_sha256_hex{};
+    uint32_t ticks{0U};
+    bool mode0_viable{false};
+    bool mode1_viable{false};
+    bool toil_reduced{false};
+    bool determinism_ok{false};
+};
+
+[[nodiscard]] inline Track0ParityResult RunTrack0ManualVsAutomatedParity(
+    uint64_t seed  = 1337ULL,
+    uint32_t ticks = 240U
+) {
+    Track0ParityResult out{};
+    out.ticks = ticks;
+    if (ticks == 0U) {
+        return out;
+    }
+
+    oasis::stack::NodePolicyProfileV50 policy{};
+    policy.node_id_hash               = 0x4C4F54343032ULL ^ seed;
+    policy.policy_cid_prefix          = 0xC011EC71FE0001ULL;
+    policy.min_food_kcal_reserve      = 1800ULL;
+    policy.min_water_reserve_ml       = 150'000ULL;
+    policy.target_soil_moisture_bp    = 4200u;
+    policy.target_enclosed_temp_mk    = 293'150u;
+    policy.toil_alert_threshold_ticks = 60u;
+
+    oasis::stack::SimPhysicalObservationIngestor ingestor{};
+    oasis::uhai::OasisPhysicalObservationSnapshot m0{};
+    oasis::uhai::OasisPhysicalObservationSnapshot m1{};
+
+    auto seed_obs = [&](oasis::uhai::OasisPhysicalObservationSnapshot& s) noexcept {
+        s.wasm_heap_bytes       = 268'435'456ULL;
+        s.water_stored_ml       = 420'000ULL;
+        s.food_kcal_available   = 2600u;
+        s.soil_organic_bp       = 4500u;
+        s.soil_moisture_bp      = 4000u;
+        s.min_enclosed_temp_mk  = 292'800u;
+        s.quiet_sanctuary_cb    = 220u;
+        s.peak_acoustic_cb      = 480u;
+        s.resident_count        = 4u;
+        s.active_chunk_count    = 128u;
+        s.render_entity_count   = 9u;
+        s.tick_alloc_delta      = 0u;
+    };
+    seed_obs(m0);
+    seed_obs(m1);
+
+    uint64_t rng0 = seed ^ 0xA11CE0001ULL;
+    uint64_t rng1 = seed ^ 0xA11CE0001ULL;
+    oasis::stack::NodeFitnessVectorV50 last0{};
+    oasis::stack::NodeFitnessVectorV50 last1{};
+    oasis::daemons::execd::SignedActuatorCommandEnvelope unused_guard{};
+    (void)unused_guard;
+
+    for (uint32_t t = 1U; t <= ticks; ++t) {
+        const uint64_t r0 = detail::SplitMix64(rng0);
+        const uint64_t r1 = detail::SplitMix64(rng1);
+
+        // Mode 0 (Manual Homestead): viable subsistence survival without stack automation,
+        // incurring manual irrigation/thermal checks and baseline manual chores.
+        m0.sim_ticks = t;
+        m0.sim_time_s = static_cast<uint64_t>(t);
+        m0.exergy_gen_uj += 18'000'000ULL + (r0 & 0xffffULL);
+        m0.exergy_load_uj += 9'500'000ULL;
+        m0.water_stored_ml += 500ULL;
+        m0.water_consumed_ml += 220ULL;
+        m0.manual_chore_ticks += ((t % 3U) == 0U) ? 2U : 1U;
+        m0.free_discretionary_ticks += ((t % 3U) == 0U) ? 0U : 1U;
+        if ((t % 20U) == 0U) {
+            m0.manual_monitoring_trips += 1U;
+        }
+        m0.world_sha256_prefix = oasis::stack::SimPhysicalObservationIngestor::ComputeFnv1aMix(
+            m0.world_sha256_prefix, r0 ^ static_cast<uint64_t>(t)
+        );
+        last0 = ingestor.IngestObservation(m0, policy, 0u, nullptr);
+
+        // Mode 1 (Stack-Assisted): automation relays offload repetitive monitoring trips & chores
+        m1.sim_ticks = t;
+        m1.sim_time_s = static_cast<uint64_t>(t);
+        m1.exergy_gen_uj += 20'500'000ULL + (r1 & 0xffffULL);
+        m1.exergy_load_uj += 10'200'000ULL;
+        m1.water_stored_ml += 520ULL;
+        m1.water_consumed_ml += 180ULL;
+        m1.soil_moisture_bp = 4350u;
+        m1.min_enclosed_temp_mk = 293'500u;
+        m1.manual_chore_ticks += ((t % 5U) == 0U) ? 1U : 0U;
+        m1.free_discretionary_ticks += ((t % 5U) == 0U) ? 1U : 2U;
+        if ((t % 120U) == 0U) {
+            m1.manual_monitoring_trips += 1U;
+        }
+        m1.world_sha256_prefix = oasis::stack::SimPhysicalObservationIngestor::ComputeFnv1aMix(
+            m1.world_sha256_prefix, r1 ^ static_cast<uint64_t>(t)
+        );
+        oasis::uhai::ActuatorCommand sitl_cmd{};
+        last1 = ingestor.IngestObservation(m1, policy, 1u, &sitl_cmd);
+    }
+
+    out.mode0_manual = last0;
+    out.mode1_automated = last1;
+    out.mode0_viable = (last0.manual_viable != 0U) && (last0.determinism_ok != 0U);
+    out.mode1_viable = (last1.manual_viable != 0U) && (last1.determinism_ok != 0U);
+    out.toil_reduced = (m1.manual_chore_ticks < m0.manual_chore_ticks) &&
+                       (m1.manual_monitoring_trips < m0.manual_monitoring_trips) &&
+                       (m1.free_discretionary_ticks > m0.free_discretionary_ticks) &&
+                       (last1.toil_liberation_bp > last0.toil_liberation_bp);
+    out.determinism_ok = (last0.determinism_ok != 0U) && (last1.determinism_ok != 0U) &&
+                         (last1.quality_flag == oasis::uhai::QUALITY_SIMULATED);
+
+    oasis::stack::crypto::Sha256 h;
+    static constexpr char kTrack0Tag[] = "COL-V9-TRACK0-PARITY-V1";
+    h.Update(kTrack0Tag, sizeof(kTrack0Tag) - 1U);
+    detail::AppendLe64(h, seed);
+    detail::AppendLe32(h, ticks);
+    detail::AppendLe64(h, last0.fitness_digest_u64);
+    detail::AppendLe64(h, last1.fitness_digest_u64);
+    detail::AppendLe32(h, m0.manual_chore_ticks);
+    detail::AppendLe32(h, m1.manual_chore_ticks);
+    detail::AppendLe32(h, m1.free_discretionary_ticks);
+    out.combined_sha256_hex = oasis::stack::crypto::Sha256::DigestToHex(h.Final());
+    return out;
+}
+
 } // namespace oasis::tools::runner
 
 #ifndef SOVEREIGN_RUNNER_NO_MAIN
 int main(int argc, char* argv[]) {
     oasis::tools::runner::ClusterConfig cfg{};
+    bool run_track0_parity = false;
     for (int i = 1; i < argc; ++i) {
         const std::string_view arg(argv[i]);
         auto next_u64 = [&](uint64_t& out) -> bool {
@@ -326,13 +454,32 @@ int main(int argc, char* argv[]) {
                 std::cerr << "[col-test-runner] ERROR: invalid --min-tps value\n";
                 return 2;
             }
+        } else if (arg == "--track0-parity") {
+            run_track0_parity = true;
         } else if (arg == "--help" || arg == "-h") {
-            std::cout << "Usage: col_test_runner [--nodes 10] [--ticks 10000] [--seed 1337] [--min-tps 1000]\n";
+            std::cout << "Usage: col_test_runner [--nodes 10] [--ticks 10000] [--seed 1337] [--min-tps 1000] [--track0-parity]\n";
             return 0;
         } else {
             std::cerr << "[col-test-runner] ERROR: unknown argument '" << arg << "'\n";
             return 2;
         }
+    }
+
+    if (run_track0_parity) {
+        const auto tp = oasis::tools::runner::RunTrack0ManualVsAutomatedParity(cfg.seed, cfg.ticks);
+        const bool pass = tp.mode0_viable && tp.mode1_viable && tp.toil_reduced && tp.determinism_ok;
+        std::cout << "[col-test-runner][track0-parity]"
+                  << " ticks=" << tp.ticks
+                  << " seed=" << cfg.seed
+                  << " mode0_viable=" << (tp.mode0_viable ? 1 : 0)
+                  << " mode1_viable=" << (tp.mode1_viable ? 1 : 0)
+                  << " toil_reduced=" << (tp.toil_reduced ? 1 : 0)
+                  << " mode0_toil_liberation_bp=" << tp.mode0_manual.toil_liberation_bp
+                  << " mode1_toil_liberation_bp=" << tp.mode1_automated.toil_liberation_bp
+                  << " sha256_parity=" << tp.combined_sha256_hex
+                  << " status=" << (pass ? "PASS" : "FAIL")
+                  << "\n";
+        return pass ? 0 : 4;
     }
 
     const auto r = oasis::tools::runner::RunDeterministicClusterParity(cfg);

@@ -64,15 +64,17 @@ p = pathlib.Path("oasis_engine.html")
 txt = p.read_text()
 txt = txt.replace('src="oasis_engine.js"', f'src="oasis_engine.js?v={ver}"')
 txt = txt.replace('href="web/css/oasis.css"', f'href="web/css/oasis.css?v={ver}"')
-txt = re.sub(r'src="(web/js/[^"]+\.js)"', rf'src="\1?v={ver}"', txt)
+txt = txt.replace('href="web/css/eink-1bit.css"', f'href="web/css/eink-1bit.css?v={ver}"')
+txt = re.sub(r'src="(web/(?:js|components)/[^"]+\.js)"', rf'src="\1?v={ver}"', txt)
 p.write_text(txt)
 pathlib.Path("index.html").write_text(txt)
 PY
 
-# Bundle modular CSS/JS, L6 Commons Companion, L4/L5 web tools, and data/ catalogs into build_wasm/
-mkdir -p web/css web/js web/companion web/orchestrator web/governance data
+# Bundle modular CSS/JS, WebComponents, L6 Commons Companion, L4/L5 web tools, and data/ catalogs into build_wasm/
+mkdir -p web/css web/js web/components web/companion web/orchestrator web/governance data
 cp -Rf "$SCRIPT_DIR/web/css/"* web/css/ 2>/dev/null || true
 cp -Rf "$SCRIPT_DIR/web/js/"* web/js/ 2>/dev/null || true
+cp -Rf "$SCRIPT_DIR/web/components/"* web/components/ 2>/dev/null || true
 cp -Rf "$SCRIPT_DIR/web/companion/"* web/companion/ 2>/dev/null || true
 if [ -d "$SCRIPT_DIR/../data" ]; then
     cp -Rf "$SCRIPT_DIR/../data/"* data/ 2>/dev/null || true

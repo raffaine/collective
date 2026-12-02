@@ -174,6 +174,8 @@ class TestAntiBleedContainment(unittest.TestCase):
             "kms_assimilation.hpp": self.kms_text,
             "adversary_engine.hpp": self.adversary_text,
             "uds_ipc_transport.hpp": (ROOT / "src/stack/uds_ipc_transport.hpp").read_text(encoding="utf-8"),
+            "oasis_physical_observation.hpp": (ROOT / "core/1_simulation/src/uhai/oasis_physical_observation.hpp").read_text(encoding="utf-8"),
+            "v51_observation_ingestor.hpp": (ROOT / "src/stack/v51_observation_ingestor.hpp").read_text(encoding="utf-8"),
         }
         for name, text in headers.items():
             code = strip_cpp_comments(text)
@@ -337,6 +339,37 @@ class TestAntiBleedContainment(unittest.TestCase):
 
         trace_text = trace_path.read_text(encoding="utf-8")
         self.assertIn("sizeof(FailureTraceEvent) == 48", trace_text)
+
+    def test_v9_core_bidirectional_sbr_l1b_and_observation_ingestor(self):
+        """V9-CORE: Bidirectional SBR-L1B boundary across engine/, stack/, daemons/, and uhai/ plus 144 B / 80 B / 128 B PODs."""
+        obs_hdr = (ROOT / "core/1_simulation/src/uhai/oasis_physical_observation.hpp").read_text(encoding="utf-8")
+        ing_hdr = (ROOT / "src/stack/v51_observation_ingestor.hpp").read_text(encoding="utf-8")
+        self.assertIn("sizeof(OasisPhysicalObservationSnapshot) == kPhysicalObservationByteSize", obs_hdr)
+        self.assertIn("sizeof(NodePolicyProfileV50) == 80u", ing_hdr)
+        self.assertIn("sizeof(NodeFitnessVectorV50) == 128u", ing_hdr)
+        self.assertNotIn("unordered_map", strip_cpp_comments(obs_hdr))
+        self.assertNotIn("unordered_map", strip_cpp_comments(ing_hdr))
+
+        rev_tokens = (
+            "CanaryFitnessSnapshot", "htlc_preimage", "two_pc_phase",
+            "locked_resource_bitmap", "wisp_", "vlan_cross_leakage", "sqm_cake_",
+            "EthicalDesignVeto", "bbs_allergen_", "zk_allergen_",
+            "fiat_vote_weight", "RecursiveBomJobState", "BeaconBootstrapState",
+        )
+        fwd_tokens = (
+            "SomaticAudioStateFrame", "SomaticAudio", "UnifiedPsychologyBundle",
+            "AgentDrivesComponent", "StrangeMoodState", "hunger_bp",
+            "mood_bp", "heart_rate_bpm", "biological_feel", "steward_drives_",
+        )
+        for p in sorted((ROOT / "core/1_simulation/src/engine").rglob("*.hpp")):
+            code = strip_cpp_comments(p.read_text(encoding="utf-8"))
+            for tok in rev_tokens:
+                self.assertNotIn(tok, code, f"SBR-L1B reverse bleed {tok} in {p.relative_to(ROOT)}")
+        for base in (ROOT / "src/daemons", ROOT / "src/stack", ROOT / "core/1_simulation/src/uhai"):
+            for p in sorted(list(base.rglob("*.hpp")) + list(base.rglob("*.cpp"))):
+                code = strip_cpp_comments(p.read_text(encoding="utf-8"))
+                for tok in fwd_tokens:
+                    self.assertNotIn(tok, code, f"SBR-L1B forward bleed {tok} in {p.relative_to(ROOT)}")
 
 
 if __name__ == "__main__":
