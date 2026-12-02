@@ -1,0 +1,158 @@
+{
+  "schema_version": "horizons-stochastic-manifest-v1",
+  "scenario_id": "SCN-GAMMA-KITCHEN",
+  "slug": "gamma_kitchen",
+  "wave": "B",
+  "quality_flag": 1,
+  "reference_watershed_id": "rio_claro_nbiome_06",
+  "towns_prior": {
+    "base_hazard_rate_bp": 2600,
+    "irreducible_floor_bp": 100,
+    "oasis_weight_bp": 5500,
+    "peer_weight_bp": 4500,
+    "max_nudge_delta_bp": 2300,
+    "variance_envelope_bp": 1200,
+    "sponge_lag_wet_runoff_max_dip_bp": 1500,
+    "dry_baseflow_weir_floor_bp": 8000
+  },
+  "earth_prior": {
+    "base_hazard_rate_bp": 2900,
+    "irreducible_floor_bp": 150,
+    "towns_weight_bp": 6000,
+    "peer_weight_bp": 4000,
+    "max_nudge_delta_bp": 2700,
+    "variance_envelope_bp": 1500,
+    "default_regime": "REGULATORY_FRICTION",
+    "biotic_pump_canopy_floor_bp": 8000,
+    "culinary_ballast_floor_bp": 500,
+    "secondary_alloy_closure_floor_bp": 9500
+  },
+  "event_priors": {
+    "towns_watershed_drought_or_blight": {
+      "base_hazard_rate_bp": 2600,
+      "irreducible_floor_bp": 100,
+      "oasis_weight_bp": 5500,
+      "peer_weight_bp": 4500,
+      "max_nudge_delta_bp": 2300,
+      "variance_envelope_bp": 1200
+    },
+    "towns_ring3_grain_spoilage_or_mill_fault": {
+      "base_hazard_rate_bp": 1800,
+      "irreducible_floor_bp": 75,
+      "oasis_weight_bp": 6000,
+      "peer_weight_bp": 4000,
+      "max_nudge_delta_bp": 1600,
+      "variance_envelope_bp": 900
+    },
+    "towns_l7_ring4_salt_or_supply_shock": {
+      "base_hazard_rate_bp": 2100,
+      "irreducible_floor_bp": 50,
+      "oasis_weight_bp": 5000,
+      "peer_weight_bp": 5000,
+      "max_nudge_delta_bp": 1900,
+      "variance_envelope_bp": 1000
+    },
+    "earth_continental_drought_grain_strain": {
+      "base_hazard_rate_bp": 2900,
+      "irreducible_floor_bp": 150,
+      "towns_weight_bp": 6000,
+      "peer_weight_bp": 4000,
+      "max_nudge_delta_bp": 2700,
+      "variance_envelope_bp": 1500
+    },
+    "earth_intermodal_grain_spoilage_or_rupture": {
+      "base_hazard_rate_bp": 2100,
+      "irreducible_floor_bp": 120,
+      "towns_weight_bp": 5500,
+      "peer_weight_bp": 4500,
+      "max_nudge_delta_bp": 1900,
+      "variance_envelope_bp": 1200
+    }
+  },
+  "regime_shifts_bp": {
+    "COOPERATIVE_OPENING": -600,
+    "NEUTRAL_BUREAUCRACY": 0,
+    "REGULATORY_FRICTION": 800,
+    "TRADE_SHOCK": 1800,
+    "SYSTEMIC_CRISIS": 3200
+  },
+  "vignette_tiers": {
+    "T1": {
+      "label": "decaying_legacy_l7",
+      "dt_min_bp": 8001,
+      "f_eco_max_bp": 2999
+    },
+    "T2": {
+      "label": "seedbed_fracture",
+      "dt_min_bp": 6001,
+      "dt_max_bp": 8000,
+      "f_eco_min_bp": 3000,
+      "f_eco_max_bp": 4499
+    },
+    "T3": {
+      "label": "hybrid_spine",
+      "dt_min_bp": 3501,
+      "dt_max_bp": 6000,
+      "f_eco_min_bp": 4500,
+      "f_eco_max_bp": 6499
+    },
+    "T4": {
+      "label": "coherent_watershed",
+      "dt_min_bp": 501,
+      "dt_max_bp": 3500,
+      "f_eco_min_bp": 6500,
+      "f_eco_max_bp": 8199
+    },
+    "T5": {
+      "label": "thriving_collective",
+      "dt_max_bp": 500,
+      "f_eco_min_bp": 8200
+    }
+  },
+  "gamma_kitchen_invariants": {
+    "baseline_coverage_bp": 10000,
+    "domestic_care_token_minting": 0,
+    "verified_staple_share_bp": 8500,
+    "montage_experiment_share_bp": 1500,
+    "bigelow_pasteurization_min_mk": 347150,
+    "bigelow_hold_min_ms": 120000,
+    "bigelow_retort_min_mk": 394150,
+    "ferment_acidity_max_mph": 4600,
+    "sweet_poolish_min_mph": 5200,
+    "sweet_poolish_max_mph": 6000,
+    "fluffy_crumb_min_mm3_per_g": 4500,
+    "bread_crust_max_um": 1200,
+    "dried_pasta_moisture_max_bp": 1250,
+    "pasta_shelf_life_days": 180,
+    "pizza_oven_min_mk": 573150,
+    "pizza_oven_max_mk": 693150,
+    "baking_steel_thickness_um": 6000,
+    "human_edible_grain_fed_mg": 0,
+    "egg_mobile_helminth_break_min_days": 30,
+    "zone5_wild_floor_min_bp": 2000,
+    "potato_multiplication_min_bp": 80000,
+    "potato_seed_reserve_bp": 1250,
+    "ring3_berry_moisture_max_bp": 1300,
+    "cold_stone_mill_max_mk": 313150,
+    "equatorial_transit_spoilage_max_bp": 150,
+    "perishable_watershed_radius_max_km": 150,
+    "river_nitrate_max_mg_per_l": 5,
+    "keyline_humus_min_g_per_kg": 50,
+    "larder_towns_min_days": 90,
+    "larder_earth_min_days": 180,
+    "culinary_ballast_floor_bp": 500,
+    "spice_cacao_ballast_t_per_50k_yr": 25,
+    "olive_oil_ballast_t_per_50k_yr": 100,
+    "phosphorus_local_struvite_min_bp": 9000,
+    "phosphorus_decadal_leak_max_bp": 50
+  },
+  "compliance_invariants": {
+    "zero_floats": true,
+    "reject_hardware_root_0x02": true,
+    "virtual_only_l7": true,
+    "r5_r6_zero_territorial_coercion_verified": true,
+    "hearth_isochrone_max_m": 200,
+    "necessary_labor_cap_min_wk": 900,
+    "fresh_successor_max_rep_bp": 1500
+  }
+}
