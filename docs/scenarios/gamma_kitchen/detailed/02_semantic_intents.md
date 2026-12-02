@@ -470,6 +470,68 @@ These paired intents show how the Dual-Loop Bakery uses **`Scenario Alpha` Bluep
 > * **Pastificio Run (`0` tokens):** `16.0 kg` fresh egg tagliatelle & bronze-die rigatoni (`55.0%` egg-to-flour from *The Homestead* Egg-Mobile, `1.1 mm` sheet; air-dried surplus verified `<= 12.0%` moisture / `a_w 0.58` for `180-day` shelf life) + `12.0 kg` *Homestead* Zone 2 Potato Gnocchi + `4.0 kg` dedicated Celiac-Safe/Egg-Free chickpea-rice pasta (`GN 1/1`, `mask: 0`).
 > * **Evening Hearth Pizza Bake (`0` tokens):** `70.0%` hydration dough cold-fermented `36 h` at `4.0 °C` (`pH 5.35`, `4.70 cm^3/g` airy blistered crust), baked `4 min` on the `300.0 °C` (`573,150 mK`) baking steel with *Homestead* tomato-basil, *Patate e Rosmarino*, live-snipped wheeled herbs, dedicated gluten-free `GN 1/1` crusts (`mask: 0`), and flue heat cascading into `Blueprint 4` hydronic storage.
 
+### 2.8 Canonical JSON-LD Payload for `IngredientSourcingCascadeIntent` & `SovereignStapleSourcingLadderV50` (4-Ring Upstream Sourcing Plan for Soup, Bread, Pasta, Gnocchi & Pizza)
+
+This intent binds the Dual-Loop Bakery's 90-day ingredient bill of materials to its exact upstream rings—eliminating single-use retail flour bags by storing whole unmilled berries (`wholeGrainBerryStorageRatioBp: 9000`, `<= 12.2%` moisture) milled fresh on `Scenario Alpha` Blueprint 6's cold stone mill while tracking the remaining transitional Layer 7 dependency (`legacyFoodImportShareBp: 900` / `9.0%`) toward `0`:
+
+```json
+{
+  "@context": [
+    "https://w3id.org/collective/v1/",
+    "https://w3id.org/collective/v1/agro#",
+    "https://w3id.org/collective/v1/needs#"
+  ],
+  "@id": "urn:cid:bafkreigammasovereignsourcingladder90dv50",
+  "@type": [ "agro:IngredientSourcingCascadeIntent", "agro:SovereignStapleSourcingLadderV50" ],
+  "life:targetNodeDid": "did:peer:4z6MkGammaKeylineCultivationNode01",
+  "agro:peeredHearthNodeDids": [ "did:peer:4z6MkGammaNeighborhoodHearth01" ],
+  "agro:sourcingRingTier": "RING_3_BIOREGIONAL_WATERSHED_TREATY_AND_ON_SITE_MILLING",
+  "agro:wholeGrainBerryStorageRatioBp": 9000,
+  "agro:grainStorageMoistureCeilingBp": 1220,
+  "agro:passataPreservationAcidityMph": 4250,
+  "agro:yeastPerpetualCultureActive": true,
+  "agro:legacyFoodImportShareBp": 900,
+  "agro:reusableBulkContainerReturnVerified": true,
+  "agro:siftedBranZeroWasteRouted": true,
+  "agro:fourRingStapleAllocation90DaysMg": {
+    "ring1HomesteadZone0To2": {
+      "potatoesAndTubersMg": 420000000,
+      "freshEggMobileEggsMg": 65000000,
+      "preservedTomatoPassataMg": 180000000,
+      "wheeledPlanterLiveHerbsMg": 14000000,
+      "perpetualSweetYeastCultureStatus": "CHILLED_277150_MK_72H_REFRESH"
+    },
+    "ring2NeighborhoodAndEtaZone3To4": {
+      "rainfedPeasChickpeasBeansMg": 195000000,
+      "cassavaAndChestnutGfFloursMg": 75000000,
+      "pastureMozzarellaOrCulturedPlantCheeseMg": 58000000,
+      "wheyDoughEnrichmentRecoveredMl": 110000
+    },
+    "ring3BioregionalWholeGrainAndOilTreaties": {
+      "wholeBreadWheatBerriesMg": 620000000,
+      "wholeDurumSemolinaBerriesMg": 210000000,
+      "wholeBrownRiceBerriesGfMg": 90000000,
+      "coldPressedOilReturnableDrumsMl": 48000,
+      "onSiteAlphaStoneMillCid": "urn:cid:bafkreialphabakerypastatoolsetv50",
+      "siftedBranRoutedToEtaMushroomLogsMg": 138000000
+    },
+    "ring4IrreducibleLayer7Gpo": {
+      "unrefinedSeaSaltBulkSacksMg": 22000000,
+      "transitionalDirectCoopFallbackGrainMg": 85000000
+    }
+  },
+  "col:hlcTimestampMs": 1796240000000
+}
+```
+
+#### Deterministic Read-Back Presented on *The Homestead & Bakery Lenses (`/l6/gamma/homestead`, `/l6/gamma/hearth`)*
+> **DETERMINISTIC READ-BACK — `IngredientSourcingCascadeIntent` (`SovereignStapleSourcingLadderV50`)**
+> * **90-Day Upstream Autonomy (`91.0%` Sovereign / `legacyFoodImportShareBp: 900 bp`):**
+>   * **Ring 1 (*Homestead* `Zone 0–2`):** `420 kg` straw-mulch potatoes, `65 kg` zero-grain Egg-Mobile eggs, `180 kg` Bigelow-verified summer tomato passata (`pH 4.25 <= 4.40`), `14 kg` wheeled-planter live herbs, and perpetual chilled sweet yeast culture (`0` commercial yeast packets).
+>   * **Ring 2 (Pod & `Scenario Eta` `Zone 3–4`):** `195 kg` rain-fed peas/chickpeas/beans, `75 kg` cassava & chestnut GF flours, `58 kg` pasture mozzarella / cultured plant cheese + `110 L` whey routed into bread/pizza dough.
+>   * **Ring 3 (Bioregional Whole-Grain & Oil Treaties + `Scenario Alpha` Stone Mill):** `920 kg` whole unmilled wheat, durum & brown-rice berries (`90.0%` whole-berry ratio, `12.2% <= 13.0%` drum moisture = 3–5 yr shelf life) cold-milled on site (`<= 40.0 °C`), routing `138 kg` sifted bran zero-waste to `Scenario Eta` mushroom logs + `48 L` cold-pressed oil in returnable stainless drums.
+>   * **Ring 4 (Irreducible Layer 7 `GPO`):** `22 kg` bulk sea salt + `85 kg` transitional organic grain fallback logged on $D_{\mathrm{food}}$ for next-season Ring 3 substitution.
+
 ---
 
 ## 3. Dual-Domain Evolution Intents: `GammaCultivationNodeEvolutionIntent` & `GammaHearthNodeEvolutionIntent`

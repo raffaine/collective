@@ -80,6 +80,8 @@ In legacy food chains, farmers plant blind commodity monocultures while restaura
     "YearRoundCulinaryHerbGuildV50": "agro:YearRoundCulinaryHerbGuildV50",
     "MobilePoultryTractorRotationIntent": "agro:MobilePoultryTractorRotationIntent",
     "ZeroGrainSilvopastureEggMobileV50": "agro:ZeroGrainSilvopastureEggMobileV50",
+    "IngredientSourcingCascadeIntent": "agro:IngredientSourcingCascadeIntent",
+    "SovereignStapleSourcingLadderV50": "agro:SovereignStapleSourcingLadderV50",
     "AnonymousAppetiteLeaseV50": "need:AnonymousAppetiteLeaseV50",
     "permacultureZonePhilosophy": { "@id": "agro:permacultureZonePhilosophy", "@type": "xsd:string" },
     "permacultureAttentionZoneRing": { "@id": "agro:permacultureAttentionZoneRing", "@type": "xsd:string" },
@@ -103,6 +105,14 @@ In legacy food chains, farmers plant blind commodity monocultures while restaura
     "roosterFreeResidentialAcousticComplianceVerified": { "@id": "agro:roosterFreeResidentialAcousticComplianceVerified", "@type": "xsd:boolean" },
     "solarNettedForageAreaMm2": { "@id": "agro:solarNettedForageAreaMm2", "@type": "xsd:long" },
     "postHarvestSanitationFollowDelayDays": { "@id": "agro:postHarvestSanitationFollowDelayDays", "@type": "xsd:long" },
+    "sourcingRingTier": { "@id": "agro:sourcingRingTier", "@type": "xsd:string" },
+    "wholeGrainBerryStorageRatioBp": { "@id": "agro:wholeGrainBerryStorageRatioBp", "@type": "xsd:long" },
+    "grainStorageMoistureCeilingBp": { "@id": "agro:grainStorageMoistureCeilingBp", "@type": "xsd:long" },
+    "passataPreservationAcidityMph": { "@id": "agro:passataPreservationAcidityMph", "@type": "xsd:long" },
+    "yeastPerpetualCultureActive": { "@id": "agro:yeastPerpetualCultureActive", "@type": "xsd:boolean" },
+    "legacyFoodImportShareBp": { "@id": "agro:legacyFoodImportShareBp", "@type": "xsd:long" },
+    "reusableBulkContainerReturnVerified": { "@id": "agro:reusableBulkContainerReturnVerified", "@type": "xsd:boolean" },
+    "siftedBranZeroWasteRouted": { "@id": "agro:siftedBranZeroWasteRouted", "@type": "xsd:boolean" },
     "MealOffering": "need:MealOffering",
     "CrispyFluffyFrenchBreadRecipeV50": "need:CrispyFluffyFrenchBreadRecipeV50",
     "PeaSoupAndFrenchBreadPairingOfferingV50": "need:PeaSoupAndFrenchBreadPairingOfferingV50",
@@ -493,6 +503,56 @@ In legacy food chains, farmers plant blind commodity monocultures while restaura
         {
           "sh:path": "need:glutenFreeDedicatedGn11BatchVerified",
           "sh:hasValue": true
+        }
+      ]
+    },
+    {
+      "@id": "agro:SovereignStapleSourcingLadderShape",
+      "@type": "sh:NodeShape",
+      "sh:targetClass": "agro:IngredientSourcingCascadeIntent",
+      "sh:property": [
+        {
+          "sh:path": "agro:sourcingRingTier",
+          "sh:in": [
+            "RING_1_HOMESTEAD_ZONE_0_TO_2",
+            "RING_2_NEIGHBORHOOD_POD_AND_ZONE_3_TO_4",
+            "RING_3_BIOREGIONAL_WATERSHED_TREATY_AND_ON_SITE_MILLING",
+            "RING_4_IRREDUCIBLE_LAYER_7_GPO_AND_IMPORT_SUBSTITUTION"
+          ],
+          "sh:minCount": 1,
+          "sh:maxCount": 1
+        },
+        {
+          "sh:path": "agro:wholeGrainBerryStorageRatioBp",
+          "sh:datatype": "xsd:long",
+          "sh:minInclusive": 8000,
+          "sh:maxInclusive": 10000,
+          "sh:message": "At least 8,000 bp (80%) of bakery/pasta grain intake must be sourced and stored as whole unmilled berries for multi-year shelf stability and fresh cold stone-milling."
+        },
+        {
+          "sh:path": "agro:grainStorageMoistureCeilingBp",
+          "sh:datatype": "xsd:long",
+          "sh:maxInclusive": 1300,
+          "sh:message": "Whole-grain storage drums must maintain <= 1,300 bp (13.0%) moisture to prevent mycotoxin spoilage."
+        },
+        {
+          "sh:path": "agro:passataPreservationAcidityMph",
+          "sh:datatype": "xsd:long",
+          "sh:maxInclusive": 4400,
+          "sh:message": "Preserved Homestead tomato passata for year-round pizza/pasta sauces must verify <= 4,400 mpH (pH <= 4.40) for botulism safety."
+        },
+        {
+          "sh:path": "agro:yeastPerpetualCultureActive",
+          "sh:hasValue": true
+        },
+        {
+          "sh:path": "agro:reusableBulkContainerReturnVerified",
+          "sh:hasValue": true
+        },
+        {
+          "sh:path": "agro:siftedBranZeroWasteRouted",
+          "sh:hasValue": true,
+          "sh:message": "Sifted bran from fresh high-extraction milling must route zero-waste to Scenario Eta mushroom substrate or BSFL/compost."
         }
       ]
     }

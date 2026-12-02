@@ -106,6 +106,13 @@ Scenario Gamma serves its dual-domain agro-culinary metabolism through three spe
 |  • Retort Autoclave #2 (Beans):   Core 121.5 °C (394,650 mK)| Hold: 900s/900s PASS|
 |  • Crock #7 (Cabbage Kraut):      pH 4.15 (4,150 mpH <= 4,600 mpH Gate) PASS      |
 +-----------------------------------------------------------------------------------+
+| 3. UPSTREAM 4-RING SOURCING & ON-SITE COLD STONE MILL (D_food: 900 bp -> 0 bp):   |
+|  • Ring 1 Homestead: 180kg Passata (pH 4.25) | 65kg Egg-Mobile | Sweet Yeast [OK] |
+|  • Ring 2 Pod/Eta:   195kg Legumes | 75kg Cassava/Nut GF | 58kg Cheese + 110L Whey|
+|  • Ring 3 Treaties:  920kg Whole Berries (12.2% RH, 3-5yr) -> Alpha Mill <=40 °C  |
+|                      Sifted Bran (138kg) -> Eta Mushroom Logs (0 Waste)           |
+|  • Ring 4 L7 GPO:    22kg Bulk Sea Salt + 85kg Fallback Grain (Returnable Drums)  |
++-----------------------------------------------------------------------------------+
 |   [ Co-Sign Batch Release to NFC Tiffin Lockers ]   [ Route 42kg Peels to BSFL ]  |
 +-----------------------------------------------------------------------------------+
 ```
