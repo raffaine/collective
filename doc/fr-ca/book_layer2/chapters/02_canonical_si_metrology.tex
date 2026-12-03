@@ -1,0 +1,180 @@
+\chapter{Métrologie SI canonique à virgule fixe sur 64 bits et atténuation de la variété afférente}
+\label{ch:canonical-si-metrology}
+
+\epigraph{Vivre efficacement, c'est vivre avec une information adéquate. Ainsi, la communication et la régulation appartiennent à l'essence même de la vie intérieure de l'être humain, tout comme elles appartiennent à sa vie en société\dots\ Seule la variété peut détruire la variété.}{--- \textcite{wiener1954} et \textcite{ashby1956}}
+
+\section{Pourquoi la fragmentation marchande se dissout dans l'uniformité SI canonique (\texttt{D6}, \texttt{D8})}
+\label{sec:l2-two-zone-metrology}
+
+Dans les marchés hérités de la Couche~7, la fragmentation métrologique et mécanique est délibérément fabriquée. Les conglomérats d'électroménagers et d'outillage multiplient quinze traîneaux de batteries incompatibles, des têtes de visserie impériales et fractionnaires propriétaires, des courbes Bêta de thermistances exclusives ainsi que des formats de plateaux hors normes afin d'imposer des coûts de commutation et de capter des rentes monopolistiques sur les pièces de rechange. À l'intérieur des piles logicielles, les automates industriels hérités aggravent cette fragmentation en transmettant des nombres à virgule flottante IEEE-754 non typés d'un bout à l'autre du réseau---provoquant des défaillances de conversion d'unités dès qu'un sous-système interprète un flottant en gallons par minute ou en degrés Fahrenheit tandis qu'un autre attend des litres par seconde ou des kelvins, un casse-tête bien connu des ateliers québécois où cohabitent équipements états-uniens et normes métriques canadiennes.
+
+Lors du Dialogue~6 et du Dialogue~8 (\texttt{CCI-6}), le Conseil d'horizon a tranché la manière dont La Pile Souveraine élimine à la fois le non-déterminisme de la virgule flottante et la fragmentation métrologique sans ériger une bureaucratie de planification centrale autoritaire~:
+\begin{enumerate}
+    \item \textbf{Descente de gradient thermodynamique par $\lambda_{\mathrm{ERC}}$~:} Dès que la Couche~3 (\texttt{col-storaged}) calcule le \textbf{Coût de remplacement écologique ($\lambda_{\mathrm{ERC}}$)} sur le cycle de vie de chaque composant physique en microjoules canoniques (\texttt{uJ}), les pièces propriétaires hors normes se révèlent être du pur gaspillage thermodynamique (faible nombre de cycles de réutilisation $N_{\mathrm{reuse\_cycles}}$ et exergie amortie de réoutillage élevée). Les n\oe{}uds indépendants qui minimisent l'exergie totale d'un chemin de flux de travail $\sum (E_{\mathrm{direct}} + \lambda_{\mathrm{ERC}})$ convergent volontairement vers des normes modulaires ouvertes~: \textbf{bacs Gastronorm GN~1/1 ($530 \times 325\,\mathrm{mm}$)}, \textbf{bacs normalisés ISO $600 \times 400\,\mathrm{mm}$} et \textbf{visserie métrique ISO \texttt{M6} / \texttt{M8}}.
+    \item \textbf{L'Invariant métrologique à deux zones (\texttt{CCI-6})~:} À l'interne, \textbf{les Couches~2, 3 et~4 imposent un unique noyau métrologique du Système international (SI) à virgule fixe sur 64 bits} (\texttt{int64\_t}, avec \texttt{floating\_point\_opcodes == 0}), tandis que \textbf{la Couche~6 agit comme une lentille de localisation humaine} qui traduit les idiomes de métier ou les unités culturelles familières au Québec (pourcentages d'hydratation boulangère, madriers de \texttt{2x4} soit $38\,000 \times 89\,000\,\mu\mathrm{m}$, épaisseur de \texttt{3/4 de pouce}, degrés Celsius ou Fahrenheit, tasses métriques de $250\,\mathrm{mL}$, cuillères à soupe de $15\,\mathrm{mL}$, décibels pondérés A) à la bordure humaine avant la relecture déterministe de Stade~4.
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\caption{L'Invariant métrologique à deux zones (\texttt{CCI-6})~: noyau SI canonique à virgule fixe sur 64 bits (Couches~2--4) par rapport à la localisation en bordure de Couche~6.}
+\label{tab:l2-canonical-si-core}
+\footnotesize
+\begin{tabular}{@{}llllp{4.3cm}@{}}
+\toprule
+\textbf{Observable physique} & \textbf{Type filaire L2--L4} & \textbf{Unité SI de base} & \textbf{Identité d'échelle exacte} & \textbf{Exemple L2--L4 $\leftrightarrow$ Affichage lentille L6} \\
+\midrule
+\textbf{Énergie / Exergie} & \texttt{int64\_t} & Microjoule (\texttt{uJ}) & $10^{-6}\,\mathrm{J}$ ($1\,\mathrm{MJ} = 10^{12}\,\mu\mathrm{J}$) & \texttt{3'600'000'000'000 uJ} $\leftrightarrow$ \texttt{3,60 MJ} (\texttt{1,00 kWh}) \\
+\textbf{Puissance active} & \texttt{int64\_t} & Milliwatt (\texttt{mW}) & $10^{-3}\,\mathrm{W}$ ($1\,\mathrm{mW}\cdot\mathrm{ms} = 1\,\mu\mathrm{J}$) & \texttt{2'200'000 mW} $\leftrightarrow$ \texttt{2,20 kW} \\
+\textbf{Potentiel électrique} & \texttt{int32\_t} & Millivolt (\texttt{mV}) & $10^{-3}\,\mathrm{V}$ & \texttt{48'000 mV} $\leftrightarrow$ \texttt{48,00 V CC TBTS} \\
+\textbf{Courant électrique} & \texttt{int32\_t} & Milliampère (\texttt{mA}) & $10^{-3}\,\mathrm{A}$ ($1\,\mathrm{mV}\cdot\mathrm{mA} = 1\,\mu\mathrm{W}$) & \texttt{24'520 mA} $\leftrightarrow$ \texttt{24,52 A} \\
+\textbf{Masse} & \texttt{int64\_t} & Milligramme (\texttt{mg}) / \texttt{ug} & $10^{-6}\,\mathrm{kg}$ / $10^{-9}\,\mathrm{kg}$ & \texttt{750'000 mg} $\leftrightarrow$ \texttt{750 g} (\texttt{Farine à pain}) \\
+\textbf{Longueur / Tolérance} & \texttt{int64\_t} & Millimètre (\texttt{mm}) / \texttt{um} & $10^{-3}\,\mathrm{m}$ / $10^{-6}\,\mathrm{m}$ & \texttt{38'000 x 89'000 um} $\leftrightarrow$ \texttt{2x4} (\texttt{3/4 po = 19'050 um}) \\
+\textbf{Volume / Débit} & \texttt{int64\_t} & Millilitre (\texttt{mL}) / \texttt{uL} & $10^{-6}\,\mathrm{m^3}$ / $10^{-9}\,\mathrm{m^3}$ & \texttt{250'000 uL} (\texttt{250 mL}) $\leftrightarrow$ \texttt{1 tasse} (\texttt{15 mL = 1 c. à soupe}) \\
+\textbf{Température} & \texttt{int64\_t} & Millikelvin (\texttt{mK}) & $10^{-3}\,\mathrm{K}$ ($0{,}0\,^\circ\mathrm{C} = 273\,150\,\mathrm{mK}$) & \texttt{347'150 mK} $\leftrightarrow$ $74{,}0\,^\circ\mathrm{C}$ ($165{,}2\,^\circ\mathrm{F}$) \\
+\textbf{Temps thermique} & \texttt{int64\_t} & Millikelvin-s (\texttt{mks}) & $10^{-3}\,\mathrm{K\cdot s}$ & \texttt{86'400'000 mks} $\leftrightarrow$ \texttt{86,4 kK$\cdot$s DJC} \\
+\textbf{Pression acoustique} & \texttt{int64\_t} & Centibel (\texttt{cB}) & $10^{-1}\,\mathrm{dB}$ ($1\,\mathrm{dBA} = 10\,\mathrm{cB}$) & \texttt{4'200 cB} (ou \texttt{420 cB} rel.) $\leftrightarrow$ \texttt{42,0 dBA} \\
+\textbf{Durée / Époque} & \texttt{int64\_t} & Milliseconde (\texttt{ms}) / \texttt{us} & $10^{-3}\,\mathrm{s}$ / $10^{-6}\,\mathrm{s}$ & \texttt{2'700'000 ms} $\leftrightarrow$ \texttt{45 min 00 s} \\
+\textbf{Ratio / Humidité} & \texttt{int64\_t} & Point de base (\texttt{bp}) & $10^{-4}$ ($10\,000\,\mathrm{bp} = 100{,}00\,\%$) & \texttt{7'800 bp} $\leftrightarrow$ \texttt{78,00 \% hydratation} \\
+\textbf{Acidité} & \texttt{uint16\_t} & Milli-pH (\texttt{mpH}) & $10^{-3}\,\mathrm{pH}$ & \texttt{4'600 mpH} $\leftrightarrow$ \texttt{pH 4,60 Seuil botulisme} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{invariant}[Identité exacte d'intégration en microjoules et loi d'échelle du mégajoule à $10^{12}$]
+\label{inv:l2-microjoule-identity}
+Dans chaque intégrateur de puissance à convertisseur analogique-numérique (CAN) de Couche~2 (\texttt{col-sensord}), chaque enregistrement du Grand Livre en Couche~3 (\texttt{col-storaged}) et chaque étape de flux de travail en Couche~4 (\texttt{col-execd}), la puissance électrique ou thermique $P_{\mathrm{mw}} \in \mathbb{Z}$ (en milliwatts, $10^{-3}\,\mathrm{W}$) intégrée sur l'intervalle d'échantillonnage discret $\Delta t_{\mathrm{ms}} \in \mathbb{Z}$ (en millisecondes, $10^{-3}\,\mathrm{s}$) produit des microjoules entiers exacts $\Delta E_{\mathrm{uj}} \in \mathbb{Z}$ ($10^{-6}\,\mathrm{J}$) sans aucune division ni erreur de troncature~:
+\begin{equation}
+    \Delta E_{\mathrm{uj}} = P_{\mathrm{mw}} \times \Delta t_{\mathrm{ms}} \qquad \Bigl(10^{-3}\,\mathrm{W} \times 10^{-3}\,\mathrm{s} = 10^{-6}\,\mathrm{J} = 1\,\mu\mathrm{J}\Bigr).
+    \label{eq:l2-exact-uj}
+\end{equation}
+De plus, puisque $1\,\mathrm{J} = 10^6\,\mu\mathrm{J}$ et $1\,\mathrm{MJ} = 10^6\,\mathrm{J} = 10^{12}\,\mu\mathrm{J}$, toute projection diagnostique ascendante des microjoules vers les mégajoules doit impérativement diviser par \texttt{1'000'000'000'000LL} ($10^{12}$), et jamais par $10^9$ ($1\,\mathrm{kJ}$).
+\end{invariant}
+
+\section{Physique des transducteurs en bordure et quantification entière directe}
+\label{sec:l2-adc-transducer-physics}
+
+Chaque phénomène analogique entrant dans un microcontrôleur de Niveau~1 (\texttt{STM32H743}) ou de Niveau~2 (\texttt{ESP32-S3}) est converti directement depuis les comptes bruts du CAN vers sa représentation entière SI canonique sur 64 bits à l'intérieur du Domaine~1 de la MPU de Zephyr, à l'aide d'un étalonnage polynomial entier et d'accumulateurs euclidiens de report de reste.
+
+\subsection{Shunt de courant côté haut et comptage exergétique (\texttt{uJ}, \texttt{mW})}
+
+Pour les baies de serveurs (\texttt{Scénario Zéro}), les bancs de batteries $\mathrm{LiFePO_4}$ de $48\,\mathrm{V}$ CC TBTS verrouillés sous $\le 0{,}0\,^\circ\mathrm{C}$ ($273\,150\,\mathrm{mK}$) et appuyés par des modules Sodium-ion jusqu'à $-20\,^\circ\mathrm{C}$ en hiver montréalais (\texttt{Scénario Alpha}), ainsi que pour les disjoncteurs de dérivation conformes aux normes \texttt{CSA C22.1} et \texttt{CCQ Chapitre V} (\texttt{Scénario Zêta}), des amplificateurs de mesure de courant côté haut (Texas Instruments \texttt{INA226} / \texttt{INA228}) mesurent le potentiel de bus $V_{\mathrm{bus}}$ et la chute différentielle $V_{\mathrm{shunt}}$ aux bornes d'une résistance shunt de précision en manganine $R_{\mathrm{shunt}}$ (typiquement $500\,\mu\Omega$ avec une dérive thermique $< 15\,\mathrm{ppm/K}$). La puissance active instantanée en milliwatts vaut~:
+\begin{equation}
+    P_{\mathrm{mw}}(k) = \left\lfloor \frac{V_{\mathrm{bus\_mv}}(k) \cdot I_{\mathrm{shunt\_ma}}(k) + r_{\mathrm{p}}(k-1)}{1\,000} \right\rfloor, \qquad I_{\mathrm{shunt\_ma}}(k) = \frac{V_{\mathrm{shunt\_uv}}(k) \cdot 1\,000}{R_{\mathrm{shunt\_uohm}}},
+    \label{eq:l2-shunt-power}
+\end{equation}
+où $r_{\mathrm{p}}(k) = \bigl(V_{\mathrm{bus\_mv}}(k) \cdot I_{\mathrm{shunt\_ma}}(k) + r_{\mathrm{p}}(k-1)\bigr) \bmod 1\,000$ est l'accumulateur de reste sous le milliwatt par report assurant une dérive énergétique nulle à long terme. Pour un CAN Delta-Sigma ou SAR à $N$ bits ($N = 16$ à $24$), le rapport signal sur bruit de quantification théorique vaut $\mathrm{SNR}_{\mathrm{dB}} = 6{,}02\,N + 1{,}76\,\mathrm{dB}$ ($98{,}08\,\mathrm{dB}$ sur 16 bits~; $146{,}24\,\mathrm{dB}$ sur 24 bits) \parencite{kester2005data}. L'échantillon brut $q(k)$ du CAN est borné contre la saturation transitoire d'entrée par~:
+\begin{equation}
+    q(k) = \mathrm{clamp}\!\left( \left\lfloor \frac{V(k T_s) - V_{\min}}{\Delta V} + \frac{1}{2} \right\rfloor,\; 0,\; 2^N - 1 \right), \qquad \Delta V = \frac{V_{\max} - V_{\min}}{2^N - 1}.
+    \label{eq:l2-adc-clamp}
+\end{equation}
+
+\subsection{Thermocouples Seebeck et sondes RTD PT100 à 4 fils (\texttt{mK})}
+
+Dans les chaudrons collectifs de soupe aux pois jaunes québécoise (\texttt{culinary\_vessel\_v1} dans le \texttt{Scénario Gamma}), les autoclaves cliniques (\texttt{Scénario Chi}) et les fours à induction métallurgiques (\texttt{Scénario Thêta}), la température est numérisée en millikelvins (\texttt{mK}, où $0{,}00\,^\circ\mathrm{C} = 273\,150\,\mathrm{mK}$).
+\begin{itemize}
+    \item \textbf{Sondes RTD PT100 Classe~A à 4 fils ($200\,000\text{--}673\,150\,\mathrm{mK}$)~:} Une source de courant constant de précision ($I_{\mathrm{ex}} = 1\,000\,\mu\mathrm{A}$) alimente les deux conducteurs externes pendant qu'un CAN ratiométrique de 24 bits (\texttt{MAX31865}) mesure le potentiel aux bornes des deux fils internes de détection, annulant entièrement la résistance des câbles de liaison. La linéarisation de Callendar--Van Dusen est évaluée en arithmétique entière sur 64 bits via un polynôme à virgule fixe factorisé selon le schéma de Horner.
+    \item \textbf{Thermocouples de type~K et de type~S ($273\,150\text{--}1\,973\,150\,\mathrm{mK}$)~:} Exploitant l'effet Seebeck $V_{\mathrm{tc}} = \int_{T_{\mathrm{cold}}}^{T_{\mathrm{hot}}} S(T)\,\mathrm{d}T$ \parencite{rowe1995crc}, des numériseurs isolés \texttt{MAX31855}/\texttt{MAX31856} assurent la compensation interne de soudure froide et émettent directement des entiers signés en millikelvins sur le bus SPI.
+\end{itemize}
+
+\subsection{Cellules de charge en pont de Wheatstone (\texttt{mg}), diélectrique de sol FDR (\texttt{bp}) et gaz NDIR (\texttt{ppm})}
+
+\begin{itemize}
+    \item \textbf{Cellules de charge gravimétriques (\texttt{mg})~:} Sur les tablettes du \textit{Garde-Manger}, les casiers de cueillette de \textit{La Boulangerie à Double Boucle} (pain croûté à mie moelleuse et marmites de soupe aux pois jaunes du \textit{Foyer}) ainsi que sur les balances de compostage, quatre jauges de contrainte câblées en pont de Wheatstone fournissent une sortie différentielle $\Delta V = V_{\mathrm{ex}}\bigl(\frac{R_1}{R_1+R_2} - \frac{R_3}{R_3+R_4}\bigr)$ \parencite{fraden2010handbook}. Numérisée par un CAN en pont de 24 bits (\texttt{HX711} ou \texttt{ADS1232}) et compensée pour la température ambiante (\texttt{mK}), la masse nette est rapportée en milligrammes exacts (\texttt{mg}).
+    \item \textbf{Sondes multiparamétriques de rhizosphère FDR (\texttt{soil\_probe\_v1}, \texttt{bp})~:} Plutôt que des sondes résistives à courant continu qui s'électrolysent et se corrodent en quelques semaines dans les sols humides de la vallée du Saint-Laurent, les sondes de sol de Couche~2 émettent un champ électrique oscillant en réflectométrie dans le domaine fréquentiel (FDR) entre $70$ et $150\,\mathrm{MHz}$ dans la zone racinaire. Comme l'eau liquide possède une permittivité relative $\varepsilon_r \approx 80$ contre $\varepsilon_r \approx 3\text{--}5$ pour un sol minéral sec, la permittivité diélectrique de résonance est convertie par table polynomiale entière de Topp directement en teneur en eau volumique exprimée en points de base ($\mathtt{moisture\_vwc\_bp} \in [0, 10\,000]$), jumelée avec $\mathtt{soil\_temp\_mk}$, $\mathtt{nitrogen\_ppm}$, $\mathtt{phosphorus\_ppm}$, $\mathtt{potassium\_ppm}$, $\mathtt{organic\_carbon\_bp}$ et $\mathtt{ph\_centi}$ (voir \path{core/2_membrane/schemas/soil_probe_v1.json}).
+    \item \textbf{Biogaz et qualité de l'air intérieur par infrarouge non dispersif NDIR (\texttt{ppm})~:} Dans les digesteurs anaérobies (\texttt{Scénario Mu}) et les tiers-lieux de travail partagé (\texttt{Scénario Épsilon}), la concentration gazeuse $c_{\mathrm{ppm}}$ ($\mathrm{CO_2}$ à $\lambda = 4{,}26\,\mu\mathrm{m}$, $\mathrm{CH_4}$ à $\lambda = 3{,}31\,\mu\mathrm{m}$) est tirée de la loi d'absorption optique de Beer--Lambert $I = I_0 e^{-\varepsilon c l}$ \parencite{hodgkinson2013non}, isolant totalement les fenêtres optiques du sulfure d'hydrogène $\mathrm{H_2S}$ corrosif.
+\end{itemize}
+
+\section{Loi d'Ashby et pipeline d'atténuation de la variété afférente en cinq étapes}
+\label{sec:l2-variety-attenuation}
+
+Selon la loi de la variété requise de W.~Ross Ashby \parencite{ashby1956}, la capacité d'un régulateur est bornée par $\log_2 |V_R| \ge \log_2 |V_E| - \log_2 |V_O|$. Parce que la variété environnementale de la Couche~1 est continue et infiniment indénombrable ($V_E = \aleph_1$) alors que Le Grand Livre Thermodynamique sous RocksDB/Automerge en Couche~3 et le moteur BPMN à $10\,\mathrm{Hz}$ de la Couche~4 sont discrets et finis ($V_{\mathrm{stack}} \in \mathbb{Z}^k$), La Membrane Cyber-Physique en Couche~2 doit éviter deux modes de défaillance opposés~:
+\begin{itemize}
+    \item \textbf{Saturation entropique~:} Transmettre vers le haut le bruit brut du CAN à plusieurs kilohertz inonde les sockets Unix, fait enfler les tables SST de RocksDB et déclenche des tempêtes de fusion CRDT.
+    \item \textbf{Effondrement catastrophique de variété~:} Moyenner naïvement les lectures analogiques écrase les précurseurs diagnostiques à haute fréquence---tels que la montée de variance de la résistance interne d'une batterie soumise au froid ou le cliquetis harmonique d'un roulement---rendant la communauté aveugle jusqu'à ce qu'une machine subisse un bris catastrophique en plein lot de production.
+\end{itemize}
+
+La Couche~2 résout cette tension au moyen d'un \textbf{Pipeline déterministe d'atténuation de la variété afférente en cinq étapes}~:
+\begin{enumerate}
+    \item \textbf{Étape~1 --- Anti-repliement actif de Sallen--Key du 4\textsuperscript{e} ordre~:} Les signaux analogiques traversent des filtres passe-bas matériels de Butterworth dont la fréquence de coupure $f_c \le \frac{1}{2} f_s$ satisfait le théorème d'échantillonnage de Nyquist--Shannon \parencite{nyquist1928,shannon1948}, rejetant les harmoniques de découpage MLI des onduleurs entre $16$ et $100\,\mathrm{kHz}$ avant même la broche du CAN.
+    \item \textbf{Étape~2 --- Quantification à virgule fixe bornée par saturation~:} Conversion en entiers SI canoniques sur 64 bits (Tableau~\ref{tab:l2-canonical-si-core}) via l'équation~\eqref{eq:l2-adc-clamp}.
+    \item \textbf{Étape~3 --- Estimation d'état par filtre de Kalman discret à virgule fixe~:} Chaque canal de Niveau~1 ou Niveau~2 exécute un filtre de Kalman discret à virgule fixe \parencite{kalman1960,grewal2014kalman} mis à l'échelle en arithmétique entière Q32.32~:
+    \begin{align}
+        \hat{\mathbf{x}}_{k|k} &= \hat{\mathbf{x}}_{k|k-1} + \mathbf{K}_k \bigl(\mathbf{z}_k - \mathbf{H}_k \hat{\mathbf{x}}_{k|k-1}\bigr), \label{eq:l2-kalman-update}\\
+        \mathbf{P}_{k|k} &= \bigl(\mathbf{I} - \mathbf{K}_k \mathbf{H}_k\bigr)\mathbf{P}_{k|k-1}, \label{eq:l2-kalman-cov}
+    \end{align}
+    séparant la véritable trajectoire thermodynamique $\hat{\mathbf{x}}_{k|k}$ du bruit gaussien de moyenne nulle propre au transducteur.
+    \item \textbf{Étape~4 --- Détection d'anomalie sur le résidu d'innovation normalisé~:} Plutôt que d'écarter le résidu d'innovation $\tilde{\mathbf{y}}_k = \mathbf{z}_k - \mathbf{H}_k \hat{\mathbf{x}}_{k|k-1}$ et la covariance d'innovation $\mathbf{S}_k = \mathbf{H}_k \mathbf{P}_{k|k-1} \mathbf{H}_k^T + \mathbf{R}_k$, la Couche~2 intègre la variance d'innovation standardisée de Mahalanobis sur $N_{\mathrm{eff}} = T_{\mathrm{detect}} \cdot f_s$ échantillons~:
+    \begin{equation}
+        \mathcal{M}_i(t) = \frac{1}{N_{\mathrm{eff}}} \sum_{m=0}^{N_{\mathrm{eff}}-1} \frac{\tilde{y}_{i,k-m}^2}{\sigma_i^2} > 1 + \frac{3}{\sqrt{N_{\mathrm{eff}}}},
+        \label{eq:l2-mahalanobis-anomaly}
+    \end{equation}
+    ou, sous forme entière normale repliée L1 sans racine carrée ($\mathbb{E}[|\tilde{y}_i|] = \sigma_i\sqrt{2/\pi} \approx 7\,979\,\mathrm{bp}\cdot\sigma_i$)~:
+    \begin{equation}
+        \frac{1}{N_{\mathrm{eff}}} \sum_{m=0}^{N_{\mathrm{eff}}-1} \Bigl(10\,000\cdot|\tilde{y}_{i,k-m}| - 7\,979\cdot\sigma_i\Bigr) > \frac{18\,083\cdot\sigma_i}{\sqrt{N_{\mathrm{eff}}}}.
+        \label{eq:l2-folded-normal-integer}
+    \end{equation}
+    Le franchissement de l'équation~\eqref{eq:l2-folded-normal-integer} signale une dégradation matérielle naissante (par exemple une fuite sur une conduite enterrée à plus de $1{,}5\,\mathrm{m}$ sous le seuil de gel, la défaillance d'une diode de dérivation de chaîne photovoltaïque sous verglas ou l'usure d'un roulement de broche) plusieurs semaines avant que les valeurs moyennes du procédé ne franchissent un seuil d'alarme.
+    \item \textbf{Étape~5 --- Émission de deltas par bande morte déclenchée par significativité~:} Les trames montantes ne sont émises sur \path{l2_l3.sock} que lorsque $|\hat{x}(t) - \hat{x}(t_{\mathrm{last}})| \ge \delta_{\mathrm{sig}}$ ou que $(t - t_{\mathrm{last}}) \ge \tau_{\mathrm{heartbeat}}$, réduisant le trafic d'écriture au Grand Livre au repos de plus de $90\,\%$ tout en préservant la capture de transitoires sous la milliseconde.
+\end{enumerate}
+
+\section{Purge des flottants IEEE-754 dans les structures de fil en mémoire partagée UHAI (\texttt{Drift UHAI-1})}
+\label{sec:l2-uhai-zero-float-remediation}
+
+Tel qu'audité dans la Partie~I (\S1.3.A et \S5.11.1) du Guide du Conseil d'horizon, l'en-tête hérité v4.0 \path{core/1_simulation/src/uhai/uhai_ring_buffer.hpp} contenait des champs à virgule flottante IEEE-754 (\texttt{float fps}, \texttt{float founder\_stress}, \texttt{float world\_x/y/z}, \texttt{double rate\_per\_tick}, \texttt{float target\_state}) qui violaient à la fois la Loi Zéro-Flottant (\texttt{floating\_point\_opcodes == 0}) et les Règles de frontière de la pile \texttt{SBR-2}/\texttt{SBR-3} (lesquelles proscrivent les métriques de rendu de moteur de jeu comme \texttt{fps} ou les statistiques psychologiques d'entité de jeu comme \texttt{founder\_stress} à l'intérieur des en-têtes de La Pile Souveraine).
+
+Le Listing~\ref{lst:l2-uhai-v50} spécifie les structures de fil UHAI v5.0 corrigées, alignées sur une ligne de cache de 64 octets (\texttt{TelemetrySampleV50} et \texttt{ActuationEnvelopeV1}), qui remplacent chaque flottant par des registres SI canoniques à virgule fixe sur 64 bits.
+
+\begin{lstlisting}[language=C++,caption={Structures de fil UHAI sans flottants de 64 octets alignées sur ligne de cache (\texttt{TelemetrySampleV50} et \texttt{ActuationEnvelopeV1}) éradiquant \texttt{Drift UHAI-1}.},label={lst:l2-uhai-v50}]
+#pragma once
+#include <cstdint>
+
+namespace collective::layer2::uhai {
+
+/**
+ * @brief Échantillon télémétrique canonique de Couche 2 (64 octets = 1 ligne de cache CPU, v5.0).
+ * Remplace les anciens float fps / founder_stress par des registres SI à virgule fixe purs.
+ * Strictement zéro membre à virgule flottante IEEE-754 (CCI-6, SBR-2, SBR-3).
+ */
+struct alignas(64) TelemetrySampleV50 {
+    uint64_t frame_sequence_id{0};         // [0..7]   Compteur monotone matériel / SITL
+    uint64_t timestamp_hlc_ms{0};          // [8..15]  Horodatage d'horloge logique hybride (ms)
+    int64_t  primary_value_si{0};          // [16..23] Valeur SI canonique (uJ, mW, mK, mg, mL, cB, bp)
+    int64_t  cumulative_exergy_uj{0};      // [24..31] Exergie intégrée en microjoules (1 mW*ms = 1 uJ)
+    uint32_t sensor_channel_id{0};         // [32..35] ID de transducteur L2 / partition enregistré
+    uint32_t sample_interval_us{10'000};   // [36..39] Période d'échantillonnage en us (remplace float fps)
+    int32_t  innovation_residual_bp{0};    // [40..43] Résidu de Kalman normalisé en points de base
+    uint16_t diagnostic_uncertainty_bp{50};// [44..45] 50 bp (Stade III), 350 bp (Stade II), 1500 bp (Stade I)
+    uint16_t homeostatic_strain_bp{0};     // [46..47] Contrainte thermique/charge système en bp (0..10000)
+    uint8_t  si_unit_code{0};              // [48]     Étiquette enum de dimension SI canonique
+    uint8_t  quality_flags{0x02};          // [49]     0x01=SITL, 0x02=StadeIII, 0x04=StadeI, 0x08=StadeII
+    uint8_t  hardware_fleet_tier{2};       // [50]     0=ScavengedL7, 1=HybridRetrofit, 2=NativeOpenSpec
+    uint8_t  active_hazard_class{0};       // [51]     0=Nominal, >=1 déclenche la préemption voie rapide
+    uint8_t  reserved_pad[12]{0};          // [52..63] Remplissage explicite d'alignement cache (12 octets)
+};
+static_assert(sizeof(TelemetrySampleV50) == 64,
+              "TelemetrySampleV50 must occupy exactly 1 CPU cache line (64 bytes).");
+
+/**
+ * @brief Enveloppe d'actionnement efférente canonique de 64 octets descendant sur l3_l2.sock (v5.0).
+ * Remplace les anciens float target_state et double rate_per_tick par des bornes SI fixes.
+ */
+struct alignas(64) ActuationEnvelopeV1 {
+    uint64_t command_nonce_cid{0};         // [0..7]   ID de corrélation unique de commande
+    uint64_t exergy_lease_cid_prefix{0};   // [8..15]  Bon de bail d'exergie séquestré Couche 3 (Phi_lease)
+    uint64_t lease_expiry_hlc_ms{0};       // [16..23] Échéance stricte du bail (TTL fini obligatoire)
+    int64_t  target_setpoint_si{0};        // [24..31] Consigne commandée en SI canonique (mW, mK, mL/s, bp)
+    int64_t  max_exergy_escrow_uj{0};      // [32..39] Tirage d'exergie maximal autorisé (uJ)
+    int32_t  max_slew_rate_si_per_s{0};    // [40..43] Limite de rampe (Phi_slew, ex. vanne Joukowsky)
+    uint32_t min_dwell_time_ms{0};         // [44..47] Verrouillage anti-rebond de Schmitt (Phi_dwell)
+    uint32_t actuator_channel_id{0};       // [48..51] Canal HAL d'actionneur matériel cible
+    uint16_t preemption_priority_tier{100};// [52..53] Niveau Pilier IV (dangers L2 >= 900)
+    uint16_t deadband_hysteresis_bp{200};  // [54..55] Largeur d'hystérésis de Schmitt en points de base
+    uint8_t  si_unit_code{0};              // [56]     Étiquette d'unité SI attendue par l'actionneur
+    uint8_t  require_dual_key_kappa{0};    // [57]     1 = Interverrouillage matériel mentor+apprenti Pilier II
+    uint8_t  reserved_pad[6]{0};           // [58..63] Remplissage explicite d'alignement cache (6 octets)
+};
+static_assert(sizeof(ActuationEnvelopeV1) == 64,
+              "ActuationEnvelopeV1 must occupy exactly 1 CPU cache line (64 bytes).");
+
+} // namespace collective::layer2::uhai
+\end{lstlisting}

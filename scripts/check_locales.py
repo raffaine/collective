@@ -185,9 +185,20 @@ def validate_live_catalog_paths(registry: Dict[str, Any], errors: List[str]) -> 
     horizons_dir = REPO_ROOT / "docs" / "horizons_scenarios"
     if horizons_dir.exists():
         h_dirs = sorted(p for p in horizons_dir.iterdir() if p.is_dir() and not p.name.startswith("_"))
-        reg_h = catalog.get("scenarios", {}).get("horizons_25", {}).get("en-us", {}).get("count", 0)
+        h_bra_dirs = sorted(p for p in horizons_dir.glob("*/bra") if p.is_dir())
+        h_qc_dirs = sorted(p for p in horizons_dir.glob("*/qc") if p.is_dir())
+        h_cat = catalog.get("scenarios", {}).get("horizons_25", {})
+        reg_h = h_cat.get("en-us", {}).get("count", 0)
         if len(h_dirs) < reg_h:
             errors.append(f"horizons_25.en-us.count={reg_h} > actual dirs {len(h_dirs)}")
+        if h_cat.get("pt-br", {}).get("count") != len(h_bra_dirs):
+            errors.append(
+                f"horizons_25.pt-br.count={h_cat.get('pt-br', {}).get('count')} != disk bra/ count {len(h_bra_dirs)}"
+            )
+        if h_cat.get("fr-ca", {}).get("count") != len(h_qc_dirs):
+            errors.append(
+                f"horizons_25.fr-ca.count={h_cat.get('fr-ca', {}).get('count')} != disk qc/ count {len(h_qc_dirs)}"
+            )
 
 
 def validate_html_portals(errors: List[str]) -> None:

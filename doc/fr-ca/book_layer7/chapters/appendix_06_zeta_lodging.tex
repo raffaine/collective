@@ -1,0 +1,37 @@
+\chapter{Scénario Zêta (\texttt{SCN-ZETA-LODGING}) : Logement démarchandisé en Fiducie d'utilité sociale, hyperviseur primaire de bâtiment et bains régénératifs}
+\label{app:scenario-zeta}
+
+\section{Portée en mode double en Couche~7 et carapace juridique coopérative}
+Le Scénario Zêta (\texttt{docs/scenarios/zeta\_lodging/qc/}, Vague~C, Stade~1A $\to$ 3) retire définitivement l'habitation résidentielle et les bains communautaires des marchés immobiliers spéculatifs, garantissant à chaque résident et invité de l'Anneau~$R_6$ un plancher inconditionnel de confort thermique ($293\,150\,\mathrm{mK}$), d'eau chaude ($43{,}2\,\mathrm{MJ/jour}$) et de sanctuaire acoustique ($B_{\mathrm{baseline}} = 10\,000\,\mathrm{bp}$).
+\begin{itemize}
+    \item \textbf{Mode de portée en Couche~7 :} \textit{Mode purement défensif (Fiducie d'utilité sociale à double châssis, immunité contre le partage et fiducie de dotation pour impôts fonciers)}. Aucun loyer immobilier spéculatif n'est jamais facturé ni extrait. La Couche~7 neutralise les trois vecteurs étatiques de précarité résidentielle : la prise en paiement hypothécaire, l'action en partage judiciaire entre copropriétaires et la vente municipale pour défaut de taxes foncières.
+    \item \textbf{Carapace juridique québécoise (\textbf{Modèle à double châssis}, \S\ref{sec:l7-four-phase-carapace}) :} (1) Une \textbf{Fiducie d'utilité sociale (\texttt{FUS}, \texttt{art.~1270--1298 C.c.Q.})} constitue un patrimoine d'affectation autonome sans propriétaire ni capital spéculatif, frappé d'une interdiction perpétuelle d'aliénation marchande ; (2) une \textbf{coopérative d'habitation ou de solidarité sans but lucratif} (\textit{Loi sur les coopératives}, \texttt{RLRQ, c.~C-67.2}) détient un \textbf{droit de superficie (\texttt{art.~1110 C.c.Q.})} ou un bail emphytéotique perpétuel adossé à une \textbf{Fiducie de dotation irrévocable pour taxes municipales et scolaires (\texttt{art.~1270 C.c.Q.})}. *(En droit comparé, cette architecture civiliste québécoise rejoint la logique de désaffectation foncière du Termo de Territorialidade Coletiva brésilien \parencite{brazil_ttc2017}.)*
+    \item \textbf{Ancrage montréalais, hydro-thermique et municipal (\texttt{qc/README.md}) :} Modélisée sur l'expérience historique du secteur \textbf{Milton-Parc à Montréal}, de \textit{Bâtir son quartier} et de la fédération \textbf{\texttt{FECHIMM}} ; duplex et triplex montréalais équipés pour les hivers de $-25\,^\circ\mathrm{C}$ avec thermopompes grand froid \textbf{R290}, récupération de chaleur des eaux grises (\texttt{DWHR}), gestion pluviale coordonnée avec la \textbf{Ville de Montréal} (\textit{ruelles bleues-vertes} et \textit{parcs éponges} anti-refoulement) et couverture perpétuelle des taxes municipales et scolaires via le rendement de la dotation \texttt{FUS}.
+\end{itemize}
+
+\section{Arrimage architectural du Conseil de l'Horizon v3.2 (\texttt{D5}, \texttt{D6}, \texttt{CCI-2}--\texttt{CCI-6})}
+\begin{enumerate}
+    \item \textbf{Hyperviseur primaire de N\oe{}ud enveloppant d'immeuble et de pâté ($N_s = 20 \to 120$ résidents, \texttt{CCI-4}) :} Chaque résident détient $V_{i,\mathrm{bp}}(t) = 10\,000 + R_{i,\mathrm{bp}}(t)$ au sein du N\oe{}ud enveloppant d'immeuble tout en conservant une vie privée souveraine à $100\,\%$ dans son appartement privé sans écran de l'Anneau~$R_0$ (vannes mécaniques physiques en laiton rouge pour l'eau et le chauffage, zéro microphone ou caméra numérique).
+    \item \textbf{Lentille primaire de Couche~6 et jurisprudence à deux vitesses :} \textbf{\textit{La Lentille de l'Hyperviseur du N\oe{}ud enveloppant}} arbitre les baux partagés d'acoustique (\texttt{cB}), d'électricité (\texttt{mW}), de charge thermique hydronique (\texttt{mK}) et d'espace de cour (\texttt{mm}) entre tous les n\oe{}uds-enfants intérieurs (Foyer, Studio, Établi de fabrication, Pouponnière). Exécute la \textbf{préemption rapide de danger en Couche~2} (p.~ex., aspirateur d'urgence sur bris de conduite ou alarme incendie supplantant instantanément les baux de silence) et la \textbf{compilation de précédents par \textit{diff sémantique} sur voie lente} (plages de calme nocturne $3\,800\,\mathrm{cB}$ après 21~h~00 compilées directement dans \texttt{col-execd}).
+\end{enumerate}
+
+\section{Progression de la flotte matérielle en 3 stades, nomenclature de rétrofit et élimination du tribut}
+\begin{table}[htbp]
+\centering
+\caption{Scénario Zêta (\texttt{SCN-ZETA-LODGING}) : progression de la flotte matérielle et courbe d'élimination du tribut fiduciaire}
+\label{tab:app06-zeta-hardware}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llllr@{}}
+\toprule
+\textbf{Stade de la flotte} & \textbf{Flotte CVAC, hydronique et eaux grises} & \textbf{Provenance C2 et télémétrie} & \textbf{Nomenclature (BOM) du kit de rétrofit R2R Stade~II} & \textbf{Tribut C7 annuel} \\
+\midrule
+\textbf{Stade~I :} Rescapé C7 & Thermopompes murales propriétaires et thermostats verrouillés en nuage & \texttt{0x04} (Verrouillages DRM de carte réfrigérant, $+60\,000\,\mathrm{mW}$ en veille) & Thermistances externes de tuyauterie + dérivation IR/contacteur & $145\,000\,\text{cents/an}$ \\
+\textbf{Stade~II :} Hybride R2R & Compresseur/serpentins conservés + contrôleur ouvert hydronique et DWHR STM32 & \texttt{0x08} (Mesure exergétique directe du COP + boucle d'eaux grises marais 72h) & Variateur onduleur ouvert STM32 + serpentin de récupération DWHR en cuivre & $11\,000\,\text{cents/an}$ \\
+\textbf{Stade~III :} Spéc. ouverte & Bains publics natifs solaire-thermique / thermopompe grand froid $\mathrm{CO_2}$/R290 & \texttt{0x02} (Échange prédictif en 5 min de turbine de pompe M8 en bronze, zéro DRM) & Pompes de circulation en bronze spéc. ouverte + sauna Kigumi en cèdre blanc & $0\,\text{cents/an}$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\textbf{Déclencheur de découplage ($D_{\mathrm{shelter},t} = 0\,\mathrm{bp}$) :} Atteint lorsque la \texttt{FUS} détient la propriété libre de toute charge, que le rendement de la dotation foncière couvre $105\,\%$ des taxes municipales et scolaires annuelles de Montréal et que la récupération hydronique DWHR et le solaire thermique assurent $100\,\%$ du chauffage domestique.

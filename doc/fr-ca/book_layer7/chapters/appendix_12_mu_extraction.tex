@@ -1,0 +1,38 @@
+\chapter{Scénario Mu (\texttt{SCN-MU-EXTRACTION}) : Déconstruction urbaine en cinq filières, pyrolyse de biocharbon et récupération des nutriments \texorpdfstring{$\lambda_{\mathrm{ERC}}$}{lambda\_ERC}}
+\label{app:scenario-mu}
+
+\section{Portée en mode double en Couche~7 et carapace juridique coopérative}
+Le Scénario Mu (\texttt{docs/scenarios/mu\_extraction/qc/}, Vague~D, Stade~1A $\to$ 3) est le moteur de recyclage métabolique et de déconstruction urbaine du milieu de vie : il démonte les structures obsolètes de Couche~7 et les appareils défaillants de Stade~I en cinq filières de haute pureté ($\ge 9\,800\,\mathrm{bp}$ de détournement de l'enfouissement) qui abaissent drastiquement le \textbf{coût écologique de remplacement de Couche~3 ($\lambda_{\mathrm{ERC}}$)}.
+\begin{itemize}
+    \item \textbf{Mode de portée en Couche~7 :} \textit{Mode double (Récupération transitoire de déconstruction municipale et bouclier biosécuritaire LQE/BNQ)}. Soumissionne sur des contrats municipaux de déconstruction sélective et de reprise d'électroménagers (souvent rémunérés par des crédits d'évitement des frais d'enfouissement tout en récoltant une immense exergie incorporée dans les poutres de bois franc, le cuivre, l'acier et le verre).
+    \item \textbf{Carapace juridique québécoise :} \textbf{Coopérative de déconstruction urbaine, de recyclage et de compostage thermophile} (\textit{Loi sur les coopératives}, \texttt{RLRQ, c.~C-67.2} et \textit{Loi sur l'économie sociale}, \texttt{RLRQ, c.~E-1.1.1}) opérant en conformité avec la \textit{Loi sur la qualité de l'environnement} (\textbf{LQE}, \texttt{RLRQ, c.~Q-2}), le \textbf{Règlement sur l'enfouissement et l'incinération de matières résiduelles}, le \textbf{Règlement sur les matières dangereuses} (\texttt{RLRQ, c.~Q-2, r.~32}) et la norme québécoise de compostage thermophile \textbf{\texttt{BNQ~0413-200}} ($\ge 333\,150\,\mathrm{mK}$ pendant $\ge 259\,200\,000\,\mathrm{ms}$ [72 heures]).
+    \item \textbf{Ancrage montréalais et économie circulaire (\texttt{qc/README.md}) :} Déconstruction sélective des plex montréalais avec reclassement structural des poutres centenaires (\textbf{CSA~O86 / NLGA} sous sceau d'ingénieur \textbf{OIQ} du \texttt{Scénario Xi}), lavage en boucle fermée des contenants consignés préchauffé par la récupération thermique du \texttt{Scénario Alpha} ($\ge 355\,150\,\mathrm{mK}$ / $82{,}0\,^\circ\mathrm{C}$), et réhabilitation par phytominage des friches industrielles (*brownfields*) de Montréal-Est et du canal de Lachine.
+\end{itemize}
+
+\section{Arrimage architectural du Conseil de l'Horizon v3.2 (\texttt{D6}, \texttt{D8}, \texttt{CCI-2}--\texttt{CCI-6})}
+\begin{enumerate}
+    \item \textbf{Appartenance au n\oe{}ud ($N_s = 6 \to 25$) et barrière de verrouillage de contamination :} Gouverné par les gardiens de récupération selon $V_{i,\mathrm{bp}}(t) = 10\,000 + R_{i,\mathrm{bp}}(t)$. Tout lot de matière signalé par spectroscopie portative NIR/XRF pour contamination aux métaux lourds ou aux PFAS déclenche aussitôt un \textbf{blocage matériel réel de Niveau~3} en Couche~4 (\texttt{TAINT\_LOCKOUT\_QUARANTINE}), détournant le lot vers une vitrification scellée plutôt que vers le compostage agricole.
+    \item \textbf{Lentille primaire de Couche~6 et crédit direct de matière première $\lambda_{\mathrm{ERC}}$ :} \textbf{\textit{La Lentille de l'Atelier}} suit les cycles d'usure des presses hydrauliques, déchiqueteuses et fours à pyrolyse de biocharbon TLUD, tout en créditant directement les milligrammes (\texttt{mg}) récupérés d'alliages, de struvite ($\mathrm{MgNH_4PO_4 \cdot 6H_2O}$) et de biocharbon dans le terme $E_{\mathrm{recoverable\_stock}}(c)$ de la Couche~3 à l'équation~(\ref{eq:ch4-erc-repeat}).
+    \item \textbf{Bail enveloppant d'extraction et de valorisation :} Impose des fenêtres acoustiques diurnes $L_{\max} = 9\,000\,\mathrm{cB}$, des dépoussiéreurs continus ($\mu\mathrm{g}$) et un confinement à ruissellement nul des lixiviats ($\mathrm{mL/s}$).
+\end{enumerate}
+
+\section{Progression de la flotte matérielle en 3 stades, nomenclature de rétrofit et élimination du tribut}
+\begin{table}[htbp]
+\centering
+\caption{Scénario Mu (\texttt{SCN-MU-EXTRACTION}) : progression de la flotte matérielle et courbe d'élimination du tribut fiduciaire}
+\label{tab:app12-mu-hardware}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llllr@{}}
+\toprule
+\textbf{Stade de la flotte} & \textbf{Flotte de déconstruction, pyrolyse et compostage} & \textbf{Provenance C2 et télémétrie} & \textbf{Nomenclature (BOM) du kit de rétrofit R2R Stade~II} & \textbf{Tribut C7 annuel} \\
+\midrule
+\textbf{Stade~I :} Rescapé C7 & Presse à carton commerciale, déchiqueteuse diesel, composteur à tambour & \texttt{0x04} (Verrouillages de pression automate résiné, températures de compost non vérifiées) & Transducteur de pression hydraulique à pince + sonde sans fil de compost & $72\,000\,\text{cents/an}$ \\
+\textbf{Stade~II :} Hybride R2R & Broyeur converti 380V CC + réacteur ouvert TLUD de biocharbon sur STM32 & \texttt{0x08} (Preuve continue 72h $\ge 333\,150\,\mathrm{mK}$ d'innocuité pathogène \texttt{BNQ}) & Matrice de thermocouples de pyrolyse STM32 + pompe péristaltique de struvite & $6\,200\,\text{cents/an}$ \\
+\textbf{Stade~III :} Spéc. ouverte & Granulateur natif Precious-Plastic/alliages + réacteur à cogénération de gaz de synthèse & \texttt{0x02} (Échange prédictif en 5 min de lames en acier D2 trempé, zéro enfouissement) & Mâchoires de concasseur moulées \texttt{Scénario Thêta} + cassettes tamis M8 & $0\,\text{cents/an}$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\textbf{Déclencheur de découplage ($D_{\mathrm{extraction},t} \le 150\,\mathrm{bp}$) :} Atteint lorsque la récupération en cinq filières fournit $\ge 98{,}5\,\%$ des amendements phosphatés et azotés des sols et des ferrailles de charge pour la fonderie secondaire.

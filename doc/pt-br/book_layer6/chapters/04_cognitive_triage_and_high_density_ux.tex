@@ -1,0 +1,390 @@
+\chapter{Atenuação de Variedade, Coalescência Espacial de Rondas e o Catálogo Definitivo de Referência das Cinco Lentes}
+\label{ch:cognitive-triage}
+
+\epigraph{As tecnologias mais profundas são aquelas que desaparecem. Elas se entrelaçam ao tecido da vida cotidiana até se tornarem indistinguíveis dele\ldots{} A tecnologia serena engaja tanto o centro quanto a periferia da nossa atenção e, de fato, transita de um para o outro.}{---\textcite{weiser1996calm}, ``Designing Calm Technology''}
+
+No Capítulo~\ref{ch:authorship-crdt}, estabelecemos como um único compromisso humano atravessa o fluxo de seis estágios desde a expressão até a releitura determinística, a assinatura em hardware e a sincronização CRDT \textit{local-first}. Contudo, assegurar a integridade criptográfica de um clique individual resolve apenas metade do desafio de fatores humanos da Camada~6. Uma patologia muito mais sutil ameaça a autogovernança cooperativa assim que um assentamento ultrapassa sua primeira semana: a \textbf{sobrecarga de variedade operacional} \parencite{ashby1956,beer1979}.
+
+Protótipos iniciais de software cívico quase sempre assumem um mundo simplório em que uma comunidade executa três ou quatro listas lineares de tarefas por vez. Os vinte e cinco Cenários Soberanos codificados em \texttt{03\_SCENARIOS.md} dissipam essa ilusão permanentemente. Mesmo um único nó residencial governado (\textbf{Estágio~1A}) orquestra de $38$ a $68$ fluxos simultâneos em seus computadores de placa única distribuídos por ambiente (\texttt{office-coordinator}, \texttt{garage-fab}, \texttt{garden-agro} e \texttt{hearth-galley}); quando uma cooperativa de bairro (\textbf{Estágio~2}) ou campus biorregional (\textbf{Estágio~3}) atinge maturidade metabólica, de $850$ a $2{.}600+$ fluxos intranó e internós executam simultaneamente. Se a Camada~6 projetasse esses fluxos nas telas humanas como um painel corporativo sem filtros, um fluxo contínuo de notificações ou um ``registro de missões'' gamificado, os moradores se afogariam em fadiga de alarmes e exaustão cognitiva \parencite{miller1956magical,sweller1988cognitive,han2015}.
+
+Este capítulo formaliza a arquitetura cibernética pela qual a Camada~6 absorve milhares de transições simultâneas de fluxo enquanto preserva a serenidade humana sem pressa: \textbf{Atenuação de Variedade} em três estágios, \textbf{Coalescência Espacial de Rondas Domésticas} restringida por fases físicas de transporte, \textbf{Faixas Biológicas de Percepção} epistêmicas de 1 a 5, \textbf{Manipuladores Cegos de Reivindicação} exclusivos por puxada e o \textbf{Protocolo de Recusa} incondicional e sem penalidade.
+
+\section{O Problema do Nó em Alta Densidade: Limites Teóricos de Informação para a Serenidade Humana}
+\label{sec:high-density-problem}
+
+\subsection{Quantificando a Densidade de Fluxos Simultâneos nos Estágios 1A--3}
+
+Por que um único nó governado executa centenas de fluxos simultâneos? Porque o metabolismo físico não faz pausa enquanto os seres humanos dormem ou comem. Em um lote habitado, sensores de umidade do solo amostram zonas radiculares em consórcios escalonados de \textit{Fabaceae} e hortaliças de base aromática; potes de lactofermentação liberam $\mathrm{CO}_2$ rumo ao limiar de segurança de $4{.}600\,\mathrm{mpH}$; tambores de compostagem termofílica mantêm $\ge 328{.}150\,\mathrm{mK}$ por janelas de eliminação de patógenos de $72$~horas; controladores solares MPPT arbitram patamares de Estado de Carga da bateria (\texttt{SoC\_bp}) para admissão de fusos CNC na oficina e compilações do laboratório doméstico; laços hidrônicos recuperam calor de servidores para tanques de água quente sanitária; canais de compensação bilateral (\texttt{BCC}) conciliam rotas de entrega em triciclo de carga; e painéis assíncronos de sorteio deliberam servidões de bacia hidrográfica ao longo de janelas de várias semanas.
+
+Seja $\mathcal{W}(t) = \{w_1, w_2, \dots, w_N\}$ o conjunto de instâncias ativas de fluxo BPMN da Camada~4 em um nó ou agrupamento do assentamento na época $t$, emitindo eventos agregados de transição de estado à taxa de chegada $\Lambda_{\mathrm{raw}}$ (medida em transições por dia). Pela Lei da Variedade Requisitada de W.\ Ross Ashby \parencite{ashby1956}, um controlador viável precisa igualar a variedade das perturbações no sistema regulado, porém a memória de trabalho consciente humana é fisiologicamente limitada a $4 \pm 1$ até $7 \pm 2$ blocos simultâneos \parencite{miller1956magical,sweller1988cognitive}, e a vazão humana deliberativa de decisões $C_{\mathrm{human}}$ raramente excede $12\text{--}20$ alternâncias físicas não triviais por dia sem induzir estresse autonômico e fadiga de troca de contexto \parencite{little1961proof,han2015}.
+
+Sempre que uma interface repassa transições operacionais brutas $\Lambda_{\mathrm{raw}}$ diretamente para a atenção humana sem um atenuador cibernético interveniente $\mathcal{A}$ tal que
+\begin{equation}
+    \Lambda_{\mathrm{somatic}} = \mathcal{A}(\Lambda_{\mathrm{raw}}) \le C_{\mathrm{human}},
+    \label{eq:ashby-attenuation-bound}
+\end{equation}
+o comprimento da fila $L = \Lambda_{\mathrm{somatic}} W$ explode pela Lei de Little \parencite{little1961proof}, degradando a custódia cívica em checagem compulsiva de tela.
+
+\begin{table}[htbp]
+\centering
+\caption{Atenuação Quantitativa de Variedade Cibernética das Transições Brutas da Camada~4 para Rondas Humanas Serenas}
+\label{tab:ch4-variety-attenuation}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+\textbf{Estágio de Maturação} & \textbf{Fluxos Ativos $N$} & \textbf{Eventos L4 Brutos $\Lambda_{\mathrm{raw}}$/d} & \textbf{Filtrado Autonômico ($\%$)} & \textbf{Tokens Somáticos/d} & \textbf{Rondas Coalescidas/Guardião/d} & \textbf{Razão de Atenuação} \\
+\midrule
+Estágio 1A (Lote-Semente 4-SBC) & $38\text{--}68$ & $1.400\text{--}3.200$ & $89{,}5\%$ & $14\text{--}28$ & $2\text{--}4$ & $\approx 500 : 1$ \\
+Estágio 1B (Núcleo $R_1$, $5\text{--}12$ Lotes) & $95\text{--}185$ & $6.500\text{--}14.000$ & $90{,}8\%$ & $42\text{--}85$ & $2\text{--}4$ & $\approx 950 : 1$ \\
+Estágio 2 (Comum Cooperativo) & $260\text{--}620$ & $24.000\text{--}68.000$ & $91{,}6\%$ & $130\text{--}310$ & $2\text{--}3$ & $\approx 1.800 : 1$ \\
+Estágio 3 (Campus Biorregional) & $850\text{--}2.600+$ & $110.000\text{--}380.000$ & $92{,}4\%$ & $480\text{--}1.250$ & $2\text{--}3$ & $\approx 3.200 : 1$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+A Tabela~\ref{tab:ch4-variety-attenuation} demonstra o invariante ergonômico central da Camada~6: mesmo quando a simultaneidade de fluxos do assentamento escala quarenta vezes do Estágio~1A ao Estágio~3, \textbf{o número de rondas somáticas vivenciadas por qualquer Guardião individual permanece limitado a $2\text{--}4$ caminhadas tranquilas por dia}.
+
+\section{Atenuação de Variedade em Três Estágios e Coalescência Espacial de Rondas Domésticas}
+\label{sec:spatial-round-coalescing}
+
+A Camada~6 atinge as razões de atenuação de $500:1$ a $3{.}200:1$ da Tabela~\ref{tab:ch4-variety-attenuation} através de três filtros composicionais executados dentro do \texttt{col-commonsd} e do \texttt{col-gatewayd} antes que um único pixel se atualize em qualquer superfície da Constelação.
+
+\subsection{Filtro 1: Supressão Autonômica e Fluxos Delta por Tópico}
+
+Primeiro, $89\text{--}92\%$ de todas as transições de fluxo da Camada~4 ocorrem puramente no \textbf{Plano Autonômico}---pulsos automatizados de válvulas de gotejamento (\texttt{wf.garden.irrigate\_l2\_automated}), ajustes de patamar de carga MPPT, compilações em segundo plano no repositório Nix e temporizadores fenológicos \texttt{DORMANT} de vários dias (como rotações de cepas de talhadia ou retenções de compostagem de $72$~horas). A menos que um laço autonômico rompa uma fronteira física de segurança ou encontre uma falha que exija um Retorno de Intenção ascendente, o \texttt{col-commonsd} o suprime completamente das listas somáticas de tarefas, retendo-o apenas em visualizações passivas de inspeção diagnóstica.
+
+Segundo, em vez de consultar um instantâneo inteiro do nó a cada $1{.}500\,\mathrm{ms}$ em um DOM monolítico de quatro abas (um teto de protótipo diagnosticado no Capítulo~\ref{ch:oasis-council-l6}), o \texttt{col-gatewayd} multiplexa \textbf{fluxos delta CBOR/JSON-Patch escopados por tópico} sobre \texttt{/ws/v1/subscribe}. Cada aplicação da Constelação assina apenas os namespaces semânticos permitidos por seu \texttt{AppCapabilityManifestV1}: o Painel E-Ink da Cozinha recebe deltas correspondentes a \texttt{topic:hearth.*} e temporizadores de \texttt{need:pea\_soup}, sem nunca despertar seu controlador eletroforético quando uma tupia de marcenaria conclui um gabarito na oficina.
+
+\subsection{Filtro 2: Coalescência Espacial de Rondas Domésticas com Restrições de \texttt{HaulingPhysics}}
+
+Mesmo após filtrar transições autonômicas silenciosas, um lote residencial ou campus de bairro ainda acumula de $14$ a $85$ tokens acionáveis por humanos (\texttt{WAITING\_HUMAN}) por dia---conferir umidade do solo no Canteiro~B, recolher quatro ovos caipiras no galinheiro, escumar caldo de ossos na cozinha, virar o tambor de compostagem e levar cascas da cozinha para a composteira de larvas de mosca-soldado-negra. Apresentadas como $18$ notificações separadas com hora marcada ao longo do dia, essas tarefas fragmentam a atenção em microinterrupções incessantes.
+
+Na prática agrária e artesanal vivida, porém, Guardiões não dão dezoito corridas de ida e volta pelo lote; eles caminham uma \textbf{Ronda Matinal do Lote} e uma \textbf{Ronda Noturna da Cozinha} sem pressa \parencite{hutchins1995cognition,suchman1987plans}. O \texttt{col-commonsd} formaliza esse ritmo situado por meio da \textbf{Coalescência Espacial de Rondas Domésticas}.
+
+Seja $G_{\mathrm{space}} = (Z, E_Z)$ o grafo direcionado de caminhos a pé entre zonas espaciais de um lote (por exemplo, $z_{\mathrm{hearth}} \leftrightarrow z_{\mathrm{patio}} \leftrightarrow z_{\mathrm{garden}} \leftrightarrow z_{\mathrm{coop}} \leftrightarrow z_{\mathrm{compost}} \leftrightarrow z_{\mathrm{garage}}$), com pesos de tempo de caminhada $d(z_u, z_v)$ em milissegundos. Cada token pendente acionável por humano $\tau_i$ carrega:
+\begin{itemize}
+    \item uma zona de origem $z_{\mathrm{orig}}(\tau_i) \in Z$ e uma zona de destino opcional $z_{\mathrm{dest}}(\tau_i) \in Z$;
+    \item uma janela de validade mínima e máxima $[e_i, l_i]$ derivada da folga do temporizador de fronteira BPMN $\sigma(\tau_i) = l_i - t_{\mathrm{now}}$;
+    \item uma massa física $m_i$ (em miligramas \texttt{mg}) e um volume $v_i$ (em mililitros \texttt{mL}); e
+    \item uma fase termodinâmica da matéria $\phi_i \in \{\texttt{NONE}, \texttt{LIQUID}, \texttt{GRANULAR\_PARTICULATE}, \texttt{DISCRETE\_SOLID}\}$ pareada a uma classe sanitária $\chi_i \in \{\texttt{POTABLE\_CULINARY}, \texttt{CLEAN\_DRY}, \texttt{ORGANIC\_RESIDUE}\}$.
+\end{itemize}
+
+Crucialmente, a Camada~6 nunca propõe combinações fisicamente absurdas ou anti-higiênicas---como carregar resíduo de compostagem aberto no mesmo recipiente que marmitas com caldo culinário potável, ou exceder a ergonomia confortável de viagem única humana ($M_{\max} = 12{.}000{.}000\,\mathrm{mg} = 12\,\mathrm{kg}$ em caixa manual, ou $35{.}000{.}000\,\mathrm{mg}$ com carrinho de mão da horta). Duas tarefas de transporte $\tau_i, \tau_j$ são \textbf{compatíveis de portador} ($\mathrm{Compat}(\tau_i, \tau_j) = 1$) ao longo de um subcaminho se e somente se suas janelas temporais se sobrepõem ($[e_i, l_i] \cap [e_j, l_j] \neq \emptyset$), suas classes sanitárias nunca misturam \texttt{ORGANIC\_RESIDUE} com \texttt{POTABLE\_CULINARY} em um portador sem partição, e a massa acumulada em cada aresta satisfaz $\sum m_k \le M_{\mathrm{carrier}}$.
+
+\begin{lstlisting}[language=C++,caption={Coalescedor Determinístico de Rondas Domésticas Espaciais respeitando fases da matéria de \texttt{HaulingPhysics} e fronteiras sanitárias (C++20).}]
+#include <cstdint>
+#include <span>
+#include <vector>
+
+namespace col::commons::triage {
+
+enum class MatterPhase : std::uint8_t {
+    NONE                 = 0,
+    LIQUID               = 1,
+    GRANULAR_PARTICULATE = 2,
+    DISCRETE_SOLID       = 3
+};
+
+enum class SanitationClass : std::uint8_t {
+    CLEAN_DRY        = 0,
+    POTABLE_CULINARY = 1,
+    ORGANIC_RESIDUE  = 2
+};
+
+struct ActionableToken {
+    std::uint64_t   blinded_claim_id;
+    std::uint16_t   origin_zone_id;
+    std::uint16_t   dest_zone_id;
+    std::int64_t    window_earliest_ms;
+    std::int64_t    window_latest_ms;
+    std::int64_t    haul_mass_mg;
+    MatterPhase     phase;
+    SanitationClass sanitation;
+};
+
+struct CoalescedHomesteadRound {
+    std::uint16_t              anchor_zone_id{};
+    std::int64_t               latest_deadline_ms{};
+    std::int64_t               peak_carried_mass_mg{};
+    SanitationClass            dominant_sanitation{SanitationClass::CLEAN_DRY};
+    std::vector<std::uint64_t> ordered_claim_ids{};
+};
+
+[[nodiscard]] constexpr bool AreSanitationClassesCompatible(
+    SanitationClass a, SanitationClass b) noexcept {
+    if ((a == SanitationClass::POTABLE_CULINARY && b == SanitationClass::ORGANIC_RESIDUE) ||
+        (a == SanitationClass::ORGANIC_RESIDUE && b == SanitationClass::POTABLE_CULINARY)) {
+        return false; // Nunca misturar recipientes culinarios com residuo bruto de composto.
+    }
+    return true;
+}
+
+[[nodiscard]] inline bool TryAppendToRound(
+    CoalescedHomesteadRound& round,
+    const ActionableToken& candidate,
+    std::int64_t max_ergonomic_mass_mg,
+    std::int64_t coalescing_horizon_ms) {
+    if (candidate.window_earliest_ms > round.latest_deadline_ms + coalescing_horizon_ms) {
+        return false;
+    }
+    if (!AreSanitationClassesCompatible(round.dominant_sanitation, candidate.sanitation)) {
+        return false;
+    }
+    if (round.peak_carried_mass_mg + candidate.haul_mass_mg > max_ergonomic_mass_mg) {
+        return false;
+    }
+    round.ordered_claim_ids.push_back(candidate.blinded_claim_id);
+    round.peak_carried_mass_mg += candidate.haul_mass_mg;
+    if (candidate.window_latest_ms < round.latest_deadline_ms) {
+        round.latest_deadline_ms = candidate.window_latest_ms;
+    }
+    if (candidate.sanitation != SanitationClass::CLEAN_DRY) {
+        round.dominant_sanitation = candidate.sanitation;
+    }
+    return true;
+}
+
+} // namespace col::commons::triage
+\end{lstlisting}
+
+Em vez de seis alertas incômodos, o Painel da Cozinha ou da Horta exibe um único cartão sereno e legível: \textit{``Caminhada Matinal da Horta e do Galinheiro ($\approx 14\,\mathrm{min}$, caixa de $3{,}2\,\mathrm{kg}$): levar cascas de mirepoix da Cozinha até a Baia de Compostagem, conferir a umidade da Ervilha Alderman no Canteiro~2 e colher 4 ovos caipiras na volta.''}
+
+\section{Percepção Somática Epistêmica, Puxada Voluntária e o Protocolo de Recusa}
+\label{sec:feel-pull-refusal}
+
+\subsection{\texttt{BiologicalFeelTiers} Qualitativos de 1 a 5 sem Falsa Precisão Biométrica}
+
+Aplicativos industriais de bem-estar alienam as pessoas de seus próprios corpos fabricando pseudoescores ``de prontidão'' (``Recuperação: $73{,}4\%$'') ou transmitindo continuamente telemetria íntima de frequência cardíaca para servidores na nuvem \parencite{zuboff2019}. A Camada~6 impõe estrita \textbf{honestidade somática epistêmica}, já ancorada em \texttt{core/1\_simulation/src/core/chill\_loop.hpp} e \texttt{hud\_feel.js}:
+\begin{enumerate}
+    \item Cinco eixos ordinais qualitativos---Energia, Hidratação, Nutrição, Conforto Térmico e Calma Autonômica---são renderizados exclusivamente em uma escala de palavras de 1 a 5 legível por humanos (por exemplo, \textit{Exausto / Cansado / Estável / Descansado / Energizado}, ou \textit{Sobrecarregado / Tenso / Enraizado / Calmo / Sereno}).
+    \item Números fisiológicos quantitativos brutos (\texttt{bpm}, \texttt{kcal}, milikelvins cutâneos centrais) são \textbf{suprimidos por padrão}, a menos que sensores biométricos locais atestados por hardware sejam explicitamente instalados e pareados pelo usuário (\texttt{l2\_biometric\_installed == true}), e mesmo assim permanecem estritamente dentro da memória de borda de $R_0$---jamais propagados por \texttt{l5\_l6.sock} nem gravados na Camada~3.
+\end{enumerate}
+
+\subsection{Puxada Voluntária em Dois Estágios via \texttt{BlindedClaimHandle} e Zero Placares}
+
+A Camada~4 não guarda DIDs, nem grafos de Rede de Confiança, nem filas pessoais de empurre (\textit{push}). Quando uma etapa de fluxo entra em \texttt{WAITING\_HUMAN}, a Camada~4 emite um requisito anônimo de capacidade para cima por \texttt{l4\_l5.sock} para a Camada~5, que filtra a visibilidade apenas para Guardiões portadores da credencial de habilidade BBS+ em conhecimento zero correspondente (por exemplo, \texttt{Food\_Safety\_Steward\_L1} ou \texttt{Woodshop\_Router\_Safe}) \parencite{camenisch2004signature}. A Camada~6 apresenta então uma superfície voluntária estritamente em dois estágios:
+\begin{enumerate}
+    \item \textbf{Fundo Comum (\texttt{Tarefas Disponíveis / Rondas Coalescidas}):} Cartões paginados exclusivos por puxada (\textit{pull-only}) mostrando escopo físico, folga da janela de tempo e equipamento de proteção exigido---com \textbf{zero sequências gamificadas (\textit{streaks}), zero contadores públicos de conclusão e zero placares de pressão entre pares}.
+    \item \textbf{Custódia Pessoal (\texttt{Minhas Rondas Assumidas}):} Reivindicar uma oferta vincula um \texttt{BlindedClaimHandle} aleatório de 24~bytes via \texttt{l5\_l6.sock}, transicionando o token de \texttt{OPEN\_POOL} para \texttt{CLAIMED\_BLINDED} sem revelar a identidade da pessoa voluntária ao motor de execução da Camada~4.
+\end{enumerate}
+
+\subsection{O Protocolo Incondicional de Recusa, o \texttt{RestShield} e os Quatro Níveis de Notificação}
+
+Como Albert O.\ Hirschman observou em \textit{Exit, Voice, and Loyalty} \parencite{hirschman1970} e Byung-Chul Han diagnosticou em \textit{A Sociedade do Cansaço} \parencite{han2015}, a cooperação voluntária degenera em autoexploração sempre que recuar acarreta vergonha algorítmica sutil ou aprisionamento irreversível. No widget inicial de tarefas (\texttt{hud\_feel.js}, linhas~771--809), uma vez que um Guardião clicava em \texttt{Commit}, ainda não existia nenhum botão \texttt{Recuar / Devolver}---uma lacuna corrigida constitucionalmente na v3.1.
+
+\begin{invariant}[Protocolo Incondicional de Recusa e Liberação sem Penalidade]
+\label{inv:protocol-of-refusal}
+Toda superfície da Constelação que renderize uma tarefa \texttt{CLAIMED\_BLINDED} ou pedido de governança DEVE expor um controle imediato de gesto único \textbf{Recuar / Devolver ao Fundo} (\texttt{UNCLAIM\_GUILT\_FREE}) juntamente com uma chave de hardware ou software \textbf{RestShield} (Escudo de Descanso). Invocar \texttt{UNCLAIM\_GUILT\_FREE} ou entrar em \texttt{RestShield} (sugerido automaticamente por histerese de gatilho de Schmitt quando a percepção somática local atinge o Nível~1 \textit{Exausto} ou \textit{Sobrecarregado}, $\ge 8{.}500\,\mathrm{bp}$ de carga acumulada, desarmando apenas abaixo de $\le 4{.}500\,\mathrm{bp}$):
+\begin{enumerate}
+    \item libera de forma limpa o \texttt{BlindedClaimHandle} de volta ao Fundo Comum da Camada~5 (ou aciona uma espera segura L2 caso uma máquina-ferramenta ativa exija estacionamento LOTO) com \textbf{zero penalidade reputacional} ($\Delta R = 0\,\mathrm{bp}$), \textbf{zero redução da linha de base alimentar} ($B_{\mathrm{baseline}} = 10{.}000\,\mathrm{bp}$ invariante) e \textbf{zero registro público de recusa}; e
+    \item silencia $100\%$ das notificações de Classe~2, Classe~3 e Classe~4 até que o Guardião saia voluntariamente do santuário.
+\end{enumerate}
+\end{invariant}
+
+Para impor o Invariante~\ref{inv:protocol-of-refusal} em todo periférico auditivo, visual e tátil, o \texttt{col-commonsd} classifica todas as comunicações humanas de saída em exatamente quatro classes de atenção impostas pelo hardware:
+\begin{enumerate}
+    \item \textbf{Classe 1 --- Emergência de Vida e Infraestrutura (Rompimento Imediato):} Alertas paramédicos clínicos (Cenário~\texttt{Chi}), intertravamentos de alérgenos anafiláticos, descontrole térmico, enchente ou incêndio. Ultrapassa o \texttt{RestShield} utilizando modelos determinísticos fixos sem LLM (latência $\le 500\,\mathrm{ms}$).
+    \item \textbf{Classe 2 --- Aviso de Guardião Comprometido Crítico no Tempo (Sinal Local Suave):} Avisos de temporizador de fronteira em uma tarefa \textit{já reivindicada voluntariamente} pelo Guardião ativo (por exemplo, caldeirão aproximando-se da conclusão dos $120\,\mathrm{s}$ de pasteurização). Suprimido imediatamente se devolvido ao Fundo Comum.
+    \item \textbf{Classe 3 --- Resumo Agrupado de Deliberação (Puxada Serena Agendada, 1--2$\times$/dia):} Propostas da Ágora, releituras de tratados Ricardianos, cartões de reconciliação de Fratura de Gêmeo e revisões de manutenção não urgentes, entregues estritamente nos horários escolhidos pelo usuário (ou por atualização passiva em painel E-Ink de parede).
+    \item \textbf{Classe 4 --- Ofertas Ambientes do Fundo Comum (Exclusivo por Puxada sem Interrupção):} Rondas Domésticas Coalescidas e candidatas de necessidades não mapeadas. Itens de Classe~4 \textbf{jamais} tocam campainha, vibram um dispositivo de bolso ou exibem emblema numérico em ícone; aguardam silenciosamente até que um Guardião abra uma superfície da Constelação querendo ajudar.
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    node distance=0.85cm and 1.0cm,
+    src/.style={draw=gray!80!black, rounded corners=3pt, semithick, fill=gray!8, align=center, font=\scriptsize, minimum width=3.1cm, minimum height=1.1cm, inner sep=4pt},
+    filt/.style={draw=blue!75!black, rounded corners=3pt, thick, fill=blue!6, align=center, font=\scriptsize, minimum width=3.3cm, minimum height=1.15cm, inner sep=4pt},
+    surf/.style={draw=teal!80!black, rounded corners=3pt, thick, fill=teal!7, align=center, font=\scriptsize, minimum width=3.6cm, minimum height=1.15cm, inner sep=4pt},
+    refuse/.style={draw=purple!75!black, rounded corners=3pt, thick, fill=purple!6, align=center, font=\scriptsize, minimum width=7.3cm, minimum height=0.95cm, inner sep=4pt},
+    arr/.style={-{Stealth[length=2.2mm]}, thick}
+]
+    \node[src] (raw) {\textbf{Motor L4 Alta Densidade}\\$38\text{--}2{.}600+$ Fluxos\\$\Lambda_{\mathrm{raw}} \le 3{,}8 \times 10^5\text{/dia}$};
+    \node[filt, right=0.65cm of raw] (f1) {\textbf{Filtro 1: Portão Autonômico}\\Suprime $89\text{--}92\%$ Laços Silenciosos\\Delta por Tópico \texttt{/ws/v1}};
+    \node[filt, right=0.65cm of f1] (f2) {\textbf{Filtro 2: Coalescedor Espacial}\\Grafo de Caminhada $G_{\mathrm{space}}$\\Fases \texttt{HaulingPhysics}};
+    \node[surf, right=0.65cm of f2] (calm) {\textbf{UX Serena da Constelação}\\$2\text{--}4$ Rondas Coalescidas/dia\\Puxada \texttt{BlindedClaimHandle}};
+
+    \node[refuse, below=0.85cm of f2, xshift=0.9cm] (shield) {
+        \textbf{Protocolo Incondicional de Recusa e \texttt{RestShield} Schmitt-Trigger ($8{.}500 / 4{.}500\,\mathrm{bp}$)}\\[2pt]
+        1 Toque \texttt{UNCLAIM\_GUILT\_FREE} ($\Delta R = 0\,\mathrm{bp}$, $B_{\mathrm{baseline}}$ Intacto) $\longrightarrow$ Devolve Limpo ao Fundo L5
+    };
+
+    \draw[arr] (raw.east) -- node[above, font=\tiny] {100\%} (f1.west);
+    \draw[arr] (f1.east) -- node[above, font=\tiny] {$\approx 9\%$} (f2.west);
+    \draw[arr] (f2.east) -- node[above, font=\tiny] {$2\text{--}4\text{/d}$} (calm.west);
+    \draw[arr, dashed] (calm.south) |- (shield.east);
+    \draw[arr, dashed] (shield.west) -| node[pos=0.25, below, font=\tiny] {Reenfileira sem registro de identidade} (f2.south);
+\end{tikzpicture}%
+}
+\caption{Fluxo de atenuação de variedade cibernética em três estágios transformando até $380{.}000$ transições diárias da Camada~4 em $2\text{--}4$ rondas humanas serenas e espacialmente coalescidas, protegidas pelo Protocolo de Recusa sem penalidade.}
+\label{fig:ch4-variety-attenuation}
+\end{figure}
+
+\section{O Catálogo Definitivo de Referência das Cinco Lentes: Máquinas de Estado, Esquemas JSON-LD e Wireframes Serenos}
+\label{sec:five-lens-reference-catalog}
+
+Para ancorar a arquitetura de Daemon Semântico semelhante ao HTTP do Capítulo~\ref{ch:constellation-membrane} em especificações concretas para desenvolvedores, esta seção apresenta as máquinas de estado, esquemas de carga JSON-LD, vínculos de fio em C++20 e wireframes de UX serena para as \textbf{Cinco Famílias Canônicas de Lentes de Aplicação da Camada~6} servidas pelo \texttt{col-commonsd} e pelo \texttt{col-gatewayd}: (1)~\textit{Lente A Despensa}, (2)~\textit{Lente A Oficina}, (3)~\textit{Lente A Padaria / Cozinha Comunitária}, (4)~\textit{Lente Estúdio de Forja Cenário Zero} e (5)~\textit{Lente do Hipervisor de Nó Envolvente}.
+
+\subsection{Lente 1: \textit{Lente A Despensa} (\texttt{/api/l6/v1/pantry}) --- Entropia Arrhenius Perecível e Absorção de Desvios}
+\label{subsec:lens-pantry}
+
+Diferentemente de ferramentas manuais duráveis, estoques biológicos de alimentos sofrem decaimento termodinâmico contínuo regido pela cinética de energia de ativação de Arrhenius da deterioração microbiana e enzimática na temperatura ambiente $T(t)$ (medida em milikelvins \texttt{mK} por sensores de cadeia fria da Camada~2). A \textit{Lente A Despensa} integra o TTL restante de prateleira em milissegundos (\texttt{pantry:expiryHlcMs}) e executa um ciclo de vida da despensa em quatro estados:
+\begin{equation}
+    \texttt{STOCKED\_FRESH} \;\xrightarrow{\text{baixa L2}}\; \texttt{REPLENISH\_LEASE\_ACTIVE} \;\xrightarrow{\text{pausa L2 } > 12\mathrm{h}}\; \texttt{DETOUR\_AUTO\_THROTTLED} \;\xrightarrow{\text{TTL } < 24\mathrm{h}}\; \texttt{R1\_SURPLUS\_OFFERED}
+\end{equation}
+Quando uma residência sai espontaneamente para uma excursão de fim de semana à serra ou ao litoral, as baixas medidas pelas células de carga das prateleiras na Camada~2 pausam. A \textit{Lente A Despensa} transiciona automaticamente para \texttt{DETOUR\_AUTO\_THROTTLED}, deixando qualquer concessão curta de retirada (\texttt{AnonymousAppetiteLeaseV50}) expirar em silêncio sem alertas insistentes de confirmação, enquanto publica itens próximos do vencimento no mural de excedentes dos vizinhos do Anel~$R_1$.
+
+\subsection{Lente 2: \textit{Lente A Oficina} (\texttt{/api/l6/v1/workshop}) --- Desgaste Cíclico Durável, Escadas do Pilar~II e Frotas Estágios I--III}
+\label{subsec:lens-workshop}
+
+Um torno mecânico, fresadora CNC ou máquina de costura overloque não apodrece na prateleira pelo calendário; ela se degrada por ciclos discretos de uso mecânico, horas de eixo-árvore e estresse térmico (\texttt{workshop:cumulativeUseMs}, \texttt{workshop:wearIndexBp}). A \textit{Lente A Oficina} reúne três responsabilidades operacionais:
+\begin{enumerate}
+    \item \textbf{Integração de Aprendiz por Chave Dupla do Pilar~II (\texttt{collective:WorkCapabilityMatrix}):} Resolve o paradoxo da partida a frio de aprendizes ($R_i(0) = 0$) separando \textbf{Tarefas de Nível~0 sem Supervisão} (preparo de chapas e caibros, limpeza, montagem de kits de parafusos M6/M8) de \textbf{Tarefas de Nível~1 Coassinadas por Mentor}, em que um aprendiz executa uma etapa em máquina de precisão sob intertravamento de hardware de chave dupla \texttt{ATECC608A} com um mentor certificado (laço BLE $\le 2{.}000\,\mathrm{mm}$) para conquistar os primeiros $\Delta R_{i,\mathrm{bp}} > 0$.
+    \item \textbf{As Quatro Penalidades Estruturais do Hardware Reaproveitado Estágio~I da Camada~7:} Assentamentos iniciam no Dia~0 com eletrodomésticos e máquinas comerciais garimpadas na OLX, leilões ou Santa Ifigênia (\texttt{HardwareFleetTier::kScavengedLayer7Shimmed}). A \textit{Lente A Oficina} expõe as quatro penalidades mecânicas de firmwares lacrados da Camada~7 sem inventar árvores fictícias de RPG:
+    \begin{itemize}
+        \item \textit{Penalidade 1 --- Adaptadores Parasitas na Camada~2:} Alicates amperímetros externos e leitores ópticos de LED de falha acarretam consumo extra em espera (\texttt{parasitic\_shim\_overhead\_mw}) e incerteza de inferência de $\pm 1{.}500\,\mathrm{bp}$.
+        \item \textit{Penalidade 2 --- Bloqueios Rígidos Cegos na Camada~4 em Meio de Lote:} Como o firmware proprietário esconde o desgaste de rolamento atrás de um LED opaco \texttt{FAULT\_ERR\_42}, a máquina sofre panes inesperadas no meio do lote (\texttt{unscheduled\_fault\_prob\_bp = 350}).
+        \item \textit{Penalidade 3 --- Escalonamento de Tributo à Camada~7:} Resistências com chip DRM ou placas resinadas drenam reservas externas em moeda corrente ($\Phi_t$ em centavos) e paralisam fluxos por dias esperando entregadores externos.
+        \item \textit{Penalidade 4 --- Penalidades de ERC na Camada~3 ($\lambda_{\mathrm{ERC}}$):} Descartar um conjunto resinado de $15\,\mathrm{kg}$ por causa de uma vedação simples de poucos reais multiplica o $\lambda_{\mathrm{ERC}}$ por ciclo por $5\times\text{--}20\times$.
+    \end{itemize}
+    \item \textbf{Retrofits Híbridos de Direito ao Reparo Estágio~II e Libertação Zero-Stat Estágio~III:} Quando uma guilda executa um \textbf{Retrofit Híbrido de Direito ao Reparo} (\texttt{kRightToRepairHybrid})---mantendo o chassi pesado de ferro fundido enquanto substitui a placa lacrada por uma placa aberta RISC-V/STM32 na Camada~2 e um adaptador métrico imprimível---a Camada~3 cunha um \textbf{Bônus de Primeira Classe de Prova de Custódia ($\Delta R_{i,\mathrm{bp}}$)} (\texttt{ProofOfStewardshipRetrofitRecordV50}) proporcional à exergia incorporada resgatada (\texttt{rescued\_chassis\_embodied\_exergy\_uj}). No \textbf{Estágio~III (\texttt{kNativeOpenSpec})}, telemetria completo-harmônica acústica de rolamentos permite que a Camada~4 agende trocas preventivas métricas silenciosas de 5~minutos, atingindo a \textbf{Libertação Zero-Stat}.
+\end{enumerate}
+
+\subsection{Lente 3: \textit{Lente A Padaria / Cozinha Comunitária} (\texttt{/api/l6/v1/bakery}) --- Ofício de Duplo Laço 85\% Básicos / 15\% \textit{Montage}}
+\label{subsec:lens-bakery}
+
+Escopada estritamente aos $N_s$ padeiros-membros empossados do nó da cozinha ($V_i(t) = 1 + R_i(t)$), a \textit{Lente A Padaria} funde mapas meteorológicos anônimos de apetite de coorte da Camada~3 (\texttt{AnonymousAppetiteLeaseV50}) com células de carga de escoamento da prateleira de retirada na Camada~2. Sob o Pilar~I (\texttt{collective:SurfaceAllocationPolicy}), a lente aloca \textbf{$8{.}500\,\mathrm{bp}$ ($85\%$) da capacidade de forno e caldeirão} para itens básicos verificados do bairro (pães franceses e filões de fermentação natural, marmitas térmicas de inox de caldo básico de feijão/ervilha) e reserva \textbf{$1{.}500\,\mathrm{bp}$ ($15\%$) da capacidade para o \textit{montage} composicional da Dra.~Sofia}---experimentos culinários não solicitados cuja viabilidade é validada pós-fornada pela retirada física na prateleira e por notas anônimas opcionais \texttt{MONTAGE\_TASTE\_FEEDBACK}.
+
+\subsection{Lente 4: \textit{Lente Estúdio de Forja Cenário Zero} (\texttt{/api/l6/v1/scenario-zero}) --- Ciclo Khronos, Assíntota do \TeX{} e Deriva de Substrato}
+\label{subsec:lens-forge-studio}
+
+A \textit{Lente Estúdio de Forja Cenário Zero} modela o software como um objeto governado da Camada~6 no estilo Khronos/OpenGL atravessando cinco fases canônicas (\textit{1.~Atrito até RFC $\to$ 2.~Carta de Grupo de Trabalho $\to$ 3.~Concepção \& Construção $\to$ 4.~Ratificação de Espec. $\to$ 5.~Manutenção \& Equilíbrio Dormente}). Quando um artefato de software ratificado atinge maturidade sólida como rocha (\textbf{A Assíntota do \TeX{}}), incidentes caem a zero e a custódia operacional de cada mantenedor decai ($R_i(t) \to 0$), enquanto sua Linha de Base Cívica Universal não decrescente ($B = 1 = 10{.}000\,\mathrm{bp}$) impede o sequestro de nó dormente por mantenedor único. A lente repousa em \texttt{DORMANT\_EQUILIBRIUM} até que uma revisão de hardware na Camada~2 dispare um \textbf{Cartão de Despertar por Diff Semântico de Deriva de Substrato}.
+
+\subsection{Lente 5: \textit{Lente do Hipervisor de Nó Envolvente} (\texttt{/api/l6/v1/envelope}) --- Concessões Espaciais Cegas ao Domínio e Jurisprudência em Duas Velocidades}
+\label{subsec:lens-enveloping-hypervisor}
+
+Quando $K$ nós policêntricos autônomos (por exemplo, uma Cozinha Doméstica $N_s=4$, um Estúdio de Gravação Acústica $N_s=1$ e uma Guilda de Marcenaria $N_s=12$) compartilham uma única edificação física, rua ou bacia hidrográfica, a \textit{Lente do Hipervisor de Nó Envolvente} elimina o atrito político bilateral $O(K^2)$ envolvendo o espaço compartilhado em $O(K)$ concessões de fronteira cegas ao domínio (\texttt{EnvelopingBoundaryLeaseV50}):
+\begin{itemize}
+    \item \textbf{Invariantes Físicos Cegos ao Domínio:} A lente nunca exibe encaixes internos de marcenaria nem faixas de mixagem do estúdio; exibe apenas decibéis na parede divisória (\texttt{max\_acoustic\_cb}, por exemplo, $4{.}200\,\mathrm{cB} = 42{,}0\,\mathrm{dBA}$ de teto silencioso conforme a NBR~10151 vs.\ $8{.}500\,\mathrm{cB}$ de janela diurna de oficina), potência do disjuntor (\texttt{max\_power\_mw}), exergia da janela (\texttt{max\_exergy\_budget\_uj}), delta de exaustão (\texttt{max\_thermal\_delta\_mk}), polígono 3D (\texttt{bounding\_box\_mm[6]}) e \texttt{lease\_ttl\_ms} finito obrigatório.
+    \item \textbf{Painel de Jurisprudência em Duas Velocidades:} Exibe recibos em tempo real de \textbf{Preempção de Perigo em Via Rápida da Camada~2} (por exemplo, um cano rompido acionando sensores de umidade e concedendo imediatamente uma concessão emergencial de $8{.}200\,\mathrm{cB}$ para aspirador de água que sobrepõe uma Concessão de Silêncio do Estúdio de $4{.}500\,\mathrm{cB}$ em tempo de hardware em milissegundos) juntamente com \textbf{Cédulas de Precedente por Diff Semântico em Via Lenta} assíncronas que compilam regras ratificadas de desempate permanentemente para dentro do \texttt{col-execd}.
+\end{itemize}
+
+\begin{lstlisting}[language=jsonld,caption={Carga canônica JSON-LD unindo as projeções das Cinco Lentes da Camada~6 sobre o \texttt{col-commonsd} (v3.2).},label={lst:ch4-five-lens-jsonld}]
+{
+  "@context": {
+    "@version": 1.1,
+    "@vocab": null,
+    "col": "https://w3id.org/collective/v1/core#",
+    "pantry": "https://w3id.org/collective/v1/pantry#",
+    "workshop": "https://w3id.org/collective/v1/workshop#",
+    "hearth": "https://w3id.org/collective/v1/hearth#",
+    "zero": "https://w3id.org/collective/v1/zero#",
+    "env": "https://w3id.org/collective/v1/envelope#"
+  },
+  "@id": "urn:collective:l6:five-lens-composite-view-v32",
+  "pantry:activeStockLot": {
+    "@type": "pantry:StockLot",
+    "pantry:itemNeedRef": "need:sourdough_rye",
+    "pantry:ambientTempMk": 276150,
+    "pantry:expiryHlcMs": 1763856000000,
+    "pantry:drawdownRateMgPerDay": 450000,
+    "pantry:spoilageHazardBp": 820,
+    "pantry:detourAutoThrottled": false,
+    "pantry:surplusShareWindowMs": 43200000
+  },
+  "workshop:activeToolTwin": {
+    "@type": "workshop:ToolAsset",
+    "workshop:toolId": "tool:cnc-router-3axis-bay2",
+    "workshop:fleetTier": "STAGE_II_RIGHT_TO_REPAIR_HYBRID",
+    "workshop:cumulativeUseMs": 144000000,
+    "workshop:wearIndexBp": 1850,
+    "workshop:calibrationDueUseMs": 360000000,
+    "workshop:rescuedChassisExergyUj": 18500000000000,
+    "workshop:mintedRetrofitStewardshipBp": 4200
+  },
+  "hearth:dailyScheduleSplit": {
+    "@type": "hearth:RecipeBatch",
+    "hearth:nodeMembershipCountNs": 5,
+    "hearth:stapleAllocationBp": 8500,
+    "hearth:montageAllocationBp": 1500,
+    "hearth:activeMontageExperiment": "Pao de Fermentacao Selvagem com Misso e Trigo-Sarraceno"
+  },
+  "zero:governedArtifact": {
+    "@type": "zero:SoftwareArtifact",
+    "zero:artifactId": "pkg:col-transit-router-v2",
+    "zero:khronosLifecyclePhase": "PHASE_5_DORMANT_EQUILIBRIUM",
+    "zero:dormantEquilibriumFlag": true,
+    "zero:universalBaselinePerMemberBp": 10000
+  },
+  "env:activeBoundaryLease": {
+    "@type": "env:BoundaryLease",
+    "env:envelopingNodeId": "node:house-envelope-block4",
+    "env:childNodeId": "node:solo-acoustic-studio",
+    "env:leaseTtlMs": 10800000,
+    "env:maxAcousticCb": 4200,
+    "env:maxPowerMw": 1500000,
+    "env:maxThermalDeltaMk": 2000,
+    "env:preemptionPriorityTier": 100
+  }
+}
+\end{lstlisting}
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    node distance=0.55cm and 0.6cm,
+    wire/.style={draw=teal!80!black, rounded corners=3pt, thick, fill=teal!5, align=left, font=\scriptsize, minimum width=4.3cm, minimum height=2.25cm, inner sep=5pt},
+    envwire/.style={draw=blue!80!black, rounded corners=3pt, thick, fill=blue!6, align=left, font=\scriptsize, minimum width=9.2cm, minimum height=2.25cm, inner sep=5pt}
+]
+    \node[wire] (w1) {
+        \textbf{1. Lente A Despensa} (\texttt{<30s})\\[2pt]
+        $\bullet$ Cadeia Fria: \texttt{3,0 C (276.150 mK)}\\
+        $\bullet$ TTL do Pão: \texttt{38h} (Arrhenius)\\
+        $\bullet$ Concessão Retirada: \texttt{Autoexpira 12h}\\
+        $\bullet$ Status Desvio: \texttt{Ativo / Sem Cobrança}\\
+        $\bullet$ \texttt{[Ofertar Excedente R1 Antes Perda]}
+    };
+    \node[wire, right=0.45cm of w1] (w2) {
+        \textbf{2. Lente A Oficina} (\texttt{<30s})\\[2pt]
+        $\bullet$ CNC Baia 2: \texttt{Híbrida Estágio II}\\
+        $\bullet$ Desgaste: \texttt{1.850 bp} (Próx. troca: \texttt{60h})\\
+        $\bullet$ Custódia: \texttt{Chave Dupla Pilar II OK}\\
+        $\bullet$ ERC Salvo: \texttt{18,5 MJ} ($\Delta R = +4200\,\mathrm{bp}$)\\
+        $\bullet$ \texttt{[Retirar 2h] [Registrar Troca]}
+    };
+    \node[wire, right=0.45cm of w2] (w3) {
+        \textbf{3. Padaria / Cozinha} ($N_s=5$)\\[2pt]
+        $\bullet$ Demanda Coorte L3: \texttt{36 Pães}\\
+        $\bullet$ \textbf{85\% Básicos} (\texttt{8500 bp}): Pão Francês/Nat.\\
+        $\bullet$ \textbf{15\% Montage} (\texttt{1500 bp}): Missô-Centeio\\
+        $\bullet$ Bigelow $F_0$: \texttt{74,0 C / 347.150 mK}\\
+        $\bullet$ \texttt{[Assinar Fornada da Manhã]}
+    };
+
+    \node[wire, below=0.55cm of w1] (w4) {
+        \textbf{4. Forja Cenário Zero}\\[2pt]
+        $\bullet$ Voz GT: $V_i = 10{.}000 + R_{i,\mathrm{bp}}(t)$\\
+        $\bullet$ Estado: \texttt{Dormente (Assíntota \TeX{})}\\
+        $\bullet$ Reúso Calor Rack: \texttt{8.400 bp -> Água}\\
+        $\bullet$ Alerta: \texttt{Deriva Sonda Solo v0x04}\\
+        $\bullet$ \texttt{[Abrir RFC Adaptador] [Dormir]}
+    };
+    \node[envwire, right=0.45cm of w4] (w5) {
+        \textbf{5. Lente Hipervisor de Nó Envolvente} (\textit{Sala $\to$ Rua $\to$ Bacia})\\[2pt]
+        $\bullet$ Nós Filhos Ativos: \texttt{Cozinha (N=4)}, \texttt{Estúdio (N=1)}, \texttt{Bancada (N=1)}\\
+        $\bullet$ Concessão Silêncio (\texttt{20h--08h}): Teto \texttt{4.200 cB (42 dBA)}, \texttt{1,5 kW}, TTL \texttt{3h}\\
+        $\bullet$ \textbf{Registro Via Rápida:} \texttt{21:15 Aspirador Cano Rompido (8.200 cB) Preemptou Estúdio}\\
+        $\bullet$ \textbf{Cédula Diff Via Lenta:} \texttt{Ratificar Precedente Sensor Duplo + Comp. 120m}\\
+        $\bullet$ \texttt{[Segurar 500ms para Coassinar Precedente -> Compilar para col-execd]}
+    };
+\end{tikzpicture}%
+}
+\caption{Wireframes de UX serena para as Cinco Lentes de Aplicação Canônicas da Camada~6 sobre o \texttt{col-commonsd}, projetados para a Libertação Zero-Stat (laços de interação $<30$~segundos, zero barras de XP gamificadas e releituras SI exatas).}
+\label{fig:ch4-five-lens-wireframes}
+\end{figure}
+
+A Figura~\ref{fig:ch4-five-lens-wireframes} sintetiza o Catálogo Definitivo de Referência das Cinco Lentes juntamente com o fluxo de atenuação de variedade em três estágios da Figura~\ref{fig:ch4-variety-attenuation}. Ao suprimir ruído autonômico, projetar deltas escopados por domínio em cinco famílias termodinamicamente distintas de lentes, coalescer tarefas colocalizadas ao longo de percursos a pé fisicamente sanitários e garantir saída sem culpa a cada passo, a Camada~6 assegura que a tecnologia recue serenamente para a periferia da vida comunitária. A seguir, o Capítulo~\ref{ch:edge-llms} examina como modelos de linguagem locais opcionais na borda auxiliam a expressão humana e a interpretação de Diffs Semânticos de bloqueio rígido dentro dessa fronteira serena, sem jamais introduzir dependência da nuvem, desperdício exergético ou vulnerabilidades de injeção indireta de prompts.

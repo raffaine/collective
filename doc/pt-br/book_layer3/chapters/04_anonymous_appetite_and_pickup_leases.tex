@@ -1,0 +1,176 @@
+\chapter{Vetores de Apetite sem Vigilância e Leases Anônimos Efêmeros de Retirada}
+\label{ch:anonymous-appetite-leases}
+
+\epigraph{Uma padaria de bairro fracassa se quinhentos consumidores de pão votarem na hidratação do fermento natural e na administração do forno, com a mesma certeza com que fracassa se cinco padeiros adivinharem a fornada de amanhã no escuro. E se o software ficar cobrando os moradores numa sexta-feira ensolarada para confirmarem a retirada do pão de sábado sob pena de perderem a vaga, teremos apenas reconstruído a ansiedade do calendário corporativo dentro dos comuns.}{---Diálogos 4 e 5 do Conselho do Horizonte (\texttt{D4}, \texttt{D5}), \textit{A Arquitetura do Tempo Ilimitado}}
+
+\section{O Trilema de Coordenação da Produção Física nos Comuns}
+\label{sec:ch4-coordination-trilemma}
+
+Todo bem comum material que produz alimento perecível---como uma padaria de bairro ou uma Cozinha Solidária comunitária (\texttt{Scenario Gamma})---enfrenta uma tensão estrutural em três frentes:
+\begin{enumerate}
+    \item \textbf{Contra o Capitalismo de Vigilância:} Plataformas comerciais de entrega preveem a demanda colhendo rastros comportamentais vinculados à identidade---rastreando o histórico de compras de cada cidadão, sua localização GPS, agenda domiciliar e hábitos alimentares em bancos de dados centralizados, e então disparando empurrões algorítmicos (\textit{nudges}) e cronômetros artificiais de escassez para fabricar consumo \parencite{zuboff2019}.
+    \item \textbf{Contra o Planejamento Central Autoritário:} Economias de comando do século XX evitavam o marketing mercantil abolindo o gosto pessoal por completo, emitindo rações calóricas padronizadas a partir de ministérios centrais que deixavam prateleiras simultaneamente atoladas de produtos indesejados e vazias do que os moradores realmente desejavam \parencite{scott1998}.
+    \item \textbf{Contra a Tirania de Consumidores sobre Trabalhadores de Ofício:} Se uma cooperativa reage ao planejamento central concedendo a todos os $N_p = 500$ consumidores de pão do bairro assentos de voto dentro da Guilda da Padaria de $N_s = 5$ pessoas, comedores casuais derrotam os próprios padeiros por $500 : 5$ em curvas de fermentação da massa, horários de pré-aquecimento do forno e ergonomia de turno---ao passo que verificar quem é um ``eleitor de pão habilitado'' exigiria rastreamento panóptico de identidade no balcão da padaria (\texttt{D3}, \texttt{D4}).
+\end{enumerate}
+
+A Pilha Soberana resolve esse trilema por meio da \textbf{Arquitetura da Padaria de Duplo Loop (\texttt{D4}, \texttt{CCI-2}, \texttt{CCI-3})}, mediada na Camada~3 por \textbf{Mapas Meteorológicos de Apetite de Coorte sem Vigilância} e \textbf{Leases Curtos e Autoexpiráveis de Intenção de Retirada (\texttt{AnonymousAppetiteLeaseV50})}.
+
+\section{A Padaria de Duplo Loop: Governança de Ofício $N_s$ vs.\ Demanda sem Vigilância $N_p$}
+\label{sec:ch4-dual-loop-bakery}
+
+Conforme ilustrado na Figura~\ref{fig:ch4-dual-loop-ledger}, a Padaria de Duplo Loop separa a governança interna de ofício do apetite comunitário ao longo de dois laços cibernéticos ortogonais que se encontram dentro do \texttt{col-storaged} sem jamais expor um único Identificador Descentralizado pessoal (\texttt{did:peer}):
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    >=Stealth,
+    node distance=0.9cm and 1.2cm,
+    box/.style={draw, rounded corners=3pt, thick, align=center, font=\footnotesize, minimum height=0.95cm, inner sep=6pt},
+    arr/.style={->, thick}
+]
+    \node[box, fill=teal!8, minimum width=4.0cm] (pantry) {
+        \textbf{Domicílio do Morador (\textit{A Despensa} L6)}\\
+        Ritmo Alimentar Local \& TTL de Estoque\\
+        Consumo na Célula de Carga L2 da Geladeira
+    };
+    \node[box, fill=blue!7, minimum width=4.0cm, right=1.1cm of pantry] (zk) {
+        \textbf{Camada 5 Local (\texttt{col-kmsd})}\\
+        Remove \texttt{did:peer} Pessoal\\
+        Emite Tag ZKP de Anel-$R_1$ \texttt{BBS+}
+    };
+    \node[box, fill=orange!10!yellow!14, minimum width=4.4cm, below=1.0cm of $(pantry)!0.5!(zk)$] (l3) {
+        \textbf{Livro da Camada 3 (\texttt{col-storaged})}\\
+        64B \texttt{AnonymousAppetiteLeaseV50}\\
+        \texttt{expiry\_hlc\_ms} Autoexpirável (Zero DIDs)
+    };
+    \node[box, fill=orange!9, minimum width=4.2cm, below left=1.0cm and -1.6cm of l3] (b4) {
+        \textbf{Camada 4 da Padaria (\texttt{col-execd})}\\
+        85\% Itens Básicos (\texttt{8500 bp})\\
+        15\% Experimentos \textit{Montage} (\texttt{1500 bp})
+    };
+    \node[box, fill=green!8, minimum width=4.2cm, below right=1.0cm and -1.6cm of l3] (b5) {
+        \textbf{Guilda da Padaria L5 (\texttt{col-kmsd})}\\
+        Escopada aos $N_s = 5$ Padeiros\\
+        Soberania de Ofício $V_i(t) = 1 + R_i(t)$
+    };
+
+    \draw[arr] (pantry.east) -- node[above, font=\scriptsize] {\texttt{l5\_l6.sock}} (zk.west);
+    \draw[arr] (zk.south) -- node[right, font=\scriptsize] {\texttt{l4\_l5} $\to$ \texttt{l3\_l4}} (l3.north east);
+    \draw[arr, dashed] (pantry.south) -- node[left, font=\scriptsize] {Pausa por Desvio $\to$ TTL Expira} (l3.north west);
+    \draw[arr] (l3.south west) -- node[left, font=\scriptsize] {\texttt{l3\_l4.sock}} (b4.north);
+    \draw[arr] (b5.west) -- node[above, font=\scriptsize] {Escala Ratificada} (b4.east);
+\end{tikzpicture}%
+}
+\caption{Arquitetura da Padaria de Duplo Loop entre as Camadas 2--6: o Loop~1 confina o peso de voto $V_i(t) = 1 + R_i(t)$ estritamente aos $N_s$ padeiros ativos, enquanto o Loop~2 agrega leases de apetite dos $N_p$ domicílios despidos por conhecimento zero e absorve desvios espontâneos de fim de semana via expiração de TTL por HLC na Camada~3.}
+\label{fig:ch4-dual-loop-ledger}
+\end{figure}
+
+\begin{enumerate}
+    \item \textbf{Loop 1 (Governança de Membros do Nó, $N_s$):} Dentro do Nó da Padaria, o peso de voto na Camada~5 $V_i(t) = 1 + R_i(t)$ ($10{.}000\,\mathrm{bp} + R_{i,\mathrm{bp}}(t)$) é escopado exclusivamente aos $N_s$ membros-padeiros ativos que cuidam dos fornos.
+    \item \textbf{Loop 2 (Demanda sem Vigilância e Validação Física na Prateleira, $N_p$):}
+    \begin{itemize}
+        \item \textit{Reflexão de Necessidade Local-First:} Os moradores registram ritmos alimentares, exclusões de alérgenos e afinidades de sabor privativamente dentro da sua própria lente domiciliar da Camada~6 (\textbf{\textit{A Despensa}}).
+        \item \textit{Remoção de Identidade por Conhecimento Zero na Camada 5:} Antes que qualquer sinal de demanda deixe o nó doméstico, o \texttt{col-kmsd} local remove o \texttt{did:peer} do morador e o substitui por uma etiqueta não vinculável de prova de conhecimento zero de pertencimento em anel \texttt{BBS+} (\texttt{zk\_ring\_membership\_tag}) que comprova apenas que o lease origina-se de um vizinho $R_1$ válido dentro do aglomerado da portaria de entrega \parencite{camenisch2004signature,naacp1958}.
+        \item \textit{A Divisão 85\% Básico / 15\% Montage:} A Camada~4 da Padaria funde o mapa anônimo de apetite da coorte na Camada~3 com as células de carga de esvaziamento da prateleira de retirada na Camada~2. Por convenção constitucional no \texttt{Scenario Gamma}, os padeiros alocam \textbf{$8{.}500\,\mathrm{bp}$ ($85\%$) da capacidade de forno} para itens básicos verificados do bairro (pão francês artesanal de fermentação natural, pão de centeio com sementes, marmitas térmicas de inox com caldo de ervilha ou feijão) e reservam \textbf{$1{.}500\,\mathrm{bp}$ ($15\%$) para \textit{montage} composicional}---experimentos culinários não solicitados cuja ressonância é validada organicamente pelo esvaziamento físico da prateleira na Camada~2 e por avaliação anônima opcional de sabor (\texttt{MONTAGE\_TASTE\_FEEDBACK}).
+    \end{itemize}
+\end{enumerate}
+
+\section{Como \textit{A Despensa} e a Camada 3 Resolvem o ``Desvio Espontâneo de Fim de Semana'' sem Vigilância}
+\label{sec:ch4-weekend-detour}
+
+Considere o risco de coordenação física formulado nos Diálogos~4 e~5 (\texttt{D4}, \texttt{D5}): quarenta vizinhos expressam uma preferência contínua por pão de fermentação natural aos sábados de manhã, e uma sexta-feira ensolarada inspira vinte deles a subir espontaneamente para a Serra da Cantareira ou descer para o litoral paulista no fim de semana---exatamente como incentiva o ethos de tempo ilimitado da Dr\_Sofia. Se a padaria assa quarenta pães com base em uma cota semanal estática, vinte pães estragam e viram desperdício alimentar na Camada~1. Por outro lado, se o software exige confirmações de presença na sexta à tarde, a Camada~6 degenera em um chefe digital intrusivo.
+
+A Camada~3 e \textit{A Despensa} resolvem esse impasse termodinamicamente por meio de \textbf{Sinalização de Demanda em Dois Níveis} e \textbf{Absorção Assíncrona de Desvio}:
+\begin{enumerate}
+    \item \textbf{Nível 0 --- Afinidade Ambiental de Sabor (\texttt{AMBIENT\_TASTE\_AFFINITY = 0}):} Preferências sazonais suaves orientam a moagem de farinha e o plantio de lavouras de longo horizonte (\texttt{Scenario Eta}), nunca o acendimento imediato do forno.
+    \item \textbf{Nível 1 --- Leases Curtos Autoexpiráveis de Intenção de Retirada (\texttt{SHORT\_LIVED\_PICKUP\_LEASE = 1}):} As quantidades de fornada de curto prazo são acionadas por \textit{A Despensa} atuando como um \textbf{buffer físico de estoque}. Somente quando o estoque real de pão ou marmita de um domicílio sobre sua prateleira com célula de carga da Camada~2 cruza o limiar de reposição é que \textit{A Despensa} emite ou renova um lease curto de intenção de retirada na Camada~3 com tempo de vida finito no Relógio Lógico Híbrido (\texttt{expiry\_hlc\_ms = issued\_hlc\_ms + 43'200'000}, isto é, $12\,\mathrm{horas}$).
+    \item \textbf{Desaceleração Silenciosa por Desvio:} Quando um domicílio parte rumo à serra ou ao litoral, o consumo local na despensa da Camada~2 pausa (\texttt{auto\_throttled\_by\_detour = 1}). O estoque permanece acima do limiar de retirada, ou qualquer lease curto ativo expira silenciosamente no \texttt{col-storaged} em $\tau_{\mathrm{HLC}} \ge \texttt{expiry\_hlc\_ms}$ antes do corte da madrugada (02h00) para amassar a fornada da padaria. A demanda de saída reduz-se automaticamente com \textbf{zero rastreamento GPS, zero inspeção de calendário e zero notificações insistentes}.
+    \item \textbf{Ofertas Anônimas de Excedente para Vizinhos Pré-Deterioração (\texttt{L3SurplusOffer}):} Se leite ou verduras perecíveis dentro da despensa de uma casa se aproximam do limiar biológico de TTL de Arrhenius enquanto o guardião está fora, a regra permanente da Camada~5 de \textit{A Despensa} publica uma oferta anônima de excedente no Anel~$R_1$ dentro do \texttt{col-storaged} para que a Despensa de um vizinho próximo resgate o estoque antes que estrague.
+\end{enumerate}
+
+\begin{invariant}[Zero Históricos Persistentes de Consumo na Camada 3]
+\label{inv:ch4-zero-consumer-history}
+Em todo instante HLC $\tau$, cada registro $r \in \mathcal{T}_{\mathrm{appetite}}(\tau)$ armazenado na tabela de demanda do \texttt{col-storaged} satisfaz:
+\begin{equation}
+\mathrm{Fields}(r) \cap \{ \texttt{did:peer}, \, \texttt{human\_name}, \, \texttt{ip\_address}, \, \texttt{gps\_coord} \} = \emptyset \quad \land \quad (\tau > r.\texttt{expiry\_hlc\_ms} \implies \mathrm{Active}(r) = \mathrm{false})
+\end{equation}
+Em conformidade com o sigilo constitucional associativo (Art.~5º, XVII--XXI da CF/88), com o princípio da minimização de dados da LGPD (Lei nº~13.709/2018, Art.~6º, III) e com a doutrina comparada de não-existência de dados de \textit{NAACP v.\ Alabama} \parencite{naacp1958}, o \texttt{col-storaged} é fisicamente incapaz de reconstruir qual morador comeu qual fornada.
+\end{invariant}
+
+\begin{lstlisting}[language=C++,caption={Estrutura \texttt{AnonymousAppetiteLeaseV50} de 64 bytes alinhada à linha de cache e agregador determinístico de coorte sensível a desvios de fim de semana no \texttt{col-storaged}.},label={lst:ch4-appetite-lease}]
+#pragma once
+#include <cstdint>
+#include <span >
+
+namespace collective::l3 {
+
+enum class DemandCommitmentTier : uint8_t {
+    AMBIENT_TASTE_AFFINITY   = 0, // Soft seasonal forecast (non-binding)
+    SHORT_LIVED_PICKUP_LEASE = 1, // Firm near-term Pantry drawdown lease (auto-expires)
+    MONTAGE_TASTE_FEEDBACK   = 2  // Post-pickup optional anonymous rating on 15% experiment
+};
+
+/**
+ * @brief Zero-Surveillance Layer 3 Cohort Appetite & Auto-Expiring Pickup Lease (D4, D5, CCI-2).
+ * Stripped of all personal DIDs by local Layer 5 (col-kmsd) via BBS+ ring-membership ZKP
+ * before crossing l4_l5.sock -> l3_l4.sock. Strictly 64 bytes (1 cache line), zero floats.
+ */
+struct alignas(64) AnonymousAppetiteLeaseV50 {
+    uint64_t lease_nonce_hash{0};         // [0..7]   Unlinkable PRF lease token
+    uint64_t target_need_cid_prefix{0};   // [8..15]  e.g. need:sourdough_rye / need:pea_soup
+    uint64_t issued_hlc_ms{0};            // [16..23] Issue timestamp (HLC ms)
+    uint64_t expiry_hlc_ms{0};            // [24..31] Auto-expires on weekend detour!
+    uint64_t zk_ring_membership_tag{0};   // [32..39] Verifies valid R1 neighbor without DID
+    uint32_t requested_mass_mg{0};        // [40..43] Requested portion mass in milligrams
+    uint32_t allergen_exclusion_mask{0};  // [44..47] Bitmask for BBS+ anaphylactic disjointness
+    uint16_t taste_affinity_bp{5000};     // [48..49] 0..10000 bp flavor resonance
+    uint16_t target_cohort_zone_id{1};    // [50..51] Coarse neighborhood delivery porch cluster
+    DemandCommitmentTier tier{DemandCommitmentTier::SHORT_LIVED_PICKUP_LEASE}; // [52] (1B)
+    uint8_t  auto_throttled_by_detour{0}; // [53]     1 if L2 Pantry consumption paused (1B)
+    uint8_t  quality_flags{0x02};         // [54]     0x02=HardwareRoot, 0x01=Simulated (1B)
+    uint8_t  reserved_pad[9]{0};          // [55..63] Explicit cache-line padding (9B)
+};
+static_assert(sizeof(AnonymousAppetiteLeaseV50) == 64,
+              "AnonymousAppetiteLeaseV50 must occupy exactly 1 cache line (64 bytes).");
+
+struct CohortBakeScheduleAllocationV50 {
+    int64_t verified_staple_mass_mg{0};   // 85% staple demand backed by active non-expired leases
+    int64_t montage_experiment_mass_mg{0};// 15% capacity reserved for Dr_Sofia culinary montage
+    uint32_t active_lease_count{0};
+    uint32_t detour_expired_count{0};
+};
+
+[[nodiscard]] constexpr CohortBakeScheduleAllocationV50 AggregateActiveBakeryDemandV50(
+    const AnonymousAppetiteLeaseV50* leases,
+    std::size_t count,
+    uint64_t current_hlc_ms,
+    uint64_t target_need_cid,
+    int64_t montage_reserve_bp = 1'500) noexcept {
+    CohortBakeScheduleAllocationV50 out{};
+    for (std::size_t i = 0; i < count; ++i) {
+        const auto& l = leases[i];
+        if (l.target_need_cid_prefix != target_need_cid ||
+            l.tier != DemandCommitmentTier::SHORT_LIVED_PICKUP_LEASE ||
+            l.zk_ring_membership_tag == 0) {
+            continue;
+        }
+        // Automatic weekend detour throttling: drop paused or HLC-expired leases
+        if (l.auto_throttled_by_detour != 0 || current_hlc_ms >= l.expiry_hlc_ms) {
+            ++out.detour_expired_count;
+            continue;
+        }
+        out.verified_staple_mass_mg += static_cast<int64_t>(l.requested_mass_mg);
+        ++out.active_lease_count;
+    }
+    // 85% staple / 15% montage split: total = staple / 0.85 -> montage = staple * 1500 / 8500
+    const int64_t staple_share_bp = 10'000 - montage_reserve_bp;
+    if (staple_share_bp > 0 && out.verified_staple_mass_mg > 0) {
+        out.montage_experiment_mass_mg =
+            (out.verified_staple_mass_mg * montage_reserve_bp) / staple_share_bp;
+    }
+    return out;
+}
+
+} // namespace collective::l3
+\end{lstlisting}

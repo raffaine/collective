@@ -1,0 +1,152 @@
+\chapter{Le protocole de rupture, l'audit de référence C++20 et la dissolution asymptotique de la Carapace}
+\label{ch:l7-the-inversion-point}
+
+\epigraph{Lorsque la clé de voûte est serrée au marteau et que le mortier a pris, on chasse les coins et l'on emporte le cintre de bois. La voûte tient librement.}{---\textcite{illich1973} et \textcite{beer1974}, \textit{L'Obsolescence de la Carapace}}
+
+La Couche~7 est l'unique strate de la Pile Souveraine dont l'indicateur ultime de succès technique est sa propre disparition. Chaque trousse hybride Droit à la réparation de Stade~II posée dans \textbf{\textit{L'Atelier}} (\texttt{Scénario Alpha}, \texttt{Scénario Pi}), chaque bac Gastronorm et vis \texttt{M6}/\texttt{M8} coulé dans la fonderie de seconde fusion (\texttt{Scénario Thêta}), chaque gabarit de franchise libre ratifié dans le \textbf{Registre d'orchestration} (\texttt{Scénario Zéro}, \texttt{Scénario Iota}) et chaque kilowattheure tamponné dans le micro-réseau conforme à \texttt{CSA C22.2} / \texttt{IEEE~1547} (\texttt{Scénario Bêta}, \texttt{Scénario Upsilon}) réduisent irréversiblement la cible fiduciaire externe $\Phi_{t,\mathrm{cents}}$ du milieu de vie.
+
+Ce chapitre conclusif formalise le \textbf{Ratio de dépendance en 5 domaines ($D_{t,\mathrm{bp}}$)} et le \textbf{Protocole de rupture}, présente un \textbf{Audit de référence C++20 ligne par ligne et la remédiation v5.0 de \texttt{col-adversaryd}} (incluant les trois suites obligatoires de vérification par injection de chaos du Conseil Horizon), synthétise la \textbf{Revue du Conseil architectural à six spécialistes en Couche~7}, et retrace la \textbf{Phase~4 du découplage terminal} jusqu'à la \textbf{Libération Zero-Stat}.
+
+\section{Le ratio de dépendance en 5 domaines ($D_{t,\mathrm{bp}}$) et le Registre de dépendance héritée}
+\label{sec:l7-dependency-ratio}
+
+La Couche~5 (\texttt{col-kmsd}) et la Couche~6 (\texttt{col-commonsd}) tiennent à jour un \textbf{Registre vérifié de dépendance héritée} suivant chaque interface marchande externe subsistante à travers cinq domaines physiques : (1)~\textit{Intrants caloriques et nutritionnels}, (2)~\textit{Exergie électrique et thermique}, (3)~\textit{Outillage mécanique et pièces de rechange}, (4)~\textit{Infrastructure épistémique et informatique}, et (5)~\textit{Précurseurs cliniques et pharmacopée}.
+
+Pour le cycle d'exploitation~$t$, soit $E^{\mathrm{fiat}}_{d,t,\mu\mathrm{J}}$ l'exergie intrinsèque et directe entrant dans le domaine~$d \in \{1,\dots,5\}$ via les achats fiduciaires externes en Couche~7 (incluant les tributs de pièces de rechange du matériel récupéré de Stade~I), et soit $E^{\mathrm{in}}_{d,t,\mu\mathrm{J}}$ le total brut des apports d'exergie dans le domaine~$d$ provenant de toutes les sources locales, régénératives et fédérées en Anneaux~$R_1\text{--}R_5$. Le \textbf{Ratio composite de dépendance ($D_{t,\mathrm{bp}}$)} en points de base entiers de 64 bits ($10\,000\,\mathrm{bp} = 100,00\,\%$) s'exprime par :
+\begin{equation}
+D_{t,\mathrm{bp}} = \left\lfloor \frac{10\,000 \cdot \sum_{d=1}^{5} E^{\mathrm{fiat}}_{d,t,\mu\mathrm{J}}}{\sum_{d=1}^{5} E^{\mathrm{in}}_{d,t,\mu\mathrm{J}}} \right\rfloor
+\label{eq:ch14-dependency-ratio-bp}
+\end{equation}
+
+\begin{table}[htbp]
+\centering
+\caption{Trajectoire monotone du ratio de dépendance ($D_{t,\mathrm{bp}}$), composition du parc matériel et posture Couche~7 selon les stades de maturation au Québec}
+\label{tab:ch14-severance-trajectory}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrl@{}}
+\toprule
+\textbf{Stade de maturation} & \textbf{Parc Stade I} & \textbf{Hybride Stade II} & \textbf{Natif Stade III} & \textbf{Dépendance $D_{t,\mathrm{bp}}$} & \textbf{Jalon du protocole de rupture déclenché} \\
+\midrule
+Stade 1A : Graine domestique (Jour 0) & $90\,\%$ & $10\,\%$ & $0\,\%$ & $7\,800\,\mathrm{bp}$ ($78,0\,\%$) & Réserve $\Phi_0$ ($20\,\mathrm{k\$ CAD}$) active ; bouclier \texttt{art.~2186, 2267 C.c.Q.} \\
+Stade 1B : Grappe de ruelle (An 1) & $45\,\%$ & $45\,\%$ & $10\,\%$ & $4\,200\,\mathrm{bp}$ ($42,0\,\%$) & Bannières d'épicerie \& quincailleries coupées via \textit{Garde-Manger}/\textit{Atelier}. \\
+Stade 2 : Coquille coopérative (An 3) & $10\,\%$ & $55\,\%$ & $35\,\%$ & $1\,450\,\mathrm{bp}$ ($14,5\,\%$) & Facture Hydro-Québec annulée ($\Phi_{\mathrm{utility}} = 0$) ; dotation \texttt{FUS} financée. \\
+Stade 3 : Campus souverain (An 5+) & $0\,\%$ & $15\,\%$ & $85\,\%$ & $\le 180\,\mathrm{bp}$ ($\le 1,8\,\%$) & \textbf{Rupture (\texttt{Oméga}) :} verrou \texttt{FUS}/\texttt{C-61.01} ; diss. \texttt{art.~181} ; \texttt{SIGTERM}. \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{Audit de l'implémentation de référence C++20 de \texttt{col-adversaryd} et remédiation v5.0}
+\label{sec:l7-cpp20-reference-audit}
+
+Dans la Partie~I (\S 1.3.E) et la Partie~V (\S 5.11.2) de \texttt{docs/COUNCIL\_GUIDANCE\_SOVEREIGN\_STACK\_AND\_BOOKS.md}, le Conseil Horizon a audité \texttt{src/daemons/col-adversaryd/adversary\_engine.hpp} (954 lignes) et \texttt{main.cpp} (238 lignes). Bien que \texttt{col-adversaryd} applique déjà la porte d'adjacence à 5 sauts pour les vagues migratoires (\texttt{PropagateMigrationWaveInward()}), l'assignation à l'Anneau~$R_6$ et la machine à états finis municipale à 5 états, la mise à niveau v5.0 impose deux remédiations structurelles :
+\begin{enumerate}
+    \item \textbf{Élimination des derniers flottants IEEE-754 (\texttt{CCI-6}) :} Convertir \texttt{double utility\_rate\_multiplier}, \texttt{double financial\_impact\_fiat\_usd} et \texttt{float legacy\_distress\_index} en points de base entiers à virgule fixe 64/32 bits (\texttt{utility\_rate\_multiplier\_bp}, \texttt{legacy\_distress\_bp}) et en cents entiers (\texttt{financial\_impact\_fiat\_cents}).
+    \item \textbf{Trois suites déterministes v5.0 de vérification du chaos (\S 5.11.2, ligne 1136) :} Ajouter \texttt{InjectDormantNodeCaptureAttempt()}, \texttt{InjectBurstPipeAcousticPreemption()} et \texttt{InjectScavengedL7BlindMidBatchFault()} afin de valider de bout en bout les Invariants transversaux \texttt{CCI-2}, \texttt{CCI-4}, \texttt{CCI-5} et \texttt{CCI-6}.
+\end{enumerate}
+
+\begin{lstlisting}[language=C++,caption={Suites de vérification du chaos v5.0 en virgule fixe dans \texttt{col-adversaryd} (\texttt{adversary\_engine.hpp})}]
+#pragma once
+#include <cstdint>
+#include <array>
+
+namespace collective::l7::chaos_v50 {
+
+// 1. Verifie CCI-2 : le socle civique B = 10 000 bp bloque le detournement de noeud dormant
+struct DormantCaptureAuditResultV50 {
+    int64_t total_node_members_ns{50};
+    int64_t dormant_member_reputation_bp{0};       // R_j(t) -> 0 a L'Asymptote de TeX
+    int64_t attacker_patch_reputation_bp{5'000};   // L'attaquant gagne 0.50 B sur un billet mineur
+    int64_t attacker_total_voice_bp{15'000};       // V_attacker = 10 000 + 5 000 = 15 000 bp
+    int64_t total_node_voice_bp{505'000};          // Somme V_j = 50 * 10 000 + 5 000 = 505 000 bp
+    int64_t attacker_share_bp{297};                // 2.97% << 6 667 bp (66.67%) supermajorite
+    bool    capture_blocked_by_civic_baseline{true};
+};
+
+[[nodiscard]] constexpr DormantCaptureAuditResultV50 InjectDormantNodeCaptureAttempt(
+    int64_t node_members_ns,
+    int64_t attacker_delta_r_bp,
+    int64_t supermajority_threshold_bp = 6'667) noexcept {
+    DormantCaptureAuditResultV50 res{};
+    res.total_node_members_ns = (node_members_ns > 0) ? node_members_ns : 1;
+    res.attacker_patch_reputation_bp = (attacker_delta_r_bp > 0) ? attacker_delta_r_bp : 0;
+    res.attacker_total_voice_bp = 10'000 + res.attacker_patch_reputation_bp;
+    res.total_node_voice_bp = (res.total_node_members_ns * 10'000) + res.attacker_patch_reputation_bp;
+    res.attacker_share_bp = (res.attacker_total_voice_bp * 10'000) / res.total_node_voice_bp;
+    res.capture_blocked_by_civic_baseline = (res.attacker_share_bp < supermajority_threshold_bp);
+    return res;
+}
+
+// 2. Verifie CCI-4 : preempion rapide sur danger L2 dans l'Hyperviseur de Noeud Envolvente
+struct BurstPipePreemptionResultV50 {
+    int64_t studio_quiet_lease_ceiling_cb{4'200};  // Bail silence studio 42.0 dBA (priorite 100)
+    int64_t emergency_wetvac_acoustic_cb{8'200};   // Aspirateur eau urgence 82.0 dBA (priorite 950)
+    uint16_t studio_priority_tier{100};
+    uint16_t hazard_priority_tier{950};
+    bool     fast_path_preemption_granted{true};   // Zero delai de vote sur fuite d'eau L2
+    bool     slow_path_semantic_diff_queued{true}; // Enfile le precedent post-incident en L6
+};
+
+[[nodiscard]] constexpr BurstPipePreemptionResultV50 InjectBurstPipeAcousticPreemption() noexcept {
+    BurstPipePreemptionResultV50 out{};
+    out.fast_path_preemption_granted = (out.hazard_priority_tier >= 900 &&
+                                        out.hazard_priority_tier > out.studio_priority_tier);
+    out.slow_path_semantic_diff_queued = true;
+    return out;
+}
+
+// 3. Verifie CCI-5 & CCI-6 : blocage sec Stade I L7 -> Cascade L4 a 3 niveaux
+struct ScavengedL7FaultCascadeResultV50 {
+    uint8_t  faulted_tool_provenance_flag{0x04};   // QUALITY_SCAVENGED_L7_SHIM
+    int64_t  fiat_tribute_avoided_by_cascade_cents{48'000};
+    uint8_t  cascade_tier_selected{2};             // Palier 2 Macro-activite epissee ou four secours
+    bool     batch_rescued_before_pantry_ttl{true};
+    bool     stage2_retrofit_rfc_surfaced_in_l6{true};
+};
+
+[[nodiscard]] constexpr ScavengedL7FaultCascadeResultV50 InjectScavengedL7BlindMidBatchFault(
+    bool backup_macro_available) noexcept {
+    ScavengedL7FaultCascadeResultV50 out{};
+    out.cascade_tier_selected = backup_macro_available ? 2 : 3;
+    out.batch_rescued_before_pantry_ttl = backup_macro_available;
+    out.stage2_retrofit_rfc_surfaced_in_l6 = true;
+    return out;
+}
+
+} // namespace collective::l7::chaos_v50
+\end{lstlisting}
+
+\section{Revue du Conseil architectural à six spécialistes en Couche~7}
+\label{sec:l7-council-review}
+
+\begin{table}[htbp]
+\centering
+\caption{Matrice de ratification du Conseil architectural à six spécialistes en Couche~7 (v3.2 / Pile Souveraine v5.0-HORIZON --- Québec)}
+\label{tab:ch14-council-signoff}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Siège du Conseil} & \textbf{Périmètre d'audit principal} & \textbf{Invariant vérifié / Ancrage statutaire québécois} & \textbf{Statut} \\
+\midrule
+\textbf{1. Conseil coopératif \& fiduciaire} & Châssis dual \texttt{FUS}, Coop \texttt{C-67.2}, bifurcation \texttt{LNT} & \texttt{art.~2186/2267 C.c.Q.}, \texttt{FUS art.~1270--1298}, \texttt{RLRQ c.~C-67.2}, \texttt{LNT c.~N-1.1} & \textbf{RATIFIÉ} \\
+\textbf{2. Architecte civiliste \& linguistique} & Carapace Montréal/QC, \texttt{PRD} \& langues & \texttt{RLRQ c.~C-61.01}, \texttt{MAPAQ P-29}, \texttt{PRD art.~605--655 C.p.c.}, \texttt{Loi 101/96} & \textbf{RATIFIÉ} \\
+\textbf{3. Responsable Droit à la réparation} & 4 pénalités Stade~I \& parc I$\to$II$\to$III & \texttt{CCI-6}, \texttt{Projet de loi 29 (c.~P-40.1)}, \texttt{L.R.C. c.~C-42 (C-244)}, \texttt{CERN-OHL-S-2.0} & \textbf{RATIFIÉ} \\
+\textbf{4. Auditeur sécurité cybernétique} & DMZ \texttt{VLAN 40}, \texttt{l6\_l7.sock}, inexistence données & \texttt{CCI-1}, \texttt{HTTP 405}, \texttt{Loi 25 (c.~P-39.1)}, \texttt{Charte QC art.~3 \& 5} & \textbf{RATIFIÉ} \\
+\textbf{5. Ingénieur réseau \& métrologie} & Îlotage Hydro-Québec, noyau SI 64 bits, $\lambda_{\mathrm{ERC}}$ & \texttt{CCI-5}, \texttt{CCI-6}, coupure SiC $\le 12\,\mathrm{ms}$ \texttt{CSA C22.2/IEEE 1547}, \texttt{CCQ/CSA O86} & \textbf{RATIFIÉ} \\
+\textbf{6. Gardien homéostasie \& gouvernance} & $V_i(t)=1+R_i(t)$, Hyperviseur Envolvente, $\Delta R_{\mathrm{fiat}}=0$ & \texttt{CCI-2}--\texttt{CCI-4}, immunité nœud dormant, coupure $\Phi_t = 0$ & \textbf{RATIFIÉ} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{Phase 4 du découplage terminal : retirer le Cintre de Bois}
+\label{sec:l7-terminal-decoupling}
+
+Lorsqu'une grappe de milieux de vie au Stade~3 maintient $D_{t,\mathrm{bp}} \le 200\,\mathrm{bp}$ ($2,00\,\%$) sur quatre cycles saisonniers consécutifs, avec sa \textbf{Fiducie d'utilité sociale (\texttt{FUS}, \texttt{art.~1270--1298 C.c.Q.})} perpétuellement dotée pour acquitter toutes taxes foncières municipales et scolaires résiduelles et $>85\,\%$ de son parc matériel tournant sur des jumeaux natifs Open-Spec de Stade~III (le reste étant en hybrides Droit à la réparation de Stade~II), l'assemblée ratifie l'opcode \texttt{0x07FF kInitiateTerminalDecoupling} :
+\begin{enumerate}
+    \item toutes les entités commerciales transitoires restantes (coopérative commerciale, comptes de facturation \texttt{TPS/TVQ}) exécutent une \textbf{liquidation et dissolution volontaire en bonne et due forme (\texttt{art.~181}, \textit{Loi sur les coopératives}, \texttt{RLRQ, c.~C-67.2})} auprès du \textbf{Registraire des entreprises du Québec (\texttt{REQ})}, consolidant à perpétuité terres, bâtiments et servitudes dans la \textbf{Fiducie d'utilité sociale (\texttt{FUS})} et la \textbf{Réserve naturelle reconnue (\texttt{RLRQ, c.~C-61.01})} ;
+    \item le daemon DMZ \texttt{col-adversaryd} clôture ses états fiscaux finaux, écrase ses fichiers SQLCipher et ferme \texttt{/run/collective/ipc/l6\_l7.sock} en $< 100\,\mathrm{ms}$, puis s'éteint proprement sur \texttt{SIGTERM} ;
+    \item à l'intérieur de la Membrane~2, les cinq lentilles d'application de Couche~6 (\textbf{\textit{Le Garde-Manger}}, \textbf{\textit{L'Atelier}}, \textbf{\textit{La Boulangerie / Le Foyer}}, \textbf{\textit{Studio Forge Scénario Zéro}} et \textbf{\textit{La Lentille de l'Hyperviseur de Nœud Envolvente}}) poursuivent leur murmure paisible sur fibre locale et maillage Reticulum. Avec zéro tribut fiduciaire sur les pièces de rechange et des remplacements préventifs de 5 minutes au lieu des bris imprévus, les machines s'effacent à l'arrière-plan de la vie quotidienne --- accomplissant \textit{L'Architecture du Temps Illimité}.
+\end{enumerate}

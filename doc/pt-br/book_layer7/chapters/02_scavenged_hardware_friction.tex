@@ -1,0 +1,162 @@
+\chapter{Anatomia da Fricção do Hardware Reaproveitado da Camada 7: As Quatro Penalidades Estruturais}
+\label{ch:l7-scavenged-hardware-friction}
+
+\epigraph{Em uma sociedade de consumo existem inevitavelmente dois tipos de escravos: os prisioneiros do vício e os prisioneiros da inveja. Ferramentas para a convivência são aquelas que dão a cada pessoa que as usa a maior oportunidade de enriquecer o ambiente com os frutos de sua própria visão.}{---\textcite{illich1973}, \textit{Tools for Conviviality}}
+
+Quando um Nó Gênese real do Estágio~1A inicializa em um Lote~402 urbano ou periurbano na Subprefeitura da Lapa, Butantã, Penha ou Parelheiros com sua reserva inicial de moeda fiduciária $\Phi_0 = 2.000.000\text{ centavos}$ (marco base de $\text{R\$}~20.000,00$ na simulação Oasis, ajustável à escala de $\text{R\$}~20.000,00\text{--}\text{R\$}~100.000,00$ na Região Metropolitana de São Paulo) --- ou quando uma coorte fundadora lança um assentamento no campo de provas Oasis (\texttt{Layer~1b}) --- a comunidade não desembarca um contêiner de maquinário industrial de código aberto fabricado sob medida. Ela dá a partida com \textbf{Hardware Reaproveitado da Camada~7}: geladeiras comerciais usadas garimpadas na \texttt{OLX} ou na feira do rolo, fornos de convecção de liquidação de padaria no Brás ou na Mooca, roteadoras CNC usadas com controladores proprietários encapsulados em resina, máquinas de lavar com placas eletrônicas blindadas em epóxi e baterias de bicicletas elétricas travadas por apertos de mão criptográficos no barramento CAN \parencite{perzanowski2022right}.
+
+No Diálogo~8 (\texttt{D8}) de \textit{A Arquitetura do Tempo Sem Limites} e no Invariante Transversal~\textbf{CCI-6}, o Conselho do Horizonte estabeleceu uma lei fundacional de engenharia: \textbf{nem o Oasis nem as monografias da Pilha Soberana podem jamais modelar o progresso tecnológico por meio de ``árvores tecnológicas'' artificiais de RPG} (como gastar ``500 Pontos de Ciência'' para desbloquear um modificador mágico de ``$+25\%$ de Velocidade de Cozimento''). Uma resistência de aquecimento de $2.200.000\,\mathrm{mW}$ ($2,2\,\mathrm{kW}$) obedece exatamente à mesma Primeira Lei da Termodinâmica esteja ela montada em um equipamento comercial reaproveitado ou em um caldeirão coletivo nativo de especificação aberta.
+
+Por que, então, um assentamento que opera inteiramente sobre Hardware Reaproveitado da Camada~7 sofre estresse crônico, fragilidade operacional e amarração ao trabalho assalariado externo? Porque o hardware corporativo hostil impõe \textbf{Quatro Penalidades Estruturais Concretas (``O Imposto da Gambiarra'' ou \textit{Shim Tax})} ao longo das Camadas~2, 3, 4 e~7. Este capítulo disseca a mecânica ciberfísica de cada penalidade.
+
+\section{Por Que o Hardware da Camada 7 É Projetado para Resistir ao Cuidado}
+\label{sec:l7-planned-obsolescence}
+
+Sob o capitalismo acionário da Camada~7, um fabricante de eletrodomésticos ou equipamentos industriais enfrenta uma contradição estrutural: uma vez vendida uma máquina durável, um projeto verdadeiramente confiável e facilmente reparável extingue a demanda futura daquele cliente \parencite{georgescu1971entropy,perzanowski2022right}. Para sustentar o crescimento trimestral de receita e extrair rendas recorrentes de pós-venda, os fabricantes legados projetam três formas deliberadas de fricção anticonvivial no hardware físico:
+\begin{enumerate}
+    \item \textbf{Ofuscação Epistêmica e Serialização por Firmware:} Registradores internos de sensores (corrente de motor, vibração de rolamentos, curvas de termistores) ficam ocultos atrás de bootloaders criptografados e pareamento serializado de peças (por exemplo, resistências ou sistemas de gerenciamento de bateria que bloqueiam o aparelho se trocados por equivalentes genéricos).
+    \item \textbf{Encapsulamento Físico Antirreparo:} A eletrônica de controle é afogada em resina de poliuretano termofixa; as carcaças são soldadas por ultrassom ou coladas em vez de aparafusadas; e os subconjuntos mecânicos empregam perfis proprietários de fixação (pentalobe, estriados de segurança exclusivos) e roscas híbridas fora de padrão métrico uniforme.
+    \item \textbf{Monolitização de Subconjuntos:} Um retentor elastomérico de $200\,\mathrm{mg}$ ou um rolamento rígido de esferas de $5\,\mathrm{g}$ é prensado permanentemente no interior de um conjunto motobomba ou tambor selado de $15.000.000\,\mathrm{mg}$ ($15\,\mathrm{kg}$), de modo que uma falha trivial de desgaste obriga a compra de um módulo proprietário inteiro na assistência autorizada.
+\end{enumerate}
+
+Quando um nó da Coletividade no Estágio~1A integra essas máquinas reaproveitadas ao seu laço cibernético, essas três escolhas de projeto corporativo manifestam-se na pilha de sete camadas como quatro penalidades mensuráveis.
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    node distance=0.65cm and 0.9cm,
+    box/.style={draw=red!75!black, rounded corners=3pt, thick, fill=red!5, align=left, font=\scriptsize, minimum width=6.6cm, minimum height=1.6cm, inner sep=5pt},
+    core/.style={draw=black!80, rounded corners=3pt, very thick, fill=gray!10, align=center, font=\footnotesize, minimum width=5.4cm, minimum height=1.35cm, inner sep=5pt},
+    arr/.style={-{Stealth[length=2.2mm]}, thick, red!75!black}
+]
+    \node[core] (hw) {\textbf{Estágio I: Aparelho Reaproveitado da Camada 7}\\Placa Resinada $\cdot$ Firmware Criptografado $\cdot$ Carcaça Colada};
+
+    \node[box, above left=0.8cm and 0.6cm of hw] (p1) {\textbf{Penalidade 1: Acoplamentos Externos Camada 2 (\texttt{0x04})}\\Transformadores de corrente, termistores externos e leitores\\ópticos de LED $\to$ $+45.000\,\mathrm{mW}$ em espera\\e $\pm 1.500\,\mathrm{bp}$ de incerteza na inferência de estado.};
+
+    \node[box, above right=0.8cm and 0.6cm of hw] (p2) {\textbf{Penalidade 2: Bloqueios Cegos de Meio de Lote na Camada 4}\\Zero telemetria interna de rolamento/bobina $\to$ falha súbita\\no meio da fornada ($p_{\mathrm{fault}} = 350\,\mathrm{bp}$) enquanto\\os relógios de Arrhenius de \textit{A Despensa} correm sem parar.};
+
+    \node[box, below left=0.8cm and 0.6cm of hw] (p3) {\textbf{Penalidade 3: Tributo Fiduciário na Camada 7}\\Falta de CAD/PCB escala a falha para a VLAN 40\\(\texttt{col-adversaryd}) $\to$ drena $\Phi_t$ (\texttt{centavos}) e\\trava o fluxo $72\text{--}168\,\mathrm{h}$ esperando transportadora externa.};
+
+    \node[box, below right=0.8cm and 0.6cm of hw] (p4) {\textbf{Penalidade 4: Picos de ERC na Camada 3 ($\lambda_{\mathrm{ERC}}$)}\\Descartar conjunto resinado de $15\,\mathrm{kg}$ por retentor de $\text{R\$}~2$\\eleva $\lambda_{\mathrm{ERC}}$ ($850\,\mathrm{MJ/ciclo}$) e rebaixa\\a posição do nó em \texttt{collective:thermodynamicProof}.};
+
+    \draw[arr] (hw.north west) -- (p1.south east);
+    \draw[arr] (hw.north east) -- (p2.south west);
+    \draw[arr] (hw.south west) -- (p3.north east);
+    \draw[arr] (hw.south east) -- (p4.north west);
+\end{tikzpicture}%
+}
+\caption{As Quatro Penalidades Estruturais (``O Imposto da Gambiarra'') impostas pelo Hardware Reaproveitado de Estágio~I da Camada~7 através das Camadas~2, 3, 4 e~7 (\texttt{CCI-6}).}
+\label{fig:ch2-four-penalties}
+\end{figure}
+
+\section{Penalidade 1: Acoplamentos Externos de Camada 2 (\texttt{QUALITY\_SCAVENGED\_L7\_SHIM = 0x04})}
+\label{sec:l7-penalty-shims}
+
+Como um eletrodoméstico reaproveitado da Camada~7 recusa expor uma tabela determinística de registradores Modbus RS-485 ou CANopen para \texttt{col-telemetryd}, os guardiões não conseguem ler seu estado interno diretamente. Em vez disso, para colocar a máquina em serviço no Dia~1, o nó precisa envolvê-la com um \textbf{Acoplamento Externo de Adaptação de Camada~2} (identificado na telemetria pela bandeira legada \texttt{QUALITY\_SCAVENGED\_L7\_SHIM = 0x04}):
+\begin{itemize}
+    \item Um transformador de corrente (TC) bipartido grampeado ao redor do cabo de força $127\mathrm{V}/220\mathrm{V}$ para inferir se o compressor ou a resistência está energizada;
+    \item Um termopar tipo K ou termistor NTC externo fixado na carcaça metálica ou passado pela borracha da porta para estimar a temperatura interna da câmara;
+    \item Uma matriz óptica de fotodiodos colada sobre o visor de 7 segmentos para capturar códigos de erro opacos (\texttt{ERR\_42}); e
+    \item Um contator de estado sólido em linha ou tradutor proxy local que comuta a alimentação grosseiramente pelo lado externo.
+\end{itemize}
+
+Em \texttt{col-telemetryd}, todo quadro de telemetria oriundo de uma máquina assim envelopada externamente recebe o sinalizador de proveniência \texttt{QUALITY\_SCAVENGED\_L7\_SHIM = 0x04}. Esse acoplamento de adaptação impõe dois tributos termodinâmicos e informacionais imediatos:
+\begin{enumerate}
+    \item \textbf{Consumo Fantasma em Espera e Sobrecarga de Adaptação ($P_{\mathrm{shim}}$):} Manter energizados o transformador interno do aparelho legado, seu módulo Wi-Fi de telemetria proprietária e a ponte externa de tradução da Camada~2 consome potência contínua de adaptação $P_{\mathrm{shim}} \in [15.000,\, 85.000]\,\mathrm{mW}$ ($15\text{--}85\,\mathrm{W}$). Ao longo de uma tarefa de duração $\Delta t_{\mathrm{ms}}$, a exergia desperdiçada pela adaptação em microjoules (\texttt{uJ}, pela identidade SI exata $1\,\mathrm{mW} \times 1\,\mathrm{ms} = 1\,\mu\mathrm{J}$) é:
+    \begin{equation}
+    E_{\mathrm{shim\_waste},\mu\mathrm{J}} = P_{\mathrm{shim},\mathrm{mW}} \times \Delta t_{\mathrm{ms}} + P_{\mathrm{standby},\mathrm{mW}} \times \Delta t_{\mathrm{idle,ms}}
+    \label{eq:ch2-shim-waste}
+    \end{equation}
+    \item \textbf{Inferência de Estado Grosseira e Defasada ($\sigma_{\mathrm{shim}} = \pm 1.500\,\mathrm{bp}$):} Como um termistor colado na chapa externa de aço inoxidável atrasa em relação à temperatura real do núcleo devido à resistência térmica $R_{\mathrm{th}}$ e capacitância $C_{\mathrm{th}}$, os resíduos de inovação do filtro de Kalman na Camada~2 carregam uma faixa de incerteza diagnóstica de $\pm 15,00\%$ ($\pm 1.500\,\mathrm{bp}$), forçando a Camada~4 (\texttt{col-execd}) a adicionar margens conservadoras de retenção térmica a cada etapa de cozimento ou esterilização.
+\end{enumerate}
+
+\section{Penalidade 2: Bloqueios Cegos de Meio de Lote na Camada 4}
+\label{sec:l7-penalty-blind-hardblocks}
+
+Em uma ferramenta nativa de especificação aberta (Estágio~III), \texttt{col-telemetryd} monitora continuamente as harmônicas de corrente das fases do motor, as emissões acústicas do rolamento do eixo-árvore (\texttt{cB}) e a temperatura da junção dos MOSFETs (\texttt{mK}), projetando o tempo até falha dos componentes com 40 horas de operação de antecedência.
+
+Em uma máquina reaproveitada de Estágio~I, o firmware proprietário suprime todos os sinais de degradação progressiva até que um limiar interno dispare uma trava binária fatal de falha. O equipamento aparenta operar normalmente no início de uma fornada matinal de pão de fermentação natural ou de uma fresagem de madeira estrutural e então para no meio do lote sem aviso prévio:
+\begin{itemize}
+    \item \texttt{col-execd} recebe uma queda inesperada de corrente para zero acompanhada de bandeira óptica de erro e emite um \texttt{UpwardYieldPacketV31} com motivo \texttt{YieldReason::SCAVENGED\_L7\_BLIND\_HARDBLOCK} ($p_{\mathrm{fault}} \approx 350\,\mathrm{bp} = 3,50\%$ por ciclo).
+    \item Enquanto isso, a entropia biológica na Camada~1 não faz pausa: nas lentes \textbf{\textit{A Despensa}} e \textbf{\textit{A Padaria / Cozinha Solidária}}, massa hidratada ou leite aquecido repousam em temperatura ambiente ($295.150\,\mathrm{mK}$ / $22,0\,^\circ\mathrm{C}$), acelerando sua curva de deterioração de Arrhenius enquanto os operadores redirecionam o lote inacabado para um forno reserva pela Cascata de Adaptação de Hardware BPMN em 3 Níveis da Camada~4.
+\end{itemize}
+
+\section{Penalidade 3: Escalonamento de Tributo Fiduciário na Camada 7 (\texttt{ScavengedHardwareTributeEventV50})}
+\label{sec:l7-penalty-tribute}
+
+Quando ocorre um bloqueio cego de meio de lote em um aparelho reaproveitado da Camada~7 para o qual o assentamento não dispõe de desenhos CAD abertos nem esquemáticos de PCB de reposição, o resolvedor recursivo de Lista de Materiais (BOM) em 3 níveis da Camada~4 (\texttt{execd\_self\_host.hpp}) tenta suprir a peça avariada:
+\begin{equation}
+\texttt{LOCAL\_STOCK\_OR\_FAB} \;\xrightarrow{\text{ausente}}\; \texttt{MESH\_PEER\_BCC\_SUBORDER} \;\xrightarrow{\text{ausente}}\; \texttt{UPWARD\_YIELD\_L7\_PROCUREMENT}
+\label{eq:ch2-bom-escalation}
+\end{equation}
+Como o componente queimado é um módulo de controle resinado proprietário ou uma válvula com chip serializado que nem a lente local \textbf{\textit{A Oficina}} nem qualquer vizinho federado nos Anéis~$R_1\text{--}R_3$ consegue fabricar, a falha escala por toda a pilha através das Camadas~5 e~6, cruzando \texttt{l6\_l7.sock} até a Camada~7 (\texttt{col-adversaryd}).
+
+Isso dispara um \textbf{Escalonamento de Tributo Fiduciário na Camada~7}:
+\begin{enumerate}
+    \item \textbf{Drenagem Direta da Reserva Fiduciária ($\Delta \Phi_{\mathrm{tribute,cents}}$):} O assentamento precisa desembolsar moeda fiduciária externa escassa de sua reserva semente $\Phi_0$ (ou da reserva de exportação) para comprar um subconjunto OEM superfaturado ($c_{\mathrm{OEM}} \in [18.000,\, 95.000]\,\text{centavos}$, isto é, $\text{R\$}~180,00\text{--}\text{R\$}~950,00$ em escala base de referência) acrescido de frete.
+    \item \textbf{Paralisação por Dias em Transportadora Externa ($\Delta t_{\mathrm{courier,ms}}$):} Enquanto a troca de um rolamento métrico padronizado leva 5 minutos ($300.000\,\mathrm{ms}$) com estoque local ou da Santa Ifigênia, aguardar uma transportadora comercial paralisa a estação de trabalho por $3\text{--}7\text{ dias}$ ($259.200.000\text{--}604.800.000\,\mathrm{ms}$).
+\end{enumerate}
+
+\section{Penalidade 4: Picos no Custo de Reposição Ecológica da Camada 3 ($\lambda_{\mathrm{ERC}}$)}
+\label{sec:l7-penalty-erc}
+
+Por fim, a Camada~3 (\texttt{col-storaged}) avalia o custo termodinâmico de cada ciclo de ferramenta utilizando a equação integral do berço ao berço de \textbf{Custo de Reposição Ecológica ($\lambda_{\mathrm{ERC}}$)} vinda do Diálogo~6 (\texttt{D6}) e da Parte~IV (\S 4.3):
+\begin{equation}
+\lambda_{\mathrm{ERC}}(c) = E_{\mathrm{embodied}}(c) + E_{\mathrm{transport}}(c) + \frac{E_{\mathrm{retooling\_amortized}}(c)}{N_{\mathrm{reuse\_cycles}}(c)} - E_{\mathrm{recoverable\_stock}}(c)
+\label{eq:ch2-erc-formula}
+\end{equation}
+
+Quando um aparelho reaproveitado da Camada~7 força o descarte prematuro de um módulo eletrônico-hidráulico resinado de $15\,\mathrm{kg}$ após apenas $N_{\mathrm{reuse\_cycles}} = 400$ ciclos com recuperabilidade material local próxima de zero ($E_{\mathrm{recoverable\_stock}} \approx 0$) e alta exergia de frete externo ($E_{\mathrm{transport}}$), seu $\lambda_{\mathrm{ERC}}$ amortizado por ciclo dispara para $850.000.000\,\mu\mathrm{J}$ ($850\,\mathrm{J}$ a $850\,\mathrm{kJ}$ conforme a massa do subsistema) --- de $5\times$ a $20\times$ superior ao de um equivalente modular de especificação aberta.
+
+\begin{table}[htbp]
+\centering
+\caption{Comparação Quantitativa das Quatro Penalidades de Fricção de Hardware na Frota em 3 Estágios (\texttt{CCI-6})}
+\label{tab:ch2-fleet-penalty-comparison}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+\textbf{Métrica Ciberfísica (Ponto Fixo SI de 64 Bits)} & \textbf{Estágio I: L7 Reaproveitado} & \textbf{Estágio II: Híbrido Direito ao Reparo} & \textbf{Estágio III: Nativo Open-Spec} \\
+\midrule
+Bandeira de Proveniência de Hardware L2 & \texttt{0x04} (\texttt{SCAVENGED\_L7\_SHIM}) & \texttt{0x08} (\texttt{RETROFIT\_HYBRID}) & \texttt{0x02} (\texttt{OPEN\_SPEC\_NATIVE}) \\
+Sobrecarga de Adaptação em Espera (\texttt{parasitic\_shim\_overhead\_mw}) & $45.000\,\mathrm{mW}$ ($45\,\mathrm{W}$) & $3.500\,\mathrm{mW}$ ($3,5\,\mathrm{W}$) & $0\,\mathrm{mW}$ (Barramento Integrado) \\
+Faixa de Incerteza Diagnóstica L2 ($\sigma_{\mathrm{telemetry}}$) & $\pm 1.500\,\mathrm{bp}$ ($\pm 15,0\%$) & $\pm 350\,\mathrm{bp}$ ($\pm 3,5\%$) & $\pm 50\,\mathrm{bp}$ ($\pm 0,5\%$) \\
+Taxa de Bloqueio Cego no Meio do Lote (\texttt{unscheduled\_fault\_prob\_bp}) & $350\,\mathrm{bp}$ ($3,50\%\text{ / ciclo}$) & $40\,\mathrm{bp}$ ($0,40\%\text{ / ciclo}$) & $5\,\mathrm{bp}$ ($0,05\%\text{ / ciclo}$) \\
+Tempo Médio de Parada por Falha ($\Delta t_{\mathrm{downtime}}$) & $345.600.000\,\mathrm{ms}$ ($96\,\mathrm{h}$ frete) & $2.700.000\,\mathrm{ms}$ ($45\,\mathrm{min}$ troca local) & $300.000\,\mathrm{ms}$ ($5\,\mathrm{min}$ troca preditiva) \\
+Tributo Fiduciário Anualizado de Peças (\texttt{centavos / ano}) & $48.000\,\text{centavos}$ ($\text{R\$}~480,00\text{/ano}$) & $4.500\,\text{centavos}$ ($\text{R\$}~45,00\text{/ano}$ genérica) & $0\,\text{centavos}$ (100\% fab local/malha) \\
+ERC Amortizado na Camada 3 por Ciclo (\texttt{erc\_amortized\_per\_cycle\_uj}) & $850.000.000\,\mu\mathrm{J}$ & $120.000.000\,\mu\mathrm{J}$ & $25.000.000\,\mu\mathrm{J}$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{Modelagem em C++20 do Escalonamento de Tributo da Camada 7 em \texttt{col-adversaryd}}
+\label{sec:l7-tribute-struct}
+
+Para substituir aproximações legadas em ponto flutuante em \texttt{src/daemons/col-adversaryd/adversary\_engine.hpp} pela contabilidade determinística em ponto fixo v5.0, \texttt{col-adversaryd} registra cada quebra de hardware reaproveitado que escapa da resolução de BOM local ou em malha como um registro de 64 bytes \texttt{ScavengedHardwareTributeEventV50}:
+
+\begin{lstlisting}[language=C++,caption={Registro em Ponto Fixo de Escalonamento de Tributo de Hardware da Camada 7 em \texttt{col-adversaryd} (\texttt{adversary\_engine.hpp})}]
+#pragma once
+#include <cstdint>
+#include <array>
+
+namespace collective::l7 {
+
+struct alignas(64) ScavengedHardwareTributeEventV50 {
+    std::array<uint8_t, 32> failed_tool_did_hash; // [0..31]  Identificador do Gemeo Digital L2 da ferramenta
+    uint64_t fault_hlc_ms{0};                     // [32..39] Carimbo HLC do bloqueio cego de meio de lote
+    int64_t  fiat_parts_tribute_cents{0};         // [40..47] Custo da peca OEM + frete (centavos / cents)
+    int64_t  erc_landfill_penalty_uj{0};          // [48..55] Exergia incorporada do modulo resinado descartado (uJ)
+    uint32_t courier_stall_duration_sec{345'600}; // [56..59] Atraso logistico externo (ex.: 96h = 345.600s)
+    uint16_t fault_code_scraped{42};              // [60..61] Codigo de erro opaco de 7 segmentos (ex.: ERR_42)
+    uint8_t  fleet_tier_at_fault{0};              // [62]     0 = Estagio I Reaproveitado L7
+    uint8_t  retrofit_kit_available_in_graph{0};  // [63]     1 se houver projeto de Retrofit Estagio II na L6
+};
+static_assert(sizeof(ScavengedHardwareTributeEventV50) == 64,
+              "ScavengedHardwareTributeEventV50 must occupy exactly 1 cache line (64 bytes).");
+
+} // namespace collective::l7
+\end{lstlisting}
+
+Observe o byte~63 (\texttt{retrofit\_kit\_available\_in\_graph}): sempre que uma máquina do Estágio~I sofre um bloqueio cego e dispara um escalonamento de tributo da Camada~7, \texttt{col-commonsd} consulta automaticamente o Grafo Ontológico para verificar se uma guilda federada (\texttt{Scenario Pi} ou \texttt{Scenario Alpha}) já publicou um \textbf{Kit Híbrido de Retrofit de Direito ao Reparo do Estágio~II} para aquele modelo de equipamento. Caso exista, o Cartão de Diff Semântico ascendente apresentado aos guardiões oferece uma alternativa imediata ao pagamento do tributo OEM: executar o retrofit localmente e cortar definitivamente o vínculo de dependência com o fabricante.

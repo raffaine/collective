@@ -1,0 +1,519 @@
+\chapter{L'Agora biorégionale, les traités ricardiens et le camouflage sémantique ordinaire}
+\label{ch:agora-treaties}
+
+\epigraph{Les systèmes polycentriques tendent à accroître l'innovation, l'apprentissage, l'adaptation, la fiabilité, les niveaux de coopération des participants et l'atteinte de résultats plus efficaces, équitables et durables à de multiples échelles.}{--- Elinor Ostrom, \emph{Beyond Markets and States: Polycentric Governance of Complex Economic Systems} \parencite{ostrom2010}}
+
+Aucun foyer isolé ni aucun milieu de vie de quartier ne forme une île d'autosuffisance écologique ou industrielle. Une communauté résiliente installée sur un terrain d'un demi-hectare --- ou dans un îlot de triplex d'une ruelle verte montréalaise --- peut cultiver des légumineuses vivaces, entretenir un compostage en boucle fermée et équilibrer un micro-réseau solaire de $48\,\mathrm{V}$ sur le toit, mais elle ne peut à elle seule fondre de l'acier à roulements, fabriquer des cellules photovoltaïques au silicium, exploiter un bloc opératoire de traumatologie tertiaire ni gouverner tout le bassin versant du Saint-Laurent \parencite{ostrom1990,georgescu1971}. Inversement, l'histoire révèle le double péril qui détruit l'autonomie locale chaque fois que des milieux de vie se fédèrent imprudemment : soit la coordination horizontale dégénère en marchés de marchandises régis par les prix qui financiarisent le soin domestique et épuisent les bassins versants régionaux \parencite{raworth2017,han2015}, soit les institutions d'entraide non conventionnelles s'affichent dans un vocabulaire idéologique tapageur qui attire aussitôt l'encerclement réglementaire, fiscal et contentieux des bureaucraties étatiques et corporatives héritées \parencite{scott1998}.
+
+La Couche~6 résout ces deux écueils à l'intérieur du démon \texttt{col-commonsd}. De l'autre côté de la frontière interne du socket (\texttt{/run/collective/ipc/l5\_l6.sock}), \texttt{col-commonsd} convoque \textbf{l'Agora biorégionale} : un commun délibératif calme et non gamifié couvrant sept Anneaux concentriques de confiance ($R_0 \dots R_6$), qui associe des Assemblées citoyennes tirées au sort, des comités écologiques des Générations futures --- en harmonie avec la vision des Sept Générations (\emph{Kaianere'kó:wa}) portée à Tiohtià:ke --- et des cartes argumentatives préservant la dissidence à une enchère double continue (\texttt{CDA}) en entiers purs de 64~bits dédiée aux surplus industriels et écologiques. De l'autre côté de la frontière externe du socket (\texttt{/run/collective/ipc/l6\_l7.sock}), \texttt{col-commonsd} compile les pactes inter-n\oe{}uds ratifiés en \textbf{Traités ricardiens inter-n\oe{}uds} cryptographiquement immuables \parencite{grigg2004}, tout en filtrant chaque directive destinée à la sphère externe au travers du \textbf{Filtre de camouflage sémantique ordinaire}. En habillant les flux physiques inter-n\oe{}uds au moyen d'instruments éprouvés du \emph{Code civil du Québec} (\texttt{C.c.Q.}) et du droit coopératif québécois --- et en garantissant que zéro octet d'identifiants décentralisés internes (\texttt{DID}), de bulletins de vote ou d'arêtes de la toile de confiance ne traverse jamais vers la Couche~7 ---, la Communauté sémantique atteint une échelle biorégionale polycentrique tout en assurant une immunité constitutionnelle face aux assignations à comparaître par simple non-existence architecturale des données \parencite{naacp1958}.
+
+\section{Formats délibératifs dans les Anneaux concentriques de confiance ($R_0 \dots R_6$)}
+\label{sec:agora-trust-rings}
+
+Dans les plateformes sociales conventionnelles, le discours civique est aplati en un fil d'engagement mondial unique, classé selon la vélocité de l'indignation, le nombre d'abonnés et l'amplification algorithmique \parencite{zuboff2019,gray2018darkpatterns}. De telles architectures violent la loi de la variété requise de Stafford Beer \parencite{beer1972,ashby1956} : des choix intimes de maisonnée sont surexposés à des inconnus, tandis que les arbitrages d'un bassin versant se noient dans le vacarme performatif. Suivant les principes de conception d'Elinor Ostrom pour les entreprises imbriquées \parencite{ostrom1990,ostrom2010}, la Couche~6 structure la délibération sur sept Anneaux concentriques de confiance ($R_0$ à $R_6$) appliqués cryptographiquement par la Couche~5 (\texttt{col-kmsd}) et projetés selon le contexte dans les applications spécialisées de la Constellation.
+
+\subsection{Topologie et formats institutionnels des sept Anneaux de confiance}
+
+Chaque Anneau de confiance relie une juridiction spatiale et sociale précise à une cadence délibérative appropriée, à une hypothèse de transport réseau et à une posture de compensation économique, comme le formalise le Tableau~\ref{tab:concentric-trust-rings}.
+
+\begin{table}[htbp]
+\centering
+\caption{Anneaux concentriques de confiance ($R_0 \dots R_6$) de l'Agora biorégionale : juridiction spatiale, substrat de transport, format délibératif principal et posture économique et de soin.}
+\label{tab:concentric-trust-rings}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}clp{3.1cm}p{3.6cm}p{3.8cm}@{}}
+\toprule
+\textbf{Anneau} & \textbf{Juridiction} & \textbf{Transport et latence} & \textbf{Format délibératif principal} & \textbf{Posture économique et de soin} \\
+\midrule
+$R_0$ & Sanctuaire personnel et de maisonnée & Bus local / VLAN~30 ($<5\,\mathrm{ms}$) & Cercles de foyer sans médiation ; boucliers de repos somatique ; horaires de soin domestique. & Socle inconditionnel $B_{\mathrm{baseline}}$ ; zéro frappe de jetons (\texttt{== 0}). \\
+\addlinespace[3pt]
+$R_1$ & N\oe{}ud souverain local / Assemblée du foyer & LAN filaire / Wi-Fi local ($<20\,\mathrm{ms}$) & Assemblée par consensus unitaire \parencite{mansbridge1980} ; scrutins bicaméraux à quorum ; Conseils de révision. & Tirage sur le bassin commun ; intendance interne sans prix. \\
+\addlinespace[3pt]
+$R_2$ & Maillage de ruelle, quartier et vallée & RF point à point courte portée / fibre ($<250\,\mathrm{ms}$) & Groupes de travail inter-grappes ; bibliothèque d'outils partagée et planification des triporteurs. & Crédit mutuel bilatéral à somme nulle \texttt{BCC} ($[-C_{u\to v}, +C_{v\to u}]$). \\
+\addlinespace[3pt]
+$R_3$ & Congrès de bassin versant (sous-bassin) & LoRa directionnel / DTN Reticulum ($1\,\mathrm{s}$--$6\,\mathrm{h}$) & Assemblées citoyennes par tirage au sort \parencite{fishkin1991} ; comités écologiques des Générations futures. & \texttt{BCC} encadrés par traité + multiplicateurs hydrologiques $\lambda_{\mathrm{ERC}}$. \\
+\addlinespace[3pt]
+$R_4$ & Guildes et assemblées biorégionales ($\le 150\,\mathrm{km}$) & Reticulum multi-sauts / courrier physique ($1\,\mathrm{h}$--$7\,\mathrm{j}$) & Cartes argumentatives asynchrones ; normes techniques inter-guildes et pactes de fonderie lourde. & Agora d'exergie en entiers purs \texttt{CDA} descendant $\mathrm{L6}\to\mathrm{L3}$ ; Jubilés des communs. \\
+\addlinespace[3pt]
+$R_5$ & Fédération continentale & Rail en stockage-retransmission / passerelles dorsales ($1\,\mathrm{j}$--$30\,\mathrm{j}$) & Congrès de délégués fédérés ; traités ricardiens de minéraux et de corridors ferroviaires. & Troc sous séquestre multi-jalons \texttt{Treaty\_CID} et communs de savoir. \\
+\addlinespace[3pt]
+$R_6$ & Communs planétaires et sanctuaire d'accueil & Archives tolérantes aux délais / portail municipal ouvert & Pactes de normes scientifiques ; pétitions ouvertes du voisinage ; accueil des invités migrants. & Plancher humanitaire universel d'hébergement ($B_{\mathrm{baseline}}$) ; zéro profilage. \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+Plutôt que de contraindre chaque question collective à passer par un scrutin majoritaire antagoniste, l'Agora dote les Gardiens et Gardiennes de quatre institutions délibératives complémentaires adaptées au caractère épistémique de chaque décision :
+
+\begin{enumerate}
+  \item \textbf{Assemblées unitaires de foyer et cartes argumentatives structurées ($R_1 \dots R_4$) :} S'appuyant sur la distinction établie par Jane Mansbridge entre la démocratie unitaire entre égaux en présence directe et les procédures adversatives entre intérêts divergents \parencite{mansbridge1980}, les assemblées locales $R_1$ délibèrent d'abord vers une synthèse à fort consensus, ne recourant aux scrutins bicaméraux à supermajorité ($50\,\%$, $66\,\%$ ou seuils constitutionnels de $80\,\%$) que lorsque des compromis persistent. Suivant l'éthique de la discussion de J\"{u}rgen Habermas \parencite{habermas1996between}, \texttt{col-commonsd} affiche les propositions contestées sous forme de cartes argumentatives côte à côte qui relient chaque énoncé factuel à une télémétrie Couche~3 adressée par contenu ou à une preuve d'archive (\texttt{CID}), plutôt que dans des fils de commentaires chronologiques qui avantagent la personne la plus bruyante ou la plus tenace \parencite{freeman1972}.
+  \item \textbf{Assemblées citoyennes par tirage au sort ($R_2 \dots R_5$) :} Lorsque des enjeux techniques ou distributifs touchent des dizaines de milieux de vie --- comme la réallocation de quotas d'irrigation en période d'étiage estival dans les basses-terres du Saint-Laurent ou l'implantation d'une fonderie à induction partagée ---, \texttt{col-kmsd} et \texttt{col-commonsd} convoquent des mini-publics délibératifs sélectionnés par tirage au sort cryptographique vérifiable \parencite{fishkin1991}. L'échantillonnage aléatoire stratifié parmi les n\oe{}uds concernés empêche toute classe politique retranchée ou élite informelle de capter l'ordre du jour régional \parencite{freeman1972}, en allouant aux cohortes rotatives un dégrèvement de corvées et d'exergie afin d'entendre des témoignages agronomiques et de rédiger des options politiques équilibrées.
+  \item \textbf{Comités écologiques des Générations futures ($R_1 \dots R_6$) :} Inspirés à la fois des mandats statutaires d'intendance intergénérationnelle \parencite{wales2015future}, des limites biophysiques du Beigne économique \parencite{raworth2017} et de l'horizon des \textbf{Sept Générations} de la Confédération Haudenosaunee / Kanien'kehá:ka de Tiohtià:ke (\emph{Kaianere'kó:wa}), toute proposition modifiant le prélèvement hydrique d'un bassin versant, la trajectoire du carbone organique des sols ou des infrastructures de longue durée doit passer devant un comité permanent des Générations futures. Doté de modèles déterministes de prospective biophysique sur plusieurs décennies projetés sur la surface sémantique, ce comité détient un droit de veto suspensif chaque fois que le Coût de remplacement écologique asymptotique ($\lambda_{\mathrm{ERC}}$) projeté dépasse les seuils de recharge régénérative.
+  \item \textbf{Conseils de révision réparateurs ($R_1 \dots R_3$) :} Les conflits, ruptures d'engagement et torts interpersonnels au sein d'un n\oe{}ud ou entre n\oe{}uds ne sont jamais jugés par des tableaux d'humiliation publique ni par des pénalités algorithmiques automatisées. Ancrés dans la justice réparatrice de Howard Zehr \parencite{zehr1990} et dans l'esprit de l'approche québécoise d'\textbf{Équijustice}, les Conseils de révision réunissent les personnes concernées et des pairs tirés au sort dans des cercles confidentiels visant à nommer le tort concret, réparer les équilibres matériels et restaurer le lien relationnel tout en préservant le plancher inconditionnel de survie de chaque participante et participant.
+\end{enumerate}
+
+\subsection{Schémas de motivation préservant la dissidence et retenue machinique}
+
+Au sein de l'Agora, les modèles de langage opèrent strictement comme des instruments de greffe bornés --- transcrivant la parole multilingue (en conformité linguistique avec la \texttt{Loi 101 / Loi 96} pour les interfaces québécoises), extrayant les séries Couche~3 citées et mettant en forme des procès-verbaux structurés --- et jamais comme arbitres rhétoriques \parencite{bender2021parrots}. Lorsqu'une assemblée clôt sa délibération, \texttt{col-commonsd} compile un projet de document JSON-LD \texttt{DeliberationRationaleV1} soumis à quatre contraintes constitutionnelles strictes :
+
+\begin{enumerate}
+  \item \textbf{Séparation structurelle tripartite :} Chaque synthèse produite doit partitionner les propositions en trois tableaux disjoints --- \texttt{consensus\_points}, \texttt{majority\_arguments} et \texttt{minority\_dissents} --- en ancrant chaque énoncé à des empreintes explicites d'extraits de transcription ou à des \texttt{CID} de télémétrie Couche~3.
+  \item \textbf{Cosignature obligatoire de la personne dissidente :} Un résumé rédigé par une machine ou par un greffier \emph{ne peut pas} entrer dans le journal immuable de gouvernance de la Couche~5 tant que des représentants de chaque perspective consignée n'ont pas signé cryptographiquement leur section respective. En particulier, chaque entrée de \texttt{minority\_dissents} exige une cosignature Ed25519 ou BBS+ explicite du ou des Gardiens dissidents confirmant que leur objection a été présentée de façon loyale (en «~homme d'acier~») plutôt que caricaturée par la majorité.
+  \item \textbf{Zéro classement et zéro recommandation de vote :} Le décodage contraint par grammaire à l'intérieur de \texttt{col-commonsd} supprime les adjectifs évaluatifs comparatifs, les scores scalaires d'arguments et toute recommandation prescriptive de vote.
+  \item \textbf{Marquage immuable de provenance et dérogation sans médiation :} Chaque champ résumé par machine porte l'attribut \texttt{provenance = MACHINE\_DRAFTED\_HUMAN\_APPROVED} (ou \texttt{MACHINE\_GENERATED} en attente de révision). De plus, tout conseil ou toute assemblée peut invoquer un \textbf{Espace non médiatisé} ou le \textbf{Protocole de refus} \parencite{hirschman1970,costanzachock2020design} : l'ingestion matérielle du microphone, la transcription vocale, le résumé par LLM et l'indexation vectorielle sont physiquement coupés dans \texttt{col-commonsd}, garantissant que les savoirs culturels sacrés (notamment autochtones), les cercles réparateurs intimes et les coordonnées d'habitats sensibles demeurent intégralement hors grand livre.
+\end{enumerate}
+
+\subsection{Rendu anti-panoptique, maillage asynchrone DTN et Jubilés des communs}
+
+Pour éviter que la participation civique ne mute en surveillance ou en pression conformiste, la Couche~6 impose une asymétrie stricte de visibilité. La tablette Constellation personnelle de chaque Gardien ou Gardienne affiche son propre statut, ses délégations actives et ses reçus de scrutin vérifiables à audit ouvert \parencite{adida2008helios,juels2005coercion} ; les vues publiques de l'Agora n'affichent \emph{que} les propositions ratifiées, les dossiers de motivation cosignés, les points de base globaux de participation et les totaux anonymisés des scrutins. \texttt{col-commonsd} refuse de construire, d'interroger ou d'afficher tout palmarès mondial de réputation, classement de contributeurs ou graphe social révélant qui s'est porté garant de qui, qui a délégué à qui ou qui a voté aux côtés de qui.
+
+À travers les Anneaux externes ($R_3 \dots R_6$), les milieux de vie communiquent via radios LoRa directionnelles, liens par paquets Reticulum et coursiers pédestres ou à triporteur en réseau clandestin tolérant aux délais, où les allers-retours se mesurent en heures ou en jours \parencite{fall2003}. Plutôt que de présupposer des sessions TCP synchrones, les délibérations de l'Agora biorégionale se propagent comme des lots CRDT Automerge adressés par contenu et tolérants aux délais \parencite{kleppmann2017automerge,shapiro2011crdt}, estampillés par des horloges logiques hybrides (\texttt{HLC}) \parencite{kulkarni2014logical,lamport1978time}. Les fenêtres de délibération demeurent ouvertes de $14$ à $42$~jours afin qu'un n\oe{}ud forestier des Laurentides en amont et un n\oe{}ud riverain de l'archipel d'Hochelaga ou de la Montérégie en aval puissent déposer leurs observations empiriques sans biais de connectivité temps réel.
+
+Enfin, parce que les microclimats, la roche-mère et l'ensoleillement hivernal varient d'un territoire à l'autre, des échanges bilatéraux honnêtes sur plusieurs saisons peuvent accumuler des déséquilibres nets structurels --- par exemple, une guilde forestière ombragée des hautes terres laurentiennes qui importe des calories hivernales d'une plaine alluviale maraîchère de la Montérégie. Plutôt que de capitaliser des intérêts ou d'imposer une austérité extractive, les assemblées $R_3$ et $R_4$ convoquent des \textbf{Jubilés des communs} saisonniers \parencite{ostrom1990,kropotkin1902}. Lors d'un Jubilé ratifié, les n\oe{}uds s\oe{}urs inspectent la télémétrie écologique agrégée, distinguent une négligence de mauvaise foi d'une asymétrie géographique structurelle, et cosignent une remise à zéro multilatérale des soldes dans les Canaux bilatéraux de compensation (\texttt{BCC}) de la Couche~3, convertissant des déficits structurels insolvables en investissements biorégionaux reconnus.
+
+\begin{invariant}[Cosignature des dissidences et confidentialité anti-palmarès]
+\label{inv:dissent-and-privacy}
+Soit $\mathcal{R}$ tout artefact \texttt{DeliberationRationaleV1} de la Couche~5 contenant l'ensemble des dissidences minoritaires $D = \{d_1, \dots, d_m\}$, et soit $\mathcal{V}_{\mathrm{pub}}$ l'ensemble des vues publiques émises par \texttt{col-commonsd}. (i)~$\mathcal{R}$ n'est accepté à travers \texttt{l5\_l6.sock} que si chaque $d_j \in D$ porte une signature valide $\sigma_j$ émise par l'identifiant du Gardien dissident auteur ; et (ii)~aucune vue $v \in \mathcal{V}_{\mathrm{pub}}$ ne projette jamais d'arêtes de confiance par paires $(u, w) \in E_{\mathrm{WoT}}$, de cibles de délégation ni de classements ordinaux de la richesse réputationnelle individuelle.
+\end{invariant}
+
+\section{Compensation en entiers purs de l'Agora d'exergie et non-commensurabilité stricte du soin}
+\label{sec:agora-cda-clearing}
+
+Alors que la subsistance quotidienne à l'intérieur de $R_0$ et $R_1$ se coordonne par tirage volontaire sur le bassin commun et par entraide sans prix, les surplus spécialisés échangés à travers $R_2 \dots R_4$ --- tels que le bois de menuiserie d'épinette ou de merisier séché au séchoir solaire, les huiles de caméline ou de tournesol pressées à froid, les engrenages de rechange usinés sur CNC ou l'exportation diurne de micro-réseau --- bénéficient d'une mise en correspondance transparente entre offre et demande. Dans \texttt{col-commonsd}, cette mise en correspondance est exécutée par une \textbf{Enchère double continue bornée (\texttt{CDA})} \parencite{smith1962experimental} ancrée dans la bioéconomie thermodynamique de Nicholas Georgescu-Roegen \parencite{georgescu1971} : les offres d'achat et de vente sont libellées en exergie physique incorporée plutôt qu'en monnaie fiduciaire arbitraire ou en jetons spéculatifs mondiaux.
+
+\subsection{Non-commensurabilité stricte du soin (\texttt{domestic\_care\_token\_minting == 0})}
+
+La frontière la plus décisive de l'économie de la Couche~6 réside dans ce que l'Agora \emph{refuse} de tarifer. Lorsque des expériences coopératives tentent d'enregistrer, de tarifer ou d'enchérir la cuisine domestique, les soins aux nourrissons, l'accompagnement des aînés, le soutien au deuil, le mentorat ou le triage clinique d'urgence sur le même grand livre que la tôle d'acier et les kilowattheures, la solidarité familiale et relationnelle se corrode rapidement en comptabilité transactionnelle \parencite{illich1973,han2015}, tout en risquant une requalification en salariat commercial assujetti aux charges et impôts sous les lois du travail héritées \parencite{alamo1985} --- telles que la \emph{Loi sur les normes du travail} au Québec.
+
+En vertu de la charte ratifiée v3.1 de la Communauté sémantique, le soin humain et les socles vitaux (alimentation $B_{\mathrm{baseline}}$, eau potable, abri thermique, soin domestique $R_0$, garde des enfants et accompagnement des aînés, enseignement d'apprentissage et triage médical aigu) sont \textbf{strictement non commensurables} avec les crédits d'exergie échangeables :
+\begin{equation}
+  \texttt{domestic\_care\_token\_minting} \;\equiv\; 0.
+  \label{eq:care-non-commensurability}
+\end{equation}
+À l'intérieur de \texttt{col-commonsd}, chaque IRI d'ontologie de ressource sous \texttt{https://w3id.org/collective/v1/taxonomy} correspond à un entier typé de 16~bits \texttt{ResourceDomainClass}. Toute tentative de soumettre un \texttt{AgoraOrderV3} ciblant la plage réservée au soin et au socle de survie \texttt{0x0000..0x0FFF} est rejetée de façon déterministe dès l'entrée en Couche~6 avec le code \texttt{ERR\_CARE\_NON\_COMMENSURABLE} avant même d'atteindre le carnet d'ordres.
+
+\begin{invariant}[Non-commensurabilité stricte du soin]
+\label{inv:care-non-commensurability}
+Soit $\mathcal{T}_{\mathrm{care}}$ l'ensemble des classes ontologiques couvrant le soin domestique $R_0$, la nutrition et le refuge $B_{\mathrm{baseline}}$, la garde d'enfants, le soin aux aînés, la pédagogie et le triage clinique, et soit $\mathcal{B}_{\mathrm{CDA}}$ le carnet d'ordres actif de \texttt{col-commonsd}. Pour tout cycle $t$, $\mathcal{B}_{\mathrm{CDA}}(t) \cap \mathcal{T}_{\mathrm{care}} = \varnothing$, et le total cumulé d'unités d'exergie ou de crédit mutuel frappées à partir d'activités de soin domestique satisfait $\sum_{t} \Delta E_{\mathrm{care}}(t) = 0$.
+\end{invariant}
+
+\subsection{Mise à niveau d'\texttt{AgoraOrder} vers les microjoules en entiers purs 64~bits (\texttt{AgoraOrderV3})}
+
+Dans le prototype initial de la Phase~1 (\texttt{src/daemons/col-commonsd/main.cpp:226--298}), \texttt{AgoraOrder} et \texttt{AgoraExecution} représentaient les prix et les quantités par des variables \texttt{double} IEEE-754 (\texttt{double price\_exergy\_mj}, \texttt{double quantity\_kwh}) et compensaient les points médians par division en virgule flottante \texttt{(P\_bid + P\_ask) / 2.0} avec un test d'effacement arbitraire \texttt{<= 0.0001}. À travers des n\oe{}uds hétérogènes \texttt{x86\_64} et \texttt{aarch64} rejouant des flux d'ordres Reticulum différés, les modes d'arrondi IEEE-754 et les résidus sous-normaux menacent le consensus bit-à-bit des racines d'état.
+
+La spécification ratifiée v3.1 remplace tous les champs flottants de l'Agora par des entiers SI à virgule fixe de 64~bits purs (\texttt{AgoraOrderV3}). Chaque \textbf{Crédit d'exergie} canonique vaut exactement $1{,}0\,\mathrm{kWh} = 3{,}6\,\mathrm{MJ}$ exprimés en microjoules ($\mu\mathrm{J}$) :
+\begin{equation}
+  1\text{ Crédit d'exergie} \;=\; 3{,}6\,\mathrm{MJ} \;=\; 3\,600\,000\,000\,000\,\mu\mathrm{J} \;=\; 3{,}6 \times 10^{12}\,\mu\mathrm{J}.
+  \label{eq:exergy-credit-uj}
+\end{equation}
+Puisque $2^{64} - 1 \approx 1{,}844 \times 10^{19}\,\mu\mathrm{J} \approx 5{,}12\,\mathrm{GWh}$, les microjoules entiers non signés sur 64~bits représentent tout, depuis une impulsion capteur d'un milliwatt-milliseconde ($1\,\mathrm{mW} \times 1\,\mathrm{ms} = 1\,\mu\mathrm{J}$) jusqu'aux échanges hydroélectriques ou de stockage thermique d'une biorégion, sans débordement ni dérive fractionnaire.
+
+Étant donné une plus haute offre d'achat $P_{\mathrm{bid}} \in \mathbb{N}$ et une plus basse offre de vente $P_{\mathrm{ask}} \in \mathbb{N}$ (en $\mu\mathrm{J}$ par unité canonique de lot) qui se croisent avec $P_{\mathrm{bid}} \ge P_{\mathrm{ask}}$, la compensation euclidienne déterministe au point médian calcule :
+\begin{equation}
+  P_{\mathrm{clear}} = \left\lfloor \frac{P_{\mathrm{bid}} + P_{\mathrm{ask}}}{2} \right\rfloor, \qquad
+  r_{\mathrm{odd}} = \left(P_{\mathrm{bid}} + P_{\mathrm{ask}}\right) \bmod 2 \;\in\; \{0, 1\},
+  \label{eq:euclidean-midpoint-cda}
+\end{equation}
+où une addition intermédiaire large sur 128~bits empêche le débordement de la somme sur 64~bits, les égalités à prix identique privilégient le plus ancien \texttt{submitted\_hlc} (priorité temporelle FIFO), et tout reliquat de parité impaire de $1\,\mu\mathrm{J}$ par lot $r_{\mathrm{odd}} \cdot Q_{\mathrm{matched}}$ est explicitement accumulé dans le registre \texttt{commons\_remainder\_pool\_uj} du traité afin que le total des microjoules comptabilisés demeure rigoureusement conservé.
+
+\subsection{Descente de règlement en quatre couches (\texttt{L6 -> L5 -> L4 -> L3})}
+
+De façon cruciale, \texttt{col-commonsd} ne détient \textbf{aucune autorité} pour muter directement les soldes de la Couche~3. Un croisement au sein de l'Agora biorégionale ne produit qu'une proposition non ratifiée \texttt{AgoraCandidateMatchV3} qui doit descendre séquentiellement à travers les quatre membranes de vérification souveraines avant qu'un seul microjoule ne soit réglé :
+
+\begin{enumerate}
+  \item \textbf{Couche~6 (\texttt{col-commonsd} --- Découverte de candidats) :} Applique \texttt{!IsCareDomain(taxonomy\_id)}, appaire les offres entières croisées sous un \texttt{Treaty\_CID} actif, calcule $(P_{\mathrm{clear}}, r_{\mathrm{odd}})$ et transmet \texttt{AgoraCandidateMatchV3} vers l'intérieur via \texttt{/run/collective/ipc/l5\_l6.sock}.
+  \item \textbf{Couche~5 (\texttt{col-kmsd} --- Sas cryptographique et constitutionnel) :} Vérifie les preuves anonymes de capacité à divulgation sélective BBS+ des deux n\oe{}uds pairs \parencite{camenisch2004signature,w3c2022vc} sans exposer d'identités humaines individuelles, contrôle que la distance d'anneau de confiance inter-n\oe{}uds $d_{\mathrm{ring}}(u, v)$ respecte la borne ratifiée $R_{\max}$ du traité, et confirme qu'aucun des deux milieux de vie ne se trouve sous quarantaine réparatrice.
+  \item \textbf{Couche~4 (\texttt{col-execd} --- Sas st\oe{}chiométrique et $\lambda_{\mathrm{ERC}}$) :} Instancie le flux d'exécution BPMN Wasm déterministe du séquestre du traité, y attache les baux d'expiration HLC et applique le multiplicateur de \textbf{Coût de remplacement écologique asymptotique} $\lambda_{\mathrm{ERC,bp}} \ge 10\,000\,\mathrm{bp}$ ($1{,}0000\times$) reflétant la rareté en temps réel du bassin versant ou de la nappe phréatique :
+  \begin{equation}
+    \Delta E_{\mathrm{escrow\_uj}} = \left\lfloor \frac{Q_{\mathrm{lots}} \cdot P_{\mathrm{clear}} \cdot \lambda_{\mathrm{ERC,bp}}}{10\,000} \right\rfloor.
+    \label{eq:erc-adjusted-escrow}
+  \end{equation}
+  À mesure que le stock local $S(t)$ approche le plancher écologique $S_{\mathrm{crit}}$, $\lambda_{\mathrm{ERC,bp}} \to \infty$ asymptotiquement, rendant automatiquement hors de portée tout prélèvement extractif avant qu'un effondrement biophysique ne puisse survenir \parencite{raworth2017,meadows2008}.
+  \item \textbf{Couche~3 (\texttt{col-storaged} --- Règlement \texttt{BCC} par paires à somme nulle) :} Sur attestation de reçu ancrée dans le matériel en Couche~2 (\texttt{0x02}), \texttt{col-storaged} vérifie que le transfert ajusté respecte la fenêtre bilatérale de crédit $[-C_{u \to v}, +C_{v \to u}]$ du Canal bilatéral de compensation et inscrit l'écriture à somme nulle $B'_{u \to v} = B_{u \to v} - \Delta E_{\mathrm{escrow\_uj}}$, $B'_{v \to u} = -B'_{u \to v}$. Si la borne de crédit devait être dépassée, le règlement avorte proprement avant actionnement et remonte en Couche~5.
+\end{enumerate}
+
+Le Listing~\ref{lst:agora-order-v3} présente l'implémentation complète en C++20 sans virgule flottante d'\texttt{AgoraOrderV3} et de son moteur euclidien à reste de parité.
+
+\begin{lstlisting}[language=C++,label={lst:agora-order-v3},caption={Moteur \texttt{AgoraOrderV3} en microjoules entiers purs appliquant \texttt{domestic\_care\_token\_minting == 0} et émettant des appariements candidats \texttt{L6->L5->L4->L3}.}]
+#include <algorithm>
+#include <array>
+#include <cstdint>
+#include <vector>
+
+namespace col::commons::v3 {
+
+inline constexpr uint64_t kMicrojoulesPerMegajoule    = 1'000'000'000'000ULL; // 10^12 uJ = 1 MJ
+inline constexpr uint64_t kMicrojoulesPerExergyCredit = 3'600'000'000'000ULL; // 3.6 MJ = 1 kWh
+inline constexpr uint16_t kCareTaxonomyCeiling        = 0x0FFFU;              // Soin R0/R1 reserve
+
+[[nodiscard]] constexpr bool IsNonCommensurableCareTaxonomy(uint16_t taxonomy_code) noexcept {
+    // Invariant constitutionnel : domestic_care_token_minting == 0
+    return taxonomy_code <= kCareTaxonomyCeiling;
+}
+
+struct alignas(64) AgoraOrderV3 {
+    uint64_t                order_id;
+    uint64_t                submitted_hlc;      // Departage FIFO a prix limite egal
+    uint64_t                unit_price_uj;      // Microjoules par lot canonique de ressource
+    uint64_t                quantity_lots;      // Lots entiers exacts (mg, mL ou unites discretes)
+    std::array<uint8_t, 24> peer_claim_handle;  // Jeton aveugle 24B de guilde/noeud (zero DID brut)
+    uint16_t                taxonomy_code;      // Doit depasser 0x0FFF (surplus hors-soin seulement)
+    uint8_t                 trust_ring_scope;   // Portee de federation R2..R5
+    uint8_t                 is_bid;             // 1 = Offre d'achat, 0 = Offre de vente
+    uint32_t                reserved_zero;
+};
+static_assert(sizeof(AgoraOrderV3) == 64, "AgoraOrderV3 doit tenir sur une ligne de cache de 64B");
+
+struct alignas(64) AgoraCandidateMatchV3 {
+    uint64_t                candidate_match_id;
+    uint64_t                bid_order_id;
+    uint64_t                ask_order_id;
+    uint64_t                clearing_price_uj;        // Plancher((P_bid + P_ask) / 2)
+    uint64_t                matched_lots;             // Min(Q_bid, Q_ask)
+    uint64_t                odd_remainder_pool_uj;    // ((P_bid + P_ask) % 2) * matched_lots
+    std::array<uint8_t, 16> treaty_cid_prefix;        // Reference au traite ricardien lie
+};
+static_assert(sizeof(AgoraCandidateMatchV3) == 64, "Appariement candidat sur une ligne de cache 64B");
+
+enum class OrderSubmitStatus : uint8_t {
+    ACCEPTED_INTO_BOOK          = 0,
+    ERR_CARE_NON_COMMENSURABLE  = 1,
+    ERR_ZERO_PRICE_OR_QUANTITY  = 2
+};
+
+class DeterministicExergyCda {
+public:
+    OrderSubmitStatus SubmitOrder(const AgoraOrderV3& order) {
+        if (IsNonCommensurableCareTaxonomy(order.taxonomy_code)) {
+            return OrderSubmitStatus::ERR_CARE_NON_COMMENSURABLE;
+        }
+        if (order.unit_price_uj == 0ULL || order.quantity_lots == 0ULL) {
+            return OrderSubmitStatus::ERR_ZERO_PRICE_OR_QUANTITY;
+        }
+        if (order.is_bid != 0U) {
+            bids_.push_back(order);
+            std::sort(bids_.begin(), bids_.end(), [](const AgoraOrderV3& a, const AgoraOrderV3& b) {
+                return (a.unit_price_uj != b.unit_price_uj)
+                           ? (a.unit_price_uj > b.unit_price_uj)
+                           : (a.submitted_hlc < b.submitted_hlc);
+            });
+        } else {
+            asks_.push_back(order);
+            std::sort(asks_.begin(), asks_.end(), [](const AgoraOrderV3& a, const AgoraOrderV3& b) {
+                return (a.unit_price_uj != b.unit_price_uj)
+                           ? (a.unit_price_uj < b.unit_price_uj)
+                           : (a.submitted_hlc < b.submitted_hlc);
+            });
+        }
+        return OrderSubmitStatus::ACCEPTED_INTO_BOOK;
+    }
+
+    // Emet des appariements candidats pour L6 -> L5 -> L4 -> L3 (ne mute jamais L3 directement !)
+    std::vector<AgoraCandidateMatchV3> EmitCandidateMatches(
+        const std::array<uint8_t, 16>& active_treaty_prefix)
+    {
+        std::vector<AgoraCandidateMatchV3> candidates;
+        while (!bids_.empty() && !asks_.empty()) {
+            AgoraOrderV3& bid = bids_.front();
+            AgoraOrderV3& ask = asks_.front();
+            if (bid.unit_price_uj < ask.unit_price_uj) {
+                break; // Ecart non croise
+            }
+            const __uint128_t sum_uj =
+                static_cast<__uint128_t>(bid.unit_price_uj) + static_cast<__uint128_t>(ask.unit_price_uj);
+            const uint64_t clear_uj = static_cast<uint64_t>(sum_uj / 2U);
+            const uint64_t odd_bit  = static_cast<uint64_t>(sum_uj % 2U);
+            const uint64_t qty      = std::min(bid.quantity_lots, ask.quantity_lots);
+
+            candidates.push_back(AgoraCandidateMatchV3{
+                .candidate_match_id    = ++next_match_id_,
+                .bid_order_id          = bid.order_id,
+                .ask_order_id          = ask.order_id,
+                .clearing_price_uj     = clear_uj,
+                .matched_lots          = qty,
+                .odd_remainder_pool_uj = odd_bit * qty,
+                .treaty_cid_prefix     = active_treaty_prefix
+            });
+
+            bid.quantity_lots -= qty;
+            ask.quantity_lots -= qty;
+            if (bid.quantity_lots == 0ULL) bids_.erase(bids_.begin());
+            if (ask.quantity_lots == 0ULL) asks_.erase(asks_.begin());
+        }
+        return candidates;
+    }
+
+private:
+    std::vector<AgoraOrderV3> bids_{};
+    std::vector<AgoraOrderV3> asks_{};
+    uint64_t next_match_id_{0ULL};
+};
+
+} // namespace col::commons::v3
+\end{lstlisting}
+
+\section{Le compilateur de traités ricardiens tripartite en 4 étapes}
+\label{sec:ricardian-treaty-compiler}
+
+Les Canaux bilatéraux de compensation et les carnets de l'Agora ne flottent jamais dans un vide institutionnel ; chaque relation économique inter-n\oe{}uds est régie par un pacte explicite, ratifié par des humains. S'appuyant sur l'architecture du Contrat ricardien d'Ian Grigg \parencite{grigg2004}, la Couche~6 compile tout pacte horizontal entre milieux de vie s\oe{}urs en un \textbf{Traité ricardien inter-n\oe{}uds tripartite} dont l'unique empreinte cryptographique lie simultanément l'intention morale en langue naturelle, l'ontologie formelle de données liées et le bytecode d'exécution déterministe.
+
+\subsection{Formalisme canonique \texttt{Treaty\_CID} préfixé par la longueur}
+
+Un traité ricardien comporte trois volets synchronisés :
+\begin{enumerate}
+  \item \textbf{Prose du pacte humain ($\mathrm{Text}_{\mathrm{prose}}$) :} Texte en langue naturelle normalisé UTF-8 NFC (rédigé en français au Québec conformément à la \texttt{Loi 101 / Loi 96}), rédigé et débattu à l'Agora biorégionale, énonçant la solidarité d'entraide, les lignes rouges écologiques, les déclencheurs de Jubilé des communs et les procédures réparatrices de Conseil de révision.
+  \item \textbf{Schéma canonique de données liées ($\mathrm{Schema}_{\mathrm{JSON-LD}}$) :} Document JSON-LD~1.1 fortement typé \parencite{w3c2020jsonld} validé contre des formes SHACL \parencite{w3c2017shacl} sous \texttt{https://w3id.org/collective/v1/treaty}, précisant les identifiants des n\oe{}uds autonomes pairs, les plafonds de crédit $[-C_{u \to v}, +C_{v \to u}]$ en microjoules, les taxonomies permises de ressources hors-soin $\mathcal{T}_{\mathrm{res}}$ et les prédicats de reçus de capteurs Couche~2.
+  \item \textbf{Invariants de processus déterministes ($\mathrm{Invariants}_{\mathrm{BPMN}}$) :} Chorégraphie BPMN~2.0 \parencite{omg2011bpmn} compilée en un binaire WebAssembly sans virgule flottante \parencite{haas2017wasm} qui impose les échéances de livraison HLC, les verrous d'attestation matérielle en deux phases et les arrêts autonomes de délestage dans \texttt{col-execd}.
+\end{enumerate}
+
+Pour garantir la résistance aux collisions et l'identité bit-à-bit entre implémentations, la v3.1 remplace la concaténation par délimiteur non échappé par un condensat canonique séparé par domaine et préfixé par longueur en grand-boutien de 64~bits :
+\begin{equation}
+  \mathrm{Treaty\_CID} = \mathrm{SHA256}\Big(
+    \texttt{"COL-TREATY-V3\textbackslash0"}
+    \;\parallel\; \mathrm{BE64}(|T|) \parallel T
+    \;\parallel\; \mathrm{BE64}(|S|) \parallel S
+    \;\parallel\; \mathrm{BE64}(|B|) \parallel B
+  \Big),
+  \label{eq:treaty-cid-v3}
+\end{equation}
+où $T = \mathrm{NFC}(\mathrm{Text}_{\mathrm{prose}})$, $S = \mathrm{JCS}(\mathrm{Schema}_{\mathrm{JSON-LD}}) \parallel \mathrm{SHA256}(\mathrm{RDFC\text{-}1.0}(\mathrm{Schema}_{\mathrm{JSON-LD}}))$ combine le classement d'octets RFC~8785 \emph{JSON Canonicalization Scheme} \parencite{rfc8785} avec la canonisation d'ensembles de données RDF W3C \texttt{RDFC-1.0} \parencite{w3c2024rdfc} afin que des graphes RDF isomorphes ne divergent jamais sous un renommage de préfixe, et où $B$ est le module Wasm reproductible compilé à partir de $\mathrm{Invariants}_{\mathrm{BPMN}}$. Comme chaque volet de longueur variable est précédé de sa taille exacte en octets sur 8~octets grand-boutiens $\mathrm{BE64}(\cdot)$, les collisions de seconde préimage par décalage de frontière sont mathématiquement impossibles.
+
+\subsection{Le pipeline de compilation en 4 étapes et l'envoi sur double socket}
+
+Tel qu'illustré à la Figure~\ref{fig:ricardian-camouflage-pipeline}, \texttt{col-commonsd} exécute la ratification des traités selon un pipeline déterministe en quatre étapes :
+
+\begin{enumerate}
+  \item \textbf{Étape 1 (Délibération à l'Agora et relecture déterministe) :} Les délégués des milieux de vie pairs négocient $\mathrm{Text}_{\mathrm{prose}}$ de façon asynchrone dans l'Anneau $R_2 \dots R_5$. Avant que la signature à seuil ne se déverrouille, le Studio des traités de chaque délégué affiche une relecture déterministe sans LLM de toutes les bornes numériques extraites aux côtés des dissidences minoritaires cosignées, recueillant les signatures à seuil FROST / Ed25519 \parencite{shamir1979}.
+  \item \textbf{Étape 2 (Canonisation SHACL et RDFC-1.0 du schéma) :} \texttt{col-commonsd} déploie $\mathrm{Schema}_{\mathrm{JSON-LD}}$ contre des contextes locaux adressés par contenu (zéro requête HTTP externe), vérifie les invariants SHACL (y compris $\mathcal{T}_{\mathrm{res}} \cap \mathcal{T}_{\mathrm{care}} = \varnothing$ et $C_{u \to v}, C_{v \to u} \in \mathbb{N}$), puis émet les octets canoniques JCS + \texttt{RDFC-1.0} $S$. Tout terme non fondé interrompt la compilation pour clarification humaine.
+  \item \textbf{Étape 3 (Compilation des invariants BPMN vers Wasm sans flottants) :} Les échéances de livraison $\tau_{\mathrm{deadline}}$, les quorums de témoins et les déclencheurs de délestage $\lambda_{\mathrm{ERC}}$ sont compilés en bytecode Wasm déterministe $B$ et validés par le sas statique d'opcodes ($0$~instruction IEEE-754).
+  \item \textbf{Étape 4 (Hachage canonique et répartition sur double socket bilatéral) :} \texttt{col-commonsd} calcule $\mathrm{Treaty\_CID}$ selon l'Équation~\eqref{eq:treaty-cid-v3} et achemine atomiquement deux projections distinctes de part et d'autre de ses membranes \texttt{SOCK\_SEQPACKET} adjacentes :
+  \begin{itemize}
+    \item \textbf{Vers l'intérieur via \texttt{/run/collective/ipc/l5\_l6.sock} vers \texttt{col-kmsd} :} Transmet le paquet tripartite complet et signé afin que la Couche~5 inscrive les capacités paires dans le Protocole de vecteur de chemin biorégional (\texttt{BPVP}), installe $B$ dans la Couche~4 (\texttt{col-execd}) et initialise le grand livre \texttt{BCC} borné par paires dans la Couche~3 (\texttt{col-storaged}).
+    \item \textbf{Vers l'extérieur via \texttt{/run/collective/ipc/l6\_l7.sock} vers \texttt{col-adversaryd} :} Retire tous les \texttt{DID} internes, preuves de toile de confiance et décomptes d'assemblée, passe le $\mathrm{Treaty\_CID}$ opaque et les paramètres physiques de corridor au travers du \textbf{Filtre de camouflage sémantique ordinaire}, et charge la Couche~7 dans la DMZ VLAN~40 d'exécuter l'habillage civiliste et coopératif québécois correspondant.
+  \end{itemize}
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+    >=Stealth,
+    stagebox/.style={
+        rectangle, rounded corners=3pt, draw=black!85, thick,
+        fill=gray!8, minimum width=12.4cm, minimum height=0.88cm,
+        align=center, font=\footnotesize\sffamily
+    },
+    membox/.style={
+        rectangle, rounded corners=3pt, draw=black!90, very thick,
+        fill=gray!22, minimum width=5.6cm, minimum height=1.15cm,
+        align=center, font=\footnotesize\sffamily\bfseries
+    },
+    targetbox/.style={
+        rectangle, rounded corners=4pt, draw=black!80, thick,
+        fill=white, minimum width=5.6cm, minimum height=1.55cm,
+        align=center, font=\footnotesize\sffamily
+    },
+    lbl/.style={font=\scriptsize\ttfamily, align=center}
+]
+    \node[stagebox] (s1) {\textbf{Étape 1 : Délibération Agora \& Relecture} ($\mathrm{Text}_{\mathrm{prose}}$ NFC + Dissidences cosignées + Seuil Ed25519)};
+    \node[stagebox, below=0.45cm of s1] (s2) {\textbf{Étape 2 : Sas Ontologie \& SHACL} ($\mathrm{Schema}_{\mathrm{JSON-LD}}$ $\to$ RFC 8785 JCS + W3C \texttt{RDFC-1.0}, Vérif.\ soin $\mathcal{T}_{\mathrm{res}} \cap \mathcal{T}_{\mathrm{care}} = \varnothing$)};
+    \node[stagebox, below=0.45cm of s2] (s3) {\textbf{Étape 3 : Compilation d'invariants déterministes} ($\mathrm{Invariants}_{\mathrm{BPMN}}$ $\to$ Bytecode Wasm sans flottants + Séquestres HLC)};
+    \node[stagebox, below=0.45cm of s3, fill=gray!16] (s4) {\textbf{Étape 4 : Hachage séparé par domaine et longueur} $\implies$ \texttt{Treaty\_CID} immuable 32 octets (\texttt{col-commonsd})};
+
+    \node[membox, below left=1.05cm and -2.6cm of s4] (inward) {Interne \texttt{SOCK\_SEQPACKET}\\ {\normalfont\scriptsize \texttt{/run/collective/ipc/l5\_l6.sock}}};
+    \node[membox, below right=1.05cm and -2.6cm of s4] (outward) {Filtre de camouflage ordinaire\\ {\normalfont\scriptsize \texttt{/run/collective/ipc/l6\_l7.sock}}};
+
+    \node[targetbox, below=0.8cm of inward] (l5l3) {\textbf{Noyau souverain (\texttt{col-kmsd} $\to$ L4 $\to$ L3)}\\ {\scriptsize Annonce de route BPVP + Séquestre Wasm}\\ {\scriptsize \texttt{BCC} par paires à somme nulle $[-C_{u\to v}, +C_{v\to u}]$}\\ {\scriptsize BBS+ vérifié \& multiplicateurs $\lambda_{\mathrm{ERC}}$}};
+    \node[targetbox, below=0.8cm of outward] (l7dmz) {\textbf{DMZ VLAN 40 (\texttt{col-adversaryd})}\\ {\scriptsize Châssis civiliste : art.~2186/2267 C.c.Q. BMAA,}\\ {\scriptsize Coop RLRQ c.~C-67.2 SSA, Servitude art.~1177 / FUS}\\ {\scriptsize \textbf{0 octet} de DID / Scrutins / Clés internes}};
+
+    \draw[->, thick] (s1) -- (s2);
+    \draw[->, thick] (s2) -- (s3);
+    \draw[->, thick] (s3) -- (s4);
+    \draw[->, very thick] (s4.south) -| (inward.north);
+    \draw[->, very thick] (s4.south) -| (outward.north);
+    \draw[->, thick] (inward) -- node[left, lbl] {Paquet tripartite\\complet} (l5l3);
+    \draw[->, thick] (outward) -- node[right, lbl] {\texttt{Treaty\_CID} opaque\\+ Gabarit civiliste} (l7dmz);
+\end{tikzpicture}
+\caption{Le compilateur de Traités ricardiens inter-n\oe{}uds en 4~étapes à l'intérieur de \texttt{col-commonsd}, illustrant l'envoi sur double socket vers l'intérieur via \texttt{l5\_l6.sock} pour initialiser l'exécution souveraine des Couches~3--5 et vers l'extérieur via \texttt{l6\_l7.sock} à travers le Filtre de camouflage sémantique ordinaire dans la Carapace juridique de la VLAN~40 (\emph{Le Cintre de Bois}).}
+\label{fig:ricardian-camouflage-pipeline}
+\end{figure}
+
+\section{Le châssis juridique tripartite québécois et le Filtre de camouflage sémantique ordinaire}
+\label{sec:camouflage-legal-chassis}
+
+James C.\ Scott a montré dans \emph{Seeing Like a State} que les appareils bureaucratiques ne peuvent ni taxer, ni réglementer, ni soumettre à un litige ce qu'ils ne parviennent pas à cartographier en catégories administratives standardisées --- mais que toute structure qui s'affiche comme une anomalie lisible appelle une répression disproportionnée \parencite{scott1998}. Les milieux de vie souverains occupent de véritables lots municipaux montréalais ou ruraux, empruntent les ruelles vertes et les chaussées publiques à triporteur électrique et interconnectent des micro-réseaux au travers de limites cadastrales arpentées. La Couche~6 rejette donc l'isolationnisme juridique naïf : chaque fois qu'un \texttt{Treaty\_CID} inter-n\oe{}uds ou un échange de surplus local effleure une juridiction statutaire externe, \texttt{col-commonsd} mandate \texttt{col-adversaryd} via \texttt{l6\_l7.sock} pour revêtir le flux physique d'instruments civilistes et coopératifs solidement établis au Québec --- agissant tel un \textbf{Cintre de Bois} (\emph{le cintre}) qui soutient la voûte naissante sans en devenir le maître \parencite{ica1995}.
+
+\subsection{Le châssis juridique tripartite du droit civil québécois}
+
+Chaque directive externalisée sélectionne l'un (ou une composition) de trois habillages statutaires éprouvés du droit civil québécois et canadien selon la modalité matérielle du traité :
+
+\begin{enumerate}
+  \item \textbf{Ententes bilatérales d'entraide entre voisins (\texttt{BMAA}) sous les articles~2186 et 2267--2279 \texttt{C.c.Q.} (ou OBNL Partie~III, \texttt{RLRQ, c. C-38}) et prêt à usage gratuit (\texttt{commodat}, \texttt{art. 2313--2326 C.c.Q.}) :} Régit l'entraide ponctuelle de voisinage, la solidarité des récoltes saisonnières, le partage d'urgence de batteries lors d'un verglas et le prêt réciproque d'outillage. Encadré par le régime de l'association non dotée de la personnalité morale du \emph{Code civil du Québec} (\texttt{art. 2186, 2267--2279 C.c.Q.}), du prêt à usage gratuit (\texttt{commodat}) et de la liberté d'association protégée à l'\textbf{article~3 de la \emph{Charte des droits et libertés de la personne} (\texttt{RLRQ, c. C-12})} ainsi qu'à l'article~2d de la \emph{Charte canadienne} --- une distinction entre bénévolat non marchand et salariat commercial éclairée sur le plan comparatif par la jurisprudence \parencite{alamo1985} ---, l'instrument écarte expressément le statut de commerçant, le lien d'emploi sous la \emph{Loi sur les normes du travail} (\texttt{RLRQ, c. N-1.1}) et toute contrepartie pécuniaire. En l'absence de prix en argent ou de contrat de vente au sens de l'\texttt{art. 1708 C.c.Q.}, ces échanges demeurent hors du champ commercial et des assiettes de \texttt{TPS/TVQ}.
+  \item \textbf{Ententes de services partagés au prix coûtant (\texttt{SSA}) entre coopératives de solidarité ou de travail (\emph{Loi sur les coopératives}, \texttt{RLRQ, c. C-67.2} et \emph{Loi sur l'économie sociale}, \texttt{RLRQ, c. E-1.1.1}) :} Régit la production intercoopérative récurrente et structurée --- telle la meunerie régionale des grains, l'usinage CNC partagé, le séchage solaire de bois d'ingénierie et les achats groupés de matières premières. Conclue entre coopératives immatriculées au \emph{Registraire des entreprises du Québec} (\texttt{REQ}) et appuyée par l'écosystème montréalais (\emph{Chantier de l'économie sociale}, \emph{CDR du Québec}, \emph{PME MTL}, \emph{Caisse d'économie solidaire Desjardins}) \parencite{ica1995}, toute répartition de services entre coopératives est comptabilisée strictement \textbf{au prix coûtant}, avec ristournes ramenant tout excédent résiduel à un revenu imposable net nul auprès de \emph{Revenu Québec} et de l'\emph{ARC} (facturation \texttt{TPS/TVQ} confinée exclusivement à la \texttt{VLAN 40}), tandis que le transport privé entre membres évite l'assujettissement aux permis de transport public routier de la Commission des transports du Québec (\texttt{CTQ}).
+  \item \textbf{Servitudes réelles perpétuelles de conservation et d'utilité (\texttt{art. 1177 et suiv. C.c.Q.}), Réserves naturelles reconnues (\texttt{RLRQ, c. C-61.01}) et Fiducie d'utilité sociale (\texttt{FUS}, \texttt{art. 1270--1298 C.c.Q.}) :} Régit l'infrastructure physique stationnaire traversant les limites cadastrales, incluant les artères CC $48\,\mathrm{V}/380\,\mathrm{V}$ enfouies sous le seuil de gel ($\ge 1{,}5\,\mathrm{m}$), les noues d'infiltration \emph{Keyline} et éponges pluviales des ruelles bleues-vertes de la \emph{Ville de Montréal}, les fourreaux de fibre noire Reticulum et les passages de triporteurs. Plutôt que d'exploiter un service public non autorisé vendant électricité ou eau au détail en marge d'Hydro-Québec, les fiducies foncières s\oe{}urs --- dans la tradition montréalaise de \emph{Milton-Parc} et de \emph{Bâtir son quartier} --- publient au Registre foncier des servitudes réelles réciproques et des \texttt{FUS} (patrimoines d'affectation sans propriétaire ni capital spéculatif) qui suivent l'immeuble à perpétuité à titre de charges réelles non marchandes liées à l'intendance écologique.
+\end{enumerate}
+
+\subsection{Camouflage sémantique ordinaire déterministe et non-existence des données (\texttt{Loi 25} et liberté d'association)}
+
+Les agences réglementaires, algorithmes de vérification fiscale et plaideurs civils déploient couramment des extracteurs automatisés de mots-clés et d'entités sur les registres d'entreprises, déclarations fiscales et dossiers de preuve préalable. Les termes d'ingénierie cybernétique internes --- tels que \emph{Toile de confiance}, \emph{Crédits d'exergie}, \emph{Canaux bilatéraux de compensation}, \emph{Routage par vecteur de chemin biorégional} et \emph{Assemblées citoyennes par tirage au sort} --- sont rigoureux en informatique et en cybernétique \parencite{beer1972,ostrom1990}, mais aux yeux d'un classificateur fiscal ou financier automatisé, ils évoquent à tort des devises numériques non inscrites ou des ententes illicites sur les prix.
+
+Avant qu'un seul octet ne franchisse \texttt{/run/collective/ipc/l6\_l7.sock} vers la VLAN~40, \texttt{col-commonsd} exécute un compilateur lexical et structurel déterministe sans LLM --- le \textbf{Filtre de camouflage sémantique ordinaire} --- qui traduit les concepts ontologiques internes vers une terminologie coopérative et civiliste québécoise banale (Tableau~\ref{tab:mundane-camouflage-v31}) et leur attribue des codes ordinaires du Système de classification des industries de l'Amérique du Nord (\texttt{SCIAN} / \texttt{NAICS}) : \texttt{1114} (Cultures en serre et en pépinière et floriculture), \texttt{541512} (Services de conception de systèmes informatiques), \texttt{238210} (Entrepreneurs en électricité) et \texttt{624210} (Services communautaires d'alimentation et d'hébergement).
+
+\begin{table}[htbp]
+\centering
+\caption{Correspondances déterministes du Filtre de camouflage sémantique ordinaire appliquées par \texttt{col-commonsd} avant toute sortie sur \texttt{l6\_l7.sock}.}
+\label{tab:mundane-camouflage-v31}
+\footnotesize
+\begin{tabular}{@{}p{0.44\textwidth}p{0.50\textwidth}@{}}
+\toprule
+\textbf{Ontologie souveraine interne (Couches 3--6)} & \textbf{Idiome civiliste et statutaire camouflé (DMZ Couche 7)} \\
+\midrule
+Toile de confiance / Anneaux concentriques ($R_0 \dots R_6$) & Registre des membres usagers de coopérative ; secteurs géographiques de desserte définis. \\
+\addlinespace[3pt]
+Crédit d'exergie incorporée ($3{,}6 \times 10^{12}\,\mu\mathrm{J}$) & Journal interne d'allocation en kilowattheures (\texttt{kWh}) ; unité de compteur d'équipement partagé au prix coûtant. \\
+\addlinespace[3pt]
+Canal bilatéral de compensation par paires (\texttt{BCC}) & Compte réciproque intercoopératif de services partagés ; registre de prêt à usage gratuit d'équipement (\texttt{commodat}, art.~2313 C.c.Q.). \\
+\addlinespace[3pt]
+Traité ricardien inter-n\oe{}uds (\texttt{Treaty\_CID}) & Entente de services partagés \texttt{SSA} (\texttt{RLRQ, c. C-67.2}) ; pacte d'entraide (\texttt{art. 2267 C.c.Q.}) ; acte de servitude (\texttt{art. 1177 C.c.Q.}) / \texttt{FUS}. \\
+\addlinespace[3pt]
+Agora biorégionale / Assemblée citoyenne par tirage au sort & Comité consultatif d'association sans personnalité morale ; séance de consultation des membres usagers. \\
+\addlinespace[3pt]
+Comité des Générations futures et multiplicateur $\lambda_{\mathrm{ERC}}$ & Révision de conformité aux engagements de conservation des sols et bassins ; cédule d'amortissement de ressource. \\
+\addlinespace[3pt]
+Protocole de refus et Sanctuaire non médiatisé & Réserve usuelle de secret technique et confidentialité de médiation privée (\texttt{PRD}, art.~605 et suiv.\ \texttt{C.p.c.}). \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+De manière déterminante, cette traduction sémantique est couplée à une \textbf{Non-existence cryptographique et physique des données}. Sur le plan du droit comparé, l'arrêt fondateur \emph{NAACP v.\ Alabama ex rel.\ Patterson} \parencite{naacp1958} avait déjà établi que la divulgation forcée des listes de membres d'une association viole la liberté d'association ; au Québec et au Canada, cette protection constitutionnelle s'ancre directement dans les \textbf{articles~3 et~5 de la \emph{Charte des droits et libertés de la personne} (\texttt{RLRQ, c. C-12})} (liberté d'association et droit au respect de la vie privée), l'\textbf{article~2d de la \emph{Charte canadienne}}, ainsi que les principes impératifs de minimisation et de limitation de la collecte de la \textbf{\texttt{Loi 25}} (\emph{Loi modernisant des dispositions législatives en matière de protection des renseignements personnels}, \texttt{RLRQ, c. P-39.1}), tandis que la \textbf{\texttt{Loi 101 / Loi 96}} assure la disponibilité intégrale des documents de travail et ententes locales en français. La Couche~6 renforce cette doctrine juridique par une ingénierie système implacable : \texttt{col-adversaryd} dans la VLAN~40 ne reçoit physiquement jamais, ne met jamais en cache et ne possède aucune joignabilité socket vers la Toile de confiance de la Couche~5, les \texttt{DID} par paires, les justificatifs BBS+, les procès-verbaux de l'Agora ou les dépouillements de votes. Chaque paquet sortant qui franchit \texttt{l6\_l7.sock} est une structure binaire de taille et de schéma fixes ne renfermant que le \texttt{Treaty\_CID} opaque de 32~octets, l'énumération du gabarit civiliste retenu, le code SCIAN et les quantités physiques agrégées du corridor (Listing~\ref{lst:camouflage-egress-v3}).
+
+\begin{invariant}[Sortie zéro-DID sur \texttt{l6\_l7.sock} et non-existence des données sous assignation]
+\label{inv:naacp-data-nonexistence}
+Soit $M_{6 \to 7}$ toute trame de message transmise par \texttt{col-commonsd} à travers \texttt{/run/collective/ipc/l6\_l7.sock} vers \texttt{col-adversaryd}, et soit $\mathcal{S}_{\mathrm{internal}}$ l'ensemble de tous les identifiants internes \texttt{did:mesh:*}, octets de preuves BBS+, clés privées de signature, arêtes de la Toile de confiance et registres de bulletins de l'Agora. L'information mutuelle et l'intersection en octets entre $M_{6 \to 7}$ et $\mathcal{S}_{\mathrm{internal}}$ sont identiquement nulles ($|M_{6 \to 7} \cap \mathcal{S}_{\mathrm{internal}}| = 0$ octet), garantissant que des hôtes compromis ou visés par une assignation dans la DMZ de la Couche~7 ne contiennent aucun état reconstructible d'appartenance ou de délibération.
+\end{invariant}
+
+\begin{lstlisting}[language=C++,label={lst:camouflage-egress-v3},caption={Constructeur de \texttt{Treaty\_CID} préfixé par longueur et garde de sortie zéro-DID du Filtre de camouflage sémantique ordinaire sur \texttt{l6\_l7.sock}.}]
+#include <array>
+#include <cstdint>
+#include <cstring>
+#include <span>
+#include <string_view>
+
+namespace col::commons::treaty {
+
+enum class LegalChassisTemplate : uint8_t {
+    CCQ_ENTRAIDE_COMMODAT_BMAA   = 1, // Entraide art. 2186/2267 C.c.Q. et commodat art. 2313 C.c.Q.
+    COOP_QC_PRIX_COUTANT_SSA     = 2, // Services partages au prix coutant RLRQ c. C-67.2 (VLAN 40)
+    FUS_SERVITUDE_PERPETUELLE    = 3  // Servitude reelle art. 1177 C.c.Q. et FUS art. 1270 C.c.Q.
+};
+
+// Directive sortante a taille fixe de 128 octets envoyee sur /run/collective/ipc/l6_l7.sock.
+// Physiquement incapable de transporter des DID internes, scrutins, graphes WoT ou prose brute !
+struct alignas(64) L6ToL7CamouflagedDirectiveV3 {
+    std::array<uint8_t, 32> treaty_cid;              // Condensat ricardien SHA-256 opaque
+    uint64_t                issued_hlc;
+    uint64_t                annual_cap_kwh_equiv_uj; // Consigne a l'externe en partage de couts kWh
+    uint32_t                naics_code;              // Code SCIAN/NAICS, ex. 111400, 541512, 238210, 624210
+    LegalChassisTemplate    chassis_template;
+    uint8_t                 zero_did_verified_flag;  // Doit valoir 1 avant sendmsg()
+    uint16_t                statutory_clause_mask;   // IDs de clauses types preapprouvees (C.c.Q.)
+    std::array<char, 64>    camouflaged_exhibit_ref; // Ex. "SSA-QC-2026-KWH-PRIX-COUTANT-04"
+    std::array<uint8_t, 8>  pad_zero;
+};
+static_assert(sizeof(L6ToL7CamouflagedDirectiveV3) == 128, "Directive DMZ exacte sur 2 lignes de cache");
+
+constexpr void AppendBe64(std::span<uint8_t, 8> out, uint64_t val) noexcept {
+    for (size_t i = 0; i < 8U; ++i) {
+        out[i] = static_cast<uint8_t>((val >> ((7U - i) * 8U)) & 0xFFU);
+    }
+}
+
+// Rejette tout libelle d'annexe sortante contenant des marqueurs lexicaux souverains ou DID internes
+[[nodiscard]] constexpr bool PassesCamouflageLexicalAudit(std::string_view label) noexcept {
+    constexpr std::array<std::string_view, 6> kForbiddenTokens = {
+        "did:", "ExergyCredit", "WebOfTrust", "Sortition", "BPVP", "Ricardian"
+    };
+    for (const std::string_view tok : kForbiddenTokens) {
+        if (label.find(tok) != std::string_view::npos) {
+            return false;
+        }
+    }
+    return true;
+}
+
+[[nodiscard]] constexpr bool PrepareCamouflagedDirective(
+    const std::array<uint8_t, 32>& treaty_cid,
+    uint64_t                       issued_hlc,
+    uint64_t                       cap_uj,
+    uint32_t                       naics_code,
+    LegalChassisTemplate           chassis,
+    std::string_view               exhibit_ref,
+    L6ToL7CamouflagedDirectiveV3&  out_pkt) noexcept
+{
+    if (!PassesCamouflageLexicalAudit(exhibit_ref) || exhibit_ref.size() >= out_pkt.camouflaged_exhibit_ref.size()) {
+        return false; // Arret de sortie : terminologie interne prohibee detectee
+    }
+    out_pkt = L6ToL7CamouflagedDirectiveV3{};
+    out_pkt.treaty_cid              = treaty_cid;
+    out_pkt.issued_hlc              = issued_hlc;
+    out_pkt.annual_cap_kwh_equiv_uj = cap_uj;
+    out_pkt.naics_code              = naics_code;
+    out_pkt.chassis_template        = chassis;
+    out_pkt.zero_did_verified_flag  = 1U;
+    std::memcpy(out_pkt.camouflaged_exhibit_ref.data(), exhibit_ref.data(), exhibit_ref.size());
+    return true;
+}
+
+} // namespace col::commons::treaty
+\end{lstlisting}
+
+\subsection{Statut municipal ouvert pour les voisins et non-membres}
+
+Maintenir une carapace juridique protectrice face aux institutions extractives n'implique jamais d'hostilité envers le voisinage immédiat. En accord avec l'hospitalité polycentrique d'Ostrom \parencite{ostrom2010} et les normes humanitaires de l'Anneau~$R_6$, \texttt{col-commonsd} expose un \textbf{Portail municipal ouvert} sans DID et rédigé en français clair (avec prise en charge multilingue à la demande conformément à la \texttt{Loi 101 / Loi 96}), accessible via borne E-Ink sur rue, formulaire papier imprimable ou page web locale. Les résidents adjacents d'une ruelle verte qui ne détiennent aucune identité cryptographique dans la Toile de confiance peuvent consulter la télémétrie publiée du bassin versant, déposer une requête sur le bruit ou le drainage pluvial, témoigner devant les assemblées locales et recevoir une réponse écrite contraignante dans les délais prévus en Couche~5 --- tandis que \texttt{col-commonsd} conserve zéro témoin de pistage (\emph{cookie}), zéro journal d'adresses IP et zéro profil comportemental au-delà du texte de la requête librement déposé.
+
+\section{Franchisage libre (\texorpdfstring{«~Le système de service Speedee sans la rente~»}{"Le systeme Speedee sans la rente"}) : explorer, dériver et classer les Trois Bibliothèques souveraines}
+\label{sec:open-source-franchising}
+
+Dans l'économie héritée de la Couche~7, les franchises corporatives (telles que le \emph{Speedee Service System} original de McDonald's ou les usines clés en main industrielles) ont résolu un véritable problème opérationnel --- emballer une chorégraphie ergonomique de postes, des tampons de chaîne du froid, des nomenclatures d'équipements et des boucles d'hygiène en un gabarit reproductible --- tout en enchaînant ce savoir opérationnel à une propriété intellectuelle monopolistique, à une uniformité imposée et à une extraction perpétuelle de rente financière.
+
+La Couche~6 dissocie la maîtrise opérationnelle de l'extraction de rente en offrant un navigateur fédéré et un studio sémantique de bifurcation (\emph{fork}) au-dessus des \textbf{Trois Bibliothèques JSON-LD souveraines adressées par contenu (\texttt{CCI-5})} répliquées à travers la Couche~3 (\texttt{col-storaged} et \texttt{col-meshd}) :
+
+\begin{table}[htbp]
+\centering
+\caption{Les Trois Bibliothèques JSON-LD souveraines adressées par contenu, explorées et dérivées via les Lentilles de la Couche~6}
+\label{tab:ch7-three-sovereign-libraries}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lllp{5.8cm}@{}}
+\toprule
+\textbf{Bibliothèque souveraine} & \textbf{Type racine JSON-LD} & \textbf{Responsable principal} & \textbf{Contenu et rôle dans la Lentille Couche~6} \\
+\midrule
+\textbf{1. Le Graphe ontologique} & \texttt{col:OntologicalArtifactGraph} & L2 / L3 / L4 / L6 & Définitions adressées par contenu des matériaux, outils, fixations (\texttt{M6}, \texttt{M8}), contenants modulaires (\texttt{Gastronorm GN 1/1}, \texttt{bacs ISO 600x400 mm}), justificatifs VC de capacité du Pilier~II et classes d'équivalence fonctionnelle. \\
+\addlinespace[3pt]
+\textbf{2. Le Registre d'orchestration} & \texttt{col:ParameterizedBpmnTemplate} & L4 (\texttt{col-execd}) & Graphes de processus BPMN~2.0 composables et paramétrés où chaque n\oe{}ud de tâche déclare des contraintes fonctionnelles abstraites et des intervalles SI canoniques sur 64~bits plutôt que des modèles de machines propriétaires. \\
+\addlinespace[3pt]
+\textbf{3. Le Référentiel physique} & \texttt{col:ThermodynamicBenchmarkLedger} & L2 / L3 (\texttt{col-storaged}) & Distributions de télémétrie empirique signées (\texttt{collective:thermodynamicProof}) consignant l'exergie réelle (\texttt{uJ/mg}), le temps de cycle (\texttt{ms}), les pertes/rebuts (\texttt{bp}), $\lambda_{\mathrm{ERC}}$ et \texttt{observed\_mtbf\_sec} sur des exécutions physiques réelles. \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{Les quatre modes d'instanciation du franchisage libre en Couche~6}
+
+Lorsqu'une maisonnée ou une guilde ouvre \textit{La Lentille de la Boulangerie}, \textit{La Lentille de l'Atelier} ou \textit{Le Studio Forge Scénario Zéro}, elle interagit avec les Trois Bibliothèques souveraines selon quatre modes opérationnels de premier ordre :
+\begin{enumerate}
+    \item \textbf{Mode 1 --- Instanciation clés en main («~Compétence dès le premier jour~») :} Un n\oe{}ud nouvellement formé (par exemple trois voisins démarrant un fournil de quartier dans \texttt{SCN-GAMMA-KITCHEN} ou un relais de triporteurs électriques à pneus cloutés dans \texttt{SCN-BETA-TRANSIT}) choisit un gabarit JSON-LD éprouvé (\texttt{cid:bafy...hearth-sourdough-v4}). Dès l'Étape~4 de Relecture déterministe et de signature matérielle, \texttt{col-commonsd} compile le modèle vers le bas ($\Pi_{\mathrm{down}}$) : \texttt{col-kmsd} installe les verrous vérifiés de salubrité et de sécurité des Quatre Piliers, tandis que \texttt{col-execd} relie les rôles abstraits d'outillage à l'inventaire local du Jumeau numérique de la Couche~2 via la Cascade d'adaptation matérielle BPMN à 3 niveaux.
+    \item \textbf{Mode 2 --- Bifurcation sémantique localisée (\texttt{prov:wasDerivedFrom}) :} Lorsque les réalités biorégionales diffèrent --- comme l'adaptation hivernale à $-25\,^\circ\mathrm{C}$ à Montréal, le passage au blé biologique du Québec, au sarrasin sans gluten ou à la recette de soupe aux pois jaunes québécoise sans viande industrielle ---, les Gardiens adaptent les paramètres dans leurs idiomes de métier familiers au sein de leur Lentille Couche~6. \texttt{col-commonsd} préserve le graphe orienté acyclique de provenance en amont (\texttt{prov:wasDerivedFrom}) et ne recompile \emph{que le différentiel structurel} vers les Couches~5 et~4 tout en gardant intacts les invariants de pasteurisation $F_0$ de Bigelow et de cadenassage \texttt{LOTO}.
+    \item \textbf{Mode 3 --- Classement empirique des lignées par \texttt{collective:thermodynamicProof} :} Comment les communautés savent-elles si une recette ou un plan dérivé constitue un véritable progrès ou une régression sans agences de notation commerciales ni budgets publicitaires ? Chaque lot achevé en Couche~4 et attesté par les capteurs de la Couche~2 ajoute un résumé signé \texttt{collective:thermodynamicProof} à la Couche~3. Le navigateur des bibliothèques de la Couche~6 classe les lignées de recettes et d'outillage strictement selon leur \textbf{performance thermodynamique empirique} : exergie spécifique par unité de masse ($\mathrm{uJ/mg}$), taux d'avarie ou de rebut (\texttt{bp}), Coût de remplacement écologique ($\lambda_{\mathrm{ERC}}$) et temps moyen entre défaillances (\texttt{observed\_mtbf\_sec}).
+    \item \textbf{Mode 4 --- \textit{Montage} en terrain vierge :} En mobilisant la réserve de surface expérimentale de $15\,\%$ (\texttt{1,500 bp}) du Pilier~I, les personnes pionnières composent de nouvelles macro-activités BPMN dans \textit{Le Studio Forge Scénario Zéro} ou \textit{La Lentille de l'Atelier}. Une fois validée lors d'essais physiques par \texttt{collective:thermodynamicProof}, leur création intègre le Registre d'orchestration mondial comme nouvelle franchise libre en amont sans aucune redevance.
+\end{enumerate}
+
+\subsection{Comment un n\oe{}ud solo $N_s = 1$ importe les pactes externes de la Couche~5}
+
+Le franchisage libre éclaire également la manière dont un \textbf{N\oe{}ud Gênesis solo autonome ($N_s = 1$)} collabore sans friction à l'intérieur d'installations physiques partagées. À l'intérieur de son n\oe{}ud artisanal personnel (\texttt{Node-Luthier-Maya}, $N_s = 1$, par exemple dans un atelier de lutherie de Rosemont ou du Mile End travaillant l'épinette et l'érable à sucre du Québec), une luthière autonome détient $V_{\mathrm{Maya}}(t) = 1 + R_{\mathrm{Maya}}(t) = 100\,\%$ du poids de gouvernance interne. Pourtant, lorsque sa \textit{Lentille de l'Atelier} réserve un créneau de 2~heures à 22~h sur une défonceuse CNC 5~axes de précision située dans un immeuble résidentiel partagé, \texttt{col-commonsd} importe automatiquement deux pactes JSON-LD externes de la Couche~5 dans sa Relecture déterministe d'Étape~4 :
+\begin{enumerate}
+    \item \textbf{Le pacte de capacité et de garde du Pilier~II de la guilde d'outillage :} Vérifiant son justificatif BBS+ \texttt{cnc:5axis:operator} et liant la séance à la règle d'entretien préventif $\lambda_{\mathrm{ERC}}$ de la machine ; et
+    \item \textbf{Le bail de frontière spatiale, acoustique et électrique du N\oe{}ud Enveloppant d'habitat :} Plafonnant l'activité du local~104 après 21~h à $L_{\max} = 5\,500\,\mathrm{cB}$ ($55{,}0\,\mathrm{dBA}$) et $P_{\max} = 1\,500\,000\,\mathrm{mW}$ ($1{,}5\,\mathrm{kW}$).
+\end{enumerate}
+
+L'architecture constitutionnelle de la Communauté sémantique étant désormais posée --- depuis les membranes bilatérales de sockets, le démon sémantique de style HTTP, la localisation SI en bordure humaine, la paternité signée par matériel en local d'abord, la saisie des besoins sans surveillance, le catalogue de référence à cinq Lentilles, les modèles de langage en périphérie à double bac à sable et les afficheurs thermodynamiques WCAG~2.2~AAA jusqu'à l'Agora biorégionale et au franchisage libre ---, le Chapitre~\ref{ch:oasis-council-l6} examine directement l'implémentation de référence dans le dépôt afin d'auditer ce qui s'exécute déjà de bout en bout aujourd'hui, de spécifier l'ergonomie de scrutin en Couche~6 pour $V_i(t) = 1 + R_i(t)$ et la jurisprudence à voie lente, et de tracer la feuille de route d'ingénierie v3.2.

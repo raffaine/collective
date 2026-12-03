@@ -1,0 +1,146 @@
+\chapter{Evolução de Hardware do Estágio II: Kits de Retrofit Híbrido Right-to-Repair}
+\label{ch:stage2-right-to-repair-retrofits}
+
+\epigraph{Resgatar do aterro uma máquina de ferro fundido de quatrocentos quilogramas substituindo cinquenta gramas de silício corporativo malicioso por uma placa de circuito de código aberto não é apenas uma gambiarra genial; é um ato de emancipação termodinâmica e política.}{--- Carta de Engenharia da Guilda de Hardware do Cenário~Pi, Biorregião do Alto Tietê}
+
+\section{O Paradoxo da Exergia Embutida no Maquinário Legado (\texttt{D7}, \texttt{D8})}
+\label{sec:l2-stage2-embodied-exergy}
+
+Por que os assentamentos soberanos em estágios iniciais simplesmente não descartam seus aparelhos sucateados da Camada~7 em Estágio~I assim que a primeira placa controladora resinada queima? A resposta reside na Segunda Lei da Termodinâmica e na contabilidade de \textbf{Custo de Reposição Ecológica ($\lambda_{\mathrm{ERC}}$)} da Camada~3 \parencite{georgescu1971,odum1971}.
+
+Considere um forno de lastro comercial de três câmaras ($420\,\mathrm{kg}$ de pedra refratária, aço aluminizado e isolamento de lã de rocha), uma lavadora industrial horizontal ($180\,\mathrm{kg}$ de tambor em aço inoxidável \texttt{304} e contrapesos de ferro fundido) ou um torno mecânico convertido para CNC de $1.200\,\mathrm{kg}$. Mais de $98\%$ da exergia embutida dessas máquinas reside em suas estruturas metalúrgicas pesadas, enrolamentos de cobre dos motores e barramentos retificados de precisão:
+\begin{equation}
+    E_{\mathrm{embodied,chassis}} \approx 18.000.000.000.000\text{--}65.000.000.000.000\,\mu\mathrm{J} \quad (18\text{--}65\,\mathrm{GJ}).
+    \label{eq:l2-chassis-embodied-exergy}
+\end{equation}
+Mecanicamente, um barramento de torno de ferro fundido ou um forno refratário de lastro pode servir a um bairro por cem anos. Ainda assim, na economia da Camada~7, o fabricante torna toda a máquina de $420\,\mathrm{kg}$ inoperante após sete anos ao trancar sua regulação de temperatura e relés de segurança dentro de uma placa de circuito impresso proprietária de $60\,\mathrm{g}$ encapsulada em resina preta de poliuretano, pareada com sensores de reposição serializados e suporte de firmware descontinuado.
+
+Se um assentamento descarta essa carcaça de $420\,\mathrm{kg}$ porque seu cérebro proprietário morreu, a Camada~3 registra uma baixa contábil massiva de exergia embutida (pico de $\Delta \lambda_{\mathrm{ERC}}$). Em vez disso, como codificado nos Diálogos~7 e~8 (\texttt{CCI-6}), as comunidades executam um \textbf{Retrofit Híbrido \textit{Right-to-Repair} em Estágio~II}:
+\begin{enumerate}
+    \item \textbf{Preservar o Ferro Pesado e o Cobre:} Manter intactos a carcaça mecânica de alta exergia, as câmaras refratárias, os enrolamentos de motores de indução/BLDC e as cubas inoxidáveis.
+    \item \textbf{Extirpar o Silício Hostil:} Desparafusar e encaminhar para reciclagem a placa controladora proprietária com DRM, o módulo Wi-Fi preso à nuvem e o chicote de termistores fora de padrão.
+    \item \textbf{Instalar um Cérebro de Retrofit Camada~2 em Especificação Aberta (\texttt{QUALITY\_RETROFIT\_HYBRID = 0x08}):} Acoplar uma placa controladora padronizada de hardware aberto da Camada~2 (\texttt{ESP32-S3}, \texttt{STM32H743} ou \texttt{RISC-V} aberto \texttt{RV32IMAC}) rodando Zephyr RTOS, conectada diretamente a RTDs PT100 Classe~A internos de 4 fios, termopares Tipo~K, \textit{shunts} internos de corrente Hall/CT e contatores de estado sólido de cruzamento por zero, montada por meio de chapas adaptadoras métricas (\texttt{M6}/\texttt{M8}) imprimíveis em 3D ou usinadas em CNC.
+\end{enumerate}
+
+\section{Anatomia de um Kit de Retrofit Híbrido Camada 2 em Especificação Aberta}
+\label{sec:l2-stage2-kit-anatomy}
+
+Publicado como pacotes JSON-LD e KiCad/STEP endereçados por conteúdo dentro do \textbf{Grafo Ontológico} e do \textbf{Registro de Orquestração} por guildas federadas de hardware (\texttt{Scenario Pi} e \texttt{Scenario Alpha}), todo Kit de Retrofit Híbrido \textit{Right-to-Repair} Estágio~II padroniza-se em torno de quatro subconjuntos modulares (Tabela~\ref{tab:l2-retrofit-kit-archetypes}).
+
+\begin{table}[htbp]
+\centering
+\caption{Arquétipos Canônicos de Kits de Retrofit Híbrido \textit{Right-to-Repair} Estágio~II através das Ondas~A--F.}
+\label{tab:l2-retrofit-kit-archetypes}
+\footnotesize
+\begin{tabular}{@{}p{2.6cm}p{2.7cm}p{4.3cm}p{4.1cm}@{}}
+\toprule
+\textbf{Slug CID do Kit} & \textbf{Alvo Sucateado Estágio~I} & \textbf{Hardware Aberto de Reposição Camada~2} & \textbf{Ganho Metrológico \& de $\lambda_{\mathrm{ERC}}$} \\
+\midrule
+\textbf{\texttt{kit:thermal-pid-v2}} (\texttt{Scenario Gamma}) & Fornos comerciais de lastro, câmaras frias, geladeiras da OLX, autoclaves (\texttt{Chi}) & \texttt{ESP32-S3} + \texttt{MAX31865} isolado PT100 4 fios / \texttt{MAX31855} Tipo~K + SSR \texttt{40A} cruzamento por zero + \textit{shunt} \texttt{INA226} & Elimina atraso de carcaça de $240\,\mathrm{s}$; incerteza cai $1.500 \to 350\,\mathrm{bp}$; habilita gating direto Arrhenius e Bigelow $F_0$. \\
+\addlinespace[3pt]
+\textbf{\texttt{kit:motion-cnc-v2}} (\texttt{Scenario Alpha/Nu}) & Fresadoras CNC de mesa com DRM, impressoras 3D, máquinas de costura/bordado industriais & \texttt{STM32H743} / \texttt{RISC-V} rodando Zephyr GRBL-HAL + drivers back-EMF \texttt{TMC2209} + encoders magnéticos \texttt{AS5600} & Expõe torque de estol em malha fechada, corrente de fuso e contadores cumulativos de ciclos à lente \textit{A Oficina}. \\
+\addlinespace[3pt]
+\textbf{\texttt{kit:bms-canfd-v2}} (\texttt{Scenario Beta/Alpha}) & Packs de bateria proprietários travados via CAN de bicicletas elétricas de carga & BMS aberto 16S $\mathrm{LiFePO_4}$ (\texttt{BQ76952} + \texttt{ESP32-C6} RISC-V) + CAN-FD isolado \texttt{TCAN1042} + \texttt{ATECC608A} & Destrava arrendamentos de troca de bateria no depósito ($\mathrm{SoC} \ge 9.000\,\mathrm{bp}$) e rastreio de $R_{\mathrm{int}}$ por célula. \\
+\addlinespace[3pt]
+\textbf{\texttt{kit:hydro-wash-v2}} (\texttt{Scenario Omicron/Eta}) & Lavadoras comerciais de placa resinada, bombas de irrigação, estufas solares de madeira & \texttt{RP2350} + matriz isolada triac/contator + medidor ultrassônico em linha + adaptadores de flange métricos M6/M8 & Reduz $\lambda_{\mathrm{ERC}}$ por ciclo em $78\%$; integra recuperação de calor de água cinza e corte por cavitação a seco. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Eliminando o Imposto da Gambiarra e Reduzindo a Incerteza Diagnóstica}
+
+No instante em que um aparelho Estágio~I recebe um Kit de Retrofit Híbrido Estágio~II e passa em sua varredura de verificação \textit{hardware-in-the-loop}, seu perfil de registradores na Camada~2 passa por quatro melhorias físicas mensuráveis:
+\begin{enumerate}
+    \item \textbf{Promoção de Proveniência (\texttt{0x04} $\to$ \texttt{0x08}):} O \texttt{col-telemetryd} atualiza o byte de qualidade do dispositivo de \texttt{QUALITY\_SCAVENGED\_L7\_SHIM = 0x04} para \texttt{QUALITY\_RETROFIT\_HYBRID = 0x08} (\texttt{HardwareFleetTier::kRightToRepairHybrid}).
+    \item \textbf{Eliminação da Potência Parasitária de Shim ($\mathtt{parasitic\_shim\_overhead\_mw} \to 0$):} Como o transformador sempre ligado do display proprietário, o rádio Wi-Fi do fabricante e o proxy externo simulador de nuvem são removidos fisicamente, o consumo ocioso em espera despenca de $45.000\,\mathrm{mW}$ para $< 1.200\,\mathrm{mW}$ (ou $10\,\mu\mathrm{A}$ em sono profundo no Zephyr).
+    \item \textbf{Transdução Interna Direta ($\pm 1.500\,\mathrm{bp} \to \pm 350\,\mathrm{bp}$):} Como o RTD PT100 de 4 fios ou termopar passa a residir no centro geométrico da câmara do forno ou do plenum da câmara fria, e não mais colado na chapa externa de aço, o atraso de difusão térmica de $4\,\text{minutos}$ ($\tau_{\mathrm{lag}}$ na Equação~\eqref{eq:l2-shim-thermal-lag}) desaparece. A incerteza diagnóstica encolhe de $\pm 1.500\,\mathrm{bp}$ ($\pm 15,0\%$) para $\pm 350\,\mathrm{bp}$ ($\pm 3,5\%$).
+    \item \textbf{Redução de 7 Vezes em Bloqueios Bruscos Não Programados no Meio do Lote:} Como o controlador aberto monitora diretamente a resistência da resistência de aquecimento $R_{\mathrm{coil}}(t) = V_{\mathrm{bus}}(t)/I_{\mathrm{shunt}}(t)$ e a corrente de fase do motor, os resíduos de inovação de Kalman detectam relés em degradação antes da falha no meio da fornada, derrubando $\mathtt{unscheduled\_fault\_prob\_bp}$ de $350\,\mathrm{bp}$ ($3,50\%$) para $45\,\mathrm{bp}$ ($0,45\%$).
+\end{enumerate}
+
+\section{Retrofits Right-to-Repair Como Prova de Guardião de Primeira Classe na Camada 3 (\texttt{D7}, \texttt{D8})}
+\label{sec:l2-stage2-proof-of-stewardship}
+
+No Diálogo~8, o Conselho do Horizonte estabeleceu um incentivo sociotécnico decisivo para comunidades Gênese e de Fase~1B/Fase~2: \textbf{fazer engenharia reversa em eletrodomésticos proprietários da Camada~7, publicar kits abertos de retrofit na Camada~6 (layouts PCB em KiCad, firmware Zephyr e adaptadores métricos imprimíveis em 3D) e executar retrofits de hardware Estágio~I $\to$ Estágio~II é reconhecido como atividade de Prova de Guardião de primeira classe na Camada~3 ($\Delta V$ e $\Delta R_{i,\mathrm{bp}}$ na Camada~5)}.
+
+\subsection{A Conjunção Criptográfica Tripartida de Verificação}
+
+Conforme estabelecido na Parte~III (\S3.3) da Diretriz do Conselho (\texttt{CCI-2}), a reputação operacional $R_{i,\mathrm{bp}}(t)$ na equação unificada de peso de voto $V_{i,\mathrm{bp}}(t) = 10.000 + R_{i,\mathrm{bp}}(t)$ nunca pode ser autocunhada por \textit{commits} sintéticos ou ocupação burocrática. Para que o \texttt{col-storaged} e o \texttt{col-kmsd} cunhem um bônus de guardião por retrofit $\Delta R_{i,\mathrm{bp}} > 0$, a Camada~2 precisa fornecer a perna de verificação em hardware da conjunção tripartida:
+\begin{equation}
+    \Delta R_{i,\mathrm{bp}} > 0 \iff \text{Intenção de Retrofit Ratificada L6} \;\land\; \text{BPMN de Retrofit Concluído L4} \;\land\; \text{Verificação Burn-In em Hardware L2/L3}.
+    \label{eq:l2-retrofit-stewardship-conjunction}
+\end{equation}
+
+Especificamente, durante o passo final do fluxo de retrofit na Camada~4 (\texttt{wf.alpha.right\_to\_repair\_retrofit}), o \texttt{col-telemetryd} executa um \textbf{Handshake Automatizado de Burn-In \textit{Hardware-in-the-Loop} (HIL)} de 300 segundos:
+\begin{enumerate}
+    \item O novo controlador aberto de Nível~2 assina um desafio criptográfico de identidade usando seu elemento seguro embarcado \texttt{ATECC608A} ($sk_{\mathrm{hw}}$).
+    \item O \texttt{col-actuated} varre o atuador retrofitado por três \textit{setpoints} de calibração enquanto o \texttt{col-sensord} verifica se a resposta do transdutor interno acompanha o modelo físico da planta dentro do limite de incerteza do Estágio~II ($\le 350\,\mathrm{bp}$) e se o dreno parasitário em espera caiu abaixo do limiar do Estágio~II.
+    \item Ao ser aprovado no \textit{burn-in}, o \texttt{col-telemetryd} emite um quadro assinado \texttt{RetrofitBurnInAttestationV50} por \path{/run/collective/ipc/l2_l3.sock} ao \texttt{col-storaged}, que registra o \texttt{ProofOfStewardshipRetrofitRecordV50} (Listagem~\ref{lst:l2-stage2-retrofit-record}).
+\end{enumerate}
+
+\begin{theorem}[Proporcionalidade Termodinâmica da Cunhagem de Guardião por Retrofit]
+\label{thm:l2-retrofit-stewardship}
+Seja $E_{\mathrm{rescued\_uj}}$ a exergia embutida da carcaça pesada da máquina resgatada da obsolescência prematura, seja $\Delta \lambda_{\mathrm{ERC\_uj}} = \lambda_{\mathrm{ERC,StageI\_uj}} - \lambda_{\mathrm{ERC,StageII\_uj}} > 0$ a redução verificada por ciclo no Custo de Reposição Ecológica ao longo dos ciclos de vida útil pós-retrofit esperados $N_{\mathrm{life}}$, e seja $\Delta \Phi_{\mathrm{tribute\_cents}}$ o tributo anual eliminado de peças de reposição da Camada~7. O bônus de Prova de Guardião restrito ao domínio $\Delta R_{i,\mathrm{bp}}$ cunhado para os guardiões executores (e para os autores originais do kit via citação de linhagem endereçada por conteúdo) é limitado e estritamente proporcional à economia termodinâmica verificada:
+\begin{equation}
+    \Delta R_{i,\mathrm{bp}} = \min\!\left( R_{\mathrm{cap\_bp}},\; \left\lfloor \frac{\kappa_{\mathrm{steward}} \cdot \bigl(E_{\mathrm{rescued\_uj}} + N_{\mathrm{life}} \cdot \Delta \lambda_{\mathrm{ERC\_uj}}\bigr)}{E_{\mathrm{ref\_uj}}} \right\rfloor \right),
+    \label{eq:l2-retrofit-delta-r}
+\end{equation}
+onde $E_{\mathrm{ref\_uj}} = 3.600.000.000.000\,\mu\mathrm{J}$ ($3,6\,\mathrm{MJ}$ de quantum de exergia de referência). Se uma época subsequente de telemetria da Camada~2 detectar regressão de segurança ou pico de ERC ($\Delta \lambda_{\mathrm{ERC\_uj}} \le 0$), zero bônus de guardião é cunhado.
+\end{theorem}
+
+\subsection{Resolvendo o Paradoxo da Partida a Frio do Aprendiz via Retrofits de Dupla Chave Estágio II (\texttt{D6})}
+
+Os retrofits \textit{Right-to-Repair} Estágio~II também fornecem a escada física canônica de integração para o \textbf{Pilar~II (\texttt{collective:WorkCapabilityMatrix})} da governança de Camada~5 (\texttt{Scenario Kappa: Apprenticeship}). Como uma pessoa recém-chegada a um nó com zero reputação operacional ($R_2(0) = 0$, detendo apenas sua base cívica não decrescente $B = 1 \equiv 10.000\,\mathrm{bp}$) conquista guarda técnica inicial se ferramentas industriais de tensão de rede exigem certificação de segurança (`NR-10` / `NR-12`)?
+
+Conforme cabeado na Camada~2, toda bancada de retrofit Estágio~II incorpora um \textbf{Intertravamento de Hardware de Dupla Chave Mentor-Aprendiz} (\texttt{require\_dual\_key\_kappa = 1} em \texttt{ActuationEnvelopeV1}):
+\begin{itemize}
+    \item O aprendiz ($R_2(0) = 0$) remove a placa resinada morta de uma geladeira garimpada ou fresadora CNC, imprime o suporte de montagem métrico \texttt{M6}, crimpa o chicote do PT100 de 4 fios e grava a imagem Zephyr RTOS sob uma tarefa BPMN de Aprendiz Coassinada de Nível~1.
+    \item Antes que a energia viva de $220\,\mathrm{V}_{\mathrm{CA}}$ (bifásico \texttt{ABNT NBR 5410}) ou do barramento de $48\,\mathrm{V}_{\mathrm{CC}}$ possa energizar a carcaça retrofitada para o teste de \textit{burn-in} HIL de 300 segundos, o intertravamento físico da Camada~2 exige duas assinaturas concorrentes em hardware: o token local NFC/Ed25519 do aprendiz \textbf{e} o giro físico da chave seletora LOTO na bancada por uma mentora certificada ($R_1 > 0$).
+    \item Quando o \textit{burn-in} é bem-sucedido e a Camada~2 assina \texttt{RetrofitBurnInAttestationV50}, o aprendiz recebe crédito pleno de co-guarda $\Delta R_{2,\mathrm{bp}} > 0$ a partir do zero---construindo voz técnica real na guilda enquanto resgata infraestrutura física para os comuns.
+\end{itemize}
+
+\begin{lstlisting}[language=C++,caption={Atestado de Burn-In Hardware-in-the-Loop (HIL) da Camada~2 e Registro de Retrofit de Prova de Guardião da Camada~3 (\texttt{col-telemetryd} $\to$ \texttt{col-storaged}).},label={lst:l2-stage2-retrofit-record}]
+#pragma once
+#include <cstdint>
+#include <array>
+
+namespace collective::layer2 {
+
+struct RetrofitBurnInAttestationV50 {
+    std::array<uint8_t, 32> kit_blueprint_cid;     // CID do kit KiCad/Zephyr endereçado por conteúdo
+    std::array<uint8_t, 32> tool_did_hash;         // Identidade física do aparelho atualizado
+    uint64_t burn_in_duration_ms{300'000};         // Verificação HIL em malha fechada de 300 s
+    int64_t  pre_shim_overhead_mw{45'000};         // Dreno parasitário do shim Estágio I (45,0 W)
+    int64_t  post_idle_power_mw{850};              // Consumo ocioso Zephyr Estágio II (0,85 W)
+    uint16_t pre_uncertainty_bp{1'500};            // Estágio I +/- 15,00%
+    uint16_t post_uncertainty_bp{350};             // Estágio II +/- 3,50%
+    uint8_t  mentor_dual_key_verified{1};          // Verificação dupla chave mentor+aprendiz Pilar II
+    uint8_t  promoted_quality_flag{0x08};          // QUALITY_RETROFIT_HYBRID = 0x08
+    std::array<uint8_t, 64> atecc608a_ed25519_sig; // Assinado pelo elemento seguro da placa aberta
+};
+
+// Sincronizado com Parte IV (Seção 4.4) de COUNCIL_GUIDANCE_SOVEREIGN_STACK_AND_BOOKS.md
+struct ProofOfStewardshipRetrofitRecordV50 {
+    std::array<uint8_t, 32> retrofit_tx_cid;
+    std::array<uint8_t, 32> tool_did_hash;
+    std::array<uint8_t, 32> steward_did_hash;
+    int64_t rescued_chassis_embodied_exergy_uj{0}; // Exergia embutida salva da sucata (uJ)
+    int64_t pre_retrofit_erc_per_cycle_uj{0};
+    int64_t post_retrofit_erc_per_cycle_uj{0};
+    int64_t eliminated_l7_tribute_cents_per_yr{0};
+    int64_t minted_stewardship_bonus_bp{0};        // Delta R_i cunhado em NodeMemberVoiceStateV50
+};
+
+[[nodiscard]] constexpr bool VerifyStage2RetrofitPromotion(
+    const RetrofitBurnInAttestationV50& att,
+    int64_t pre_erc_uj,
+    int64_t post_erc_uj) noexcept {
+    if (att.burn_in_duration_ms < 300'000ULL) return false;
+    if (att.promoted_quality_flag != 0x08) return false;
+    if (att.post_uncertainty_bp > 400 || att.post_idle_power_mw >= att.pre_shim_overhead_mw) {
+        return false;
+    }
+    return (post_erc_uj < pre_erc_uj);
+}
+
+} // namespace collective::layer2
+\end{lstlisting}

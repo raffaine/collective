@@ -1,0 +1,225 @@
+\chapter{Planchers thermodynamiques, soin non commensurable et préemption écologique}
+\label{ch:l5-constitutional-floors}
+
+\epigraph{Une société qui tarife le verre d'eau tendu à un enfant fiévreux ou la main tenue au chevet d'un aîné mourant n'a pas atteint l'efficience ; elle a simplement oublié pourquoi une économie existe.}{--- Adapté d'\textcite{illich1973} et de \textcite{raworth2017}}
+
+Tout système sociotechnique encode une anthropologie implicite dans ce qu'il choisit de mesurer, de tarifer et de retenir. Les bureaucraties étatiques autoritaires ont rationné la survie au moyen de cartes de loyauté politique ; les plateformes néolibérales rationnent la survie par la précarité salariale et la tarification dynamique algorithmique ; et les expériences « Web3 » de première génération ont proposé de placer les soins aux tout-petits en garderie, la vaisselle domestique et les premiers soins de quartier sur des enchères hollandaises à jetons. Ces trois paradigmes violent le principe premier des communs conviviaux \parencite{kropotkin1902,illich1973,raworth2017} : \textit{ni les écosystèmes vivants ni la dignité humaine ne sont des marchandises commensurables}.
+
+La Couche~5 (\texttt{col-kmsd}) applique cette frontière constitutionnelle en code déterministe à virgule fixe. Avant qu'un flux de Couche~4 puisse allouer un seul microjoule d'électricité solaire, un millilitre d'eau de source, un gramme de grain récolté ou une minute de capacité d'exportation commerciale, \texttt{col-kmsd} interpose trois lois structurelles inébranlables : (1)~\textbf{l'incommensurabilité constitutionnelle du soin}, proscrivant toute forme de mise en jetons des soins domestiques ou cliniques ; (2)~\textbf{la hiérarchie canonique d'allocation lexicographique à cinq paliers} plaçant la régénération planétaire ($F_{\mathrm{eco}}$) et la survie humaine inconditionnelle ($B_{\mathrm{baseline}}$) strictement au-dessus des échanges fédérés, des guildes discrétionnaires et des exportations fiduciaires externes en Couche~7 ($\Phi_t$) ; et (3)~\textbf{les boucliers de congé de soin tout au long de la vie, la parité des handicaps et le statut de sagesse émérite}.
+
+\section{Incommensurabilité constitutionnelle et interdiction de la financiarisation du soin}
+\label{sec:ch6-non-commensurability}
+
+Pourquoi la Pile Souveraine interdit-elle strictement de battre des « jetons de soin », des « jetons de valeur » ou des crédits de grand livre pair-à-pair pour bercer un nourrisson (Scénario~Delta), veiller un aîné en déclin cognitif (Scénario~Phi), accompagner un apprenti au tour à bois (Scénario~Kappa) ou stabiliser une personne traumatisée (Scénario~Chi) ?
+
+L'économie comportementale et la sociologie des communs convergent vers une loi empirique implacable : introduire des récompenses monétaires ou en jetons à la pièce dans les sphères de solidarité intime évince activement la mutualité intrinsèque, transformant la parenté inconditionnelle en comptabilité transactionnelle tout en pénalisant structurellement quiconque prend soin d'enfants à besoins élevés, de compagnons handicapés ou d'aînés en fin de vie dont l'accompagnement ne saurait être « optimisé » au rendement \parencite{mansbridge1980,kimmerer2013,han2015}.
+
+\begin{invariant}[Zéro mise en jetons du soin et loi anti-travail forcé]
+\label{inv:ch6-zero-care-tokens}
+À travers l'ensemble des vingt-cinq Scénarios souverains, \texttt{col-kmsd} rejette dès la validation de schéma tout flux ou paquet de politiques tentant de tarifer, mettre aux enchères ou émettre des crédits transférables pour les soins intimes, le soutien périnatal, l'accompagnement des aînés, le triage clinique aigu ou l'approvisionnement de survie de base ($\mathtt{domestic\_care\_token\_minting} \equiv 0$, $\mathtt{workfare\_coercion\_permitted} \equiv \mathsf{false}$). Au lieu de monnayer le soin, la Couche~5 garantit aux personnes proches aidantes une sécurité matérielle inconditionnelle ($B_{\mathrm{baseline}}$), gèle la décroissance réputationnelle et l'érosion des compétences durant les saisons de soin, et borne la charge rotative de soin de tout gardien individuel à $\le 2{,}000\,\mathrm{bp}$ ($20\%$) des heures éveillées hebdomadaires.
+\end{invariant}
+
+\section{La hiérarchie canonique d'allocation à cinq paliers et la loi sur le surplus d'exportation}
+\label{sec:ch6-five-tier-hierarchy}
+
+Chaque fois qu'une sécheresse, un couvert nuageux prolongé de décembre ou un choc d'approvisionnement régional restreint les stocks physiques sur un nœud \parencite{rockstrom2009safe,holling1973,georgescu1971}, \texttt{col-kmsd} ne met jamais les biens essentiels à l'encan au plus offrant. Chaque stock physique $Q_{\mathrm{inv}}(t)$ --- qu'il s'agisse de wattheures de batteries $48\mathrm{V}/380\mathrm{V}$ HVDC, de millilitres d'eau potable, de chaleur hydronique ou de kilocalories du garde-manger --- est plutôt partitionné selon une stricte \textbf{hiérarchie de préemption lexicographique à cinq paliers} (figure~\ref{fig:ch6-five-tier-waterfall} et tableau~\ref{tab:ch6-allocation-tiers}).
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    >=Stealth,
+    tier/.style={rectangle, rounded corners=4pt, draw=black!75, thick, minimum width=2.9cm, minimum height=1.55cm, align=center, font=\scriptsize},
+    gate/.style={diamond, aspect=1.7, draw=red!70!black, thick, fill=red!6, inner sep=1.5pt, align=center, font=\scriptsize\bfseries}
+]
+    \node[tier, fill=green!14] (t1) {\textbf{Palier 1 : $F_{\mathrm{eco}}$}\\Plancher écologique\\($8000\,\mathrm{bp}$ débit rivière,\\$2000\,\mathrm{bp}$ sol/semences,\\$3000\,\mathrm{bp}$ débris ligneux)};
+    \node[tier, fill=teal!12, right=0.8cm of t1] (t2) {\textbf{Palier 2 : $B_{\mathrm{baseline}}$}\\Dignité \& clinique\\($2200\,\mathrm{kcal/j}$, $293{,}150\,\mathrm{mK}$,\\$\mathrm{H_2O}$ potable, ICU \texttt{Chi})};
+    \node[gate, right=0.65cm of t2] (surplus) {Surplus\\$> 0$ ?};
+    \node[tier, fill=blue!10, right=0.65cm of surplus] (t3) {\textbf{Palier 3 : Entraide}\\Traités $R_1\text{--}R_4$\\ratifiés \& refuge\\\texttt{Upsilon}};
+    \node[tier, fill=violet!10, right=0.8cm of t3] (t4) {\textbf{Palier 4 : Guildes}\\Fabrication locale\\discrétionnaire, fours\\ \& bourses d'étude};
+    \node[tier, fill=orange!12, right=0.8cm of t4] (t5) {\textbf{Palier 5 : Export $\Phi_t$}\\Compensation L7 transitoire\\Arrêt auto à\\$\mathtt{net\_bill} == 0\text{\,c}$};
+
+    \draw[->, very thick] (t1) -- node[above, font=\scriptsize]{$\succ$} (t2);
+    \draw[->, very thick] (t2) -- (surplus);
+    \draw[->, very thick, green!50!black] (surplus) -- node[above, font=\scriptsize]{Oui} (t3);
+    \draw[->, very thick] (t3) -- node[above, font=\scriptsize]{$\succ$} (t4);
+    \draw[->, very thick] (t4) -- node[above, font=\scriptsize]{$\succ$} (t5);
+    \draw[->, thick, red!70!black, dashed] (surplus.south) -- ++(0,-0.75) -| node[pos=0.25, below, font=\scriptsize]{Non : verrouiller paliers 3--5 (\texttt{SURPLUS\_ZERO})} (t5.south);
+\end{tikzpicture}%
+}
+\caption{Cascade canonique de préemption lexicographique à cinq paliers appliquée par \texttt{col-kmsd} sur l'énergie, l'eau, la nutrition et la matière}
+\label{fig:ch6-five-tier-waterfall}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Hiérarchie canonique de préemption à cinq paliers et planchers constitutionnels à virgule fixe}
+\label{tab:ch6-allocation-tiers}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}cllll@{}}
+\toprule
+\textbf{Palier} & \textbf{Priorité constitutionnelle} & \textbf{Plancher représentatif à virgule fixe} & \textbf{Anneau directeur} & \textbf{Ordre de délestage en pénurie} \\
+\midrule
+1 & $F_{\mathrm{eco}}$ (Régénération écologique) & $\ge 8000\,\mathrm{bp}$ débit réservé ; $\ge 2000\,\mathrm{bp}$ semences/humus ; $\ge 3000\,\mathrm{bp}$ débris ligneux & Noyau intangible & Jamais délesté (frontière biophysique absolue) \\
+2 & $B_{\mathrm{baseline}}$ (Dignité \& clinique) & $2200\,\mathrm{kcal/j}$ ; chaleur $293{,}150\,\mathrm{mK}$ ; oxygène/chaîne froide \texttt{Chi} ; refuge \texttt{Zeta} & $R_0$ inviolable & Protégé au-dessus de tout commerce \& travail discrétionnaire \\
+3 & Entraide fédérée & Obligations ratifiées \texttt{Treaty\_CID} \& refuge à foyer ouvert \texttt{Upsilon} & Pacte $R_1\text{--}R_4$ & Réduit proportionnellement seulement si paliers 1--2 fléchissent \\
+4 & Guildes discrétionnaires locales & Coulées fonderie \texttt{Theta} non urgentes, CNC \texttt{Alpha}, agrandissements \texttt{Xi} & Enveloppes $R_1\text{--}R_2$ & Différé via pause au point sûr \texttt{col-execd} \\
+5 & Export résiduel Couche~7 ($\Phi_t$) & Cuisine collective, menuiserie sur mesure, séjours éco. jusqu'à compensation $\Phi_t$ & Pare-feu $R_6 / L_7$ & \textbf{Délesté en premier} ; plafonné à $0$ dès $\Phi_t = 0$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{Borne du surplus d'exportation, registres interdits et écrêtage par saturation ERC}
+
+Pour garantir mathématiquement que la demande des marchés externes ne puisse jamais affamer une cuisine ni raser une érablière ou épuiser un sol --- répétant la tragédie historique des famines d'exportation --- la Couche~5 applique la \textbf{borne constitutionnelle du surplus d'exportation} :
+\begin{equation}
+    Q_{\mathrm{avail}}(t) = \max\Bigl(0,\; Q_{\mathrm{inv}}(t) - F_{\mathrm{eco}}(t) - B_{\mathrm{baseline}}(t)\Bigr)
+    \cdot \mathbf{1}_{\mathrm{export\_permitted}} \cdot \mathbf{1}_{\{\Phi_{\mathrm{rem}}(t) > 0\}}.
+\end{equation}
+Trois verrous structurels renforcent cette équation :
+\begin{enumerate}
+    \item \textbf{Registres d'exportation interdite (Scénario~Mu \& Scénario~Eta) :} La terre arable vivante, la \textit{Terra Preta}, le biochar, le lombricompost, le phosphore de struvite récupéré, les Arbres-Mères centenaires et le germoplasme autochtone et patrimonial portent en permanence $\mathbf{1}_{\mathrm{export\_permitted}} \equiv 0$. La fertilité des sols est un patrimoine de bassin versant, jamais une culture commerciale d'exportation.
+    \item \textbf{Porte de dernier recours d'extraction vierge de niveau~3 (Scénario~Theta) :} L'extraction minière ou de carrière géosphérique vierge est cryptographiquement bloquée dès que de la ferraille urbaine technosphérique ($Q_{\mathrm{scrap\_mg}} > 0$) existe à travers $R_1\text{--}R_5$ ; s'il n'existe véritablement aucun rebut récupérable, toute extraction vierge exige une supermajorité de l'assemblée de bassin versant $R_4$ ($6{,}600\,\mathrm{bp}$), une surcharge de coût de remplacement écologique (ERC) de $10\times$ ($100{,}000\,\mathrm{bp}$) et un séquestre de remise en état du site préfinancé à $10{,}000\,\mathrm{bp}$ ($100\%$).
+    \item \textbf{Écrêtage par saturation avant division sur les multiplicateurs ERC :} Lors du calcul des multiplicateurs entiers d'épuisement $M_{\mathrm{erc\_bp}}(r) = \lfloor \frac{10{,}000 \cdot 10{,}000}{10{,}000 - r} \rfloor$ à mesure que le taux d'utilisation du stock $r \in [0, 10{,}000]\,\mathrm{bp}$ approche de la déplétion, une division naïve en $r \ge 10{,}000\,\mathrm{bp}$ provoquerait une division par zéro ou un débordement sur 64~bits. Vérifié dans \texttt{verification/test\_companion\_architecture\_challenge.py}, \texttt{col-kmsd} applique un écrêtage obligatoire par saturation avant division $r_{\mathrm{eff}} = \min(r, 9{,}900\,\mathrm{bp})$ (plafonnant proprement $M_{\mathrm{erc\_bp}}$ à $1{,}000{,}000\,\mathrm{bp} = 100\times$) et interrompt totalement tout tirage non lié à la survie dès que $r \ge 9{,}900\,\mathrm{bp}$.
+\end{enumerate}
+
+\begin{theorem}[Invariance du socle de survie et préemption ERC sans débordement]
+\label{thm:ch6-survival-invariance}
+Supposons que $Q_{\mathrm{inv}}(t) \ge F_{\mathrm{eco}}(t) + B_{\mathrm{baseline}}(t)$ au cycle $t$, et que des vecteurs de demande finis ou adversariaux arbitraires $(D_3, D_4, D_5) \in \mathbb{N}_0^3$ arrivent simultanément des traités fédérés (Palier~3), des guildes locales (Palier~4) et de l'exportation commerciale Couche~7 (Palier~5). Sous la porte de préemption à cinq paliers de \texttt{col-kmsd} et l'écrêtage avant division $r_{\mathrm{eff}} = \min(r, 9{,}900\,\mathrm{bp})$ : (1)~le stock après distribution satisfait strictement $Q_{\mathrm{post}}(t) \ge F_{\mathrm{eco}}(t) + B_{\mathrm{baseline}}(t)$ ; et (2)~aucune évaluation entière 64~bits de $M_{\mathrm{erc\_bp}}(r)$ ne peut diviser par zéro ni déborder \texttt{uint64\_t} pour toute entrée $r \in [0, 65{,}535]$.
+\end{theorem}
+\begin{proof}
+Comme les réserves des Paliers~1 et~2 $R_{12}(t) = F_{\mathrm{eco}}(t) + B_{\mathrm{baseline}}(t)$ sont soustraites avant le calcul du bassin résiduel $S(t) = \max(0, Q_{\mathrm{inv}}(t) - R_{12}(t))$, les Paliers~3, 4 et~5 puisent séquentiellement dans $S(t)$ selon $A_3 = \min(D_3, S)$, $A_4 = \min(D_4, S - A_3)$ et $A_5 = \min(D_5, S - A_3 - A_4) \cdot \mathbf{1}_{\mathrm{export}} \cdot \mathbf{1}_{\{\Phi_{\mathrm{rem}}>0\}}$. La somme des allocations satisfait $A_3 + A_4 + A_5 \le S(t) = Q_{\mathrm{inv}}(t) - R_{12}(t)$, d'où $Q_{\mathrm{post}}(t) = Q_{\mathrm{inv}}(t) - (A_3 + A_4 + A_5) \ge R_{12}(t)$, établissant~(1) indépendamment de l'ampleur de $(D_3, D_4, D_5)$. Pour~(2), pour tout \texttt{uint16\_t} $r$, $r_{\mathrm{eff}} = \min(r, 9900)$ vérifie $10{,}000 - r_{\mathrm{eff}} \ge 100 > 0$, éliminant toute division par zéro ; le numérateur $10{,}000 \times 10{,}000 = 10^8 \ll 2^{64}-1$ ne déborde jamais \texttt{uint64\_t}, et $M_{\mathrm{erc\_bp}} \le 10^6\,\mathrm{bp}$ demeure borné de manière monotone.
+\end{proof}
+
+\section{\texttt{BaselineExistenceEntitlement} à virgule fixe et effondrement de la dépense fiduciaire}
+\label{sec:ch6-baseline-entitlement}
+
+Dans \texttt{src/daemons/col-kmsd/kms\_assimilation.hpp}, la Pile Souveraine ancre déjà la survie dans la réalité concrète d'un quartier ou d'une couronne périurbaine plutôt que dans une abstraction utopique. Dès le jour~1 de l'accueil (Scénario~Tau), chaque résident détient un \texttt{BaselineExistenceEntitlement} inconditionnel de palier \texttt{RING\_R0\_CONSTITUTIONAL} :
+\begin{itemize}
+    \item \textbf{Alimentation (\texttt{Gamma}) :} $2{,}200\,\mathrm{kcal/jour}$ ($9{,}204{,}800\,\mathrm{J/jour}$) de soupe aux pois jaunes fumante, de mijotés de légumineuses du Québec, de pain croûté au levain et de verdures de serre hivernale, effaçant les dépenses d'épicerie héritées (\texttt{45,000 cents/mois} = $450~\$\,\mathrm{CAD}/\mathrm{mois}$ par personne).
+    \item \textbf{Confort thermique hivernal, eau et sanctuaire (\texttt{Zeta}/\texttt{Beta}) :} Chaleur hydronique intérieure minimale à $293{,}150\,\mathrm{mK}$ ($20.0^\circ\mathrm{C}$) même par $-25^\circ\mathrm{C}$ à l'extérieur, douches chaudes, eau potable et assainissement écologique à trois flux, effaçant les factures héritées d'électricité et de services publics (\texttt{22,000 cents/mois} = $220~\$\,\mathrm{CAD}/\mathrm{mois}$) à mesure qu'entrent en service le solaire grand froid, le stockage Sodium-ion et la récupération pluviale.
+    \item \textbf{Accès clinique et épistémique (\texttt{Chi}/\texttt{Iota}) :} Soins primaires, dentaires, traumatologiques, en santé mentale, reproductifs et palliatifs à six modalités en complémentarité avec la \texttt{RAMQ}, les \texttt{CLSC} et les maisons de naissance (\texttt{OSFQ}), ainsi que l'accès sans frais de scolarité à l'Agora ouverte, avec zéro ticket modérateur et zéro condition de travail obligatoire.
+\end{itemize}
+
+Fait décisif, à mesure que les flux locaux $R_0/R_1$ compriment les obligations fiduciaires externes mensuelles $\Phi_t$ vers \texttt{0 cents}, la Couche~5 réduit automatiquement les heures d'exportation commerciale au même rythme, restituant directement ces heures libérées au repos, aux arts, à la famille et à la recherche.
+
+\begin{lstlisting}[language=C++, caption={Porte de préemption à cinq paliers à virgule fixe et écrêtage ERC par saturation (\texttt{col-kmsd})}, label={lst:ch6-preemption-gate}]
+#include <cstdint>
+
+namespace collective::l5::floors {
+
+struct alignas(8) BaselineEntitlementV31 {
+    uint64_t daily_nutrition_uj;         // 9,204,800,000,000 uJ (2200 kcal/day)
+    uint32_t min_hearth_temp_mk;         // 293,150 mK (20.00 C minimum warmth)
+    uint32_t daily_potable_water_ml;     // 50,000 mL potable + hygiene baseline
+    uint64_t monthly_l7_bill_rem_cents;  // Remaining transitional fiat bill (cents)
+    uint16_t eco_floor_bp;               // e.g. 2000 bp soil/seed or 8000 bp river
+    uint8_t  export_prohibited_asset;    // 1 for Mu topsoil/biochar/Mother Trees
+    uint8_t  unconditional_clinic_zeta;  // Always 1 (never contingent on PoTW)
+    uint32_t reserved_pad;
+};
+static_assert(sizeof(BaselineEntitlementV31) == 32, "BaselineEntitlementV31 ABI lock");
+
+[[nodiscard]] constexpr uint64_t compute_erc_multiplier_bp(uint16_t util_bp) noexcept {
+    const uint64_t clamped_bp = (util_bp > 9900U) ? 9900ULL : static_cast<uint64_t>(util_bp);
+    return (10000ULL * 10000ULL) / (10000ULL - clamped_bp); // Max 1,000,000 bp (100x)
+}
+
+[[nodiscard]] constexpr uint64_t exportable_surplus_si(
+    uint64_t inv_si, uint64_t f_eco_si, uint64_t b_base_si,
+    const BaselineEntitlementV31& pol) noexcept {
+    if (pol.export_prohibited_asset != 0U || pol.monthly_l7_bill_rem_cents == 0ULL) {
+        return 0ULL; // Prohibited soil/seed asset OR fiat bill already offset to 0c
+    }
+    const uint64_t protected_floor = f_eco_si + b_base_si;
+    return (inv_si > protected_floor) ? (inv_si - protected_floor) : 0ULL;
+}
+
+} // namespace collective::l5::floors
+\end{lstlisting}
+
+\section{Boucliers de soin du cycle de vie, parité des handicaps et statut émérite}
+\label{sec:ch6-care-shields}
+
+Parce que la Couche~5 applique une richesse réputationnelle sectorielle $\mathcal{R}_d$ à décroissance par demi-vie saisonnière (chapitre~\ref{ch:l5-intranode-envelopes}) ainsi que des compteurs de récence du Scénario~Kappa pour maintenir le dynamisme des chambres techniques, une équation de décroissance sans protection pénaliserait par inadvertance les parents accueillant un nouveau-né, les gardiens en convalescence post-opératoire, les résidents handicapés vivant des poussées chroniques ou les aînés quittant les travaux physiques lourds. La Couche~5 supprime ce biais structurel au moyen de quatre \textbf{boucliers de soin du cycle de vie} soumis par le code opérationnel \texttt{0x0603 L6\_SUBMIT\_CARE\_SHIELD} sur \texttt{l5\_l6.sock} :
+
+\begin{enumerate}
+    \item \textbf{Bouclier somatique et de congé de soin à double gel (Scénario~Sigma) :} Déclenché volontairement lors d'une maladie, d'un deuil, d'une aide familiale ou automatiquement après $> 144{,}000\,\mathrm{s}$ ($40\,\mathrm{h/sem.}$) d'effort contribué ou de réponse aiguë d'urgence (\texttt{Chi}/\texttt{Upsilon}), il ramène simultanément à zéro le taux de décroissance réputationnelle en Couche~5 ($\mathtt{decay\_rate\_bp} = 0$) et met en pause les horloges d'érosion de compétence du Scénario~Kappa, avec \textit{zéro} capteur biométrique portable.
+    \item \textbf{Boucliers périnataux doubles et $N$-aires (Scénarios~Delta \& Omicron) :} Accorde un bouclier complet à double gel de $180\text{--}365\,\mathrm{jours}$ --- en synergie naturelle avec le Régime québécois d'assurance parentale (\texttt{RQAP}) et les maisons de naissance (\texttt{OSFQ}) --- assorti d'un $B_{\mathrm{baseline}}$ post-partum élargi ($6/\mathrm{jour}$ de repas \texttt{Gamma} riches en fer et service d'autoclave pour couches lavables à $358{,}150\,\mathrm{mK}$ [$85^\circ\mathrm{C}$]) à \textit{égalité absolue} pour tous les coparents biologiques, adoptifs, \textit{queer} et de parenté choisie inscrits dans un \texttt{KinshipCovenant\_CID} $N$-aire.
+    \item \textbf{Parité des handicaps et maladies chroniques (Scénario~Tau) :} Les exemptions autodéclarées ou attestées par les pairs (\texttt{disability\_flare\_shield}) garantissent l'accueil et le plein statut civique sans tribunaux médicaux invasifs, préservant une parité de vote de $10{,}000\,\mathrm{bp}$ et un accès intégral aux domaines non physiques de conception, gouvernance, culture et recherche.
+    \item \textbf{Statut non décroissant \texttt{T4\_Emeritus\_Sage} (Scénario~Phi) :} Lorsque les gardiens chevronnés se retirent des quarts physiquement exigeants en atelier ou en érablière, ils accèdent au statut non décroissant \texttt{T4\_Emeritus\_Sage} : ne détenant \textit{zéro} rang hiérarchique coercitif sur les plus jeunes, ils exercent toutefois une consultation obligatoire de mémoire du bassin versant à long horizon sur les amendements d'usage du territoire et reçoivent un multiplicateur de reconnaissance pédagogique de $+3{,}500\,\mathrm{bp}$ ($+35\%$) lorsqu'ils encadrent des apprentis.
+\end{enumerate}
+
+\begin{definition}[Transformation de statut invariante à la décroissance tout au long de la vie]
+\label{def:ch6-care-freeze}
+Pour tout gardien $i$ détenant un statut sectoriel $\mathcal{R}_{i,d}(t_0)$ et un état de maîtrise $P(L_{i,d})$ à l'entrée dans un intervalle actif de bouclier de soin, périnatal ou de handicap $[t_0, t_1]$, \texttt{col-kmsd} garantit $\mathcal{R}_{i,d}(t) = \mathcal{R}_{i,d}(t_0)$ et $\Delta t_{\mathrm{skill\_fade}}(t) = 0$ pour tout $t \in [t_0, t_1]$, assurant zéro perte de statut civique ou de métier durant la vulnérabilité humaine.
+\end{definition}
+
+\begin{lstlisting}[language=C++, caption={Évaluateur à virgule fixe de bouclier de soin du cycle de vie et de statut émérite (\texttt{col-kmsd})}, label={lst:ch6-care-shield}]
+#include <cstdint>
+
+namespace collective::l5::care {
+
+enum class ShieldKind : uint8_t {
+    NONE                 = 0,
+    SIGMA_SOMATIC_REST   = 1,
+    DELTA_PERINATAL_NARY = 2,
+    TAU_DISABILITY_FLARE = 3,
+    PHI_EMERITUS_SAGE    = 4
+};
+
+struct alignas(8) LifecycleCareShieldV31 {
+    uint64_t pairwise_steward_nym_hash; // Unlinkable did:peer hash (zero medical text)
+    uint64_t activated_hlc;             // Start timestamp (HLC)
+    uint64_t valid_until_hlc;           // 180..365d perinatal; UINT64_MAX for Emeritus
+    uint16_t max_caregiver_load_bp;     // <= 2000 bp (20% weekly burden dispersion cap)
+    uint16_t mentor_credit_boost_bp;    // +3500 bp for T4_Emeritus_Sage pedagogy
+    ShieldKind kind;
+    uint8_t  freeze_l5_rep_decay;       // 1 => decay_rate_bp == 0
+    uint8_t  freeze_kappa_skill_fade;   // 1 => skill-fade clock paused
+    uint8_t  expanded_postpartum_base;  // 1 => 6/d iron meals + 358150 mK autoclave
+};
+static_assert(sizeof(LifecycleCareShieldV31) == 32, "LifecycleCareShieldV31 ABI lock");
+
+[[nodiscard]] constexpr uint16_t effective_decay_rate_bp(
+    const LifecycleCareShieldV31& s, uint64_t now_hlc, uint16_t nominal_decay_bp) noexcept {
+    if (s.kind == ShieldKind::PHI_EMERITUS_SAGE) return 0U;
+    if (s.freeze_l5_rep_decay != 0U && now_hlc >= s.activated_hlc && now_hlc <= s.valid_until_hlc) {
+        return 0U;
+    }
+    return nominal_decay_bp;
+}
+
+} // namespace collective::l5::care
+\end{lstlisting}
+
+La sécurité matérielle et la parité du soin protègent le corps ; toutefois, dans un triplex ou un immeuble coopératif multi-nœuds où garderies, suites d'aînés, studios d'enregistrement et ateliers partagent murs et artères électriques, la Couche~5 doit également ancrer tant le socle civique universel non décroissant $B = 1$ ($10{,}000\,\mathrm{bp}$) que les boucliers somatiques de soin directement dans la table de priorités de l'Hyperviseur de nœud enveloppant.
+
+\subsection{Ancrer $B = 1$ et les boucliers de soin dans la table de priorités de l'Hyperviseur de nœud enveloppant}
+
+En v3.2 (\S5.3), chaque Hyperviseur de nœud enveloppant (\texttt{EnvelopingBoundaryLeaseV50}) lie directement sa grille de \texttt{preemption\_priority\_tier} au registre des planchers constitutionnels et des boucliers de soin (tableau~\ref{tab:ch6-envelope-priority-tiers}). Lorsqu'un îlot de nurserie périnatale (\texttt{SCN-DELTA-CHILD}) ou une suite palliative d'aîné (\texttt{SCN-PHI-ELDERCARE}) active un bouclier acoustique et thermique de soin, le nœud enveloppant hisse le bail de frontière calme et chaude de cette pièce ($L_{\max} \le 400\,\mathrm{cB}$ [$40\,\mathrm{dBA}$], $T \ge 293{,}150\,\mathrm{mK}$) au \textbf{Palier de priorité~850}, préemptant automatiquement les travaux de fabrication discrétionnaire adjacents de Palier~400 ou les activités de studio de Palier~200 tout en ne cédant le pas qu'à la remédiation de danger physique aigu pour la sécurité des personnes de Palier~950. Simultanément, le socle civique universel $B = 1$ ($10{,}000\,\mathrm{bp}$) de chaque résident protégé demeure $100\%$ invariant tant dans son nœud de guilde que dans le nœud enveloppant.
+
+\begin{table}[htbp]
+\centering
+\caption{Paliers de priorité de préemption de l'Hyperviseur de nœud enveloppant ancrant $B=1$ et les boucliers de soin}
+\label{tab:ch6-envelope-priority-tiers}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}cllll@{}}
+\toprule
+\textbf{Palier} & \textbf{Classe constitutionnelle} & \textbf{Enveloppe frontalière protégée} & \textbf{Plancher de voix civique} & \textbf{Règle de préemption} \\
+\midrule
+\texttt{950} & Danger / sécurité vie L2 aiguë & Trauma \texttt{Chi}, îlotage \texttt{Upsilon}, aspiration tuyau brisé & $B = 10{,}000\,\mathrm{bp}$ & Préempte tout bail inférieur en $<10\,\mathrm{ms}$ \\
+\texttt{900} & Noyau $F_{\mathrm{eco}}$ \& $B_{\mathrm{baseline}}$ & Débit rivière ($\ge 8000\,\mathrm{bp}$), chaleur $293{,}150\,\mathrm{mK}$ & $B = 10{,}000\,\mathrm{bp}$ & Inviolable ; jamais délesté pour commerce/guildes \\
+\texttt{850} & Boucliers actifs soin \& sommeil & Nurserie \texttt{Delta} ($\le 400\,\mathrm{cB}$), aîné \texttt{Phi}, repos \texttt{Sigma} & $B = 10{,}000\,\mathrm{bp}$, $\lambda = 0$ & Préempte tirage acoust./puiss. de palier $\le 700$ \\
+\texttt{700} & Foyer de base \& assainissement & Cuisson base \texttt{Gamma} $8500\,\mathrm{bp}$, compost $72\mathrm{h}$ \texttt{Mu} & $V_i = 1 + R_i(t)$ & Protégé au-dessus d'atelier/export discrétionnaire \\
+\texttt{400} & Guilde diurne \& mise à niveau & CNC \texttt{Alpha}, coulées \texttt{Theta}, droit-à-la-réparation Stade~II & $V_i = 1 + R_i(t)$ & Borné par bail \texttt{cB}/\texttt{mW} diurne \& TTL \\
+\texttt{200} & \textit{Montage} \& studio calme & Essais \textit{montage} $1500\,\mathrm{bp}$, enregistrement \texttt{Lambda} & $V_i = 1 + R_i(t)$ & \texttt{lease\_ttl\_ms} fini ; cède au palier $\ge 850$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+Le chapitre~\ref{ch:l5-sanctuary-justice} achève la Partie~I de l'architecture constitutionnelle en examinant la vie privée de sanctuaire, le \texttt{Protocol of Refusal}, la rupture unilatérale de Havre sûr (\texttt{SafeHarborSeverance}), la justice transformatrice et le moteur de jurisprudence à deux vitesses qui exécute les préemptions rapides sur danger et les précédents par Diff sémantique sur voie lente.

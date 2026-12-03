@@ -1,0 +1,49 @@
+\chapter{Préface : La physique de l'épuisement}
+
+\epigraph{«~Ce n'est ni l'État qui nous donne la vie, ni le marché qui la soutient, mais la chaîne ininterrompue de la solidarité cinétique --- la terre, le soleil et les mains de nos voisins.~»}{--- \textit{Charte interne du Nœud, 2026}}
+
+Nous sommes profondément épuisés.
+
+Cet épuisement n'est pas seulement psychologique : il est explicitement thermodynamique. L'architecture héritée du vingt-et-unième siècle --- ce que nous appelons désormais la Pile Héritée --- a été conçue de fond en comble comme un moteur d'extraction. Elle atomise l'animal humain en une unité nucléaire hyper-financiarisée, tranchant délibérément nos liens intrinsèques avec notre bassin versant physique, avec le rythme des saisons et les uns avec les autres. Elle nous oblige à sous-traiter notre survie à des chaînes d'approvisionnement mondialisées et cassantes ainsi qu'à des monopoles étatiques ou commerciaux opaques et centralisés qui optimisent l'extraction de profit plutôt que la résilience humaine.
+
+Comme l'observe Byung-Chul Han, le capitalisme tardif passe d'une société disciplinaire à une société de performance, où nous intériorisons l'exigence d'une croissance sans fin jusqu'à nous effondrer littéralement de l'intérieur \parencite{han2015}. Nous devenons nos propres contremaîtres, brûlant notre exergie cognitive et physique pour alimenter des systèmes qui ne nous nourrissent véritablement en rien. Lorsque le réseau électrique centralisé lâche sous le verglas, nous gelons dans nos maisons intelligentes. Lorsque la chaîne logistique juste-à-temps se fracture, les tablettes d'épicerie se vident au milieu de l'abondance. Et lorsque nous subissons l'épuisement émotionnel inévitable de cet arrangement contre nature, nous sommes pathologisés, institutionnalisés ou marchandisés davantage par une industrie du bien-être qui traite les symptômes tout en ignorant la maladie structurelle.
+
+Mark Fisher a nommé cet horizon étouffant le \textit{réalisme capitaliste} --- ce sentiment envahissant et paralysant qu'il est plus facile d'imaginer la fin du monde que la fin du capitalisme \parencite{fisher2009}. Mais nous devons comprendre que cette incapacité à imaginer une alternative n'est pas une faillite de l'esprit humain : ce n'est qu'une défaillance d'infrastructure. On ne défait pas par la seule pensée un piège bâti d'acier et de silicium ; il nous faut bâtir une nouvelle réalité matérielle.
+
+\textit{La Pile Souveraine} est un manuel technique pour construire cette réalité. Dans les chapitres qui suivent, il sera question de graphes orientés acycliques (DAG), de cryptographie Ed25519, de types de données répliqués sans conflit (CRDT) et de moteurs thermodynamiques à voxels. Mais avant d'écrire une seule ligne de C++ ou d'instancier un seul jumeau numérique, nous devons ancrer farouchement ces rouages techniques dans leur véritable finalité humaine.
+
+Dans Le Collectif, la technologie n'est pas conçue pour nous abstraire du réel, comme l'a fait l'internet hérité avec ses fils d'actualité sans fin et ses avatars désincarnés. Elle est conçue pour nous enraciner irrévocablement plus profondément dans la terre, dans l'eau et dans la communauté.
+
+Nous puisons abondamment dans la tradition anarchiste de Pierre Kropotkine, qui a démontré mathématiquement et historiquement que l'entraide, et non la concurrence impitoyable, constitue le facteur premier de la survie évolutive \parencite{kropotkin1902}. Nous mettons en œuvre les modèles de gouvernance polycentrique d'Elinor Ostrom, prouvant que des communautés locales peuvent gérer des communs complexes --- des aquifères jusqu'aux ateliers de fabrication --- sans la tragédie de l'épuisement ni l'intervention coercitive de l'État \parencite{ostrom1990}. Et nous structurons nos données collectives à l'aide de la cybernétique de gestion de Stafford Beer, en traitant la communauté comme un Modèle du Système Viable (VSM) --- un système nerveux biologique décentralisé capable d'homéostasie autonome \parencite{beer1972}.
+
+Ce volume principal sert de point d'ancrage architectural à la série de monographies de \textit{La Pile Souveraine}, Version~3.2, appuyée par sept volumes techniques approfondis correspondant à chaque couche de l'architecture (tableau~\ref{tab:preface-series-catalog}) et validée de bout en bout à travers vingt-cinq scénarios canoniques de développement --- depuis le Scénario~Zéro (\texttt{SCN-ZERO-SOFTWARE}, les communs logiciels et informatiques auto-hébergés) jusqu'à vingt-quatre scénarios physiques et sociaux ($\alpha$ à $\omega$) organisés en six vagues horizontales (Vagues~A à~F) et quatre stades de maturité (Stades~1A, 1B, 2 et~3).
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{|p{0.16\textwidth}|p{0.34\textwidth}|p{0.42\textwidth}|}
+\hline
+\textbf{Volume} & \textbf{Titre (Référence Horizon v3.2)} & \textbf{Portée architecturale et démons principaux} \\
+\hline
+Volume principal & \textit{La Pile Souveraine : Plan directeur pour une écologie cybernétique et l'entraide} & Philosophie inter-couches, synthèse des 7~couches, protocole Prime Genesis et les 25~scénarios MVS (Vagues~A--F). \\
+\hline
+Monographie Couche~1 & \textit{Couche 1 : La réalité physique et le banc d'essai SITL Oasis} & Thermodynamique, cascades d'exergie à 4~étages, microréseaux 48V~DC, usure mécanique vs Arrhenius et Oasis isolé physiquement (\texttt{Layer 1b}). \\
+\hline
+Monographie Couche~2 & \textit{Couche 2 : La membrane cybernétique et le jumeau numérique de périphérie} & Hiérarchie MCU Zephyr RTOS à 3~niveaux, noyau SI 64~bits à virgule fixe, télémétrie de flotte matérielle à 3~niveaux et \texttt{col-telemetryd} / \texttt{col-meshd}. \\
+\hline
+Monographie Couche~3 & \textit{Couche 3 : Le Grand Livre Thermodynamique et le crédit mutuel} & Preuve de travail thermodynamique, fonte physique, coût de remplacement écologique ($\lambda_{\mathrm{ERC}}$), \texttt{BCC} bilatéraux et \texttt{col-storaged}. \\
+\hline
+Monographie Couche~4 & \textit{Couche 4 : L'Orchestrateur déterministe et le franchisage libre} & Exécution WASM BPMN~2.0 sans virgule flottante, cascade d'adaptation matérielle à 3~niveaux, Bibliothèques souveraines et \texttt{col-execd} / \texttt{col-swarmd}. \\
+\hline
+Monographie Couche~5 & \textit{Couche 5 : Le noyau constitutionnel, le socle universel et l'hyperviseur de nœud englobant} & Gouvernance unifiée $V_i(t) = 1 + R_i(t)$, immunité de l'équilibre dormant, hyperviseurs de nœud englobants, jurisprudence à deux vitesses et \texttt{col-kmsd}. \\
+\hline
+Monographie Couche~6 & \textit{Couche 6 : Le moteur d'intention sémantique et les lentilles d'application plurielles} & Démon sémantique local (\texttt{col-commonsd} + \texttt{col-gatewayd}), compilation sociétale descendante/ascendante et lentilles plurielles (\textit{Le Garde-Manger}, \textit{L'Atelier}, \textit{La Boulangerie / Le Foyer}, \textit{Le Studio Forge}). \\
+\hline
+Monographie Couche~7 & \textit{Couche 7 : La Carapace et le pont d'assimilation} & Carapace à double membrane (\texttt{col-adversaryd} sur VLAN~40), châssis juridique tripartite, coupure automatique de facturation à zéro ($\Phi_t = 0$) et transition matérielle pour le droit à la réparation. \\
+\hline
+\end{tabular}
+\caption{Catalogue de la série de monographies de La Pile Souveraine, Version~3.2.}
+\label{tab:preface-series-catalog}
+\end{table}
+
+Ce livre traduit ces vastes cadres théoriques en une réalité locale praticable. C'est un guide pour bâtir un Nœud : un voisinage orchestré numériquement et physiquement souverain, capable de loger, de nourrir et de soigner ses membres, se découplant progressivement de la matrice héritée jusqu'à tenir sur sa propre assise. Il est temps de cesser de survivre à la machine, et de commencer à cultiver le jardin.

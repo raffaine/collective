@@ -1,0 +1,38 @@
+\chapter{Cenário Teta (\texttt{SCN-THETA-FOUNDRY}): Fundição Secundária, Metalurgia de Sucata via \texttt{XRF} e Fundição da Frota Nativa Estágio~III}
+\label{app:scenario-theta}
+
+\section{Alcance em Modo Duplo na Camada 7 e Carapaça Jurídica Cooperativa}
+O Cenário Teta (\texttt{docs/scenarios/theta\_foundry/bra/}, Onda~D, Estágio~1A $\to$ 3) fecha o ciclo metálico e de silicatos pesados: triando sucata urbana da Grande São Paulo por fluorescência de raios~X (\texttt{XRF}), operando fusões por indução em lotes solares e fundindo as bases de máquinas, cubas Gastronorm e ferragens \texttt{M6}/\texttt{M8} que transformam o assentamento em uma \textbf{Frota Coletiva Nativa em Especificação Aberta de Estágio~III}.
+\begin{itemize}
+    \item \textbf{Modo de Alcance na Camada 7:} \textit{Modo Duplo (Aquisição Transitória de Elementos de Liga e Acordo Industrial Intercooperativo a Custo Líquido Zero)}. Recebe alumínio, aço, cobre e bronze de sucata triados por XRF pelo \texttt{Cenário Mi} para eliminar compras de tarugos virgens; compartilha capacidade de indução de alta temperatura entre nós irmãos sob \texttt{Ato Cooperativo}.
+    \item \textbf{Carapaça Jurídica Federal (Brasil):} \textit{Cooperativa Metalúrgica de Reciclagem e Fundição Secundária} (\texttt{Lei 12.690/2012} \parencite{brazil_lei12690}; \texttt{Ato Cooperativo, Art.~79 da Lei 5.764/1971} \parencite{brazil_lei5764}; \texttt{Política Nacional de Resíduos Sólidos --- PNRS, Lei 12.305/2010}), operando com telemetria contínua de filtros de manga ($\mu\mathrm{g/m}^3$) conforme \texttt{Resolução CONAMA 430/2011} e protocolos de segurança térmica e elétrica (\texttt{NR-10}, \texttt{NR-12}).
+    \item \textbf{Instrumentos Estaduais e Municipais (São Paulo / SP):} Registro na \texttt{JUCESP/OCESP}, licenciamento ambiental simplificado junto à \textbf{CETESB} quando aplicável para fundição secundária de baixa escala limpa, enquadramento em zonas industriais consolidadas ou galpões da Zona Leste / ABC Paulista com responsabilidade técnica no \textbf{CREA-SP (\texttt{ART})}, e emissão de \texttt{NFS-e Paulistana} restrita à \texttt{VLAN 40}.
+\end{itemize}
+
+\section{Vinculação Arquitetural do Conselho Horizon v3.2 (\texttt{D5}--\texttt{D8}, \texttt{CCI-2}--\texttt{CCI-6})}
+\begin{enumerate}
+    \item \textbf{Pertencimento ao Nó ($N_s = 8 \to 35$) e Portão Bi-Manual de Vazamento (\textit{Dead-Man}):} Governado por guardiões fundidores certificados via $V_{i,\mathrm{bp}}(t) = 10{.}000 + R_{i,\mathrm{bp}}(t)$ com quórum técnico obrigatório de segurança $R_{\min,\mathrm{safety}}$ (\S~3.2) e intertravamento físico de homem-morto para duas pessoas com resposta $\le 250\,\mathrm{ms}$.
+    \item \textbf{Lente Primária da Camada~6 e Arquétipo de Bloqueio Rígido Nível~3:} A \textbf{\textit{Lente A Oficina}} rastreia ciclos de choque térmico do cadinho, erosão do revestimento refratário e a biblioteca aberta de matrizes \texttt{M6}/\texttt{M8}. Quando um nó com forno pequeno de $1{.}473{.}150\,\mathrm{mK}$ tenta fundir uma liga de alta temperatura que exige $1{.}923{.}150\,\mathrm{mK}$, \texttt{EvaluateBpmnHardwareCascadeV50()} dispara um \textbf{Bloqueio Rígido de Restrição Real de Nível~3} (\texttt{temp\_deficit\_mk = 450,000 mK}), descompilando um cartão de \textit{Semantic Diff} que subcontrata automaticamente o vazamento ao forno de indução do Cenário Teta via \texttt{col-swarmd}.
+    \item \textbf{Concessão Envolvente de Fundição Pesada:} Vinculada a $L_{\max} = 9{.}200\,\mathrm{cB}$, concessões de potência em megawatts no pico solar (\texttt{max\_power\_mw}) e intertravamentos contínuos de particulados no lavador de gases ($\mu\mathrm{g}$).
+\end{enumerate}
+
+\section{Progressão da Frota de Hardware em 3 Estágios, BOM de Retrofit e Eliminação de Tributo}
+\begin{table}[htbp]
+\centering
+\caption{Cenário Teta (\texttt{SCN-THETA-FOUNDRY}): Progressão da Frota de Hardware e Curva de Eliminação do Tributo Fiduciário}
+\label{tab:app08-theta-hardware}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llllr@{}}
+\toprule
+\textbf{Estágio da Frota} & \textbf{Frota de Hardware de Fundição e Metalurgia} & \textbf{Proveniência L2 e Telemetria} & \textbf{BOM do Kit de Retrofit \textit{Right-to-Repair} Estágio II} & \textbf{Tributo L7 Anual} \\
+\midrule
+\textbf{Estágio I:} Resgatado L7 & Fonte comercial de indução IGBT reaproveitada (sucata fabril SP) & \texttt{0x04} (Bloqueios proprietários de fluxo/falha, queima cega de IGBTs) & Pirômetro óptico externo grampeado + chave de fluxo no circuito de água & $210{.}000\,\text{centavos/ano}$ \\
+\textbf{Estágio II:} Híbrido R2R & Bobina de indução e chassi mantidos + driver ressonante PLL STM32H7 aberto & \texttt{0x08} (Rastreio de frequência ressonante em tempo real + pirômetro IV duplo) & Driver IGBT STM32H7 isolado a fibra + matriz aberta de termopares refratários & $18{.}000\,\text{centavos/ano}$ \\
+\textbf{Estágio III:} Espec. Aberta & Forno de indução DC solar nativo + centrífuga de fixadores M6/M8 & \texttt{0x02} (Alerta preditivo em 5 min por deriva resistiva do refratário) & Cadinhos de sílico-alumina sinterizados localmente + ponte SiC 380V DC & $0\,\text{centavos/ano}$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\textbf{Gatilho de Ruptura ($D_{\mathrm{metallurgy},t} \le 250\,\mathrm{bp}$):} Atingido quando o refino secundário de sucata supre $\ge 97{,}5\%$ dos componentes de ferro fundido, alumínio e aço inoxidável das máquinas do assentamento.

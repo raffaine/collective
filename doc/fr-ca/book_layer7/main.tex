@@ -1,0 +1,270 @@
+\documentclass[11pt,a4paper]{book}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{textcomp}
+\usepackage{tgpagella}
+\usepackage[scale=0.92]{tgheros}
+\usepackage[scale=0.86]{tgcursor}
+\linespread{1.05}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,shapes.multipart,automata,calc,fit,backgrounds,decorations.pathreplacing,babel}
+\usepackage{listings}
+\usepackage{geometry}
+\geometry{a4paper, margin=1in}
+\IfFileExists{epigraph.sty}{%
+    \usepackage{epigraph}%
+    \setlength{\epigraphwidth}{0.68\textwidth}%
+    \renewcommand{\epigraphrule}{0pt}%
+}{%
+    \newcommand{\epigraph}[2]{%
+        \begin{flushright}%
+        \begin{minipage}{0.68\textwidth}%
+        \small\itshape ##1\par\vspace{0.35em}%
+        \upshape\raggedleft ##2\par%
+        \end{minipage}%
+        \end{flushright}%
+        \vspace{1.2em}%
+    }%
+}
+\usepackage{csquotes}
+\usepackage{xcolor}
+\newif\ifusebiblatex
+\IfFileExists{biblatex.sty}{%
+    \usebiblatextrue
+    \usepackage[style=authoryear,backend=bibtex]{biblatex}
+    \addbibresource{references.bib}
+}{%
+    \usebiblatexfalse
+    \usepackage[round,authoryear]{natbib}
+    \newcommand{\parencite}[2][]{\ifx\relax##1\relax\citep{##2}\else\citep[##1]{##2}\fi}
+    \newcommand{\textcite}[2][]{\ifx\relax##1\relax\citet{##2}\else\citet[##1]{##2}\fi}
+}
+
+% --- Bloc de sécurité Unicode pour pdflatex (29 entrées) ---
+\DeclareUnicodeCharacter{202F}{\,}
+\DeclareUnicodeCharacter{00A0}{~}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{2013}{--}
+\DeclareUnicodeCharacter{2019}{'}
+\DeclareUnicodeCharacter{2018}{`}
+\DeclareUnicodeCharacter{201C}{``}
+\DeclareUnicodeCharacter{201D}{''}
+\DeclareUnicodeCharacter{00AB}{\guillemotleft}
+\DeclareUnicodeCharacter{00BB}{\guillemotright}
+\DeclareUnicodeCharacter{0153}{\oe}
+\DeclareUnicodeCharacter{0152}{\OE}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\ge}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{2194}{\ensuremath{\leftrightarrow}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{00B1}{\ensuremath{\pm}}
+\DeclareUnicodeCharacter{00B0}{\ensuremath{^\circ}}
+\DeclareUnicodeCharacter{00B5}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{00B7}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\neq}}
+\DeclareUnicodeCharacter{221E}{\ensuremath{\infty}}
+\DeclareUnicodeCharacter{2026}{\ldots}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{00B2}{\ensuremath{^2}}
+\DeclareUnicodeCharacter{00B3}{\ensuremath{^3}}
+
+\addto\captionsfrench{\renewcommand{\bibname}{Bibliographie}}
+
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    filecolor=magenta,
+    urlcolor=teal,
+    citecolor=gray,
+    pdfencoding=auto,
+    plainpages=false,
+    pdftitle={La Pile Souveraine --- Volume complémentaire : Couche 7 : La Carapace Québécoise et le Pont d'Assimilation},
+    pdfauthor={Conseil architectural du Collectif},
+    pdfsubject={Le Cintre de Bois, la Carapace juridique coopérative québécoise et l'horizon d'obsolescence matérielle},
+}
+
+% --- Césures et typographie des en-têtes courants ---
+\setlength{\emergencystretch}{3em}
+\DeclareRobustCommand{\_}{\ifmmode\text{\symbol{95}}\else\symbol{95}\allowbreak\fi}
+\pdfstringdefDisableCommands{\def\_{_}}
+\usepackage{fancyhdr}
+\setlength{\headheight}{22pt}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancyhead[LE]{\small\thepage}
+\fancyhead[RE]{\parbox[b]{0.86\textwidth}{\raggedleft\footnotesize\itshape\nouppercase{\leftmark}}}
+\fancyhead[LO]{\parbox[b]{0.86\textwidth}{\raggedright\footnotesize\itshape\nouppercase{\rightmark}}}
+\fancyhead[RO]{\small\thepage}
+
+% --- Environnements de théorèmes et définitions ---
+\theoremstyle{plain}
+\newtheorem{theorem}{Théorème}[chapter]
+\newtheorem{invariant}[theorem]{Invariant}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Définition}
+
+% --- Configuration des listages de code ---
+\definecolor{codebg}{rgb}{0.97,0.97,0.98}
+\definecolor{codeframe}{rgb}{0.82,0.84,0.87}
+\definecolor{codekw}{rgb}{0.12,0.28,0.58}
+\definecolor{codecmt}{rgb}{0.35,0.42,0.38}
+\lstdefinelanguage{jsonld}{
+    morestring=[b]",
+    morecomment=[l]{//},
+    extendedchars=true,
+    literate=
+      {é}{{\'{e}}}1 {è}{{\`{e}}}1 {ê}{{\^{e}}}1 {ë}{{\"{e}}}1
+      {à}{{\`{a}}}1 {â}{{\^{a}}}1 {î}{{\^{i}}}1 {ï}{{\"{i}}}1
+      {ô}{{\^{o}}}1 {ù}{{\`{u}}}1 {û}{{\^{u}}}1 {ü}{{\"{u}}}1
+      {ç}{{\c{c}}}1 {œ}{{\oe}}1
+      {É}{{\'{E}}}1 {È}{{\`{E}}}1 {Ê}{{\^{E}}}1 {Ë}{{\"{E}}}1
+      {À}{{\`{A}}}1 {Â}{{\^{A}}}1 {Î}{{\^{I}}}1 {Ï}{{\"{I}}}1
+      {Ô}{{\^{O}}}1 {Ù}{{\`{U}}}1 {Û}{{\^{U}}}1 {Ü}{{\"{U}}}1
+      {Ç}{{\c{C}}}1 {Œ}{{\OE}}1
+      {«}{{\guillemotleft}}1 {»}{{\guillemotright}}1
+      {°}{{\textdegree}}1 {§}{{\S}}1 {º}{{\textordmasculine}}1 {ª}{{\textordfeminine}}1
+      {—}{{---}}1 {–}{{--}}1
+      {:}{{{\color{codekw}{:}}}}{1}
+      {,}{{{\color{codekw}{,}}}}{1}
+      {\{}{{{\color{codekw}{\{}}}}{1}
+      {\}}{{{\color{codekw}{\}}}}}{1}
+      {[}{{{\color{codekw}{[}}}}{1}
+      {]}{{{\color{codekw}{]}}}}{1}
+}
+\lstset{
+    basicstyle=\footnotesize\ttfamily,
+    backgroundcolor=\color{codebg},
+    frame=single,
+    rulecolor=\color{codeframe},
+    keywordstyle=\bfseries\color{codekw},
+    commentstyle=\itshape\color{codecmt},
+    breaklines=true,
+    columns=fullflexible,
+    keepspaces=true,
+    showstringspaces=false,
+    extendedchars=true,
+    aboveskip=0.8em,
+    belowskip=0.8em,
+    literate=
+      {é}{{\'{e}}}1 {è}{{\`{e}}}1 {ê}{{\^{e}}}1 {ë}{{\"{e}}}1
+      {à}{{\`{a}}}1 {â}{{\^{a}}}1 {î}{{\^{i}}}1 {ï}{{\"{i}}}1
+      {ô}{{\^{o}}}1 {ù}{{\`{u}}}1 {û}{{\^{u}}}1 {ü}{{\"{u}}}1
+      {ç}{{\c{c}}}1 {œ}{{\oe}}1
+      {É}{{\'{E}}}1 {È}{{\`{E}}}1 {Ê}{{\^{E}}}1 {Ë}{{\"{E}}}1
+      {À}{{\`{A}}}1 {Â}{{\^{A}}}1 {Î}{{\^{I}}}1 {Ï}{{\"{I}}}1
+      {Ô}{{\^{O}}}1 {Ù}{{\`{U}}}1 {Û}{{\^{U}}}1 {Ü}{{\"{U}}}1
+      {Ç}{{\c{C}}}1 {Œ}{{\OE}}1
+      {«}{{\guillemotleft}}1 {»}{{\guillemotright}}1
+      {°}{{\textdegree}}1 {§}{{\S}}1 {º}{{\textordmasculine}}1 {ª}{{\textordfeminine}}1
+      {—}{{---}}1 {–}{{--}}1
+}
+
+\begin{document}
+
+\frontmatter
+\begin{titlepage}
+    \thispagestyle{empty}
+    \begin{center}
+        \vspace*{2.8cm}
+        {\Large \textsc{La Pile Souveraine $\cdot$ Série technique complémentaire}} \\[1.0cm]
+        {\scalebox{1.10}{\textbf{Couche 7 : La Carapace Québécoise et le Pont d'Assimilation}}} \\[0.75cm]
+        {\Large \textit{Le Cintre de Bois, la Carapace juridique coopérative québécoise,}} \\[0.22cm]
+        {\Large \textit{l'interface transitoire et l'horizon d'obsolescence matérielle :}} \\[0.22cm]
+        {\Large \textit{bâtir les communs à partir des marchés hérités et du matériel récupéré}} \\[2.2cm]
+        {\large \textbf{Conseil architectural du Collectif}} \\[0.4cm]
+        {\normalsize Monographie complémentaire ratifiée v3.2 (Synthèse Oasis \texttt{L1b} \& Horizon des 25 scénarios)}
+        \vfill
+        {\large Biorégion du Saint-Laurent $\cdot$ Montréal $\cdot$ 2026}
+        \vspace*{1.8cm}
+    \end{center}
+    \clearpage
+\end{titlepage}
+
+\tableofcontents
+
+\input{chapters/00_preface}
+
+\mainmatter
+
+% ==========================================================================
+% PARTIE I : LE CINTRE DE BOIS, CARAPACE COOPÉRATIVE ET MATÉRIEL RÉCUPÉRÉ
+% ==========================================================================
+\part{Le Cintre de Bois, la Carapace juridique coopérative, la friction du matériel récupéré et l'interface marchande transitoire}
+
+\input{chapters/01_fiat_crypto_bridge}
+\input{chapters/02_scavenged_hardware_friction}
+\input{chapters/03_right_to_repair_retrofits}
+\input{chapters/04_modular_standards_and_procurement}
+\input{chapters/05_corporate_shell_defense}
+\input{chapters/06_predictive_procurement}
+\input{chapters/07_utility_interconnection_and_arbitrage}
+\input{chapters/08_export_surplus_and_clearing}
+\input{chapters/09_open_source_franchising_export}
+\input{chapters/10_regulatory_and_anti_capture_defense}
+
+% ==========================================================================
+% PARTIE II : ASSIMILATION DES VAGUES HORIZONTALES A-F ET HORIZON DE RUPTURE
+% ==========================================================================
+\part{Parcours d'assimilation des Vagues horizontales A--F et l'horizon de rupture}
+
+\input{chapters/11_waves_a_and_b_assimilation}
+\input{chapters/12_waves_c_and_d_assimilation}
+\input{chapters/13_waves_e_and_f_assimilation}
+\input{chapters/14_the_inversion_point}
+
+% ==========================================================================
+% PARTIE III : ANNEXE (LES 25 SCÉNARIOS SOUVERAINS)
+% ==========================================================================
+\appendix
+\part{Annexe : Les 25 scénarios souverains --- Portée bicamérale en Couche~7, progression du parc matériel \& référence d'élimination du tribut}
+
+\input{chapters/appendix_00_scenario_zero}
+\input{chapters/appendix_01_alpha_fabrication}
+\input{chapters/appendix_02_beta_transit}
+\input{chapters/appendix_03_gamma_kitchen}
+\input{chapters/appendix_04_delta_childcare}
+\input{chapters/appendix_05_epsilon_coworking}
+\input{chapters/appendix_06_zeta_lodging}
+\input{chapters/appendix_07_eta_coppice}
+\input{chapters/appendix_08_theta_foundry}
+\input{chapters/appendix_09_iota_epistemic}
+\input{chapters/appendix_10_kappa_apprenticeship}
+\input{chapters/appendix_11_lambda_cultural}
+\input{chapters/appendix_12_mu_extraction}
+\input{chapters/appendix_13_nu_fashion}
+\input{chapters/appendix_14_xi_architecture}
+\input{chapters/appendix_15_omicron_kinship}
+\input{chapters/appendix_16_pi_guild}
+\input{chapters/appendix_17_rho_adversarial}
+\input{chapters/appendix_18_sigma_burnout}
+\input{chapters/appendix_19_tau_genesis}
+\input{chapters/appendix_20_upsilon_shock}
+\input{chapters/appendix_21_phi_elder}
+\input{chapters/appendix_22_chi_paramedic}
+\input{chapters/appendix_23_psi_mediation}
+\input{chapters/appendix_24_omega_decoupling}
+
+\backmatter
+\ifusebiblatex
+    \printbibliography[heading=bibintoc,title={Bibliographie}]
+\else
+    \cleardoublepage
+    \phantomsection
+    \addcontentsline{toc}{chapter}{Bibliographie}
+    \bibliographystyle{plainnat}
+    \bibliography{references}
+\fi
+
+\end{document}

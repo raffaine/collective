@@ -1,0 +1,406 @@
+\chapter{Governando Centenas de Fluxos Intranó: Envelopes Permanentes, Bicameralismo e Sorteio}
+\label{ch:l5-intranode-envelopes}
+
+\epigraph{O problema do socialismo, gracejava Oscar Wilde, é que ele consome noites demais. Uma democracia convivial resolve isso não entregando autoridade a tecnocratas, mas codificando fronteiras consensualmente ratificadas em regras permanentes serenas, de modo que as assembleias deliberem apenas sobre genuínas questões de valor.}{---Adaptado de \textcite{mansbridge1980} e \textcite{illich1973}}
+
+Quando visitantes estudam pela primeira vez um polo cooperativo de Estágio~2 ou um Campus Soberano
+de Estágio~3---rodando entre $260$ e $2{.}600+$ fluxos BPMN simultâneos em canteiros agroflorestais
+escalonados, caldeirões de pasteurização, controladores de baterias solares, válvulas de canteiros
+filtrantes de raízes, bancadas de marcenaria, núcleos de cuidado perinatal e compilações
+reprodutíveis de software---surge uma objeção imediata: \textit{se a Camada~5 governa todo ativo e
+todo fluxo, como os moradores evitam passar quarenta horas por semana votando sobre panelas de
+caldo e parafusos de madeira?}
+
+Comunas históricas e democracias participativas despedaçaram-se repetidamente exatamente nesse
+recife \parencite{kanter1972,mansbridge1980}. Ou toda decisão operacional exigia uma votação
+noturna em plenária---esgotando cuidadores e trabalhadores até restar apenas uma minúscula facção de
+frequentadores incansáveis de assembleias, cumprindo a \textbf{Lei de Ferro da Oligarquia} de
+\textcite{michels1911}---ou a comunidade delegava carta branca operacional a gestores permanentes que
+silenciosamente se cristalizavam em uma classe patronal sem prestação de contas
+\parencite{cornforth1995}.
+
+A Camada~5 (\texttt{col-kmsd}) rompe esse dilema por meio de quatro mecanismos institucionais e
+computacionais interligados: (1)~\textbf{Envelopes Permanentes de Política de Ativos do Geral para o
+Específico} (\texttt{polycentric\_asset\_policies.json}) com transições autônomas de estado;
+(2)~\textbf{Coalescência de Devoluções em DAG Diamante em Voo Único} e \textbf{Drenagem de Política
+Versionada por Época} através de centenas de fluxos intranó comunicantes; (3)~\textbf{Bicameralismo
+Ortogonal} separando fins morais igualitários de competência técnica decrescente e limitada
+sublinearmente; e (4)~\textbf{Três Níveis de Regras Constitucionais} pareados com
+\textbf{Micropainéis por Sorteio com Função Aleatória Verificável (VRF)}
+\parencite{micali1999vrf,sintomer2010sortition}.
+
+\section{Envelopes Permanentes de Política de Ativos do Geral para o Específico}
+\label{sec:ch4-standing-envelopes}
+
+Em um Nó Soberano, cidadãs e cidadãos \textit{nunca} votam em ticks rotineiros de fluxo, acionamentos
+de válvulas ou microaquisições. Em vez disso, ativos físicos e epistêmicos---como
+\texttt{asset:backyard\_pea\_and\_mirepoix\_beds}, \texttt{asset:commons\_kitchen\_hearth},
+\texttt{asset:garage\_woodshop\_alpha}, \texttt{asset:compost\_and\_pyrolysis\_bay} e
+\texttt{asset:backyard\_poultry\_coop}---são vinculados a \textbf{Envelopes Permanentes de Política}
+herdados e compilados em árvores \texttt{PolicyBundle\_CID} endereçadas por conteúdo
+(Tabela~\ref{tab:ch4-policy-tiers}).
+
+\begin{table}[htbp]
+\centering
+\caption{Modelos de Envelopes Permanentes de Política de Ativos Herdados em Três Níveis em \texttt{polycentric\_asset\_policies.json}}
+\label{tab:ch4-policy-tiers}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lllll@{}}
+\toprule
+\textbf{ID do Modelo} & \textbf{Herda de} & \textbf{Suprimento \& Limite BCC} & \textbf{Partilha (\texttt{bp})} & \textbf{Liberação de Tarefas \& Corte Automático} \\
+\midrule
+\texttt{policy:r0\_household\_seed} & \texttt{null} (Nível 1) & Local $\to$ L7 ($\le 2000\mathrm{c}$ auto; $45{.}000\mathrm{c/m\hat{e}s}$); R1 desl. & $F_{\mathrm{eco}}=2000$, $R_0=8000$ ($14\mathrm{d}$ mín.) & Apenas \texttt{R0\_SELF}; zero entrada de pares externos \\
+\texttt{policy:r1\_commons\_hearth} & Nível 1 (Nível 2) & Local $\to$ R1 BCC ($\le 150\,\mathrm{MJ}$) $\to$ L7 ($\le 3500\mathrm{c}$) & $F_{\mathrm{eco}}=2000$, $R_0=3000$, $R_1=5000$ & \texttt{R1\_TRUST\_RING} após $1800\,\mathrm{s}$ local; VC \texttt{BBS+} \\
+\texttt{policy:commons\_plus\_l7\_zero\_bill} & Nível 2 (Nível 3) & Local $\to$ R1 BCC ($\le 240\,\mathrm{MJ}$) $\to$ L7 ($\le 3500\mathrm{c}$) & $F_{\mathrm{eco}}=2000$, $R_0=2500$, $R_1=3500$, $\Phi_t=2000$ & Roteia $2000\,\mathrm{bp}$ para quitação L7 até conta $= 0\,\mathrm{c}$, depois \textbf{redireciona para $R_1$} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+Observe a elegância do Nível~3 (\texttt{policy:commons\_plus\_l7\_zero\_bill}): uma residência
+periurbana de Estágio~1 que arca com contas legadas municipais de água (SABESP), luz (Enel SP)
+ou IPTU ratifica o envelope \textit{uma única vez}. Ao longo do mês, o \texttt{col-kmsd} autoriza
+até $2{.}000\,\mathrm{bp}$ ($20\%$) do excedente de marcenaria ou da cozinha solidária para compensar
+essas contas externas---somente após atendidos $F_{\mathrm{eco}}$ ($2{.}000\,\mathrm{bp}$ de retorno
+de solo/sementes), as reservas da despensa $R_0$ e as cotas de marmitas térmicas de vizinhança
+$R_1$. No milissegundo exato em que as contas mensais líquidas de Camada~7 atingem
+\texttt{0 cents} (``0 centavos''), a chave
+\texttt{auto\_redirect\_surplus\_to\_r1\_commons\_when\_bills\_offset} encerra autonomamente as
+vendas comerciais externas e redireciona $100\%$ do excedente de volta ao comum de vizinhança sem
+convocar uma única reunião!
+
+O \texttt{col-kmsd} emite \texttt{0x0602 L5\_ESCALATE\_DECISION\_DOCKET} para cima através de
+\texttt{l5\_l6.sock} \textit{exclusivamente} quando dispara um \textbf{gatilho explícito de
+fronteira} (por exemplo, uma compra de contingência L7 excedendo o teto automático de
+\texttt{3500 cents} [equivalente a $\mathrm{US\$}\,35{,}00$ / $\sim\mathrm{R\$}\,175{,}00$],
+reservas calóricas domiciliares caindo abaixo de $72\,\mathrm{horas}$ ou um pedido para expandir um
+anel de sala \texttt{R0\_SELF} a vizinhos externos).
+
+\section{Coalescência de Devoluções Intranó e Drenagem de Política Versionada por Época}
+\label{sec:ch4-yield-coalescing}
+
+Quando $500$ fluxos simultâneos interagem dentro de um único nó governado, quarenta tarefas
+dependentes na cozinha, na ciranda infantil e na oficina podem depender simultaneamente de um único
+precursor esgotado (por exemplo, feijão-carioca e ervilha seca, parafusos inox M6 ou madeira
+certificada de eucalipto tratado/cumaru conforme \texttt{ABNT NBR 7190}) e emitir quadros
+\texttt{0x0505 L4\_EMIT\_UPWARD\_YIELD} através de \texttt{l4\_l5.sock} no mesmo tick de
+$100\,\mathrm{ms}$.
+
+\subsection{Coalescência de Escalação em DAG Diamante em Voo Único}
+
+Sem deduplicação na Camada~5, quarenta devoluções simultâneas por falta de estoque inundariam a pauta
+da Ágora na Camada~6 com quarenta alertas duplicados, induzindo fadiga de alarme. Dentro do
+\texttt{col-kmsd}, um \textbf{Coalescedor de Devoluções em Voo Único} $O(1)$ aplica hash em cada
+\texttt{UpwardYieldPacketV31} entrante por sua tupla canônica $k = \mathrm{BLAKE3}(\mathtt{resource\_cid}
+\parallel \mathtt{policy\_scope\_id} \parallel \mathtt{yield\_reason})$:
+\begin{enumerate}
+\item A primeira devolução a chegar para a chave $k$ abre uma vaga de coalescência, agrega
+        miligramas/microjoules solicitados, avalia se a instanciação de fluxo local a montante (como
+        vincular \texttt{wf:garden} para reabastecer \texttt{wf:soup}) ou o suprimento
+        \texttt{BPVP} do Anel-1 em Nível-2 já está pré-autorizado pelo envelope permanente do ativo
+        e---apenas se aprovação humana for necessária---emite \textbf{uma única} pauta unificada
+        para a Camada~6.
+\item Todas as $m - 1$ devoluções subsequentes que casam com a chave $k$ anexam seus
+        \texttt{correlation\_id}s à lista de espera da vaga sem gerar solicitações adicionais na
+        Camada~6, recebendo quadros \texttt{0x0506 L5\_GOVERNANCE\_RESOLUTION} em leque no instante
+        em que a única pauta é resolvida.
+\end{enumerate}
+
+\begin{theorem}[Carga Humana Limitada de Deliberação Sob Escala de Fluxos em Alta Densidade]
+\label{thm:ch4-bounded-dockets}
+Seja um Nó Soberano executando $W$ fluxos BPMN simultâneos que geram devoluções ascendentes à taxa
+agregada $\Lambda(W)$ sobre $R_{\mathrm{distinct}}$ recursos precursores governados sob envelopes
+permanentes de política com probabilidade autônoma de liquidação $p_{\mathrm{auto}} \in [0,1)$ e
+janela mínima de coalescência $\Delta_{\mathrm{coal}} > 0$. Então a taxa $\lambda_{\mathrm{L6}}$ de
+pautas humanas de governança emitidas em \texttt{l5\_l6.sock} satisfaz:
+\[
+\lambda_{\mathrm{L6}} \;\le\; \min\!\left(
+    (1 - p_{\mathrm{auto}})\, \Lambda(W),\;\;
+    \frac{R_{\mathrm{distinct}}}{\Delta_{\mathrm{coal}}}
+\right),
+\]
+permanecendo estritamente limitada por $R_{\mathrm{distinct}} / \Delta_{\mathrm{coal}}$ mesmo quando
+a multiplicidade de fluxos $W \to \infty$.
+\end{theorem}
+
+\begin{proof}
+Toda devolução ascendente mapeia para uma dentre $R_{\mathrm{distinct}}$ chaves de escopo recurso-política.
+Qualquer chave liquidada autonomamente pelas regras do envelope permanente (fração $p_{\mathrm{auto}}$)
+emite zero quadros \texttt{0x0602}, dando $\lambda_{\mathrm{L6}} \le (1 - p_{\mathrm{auto}})\Lambda(W)$.
+Simultaneamente, para cada chave $r \in \{1, \dots, R_{\mathrm{distinct}}\}$, o coalescedor em voo
+único suprime todas as chegadas secundárias durante sua janela ativa de resolução de duração mínima
+$\Delta_{\mathrm{coal}}$, permitindo no máximo $1 / \Delta_{\mathrm{coal}}$ pautas por unidade de
+tempo para a chave $r$. Somar sobre $R_{\mathrm{distinct}}$ estabelece ambas as cotas superiores.
+\end{proof}
+
+\subsection{Transições de Política Cercadas por Época para Fluxos em Curso}
+
+Remediando o Teto~7 identificado pelo Conselho de Especialistas (Capítulo~\ref{ch:l5-oasis-council}),
+o \texttt{col-kmsd} nunca muta enums de ativos destrutivamente no lugar enquanto fluxos estão em
+curso. Toda modificação ratificada de política incrementa \texttt{policy\_epoch} e especifica uma de
+três disciplinas determinísticas de transição via \texttt{0x0501}:
+\begin{itemize}
+\item \textbf{\texttt{DRAIN\_IN\_FLIGHT}:} Tarefas já assumidas por um(a) Guardião(ã) ou par do
+        Anel-1 concluem sob a época $e$, enquanto tokens recém-criados vinculam-se à época $e + 1$.
+\item \textbf{\texttt{SAFEPOINT\_CUTOVER}:} Tokens ativos migram para a época $e + 1$ em seu
+        próximo ponto de segurança de desvio BPMN pré-atuação.
+\item \textbf{\texttt{EMERGENCY\_QUARANTINE}:} Revoga imediatamente identificadores de assunção da
+        época $e$ e roteia tokens pós-atuação para sagas de salvamento direto da Segunda Lei.
+\end{itemize}
+
+\section{Os Quatro Pilares Constitucionais e o Bicameralismo Ortogonal Harmonizados com $V_i(t) = 1 + R_i(t)$}
+\label{sec:ch4-bicameralism}
+
+Para substituir referências vagas a ``regras de governança'' por um esquema exato e verificável, a
+síntese Horizonte v3.2 (\texttt{D6} / \S3.5) estrutura toda constituição de nó de Camada~5 em torno
+dos \textbf{Quatro Pilares Constitucionais} (Tabela~\ref{tab:ch4-four-pillars}):
+\begin{enumerate}
+\item \textbf{Pilar I --- Alocação de Superfície (\texttt{collective:SurfaceAllocationPolicy}):}
+        Governa multiplexação por divisão de tempo, baias espaciais, TTLs finitos de arrendamento e
+        orçamentos de fronteira do Nó Envolvente (\texttt{cB}, \texttt{mW}, \texttt{mK}, \texttt{mm})
+        entre atividades concorrentes. Por exemplo, o Pilar~I aloca $8{.}500\,\mathrm{bp}$ ($85\%$)
+        das horas de forno da padaria para produção verificada de pães básicos do bairro e reserva
+        $1{.}500\,\mathrm{bp}$ ($15\%$) em horários fora de pico para as receitas experimentais de
+        \textit{montage} da \texttt{Dra.\_Sofia} (\texttt{D4}), enquanto aloca janelas diurnas de
+        alto decibel para a Marcenaria e janelas noturnas de baixo ruído para o Estúdio de
+        Gravação.
+\item \textbf{Pilar II --- Capacidades de Trabalho (\texttt{collective:WorkCapabilityMatrix}):}
+        Mapeia classes de risco de tarefas BPMN da Camada~4 para credenciais de segurança
+        \texttt{BBS+} exigidas e resolve o Paradoxo da Partida Fria do Aprendiz
+        ($R_i(0) = 0 \to R_i(t) > 0$) via tarefas preparatórias Nível-0 sem supervisão e
+        intertravamentos em hardware de dupla chave com mentor Nível-1
+        (Capítulo~\ref{ch:l5-hardware-custody}).
+\item \textbf{Pilar III --- Voz de Processo (\texttt{collective:ProcessVoiceCharter}):}
+        Mantém o registro de membresia do nó $\mathcal{M}_{\mathrm{node}}$ ($N_s$), avalia o peso
+        unificado de voto $V_i(t) = B + R_i(t) = 1 + R_i(t)$
+        ($V_{i,\mathrm{bp}}(t) = 10{.}000 + R_{i,\mathrm{bp}}(t)$) com meia-vida $\tau_{1/2}$ e
+        quórum de piso de segurança $R_{\min,\mathrm{safety}}$, impõe proteção de Equilíbrio Dormente
+        e limita delegações acíclicas de democracia líquida ($W_{\mathrm{delegated},j} \le
+        2{.}000\,\mathrm{bp}$ [$20\%$] com anulação imediata de latência zero por cédula direta).
+\item \textbf{Pilar IV --- Regras de Jurisprudência (\texttt{collective:JurisprudenceEngine}):}
+        Codifica a Jurisprudência de Duas Velocidades: TTLs finitos na \textbf{Via Rápida} e
+        preempção em milissegundos por risco físico na Camada~2 pareados com descompilação ascendente
+        na \textbf{Via Lenta} para um Cartão de \textit{Semantic Diff} na Camada~6 e compilação
+        descendente para um precedente permanente de preempção BPMN na Camada~4
+        (Capítulo~\ref{ch:l5-sanctuary-justice}).
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\caption{Os Quatro Pilares Constitucionais de um Nó de Camada~5 no \texttt{col-kmsd} (v3.2)}
+\label{tab:ch4-four-pillars}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Pilar} & \textbf{Namespace JSON-LD} & \textbf{Domínio Constitucional} & \textbf{Regra Representativa em Ponto Fixo} \\
+\midrule
+Pilar I: Alocação de Superfície & \texttt{collective:SurfaceAllocationPolicy} & Baias espaciais, janelas TDM, orçamentos de fronteira & $8500\,\mathrm{bp}$ básicos / $1500\,\mathrm{bp}$ \textit{montage}; \texttt{cB}/\texttt{mW} diurno \\
+Pilar II: Capacidades de Trabalho & \texttt{collective:WorkCapabilityMatrix} & Classes de risco, VCs \texttt{BBS+}, aprendizagem & Prep.\ Nível-0 ($R_i=0$ OK) $\to$ Dupla chave UWB $\le 2000\,\mathrm{mm}$ \\
+Pilar III: Voz de Processo & \texttt{collective:ProcessVoiceCharter} & Cadastro $N_s$, $V_i(t)=1+R_i(t)$, $\tau_{1/2}$, delegação & $B=10{.}000\,\mathrm{bp}$ não decrescente + $R_{i,\mathrm{bp}}(t)$; $N_s > R_{\max}+2$ \\
+Pilar IV: Jurisprudência & \texttt{collective:JurisprudenceEngine} & Preempção Via Rápida \& Diffs Semânticos Via Lenta & \texttt{lease\_ttl\_ms} finito; nível de risco L2 $\ge 900 \succ$ silêncio \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{Harmonizando o Bicameralismo Ortogonal com $V_i(t) = B + R_i(t) = 1 + R_i(t)$}
+
+Quando um gatilho de fronteira ou proposta de política genuinamente exige julgamento humano coletivo,
+o \texttt{col-kmsd} unifica o \textbf{Bicameralismo Ortogonal} \parencite{ostrom2010,buck2007sociocracy}
+diretamente com o vetor de estado de cada membro $(B_{\mathrm{bp}} = 10{.}000,\; R_{i,\mathrm{bp}}(t))$:
+
+\begin{enumerate}
+\item \textbf{Projeção da Câmara do Comum ($B = 1 = 10{.}000\,\mathrm{bp}$) e Apuração Geral Combinada ($V_i(t) = 1 + R_i(t)$):}
+        Todo membro admitido $i \in \mathcal{M}_{\mathrm{node}}$ ($|\mathcal{M}_{\mathrm{node}}| = N_s$)
+        detém a base não decrescente $B_{\mathrm{bp}} = 10{.}000$. A governança geral do nó e as
+        emendas de fluxos de trabalho são avaliadas pelo peso combinado
+        $V_{i,\mathrm{bp}}(t) = 10{.}000 + R_{i,\mathrm{bp}}(t)$ (garantindo imunidade ao Sequestro
+        de Nó Dormente quando $R_i(t) \to 0$), enquanto os fins fundamentais da comunidade
+        (toques de recolher acústicos, tetos de compensação de contas $\Phi_t$, bolsas culturais,
+        vetos éticos de projeto e emendas ao Núcleo Entrincheirado) exigem aprovação concomitante na
+        apuração puramente igualitária $B = 10{.}000\,\mathrm{bp}$ (1 pessoa, 1 voto, não delegável)
+        da Câmara do Comum.
+\item \textbf{Projeção da Câmara de Guardiões ($R_{i,\mathrm{bp}}(t) \ge R_{\min,\mathrm{safety}}$):}
+        Portões críticos de segurança para calibração de hardware de Camadas~2/3 e rubricas de alto
+        risco exigem aprovação concomitante na apuração combinada $V_i(t) = 1 + R_i(t)$ \textbf{e}
+        um limiar mínimo de zeladoria técnica $\sum_{i \in \text{Sim}} R_{i,\mathrm{bp}}(t) \ge
+        R_{\min,\mathrm{safety}}$ entre Guardiões certificados---assegurando que recém-chegados não
+        certificados não possam votar para desabilitar válvulas de alívio de pressão de caldeira ou
+        limites de torque de eixo-árvore CNC. De modo crítico, $R_{i,\mathrm{bp}}(t)$ é
+        \textbf{estritamente particionada por domínio de ofício} e \textbf{jamais compra bens
+        pessoais ou prioridade de sobrevivência}.
+\end{enumerate}
+
+\subsection{Decaimento Sazonal por Meia-Vida, Teto Sublinear de \texttt{800 bp} e Delegação em 1 Salto}
+
+Para derrotar o entrincheiramento de fundadores e a Lei de Ferro da Oligarquia de \textcite{michels1911},
+toda pontuação de domínio $\mathcal{R}_d$ obedece a duas restrições em ponto fixo:
+\begin{enumerate}
+\item \textbf{Decaimento Sazonal Exponencial por Meia-Vida:} Fora de um Escudo ativo de
+        Licença-Cuidado ou Emérito, $\mathcal{R}_d(t + \Delta t) = \lfloor \mathcal{R}_d(t) \cdot
+        2^{-\Delta t / \tau_{1/2}} \rfloor_{\mathrm{bp}}$ ($\tau_{1/2} = 31{.}536{.}000\,\mathrm{s}$
+        [1~ano]), garantindo que a governança reflita Guardiões ativos e não aposentados ausentes.
+\item \textbf{Ponderação Logarítmica Côncava e Teto de \texttt{800 bp} (8\%) na Câmara:} A posição
+        pessoal bruta mapeia-se através de um logaritmo inteiro côncavo limitado em
+        \texttt{sublinearCapBp = 8000}, e nenhuma pessoa guardiã isolada (mesmo somando delegações
+        líquidas sazonais entrantes em 1~salto $A \to B$, sendo cadeias transitivas $A \to B \to C$
+        estritamente proibidas) pode jamais deter mais de \textbf{$\mathcal{W}_{\max\_\mathrm{share}}
+        = 800\,\mathrm{bp}$ ($8{,}00\%$)} do peso total de voto na Câmara de Guardiões em qualquer
+        domínio $d$.
+\end{enumerate}
+
+\begin{theorem}[Cota Mínima de Coalizão Antioligárquica]
+\label{thm:ch4-anti-oligarchy}
+Em qualquer Câmara de Guardiões de domínio com $N \ge 13$ Guardiões ativos credenciados sujeitos ao
+teto de cota efetiva individual $w_i \le 800\,\mathrm{bp}$ ($8\%$), aprovar uma rubrica técnica
+ordinária ($6{.}000\,\mathrm{bp}$ / $60\%$) exige ao menos $\lceil 6{.}000 / 800 \rceil = 8$
+Guardiões distintos concordantes, e aprovar uma Metarregra ($6{.}600\,\mathrm{bp}$ / $66\%$) exige ao
+menos $\lceil 6{.}600 / 800 \rceil = 9$ Guardiões distintos; nenhuma panelinha de $\le 7$ veteranos
+seniores consegue jamais capturar unilateralmente uma guilda de domínio.
+\end{theorem}
+
+\begin{proof}
+Para qualquer coalizão $K$ de $|K| = k$ Guardiões (incluindo quaisquer delegações limitadas de
+1~salto absorvidas na cota limitada de cada delegado $w_i \le 800\,\mathrm{bp}$), o peso total da
+coalizão satisfaz $\sum_{i \in K} w_i \le 800\,k$ pontos-base. Atingir $6{.}000\,\mathrm{bp}$ exige
+$800\,k \ge 6{.}000 \implies k \ge 7{,}5 \implies k \ge 8$; atingir $6{.}600\,\mathrm{bp}$ exige
+$800\,k \ge 6{.}600 \implies k \ge 8{,}25 \implies k \ge 9$.
+\end{proof}
+
+\section{Três Níveis de Regras Constitucionais e Painéis por Sorteio VRF}
+\label{sec:ch4-tiers-sortition}
+
+Por fim, o \texttt{col-kmsd} protege direitos fundantes contra maiorias transitórias enquanto alivia
+assembleias plenárias de trabalhos recursais rotineiros por meio de \textbf{Três Níveis de Regras
+Constitucionais} e \textbf{Três Instituições de Sorteio VRF}
+(Figura~\ref{fig:ch4-bicameral-sortition} e Listagem~\ref{lst:ch4-bicameral-quorum}):
+
+\begin{itemize}
+\item \textbf{Nível I --- Núcleo Entrincheirado (Dupla Supermaioria $8{.}000\,\mathrm{bp}$ + Resguardo de $60\,\mathrm{d}$ + Assembleia Presencial):}
+        Protege o $B_{\mathrm{baseline}}$ incondicional, $F_{\mathrm{eco}}$, a Saída Incondicional,
+        a Não Violência, a Proibição da Biometria e Zero Confisco Algorítmico (\textit{Slashing}).
+        Autoentrincheirado pelo \textit{Invariante de Limiar} (emendar a própria regra de emenda
+        exige Nível~I).
+\item \textbf{Nível II --- Metarregras (Dupla Supermaioria $6{.}600\,\mathrm{bp}$ + Resguardo de $30\,\mathrm{d}$ + Cerca de Chesterton):}
+        Governa cartas de conselho, $\tau_{1/2}$ e limites de crédito por anel. Seguindo
+        \textcite{chesterton1929}, toda Metarregra vincula um \textbf{Registro de Fundamento}
+        (\textit{Rationale Record}) assinado declarando a falha histórica que previne, além de uma
+        data obrigatória de revisão/expiração.
+\item \textbf{Nível III --- Política Ordinária:} Envelopes permanentes de ativos e adições de projetos,
+        governados via consentimento assíncrono \parencite{buck2007sociocracy} ou coassinatura de
+        domínio.
+\item \textbf{Três Micropainéis por Sorteio VRF \parencite{fishkin1991,sintomer2010sortition,wales2015future}:}
+        Funções Aleatórias Verificáveis criptográficas \parencite{micali1999vrf} sorteiam painéis
+        cidadãos escalonados de 3~a~7 pessoas: (1)~\textbf{Conselhos de Revisão por Sorteio}
+        (emitindo liminares suspensivas se uma política ordinária violar o Nível~I);
+        (2)~\textbf{Painéis de Gerações Futuras} (convocados em propostas florestais ou
+        arquitetônicas $>25\text{ anos}$ usando projeções do Oasis \texttt{L1b}, detendo veto
+        suspensivo de 1~ano); e (3)~\textbf{Painéis Biorregionais por Sorteio} (mediando disputas de
+        tratados entre nós).
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    node distance=0.8cm and 1.2cm,
+    box/.style={draw, rounded corners=3pt, thick, align=center, font=\footnotesize, minimum height=1.0cm, inner sep=5pt},
+    arr/.style={-{Stealth[length=2.3mm]}, thick}
+]
+    \node[box, fill=green!8, minimum width=4.4cm] (env) {\textbf{Envelopes Permanentes de Ativos}\\ $>99\%$ dos Fluxos Autoliquidados\\ Coalescedor de Devoluções em Voo Único};
+    \node[box, fill=blue!7, right=1.1cm of env, yshift=0.75cm, minimum width=4.2cm] (commons) {\textbf{Câmara do Comum (Fins)}\\ $10{.}000\,\mathrm{bp}$ 1p1v $\cdot$ Não Delegável};
+    \node[box, fill=cyan!9, right=1.1cm of env, yshift=-0.75cm, minimum width=4.2cm] (steward) {\textbf{Câmara de Guardiões (Meios)}\\ Domínio $\mathcal{R}_d$ $\cdot$ Cota $\le 800\,\mathrm{bp}$};
+    \node[box, fill=orange!9, right=1.1cm of commons, yshift=-0.75cm, minimum width=4.0cm] (vrf) {\textbf{Painéis por Sorteio VRF}\\ Revisão $\cdot$ Gerações Futuras ($>25\mathrm{a}$)\\ Checagem de Fundamento Chesterton};
+
+    \draw[arr] (env.east) -- node[above, sloped, font=\scriptsize] {Gatilho de Fronteira} (commons.west);
+    \draw[arr] (env.east) -- node[below, sloped, font=\scriptsize] {Rubrica de Segurança} (steward.west);
+    \draw[arr] (commons.east) -- (vrf.north west);
+    \draw[arr] (steward.east) -- (vrf.south west);
+\end{tikzpicture}%
+}
+\caption{Fluxo de governança intranó: envelopes permanentes absorvem $>99\%$ do tráfego operacional, enquanto gatilhos de fronteira roteiam limpidamente por câmaras ortogonais e checagens de sorteio VRF.}
+\label{fig:ch4-bicameral-sortition}
+\end{figure}
+
+\begin{lstlisting}[language=C++,caption={Quórum bicameral em ponto fixo, teto antioligarquia de 800 bp e avaliador de nível de regra no \texttt{col-kmsd}.},label={lst:ch4-bicameral-quorum}]
+#include <cstdint>
+#include <span>
+
+namespace collective::l5 {
+
+enum class ConstitutionalRuleTier : uint8_t {
+    ORDINARY_POLICY = 1, // Limiar de dominio / consentimento (6000 bp)
+    META_RULE       = 2, // 6600 bp ambas camaras + 30d resguardo + CID de Fundamento
+    ENTRENCHED_CORE = 3  // 8000 bp ambas camaras + 60d resguardo + quorum presencial
+};
+
+struct alignas(8) StewardChamberBallot {
+    uint64_t voter_pairwise_did_hash{0};
+    uint32_t capped_domain_weight_bp{0}; // Pre-limitado; reverificado <= 800 bp cota
+    uint8_t  vote_yes{0};                // 1 = ratificar, 0 = opor-se
+    uint8_t  delegation_hops{0};         // Deve ser <= 1 (cadeias transitivas proibidas)
+    uint8_t  reserved_pad[2]{0};
+};
+static_assert(sizeof(StewardChamberBallot) == 16);
+
+[[nodiscard]] constexpr bool EvaluateBicameralProposalPass(
+    ConstitutionalRuleTier tier,
+    uint32_t commons_yes_count,
+    uint32_t commons_total_count,
+    std::span<const StewardChamberBallot> steward_ballots,
+    uint64_t elapsed_cooloff_sec,
+    bool has_rationale_record_cid,
+    bool physical_assembly_attested) noexcept
+{
+    if (commons_total_count == 0U || steward_ballots.empty()) return false;
+    uint64_t req_bp = 6000ULL;
+    if (tier == ConstitutionalRuleTier::META_RULE) {
+        if (elapsed_cooloff_sec < 2592000ULL || !has_rationale_record_cid) return false;
+        req_bp = 6600ULL;
+    } else if (tier == ConstitutionalRuleTier::ENTRENCHED_CORE) {
+        if (elapsed_cooloff_sec < 5184000ULL || !physical_assembly_attested) return false;
+        req_bp = 8000ULL;
+    }
+
+    const uint64_t commons_yes_bp =
+        (static_cast<uint64_t>(commons_yes_count) * 10000ULL) / commons_total_count;
+    if (commons_yes_bp < req_bp) return false;
+
+    uint64_t total_w = 0ULL;
+    for (const auto& b : steward_ballots) {
+        if (b.delegation_hops > 1U) return false;
+        total_w += b.capped_domain_weight_bp;
+    }
+    if (total_w == 0ULL) return false;
+
+    uint64_t capped_yes_w = 0ULL;
+    uint64_t capped_tot_w = 0ULL;
+    for (const auto& b : steward_ballots) {
+        // Impoe teto de cota <= 800 bp (8,00%) por Guardiao individual na camara
+        const uint64_t max_share_w = (total_w * 800ULL) / 10000ULL;
+        const uint64_t eff_w = (b.capped_domain_weight_bp > max_share_w && max_share_w > 0ULL)
+                                   ? max_share_w : b.capped_domain_weight_bp;
+        capped_tot_w += eff_w;
+        if (b.vote_yes != 0U) capped_yes_w += eff_w;
+    }
+    return ((capped_yes_w * 10000ULL) / capped_tot_w) >= req_bp;
+}
+
+} // namespace collective::l5
+\end{lstlisting}
+
+\begin{invariant}[Zero Delegação Transitiva e Fundamento Obrigatório de Chesterton]
+\label{inv:ch4-meta-rule}
+Em todas as câmaras da Camada~5: (i)~votos da Câmara do Comum satisfazem $\mathtt{delegation\_hops}
+\equiv 0$; (ii)~delegações na Câmara de Guardiões satisfazem $\mathtt{delegation\_hops} \le 1$ com
+cota efetiva pós-delegação $\le 800\,\mathrm{bp}$; e (iii)~nenhuma Metarregra de Nível~II compila em
+um \texttt{PolicyBundle\_CID} ativo sem um \texttt{rationale\_record\_cid} não nulo e carimbo
+finito de revisão.
+\end{invariant}
+
+Tendo mostrado como um único nó governa centenas de fluxos internos simultâneos com serenidade,
+escalamos para fora no Capítulo~\ref{ch:l5-bpvp-federation} rumo à federação internós: como nós
+autônomos roteiam capacidades, ratificam tratados ricardianos e coordenam-se em bacias
+hidrográficas por meio do Protocolo Vetor-Caminho Biorregional.

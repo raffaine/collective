@@ -1,0 +1,768 @@
+\chapter{Execução Sem Estado, Concessões de Recursos e Preempção em Cinco Níveis}
+\label{ch:state-leases}
+
+\epigraph{Um orquestrador que entesoura memória autoritativa em silício volátil está a um fio frouxo de distância da amnésia ou da dupla atuação. A durabilidade pertence ao livro-contábil; a disciplina pertence à concessão; a moderação pertence ao piso de prioridade.}{---Notas de Confiabilidade de Sistemas, Abrigo Solar do Lote~402}
+
+No Capítulo~\ref{ch:bilateral-membrane}, selamos o \texttt{col-execd} atrás de dois soquetes
+POSIX e o despimos das identidades dos cidadãos; no Capítulo~\ref{ch:wasm-engine}, compilamos
+grafos declarativos BPMN~2.0 em módulos WebAssembly determinísticos e livres de ponto
+flutuante que avançam quadros de ficha de 64 bytes a $10\,\mathrm{Hz}$. Uma terceira questão
+fundamental agora se impõe: \textit{onde mora a verdade quando a energia oscila, quando
+dois fluxos avançam sobre a mesma bancada física no mesmo milissegundo ou quando três dias
+de tempestade contínua e tempo fechado no Alto Tietê drenam o banco de baterias de fosfato
+de ferro-lítio ($\mathrm{LiFePO_4}$) de $48\,\mathrm{V}$ do assentamento?}
+
+Em hardware de borda garimpado com horizonte de vinte anos e alimentado por microrredes
+renováveis intermitentes, subtensões, pânicos de kernel, reinicializações por cão de guarda
+(\textit{watchdog}) e enlaces LoRa rompidos são clima operacional ordinário, não catástrofes
+raras. Se o \texttt{col-execd} mantivesse progresso autoritativo de fluxos ou travas de
+recursos exclusivamente dentro de sua própria RAM volátil, um \texttt{SIGKILL} inesperado ou
+uma queda no barramento CC no meio de um tique infligiria um de dois perigos físicos ao
+reiniciar: ou esquecer um envelope ativo de irrigação (deixando uma solenoide aberta até o
+estouro de tempo em hardware), ou reexecutar um passo já concluído (dosando um canteiro duas
+vezes ou liquidando em duplicidade uma transferência de Canal Bilateral de Compensação).
+Igualmente perigoso, como demonstrou a auditoria do nosso Conselho sobre o protótipo Oasis
+(Teto~\#5), rodar dezenas de fluxos concorrentes sem ordenação formal de travas convida
+interbloqueios clássicos por espera circular entre bocas de fogão compartilhadas, bancadas
+de marcenaria e carrinhos de mão \parencite{coffman1971deadlocks}.
+
+Este capítulo especifica os cinco mecanismos pelos quais a Camada~4 alcança durabilidade à
+prova de falhas, ausência matemática de interbloqueios, coexistência espacial policêntrica e
+priorização termodinâmica da sobrevivência:
+\begin{enumerate}
+\item \textbf{Execução Sem Estado Sobre a Camada~3 (\texttt{col-storaged}):} Tratar a arena
+        em cache L1 do \texttt{col-execd} estritamente como uma projeção efêmera e
+        reconstruível sobre quadros atômicos \texttt{BatchStepCommit} persistidos em
+        registros antecipados de escrita (WAL) do RocksDB, Tipos de Dados Replicados Livres
+        de Conflitos (CRDTs) Automerge/Yrs e Merkle-DAGs InterPlanetary Linked Data (IPLD)
+        endereçados por conteúdo \parencite{shapiro2011crdt,kleppmann2017designing}.
+\item \textbf{Ordenação Lexicográfica de \texttt{L3ResourceLeaseLock}:} Eliminar
+        interbloqueios de Coffman por construção através de quatro classes canônicas de
+        recursos físicos, fortificados por expirações Time-To-Live (TTL) pelo Relógio
+        Lógico Híbrido (HLC) e fichas monotônicas de cercamento
+        \parencite{kulkarni2014logical}.
+\item \textbf{Concessões de Fronteira do Hipervisor de Nó Envolvente e Jurisprudência de Duas Velocidades (\texttt{CCI-4}, \texttt{D5}, \texttt{D6}):}
+        Envolver múltiplos nós policêntricos colocalizados da Camada~5 ($N=1$ Estúdio Solo,
+        $N=1$ Bancada de Fabricação, $N=4$ Lar Comunitário) dentro de um \textbf{Hipervisor
+        de Nó Envolvente} fractal e cego ao domínio (\textit{Sala/Edificação $\to$
+        Rua/Microrrede $\to$ Bacia Hidrográfica Biorregional}) que substitui $O(K^2)$
+        tratados políticos bilaterais por $O(K)$ concessões de fronteira física cegas ao
+        domínio (\texttt{EnvelopingBoundaryLeaseV50}) governadas por preempção de perigo em
+        Via Rápida na Camada~2 e compilação de precedentes por Diff Semântico em Via Lenta.
+\item \textbf{A Fila Constitucional de Prioridades em Cinco Níveis e Descarte por SoC:}
+        Impor precedência estrita de sobrevivência ecológica e humana
+        ($F_{\mathrm{eco}} \succ B_{\mathrm{baseline}} \succ \mathrm{AjudaMútua} \succ \mathrm{Discricionário} \succ \mathrm{Exportação}$)
+        por meio de curvas de histerese com gatilho de Schmitt para o orçamento de
+        combustível e corte em um único tique das exportações de Nível~5.
+\item \textbf{Controle de Admissão com Horizonte Antecipado:} Verificar perfis térmicos e
+        biológicos de lote de múltiplas horas contra trajetórias conservadoras P90 de
+        geração solar e armazenamento \textit{antes} de cruzar fronteiras irreversíveis de
+        atuação física.
+\end{enumerate}
+
+\section{Execução Sem Estado Sobre a Camada 3 (\texttt{col-storaged})}
+\label{sec:ch3-stateless-execution}
+
+O invariante cardeal de durabilidade da Camada~4 é enganosamente simples: \textbf{o
+\texttt{col-execd} mantém zero estado durável autoritativo em RAM volátil}. Embora o
+\texttt{col-execd} mantenha arranjos quentes de \texttt{BpmnTokenFrame} alinhados ao cache
+e bitsets executáveis em memória estática para atingir varreduras de tique abaixo do
+milissegundo a $10\,\mathrm{Hz}$, cada byte dessa arena é uma cópia em cache descartável da
+cabeça efetivada armazenada dentro da Camada~3 (\texttt{col-storaged}).
+
+Formalmente, cada tique $t$ de $100\,\mathrm{ms}$ do \texttt{col-execd} é um redutor puro e
+determinístico de transição de estado:
+\begin{equation}
+\mathcal{R}_{\mathrm{L4}}\!\left( S_{t-1}^{\mathrm{L3}}, \, \mathcal{I}_t^{\mathrm{L5}}, \, t_{\mathrm{HLC}} \right) \longrightarrow \mathrm{BatchStepCommit}_t,
+\label{eq:ch3-stateless-reducer}
+\end{equation}
+onde $S_{t-1}^{\mathrm{L3}}$ é o instantâneo Merkle verificado da Camada~3 no tique $t-1$,
+$\mathcal{I}_t^{\mathrm{L5}}$ é a sequência ordenada de quadros de comando ratificados da
+Camada~5 drenada de \texttt{l4\_l5.sock} no início do tique $t$, e
+$\mathrm{BatchStepCommit}_t$ é um único quadro binário autocontido de transação transmitido
+para baixo sobre \texttt{l3\_l4.sock}.
+
+\subsection{Três Estratos de Armazenamento Atrás de \texttt{l3\_l4.sock}}
+
+Quando o \texttt{col-storaged} recebe um quadro \texttt{BatchStepCommit} através de
+\texttt{/run/collective/ipc/l3\_l4.sock}, ele efetiva o quadro através de três estratos
+complementares de armazenamento projetados para distintas propriedades de concorrência e
+replicação:
+
+\begin{enumerate}
+\item \textbf{Write-Ahead Log (WAL) do RocksDB para Serialização Atômica Local:} Todas as
+        transições de estado de fichas (deltas de \texttt{BpmnTokenFrame}), aquisições e
+        liberações exclusivas de concessões de recursos (\texttt{L3ResourceLeaseLock}),
+        transferências bilaterais de microjoules \texttt{BCC} (\texttt{PairwiseBccChannel}
+        em \texttt{storaged\_engine.hpp}) e envelopes de saída de atuação de hardware
+        (\texttt{ActuationEnvelopeV1}) são empacotados em um único \texttt{WriteBatch} do
+        RocksDB descarregado em grupo via \texttt{fdatasync()}. Ou todo o lote do tique de
+        $100\,\mathrm{ms}$ torna-se durável em flash não volátil, ou---se a energia falhar
+        no meio da escrita---a validação de quadros por CRC-32C trunca limpamente a cauda
+        parcial na reinicialização, deixando $S_{t-1}^{\mathrm{L3}}$ intacto.
+\item \textbf{Registradores CRDT Automerge / Yrs para Mesclagem Tolerante a Partições:}
+        Estruturas compartilhadas de estado que admitem atualizações concorrentes de
+        múltiplos escritores entre subnós ou pares de bairro---como projeções ambientais de
+        telemetria, registros de difusão de sinais (\texttt{sig:*}), ofertas de excedentes
+        (\texttt{L3SurplusOffer}) e alimentações meteorológicas em malha
+        (\texttt{L3MeshWeatherEvent})---são codificadas como CRDTs baseados em estado e em
+        operação (Conjuntos de Elementos Último-Escritor-Vence delimitados por carimbos HLC,
+        Contadores Positivo-Negativo quando lícito e Mapas Observe-Remove)
+        \parencite{shapiro2011crdt}. Quando um enlace rompido do abrigo da horta se
+        restabelece, os registradores CRDT convergem deterministicamente sem viagens de
+        coordenação.
+\item \textbf{Pontos de Verificação IPLD Merkle-DAG Endereçados por Conteúdo:} A cada
+        $N_{\mathrm{chk}} = 10$ tiques ($1{,}0\,\mathrm{s}$)---e imediatamente após
+        qualquer disparo de piso de Nível~1, marco de tratado ricardiano ou ratificação de
+        artefato de software (\texttt{MerkleArtifactRecord} em
+        \texttt{storaged\_engine.hpp})---o \texttt{col-storaged} sela a árvore de estado em
+        uma raiz Merkle IPLD SHA-256 endereçada por conteúdo $\mathrm{CID}_t$. Esse DAG
+        imutável ancora trilhas criptográficas de auditoria e verificação entre nós de Prova
+        de Trabalho Termodinâmico (PoTW).
+\end{enumerate}
+
+\begin{lstlisting}[language=C++,caption={Cabeçalho atômico \texttt{BatchStepCommitHeader} transmitido através de \texttt{l3\_l4.sock} ao final de cada tique de $10\,\mathrm{Hz}$.},label={lst:ch3-batch-commit}]
+struct alignas(8) BatchStepCommitHeader {
+    uint64_t tick_id{0};                // Indice monotonico do tique de 10 Hz (8B)
+    uint64_t commit_hlc{0};             // Carimbo HLC da fronteira do tique (8B)
+    uint64_t orchestrator_epoch{0};     // Incrementado a cada partida do col-execd (8B)
+    uint8_t  prev_merkle_root[32]{0};   // Resumo SHA-256 esperado da cabeca L3 (32B)
+    uint16_t token_delta_count{0};      // Registros BpmnTokenFrame modificados (2B)
+    uint16_t lease_op_count{0};         // Ops de aquisicao/liberacao L3ResourceLeaseLock (2B)
+    uint16_t envelope_emit_count{0};    // Registros ActuationEnvelopeV1 de saida (2B)
+    uint16_t signal_emit_count{0};      // Emissoes intrano sig:* / corr na L3 (2B)
+};
+static_assert(sizeof(BatchStepCommitHeader) == 64, "Commit header fits 1 cache line.");
+static_assert(alignof(BatchStepCommitHeader) == 8, "Commit header is 8-byte aligned.");
+\end{lstlisting}
+
+\subsection{Recuperação de Falhas Livre de Cérebro Dividido Após \texttt{SIGKILL} ou Subtensão}
+
+Suponha que um eletricista desarme acidentalmente o disjuntor que alimenta
+\texttt{node-01:office-coordinator}, ou que o exterminador de falta de memória do Linux
+entregue um \texttt{SIGKILL} ao \texttt{col-execd} no meio de um tique enquanto o
+\texttt{col-storaged} permanece vivo (ou após todo o SBC reiniciar a partir de energia
+desligada). Como a Pilha Soberana impede dupla atuação por cérebro dividido
+(\textit{split-brain})?
+
+Ao iniciar, o \texttt{col-execd} executa um \textbf{Aperto de Mão Determinístico de
+Re-hidratação a Frio} em quatro passos sobre \texttt{l3\_l4.sock} antes de habilitar seu
+laço de temporização a $10\,\mathrm{Hz}$:
+
+\begin{enumerate}
+\item \textbf{Salto de Época e Cercamento de Escritores Obsoletos:} O \texttt{col-execd}
+        envia \texttt{L3\_HELLO\_REHYDRATE} ao \texttt{col-storaged}. A Camada~3 incrementa
+        atomicamente o contador persistente \texttt{orchestrator\_epoch} no RocksDB e
+        retorna a nova época $E_{\mathrm{new}}$ junto à última
+        \texttt{prev\_merkle\_root} efetivada e ao \texttt{tick\_id}. Qualquer pacote IPC
+        atrasado portando um \texttt{orchestrator\_epoch} antigo $< E_{\mathrm{new}}$ é
+        incondicionalmente descartado pelo \texttt{col-storaged}.
+\item \textbf{Transmissão em Fluxo para a Arena sem Alocação:} O \texttt{col-storaged}
+        transmite todos os registros ativos \texttt{BpmnTokenFrame} de 64 bytes
+        ($N \le 32\,768$, no máximo $2\,\mathrm{MiB}$ mesmo em um campus do Estágio~3)
+        diretamente para a arena alinhada do \texttt{col-execd}, reconstruindo os cinco
+        conjuntos de bits executáveis por nível de prioridade em $< 5\,\mathrm{ms}$.
+\item \textbf{Reconciliação de Escalonamentos Ascendentes Pendentes:} O \texttt{col-execd}
+        consulta \texttt{l4\_l5.sock} com os \texttt{yield\_id}s determinísticos de todas
+        as fichas no estado \texttt{YIELDED\_UPWARD\_L5}. Como \texttt{yield\_id} é
+        derivado deterministicamente de \texttt{(instance\_id, current\_node\_idx,
+        step\_epoch\_seq)}, a Camada~5 deduplica de forma idempotente qualquer
+        \texttt{UpwardYieldPacket} retransmitido.
+\item \textbf{Continuidade Idempotente de Envelopes na Camada~2:} Estruturas
+        \texttt{ActuationEnvelopeV1} de saída carregam \texttt{(target\_register\_id,
+        instance\_id, step\_epoch\_seq)} como chave de idempotência. Mesmo que a energia
+        caia imediatamente \textit{depois} que o \texttt{col-storaged} efetivou o tique
+        $t$, o \texttt{col-execd} retoma limpamente no tique $t+1$; se a energia falhar
+        \textit{antes} da efetivação, recomputar o tique $t$ contra $S_{t-1}^{\mathrm{L3}}$
+        produz o quadro \texttt{BatchStepCommit} exatamente idêntico byte a byte.
+\end{enumerate}
+
+\begin{invariant}[Equivalência Observacional na Recuperação de Falhas]
+\label{inv:ch3-crash-equivalence}
+Seja $\mathcal{H}_{\mathrm{clean}}$ a sequência de estados efetivados da Camada~3
+$\{S_0, S_1, \dots, S_K\}$ produzida por uma execução ininterrupta do \texttt{col-execd}, e
+seja $\mathcal{H}_{\mathrm{crash}}$ uma execução submetida a falhas arbitrárias de parada
+(\texttt{SIGKILL} ou perda de energia) entre ou durante quaisquer tiques, seguidas por
+Re-hidratação a Frio junto ao \texttt{col-storaged}. Para idênticas entradas de sensores da
+Camada~3 e quadros de governança da Camada~5 indexados por tique HLC,
+$\mathcal{H}_{\mathrm{crash}}$ efetiva exatamente a mesma sequência de raízes Merkle
+$\{\mathrm{CID}_0, \dots, \mathrm{CID}_K\}$ com zero débitos duplicados de recursos e
+zero envelopes duplicados de atuação.
+\end{invariant}
+
+\section{Eliminando Interbloqueios de Coffman via \texttt{L3ResourceLeaseLock} Lexicográfico}
+\label{sec:ch3-resource-leases}
+
+Em um Nó Soberano de alta densidade rodando mais de $200$ fluxos concorrentes, a disputa por
+aparatos físicos escassos é a regra, e não a exceção. Considere dois fluxos despertando no
+mesmo tique matinal no Lote~402:
+\begin{itemize}
+\item O Fluxo~$W_A$ (\texttt{wf.hearth.simmer\_bone\_broth}) necessita de $8{,}6\,\mathrm{MJ}$
+        de exergia de bateria, da \textbf{Boca de Indução~\#1} e da \textbf{Marmita Térmica
+        de Inox~\#2}.
+\item O Fluxo~$W_B$ (\texttt{wf.hearth.pasteurize\_pea\_soup}) já detém a \textbf{Marmita
+        Térmica de Inox~\#2} e agora solicita a \textbf{Boca de Indução~\#1} mais
+        $4{,}2\,\mathrm{MJ}$ de exergia de bateria.
+\end{itemize}
+Se $W_A$ travar a Boca de Indução~\#1 primeiro e bloquear esperando a Marmita Térmica de
+Inox~\#2 enquanto $W_B$ segura a Marmita Térmica de Inox~\#2 e bloqueia esperando a Boca de
+Indução~\#1, ambos os fluxos congelam em um interbloqueio clássico por espera circular até
+que o caldo estrague na panela.
+
+Recorde as quatro condições necessárias e suficientes para interbloqueio de sistema
+estabelecidas por \textcite{coffman1971deadlocks}: (1) \textit{Exclusão Mútua}, (2)
+\textit{Posse e Espera} (\textit{Hold and Wait}), (3) \textit{Não Preempção} e (4)
+\textit{Espera Circular}. Na orquestração ciberfísica, não podemos abolir a Exclusão Mútua
+(duas panelas não podem ocupar a mesma bobina de indução simultaneamente), nem podemos
+preemptar casualmente uma sustentação de pasteurização térmica a meio caminho sem arruinar
+a biomassa física. A Camada~4, portanto, derrota o interbloqueio matematicamente ao
+\textbf{quebrar simultaneamente Posse-e-Espera (por passo) e Espera Circular (entre passos)}
+por meio da ordenação lexicográfica canônica de concessões de recursos
+\parencite{dennis1966programming,coffman1971deadlocks}.
+
+\subsection{As Quatro Classes Canônicas de Recursos e a Ordem Total $\prec_{\mathrm{res}}$}
+
+Toda entidade física ou termodinâmica reservável na Camada~3 pertence a um de quatro
+estratos \textbf{\texttt{ResourceClass}} estritamente ordenados:
+
+\begin{enumerate}
+\item \textbf{Classe 0 --- \texttt{EXERGY\_BUDGET}:} Orçamentos elétricos ou de reservatório
+        térmico em microjoules (\texttt{\_uj}) (por exemplo, capacidade do banco
+        $\mathrm{LiFePO_4}$ de $48\,\mathrm{V}$, megajoules do tanque pulmão hidrônico).
+        Adquirido sempre \textit{primeiro} para que um fluxo nunca trave uma estação física
+        se o nó não dispuser da energia necessária para operá-la.
+\item \textbf{Classe 1 --- \texttt{PHYSICAL\_STATION}:} Células de trabalho físicas fixas,
+        canteiros, cubas e máquinas-ferramenta (por exemplo,
+        \texttt{station:hearth\_hob\_01}, \texttt{station:garage\_cnc\_01},
+        \texttt{station:garden\_bed\_03}, \texttt{station:autoclave\_01}).
+\item \textbf{Classe 2 --- \texttt{HAUL\_TOOL}:} Recipientes cinéticos móveis e implementos
+        de transporte (por exemplo, \texttt{tool:wheelbarrow\_01},
+        \texttt{tool:hand\_dolly\_01}, \texttt{tool:etrike\_cargo\_02},
+        \texttt{tool:tiffin\_carrier\_02}).
+\item \textbf{Classe 3 --- \texttt{MATERIAL\_LOT}:} Insumos de inventário fungíveis ou
+        rastreados por lote em miligramas (\texttt{\_mg}) ou mililitros (\texttt{\_ml})
+        (por exemplo, $20\,000\,000\,\mathrm{mg}$ de composto termofílico,
+        $200\,000\,\mathrm{mg}$ de semente crioula de ervilha, $4\,500\,\mathrm{mL}$ de
+        água de cisterna declorada).
+\end{enumerate}
+
+\begin{definition}[Ordem Canônica de Identificadores de Recursos $\prec_{\mathrm{res}}$]
+\label{def:ch3-lex-order}
+Todo recurso travável $r \in \mathcal{R}$ é univocamente identificado pelo par
+$(c(r), \mathrm{id}(r)) \in \{0,1,2,3\} \times \{0, \dots, 2^{64}-1\}$, onde $c(r)$ é sua
+\texttt{ResourceClass} e $\mathrm{id}(r)$ é o hash CID canônico de 64 bits da entidade.
+Para quaisquer dois recursos distintos $r_1 \neq r_2$, definimos a ordem lexicográfica total
+estrita:
+\begin{equation}
+r_1 \prec_{\mathrm{res}} r_2 \iff \bigl(c(r_1) < c(r_2)\bigr) \;\lor\; \bigl(c(r_1) = c(r_2) \;\land\; \mathrm{id}(r_1) < \mathrm{id}(r_2)\bigr).
+\end{equation}
+\end{definition}
+
+Antes da compilação, o \texttt{col-bpmnc} ordena estaticamente a lista de descritores de
+recursos exigidos por cada tarefa em ordem estritamente crescente de $\prec_{\mathrm{res}}$.
+Além disso, se um segmento de fluxo detém uma concessão anterior $r_{\mathrm{held}}$ através
+de múltiplos passos BPMN e solicita subsequentemente uma concessão adicional
+$r_{\mathrm{new}}$ com $r_{\mathrm{new}} \preceq_{\mathrm{res}} r_{\mathrm{held}}$,
+\textbf{o \texttt{col-bpmnc} rejeita o fluxo em tempo de compilação} a menos que
+$r_{\mathrm{new}}$ seja içado para o conjunto inicial de aquisição atômica!
+
+\begin{lstlisting}[language=C++,caption={\texttt{L3ResourceLeaseLock} ordenado lexicograficamente com TTL HLC e ficha monotônica de cercamento.},label={lst:ch3-lease-struct}]
+enum class ResourceClass : uint8_t {
+    EXERGY_BUDGET    = 0, // Cota eletrica / termica em microjoules
+    PHYSICAL_STATION = 1, // Estacao fixa, canteiro, boca de fogao, CNC, autoclave
+    HAUL_TOOL        = 2, // Carrinho de mao, plataforma, marmita termica, triciclo
+    MATERIAL_LOT     = 3  // Lote de inventario em miligramas / mililitros
+};
+
+struct alignas(8) L3ResourceLeaseLock {
+    uint64_t      resource_id{0};        // Hash CID de 64 bits da entidade/lote (8B)
+    uint64_t      holder_instance_id{0}; // BpmnTokenFrame::instance_id detentora (8B)
+    uint64_t      granted_hlc{0};        // Carimbo HLC de abertura da concessao (8B)
+    uint64_t      ttl_ms{0};             // Duracao limitada da concessao em ms (8B)
+    uint64_t      fencing_token{0};      // Sequencia L3 monotonica por recurso (8B)
+    int64_t       reserved_qty{0};       // uJ, mg, mL ou 10000 bp exclusivo (8B)
+    ResourceClass resource_class{ResourceClass::EXERGY_BUDGET}; // 0..3 (1B)
+    uint8_t       priority_tier{4};      // Nivel de prioridade do detentor 1..5 (1B)
+    uint8_t       is_exclusive{1};       // 1 = mutex estacao/ferramenta, 0 = cota (1B)
+    uint8_t       pad_[5]{0};            // Preenchimento explicito de alinhamento (5B -> 56B)
+};
+static_assert(sizeof(L3ResourceLeaseLock) == 56, "Lease struct must be 56 bytes.");
+static_assert(alignof(L3ResourceLeaseLock) == 8, "Lease struct must be 8-byte aligned.");
+\end{lstlisting}
+
+\begin{theorem}[Grafo de Espera Livre de Ciclos e Ausência de Interbloqueios]
+\label{thm:ch3-deadlock-freedom}
+Sob aquisição atômica em lote ordenado por nó no \texttt{col-storaged} e a regra de
+aquisição monotônica em tempo de compilação
+($\forall r_{\mathrm{held}} \in H(W), \forall r_{\mathrm{req}} \in Q(W): r_{\mathrm{held}} \prec_{\mathrm{res}} r_{\mathrm{req}}$),
+o grafo de espera em tempo de execução $G_{\mathrm{WFG}} = (\mathcal{W}, E_{\mathrm{wait}})$
+entre todas as instâncias concorrentes de fluxos $\mathcal{W}$ é um grafo acíclico dirigido
+(DAG) estrito em todo tique $t$. Consequentemente, interbloqueios de Coffman por espera
+circular são impossíveis.
+\end{theorem}
+
+\begin{proof}
+Suponha por contradição que no tique $t$ exista um ciclo dirigido de instâncias de fluxos
+em espera $W_1 \to W_2 \to \dots \to W_m \to W_1$ ($m \ge 2$) em $G_{\mathrm{WFG}}$. Observe
+primeiro que durante uma única requisição atômica ordenada em \texttt{WriteBatch} $Q(W_i)$,
+o \texttt{col-storaged} ou concede \textit{todas} as concessões em $Q(W_i)$ ou não concede
+\textit{nenhuma} e estaciona $W_i$ em \texttt{WAITING\_LEASE} sem reter elementos parciais
+de $Q(W_i)$. Portanto, se $W_i \to W_{i+1}$, $W_i$ já deve deter alguma concessão de passo
+anterior $h_i \in H(W_i)$ (se $H(W_1) = \emptyset$, $W_1$ nada detém e não pode ter uma
+aresta entrante $W_m \to W_1$), enquanto aguarda um recurso $q_i \in Q(W_i)$ atualmente
+detido por $W_{i+1}$, o que significa $q_i \in H(W_{i+1})$.
+
+Para cada $i \in \{1, \dots, m\}$ (índices módulo $m$), defina
+$r_i^{*} = \max_{\prec_{\mathrm{res}}} H(W_i)$, o recurso de maior ordem atualmente detido
+por $W_i$. Como $W_i$ solicita $q_i \in Q(W_i)$ enquanto já detém $r_i^{*} \in H(W_i)$, a
+regra de aquisição monotônica garante $r_i^{*} \prec_{\mathrm{res}} q_i$. Como
+$q_i \in H(W_{i+1})$ e $r_{i+1}^{*}$ é o máximo de $H(W_{i+1})$ sob $\prec_{\mathrm{res}}$,
+temos $q_i \preceq_{\mathrm{res}} r_{i+1}^{*}$. Pela transitividade da ordem total estrita
+$\prec_{\mathrm{res}}$, obtemos $r_i^{*} \prec_{\mathrm{res}} r_{i+1}^{*}$ para todo $i$,
+produzindo a cadeia impossível
+$r_1^{*} \prec_{\mathrm{res}} r_2^{*} \prec_{\mathrm{res}} \dots \prec_{\mathrm{res}} r_m^{*} \prec_{\mathrm{res}} r_1^{*}$.
+Logo, $G_{\mathrm{WFG}}$ não contém ciclos.
+\end{proof}
+
+\subsection{TTLs de Concessão HLC e Fichas Monotônicas de Cercamento}
+
+A ausência de interbloqueios impede impasses circulares entre fluxos vivos, mas e se um
+cluster par remoto do bairro reivindicar uma prensa móvel comunitária compartilhada
+(\texttt{CLAIMED\_BY\_PEER\_CLUSTER}) logo antes que um vendaval rompa seu enlace sem fio
+em malha? Sem expiração de concessão, essa trava permaneceria órfã indefinidamente.
+
+Todo \texttt{L3ResourceLeaseLock} (Listagem~\ref{lst:ch3-lease-struct}) impõe dois campos
+temporais de segurança \parencite{kulkarni2014logical,kleppmann2017designing}:
+\begin{itemize}
+\item \textbf{Time-To-Live HLC Limitado (\texttt{granted\_hlc + ttl\_ms}):} Nenhuma
+        concessão na Camada~3 é perpétua; fluxos de longa duração devem renovar ativamente
+        batimentos cardíacos antes de \texttt{granted\_hlc + ttl\_ms}. Se um par
+        particionado ou uma tarefa travada perder seu prazo, o \texttt{col-storaged}
+        reivindica automaticamente a concessão de volta no exato tique
+        $t_{\mathrm{HLC}} \ge \mathrm{granted\_hlc} + \mathrm{ttl\_ms}$ e desperta o
+        aguardante de maior prioridade.
+\item \textbf{\texttt{fencing\_token} Monotônico Estrito:} Cada vez que o recurso $r$ é
+        concedido ou renovado para um novo detentor, a Camada~3 incrementa seu
+        \texttt{fencing\_token} de 64 bits por recurso ($\phi_1 < \phi_2 < \dots$) e embute
+        $\phi_k$ dentro de cada \texttt{ActuationEnvelopeV1} resultante e efetivação de
+        liquidação. Microcontroladores da Camada~2 e registradores da Camada~3 armazenam
+        $\phi_{\max}(r)$ e rejeitam incondicionalmente qualquer pacote atrasado portando
+        $\phi < \phi_{\max}(r)$, garantindo zero escritas zumbis obsoletas após o
+        restabelecimento de partições.
+\end{itemize}
+
+\section{Concessões de Fronteira do Hipervisor de Nó Envolvente e Jurisprudência de Duas Velocidades (\texttt{CCI-4}, \texttt{D5}, \texttt{D6})}
+\label{sec:ch3-enveloping-hypervisor}
+
+No zoneamento municipal convencional e no software empresarial legado, fronteiras
+institucionais são confundidas com paredes físicas: presume-se que uma edificação seja
+\textit{ou} uma residência doméstica, \textit{ou} um estúdio de gravação, \textit{ou} uma
+oficina mecânica. Em comunidades conviviais vivas (\texttt{D5}, \texttt{D6})---e em perfeita
+sintonia com áreas mistas e zonas de uso plural do tecido paulistano---a topologia
+institucional da Camada~5 é desacoplada das coordenadas espaciais da Camada~2
+\parencite{ostrom2010,habraken1972supports}. Uma única casa física ou ala cooperativa
+abriga frequentemente múltiplos nós policêntricos sobrepostos da Camada~5 compartilhando um
+mesmo Daemon Semântico local da Camada~6 (\texttt{col-commonsd} + \texttt{col-gatewayd}):
+por exemplo, um \textbf{Lar Comunitário ($N_s = 4$)}, um \textbf{Estúdio Solo ($N_s = 1$)}
+cuidando de software do \texttt{Cenário Zero} ou masterização acústica e uma
+\textbf{Bancada de Fabricação ($N_s = 1$)} rodando marcenaria CNC de precisão.
+
+Mesmo um nó solo $N_s = 1$---no qual um Guardião detém $V_1(t) = 1 + R_1(t) = 100\%$ da voz
+interna de processo---não flutua em um vácuo físico. Para acionar ferramentas compartilhadas
+ou emitir ruído, calor e carga elétrica dentro de uma estrutura compartilhada, um nó
+$N_s = 1$ importa modelos externos de governança da Camada~5 (como o pacto de segurança e
+custódia do Pilar~II de uma Guilda de Ferramentas ou portões de compilação reprodutível do
+Cenário~Zero) e opera dentro das fronteiras físicas de partição da edificação compartilhada.
+
+\subsection{Eliminando Política Horizontal $O(K^2)$ via Envelopes Fractais Cegos ao Domínio}
+
+Se $K$ nós filhos especializados colocalizados na mesma pegada física tivessem de negociar
+tratados bilaterais entre si sobre decibéis do fuso, extração de poeira, exaustão térmica e
+amperagem do disjuntor, a sobrecarga de coordenação escalaria quadraticamente como
+$\binom{K}{2} = O(K^2)$ negociações políticas horizontais.
+
+O Diálogo~6 (\texttt{D6}) e o Invariante Transversal~\texttt{CCI-4} eliminam o atrito de
+tratados $O(K^2)$ envolvendo pegadas físicas compartilhadas em uma hierarquia fractal de
+\textbf{Hipervisores de Nó Envolvente Cegos ao Domínio}, análoga a um hipervisor de
+contêineres de sistema operacional:
+\begin{enumerate}
+\item \textbf{Hipervisor de Envelope de Sala / Edificação:} Envolve nós filhos
+        colocalizados ($N=1$ Estúdio Solo, $N=1$ Bancada de Fabricação, $N=4$ Lar
+        Comunitário) dentro de uma estrutura compartilhada. Todo humano que opera um nó
+        filho dentro daquela pegada detém participação cívica universal de base
+        $V_i(t) = 1 + R_i(t)$ no Nó Envolvente. O Envelope de Sala/Edificação é
+        \textbf{completamente cego ao domínio} quanto aos assuntos internos dos nós
+        filhos---ele nunca vota sobre a taxa de avanço da CNC da Bancada de Fabricação, o
+        backlog de software do Estúdio nem os temperos da sopa do Lar. Ele ratifica e impõe
+        \textit{apenas} invariantes físicos de fronteira compartilhada medidos por sensores
+        de divisória da Camada~2 cegos ao domínio: fluxo acústico em centibéis
+        (\texttt{cB}), potência elétrica contínua em miliwatts (\texttt{mW}), exergia na
+        janela em microjoules (\texttt{uJ}), delta térmico de exaustão em milikelvins
+        (\texttt{mK}), caixas delimitadoras espaciais em milímetros (\texttt{mm}) e
+        durações finitas de concessão em milissegundos (\texttt{ms}).
+\item \textbf{Hipervisor de Envelope de Rua / Microrrede:} Envolve vinte Envelopes de Casa
+        e uma Padaria de Bairro ao redor de limites em kVA de transformador de distribuição
+        (\texttt{mW}), corredores compartilhados de logística de triciclos elétricos de
+        carga (\texttt{mm}) e tetos acústicos noturnos de rua (\texttt{cB}, alinhados à
+        \texttt{ABNT NBR 10151}).
+\item \textbf{Hipervisor de Envelope de Bacia Hidrográfica Biorregional:} Envolve múltiplos
+        Envelopes de Rua ao redor de tetos hidrológicos de rebaixamento de aquífero
+        ($\mathrm{mL/s}$), emissões na bacia ($\mu\mathrm{g}$) e assíntotas de Custo de
+        Reposição Ecológica ($\lambda_{\mathrm{ERC}}$) na Camada~3.
+\end{enumerate}
+
+Em cada nível fractal, $K$ nós filhos negociam $O(K)$ concessões verticais de fronteira
+física com seu Hipervisor de Nó Envolvente imediato em vez de $O(K^2)$ tratados entre
+pares. A Listagem~\ref{lst:ch3-enveloping-lease} apresenta a estrutura exata de produção em
+C++20 \texttt{EnvelopingBoundaryLeaseV50} imposta conjuntamente pelo \texttt{col-kmsd} e
+pelo \texttt{col-execd}.
+
+\begin{lstlisting}[language=C++,caption={Estrutura de produção em C++20 \texttt{EnvelopingBoundaryLeaseV50} impondo invariantes físicos de fronteira cegos ao domínio no \texttt{col-execd} e \texttt{col-kmsd} (\texttt{CCI-4}, \texttt{D6}).},label={lst:ch3-enveloping-lease}]
+namespace collective::layer5 {
+
+// Concessao de fronteira do Hipervisor de No Envolvente cega ao dominio imposta por col-execd e col-kmsd
+struct EnvelopingBoundaryLeaseV50 {
+    std::array<uint8_t, 32> lease_cid;
+    std::array<uint8_t, 32> enveloping_node_id;    // ex.: Envelope de Sala/Edificacao ou Rua
+    std::array<uint8_t, 32> child_node_id;         // ex.: Marcenaria, Padaria ou Estudio N=1
+    int64_t lease_start_ms{0};
+    int64_t lease_ttl_ms{0};                       // TTL finito obrigatorio (invariante Via Rapida)
+    int64_t max_acoustic_cb{5'500};                // Centibeis (5.500 cB = 55,0 dBA na divisoria)
+    int64_t max_power_mw{1'500'000};               // Miliwatts (teto continuo de 1,5 kW)
+    int64_t max_exergy_budget_uj{5'400'000'000'000LL}; // Microjoules (orcamento de janela de 5,4 MJ)
+    int64_t max_thermal_delta_mk{3'000};           // Milikelvins (+3,0 K delta de exaustao na fronteira)
+    int64_t bounding_box_mm[6]{0, 0, 0, 0, 0, 0};  // [x_min, y_min, z_min, x_max, y_max, z_max] em mm
+    uint16_t preemption_priority_tier{100};        // Fluxos de perigo L2 portam nivel >= 900
+};
+
+} // namespace collective::layer5
+\end{lstlisting}
+
+Quando o fluxo BPMN de um nó filho prepara-se para energizar uma ferramenta---por exemplo, a
+Bancada de Fabricação $N=1$ solicitando um corte de fuso que gera $750\,\mathrm{cB}$
+($75{,}0\,\mathrm{dBA}$) ou uma plaina de oficina de alta potência consumindo
+$1\,800\,000\,\mathrm{mW}$---o \texttt{col-execd} verifica a
+\texttt{EnvelopingBoundaryLeaseV50} ativa antes de emitir qualquer
+\texttt{ActuationEnvelopeV1}. Durante a execução, microfones de fronteira de divisória da
+Camada~2 (\texttt{cB}), alicates amperímetros TCs no ramal do disjuntor (\texttt{mW}) e
+termistores de exaustão (\texttt{mK}) transmitem telemetria assinada através da Camada~3 para
+a Camada~4. Se o fluxo na fronteira exceder \texttt{max\_acoustic\_cb} ou
+\texttt{max\_power\_mw} além da janela transitória de tolerância, o \texttt{col-execd}
+estrangula o ponto de ajuste do atuador ou detém o passo não emergencial infrator e emite
+\texttt{YieldReason::ENVELOPE\_LEASE\_CONTENTION}.
+
+\subsection{Jurisprudência de Duas Velocidades no \texttt{col-execd}: Preempção em Via Rápida vs.\ Compilação de Precedentes em Via Lenta}
+
+Sob os Quatro Pilares Constitucionais da Camada~5---(I) \textit{Alocação de Superfície}
+(\texttt{collective:SurfaceAllocationPolicy}), (II) \textit{Capacidades de Trabalho}
+(\texttt{collective:WorkCapabilityMatrix}), (III) \textit{Voz de Processo}
+(\texttt{collective:ProcessVoiceCharter}) e (IV) \textit{Regras de Jurisprudência}
+(\texttt{collective:JurisprudenceEngine})---o \texttt{col-execd} resolve colisões de
+fronteira física por meio da \textbf{Jurisprudência de Duas Velocidades} (\texttt{CCI-4},
+\texttt{D6}):
+
+\begin{enumerate}
+\item \textbf{A Via Rápida (\texttt{lease\_ttl\_ms} Finito Obrigatório + Preempção Sub-Segundo de Perigo Físico da Camada~2):}
+        Primeiro, toda \texttt{EnvelopingBoundaryLeaseV50} impõe um \texttt{lease\_ttl\_ms}
+        $> 0$ finito obrigatório, garantindo que nenhum nó filho possa matar à míngua seus
+        irmãos colocalizados retendo indefinidamente uma concessão de silêncio ou de alta
+        potência. Segundo, quando sensores do Gêmeo de Borda na Camada~2 detectam um perigo
+        agudo à integridade física, o \texttt{col-execd} preempta concessões de fronteira de
+        menor prioridade em tempo de hardware na escala de milissegundos, sem atraso de
+        votação.
+
+        Considere o rastro canônico de preempção por cano estourado do Diálogo~6
+        (\texttt{D6}):
+        \begin{itemize}
+        \item Entre \texttt{20:00} e \texttt{23:00}, o nó filho Estúdio Acústico
+                (\texttt{Cenário Lambda}) detém uma concessão ativa de horário de silêncio
+                no Nó Envolvente limitando o ruído de divisória em
+                $\mathrm{max\_acoustic\_cb} = 4\,500\,\mathrm{cB}$ (ou
+                $420\text{--}4\,500\,\mathrm{cB}$ dependendo da escala de divisória,
+                $\mathrm{preemption\_priority\_tier} = 100$).
+        \item Às \texttt{21:15}, um cano pressurizado de água estoura na prumada
+                compartilhada sob o Lar Comunitário. Transdutores de umidade e pressão da
+                Camada~2 disparam imediatamente um quadro assinado em hardware
+                \texttt{HAZARD\_CLASS\_WATER\_INGRESS} para dentro da Camada~3
+                (\texttt{col-storaged}).
+        \item Logo no tique seguinte de $100\,\mathrm{ms}$, o \texttt{col-execd} instancia o
+                fluxo emergencial de remediação do Pilar~IV
+                \texttt{bpmn:EmergencyWetVacExtraction}, que porta
+                $\mathrm{preemption\_priority\_tier} = 950 \ge 900$ e requer um envelope
+                acústico de $8\,200\,\mathrm{cB}$ e potência contínua de bomba/aspirador
+                de $2\,200\,000\,\mathrm{mW}$ ($2{,}20\,\mathrm{kW}$).
+        \item Como $950 > 100$ pelas regras da Via Rápida do Pilar~IV, o \texttt{col-execd}
+                \textbf{preempta automaticamente} a concessão de silêncio de
+                $4\,500\,\mathrm{cB}$ do Estúdio Acústico, outorga a sobreposição
+                emergencial de fronteira de $8\,200\,\mathrm{cB}$ /
+                $2\,200\,000\,\mathrm{mW}$ ao aspirador de água e à bomba de recalque,
+                transiciona a ficha de gravação não emergencial do Estúdio para uma pausa
+                limpa em ponto seguro e grava um recibo criptográfico imutável de preempção
+                na Camada~3. O porão é salvo antes mesmo que uma única cédula humana pudesse
+                ser redigida.
+        \end{itemize}
+\item \textbf{A Via Lenta (\texttt{ConstraintConflictEvent} $\to$ L5 $\to$ Voto de Diff Semântico L6 $\to$ Precedente Compilado na Camada~4):}
+        Sempre que dois nós filhos colidem em um conflito não emergencial e não mapeado
+        (por exemplo, Descarga do Forno de Cerâmica e Ensaio de Teatro de Bonecos das
+        Crianças solicitando ambos uma concessão do pátio no sábado às \texttt{10:00} com
+        nível de prioridade igual), ou quando um nó preemptado deseja refinar limiares de
+        sensores após um evento de Via Rápida, o \texttt{col-execd} nunca adivinha
+        politicamente. Ele detém o passo em disputa e emite um
+        \texttt{ConstraintConflictEvent} estruturado
+        (\texttt{YieldReason::UNMAPPED\_POLICY\_CONFLICT}) carregando o rastro SI exato de
+        telemetria (\texttt{cB}, \texttt{mW}, \texttt{mK}, \texttt{ms}) para cima através de
+        \texttt{l4\_l5.sock} até o \texttt{col-kmsd}. A Camada~5 escalona o conflito através
+        de \texttt{l5\_l6.sock} para o \texttt{col-commonsd}, que o descompila em um
+        \textbf{voto de Diff Semântico da Camada~6} legível por humanos (por exemplo,
+        propondo corroboração dupla de sensores
+        $\text{MoistureSensor} > 100\,\mathrm{mL} \land \text{FlowRateDelta} > 50\,\mathrm{mL/s}$
+        mais reagendamento prioritário automático de $+120\,\mathrm{min}$ para o estúdio).
+        Uma vez que os membros do Nó Envolvente ratificam a cédula sob a lei unificada de
+        votação $V_i(t) = B + R_i(t) = 1 + R_i(t)$
+        ($V_{i,\mathrm{bp}}(t) = 10\,000 + R_{i,\mathrm{bp}}(t)$), o Compilador Societal
+        Descendente da Camada~6 ($\Pi_{\mathrm{down}}$) compila a resolução ratificada de
+        volta para baixo através da Camada~5 em predicados permanentes de guarda de
+        preempção BPMN na Camada~4---garantindo que a comunidade \textit{nunca vote no mesmo
+        conflito duas vezes}.
+\end{enumerate}
+
+\section{A Fila Constitucional de Prioridades em Cinco Níveis e Descarte de Exergia}
+\label{sec:ch3-priority-queue}
+
+Quando a irradiância solar despenca durante uma tempestade severa ou uma semana inteira de
+frente fria encoberta sobre a bacia e fluxos concorrentes disputam exergia armazenada
+limitada, sistemas baseados em mercado racionam a escassez elevando preços---garantindo que
+o consumo suntuário de atores ricos supere no lance o aquecimento ou a cozinha de um
+vizinho. Em \texttt{storaged\_engine.hpp}, \texttt{AttemptTokenizeBaselineCare()} retorna
+\texttt{false} incondicionalmente: o cuidado de sobrevivência é estruturalmente não
+comensurável com o comércio de mercadorias. Em vez disso, o \texttt{col-execd} escalona
+fichas executáveis e aloca concessões de exergia através de uma \textbf{Fila
+Constitucional de Prioridades em Cinco Níveis} ratificada pela Governança
+\parencite{rockstrom2009safe,raworth2017}:
+
+\begin{enumerate}
+\item \textbf{Nível 1 ($F_{\mathrm{eco}}$ --- Pisos Ecológicos de Capacidade de Suporte):}
+        Disjuntores não negociáveis de bioma: cota mínima do lençol freático do aquífero,
+        vazões ecológicas mínimas de nascentes e córregos da Mata Atlântica para ictiofauna
+        nativa, umidade de sobrevivência microbiana na zona radicular e envelopes de silêncio
+        em estação reprodutiva.
+\item \textbf{Nível 2 ($B_{\mathrm{baseline}}$ --- Linha de Base Incondicional de Sobrevivência Humana):}
+        Suporte à vida não contingente para cada morador e hóspede independentemente da
+        participação em tarefas: água potável por UV/ultrafiltração, energia clínica aguda
+        e perinatal (\texttt{Cenário Chi/Delta}), aquecimento hidrônico habitacional de base
+        ($291\,150\,\mathrm{mK} = 18{,}0\,^\circ\mathrm{C}$), preservação em cadeia fria de
+        alimentos/vacinas e alimentação no Lar Comunitário (\texttt{Cenário Gamma/Sigma}).
+\item \textbf{Nível 3 ($M_{\mathrm{aid}}$ --- Ajuda Mútua Biorregional Federada, $R_1 \dots R_4$):}
+        Requisições emergenciais de suporte à vida roteadas via BPVP a partir de nós irmãos
+        enfrentando choque ecológico localizado ou falha de microrrede (\texttt{Cenário
+        Upsilon}) \parencite{kropotkin1902}.
+    \item \textbf{Nível 4 ($O_{\mathrm{local}}$ --- Comuns Locais Discricionários e Ofícios):} Melhorias conviviais, rodadas de CNC/marcenaria na oficina, renderização não essencial de software, iluminação de ensaios culturais e expansão agrícola eletiva.
+\item \textbf{Nível 5 ($\Phi_t$ --- Exportação Comercial ao Mercado Legado):} Eletricidade
+        excedente ou bens fabricados exportados através da Camada~7 (\texttt{col-adversaryd})
+        para compensar impostos legados (como IPTU ou taxas residuais) ou importar insumos
+        folha. O Nível~5 é limitado em cada tique de $10\,\mathrm{Hz}$ pelo \textbf{Residual
+        de Exportação} em microjoules:
+    \begin{equation}
+    R_t = \max\!\left(0, \; E_{\mathrm{gen},\mu\mathrm{J}}(t) - E_{\mathrm{floor},\mu\mathrm{J}}(t) - E_{\mathrm{storage\_replenish},\mu\mathrm{J}}(t)\right).
+    \label{eq:ch3-export-residual}
+    \end{equation}
+No exato tique de $100\,\mathrm{ms}$ em que $R_t \le 0$, o \texttt{col-execd} abre
+    autonomamente o contator de exportação para o legado e emite um
+    \texttt{UpwardYieldPacket} informativo para cima à Camada~5$\to$Camada~6$\to$Camada~7.
+\end{enumerate}
+
+\subsection{Curvas de Histerese de Descarte para \texttt{WasmFuelBudget(SoC\_bp, Tier)}}
+
+Tanto a computação quanto a atuação física drenam da reserva eletroquímica do nó, medida
+como o Estado de Carga do banco $\mathrm{LiFePO_4}$ de $48\,\mathrm{V}$ em pontos-base
+($\mathrm{SoC}_{\mathrm{bp}} \in [0, 10\,000]\,\mathrm{bp}$). Para evitar trepidação de
+fronteira (\textit{chattering}) enquanto nuvens solares passam acima, o \texttt{col-execd}
+governa tanto a admissão de novas atuações quanto o combustível por tique de instruções
+WebAssembly (\texttt{L4ExecutionTelemetry::instruction\_fuel\_budget}) por meio de
+\textbf{pontos de disparo descendentes com gatilho de Schmitt} ($8\,000\,\mathrm{bp}$,
+$4\,000\,\mathrm{bp}$ e $2\,000\,\mathrm{bp}$) pareados a uma \textbf{banda morta de
+recuperação ascendente de $+300\,\mathrm{bp}$} ($8\,300\,\mathrm{bp}$, $4\,300\,\mathrm{bp}$
+e $2\,300\,\mathrm{bp}$), resumidos na Tabela~\ref{tab:ch3-soc-shedding} e na
+Figura~\ref{fig:ch3-soc-shedding}.
+
+\begin{table}[htbp]
+\centering
+\caption{Regimes de Descarte com Histerese em Cinco Níveis e Alocação por Tique de \texttt{WasmFuelBudget} ao Longo do \texttt{SoC\_bp} de $48\,\mathrm{V}$ $\mathrm{LiFePO_4}$}
+\label{tab:ch3-soc-shedding}
+\footnotesize
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+\textbf{Regime (Descida / Recup. Subida)} & \textbf{Faixa SoC (\texttt{bp})} & \textbf{Nível 1} & \textbf{Nível 2} & \textbf{Nível 3} & \textbf{Nível 4} & \textbf{Nível 5} \\
+\midrule
+Excedente Nominal ($\ge 8000$ / $\ge 8300$) & $8\,000\text{--}10\,000$ & $100\%$ & $100\%$ & $100\%$ & $100\%$ & $R_t > 0$ ($100\%$) \\
+Conservação ($< 8000$ / $\ge 8300$) & $4\,000\text{--}7\,999$ & $100\%$ & $100\%$ & $100\%$ & $50\%$ & \textbf{Corte ($0\%$)} \\
+Escudo de Austeridade ($< 4000$ / $\ge 4300$) & $2\,000\text{--}3\,999$ & $100\%$ & $100\%$ & $25\%^*$ & \textbf{Corte ($0\%$)} & \textbf{Corte ($0\%$)} \\
+Santuário Vital ($< 2000$ / $\ge 2300$) & $0\text{--}1\,999$ & $100\%$ & $100\%$ & \textbf{Corte ($0\%$)} & \textbf{Corte ($0\%$)} & \textbf{Corte ($0\%$)} \\
+\bottomrule
+\multicolumn{7}{@{}l}{\scriptsize $^*$No Escudo de Austeridade, o Nível~3 honra apenas pactos BPVP clínicos/suporte à vida agudos; frete eletivo pausa.}
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=0.95cm, y=0.68cm]
+    % Eixos
+    \draw[-{Stealth[length=2.2mm]}, thick] (0,0) -- (10.8,0) node[right, font=\scriptsize] {$\mathrm{SoC}_{\mathrm{bp}}$ ($\times 10^3\,\mathrm{bp}$)};
+    \draw[-{Stealth[length=2.2mm]}, thick] (0,0) -- (0,5.2) node[above, font=\scriptsize] {Níveis Ativos \& Escala de Combustível WASM};
+
+    % Faixas sombreadas
+    \fill[red!10] (0,0) rectangle (2.0,4.6);
+    \fill[orange!12] (2.0,0) rectangle (4.0,4.6);
+    \fill[yellow!14] (4.0,0) rectangle (8.0,4.6);
+    \fill[green!12] (8.0,0) rectangle (10.0,4.6);
+
+    % Linhas tracejadas de recuperação com histerese
+    \draw[dashed, gray!80!black] (2.0,0) -- (2.0,4.6) node[above, font=\tiny] {2000};
+    \draw[dotted, blue!70!black] (2.3,0) -- (2.3,4.3) node[above, font=\tiny, xshift=4pt] {+300};
+    \draw[dashed, gray!80!black] (4.0,0) -- (4.0,4.6) node[above, font=\tiny] {4000};
+    \draw[dotted, blue!70!black] (4.3,0) -- (4.3,4.3) node[above, font=\tiny, xshift=4pt] {+300};
+    \draw[dashed, gray!80!black] (8.0,0) -- (8.0,4.6) node[above, font=\tiny] {8000};
+    \draw[dotted, blue!70!black] (8.3,0) -- (8.3,4.3) node[above, font=\tiny, xshift=4pt] {+300};
+    \draw[dashed, gray!80!black] (10.0,0) -- (10.0,4.6) node[above, font=\tiny] {10000};
+
+    % Curvas em degrau por nível
+    \draw[very thick, green!55!black] (0,4.2) -- (10.0,4.2) node[right, font=\scriptsize] {N1 ($F_{\mathrm{eco}}$) \& N2 ($B_{\mathrm{baseline}}$): $100\%$};
+    \draw[very thick, cyan!70!black] (0,0.25) -- (2.0,0.25) -- (2.0,1.4) -- (4.0,1.4) -- (4.0,3.3) -- (10.0,3.3) node[right, font=\scriptsize] {N3 (Ajuda Mútua)};
+    \draw[very thick, orange!85!black] (0,0.15) -- (4.0,0.15) -- (4.0,2.2) -- (8.0,2.2) -- (8.0,2.7) -- (10.0,2.7) node[right, font=\scriptsize] {N4 (Discricionário)};
+    \draw[very thick, purple!80!black] (0,0.05) -- (8.0,0.05) -- (8.0,1.8) -- (10.0,1.8) node[right, font=\scriptsize] {N5 (Exportação, $R_t>0$)};
+
+    % Rótulos dos regimes
+    \node[font=\tiny\bfseries, align=center] at (1.0, 3.0) {Santuário\\Vital};
+    \node[font=\tiny\bfseries, align=center] at (3.0, 3.0) {Escudo de\\Austeridade};
+    \node[font=\tiny\bfseries, align=center] at (6.0, 3.8) {Faixa de Conservação\\(N5 Cortado, N4 Limitado)};
+    \node[font=\tiny\bfseries, align=center] at (9.0, 3.8) {Excedente\\Nominal};
+\end{tikzpicture}
+\caption{Curvas de Descarte por Histerese em Cinco Níveis para Exergia e \texttt{WasmFuelBudget} conforme o Estado de Carga do Banco $\mathrm{LiFePO_4}$ de $48\,\mathrm{V}$ (\texttt{SoC\_bp}) cruza $8\,000$, $4\,000$ e $2\,000\,\mathrm{bp}$ (com bandas mortas de recuperação Schmitt de $+300\,\mathrm{bp}$).}
+\label{fig:ch3-soc-shedding}
+\end{figure}
+
+A Listagem~\ref{lst:ch3-fuel-shedding} apresenta o avaliador de estados com gatilho de
+Schmitt puramente inteiro e o alocador de orçamento de combustível executados na abertura de
+cada tique de $10\,\mathrm{Hz}$. Observe que quando um nível inferior é cortado para $0$
+combustível de novo trabalho, qualquer processo físico já atuado naquele nível \textit{nunca}
+é abandonado em uma postura física insegura: o \texttt{col-execd} mantém uma reserva
+dedicada de combustível de compensação de emergência ($\Phi_{\mathrm{salvage}} = 50\,000$
+instruções WASM) para estacionar atuadores com limpeza ou transicionar lotes perecíveis para
+sagas de salvamento físico direto (Capítulo~6). E se uma catástrofe extrema empurrar o
+Nível~1 ($F_{\mathrm{eco}}$) e o Nível~2 ($B_{\mathrm{baseline}}$) para conflito direto
+abaixo de $2\,000\,\mathrm{bp}$, o \texttt{col-execd} mantém o envelope de sobrevivência
+pré-ratificado mais seguro e emite \texttt{YieldReason::UNRESOLVABLE\_MORAL\_CONFLICT} para
+cima aos Guardiões humanos via Camada~5.
+
+\begin{lstlisting}[language=C++,caption={Transições puramente inteiras de regime de SoC com gatilho de Schmitt e alocação de \texttt{WasmFuelBudget} em 5 níveis.},label={lst:ch3-fuel-shedding}]
+enum class SheddingRegime : uint8_t {
+    NOMINAL_SURPLUS    = 0, // >= 8000 bp (recupera em >= 8300 bp)
+    CONSERVATION       = 1, // 4000..7999 bp (recupera da Austeridade em >= 4300 bp)
+    AUSTERITY_SHIELD   = 2, // 2000..3999 bp (recupera do Santuario em >= 2300 bp)
+    LIFELINE_SANCTUARY = 3  // < 2000 bp
+};
+
+[[nodiscard]] constexpr SheddingRegime StepSheddingRegimeHysteresis(
+    SheddingRegime current, int32_t soc_bp, int64_t export_residual_uj) noexcept {
+    SheddingRegime next = current;
+    if (soc_bp < 2000) {
+        next = SheddingRegime::LIFELINE_SANCTUARY;
+    } else if (soc_bp < 4000) {
+        if (current != SheddingRegime::LIFELINE_SANCTUARY || soc_bp >= 2300) {
+            next = SheddingRegime::AUSTERITY_SHIELD;
+        }
+    } else if (soc_bp < 8000 || export_residual_uj <= 0) {
+        if ((current == SheddingRegime::LIFELINE_SANCTUARY && soc_bp < 2300) ||
+            (current == SheddingRegime::AUSTERITY_SHIELD   && soc_bp < 4300)) {
+            return current;
+        }
+        next = SheddingRegime::CONSERVATION;
+    } else if (soc_bp >= 8300 && export_residual_uj > 0) {
+        next = SheddingRegime::NOMINAL_SURPLUS;
+    }
+    return next;
+}
+
+[[nodiscard]] constexpr uint32_t ComputeTierWasmFuelBudget(
+    SheddingRegime regime, uint8_t tier, uint32_t base_fuel) noexcept {
+    if (tier == 1U || tier == 2U) {
+        return base_fuel; // Alocacao incondicional de 100% para F_eco e B_baseline
+    }
+    switch (regime) {
+        case SheddingRegime::NOMINAL_SURPLUS:
+            return base_fuel;
+        case SheddingRegime::CONSERVATION:
+            if (tier == 3U) return base_fuel;
+            if (tier == 4U) return base_fuel / 2U;
+            return 0U; // Exportacao do Nivel 5 cortada imediatamente
+        case SheddingRegime::AUSTERITY_SHIELD:
+            return (tier == 3U) ? (base_fuel / 4U) : 0U;
+        case SheddingRegime::LIFELINE_SANCTUARY:
+            return 0U; // Niveis 3, 4, 5 suspensos; reserva de salvamento segue separada
+    }
+    return 0U;
+}
+\end{lstlisting}
+
+\section{Controle de Admissão com Horizonte Antecipado}
+\label{sec:ch3-lookahead-admission}
+
+A regulação instantânea pelo Estado de Carga protege a microrrede contra quedas súbitas, mas
+por si só permanece míope em relação a \textbf{compromissos físicos não preemptíveis de
+múltiplas horas}. Suponha que às 16:30 de uma tarde encoberta de outono/inverno
+$\mathrm{SoC}_{\mathrm{bp}} = 5\,400\,\mathrm{bp}$ ($54\%$), confortavelmente dentro da
+faixa de Conservação onde tarefas de cozinha de Nível~4 são permitidas. Um fluxo propõe
+iniciar uma extração de caldo rico em colágeno de $12\text{-horas}$ seguida de sustentação
+por pasteurização de Bigelow exigindo $14{,}4\,\mathrm{MJ}$
+($14{,}4 \times 10^{12}\,\mu\mathrm{J}$) ao longo da noite. Se o \texttt{col-execd} admitir
+esse lote com base unicamente no SoC das 16:30, o aquecimento noturno habitacional
+($B_{\mathrm{baseline}}$) puxará a bateria abaixo de $4\,000\,\mathrm{bp}$ à 01:00---forçando
+um abortamento emergencial a meio cozimento bem dentro da zona bacteriana de perigo
+$[277\,150, 333\,150]\,\mathrm{mK}$ ($4\text{--}60\,^\circ\mathrm{C}$)!
+
+Para evitar iniciar jornadas físicas irreversíveis que o nó não consegue concluir com
+segurança, a Camada~4 impõe o \textbf{Controle de Admissão com Horizonte Antecipado} antes
+da fronteira de compromisso irreversível $t_{\mathrm{actuate}}$ de cada fluxo (como umedecer
+inoculante de sementes, vazar metal fundido de fundição, aquecer caldo culinário ou
+carregar uma autoclave).
+
+\begin{definition}[Portão de Admissão com Horizonte Antecipado em Tempo Discreto]
+\label{def:ch3-lookahead-gate}
+Seja uma instância candidata de fluxo $W$ de nível de prioridade $\tau \in \{2,3,4,5\}$
+declarando um horizonte não preemptível de $H$ intervalos discretos de $15\text{-minutos}$
+($900\,000\,\mathrm{ms}$) com perfil de demanda em microjoules constante por partes
+$\{e_{\mathrm{cand}}(k)\}_{k=1}^{H}$. Seja $E_{\mathrm{SoC}}(t_0)$ a exergia útil de bateria
+atualmente verificada em $\mu\mathrm{J}$, $\widehat{E}_{\mathrm{gen}}^{\mathrm{P90}}(k)$ a
+previsão conservadora do percentil~90 de confiança inferior da geração renovável na Camada~3
+para o intervalo $k$ (zerada à noite) e $E_{\mathrm{leased}}^{(\le \tau)}(k)$ a soma de
+todos os perfis antecipados de exergia já admitidos de nível de prioridade $\le \tau$ (mais
+as linhas de base térmicas noturnas obrigatórias de Nível~1 e Nível~2). O \texttt{col-execd}
+admite $W$ através de $t_{\mathrm{actuate}}$ se e somente se para todo passo de horizonte
+$k \in \{1, \dots, H\}$:
+\begin{equation}
+E_{\mathrm{SoC}}(t_0) + \sum_{j=1}^{k} \left( \widehat{E}_{\mathrm{gen}}^{\mathrm{P90}}(j) - E_{\mathrm{leased}}^{(\le \tau)}(j) - e_{\mathrm{cand}}(j) \right) \ge E_{\mathrm{soc\_min}}(\tau),
+\label{eq:ch3-lookahead}
+\end{equation}
+onde $E_{\mathrm{soc\_min}}(\tau)$ mapeia o piso mínimo permissível de SoC do nível
+($\mathrm{SoC}_{\mathrm{min}}(4) = 4\,300\,\mathrm{bp}$,
+$\mathrm{SoC}_{\mathrm{min}}(3) = 2\,300\,\mathrm{bp}$,
+$\mathrm{SoC}_{\mathrm{min}}(2) = 1\,000\,\mathrm{bp}$ piso de proteção física das células)
+em microjoules.
+\end{definition}
+
+Quando a Desigualdade~\eqref{eq:ch3-lookahead} falha em algum intervalo futuro $k^*$ (por
+exemplo, 02:15 da madrugada), o \texttt{col-execd} não descarta o pedido do Guardião nem
+arrisca estragar ingredientes. Em vez disso, enquanto $t < t_{\mathrm{actuate}}$
+(ingredientes ainda secos e estáveis na prateleira da despensa), ele computa o deslocamento
+de horizonte mais cedo $\Delta k_{\mathrm{start}}$---tipicamente a rampa solar das 09:30 da
+manhã seguinte---no qual a Desigualdade~\eqref{eq:ch3-lookahead} vale ao longo de todos os
+$H$ intervalos, estaciona a ficha limpamente em \texttt{WAITING\_TIMER} (ou emite um aviso
+calmo de deslocamento de agenda via Camada~5) e deixa cada ingrediente físico ileso.
+
+Juntos, a persistência sem estado em \texttt{BatchStepCommit} sobre a Camada~3, a ordenação
+lexicográfica livre de interbloqueios \texttt{L3ResourceLeaseLock}, as concessões fractais de
+fronteira do Hipervisor de Nó Envolvente (\texttt{EnvelopingBoundaryLeaseV50}) com
+Jurisprudência de Duas Velocidades, o descarte de exergia em 5 níveis com gatilho de Schmitt
+e o controle de admissão com horizonte antecipado conferem ao \texttt{col-execd} a
+confiabilidade operacional férrea de um CLP industrial de segurança---operando inteiramente
+sobre silício soberano governado pela comunidade por vinte anos.

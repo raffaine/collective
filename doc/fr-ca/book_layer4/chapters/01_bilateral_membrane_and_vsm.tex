@@ -1,0 +1,338 @@
+\chapter{La membrane bilatérale, l'aveuglement sans clé et la fermeture VSM}
+\label{ch:bilateral-membrane}
+
+\epigraph{Le contrôle dans les systèmes viables ne consiste jamais à crier des ordres du haut d'une pyramide. C'est l'art de concevoir des membranes à travers lesquelles la variété requise est atténuée et amplifiée sans détruire l'autonomie des parties vivantes.}{--- Adapté de \textcite{beer1979}}
+
+Un orchestrateur se définit moins par l'expressivité des programmes qu'il peut exécuter que par les frontières qu'il lui est impossible de franchir. Dans les architectures infonuagiques et de contrôle industriel conventionnelles, le moteur de flux devient graduellement une plaque tournante d'intégration omnisciente : il ouvre des connexions TCP vers des API REST externes, interroge directement les bases de données d'identité des utilisateurs, scrute des capteurs Modbus sur Ethernet local, écrit des bits d'actionnement bruts vers des automates programmables industriels et expose des points d'accès d'administration modifiables à des tableaux de bord Web. La commodité des premiers prototypes se durcit rapidement en un rayon d'explosion catastrophique. Un seul justificatif compromis, une charge utile HTTP mal analysée ou un script défectueux obtient simultanément une visibilité sur les comportements humains personnels et une autorité sans médiation sur la machinerie physique \parencite{rose2020zero,saltzer1984end}.
+
+La Couche~4 de la Pile Souveraine (\texttt{col-execd}) renverse cette tradition par le \textbf{confinement structurel}. Parce que \texttt{col-execd} siège au point exact où l'intention numérique collective devient conséquence cinétique, sa puissance est sécurisée en lui retirant tout canal de perception et d'action, à l'exception de deux sockets POSIX strictement typés et authentifiés par le noyau. Il ne détient aucune interface réseau, ne possède aucune clé d'identité cryptographique, ignore le nom de toute citoyenne ou citoyen, ne touche aucune broche matérielle et rejette toute mutation directe en provenance des interfaces orientées vers l'utilisateur.
+
+Dans ce chapitre d'ouverture de la Partie~I, nous établissons les cinq piliers constitutionnels qui bornent \texttt{col-execd} à l'intérieur d'un nœud souverain : (1) l'adjacence stricte des sept couches à travers la membrane bilatérale de sockets de domaine Unix ; (2) la genèse à table rase et le demi-tour constitutionnel d'intention ; (3) le rôle de la Couche~4 comme cible de compilation cybernétique du Compilateur sociétal descendant de Couche~6 ($\Pi_{\mathrm{down}}$) et source de décompilation ascendante par \textit{Diff} sémantique ($\Pi_{\mathrm{up}}^{\mathrm{diff}}$) ; (4) l'aveuglement cryptographique sans clé via des poignées de capacité de 24~octets ; et (5) la fermeture cybernétique au niveau de récursion~$N$ du modèle de système viable (VSM) de Stafford Beer \parencite{beer1972,beer1979}.
+
+\section{Adjacence stricte des sept couches et membrane bilatérale de sockets}
+\label{sec:ch1-bilateral-sockets}
+
+La Pile Souveraine impose une topologie linéaire stricte à travers ses sept couches : Couche~1 (Réalité physique et jumeau numérique Oasis de Couche~1b), Couche~2 (Réflexes matériels, \texttt{col-peripheral}), Couche~3 (Grand Livre Thermodynamique et stockage CRDT, \texttt{col-storaged}), Couche~4 (Orchestrateur Déterministe, \texttt{col-execd}), Couche~5 (Gouvernance polycentrique et toile de confiance, \texttt{col-kmsd}), Couche~6 (Intention sémantique et interface Agora sereine, \texttt{col-gatewayd} / \texttt{col-intentd}) et Couche~7 (Carapace juridique, fiscale et adversariale, \texttt{col-adversaryd}). En vertu de la \textbf{loi d'adjacence stricte}, tout démon de la Couche~$k$ ne peut échanger des trames IPC qu'avec la Couche~$k-1$ et la Couche~$k+1$.
+
+Pour \texttt{col-execd} ($k = 4$), l'univers extérieur tout entier se réduit à deux sockets POSIX \texttt{AF\_UNIX} configurés en mode \texttt{SOCK\_SEQPACKET} :
+
+\begin{enumerate}
+\item \textbf{Adjacence descendante (\texttt{/run/collective/ipc/l3\_l4.sock}) :} Canal point à point reliant \texttt{col-execd} exclusivement à la Couche~3 (\texttt{col-storaged}). À travers cette membrane descendante, \texttt{col-execd} lit des instantanés d'état immuables d'horloge logique hybride (HLC), acquiert des baux de ressources et d'exergie ordonnés lexicographiquement (\texttt{L3ResourceLeaseLock}), écrit des enveloppes d'actionnement matériel bornées de 64~octets (\texttt{ActuationEnvelopeV1}) et valide des transitions de pas atomiques (\texttt{BatchStepCommit}).
+\item \textbf{Adjacence ascendante (\texttt{/run/collective/ipc/l4\_l5.sock}) :} Canal point à point reliant \texttt{col-execd} exclusivement à la Couche~5 (\texttt{col-kmsd}). À travers cette membrane ascendante, \texttt{col-execd} ingère des paquets de bytecode BPMN ratifiés par la gouvernance (\texttt{workflow\_def\_cid}), des invariants de traités ricardiens (\texttt{Invariants\_BPMN}), des tables permanentes de planchers écologiques, des entrées compilées de base d'information d'acheminement du protocole par vecteur de chemin biorégional (BPVP \texttt{FIB}) et des poignées aveuglées de réclamation de tâche de 24~octets (\texttt{ClaimHandle}), tout en émettant des paquets structurés de remontée ascendante (\texttt{UpwardYieldPacket}).
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\caption{Topologie des démons sur sept couches et application de l'adjacence relativement à la Couche~4 (\texttt{col-execd})}
+\label{tab:ch1-layer-adjacency}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}clll@{}}
+\toprule
+\textbf{Couche} & \textbf{Démon POSIX / Domaine} & \textbf{Canal vers \texttt{col-execd}} & \textbf{Mécanisme d'application} \\
+\midrule
+L7 & \texttt{col-adversaryd} (Juridique/GPO) & \textit{Interdit} (0 chemin direct) & Routé strictement via $\mathrm{L4}\leftrightarrow\mathrm{L5}\leftrightarrow\mathrm{L6}\leftrightarrow\mathrm{L7}$ \\
+L6 & \texttt{col-gatewayd} (IU Agora/LLM) & \textit{Télémétrie lecture seule} (\texttt{405}) & \texttt{POST/PUT/DELETE} rejetés à la passerelle \\
+L5 & \texttt{col-kmsd} (Gouvernance/WoT) & \texttt{l4\_l5.sock} (\texttt{SEQPACKET}) & \texttt{SO\_PEERCRED} UID == \texttt{uid\_col\_kmsd} \\
+\textbf{L4} & \textbf{\texttt{col-execd} (Orchestrateur)} & \textbf{Soi-même (VM Wasmtime 10 Hz)} & \textbf{\texttt{seccomp-bpf} : \texttt{AF\_INET/6} bloqué} \\
+L3 & \texttt{col-storaged} (CRDT/Grand Livre) & \texttt{l3\_l4.sock} (\texttt{SEQPACKET}) & \texttt{SO\_PEERCRED} UID == \texttt{uid\_col\_storaged} \\
+L2 & \texttt{col-peripheral} (MCU/Zephyr) & \textit{Interdit} (0 DF GPIO/I2C) & Poignée de main efférente médiatisée via L3 \\
+L1 / 1b & Biome \& Jumeau SITL Oasis & \textit{Interdit} (isolat anneau UHAI) & Drapeaux de provenance épistémique (\texttt{0x01..0x20}) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{Pourquoi \texttt{SOCK\_SEQPACKET} et l'épinglage des justificatifs par le noyau}
+
+Le choix d'\texttt{AF\_UNIX} avec \texttt{SOCK\_SEQPACKET} --- plutôt que des sockets TCP en boucle locale, des tubes d'octets \texttt{SOCK\_STREAM} ou des datagrammes \texttt{SOCK\_DGRAM} --- résout simultanément quatre classes classiques de vulnérabilités systèmes :
+
+\begin{itemize}
+\item \textbf{Élimination de la désynchronisation par découpage de trames :} Les sockets de flux d'octets (\texttt{SOCK\_STREAM}) ne préservent pas les frontières de messages ; une lecture partielle ou un préfixe de longueur malformé peut décaler la fenêtre de l'analyseur sur les trames suivantes, provoquant une corruption d'état par mandataire confus. \texttt{SOCK\_SEQPACKET} garantit une livraison atomique par enregistrement : chaque appel \texttt{recvmsg()} retourne soit une trame IPC binaire complète et de longueur vérifiée, soit une erreur explicite (\texttt{EMSGSIZE} / \texttt{EAGAIN}).
+\item \textbf{Déterminisme FIFO orienté connexion avec contre-pression :} Contrairement aux sockets sans connexion \texttt{SOCK\_DGRAM}, \texttt{SOCK\_SEQPACKET} maintient un circuit virtuel dédié assurant une livraison strictement en ordre et une contre-pression sur tampon de réception imposée par le noyau, garantissant que des rafales de remontées ascendantes ou de validations d'étape descendantes ne peuvent jamais réordonner les transitions causales.
+\item \textbf{Authentification infalsifiable des pairs par le noyau :} Immédiatement après \texttt{accept()} ou \texttt{connect()}, \texttt{col-execd} interroge le descripteur de socket du noyau via \texttt{getsockopt(..., SOL\_SOCKET, SO\_PEERCRED, ...)} sous Linux (ou \texttt{LOCAL\_PEERCRED} sous BSD/macOS) pour inspecter l'UID, le GID et le PID infalsifiables du démon pair. Toute connexion sur \texttt{l4\_l5.sock} dont l'UID effectif n'est pas celui de \texttt{col-kmsd}, ou sur \texttt{l3\_l4.sock} dont l'UID effectif n'est pas celui de \texttt{col-storaged}, est fermée avant la lecture d'un seul octet de charge utile.
+\item \textbf{Isolement irréversible des appels système :} Après avoir ouvert ses deux sockets de domaine Unix et mappé sa page de projection télémétrique en lecture seule au démarrage, \texttt{col-execd} installe un filtre \texttt{seccomp-bpf} strict et abandonne toutes les capacités Linux (\texttt{CAP\_NET\_ADMIN}, \texttt{CAP\_NET\_RAW}, \texttt{CAP\_SYS\_ADMIN}). Toute tentative ultérieure d'invoquer \texttt{socket()}, \texttt{connect()}, \texttt{openat()} sur des chemins de système de fichiers modifiables ou \texttt{execve()} termine immédiatement le fil d'exécution fautif via \texttt{SIGSYS}.
+\end{itemize}
+
+\begin{invariant}[Adjacence bilatérale stricte]
+\label{inv:ch1-bilateral-adjacency}
+À chaque instant d'horloge logique hybride $t$ après la fin de l'initialisation d'amorçage, la table des descripteurs de fichiers $\mathcal{F}_t$ de \texttt{col-execd} satisfait :
+\begin{equation}
+\mathcal{F}_t \subseteq \{ \mathrm{fd}_{\mathrm{l3\_l4}}, \, \mathrm{fd}_{\mathrm{l4\_l5}}, \, \mathrm{fd}_{\mathrm{telemetry\_ro}}, \, \mathrm{fd}_{\mathrm{log\_append}} \}
+\end{equation}
+avec $\mathcal{F}_t \cap \mathcal{F}_{\mathrm{AF\_INET}} = \emptyset$ et $\mathcal{F}_t \cap \mathcal{F}_{\mathrm{dev\_io}} = \emptyset$. Par conséquent, aucune transition d'état à l'intérieur de la Couche~4 ne peut observer la réalité physique autrement que par des validations vérifiées de Couche~3, ni modifier l'état humain ou institutionnel externe autrement que par des trames ratifiées de Couche~5.
+\end{invariant}
+
+Le listage~\ref{lst:ch1-membrane-header} présente l'en-tête de trame sur fil et la logique de vérification au démarrage appliquées sur les deux sockets d'adjacence. Remarquez les assertions d'alignement C++20 concordantes (\texttt{alignas(8)}, remplissage explicite et zéro membre en virgule flottante), faisant écho à la discipline canonique déclarée dans \texttt{pea\_garden\_and\_soup\_lifecycles.bpmn.json} (\texttt{"allowed\_upward\_socket": "l4\_l5.sock"}, \texttt{"allowed\_downward\_socket": "l3\_l4.sock"} et \texttt{"prohibited\_non\_adjacent\_layers": ["L1", "L2", "L6", "L7"]}).
+
+\begin{lstlisting}[language=C++,caption={En-tête de trame filaire bilatéral SEQPACKET et vérification des justificatifs du pair par le noyau dans \texttt{col-execd}.},label={lst:ch1-membrane-header}]
+struct alignas(8) BilateralSeqPacketHeader {
+    uint32_t magic{0x434F4C34U};      // Discriminateur de trame "COL4" (4 o)
+    uint16_t protocol_version{0x0301};// ABI filaire ratifiée v3.1 (2 o)
+    uint16_t opcode{0};               // Code d'opération typé L3<->L4 ou L4<->L5 (2 o)
+    uint64_t sender_hlc{0};           // Horloge logique hybride monotone (8 o)
+    uint64_t correlation_id{0};       // Nonce d'appariement requête/remontée (8 o)
+    uint32_t payload_bytes{0};        // Longueur exacte <= 65536 (4 o)
+    uint32_t crc32c_digest{0};        // Somme CRC-32C matérielle de la charge (4 o)
+};
+static_assert(sizeof(BilateralSeqPacketHeader) == 32, "Header must be 32 bytes.");
+
+[[nodiscard]] inline bool VerifyPeerDaemonUid(int sock_fd, uid_t expected_uid) noexcept {
+#if defined(__linux__)
+    struct ucred cred{};
+    socklen_t len = sizeof(cred);
+    if (::getsockopt(sock_fd, SOL_SOCKET, SO_PEERCRED, &cred, &len) != 0) {
+        return false;
+    }
+    return cred.uid == expected_uid;
+#else
+    uid_t peer_euid = static_cast<uid_t>(-1);
+    gid_t peer_egid = static_cast<gid_t>(-1);
+    if (::getpeereid(sock_fd, &peer_euid, &peer_egid) != 0) {
+        return false;
+    }
+    return peer_euid == expected_uid;
+#endif
+}
+\end{lstlisting}
+
+\subsection{Partition canonique des codes d'opération bilatéraux sur fil}
+
+Pour prévenir les attaques par mandataire confus où une charge utile malformée tenterait d'invoquer une commande de gouvernance sur le socket de stockage ou inversement, \texttt{col-execd} partitionne l'espace 16~bits de \texttt{BilateralSeqPacketHeader::opcode} en deux plages disjointes liées chacune à un socket : \texttt{0x0300..0x03FF} n'est accepté que sur \texttt{l3\_l4.sock}, tandis que \texttt{0x0500..0x05FF} n'est accepté que sur \texttt{l4\_l5.sock}. Tout code d'opération hors plage déclenche immédiatement une faute de protocole et un événement d'audit. Le tableau~\ref{tab:ch1-wire-opcodes} énumère les principales classes de messages ratifiées en v3.1.
+
+\begin{table}[htbp]
+\centering
+\caption{Principaux codes d'opération filaires ratifiés v3.1 sur \texttt{l3\_l4.sock} et \texttt{l4\_l5.sock}}
+\label{tab:ch1-wire-opcodes}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Code op.} & \textbf{Socket et direction} & \textbf{Nom de trame} & \textbf{Contenu principal de la charge utile} \\
+\midrule
+\texttt{0x0301} & \texttt{L4 -> L3} (\texttt{l3\_l4}) & \texttt{L3\_HELLO\_REHYDRATE} & Incrément d'époque à froid \& requête de tête Merkle \\
+\texttt{0x0302} & \texttt{L3 -> L4} (\texttt{l3\_l4}) & \texttt{L3\_SNAPSHOT\_DELTA} & Cycle HLC, hachages de registres modifiés \& \texttt{sig:*} \\
+\texttt{0x0303} & \texttt{L4 -> L3} (\texttt{l3\_l4}) & \texttt{L3\_BATCH\_STEP\_COMMIT} & Deltas de jetons atomiques, baux \& enveloppes \\
+\texttt{0x0304} & \texttt{L3 -> L4} (\texttt{l3\_l4}) & \texttt{L3\_COMMIT\_ACK\_FENCE} & Nouveau \texttt{prev\_merkle\_root} \& jetons de barrière \\
+\midrule
+\texttt{0x0501} & \texttt{L5 -> L4} (\texttt{l4\_l5}) & \texttt{L5\_DEPLOY\_WORKFLOW\_CID} & \texttt{workflow\_def\_cid} ratifié + politique de migration \\
+\texttt{0x0502} & \texttt{L5 -> L4} (\texttt{l4\_l5}) & \texttt{L5\_SPAWN\_INSTANCE} & \texttt{(workflow\_def\_cid, scope\_entity\_id, params)} \\
+\texttt{0x0503} & \texttt{L5 -> L4} (\texttt{l4\_l5}) & \texttt{L5\_GRANT\_CLAIM\_HANDLE} & \texttt{ClaimHandle} aveuglé de 24~octets pour porte de tâche \\
+\texttt{0x0504} & \texttt{L5 -> L4} (\texttt{l4\_l5}) & \texttt{L5\_PUSH\_BPVP\_FIB\_TREATY} & Routes \texttt{FIB} compilées \& \texttt{Invariants\_BPMN} \\
+\texttt{0x0505} & \texttt{L4 -> L5} (\texttt{l4\_l5}) & \texttt{L4\_EMIT\_UPWARD\_YIELD} & \texttt{UpwardYieldPacketV31} pur en \texttt{\_uj} \\
+\texttt{0x0506} & \texttt{L5 -> L4} (\texttt{l4\_l5}) & \texttt{L5\_GOVERNANCE\_RESOLUTION} & \texttt{GovernanceResolutionPacket} (\texttt{RATIFIED}/\texttt{COMP}) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{Genèse à table rase, projection en lecture seule et demi-tour d'intention}
+\label{sec:ch1-intent-uturn}
+
+Une tentation autoritaire subtile guette toute infrastructure communautaire automatisée : livrer le système préchargé avec des horaires par défaut «~utiles~». Si un foyer ou une coopérative démarre un nœud souverain au Jour~1 et découvre aussitôt dix-huit tâches pré-créées de jardinage, de compostage et d'entretien qui clignotent sur ses murs, le logiciel a déjà endossé la posture d'un propriétaire non invité.
+
+Dans \texttt{SharedStackRuntime::Bootstrap()}, la Pile Souveraine réelle établit la \textbf{genèse à table rase au Jour~1} : la table des flux de travail s'initialise strictement vide (\texttt{workflows\_.clear()}). Au Jour~1 à 08~h~00, les besoins domestiques tels que la soupe chaude ou la charge électrique de base demeurent acheminés en toute transparence vers leurs canaux de repli explicites de Couche~7 (\texttt{SourcingMode::L7\_LEGACY\_CHANNEL}) pendant que le nœud local attend en silence. Pas une seule machine à états BPMN n'est instanciée en Couche~4 tant qu'un Gardien humain n'a pas articulé une intention en Couche~6 et ratifié explicitement une transition de gouvernance en Couche~5 (\texttt{DecisionStatus::APPROVED} ou \texttt{ADAPTED\_AND\_APPROVED}) basculant la politique d'approvisionnement de cet actif vers \texttt{R0\_LOCAL\_WORKFLOWS} ou \texttt{R1\_MESH\_PEERS}.
+
+\subsection{Pourquoi \texttt{/api/v1/l4/*} retourne HTTP \texttt{405 Method Not Allowed}}
+
+Lorsque les Gardiens inspectent les flux en cours à travers l'interface Agora de Couche~6 ou la tablette diégétique d'Oasis, \texttt{col-gatewayd} sert des projections d'état JSON-LD en lecture seule dérivées de l'anneau télémétrique de Couche~4 et des instantanés d'état de Couche~3. Inévitablement, les développeurs Web habitués aux applications CRUD Modèle-Vue-Contrôleur demandent : \textit{pourquoi ne pas laisser un clic sur «~Démarrer la pompe~» ou «~Lancer le flux des pois~» dans le navigateur envoyer un \texttt{POST /api/v1/l4/workflows} directement à \texttt{col-execd}~?}
+
+Permettre à la Couche~6 de modifier directement la Couche~4 couperait la Couche~5 hors de la boucle. Une session de navigateur compromise, un widget JavaScript bogué ou un assistant modèle de langage de Couche~6 trop zélé pourrait instancier des flux, modifier des consignes ou réclamer des tâches sans vérification par toile de confiance, sans contrôle de capacité de friction qualitative et sans audit des politiques ricardiennes. Par conséquent, \texttt{col-gatewayd} applique une règle structurelle inflexible à tout verbe HTTP mutateur ciblant l'espace de noms de Couche~4 :
+\begin{equation}
+\begin{aligned}
+\forall m \in \{\texttt{POST}, \texttt{PUT}, \texttt{PATCH}, \texttt{DELETE}\} : \quad
+\mathrm{Gateway}(m, \texttt{/api/v1/l4/*}) \\
+\longrightarrow \texttt{HTTP 405} \; (\texttt{L4\_IS\_STRICTLY\_READ\_ONLY\_NO\_MUTATIONS})
+\end{aligned}
+\end{equation}
+
+\subsection{Le demi-tour constitutionnel d'intention}
+
+Chaque interaction humaine légitime avec la Couche~4 parcourt plutôt un arc cybernétique complet et vérifiable appelé le \textbf{demi-tour constitutionnel d'intention}, illustré à la figure~\ref{fig:ch1-bilateral-uturn}.
+
+\begin{definition}[Le demi-tour constitutionnel d'intention]
+\label{def:ch1-intent-uturn}
+Le demi-tour constitutionnel d'intention est le chemin médiatisé bidirectionnel qui régit toute causalité transfrontière entre la délibération humaine, l'exécution physique et les carapaces juridiques externes :
+\begin{enumerate}
+\item \textbf{Branche de ratification descendante ($\mathrm{Humain} \to \mathrm{L6} \to \mathrm{L5} \to \mathrm{L4} \to \mathrm{L3}$) :}
+        Un Gardien exprime un besoin ou propose un paramètre de flux en Couche~6 (\texttt{col-intentd}), relit une restitution déterministe en langage naturel de ses conséquences physiques et exergétiques, puis signe l'intention localement. La Couche~6 transmet l'intention JSON-LD signée à la Couche~5 (\texttt{col-kmsd}), qui valide les justificatifs de toile de confiance, vérifie les plafonds communautaires de travail et d'écologie, consigne la ratification de gouvernance et transmet une trame de commande binaire à travers \texttt{l4\_l5.sock} vers \texttt{col-execd}. La Couche~4 fait progresser le jeton BPMN correspondant et valide les baux de ressources ou enveloppes d'actionnement vers le bas à travers \texttt{l3\_l4.sock} vers \texttt{col-storaged}.
+\item \textbf{Branche de remontée ascendante ($\mathrm{L4} \xrightarrow{\text{remontée}} \mathrm{L5} \to \mathrm{L6} \to \mathrm{L7}$) :}
+        Chaque fois qu'un jeton BPMN actif rencontre une condition limite qu'il ne peut ou ne doit résoudre de façon autonome --- une porte de tâche humaine, un déficit d'inventaire local et maillé, un conflit irrésoluble de plancher de palier~1/palier~2 ou un délestage autonome d'exportation de palier~5 --- il ne s'adresse jamais latéralement à un écran humain ni vers l'extérieur à une API de fournisseur. À la place, \texttt{col-execd} émet un paquet \texttt{UpwardYieldPacket} de 456~octets vers le haut à travers \texttt{l4\_l5.sock} vers la Couche~5. La gouvernance évalue l'autorisation politique, transmet les décisions destinées aux humains à la Couche~6 pour cosignature par un Gardien et --- uniquement lorsqu'un approvisionnement fiduciaire externe ou un avis de service public est ratifié --- charge la Couche~7 (\texttt{col-adversaryd}) d'exécuter la commande du groupement d'achat (GPO) externe ou la déclaration commerciale.
+\end{enumerate}
+\end{definition}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+    node distance=0.68cm and 1.6cm,
+    layer/.style={draw, rounded corners=3pt, thick, minimum width=6.2cm, minimum height=0.88cm, align=center, font=\footnotesize},
+    sidebox/.style={draw, rounded corners=3pt, dashed, thick, minimum width=3.9cm, minimum height=0.88cm, align=center, font=\scriptsize},
+    arr/.style={-{Stealth[length=2.3mm]}, thick},
+    blockarr/.style={-{Stealth[length=2.3mm]}, thick, red!75!black, dashed}
+]
+    \node[layer, fill=purple!6] (l7) {\textbf{Couche 7 : \texttt{col-adversaryd}} \\ Achats GPO \& Déclarations de services publics};
+    \node[layer, fill=blue!6, below=of l7] (l6) {\textbf{Couche 6 : \texttt{col-gatewayd} / IU Agora} \\ Ébauche sémantique, relecture \& HUD lecture seule};
+    \node[layer, fill=cyan!8, below=of l6] (l5) {\textbf{Couche 5 : \texttt{col-kmsd} (Gouvernance)} \\ Signatures WoT, planchers \& \texttt{ClaimHandle} aveuglés};
+    \node[layer, fill=green!10, below=0.95cm of l5] (l4) {\textbf{Couche 4 : \texttt{col-execd} (Wasmtime 10 Hz)} \\ Chorégraphie BPMN déterministe};
+    \node[layer, fill=gray!12, below=0.95cm of l4] (l3) {\textbf{Couche 3 : \texttt{col-storaged} (Grand Livre)} \\ WAL RocksDB, CRDT, baux \& enveloppes};
+    \node[layer, fill=orange!8, below=of l3] (l2) {\textbf{Couche 2 : \texttt{col-peripheral} (MCU)} \\ Poignée de main efférente \& réflexes matériels};
+
+    \node[sidebox, fill=red!6, right=1.15cm of l4] (bypass) {\textbf{Tentative de mutation IU directe}\\ \texttt{POST /api/v1/l4/*}\\ \textcolor{red!75!black}{\textbf{HTTP 405 Rejeté}}};
+
+    % Branche descendante à gauche
+    \draw[arr, blue!70!black] ([xshift=-1.6cm]l6.south) -- node[left, font=\scriptsize] {1. Intention signée} ([xshift=-1.6cm]l5.north);
+    \draw[arr, blue!70!black] ([xshift=-1.6cm]l5.south) -- node[left, font=\scriptsize] {2. \texttt{l4\_l5.sock}} ([xshift=-1.6cm]l4.north);
+    \draw[arr, blue!70!black] ([xshift=-1.6cm]l4.south) -- node[left, font=\scriptsize] {3. \texttt{l3\_l4.sock}} ([xshift=-1.6cm]l3.north);
+    \draw[arr, blue!70!black] ([xshift=-1.6cm]l3.south) -- node[left, font=\scriptsize] {4. Enveloppe} ([xshift=-1.6cm]l2.north);
+
+    % Branche ascendante à droite
+    \draw[arr, teal!75!black] ([xshift=1.6cm]l2.north) -- node[right, font=\scriptsize] {5. PoTW signée} ([xshift=1.6cm]l3.south);
+    \draw[arr, teal!75!black] ([xshift=1.6cm]l3.north) -- node[right, font=\scriptsize] {6. Instantané} ([xshift=1.6cm]l4.south);
+    \draw[arr, teal!75!black] ([xshift=1.6cm]l4.north) -- node[right, font=\scriptsize] {7. \texttt{UpwardYield}} ([xshift=1.6cm]l5.south);
+    \draw[arr, teal!75!black] ([xshift=1.6cm]l5.north) -- node[right, font=\scriptsize] {8. Filtre politique} ([xshift=1.6cm]l6.south);
+    \draw[arr, teal!75!black] ([xshift=1.6cm]l6.north) -- node[right, font=\scriptsize] {9. Feuille cosignée} ([xshift=1.6cm]l7.south);
+
+    % Raccourci bloqué
+    \draw[blockarr] (l6.east) -| (bypass.north);
+    \draw[blockarr] (bypass.west) -- (l4.east);
+\end{tikzpicture}
+\caption{La membrane bilatérale de sockets et le demi-tour constitutionnel d'intention. Les mutations directes de la Couche~6 vers la Couche~4 sont structurellement bloquées (\texttt{HTTP 405}), forçant toutes les commandes descendantes et remontées ascendantes à traverser la gouvernance de Couche~5.}
+\label{fig:ch1-bilateral-uturn}
+\end{figure}
+
+Nous pouvons observer ce demi-tour exact à l'œuvre dans le code C++20 réel au sein de \texttt{ResolveRecursiveBomNode()} (\texttt{src/daemons/col-execd/execd\_self\_host.hpp}). Lorsqu'un flux de fabrication ou de compilation logicielle résout un composant de nomenclature (\texttt{component\_cid\_hash}), il vérifie d'abord le stock local d'atelier de palier~1 (\texttt{LOCAL\_STOCK\_OR\_FAB}), puis les canaux bilatéraux de compensation de pairs du quartier de palier~2 (\texttt{MESH\_PEER\_BCC\_SUBORDER}). Ce n'est que lorsque le stock local et les fenêtres de crédit maillées sont tous deux épuisés que \texttt{col-execd} remplit un \texttt{UpwardYieldPacket} avec \texttt{YieldReason::RESOURCE\_DEFICIT\_CURTAILMENT} et \texttt{Gate\_L7\_GPO\_Procurement}, transmettant le déficit feuille vers le haut à travers \texttt{l4\_l5.sock} plutôt que d'ouvrir un socket réseau vers un fournisseur externe.
+
+\subsection{La Couche~4 comme cible de compilation cybernétique et source de \textit{Diff} sémantique ascendant (\texttt{CCI-1}, \texttt{D7})}
+\label{subsec:ch1-compiler-decompiler}
+
+Le Dialogue~7 (\texttt{D7}) et l'invariant transversal~\texttt{CCI-1} formalisent une démarcation computationnelle rigoureuse à travers le rétrécissement supérieur de la Pile Souveraine :
+
+\begin{itemize}
+\item \textbf{Les Couches~4 et~5 sont des moteurs d'exécution cybernétiques formels (\texttt{col-execd} et \texttt{col-kmsd}) :}
+        Elles exécutent des machines à états WebAssembly déterministes, des trames de transition de jetons de 64~octets, des masques binaires de capacités 64~bits, des baux de ressources ordonnés lexicographiquement et des registres SI à virgule fixe. On n'attend \textit{jamais} des humains qu'ils câblent à la main des matrices de capacités brutes de Couche~5 ni qu'ils modifient directement des tables de bytecode BPMN de Couche~4.
+\item \textbf{La Couche~6 porte $100\,\%$ du fardeau de la signification sémantique humaine (\texttt{col-commonsd} + \texttt{col-gatewayd}) :}
+        Opérant à la manière d'un démon local de protocole sémantique de style HTTP desservant des lentilles d'application plurielles (\textit{Le Garde-Manger}, \textit{L'Atelier}, \textit{La Boulangerie / Le Foyer}, \textit{L'Atelier Forge Scénario Zéro}), la Couche~6 agit comme \textbf{Compilateur sociétal descendant} ($\Pi_{\mathrm{down}}$) et comme \textbf{Décompilateur sociétal ascendant} ($\Pi_{\mathrm{up}}^{\mathrm{diff}}$).
+\end{itemize}
+
+Formellement, le foncteur de compilation descendante $\Pi_{\mathrm{down}}$ et le foncteur de décompilation ascendante par \textit{Diff} sémantique $\Pi_{\mathrm{up}}^{\mathrm{diff}}$ se factorisent strictement à travers les membranes \texttt{SOCK\_SEQPACKET} adjacentes :
+\begin{align}
+\Pi_{\mathrm{down}} &: \mathcal{I}_{\mathrm{L6}}^{\mathrm{humain}} \xrightarrow{\texttt{l5\_l6.sock}} \mathcal{A}_{\mathrm{L5}}^{\mathrm{politique}} \xrightarrow{\texttt{l4\_l5.sock}} \mathcal{B}_{\mathrm{L4}}^{\mathrm{BPMN/WASM}}, \label{eq:ch1-pi-down} \\
+\Pi_{\mathrm{up}}^{\mathrm{diff}} &: \mathcal{Y}_{\mathrm{L4}}^{\mathrm{blocage\text{-}strict}} \xrightarrow{\texttt{l4\_l5.sock}} \mathcal{E}_{\mathrm{L5}}^{\mathrm{escalade}} \xrightarrow{\texttt{l5\_l6.sock}} \mathcal{D}_{\mathrm{L6}}^{\mathrm{DiffSemantique}}. \label{eq:ch1-pi-up}
+\end{align}
+
+Dans la passe descendante $\Pi_{\mathrm{down}}$, lorsqu'un Gardien instancie un plan de franchise clé en main issu des Bibliothèques Souveraines ou bifurque un horaire local dans une lentille de Couche~6, \texttt{col-commonsd} normalise les unités de métier humaines en entiers SI canoniques 64~bits à virgule fixe avant la relecture déterministe de stade~4, calcule le delta structurel d'AST par rapport à \texttt{parentBlueprintCid} et compile \textit{uniquement} le delta ratifié vers le bas à travers la Couche~5 (\texttt{PolicyBundle\_CID}) vers la Couche~4 (liaisons paramétriques de \texttt{workflow\_def\_cid}), tout en préservant intacts les portails vérifiés d'assainissement de Bigelow et de cadenassage (\texttt{LOTO} conforme \texttt{CNESST / CSA Z460}).
+
+À l'inverse, dans la passe ascendante $\Pi_{\mathrm{up}}^{\mathrm{diff}}$, chaque fois que \texttt{col-execd} rencontre une frontière physique, spatiale ou constitutionnelle impossible à résoudre de manière autonome par mise à l'échelle des paramètres de palier~1, substitution de macro-activité de palier~2 ou préemption de danger en voie rapide, il arrête le jeton touché à l'état \texttt{YIELDED\_UPWARD\_L5} et émet un paquet binaire compact \texttt{UpwardYieldPacketV31} sur \texttt{l4\_l5.sock}. Lorsque \texttt{col-kmsd} détermine qu'une délibération humaine ou une intervention physique est requise, il escalade la trame de remontée sur \texttt{l5\_l6.sock} (\texttt{0x0602 L5\_ESCALATE\_DECISION\_DOCKET}) vers \texttt{col-commonsd}, qui décompile les hachages bruts de registres machine, les indices de nœuds de bytecode et les déficits SI en une \textbf{Carte de \textit{Diff} sémantique de Couche~6} lisible par les humains. Le tableau~\ref{tab:ch1-hardblock-semantic-diffs} précise les cinq classes canoniques de blocage strict de Couche~4 et leurs projections décompilées en \textit{Diff} sémantique de Couche~6.
+
+\begin{table}[htbp]
+\centering
+\caption{Les cinq classes canoniques de blocage strict de Couche~4 et leurs cartes de \textit{Diff} sémantique décompilées en Couche~6 (\texttt{CCI-1}, \texttt{D2}, \texttt{D6}, \texttt{D7}, \texttt{D8})}
+\label{tab:ch1-hardblock-semantic-diffs}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}p{4.3cm}p{4.5cm}p{7.2cm}@{}}
+\toprule
+\textbf{Classe de blocage \& Dialogue} & \textbf{État de remontée machine L4 / L5} & \textbf{Carte de \textit{Diff} sémantique L6 présentée aux Gardiens} \\
+\midrule
+\textbf{1. \texttt{SUBSTRATE\_DRIFT\_}} \textbf{\texttt{ADAPTER\_REQUIRED}} (\texttt{D2}) & La révision matérielle L2 \texttt{0x04} émet une trame diélectrique hors du schéma ABI WASM épinglé \texttt{v1.2} durant l'Équilibre dormant. & \textit{«~Dérive matérielle sur Sonde de sol n\textsuperscript{o}~2 (cour arrière) : La nouvelle carte d'humidité ESP32-S3 émet des trames diélectriques 24~bits incompatibles avec \texttt{wf:pea\_cultivation v1.2}. [Ouvrir une RFC Scénario Zéro pour bâtir et ratifier l'adaptateur L2->L4] ou [Repli sur observation manuelle].~»} \\
+\addlinespace
+\textbf{2. \texttt{ENVELOPE\_LEASE\_}} \textbf{\texttt{CONTENTION}} (\texttt{D6}) & Le nœud enfant demande un bail de broche à \texttt{750 cB} ($75{,}0\,\mathrm{dBA}$) ; le nœud enveloppant détient un bail silencieux Studio actif à \texttt{420 cB} ($42{,}0\,\mathrm{dBA}$). & \textit{«~Conflit de frontière acoustique dans l'enveloppe du logement : La coupe CNC à l'Établi (75,0 dBA / 750 cB) dépasse le plafond de cloison de 42,0 dBA (420 cB) alors que le Studio solo détient un bail d'enregistrement actif (expire dans 38~min). [Mettre la coupe CNC en file pour 14~h~00], [Attester la fermeture du caisson acoustique (-35 dBA)] ou [Proposer une exception d'enveloppe].~»} \\
+\addlinespace
+\textbf{3. \texttt{UNMAPPED\_POLICY\_}} \textbf{\texttt{CONFLICT}} (\texttt{D6} Voie lente) & Deux flux égaux de palier~4 demandent un bail conflictuel sur la cour du samedi sans aucun précédent compilé de départage. & \textit{«~Contention de cour non cartographiée (Vote de précédent Voie lente) : Le déchargement du four à céramique et la répétition de marionnettes pour enfants demandent tous deux le bail de la cour le samedi à 10~h~00. Ratifier une résolution sous $V_i(t) = 1 + R_i(t)$ compilera un précédent permanent de départage en Couche~4 afin que vous n'ayez plus jamais à voter sur ce cas.~»} \\
+\addlinespace
+\textbf{4. \texttt{TRUE\_CONSTRAINT\_}} \textbf{\texttt{HARDWARE\_GAP}} (\texttt{D8} Palier~3) & Le plan clé en main exige un entreposage froid $\le 277\,150\,\mathrm{mK}$ ($4{,}0\,^\circ\mathrm{C}$) ; le jumeau L2 local ne rapporte qu'un garde-manger ambiant ($291\,150\,\mathrm{mK}$). & \textit{«~Instanciation du plan interrompue --- Contrainte de chaîne du froid manquante : La cuisine collective clé en main exige >= 120~L d'entreposage froid à <= 4,0~C (277\,150 mK). Le jumeau numérique L2 local ne signale aucune réfrigération sous 18,0~C (291\,150 mK ; déficit de 14\,000 mK). [Lier un bail de chambre froide voisin R1], [Acquérir/rétrofiter un refroidisseur] ou [Passer à la variante de menu aux pois secs].~»} \\
+\addlinespace
+\textbf{5. \texttt{SCAVENGED\_L7\_}} \textbf{\texttt{BLIND\_HARDBLOCK}} (\texttt{D8} Stade~I) & L'appareil à cintre de stade~I (\texttt{0x04}) chute à $0\,\mathrm{mW}$ en plein lot avec \texttt{FAULT\_ERR\_42} opaque et zéro préalerte d'usure. & \textit{«~Blocage strict imprévu en plein lot sur le Four à sole récupéré n\textsuperscript{o}~1 : Le cintre de dérivation CT a détecté une coupure soudaine d'élément chauffant à 341\,150 mK alors que la durée de vie de la pâte au Garde-Manger s'écoule. [Réacheminer le lot vers la cuve du Foyer n\textsuperscript{o}~2 par saga de récupération], [Préparer une trousse de rétrofit hybride Droit à la réparation (émet une Preuve de garde L3)] ou [Escalader un tribut de pièce L7].~»} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{L'aveuglement cryptographique sans clé et le \texttt{ClaimHandle} de 24~octets}
+\label{sec:ch1-keyless-blindness}
+
+Pourquoi les systèmes numériques de répartition des tâches dans les coopératives conventionnelles dégénèrent-ils si souvent en ressentiment, en hiérarchie informelle ou en surveillance feutrée ? Même lorsqu'une organisation abolit les gestionnaires sur papier, si sa base de données d'ordonnancement consigne «~Alice a complété 14~tâches (19,4~heures) cette semaine ; Bob a complété 2~tâches (1,8~heure)~», la base de données elle-même devient un moteur de discipline panoptique \parencite{zuboff2019,freeman1972}. Les citoyennes et citoyens malades, endeuillés, proches aidants ou simplement en repos ressentent un regard algorithmique tacite qui enregistre leur absence ; ceux qui apprécient les tâches mécaniques visibles accumulent une dominance informelle sur celles et ceux qui accomplissent des soins émotionnels non modélisés.
+
+La Couche~4 empêche l'émergence d'un panoptique de travail non pas en promettant des «~paramètres de confidentialité stricts~» dans une table d'administration, mais par l'\textbf{aveuglement cryptographique sans clé} : \texttt{col-execd} est architecturalement incapable de représenter qui est une personne.
+
+\subsection{Zéro clé, zéro DID, zéro graphe de justificatifs vérifiables}
+
+À l'intérieur d'un nœud souverain, tous les identifiants décentralisés des citoyens (\texttt{did:peer:...}), les clés de signature Ed25519, les clés à seuil BLS12-381, les justificatifs vérifiables W3C (\texttt{Hydro\_Earthworks\_VC}, \texttt{HVDC\_HotWork\_VC}, \texttt{Perinatal\_Steward\_VC}) \parencite{w3c2022vc} ainsi que les registres par paires de richesse réputationnelle résident exclusivement à l'intérieur de la Couche~5 (\texttt{col-kmsd}).
+
+Lors de l'audit des en-têtes du prototype Oasis par le Conseil (Plafond~\#6 du Plan directeur), l'Auditeur de la Pile Souveraine et des facteurs humains a signalé une fuite critique de prototype : \texttt{UpwardYieldPacket} dans \texttt{uhai\_ring\_buffer.hpp} contenait un champ hérité \texttt{char claimant\_did[64]} de 64~octets, et \texttt{execd\_self\_host.hpp} y écrivait la chaîne fictive \texttt{"did:peer:steward:l4-execd-bom-resolver"}. Si de véritables DID de citoyens avaient jamais traversé \texttt{l4\_l5.sock} jusque dans ce champ, toute inspection en lecture seule des journaux d'exécution de Couche~4 aurait exposé un dossier chronologique des déplacements physiques de chaque personne à travers la communauté.
+
+Dans la spécification filaire ratifiée v3.1, les DID en clair sont proscrits sans condition sur \texttt{l4\_l5.sock}. Chaque fois qu'un Gardien s'engage volontairement sur une tâche humaine en Couche~6, \texttt{col-kmsd} vérifie que ce Gardien détient les justificatifs de sécurité requis en Couche~5 et forge un jeton \textbf{\texttt{ClaimHandle}} de 24~octets à usage unique et non corrélable \parencite{camenisch2004signature,miller2006robust} :
+
+\begin{lstlisting}[language=C++,caption={Le \texttt{ClaimHandle} ratifié de 24~octets aveuglé aux DID circulant sur \texttt{l4\_l5.sock}.},label={lst:ch1-claim-handle}]
+struct alignas(8) ClaimHandle {
+    uint64_t ephemeral_token_id{0}; // Sortie PRF non corrélable par prise depuis L5 (8 o)
+    uint64_t capability_mask{0};    // Masque binaire de VC de sécurité vérifiés (sans DID!) (8 o)
+    uint64_t expiry_hlc{0};         // Échéance HLC du bail pour libération automatique (8 o)
+};
+static_assert(sizeof(ClaimHandle) == 24, "ClaimHandle must be exactly 24 bytes.");
+static_assert(alignof(ClaimHandle) == 8, "ClaimHandle must be 8-byte aligned.");
+\end{lstlisting}
+
+Examinons comment chaque mot de 64~bits de \texttt{ClaimHandle} préserve la sécurité et la coordination tout en garantissant un anonymat total à l'intérieur de la Couche~4 :
+
+\begin{enumerate}
+\item \textbf{\texttt{ephemeral\_token\_id} :} Calculé à l'intérieur de \texttt{col-kmsd} comme la fonction pseudo-aléatoire à clé tronquée $\mathrm{PRF}_{K_{\mathrm{L5}}}(\mathrm{Steward\_DID} \parallel \mathrm{task\_instance\_id} \parallel \mathrm{nonce})$, où $K_{\mathrm{L5}}$ ne quitte jamais l'enclave matérielle de clés de la Couche~5 (\texttt{ATECC608A}) \parencite{microchip_atecc608a}. Si le même Gardien réclame dix tâches de jardinage au cours d'une même matinée, \texttt{col-execd} observe dix entiers 64~bits uniformes statistiquement indépendants.
+\item \textbf{\texttt{capability\_mask} :} Encode jusqu'à 64~habilitations de sécurité de domaine vérifiées par la Couche~5 au moment de la prise (par exemple, bit~0 = \texttt{SOIL\_EARTHWORKS}, bit~4 = \texttt{FOOD\_PASTEURIZATION}, bit~11 = \texttt{CNC\_SPINDLE}, bit~19 = \texttt{HVDC\_380V\_LOCKOUT}). Avant que \texttt{col-execd} ne fasse transiter une tâche humaine à haut risque \texttt{UserTask} vers \texttt{ACTIVE\_TOKEN}, il vérifie l'inclusion bit à bit $(\mathrm{handle.capability\_mask} \mathbin{\&} \mathrm{node.required\_cap\_mask}) == \mathrm{node.required\_cap\_mask}$ en un seul cycle CPU --- appliquant une sécurité fonctionnelle stricte \parencite{iec61508} sans savoir \textit{qui} détient le justificatif.
+\item \textbf{\texttt{expiry\_hlc} :} Encode l'estampille d'horloge logique hybride à laquelle le bail de réclamation expire automatiquement s'il n'est pas accompli. Si un Gardien s'engage à retourner une cellule de compost, réalise à mi-matinée qu'il a besoin d'une sieste ou souhaite rester auprès d'un enfant et s'en va simplement, \texttt{expiry\_hlc} s'écoule en silence. \texttt{col-execd} remet la tâche à \texttt{UNASSIGNED} (ou invoque son chemin de repli sécuritaire) sans enregistrer aucun «~démérite~», car il ne dispose même pas d'identité persistante sur laquelle indexer un démérite.
+\end{enumerate}
+
+\begin{theorem}[Non-corrélabilité sous compromission de la mémoire de l'orchestrateur]
+\label{thm:ch1-claim-unlinkability}
+Supposons qu'un adversaire obtienne un accès complet en lecture à l'espace d'adressage volatile de \texttt{col-execd} ainsi qu'à l'intégralité du journal historique \texttt{BatchStepCommit} stocké en Couche~3 sur $M$ tâches humaines complétées, tandis que la clé d'aveuglement $K_{\mathrm{L5}}$ de la Couche~5 demeure intacte à l'intérieur de \texttt{col-kmsd}. Soient $d_a, d_b$ deux DID de citoyens quelconques détenant des habilitations de sécurité identiques pour une classe de tâches $\mathcal{C}$. Pour tout distingueur en temps polynomial $\mathcal{A}$ tentant de déterminer si deux accomplissements de tâches $\tau_1, \tau_2 \in \mathcal{C}$ ont été réalisés par la même personne ou par deux personnes distinctes, l'avantage de distinction satisfait :
+\begin{equation}
+\left| \Pr[\mathcal{A}(\mathrm{View}_{\mathrm{L3,L4}}) = 1 \mid \mathrm{identique}] - \Pr[\mathcal{A}(\mathrm{View}_{\mathrm{L3,L4}}) = 1 \mid \mathrm{distinct}] \right| \le \epsilon_{\mathrm{PRF}}(\lambda) + \frac{M^2}{2^{65}}
+\end{equation}
+où $\epsilon_{\mathrm{PRF}}(\lambda)$ est l'avantage PRF négligeable de $\mathrm{HMAC\text{-}SHA256}$ et $M^2 / 2^{65}$ borne les collisions d'anniversaire sur les identifiants de jetons éphémères 64~bits.
+\end{theorem}
+
+\begin{proof}
+Chaque enregistrement visible dans $\mathrm{View}_{\mathrm{L3,L4}}$ pour une tâche $\tau_i \in \mathcal{C}$ dépend de l'identité du citoyen uniquement via le triplet $\langle \mathrm{ephemeral\_token\_id}_i, \mathrm{capability\_mask}_i, \mathrm{expiry\_hlc}_i \rangle$. Par hypothèse, $d_a$ et $d_b$ partagent la projection restreinte de capacité $\mathrm{capability\_mask}_i = \mathrm{mask}(\mathcal{C})$, et $\mathrm{expiry\_hlc}_i = t_{\mathrm{claim},i} + \Delta_{\mathrm{TTL}}(\mathcal{C})$ est une fonction déterministe du TTL public de la classe de tâche et du cycle de réclamation. Remplacer $\mathrm{PRF}_{K_{\mathrm{L5}}}$ par une fonction véritablement aléatoire $R$ entraîne une perte de distinction d'au plus $\epsilon_{\mathrm{PRF}}(\lambda)$. Sous $R$, des nonces distincts $(i, \mathrm{nonce}_i)$ se projettent vers des tirages uniformes indépendants dans $\{0,1\}^{64}$ indépendamment du fait que le préfixe soit $d_a$ ou $d_b$, lesquels sont identiques en distribution jusqu'aux événements de collision bornés par $\binom{M}{2} 2^{-64} < M^2 / 2^{65}$.
+\end{proof}
+
+Lorsqu'une tâche s'achève et que les transducteurs matériels de Couche~2 (ou un quorum de témoins vérifiés) confirment le résultat physique en Couche~3, \texttt{col-execd} émet un \texttt{UpwardYieldPacket} référençant uniquement \texttt{ephemeral\_token\_id}. La Couche~5 seule consulte le registre d'aveuglement, retire la poignée éphémère et crédite le cas échéant la richesse réputationnelle locale non transférable. Le travail est coordonné avec précision ; la personne qui agit demeure souveraine et soustraite à toute surveillance.
+
+\section{Fermeture au niveau de récursion~$N$ du modèle de système viable (VSM)}
+\label{sec:ch1-vsm-closure}
+
+Après avoir borné \texttt{col-execd} verticalement entre la Couche~3 et la Couche~5, nous devons le borner horizontalement à travers l'échelle géographique. Lorsque les ingénieurs abordent pour la première fois la chorégraphie BPMN entre milieux fédérés, une erreur séduisante surgit fréquemment : proposer un «~Orchestrateur biorégional~» qui ingère les flux de capteurs de cinquante quartiers et planifie les récoltes, les camions et les batteries à l'échelle d'un bassin versant entier comme une unique et gigantesque machine à états distribuée.
+
+Tant la théorie cybernétique que l'histoire du XX\textsuperscript{e} siècle avertissent qu'une méta-orchestration centralisée est fatale \parencite{scott1998,beer1972}. La \textbf{loi de la variété requise} de W.~Ross Ashby démontre qu'un régulateur ne peut stabiliser un système que si la variété des états dont dispose le régulateur égale ou dépasse la variété des perturbations auxquelles fait face le milieu régulé \parencite{ashby1956}. À travers une biorégion hétérogène englobant les rives et îles du Saint-Laurent sous le brouillard hivernal, les vallées micro-hydroélectriques des Laurentides et les îlots coopératifs urbains de Montréal, les micro-perturbations écologiques explosent de manière combinatoire. Tout orchestrateur central qui tenterait de faire avancer des flux au niveau du jeton pour l'ensemble du bassin versant s'asphyxierait sous la latence des communications, s'effondrerait lors des partitions radio causées par le verglas \parencite{fall2003} ou aplatirait les nuances vivantes locales en quotas administratifs cassants.
+
+Stafford Beer a résolu ce dilemme dans le \textbf{Modèle de Système Viable (VSM)} grâce au principe d'\textbf{isomorphisme cybernétique récursif} \parencite{beer1972,beer1979} : tout système viable contient des systèmes viables autonomes au niveau de récursion~$N-1$ et s'enchâsse dans un système viable polycentrique au niveau de récursion~$N+1$, avec une \textit{fermeture structurelle du contrôle opérationnel à chaque niveau de récursion}.
+
+\subsection{Cartographie du nœud souverain au niveau de récursion~$N$}
+
+Au \textbf{niveau de récursion~$N$} (un unique nœud souverain --- qu'il s'agisse d'une grappe domestique de 4~monocartes de stade~1A sur le Lot~402 ou d'un campus en Fiducie d'utilité sociale de stade~3), les cinq sous-systèmes du VSM de Beer se projettent nettement sur les sept couches de la Pile Souveraine :
+
+\begin{itemize}
+\item \textbf{Système~1 (Opérations métaboliques primaires) :} Les postes physiques, planches surélevées, cuves de pasteurisation, champs solaires, ateliers et îlots de soins dont les boucles réflexes localisées tournent sur des microcontrôleurs de Couche~2 (\texttt{col-peripheral}) sur la réalité physique (Couche~1). Chaque poste possède des réflexes locaux autonomes de sécurité (déclenchement sur surintensité, coupure thermique, régulation à bande morte de Schmitt) qui survivent même si les Couches~3 à~7 s'éteignent complètement.
+\item \textbf{Système~2 (Anti-oscillation et amortissement sympathique) :} Réalisé à l'intérieur de la \textbf{Couche~4 (\texttt{col-execd})} par son coordinateur lexicographique de baux de ressources, son ordonnanceur de priorité à 5~niveaux et ses fenêtres de lissage décalé des charges. Le Système~2 empêche deux processus autonomes du Système~1 --- disons un séchoir à bois et une marmite de soupe à induction --- de s'enclencher simultanément et d'effondrer le bus CC de $48\,\mathrm{V}$, amortissant les oscillations inter-flux sans dicter les objectifs de la communauté.
+\item \textbf{Système~3 et Système~$3^*$ (Homéostasie interne et audit physique sporadique) :} Réalisés conjointement par la \textbf{Couche~4 (\texttt{col-execd})} et la \textbf{Couche~3 (\texttt{col-storaged})}. Le Système~3 alloue les budgets partagés d'exergie du nœud entre les flux actifs selon les paliers de priorité ratifiés, tandis que le Système~$3^*$ correspond à la vérification matérielle indépendante de Preuve de travail thermodynamique (PoTW) et aux recoupements de capteurs par raisonnement spatial maillé (MSR) de la Couche~3, garantissant que les flux ne peuvent ni halluciner d'inventaires ni masquer une vanne coincée.
+\item \textbf{Système~4 (Intelligence environnementale et simulation dehors-et-demain) :} Réalisé par la \textbf{Couche~6 (\texttt{col-intentd})} jumelée à \textbf{Oasis (\texttt{Couche~1b})}. Le Système~4 scrute les prévisions météorologiques, l'hydrologie du bassin versant et les projets de traités, simulant les révisions candidates de BPMN sur plus de $10\,000$ cycles d'imprégnation en ombre accélérée avant de proposer des adaptations à la communauté.
+\item \textbf{Système~5 (Identité constitutionnelle et fermeture normative) :} Réalisé par la \textbf{Couche~5 (\texttt{col-kmsd})} --- l'assemblée vivante des Gardiens qui ratifient les planchers écologiques ($F_{\mathrm{eco}}$), les seuils de survie ($B_{\mathrm{baseline}}$) et les pactes inter-nœuds, arbitrant tout conflit de valeurs entre la stabilité opérationnelle présente du Système~3 et l'adaptation future du Système~4 \parencite{ostrom1990}.
+\end{itemize}
+
+\begin{invariant}[Fermeture opérationnelle au niveau de récursion~$N$ du VSM]
+\label{inv:ch1-vsm-closure}
+Chaque instance de \texttt{col-execd} exécute le contrôle de supervision des Systèmes~2 et~3 strictement et exclusivement sur les ressources physiques, les postes et le fragment de Grand Livre de son nœud souverain local (niveau de récursion~$N$). Aucun démon mondial ou biorégional de Couche~4 n'existe au niveau de récursion~$N+1$ ; la coordination inter-nœuds s'effectue uniquement au moyen de pactes BPVP/Traités ratifiés en Couche~5 et de Canaux bilatéraux de compensation en Couche~3 compilés en invariants de frontière locaux.
+\end{invariant}
+
+\subsection{Comment le niveau de récursion~$N+1$ émerge sans chef central}
+
+Examinons comment cette frontière architecturale opère à travers deux topologies multi-nœuds concrètes déjà éprouvées dans la base de code et mises à l'échelle au chapitre~5 :
+
+Premièrement, au sein d'une \textbf{grappe personnelle de foyer autonome} (niveau de récursion~$N$, sous-nœuds $N-1$), le Lot~402 répartit son métabolisme local sur quatre ordinateurs monocartes basse consommation reliés par une fabrique filaire/VLAN locale : \texttt{node-01:office-coordinator}, \texttt{node-02:garage-fablab}, \texttt{node-03:garden-shed} et \texttt{node-04:kitchen-hearth}. Parce que les quatre monocartes appartiennent au même domaine de gouvernance domestique unique ($R_0$), leurs jetons BPMN locaux se coordonnent via des transferts intra-grappe déterministes (\texttt{L4\_CROSS\_NODE\_REQUISITION} et \texttt{L3\_INTERNODE\_HANDOFF}) épinglés près des actionneurs physiques qu'ils supervisent --- de sorte qu'un lien Wi-Fi rompu vers le cabanon de jardin n'interrompt jamais l'enveloppe locale d'irrigation racinaire du cabanon.
+
+Deuxièmement, lorsque le Lot~402 active la fédération de quartier externe (\texttt{SetExternalR1SwarmEnabled(true)}) au \textbf{niveau de récursion~$N+1$} (anneaux de confiance $R_1$ à $R_4$), le \texttt{col-execd} du Lot~402 n'intervient \textit{jamais} dans le \texttt{col-execd} d'un voisin pour modifier sa table de jetons ou verrouiller son établi de menuiserie. À la place, la coordination monte vers la Couche~5 (\texttt{col-kmsd}) et la Couche~3 (\texttt{col-storaged}) :
+\begin{enumerate}
+\item Les nœuds de Couche~5 échangent des annonces souveraines de capacités et acheminent les surplus d'entraide via le protocole par vecteur de chemin biorégional (BPVP) \parencite{rekhter2006}, poussant les entrées compilées de prochain saut \texttt{FIB} et les invariants ratifiés \texttt{Treaty\_CID} (\texttt{Invariants\_BPMN}) vers le bas dans le \texttt{col-execd} local de chaque nœud participant.
+\item Les nœuds de Couche~3 verrouillent des fenêtres de crédit en microjoules par paires à somme nulle (\texttt{PairwiseBccChannel} / HTLC) et ajoutent des reçus de livraison thermodynamiques en deux phases.
+\item Le \texttt{col-execd} de chaque nœud exécute alors sa moitié du pacte localement et de manière autonome, conservant toute capacité de délester les exportations de palier~5 ou d'entrer dans des sagas sécuritaires de partition en cas de rupture des liens radio.
+\end{enumerate}
+
+En scellant \texttt{col-execd} derrière une membrane POSIX à deux sockets, en l'aveuglant aux identités citoyennes par des \texttt{ClaimHandle} de 24~octets, en acheminant toutes les interactions humaines et externes par le demi-tour constitutionnel d'intention et en fermant son autorité cybernétique strictement au niveau de récursion~$N$ du VSM, la Couche~4 réalise une synthèse rare en ingénierie des systèmes : un moteur exécutif assez puissant pour coordonner des milliers de processus physiques, mais structurellement incapable de devenir un dirigeant.

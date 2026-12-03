@@ -309,13 +309,15 @@
 
         const scEN = api.getAsset('mythos', 'system_call', 'en-us');
         const scPT = api.getAsset('mythos', 'system_call', 'pt-br');
+        const scQC = api.getAsset('mythos', 'system_call', 'fr-ca');
         const ftEN = api.getAsset('mythos', 'fault_tolerance', 'en-us');
         const ftPT = api.getAsset('mythos', 'fault_tolerance', 'pt-br');
+        const ftQC = api.getAsset('mythos', 'fault_tolerance', 'fr-ca');
         const vol2Actions = document.getElementById('vol2-actions');
 
         if (locCode === 'pt-br') {
-            genesisBadge.innerHTML = '&#9654; ORIGEM 6 CAPS (ÁUDIO EN) &bull; 19:07';
-            genesisStatus.innerHTML = '> STATUS: EN_US_LIVE (ADAPTAÇÃO SP EM PREPARAÇÃO)<br>> FORMAT: 145_SHOTS + 54_COMIC_PAGES (19:07)';
+            genesisBadge.innerHTML = '&#9654; ORIGEM 6 CAPS (ROTEIRO PT-BR) &bull; 19:07';
+            genesisStatus.innerHTML = '> STATUS: SÃO_PAULO_CINZA_LIVE (LEGENDAS 145 TOMADAS + 54 PÁGS PT-BR)<br>> ÁUDIO_VOZES: EN_US_ORIGINAL (19:07)';
 
             vol1Status.innerHTML = '> STATUS: PUBLICADO_SAO_PAULO_CINZA (PT-BR LIVE)<br>> ACTION: BAIXAR_LIVRO_BRASIL';
             vol1Actions.innerHTML = `
@@ -331,38 +333,40 @@
                 <a href="${api.resolve(ftEN.pdf)}" class="btn" style="flex: 1 1 100%; text-align: center; font-size: 0.75rem;">Original EN-US PDF</a>
             `;
         } else if (locCode === 'fr-ca') {
-            genesisBadge.innerHTML = '&#9654; ORIGINE 6 CH (AUDIO EN) &bull; 19:07';
-            genesisStatus.innerHTML = '> STATUT : EN_US_LIVE (ADAPTATION MONTRÉAL EN PRÉPARATION)<br>> FORMAT : 145_PLANS + 54_PAGES_BD (19:07)';
+            genesisBadge.innerHTML = '&#9654; ORIGINE 6 CH (SCÉNARIO FR-CA) &bull; 19:07';
+            genesisStatus.innerHTML = '> STATUT : MONTREAL_GRISE_LIVE (145 PLANS + 54 PAGES FR-CA)<br>> AUDIO_VOIX : EN_US_ORIGINAL (19:07)';
 
-            vol1Status.innerHTML = '> STATUT : MONTREAL_GRISE_EN_PREPARATION (SWARM)<br>> ACTION : LIRE_ORIGINAL_EN_OU_PT_BR';
+            vol1Status.innerHTML = '> STATUT : PUBLIE_MONTREAL_GRISE (FR-CA LIVE)<br>> ACTION : TELECHARGER_SYSTEM_CALL_QC';
             vol1Actions.innerHTML = `
-                <a href="${api.resolve(scEN.pdf)}" class="btn btn-primary" style="flex: 1 1 46%; text-align: center;">PDF Original (EN)</a>
-                <a href="${api.resolve(scEN.epub)}" class="btn" style="flex: 1 1 46%; text-align: center;">EPUB (EN)</a>
-                <a href="${api.resolve('locales/fr-ca/REGIONALIZATION_BIBLE.md')}" class="btn" target="_blank" style="flex: 1 1 100%; text-align: center; font-size: 0.75rem;">&#127464;&#127462; Bible Montréal / QC</a>
+                <a href="${api.resolve(scQC.pdf)}" class="btn btn-primary" style="flex: 1 1 46%; text-align: center;">&#127464;&#127462; PDF (FR-CA)</a>
+                <a href="${api.resolve(scQC.epub)}" class="btn btn-primary" style="flex: 1 1 46%; text-align: center;">&#127464;&#127462; EPUB (FR-CA)</a>
+                <a href="${api.resolve(scEN.pdf)}" class="btn" style="flex: 1 1 100%; text-align: center; font-size: 0.75rem;">Original EN-US PDF</a>
             `;
 
-            vol2Status.innerHTML = '> STATUT : ORIGINAL_EN_LIVE (ADAPTATION_FR-CA_EN_ATTENTE)<br>> ACTION : TELECHARGER_MANUSCRIT_EN';
+            vol2Status.innerHTML = '> STATUT : PUBLIE_LAURENTIDES_QC (FR-CA LIVE)<br>> ACTION : TELECHARGER_TOLERANCE_AUX_PANNES';
             vol2Actions.innerHTML = `
-                <a href="${api.resolve(ftEN.pdf)}" class="btn btn-primary" style="flex: 1 1 46%; text-align: center;">PDF Original (EN)</a>
-                <a href="${api.resolve(ftEN.epub)}" class="btn" style="flex: 1 1 46%; text-align: center;">EPUB (EN)</a>
-                <a href="${api.resolve(ftPT.pdf)}" class="btn" style="flex: 1 1 100%; text-align: center; font-size: 0.75rem;">&#127463;&#127479; Edição Brasil PDF (PT-BR)</a>
+                <a href="${api.resolve(ftQC.pdf)}" class="btn btn-primary" style="flex: 1 1 46%; text-align: center;">&#127464;&#127462; PDF (FR-CA)</a>
+                <a href="${api.resolve(ftQC.epub)}" class="btn btn-primary" style="flex: 1 1 46%; text-align: center;">&#127464;&#127462; EPUB (FR-CA)</a>
+                <a href="${api.resolve(ftEN.pdf)}" class="btn" style="flex: 1 1 100%; text-align: center; font-size: 0.75rem;">Original EN-US PDF</a>
             `;
         } else {
-            genesisBadge.innerHTML = '&#9654; COMPLETE 6-CH CUT &bull; 19:07';
-            genesisStatus.innerHTML = '> STATUS: COMPLETE_6_CHAPTER_ORIGIN_LIVE<br>> FORMAT: 145_VOICED_SHOTS + 54_COMIC_PAGES (19:07)';
+            genesisBadge.innerHTML = '&#9654; COMPLETE 6-CH CUT (EN/PT/FR) &bull; 19:07';
+            genesisStatus.innerHTML = '> STATUS: COMPLETE_6_CHAPTER_ORIGIN_LIVE (EN + PT-BR + FR-CA)<br>> FORMAT: 145_SHOTS + 54_COMIC_PAGES (19:07)';
 
-            vol1Status.innerHTML = '> STATUS: PUBLISHED (EN-US &amp; PT-BR LIVE)<br>> ACTION: DOWNLOAD_PROTOCOLS';
+            vol1Status.innerHTML = '> STATUS: PUBLISHED (EN-US, PT-BR &amp; FR-CA LIVE)<br>> ACTION: DOWNLOAD_PROTOCOLS';
             vol1Actions.innerHTML = `
                 <a href="${api.resolve(scEN.pdf)}" class="btn btn-primary" style="flex: 1; text-align: center;">PDF (EN)</a>
                 <a href="${api.resolve(scEN.epub)}" class="btn" style="flex: 1; text-align: center;">EPUB (EN)</a>
-                <a href="${api.resolve(scPT.pdf)}" class="btn" style="flex: 1 1 100%; text-align: center; font-size: 0.75rem;">&#127463;&#127479; Edição Brasil PDF (PT-BR)</a>
+                <a href="${api.resolve(scPT.pdf)}" class="btn" style="flex: 1 1 46%; text-align: center; font-size: 0.75rem;">&#127463;&#127479; Brasil (PT-BR)</a>
+                <a href="${api.resolve(scQC.pdf)}" class="btn" style="flex: 1 1 46%; text-align: center; font-size: 0.75rem;">&#127464;&#127462; Qu&eacute;bec (FR-CA)</a>
             `;
 
-            vol2Status.innerHTML = '> STATUS: FIRST_MANUSCRIPT_COMPLETE (EN-US &amp; PT-BR LIVE)<br>> ACTION: DOWNLOAD_PROTOCOLS';
+            vol2Status.innerHTML = '> STATUS: COMPLETE (EN-US, PT-BR &amp; FR-CA LIVE)<br>> ACTION: DOWNLOAD_PROTOCOLS';
             vol2Actions.innerHTML = `
                 <a href="${api.resolve(ftEN.pdf)}" class="btn btn-primary" style="flex: 1; text-align: center;">PDF (EN)</a>
                 <a href="${api.resolve(ftEN.epub)}" class="btn" style="flex: 1; text-align: center;">EPUB (EN)</a>
-                <a href="${api.resolve(ftPT.pdf)}" class="btn" style="flex: 1 1 100%; text-align: center; font-size: 0.75rem;">&#127463;&#127479; Edição Brasil PDF (PT-BR)</a>
+                <a href="${api.resolve(ftPT.pdf)}" class="btn" style="flex: 1 1 46%; text-align: center; font-size: 0.75rem;">&#127463;&#127479; Brasil (PT-BR)</a>
+                <a href="${api.resolve(ftQC.pdf)}" class="btn" style="flex: 1 1 46%; text-align: center; font-size: 0.75rem;">&#127464;&#127462; Qu&eacute;bec (FR-CA)</a>
             `;
         }
 

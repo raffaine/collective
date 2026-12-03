@@ -1,0 +1,155 @@
+\chapter{La carapace bidirectionnelle : architecture à double membrane et incommensurabilité des valeurs}
+\label{ch:l7-bidirectional-carapace}
+
+\epigraph{Un système viable doit maintenir un équilibre homéostatique interne tout en filtrant et en atténuant l'immense variété environnementale qui frappe sa frontière externe.}{---\textcite{beer1972}, \textit{Brain of the Firm}}
+
+La Couche~7 occupe une position structurelle unique au sein de la Pile Souveraine. Les Couches~1 à~6 forment une collectivité cyber-physique fermée et déterministe : la Couche~1 (\texttt{Layer~1a} réalité physique et \texttt{Layer~1b} simulateur miroir Oasis SITL) incarne les lois physiques ; la Couche~2 (\texttt{col-telemetryd} et \texttt{col-meshd}) quantifie directement les lectures de transducteurs en entiers SI à virgule fixe de 64 bits ; la Couche~3 (\texttt{col-storaged}) conserve les soldes vectoriels multidimensionnels et le Coût de remplacement écologique ($\lambda_{\mathrm{ERC}}$) ; la Couche~4 (\texttt{col-execd} et \texttt{col-swarmd}) exécute des flux BPMN~2.0 et des réseaux de Petri sans aucune virgule flottante ; la Couche~5 (\texttt{col-kmsd}) applique les constitutions polycentriques et la démocratie $V_i(t) = 1 + R_i(t)$ ; et la Couche~6 (\texttt{col-commonsd} et \texttt{col-gatewayd}) sert la surface sémantique de type HTTP ainsi que les lentilles d'application plurielles \parencite{beer1979,ashby1956}.
+
+À l'extérieur de ce noyau souverain s'étend l'économie de marché capitaliste et l'appareil statutaire hérité --- un domaine régi non par la conservation thermodynamique ou le soin non commensurable, mais par la dette fiduciaire scalaire, la personnalité morale commerciale, la fiscalité coercitive et les monopoles de chaînes d'approvisionnement propriétaires \parencite{polanyi1944great,georgescu1971entropy}. Ce chapitre énonce la loi architecturale qui gouverne la frontière entre ces deux mondes : la \textbf{Doctrine de la double membrane}, \textbf{l'Invariant d'adjacence stricte à 7 couches (\texttt{CCI-1})} et le \textbf{Théorème d'incommensurabilité des valeurs (\texttt{CCI-6})}.
+
+\section{La Doctrine de la double membrane}
+\label{sec:l7-dual-membrane}
+
+La Doctrine de la double membrane récuse deux échecs historiques symétriques :
+\begin{enumerate}
+    \item \textbf{Le mirage de la sécession extraterritoriale :} D'anciens projets cypherpunks ou certaines communes utopiques ont souvent cru pouvoir proclamer une immunité unilatérale face aux règlements d'urbanisme municipaux, au fisc ou aux codes du bâtiment, ou s'appuyer sur des raccordements électriques clandestins et des tactiques illicites d'accaparement. En pratique, l'État territorial détient le monopole de la contrainte exécutoire : des branchements pirates, une évasion fiscale ou des chantiers non conformes offrent aux autorités hostiles un prétexte immédiat et imparable pour saisir les lieux et démanteler le milieu de vie.
+    \item \textbf{Le mirage de l'assimilation marchande :} À l'inverse, les coopératives traditionnelles ou écovillages qui laissent pénétrer dans leur comptabilité interne les prix de marché, les parts d'investisseurs externes ou des ponts de jetons spéculatifs subordonnent graduellement le soin domestique et la régénération écologique à la maximisation du chiffre d'affaires --- la crise classique de dégénérescence coopérative documentée par \textcite{cornforth1995}.
+\end{enumerate}
+
+Pour déjouer simultanément ces deux échecs, la Pile Souveraine érige deux membranes opérationnelles concentriques et semi-perméables, agissant comme \textbf{Le Cintre de Bois} pendant toute la durée du chantier de transition :
+\begin{itemize}
+    \item \textbf{Membrane~1 --- La Carapace juridique coopérative externe (Couche~7) :} Une enveloppe associative, coopérative et fiduciaire de droit civil québécois, pleinement licite et ordinaire devant les inspecteurs municipaux de la Ville de Montréal, Revenu Québec et l'Agence du revenu du Canada (\texttt{ARC}), Hydro-Québec, la Caisse d'économie solidaire Desjardins et les fournisseurs de matériel. La Membrane~1 détient le titre foncier hors marché en fiducie d'utilité sociale (\texttt{FUS}), produit les déclarations fiscales statutaires (\texttt{TPS/TVQ}), maintient les couvertures \texttt{CNESST} et d'assurance responsabilité civile, et règle les factures externes en entiers de \texttt{cents} (\texttt{CAD}).
+    \item \textbf{Membrane~2 --- Le Noyau souverain interne (Couches~1 à~6) :} Les communs non monétaires, thermodynamiques et épistémiques à l'intérieur du milieu de vie. La Membrane~2 opère exclusivement sur une comptabilité vectorielle SI en entiers à virgule fixe de 64 bits (\texttt{uJ}, \texttt{mW}, \texttt{mg}, \texttt{mm}, \texttt{mL}, \texttt{mK}, \texttt{cB}, \texttt{ms}, \texttt{bp}), des identifiants décentralisés pair à pair (\texttt{did:peer}), des preuves de capacité à divulgation nulle de connaissance \texttt{BBS+}, un socle d'existence inconditionnel ($B_{\mathrm{baseline}} = 10\,000\,\mathrm{bp}$) et une gouvernance par les membres du nœud ($V_i(t) = 1 + R_i(t)$).
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    node distance=0.8cm and 1.1cm,
+    ext/.style={draw=red!70!black, rounded corners=3pt, thick, fill=red!5, align=center, font=\scriptsize, minimum width=3.7cm, minimum height=1.15cm, inner sep=4pt},
+    dmz/.style={draw=orange!80!black, rounded corners=3pt, very thick, fill=orange!8, align=center, font=\footnotesize, minimum width=4.8cm, minimum height=2.6cm, inner sep=5pt},
+    l6/.style={draw=blue!75!black, rounded corners=3pt, very thick, fill=blue!6, align=center, font=\footnotesize, minimum width=4.6cm, minimum height=2.6cm, inner sep=5pt},
+    core/.style={draw=teal!75!black, rounded corners=3pt, thick, fill=teal!6, align=center, font=\scriptsize, minimum width=3.9cm, minimum height=2.6cm, inner sep=4pt},
+    arr/.style={-{Stealth[length=2.3mm]}, thick}
+]
+    \node[ext] (state) {\textbf{État \& marché hérités}\\Tribunaux QC, Revenu Québec/ARC,\\Hydro-Québec, Caisses \& fournisseurs};
+    \node[dmz, right=1.0cm of state] (l7) {\textbf{DMZ Couche 7 (VLAN 40)}\\Daemon : \texttt{col-adversaryd}\\[3pt]\scriptsize Grand livre statutaire SQLCipher\\Devise fiduciaire entière (\texttt{cents})\\SCIAN banal / Coop \texttt{RLRQ c. C-67.2}\\Simulateur DES \& suivi du tribut};
+    \node[l6, right=1.25cm of l7] (l6node) {\textbf{Daemon sémantique Couche 6}\\Daemons : \texttt{col-commonsd}\\+ \texttt{col-gatewayd} (VLAN 30)\\[3pt]\scriptsize Compilateur/décompilateur sociétal\\Camouflage \& bac à sable cloisonné\\Lentilles d'application plurielles};
+    \node[core, right=1.0cm of l6node] (inner) {\textbf{Noyau souverain (L1--L5)}\\\texttt{col-kmsd} (L5 : $1+R_i(t)$)\\\texttt{col-execd} / \texttt{col-swarmd} (L4)\\\texttt{col-storaged} (L3 Grand Livre SI)\\\texttt{col-telemetryd} / \texttt{meshd} (L2)\\Réalité physique \& Oasis (L1)};
+
+    \draw[arr, <->] (state.east) -- node[above, font=\tiny]{TLS 1.3 / Déclarations} node[below, font=\tiny]{Factures (\texttt{cents})} (l7.west);
+    \draw[arr, <->] (l7.east) -- node[above, font=\tiny\ttfamily]{l6\_l7.sock} node[below, font=\tiny]{\texttt{SEQPACKET} + Camouflage} (l6node.west);
+    \draw[arr, <->] (l6node.east) -- node[above, font=\tiny\ttfamily]{l5\_l6.sock} node[below, font=\tiny]{Vecteurs SI (\texttt{uJ}, \texttt{mg}, \texttt{bp})} (inner.west);
+\end{tikzpicture}%
+}
+\caption{La frontière de la double membrane : \texttt{col-adversaryd} réside dans un espace de noms DMZ isolé sur le \texttt{VLAN 40}, communiquant vers l'extérieur avec les institutions québécoises et canadiennes en entiers de \texttt{cents} (\texttt{CAD}) et strictement vers l'intérieur avec la Couche~6 (\texttt{col-commonsd}) via \texttt{/run/collective/ipc/l6\_l7.sock}.}
+\label{fig:ch1-dual-membrane}
+\end{figure}
+
+\section{Adjacence stricte à 7 couches et frontière DMZ sur VLAN 40 (\texttt{CCI-1})}
+\label{sec:l7-daemon-isolation}
+
+Dans l'environnement d'exécution natif C++20 de la Pile Souveraine, la Couche~7 est exécutée par \texttt{col-adversaryd}, jumelé à la barrière HTTP en lecture seule imposée par \texttt{col-gatewayd}. L'invariant transversal~\textbf{CCI-1} impose que toute compilation descendante et toute décompilation ascendante empruntent exclusivement des sockets de domaine Unix adjacents :
+\begin{equation}
+\mathrm{L7}\;\xleftrightarrow{\texttt{l6\_l7.sock}}\;\mathrm{L6}\;\xleftrightarrow{\texttt{l5\_l6.sock}}\;\mathrm{L5}\;\xleftrightarrow{\texttt{l4\_l5.sock}}\;\mathrm{L4}\;\xleftrightarrow{\texttt{l3\_l4.sock}}\;\mathrm{L3}\;\xleftrightarrow{\texttt{l2\_l3.sock}}\;\mathrm{L2}\;\xleftrightarrow{\texttt{l2\_l1.sock}}\;\mathrm{L1}
+\label{eq:ch1-strict-adjacency}
+\end{equation}
+
+\begin{invariant}[Confinement DMZ de Couche~7 et couplage nul avec les couches inférieures]
+\label{inv:l7-dmz-containment}
+Le daemon de Couche~7 \texttt{col-adversaryd} s'exécute dans un espace de noms réseau et de montage Linux/POSIX non privilégié, assigné au \textbf{VLAN~40 (DMZ)} sous l'utilisateur dédié \texttt{uid\_col\_adversaryd}. Il respecte cinq propriétés d'isolement garanties par le matériel et le noyau :
+\begin{enumerate}
+    \item \textbf{Socket entrant unique (\texttt{l6\_l7.sock}) :} \texttt{col-adversaryd} se lie et se connecte vers l'intérieur exclusivement à \texttt{/run/collective/ipc/l6\_l7.sock} (\texttt{AF\_UNIX}, \texttt{SOCK\_SEQPACKET}), authentifié par le noyau via \texttt{SO\_PEERCRED} contre \texttt{uid\_col\_commonsd}. Il ne dispose d'aucun chemin de système de fichiers ni d'aucun descripteur vers \texttt{l5\_l6.sock}, \texttt{l4\_l5.sock}, \texttt{l3\_l4.sock}, \texttt{l2\_l3.sock} ou \texttt{bus.sock}.
+    \item \textbf{Garde HTTP 405 en lecture seule dans \texttt{col-gatewayd} :} Toute tentative d'un client externe ou d'une lentille d'application de Couche~6 d'émettre un verbe HTTP de mutation (\texttt{POST}, \texttt{PUT}, \texttt{DELETE}, \texttt{PATCH}) directement vers \texttt{/api/v1/l7/*}, \texttt{/api/v1/l1..l5/} ou \texttt{/api/telemetry} est rejetée sans condition au périmètre de la passerelle avec le code \texttt{HTTP 405 Method Not Allowed}.
+    \item \textbf{Démarcation Oasis SITL strictement sortante (\texttt{SBR-5}) :} Le moteur de simulation Oasis (\texttt{Layer~1b}) est exclusivement un producteur sortant de télémétrie simulée portant le marqueur \texttt{QUALITY\_SIMULATED = 0x01}. Ni Oasis ni \texttt{col-adversaryd} n'écrivent jamais de paquets simulés ou externes directement dans \texttt{/uhai\_telemetry} ou dans les anneaux d'actionnement physiques de Couche~2 (\texttt{direct\_uhai\_telemetry\_blocked == true}, \texttt{direct\_bus\_sock\_blocked == true}).
+    \item \textbf{Vérification d'adjacence entrante pour les vagues migratoires macroéconomiques :} Lorsque \texttt{col-adversaryd} modélise une détresse macroéconomique externe ($D_{\mathrm{legacy}}(t) \ge 6\,500\,\mathrm{bp}$) déclenchant l'arrivée d'une cohorte de personnes déplacées non vérifiées, \texttt{PropagateMigrationWaveInward()} impose la traversée complète des 5 sauts vers l'intérieur ($\mathrm{L7} \to \mathrm{L6} \to \mathrm{L5} \to \mathrm{L4} \to \mathrm{L3} \to \mathrm{L2}$), où la Couche~5 (\texttt{col-kmsd}) assigne l'Anneau de confiance~$R_6$ (\texttt{UNVERIFIED\_MIGRANT\_TRUST\_RING}) et garantit sans condition le socle de survie $B_{\mathrm{baseline}}$.
+    \item \textbf{Zéro initiative autonome :} \texttt{col-adversaryd} n'initie jamais d'achat, ne signe jamais de contrat commercial et ne modifie jamais de quota d'exportation de sa propre autorité. Chaque action sortante requiert une trame signée cryptographiquement \texttt{L6ToL7InstructionFrameV50} référençant un condensat de résolution ratifiée par la Couche~5 (\texttt{Treaty\_CID} ou \texttt{PolicyBundle\_CID}).
+\end{enumerate}
+\end{invariant}
+
+\section{Deux systèmes de valeur, zéro taux de change (\texttt{CCI-6})}
+\label{sec:l7-value-incommensurability}
+
+L'erreur architecturale la plus périlleuse des projets «~Web3~» ou «~crypto-coopératifs~» hérités réside dans la construction d'un pont financier bidirectionnel ou d'un teneur de marché automatisé établissant un taux de change flottant entre la devise fiduciaire externe et les unités comptables internes. Dès l'instant où une unité thermodynamique interne peut s'acheter ou se racheter en dollars :
+\begin{itemize}
+    \item des acteurs fortunés de l'extérieur peuvent acheter du poids décisionnel interne ou accaparer les baux d'atelier et de logement ;
+    \item les gardiens internes sont incités à thésauriser des crédits pour les convertir en argent liquide plutôt que de faire circuler la capacité localement ; et
+    \item les administrations fiscales (telles que Revenu Québec sous la \textit{Loi sur les impôts}, \texttt{RLRQ, c.~I-3}, et l'Agence du revenu du Canada sous la \textit{Loi de l'impôt sur le revenu}, \texttt{L.R.C. (1985), c.~1 (5\textsuperscript{e} suppl.)}, ainsi que les régimes de taxe à la consommation \texttt{TPS/TVQ}) requalifient le grand livre interne en bourse virtuelle imposable ou en réseau de troc commercial.
+\end{itemize}
+
+\begin{theorem}[Incommensurabilité thermodynamique-fiduciaire]
+\label{thm:l7-incommensurability}
+Soit $\mathcal{V}_{\mathrm{L3}} = (\mathbb{Z}_{64})^{\text{dim}}$ l'espace vectoriel physique SI multidimensionnel en entiers de 64 bits à virgule fixe conservé par la Couche~3 (\texttt{col-storaged}) sur les microjoules (\texttt{uJ}), milligrammes (\texttt{mg}), millilitres (\texttt{mL}), millimètres (\texttt{mm}), millikelvins (\texttt{mK}), centibels (\texttt{cB}), millisecondes (\texttt{ms}) et points de base (\texttt{bp}), et soit $\mathcal{F}_{\mathrm{L7}} = \mathbb{Z}_{64}$ le solde scalaire du trésor fiduciaire suivi par la Couche~7 (\texttt{col-adversaryd}) en entiers de \texttt{cents} (\texttt{CAD}). Il n'existe aucun homomorphisme protocolaire, aucun oracle de taux de change ni aucun foncteur de conversion $f : \mathcal{F}_{\mathrm{L7}} \leftrightarrow \mathcal{V}_{\mathrm{L3}}$ nulle part dans la Pile Souveraine :
+\begin{equation}
+\texttt{AttemptConvertFiatToExergyCredits()} \equiv \texttt{false}, \qquad \texttt{AttemptTokenizeBaselineCare()} \equiv \texttt{false}
+\label{eq:ch1-no-exchange-rate}
+\end{equation}
+Ce qui franchit la frontière physique du milieu de vie est strictement de la \textbf{matière et de l'énergie} : des biens matériels ou de l'énergie électrique conforme à \texttt{CSA C22.2} / \texttt{IEEE~1547} ($E_{\mathrm{export},\mu\mathrm{J}}$) quittent le nœud pour acquitter des factures externes en \texttt{cents}, tandis que des matières premières, des outils ou des pièces de rechange pénètrent dans le nœud pour être inventoriés par les Couches~2 et~3 strictement selon leur masse physique (\texttt{mg}), leur volume (\texttt{mL}) et leur Coût de remplacement écologique sur le cycle de vie ($\lambda_{\mathrm{ERC}}$ en \texttt{uJ}).
+\end{theorem}
+
+\begin{table}[htbp]
+\centering
+\caption{Démarcation métrologique stricte entre les couches souveraines internes (L2--L6) et la Carapace de Couche~7 (\texttt{CCI-6})}
+\label{tab:ch1-metrological-demarcation}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Dimension} & \textbf{Noyau souverain interne (Couches 2--5)} & \textbf{Surface sémantique Couche 6 (\texttt{col-commonsd})} & \textbf{Carapace Couche 7 (\texttt{col-adversaryd})} \\
+\midrule
+Énergie / Exergie & \texttt{int64\_t} microjoules (\texttt{uJ}, $10^{-6}\,\mathrm{J}$) & Localisé en \texttt{kWh}, \texttt{MJ}, \texttt{kcal} & Factures Hydro-Québec en entiers de \texttt{cents} \\
+Puissance & \texttt{int64\_t} milliwatts (\texttt{mW}, $10^{-3}\,\mathrm{W}$) & Localisé en \texttt{W}, \texttt{kW} & Appels de puissance tarifés en \texttt{cents} \\
+Masse & \texttt{int64\_t} milligrammes (\texttt{mg}) / microgrammes (\texttt{ug}) & Localisé en \texttt{g}, \texttt{kg}, \texttt{tasses}, \texttt{lb} & Connaissements d'expédition \& \texttt{cents} \\
+Température & \texttt{int64\_t} millikelvins (\texttt{mK}, $10^{-3}\,\mathrm{K}$) & Localisé en \texttt{$^\circ$C} (hiver $-25\,^\circ\mathrm{C}$) & Registres de salubrité \texttt{MAPAQ} \\
+Flux acoustique & \texttt{int64\_t} centibels (\texttt{cB}, $10^{-1}\,\mathrm{dB}$) & Localisé en \texttt{dBA} & Règlements municipaux de bruit (Montréal) \\
+Voix de gouvernance & $V_{i,\mathrm{bp}}(t) = 10\,000 + R_{i,\mathrm{bp}}(t)$ (portée sur $N_s$) & Scrutins à Diff sémantique \& relecture & Registre statutaire 1 membre = 1 vote (\texttt{RLRQ, c.~C-67.2}) \\
+Soin domestique & Non commensurable ($B_{\mathrm{baseline}} = 10\,000\,\mathrm{bp}$) & Lentilles calmes de sanctuaire \& \textit{Garde-Manger} & Visibilité nulle (inexistence des données, \texttt{Loi 25}) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{Spécification filaire C++20 à virgule fixe sur \texttt{l6\_l7.sock}}
+\label{sec:l7-wire-spec}
+
+Afin d'éliminer tout non-déterminisme à virgule flottante (\texttt{floating\_point\_opcodes == 0}) et de prévenir les vulnérabilités d'injection par concaténation de délimiteurs (\texttt{Drift COM-1} et \texttt{Drift ADV-1} dans l'audit du Conseil Horizon), toutes les trames traversant \texttt{/run/collective/ipc/l6\_l7.sock} entre \texttt{col-commonsd} et \texttt{col-adversaryd} emploient des structures entières de 64 bits alignées sur ligne de cache et un hachage SHA-256 à séparation de domaine préfixé par la longueur :
+\begin{equation}
+\mathrm{Treaty\_CID} = \mathrm{SHA256}\Bigl(\texttt{"COL-TREATY-V3.2\textbackslash0"} \;\parallel\; \mathrm{BE64}(|P|) \parallel P \;\parallel\; \mathrm{BE64}(|J|) \parallel J \;\parallel\; \mathrm{BE64}(|B|) \parallel B\Bigr)
+\label{eq:ch1-length-prefixed-cid}
+\end{equation}
+où $P$ désigne la prose juridique UTF-8, $J$ le graphe paramétrique JSON-LD canonicalisé selon W3C \texttt{RDFC-1.0} / \texttt{RFC 8785 JCS}, et $B$ l'empreinte déterministe du bytecode invariant BPMN~2.0 \parencite{rfc8785,w3c2024rdfc,grigg2004}.
+
+\begin{lstlisting}[language=C++,caption={Trames d'instruction et de tribut Couche~6 vers Couche~7 alignées sur ligne de cache en virgule fixe (\texttt{l6\_l7\_wire.hpp})}]
+#pragma once
+#include <cstdint>
+#include <array>
+
+namespace collective::l7 {
+
+enum class L7InstructionOpcode : uint16_t {
+    kExecuteRatifiedProcurement   = 0x0701, // Debourse <= ceiling_cents pour Liste des besoins
+    kAuthorizeResidualExportBatch = 0x0702, // Autorise exportation interrompable dans (R_t, L_t)
+    kSegregateTaxEscrowReserve    = 0x0703, // Isole rho_t_cents en reserve fiscale statutaire
+    kFreezeOrderIntakeBillZeroed  = 0x0704, // Coupure automatique Phi_t == 0 des ventes externes
+    kWrapInterNodeTripartiteBol   = 0x0705, // Genere connaissement (Entraide C.c.Q. / Coop C-67.2)
+    kInitiateTerminalDecoupling   = 0x07FF  // Transition FUS Phase 4 & SIGTERM a col-adversaryd
+};
+
+struct alignas(64) L6ToL7InstructionFrameV50 {
+    std::array<uint8_t, 32> treaty_or_policy_cid; // [0..31]  SHA-256 prefixe par longueur issu de L5/L6
+    int64_t  authorized_fiat_ceiling_cents{0};    // [32..39] Plafond exact en cents entiers (zero float)
+    int64_t  embodied_exergy_budget_uj{0};        // [40..47] Borne verifiee du residuel R_t en L3 (uJ)
+    uint64_t issued_hlc_ms{0};                    // [48..55] Horloge logique hybride monotone (ms)
+    uint32_t target_naics_code{111400};           // [56..59] Code SCIAN/NAICS ordinaire de camouflage
+    L7InstructionOpcode opcode{L7InstructionOpcode::kExecuteRatifiedProcurement}; // [60..61] (2B)
+    uint8_t  origin_vlan_id{30};                  // [62]     Doit provenir de VLAN 30 col-commonsd
+    uint8_t  quality_flags{0x02};                 // [63]     0x02=HardwareRoot, 0x01=Simulated
+};
+static_assert(sizeof(L6ToL7InstructionFrameV50) == 64,
+              "L6ToL7InstructionFrameV50 must occupy exactly 1 cache line (64 bytes).");
+
+} // namespace collective::l7
+\end{lstlisting}
+
+En confinant strictement la devise fiduciaire à des entiers \texttt{int64\_t} en \texttt{cents} à l'intérieur de \texttt{col-adversaryd} sur le \texttt{VLAN 40} et en exigeant que toute opération externe référence un \texttt{treaty\_or\_policy\_cid} préfixé par longueur, ratifié par la Couche~5 et compilé par la Couche~6, la carapace bidirectionnelle empêche à tout jamais la logique marchande de pénétrer les communs internes.

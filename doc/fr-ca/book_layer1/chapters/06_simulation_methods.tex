@@ -1,0 +1,362 @@
+\chapter{Méthodes et architecture de simulation}
+\label{chap:simulation_methods}
+
+\providecommand{\epigraph}[2]{%
+  \begin{quote}
+    \textit{#1} \\
+    \raggedleft--- #2
+  \end{quote}
+}
+
+\epigraph{
+    «~L'algorithme de traversée pour le lancer de rayons à travers une grille uniforme ne requiert aucune division en virgule flottante par pas une fois initialisé. En suivant la distance jusqu'à la prochaine frontière de voxel le long de chaque axe de coordonnées et en incrémentant l'indice de la frontière la plus proche, la traversée spatiale se réduit à des comparaisons et à des additions entières.~»
+}{--- \textit{John Amanatides et Andrew Woo}, \textnormal{A Fast Voxel Traversal Algorithm for Ray Tracing} \cite{amanatides1987fast}}
+
+\epigraph{
+    «~Le meilleur modèle matériel d'un chat est un autre chat, ou de préférence le même chat. Lorsque nous souhaitons étudier un système au moyen d'un modèle computationnel, nous ne devons jamais confondre la représentation formelle de la réalité avec le territoire physique lui-même.~»
+}{--- \textit{Norbert Wiener et Arturo Rosenblueth}, \textnormal{The Role of Models in Science} \cite{wiener1945role}}
+
+\epigraph{
+    «~Dans les automates cellulaires, les comportements physiques macroscopiques---des tourbillons fluides aux fronts de diffusion---émergent spontanément de l'application déterministe de règles de transition locales sur des réseaux spatiaux discrets.~»
+}{--- \textit{Stephen Wolfram}, \textnormal{Statistical Mechanics of Cellular Automata} \cite{wolfram1983statistical}}
+
+\section{Le jumeau numérique comme banc d'essai thermodynamique}
+
+Dans les moteurs de jeu vidéo conventionnels, la simulation est une machine d'illusion. Son objectif consiste à obtenir une vraisemblance perceptive à coût de calcul minimal : la géométrie visuelle repose sur des maillages polygonaux creux dépourvus de masse interne, les collisions physiques se résument à des capsules englobantes grossières et les interactions environnementales sont des animations scénarisées conçues pour le divertissement.
+
+Dans \textbf{La Pile Souveraine}, la simulation répond à une tout autre finalité. Le moteur Oasis n'est pas une fuite hors du réel ; c'est un jumeau numérique cybernétique de haute fidélité conçu pour le \textbf{développement piloté par scénarios (ScDD)}. Avant qu'un établissement souverain --- qu'il s'agisse d'un duplex du Lot~402 le long d'une ruelle verte de Rosemont ou d'un chantier rural dans les Laurentides --- coule ses semelles de béton sous la ligne de gel, creuse des tranchées pour des conduites de chauffage hydronique alimentées par thermopompe \texttt{R290} grand froid ou boulonne de coûteux panneaux solaires monocristallins sur une toiture exposée aux bourrasques hivernales et aux surcharges de neige du Code de construction du Québec (\texttt{CCQ}), il doit éprouver ses plans face aux réalités thermodynamiques du monde physique.
+
+Un collectif ne peut se permettre de procéder par tâtonnements sur ses infrastructures vitales. Une capacité de parc de batteries mal calculée condamne les serres solaires passives au gel lors d'un blizzard hivernal de trois jours à $-25^\circ\mathrm{C}$ ($248\,150\,\mathrm{mK}$, avec refroidissement éolien atteignant $-35^\circ\mathrm{C}$) ou lors d'une panne généralisée comparable au Grand Verglas de janvier~1998 ; un marais filtrant à roseaux sous-dimensionné pour les eaux grises provoque une stagnation anaérobie toxique et une exposition aux pathogènes lors de la fonte printanière ou des fortes averses dans le bassin du Saint-Laurent ; une habitation en chanvre-chaux ou en ballots de paille à double ossature mal isolée entraîne une surconsommation de bois de chauffage qui épuise les taillis locaux d'érable, de bouleau jaune et de saule. La simulation offre un banc d'essai \textit{in silico} où les aménagements physiques, la masse thermique des bâtiments et des caveaux à racines, le dimensionnement des citernes d'eau pluviale et la résilience des microréseaux électriques peuvent être soumis en quelques minutes de calcul à des décennies de météo stochastique québécoise, de chocs macroéconomiques et d'usure matérielle.
+
+Point crucial : la simulation ne doit jamais céder à la «~magie virtuelle~». Dans les premières ébauches de la représentation de la Couche~1, certains développeurs avaient introduit des raccourcis ludiques, prétendant par exemple que des permissions cryptographiques pouvaient engendrer des «~champs de force~» physiques empêchant de traverser la toile d'une tente, ou recourant à des sonomètres acoustiques pour réduire dynamiquement des cotes sociales. La Pile Souveraine rejette ces raccourcis autoritaires. Une tente obéit à la résistance au cisaillement de sa toile, aux limites de traction de sa glissière et à ses loquets mécaniques en laiton ; la paix sociale repose sur les pactes d'Ostrom et les cercles de justice réparatrice --- dans l'esprit de la médiation communautaire et d'Équijustice au Québec --- et non sur des barrières artificielles de collision. Le jumeau numérique doit honorer les lois de la mécanique des milieux continus, de la thermodynamique et de la physique des sols avec une fidélité inflexible.
+
+\section{Le réseau de voxels 3D DDA décimétrique : discrétisation physique cohérente en cache}
+
+Pour simuler le monde physique continu sur du matériel numérique sans la charge de calcul inextricable des maillages par éléments finis, le moteur Oasis discrétise l'espace physique selon une grille uniforme tridimensionnelle de voxels.
+
+\subsection{L'invariant spatial de 1 décimètre}
+
+Le moteur fixe une résolution spatiale universelle :
+\begin{equation}
+\Delta x = \Delta y = \Delta z = 0{,}1\,\mathrm{m} = 1{,}0\,\mathrm{dm}
+\label{eq:voxel_resolution}
+\end{equation}
+Chaque voxel représente un cube physique discret d'un volume exactement égal à un décimètre cube :
+\begin{equation}
+V_{\mathrm{voxel}} = (0{,}1\,\mathrm{m})^3 = 10^{-3}\,\mathrm{m}^3 = 1{,}0\,\mathrm{dm}^3 = 1{,}0\,\mathrm{litre}
+\label{eq:voxel_volume}
+\end{equation}
+
+Cette échelle décimétrique constitue un compromis d'ingénierie délibéré choisi selon trois axes de conception :
+\begin{enumerate}
+    \item \textbf{Fidélité ergonomique humaine :} Une grille de $10\,\mathrm{cm}$ s'aligne naturellement sur l'architecture et l'outillage humains. Les épaisseurs usuelles des murs à double ossature en ballots de paille, en chanvre-chaux ou en pierre ($30$--$50\,\mathrm{cm}$), les profondeurs de tranchées ($60$--$100\,\mathrm{cm}$, ou jusqu'à $1{,}5\,\mathrm{m}$ sous la ligne de gel pour les liaisons enterrées), les bacs potagers surélevés, les dimensions des panneaux photovoltaïques ($1{,}0 \times 2{,}0\,\mathrm{m}$) ainsi que les parcours de plomberie standard s'expriment sans approximations fractionnaires sous-voxel.
+    \item \textbf{Invariance hydrologique et fluide :} Comme $1{,}0\,\mathrm{dm}^3$ d'eau liquide possède une masse exacte de $1{,}0\,\mathrm{kg}$ à température et pression normales ($4^\circ\mathrm{C}$), la grille décimétrique couple le volume fluide, la hauteur de charge hydraulique et la capacité thermique selon des relations entières directes ($1\,\mathrm{L} = 1\,\mathrm{kg} = 4\,184\,\mathrm{J/K}$).
+    \item \textbf{Faisabilité en mémoire cache :} La discrétisation de la zone opérationnelle centrale d'un établissement souverain ($64\,\mathrm{m} \times 64\,\mathrm{m} \times 16\,\mathrm{m}$, soit l'ordre de grandeur d'un îlot de duplex montréalais bordant une ruelle verte) génère $640 \times 640 \times 160 \approx 6{,}55 \times 10^7$ voxels. En compactant l'état de chaque voxel dans une structure de $4\,\mathrm{octets}$, l'ensemble du site actif tient dans environ $262\,\mathrm{Mo}$ de mémoire hôte, ce qui s'insère aisément dans la mémoire LPDDR4x de la grappe de calcul Rockchip RK3588 du Nœud~0.
+\end{enumerate}
+
+\subsection{La structure de données DOD du voxel de 32 bits}
+
+Dans \texttt{core/1\_simulation/src/core/voxel.hpp}, Oasis définit l'atome physique fondamental du monde :
+\begin{verbatim}
+namespace oasis {
+struct Voxel {
+    uint8_t material_id;  // 8 bits: Physical material identity [0..255]
+    uint8_t moisture;     // 8 bits: Volumetric moisture saturation [0..255]
+    uint8_t temperature;  // 8 bits: Quantized temperature [-20C..+107.5C]
+    uint8_t metadata;     // 8 bits: Actuator, conduit, and boundary flags
+};
+static_assert(sizeof(Voxel) == 4, 
+    "Voxel must be exactly 32 bits (4 bytes) to ensure cache coherency.");
+}
+\end{verbatim}
+
+En restreignant \texttt{struct Voxel} à exactement $4\,\mathrm{octets}$, les accès mémoire réalisent un alignement parfait sur les lignes de cache. Sur les processeurs modernes ARM64 et x86\_64 dotés de lignes de cache de $64\,\mathrm{octets}$, une seule lecture mémoire charge exactement $16$ voxels contigus dans le cache de données L1, ce qui permet la vectorisation SIMD des mises à jour physiques.
+
+Les $32\,\mathrm{bits}$ sont répartis comme suit :
+\begin{itemize}
+    \item \textbf{Identifiant de matériau (8 bits) :} Indexe une table de correspondance immuable des matériaux physiques contenant leurs propriétés intrinsèques : masse volumique apparente $\rho$ [$\mathrm{kg/m^3}$], capacité thermique massique $c_p$ [$\mathrm{J/kg\cdot K}$], conductivité thermique $k$ [$\mathrm{W/m\cdot K}$], conductivité hydraulique à saturation $K_{\mathrm{sat}}$ [$\mathrm{m/s}$], limite d'élasticité structurale $\sigma_y$ [$\mathrm{MPa}$] et albédo optique $\alpha$. Le Matériau~0 correspond à l'air atmosphérique libre ; le Matériau~1 au gravier de basalte compacté ; le Matériau~15 à un nœud actif de fabrication de bordure.
+    \item \textbf{Teneur en humidité (8 bits) :} Représente la teneur volumétrique en eau quantifiée $\theta$. La valeur $0$ désigne un matériau parfaitement sec ($\theta = 0{,}0$) ; la valeur $255$ correspond à la saturation complète des pores ($\theta = \theta_{\mathrm{sat}}$). Pour les voxels d'eau, cet octet suit les concentrations de solutés dissous.
+    \item \textbf{Température (8 bits) :} Quantifie la température thermodynamique sur une plage opérationnelle allant de $-20{,}0^\circ\mathrm{C}$ à $+107{,}5^\circ\mathrm{C}$ avec une résolution de $\Delta T = 0{,}5^\circ\mathrm{C}/\mathrm{LSB}$ :
+    \begin{equation}
+    T_{\mathrm{actual}} = -20{,}0^\circ\mathrm{C} + (\mathrm{temperature} \times 0{,}5^\circ\mathrm{C})
+    \label{eq:temp_quantization}
+    \end{equation}
+    Les températures sortant de cette enveloppe --- notamment lors des pointes de froid polaire québécois à $-25^\circ\mathrm{C}$ ($248\,150\,\mathrm{mK}$) suivies dans les registres entiers 64~bits du solveur thermodynamique --- saturent à $0$ ou $255$ dans ce champ compacté de $8\,\mathrm{bits}$ et déclenchent les transitions de phase (gel de l'eau à $\le 0^\circ\mathrm{C}$ ou ébullition à $\ge 100^\circ\mathrm{C}$).
+    \item \textbf{Métadonnées (8 bits) :} Masque binaire encodant des états systémiques localisés : le Bit~0 signale la présence d'un conduit (jeu de barres électrique ou tuyauterie hydronique) ; le Bit~1 indique l'activité d'un actionneur mécanique ; le Bit~2 indique l'instrumentation par capteur de frontière ; les Bits~3--7 encodent l'orientation topologique et les drapeaux de charge structurale (dont les surcharges de neige du \texttt{CCQ}).
+\end{itemize}
+
+\subsection{Partitionnement en blocs (chunks) et parcimonie spatiale}
+
+Les voxels sont regroupés en \textbf{blocs} cubiques (\textit{chunks}) de $32 \times 32 \times 32 = 32\,768$ voxels, gérés par \texttt{ChunkManager} (\texttt{core/1\_simulation/src/core/chunk\_manager.hpp}). Chaque bloc occupe :
+\begin{equation}
+\mathrm{Taille\ du\ bloc} = 32\,768 \times 4\,\mathrm{octets} = 131\,072\,\mathrm{octets} = 128\,\mathrm{KiB}
+\label{eq:chunk_memory}
+\end{equation}
+Puisqu'un bloc individuel ne pèse que $128\,\mathrm{KiB}$, il loge aisément dans le cache L2 de $512\,\mathrm{KiB}$ d'un cœur ARM Cortex-A76. Les blocs homogènes (tels que l'air vide au-dessus des toitures montréalaises ou le roc laurentien profond sous la zone racinaire) sont stockés sous forme de pointeurs compressés par plages (\textit{run-length}), évitant toute allocation mémoire pour les volumes uniformes \cite{laine2010efficient}.
+
+\section{Lancer de rayons 3D DDA en espace écran : l'algorithme d'Amanatides et Woo}
+
+Pour visualiser le réseau de voxels décimétrique sans engendrer des millions de polygones triangulaires, le moteur Oasis met en œuvre un traceur par pas discrets (\textit{raymarcher}) 3D à analyseur différentiel numérique (DDA) en espace écran, exécuté intégralement au sein des nuanceurs de fragments WebGPU (\texttt{shaders/raymarch.wgsl}).
+
+\subsection{Dérivation mathématique de la boucle de pas 3D DDA}
+
+L'algorithme, formulé par John Amanatides et Andrew Woo en 1987, traverse une grille uniforme le long d'un rayon avec zéro multiplication ni division en virgule flottante dans la boucle interne de progression \cite{amanatides1987fast}.
+
+Considérons un rayon de caméra défini en coordonnées du monde par son origine $\mathbf{r}_0 = (x_0, y_0, z_0)$ et son vecteur direction normalisé $\mathbf{d} = (d_x, d_y, d_z)$. La coordonnée initiale du voxel renfermant l'origine du rayon est :
+\begin{equation}
+\mathbf{u}_0 = \lfloor \mathbf{r}_0 \rfloor = (\lfloor x_0 \rfloor, \lfloor y_0 \rfloor, \lfloor z_0 \rfloor)
+\label{eq:initial_voxel}
+\end{equation}
+
+Le sens d'avancement le long de chaque axe est un signe entier :
+\begin{equation}
+s_k = \begin{cases} +1, & \text{si } d_k \ge 0 \\ -1, & \text{si } d_k < 0 \end{cases} \quad \text{pour } k \in \{x, y, z\}
+\label{eq:step_direction}
+\end{equation}
+
+La distance paramétrique $\Delta t_k$ que le rayon doit parcourir selon la direction $\mathbf{d}$ pour traverser un voxel entier le long de l'axe $k$ demeure constante :
+\begin{equation}
+\Delta t_k = \left| \frac{1}{d_k} \right| \quad \text{pour } k \in \{x, y, z\}
+\label{eq:delta_t}
+\end{equation}
+
+La distance $t_{\mathrm{side}, k}$ séparant l'origine $\mathbf{r}_0$ de la toute première frontière de voxel le long de l'axe $k$ s'écrit :
+\begin{equation}
+t_{\mathrm{side}, k} = \begin{cases}
+(\lfloor r_{0,k} \rfloor + 1 - r_{0,k}) \cdot \Delta t_k, & \text{si } s_k > 0 \\
+(r_{0,k} - \lfloor r_{0,k} \rfloor) \cdot \Delta t_k, & \text{si } s_k < 0
+\end{cases}
+\label{eq:side_t}
+\end{equation}
+
+Dans le nuanceur de fragments (\texttt{fs\_main}), la boucle interne de traversée exécute jusqu'à $128$ pas :
+\begin{verbatim}
+for (var i = 0; i < MAX_STEPS; i++) {
+    if (sideDist.x < sideDist.y) {
+        if (sideDist.x < sideDist.z) {
+            hit_dist = sideDist.x;
+            sideDist.x += deltaDist.x;
+            mapPos.x += step.x;
+            hit_normal = vec3<f32>(-f32(step.x), 0.0, 0.0);
+        } else {
+            hit_dist = sideDist.z;
+            sideDist.z += deltaDist.z;
+            mapPos.z += step.z;
+            hit_normal = vec3<f32>(0.0, 0.0, -f32(step.z));
+        }
+    } else {
+        if (sideDist.y < sideDist.z) {
+            hit_dist = sideDist.y;
+            sideDist.y += deltaDist.y;
+            mapPos.y += step.y;
+            hit_normal = vec3<f32>(0.0, -f32(step.y), 0.0);
+        } else {
+            hit_dist = sideDist.z;
+            sideDist.z += deltaDist.z;
+            mapPos.z += step.z;
+            hit_normal = vec3<f32>(0.0, 0.0, -f32(step.z));
+        }
+    }
+    // Sample voxel material at mapPos...
+}
+\end{verbatim}
+
+Chaque fois que le rayon franchit une frontière, la normale de surface $\mathbf{n}$ est récupérée sans aucun calcul vectoriel, correspondant directement à $-\mathrm{sgn}(s_k)$ le long de l'axe franchi.
+
+\subsection{Occlusion astronomique du vecteur solaire}
+
+Au-delà de la visibilité primaire de la caméra, le moteur 3D DDA calcule la projection dynamique des ombres portées et l'ensoleillement solaire. Compte tenu de la latitude géographique $\phi$ (par exemple $\phi \approx 45{,}50^\circ\,\mathrm{N}$ à Montréal), de la longitude $\lambda_{\mathrm{geo}}$ ($\approx -73{,}57^\circ$), du jour de l'année $n$ et de l'angle horaire solaire $\omega$, le vecteur astronomique de position solaire $\vec{S}_{\mathrm{sun}}(t) = (S_x, S_y, S_z)$ est évalué dans l'espace du monde.
+
+Pour chaque voxel de surface exposé, des rayons d'ombre secondaires sont lancés en direction de $\vec{S}_{\mathrm{sun}}(t)$. Si la traversée DDA intercepte un quelconque voxel solide ($M_{\mathrm{id}} \neq 0$) avant de quitter les limites du bloc, le voxel cible est marqué comme totalement ombragé :
+\begin{equation}
+I_{\mathrm{solar}}(\mathbf{u}, t) = I_{\mathrm{AM1.5}} \cdot \max(0, \mathbf{n} \cdot \vec{S}_{\mathrm{sun}}) \cdot (1 - \mathcal{O}(\mathbf{u}, \vec{S}_{\mathrm{sun}}))
+\label{eq:solar_occlusion}
+\end{equation}
+où $\mathcal{O} \in \{0, 1\}$ est le prédicat discret d'occlusion. Cela permet aux concepteurs souverains de modéliser avec précision l'auto-ombragement entre duplex ou ateliers voisins, la croissance estivale de la canopée des érables en ruelle verte, la pente hivernale des capteurs contre l'accumulation de neige et l'ombrage saisonnier des débords de toiture sur les fenêtres orientées plein sud sous le soleil bas de décembre au Québec.
+
+\subsection{Mathématiques de transition lissée (smoothstep) entre vues}
+
+Afin d'équilibrer l'inspection opérationnelle de proximité et la planification spatiale à grande échelle, Oasis déploie un système dynamique à double point de vue (\texttt{main.cpp}). La caméra passe sans à-coup d'une projection perspective égocentrique à la troisième personne à une projection cadastrale orthographique.
+
+Le paramètre de transition $u \in [0{,}0\,;\,1{,}0]$ est lissé au moyen d'un polynôme d'Hermite \textit{smoothstep} de classe $C^1$ :
+\begin{equation}
+h(u) = 3u^2 - 2u^3, \quad \frac{dh}{du} = 6u(1 - u)
+\label{eq:hermite_smoothstep}
+\end{equation}
+Dans \texttt{shaders/raymarch.wgsl}, l'origine et la direction du rayon sont interpolées entre la déprojection perspective ($\mathbf{r}_{\mathrm{persp}}, \mathbf{d}_{\mathrm{persp}}$) et les rayons parallèles orthographiques ($\mathbf{r}_{\mathrm{ortho}}, \mathbf{d}_{\mathrm{ortho}}$) :
+\begin{equation}
+\mathbf{r}_0 = (1 - h(u))\mathbf{r}_{\mathrm{persp}} + h(u)\mathbf{r}_{\mathrm{ortho}}, \quad \mathbf{d} = \mathrm{normalize}\left( (1 - h(u))\mathbf{d}_{\mathrm{persp}} + h(u)\mathbf{d}_{\mathrm{ortho}} \right)
+\label{eq:camera_blend}
+\end{equation}
+On garantit ainsi l'absence totale de saut visuel, en préservant la continuité mathématique à travers les transformations de coordonnées.
+
+\section{Le système entité-composant Flecs : modélisation d'actifs thermodynamiques}
+
+Alors que le réseau de voxels modélise le substrat spatial continu, les équipements physiques discrets --- tels que les onduleurs hybrides, les parcs de batteries $\mathrm{LiFePO}_4$ ou sodium-ion, les pompes de circulation hydronique et les citernes d'eau --- sont modélisés à l'aide du \textbf{système entité-composant Flecs (ECS)}.
+
+\subsection{Séparation orientée données entre état et exécution}
+
+En programmation orientée objet (POO), les appareils physiques sont modélisés par des hiérarchies de classes polymorphiques (\texttt{class Inverter : public Device}). Ce contre-patron fragmente la mémoire à travers des pointeurs épars, provoquant un sévère ballottement du cache (\textit{cache thrashing}).
+
+Flecs impose une conception strictement orientée données (DOD). Les entités sont de simples identifiants entiers sur $64\,\mathrm{bits}$ ($e \in \mathbb{N}$). Les composants sont de pures structures de données brutes (POD, \textit{plain-old-data}) ne comportant aucune fonction membre :
+\begin{itemize}
+    \item \texttt{BatteryStorageComponent} : \texttt{\{ uint32\_t capacity\_wh; uint32\_t charge\_uj; int32\_t current\_ma; int32\_t voltage\_mv; \}}
+    \item \texttt{SolarInsolationComponent} : \texttt{\{ uint32\_t area\_cm2; uint16\_t efficiency\_q16; uint32\_t output\_mw; \}}
+    \item \texttt{FluidStorageComponent} : \texttt{\{ uint32\_t capacity\_ml; uint32\_t volume\_ml; int16\_t head\_pressure\_kpa; \}}
+    \item \texttt{ThermalDissipationComponent} : \texttt{\{ uint32\_t heat\_capacity\_j\_k; int32\_t temperature\_mc; uint32\_t surface\_area\_cm2; \}}
+\end{itemize}
+
+Flecs range toutes les entités partageant exactement le même jeu de composants dans des tables mémoire contiguës appelées \textbf{archétypes}. Lorsqu'un système de simulation physique s'exécute, il parcourt séquentiellement des tampons mémoire plats, permettant au préchargeur du processeur de charger les données de composants sans défauts de cache.
+
+\subsection{Ordonnancement découplé des pas d'exécution}
+
+Oasis exécute deux boucles d'exécution découplées :
+\begin{enumerate}
+    \item \textbf{La passe de rendu visuel (60 Hz) :} Régie par \texttt{requestAnimationFrame} du navigateur ou par la cadence de présentation WebGPU. Elle prend en charge les déplacements de caméra, les entrées de l'utilisateur, le lancer de rayons et les transitions visuelles \textit{smoothstep}.
+    \item \textbf{Le pas d'intégration physique (10 Hz, $\Delta t = 100\,\mathrm{ms}$) :} Exécute les intégrations déterministes d'état thermodynamique, hydraulique et électrique. Cette cadence de $10\,\mathrm{Hz}$ est synchronisée avec les démons d'exécution de la Couche~4 (\texttt{col-execd}), garantissant que les pas de simulation physique restent numériquement identiques d'un matériel graphique à l'autre.
+\end{enumerate}
+
+\section{Conduction cellulaire, équation de Richards discrète et advection fluide}
+
+Les lois physiques continues sont évaluées d'une frontière de bloc de voxels à l'autre au moyen d'opérateurs de pochoir (\textit{stencil}) discrets.
+
+\subsection{Conduction de Fourier discrète}
+
+La conduction thermique entre deux voxels adjacents $i$ et $j$ partageant une face d'aire $A = (0{,}1\,\mathrm{m})^2 = 0{,}01\,\mathrm{m}^2$ et une distance centre-à-centre $d = 0{,}1\,\mathrm{m}$ s'évalue par :
+\begin{equation}
+\dot{q}_{i \to j} = \frac{k_{ij} A}{d} (T_i - T_j) = k_{ij} \cdot (0{,}1\,\mathrm{m}) \cdot (T_i - T_j)
+\label{eq:fourier_discrete}
+\end{equation}
+où la conductivité thermique interfaciale effective $k_{ij}$ correspond à la moyenne harmonique des matériaux des voxels adjacents :
+\begin{equation}
+k_{ij} = \frac{2 k_i k_j}{k_i + k_j}
+\label{eq:harmonic_mean}
+\end{equation}
+La mise à jour de température sur le pas d'intégration $\Delta t$ s'exprime par :
+\begin{equation}
+T_i(t + \Delta t) = T_i(t) + \frac{\Delta t}{C_{\mathrm{th}, i}} \sum_{j \in \mathcal{N}(i)} \dot{q}_{j \to i}
+\label{eq:temp_update}
+\end{equation}
+où $C_{\mathrm{th}, i} = \rho_i V_i c_{p,i}$ représente la capacité thermique du voxel et $\mathcal{N}(i)$ le voisinage de von Neumann à $6$ voisins.
+
+\subsection{Équation de Richards discrète pour l'humidité des sols non saturés}
+
+L'infiltration de l'eau à travers les voxels de sol vivant obéit à l'équation de Richards :
+\begin{equation}
+\frac{\partial \theta}{\partial t} = \nabla \cdot \left[ K(\theta) \nabla (\psi_m + z) \right]
+\label{eq:richards_eq}
+\end{equation}
+où $\theta$ désigne la teneur volumétrique en eau, $K(\theta)$ la conductivité hydraulique en milieu non saturé, $\psi_m$ le potentiel matriciel de succion et $z$ la charge altimétrique.
+
+Dans le réseau discret de voxels, le flux hydraulique non saturé $q_{i \to j}$ selon l'axe vertical vaut :
+\begin{equation}
+q_{z} = -K(\bar{\theta}) \left( \frac{\psi_{m, j} - \psi_{m, i}}{\Delta z} + 1 \right)
+\label{eq:discrete_richards}
+\end{equation}
+Le moteur modélise le potentiel matriciel $\psi_m(\theta)$ à l'aide de la courbe de rétention en eau du sol de van Genuchten :
+\begin{equation}
+\Theta = \frac{\theta - \theta_r}{\theta_s - \theta_r} = \left[ 1 + (\alpha |\psi_m|)^n \right]^{-m}
+\label{eq:van_genuchten}
+\end{equation}
+Cette formulation permet aux planificateurs agricoles et urbains de simuler le drainage pluvial lors d'orages estivaux torrentiels ou de la fonte printanière dans les ruelles bleues-vertes montréalaises et les sols argilo-limoneux des basses-terres du Saint-Laurent, la remontée capillaire durant les sécheresses de juillet et l'absorption hydrique racinaire au sein des guildes nordiques en permaculture (pois jaunes fixateurs d'azote, amélanchier, camerisier et argousier).
+
+\section{Démarcation entre la Couche 1a et la Couche 1b (SBR-5) : répétition SITL prédictive et jumeaux numériques de Couche 2}
+
+Afin de préserver une sécurité physique absolue et d'empêcher toute confusion entre un banc d'essai \textit{in silico} et du matériel de maintien des fonctions vitales en exploitation, La Pile Souveraine applique une frontière architecturale stricte en vertu de la \textbf{Règle de frontière de pile 5 (SBR-5)} et de l'\textbf{Invariant du Conseil CCI-1} entre la \textbf{Couche~1a} et la \textbf{Couche~1b} :
+
+\begin{enumerate}
+    \item \textbf{Couche 1a (Réalité physique) :} La terre arable et le gravier de basalte réels du bassin du Saint-Laurent, les jeux de barres en cuivre, les cellules d'accumulateurs $\mathrm{LiFePO}_4$ ou sodium-ion et l'eau circulant dans une installation physique. La Couche~1a renferme \textbf{zéro logiciel, zéro micrologiciel, zéro microcontrôleur et zéro clé cryptographique}. Elle s'interface exclusivement avec les transducteurs physiques et les relais d'actionnement de la Couche~2 au Seuil transducteur.
+    \item \textbf{Couche 1b (Le banc d'essai virtuel SITL d'Oasis) :} Le moteur de simulation par voxels et ECS tournant dans \texttt{core/1\_simulation/}. En vertu de \textbf{SBR-5}, Oasis (\texttt{Layer 1b}) est strictement un \textbf{producteur de télémétrie logiciel-dans-la-boucle (SITL) non transitoire et uniquement sortant} (émettant des trames marquées \texttt{QUALITY\_SIMULATED = 0x01}) ainsi qu'un \textbf{consommateur descendant} des commandes d'actionneurs de Couche~4/2 (\texttt{0x02}) via \texttt{/run/col/l2\_l1.sock} (ou \texttt{/run/collective/ipc/l1\_l2.sock}). Oasis ne se transforme \textbf{jamais} en contrôleur domestique réel, n'embarque \textbf{jamais} d'en-têtes des Couches~2 à~7 et \textbf{n'ingère jamais de télémétrie physique réelle à $60\,\mathrm{Hz}$ issue d'un établissement vivant} (abolissant définitivement l'ancien contre-patron du «~Miroir vivant~»).
+\end{enumerate}
+
+\subsection{Mode 1 : Répétition SITL in silico prédictive en Couche 1b (Oasis)}
+
+À l'intérieur de la \textbf{Couche~1b}, le moteur de simulation Oasis s'exécute plus vite que le temps réel comme canari SITL uniquement sortant et terrain de validation pour le développement piloté par scénarios (ScDD). Opérant entièrement en mémoire, il évalue les architectures de nœuds proposées, les gabarits de franchise BPMN clé en main de la Couche~4 (tels que la coupure d'îlotage en moins de $16\,\mathrm{ms}$ entre le réseau \texttt{Hydro-Québec} $120\,\mathrm{V}/240\,\mathrm{V}$ et le bus interne $48\,\mathrm{V}$ CC, ou les verrouillages thermiques de charge sous $0{,}0^\circ\mathrm{C}$) et les amendements constitutionnels de la Couche~5 face à des décennies d'aléas climatiques simulés --- des blizzards polaires à $-25^\circ\mathrm{C}$ et épisodes de verglas à l'échelle de 1998 jusqu'aux canicules de $+32^\circ\mathrm{C}$ --- ainsi qu'à l'usure matérielle et aux chocs de frontière avant même qu'une seule fondation soit coulée.
+
+Parce que tout ce qui surplombe la physique de la Couche~1 réside dans les véritables démons des Couches~2 à~6 de La Pile Souveraine, un agent autonome évoluant dans Oasis (\texttt{Layer 1b}) et un foyer réel opérant sur la \textbf{Couche~1a} interagissent avec les \textbf{exactes mêmes Lentilles d'application de Couche~6} (\textit{Le Garde-Manger}, \textit{L'Atelier}, \textit{La Boulangerie / Le Foyer} et \textit{Studio Forge Scénario Zéro}) desservies par le démon sémantique local de Couche~6 (\texttt{col-commonsd} + \texttt{col-gatewayd}).
+
+\subsection{Mode 2 : Calibration du jumeau numérique de bordure de Couche 2 sur la Couche 1a}
+
+Lorsque l'infrastructure matérielle est déployée en \textbf{Couche~1a}, de véritables transducteurs physiques (shunts de courant \texttt{INA226}, sondes RTD \texttt{PT1000}, microphones de frontière, débitmètres) échantillonnent la réalité physique. Les microcontrôleurs de Couche~2 (exécutant Zephyr RTOS) et le démon de télémétrie hôte (\texttt{col-telemetryd}, jumelé à \texttt{core/2\_twin/}) numérisent et signent ces lectures dans les registres entiers canoniques à virgule fixe sur $64\,\mathrm{bits}$ SI marqués d'une provenance matérielle (\texttt{QUALITY\_HARDWARE\_ROOT = 0x02}).
+
+Point déterminant : la télémétrie physique réelle est traitée par le \textbf{jumeau numérique de bordure de Couche~2} (\texttt{core/2\_twin/} et \texttt{col-telemetryd}) --- et jamais réinjectée dans le moteur de jeu Oasis de la Couche~1b. Le jumeau numérique de bordure de Couche~2 compare la télémétrie matérielle réelle à sa prédiction locale d'espace d'états :
+\begin{equation}
+\mathbf{e}(t) = \mathbf{y}_{\mathrm{hardware}}(t) - \hat{\mathbf{y}}_{\mathrm{L2\_twin}}(t)
+\label{eq:telemetry_error}
+\end{equation}
+en exploitant les résidus d'innovation de Kalman pour suivre le vieillissement de la résistance interne des batteries (critique sous les gels hivernaux montréalais), les dérives d'infiltration des sols ou l'usure des roulements d'outillage à travers la flotte matérielle à trois stades.
+
+\section{Le filtre de coupure matérielle (Airgap) et la Préoccupation de dérive du code 1}
+
+Afin de garantir une sûreté totale lorsque des simulations canaris SITL de Couche~1b tournent parallèlement à du matériel physique actif de Couche~1a, La Pile Souveraine applique une isolation stricte par cryptographie et masque binaire au niveau de la membrane de Couche~2.
+
+\subsection{Le filtre de coupure matérielle et les drapeaux de provenance matérielle à 3 stades}
+
+Dans \texttt{src/daemons/col-telemetryd/airgap\_filter.hpp}, la pile définit \texttt{HardwareAirgapFilter} :
+\begin{verbatim}
+enum class AirgapDecision : uint8_t {
+    ACCEPTED_HARDWARE_ROOT = 0,               // 0x02/0x04/0x08: Physical hardware
+    DROPPED_SIMULATED_SECURITY_VIOLATION = 1, // 0x01: Oasis Layer 1b SITL packet
+    DROPPED_INVALID_FLAG = 2                  // Corrupted or unrecognized
+};
+\end{verbatim}
+
+Chaque paquet de télémétrie transitant par le bus mémoire partagé UHAI ou par \texttt{l2\_l1.sock} porte obligatoirement un champ \texttt{quality\_flag}. Lorsque Oasis (\texttt{Layer 1b}) est en cours d'exécution, il émet exclusivement des paquets marqués \texttt{QUALITY\_SIMULATED = 0x01}. Les trames matérielles physiques de Couche~1a portent des drapeaux de provenance distinguant les trois stades de maturité de la flotte matérielle à Montréal (Dialogue~D8, Invariant \textbf{CCI-6}) :
+\begin{itemize}
+    \item \texttt{QUALITY\_SIMULATED = 0x01} : Trame de simulation SITL uniquement sortante d'Oasis Couche~1b.
+    \item \texttt{QUALITY\_OPEN\_SPEC\_NATIVE = 0x02} (\texttt{QUALITY\_HARDWARE\_ROOT}) : Matériel natif ouvert de \textbf{Stade~III} signé par un élément sécurisé \texttt{ATECC608A} (incertitude de $\pm 50\,\mathrm{bp}$, registres complets de prédiction d'usure des roulements et de régime en tours par minute pour la flotte d'atelier ouverte).
+    \item \texttt{QUALITY\_SCAVENGED\_L7\_SHIM = 0x04} : Appareil récupéré de Couche~7 de \textbf{Stade~I} (tel un équipement ou électroménager repêché sur \textit{Kijiji} ou \textit{Marketplace Montréal}) enveloppé dans une interface d'adaptation parasitaire (\textit{shim}) de Couche~2 à pince ampèremétrique externe ou thermistance collée (incertitude diagnostique de $\pm 1\,500\,\mathrm{bp}$ et taxe de veille en watts).
+    \item \texttt{QUALITY\_RETROFIT\_HYBRID = 0x08} : Contrôleur hybride de rétrofit Droit à la réparation de \textbf{Stade~II} (carte ouverte ESP32-S3/RISC-V montée sur un châssis hérité rescapé et remis en état en atelier, incertitude de $\pm 350\,\mathrm{bp}$).
+\end{itemize}
+
+Lorsque \texttt{col-telemetryd} reçoit un paquet marqué \texttt{0x01} sur un canal d'actionnement physique, le filtre rejette le paquet sans condition et journalise une violation de sécurité :
+\begin{verbatim}
+if (quality_flag == oasis::uhai::QUALITY_SIMULATED) {
+    stats_.dropped_simulated++;
+    return AirgapDecision::DROPPED_SIMULATED_SECURITY_VIOLATION;
+}
+\end{verbatim}
+Ce filtre mathématique garantit que des états d'emballement simulés en Couche~1b (par exemple un essai simulé de surchauffe d'un four de boulangerie ou un canari de défaillance de microréseau lors d'une tempête de verglas) ne pourront \textbf{jamais} déclencher de contacteurs ou de relais physiques en Couche~1a.
+
+\subsection{Préoccupation de dérive du code 1 : le lanceur de rayons déconnecté}
+
+Un audit exhaustif de la base de code du moteur Oasis révèle un écart critique entre l'architecture théorique et l'implémentation actuelle, désigné comme la \textbf{Préoccupation de dérive du code 1} (\textit{Codebase Drift Concern 1}).
+
+\subsubsection{L'observation}
+Dans \texttt{core/1\_simulation/src/shaders/raymarch.wgsl} (lignes 38--114), les matériaux des voxels sont calculés à l'aide d'une fonction mathématique procédurale codée en dur :
+\begin{verbatim}
+fn get_voxel_material(pos: vec3<i32>) -> u32 {
+    let absX = abs(pos.x);
+    let lotZ = (pos.z % 16 + 16) % 16;
+    if (pos.y == 0) {
+        if (absX <= 3) { return 1u; } // Asphalt
+        // ...
+    }
+    return 0u;
+}
+\end{verbatim}
+Dans \texttt{core/1\_simulation/src/main.cpp}, le pipeline de rendu WebGPU ne lie qu'un seul tampon uniforme (\texttt{CameraUniforms}) au groupe~0, liaison~0. Il n'existe \textbf{aucun tampon de stockage ni aucune texture 3D liés pour les données de voxels}.
+
+\subsubsection{La chaîne logique forensique}
+\begin{enumerate}
+    \item L'architecture théorique spécifie que le lanceur de rayons doit visualiser les données vivantes \texttt{struct Voxel} de $32\,\mathrm{bits}$ gérées par \texttt{ChunkManager} et modifiées par les systèmes Flecs.
+    \item Or, \texttt{raymarch.wgsl} ne lit aucun tampon de voxels en mémoire GPU ni en mémoire hôte. Il évalue une équation procédurale statique directement dans le nuanceur de fragments.
+    \item Qui plus est, ni \texttt{chunk\_manager.cpp} ni \texttt{voxel.hpp} ne sont reliés à la passe de rendu WebGPU principale dans \texttt{main.cpp}.
+    \item \textbf{Conclusion :} Le moteur de rendu visuel est actuellement déconnecté du réseau thermodynamique de voxels sous-jacent. Une personne installant un panneau solaire sur un toit montréalais ou creusant une noue d'infiltration dans une ruelle bleue-verte ne peut observer ses modifications dans la fenêtre de rendu par lancer de rayons, car le nuanceur n'affiche que des rues de banlieue procédurales figées en dur.
+\end{enumerate}
+
+\subsubsection{Feuille de route de remédiation architecturale}
+Pour corriger la Préoccupation de dérive du code~1, la feuille de route de développement d'Oasis prescrit la mise à niveau structurale suivante :
+\begin{enumerate}
+    \item Dans \texttt{main.cpp}, créer un tampon de stockage WebGPU (\texttt{wgpu::BufferUsage::Storage | wgpu::BufferUsage::CopyDst}) dimensionné pour contenir les mots compactés de $32\,\mathrm{bits}$ des voxels du bloc actif.
+    \item Lier ce tampon de stockage dans la disposition du nuanceur à \texttt{@group(0) @binding(1) var\textless storage, read\textgreater{} voxel\_grid : array\textless u32\textgreater{};}.
+    \item Dans \texttt{raymarch.wgsl}, remplacer \texttt{get\_voxel\_material(mapPos)} par une consultation indexée dans le tableau \texttt{voxel\_grid} :
+\begin{verbatim}
+let chunk_idx = (mapPos.x & 31) + (mapPos.y & 31) * 32 + (mapPos.z & 31) * 1024;
+let packed_voxel = voxel_grid[chunk_idx];
+let mat_id = (packed_voxel >> 24u) & 0xFFu;
+\end{verbatim}
+    \item Relier le système \texttt{ThermodynamicSystem} de Flecs afin qu'il téléverse continuellement les régions de voxels modifiées vers le tampon GPU au moyen de \texttt{wgpuQueueWriteBuffer}.
+\end{enumerate}
+
+En identifiant et en documentant cette dérive avec franchise, La Pile Souveraine maintient une intégrité d'ingénierie absolue. Le jumeau numérique n'est pas une façade publicitaire : c'est une base de code vivante et évolutive, ancrée dans les lois inflexibles de la réalité physique.

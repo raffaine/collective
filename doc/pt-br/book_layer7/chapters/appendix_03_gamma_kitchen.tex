@@ -1,0 +1,38 @@
+\chapter{Cenário Gama (\texttt{SCN-GAMMA-KITCHEN}): A Cozinha Solidária, Padaria de Duplo Ciclo, Lente \textit{A Despensa} e Nutrição Keyline}
+\label{app:scenario-gamma}
+
+\section{Alcance em Modo Duplo na Camada 7 e Carapaça Jurídica Cooperativa}
+O Cenário Gama (\texttt{docs/scenarios/gamma\_kitchen/bra/}, Onda~B, Estágio~1A $\to$ 3) garante o piso calórico incondicional ($B_{\mathrm{baseline}} = 10{.}000\,\mathrm{bp}$: caldo de ervilha/feijão, feijão carioca/preto com arroz integral, mandioca, pão francês crocante de fermentação natural e água limpa) enquanto escala de uma horta keyline de quintal e cozinha doméstica para uma padaria e cozinha solidária de bairro.
+\begin{itemize}
+    \item \textbf{Modo de Alcance na Camada 7:} \textit{Modo Duplo (Ajuda Mútua Doméstica Incondicional Defensiva e Exportação Transitória de Alimentos Básicos e Fermentados Residuais)}. As refeições internas dos moradores são $100\%$ ajuda mútua não-mercantil (\texttt{AttemptTokenizeBaselineCare() == false}). Pães artesanais, tempeh e conservas residuais ($X_t \le R_t$) são fornecidos a escolas públicas e vizinhos estritamente até que $\Phi_t = 0$.
+    \item \textbf{Carapaça Jurídica Federal (Brasil):} \textit{Programa Cozinha Solidária} (\texttt{Lei 14.628/2023}), produção artesanal sob \texttt{RDC ANVISA 49/2013} (substituindo registros sanitários industriais desproporcionais via provas automáticas de pasteurização Bigelow $F_0 \ge 347{.}150\,\mathrm{mK}$ na Camada~2), \texttt{Selo ARTE} (\texttt{Lei 13.680/2018}), \texttt{Lei 14.016/2020} de doação de excedentes e escoamento institucional pelo \textbf{PNAE / PAA (\texttt{Lei 11.947/2009} \parencite{brazil_pnae2009}, $\ge 30\%$ de compras da agricultura familiar sem licitação)} via cooperativa (\texttt{Lei 5.764/1971} \parencite{brazil_lei5764}).
+    \item \textbf{Instrumentos Estaduais e Municipais (São Paulo / SP):} Cadastro na \textbf{Rede Cozinha Escola / Cozinhas Solidárias de SP (SMDHC)}, orientação sanitária proporcional pela \textbf{COVISA-SP}, e escoamento de excedentes agroecológicos na Fase~1 junto ao programa \textbf{Ligue os Pontos} conectando hortas urbanas e periurbanas de Parelheiros/Zona Sul e Zona Leste.
+\end{itemize}
+
+\section{Vinculação Arquitetural do Conselho Horizon v3.2 (\texttt{D4}--\texttt{D8}, \texttt{CCI-2}--\texttt{CCI-6})}
+\begin{enumerate}
+    \item \textbf{A Padaria de Duplo Ciclo ($N_s = 5$ Padeiros vs.\ $N_p = 500$ Comensais) e Divisão 85/15 de Montagem:} O peso de voto $V_{i,\mathrm{bp}}(t) = 10{.}000 + R_{i,\mathrm{bp}}(t)$ dentro do nó da padaria pertence exclusivamente aos $N_s = 5$ padeiros-membros ativos. Os $N_p = 500$ moradores nunca votam sobre hidratação de massa; em vez disso, suas lentes domiciliares \textbf{\textit{A Despensa}} emitem vetores anônimos de 64~bytes \texttt{AnonymousAppetiteLeaseV50} em conhecimento zero e concessões curtas de retirada ($12\,\mathrm{h}$). Os padeiros dedicam \textbf{$8{.}500\,\mathrm{bp}$ ($85\%$) da capacidade de forno} a alimentos básicos verificados (\texttt{CrispyFluffyFrenchBreadRecipeV50}, incluindo opção sem glúten de farinha de arroz e polvilho doce) e \textbf{$1{.}500\,\mathrm{bp}$ ($15\%$) às experimentações culinárias de \textit{montage} da Dra.\ Sofia}.
+    \item \textbf{Separação Termodinâmica: \textit{Lente A Despensa} vs.\ \textit{Lente A Padaria / Lareira} (\texttt{CCI-3}):} \textbf{\textit{A Despensa}} acompanha curvas contínuas de perecibilidade de Arrhenius e absorve \textbf{Desvios Espontâneos de Fim de Semana} (ex.: saída para a Serra da Cantareira ou Vale do Ribeira) com zero vigilância de calendário: ao se ausentar o guardião, as retiradas na Camada~2 pausam e as concessões não renovadas expiram silenciosamente em \texttt{expiry\_hlc\_ms}.
+    \item \textbf{Concessão de Nó Envolvente, Divisão de Lotes Nível~1 e Convergência Gastronorm:} Opera sob Concessão Envolvente de Cozinha Térrea ($L_{\max} = 6{.}800\,\mathrm{cB}$, $P_{\max} = 6{.}000{.}000\,\mathrm{mW}$, exaustão $\Delta T_{\max} = +4{.}500\,\mathrm{mK}$). O escalonamento Nível~1 da Camada~4 divide receitas de $20\,\mathrm{kg}$ de massa em $2 \times 10\,\mathrm{kg}$ nas assadeiras padronizadas \textbf{Gastronorm \texttt{GN 1/1} ($530 \times 325\,\mathrm{mm}$)} e marmitas térmicas de inox com chip NFC.
+\end{enumerate}
+
+\section{Progressão da Frota de Hardware em 3 Estágios, BOM de Retrofit e Eliminação de Tributo}
+\begin{table}[htbp]
+\centering
+\caption{Cenário Gama (\texttt{SCN-GAMMA-KITCHEN}): Progressão da Frota de Hardware e Curva de Eliminação do Tributo Fiduciário}
+\label{tab:app03-gamma-hardware}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llllr@{}}
+\toprule
+\textbf{Estágio da Frota} & \textbf{Frota de Equipamentos de Cozinha e Cadeia Fria} & \textbf{Proveniência L2 e Telemetria} & \textbf{BOM do Kit de Retrofit \textit{Right-to-Repair} Estágio II} & \textbf{Tributo L7 Anual} \\
+\midrule
+\textbf{Estágio I:} Resgatado L7 & Forno combinado usado e refrigerador comercial com DRM (OLX/leilão SP) & \texttt{0x04} (Atraso $\pm 1{.}500\,\mathrm{bp}$ no termistor externo, travas cegas de relé) & Termistor fixado na porta + calço de contator AC em linha & $62{.}000\,\text{centavos/ano}$ \\
+\textbf{Estágio II:} Híbrido R2R & Câmara do forno e gabinete mantidos + cérebro PID STM32H7 aberto & \texttt{0x08} (Integração direta de $F_0$ no núcleo + registro Arrhenius de câmara fria) & Placa STM32H7 dupla MAX31856 tipo K, SSRs 40A, trilhos GN 1/1 & $5{.}500\,\text{centavos/ano}$ \\
+\textbf{Estágio III:} Espec. Aberta & Forno de lastro a vapor por alvenaria/indução + resfriador $\mathrm{CO_2}$/propano & \texttt{0x02} (Troca preditiva em 5 min por deriva resistiva da resistência) & Cassetes modulares Kanthal/indução M8 + câmara de vapor Gastronorm & $0\,\text{centavos/ano}$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\textbf{Gatilho de Ruptura ($D_{\mathrm{food},t} \le 150\,\mathrm{bp}$):} Atingido quando os núcleos de agroecologia keyline e os acordos regionais de grãos e leguminosas fornecem $\ge 98{,}5\%$ das necessidades calóricas e proteicas do assentamento com gasto zero em supermercados comerciais.

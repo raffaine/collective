@@ -1,0 +1,38 @@
+\chapter{Cenário Mi (\texttt{SCN-MU-EXTRACTION}): Desconstrução Urbana em Cinco Fluxos, Biocarvão por Pirólise e Recuperação de Nutrientes \texorpdfstring{$\lambda_{\mathrm{ERC}}$}{lambda\_ERC}}
+\label{app:scenario-mu}
+
+\section{Alcance em Modo Duplo na Camada 7 e Carapaça Jurídica Cooperativa}
+O Cenário Mi (\texttt{docs/scenarios/mu\_extraction/bra/}, Onda~D, Estágio~1A $\to$ 3) é o motor metabólico de reciclagem e desconstrução urbana do assentamento: desmontando estruturas obsoletas da Camada~7 e eletrodomésticos falhos de Estágio~I em cinco fluxos materiais de alta pureza ($\ge 9{.}800\,\mathrm{bp}$ de desvio de aterro sanitário) que reduzem drasticamente o \textbf{Custo de Reposição Ecológica da Camada~3 ($\lambda_{\mathrm{ERC}}$)}.
+\begin{itemize}
+    \item \textbf{Modo de Alcance na Camada 7:} \textit{Modo Duplo (Resgate Transitório em Desconstrução Municipal e Escudo Defensivo de Biossegurança \texttt{CONAMA}/\texttt{CETESB})}. Participa de editais e contratos de desconstrução predial e logística reversa de eletroeletrônicos (frequentemente recebendo créditos de destinação em \texttt{centavos} enquanto colhe imensa exergia incorporada em madeira estrutural, cobre, aço e vidro).
+    \item \textbf{Carapaça Jurídica Federal (Brasil):} \textit{Cooperativa de Desconstrução Urbana, Reciclagem e Compostagem Termofílica} (\texttt{Política Nacional de Resíduos Sólidos --- PNRS, Lei 12.305/2010, Art.~8{\textordmasculine}, IV}; \texttt{Lei 12.690/2012} \parencite{brazil_lei12690}; e \texttt{Ato Cooperativo Lei 5.764/1971} \parencite{brazil_lei5764}), em estrita conformidade com a certificação de compostagem termofílica da \texttt{Resolução CONAMA 481/2017} ($\ge 333{.}150\,\mathrm{mK}$ por $\ge 259{.}200{.}000\,\mathrm{ms}$ [72 horas]).
+    \item \textbf{Instrumentos Estaduais e Municipais (São Paulo / SP):} Articulação com os \textbf{Pátios de Compostagem da Prefeitura de São Paulo (\texttt{AMLURB / SP Regula})}, licenciamento ambiental simplificado junto à \textbf{CETESB} quando aplicável para pirólise limpa de biocarvão e recuperação de estruvita, além de integração com redes paulistanas de catadores e recicladores de base.
+\end{itemize}
+
+\section{Vinculação Arquitetural do Conselho Horizon v3.2 (\texttt{D6}, \texttt{D8}, \texttt{CCI-2}--\texttt{CCI-6})}
+\begin{enumerate}
+    \item \textbf{Pertencimento ao Nó ($N_s = 6 \to 25$) e Portão de Bloqueio por Contaminação:} Governado por guardiões de recuperação via $V_{i,\mathrm{bp}}(t) = 10{.}000 + R_{i,\mathrm{bp}}(t)$. Qualquer lote de material sinalizado por espectroscopia portátil NIR/XRF com metais pesados ou contaminação por PFAS dispara imediatamente um \textbf{Bloqueio Rígido de Restrição Real de Nível~3} da Camada~4 (\texttt{TAINT\_LOCKOUT\_QUARANTINE}), redirecionando o lote para vitrificação selada em vez de composto agrícola.
+    \item \textbf{Lente Primária da Camada~6 e Crédito Direto de Matéria-Prima em $\lambda_{\mathrm{ERC}}$:} A \textbf{\textit{Lente A Oficina}} rastreia ciclos de desgaste do triturador hidráulico, picador e retorta de biocarvão \textit{Top-Lit Updraft} (TLUD), creditando os miligramas (\texttt{mg}) recuperados de sucata de liga, estruvita ($\mathrm{MgNH_4PO_4 \cdot 6H_2O}$) e biocarvão diretamente no termo $E_{\mathrm{recoverable\_stock}}(c)$ da Camada~3 na Equação~(\ref{eq:ch4-erc-repeat}).
+    \item \textbf{Concessão Envolvente de Extração e Recuperação:} Impõe janelas acústicas diurnas de $L_{\max} = 9{.}000\,\mathrm{cB}$, lavadores contínuos de poeira e particulados ($\mu\mathrm{g}$) e contenção de lixiviado com escoamento zero ($\mathrm{mL/s}$).
+\end{enumerate}
+
+\section{Progressão da Frota de Hardware em 3 Estágios, BOM de Retrofit e Eliminação de Tributo}
+\begin{table}[htbp]
+\centering
+\caption{Cenário Mi (\texttt{SCN-MU-EXTRACTION}): Progressão da Frota de Hardware e Curva de Eliminação do Tributo Fiduciário}
+\label{tab:app12-mu-hardware}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llllr@{}}
+\toprule
+\textbf{Estágio da Frota} & \textbf{Frota de Desconstrução, Pirólise e Compostagem} & \textbf{Proveniência L2 e Telemetria} & \textbf{BOM do Kit de Retrofit \textit{Right-to-Repair} Estágio II} & \textbf{Tributo L7 Anual} \\
+\midrule
+\textbf{Estágio I:} Resgatado L7 & Enfardadeira de papelão comercial, picador a diesel, compostor rotativo & \texttt{0x04} (Bloqueios de pressão em CLP encapsulado, núcleo térmico não verificado) & Transdutor hidráulico de pressão tipo clamp + sonda térmica sem fio & $72{.}000\,\text{centavos/ano}$ \\
+\textbf{Estágio II:} Híbrido R2R & Triturador convertido para 380V DC + retorta TLUD de biocarvão STM32 aberta & \texttt{0x08} (Prova contínua 72h $\ge 333{.}150\,\mathrm{mK}$ de letalidade a patógenos) & Matriz de termopares STM32 para pirólise + bomba peristáltica de estruvita & $6{.}200\,\text{centavos/ano}$ \\
+\textbf{Estágio III:} Espec. Aberta & Granulador aberto \textit{Precious-Plastic}/ligas + retorta de cogeração a gás & \texttt{0x02} (Troca preditiva de lâmina D2 temperada em 5 min, zero aterro) & Mordentes fundidos no \texttt{Cenário Teta} + cassetes de peneira modulares M8 & $0\,\text{centavos/ano}$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\textbf{Gatilho de Ruptura ($D_{\mathrm{extraction},t} \le 150\,\mathrm{bp}$):} Alcançado quando a recuperação em cinco fluxos supre $\ge 98{,}5\%$ dos corretivos de fósforo/nitrogênio do solo e da sucata metálica de alimentação da fundição secundária.

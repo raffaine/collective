@@ -1,0 +1,132 @@
+\chapter{Racine de confiance matérielle, mise en lots de Merkle par époque et maillage en bordure Reticulum (\texttt{col-telemetryd} \& \texttt{col-meshd})}
+\label{ch:hardware-root-of-trust-and-mesh}
+
+\epigraph{Dans un monde adversarial, une lecture de capteur non signée n'est qu'une rumeur, et un capteur qui dépend d'un fournisseur d'accès Internet commercial pour joindre son voisin est un otage qui attend qu'on lui coupe le câble.}{--- Charte de sécurité et de maillage du Collectif, Scénario~Rho et Scénario~Omega}
+
+\section{Le problème de l'oracle et le coprocesseur matériel racine de confiance Microchip \texttt{ATECC608A}}
+\label{sec:l2-atecc608a-root-of-trust}
+
+Tandis que la Couche~3 (\texttt{col-storaged}) est protégée par des graphes orientés acycliques de Merkle adressés par le contenu et que la physique de Couche~1 obéit à des lois strictes de conservation, la Couche~2 se tient au seuil de l'oracle physique entre les deux. Si un adversaire ou un pilote défectueux pouvait injecter de fausses attestations exergétiques (par exemple, simuler $100\,000\,000\,000\,\mu\mathrm{J}$ de production solaire ou falsifier une attestation de rodage de rétrofit de Stade~II sous Droit à la réparation), la comptabilité thermodynamique du nœud et la Preuve de gardiennage ($R_{i,\mathrm{bp}}(t)$) s'en trouveraient corrompues.
+
+Pour ancrer la transduction physique dans des mathématiques infalsifiables, chaque nœud de Couche~2 de niveau~1 et de niveau~2 intègre un \textbf{coprocesseur cryptographique Microchip \texttt{ATECC608A}} \parencite{microchip_atecc608a} isolé dans le \textbf{Domaine~0 de la MPU Zephyr} sur un bus I$^2$C dédié à $400\,\mathrm{kHz}$~:
+\begin{enumerate}
+    \item \textbf{Genèse interne de clé par avalanche thermique (\texttt{Scénario Tau})~:} Lors du provisionnement JTAG/SWD au Jour~0, la clé matérielle privée de signature ($sk_{\mathrm{hw}}$) est générée à l'interne dans l'emplacement matériel~0 (\texttt{Slot~0}) à l'aide du générateur de nombres aléatoires réels (\texttt{TRNG}) NIST SP~800-90A/B/C de l'\texttt{ATECC608A}, alimenté par le bruit d'avalanche d'une diode thermique. L'emplacement~0 est verrouillé en écriture de façon permanente et configuré comme non exportable~; $sk_{\mathrm{hw}}$ ne peut jamais être lue à travers les broches I$^2$C.
+    \item \textbf{Signature déterministe \texttt{Ed25519} des attestations de capteur~:} Chaque observation SI conditionnée en virgule fixe $i$ est liée à l'identifiant unique sur silicium de 72~bits (\texttt{UID}) du composant, à un compteur matériel monotone non volatil $c_{\mathrm{mono}}$ (rendant toute attaque par rejeu impossible), à l'horodatage d'horloge logique hybride $\tau_{\mathrm{hlc\_ms}}$ \parencite{kulkarni2014logical}, à l'étiquette d'unité SI canonique, à l'estimation d'état de Kalman $\hat{x}_{i,\mathrm{si}}$ et à l'octet de provenance à trois paliers (\texttt{0x02}, \texttt{0x04}, \texttt{0x08}) via une signature \texttt{Ed25519} \parencite{bernstein2012ed25519}~:
+    \begin{equation}
+        \sigma_i = \mathrm{Sign}_{\mathrm{Ed25519}}\!\Bigl(sk_{\mathrm{hw}},\; \mathrm{BLAKE2b}\bigl(\mathrm{UID} \parallel c_{\mathrm{mono}} \parallel \tau_{\mathrm{hlc\_ms}} \parallel \mathrm{ChanID} \parallel \mathrm{SIUnit} \parallel \hat{x}_{i,\mathrm{si}} \parallel \sigma_{\hat{x}_i,\mathrm{bp}} \parallel \mathrm{QualFlag}\bigr)\Bigr).
+        \label{eq:l2-ed25519-claim}
+    \end{equation}
+    \item \textbf{Blindage serpentin actif et mise à zéro physique anti-effraction (\texttt{Scénario Rho})~:} La puce \texttt{ATECC608A} est protégée par une grille capacitive métallique active en serpentin~; toute décapsulation par faisceau d'ions focalisés (\texttt{FIB}) remet immédiatement à zéro la mémoire EEPROM cryptographique. À la frontière du boîtier extérieur (conçu pour les intempéries montréalaises jusqu'à $-25\,^\circ\mathrm{C}$), des micro-interrupteurs de châssis normalement fermés (\texttt{NC}) surveillent le couvercle de la boîte de jonction. Si un adversaire force l'ouverture d'un module de terrain pour y raccorder un analyseur logique ou une sonde JTAG, la rupture du contact déclenche une interruption matérielle non masquable qui efface activement les clés de session en SRAM du Domaine~0 en $< 10\,\mu\mathrm{s}$, journalise une trame \texttt{TAMPER\_SEAL\_BREACH} et place le DID du nœud en quarantaine en Couche~5 (\texttt{col-kmsd}) jusqu'au réapprovisionnement par un quorum physique de 2 gardiens ou gardiennes sur~3. Une fois les clés de Genèse inscrites dans la mémoire flash TrustZone/MPU, le fusible externe de débogage JTAG/SWD est grillé.
+\end{enumerate}
+
+\section{Mise en lots de Merkle \texttt{BLAKE2b} à 1~Hz par époque sur \texttt{l2\_l3.sock}}
+\label{sec:l2-epoch-merkle-batching}
+
+L'échantillonnage des shunts de micro-réseau, des frontières acoustiques de cloison et des encodeurs de broche CNC entre $10\,\mathrm{Hz}$ et $1\,000\,\mathrm{Hz}$ produit des dizaines de milliers d'observations par minute. Écrire directement des signatures individuelles de 64~octets dans le journal à écriture anticipée (\texttt{WAL}) de RocksDB en Couche~3 provoquerait une grave amplification d'écriture sur flash et des blocages de compaction sur des supports de stockage récupérés vieux de 20~ans.
+
+La Couche~2 (\texttt{col-sensord} et \texttt{col-membraned}) élimine l'amplification d'écriture grâce à la \textbf{mise en lots de Merkle \texttt{BLAKE2b} par époque à 1~Hz} \parencite{saarinen2013blake2}~:
+\begin{enumerate}
+    \item Sur chaque fenêtre $T_{\mathrm{epoch}} = 1\,000\,\mathrm{ms}$, l'agrégateur recueille $N = 2^h$ attestations de capteurs SI discrètes en virgule fixe et hache chaque feuille avec le préfixe de séparation de domaine \texttt{0x00}~:
+    \begin{equation}
+        L_i = \mathrm{BLAKE2b\text{-}256}\bigl(\mathtt{0x00} \parallel \mathrm{Encode}(\mathrm{SensorClaim}_i)\bigr), \qquad i \in \{0,\dots,N-1\}.
+        \label{eq:l2-merkle-leaf-hash}
+    \end{equation}
+    \item Les nœuds binaires internes sont repliés récursivement avec le préfixe \texttt{0x01}~:
+    \begin{equation}
+        I_{j,d} = \mathrm{BLAKE2b\text{-}256}\bigl(\mathtt{0x01} \parallel I_{2j,d-1} \parallel I_{2j+1,d-1}\bigr), \qquad \mathcal{R}_{\mathrm{epoch}} = I_{0,h}.
+        \label{eq:l2-merkle-internal-hash}
+    \end{equation}
+    \item L'\texttt{ATECC608A} exécute une seule signature matérielle sur le \textbf{Manifeste d'époque} compact $M_{\mathrm{batch}}$ renfermant la racine de Merkle $\mathcal{R}_{\mathrm{epoch}}$ et les statistiques sommaires entières exactes de l'époque $\mathbf{\Sigma}_{\mathrm{stats}} = \langle x_{\min,\mathrm{si}},\, x_{\max,\mathrm{si}},\, \bar{x}_{\mathrm{si}},\, \Delta E_{\mathrm{epoch\_uj}} \rangle$~:
+    \begin{equation}
+        M_{\mathrm{batch}} = \mathrm{UID} \parallel c_{\mathrm{epoch}} \parallel \tau_{\mathrm{start\_ms}} \parallel \tau_{\mathrm{end\_ms}} \parallel \mathcal{R}_{\mathrm{epoch}} \parallel N \parallel \mathbf{\Sigma}_{\mathrm{stats}}, \qquad \sigma_{\mathrm{batch}} = \mathrm{Sign}_{\mathrm{Ed25519}}\bigl(sk_{\mathrm{hw}},\, \mathrm{BLAKE2b}(M_{\mathrm{batch}})\bigr).
+        \label{eq:l2-epoch-manifest-sig}
+    \end{equation}
+\end{enumerate}
+
+Seul le couple $(M_{\mathrm{batch}}, \sigma_{\mathrm{batch}})$ traverse \path{/run/collective/ipc/l2_l3.sock} vers \texttt{col-storaged} une fois par seconde. Chaque fois que la Couche~4 ou un audit entre pairs met en doute un échantillon sous-seconde précis $k$, \texttt{col-telemetryd} sert la branche d'inclusion de Merkle en $O(\log_2 N)$, $\Pi_k = \{\mathrm{sibling}_1,\dots,\mathrm{sibling}_h\}$, directement depuis son tampon circulaire local en DRAM.
+
+\section{\texttt{col-meshd}~: réseautage de terrain à basse consommation, localité RFID et commérage DTN des bibliothèques souveraines}
+\label{sec:l2-col-meshd-networking}
+
+Parce qu'un Nœud Souverain ne peut dépendre des fournisseurs d'accès Internet commerciaux (\texttt{Scénario Omega~: Découplage terminal} et \texttt{Scénario Upsilon~: Amortissement des chocs}, ancré à Montréal dans la mémoire collective du Grand Verglas de janvier 1998), la Couche~2 intègre un démon de transport maillé dédié, \textbf{\texttt{col-meshd}}, qui relie les transducteurs locaux de terrain et le trafic CRDT / HTLC inter-nœuds de Couche~3 sur liens radio physiques, fibre optique (avec appairage WISP communautaire vers le Point d'échange Internet du Québec \texttt{QIX}) et liaisons véhiculaires de type \textit{sneakernet} (telles que les triporteurs cargo d'hiver à pneus cloutés de l'Artère~5 du \texttt{Scénario Bêta}).
+
+\subsection{1. Spectre étalé par chirp LoRa et interdiction du JSON verbeux sur le fil}
+
+Pour les modules de bassins versants et d'agroforesterie à longue portée dans les Laurentides, l'Estrie et le Bassin du Saint-Laurent (\texttt{Scénario Êta}, \texttt{Scénario Mu}, \texttt{Scénario Omega}), \texttt{col-meshd} pilote des émetteurs-récepteurs Semtech \texttt{SX1262} dans la bande ISM sous-GHz sans licence régie par \texttt{ISDE Canada} ($915\,\mathrm{MHz}$, avec profils interopérables à $868\,\mathrm{MHz}$) sous la pile réseau Reticulum. Grâce à la modulation par spectre étalé par chirp (\texttt{CSS}), LoRa démodule des signaux jusqu'à $20\,\mathrm{dB}$ ($200\,\mathrm{cB}$) sous le plancher de bruit thermique, bornés par le théorème de capacité de canal de Shannon-Hartley \parencite{shannon1949communication}~:
+\begin{equation}
+    C_{\mathrm{bps}} = B_{\mathrm{hz}} \log_2\bigl(1 + \mathrm{SNR}\bigr).
+    \label{eq:l2-shannon-hartley}
+\end{equation}
+L'ajustement du facteur d'étalement ($\mathrm{SF} \in \{7,\dots,12\}$) arbitre entre débit binaire et portée physique. Lorsqu'un danger aigu ou un choc survient (\texttt{Scénario Chi} / \texttt{Scénario Upsilon}), les émetteurs-récepteurs basculent automatiquement en $\mathrm{SF12}$, où le temps d'occupation radio du paquet (\textit{Time-on-Air}, \texttt{ToA}) croît exponentiellement~:
+\begin{equation}
+    T_{\mathrm{packet\_ms}} = \frac{2^{\mathrm{SF}}\cdot 1\,000}{\mathrm{BW}_{\mathrm{hz}}} \times N_{\mathrm{symbols}}.
+    \label{eq:l2-lora-toa}
+\end{equation}
+Comme le mode $\mathrm{SF12}$ à $\mathrm{BW} = 125\,\mathrm{kHz}$ exige $32{,}768\,\mathrm{ms}$ par symbole, \textbf{la Couche~2 proscrit strictement les charges utiles JSON textuelles verbeuses sur les liens radio ou série}. Toutes les trames de bus de terrain et LoRa sont sérialisées sous forme de structures binaires en virgule fixe de 64~octets ou en \textbf{CBOR canonique (RFC~8949)} \parencite{rfc8949} muni de clés de table entières et encadré par bourrage d'octets à surcoût constant (\texttt{COBS}, \textit{Consistent Overhead Byte Stuffing}) \parencite{cheshire1999cobs}.
+
+\subsection{2. Rétrodiffusion RFID UHF passive et localité spatiale en $R^{-4}$ (\texttt{Scénario Nu}, \texttt{Gamma})}
+
+Afin de suivre la provenance des textiles (\texttt{Scénario Nu}), les gamelles thermiques en inox réutilisables (\texttt{Scénario Gamma}) et les emprunts du coffre à outils (\textit{L'Atelier}) sans recourir à des traceurs alimentés par batterie, la Couche~2 utilise des étiquettes RFID passives en ultra-haute fréquence (\texttt{UHF}) fonctionnant par modulation d'impédance en rétrodiffusion. La puissance reçue $P_r$ au lecteur obéit à l'équation du radar bistatique \parencite{dobkin2012rf}~:
+\begin{equation}
+    P_r = \frac{P_t\, G_t\, G_r\, \lambda^2\, \sigma_{\mathrm{rcs}}}{(4\pi)^3\, R^4}.
+    \label{eq:l2-rfid-bistatic}
+\end{equation}
+Parce que la puissance rétrodiffusée reçue décroît selon la quatrième puissance de la distance ($R^{-4}$), la RFID UHF passive impose une \textbf{localité spatiale cryptographique} stricte~: un interrogateur ne peut alimenter et lire l'étiquette d'un vêtement, d'un outil ou d'une gamelle thermique que dans un rayon $R \le 3\,000\,\mathrm{mm}$ ($3{,}0\,\mathrm{mètres}$), empêchant physiquement toute usurpation à distance d'une remise de garde.
+
+\subsection{3. Correction de \texttt{col-meshd}~: \texttt{FlowContractV50} entier et commérage DTN des bibliothèques souveraines}
+
+Comme établi à la Partie~I (\S1.3.E.3) et à la Partie~V (\S5.11.2) des Directives du Conseil de l'Horizon, \path{src/daemons/col-meshd/main.cpp} requiert deux mises à niveau précises en v3.2 (Listage~\ref{lst:l2-col-meshd-v50})~:
+\begin{enumerate}
+    \item \textbf{Éradication de \texttt{double rate\_per\_tick} dans \texttt{FlowContract}~:} Remplacer l'ancien débit en virgule flottante IEEE-754 par des entiers canoniques de 64~bits en microjoules par battement (\texttt{int64\_t rate\_uj\_per\_tick}) et en milligrammes ou millilitres par battement.
+    \item \textbf{Propagation par commérage DTN des trois bibliothèques souveraines et de \texttt{thermodynamicProof}~:} Sur fibre optique OS2, Wi-Fi HaLow $802.11\mathrm{ah}$, LoRa et briques de données \textit{sneakernet} de réseautage tolérant aux délais (\texttt{DTN}) transportées par les triporteurs cargo du Scénario~Bêta \parencite{fall2003,shapiro2011crdt}, \texttt{col-meshd} réplique les deltas adressés par le contenu des trois \textbf{Bibliothèques souveraines} (\textit{Graphe ontologique}, \textit{Registre d'orchestration} et fiches de \textit{Ligne de base physique} \texttt{collective:thermodynamicProof}) ainsi que les requêtes fédérées d'arrêt dur de contrainte réelle de niveau~3 destinées à \texttt{col-swarmd}.
+\end{enumerate}
+
+\begin{lstlisting}[language=C++,caption={Structure sans flottant \texttt{FlowContractV50} et enveloppe de commérage DTN des bibliothèques souveraines dans \texttt{col-meshd} (remédiation v3.2 de \texttt{src/daemons/col-meshd/main.cpp}).},label={lst:l2-col-meshd-v50}]
+#pragma once
+#include <cstdint>
+#include <array>
+
+namespace collective::layer2::mesh {
+
+enum class SovereignLibraryKind : uint8_t {
+    kOntologicalGraph      = 0, // Matériaux, visserie M6/M8, géométrie Gastronorm/ISO, trousses rétrofit Stade II
+    kOrchestrationRegistry = 1, // Gabarits de franchise BPMN 2.0 paramétrés (Speedee sans le loyer)
+    kPhysicsBaselineProof  = 2, // collective:thermodynamicProof (uJ/mg, détérioration bp, observed_mtbf_sec)
+    kTier3HardBlockQuery   = 3  // Requête fédérée de capacité lors d'un arrêt dur de niveau 3 local
+};
+
+/**
+ * @brief Contrat de flux thermodynamique inter-nœuds en entiers purs dans col-meshd (v5.0).
+ * Remplace l'ancien double rate_per_tick par int64_t rate_uj_per_tick exact (CCI-6).
+ */
+struct alignas(64) FlowContractV50 {
+    std::array<uint8_t, 32> contract_cid;          // [0..31]  Condensat du contrat adressé par le contenu
+    int64_t  rate_uj_per_tick{0};                  // [32..39] Microjoules par battement de 100 ms (remplace double!)
+    int64_t  cumulative_settled_uj{0};             // [40..47] Exergie totale réglée à travers l'interconnexion (uJ)
+    uint64_t expiry_hlc_ms{0};                     // [48..55] Échéance finie obligatoire du bail HLC (ms)
+    uint32_t source_node_id{0};                    // [56..59] Identifiant maillage du nœud producteur
+    uint32_t dest_node_id{0};                      // [60..63] Identifiant maillage du nœud consommateur
+};
+static_assert(sizeof(FlowContractV50) == 64,
+              "FlowContractV50 must occupy exactly 1 cache line (64 bytes).");
+
+/**
+ * @brief Lot de commérage de réseautage tolérant aux délais (DTN) pour bibliothèques souveraines et preuves de lignée.
+ * Répliqué sur fibre OS2, Wi-Fi HaLow 802.11ah, LoRa SX1262 et triporteurs cargo de données du Scénario Bêta.
+ */
+struct alignas(64) SovereignLibraryGossipFrameV50 {
+    std::array<uint8_t, 32> artifact_cid;          // [0..31]  CID JSON-LD / STEP / WASM adressé par le contenu
+    int64_t  verified_exergy_per_kg_uj{0};         // [32..39] uJ empiriques par kg produit (Ligne de base physique)
+    int64_t  verified_erc_per_cycle_uj{0};         // [40..47] lambda_ERC empirique en microjoules
+    uint32_t observed_mtbf_sec{0};                 // [48..51] Temps moyen empirique entre pannes (s)
+    uint16_t spoilage_or_scrap_rate_bp{0};         // [52..53] Taux empirique de perte ou rebut en points de base
+    uint16_t hop_ttl_remaining{16};                // [54..55] Limite de sauts du maillage Reticulum
+    SovereignLibraryKind library_kind{SovereignLibraryKind::kPhysicsBaselineProof}; // [56] (1 o)
+    uint8_t  hardware_fleet_tier_tested{2};        // [57]     0=StadeI, 1=StadeII, 2=StadeIII
+    uint8_t  reserved_pad[6]{0};                   // [58..63] Rembourrage explicite pour ligne de cache (6 o)
+};
+static_assert(sizeof(SovereignLibraryGossipFrameV50) == 64,
+              "SovereignLibraryGossipFrameV50 must occupy exactly 1 cache line (64 bytes).");
+
+} // namespace collective::layer2::mesh
+\end{lstlisting}

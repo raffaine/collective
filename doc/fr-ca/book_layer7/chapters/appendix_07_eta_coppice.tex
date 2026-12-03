@@ -1,0 +1,38 @@
+\chapter{Scénario Êta (\texttt{SCN-ETA-COPPICE}) : Agroforesterie régénératrice, taillis rotatif et apothicairerie boréale}
+\label{app:scenario-eta}
+
+\section{Portée en mode double en Couche~7 et carapace juridique coopérative}
+Le Scénario Êta (\texttt{docs/scenarios/eta\_coppice/qc/}, Vague~D, Stade~1A $\to$ 3) assure l'intendance multidécennale de taillis rotatifs (érable à sucre, bouleau jaune, cèdre blanc, saule, noyer noir, camerisier et argousier), de rigoles de rétention hydrologique en courbe de niveau et d'une apothicairerie botanique à double essai.
+\begin{itemize}
+    \item \textbf{Mode de portée en Couche~7 :} \textit{Mode double (Bouclier fiscal de servitude de conservation et exportation transitoire de bois séché et d'extraits botaniques)}. Verrouille les parcelles boisées contre la coupe à blanc commerciale tout en réduisant fortement l'impôt foncier rural (allègement de $85\text{--}100\,\%$) ; n'exporte du bois d'artisanat ou des plantes médicinales certifiées que lorsque la régénération du couvert dépasse le plancher écologique $F_t$.
+    \item \textbf{Carapace juridique québécoise et fédérale :} \textbf{Réserve naturelle reconnue} (\textit{Loi sur la conservation du patrimoine naturel}, \texttt{RLRQ, c.~C-61.01}) et \textbf{servitude de conservation réelle} (\texttt{art.~1177 C.c.Q.}), jumelées au \textbf{Programme de remboursement des taxes foncières des producteurs forestiers reconnus} (\textbf{MRNF / MAPAQ}, remboursement jusqu'à $85\,\%$) et à une \textbf{coopérative forestière et agroécologique} (\textit{Loi sur les coopératives}, \texttt{RLRQ, c.~C-67.2}) encadrant la mise en marché sans but lucratif. *(En droit comparé nord-américain, ces servitudes perpétuelles remplissent la même fonction de protection écologique que l'Uniform Conservation Easement Act \parencite{ucea1981}.)*
+    \item \textbf{Ancrage biorégional laurentien et ontologies autochtones (\texttt{qc/README.md}) :} Enracinement dans les érablières, les basses-terres du Saint-Laurent, l'Estrie et les Laurentides ; dialogue respectueux avec les savoirs territoriaux de \textbf{Tiohtià:ke} (Kanien'kehá:ka / Confédération Haudenosaunee --- horizon des \textit{Sept Générations} / \textit{Kaianere'kó:wa}), \textbf{Mooniyang} (Anishinaabeg) et \textbf{Nitassinan} (Innu) pour contrer la biopiraterie et protéger les sols en dormance ($\le 278\,150\,\mathrm{mK}$ / $5{,}0\,^\circ\mathrm{C}$).
+\end{itemize}
+
+\section{Arrimage architectural du Conseil de l'Horizon v3.2 (\texttt{D4}--\texttt{D8}, \texttt{CCI-2}--\texttt{CCI-6})}
+\begin{enumerate}
+    \item \textbf{Appartenance au n\oe{}ud ($N_s = 4 \to 16$) et veto constitutionnel de l'Arbre-Mère :} Les gardiens forestiers gouvernent par $V_{i,\mathrm{bp}}(t) = 10\,000 + R_{i,\mathrm{bp}}(t)$, encadrés par un garde-fou inviolable des Couches~4 et~5 : la récolte annuelle de biomasse ne peut excéder $\le 2\,500\,\mathrm{bp}$ ($25{,}0\,\%$) de la croissance annuelle nette vérifiée, et tout Arbre-Mère centenaire est verrouillé à perpétuité contre l'abattage.
+    \item \textbf{Lentilles primaires de Couche~6 :} \textbf{\textit{La Lentille du Garde-Manger}} (suivant les cycles biologiques de récolte, le séchage des noix et la stabilité Arrhenius des teintures d'apothicairerie) et \textbf{\textit{La Lentille de l'Atelier}} (suivant l'usure des lames de scierie mobile, les cycles de séchoir solaire et les baux de garde des scies à chaîne électriques 48V).
+    \item \textbf{Sous-enveloppe de bassin versant biorégional et mise à l'échelle du bois de Niveau~1 :} Opère à l'intérieur de l'\textbf{Hyperviseur enveloppant de foresterie et de bassin versant} (polygones SIG en \texttt{mm}, rétention d'humidité du sol en \texttt{bp}, exergie de biomasse en \texttt{uJ}). La \textbf{mise à l'échelle paramétrique SI de Niveau~1} en Couche~4 ajuste les listes de débit (\texttt{mm}) et intègre la durée de séchage au séchoir solaire ($\mathrm{mK \cdot ms}$) selon le diamètre réel des perches de taillis récoltées.
+\end{enumerate}
+
+\section{Progression de la flotte matérielle en 3 stades, nomenclature de rétrofit et élimination du tribut}
+\begin{table}[htbp]
+\centering
+\caption{Scénario Êta (\texttt{SCN-ETA-COPPICE}) : progression de la flotte matérielle et courbe d'élimination du tribut fiduciaire}
+\label{tab:app07-eta-hardware}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llllr@{}}
+\toprule
+\textbf{Stade de la flotte} & \textbf{Flotte forestière, de séchage et d'apothicairerie} & \textbf{Provenance C2 et télémétrie} & \textbf{Nomenclature (BOM) du kit de rétrofit R2R Stade~II} & \textbf{Tribut C7 annuel} \\
+\midrule
+\textbf{Stade~I :} Rescapé C7 & Scies à chaîne à essence/DRM, scierie portative à ruban, séchoir déshumidificateur & \texttt{0x04} (Verrous propriétaires de batteries 36V, défauts aveugles d'humidité du séchoir) & Sonde thermocouple externe + régulateur d'humidité par relais CA & $58\,000\,\text{cents/an}$ \\
+\textbf{Stade~II :} Hybride R2R & Scierie à ruban convertie 48V CC + contrôleur solaire ouvert STM32 & \texttt{0x08} (Journalisation continue de la teneur en humidité d'équilibre en \texttt{bp}) & Adaptateur universel de batterie 48V + carte psychrométrique ESP32-S3 & $4\,800\,\text{cents/an}$ \\
+\textbf{Stade~III :} Spéc. ouverte & Séchoir à bois sous vide solaire-thermique natif + alambic Soxhlet/vapeur & \texttt{0x02} (Échange prédictif en 5 min du roulement-guide de lame, zéro fossile) & Volants moulés au \texttt{Scénario Thêta} + tendeur de lame M8 & $0\,\text{cents/an}$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\textbf{Déclencheur de découplage ($D_{\mathrm{forestry},t} \le 100\,\mathrm{bp}$) :} Atteint lorsque les lots de taillis rotatif fournissent $100\,\%$ du bois de charpente \textit{Kigumi} (épinette-pin-sapin, cèdre blanc et mélèze conformes à \texttt{CSA~O86}) pour le \texttt{Scénario Xi} et la biomasse de pyrolyse pour le \texttt{Scénario Mu}.

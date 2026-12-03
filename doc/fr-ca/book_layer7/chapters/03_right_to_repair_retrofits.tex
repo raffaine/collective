@@ -1,0 +1,117 @@
+\chapter{Briser les verrous DRM et la laisse des pièces : conversions «~Droit à la réparation~» et progression du parc en 3 stades}
+\label{ch:l7-right-to-repair}
+
+\epigraph{Lorsque les objets que nous possédons sont conçus pour tomber en panne et verrouillés contre nos propres mains, la réparation cesse d'être un simple entretien et devient un acte d'autogouvernance constitutionnelle.}{---\textcite{perzanowski2022right}, \textit{The Right to Repair}}
+
+Comment un milieu de vie autonome échappe-t-il aux quatre pénalités structurelles du matériel récupéré de Couche~7 sans gaspiller l'immense exergie intrinsèque déjà immobilisée dans l'acier, le cuivre et la fonte existants ? Si une boulangerie de quartier fraîchement fondée (\texttt{Scénario Gamma}) ou un atelier d'usinage (\texttt{Scénario Alpha}) envoyait au site d'enfouissement son four à sole commercial de $400\,\mathrm{kg}$ ou son tour parallèle de $1\,200\,\mathrm{kg}$ simplement parce que sa carte électronique propriétaire est noyée dans l'époxy et verrouillée par DRM, la Couche~3 (\texttt{col-storaged}) enregistrerait une hausse catastrophique du Coût de remplacement écologique ($\lambda_{\mathrm{ERC}}$).
+
+Dans le Dialogue~8 (\texttt{D8}) et l'Invariant transversal~\textbf{CCI-6}, le Conseil Horizon a formalisé la \textbf{Progression du parc matériel en trois stades}. Plutôt que de jeter des châssis lourds ou d'inventer des bonus fictifs de jeu vidéo, les collectivités accomplissent une transition thermodynamique et technique authentique :
+\begin{equation}
+\textbf{Stade~I : Parc récupéré L7} \;\xrightarrow{\text{Trousse de conversion hybride}}\; \textbf{Stade~II : Parc hybride} \;\xrightarrow{\text{Refabrication locale Open-Spec}}\; \textbf{Stade~III : Parc natif Open-Spec}
+\label{eq:ch3-three-tier-progression}
+\end{equation}
+
+Ce chapitre détaille l'anatomie d'ingénierie d'une \textbf{trousse de conversion hybride Droit à la réparation (Stade~II)}, sa reconnaissance comme \textbf{événement de Preuve d'intendance de première classe en Couche~3}, ses boucliers statutaires dans le droit québécois et canadien de Couche~7, et la manière dont le \textbf{matériel natif Open-Spec de Stade~III} accomplit la \textbf{Libération Zero-Stat}.
+
+\section{Anatomie d'ingénierie d'une conversion hybride de Stade~II}
+\label{sec:l7-stage2-anatomy}
+
+Dans la quasi-totalité des appareils commerciaux ou domestiques hérités, l'ossature physique qui concentre $95\,\%$ de l'exergie de fabrication --- la sole de fonte, le tambour inox de laveuse, les enroulements du moteur à induction, le banc de tour rectifié en fonte ou l'armoire frigorifique isolée --- reste mécaniquement saine durant 30 à 80 ans. Ce qui cède ou bloque l'utilisateur dès la 4\textsuperscript{e} année, c'est une carte de commande propriétaire de $250\,\mathrm{g}$ et une tringlerie en plastique bon marché.
+
+Une \textbf{Trousse de conversion hybride Droit à la réparation} est un artefact d'ingénierie adressé par contenu en Couche~6 (\texttt{collective:HardwareRetrofitBlueprint}, sous licences réciproques \texttt{CERN-OHL-S-2.0} et \texttt{AGPL-3.0}) publié dans le \textbf{Graphe ontologique} et le \textbf{Registre d'orchestration} par des guildes fédérées (\texttt{Scénario Alpha} et \texttt{Scénario Pi}). Chaque trousse comprend trois couches normalisées :
+\begin{enumerate}
+    \item \textbf{La carte contrôleur ouverte de Couche~2 :} Une carte porteuse matérielle ouverte reposant sur la hiérarchie de microcontrôleurs Zephyr RTOS à 3 niveaux de la Pile Souveraine (\texttt{STM32H7} pour le contrôle moteur/onduleur temps réel déterministe, \texttt{ESP32-S3} pour la télémétrie ambiante locale, ou \texttt{RP2040/RP2350} pour l'interfaçage par machines d'état PIO), protégée par opto-isolation galvanique de $2,5\,\mathrm{kV}_{\mathrm{RMS}}$ et une puce racine de confiance cryptographique \texttt{ATECC608A}.
+    \item \textbf{Faisceau direct de transducteurs internes :} L'équipe de conversion retire la carte résinée d'origine et les pinces externes provisoires, puis raccorde directement les thermocouples type K internes, capteurs de courant de phase à effet Hall, codeurs optiques de broche et accéléromètres piézoélectriques de roulements aux canaux CAN/ADC ouverts de la Couche~2.
+    \item \textbf{Adaptateurs mécaniques métriques imprimables en 3D ou usinables par CNC :} Fichiers paramétriques STEP/OpenSCAD pour supports de montage, accouplements d'arbre et presse-étoupes convertissant les attaches plastiques propriétaires et bagues hors norme vers des vis ISO métriques \texttt{M6}/\texttt{M8} et des roulements industriels courants (par exemple \texttt{608-2RS} ou \texttt{6204-ZZ}).
+\end{enumerate}
+
+Une fois le flux BPMN~2.0 de conversion achevé et validé par le test d'interverrouillage de sécurité L2/L4, \texttt{col-telemetryd} promeut le registre de provenance du jumeau numérique de \texttt{QUALITY\_SCAVENGED\_L7\_SHIM = 0x04} à \texttt{QUALITY\_RETROFIT\_HYBRID = 0x08}. Comme le chiffre le Tableau~\ref{tab:ch2-fleet-penalty-comparison} :
+\begin{itemize}
+    \item la surconsommation de veille tombe de plus de $92\,\%$ (de $45\,000\,\mathrm{mW}$ à $3\,500\,\mathrm{mW}$) ;
+    \item l'incertitude télémétrique se resserre de $\pm 1\,500\,\mathrm{bp}$ à $\pm 350\,\mathrm{bp}$ ;
+    \item les blocages secs mi-lot chutent de près de $9\times$ (de $350\,\mathrm{bp}$ à $40\,\mathrm{bp}$) ; et
+    \item le tribut fiduciaire annuel envers le fabricant diminue de plus de $90\,\%$ (de $48\,000\,\text{cents/an}$ à $4\,500\,\text{cents/an}$ pour de simples relais ou roulements génériques).
+\end{itemize}
+
+\section{Les conversions Droit à la réparation comme Preuve d'intendance de première classe (\texttt{D8})}
+\label{sec:l7-retrofit-stewardship}
+
+Pendant la genèse aux Stades~1A et~1B, rétroconcevoir un appareil courant, rédiger une nouvelle trousse de conversion ou mener une conversion vérifiée Stade~I $\to$ Stade~II sur une machine communautaire constitue l'une des contributions thermodynamiques les plus décisives qu'un gardien puisse réaliser. Elle soustrait des centaines de mégajoules d'exergie de châssis au site d'enfouissement tout en abaissant durablement le ratio de dépendance fiduciaire externe $D_t$ du milieu de vie.
+
+En conséquence, le Dialogue~8 (\texttt{D8}) et l'Invariant transversal~\textbf{CCI-6} exigent que la Couche~3 (\texttt{col-storaged}) et la Couche~5 (\texttt{col-kmsd}) traitent les conversions hybrides vérifiées comme des \textbf{événements de Preuve d'intendance de première classe ($\Delta V$ et $\Delta R_{i,\mathrm{bp}}$)} via \texttt{ProofOfStewardshipRetrofitRecordV50} :
+
+\begin{theorem}[Vérification thermodynamique de l'émission d'intendance par conversion]
+\label{thm:l7-retrofit-minting}
+Soit $c_{\mathrm{tool}}$ un appareil récupéré de Couche~7 au Stade~I présentant une exergie intrinsèque de châssis $E_{\mathrm{chassis},\mu\mathrm{J}}$, un Coût de remplacement écologique pré-conversion par cycle $\lambda_{\mathrm{ERC,pre}}$ et un tribut annuel externe $\Phi_{\mathrm{tribute,pre}}$. Lorsqu'un gardien ou un binôme mentor-apprenti (\texttt{Scénario Kappa}) achève un flux BPMN de conversion en Couche~4 (\texttt{wf:right\_to\_repair\_retrofit}) et que la Couche~2 (\texttt{col-telemetryd}) atteste que l'outil diffuse désormais une télémétrie signée \texttt{0x08} avec $\lambda_{\mathrm{ERC,post}} < \lambda_{\mathrm{ERC,pre}}$, le bonus d'intendance $\Delta R_{i,\mathrm{bp}} > 0$ émis dans l'état de voix de membre de Couche~5 $V_{i,\mathrm{bp}}(t) = 10\,000 + R_{i,\mathrm{bp}}(t)$ est strictement borné par les économies thermodynamiques vérifiées :
+\begin{equation}
+\Delta R_{i,\mathrm{bp}} = \left\lfloor \frac{\alpha_{\mathrm{rescue}} \cdot E_{\mathrm{chassis},\mu\mathrm{J}} + \beta_{\mathrm{ERC}} \cdot N_{\mathrm{horizon}} \cdot \bigl(\lambda_{\mathrm{ERC,pre}} - \lambda_{\mathrm{ERC,post}}\bigr)}{E_{\mathrm{ref},\mu\mathrm{J}}} \right\rfloor
+\label{eq:ch3-retrofit-stewardship}
+\end{equation}
+où $E_{\mathrm{ref},\mu\mathrm{J}} = 3\,600\,000\,000\,000\,\mu\mathrm{J}$ ($3,6\,\mathrm{MJ}$), satisfaisant l'Invariant anti-accumulation artificielle (\texttt{D3}) : aucun $\Delta R_{i,\mathrm{bp}}$ ne peut être émis sans confirmation physique par télémétrie L2/L3 de la baisse de $\lambda_{\mathrm{ERC}}$ et du retrait de ponction de veille.
+\end{theorem}
+
+\begin{lstlisting}[language=C++,caption={Enregistrement de Preuve d'intendance de première classe en Couche~3 pour conversion Stade~I $\to$ Stade~II}]
+#pragma once
+#include <cstdint>
+#include <array>
+
+namespace collective::layer4 {
+
+struct ProofOfStewardshipRetrofitRecordV50 {
+    std::array<uint8_t, 32> retrofit_tx_cid;
+    std::array<uint8_t, 32> tool_did_hash;
+    std::array<uint8_t, 32> steward_did_hash;
+    int64_t rescued_chassis_embodied_exergy_uj{0}; // Exergie du chassis sauvee de la ferraille (uJ)
+    int64_t pre_retrofit_erc_per_cycle_uj{0};      // ERC Stade I par cycle (ex: 850 000 000 uJ)
+    int64_t post_retrofit_erc_per_cycle_uj{0};     // ERC Stade II par cycle (ex: 120 000 000 uJ)
+    int64_t eliminated_l7_tribute_cents_per_yr{0}; // Tribut fiduciaire OEM elimine (cents CAD/an)
+    int64_t minted_stewardship_bonus_bp{0};        // Delta R_i emis dans NodeMemberVoiceStateV50
+};
+
+} // namespace collective::layer4
+\end{lstlisting}
+
+Fait crucial établi dans la Partie~III (\S 3.5, Pilier~II \texttt{collective:WorkCapabilityMatrix}), les conversions de Stade~II résolvent également le \textbf{Paradoxe de démarrage à froid de l'apprenti} : une nouvelle arrivante entrant avec $R_i(0) = 0$ ($V_i(0) = B = 1$) peut co-exécuter une conversion d'appareil de Stade~II aux côtés d'un mentor accrédité sous un verrouillage matériel à double clé, améliorant du même coup l'outillage physique de la ruelle ou de l'atelier, apprenant l'électronique libre et acquérant son premier poids d'intendance vérifié $\Delta R_{i,\mathrm{bp}}$.
+
+\section{Parc natif Open-Spec de Stade~III et «~Libération Zero-Stat~»}
+\label{sec:l7-stage3-zero-stat}
+
+À mesure que la métallurgie régionale (\texttt{Scénario Thêta}) et les guildes de fabrication (\texttt{Scénario Alpha}, \texttt{Scénario Pi}) mûrissent aux Stades~2 et~3, les châssis hybrides en fin de vie sont refabriqués en \textbf{Matériel natif Open-Spec du Collectif de Stade~III} (\texttt{QUALITY\_OPEN\_SPEC\_NATIVE = 0x02}) :
+\begin{itemize}
+    \item chaque logement de roulement, rainure de joint et perçage obéit à la \textbf{Règle de la clé unique} (vis à six pans creux ISO métriques \texttt{M6}/\texttt{M8}) et aux gabarits modulaires normalisés (\textbf{bacs Gastronorm GN~1/1}, \textbf{caisses ISO $600 \times 400\,\mathrm{mm}$}) ;
+    \item les faisceaux de capteurs internes transmettent en continu le régime moteur, la dérive de résistance des bobinages et l'usure harmonique acoustique des roulements via la Couche~2 (\texttt{col-telemetryd}) et la Couche~3 (\texttt{col-storaged}) ;
+    \item lorsque la signature acoustique d'un roulement franchit le seuil préventif 40 heures avant toute défaillance mécanique, la Couche~4 (\texttt{col-execd}) planifie automatiquement un \textbf{remplacement métrique prédictif de 5 minutes} entre deux vagues de production et pré-positionne la pièce exacte fabriquée localement dans la lentille \textbf{\textit{L'Atelier}}.
+\end{itemize}
+
+Telle est la \textbf{Libération Zero-Stat} (\texttt{D8}, \texttt{CCI-6}) :
+\begin{quote}
+\textit{Passer d'un parc récupéré de Stade~I à un parc natif Open-Spec de Stade~III n'accorde jamais un faux multiplicateur «~$+25\,\%$ de vitesse de cuisson~». À la place, l'hémorragie fiduciaire de pièces tombe à zéro ($\Phi_{\mathrm{tribute}} = 0\,\text{cents}$) et les interruptions surprises en plein lot disparaissent ($350\,\mathrm{bp} \to 5\,\mathrm{bp}$). La machine devient silencieuse sur le bus de pannes, libérant le temps humain illimité des boulangères et machinistes pour le repos, l'étude et le montage créatif.}
+\end{quote}
+
+\section{Boucliers statutaires du Droit à la réparation en Couche~7 (Québec et Canada)}
+\label{sec:l7-statutory-r2r-shield}
+
+Les manufacturiers de Couche~7 menacent fréquemment les ateliers indépendants de mises en demeure alléguant le contournement de mesures techniques de protection (MTP / DRM), la contrefaçon de brevets ou l'atteinte aux marques lorsqu'on publie des cartes contrôleurs de remplacement ouvertes. La Couche~7 protège le milieu de vie et les guildes fédérées (\texttt{Scénario Pi}) par le socle québécois et canadien du droit à la réparation et les licences libres réciproques :
+
+\begin{table}[htbp]
+\centering
+\caption{Défenses juridiques du Droit à la réparation et du matériel libre en Couche~7 (Québec, Canada et droit comparé)}
+\label{tab:ch3-r2r-legal-shields}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Vecteur juridique} & \textbf{Autorité statutaire (Québec / Canada / comparé)} & \textbf{Défense opérationnelle et contractuelle Couche~7} \\
+\midrule
+Droit à la réparation (Québec) & \textbf{Projet de loi~29} (\texttt{L.Q. 2023, c.~21}), modifiant la \textit{Loi sur la protection du consommateur} (\texttt{RLRQ, c.~P-40.1}) & Interdit l'obsolescence programmée et les techniques rendant la réparation plus difficile ; garantit disponibilité des pièces, renseignements d'entretien et diagnostic. \\
+Exceptions droit d'auteur & \textit{Loi sur le droit d'auteur} (\texttt{L.R.C. (1985), c.~C-42}, mod. \texttt{C-244 / C-294}) & Remplacement intégral de la carte : la trousse Stade~II retire physiquement le PCB propriétaire et exécute un micrologiciel Zephyr RTOS propre sans copier un seul octet OEM. \\
+Garantie et vente liée & \texttt{LPC RLRQ, c.~P-40.1} (art.~34--54) \& \textit{Loi sur la concurrence} (\texttt{L.R.C., c.~C-34}) & Prohibe les clauses liant abusivement la garantie légale de durabilité à l'achat de pièces de marque ou de services autorisés exclusifs. \\
+Droit comparé R2R & Droit comparé américain/européen (\parencite{dmca1201,magnusonmoss1975,eu_r2r_2024}) & Référentiel comparé interdisant l'appariement logiciel des pièces et confirmant les exemptions triennales de diagnostic et de réparation. \\
+Épuisement et propriété mobilière & \texttt{art.~947 C.c.Q.} (droit de propriété plein) \& \textit{Loi sur les brevets} (\texttt{L.R.C., c.~P-4}) & L'acquisition licite d'un bien d'occasion confère le droit plein d'user, d'entretenir et de reconfigurer le châssis ; antériorité ouverte contre brevets (\texttt{art.~28.2}). \\
+Verrou copyleft réciproque & \texttt{CERN-OHL-S-2.0} \parencite{cern_ohl_v2} \& \texttt{AGPL-3.0} \parencite{agplv3} & Empêche toute firme externe de privatiser un PCB de conversion Stade~II sans publier l'ensemble de ses fichiers CAO, schémas et Gerber dérivés. \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+Élément décisif : parce qu'une conversion hybride Droit à la réparation de Stade~II \textbf{remplace intégralement} la carte de commande propriétaire par un contrôleur ouvert Zephyr RTOS exécutant un micrologiciel propre de la Pile Souveraine, le nœud ne copie, ne corrige ni ne redistribue jamais un seul octet du micrologiciel protégé du fabricant. La propriété intellectuelle de l'équipementier est physiquement déboulonnée et valorisée dans le \texttt{Scénario Mu}, rendant sans objet toute réclamation relative au droit d'auteur dès le départ.

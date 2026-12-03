@@ -1,0 +1,177 @@
+\documentclass[11pt, openany]{book}
+
+% === Core Packages ===
+\usepackage[paperwidth=5.5in, paperheight=8.5in, margin=0.75in]{geometry} % Standard Trade Paperback
+\usepackage[french]{babel}
+\usepackage{fontspec}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{setspace}
+\usepackage{fancyhdr}
+\usepackage{csquotes}
+\usepackage{url}
+\usepackage{pdfpages} % Allows full-page image insertion
+\usepackage{eso-pic} % For absolute positioning of elements
+\usepackage{hyperref}
+
+% === Custom Colors (Metabolic Palette) ===
+\definecolor{collectiveBlue}{HTML}{0070FF}
+\definecolor{legacyGrey}{HTML}{4D4D4D}
+\definecolor{signalGold}{HTML}{FFD700}
+
+% === Typography ===
+\setmainfont[
+  BoldFont={EBGaramond-Bold},
+  ItalicFont={EBGaramond-Italic},
+  BoldItalicFont={EBGaramond-BoldItalic}
+]{EB Garamond}
+
+\newcommand{\monofont}{\ttfamily}
+\newcommand{\headerfont}{\sffamily}
+
+% === Chapter Styling ===
+\titleformat{\chapter}[display]
+  {\headerfont\bfseries\huge\color{legacyGrey}}
+  {\filleft\headerfont\fontsize{60}{60}\selectfont\color{gray!20}\thechapter}
+  {1ex}
+  {\titlerule\vspace{1ex}\filright}
+
+% === Custom Environments ===
+
+% 1. The Epigraph (At the start of chapters)
+\newcommand{\epigraph}[2]{
+    \begin{flushright}
+    \begin{minipage}{0.7\textwidth}
+        \begin{flushright}
+        \itshape\small #1 \\
+        \vspace{0.5ex}
+        \headerfont\upshape\scriptsize #2
+        \end{flushright}
+    \end{minipage}
+    \end{flushright}
+    \vspace{4ex}
+}
+
+% 2. System/AR Overlay Data
+\ifdefined\isepub
+  % EPUB PIPELINE: Output a clean structural block for CSS to hook into
+  \newcommand{\systemcall}[1]{\begin{systemcallenv}#1\end{systemcallenv}}
+\else
+  % PDF PIPELINE: original TikZ vector artwork
+  \newcommand{\systemcall}[1]{
+      \vspace{2ex}
+      \begin{center}
+      \begin{tikzpicture}
+          \node[draw=collectiveBlue, fill=blue!5, rounded corners, inner sep=10pt, text width=0.8\textwidth, align=left] 
+          {\monofont\footnotesize\color{collectiveBlue} #1};
+      \end{tikzpicture}
+      \end{center}
+      \vspace{2ex}
+  }
+\fi
+
+% === Header/Footer ===
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE,RO]{\headerfont\scriptsize\thepage}
+\fancyhead[RE]{\headerfont\scriptsize\leftmark}
+\fancyhead[LO]{\headerfont\scriptsize SYSTEM CALL : MONTRÉAL GRISE}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% === Document Info ===
+\title{\headerfont\Huge\textbf{SYSTEM CALL}\\[0.4ex]\Large\normalfont\headerfont Montréal Grise}
+\author{\headerfont J.C. Novais Raffaine}
+\date{}
+
+\hypersetup{
+    pdftitle={SYSTEM CALL : Montréal Grise},
+    pdfauthor={J.C. Novais Raffaine},
+    pdfsubject={Guerre métabolique},
+    colorlinks=true,
+    linkcolor=collectiveBlue,
+    urlcolor=collectiveBlue
+}
+
+\graphicspath{{./images/}{../../book_syscall/images/}}
+
+\begin{document}
+
+% === Front Cover ===
+\includepdf[pages={1}, width=\paperwidth, height=\paperheight, keepaspectratio=false]{../../book_syscall/images/cover.png}
+
+% === Copyright Page (Verso) ===
+\newpage
+\thispagestyle{empty}
+\vspace*{\fill}
+
+\begin{flushleft}
+    {\headerfont\large\textbf{SYSTEM CALL : Montréal Grise}} \\
+    {\headerfont\small Un roman de guerre métabolique} \\
+    \vspace{2ex}
+    
+    {\small \copyright\ 2026 J.C. NOVAIS RAFFAINE. Tous droits réservés.} \\
+    \vspace{2ex}
+    
+    {\small Cette œuvre est mise à disposition selon les termes de la Licence Creative Commons Attribution - Partage dans les Mêmes Conditions 4.0 International.} \\
+    \vspace{2ex}
+
+    {\footnotesize 
+    Ceci est une œuvre de fiction. Les noms, personnages, lieux et incidents sont le fruit de l'imagination de l'auteur ou sont utilisés de manière fictive. Toute ressemblance avec des personnes réelles, vivantes ou décédées, ou avec des événements réels serait purement fortuite. \\
+    \vspace{1ex}
+    
+    Les protocoles et spécifications techniques décrits dans cet ouvrage sont publiés sous la Collective Open Source License. Pour en savoir plus, visitez : \\
+    \headerfont\color{collectiveBlue} github.com/raffaine/collective
+    }
+    
+    \vspace{4ex}
+    
+    {\headerfont\scriptsize PREMIÈRE ÉDITION QUÉBÉCOISE} \\
+    {\headerfont\scriptsize IMPRIMÉ À MONTRÉAL // SECTEUR 7-B} \\
+    \vspace{2ex}
+    
+    {\headerfont\tiny 10 9 8 7 6 5 4 3 2 1}
+\end{flushleft}
+\vspace{2ex}
+
+% === Title Page (Recto) and TOC ===
+\frontmatter
+\maketitle
+\tableofcontents
+
+% === Main Content ===
+\mainmatter
+
+\input{chapters/01_logistics.tex}
+
+\input{chapters/02_telemetry.tex}
+
+\input{chapters/03_breach.tex}
+
+\input{chapters/04_injection.tex}
+
+\input{chapters/05_verification.tex}
+
+\input{chapters/06_task.tex}
+
+\input{chapters/07_discrepancy.tex}
+
+\input{chapters/08_anchor.tex}
+
+\input{chapters/09_pressure.tex}
+
+\input{chapters/10_ransom.tex}
+
+\input{chapters/11_dissociation.tex}
+
+\input{chapters/12_dawn.tex}
+
+\appendix
+
+\input{chapters/99_appendix.tex}
+
+\input{chapters/99_backcover.tex}
+
+\end{document}

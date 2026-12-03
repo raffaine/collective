@@ -1,0 +1,249 @@
+\chapter{Gouverner des centaines de flux intra-nœud : enveloppes permanentes, bicamérisme et tirage au sort}
+\label{ch:l5-intranode-envelopes}
+
+\epigraph{Le problème avec le socialisme, plaisantait Oscar Wilde, c'est qu'il prend trop de soirées. Une démocratie conviviale résout cela non pas en cédant l'autorité aux technocrates, mais en encodant des frontières ratifiées par consentement dans des règles permanentes calmes afin que les assemblées ne délibèrent que sur de véritables questions de valeur.}{--- Adapté de \textcite{mansbridge1980} et d'\textcite{illich1973}}
+
+Lorsque des visiteurs découvrent pour la première fois un carrefour coopératif de Stade~2 ou un Campus souverain de Stade~3 --- exécutant simultanément entre $260$ et $2{,}600+$ flux BPMN à travers des planches potagères échelonnées, des marmites de pasteurisation, des contrôleurs de batteries solaires Sodium-ion, des vannes de marais épurateurs, des établis de menuiserie, des îlots de soins périnataux et des compilations logicielles reproductibles --- une objection fuse aussitôt : \textit{si la Couche~5 gouverne chaque actif et chaque flux, comment les résidents évitent-ils de passer quarante heures par semaine à voter sur des chaudrons de soupe aux pois et des vis à bois ?}
+
+Les communes historiques et les démocraties participatives se sont maintes fois brisées sur ce récif exact \parencite{kanter1972,mansbridge1980}. Soit chaque décision opérationnelle exigeait un vote plénier en soirée --- épuisant les personnes proches aidantes et les travailleurs jusqu'à ce que seule une minuscule faction d'habitués infatigables demeure, confirmant la \textbf{loi d'airain de l'oligarchie} de \textcite{michels1911} --- soit la communauté déléguait carte blanche sur l'exploitation à des gestionnaires permanents qui se durcissaient discrètement en une classe de patrons inamovibles \parencite{cornforth1995}.
+
+La Couche~5 (\texttt{col-kmsd}) brise ce dilemme grâce à quatre mécanismes institutionnels et calculatoires imbriqués : (1)~\textbf{des enveloppes de politique d'actifs permanentes du général au particulier} (\texttt{polycentric\_asset\_policies.json}) dotées de basculements d'état autonomes ; (2)~\textbf{la coalescence mono-vol des remontées en graphe acyclique dirigé losange} et \textbf{la vidange des politiques versionnées par époque} à travers des centaines de flux intra-nœud communicants ; (3)~\textbf{le bicamérisme orthogonal} séparant les fins morales égalitaires de la compétence technique décroissante et plafonnée sous-linéairement ; et (4)~\textbf{trois paliers de règles constitutionnelles} jumelés à des \textbf{micro-comités par tirage au sort via fonction aléatoire vérifiable (VRF)} \parencite{micali1999vrf,sintomer2010sortition}.
+
+\section{Enveloppes de politique d'actifs permanentes du général au particulier}
+\label{sec:ch4-standing-envelopes}
+
+Dans un Nœud Souverain, les membres ne votent \textit{jamais} sur les cycles routiniers des flux, l'ouverture d'une vanne ou les micro-achats courants. À la place, les actifs physiques et épistémiques --- tels que \texttt{asset:backyard\_pea\_and\_mirepoix\_beds}, \texttt{asset:commons\_kitchen\_hearth}, \texttt{asset:garage\_woodshop\_alpha}, \texttt{asset:compost\_and\_pyrolysis\_bay} et \texttt{asset:backyard\_poultry\_coop} --- sont liés à des \textbf{enveloppes permanentes de politique} compilées en arborescences \texttt{PolicyBundle\_CID} adressées par contenu (tableau~\ref{tab:ch4-policy-tiers}).
+
+\begin{table}[htbp]
+\centering
+\caption{Gabarits hérités d'enveloppes de politique d'actifs permanentes à trois paliers dans \texttt{polycentric\_asset\_policies.json}}
+\label{tab:ch4-policy-tiers}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lllll@{}}
+\toprule
+\textbf{Identifiant de gabarit} & \textbf{Hérite de} & \textbf{Approvisionnement \& limite BCC} & \textbf{Répartition (\texttt{bp})} & \textbf{Libération des tâches \& basculement auto.} \\
+\midrule
+\texttt{policy:r0\_household\_seed} & \texttt{null} (Palier 1) & Local $\to$ L7 ($\le 20\,\$$ auto ; $450\,\$/\mathrm{mois}$) ; R1 fermé & $F_{\mathrm{eco}}=2000$, $R_0=8000$ ($14\text{j}$ min.) & \texttt{R0\_SELF} seul ; zéro entrée de pair externe \\
+\texttt{policy:r1\_commons\_hearth} & Palier 1 (Palier 2) & Local $\to$ BCC R1 ($\le 150\,\mathrm{MJ}$) $\to$ L7 ($\le 35\,\$$) & $F_{\mathrm{eco}}=2000$, $R_0=3000$, $R_1=5000$ & \texttt{R1\_TRUST\_RING} après $1800\,\mathrm{s}$ de grâce locale ; VC \texttt{BBS+} \\
+\texttt{policy:commons\_plus\_l7\_zero\_bill} & Palier 2 (Palier 3) & Local $\to$ BCC R1 ($\le 240\,\mathrm{MJ}$) $\to$ L7 ($\le 35\,\$$) & $F_{\mathrm{eco}}=2000$, $R_0=2500$, $R_1=3500$, $\Phi_t=2000$ & Dirige $2000\,\mathrm{bp}$ vers compensation L7 jusqu'à facture $= 0\,\mathrm{c}$, puis \textbf{redirige auto. vers $R_1$} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+Observons l'élégance du Palier~3 (\texttt{policy:commons\_plus\_l7\_zero\_bill}) : un foyer montréalais ou périurbain de Stade~1 assumant des comptes d'Hydro-Québec, d'eau municipale ou de taxes scolaires ratifie l'enveloppe \textit{une seule fois}. Tout au long du mois, \texttt{col-kmsd} autorise jusqu'à $2{,}000\,\mathrm{bp}$ ($20\%$) des surplus de menuiserie ou de cuisine collective sans but lucratif à compenser ces factures externes --- mais uniquement une fois satisfaits $F_{\mathrm{eco}}$ ($2{,}000\,\mathrm{bp}$ de retour au sol et aux semences), les réserves du garde-manger domestique $R_0$ et le partage de gamelles thermiques en inox dans l'anneau~$R_1$. À la milliseconde exacte où les factures nettes mensuelles de Couche~7 atteignent \texttt{0 cents}, l'indicateur \texttt{auto\_redirect\_surplus\_to\_r1\_commons\_when\_bills\_offset} ferme de manière autonome les ventes commerciales externes et réoriente $100\%$ des surplus vers les communs de ruelle sans convoquer la moindre réunion !
+
+\texttt{col-kmsd} n'émet \texttt{0x0602 L5\_ESCALATE\_DECISION\_DOCKET} vers le haut sur \texttt{l5\_l6.sock} \textit{que} lorsqu'un \textbf{déclencheur explicite de frontière} s'active (par exemple un achat de repli en Couche~7 dépassant le plafond autonome de $35.00\,\$\,\mathrm{CAD}$ [\texttt{3500 cents}], des réserves caloriques du foyer tombant sous $72\,\mathrm{heures}$, ou une demande d'ouvrir un anneau de pièce \texttt{R0\_SELF} à des voisins externes).
+
+\section{Coalescence intra-nœud des remontées et vidange des politiques versionnées par époque}
+\label{sec:ch4-yield-coalescing}
+
+Lorsque $500$ flux concurrents interagissent à l'intérieur d'un même nœud gouverné, quarante tâches en aval en cuisine, en garderie ou en atelier peuvent dépendre simultanément d'un même précurseur épuisé (par exemple des pois jaunes secs du Québec, de la boulonnerie inoxydable M6 ou du bois de cèdre blanc sec) et émettre des trames \texttt{0x0505 L4\_EMIT\_UPWARD\_YIELD} sur \texttt{l4\_l5.sock} au cours du même cycle de $100\,\mathrm{ms}$.
+
+\subsection{Coalescence mono-vol des escalades en graphe acyclique dirigé losange}
+
+Sans déduplication en Couche~5, quarante remontées simultanées de rupture de stock inonderaient le tableau de l'Agora en Couche~6 de quarante requêtes identiques, provoquant une fatigue d'alerte. À l'intérieur de \texttt{col-kmsd}, un \textbf{coalesceur mono-vol des remontées} en temps $O(1)$ hache chaque trame entrante \texttt{UpwardYieldPacketV31} selon son triplet canonique $k = \mathrm{BLAKE3}(\mathtt{resource\_cid} \parallel \mathtt{policy\_scope\_id} \parallel \mathtt{yield\_reason})$ :
+\begin{enumerate}
+\item La première remontée arrivant pour la clé $k$ ouvre un créneau de coalescence, agrège les milligrammes ou microjoules demandés, évalue si l'instanciation locale d'un flux en amont (tel que lier \texttt{wf:garden} pour réapprovisionner \texttt{wf:soup}) ou l'approvisionnement \texttt{BPVP} d'anneau~1 de palier~2 est pré-autorisé par l'enveloppe permanente de l'actif et --- uniquement si une approbation humaine est requise --- émet \textbf{un seul} dossier unifié vers la Couche~6.
+\item Les $m - 1$ remontées suivantes correspondant à la clé $k$ ajoutent leurs \texttt{correlation\_id} à la liste d'attente du créneau sans engendrer de nouvelles sollicitations en Couche~6, recevant en éventail les trames \texttt{0x0506 L5\_GOVERNANCE\_RESOLUTION} dès l'instant où l'unique dossier est résolu.
+\end{enumerate}
+
+\begin{theorem}[Charge bornée de délibération humaine sous montée en densité des flux]
+\label{thm:ch4-bounded-dockets}
+Soit un Nœud Souverain exécutant $W$ flux BPMN concurrents produisant des remontées ascendantes au taux agrégé $\Lambda(W)$ sur $R_{\mathrm{distinct}}$ ressources précurseurs gouvernées sous des enveloppes permanentes dotées d'une probabilité de résolution autonome $p_{\mathrm{auto}} \in [0,1)$ et d'une fenêtre minimale de coalescence $\Delta_{\mathrm{coal}} > 0$. Alors le taux $\lambda_{\mathrm{L6}}$ de dossiers de gouvernance humains émis sur \texttt{l5\_l6.sock} satisfait :
+\[
+\lambda_{\mathrm{L6}} \;\le\; \min\!\left(
+    (1 - p_{\mathrm{auto}})\, \Lambda(W),\;\;
+    \frac{R_{\mathrm{distinct}}}{\Delta_{\mathrm{coal}}}
+\right),
+\]
+demeurant strictement borné par $R_{\mathrm{distinct}} / \Delta_{\mathrm{coal}}$ même lorsque la multiplicité des flux tend vers $W \to \infty$.
+\end{theorem}
+
+\begin{proof}
+Chaque remontée ascendante correspond à l'une des $R_{\mathrm{distinct}}$ clés ressource-portée gouvernées. Toute clé résolue de manière autonome par les règles d'enveloppe permanente (fraction $p_{\mathrm{auto}}$) n'émet aucune trame \texttt{0x0602}, ce qui donne $\lambda_{\mathrm{L6}} \le (1 - p_{\mathrm{auto}})\Lambda(W)$. Simultanément, pour chaque clé $r \in \{1, \dots, R_{\mathrm{distinct}}\}$, le coalesceur mono-vol supprime toutes les arrivées secondaires pendant sa fenêtre active de résolution d'une durée d'au moins $\Delta_{\mathrm{coal}}$, n'autorisant au plus que $1 / \Delta_{\mathrm{coal}}$ dossiers par unité de temps pour la clé $r$. La somme sur les $R_{\mathrm{distinct}}$ clés établit les deux bornes supérieures.
+\end{proof}
+
+\subsection{Transitions de politique clôturées par époque pour les flux en cours d'exécution}
+
+Corrigeant le plafond~7 relevé par le Conseil des spécialistes (chapitre~\ref{ch:l5-oasis-council}), \texttt{col-kmsd} ne mute jamais de manière destructive des énumérations d'actifs sur place pendant que des flux sont en plein vol. Toute modification de politique ratifiée incrémente \texttt{policy\_epoch} et prescrit l'une des trois disciplines déterministes de transition via \texttt{0x0501} :
+\begin{itemize}
+\item \textbf{\texttt{DRAIN\_IN\_FLIGHT} :} Les tâches déjà engagées par un gardien ou un pair d'anneau~1 s'achèvent sous l'époque $e$, tandis que les jetons nouvellement créés se lient à l'époque $e + 1$.
+\item \textbf{\texttt{SAFEPOINT\_CUTOVER} :} Les jetons actifs migrent vers l'époque $e + 1$ à leur prochain point de sauvegarde de passerelle BPMN préalable à l'actionnement.
+\item \textbf{\texttt{EMERGENCY\_QUARANTINE} :} Révoque immédiatement les poignées de réclamation de l'époque $e$ et achemine les jetons post-actionnement vers des sagas de récupération vers l'avant conformes au second principe.
+\end{itemize}
+
+\section{Les quatre piliers constitutionnels et le bicamérisme orthogonal harmonisés avec $V_i(t) = 1 + R_i(t)$}
+\label{sec:ch4-bicameralism}
+
+Afin de remplacer les références vagues aux « règles de gouvernance » par un schéma exact et vérifiable, la synthèse Horizon v3.2 (\texttt{D6} / \S3.5) structure toute constitution de nœud de Couche~5 autour des \textbf{quatre piliers constitutionnels} (tableau~\ref{tab:ch4-four-pillars}) :
+\begin{enumerate}
+\item \textbf{Pilier~I --- Allocation des surfaces (\texttt{collective:SurfaceAllocationPolicy}) :}
+        Gouverne le multiplexage temporel, les baies spatiales, les durées finies des baux et les budgets frontaliers de l'Hyperviseur de nœud enveloppant (\texttt{cB}, \texttt{mW}, \texttt{mK}, \texttt{mm}) entre activités concurrentes. Par exemple, le Pilier~I alloue $8{,}500\,\mathrm{bp}$ ($85\%$) des heures de four de boulangerie à la production vérifiée de pains de base de quartier et réserve $1{,}500\,\mathrm{bp}$ ($15\%$) des heures creuses aux recettes expérimentales en \textit{montage} de \texttt{Dr\_Sofia} (\texttt{D4}), tout en attribuant les plages diurnes à fort niveau sonore à l'atelier de menuiserie et les plages calmes en soirée au studio d'enregistrement.
+\item \textbf{Pilier~II --- Capacités de travail (\texttt{collective:WorkCapabilityMatrix}) :}
+        Associe les classes de danger des tâches BPMN de Couche~4 aux justificatifs de sécurité \texttt{BBS+} requis et résout le paradoxe du démarrage à froid de l'apprenti ($R_i(0) = 0 \to R_i(t) > 0$) au moyen des tâches préparatoires sans supervision de palier~0 et des interverrouillages matériels à double clé avec mentor de palier~1 (chapitre~\ref{ch:l5-hardware-custody}).
+\item \textbf{Pilier~III --- Voix processuelle (\texttt{collective:ProcessVoiceCharter}) :}
+        Tient le registre d'appartenance du nœud $\mathcal{M}_{\mathrm{node}}$ ($N_s$), évalue le poids de vote unifié $V_i(t) = B + R_i(t) = 1 + R_i(t)$ ($V_{i,\mathrm{bp}}(t) = 10{,}000 + R_{i,\mathrm{bp}}(t)$) avec demi-vie $\tau_{1/2}$ et quorum de plancher sécuritaire $R_{\min,\mathrm{safety}}$, applique la protection contre l'Équilibre dormant et borne les délégations acycliques de démocratie liquide ($W_{\mathrm{delegated},j} \le 2{,}000\,\mathrm{bp}$ [$20\%$] avec droit de reprise instantané par vote direct sans latence).
+\item \textbf{Pilier~IV --- Règles de jurisprudence (\texttt{collective:JurisprudenceEngine}) :}
+        Encode la jurisprudence à deux vitesses : les baux à durée finie et la préemption physique matérielle en millisecondes en Couche~2 sur la \textbf{voie rapide}, jumelés à la décompilation ascendante en fiche de Diff sémantique de Couche~6 et à la recompilation descendante en précédent exécutoire permanent de préemption BPMN en Couche~4 sur la \textbf{voie lente} (chapitre~\ref{ch:l5-sanctuary-justice}).
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\caption{Les quatre piliers constitutionnels d'un nœud de Couche~5 dans \texttt{col-kmsd} (v3.2)}
+\label{tab:ch4-four-pillars}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Pilier} & \textbf{Espace de noms JSON-LD} & \textbf{Domaine constitutionnel} & \textbf{Règle représentative à virgule fixe} \\
+\midrule
+Pilier I : Allocation des surfaces & \texttt{collective:SurfaceAllocationPolicy} & Baies spatiales, créneaux TDM, budgets frontaliers & $8500\,\mathrm{bp}$ base / $1500\,\mathrm{bp}$ \textit{montage} ; \texttt{cB}/\texttt{mW} diurnes \\
+Pilier II : Capacités de travail & \texttt{collective:WorkCapabilityMatrix} & Classes de danger, VC \texttt{BBS+}, apprentissage & Prép. palier~0 ($R_i=0$ OK) $\to$ double clé palier~1 UWB $\le 2000\,\mathrm{mm}$ \\
+Pilier III : Voix processuelle & \texttt{collective:ProcessVoiceCharter} & Registre $N_s$, $V_i(t)=1+R_i(t)$, $\tau_{1/2}$, délégation liquide & $B=10{,}000\,\mathrm{bp}$ non décroissant + $R_{i,\mathrm{bp}}(t)$ ; $N_s > R_{\max}+2$ \\
+Pilier IV : Jurisprudence & \texttt{collective:JurisprudenceEngine} & Préemption voie rapide \& Diffs sémantiques voie lente & \texttt{lease\_ttl\_ms} fini ; danger L2 palier $\ge 900 \succ$ bail calme \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{Harmoniser le bicamérisme orthogonal avec $V_i(t) = B + R_i(t) = 1 + R_i(t)$}
+
+Lorsqu'un déclencheur de frontière ou une proposition de politique requiert véritablement le jugement humain collectif, \texttt{col-kmsd} unifie directement le \textbf{bicamérisme orthogonal} \parencite{ostrom2010,buck2007sociocracy} avec le vecteur d'état de chaque membre $(B_{\mathrm{bp}} = 10{,}000,\; R_{i,\mathrm{bp}}(t))$ :
+
+\begin{enumerate}
+\item \textbf{Projection de la Chambre des communs civiques ($B = 1 = 10{,}000\,\mathrm{bp}$) et décompte général combiné ($V_i(t) = 1 + R_i(t)$) :}
+        Tout membre admis $i \in \mathcal{M}_{\mathrm{node}}$ ($|\mathcal{M}_{\mathrm{node}}| = N_s$) détient le socle non décroissant $B_{\mathrm{bp}} = 10{,}000$. La gouvernance générale du nœud et les amendements de flux s'évaluent selon le poids combiné $V_{i,\mathrm{bp}}(t) = 10{,}000 + R_{i,\mathrm{bp}}(t)$ (garantissant l'immunité contre le détournement de nœud dormant lorsque $R_i(t) \to 0$), tandis que les finalités communautaires fondamentales (couvre-feux acoustiques, plafonds de compensation de factures $\Phi_t$, bourses culturelles, vetos de conception éthique et amendements au Noyau intangible) exigent l'adoption concurrente au décompte égalitaire pur $B = 10{,}000\,\mathrm{bp}$ (une personne, un vote, non délégable) de la Chambre des communs.
+\item \textbf{Projection de la Chambre de gérance technique ($R_{i,\mathrm{bp}}(t) \ge R_{\min,\mathrm{safety}}$) :}
+        Les portes critiques d'étalonnage matériel de Couche~2/3 et les grilles à haut risque exigent l'adoption concurrente au décompte combiné $V_i(t) = 1 + R_i(t)$ \textbf{et} un seuil minimal de gérance technique $\sum_{i \in \text{Oui}} R_{i,\mathrm{bp}}(t) \ge R_{\min,\mathrm{safety}}$ parmi les gardiens certifiés --- garantissant que des néophytes non certifiés ne puissent voter pour désactiver les soupapes de sûreté d'une chaudière ou les limiteurs de couple d'une broche CNC. Point essentiel : $R_{i,\mathrm{bp}}(t)$ est \textbf{strictement cloisonné par domaine de métier} et \textbf{n'achète jamais de biens personnels ni de priorité de survie}.
+\end{enumerate}
+
+\subsection{Décroissance saisonnière par demi-vie, plafond sous-linéaire à $800\,\mathrm{bp}$ et délégation à 1~saut}
+
+Pour déjouer l'enracinement des fondateurs et la loi d'airain de l'oligarchie de \textcite{michels1911}, tout score sectoriel $\mathcal{R}_d$ obéit à deux contraintes à virgule fixe :
+\begin{enumerate}
+\item \textbf{Décroissance exponentielle saisonnière par demi-vie :} Hors d'un bouclier actif de congé de soin ou de statut émérite, $\mathcal{R}_d(t + \Delta t) = \lfloor \mathcal{R}_d(t) \cdot 2^{-\Delta t / \tau_{1/2}} \rfloor_{\mathrm{bp}}$ ($\tau_{1/2} = 31{,}536{,}000\,\mathrm{s}$ [1~an]), assurant que la gouvernance reflète les gardiens actifs plutôt que des retraités absents.
+\item \textbf{Pondération logarithmique concave et plafond de part de chambre de $800\,\mathrm{bp}$ (8\%) :} Le statut personnel brut passe par un logarithme entier concave écrêté à \texttt{sublinearCapBp = 8000}, et nul gardien (même en incluant les délégations liquides saisonnières entrantes à 1~saut $A \to B$, les chaînes transitives $A \to B \to C$ étant strictement interdites) ne peut jamais détenir plus de \textbf{$\mathcal{W}_{\max\_\mathrm{share}} = 800\,\mathrm{bp}$ ($8.00\%$)} du poids total de vote de la Chambre de gérance dans tout domaine $d$.
+\end{enumerate}
+
+\begin{theorem}[Borne minimale anti-oligarchique de coalition]
+\label{thm:ch4-anti-oligarchy}
+Dans toute Chambre de gérance sectorielle comptant $N \ge 13$ gardiens accrédités actifs soumis au plafond de part effective individuelle $w_i \le 800\,\mathrm{bp}$ ($8\%$), l'adoption d'une grille technique ordinaire ($6{,}000\,\mathrm{bp}$ / $60\%$) exige l'accord d'au moins $\lceil 6{,}000 / 800 \rceil = 8$ gardiens distincts, et l'adoption d'une Méta-règle ($6{,}600\,\mathrm{bp}$ / $66\%$) exige au moins $\lceil 6{,}600 / 800 \rceil = 9$ gardiens distincts ; aucune clique de $\le 7$ vétérans chevronnés ne peut jamais accaparer unilatéralement une guilde sectorielle.
+\end{theorem}
+
+\begin{proof}
+Pour toute coalition $K$ de $|K| = k$ gardiens (incluant toute délégation bornée à 1~saut absorbée dans la part plafonnée $w_i \le 800\,\mathrm{bp}$ de chaque délégué), le poids total de la coalition satisfait $\sum_{i \in K} w_i \le 800\,k$ points de base. Atteindre $6{,}000\,\mathrm{bp}$ exige $800\,k \ge 6{,}000 \implies k \ge 7.5 \implies k \ge 8$ ; atteindre $6{,}600\,\mathrm{bp}$ exige $800\,k \ge 6{,}600 \implies k \ge 8.25 \implies k \ge 9$.
+\end{proof}
+
+\section{Trois paliers de règles constitutionnelles et comités par tirage au sort VRF}
+\label{sec:ch4-tiers-sortition}
+
+Enfin, \texttt{col-kmsd} protège les droits fondamentaux contre des majorités passagères tout en déchargeant les assemblées plénières du travail courant d'appel grâce à \textbf{trois paliers de règles constitutionnelles} et \textbf{trois institutions de tirage au sort par VRF} (figure~\ref{fig:ch4-bicameral-sortition} et listage~\ref{lst:ch4-bicameral-quorum}) :
+
+\begin{itemize}
+\item \textbf{Palier~I --- Noyau intangible (double supermajorité $8{,}000\,\mathrm{bp}$ + délai de refroidissement $60\,\mathrm{j}$ + assemblée en personne) :}
+        Protège $B_{\mathrm{baseline}}$ inconditionnel, $F_{\mathrm{eco}}$, la sortie inconditionnelle, la non-violence, l'interdiction de la biométrie et zéro confiscation algorithmique. Auto-protégé par l'\textit{invariant de seuil} (amender la règle d'amendement exige elle-même le Palier~I).
+\item \textbf{Palier~II --- Méta-règles (double supermajorité $6{,}600\,\mathrm{bp}$ + délai de refroidissement $30\,\mathrm{j}$ + barrière de Chesterton) :}
+        Gouverne les chartes de conseils, $\tau_{1/2}$ et les plafonds de crédit par anneau. Suivant \textcite{chesterton1929}, toute Méta-règle lie un \textbf{registre de justification} (\textit{Rationale Record}) signé énonçant l'échec historique qu'elle prévient ainsi qu'une date obligatoire de révision ou d'extinction.
+\item \textbf{Palier~III --- Politique ordinaire :} Enveloppes d'actifs permanentes et ajouts de plans directeurs, gouvernés par consentement asynchrone \parencite{buck2007sociocracy} ou cosignature sectorielle.
+\item \textbf{Trois micro-comités par tirage au sort VRF \parencite{fishkin1991,sintomer2010sortition,wales2015future} :}
+        Des fonctions aléatoires vérifiables cryptographiques \parencite{micali1999vrf} tirent au sort des comités citoyens échelonnés de 3 à 7~personnes : (1)~\textbf{Conseils de révision par tirage au sort} (prononçant des injonctions suspensives lorsqu'une politique ordinaire enfreint le Palier~I) ; (2)~\textbf{Comités des générations futures} (convoqués pour les projets forestiers ou architecturaux à horizon $>25\text{~ans}$ à l'aide des projections Oasis \texttt{L1b}, détenant un veto suspensif d'un an et inspirés autant de la loi galloise sur le bien-être des générations futures que de l'horizon des Sept Générations de \textit{Tiohtià:ke}) ; et (3)~\textbf{Comités biorégionaux par tirage au sort} (assurant la médiation des différends de traités entre nœuds).
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    node distance=0.8cm and 1.2cm,
+    box/.style={draw, rounded corners=3pt, thick, align=center, font=\footnotesize, minimum height=1.0cm, inner sep=5pt},
+    arr/.style={-{Stealth[length=2.3mm]}, thick}
+]
+    \node[box, fill=green!8, minimum width=4.4cm] (env) {\textbf{Enveloppes d'actifs permanentes}\\ $>99\%$ des flux auto-résolus\\ Coalesceur mono-vol des remontées};
+    \node[box, fill=blue!7, right=1.1cm of env, yshift=0.75cm, minimum width=4.2cm] (commons) {\textbf{Chambre des communs (Fins)}\\ $10{,}000\,\mathrm{bp}$ 1p1v $\cdot$ Non délégable};
+    \node[box, fill=cyan!9, right=1.1cm of env, yshift=-0.75cm, minimum width=4.2cm] (steward) {\textbf{Chambre de gérance (Moyens)}\\ Domaine $\mathcal{R}_d$ $\cdot$ Part $\le 800\,\mathrm{bp}$};
+    \node[box, fill=orange!9, right=1.1cm of commons, yshift=-0.75cm, minimum width=4.0cm] (vrf) {\textbf{Comités par tirage VRF}\\ Révision $\cdot$ Gén. futures ($>25\mathrm{ans}$)\\ Contrôle barrière de Chesterton};
+
+    \draw[arr] (env.east) -- node[above, sloped, font=\scriptsize] {Déclencheur frontière} (commons.west);
+    \draw[arr] (env.east) -- node[below, sloped, font=\scriptsize] {Grille sécurité} (steward.west);
+    \draw[arr] (commons.east) -- (vrf.north west);
+    \draw[arr] (steward.east) -- (vrf.south west);
+\end{tikzpicture}%
+}
+\caption{Pipeline de gouvernance intra-nœud : les enveloppes permanentes absorbent $>99\%$ du trafic opérationnel, tandis que les déclencheurs de frontière transitent proprement par les chambres orthogonales et les contrôles de tirage au sort VRF.}
+\label{fig:ch4-bicameral-sortition}
+\end{figure}
+
+\begin{lstlisting}[language=C++,caption={Évaluateur à virgule fixe du quorum bicaméral, du plafond anti-oligarchique de 800~bp et des paliers de règles dans \texttt{col-kmsd}.},label={lst:ch4-bicameral-quorum}]
+#include <cstdint>
+#include <span>
+
+namespace collective::l5 {
+
+enum class ConstitutionalRuleTier : uint8_t {
+    ORDINARY_POLICY = 1, // Domain / consent threshold (6000 bp)
+    META_RULE       = 2, // 6600 bp both chambers + 30d cooloff + Rationale CID
+    ENTRENCHED_CORE = 3  // 8000 bp both chambers + 60d cooloff + physical quorum
+};
+
+struct alignas(8) StewardChamberBallot {
+    uint64_t voter_pairwise_did_hash{0};
+    uint32_t capped_domain_weight_bp{0}; // Pre-clamped; re-verified <= 800 bp share
+    uint8_t  vote_yes{0};                // 1 = ratify, 0 = oppose
+    uint8_t  delegation_hops{0};         // Must be <= 1 (transitive chains banned)
+    uint8_t  reserved_pad[2]{0};
+};
+static_assert(sizeof(StewardChamberBallot) == 16);
+
+[[nodiscard]] constexpr bool EvaluateBicameralProposalPass(
+    ConstitutionalRuleTier tier,
+    uint32_t commons_yes_count,
+    uint32_t commons_total_count,
+    std::span<const StewardChamberBallot> steward_ballots,
+    uint64_t elapsed_cooloff_sec,
+    bool has_rationale_record_cid,
+    bool physical_assembly_attested) noexcept
+{
+    if (commons_total_count == 0U || steward_ballots.empty()) return false;
+    uint64_t req_bp = 6000ULL;
+    if (tier == ConstitutionalRuleTier::META_RULE) {
+        if (elapsed_cooloff_sec < 2592000ULL || !has_rationale_record_cid) return false;
+        req_bp = 6600ULL;
+    } else if (tier == ConstitutionalRuleTier::ENTRENCHED_CORE) {
+        if (elapsed_cooloff_sec < 5184000ULL || !physical_assembly_attested) return false;
+        req_bp = 8000ULL;
+    }
+
+    const uint64_t commons_yes_bp =
+        (static_cast<uint64_t>(commons_yes_count) * 10000ULL) / commons_total_count;
+    if (commons_yes_bp < req_bp) return false;
+
+    uint64_t total_w = 0ULL;
+    for (const auto& b : steward_ballots) {
+        if (b.delegation_hops > 1U) return false;
+        total_w += b.capped_domain_weight_bp;
+    }
+    if (total_w == 0ULL) return false;
+
+    uint64_t capped_yes_w = 0ULL;
+    uint64_t capped_tot_w = 0ULL;
+    for (const auto& b : steward_ballots) {
+        // Enforce <= 800 bp (8.00%) single-steward chamber share ceiling
+        const uint64_t max_share_w = (total_w * 800ULL) / 10000ULL;
+        const uint64_t eff_w = (b.capped_domain_weight_bp > max_share_w && max_share_w > 0ULL)
+                                   ? max_share_w : b.capped_domain_weight_bp;
+        capped_tot_w += eff_w;
+        if (b.vote_yes != 0U) capped_yes_w += eff_w;
+    }
+    return ((capped_yes_w * 10000ULL) / capped_tot_w) >= req_bp;
+}
+
+} // namespace collective::l5
+\end{lstlisting}
+
+\begin{invariant}[Zéro délégation transitive et justification de Chesterton obligatoire]
+\label{inv:ch4-meta-rule}
+À travers toutes les chambres de Couche~5 : (i)~les votes de la Chambre des communs satisfont $\mathtt{delegation\_hops} \equiv 0$ ; (ii)~les délégations en Chambre de gérance satisfont $\mathtt{delegation\_hops} \le 1$ avec une part effective post-délégation $\le 800\,\mathrm{bp}$ ; et (iii)~aucune Méta-règle de Palier~II ne se compile dans un \texttt{PolicyBundle\_CID} actif sans un \texttt{rationale\_record\_cid} non nul et une date de révision finie.
+\end{invariant}
+
+Après avoir montré comment un même nœud gouverne sereinement des centaines de flux internes concurrents, nous changeons d'échelle vers l'extérieur au chapitre~\ref{ch:l5-bpvp-federation} vers la fédération inter-nœuds : comment des nœuds autonomes acheminent des capacités, ratifient des traités ricardiens et se coordonnent à l'échelle des bassins versants au moyen du protocole à vecteurs de chemin biorégional.

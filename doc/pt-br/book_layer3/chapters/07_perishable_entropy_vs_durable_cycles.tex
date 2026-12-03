@@ -1,0 +1,123 @@
+\chapter{Entropia Perecível de Arrhenius versus Amortização de Ciclos Duráveis}
+\label{ch:perishable-vs-durable}
+
+\epigraph{Um saco de cenouras frescas e uma desempenadeira de ferro fundido na marcenaria obedecem a duas flechas do tempo completamente diferentes. As cenouras respiram continuamente contra o relógio ambiente em kelvins, toque alguém nelas ou não; a desempenadeira ignora o calendário e envelhece somente quando a madeira atravessa suas facas giratórias. Fundir os dois em uma única tabela genérica de estoque cega a comunidade tanto para a deterioração quanto para a manutenção.}{---Diálogo 5 do Conselho do Horizonte (\texttt{D5}), \textit{A Arquitetura do Tempo Ilimitado}}
+
+\section{Por Que a Camada~3 Separa a Entropia Biológica Perecível dos Ciclos Mecânicos Duráveis (\texttt{CCI-3})}
+\label{sec:ch7-thermodynamic-split}
+
+No Diálogo~5 (\texttt{D5}), o Conselho do Horizonte estabeleceu que a Camada~6 é uma camada de protocolo semântico no estilo HTTP servida localmente por \texttt{col-commonsd} e \texttt{col-gatewayd} sob uma constelação plural de Lentes de Aplicação especializadas. Na linha de frente dessas lentes encontram-se \textbf{\textit{A Despensa}} (a lente da entropia biológica perecível) e \textbf{\textit{A Oficina}} (a lente dos ciclos mecânicos duráveis).
+
+Crucialmente, como nem \textit{A Despensa} nem \textit{A Oficina} são codificadas de forma fixa dentro do motor de simulação da Camada~1 do Oasis---ambas são aplicações nativas da Coletividade rodando sobre a Pilha Soberana---um agente autônomo do Oasis e um domicílio real no Lote~402 em São Paulo executam exatamente a mesma lógica de estoque, validade e custódia de ferramentas. Para sustentar essa separação sem deriva de ponto flutuante, a Camada~3 (\texttt{col-storaged}) particiona seu repositório de ativos materiais em duas máquinas de estados termodinâmicas distintas:
+\begin{enumerate}
+    \item \textbf{\texttt{PantryPerishableBatchV50} (Integração Contínua Tempo-Temperatura de Arrhenius):} Modela alimentos, estoques de sementes crioulas, culturas biológicas e reagentes clínicos de cadeia fria (\texttt{Scenario Gamma}, \texttt{Scenario Delta}, \texttt{Scenario Chi}) cuja vida útil biológica restante (TTL) se degrada continuamente como função exponencial da temperatura ambiente de armazenamento $T(t) \in \mathrm{mK}$ \parencite{arrhenius1889}.
+    \item \textbf{\texttt{WorkshopDurableToolTwinV50} (Amortização Discreta por Ciclos de Uso Agnóstica ao Calendário):} Modela ferramentas manuais, eixos-árvore CNC, fornos de indução, teares e conjuntos de transmissão de triciclos de carga (\texttt{Scenario Alpha}, \texttt{Scenario Beta}, \texttt{Scenario Theta}, \texttt{Scenario Nu}) que sofrem degradação próxima de zero enquanto repousam secos em uma prateleira de ferramentas e envelhecem estritamente em função de ciclos discretos de trabalho operacional, milissegundos de rotação de eixo e integrais de torque mecânico.
+\end{enumerate}
+
+\section{Cinética Tempo-Temperatura de Arrhenius no Livro-Contábil d'\textit{A Despensa}}
+\label{sec:ch7-arrhenius-kinetics}
+
+Na bioquímica física, a taxa de deterioração $k(T)$ de um lote biológico perecível é governada não pelas horas de relógio de parede isoladamente, mas pela lei da energia de ativação de Svante Arrhenius \parencite{arrhenius1889}:
+\begin{equation}
+k(T) = A \cdot \exp\left(-\frac{E_a}{R \cdot T}\right)
+\label{eq:ch7-arrhenius}
+\end{equation}
+em que $E_a$ é a energia de ativação da deterioração, $R$ é a constante universal dos gases e $T$ é a temperatura absoluta em kelvins. Um lote de leite cru ou frascos de vacina armazenado a uma temperatura de referência ideal de cadeia fria $T_{\mathrm{ref}} = 277{.}150\,\mathrm{mK}$ ($4{,}0\,^\circ\mathrm{C}$) degrada à velocidade nominal de base $M_{\mathrm{rate}}(T_{\mathrm{ref}}) = 10{.}000\,\mathrm{bp}$ ($1{,}0000\times$). Se uma geladeira garimpada do Estágio~I na Cozinha Solidária ou no Lote~402 sofrer uma falha de compressor durante um pico de calor de verão e derivar até $T = 287{.}150\,\mathrm{mK}$ ($14{,}0\,^\circ\mathrm{C}$), a respiração microbiana acelera por um fator $Q_{10}$ de $2{,}2\times$ a $3{,}0\times$ ($22{.}000\text{--}30{.}000\,\mathrm{bp}$).
+
+Para avaliar a Equação~\eqref{eq:ch7-arrhenius} deterministicamente no \texttt{col-storaged} com zero instruções de ponto flutuante, cada arquétipo perecível define uma temperatura de referência de cadeia fria $T_{\mathrm{ref},\mathrm{mK}}$, uma vida útil nominal de prateleira $\mathrm{TTL}_{0,\mathrm{ms}}$ em $T_{\mathrm{ref},\mathrm{mK}}$ e um coeficiente inteiro de aceleração $Q_{10,\mathrm{bp}}$ por excursão de $10{.}000\,\mathrm{mK}$ ($10{,}0\,\mathrm{K}$). Ao longo de cada intervalo telemétrico da Camada~2 $\Delta t_{\mathrm{ms}}$ à temperatura medida $T_{\mathrm{mK}}$, o consumo efetivo do TTL biológico $\Delta \tau_{\mathrm{bio},\mathrm{ms}}$ é integrado em ponto fixo:
+\begin{equation}
+\Delta \tau_{\mathrm{bio},\mathrm{ms}} = \left\lfloor \frac{\Delta t_{\mathrm{ms}} \cdot \Phi_{\mathrm{Arrhenius},\mathrm{bp}}(T_{\mathrm{mK}}, T_{\mathrm{ref},\mathrm{mK}}, Q_{10,\mathrm{bp}})}{10{.}000} \right\rfloor
+\label{eq:ch7-arrhenius-fixed}
+\end{equation}
+Quando o TTL biológico restante cai abaixo da janela de compartilhamento de excedentes ($\tau_{\mathrm{rem},\mathrm{ms}} \le \tau_{\mathrm{surplus\_window},\mathrm{ms}}$) enquanto o consumo local está pausado (por exemplo, durante um desvio espontâneo de fim de semana rumo à Serra da Cantareira ou ao litoral paulista), o \texttt{col-storaged} ativa \texttt{surplus\_offer\_active = 1}, permitindo que a lente \textit{A Despensa} emita uma oferta anônima de retirada para vizinhos do Anel~$R_1$ antes que o alimento se converta em resíduo da Camada~1.
+
+\section{Amortização Discreta por Ciclos de Uso e Concessões de Custódia no Livro-Contábil d'\textit{A Oficina}}
+\label{sec:ch7-workshop-ledger}
+
+Em contraste, pregos, torquímetros, placas de circuito e castanhas de torno n'\textit{A Oficina} ignoram o calendário. Para cada ativo durável, o \texttt{col-storaged} rastreia:
+\begin{itemize}
+    \item \textbf{Serviço Ativo Acumulado (\texttt{cumulative\_active\_use\_ms} e \texttt{cumulative\_cycles}):} Incrementado unicamente quando transformadores de corrente ou encoders de eixo-árvore da Camada~2 reportam carga ativa sob um \texttt{ActuationEnvelopeV1} válido da Camada~4.
+    \item \textbf{Índice Discreto de Desgaste (\texttt{wear\_index\_bp} $\in [0, 10{.}000\,\mathrm{bp}]$) e Contagem Regressiva de Calibração (\texttt{cycles\_until\_calibration}):} Quando \texttt{wear\_index\_bp} ultrapassa o limiar de manutenção preventiva ($8{.}500\,\mathrm{bp}$ nas ferramentas do Estágio~II/III), a Camada~3 emite um sinal de manutenção preditiva à Camada~4, encaixando uma troca programada de rolamento ou lâmina de cinco minutos entre ondas de produção.
+    \item \textbf{Concessões Finitas de Custódia (\texttt{custody\_lease\_cid} e \texttt{custody\_expiry\_hlc\_ms}):} Quando um guardião retira uma ferramenta compartilhada pela lente \textit{A Oficina}, a Camada~3 registra uma concessão de custódia com TTL finito vinculada a um \texttt{ClaimHandle} ofuscado de 24~bytes, liberando automaticamente a reserva na devolução ou ao expirar o TTL.
+\end{itemize}
+
+\begin{lstlisting}[language=C++,caption={Estruturas C++20 de livro-contábil duplo \texttt{PantryPerishableBatchV50} e \texttt{WorkshopDurableToolTwinV50} no \texttt{col-storaged}.},label={lst:ch7-pantry-workshop-structs}]
+#pragma once
+#include <cstdint>
+#include <algorithm>
+
+namespace collective::l3 {
+
+/**
+ * @brief Registro de Entropia Biológica Perecível da Camada 3 que sustenta a Lente "A Despensa" (D1, D5, CCI-3).
+ * Integra decaimento contínuo tempo-temperatura de Arrhenius (mK * ms) com zero ponto flutuante. 64 bytes exatos.
+ */
+struct alignas(64) PantryPerishableBatchV50 {
+    uint64_t batch_lot_cid_hash{0};          // [0..7]   CID do lote de alimento ou reagente endereçado por conteúdo
+    uint64_t cultivar_or_recipe_cid{0};      // [8..15]  CID do arquétipo no Grafo Ontológico
+    int64_t  current_mass_mg{0};             // [16..23] Massa física restante em miligramas (mg)
+    int64_t  remaining_bio_ttl_ms{0};        // [24..31] TTL biológico restante de Arrhenius (ms)
+    int64_t  surplus_share_window_ms{86'400'000LL}; // [32..39] Dispara oferta a vizinhos com <= 24h restantes
+    int64_t  reference_temp_mk{277'150};     // [40..47] Temp. de referência da cadeia fria (4,0 C = 277.150 mK)
+    int64_t  last_measured_temp_mk{277'150}; // [48..55] Última leitura de sonda de cadeia fria da L2 (mK)
+    uint16_t q10_acceleration_bp{25'000};    // [56..57] 2,50x velocidade de deterioração por +10.000 mK (+10 K)
+    uint16_t spoilage_hazard_bp{0};          // [58..59] 0..10000 bp risco acumulado de deterioração
+    uint8_t  surplus_offer_active{0};        // [60]     1 se difundido a vizinhos R1 antes de estragar
+    uint8_t  detour_pause_detected{0};       // [61]     1 se retirada domiciliar local estiver pausada
+    uint16_t reserved_pad{0};                // [62..63] Preenchimento explícito de linha de cache (64B no total)
+};
+static_assert(sizeof(PantryPerishableBatchV50) == 64,
+              "PantryPerishableBatchV50 must occupy exactly 1 cache line (64 bytes).");
+
+/**
+ * @brief Registro de Ciclo Mecânico Durável da Camada 3 que sustenta a Lente "A Oficina" (D5, D7, CCI-3, CCI-6).
+ * Agnóstico ao calendário; envelhece apenas por ciclos ativos de uso, ms de eixo e trabalho mecânico. 64 bytes exatos.
+ */
+struct alignas(64) WorkshopDurableToolTwinV50 {
+    uint64_t tool_did_hash{0};               // [0..7]   Hash de identidade do Gêmeo Digital na Camada 2
+    uint64_t custody_lease_cid{0};           // [8..15]  CID da concessão ativa de custódia com TTL finito (0=livre)
+    uint64_t custody_expiry_hlc_ms{0};       // [16..23] Carimbo HLC obrigatório de expiração finita da concessão
+    int64_t  cumulative_active_use_ms{0};    // [24..31] Tempo acumulado ativo de motor/eixo (ms)
+    int64_t  erc_amortized_per_cycle_uj{0};  // [32..39] lambda_ERC da Camada 3 por ciclo de trabalho (uJ)
+    int64_t  cumulative_cycles{0};           // [40..47] Ciclos discretos de atuação / fabricação
+    int32_t  cycles_until_calibration{500};  // [48..51] Contagem regressiva até tarefa L4 de calibração agendada
+    uint32_t required_capability_mask{0};    // [52..55] Máscara de bits VC do Scenario Kappa (Pilar II)
+    uint16_t wear_index_bp{0};               // [56..57] 0..10000 bp (8500 bp dispara troca em 5 min)
+    uint16_t unscheduled_fault_prob_bp{350}; // [58..59] Estágio I: 350 bp, Estágio II: 40 bp, Estágio III: 5 bp
+    uint8_t  fleet_tier{0};                  // [60]     0=GarimpadaL7, 1=HibridaDireitoAoReparo, 2=EspecAberta
+    uint8_t  predictive_swap_queued{0};      // [61]     1 se troca métrica preventiva em 5 min estiver agendada
+    uint16_t reserved_pad{0};                // [62..63] Preenchimento explícito de linha de cache (64B no total)
+};
+static_assert(sizeof(WorkshopDurableToolTwinV50) == 64,
+              "WorkshopDurableToolTwinV50 must occupy exactly 1 cache line (64 bytes).");
+
+constexpr void StepPantryArrheniusDecayV50(
+    PantryPerishableBatchV50& lot,
+    int64_t ambient_temp_mk,
+    int64_t dt_ms,
+    int64_t initial_nominal_ttl_ms) noexcept {
+    if (dt_ms <= 0 || lot.remaining_bio_ttl_ms <= 0) {
+        return;
+    }
+    lot.last_measured_temp_mk = ambient_temp_mk;
+    const int64_t delta_mk = ambient_temp_mk - lot.reference_temp_mk;
+    // Multiplicador Q10 linear por partes em pontos-base por 10.000 mK (10 K)
+    int64_t rate_multiplier_bp = 10'000;
+    if (delta_mk > 0) {
+        const int64_t excess_slope_bp = static_cast<int64_t>(lot.q10_acceleration_bp) - 10'000;
+        rate_multiplier_bp = 10'000 + ((delta_mk * excess_slope_bp) / 10'000);
+    }
+    const int64_t bio_burn_ms = (dt_ms * rate_multiplier_bp) / 10'000;
+    lot.remaining_bio_ttl_ms = std::max<int64_t>(0, lot.remaining_bio_ttl_ms - bio_burn_ms);
+    if (initial_nominal_ttl_ms > 0) {
+        const int64_t consumed_ms = initial_nominal_ttl_ms - lot.remaining_bio_ttl_ms;
+        lot.spoilage_hazard_bp = static_cast<uint16_t>(
+            std::clamp<int64_t>((consumed_ms * 10'000LL) / initial_nominal_ttl_ms, 0, 10'000));
+    }
+    if (lot.remaining_bio_ttl_ms <= lot.surplus_share_window_ms && lot.remaining_bio_ttl_ms > 0) {
+        lot.surplus_offer_active = 1;
+    }
+}
+
+} // namespace collective::l3
+\end{lstlisting}

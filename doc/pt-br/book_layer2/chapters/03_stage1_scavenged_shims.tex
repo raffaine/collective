@@ -1,0 +1,170 @@
+\chapter{Realidade de Hardware do Estágio I: Shims Parasitários de Camada 2 em Máquinas Sucateadas da Camada 7}
+\label{ch:stage1-scavenged-shims}
+
+\epigraph{Quando uma ferramenta ultrapassa certo limiar de complexidade e cercamento proprietário, ela deixa de ser um instrumento da liberdade humana e torna-se um motor de dependência compulsória.}{--- segundo \textcite{illich1973}}
+
+\section{A Realidade da Inicialização no Dia Zero: Eletrodomésticos Garimpados e a Reserva de $\mathrm{R\$}\,100.000$ (\texttt{D7}, \texttt{D8})}
+\label{sec:l2-stage1-boot-reality}
+
+Uma falácia persistente na engenharia de sistemas utópicos consiste em supor que uma nova comunidade inicia sua operação dentro de uma sala limpa reluzente de ficção científica, povoada desde o Dia~0 com silício \textit{open-source} sob medida, maquinário modular fundido com precisão e sensores nativos de barramento de campo. Na realidade física---e dentro do campo de provas de simulação Oasis (\texttt{Scenario Tau: Genesis} no Lote~402, seja na Lapa, no Butantã, na Penha ou em Parelheiros)---as comunidades inicializam a partir das ruínas e do excedente da Camada~7.
+
+Quando um Nó Gênese de Fase~1A entra em operação com sua reserva fiduciária inicial de $\mathrm{R\$}\,100.000$ ($\mathrm{US\$}\,20.000$, $\Phi_0 = 2.000.000\,\text{\texttt{cents}}$), os guardiões não gastam $\mathrm{R\$}\,90.000$ ($\mathrm{US\$}\,18.000$) encomendando uma autoclave industrial customizada nem um fogão de indução aberto exclusivo. Eles compram geladeiras comerciais usadas na OLX ou em leilões de fechamento, garimpam fornos de lastro trifásicos ($220\,\mathrm{V}/380\,\mathrm{V}$ em $60\,\mathrm{Hz}$) de padarias encerradas, buscam máquinas de lavar domésticas usadas na Rua Santa Ifigênia ou na feira do rolo, reaproveitam bicicletas elétricas de carga travadas via CAN e herdam fresadoras CNC de mesa ou impressoras 3D cujas placas controladoras estão afogadas em resina epóxi preta e bloqueadas por Gestão de Direitos Digitais (\texttt{DRM}) do fabricante.
+
+Nos Diálogos~7 e~8 (\texttt{CCI-6}), o Conselho do Horizonte codificou uma lei fundacional de projeto que rege como a Pilha Soberana modela essa evolução de hardware:
+
+\begin{quote}
+\textbf{Proibição de Árvores Tecnológicas Falsas de RPG (\texttt{CCI-6}):} Nem o Oasis nem as monografias da Pilha Soberana podem jamais inventar uma ``Árvore Tecnológica'' artificial de videogame (por exemplo, \textit{``Gaste 500 Pontos de Ciência para desbloquear Fornos Nível~2 com $+25\%$ de Velocidade de Cozimento''}). Uma resistência de aquecimento de $2.200.000\,\mathrm{mW}$ obedece exatamente à mesma Primeira Lei da Termodinâmica, seja controlada por uma placa corporativa proprietária ou por uma placa aberta RISC-V. Toda vantagem de progredir dos eletrodomésticos sucateados da Camada~7 em Estágio~I para os Retrofits Híbridos \textit{Right-to-Repair} em Estágio~II e os Gêmeos Coletivos Nativos \textit{Open-Spec} em Estágio~III emerge \textbf{pura e mecanicamente da eliminação de quatro penalidades estruturais de atrito (o ``Imposto da Gambiarra'' / taxa de \textit{shim}) através das Camadas~2, 3, 4 e~7}.
+\end{quote}
+
+\section{Anatomia das Quatro Penalidades Estruturais do Hardware Sucateado da Camada 7}
+\label{sec:l2-four-penalties-shim-tax}
+
+Por que o hardware hostil e de caixa-preta da Camada~7 é tão custoso para operar dentro de um comum cooperativo? Quando o microcontrolador interno de uma máquina se recusa a falar CAN-FD ou Modbus RTU aberto, criptografa seu barramento diagnóstico e sela seus componentes de desgaste dentro de subconjuntos não reparáveis, ele inflige quatro penalidades ciberfísicas acopladas através da pilha de sete camadas (Tabela~\ref{tab:l2-four-shim-penalties}).
+
+\begin{table}[htbp]
+\centering
+\caption{As Quatro Penalidades Estruturais (``Imposto da Gambiarra'' / Taxa de \textit{Shim}) do Hardware Sucateado da Camada~7 em Estágio~I (\texttt{D7}, \texttt{D8}).}
+\label{tab:l2-four-shim-penalties}
+\footnotesize
+\begin{tabular}{@{}p{2.7cm}p{2.3cm}p{4.3cm}p{4.4cm}@{}}
+\toprule
+\textbf{Classe de Penalidade} & \textbf{Camada Primária} & \textbf{Mecanismo Ciberfísico} & \textbf{Custo Operacional e Termodinâmico} \\
+\midrule
+\textbf{1. Shims Parasitários de Camada~2} & Camada~2 (\texttt{col-telemetryd}) & Firmware trancado força garras CT de núcleo bipartido externas, termistores colados por fita, leitores ópticos de 7 segmentos e daemons proxy locais simuladores de nuvem sobre o exterior do aparelho. & Dreno contínuo fantasma em espera ($\mathtt{parasitic\_shim\_overhead\_mw} \approx 15.000\text{--}65.000\,\mathrm{mW}$) somado a inferência térmica/de estado grosseira e atrasada ($\pm 1.500\,\mathrm{bp}$ de incerteza). \\
+\addlinespace[3pt]
+\textbf{2. Bloqueios Bruscos Cegos no Meio do Lote} & Camada~4 (\texttt{col-execd}) & Firmware lacrado oculta harmônicos internos de rolamentos, desgaste de escovas e deriva de resistência de bobinas atrás de um único LED opaco de falha \texttt{ERR\_42}, impedindo prognósticos por resíduo de Kalman. & Alta probabilidade de falha não programada no meio do lote ($\mathtt{unscheduled\_fault\_prob\_bp} \approx 350\,\mathrm{bp}$); quebras súbitas travam a Camada~4 enquanto os relógios perecíveis de \textit{A Despensa} correm rumo à deterioração. \\
+\addlinespace[3pt]
+\textbf{3. Escalada de Tributo na Camada~7} & Camada~7 (\texttt{col-adversaryd}) & Ausência de arquivos CAD e módulos de aquecedor/bomba serializados por DRM forçam falhas a escalarem pelas Camadas~5 e~6 até compras externas na Camada~7. & Drena reservas fiduciárias externas escassas ($\Phi_t$ em \texttt{cents} / Reais) e paralisa fluxos produtivos por $48\text{--}168\,\mathrm{horas}$ aguardando transportadoras corporativas externas. \\
+\addlinespace[3pt]
+\textbf{4. Picos de ERC na Camada~3 ($\lambda_{\mathrm{ERC}}$)} & Camada~3 (\texttt{col-storaged}) & Eletrônica resinada e carcaças plásticas soldadas por ultrassom forçam os guardiões a descartar um subconjunto inteiro de $12\,\mathrm{kg}$ quando degrada um capacitor de $\mathrm{R\$}\,10$ ($\mathrm{US\$}\,2$) ou um retentor elastomérico de $10\,\mathrm{g}$. & Multiplica por $5\times\text{--}20\times$ o Custo de Reposição Ecológica por ciclo ($\lambda_{\mathrm{ERC}}$ em \texttt{uJ}) sem cunhar $\Delta V$ local nem crédito de Guardião $\Delta R_i$ na Camada~5. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Engenharia dos Shims Parasitários de Camada 2 (\texttt{QUALITY\_SCAVENGED\_L7\_SHIM = 0x04})}
+\label{sec:l2-parasitic-shim-engineering}
+
+Para colocar em operação no Dia~0 um eletrodoméstico sucateado da Camada~7 em Estágio~I sem violar a lacuna de hardware nem anular sua funcionalidade imediata, a Camada~2 envolve a máquina de caixa-preta com um \textbf{Shim Parasitário de Camada~2} não invasivo acionado por um nó de Nível~3 \texttt{RP2040}/\texttt{RP2350} ou Nível~2 \texttt{ESP32-S3} (Figura~\ref{fig:l2-stage1-parasitic-shim}). Todo quadro emitido por esse invólucro recebe explicitamente a \textit{flag} de proveniência \texttt{QUALITY\_SCAVENGED\_L7\_SHIM = 0x04} e incerteza diagnóstica de $\pm 1.500\,\mathrm{bp}$ ($\pm 15,0\%$).
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    node distance=0.9cm and 1.3cm,
+    blk/.style={draw=black!80, rounded corners=3pt, thick, align=center, font=\footnotesize, inner sep=6pt},
+    shim/.style={draw=orange!80!black, rounded corners=3pt, thick, fill=orange!8, align=center, font=\footnotesize, inner sep=5.5pt},
+    arr/.style={-{Stealth[length=2.2mm]}, thick}
+]
+    \node[blk, fill=gray!18, minimum width=4.8cm, minimum height=3.8cm] (l7box) {};
+    \node[anchor=north, font=\footnotesize\bfseries] at ($(l7box.north)+(0,-0.15)$) {Aparelho Sucateado Camada 7};
+    \node[font=\scriptsize, align=center] at ($(l7box.center)+(0,-0.2)$) {
+        Placa DRM Resinada em Epóxi\\
+        Firmware Fechado (Zero Barramento)\\
+        Termistor \& Motor Internos Ocultos\\
+        Painel LED 7 Segmentos (\texttt{ERR\_42})\\
+        Armadilha Wi-Fi ``Nuvem Inteligente''
+    };
+
+    \node[shim, right=1.6cm of l7box, minimum width=5.6cm] (pio) {
+        \textbf{Shim Parasitário Nível 3 RP2040 / ESP32-S3}\\[2pt]
+        1. Garra CT Bipartida no Cabo CA $127\mathrm{V}/220\mathrm{V}$ ($\hat{P}_{\mathrm{mw}}$)\\
+        2. Termistor NTC Externo Colado ($\hat{T}_{\mathrm{skin\_mk}}$)\\
+        3. Matriz de Fotodiodos sobre LEDs 7-Seg (OCR PIO)\\
+        4. Acionador Óptico Dry-Contact / SSR\\
+        5. Respondedor Local de Nuvem Isolado em VLAN
+    };
+
+    \node[blk, fill=blue!7, right=1.4cm of pio, minimum width=3.8cm] (telem) {
+        \textbf{\texttt{col-telemetryd}}\\[2pt]
+        \texttt{quality\_flags = 0x04}\\
+        \texttt{uncertainty = 1500 bp}\\
+        \texttt{shim\_overhead = 45 W}\\
+        $\to$ \texttt{l2\_l3.sock}
+    };
+
+    \draw[arr, dashed, orange!85!black] (l7box.east) -- node[above, font=\scriptsize] {Calor Superficial / Fluxo CA} node[below, font=\scriptsize] {Fótons dos LEDs} (pio.west);
+    \draw[arr] (pio.east) -- node[above, font=\scriptsize] {\texttt{RS-485} / \texttt{CAN-FD}} (telem.west);
+\end{tikzpicture}%
+}
+\caption{Anatomia de um Shim Parasitário de Camada~2 Estágio~I (\texttt{QUALITY\_SCAVENGED\_L7\_SHIM = 0x04}) envolvendo um eletrodoméstico de firmware fechado da Camada~7.}
+\label{fig:l2-stage1-parasitic-shim}
+\end{figure}
+
+\subsection{Os Cinco Canais de Hardware de um Shim Parasitário Estágio I}
+
+\begin{enumerate}
+    \item \textbf{Inferência de Estado por Transformador de Corrente (CT) Não Invasivo de Núcleo Bipartido:} Como os relés internos de potência do aparelho não podem ser consultados, uma garra ferromagnética bipartida de CT (por exemplo, \texttt{SCT-013-030}) é encaixada ao redor do condutor de fase externo na rede $127\,\mathrm{V}/220\,\mathrm{V}$ de $60\,\mathrm{Hz}$ (padrão \texttt{ABNT NBR 5410}). Amostrando a envoltória de corrente de $60\,\mathrm{Hz}$ a $2.400\,\mathrm{Hz}$, o \textit{shim} infere estados operacionais grosseiros a partir de patamares quantizados de potência:
+    \begin{itemize}
+        \item $P_{\mathrm{mw}} \in [2.000,\; 12.000]\,\mathrm{mW}$: Dreno fantasma em espera (placa Wi-Fi proprietária + transformador do visor).
+        \item $P_{\mathrm{mw}} \in [120.000,\; 350.000]\,\mathrm{mW}$: Bomba de circulação ou motor de agitação ativo.
+        \item $P_{\mathrm{mw}} \in [1.800.000,\; 3.200.000]\,\mathrm{mW}$: Resistência de aquecimento principal ou compressor ativo.
+    \end{itemize}
+    \item \textbf{Atraso Térmico e Incerteza Grosseira do Termistor Externo Colado ($\pm 1.500\,\mathrm{bp}$):} Quando uma geladeira comercial comprada na OLX ou um forno selado esconde sua sonda RTD interna em um barramento proprietário, os guardiões fixam com fita térmica um termopar ou termistor NTC na parede externa da cuba ou no duto de exaustão. Como o calor precisa difundir-se através da resistência térmica $R_{\mathrm{wall}}$ e da capacitância térmica $C_{\mathrm{wall}}$ do isolamento da carcaça:
+    \begin{equation}
+        \tau_{\mathrm{lag}} = R_{\mathrm{wall}} C_{\mathrm{wall}} \approx 180.000\text{--}420.000\,\mathrm{ms} \quad (3\text{--}7\,\text{minutos}),
+        \label{eq:l2-shim-thermal-lag}
+    \end{equation}
+    a temperatura interna inferida do núcleo $\hat{T}_{\mathrm{core\_mk}}(t) = T_{\mathrm{skin\_mk}}(t) + \alpha_{\mathrm{cal}}\bigl(T_{\mathrm{skin\_mk}}(t) - T_{\mathrm{amb\_mk}}(t)\bigr)$ sofre severo atraso de fase e uma faixa de incerteza de $\pm 1.500\,\mathrm{bp}$ ($\pm 15\%$). Consequentemente, a Camada~4 (\texttt{col-execd}) precisa ampliar as janelas de retenção de pasteurização de Bigelow e as margens de segurança da cadeia fria em equipamentos Estágio~I para compensar a inércia do sensor.
+    \item \textbf{Leitor de Códigos de Falha de 7 Segmentos com Fotodiodos via PIO do RP2040:} Muitos eletrodomésticos comerciais expõem estados de falha exclusivamente piscando um display de LED de 7 segmentos multiplexado (\texttt{E04}, \texttt{F21}). Em vez de apontar uma câmera faminta por energia para a máquina (o que arriscaria violar \texttt{INV\_ANTI\_PANOPTICON}), os guardiões aderem um capuz opaco impresso em 3D contendo 14 fotodiodos em miniatura diretamente sobre os dígitos de 7 segmentos. Uma máquina de estado Programmable I/O (\texttt{PIO}) do \texttt{RP2040} trava no estrobo de multiplexação de cátodo a $250\,\mathrm{Hz}$ em ciclos determinísticos de hardware e traduz máscaras de bits dos segmentos em códigos inteiros de falha (\texttt{SCAVENGED\_FAULT\_CODE\_E04}) com zero imageamento óptico.
+    \item \textbf{Atuação em Linha via Relé de Estado Sólido (SSR) e Botões Acoplados Ópticos:} Para iniciar ou interromper um aparelho Estágio~I sem acesso ao barramento interno, o \textit{shim} solda optoacopladores (\texttt{PC817}) em paralelo aos botões de membrana do painel frontal (ou usa um dedo micro-servo mecânico) pareados com um contator SSR de cruzamento por zero na linha CA principal ($127\,\mathrm{V}/220\,\mathrm{V}$) para corte de emergência rígido.
+    \item \textbf{Respondedor Local Simulador de Nuvem Isolado em VLAN:} Certos aparelhos do capitalismo tardio (por exemplo, inversores solares presos à nuvem, impressoras de filamento ou bombas de calor ``inteligentes'') recusam-se a inicializar a menos que completem um \textit{handshake} TLS com um servidor de telemetria do fabricante a cada 24 horas. A Camada~2 confina o endereço MAC Ethernet/Wi-Fi do aparelho dentro de uma ponte local sem saída, onde um respondedor leve emula localmente o \textit{heartbeat} JSON \texttt{200 OK} do fabricante enquanto bloqueia $100\%$ do tráfego WAN externo.
+\end{enumerate}
+
+\section{Modelo Matemático da Sobrecarga de Shim Estágio I e dos Bloqueios Bruscos Cegos}
+\label{sec:l2-stage1-math-model}
+
+Em \path{src/stack/shared_stack_runtime.hpp}, \path{src/daemons/col-telemetryd/main.cpp} e \path{src/daemons/col-adversaryd/adversary_engine.hpp}, o atrito de hardware do Estágio~I é governado por duas estruturas determinísticas em C++20: a taxa parasitária de exergia e o gerador de bloqueios bruscos cegos no meio do lote (Listagem~\ref{lst:l2-stage1-shim-tribute}).
+
+Dado um fluxo de lote de duração $\Delta t_{\mathrm{batch\_ms}}$ rodando em uma máquina Estágio~I com potência ativa de processo $P_{\mathrm{active\_mw}}$, potência parasitária de \textit{shim} e espera $P_{\mathrm{shim\_mw}} = \mathtt{parasitic\_shim\_overhead\_mw}$ e elevado Custo de Reposição Ecológica Estágio~I $\lambda_{\mathrm{ERC,StageI\_uj}}$, a exergia total do lote debitada na Camada~3 é:
+\begin{equation}
+    E_{\mathrm{total,StageI\_uj}} = \bigl(P_{\mathrm{active\_mw}} + P_{\mathrm{shim\_mw}}\bigr)\cdot \Delta t_{\mathrm{batch\_ms}} + \lambda_{\mathrm{ERC,StageI\_uj}}.
+    \label{eq:l2-stage1-total-exergy}
+\end{equation}
+Mesmo quando ocioso entre lotes ($\Delta t_{\mathrm{idle\_ms}}$), um aparelho Estágio~I que mantém seu transformador proprietário e seu \textit{shim} simulador de nuvem ligados drena exergia contínua de espera $E_{\mathrm{standby\_uj}} = P_{\mathrm{shim\_mw}} \cdot \Delta t_{\mathrm{idle\_ms}}$.
+
+Pior ainda, como a placa selada oculta a degradação dos componentes internos ($\mathcal{M}_i(t)$ na Equação~\eqref{eq:l2-mahalanobis-anomaly} não consegue observar enrolamentos internos do motor nem harmônicos de rolamento), o aparelho exibe uma probabilidade por ciclo de falha não programada $p_{\mathrm{fault\_bp}} = \mathtt{unscheduled\_fault\_prob\_bp} \approx 350\,\mathrm{bp}$ ($3,50\%$ por ciclo pesado). Quando uma falha cega atinge o meio de uma fornada ou lote:
+\begin{enumerate}
+    \item A Camada~2 detecta uma queda abrupta de corrente ($P_{\mathrm{mw}} \to P_{\mathrm{shim\_mw}}$) e um estrobo de falha no display de 7 segmentos (\texttt{ERR\_42}), emitindo \texttt{UpwardYieldPacketV31} com \texttt{YieldReason::SCAVENGED\_L7\_BLIND\_HARDBLOCK}.
+    \item A Camada~4 interrompe o token BPMN ativo e dispara uma Saga Física de Resgate Direto de Regime~2 (roteando massa de pão meio assada ou caldo de feijão esfriando para compostagem ou larvas de mosca-soldado-negra antes que os limites da zona de perigo bacteriana expirem).
+    \item Como ainda não existem CAD nem esquemático aberto de placa para a unidade Estágio~I, a falha escala pelas Camadas~5 e~6 até a Camada~7 (\texttt{col-adversaryd}), emitindo um \texttt{ScavengedHardwareTributeEvent} que deduz o tributo fiduciário externo por peça de reposição (\texttt{fiat\_tribute\_cents}) de $\Phi_t$ e bloqueia a estação por $\mathtt{courier\_lead\_time\_ticks}$ ($48\text{--}120\,\mathrm{horas}$).
+\end{enumerate}
+
+\begin{lstlisting}[language=C++,caption={Telemetria de Shim Parasitário L2 Estágio~I e estruturas de evento de Escalada de Tributo L7 (\texttt{col-telemetryd} e \texttt{col-adversaryd}).},label={lst:l2-stage1-shim-tribute}]
+#pragma once
+#include <cstdint>
+#include <array>
+
+namespace collective::layer2 {
+
+struct Stage1ParasiticShimRegistersV50 {
+    uint32_t appliance_tool_id{0};
+    int64_t  inferred_active_power_mw{0};        // Da garra CT bipartida externa (mW)
+    int64_t  parasitic_shim_overhead_mw{45'000}; // 45,0 W de taxa contínua fantasma/shim (mW)
+    int64_t  exterior_skin_temp_mk{293'150};     // Termistor colado na superfície externa (mK)
+    int64_t  inferred_core_temp_mk{293'150};     // Estimativa compensada por atraso (+/- 1500 bp)
+    uint32_t thermal_lag_tau_ms{240'000};        // 4 min de atraso de difusão térmica pela carcaça
+    uint16_t diagnostic_uncertainty_bp{1'500};   // Faixa de incerteza +/- 15,00%
+    uint16_t unscheduled_fault_prob_bp{350};     // 3,50% de probabilidade de bloqueio cego no lote
+    uint16_t pio_7seg_fault_code{0};             // 0 = OK, != 0 = falha óptica 7-seg (ex. 0xE04)
+    uint8_t  quality_flags{0x04};                // QUALITY_SCAVENGED_L7_SHIM = 0x04
+    uint8_t  blind_hardblock_latched{0};         // 1 = Quebra no meio do lote; escala L4->L7
+};
+
+/**
+ * @brief Emitido quando um aparelho sucateado Estágio I sofre bloqueio brusco cego
+ * sem Kit de Retrofit Híbrido Right-to-Repair Estágio II disponível na biblioteca local.
+ */
+struct ScavengedHardwareTributeEventV50 {
+    std::array<uint8_t, 32> incident_cid;
+    uint32_t failed_appliance_tool_id{0};
+    uint16_t vendor_opaque_fault_code{0};        // ex. 0xE04 falha na placa principal resinada
+    int64_t  fiat_tribute_cents{18'500};         // US$ 185,00 (~R$ 925) drenados da reserva 1A
+    int64_t  discarded_module_mass_mg{4'200'000};// Conjunto selado de 4,2 kg descartado em sucata
+    int64_t  erc_penalty_spike_uj{68'000'000'000'000LL}; // Penalidade de 68 MJ de exergia embutida
+    uint64_t courier_delay_ms{259'200'000ULL};   // 72 horas (3 dias) de espera por frete externo
+};
+
+} // namespace collective::layer2
+\end{lstlisting}
+
+É exatamente essa sangria recorrente de horas humanas, fornadas estragadas, penalidades de $\lambda_{\mathrm{ERC}}$ e tributo fiduciário externo que motiva os mecânicos e guardiões de eletrônica de um assentamento a executar a revolução dos Retrofits Híbridos \textit{Right-to-Repair} de Estágio~II detalhada no Capítulo~\ref{ch:stage2-right-to-repair-retrofits}.

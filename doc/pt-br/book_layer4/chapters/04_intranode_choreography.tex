@@ -1,0 +1,1093 @@
+\chapter{Coreografia Intranó de Alta Densidade: Centenas de Fluxos em Um Nó}
+\label{ch:intranode-choreography}
+
+\epigraph{``A variedade pode destruir a variedade; somente a variedade necessária no regulador consegue absorver as perturbações proliferantes do mundo sem colapsar o organismo na paralisia central.''}{\textsc{W. Ross Ashby}, \textit{An Introduction to Cybernetics} (1956)}
+
+Uma falácia arquitetônica persistente nos primeiros motores de fluxo de trabalho e
+protótipos de automação doméstica é a suposição de baixa concorrência. Quando projetistas
+esboçam um exemplo pedagógico---irrigar um canteiro elevado de ervilhas ou cozinhar em fogo
+brando um único caldeirão de sopa---é tentador imaginar que um nó soberano execute três ou
+quatro listas de verificação sequenciais na velocidade de caminhada humana. Sob essa
+ilusão, varreduras lineares de arranjos, travas de instância única de fluxo e escadas
+imperativas de dependência em \texttt{if/else} parecem inofensivas. Contudo, no instante em
+que uma residência, bem comum de bairro ou campus cooperativo internaliza a reprodução
+material real, um único nó governado não roda seis fluxos: ele executa \emph{dezenas a
+milhares} de ciclos de vida BPMN 2.0 intrincados e termodinamicamente acoplados ao mesmo
+tempo \parencite{omg2011bpmn,vanderaalst1998application}.
+
+Considere o que ocorre simultaneamente sob o teto e no solo de um único sítio vivo. Quatro
+canteiros escalonados de leguminosas e raízes ocupam coortes fenológicas fototérmicas
+distintas; um tambor rotativo de compostagem termofílica e uma rampa de bioconversão por
+Larvas de Mosca Soldado Negra (\texttt{BSFL}) digerem cascas da cozinha; um caldo de
+colágeno assistido por acidez de $24\,\mathrm{h}$ ferve brandamente ao lado de um lote de
+potes de repolho em lactofermentação cuja acidez deve cruzar abaixo de $4\,600\,\mathrm{mpH}$;
+um controlador solar de Rastreamento do Ponto de Máxima Potência (\texttt{MPPT}) equilibra
+um banco de baterias $\mathrm{LiFePO_4}$ frente à altura manométrica da bomba de cisterna e
+aos horários de silêncio acústico; encomendas de marcenaria na oficina aguardam na fila
+atrás de portões de verificação de teor de umidade da madeira; rubricas de habilidade de
+aprendizes esperam coassinaturas de pares; e compilações em segundo plano na forja de
+software verificam binários WebAssembly determinísticos. Cada um desses processos possui
+estado de longa duração, temporizadores condicionais de fronteira, concessões de estações
+físicas e dependências materiais em Lista de Materiais (\texttt{BOM}).
+
+Se essas centenas de ciclos de vida concorrentes pudessem mutar diretamente a memória uns
+dos outros ou invocar chamadas de retorno ponto a ponto entre fluxos, um nó de $N$ fluxos
+degeneraria em uma teia $\mathcal{O}(N^2)$ de condições de corrida, inversões de prioridade
+e efeitos colaterais irreprodutíveis \parencite{hewitt1973universal,miller2006robust}.
+Inversamente, se um controlador imperativo central tentasse microgerenciar cada interação
+entre domínios, violaria a subsidiariedade do Sistema 1/Sistema 2 do Modelo de Sistema
+Viável (\texttt{VSM}) \parencite{beer1972,beer1979} e esmagaria guardiões humanos sob
+fadiga de notificações \parencite{weiser1996calm}. Este capítulo estabelece a arquitetura
+matemática e de sistemas pela qual o \texttt{col-execd} sustenta de centenas a milhares de
+instâncias concorrentes de fluxos em um único computador de placa única (\texttt{SBC}) de
+baixa potência dentro de um orçamento determinístico de tique de $10\,\mathrm{Hz}$
+($100\,\mathrm{ms}$), alcançando acoplamento ecológico rico com zero espaguete ponto a
+ponto.
+
+\section{Anatomia Quantitativa da Densidade de Fluxos em Um Único Nó}
+\label{sec:workflow-density-anatomy}
+
+Para projetar o \texttt{col-execd} contra carga física realista em vez de microbenchmarks
+sintéticos, o Conselho Arquitetural auditou todo processo recorrente e sob demanda através
+de todos os vinte e cinco Cenários Soberanos, desde a adoção domiciliar inicial até a
+maturidade de campus biorregional. A concorrência de fluxos em um único nó governado escala
+através de quatro estágios institucionais, particionados em seis domínios funcionais: (1)
+Metabólico e Ecológico, (2) Cozinha e Bioprocesso, (3) Energia, Água e \texttt{HVAC}, (4)
+Fabricação e Logística, (5) Cuidado, Somático e Aprendizagem e (6) Governança e Forja de
+Software.
+
+\subsection{Leis de Escala do Estágio 1A ao Estágio 3}
+
+No \textbf{Estágio 1A (Semente Doméstica, 1 Lote)}, uma única residência ou cluster pessoal
+doméstico de quatro nós (como o Lote~402 no campo de provas Oasis \texttt{Camada 1b})
+internaliza alimentação de base, captação de água da chuva, desvio doméstico de águas
+cinzas, amortecimento solar em bateria e marcenaria básica de garagem. Mesmo nessa escala
+mínima, a gênese em folha limpa do Dia~1 expande-se rapidamente conforme o guardião
+ratifica políticas de ativos da Camada~5: rotações escalonadas de culturas exigem
+instâncias separadas de fluxo por coorte de canteiro; potes independentes de fermentação,
+cozimentos lentos de caldo, agendas de manutenção de ferramentas e monitores de histerese
+somática de descanso elevam a concorrência em regime permanente para \textbf{38--68
+instâncias concorrentes de fluxos}, das quais \textbf{4--14 fichas} avaliam ativamente em
+qualquer tique de $100\,\mathrm{ms}$ ao longo de oito estações físicas.
+
+No \textbf{Estágio 1B (Malha de Bairro, 5--12 Lotes)}, residências adjacentes federam seus
+bens comuns de confiança do Anel 1 (\texttt{R1}) mantendo plena soberania de nó único.
+Cada nó agora hospeda não apenas seus laços metabólicos domésticos, mas também atendimentos
+de subpedidos pareados por Canal Bilateral de Compensação (\texttt{BCC}), concessões de
+empréstimo compartilhado de forno e ferramentas de marcenaria, rodízios multifamiliares de
+cuidado infantil ou acompanhamento de idosos e entregas de coleta em rota do Roteamento
+Capacitado de Veículos (\texttt{CVRP}) por triciclo elétrico de carga. A concorrência de
+um único nó sobe para \textbf{95--185 fluxos concorrentes}, movimentando \textbf{12--35
+fichas ativas por tique}.
+
+No \textbf{Estágio 2 (Carapaça Cooperativa, Ato Cooperativo --- Lei 5.764/1971)}, um polo
+cooperativo multifamiliar ou bem comum produtivo de bairro opera uma cozinha solidária
+comunitária regularizada, uma baia de fabricação CNC/TIG, um viveiro de propagação de
+mudas, um trem subsuperficial de leitos cultivados de águas cinzas \parencite{kadlec1996} e
+um barramento de microrrede \texttt{HVDC} de $380\,\mathrm{V}$. Como lotes de segurança
+alimentar da cozinha, ciclos de esterilização em autoclave, fundições e marcos de
+aprendizes por Rastreamento Bayesiano de Conhecimento (\texttt{BKT}) \parencite{corbett1995bkt}
+instanciam cada qual quadros de ficha isolados e auditáveis, um nó do Estágio~2 sustenta
+\textbf{260--620 fluxos concorrentes} com \textbf{35--110 fichas ativas por tique}.
+
+Finalmente, no \textbf{Estágio 3 (Campus Soberano, Termo Territorial Coletivo / Fundo
+Patrimonial Perpétuo --- Lei 13.800/2019)}, um campus biorregional coordena hidrologia
+keyline em silvipastagem, fechamento completo de biorrefinaria com estruvita/biogás,
+fabricação de preenchimento de construção aberta \parencite{habraken1972supports},
+prontidão paramédica aguda e verificação reprodutível na forja de software. Aqui um único
+SBC coordenador primário gerencia \textbf{850--2.600+ instâncias concorrentes de fluxos} e
+\textbf{110--420 fichas ativas por tique}, tudo restrito a um envelope térmico de
+$< 5\,\mathrm{W}$ para que o orquestrador atravesse indefinidamente semanas seguidas de
+tempo encoberto de inverno ou frentes frias sobre o Planalto Paulista usando apenas o
+armazenamento solar local.
+
+\begin{table}[htbp]
+\centering
+\caption{Densidade quantitativa de fluxos de trabalho em um único nó ao longo dos estágios institucionais de escala.}
+\label{tab:workflow-density-stages}
+\footnotesize
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\textbf{Domínio Funcional / Métrica de Execução} & \textbf{Estágio 1A} & \textbf{Estágio 1B} & \textbf{Estágio 2} & \textbf{Estágio 3} \\
+ & \textit{(Lote Semente)} & \textit{(Malha R1)} & \textit{(Polo Coop.)} & \textit{(Campus)} \\
+\midrule
+1. Metabólico \& Ecológico (Canteiros, Solo, Forno, Aves) & 10--18 & 24--46 & 65--150 & 210--640 \\
+2. Cozinha \& Bioprocesso (Caldos, Sopas, Fermentos, Autoclave) & 8--14 & 20--38 & 55--135 & 180--520 \\
+3. Energia, Água \& HVAC (MPPT, Cisterna, Águas Cinzas, AQI) & 9--15 & 18--32 & 45--95 & 140--410 \\
+4. Fabricação \& Logística (Marcenaria, Fundição, Fretes, CVRP) & 5--10 & 16--34 & 48--120 & 165--530 \\
+5. Cuidado, Somático \& Aprendizagem (Núcleos, Sensação, VCs BKT) & 4--7 & 10--21 & 28--72 & 95--310 \\
+6. Governança \& Forja de Software (Tratados, Auditorias, Compilações) & 2--4 & 7--14 & 19--48 & 60--190 \\
+\midrule
+\textbf{Total de Fluxos Concorrentes / Nó} & \textbf{38--68} & \textbf{95--185} & \textbf{260--620} & \textbf{850--2.600+} \\
+\textbf{Fichas Executáveis Ativas / Tique de $100\,\mathrm{ms}$} & \textbf{4--14} & \textbf{12--35} & \textbf{35--110} & \textbf{110--420} \\
+Arena \texttt{BpmnTokenFrame} ($64\,\mathrm{B}$ / instância) & $2{,}4\text{--}4{,}3\,\mathrm{KiB}$ & $6{,}1\text{--}11{,}8\,\mathrm{KiB}$ & $16{,}6\text{--}39{,}7\,\mathrm{KiB}$ & $54{,}4\text{--}166\,\mathrm{KiB}$ \\
+Razão Plano Autonômico vs.\ Somático & $82\% : 18\%$ & $86\% : 14\%$ & $88\% : 12\%$ & $91\% : 9\%$ \\
+Latência de Pior Caso do Tique (ARM64 Cortex-A76) & $< 0{,}35\,\mathrm{ms}$ & $< 0{,}90\,\mathrm{ms}$ & $< 2{,}50\,\mathrm{ms}$ & $< 8{,}40\,\mathrm{ms}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A Tabela~\ref{tab:workflow-density-stages} revela dois invariantes estruturais que governam
+todo o ambiente de execução da Camada~4. Primeiro, em todos os estágios, \textbf{82\% a
+91\% dos fluxos concorrentes pertencem ao Plano Autonômico}: monitoramento em segundo plano
+e em malha fechada de chaves de boia de cisterna, níveis de carga \texttt{MPPT}, sondas
+dielétricas de solo, trajetórias de pH de fermentação, termistores de cadeia fria e
+expirações de concessão HLC. Apenas \textbf{9\% a 18\% expõem tarefas humanas ativas no
+Plano Somático}, que o Capítulo~7 coalesce espacialmente para que guardiões humanos
+experimentem agência calma e delimitada \parencite{weiser1996calm,little1961proof} em vez
+de um dilúvio de 300 cartões Kanban. Segundo, como o Capítulo~2 expulsa cadeias de
+comprimento variável e cargas de domínio para a Camada~3 (\texttt{col-storaged}) e empacota
+cada estado ativo de execução em um \texttt{BpmnTokenFrame} de $64$ bytes alinhado ao
+cache, mesmo $2\,600$ fluxos concorrentes ocupam apenas $166\,\mathrm{KiB}$ de RAM
+contígua---cabendo confortavelmente dentro do cache L2 de um processador embarcado comum.
+
+\subsection{Instantâneo de Um Dia na Vida: 340 Quadros de Ficha Concorrentes em Menos de 2,5 Milissegundos}
+
+Para tornar essa densidade concreta, inspecionemos o perfil exato de um único tique em um
+nó de Carapaça Cooperativa do Estágio~2 em \texttt{tick = 1,482,910}
+($06\text{:}45\text{:}19{,}100$ hora solar local em uma manhã de outono na Bacia do Alto
+Tietê, São Paulo). Nesse instante, o \texttt{col-execd} mantém exatamente $N = 340$
+estruturas \texttt{BpmnTokenFrame} ativas em sua arena determinística
+($340 \times 64\,\mathrm{B} = 21\,760\,\mathrm{B}$, ou $21{,}25\,\mathrm{KiB}$, residentes
+dentro de um cache de dados L1 de $32\,\mathrm{KiB}$):
+
+\begin{itemize}
+    \item \textbf{84 instâncias Metabólicas e Ecológicas:} 36 coortes escalonadas de
+        canteiros elevados e estufa aguardando limiares de maturação fototérmica; 18
+        vigilantes automatizados de histerese por zona de gotejamento; 9 baias de
+        compostagem termofílica e rampas de digestão \texttt{BSFL}; 8 monitores de
+        resfriamento de pirólise sem fumaça \texttt{TLUD}; 7 alimentadores de aves em
+        pasto e calcário em grânulos; e 6 fluxos de higrômetro para cura de sementes
+        (\texttt{seed\_moisture\_bp < 1400}).
+    \item \textbf{76 instâncias de Cozinha e Bioprocesso:} 4 caldeirões noturnos de caldo de
+        colágeno de $24\,\mathrm{h}$ aproximando-se da conclusão da hidrólise; 12 lotes da
+        cozinha solidária de preparo e pasteurização de Bigelow de caldo de ervilha, feijão
+        e raízes; 28 potes de lactofermentação e incubação de tempeh; 14 cadeias de
+        estacionamento térmico de marmitas de inox isoladas; 10 laços de higienização de
+        louças/autoclave; e 8 monitores de déficit de pressão de vapor (\texttt{VPD}) da
+        despensa fresca.
+    \item \textbf{64 instâncias de Energia, Água e HVAC:} 16 balanceadores de arranjos solares
+        e barramento \texttt{HVDC} de $380\,\mathrm{V}$ reagindo à abertura de nuvens da
+        manhã; 14 monitores de cisterna pluvial, polimento UV e turbidez em leito cultivado;
+        18 envelopes de piso hidrônico e ventilador recuperador de calor (\texttt{HRV}); 8
+        sentinelas de comporta de admissão para qualidade do ar (\texttt{AQI}) contra fumaça
+        de queimadas e particulados urbanos; e 8 vigilantes de teto acústico em decibéis
+        (portão diurno de \texttt{550 cb} conforme \texttt{ABNT NBR 10151}).
+    \item \textbf{58 instâncias de Fabricação e Logística:} 14 ordens de marcenaria na
+        oficina e usinagem de canteiros elevados; 9 trabalhos de reparo de ferramentas em
+        CNC/TIG; 6 agendas de pré-aquecimento indutivo de fundição; 19 transportes internos
+        no campus por carrinho de mão/plataforma; e 10 entregas matinais \texttt{R1} de
+        marmitas térmicas e madeira por triciclo elétrico de carga.
+    \item \textbf{36 instâncias de Cuidado, Somático e Aprendizagem:} 8 agendas de módulos
+        silenciosos perinatais e de santuário de idosos; 12 rastreadores de histerese de
+        esgotamento/\textit{chill-loop} dos guardiões; 11 verificações de rubricas práticas
+        \texttt{BKT} de aprendizes; e 5 preparos de giro para hospitalidade de hóspedes.
+    \item \textbf{22 instâncias de Governança e Forja de Software:} 9 vigilantes de
+        compensação bilateral \texttt{BCC} e estouro de tempo \texttt{HTLC}; 7 monitores de
+        conformidade ricardiana \texttt{Treaty\_CID}; e 6 dutos de compilação reprodutível
+        WASM e auditoria adversarial do caos.
+\end{itemize}
+
+O \texttt{col-execd} por acaso itera ingenuamente sobre todos os $340$ fluxos, desserializa
+cadeias JSON e consulta o RocksDB $340$ vezes durante o Tique \texttt{1,482,910}? Nunca.
+Durante a janela precedente de $100\,\mathrm{ms}$, a irradiância do nascer do sol cruzou um
+limiar de transição solar enquanto duas cubas da cozinha e quatro sondas de rizosfera
+cruzaram faixas de vigília registradas. Sobre \texttt{l3\_l4.sock}, o \texttt{col-storaged}
+entrega um único lote coalescido de despertar via \texttt{SOCK\_SEQPACKET} contendo $19$
+eventos acionados por borda \texttt{L3WatchSubscription}, $1$ sinal de difusão
+(\texttt{sig:solar\_curtailment\_clear}) e $6$ encaixes expirados na roda de tempo HLC. A
+interseção de bitset contra o índice de assinaturas de $340$ quadros marca exatamente
+\textbf{47 fichas executáveis} entre $39$ instâncias de fluxo; os demais $301$ fluxos
+adormecidos incorrem em \textbf{zero} instruções.
+
+Ordenar essas $47$ fichas executáveis através do heap estrito de prioridades em 5 níveis
+exige $0{,}06\,\mathrm{ms}$. Executar seus predicados de gateway compilados em Wasmtime
+livres de ponto flutuante e suas transições de tarefa de serviço (em média $3\,400$
+instruções WASM medidas por combustível por ficha ativa) consome $0{,}84\,\mathrm{ms}$.
+Montar as $14$ mutações resultantes de garantia L3, $3$ renovações L2 de
+\texttt{ActuationEnvelopeV1} e $2$ notificações ascendentes de rendimento sobre
+\texttt{l4\_l5.sock} em um único WriteBatch atômico do RocksDB sobre \texttt{l3\_l4.sock}
+consome $1{,}28\,\mathrm{ms}$. O tempo total de relógio de parede para o Tique
+\texttt{1,482,910} é de \textbf{$2{,}18\,\mathrm{ms}$}---abaixo de $2{,}5\,\mathrm{ms}$ do
+orçamento de tique de $100\,\mathrm{ms}$, deixando $97{,}82\%$ de capacidade ociosa de CPU em
+um único núcleo Cortex-A76, conforme discriminado na Tabela~\ref{tab:stage2-tick-profile}.
+
+\begin{table}[htbp]
+\centering
+\caption{Perfil de execução em microssegundos do Tique \texttt{1,482,910} em um nó do Estágio~2 ($N = 340$ fluxos concorrentes).}
+\label{tab:stage2-tick-profile}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llrr@{}}
+\toprule
+\textbf{Fase do Tique} & \textbf{Mecanismo Determinístico} & \textbf{Escopo Ativo} & \textbf{Tempo de Parede ($\mu\mathrm{s}$)} \\
+\midrule
+1. Drenagem de Quadros de Entrada & Leitura \texttt{SOCK\_SEQPACKET} de \texttt{l3\_l4.sock} \& \texttt{l4\_l5.sock} & $26$ eventos & $112\,\mu\mathrm{s}$ \\
+2. Avanço da Roda de Tempo & Retirada de encaixe da roda de bitset HLC hierárquica & $6$ temporizadores & $38\,\mu\mathrm{s}$ \\
+3. Correspondência de Assinaturas & Consulta em hash invertido (\texttt{sig:*}, $\kappa$, faixas L2) & $39 / 340$ instâncias & $64\,\mu\mathrm{s}$ \\
+4. Ordenação do Heap de Prioridade & Ordenação em min-heap lexicográfico de 5 níveis & $47$ fichas executáveis & $60\,\mu\mathrm{s}$ \\
+5. Passo de Bytecode \& WASM & Transições Wasmtime livres de float medidas por combustível & $159\,800$ ops totais & $842\,\mu\mathrm{s}$ \\
+6. Checagem de Ordem de Concessão & Validação canônica de travas de recursos $\prec_{\mathrm{res}}$ & $14$ travas em garantia & $86\,\mu\mathrm{s}$ \\
+7. Efetivação Atômica \& IPC & WriteBatch coalescido no RocksDB + rendimentos \texttt{l4\_l5.sock} & $19$ quadros de saída & $978\,\mu\mathrm{s}$ \\
+\midrule
+\textbf{Execução Total do Tique} & \textbf{97,82\% de Folga Térmica Ociosa Restante} & \textbf{340 Quadros Concorrentes} & \textbf{2.180 $\mu\mathrm{s}$ ($2{,}18\,\mathrm{ms}$)} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{Isolamento de Coortes Multi-Instância e Parametrização de Cultivares}
+
+Um motor crítico da densidade de fluxos em nó único é a \emph{parametrização
+multi-instância}: rodar dezenas de instâncias concorrentes exatamente do mesmo bytecode BPMN
+compilado (\texttt{workflow\_def\_cid}) sobre entidades físicas e parâmetros biológicos
+distintos. Nos primeiros protótipos do Oasis, uma checagem ingênua \texttt{HasWorkflow(wf\_id)}
+restringia o nó a uma única instância global por definição de fluxo, tornando impossível
+cultivar quatro canteiros elevados escalonados ou fermentar seis potes sequenciais de
+conserva simultaneamente.
+
+Na arquitetura ratificada da Camada~4, \texttt{workflow\_def\_cid} é puramente um segmento
+de código imutável, análogo a uma seção \texttt{.text} ELF, enquanto toda instância criada
+recebe um \texttt{instance\_id} exclusivo de 64 bits vinculado a um
+\texttt{scope\_entity\_id} físico específico (como \texttt{bed:north\_terrace\_01} vs.\
+\texttt{bed:north\_terrace\_02}) e a um CID imutável de parâmetro de entrada JSON-LD
+\parencite{w3c2020jsonld}. Em \texttt{pea\_garden\_and\_soup\_lifecycles.bpmn.json}, o
+parâmetro de entrada \texttt{cultivar\_id} vincula especificações de
+\texttt{fabaceae\_cultivars.jsonld}---como \texttt{min\_growth\_temp\_mk},
+\texttt{target\_min\_vwc\_bp}, \texttt{irrigation\_dose\_ml},
+\texttt{fixes\_atmospheric\_n2} e \texttt{trellis\_ridge\_height\_mm}---diretamente em
+encaixes de estado L3 chaveados por \texttt{(scope\_entity\_id, prop\_hash)}. Assim, o
+Canteiro~01 pode executar uma cultivar de maturação rápida de \emph{Pisum sativum}
+exigindo tutores de $1\,650\,\mathrm{mm}$ ao lado do Canteiro~02 rodando uma coorte de fava
+de inverno fixadora de nitrogênio, compartilhando $100\%$ de suas páginas de instruções WASM
+compiladas enquanto mantêm zero interferência cruzada em seus registradores de rizosfera na
+L3.
+
+\section{Coreografia Intranó Mediada (Zero Espaguete Ponto a Ponto)}
+\label{sec:mediated-choreography}
+
+A execução em alta densidade ainda colapsaria em fragilidade de software se fluxos pudessem
+alcançar o estado interno uns dos outros. Em orquestradores convencionais orientados a
+objetos ou em espaguete de atores \parencite{agha1986actors}, um fluxo controlador da
+microrrede pode manter uma referência direta para o fluxo da plaina de marcenaria e para o
+fluxo do caldo de ossos a fim de estrangular seu consumo de potência, enquanto o fluxo da
+sopa muta diretamente o contador de colheita de um fluxo da horta. Em um sistema de $N$
+fluxos concorrentes, o acoplamento irrestrito em pares cria até $N(N-1)$ canais de
+interação com estado, destruindo a verificação modular
+\parencite{petri1962kommunikation,dennis1966programming} e tornando a reprodução
+determinística após falha impossível sempre que a ordem de chegada oscila.
+
+A Camada~4 elimina na raiz o acoplamento direto interfluxos. Toda instância de fluxo
+executa dentro de uma caixa de areia isolada de memória linear WebAssembly
+\parencite{haas2017wasm} com zero ponteiros de heap compartilhados, zero visibilidade da
+tabela ambiente de processos e zero importações RPC fluxo-para-fluxo. Toda coordenação
+intranó é mediada exclusivamente através da Camada~3 (\texttt{col-storaged}) e da Camada~5
+(\texttt{col-kmsd}) por meio de três primitivas estritamente tipadas de coreografia BPMN~2.0
+\parencite{omg2011bpmn,chinosi2012bpmn}.
+
+\begin{definition}[Os Três Canais Canônicos de Coreografia Intranó]
+\label{def:three-choreography-channels}
+Seja $\mathcal{W} = \{W_1, \dots, W_N\}$ o conjunto de instâncias ativas de fluxos
+hospedadas em um único nó na época $\tau$ do Relógio Lógico Híbrido. Qualquer influência
+causal de $W_i$ sobre $W_j$ ($i \neq j$) deve atravessar um de três canais mediados:
+\begin{enumerate}
+    \item \textbf{Sinais de Difusão da Camada~3 (\texttt{sig:*}):} Fatos de predicado de
+        estado um-para-muitos efetivados na tabela de registradores de sinal da L3 sob um
+        espaço de nomes canônico (por exemplo, \texttt{sig:solar\_curtailment\_tier3},
+        \texttt{sig:smoke\_aqi\_breach}, \texttt{sig:quiet\_hours\_active}). O emissor
+        $W_i$ nada sabe sobre o conjunto de assinantes $\mathcal{S}(\texttt{sig:*})$; o
+        \texttt{col-storaged} desperta todos os eventos de captura e subprocessos de evento
+        inscritos atomicamente na fronteira do tique seguinte.
+    \item \textbf{Fluxos de Mensagem Correlacionados Ponto a Ponto ($\kappa$):} Envelopes
+        de mensagem BPMN assíncronos um-para-um roteados por meio de uma caixa postal
+        imutável de correlação na L3 indexada por uma Chave de Correlação determinística
+        \texttt{SHA-256} de $256$ bits:
+    \begin{equation}
+    \label{eq:correlation-key}
+    \kappa = \mathrm{H}\bigl(\texttt{lot\_cid} \parallel \texttt{stage\_id} \parallel \texttt{epoch\_hlc}\bigr) \in \{0,1\}^{256}
+    \end{equation}
+    onde $\texttt{lot\_cid}$ identifica o artefato de lote físico ou lógico endereçado por
+    conteúdo, $\texttt{stage\_id}$ nomeia o estágio canônico de entrega e
+    $\texttt{epoch\_hlc}$ fixa a janela do Relógio Lógico Híbrido. Um nó lançador em $W_i$
+    deposita uma carga IPLD imutável sob $\kappa$; exatamente o único nó capturador em $W_j$
+    registrado para $\kappa$ a consome.
+    \item \textbf{Subprocessos de Evento BPMN Interruptivos vs.\ Não Interruptivos:} Escopos
+        reativos embutidos dentro de uma definição de fluxo
+        \parencite{harel1987statecharts,omg2011bpmn} disparados por um predicado
+        \texttt{sig:*}, mensagem $\kappa$ ou limiar de telemetria L2:
+    \begin{itemize}
+        \item Um subprocesso de evento \emph{não interruptivo} (\texttt{is\_interrupting == 0})
+            ativa um bit secundário no bitset \texttt{active\_tokens} de $64$ bits da
+            instância, executando um ajuste auxiliar (como atenuar a potência da camisa de
+            aquecimento ou registrar um aviso acústico) enquanto a ficha primária do
+            processo prossegue sem perturbação.
+        \item Um subprocesso de evento \emph{interruptivo} (\texttt{is\_interrupting == 1})
+            limpa atomicamente todos os bits ativos na máscara de bitset do escopo envolvente,
+            libera travas digitais do Regime~1 ou dispara estacionamento de salvamento físico
+            do Regime~2 e transfere o controle exclusivo de execução ao tratador de
+            fronteira.
+    \end{itemize}
+\end{enumerate}
+\end{definition}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+    font=\footnotesize,
+    >=Latex,
+    pool/.style={draw=black!75, rounded corners=3pt, fill=gray!5, inner sep=6pt},
+    l3box/.style={draw=blue!65!black, thick, rounded corners=3pt, fill=blue!5, align=center, minimum height=1.05cm},
+    nodebox/.style={draw=black!70, rounded corners=2pt, fill=white, align=center, inner sep=4pt, minimum height=0.72cm},
+    subint/.style={draw=red!70!black, thick, rounded corners=2pt, fill=red!6, align=center, inner sep=4pt},
+    subnon/.style={draw=teal!75!black, dashed, thick, rounded corners=2pt, fill=teal!6, align=center, inner sep=4pt}
+]
+    % Fluxos superiores: W_a (Microrrede/AQI) e W_b (Colheita Horta de Ervilhas)
+    \node[pool, minimum width=6.3cm, minimum height=2.1cm] (wa_pool) at (-3.6, 2.5) {};
+    \node[anchor=north west, font=\scriptsize\bfseries] at ($(wa_pool.north west)+(0.1,-0.06)$) {$W_a$: Sentinela de Microrrede \& AQI (Autonômico)};
+    \node[nodebox] (wa_throw1) at (-3.6, 2.55) {Lançar \texttt{sig:solar\_curtailment\_tier3}};
+    \node[nodebox] (wa_throw2) at (-3.6, 1.75) {Lançar \texttt{sig:smoke\_aqi\_breach}};
+
+    \node[pool, minimum width=6.3cm, minimum height=2.1cm] (wb_pool) at (3.6, 2.5) {};
+    \node[anchor=north west, font=\scriptsize\bfseries] at ($(wb_pool.north west)+(0.1,-0.06)$) {$W_b$: Colheita da Horta (\texttt{wf.garden.harvest})};
+    \node[nodebox] (wb_send) at (3.6, 2.55) {Creditar Lote \& Lançar Msg $\kappa$};
+    \node[subint] (wb_aqi) at (3.6, 1.72) {Subprocesso Interruptivo: Aborto Externo};
+
+    % Barramento intermediário: Camada 3 col-storaged
+    \node[l3box, minimum width=13.5cm] (l3_bus) at (0, 0.05) {
+        \textbf{Barramento de Coreografia Mediada da Camada~3 (\texttt{col-storaged} sobre \texttt{l3\_l4.sock})}\\[2pt]
+        Tabela de Sinais em Difusão (\texttt{sig:*}) \quad $\vert$ \quad Caixa Postal de Correlação SHA-256 $\kappa = \mathrm{H}(\texttt{lot\_cid}\parallel\texttt{stage\_id}\parallel\texttt{epoch\_hlc})$
+    };
+
+    % Fluxo inferior: W_c (Caldeirão de Caldo e Sopa da Cozinha)
+    \node[pool, minimum width=13.5cm, minimum height=2.35cm] (wc_pool) at (0, -2.55) {};
+    \node[anchor=north west, font=\scriptsize\bfseries] at ($(wc_pool.north west)+(0.12,-0.06)$) {$W_c$: Caldeirão de Caldo e Sopa da Cozinha (\texttt{wf.soup.prep\_and\_simmer}) --- Zero Ponteiros Mutáveis para $W_a, W_b$};
+    \node[nodebox, text width=3.6cm] (wc_catch) at (-4.3, -2.55) {Capturar Msg $\kappa$\\Travar \texttt{pea\_harvest\_500g}};
+    \node[nodebox, text width=3.2cm] (wc_simmer) at (0.0, -2.55) {Ficha Primária:\\Ferver $\ge 347\,150\,\mathrm{mK}$};
+    \node[subnon, text width=4.0cm] (wc_nonint) at (4.4, -2.55) {Subprocesso Não Interruptivo:\\Reduzir Aquecedor $650\,\mathrm{W} \to 280\,\mathrm{W}$};
+
+    % Setas
+    \draw[->, thick, blue!70!black] (wa_throw1.south) -- (-4.8, 0.58);
+    \draw[->, thick, red!70!black] (wa_throw2.south) -- (-2.4, 0.58);
+    \draw[->, thick, violet!80!black] (wb_send.south) -- (2.2, 0.58);
+    \draw[->, thick, red!70!black] (4.8, 0.58) -- (wb_aqi.south);
+
+    \draw[->, thick, violet!80!black] (-4.3, -0.48) -- (wc_catch.north);
+    \draw[->, thick] (wc_catch.east) -- (wc_simmer.west);
+    \draw[->, thick, teal!75!black, dashed] (4.4, -0.48) -- (wc_nonint.north);
+\end{tikzpicture}
+\caption{Coreografia intranó mediada através de três fluxos ($W_a, W_b, W_c$). Todas as difusões de sinal (\texttt{sig:*}) e entregas de mensagem correlacionadas por $\kappa$ trafegam exclusivamente através da Camada~3 (\texttt{col-storaged}), acionando tanto abortos interruptivos de segurança quanto subprocessos não interruptivos de redução de exergia.}
+\label{fig:mediated-choreography}
+\end{figure}
+
+A Figura~\ref{fig:mediated-choreography} ilustra como todas as três primitivas cooperam sem
+um único ponteiro cruzado entre fluxos. Quando a cobertura de nuvens à tarde dispara
+\texttt{sig:solar\_curtailment\_tier3}, o subprocesso de evento não interruptivo de $W_c$
+reduz o caldeirão de indução do cozimento reforçado de $650\,000\,\mathrm{mW}$ para calor de
+manutenção com tampa fechada de $280\,000\,\mathrm{mW}$ sem abortar a sustentação da
+pasteurização de Bigelow. Inversamente, se fumaça de queimadas fizer o material particulado
+violar limites de segurança (\texttt{sig:smoke\_aqi\_breach}), o subprocesso de evento
+interruptivo de $W_b$ cancela imediatamente fichas de colheita manual ao ar livre para que
+os guardiões recuem para o interior, enquanto $W_c$ em ambiente fechado continua sua fervura
+branda com tampa selada sem perturbação.
+
+\begin{lstlisting}[language=C++, caption={Estruturas determinísticas de sinal intranó e correlação SHA-256 no \texttt{col-execd}.}]
+struct alignas(8) CorrelationKey256 {
+    uint64_t words[4]{0ULL, 0ULL, 0ULL, 0ULL}; // Resumo SHA-256 de 256 bits
+
+    [[nodiscard]] constexpr bool operator==(const CorrelationKey256& rhs) const noexcept {
+        return words[0] == rhs.words[0] && words[1] == rhs.words[1] &&
+               words[2] == rhs.words[2] && words[3] == rhs.words[3];
+    }
+};
+static_assert(sizeof(CorrelationKey256) == 32, "CorrelationKey256 must be 32 bytes.");
+
+// Leiaute canonico da pre-imagem com separacao de dominio hasheada em CorrelationKey256:
+// kappa = SHA256(lot_cid[32] || stage_id_u32 || pad_u32 || epoch_hlc_u64)
+struct alignas(8) CorrelationPreimageV1 {
+    uint8_t  lot_cid[32]{};                 // CID IPLD imutavel do lote
+    uint32_t stage_id{0U};                  // Enumerador canonico do estagio de entrega BPMN
+    uint32_t reserved_{0U};                 // Preenchimento explicito com zeros (sem vazamento)
+    uint64_t epoch_hlc{0ULL};               // Janela de correlacao do Relogio Logico Hibrido
+};
+static_assert(sizeof(CorrelationPreimageV1) == 48, "Preimage must be 48 bytes exact.");
+
+struct alignas(8) IntraNodeMessageEnvelope {
+    CorrelationKey256 correlation_key{};    // H(lot_cid || stage_id || epoch_hlc)
+    uint64_t          emitted_hlc{0ULL};    // Carimbo monotonico do Relogio Logico Hibrido
+    uint64_t          payload_ipld_cid_lo{0ULL};
+    uint64_t          payload_ipld_cid_hi{0ULL};
+    uint32_t          sender_wf_instance{0U};
+    uint16_t          target_stage_code{0U};
+    uint8_t           consumed{0U};
+    uint8_t           pad_{0U};
+};
+static_assert(sizeof(IntraNodeMessageEnvelope) == 64, "Envelope must fit 1 cache line.");
+
+struct alignas(8) EventSubprocessDescriptor {
+    uint64_t scope_clear_mask{0ULL};        // Mascara limpa quando is_interrupting == 1
+    uint32_t trigger_signal_hash{0U};       // Indice FNV-1a / CRC32C do predicado sig:*
+    uint16_t entry_node_index{0U};          // Bit alvo [0..63] no BpmnTokenFrame
+    uint8_t  is_interrupting{0U};           // 0 = auxiliar paralelo, 1 = cancela escopo
+    uint8_t  rearm_policy{0U};              // 0 = disparo unico por escopo, 1 = rearme por borda
+};
+static_assert(sizeof(EventSubprocessDescriptor) == 16, "Subprocess descriptor is 16 bytes.");
+\end{lstlisting}
+
+\begin{theorem}[Determinismo e Isolamento da Coreografia Intranó Mediada]
+\label{thm:mediated-choreography}
+Suponha que $N$ instâncias concorrentes de fluxos $\mathcal{W} = \{W_1, \dots, W_N\}$
+executem no \texttt{col-execd} sob a ABI de hospedeiro WASM confinada por capacidades,
+comunicando-se estritamente via difusões \texttt{sig:*} da Camada~3, envelopes de mensagem
+correlacionados por $\kappa$ (Equação~\ref{eq:correlation-key}) e subprocessos de evento
+BPMN. Então:
+\begin{enumerate}
+    \item \textbf{Isolamento Espacial de Memória:} Nenhuma falha, armadilha (\textit{trap})
+        ou exaustão de combustível em $W_i$ pode corromper o \texttt{BpmnTokenFrame} ou a
+        memória linear WASM de qualquer $W_j$ ($j \neq i$).
+    \item \textbf{Comutatividade Confluente na Fronteira de Tique:} Para qualquer conjunto de
+        sinais e mensagens $\kappa$ emitidos durante o tique $t$, o estado pós-tique
+        resultante $\Sigma_{t+1}$ no tique $t+1$ é univocamente determinado e independente da
+        ordem de avaliação intratique entre emissores concorrentes de igual prioridade.
+    \item \textbf{Complexidade Linear de Despertar:} Despachar $M$ eventos emitidos no
+        tique $t$ exige tempo $\mathcal{O}\bigl(\sum_{m=1}^M |\mathrm{Sub}(e_m)|\bigr)$ e
+        zero varreduras de instâncias adormecidas não inscritas.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+A Parte (1) decorre da checagem de limites imposta em hardware das memórias lineares
+disjuntas do Wasmtime combinada à ausência de importações de hospedeiro entre instâncias: um
+módulo WASM só consegue emitir intenções serializadas em seu buffer de saída por instância,
+o qual é descartado atomicamente se o módulo cair em armadilha ou esgotar sua cota de
+combustível antes de retornar \texttt{COMMIT}.
+
+Para a Parte (2), observe que todas as asserções \texttt{sig:*} e envelopes $\kappa$ de
+saída emitidos durante o tique $t$ são preparados contra o instantâneo L3 pré-tique
+$\Sigma_t$ e tornados visíveis aos assinantes estritamente na transição de barreira
+$t \to t+1$. Sinais de difusão são predicados booleanos monotônicos idempotentes dentro de
+uma época HLC ($\texttt{sig:X} \lor \texttt{sig:X} = \texttt{sig:X}$), portanto asserções
+concorrentes comutam. Para mensagens ponto a ponto, a resistência à colisão de
+\texttt{SHA-256} sobre a pré-imagem de largura fixa de 48 bytes
+$(\texttt{lot\_cid}, \texttt{stage\_id}, \texttt{epoch\_hlc})$ assegura que lotes físicos ou
+estágios de duto distintos mapeiem para chaves disjuntas $\kappa_1 \neq \kappa_2$; se dois
+ramos dentro de um fluxo tentarem emitir o mesmo $\kappa$ na mesma época, a regra CAS de
+primeiro escritor na L3 os ordena deterministicamente pela ordem lexical
+\texttt{(workflow\_instance\_id, node\_index)}. Em $t+1$, cada assinante avalia sua
+transição interruptiva (\texttt{frame.bits = (frame.bits \& \textasciitilde clear\_mask) |
+(1ULL << entry)}) ou não interruptiva (\texttt{frame.bits |= (1ULL << entry)}) puramente
+sobre seu próprio \texttt{BpmnTokenFrame}, produzindo um estado único $\Sigma_{t+1}$.
+
+Para a Parte (3), o \texttt{col-storaged} mantém um índice de hash invertido mapeando cada
+\texttt{signal\_hash} registrado e chave de correlação ativa $\kappa$ diretamente para os
+encaixes \texttt{instance\_id} dos assinantes. Assim, a propagação de despertar toca
+estritamente a lista ativa de assinantes $\mathrm{Sub}(e_m)$ sem varrer fluxos dormentes.
+\end{proof}
+
+\section{BOM Recursiva e DAGs de Dependência por Falta de Estoque}
+\label{sec:recursive-bom-dags}
+
+Enquanto sinais de difusão e mensagens correlacionadas por $\kappa$ coordenam pares ativos,
+a produção física em um nó soberano é igualmente movida por \emph{déficits materiais
+baseados em puxada}. No pacote vivo de fluxos
+\texttt{pea\_garden\_and\_soup\_lifecycles.bpmn.json}, fluxos jamais embutem chamadas
+procedurais rígidas para iniciar fornecedores a montante. Em vez disso, todo fluxo começa sua
+fase material com uma checagem atômica de garantia na L3
+(\texttt{L3\_QUERY\_AND\_LOCK\_INVENTORY}) sobre \texttt{l3\_l4.sock}. Quando falta um lote
+de insumo ou ferramenta, o fluxo segue um ramo de gateway exclusivo até um
+\texttt{IntermediateThrowEvent} que emite \texttt{YIELD\_UPWARD\_L5} sobre
+\texttt{l4\_l5.sock}, estacionando sua ficha em \texttt{WAITING\_STOCK} enquanto a Camada~5
+(\texttt{col-kmsd}) resolve o suprimento conforme a política
+(\texttt{R0\_LOCAL\_WORKFLOWS}, \texttt{R1\_MESH\_PEERS} ou \texttt{L7\_LEGACY\_CHANNEL}).
+
+\subsection{Rastreando uma Cascata Intranó de Falta de Estoque em Múltiplos Saltos}
+
+Considere o que se desenrola em um único nó quando um guardião solicita sopa noturna de
+ervilha partida (\texttt{need:pea\_soup}) sob a política local \texttt{R0\_LOCAL\_WORKFLOWS}
+antes que a despensa ou a estante de ferramentas estejam abastecidas:
+
+\begin{enumerate}
+    \item \textbf{Falta Culinária em Garantia a Jusante (\texttt{soup\_workflow}):} A Camada~5
+        instancia \texttt{wf.soup.gather\_or\_procure\_inputs}. Sua tarefa de serviço
+        consulta a L3 por \texttt{pea\_harvest\_500g} (\texttt{item.split\_peas\_dry}),
+        \texttt{mirepoix\_roots}, \texttt{bone\_broth} e um caldeirão higienizado
+        (\texttt{clean\_pot}). Encontrando zero ervilhas secas e uma panela suja, a L3
+        aborta a trava parcial (\texttt{escrow\_locked == false}). O fluxo emite
+        \texttt{YIELD\_UPWARD\_L5} declarando os déficits \texttt{need:split\_peas} e
+        \texttt{need:clean\_pot} e suspende-se limpamente sem gastar ciclos de CPU.
+    \item \textbf{Instanciação Intermediária de Louça e Agronomia:} Recebendo
+        \texttt{YIELD\_UPWARD\_L5} sobre \texttt{l4\_l5.sock}, o \texttt{col-kmsd} cria
+        \texttt{dish\_sanitization\_workflow} na cozinha e \texttt{garden\_workflow}
+        (\texttt{wf.garden.irrigate\_and\_weed\_manual} $\to$
+        \texttt{wf.garden.harvest\_pods\_and\_roots}) no canteiro do quintal.
+    \item \textbf{Déficit Aninhado de Ferramenta de Transporte (\texttt{garden\_workflow}):}
+        Enquanto \texttt{garden\_workflow} prepara-se para transportar $10\,000\,\mathrm{mL}$
+        de água da cisterna para elevar a umidade da zona radicular acima de
+        \texttt{target\_min\_vwc\_bp}, \texttt{HaulingPhysics} avalia a Lei~1
+        (\texttt{kBarehandLiquidMaxMl == 0}): transportar líquidos com as mãos nuas é
+        fisicamente impossível (\texttt{IMPOSSIBLE\_NEEDS\_LIQUID\_VESSEL}). Consultar a
+        L3 por \texttt{watering\_can\_tool} retorna falta de estoque. Consequentemente, o
+        próprio \texttt{garden\_workflow} emite \texttt{YIELD\_UPWARD\_L5} para
+        \texttt{need:watering\_can\_tool} e estaciona em \texttt{WAITING\_STOCK}.
+    \item \textbf{Resolução por Fabricação a Montante (\texttt{garage\_workflow}):} A Camada~5
+        despacha \texttt{garage\_fab\_workflow} na bancada da oficina. Todo insumo de chapa
+        metálica/marcenaria está presente na L3; o guardião fabrica e credita
+        \texttt{watering\_can\_tool} na L3.
+    \item \textbf{Desbloqueio em Cascata de Baixo para Cima:} Creditar
+        \texttt{watering\_can\_tool} dispara a \texttt{L3WatchSubscription} de
+        \texttt{garden\_workflow}. O guardião (ou válvula de gotejamento L2) irriga o
+        canteiro, colhe vagens maduras, cura ervilhas partidas abaixo de $1\,400\,\mathrm{bp}$
+        de umidade e credita \texttt{pea\_harvest\_500g} na L3 ao lado do
+        \texttt{clean\_pot} já creditado. Por fim, \texttt{soup\_workflow} desperta,
+        adquire sua BOM completa atomicamente e cozinha a sopa em fogo brando.
+\end{enumerate}
+
+Quando múltiplos fluxos a jusante encontram simultaneamente déficits do mesmo
+precursor---por exemplo, quando tanto \texttt{soup\_workflow} (precisando de
+$600\,\mathrm{g}$ de ervilha partida seca) quanto um compromisso de troca de sementes do
+bairro (precisando de $400\,\mathrm{g}$) emitem \texttt{YIELD\_UPWARD\_L5} durante a mesma
+manhã---a Camada~5 coalesce seus déficits contra o rendimento esperado do lote ativo de
+\texttt{garden\_workflow} ($1\,500\,\mathrm{g}$ em
+\texttt{wf.garden.shell\_dry\_and\_turn\_bed}). Em vez de criar plantios duplicados
+redundantes, a Camada~5 vincula ambos os consumidores em espera à mesma coorte a montante
+por meio de reservas fracionárias L3 ($600\,\mathrm{g} + 400\,\mathrm{g} \le 1\,500\,\mathrm{g}$),
+transformando uma árvore de déficits em um verdadeiro \texttt{DAG} em diamante. Somente
+quando a demanda acumulada a jusante excede o rendimento do lote em curso é que a Camada~5
+instancia uma segunda coorte de canteiro ou escalona o déficit residual $R_1$ para pares do
+bairro.
+
+\subsection{O Paradoxo da Ecologia Circular e Ausência de Ciclos em BOM Temporal}
+
+À primeira vista, a expansão recursiva de \texttt{BOM} levanta uma objeção teórica
+profunda. A agroecologia regenerativa é intencionalmente \emph{circular}
+\parencite{odum1971,georgescu1971}: ferver caldo de ervilha gera $180\,\mathrm{g}$ de
+cascas e aparas (\texttt{peelings\_to\_compost\_g}), que alimentam larvas \texttt{BSFL} e
+tambores de compostagem termofílica (\texttt{wf.compost.thermophilic\_batch}), que produzem
+\texttt{item.thermophilic\_compost} exigido por \texttt{wf.garden.plow\_and\_amend\_soil}
+para cultivar as ervilhas exigidas por \texttt{soup\_workflow}! Em um grafo estático de tipos
+de itens $G_{\mathrm{type}}$, o ciclo
+\[
+\texttt{pea\_soup} \longrightarrow \texttt{split\_peas} \longrightarrow \texttt{compost} \longrightarrow \texttt{kitchen\_scraps} \longrightarrow \texttt{pea\_soup}
+\]
+é manifestamente cíclico. Em um orquestrador ingênuo que resolva faltas de estoque sobre
+tipos estáticos de itens sem linhagem temporal, \texttt{soup\_workflow} esperando por
+\texttt{garden\_workflow} esperando por \texttt{compost\_workflow} esperando por restos de
+\texttt{soup\_workflow} formaria um interbloqueio clássico de Coffman por espera circular
+\parencite{coffman1971deadlocks}!
+
+A Camada~4 e a Camada~5 impedem que laços metabólicos circulares jamais induzam ciclos de
+execução indexando toda dependência material sobre \emph{coortes de lote monotonicamente
+crescentes no Relógio Lógico Híbrido (\texttt{HLC})} \parencite{lamport1978time,kulkarni2014logical}.
+
+\begin{theorem}[Ausência de Ciclos no DAG Temporal de BOM]
+\label{thm:temporal-bom-dag}
+Seja $G_{\mathrm{type}} = (I, E_{\mathrm{type}})$ um esquema possivelmente cíclico de
+transformação material sobre classes de itens $I$, onde subprodutos metabólicos de
+processos a jusante regeneram insumos para processos a montante. Na Pilha Soberana, toda
+instância de fluxo $W \in \mathcal{W}$ é parametrizada por uma época-alvo estritamente
+limitada de realização $\tau_{\mathrm{due}}(W)$ no domínio totalmente ordenado HLC
+$(\mathcal{T}, <_{\mathrm{HLC}})$, e todo lote físico de inventário $\ell$ efetivado na
+Camada~3 carrega um carimbo imutável de criação $\tau_{\mathrm{born}}(\ell) \in \mathcal{T}$.
+Sob a \textbf{Regra de Suprimento por Precursor Causal}---que ordena que qualquer subfluxo
+a montante $W_{\mathrm{up}}$ criado para satisfazer um déficit de $W_{\mathrm{down}}$ deva
+satisfazer
+\begin{equation}
+\label{eq:causal-precursor-rule}
+\tau_{\mathrm{now}} <_{\mathrm{HLC}} \tau_{\mathrm{due}}(W_{\mathrm{up}}) + \Delta_{\min}(W_{\mathrm{down}}) \le_{\mathrm{HLC}} \tau_{\mathrm{due}}(W_{\mathrm{down}})
+\end{equation}
+com tempo de antecedência mínimo estritamente positivo da transformação
+$\Delta_{\min}(W_{\mathrm{down}}) > 0$, recuando para estoque já efetivado
+$\tau_{\mathrm{born}}(\ell) \le_{\mathrm{HLC}} \tau_{\mathrm{now}}$ ou insumos externos de
+gênese \texttt{R1\_MESH} / \texttt{L7\_FALLBACK} sempre que a folga restante for
+insuficiente---o grafo de dependências em execução $G_{\mathrm{BOM}} = (\mathcal{W}, E_{\mathrm{wait}})$
+é um Grafo Acíclico Dirigido (\texttt{DAG}) finito em todo tique.
+\end{theorem}
+
+\begin{proof}
+Suponha por contradição que em algum tique de execução com relógio atual $\tau_{\mathrm{now}}$,
+a relação ativa de espera $E_{\mathrm{wait}}$ contenha um ciclo dirigido de instâncias
+suspensas de fluxos:
+\[
+W_0 \xrightarrow{\text{espera}} W_1 \xrightarrow{\text{espera}} W_2 \xrightarrow{\text{espera}} \cdots \xrightarrow{\text{espera}} W_k = W_0 \qquad (k \ge 1),
+\]
+onde $(W_r, W_{r+1}) \in E_{\mathrm{wait}}$ denota que $W_r$ emitiu
+\texttt{YIELD\_UPWARD\_L5} e está bloqueado aguardando um lote futuro de saída a ser
+produzido por $W_{r+1}$. Pela Regra de Suprimento por Precursor Causal
+(Equação~\ref{eq:causal-precursor-rule}), toda aresta $(W_r, W_{r+1}) \in E_{\mathrm{wait}}$
+impõe:
+\[
+\tau_{\mathrm{due}}(W_{r+1}) \le_{\mathrm{HLC}} \tau_{\mathrm{due}}(W_r) - \Delta_{\min}(W_r).
+\]
+Como toda transformação física exige ao menos um tique de $100\,\mathrm{ms}$ do
+orquestrador ($\Delta_{\min}(W_r) \ge 1\text{ tique} > 0$), obtemos a desigualdade estrita
+$\tau_{\mathrm{due}}(W_{r+1}) <_{\mathrm{HLC}} \tau_{\mathrm{due}}(W_r)$ para todo
+$0 \le r < k$. Pela transitividade da ordem total estrita $<_{\mathrm{HLC}}$ sobre Relógios
+Lógicos Híbridos de 64 bits:
+\[
+\tau_{\mathrm{due}}(W_0) = \tau_{\mathrm{due}}(W_k) <_{\mathrm{HLC}} \cdots <_{\mathrm{HLC}} \tau_{\mathrm{due}}(W_1) <_{\mathrm{HLC}} \tau_{\mathrm{due}}(W_0),
+\]
+contradizendo a irreflexividade ($\tau_{\mathrm{due}}(W_0) \not<_{\mathrm{HLC}} \tau_{\mathrm{due}}(W_0)$).
+Além disso, como $\tau_{\mathrm{due}}(W_r) >_{\mathrm{HLC}} \tau_{\mathrm{now}}$ e cada
+salto decrementa a folga inteira finita em HLC $\tau_{\mathrm{due}} - \tau_{\mathrm{now}}$
+em pelo menos $\Delta_{\min} \ge 1$, qualquer cadeia recursiva de
+\texttt{YIELD\_UPWARD\_L5} termina em no máximo
+$\lfloor (\tau_{\mathrm{due}}(W_0) - \tau_{\mathrm{now}}) / \min \Delta_{\min} \rfloor$
+passos, onde o déficit folha ou trava o composto já existente da Coorte $(g-1)$
+($\tau_{\mathrm{born}}(\ell) \le_{\mathrm{HLC}} \tau_{\mathrm{now}}$) ou roteia para
+arranque via \texttt{R1\_MESH} / \texttt{L7\_FALLBACK}. Logo, $G_{\mathrm{BOM}}$ é finito e
+acíclico.
+\end{proof}
+
+Operacionalmente, o Teorema~\ref{thm:temporal-bom-dag} desenrola a ecologia circular em
+uma hélice espiral através das gerações: a sopa da Coorte $g$ consome ervilhas da Coorte
+$g$ cultivadas no composto da Coorte $(g-1)$ derivado das aparas de sopa da Coorte $(g-1)$,
+enquanto a gênese do Dia~1 inicializa o composto da Coorte $0$ por ofertas excedentes
+\texttt{R1\_MESH} de vizinhança (como os tambores de compostagem termofílica do Comuns
+Vila Ipê no Alto Tietê) ou matéria orgânica via \texttt{L7\_FALLBACK}.
+
+\subsection{Herança de Prioridade Através das Arestas de Dependência}
+
+Grafos \texttt{BOM} acíclicos impedem interbloqueio, mas sem propagação de prioridade
+permanecem vulneráveis à \emph{inversão de prioridade} \parencite{liu1973scheduling}.
+Suponha que um fluxo de cozinha pós-parto de Nível~1 (\texttt{B\_baseline}) necessite de
+uma marmita térmica limpa ou de uma guarnição de silicone sobressalente fabricada por um
+fluxo de oficina cuja classificação intrínseca de domínio seja Nível~3
+(\texttt{Discricionário}). Se uma rajada de trabalhos de bairro de Nível~2
+(\texttt{MutualAid}) saturar a fila da oficina ou o orçamento de exergia, a tarefa de
+fabricação de Nível~3 morreria à míngua, paralisando indiretamente a refeição básica de
+cuidado de Nível~1!
+
+Para eliminar a inversão de prioridade entre fluxos desacoplados sem deixar que o
+\texttt{col-execd} invente política, a Camada~4 implementa \textbf{Herança Dinâmica de
+Prioridade} determinística sobre $G_{\mathrm{BOM}}$:
+
+\begin{invariant}[Monotonicidade da Herança de Prioridade em DAG]
+\label{inv:priority-inheritance}
+Seja $P_0(W) \in \{0, 1, 2, 3, 4\}$ o nível constitucional intrínseco de prioridade atribuído
+pela Camada~5 na instanciação ($0 = \texttt{F\_eco}$, $1 = \texttt{B\_baseline}$, $2 =
+\texttt{MutualAid}$, $3 = \texttt{Discretionary}$, $4 = \texttt{L7\_Export}$, onde inteiros
+numericamente menores denotam maior urgência). Sempre que uma aresta ativa de espera
+$(W_{\mathrm{downstream}}, W_{\mathrm{upstream}}) \in E_{\mathrm{wait}}$ existir em
+$G_{\mathrm{BOM}}$, a prioridade efetiva de escalonamento
+$P_{\mathrm{eff}}(W_{\mathrm{upstream}})$ é atualizada recursivamente através de todas as
+arestas ancestrais:
+\begin{equation}
+\label{eq:priority-inheritance}
+P_{\mathrm{eff}}(W_{\mathrm{upstream}}) \leftarrow \min\Bigl(\, P_0(W_{\mathrm{upstream}}),\; \min_{(W_d,\, W_{\mathrm{upstream}}) \in E_{\mathrm{wait}}} P_{\mathrm{eff}}(W_d) \,\Bigr).
+\end{equation}
+Imediatamente após a liquidação L3 do lote aguardado $\ell$ (excluindo a aresta de
+$E_{\mathrm{wait}}$), $P_{\mathrm{eff}}(W_{\mathrm{upstream}})$ recalcula-se a partir de
+seus dependentes ativos remanescentes, revertendo para $P_0(W_{\mathrm{upstream}})$ quando
+nenhum fluxo a jusante de maior prioridade o aguarda.
+\end{invariant}
+
+\begin{lstlisting}[language=C++, caption={Herança de prioridade em DAG com profundidade limitada em C++20 puramente inteiro.}]
+enum class PriorityTier : uint8_t {
+    TIER_0_ECO_FLOOR     = 0, // Invariantes ecologicos e de seguranca a vida
+    TIER_1_BASELINE_CARE = 1, // Nutricao R0, agua potavel, cuidado perinatal/idosos
+    TIER_2_MUTUAL_AID    = 2, // Compromissos de tratados de bairro R1 e BCC
+    TIER_3_DISCRETIONARY = 3, // Conforto local, melhorias de oficina, fab nao urgente
+    TIER_4_L7_EXPORT     = 4  // Comissoes de excedente para compensacao de contas
+};
+
+struct alignas(8) BomWaitEdge {
+    uint32_t downstream_wf_idx{0U}; // Indice do fluxo consumidor bloqueado
+    uint32_t upstream_wf_idx{0U};   // Indice do fluxo produtor
+};
+
+inline void RecomputeEffectivePriorities(
+    uint8_t* effective_tier,
+    const uint8_t* intrinsic_tier,
+    uint32_t wf_count,
+    const BomWaitEdge* edges,
+    uint32_t edge_count
+) noexcept {
+    for (uint32_t i = 0U; i < wf_count; ++i) {
+        effective_tier[i] = intrinsic_tier[i];
+    }
+    // Como G_BOM e um DAG finito comprovado (Teorema 4.2), a relaxacao converge
+    // em no maximo dag_depth <= wf_count passagens (tipicamente 2..4 passagens).
+    for (uint32_t pass = 0U; pass < wf_count; ++pass) {
+        bool changed = false;
+        for (uint32_t e = 0U; e < edge_count; ++e) {
+            const uint32_t down = edges[e].downstream_wf_idx;
+            const uint32_t up   = edges[e].upstream_wf_idx;
+            if (effective_tier[down] < effective_tier[up]) {
+                effective_tier[up] = effective_tier[down];
+                changed = true;
+            }
+        }
+        if (!changed) {
+            break;
+        }
+    }
+}
+\end{lstlisting}
+
+Como o Teorema~\ref{thm:temporal-bom-dag} garante que $G_{\mathrm{BOM}}$ é acíclico e raso
+(na prática, cadeias recursivas de \texttt{BOM} raramente ultrapassam profundidade $4$ ou
+$5$), \texttt{RecomputeEffectivePriorities} converge em microssegundos com zero alocação
+dinâmica de memória. Observe também a fronteira constitucional estrita: se elevar um fluxo
+de oficina do Nível~3 ao Nível~1 \texttt{B\_baseline} exigisse tocar reservas emergenciais
+de bateria reservadas exclusivamente para cargas de Nível~0/1, o \texttt{col-execd} só
+herda prioridade de escalonamento para tarefas explicitamente vinculadas pela autorização
+assinada \texttt{SubOrder\_Bind} da Camada~5 sobre \texttt{l4\_l5.sock}. Assim, um fluxo
+discricionário jamais consegue forjar uma dependência ascendente para subtrair exergia
+protegida, e a densidade de nó único escala limpamente para centenas de fluxos com
+isolamento comprovável, latência limitada e fechamento ecológico livre de interbloqueios.
+
+\section{A Cascata de Adaptação de Hardware BPMN em 3 Camadas e a Coreografia em Nó Envolvente Colocalizado (\texttt{CCI-4}, \texttt{CCI-5}, \texttt{D6}, \texttt{D8})}
+\label{sec:bpmn-hardware-cascade-and-envelope}
+
+A coreografia intranó de alta densidade enfrenta duas realidades físicas fundamentais assim
+que uma comunidade avança além de simulações idealizadas de laboratório. Primeiro, quando
+uma residência ou guilda instancia uma planta franqueada chave na mão ou bifurcada
+localmente a partir das Bibliotecas Soberanas (\texttt{CCI-5}, \texttt{D7})---``O Sistema
+Speedee sem o Aluguel''---a oficina ou cozinha local raramente possui o exato modelo
+nominal de máquina referenciado pelo autor original. Uma receita calibrada para uma
+masseira planetária de $20\,000\,\mathrm{mL}$ e um forno de lastro a vapor de
+$2\,400\,000\,\mathrm{mW}$ precisa rodar dentro de uma garagem ou cozinha comunitária
+improvisada equipada com uma masseira espiral de $10\,000\,\mathrm{mL}$, um forno de
+convecção de $1\,800\,000\,\mathrm{mW}$ ou uma panela de ferro fundido com tampa pesada.
+Na automação industrial quebradiça, qualquer incompatibilidade de capacidade ou geometria
+dispara uma exceção fatal em tempo de execução; na Pilha Soberana, o \texttt{col-execd}
+resolve deterministicamente a heterogeneidade de equipamentos locais por meio da
+\textbf{Cascata de Adaptação de Hardware BPMN em 3 Camadas da Camada~4} (\texttt{CCI-5},
+\texttt{D8}).
+
+Segundo, rejeitar o zoneamento monofuncional convencional significa que uma mesma casa ou
+edificação física abriga rotineiramente \textbf{nós sobrepostos policêntricos}
+(\texttt{CCI-4}, \texttt{D5}, \texttt{D6}): um Lar Comunitário $N=4$ (\texttt{Cenário
+Gamma}), um Estúdio Solo $N=1$ (\texttt{Cenário Zero} / \texttt{Cenário Lambda}) e uma
+Bancada de Fabricação $N=1$ (\texttt{Cenário Alpha}) compartilhando todos um único teto, um
+único Daemon Semântico local da Camada~6, um mesmo quadro elétrico principal de
+$9\,600\,000\,\mathrm{mW}$ ($9{,}6\,\mathrm{kW}$) e paredes divisórias internas comuns.
+Antes que qualquer passo de fluxo intranó possa energizar um fuso CNC de alto decibel ou
+uma bobina de indução de alta potência, ele deve coreografar sua pegada física de fronteira
+através do \textbf{Hipervisor de Nó Envolvente da Casa} cego ao domínio.
+
+\subsection{Formalizando a Cascata de Adaptação de Hardware BPMN em 3 Camadas}
+\label{subsec:three-tier-bpmn-cascade}
+
+Todo nó parametrizado de tarefa no Registro de Orquestração
+(\texttt{collective:ParameterizedBpmnTemplate}) especifica sua transformação exigida em
+invariantes intensivos e extensivos SI canônicos em ponto fixo de 64 bits em vez de números
+de peça específicos de fabricante: volume de lote exigido $V_{\mathrm{req}}$ ($\mathrm{mL}$)
+ou massa $M_{\mathrm{req}}$ ($\mathrm{mg}$), transferência de entalpia térmica ou mecânica
+exigida $\Delta H_{\mathrm{uJ}}$ ($\mu\mathrm{J}$), temperatura-alvo intensiva
+$T_{\mathrm{req}}$ ($\mathrm{mK}$) e se a transformação estequiométrica admite
+particionamento discreto de lote (\texttt{allow\_batch\_splitting}). Quando o
+\texttt{col-execd} vincula um requisito abstrato de tarefa a um descritor local de
+capacidade do Gêmeo Digital da Camada~2 (\texttt{ToolTwinCapabilityV50}) sobre
+\texttt{l3\_l4.sock}, ele avalia três níveis progressivos de resolução:
+
+\begin{enumerate}
+    \item \textbf{Nível 1 (\texttt{kTier1SiParameterScaled}) --- Escalonamento Automático de Parâmetros SI (Zero Intervenção Humana):}
+    Quando o gêmeo da ferramenta local da Camada~2 satisfaz o limiar físico intensivo
+    ($T_{\mathrm{req}} \le T_{\max,\mathrm{tool}}$) e corresponde ao arquétipo funcional, o
+    \texttt{col-execd} preserva intacta a topologia de subprocesso BPMN e escala parâmetros
+    extensivos diretamente em aritmética SI de 64 bits. Se o volume de lote exigido exceder
+    a capacidade do recipiente local ($V_{\mathrm{req}} > V_{\mathrm{tool}}$) e
+    \texttt{allow\_batch\_splitting == true}, o \texttt{col-execd} particiona a atividade
+    em $k$ sublotes serializados ou paralelos:
+    \begin{equation}
+    \label{eq:tier1-batch-split}
+    k = \left\lceil \frac{V_{\mathrm{req}}}{V_{\mathrm{tool}}} \right\rceil = \left\lfloor \frac{V_{\mathrm{req}} + V_{\mathrm{tool}} - 1}{V_{\mathrm{tool}}} \right\rfloor.
+    \end{equation}
+    Simultaneamente, como a potência canônica em miliwatts
+    ($1\,\mathrm{mW} = 10^{-3}\,\mathrm{J/s} = 10^{3}\,\mu\mathrm{J/s}$) e a duração em
+    milissegundos ($1\,\mathrm{ms} = 10^{-3}\,\mathrm{s}$) obedecem à identidade
+    dimensional exata
+    \begin{equation}
+    \label{eq:mw-ms-uj-identity}
+    1\,\mathrm{mW} \times 1\,\mathrm{ms} = 1\,\mu\mathrm{J} \qquad (\text{identidade inteira exata, fator de escala zero}),
+    \end{equation}
+    o \texttt{col-execd} integra a duração exata da rampa térmica ou mecânica por sublote
+    $\Delta t_{\mathrm{batch,ms}}$ e o orçamento total de exergia $E_{\mathrm{total,uJ}}$
+    (incorporando a sobrecarga parasitária de adaptador L2 do Estágio~I $P_{\mathrm{shim,mW}}$
+    e o Custo de Reposição Ecológica na Camada~3 $\lambda_{\mathrm{ERC}}$ por ciclo):
+    \begin{equation}
+    \label{eq:tier1-thermal-ramp}
+    \Delta t_{\mathrm{batch,ms}} = \left\lfloor \frac{\Delta H_{\mathrm{uJ}}}{P_{\mathrm{tool,mW}}} \right\rfloor, \qquad
+    E_{\mathrm{total,uJ}} = k \cdot \Delta H_{\mathrm{uJ}} + P_{\mathrm{shim,mW}} \cdot (k \cdot \Delta t_{\mathrm{batch,ms}}) + k \cdot \lambda_{\mathrm{ERC,uJ}}.
+    \end{equation}
+    Assim, um passo de sova de massa ou pasteurização de caldo de $20\,000\,\mathrm{mL}$
+    executa automaticamente como $k = 2$ sublotes de $10\,000\,\mathrm{mL}$ com durações
+    ajustadas de sustentação de rampa térmica e zero interrupção do operador.
+
+    \item \textbf{Nível 2 (\texttt{kTier2MacroActivitySpliced}) --- Substituição de Macroatividade via Grafo Ontológico:}
+    Quando o escalonamento escalar não consegue transpor uma incompatibilidade de
+    capacidade ou geometria---seja porque $T_{\mathrm{req}} > T_{\max,\mathrm{tool}}$,
+    porque uma montagem estrutural indivisível proíbe divisão de lote
+    (\texttt{allow\_batch\_splitting == false}) ou porque o arquétipo primário de ferramenta
+    está ausente---o \texttt{col-execd} consulta a réplica local na Camada~3 do Grafo
+    Ontológico (\texttt{collective:OntologicalArtifactGraph}) em busca de um substituto
+    aprovado de \texttt{collective:functionalEquivalenceClass}
+    (\texttt{has\_macro\_substitute\_available == true}). Como Call Activities do BPMN~2.0
+    encapsulam subfluxos atrás de contratos estritos de material de entrada/saída
+    \parencite{omg2011bpmn,grieves2014digital}, o \texttt{col-execd} emenda o DAG de
+    subfluxo funcionalmente equivalente (\texttt{macro\_substitute\_cid}) diretamente no
+    caminho ativo da ficha sem alterar o preparo a montante nem a embalagem a jusante:
+    \begin{itemize}
+        \item \emph{Equivalência de Selagem e Assamento Culinário:} Trocar um subprocesso de
+            selagem em chapa plana por indução por um subprocesso de assamento em forno de
+            convecção de alto fluxo de ar, ou substituir um subfluxo de forno comercial de
+            lastro com injeção de vapor por um subfluxo de retenção de vapor em panela
+            pesada de ferro fundido com tampa.
+        \item \emph{Equivalência de União Mecânica:} Trocar uma tarefa indisponível de
+            fechamento metálico \texttt{process:LaserSeamWeld} por
+            \texttt{macro:FlangedM6BoltedJointWithGasket} (furação de flange em furadeira de
+            bancada CNC em 3 passos, assentamento de junta EPDM e aperto calibrado com
+            torquímetro em $\mathrm{M6}$).
+    \end{itemize}
+
+    \item \textbf{Nível 3 (\texttt{kTier3TrueConstraintHardBlock}) --- Bloqueio Rígido por Restrição Real e Descompilação Ascendente de Diff Semântico:}
+    Somente quando nem o escalonamento SI de Nível~1 nem a macrosubstituição ontológica de
+    Nível~2 conseguem satisfazer uma lei física intensiva ou piso constitucional de
+    segurança alimentar/clínica é que o \texttt{col-execd} detém a ficha em um
+    \textbf{Bloqueio Rígido por Restrição Real de Nível~3}. Em vez de travar ou emitir um
+    código hexadecimal opaco de erro, o \texttt{col-execd} preenche o déficit exato de
+    capacidade SI (como \texttt{temp\_deficit\_mk} $= T_{\mathrm{req}} - T_{\max,\mathrm{tool}} > 0$,
+    ou um limiar ausente de cadeia fria $\le 277\,150\,\mathrm{mK}$ [$4{,}0\,^\circ\mathrm{C}$])
+    dentro de um quadro \texttt{UpwardYieldPacketV31} com motivo
+    \texttt{YieldReason::TRUE\_CONSTRAINT\_HARDWARE\_GAP} sobre \texttt{l4\_l5.sock}. A
+    Camada~5 (\texttt{col-kmsd}) e a Camada~6 (\texttt{col-commonsd}) descompilam esse
+    quadro de máquina para cima ($\Pi_{\mathrm{up}}^{\mathrm{diff}} : \mathrm{L4} \to \mathrm{L5} \to \mathrm{L6}$)
+    em um \textbf{Cartão de Diff Semântico da Camada~6} legível por humanos enquanto
+    consultam simultaneamente o \texttt{col-meshd} através do Anel $R_1$ por uma concessão
+    de capacidade vizinha, como detalhado no Capítulo~\ref{ch:internode-mesh}.
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    font=\footnotesize\sffamily,
+    >=Latex,
+    startbox/.style={draw=black!80, thick, rounded corners=3pt, fill=gray!12, align=center, inner sep=5pt, minimum width=4.6cm},
+    decbox/.style={draw=blue!75!black, thick, rounded corners=3pt, fill=blue!6, align=center, inner sep=5pt, minimum width=4.5cm},
+    execbox/.style={draw=teal!75!black, very thick, rounded corners=3pt, fill=teal!8, align=center, inner sep=5pt, minimum width=4.8cm},
+    haltbox/.style={draw=red!75!black, very thick, rounded corners=3pt, fill=red!8, align=center, inner sep=5pt, minimum width=5.2cm}
+]
+    \node[startbox] (inst) at (0, 3.6) {
+        \textbf{Instanciação de Tarefa BPMN L4 (\texttt{col-execd})}\\
+        {\scriptsize \texttt{BpmnTaskRequirementV50}: $(V_{\mathrm{req,mL}}, \Delta H_{\mathrm{uJ}}, T_{\mathrm{req,mK}})$ vs.\ \texttt{ToolTwinCapabilityV50}}
+    };
+
+    \node[decbox] (t1) at (0, 1.8) {
+        \textbf{Portão Nível 1: Limite Intensivo \& Divisão de Lote?}\\
+        {\scriptsize $T_{\mathrm{req,mK}} \le T_{\max,\mathrm{mK}}$ \textbf{e} ($V_{\mathrm{req}} \le V_{\mathrm{tool}}$ \textbf{ou} \texttt{allow\_batch\_splitting})}
+    };
+
+    \node[execbox] (exec1) at (6.8, 1.8) {
+        \textbf{Nível 1: \texttt{kTier1SiParameterScaled}}\\
+        {\scriptsize Dividir $k = \lceil V_{\mathrm{req}}/V_{\mathrm{tool}} \rceil$; Integrar $\Delta t_{\mathrm{ms}} = \Delta H_{\mathrm{uJ}} / P_{\mathrm{mW}}$}\\
+        {\scriptsize Execução SI Exata de 64 Bits ($1\,\mathrm{mW}\cdot 1\,\mathrm{ms} = 1\,\mu\mathrm{J}$)}
+    };
+
+    \node[decbox] (t2) at (0, -0.3) {
+        \textbf{Portão Nível 2: Equivalência no Grafo Ontológico?}\\
+        {\scriptsize Consultar \texttt{collective:functionalEquivalenceClass}}\\
+        {\scriptsize (\texttt{has\_macro\_substitute\_available == true})}
+    };
+
+    \node[execbox] (exec2) at (6.8, -0.3) {
+        \textbf{Nível 2: \texttt{kTier2MacroActivitySpliced}}\\
+        {\scriptsize Emendar Call Activity BPMN \texttt{macro\_substitute\_cid}}\\
+        {\scriptsize (Chapa $\to$ Convecção; Solda Laser $\to$ Flange \texttt{M6})}
+    };
+
+    \node[haltbox] (t3) at (0, -2.4) {
+        \textbf{Nível 3: \texttt{kTier3TrueConstraintHardBlock}}\\
+        {\scriptsize Computar \texttt{temp\_deficit\_mk} $= T_{\mathrm{req}} - T_{\max} > 0$; Deter Ficha}\\
+        {\scriptsize Emitir \texttt{UpwardYieldPacketV31} (\texttt{l4\_l5.sock}) $\to$ Diff Semântico L6 \& Concessão Malha $R_1$}
+    };
+
+    \draw[->, thick] (inst.south) -- (t1.north);
+    \draw[->, very thick, teal!75!black] (t1.east) -- node[above, font=\scriptsize\bfseries] {Sim} (exec1.west);
+    \draw[->, thick, blue!75!black] (t1.south) -- node[left, font=\scriptsize\bfseries] {Não} (t2.north);
+    \draw[->, very thick, teal!75!black] (t2.east) -- node[above, font=\scriptsize\bfseries] {Sim} (exec2.west);
+    \draw[->, very thick, red!75!black] (t2.south) -- node[left, font=\scriptsize\bfseries] {Não (Piso Físico)} (t3.north);
+\end{tikzpicture}%
+}
+\caption{A Cascata de Adaptação de Hardware BPMN em 3 Camadas da Camada~4 avaliada deterministicamente pelo \texttt{col-execd} (\texttt{EvaluateBpmnHardwareCascadeV50}) ao vincular modelos franqueados chave na mão ou bifurcados ao hardware local do Gêmeo Digital da Camada~2.}
+\label{fig:three-tier-bpmn-cascade}
+\end{figure}
+
+A Listagem~\ref{lst:bpmn-hardware-cascade-v50} apresenta a implementação completa de produção
+em C++20 de \texttt{EvaluateBpmnHardwareCascadeV50} e suas estruturas de suporte em SI de
+ponto fixo de 64 bits do ambiente de execução da Pilha Soberana v5.0.0-HORIZON.
+
+\begin{lstlisting}[language=C++, label={lst:bpmn-hardware-cascade-v50}, caption={Estruturas de produção em C++20 e avaliador determinístico para a Cascata de Adaptação de Hardware BPMN em 3 Camadas (\texttt{CCI-5}, \texttt{D8}).}]
+#pragma once
+#include <cstdint>
+#include <array>
+
+namespace collective::layer4 {
+
+enum class HardwareFleetTier : uint8_t {
+    kScavengedLayer7Shimmed = 0, // Estagio I: Cerebro proprietario + adaptador L2 externo (alto ERC e falhas cegas)
+    kRightToRepairHybrid    = 1, // Estagio II: Chassi pesado garimpado + cerebro sensor/atuador L2 aberto
+    kNativeOpenSpec         = 2  // Estagio III: Mecanica de especificacao aberta + gemeo L2 preditivo completo
+};
+
+enum class BpmnCascadeResolution : uint8_t {
+    kDirectExecution              = 0,
+    kTier1SiParameterScaled       = 1, // Contagem de sublotes, taxa de avanco ou duracao de rampa termica escalados em SI
+    kTier2MacroActivitySpliced    = 2, // Subfluxo funcionalmente equivalente substituido do Grafo Ontologico
+    kTier3TrueConstraintHardBlock = 3  // Lei fisica / deficit de capacidade -> descompila para Diff Semantico L6
+};
+
+struct ToolTwinCapabilityV50 {
+    std::array<uint8_t, 32> tool_did_hash;
+    HardwareFleetTier fleet_tier{HardwareFleetTier::kScavengedLayer7Shimmed};
+    int64_t max_volume_ml{10'000};                 // Mililitros canonicos (mL)
+    int64_t max_power_mw{1'800'000};               // Miliwatts canonicos (mW)
+    int64_t max_temp_mk{523'150};                  // Milikelvins canonicos (523,15 K = 250,0 C)
+    int64_t parasitic_shim_overhead_mw{45'000};    // Consumo extra em espera/adaptador para hardware Estagio I
+    int64_t erc_amortized_per_cycle_uj{850'000'000LL}; // Custo de Reposicao Ecologica L3 por ciclo (uJ)
+    int64_t unscheduled_fault_prob_bp{350};        // Taxa de bloqueio rigido cego em pontos-base (Estagio I: 3,50%, Estagio III: 5 bp)
+    bool has_macro_substitute_available{false};
+    std::array<uint8_t, 32> macro_substitute_cid{};
+};
+
+struct BpmnTaskRequirementV50 {
+    int64_t required_volume_ml{20'000};
+    int64_t required_thermal_energy_uj{7'200'000'000LL};
+    int64_t required_temp_mk{503'150};             // 230,0 C
+    bool allow_batch_splitting{true};
+};
+
+struct BpmnCascadeOutcomeV50 {
+    BpmnCascadeResolution resolution{BpmnCascadeResolution::kDirectExecution};
+    int64_t scaled_sub_batch_count{1};
+    int64_t scaled_duration_ms{0};
+    int64_t total_exergy_with_erc_uj{0};
+    int64_t temp_deficit_mk{0};                    // Nao nulo apenas em Bloqueio Rigido de Restricao Real Nivel 3
+};
+
+[[nodiscard]] constexpr BpmnCascadeOutcomeV50 EvaluateBpmnHardwareCascadeV50(
+    const BpmnTaskRequirementV50& req,
+    const ToolTwinCapabilityV50& tool) noexcept {
+    BpmnCascadeOutcomeV50 out{};
+    // Verifica limite termodinamico intensivo fundamental (teto de temperatura)
+    if (req.required_temp_mk > tool.max_temp_mk) {
+        if (tool.has_macro_substitute_available) {
+            out.resolution = BpmnCascadeResolution::kTier2MacroActivitySpliced;
+            return out;
+        }
+        out.resolution = BpmnCascadeResolution::kTier3TrueConstraintHardBlock;
+        out.temp_deficit_mk = req.required_temp_mk - tool.max_temp_mk;
+        return out;
+    }
+    // Nivel 1: Escalonamento de Parametros SI em volume (mL) e potencia (mW -> duracao ms)
+    int64_t batches = 1;
+    if (req.required_volume_ml > tool.max_volume_ml) {
+        if (!req.allow_batch_splitting) {
+            out.resolution = tool.has_macro_substitute_available
+                ? BpmnCascadeResolution::kTier2MacroActivitySpliced
+                : BpmnCascadeResolution::kTier3TrueConstraintHardBlock;
+            return out;
+        }
+        batches = (req.required_volume_ml + tool.max_volume_ml - 1) / tool.max_volume_ml;
+    }
+    // Potencia em mW = 10^-3 J/s = 10^3 uJ/s = 1 uJ/ms -> duracao_ms = energia_uj / potencia_mw
+    const int64_t single_batch_duration_ms =
+        (tool.max_power_mw > 0) ? (req.required_thermal_energy_uj / tool.max_power_mw) : 0;
+    out.scaled_sub_batch_count = batches;
+    out.scaled_duration_ms = batches * single_batch_duration_ms;
+    const int64_t shim_waste_uj = tool.parasitic_shim_overhead_mw * out.scaled_duration_ms;
+    out.total_exergy_with_erc_uj =
+        (batches * req.required_thermal_energy_uj) + shim_waste_uj + (batches * tool.erc_amortized_per_cycle_uj);
+    out.resolution = (batches > 1)
+        ? BpmnCascadeResolution::kTier1SiParameterScaled
+        : BpmnCascadeResolution::kDirectExecution;
+    return out;
+}
+
+} // namespace collective::layer4
+\end{lstlisting}
+
+\subsection{Coreografia em Nó Envolvente Colocalizado Através de Divisórias Domésticas Compartilhadas}
+\label{subsec:colocated-envelope-choreography}
+
+Resolver a capacidade interna de ferramenta de uma tarefa via
+\texttt{EvaluateBpmnHardwareCascadeV50} é necessário, mas não suficiente quando múltiplos
+nós autônomos da Camada~5 coexistem dentro da mesma estrutura física (\texttt{CCI-4},
+\texttt{D5}, \texttt{D6}). Considere uma única residência ou sobrado paulistano abrigando
+três nós policêntricos sobrepostos sob o mesmo teto:
+\begin{itemize}
+    \item \textbf{Nó Filho A --- A Bancada de Fabricação ($N_s = 1$):} Um nó solo de
+        fabricação na baia térrea da oficina operando uma tupia CNC e plaina de marcenaria
+        com emissão nominal de $L_{\mathrm{spindle}} = 750\,\mathrm{cB}$
+        ($75{,}0\,\mathrm{dBA}$) e $P_{\mathrm{spindle}} = 2\,200\,000\,\mathrm{mW}$
+        ($2{,}2\,\mathrm{kW}$).
+    \item \textbf{Nó Filho B --- O Estúdio Solo ($N_s = 1$):} Um espaço de gravação acústica
+        e forja de software do \texttt{Cenário Zero} no cômodo adjacente exigindo um teto
+        acústico na divisória interna de $L_{\mathrm{quiet}} \le 420\,\mathrm{cB}$
+        ($42{,}0\,\mathrm{dBA}$) durante concessões ativas de masterização ou foco
+        profundo.
+    \item \textbf{Nó Filho C --- O Lar Comunitário ($N_s = 4$):} A cozinha compartilhada e
+        área de convivência consumindo até $6\,000\,000\,\mathrm{mW}$ ($6{,}0\,\mathrm{kW}$)
+        entre panelas de indução, aquecedores de água e laços de lavanderia.
+\end{itemize}
+
+Em vez de forçar esses três nós filhos colocalizados a $\mathcal{O}(K^2)$ negociações
+políticas bilaterais sobre quem pode ligar uma tupia enquanto alguém grava áudio ou cozinha
+caldo, todos os três nós filhos são envolvidos por um \textbf{Hipervisor de Nó Envolvente
+da Casa} cego ao domínio (onde todo morador detém voz de participação $V_i(t) = 1 + R_i(t)$).
+O Nó Envolvente da Casa nada sabe sobre as trajetórias em código G da Bancada de Fabricação,
+o backlog de RFCs do Cenário~Zero do Estúdio Solo ou a receita do caldo de ervilha do Lar.
+Ele governa estritamente os invariantes físicos compartilhados da divisória
+(\texttt{EnvelopingBoundaryLeaseV50}): fluxo acústico em centibéis ($\mathrm{cB}$),
+consumo instantâneo no ramal alimentador em miliwatts ($\mathrm{mW}$), exergia por janela
+em microjoules ($\mu\mathrm{J}$), rejeição térmica ($\mathrm{mK}$) e TTLs finitos
+obrigatórios de concessão (\texttt{lease\_ttl\_ms}).
+
+Antes que o \texttt{col-execd} emita um \texttt{ActuationEnvelopeV1} da Camada~2 para
+acionar o fuso CNC de $750\,\mathrm{cB}$ da Bancada de Fabricação às \texttt{13:20}, ele
+executa um laço determinístico de coreografia de fronteira em quatro passos através de
+\texttt{l3\_l4.sock} e \texttt{l4\_l5.sock}:
+
+\begin{enumerate}
+    \item \textbf{Checagem de Interseção de Concessões de Fronteira:} O \texttt{col-execd}
+        consulta a Camada~3 (\texttt{col-storaged}) por todos os registros ativos de
+        \texttt{EnvelopingBoundaryLeaseV50} vinculados ao Nó Envolvente da Casa. Ele detecta
+        que o Estúdio Solo detém uma concessão ativa de gravação em horário silencioso com
+        teto $L_{\max,\mathrm{env}} = 420\,\mathrm{cB}$ ($42{,}0\,\mathrm{dBA}$) expirando
+        em $38\,\mathrm{minutos}$ ($\texttt{lease\_ttl\_ms} = 2\,280\,000\,\mathrm{ms}$), e
+        que o teto do disjuntor alimentador da Casa ($9\,600\,000\,\mathrm{mW}$) atualmente
+        possui $5\,800\,000\,\mathrm{mW}$ comprometidos com os caldeirões de cozimento lento
+        do Lar.
+    \item \textbf{Portão de Admissão Acústica e Elétrica:} Embora o fuso de
+        $2\,200\,000\,\mathrm{mW}$ da Bancada de Fabricação caiba dentro da folga restante
+        de $3\,800\,000\,\mathrm{mW}$ no ramal alimentador da Casa
+        ($5\,800\,000 + 2\,200\,000 = 8\,000\,000\,\mathrm{mW} \le 9\,600\,000\,\mathrm{mW}$),
+        sua emissão acústica não atenuada de $750\,\mathrm{cB}$ viola o teto ativo de
+        $420\,\mathrm{cB}$ do Envelope da Casa em $330\,\mathrm{cB}$ ($33{,}0\,\mathrm{dBA}$).
+    \item \textbf{Escalonamento Ascendente de Diff Semântico (\texttt{ENVELOPE\_LEASE\_CONTENTION}):}
+        Como o corte CNC é uma tarefa normal de fabricação de Nível~3 e não um perigo
+        físico da Camada~2 de Nível~0/1 (ao contrário de um aspirador emergencial para cano
+        estourado a $8\,200\,\mathrm{cB}$, que dispararia preempção em Via Rápida pelo Pilar
+        IV), o \texttt{col-execd} retém a concessão de atuação do fuso e emite um
+        \texttt{UpwardYieldPacketV31} com \texttt{YieldReason::ENVELOPE\_LEASE\_CONTENTION}
+        sobre \texttt{l4\_l5.sock}.
+    \item \textbf{Três Caminhos Determinísticos de Resolução na Camada~6:} A Camada~6
+        (\texttt{col-commonsd}) descompila o pacote de escalonamento em um Cartão de Diff
+        Semântico acionável na lente da Bancada de Fabricação oferecendo três escolhas sem
+        atrito: (a) \emph{Enfileiramento por Deslocamento Temporal}---estacionar a ficha na
+        roda de tempo HLC do \texttt{col-execd} para iniciar automaticamente às
+        \texttt{14:00} no exato instante em que expirar o TTL da concessão de
+        $420\,\mathrm{cB}$ do Estúdio; (b) \emph{Atestação de Atenuação Acústica Física}---fechar
+        o enclausuramento acústico com defletor de concreto celular da oficina ($-350\,\mathrm{cB}$
+        verificados pelo sensor MEMS na divisória da Camada~2 via \texttt{col-telemetryd},
+        levando a transmissão na divisória a $750 - 350 = 400\,\mathrm{cB} \le 420\,\mathrm{cB}$,
+        em plena conformidade com a \texttt{ABNT NBR 10151}) para que o corte prossiga
+        imediatamente; ou (c) \emph{Proposta de Precedente em Via Lenta}---solicitar uma
+        troca mútua de horário com o integrante do Estúdio.
+\end{enumerate}
+
+Assim, a Cascata de Adaptação de Hardware BPMN em 3 Camadas e o Hipervisor de Nó Envolvente
+da Casa complementam-se perfeitamente dentro do \texttt{col-execd}: a cascata adapta
+receitas dos bens comuns globais às ferramentas imperfeitas dentro de uma sala, enquanto a
+concessão de fronteira envolvente garante que dezenas de ferramentas de alta exergia em
+salas sobrepostas operem em silenciosa harmonia física.

@@ -1,0 +1,38 @@
+\chapter{Cenário Eta (\texttt{SCN-ETA-COPPICE}): Agrofloresta Sintrópica Regenerativa, Talhadia Rotacional e Botica da Floresta}
+\label{app:scenario-eta}
+
+\section{Alcance em Modo Duplo na Camada 7 e Carapaça Jurídica Cooperativa}
+O Cenário Eta (\texttt{docs/scenarios/eta\_coppice/bra/}, Onda~D, Estágio~1A $\to$ 3) conduz o manejo agroflorestal sintrópico multidecenal na Mata Atlântica e na Bacia do Alto Tietê (juçara, cambuci, ingá, feijão-guandu, bambu estrutural \textit{Dendrocalamus} e eucalipto/pinus rotacionado), valas keyline de retenção de enxurradas e uma botica fitoterápica de duplo ensaio.
+\begin{itemize}
+    \item \textbf{Modo de Alcance na Camada 7:} \textit{Modo Duplo (Escudo Tributário Defensivo de Conservação Florestal e Exportação Transitória de Madeira Manejada e Fitoterápicos Excedentes)}. Blinda glebas florestais contra corte raso comercial enquanto reduz a carga fundiária (\texttt{80--100\%} de isenção de \texttt{ITR}); exporta madeira seca ou insumos botânicos ensaiados apenas quando a regeneração do dossel supera o piso ecológico $F_t$.
+    \item \textbf{Carapaça Jurídica Federal (Brasil):} \textbf{Reserva Particular do Patrimônio Natural (\texttt{RPPN}, \texttt{Art.~21 da Lei 9.985/2000} --- SNUC)} conferindo isenção de $100\%$ do \texttt{ITR} rural, \textbf{Servidão Ambiental (\texttt{Lei 6.938/1981} e \texttt{Art.~9{\textordmasculine}-A da Lei 12.651/2012})}, manejo em \textbf{Sistemas Agroflorestais (\texttt{SAF})} em Reserva Legal, \textbf{Pagamento por Serviços Ambientais (\texttt{PSA}, \texttt{Lei 14.119/2021})} e convênios com o programa \textbf{SUS / Farmácias Vivas (\texttt{Portaria MS 886/2010})} em articulação com o \texttt{PNAE} \parencite{brazil_pnae2009} para polpas nativas.
+    \item \textbf{Instrumentos Estaduais e Municipais (São Paulo / SP):} Averbação de \textbf{RPPN Estadual (\texttt{Fundação Florestal / SIMA-SP})}, adesão ao \textbf{PSA Parelheiros / Mananciais (Polo de Ecoturismo de São Paulo e \texttt{Lei Municipal 15.953})}, articulação com a cadeia agroecológica do \textbf{Ligue os Pontos} na Zona Rural Sul (Parelheiros/Marsilac) e diálogo epistêmico com saberes \textit{Tekoha / Nhandereko} Guarani Mbya (Jaraguá e Tenondé Porã) na proteção de nascentes.
+\end{itemize}
+
+\section{Vinculação Arquitetural do Conselho Horizon v3.2 (\texttt{D4}--\texttt{D8}, \texttt{CCI-2}--\texttt{CCI-6})}
+\begin{enumerate}
+    \item \textbf{Pertencimento ao Nó ($N_s = 4 \to 16$) e o Veto Constitucional da Árvore-Mãe:} Guardiões florestais governam via $V_{i,\mathrm{bp}}(t) = 10{.}000 + R_{i,\mathrm{bp}}(t)$, limitados por uma trava inviolável nas Camadas~4 e~5: a colheita anual de biomassa não pode exceder $\le 2{.}500\,\mathrm{bp}$ ($25{,}0\%$) do incremento anual verificado, e toda Árvore-Mãe centenária ou matriz de juçara/cambuci fica permanentemente bloqueada contra corte.
+    \item \textbf{Lentes Primárias da Camada~6:} A \textbf{\textit{Lente A Despensa}} (rastreando safras biológicas, beneficiamento de polpas/castanhas e estabilidade Arrhenius de tinturas da botica) e a \textbf{\textit{Lente A Oficina}} (rastreando desgaste de lâminas de serraria portátil, ciclos de estufa solar e concessões de custódia de motosserras elétricas 48V).
+    \item \textbf{Sub-Envelope de Bacia Biorregional e Escalonamento Madeireiro Nível~1:} Opera dentro do \textbf{Hipervisor Envolvente de Floresta e Bacia Biorregional} (polígonos GIS em \texttt{mm}, retenção de umidade do solo em \texttt{bp}, exergia de biomassa em \texttt{uJ}). O \textbf{Escalonamento de Parâmetros SI de Nível~1} da Camada~4 ajusta listas de corte (\texttt{mm}) e integra o tempo de secagem na estufa solar ($\mathrm{mK \cdot ms}$) ao diâmetro real das varas de talhadia e bambu colhidas.
+\end{enumerate}
+
+\section{Progressão da Frota de Hardware em 3 Estágios, BOM de Retrofit e Eliminação de Tributo}
+\begin{table}[htbp]
+\centering
+\caption{Cenário Eta (\texttt{SCN-ETA-COPPICE}): Progressão da Frota de Hardware e Curva de Eliminação do Tributo Fiduciário}
+\label{tab:app07-eta-hardware}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llllr@{}}
+\toprule
+\textbf{Estágio da Frota} & \textbf{Frota Florestal, de Estufa e da Botica} & \textbf{Proveniência L2 e Telemetria} & \textbf{BOM do Kit de Retrofit \textit{Right-to-Repair} Estágio II} & \textbf{Tributo L7 Anual} \\
+\midrule
+\textbf{Estágio I:} Resgatado L7 & Motosserras a combustão/DRM, serraria de fita portátil, estufa desumidificadora & \texttt{0x04} (Trava proprietária em baterias 36V, falhas cegas de umidade na estufa) & Sonda termopar externa + controlador de umidade por relé AC & $58{.}000\,\text{centavos/ano}$ \\
+\textbf{Estágio II:} Híbrido R2R & Serraria de fita convertida para 48V DC + controlador solar STM32 aberto & \texttt{0x08} (Registro contínuo de umidade de equilíbrio da madeira em \texttt{bp}) & Adaptador universal de bateria 48V + placa psicrométrica ESP32-S3 & $4{.}800\,\text{centavos/ano}$ \\
+\textbf{Estágio III:} Espec. Aberta & Estufa a vácuo solar-térmica nativa + destilador Soxhlet / arraste a vapor & \texttt{0x02} (Troca preditiva de rolamento-guia da serra em 5 min, zero fóssil) & Volantes fundidos no \texttt{Cenário Teta} + tensor de lâmina M8 & $0\,\text{centavos/ano}$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\textbf{Gatilho de Ruptura ($D_{\mathrm{forestry},t} \le 100\,\mathrm{bp}$):} Alcançado quando os talhões de manejo rotacional e bambuzais fornecem $100\%$ da madeira estrutural \textit{Kigumi} para o \texttt{Cenário Ksi} e da biomassa de pirólise para biocarvão no \texttt{Cenário Mi}.

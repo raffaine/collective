@@ -1,0 +1,746 @@
+\chapter{Cibernética da Matéria Viva: Envelopes de Atuação, Fenologia e Sagas de Aproveitamento}
+\label{ch:cybernetics-salvage}
+
+\epigraph{``A matéria-energia entra no processo econômico em estado de baixa entropia e dele sai em estado de alta entropia; nenhuma equação mecânica pode fazer uma transformação viva ou térmica andar para trás.''}{\textsc{Nicholas Georgescu-Roegen}, \textit{The Entropy Law and the Economic Process} (1971)}
+
+Um motor de fluxos de trabalho em nuvem orquestra símbolos que obedecem a uma álgebra reversível. Se um
+microsserviço de reserva de passagens aéreas cai no meio de uma transação, reverter uma linha no
+PostgreSQL restaura o universo de discurso a um estado indistinguível daquele anterior ao início da
+transação \parencite{garciamolina1987sagas}. Um orquestrador soberano embutido no solo, no caldo quente,
+na madeira serrada, no bronze fundido e em culturas microbianas não goza de tal luxo. A matéria física e
+biológica evolui continuamente entre os \textit{ticks} discretos do orquestrador, integra o histórico
+térmico e radiativo de modo não linear e obedece à Segunda Lei da Termodinâmica
+\parencite{georgescu1971,odum1971}. Não é possível desferver um caldo de ervilha, desfundir um molde de
+bronze com junta fria ou reverter a lise celular de meristemas de ervilha atingidos por geada executando
+um \texttt{ROLLBACK} de banco de dados.
+
+Ao mesmo tempo, tentar transformar a Camada 4 (\texttt{col-execd}) em um solucionador contínuo de
+equações diferenciais em tempo real rígido ou em um manipulador direto de pinos GPIO destruiria sua
+simplicidade determinística e violaria a engenharia de segurança funcional
+\parencite{iec61508,astrom2008feedback}. Um processo de espaço de usuário POSIX executando \textit{bytecode}
+Wasmtime a $10\,\mathrm{Hz}$ (\textit{ticks} de $100\,\mathrm{ms}$) é um \emph{coordenador cibernético
+supervisório}---Sistema 2 e Sistema 3 no Modelo de Sistema Viável de Beer
+\parencite{beer1972,cannon1932}---nunca uma malha proporcional-integral-derivativa (\texttt{PID}) de
+$1\,\mathrm{kHz}$ ou um acionador de porta MOSFET. Este capítulo estabelece as três pontes fundamentais
+pelas quais a coreografia discreta em inteiros a $10\,\mathrm{Hz}$ governa com segurança a matéria viva
+e termodinâmica contínua: (1) contratos \texttt{ActuationEnvelopeV1} arrendados em hardware e impostos
+autonomamente nos microcontroladores da Camada 2 (em consonância com a \textbf{Regra da Alavanca
+Vermelha} da Camada 1), (2) fenologia biológica fototérmica e letalidade térmica de Bigelow ($F_0$) em
+inteiros quadráticos por partes, e (3) o Modelo de Saga em Dois Regimes pivotado no instante da atuação
+física ($t_{\mathrm{actuate}}$) para conservar $10.000\,\mathrm{bp}$ da massa em miligramas ao longo de
+sagas físicas progressivas de aproveitamento.
+
+\section{\texttt{ActuationEnvelopeV1} Arrendado em Hardware e Reflexos de Borda}
+\label{sec:actuation-envelope-reflexes}
+
+Em pilhas ingênuas de automação doméstica, um script de alto nível abre uma válvula hidráulica ou
+energiza uma resistência de $2{,}4\,\mathrm{kW}$ escrevendo um registrador booleano desprotegido
+(\texttt{valve\_open = 1} ou \texttt{heater\_on = true}) sobre um barramento serial, pretendendo escrever
+\texttt{0} assim que uma sondagem posterior observar a umidade ou temperatura desejada. Durante nossa
+auditoria das definições iniciais de fluxos no Oasis (Teto do Conselho \#3), registramos o quão perigosa
+se torna a atuação booleana crua sob injeção de falhas: se \texttt{col-execd} travar, se um \textit{buffer}
+de soquete UNIX saturar ou se um cabo for desconectado enquanto \texttt{valve\_open == 1}, uma cisterna
+pode esvaziar sobre uma zona radicular encharcada (\texttt{moisture\_vwc\_bp >= 9200}) ou uma caldeira
+seca pode subir rumo à queima do elemento (\texttt{kMaxDryVesselSafetyTempMk = 523150 mK}).
+
+Além disso, a estabilização física de alta frequência---como modulação por largura de pulso (\texttt{PWM})
+a $1\,\mathrm{kHz}$ de uma bobina de indução, disparo de triac no cruzamento por zero ou atuação de
+proteção contra sobrecorrente---exige determinismo de interrupção em microssegundos que o espaço de
+usuário Linux não tempo-real não consegue garantir \parencite{liu1973scheduling,zephyr2024}. A Camada 4
+resolve ambos os riscos proibindo estritamente escritas brutas de GPIO ou comandos booleanos em aberto em
+atuadores. Em vez disso, \texttt{col-execd} emite \textbf{Envelopes Supervisórios de Atuação} limitados
+e arrendados por tempo, roteados pela Camada 3 até microcontroladores de campo Zephyr RTOS na Camada 2
+\parencite{zephyr2024}, sempre subordinados na base à \textbf{Regra da Alavanca Vermelha} de corte
+mecânico sem software na Camada 1.
+
+\subsection{Contrato Binário Exato de 64 Bytes \texttt{ActuationEnvelopeV1}}
+
+Todo comando de atuação física que cruza de \texttt{col-execd} através de \texttt{l3\_l4.sock} para a
+Camada 2 obedece ao quadro binário \texttt{ActuationEnvelopeV1} de $64$ bytes com tamanho de linha de
+cache mostrado na Listagem~\ref{lst:actuation-envelope-v1}.
+
+\begin{lstlisting}[language=C++, label={lst:actuation-envelope-v1}, caption={Contrato exato de 64 bytes \texttt{ActuationEnvelopeV1} arrendado em hardware e imposto pelo RTOS da Camada 2.}]
+struct alignas(64) ActuationEnvelopeV1 {
+    uint64_t fencing_token{0ULL};        // [0..7]   Token monotonico de epoca de arrendamento L3
+    uint64_t issued_hlc{0ULL};           // [8..15]  Carimbo de emissao do Relogio Logico Hibrido
+    uint32_t target_pin_id{0U};          // [16..19] ID canonico do atuador UHAI L2
+    uint32_t lease_ttl_ms{5000U};        // [20..23] Horizonte autonomo de expiracao L2 (ms)
+    int32_t  setpoint_low{0};            // [24..27] Banda inferior de Schmitt (mK, bp ou mL)
+    int32_t  setpoint_high{0};           // [28..31] Corte superior de Schmitt (mK, bp ou mL)
+    uint32_t deadband{0U};               // [32..35] Margem de histerese contra oscilacao
+    uint32_t dose_cap_units{0U};         // [36..39] Teto cumulativo rigido (mL ou mJ)
+    uint16_t max_duty_bp{10000U};        // [40..41] Teto de PWM / potencia [0..10000] bp
+    uint16_t safe_fallback_state{0U};    // [42..43] Nivel seguro de repouso (0=FECHADO/DESLIGADO)
+    uint32_t workflow_instance_id{0U};   // [44..47] ID de instancia de correlacao de auditoria
+    uint8_t  control_mode{0U};           // [48]     0=PARK, 1=HYSTERESIS, 2=DOSE_CAP
+    uint8_t  provenance_req_mask{0x20U}; // [49]     Raiz de sensor L2 exigida (ATECC608A)
+    uint16_t crc16_ccitt{0U};            // [50..51] Soma de verificacao de integridade do quadro
+    uint8_t  reserved_pad[12]{};         // [52..63] Preenchimento explicito com zeros ate 64 bytes
+};
+static_assert(sizeof(ActuationEnvelopeV1) == 64, "ActuationEnvelopeV1 deve ter 64 bytes.");
+static_assert(alignof(ActuationEnvelopeV1) == 64, "Envelope deve alinhar em linha de cache.");
+\end{lstlisting}
+
+Cada campo em \texttt{ActuationEnvelopeV1} desempenha um papel cibernético e crítico de segurança distinto:
+
+\begin{itemize}
+    \item \textbf{Cercamento Monotônico (\texttt{fencing\_token}):} Derivado do contador sequencial de
+    \texttt{L3ResourceLeaseLock} da Camada 3 \parencite{kleppmann2017designing}. O \textit{driver} Zephyr
+    da Camada 2 armazena \texttt{max\_seen\_fencing\_token} por pino atuador e descarta imediatamente
+    qualquer quadro atrasado ou retransmitido com $\texttt{fencing\_token} <
+    \texttt{max\_seen\_fencing\_token}$, tornando a atuação por processos zumbis fisicamente impossível.
+    \item \textbf{Histerese de Schmitt e Limitação de Ciclo (\texttt{setpoint\_low},
+    \texttt{setpoint\_high}, \texttt{deadband}, \texttt{max\_duty\_bp}):} Em vez de comutar um relé pela
+    IPC dez vezes por segundo, a Camada 2 executa um laço reflexo fechado local a
+    $100\,\mathrm{Hz}\text{--}1\,\mathrm{kHz}$ dentro de $[\texttt{setpoint\_low} - \texttt{deadband},\;
+    \texttt{setpoint\_high} + \texttt{deadband}]$ limitado a $\texttt{max\_duty\_bp} \in [0, 10.000]$
+    (permitindo que a modulação solar sem interrupção limite a potência do aquecedor em $4.300\,\mathrm{bp}$
+    sem alterar os pontos de ajuste térmico).
+    \item \textbf{Expiração Autônoma Rígida do Arrendamento (\texttt{lease\_ttl\_ms},
+    \texttt{safe\_fallback\_state}):} Ao aceitar um envelope, o microcontrolador da Camada 2 arma um
+    temporizador cão de guarda (\textit{watchdog}) em hardware por \texttt{lease\_ttl\_ms} (tipicamente
+    $2.000\text{--}10.000\,\mathrm{ms}$). Fluxos ativos da Camada 4 renovam o arrendamento periodicamente
+    antes da metade do TTL; se \texttt{col-execd} travar, for encerrado por \texttt{SIGKILL} ou perder
+    alimentação de barramento, o temporizador da Camada 2 expira e conduz o atuador diretamente para
+    \texttt{safe\_fallback\_state} (fechando solenoides de irrigação, desenergizando bobinas de indução e
+    abrindo comportas seguras de ventilação) em menos de $1\,\mathrm{ms}$.
+\end{itemize}
+
+\begin{invariant}[Estacionamento Seguro Autônomo na Camada 2 Sob Falha do Orquestrador]
+\label{inv:l2-safe-parking}
+Para qualquer atuador físico controlado via \texttt{ActuationEnvelopeV1}, a entrega total não comandada
+de energia ou fluido após uma queda, travamento ou corte de IPC arbitrário de \texttt{col-execd} no
+instante $t_{\mathrm{fault}}$ é estritamente limitada superiormente por
+$\min\bigl(\texttt{dose\_cap\_units},\; P_{\max} \cdot (\texttt{max\_duty\_bp}/10.000) \cdot
+\texttt{lease\_ttl\_ms}\bigr)$, após o quê o hardware entra deterministicamente em
+\texttt{safe\_fallback\_state} com zero intervenção da Camada 4.
+\end{invariant}
+
+\subsection{Despertares por Borda \texttt{L3WatchSubscription} e Alternância de Modalidade}
+
+Na direção ascendente da telemetria, \texttt{col-execd} nunca faz varredura ativa de transdutores
+físicos a cada \textit{tick} de $100\,\mathrm{ms}$. Em vez disso, quando uma ficha BPMN alcança um
+\texttt{IntermediateCatchEvent} ou arma um subprocesso de evento de fronteira, ela registra uma
+\texttt{L3WatchSubscription} sobre \texttt{l3\_l4.sock} visando registradores de esquema canônicos:
+\texttt{soil\_probe\_v1} (\texttt{moisture\_vwc\_bp} na zona radicular e \texttt{soil\_temp\_mk}),
+\texttt{irrigation\_valve\_v1} (\texttt{valve\_open} e fluxo cumulativo em mililitros),
+\texttt{culinary\_vessel\_v1} (\texttt{core\_temp\_mk}, \texttt{liquid\_volume\_ml} e
+\texttt{lethality\_equivalent\_ms}) e \texttt{enclosure\_env\_v1} (temperatura ambiente, umidade relativa
+e particulados \texttt{AQI}). \texttt{col-storaged} avalia as atualizações do \textit{buffer} circular
+vindas de \texttt{col-telemetryd} contra os limiares registrados e desperta \texttt{col-execd} estritamente
+em transições de banda.
+
+E se um domicílio paulistano no Estágio 1A inicial ainda não tiver cabeado uma sonda dielétrica FDR em seu
+canteiro elevado de ervilha ou feijão-guandu? Em vez de fabricar leituras falsas de sensor,
+\texttt{VirtualPinBus} retorna \texttt{DENIED\_NO\_L2\_SENSOR}, e \texttt{col-execd} seleciona com
+limpeza a modalidade BPMN \texttt{MANUAL\_HUMAN\_OBSERVATION}
+(\texttt{wf.garden.irrigate\_and\_weed\_manual}), agendando inspeções humanas calmas e periódicas da
+umidade do solo com a ponta dos dedos (\texttt{WAITING\_TIMER}) atestadas por observações assinadas de
+guardião. No instante em que \texttt{soil\_probe\_v1} e \texttt{irrigation\_valve\_v1} entram em linha com
+proveniência em hardware \texttt{ATECC608A} \parencite{microchip_atecc608a}, o fluxo comuta perfeitamente
+para \texttt{AUTOMATED\_L2\_EXECUTION} (\texttt{wf.garden.irrigate\_l2\_automated}) sem perder o estado da
+coorte de cultivo.
+
+\section{Tempo Biológico vs.\ Tempo de Relógio de Parede}
+\label{sec:biological-vs-wallclock}
+
+Durante a revisão do Conselho de Especialistas (Teto \#3), dois defeitos sutis de modelagem biológica foram
+descobertos no código protótipo inicial: primeiro, \texttt{L4WorkflowInstance} executava um estimador de
+solo sombra dentro da Camada 4 disparado por \texttt{maturity\_sim\_seconds} em tempo fixo de relógio,
+divergindo dos registradores físicos \texttt{SoilCellRegisters} da Camada 1b; segundo,
+\texttt{thermal\_vessel.hpp} acumulava segundos de pasteurização monotonicamente sem zerar quando uma
+panela esfriava de volta para a zona de perigo bacteriana. Células vivas e esporos bacterianos não leem
+relógios de parede---eles respondem a integrais termodinâmicas contínuas.
+
+\subsection{Graus-Dia Fototérmicos (\texttt{thermal\_time\_mks}) e Umidade na Rizosfera}
+
+Na arquitetura ratificada, a Camada 4 contém \emph{zero} solucionadores biológicos; ela assina
+estritamente o estado físico ou simulado da rizosfera em \texttt{soil\_physics.hpp}. Em vez de declarar
+uma lavoura de ervilha madura após um temporizador fixo de $43.200\,\mathrm{s}$ de relógio de parede,
+independentemente de frentes frias ou dias nublados de garoa, a progressão fenológica integra o tempo
+biológico fototérmico (\texttt{thermal\_time\_mks}, medido em mili-Kelvin-segundos inteiros
+$\mathrm{mK\cdot s}$ acima da temperatura basal da cultivar $T_{\mathrm{base}} =
+\texttt{min\_growth\_temp\_mk}$, por exemplo, $277.150\,\mathrm{mK} = 4{,}00^\circ\mathrm{C}$ para
+\emph{Pisum sativum}):
+\begin{equation}
+\label{eq:photo-thermal-mks}
+\Delta \Theta_{\mathrm{mks}} = \left\lfloor
+\frac{\Delta T_{\mathrm{eff,mk}}(T_{\mathrm{soil}}) \cdot \Phi_{\mathrm{PAR,bp}} \cdot \Phi_{\mathrm{VWC,bp}}(\theta) \cdot \Phi_{\mathrm{NPK,bp}}}{10^{12}}
+\cdot \Delta t_{\mathrm{s}}
+\right\rfloor,
+\end{equation}
+onde $\Delta T_{\mathrm{eff,mk}}$ cresce linearmente até o platô ótimo $[288.150,\, 301.150]\,\mathrm{mK}$
+e cai a zero no teto de estresse térmico $313.150\,\mathrm{mK}$ ($40{,}0^\circ\mathrm{C}$),
+$\Phi_{\mathrm{PAR,bp}} \in [0, 10.000]$ captura a radiação fotossinteticamente ativa, e acumuladores de
+resto euclidiano (\texttt{growth\_sub\_accum}, \texttt{moisture\_sub\_accum},
+\texttt{nitrogen\_sub\_accum}) preservam frações sub-unitárias de modo que $\Delta t_{\mathrm{s}} =
+1\,\mathrm{s}$ e $\Delta t_{\mathrm{s}} = 60\,\mathrm{s}$ produzam trajetórias idênticas.
+
+O Teor Volumétrico de Água na zona radicular (\texttt{moisture\_vwc\_bp} $\in [0, 10.000]\,\mathrm{bp}$)
+acopla-se diretamente à regeneração de carbono do solo. Incorporar biocarvão de pirólise e composto
+termofílico (\texttt{AmendSoilWithBiochar}, \texttt{AmendSoilWithCompost}) eleva
+\texttt{organic\_carbon\_bp}, expandindo a capacidade de campo hídrica em Terra Preta
+(\texttt{ComputeSoilFieldCapacityBp}) linearmente de $2.500\,\mathrm{bp}$ ($25{,}0\%$ VWC em solo mineral
+sem emenda) até $4.800\,\mathrm{bp}$ ($48{,}0\%$ VWC), reduzindo a perda evaporativa em até $55\%$ por
+capilaridade em microporos (vital durante a estiagem paulista de junho a setembro), prolongando a
+constante de tempo de relaxação térmica $\tau_{\mathrm{soil}} \in [3.600,\, 18.000]\,\mathrm{s}$ contra
+frentes frias súbitas e sustentando a fixação simbiótica de nitrogênio por \emph{Rhizobium leguminosarum}
+(\texttt{+1 ppm} de $\mathrm{N}$ mineral a cada $600\,\mathrm{s}$ em temperatura ótima quando
+\texttt{is\_legume\_fixing\_n == 1}).
+
+\subsection{Integral Contínua de Estresse Celular (\texttt{necrosis\_damage\_bp})}
+
+Quando o solo congela em uma geada de inverno na Zona Rural Sul (Parelheiros/Marsilac) ou resseca em uma
+ilha de calor urbana, o crescimento não apenas pausa de forma inofensiva até o mês seguinte: tecidos vivos
+acumulam necrose celular irreversível. A Camada 1b/Camada 2 integra, portanto, um registrador monotônico
+de estresse $\texttt{necrosis\_damage\_bp} \in [0, 10.000]\,\mathrm{bp}$ regido por quatro regimes de risco
+fisiológico:
+
+\begin{enumerate}
+    \item \textbf{Anoxia da Zona Radicular (\texttt{moisture\_vwc\_bp >= 9200 bp}):} Espaços porosos
+    encharcados por enxurradas estivais privam as raízes de $\mathrm{O_2}$ dissolvido e favorecem podridão
+    radicular por \emph{Pythium}.
+    \item \textbf{Dessecação por Ponto de Murcha Permanente (\texttt{moisture\_vwc\_bp <= 600 bp}):} A
+    cavitação do xilema colapsa a turgescência foliar além da capacidade de reidratação.
+    \item \textbf{Lise Intracelular por Geada (\texttt{soil\_temp\_mk < 273150 mK}):} A nucleação de cristais
+    de gelo sub-zero rompe membranas celulares de meristemas não aclimatados.
+    \item \textbf{Escaldadura Proteica por Calor (\texttt{soil\_temp\_mk > 313150 mK}):} Temperaturas
+    supra-ótimas do solo e do dossel sem sombreamento agroflorestal desnaturam a Rubisco e abortam a
+    florada das leguminosas.
+\end{enumerate}
+
+Sempre que $\texttt{necrosis\_damage\_bp}$ ultrapassa um limiar de fronteira interruptivo (canonicamente
+$6.500\,\mathrm{bp}$), \texttt{col-storaged} dispara um evento condicional interruptivo para
+\texttt{col-execd}, abortando imediatamente o fluxo de cultivo condenado em vez de desperdiçar semanas de
+água escassa da cisterna sobre ramagens mortas, e transitando para o aproveitamento fitossanitário da
+biomassa.
+
+\subsection{Letalidade Térmica de Bigelow ($F_0$) em Inteiros Quadráticos por Partes e a Regra de Reinício na Zona de Perigo}
+
+A segurança alimentar térmica e a esterilização de bioprocessos obedecem à cinética logarítmica de morte
+microbiana de primeira ordem estabelecida por \textcite{bigelow1921thermal}. A taxa instantânea de
+letalidade em relação a uma temperatura de referência $T_{\mathrm{ref}}$ com constante de resistência
+térmica $z$ (o incremento de temperatura necessário para reduzir dez vezes o tempo de redução decimal
+$D$) é:
+\begin{equation}
+\label{eq:bigelow-exact}
+L(T) = 10^{(T - T_{\mathrm{ref}}) / z}.
+\end{equation}
+Avaliar $\texttt{pow}(10.0, \dots)$ via \texttt{libm} IEEE-754 dentro de um predicado de fluxo de
+trabalho é proibido em \texttt{col-execd} porque aproximações transcendentais em ponto flutuante variam em
+seus bits menos significativos entre bibliotecas padrão C e microarquiteturas de CPU. Em vez disso, a
+Pilha Soberana avalia a letalidade de Bigelow em dois regimes biológicos canônicos usando
+\textbf{divisão exata de décadas inteiras e interpolação quadrática por partes}:
+
+\begin{itemize}
+    \item \textbf{Pasteurização Vegetativa em Panela Aberta (\texttt{thermal\_vessel.hpp}):} Alveja
+    \emph{Salmonella}, \emph{Listeria} e patógenos vegetativos em caldos cozidos à pressão atmosférica
+    usando $T_{\mathrm{pasteur}} = 347.150\,\mathrm{mK}$ ($74{,}00^\circ\mathrm{C}$) e
+    $z_{\mathrm{veg}} = 5.000\,\mathrm{mK}$ ($5{,}0^\circ\mathrm{C}$), exigindo retenção equivalente
+    cumulativa $\ge 120\,\mathrm{s}$ ($120.000\,\mathrm{ms}_{\mathrm{eq}}$).
+    \item \textbf{Esterilização de Esporos em Autoclave sob Pressão ($F_0$):} Alveja esporos proteolíticos
+    de \emph{Clostridium botulinum} em conservas de baixa acidez ($\mathrm{mpH} \ge 4.600$) para despensa
+    ambiente e em autoclaves clínicas usando a temperatura de referência canônica
+    $T_{\mathrm{ref}} = 394.260\,\mathrm{mK}$ ($121{,}11^\circ\mathrm{C}$ / $250^\circ\mathrm{F}$) e
+    $z = 10.000\,\mathrm{mK}$ ($10{,}0^\circ\mathrm{C}$).
+\end{itemize}
+
+Para a integração de $F_0$ começando no limiar letal $T_{\mathrm{onset}} = T_{\mathrm{ref}} - 2z =
+374.260\,\mathrm{mK}$ ($101{,}11^\circ\mathrm{C}$, onde $L = 10^{-2}$), sejam $u = T -
+T_{\mathrm{onset}}$, o índice de década $d = \min(4, \lfloor u / z \rfloor)$ e o resto intradécada
+$r = u \bmod z \in [0, 10.000)$. Sobre $r \in [0, z]$, o polinômio inteiro $Q(r) = 1.000 + \lfloor 800 r /
+z \rfloor + \lfloor 8.200 r^2 / z^2 \rfloor$ mapeia $[0, z] \to [1.000, 10.000]$ de modo suave,
+monotônico e com zero instruções em ponto flutuante!
+
+Crucialmente, o Conselho também ratificou a \textbf{Regra de Reinício Não-Monotônico na Zona de Perigo}:
+se um recipiente culinário não hermeticamente selado esfriar abaixo de $327.000\,\mathrm{mK}$
+($53{,}85^\circ\mathrm{C}$), entrando na zona de incubação bacteriana termofílica e mesofílica, qualquer
+tempo de retenção vegetativa incompleto (\texttt{pasteurization\_hold\_s},
+\texttt{lethality\_equivalent\_ms}) \textbf{deve ser zerado}. Pior: se a permanência cumulativa abaixo de
+$327.000\,\mathrm{mK}$ (e acima do teto de refrigeração $277.150\,\mathrm{mK}$) exceder $7.200\,\mathrm{s}$
+($2\,\mathrm{h}$), reaquecer é estritamente proibido: enterotoxinas termoestáveis sintetizadas por
+\emph{Staphylococcus aureus} ou \emph{Bacillus cereus} sobrevivem à fervura a $373.150\,\mathrm{mK}$,
+forçando condenação interruptiva imediata para aproveitamento não alimentar!
+
+\begin{lstlisting}[language=C++, caption={Taxa $F_0$ de Bigelow em quadrática por partes sem ponto flutuante e reinício não-monotônico na zona de perigo.}]
+inline constexpr uint32_t kDangerZoneUpperMk = 327000U; // Teto de incubacao 53,85 C
+inline constexpr uint32_t kF0ReferenceTempMk = 394260U; // Referencia botulinum 121,11 C
+inline constexpr uint32_t kF0ZValueMk        = 10000U;  // Inclinacao z de decada 10,00 C
+inline constexpr uint32_t kF0OnsetTempMk     = kF0ReferenceTempMk - (2U * kF0ZValueMk);
+
+// Retorna microssegundos equivalentes F_0 acumulados por 1 segundo real de retencao:
+// A 374,260 mK: 10,000 us/s (0,01x); a 394,260 mK: 1,000,000 us/s (1,00x).
+[[nodiscard]] constexpr uint64_t ComputeBigelowF0RateUsPerSec(uint32_t temp_mk) noexcept {
+    if (temp_mk < kF0OnsetTempMk) {
+        return 0ULL;
+    }
+    const uint32_t over_mk = temp_mk - kF0OnsetTempMk;
+    const uint32_t decades = (over_mk / kF0ZValueMk > 4U) ? 4U : (over_mk / kF0ZValueMk);
+    const uint64_t r       = (decades >= 4U) ? 0ULL : static_cast<uint64_t>(over_mk % kF0ZValueMk);
+
+    uint64_t mult = 10ULL; // 10 * 1000 = 10,000 us/s a -2 decadas (374,26 K)
+    for (uint32_t d = 0U; d < decades; ++d) {
+        mult *= 10ULL;
+    }
+    const uint64_t quad = 1000ULL + ((800ULL * r) / 10000ULL)
+                                  + ((8200ULL * r * r) / 100000000ULL);
+    return mult * quad;
+}
+
+inline void StepCulinarySafetyGate(
+    uint32_t core_temp_mk,
+    uint32_t dt_s,
+    uint8_t  vessel_hermetically_sealed,
+    uint32_t& vegetative_hold_s,
+    uint32_t& danger_zone_dwell_s,
+    uint8_t&  condemned_enterotoxin_risk
+) noexcept {
+    if (core_temp_mk < kDangerZoneUpperMk && core_temp_mk > 277150U) {
+        if (vessel_hermetically_sealed == 0U) {
+            vegetative_hold_s = 0U; // Reinicio nao-monotonico ao cair na zona de perigo!
+        }
+        danger_zone_dwell_s += dt_s;
+        if (danger_zone_dwell_s > 7200U) {
+            condemned_enterotoxin_risk = 1U; // Condenacao irreversivel >2h por toxina
+        }
+    }
+}
+\end{lstlisting}
+
+\section{Entropia Irreversível e o Modelo de Saga em Dois Regimes}
+\label{sec:two-regime-salvage-sagas}
+
+O que acontece quando um fluxo de trabalho precisa abortar no meio do caminho---porque a modulação solar
+deixa um forno a indução sem carga, uma geada de frente fria congela um canteiro de ervilhas ou uma queda
+de energia da concessionária mantém uma panela de caldo na zona de perigo por três horas? Na teoria de
+bancos de dados distribuídos, \textcite{garciamolina1987sagas} definiram uma \emph{Saga} como uma
+sequência de transações locais $T_1, T_2, \dots, T_n$ pareada com transações compensatórias regressivas
+$C_1, C_2, \dots, C_{n-1}$ de modo que executar $T_1, \dots, T_k, C_k, \dots, C_1$ apaga semanticamente a
+execução parcial.
+
+Na orquestração ciberfísica, a compensação regressiva colide com uma parede termodinâmica rígida no
+instante exato do Relógio Lógico Híbrido $t_{\mathrm{actuate}}$ em que o primeiro envelope de atuação
+física se abre ou a mão humana transforma matéria. A Camada 4 formaliza essa assimetria como o
+\textbf{Modelo de Saga em Dois Regimes}:
+
+\begin{definition}[O Horizonte Termodinâmico de Atuação ($t_{\mathrm{actuate}}$)]
+\label{def:two-regime-saga}
+Toda instância de fluxo de trabalho BPMN $W$ particiona sua linha do tempo de execução no horizonte físico
+irreversível $t_{\mathrm{actuate}}$:
+\begin{enumerate}
+    \item \textbf{Regime 1 ($t < t_{\mathrm{actuate}}$, Custódia Digital Pré-Atuação):} O fluxo detém
+    apenas reservas informacionais---travas de inventário da Camada 3
+    (\texttt{L3\_QUERY\_AND\_LOCK\_INVENTORY}), arrendamentos ordenados de estação
+    (\texttt{L3ResourceLeaseLock}) e \texttt{HTLC}s de malha não revelados. Zero átomos físicos foram
+    misturados, aquecidos, cortados ou movidos. Abortar em $t < t_{\mathrm{actuate}}$ executa a clássica
+    \emph{Reversão Digital Regressiva}, liberando todas as custódias em ordem inversa exata de aquisição
+    com perda zero de massa ou exergia ($\Delta S_{\mathrm{matter}} = 0$).
+    \item \textbf{Regime 2 ($t \ge t_{\mathrm{actuate}}$, Entropia Física Pós-Atuação):} A matéria física
+    sofreu transformação química, térmica, mecânica ou biológica irreversível ($\Delta S_{\mathrm{univ}} >
+    0$). A reversão regressiva é proibida pela Segunda Lei da Termodinâmica. Qualquer falha interruptiva,
+    esgotamento de prazo ou fronteira de contaminação em $t \ge t_{\mathrm{actuate}}$ transita o
+    \texttt{BpmnTokenFrame} para o estado \texttt{SALVAGE\_COMPENSATING}, invocando uma \textbf{Saga
+    Física Progressiva de Aproveitamento} que estaciona o hardware L2 em segurança e encaminha cada
+    miligrama de matéria degradada pela cascata ecológica de exergia (Biorrefinaria do \texttt{Scenario
+    Mu}, Refusão de Fundição ou Fitorremediação), conservando estritamente $10.000\,\mathrm{bp}$ ($100{,}00\%$)
+    da massa!
+\end{enumerate}
+\end{definition}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+    font=\footnotesize,
+    >=Latex,
+    box/.style={draw=black!75, rounded corners=2pt, fill=white, align=center, inner sep=4pt, minimum height=0.8cm},
+    reg1/.style={draw=blue!65!black, rounded corners=3pt, fill=blue!5, inner sep=6pt},
+    reg2/.style={draw=red!70!black, rounded corners=3pt, fill=red!4, inner sep=6pt},
+    salv/.style={draw=teal!75!black, thick, rounded corners=2pt, fill=teal!6, align=center, inner sep=4pt}
+]
+    % Caixa Regime 1
+    \node[reg1, minimum width=5.4cm, minimum height=3.8cm] (r1) at (-4.1, 0) {};
+    \node[anchor=north, font=\scriptsize\bfseries, text=blue!75!black] at ($(r1.north)+(0,-0.1)$) {Regime 1 ($t < t_{\mathrm{actuate}}$): Somente Digital};
+    \node[box, text width=4.5cm] (esc) at (-4.1, 0.65) {Arrendamentos L3 de Estoque \& Estação\\+ Custódia \texttt{HTLC} Escalonada};
+    \node[box, fill=blue!10, text width=4.5cm] (rev) at (-4.1, -0.95) {Reversão Algébrica Regressiva:\\Liberar Travas ($\Delta m = 0, \Delta S = 0$)};
+    \draw[->, thick, blue!70!black] (esc.south) -- node[right, font=\scriptsize] {Aborto $< t_{\mathrm{actuate}}$} (rev.north);
+
+    % Linha do Horizonte
+    \draw[very thick, dashed, red!80!black] (-1.05, 2.15) -- (-1.05, -2.15);
+    \node[fill=white, inner sep=2pt, font=\scriptsize\bfseries, text=red!80!black] at (-1.05, 2.35) {Horizonte $t_{\mathrm{actuate}}$};
+
+    % Caixa Regime 2
+    \node[reg2, minimum width=7.5cm, minimum height=3.8cm] (r2) at (3.05, 0) {};
+    \node[anchor=north, font=\scriptsize\bfseries, text=red!75!black] at ($(r2.north)+(0,-0.1)$) {Regime 2 ($t \ge t_{\mathrm{actuate}}$): Irreversível pela 2ª Lei};
+    \node[box, text width=6.6cm] (act) at (3.05, 0.72) {Passo Ativo Térmico / Biológico / de Fundição\\(Violação de Fronteira: Zona de Perigo, Necrose, Junta Fria)};
+    \node[salv, text width=6.6cm] (fwd) at (3.05, -0.95) {\textbf{Saga Física Progressiva de Aproveitamento} (\texttt{SALVAGE\_COMPENSATING})\\Estacionar L2 Seguro $\to$ Rotear $10.000\,\mathrm{bp}$ Massa (\texttt{BSFL} / Forno / Refusão)};
+
+    \draw[->, very thick] (esc.east) -- (act.west);
+    \draw[->, thick, red!75!black] (act.south) -- node[right, font=\scriptsize] {Interrupção $\ge t_{\mathrm{actuate}}$} (fwd.north);
+\end{tikzpicture}
+\caption{O Modelo de Saga em Dois Regimes através do horizonte termodinâmico de atuação $t_{\mathrm{actuate}}$. Abortos pré-atuação revertem digitalmente; falhas pós-atuação roteiam para diante em aproveitamento físico com conservação de $10.000\,\mathrm{bp}$ da massa.}
+\label{fig:two-regime-salvage-saga}
+\end{figure}
+
+\begin{theorem}[Conservação Exata de Massa em Miligramas em Sagas Progressivas de Aproveitamento]
+\label{thm:mass-conserving-salvage}
+Seja um fluxo de trabalho interrompido no Regime 2 detentor de massa física total de entrada em custódia
+$M_{\mathrm{in}} \in \mathbb{N}$ miligramas (ajustada pela troca gasosa evaporativa medida
+$M_{\mathrm{evap}}$ registrada em \texttt{ThermalVesselRegisters}), e seja um vetor ratificado de
+roteamento de aproveitamento especificando $k \ge 1$ piscinas sumidouras a jusante com pesos inteiros em
+pontos-base $(w_1, \dots, w_k) \in \mathbb{N}^k$ satisfazendo $\sum_{j=1}^k w_j = 10.000\,\mathrm{bp}$.
+Sob alocação determinística por quociente e resto
+\begin{equation}
+\label{eq:salvage-mass-conservation}
+m_j = \left\lfloor \frac{M_{\mathrm{rem}} \cdot w_j}{10.000} \right\rfloor + \mathbb{I}(j = j^*)\cdot R_{\mathrm{rem}}, \qquad
+R_{\mathrm{rem}} = M_{\mathrm{rem}} - \sum_{i=1}^k \left\lfloor \frac{M_{\mathrm{rem}} \cdot w_i}{10.000} \right\rfloor,
+\end{equation}
+onde $M_{\mathrm{rem}} = M_{\mathrm{in}} - M_{\mathrm{evap}}$ e $j^* = \arg\max_j w_j$ (desempatando
+pelo menor índice), a massa total creditada em aproveitamento satisfaz $\sum_{j=1}^k m_j =
+M_{\mathrm{rem}}$ com perda ou criação fantasma nula no livro-contábil, enquanto cada lote sumidouro
+$\ell_j$ recebe um grau de exergia termodinâmica estritamente inferior $\mathcal{G}(\ell_j) <
+\mathcal{G}(\text{primário})$, impedindo oscilação infinita entre aproveitamento e uso primário.
+\end{theorem}
+
+\begin{proof}
+Somando a Equação~\ref{eq:salvage-mass-conservation} ao longo de $j = 1, \dots, k$ obtém-se:
+\[
+\sum_{j=1}^k m_j = \sum_{j=1}^k \left\lfloor \frac{M_{\mathrm{rem}} \cdot w_j}{10.000} \right\rfloor
++ R_{\mathrm{rem}} \cdot \sum_{j=1}^k \mathbb{I}(j = j^*)
+= \sum_{j=1}^k \left\lfloor \frac{M_{\mathrm{rem}} \cdot w_j}{10.000} \right\rfloor + R_{\mathrm{rem}} = M_{\mathrm{rem}},
+\]
+uma vez que $j^*$ é selecionado unicamente e $0 \le R_{\mathrm{rem}} < k$ é não negativo porque
+$\sum_i \lfloor M_{\mathrm{rem}} w_i / 10.000 \rfloor \le M_{\mathrm{rem}} \sum_i w_i / 10.000 =
+M_{\mathrm{rem}}$. Além disso, como cada classe sumidoura de aproveitamento $\mathcal{G}(\ell_j)$ situa-se
+estritamente abaixo do grau primário culinário/estrutural no reticulado finito de graus materiais
+($\text{Potável/Comestível} \succ \text{Ração/Vinagre} \succ \text{BSFL/Biodigestor} \succ
+\text{Termofílico/Pirólise} \succ \text{Mineral Inerte}$), qualquer falha secundária encadeada em um
+fluxo de aproveitamento pode descer no máximo $4$ degraus antes de terminar em cinza mineral inerte ou
+contenção, garantindo terminação finita.
+\end{proof}
+
+\subsection{Os Seis Domínios Canônicos de Aproveitamento Físico}
+
+A Tabela~\ref{tab:six-domain-salvage-sagas} codifica as seis sagas canônicas de aproveitamento do Regime 2
+padronizadas nos vinte e cinco Cenários Soberanos da Parte~II, demonstrando como a Camada 4 converte todo
+lote estragado ou fundição abortada em insumo ecológico de ciclo fechado em vez de resíduo não registrado
+para aterro sanitário.
+
+\begin{table}[htbp]
+\centering
+\caption{As seis Sagas Físicas Progressivas de Aproveitamento canônicas com conservação de $10.000\,\mathrm{bp}$ da massa.}
+\label{tab:six-domain-salvage-sagas}
+\footnotesize
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Domínio \& Predicado de Disparo} & \textbf{Estac. Seguro L2} & \textbf{Divisão Progressiva $10.000\,\mathrm{bp}$} & \textbf{Quarentena / Portão Obrigatório} \\
+\midrule
+1. \textbf{Zona de Perigo Culinária} & Aquecedor \texttt{0 mW}, & $7.200\,\mathrm{bp}$ líquido $\to$ biogás/estruvita; & \texttt{CompostRoutingIntent} + \\
+($< 327.000\,\mathrm{mK}$ por $> 7.200\,\mathrm{s}$) & tampa travada & $2.800\,\mathrm{bp}$ sólidos $\to$ \texttt{BSFL} / composto & trava de autoclave da panela \\
+\addlinespace[2pt]
+2. \textbf{Necrose de Lavoura} & Válvula gotej. \texttt{0}, & \emph{Praga:} $10.000\,\mathrm{bp} \to$ biocarvão \texttt{TLUD}; & Flag fitossanitária proíbe \\
+(\texttt{necrosis\_damage\_bp >= 6500}) & canteiro em pousio & \emph{Geada:} $8.500$ cobertura, $1.500$ raízes & cobertura fria em praga \\
+\addlinespace[2pt]
+3. \textbf{Junta Fria de Fundição} & Indução \texttt{0}, & $9.600\,\mathrm{bp}$ lingote de refusão p/ liga; & Caçamba estrita por CID de liga \\
+($T_{\mathrm{pour}} < T_{\mathrm{liquidus}}$) & molde resfriado & $400\,\mathrm{bp}$ granalha de escória silicática & evita contaminação por $\mathrm{Cu}$ \\
+\addlinespace[2pt]
+4. \textbf{Estagnação de pH Ferment.} & Camisa \texttt{OFF}, & \emph{Limpo:} $10.000\,\mathrm{bp} \to$ vinagre/destil.; & Portão botulismo proíbe entrada \\
+($\mathrm{mpH} \ge 4.600$ em $t > 48\,\mathrm{h}$) & selo hidráulico & \emph{Pútrido:} $10.000\,\mathrm{bp} \to$ biodigestor & na despensa se $\ge 4.600\,\mathrm{mpH}$ \\
+\addlinespace[2pt]
+5. \textbf{Excursão de Cadeia Fria} & Peltier máximo & \emph{Reagente:} $10.000\,\mathrm{bp}$ lote quarentena; & Revoga VC primária; exige \\
+($T_{\mathrm{MKT}} > 281.150\,\mathrm{mK}$) & ou trava da arca & \emph{Caldo:} autoclave imediata / \texttt{BSFL} & ensaio ou esterilização \\
+\addlinespace[2pt]
+6. \textbf{Turbidez de Águas Cinzas} & Válvula 3 vias & $10.000\,\mathrm{bp}$ desvio hidráulico para tanque & Protege raízes do leito de \\
+(Violação Turbidez / CE) & comuta $< 50\,\mathrm{ms}$ & revestido de fitorremediação / evap. & junco de choque salino/solvente \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{lstlisting}[language=C++, caption={Divisão de aproveitamento determinística \texttt{CompostRoutingIntent} conservando $10.000\,\mathrm{bp}$ da massa.}]
+enum class SalvageSinkPool : uint8_t {
+    BSFL_LARVAE_RAMP          = 0,
+    STRUVITE_BIOGAS_DIGESTER  = 1,
+    THERMOPHILIC_COMPOST_DRUM = 2,
+    TLUD_PYROLYSIS_KILN       = 3, // Obrigatorio >= 773,150 mK (500 C) para biomassa com praga
+    ALLOY_SEGREGATED_REMELT   = 4,
+    ACETIC_DISTILLATION_STILL = 5,
+    LINED_GREYWATER_BYPASS    = 6
+};
+
+struct alignas(8) CompostRoutingIntent {
+    uint64_t        source_lot_cid_lo{0ULL};
+    uint64_t        total_salvage_mass_mg{0ULL};
+    uint64_t        sink_masses_mg[3]{0ULL, 0ULL, 0ULL};
+    uint16_t        sink_weights_bp[3]{7200U, 2800U, 0U}; // Devem somar 10,000 bp
+    SalvageSinkPool sink_pools[3]{
+        SalvageSinkPool::STRUVITE_BIOGAS_DIGESTER,
+        SalvageSinkPool::BSFL_LARVAE_RAMP,
+        SalvageSinkPool::THERMOPHILIC_COMPOST_DRUM
+    };
+    uint8_t         requires_vessel_sanitization{1U};
+};
+
+[[nodiscard]] constexpr bool ComputeMassBalancedSalvage(CompostRoutingIntent& intent) noexcept {
+    const uint32_t w_sum = static_cast<uint32_t>(intent.sink_weights_bp[0]) +
+                           static_cast<uint32_t>(intent.sink_weights_bp[1]) +
+                           static_cast<uint32_t>(intent.sink_weights_bp[2]);
+    if (w_sum != 10000U) {
+        return false;
+    }
+    uint64_t allocated_mg = 0ULL;
+    size_t   max_idx      = 0U;
+    for (size_t i = 0U; i < 3U; ++i) {
+        intent.sink_masses_mg[i] =
+            (intent.total_salvage_mass_mg * static_cast<uint64_t>(intent.sink_weights_bp[i])) / 10000ULL;
+        allocated_mg += intent.sink_masses_mg[i];
+        if (intent.sink_weights_bp[i] > intent.sink_weights_bp[max_idx]) {
+            max_idx = i;
+        }
+    }
+    intent.sink_masses_mg[max_idx] += (intent.total_salvage_mass_mg - allocated_mg);
+    return (intent.sink_masses_mg[0] + intent.sink_masses_mg[1] + intent.sink_masses_mg[2]) ==
+           intent.total_salvage_mass_mg;
+}
+\end{lstlisting}
+
+Observe a inteligência ecológica codificada nessas seis sagas progressivas. No Domínio 1, quando uma queda
+de energia condena $4.000\,\mathrm{mL}$ de caldo de ervilha na zona de perigo, \texttt{col-execd} não
+permite que um humano distraído sirva caldo inseguro nem despeja carga orgânica de alta DBO ralo abaixo:
+\texttt{CompostRoutingIntent} encaminha a fração aquosa para recuperação de fósforo em estruvita e os
+sólidos para rampas proteicas de larvas de mosca-soldado-negra (\texttt{BSFL}) para as aves, impondo ao
+mesmo tempo uma trava rígida de quarentena L3 sobre o caldeirão até que um fluxo de higienização conclua.
+No Domínio 2, se um canteiro sofre necrose por fungo \emph{Ascochyta}, a cobertura fria espalharia esporos
+fúngicos no solo da safra seguinte; o portão de aproveitamento inspeciona a \textit{flag} fitossanitária e
+direciona $10.000\,\mathrm{bp}$ exclusivamente para o forno de pirólise \texttt{TLUD} a
+$> 773.150\,\mathrm{mK}$ ($500^\circ\mathrm{C}$), esterilizando cada esporo em carbono estável de Terra
+Preta. Assim a Camada 4 honra a flecha do tempo: promessas digitais revertem com limpeza antes da
+atuação, enquanto a matéria viva flui para diante sem desperdício pela teia metabólica do comum.
+
+\section{Custo de Reposição Ecológica ($\lambda_{\mathrm{ERC}}$), Atrito de Hardware Sucateado da Camada 7 e a Progressão de Frota em 3 Camadas (\texttt{CCI-6}, \texttt{D5}, \texttt{D8})}
+\label{sec:erc-scavenged-l7-fleet-progression}
+
+A Segunda Lei da Termodinâmica governa não apenas as transformações biológicas e culinárias dentro de um
+recipiente, mas também as ferramentas físicas, contentores, fixadores e controladores eletrônicos que
+executam essas transformações \parencite{georgescu1971,odum1971}. Tanto nos primeiros protótipos de casa
+inteligente quanto em jogos de gestão de recursos, o inventário físico costuma ser achatado em uma única
+tabela homogênea onde um pão fresco de fermentação natural e uma fresadora de ferro fundido diferem
+apenas por uma \textit{string} de ID de item. Pior: quando jogos ou simulações tentam modelar o
+progresso tecnológico, quase universalmente inventam ``Árvores Tecnológicas'' artificiais de RPG (``Gaste
+500 Pontos de Ciência para desbloquear $+20\%$ de Eficiência do Forno'').
+
+A Pilha Soberana v5.0.0-HORIZON rejeita ambas as abstrações (\texttt{CCI-3}, \texttt{CCI-6}, \texttt{D5},
+\texttt{D8}). Primeiro, estabelece uma demarcação termodinâmica estrita entre a \textbf{Entropia Contínua
+de Perecíveis por Arrhenius} (domínio da lente \emph{A Despensa}) e o \textbf{Desgaste Mecânico Discreto
+por Ciclo} (domínio da lente \emph{A Oficina}). Segundo, precifica o \textbf{Custo de Reposição Ecológica
+($\lambda_{\mathrm{ERC}}$)} do berço ao berço de cada componente material em microjoules canônicos
+($\mu\mathrm{J}$), induzindo convergência voluntária para geometria modular aberta. Terceiro, modela o
+atrito real de arranque do Estágio 1A sobre \textbf{Hardware Resgatado da Camada 7} (aparelhos usados da
+OLX ou feira do rolo paulistana) e substitui bônus fictícios de RPG pela \textbf{Progressão Física da Frota
+de Hardware em 3 Camadas}.
+
+\subsection{Entropia Contínua de Perecíveis por Arrhenius (\emph{A Despensa}) vs.\ Desgaste Mecânico Discreto por Ciclo (\emph{A Oficina})}
+\label{subsec:arrhenius-pantry-vs-workshop-wear}
+
+Por que a Camada 6 deve separar \emph{A Despensa} de \emph{A Oficina} como Lentes de Aplicação distintas
+sobre \texttt{col-commonsd}, e por que \texttt{col-execd} deve escaloná-las sob relógios matemáticos
+distintos? Porque estoques orgânicos perecíveis e ferramental mecânico durável obedecem a regimes de
+entropia ortogonais nas Camadas 1, 2 e 3:
+
+\begin{enumerate}
+    \item \textbf{Entropia Contínua de Perecíveis por Arrhenius (Lente \emph{A Despensa}):}
+    Alimentos biológicos, lactofermentados, bancos de sementes e insumos clínicos
+    (\texttt{pantry:StockLot}) degradam continuamente com o tempo de relógio de parede independentemente de
+    algum humano tocá-los. Seu Tempo-de-Vida em prateleira (\texttt{pantry:expiryHlcMs}) é governado pela
+    respiração enzimática e microbiana termoativada integrada continuamente em milikelvin-milissegundos
+    ($\mathrm{mK \cdot ms}$). Quando a cadeia fria mantém $T(t) \in [275.150,\, 277.150]\,\mathrm{mK}$
+    ($2{,}0\text{--}4{,}0^\circ\mathrm{C}$), a taxa de risco de Arrhenius $\dot{h}_{\mathrm{spoil}}(T)$
+    permanece mínima; se uma borracha de vedação vazar ou a temperatura ambiente de verão em São Paulo
+    subir para $293.150\,\mathrm{mK}$ ($20{,}0^\circ\mathrm{C}$) ou mais, a Camada 2 integra a curva
+    acelerada de esgotamento térmico em pontos-base inteiros (\texttt{pantry:spoilageHazardBp}), disparando
+    ofertas preventivas de excedente a vizinhos (\texttt{L3SurplusOffer}) ou fluxos preventivos de conserva
+    em autoclave na Camada 4 antes que o lote cruze para o descarte do Regime 2.
+    \item \textbf{Desgaste Mecânico Discreto por Ciclo (Lente \emph{A Oficina}):}
+    Inversamente, uma caixa de parafusos Allen $\mathrm{M6}$, uma cuba Gastronorm de inox 304, uma plaina
+    manual ou um eixo-árvore CNC (\texttt{workshop:ToolAsset}) \emph{não} apodrece na prateleira na
+    sexta-feira à tarde. Sua degradação é agnóstica ao calendário e estritamente proporcional à atuação
+    física discreta: milissegundos cumulativos de eixo energizado (\texttt{workshop:cumulativeUseMs}),
+    ciclos de expansão e contração térmica e integrais mecânicas de torque-impulso
+    (\texttt{workshop:wearIndexBp}). Consequentemente, \texttt{col-execd} jamais agenda calibração de
+    ferramenta ou troca de rolamento por um \textit{cron} ingênuo de 30 dias de calendário; ele dispara
+    fluxos de manutenção preventiva estritamente quando registradores cumulativos de uso da Camada 2
+    ultrapassam o horizonte verificado de desgaste mecânico da ferramenta
+    (\texttt{workshop:calibrationDueUse}).
+\end{enumerate}
+
+\subsection{Custo de Reposição Ecológica na Camada 3 ($\lambda_{\mathrm{ERC}}$) e Convergência Modular Emergente}
+\label{subsec:lambda-erc-modular-convergence}
+
+Nos mercados legados da Camada 7, corporações proliferam deliberadamente quinze encaixes incompatíveis de
+bateria, travas plásticas proprietárias, cabeças especiais de parafuso e bandejas fora de padrão. A
+fragmentação artificial é lucrativa sob o capitalismo porque o fornecedor externaliza para a biosfera a
+entropia de extração e aterro do berço ao túmulo enquanto captura rendas de monopólio sobre peças de
+reposição. Como a Pilha Soberana converge para padrões universais e intercambiáveis de hardware sem
+instituir um ministério central autoritário de padronização \parencite{scott1998}?
+
+A resposta reside na contabilidade exata de ciclo de vida da Camada 3 (\texttt{col-storaged}) do
+\textbf{Custo de Reposição Ecológica ($\lambda_{\mathrm{ERC}}$)}. Para cada classe física de componente ou
+recipiente $c$ no Grafo Ontológico, a Camada 3 calcula sua exergia amortizada de reposição por ciclo em
+microjoules inteiros canônicos de 64 bits ($\mu\mathrm{J}$, onde $1\,\mathrm{MJ} = 10^{12}\,\mu\mathrm{J}$):
+\begin{equation}
+\label{eq:lambda-erc-definition}
+\lambda_{\mathrm{ERC}}(c) = E_{\mathrm{embodied}}(c) + E_{\mathrm{transport}}(c) + \frac{E_{\mathrm{retooling\_amortized}}(c)}{N_{\mathrm{reuse\_cycles}}(c)} - E_{\mathrm{recoverable\_stock}}(c),
+\end{equation}
+onde $E_{\mathrm{embodied}}(c)$ é a exergia primária de fundição, síntese ou usinagem necessária para
+produzir $c$; $E_{\mathrm{transport}}(c)$ é a exergia de frete necessária para obter $c$;
+$E_{\mathrm{retooling\_amortized}}(c)$ é a exergia de preparação de matriz, molde ou gabarito dividida pela
+contagem empírica de ciclos de reuso ao longo da vida útil $N_{\mathrm{reuse\_cycles}}(c)$; e
+$E_{\mathrm{recoverable\_stock}}(c)$ é o crédito de refusão ou reuso em ciclo fechado recuperado no fim
+da vida útil.
+
+\begin{proposition}[Descida de Gradiente Termodinâmico Rumo a Padrões Modulares Abertos]
+\label{prop:erc-modular-convergence}
+Seja $\mathcal{P}$ o conjunto de caminhos viáveis de execução de fluxo de trabalho avaliados pelo
+solucionador de redes de Petri de \texttt{col-execd} para uma transformação material, onde cada caminho
+$p \in \mathcal{P}$ consome exergia operacional direta $E_{\mathrm{direct}}(p)$ e utiliza o conjunto de
+hardware e recipientes $C(p)$. Quando \texttt{col-execd} minimiza a exergia total do ciclo de vida do
+caminho
+\begin{equation}
+\label{eq:erc-solver-objective}
+J(p) = \sum_{s \in p} \Bigl( E_{\mathrm{direct}}(s) + \lambda_{\mathrm{ERC}}\bigl(c(s)\bigr) \Bigr),
+\end{equation}
+e o Registro de Orquestração da Camada 6 ranqueia variantes de receitas pela eficiência empírica de
+\texttt{collective:thermodynamicProof}, nós soberanos independentes convergem voluntariamente para
+padrões modulares abertos---especificamente \textbf{cubas inoxidáveis Gastronorm GN 1/1 ($530 \times
+325\,\mathrm{mm}$)}, \textbf{caixas Euro-tote ISO ($600 \times 400\,\mathrm{mm}$)} e \textbf{fixadores
+métricos ISO $\mathrm{M6}$ / $\mathrm{M8}$}---com zero coerção burocrática.
+\end{proposition}
+
+\begin{proof}
+Compare um recipiente ou fixador proprietário sob medida $c_{\mathrm{prop}}$ com um padrão modular aberto
+$c_{\mathrm{open}}$ (como uma cuba Gastronorm GN 1/1 em aço inox 304 de $530 \times 325\,\mathrm{mm}$).
+Para $c_{\mathrm{prop}}$, a não intercambialidade entre estações restringe
+$N_{\mathrm{reuse\_cycles}}(c_{\mathrm{prop}})$ a uma contagem local pequena ($\sim 10^1\text{--}10^2$),
+mantendo $E_{\mathrm{retooling\_amortized}} / N_{\mathrm{reuse\_cycles}}$ elevado, enquanto construções
+coladas ou encapsuladas em resina forçam $E_{\mathrm{recoverable\_stock}}(c_{\mathrm{prop}}) \approx 0$ e
+exigem reposição via transportadora de longa distância da Camada 7 ($E_{\mathrm{transport}} \gg 0$).
+Inversamente, como $c_{\mathrm{open}}$ encaixa em fornos combinados, estantes de cadeia fria, alforjes de
+triciclos elétricos de carga, estações de lactofermentação e garras robóticas em todos os vinte e cinco
+Cenários Soberanos, seu horizonte de reuso aproxima-se de $N_{\mathrm{reuse\_cycles}}(c_{\mathrm{open}})
+\ge 10^4$, levando $\lfloor E_{\mathrm{retooling\_amortized}} / N_{\mathrm{reuse\_cycles}} \rfloor \to
+0$, enquanto a reciclabilidade local de $100\%$ da liga maximiza
+$E_{\mathrm{recoverable\_stock}}(c_{\mathrm{open}})$. Portanto $\lambda_{\mathrm{ERC}}(c_{\mathrm{open}})
+\ll \lambda_{\mathrm{ERC}}(c_{\mathrm{prop}})$, de modo que minimizar a
+Equação~\ref{eq:erc-solver-objective} seleciona estritamente $c_{\mathrm{open}}$.
+\end{proof}
+
+\subsection{As Quatro Penalidades Estruturais do Hardware Resgatado da Camada 7 (``O Imposto da Gambiarra'')}
+\label{subsec:four-penalties-scavenged-l7}
+
+Nós Gênese reais do Estágio 1A (inicializando com a reserva fiduciária semente $\Phi_0$ de
+$2.000.000\,\text{centavos}$, equivalente operacional aos US\$ $20.000$ de referência---aprox.\ R\$ $100.000$
+na praça paulistana---sobre o Lote 402) não caem de órbita com um conjunto completo de máquinas em hardware
+aberto sob medida. Eles dão a partida adquirindo \textbf{Hardware Resgatado da Camada 7}: geladeiras
+usadas compradas na OLX ou em feiras do rolo, fornos de lastro comerciais com placas controladoras
+resinadas, eletrodomésticos travados por DRM e ferramentas elétricas de consumo com carcaças coladas
+(e não raro plugues fora do padrão \texttt{ABNT NBR 14136} ou circuitos mal dimensionados para a entrada
+\texttt{NBR 5410}). Ao longo da pilha de sete camadas, esse hardware hostil em caixa-preta da Camada 7
+impõe \textbf{Quatro Penalidades Estruturais (``O Imposto da Gambiarra'' / Taxa de Adaptação)},
+codificadas na Tabela~\ref{tab:four-scavenged-l7-penalties}.
+
+\begin{table}[htbp]
+\centering
+\caption{As Quatro Penalidades Estruturais do Hardware Resgatado da Camada 7 (``O Imposto da Gambiarra'') na Pilha Soberana (\texttt{CCI-6}, \texttt{D8}).}
+\label{tab:four-scavenged-l7-penalties}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Classe de Penalidade} & \textbf{Camada \& Registrador / Struct} & \textbf{Mecanismo Ciberfísico} & \textbf{Consequência Operacional em \texttt{col-execd}} \\
+\midrule
+1. \textbf{Adaptações L2 Parasitas} & Camada 2 (\texttt{col-telemetryd}) & \textit{Firmware} travado obriga alicates de corrente & Alta incerteza diagnóstica ($\pm 1.500\,\mathrm{bp}$), \\
+& \texttt{QUALITY\_SCAVENGED\_L7\_SHIM = 0x04} & externos, termistores colados com fita, leitores & inferência de estado atrasada e consumo fantasma \\
+& \texttt{parasitic\_shim\_overhead\_mw} & ópticos de 7 segmentos e tomadas inteligentes em & contínuo em espera ($45.000\,\mathrm{mW}$ por ferramenta \\
+& & torno de equipamentos caixa-preta. & adaptada). \\
+\addlinespace[3pt]
+2. \textbf{Bloqueios Cegos L4} & Camada 4 (\texttt{col-execd}) & Placa PCB selada oculta desgaste de rolamento, & Zero avisos de manutenção preditiva; ferramenta \\
+\textbf{no Meio do Lote} & \texttt{unscheduled\_fault\_prob\_bp} & resistência de enrolamento e fadiga térmica sob & opera até quebra súbita no meio do lote \\
+& \texttt{SCAVENGED\_L7\_BLIND\_HARDBLOCK} & um único LED opaco de erro \texttt{ERR\_42}. & ($350\,\mathrm{bp} = 3{,}50\%$), forçando sagas do Regime 2. \\
+\addlinespace[3pt]
+3. \textbf{Escalonamento de Tributo} & Camada 7 (\texttt{col-adversaryd} / \texttt{gatewayd}) & Placas com DRM serializado, retentores & Drena a reserva fiduciária escassa $\Phi_t$ (\texttt{cents}) \\
+\textbf{Fiduciário L7} & \texttt{ScavengedHardwareTributeEvent} & proprietários e cartuchos não métricos não & e trava fluxos dependentes por vários dias \\
+& \texttt{eliminated\_l7\_tribute\_cents} & podem ser fabricados na Bancada local. & aguardando entrega externa de peças da Camada 7. \\
+\addlinespace[3pt]
+4. \textbf{Penalidades ERC L3} & Camada 3 (\texttt{col-storaged}) & Carcaças soldadas por ultrassom e eletrônica & Multiplica o $\lambda_{\mathrm{ERC}}$ por ciclo por \\
+(Pico de $\lambda_{\mathrm{ERC}}$) & \texttt{erc\_amortized\_per\_cycle\_uj} & resinada obrigam descartar um conjunto de $15\,\mathrm{kg}$ & $5\times\text{--}20\times$, derrubando o ranqueamento empírico \\
+& (multiplicador $5\times\text{--}20\times$ em $\lambda_{\mathrm{ERC}}$) & quando falha um capacitor de $2\,\mathrm{g}$ ou selo de $10\,\mathrm{g}$. & de \texttt{collective:thermodynamicProof} do nó. \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{A Progressão da Frota de Hardware em 3 Camadas (Zero Árvores Tecnológicas de RPG)}
+\label{subsec:three-tier-hardware-fleet-progression}
+
+Em vez de premiar jogadores ou guardiões com multiplicadores mágicos de atributos de RPG, a Pilha Soberana
+modela o amadurecimento de hardware como a eliminação sistemática das Quatro Penalidades Estruturais ao
+longo de três camadas físicas de proveniência (\texttt{HardwareFleetTier}):
+
+\begin{enumerate}
+    \item \textbf{Estágio I (\texttt{kScavengedLayer7Shimmed}, \texttt{QUALITY\_SCAVENGED\_L7\_SHIM = 0x04}) --- Frota Resgatada da Camada 7:}
+    Oferece arranque físico rápido no Dia 0 a partir da reserva Gênese $\Phi_0$ de $2.000.000\,\text{centavos}$
+    (referência de US\$ $20.000$ no Lote 402), mas sofre todas as quatro penalidades da
+    Tabela~\ref{tab:four-scavenged-l7-penalties}: alto \texttt{parasitic\_shim\_overhead\_mw}, incerteza de
+    sensor de $\pm 1.500\,\mathrm{bp}$, bloqueios rígidos cegos crônicos no meio do lote
+    (\texttt{unscheduled\_fault\_prob\_bp = 350}), tributo recorrente de peças de reposição em moeda da
+    Camada 7 (\texttt{ScavengedHardwareTributeEvent}) e $\lambda_{\mathrm{ERC}}$ elevado.
+
+    \item \textbf{Estágio II (\texttt{kRightToRepairHybrid}, \texttt{QUALITY\_RETROFIT\_HYBRID = 0x08}) --- Frota Híbrida de Direito ao Reparo:}
+    Descartar um forno comercial de lastro em ferro fundido de $400\,\mathrm{kg}$ ou um torno mecânico de
+    $1.200\,\mathrm{kg}$ apenas porque sua placa proprietária travou desperdiçaria dezenas de gigajoules
+    de exergia metalúrgica incorporada. Em vez disso, guildas de fazedores fazem engenharia reversa de
+    eletrodomésticos e máquinas onipresentes da Camada 7 e publicam placas controladoras de substituição
+    abertas da Camada 2 (ESP32 / RISC-V / STM32 ligadas diretamente a termopares tipo K, transformadores de
+    corrente e acelerômetros MEMS) junto a adaptadores mecânicos métricos imprimíveis em 3D como Artefatos
+    de Retrofit Endereçados por Conteúdo na Camada 6. Executar um fluxo BPMN de Direito ao Reparo Estágio
+    I $\to$ Estágio II resgata a carcaça pesada de ferro fundido, derruba a incerteza de sensores para
+    $\pm 350\,\mathrm{bp}$, corta o cordão umbilical de tributo por peças na Camada 7 e é reconhecido pela
+    Camada 3 (\texttt{col-storaged}) e pela Camada 5 (\texttt{col-kmsd}) como uma \textbf{atividade de
+    primeira classe de Prova de Guarda} (\texttt{ProofOfStewardshipRetrofitRecordV50},
+    Listagem~\ref{lst:proof-of-stewardship-retrofit-v50}) que cunha reputação operacional decrescente
+    $\Delta R_{i,\mathrm{bp}} > 0$ na voz de governança $V_i(t) = 1 + R_i(t)$ do guardião.
+
+    \item \textbf{Estágio III (\texttt{kNativeOpenSpec}, \texttt{QUALITY\_OPEN\_SPEC\_NATIVE = 0x02}) --- Frota Coletiva Nativa em Especificação Aberta:}
+    Projetada nativamente em torno de geometria modular aberta (fixadores $\mathrm{M6}$/$\mathrm{M8}$,
+    rolamentos ISO padrão, baias Gastronorm/Euro-tote) e Gêmeos Digitais da Camada 2 autenticados por
+    \texttt{ATECC608A} (precisão de $\pm 50\,\mathrm{bp}$). Análise contínua de harmônicos acústicos de
+    rolamentos e telemetria de resistência de enrolamento do motor detectam desgaste $40\,\mathrm{horas\ de\
+    operação}$ antes da falha física ($\texttt{unscheduled\_fault\_prob\_bp} \le 5\,\mathrm{bp}$). Em vez de
+    sofrer abortos catastróficos de caldo ou fundição no meio do lote, \texttt{col-execd} encaixa
+    automaticamente uma \textbf{troca métrica preventiva de 5 minutos} entre lotes de produção usando uma
+    bucha ou vedação de reposição fabricada localmente em uma Bancada de Fazedores vizinha---fechando o
+    ciclo material dentro da sub-rede com zero contato fiduciário com a Camada 7.
+\end{enumerate}
+
+\begin{lstlisting}[language=C++, label={lst:proof-of-stewardship-retrofit-v50}, caption={Registro de primeira classe de Prova de Guarda na Camada 3 cunhado ao retrofittar hardware resgatado da Camada 7 (Estágio I) em um Gêmeo Híbrido de Direito ao Reparo (Estágio II) (\texttt{CCI-6}, \texttt{D8}).}]
+namespace collective::layer4 {
+
+// Registro de primeira classe de Prova de Guarda L3 no retrofit Estagio I -> Estagio II
+struct ProofOfStewardshipRetrofitRecordV50 {
+    std::array<uint8_t, 32> retrofit_tx_cid;
+    std::array<uint8_t, 32> tool_did_hash;
+    std::array<uint8_t, 32> steward_did_hash;
+    int64_t rescued_chassis_embodied_exergy_uj{0}; // Exergia incorporada salva do descarte (uJ)
+    int64_t pre_retrofit_erc_per_cycle_uj{0};
+    int64_t post_retrofit_erc_per_cycle_uj{0};
+    int64_t eliminated_l7_tribute_cents_per_yr{0};
+    int64_t minted_stewardship_bonus_bp{0};        // Delta R_i cunhado em NodeMemberVoiceStateV50
+};
+
+} // namespace collective::layer4
+\end{lstlisting}
+
+Ao fundamentar a evolução do hardware em \texttt{ProofOfStewardshipRetrofitRecordV50} e na telemetria
+contínua de desgaste da Camada 2 em vez de árvores tecnológicas fictícias, o
+Capítulo~\ref{ch:cybernetics-salvage} e o Capítulo~\ref{ch:somatic-ux} unem a termodinâmica física à
+libertação humana: todo retrofit de Estágio II e toda ferramenta de especificação aberta de Estágio III
+reduz diretamente emergências de aproveitamento do Regime 2 no meio do lote, devolvendo horas calmas e
+não monitoradas ao comum humano.

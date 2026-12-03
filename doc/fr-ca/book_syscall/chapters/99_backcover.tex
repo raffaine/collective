@@ -1,0 +1,68 @@
+% =========================================================================
+% Quatrième de couverture (Placement absolu)
+% =========================================================================
+\newpage
+\thispagestyle{empty}
+\mbox{} % Garantit l'existence de la page
+
+% 1. Image d'arrière-plan
+\AddToShipoutPictureBG*{
+    \AtPageLowerLeft{
+        \includegraphics[width=\paperwidth, height=\paperheight]{../../book_syscall/images/backcover.png}
+    }
+}
+
+% 2. Texte en surimpression
+\AddToShipoutPictureFG*{
+    \AtPageLowerLeft{
+        \put(\LenToUnit{0.1\paperwidth},\LenToUnit{0.15\paperheight}){
+            \begin{minipage}[b][0.7\paperheight][c]{0.8\paperwidth}
+                \color{signalGold}\setstretch{1.2}\headerfont
+
+                \begin{center}
+                    \fontsize{18}{22}\selectfont\textbf{LE BROUILLARD N'EST PAS LA MÉTÉO} \\
+                    \fontsize{18}{22}\selectfont\textbf{C'EST LE MARCHÉ}
+                \end{center}
+                
+                \vspace{4ex}
+
+                \fontsize{10.5}{13}\selectfont
+                Dans les rues battues par la giboulée d'une Montréal d'un futur rapproché, Elara est analyste junior en logistique dans un monde qui a oublié comment respirer. Chaque souffle est un abonnement. Chaque pas est une transaction. Chaque vie est une variable optimisée par les algorithmes implacables de l'Auditeur.
+                
+                \vspace{2ex}
+                Mais sous la chape grise du monde hérité, un pouls secret bat dans l'ombre.
+                
+                \vspace{2ex}
+                Lorsqu'Elara découvre une « Faille de télémétrie » dans un entrepôt condamné de Pointe-Saint-Charles, elle ne trouve pas un capteur brisé. Elle découvre un \textbf{Nœud de Service}, un îlot de réalité qui s'est dissocié du réseau.
+                
+                \vspace{4ex}
+
+                \begin{center}
+                    \begin{tikzpicture}
+                        \node[draw=collectiveBlue, fill=blue!5, rounded corners, inner sep=10pt, text width=0.6\paperwidth, align=left] 
+                        {\monofont\footnotesize\color{collectiveBlue} 
+                            STATUT : SYSTEM CALL ACTIF \\
+                            ORIGINE : COLLECTIVE\_OS \\
+                            ACTION : RÉPONDRE ?
+                        };
+                    \end{tikzpicture}
+                \end{center}
+                
+                \vspace{4ex}
+
+                \begin{center}
+                    \fontsize{11}{14}\selectfont\textbf{SYSTEM CALL est un manifeste déguisé en thriller noir.} \\
+                    \fontsize{11}{14}\selectfont\textbf{C'est la fin du Brouillard Résiduel.}
+                \end{center}
+
+                \vspace{8ex}
+
+                \begin{center}
+                    \fontsize{10}{12}\selectfont
+                    J.C. NOVAIS RAFFAINE \\ \url{github.com/raffaine/collective}
+                \end{center}
+            \end{minipage}
+        }
+    }
+}
+\newpage

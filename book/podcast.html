@@ -1620,12 +1620,34 @@ Lance o Anel no fogo—e deixe o andaime cair no chão!`
         // Resource links bar
         const resBox = document.getElementById('ep-resources');
         if (activeSeason === 'oasis') {
-            resBox.innerHTML = `
-                <a class="res-link" href="${ep.audio}" download>&#127911; Download Audio (.m4a)</a>
-                <a class="res-link" href="${ep.youtubeMeta}" target="_blank">&#128250; YouTube Chapters (.md)</a>
-                <a class="res-link" href="${ep.sourcePack}" target="_blank">&#127918; Oasis GDD v7.2 (.md)</a>
-                <a class="res-link" href="${ep.extraDoc}" target="_blank">&#128736; Oasis Architecture (.md)</a>
-            `;
+            if (activeLang === 'pt-br') {
+                resBox.innerHTML = `
+                    <a class="res-link" href="${ep.audio}" download>&#127911; Áudio Original EN (.m4a)</a>
+                    <a class="res-link" href="../doc/podcast/oasis/pt-br/oasis_source_pack.md" target="_blank">&#127463;&#127479; Dossiê-Fonte PT-BR (.md)</a>
+                    <a class="res-link" href="../doc/podcast/oasis/pt-br/oasis_director_cues.md" target="_blank">&#127916; Direção &amp; Canção PT-BR (.md)</a>
+                    <a class="res-link" href="../doc/podcast/oasis/pt-br/oasis_youtube_metadata.md" target="_blank">&#128250; Capítulos YouTube PT-BR (.md)</a>
+                    <a class="res-link" href="../doc/podcast/oasis/pt-br/README.md" target="_blank">&#128218; Guia Produção PT-BR</a>
+                    <a class="res-link" href="${ep.sourcePack}" target="_blank">&#127918; Oasis GDD v7.2 (.md)</a>
+                    <a class="res-link" href="${ep.extraDoc}" target="_blank">&#128736; Oasis Architecture (.md)</a>
+                `;
+            } else if (activeLang === 'fr-ca') {
+                resBox.innerHTML = `
+                    <a class="res-link" href="${ep.audio}" download>&#127911; Audio original EN (.m4a)</a>
+                    <a class="res-link" href="../doc/podcast/oasis/fr-ca/oasis_source_pack.md" target="_blank">&#127464;&#127462; Dossier-Source FR-CA (.md)</a>
+                    <a class="res-link" href="../doc/podcast/oasis/fr-ca/oasis_director_cues.md" target="_blank">&#127916; Direction &amp; Chanson FR-CA (.md)</a>
+                    <a class="res-link" href="../doc/podcast/oasis/fr-ca/oasis_youtube_metadata.md" target="_blank">&#128250; Chapitres YouTube FR-CA (.md)</a>
+                    <a class="res-link" href="../doc/podcast/oasis/fr-ca/README.md" target="_blank">&#128218; Guide Production FR-CA</a>
+                    <a class="res-link" href="${ep.sourcePack}" target="_blank">&#127918; Oasis GDD v7.2 (.md)</a>
+                    <a class="res-link" href="${ep.extraDoc}" target="_blank">&#128736; Oasis Architecture (.md)</a>
+                `;
+            } else {
+                resBox.innerHTML = `
+                    <a class="res-link" href="${ep.audio}" download>&#127911; Download Audio (.m4a)</a>
+                    <a class="res-link" href="${ep.youtubeMeta}" target="_blank">&#128250; YouTube Chapters (.md)</a>
+                    <a class="res-link" href="${ep.sourcePack}" target="_blank">&#127918; Oasis GDD v7.2 (.md)</a>
+                    <a class="res-link" href="${ep.extraDoc}" target="_blank">&#128736; Oasis Architecture (.md)</a>
+                `;
+            }
         } else if (activeLang === 'fr-ca') {
             const seasonGuide = activeSeason === '2' ? '../doc/podcast/season2/fr-ca/README.md' : '../doc/podcast/fr-ca/README.md';
             resBox.innerHTML = `

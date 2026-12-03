@@ -1,0 +1,261 @@
+\chapter{Développer la Couche~6 en pratique : implémentation de référence, audit du Conseil de spécialistes et feuille de route}
+\label{ch:oasis-council-l6}
+
+\epigraph{La meilleure façon de prédire l'avenir est de l'inventer --- puis de soumettre le prototype fonctionnel à une critique sans concession avant de confondre l'échafaudage avec le bâtiment.}{--- Adapté d'Alan Kay \& \textcite{engelbart1962augmenting}}
+
+Les chapitres~\ref{ch:constellation-membrane} à~\ref{ch:agora-treaties} ont défini l'architecture constitutionnelle et logicielle complète de la Couche~6 : contiguïté bilatérale stricte par sockets \texttt{SOCK\_SEQPACKET} sur \texttt{l5\_l6.sock} et \texttt{l6\_l7.sock}, une \textbf{Surface sémantique et ontologique à vocation large} (\texttt{col-commonsd} + \texttt{col-gatewayd}), une \textbf{Constellation ouverte de Lentilles d'application} (\texttt{AppCapabilityManifestV1} + cadrage JSON-LD + formulaires SHACL), une Relecture déterministe obligatoire préalable à la signature avec garde matérielle Ed25519, un regroupement spatial à haute densité en rondes du milieu de vie, des modèles de langage de périphérie en double bac à sable, une parité WCAG~2.2~AAA et sans écran, ainsi que des traités ricardiens en entiers purs protégés par le Filtre de camouflage sémantique ordinaire.
+
+Pour les ingénieures et ingénieurs logiciels, les conceptrices UX et les auteurs d'ontologies qui abordent le dépôt afin de bâtir ou d'étendre la Couche~6, ce chapitre jette un pont entre la spécification et le code exécutable. Au cours du cycle d'ingénierie récent, le dépôt a franchi une séparation des préoccupations fondatrice : les interactions civiques, de formulation des besoins, de gouvernance et d'inspection des flux de la Couche~6 ont été extraites proprement dans une \textbf{Lentille Web de référence de la Couche~6} autonome (\texttt{core/1\_simulation/src/web/companion/index.html} et \texttt{companion\_l6.js}), adossée à l'exécution réelle C++20 de la pile via \texttt{col-gatewayd}, \texttt{col-commonsd} et les catalogues sémantiques sous \texttt{core/6\_intent/}.
+
+Ce chapitre remplit trois tâches pratiques pour les développeurs et développeuses de la Couche~6 :
+\begin{enumerate}
+    \item La section~\ref{sec:reference-highlights} documente \textbf{six patrons architecturaux fonctionnels de Couche~6} déjà exécutés de bout en bout dans la base de code actuelle, en citant les fichiers sources exacts, les plages de lignes, les méthodes C++20 et les catalogues JSON-LD ;
+    \item La section~\ref{sec:council-audit-l6} réunit le \textbf{Conseil architectural de la Couche~6 à six spécialistes} afin de diagnostiquer \textbf{sept plafonds concrets de prototype} dans l'implémentation d'amorçage actuelle --- en fournissant les correctifs exacts au niveau du code requis pour faire mûrir le client de référence vers une véritable plateforme multi-lentilles ; et
+    \item La section~\ref{sec:constellation-roadmap} fournit une \textbf{Liste de vérification pratique pour le développement d'une Lentille d'application} accompagnée d'une feuille de route d'ingénierie en quatre jalons allant de la lentille d'amorçage unique jusqu'à une Constellation ouverte complète.
+\end{enumerate}
+
+\section{Six patrons fonctionnels de Couche~6 dans le code de référence actuel}
+\label{sec:reference-highlights}
+
+\subsection{Pourquoi l'extraction du compagnon de référence a validé le modèle de Lentille sémantique}
+
+Lorsqu'une nouvelle équipe découvre une architecture cybernétique multicouche, le risque récurrent est de voir les interfaces humaines soudées directement dans les boucles internes du moteur ou réduites à des maquettes d'interface factices. En extrayant les interactions de la Couche~6 dans un client web autonome (\texttt{companion\_l6.js}) communiquant par HTTP et \texttt{BroadcastChannel} avec \texttt{col-gatewayd}, tout en s'appuyant sur de véritables automates C++20 des Couches~2 à~7 et sur des ontologies JSON-LD du W3C, le dépôt a établi un acquis décisif : \textbf{l'application de départ est une authentique Lentille sémantique de Couche~6 pilotant de vraies implémentations de la pile}. Bien qu'elle regroupe encore quatre onglets dans une même surface d'amorçage au démarrage initial du n\oe{}ud, elle démontre six patrons fondamentaux sur lesquels repose chaque Lentille d'application spécialisée de la Constellation :
+
+\subsubsection{Patron 1 : Montage web autonome et honnêteté hors ligne sans simulation factice}
+Le module de référence \texttt{core/1\_simulation/src/web/js/companion\_l6.js} (lignes~1--1482) s'exécute comme application web/mobile autonome servie directement par \texttt{col-gatewayd} sur \texttt{GET /companion} (\texttt{core/1\_simulation/src/web/companion/index.html}, routé dans \texttt{src/daemons/col-gatewayd/gateway\_server.hpp}, lignes~1483--1535) et peut aussi se monter dans un tiroir latéral lors des essais locaux de développement (\texttt{shell\_minimal.html}, lignes~104--106) sans dupliquer la logique d'interface. La synchronisation d'état entre fenêtres s'opère par \texttt{BroadcastChannel('oasis\_daemon\_sync')} dans \texttt{daemon\_client.js} (lignes~56--73). Fait essentiel : si \texttt{col-gatewayd} devient injoignable, \texttt{companion\_l6.js} (lignes~156--161) refuse d'inventer des chiffres synthétiques côté client, affichant explicitement une bannière \texttt{\#l6-offline-banner} jusqu'à la reprise de la télémétrie du démon.
+
+\subsubsection{Patron 2 : Découverte ontologique des besoins, enrichissement st\oe{}chiométrique et \texttt{+ Define Need}}
+L'onglet~1 (\textit{Needs \& Requests}, \texttt{companion\_l6.js}, lignes~566--818 ; localisé en français au Québec selon la \texttt{Loi 101 / Loi 96}) projette les besoins communautaires vivants enrichis au démarrage du démon depuis \texttt{core/6\_intent/needs/pea\_to\_soup\_needs.jsonld} via \texttt{SharedStackRuntime::TryEnrichNeedsFromJsonLd} (\texttt{src/stack/shared\_stack\_runtime.hpp}, lignes~3598--3661). Les utilisateurs peuvent interroger à la fois les $10$~besoins \texttt{MAPPED\_ACTIVE} (tels que \texttt{need:pea\_soup} --- le socle de soupe aux pois jaunes ---, \texttt{need:split\_peas}, \texttt{need:bone\_broth} et \texttt{need:thermophilic\_compost}) et les $3$~éléments \texttt{UNMAPPED\_CANDIDATE}, en inspectant les intrants récursifs \texttt{recipe\_bom} et les sous-produits en boucle fermée (\texttt{byproducts}). L'action \texttt{+ Define Need} invoque \texttt{DefineNewMeshNeed} (\texttt{shared\_stack\_runtime.hpp}, lignes~1205--1270), enregistrant un besoin sémantique L6, une fiche d'actif L5 et une proposition en attente de mappage de flux L5 --- illustrant comment une Lentille de Couche~6 crée de nouveaux concepts ontologiques sans muter la Couche~4 directement.
+
+\subsubsection{Patron 3 : Paramétrisation déclarative des cultivars de \textit{Fabaceae} sur des flux invariants}
+Dans \texttt{companion\_l6.js} (lignes~647--679), le sélecteur de cultivars du potager se lie directement à \texttt{core/6\_intent/cultivars/fabaceae\_cultivars.jsonld}, permettant aux Gardiens de choisir parmi \texttt{little\_marvel\_pea}, \texttt{alderman\_telephone\_pea}, \texttt{kentucky\_wonder\_bean} et le cultivar de répétition \texttt{chrono\_virtual\_pea} (adaptables en saison courte aux cultivars rustiques du Québec). L'envoi de \texttt{set\_garden\_cultivar} invoque \texttt{SetGardenCultivar} et \texttt{ApplyCultivarParametersToWorkflow} (\texttt{shared\_stack\_runtime.hpp}, lignes~1023--1038 et 4163--4410), reparamétrant les millikelvins de zone racinaire, les plages d'humidité en points de base, les taux de fixation de $\mathrm{N}_2$ et les hauteurs de treillis sur \texttt{wf:pea\_cultivation} sans toucher au bytecode du flux, puis verrouillant automatiquement dès que \texttt{crop\_sown != 0}.
+
+\subsubsection{Patron 4 : Garde stricte HTTP \texttt{405} en lecture seule des couches basses et projection de jetons BPMN}
+\texttt{GatewayServer::IsDiagnosticLayerPath} et \texttt{HandleRequest} (\texttt{gateway\_server.hpp}, lignes~545--625) appliquent le capot constitutionnel en lecture seule : toute requête \texttt{POST}, \texttt{PUT}, \texttt{PATCH} ou \texttt{DELETE} ciblant \texttt{/api/v1/l1*}, \texttt{/l2*}, \texttt{/l3*}, \texttt{/l4*}, \texttt{/l5*} ou \texttt{/l7*} est immédiatement rejetée par \textbf{\texttt{HTTP 405 Method Not Allowed}} (\texttt{L4\_IS\_STRICTLY\_READ\_ONLY\_NO\_MUTATIONS}). L'onglet~3 (\textit{L4 Workflows}, \texttt{companion\_l6.js}, lignes~1006--1101) projette les jetons d'étapes BPMN, les minuteries de frontière et les validations humaines \texttt{UnmodeledStepAdapter} strictement en lecture seule tout en acheminant chaque action demandée via les points de terminaison de gouvernance Couche~6/Couche~5.
+
+\subsubsection{Patron 5 : Paliers épistémiques \texttt{BiologicalFeelTiers} de 1 à 5 et tirage volontaire de tâches en deux temps}
+Dans \texttt{core/1\_simulation/src/web/js/hud\_feel.js} (lignes~14--45, 375--417), le bandeau somatique affiche cinq paliers qualitatifs de 1 à 5 alimentés par \texttt{chill\_loop.hpp}, en supprimant toute télémétrie brute \texttt{bpm} et \texttt{kcal} à moins que \texttt{l2\_biometric\_installed === true}. Parallèlement, \texttt{hud\_feel.js} (lignes~548--809) implémente des cartes calmes et paginées de tirage en deux temps (\texttt{availablePageSize: 2}) séparant le bassin ouvert des \textit{Tâches disponibles} (\textit{Available Tasks}) des \textit{Mes tâches engagées} (\textit{My Committed Tasks}).
+
+\subsubsection{Patron 6 : Topologie multi-échelle à 4 n\oe{}uds intra-lot vs essaim \texttt{BCC} $R_1$ et \texttt{Treaty\_CID} SHA-256}
+L'onglet~4 (\texttt{companion\_l6.js}, lignes~1270--1422) distingue les quatre sous-n\oe{}uds SBC d'un lot par pièce en $R_0$ (\texttt{node-01:office-coordinator}, \texttt{node-02:garage-fab}, \texttt{node-03:garden-agro} et \texttt{node-04:hearth-galley}, définis dans \texttt{shared\_stack\_runtime.hpp}, lignes~2734--2800) des pairs de voisinage $R_1$ sur adhésion volontaire vérifiés par \texttt{VerifyPairwiseZeroSumInvariant} (lignes~874--883). Conjointement, le binaire natif \texttt{col-commonsd} (\texttt{src/daemons/col-commonsd/main.cpp}, lignes~33--192, 243--298) exécute de façon autonome le hachage FIPS~180-4 SHA-256 \texttt{RicardianTreaty} et l'appariement au point médian de l'enchère double continue.
+
+\section{Audit du Conseil architectural à six spécialistes de la Couche~6 : sept plafonds de prototype}
+\label{sec:council-audit-l6}
+
+Afin de guider les équipes faisant évoluer la Couche~6 depuis un client de référence unique vers une surface sémantique de production desservant des dizaines de Lentilles d'application spécialisées et plus de $2\,600$ flux concurrents, le \textbf{Conseil architectural de la Couche~6 à six spécialistes} a audité \texttt{companion\_l6.js}, \texttt{daemon\_client.js}, \texttt{hud\_feel.js}, \texttt{col-commonsd}, \texttt{col-gatewayd} et \texttt{shared\_stack\_runtime.hpp}. Le Tableau~\ref{tab:ch8-council-ceilings} résume les \textbf{sept plafonds structurels de prototype} diagnostiqués par le Conseil ainsi que leurs remèdes d'ingénierie v3.1 ratifiés.
+
+\begin{table}[htbp]
+\centering
+\caption{Sept plafonds de prototype dans le code d'amorçage et spécifications v3.1 ratifiées pour les développeurs de la Couche~6}
+\label{tab:ch8-council-ceilings}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{\#} & \textbf{Plafond du prototype d'amorçage} & \textbf{Lieu principal dans le code} & \textbf{Spécification v3.1 ratifiée} \\
+\midrule
+C1 & Scrutation 1,5~s d'instantané complet \& DOM monolithique à 4 onglets & \texttt{daemon\_client.js:11}, \texttt{companion\_l6.js:444} & Deltas JSON-LD \texttt{@frame} \texttt{/ws/v1} + Lentilles \texttt{AppCapabilityManifestV1} \\
+C2 & POST non signés, DID falsifiable \& relecture après-coup & \texttt{daemon\_client.js:252}, \texttt{gateway\_server.hpp:1360} & Relecture déterministe pré-signature en 2 phases + Web Crypto Ed25519 + \texttt{TextProvenance} \\
+C3 & Ébauches \texttt{.find()}, flottants, dérive d'IRI \& collision CID \texttt{"|"} & \texttt{col-commonsd/main.cpp:178--239} & \texttt{w3id.org/collective/v1/} unifié, \texttt{RDFC-1.0}/JCS préfixé par longueur, \texttt{int64\_t} \texttt{uJ} pur \\
+C4 & Fuite de devise statutaire externe entre L6 et L3 & \texttt{companion\_l6.js:55--59}, \texttt{shared\_stack\_runtime:852} & Quarantaine des cents statutaires dans une Lentille Carapace L7 dédiée derrière le Filtre de camouflage \\
+C5 & Exécutable en processus unique, \texttt{CORS: *} \& intentions hors ligne perdues & \texttt{gateway\_server.hpp:245, 1553}, \texttt{main.cpp:315} & Vrais sockets \texttt{SEQPACKET} \texttt{l5\_l6.sock}/\texttt{l6\_l7.sock} + boîte d'envoi CRDT Automerge IndexedDB \\
+C6 & Absence de NLU périphérique à double bac à sable \& délestage \texttt{uJ} & \texttt{col-commonsd/main.cpp} (NLU absente) & Travailleurs isolés Saisie FSM vs Rédaction, poids SHA-256 \& délestage \texttt{SoC\_bp} \\
+C7 & CSS sous 10~px, bouton Refus absent \& listes plates & \texttt{oasis.css:144, 943}, \texttt{hud\_feel.js:771} & Jetons WCAG 2.2 AAA, \texttt{UNCLAIM\_GUILT\_FREE}/\texttt{RestShield}, Papier/Voix/E-Ink \& Rondes \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{Plafond 1 (Spécialiste Local-First et Passerelle) : scrutation d'instantané complet à 1,5~s et codage en dur d'une application unique}
+\textbf{Diagnostic :} \texttt{daemon\_client.js} (ligne~11) interroge chaque $1\,500\,\mathrm{ms}$ le point de terminaison non paginé \texttt{GET /api/v1/snapshot}, invoquant \texttt{SerializeFullNodeSnapshotJson()} (\texttt{shared\_stack\_runtime.hpp}, lignes~2143--2495) pour sérialiser l'état de toutes les couches dans une seule charge monolithique. À chaque tic, \texttt{companion\_l6.js} (lignes~444--478) exécute une comparaison par \texttt{JSON.stringify} et réécrit \texttt{innerHTML} sur les quatre onglets --- même ceux cachés --- réinitialisant le défilement hors foyer et les blocs \texttt{<details>} ouverts tout en gaspillant CPU et batterie client. De plus, les quatre vues de domaine sont codées en dur dans un seul script au lieu d'être projetées par Lentille d'application.
+
+\textbf{Remède v3.1 :} Remplacer la scrutation d'instantané par des flux différentiels WebSocket/SSE par sujet (\texttt{/ws/v1/subscribe?topics=hearth.*}) acceptant un \texttt{@frame} JSON-LD W3C déclaratif et émettant des correctifs RFC~6902 JSON-Patch / CBOR indexés par curseurs HLC monotones, jumelés à une mise à jour chirurgicale du DOM par clé et à l'enregistrement déclaratif des lentilles via \texttt{AppCapabilityManifestV1}.
+
+\subsection{Plafond 2 (Spécialiste en paternité cryptographique) : mutations non signées et relecture a posteriori}
+\textbf{Diagnostic :} \texttt{daemon\_client.js} (lignes~252--271) expédie des charges en clair \texttt{POST /api/v1/command} sans signature cryptographique ; \texttt{companion\_l6.js} (ligne~558) renseigne \texttt{requester\_did} à partir d'une chaîne non vérifiée ; \texttt{gateway\_server.hpp} (lignes~1360--1416) met à zéro \texttt{ed25519\_signature} lors de la construction des enveloppes internes tout en laissant \texttt{did\_auth\_required} (\texttt{col-gatewayd/main.cpp}, ligne~63) non appliqué ; aucune clé IndexedDB \texttt{crypto.subtle} (\texttt{extractable: false}) n'existe encore ; \texttt{plain\_language\_read\_back} (\texttt{gateway\_server.hpp}, ligne~1425) est retourné \textit{après} la mutation d'état plutôt que de conditionner la signature avant mutation ; enfin, les quatre balises de provenance (\texttt{human\_authored}, \texttt{machine\_drafted\_human\_approved}, \texttt{machine\_generated}, \texttt{system\_authenticated}) sont absentes des structures filaires.
+
+\textbf{Remède v3.1 :} Scinder toute mutation en un protocole obligatoire à deux phases à travers toutes les Lentilles d'application : \texttt{POST /api/v1/intent/compile} retourne le \texttt{Intent\_CID} canonique, la prose \texttt{deterministic\_read\_back} à gabarit fixe et l'étiquette \texttt{TextProvenance} ; ce n'est qu'après un maintien gestuel de $500\,\mathrm{ms}$ par la personne utilisatrice que Web Crypto (\texttt{extractable: false}) ou \texttt{ATECC608A} signe $\mathrm{SHA256}(\texttt{"COL-INTENT-V3.1\textbackslash0"} \,\|\, \texttt{Intent\_CID} \,\|\, \texttt{read\_back\_hash})$ pour \texttt{POST /api/v1/intent/commit}, vérifié strictement par \texttt{col-kmsd} à travers \texttt{l5\_l6.sock}.
+
+\subsection{Plafond 3 (Architecte du Web sémantique) : ébauches par sous-chaînes, flottants, dérive d'IRI et collision \texttt{Treaty\_CID}}
+\textbf{Diagnostic :} \texttt{JsonLdIntent::ParseStub} (\texttt{col-commonsd/main.cpp}, lignes~206--219) analyse le JSON-LD par de fragiles recherches \texttt{std::string::find()} tandis que \texttt{gateway\_server.hpp} (ligne~1372) tronque \texttt{payload\_jsonld[128]} à $127\,\mathrm{octets}$ ; \texttt{col-commonsd/main.cpp} (lignes~203, 229--239) et \texttt{pea\_to\_soup\_needs.jsonld} (ligne~35, \texttt{4.68 MJ}) admettent des nombres à virgule flottante ; trois IRI \texttt{@context} divergents coexistent ; et \texttt{RicardianTreaty::ComputeCID()} (\texttt{col-commonsd/main.cpp}, lignes~178--187) concatène \texttt{legal\_prose + "|" + jsonld\_schema + "|" + bpmn\_invariants} sans cadrage de longueur.
+
+\textbf{Remède v3.1 :} Imposer le registre de contexte hors ligne unifié \texttt{https://w3id.org/collective/v1/}, remplacer \texttt{ParseStub} et la troncature à $128$~octets par une expansion JSON-LD~1.1 en flux adossée à une arène mémoire + canonisation W3C \texttt{RDFC-1.0} et \texttt{RFC 8785 JCS}, encadrer tous les composants de \texttt{Treaty\_CID} par leurs longueurs grand-boutiennes de 64~bits (Équation~\ref{eq:length-prefixed-cid}), et convertir toutes les grandeurs en unités SI entières à virgule fixe \texttt{int64\_t} / \texttt{uint64\_t} (\texttt{4680000000000 uJ}).
+
+\subsection{Plafond 4 (Conseiller juridique de la Carapace) : fuite de devise statutaire externe entre les Couches~6 et~3}
+\textbf{Diagnostic :} \texttt{companion\_l6.js} formate des cents en devise étatique externe à travers les quatre onglets de Couche~6 (lignes~13, 55--59, 200, 495, 694, 833, 1121 et 1354), et \texttt{L3NodeLedger} (\texttt{shared\_stack\_runtime.hpp}, lignes~852--864) incorpore directement \texttt{household\_reserve\_cents} et \texttt{monthly\_legacy\_bills\_cents} dans une structure thermodynamique de Couche~3. Exposer des montants en devise marchande dans les Lentilles civiques quotidiennes de la Couche~6 réancre subtilement la cognition humaine autour des prix de marché externes au lieu des microjoules physiques, des milligrammes et du soin inconditionnel $R_0$.
+
+\textbf{Remède v3.1 :} Purger tous les champs en devise fiduciaire de \texttt{L3NodeLedger} et des Lentilles d'application générales de la Couche~6 (les Lentilles Foyer, Potager, Atelier, Soin et Agora n'affichent exclusivement que des grandeurs physiques SI et des crédits \texttt{BCC} par paires à somme nulle avec \texttt{domestic\_care\_token\_minting == 0}). Mettre en quarantaine les taxes municipales et scolaires, factures Hydro-Québec, ristournes coopératives (\texttt{RLRQ, c. C-67.2}) et dotations fiduciaires (\texttt{FUS}) exclusivement à l'intérieur d'une \textbf{Lentille fiduciaire de la Carapace Couche~7} dédiée et contrôlée par rôle (\texttt{carapace:fiduciary}) communiquant via \texttt{l6\_l7.sock}.
+
+\subsection{Plafond 5 (Ingénieur Passerelle et IPC) : exécution en processus unique, CORS générique et intentions hors ligne perdues}
+\textbf{Diagnostic :} \texttt{GatewayServer} (\texttt{gateway\_server.hpp}, ligne~1553) embarque une instance privée de \texttt{SharedStackRuntime} dans le même processus au lieu de dialoguer par sockets \texttt{AF\_UNIX} \texttt{SOCK\_SEQPACKET} avec des démons séparés ; \texttt{col-commonsd/main.cpp} (lignes~315--327) exécute une boucle autonome sans lier \texttt{l5\_l6.sock} ni \texttt{l6\_l7.sock} ; \texttt{gateway\_server.hpp} écoute sur \texttt{0.0.0.0:8090} en clair avec \texttt{Access-Control-Allow-Origin: *} (lignes~245, 717) et des points d'injection non authentifiés \texttt{/api/v1/l2\_pins} (ligne~675) ; enfin, \texttt{daemon\_client.js} (lignes~267--270) laisse tomber les mutations lors d'une panne réseau au lieu de les mettre en file hors ligne.
+
+\textbf{Remède v3.1 :} Lier strictement \texttt{col-commonsd} à \texttt{/run/collective/ipc/l5\_l6.sock} et \texttt{/run/collective/ipc/l6\_l7.sock} avec vérification UID/PID par \texttt{SO\_PEERCRED} ; restreindre l'injection virtuelle de broches exclusivement aux compilations locales d'essai ; ancrer \texttt{col-gatewayd} aux listes d'origines autorisées TLS~1.3 de la VLAN~30 ; et persister les mutations hors ligne dans une \textbf{boîte d'envoi CRDT Automerge Domaine~B} sur IndexedDB portant les en-têtes monotones \texttt{X-Collective-Sequence} et \texttt{X-Collective-Dependency-Vector}.
+
+\subsection{Plafond 6 (Auditeur ML adversaire) : absence de NLU périphérique en double bac à sable et de délestage d'exergie}
+\textbf{Diagnostic :} Ni \texttt{col-commonsd} ni \texttt{col-gatewayd} n'implémentent encore l'isolation par processus entre bacs à sable d'ingestion (\emph{Intake}) et de rédaction (\emph{Drafting}), l'extraction de créneaux contrainte par grammaire à états finis, l'attestation SHA-256 des poids du modèle ou le délestage d'inférence en microjoules (\texttt{uJ}).
+
+\textbf{Remède v3.1 :} Lancer deux travailleurs sous espaces de noms Linux non privilégiés sous \texttt{col-commonsd} --- \texttt{col-nlu-intake} (zéro visibilité du schéma L5 ou de l'historique usager, conduit scalaire contraint par grammaire Outlines/GBNF pour les documents non fiables issus de \texttt{l6\_l7.sock}) et \texttt{col-nlu-draft} (entrées humaines authentifiées uniquement, zéro texte brut de L7) --- régis par des manifestes de poids SHA-256 ratifiés en Couche~5 et asservis aux seuils de batterie \texttt{SoC\_bp}.
+
+\subsection{Plafond 7 (Spécialiste IHM calme et accessibilité) : CSS sous 10~px, contrôle de refus absent et listes plates}
+\textbf{Diagnostic :} La feuille de styles d'amorçage (\texttt{oasis.css}) code en dur des tailles de police de $8{,}5\text{--}9{,}5\,\mathrm{px}$ (lignes~144, 355, 456, 1029), des boutons d'action $< 24\,\mathrm{px}$ (lignes~291, 349, 964), \texttt{outline: none} (ligne~943) et un contraste atténué $\approx 5{,}6:1$ (\texttt{\#94a3b8} sur \texttt{\#0f172a}) ; \texttt{companion\_l6.js} (lignes~146--151) omet la navigation clavier WAI-ARIA \texttt{tablist}/\texttt{tabpanel} ; \texttt{hud\_feel.js} (lignes~771--809) manque d'un bouton sans culpabilité \texttt{Step Back / Unclaim} une fois une tâche engagée ; les feuilles de style d'impression, de voix et d'E-Ink sont absentes ; et l'onglet~3 affiche des lignes plates de flux plutôt que des rondes spatialement regroupées du milieu de vie.
+
+\textbf{Remède v3.1 :} Livrer la feuille de jetons de conception WCAG~2.2~AAA fluide en \texttt{rem} / $\ge 7:1$ / $\ge 48\,\mathrm{px}$ (chapitre~\ref{ch:thermodynamic-accessibility}) avec des fiches de lot QR \texttt{@media print} et thèmes E-Ink, raccorder les commandes \texttt{UNCLAIM\_GUILT\_FREE} et \texttt{RestShield} dans chaque Lentille de tâche, et regrouper les jetons \texttt{WAITING\_HUMAN} via le Regroupeur spatial en rondes du milieu de vie (chapitre~\ref{ch:cognitive-triage}).
+
+\begin{lstlisting}[language=C++,caption={Enveloppe ratifiée v3.1 de Relecture déterministe pré-signature en deux phases et application de \texttt{TextProvenance} entre \texttt{col-gatewayd} et \texttt{l5\_l6.sock} (C++20).}]
+#include <array>
+#include <cstdint>
+
+namespace col::commons::authorship {
+
+enum class TextProvenance : std::uint8_t {
+    HUMAN_AUTHORED                 = 1,
+    MACHINE_DRAFTED_HUMAN_APPROVED = 2,
+    MACHINE_GENERATED              = 3,
+    SYSTEM_AUTHENTICATED           = 4
+};
+
+// Sortie Phase 1 de col-commonsd -> Lentille d'application AVANT signature materielle :
+struct alignas(8) CompiledReadBackChallengeV3 {
+    std::array<std::uint8_t, 32> intent_cid{};          // SHA-256 RDFC-1.0 prefixe par longueur
+    std::array<std::uint8_t, 32> read_back_prose_cid{}; // SHA-256 du gabarit deterministe
+    std::uint64_t                compiled_hlc{};
+    std::uint32_t                required_hold_ms{500}; // Plancher de ralentissement loi de Fitts
+    TextProvenance               provenance{TextProvenance::HUMAN_AUTHORED};
+    std::array<std::uint8_t, 3>  reserved{};
+};
+static_assert(sizeof(CompiledReadBackChallengeV3) == 80);
+
+// Engagement Phase 2 envoye sur /run/collective/ipc/l5_l6.sock UNIQUEMENT apres signature personnelle :
+struct alignas(8) SignedIntentCommitFrameV3 {
+    std::array<std::uint8_t, 32> intent_cid{};
+    std::array<std::uint8_t, 32> read_back_prose_cid{};
+    std::array<std::uint8_t, 32> signer_did_key_id{};
+    std::array<std::uint8_t, 64> ed25519_signature{};   // Non nulle, ancree dans le materiel
+    std::uint64_t                domain_b_seq_no{};     // Sequence CRDT hors ligne monotone
+    TextProvenance               provenance{TextProvenance::HUMAN_AUTHORED};
+    std::uint8_t                 quality_flag{0x02};    // 0x02 Racine materielle vs 0x01 Repetition
+    std::array<std::uint8_t, 6>  padding{};
+};
+static_assert(sizeof(SignedIntentCommitFrameV3) == 176);
+
+} // namespace col::commons::authorship
+\end{lstlisting}
+
+\section{Ergonomie de scrutin Couche~6 pour $V_i(t) = 1 + R_i(t)$, immunité au détournement de n\oe{}ud dormant et différentiels sémantiques de la voie lente}
+\label{sec:ballot-ux-slow-path}
+
+Dans la version~3.2 (\textbf{Loi~3 et Loi~4 / \texttt{CCI-2} et \texttt{CCI-4}}), les Lentilles de gouvernance et d'enveloppe de la Couche~6 (\textit{Le Studio Forge Scénario Zéro}, \textit{La Lentille de l'Hyperviseur du N\oe{}ud Enveloppant} et la \textit{Lentille de délibération Agora}) doivent projeter deux mécanismes constitutionnels fondateurs de la Couche~5 avec une transparence mathématique totale : la \textbf{Loi constitutionnelle unifiée du poids de vote} $V_i(t) = B + R_i(t) = 1 + R_i(t)$ et la \textbf{Jurisprudence à deux vitesses}.
+
+\subsection{Afficher $V_i(t) = 1 + R_i(t)$ selon les régimes d'échelle ($N_s=1$, $N_s=2$, $N_s \gg 2$) et l'Équilibre dormant}
+
+Pourquoi une méritocratie pure ($V_i(t) = R_i(t)$ avec $B = 0$) échoue-t-elle dans un commun logiciel ou d'atelier parvenu à maturité ? Parce que l'intendance opérationnelle $R_i(t)$ décroît exponentiellement par entropie réputationnelle $\lambda > 0$ (demi-vie $\tau_{1/2} = \frac{\ln 2}{\lambda}$, par exemple $180$~jours) afin d'empêcher toute gérontocratie permanente :
+\begin{equation}
+    R_i(t) = R_i(t_0)\cdot e^{-\lambda(t-t_0)} + \int_{t_0}^{t} \dot{r}_i(\tau)\,e^{-\lambda(t-\tau)}\,d\tau
+\end{equation}
+Lorsqu'un n\oe{}ud bien conçu ou un progiciel atteint l'\textbf{Équilibre dormant («~L'Asymptote de \TeX{}~»)} où les anomalies tombent à zéro ($\dot{r}_i(\tau) \to 0$), le bonus opérationnel de chaque personne fondatrice décroît vers zéro ($\lim_{t \to \infty} R_i(t) = 0$). Sous une méritocratie pure ($B=0$), un seul acteur opportuniste qui soumettrait un correctif mineur de dérive matérielle ($\Delta R_{\mathrm{attacker}} = 500\,\mathrm{bp}$) capterait instantanément $\approx 100\,\%$ du poids de vote du n\oe{}ud (\textbf{Détournement d'un n\oe{}ud dormant par mainteneur unique}).
+
+Pour rendre mathématiquement impossible le détournement d'un n\oe{}ud dormant par un mainteneur unique, \texttt{col-kmsd} et toute surface de scrutin de la Couche~6 appliquent la \textbf{Loi constitutionnelle unifiée du poids de vote} strictement bornée à l'\textbf{Appartenance au n\oe{}ud ($N_s$)} :
+\begin{equation}
+    V_i(t) = B + R_i(t) = 1 + R_i(t) \qquad \bigl(V_{i,\mathrm{bp}}(t) = 10\,000 + R_{i,\mathrm{bp}}(t)\bigr)
+    \label{eq:ch8-voting-law}
+\end{equation}
+où $B = 1$ ($B_{\mathrm{bp}} = 10\,000\,\mathrm{bp}$) constitue le \textbf{Socle civique universel non décroissant} ($\frac{dB}{dt} = 0$) détenu par chaque membre admis $i \in \mathcal{M}_{\mathrm{node}}$. Lorsque tous les $R_j(t) \to 0$ en Équilibre dormant, le poids de vote total du n\oe{}ud converge vers $\sum_{j=1}^{N_s} V_j(t) = N_s \cdot B = N_s$, bornant strictement la part de tout mainteneur isolé à $\frac{1 + \Delta R}{N_s + \Delta R}$ ($\approx 2{,}97\,\%$ pour $N_s = 50, \Delta R = 0{,}5$).
+
+Chaque fiche de scrutin Couche~6 affiche côte à côte les deux composantes de l'Équation~\eqref{eq:ch8-voting-law} à travers les trois régimes structurels d'échelle :
+\begin{enumerate}
+    \item \textbf{Régime~I --- N\oe{}ud Gênesis solo ($N_s = 1$) :} La personne fondatrice ou artisane autonome détient $V_1(t) = 10\,000 + R_{1,\mathrm{bp}}(t) = 100\,\%$ de la voix interne du n\oe{}ud dès le Jour~0 ($R_1(0) = 0$), tout en important les pactes de guilde d'outillage et les baux de frontière du N\oe{}ud Enveloppant pour les locaux partagés.
+    \item \textbf{Régime~II --- Collaboration dyadique ($N_s = 2$) :} Associe un mentor expérimenté ($R_1 = 20\,000\,\mathrm{bp} \implies V_1 = 30\,000\,\mathrm{bp}$, $75\,\%$) à une apprentie ($R_2 = 0 \implies V_2 = 10\,000\,\mathrm{bp}$, socle civique de $25\,\%$) ; si deux cofondateurs d'intendance comparable se bloquent sur l'orientation créative, la carte de scrutin propose un bouton en un geste de \textbf{Bifurcation ontologique sans friction}.
+    \item \textbf{Régime~III --- Commun communautaire polycentrique ($N_s \gg 2$, croisement $N_s > R_{\max} + 2$) :} Dès que le nombre de membres actifs dépasse $N_s \cdot 10\,000\,\mathrm{bp} > R_{\max,\mathrm{bp}} + 20\,000\,\mathrm{bp}$, aucun ingénieur individuel ne peut renverser le socle civique collectif, tandis que les amendements de calibration matérielle critiques pour la sécurité en Couche~2/3 exigent l'adoption simultanée au scrutin combiné $V_i(t) = 1 + R_i(t)$ \emph{et} un quorum minimal certifié d'intendance technique $\sum_{i \in \mathrm{Oui}} R_{i,\mathrm{bp}}(t) \ge R_{\min,\mathrm{safety}}$.
+\end{enumerate}
+
+\subsection{Ergonomie de ratification des différentiels sémantiques en jurisprudence de voie lente}
+
+Au sein de \textit{La Lentille de l'Hyperviseur du N\oe{}ud Enveloppant} (\texttt{/api/l6/v1/envelope}), la Couche~6 sépare la \textbf{Jurisprudence à deux vitesses} en deux volets visuels limpides :
+\begin{itemize}
+    \item \textbf{Volet~A --- Piste d'audit de préemption en voie rapide (zéro délai de vote) :} Affiche les dérogations déterministes à l'échelle matérielle lorsque des durées de bail finies obligatoires (\texttt{lease\_ttl\_ms}) ont expiré ou lorsqu'un flux de risque physique de la Couche~2 (\texttt{preemption\_priority\_tier >= 900}, par exemple un aspirateur à eau d'urgence à $8\,200\,\mathrm{cB}$ après le bris d'une conduite gelée) a automatiquement préempté un bail de priorité inférieure (tel qu'un Bail de silence de studio acoustique à $4\,500\,\mathrm{cB}$).
+    \item \textbf{Volet~B --- Scrutin de précédent par différentiel sémantique en voie lente ($\mathrm{L4} \to \mathrm{L5} \to \mathrm{L6} \to \mathrm{L5} \to \mathrm{L4}$) :} Lorsqu'une contention de frontière non cartographiée survient --- ou lorsqu'un n\oe{}ud enfant préempté propose d'affiner le seuil de préemption après un incident ---, \texttt{col-commonsd} affiche côte à côte une \textbf{Carte de scrutin par différentiel sémantique} montrant le prédicat de garde actuellement compilé, le différentiel proposé sur les prédicats SI entiers (par exemple exiger une double corroboration de capteurs \texttt{MoistureSensor > 100 mL AND FlowRateDelta > 50 mL/s} plus $+120\,\mathrm{min}$ de compensation prioritaire de replanification), ainsi que le décompte de ratification en direct $V_{i,\mathrm{bp}}(t) = 10\,000 + R_{i,\mathrm{bp}}(t)$. Une fois ratifié par Relecture d'Étape~4 et signature matérielle de $500\,\mathrm{ms}$, \texttt{col-commonsd} compile directement le nouveau précédent dans la table de préemption Couche~4 de \texttt{col-execd} afin que la communauté n'ait jamais à voter deux fois sur le même conflit.
+\end{itemize}
+
+\begin{lstlisting}[language=C++,caption={Structures C++20 ratifiées v3.2 pour l'état de voix des membres $V_i(t) = 1 + R_i(t)$ et les baux de frontière de l'Hyperviseur du N\oe{}ud Enveloppant projetés dans les Lentilles de la Couche~6.},label={lst:ch8-voice-envelope-v50}]
+namespace collective::layer5 {
+
+inline constexpr int64_t kUniversalCivicBaselineBp = 10'000; // B = 1.0000 (non decroissant)
+
+struct NodeMemberVoiceStateV50 {
+    std::array<uint8_t, 32> member_did_hash;       // Borne strictement a l'appartenance (N_s)
+    std::array<uint8_t, 32> node_id_hash;          // ID de guilde polycentrique ou noeud enveloppant
+    int64_t civic_baseline_bp{kUniversalCivicBaselineBp}; // Socle non decroissant B = 10 000 bp
+    int64_t stewardship_bonus_bp{0};               // Bonus decroissant R_i(t) en points de base (>= 0)
+    int64_t last_decay_epoch_ms{0};                // Horodatage monotone de derniere entropie
+    int64_t half_life_ms{15'552'000'000LL};        // Demi-vie par defaut 180 jours en ms
+    uint32_t certified_capability_mask{0};         // Masque de capacite de travail Pilier II
+
+    [[nodiscard]] constexpr int64_t TotalVotingWeightBp() const noexcept {
+        return civic_baseline_bp + (stewardship_bonus_bp > 0 ? stewardship_bonus_bp : 0);
+    }
+};
+
+struct EnvelopingBoundaryLeaseV50 {
+    std::array<uint8_t, 32> lease_cid;
+    std::array<uint8_t, 32> enveloping_node_id;    // Enveloppe Piece/Immeuble, Rue ou Bassin versant
+    std::array<uint8_t, 32> child_node_id;         // Atelier bois, Boulangerie ou Studio solo N_s=1
+    int64_t lease_start_ms{0};
+    int64_t lease_ttl_ms{0};                       // TTL fini obligatoire (invariant Voie rapide)
+    int64_t max_acoustic_cb{5'500};                // Centibels (5 500 cB = 55,0 dBA a la cloison)
+    int64_t max_power_mw{1'500'000};               // Milliwatts (plafond continu 1,5 kW)
+    int64_t max_exergy_budget_uj{5'400'000'000'000LL}; // Microjoules (budget fenetre 5,4 MJ)
+    int64_t max_thermal_delta_mk{3'000};           // Millikelvins (ecart thermique maximal +3,0 K)
+    int64_t bounding_box_mm[6]{0, 0, 0, 0, 0, 0};  // [x_min, y_min, z_min, x_max, y_max, z_max] mm
+    uint16_t preemption_priority_tier{100};        // Les flux de risque L2 portent le palier >= 900
+};
+
+} // namespace collective::layer5
+\end{lstlisting}
+
+\section{Liste de vérification des développeurs de Lentilles d'application et feuille de route en quatre jalons}
+\label{sec:constellation-roadmap}
+
+\subsection{Liste de vérification pour concevoir une nouvelle Lentille d'application Couche~6}
+
+Tout développeur, développeuse ou guilde qui crée une nouvelle Lentille d'application au-dessus de la Surface sémantique peut vérifier sa pleine conformité architecturale selon six règles :
+\begin{enumerate}
+    \item \textbf{Zéro logique métier privée et zéro écriture directe en couches basses :} Ne jamais calculer de soldes de grand livre de façon ad hoc dans le code client ni tenter de mutations \texttt{POST} vers \texttt{/api/v1/l1..l5} ; projeter tout état via cadrage JSON-LD et soumettre toute modification comme intention signée de Couche~6.
+    \item \textbf{Moindre privilège dans \texttt{AppCapabilityManifestV1} :} Ne demander que le masque RBAC minimal exigé par le métier situé de la lentille et s'appairer via \texttt{\#pair\_token} sur VLAN~30 pour lier une paire de clés \texttt{did:peer} dédiée et non exportable.
+    \item \textbf{Unités QUDT pures en virgule fixe 64~bits :} Lier toutes les saisies numériques à des contraintes déclaratives \texttt{sh:NodeShape} en unités SI entières canoniques (\texttt{uJ}, \texttt{mK}, \texttt{bp}, \texttt{mg}, \texttt{mL}, \texttt{mm}, \texttt{mpH}, \texttt{ppm}, \texttt{cB}, \texttt{ms}) --- sans jamais émettre de flottants IEEE-754 ni de prix fiduciaires internes.
+    \item \textbf{Relecture déterministe en deux phases et signature matérielle de $500\,\mathrm{ms}$ :} Toujours afficher la carte de relecture en langue claire (en français conformément à la \texttt{Loi 101 / Loi 96}) compilée par le démon et exiger un geste délibéré de maintien de $500\,\mathrm{ms}$ avant d'invoquer la signature matérielle Ed25519.
+    \item \textbf{Boîte d'envoi Automerge Domaine~B hors ligne d'abord et Protocole de refus :} Mettre en file les intentions signées de façon transparente dans IndexedDB lors des pertes radio, et exposer un dégagement en un geste et sans pénalité \texttt{UNCLAIM\_GUILT\_FREE} / \texttt{RestShield} sur chaque vue de tâche engagée.
+    \item \textbf{WCAG~2.2 niveau AAA et parité sans écran :} Imposer un contraste de luminance $\ge 7{,}0:1$, une typographie fluide en \texttt{rem}, des cibles $\ge 48 \times 48\,\mathrm{px}$, une navigation clavier/ARIA complète, et prendre en charge le E-Ink 1~bit, la relecture vocale TTS ou les fiches papier imprimables à code QR lorsque pertinent.
+\end{enumerate}
+
+\subsection{Feuille de route d'ingénierie en quatre jalons}
+
+\begin{enumerate}
+    \item \textbf{Jalon M1 --- Hygiène ontologique et ergonomique sur la Lentille de référence :} Unifier les mappages \texttt{@context} sous \texttt{https://w3id.org/collective/v1/} hors ligne, éliminer le dernier littéral flottant dans \texttt{pea\_to\_soup\_needs.jsonld} ainsi que les champs flottants dans \texttt{col-commonsd}, mettre à niveau la CSS et \texttt{companion\_l6.js} vers la conformité WCAG~2.2~AAA (contraste, taille et ARIA), ajouter le contrôle en un geste \texttt{UNCLAIM\_GUILT\_FREE} / \texttt{RestShield}, et isoler les montants de factures statutaires Couche~7 hors de \texttt{L3NodeLedger} vers une lentille Carapace L7 dédiée.
+    \item \textbf{Jalon M2 --- Véritable séparation des démons \texttt{SOCK\_SEQPACKET} et signature matérielle en deux phases :} Découpler \texttt{GatewayServer} de \texttt{SharedStackRuntime} en processus unique en activant \texttt{/run/collective/ipc/l5\_l6.sock} et \texttt{l6\_l7.sock} avec contrôle \texttt{SO\_PEERCRED}, et implémenter le cycle en deux phases \texttt{Compile -> Relecture déterministe -> Signature Web Crypto / ATECC608A Ed25519}.
+    \item \textbf{Jalon M3 --- Deltas par cadrage JSON-LD, boîte d'envoi CRDT Domaine~B et premières Lentilles spécialisées :} Remplacer la scrutation d'instantané complet toutes les $1{,}5\,\mathrm{s}$ par des correctifs différentiels cadrés par sujet \texttt{/ws/v1} et une mise en file hors ligne Automerge CRDT sur IndexedDB ; extraire les quatre premières Lentilles Constellation dédiées partageant la Surface ontologique (\textit{Lentille E-Ink du Foyer et du Garde-Manger}, \textit{Lentille Carnet agroécologique de cultivars}, \textit{Lentille Nomenclature d'atelier} et \textit{Lentille Coursier hors ligne de triporteur}) accompagnées des fiches de lot papier QR imprimables.
+    \item \textbf{Jalon M4 --- NLU périphérique en double bac à sable, Regroupeur spatial en rondes et suite d'assemblée sans écran :} Déployer \texttt{col-nlu-intake} (conduit de créneaux GBNF/FSM) et \texttt{col-nlu-draft} avec gouvernance des poids SHA-256 et délestage \texttt{SoC\_bp}, activer le Regroupement spatial en rondes du milieu de vie sur plus de $100$~flux concurrents, et certifier les bulletins papier vérifiables Helios, les boucles de relecture vocale hors ligne et les loquets matériels d'Espace non médiatisé.
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    node distance=0.8cm and 0.85cm,
+    ms/.style={draw=blue!75!black, rounded corners=3pt, thick, fill=blue!6, align=left, font=\scriptsize, text width=3.15cm, minimum height=2.25cm, inner sep=5pt},
+    arr/.style={-{Stealth[length=2.4mm]}, very thick, teal!80!black}
+]
+    \node[ms] (m1) {\textbf{M1 : Ontologie \& Hygiène AAA}\\[3pt]$\bullet$ Contexte \texttt{w3id} unifié\\$\bullet$ Schémas \texttt{uJ} sans flottant\\$\bullet$ WCAG 2.2 AAA + ARIA\\$\bullet$ \texttt{UNCLAIM\_GUILT\_FREE}\\$\bullet$ Quarantaine devises L7};
+    \node[ms, right=0.55cm of m1] (m2) {\textbf{M2 : IPC \& Signature mat.}\\[3pt]$\bullet$ \texttt{l5\_l6} \& \texttt{l6\_l7.sock} actifs\\$\bullet$ Isolation \texttt{SO\_PEERCRED}\\$\bullet$ Sas Relecture pré-signature\\$\bullet$ Web Crypto / \texttt{ATECC608A}\\$\bullet$ Balises \texttt{TextProvenance}};
+    \node[ms, right=0.55cm of m2] (m3) {\textbf{M3 : SDK Lentilles \& CRDT}\\[3pt]$\bullet$ Deltas \texttt{@frame} \texttt{/ws/v1}\\$\bullet$ Boîte d'envoi Automerge Dom.\ B\\$\bullet$ Lentilles Foyer, Champ,\\$\phantom{\bullet}$ Établi \& Triporteur\\$\bullet$ Fiches papier QR};
+    \node[ms, right=0.55cm of m3] (m4) {\textbf{M4 : NLU périph.\ \& Rondes}\\[3pt]$\bullet$ NLU Saisie FSM vs Rédact.\\$\bullet$ Portes poids SHA-256 \& \texttt{uJ}\\$\bullet$ Regroupeur spatial rondes\\$\bullet$ Bulletins papier Helios \&\\$\phantom{\bullet}$ Loquet Espace non médiatisé};
+
+    \draw[arr] (m1.east) -- (m2.west);
+    \draw[arr] (m2.east) -- (m3.west);
+    \draw[arr] (m3.east) -- (m4.west);
+\end{tikzpicture}%
+}
+\caption{Feuille de route de développement en quatre jalons faisant progresser la Couche~6 depuis l'unique client de référence d'amorçage jusqu'à une Surface ontologique durcie cryptographiquement soutenant une Constellation ouverte de Lentilles d'application.}
+\label{fig:ch8-constellation-roadmap}
+\end{figure}
+
+Les fondements ontologiques de la Partie~I, le Contrat de développement des Lentilles d'application, l'audit du code de référence et la feuille de route d'ingénierie étant complétés, la \textbf{Partie~II (chapitres~\ref{ch:wave-a}--\ref{ch:wave-f})} démontre comment les Lentilles d'application spécialisées projettent et administrent l'ensemble des vingt-cinq Scénarios souverains (\texttt{Zero} à \texttt{Omega}) dans chaque domaine de la vie communautaire.

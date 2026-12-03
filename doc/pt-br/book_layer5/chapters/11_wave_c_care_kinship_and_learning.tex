@@ -1,0 +1,282 @@
+\chapter{Onda C: Santuário Perinatal, Parentesco Soberano, Aprendizado Somático e Moradia (\texttt{Delta}, \texttt{Omicron}, \texttt{Kappa}, \texttt{Zeta})}
+\label{ch:l5-wave-c}
+
+\epigraph{O modo como uma sociedade acolhe um recém-nascido, honra o amor escolhido, transmite o ofício de mão em mão e cobre de teto os que dormem revela tudo aquilo em que a sua constituição realmente acredita sobre a liberdade.}{---Adaptado de \textcite{arendt1963} e \textcite{habraken1972supports}}
+
+A \textbf{Onda~C} governa o tecido social íntimo do assentamento em quatro cenários profundamente entrelaçados: o \textbf{Cenário~Delta} (\textit{Santuário Perinatal e Núcleos de Cuidado da Primeira Infância}), o \textbf{Cenário~Omicron} (\textit{Parentesco Soberano $N$-ário, Antimoralismo e Porto Seguro}), o \textbf{Cenário~Kappa} (\textit{Aprendizado Somático e Maestria 3-de-3}) e o \textbf{Cenário~Zeta} (\textit{Moradia Descomodificada em Termo Territorial Coletivo e Santuário em Três Correntes}). Em um nó vivo em São Paulo, centenas de fluxos diários---autoclaves de fraldas de pano, entregas de marmitas pós-parto ricas em ferro, monitores de proporção em cirandas, rotações de fechaduras inteligentes, checagens de copresença UWB com mentores e laços de recuperação térmica de água cinza---interoperam silenciosamente sob os pactos da Camada~5 da Onda~C sem um único token de cuidado, câmera de vigilância interna ou proprietário especulativo.
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    >=Stealth,
+    plane/.style={rectangle, rounded corners=4pt, draw=black!75, thick, fill=gray!6, inner sep=6pt},
+    card/.style={rectangle, rounded corners=3pt, draw=violet!70!black, semithick, fill=violet!5, minimum width=3.15cm, minimum height=1.55cm, align=center, font=\scriptsize},
+    sub/.style={rectangle, rounded corners=3pt, draw=teal!75!black, semithick, fill=teal!6, minimum width=3.15cm, minimum height=1.2cm, align=center, font=\scriptsize}
+]
+    \node[plane, minimum width=14.0cm, minimum height=2.6cm] (l5) {};
+    \node[anchor=north west, font=\scriptsize\bfseries] at ($(l5.north west)+(0.15,-0.12)$) {Camada 5 (\texttt{col-kmsd}): Pactos de Parentesco Íntimo, Proporção de Cuidado, Maestria e Moradia TTC da Onda C};
+
+    \node[card, anchor=north west] (gdelta) at ($(l5.north west)+(0.25,-0.65)$) {\textbf{Ciranda \texttt{SCN-DELTA}}\\$0$ Tokens Cuidado $\cdot$ $0$ Câms\\Escudo $180\text{--}365\mathrm{d}$\\$\sum w_i \le 40000 N_{\mathrm{adult}}$};
+    \node[card, right=0.28cm of gdelta] (gomic) {\textbf{Parentesco \texttt{SCN-OMICRON}}\\Paridade $N$-ária $10000\,\mathrm{bp}$\\Muralha Antimoralismo\\Porto Seguro $<500\,\mathrm{ms}$};
+    \node[card, right=0.28cm of gomic] (gkappa) {\textbf{Maestria \texttt{SCN-KAPPA}}\\$\mathrm{BKT} \ge 9500\,\mathrm{bp}$\\E-Stop $\le 1500\,\mathrm{ms}$\\Antinepotismo 3-de-3};
+    \node[card, right=0.28cm of gkappa] (gzeta) {\textbf{Moradia \texttt{SCN-ZETA}}\\Concessão $\ge 99\text{ anos}$ TTC\\$0$ Despejo / $0$ Sensores\\Ciclo N/P $\ge 9000\,\mathrm{bp}$};
+
+    \node[plane, minimum width=14.0cm, minimum height=2.0cm, below=0.75cm of l5] (l4) {};
+    \node[anchor=north west, font=\scriptsize\bfseries] at ($(l4.north west)+(0.15,-0.12)$) {Camada 4 (\texttt{col-execd} / \texttt{l4\_l5.sock}): Fluxos Coordenados de Pós-Parto, Parentesco, Oficina e Santuário};
+
+    \node[sub, anchor=north west] (fdelta) at ($(l4.north west)+(0.25,-0.58)$) {Autoclave $358{.}150\,\mathrm{mK}$\\$6/\mathrm{d}$ Ferro (\texttt{Gamma})};
+    \node[sub, right=0.28cm of fdelta] (fomic) {Blindagem L7 CFM/LGPD\\Ponto Cego ZK (\texttt{0x0503})};
+    \node[sub, right=0.28cm of fomic] (fkappa) {UWB $\le 2000\,\mathrm{mm}$ \texttt{L0}\\Pausa Esquece (\texttt{Sigma})};
+    \node[sub, right=0.28cm of fkappa] (fzeta) {Chave Hóspede HMAC\\Refúgio Temporal e Calor};
+
+    \draw[->, thick, violet!70!black] (gdelta) -- (fdelta);
+    \draw[->, thick, violet!70!black] (gomic) -- (fomic);
+    \draw[->, thick, violet!70!black] (gkappa) -- (fkappa);
+    \draw[->, thick, violet!70!black] (gzeta) -- (fzeta);
+    \draw[<->, thick, teal!75!black, dashed] (gomic.west) -- (gdelta.east);
+    \draw[->, thick, red!70!black, dashed] (gomic.east) to[bend left=16] node[above, font=\scriptsize]{Suíte} (gzeta.west);
+\end{tikzpicture}%
+}
+\caption{Topologia de Governança da Onda~C Conectando Núcleos Perinatais, Parentesco $N$-ário, Aprendizado e Moradia TTC}
+\label{fig:wavec-choreography}
+\end{figure}
+
+\section{Cenário Delta (\texttt{SCN-DELTA-CHILD}): Santuário Perinatal e Núcleos de Cuidado}
+\label{sec:wavec-delta}
+
+O Cenário~Delta envolve a gestação, o parto humanizado (em sinergia não custodial com Casas de Parto como as da Zona Leste/Sul de São Paulo e o \textbf{SUS — Lei nº 8.080/1990}), a recuperação pós-parto e a primeira infância com abundância material serena e privacidade radical ($\mathtt{care\_tokens\_minted} \equiv 0$, $\mathtt{nursery\_cameras\_or\_ble} \equiv 0$).
+
+\subsection{Escudos Perinatais, DIDs em Pares de Núcleo e Portões de Proporção Ponderados por Neurodivergência}
+
+Ao registrar um nascimento ou adoção, o \texttt{col-kmsd} concede um \textbf{Escudo de Licença-Cuidado Perinatal Dual-Parental (ou $N$-ário) de $180\text{--}365$ dias} ($\mathtt{decay\_rate\_bp} = 0$) e gera automaticamente fluxos ampliados de $B_{\mathrm{baseline}}$ pós-parto no Cenário~Gamma ($6/\mathrm{dia}$ de refeições ricas em ferro para lactação e recuperação), no Cenário~Zeta (aquecimento hidrônico ininterrupto no quarto do bebê) e nas baias de esterilização (ciclos de autoclave de fraldas de pano $\ge 358{.}150\,\mathrm{mK}$ [$85{,}0\,^\circ\mathrm{C}$]).
+
+Os núcleos de primeira infância (cirandas e espaços lúdicos) operam com identificadores efêmeros em pares \texttt{did:peer} com zero rastreadores Bluetooth ou câmeras em nuvem sobre crianças, cercados por uma cerca geográfica \texttt{No-Transit} do Cenário~Beta. Guardiões adultos apresentam provas em conhecimento zero \texttt{BBS+} (\texttt{Midwife\_Steward\_L2}, \texttt{Pediatric\_CPR\_Steward\_L1}), enquanto o \texttt{col-kmsd} impõe um \textbf{Portão Dinâmico de Proporção Ponderada por Idade e Neurodivergência} antes de admitir novas entradas:
+\begin{equation}
+    \sum_{i=1}^{M} w_i \le 40{.}000\,\mathrm{bp} \cdot N_{\mathrm{adults}},
+\end{equation}
+em que lactentes ($<18\,\mathrm{meses}$) carregam $w_i = 20{.}000\,\mathrm{bp}$ (proporção $2{:}1$ por adulto), crianças de $1\text{ a }3$ anos carregam $13{.}333\,\mathrm{bp}$ ($3{:}1$), pré-escolares carregam $10{.}000\,\mathrm{bp}$ ($4{:}1$), e crianças que demandam suporte neurodivergente de alta sensibilidade sensorial carregam $25{.}000\,\mathrm{bp}$, disparando \texttt{RATIO\_OVERFLOW\_HOLD} e convocando um guardião cuidador de reserva \texttt{R1} em vez de superlotar a sala.
+
+\begin{invariant}[Santuário de Berçário Sem Vigilância e Proporção Ponderada de Cuidadores]
+\label{inv:wavec-delta-ratio}
+O \texttt{col-kmsd} bloqueia a expansão de entradas na ciranda sempre que $\sum w_i > 40{.}000 \cdot N_{\mathrm{adults}}$ e impõe $\mathtt{nursery\_cameras\_or\_ble} \equiv 0$ e $\mathtt{care\_tokens\_minted} \equiv 0$.
+\end{invariant}
+
+\begin{lstlisting}[language=C++, caption={Portão de Proporção Ponderada de Cuidado e Santuário Perinatal do Cenário Delta (\texttt{col-kmsd})}, label={lst:wavec-delta-gate}]
+#include <cstdint>
+
+namespace collective::l5::wave_c {
+
+struct alignas(8) DeltaPodRatioGateV31 {
+    uint32_t weighted_child_sum_bp;      // Lactente=20000, Crianca=13333, Neuro=25000 bp
+    uint32_t autoclave_temp_mk;          // Deve satisfazer >= 358.150 mK (85,0 C)
+    uint16_t credentialed_adults_count;  // Adultos presentes com ZKP Pediatric_CPR
+    uint16_t perinatal_shield_days;      // 180..365 dias de congelamento total de decaimento
+    uint8_t  nursery_cameras_or_ble;     // Lei constitucional: DEVE ser igual a 0
+    uint8_t  care_tokens_minted;         // Lei constitucional: DEVE ser igual a 0
+    uint8_t  midwife_cpr_zkp_valid;      // 1 => revelacao seletiva BBS+ verificada
+    uint8_t  reserved_pad;
+};
+static_assert(sizeof(DeltaPodRatioGateV31) == 16, "DeltaPodRatioGateV31 ABI lock");
+
+[[nodiscard]] constexpr bool authorize_delta_pod_session(
+    const DeltaPodRatioGateV31& d) noexcept {
+    if (d.nursery_cameras_or_ble != 0U || d.care_tokens_minted != 0U) return false;
+    if (d.midwife_cpr_zkp_valid == 0U || d.credentialed_adults_count == 0U) return false;
+    if (d.autoclave_temp_mk < 358150U) return false;
+    const uint64_t cap_bp = 40000ULL * static_cast<uint64_t>(d.credentialed_adults_count);
+    return static_cast<uint64_t>(d.weighted_child_sum_bp) <= cap_bp;
+}
+
+} // namespace collective::l5::wave_c
+\end{lstlisting}
+
+\subsection{Contratos Bilaterais de Soquete (\texttt{l4\_l5.sock} e \texttt{l5\_l6.sock})}
+
+Escudos perinatais ingressam por \texttt{0x0603 L6\_SUBMIT\_CARE\_SHIELD} em \texttt{l5\_l6.sock}, disparando sagas de refeições e lavanderia pós-parto via \texttt{0x0502} em \texttt{l4\_l5.sock}.
+
+\section{Cenário Omicron (\texttt{SCN-OMICRON-KIN}): Parentesco $N$-ário e Porto Seguro}
+\label{sec:wavec-omicron}
+
+O direito de família estatal legado privilegia o arranjo conjugal diádico convencional, deixando frequentemente expostos em internações ou sucessões lares LGBTQIAPN+, arranjos poliafetivos, coparentalidades platônicas e famílias escolhidas intergeracionais. O Cenário~Omicron assegura a toda estrutura consensual de parentesco adulto ($N \ge 2$) \textbf{10.000 bp (100\%) de paridade constitucional}, em sintonia com os avanços da \textbf{Multiparentalidade (Tema 622 do STF e Provimentos CNJ nº 63/2017 e 83/2019)} e da \textbf{União Estável Plúrima/Socioafetiva (Art. 1.723 do Código Civil / ADPF 132)}.
+
+\subsection{\texttt{KinshipCovenant\_CID} $N$-ário, Armadura de Direito Privado na L7 e Antimoralismo}
+
+A coassinatura de um \texttt{KinshipCovenant\_CID} $N$-ário por copresença física NFC ($\mathtt{nfc\_wot\_rssi\_mdbm} > -55{.}000$) equaliza imediatamente os direitos internos na Camada~5---estendendo escudos perinatais \texttt{Delta}, corresidência em suítes \texttt{Zeta} e autoridade de procuração clínica à beira do leito \texttt{Chi}/\texttt{Phi} a todos os $N$ membros---enquanto instrui a Camada~7 a compilar \textbf{Armadura Defensiva de Direito Privado}: \textbf{Procurações de Saúde e Diretivas Antecipadas de Vontade / Testamento Vital (Resolução CFM nº 1.995/2012)}, \textbf{termos de guarda multiparental e socioafetiva}, \textbf{blindagem de sigilo médico e dados sensíveis pela \texttt{LGPD} (Lei nº 13.709/2018, Art. 11)} e \textbf{escrituras de sobrevivência e coabitação em \texttt{TTC} (Lei nº 13.465/2017)}, cegados externamente sob a inviolabilidade associativa da \textbf{CF/88 Art. 5º, XII e XVII--XXI} (na tradição protetiva inaugurada por \textit{NAACP v.\ Alabama} \parencite{naacp1958}).
+
+Simultaneamente, o \texttt{col-kmsd} impõe a \textbf{Muralha Constitucional Antimoralismo} (\texttt{SCHEMA\_VIOLATION\_MORALISTIC\_OVERREACH}), admitindo exclusivamente o Acordo Social das Três Regras ($\le 450\,\mathrm{cB}$ de silêncio noturno, pureza HPTLC \texttt{Iota} $\mathtt{hptlc\_adulterant\_zero} = 1$ e sobriedade na baia de máquinas de risco \texttt{Kappa}), pareado com a \textbf{Desvinculação de Porto Seguro (\texttt{SafeHarborSeverance})} unilateral em $< 500\,\mathrm{ms}$ em consonância com a \textbf{Lei Maria da Penha (Lei nº 11.340/2006)} (Capítulo~\ref{ch:l5-sanctuary-justice}).
+
+\begin{invariant}[Paridade de Parentesco $N$-ário e Rejeição de Esquema Moralista]
+\label{inv:wavec-omicron-parity}
+Todo \texttt{KinshipCovenant\_CID} $N$-ário ($N \ge 2$) recebe paridade perinatal, habitacional e de representação clínica idêntica de $10{.}000\,\mathrm{bp}$ em relação a uma díade, e qualquer votação que acione $\mathtt{moralistic\_overreach\_flag} = 1$ é rejeitada incondicionalmente.
+\end{invariant}
+
+\begin{lstlisting}[language=C++, caption={Pacto de Parentesco $N$-ário e Portão das Três Regras do Cenário Omicron (\texttt{col-kmsd})}, label={lst:wavec-omicron-gate}]
+#include <cstdint>
+#include <array>
+
+namespace collective::l5::wave_c {
+
+struct alignas(8) OmicronKinshipGateV31 {
+    std::array<uint8_t, 32> kinship_covenant_cid; // Resumo compacto do parentesco escolhido N-ario
+    int32_t  nfc_wot_rssi_mdbm;                   // > -55000 mdBm toque fisico NFC
+    uint16_t night_acoustic_cb;                   // <= 450 cB regra de silencio noturno
+    uint16_t consenting_adults_n;                 // N >= 2 paridade plena de 10000 bp
+    uint8_t  moralistic_overreach_flag;           // 1 => REJEITA na membrana de esquema
+    uint8_t  hptlc_adulterant_zero;               // 1 => verificacao de pureza Iota aprovada
+    uint8_t  hazard_bay_sober_ok;                 // 1 => intertravamento de maquinario Kappa OK
+    uint8_t  l7_poa_hipaa_compiled;               // 1 => armadura de direito privado (CFM/LGPD) gerada
+    uint32_t reserved_pad;
+};
+static_assert(sizeof(OmicronKinshipGateV31) == 48, "OmicronKinshipGateV31 ABI lock");
+
+[[nodiscard]] constexpr bool validate_omicron_covenant(
+    const OmicronKinshipGateV31& o) noexcept {
+    if (o.moralistic_overreach_flag != 0U) return false;
+    if (o.consenting_adults_n < 2U || o.nfc_wot_rssi_mdbm <= -55000) return false;
+    if (o.night_acoustic_cb > 450U) return false;
+    return (o.hptlc_adulterant_zero != 0U) &&
+           (o.hazard_bay_sober_ok != 0U) &&
+           (o.l7_poa_hipaa_compiled != 0U);
+}
+
+} // namespace collective::l5::wave_c
+\end{lstlisting}
+
+\subsection{Contratos Bilaterais de Soquete (\texttt{l4\_l5.sock} e \texttt{l5\_l6.sock})}
+
+Assinaturas de \texttt{KinshipCovenant\_CID} e toques unilaterais de \texttt{SafeHarborSeverance} chegam por \texttt{l5\_l6.sock} (\texttt{0x0601}), atualizando os pontos cegos espaciais de reivindicação em \texttt{0x0503} em $< 500\,\mathrm{ms}$.
+
+\section{Cenário Kappa (\texttt{SCN-KAPPA-APPRENTICE}): Aprendizado Somático}
+\label{sec:wavec-kappa}
+
+O Cenário~Kappa substitui diplomas endividadores e reserva burocrática de mercado pela maestria artesanal corporificada entre pares \parencite{corbett1995bkt,illich1973} em quatro níveis: \texttt{L0} (Aprendiz Supervisionado exigindo copresença UWB/BLE do mentor $\le 2{.}000\,\mathrm{mm}$), \texttt{L1} (Operador Sem Supervisão), \texttt{L2} (Mantenedor Diagnóstico) e \texttt{L3} (Mestre Pedagógico).
+
+\subsection{Maestria BKT Inteira, Verificação de Reflexo e Multiassinatura Antinepotismo 3-de-3}
+
+Emitir uma credencial de segurança \texttt{BBS+} \texttt{L1+} sem supervisão dentro do \texttt{col-kmsd} exige aprovação em três portões objetivos: (1)~maestria a posteriori em \textit{Bayesian Knowledge Tracing} inteiro $P(L_t) \ge 9{.}500\,\mathrm{bp}$ ($95{,}00\%$); (2)~reflexo físico cronometrado em hardware no Botão de Emergência (\textit{E-Stop}) $\le 1{.}500\,\mathrm{ms}$ \parencite{iec61508} (em plena consonância com a segurança de máquinas \texttt{NR-12}); e (3)~uma \textbf{Multiassinatura Antinepotismo 3-de-3} (\texttt{1 Mestre L3 + 2 Guardiões independentes} oriundos de pactos domiciliares distintos), impedindo favoritismo familiar ou panelinhas excludentes. Credenciais de alto risco sem uso recente transicionam de modo não punitivo de \texttt{OPERATIONAL\_UNSUPERVISED} de volta ao modo de reciclagem \texttt{ARMED\_SUPERVISED} (pausado automaticamente sob escudos \texttt{Sigma}/\texttt{Delta}); quase-acidentes convocam círculos de segurança sem caça às bruxas; e horas somáticas registradas mapeiam unidirecionalmente na Camada~7 para equivalência de saberes e certificação profissional sob o \textbf{Art. 41 da LDB (Lei nº 9.394/1996)}, \textbf{SENAI/Rede Federal} e registros técnicos em \textbf{CREA-SP / CAU-SP / CFT (\texttt{NR-10} e \texttt{NR-35})}.
+
+\begin{invariant}[Emissão de Segurança Somática 3-de-3 Antinepotismo]
+\label{inv:wavec-kappa-mastery}
+Nenhuma credencial \texttt{BBS+} \texttt{L1+} para equipamentos perigosos é emitida a menos que $\mathtt{bkt\_mastery\_prob\_bp} \ge 9{.}500$, $\mathtt{estop\_reflex\_ms} \le 1{.}500$ e $\mathtt{distinct\_steward\_sigs} \ge 3$ entre pactos domiciliares não idênticos.
+\end{invariant}
+
+\begin{lstlisting}[language=C++, caption={Portão de Maestria Somática e Emissão Antinepotismo do Cenário Kappa (\texttt{col-kmsd})}, label={lst:wavec-kappa-gate}]
+#include <cstdint>
+
+namespace collective::l5::wave_c {
+
+struct alignas(8) KappaMasteryPromotionV31 {
+    uint64_t distinct_household_hash_xor; // Testemunha nao nula de independencia entre 3 ass.
+    uint16_t bkt_mastery_prob_bp;         // Deve satisfazer >= 9500 bp (95,00% BKT)
+    uint16_t estop_reflex_ms;             // Deve satisfazer <= 1500 ms E-Stop fisico
+    uint16_t mentor_uwb_dist_mm;          // <= 2000 mm exigido durante treino L0
+    uint8_t  target_level;                // 0=L0, 1=L1, 2=L2, 3=L3
+    uint8_t  distinct_steward_sigs;       // >= 3 (1 Mestre L3 + 2 domicilios distintos)
+};
+static_assert(sizeof(KappaMasteryPromotionV31) == 16, "KappaMasteryPromotionV31 ABI");
+
+[[nodiscard]] constexpr bool authorize_kappa_vc_mint(
+    const KappaMasteryPromotionV31& k) noexcept {
+    if (k.target_level == 0U) return k.mentor_uwb_dist_mm <= 2000U;
+    return (k.bkt_mastery_prob_bp >= 9500U) &&
+           (k.estop_reflex_ms <= 1500U) &&
+           (k.distinct_steward_sigs >= 3U) &&
+           (k.distinct_household_hash_xor != 0ULL);
+}
+
+} // namespace collective::l5::wave_c
+\end{lstlisting}
+
+\subsection{Contratos Bilaterais de Soquete (\texttt{l4\_l5.sock} e \texttt{l5\_l6.sock})}
+
+Atestações presenciais 3-de-3 por NFC chegam via \texttt{l5\_l6.sock} (\texttt{0x0601}); máscaras de bits de capacidade \texttt{BBS+} emitidas são compiladas em concessões \texttt{ClaimHandle} de 24~bytes sobre \texttt{l4\_l5.sock} (\texttt{0x0503}).
+
+\section{Cenário Zeta (\texttt{SCN-ZETA-LODGE}): Moradia Descomodificada em TTC}
+\label{sec:wavec-zeta}
+
+O Cenário~Zeta retira permanentemente a moradia humana dos mercados especulativos imobiliários ao gravar a terra sob um \textbf{Termo Territorial Coletivo (\texttt{TTC} — Lei nº 13.465/2017 / Reurb-S)} e \textbf{Concessão de Direito Real de Uso (\texttt{CDRU})} em áreas \textbf{\texttt{ZEIS} do Plano Diretor Estratégico de São Paulo (\texttt{PDE-SP} — Lei Municipal 16.050/2014 e Lei 17.975/2023)}, pareados a uma \textbf{Fundação de Direito Privado de Fim Perpétuo (Arts. 62--69 do Código Civil)}, ao \textbf{Bem de Família impenhorável (Lei nº 8.009/1990 e Art. 1.711 CC)} e a concessões de moradia de $\ge 99\text{ anos}$ ($\mathtt{speculative\_rent\_cents} \equiv 0$, $\mathtt{eviction\_on\_bcc\_deficit} \equiv 0$).
+
+\subsection{Zero Sensores Internos, Saneamento em Três Correntes e Chaves Offline de Hóspedes}
+
+Sob o Protocolo de Recusa (\texttt{Protocol of Refusal}), o \texttt{col-kmsd} impõe $\mathtt{interior\_sensors\_count} \equiv 0$ dentro de todo dormitório e unidade privada. A infraestrutura ecológica opera estritamente no coletor predial: a separação em três correntes (urina, água negra e água cinza) recupera $\ge 9{.}000\,\mathrm{bp}$ ($90\%$) de nitrogênio e fósforo para o Cenário~Mu ($\mathtt{raw\_sewage\_discharge\_ml} = 0$) e $\ge 5{.}500\,\mathrm{bp}$ ($55\%$) do calor de ralos de chuveiro \parencite{kadlec1996}. Pares visitantes de guildas $R_2\text{--}R_5$ recebem chaves BLE/NFC offline \texttt{HMAC-SHA256} com prazo definido; desabrigados por tempestades convectivas ou enxurradas em São Paulo recebem acolhimento incondicional; e reservas transitórias de hospedagem na \texttt{VLAN 40} encerram-se automaticamente assim que as guias de \textbf{IPTU} e taxas territoriais atingem \texttt{0 centavos}.
+
+\begin{invariant}[Piso Antidespejo de Moradia e Fechamento Ecológico em Três Correntes]
+\label{inv:wavec-zeta-shelter}
+Nenhum morador jamais pode ser despejado por um déficit em Canal Bilateral de Compensação ($\mathtt{eviction\_on\_bcc\_deficit} = 0$), $\mathtt{interior\_sensors\_count} \equiv 0$ e os coletores de saneamento mantêm recuperação de nutrientes $\ge 9{.}000\,\mathrm{bp}$.
+\end{invariant}
+
+\begin{lstlisting}[language=C++, caption={Portão Antidespejo em TTC e Coletor de Santuário do Cenário Zeta (\texttt{col-kmsd})}, label={lst:wavec-zeta-gate}]
+#include <cstdint>
+
+namespace collective::l5::wave_c {
+
+struct alignas(8) ZetaShelterSanctuaryV31 {
+    uint64_t speculative_rent_cents;  // Lei constitucional: DEVE ser igual a 0 centavos
+    uint16_t clt_lease_years;         // Concessao de moradia irrevogavel >= 99 anos em TTC
+    uint16_t np_nutrient_recovery_bp; // >= 9000 bp (90,00% N/P para biorrefinaria Mu)
+    uint16_t drain_heat_recovery_bp;  // >= 5500 bp (55,00% recuperacao calor agua cinza)
+    uint8_t  interior_sensors_count;  // Protocolo de Recusa: DEVE ser igual a 0
+    uint8_t  eviction_on_bcc_deficit; // Lei constitucional: DEVE ser igual a 0
+};
+static_assert(sizeof(ZetaShelterSanctuaryV31) == 16, "ZetaShelterSanctuaryV31 ABI lock");
+
+[[nodiscard]] constexpr bool verify_zeta_sanctuary_charter(
+    const ZetaShelterSanctuaryV31& z) noexcept {
+    return (z.speculative_rent_cents == 0ULL) &&
+           (z.clt_lease_years >= 99U) &&
+           (z.np_nutrient_recovery_bp >= 9000U) &&
+           (z.drain_heat_recovery_bp >= 5500U) &&
+           (z.interior_sensors_count == 0U) &&
+           (z.eviction_on_bcc_deficit == 0U);
+}
+
+} // namespace collective::l5::wave_c
+\end{lstlisting}
+
+\subsection{Contratos Bilaterais de Soquete (\texttt{l4\_l5.sock} e \texttt{l5\_l6.sock})}
+
+Concessões offline HMAC para hóspedes e alocações de quarto por \texttt{SafeHarborSeverance} atravessam \texttt{l5\_l6.sock} (\texttt{0x0601}) e são compiladas em fluxos de manutenção de coletores em \texttt{l4\_l5.sock} (\texttt{0x0502}).
+
+\section{Síntese da Onda C: Maturidade Convivial, $V_i(t)=1+R_i(t)$, Concessões Envolventes e Jurisprudência de Duas Velocidades}
+\label{sec:wavec-synthesis}
+
+As Tabelas~\ref{tab:wavec-maturity} e~\ref{tab:wavec-v32-jurisprudence} sintetizam a progressão da Onda~C nos estágios de maturidade e tabulam para cada cenário os parâmetros de voz $(N_s, B=1, R_i(t), \tau_{1/2})$, a concessão de fronteira do Hipervisor de Nó Envolvente, a preempção de risco em Via Rápida e o precedente de \textit{Semantic Diff} em Via Lenta.
+
+\begin{table}[htbp]
+\centering
+\caption{Governança de Camada~5 da Onda C (\texttt{Delta}, \texttt{Omicron}, \texttt{Kappa}, \texttt{Zeta}) nos Estágios de Maturidade}
+\label{tab:wavec-maturity}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lllll@{}}
+\toprule
+\textbf{Cenário} & \textbf{Estágio 1A (Semente Urbana)} & \textbf{Estágio 1B (Malha de Bairro)} & \textbf{Estágio 2 (Polo Cooperativo)} & \textbf{Estágio 3 (Campus Soberano TTC)} \\
+\midrule
+\texttt{Delta} (Infância) & Refeições pós-parto em casa; $0$ câms & Ciranda $R_1$; autoclave $358{.}150\,\mathrm{mK}$ & Escudo Dual $180\text{--}365\mathrm{d}$ + proporção & Santuário infantil multipolo \texttt{No-Transit} \\
+\texttt{Omicron} (Parentesco) & Pacote CFM/LGPD de família escolhida & WoT NFC + portão Antimoralismo & Paridade $N$-ária $10000\,\mathrm{bp}$ + $<500\,\mathrm{ms}$ & Sobrevivência TTC plena e ponto cego ZK \\
+\texttt{Kappa} (Ofício) & Prep. Nível-0 ($R_i=0$) + dupla-chave \texttt{L0} & VCs \texttt{L1} 3-de-3 de lares distintos & $\mathrm{BKT}\ge 9500\,\mathrm{bp}$ + E-Stop $\le 1500\,\mathrm{ms}$ & Guildas federadas + LDB Art. 41 / CREA-SP \\
+\texttt{Zeta} (Moradia) & Quarto de refúgio; $0$ sensores internos & Chaves HMAC offline p/ pares $R_2$ & Nó Envolvente predial + calor água cinza & TTC/Fundação $\ge 99\text{ anos}$ + ciclo N/P $9000\,\mathrm{bp}$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Parâmetros Constitucionais de Kernel v3.2 da Onda C: $(N_s, B=1, R_i(t), \tau_{1/2})$, Concessões de Nó Envolvente e Jurisprudência de Duas Velocidades}
+\label{tab:wavec-v32-jurisprudence}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lllll@{}}
+\toprule
+\textbf{Cenário} & \textbf{Voz $(N_s, B, R_i, \tau_{1/2})$} & \textbf{Concessão de Fronteira Envolvente} & \textbf{Preempção de Risco em Via Rápida} & \textbf{Precedente de Semantic Diff em Via Lenta} \\
+\midrule
+\texttt{Delta} (Infância) & $N_s$ pais/cuidadores; $B=10{.}000\,\mathrm{bp}$; $\lambda=0$ perinatal & Escudo sono~\texttt{850}: divisa $\le 400\,\mathrm{cB}$, $294{.}150\,\mathrm{mK}$, \texttt{No-Transit} mm, TTL $12\mathrm{h}$ & $\sum w_i > 40{.}000 N_{\mathrm{adult}}$ aciona \texttt{RATIO\_OVERFLOW\_HOLD} e chama reserva $R_1$ & Conflito de ensaio no pátio na soneca $\to$ Diff L6 compila faixa horária diurna de silêncio \\
+\texttt{Omicron} (Parentesco) & $N_s \ge 2$ adultos pactuantes; $B=10{.}000\,\mathrm{bp}$ igual; $R_i$ independente & Polígono da suíte em mm; perímetro noturno $\le 450\,\mathrm{cB}$; $0$ telemetria interna & \texttt{SafeHarborSeverance} $<500\,\mathrm{ms}$ gira fechaduras e injeta ponto cego \texttt{0x0503} ZK & Agenda de horta/pátio pós-ruptura $\to$ Diff L6 compila janelas TDM sem sobreposição \\
+\texttt{Kappa} (Ofício) & Regime~II díade ($V_1=3, V_2=1$) $\to N_s$ guilda; $\tau_{1/2}=180\mathrm{d}$; $R_{\min,\mathrm{seg}}$ & Concessão de bancada $\le 650\,\mathrm{cB}$, $\le 1{.}800{.}000\,\mathrm{mW}$, UWB $\le 2000\,\mathrm{mm}$, TTL $2\mathrm{h}$ & UWB do mentor $>2000\,\mathrm{mm}$ em \texttt{L0} ou E-Stop $>1500\,\mathrm{ms}$ desenergiza fuso em HW & Equivalência interguildas de checagem $\to$ Diff L6 compila regra de reconhecimento mútuo Pilar~II \\
+\texttt{Zeta} (Moradia) & $N_{\mathrm{envelope}}$ moradores ($V_i=1+R_i$, $\tau_{1/2}=365\mathrm{d}$) & Nó Envolvente Casa/Edifício ($\le 420\,\mathrm{cB}$ noite, disjuntor $9{,}6\,\mathrm{kW}$, $\ge 293{.}150\,\mathrm{mK}$) & Aspirador de vazamento ($820\,\mathrm{cB}$, Nível~\texttt{950}) ou abrigo de tempestade supera quartos & Corroboração dupla (\texttt{Moisture > 100 mL AND FlowDelta > 50 mL/s}) compilada para L4 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}

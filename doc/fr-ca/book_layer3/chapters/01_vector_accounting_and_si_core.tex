@@ -1,0 +1,180 @@
+\chapter{Au-delà des signaux de prix : comptabilité vectorielle multidimensionnelle en unités SI canoniques}
+\label{ch:vector-accounting-si}
+
+\epigraph{Calculer en nature, c'est traiter cinquante tonnes de fer, deux cents mégawattheures d'électricité et dix hectares de forêt vivante comme des coordonnées distinctes d'un vecteur d'état physique qu'aucune algèbre valide ne saurait aplatir en une seule somme d'argent.}{---Adapté de \textcite{neurath1919}}
+
+\section{Pourquoi la monnaie scalaire échoue face à la réalité thermodynamique et écologique}
+\label{sec:ch1-scalar-failure}
+
+En économie conventionnelle, le mécanisme des prix est célébré comme un algorithme universel de compression de données. En projetant chaque ressource, machine, parcelle de terre et heure de travail humain sur un unique champ scalaire $\mathbb{R}_{\ge 0}$ libellé en devise fiduciaire (ou dans un jeton cryptographique unidimensionnel équivalent), les systèmes marchands permettent d'additionner, de soustraire et de compenser des grandeurs hétérogènes au moyen d'un seul solde scalaire \parencite{polanyi1944}. Toutefois, du point de vue de la cybernétique physique et du deuxième principe de la thermodynamique, cette projection d'un espace des phases physique $M$-dimensionnel $\mathcal{X} \subset \mathbb{Z}^M$ sur une droite de prix unidimensionnelle $\mathbb{R}$ constitue une compression avec perte catastrophique \parencite{georgescu1971,ashby1956}.
+
+Plus précisément, la comptabilité par prix scalaire enfreint trois exigences fondamentales d'un bien commun cyber-physique viable~:
+\begin{enumerate}
+    \item \textbf{Non-substituabilité dimensionnelle (violation des lois de conservation) :} Une boulangerie communautaire montréalaise exige $750\,000\,\mathrm{mg}$ de farine panifiable biologique du Québec, $585\,000\,\mu\mathrm{L}$ d'eau potable, $15\,000\,\mathrm{mg}$ de sel et $4\,680\,000\,000\,000\,\mu\mathrm{J}$ ($1{,}30\,\mathrm{kWh}$) d'exergie thermique à $503\,150\,\mathrm{mK}$ ($230{,}0\,^\circ\mathrm{C}$) pour cuire une fournée de pains croûtés au levain. Un excédent d'exergie thermique ne peut compenser une masse de farine manquante, pas plus qu'une marge acoustique excédentaire en centibels (\texttt{cB}) ne saurait remplacer une chaîne du froid maintenue sous $277\,150\,\mathrm{mK}$ ($4{,}0\,^\circ\mathrm{C}$). Un solde scalaire de «~$100$ unités de valeur~» masque quelle coordonnée physique est réellement disponible ou épuisée jusqu'à ce qu'un procédé physique s'étrangle en plein lot.
+    \item \textbf{Effacement de la qualité exergétique et production irréversible d'entropie :} Selon le premier principe de la thermodynamique, l'énergie brute se conserve~; selon le deuxième principe, le potentiel de travail disponible (\textit{exergie}) est irréversiblement détruit dans toute transformation réelle \parencite{kondepudi2014modern,jorgensen2001thermodynamics}. Une devise scalaire qui tarife sur une même échelle monétaire du travail électrique, de l'eau hydronique tiède à $305\,\mathrm{K}$ et l'extraction de minerai vierge ne peut distinguer un cycle régénératif en boucle fermée d'une liquidation écologique irréversible \parencite{kapp1950social,odum1996environmental}.
+    \item \textbf{Vulnérabilité à l'accaparement spéculatif et à la rareté artificielle :} Chaque fois qu'un registre écrase des stocks physiques dans un moyen d'échange universel ou exécute une enchère double continue (\texttt{CDA}) pour compenser des besoins internes communautaires, il récompense les acteurs qui retiennent des ressources critiques afin de faire grimper les cours de compensation.
+\end{enumerate}
+
+Pour ces raisons, le Conseil de l'Horizon a définitivement retiré des premières ébauches toute référence aux «~jetons d'exergie ($E_T$)~», «~jetons de fabrication ($T_f$)~», «~jetons de valeur~» et aux enchères doubles continues internes. La Couche~3 de la Pile Souveraine (\texttt{col-storaged}) implémente la \textbf{comptabilité vectorielle en nature d'Otto Neurath (\textit{Naturalrechnung})}, modernisée en un \textbf{vecteur d'état SI multidimensionnel} déterministe et attesté cryptographiquement \parencite{neurath1919,bipm2019si}.
+
+\begin{definition}[Vecteur d'état multidimensionnel de nœud en Couche~3]
+\label{def:ch1-state-vector}
+À tout instant d'horloge logique hybride $\tau = (t_{\mathrm{phys}}, c_{\mathrm{logical}}, \mathrm{node\_id})$, l'état matériel et thermodynamique d'un Nœud Souverain $u$ dans \texttt{col-storaged} est représenté non par un solde monétaire scalaire, mais par un vecteur d'état entier explicite typé par dimension~:
+\begin{equation}
+\mathbf{S}_u(\tau) = \Bigl\langle \mathbf{E}_u(\tau), \, \mathbf{M}_u(\tau), \, \mathbf{V}_u(\tau), \, \mathbf{\Lambda}_{\mathrm{ERC},u}(\tau), \, \mathbf{L}_{\mathrm{env},u}(\tau), \, \mathbf{B}_{u \leftrightarrow \mathcal{N}(u)}(\tau), \, \mathbf{R}_{u}(\tau) \Bigr\rangle \in \mathbb{Z}^{D}
+\label{eq:ch1-vector-ledger}
+\end{equation}
+où~:
+\begin{itemize}
+    \item $\mathbf{E}_u(\tau) \in \mathbb{Z}^{K_E}$ dénombre les réserves d'exergie nette stockées et en circulation en microjoules (\texttt{uJ}) ainsi que les engagements de puissance instantanée en milliwatts (\texttt{mW}), cloisonnés par support physique de stockage (par exemple, cellules électrochimiques $\mathrm{LiFePO_4}$ ou Sodium-ion sur bus $48\,\mathrm{V}$ CC, réservoirs tampons hydroniques isolés à des strates explicites en millikelvins $T_k \in \mathrm{mK}$, colonne d'eau gravitaire)~;
+    \item $\mathbf{M}_u(\tau) \in \mathbb{Z}^{K_M}$ et $\mathbf{V}_u(\tau) \in \mathbb{Z}^{K_V}$ dénombrent les lots de stocks matériels adressés par contenu en milligrammes (\texttt{mg}), microgrammes (\texttt{ug}), millilitres (\texttt{mL}), microlitres (\texttt{uL}) et géométrie linéaire en millimètres (\texttt{mm}) ou micromètres (\texttt{um})~;
+    \item $\mathbf{\Lambda}_{\mathrm{ERC},u}(\tau) \in \mathbb{Z}^{K_{\mathrm{tool}}}$ consigne le coût de remplacement écologique du berceau au berceau ($\lambda_{\mathrm{ERC}}$) et l'usure par cycles discrets de chaque actif physique en microjoules par cycle~;
+    \item $\mathbf{L}_{\mathrm{env},u}(\tau)$ consigne les baux de frontière actifs aveugles au domaine de l'Hyperviseur spatial du Nœud Enveloppant en centibels acoustiques (\texttt{cB}), puissance (\texttt{mW}), différentiel thermique (\texttt{mK}) et boîtes englobantes spatiales (\texttt{mm})~;
+    \item $\mathbf{B}_{u \leftrightarrow \mathcal{N}(u)}(\tau)$ consigne les soldes d'entraide à somme nulle des Canaux bilatéraux de compensation appariés (\texttt{BCC}) en microjoules (\texttt{uJ}) avec les nœuds pairs $v \in \mathcal{N}(u)$~;
+    \item $\mathbf{R}_{u}(\tau)$ consigne les poids de bonus de Preuve de gardiennage bornés au domaine $R_{i,\mathrm{bp}}(\tau)$ en points de base entiers (\texttt{bp}) pour les membres actifs du nœud $i \in \mathcal{M}_{\mathrm{node}}$ ($N_s$).
+\end{itemize}
+Aucun opérateur arithmétique n'existe à l'intérieur de \texttt{col-storaged} qui additionne des coordonnées de dimensions physiques distinctes.
+\end{definition}
+
+\section{Adjacence stricte des sept couches et membrane bilatérale de Couche~3}
+\label{sec:ch1-bilateral-membrane}
+
+En vertu de l'Invariant transversal \texttt{CCI-1} (\textit{Adjacence stricte en 7 couches et frontière compilateur/décompilateur L6}), \texttt{col-storaged} est un moteur passif et déterministe de persistance et de vérification. Il n'évalue jamais les flux BPMN (qui appartiennent à la Couche~4, \texttt{col-execd}), ne détient jamais les clés d'identité humaines ni n'arbitre les scrutins constitutionnels (qui appartiennent à la Couche~5, \texttt{col-kmsd}), n'affiche jamais d'interface utilisateur humaine ni n'exécute de modèles de langage (qui appartiennent à la Couche~6, \texttt{col-commonsd} et \texttt{col-gatewayd}), et ne commande jamais directement les broches GPIO (qui appartiennent à la Couche~2, \texttt{col-telemetryd}).
+
+\begin{table}[htbp]
+\centering
+\caption{Adjacence bilatérale des sockets et mise en œuvre de l'isolation pour la Couche~3 (\texttt{col-storaged})}
+\label{tab:ch1-l3-sockets}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Socket / Canal} & \textbf{Démon pair adjacent} & \textbf{Direction et codes d'opération de trame} & \textbf{Garde noyau et sécurité} \\
+\midrule
+\texttt{/run/collective/ipc/l2\_l3.sock} & \texttt{col-telemetryd} (L2) & $\mathrm{L2} \to \mathrm{L3}$ (\texttt{0x0201..0x027F}) : Télémétrie signée, trames de frontière & \texttt{AF\_UNIX SOCK\_SEQPACKET}, \texttt{SO\_PEERCRED == uid\_col\_telemetryd} \\
+\texttt{/run/collective/ipc/l3\_l2.sock} & \texttt{col-telemetryd} (L2) & $\mathrm{L3} \to \mathrm{L2}$ (\texttt{0x0280..0x02FF}) : Anneau sous bail \texttt{ActuationEnvelopeV1} & Anneau SPSC sans verrou + \texttt{HardwareAirgapFilter} (rejet \texttt{0x01}) \\
+\texttt{/run/collective/ipc/l3\_l4.sock} & \texttt{col-execd} (L4) & $\mathrm{L3} \leftrightarrow \mathrm{L4}$ (\texttt{0x0300..0x03FF}) : Baux, \texttt{BatchStepCommit}, preuves & \texttt{AF\_UNIX SOCK\_SEQPACKET}, \texttt{SO\_PEERCRED == uid\_col\_execd} \\
+\texttt{/run/collective/ipc/l3\_mesh.sock} & \texttt{col-meshd} (Maille L3) & $\mathrm{L3} \leftrightarrow \mathrm{Mesh}$ (\texttt{0x0380..0x03BF}) : Deltas CRDT, CID IPLD, HTLC & UDS local uniquement ; \texttt{col-storaged} a zéro socket \texttt{AF\_INET} \\
+\texttt{/dev/shm/col\_l3\_telemetry\_ro} & \texttt{col-gatewayd} (L6) & Page de projection SPSC d'observabilité en lecture seule & \texttt{mmap O\_RDONLY} ; \texttt{HTTP 405} sur mutations \texttt{/api/v1/l3/*} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+Comme le résume le Tableau~\ref{tab:ch1-l3-sockets}, toute tentative externe de modifier l'état de la Couche~3 par HTTP (\texttt{POST}, \texttt{PUT}, \texttt{DELETE} ou \texttt{PATCH} sur \texttt{/api/v1/l3/*}) est rejetée à la membrane de la passerelle Couche~6 par \texttt{HTTP 405 Method Not Allowed} (\texttt{L3\_LEDGER\_IS\_READ\_ONLY\_NO\_DIRECT\_MUTATIONS}). Chaque mutation légitime d'état en Couche~3 arrive soit de bas en haut par la télémétrie attestée matériellement sur \texttt{l2\_l3.sock}, soit de haut en bas par des engagements d'étapes ratifiés par gouvernance et exécutés par l'orchestrateur sur \texttt{l3\_l4.sock}.
+
+\section{Le noyau métrologique SI canonique en virgule fixe 64 bits (\texttt{CCI-6})}
+\label{sec:ch1-si-core}
+
+Pourquoi la Pile Souveraine impose-t-elle une interdiction totale de l'arithmétique à virgule flottante IEEE-754 (\texttt{float}, \texttt{double}) à travers les Couches~2, 3 et~4, tout en proscrivant les unités internes non SI~?
+
+Premièrement, l'arithmétique à virgule flottante IEEE-754 n'est pas associative ($(a + b) + c \neq a + (b + c)$) et varie selon les optimisations de multiplication-addition fusionnée (\texttt{FMA}) des compilateurs, les modes d'arrondi et les microarchitectures de processeurs (\texttt{x86\_64}, \texttt{aarch64}, \texttt{riscv64}) \parencite{goldberg1991float}. Dans un grand livre CRDT et Merkle-DAG adressé par contenu où trois bâtisseurs indépendants (\texttt{Scénario Zero}) doivent calculer des racines d'état identiques au bit près sur du matériel récupéré âgé de vingt ans, une seule divergence d'arrondi sur le bit de poids faible fracture le consensus Merkle.
+
+Deuxièmement, l'histoire abonde en défaillances cyber-physiques catastrophiques provoquées par le mélange d'unités métrologiques au sein des logiciels de contrôle --- la plus célèbre étant la perte de la sonde \textit{Mars Climate Orbiter} lorsque des livres-force secondes ont percuté des newtons-secondes. Dans le Dialogue~8 (\texttt{D8}), le Conseil de l'Horizon a établi l'\textbf{Invariant métrologique à deux zones (\texttt{CCI-6})}~:
+\begin{itemize}
+    \item \textbf{Zone 1 (Le noyau SI cybernétique --- Couches 2, 3 et 4) :} Chaque structure filaire, enregistrement clé-valeur RocksDB, registre CRDT Automerge et machine à états WASM s'exécute exclusivement en entiers SI canoniques à virgule fixe 64 bits (\texttt{int64\_t} et \texttt{uint64\_t}).
+    \item \textbf{Zone 2 (La bordure d'humanisation locale --- Lentilles d'application de Couche 6) :} Les êtres humains ne sont jamais contraints de calculer mentalement en millikelvins ou en microjoules. Les lentilles d'application de Couche~6 (\textit{Le Garde-Manger}, \textit{L'Atelier}, \textit{La Boulangerie / Le Foyer}, \textit{Studio Forge Scénario Zero}) acceptent les idiomes artisanaux et culturels à la bordure humaine --- pourcentages d'hydratation boulangère ($78\,\%$), mesures de chantier québécoises en pouces ou bois blanchi («~$2\times 4$~» de $38 \times 89\,\mathrm{mm}$, «~$3/4$ de pouce~» de $19{,}05\,\mathrm{mm}$), tasses métriques canadiennes ($250\,\mathrm{mL}$), degrés Celsius ($74{,}0\,^\circ\mathrm{C}$) ou Fahrenheit ($165{,}2\,^\circ\mathrm{F}$), ou décibels pondérés A ($42{,}0\,\mathrm{dBA}$) --- et les compilent de façon déterministe en entiers SI canoniques à virgule fixe avant la relecture déterministe d'étape~4 et la signature matérielle.
+\end{itemize}
+
+\begin{table}[htbp]
+\centering
+\caption{Noyau métrologique SI canonique 64 bits à virgule fixe (Couches 2--4) vs localisation à la bordure humaine Couche~6 (Montréal / QC)}
+\label{tab:ch1-si-metrology}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lllll@{}}
+\toprule
+\textbf{Dimension physique} & \textbf{Type C++20} & \textbf{Unité de base canonique \& échelle} & \textbf{Valeur exacte du registre L2--L4} & \textbf{Relecture localisée à la bordure L6} \\
+\midrule
+\textbf{Énergie / Exergie} & \texttt{int64\_t} & Microjoules (\texttt{uJ}, $10^{-6}\,\mathrm{J}$) & \texttt{3'600'000'000'000 uJ} & \texttt{3,60 MJ} ($1{,}00\,\mathrm{kWh}$) \\
+\textbf{Puissance} & \texttt{int64\_t} & Milliwatts (\texttt{mW}, $10^{-3}\,\mathrm{W}$) & \texttt{2'200'000 mW} & \texttt{2,20 kW} \\
+\textbf{Masse} & \texttt{int64\_t} & Milligrammes (\texttt{mg}, $10^{-6}\,\mathrm{kg}$) / \texttt{ug} & \texttt{750'000 mg} & \texttt{750 g} ($\approx 3$ tasses métriques de farine) \\
+\textbf{Longueur / Position} & \texttt{int64\_t} & Millimètres (\texttt{mm}, $10^{-3}\,\mathrm{m}$) / \texttt{um} & \texttt{530 mm x 325 mm} (\texttt{19'050 um}) & \texttt{Bac GN 1/1} ($3/4\text{ po} = 19{,}05\,\mathrm{mm}$) \\
+\textbf{Volume} & \texttt{int64\_t} & Millilitres (\texttt{mL}) / Microlitres (\texttt{uL}) & \texttt{250'000 uL} (\texttt{250 mL}) & \texttt{250 mL} ($1{,}0\text{ tasse métrique QC}$) \\
+\textbf{Température} & \texttt{int64\_t} & Millikelvins (\texttt{mK}, $10^{-3}\,\mathrm{K}$) & \texttt{347'150 mK} / \texttt{503'150 mK} & \texttt{74,0 $^\circ\mathrm{C}$} ($165{,}2\,^\circ\mathrm{F}$) / \texttt{230,0 $^\circ\mathrm{C}$} \\
+\textbf{Temps thermique} & \texttt{int64\_t} & Millikelvin-secondes (\texttt{mks}, $\mathrm{mK\cdot s}$) & \texttt{86'400'000 mks} & $1{,}0\,^\circ\mathrm{C\cdot jour}$ degrés-jours / intégrale d'Arrhenius \\
+\textbf{Niveau acoustique} & \texttt{int64\_t} & Centibels (\texttt{cB}, $10^{-1}\,\mathrm{dB}$) & \texttt{4'200 cB} / \texttt{7'500 cB} & \texttt{42,0 dBA} / \texttt{75,0 dBA} \\
+\textbf{Temps / Durée} & \texttt{int64\_t} & Millisecondes (\texttt{ms}) / Microsecondes (\texttt{us}) & \texttt{2'700'000 ms} & \texttt{45 min 00 s} \\
+\textbf{Rapports / Voix} & \texttt{int64\_t} & Points de base (\texttt{bp}, $10^{-4}$) & \texttt{10'000 bp} / \texttt{7'800 bp} & \texttt{1,0000 B} ($100{,}0\,\%$) / $78{,}0\,\%$ d'hydratation \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{L'identité exacte watt-milliseconde-microjoule et la loi du mégajoule à $10^{12}$}
+
+Une propriété mathématique remarquable du jeu canonique d'unités SI du Tableau~\ref{tab:ch1-si-metrology} est que l'intégration de la puissance en milliwatts (\texttt{mW}, $10^{-3}\,\mathrm{J/s}$) sur des intervalles de temps en millisecondes (\texttt{ms}, $10^{-3}\,\mathrm{s}$) produit de l'énergie en microjoules (\texttt{uJ}, $10^{-6}\,\mathrm{J}$) avec un \textbf{facteur d'échelle unitaire égal à un}~:
+\begin{equation}
+1\,\mathrm{mW} \times 1\,\mathrm{ms} = 10^{-3}\,\frac{\mathrm{J}}{\mathrm{s}} \times 10^{-3}\,\mathrm{s} = 10^{-6}\,\mathrm{J} = 1\,\mu\mathrm{J}
+\label{eq:ch1-mw-ms-uj-identity}
+\end{equation}
+En raison de l'équation~\eqref{eq:ch1-mw-ms-uj-identity}, l'intégration d'une puissance instantanée de capteur $P_k\,\mathrm{mW}$ sur un pas d'horloge de $100\,\mathrm{ms}$ exige zéro division~: $\Delta E_k = P_k \cdot \Delta t_{\mathrm{ms}}\,\mu\mathrm{J}$. De plus, un entier signé sur 64 bits (\texttt{int64\_t}, valeur maximale $\approx 9{,}22 \times 10^{18}\,\mu\mathrm{J}$) peut représenter jusqu'à $9{,}22\,\mathrm{Térajoules}$ ($2{,}56\,\mathrm{GWh}$) dans un seul registre sans débordement.
+
+\begin{invariant}[Loi d'échelle microjoule-vers-mégajoule à $10^{12}$]
+\label{inv:ch1-mj-scaling}
+Puisque $1\,\mathrm{J} = 10^6\,\mu\mathrm{J}$ et $1\,\mathrm{MJ} = 10^6\,\mathrm{J}$, un mégajoule équivaut exactement à mille milliards de microjoules~:
+\begin{equation}
+1\,\mathrm{MJ} = 10^{12}\,\mu\mathrm{J} = \texttt{1'000'000'000'000LL uJ}, \qquad 1\,\mathrm{kWh} = 3{,}6\,\mathrm{MJ} = \texttt{3'600'000'000'000LL uJ}
+\label{eq:ch1-mj-law}
+\end{equation}
+Diviser un registre en microjoules par $10^9$ (\texttt{1'000'000'000LL}) produit des \textbf{kilojoules (\texttt{kJ})}, et non des mégajoules (\texttt{MJ}), surestimant les quantités en mégajoules d'un facteur $1\,000\times$. Chaque structure filaire et calcul de grand livre des Couches~2--4 doit conserver des microjoules bruts en \texttt{int64\_t} (\texttt{\_uj}) et ne diviser par \texttt{1'000'000'000'000LL} que lors de la projection en mégajoules entiers pour l'affichage humain.
+\end{invariant}
+
+Lorsqu'une division entière est requise à l'intérieur de \texttt{col-storaged} (par exemple pour calculer les facteurs d'exergie thermique de Carnot ou la puissance pondérée par le rendement), toute dérive de troncature est empêchée par des \textbf{accumulateurs euclidiens de reste à retenue conservée} (\textit{Carry-Save}). Étant donné un dividende $N_t$ et un diviseur $D > 0$, l'accumulateur conserve un état persistant de reste $r_{t-1} \in [0, D-1]$~:
+\begin{equation}
+A_t = N_t + r_{t-1}, \qquad q_t = \left\lfloor \frac{A_t}{D} \right\rfloor, \qquad r_t = A_t \bmod D
+\label{eq:ch1-carry-save}
+\end{equation}
+La sommation sur un nombre quelconque d'itérations $T$ garantit une conservation exacte~: $\sum_{t=1}^{T} N_t = D \sum_{t=1}^{T} q_t + r_T - r_0$, bornant l'erreur cumulative de quantification à strictement moins d'un quantum physique ($< 1\,\mu\mathrm{J}$) sur des décennies d'exploitation.
+
+\begin{lstlisting}[language=C++,caption={Constantes métrologiques SI canoniques 64 bits à virgule fixe et intégrateur d'exergie à retenue conservée dans \texttt{col-storaged}.},label={lst:ch1-si-core}]
+#pragma once
+#include <cstdint>
+#include <type_traits>
+
+namespace collective::l3 {
+
+// Constantes d'echelle SI exactes sur 64 bits (CCI-6 : floating_point_opcodes == 0)
+inline constexpr int64_t kMicrojoulesPerJoule      = 1'000'000LL;
+inline constexpr int64_t kMicrojoulesPerKilojoule  = 1'000'000'000LL;
+inline constexpr int64_t kMicrojoulesPerMegajoule  = 1'000'000'000'000LL;       // 10^12 uJ = 1 MJ
+inline constexpr int64_t kMicrojoulesPerKwh        = 3'600'000'000'000LL;       // 3.6 MJ = 1 kWh
+inline constexpr int64_t kBasisPointsUnity         = 10'000LL;                  // 100.00% = 1.0000
+inline constexpr int64_t kZeroCelsiusInMillikelvin = 273'150LL;                 // 0.0 C = 273,150 mK
+
+struct alignas(64) SiVectorStockRecordV50 {
+    uint64_t stock_lot_cid_hash{0};       // [0..7]   CID du lot de matiere/exergie adresse par contenu
+    uint64_t custodian_node_hash{0};      // [8..15]  ID du fragment local de garde
+    int64_t  net_exergy_uj{0};            // [16..23] Exergie nette disponible en microjoules (uJ)
+    int64_t  mass_mg{0};                  // [24..31] Masse physique en milligrammes (mg)
+    int64_t  volume_ul{0};                // [32..39] Volume liquide/vrac en microlitres (uL)
+    int64_t  storage_temp_mk{293'150};    // [40..47] Temperature de stockage mesuree en mK
+    int64_t  carry_remainder_uj{0};       // [48..55] Accumulateur euclidien de reste a retenue
+    uint32_t length_um{0};                // [56..59] Dimension caracteristique en micrometres (um)
+    uint16_t quality_provenance_flags{2}; // [60..61] 0x02=NativeOpenSpec, 0x04=L7Shim, 0x08=Hybrid
+    uint16_t reserved_pad{0};             // [62..63] Remplissage explicite de ligne de cache (64 o)
+};
+static_assert(sizeof(SiVectorStockRecordV50) == 64,
+              "SiVectorStockRecordV50 must occupy exactly 1 cache line (64 bytes).");
+
+[[nodiscard]] constexpr int64_t IntegrateThermalExergyCarrySaveUj(
+    int64_t power_mw,
+    int64_t duration_ms,
+    int64_t source_temp_mk,
+    int64_t ambient_sink_temp_mk,
+    int64_t& remainder_accum) noexcept {
+    if (power_mw <= 0 || duration_ms <= 0 || source_temp_mk <= ambient_sink_temp_mk) {
+        return 0;
+    }
+    // Increment d'enthalpie brute en microjoules : 1 mW * 1 ms == 1 uJ exact
+    const int64_t gross_enthalpy_uj = power_mw * duration_ms;
+    const int64_t delta_temp_mk = source_temp_mk - ambient_sink_temp_mk;
+    // Numerateur d'exergie de Carnot : enthalpie_brute * (T_source - T_puits) + reste
+    const int64_t numerator = (gross_enthalpy_uj * delta_temp_mk) + remainder_accum;
+    const int64_t net_exergy_uj = numerator / source_temp_mk;
+    remainder_accum = numerator % source_temp_mk;
+    return net_exergy_uj;
+}
+
+} // namespace collective::l3
+\end{lstlisting}

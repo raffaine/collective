@@ -1,0 +1,89 @@
+\chapter*{Prefácio: Da Vigilância Corporativa de IoT à Membrana Ciberfísica Não Panóptica}
+\addcontentsline{toc}{chapter}{Prefácio}
+\markboth{Prefácio}{Prefácio}
+
+\epigraph{A célula é um sistema autopoiético: uma entidade que gera e especifica continuamente sua própria organização por meio de sua operação como um sistema de produção de componentes\dots\ A membrana não é uma fronteira que separa; ela é a condição física para a existência de um interior capaz de se comunicar com um exterior.}{--- \textcite{maturana1980}}
+
+Toda ordem social constrói sensores à sua própria imagem. Nas décadas finais do capitalismo de plataforma extrativista, a ``Internet das Coisas'' (\texttt{IoT}) e os sistemas industriais de controle supervisório (\texttt{SCADA}) evoluíram para um aparelho duplo de vigilância humana e sequestro material \parencite{zuboff2019,han2015}. No chão dos galpões e dentro das residências, câmeras, dispositivos biométricos vestíveis e microfones conectados à nuvem foram implantados para rastrear cada pausa do movimento humano, convertendo a exaustão corporal em pontuações algorítmicas de produtividade. Simultaneamente, eletrodomésticos comuns---geladeiras, fogões de indução, tratores agrícolas, inversores solares e máquinas-ferramenta---foram lacrados em carcaças coladas e placas encapsuladas em resina epóxi preta, trancadas criptograficamente por Gestão de Direitos Digitais (\texttt{DRM}) para que as comunidades não pudessem ler sua própria telemetria física nem substituir um retentor de rolamento gasto de dez reais sem pagar tributo recorrente a uma nuvem corporativa distante \parencite{illich1973}.
+
+\textbf{A Pilha Soberana} parte da premissa constitucional oposta. No Volume~1 desta série, apresentamos a arquitetura cibernética em sete camadas da \textbf{Coletividade}, demonstrando como a realidade física não mediada (Camada~1) conecta-se por meio de uma fronteira de hardware seletivamente permeável (Camada~2) a um Livro-Contábil Termodinâmico multidimensional (Camada~3), a um orquestrador determinístico de fluxos de trabalho WebAssembly e BPMN~2.0 (Camada~4), a um núcleo constitucional policêntrico (Camada~5), a um \textit{daemon} semântico local em estilo HTTP que serve Lentes de Aplicação humanas especializadas (Camada~6) e a uma Carapaça Jurídica cooperativa que faz interface com os mercados externos legados (Camada~7).
+
+Este volume complementar apresenta a especificação completa de engenharia v3.2, a matemática embarcada de processamento de sinais, a progressão de frota de hardware em três estágios, a arquitetura de sensoriamento de fronteira espacial cego ao domínio e a referência operacional dos 25 cenários para a \textbf{Camada~2: A Membrana Ciberfísica e o Gêmeo Digital de Borda}, implementada entre microcontroladores bare-metal com Zephyr RTOS e os \textit{daemons} POSIX \texttt{col-telemetryd} (incorporando \texttt{col-membraned}, \texttt{col-sensord} e \texttt{col-actuated}) e \texttt{col-meshd}, adaptada às realidades elétricas, climáticas e urbanas de \textbf{São Paulo e da Biorregião do Alto Tietê}.
+
+\section*{Os Oito Entendimentos Arquitetônicos do Tempo Ilimitado (\texttt{D1--D8})}
+
+Revisado sob a síntese v3.2 do Conselho do Horizonte de \textit{A Arquitetura do Tempo Ilimitado} (\texttt{D1} a \texttt{D8}), este volume aposenta definitivamente premissas de protótipos iniciais---incluindo qualquer noção de monitoramento de trabalhadores por ``Prova Criptográfica de Trabalho'', ``Tokens de Valor'' escalares, pacotes de telemetria em ponto flutuante ou ingestão bidirecional de telemetria ao vivo no motor de simulação Oasis---e ancora a Camada~2 em seis leis arquitetônicas transversais:
+
+\begin{enumerate}
+    \item \textbf{A Membrana Não Panóptica e a Lacuna Física Estrita Somente de Saída para SITL (\texttt{CCI-1}, \texttt{CCI-2}):} Os sensores da Camada~2 monitoram \textit{máquinas, estoques materiais e fronteiras de partição espacial}---jamais rostos humanos, marcha, frequência cardíaca, respiração torácica ou movimentos pessoais. Microfones de partição calculam níveis de pressão sonora RMS em centibéis inteiros (\texttt{cB}) dentro da SRAM do microcontrolador e destroem imediatamente a forma de onda bruta de áudio antes que qualquer pacote possa cruzar um barramento. Em sentido inverso, o campo de provas da simulação Oasis (\texttt{Camada 1b}) opera estritamente como produtor unidirecional de quadros sintéticos marcados com \texttt{QUALITY\_SIMULATED = 0x01}; dentro do \texttt{col-telemetryd}, o \texttt{HardwareAirgapFilter} bloqueia matematicamente qualquer quadro \texttt{0x01} de acionar relés físicos.
+    \item \textbf{O Núcleo Metrológico SI Canônico em Ponto Fixo de 64 Bits (\texttt{CCI-6}, \texttt{D6}, \texttt{D8}):} Para evitar desvios de arredondamento em ponto flutuante entre arquiteturas heterogêneas de CPU (\texttt{x86\_64}, \texttt{aarch64}, \texttt{riscv64}, \texttt{Xtensa}) e eliminar falhas de conversão dimensional, as Camadas~2, 3 e~4 executam exclusivamente em inteiros de ponto fixo de 64 bits do Sistema Internacional (SI): microjoules (\texttt{uJ}), miliwatts (\texttt{mW}, em que $1\,\mathrm{mW} \times 1\,\mathrm{ms} = 1\,\mu\mathrm{J}$ exato), miligramas (\texttt{mg}), milímetros e micrômetros (\texttt{mm}, \texttt{um}), mililitros (\texttt{mL}), milikelvins (\texttt{mK}), centibéis (\texttt{cB}), milissegundos (\texttt{ms}) e pontos-base (\texttt{bp}). Unidades culturais e de ofício (hidratação de padeiro em $\%$, medidas de marcenaria como caibros e polegadas, graus Celsius ou Fahrenheit, xícaras de chá) vivem estritamente na borda humana da Lente de Aplicação na Camada~6.
+    \item \textbf{Progressão de Frota de Hardware em Três Estágios Sem Árvores Tecnológicas Falsas de RPG (\texttt{CCI-6}, \texttt{D7}, \texttt{D8}):} Comunidades reais não iniciam em uma sala limpa de ficção científica; elas partem de uma reserva inicial de Fase~1A de $\mathrm{US\$}\,20.000$ (equivalente a $\mathrm{R\$}\,100.000$ ou \texttt{2.000.000 cents}) usando \textbf{Eletrodomésticos Sucateados da Camada~7 em Estágio~I} garimpados na OLX ou na Rua Santa Ifigênia e envolvidos em \textit{Shims Parasitários de Camada~2} externos (\texttt{QUALITY\_SCAVENGED\_L7\_SHIM = 0x04}). Este volume modela as quatro penalidades mecânicas do hardware legado com \textit{shim} (o ``Imposto da Gambiarra'')---consumo parasitário em espera e inferência térmica grosseira ($\pm 1.500\,\mathrm{bp}$), bloqueios bruscos cegos no meio do lote, escalada de tributo em moeda fiduciária para peças na Camada~7 e picos de Custo de Reposição Ecológica ($\lambda_{\mathrm{ERC}}$) na Camada~3---e traça como os assentamentos evoluem para os \textbf{Kits de Retrofit Híbrido \textit{Right-to-Repair} em Estágio~II} (\texttt{0x08}, placas abertas RISC-V/STM32/ESP32-S3 que resgatam carcaças pesadas de ferro fundido e cunham Prova de Guardião $\Delta R_i$ de primeira classe na Camada~3) e para os \textbf{Gêmeos Coletivos Nativos \textit{Open-Spec} em Estágio~III} (\texttt{0x02}, telemetria contínua harmônica-acústica de desgaste de rolamentos e enrolamentos que viabiliza trocas preditivas de 5 minutos na Camada~4 e a \textit{Libertação Zero-Stat}).
+    \item \textbf{Sensoriamento de Partição do Nó Envolvente Cego ao Domínio e Jurisprudência de Duas Velocidades (\texttt{CCI-4}, \texttt{D4}, \texttt{D6}):} Quando múltiplos nós autônomos da Camada~5 ($N=1$ Estúdio Solo, $N=1$ Bancada Maker, $N=4$ Lar/Lareira Doméstica ou $K$ guildas em uma laje compartilhada) dividem uma mesma edificação urbana em São Paulo, eles são encapsulados por um \textbf{Hipervisor Fractal de Nó Envolvente Cego ao Domínio} (\textit{Cômodo/Casa $\to$ Rua/Microrrede $\to$ Bacia Hidrográfica do Alto Tietê}). A Camada~2 fornece os sensores de partição cegos ao domínio---centibéis em divisórias (\texttt{cB}), miliwatts em disjuntores de ramal (\texttt{mW}), milikelvins diferenciais (\texttt{mK}), particulados em microgramas (\texttt{ug}) e cortinas de limiar por Tempo de Voo SPAD (\texttt{mm})---que aplicam arrendamentos de capacidade e disparam em milissegundos a \textbf{Preempção de Risco em Via Rápida} (como um aspirador de água emergencial rompendo um arrendamento silencioso de estúdio diante de um cano estourado) ao lado da \textbf{Compilação de Precedentes por \textit{Semantic Diff} em Via Lenta}.
+    \item \textbf{Entropia Perecível (\textit{A Despensa}) vs.\ Ciclos Duráveis (\textit{A Oficina}) vs.\ Validação da \textit{Padaria de Duplo Loop} (\texttt{CCI-3}, \texttt{D1}, \texttt{D4}, \texttt{D5}):} A Camada~2 distingue a integração contínua de tempo térmico de Arrhenius para vida útil ($\mathrm{mK \cdot ms}$) e os sensores gravimétricos de retirada em prateleira para a lente \textit{A Despensa} da Camada~6---permitindo que saídas espontâneas para subir a serra no fim de semana reduzam automaticamente os pedidos à padaria sem qualquer vigilância de agenda ou GPS---dos contadores de rotações de eixo e desgaste agnósticos ao calendário para a lente \textit{A Oficina}, e das células de carga de escoamento na prateleira de retirada que validam a divisão de $85\%$ de itens básicos (como o pão francês da Cozinha Solidária) / $15\%$ de experimentos composicionais (\textit{montage}) em \textit{A Padaria / Lareira}.
+    \item \textbf{Deriva de Substrato e a Cascata de Adaptação de Hardware BPMN em 3 Níveis (\texttt{CCI-5}, \texttt{D2}, \texttt{D5}, \texttt{D8}):} Os registradores de capacidade do Gêmeo Digital da Camada~2 (\texttt{ToolTwinCapabilityV50}) alimentam a Cascata de Adaptação de Hardware BPMN em 3 Níveis da Camada~4 (\textit{Nível~1: Escalonamento de Parâmetros SI $\to$ Nível~2: Substituição de Macroatividade $\to$ Nível~3: Bloqueio Rígido de Restrição Verdadeira}). Além disso, quando revisões físicas de silício ou tolerâncias de transdutores mudam sob um artefato de software maduro em \textbf{Equilíbrio Dormente (``A Assíntota do \TeX'')}, a incompatibilidade de esquema de quadro na Camada~2 dispara um \textbf{Semantic Diff} ascendente Camada~4 $\to$ Camada~5 $\to$ Camada~6 que desperta o grupo de trabalho do Cenário~Zero sob demanda.
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    node distance=0.85cm and 1.2cm,
+    box/.style={draw, rounded corners=3pt, thick, align=center, font=\footnotesize, minimum height=0.95cm, inner sep=5.5pt},
+    arr/.style={-{Stealth[length=2.3mm]}, thick}
+]
+    \node[box, fill=gray!12, minimum width=12.4cm] (l3) {
+        \textbf{Camada 3: Livro-Contábil Termodinâmico e Ecológico (\texttt{col-storaged})} $\cdot$ Vetor SI 64 Bits, $\lambda_{\mathrm{ERC}}$, \texttt{thermodynamicProof} \& \texttt{AnonymousAppetiteLeaseV50}
+    };
+
+    \node[box, fill=blue!7, minimum width=3.9cm, below left=1.0cm and -3.9cm of l3] (tier1) {
+        \textbf{Frota em 3 Estágios (\texttt{D7/D8})}\\[2pt]
+        Estágio I: Shim L7 Sucateado (\texttt{0x04})\\
+        Estágio II: Híbrido Right-to-Repair (\texttt{0x08})\\
+        Estágio III: Nativo Open-Spec (\texttt{0x02})
+    };
+
+    \node[box, fill=green!7, minimum width=4.0cm, below=1.0cm of l3] (env) {
+        \textbf{Matriz de Partição Envolvente (\texttt{D4/D6})}\\[2pt]
+        SPL de Parede (\texttt{cB}, Onda Zerada)\\
+        CTs de Disjuntor (\texttt{mW}, \texttt{uJ}) $\cdot$ Dutos (\texttt{mK})\\
+        Intertravamentos de Preempção em Via Rápida
+    };
+
+    \node[box, fill=orange!8, minimum width=3.9cm, below right=1.0cm and -3.9cm of l3] (therm) {
+        \textbf{Regimes Termodinâmicos (\texttt{D1/D5})}\\[2pt]
+        \textit{A Despensa}: Arrhenius $\mathrm{mK\cdot ms}$ \& Balanças\\
+        \textit{A Oficina}: Desgaste Discreto \& Ciclos\\
+        \textit{Padaria Duplo Loop}: Escoamento 85/15
+    };
+
+    \node[draw, dashed, rounded corners=5pt, inner sep=7pt, fit=(tier1) (env) (therm), label={[font=\footnotesize\bfseries]above:\texttt{col-telemetryd} \& \texttt{col-meshd} $\cdot$ Membrana MCU Zephyr RTOS em 3 Níveis (\texttt{HardwareAirgapFilter} Descarta SITL \texttt{0x01})}] (l2fit) {};
+
+    \node[box, fill=amber!10, minimum width=12.4cm, below=1.05cm of l2fit] (l1) {
+        \textbf{Camada 1a Realidade Física \& Camada 1b Campo de Provas Oasis SITL} $\cdot$ Isolamento Galvânico $2,5\,\mathrm{kV}_{\mathrm{RMS}}$, Atuadores, Solo, Fornos \& Anel Canário \texttt{0x01} Somente Saída
+    };
+
+    \draw[arr, ->] (l2fit.north -| tier1.north) -- node[left, font=\scriptsize] {\texttt{l2\_l3.sock} (\texttt{BLAKE2b} Merkle)} (l3.south -| tier1.north);
+    \draw[arr, <-] (l2fit.north -| therm.north) -- node[right, font=\scriptsize] {\texttt{l3\_l2.sock} (\texttt{ActuationEnvelopeV1})} (l3.south -| therm.north);
+    \draw[arr, <->] (l1.north -| env.south) -- node[right, font=\scriptsize] {\texttt{l1\_l2.sock} (\texttt{CAN-FD} / \texttt{RS-485})} (l2fit.south -| env.south);
+\end{tikzpicture}%
+}
+\caption{Visão Geral Arquitetônica da Camada~2 (\texttt{col-telemetryd} e \texttt{col-meshd}) no Conselho do Horizonte v3.2.}
+\label{fig:preface-l2-architecture}
+\end{figure}
+
+\section*{Estrutura Desta Monografia Complementar}
+
+\textbf{A Parte~I (Capítulos~1--9)} desenvolve a arquitetura nuclear de hardware, metrologia e cibernética da Camada~2:
+\begin{itemize}
+    \item \textbf{O Capítulo~1} define a Membrana Não Panóptica, a Hierarquia de Microcontroladores em Três Níveis (\texttt{STM32H743}, \texttt{ESP32-S3}, \texttt{RP2040/RP2350}) sob Zephyr RTOS, o isolamento galvânico de $2,5\,\mathrm{kV}_{\mathrm{RMS}}$, o \texttt{HardwareAirgapFilter} impondo isolamento SITL \texttt{0x01} exclusivamente de saída e as lacunas constitucionais de hardware contra rastreamento pessoal.
+    \item \textbf{O Capítulo~2} formaliza o Núcleo Metrológico SI Canônico em Ponto Fixo de 64 Bits através de L2--L4 em oposição à localização de borda na Camada~6, as equações de quantização ADC e o \textit{pipeline} em 5 estágios de Atenuação de Variedade Aferente e Resíduo de Inovação Discreto de Kalman.
+    \item \textbf{O Capítulo~3} examina a Realidade de Hardware do Estágio~I: engenharia de \textit{shims} parasitários de Camada~2 (garras CT, termistores fixados externamente, leitores ópticos de código de falhas de 7 segmentos via PIO do RP2040 e \textit{shims} locais de simulação de nuvem) sobre eletrodomésticos sucateados da Camada~7 no Dia~0, quantificando as quatro penalidades estruturais do imposto da gambiarra.
+    \item \textbf{O Capítulo~4} detalha a Evolução de Hardware do Estágio~II: Kits de Retrofit Híbrido \textit{Right-to-Repair} que substituem placas DRM resinadas por controladores abertos RISC-V/STM32/ESP32-S3 enquanto resgatam carcaças pesadas de ferro fundido, cunhando Prova de Guardião de primeira classe ($\Delta R_i$) na Camada~3.
+    \item \textbf{O Capítulo~5} apresenta a Maturidade de Hardware do Estágio~III: Gêmeos Coletivos Nativos \textit{Open-Spec} com FFT acústico-harmônica contínua de desgaste de rolamentos, deriva de resistência de enrolamento e telemetria de gradiente térmico permitindo trocas métricas preditivas de 5 minutos na Camada~4, a Cascata de Adaptação de Hardware BPMN em 3 Níveis e despertares por Deriva de Substrato a partir do Equilíbrio Dormente.
+    \item \textbf{O Capítulo~6} especifica o Sensoriamento de Partição do Nó Envolvente: as matrizes cegas ao domínio de microfone de divisória (\texttt{cB}), TC de disjuntor de estado sólido (\texttt{mW}), plenum térmico diferencial (\texttt{mK}), particulados (\texttt{ug}) e limiar SPAD ToF (\texttt{mm}) que alimentam o Hipervisor Espacial fractal.
+    \item \textbf{O Capítulo~7} formaliza os Intertravamentos de Risco Físico em Via Rápida, o envelope de 64 bytes \texttt{ActuationEnvelopeV1} e seus cinco predicados matemáticos $\mathbf{\Phi}$, limites de taxa de variação de golpe de aríete de Joukowsky, estabilidade PID com anti-windup por recálculo retroativo, preempção da Jurisprudência de Duas Velocidades e a Regra da Alavanca Vermelha.
+    \item \textbf{O Capítulo~8} contrasta a telemetria de Cadeia Fria Perecível (a integração de Arrhenius $\mathrm{mK\cdot ms}$ de \textit{A Despensa} e a modulação por desvio espontâneo de fim de semana) com a telemetria de Paioleiro de Ferramentas Duráveis (os ciclos discretos de desgaste de \textit{A Oficina}) e as células de carga de escoamento 85/15 da \textit{Padaria de Duplo Loop}.
+    \item \textbf{O Capítulo~9} detalha a Raiz de Confiança em Hardware \texttt{ATECC608A}, assinaturas \texttt{Ed25519}, Agregação Merkle de Época \texttt{BLAKE2b} a $1\,\mathrm{Hz}$, zeroização contra violação física e a propagação via \texttt{col-meshd} em Reticulum LoRa/fibra/DTN das três Bibliotecas Soberanas.
+\end{itemize}
+
+\textbf{A Parte~II (Capítulos~10--14)} percorre mapas concretos de registradores de sensores e atuadores da Camada~2, arrendamentos de fronteira do Nó Envolvente e progressões de retrofit Estágio~I$\to$II$\to$III através de todos os \textbf{25 Cenários Soberanos} organizados nas \textbf{Ondas~A a~F} (Capítulos~10--13), concluindo no Capítulo~14 com uma síntese de como máquinas silenciosas e autodiagnosticáveis em especificação aberta devolvem tempo humano ilimitado e não monitorado à vida cotidiana.

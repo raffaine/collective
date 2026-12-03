@@ -1,0 +1,316 @@
+\chapter{Fédération inter-nœuds : routage à vecteurs de chemin biorégional, traités ricardiens et polycentricité ostromienne}
+\label{ch:l5-bpvp-federation}
+
+\epigraph{Les systèmes polycentriques se caractérisent par une multiplicité d'autorités de gouvernance à des échelles distinctes plutôt que par une unité monocentrique. Chaque unité au sein d'un système polycentrique exerce une indépendance considérable pour édicter normes et règles dans un domaine précis.}{--- \textcite{ostrom2010}}
+
+Lorsque la gouvernance dépasse le périmètre d'un seul Nœud Souverain, deux modes d'échec opposés surgissent historiquement. Soit les milieux de vie autonomes se replient sur des enceintes autarciques en « canot de sauvetage » qui thésaurisent leurs surplus pendant que les communautés voisines subissent des chocs écologiques ou économiques, soit elles abandonnent leur autodétermination locale à une bureaucratie régionale centralisée --- un politburo de bassin versant dont les planificateurs lointains reproduisent rapidement les pathologies de lisibilité diagnostiquées par \textcite{scott1998}. Aucun de ces deux modèles ne parvient à coordonner des centaines de flux inter-nœuds à travers des microréseaux solaires, des guildes d'outillage, des sanctuaires de semences et des cliniques régionales sans sacrifier la liberté humaine.
+
+La Couche~5 (\texttt{col-kmsd}) résout cette tension en traduisant la théorie empirique des communs polycentriques d'\textcite{ostrom1990,ostrom2010} et le municipalisme confédéral de \textcite{bookchin1982} en trois protocoles cryptographiques déterministes : (1)~une \textbf{matrice de compétence polycentrique à trois axes d'Ostrom} qui orthogonalise souveraineté foncière, sécurité des métiers et essaims éphémères d'entraide ; (2)~le \textbf{protocole à vecteurs de chemin biorégional (BPVP)} --- également appelé à la frontière de sockets interdomaines le \textit{protocole à vecteurs de politique frontalière} --- adaptant l'absence de boucles des vecteurs de chemin \parencite{rekhter2006} et le routage par paquets tolérant aux délais \parencite{fall2003} aux anneaux de confiance concentriques et aux budgets thermodynamiques de transport ; et (3)~les \textbf{traités ricardiens tripartites} (\texttt{Treaty\_CID}) \parencite{grigg2004} jumelés à des balises stigmergiques de croissance sans divulgation.
+
+\section{La matrice de compétence polycentrique à trois axes d'Ostrom}
+\label{sec:ch5-three-axis}
+
+Dans une fédération biorégionale mature du bassin du Saint-Laurent, un même atelier physique ou lot de bassin versant participe simultanément à l'écologie spatiale, à des métiers techniques spécialisés et à des campagnes saisonnières ou d'urgence limitées dans le temps. Les États monocentriques écrasent ces trois dimensions en une seule hiérarchie territoriale. La Couche~5 répartit plutôt l'autorité inter-nœuds selon trois axes orthogonaux et non dominateurs (tableau~\ref{tab:ch5-jurisdiction-axes}) :
+
+\begin{enumerate}
+    \item \textbf{Axe~I : Polities spatiales contiguës ($R_1\text{--}R_4$).} Les foyers ($R_0$), les îlots de ruelle ($R_1$), les communs adjacents ($R_2$) et les assemblées de bassin versant ($R_3\text{--}R_4$) exercent un veto exclusif sur la tenure foncière hors-marché (en Fiducie d'utilité sociale \texttt{FUS}, \texttt{art. 1270--1298 C.c.Q.}, et Réserve naturelle reconnue \texttt{RLRQ, c. C-61.01}), les planchers de régénération écologique ($F_{\mathrm{eco}}$), les socles de survie ($B_{\mathrm{baseline}}$), les couvre-feux acoustiques et les polygones autonomes de géorepérage \texttt{No-Transit}. Aucune guilde externe ni aucune fédération lointaine ne peut jamais passer outre au plancher écologique ou de sanctuaire d'une polity spatiale locale.
+    \item \textbf{Axe~II : Guildes de métiers translocales non spatiales ($R_2\text{--}R_6$).} Les gardiens distribués pratiquant la métallurgie de fonderie, la pharmacologie clinique, la charpente en bois \texttt{CSA O86} ou la fermentation de précision s'associent entre nœuds non contigus par l'entremise des guildes du Scénario~Pi. Les guildes de métier détiennent un veto en Chambre de gérance bicamérale sur les \textit{grilles de sécurité technique} (portes de maîtrise du Scénario~Kappa) et les \textit{protocoles d'étalonnage métrologique} (réplication par les pairs du Scénario~Iota), mais ne détiennent \textit{zéro} pouvoir territorial sur la terre, le logement ou la répartition des surplus d'aucun nœud.
+    \item \textbf{Axe~III : Essaims de tâches éphémères (\texttt{TaskSwarm\_CID}).} Lorsqu'une tempête ou une crue sectionne un ponceau (Scénario~Upsilon), qu'une corvée d'érection de charpente \textit{Kigumi} se rassemble (Scénario~Xi) ou qu'une récolte d'automne atteint son pic (Scénario~Gamma), les nœuds participants dotent d'une charte un \texttt{TaskSwarm\_CID} borné dans le temps. Les capacités opérationnelles déléguées se lient strictement à la saga BPMN ratifiée et expirent de manière déterministe vers \texttt{ZERO\_AUTHORITY} à l'instant exact où la durée de vie de l'horloge logique hybride \parencite{kulkarni2014logical} de l'essaim (\texttt{ttl\_hlc}) est atteinte ou que son jalon terminal est réglé.
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\caption{Matrice de compétence polycentrique à trois axes d'Ostrom appliquée par \texttt{col-kmsd}}
+\label{tab:ch5-jurisdiction-axes}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lllll@{}}
+\toprule
+\textbf{Axe de compétence} & \textbf{Topologie \& anneaux} & \textbf{Domaine de ratification exclusif} & \textbf{Pouvoirs explicitement interdits} & \textbf{Révocation / Dissolution} \\
+\midrule
+Polity spatiale contiguë & Polygones de bassin $R_0\text{--}R_4$ & FUS foncière, $F_{\mathrm{eco}}$, $B_{\mathrm{baseline}}$, \texttt{No-Transit}, plafonds acoustiques & Réécrire la physique clinique/sécurité de guilde sans cosignature de guilde & Noyau intangible ($8000\,\mathrm{bp}$) \& sortie Havre sûr \\
+Guilde de métier translocale & Graphe non spatial $R_2\text{--}R_6$ & Grilles sécurité \texttt{Kappa}, métrologie \texttt{Iota}, MTBF des plans & Réquisitionner terre, travail, logement ou stock $R_0$ d'un nœud & Décroissance demi-vie $\mathcal{R}_d$ \& droit local de bifurcation \\
+Essaim de tâches éphémère & DAG ad hoc $R_1\text{--}R_5$ (\texttt{TaskSwarm\_CID}) & Réclamations de saga ciblées, transit et outillage temporaires & Autorité permanente après \texttt{ttl\_hlc} ; amendement de règles & Effondrement déterministe automatique à \texttt{ZERO\_AUTHORITY} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{definition}[Non-domination orthogonale des compétences]
+\label{def:ch5-orthogonal-jurisdiction}
+Soit $\mathcal{J} = \mathcal{J}_{\mathrm{spatial}} \times \mathcal{J}_{\mathrm{guild}} \times \mathcal{J}_{\mathrm{swarm}}$ l'espace produit des compétences actives de Couche~5 sur un nœud $u$. Une instance de flux opérationnel $W$ touchant un territoire physique $L \in \mathcal{J}_{\mathrm{spatial}}$ et un domaine de métier à risque $D \in \mathcal{J}_{\mathrm{guild}}$ s'exécute si et seulement si $\mathrm{Permit}_{\mathrm{spatial}}(u, L, W) \land \mathrm{Permit}_{\mathrm{guild}}(D, W) = \mathsf{true}$. Aucun axe ne peut contraindre unilatéralement un actionnement à l'intérieur du domaine de veto constitutionnel de l'autre.
+\end{definition}
+
+\section{Le protocole à vecteurs de chemin biorégional (BPVP)}
+\label{sec:ch5-bpvp}
+
+Lorsqu'un flux intra-nœud en Couche~4 (\texttt{col-execd}) rencontre une rupture de stock locale ou une lacune d'outillage spécialisé qui ne peut être comblée à l'intérieur de $R_0$ ou $R_1$, comment le nœud découvre-t-il et négocie-t-il l'approvisionnement à travers $R_2\text{--}R_6$ sans interroger un répertoire infonuagique centralisé ni inonder le maillage radio d'annonces d'état de liens ?
+
+La Couche~5 résout la découverte de capacités interdomaines et le routage conforme aux politiques par le \textbf{protocole à vecteurs de chemin biorégional (BPVP)}. Tout comme BGP-4 \parencite{rekhter2006} achemine les paquets entre systèmes autonomes sans tsar mondial du routage --- et comme le réseautage tolérant aux délais \parencite{fall2003} transporte les paquets sur des liaisons rurales intermittentes --- BPVP échange des annonces de capacités signées $\mathcal{A}$ le long des arêtes bilatérales de confiance. Point crucial établi au chapitre~\ref{ch:l5-bilateral-membrane}, \texttt{col-kmsd} n'ouvre jamais de sockets TCP/IP bruts : toute mise à jour BPVP descend par \texttt{l4\_l5.sock} dans la Couche~4, la Couche~3 et le transport Reticulum/LoRa/fibre de \texttt{col-meshd} en Couche~2, puis remonte symétriquement chez le nœud pair.
+
+\subsection{Annonces de capacités, absence de boucles et élagage thermodynamique}
+
+Chaque annonce BPVP $\mathcal{A} = (\mathtt{cap\_cid}, Q_{\mathrm{surplus}}, \mathcal{P}, \eta_{\mathrm{route\_bp}}, \tau_{\mathrm{att\_bp}}, \mathtt{treaty\_cid}, \sigma_{\mathrm{FROST}})$ annonce une capacité autorisée à l'exportation ou un lot excédentaire ($Q_{\mathrm{surplus}}$ strictement borné par le pare-feu de survie de la Loi~3 $Q_{\mathrm{inv}} - F_{\mathrm{eco}} - B_{\mathrm{baseline}}$), accompagné d'un \textbf{vecteur de chemin d'anneaux} explicite $\mathcal{P} = \langle u_0, u_1, \dots, u_k \rangle$ regroupant les condensats \texttt{did:mesh} des nœuds autonomes traversés jusqu'ici.
+
+Chaque fois qu'un nœud $w$ reçoit $\mathcal{A}$ d'un voisin $u_k$, \texttt{col-kmsd} exécute deux filtres d'admission immédiats en espace constant avant d'insérer la route dans \texttt{Adj-RIB-In} :
+\begin{enumerate}
+    \item \textbf{Absence de boucles par vecteur de chemin en $O(|\mathcal{P}|)$ :} Si $w \in \mathcal{P}$, l'annonce a rebouclé vers un nœud ancêtre et est rejetée immédiatement en $O(|\mathcal{P}|)$ comparaisons entières ($\max |\mathcal{P}| \le 8$). Vérifiée empiriquement sur des graphes aléatoires d'Erd\H{o}s--R\'enyi à $100$~nœuds et des topologies maillées cordales dans \texttt{verification/test\_layer5\_federated\_routing\_challenge.py}, l'appartenance explicite au vecteur de chemin élimine les boucles de routage par comptage à l'infini sous un brassage asynchrone arbitraire des liens.
+    \item \textbf{Porte d'atténuation thermodynamique de transport :} Chaque saut de transit $e = (u_i, u_{i+1})$ atténue le rendement thermodynamique cumulatif de livraison en points de base entiers selon le rapport de l'exergie intrinsèque de la capacité $E_{\mathrm{embodied\_uj}}$ à la somme exergétique incluant le transport cumulatif $\sum E_{\mathrm{transit\_uj}}$ \parencite{odum1971,georgescu1971} :
+    \begin{equation}
+        \eta_{\mathrm{route\_bp}}(\mathcal{P}) =
+        \left\lfloor \frac{10{,}000 \cdot E_{\mathrm{embodied\_uj}}}
+        {E_{\mathrm{embodied\_uj}} + \sum_{i=0}^{k-1} E_{\mathrm{transit\_uj}}(u_i, u_{i+1})} \right\rfloor.
+    \end{equation}
+    Dès que $\eta_{\mathrm{route\_bp}}(\mathcal{P}) < 6{,}000\,\mathrm{bp}$ ($60\%$), \texttt{col-kmsd} élague automatiquement l'annonce, empêchant le transport absurde et énergivore sur de longues distances de marchandises lourdes et à faible exergie (comme expédier du compost humide sur $400\,\mathrm{km}$ en camion le long de l'autoroute~20 ou~40 alors qu'existent des bioraffineries locales en $R_1$).
+\end{enumerate}
+
+\subsection{Les quatre bases d'information de routage et les pare-feux de souveraineté}
+
+À l'intérieur de \texttt{col-kmsd}, l'état BPVP est partitionné entre quatre bases d'information de routage (RIB) strictement typées (figure~\ref{fig:ch5-bpvp-ribs}) :
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    >=Stealth,
+    node distance=1.1cm and 1.4cm,
+    rib/.style={rectangle, rounded corners=4pt, draw=black!75, thick, fill=blue!5, minimum width=3.5cm, minimum height=1.5cm, align=center, font=\footnotesize},
+    gate/.style={rectangle, rounded corners=3pt, draw=red!65!black, thick, fill=red!6, minimum width=3.2cm, minimum height=1.1cm, align=center, font=\scriptsize},
+    sock/.style={rectangle, draw=teal!75!black, thick, fill=teal!8, minimum width=4.2cm, minimum height=0.95cm, align=center, font=\scriptsize\ttfamily}
+]
+    \node[gate] (infilter) {\textbf{Admission entrante}\\1. Vérif. sig. FROST \& traité\\2. Rejet boucle $w \notin \mathcal{P}$\\3. $\eta_{\mathrm{route}} \ge 6000\,\mathrm{bp}$};
+    \node[rib, right=1.1cm of infilter] (adjin) {\textbf{Adj-RIB-In}\\Routes candidates non filtrées\\par pair (table à créneaux bornés)};
+    \node[rib, right=1.1cm of adjin] (locrib) {\textbf{Loc-RIB}\\Décision lexicographique\\à 5~paliers ($R_0 \succ R_1 \succ \dots \succ R_6$)};
+    \node[rib, right=1.1cm of locrib] (adjout) {\textbf{Adj-RIB-Out}\\4 pare-feux de souveraineté\\(Verrou $F_{\mathrm{eco}} + B_{\mathrm{baseline}}$,\\No-Transit, Refus, Plafond anneau)};
+
+    \node[rib, below=1.2cm of locrib, fill=green!7, draw=green!55!black] (fib) {\textbf{FIB BPVP compilée}\\Prochain saut pair actif,\\Marge BCC \& règles HTLC};
+    \node[sock, below=0.9cm of fib] (l4sock) {/run/collective/ipc/l4\_l5.sock\\0x0504 L5\_PUSH\_BPVP\_FIB\_TREATY};
+
+    \draw[->, thick] (infilter) -- (adjin);
+    \draw[->, thick] (adjin) -- node[above, font=\scriptsize]{Rang 5 paliers} (locrib);
+    \draw[->, thick] (locrib) -- node[above, font=\scriptsize]{Politique export} (adjout);
+    \draw[->, thick, green!50!black] (locrib) -- node[right, font=\scriptsize]{Compiler} (fib);
+    \draw[->, very thick, teal!75!black] (fib) -- (l4sock);
+\end{tikzpicture}%
+}
+\caption{Les quatre bases d'information de routage BPVP à l'intérieur de \texttt{col-kmsd} et la compilation descendante de la FIB sur \texttt{l4\_l5.sock}}
+\label{fig:ch5-bpvp-ribs}
+\end{figure}
+
+\begin{enumerate}
+    \item \textbf{\texttt{Adj-RIB-In} :} Stocke les annonces entrantes validées par voisin à l'intérieur d'emplacements en anneau à capacité fixe afin qu'un pair bavard ne puisse épuiser le plafond mémoire ARM64 de $48\,\mathrm{MB}$ de \texttt{col-kmsd}.
+    \item \textbf{\texttt{Loc-RIB} (Sélection lexicographique à cinq paliers) :} Classe les routes concurrentes pour un même \texttt{cap\_cid} dans un ordre lexicographique entier strict : (i)~anneau de confiance concentrique le plus proche ($R_0 \succ R_1 \succ \dots \succ R_6$) ; (ii)~\texttt{Local\_Pref\_bp} le plus élevé (intégrant le bonus de MTBF de terrain par dérive évolutive du Scénario~Alpha) ; (iii)~efficacité thermodynamique de transport $\eta_{\mathrm{route\_bp}}$ la plus élevée ; (iv)~marge de crédit saine sur le canal de compensation bilatérale (BCC) ; et (v)~longueur minimale du chemin d'anneaux $|\mathcal{P}|$, en départageant les ex æquo résiduels par le plus petit condensat \texttt{did:mesh} déterministe.
+    \item \textbf{\texttt{FIB} (Base d'information de réacheminement) :} Pousse vers le bas vers \texttt{col-execd} via le code opérationnel \texttt{0x0504 L5\_PUSH\_BPVP\_FIB\_TREATY} sur \texttt{l4\_l5.sock} uniquement le prochain saut pair résolu de la route gagnante, le \texttt{Treaty\_CID} ratifié et le plafond de crédit BCC. Sous $40\%$ de coupures simulées de liens régionaux dans \texttt{test\_layer5\_federated\_routing\_challenge.py}, \texttt{Loc-RIB} bascule en cascade de manière fluide de $R_1 \to R_2 \to R_3$ ou déclenche un repli propre \texttt{0x0506 COMPENSATE} sans bloquer les sagas de Couche~4 en cours \parencite{garciamolina1987sagas}.
+    \item \textbf{\texttt{Adj-RIB-Out} (Quatre pare-feux de souveraineté) :} Avant de réannoncer toute capacité locale ou de transit à des voisins externes, \texttt{Adj-RIB-Out} applique quatre filtres obligatoires : (a)~le verrou constitutionnel de surplus d'exportation ($Q_{\mathrm{inv}} > F_{\mathrm{eco}} + B_{\mathrm{baseline}}$) ; (b)~l'exclusion d'exportation interdite et du \texttt{Protocol of Refusal} (ne jamais annoncer terre arable, savoirs sacrés ou biens personnels $R_0$) ; (c)~le filtrage spatial sans vallée \texttt{No-Transit} (un milieu de vie ne devient jamais un corridor involontaire de fret lourd entre deux anneaux commerciaux externes sans consentement explicite) ; et (d)~l'horizon maximal de portée d'anneau ($r_{\mathrm{peer}} \le r_{\max}$).
+\end{enumerate}
+
+\begin{theorem}[Absence de boucles et convergence finie de BPVP sous brassage de liens]
+\label{thm:ch5-bpvp-convergence}
+Soit $G = (V, E)$ un graphe fini de fédération biorégionale ($|V| = N$) échangeant des annonces BPVP munies de vecteurs explicites de condensats de nœuds $\mathcal{P}$, d'un coût exergétique strictement positif ou monotone par anneau $E_{\mathrm{transit\_uj}}(e) > 0$ par arête et d'un plancher d'efficacité $\eta_{\min} = 6{,}000\,\mathrm{bp}$. Alors : (1)~aucun cycle de routage ne peut jamais entrer dans \texttt{Adj-RIB-In} ; (2)~tout chemin accepté satisfait $|\mathcal{P}| \le \min\bigl(N, \lfloor \frac{2 \cdot E_{\mathrm{embodied\_uj}}}{3 \cdot e_{\min}} \rfloor + 1\bigr)$ où $e_{\min} = \min_{e \in E} E_{\mathrm{transit\_uj}}(e)$ ; et (3)~après cessation des changements topologiques, les tables \texttt{Loc-RIB} de tous les nœuds convergent en un nombre fini de rondes de messages vers un unique point fixe sans boucle.
+\end{theorem}
+\begin{proof}
+Supposons par l'absurde qu'un chemin cyclique $\mathcal{P} = \langle u_0, \dots, u_j, \dots, u_k \rangle$ avec $u_j = w$ soit accepté au nœud $w$. Le filtre d'entrée~(1) parcourt $\mathcal{P}$ avant l'insertion dans \texttt{Adj-RIB-In} et rejette $\mathcal{A}$ dès que $w \in \mathcal{P}$, contredisant l'acceptation ; ainsi~(1) vaut inconditionnellement même lorsque les liens battent. Pour~(2), $\eta_{\mathrm{route\_bp}} \ge 6{,}000$ implique $10{,}000 E_{\mathrm{embodied}} \ge 6{,}000 (E_{\mathrm{embodied}} + \sum E_{\mathrm{transit}})$, de sorte que $\sum_{i=0}^{k-1} E_{\mathrm{transit}}(u_i, u_{i+1}) \le \frac{2}{3} E_{\mathrm{embodied}}$. Comme chaque arête dépense au moins $e_{\min} \ge 1\,\mu\mathrm{J}$, le nombre de sauts $k = |\mathcal{P}| - 1$ ne peut excéder $\lfloor \frac{2 E_{\mathrm{embodied}}}{3 e_{\min}} \rfloor$, et l'absence de boucles borne simultanément $|\mathcal{P}| \le N$. Par conséquent, l'ensemble des chemins simples admissibles est fini. Puisque le classement lexicographique à 5~paliers sur $(\text{Anneau}, -\mathtt{Local\_Pref}, -\eta_{\mathrm{route}}, \text{BCC\_OK}, |\mathcal{P}|, \mathtt{did\_hash})$ forme un bon ordre strict et que l'extension d'un chemin augmente monotonement la distance d'anneau et l'exergie cumulative de transit, une récurrence sur le rang de chemin établit la quiescence finie~(3) \parencite{rekhter2006,dijkstra1959note}.
+\end{proof}
+
+\begin{lstlisting}[language=C++, caption={Entrée de route BPVP C++20 sans virgule flottante et porte d'admission/sortie à quatre pare-feux (\texttt{col-kmsd})}, label={lst:ch5-bpvp-entry}]
+#include <cstdint>
+#include <array>
+
+namespace collective::l5::bpvp {
+
+constexpr uint16_t kMinRouteEfficiencyBp = 6000U; // 60.00% thermodynamic floor
+constexpr uint8_t  kMaxRingPathHops      = 8U;
+
+struct alignas(8) BpvpRouteEntryV31 {
+    std::array<uint8_t, 32> capability_cid;       // Content-addressed capability/blueprint
+    std::array<uint8_t, 32> treaty_cid;           // Governing Ricardian Treaty_CID
+    std::array<uint64_t, kMaxRingPathHops> path_node_hashes; // Truncated did:mesh IDs
+    uint64_t surplus_avail_si;                    // Cleared above F_eco + B_baseline
+    uint64_t embodied_exergy_uj;                  // Useful capability exergy (uJ)
+    uint64_t cumulative_transit_uj;               // Accumulated transport exergy (uJ)
+    uint16_t local_pref_bp;                       // Includes Alpha MTBF drift bonus
+    uint16_t route_efficiency_bp;                 // 0..10000 bp integer efficiency
+    uint8_t  trust_ring;                          // R0=0 .. R6=6
+    uint8_t  path_len;                            // Active entries in path_node_hashes
+    uint8_t  bcc_headroom_ok;                     // 1 if within [-C1, +C2] credit bound
+    uint8_t  export_firewall_flags;               // Bit 0: Refusal, Bit 1: NoTransit
+};
+static_assert(sizeof(BpvpRouteEntryV31) == 160, "BpvpRouteEntryV31 binary ABI lock");
+
+[[nodiscard]] constexpr bool admit_inbound_bpvp(
+    const BpvpRouteEntryV31& adv, uint64_t self_node_hash) noexcept {
+    if (adv.path_len == 0U || adv.path_len > kMaxRingPathHops) return false;
+    if ((adv.export_firewall_flags & 0x03U) != 0U) return false;
+    for (uint8_t i = 0U; i < adv.path_len; ++i) {
+        if (adv.path_node_hashes[i] == self_node_hash) return false; // Loop drop
+    }
+    const uint64_t denom_uj = adv.embodied_exergy_uj + adv.cumulative_transit_uj;
+    if (denom_uj == 0ULL) return false;
+    const uint64_t eff_bp = (10000ULL * adv.embodied_exergy_uj) / denom_uj;
+    return eff_bp >= kMinRouteEfficiencyBp;
+}
+
+} // namespace collective::l5::bpvp
+\end{lstlisting}
+
+\section{Traités ricardiens tripartites, compensation bilatérale et jubilés des communs}
+\label{sec:ch5-ricardian-treaties}
+
+BPVP découvre \textit{où} réside une capacité ; l'exécution réelle inter-nœuds requiert un pacte exécutoire régissant les tolérances de qualité, les plafonds de réciprocité, les Foyers de paix en cas de différend et la compensation des pannes. La Couche~5 abolit les « contrats intelligents » opaques --- dont les bogues de code non amendables deviennent des pièges prédateurs --- au profit de \textbf{pactes ricardiens tripartites} \parencite{grigg2004}.
+
+\subsection{Liaison canonique \texttt{Treaty\_CID} et contre-signatures FROST}
+
+Tout pacte inter-nœuds lie trois représentations vérifiables à la fois par des humains et par des machines en un unique condensat de 32~octets :
+\begin{equation}
+    \mathtt{Treaty\_CID} = \mathrm{BLAKE3}\bigl(\mathtt{Prose\_UTF8} \parallel
+    \mathtt{Canonical\_JSONLD} \parallel \mathtt{Invariants\_BPMN}\bigr).
+\end{equation}
+Les gardiens des deux nœuds lisent le pacte en prose claire (par exemple, le Lot~402 de Rosemont échangeant du bouillon mirepoix ou de la soupe aux pois pasteurisée sans soya contre le séchoir solaire à épinette-pin-sapin \texttt{CSA O86} du nœud voisin~B en Montérégie ou dans les Laurentides), vérifient les bornes paramétriques JSON-LD déterministes \parencite{w3c2020jsonld} et cosignent \texttt{Treaty\_CID} via le conseil à seuil \texttt{FROST} matériellement ancré de chaque nœud \parencite{komlo2020frost}. Ce n'est qu'une fois les deux signatures à seuil vérifiées que \texttt{col-kmsd} pousse \texttt{Treaty\_CID} vers le bas dans la FIB de Couche~4 et la machine à états des canaux de compensation bilatérale (BCC) de Couche~3.
+
+\begin{invariant}[Compensation bilatérale à somme nulle par paires et plafond anti-piège de dette]
+\label{inv:ch5-bcc-zerosum}
+Pour chaque traité ricardien actif entre les nœuds $u$ et $v$, la Couche~5 lie des bornes asymétriques de crédit mutuel $[-C_{v\to u}, +C_{u\to v}]$ libellées en équivalents microjoules thermodynamiques ou en secondes-travail à \textbf{taux d'intérêt nul} ($r_{\mathrm{interest\_bp}} \equiv 0$). À chaque époque réglée, $B_{u\to v} + B_{v\to u} = 0$ et $-C_{v\to u} \le B_{u\to v} \le +C_{u\to v}$. Les remises physiques à travers $R_2\text{--}R_5$ se règlent atomiquement via des contrats verrouillés par hachage et temps (HTLC) chaînés, jumelés à des reçus de garde à double effleurement NFC, tandis que les \textbf{jubilés des communs vérifiés par sinistre} effacent les déficits d'urgence si et seulement si la télémétrie physique de choc de Couche~2 (feu de forêt boréale, crue printanière du Saint-Laurent, grand verglas) et une supermajorité de l'assemblée de bassin versant $R_4$ ($6{,}600\,\mathrm{bp}$) concordent.
+\end{invariant}
+
+\section{Balises stigmergiques de croissance sans planification centrale}
+\label{sec:ch5-stigmergy}
+
+Comment une fédération biorégionale sait-elle où planter un nouveau verger nordique, mettre en service une seconde fonderie par induction ou former davantage de sages-femmes pédiatriques sans créer un ministère central de type Gosplan qui espionnerait la consommation de chaque foyer ?
+
+Le Scénario~Pi introduit des \textbf{agrégats d'intentions homomorphiques à divulgation nulle} émettant des signaux stigmergiques \texttt{MeshGrowthBeacon\_CID} à travers $R_2\text{--}R_5$ (tableau~\ref{tab:ch5-beacons}). Les ruptures de stock individuelles des ménages demeurent cryptographiquement aveuglées ($\mathtt{r0\_personal\_surveillance\_packets} = 0$) ; les nœuds agrègent des engagements de Pedersen sur les remontées de flux non satisfaites et ne publient de balises grossières de bassin versant que lorsque des seuils structurels franchissent les bornes ratifiées. Des guildes autonomes y répondent volontairement --- guidées par le besoin écologique et le statut de gérance sectorielle plutôt que par la spéculation sur les prix --- tandis que deux garde-fous constitutionnels de réciprocité préviennent toute exploitation déguisée.
+
+\begin{table}[htbp]
+\centering
+\caption{Signaux stigmergiques sans divulgation \texttt{MeshGrowthBeacon\_CID} et garde-fous de réciprocité}
+\label{tab:ch5-beacons}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Classe de balise / garde-fou} & \textbf{Seuil de déclenchement à virgule fixe} & \textbf{Garantie de vie privée} & \textbf{Réponse fédérée de guilde / nœud} \\
+\midrule
+\texttt{BEACON\_QUEUE\_BACKLOG} & Attente saga non comblée $> 604{,}800\,\mathrm{s}$ ($7\text{j}$) & Agrégat ZK sur $\ge 5$ nœuds & Cohorte d'apprentissage \texttt{Kappa} \& clonage d'outil \\
+\texttt{BEACON\_GRAVITY\_WELL} & Transport $\ge 3$ sauts $\ge 18\,\mathrm{GJ}/\mathrm{mois}$ & Zéro détail de foyer $R_0$ & Répliquer atelier ou four local $R_1/R_2$ \\
+\texttt{BEACON\_L7\_FIAT\_BLEED} & Importation chronique précurseurs $> 500\,\mathrm{bp}$ $D_d$ & Classe de code SH agrégée seule & R\&D substitution importations \texttt{Zero}/\texttt{Alpha}/\texttt{Iota} \\
+\texttt{BEACON\_SPOF\_FRAGILITY} & Producteurs régionaux actifs $k < 3$ & Compteur de CID capacité seul & Co-former une baie de relève secondaire $R_2$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{invariant}[Bornes de réciprocité anti-siphonnage et anti-thésaurisation]
+\label{inv:ch5-reciprocity-headroom}
+Un nœud fédéré ne peut ni siphonner des surplus des communs vers un arbitrage commercial privé non ratifié en Couche~7 (\textit{porte anti-siphonnage} : quarantaine immédiate des capacités d'exportation externes sur preuve de revente non ratifiée), ni puiser perpétuellement dans l'entraide $R_2\text{--}R_4$ tout en maintenant ses baies de guilde partagées locales sous $7{,}000\,\mathrm{bp}$ ($70\%$) d'utilisation sans sinistre actif ni bouclier de handicap (\textit{porte de réciprocité anti-isolationnisme}).
+\end{invariant}
+
+\begin{lstlisting}[language=C++, caption={Enveloppe de traité ricardien à virgule fixe et structure de vérification de jubilé (\texttt{col-kmsd})}, label={lst:ch5-ricardian-treaty}]
+#include <cstdint>
+#include <array>
+
+namespace collective::l5::treaty {
+
+struct alignas(8) RicardianTreatyEnvelopeV31 {
+    std::array<uint8_t, 32> treaty_cid;          // BLAKE3(Prose || JSONLD || BPMN)
+    std::array<uint8_t, 32> prose_sha256;        // Human-readable compact digest
+    std::array<uint8_t, 32> invariants_bpmn_cid; // Executable saga contract CID
+    std::array<uint8_t, 64> node_a_frost_sig;    // Counter-signing council A (t-of-n)
+    std::array<uint8_t, 64> node_b_frost_sig;    // Counter-signing council B (t-of-n)
+    int64_t  bcc_credit_floor_uj;                // Negative bound -C1 (zero interest)
+    int64_t  bcc_credit_ceiling_uj;              // Positive bound +C2 (zero interest)
+    uint64_t activation_hlc;                     // Effective start HLC
+    uint64_t expiry_or_swarm_ttl_hlc;            // Deterministic sunset / swarm TTL
+    uint16_t jubilee_quorum_bp;                  // >= 6600 bp Watershed Congress
+    uint16_t min_utilization_reciprocity_bp;     // 7000 bp anti-hoarding floor
+    uint8_t  jurisdiction_axis;                  // 0=Spatial, 1=Guild, 2=TaskSwarm
+    uint8_t  shock_telemetry_verified;           // 1 iff L2 physical shock attested
+    uint16_t reserved_pad;
+};
+static_assert(sizeof(RicardianTreatyEnvelopeV31) == 264, "RicardianTreatyEnvelopeV31 size");
+
+[[nodiscard]] constexpr bool authorize_commons_jubilee(
+    const RicardianTreatyEnvelopeV31& t, uint16_t watershed_yes_bp) noexcept {
+    return (t.shock_telemetry_verified == 1U) &&
+           (watershed_yes_bp >= 6600U) &&
+           (watershed_yes_bp >= t.jubilee_quorum_bp);
+}
+
+} // namespace collective::l5::treaty
+\end{lstlisting}
+
+Ayant établi comment \texttt{col-kmsd} fédère capacités et pactes à travers l'espace biorégional sans commandement central, nous examinons maintenant comment de multiples nœuds autonomes de Couche~5 coexistent pacifiquement à l'intérieur du \textit{même} local ou immeuble grâce à l'Hyperviseur de nœud enveloppant aveugle au domaine, avant de nous tourner au chapitre~\ref{ch:l5-constitutional-floors} vers les planchers thermodynamiques de survie et le soin non commensurable.
+
+\section{Nœuds polycentriques superposés dans un même espace physique et Hyperviseur de nœud enveloppant aveugle au domaine}
+\label{sec:ch5-enveloping-hypervisor}
+
+L'une des percées architecturales les plus fécondes de la synthèse Horizon v3.2 (\texttt{D5}, \texttt{D6} / \S3.4) réside dans la façon dont la Pile Souveraine rejette le zonage monoculturel moderniste (« un bâtiment est \textit{soit} un logement, \textit{soit} un bureau, \textit{soit} un atelier ») en découplant la topologie institutionnelle de Couche~5 des coordonnées spatiales de Couche~2. Un même triplex montréalais ou bâtiment coopératif peut abriter simultanément un foyer domestique ($N_s = 4$), un studio d'enregistrement solo ($N_s = 1$), un four de céramiste ($N_s = 1$) et un atelier d'usinage du bois ($N_s = 12$), tous servis par un unique démon sémantique local de Couche~6 (\texttt{col-commonsd}).
+
+\subsection{Comment un nœud solo $N_s = 1$ importe des conventions externes de Couche~5}
+
+Considérons une luthière travaillant seule ($N_s = 1$) dans la pièce~104 à 22~h~00 :
+\begin{itemize}
+\item À l'intérieur de son \textbf{nœud de métier personnel (\texttt{Node-Luthier-Maya})}, elle est $N_s = 1$ ($V_{\mathrm{Maya}}(t) = 1 + R_{\mathrm{Maya}}(t) = 100\%$). Elle décide unilatéralement quel instrument elle construit et quelle branche de flux JSON-LD elle exécute.
+\item Cependant, la pièce physique appartient au \textbf{nœud d'enveloppe d'habitat (\texttt{Node-Habitat-Block4})}, et la défonceuse CNC 5~axes de précision qu'elle utilise est gérée par le \textbf{nœud de guilde d'outillage (\texttt{Node-FabGuild-Alpha})}.
+\item Lorsque la lentille \textit{L'Atelier} de Couche~6 de Maya demande un créneau de fraisage CNC de 2~heures à 22~h~00, son nœud $N_s = 1$ \textbf{importe automatiquement deux conventions externes de Couche~5} : (1)~la convention de capacité et de garde du Pilier~II de la guilde d'outillage (vérifiant le justificatif \texttt{BBS+} \texttt{cnc:5axis:operator} de Maya et imputant l'amortissement d'entretien préventif $\lambda_{\mathrm{ERC}}$), et (2)~le bail frontalier spatial, acoustique et électrique du Pilier~I du nœud enveloppant d'habitat (plafonnant l'activité dans la pièce~104 après 21~h~00 à $L_{\max} = 420\text{--}500\,\mathrm{cB}$ [$42\text{--}50\,\mathrm{dBA}$] au microphone de cloison mitoyenne et à $P_{\max} = 1{,}500{,}000\,\mathrm{mW}$ [$1.5\,\mathrm{kW}$]).
+\end{itemize}
+
+\subsection{Éliminer la politique horizontale en $O(K^2)$ grâce aux nœuds enveloppants fractals aveugles au domaine}
+
+Sans architecture de nœud enveloppant, si $K$ nœuds spécialisés coexistent dans une même emprise physique, chaque paire de nœuds doit négocier des traités bilatéraux sur le bruit, la poussière, les vibrations, la chaleur et l'ampérage des disjoncteurs --- engendrant $\binom{K}{2} = O(K^2)$ frictions politiques horizontales. La Couche~5 élimine les négociations bilatérales en $O(K^2)$ en enveloppant l'espace physique partagé dans une \textbf{hiérarchie fractale d'Hyperviseurs de nœud enveloppant aveugles au domaine} ne comportant que $O(K)$ baux frontaliers radiaux :
+\begin{equation}
+    \text{Enveloppe pièce / immeuble } (\mathtt{cB}, \mathtt{mW}, \mathtt{mK}, \mathtt{mm})
+    \;\longrightarrow\;
+    \text{Enveloppe ruelle / microréseau } (\text{artère }\mathtt{mW}, \text{nocturne }\mathtt{cB})
+    \;\longrightarrow\;
+    \text{Enveloppe bassin versant } (\text{aquifère }\mathtt{mL/s}, \lambda_{\mathrm{ERC}}).
+\end{equation}
+
+Chaque être humain exploitant un nœud enfant à l'intérieur de cette emprise physique est également membre admis ($V_i(t) = 1 + R_i(t)$) du nœud enveloppant. Fait décisif, l'Hyperviseur de nœud enveloppant est \textbf{strictement aveugle au domaine} : il ne vote jamais sur la vitesse d'avance de la broche de l'atelier, sur l'hydratation du levain de la boulangerie ni sur le carnet de tâches du Scénario~Zéro du studio solo. Il ne ratifie et n'applique \textit{que} les invariants de frontière physique mesurés à la cloison spatiale partagée le long de la trace verticale à cinq couches :
+\begin{enumerate}
+\item \textbf{Couche~2 (\texttt{col-telemetryd}) :} Échantillonne les microphones de cloison aveugles au domaine (\texttt{cB}), les pinces ampèremétriques sur disjoncteur intelligent (\texttt{mW}) et les capteurs thermiques différentiels (\texttt{mK}).
+\item \textbf{Couche~3 (\texttt{col-storaged}) :} Consigne le condensat signé de télémétrie frontalière et mesure le budget exergétique en microjoules du bail de capacité actif.
+\item \textbf{Couche~4 (\texttt{col-execd}) :} Vérifie en continu que l'exécution BPMN du nœud enfant actif demeure dans les bornes de son \texttt{EnvelopingBoundaryLeaseV50}. Si $L_{\mathrm{boundary}} > L_{\mathrm{lease\_max}}$ au-delà de la fenêtre de grâce transitoire, \texttt{col-execd} bride la consigne de l'actionneur ou met en pause la tâche non urgente.
+\item \textbf{Couche~5 (\texttt{col-kmsd}) :} Conserve le calendrier diurne frontalier ratifié du nœud enveloppant et tranche les préemptions sur voie rapide ainsi que les mises à jour de précédents sur voie lente.
+\item \textbf{Couche~6 (\texttt{col-commonsd} + Lentilles) :} Décompile toute contention de bail en une \textbf{fiche de Diff sémantique} lisible par des humains (p.\ ex., \textit{\guillemotleft{}~Conflit de frontière acoustique dans l'enveloppe d'immeuble : la coupe CNC de l'établi ($750\,\mathrm{cB}$) dépasse le plafond de $420\,\mathrm{cB}$ pendant que le studio solo détient un bail d'enregistrement actif~\guillemotright{}}).
+\end{enumerate}
+
+\begin{lstlisting}[language=C++, caption={Structure \texttt{EnvelopingBoundaryLeaseV50} aveugle au domaine appliquée par \texttt{col-kmsd} et \texttt{col-execd} (v3.2)}, label={lst:ch5-enveloping-lease}]
+#include <cstdint>
+#include <array>
+
+namespace collective::l5::envelope {
+
+struct alignas(8) EnvelopingBoundaryLeaseV50 {
+    std::array<uint8_t, 32> lease_cid;             // Content-addressed boundary lease CID
+    std::array<uint8_t, 32> enveloping_node_id;    // Room/House, Street, or Watershed Envelope
+    std::array<uint8_t, 32> child_node_id;         // Woodshop, Bakery, or N_s=1 Solo Studio
+    int64_t  lease_start_ms{0};                    // Monotonic start timestamp (ms)
+    int64_t  lease_ttl_ms{0};                      // Mandatory finite TTL (Fast-Path invariant)
+    int64_t  max_acoustic_cb{550};                 // Partition acoustic cap (e.g. 550 cB = 55 dBA)
+    int64_t  max_power_mw{1500000};                // Continuous power cap (1.5 kW = 1,500,000 mW)
+    int64_t  max_exergy_budget_uj{5400000000000LL};// Window exergy cap (5.4 MJ in uJ)
+    int64_t  max_thermal_delta_mk{3000};           // Boundary exhaust delta (+3.0 K = 3000 mK)
+    int64_t  bounding_box_mm[6]{0, 0, 0, 0, 0, 0}; // [x_min, y_min, z_min, x_max, y_max, z_max]
+    uint16_t preemption_priority_tier{100};        // L2 hazard workflows carry tier >= 900
+    uint16_t child_members_ns{1};                  // N_s of child node (1 for Solo Studio)
+    uint32_t reserved_pad{0};
+};
+static_assert(sizeof(EnvelopingBoundaryLeaseV50) == 200, "EnvelopingBoundaryLeaseV50 ABI");
+
+[[nodiscard]] constexpr bool VerifyBoundaryTelemetryWithinLease(
+    const EnvelopingBoundaryLeaseV50& lease,
+    int64_t now_ms,
+    int64_t observed_acoustic_cb,
+    int64_t observed_power_mw,
+    int64_t observed_thermal_delta_mk) noexcept
+{
+    if (lease.lease_ttl_ms <= 0LL) return false; // Perpetual leases are unconstitutional
+    if (now_ms < lease.lease_start_ms || now_ms >= (lease.lease_start_ms + lease.lease_ttl_ms)) {
+        return false;
+    }
+    return (observed_acoustic_cb <= lease.max_acoustic_cb) &&
+           (observed_power_mw <= lease.max_power_mw) &&
+           (observed_thermal_delta_mk <= lease.max_thermal_delta_mk);
+}
+
+} // namespace collective::l5::envelope
+\end{lstlisting}

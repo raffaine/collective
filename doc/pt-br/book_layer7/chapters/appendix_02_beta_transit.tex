@@ -1,0 +1,38 @@
+\chapter{Cenário Beta (\texttt{SCN-BETA-TRANSIT}): Logística das Cinco Artérias, Rotas \textit{Milk-Run} de Cadeia Fria e o Princípio \texttt{No-Transit}}
+\label{app:scenario-beta}
+
+\section{Alcance em Modo Duplo na Camada 7 e Carapaça Jurídica Cooperativa}
+O Cenário Beta (\texttt{docs/scenarios/beta\_transit/bra/}, Onda~B, Estágio~1A $\to$ 3) coordena as cinco artérias físicas da logística do assentamento: rotas consolidadas \textit{milk-run} com triciclos de carga e veículos elétricos leves ($\eta_{\mathrm{rota}} \ge 6{.}000\,\mathrm{bp}$), interligações de microrrede $48\,\mathrm{V}/380\,\mathrm{V}_{\mathrm{DC}}$, dutos de água potável e cinza, conduítes de fibra/LoRa Reticulum e o \textbf{Princípio Constitucional \texttt{No-Transit}} (eliminando o deslocamento pendular diário mediante oficinas policêntricas de bairro).
+\begin{itemize}
+    \item \textbf{Modo de Alcance na Camada 7:} \textit{Modo Duplo (Escudo para Corredor Público Tripartite e Arbitragem Tarifária sob \texttt{PRODIST}/\texttt{IEEE~1547})}. Blinda cargas inter-nós que cruzam vias municipais paulistanas contra incidência de \texttt{ICMS} mercantil e exigências de transportadora comercial, enquanto gerencia a compensação energética lícita na rede até que $\Phi_{\mathrm{utilidade},t} = 0$.
+    \item \textbf{Carapaça Jurídica Federal (Brasil):} Chassi Jurídico Tripartite (\S\ref{sec:l7-tripartite-chassis}): (1) \textit{Transporte Cooperativo Sem Fins Lucrativos sob Ato Cooperativo} (\texttt{Art.~79 da Lei 5.764/1971} \parencite{brazil_lei5764}) referenciando manifestos de custo líquido por hashes ricardianos opacos \texttt{Treaty\_CID}; (2) \textit{Servidão Ambiental e de Passagem} (\texttt{Art.~1.378 do Código Civil} e \texttt{Lei 12.651/2012}) para cabos DC, dutos hídricos e rotas de carga entre lotes; e (3) geração distribuída compartilhada e \texttt{EMUC} sob \texttt{Lei 14.300/2022}, \texttt{REN ANEEL 1.000/2021}, \texttt{PRODIST} e \texttt{IEEE~1547-2018} \parencite{ieee1547} com ilhamento $< 16\,\mathrm{ms}$ (\texttt{ABNT NBR 16149}).
+    \item \textbf{Instrumentos Estaduais e Municipais (São Paulo / SP):} Homologação do ponto único de conexão na \textbf{Enel Distribuição São Paulo} (padrão \texttt{127V/220V} em \texttt{60 Hz}, entrada \texttt{ABNT NBR 5410}), articulação com a rede de \textbf{Ciclomobilidade da CET-SP} para triciclos elétricos de carga em corredores entre subprefeituras (como Mooca--Belém, Lapa e Butantã) e emissão de documentação fiscal cooperativa via \texttt{JUCESP/OCESP}.
+\end{itemize}
+
+\section{Vinculação Arquitetural do Conselho Horizon v3.2 (\texttt{D1}--\texttt{D8}, \texttt{CCI-1}--\texttt{CCI-6})}
+\begin{enumerate}
+    \item \textbf{Pertencimento ao Nó ($N_s = 6 \to 25$) e Cruzamento Anti-Captura:} Operado por $N_s = 6 \to 25$ mecânicos e entregadores sob $V_{i,\mathrm{bp}}(t) = 10{.}000 + R_{i,\mathrm{bp}}(t)$ (escala comunitária $N_s > R_{\max} + 2$), enquanto os pedidos de entrega da vizinhança chegam como vetores anônimos de demanda em conhecimento zero ($N_p$).
+    \item \textbf{Consumo de Versões do Cenário Zero e Lentes Primárias da Camada~6:} Consome versões determinísticas de roteamento CVRP ratificadas pelo \texttt{Cenário Zero}. Os entregadores utilizam o \textbf{Painel de Guidão do Entregador} (\textit{local-first}, Domínio~B) e os mecânicos usam a \textbf{\textit{Lente A Oficina}} (rastreando ciclos de torque do trem de força e resistência interna das células da bateria).
+    \item \textbf{Concessão do Nó Envolvente e Escalonamento para Caixas ISO:} Opera sob Concessão Envolvente de Faixa Viária e Pátio de Recarga ($L_{\max} = 8{.}200\,\mathrm{cB}$, potência de alimentador \texttt{max\_power\_mw}, polígono de meio-fio \texttt{mm}). O \textbf{Escalonamento de Parâmetros SI de Nível~1} da Camada~4 fraciona cargas multi-nó em caixas padronizadas \textbf{Euro-tote ISO $600 \times 400\,\mathrm{mm}$} e insertos térmicos de cadeia fria Gastronorm \texttt{GN 1/1} ($275{.}150\text{--}277{.}150\,\mathrm{mK}$).
+\end{enumerate}
+
+\section{Progressão da Frota de Hardware em 3 Estágios, BOM de Retrofit e Eliminação de Tributo}
+\begin{table}[htbp]
+\centering
+\caption{Cenário Beta (\texttt{SCN-BETA-TRANSIT}): Progressão da Frota de Hardware e Curva de Eliminação do Tributo Fiduciário}
+\label{tab:app02-beta-hardware}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llllr@{}}
+\toprule
+\textbf{Estágio da Frota} & \textbf{Configuração da Frota de Trânsito e Microrrede} & \textbf{Proveniência L2 e Telemetria} & \textbf{BOM do Kit de Retrofit \textit{Right-to-Repair} Estágio II} & \textbf{Tributo L7 Anual} \\
+\midrule
+\textbf{Estágio I:} Resgatado L7 & Bicicletas elétricas de carga comerciais com BMS travado via CAN e inversor selado & \texttt{0x04} (Risco de travamento remoto, bloqueios cegos por desbalanceamento) & Shunt DC externo + leitor óptico de estado do carregador & $54{.}000\,\text{centavos/ano}$ \\
+\textbf{Estágio II:} Híbrido R2R & Quadro de cromo-molibdênio mantido + Smart BMS 48V aberto e controlador VESC & \texttt{0x08} (Telemetria $\mathrm{mV}$/$\mathrm{mK}$ por célula + ilhamento SiC $\le 12\,\mathrm{ms}$) & Inversor de motor STM32 VESC aberto + BMS $\mathrm{LiFePO_4}$ 16S aberto + rack ISO & $5{.}000\,\text{centavos/ano}$ \\
+\textbf{Estágio III:} Espec. Aberta & Triciclo de carga Kigumi/cromo-molibdênio soldado localmente + banco íon-sódio 48V & \texttt{0x02} (Alertas preditivos de troca de rolamento de cubo e tensão em 5 min) & Quadro tubular do \texttt{Cenário Alfa} + eixos M8 + nó ATECC608A & $0\,\text{centavos/ano}$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\textbf{Gatilho de Ruptura ($D_{\mathrm{transit},t} \le 250\,\mathrm{bp}$):} Atingido quando $100\%$ das rotas \textit{milk-run} intra-núcleo e inter-nós operam em triciclos de carga $48\,\mathrm{V}_{\mathrm{DC}}$ carregados por energia solar e o inversor do ponto de acoplamento comum sustenta $>72\,\mathrm{h}$ de operação ilhada autônoma.

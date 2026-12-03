@@ -1,0 +1,37 @@
+\chapter{Scénario Upsilon (\texttt{SCN-UPSILON-SHOCK}) : Choc écologique, microréseaux à démarrage autonome IEEE~1547 sous-cycle et refuge du Foyer ouvert}
+\label{app:scenario-upsilon}
+
+\section{Portée en mode double en Couche~7 et carapace juridique coopérative}
+Le Scénario Upsilon (\texttt{docs/scenarios/upsilon\_shock/qc/}, Vague~F, Stade~1A $\to$ 3) régit la survie du milieu de vie face aux chocs externes aigus---pannes générales du macro-réseau et tempêtes de verglas dans la mémoire collective du \textbf{Grand Verglas de janvier 1998}, froids extrêmes à $-25\,^\circ\mathrm{C}$, dômes de chaleur, panaches de fumée des feux de forêt boréaux, bris d'aqueducs municipaux et pics d'hyperinflation fiduciaire ($D_{\mathrm{legacy,bp}}(t) \ge 6\,500\,\mathrm{bp}$)---tout en ouvrant ses portes comme refuge d'entraide inconditionnel aux voisins environnants.
+\begin{itemize}
+    \item \textbf{Mode de portée en Couche~7 :} \textit{Mode purement défensif (Îlotage sub-cycle IEEE~1547-2018, refuge humanitaire du bon samaritain et suspension d'exportation pour force majeure)}. Dès qu'un choc de réseau électrique ou climatique survient, la Couche~4 (\texttt{col-execd}) suspend toute exportation commerciale de Niveau~5 ($X_t = 0, L_t = 0$) et la Couche~7 (\texttt{col-adversaryd}) transmet des avis automatisés de délestage pour force majeure sur tous les contrats commerciaux ouverts.
+    \item \textbf{Carapace juridique québécoise et canadienne :} Interconnexion anti-îlotage conforme aux normes d'autoproduction d'\textbf{Hydro-Québec} (\textbf{\texttt{IEEE~Std~1547-2018} / \texttt{CSA~C22.2~No.~107.1} / \texttt{CCQ Chapitre~V}}) avec coupure statique sub-cycle $<16\,\mathrm{ms}$ (\S\ref{sec:l7-subcycle-islanding}), jumelée aux accords bilatéraux d'entraide (\texttt{BMAA}) en \textbf{association sans personnalité morale} (\texttt{art.~2186 C.c.Q.}), à l'exonération légale du bon samaritain (\texttt{art.~1471 C.c.Q.}) protégeant le refuge de Foyer ouvert et le point de distribution d'eau potable à $0\,\mathrm{CAD}$, ainsi qu'à l'inscription comme équipe citoyenne de résilience sous la \textit{Loi sur la sécurité civile visant à favoriser la résilience aux sinistres} (\textbf{MSP} / \textbf{SIM} Montréal).
+    \item \textbf{Ancrage montréalais, radio d'urgence et adaptation climatique (\texttt{qc/README.md}) :} Opération de relais radioamateurs et sans licence conformes à \textbf{RAQI / ISDE Canada}, participation aux programmes municipaux non coercitifs d'adaptation hydrique (\textit{parcs éponges} et \textit{ruelles bleues-vertes} de la \textbf{Ville de Montréal} et du \textbf{MELCCFP} sans prise de contrôle à distance sur les disjoncteurs), et stockage stationnaire \textbf{Sodium-ion} fonctionnel à $-20\,^\circ\mathrm{C}$ pour les hivers québécois.
+\end{itemize}
+
+\section{Arrimage architectural du Conseil de l'Horizon v3.2 (\texttt{D3}--\texttt{D8}, \texttt{CCI-1}--\texttt{CCI-6})}
+\begin{enumerate}
+    \item \textbf{Continuité constitutionnelle sous choc ($V_i(t) = 1 + R_i(t)$ et refuge en Anneau~$R_6$) :} La crise ne suspend jamais la démocratie et n'instaure jamais la loi martiale. La gouvernance du n\oe{}ud reste ancrée dans $V_{i,\mathrm{bp}}(t) = 10\,000 + R_{i,\mathrm{bp}}(t)$, tandis que les sinistrés climatiques ou de panne électrique acheminés vers l'intérieur par \texttt{col-adversaryd} (\texttt{PropagateMigrationWaveInward()}) reçoivent le statut d'Anneau de confiance~$R_6$ et la garantie inconditionnelle du plancher de subsistance $B_{\mathrm{baseline}}$.
+    \item \textbf{Hyperviseur enveloppant de choc microréseau et bassin versant (\texttt{CCI-4}) :} Des contacteurs statiques à MOSFET SiC ouvrent le point de couplage commun (PCC) avec Hydro-Québec en $\le 12\,000\,\mu\mathrm{s}$ ($12\,\mathrm{ms}$). Les \textbf{Hyperviseurs de N\oe{}ud enveloppant} de rue et de bâtiment exécutent un \textbf{délestage rapide à 5 paliers selon l'état de charge} : ils délestent en quelques millisecondes les baux industriels lourds des Niveaux~4/5 (\texttt{Scénario Thêta}, \texttt{Scénario Alpha}) afin de préserver $>72\,\mathrm{heures}$ d'autonomie pour la chaîne du froid clinique de Niveau~1 (\texttt{Scénario Chi}, priorité \texttt{999}), les sanctuaires thermiques de la petite enfance et des aînés (\texttt{Scénario Delta}, \texttt{Scénario Phi}, priorité \texttt{950}) et l'entrepôt froid de la lentille \textbf{\textit{Le Garde-Manger}}.
+\end{enumerate}
+
+\section{Progression de la flotte matérielle en 3 stades, nomenclature de rétrofit et élimination du tribut}
+\begin{table}[htbp]
+\centering
+\caption{Scénario Upsilon (\texttt{SCN-UPSILON-SHOCK}) : progression de la flotte matérielle et courbe d'élimination du tribut fiduciaire}
+\label{tab:app20-upsilon-hardware}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llllr@{}}
+\toprule
+\textbf{Stade de la flotte} & \textbf{Flotte de microréseau, commutateur ATS et eau de secours} & \textbf{Provenance C2 et télémétrie} & \textbf{Nomenclature (BOM) du kit de rétrofit R2R Stade~II} & \textbf{Tribut C7 annuel} \\
+\midrule
+\textbf{Stade~I :} Rescapé C7 & Onduleurs solaires reliés au nuage (bloqués sans Internet!), génératrices à essence & \texttt{0x04} (Panne d'authentification nuage durant les pannes, ATS mécanique lent $200\,\mathrm{ms}$) & Boîtier d'émulation Modbus TCP locale + verrouillage manuel de transfert & $96\,000\,\text{cents/an}$ \\
+\textbf{Stade~II :} Hybride R2R & Onduleur formateur de réseau hors ligne + ATS statique MOSFET SiC $\le 12\,\mathrm{ms}$ & \texttt{0x08} (Démarrage autonome sans nuage + tableau refuge e-ink $0\,\mathrm{mW}$ + téléavertisseur LoRa) & Carte de déclenchement ROCOF/PLL STM32H7 + matrice de coupure SiC 1200V & $8\,200\,\text{cents/an}$ \\
+\textbf{Stade~III :} Spéc. ouverte & Microréseau biorégional natif 380V CC + citernes gravitaires en courbe de niveau & \texttt{0x02} (Échange modulaire de bras de phase SiC en 5 min, démarrage autonome infini) & Onduleur formateur de réseau ouvert \texttt{Scénario Pi} + banc stationnaire Sodium-ion & $0\,\text{cents/an}$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\textbf{Déclencheur de découplage ($D_{\mathrm{resilience},t} = 0\,\mathrm{bp}$) :} Atteint lorsque le milieu de vie soutient une autonomie complète en îlotage avec démarrage à froid de 14 jours pour l'électricité, l'eau potable et les réserves caloriques du garde-manger avec zéro importation d'hydrocarbures fossiles.

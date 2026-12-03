@@ -1,0 +1,132 @@
+\chapter{Raiz de Confiança em Hardware, Agregação Merkle de Época e Malha de Borda Reticulum (\texttt{col-telemetryd} \& \texttt{col-meshd})}
+\label{ch:hardware-root-of-trust-and-mesh}
+
+\epigraph{Em um mundo adversarial, uma leitura de sensor não assinada é apenas um boato, e um sensor que depende de um provedor de internet corporativo para alcançar seu vizinho é um refém aguardando um cabo cortado.}{--- Carta de Segurança e Malha da Coletividade, Cenário~Rho e Cenário~Omega}
+
+\section{O Problema do Oráculo e o Coprocessador Criptográfico Microchip \texttt{ATECC608A}}
+\label{sec:l2-atecc608a-root-of-trust}
+
+Enquanto a Camada~3 (\texttt{col-storaged}) é protegida por DAGs de Merkle endereçados por conteúdo e a física da Camada~1 obedece a leis estritas de conservação, a Camada~2 situa-se no limiar físico do oráculo entre ambas. Se um adversário ou um driver defeituoso pudesse injetar declarações falsificadas de exergia (por exemplo, simulando $100.000.000.000\,\mu\mathrm{J}$ de geração solar fotovoltaica ou falsificando um atestado de \textit{burn-in} \textit{Right-to-Repair} Estágio~II), a contabilidade termodinâmica do assentamento e a Prova de Guardião ($R_{i,\mathrm{bp}}(t)$) seriam corrompidas.
+
+Para ancorar a transdução física em matemática infalsificável, todo nó de Nível~1 e Nível~2 da Camada~2 incorpora um \textbf{Coprocessador Criptográfico Microchip \texttt{ATECC608A}} \parencite{microchip_atecc608a} isolado dentro do \textbf{Domínio~0 da MPU do Zephyr} sobre um barramento I$^2$C dedicado de $400\,\mathrm{kHz}$:
+\begin{enumerate}
+    \item \textbf{Gênese Interna de Chave por Avalanche Térmica (\texttt{Scenario Tau}):} Durante o provisionamento JTAG/SWD no Dia~0, a chave privada de assinatura em hardware do nó ($sk_{\mathrm{hw}}$) é cunhada internamente dentro do Slot~0 de hardware usando o Gerador de Números Aleatórios Verdadeiros (\texttt{TRNG}) NIST SP~800-90A/B/C do \texttt{ATECC608A}, acionado por ruído de avalanche em diodo térmico. O Slot~0 é travado permanentemente contra escrita e configurado como não exportável; $sk_{\mathrm{hw}}$ jamais pode ser lida através dos pinos I$^2$C.
+    \item \textbf{Assinatura Determinística \texttt{Ed25519} de Declarações de Sensores:} Toda observação SI condicionada em ponto fixo $i$ é vinculada ao Identificador Único (\texttt{UID}) de silício de 72 bits do dispositivo, a um contador monotônico não volátil em hardware $c_{\mathrm{mono}}$ (tornando ataques de repetição impossíveis), ao \textit{timestamp} do Relógio Lógico Híbrido $\tau_{\mathrm{hlc\_ms}}$ \parencite{kulkarni2014logical}, à etiqueta canônica da unidade SI, à estimativa de estado de Kalman $\hat{x}_{i,\mathrm{si}}$ e ao byte de proveniência em 3 estágios (\texttt{0x02}, \texttt{0x04}, \texttt{0x08}) por meio de uma assinatura \texttt{Ed25519} \parencite{bernstein2012ed25519}:
+    \begin{equation}
+        \sigma_i = \mathrm{Sign}_{\mathrm{Ed25519}}\!\Bigl(sk_{\mathrm{hw}},\; \mathrm{BLAKE2b}\bigl(\mathrm{UID} \parallel c_{\mathrm{mono}} \parallel \tau_{\mathrm{hlc\_ms}} \parallel \mathrm{ChanID} \parallel \mathrm{SIUnit} \parallel \hat{x}_{i,\mathrm{si}} \parallel \sigma_{\hat{x}_i,\mathrm{bp}} \parallel \mathrm{QualFlag}\bigr)\Bigr).
+        \label{eq:l2-ed25519-claim}
+    \end{equation}
+    \item \textbf{Blindagem em Serpentina Ativa e Zeroização Física Antiviolação (\texttt{Scenario Rho}):} A pastilha do \texttt{ATECC608A} é protegida por uma malha capacitiva metálica ativa em serpentina; o desencapsulamento por feixe de íons focalizado (\texttt{FIB}) zera imediatamente a EEPROM criptográfica. Na fronteira do gabinete, microchaves normalmente fechadas (\texttt{NF}) na carcaça monitoram a tampa da caixa de junção. Se um adversário forçar a abertura de um módulo externo de campo para acoplar um analisador lógico ou ponta JTAG, a abertura da chave dispara uma interrupção não mascarável em hardware que zera ativamente as chaves de sessão na SRAM do Domínio~0 em $< 10\,\mu\mathrm{s}$, registra um quadro \texttt{TAMPER\_SEAL\_BREACH} e coloca o DID do nó em quarentena na Camada~5 (\texttt{col-kmsd}) até ser reprovisionado por quórum físico de 2-de-3 guardiões. Assim que as chaves Gênese são provisionadas na flash TrustZone/MPU, o fusível externo de depuração JTAG/SWD é queimado.
+\end{enumerate}
+
+\section{Agregação Merkle de Época \texttt{BLAKE2b} a $1\,\mathrm{Hz}$ Através de \texttt{l2\_l3.sock}}
+\label{sec:l2-epoch-merkle-batching}
+
+Amostrar \textit{shunts} de microrrede, partições acústicas e encoders de fuso CNC de $10\,\mathrm{Hz}$ a $1.000\,\mathrm{Hz}$ produz dezenas de milhares de observações por minuto. Gravar assinaturas individuais de 64 bytes diretamente no log de escrita antecipada (\texttt{WAL}) do RocksDB na Camada~3 induziria severa amplificação de escrita em flash e travamentos por compactação em mídias de armazenamento reaproveitadas de 20 anos.
+
+A Camada~2 (\texttt{col-sensord} e \texttt{col-membraned}) elimina a amplificação de escrita por meio da \textbf{Agregação Merkle de Época \texttt{BLAKE2b} a $1\,\mathrm{Hz}$} \parencite{saarinen2013blake2}:
+\begin{enumerate}
+    \item Ao longo de cada janela de $T_{\mathrm{epoch}} = 1.000\,\mathrm{ms}$, o agregador coleta $N = 2^h$ declarações discretas de sensores SI em ponto fixo e aplica hash em cada folha com o prefixo de separação de domínio \texttt{0x00}:
+    \begin{equation}
+        L_i = \mathrm{BLAKE2b\text{-}256}\bigl(\mathtt{0x00} \parallel \mathrm{Encode}(\mathrm{SensorClaim}_i)\bigr), \qquad i \in \{0,\dots,N-1\}.
+        \label{eq:l2-merkle-leaf-hash}
+    \end{equation}
+    \item Nós binários internos são dobrados recursivamente com o prefixo \texttt{0x01}:
+    \begin{equation}
+        I_{j,d} = \mathrm{BLAKE2b\text{-}256}\bigl(\mathtt{0x01} \parallel I_{2j,d-1} \parallel I_{2j+1,d-1}\bigr), \qquad \mathcal{R}_{\mathrm{epoch}} = I_{0,h}.
+        \label{eq:l2-merkle-internal-hash}
+    \end{equation}
+    \item O \texttt{ATECC608A} executa uma única assinatura em hardware sobre o compacto \textbf{Manifesto de Época} $M_{\mathrm{batch}}$ contendo a raiz de Merkle $\mathcal{R}_{\mathrm{epoch}}$ e estatísticas inteiras exatas de resumo da época $\mathbf{\Sigma}_{\mathrm{stats}} = \langle x_{\min,\mathrm{si}},\, x_{\max,\mathrm{si}},\, \bar{x}_{\mathrm{si}},\, \Delta E_{\mathrm{epoch\_uj}} \rangle$:
+    \begin{equation}
+        M_{\mathrm{batch}} = \mathrm{UID} \parallel c_{\mathrm{epoch}} \parallel \tau_{\mathrm{start\_ms}} \parallel \tau_{\mathrm{end\_ms}} \parallel \mathcal{R}_{\mathrm{epoch}} \parallel N \parallel \mathbf{\Sigma}_{\mathrm{stats}}, \qquad \sigma_{\mathrm{batch}} = \mathrm{Sign}_{\mathrm{Ed25519}}\bigl(sk_{\mathrm{hw}},\, \mathrm{BLAKE2b}(M_{\mathrm{batch}})\bigr).
+        \label{eq:l2-epoch-manifest-sig}
+    \end{equation}
+\end{enumerate}
+
+Apenas $(M_{\mathrm{batch}}, \sigma_{\mathrm{batch}})$ atravessa \path{/run/collective/ipc/l2_l3.sock} rumo ao \texttt{col-storaged} uma vez por segundo. Sempre que a Camada~4 ou uma auditoria por pares contesta uma amostra subsegundo específica $k$, o \texttt{col-telemetryd} serve o ramo de inclusão de Merkle $O(\log_2 N)$ $\Pi_k = \{\mathrm{sibling}_1,\dots,\mathrm{sibling}_h\}$ a partir de seu cache circular local em DRAM.
+
+\section{\texttt{col-meshd}: Redes de Campo de Baixa Potência, Localidade RFID e Gossip das Bibliotecas Soberanas}
+\label{sec:l2-col-meshd-networking}
+
+Como um Nó Soberano não pode depender de Provedores de Internet corporativos (\texttt{Scenario Omega: Decoupling} e \texttt{Scenario Upsilon: Shock}), a Camada~2 inclui um daemon dedicado de transporte em malha, o \textbf{\texttt{col-meshd}}, que conecta transdutores locais de campo e o tráfego CRDT / HTLC entre nós da Camada~3 através de rádio físico, fibra óptica e enlaces veiculares de \textit{sneakernet} (\texttt{Scenario Beta} Artéria~5).
+
+\subsection{1. LoRa Chirp Spread Spectrum e a Proibição de JSON Verboso no Enlace}
+
+Para módulos de bacia hidrográfica e agrofloresta de longo alcance (\texttt{Scenario Eta}, \texttt{Scenario Mu}, \texttt{Scenario Omega} na Bacia do Alto Tietê e Parelheiros), o \texttt{col-meshd} aciona transceptores Semtech \texttt{SX1262} na faixa ISM sub-GHz homologada no Brasil pela ANATEL ($915\,\mathrm{MHz}$, em paridade com $868\,\mathrm{MHz}$ em outras regiões) sob a pilha Reticulum Network Stack. Utilizando modulação \textit{Chirp Spread Spectrum} (\texttt{CSS}), o LoRa demodula sinais até $20\,\mathrm{dB}$ ($200\,\mathrm{cB}$) abaixo do piso de ruído térmico, limitado pelo teorema da capacidade de canal de Shannon-Hartley \parencite{shannon1949communication}:
+\begin{equation}
+    C_{\mathrm{bps}} = B_{\mathrm{hz}} \log_2\bigl(1 + \mathrm{SNR}\bigr).
+    \label{eq:l2-shannon-hartley}
+\end{equation}
+Ajustar o Fator de Espalhamento ($\mathrm{SF} \in \{7,\dots,12\}$) troca taxa de bits por alcance físico entre morros da Cantareira ou várzeas do Alto Tietê. Quando ocorre um risco agudo ou choque (\texttt{Scenario Chi} / \texttt{Scenario Upsilon}), os transceptores deslocam-se automaticamente para $\mathrm{SF12}$, no qual o Tempo no Ar (\texttt{ToA}) do pacote escala exponencialmente:
+\begin{equation}
+    T_{\mathrm{packet\_ms}} = \frac{2^{\mathrm{SF}}\cdot 1.000}{\mathrm{BW}_{\mathrm{hz}}} \times N_{\mathrm{symbols}}.
+    \label{eq:l2-lora-toa}
+\end{equation}
+Como $\mathrm{SF12}$ em $\mathrm{BW} = 125\,\mathrm{kHz}$ exige $32,768\,\mathrm{ms}$ por símbolo, \textbf{a Camada~2 proíbe estritamente cargas úteis em JSON textual verboso sobre enlaces de rádio ou seriais}. Todos os quadros de barramento de campo e LoRa são serializados como estruturas binárias de 64 bytes em ponto fixo ou \textbf{CBOR Canônico determinístico (RFC~8949)} \parencite{rfc8949} com chaves de mapa inteiras enquadradas via Consistent Overhead Byte Stuffing (\texttt{COBS}) \parencite{cheshire1999cobs}.
+
+\subsection{2. Retroespalhamento UHF RFID Passivo e Localidade Espacial $R^{-4}$ (\texttt{Scenario Nu}, \texttt{Gamma})}
+
+Para rastrear a proveniência têxtil (\texttt{Scenario Nu}), marmitas térmicas de aço inox reutilizáveis (\texttt{Scenario Gamma}) e retiradas no paioleiro de ferramentas (\textit{A Oficina}) sem rastreadores alimentados por bateria, a Camada~2 utiliza etiquetas passivas de Ultra-Alta Frequência (\texttt{UHF}) RFID operando por modulação de impedância de retroespalhamento (\textit{backscatter}). A potência recebida $P_r$ no leitor obedece à equação bistática do radar \parencite{dobkin2012rf}:
+\begin{equation}
+    P_r = \frac{P_t\, G_t\, G_r\, \lambda^2\, \sigma_{\mathrm{rcs}}}{(4\pi)^3\, R^4}.
+    \label{eq:l2-rfid-bistatic}
+\end{equation}
+Como a potência recebida por retroespalhamento decai com a quarta potência da distância ($R^{-4}$), o RFID UHF passivo impõe estrita \textbf{localidade espacial criptográfica}: um interrogador consegue energizar e ler uma etiqueta de peça têxtil, ferramenta ou marmita apenas dentro de $R \le 3.000\,\mathrm{mm}$ ($3,0\,\mathrm{metros}$), impedindo fisicamente a falsificação remota de transferências de custódia.
+
+\subsection{3. Remediando o \texttt{col-meshd}: \texttt{FlowContractV50} Inteiro e Gossip DTN das Bibliotecas Soberanas}
+
+Conforme identificado na Parte~I (\S1.3.E.3) e na Parte~V (\S5.11.2) da Diretriz do Conselho do Horizonte, \path{src/daemons/col-meshd/main.cpp} requer duas atualizações específicas da v3.2 (Listagem~\ref{lst:l2-col-meshd-v50}):
+\begin{enumerate}
+    \item \textbf{Expurgar \texttt{double rate\_per\_tick} de \texttt{FlowContract}:} Substituir a taxa de fluxo legada em ponto flutuante IEEE-754 por microjoules inteiros canônicos de 64 bits por \textit{tick} (\texttt{int64\_t rate\_uj\_per\_tick}) e miligramas/mililitros por \textit{tick}.
+    \item \textbf{Propagação por Gossip DTN das Três Bibliotecas Soberanas e \texttt{thermodynamicProof}:} Através de fibra óptica OS2, Wi-Fi HaLow $802.11\mathrm{ah}$, LoRa ($915\,\mathrm{MHz}$) e tijolos de \textit{sneakernet} de Redes Tolerantes a Atrasos (\texttt{DTN}) carregados nos triciclos elétricos de carga do Cenário~Beta \parencite{fall2003,shapiro2011crdt}, o \texttt{col-meshd} replica deltas endereçados por conteúdo para as três \textbf{Bibliotecas Soberanas} (\textit{Grafo Ontológico}, \textit{Registro de Orquestração} e registros \texttt{collective:thermodynamicProof} da \textit{Linha de Base Física}) ao lado de consultas federadas de capacidade em Bloqueio Rígido de Nível~3 para o \texttt{col-swarmd}.
+\end{enumerate}
+
+\begin{lstlisting}[language=C++,caption={Contrato \texttt{FlowContractV50} Zero-Float e Envelope de Gossip DTN das Bibliotecas Soberanas no \texttt{col-meshd} (remediação v3.2 de \texttt{src/daemons/col-meshd/main.cpp}).},label={lst:l2-col-meshd-v50}]
+#pragma once
+#include <cstdint>
+#include <array>
+
+namespace collective::layer2::mesh {
+
+enum class SovereignLibraryKind : uint8_t {
+    kOntologicalGraph      = 0, // Materiais, parafusos M6/M8, Gastronorm/ISO, Kits Retrofit Est. II
+    kOrchestrationRegistry = 1, // Templates BPMN 2.0 de franquia (Speedee Sem o Aluguel)
+    kPhysicsBaselineProof  = 2, // collective:thermodynamicProof (uJ/mg, bp descarte, observed_mtbf_sec)
+    kTier3HardBlockQuery   = 3  // Consulta federada quando nó local atinge Bloqueio Rígido Nível 3
+};
+
+/**
+ * @brief Contrato termodinâmico de fluxo entre nós em inteiros puros no col-meshd (v5.0).
+ * Substitui double rate_per_tick legado por int64_t rate_uj_per_tick exato (CCI-6).
+ */
+struct alignas(64) FlowContractV50 {
+    std::array<uint8_t, 32> contract_cid;          // [0..31]  Resumo do contrato endereçado por conteúdo
+    int64_t  rate_uj_per_tick{0};                  // [32..39] Microjoules por tick de 100ms (substitui double!)
+    int64_t  cumulative_settled_uj{0};             // [40..47] Exergia total liquidada na interconexão (uJ)
+    uint64_t expiry_hlc_ms{0};                     // [48..55] Prazo HLC finito obrigatório do lease (ms)
+    uint32_t source_node_id{0};                    // [56..59] ID de malha do nó produtor
+    uint32_t dest_node_id{0};                      // [60..63] ID de malha do nó consumidor
+};
+static_assert(sizeof(FlowContractV50) == 64,
+              "FlowContractV50 must occupy exactly 1 cache line (64 bytes).");
+
+/**
+ * @brief Pacote Gossip de Rede Tolerante a Atrasos (DTN) p/ Biblioteca Soberana e Provas de Linhagem.
+ * Replicado via Fibra OS2, HaLow 802.11ah, LoRa SX1262 (915 MHz) e mulas de dados em triciclo Beta.
+ */
+struct alignas(64) SovereignLibraryGossipFrameV50 {
+    std::array<uint8_t, 32> artifact_cid;          // [0..31]  CID endereçado de JSON-LD / STEP / WASM
+    int64_t  verified_exergy_per_kg_uj{0};         // [32..39] uJ empíricos por kg produzido (Linha Base)
+    int64_t  verified_erc_per_cycle_uj{0};         // [40..47] lambda_ERC empírico em microjoules
+    uint32_t observed_mtbf_sec{0};                 // [48..51] Tempo Médio Entre Falhas empírico (s)
+    uint16_t spoilage_or_scrap_rate_bp{0};         // [52..53] Taxa empírica de perda/refugo em bp
+    uint16_t hop_ttl_remaining{16};                // [54..55] Limite de saltos na malha Reticulum
+    SovereignLibraryKind library_kind{SovereignLibraryKind::kPhysicsBaselineProof}; // [56] (1B)
+    uint8_t  hardware_fleet_tier_tested{2};        // [57]     0=EstágioI, 1=EstágioII, 2=EstágioIII
+    uint8_t  reserved_pad[6]{0};                   // [58..63] Preenchimento explícito de linha de cache (6B)
+};
+static_assert(sizeof(SovereignLibraryGossipFrameV50) == 64,
+              "SovereignLibraryGossipFrameV50 must occupy exactly 1 cache line (64 bytes).");
+
+} // namespace collective::layer2::mesh
+\end{lstlisting}

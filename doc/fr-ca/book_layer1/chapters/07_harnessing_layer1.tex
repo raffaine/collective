@@ -1,0 +1,334 @@
+\chapter{Maîtriser la Couche~1 : Actionnement convivial et conduits physiques}
+\label{chap:harnessing_layer1}
+
+\providecommand{\epigraph}[2]{%
+  \begin{quote}
+    \textit{#1} \\
+    \raggedleft--- #2
+  \end{quote}
+}
+
+\epigraph{
+    «~Un outil convivial est celui qui donne à chaque personne qui l'utilise la plus grande occasion d'enrichir son environnement des fruits de sa propre vision. Les outils favorisent la convivialité dans la mesure où ils peuvent être utilisés facilement, par quiconque, aussi souvent ou aussi rarement qu'on le désire, pour l'accomplissement d'un dessein choisi par l'utilisateur.~»
+}{--- \textit{Ivan Illich}, \textnormal{La Convivialité (Tools for Conviviality)} \cite{illich1973conviviality}}
+
+\epigraph{
+    «~La capacité d'un système en tant que régulateur ne peut excéder sa capacité en tant que canal de communication. Pour réguler une installation physique, le contrôleur doit recevoir l'information sur les perturbations, mais il ne doit jamais introduire de délais qui dépassent les temps de relaxation caractéristiques de l'installation elle-même.~»
+}{--- \textit{W. Ross Ashby}, \textnormal{An Introduction to Cybernetics} \cite{ashby1956cybernetics}}
+
+\epigraph{
+    «~La coupure d'air galvanique est le seul périmètre de sécurité absolu en informatique physique. Lorsque la continuité galvanique est rompue, aucun paquet réseau, aucune surtension et aucune juridiction juridique externe ne peuvent franchir le vide.~»
+}{--- \textit{Stafford Beer}, \textnormal{Designing Freedom} \cite{beer1974designing}}
+
+\section{La Loi d'adjacence stricte et le Seuil transducteur}
+
+Dans les premières itérations défectueuses de l'architecture souveraine, certains théoriciens conceptualisaient une «~API physique~» directe par laquelle des assemblées de gouvernance ou des contrats intelligents économiques de haut niveau pourraient actionner la réalité physique. On envisageait des boucles logicielles dépêchant des êtres humains comme autant de servomécanismes biologiques ($u(t)$) dans des boucles de régulation Proportionnelle-Intégrale-Dérivée (PID), compensant des écarts thermiques à coups de primes en jetons.
+
+La Pile Souveraine répudie catégoriquement ce taylorisme cybernétique. Traiter des êtres humains comme des actionneurs dans une boucle de régulation numérique constitue une dégradation idéologique qui détruit la dignité humaine et la cohésion sociale. Qui plus est, permettre aux couches logicielles supérieures (Couches~3 à~7) d'adresser directement le matériel physique représente une violation catastrophique de la \textbf{Loi d'adjacence stricte}.
+
+\subsection{L'invariant de physicalité absolue}
+
+La Couche~1 est la réalité physique elle-même : la terre morainique et l'argile du bassin du Saint-Laurent, les barres omnibus en cuivre, les citernes hydrauliques enfouies hors gel, les liaisons chimiques des plaques d'accumulateurs et les calories biologiques des êtres humains. La Couche~1 contient :
+\begin{itemize}
+    \item \textbf{ZÉRO logiciel}
+    \item \textbf{ZÉRO micrologiciel (\textit{firmware})}
+    \item \textbf{ZÉRO clé cryptographique}
+    \item \textbf{ZÉRO jeton économique}
+    \item \textbf{ZÉRO protocole de routage réseau}
+\end{itemize}
+
+Un conducteur électrique n'exécute pas d'appel système POSIX ; une nuit de gel à $-25^\circ\mathrm{C}$ en janvier sur l'île de Montréal n'intercepte aucune exception logicielle ; une personne épuisée après une corvée hivernale ne peut être redémarrée par un vecteur d'interruption. Le monde physique obéit strictement aux lois immuables de la thermodynamique, de la gravité et de la biologie.
+
+\subsection{Le Seuil transducteur}
+
+La frontière entre la Couche~1 (réalité physique) et la Couche~2 (membrane cybernétique) n'est pas une interface logicielle ; c'est le \textbf{Seuil transducteur} physique. Ce seuil est composé d'éléments matériels concrets :
+\begin{enumerate}
+    \item \textbf{Borniers à vis en cuivre :} Contacts mécaniques par serrage reliant le câblage de terrain aux blocs de raccordement.
+    \item \textbf{Broches différentielles de convertisseur analogique-numérique (CAN/ADC) :} Portes d'échantillonnage à semi-conducteurs convertissant des microvolts analogiques continus en comptes entiers quantifiés.
+    \item \textbf{Anodes DEL d'optocoupleurs :} Barrières d'isolation optique galvanique ($2{,}5\,\mathrm{kV}_{\mathrm{RMS}}$) transmettant des impulsions d'état par photons infrarouges à travers un entrefer physique.
+    \item \textbf{Grilles de MOSFET et bobines de maintien de contacteurs :} Portes inductives et capacitives où des signaux numériques basse tension modulent des circuits CC ou CA de forte puissance.
+\end{enumerate}
+
+L'adjacence stricte exige que la Couche~1 s'interface \textbf{exclusivement} avec la Couche~2. Il incombe uniquement aux microcontrôleurs de la Couche~2 (doubles ESP32-S3 exécutant Zephyr RTOS) d'échantillonner ces tensions analogiques, d'appliquer les courbes d'étalonnage polynomiales, de numériser les mesures en valeurs entières 64~bits SI sans virgule flottante, d'y apposer des horodatages monotones et de transmettre vers le haut une télémétrie signée à travers le socket de frontière :
+\begin{center}
+\texttt{/run/collective/ipc/l1\_l2.sock}
+\end{center}
+et dans le tampon circulaire en mémoire partagée UHAI (\texttt{/dev/shm}). Les couches supérieures (Couches~3 à~7) ne touchent jamais aux transducteurs physiques ; elles interagissent uniquement avec les attestations numériques étalonnées et signées émises par la Couche~2.
+
+\section{Le Paradoxe latence-variété et les sécurités autonomes sans logiciel}
+
+Une erreur fatale dans la conception des réseaux dits «~intelligents~» (\textit{smart grids}) consiste à confier la protection primaire des équipements à des boucles logicielles numériques. Cette faille découle d'un décalage fondamental d'échelles de temps physiques, formalisable comme le \textbf{Paradoxe latence-variété}.
+
+\subsection{Le décalage d'échelles temporelles}
+
+Considérons un court-circuit franc sur un bus batterie TBTS/SELV de $48\,\mathrm{V}$ présentant une résistance interne de banc $R_{\mathrm{int}} \approx 3{,}2\,\mathrm{m}\Omega$. D'après la loi d'Ohm, le courant de décharge de court-circuit grimpe instantanément à :
+\begin{equation}
+I_{\mathrm{fault}} = \frac{V_{\mathrm{bus}}}{R_{\mathrm{int}} + R_{\mathrm{fault}}} = \frac{51{,}2\,\mathrm{V}}{0{,}0032\,\Omega + 0{,}001\,\Omega} \approx 12\,190\,\mathrm{A} \approx 12{,}2\,\mathrm{kA}
+\label{eq:short_circuit_current}
+\end{equation}
+La puissance instantanée dissipée par effet Joule dans les conducteurs du câble est :
+\begin{equation}
+P_{\mathrm{joule}} = I^2 R = (12\,190\,\mathrm{A})^2 \times 0{,}001\,\Omega \approx 148\,600\,\mathrm{W} \approx 148{,}6\,\mathrm{kW}
+\label{eq:joule_heating}
+\end{equation}
+
+En moins de $\tau_{\mathrm{flash}} \approx 3{,}0\,\mathrm{millisecondes}$, cette dissipation thermique extrême vaporise les conducteurs de cuivre et enflamme l'isolant polymère des câbles.
+
+Examinons maintenant la latence caractéristique d'une boucle de régulation logicielle :
+\begin{equation}
+\tau_{\mathrm{software}} = \tau_{\mathrm{sample}} + \tau_{\mathrm{filter}} + \tau_{\mathrm{ipc}} + \tau_{\mathrm{eval}} + \tau_{\mathrm{actuate}} \approx 10\text{--}100\,\mathrm{ms}
+\label{eq:software_latency}
+\end{equation}
+Parce que $\tau_{\mathrm{software}} \gg \tau_{\mathrm{flash}}$, une boucle de protection logicielle --- même exécutée sur un système temps réel sur matériel nu --- est de plusieurs ordres de grandeur trop lente pour empêcher la destruction physique catastrophique. Un noyau de système d'exploitation ne peut pas préempter un câble qui explose.
+
+\subsection{Homéostasie autonome de premier ordre (sécurités sans logiciel)}
+
+Pour résoudre le paradoxe latence-variété, la Pile Souveraine institue la doctrine de l'\textbf{Homéostasie autonome de premier ordre}. Chaque sous-système physique critique doit posséder des sécurités autonomes sans logiciel, purement mécaniques ou à état solide, dont le temps de réponse correspond à la physique même de la perturbation :
+
+\begin{enumerate}
+    \item \textbf{Fusibles limiteurs de courant rapides Classe~T de $400\,\mathrm{A}$ :} Homologués pour une capacité de coupure de $20\,\mathrm{kA}$ CC (conformément aux exigences d'installation du \textit{Code canadien de l'électricité} \texttt{CSA C22.1} et du \textit{Code de construction du Québec}, \texttt{CCQ} Chapitre~V). Un élément d'argent fond en $t < 1{,}8\,\mathrm{ms}$ lors d'un court-circuit franc ($I^2 t < 40\,000\,\mathrm{A^2 s}$), éteignant l'arc électrique dans de la silice compactée avant même que le courant de défaut n'atteigne sa crête.
+    \item \textbf{Thermostats bimétalliques à action brusque Klixon :} Logés directement contre les bornes d'accumulateurs et les dissipateurs d'onduleur. Un disque concave bimétallique étalonné se dilate de façon différentielle selon la température. À $75^\circ\mathrm{C}$, la contrainte mécanique interne fait basculer le disque vers une géométrie convexe en $t < 8{,}0\,\mathrm{ms}$, séparant physiquement les contacts de cuivre et coupant la bobine du contacteur principal sans aucune alimentation logique.
+    \item \textbf{Soupapes de décharge de pression à ressort ASME / RBQ :} Raccordées sur chaque boucle hydronique pressurisée et chauffe-eau de caveau ou de serre. Si la dilatation thermique pousse la pression hydraulique au-dessus de $4{,}0\,\mathrm{bar}$ ($400\,\mathrm{kPa}$), la pression du fluide comprime le ressort interne, soulève mécaniquement une membrane en bronze et évacue l'excédent vers un drain gravitaire.
+    \item \textbf{Vannes de trop-plein à flotteur mécanique :} Installées dans les citernes d'eau de pluie et de fonte printanière. Lorsque l'eau atteint sa garde maximale, un bras à flotteur non alimenté soulève un clapet lesté qui dévie le surplus d'averse ou de redoux gravitairement vers les baissières et ruelles bleues-vertes.
+\end{enumerate}
+
+Dans la Pile Souveraine, le logiciel optimise l'efficacité à long terme ; la physique mécanique et électronique garantit la survie immédiate.
+
+\section{La séquence de démarrage à froid sur fer mort en 7 étapes}
+
+À la suite d'un effondrement catastrophique du réseau électrique hérité --- à l'image d'un épisode extrême comparable au Grand Verglas de janvier 1998 dans la vallée du Saint-Laurent ---, d'une impulsion électromagnétique (IEM) ou d'une obscurité hivernale prolongée à $-25^\circ\mathrm{C}$, un nœud souverain peut se retrouver en état d'épuisement électrique complet : bancs de batteries déchargés, condensateurs vidés, microcontrôleurs hors tension et grappe de calcul éteinte.
+
+La Pile Souveraine spécifie une \textbf{séquence autonome de démarrage à froid sur fer mort en 7 étapes} (\textit{Cold-Iron Black-Start}), entièrement autodémarrante, qui réamorce l'installation physique depuis l'état mort absolu jusqu'au consensus numérique complet sans intervention humaine ni interconnexion au réseau d'Hydro-Québec.
+
+\subsection{Amorçage matériel séquentiel}
+
+\begin{itemize}
+    \item \textbf{Étape 0 : Récolte photovoltaïque d'entretien sans interrupteur} \\
+    Un panneau solaire monocristallin dédié de $50\,\mathrm{W}$, monté à angle hivernal raide pour assurer le délestage gravitaire de la neige et du verglas selon les surcharges du \texttt{CCQ}, est câblé en dur directement à un régulateur de charge linéaire nanopuissance sans interrupteur logiciel ni relais programmable. Dès le lever du soleil sur le mont Royal ou les Laurentides, les photons génèrent une tension à circuit ouvert de $22{,}4\,\mathrm{V}$, injectant un courant d'entretien à travers une diode anti-retour Schottky vers un banc de supercondensateurs EDLC de $24\,\mathrm{V}$ et $50\,\mathrm{F}$ (et, en armoire extérieure non chauffée sous $-20^\circ\mathrm{C}$, vers un tampon auxiliaire Sodium-ion insensible au gel, alors que le verrouillage matériel interdit toute charge des cellules $\mathrm{LiFePO}_4$ tant que l'enceinte intérieure isolée n'est pas revenue au-dessus de $0{,}0^\circ\mathrm{C}$ / $273\,150\,\mathrm{mK}$).
+
+    \item \textbf{Étape 1 : Détection analogique nanopuissance du seuil de tension} \\
+    Le rail de supercondensateurs est surveillé par un comparateur analogique nanopuissance Texas Instruments TLV3691, ne tirant qu'un courant de repos ultraléger de $75\,\mathrm{nA}$. Le comparateur s'appuie sur une référence interne à bande interdite (\textit{bandgap}). Lorsque la tension du supercondensateur atteint :
+    \begin{equation}
+    V_{\mathrm{cap}} \ge 24{,}0\,\mathrm{V} \quad \left( E = \frac{1}{2} C V^2 = \frac{1}{2} (50\,\mathrm{F})(24\,\mathrm{V})^2 = 14\,400\,\mathrm{J} \right)
+    \label{eq:supercap_energy}
+    \end{equation}
+    la sortie du comparateur bascule à l'état haut, débloquant la grille d'un MOSFET de puissance à canal~P à faible tension de seuil.
+
+    \item \textbf{Étape 2 : Suppression céramique du courant d'appel par précharge} \\
+    Avant de raccorder le banc principal de batteries au bus CC haute capacité, il faut charger les imposants bancs de condensateurs de filtrage à l'intérieur de l'onduleur hybride ($C_{\mathrm{bus}} \approx 10\,000\,\mu\mathrm{F}$). Fermer brusquement un contacteur sur des condensateurs déchargés provoquerait un courant d'appel $I_{\mathrm{inrush}} > 1\,000\,\mathrm{A}$, soudant littéralement les pastilles de contact ensemble.
+
+    L'Étape~2 alimente un petit relais qui achemine la puissance de la batterie à travers une résistance de puissance céramique en boîtier d'aluminium de $30\,\Omega$, $100\,\mathrm{W}$ :
+    \begin{equation}
+    i_{\mathrm{pre}}(t) = \frac{V_{\mathrm{batt}}}{R_{\mathrm{pre}}} \exp\left( -\frac{t}{R_{\mathrm{pre}} C_{\mathrm{bus}}} \right) = \frac{51{,}2\,\mathrm{V}}{30\,\Omega} \exp\left( -\frac{t}{0{,}30\,\mathrm{s}} \right)
+    \label{eq:precharge_decay}
+    \end{equation}
+    Le courant initial est prudemment limité à $1{,}71\,\mathrm{A}$. Sur une durée $t = 5\tau = 1{,}5\,\mathrm{secondes}$, les condensateurs du bus se chargent doucement jusqu'à $99{,}3\,\%$ du potentiel de la batterie.
+
+    \item \textbf{Étape 3 : Fermeture du contacteur principal à verrouillage magnétique sous vide} \\
+    Une minuterie analogique confirme que la différence de tension aux bornes de la résistance de précharge est descendue sous $1{,}0\,\mathrm{V}$. Le circuit décharge alors une impulsion capacitive de $50\,\mathrm{ms}$ dans la bobine d'un contacteur à verrouillage magnétique sous vide de $400\,\mathrm{A}$. Le contacteur claque avec fermeté, pontant la barre omnibus principale de $48\,\mathrm{V}$ avec une résistance de contact $R_{\mathrm{contact}} < 50\,\mu\Omega$. Simultanément, le relais de précharge s'ouvre.
+
+    \item \textbf{Étape 4 : Régulation abaisseuse et mise sous tension de la couche d'abstraction matérielle} \\
+    Une fois le bus $48\,\mathrm{V}$ sous tension, des convertisseurs CC-CC abaisseurs (\textit{buck}) synchrones à haut rendement abaissent le rail vers des alimentations propres de $12{,}0\,\mathrm{V}$ et $5{,}0\,\mathrm{V}$. L'énergie atteint les doubles microcontrôleurs ESP32-S3, qui amorcent Zephyr RTOS depuis leur mémoire flash NOR interne en moins de $35\,\mathrm{millisecondes}$.
+
+    \item \textbf{Étape 5 : Attestation par élément sécurisé et libération de la grappe de calcul} \\
+    Le microcontrôleur ESP32-S3 principal initialise son bus I2C à $400\,\mathrm{kHz}$ et interroge l'élément sécurisé cryptographique Microchip ATECC608A. L'ATECC608A vérifie l'intégrité du micrologiciel d'amorçage par signature ECDSA. Une fois l'intégrité matérielle attestée, le microcontrôleur relâche les lignes de réinitialisation actives à l'état bas des trois ordinateurs monocartes Rockchip RK3588, débloquant leurs circuits de gestion d'alimentation (PMIC).
+
+    \item \textbf{Étape 6 : Initialisation Linux, montage de la mémoire partagée, démarrage des 9 daemons et rampes progressives} \\
+    Les trois ordinateurs monocartes RK3588 amorcent leurs systèmes de fichiers racines Debian/Linux chiffrés depuis des disques SSD NVMe doubles configurés en miroir ZFS RAID-1. En moins de $12\,\mathrm{secondes}$, le système monte le système de fichiers en mémoire partagée POSIX (\texttt{/dev/shm}), initialise la \textbf{topologie à 9 daemons de la Pile Souveraine} (\texttt{col-gatewayd}, \texttt{col-commonsd}, \texttt{col-kmsd}, \texttt{col-execd}, \texttt{col-storaged}, \texttt{col-telemetryd}, \texttt{col-meshd}, \texttt{col-adversaryd} et \texttt{col-swarmd}), et exécute des rampes de fréquence progressives sur les bus de terrain RS-485 Modbus RTU et CAN FD, ramenant onduleurs, thermopompes R290 grand froid et chaînes solaires en fonctionnement en boucle fermée synchronisée.
+\end{itemize}
+
+\section{IPC en mémoire partagée UHAI : Architecture à tampon circulaire SPSC sans verrou}
+
+Pour relier les flux de télémétrie à haut débit émis par le jumeau numérique Oasis et les microcontrôleurs de Couche~2 aux daemons POSIX de la Pile Souveraine (\texttt{col-telemetryd}, \texttt{col-execd}), le système implémente le tampon circulaire en mémoire partagée de l'\textbf{Interface universelle d'abstraction matérielle (UHAI)} (\texttt{core/1\_simulation/src/uhai/uhai\_ring\_buffer.hpp}).
+
+\subsection{Rembourrage par ligne de cache et élimination du faux partage}
+
+Sur les systèmes à multiprocesseur symétrique (SMP), tels que le Rockchip RK3588 à huit cœurs, plusieurs cœurs de processeur partagent un cache L3 cohérent. Lorsque deux fils d'exécution tournant sur des cœurs distincts lisent et écrivent des variables distinctes qui résident toutefois dans la même ligne de cache processeur de 64~octets, le protocole de cohérence de cache (p.~ex., MESI ou MOESI) invalide la ligne de cache entière sur tous les cœurs à chaque écriture. Cette dégradation pathologique des performances, appelée \textbf{faux partage} (\textit{false sharing}), peut réduire le débit de communication interprocessus de plus de $90\,\%$.
+
+UHAI élimine totalement le faux partage en imposant un alignement strict sur des lignes de cache de 64~octets pour toutes les structures de données partagées :
+\begin{equation}
+\mathrm{CACHE\_LINE\_SIZE} = 64\,\mathrm{octets}
+\label{eq:cache_line_size}
+\end{equation}
+
+\subsection{L'en-tête circulaire partagé à 3 lignes de cache}
+
+Dans \texttt{uhai\_ring\_buffer.hpp}, l'en-tête maître de synchronisation est défini comme suit :
+\begin{verbatim}
+struct alignas(64) SharedRingHeader {
+    // Ligne de cache 0 (decalage 0..63) : Etat d'ecriture du producteur
+    alignas(64) std::atomic<uint64_t> write_index{0};
+    std::atomic<uint64_t> dropped_frames{0};
+    uint8_t pad0[48];
+
+    // Ligne de cache 1 (decalage 64..127) : Etat de lecture du consommateur
+    alignas(64) std::atomic<uint64_t> read_index{0};
+    uint8_t pad1[56];
+
+    // Ligne de cache 2 (decalage 128..191) : Metadonnees statiques en lecture seule
+    alignas(64) uint32_t capacity{1024};
+    uint32_t element_size{sizeof(TelemetrySlot)};
+    uint32_t magic_signature{0x55484149}; // "UHAI"
+    uint32_t version{1};
+    uint8_t pad2[48];
+};
+static_assert(sizeof(SharedRingHeader) == 192, 
+    "SharedRingHeader must occupy exactly 3 cache lines (192 bytes).");
+\end{verbatim}
+
+Les garanties d'isolation sont mathématiquement rigoureuses :
+\begin{enumerate}
+    \item \textbf{Ligne de cache 0 (Domaine du producteur) :} Contient \texttt{write\_index} et \texttt{dropped\_frames}. Modifiée exclusivement par le fil d'exécution producteur (p.~ex., le moteur Oasis ou le daemon de télémétrie de Couche~2).
+    \item \textbf{Ligne de cache 1 (Domaine du consommateur) :} Contient \texttt{read\_index}. Modifiée exclusivement par le daemon consommateur (\texttt{col-telemetryd}). Puisque \texttt{write\_index} et \texttt{read\_index} résident dans des lignes de cache physiques séparées, les lectures du consommateur n'invalident jamais la ligne de cache d'écriture du producteur, et les écritures du producteur n'invalident jamais la ligne de cache de lecture du consommateur.
+    \item \textbf{Ligne de cache 2 (Configuration statique) :} Contient la capacité, la taille d'élément, la signature magique (\texttt{0x55484149}) et la version du protocole. En lecture seule pendant l'exécution ; jamais invalidée.
+\end{enumerate}
+
+\subsection{Disposition de \texttt{TelemetrySlot} et sémantique mémoire sans verrou}
+
+Chaque emplacement de données dans le tampon circulaire est encapsulé dans \texttt{TelemetrySlot} :
+\begin{verbatim}
+struct alignas(64) TelemetrySlot {
+    TelemetrySample sample; // Exactement 32 octets
+    uint8_t pad[32];        // 32 octets de bourrage pour completer 64 octets
+};
+static_assert(sizeof(TelemetrySlot) == 64, 
+    "TelemetrySlot must be exactly 64 bytes.");
+\end{verbatim}
+
+Avec une capacité en puissance de deux de $N = 1024$ emplacements, l'allocation totale en mémoire partagée s'élève à :
+\begin{equation}
+\mathrm{Taille\ SHM\ totale} = 192 + (1024 \times 64) = 65\,728\,\mathrm{octets}
+\label{eq:total_shm_size}
+\end{equation}
+
+La synchronisation mémoire est entièrement non bloquante et repose sur l'ordonnancement atomique \textit{acquire-release} :
+\begin{itemize}
+    \item Le producteur écrit les données dans l'emplacement, exécute une barrière mémoire et publie le nouvel indice d'écriture au moyen de \texttt{write\_index.store(next, std::memory\_order\_release)}.
+    \item Le consommateur lit \texttt{write\_index.load(std::memory\_order\_acquire)}, garantissant que l'intégralité des 32~octets de la charge utile (\texttt{TelemetrySample}) soit visible globalement avant que l'indice incrémenté ne soit observé.
+\end{itemize}
+Cette conception sans verrou procure une latence IPC déterministe inférieure à la microseconde, traitant plus de $100\,000$ trames de télémétrie par seconde sans aucune commutation de contexte du système d'exploitation.
+
+\section{Le filtre d'isolation matérielle (\textit{HardwareAirgapFilter}), l'isolation SITL SBR-5 et la topologie à 9 daemons}
+
+Afin d'empêcher que des trames issues d'une simulation logicielle ne déclenchent des contacteurs physiques, la Pile Souveraine impose la \textbf{Règle de frontière de pile 5 (SBR-5)} et implémente \texttt{HardwareAirgapFilter} (\texttt{src/daemons/col-telemetryd/airgap\_filter.hpp}). En vertu de SBR-5, la Couche~1a (réalité physique : zéro logiciel, zéro micrologiciel, zéro clé) est strictement démarquée de la Couche~1b (le banc d'essai fantôme SITL Oasis) : la Couche~1b est exclusivement productrice vers l'extérieur de trames \texttt{QUALITY\_SIMULATED = 0x01} et consommatrice descendante de commandes d'actionnement \texttt{0x02} sur \texttt{/run/col/l2\_l1.sock} (ou \texttt{/run/collective/ipc/l1\_l2.sock}), et n'ingère jamais la télémétrie en direct des logements ou d'un milieu de vie réel.
+
+\subsection{Inspection des fanions de qualité, provenance du parc en 3 stades et filtrage de sécurité}
+
+Chaque échantillon de télémétrie transporte un masque binaire \texttt{quality\_flag} de 8~bits qui encode à la fois l'isolation SITL et la provenance matérielle du parc sur 3~stades (Dialogue~D8, Invariant \textbf{CCI-6}) :
+\begin{itemize}
+    \item \texttt{QUALITY\_SIMULATED = 0x01} : Trame émise par les simulateurs externes Software-in-the-Loop (SITL) (Couche~1b d'Oasis).
+    \item \texttt{QUALITY\_HARDWARE\_ROOT = 0x02} (\texttt{QUALITY\_OPEN\_SPEC\_NATIVE}) : Trame authentifiée par une signature cryptographique ATECC608A provenant de transducteurs natifs vérifiés à spécification ouverte du Stade~III (incertitude $\pm 50\,\mathrm{bp}$).
+    \item \texttt{QUALITY\_SCAVENGED\_L7\_SHIM = 0x04} : Trame provenant d'un électroménager ou équipement de Couche~7 récupéré au Stade~I (p.~ex., un réfrigérateur, une cuisinière commerciale ou une thermopompe usagée dénichée sur \textit{Kijiji} ou \textit{Marketplace} à Montréal) enveloppé dans un cale-capteur (\textit{shim}) externe de Couche~2 tel qu'une pince ampèremétrique ou une thermistance fixée au ruban thermique (incertitude $\pm 1\,500\,\mathrm{bp}$ et consommation fantôme en veille).
+    \item \texttt{QUALITY\_RETROFIT\_HYBRID = 0x08} : Trame provenant d'une carte hybride de mise à niveau «~Droit à la réparation~» de Stade~II (contrôleur ouvert ESP32-S3/RISC-V pilotant un châssis hérité rescapé, incertitude $\pm 350\,\mathrm{bp}$).
+\end{itemize}
+
+Lorsque \texttt{col-telemetryd} extrait un échantillon du tampon UHAI, il exécute le prédicat \texttt{HardwareAirgapFilter::Evaluate()} :
+\begin{verbatim}
+AirgapDecision HardwareAirgapFilter::Evaluate(uint8_t quality_flag) noexcept {
+    stats_.total_inspected++;
+    if (quality_flag == oasis::uhai::QUALITY_HARDWARE_ROOT) {
+        stats_.accepted_hardware++;
+        return AirgapDecision::ACCEPTED_HARDWARE_ROOT;
+    } else if (quality_flag == oasis::uhai::QUALITY_SIMULATED) {
+        stats_.dropped_simulated++;
+        return AirgapDecision::DROPPED_SIMULATED_SECURITY_VIOLATION;
+    } else {
+        stats_.dropped_invalid++;
+        return AirgapDecision::DROPPED_INVALID_FLAG;
+    }
+}
+\end{verbatim}
+
+Si \texttt{quality\_flag} vaut \texttt{0x01} (\texttt{QUALITY\_SIMULATED}), le paquet est immédiatement rejeté des chemins d'actionnement physique et \texttt{stats\_.dropped\_simulated} est incrémenté. La trame est interdite d'accès au pipeline d'actionneurs matériels de la Couche~2. Cette coupure mathématique garantit qu'un opérateur testant la surchauffe d'un four ou une décharge d'urgence de batterie dans le jumeau numérique Couche~1b d'Oasis ne puisse jamais purger de vapeur physique ni ouvrir des contacteurs sous charge dans la Couche~1a.
+
+\subsection{Préoccupation de dérive de code 6 et la topologie à 9 daemons de la Pile Souveraine}
+
+Dans \texttt{uhai\_ring\_buffer.hpp}, l'implémentation actuelle fournit une file Producteur Unique -- Consommateur Unique (SPSC). Toutefois, l'architecture de la Pile Souveraine v5.0 définit \textbf{neuf daemons POSIX concurrents} (élargie par rapport à la base initiale à 7~daemons par l'ajout de \texttt{col-gatewayd} et \texttt{col-swarmd}) :
+\begin{enumerate}
+    \item \texttt{col-telemetryd} (Couche~2 : membrane cyber-physique et arbitre du jumeau numérique de périphérie)
+    \item \texttt{col-meshd} (Couche~2/3 : transport Reticulum et commérage DTN)
+    \item \texttt{col-storaged} (Couche~3 : Grand Livre Thermodynamique vectoriel SI en virgule fixe, canaux BCC et moteur $\lambda_{\mathrm{ERC}}$)
+    \item \texttt{col-execd} (Couche~4 : orchestrateur déterministe BPMN/WASM et cascade matérielle en 3~stades)
+    \item \texttt{col-swarmd} (Couche~4 : routeur distribué fédéré de tâches et de capacités)
+    \item \texttt{col-kmsd} (Couche~5 : noyau constitutionnel, $V_i(t)=1+R_i(t)$ et hyperviseur d'Enveloppe de nœud)
+    \item \texttt{col-commonsd} (Couche~6 : daemon sémantique local, graphe JSON-LD et compilateur/décompilateur sociétal)
+    \item \texttt{col-gatewayd} (Couche~6/7 : passerelle TLS~1.3 de lentilles plurielles et garde de télémétrie en lecture seule \texttt{HTTP 405})
+    \item \texttt{col-adversaryd} (Couche~7 : Carapace juridique québécoise, interface avec les services publics et injecteur de pannes de chaos)
+\end{enumerate}
+
+Si plusieurs daemons s'attachent directement à \texttt{/dev/shm/uhai\_telemetry} et appellent concurremment \texttt{ring.Pop()}, ils entrent en compétition pour l'unique \texttt{read\_index} dans l'en-tête partagé. Le processus qui lit un échantillon avance \texttt{read\_index}, affamant les autres processus et introduisant des conditions de concurrence critiques.
+
+La feuille de route architecturale corrige la Préoccupation de dérive~6 en imposant l'\textbf{Adjacence stricte sur 7 couches (CCI-1)} : \texttt{col-telemetryd} est l'unique consommateur du tampon circulaire SPSC Couche~1/2 (et de \texttt{/run/col/l2\_l1.sock}), propageant les trames SI 64~bits en virgule fixe validées strictement vers le haut à travers des membranes adjacentes \texttt{AF\_UNIX} \texttt{SOCK\_SEQPACKET} (\texttt{l2\_l3.sock} $\to$ \texttt{l3\_l4.sock} $\to$ \texttt{l4\_l5.sock} $\to$ \texttt{l5\_l6.sock} $\to$ \texttt{l6\_l7.sock}), tandis que l'observabilité diagnostique en lecture seule s'écoule via des anneaux SPSC 1:1 dédiés vers \texttt{col-gatewayd}.
+
+\subsection{Scénario Zéro (\texttt{SCN-ZERO-SOFTWARE}) dans Oasis : Empreinte douce Couches 1/2 sans émulation binaire interne}
+\label{subsec:ch07_scenario_zero_footprint}
+Tel qu'établi dans le Dialogue~D1, le logiciel au sein du Collectif --- y compris Oasis lui-même --- est gouverné comme un \textbf{artefact logiciel de Couche~6} de type Khronos/OpenGL sous la garde d'un \textbf{groupe de travail dédié de Couche~5} dans le cadre du \textbf{Scénario Zéro (\texttt{SCN-ZERO-SOFTWARE})}. À l'intérieur de la simulation Oasis (\texttt{Layer 1b}), le Scénario Zéro n'émule jamais de systèmes d'exploitation invités internes ni ne compile de binaires applicatifs internes. Le logiciel se manifeste plutôt aux \textbf{Couches~1 et~2 exclusivement par son empreinte physique thermo-électrique et d'usure mécanique} :
+\begin{itemize}
+    \item \textbf{Puissance électrique et tirage d'exergie :} Les baies locales de compilation, d'intégration continue (CI) et des daemons tirent une puissance électrique continue en virgule fixe ($P_{\mathrm{rack}} \approx 18\,000\text{--}450\,000\,\mathrm{mW}$, $E_{\mathrm{build}}$ en $\mu\mathrm{J}$) sur le bus $48\,\mathrm{V}$~CC sous un bail d'Enveloppe de local serveur.
+    \item \textbf{Rejet thermique de chaleur fatale :} Le silicium des serveurs rejette $100\,\%$ de son exergie électrique consommée sous forme de chaleur thermique ($\Delta T$ en $\mathrm{mK}$) dans l'air du local ou directement dans le Stade~0 de la cascade d'exergie thermique hydronique ($\ge 8\,000\,\mathrm{bp}$ / $80\,\%$ de récupération de chaleur fatale pour préchauffer l'eau chaude domestique ou la zone racinaire des serres solaires hivernales face aux nuits québécoises à $-25^\circ\mathrm{C}$).
+    \item \textbf{Fatigue des composants et dérive de substrat :} Les ventilateurs de refroidissement, paliers de pompes et SSD NVMe accumulent des cycles discrets d'usure physique ($D(t)$), tandis que les révisions matérielles de Couche~2 (p.~ex., le remplacement d'une carte CAN de sonde d'humidité du sol) déclenchent des blocages durs d'état inconnu de \textbf{dérive de substrat} en Couche~4 qui remontent via la Couche~5 en un \textbf{différentiel sémantique de Couche~6}, réveillant un groupe de travail du Scénario Zéro depuis son \textbf{Équilibre dormant («~l'Asymptote de \TeX{}~»)} pour ratifier un correctif d'adaptateur avant qu'il ne se rendorme.
+\end{itemize}
+
+\section{Actionnement convivial et règles d'Ivan Illich}
+
+L'ingénierie physique de la Pile Souveraine s'ancre dans la philosophie sociale d'Ivan Illich exposée dans \textit{La Convivialité} (\textit{Tools for Conviviality}) \cite{illich1973conviviality}. La technologie doit accroître l'autonomie personnelle et l'intendance communautaire plutôt que d'ériger un monopole technocratique opaque qui paralyse la compétence autonome.
+
+Pour imposer la convivialité jusque dans la quincaillerie, la Couche~1 codifie trois règles non négociables d'ingénierie physique :
+
+\subsection{La Règle du Levier Rouge (dérogations mécaniques manuelles)}
+
+Chaque vanne motorisée, contacteur haute tension, commutateur de transfert automatique et registre de ventilation d'un milieu de vie souverain doit comporter une dérogation mécanique manuelle physique :
+\begin{itemize}
+    \item Une vanne à bille motorisée doit être munie d'un levier mécanique rouge vif directement goupillé sur la tige de la vanne. En tournant le levier, on contourne physiquement le réducteur électrique pour fermer l'arrivée d'eau lors d'un épisode de gel intense à $-25^\circ\mathrm{C}$, même si tous les microcontrôleurs de commande ont grillé.
+    \item Les contacteurs haute tension doivent disposer de boutons-poussoirs mécaniques manuels permettant d'ouvrir ou de fermer physiquement les contacts contre la pression des ressorts selon des procédures rigoureuses de cadenassage (\textit{Lockout/Tagout} --- \texttt{LOTO}) conformes aux normes \texttt{CNESST / RSST / CSA Z460}.
+\end{itemize}
+Aucun algorithme informatique ne détient l'autorité morale de verrouiller un être humain hors de son infrastructure vitale.
+
+\subsection{Lisibilité sensorielle et mécanique}
+
+L'état opérationnel de l'infrastructure physique doit rester déchiffrable par les seuls sens biologiques humains, sans exiger de cellulaire, de lien Wi-Fi ni de tableau de bord logiciel :
+\begin{itemize}
+    \item Les citernes d'eau de pluie et de fonte doivent être équipées de tubes de niveau transparents externes en acrylique munis de billes flottantes de couleur vive indiquant le volume d'un seul coup d'œil.
+    \item Les boucles hydroniques pressurisées doivent comporter des manomètres analogiques à tube de Bourdon ($0$--$6\,\mathrm{bar}$) à aiguille mécanique physique.
+    \item Les jeux de barres électriques doivent intégrer des drapeaux sémaphores mécaniques à haute visibilité qui basculent physiquement pour afficher «~OUVERT~» ou «~FERMÉ~» lorsque les contacteurs s'actionnent.
+\end{itemize}
+
+\subsection{La \texorpdfstring{«~Règle de la Clé Unique~»}{« Règle de la Clé Unique »} (normalisation des fixations et géométrie modulaire)}
+
+Pour prévenir toute dépendance à l'outillage propriétaire des fabricants et éliminer le coût écologique de remplacement élevé ($\lambda_{\mathrm{ERC}}$) des pièces détachées corporatives fragmentées (Dialogue~D8), toute l'infrastructure mécanique d'un nœud souverain est normalisée sur la boulonnerie métrique universelle et les contenants modulaires :
+\begin{itemize}
+    \item Tous les bâtis structuraux, armoires électriques et supports d'équipement doivent utiliser des boulons hexagonaux métriques normalisés : principalement \textbf{M6} (tête de $10\,\mathrm{mm}$) et \textbf{M8} (tête de $13\,\mathrm{mm}$).
+    \item Toute la manutention culinaire (cuisine collective \texttt{RCCQ}), agricole et d'atelier est normalisée sur les bacs en acier inoxydable \textbf{Gastronorme GN 1/1} ($530 \times 325\,\mathrm{mm}$) --- compatibles avec nos gamelles thermiques en inox --- et les bacs empilables \textbf{ISO $600 \times 400\,\mathrm{mm}$}.
+    \item Tous les raccordements de plomberie doivent employer des raccords-unions normalisés universels (filetage conique NPT courant en Amérique du Nord ou BSP) munis de joints toriques EPDM standards.
+\end{itemize}
+N'importe quel non-spécialiste muni d'une simple clé à molette et d'outils à main de base doit pouvoir démonter, inspecter, réparer et remonter l'installation physique du nœud.
+
+\section{La Carapace physique à double membrane : Ingénierie de la coupure d'air}
+
+Un nœud souverain n'existe pas dans le vide ; il opère au cœur d'infrastructures municipales héritées instables et extractives --- tout en maintenant une interface disciplinée avec l'enveloppe extérieure. En vertu de la \textbf{Doctrine de la double membrane}, le milieu de vie entretient deux carapaces protectrices distinctes (jouant le rôle temporaire d'un \textit{Cintre de bois} pendant que se solidifie la voûte communautaire) :
+\begin{enumerate}
+    \item \textbf{La Carapace institutionnelle (Couche~7) :} Protège l'espace interne face aux pressions administratives par des fiducies d'utilité sociale (\texttt{FUS}) et des coopératives de droit civil québécois.
+    \item \textbf{La Carapace physique (Couche~1) :} Assure une isolation galvanique et hydraulique physique absolue contre les aléas du réseau public.
+\end{enumerate}
+
+\subsection{La coupure d'air électrique}
+
+Pour protéger le microréseau du nœud contre les surtensions du réseau externe d'\textbf{Hydro-Québec} ($120/240\,\mathrm{V}$, $60\,\mathrm{Hz}$ biphasé nord-américain), les délestages hivernaux lors de tempêtes de verglas et les transitoires de manœuvre, la Couche~1 déploie cinq barrières de blindage électrique conformes au \texttt{CCQ Chapitre V} et à la norme \texttt{CSA C22.2 No. 107.1 / IEEE 1547} :
+
+\begin{enumerate}
+    \item \textbf{Sectionneur visible à couteaux tripolaire à coupure dans l'air :} Un interrupteur manuel robuste à couteaux installé au point de démarcation de la propriété. Lorsqu'il est ouvert sous cadenassage \texttt{LOTO}, le sectionneur établit un entrefer visible $\Delta d > 5{,}0\,\mathrm{cm}$, offrant une résistance électrique infinie ($R \to \infty$) et résistant à des tensions de claquage dépassant $30\,\mathrm{kV}$.
+    \item \textbf{Commutateur de transfert automatique (ATS) motorisé à coupure franche avant fermeture :} Un commutateur biphasé $120/240\,\mathrm{V}$ de $200\,\mathrm{A}$ doté d'un verrouillage mécanique à balancier (\textit{walking-beam}). Le mécanisme verrouille physiquement un jeu de contacts ouvert avant que le second ne puisse bouger, garantissant un temps d'îlotage ou de transition absolu sans chevauchement de $t < 16\,\mathrm{ms}$ avec zéro conduction croisée.
+    \item \textbf{Transformateur d'isolement magnétique sec 1:1 :} Un transformateur de $5{,}0\,\mathrm{kVA}$ muni d'un écran électrostatique continu entre enroulements primaire et secondaire. Il rompt les chemins communs de neutre et de mise à la terre avec le réseau de distribution, supprimant les bruits de boucle de masse et les composantes continues induites.
+    \item \textbf{Surveillance bidirectionnelle par bobines de Rogowski :} Des transformateurs de courant rapides imposant un strict \textbf{invariant de zéro réinjection} (\textit{Zero-Backfeed Invariant}) vers les lignes d'Hydro-Québec sans entente d'autoproduction active : si le flux de puissance inverse vers le réseau hérité dépasse $10\,\mathrm{W}$, le contacteur de raccordement déclenche en moins de $8\,\mathrm{ms}$.
+    \item \textbf{Delta de mise à la terre dédié à trois tiges :} Un champ de mise à la terre isolé constitué de trois tiges d'acier cuivré de $3{,}0\,\mathrm{m}$ enfoncées en triangle équilatéral sous la profondeur de gel ($\ge 1{,}5\,\mathrm{m}$ au Québec) et reliées par un conducteur de cuivre nu \texttt{2/0 AWG}, atteignant une résistance de terre $R_g < 5{,}0\,\Omega$.
+\end{enumerate}
+
+\subsection{La Carapace hydraulique et des télécommunications}
+
+La protection physique s'étend à l'eau potable et aux télécommunications :
+\begin{itemize}
+    \item \textbf{Dispositifs antirefoulement à zone de pression réduite (RPZ) :} Installés sur l'alimentation en eau de l'aqueduc municipal (p.~ex., Ville de Montréal). Le dispositif intègre deux clapets antiretour indépendants à ressort séparés par une chambre de décharge intermédiaire mise à l'atmosphère. Si la pression du réseau municipal chute lors d'un bris de conduite en hiver, la soupape de décharge évacue l'eau vers l'extérieur en imposant une lame d'air verticale absolue ($\Delta h \ge 2 D_{\mathrm{pipe}}$) qui empêche tout siphonnage municipal de contaminer les citernes souveraines.
+    \item \textbf{Fibre optique diélectrique monomode (OS2) :} Les télécommunications externes s'arrêtent à un point de démarcation optique (tel que l'interconnexion vers un pair WISP ou le point d'échange Internet du Québec \texttt{QIX} sous réglementation \texttt{ISDE Canada}). Les signaux entrants traversent vers le nœud par câbles à fibre optique entièrement diélectriques autoportants (\texttt{ADSS}) non conducteurs, éliminant toute ligne téléphonique ou coaxiale en cuivre susceptible d'acheminer des coups de foudre ou des IEM jusqu'à la grappe de calcul.
+\end{itemize}
+
+Par une adjacence stricte rigoureuse, des sécurités autonomes sans alimentation logicielle, une mémoire partagée isolée par lignes de cache et des coupures d'air physiques inflexibles, la Couche~1 met la matérialité du monde au service de la liberté humaine souveraine.

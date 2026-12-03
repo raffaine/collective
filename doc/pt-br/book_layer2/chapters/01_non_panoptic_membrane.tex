@@ -1,0 +1,217 @@
+\chapter{A Membrana Não Panóptica: Permeabilidade Seletiva, Silício Zephyr e Lacunas Físicas de Hardware}
+\label{ch:non-panoptic-membrane}
+
+\epigraph{Uma ferramenta convivial é aquela que dá a cada pessoa que a utiliza a maior oportunidade de enriquecer o ambiente com os frutos de sua própria visão\dots\ As ferramentas promovem convivialidade na medida em que podem ser facilmente usadas, por qualquer pessoa, com a frequência ou raridade desejada, para a realização de um propósito escolhido por quem as usa.}{--- \textcite{illich1973}}
+
+\section{O Limiar da Percepção e o Mandato Antipanóptico}
+\label{sec:l2-threshold-anti-panopticon}
+
+Na topologia constitucional de sete camadas da \textbf{Pilha Soberana}, a Camada~1 (Realidade Física) contém zero software, zero firmware e zero chaves criptográficas, respondendo unicamente à conservação da massa, do momento e da energia \parencite{georgescu1971,odum1971}. Acima dela, as Camadas~3 a~7 executam máquinas de estado discretas e endereçadas por conteúdo sobre livros-contábeis inteiros determinísticos de 64 bits, módulos WebAssembly isolados por capacidade, assinaturas de limiar e grafos semânticos JSON-LD. Entre a lama analógica contínua e ruidosa da Camada~1 e os invariantes criptográficos discretos da Camada~3 ergue-se a \textbf{Camada~2: A Membrana Ciberfísica}.
+
+Na autopoiese biológica, uma célula viva sobrevive apenas porque sua bicamada fosfolipídica exerce \textit{permeabilidade seletiva} \parencite{maturana1980,varela1979,margulis1998}. Uma parede impermeável mata o organismo de inanição por falta de exergia metabólica; uma abertura desprotegida permite que ruído e toxinas externas destruam a ordem homeostática interna. A Camada~2 cumpre exatamente esse dever biológico para um Nó Soberano:
+\begin{enumerate}
+    \item \textbf{A Membrana Interna (Telemetria Aferente):} Amostra gradientes de termopares em microvolts, quedas em \textit{shunts} de manganina, deslocamentos dielétricos capacitivos e vibrações acústicas de partição, condicionando-os através de barreiras galvânicas e filtros de Kalman em declarações inteiras de 64 bits do SI, dimensionalmente puras e assinadas em hardware, enviadas para cima por \path{/run/collective/ipc/l2_l3.sock}.
+    \item \textbf{A Membrana Externa (Atuação Eferente):} Recebe envelopes de atuação de 64 bytes com arrendamento em hardware (\texttt{ActuationEnvelopeV1}) descendo da Camada~4 via Camada~3 por \path{/run/collective/ipc/l3_l2.sock}, verifica cinco predicados físicos de segurança em tempo de hardware sub-milissegundo e aciona relés de estado sólido, pontes MOSFET e válvulas motorizadas por \path{/run/collective/ipc/l1_l2.sock}.
+\end{enumerate}
+
+\subsection{Erradicando o Panóptico Corporativo de IoT e a Deriva da ``Prova de Trabalho''}
+
+Antes de especificar um único amplificador ou barramento de campo, a Camada~2 impõe uma proibição constitucional absoluta (\texttt{CCI-2}): \textbf{a Membrana Ciberfísica sente máquinas, estoques materiais e fronteiras de partição espacial---nunca corpos humanos}.
+
+No capitalismo de plataforma tardio, sensores foram convertidos em armas contra trabalhadores e famílias \parencite{zuboff2019,han2015}. Leitores em centros de distribuição cronometravam idas ao banheiro; pulseiras biométricas monitoravam a variabilidade da frequência cardíaca; câmeras de visão computacional rastreavam a postura facial; e até protótipos descentralizados iniciais caíram na armadilha da ``Prova Criptográfica de Trabalho''---propondo acoplar sensores de efeito Hall e unidades de medição inercial (IMUs) de 6 graus de liberdade a ferramentas manuais para que um processador digital de sinais embarcado pudesse verificar a assinatura de esforço físico de um trabalhador e cunhar ``Tokens de Valor''.
+
+A especificação v3.2 do Conselho do Horizonte expurga permanentemente da Camada~2 a vigilância de trabalhadores por ``Prova de Trabalho'', os ``Tokens de Valor'' escalares, o rastreamento óptico de pessoas e a telemetria contínua de sinais vitais:
+\begin{itemize}
+    \item \textbf{Nenhuma Vigilância de Trabalhadores nem Assinaturas de Esforço:} A Camada~2 nunca verifica \textit{quem} segurou um ferro de solda nem com que força um marceneiro empurrou um serrote. Na Coletividade, a Prova de Guardião ($\Delta R_{i,\mathrm{bp}}(t)$ que alimenta o peso de votação unificado da Camada~5 $V_i(t) = 1 + R_i(t)$) é cunhada exclusivamente quando um fluxo BPMN ratificado na Camada~4 resolve uma necessidade comunitária verificada por transições objetivas de estado material ou termodinâmico nas Camadas~2 e~3 (por exemplo, uma cisterna cheia, uma retenção de pasteurização concluída ou uma placa de controle \textit{right-to-repair} aprovada nos diagnósticos \textit{hardware-in-the-loop}).
+    \item \textbf{Proibição de Transdutores Vestíveis no Corpo e Biométricos:} Nenhum sensor que meça frequência cardíaca, resposta galvânica da pele, eletroencefalografia, contagem de passos, direção do olhar ou respiração da cavidade torácica durante o sono é permitido em um barramento da Camada~2. Mesmo em suítes de santuário para pessoas idosas (\texttt{Scenario Phi}), a segurança apoia-se em telemetria ambiental não biométrica (consumo elétrico de aparelhos fixos, sensores hidro/térmicos no piso do banheiro e cordões táteis voluntários), jamais em monitoramento por radar não consensual de sinais vitais.
+    \item \textbf{Zeroização de Forma de Onda em Canais Acústicos e Ópticos:} Onde a Camada~2 mede a acústica de cômodos para aplicar arrendamentos de silêncio do Nó Envolvente (Capítulo~\ref{ch:enveloping-node-partition-sensing}), o buffer DMA $I^2S$ do microcontrolador converte amostras de Modulação por Densidade de Pulsos (PDM) imediatamente em centibéis escalares RMS (\texttt{cB}) e sobrescreve a memória da forma de onda com zeros antes que qualquer quadro possa entrar na pilha de rede. Voz humana e rostos são fisicamente inexistentes para o livro-contábil.
+\end{itemize}
+
+\begin{invariant}[Lei da Membrana de Hardware Não Panóptica (\texttt{CCI-2})]
+\label{inv:l2-non-panoptic}
+Seja $\mathcal{S}_{\mathrm{L2}}$ o conjunto de todos os registradores de telemetria expostos através de \path{/run/collective/ipc/l2_l3.sock} e \path{/dev/shm/oasis_telemetry}. Todo registrador $r \in \mathcal{S}_{\mathrm{L2}}$ deve representar um estado termodinâmico intensivo ou extensivo de uma máquina, de um lote de estoque material ou de uma fronteira arquitetônica de partição:
+\begin{equation}
+    \forall r \in \mathcal{S}_{\mathrm{L2}}: \quad \mathrm{Subject}(r) \in \{\text{\normalfont MachineTwin},\; \text{\normalfont MaterialStockLot},\; \text{\normalfont PartitionBoundary}\} \;\land\; \mathrm{BiometricOrIdentityBits}(r) = 0.
+    \label{eq:l2-non-panoptic}
+\end{equation}
+Qualquer imagem de firmware ou esquema de dispositivo que importe símbolos de identificação pessoal, rastreamento óptico facial ou de marcha, streaming de áudio bruto ou pontuação de esforço de trabalhador é rejeitada em tempo de compilação e pelo bootloader seguro de hardware do Zephyr.
+\end{invariant}
+
+\section{Adjacência Estrita de Sete Camadas e a Lista de Nove Daemons}
+\label{sec:l2-strict-adjacency-daemons}
+
+A Camada~2 nunca abre sockets diretamente para a Camada~4 (\texttt{col-execd}), Camada~5 (\texttt{col-kmsd}), Camada~6 (\texttt{col-commonsd} / \texttt{col-gatewayd}) ou Camada~7 (\texttt{col-adversaryd}). Todas as transições ascendentes e descendentes atravessam estritamente Unix Domain Sockets adjacentes (\texttt{AF\_UNIX} \texttt{SOCK\_SEQPACKET} com verificação de credenciais de kernel \texttt{SO\_PEERCRED}) dentro do runtime de nove daemons da Pilha Soberana (Tabela~\ref{tab:l2-nine-daemon-roster}).
+
+\begin{table}[htbp]
+\centering
+\caption{Topologia Canônica dos Nove Daemons da Pilha Soberana e Fronteiras de Socket da Camada~2 (v3.2).}
+\label{tab:l2-nine-daemon-roster}
+\footnotesize
+\begin{tabular}{@{}llllp{5.5cm}@{}}
+\toprule
+\textbf{Camada} & \textbf{Daemon POSIX} & \textbf{Socket Inferior} & \textbf{Socket Superior} & \textbf{Responsabilidade Ciberfísica Nuclear} \\
+\midrule
+\textbf{L7} & \texttt{col-adversaryd} & \texttt{l6\_l7.sock} & DMZ VLAN 40 & Carapaça jurídica tripartite, arbitragem de tarifas locais, rastreador de tributo por peças Estágio~I \& injetor de falhas de caos. \\
+\textbf{L6} & \texttt{col-gatewayd} & \texttt{l6\_gateway.sock} & TLS 1.3 \texttt{:8443} & Enquadramento de lentes em estilo HTTP (\textit{Despensa}, \textit{Oficina}, \textit{Padaria}, \textit{Forja}, \textit{Envelope}); guarda somente leitura \texttt{HTTP 405} em L1--L5. \\
+\textbf{L6} & \texttt{col-commonsd} & \texttt{l5\_l6.sock} & \texttt{l6\_l7.sock} & Daemon Semântico Local: Grafo Ontológico JSON-LD, normalizador SI de borda, compilador descendente \& decompilador de \textit{Semantic Diff}. \\
+\textbf{L5} & \texttt{col-kmsd} & \texttt{l4\_l5.sock} & \texttt{l5\_l6.sock} & Núcleo Constitucional: $V_i(t) = 1 + R_i(t)$, Quatro Pilares, Hipervisor de Nó Envolvente, Jurisprudência de Duas Velocidades \& remoção ZK de demanda. \\
+\textbf{L4} & \texttt{col-execd} & \texttt{l3\_l4.sock} & \texttt{l4\_l5.sock} & Orquestrador determinístico BPMN/WASM a $10\,\mathrm{Hz}$, Cascata de Adaptação de Hardware em 3 Níveis \& motor de Franqueamento Open-Source. \\
+\textbf{L4/3} & \texttt{col-swarmd} & \texttt{l3\_l4.sock} & IPC Malha P2P & Simulador de enxame P2P inteiro puro \texttt{SplitMix64}, roteador federado de tarefas sob Bloqueio Rígido Nível~3 \& gerador de arrendamentos de apetite de coorte. \\
+\textbf{L3} & \texttt{col-storaged} & \texttt{l2\_l3.sock} / \texttt{l3\_l2.sock} & \texttt{l3\_l4.sock} & Livro-contábil vetorial SI 64 bits (RocksDB + CRDTs Automerge), $\lambda_{\mathrm{ERC}}$, \texttt{thermodynamicProof}, arrendamentos anônimos \& retrofits de Guardião. \\
+\textbf{L2} & \texttt{col-telemetryd} & \texttt{l1\_l2.sock} & \texttt{l2\_l3.sock} / \texttt{l3\_l2.sock} & Membrana Ciberfísica (\texttt{col-membraned}, \texttt{col-sensord}, \texttt{col-actuated}): \texttt{HardwareAirgapFilter}, flags de frota 3 estágios \& intertravamentos $\mathbf{\Phi}$. \\
+\textbf{L2} & \texttt{col-meshd} & LoRa / Fibra / DTN & \texttt{l3\_l2.sock} & Rádio por pacotes Reticulum, fibra óptica OS2 \& transporte \textit{gossip} DTN veicular para deltas CRDT e pacotes das Bibliotecas Soberanas. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+No cluster principal de Computador de Placa Única (SBC) do nó (por exemplo, Rockchip RK3588 ou hospedeiro \texttt{x86\_64} reaproveitado), o \texttt{col-telemetryd} orquestra três processos trabalhadores separados por privilégios e confinados via \texttt{systemd} e capacidades Linux:
+\begin{itemize}
+    \item \textbf{\texttt{col-membraned} (Árbitro Central da Membrana):} Travado em RAM física via \texttt{mlockall(\allowbreak MCL\_CURRENT | MCL\_FUTURE)} sob prioridade \texttt{SCHED\_FIFO}~80 (\texttt{CAP\_IPC\_LOCK}). Gerencia os buffers circulares em memória compartilhada UHAI alinhados em cache, aplica o \texttt{HardwareAirgapFilter}, verifica vouchers \texttt{Lease\_CID} da Camada~3 em ordens descendentes \texttt{ActuationEnvelopeV1} e monitora o arrendamento de batimento cardíaco (\textit{heartbeat}) de $1.000\,\mathrm{ms}$ entre daemons em \path{/run/collective/ipc/l3_l2.sock}.
+    \item \textbf{\texttt{col-sensord} (Agregador de Barramento Aferente):} Restrito a \texttt{DeviceAllow=/dev/ttyUSB* rw} e \texttt{spidev*}. Consulta barramentos isolados CAN-FD e RS-485 Modbus RTU, executa filtragem inteira de Kalman, marca quadros com \textit{flags} de proveniência de hardware (\texttt{0x02}, \texttt{0x04}, \texttt{0x08}) e coordena a Agregação Merkle de Época \texttt{BLAKE2b} a $1\,\mathrm{Hz}$ com o elemento seguro \texttt{ATECC608A}.
+    \item \textbf{\texttt{col-actuated} (Supervisor Eferente de Intertravamento e PID):} Restrito a \texttt{gpiochip*} e \texttt{pwmchip*}. Avalia os cinco predicados físicos de invariância $\mathbf{\Phi}$ antes de energizar qualquer pino de saída, executa malhas PID com anti-windup por recálculo retroativo e derruba atuadores para estados de repouso à prova de falhas quando expira um arrendamento ou ocorre preempção de risco em Via Rápida.
+\end{itemize}
+
+\section{A Hierarquia de Microcontroladores em Três Níveis Sob Zephyr RTOS}
+\label{sec:l2-zephyr-mcu-hierarchy}
+
+Transdutores físicos não podem ser conectados diretamente a um processador de aplicações Linux multitarefa sem convidar instabilidade (\textit{jitter}) de escalonamento de kernel e falha catastrófica de ponto único. A Camada~2 distribui a inteligência de borda através de uma \textbf{Hierarquia de Microcontroladores em Três Níveis} (Tabela~\ref{tab:l2-mcu-taxonomy}), harmonizada em todos os 25 Cenários Soberanos.
+
+\begin{table}[htbp]
+\centering
+\caption{Taxonomia de Microcontroladores de Borda em Três Níveis para a Camada~2 sob Zephyr RTOS.}
+\label{tab:l2-mcu-taxonomy}
+\footnotesize
+\begin{tabular}{@{}p{2.3cm}p{2.8cm}p{3.4cm}p{5.2cm}@{}}
+\toprule
+\textbf{Nível de Silício} & \textbf{Componente de Referência} & \textbf{Núcleo, Memória e Clocks} & \textbf{Papel Ciberfísico na Camada 2} \\
+\midrule
+\textbf{Nível 1: Agregador em Tempo Real} & STMicroelectronics \texttt{STM32H743ZIT6} \parencite{st_stm32h743} & ARM Cortex-M7 @ $480\,\mathrm{MHz}$; $2\,\mathrm{MB}$ Flash; $1\,\mathrm{MB}$ SRAM ($128\,\mathrm{KB}$ DTCM zero-wait); $3 \times \text{ADCs } 16\text{-bit}$ & Agregação analógica de alta velocidade, arbitragem CAN-FD, regulação de microrrede 48V/220V/380V, diagnóstico FFT piezoelétrico de rolamentos e filtragem de Kalman em ponto fixo. \\
+\addlinespace[3pt]
+\textbf{Nível 2: Módulo de Bioma Distribuído} & Espressif \texttt{ESP32-S3-WROOM-1} / \texttt{ESP32-C6} (RISC-V) & Dual Xtensa LX7 @ $240\,\mathrm{MHz}$ (ou RV32IMAC); $512\,\mathrm{KB}$ SRAM; $8\,\mathrm{MB}$ Flash; coprocessador ULP ($< 10\,\mu\mathrm{A}$) & Matrizes de umidade do solo FDR na rizosfera, integradores de Arrhenius da cadeia fria em \textit{A Despensa}, monitores de SPL (\texttt{cB}) de fronteira do Nó Envolvente e placas de retrofit \textit{Right-to-Repair} Estágio~II. \\
+\addlinespace[3pt]
+\textbf{Nível 3: Resgate e Ponte PIO} & Raspberry Pi \texttt{RP2040} / \texttt{RP2350} (ARM/Hazard3 RISC-V) & Dual Cortex-M0+/M33 ou Hazard3 RISC-V @ $150\,\mathrm{MHz}$; $264\text{--}520\,\mathrm{KB}$ SRAM; $8\text{--}12\times$ máquinas de estado PIO & Decodificação bit-a-bit precisa em ciclos de \textit{Shims Parasitários de Camada~2} Estágio~I: leitores ópticos de displays de 7 segmentos, encoders rotativos Gray-code, barramentos 1-Wire e sucata serial legada. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Execução Determinística e Isolamento por MPU no Zephyr RTOS}
+
+SDKs proprietários de fabricantes e superloops improvisados em bare-metal são proibidos na Camada~2. Todo microcontrolador executa firmware de código aberto construído sobre o \textbf{Zephyr RTOS} \parencite{zephyr2024}, impondo três garantias respaldadas por hardware:
+\begin{enumerate}
+    \item \textbf{Abstração Imutável via Device Tree (\texttt{.dts}):} Multiplexadores de pinos, canais DMA, árvores de clock SPI/I$^2$C e linhas de interrupção são vinculados declarativamente via \texttt{DEVICE\_DT\_GET}. Durante um choque na cadeia de suprimentos de semicondutores (\texttt{Scenario Upsilon}) ou um retrofit \textit{Right-to-Repair} Estágio~II (\texttt{Scenario Pi}), os guardiões podem recompilar exatamente o mesmo código-fonte de telemetria e PID de um ARM Cortex-M7 para um microcontrolador aberto \texttt{riscv64}/\texttt{rv32imac} simplesmente trocando o arquivo overlay de Device Tree da placa.
+    \item \textbf{32 Faixas de Prioridade Preemptiva em Tempo Real:} Prioridades cooperativas não preemptíveis ($0\text{--}4$) são reservadas para disparos físicos de risco em Via Rápida (comparadores de sobrecorrente, cortes de emergência por entrada de água, aberturas de cadeado LOTO) com latência de interrupção no pior caso $< 2\,\mu\mathrm{s}$. \textit{Threads} preemptíveis de tempo real ($5\text{--}15$) executam manipuladores de conclusão de DMA do ADC, filtros de Kalman em ponto fixo e hashing Merkle \texttt{BLAKE2b}, enquanto o enquadramento de barramento de campo em segundo plano roda nas faixas de baixa prioridade ($16\text{--}31$).
+    \item \textbf{Partições de Unidade de Proteção de Memória em Hardware (\texttt{CONFIG\_USERSPACE=y}):} A MPU ARM/RISC-V divide a SRAM em três domínios de proteção isolados:
+    \begin{itemize}
+        \item \textit{Domínio~0 (Kernel Privilegiado e Barramento Criptográfico):} Abriga o microkernel Zephyr, ISRs de Watchdog e o driver I$^2$C isolado de $400\,\mathrm{kHz}$ que conversa com o coprocessador criptográfico \texttt{ATECC608A}. \textit{Threads} não privilegiadas possuem zero permissões de leitura ou escrita no Domínio~0.
+        \item \textit{Domínio~1 (Condicionamento Aferente e Piscina de Zeroização):} Executa escalonamento de ADC em ponto fixo, rastreamento de inovação de Kalman e integração acústica em centibéis $I^2S$ PDM. Buffers brutos de áudio PDM são mapeados exclusivamente dentro da área temporária do Domínio~1 e apagados imediatamente após o cálculo RMS.
+        \item \textit{Domínio~2 (Sandbox de Barramento de Campo Não Confiável e Parser de Shim Estágio~I):} Analisa quadros externos RS-485 Modbus RTU, cargas úteis CAN-FD e \textit{shims} de protocolo de eletrodomésticos sucateados em Estágio~I. Cercado por páginas de guarda de pilha da MPU em hardware, qualquer pacote malformado ou estouro de buffer no cabo de um aparelho sucateado dispara imediatamente uma falha de hardware \texttt{MemManage} que reinicia o Domínio~2 em $< 500\,\mu\mathrm{s}$ sem perturbar o suporte à vida do Domínio~0 nem a telemetria do Domínio~1.
+    \end{itemize}
+\end{enumerate}
+
+\section{Isolamento Galvânico e Imunidade em Barramentos Industriais de Campo}
+\label{sec:l2-galvanic-isolation}
+
+Em uma microrrede real de assentamento (\texttt{Scenario Alpha}, \texttt{Scenario Theta}), o chaveamento de um forno de indução de $5\,\mathrm{kW}$ ou a absorção de um transiente atmosférico durante uma tempestade de verão paulistana induz surtos de tensão em modo comum ($\mathrm{d}V/\mathrm{d}t > 50.000.000\,\mathrm{mV/\mu s}$) e elevações de potencial de terra entre a eletrônica de potência e os gabinetes lógicos. Cabeamento condutivo direto destrói o silício do microcontrolador e corrompe a telemetria.
+
+A Camada~2 exige \textbf{isolamento galvânico completo} através de toda fronteira com transdutor físico:
+\begin{itemize}
+    \item \textbf{Isoladores Digitais Capacitivos ($2,5\,\mathrm{kV}_{\mathrm{RMS}}$):} Todas as linhas lógicas SPI, UART e CAN-FD atravessam uma barreira dielétrica de dióxido de silício por meio de isoladores Texas Instruments \texttt{ISO7741} (tensão nominal contínua de $2,5\,\mathrm{kV}_{\mathrm{RMS}}$, suportabilidade a surto de $5,0\,\mathrm{kV}_{\mathrm{RMS}}$ conforme UL~1577 / IEC~60747-17 e Imunidade a Transientes de Modo Comum $> 100\,\mathrm{kV/\mu s}$).
+    \item \textbf{Ilhas de Alimentação CC-CC Isoladas ($3,0\,\mathrm{kV}_{\mathrm{DC}}$):} Estágios frontais de sensores são alimentados por conversores CC-CC isolados Murata \texttt{NXE2}, separando o terra do transdutor de campo (\texttt{ISO\_GND}) do terra lógico digital (\texttt{DGND}).
+    \item \textbf{Espinha Dorsal Industrial CAN-FD (ISO 11898-1:2015):} A telemetria intrapedial de alta velocidade e os sensores de partição do Nó Envolvente trafegam sobre CAN-FD \parencite{iso11898_2015} via controladores Microchip \texttt{MCP2518FD} e transceptores isolados \texttt{TCAN1042} (fase de arbitragem a $500\,\mathrm{kbps}$, fase de dados a $2,0\,\mathrm{Mbps}$, CRC em hardware de 21 bits e arbitragem bit a bit não destrutiva em que quadros de risco da Via Rápida portam prefixo CAN ID \texttt{0x001..0x01F}).
+    \item \textbf{RS-485 Modbus RTU Isolado à Prova de Falhas:} Sondas de solo na rizosfera (\texttt{soil\_probe\_v1}), caldeirões de indução (\texttt{culinary\_vessel\_v1}) e inversores industriais legados conectam-se por transceptores half-duplex Maxim \texttt{MAX14840E} (proteção ESD de $\pm 35\,\mathrm{kV}$ com polarização \textit{fail-safe} de pull-up/pull-down de $560\,\Omega$).
+\end{itemize}
+
+\section{Demarcação SITL Somente de Saída e o Filtro de Lacuna de Hardware (\texttt{CCI-1}, \texttt{SBR-5})}
+\label{sec:l2-hardware-airgap-filter}
+
+Uma correção arquitetônica crítica ratificada pelo Conselho do Horizonte no Entregável~\#2 (\texttt{CCI-1} e \texttt{SBR-5}) resolve a relação ontológica entre assentamentos físicos (\texttt{Camada 1a}) e o campo de provas de simulação Software-in-the-Loop (\texttt{SITL}) Oasis (\texttt{Camada 1b}).
+
+Rascunhos iniciais do volume principal descreveram erroneamente uma transição de fase ``Espelho Vivo'' (\textit{Living Mirror}) na qual o Oasis ingeriria telemetria física ao vivo a $60\,\mathrm{Hz}$ de residências reais por \path{/dev/shm/oasis_telemetry}. Esse modelo de ingestão bidirecional é \textbf{arquitetonicamente proibido}:
+\begin{enumerate}
+    \item \textbf{O Oasis (\texttt{Camada 1b}) É Estritamente um Produtor Unidirecional de Telemetria Simulada \texttt{0x01}:} O Oasis é um campo de provas autônomo em C++20 e uma bancada de teste canário de imersão do Cenário~Zero ($\ge 10.000$ \textit{ticks} determinísticos). Ele produz telemetria física sintética marcada com a \textit{flag} de proveniência \texttt{QUALITY\_SIMULATED = 0x01} no buffer circular UHAI livre de travas para que os daemons reais da Pilha Soberana (\texttt{col-telemetryd} $\to$ \texttt{col-storaged} $\to$ \texttt{col-execd} $\to$ \texttt{col-kmsd} $\to$ \texttt{col-commonsd}) possam ser testados contra estiagens severas no Cantareira, tempestades convectivas e falhas de hardware simuladas. O Oasis nunca ingere telemetria ao vivo de residências físicas.
+    \item \textbf{O Filtro de Lacuna de Hardware no \texttt{col-telemetryd}:} Reciprocamente, em um nó físico, quadros sintéticos de simulação (\texttt{0x01}) jamais podem receber permissão para energizar MOSFETs físicos reais, solenoides ou contatores de rede. Dentro de \path{src/daemons/col-telemetryd/airgap_filter.hpp}, o \texttt{HardwareAirgapFilter} inspeciona o registrador de 8 bits \texttt{quality\_flags} de cada quadro entrante antes que qualquer estado possa cruzar para os relés de atuação física da Camada de Abstração de Hardware (\texttt{HAL}).
+\end{enumerate}
+
+No Conselho do Horizonte v3.2, o \texttt{HardwareAirgapFilter} é estendido para discriminar tanto a lacuna física SITL quanto as \textbf{Flags de Proveniência da Frota de Hardware em Três Estágios} (Capítulos~\ref{ch:stage1-scavenged-shims}--\ref{ch:stage3-open-spec-twins}), conforme formalizado na Listagem~\ref{lst:l2-airgap-filter-v50}.
+
+\begin{lstlisting}[language=C++,caption={\texttt{HardwareAirgapFilter} endurecido v3.2 impondo isolamento SITL \texttt{0x01} somente de saída e discriminação de proveniência da frota de hardware em 3 estágios no \texttt{col-telemetryd}.},label={lst:l2-airgap-filter-v50}]
+#pragma once
+#include <cstdint>
+#include <string_view>
+
+namespace collective::layer2 {
+
+// Flags Canônicas de Proveniência UHAI e Qualidade de Frota v3.2 / v5.0
+inline constexpr uint8_t QUALITY_SIMULATED          = 0x01; // Camada 1b Oasis SITL (Bloqueio Airgap!)
+inline constexpr uint8_t QUALITY_OPEN_SPEC_NATIVE   = 0x02; // Estágio III Nativo Open-Spec (+/- 50 bp)
+inline constexpr uint8_t QUALITY_SCAVENGED_L7_SHIM  = 0x04; // Estágio I Shim Parasitário L2 (+/- 1500 bp)
+inline constexpr uint8_t QUALITY_RETROFIT_HYBRID    = 0x08; // Estágio II Right-to-Repair (+/- 350 bp)
+
+enum class AirgapDecision : uint8_t {
+    ACCEPTED_STAGE3_OPEN_SPEC_NATIVE       = 0, // 0x02: Gêmeo preditivo pleno, incerteza +/- 50 bp
+    ACCEPTED_STAGE2_RETROFIT_HYBRID        = 1, // 0x08: Retrofit com MCU aberto em carcaça resgatada
+    ACCEPTED_STAGE1_SCAVENGED_L7_SHIM      = 2, // 0x04: Shim parasitário de garra/termistor (alta incerteza)
+    DROPPED_SIMULATED_SECURITY_VIOLATION   = 3, // 0x01: Quadro sintético Oasis SITL barrado do HAL
+    DROPPED_INVALID_FLAG                   = 4  // Byte de proveniência não reconhecido ou corrompido
+};
+
+struct AirgapFilterStatsV50 {
+    uint64_t total_inspected{0};
+    uint64_t accepted_stage3_native{0};
+    uint64_t accepted_stage2_hybrid{0};
+    uint64_t accepted_stage1_shimmed{0};
+    uint64_t dropped_simulated{0};
+    uint64_t dropped_invalid{0};
+};
+
+class HardwareAirgapFilterV50 {
+public:
+    constexpr HardwareAirgapFilterV50() noexcept = default;
+
+    [[nodiscard]] constexpr AirgapDecision Evaluate(uint8_t quality_flag) noexcept {
+        stats_.total_inspected++;
+        switch (quality_flag) {
+            case QUALITY_OPEN_SPEC_NATIVE:
+                stats_.accepted_stage3_native++;
+                return AirgapDecision::ACCEPTED_STAGE3_OPEN_SPEC_NATIVE;
+            case QUALITY_RETROFIT_HYBRID:
+                stats_.accepted_stage2_hybrid++;
+                return AirgapDecision::ACCEPTED_STAGE2_RETROFIT_HYBRID;
+            case QUALITY_SCAVENGED_L7_SHIM:
+                stats_.accepted_stage1_shimmed++;
+                return AirgapDecision::ACCEPTED_STAGE1_SCAVENGED_L7_SHIM;
+            case QUALITY_SIMULATED:
+                stats_.dropped_simulated++;
+                return AirgapDecision::DROPPED_SIMULATED_SECURITY_VIOLATION;
+            default:
+                stats_.dropped_invalid++;
+                return AirgapDecision::DROPPED_INVALID_FLAG;
+        }
+    }
+
+    [[nodiscard]] constexpr bool IsAuthorizedForPhysicalHal(uint8_t quality_flag) noexcept {
+        const auto d = Evaluate(quality_flag);
+        return d == AirgapDecision::ACCEPTED_STAGE3_OPEN_SPEC_NATIVE ||
+               d == AirgapDecision::ACCEPTED_STAGE2_RETROFIT_HYBRID  ||
+               d == AirgapDecision::ACCEPTED_STAGE1_SCAVENGED_L7_SHIM;
+    }
+
+    [[nodiscard]] static constexpr int64_t DiagnosticUncertaintyBp(uint8_t quality_flag) noexcept {
+        switch (quality_flag) {
+            case QUALITY_OPEN_SPEC_NATIVE:  return 50;    // +/- 0,50%
+            case QUALITY_RETROFIT_HYBRID:   return 350;   // +/- 3,50%
+            case QUALITY_SCAVENGED_L7_SHIM: return 1'500; // +/- 15,00%
+            default:                        return 10'000;
+        }
+    }
+
+    [[nodiscard]] constexpr const AirgapFilterStatsV50& GetStats() const noexcept { return stats_; }
+
+private:
+    AirgapFilterStatsV50 stats_{};
+};
+
+} // namespace collective::layer2
+\end{lstlisting}
+
+Por meio do \texttt{HardwareAirgapFilterV50}, o \texttt{col-telemetryd} garante duas propriedades simultâneas: primeiro, nenhum pacote sintético \texttt{0x01} oriundo de um teste canário do Oasis jamais poderá fechar um relé físico no chão do assentamento; segundo, toda amostra física autêntica (\texttt{0x02}, \texttt{0x04}, \texttt{0x08}) transporta sua faixa exata de incerteza metrológica ($\pm 50\,\mathrm{bp}$, $\pm 350\,\mathrm{bp}$ ou $\pm 1.500\,\mathrm{bp}$) para cima até as Camadas~3 e~4.

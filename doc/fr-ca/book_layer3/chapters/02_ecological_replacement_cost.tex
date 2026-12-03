@@ -1,0 +1,156 @@
+\chapter{Coût de remplacement écologique ($\lambda_{\mathrm{ERC}}$) et convergence modulaire émergente}
+\label{ch:erc-modular-convergence}
+
+\epigraph{Les marchés capitalistes fabriquent quinze socles de batteries incompatibles et vingt bacs de plastique sur mesure non parce que le savoir-faire humain exige une telle dispersion, mais parce que l'incompatibilité artificielle demeure le moyen le moins coûteux de fabriquer des coûts de transfert et de capter des rentes sur les pièces de rechange tout en refilant la facture entropique à la biosphère.}{---Dialogue 8 du Conseil de l'Horizon (\texttt{D8}), \textit{L'Architecture du Temps Illimité}}
+
+\section{Pourquoi les marchés de Couche~7 fragmentent le matériel et comment le commun converge sans bureaucratie}
+\label{sec:ch2-market-fragmentation}
+
+Quiconque parcourt un entrepôt d'électroménagers de consommation du XX\textsuperscript{e}~siècle se heurte à un paradoxe saisissant. Des milliers de marques fabriquent des réfrigérateurs domestiques, des perceuses d'atelier, des bacs alimentaires et des raccords d'irrigation agricole. Pourtant, presque aucun de leurs sous-ensembles n'est interopérable. Chaque manufacturier moule un verrou de batterie propriétaire, impose un pas de filetage singulier ou une vis Torx de sécurité, noie sa carte de commande dans une résine époxy et calibre ses bacs de rangement quelques millimètres plus larges ou plus étroits que ceux de ses concurrents.
+
+Les défenseurs de la concurrence marchande attribuent souvent à tort cette fragmentation au «~libre choix du consommateur~». Dans la réalité physique, comme l'ont analysé K.~William Kapp et Nicholas Georgescu-Roegen, la fragmentation matérielle propriétaire est un instrument d'\textbf{extraction de rente par externalisation de l'entropie} \parencite{kapp1950social,georgescu1971}. Dans une entreprise de Couche~7, concevoir une cartouche incompatible ou une fixation hors norme atteint simultanément deux objectifs comptables~: cela verrouille l'acheteur dans une filière monopolistique de pièces de rechange à marge élevée, et cela rejette l'exergie incorporée des équipements mis au rebut prématurément vers les sites d'enfouissement municipaux et les écosystèmes planétaires.
+
+À l'inverse, le socialisme étatique du XX\textsuperscript{e}~siècle a tenté de résoudre la fragmentation matérielle par des ministères centraux de normalisation dictant par décret des extrants industriels uniformes \parencite{scott1998}. Cette approche bureaucratique étouffait l'expérimentation locale (\textit{montage}) et figeait des plans obsolètes, faute de boucle de rétroaction thermodynamique ascendante permettant de comparer une variante locale à un modèle établi.
+
+Dans les Dialogues~6 et~8 (\texttt{D6}, \texttt{D8}), le Conseil de l'Horizon a tranché ce dilemme grâce à un mécanisme purement thermodynamique en Couche~3~: le \textbf{coût de remplacement écologique ($\lambda_{\mathrm{ERC}}$)}. En comptabilisant du berceau au berceau l'exergie incorporée totale et l'amortissement d'outillage de chaque composant en microjoules canoniques (\texttt{uJ}), la Couche~3 entraîne une convergence volontaire et décentralisée vers des standards modulaires ouverts --- tels que \textbf{les bacs Gastronorm GN~1/1}, \textbf{les bacs Euro ISO $600 \times 400\,\mathrm{mm}$} et \textbf{les fixations métriques M6/M8} --- par simple descente de gradient thermodynamique.
+
+\section{Formulation mathématique du coût de remplacement écologique sur le cycle de vie ($\lambda_{\mathrm{ERC}}$)}
+\label{sec:ch2-erc-math}
+
+Chaque composant physique, contenant, fixation ou sous-ensemble mécanique $c$ enregistré dans le Graphe ontologique porte une écriture rigoureuse d'exergie de cycle de vie dans \texttt{col-storaged}.
+
+\begin{definition}[Coût de remplacement écologique d'un composant $\lambda_{\mathrm{ERC}}(c)$]
+\label{def:ch2-component-erc}
+Pour tout composant ou sous-ensemble physique $c$, son \textbf{coût de remplacement écologique} par cycle $\lambda_{\mathrm{ERC}}(c)$ (exprimé en microjoules entiers, \texttt{uJ}) est défini sur l'ensemble de son cycle de vie du berceau au berceau comme~:
+\begin{equation}
+\lambda_{\mathrm{ERC}}(c) = \frac{E_{\mathrm{embodied}}(c) + E_{\mathrm{transport}}(c) - E_{\mathrm{recoverable\_stock}}(c)}{N_{\mathrm{lifecycle\_cycles}}(c)} + \frac{E_{\mathrm{retooling\_amortized}}(c)}{N_{\mathrm{fleet\_reuse\_cycles}}(c)}
+\label{eq:ch2-erc-lifecycle}
+\end{equation}
+ou, lorsqu'il est évalué par événement de remplacement unitaire au sein d'une flotte partageant une matrice d'outillage ou une bibliothèque de gabarits commune~:
+\begin{equation}
+\Lambda_{\mathrm{ERC\_event}}(c) = E_{\mathrm{embodied}}(c) + E_{\mathrm{transport}}(c) + \frac{E_{\mathrm{retooling\_amortized}}(c)}{N_{\mathrm{reuse\_cycles}}(c)} - E_{\mathrm{recoverable\_stock}}(c)
+\label{eq:ch2-erc-event}
+\end{equation}
+où~:
+\begin{itemize}
+    \item $E_{\mathrm{embodied}}(c) \in \mathbb{Z}_{\ge 0}$ est l'exergie cumulée de fusion, de synthèse et d'usinage (\texttt{uJ}) nécessaire pour produire le composant $c$ à partir de matière première~;
+    \item $E_{\mathrm{transport}}(c) \in \mathbb{Z}_{\ge 0}$ est l'exergie cinétique de transport (\texttt{uJ}) dépensée le long des corridors de fret BPVP de Couche~3 pour acheminer $c$ ou ses précurseurs bruts jusqu'au nœud local~;
+    \item $E_{\mathrm{retooling\_amortized}}(c) \in \mathbb{Z}_{\ge 0}$ est l'exergie fixe investie dans la fabrication des moules, matrices d'estampage, montages CNC et gabarits de calibrage requis pour fabriquer $c$~;
+    \item $N_{\mathrm{reuse\_cycles}}(c) \in \mathbb{Z}_{\ge 1}$ est le nombre total de cycles de service sur la durée de vie (et d'instances de réutilisation inter-scénarios) sur lesquels le composant $c$ et sa matrice d'outillage sont amortis à travers l'établissement et la fédération~;
+    \item $E_{\mathrm{recoverable\_stock}}(c) \in [0, E_{\mathrm{embodied}}(c)]$ est l'exergie incorporée vérifiée qui est récupérée lorsque $c$ arrive en fin de service et est démonté, refondu ou réaffecté comme intrant local (\texttt{Scénario Mu} et \texttt{Scénario Thêta}).
+\end{itemize}
+\end{definition}
+
+\subsection{Théorème : Convergence émergente vers la géométrie modulaire ouverte}
+
+Comparons deux spécifications candidates de contenants pour transporter des aliments préparés entre une serre solaire passive de quartier (\texttt{Scénario Êta}), une cuisine collective (\texttt{Scénario Gamma}), un dépôt de livraison à triporteurs hivernaux (\texttt{Scénario Bêta}) et une chambre froide ou caveau résidentiel à Montréal~:
+\begin{enumerate}
+    \item \textbf{Candidat A ($c_{\mathrm{bespoke}}$) :} Un bac propriétaire en polycarbonate moulé par injection aux dimensions sur mesure ($487 \times 293\,\mathrm{mm}$) qui ne glisse que dans le refroidisseur rapide d'un seul fournisseur. Son exergie de moule $E_{\mathrm{retooling}}$ s'amortit sur un lot minuscule ($N_{\mathrm{reuse\_cycles}} \approx 150$), son polymère fissuré ne peut être remoulé localement en plastique de qualité alimentaire ($E_{\mathrm{recoverable\_stock}} \approx 0$), et chaque relais oblige à transvaser les aliments dans un autre contenant (ajoutant eau de lavage et exergie thermique à chaque frontière).
+    \item \textbf{Candidat B ($c_{\mathrm{GN}}$) :} Un \textbf{bac Gastronorm GN~1/1 standard ouvert ($530 \times 325\,\mathrm{mm}$)} en acier inoxydable $304$/$316$ estampé sur des matrices biorégionales partagées (\texttt{Scénario Thêta}). Le même bac GN~1/1 glisse directement de la station de lavage des récoltes vers le caisson isolé Euro-bac ($600 \times 400\,\mathrm{mm}$) du triporteur à pneus cloutés, puis dans les glissières du four mixte à vapeur de la boulangerie, sur le comptoir de maintien au chaud et dans le lave-vaisselle assainisseur sur $N_{\mathrm{reuse\_cycles}} \ge 25\,000$ cycles, avec $E_{\mathrm{recoverable\_stock}} \ge 0{,}92\,E_{\mathrm{embodied}}$ par refonte par induction en fin de vie.
+\end{enumerate}
+
+\begin{theorem}[Descente de gradient thermodynamique vers les normes modulaires ouvertes]
+\label{thm:ch2-modular-convergence}
+Soit $\mathcal{W}$ tout flux BPMN de Couche~4 dont le solveur de réseau de Petri (\texttt{col-execd}) choisit parmi des archétypes de composants fonctionnellement équivalents $\{c_1, \dots, c_m\}$ dans le Graphe ontologique de manière à minimiser l'exergie totale du flux~:
+\begin{equation}
+J(c_k) = E_{\mathrm{direct}}(\mathcal{W}, c_k) + \lambda_{\mathrm{ERC}}(c_k)
+\label{eq:ch2-objective}
+\end{equation}
+Chaque fois qu'un archétype modulaire ouvert $c^{\star}$ interopère à travers $M \gg 1$ flux de scénarios distincts (multipliant $N_{\mathrm{reuse\_cycles}}(c^{\star}) \propto M$ et éliminant les pertes de transvasement et de reconditionnement entre étapes $\Delta E_{\mathrm{transfer}} > 0$) et permet une récupération de matière en boucle fermée ($E_{\mathrm{recoverable\_stock}}(c^{\star}) \to E_{\mathrm{embodied}}(c^{\star})$), son coût de remplacement écologique par cycle satisfait~:
+\begin{equation}
+\lambda_{\mathrm{ERC}}(c^{\star}) \ll \lambda_{\mathrm{ERC}}(c_{\mathrm{bespoke}}) \implies J(c^{\star}) < J(c_{\mathrm{bespoke}})
+\end{equation}
+Par conséquent, des nœuds indépendants consultant les classements empiriques de lignées en Couche~6 (\texttt{collective:thermodynamicProof}) convergent volontairement vers $c^{\star}$ sans aucune directive de planification centrale.
+\end{theorem}
+
+\begin{table}[htbp]
+\centering
+\caption{Comparaison empirique de $\lambda_{\mathrm{ERC}}$ en Couche~3 : fragmentation propriétaire de Couche~7 vs standards modulaires ouverts du Collectif}
+\label{tab:ch2-erc-comparison}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llllrr@{}}
+\toprule
+\textbf{Domaine fonctionnel} & \textbf{Artefact sur mesure L7} & \textbf{Standard ouvert du Collectif} & \textbf{Géométrie SI clé} & \textbf{$\lambda_{\mathrm{ERC}}$ L7 / cycle} & \textbf{$\lambda_{\mathrm{ERC}}$ ouvert / cycle} \\
+\midrule
+Culinaire \& Chaîne du froid & Bac polycarbonate propriétaire & \textbf{Bac Gastronorm GN 1/1} (inox 316) & $530 \times 325 \times 65\,\mathrm{mm}$ & $142\,000\,000\,\mu\mathrm{J}$ & $1\,850\,000\,\mu\mathrm{J}$ ($76\times$ moindre) \\
+Transit \& Logistique & Caisse plastique sur mesure / jetable & \textbf{Euro-bac ISO} (PEHD recyclé) & $600 \times 400 \times 220\,\mathrm{mm}$ & $310\,000\,000\,\mu\mathrm{J}$ & $4\,200\,000\,\mu\mathrm{J}$ ($73\times$ moindre) \\
+Assemblage mécanique & Clip collé / vis propriétaire & \textbf{Vis à six pans creux ISO M6 / M8} & Pas de $6{,}0\,\mathrm{mm}$ / $8{,}0\,\mathrm{mm}$ & $18\,500\,000\,\mu\mathrm{J}$ & $95\,000\,\mu\mathrm{J}$ ($194\times$ moindre) \\
+Roulements rotatifs & Moyeu scellé et noyé dans la résine & \textbf{Roulement emmanché ISO 608 / 6204} & $8 \times 22 \times 7\,\mathrm{mm}$ / $20 \times 47\,\mathrm{mm}$ & $890\,000\,000\,\mu\mathrm{J}$ & $11\,400\,000\,\mu\mathrm{J}$ ($78\times$ moindre) \\
+Distribution CC & Socle batterie 18V/20V verrouillé par marque & \textbf{Bus ouvert 48V Anderson / Euro-Bus} & $48\,000\,\mathrm{mV}$ CC nominal & $1\,450\,000\,000\,\mu\mathrm{J}$ & $24\,000\,000\,\mu\mathrm{J}$ ($60\times$ moindre) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{Le pare-feu asymptotique de régénération écologique pour les puits vivants}
+\label{sec:ch2-ecological-firewall}
+
+Alors que l'équation~\eqref{eq:ch2-erc-lifecycle} régit les outils et contenants manufacturés, la Couche~3 veille aussi sur les stocks biorégionaux vivants du bassin du Saint-Laurent --- aquifères du bouclier laurentien et des basses-terres, peuplements d'érablières et taillis de régénération (\texttt{Scénario Êta}), humus des terres noires agricoles de Montérégie et gisements d'argile minérale (\texttt{Scénario Mu}). Si un établissement prélevait du bois d'œuvre ou de l'eau souterraine à un coût exergétique linéaire plat jusqu'à $100\,\%$ de la capacité de charge, une sécheresse estivale soudaine, une crise du verglas ou une infestation comme l'agrile du frêne ferait basculer l'écosystème au-delà d'un seuil irréversible \parencite{rockstrom2009safe,holling1973}.
+
+Pour prévenir le dépassement écologique sans dépendre de paniques parlementaires tardives, \texttt{col-storaged} couple le $\lambda_{\mathrm{ERC}}$ des composants à un \textbf{pare-feu asymptotique de régénération biorégionale} $\Psi_{\mathrm{regen}}(U_{\mathrm{bp}})$. Soit $E_{\mathrm{extracted}}$ le prélèvement cumulé sur la fenêtre de régénération et $C_{\max}$ la capacité de charge régénérative vérifiée par les capteurs de Couche~2 (mise à jour via piézomètres de forage, capteurs de flux de sève et relevés LiDAR de biomasse du couvert forestier). Définissons le taux d'utilisation en points de base~:
+\begin{equation}
+U_{\mathrm{bp}} = \left\lfloor \frac{10\,000 \cdot E_{\mathrm{extracted}}}{C_{\max}} \right\rfloor \in [0, 10\,000\,\mathrm{bp}]
+\label{eq:ch2-utilization-bp}
+\end{equation}
+Plutôt que d'autoriser les prélèvements jusqu'à $10\,000\,\mathrm{bp}$, le Nœud Enveloppant du bassin versant biorégional fixe un plancher constitutionnel strict de réserve écologique $F_{\mathrm{eco},\mathrm{bp}}$ (typiquement $U_{\mathrm{ceil},\mathrm{bp}} = 7\,500\,\mathrm{bp}$, réservant $25\,\%$ de la capacité régénérative à l'autorenouvellement écologique non humain). À mesure que $U_{\mathrm{bp}} \to U_{\mathrm{ceil},\mathrm{bp}}$, le multiplicateur effectif de coût de remplacement écologique croît hyperboliquement en points de base entiers déterministes~:
+\begin{equation}
+\lambda_{\mathrm{ERC}}^{\mathrm{living}}(U_{\mathrm{bp}}) = \lambda_{\mathrm{ERC},0} \cdot \left\lfloor \frac{U_{\mathrm{ceil},\mathrm{bp}}^2}{\max\bigl(1,\; U_{\mathrm{ceil},\mathrm{bp}}^2 - U_{\mathrm{bp}}^2\bigr)} \right\rfloor
+\label{eq:ch2-hyperbolic-firewall}
+\end{equation}
+À faible utilisation de récolte ($U_{\mathrm{bp}} = 2\,000\,\mathrm{bp}$), le multiplicateur reste proche de l'unité ($\approx 1{,}07\times$). Lorsque le prélèvement s'approche du plafond de réserve écologique ($U_{\mathrm{bp}} \to 7\,450\,\mathrm{bp}$), $\lambda_{\mathrm{ERC}}^{\mathrm{living}}$ bondit d'un facteur $75\times$, amenant automatiquement le solveur à exergie minimale de la Couche~4 à basculer les flux vers des stocks récupérés (\texttt{Scénario Mu}) ou des intrants abondants de substitution bien avant le déclenchement du verrouillage matériel strict à $U_{\mathrm{bp}} = U_{\mathrm{ceil},\mathrm{bp}}$.
+
+\begin{lstlisting}[language=C++,caption={Calcul entier déterministe du coût de remplacement écologique ($\lambda_{\mathrm{ERC}}$) et pare-feu asymptotique de régénération dans \texttt{col-storaged}.},label={lst:ch2-erc-calc}]
+#pragma once
+#include <cstdint>
+#include <algorithm>
+
+namespace collective::l3 {
+
+struct alignas(64) ComponentLifecycleErcSpecV50 {
+    uint64_t component_archetype_cid{0};     // [0..7]   ex. cid:gn_1_1_pan_316ss ou cid:iso_m6_cap_screw
+    int64_t  embodied_exergy_uj{0};          // [8..15]  Exergie incorporee de fonte + formage (uJ)
+    int64_t  transport_exergy_uj{0};         // [16..23] Exergie de livraison fret BPVP (uJ)
+    int64_t  retooling_die_exergy_uj{0};     // [24..31] Exergie de fabrication de moule/matrice partage (uJ)
+    int64_t  recoverable_stock_exergy_uj{0}; // [32..39] Recuperation en boucle fermee par refonte/recyclage (uJ)
+    int64_t  expected_service_cycles{1};     // [40..47] Cycles de service du composant (>= 1)
+    int64_t  fleet_die_reuse_cycles{1};      // [48..55] Total d'unites/cycles partageant la matrice (>= 1)
+    uint32_t modular_standard_class{0};      // [56..59] 1=Gastronorm, 2=ISO_EuroTote, 3=ISO_Metric_M6_M8
+    uint32_t reserved_pad{0};                // [60..63] Alignement sur ligne de cache de 64 octets
+};
+static_assert(sizeof(ComponentLifecycleErcSpecV50) == 64,
+              "ComponentLifecycleErcSpecV50 must be exactly 64 bytes.");
+
+[[nodiscard]] constexpr int64_t ComputeEcologicalReplacementCostPerCycleUj(
+    const ComponentLifecycleErcSpecV50& spec) noexcept {
+    const int64_t service_cycles = (spec.expected_service_cycles > 0) ? spec.expected_service_cycles : 1;
+    const int64_t die_cycles     = (spec.fleet_die_reuse_cycles > 0) ? spec.fleet_die_reuse_cycles : 1;
+
+    const int64_t gross_material_uj = spec.embodied_exergy_uj + spec.transport_exergy_uj;
+    const int64_t net_unrecovered_uj = (gross_material_uj > spec.recoverable_stock_exergy_uj)
+        ? (gross_material_uj - spec.recoverable_stock_exergy_uj)
+        : 0;
+
+    const int64_t amortized_material_uj = (net_unrecovered_uj + service_cycles - 1) / service_cycles;
+    const int64_t amortized_tooling_uj  = (spec.retooling_die_exergy_uj + die_cycles - 1) / die_cycles;
+    return amortized_material_uj + amortized_tooling_uj;
+}
+
+[[nodiscard]] constexpr int64_t ApplyAsymptoticEcologicalFirewallUj(
+    int64_t base_erc_uj,
+    int64_t current_extraction_bp,
+    int64_t ecological_ceiling_bp = 7'500) noexcept {
+    if (base_erc_uj <= 0 || ecological_ceiling_bp <= 0) {
+        return 0;
+    }
+    if (current_extraction_bp >= ecological_ceiling_bp) {
+        return INT64_MAX / 4; // Barriere stricte de reserve ecologique declenchee
+    }
+    const int64_t u_bp   = (current_extraction_bp > 0) ? current_extraction_bp : 0;
+    const int64_t ceil2  = ecological_ceiling_bp * ecological_ceiling_bp;
+    const int64_t denom  = std::max<int64_t>(1, ceil2 - (u_bp * u_bp));
+    return (base_erc_uj * ceil2) / denom;
+}
+
+} // namespace collective::l3
+\end{lstlisting}

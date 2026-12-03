@@ -1,0 +1,93 @@
+\chapter{Roteiros das Ondas A e B no Livro-Contábil (\texttt{Zero}, \texttt{Tau}, \texttt{Sigma}, \texttt{Gamma}, \texttt{Alpha}, \texttt{Beta})}
+\label{ch:waves-a-and-b}
+
+\epigraph{Antes que um assentamento possa federar-se através de uma bacia hidrográfica, ele precisa provar que seu software consegue adormecer sem ser sequestrado, que sua cozinha consegue assar para quarenta vizinhos sem rastrear seus fins de semana, e que sua oficina consegue resgatar uma fresadora CNC garimpada do exílio proprietário.}{---Síntese do Conselho do Horizonte, Ondas A \& B (Estágios 1A \& 1B)}
+
+\section{Visão Geral das Ondas A e B (Estágios de Maturidade 1A e 1B)}
+\label{sec:ch10-overview}
+
+A Parte~II desta monografia acompanha como os nove primitivos nucleares da Camada~3 estabelecidos na Parte~I operam ao longo de todos os \textbf{25 Cenários Soberanos Reorganizados} (\texttt{docs/03\_SCENARIOS.md}). Começamos neste capítulo pela \textbf{Onda~A (Estágio~1A: Semente Doméstica / Meta-Infraestrutura Fundacional)}---composta pelos cenários \texttt{SCN-ZERO-SOFTWARE}, \texttt{SCN-TAU-GENESIS} e \texttt{SCN-SIGMA-BURNOUT}---e pela \textbf{Onda~B (Estágio~1B: Metabolismo de Malha de Vizinhança)}---composta por \texttt{SCN-GAMMA-KITCHEN}, \texttt{SCN-ALPHA-FAB} e \texttt{SCN-BETA-TRANSIT}.
+
+\begin{table}[htbp]
+\centering
+\caption{Matriz de Vínculo no Livro-Contábil da Camada~3 (Conselho do Horizonte v3.2) para a Onda~A (Estágio~1A) e a Onda~B (Estágio~1B)}
+\label{tab:ch10-wave-ab-matrix}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lllll@{}}
+\toprule
+\textbf{ID \& Slug do Cenário} & \textbf{Regime $N_s$ \& $V_i(t)$} & \textbf{Lentes Ativas da Camada 6} & \textbf{Contrato de Fronteira do Nó Envolvente} & \textbf{Registros Nucleares da Camada 3 \& Progressão de Hardware} \\
+\midrule
+\textbf{\texttt{SCN-ZERO-SOFTWARE}} (\texttt{zero\_software}) & $N_s = 1 \to 12$; Assíntota do \TeX{} $R_i \to 0, B=1$ & \textit{Estúdio de Forja do Cenário Zero} & Envolvente do Armário de Servidor: \texttt{4200 cB}, \texttt{450.000 mW}, \texttt{+2000 mK} & \texttt{MerkleArtifactRecord} de 3 construtores (32B); recuperação hidrônica de calor residual $\ge 8.000\,\mathrm{bp}$ (\texttt{uJ}); proveniência de diff por Deriva de Substrato. \\
+\textbf{\texttt{SCN-TAU-GENESIS}} (\texttt{tau\_genesis}) & $N_s = 1 \to 4$ domicílio ($B=1$ desde o Dia~0) & \textit{A Despensa} + \textit{A Oficina} + \textit{Envolvente} & Envolvente da Casa no Lote~402 (SP): \texttt{5500/3800 cB}, \texttt{9.600.000 mW} & Boot limpo no Dia~1; reserva $\Phi_0$ de \texttt{R\$~100.000} (\texttt{2'000'000 cents}); importação chave-na-mão; sobrecarga de adaptação L7 do Estágio~I (\texttt{mW}). \\
+\textbf{\texttt{SCN-SIGMA-BURNOUT}} (\texttt{sigma\_burnout}) & $N_s = 1 \to 6$; $B=1$ preservado no descanso & \textit{A Oficina} + \textit{A Despensa} (Triagem Calma) & Escudo Silencioso de Santuário: teto \texttt{3800 cB}, 0 alertas não emergenciais & \texttt{AttemptTokenizeBaselineCare() == false}; recibos de alívio de carga por esgotamento; \textbf{Libertação Zero-Stat} Estágio~I$\to$III. \\
+\textbf{\texttt{SCN-GAMMA-KITCHEN}} (\texttt{gamma\_kitchen}) & $N_s = 5$ padeiros $\neq N_p = 500$ comensais (divisão 85/15) & \textit{A Despensa} + \textit{Lente da Padaria de Duplo Loop / Cozinha Solidária} & Envolvente da Lareira Térrea: \texttt{6800 cB}, \texttt{6.000.000 mW}, \texttt{+4500 mK} & \texttt{AnonymousAppetiteLeaseV50} (expiração por TTL em desvios); \texttt{PantryPerishableBatchV50}; $\lambda_{\mathrm{ERC}}$ de cuba \texttt{GN 1/1}; retrofit PID de forno Estágio~II. \\
+\textbf{\texttt{SCN-ALPHA-FAB}} (\texttt{alpha\_fabrication}) & $N_s = 1 \to 6$ operadores; escada do Pilar~II & \textit{Lente da Oficina} (desgaste por ciclos duráveis) & Envolvente de Galpão Industrial: \texttt{8500/5000 cB}, \texttt{4.500.000 mW} & \texttt{WorkshopDurableToolTwinV50}; \texttt{ProofOfStewardshipRetrofitRecordV50} (CNC Estágio~I $\to$ RISC-V aberto Estágio~II); $\lambda_{\mathrm{ERC}}$ métrico \texttt{M6}/\texttt{M8}. \\
+\textbf{\texttt{SCN-BETA-TRANSIT}} (\texttt{beta\_transit}) & $N_s = 6 \to 25$ entregadores/mecânicos ($N \gg 2$) & \textit{A Oficina} + \textit{Lente de Apetite Logístico} & Envolvente de Rua e Pátio: \texttt{8200 cB}, alimentador \texttt{mW}, guia \texttt{mm} & \texttt{PairwiseBccChannel} multi-salto e recibos de frete HTLC; contratos de caixas \texttt{ISO 600x400 mm}; retrofit de BMS aberto para triciclo elétrico no Estágio~II. \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{Roteiros da Onda A: \texttt{Zero}, \texttt{Tau} e \texttt{Sigma}}
+\label{sec:ch10-wave-a}
+
+\subsection{1. Cenário Zero (\texttt{SCN-ZERO-SOFTWARE}): Ciclo de Vida Khronos, Recuperação de Calor de Servidores e a Assíntota do TeX}
+Conforme estabelecido no Diálogo~1 (\texttt{D1}) e no Diálogo~2 (\texttt{D2}), o ambiente \textit{Oasis} (\texttt{Camada 1b}) e todo componente de software d'A Coletividade constituem um \textbf{Objeto de Software da Camada~6} governado por um \textbf{Grupo de Trabalho da Camada~5} ($N_s = 1 \to 12$), análogo ao consórcio Khronos que zela pela especificação OpenGL. Dentro do \textit{Oasis}, o software jamais executa emulação binária interna; em vez disso, a Camada~3 (\texttt{col-storaged}) registra sua \textbf{pegada física branda nas Camadas~1 e~2} paralelamente ao seu \textbf{ciclo de vida organizacional em cinco fases}:
+\begin{enumerate}
+    \item \textit{Fase 1 (Do Atrito à RFC):} Quando o desperdício de coordenação ou a deriva de hardware despontam como um pico de $\lambda_{\mathrm{ERC}}$ na Camada~3, os nós afetados registram uma intenção endereçada por conteúdo \texttt{SoftwareRequirementRfcIntent} (CID) no \texttt{col-storaged}.
+    \item \textit{Fase 2 \& Fase 3 (Carta do Grupo de Trabalho, Compilação e Recuperação Hidrônica de Calor):} À medida que o grupo de trabalho instituído executa compilações herméticas em três arquiteturas (\texttt{x86\_64}, \texttt{aarch64}, \texttt{riscv64}) e imersões canário de $10.000$ ciclos no \textit{Oasis}, a Camada~2 mede o consumo elétrico do bastidor de servidores ($P_{\mathrm{rack}} \le 450.000\,\mathrm{mW}$) e a recuperação térmica por blocos de água de cobre acoplados diretamente aos chips. O \texttt{col-storaged} verifica se $\ge 8.000\,\mathrm{bp}$ ($80\%$) da exergia elétrica dissipada pelo servidor ($\Delta E_{\mathrm{compute},\mathrm{uJ}}$) é capturada no reservatório hidrônico de água quente doméstica ou da estufa a $318.150\text{--}328.150\,\mathrm{mK}$ ($45\text{--}55\,^\circ\mathrm{C}$).
+    \item \textit{Fase 4 (Ratificação da Especificação):} Uma vez que \texttt{VerifyMerkleArtifactConsensus} confirma \texttt{builder\_consensus\_count} $\ge 3$ e zero instruções de ponto flutuante, o \texttt{col-storaged} ativa o \texttt{MerkleArtifactRecord} de $32$~bytes e credita $\Delta R_{i,\mathrm{bp}}$ aos construtores.
+    \item \textit{Fase 5 (Equilíbrio Dormente e Despertar por Deriva de Substrato):} Quando um pacote de software maduro atinge o \textbf{Equilíbrio Dormente (``A Assíntota do \TeX{}'')}, os incidentes caem a zero e o $R_{i,\mathrm{bp}}(t)$ de cada membro decai via entropia reputacional $\lambda$ rumo a $0\,\mathrm{bp}$. Como cada integrante do grupo de trabalho preserva seu piso cívico não decrescente $B = 10.000\,\mathrm{bp}$ ($V_{i,\mathrm{bp}}(t) = 10.000 + R_{i,\mathrm{bp}}(t)$), o pacote dormente torna-se matematicamente imune ao sequestro por mantenedor único. Quando uma nova revisão de sensor na Camada~2 viola uma premissa antiga de ABI (\textbf{Deriva de Substrato}), a Camada~4 aplica bloqueio rígido e emite um quadro estruturado de cessão que descompila em um \textit{Diff} Semântico na Camada~6, despertando o grupo de trabalho apenas para ratificar o adaptador antes de voltar a adormecer.
+\end{enumerate}
+
+\subsection{2. Cenário Tau (\texttt{SCN-TAU-GENESIS}): Boot Limpo no Lote 402 em São Paulo e Adaptadores de Eletrodomésticos Garimpados (Estágio I)}
+Quando um domicílio fundador ($N_s = 1 \to 4$) inicia um nó de Estágio~1A no \textbf{Lote~402} em São Paulo, o \texttt{col-storaged} inicializa com uma tabela operacional em branco (\texttt{workflows\_.empty()}), um registrador externo inicial de reserva fiduciária da Camada~7 $\Phi_0 = \texttt{2'000'000 cents}$ (equivalente a R\$~100.000 de fundo semente para partida comunitária e aquisições locais na \texttt{OLX} ou feira do rolo) e a política de fronteira do Nó Envolvente da Casa no Lote~402 (teto acústico de $5.500\,\mathrm{cB}$ diurno / $3.800\,\mathrm{cB}$ noturno e limite de $9.600.000\,\mathrm{mW}$ no disjuntor geral bifásico \texttt{127V/220V} \texttt{60Hz} em conformidade com a \texttt{ABNT NBR 5410}). Como os domicílios do Dia~1 partem de eletrodomésticos garimpados da Camada~7 (\texttt{QUALITY\_SCAVENGED\_L7\_SHIM = 0x04}), o \texttt{col-storaged} mede explicitamente a sobrecarga parasita de espera do adaptador (\texttt{parasitic\_shim\_overhead\_mw = 45'000 mW}) e a elevada incerteza diagnóstica ($\pm 1.500\,\mathrm{bp}$), tornando visível o custo termodinâmico exato do aprisionamento em hardware proprietário.
+
+\subsection{3. Cenário Sigma (\texttt{SCN-SIGMA-BURNOUT}): Homeostase Somática e Libertação Zero-Stat}
+No \texttt{Cenário Sigma}, a Camada~3 garante dois invariantes constitucionais contra o esgotamento (\textit{burnout}). Em primeiro lugar, \texttt{AttemptTokenizeBaselineCare()} retorna incondicionalmente \texttt{false}: um guardião que aciona um \texttt{RestShield} voluntário ou se recupera de exaustão física jamais sofre qualquer dedução em refeições básicas, conforto térmico hidrônico ou na voz cívica de $B = 10.000\,\mathrm{bp}$. Em segundo lugar, o \texttt{col-storaged} rastreia a taxa de interrupções por falha não programada do nó (\texttt{unscheduled\_fault\_prob\_bp}). À medida que o domicílio evolui seus equipamentos dos adaptadores garimpados do Estágio~I (taxa de bloqueio rígido cego de \texttt{350 bp}) para os retrofits híbridos do Estágio~II (\texttt{40 bp}) e para o hardware nativo de especificação aberta do Estágio~III (\texttt{5 bp} com trocas preventivas programadas de 5~minutos), as interrupções imprevistas de manutenção desaparecem---alcançando a \textbf{Libertação Zero-Stat}.
+
+\section{Roteiros da Onda B: \texttt{Gamma}, \texttt{Alpha} e \texttt{Beta}}
+\label{sec:ch10-wave-b}
+
+\subsection{4. Cenário Gama (\texttt{SCN-GAMMA-KITCHEN}): A Padaria de Duplo Loop (85/15), Desvios para a Serra e Convergência GN 1/1}
+O \texttt{Cenário Gama} articula quatro mecanismos emblemáticos da Camada~3 no interior da cozinha comunitária e da \textbf{Padaria de Duplo Loop (85/15) / Cozinha Solidária} ($N_s = 5$ padeiros ativos atendendo $N_p = 500$ moradores do bairro paulistano):
+\begin{itemize}
+    \item \textbf{Demanda em Duplo Loop e Desvios Espontâneos de Fim de Semana:} As lentes de \textit{A Despensa} nos domicílios emitem registros \texttt{AnonymousAppetiteLeaseV50} de 64~bytes desprovidos de identidade via prova de conhecimento zero (ZK) para o \texttt{col-storaged}. Quando vinte vizinhos decidem espontaneamente subir para a \textbf{Serra da Cantareira}, descer pela \textbf{Serra do Mar} rumo ao \textbf{litoral paulista} na sexta-feira à tarde, as retiradas em suas geladeiras e prateleiras locais na Camada~2 pausam e os contratos de coleta não renovados expiram silenciosamente em \texttt{expiry\_hlc\_ms}. No corte de preparo da massa às 02h00, \texttt{AggregateActiveBakeryDemandV50()} agenda exclusivamente a massa básica ativa não expirada ($8.500\,\mathrm{bp}$ / $85\%$ da capacidade, em pão francês artesanal e pão de fermentação natural) somada à fornada experimental de \textit{montage} culinária da Dra.~Sofia (\texttt{Dr\_Sofia}) de $1.500\,\mathrm{bp}$ ($15\%$)---zero pães desperdiçados e zero notificações insistentes no celular.
+    \item \textbf{Pasteurização $F_0$ de Bigelow e Livros-Contábeis de Cadeia Fria de Arrhenius:} Para o \textbf{caldo de ervilha e feijão} e os caldos envazados da Cozinha Solidária, o \texttt{col-storaged} registra a integral quadrática por partes de letalidade térmica de Bigelow ($T \ge 347.150\,\mathrm{mK}$ / $74{,}0\,^\circ\mathrm{C}$ por $\ge 120.000\,\mathrm{ms}$), enquanto câmaras frias transitáveis integram o decaimento de Arrhenius em \texttt{PantryPerishableBatchV50} a $275.150\text{--}277.150\,\mathrm{mK}$.
+    \item \textbf{Convergência $\lambda_{\mathrm{ERC}}$ em Cubas Gastronorm GN~1/1 e Retrofit de Forno no Estágio~II:} Ao padronizar \textbf{cubas Gastronorm GN~1/1 ($530 \times 325\,\mathrm{mm}$)} em aço inoxidável $316$ do pré-preparo e assamento até o transporte em \textbf{marmitas térmicas de inox} por triciclo elétrico, a cozinha reduz em $76\times$ o $\lambda_{\mathrm{ERC}}$ de recipientes (Tabela~\ref{tab:ch2-erc-comparison}). Quando a equipe substitui o controlador proprietário de seu forno comercial de lastro garimpado por uma placa PID aberta STM32/MAX31856 com termopar tipo~K, o \texttt{col-storaged} registra um \texttt{ProofOfStewardshipRetrofitRecordV50}, cunhando $\Delta R_{i,\mathrm{bp}}$ e eliminando o tributo de termostato pago a fornecedores externos.
+\end{itemize}
+
+\subsection{5. Cenário Alfa (\texttt{SCN-ALPHA-FAB}): O Livro-Contábil Durável d'\textit{A Oficina} e Retrofits CNC de Direito ao Reparo}
+No galpão de fabricação alimentado por energia solar ($N_s = 1 \to 6$ operadores de usinagem sob contrato de Envolvente de Galpão Industrial de $8.500\,\mathrm{cB}$ diurno / $5.000\,\mathrm{cB}$ noturno e $4.500.000\,\mathrm{mW}$), o \texttt{col-storaged} mantém registros \texttt{WorkshopDurableToolTwinV50} para cada torno, impressora 3D e fresadora CNC de 5~eixos. A depreciação da ferramenta é estritamente agnóstica ao calendário, acumulando microjoules de $\lambda_{\mathrm{ERC}}$ apenas durante os milissegundos ativos de rotação do fuso. Quando uma planta chave-na-mão importada exige soldagem contínua a laser ausente no galpão local, a Camada~4 executa uma \textbf{Substituição de Macroatividade de Nível~2} (\texttt{D8}), enxertando um subfluxo aberto de flange aparafusada com \textbf{parafusos métricos \texttt{M6} ISO (A Regra de Uma Chave Só)} extraído do Grafo Ontológico e gravando a substituição no \texttt{ThermodynamicProofRecordV50} do lote.
+
+\subsection{6. Cenário Beta (\texttt{SCN-BETA-TRANSIT}): Frete Cinético em Cinco Artérias, Caixas Modulares ISO e Compensação BCC/HTLC}
+O \texttt{Cenário Beta} coordena triciclos elétricos de carga, reboques utilitários e rotas regulares de abastecimento de bairro ($N_s = 6 \to 25$, em que $N_s > R_{\max} + 2$ assegura governança comunitária anticaptura). As cargas físicas circulam em \textbf{caixas modulares ISO $600 \times 400\,\mathrm{mm}$} (que acomodam duas cubas Gastronorm GN~1/1 lado a lado sem volume morto). As entregas de frete entre nós são liquidadas por meio de HTLCs em \texttt{PairwiseBccChannel} multi-salto mediante verificação de chegada em célula de carga da Camada~2, enquanto a substituição de sistemas de gerenciamento de bateria (BMS) proprietários com barramento CAN bloqueado por placas BMS RISC-V abertas cunha Prova de Guardião de Direito ao Reparo do Estágio~II.
+
+\begin{lstlisting}[language=C++,caption={Verificação de integração das Ondas A/B: recuperação hidrônica de calor no Cenário Zero e registro em lote sensível a desvios na Padaria de Duplo Loop no \texttt{col-storaged}.},label={lst:ch10-wave-ab-code}]
+#pragma once
+#include <cstdint>
+
+namespace collective::l3::wave_ab {
+
+struct ScenarioZeroBuildHeatReceiptV50 {
+    uint64_t build_artifact_cid{0};
+    int64_t  rack_electrical_input_uj{0};     // Consumo elétrico total da estação/servidor (uJ)
+    int64_t  hydronic_captured_heat_uj{0};    // Calor residual transferido ao circuito doméstico/estufa (uJ)
+    int64_t  coolant_outlet_temp_mk{323'150}; // 50,0 C = 323.150 mK
+    uint16_t recovery_efficiency_bp{0};       // Deve ser >= 8.000 bp (80,00%) para crédito PoTW integral
+};
+
+[[nodiscard]] constexpr bool VerifyScenarioZeroHydronicRecoveryV50(
+    ScenarioZeroBuildHeatReceiptV50& rec) noexcept {
+    if (rec.rack_electrical_input_uj <= 0 || rec.hydronic_captured_heat_uj < 0 ||
+        rec.hydronic_captured_heat_uj > rec.rack_electrical_input_uj) {
+        return false; // Violação da Primeira Lei da Termodinâmica
+    }
+    rec.recovery_efficiency_bp = static_cast<uint16_t>(
+        (rec.hydronic_captured_heat_uj * 10'000LL) / rec.rack_electrical_input_uj);
+    return rec.recovery_efficiency_bp >= 8'000U;
+}
+
+} // namespace collective::l3::wave_ab
+\end{lstlisting}

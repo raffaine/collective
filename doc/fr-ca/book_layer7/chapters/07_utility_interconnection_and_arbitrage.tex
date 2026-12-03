@@ -1,0 +1,74 @@
+\chapter{Interconnexion licite au réseau d'Hydro-Québec, arbitrage tarifaire hivernal et îlotage IEEE~1547}
+\label{ch:l7-utility-interconnection}
+
+\epigraph{La fiabilité d'un réseau polycentrique ne vient ni de la domination du macro-système ni de la clandestinité dans le noir ; elle vient de contacteurs de frontière propres qui savent coopérer à midi et tenir seuls dans la tempête.}{---\textcite{ieee1547}, \textit{IEEE Std 1547-2018 Interconnection Principles}}
+
+Conformément au document \texttt{docs/BOOK\_TEAM\_DRIFT\_REPORT.md} et à la directive v3.2 du Conseil Horizon (\S 1.4 et \S 5.1/5.8), toute ancienne allusion au «~siphonnage physique du réseau~» ou aux «~dérivations illicites d'infrastructure~» (telles que poser des pinces inductives non autorisées sur des lignes $12\,\mathrm{kV}$ ou piquer des conduites d'aqueduc municipales par colliers clandestins) est bannie à jamais de l'architecture de la Pile Souveraine. L'altération illicite des réseaux publics est physiquement périlleuse, viole les codes de sécurité électrique et de plomberie du Québec et offre aux services publics un motif immédiat d'injonction civile et pénale (\texttt{UTILITY\_DISCONNECT\_ORDER} et \texttt{REGULATORY\_CIVIL\_INJUNCTION} dans \texttt{col-adversaryd}) pour débrancher et saisir les installations.
+
+Au contraire, un nœud de la Pile Souveraine à Montréal et au Québec s'interface avec le réseau électrique d'\textbf{Hydro-Québec}, l'aqueduc municipal et les télécommunications au moyen d'une \textbf{Interconnexion licite aux services publics}, de \textbf{l'arbitrage tarifaire thermodynamique hivernal}, de \textbf{l'îlotage sub-cycle conforme à \texttt{CSA C22.2} / \texttt{IEEE~1547-2018}} et des \textbf{baux de départ électrique d'Hyperviseur de Nœud Envolvente (\texttt{CCI-4})}.
+
+\section{Architecture de couplage réseau CSA~C22.2 / IEEE~1547-2018 et synchronisation par boucle à verrouillage de phase}
+\label{sec:l7-ieee1547-pll}
+
+Durant les Stades~1A, 1B et~2, la plupart des nœuds urbains et périurbains du bassin du Saint-Laurent conservent un point de raccordement commun (PCC) physique avec le réseau CA d'\textbf{Hydro-Québec} ($120/240\,\mathrm{V}_{\mathrm{AC}}$ biphasé nord-américain à $60\,\mathrm{Hz}$, régi par le \textbf{Code canadien de l'électricité (\texttt{CSA C22.1})} et le \textbf{Code de construction du Québec, Chapitre~V --- Électricité}), tout en bâtissant leur micro-réseau solaire-stockage interne très basse tension de sécurité en \textbf{$48\,\mathrm{V}_{\mathrm{DC}}$ TBTS/SELV ($< 60\,\mathrm{V}_{\mathrm{DC}}$)} à l'échelle du duplex ou du lot, et en interconnexions \textbf{$\pm 380\,\mathrm{V}_{\mathrm{DC}}$ HVDC} enterrées sous le seuil de gel ($\ge 1,5\,\mathrm{m}$) à l'échelle de la ruelle verte ou du bloc (\texttt{Scénario Bêta}, \texttt{Scénario Upsilon}).
+
+Au PCC, l'onduleur hybride bidirectionnel piloté par la Couche~2 (\texttt{col-telemetryd}) et borné par la Couche~4 (\texttt{col-execd}) respecte strictement les normes d'interconnexion d'autoproduction d'Hydro-Québec, \textbf{\texttt{CSA C22.2 No.~107.1}} et \textbf{\texttt{IEEE Std 1547-2018}} :
+\begin{enumerate}
+    \item \textbf{Poursuite synchrone par boucle à verrouillage de phase (PLL) :} Lorsque le contacteur de couplage est fermé, le DSP STM32H7 de l'onduleur suit l'onde de tension d'Hydro-Québec $v_g(t) = V_m \sin(\omega_g t + \theta_g)$, verrouillant fréquence ($\omega_g \approx 2\pi \times 60\,\mathrm{Hz}$), angle de phase ($\theta_g$) et amplitude à $\pm 50\,\mathrm{bp}$ près avant de fermer le relais d'interconnexion à semi-conducteurs.
+    \item \textbf{Coupure galvanique et cybernétique au PCC :} Le compteur communicant de facturation d'Hydro-Québec demeure strictement à l'extérieur du bus interne du nœud, du côté hérité du PCC. Les transformateurs de courant (TC) des circuits internes, les registres d'état de charge (SoC) des batteries $\mathrm{LiFePO_4}$ / sodium-ion et les capteurs des Nœuds Envolventes ne partagent jamais de bus de données avec le compteur du distributeur.
+\end{enumerate}
+
+\section{Arbitrage tarifaire en pointe hivernale et annulation de facture ($\Phi_{\mathrm{utility,t}} \to 0$)}
+\label{sec:l7-tariff-arbitrage}
+
+Au Québec, même avec l'hydroélectricité publique d'Hydro-Québec, les pointes polaires de janvier à $-25\,^\circ\mathrm{C}$ ($248\,150\,\mathrm{mK}$) génèrent des tarifs dynamiques hivernaux de pointe critique (tels que les crédits hivernaux ou tarifs à tarification dynamique, modélisés de manière générale dans \texttt{col-adversaryd} jusqu'à $+300\,\%$ de surcoût sous \texttt{LEVEL\_2\_HOSTILE}, tandis que d'autres réseaux ou fournisseurs externes appliquent des pénalités de demande encore plus sévères). En parallèle, la gestion pluviale municipale de la \textbf{Ville de Montréal} encourage la rétention à la source via les \textit{éponges urbaines} et \textit{ruelles bleues-vertes} afin d'éviter les refoulements d'égout.
+
+Plutôt que d'enfreindre les conditions de service, la Couche~4 (\texttt{col-execd}) et la Couche~7 (\texttt{col-adversaryd}) exécutent un \textbf{Arbitrage tarifaire thermodynamique} déterministe à l'intérieur de \textbf{l'Option de mesurage net / Autoproduction d'Hydro-Québec} :
+\begin{itemize}
+    \item \textbf{Absorption hors pointe et stockage thermique grand froid :} Lors des fenêtres solaires de mi-journée ou des périodes hors pointe nocturnes, la Couche~4 charge les parcs de batteries à $48\,000\,\mathrm{mV}$ --- en appliquant un verrouillage matériel strict interdisant la charge des cellules $\mathrm{LiFePO_4}$ sous $\le 0,0\,^\circ\mathrm{C}$ ($273\,150\,\mathrm{mK}$) pour prévenir le placage de dendrites, tout en s'appuyant sur des cellules \textbf{Sodium-ion} jusqu'à $-20\,^\circ\mathrm{C}$ dans les coffrets extérieurs --- et lance les lots à forte demande thermique (réservoirs d'eau chaude par \textbf{thermopompe grand froid \texttt{R290}} dans \texttt{Scénario Zêta}, masse thermique de sole boulangère dans \texttt{Scénario Gamma}, ou coulées d'induction dans \texttt{Scénario Thêta}).
+    \item \textbf{Autoconsommation en pointe critique et injection résiduelle :} Durant les événements de pointe hivernale (\texttt{06:00--09:00} et \texttt{16:00--20:00} à $-25\,^\circ\mathrm{C}$), l'onduleur au PCC annule tout soutirage réseau ($P_{\mathrm{import,mW}} = 0$) et, si la Couche~3 vérifie un résiduel exergétique positif $R_t > 0$ une fois comblés les cinq paliers internes ($F_t, B_t, C_t, O_t, M_t$), injecte un surplus borné ($X_{t,\mu\mathrm{J}} \le R_{t,\mu\mathrm{J}}$) uniquement dans la mesure permise par le mesurage net pour compenser les frais fixes d'abonnement et d'aqueduc ($\Phi_{\mathrm{utility},t} \to 0\,\text{cents}$).
+\end{itemize}
+
+\section{Îlotage sub-cycle IEEE~1547 ($\le 16\,\mathrm{ms}$) et baux de départ électrique (\texttt{CCI-4})}
+\label{sec:l7-subcycle-islanding}
+
+Dans un Québec marqué par la mémoire collective du \textbf{Grand Verglas de janvier 1998}, lorsque le macro-réseau subit un effondrement par verglas, une sous-tension ou une coupure administrative (\texttt{UTILITY\_DISCONNECT\_ORDER} dans \texttt{col-adversaryd}), le nœud doit se déconnecter instantanément afin de ne jamais renvoyer une tension mortelle sur les conducteurs municipaux tombés au sol ni effondrer ses propres charges vitales sous $-25\,^\circ\mathrm{C}$.
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    node distance=0.7cm and 0.9cm,
+    grid/.style={draw=red!75!black, rounded corners=3pt, thick, fill=red!5, align=center, font=\scriptsize, minimum width=3.3cm, minimum height=1.3cm, inner sep=4pt},
+    relay/.style={draw=orange!85!black, rounded corners=3pt, very thick, fill=orange!10, align=center, font=\scriptsize, minimum width=3.8cm, minimum height=1.3cm, inner sep=4pt},
+    env/.style={draw=blue!75!black, rounded corners=3pt, very thick, fill=blue!6, align=center, font=\scriptsize, minimum width=4.3cm, minimum height=1.3cm, inner sep=4pt},
+    child/.style={draw=teal!75!black, rounded corners=3pt, thick, fill=teal!6, align=center, font=\scriptsize, minimum width=3.7cm, minimum height=1.3cm, inner sep=4pt},
+    arr/.style={-{Stealth[length=2.2mm]}, thick}
+]
+    \node[grid] (pcc) {\textbf{Réseau Hydro-Québec}\\Compteur PCC (VLAN 40)\\Pointes hivernales \& verglas};
+    \node[relay, right=0.85cm of pcc] (sic) {\textbf{ATS MOSFET SiC \& PLL}\\Anti-îlotage \texttt{CSA C22.2}/\texttt{IEEE 1547}\\Ouvre en $\le 12\,000\,\mu\mathrm{s}$ ($12\,\mathrm{ms}$)};
+    \node[env, right=0.85cm of sic] (hyper) {\textbf{Nœud Envolvente Ruelle/Maison}\\Plafond départ : $9\,600\,000\,\mathrm{mW}$\\Délestage SoC à 5 paliers};
+    \node[child, right=0.85cm of hyper] (loads) {\textbf{Baux sous-nœuds (\texttt{CCI-4})}\\Palier 1 : Clinique/CPE/Froid (\texttt{999})\\Paliers 4--5 : Fonderie/CNC coupés};
+
+    \draw[arr, <->] (pcc.east) -- node[above, font=\tiny]{Couplage CA} (sic.west);
+    \draw[arr, <->] (sic.east) -- node[above, font=\tiny]{48V/380V CC} (hyper.west);
+    \draw[arr] (hyper.east) -- node[above, font=\tiny]{\texttt{max\_power\_mw}} (loads.west);
+\end{tikzpicture}%
+}
+\caption{Îlotage sub-cycle conforme à \texttt{CSA C22.2} / \texttt{IEEE~1547-2018} et arbitrage des départs du Nœud Envolvente : les contacteurs statiques MOSFET au carbure de silicium (SiC) ouvrent en moins de $12\,\mathrm{ms}$ ($\le 1$ cycle CA) dès détection de défaut réseau, tandis que l'Hyperviseur de Nœud Envolvente déleste les baux de puissance non prioritaires.}
+\label{fig:ch7-ieee1547-islanding}
+\end{figure}
+
+\begin{enumerate}
+    \item \textbf{Déclenchement matériel sub-cycle ($\le 12\,000\,\mu\mathrm{s}$) :} La boucle de protection sur STM32H7 en Couche~2 surveille à $20\,\mathrm{kHz}$ le taux de variation de fréquence ($df/dt$, ROCOF) et le saut de phase vectoriel. Dès que la tension ou la fréquence sort de la fenêtre \texttt{CSA C22.2 No.~107.1} / \texttt{IEEE~1547}, les commutateurs de transfert statiques à MOSFET SiC ouvrent physiquement le PCC en $\le 12\,000\,\mu\mathrm{s}$ ($12\,\mathrm{ms}$, soit moins des trois quarts d'un cycle à $60\,\mathrm{Hz}$), basculant sans coupure le milieu de vie en mode îloté formeur de réseau (\texttt{Scénario Upsilon}).
+    \item \textbf{Délestage de puissance SoC en 5 paliers de l'Hyperviseur de Nœud Envolvente (\texttt{CCI-4}) :} Une fois îlotés, les \textbf{Hyperviseurs de Nœud Envolvente} de bâtiment et de ruelle ajustent immédiatement les baux électriques actifs de leurs sous-nœuds (\texttt{EnvelopingBoundaryLeaseV50::max\_power\_mw}) selon la hiérarchie de priorité d'état de charge (SoC) en 5 paliers :
+    \begin{itemize}
+        \item \textbf{Palier~5 (Exportation résiduelle) \& Palier~4 (Fonderie lourde / CNC non essentiel) :} préemptés sur-le-champ par la Jurisprudence à voie rapide (\texttt{preemption\_priority\_tier < 500}) ;
+        \item \textbf{Palier~1 (Socle de survie $B_t$, chaîne froide clinique \texttt{Scénario Chi}, bouclier thermique petite enfance \texttt{Scénario Delta}, sanctuaire aînés \texttt{Scénario Phi} à $295\,150\,\mathrm{mK}$ et chambres froides de \textit{Le Garde-Manger}) :} conserve la priorité \texttt{950--999}, garantissant $>72\,\mathrm{heures}$ d'autonomie thermique et électrique intégrale même par grand verglas à $-25\,^\circ\mathrm{C}$.
+    \end{itemize}
+\end{enumerate}
+
+\section{Obfuscation télémétrique en DMZ contre la surveillance par compteurs intelligents}
+\label{sec:l7-telemetry-obfuscation}
+
+Les compteurs communicants à haute fréquence constituent un vecteur notoire de \textbf{surveillance de charge non intrusive (NILM)} : l'analyse des transitoires de puissance à $1\,\mathrm{Hz}$ permet de déduire à quelle heure les occupants se réveillent, prennent une douche, cuisinent ou démarrent une machine d'atelier. La Couche~7 neutralise physiquement la surveillance NILM au niveau du PCC : comme le banc de batteries $\mathrm{LiFePO_4}$ / sodium-ion et le bus CC interne agissent tel un filtre passe-bas thermodynamique entre les sous-nœuds et le compteur extérieur d'Hydro-Québec, le réseau externe n'observe qu'un plateau de charge lissé et programmé ou une courbe régulière d'autoproduction. Tous les appels de courant internes s'éteignent à l'intérieur de la Couche~2, ne révélant rigoureusement aucune habitude de vie vers l'extérieur (\texttt{Loi 25}).

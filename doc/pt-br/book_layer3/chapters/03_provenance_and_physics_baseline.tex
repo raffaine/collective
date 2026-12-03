@@ -1,0 +1,155 @@
+\chapter{Proveniência Endereçada por Conteúdo e a Biblioteca Linha de Base Física}
+\label{ch:provenance-physics-baseline}
+
+\epigraph{O Sistema de Serviço Speedee do McDonald's---coreografia de chapa, buffers de cadeia fria, ergonomia de pré-preparo e ciclos de higienização---era ciência operacional genuína, corrompida apenas por monopólios de propriedade intelectual, extração de royalties e uniformidade corporativa imposta. Liberte o plano operacional do aluguel, ranqueie derivações por telemetria termodinâmica real e cada bairro herdará maestria desde o primeiro dia.}{---Diálogo 7 do Conselho do Horizonte (\texttt{D7}), \textit{A Arquitetura do Tempo Ilimitado}}
+
+\section{Franquia de Código Aberto nas Três Bibliotecas Soberanas (\texttt{CCI-5})}
+\label{sec:ch3-sovereign-libraries}
+
+Por que tantos cafés cooperativos, oficinas comunitárias de ferramentas e ateliês de bairro fracassam nos primeiros dezoito meses enquanto cadeias corporativas de franquias sobrevivem? Como analisado no Diálogo~7 (\texttt{D7}), a franquia corporativa não triunfa porque a extração de renda seja eficiente; ela triunfa porque uma nova cooperativa independente geralmente é obrigada a reinventar do zero cinquenta rotinas operacionais sutis---intervalos de manutenção térmica, sequências preventivas de limpeza, prazos de reposição de listas de materiais e ergonomia de estação---ao passo que uma franquia entrega à equipe recém-chegada um pacote operacional testado em campo já no Dia~1.
+
+A Pilha Soberana desacopla a maestria operacional da extração corporativa de aluguel por meio da \textbf{Franquia de Código Aberto (``O Sistema de Serviço Speedee sem o Aluguel'')}. Em vez de trancar procedimentos operacionais padrão atrás de segredos comerciais proprietários, a Camada~3 (\texttt{col-storaged} e \texttt{col-meshd}) replica todo o conhecimento ciberfísico em \textbf{Três Bibliotecas JSON-LD Soberanas Endereçadas por Conteúdo}, indexadas por Identificadores de Conteúdo (CIDs) SHA-256 do InterPlanetary Linked Data (IPLD) \parencite{w3c2020jsonld,kleppmann2017designing}:
+
+\begin{table}[htbp]
+\centering
+\caption{As Três Bibliotecas JSON-LD Soberanas Endereçadas por Conteúdo Replicadas na Camada~3 (\texttt{col-storaged})}
+\label{tab:ch3-three-libraries}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Biblioteca Soberana} & \textbf{Tipo Raiz JSON-LD} & \textbf{Custódia de Camada \& Consumidores} & \textbf{Papel de Conteúdo \& Metrológico} \\
+\midrule
+\textbf{1. O Grafo Ontológico} & \texttt{collective:OntologicalArtifactGraph} & Armazenado na L3; enquadrado pela L6, consultado por L4/L2 & Especificações endereçadas por conteúdo de materiais, ferramentas, parafusos \texttt{M6}/\texttt{M8}, cubas \texttt{GN 1/1}, caixas \texttt{ISO}, VCs de capacidade e classes de equivalência funcional. \\
+\textbf{2. O Registro de Orquestração} & \texttt{collective:ParameterizedBpmnTemplate} & Armazenado na L3; compilado L6$\to$L5, executado pela L4 & DAGs de processo BPMN~2.0 componíveis e parametrizados (\texttt{prov:wasDerivedFrom}) declarando intervalos de transformação abstratos em SI (\texttt{uJ}, \texttt{mK}, \texttt{ms}, \texttt{mL}). \\
+\textbf{3. A Linha de Base Física} & \texttt{collective:ThermodynamicBenchmarkLedger} & Atestado L2$\to$L3; consultado por L4/L6 & Distribuições empíricas assinadas criptograficamente (\texttt{collective:thermodynamicProof}) de exergia real ($\mathrm{uJ/mg}$), refugo (\texttt{bp}), $\lambda_{\mathrm{ERC}}$ e \texttt{observed\_mtbf\_sec}. \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+Em conjunto, essas três bibliotecas sustentam os \textbf{Quatro Modos de Instanciação da Franquia de Código Aberto}:
+\begin{enumerate}
+    \item \textbf{Modo 1 --- Instanciação Chave na Mão (``Competência desde o Dia Um''):} Um nó recém-constituído baixa um pacote de plano operacional verificado (ex.: \texttt{cid:bafy...hearth-sourdough-v4} para fermentação natural na padaria ou \texttt{cid:bafy...woodshop-joinery-v3} para marcenaria) a partir do \texttt{col-storaged} local. A Camada~6 compila em minutos suas travas de segurança da Camada~5 e seus fluxos de estação da Camada~4 diretamente para o inventário de equipamentos da Camada~2 da sala.
+    \item \textbf{Modo 2 --- Derivação Semântica Localizada (\textit{Forking}):} Quando cultivares locais de grãos e farinhas, pontos de ebulição em altitude (como nos $\approx 760\,\mathrm{m}$ do Planalto Paulista) ou horários culturais diferem, os guardiões derivam (\textit{fork}) o plano dentro da sua lente de ofício da Camada~6. O \texttt{col-storaged} armazena apenas o delta estrutural endereçado por conteúdo ligado via \texttt{prov:wasDerivedFrom} ao \texttt{parentBlueprintCid}, mantendo intactos os invariantes centrais de pasteurização Bigelow $F_0$ e de Bloqueio e Etiquetagem (LOTO).
+    \item \textbf{Modo 3 --- Ranqueamento Empírico de Linhagens via \texttt{collective:thermodynamicProof}:} Cada lote concluído envia telemetria de energia, rendimento e falhas da Camada~2 para a \textit{Linha de Base Física} na Camada~3, permitindo aos nós ranquear derivações pelo desempenho físico real em vez de orçamentos de propaganda.
+    \item \textbf{Modo 4 --- \textit{Montage} em Campo Aberto:} Pioneiros que criam um processo inteiramente inédito no \textit{Estúdio de Forja do Cenário Zero} ou na janela de $15\%$ de \textit{montage} publicam seu modelo validado de volta aos comuns como uma nova linhagem raiz.
+\end{enumerate}
+
+\section{Estrutura e Verificação de \texttt{collective:thermodynamicProof}}
+\label{sec:ch3-thermodynamic-proof}
+
+Como uma federação descentralizada impede que um nó publique alegações de desempenho fabricadas na \textit{Linha de Base Física} para impulsionar artificialmente a classificação de sua derivação de receita predileta?
+
+Na Camada~3, um registro \texttt{collective:thermodynamicProof} não pode ser redigido diretamente por uma interface humana de usuário nem por um script não verificado. Ele é sintetizado deterministicamente dentro do \texttt{col-storaged} ao cruzar de baixo para cima um resumo de lote de telemetria assinado em hardware na Camada~2 (Raiz de Merkle de Época \texttt{ATECC608A} via \texttt{l2\_l3.sock}) com um quadro \texttt{BatchStepCommit} concluído na Camada~4 (via \texttt{l3\_l4.sock}).
+
+\begin{definition}[Pontuação Empírica de Qualidade de Linhagem $Q_{\mathrm{lineage}}(w)$]
+\label{def:ch3-lineage-score}
+Para qualquer CID de modelo de fluxo $w$ no Registro de Orquestração com $K \ge 1$ execuções \texttt{ThermodynamicProofRecordV50} atestadas em hardware e armazenadas na Linha de Base Física, o \texttt{col-storaged} mantém o vetor agregado inteiro:
+\begin{equation}
+\mathbf{\Theta}(w) = \Bigl\langle \bar{e}_{\mathrm{specific}}(w)\;\bigl[\mathrm{uJ/mg}\bigr], \; \bar{s}_{\mathrm{spoilage}}(w)\;\bigl[\mathrm{bp}\bigr], \; \bar{\lambda}_{\mathrm{ERC}}(w)\;\bigl[\mathrm{uJ/lote}\bigr], \; \widehat{\mathrm{MTBF}}(w)\;\bigl[\mathrm{s}\bigr] \Bigr\rangle
+\label{eq:ch3-physics-baseline-vector}
+\end{equation}
+onde $\bar{e}_{\mathrm{specific}}(w) = \left\lfloor \frac{\sum_{k=1}^{K} (E_{\mathrm{direct},k} + E_{\mathrm{shim},k})}{\sum_{k=1}^{K} M_{\mathrm{output},k}} \right\rfloor$ é a exergia específica por miligrama de produção verificada, $\bar{s}_{\mathrm{spoilage}}(w) \in [0, 10{.}000\,\mathrm{bp}]$ é a taxa empírica de falhas por refugo/deterioração, $\bar{\lambda}_{\mathrm{ERC}}(w)$ é o Custo de Reposição Ecológica realizado por lote e $\widehat{\mathrm{MTBF}}(w)$ é o tempo médio observado entre bloqueios rígidos não programados da Camada~4 em segundos (\texttt{observed\_mtbf\_sec}).
+\end{definition}
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    >=Stealth,
+    node distance=0.9cm and 1.3cm,
+    box/.style={draw, rounded corners=3pt, thick, align=center, font=\footnotesize, minimum height=0.95cm, inner sep=6pt},
+    arr/.style={->, thick}
+]
+    \node[box, fill=gray!12, minimum width=3.6cm] (l2) {
+        \textbf{Camada 2 (\texttt{col-telemetryd})}\\
+        Época Assinada \texttt{ATECC608A}\\
+        Exergia (\texttt{uJ}), Massa (\texttt{mg}), Temp (\texttt{mK})
+    };
+    \node[box, fill=blue!7, minimum width=3.6cm, above=1.1cm of l2] (l4) {
+        \textbf{Camada 4 (\texttt{col-execd})}\\
+        Quadro \texttt{BatchStepCommit}\\
+        \texttt{workflow\_def\_cid} \& Nível da Cascata
+    };
+    \node[box, fill=green!8, minimum width=4.3cm, right=1.3cm of $(l2.east)!0.5!(l4.east)$] (l3join) {
+        \textbf{Camada 3 (\texttt{col-storaged})}\\
+        Conservação \& Junção Merkle\\
+        Sintetiza \texttt{ThermodynamicProofRecordV50}
+    };
+    \node[box, fill=orange!10!yellow!14, minimum width=3.8cm, right=1.2cm of l3join] (lib) {
+        \textbf{Biblioteca Linha de Base Física}\\
+        DAG IPLD Endereçado por Conteúdo\\
+        Difundido via \texttt{col-meshd}
+    };
+
+    \draw[arr] (l2.east) -- node[below, sloped, font=\scriptsize] {\texttt{l2\_l3.sock}} (l3join.south west);
+    \draw[arr] (l4.east) -- node[above, sloped, font=\scriptsize] {\texttt{l3\_l4.sock}} (l3join.north west);
+    \draw[arr] (l3join.east) -- node[above, font=\scriptsize] {\texttt{RDFC-1.0 CID}} (lib.west);
+\end{tikzpicture}%
+}
+\caption{Síntese de um registro endereçado por conteúdo \texttt{collective:thermodynamicProof} dentro do \texttt{col-storaged} pela junção entre telemetria da Camada~2 assinada em hardware e commits de conclusão de fluxo da Camada~4.}
+\label{fig:ch3-proof-synthesis}
+\end{figure}
+
+\section{Consenso Reprodutível por Três Construtores para Artefatos do Cenário Zero}
+\label{sec:ch3-merkle-artifact}
+
+Para artefatos digitais governados sob o \textbf{Cenário Zero (\texttt{SCN-ZERO-SOFTWARE})}---onde o Oasis e todos os daemons da pilha são cuidados como Objetos de Software da Camada~6 no estilo Khronos/OpenGL (\texttt{D1})---o \texttt{col-storaged} impõe uma porta estrita de consenso reprodutível em três arquiteturas (\texttt{VerifyMerkleArtifactConsensus}) antes que qualquer binário ou pacote de fluxo WebAssembly possa ser marcado como \texttt{is\_verified\_active = 1}.
+
+Conforme codificado em \texttt{src/daemons/col-storaged/storaged\_engine.hpp}, um \texttt{MerkleArtifactRecord} (32 bytes) exige que pelo menos três construtores independentes (\texttt{builder\_consensus\_count >= 3U}) em silício heterogêneo (\texttt{x86\_64}, \texttt{aarch64}, \texttt{riscv64}) atestem exatamente o mesmo \texttt{artifact\_cid\_hash}, a mesma raiz recursiva da Lista de Materiais de Software (\texttt{sbom\_merkle\_root\_hash}) e o mesmo prefixo de resumo binário (\texttt{agreed\_sha256\_prefix}).
+
+\begin{lstlisting}[language=C++,caption={Registros endereçados por conteúdo \texttt{MerkleArtifactRecord} (32B) e \texttt{ThermodynamicProofRecordV50} (64B) no \texttt{col-storaged}.},label={lst:ch3-thermodynamic-proof}]
+#pragma once
+#include <cstdint>
+#include <type_traits>
+
+namespace collective::l3 {
+
+/**
+ * @brief Layer 3 Content-Addressed Merkle Artifact Record (SCN-ZERO-SOFTWARE).
+ * Matches src/daemons/col-storaged/storaged_engine.hpp (32 bytes exact).
+ */
+struct alignas(8) MerkleArtifactRecord {
+    uint64_t artifact_cid_hash{0};       // [0..7]   Content-addressed software/blueprint CID
+    uint64_t sbom_merkle_root_hash{0};   // [8..15]  Recursive vendored SBOM Merkle root
+    uint64_t agreed_sha256_prefix{0};    // [16..23] Bit-for-bit reproducible binary hash prefix
+    uint32_t builder_consensus_count{0}; // [24..27] >= 3 independent builders (x86_64/aarch64/riscv64)
+    uint16_t asset_category{0};          // [28..29] 1=Daemon, 2=WasmWorkflow, 3=L6Lens, 4=RetrofitCad
+    uint8_t  is_verified_active{0};      // [30]     1 iff 3-builder consensus + 10k Oasis canary pass
+    uint8_t  pad_{0};                    // [31]     Explicit padding (32B total)
+};
+static_assert(sizeof(MerkleArtifactRecord) == 32, "MerkleArtifactRecord must be 32 bytes.");
+
+/**
+ * @brief Empirical Physics Baseline Proof Record (collective:thermodynamicProof).
+ * Appended to col-storaged upon L2-verified completion of an L4 BPMN batch (D5, D7, CCI-5).
+ * Strictly 64 bytes (1 cache line), zero IEEE-754 floats.
+ */
+struct alignas(64) ThermodynamicProofRecordV50 {
+    uint64_t proof_cid_hash{0};           // [0..7]   Length-prefixed SHA-256 CID of this proof
+    uint64_t blueprint_template_cid{0};   // [8..15]  Orchestration Registry workflow_def_cid
+    uint64_t parent_lineage_cid{0};       // [16..23] prov:wasDerivedFrom upstream blueprint CID
+    uint64_t l2_epoch_merkle_root{0};     // [24..31] ATECC608A hardware-signed L2 telemetry root
+    int64_t  total_exergy_consumed_uj{0}; // [32..39] Direct + parasitic shim exergy in uJ
+    int64_t  realized_erc_amortized_uj{0};// [40..47] Layer 3 lambda_ERC incurred during batch (uJ)
+    int64_t  verified_output_mass_mg{0};  // [48..55] L2 load-cell verified good output mass (mg)
+    uint32_t observed_mtbf_sec{0};        // [56..59] Observed mean time between hard-blocks (s)
+    uint16_t spoilage_or_scrap_bp{0};     // [60..61] Scrap/spoilage rate in basis points (0..10000)
+    uint8_t  fleet_tier_mask{0};          // [62]     Bitmask of Stage I/II/III hardware used
+    uint8_t  cascade_resolution_tier{0};  // [63]     0=Direct, 1=SI_Scaled, 2=Macro_Substituted
+};
+static_assert(sizeof(ThermodynamicProofRecordV50) == 64,
+              "ThermodynamicProofRecordV50 must occupy exactly 1 cache line (64 bytes).");
+
+[[nodiscard]] constexpr int64_t ComputeSpecificExergyUjPerMg(
+    const ThermodynamicProofRecordV50& rec) noexcept {
+    if (rec.verified_output_mass_mg <= 0) {
+        return INT64_MAX;
+    }
+    const int64_t total_uj = rec.total_exergy_consumed_uj + rec.realized_erc_amortized_uj;
+    return (total_uj + rec.verified_output_mass_mg - 1) / rec.verified_output_mass_mg;
+}
+
+} // namespace collective::l3
+\end{lstlisting}

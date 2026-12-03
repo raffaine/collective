@@ -1,0 +1,296 @@
+\chapter{Anneaux de confiance concentriques, EigenTrust résistant aux Sybils et capacités aveuglées}
+\label{ch:l5-trust-rings}
+
+\epigraph{Les listes de contrôle d'accès posent une question féodale : « Quel nom figure sur le registre du maître ? » Les capacités et les réseaux relationnels de confiance posent une question conviviale : « Quelle compétence vérifiée et quelle confiance réciproque autorisent cet acte précis, sans exposer la personne à la surveillance ? »}{--- Adapté de \textcite{miller2006robust} et d'\textcite{illich1973}}
+
+Les logiciels d'entreprise standards gèrent les permissions au moyen du contrôle d'accès basé sur les rôles (RBAC) : un administrateur central attribue des drapeaux booléens (\texttt{is\_admin}, \texttt{can\_operate\_cnc}) à des lignes d'utilisateurs dans une base de données \parencite{saltzer1975protection}. Dans des communs décentralisés, le RBAC booléen s'effondre instantanément. Premièrement, quiconque détient le bit de « super-administrateur » pour modifier la table des rôles devient un dirigeant de fait. Deuxièmement, l'appartenance binaire se brise sur la distance géographique : un voisin connu face à face depuis trois ans à l'atelier mérite une marge de crédit mutuel tout autre qu'un nœud non vérifié situé cinquante kilomètres en amont sur le fleuve, et pourtant tous deux méritent une coopération digne. Troisièmement, les réseaux pair-à-pair ouverts affrontent la classique \textbf{attaque Sybil} de \textcite{douceur2002sybil}, où un seul adversaire fabrique des milliers d'identités synthétiques qui se parrainent avec enthousiasme mutuellement.
+
+La Couche~5 (\texttt{col-kmsd}) abolit le RBAC booléen (\texttt{rbac\_prohibited: true} dans \texttt{core/5\_governance/trust\_gates.json}) et remplace les « jetons liés à l'âme » spéculatifs par trois structures mathématiques rigoureuses : (1)~\textbf{sept anneaux de confiance concentriques ($R_0\text{--}R_6$)} ensemencés par des cérémonies NFC physiques ; (2)~\textbf{l'algorithme EigenTrust à virgule fixe ancré sur le matériel} \parencite{kamvar2003} couplé aux \textbf{bornes de coupe à flot maximal de Ford--Fulkerson} \parencite{ford1956maximal}, éprouvés empiriquement contre les attaques Sybil bipartites et en puits de rang dans \texttt{verification/test\_eigentrust\_sybil.py} ; et (3)~\textbf{les justificatifs vérifiables à divulgation sélective \texttt{BBS+} sur BLS12-381} \parencite{camenisch2004signature,w3c2022vc} compilés vers le bas en jetons \textbf{\texttt{ClaimHandle} de 24~octets aveuglés par PRF} sur \texttt{l4\_l5.sock}.
+
+\section{Les sept anneaux de confiance concentriques ($R_0$ à $R_6$)}
+\label{sec:ch3-concentric-rings}
+
+Plutôt que de traiter « la communauté » comme un espace de noms mondial plat, \texttt{col-kmsd} organise la proximité sociale, l'exposition au crédit mutuel et la souveraineté spatiale en sept anneaux concentriques centrés sur chaque foyer vivant (tableau~\ref{tab:ch3-seven-rings}).
+
+\begin{table}[htbp]
+\centering
+\caption{Les sept anneaux de confiance concentriques appliqués par la Couche~5 (\texttt{col-kmsd})}
+\label{tab:ch3-seven-rings}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}clrrll@{}}
+\toprule
+\textbf{Anneau} & \textbf{Domaine constitutionnel} & \textbf{Horizon spatial} & \textbf{Sauts max.} & \textbf{Plafond de crédit BCC} & \textbf{Ancrage cryptographique principal} \\
+\midrule
+$R_0$ & Sanctuaire domestique intime & Logement / Lot privé & $0$ & $B_{\mathrm{baseline}}$ inconditionnel & Sanctuaire sans clé ; zéro capteur intérieur \\
+$R_1$ & Communs du milieu de vie primaire & $\le 500\,\mathrm{m}$ & $1$ & $360\,\mathrm{GJ/MJ}$ ($100\,\mathrm{EC}$) & NFC physique ($>-55\,\mathrm{dBm}$) + \texttt{FROST} 2-sur-3 \\
+$R_2$ & Maillage d'îlots / ruelles voisines & $\le 5\,\mathrm{km}$ & $2$ & $216\,\mathrm{MJ}$ ($60\,\mathrm{EC}$) & \texttt{did:peer} inter-îlots + VC de compétence \texttt{BBS+} \\
+$R_3$ & Bassin versant / Probatoire & $\le 30\,\mathrm{km}$ & $2\text{--}3$ & $90\,\mathrm{MJ}$ ($25\,\mathrm{EC}$) & $7\text{j}$ refuge + $36\,\mathrm{MJ}$ PoTW (ou traité de bassin) \\
+$R_4$ & Congrès fluvial biorégional & $\le 150\,\mathrm{km}$ & $4$ & Borné par traité $[-C_1, +C_2]$ & \texttt{FROST} agrégé / \texttt{Treaty\_CID} ricardien \\
+$R_5$ & Fédération DTN continentale & $\le 1{,}000\,\mathrm{km}$ & $6$ & Séquestre HTLC / secours sinistre & Réplication multi-nœuds \texttt{Iota} \& \texttt{BPVP} \\
+$R_6$ & Écoumène \& Horizon humanitaire & Planétaire / Frontière L7 & $\infty$ & $0\,\mathrm{uJ}$ crédit (plancher $B_t$ à $100\%$) & Refuge à foyer ouvert + Carapace juridique L7 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+On relèvera le double rôle des anneaux extérieurs : même en $R_6$ (un nouvel arrivant non vérifié se présentant à la porte durant un sinistre hivernal ou une crise écologique), la dignité de survie humaine ($B_{\mathrm{baseline}}$) est active à $10{,}000\,\mathrm{bp}$ ($100\%$) dès la première minute, tandis que l'exposition discrétionnaire au crédit mutuel et l'autorité sur les actionneurs dangereux se déploient strictement vers l'intérieur à mesure que s'établit la confiance physique réciproque.
+
+\section{Atténuation de graphe à virgule fixe et immunité empirique aux Sybils}
+\label{sec:ch3-eigentrust-sybil}
+
+Dans les anneaux locaux du milieu de vie ($R_1\text{--}R_3$), \texttt{col-kmsd} évalue les chemins pondérés de confiance à l'aide de l'algorithme du plus court chemin de \textcite{dijkstra1959note} en points de base entiers purs (\texttt{bp}, où $10{,}000\,\mathrm{bp} = 1.0000$). Le long d'un chemin d'arêtes de parrainage orientées $e_1, \dots, e_k$ ($k \le 3$) dotées de poids de confiance d'arête $w(e_j) \in [0, 10{,}000]\,\mathrm{bp}$, la confiance multiplicative de chemin s'atténue strictement par division entière par défaut :
+\[
+W_{\mathrm{path}}(e_1 \cdots e_k) = \left\lfloor \frac{W_{\mathrm{path}}(e_1 \cdots e_{k-1}) \cdot w(e_k)}{10{,}000} \right\rfloor_{\mathrm{bp}},
+\]
+en exigeant $N \ge 3$ chemins de parrainage disjoints par les sommets avant d'accorder une promotion vers un anneau de haute confiance.
+
+\subsection{Trois découvertes empiriques issues de \texttt{test\_eigentrust\_sybil.py}}
+
+Lors de la montée en échelle de l'évaluation de confiance sur des maillages fédérés ($1{,}024+$ nœuds), l'équipe de mise à l'épreuve adversariale dans \texttt{verification/test\_eigentrust\_sybil.py} a mis au jour trois pièges mathématiques décisifs qui ont façonné le moteur ratifié v3.1 :
+\begin{enumerate}
+\item \textbf{Contournement du clustering triangulaire par graphe bipartite $K_{25,25}$ :} Les systèmes naïfs de toile de confiance tentent de repérer les réseaux de robots Sybils en signalant les grappes affichant un coefficient de clustering triangulaire anormalement élevé. Notre suite de vérification a prouvé qu'un adversaire de 50~robots organisés en graphe bipartite complet $K_{25,25}$ atteint un parrainage croisé interne maximal tout en maintenant un coefficient de clustering triangulaire identiquement égal à \textbf{$0\,\mathrm{bp}$ ($0.0000$)} --- parce que les graphes bipartites ne renferment aucun cycle impair !
+\item \textbf{Absorption par puits de rang sous itération de puissance non ancrée :} L'exécution d'une itération markovienne non ancrée $\mathbf{t}^{(k+1)} = C^T \mathbf{t}^{(k)}$ permet à un « puits de rang » Sybil cyclique de 5~nœuds (acceptant les parrainages entrants tout en n'émettant aucune arête sortante vers les nœuds honnêtes) d'absorber \textbf{$100\%$ ($10{,}000\,\mathrm{bp}$)} de la confiance globale du réseau.
+\item \textbf{Sous-convergence par coupure prématurée d'itérations :} Sur des graphes communautaires réalistes à grappes de $1{,}024$~nœuds, stopper EigenTrust à un seuil fixe codé en dur de 15~itérations laisse d'importants résidus $L_1$ ; la convergence exacte exige \textbf{$28\text{--}45$ itérations contrôlées par résidu}.
+\end{enumerate}
+
+\subsection{EigenTrust ancré à virgule fixe et bornes de coupe à flot maximal}
+
+Pour fermer simultanément ces trois vecteurs, \texttt{col-kmsd} calcule \textbf{EigenTrust ancré pré-fiable} en points de base à virgule fixe 64~bits, ancré sur des racines de genèse $R_0/R_1$ ensemencées matériellement $\mathbf{p}$ ($\sum_i p_i = 10{,}000\,\mathrm{bp}$) avec un amortissement de téléportation $\alpha = 1{,}500\,\mathrm{bp}$ ($15\%$) :
+\begin{equation}
+t_j^{(k+1)} = \left\lfloor \frac{(10{,}000 - \alpha) \sum_{i} C_{ij}\, t_i^{(k)} + \alpha \cdot 10{,}000 \cdot p_j}{10{,}000^2} \right\rfloor_{\mathrm{bp}},
+\label{eq:ch3-anchored-eigentrust}
+\end{equation}
+en itérant dynamiquement jusqu'à $\|\mathbf{t}^{(k+1)} - \mathbf{t}^{(k)}\|_1 \le 1\,\mathrm{bp}$ (conservant \textbf{$92.6\%$ ($9{,}260\,\mathrm{bp}$)} de la confiance totale sur les gardiens honnêtes même sous une attaque active par puits cyclique), puis en appliquant un \textbf{plafonnement de capacité de parrainage par flot maximal de Ford--Fulkerson} \parencite{ford1956maximal}.
+
+\begin{theorem}[Borne d'amplification de confiance Sybil sous écrêtage ancré par capacité de coupe]
+\label{thm:ch3-sybil-bound}
+Soit $V = V_H \sqcup V_S$ une partition du graphe de confiance entre gardiens honnêtes $V_H$ (contenant toutes les racines pré-fiables $\mathrm{supp}(\mathbf{p}) \subseteq V_H$) et un sous-graphe Sybil arbitraire $V_S$ de taille $|V_S| = M$ (incluant des graphes bipartites $K_{m,m}$ ou des puits de rang cycliques). Supposons qu'au plus $g$ arêtes frontalières compromises $\partial(V_H \to V_S)$ traversent de $V_H$ vers $V_S$, chacune plafonnée à une capacité de flot de parrainage de $c_{\mathrm{edge}}$ points de base. Sous l'itération ancrée~\eqref{eq:ch3-anchored-eigentrust} avec $\alpha \in (0, 10{,}000)$ suivie d'un écrêtage par flot maximal depuis la source $\mathbf{p}$, la confiance agrégée totale attribuable à $V_S$ satisfait :
+\[
+\sum_{s \in V_S} T_{\mathrm{final}}(s) \;\le\; \min\!\left(
+    \frac{10{,}000 - \alpha}{\alpha} \sum_{(u,s) \in \partial(V_H \to V_S)} C_{us}\, t_u^*,\;\;
+    g \cdot c_{\mathrm{edge}}
+\right),
+\]
+ce qui est strictement indépendant du nombre d'identités synthétiques $M = |V_S|$ fabriquées à l'intérieur de $V_S$.
+\end{theorem}
+
+\begin{proof}
+En sommant l'équation stationnaire ancrée $\mathbf{t}^* = (1 - \tilde{\alpha}) C^T \mathbf{t}^* + \tilde{\alpha} \mathbf{p}$ (où $\tilde{\alpha} = \alpha / 10{,}000$) sur $s \in V_S$ et en notant que $p_s = 0$ pour tout $s \in V_S$, on obtient
+$\sum_{s \in V_S} t_s^* = (1 - \tilde{\alpha}) \sum_{u \in V_H} \sum_{s \in V_S} C_{us} t_u^* + (1 - \tilde{\alpha}) \sum_{r \in V_S} (\sum_{s \in V_S} C_{rs}) t_r^*$. Comme la stochasticité par ligne donne $\sum_{s \in V_S} C_{rs} \le 1$, un réarrangement conduit à $\tilde{\alpha} \sum_{s \in V_S} t_s^* \le (1 - \tilde{\alpha}) \sum_{(u,s) \in \partial(V_H \to V_S)} C_{us} t_u^*$. Deuxièmement, par le théorème flot maximal / coupe minimale \parencite{ford1956maximal}, la coupe $(V_H, V_S)$ sépare la source $\mathrm{supp}(\mathbf{p})$ de tout $s \in V_S$ avec une capacité totale de coupe d'au plus $g \cdot c_{\mathrm{edge}}$. L'écrêtage du flot de confiance par la capacité de coupe minimale borne donc le poids Sybil total par $\min(\cdot, g \cdot c_{\mathrm{edge}})$, quelles que soient les arêtes internes ou la valeur de $M$.
+\end{proof}
+
+\section{Justificatifs sans divulgation \texttt{BBS+}, révocation SMT et BKT}
+\label{sec:ch3-bbs-plus-bkt}
+
+Comment un gardien prouve-t-il qu'il est certifié pour isoler un bus HVDC de $380\,\mathrm{V}$, opérer un four à pyrolyse de biochar ou recevoir une gamelle thermique en inox sans arachides sans publier de « jetons liés à l'âme » sur un registre mondial ni révéler son identité ?
+
+\texttt{col-kmsd} délivre des justificatifs vérifiables W3C signés par \textbf{signatures \texttt{BBS+} multi-messages sur courbes BLS12-381 adaptées aux couplages} (\texttt{bbs-2023-zkp}) \parencite{camenisch2004signature,goldwasser1989zkp,w3c2022vc} :
+\begin{itemize}
+\item \textbf{Divulgation sélective et non-corrélabilité aléatoire :} Un seul justificatif signe un vecteur d'attributs $(m_1, \dots, m_L)$ (engagement secret du détenteur, URI de compétence, palier, expiration, indice de feuille de non-révocation). Au moment de la présentation, le gardien génère une preuve de connaissance aléatoire sans divulgation qui révèle \textit{uniquement} le prédicat de sécurité exigé (par exemple $\mathtt{skill} = \mathtt{HVDC\_HotWork\_VC}$) tout en aveuglant la signature elle-même afin que deux présentations ne puissent jamais être reliées.
+\item \textbf{Non-révocation par arbre de Merkle clairsemé (SMT) 256~bits :} Lorsqu'un justificatif expire ou est mis en pause en raison d'une érosion prolongée de pratique, \texttt{col-kmsd} met à jour sa racine SMT 256~bits sans diffuser qui a changé ; la non-appartenance à l'ensemble révoqué se prouve en divulgation nulle en $\le 15.0\,\mathrm{ms}$ au 99\textsuperscript{e} centile sur un processeur ARM64 Cortex-A72.
+\item \textbf{BKT entier du Scénario Kappa et émission anti-népotisme 3-sur-3 :} L'émission d'un justificatif de compétence dangereux \texttt{L1}/\texttt{L2} exige trois portes objectives : (1)~une maîtrise en \textbf{traçage bayésien des connaissances} entier $P(L_t) \ge 9{,}500\,\mathrm{bp}$ ($95.00\%$) \parencite{corbett1995bkt} ; (2)~un réflexe physique inopiné d'isolement de panne par arrêt d'urgence en $\le 1{,}500\,\mathrm{ms}$ ; et (3)~une \textbf{signature matérielle 3-sur-3} provenant d'un maître \texttt{L3} plus deux gardiens indépendants issus de ménages distincts.
+\end{itemize}
+
+\begin{lstlisting}[language=C++,caption={Mise à jour purement entière de maîtrise par traçage bayésien des connaissances (BKT) dans \texttt{col-kmsd} (zéro flottant).},label={lst:ch3-integer-bkt}]
+#include <cstdint>
+
+namespace collective::l5 {
+
+struct alignas(8) IntegerBktParamsBp {
+    uint16_t p_init_bp{1500U};    // Prior mastery P(L_0) = 15.00% (2B)
+    uint16_t p_transit_bp{1800U}; // Learning transition P(T) = 18.00% (2B)
+    uint16_t p_slip_bp{600U};     // Mastery slip P(S) = 6.00% (2B)
+    uint16_t p_guess_bp{1200U};   // Novice guess P(G) = 12.00% (2B)
+};
+static_assert(sizeof(IntegerBktParamsBp) == 8);
+
+[[nodiscard]] constexpr uint16_t StepIntegerBktMasteryBp(
+    uint16_t prior_bp, const IntegerBktParamsBp& p, bool observed_pass) noexcept
+{
+    constexpr uint64_t kOne = 10000ULL;
+    const uint64_t L = (prior_bp > 10000U) ? 10000ULL : prior_bp;
+    uint64_t num = 0ULL;
+    uint64_t den = 1ULL;
+
+    if (observed_pass) {
+        // P(L|pass) = L*(1 - S) / [L*(1 - S) + (1 - L)*G]
+        num = L * (kOne - p.p_slip_bp);
+        den = num + (kOne - L) * p.p_guess_bp;
+    } else {
+        // P(L|fail) = L*S / [L*S + (1 - L)*(1 - G)]
+        num = L * p.p_slip_bp;
+        den = num + (kOne - L) * (kOne - p.p_guess_bp);
+    }
+    const uint64_t post_obs_bp = (den > 0ULL) ? ((num * kOne) / den) : L;
+    // Posterior after learning transition: P(L_t) = P(L|obs) + (1 - P(L|obs))*P(T)
+    const uint64_t next_bp = post_obs_bp + ((kOne - post_obs_bp) * p.p_transit_bp) / kOne;
+    return static_cast<uint16_t>(next_bp > kOne ? kOne : next_bp);
+}
+
+} // namespace collective::l5
+\end{lstlisting}
+
+\section{Le \texttt{ClaimHandle} aveuglé de 24~octets sur \texttt{l4\_l5.sock}}
+\label{sec:ch3-claim-handle}
+
+Une fois que \texttt{col-kmsd} a vérifié la présentation sans divulgation \texttt{BBS+} d'un gardien, sa distance en anneau de confiance et l'absence de conflit de proximité \texttt{SafeHarbor}, comment autorise-t-il \texttt{col-execd} (Couche~4) à faire avancer la tâche utilisateur BPMN (\texttt{UserTask}) correspondante tout en gardant la Couche~4 $100\%$ aveugle aux identités des membres ?
+
+Sur le code opérationnel \texttt{0x0503} (\texttt{L5\_GRANT\_CLAIM\_HANDLE}) de \texttt{l4\_l5.sock}, \texttt{col-kmsd} transmet une trame \textbf{\texttt{L5ToL4ClaimCommand}} de 64~octets alignée en cache qui encapsule le \textbf{\texttt{ClaimHandle} ratifié de 24~octets} (figure~\ref{fig:ch3-blinded-claim} et listage~\ref{lst:ch3-claim-command}), réconciliant exactement le contrat filaire spécifié dans le volume compagnon de Couche~4 :
+\begin{enumerate}
+\item \textbf{\texttt{ephemeral\_token\_id} (8~octets) :} Dérivé à l'intérieur de l'enclave \texttt{ATECC608A} de \texttt{col-kmsd} via $\mathrm{PRF}_{K_{\mathrm{L5}}}(\mathrm{pairwise\_did} \parallel \mathrm{task\_id} \parallel \mathrm{nonce})$. Les Couches~4 et~3 n'observent qu'un entier aléatoire uniforme de 64~bits sans aucune corrélabilité d'une tâche à l'autre.
+\item \textbf{\texttt{capability\_mask} (8~octets) :} Encode jusqu'à 64~habilitations de sécurité sectorielles vérifiées sous forme de masque binaire, contrôlé par \texttt{col-execd} en une seule instruction \texttt{AND} bit à bit \parencite{miller2006robust,iec61508}.
+\item \textbf{\texttt{expiry\_hlc} adaptatif à la distance (8~octets) :} Comme l'a démontré la vérification de ronde~3 (\texttt{round3/test\_d2\_autonomy\_deadlock.py}), un bail fixe naïf de 60~cycles subit plus de $65\%$ d'expirations prématurées sur les grands domaines ruraux (en Estrie ou en Montérégie) lorsqu'un gardien traverse les champs avec une brouette. \texttt{col-kmsd} calcule donc $\mathtt{expiry\_hlc} = t_{\mathrm{now}} + \Delta_{\mathrm{base}} + \Delta_{\mathrm{haul}}(d_{\mathrm{parcel}})$. Si un gardien change d'avis et invoque \texttt{UNCLAIM\_GUILT\_FREE} (ou laisse simplement \texttt{expiry\_hlc} s'écouler), le jeton retourne silencieusement à \texttt{UNASSIGNED} sans aucun point de démérite.
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    node distance=1.2cm,
+    box/.style={draw, rounded corners=3pt, thick, align=center, font=\footnotesize, minimum height=1.25cm, inner sep=6pt},
+    arr/.style={-{Stealth[length=2.4mm]}, thick}
+]
+    \node[box, fill=blue!7, minimum width=3.6cm] (steward) {\textbf{Carte à puce du gardien}\\ \texttt{did:peer} par paires\\ + VC de compétence \texttt{BBS+}};
+    \node[box, fill=cyan!10, right=1.3cm of steward, minimum width=4.3cm] (kmsd) {\textbf{\texttt{col-kmsd} (Couche 5)}\\ Vérifie ZKP + SMT 256~bits\\ Calcule $\mathrm{PRF}_{K_{\mathrm{L5}}}$ en enclave};
+    \node[box, fill=green!9, right=1.3cm of kmsd, minimum width=4.0cm] (execd) {\textbf{\texttt{col-execd} (Couche 4)}\\ Reçoit \texttt{ClaimHandle} 24~o\\ \textit{Zéro DID / Zéro nom}};
+
+    \draw[arr] (steward) -- node[above, font=\scriptsize] {\texttt{l5\_l6.sock}} node[below, font=\scriptsize] {ZKP aléatoire} (kmsd);
+    \draw[arr] (kmsd) -- node[above, font=\scriptsize] {\texttt{l4\_l5.sock} (\texttt{0x0503})} node[below, font=\scriptsize] {\texttt{L5ToL4ClaimCommand} 64~o} (execd);
+\end{tikzpicture}%
+}
+\caption{Pare-feu cryptographique d'identité : \texttt{col-kmsd} vérifie les justificatifs sans divulgation \texttt{BBS+} et retire tout identifiant citoyen avant de traverser \texttt{l4\_l5.sock} via un \texttt{ClaimHandle} de 24~octets.}
+\label{fig:ch3-blinded-claim}
+\end{figure}
+
+\begin{lstlisting}[language=C++,caption={Structure canonique \texttt{ClaimHandle} de 24~octets à l'intérieur de la trame \texttt{L5ToL4ClaimCommand} de 64~octets (\texttt{0x0503}).},label={lst:ch3-claim-command}]
+#include <cstdint>
+
+namespace collective::l5 {
+
+enum class HumanClaimOp : uint8_t {
+    CLAIM_VOLUNTARY_PULL    = 1,
+    UNCLAIM_GUILT_FREE      = 2,
+    DELEGATE_TO_R1_COMMONS  = 3,
+    COMPLETE_WITH_ATTEST    = 4
+};
+
+struct alignas(8) ClaimHandle {
+    uint64_t ephemeral_token_id{0}; // Enclave PRF(did || task || nonce) (8B)
+    uint64_t capability_mask{0};    // 64-bit verified safety VC bitmask (8B)
+    uint64_t expiry_hlc{0};         // Distance-adaptive HLC lease bound (8B)
+};
+static_assert(sizeof(ClaimHandle) == 24, "ClaimHandle must be 24 bytes.");
+
+struct alignas(8) L5ToL4ClaimCommand {
+    ClaimHandle handle{};              // Blinded 24-byte capability handle (24B)
+    uint64_t workflow_instance_id{0};  // Target BPMN workflow instance (8B)
+    uint64_t task_node_hash{0};        // Target BPMN UserTask node ID (8B)
+    uint64_t spatial_exclusion_mask{0};// Blinded SafeHarbor zone guard (8B)
+    uint32_t policy_epoch{0};          // Ratified PolicyBundle_CID epoch (4B)
+    uint32_t hysteresis_margin_bp{2500};// 25% anti-thrashing pull margin (4B)
+    HumanClaimOp op{HumanClaimOp::CLAIM_VOLUNTARY_PULL}; // Claim action (1B)
+    uint8_t  supervised_l0_mode{0};    // 1 if mentor UWB <= 2000 mm req (1B)
+    uint8_t  reserved_pad[6]{0};       // Exact 64-byte cache-line pad (6B)
+};
+static_assert(sizeof(L5ToL4ClaimCommand) == 64,
+              "L5ToL4ClaimCommand must fit in one 64-byte cache line.");
+
+} // namespace collective::l5
+\end{lstlisting}
+
+\begin{invariant}[Non-fuite totale de DID à travers le socket descendant de l'orchestrateur]
+\label{inv:ch3-did-nonleakage}
+Aucune trame émise sur \texttt{l4\_l5.sock} (\texttt{0x0501..0x0506}) ne contient jamais de chaîne ou de condensat calculable de façon déterministe à partir du \texttt{did:peer} d'un membre sans la clé d'enclave verrouillée dans le matériel $K_{\mathrm{L5}}$ ; de surcroît, tout \texttt{ClaimHandle} expiré ou libéré par \texttt{UNCLAIM\_GUILT\_FREE} n'entraîne aucune déduction de statut dans \texttt{col-kmsd}.
+\end{invariant}
+
+\section{Poids de vote unifié $V_i(t) = 1 + R_i(t)$, régimes d'échelle et circonscription aux membres du nœud ($N_s$) c.\ consommateurs externes ($N_p$)}
+\label{sec:ch3-ns-vs-np}
+
+Au chapitre~\ref{ch:l5-bilateral-membrane} (théorème~\ref{thm:ch1-dormant-hijack-immunity}), nous avons démontré que l'association du socle civique universel non décroissant $B = 1$ ($10{,}000\,\mathrm{bp}$) et de la preuve de gérance sectorielle décroissante $R_i(t) \ge 0$ ($R_{i,\mathrm{bp}}(t)$) rend impossible le détournement d'un nœud dormant par un mainteneur unique lorsqu'un nœud mature repose en Équilibre dormant (\guillemotleft{}~L'Asymptote de \TeX{}~\guillemotright{}). Nous spécifions maintenant comment \texttt{col-kmsd} évalue $V_i(t) = B + R_i(t) = 1 + R_i(t)$ à travers les trois régimes structurels d'échelle d'un nœud (tableau~\ref{tab:ch3-scale-regimes}) et pourquoi $V_i(t)$ est strictement circonscrit à l'\textbf{appartenance au nœud ($N_s$)} plutôt qu'aux consommateurs externes ($N_p$).
+
+\begin{table}[htbp]
+\centering
+\caption{Comportement de $V_i(t) = B + R_i(t) = 1 + R_i(t)$ selon les trois régimes universels d'échelle}
+\label{tab:ch3-scale-regimes}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Régime d'échelle} & \textbf{Membres ($N_s$)} & \textbf{Comportement du poids $V_i(t) = 1 + R_i(t)$} & \textbf{Mécanique constitutionnelle \& Archétypes} \\
+\midrule
+Régime I : Genèse en solo & $N_s = 1$ & $V_1(t) = 1 + R_1(t) = 100\%$ du poids interne du nœud & Autonomie interne sans friction dès le jour~0 ($R_1(0)=0 \implies V_1=1$) ; importe conventions externes d'outils/locaux \\
+Régime II : Collaboration dyadique & $N_s = 2$ & $V_1 = 1 + R_1(t)$, $V_2 = 1 + R_2(t)$ & Mentor ($R_1=2 \implies 75\%$) c.\ Apprenti ($R_2=0 \implies 25\%$ plancher) ; blocage $\to$ bifurcation ontologique \\
+Régime III : Communs communautaires & $N_s \gg 2$ & Plancher civique $= N_s \cdot B$ ; Mérite $= \sum R_i(t)$ & \textbf{Seuil anti-capture ($N_s > R_{\max} + 2$)} : part d'un seul maître $< 50\%$ ; portes de sécurité exigent $R_{\min,\mathrm{safety}}$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{Pourquoi les consommateurs externes ($N_p$) ne reçoivent pas $B=1$ à l'intérieur d'une guilde productrice ($N_s$)}
+
+Considérons une guilde boulangère de quartier (\texttt{SCN-GAMMA-KITCHEN}) animée par $N_s = 5$ boulangers actifs qui nourrit $N_p = 500$ résidents environnants. Si l'ensemble des $500$ mangeurs de pain recevaient un socle de vote $B = 1$ à l'intérieur de la constitution interne de Couche~5 de la guilde boulangère, deux pathologies fatales s'ensuivraient aussitôt (\texttt{D3}, \texttt{D4}) :
+\begin{enumerate}
+\item \textbf{Tyrannie des consommateurs occasionnels sur les travailleurs :} Les $500$ non-boulangers écraseraient par leur vote les $5$ véritables boulangers à $500 : (5 + \sum_{i=1}^5 R_i)$ sur l'hydratation du levain, les horaires de préchauffage des fours et l'ergonomie des quarts de travail.
+\item \textbf{Violation par registre de surveillance :} Déterminer quels $500$ résidents sont « mangeurs réguliers de pain au levain » exigerait un suivi persistant de la consommation lié à l'identité au comptoir de la boulangerie, en violation de la loi de saisie locale des besoins sans surveillance (\texttt{CCI-2}).
+\end{enumerate}
+
+À la place, \texttt{col-kmsd} applique une séparation constitutionnelle stricte entre la \textbf{Boucle~1 (gouvernance d'appartenance au nœud, $N_s$)} et la \textbf{Boucle~2 (demande sans surveillance et pouvoir compensateur du nœud enveloppant, $N_p$)} :
+\begin{itemize}
+\item \textbf{Retrait anonyme de la demande et bifurcation compétitive :} Les résidents externes ($N_p$) signalent leur appétit exclusivement par les lentilles locales \textit{Le Garde-Manger} de Couche~6, dont les \texttt{did:peer} personnels sont retirés par leur \texttt{col-kmsd} local au moyen de preuves à divulgation nulle d'appartenance en anneau \texttt{BBS+} avant d'émettre vers la Couche~3 des vecteurs anonymes d'appétit de cohorte et de brefs baux d'intention de cueillette à expiration automatique (\texttt{AnonymousAppetiteLeaseV50}). Si une guilde néglige les goûts de la communauté, les baux anonymes de cueillette se tarissent, ou bien une autre équipe de 3~boulangers bifurque la recette JSON-LD ouverte vers une plage horaire de four adjacente.
+\item \textbf{Appartenance à l'Hyperviseur de nœud enveloppant ($N_{\mathrm{envelope}}$) :} Chaque résident de l'immeuble ou de la ruelle détient \textit{bel et bien} $B = 1$ ($10{,}000\,\mathrm{bp}$) au sein du \textbf{nœud d'habitat ou de rue enveloppant} (\texttt{SCN-ZETA-LODGE} / \texttt{SCN-EPSILON-COWORK}) qui loue la surface au sol physique, la puissance électrique (\texttt{mW}) et les budgets acoustiques et thermiques (\texttt{cB}, \texttt{mK}) à la guilde boulangère. Les voisins peuvent donc constitutionnellement borner le plafond acoustique nocturne à 03~h~00 du matin ou l'évacuation de hotte de la boulangerie par l'entremise du nœud enveloppant sans jamais micro-gérer l'hydratation de la pâte des boulangers.
+\end{itemize}
+
+\subsection{L'invariant tripartite anti-accaparement et l'émission de gérance pour droit à la réparation}
+
+Contrairement aux DAO à jetons de Couche~7 où des acteurs accumulent artificiellement du poids de gouvernance par des soumissions bidon ou des transactions factices, \texttt{col-kmsd} n'émet de preuve de gérance $\Delta R_{i,\mathrm{bp}} > 0$ \textit{si et seulement si} trois preuves cryptographiques intercouches concordent :
+\begin{equation}
+    \Delta R_{i,\mathrm{bp}} > 0 \;\Longleftrightarrow\;
+    \text{Bail demande/besoin validé L6} \;\land\;
+    \text{Tâche BPMN achevée L4} \;\land\;
+    \text{Vérification matérielle L2/L3 }\bigl(\Delta S_{\mathrm{actual}} \le \Delta S_{\mathrm{expected}} \land \text{Pointe ERC} = 0\bigr).
+\end{equation}
+Point crucial durant le déploiement des Stades~1A/1B et~2 (\texttt{D8}), lorsqu'une équipe d'ingénierie réalise une \textbf{mise à niveau hybride droit-à-la-réparation} --- remplaçant la carte électronique propriétaire verrouillée d'un électroménager récupéré en Couche~7 (Stade~I) par une carte contrôleur ouverte RISC-V/STM32/ESP32 de Couche~2 et des adaptateurs métriques imprimables en 3D (Stade~II) --- les Couches~3 et~5 reconnaissent l'exergie intrinsèque du châssis sauvé (\texttt{ProofOfStewardshipRetrofitRecordV50}) comme un événement de création de gérance de premier rang ($\Delta R_{i,\mathrm{bp}} > 0$).
+
+\begin{lstlisting}[language=C++,caption={Structure de production \texttt{NodeMemberVoiceStateV50} et évaluateur anti-accaparement / anti-capture dans \texttt{col-kmsd}.},label={lst:ch3-node-member-voice}]
+#include <array>
+#include <cstdint>
+
+namespace collective::l5 {
+
+inline constexpr int64_t kUniversalCivicBaselineBp = 10000LL; // B = 1.0000 (10,000 bp)
+
+struct alignas(8) NodeMemberVoiceStateV50 {
+    std::array<uint8_t, 32> member_did_hash{};      // Scoped strictly to Node Membership (N_s)
+    std::array<uint8_t, 32> node_id_hash{};         // Polycentric guild or Enveloping Node ID
+    int64_t  civic_baseline_bp{kUniversalCivicBaselineBp}; // Non-decaying B = 10,000 bp
+    int64_t  stewardship_bonus_bp{0};               // Decaying R_i(t) in basis points (>= 0)
+    int64_t  last_decay_epoch_ms{0};                // Monotonic timestamp of last entropy step
+    int64_t  half_life_ms{15552000000LL};           // Default 180-day half-life in ms
+    uint32_t certified_capability_mask{0};          // Pillar II work capability bitmask
+    uint32_t active_node_members_ns{1};             // Inducted node membership count N_s
+};
+static_assert(sizeof(NodeMemberVoiceStateV50) == 104,
+              "NodeMemberVoiceStateV50 must be 104 bytes.");
+
+[[nodiscard]] constexpr int64_t ComputeTotalVotingWeightBp(
+    const NodeMemberVoiceStateV50& m, bool care_shield_frozen) noexcept
+{
+    (void)care_shield_frozen; // When frozen, caller holds stewardship_bonus_bp constant
+    const int64_t r_bp = (m.stewardship_bonus_bp > 0LL) ? m.stewardship_bonus_bp : 0LL;
+    return m.civic_baseline_bp + r_bp;
+}
+
+[[nodiscard]] constexpr bool SatisfiesAntiCaptureCrossover(
+    uint32_t active_members_ns, int64_t max_member_r_bp) noexcept
+{
+    // Regime I (N_s == 1) is sovereign personal autonomy; for N_s > 2, verify N_s > R_max + 2
+    if (active_members_ns == 1U) return true;
+    const int64_t lhs_bp = static_cast<int64_t>(active_members_ns) * kUniversalCivicBaselineBp;
+    return lhs_bp > (max_member_r_bp + 2LL * kUniversalCivicBaselineBp);
+}
+
+} // namespace collective::l5
+\end{lstlisting}
+
+La confiance individuelle, la résistance aux Sybils, l'émission aveuglée de capacités et la loi de vote unifiée $V_i(t) = 1 + R_i(t)$ circonscrite à l'appartenance au nœud ($N_s$) étant désormais établies, le chapitre~\ref{ch:l5-intranode-envelopes} aborde la question d'échelle centrale d'un nœud vivant : comment la Couche~5 structure chaque constitution de nœud autour des quatre piliers constitutionnels, harmonise le bicamérisme avec $V_i(t) = 1 + R_i(t)$ et gouverne des centaines de flux concurrents sans engloutir les membres dans des réunions de comité sans fin.

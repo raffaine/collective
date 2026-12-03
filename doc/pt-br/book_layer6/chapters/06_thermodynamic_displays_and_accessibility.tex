@@ -1,0 +1,175 @@
+\chapter{Física Termodinâmica de Mostradores, Modalidades sem Tela e Acessibilidade Radical}
+\label{ch:thermodynamic-accessibility}
+
+\epigraph{A justiça no design repensa processos projetuais, coloca no centro as pessoas normalmente marginalizadas pelo design e emprega práticas colaborativas e criativas para enfrentar os desafios mais profundos de nossas comunidades.}{---\textcite{costanzachock2020design}, \textit{Design Justice}}
+
+No Capítulo~\ref{ch:edge-llms}, limitamos a pegada exergética e de segurança dos modelos de linguagem locais em silício reaproveitado. Contudo, o cômputo em silício representa apenas metade do orçamento físico de interface. Cada pixel iluminado em uma oficina, cada quadro de rádio transmitido por uma horta e cada alvo tátil renderizado em uma tela de vidro consome microjoules reais da microrrede solar-bateria da comunidade ao mesmo tempo que impõe demandas sensoriais, motoras e visuais reais aos corpos humanos \parencite{georgescu1971,fitts1954information,w3c2023wcag}.
+
+O software comercial convencional trata um smartphone OLED de alta taxa de atualização sempre ligado, visão sem impedimentos, controle motor fino com dois polegares e conectividade contínua na nuvem como pré-requisitos universais para a participação cívica. A Camada~6 rejeita todos os quatro pressupostos. Em um assentamento intergeracional vivo---abrangendo lactentes e mães e pais exaustos (Cenário~\texttt{Delta}), aprendizes calçando luvas pesadas de soldagem (Cenário~\texttt{Theta}), pessoas idosas com degeneração macular ou tremor (Cenário~\texttt{Phi}), Guardiões neurodivergentes sensíveis a cintilação visual (Cenário~\texttt{Tau}), vizinhos reunidos para música acústica sem mediação digital (Cenário~\texttt{Lambda}) e quarteirões inteiros atravessando uma partida a frio de 72~horas em apagão de microrrede após temporais severos de verão ou estiagem crítica (Cenário~\texttt{Upsilon})---a soberania exige \textbf{frugalidade termodinâmica de mostradores}, \textbf{participação de primeira classe sem tela}, \textbf{Espaços Não Mediados impostos criptograficamente} e \textbf{ergonomia universal WCAG~2.2 Nível~AAA}.
+
+\section{A Termodinâmica de Pixels, Rádios e Superfícies Tangíveis}
+\label{sec:display-thermodynamics}
+
+\subsection{Mostradores Emissivos vs.\ E-Ink Eletroforético Biestável e NFC Passivo}
+
+Um tablet LCD ou OLED emissivo de $60\text{--}120\,\mathrm{Hz}$ drena de $1{.}800\text{--}4{.}500\,\mathrm{mW}$ continuamente sempre que sua luz de fundo ou diodos orgânicos permanecem ativos---consumindo de $6{,}48 \times 10^{9}$ a $1{,}62 \times 10^{10}\,\mu\mathrm{J}$ por hora apenas para exibir uma receita estática ou uma Lista de Materiais da oficina. Em vinte tablets de estação deixados acesos por $12\,\mathrm{horas}$ ao dia durante uma semana chuvosa e fechada de tempestades na Bacia do Alto Tietê, telas emissivas sozinhas queimariam $1{,}9\text{--}3{,}9\,\mathrm{MJ/dia}$ ($530\text{--}1{.}080\,\mathrm{Wh/dia}$) de preciosa reserva em bateria de lítio-ferro-fosfato (\texttt{LiFePO4}) sem cozinhar uma única cumbuca de caldo.
+
+Mostradores eletroforéticos \textbf{E-Ink biestáveis} invertem essa equação termodinâmica \parencite{weiser1996calm}. Microcápsulas carregadas de dióxido de titânio e negro de fumo mantêm seu estado de refletância óptica indefinidamente a \textbf{potência estática exatamente zero ($0\,\mathrm{mW}$)} após comutadas, consumindo apenas um breve impulso de $180\text{--}420\,\mathrm{mJ}$ ($180{.}000\text{--}420{.}000\,\mu\mathrm{J}$) durante uma troca de página! Pareada a etiquetas passivas Near-Field Communication (\texttt{NFC}) ISO/IEC~14443 embutidas em tampas de marmitas térmicas de inox, potes de sementes e chapas metálicas de ferramentas (colheita indutiva sem bateria de $0\,\mathrm{mW}$ a alcance $\le 40\,\mathrm{mm}$) \parencite{ishii1997tangible}, uma estação da Constelação em oficina ou cozinha opera durante semanas com miliwatt-horas em vez de quilowatt-horas.
+
+\begin{table}[htbp]
+\centering
+\caption{Potência Termodinâmica, Orçamento Exergético e Nível de Sobrevivência em Partida a Frio Across das Superfícies da Constelação na Camada~6}
+\label{tab:ch6-display-exergy}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrl@{}}
+\toprule
+\textbf{Superfície / Modalidade da Constelação} & \textbf{Retenção Estática (\texttt{mW})} & \textbf{Impulso de Troca (\texttt{uJ})} & \textbf{Orçamento 24h (\texttt{uJ})} & \textbf{Política de Descarte por SoC da Microrrede} \\
+\midrule
+Estúdio Desktop Multipainel CAD \& Tratados & $18{.}000\text{--}65{.}000$ & Contínuo $60\,\mathrm{Hz}$ & $\ge 2{,}6 \times 10^{11}$ & Suspenso primeiro abaixo de \texttt{SoC < 5500 bp} \\
+Tablet Pessoal Emissivo OLED/LCD & $1{.}800\text{--}4{.}200$ & Quadro contínuo & $2{,}5 \times 10^{10}$ & Repouso auto / tema escuro abaixo de \texttt{3500 bp} \\
+Painel E-Ink Biestável 1-Bit / 16-Cinzas & $0$ & $240{.}000\text{ / troca}$ & $1{,}44 \times 10^{7}$ ($60$ trocas) & Ativo até \texttt{SoC = 500 bp} em Partida a Frio \\
+Pager de Emergência LoRa / Reticulum & $12$ (ciclo RX) & $85{.}000\text{ / pct}$ & $1{,}04 \times 10^{9}$ & Barramento Protegido Nível-1 Segurança Vida (\texttt{Chi}/\texttt{Upsilon}) \\
+Etiqueta Passiva NFC ISO 14443 Ferramenta/Caixa & $0$ & $0$ (indutivo) & $0$ & Operação indefinida com bateria zero \\
+Guia Impresso / Cédula em Papel QR/OCR & $0$ & Tinta/prensa uma vez & $0$ (pós-impressão) & Opera com \texttt{0\%} de eletricidade da rede \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{Descarte de Mostradores em Partida a Frio de 72~Horas (\texttt{Scenario Upsilon})}
+
+A Tabela~\ref{tab:ch6-display-exergy} rege diretamente a \textbf{Máquina de Estados Automática de Descarte de Exergia de Mostradores} no \texttt{col-gatewayd}. À medida que o Estado de Carga da microrrede local (\texttt{SoC\_bp}, reportado em pontos-base pelos shunts de BMS da Camada~2 via Camada~3) declina durante vários dias de tempo fechado ou ilhamento da rede:
+\begin{itemize}
+    \item \textbf{Nível A (\texttt{SoC >= 5500 bp}):} Disponibilidade plena da Constelação, incluindo estações desktop multipainel de CAD/Tratados e assistência local por LLM de Redação.
+    \item \textbf{Nível B (\texttt{3500 bp <= SoC < 5500 bp}):} Estações GPU desktop de alto consumo suspendem após salvar a sessão; clientes web emissivos da Constelação alternam automaticamente para paletas escuras de economia solar com alto contraste e ampliam os intervalos de delta em segundo plano.
+    \item \textbf{Nível C (\texttt{1500 bp <= SoC < 3500 bp}):} A geração local de tokens por LLM descarta limpo para formulários SHACL estruturados; painéis E-Ink de estação comutam para atualizações parciais agrupadas a cada $15$~minutos.
+    \item \textbf{Nível D (\texttt{SoC < 1500 bp}, Sobrevivência em Partida a Frio de 72~Horas):} Apenas painéis E-Ink de 1~bit de estação, pagers de emergência LoRa/Reticulum, toques NFC passivos e guias de lote impressos em papel permanecem ativos, preservando microjoules das baterias estritamente para refrigeração de insulina/vacinas, bombas UV de água potável e triagem clínica de trauma.
+\end{itemize}
+
+\subsection{Superfícies E-Ink Serenas e Terminais de Oficina para a Libertação Zero-Stat}
+\label{subsec:eink-zero-stat-liberation}
+
+Painéis E-Ink biestáveis e etiquetas NFC passivas fazem mais do que poupar microjoules de bateria; eles ancoram fisicamente a \textbf{Libertação Zero-Stat} (\textbf{Lei~5 / \texttt{CCI-6}}) dentro da cozinha, da despensa e da oficina. Como um painel eletroforético atualiza em trocas de página discretas e calmas ($0\,\mathrm{mW}$ em retenção estática) em vez de transmitir animações de $120\,\mathrm{Hz}$, ele não consegue hospedar feeds infinitos viciantes, emblemas piscantes de recompensa em razão variável nem barras fictícias de RPG do tipo ``$+25\%$ de Velocidade no Forno''.
+
+Em um terminal E-Ink montado da \textit{Lente A Oficina} ao lado de um torno híbrido Estágio~II de Direito ao Reparo ou em uma placa E-Ink da \textit{Lente A Despensa} na porta da câmara fria, o laço físico de interação é propositalmente limitado a \textbf{menos de $30$~segundos}:
+\begin{enumerate}
+    \item \textbf{Encostar Etiqueta NFC Passiva ($< 1\,\mathrm{s}$):} O Guardião aproxima uma chapa de latão da ferramenta, a tampa em inox de uma marmita térmica ou cuba Gastronorm GN~1/1, ou seu crachá pessoal de hardware junto à leitora indutiva da estação.
+    \item \textbf{Relance na Releitura Estacionária SI + Localizada ($3\text{--}8\,\mathrm{s}$):} A tela biestável vira uma única vez para exibir os parâmetros exatos da tarefa ou concessão---por exemplo, índice de desgaste da ferramenta (\texttt{1.850 bp}, próxima troca métrica de rolamento em 5~min daqui a $60\,\mathrm{h}$), prontidão de aprendiz em chave dupla do Pilar~II ou teto acústico ativo do Nó Envolvente (\texttt{8.500 cB / 85,0 dBA} em janela diurna).
+    \item \textbf{Segurar Botão de Hardware por $500\,\mathrm{ms}$ e Retornar ao Ofício ($< 15\,\mathrm{s}$ ao todo):} Pressionar o botão de confirmação \texttt{ATECC608A} no chassi assina a concessão de custódia ou conclusão de etapa e devolve a tela E-Ink ao repouso passivo de $0\,\mathrm{mW}$, devolvendo imediatamente o Guardião humano ao ofício físico sem monitoramento e à conversa.
+\end{enumerate}
+
+\section{Participação sem Tela e Espaços Criptograficamente Não Mediados}
+\label{sec:screenless-unmediated}
+
+\subsection{Quatro Modalidades Cívicas sem Tela de Primeira Classe}
+
+Um compromisso constitucional fundador do Volume~1 (Capítulo~7) é que \textbf{nenhuma pessoa pode jamais ser excluída da alimentação, da custódia do trabalho ou do voto democrático por não gostar, não saber ler ou optar por não portar uma tela digital} \parencite{illich1973,costanzachock2020design}. A Camada~6 implementa, portanto, quatro modalidades sem tela de primeira classe como pares nativos dentro da Superfície Semântica Uniforme:
+
+\begin{enumerate}
+    \item \textbf{Guias de Lote Imprimíveis em Papel QR/OCR:} Em padarias enfarinhadas, barracões molhados de horta e fundições de bronze onde telas capacitivas falham, o \texttt{col-commonsd} renderiza qualquer receita de fluxo da Camada~4 ou lista de verificação em uma guia limpa de papel de alto contraste portando um cabeçalho determinístico Fiducial + QR (\texttt{Workflow\_CID}, \texttt{BlindedClaimHandle} e caixas de seleção em ponto fixo). Guardiões marcam conclusões ou leituras numéricas manuscritas com um lápis comum; passar a folha uma única vez em uma estação óptica de entrada compila as marcações em um cartão de Releitura Determinística para assinatura em hardware.
+    \item \textbf{Cédulas de Assembleia em Papel Marcadas à Mão e Verificáveis:} Todo painel de sorteio da Camada~5, emenda constitucional e eleição de guilda gera cédulas imprimíveis em papel portando códigos criptográficos de rastreamento não vinculáveis ao estilo Helios \parencite{adida2008helios,juels2005coercion}. Votantes marcam o papel em cabines privadas, guardam seu comprovante destacável de rastreamento para conferir a inclusão no mural público e depositam a cédula física em uma urna lacrada de auditoria---assegurando verdade básica $100\%$ recontável em papel mesmo que todos os computadores do lote fossem destruídos.
+    \item \textbf{Laços Locais Offline de Voz Falada com Confirmação Tátil:} Para artesãs de olhos ocupados, pessoas idosas e Guardiões cegos, um laço local offline de fala-para-texto e texto-para-fala (\texttt{STT/TTS}) rodando localmente no \texttt{col-commonsd} enuncia as Rondas Domésticas pendentes e lê de volta literalmente as intenções JSON-LD compiladas por condução óssea ou áudio local de caixa. Criticamente, \textbf{a voz sozinha nunca assina}: o compromisso exige pressionar e segurar um botão físico tátil de hardware por $500\,\mathrm{ms}$ (\texttt{ATECC608A}) após o término da releitura falada.
+    \item \textbf{Comandos Mecânicos em Latão Vermelho e Transcrição Assistida por Procuração:} Toda válvula crítica, registro de forno e trava de porta de santuário combina atuação digital com um \textbf{Comando Manual em Latão Vermelho} monitorado por chave fim-de-curso que reporta o estado físico honesto para cima até a Camada~2 sem permissão de software. Da mesma forma, um vizinho que prefira a conversa humana pode ditar uma intenção a um escriba par (\texttt{proxy:transcribe}), assinando exclusivamente com seu próprio token pessoal de hardware para que a custódia da chave jamais seja delegada.
+\end{enumerate}
+
+\subsection{Espaços Não Mediados: A Chave Geral Cívica Atestada por Hardware}
+
+A computação convivencial exige saber onde a computação precisa parar. Refeitórios comuns, círculos de luto e justiça restaurativa (Cenário~\texttt{Psi}), salas de amamentação e parto perinatal (Cenário~\texttt{Delta}), vigílias de cuidados paliativos (Cenário~\texttt{Phi}) e noites de música acústica ou roda de samba (Cenário~\texttt{Lambda}) murcham sob gravação ambiente, transcrição ou sumarização algorítmica \parencite{zuboff2019}.
+
+\begin{invariant}[Invariante de Espaço Não Mediado Imposto por Hardware]
+\label{inv:unmediated-spaces}
+Sempre que o \textbf{Trinco Mecânico de Espaço Não Mediado} de um ambiente físico é acionado (abrindo um relé físico em série no barramento de microfones e câmeras) ou uma agenda de santuário da Camada~5 entra em \texttt{UNMEDIATED\_ACTIVE}, o \texttt{col-commonsd} e o \texttt{col-gatewayd} DEVEM:
+\begin{enumerate}
+    \item descartar todos os descritores DMA de periféricos de áudio/ópticos e rejeitar qualquer requisição de \texttt{STT}, transcrição, sumarização ou indexação RAG escopada àquele identificador de zona com \texttt{ERR\_UNMEDIATED\_SANCTUARY}; e
+    \item acender um indicador mecânico/LED bicolor passivo inequívoco verificando a interrupção aberta do circuito de sensores sem registrar DIDs de presença.
+\end{enumerate}
+\end{invariant}
+
+\section{Ergonomia WCAG 2.2 Nível AAA, Pluralidade Multilíngue e Portais do Vizinho}
+\label{sec:wcag-aaa}
+
+\subsection{Contraste Matemático de Luminância, Tipografia Fluida e Alvos pela Lei de Fitts}
+
+Quando Guardiões de fato utilizam aplicativos gráficos da Constelação, essas interfaces devem honrar a ergonomia humana universal em vez de microtexto ``cyberpunk'' denso. Como documenta nosso Conselho de Especialistas no Capítulo~\ref{ch:oasis-council-l6}, a folha de estilos inicial herdava hábitos densos de painel diagnóstico---fixando tamanhos de fonte em $8{,}5\text{--}9{,}5\,\mathrm{px}$, botões $< 24\,\mathrm{px}$, contornos \texttt{:focus} suprimidos e texto cinza-ardósia esmaecido sobre azul-marinho com contraste de $\approx 5{,}6:1$.
+
+A Versão~3.1 impõe conformidade com \textbf{W3C WCAG~2.2 Nível~AAA} \parencite{w3c2023wcag} em toda folha de tokens de design da Constelação em produção:
+\begin{enumerate}
+    \item \textbf{Contraste de Luminância Relativa $\ge 7{,}0 : 1$:} Para luminâncias lineares de canal sRGB $L = 0{,}2126 R_{\mathrm{lin}} + 0{,}7152 G_{\mathrm{lin}} + 0{,}0722 B_{\mathrm{lin}}$, a razão de contraste entre primeiro plano e fundo em todo texto corrido e telemetria numérica DEVE satisfazer:
+    \begin{equation}
+        C(L_1, L_2) = \frac{\max(L_1, L_2) + 0{,}05}{\min(L_1, L_2) + 0{,}05} \ge 7{,}0 \quad (\text{e } \ge 4{,}5 \text{ em bordas e ícones não textuais}).
+    \end{equation}
+    \item \textbf{Tipografia Relativa Fluida (\texttt{rem}) e Renderização Amigável à Dislexia:} Texto fixo em pixels abaixo de $12\,\mathrm{px}$ é banido. O corpo padrão do texto inicia em $\ge 1{,}0\,\mathrm{rem}$ (mínimo de $16\,\mathrm{px}$, escalando de forma limpa até $200\%$ de zoom no navegador sem perda de refluxo nem barra horizontal), com alternância em um toque para \texttt{OpenDyslexic} ou fontes de alta legibilidade como Atkinson Hyperlegible e algarismos tabulares (\texttt{font-variant-numeric: tabular-nums}) para grandezas em ponto fixo.
+    \item \textbf{Alvos Motores pela Lei de Fitts ($\ge 48 \times 48\,\mathrm{CSS\,px}$):} Pela Lei de Fitts \parencite{fitts1954information}, o tempo de movimento $MT = a + b \log_2(1 + D/W)$ degrada-se abruptamente com luvas, dedos molhados ou tremor motor quando a largura do alvo $W$ encolhe. Enquanto o nível WCAG~2.2 AA define piso de $24 \times 24\,\mathrm{px}$, a Camada~6 impõe o mínimo AAA / chão de oficina de \textbf{$48 \times 48\,\mathrm{CSS\,px}$} ($\ge 64 \times 64\,\mathrm{px}$ em superfícies de Triciclo de Carga e Paramédico) com espaçamento mínimo de guarda de $\ge 8\,\mathrm{px}$ entre alvos.
+    \item \textbf{Foco por Teclado, ARIA Rotativo e Equivalentes Lineares em Prosa BPMN:} Todo elemento interativo exibe um anel \texttt{:focus-visible} de alto contraste de $3\,\mathrm{px}$; controles de abas implementam \texttt{role="tablist"}, \texttt{aria-selected}, \texttt{aria-controls} e \texttt{tabindex} rotativo por setas de WAI-ARIA; \texttt{prefers-reduced-motion: reduce} desabilita todas as transições; e \textbf{todo grafo visual de estado BPMN gera um roteiro linear em prosa sincronizado e navegável por leitor de telas} para que Guardiões cegos detenham $100\%$ de paridade na auditoria dos fluxos da Camada~4.
+\end{enumerate}
+
+\begin{lstlisting}[caption={Tokens de design adaptativos WCAG 2.2 AAA e E-Ink / Impressão ratificados na v3.1 substituindo estilos HUD menores que 10px.}]
+:root {
+  /* Paleta Calma Escura WCAG 2.2 AAA: #f8fafc sobre #090d16 => Contraste 17,8 : 1 */
+  --col-bg-surface: #090d16;
+  --col-fg-primary: #f8fafc;
+  /* Texto secundario #cbd5e1 sobre #090d16 => Contraste 12,6 : 1 (>= piso AAA 7,0) */
+  --col-fg-secondary: #cbd5e1;
+  --col-focus-ring: #fde047;       /* Foco de teclado alta visibilidade 15,1 : 1 */
+  --col-font-base: clamp(1rem, 0.95rem + 0.25vw, 1.1875rem);
+  --col-target-min: 3rem;          /* Alvo tatil/luva minimo Fitts-law de 48px */
+  --col-target-gap: 0.5rem;        /* Margem de guarda de 8px contra toque acidental */
+}
+
+@media (prefers-contrast: more), (monochrome) {
+  /* Tema Automatico E-Ink Biestavel 1-bit & Alto Contraste Baixa Visao (21 : 1) */
+  :root {
+    --col-bg-surface: #ffffff;
+    --col-fg-primary: #000000;
+    --col-fg-secondary: #000000;
+    --col-focus-ring: #000000;
+  }
+  * { transition: none !important; animation: none !important; box-shadow: none !important; }
+}
+
+.col-action-btn:focus-visible {
+  outline: 3px solid var(--col-focus-ring);
+  outline-offset: 3px;
+}
+\end{lstlisting}
+
+\subsection{Léxicos Dialetais Comunitários e o Portal Municipal do Vizinho Zero-ID}
+
+A acessibilidade estende-se além do contraste visual para a inclusão linguística e cívica. Todo rótulo SHACL e modelo de Releitura Determinística no \texttt{col-commonsd} resolve-se através de pacotes de recursos multilíngues governados pela comunidade (etiquetas \texttt{@language} em JSON-LD), amparando línguas de comunidades migrantes em São Paulo, redação em linguagem simples para acessibilidade cognitiva, falares populares e registros sonoros em tradições orais indígenas---como o Guarani Mbya nas Terras Indígenas do Jaraguá e Tenondé Porã---e quilombolas do Vale do Ribeira ratificados por falantes locais. Por fim, para vizinhos do entorno que não integram a Rede de Confiança, o \texttt{col-gatewayd} serve um \textbf{Portal Municipal do Vizinho} aberto, sem cookies e sem DIDs em um terminal de passagem E-Ink/web, permitindo que qualquer pessoa no quarteirão consulte telemetria pública de bacia hidrográfica ou ruído, reserve salas comunitárias (Cenário~\texttt{Epsilon}), localize abrigos térmicos em tempestades ou ondas de calor (Cenário~\texttt{Upsilon}) ou protocole demandas de vizinhança sem jamais precisar criar uma conta.
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    node distance=0.85cm and 0.95cm,
+    mod/.style={draw=teal!80!black, rounded corners=3pt, semithick, fill=teal!6, align=center, font=\scriptsize, minimum width=2.95cm, minimum height=1.1cm, inner sep=4pt},
+    hub/.style={draw=blue!75!black, rounded corners=3pt, thick, fill=blue!6, align=center, font=\scriptsize, minimum width=13.2cm, minimum height=1.05cm, inner sep=5pt},
+    kill/.style={draw=red!75!black, rounded corners=3pt, thick, fill=red!6, align=center, font=\scriptsize, minimum width=13.2cm, minimum height=0.9cm, inner sep=4pt},
+    arr/.style={-{Stealth[length=2.2mm]}, thick}
+]
+    \node[mod] (m1) {\textbf{Painéis WCAG 2.2 AAA}\\Contraste $\ge 7{:}1$, \texttt{rem}\\Alvos Luva $\ge 48\,\mathrm{px}$};
+    \node[mod, right=0.45cm of m1] (m2) {\textbf{E-Ink Biestável 0 mW}\\Etiquetas Passivas NFC\\Pronto Partida a Frio 72h};
+    \node[mod, right=0.45cm of m2] (m3) {\textbf{Papel QR/OCR \&}\\Cédulas Papel Helios\\Paridade Zero Eletricidade};
+    \node[mod, right=0.45cm of m3] (m4) {\textbf{STT/TTS Offline \&}\\Braille / Acionador AAC\\Assinatura Hardware 500ms};
+
+    \node[hub, below=0.85cm of m2, xshift=1.7cm] (core) {
+        \textbf{Descartador Exergia Mostradores (\texttt{SoC\_bp} Níveis A--D) \& Sintetizador Prosa Linear BPMN (\texttt{col-commonsd})}\\[2pt]
+        Pacotes JSON-LD \texttt{@language} Multilíngues $\cdot$ Transcrição Assistida por Procuração (Zero Delegação Chave) $\cdot$ Portal Vizinho Zero-ID
+    };
+
+    \node[kill, below=0.75cm of core] (unmed) {
+        \textbf{Trinco de Espaço Não Mediado Atestado por Hardware \& Comandos Manuais em Latão Vermelho}: Seccionamento Físico Microfone/Câmera (\texttt{ERR\_UNMEDIATED\_SANCTUARY})
+    };
+
+    \foreach \m in {m1,m2,m3,m4} {
+        \draw[arr, <->] (\m.south) -- (core.north -| \m.south);
+    }
+    \draw[arr] (unmed.north) -- (core.south);
+\end{tikzpicture}%
+}
+\caption{Hierarquia termodinâmica de mostradores, paridade cívica sem tela (E-Ink, NFC passivo, guias e cédulas em papel, voz offline e Braille), tokens WCAG~2.2~AAA e Espaços Não Mediados seccionados por hardware.}
+\label{fig:ch6-thermodynamic-accessibility}
+\end{figure}
+
+A Figura~\ref{fig:ch6-thermodynamic-accessibility} demonstra que acessibilidade e frugalidade termodinâmica reforçam-se mutuamente: projetar para E-Ink de potência zero, chaves táteis, guias impressos em papel e leitores de tela torna todo o assentamento drasticamente mais resiliente durante tempestades severas e quedas de energia. Estabelecida a ergonomia em escala humana dentro do assentamento, o Capítulo~\ref{ch:agora-treaties} escala para fora rumo à deliberação biorregional, à compensação de exergia puramente inteira, aos tratados Ricardianos e ao Filtro de Camuflagem Semântica Mundana.

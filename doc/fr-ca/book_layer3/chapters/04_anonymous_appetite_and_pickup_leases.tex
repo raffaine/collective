@@ -1,0 +1,176 @@
+\chapter{Vecteurs d'appétit sans surveillance et baux de cueillette anonymes éphémères}
+\label{ch:anonymous-appetite-leases}
+
+\epigraph{Une boulangerie de quartier échoue si cinq cents mangeurs de pain votent sur l'hydratation du levain et la gestion des fours, tout aussi sûrement qu'elle échoue si cinq boulangers devinent la fournée du lendemain à l'aveuglette. Et si le logiciel harcèle les citoyens un vendredi après-midi ensoleillé pour confirmer leur cueillette de pain croûté du samedi sous peine de perdre leur place, nous n'aurons fait que rebâtir l'anxiété d'agenda corporative à l'intérieur du bien commun.}{---Dialogues 4 et 5 du Conseil de l'Horizon (\texttt{D4}, \texttt{D5}), \textit{L'Architecture du Temps Illimité}}
+
+\section{Le trilemme de coordination d'une production matérielle en commun}
+\label{sec:ch4-coordination-trilemma}
+
+Tout bien commun matériel produisant des denrées périssables --- tel qu'une boulangerie de ruelle verte ou une cuisine collective de quartier (\texttt{Scénario Gamma}) --- affronte une tension structurelle à trois pôles~:
+\begin{enumerate}
+    \item \textbf{Contre le capitalisme de surveillance :} Les plateformes commerciales de livraison prédisent la demande en moissonnant des traces comportementales liées à l'identité --- pistant dans des bases de données centralisées l'historique d'achats, la position GPS, le calendrier familial et les habitudes alimentaires de chaque personne, puis déployant des incitations algorithmiques et des comptes à rebours de rareté artificielle pour fabriquer de la consommation \parencite{zuboff2019}.
+    \item \textbf{Contre la planification centrale autoritaire :} Les économies dirigées du XX\textsuperscript{e}~siècle ont évité le marketing marchand en abolissant tout bonnement le goût personnel, distribuant des rations caloriques uniformes depuis des ministères centraux qui laissaient simultanément des tablettes engorgées de produits indésirables et vides de ce que les résidents désiraient vraiment \parencite{scott1998}.
+    \item \textbf{Contre la tyrannie du consommateur sur les artisans :} Si une coopérative réagit à la planification centrale en accordant aux $N_p = 500$ mangeurs de pain du voisinage des droits de vote à l'intérieur de la Guilde de boulangerie de $N_s = 5$ artisans, les consommateurs occasionnels l'emportent à $500 : 5$ sur les boulangers de métier au sujet des courbes de fermentation du levain, des horaires de préchauffage du four et de l'ergonomie des quarts de travail --- alors même que vérifier qui est un «~électeur de pain admissible~» exigerait un fichage identitaire panoptique au comptoir (\texttt{D3}, \texttt{D4}).
+\end{enumerate}
+
+La Pile Souveraine résout ce trilemme grâce à l'\textbf{architecture de la Boulangerie à double boucle (\texttt{D4}, \texttt{CCI-2}, \texttt{CCI-3})}, médiée en Couche~3 par des \textbf{cartes météorologiques d'appétit de cohorte sans surveillance} et des \textbf{baux d'intention de cueillette éphémères à expiration automatique (\texttt{AnonymousAppetiteLeaseV50})}.
+
+\section{La Boulangerie à double boucle : gouvernance de métier $N_s$ contre demande sans surveillance $N_p$}
+\label{sec:ch4-dual-loop-bakery}
+
+Tel qu'illustré à la Figure~\ref{fig:ch4-dual-loop-ledger}, la Boulangerie à double boucle sépare la gouvernance interne de métier de l'appétit communautaire sur deux boucles cybernétiques orthogonales qui se rejoignent dans \texttt{col-storaged} sans jamais exposer un seul identifiant décentralisé personnel (\texttt{did:peer})~:
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    >=Stealth,
+    node distance=0.9cm and 1.2cm,
+    box/.style={draw, rounded corners=3pt, thick, align=center, font=\footnotesize, minimum height=0.95cm, inner sep=6pt},
+    arr/.style={->, thick}
+]
+    \node[box, fill=teal!8, minimum width=4.0cm] (pantry) {
+        \textbf{Ménage citoyen (\textit{Le Garde-Manger} L6)}\\
+        Rythme alimentaire local \& TTL des stocks\\
+        Retrait pesé L2 sur tablette/frigo
+    };
+    \node[box, fill=blue!7, minimum width=4.0cm, right=1.1cm of pantry] (zk) {
+        \textbf{Couche 5 locale (\texttt{col-kmsd})}\\
+        Dépouille le \texttt{did:peer} personnel\\
+        Émet jeton ZKP d'anneau-$R_1$ \texttt{BBS+}
+    };
+    \node[box, fill=orange!10!yellow!14, minimum width=4.4cm, below=1.0cm of $(pantry)!0.5!(zk)$] (l3) {
+        \textbf{Grand Livre Couche 3 (\texttt{col-storaged})}\\
+        64 o \texttt{AnonymousAppetiteLeaseV50}\\
+        \texttt{expiry\_hlc\_ms} auto-expirant (zéro DID)
+    };
+    \node[box, fill=orange!9, minimum width=4.2cm, below left=1.0cm and -1.6cm of l3] (b4) {
+        \textbf{Boulangerie Couche 4 (\texttt{col-execd})}\\
+        $85\,\%$ Classiques vérifiés (\texttt{8500 bp})\\
+        $15\,\%$ Expériences \textit{montage} (\texttt{1500 bp})
+    };
+    \node[box, fill=green!8, minimum width=4.2cm, below right=1.0cm and -1.6cm of l3] (b5) {
+        \textbf{Guilde de boulangerie L5 (\texttt{col-kmsd})}\\
+        Restreinte aux $N_s = 5$ boulangers\\
+        Souveraineté métier $V_i(t) = 1 + R_i(t)$
+    };
+
+    \draw[arr] (pantry.east) -- node[above, font=\scriptsize] {\texttt{l5\_l6.sock}} (zk.west);
+    \draw[arr] (zk.south) -- node[right, font=\scriptsize] {\texttt{l4\_l5} $\to$ \texttt{l3\_l4}} (l3.north east);
+    \draw[arr, dashed] (pantry.south) -- node[left, font=\scriptsize] {Pause escapade $\to$ Expiration TTL} (l3.north west);
+    \draw[arr] (l3.south west) -- node[left, font=\scriptsize] {\texttt{l3\_l4.sock}} (b4.north);
+    \draw[arr] (b5.west) -- node[above, font=\scriptsize] {Horaire ratifié} (b4.east);
+\end{tikzpicture}%
+}
+\caption{Architecture de la Boulangerie à double boucle sur les Couches~2 à~6~: la Boucle~1 confine le poids de vote $V_i(t) = 1 + R_i(t)$ strictement aux $N_s$ boulangers actifs, tandis que la Boucle~2 agrège les baux d'appétit des $N_p$ ménages dépouillés par divulgation nulle de connaissance et absorbe les escapades spontanées de fin de semaine par expiration TTL HLC en Couche~3.}
+\label{fig:ch4-dual-loop-ledger}
+\end{figure}
+
+\begin{enumerate}
+    \item \textbf{Boucle 1 (Gouvernance des membres du nœud, $N_s$) :} À l'intérieur du nœud de boulangerie, le poids de vote en Couche~5 $V_i(t) = 1 + R_i(t)$ ($10\,000\,\mathrm{bp} + R_{i,\mathrm{bp}}(t)$) est borné exclusivement aux $N_s$ membres-boulangers actifs qui assurent la garde des fours.
+    \item \textbf{Boucle 2 (Demande sans surveillance et validation physique sur étagère, $N_p$) :}
+    \begin{itemize}
+        \item \textit{Reflet local-first des besoins :} Les résidents consignent leurs rythmes alimentaires, exclusions allergéniques et affinités de saveurs en privé dans leur propre lentille domestique de Couche~6 (\textbf{\textit{Le Garde-Manger}}).
+        \item \textit{Dépouillement d'identité à divulgation nulle de connaissance en Couche~5 :} Avant qu'un signal de demande ne quitte le nœud du ménage, \texttt{col-kmsd} local supprime le \texttt{did:peer} du résident et le remplace par un jeton de preuve à divulgation nulle de connaissance d'appartenance à un anneau \texttt{BBS+} non corrélable (\texttt{zk\_ring\_membership\_tag}), prouvant uniquement que le bail provient d'un voisin valide de l'Anneau~$R_1$ au sein de la grappe de porche de livraison \parencite{camenisch2004signature,naacp1958}.
+        \item \textit{Répartition 85\,\% classiques / 15\,\% montage :} La Couche~4 de la boulangerie croise la carte d'appétit anonyme de cohorte de Couche~3 avec les cellules de pesée de dégagement des tablettes de cueillette en Couche~2. Par convention constitutionnelle dans le \texttt{Scénario Gamma}, les boulangers allouent \textbf{$8\,500\,\mathrm{bp}$ ($85\,\%$) de la capacité du four} aux denrées de base vérifiées du quartier (pain français croûté au levain, pain de seigle aux graines, gamelles thermiques en inox de soupe aux pois jaunes québécoise) et réservent \textbf{$1\,500\,\mathrm{bp}$ ($15\,\%$) au \textit{montage} compositionnel} --- des expérimentations culinaires non sollicitées dont la résonance est validée organiquement par le dégagement de l'étagère en Couche~2 et par une appréciation anonyme facultative (\texttt{MONTAGE\_TASTE\_FEEDBACK}).
+    \end{itemize}
+\end{enumerate}
+
+\section{Comment \textit{Le Garde-Manger} et la Couche~3 résolvent l'«~escapade spontanée de fin de semaine~» sans surveillance}
+\label{sec:ch4-weekend-detour}
+
+Considérons le risque de coordination physique soulevé dans les Dialogues~4 et~5 (\texttt{D4}, \texttt{D5})~: quarante voisins d'une ruelle verte expriment une préférence habituelle pour le pain croûté du samedi matin, et un beau vendredi après-midi inspire vingt d'entre eux à partir spontanément vers les Laurentides ou les Cantons-de-l'Est pour la fin de semaine --- exactement comme l'encourage l'éthos du Temps Illimité de Dr\_Sofia. Si la boulangerie enfourne quarante pains sur la foi d'un abonnement hebdomadaire figé, vingt miches pourrissent en gaspillage alimentaire de Couche~1. À l'inverse, si le logiciel exige des confirmations de présence le vendredi après-midi sur le cellulaire, la Couche~6 dégénère en un contremaître numérique intrusif.
+
+La Couche~3 et \textit{Le Garde-Manger} résolvent ce problème thermodynamiquement par une \textbf{signalisation de demande à deux paliers} et une \textbf{absorption asynchrone des escapades}~:
+\begin{enumerate}
+    \item \textbf{Palier 0 --- Affinité de goût ambiante (\texttt{AMBIENT\_TASTE\_AFFINITY = 0}) :} Les préférences saisonnières douces orientent à long terme la meunerie et les semis (\texttt{Scénario Êta}), jamais l'allumage immédiat du four.
+    \item \textbf{Palier 1 --- Baux d'intention de cueillette courts et auto-expirants (\texttt{SHORT\_LIVED\_PICKUP\_LEASE = 1}) :} Les volumes de cuisson à court terme sont pilotés par \textit{Le Garde-Manger} agissant comme un \textbf{tampon de stock physique}. C'est uniquement lorsque le stock réel de pain ou de soupe d'un ménage sur sa tablette à cellule de pesée de Couche~2 franchit son seuil de réapprovisionnement que \textit{Le Garde-Manger} émet ou renouvelle un bail d'intention de cueillette de courte durée en Couche~3 assorti d'une durée de vie finie à l'horloge logique hybride (\texttt{expiry\_hlc\_ms = issued\_hlc\_ms + 43'200'000}, soit $12\,\mathrm{heures}$).
+    \item \textbf{Freinage silencieux d'escapade :} Lorsqu'un ménage prend la route des Laurentides ou de l'Estrie, la consommation locale du garde-manger en Couche~2 se met en pause (\texttt{auto\_throttled\_by\_detour = 1}). Le stock demeure au-dessus du seuil de retrait, ou tout bail actif à court terme expire silencieusement dans \texttt{col-storaged} à $\tau_{\mathrm{HLC}} \ge \texttt{expiry\_hlc\_ms}$ avant l'heure limite de pétrissage à minuit. La demande sortante diminue automatiquement avec \textbf{zéro pistage GPS, zéro inspection d'agenda et zéro notification insistante}.
+    \item \textbf{Offres de surplus de voisinage avant péremption (\texttt{L3SurplusOffer}) :} Si du lait ou des verdures périssables dans un garde-manger ou caveau domestique approchent de leur seuil biologique TTL d'Arrhenius pendant l'absence du gardien, la règle permanente de Couche~5 de \textit{Le Garde-Manger} publie une offre de surplus anonyme dans l'Anneau~$R_1$ au sein de \texttt{col-storaged} afin que le Garde-Manger d'un voisin de ruelle verte réclame le lot avant perte.
+\end{enumerate}
+
+\begin{invariant}[Zéro historique persistant de consommation en Couche~3]
+\label{inv:ch4-zero-consumer-history}
+À tout instant HLC $\tau$, chaque enregistrement $r \in \mathcal{T}_{\mathrm{appetite}}(\tau)$ conservé dans la table de demande de \texttt{col-storaged} satisfait~:
+\begin{equation}
+\mathrm{Fields}(r) \cap \{ \texttt{did:peer}, \, \texttt{human\_name}, \, \texttt{ip\_address}, \, \texttt{gps\_coord} \} = \emptyset \quad \land \quad (\tau > r.\texttt{expiry\_hlc\_ms} \implies \mathrm{Active}(r) = \mathrm{false})
+\end{equation}
+Conformément aux exigences de minimisation et de non-traçabilité de la \textit{Loi~25} du Québec (\texttt{RLRQ, c. P-39.1}) et à la liberté d'association protégée par l'art.~3 de la \textit{Charte des droits et libertés de la personne} --- en parallèle comparé avec la doctrine d'inexistence des listes de membres de \textit{NAACP v.\ Alabama} \parencite{naacp1958} --- \texttt{col-storaged} est physiquement incapable de reconstituer quel citoyen a mangé quel pain.
+\end{invariant}
+
+\begin{lstlisting}[language=C++,caption={Enregistrement \texttt{AnonymousAppetiteLeaseV50} de 64 octets aligné en cache et agrégateur déterministe de cohorte sensible aux escapades dans \texttt{col-storaged}.},label={lst:ch4-appetite-lease}]
+#pragma once
+#include <cstdint>
+#include <span >
+
+namespace collective::l3 {
+
+enum class DemandCommitmentTier : uint8_t {
+    AMBIENT_TASTE_AFFINITY   = 0, // Prevision saisonniere douce (non contraignante)
+    SHORT_LIVED_PICKUP_LEASE = 1, // Bail ferme de tirage Garde-Manger a court terme (auto-expirant)
+    MONTAGE_TASTE_FEEDBACK   = 2  // Appreciation anonyme facultative apres cueillette sur les 15% d'essais
+};
+
+/**
+ * @brief Bail d'appetit de cohorte et de cueillette auto-expirant sans surveillance en Couche 3 (D4, D5, CCI-2).
+ * Depouille de tout DID personnel par la Couche 5 locale (col-kmsd) via ZKP d'anneau BBS+
+ * avant de traverser l4_l5.sock -> l3_l4.sock. Strictement 64 octets (1 ligne de cache), zero float.
+ */
+struct alignas(64) AnonymousAppetiteLeaseV50 {
+    uint64_t lease_nonce_hash{0};         // [0..7]   Jeton de bail PRF non correlable
+    uint64_t target_need_cid_prefix{0};   // [8..15]  ex. need:sourdough_rye / need:pea_soup
+    uint64_t issued_hlc_ms{0};            // [16..23] Horodatage d'emission (HLC ms)
+    uint64_t expiry_hlc_ms{0};            // [24..31] Auto-expiration lors d'une escapade de fin de semaine !
+    uint64_t zk_ring_membership_tag{0};   // [32..39] Atteste un voisin R1 valide sans DID
+    uint32_t requested_mass_mg{0};        // [40..43] Masse de portion demandee en milligrammes
+    uint32_t allergen_exclusion_mask{0};  // [44..47] Masque binaire de disjonction anaphylactique BBS+
+    uint16_t taste_affinity_bp{5000};     // [48..49] 0..10000 bp de resonance gustative
+    uint16_t target_cohort_zone_id{1};    // [50..51] Grappe grossiere de porche de livraison de quartier
+    DemandCommitmentTier tier{DemandCommitmentTier::SHORT_LIVED_PICKUP_LEASE}; // [52] (1 o)
+    uint8_t  auto_throttled_by_detour{0}; // [53]     1 si consommation Garde-Manger L2 en pause (1 o)
+    uint8_t  quality_flags{0x02};         // [54]     0x02=HardwareRoot, 0x01=Simulated (1 o)
+    uint8_t  reserved_pad[9]{0};          // [55..63] Remplissage explicite de ligne de cache (9 o)
+};
+static_assert(sizeof(AnonymousAppetiteLeaseV50) == 64,
+              "AnonymousAppetiteLeaseV50 must occupy exactly 1 cache line (64 bytes).");
+
+struct CohortBakeScheduleAllocationV50 {
+    int64_t verified_staple_mass_mg{0};   // 85% de demande classique soutenue par baux actifs non expires
+    int64_t montage_experiment_mass_mg{0};// 15% de capacite reservee au montage culinaire de Dr_Sofia
+    uint32_t active_lease_count{0};
+    uint32_t detour_expired_count{0};
+};
+
+[[nodiscard]] constexpr CohortBakeScheduleAllocationV50 AggregateActiveBakeryDemandV50(
+    const AnonymousAppetiteLeaseV50* leases,
+    std::size_t count,
+    uint64_t current_hlc_ms,
+    uint64_t target_need_cid,
+    int64_t montage_reserve_bp = 1'500) noexcept {
+    CohortBakeScheduleAllocationV50 out{};
+    for (std::size_t i = 0; i < count; ++i) {
+        const auto& l = leases[i];
+        if (l.target_need_cid_prefix != target_need_cid ||
+            l.tier != DemandCommitmentTier::SHORT_LIVED_PICKUP_LEASE ||
+            l.zk_ring_membership_tag == 0) {
+            continue;
+        }
+        // Freinage automatique d'escapade : ignorer les baux en pause ou expires au HLC
+        if (l.auto_throttled_by_detour != 0 || current_hlc_ms >= l.expiry_hlc_ms) {
+            ++out.detour_expired_count;
+            continue;
+        }
+        out.verified_staple_mass_mg += static_cast<int64_t>(l.requested_mass_mg);
+        ++out.active_lease_count;
+    }
+    // Repartition 85% classiques / 15% montage : total = base / 0.85 -> montage = base * 1500 / 8500
+    const int64_t staple_share_bp = 10'000 - montage_reserve_bp;
+    if (staple_share_bp > 0 && out.verified_staple_mass_mg > 0) {
+        out.montage_experiment_mass_mg =
+            (out.verified_staple_mass_mg * montage_reserve_bp) / staple_share_bp;
+    }
+    return out;
+}
+
+} // namespace collective::l3
+\end{lstlisting}

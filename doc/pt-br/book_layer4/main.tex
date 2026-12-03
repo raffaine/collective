@@ -1,0 +1,239 @@
+\documentclass[11pt,a4paper]{book}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazilian]{babel}
+\AtBeginDocument{\shorthandoff{"}}
+
+% --- Bloco de Segurança Unicode para pdflatex ---
+\DeclareUnicodeCharacter{202F}{\,}
+\DeclareUnicodeCharacter{00A0}{~}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{2013}{--}
+\DeclareUnicodeCharacter{2019}{'}
+\DeclareUnicodeCharacter{2018}{`}
+\DeclareUnicodeCharacter{201C}{``}
+\DeclareUnicodeCharacter{201D}{''}
+\DeclareUnicodeCharacter{00AB}{\guillemotleft}
+\DeclareUnicodeCharacter{00BB}{\guillemotright}
+\DeclareUnicodeCharacter{0153}{\oe}
+\DeclareUnicodeCharacter{0152}{\OE}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\ge}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{2194}{\ensuremath{\leftrightarrow}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{00B1}{\ensuremath{\pm}}
+\DeclareUnicodeCharacter{00B0}{\textdegree}
+\DeclareUnicodeCharacter{00B5}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\neq}}
+\DeclareUnicodeCharacter{221E}{\ensuremath{\infty}}
+\DeclareUnicodeCharacter{2026}{\ldots}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{00B2}{\ensuremath{^2}}
+\DeclareUnicodeCharacter{00B3}{\ensuremath{^3}}
+\DeclareUnicodeCharacter{00B7}{\ensuremath{\cdot}}
+
+\usepackage{tgpagella}
+\usepackage[scale=0.92]{tgheros}
+\usepackage[scale=0.86]{tgcursor}
+\linespread{1.05}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,shapes.multipart,automata,calc,fit,backgrounds,decorations.pathreplacing}
+\usepackage{listings}
+\usepackage{geometry}
+\geometry{a4paper, margin=1in}
+\IfFileExists{epigraph.sty}{%
+    \usepackage{epigraph}%
+    \setlength{\epigraphwidth}{0.68\textwidth}%
+    \renewcommand{\epigraphrule}{0pt}%
+}{%
+    \newcommand{\epigraph}[2]{%
+        \begin{flushright}%
+        \begin{minipage}{0.68\textwidth}%
+        \small\itshape ##1\par\vspace{0.35em}%
+        \upshape\raggedleft ##2\par%
+        \end{minipage}%
+        \end{flushright}%
+        \vspace{1.2em}%
+    }%
+}
+\usepackage{csquotes}
+\usepackage{xcolor}
+\newif\ifusebiblatex
+\IfFileExists{biblatex.sty}{%
+    \usebiblatextrue
+    \usepackage[style=authoryear,backend=bibtex]{biblatex}
+    \addbibresource{references.bib}
+}{%
+    \usebiblatexfalse
+    \usepackage[round,authoryear]{natbib}
+    \newcommand{\parencite}[2][]{\ifx\relax##1\relax\citep{##2}\else\citep[##1]{##2}\fi}
+    \newcommand{\textcite}[2][]{\ifx\relax##1\relax\citet{##2}\else\citet[##1]{##2}\fi}
+}
+
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    filecolor=magenta,
+    urlcolor=teal,
+    citecolor=gray,
+    pdftitle={A Pilha Soberana --- Volume Complementar: Camada 4: O Orquestrador Determinístico},
+    pdfauthor={Conselho Arquitetural da Coletividade},
+}
+
+% --- Tipografia de Quebra de Linha e Cabeçalhos Correntes ---
+\setlength{\emergencystretch}{3em}
+\DeclareRobustCommand{\_}{\ifmmode\text{\symbol{95}}\else\symbol{95}\allowbreak\fi}
+\pdfstringdefDisableCommands{\def\_{_}}
+\usepackage{fancyhdr}
+\setlength{\headheight}{22pt}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancyhead[LE]{\small\thepage}
+\fancyhead[RE]{\parbox[b]{0.86\textwidth}{\raggedleft\footnotesize\itshape\nouppercase{\leftmark}}}
+\fancyhead[LO]{\parbox[b]{0.86\textwidth}{\raggedright\footnotesize\itshape\nouppercase{\rightmark}}}
+\fancyhead[RO]{\small\thepage}
+
+% --- Ambientes de Teorema e Definição ---
+\theoremstyle{plain}
+\newtheorem{theorem}{Teorema}[chapter]
+\newtheorem{proposition}[theorem]{Proposição}
+\newtheorem{lemma}[theorem]{Lema}
+\newtheorem{corollary}[theorem]{Corolário}
+\newtheorem{invariant}[theorem]{Invariante}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definição}
+
+% --- Configuração de Listagens ---
+\definecolor{codebg}{rgb}{0.97,0.97,0.98}
+\definecolor{codeframe}{rgb}{0.82,0.84,0.87}
+\definecolor{codekw}{rgb}{0.12,0.28,0.58}
+\definecolor{codecmt}{rgb}{0.35,0.42,0.38}
+\lstdefinelanguage{jsonld}{
+    morestring=[b]",
+    morecomment=[l]{//},
+    extendedchars=true,
+    literate=
+      {á}{{\'{a}}}1 {à}{{\`{a}}}1 {â}{{\^{a}}}1 {ã}{{\~{a}}}1
+      {é}{{\'{e}}}1 {ê}{{\^{e}}}1 {í}{{\'{i}}}1
+      {ó}{{\'{o}}}1 {ô}{{\^{o}}}1 {õ}{{\~{o}}}1
+      {ú}{{\'{u}}}1 {ü}{{\"{u}}}1 {ç}{{\c{c}}}1
+      {Á}{{\'{A}}}1 {À}{{\`{A}}}1 {Â}{{\^{A}}}1 {Ã}{{\~{A}}}1
+      {É}{{\'{E}}}1 {Ê}{{\^{E}}}1 {Í}{{\'{I}}}1
+      {Ó}{{\'{O}}}1 {Ô}{{\^{O}}}1 {Õ}{{\~{O}}}1
+      {Ú}{{\'{U}}}1 {Ü}{{\"{U}}}1 {Ç}{{\c{C}}}1
+      {º}{{\textordmasculine}}1 {ª}{{\textordfeminine}}1 {§}{{\S}}1 {°}{{\textdegree}}1
+      {—}{{---}}1 {–}{{--}}1
+      {:}{{{\color{codekw}{:}}}}{1}
+      {,}{{{\color{codekw}{,}}}}{1}
+      {\{}{{{\color{codekw}{\{}}}}{1}
+      {\}}{{{\color{codekw}{\}}}}}{1}
+      {[}{{{\color{codekw}{[}}}}{1}
+      {]}{{{\color{codekw}{]}}}}{1}
+}
+\lstset{
+    basicstyle=\footnotesize\ttfamily,
+    backgroundcolor=\color{codebg},
+    frame=single,
+    rulecolor=\color{codeframe},
+    keywordstyle=\bfseries\color{codekw},
+    commentstyle=\itshape\color{codecmt},
+    breaklines=true,
+    columns=fullflexible,
+    keepspaces=true,
+    showstringspaces=false,
+    extendedchars=true,
+    aboveskip=0.8em,
+    belowskip=0.8em,
+    literate=
+      {á}{{\'{a}}}1 {à}{{\`{a}}}1 {â}{{\^{a}}}1 {ã}{{\~{a}}}1
+      {é}{{\'{e}}}1 {ê}{{\^{e}}}1 {í}{{\'{i}}}1
+      {ó}{{\'{o}}}1 {ô}{{\^{o}}}1 {õ}{{\~{o}}}1
+      {ú}{{\'{u}}}1 {ü}{{\"{u}}}1 {ç}{{\c{c}}}1
+      {Á}{{\'{A}}}1 {À}{{\`{A}}}1 {Â}{{\^{A}}}1 {Ã}{{\~{A}}}1
+      {É}{{\'{E}}}1 {Ê}{{\^{E}}}1 {Í}{{\'{I}}}1
+      {Ó}{{\'{O}}}1 {Ô}{{\^{O}}}1 {Õ}{{\~{O}}}1
+      {Ú}{{\'{U}}}1 {Ü}{{\"{U}}}1 {Ç}{{\c{C}}}1
+      {º}{{\textordmasculine}}1 {ª}{{\textordfeminine}}1 {§}{{\S}}1 {°}{{\textdegree}}1
+      {—}{{---}}1 {–}{{--}}1
+}
+\AtBeginDocument{%
+    \renewcommand{\lstlistingname}{Listagem}%
+    \renewcommand{\lstlistlistingname}{Lista de Listagens}%
+}
+
+\begin{document}
+
+\frontmatter
+\begin{titlepage}
+    \thispagestyle{empty}
+    \begin{center}
+        \vspace*{3.2cm}
+        {\Large \textsc{A Pilha Soberana $\cdot$ Série Técnica Complementar}} \\[1.2cm]
+        {\scalebox{1.45}{\textbf{Camada 4: O Orquestrador Determinístico}}} \\[0.9cm]
+        {\Large \textit{Coreografia BPMN de Alta Densidade, Franqueamento de Código Aberto,}} \\[0.25cm]
+        {\Large \textit{Adaptação de Hardware em 3 Camadas e Coordenação em Tempo Ilimitado}} \\[2.6cm]
+        {\large \textbf{Conselho Arquitetural da Coletividade}} \\[0.4cm]
+        {\normalsize Monografia Complementar Ratificada v3.2 (Pilha Soberana v5.0.0-HORIZON $\cdot$ Síntese D1--D8)}
+        \vfill
+        {\large Biorregião do Alto Tietê $\cdot$ São Paulo $\cdot$ 2026}
+        \vspace*{2.2cm}
+    \end{center}
+    \clearpage
+\end{titlepage}
+
+\tableofcontents
+
+\input{chapters/00_preface}
+
+\mainmatter
+
+% ==========================================================================
+% PARTE I: ORQUESTRAÇÃO DETERMINÍSTICA NUCLEAR E COREOGRAFIA MULTI-FLUXO
+% ==========================================================================
+\part{Orquestração Determinística Nuclear e Coreografia de Alta Densidade}
+
+\input{chapters/01_bilateral_membrane_and_vsm}
+\input{chapters/02_bpmn_bytecode_and_wasm_engine}
+\input{chapters/03_state_storage_and_leases}
+\input{chapters/04_intranode_choreography}
+\input{chapters/05_internode_mesh_collaborations}
+\input{chapters/06_cybernetics_biology_and_salvage}
+\input{chapters/07_somatic_agency_and_calm_ux}
+\input{chapters/08_oasis_canary_and_council_review}
+
+% ==========================================================================
+% PARTE II: ONDAS HORIZONTAIS E REFERÊNCIA DOS CENÁRIOS SOBERANOS
+% ==========================================================================
+\part{Ondas Horizontais e Referência de Orquestração dos Cenários Soberanos}
+
+\input{chapters/09_wave_a_meta_and_homeostasis}
+\input{chapters/10_wave_b_hearth_energy_and_transit}
+\input{chapters/11_wave_c_care_kinship_and_learning}
+\input{chapters/12_wave_d_land_materials_and_arch}
+\input{chapters/13_wave_e_commons_epistemic_and_guilds}
+\input{chapters/14_wave_f_health_shock_and_decoupling}
+
+\backmatter
+\ifusebiblatex
+    \printbibliography[title={Referências Bibliográficas},heading=bibintoc]
+\else
+    \cleardoublepage
+    \phantomsection
+    \renewcommand{\bibname}{Referências Bibliográficas}
+    \addcontentsline{toc}{chapter}{Referências Bibliográficas}
+    \bibliographystyle{plainnat}
+    \bibliography{references}
+\fi
+
+\end{document}

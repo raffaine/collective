@@ -1,0 +1,375 @@
+\chapter{A Membrana Bilateral, o Protocolo Semelhante ao HTTP e a Constelação de Lentes de Aplicação}
+\label{ch:constellation-membrane}
+
+\epigraph{Uma sociedade convivencial deve ser desenhada para permitir a todos os seus membros a ação mais autônoma possível por meio de ferramentas menos controladas por outros. As pessoas sentem alegria, em oposição ao mero prazer, na medida em que suas atividades são criativas; ao passo que o crescimento das ferramentas além de certo ponto aumenta a regimentação, a dependência, a exploração e a impotência.}{---Adaptado de \textcite{illich1973}}
+
+Toda camada de software voltada ao ser humano codifica uma constituição implícita. Nas plataformas comerciais, cívicas e de infraestrutura inteligente convencionais, essa constituição é esmagadoramente centralizadora: um único portal web monolítico ou ``superaplicativo'' de celular acumula código de apresentação, regras de domínio, credenciais de sessão, análise comportamental, rotas diretas de escrita em banco de dados e comandos de atuação por trás de uma única tela administrativa. O que começa na prototipagem inicial como conveniência para quem programa endurece rapidamente em risco de segurança e gargalo cognitivo. Um único contexto de cliente comprometido ou uma rota de API mal configurada adquire visibilidade simultânea sobre rotinas domésticas íntimas e autoridade sem mediação sobre a infraestrutura física \parencite{saltzer1984end,rose2020zero,zuboff2019}. Pior ainda, quando todas as atividades de uma comunidade são funiladas por um único painel generalista, as pessoas precisam traduzir mentalmente seus ofícios físicos situados---cozinhar, plantar na agrofloresta, usinar peças, cuidar de alguém ou deliberar---para o esquema rígido de um painel de controle de engenharia \parencite{illich1973,costanzachock2020design}.
+
+Para evitar essa armadilha de maneira permanente, a Versão~3.2 abre com uma analogia arquitetônica fundadora:
+
+\begin{quote}
+\textbf{A Analogia do Protocolo HTTP para a Camada~6:} Assim como o HTTP não é ``um único site gigante para governar todos os outros'', mas um protocolo compartilhado na camada de aplicação sobre o qual operam milhões de aplicações independentes, a \textbf{Camada~6 não é um superaplicativo monolítico nem uma casca única de sistema operacional}. A Camada~6 é um \textbf{protocolo semântico e uma fronteira de compilação e descompilação}. Um único \textbf{Daemon Semântico da Camada~6} local (\texttt{col-commonsd} pareado com \texttt{col-gatewayd} na VLAN~30 TLS~1.3 \texttt{:8443}) mantém o Grafo Ontológico soberano W3C JSON-LD~1.1 do nó ($\mathcal{G}_{\mathrm{surface}}$) e comunica-se estritamente para baixo com a Camada~5 (\texttt{col-kmsd} via \texttt{/run/collective/ipc/l5\_l6.sock}) e para fora com a Camada~7 (\texttt{col-adversaryd} via \texttt{/run/collective/ipc/l6\_l7.sock}), enquanto uma \textbf{Constelação aberta de Lentes de Aplicação Especializadas} ($\mathcal{L}_a : \mathcal{G}_{\mathrm{surface}} \to \mathcal{V}_a$) repousa no topo.
+\end{quote}
+
+Como a \textbf{Camada~6: A Comunidade Semântica} é a camada mais visível da Pilha Soberana---a superfície com a qual quase toda pessoa moradora, visitante, vizinha e desenvolvedora terceirizada de aplicações interage diretamente---essa separação semelhante ao HTTP impõe três garantias estruturais:
+
+\begin{enumerate}
+\item \textbf{Conduto Semântico Único Descendente e Contenção Bilateral por Sockets:} Lentes de Aplicação jamais abrem sockets diretamente para a Camada~5 (\texttt{col-kmsd}), Camada~4 (\texttt{col-execd} / \texttt{col-swarmd}), Camada~3 (\texttt{col-storaged} / \texttt{col-meshd}) ou Camada~2 (\texttt{col-telemetryd}). Toda lente conversa exclusivamente com o Daemon Semântico local da Camada~6 (\texttt{col-gatewayd} + \texttt{col-commonsd}), que valida o \texttt{AppCapabilityToken} da lente, normaliza unidades humanas localizadas em inteiros SI de ponto fixo de 64 bits, canonicaliza intenções JSON-LD via \texttt{RDFC-1.0} e \texttt{RFC 8785 JCS}, verifica o vínculo criptográfico da Releitura Determinística do Estágio~4 e roteia quadros assinados através de duas membranas \texttt{AF\_UNIX} \texttt{SOCK\_SEQPACKET} autenticadas pelo kernel: para dentro por \texttt{l5\_l6.sock} e para fora por \texttt{l6\_l7.sock}.
+\item \textbf{Roteamento Multinó Abaixo de Um Único Daemon Semântico Local:} Rejeitando o zoneamento monocultural modernista (``uma construção é \textit{ou} uma residência, \textit{ou} um escritório, \textit{ou} uma oficina''), a topologia institucional da Camada~5 é desacoplada das coordenadas espaciais da Camada~2. Uma única edificação física no lote pode abrigar simultaneamente uma Casa-Lareira Doméstica ($N_s=4$), um Estúdio Solo ($N_s=1$) e uma Bancada de Oficina ($N_s=1$) envolvidos por um \textbf{Hipervisor de Nó Envolvente} cego ao domínio interno. Todas as Lentes de Aplicação nos dispositivos de um Guardião continuam conversando com o \textbf{único Daemon Semântico local da Camada~6}, que roteia cada intenção assinada para baixo através do namespace correspondente da Camada~5 dentro do \texttt{col-kmsd}.
+\item \textbf{Libertação Zero-Stat Contra a Economia da Atenção:} Plataformas comerciais da Camada~7 maximizam o ``tempo de tela'' por meio de rolagem infinita, notificações de razão variável e barras de progresso gamificadas. As Lentes de Aplicação da Camada~6 são projetadas para a \textbf{Libertação Zero-Stat}: há zero bônus fictícios de RPG (nenhum desbloqueio de ``$+25\%$ de velocidade no forno''), zero placares de engajamento, e toda interação rotineira com uma lente é concebida para ser concluída em menos de $30$~segundos---tirando o ser humano de dentro do aplicativo e devolvendo-o o mais rápido possível ao fogão físico, à bancada da marcenaria ou à mesa de refeição sem mediação digital.
+\end{enumerate}
+
+Neste capítulo inaugural da Parte~I, formalizamos a topologia bilateral de sockets dos nove daemons, a guarda de telemetria somente leitura (\texttt{HTTP 405}), a separação termodinâmica das cinco famílias centrais de Lentes de Aplicação (\textit{A Despensa}, \textit{A Oficina}, \textit{A Padaria/Cozinha}, \textit{O Estúdio de Forja Cenário Zero} e \textit{A Lente do Hipervisor de Nó Envolvente}), o \textbf{Contrato de Desenvolvedor de Lentes de Aplicação} em cinco partes, o pareamento \texttt{did:peer} restrito por capacidade e o isolamento por memória compartilhada SPSC livre de travas \parencite{beer1972,beer1974,miller2006robust}.
+
+\section{Adjacência Estrita em Sete Camadas para o Daemon Semântico Local da Camada~6 (\texttt{col-commonsd} e \texttt{col-gatewayd})}
+\label{sec:ch1-l6-adjacency}
+
+Dentro da topologia linear em sete camadas de um Nó Soberano, a Camada~6 ocupa o nível $k = 6$, situada imediatamente acima da Camada~5 (\texttt{col-kmsd}, Governança Policêntrica, Linha de Base Cívica Universal $V_i(t)=1+R_i(t)$ e Hipervisor de Nó Envolvente) e imediatamente abaixo da Camada~7 (\texttt{col-adversaryd}, Carapaça Jurídica Cooperativa e Ponte de Assimilação na DMZ isolada VLAN~40). Sob a \textbf{Lei da Adjacência Estrita (\texttt{CCI-1})} da Pilha Soberana, um daemon na Camada~$k$ só pode trocar quadros de mutação IPC com a Camada~$k-1$ e a Camada~$k+1$.
+
+A Camada~6 divide suas responsabilidades em tempo de execução entre dois processos POSIX com separação de privilégios: \texttt{col-gatewayd}, que termina sessões TLS~1.3 das lentes de aplicação na VLAN~30 cívica local (\texttt{:8443}) e expõe os namespaces plurais de rotas das lentes (\texttt{/api/l6/v1/pantry}, \texttt{/api/l6/v1/workshop}, \texttt{/api/l6/v1/bakery}, \texttt{/api/l6/v1/scenario-zero} e \texttt{/api/l6/v1/envelope}), e \texttt{col-commonsd}, que mantém o Grafo Ontológico JSON-LD local, executa o Compilador Societário descendente ($\Pi_{\mathrm{down}}$) e o Descompilador ascendente de Diff Semântico ($\Pi_{\mathrm{up}}^{\mathrm{diff}}$), e opera as duas membranas adjacentes em domínio Unix \texttt{SOCK\_SEQPACKET}:
+
+\begin{enumerate}
+\item \textbf{Adjacência Interna / Descendente (\texttt{/run/collective/ipc/l5\_l6.sock}):}
+      Socket de registros ponto a ponto conectando \texttt{col-commonsd} exclusivamente à Camada~5 (\texttt{col-kmsd}). Para baixo através dessa membrana trafegam envelopes de intenção JSON-LD assinados por humanos, compilações de plantas-modelo prontas ou bifurcadas das Três Bibliotecas Soberanas, cédulas de membros do nó $V_i(t) = 1 + R_i(t)$ e ratificações de precedentes por Diff Semântico em Via Lenta, sinais locais de apetite da \textit{Despensa} e solicitações de concessão curta de retirada (cujos DIDs pessoais o \texttt{col-kmsd} remove via provas ZK de pertencimento ao anel BBS+ antes de encaminhar para baixo às Camadas~4 e~3), retiradas de tarefas do Fundo Comum restritas por capacidade, escudos pessoais de descanso (\texttt{RestIntent}) e ratificações cosignadas de \texttt{Treaty\_CID} Ricardianos. Para cima a partir do \texttt{col-kmsd} chegam transições ratificadas de estado de governança, ofertas de tarefas cegas à identidade, recibos de preempção de perigo em Via Rápida da Camada~2 e escalonamentos de bloqueio rígido das Camadas~4 e~5 (\texttt{UpwardYieldPacketV31}) prontos para descompilação em \textbf{Cartões de Diff Semântico da Camada~6} legíveis por humanos.
+\item \textbf{Adjacência Externa / Ascendente (\texttt{/run/collective/ipc/l6\_l7.sock}):}
+      Socket de registros ponto a ponto que cruza a fronteira interna da DMZ do host até a Camada~7 (\texttt{col-adversaryd}, fixado na VLAN~40). Para fora através dessa membrana trafegam estritamente diretivas de execução legadas com minimização de dados---pedidos de compra conjunta via cooperativa ou grupo de compras (\texttt{GPO}), avisos de escoamento de excedentes artesanais enquadrados na Lei~14.628/2023 e RDC ANVISA~49/2013, homologações de interconexão na rede elétrica conforme a \texttt{ABNT NBR 16149} e o \texttt{PRODIST} junto à distribuidora (Enel~SP) e recolhimentos de IPTU ou ITR residuais---higienizadas pelo \textbf{Filtro de Camuflagem Semântica Mundana} e enquadradas no Chassi Jurídico Tripartido brasileiro (estatutos de associação privada sem fins lucrativos sob o Art.~5º, XVII--XXI da CF/88 e Arts.~53--61 do Código Civil; contabilidade de ato cooperativo sob o Art.~79 da Lei~5.764/1971 e Lei~12.690/2012; e RPPNs ou servidões ambientais sob as Leis~9.985/2000 e~6.938/1981) de modo que os grafos internos de membros desfrutem de inexistência estrutural de dados perante a \texttt{LGPD} (Lei~13.709/2018 Art.~6º, III) e precedentes constitucionais de liberdade associativa \parencite{naacp1958}. Para dentro através de \texttt{l6\_l7.sock} chegam faturas externas não confiáveis de fornecedores, notificações estatutárias e eventos de chegada por crise macroestrutural (\texttt{MigrationWaveArrivalEvent}), que o \texttt{col-commonsd} ingere em quarentena por um Modelo de Entrada em sandbox separado antes de repassar eventos saneados de hóspedes do Anel~$R_6$ para baixo ao \texttt{col-kmsd}.
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\caption{Topologia dos Nove Daemons da Pilha Soberana e Imposição de Adjacência Relativa à Camada~6 (\texttt{col-commonsd} / \texttt{col-gatewayd})}
+\label{tab:ch1-l6-adjacency}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}clll@{}}
+\toprule
+\textbf{Camada} & \textbf{Daemons POSIX / Domínio (Lista de 9 Daemons)} & \textbf{Canal para Camada 6} & \textbf{Imposição de Kernel e Protocolo} \\
+\midrule
+L7 & \texttt{col-adversaryd} (Carapaça DMZ VLAN 40) & \texttt{l6\_l7.sock} (\texttt{SEQPACKET}) & \texttt{SO\_PEERCRED} UID == \texttt{uid\_col\_adversaryd}; Duplo Sandbox \\
+\textbf{L6} & \textbf{\texttt{col-commonsd} + \texttt{col-gatewayd}} & \textbf{Própria (VLAN 30 TLS 1.3 \texttt{:8443})} & \textbf{\texttt{seccomp-bpf}; RBAC \texttt{did:peer}; Lentes \texttt{/api/l6/v1/*}} \\
+L5 & \texttt{col-kmsd} ($V_i=1+R_i$ \& Hipervisor Envolvente) & \texttt{l5\_l6.sock} (\texttt{SEQPACKET}) & \texttt{SO\_PEERCRED} UID == \texttt{uid\_col\_kmsd}; \texttt{405} sobre HTTP \\
+L4 & \texttt{col-execd} + \texttt{col-swarmd} (BPMN 10 Hz / Malha) & \textit{Zero Sockets de Mutação} & Telemetria SPSC somente leitura; \texttt{HTTP 405} (\texttt{NO\_MUTATIONS}) \\
+L3 & \texttt{col-storaged} + \texttt{col-meshd} (Livro SI / DTN) & \textit{Zero Sockets Diretos} & Projeção ontológica somente leitura; \texttt{HTTP 405} \\
+L2 & \texttt{col-telemetryd} (Gêmeo Digital Borda VLAN 10) & \textit{Zero Sockets Diretos} & Somente leitura \texttt{/uhai\_telemetry\_gateway}; \texttt{HTTP 405} \\
+L1 & Substrato Físico (\texttt{0x02}) / Sandbox de Prova (\texttt{0x01}) & \textit{Zero Sockets Diretos} & Tag de proveniência só de saída (\texttt{0x02} vs.\ \texttt{0x01}); zero ingestão \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+A Tabela~\ref{tab:ch1-l6-adjacency} sintetiza como o kernel do sistema operacional e o gateway impõem esse isolamento bilateral em toda a lista dos nove daemons da Pilha Soberana. Configurar tanto \texttt{l5\_l6.sock} quanto \texttt{l6\_l7.sock} no modo orientado a registros \texttt{SOCK\_SEQPACKET} elimina vulnerabilidades de fatiamento de quadros em fluxos de bytes, preserva ordem causal estrita em FIFO com contrapressão no buffer de recepção do kernel e permite fixação imediata e infalsificável de credenciais via \texttt{SO\_PEERCRED} (Linux) ou \texttt{LOCAL\_PEERCRED} (BSD/macOS) antes de analisar um único byte de carga útil.
+
+\subsection{O Capô Diagnóstico Somente Leitura e a Imposição de HTTP \texttt{405}}
+
+Embora a Camada~6 seja proibida de mutar camadas inferiores diretamente, Guardiões humanos e Lentes de Aplicação especializadas precisam de observabilidade transparente e serena sobre o estado cibernético subjacente: se uma válvula automatizada de gotejamento na Camada~2 está aberta, se os canais de crédito mútuo da Camada~3 e os livros-contábeis de Custo de Reposição Ecológica ($\lambda_{\mathrm{ERC}}$) estão equilibrados, ou em que ponto um token BPMN~2.0 na Camada~4 está executando um passo de escalonamento de parâmetros SI de Nível~1. Para oferecer essa observabilidade sem introduzir portas dos fundos mutáveis, o \texttt{col-gatewayd} mapeia anéis de memória compartilhada \texttt{SPSC} (\textit{Single-Producer Single-Consumer}) livres de travas em modo estritamente consumidor somente leitura e expõe projeções diagnósticas \texttt{GET} sob \texttt{/api/telemetry} e \texttt{/api/v1/l1/*} até \texttt{/api/v1/l7/*}.
+
+Em \texttt{GatewayServer::HandleRequest()} (\texttt{src/daemons/col-gatewayd/gateway\_server.hpp}), qualquer tentativa de uma lente de aplicação, script ou aba de navegador comprometida emitir um verbo HTTP mutante (\texttt{POST}, \texttt{PUT}, \texttt{PATCH} ou \texttt{DELETE}) contra \texttt{/api/telemetry} ou qualquer namespace diagnóstico das camadas inferiores é interceptada por \texttt{IsDiagnosticLayerPath()} e rejeitada com uma resposta explícita \texttt{HTTP 405 Method Not Allowed} e cabeçalho \texttt{Allow: GET, OPTIONS}:
+\begin{equation}
+\begin{aligned}
+\forall m \in \{\texttt{POST}, \texttt{PUT}, \texttt{PATCH}, \texttt{DELETE}\}, \quad
+\forall p \in \{\texttt{/api/telemetry}, \; \texttt{/api/v1/l}k\texttt{/*} \mid k \in \{1..5, 7\}\}: \\
+\mathrm{Gateway}(m, p) \longrightarrow \texttt{HTTP 405 Method Not Allowed}
+\; (\texttt{READ\_ONLY\_NO\_DIRECT\_MUTATIONS})
+\end{aligned}
+\end{equation}
+
+Toda decisão humana entra exclusivamente pelos endpoints das lentes da Camada~6 (\texttt{/api/l6/v1/*} e \texttt{/api/v1/intent/*}) como uma intenção semântica JSON-LD canônica e assinada por humano após atravessar a Releitura Determinística do Estágio~4.
+
+\subsection{A Camada~6 como Compilador Societário e Descompilador de Diff Semântico no Ápice do Retorno de Intenção}
+
+Essa assimetria estrutural posiciona a Camada~6 no ápice deliberativo do \textbf{Retorno Constitucional de Intenção} \parencite{beer1979}, atuando como o \textbf{Compilador Societário} descendente e o \textbf{Descompilador de Diff Semântico} ascendente:
+
+\begin{itemize}
+\item \textbf{Trajetória Descendente de Compilação Societária ($\Pi_{\mathrm{down}} : \mathrm{Humano} \to \mathrm{Lente} \to \mathrm{L6} \to \mathrm{L5} \to \mathrm{L4}$):}
+      As Camadas~4 (\texttt{col-execd}) e~5 (\texttt{col-kmsd}) são motores formais de execução cibernética que operam em representações de máquina (bytecode WASM, matrizes de capacidade, livros-contábeis em ponto fixo); seres humanos nunca programam à mão tabelas brutas de capacidade da Camada~5 nem máquinas de estado BPMN da Camada~4. Em vez disso, um Guardião instancia ou bifurca uma receita, agenda de fronteira ou necessidade numa Lente de Aplicação da Camada~6 usando expressões humanas familiares, inspeciona a Releitura Determinística exibindo tanto unidades localizadas quanto inteiros SI canônicos em ponto fixo de 64 bits, e assina com uma chave \texttt{Ed25519} vinculada ao hardware. O \texttt{col-commonsd} compila a intenção assinada para baixo através de \texttt{l5\_l6.sock} para o \texttt{col-kmsd}, que verifica a posição $V_i(t) = 1 + R_i(t)$, as regras constitucionais dos Quatro Pilares e as concessões de fronteira do Nó Envolvente antes de instruir o \texttt{col-execd} através de \texttt{l4\_l5.sock}.
+\item \textbf{Trajetória Ascendente de Descompilação de Diff Semântico ($\Pi_{\mathrm{up}}^{\mathrm{diff}} : \mathrm{L4} \to \mathrm{L5} \to \mathrm{L6}$):}
+      Quando um fluxo de trabalho no \texttt{col-execd} encontra uma restrição insolúvel---como uma mudança de revisão de hardware com \textbf{Deriva de Substrato} na Camada~2, uma \textbf{Contenção de Concessão de Fronteira do Nó Envolvente}, um \textbf{Conflito de Jurisprudência em Via Lenta não Mapeado} ou um \textbf{Bloqueio Rígido de Restrição Real de Nível~3} após tentar o escalonamento SI de Nível~1 e a substituição de macroatividade de Nível~2---ele emite um \texttt{UpwardYieldPacketV31} para a Camada~5. Se as regras de preempção em Via Rápida da Camada~5 não conseguirem resolver automaticamente o retorno, o \texttt{col-kmsd} o escala através de \texttt{l5\_l6.sock} para o \texttt{col-commonsd}, que descompila os registradores brutos de máquina em um \textbf{Cartão de Diff Semântico da Camada~6} em linguagem clara, permitindo que os Guardiões ratifiquem um precedente compilado permanente e nunca precisem votar duas vezes sobre o mesmo atrito.
+\end{itemize}
+
+\begin{invariant}[Contenção Bilateral da Camada 6 e Projeção Somente Leitura]
+\label{inv:ch1-l6-bilateral-containment}
+Em todo instante $t$ do Relógio Lógico Híbrido após a redução de privilégios, o conjunto de descritores abertos $\mathcal{F}_t^{(6)}$ do par de daemons da Camada~6 $(\texttt{col-commonsd}, \texttt{col-gatewayd})$ satisfaz:
+\begin{equation}
+\mathcal{F}_t^{(6)} \subseteq \bigl\{
+\mathrm{fd}_{\mathrm{l5\_l6}}, \,
+\mathrm{fd}_{\mathrm{l6\_l7}}, \,
+\mathrm{fd}_{\mathrm{vlan30\_tls}}, \,
+\mathrm{fd}_{\mathrm{shm\_ro}}, \,
+\mathrm{fd}_{\mathrm{cas\_ro}}, \,
+\mathrm{fd}_{\mathrm{log\_append}}
+\bigr\}
+\end{equation}
+em que $\mathcal{F}_t^{(6)} \cap \mathcal{F}_{\mathrm{l1..l4\_write}} = \emptyset$ e $\mathcal{F}_t^{(6)} \cap \mathcal{F}_{\mathrm{wan\_inet}} = \emptyset$. Nenhuma Lente de Aplicação voltada ao ser humano pode mutar o estado de fluxos da Camada~4 nem registros do livro-contábil da Camada~3 sem atravessar a ratificação criptográfica da Camada~5 por \texttt{l5\_l6.sock}, nem contatar redes legadas externas sem atravessar a higienização adversarial da Camada~7 por \texttt{l6\_l7.sock}.
+\end{invariant}
+
+A Listagem~\ref{lst:ch1-l6-wire-abi} exibe o cabeçalho de fio em C++20 e as estruturas de token de capacidade que regem a fronteira de sockets da Camada~6 e o portão de sessão da VLAN~30. Todas as estruturas impõem alinhamento explícito de 8 bytes (\texttt{alignas(8)}), asserções de tamanho em tempo de compilação, faixas disjuntas de opcodes (\texttt{0x0500..0x05FF} fixados em \texttt{l5\_l6.sock}; \texttt{0x0600..0x06FF} fixados em \texttt{l6\_l7.sock}) e zero campos de ponto flutuante IEEE-754.
+
+\begin{lstlisting}[language=C++,caption={Cabeçalho de fio bilateral SEQPACKET da Camada 6, configuração de segurança da VLAN 30 e token de sessão restrito por capacidade.},label={lst:ch1-l6-wire-abi}]
+struct alignas(8) L5L6SeqPacketHeader {
+    uint32_t magic{0x434F4C36U};       // Discriminador de quadro "COL6" da Camada 6 (4B)
+    uint16_t protocol_version{0x0302}; // ABI de fio ratificada v3.2 (2B)
+    uint16_t opcode{0};                // 0x05xx em l5_l6.sock; 0x06xx em l6_l7.sock (2B)
+    uint64_t sender_hlc{0};            // Relogio Logico Hibrido monotonico (8B)
+    uint64_t correlation_nonce{0};     // ID de correlacao de requisicao / retorno (8B)
+    uint32_t payload_bytes{0};         // Tamanho canonico da carga <= 65536 (4B)
+    uint32_t crc32c_digest{0};         // Verificacao de integridade Castagnoli CRC-32C (4B)
+};
+static_assert(sizeof(L5L6SeqPacketHeader) == 32, "L5L6SeqPacketHeader must be 32 bytes.");
+
+struct alignas(8) GatewaySecurityConfig {
+    uint16_t port{8443};               // Porta civica HTTPS/WSS na malha local (2B)
+    uint16_t vlan_id{30};              // VLAN 30 da Fronteira Civica Soberana (2B)
+    bool     tls_1_3_enforced{true};   // Piso estrito de cifra TLS 1.3 (1B)
+    bool     did_auth_required{true};  // Portao de assinatura DID Ed25519 / WebCrypto (1B)
+    uint8_t  reserved[2]{0};           // Preenchimento zero explicito (-Wpadded limpo) (2B)
+};
+static_assert(sizeof(GatewaySecurityConfig) == 8, "GatewaySecurityConfig must be 8 bytes.");
+
+struct alignas(8) AppCapabilityToken {
+    uint8_t  manifest_cid[32]{};       // CID SHA-256 de AppCapabilityManifestV1 (32B)
+    uint8_t  session_did_hash[16]{};   // BLAKE2b-128 truncado de did:peer escopado (16B)
+    uint64_t expiry_hlc{0};            // Tick HLC limitado de expiracao da concessao (8B)
+    uint32_t granted_rbac_mask{0};     // Mascara de bits dos 8 escopos RBAC canonicos L6 (4B)
+    uint16_t max_exergy_infer_mj_bp{0};// Teto opcional de microjoules para NLU (2B)
+    uint8_t  trust_ring_ceiling{6};    // Limite de anel de confianca R0..R6 (1B)
+    uint8_t  provenance_flags{0x02};   // 0x02=HardwareRoot, 0x01=SandboxRehearsal (1B)
+};
+static_assert(sizeof(AppCapabilityToken) == 64, "AppCapabilityToken must be 64 bytes.");
+\end{lstlisting}
+
+\section{A Camada~6 como Superfície Semântica de Propósito Amplo Sobre a Realidade Cibernética}
+\label{sec:ch1-semantic-surface}
+
+Por que a Camada~6 precisa existir como um Daemon Semântico local dedicado (\texttt{col-commonsd} + \texttt{col-gatewayd}) em vez de permitir que as interfaces de usuário consultem diretamente o armazenamento da Camada~3 ou as tabelas de fluxo da Camada~4? Porque as estruturas de dados exigidas para a cibernética determinística em tempo real são fundamentalmente diferentes das estruturas conceituais exigidas para a compreensão humana, a deliberação pluralista e o desenvolvimento aberto de aplicações \parencite{gruber1993ontology,winograd1986understanding}.
+
+\subsection{O Operador de Elevação da Superfície Semântica ($\Pi_{\mathrm{up}}$) e a Projeção de Lente ($\mathcal{L}_a$)}
+
+Considere o que existe abaixo da Camada~6 em qualquer instante $t$:
+\begin{equation}
+    \mathcal{S}_{\mathrm{cyber}}(t) = \bigl\langle \mathbf{T}_{\mathrm{L2}}(t),\; \mathbf{L}_{\mathrm{L3}}(t),\; \mathbf{W}_{\mathrm{L4}}(t),\; \mathbf{G}_{\mathrm{L5}}(t) \bigr\rangle
+\end{equation}
+em que $\mathbf{T}_{\mathrm{L2}}(t)$ é o vetor de amostras de transdutores SI em ponto fixo de 64 bits no anel de telemetria SPSC, $\mathbf{L}_{\mathrm{L3}}(t)$ é o livro-contábil vetorial multidimensional em SI, o registro do Custo de Reposição Ecológica ($\lambda_{\mathrm{ERC}}$) e a tabela anônima de concessões de apetite, $\mathbf{W}_{\mathrm{L4}}(t)$ é a tabela ativa de posições de tokens BPMN~2.0 em Wasmtime e estados de adaptação de hardware em 3 níveis, e $\mathbf{G}_{\mathrm{L5}}(t)$ é o conjunto das constituições de nó dos Quatro Pilares, os estados de voz dos membros $V_i(t)=1+R_i(t)$, as concessões de fronteira de Nó Envolvente e os manipuladores cegos de reivindicação de tarefas.
+
+Se uma pessoa desenvolvedora de aplicações tivesse de interpretar $\mathcal{S}_{\mathrm{cyber}}(t)$ diretamente, toda interface de usuário ficaria rigidamente acoplada a leiautes de memória C++, identificadores numéricos de pinos de sensores e índices internos de etapas de fluxo. Adicionar um novo sensor de umidade do solo ou enxertar um substituto de macroatividade de Nível~2 na Camada~4 quebraria todas as telas clientes da comunidade.
+
+Em lugar disso, o \texttt{col-commonsd} mantém a \textbf{Superfície Semântica de Propósito Amplo} $\mathcal{G}_{\mathrm{surface}}(t)$ por meio de um morfismo contínuo e determinístico de elevação $\Pi_{\mathrm{up}}$:
+\begin{equation}
+    \mathcal{G}_{\mathrm{surface}}(t) = \Pi_{\mathrm{up}}\!\bigl(\mathcal{S}_{\mathrm{cyber}}(t),\; \mathcal{O}_{\mathrm{libraries}}\bigr)
+    \label{eq:semantic-lifting}
+\end{equation}
+Unindo os estados vivos das camadas inferiores $\mathcal{S}_{\mathrm{cyber}}(t)$ às Três Bibliotecas Soberanas JSON-LD Endereçadas por Conteúdo do nó $\mathcal{O}_{\mathrm{libraries}}$ (\textit{O Grafo Ontológico}, \textit{O Registro de Orquestração} e \textit{A Linha de Base Física}), $\Pi_{\mathrm{up}}$ expõe um conjunto de dados unificado W3C RDF/JSON-LD no qual:
+\begin{itemize}
+    \item o pino bruto de sensor \texttt{pin\_0x14 = 347200} torna-se a tripla semântica \texttt{(hearth:cauldron\_01, col:coreTempMillikelvin, 347200)} vinculada ao limiar ativo de pasteurização Bigelow $F_0$ de \texttt{need:pea\_soup} ($\ge 347{.}150\,\mathrm{mK}$);
+    \item o token bruto de fluxo \texttt{step\_idx = 3} torna-se um \texttt{col:ActionableStep} autodescritivo ligado às credenciais exigidas de capacidade de trabalho do Pilar~II, aos insumos estequiométricos de \texttt{recipe\_bom} e às concessões de fronteira espacial/acústica do Nó Envolvente; e
+    \item toda asserção carrega um atributo infalsificável de proveniência epistêmica que distingue a realidade física atestada por hardware (\texttt{QUALITY\_HARDWARE\_ROOT = 0x02}) dos quadros de ensaio em sandbox apenas de saída (\texttt{QUALITY\_SIMULATED = 0x01}), garantindo que quadros de ensaio jamais contaminem livros-contábeis físicos ou registros fiscais estatutários.
+\end{itemize}
+
+Sobre essa ampla superfície ontológica $\mathcal{G}_{\mathrm{surface}}(t)$, cada aplicação $a$ na Constelação opera como uma pura \textbf{Lente Semântica} $\mathcal{L}_a$:
+\begin{equation}
+    \mathcal{V}_a(t) = \mathcal{L}_a\!\bigl(\mathcal{G}_{\mathrm{surface}}(t)\bigr) = \mathrm{Frame}_{F_a}\!\Bigl(\sigma_{P_a}\bigl(\mathcal{G}_{\mathrm{surface}}(t)\bigr)\Bigr)
+    \label{eq:lens-projection}
+\end{equation}
+em que $\sigma_{P_a}$ restringe o conjunto de dados RDF aos predicados, ao namespace do nó da Camada~5 e aos escopos de Anel de Confiança autorizados pelo \texttt{AppCapabilityManifestV1} da lente, e $\mathrm{Frame}_{F_a}$ aplica um Quadro declarativo W3C JSON-LD $F_a$ \parencite{w3c2020jsonld} que molda o grafo plano de triplas exatamente na árvore de visualização hierárquica $\mathcal{V}_a(t)$ exigida pela interface daquela aplicação.
+
+\section{Taxonomia Termodinâmica das Lentes de Aplicação Centrais e Libertação Zero-Stat}
+\label{sec:ch1-constellation}
+
+Uma percepção crítica da Versão~3.2 (\textbf{Lei~2 / \texttt{CCI-3}}) é que \textbf{estoques biológicos perecíveis de despensa, ferramentas duráveis de oficina, produção culinária comunal em lote, custódia de especificações de software e arbitragem de concessões de fronteira entre salas seguem leis físicas distintas nas Camadas~1 e~2}. Agrupar perecíveis e ferramentas manuais duráveis numa ``interface genérica de inventário''---ou confundir o consumo doméstico da despensa (\textit{A Despensa}) com a produção comunitária de cozinha e forno (\textit{A Padaria / Cozinha Comunitária})---obscurece a termodinâmica subjacente.
+
+A Tabela~\ref{tab:ch1-thermodynamic-lenses} estabelece as cinco famílias canônicas de Lentes de Aplicação da Camada~6 servidas pelo Daemon Semântico local da Camada~6 (\texttt{col-commonsd} + \texttt{col-gatewayd}), enquanto a Tabela~\ref{tab:ch1-constellation-catalog} mapeia a Constelação aberta mais ampla de lentes especializadas e modalidades sem tela ao longo de todos os vinte e cinco Cenários Soberanos.
+
+\begin{table}[htbp]
+\centering
+\caption{Taxonomia Termodinâmica das Cinco Famílias Canônicas de Lentes de Aplicação da Camada~6 Sobre o \texttt{col-commonsd}}
+\label{tab:ch1-thermodynamic-lenses}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llp{3.6cm}p{3.8cm}p{4.3cm}@{}}
+\toprule
+\textbf{Lente Canônica L6} & \textbf{Namespace de Rota no Gateway} & \textbf{Regime Termodinâmico L1/L2} & \textbf{Predicados Ontológicos Centrais} & \textbf{Compilação Descendente L5/L4/L3} \\
+\midrule
+\textbf{1. Lente A Despensa} & \texttt{/api/l6/v1/pantry} & \textbf{Entropia Biológica Perecível (TTL Arrhenius Contínuo):} Curvas de deterioração integradas sobre \texttt{mK} ambiente (cadeia fria $275{.}150\text{--}277{.}150\,\mathrm{mK}$). & \texttt{pantry:StockLot}, \texttt{pantry:expiryHlcMs}, \texttt{pantry:drawdownRateMgPerDay}, \texttt{pantry:spoilageHazardBp}, \texttt{pantry:surplusShareWindowMs} & Emite vetores anônimos de apetite de coorte sem DID (via ZK), \textbf{concessões curtas de retirada} (\texttt{AnonymousAppetiteLeaseV50}), freada automática de desvio e ofertas de excedente em $R_1$. \\
+\addlinespace[3pt]
+\textbf{2. Lente A Oficina} & \texttt{/api/l6/v1/workshop} & \textbf{Ciclos Mecânicos Duráveis (Desgaste Discreto por Uso):} Independente de calendário; degrada por horas de fuso, ciclos térmicos e torque nos Estágios I--III. & \texttt{workshop:ToolAsset}, \texttt{workshop:cumulativeUseMs}, \texttt{workshop:wearIndexBp}, \texttt{workshop:calibrationDueUse}, \texttt{workshop:fleetTier} & Verifica VCs de capacidade BBS+ do Pilar~II \texttt{Scenario Kappa}, trava concessões de custódia L3, prepara retrofits Direito ao Reparo Estágio~I$\to$II ($\Delta R_i > 0$) e trocas preditivas de 5~min. \\
+\addlinespace[3pt]
+\textbf{3. Lente A Padaria / Cozinha} & \texttt{/api/l6/v1/bakery} & \textbf{Transformação Térmica Estequiométrica:} Letalidade Bigelow $F_0$ ($\ge 347{.}150\,\mathrm{mK}$) e acidez de fermentação ($\le 4{.}600\,\mathrm{mpH}$). & \texttt{hearth:RecipeBatch}, \texttt{hearth:stapleAllocationBp} (\texttt{8500}), \texttt{hearth:montageAllocationBp} (\texttt{1500}), \texttt{col:recipeBom} & Funde apetite anônimo de coorte L3 + células de carga da prateleira L2; agenda \textbf{85\% itens básicos verificados / 15\% experimentos \textit{montage}} sob voz da guilda $N_s$. \\
+\addlinespace[3pt]
+\textbf{4. Estúdio de Forja Cenário Zero} & \texttt{/api/l6/v1/scenario-zero} & \textbf{Espec. Digital Autopoiética + Pegada Branda L1/L2:} \texttt{mW}/\texttt{uJ} de rack servidor e calor residual \texttt{mK} (recuperação hidrônica $\ge 8{.}000\,\mathrm{bp}$). & \texttt{zero:SoftwareArtifact}, \texttt{zero:AppCapabilityManifest}, \texttt{zero:reproducibleHash3Arch}, \texttt{zero:dormantEquilibriumFlag} & Percorre ciclo BPMN Khronos/OpenGL L4--L6 de 5 fases; repousa em \textbf{Equilíbrio Dormente} ($R_i\to 0$, $B=1$ anticaptura) até despertar por Diff Semântico de \textbf{Deriva de Substrato}. \\
+\addlinespace[3pt]
+\textbf{5. Lente do Hipervisor de Nó Envolvente} & \texttt{/api/l6/v1/envelope} & \textbf{Física de Partição Espacial Cega ao Domínio:} Fluxo acústico em parede (\texttt{cB}), potência de disjuntor (\texttt{mW}), delta de exaustão (\texttt{mK}) e área (\texttt{mm}). & \texttt{env:BoundaryLease}, \texttt{env:maxAcousticCb}, \texttt{env:maxPowerMw}, \texttt{env:leaseTtlMs}, \texttt{env:preemptionPriorityTier} & Arbitra $K$ nós filhos sobrepostos no mesmo espaço ($O(K)$ concessões); executa \textbf{Preempção de Perigo L2 em Via Rápida} e compila \textbf{Precedentes de Diff Semântico em Via Lenta}. \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Constelação Estendida de Lentes de Aplicação e Modalidades da Camada~6 Sobre o Daemon Semântico Local}
+\label{tab:ch1-constellation-catalog}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llllp{4.8cm}@{}}
+\toprule
+\textbf{Lente de Aplicação} & \textbf{Modalidade Física} & \textbf{Escopos RBAC Concedidos} & \textbf{Cenários Primários} & \textbf{Projeção na Superfície Semântica e Finalidade} \\
+\midrule
+Lente \textit{A Despensa} & Tablet Doméstico / E-Ink Geladeira & \texttt{telemetry:read}, \texttt{crdt:read}, \texttt{intent:author} & Tau, Gamma, Delta, Phi & Rastreio TTL Arrhenius da despensa, freada automática de desvio e concessões anônimas de retirada \\
+Lente \textit{A Oficina} & E-Ink de Bancada / Tablet & \texttt{telemetry:read}, \texttt{crdt:read}, \texttt{bpmn:review}, \texttt{intent:author} & Alpha, Beta, Kappa, Theta, Nu & Registros de desgaste por ciclo, retiradas chave dupla Pilar~II, custódia e preparo de retrofits I$\to$III \\
+Lente \textit{A Padaria / Cozinha} & Painel Lavável IP67 de Balcão & \texttt{telemetry:read}, \texttt{bpmn:review}, \texttt{intent:author} & Gamma, Mu & Agendamento Duplo Laço 85\% básicos / 15\% \textit{montage}, temporizadores $F_0$ e travas BBS+ de alérgenos \\
+\textit{Estúdio Forja Cenário Zero} & ThinkPad Reaproveitado / RISC-V & \texttt{crdt:read}, \texttt{bpmn:review}, \texttt{intent:author}, \texttt{gov:ratify} & Zero, Iota, Pi, Rho & Ciclo de software Khronos 5 fases, curadoria das 3 Bibliotecas Soberanas e diffs de Deriva de Substrato \\
+\textit{Hipervisor de Nó Envolvente} & E-Paper de Vestíbulo / Comum & \texttt{telemetry:read}, \texttt{crdt:read}, \texttt{gov:approve}, \texttt{gov:ratify} & Zeta, Epsilon, Lambda, Psi, Upsilon & Concessões diurnas \texttt{cB}/\texttt{mW}/\texttt{mK}/\texttt{mm}, logs de preempção Via Rápida e cédulas Diff Via Lenta \\
+Lente Caderno Agroecológico & E-Paper Reflexivo sob Sol & \texttt{telemetry:read}, \texttt{crdt:read}, \texttt{intent:author} & Gamma, Eta, Mu & Enquadra \texttt{agro:LegumeCultivarSpec}, faixas VWC radiculares, polígonos de talhadia e registros de biochar \\
+Lente Santuário de Cuidado & Painel Quente Baixa Luminância & \texttt{intent:author} & Delta, Sigma, Omicron, Phi & Enquadra escudos \texttt{RestIntent} em 1 toque, saídas de abrigo seguro e check-ins de dupla adulta (\texttt{0} tokens) \\
+Lente Entregador Triciclo & Unidade Estanque de Guidão & \texttt{telemetry:read}, \texttt{crdt:read}, \texttt{bpmn:review} & Beta, Kappa & Manifestos offline CRDT Domínio~B de rota, divisão de caixas ISO, HTLCs de cadeia fria e pacotes DTN \\
+Estúdio de Tratados Ricardianos & Estação Desktop Tela Dupla & \texttt{crdt:read}, \texttt{bpmn:review}, \texttt{gov:ratify}, \texttt{agora:trader}, \texttt{proxy:read} & Zeta, Xi, Pi, Omega & Compilador triplo prosa + JSON-LD + invariante BPMN e verificador \texttt{Treaty\_CID} com prefixo de tamanho \\
+Lente Triagem Paramédica & Pager Hardware Robustecido & \texttt{telemetry:read}, \texttt{intent:author} & Upsilon, Chi & \texttt{ClinicalAndPharmacopoeiaIntent} em modelo fixo determinístico sem LLM ($<500\,\mathrm{ms}$) \\
+Lentes Papel / Voz / CLI & Guias QR, Áudio, CLI POSIX & Escopado por script / cédula & Todos os 25 Cenários & Paridade WCAG 2.2 AAA sem tela, apuração por leitura óptica e automação via pipe UNIX \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{Libertação Zero-Stat vs.\ Economia da Atenção Panóptica da Camada~7}
+\label{subsec:ch1-zero-stat-liberation}
+
+Por que separar \textit{A Despensa}, \textit{A Oficina}, \textit{A Padaria}, \textit{Cenário Zero} e \textit{O Nó Envolvente} importa tão profundamente para a liberdade humana? Na economia da atenção legada da Camada~7, as aplicações são otimizadas para capturar e monetizar o tempo de permanência humano \parencite{zuboff2019,gray2018darkpatterns}: usuários são bombardeados com urgência artificial (``Confirme sua retirada em 2 horas!''), ciclos gamificados de dopamina (``Ganhe 500 XP de Padeiro para desbloquear Velocidade de Forno Nível~2!'') e placares panópticos.
+
+Em \textit{A Arquitetura do Tempo Sem Limites}, a Camada~6 impõe a lei de projeto exatamente oposta: a \textbf{Libertação Zero-Stat}.
+\begin{itemize}
+    \item \textbf{Zero Árvores Tecnológicas de RPG ou Bônus Mágicos de Atributos (\texttt{CCI-6}):} Quando uma guilda de oficina atualiza um forno comercial ou fresadora CNC reaproveitada da Camada~7 (Estágio~I) por meio de um kit de Retrofit Híbrido de Direito ao Reparo (Estágio~II) ou fabrica uma máquina Nativa de Especificação Aberta (Estágio~III), a máquina não adquire um multiplicador ficcional de atributo do tipo ``$+25\%$ de velocidade de cozimento''. Em vez disso, suas penalidades físicas reais desaparecem: o consumo parasita em watts do adaptador da Camada~2 cai a zero, o tributo em moeda corrente para peças proprietárias da Camada~7 cai a zero e quebras cegas inesperadas no meio de uma fornada são substituídas por trocas métricas preventivas de 5~minutos, silenciosas e previsíveis, agendadas automaticamente pela Camada~4.
+    \item \textbf{A Meta de Libertação em 30~Segundos:} Uma Lente de Aplicação da Camada~6 bem-sucedida mede-se por quão \emph{pouco} tempo um Guardião gasta olhando para ela. Seja encostando uma marmita térmica de inox com chip NFC na \textit{Padaria}, lançando um olhar para a barra de TTL Arrhenius na \textit{Despensa} ou coassinando um precedente de Diff Semântico em Via Lenta na \textit{Lente do Nó Envolvente}, a interação se completa em menos de $30$~segundos---devolvendo o tempo sem limites da Dra.~Sofia para o ofício, a conversa no bairro, a música e o descanso sem monitoramento.
+\end{itemize}
+
+\subsection{O Contrato de Desenvolvedor de Lentes de Aplicação da Camada~6 em Cinco Partes}
+\label{subsec:ch1-developer-contract}
+
+Como uma pessoa desenvolvedora constrói uma nova Lente de Aplicação---digamos, um *Caderno de Apiário de Abelhas Nativas* ou um *Monitor de Queima de Forno Cerâmico*---para que ela se conecte sem atrito a qualquer nó da Coletividade? Toda aplicação da Camada~6 implementa um \textbf{Contrato de Desenvolvedor de Lente} conciso e agnóstico de linguagem em cinco partes:
+
+\begin{enumerate}
+    \item \textbf{Declarar um \texttt{AppCapabilityManifestV1}:} Distribuir um manifesto JSON-LD estático e endereçado por conteúdo declarando o título humano da lente, a máscara de bits RBAC exigida (Tabela~\ref{tab:ch1-rbac-scopes}), o namespace-alvo da lente (\texttt{/api/l6/v1/pantry|workshop|bakery|scenario-zero|envelope}), os prefixos de tópicos semânticos assinados e o orçamento de memória ($\le 512\,\mathrm{MiB}$ dentro do Mandato de Longevidade de Hardware Reaproveitado de 20 Anos).
+    \item \textbf{Parear via VLAN~30 TLS~1.3 \texttt{\#pair\_token} para Cunhar um \texttt{did:peer} Escopado:}
+          Descobrir \texttt{\_collective-l6.\_tcp.local} na VLAN~30 (\texttt{:8443}), concluir a cerimônia de pareamento por QR com fragmento de URI (jamais transmitindo o segredo inicial em cabeçalhos HTTP nem em logs) e gerar um par de chaves \texttt{Ed25519} não exportável em Web Crypto (\texttt{extractable: false}) ou em \texttt{ATECC608A}, vinculado estritamente ao manifesto daquela lente.
+    \item \textbf{Projetar o Estado via Enquadramento JSON-LD e Fluxos Delta por Tópico:}
+          Abrir uma assinatura persistente em \texttt{/ws/v1/subscribe?topics=...} (ou consultar \texttt{GET /api/v1/l6/frame?lens=...}) com uma especificação inicial \texttt{@frame} JSON-LD. Renderizar o grafo enquadrado inicial $\mathcal{V}_a(t_0)$ e aplicar deltas entrantes RFC~6902 JSON-Patch / CBOR indexados por cursores monotônicos de Relógio Lógico Híbrido (\texttt{HLC})---jamais consultando instantâneos inteiros do nó em laço temporizado (\textit{polling}).
+    \item \textbf{Gerar Controles de Entrada Declarativamente a partir de Formas \texttt{SHACL} com Localização SI na Borda:}
+          Em vez de codificar regras de validação diretamente em JavaScript no cliente, consultar \texttt{GET /api/v1/l6/shacl/<intent\_type>} para qualquer classe de intenção alvo em \texttt{core/6\_intent/}. Vincular controles de UI diretamente a \texttt{sh:minInclusive} e \texttt{sh:maxInclusive} invocando o determinístico \textbf{Funtor de Localização SI na Borda} ($\mathcal{U}_{\mathrm{loc}} \leftrightarrow \mathrm{SI}_{\mathrm{fixed}}$, Capítulo~\ref{ch:semantic-foundation}) para que Guardiões possam inserir expressões familiares de ofício paulistano (\texttt{xícara de chá}, hidratação~$\%$, bitolas como \texttt{caibro 5x6} ou \texttt{meia polegada}, $^\circ\mathrm{C}$, $\mathrm{dBA}$) que compilam deterministicamente em inteiros SI canônicos de ponto fixo de 64 bits (\texttt{mg}, \texttt{bp}, \texttt{um}, \texttt{mK}, \texttt{cB}, \texttt{uJ}).
+    \item \textbf{Confirmar Intenções via Releitura Determinística em Duas Fases e Caixa de Saída CRDT Domínio~B:}
+          Submeter rascunhos de intenções JSON-LD a \texttt{POST /api/v1/intent/compile} para receber o \texttt{Intent\_CID} canônico e a prosa determinística de releitura em linguagem clara exibindo tanto as unidades localizadas quanto os inteiros SI canônicos exatos. Somente após o Guardião humano concluir um gesto de confirmação de $500\,\mathrm{ms}$ sobre o cartão de releitura é que a chave de hardware pessoal assina o compromisso para \texttt{POST /api/v1/intent/commit} (ou o enfileira dentro da \textbf{Caixa de Saída Automerge CRDT Domínio~B} local em IndexedDB ao operar offline).
+\end{enumerate}
+
+\subsection{\texttt{AppCapabilityManifestV1} e RBAC com \texttt{did:peer} Escopado de Menor Privilégio}
+
+Se uma Lente A Oficina montada numa marcenaria compartilhada de bairro detivesse a mesma autoridade que uma Lente de Deliberação Ágora pessoal de um Guardião, qualquer pessoa passando pelo torno poderia depositar cédulas constitucionais ou inspecionar reservas tributárias da Camada~7. Inversamente, se as lentes dependessem de cookies ambientes de navegador, falsificação de requisições entre sites ou um erro em um plugin experimental de visualização poderiam escalar privilégios silenciosamente \parencite{miller2006robust}.
+
+A Camada~6 impõe contenção refinada baseada em capacidades de objeto por meio de \texttt{AppCapabilityManifestV1} pareado com chaves de sessão efêmeras \texttt{did:peer} vinculadas a hardware \parencite{w3c2022did,w3c2022vc}. Cada lente declara apenas seu subconjunto estritamente necessário dentre os oito escopos RBAC ortogonais da Camada~6 detalhados na Tabela~\ref{tab:ch1-rbac-scopes}.
+
+\begin{table}[htbp]
+\centering
+\caption{Escopos Canônicos de Capacidade RBAC da Camada~6 Impostos pelo \texttt{col-gatewayd}}
+\label{tab:ch1-rbac-scopes}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lllp{5.8cm}@{}}
+\toprule
+\textbf{Bit} & \textbf{Identificador de Escopo RBAC} & \textbf{Superfície de Gateway Permitida} & \textbf{Garantia de Contenção por Menor Privilégio} \\
+\midrule
+\texttt{0x01} & \texttt{telemetry:read} & \texttt{GET /api/telemetry}, \texttt{l2/*}, \texttt{l4/*} & Lê métricas termodinâmicas e de combustível VM saneadas; zero exposição de DID pessoal \\
+\texttt{0x02} & \texttt{crdt:read} & \texttt{GET /api/v1/l3/*}, 3 Bibliotecas & Lê bibliotecas públicas CRDT Domínio~B (Ontológica, Orquestração, Base Física); zero diários Domínio~A \\
+\texttt{0x04} & \texttt{bpmn:review} & \texttt{GET /api/v1/l4/workflows}, puxadas & Inspeciona portões de tokens BPMN ativos, cascata de hardware 3 níveis e tarefas cegas do Fundo Comum \\
+\texttt{0x08} & \texttt{intent:author} & \texttt{POST /api/l6/v1/*}, \texttt{intent/*} & Submete necessidades semânticas assinadas, concessões anônimas de retirada, escudos \texttt{RestIntent} e rascunhos \\
+\texttt{0x10} & \texttt{gov:approve} & Retornos operacionais e concessões & Coassina adaptações rotineiras de política de ativos, concessões do Nó Envolvente e conclusões de retorno ascendente \\
+\texttt{0x20} & \texttt{gov:ratify} & $V_i(t)=1+R_i(t)$ e Diffs Via Lenta & Participa de votações de nó $V_i(t)=1+R_i(t)$, precedentes de Diff Semântico Via Lenta e \texttt{Treaty\_CID}s \\
+\texttt{0x40} & \texttt{agora:trader} & \texttt{POST /api/v1/l6/agora/orders} & Emite compensações limitadas de exergia em crédito mútuo dentro dos tetos de crédito de tratado ratificado \\
+\texttt{0x80} & \texttt{proxy:read} & \texttt{GET /api/v1/l7/status} & Visualiza postura agregada de compensação de contas L7 e eliminação de tributo Estágio~I$\to$II; zero PII de fornecedor \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+Quando uma Lente de Aplicação solicita um caminho fora de sua \texttt{granted\_rbac\_mask} em \texttt{AppCapabilityToken}, o \texttt{col-gatewayd} interrompe a requisição com \texttt{HTTP 403 Forbidden} antes de tocar qualquer buffer em anel ou socket de domínio Unix. Revogar um tablet de campo perdido ou aposentar um terminal de oficina invalida exclusivamente aquela subchave \texttt{did:peer} escopada no \texttt{col-kmsd} dentro de um único ciclo de gossip.
+
+\subsection{VLAN 30 TLS 1.3 (\texttt{:8443}) e Pareamento QR por Fragmento de URI \texttt{\#pair\_token}}
+
+Para parear uma nova Lente de Aplicação sem provedores de identidade em nuvem, aprisionamento por autoridades certificadoras ou bancos de senhas, o \texttt{col-gatewayd} vincula seu listener estritamente à VLAN~30 cívica local (\texttt{:8443}) e anuncia \texttt{\_collective-l6.\_tcp.local} via mDNS juntamente com a impressão digital SHA-256 de seu certificado SPKI. Um Guardião exibe um QR code de uso único com validade de 60~segundos e 256~bits em uma tela já autenticada ou no painel frontal E-Ink do nó:
+\begin{center}
+\small\texttt{https://node01.collective.local:8443/lens/\#pair\_token=<base64url\_256b>\&spki=<sha256>}
+\end{center}
+Colocar \texttt{pair\_token} após o delimitador de fragmento de URI \texttt{\#} explora a RFC~3986: os agentes de usuário removem o fragmento localmente e \textbf{nunca o transmitem pela rede} em linhas de requisição HTTP, cabeçalhos \texttt{Referer} ou registros de acesso. O cliente lê \texttt{window.location.hash}, limpa a barra de endereços via \texttt{history.replaceState()}, gera um novo par de chaves \texttt{Ed25519} com \texttt{extractable: false} no IndexedDB e conclui um desafio-resposta HMAC-SHA256 vinculando sua nova chave \texttt{did:peer} e o CID do \texttt{AppCapabilityManifestV1} sobre TLS~1.3.
+
+\subsection{Anéis de Memória Compartilhada SPSC 1:1 Livres de Travas (\texttt{/uhai\_telemetry\_gateway})}
+
+Se vinte Lentes de Aplicação assinarem deltas semânticos ao vivo pela rede Wi-Fi do quintal ou da oficina, a contrapressão de socket TCP no \texttt{col-gatewayd} jamais deve travar o laço do compilador semântico do \texttt{col-commonsd} nem o laço determinístico de sensores do \texttt{col-telemetryd}. Conforme implementado em \texttt{uhai\_ring\_buffer.hpp} e \texttt{GatewayServer::PollRingBuffers()}, a pilha desacopla os leitores de gateway por meio de segmentos dedicados de memória compartilhada POSIX 1:1 \textit{Single-Producer Single-Consumer} (\texttt{SPSC}) livres de travas (\texttt{"/uhai\_telemetry\_gateway"}):
+\begin{itemize}
+\item \textbf{Eliminação de Falso Compartilhamento em Três Linhas de Cache de 64 Bytes:} O \texttt{SharedRingHeader} de 192~bytes isola o \texttt{write\_index} do produtor e o contador atômico \texttt{dropped\_frames} na Linha de Cache~0 (\texttt{0..63}), o \texttt{read\_index} do consumidor na Linha de Cache~1 (\texttt{64..127}) e a geometria imutável do anel (\texttt{RING\_CAPACITY = 1024}, \texttt{UHAI\_MAGIC = 0x55484149}) na Linha de Cache~2 (\texttt{128..191}).
+\item \textbf{Segurança contra Sobreposição sem Espera e Slots SI Puramente em Ponto Fixo:} Combinado com $1{.}024 \times 64$~bytes de entradas \texttt{TelemetrySlot} alinhadas à linha de cache ($65{.}728$~bytes no total, estritamente livres de floats IEEE-754), qualquer contrapressão transitória de HTTP apenas incrementa \texttt{dropped\_frames} com \texttt{memory\_order\_relaxed} em $O(1)$ nanossegundos, enquanto o \texttt{col-gatewayd} drena o estado mais recente em seu próximo ciclo de leitura.
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    node distance=0.65cm and 0.9cm,
+    app/.style={draw, rounded corners=3pt, thick, fill=teal!7, minimum width=2.85cm, minimum height=0.95cm, align=center, font=\scriptsize},
+    daemon/.style={draw, rounded corners=3pt, thick, minimum width=5.6cm, minimum height=0.95cm, align=center, font=\footnotesize},
+    sdkbox/.style={draw, rounded corners=3pt, thick, fill=purple!8, minimum width=3.7cm, minimum height=1.35cm, align=center, font=\scriptsize},
+    ring/.style={draw, cylinder, shape border rotate=90, aspect=0.22, thick, fill=gray!14, minimum width=3.1cm, minimum height=0.95cm, align=center, font=\scriptsize},
+    arr/.style={-{Stealth[length=2.2mm]}, thick},
+    blockarr/.style={-{Stealth[length=2.2mm]}, thick, red!75!black, dashed}
+]
+    % Top row: Five Canonical Layer 6 Application Lens Families
+    \node[app] (app1) {\textbf{Lente A Despensa}\\ \texttt{/api/l6/v1/pantry}};
+    \node[app, right=0.35cm of app1] (app2) {\textbf{Lente A Oficina}\\ \texttt{/api/l6/v1/workshop}};
+    \node[app, right=0.35cm of app2] (app3) {\textbf{Padaria / Cozinha}\\ \texttt{/api/l6/v1/bakery}};
+    \node[app, right=0.35cm of app3] (app4) {\textbf{Forja Cenário Zero}\\ \texttt{/api/l6/v1/scenario-zero}};
+    \node[app, right=0.35cm of app4] (app5) {\textbf{Hipervisor Envolvente}\\ \texttt{/api/l6/v1/envelope}};
+
+    \node[draw, dotted, thick, rounded corners=4pt, inner sep=6pt, fit=(app1)(app2)(app3)(app4)(app5), label={[font=\scriptsize\bfseries]above:Constelação Plural de Lentes de Aplicação (VLAN 30 $\cdot$ TLS 1.3 \texttt{:8443} $\cdot$ \texttt{\#pair\_token} + \texttt{did:peer} Escopado)}] (constellation) {};
+
+    % Layer 6 Gateway & Commons Daemons
+    \node[daemon, fill=blue!8, below=1.05cm of app3] (gw) {\textbf{Mediador de Fronteira da Camada 6: \texttt{col-gatewayd}}\\ Portão RBAC, Rotas \texttt{/api/l6/v1/*} e Guarda \texttt{HTTP 405}};
+    \node[daemon, fill=blue!12, below=0.65cm of gw] (commons) {\textbf{Daemon Semântico Local da Camada 6: \texttt{col-commonsd}}\\ Compilador Descendente ($\Pi_{\mathrm{down}}$), Descompilador Diff ($\Pi_{\mathrm{up}}^{\mathrm{diff}}$) e Localizador SI na Borda};
+
+    % Side Left: Lens Developer Contract & Hardware Signer
+    \node[sdkbox, left=1.15cm of gw] (sdk) {\textbf{SDK de Desenvolvedor de Lentes}\\ \texttt{AppCapabilityManifestV1}\\ Funtor SI na Borda ($\mathcal{U}_{\mathrm{loc}}\leftrightarrow\mathrm{SI}$)\\ Releitura Pré-Assinatura e Ed25519};
+
+    % Side Right: 1:1 SPSC Ring & Blocked L4 Shortcut
+    \node[ring, right=1.25cm of gw] (shm) {\textbf{Anel SPSC 1:1}\\ \texttt{/uhai\_telemetry\_gateway}\\ $65{.}728\,\mathrm{B}$ (Zero Floats)};
+
+    % Layer 7 DMZ (Upward/Outward) & Layer 5 Governance (Downward/Inward)
+    \node[daemon, fill=purple!8, left=1.15cm of commons, yshift=-1.65cm] (l7) {\textbf{Camada 7: \texttt{col-adversaryd} (DMZ VLAN 40)}\\ Carapaça Cooperativa, Direito ao Reparo e Fim do Tributo};
+    \node[daemon, fill=cyan!10, below=1.05cm of commons] (l5) {\textbf{Camada 5: \texttt{col-kmsd} (Núcleo Constitucional)}\\ $V_i(t)=1+R_i(t)$ ($N_s$), Hipervisor Envolvente e Jurisprudência 2 Velocidades};
+    \node[daemon, fill=green!10, right=1.15cm of l5] (l4) {\textbf{Camadas 1--4 (\texttt{col-execd} .. \texttt{L2})}\\ Cascata BPMN 3 Níveis, $\lambda_{\mathrm{ERC}}$ e Frota Estágios I--III};
+
+    % Connections from Constellation to col-gatewayd
+    \foreach \a in {app1,app2,app3,app4,app5} {
+        \draw[arr, teal!75!black] (\a.south) -- (gw.north);
+    }
+
+    % Lens SDK binding
+    \draw[arr, purple!80!black, <->] (sdk.east) -- node[above, font=\scriptsize] {ABI de Lente} (gw.west);
+
+    % SPSC Telemetry isolation
+    \draw[arr, gray!70!black] (l4.north) |- node[pos=0.25, right, font=\scriptsize] {Empurre sem Espera} (shm.south);
+    \draw[arr, gray!70!black] (shm.west) -- node[above, font=\scriptsize] {\texttt{Pop()} RO} (gw.east);
+
+    % Blocked direct mutation from Gateway to L4
+    \draw[blockarr] (gw.south east) -- node[sloped, above, font=\scriptsize\bfseries] {\texttt{POST /api/telemetry -> HTTP 405}} (l4.north west);
+
+    % Gateway <-> Commons
+    \draw[arr, blue!75!black] ([xshift=-0.8cm]gw.south) -- node[left, font=\scriptsize] {Intenção Assinada} ([xshift=-0.8cm]commons.north);
+    \draw[arr, blue!75!black] ([xshift=0.8cm]commons.north) -- node[right, font=\scriptsize] {Grafo Enquadrado / Diffs} ([xshift=0.8cm]gw.south);
+
+    % Bilateral SEQPACKET Sockets
+    \draw[arr, blue!80!black] ([xshift=-0.7cm]commons.south) -- node[left, font=\scriptsize] {\texttt{l5\_l6.sock} ($\Pi_{\mathrm{down}}$)} ([xshift=-0.7cm]l5.north);
+    \draw[arr, cyan!70!black] ([xshift=0.7cm]l5.north) -- node[right, font=\scriptsize] {Diffs Semânticos ($\Pi_{\mathrm{up}}^{\mathrm{diff}}$)} ([xshift=0.7cm]commons.south);
+
+    \draw[arr, purple!80!black] (commons.south west) -- node[sloped, above, font=\scriptsize] {\texttt{l6\_l7.sock} (\texttt{0x06xx})} (l7.north east);
+    \draw[arr, cyan!75!black] (l5.east) -- node[above, font=\scriptsize] {\texttt{l4\_l5.sock}} (l4.west);
+\end{tikzpicture}%
+}
+\caption{Protocolo Semântico semelhante ao HTTP da Camada~6 e Arquitetura Plural de Lentes de Aplicação. Lentes especializadas (\textit{A Despensa}, \textit{A Oficina}, \textit{A Padaria}, \textit{Estúdio de Forja Cenário Zero} e \textit{Hipervisor de Nó Envolvente}) conversam com o Daemon Semântico Local da Camada~6 (\texttt{col-gatewayd} + \texttt{col-commonsd}), que atua como Compilador Societário descendente ($\Pi_{\mathrm{down}}$) e Descompilador de Diff Semântico ascendente ($\Pi_{\mathrm{up}}^{\mathrm{diff}}$).}
+\label{fig:ch1-constellation-membrane}
+\end{figure}
+
+A Figura~\ref{fig:ch1-constellation-membrane} sintetiza a geometria arquitetônica completa do Capítulo~\ref{ch:constellation-membrane}. Ao organizar a Camada~6 como um daemon semântico local semelhante ao HTTP, separando a entropia perecível (\textit{A Despensa}) do desgaste mecânico durável (\textit{A Oficina}), do ofício comunitário 85/15 (\textit{A Padaria}), da custódia de especificações de software (\textit{Cenário Zero}) e da arbitragem espacial de fronteiras (\textit{O Nó Envolvente}), e ao projetar toda lente para a \textbf{Libertação Zero-Stat}, a Camada~6 resolve o paradoxo central da computação democrática: \textit{pluralidade máxima de lentes em escala humana na borda, sustentada por invariantes constitucionais inabaláveis no núcleo}.
+
+A seguir, o Capítulo~\ref{ch:semantic-foundation} examina o maquinário interno da própria Superfície Ontológica: como o \texttt{col-commonsd} traduz unidades culturais e de ofício na borda humana para o núcleo metrológico canônico SI em ponto fixo de 64 bits, compila para baixo plantas JSON-LD prontas ou bifurcadas ($\Pi_{\mathrm{down}}$) e descompila retornos de máquina das Camadas~4 e~5 para cima em \textbf{Cartões de Diff Semântico} em linguagem simples ($\Pi_{\mathrm{up}}^{\mathrm{diff}}$).

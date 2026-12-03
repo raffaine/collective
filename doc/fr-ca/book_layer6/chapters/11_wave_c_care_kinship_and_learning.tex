@@ -1,0 +1,143 @@
+\chapter{Vague~C : Sanctuaire périnatal, parenté choisie, apprentissage et habitation hors marché (\texttt{Delta}, \texttt{Omicron}, \texttt{Kappa}, \texttt{Zeta})}
+\label{ch:wave-c}
+
+\epigraph{L'entraide est tout autant une loi de la vie animale que la lutte mutuelle, mais en tant que facteur d'évolution, elle possède probablement une importance bien plus grande, dans la mesure où elle favorise le développement d'habitudes et de caractères qui assurent le maintien et le perfectionnement de l'espèce, avec le plus haut degré de bien-être et de joie de vivre pour l'individu, au prix de la moindre perte d'énergie.}{---\textcite{kropotkin1902}, \textit{Mutual Aid: A Factor of Evolution}}
+
+Si la Vague~A garantit l'auto-hébergement autopoïétique et que la Vague~B remplace les factures d'épicerie, de quincaillerie et de livraison, la \textbf{Vague horizontale~C} affronte la vulnérabilité la plus profonde des ménages modernes : la marchandisation et l'isolement de la \textbf{reproduction humaine, de la parenté, de l'éducation et du logement}. À travers le \textbf{Scénario~\texttt{Delta}} (\textit{Sanctuaire périnatal, cocons postnatals et haltes-garderies coopératives}), le \textbf{Scénario~\texttt{Omicron}} (\textit{Pactes de parenté choisie, sanctuaire intime et sortie sécuritaire unilatérale}), le \textbf{Scénario~\texttt{Kappa}} (\textit{Apprentissage polymathique en guilde sans dette et maîtrise}) et le \textbf{Scénario~\texttt{Zeta}} (\textit{Habitation hors marché en fiducie d'utilité sociale et bains publics régénératifs}), la Couche~6 fait respecter deux frontières constitutionnelles suprêmes :
+\begin{enumerate}
+    \item \textbf{Non-commensurabilité stricte du soin domestique (\texttt{domestic\_care\_token\_minting == 0}) :} La garde d'enfants, l'allaitement et les soins aux nourrissons, l'accompagnement des proches choisis, le mentorat et l'hospitalité d'hébergement ne sont jamais tarifés, mis aux enchères ni compensés en jetons de crédit mutuel ; et
+    \item \textbf{Sanctuaire hors écrans et sans surveillance à l'intérieur des logements $R_0$ :} Les terminaux Constellation s'arrêtent aux vestibules communs et aux établis de guilde --- sans jamais placer de caméras, de microphones ni de tableaux de bord intrusifs dans les chambres à coucher, les pouponnières ou les espaces de vie.
+\end{enumerate}
+
+\section{Scénario \texttt{Delta} (\texttt{SCN-DELTA-CHILD}) : Ardoises périnatales sans caméra et cocons postnatals en une signature}
+\label{sec:wave-c-delta}
+
+\subsection{Une intention orchestrant 90 jours de soutien multi-flux silencieux}
+
+Les nouveaux parents dans les villes atomisées subissent le manque de sommeil aggravé par une coordination logistique incessante --- commander des repas, laver les couches, quémander du répit et surveiller la sécurité du nourrisson. Le Scénario~\texttt{Delta} illustre la forme la plus élevée d'\textbf{atténuation compatissante de la variété} en Couche~6 : signer une seule intention \texttt{PostpartumCocoonIntent} (ou \texttt{PrenatalAndBirthSanctuaryIntent}) avant la naissance ou l'adoption génère et coordonne silencieusement \textbf{quatre-vingt-dix jours de flux inter-scénarios en arrière-plan} (s'arrimant au \textbf{Régime québécois d'assurance parentale (\texttt{RQAP})}, aux suivis \textbf{\texttt{CLSC}} et aux \textbf{Maisons de naissance (\texttt{OSFQ})}) avec \textbf{zéro corvée quotidienne de planification} pour le foyer en convalescence :
+\begin{itemize}
+    \item des gamelles quotidiennes de bouillon d'os nutritif et de soupe aux pois du Scénario~\texttt{Gamma} déposées sans bruit dans la boîte isolée du porche ou du tambour d'entrée hivernal ;
+    \item une rotation bihebdomadaire par triporteur du Scénario~\texttt{Beta} de couches de coton assainies et de layettes biologiques du Scénario~\texttt{Nu} ; et
+    \item un \textbf{Congé de soin à double gel} automatique du Scénario~\texttt{Sigma} protégeant tous les membres du foyer contre les sollicitations de tâches externes tout en préservant $100\,\%$ de $B_{\mathrm{baseline}}$.
+\end{itemize}
+
+\subsection{Ardoises NFC à deux adultes en halte-garderie et verrous de sécurité pédiatrique}
+
+Lorsque les nourrissons et les tout-petits rejoignent les îlots de jeu coopératifs du voisinage (\texttt{CarePodSessionIntent}), les interactions se déroulent sur une \textbf{Ardoise E-Ink périnatale de vestibule sans caméra et une borne de pointage NFC chiffrée par paires à deux adultes} (\texttt{care:pod\_steward}) :
+\begin{enumerate}
+    \item \textbf{Sauvegarde à deux adultes et plafond pondéré par âge :} Aucune séance d'îlot ne passe à \texttt{SESSION\_ACTIVE} tant qu'au moins $N_{\mathrm{adults}} \ge 2$ Gardiens adultes validés BBS+ n'ont pas effleuré simultanément leur jeton matériel, et que le total de points pondérés selon l'âge des enfants ne respecte pas le plafond entier strict :
+    \begin{equation}
+        \sum_{i=1}^{N_{\mathrm{children}}} w_i \le 40\,000 \cdot N_{\mathrm{adults}} \quad \bigl(w_{\mathrm{infant}} = 20\,000,\; w_{\mathrm{toddler}} = 10\,000,\; w_{\mathrm{preschool}} = 5\,000\,\mathrm{bp}\bigr)
+    \end{equation}
+    \item \textbf{Zéro caméra optique, sécurité purement thermodynamique et bouclier enveloppant de priorité~950 :} Les «~pouponnières intelligentes~» commerciales diffusent des flux vidéo d'enfants endormis vers des serveurs corporatifs. Le Scénario~\texttt{Delta} ($N_s = 4 \to 18$ parents et Gardiens de soin détenant la voix $V_i(t) = 1 + R_i(t)$) bannit purement et simplement les caméras optiques et la captation audio, couplant \textit{La Lentille du Garde-Manger} (suivi des courbes TTL d'Arrhenius du lait maternel de don et des préparations) à \textit{La Lentille de l'Hyperviseur du N\oe{}ud Enveloppant} (\texttt{/api/l6/v1/envelope}). À l'intérieur de l'enveloppe du bâtiment, l'\textbf{Enveloppe de l'aile pouponnière} détient un bail acoustique et thermique en Voie rapide de priorité~\texttt{950} (bouclier de silence strict à \texttt{4,000 cB} / $40{,}0\,\mathrm{dBA}$ durant les siestes et plancher thermique hivernal à \texttt{294,150 mK} / $21{,}0\,^\circ\mathrm{C}$ même par $-25\,^\circ\mathrm{C}$ à Montréal) qui bride automatiquement les baux de broches bruyantes dans l'atelier adjacent ! Des mitigeurs thermostatiques verrouillent l'eau à $\le 311\,150\,\mathrm{mK}$ ($38{,}0\,^\circ\mathrm{C}$) contre l'échaudage des nourrissons, la pasteurisation Holder du lait maternel de don vérifie $335\,650\,\mathrm{mK}$ ($62{,}5\,^\circ\mathrm{C}$ durant $30\,\mathrm{min}$), et la ventilation maintient $\mathrm{CO}_2 < 800\,\mathrm{ppm}$. Un signal d'urgence \texttt{EmergencyCareFlare} court-circuite toutes les files via une alerte de téléavertisseur Classe~1 sans LLM. En Couche~7, les îlots opèrent sous les exemptions d'entraide non marchande entre parents prévues au cadre québécois (\emph{Loi sur les services de garde éducatifs à l'enfance}, hors garde tarifée commerciale, et \texttt{art. 2267 C.c.Q.}).
+\end{enumerate}
+
+\section{Scénario \texttt{Omicron} (\texttt{SCN-OMICRON-KIN}) : Ardoises de cérémonies de parenté choisie et sortie sécuritaire unilatérale}
+\label{sec:wave-c-omicron}
+
+\subsection{Pactes solennels contre sortie sans médiation en moins de 500~ms}
+
+Le droit familial traditionnel privilégie des moules matrimoniaux étroits tout en piégeant les personnes survivantes de contrôle coercitif derrière des procédures judiciaires coûteuses, des comptes bancaires conjoints et la précarité résidentielle \parencite{hirschman1970}. Le Scénario~\texttt{Omicron} donne aux adultes les moyens de former des \textbf{maisonnées pluralistes de parenté choisie, intergénérationnelles ou d'entraide platonique} tout en garantissant une sortie physique et économique instantanée et inconditionnelle si toute relation devient dangereuse.
+
+La Couche~6 met en \oe{}uvre une \textbf{friction asymétrique} délibérée sur trois surfaces Constellation spécialisées :
+\begin{enumerate}
+    \item \textbf{L'Ardoise de cérémonie de pacte de parenté (\texttt{kin:covenant}) :} Former un \texttt{SovereignKinshipCovenant} impose une friction lente et solennelle \texttt{Brouillon -> Relecture déterministe -> Cosignature NFC simultanée multipartite}. Une fois le pacte ratifié, le compilateur ricardien de \texttt{col-commonsd} génère automatiquement les boucliers civilistes opposables en Couche~7 --- \textbf{mandat de protection réciproque (\texttt{art. 2166 C.c.Q.})}, \textbf{directives médicales anticipées (\texttt{RLRQ, c. S-32.0001})}, \textbf{autorisations d'accès et de visite hospitalière (\texttt{RAMQ / LSSSS / Loi 25})}, fiducies de coparentalité (\texttt{FUS}) et clauses de maintien dans les baux coopératifs ou fiduciaires --- sans jamais exposer la topologie interne de la maisonnée au travers de \texttt{l6\_l7.sock}.
+    \item \textbf{L'interrupteur physique de déconnexion du sanctuaire $R_1$ :} Les maisonnées qui partagent des coutumes, un repos sabbatique ou des échanges de quarts (\texttt{CustomarySanctuaryAndShiftSwapIntent}) peuvent basculer un interrupteur mural coupant la télémétrie externe tout en rejetant par erreur dure \texttt{SCHEMA\_VIOLATION\_MORALISTIC\_OVERREACH} toute tentative d'une assemblée de quartier de légiférer sur l'intimité consensuelle d'adultes, la structure familiale choisie ou les pratiques spirituelles.
+    \item \textbf{La Sortie sécuritaire unilatérale en 1 geste (\texttt{SafeHarborSeveranceIntent}) et la scission/fusion sans friction des baux spatiaux :} Parmi $N_s = 2 \to 15$ membres de maisonnée intergénérationnelle (voix dyadique $N_s=2$ et de maisonnée $N_s \gg 2$ sous une Enveloppe multi-logements régissant la puissance \texttt{mW} de cuisine/buanderie partagée et les heures calmes en \texttt{cB}), \textit{La Lentille du Garde-Manger} et \textit{La Lentille du N\oe{}ud Enveloppant} soutiennent la scission ou la fusion sans friction des baux spatiaux et la mise en commun des repas lors des escapades de fin de semaine avec zéro surveillance biométrique ou d'agenda. Quitter une maisonnée ou une relation n'exige \textbf{zéro cosignature, zéro médiation de conseil, zéro délai d'attente et zéro explication}. Un unique geste matériel privé de $500\,\mathrm{ms}$ s'exécute en $< 500\,\mathrm{ms}$ : rotation des clés de serrure \texttt{ATECC608A}, mise à disposition d'un logement refuge privé Scénario~\texttt{Zeta} non diffusé (invisible même pour l'ensemble de pairs CRDT de l'ancienne maisonnée, incluant l'accueil avec animaux de compagnie) et garantie immédiate de la parité complète $B_{\mathrm{baseline}} = 10\,000\,\mathrm{bp}$ en nourriture et abri --- en pleine harmonie juridique avec la \textbf{résiliation immédiate du bail pour violence conjugale ou agression sexuelle (\texttt{art. 1974.1 C.c.Q.})}.
+\end{enumerate}
+
+\section{Scénario \texttt{Kappa} (\texttt{SCN-KAPPA-APPRENTICE}) : Portefeuilles de maîtrise privés $R_0$ et déverrouillages d'outils non corrélables}
+\label{sec:wave-c-kappa}
+
+\subsection{Traçage bayésien des connaissances en entiers et zéro dette d'études}
+
+Le diplômisme industriel endette la jeunesse pour des décennies de frais de scolarité tout en réduisant l'apprentissage à des examens à choix multiples sous télésurveillance. Le Scénario~\texttt{Kappa} associe le compagnonnage concret de guilde à un \textbf{Cahier d'apprentissage privé en $R_0$} (\texttt{kappa:learner}) et à des \textbf{Lentilles d'exercices de risques interactives} \parencite{corbett1995bkt,girard2013} :
+\begin{itemize}
+    \item \textbf{Maîtrise BKT entière privée ($\ge 9\,500\,\mathrm{bp}$) :} À l'aide d'un \textbf{Traçage bayésien des connaissances (\texttt{BKT})} déterministe en entiers 64~bits \parencite{corbett1995bkt} appliqué à des répétitions de risques simulées (\texttt{GuildPreparednessSyllabus}) et à des essais supervisés sur établi, le cahier privé de l'apprentie suit la probabilité de maîtrise $P(L_t)$ en points de base. \textbf{Les erreurs, reprises et rythmes d'apprentissage demeurent à $100\,\%$ dans le stockage local $R_0$} --- jamais visibles aux pairs ni aux assemblées !
+    \item \textbf{Longe BLE sous mentorat, échelle d'amorçage du Pilier~II et justificatifs BBS+ non corrélables :} Le Scénario~\texttt{Kappa} ($N_s = 2 \to 20$ mentors et apprentis dans une Enveloppe de baie de formation : \texttt{7,500 cB}, bail électrique de verrouillage matériel \texttt{mW}) est la vitrine canonique du \textbf{Pilier~II (\texttt{collective:WorkCapabilityMatrix})} dans \textit{La Lentille de l'Atelier}. Comment une personne nouvelle arrivante avec $R_{\mathrm{apprentice}}(0) = 0$ ($V_{\mathrm{apprentice}}(0) = B = 10\,000\,\mathrm{bp}$) acquiert-elle une première intendance lorsque les machines de forte puissance exigent une certification ? Le Pilier~II définit des \textbf{Tâches de niveau~0 sans supervision} (préparation, nettoyage, mise en trousse M6/M8) aux côtés des \textbf{Tâches de niveau~1 cosignées à double clé avec mentor} --- comme l'exécution d'un \textbf{Rétrofit hybride Droit à la réparation de Stade~II} sur un appareil récupéré sous le double verrou \texttt{ATECC608A} d'un mentor chevronné ($R_{\mathrm{mentor}} > 0$) et une longe BLE chiffrée de proximité $\le 2\,000\,\mathrm{mm}$ ($2{,}0\,\mathrm{m}$). Dès que $P(L_t) \ge 9\,500\,\mathrm{bp}$ et qu'un \textbf{Jury chef-d'\oe{}uvre 3-sur-3 indépendant du foyer} signe une \texttt{SociologicalCapstoneAttestation} après Relecture complète, \texttt{col-kmsd} délivre un justificatif BBS+ non corrélable autorisant des touches \texttt{ZeroKnowledgeToolUnlockIntent} en $< 50\,\mathrm{ms}$ dans n'importe quel atelier de guilde fédéré --- avec \textbf{zéro dette de scolarité}, en compatibilité avec les cadres québécois de compagnonnage et d'apprentissage en milieu de travail (\texttt{CCQ} / \texttt{EMTP}).
+\end{itemize}
+
+\section{Scénario \texttt{Zeta} (\texttt{SCN-ZETA-LODGE}) : Logements $R_0$ sans écran et bornes d'hospitalité en vestibule}
+\label{sec:wave-c-zeta}
+
+\subsection{Zéro surveillance intérieure et intendance hors marché en Fiducie d'utilité sociale (\texttt{FUS})}
+
+Le Scénario~\texttt{Zeta} libère les résidentes et résidents de l'extraction de loyer ($30\text{--}50\,\%$ des salaires dans la Couche~7) grâce aux \textbf{Fiducies d'utilité sociale (\texttt{FUS}, \texttt{art. 1270--1298 C.c.Q.})}, au modèle montréalais éprouvé de \textbf{Milton-Parc / \texttt{FECHIMM} / \emph{Bâtir son quartier}}, aux coopératives d'habitation, au \textbf{droit de superficie (\texttt{art. 1110 C.c.Q.})} et aux bains publics régénératifs. Surtout, la principale caractéristique architecturale de la Couche~6 à l'intérieur d'un logement privé Scénario~\texttt{Zeta} est \textbf{son absence délibérée} : les logements privés $R_0$ ne renferment \textbf{zéro haut-parleur intelligent, zéro caméra, zéro capteur d'occupation et zéro tableau de bord mural}.
+
+La coordination Couche~6 partagée s'effectue uniquement à la \textbf{Borne E-Ink d'hospitalité et des bains publics au vestibule commun} (\texttt{zeta:hospitality}) associée à \textbf{\textit{La Lentille de l'Hyperviseur du N\oe{}ud Enveloppant} (\texttt{/api/l6/v1/envelope})}. Parmi $N_s = 20 \to 120$ résidents d'un îlot de duplex/triplex ou d'un ensemble coopératif (chacun détenant un socle civique non décroissant $B = 1 = 10\,000\,\mathrm{bp}$), le Scénario~\texttt{Zeta} opère comme \textbf{Hyperviseur principal d'enveloppe d'immeuble et d'îlot} régissant tous les n\oe{}uds intérieurs subordonnés (ateliers de menuiserie, studios, cuisines et logements) par \textbf{Jurisprudence à deux vitesses} : préemption matérielle en Voie rapide Couche~2 lors d'un dégât d'eau, d'un bris par le gel ou d'un incendie en millisecondes, jumelée à la compilation en Voie lente de précédents par différentiel sémantique pour les heures calmes diurnes (\texttt{cB}), la puissance aux disjoncteurs (\texttt{mW}) et la chaleur (\texttt{mK}). La borne du vestibule traite \texttt{HousingStewardshipIntent} (demandes d'entretien), \texttt{LodgingIntent} (voyageurs en visite des Anneaux~$R_2\text{--}R_3$ et \textbf{accueil d'urgence en refuge sans pièce d'identité}) et échanges volontaires \texttt{SkillOfferingBarterIntent}. Au sein de l'enveloppe physique du bâtiment, la Couche~2 maintient en silence un socle inconditionnel de services de $43{,}2\,\mathrm{MJ/jour}$ ($12\,\mathrm{kWh/jour}$, zéro loyer interne), une récupération de chaleur des eaux de drain en cuivre ($\ge 5\,500\,\mathrm{bp}$ d'efficacité, précieuse durant les hivers québécois), un temps de rétention hydraulique (\texttt{HRT}) de $72\,\mathrm{h}$ en marais épurateur et des chambres de compostage au biochar en dépression $\le -25\,\mathrm{Pa}$ --- protégés en Couche~7 par les actes constitutifs perpétuels de \texttt{FUS} (\texttt{art. 1270 C.c.Q.}) et les règlements municipaux montréalais sur les unités d'habitation accessoires (\texttt{UHA}) et logements intergénérationnels.
+
+\begin{invariant}[Invariant de sortie domestique unilatérale et de logement non surveillé]
+\label{inv:wave-c-sanctuary-exit}
+Aucun schéma, flux d'exécution ni ratification de gouvernance de la Couche~6 ne peut : (a)~conditionner \texttt{SafeHarborSeveranceIntent} au consentement des co-résidents, à la participation à une médiation ou à la solvabilité en crédit mutuel ; (b)~frapper ou exiger des jetons pour la garde d'enfants $R_0$, le soin aux aînés, l'entraide de parenté choisie ou l'hébergement d'urgence (\texttt{domestic\_care\_token\_minting == 0}) ; ou (c)~adresser un quelconque capteur optique, acoustique ou comportemental à l'intérieur d'un logement privé $R_0$ du Scénario~\texttt{Zeta}.
+\end{invariant}
+
+\begin{lstlisting}[language=jsonld,caption={Document canonique Vague~C \texttt{PostpartumCocoonIntent} enchaînant 90~jours de flux inter-scénarios de gamelles, couches et Congé de soin à partir d'une unique signature prénatale.}]
+{
+  "@context": {
+    "@version": 1.1,
+    "@vocab": null,
+    "col": "https://w3id.org/collective/v1/core#",
+    "delta": "https://w3id.org/collective/v1/perinatal#"
+  },
+  "@id": "urn:collective:intent:delta-cocoon-lot405-autumn",
+  "@type": "delta:PostpartumCocoonIntent",
+  "col:provenance": "HUMAN_AUTHORED",
+  "delta:cocoonDurationDays": 90,
+  "delta:domesticCareTokenMinting": 0,
+  "delta:dailyGammaPorchTiffinPortions": 4,
+  "delta:weeklyBetaSanitizedDiaperSwaps": 2,
+  "delta:sigmaDualFreezeCareLeaveActive": true,
+  "delta:nurseryMaxWaterTempMk": 311150,
+  "delta:nurseryMaxCo2Ppm": 800,
+  "delta:opticalAndAudioSensorsPermitted": false
+}
+\end{lstlisting}
+
+\begin{table}[htbp]
+\centering
+\caption{Surfaces Constellation Couche~6 de la Vague~C, friction asymétrique et invariants à virgule fixe des Stades~1A à~3}
+\label{tab:wave-c-summary}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llllll@{}}
+\toprule
+\textbf{Scénario} & \textbf{Surfaces \& modalités Constellation} & \textbf{Intentions JSON-LD centrales} & \textbf{Flux Stade 1A $\to$ 3} & \textbf{Invariants SI clés} & \textbf{Bouclier Carapace L7} \\
+\midrule
+\texttt{Delta} (Périnatal) & E-Ink îlot sans caméra, Ardoise NFC 2 adultes & \texttt{PostpartumCocoonIntent}, \texttt{CarePodSessionIntent} & $5 \to 210$ (chaîne 90 j) & $N_{\mathrm{ad}} \ge 2$, $\le 311150\,\mathrm{mK}$, $<800\,\mathrm{ppm}$ & Entraide parentale, \texttt{RQAP}, \texttt{CLSC}, \texttt{OSFQ} \\
+\texttt{Omicron} (Parenté) & Ardoise cérémonie, Interr.\ $R_1$, Sortie 1 geste & \texttt{SovereignKinshipCovenant}, \texttt{SafeHarborSeveranceIntent} & $3 \to 115$ (sortie $<500\,\mathrm{ms}$) & $B_{\mathrm{base}}=10000\,\mathrm{bp}$, $0$ ingérence morale & Mandat \texttt{art. 2166}, \texttt{RLRQ S-32.0001}, \texttt{art. 1974.1 C.c.Q.} \\
+\texttt{Kappa} (Maîtrise) & Cahier BKT privé $R_0$, Lentille d'exercices & \texttt{SociologicalCapstoneAttestation}, \texttt{ZeroKnowledgeToolUnlockIntent} & $6 \to 240$ (BKT privé) & $\ge 9500\,\mathrm{bp}$ BKT, $\le 2000\,\mathrm{mm}$ BLE, $<50\,\mathrm{ms}$ & Compagnonnage reconnu \texttt{CCQ / EMTP} \\
+\texttt{Zeta} (Abri) & Borne vestibule bains, Logement $R_0$ sans écran & \texttt{HousingStewardshipIntent}, \texttt{LodgingIntent} & $7 \to 290$ ($0$ capteur $R_0$) & Base $43{,}2\,\mathrm{MJ/j}$, DWHR $\ge 5500\,\mathrm{bp}$, $\le -25\,\mathrm{Pa}$ & \texttt{FUS art. 1270 C.c.Q.}, \texttt{FECHIMM} \& \texttt{UHA} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    node distance=0.85cm and 0.9cm,
+    card/.style={draw=teal!80!black, rounded corners=3pt, thick, fill=teal!6, align=center, font=\scriptsize, minimum width=3.05cm, minimum height=1.3cm, inner sep=4pt},
+    shield/.style={draw=purple!75!black, rounded corners=3pt, thick, fill=purple!6, align=center, font=\scriptsize, minimum width=13.5cm, minimum height=1.0cm, inner sep=5pt},
+    arr/.style={-{Stealth[length=2.2mm]}, thick}
+]
+    \node[card] (delta) {\textbf{\texttt{Delta} : Îlot périnatal}\\Chaîne cocon 90 j en 1 sign.\\$N_{\mathrm{adults}} \ge 2$, $\le 311\,150\,\mathrm{mK}$};
+    \node[card, right=0.4cm of delta] (omicron) {\textbf{\texttt{Omicron} : Parenté choisie}\\Mandat \texttt{C.c.Q.} / \texttt{LSSSS} solennel\\vs Sortie unilatérale $<500\,\mathrm{ms}$};
+    \node[card, right=0.4cm of omicron] (kappa) {\textbf{\texttt{Kappa} : Maîtrise guilde}\\BKT privé $R_0$ ($\ge 9500\,\mathrm{bp}$)\\Touche outil BBS+ non corrélable};
+    \node[card, right=0.4cm of kappa] (zeta) {\textbf{\texttt{Zeta} : Abri \texttt{FUS}}\\Borne de vestibule seulement\\Logements $R_0$ sans écran (\texttt{0} loyer)};
+
+    \node[shield, below=0.85cm of omicron, xshift=1.7cm] (inv) {
+        \textbf{Frontière de sanctuaire intime Vague~C (\texttt{domestic\_care\_token\_minting == 0} $\cdot$ Zéro capteur intérieur $R_0$)}\\[2pt]
+        Socle inconditionnel $B_{\mathrm{baseline}} = 10\,000\,\mathrm{bp}$ préservé à travers congé de soin, apprentissage, refuge d'urgence et sortie \texttt{art. 1974.1 C.c.Q.}
+    };
+
+    \foreach \c in {delta,omicron,kappa,zeta} {
+        \draw[arr, <->] (\c.south) -- (inv.north -| \c.south);
+    }
+\end{tikzpicture}%
+}
+\caption{Architecture Constellation de la Vague~C couplant des ardoises de seuil calmes (\texttt{Delta}, \texttt{Omicron}, \texttt{Kappa}, \texttt{Zeta}) avec des logements $R_0$ sans écran et une sortie sécuritaire unilatérale en $<500\,\mathrm{ms}$.}
+\label{fig:ch11-wave-c}
+\end{figure}
+
+Le soin humain, la parenté choisie, l'apprentissage sans dette et le logement hors marché étant protégés au sein de la Vague~C, le Chapitre~\ref{ch:wave-d} s'avance sur le territoire forestier et sous les hangars industriels --- la \textbf{Vague~D} : agroforesterie régénérative, bioraffinerie à cinq flux, métallurgie secondaire, textiles sans PFAS et architecture en bois d'ouverture.

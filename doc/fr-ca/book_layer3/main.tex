@@ -1,0 +1,245 @@
+\documentclass[11pt,a4paper]{book}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{tgpagella}
+\usepackage[scale=0.92]{tgheros}
+\usepackage[scale=0.86]{tgcursor}
+\linespread{1.05}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm}
+
+% --- Bloc de sécurité Unicode pour pdflatex (29 entrées) ---
+\DeclareUnicodeCharacter{202F}{\,}
+\DeclareUnicodeCharacter{00A0}{~}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{2013}{--}
+\DeclareUnicodeCharacter{2019}{'}
+\DeclareUnicodeCharacter{2018}{`}
+\DeclareUnicodeCharacter{201C}{``}
+\DeclareUnicodeCharacter{201D}{''}
+\DeclareUnicodeCharacter{00AB}{\guillemotleft}
+\DeclareUnicodeCharacter{00BB}{\guillemotright}
+\DeclareUnicodeCharacter{0153}{\oe}
+\DeclareUnicodeCharacter{0152}{\OE}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\ge}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{2194}{\ensuremath{\leftrightarrow}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{00B1}{\ensuremath{\pm}}
+\DeclareUnicodeCharacter{00B0}{\textdegree}
+\DeclareUnicodeCharacter{00B5}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{00B7}{\textperiodcentered}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\neq}}
+\DeclareUnicodeCharacter{221E}{\ensuremath{\infty}}
+\DeclareUnicodeCharacter{2026}{\ldots}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{00B2}{\ensuremath{^2}}
+\DeclareUnicodeCharacter{00B3}{\ensuremath{^3}}
+
+\addto\captionsfrench{\renewcommand{\bibname}{Bibliographie}}
+
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,shapes.multipart,automata,calc,fit,backgrounds,decorations.pathreplacing,babel}
+\usepackage{listings}
+\usepackage{geometry}
+\geometry{a4paper, margin=1in}
+\IfFileExists{epigraph.sty}{%
+    \usepackage{epigraph}%
+    \setlength{\epigraphwidth}{0.68\textwidth}%
+    \renewcommand{\epigraphrule}{0pt}%
+}{%
+    \newcommand{\epigraph}[2]{%
+        \begin{flushright}%
+        \begin{minipage}{0.68\textwidth}%
+        \small\itshape ##1\par\vspace{0.35em}%
+        \upshape\raggedleft ##2\par%
+        \end{minipage}%
+        \end{flushright}%
+        \vspace{1.2em}%
+    }%
+}
+\usepackage{csquotes}
+\usepackage{xcolor}
+\newif\ifusebiblatex
+\IfFileExists{biblatex.sty}{%
+    \usebiblatextrue
+    \usepackage[style=authoryear,backend=bibtex]{biblatex}
+    \addbibresource{references.bib}
+}{%
+    \usebiblatexfalse
+    \usepackage[round,authoryear]{natbib}
+    \newcommand{\parencite}[2][]{\ifx\relax##1\relax\citep{##2}\else\citep[##1]{##2}\fi}
+    \newcommand{\textcite}[2][]{\ifx\relax##1\relax\citet{##2}\else\citet[##1]{##2}\fi}
+}
+
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    filecolor=magenta,
+    urlcolor=teal,
+    citecolor=gray,
+    pdftitle={La Pile Souveraine --- Volume complémentaire : Couche 3 : Le Grand Livre Thermodynamique et Écologique},
+    pdfauthor={Le Conseil d'architecture du Collectif},
+}
+
+% --- Césures et typographie des en-têtes courants ---
+\setlength{\emergencystretch}{3em}
+\DeclareRobustCommand{\_}{\ifmmode\text{\symbol{95}}\else\symbol{95}\allowbreak\fi}
+\pdfstringdefDisableCommands{\def\_{_}}
+\usepackage{fancyhdr}
+\setlength{\headheight}{22pt}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancyhead[LE]{\small\thepage}
+\fancyhead[RE]{\parbox[b]{0.86\textwidth}{\raggedleft\footnotesize\itshape\nouppercase{\leftmark}}}
+\fancyhead[LO]{\parbox[b]{0.86\textwidth}{\raggedright\footnotesize\itshape\nouppercase{\rightmark}}}
+\fancyhead[RO]{\small\thepage}
+
+% --- Environnements de théorèmes et définitions ---
+\theoremstyle{plain}
+\newtheorem{theorem}{Théorème}[chapter]
+\newtheorem{invariant}[theorem]{Invariant}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Définition}
+
+% --- Configuration des listages ---
+\definecolor{codebg}{rgb}{0.97,0.97,0.98}
+\definecolor{codeframe}{rgb}{0.82,0.84,0.87}
+\definecolor{codekw}{rgb}{0.12,0.28,0.58}
+\definecolor{codecmt}{rgb}{0.35,0.42,0.38}
+\lstdefinelanguage{jsonld}{
+    morestring=[b]",
+    morecomment=[l]{//},
+    extendedchars=true,
+    literate=
+      {é}{{\'{e}}}1 {è}{{\`{e}}}1 {ê}{{\^{e}}}1 {ë}{{\"{e}}}1
+      {à}{{\`{a}}}1 {â}{{\^{a}}}1
+      {î}{{\^{i}}}1 {ï}{{\"{i}}}1
+      {ô}{{\^{o}}}1
+      {ù}{{\`{u}}}1 {û}{{\^{u}}}1 {ü}{{\"{u}}}1
+      {ç}{{\c{c}}}1 {œ}{{\oe{}}}1
+      {É}{{\'{E}}}1 {È}{{\`{E}}}1 {Ê}{{\^{E}}}1 {Ë}{{\"{E}}}1
+      {À}{{\`{A}}}1 {Â}{{\^{A}}}1
+      {Î}{{\^{I}}}1 {Ï}{{\"{I}}}1
+      {Ô}{{\^{O}}}1
+      {Ù}{{\`{U}}}1 {Û}{{\^{U}}}1 {Ü}{{\"{U}}}1
+      {Ç}{{\c{C}}}1 {Œ}{{\OE{}}}1
+      {«}{{\guillemotleft{}}}1 {»}{{\guillemotright{}}}1
+      {°}{{\textdegree{}}}1 {§}{{\S{}}}1
+      {º}{{\textordmasculine{}}}1 {ª}{{\textordfeminine{}}}1
+      {—}{{---}}1 {–}{{--}}1
+      {:}{{{\color{codekw}{:}}}}{1}
+      {,}{{{\color{codekw}{,}}}}{1}
+      {\{}{{{\color{codekw}{\{}}}}{1}
+      {\}}{{{\color{codekw}{\}}}}}{1}
+      {[}{{{\color{codekw}{[}}}}{1}
+      {]}{{{\color{codekw}{]}}}}{1}
+}
+\lstset{
+    basicstyle=\footnotesize\ttfamily,
+    backgroundcolor=\color{codebg},
+    frame=single,
+    rulecolor=\color{codeframe},
+    keywordstyle=\bfseries\color{codekw},
+    commentstyle=\itshape\color{codecmt},
+    breaklines=true,
+    columns=fullflexible,
+    keepspaces=true,
+    showstringspaces=false,
+    extendedchars=true,
+    aboveskip=0.8em,
+    belowskip=0.8em,
+    literate=
+      {é}{{\'{e}}}1 {è}{{\`{e}}}1 {ê}{{\^{e}}}1 {ë}{{\"{e}}}1
+      {à}{{\`{a}}}1 {â}{{\^{a}}}1
+      {î}{{\^{i}}}1 {ï}{{\"{i}}}1
+      {ô}{{\^{o}}}1
+      {ù}{{\`{u}}}1 {û}{{\^{u}}}1 {ü}{{\"{u}}}1
+      {ç}{{\c{c}}}1 {œ}{{\oe{}}}1
+      {É}{{\'{E}}}1 {È}{{\`{E}}}1 {Ê}{{\^{E}}}1 {Ë}{{\"{E}}}1
+      {À}{{\`{A}}}1 {Â}{{\^{A}}}1
+      {Î}{{\^{I}}}1 {Ï}{{\"{I}}}1
+      {Ô}{{\^{O}}}1
+      {Ù}{{\`{U}}}1 {Û}{{\^{U}}}1 {Ü}{{\"{U}}}1
+      {Ç}{{\c{C}}}1 {Œ}{{\OE{}}}1
+      {«}{{\guillemotleft{}}}1 {»}{{\guillemotright{}}}1
+      {°}{{\textdegree{}}}1 {§}{{\S{}}}1
+      {º}{{\textordmasculine{}}}1 {ª}{{\textordfeminine{}}}1
+      {—}{{---}}1 {–}{{--}}1
+}
+
+\begin{document}
+
+\frontmatter
+\begin{titlepage}
+    \thispagestyle{empty}
+    \begin{center}
+        \vspace*{3.0cm}
+        {\Large \textsc{La Pile Souveraine $\cdot$ Série technique complémentaire}} \\[1.1cm]
+        {\scalebox{1.24}{\textbf{Couche 3 : Le Grand Livre Thermodynamique \& Écologique}}} \\[0.85cm]
+        {\Large \textit{Comptabilité vectorielle SI multidimensionnelle, coût de remplacement écologique,}} \\[0.25cm]
+        {\Large \textit{provenance sans surveillance et synchronisation en maille CRDT causale}} \\[2.4cm]
+        {\large \textbf{Le Conseil d'architecture du Collectif}} \\[0.4cm]
+        {\normalsize Monographie complémentaire ratifiée v3.2 (Synthèse d'Oasis \texttt{L1b} et de l'Horizon en 25 scénarios)}
+        \vfill
+        {\large Biorégion du Saint-Laurent $\cdot$ Montréal $\cdot$ 2026}
+        \vspace*{2.0cm}
+    \end{center}
+    \clearpage
+\end{titlepage}
+
+\tableofcontents
+
+\input{chapters/00_preface}
+
+\mainmatter
+
+% ==========================================================================
+% PARTIE I : GRAND LIVRE VECTORIEL CENTRAL, ERC & PROVENANCE
+% ==========================================================================
+\part{Grand livre vectoriel central, coût de remplacement écologique et provenance sans surveillance}
+
+\input{chapters/01_vector_accounting_and_si_core}
+\input{chapters/02_ecological_replacement_cost}
+\input{chapters/03_provenance_and_physics_baseline}
+\input{chapters/04_anonymous_appetite_and_pickup_leases}
+\input{chapters/05_proof_of_stewardship_and_entropy}
+\input{chapters/06_right_to_repair_stewardship}
+\input{chapters/07_perishable_entropy_vs_durable_cycles}
+\input{chapters/08_enveloping_node_boundary_accounting}
+\input{chapters/09_causal_mesh_and_bcc_clearing}
+
+% ==========================================================================
+% PARTIE II : VAGUES HORIZONTALES & RÉFÉRENCE DES SCÉNARIOS SOUVERAINS
+% ==========================================================================
+\part{Vagues horizontales et référence du Grand Livre pour les scénarios souverains}
+
+\input{chapters/10_waves_a_and_b_walkthroughs}
+\input{chapters/11_wave_c_walkthroughs}
+\input{chapters/12_wave_d_walkthroughs}
+\input{chapters/13_waves_e_and_f_walkthroughs}
+\input{chapters/14_conclusion_abundance_and_boundless_time}
+
+\backmatter
+\ifusebiblatex
+    \printbibliography[heading=bibintoc,title={Bibliographie}]
+\else
+    \cleardoublepage
+    \phantomsection
+    \renewcommand{\bibname}{Bibliographie}
+    \addcontentsline{toc}{chapter}{Bibliographie}
+    \bibliographystyle{plainnat}
+    \bibliography{references}
+\fi
+
+\end{document}

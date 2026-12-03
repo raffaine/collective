@@ -1,0 +1,152 @@
+\chapter{Rétrofits hybrides du Droit à la réparation comme événements de gardiennage de premier ordre}
+\label{ch:right-to-repair-stewardship}
+
+\epigraph{Un véritable établissement de genèse ne démarre pas dans une salle blanche de science-fiction remplie de matériel ouvert sur mesure. Il démarre avec une réserve de vingt mille dollars canadiens et un garage rempli de réfrigérateurs récupérés sur Kijiji ou Marketplace Montréal, de cartes électroniques enrobées de résine et de fraiseuses CNC verrouillées par DRM. La libération n'est pas un arbre technologique fictif de jeu de rôle qui ajoute magiquement $+25\,\%$ de vitesse de cuisson ; la libération, c'est d'arracher la carte propriétaire verrouillée, de câbler un jumeau numérique ouvert RISC-V sur le bâti en fonte lourde et de faire taire à jamais le bus de pannes imprévues.}{---Dialogue~8 du Conseil de l'Horizon (\texttt{D8}), \textit{L'Architecture du temps sans bornes}}
+
+\section{Anatomie de la friction matérielle récupérée de Couche~7 («~La Taxe de bricolage / L'Impôt de la récupération~»)}
+\label{sec:ch6-scavenged-friction}
+
+Tant dans les n\oe{}uds de genèse réels de Stade~1A (qui amorcent leurs activités au \texttt{Lot~402} de Montréal --- par exemple dans une ruelle verte de Rosemont--La Petite-Patrie ou de Pointe-Saint-Charles --- avec la réserve fiduciaire initiale $\Phi_0$ de $20\,000~\mathrm{CAD}$ / \texttt{2'000'000 cents}) qu'à l'intérieur du banc d'essai de simulation Oasis (\texttt{Couche~1b}), les collectivités débutent en récupérant des appareils de Couche~7 abordables et omniprésents sur Kijiji ou Marketplace Montréal : fours à sole commerciaux, chambres froides domestiques, thermopompes \texttt{R290} adaptées aux hivers de $-25\,^\circ\mathrm{C}$, blocs-batteries usagés de vélos électriques ou de triporteurs (avec verrouillage de charge $\mathrm{LiFePO_4} \le 0\,^\circ\mathrm{C}$ et appoint Sodium-ion extérieur) et machines-outils d'occasion.
+
+Comme le codifie l'Invariant transversal \texttt{CCI-6}, La Pile Souveraine proscrit strictement les faux «~arbres technologiques~» de jeu de rôle (tels que dépenser «~500 points de recherche~» pour débloquer un bonus statistique arbitraire de «~$+15\,\%$ d'efficacité de four~»). Au contraire, l'incitatif à passer d'une machinerie corporative récupérée à des rétrofits hybrides puis à un outillage natif à spécification ouverte découle mécaniquement de l'élimination de \textbf{quatre pénalités structurelles imposées par le matériel opaque et hostile de Couche~7} à travers les sept couches de la pile :
+
+\begin{table}[htbp]
+\centering
+\caption{Les quatre pénalités structurelles du matériel récupéré de Stade~I (Couche~7) à travers La Pile Souveraine (\texttt{D8}, \texttt{CCI-6})}
+\label{tab:ch6-four-penalties}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Classe de pénalité} & \textbf{Couches principales} & \textbf{Mécanisme cyber-physique} & \textbf{Impact concret sur le Grand Livre C3 et l'exploitation} \\
+\midrule
+\textbf{1. Cales d'adaptation C2} & C2 (\texttt{col-telemetryd}) $\to$ C3 & Les micrologiciels verrouillés imposent pinces ampèremétriques externes, thermistances rubanées et relais (\texttt{QUALITY\_SCAVENGED\_L7\_SHIM = 0x04}). & Forte incertitude diagnostique ($\pm 1\,500\,\mathrm{bp}$) + perte fantôme continue en veille (\texttt{parasitic\_shim\_overhead\_mw}). \\
+\textbf{2. Blocages secs aveugles C4} & C2 $\to$ C3 $\to$ C4 (\texttt{col-execd}) & Les cartes scellées cachent l'usure des roulements et bobinages derrière des DEL d'erreur binaires opaques. & Blocages secs soudains en plein lot (\texttt{unscheduled\_fault\_prob\_bp = 350}) pendant que les horloges TTL du \textit{Garde-Manger} décomptent. \\
+\textbf{3. Escalade du tribut C7} & C4 $\to$ C5 $\to$ C6 $\to$ C7 (\texttt{col-adversaryd}) & L'absence de plans CAO et les pièces sérialisées par DRM forcent l'achat auprès de fournisseurs externes de Couche~7. & Épuise la rare réserve fiduciaire ($\Phi_t$ en \texttt{cents}) et paralyse les flux durant des délais de livraison de plusieurs jours. \\
+\textbf{4. Pénalités ERC de Couche~3} & C3 (\texttt{col-storaged}) & L'électronique noyée dans l'époxy et les boîtiers collés forcent la mise au rebut d'un bloc de $15\,\mathrm{kg}$ pour un condensateur ou un joint à $2~\mathrm{CAD}$. & Multiplie le Coût de remplacement écologique ($\lambda_{\mathrm{ERC}}$) par $5\times\text{--}20\times$ sans frapper de valeur de gardiennage $\Delta R_{i,\mathrm{bp}}$. \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{Progression de flotte matérielle à trois stades et Libération Zéro-Stat}
+\label{sec:ch6-three-tier-fleet}
+
+Plutôt que d'envoyer prématurément à la ferraille un four de boulangerie en fonte de $400\,\mathrm{kg}$ ou un tour parallèle de $1\,200\,\mathrm{kg}$ simplement parce que sa carte de commande propriétaire est noyée dans l'époxy --- ce qui infligerait une radiation massive d'exergie incorporée sur le Grand Livre Thermodynamique de Couche~3 --- les collectivités progressent à travers trois stades de fiabilité physique du matériel :
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    >=Stealth,
+    node distance=1.0cm and 1.2cm,
+    tier/.style={draw, rounded corners=3pt, thick, align=center, font=\footnotesize, minimum width=4.0cm, minimum height=2.5cm, inner sep=6pt},
+    arr/.style={->, very thick}
+]
+    \node[tier, fill=red!7] (t1) {
+        \textbf{Stade 1 : Flotte récupérée C7}\\
+        (\texttt{QUALITY\_SCAVENGED\_L7\_SHIM = 0x04})\\[4pt]
+        Cale pince/thermistance d'appoint\\
+        Incertitude $\pm 1\,500\,\mathrm{bp}$ $\cdot$ Pannes aveugles\\
+        Forte $\lambda_{\mathrm{ERC}}$ \& fuite de tribut fiat C7
+    };
+    \node[tier, fill=orange!12!yellow!12, right=1.25cm of t1] (t2) {
+        \textbf{Stade 2 : Hybride Droit à la réparation}\\
+        (\texttt{QUALITY\_RETROFIT\_HYBRID = 0x08})\\[4pt]
+        Châssis en fonte lourde rescapé\\
+        Cerveau C2 ouvert ESP32/RISC-V/STM32\\
+        \textbf{Frappe la Preuve de gardiennage C3 ($\Delta R_i$)}
+    };
+    \node[tier, fill=green!8, right=1.25cm of t2] (t3) {
+        \textbf{Stade 3 : Flotte native à spéc. ouverte}\\
+        (\texttt{QUALITY\_OPEN\_SPEC\_NATIVE = 0x02})\\[4pt]
+        Harnais signé \texttt{ATECC608A} ($\pm 50\,\mathrm{bp}$)\\
+        Régime RPM \& harmoniques de roulements\\
+        \textbf{Échanges prédictifs 5 min (Zéro-Stat)}
+    };
+
+    \draw[arr] (t1.east) -- node[above, font=\scriptsize\bfseries] {Kit de rétrofit C6} node[below, font=\scriptsize] {PCB + adaptateur métrique} (t2.west);
+    \draw[arr] (t2.east) -- node[above, font=\scriptsize\bfseries] {Remanufacturation boucle fermée} node[below, font=\scriptsize] {M6/M8 \& roulements ISO} (t3.west);
+\end{tikzpicture}%
+}
+\caption{Progression de la flotte matérielle en trois stades dans la Couche~3 (\texttt{col-storaged}), remplaçant les arbres technologiques artificiels de jeu de rôle par des gains thermodynamiques et de fiabilité vérifiables.}
+\label{fig:ch6-fleet-progression}
+\end{figure}
+
+\begin{enumerate}
+    \item \textbf{Stade~1 --- Flotte récupérée de Couche~7 (\texttt{kScavengedLayer7Shimmed = 0}) :} Déploiement rapide dès le Jour~0 sur Kijiji ou Marketplace Montréal à même la réserve de genèse de $20\,000~\mathrm{CAD}$ au \texttt{Lot~402}, mais grevé par la perte fantôme en milliwatts des cales de dérivation (\texttt{parasitic\_shim\_overhead\_mw}), une forte incertitude télémétrique ($\pm 1\,500\,\mathrm{bp}$), des blocages secs imprévus en plein lot (\texttt{350~bp}) et un tribut récurrent de pièces de rechange envers Couche~7 --- accentué durant les hivers montréalais à $-25\,^\circ\mathrm{C}$ lorsque des électroménagers ou contrôleurs scellés déclenchent sans diagnostic.
+    \item \textbf{Stade~2 --- Flotte hybride Droit à la réparation (\texttt{kRightToRepairHybrid = 1}) :} Les guildes d'artisanat et d'électronique (\texttt{Scénario Alpha} et \texttt{Scénario Pi}) procèdent à la rétro-ingénierie des appareils domestiques et commerciaux courants, publiant des cartes de remplacement ouvertes de Couche~2 (ESP32-S3, STM32H7 ou RISC-V) ainsi que des adaptateurs mécaniques métriques imprimables en 3D sous forme de kits de rétrofit de Couche~6 adressés par leur contenu. L'exécution d'un rétrofit hybride Droit à la réparation sauve le lourd châssis structurel ($E_{\mathrm{rescued\_chassis}}$), abaisse l'incertitude à $\pm 350\,\mathrm{bp}$ (tout en intégrant des protections matérielles adaptées au climat québécois telles que le verrouillage de charge $\mathrm{LiFePO_4} \le 0\,^\circ\mathrm{C}$, le soutien Sodium-ion et le dégivrage des thermopompes \texttt{R290} grand froid), réduit drastiquement le $\lambda_{\mathrm{ERC}}$ par cycle et tranche le tribut dû aux fournisseurs externes.
+    \item \textbf{Stade~3 --- Flotte native à spécification ouverte du Collectif (\texttt{kNativeOpenSpec = 2}) :} Fabriquée ou remanufacturée nativement selon les spécifications ouvertes du Collectif (boulonnerie métrique \texttt{M6}/\texttt{M8}, roulements ISO normalisés, géométrie Gastronorm/Euro et harnais de capteurs signés nativement par \texttt{ATECC608A} à une incertitude de $\pm 50\,\mathrm{bp}$). Parce que la Couche~2 diffuse en continu le régime moteur et les harmoniques acoustiques des roulements directement vers la Couche~3, la Couche~4 planifie des \textbf{échanges métriques prédictifs de cinq minutes} fabriqués sur un établi voisin entre deux vagues de production.
+\end{enumerate}
+
+\textbf{Libération Zéro-Stat :} Remarquez ce qui survient lorsqu'un n\oe{}ud passe du Stade~1 au Stade~3. Un four de Stade~3 ne cuit pas par magie du pain croûté au levain en cinq minutes en violant la physique de la gélatinisation de l'amidon. En revanche, \textbf{l'hémorragie fiduciaire en pièces détachées tombe à zéro et les interruptions imprévues en milieu de fournée disparaissent}. La machine cesse de tendre des embuscades à l'horaire humain, restituant aux gardiennes et gardiens des heures de temps libre non structuré et non surveillé (\textit{L'Architecture du temps sans bornes}).
+
+\section{Comptabilisation en Couche~3 du gardiennage par rétrofit Droit à la réparation (\texttt{ProofOfStewardshipRetrofitRecordV50})}
+\label{sec:ch6-retrofit-accounting}
+
+Dans le Dialogue~8 (\texttt{D8}), le Conseil de l'Horizon a ratifié que la rétro-ingénierie et l'installation de kits de rétrofit hybrides Droit à la réparation sur des appareils récupérés de Couche~7 constituent une \textbf{activité de Preuve de gardiennage de premier ordre en Couche~3}. Lorsqu'une équipe complète un flux de rétrofit Stade~I $\to$ Stade~II et que la Couche~2 vérifie la signature télémétrique du nouveau contrôleur ouvert sur \texttt{l2\_l3.sock}, \texttt{col-storaged} inscrit un enregistrement \texttt{ProofOfStewardshipRetrofitRecordV50} et calcule le crédit de gardiennage $\Delta R_{i,\mathrm{bp}}$ à partir de trois grandeurs physiques vérifiées :
+\begin{equation}
+\Delta E_{\mathrm{stewardship}}(c) = E_{\mathrm{rescued\_chassis}}(c) + N_{\mathrm{remaining\_cycles}} \cdot \bigl(\lambda_{\mathrm{ERC}}^{\mathrm{pre}}(c) - \lambda_{\mathrm{ERC}}^{\mathrm{post}}(c)\bigr)
+\label{eq:ch6-retrofit-exergy-saved}
+\end{equation}
+
+\begin{lstlisting}[language=C++,caption={Structure C++20 de production \texttt{ProofOfStewardshipRetrofitRecordV50} et vérificateur déterministe de gardiennage par rétrofit dans \texttt{col-storaged}.},label={lst:ch6-retrofit-record}]
+#pragma once
+#include <cstdint>
+#include <array>
+
+namespace collective::l3 {
+
+enum class HardwareFleetTier : uint8_t {
+    kScavengedLayer7Shimmed = 0, // Stade 1: QUALITY_SCAVENGED_L7_SHIM (0x04), +/- 1500 bp incertitude
+    kRightToRepairHybrid    = 1, // Stade 2: QUALITY_RETROFIT_HYBRID   (0x08), +/- 350 bp incertitude
+    kNativeOpenSpec         = 2  // Stade 3: QUALITY_OPEN_SPEC_NATIVE  (0x02), +/- 50 bp incertitude
+};
+
+/**
+ * @brief Enregistrement de Preuve de gardiennage C3 de premier ordre lors du retrofit
+ * de materiel recupere C7 (Stade I) vers hybride Droit a la reparation (Stade II) (D7, D8, CCI-6).
+ */
+struct alignas(64) ProofOfStewardshipRetrofitRecordV50 {
+    uint64_t retrofit_tx_cid_hash{0};               // [0..7]   CID de transaction adresse par le contenu
+    uint64_t tool_did_hash{0};                      // [8..15]  ID du jumeau numerique C2 de l'outil/appareil
+    uint64_t retrofit_kit_blueprint_cid{0};         // [16..23] CID C6 du PCB ouvert + plan CAO adaptateur metrique
+    uint64_t blinded_claim_handle_hash{0};          // [24..31] Empreinte ClaimHandle 24 octets de C4/C5
+    int64_t  rescued_chassis_embodied_exergy_uj{0}; // [32..39] Exergie incorporee sauvee du rebut (uJ)
+    int64_t  pre_retrofit_erc_per_cycle_uj{0};      // [40..47] ERC Stade 1 carte enrobee par cycle (uJ)
+    int64_t  post_retrofit_erc_per_cycle_uj{0};     // [48..55] ERC Stade 2 reparation modulaire par cycle (uJ)
+    int32_t  eliminated_l7_tribute_cents_per_yr{0}; // [56..59] Tribut fiat externe annuel coupe (cents)
+    int16_t  minted_stewardship_bonus_bp{0};        // [60..61] Delta R_{i,bp} credite a NodeMemberVoice
+    HardwareFleetTier prior_tier{HardwareFleetTier::kScavengedLayer7Shimmed}; // [62] (1B)
+    HardwareFleetTier new_tier{HardwareFleetTier::kRightToRepairHybrid};      // [63] (1B -> 64B total)
+};
+static_assert(sizeof(ProofOfStewardshipRetrofitRecordV50) == 64,
+              "ProofOfStewardshipRetrofitRecordV50 must occupy exactly 1 cache line (64 bytes).");
+
+[[nodiscard]] constexpr bool VerifyAndComputeRetrofitStewardshipV50(
+    ProofOfStewardshipRetrofitRecordV50& rec,
+    int64_t expected_remaining_cycles = 1'000) noexcept {
+    if (rec.retrofit_tx_cid_hash == 0 ||
+        rec.retrofit_kit_blueprint_cid == 0 ||
+        rec.rescued_chassis_embodied_exergy_uj <= 0 ||
+        rec.post_retrofit_erc_per_cycle_uj >= rec.pre_retrofit_erc_per_cycle_uj ||
+        static_cast<uint8_t>(rec.new_tier) <= static_cast<uint8_t>(rec.prior_tier)) {
+        rec.minted_stewardship_bonus_bp = 0;
+        return false;
+    }
+    const int64_t erc_delta_per_cycle_uj =
+        rec.pre_retrofit_erc_per_cycle_uj - rec.post_retrofit_erc_per_cycle_uj;
+    const int64_t total_rescued_uj =
+        rec.rescued_chassis_embodied_exergy_uj + (erc_delta_per_cycle_uj * expected_remaining_cycles);
+
+    // 100 bp (0.01 unite R_i) par 3.6 MJ (1 kWh = 3,600,000,000,000 uJ) d'exergie incorporee sauvee,
+    // plafonne a 2,500 bp (0.25 unite R_i) par evenement de retrofit d'appareil.
+    constexpr int64_t kUjPerHundredBp = 3'600'000'000'000LL;
+    const int64_t raw_bp = (total_rescued_uj * 100LL) / kUjPerHundredBp;
+    rec.minted_stewardship_bonus_bp = static_cast<int16_t>(
+        (raw_bp > 2'500LL) ? 2'500LL : ((raw_bp < 50LL) ? 50LL : raw_bp));
+    return true;
+}
+
+} // namespace collective::l3
+\end{lstlisting}

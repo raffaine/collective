@@ -1,0 +1,38 @@
+\chapter{Cenário Alfa (\texttt{SCN-ALPHA-FAB}): Fabricação Convivial, Plantas Paramétricas e a Biblioteca de Ferramentas}
+\label{app:scenario-alpha}
+
+\section{Alcance em Modo Duplo na Camada 7 e Carapaça Jurídica Cooperativa}
+O Cenário Alfa (\texttt{docs/scenarios/alpha\_fabrication/bra/}, Onda~B, Estágio~1A $\to$ 3) governa a biblioteca comunitária de ferramentas, a oficina mecânica de bairro e o comum de fabricação paramétrica em São Paulo.
+\begin{itemize}
+    \item \textbf{Modo de Alcance na Camada 7:} \textit{Modo Duplo (Aquisição Transitória de Ligas/Componentes e Exportação Residual de Usinagem CNC de Precisão)}. Adquire barras metálicas brutas, microcontroladores de silício e pastilhas de metal duro por meio do resolvedor recursivo de BOM em 3 níveis (\texttt{UPWARD\_YIELD\_L7\_PROCUREMENT}) somente após o estoque local (\texttt{Nível~A}) e os pares federados nos Anéis~$R_1\text{--}R_3$ via \texttt{BCC} (\texttt{Nível~B}) retornarem vazios; exporta dispositivos CNC residuais de alta perícia sob o Escudo de Exergia ($V \le \kappa E$) até que $\Phi_t = 0$.
+    \item \textbf{Carapaça Jurídica Federal (Brasil):} Associação civil sem fins lucrativos na Fase~1A (\texttt{Art.~5{\textordmasculine}, XVII--XXI CF/88}) evoluindo para \textit{Cooperativa de Trabalho e Produção Industrial} (\texttt{Lei 12.690/2012} \parencite{brazil_lei12690} e \texttt{Ato Cooperativo, Art.~79 da Lei 5.764/1971} \parencite{brazil_lei5764}), celebrando acordos de compartilhamento de insumos a custo zero líquido e resguardando a autonomia do Direito ao Reparo em reciprocidade aberta sob \textbf{CERN-OHL-S-2.0} \parencite{cern_ohl_v2}.
+    \item \textbf{Instrumentos Estaduais e Municipais (São Paulo / SP):} Registro na \texttt{JUCESP} e filiação à \texttt{OCESP}, articulação com a Política de Economia Solidária da \texttt{SMDET} (Prefeitura de SP), emissão de \texttt{NFS-e Paulistana} estritamente na \texttt{VLAN 40} para vendas externas residuais e conformidade técnica com \texttt{NR-10} e \texttt{NR-12} em bancadas compartilhadas.
+\end{itemize}
+
+\section{Vinculação Arquitetural do Conselho Horizon v3.2 (\texttt{D5}--\texttt{D8}, \texttt{CCI-2}--\texttt{CCI-6})}
+\begin{enumerate}
+    \item \textbf{Pertencimento ao Nó ($N_s = 1 \to 6$) e Escada de Aprendizagem do Pilar~II:} O peso de voto $V_{i,\mathrm{bp}}(t) = 10{.}000 + R_{i,\mathrm{bp}}(t)$ é restrito aos guardiões ativos da oficina ($N_s$). O acionamento de máquinas exige credenciais verificáveis de capacidade \texttt{BBS+} do \texttt{Cenário Capa} (desarme de bloqueio e etiquetagem \texttt{LOTO} em hardware em $<10\,\mathrm{ms}$), enquanto novatos ($R_i = 0$) conquistam guarda inicial co-assinando retrofits \textit{Right-to-Repair} de Estágio~II junto a um mentor.
+    \item \textbf{Lente Primária da Camada~6 (\textit{A Oficina} vs.\ \textit{A Despensa}):} A \textbf{\textit{Lente A Oficina}} rastreia ciclos discretos de uso agnósticos ao calendário (\texttt{workshop:cumulativeUseMs}, \texttt{wearIndexBp}, \texttt{calibrationDueUse}), concessões de custódia e janelas criativas privadas em $R_0$.
+    \item \textbf{Concessão do Hipervisor de Nó Envolvente e Cascata BPMN em 3 Níveis:} Opera dentro de uma Concessão Envolvente de Baia Industrial ($L_{\max} = 8{.}500\,\mathrm{cB}$ diurno / $5{.}000\,\mathrm{cB}$ noturno, $P_{\max} = 4{.}500{.}000\,\mathrm{mW}$ em barramento \texttt{48V DC} ou entrada \texttt{127V/220V 60 Hz}). Quando uma planta exige solda a laser contínua indisponível no bairro, a \textbf{Substituição de Macroatividade de Nível~2} da Camada~4 injeta \texttt{macro:FlangedM6BoltedJointWithGasket} obedecendo à \textbf{Regra da Chave Única} (fixadores \texttt{M6}/\texttt{M8} em aço inox 316).
+\end{enumerate}
+
+\section{Progressão da Frota de Hardware em 3 Estágios, BOM de Retrofit e Eliminação de Tributo}
+\begin{table}[htbp]
+\centering
+\caption{Cenário Alfa (\texttt{SCN-ALPHA-FAB}): Progressão da Frota de Hardware e Curva de Eliminação do Tributo Fiduciário}
+\label{tab:app01-alpha-hardware}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llllr@{}}
+\toprule
+\textbf{Estágio da Frota} & \textbf{Configuração de Ferramental de Fabricação} & \textbf{Proveniência L2 e Telemetria} & \textbf{BOM do Kit de Retrofit \textit{Right-to-Repair} Estágio II} & \textbf{Tributo L7 Anual} \\
+\midrule
+\textbf{Estágio I:} Resgatado L7 & Fresadora CNC 3 eixos usada travada por DRM + solda MIG encapsulada & \texttt{0x04} ($p_{\mathrm{falha}}=350\,\mathrm{bp}$, oscilação de $\pm 1{.}500\,\mathrm{bp}$) & Alicate de corrente externo no fuso + leitor óptico do LED de falha & $85{.}000\,\text{centavos/ano}$ \\
+\textbf{Estágio II:} Híbrido R2R & Pórtico de ferro fundido mantido + cérebro de movimento RISC-V/STM32H7 aberto & \texttt{0x08} ($p_{\mathrm{falha}}=40\,\mathrm{bp}$, realimentação fechada de encoder) & Placa LinuxCNC/GRBL STM32H7, optoacopladores $2{,}5\,\mathrm{kV}$, mesa T-slot M6/M8 & $7{.}500\,\text{centavos/ano}$ \\
+\textbf{Estágio III:} Espec. Aberta & Fresadora 5 eixos e torno nativos especificação aberta com gêmeos acústicos & \texttt{0x02} ($p_{\mathrm{falha}}=5\,\mathrm{bp}$, troca preditiva do rolamento em 5 min) & Base fundida localmente no \texttt{Cenário Teta} + rolamentos ISO 6204 + ATECC608A & $0\,\text{centavos/ano}$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\textbf{Gatilho de Ruptura ($D_{\mathrm{fab},t} \le 300\,\mathrm{bp}$):} Alcançado quando $\ge 95\%$ dos fixadores e suportes mecânicos seguem padrões modulares \texttt{M6}/\texttt{M8} e a metalurgia de sucata local do \texttt{Cenário Teta} abastece todo o estoque estrutural de alumínio e aço.

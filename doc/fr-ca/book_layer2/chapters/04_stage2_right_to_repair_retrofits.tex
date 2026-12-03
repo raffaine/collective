@@ -1,0 +1,146 @@
+\chapter{Évolution matérielle du Stade~II : trousses de rétrofit hybrides «~Droit de réparer~»}
+\label{ch:stage2-right-to-repair-retrofits}
+
+\epigraph{Sauver du site d'enfouissement une machine en fonte de quatre cents kilogrammes en remplaçant cinquante grammes de silicium corporatif malveillant par une carte de circuit imprimé à code source ouvert n'est pas qu'une simple bidouille ingénieuse~; c'est un acte d'émancipation thermodynamique et politique.}{--- Charte d'ingénierie de la Guilde matérielle du Scénario~Pi, Biorégion du Saint-Laurent}
+
+\section{Le paradoxe de l'exergie intrinsèque des machines héritées (\texttt{D7}, \texttt{D8})}
+\label{sec:l2-stage2-embodied-exergy}
+
+Pourquoi les établissements souverains en phase initiale ne mettent-ils pas simplement au rebut leurs appareils de Couche~7 récupérés de Stade~I dès que la première carte contrôleur noyée dans la résine tombe en panne~? La réponse réside dans la Deuxième loi de la thermodynamique et dans la comptabilisation du \textbf{Coût de remplacement écologique ($\lambda_{\mathrm{ERC}}$)} en Couche~3 \parencite{georgescu1971,odum1971}.
+
+Prenons un four de boulangerie commercial à trois soles ($420\,\mathrm{kg}$ de pierre réfractaire, d'acier aluminisé et d'isolant en laine de roche), une laveuse horizontale industrielle ($180\,\mathrm{kg}$ de tambour en acier inoxydable \texttt{304} et de contrepoids en fonte) ou un tour d'usinage de $1\,200\,\mathrm{kg}$ converti en commande numérique CNC. Plus de $98\,\%$ de l'exergie intrinsèque de ces machines réside dans leurs bâtis métallurgiques lourds, leurs enroulements de moteur en cuivre et leurs glissières rectifiées avec précision~:
+\begin{equation}
+    E_{\mathrm{embodied,chassis}} \approx 18\,000\,000\,000\,000\text{--}65\,000\,000\,000\,000\,\mu\mathrm{J} \quad (18\text{--}65\,\mathrm{GJ}).
+    \label{eq:l2-chassis-embodied-exergy}
+\end{equation}
+Mécaniquement, un banc de tour en fonte ou un four à sole réfractaire peut servir un quartier montréalais pendant cent ans. Pourtant, dans l'économie de la Couche~7---et ce malgré les avancées législatives québécoises sur le droit de réparer et l'obsolescence programmée (\texttt{RLRQ, c.~P-40.1})---le fabricant rend la machine entière de $420\,\mathrm{kg}$ inutilisable après sept ans en enfermant sa régulation thermique et ses relais de sécurité dans une carte imprimée propriétaire de $60\,\mathrm{g}$ coulée dans de la résine polyuréthane noire, associée à des capteurs de rechange sérialisés et à un micrologiciel privé de tout suivi.
+
+Si une communauté jette ce châssis de $420\,\mathrm{kg}$ parce que son cerveau propriétaire est mort, la Couche~3 enregistre une radiation massive d'exergie intrinsèque (un pic de $\Delta \lambda_{\mathrm{ERC}}$). Au lieu de cela, tel que codifié lors du Dialogue~7 et du Dialogue~8 (\texttt{CCI-6}), les communautés exécutent un \textbf{rétrofit hybride «~Droit de réparer~» de Stade~II}~:
+\begin{enumerate}
+    \item \textbf{Conserver le fer lourd et le cuivre~:} Garder intacts le châssis mécanique à haute exergie, les chambres réfractaires, les enroulements de moteurs à induction ou sans balais et les cuves en acier inoxydable.
+    \item \textbf{Exciser le silicium hostile~:} Déboulonner et envoyer au recyclage la carte contrôleur propriétaire verrouillée par DRM, le module Wi-Fi captif du nuage et le faisceau de thermistances hors normes.
+    \item \textbf{Installer un cerveau de rétrofit ouvert de Couche~2 (\texttt{QUALITY\_RETROFIT\_HYBRID = 0x08})~:} Monter une carte contrôleur ouverte normalisée de Couche~2 (\texttt{ESP32-S3}, \texttt{STM32H743} ou \texttt{RISC-V} ouvert \texttt{RV32IMAC}) exécutant Zephyr RTOS, câblée directement vers des sondes internes PT100 Classe~A à 4 fils, des thermocouples de type~K, des shunts de courant internes à effet Hall ou résistifs et des contacteurs statiques à passage par zéro conformes au \texttt{Code canadien de l'électricité (CSA C22.1 / CCQ Chapitre V)}, fixée au moyen de plaques d'adaptation métriques (\texttt{M6}/\texttt{M8}) imprimables en 3D ou usinées par CNC.
+\end{enumerate}
+
+\section{Anatomie d'une trousse de rétrofit hybride ouverte de Couche~2}
+\label{sec:l2-stage2-kit-anatomy}
+
+Publiée sous forme de lots JSON-LD et KiCad/STEP adressés par le contenu au sein du \textbf{Graphe ontologique} et du \textbf{Registre d'orchestration} par des guildes matérielles fédérées (\texttt{Scénario Pi} et \texttt{Scénario Alpha}), chaque trousse de rétrofit hybride «~Droit de réparer~» de Stade~II s'articule autour de quatre sous-ensembles modulaires normalisés (Tableau~\ref{tab:l2-retrofit-kit-archetypes}).
+
+\begin{table}[htbp]
+\centering
+\caption{Archétypes canoniques de trousses de rétrofit hybrides «~Droit de réparer~» de Stade~II à travers les Vagues~A--F.}
+\label{tab:l2-retrofit-kit-archetypes}
+\footnotesize
+\begin{tabular}{@{}p{2.6cm}p{2.7cm}p{4.3cm}p{4.1cm}@{}}
+\toprule
+\textbf{Identifiant CID de trousse} & \textbf{Matériel de Stade~I ciblé} & \textbf{Matériel de remplacement ouvert L2} & \textbf{Gain métrologique et $\lambda_{\mathrm{ERC}}$} \\
+\midrule
+\textbf{\texttt{kit:thermal-pid-v2}} (\texttt{Scénario Gamma}) & Fours à sole commerciaux, chambres froides, frigos, autoclaves (\texttt{Chi}) & \texttt{ESP32-S3} + \texttt{MAX31865} isolé PT100 4 fils / \texttt{MAX31855} type~K + SSR \texttt{40A} passage à zéro + shunt \texttt{INA226} & Élimine le retard de paroi de $240\,\mathrm{s}$~; incertitude réduite de $1\,500 \to 350\,\mathrm{bp}$~; active le contrôle direct Arrhenius et Bigelow $F_0$. \\
+\addlinespace[3pt]
+\textbf{\texttt{kit:motion-cnc-v2}} (\texttt{Scénario Alpha/Nu}) & Fraiseuses CNC de bureau, imprimantes 3D, métiers à coudre et broder industriels verrouillés par DRM & \texttt{STM32H743} / \texttt{RISC-V} sous Zephyr GRBL-HAL + pilotes FCEM \texttt{TMC2209} + encodeurs magnétiques \texttt{AS5600} & Expose le couple de décrochage en boucle fermée, le courant de broche et les compteurs de cycles cumulatifs à la lentille \textit{L'Atelier}. \\
+\addlinespace[3pt]
+\textbf{\texttt{kit:bms-canfd-v2}} (\texttt{Scénario Beta/Alpha}) & Blocs-batteries propriétaires verrouillés CAN pour vélos-cargos hivernaux & BMS ouvert 16S $\mathrm{LiFePO_4}$ (\texttt{BQ76952} + \texttt{ESP32-C6} RISC-V) + \texttt{TCAN1042} CAN-FD isolé + \texttt{ATECC608A} (verrou $\le 0{,}0\,^\circ\mathrm{C}$) & Déverrouille les baux d'échange de batterie au dépôt ($\mathrm{SoC} \ge 9\,000\,\mathrm{bp}$) et le suivi de résistance interne ($R_{\mathrm{int}}$) par cellule. \\
+\addlinespace[3pt]
+\textbf{\texttt{kit:hydro-wash-v2}} (\texttt{Scénario Omicron/Eta}) & Laveuses commerciales à carte moulée, pompes d'irrigation, séchoirs solaires à bois (\texttt{EPS}/mélèze) & \texttt{RP2350} + matrice isolée triacs/contacteurs + débitmètre ultrasonore en ligne + brides métriques M6/M8 & Réduit $\lambda_{\mathrm{ERC}}$ par cycle de $78\,\%$~; intègre la récupération de chaleur des eaux grises et l'arrêt sur cavitation à sec. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Élimination de la taxe de la cale parasitaire et réduction de l'incertitude diagnostique}
+
+Dès l'instant où un appareil de Stade~I est mis à niveau avec une trousse de rétrofit hybride de Stade~II et réussit sa séquence de vérification matériel-dans-la-boucle (HIL), son profil de registres en Couche~2 bénéficie de quatre améliorations physiques mesurables~:
+\begin{enumerate}
+    \item \textbf{Promotion de provenance (\texttt{0x04} $\to$ \texttt{0x08})~:} \texttt{col-telemetryd} met à jour l'octet de qualité de l'appareil depuis \texttt{QUALITY\_SCAVENGED\_L7\_SHIM = 0x04} vers \texttt{QUALITY\_RETROFIT\_HYBRID = 0x08} (\texttt{HardwareFleetTier::kRightToRepairHybrid}).
+    \item \textbf{Élimination de la puissance de cale parasitaire ($\mathtt{parasitic\_shim\_overhead\_mw} \to 0$)~:} Comme le transformateur d'affichage propriétaire toujours sous tension, la radio Wi-Fi du vendeur et le mandataire externe d'émulation nuage sont physiquement retirés, la puissance de veille au repos chute de $45\,000\,\mathrm{mW}$ à $< 1\,200\,\mathrm{mW}$ (ou $10\,\mu\mathrm{A}$ en veille profonde sous Zephyr).
+    \item \textbf{Transduction interne directe ($\pm 1\,500\,\mathrm{bp} \to \pm 350\,\mathrm{bp}$)~:} Parce que la sonde RTD PT100 à 4 fils ou le thermocouple se trouve désormais au centre géométrique de la chambre du four ou du plénum de la chambre froide plutôt que collé sur la tôle extérieure, le retard de diffusion thermique de $4\,\text{minutes}$ ($\tau_{\mathrm{lag}}$ dans l'équation~\eqref{eq:l2-shim-thermal-lag}) disparaît. L'incertitude diagnostique se resserre de $\pm 1\,500\,\mathrm{bp}$ ($\pm 15{,}0\,\%$) à $\pm 350\,\mathrm{bp}$ ($\pm 3{,}5\,\%$).
+    \item \textbf{Réduction par 7 des blocages secs imprévus en plein lot~:} Comme le contrôleur ouvert surveille directement la résistance de l'élément chauffant $R_{\mathrm{coil}}(t) = V_{\mathrm{bus}}(t)/I_{\mathrm{shunt}}(t)$ et le courant de phase du moteur, les résidus d'innovation de Kalman interceptent les relais en voie de dégradation avant toute panne en plein lot, abaissant $\mathtt{unscheduled\_fault\_prob\_bp}$ de $350\,\mathrm{bp}$ ($3{,}50\,\%$) à $45\,\mathrm{bp}$ ($0{,}45\,\%$).
+\end{enumerate}
+
+\section{Les rétrofits «~Droit de réparer~» comme Preuve de Gardiennage de premier ordre en Couche~3 (\texttt{D7}, \texttt{D8})}
+\label{sec:l2-stage2-proof-of-stewardship}
+
+Lors du Dialogue~8, le Conseil d'horizon a établi un incitatif sociotechnique décisif pour les communautés de Genèse et de Stade~1B/Stade~2~: \textbf{la rétro-ingénierie des appareils propriétaires de Couche~7, la publication de trousses de rétrofit ouvertes de Couche~6 (schémas KiCad, micrologiciels Zephyr et adaptateurs métriques imprimables en 3D) ainsi que l'exécution des rétrofits matériels Stade~I $\to$ Stade~II sont reconnus comme une activité de Preuve de Gardiennage ($\Delta V$ et $\Delta R_{i,\mathrm{bp}}$ en Couche~5) de premier ordre en Couche~3}.
+
+\subsection{La conjonction cryptographique de vérification à trois voies}
+
+Tel qu'établi dans la Partie~III (\S3.3) du Guide du Conseil (\texttt{CCI-2}), la réputation opérationnelle $R_{i,\mathrm{bp}}(t)$ dans l'équation unifiée de poids de vote $V_{i,\mathrm{bp}}(t) = 10\,000 + R_{i,\mathrm{bp}}(t)$ ne peut jamais être auto-émise par des validations synthétiques ou du travail factice. Pour que \texttt{col-storaged} et \texttt{col-kmsd} émettent un bonus de Gardiennage de rétrofit $\Delta R_{i,\mathrm{bp}} > 0$, la Couche~2 doit fournir le volet de vérification matérielle de la conjonction à trois voies~:
+\begin{equation}
+    \Delta R_{i,\mathrm{bp}} > 0 \iff \text{Intention de rétrofit ratifiée L6} \;\land\; \text{BPMN de rétrofit complété L4} \;\land\; \text{Vérification matérielle HIL L2/L3}.
+    \label{eq:l2-retrofit-stewardship-conjunction}
+\end{equation}
+
+Concrètement, durant l'étape finale du flux de travail de rétrofit en Couche~4 (\texttt{wf.alpha.right\_to\_repair\_retrofit}), \texttt{col-telemetryd} exécute une \textbf{poignée de main automatisée de rodage matériel-dans-la-boucle (HIL) de 300 secondes}~:
+\begin{enumerate}
+    \item Le nouveau contrôleur ouvert de Niveau~2 signe un défi d'identité cryptographique au moyen de son élément sécurisé embarqué \texttt{ATECC608A} ($sk_{\mathrm{hw}}$).
+    \item \texttt{col-actuated} balaye l'actionneur rétrofité à travers trois points de consigne d'étalonnage pendant que \texttt{col-sensord} vérifie que la réponse du transducteur interne suit le modèle physique de l'installation à l'intérieur de la borne d'incertitude de Stade~II ($\le 350\,\mathrm{bp}$) et que le tirage parasite en veille est passé sous le seuil de Stade~II.
+    \item Une fois le rodage réussi, \texttt{col-telemetryd} émet une trame signée \texttt{RetrofitBurnInAttestationV50} sur \path{/run/collective/ipc/l2_l3.sock} vers \texttt{col-storaged}, qui inscrit l'enregistrement \texttt{ProofOfStewardshipRetrofitRecordV50} (Listing~\ref{lst:l2-stage2-retrofit-record}).
+\end{enumerate}
+
+\begin{theorem}[Proportionnalité thermodynamique de l'émission de Gardiennage par rétrofit]
+\label{thm:l2-retrofit-stewardship}
+Soient $E_{\mathrm{rescued\_uj}}$ l'exergie intrinsèque du châssis de machine lourde sauvé de l'obsolescence prématurée, $\Delta \lambda_{\mathrm{ERC\_uj}} = \lambda_{\mathrm{ERC,StageI\_uj}} - \lambda_{\mathrm{ERC,StageII\_uj}} > 0$ la réduction vérifiée par cycle du Coût de remplacement écologique sur les cycles de vie prévus post-rétrofit $N_{\mathrm{life}}$, et $\Delta \Phi_{\mathrm{tribute\_cents}}$ le tribut annuel éliminé en pièces de rechange de Couche~7. Le bonus de Preuve de Gardiennage $\Delta R_{i,\mathrm{bp}}$ lié au domaine et émis aux Gardiens ou Gardiennes exécutant l'opération (ainsi qu'aux auteur(e)s en amont de la trousse via citation de lignage adressée par le contenu) est borné et strictement proportionnel aux économies thermodynamiques vérifiées~:
+\begin{equation}
+    \Delta R_{i,\mathrm{bp}} = \min\!\left( R_{\mathrm{cap\_bp}},\; \left\lfloor \frac{\kappa_{\mathrm{steward}} \cdot \bigl(E_{\mathrm{rescued\_uj}} + N_{\mathrm{life}} \cdot \Delta \lambda_{\mathrm{ERC\_uj}}\bigr)}{E_{\mathrm{ref\_uj}}} \right\rfloor \right),
+    \label{eq:l2-retrofit-delta-r}
+\end{equation}
+où $E_{\mathrm{ref\_uj}} = 3\,600\,000\,000\,000\,\mu\mathrm{J}$ (quantum d'exergie de référence de $3{,}6\,\mathrm{MJ}$). Si une époque télémétrique ultérieure de Couche~2 détecte une régression de sécurité ou un pic de $\lambda_{\mathrm{ERC}}$ ($\Delta \lambda_{\mathrm{ERC\_uj}} \le 0$), aucun bonus de Gardiennage n'est émis.
+\end{theorem}
+
+\subsection{Résoudre le paradoxe de l'apprenti au démarrage à froid par les rétrofits à double clé de Stade~II (\texttt{D6})}
+
+Les rétrofits «~Droit de réparer~» de Stade~II fournissent également l'échelle d'intégration physique canonique pour le \textbf{Pilier~II (\texttt{collective:WorkCapabilityMatrix})} de la gouvernance de Couche~5 (\texttt{Scénario Kappa : Apprentissage}). Comment une personne nouvellement arrivée à un n\oe{}ud avec une réputation opérationnelle nulle ($R_2(0) = 0$, ne détenant que son socle civique non décroissant $B = 1 \equiv 10\,000\,\mathrm{bp}$) acquiert-elle un premier Gardiennage technique si les outils industriels à haute tension exigent une certification de sécurité~?
+
+Tel que câblé en Couche~2, chaque banc de rétrofit de Stade~II intègre un \textbf{verrouillage matériel à double clé mentor-apprenti} (\texttt{require\_dual\_key\_kappa = 1} dans \texttt{ActuationEnvelopeV1}) conforme aux procédures de cadenassage \texttt{CNESST / RSST / CSA Z460}~:
+\begin{itemize}
+    \item L'apprenti(e) ($R_2(0) = 0$) démonte le circuit imprimé mort et noyé dans l'époxy d'un réfrigérateur ou d'un routeur CNC récupéré, imprime le support de montage métrique \texttt{M6}, sertit le faisceau PT100 à 4 fils et téléverse l'image Zephyr RTOS dans le cadre d'une tâche BPMN d'apprenti cosignée de Niveau~1.
+    \item Avant que le bus sous tension de $240\,\mathrm{V}_{\mathrm{CA}}$ (Hydro-Québec) ou de $48\,\mathrm{V}_{\mathrm{CC}}$ TBTS ne puisse alimenter le châssis rétrofité pour le test de rodage HIL de 300 secondes, l'interverrouillage physique de Couche~2 exige deux signatures matérielles simultanées~: le jeton de clé locale NFC/Ed25519 de l'apprenti(e) \textbf{et} la rotation physique de la clé d'un mentor certifié ($R_1 > 0$) sur le sélecteur de cadenassage LOTO du banc.
+    \item Lorsque le rodage réussit et que la Couche~2 signe \texttt{RetrofitBurnInAttestationV50}, l'apprenti(e) obtient un plein crédit de co-gardiennage $\Delta R_{2,\mathrm{bp}} > 0$ en partant de zéro---bâtissant une véritable voix technique dans la guilde tout en sauvant une infrastructure physique pour le commun.
+\end{itemize}
+
+\begin{lstlisting}[language=C++,caption={Attestation de rodage matériel-dans-la-boucle (HIL) de Couche~2 et enregistrement de Preuve de Gardiennage de rétrofit en Couche~3 (\texttt{col-telemetryd} $\to$ \texttt{col-storaged}).},label={lst:l2-stage2-retrofit-record}]
+#pragma once
+#include <cstdint>
+#include <array>
+
+namespace collective::layer2 {
+
+struct RetrofitBurnInAttestationV50 {
+    std::array<uint8_t, 32> kit_blueprint_cid;     // CID adressé par le contenu de la trousse KiCad/Zephyr
+    std::array<uint8_t, 32> tool_did_hash;         // Identité de l'appareil physique mis à niveau
+    uint64_t burn_in_duration_ms{300'000};         // Vérification HIL en boucle fermée de 300 secondes
+    int64_t  pre_shim_overhead_mw{45'000};         // Tirage de la cale parasitaire de Stade I (45,0 W)
+    int64_t  post_idle_power_mw{850};              // Tirage au repos sous Zephyr au Stade II (0,85 W)
+    uint16_t pre_uncertainty_bp{1'500};            // Stade I +/- 15,00 %
+    uint16_t post_uncertainty_bp{350};             // Stade II +/- 3,50 %
+    uint8_t  mentor_dual_key_verified{1};          // Contrôle matériel double clé mentor+apprenti Pilier II
+    uint8_t  promoted_quality_flag{0x08};          // QUALITY_RETROFIT_HYBRID = 0x08
+    std::array<uint8_t, 64> atecc608a_ed25519_sig; // Signé par l'élément sécurisé de la nouvelle carte ouverte
+};
+
+// Synchronisé avec la Partie IV (Section 4.4) de COUNCIL_GUIDANCE_SOVEREIGN_STACK_AND_BOOKS.md
+struct ProofOfStewardshipRetrofitRecordV50 {
+    std::array<uint8_t, 32> retrofit_tx_cid;
+    std::array<uint8_t, 32> tool_did_hash;
+    std::array<uint8_t, 32> steward_did_hash;
+    int64_t rescued_chassis_embodied_exergy_uj{0}; // Exergie intrinsèque sauvée du rebut (uJ)
+    int64_t pre_retrofit_erc_per_cycle_uj{0};
+    int64_t post_retrofit_erc_per_cycle_uj{0};
+    int64_t eliminated_l7_tribute_cents_per_yr{0};
+    int64_t minted_stewardship_bonus_bp{0};        // Delta R_i émis dans NodeMemberVoiceStateV50
+};
+
+[[nodiscard]] constexpr bool VerifyStage2RetrofitPromotion(
+    const RetrofitBurnInAttestationV50& att,
+    int64_t pre_erc_uj,
+    int64_t post_erc_uj) noexcept {
+    if (att.burn_in_duration_ms < 300'000ULL) return false;
+    if (att.promoted_quality_flag != 0x08) return false;
+    if (att.post_uncertainty_bp > 400 || att.post_idle_power_mw >= att.pre_shim_overhead_mw) {
+        return false;
+    }
+    return (post_erc_uj < pre_erc_uj);
+}
+
+} // namespace collective::layer2
+\end{lstlisting}

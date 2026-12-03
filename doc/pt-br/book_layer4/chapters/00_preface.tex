@@ -1,0 +1,457 @@
+\chapter*{Prefácio: Dos Chefes Algorítmicos à Coreografia Cibernética Calma}
+\addcontentsline{toc}{chapter}{Prefácio}
+\markboth{Prefácio}{Prefácio}
+
+\epigraph{O propósito de um sistema é aquilo que ele faz. Se um aparato computacional afirma libertar seres humanos enquanto reproduz silenciosamente os decretos imprevisíveis, a vigilância opaca e a exaustão nervosa do capataz de fábrica, então é precisamente um capataz que foi construído---apenas mais rápido, mais frio e mais difícil de contestar.}{---Carta Arquitetônica da Coletividade, Síntese do Alto Tietê (após \textcite{beer1974})}
+
+Toda civilização codifica sua teoria do poder na maquinaria que coordena o trabalho
+cotidiano. Nas economias industriais e de plataforma dos séculos XX e início do XXI, a
+orquestração por software evoluiu ao longo de duas trajetórias igualmente corrosivas. Os
+motores corporativos de fluxo de trabalho congelaram cadeias de comando empresariais em
+hierarquias rígidas de aprovação, exigindo ordens de serviço, assinaturas gerenciais e
+patente credenciada antes que um cano vazando pudesse ser consertado ou um vizinho com
+fome alimentado \parencite{scott1998}. Mais tarde, o capitalismo de plataforma substituiu o
+gerente intermediário humano por despachantes algorítmicos que precificavam o desespero em
+tempo real, rastreavam cada pausa corporal por meio de telemetria pervasiva e mantinham os
+trabalhadores em estado permanente de luta ou fuga simpática
+\parencite{zuboff2019,han2015}. Mais recentemente, uma indústria encantada por modelos
+fundacionais probabilísticos propôs instalar geradores estocásticos de linguagem diretamente
+sobre infraestruturas físicas---convidando sistemas que alucinam com verossimilhança,
+derivam entre revisões de \textit{prompt} e não conseguem reproduzir suas próprias
+transições de estado a atuar como executivos opacos sobre microrredes elétricas, bombas de
+água e rotinas humanas.
+
+A Pilha Soberana rejeita tanto o burocrata porteiro quanto o chefe estocástico. No Volume~1
+desta série, apresentamos a arquitetura constitucional em sete camadas da Coletividade,
+estabelecendo como a verdade física ingressa a partir dos reflexos de hardware (Camada~2) em
+um livro-contábil termodinâmico somente-acréscimo e livre de conflitos (Camada~3), como
+assembleias humanas policêntricas e teias criptográficas de confiança ratificam políticas
+coletivas (Camada~5), como a síntese em linguagem natural auxilia a deliberação sem deter
+autoridade de execução (Camada~6) e como carapaças jurídicas e econômicas isolam os bens
+comuns dos mercados extrativos (Camada~7). Posicionada exatamente na cintura dessa ampulheta
+situa-se a \textbf{Camada~4: O Orquestrador Determinístico}, concretizada em silício POSIX
+como o daemon endurecido em C++20 \texttt{col-execd} pareado ao módulo determinístico de
+coreografia em malha \texttt{col-swarmd}.
+
+Esta monografia complementar fornece a especificação completa de engenharia, a teoria formal
+da concorrência, a matemática do controle cibernético e a síntese operacional dos 25
+cenários para a Camada~4 na \textbf{Versão Ratificada~3.2 (Pilha Soberana v5.0.0-HORIZON)},
+harmonizando todo o motor com os oito diálogos arquitetônicos (\texttt{D1}--\texttt{D8}) de
+\textit{A Arquitetura do Tempo Ilimitado} e os Seis Invariantes Transversais Obrigatórios do
+Conselho do Horizonte (\texttt{CCI-1} a \texttt{CCI-6}). Sua tese central é intransigente:
+\textit{o motor executivo de uma comunidade viva deve ser matematicamente determinístico,
+criptograficamente cego à identidade pessoal, sem estado em memória volátil, limitado pelas
+leis de conservação física e calmo em sua relação com a atenção humana}
+\parencite{weiser1996calm,illich1973}.
+
+\section*{A Síntese v3.2 / v5.0.0-HORIZON: Tempo Ilimitado e Seis Invariantes}
+
+Ao longo da síntese Horizonte v3.2, o papel da Camada~4 na pilha de sete camadas é afiado em
+três eixos interconectados que atravessam cada capítulo deste livro:
+
+\begin{enumerate}
+\item \textbf{Alvo Determinístico de Execução do Compilador Societal da Camada~6 e Origem da Descompilação Ascendente de Diff Semântico (\texttt{CCI-1}, \texttt{D7}):}
+        Seres humanos nunca são convidados a conectar manualmente bytecode BPMN bruto da
+        Camada~4, tabelas de predicados WebAssembly ou matrizes de capacidade da Camada~5.
+        Enquanto as Camadas~4 e~5 (\texttt{col-execd} e \texttt{col-kmsd}) operam
+        estritamente como núcleos formais de execução cibernética sobre inteiros SI de
+        ponto fixo e máscaras de bits de capacidade, \textbf{a Camada~6 (\texttt{col-commonsd} +
+        \texttt{col-gatewayd}) carrega $100\%$ do ônus do significado semântico humano}. No
+        sentido descendente, a Camada~6 atua como o \textbf{Compilador Societal Descendente}
+        ($\Pi_{\mathrm{down}} : \text{Intenção Humana L6} \to \text{AST de Política L5} \to \text{BPMN/WASM L4}$),
+        normalizando idiomas culturais e medidas artesanais em inteiros SI canônicos de 64
+        bits antes da Leitura Determinística do Estágio~4 e compilando deltas ratificados
+        em pacotes endereçados por conteúdo \texttt{workflow\_def\_cid} através de
+        \texttt{l5\_l6.sock} e \texttt{l4\_l5.sock}. No sentido ascendente, a Camada~6 atua
+        como o \textbf{Descompilador Ascendente de Diff Semântico}
+        ($\Pi_{\mathrm{up}}^{\mathrm{diff}} : \text{Bloqueio Rígido L4} \to \text{Escalonamento L5} \to \text{Diff Semântico L6}$),
+        traduzindo bloqueios rígidos binários compactos \texttt{UpwardYieldPacketV31}---sejam
+        eles disparados por desvio de substrato de hardware na Camada~2 (\texttt{D2}),
+        contenção de concessão espacial em Nó Envolvente (\texttt{D6}), conflitos de
+        política não mapeados em Via Lenta (\texttt{D6}), lacunas reais de equipamento no
+        Nível~3 (\texttt{D8}) ou falhas a meio lote de aparelhos reaproveitados da Camada~7
+        (\texttt{D8})---em Cartões de Diff Semântico da Camada~6 claros e acionáveis.
+\item \textbf{O Motor do Franqueamento de Código Aberto (``O Sistema Speedee sem o Aluguel,'' \texttt{CCI-5}, \texttt{D5}, \texttt{D7}, \texttt{D8}):}
+        Na economia extrativa da Camada~7, as franquias industriais (como o \textit{Speedee
+        Service System} original do McDonald's) resolveram um problema genuíno de ciência
+        operacional---empacotando coreografia de estações, fluxos ergonômicos de preparo,
+        pulmões de cadeia fria e laços sanitários em plantas baixas replicáveis chave na
+        mão---ao mesmo tempo em que acorrentavam esse domínio operacional a propriedade
+        intelectual monopolista, aprisionamento a fornecedores e extração perpétua de
+        renda financeira. A Camada~4 liberta a maestria operacional da extração de aluguel
+        ao executar modelos de processo componíveis sobre as \textbf{Três Bibliotecas
+        Soberanas JSON-LD Endereçadas por Conteúdo} replicadas pela Camada~3 (\textit{O
+        Grafo Ontológico} \texttt{collective:OntologicalArtifactGraph}, \textit{O Registro
+        de Orquestração} \texttt{collective:ParameterizedBpmnTemplate} e \textit{A Linha de
+        Base Física} \texttt{collective:ThermodynamicBenchmarkLedger} /
+        \texttt{collective:thermodynamicProof}). Por meio de quatro modos de
+        instanciação---\textit{Instanciação Chave na Mão}, \textit{Bifurcação Semântica
+        Localizada} (\texttt{prov:wasDerivedFrom}), \textit{Ranqueamento Empírico de
+        Linhagem} via telemetria assinada de lotes \texttt{collective:thermodynamicProof} e
+        \textit{Montage Experimental} (reservando $15\%$ da capacidade de agenda para
+        experimentos criativos não solicitados ao lado de $85\%$ de itens básicos
+        verificados do bairro, \texttt{D4})---combinados à \textbf{Cascata de Adaptação de
+        Hardware BPMN em 3 Camadas} da Camada~4 (\textit{Nível~1: Escalonamento Automático
+        de Parâmetros SI} $\to$ \textit{Nível~2: Substituição de Macroatividade} $\to$
+        \textit{Nível~3: Bloqueio Rígido por Restrição Real}), um novo nó de assentamento
+        atinge competência física desde o primeiro dia mesmo sobre equipamentos improvisados
+        e heterogêneos.
+\item \textbf{Fundação Cibernética da Libertação Zero-Stat e do Equilíbrio Dormente (``A Assíntota \TeX{},'' \texttt{CCI-2}, \texttt{CCI-4}, \texttt{CCI-6}, \texttt{D1}--\texttt{D8}):}
+        Assentamentos reais não inicializam dentro de salas limpas imaculadas; eles dão a
+        partida com \textbf{aparelhos reaproveitados do Estágio~I da Camada~7} (garimpados
+        na OLX, feiras do rolo ou oficinas da Santa Ifigênia) envolvidos em adaptadores
+        parasitários da Camada~2 que sofrem incerteza grosseira de telemetria, dreno
+        fantasma em espera, bloqueios cegos a meio lote, escalonamento de tributo em moeda
+        fiduciária para peças da Camada~7 e severas penalidades de Custo de Reposição
+        Ecológica ($\lambda_{\mathrm{ERC}}$) na Camada~3. Ao guiar comunidades por meio de
+        \textbf{retrofits híbridos Direito-ao-Reparo do Estágio~II} (substituindo placas
+        proprietárias resinadas por controladores abertos RISC-V / ESP32 / STM32 da Camada~2
+        e adaptadores métricos imprimíveis em 3D como eventos de primeira classe de Prova de
+        Zelo na Camada~3) rumo ao \textbf{Hardware Coletivo Nativo de Especificação Aberta
+        do Estágio~III} (transmitindo telemetria contínua de harmônicos de rolamento e
+        desgaste de enrolamento para que o \texttt{col-execd} agende trocas preventivas
+        métricas previsíveis de cinco minutos entre ondas de produção), a Camada~4 alcança
+        a \textbf{Libertação Zero-Stat}. Não há árvores tecnológicas falsas de RPG nem
+        multiplicadores mágicos de ``$+25\%$ de velocidade culinária''; em vez disso, quebras
+        surpresa no meio do lote desaparecem, a sangria fiduciária com peças cai a zero,
+        concessões de fronteira fractais do \textbf{Hipervisor de Nó Envolvente}
+        (\texttt{EnvelopingBoundaryLeaseV50}) substituem a política de compartilhamento de
+        salas $O(K^2)$ por barreiras físicas cegas ao domínio $O(K)$, e fluxos maduros
+        entram em \textbf{Equilíbrio Dormente (``A Assíntota \TeX{}'')}, onde chamados de
+        manutenção tendem a zero, a reputação operacional $R_i(t)$ decai pacificamente até
+        a linha de base cívica não decrescente $V_i(t) = 1 + R_i(t) \to 1$ e a
+        infraestrutura silenciosa devolve horas tranquilas e não monitoradas à vida humana.
+\end{enumerate}
+
+\section*{Por Que o Determinismo É uma Exigência Constitucional}
+
+Quando o software cruza o limiar entre renderizar pixels e abrir solenoides de irrigação,
+energizar cubas de indução, rotear triciclos elétricos de carga e acionar contatores de
+corrente contínua em alta tensão (HVDC), o não determinismo deixa de ser um incômodo menor
+de interface e torna-se um perigo físico \parencite{iec61508}. Um modelo estocástico de
+linguagem consultado sobre ligar ou não um aquecedor de estufa em uma noite fria e encoberta
+pode gerar duas respostas opostas diante de estados idênticos de sensores conforme a
+temperatura de amostragem, a ordem de acumulação em ponto flutuante ou sutis artefatos de
+fraseado. Pior: quando ocorre uma falha---quando um banco de baterias é drenado abaixo de
+sua profundidade segura de descarga ou um aquífero é bombeado além de seu piso de
+recarga---uma caixa-preta probabilística oferece confabulação \textit{post-hoc} em vez de
+uma trilha de prova auditável.
+
+Na Pilha Soberana, a inteligência artificial e a tradução semântica de linguagem vivem
+estritamente na Camada~6, acima da membrana de governança. A Camada~6 pode ajudar Guardiões
+a esboçar uma rotação sazonal de culturas, resumir previsões hidrológicas da bacia ou
+traduzir uma necessidade doméstica falada em linguagem simples em um grafo de processo
+candidato. Contudo, nenhuma saída da Camada~6 jamais toca um atuador ou muta diretamente
+uma agenda ativa. Todo processo candidato deve passar para baixo pela ratificação de
+governança na Camada~5, ser compilado em uma máquina de estados endereçada por conteúdo em
+Business Process Model and Notation (BPMN~2.0) \parencite{omg2011bpmn} e ser aprovado na
+verificação estática antes de entrar no \texttt{col-execd}.
+
+Dentro da Camada~4, a execução avança em um laço de tique determinístico estrito a
+$10\,\mathrm{Hz}$ ($100\,\mathrm{ms}$) no interior de módulos WebAssembly
+(\texttt{Wasmtime}) confinados por capacidades \parencite{haas2017wasm,miller2006robust}.
+Instruções de ponto flutuante são proibidas de plano no momento do carregamento do módulo;
+todos os cálculos termodinâmicos, agronômicos e estequiométricos executam em unidades
+canônicas inteiras de 64 bits do Sistema Internacional (SI) com acumuladores euclidianos de
+resto com transporte preservado (\textit{carry-save}). Dados um instantâneo idêntico do
+livro-contábil da Camada~3 e um tique idêntico do Relógio Lógico Híbrido (HLC)
+\parencite{kulkarni2014logical}, um notebook \texttt{x86\_64} garimpado na oficina, um
+computador de placa única \texttt{aarch64} no abrigo solar e um controlador \texttt{riscv64}
+na adega subterrânea têm garantia de computar transições de estado Merkle idênticas bit a
+bit, reservar concessões idênticas de exergia em microjoules e emitir envelopes de atuação
+idênticos. O determinismo não é rigidez por si só; é a pré-condição para a auditabilidade
+democrática. Cidadãos só conseguem governar um motor autônomo de infraestrutura se seu
+comportamento for uma consequência exata e inspecionável dos pactos que ratificaram.
+
+\section*{Lições do Campo de Provas Oasis (\texttt{Camada 1b})}
+
+Teoria não temperada por simulação degenera facilmente em vaporware, enquanto infraestrutura
+implantada diretamente sobre a terra viva sem um campo de provas arrisca danos
+catastróficos. Ao longo do desenvolvimento da Pilha Soberana, o \textbf{Oasis
+(\texttt{Camada 1b})}---nosso gêmeo digital puramente inteiro de Software-in-the-Loop (SITL)
+e campo de provas de simulação interativa \parencite{grieves2014digital}---serviu como o
+cadinho no qual as abstrações da Camada~4 foram testadas contra restrições físicas acopladas.
+
+Na parcela canônica de provas do \textbf{Lote~402} (ambientado na edição brasileira como uma
+casa-semente urbana/periurbana paulistana no Alto Tietê), a execução viva em C++20 através
+de \texttt{SharedStackRuntime}, \texttt{col-execd} e \texttt{col-swarmd} validou seis
+compromissos arquitetônicos fundamentais que ancoram a Parte~I deste volume:
+
+\begin{enumerate}
+\item \textbf{Física SI Puramente Inteira e Acoplamento Soma-Zero ao Livro-Contábil:}
+        Registradores físicos e econômicos nucleares---abrangendo células de solo da zona
+        radicular (\texttt{SoilCellRegisters}), cubas culinárias de pasteurização
+        (\texttt{ThermalVesselRegisters}), cultivares de leguminosas
+        (\texttt{CultivarWorkflowSpec}) e Canais Bilaterais de Compensação em pares
+        (\texttt{L3PeerBccRecord})---executam com zero aritmética de ponto flutuante
+        IEEE-754, preservando conservação exata de microjoules ($\mu\mathrm{J}$) e letalidade
+        térmica quadrática por partes de Bigelow \parencite{bigelow1921thermal}.
+\item \textbf{Gênese em Folha Limpa e a Membrana Somente-Leitura da L4:} O Lote~402
+        inicializa no Dia~1 com zero fluxos de trabalho não solicitados
+        (\texttt{workflows\_.empty()}). Nenhum processo roda até que um Guardião expresse uma
+        intenção e ratifique uma transição de governança, enquanto o \texttt{col-gatewayd}
+        impõe HTTP \texttt{405 Method Not Allowed}
+        (\texttt{L4\_IS\_STRICTLY\_READ\_ONLY\_NO\_MUTATIONS}) contra qualquer tentativa de
+        uma interface de usuário contornar a governança da Camada~5 e mutar diretamente a
+        Camada~4.
+\item \textbf{Topologia Multiescala de Sítio Doméstico e Vizinhança:} Mesmo quando opera em
+        modo unifamiliar antes de ingressar em uma federação de bairro, o Lote~402 coordena
+        um cluster pessoal de quatro nós (\texttt{node-01:office}, \texttt{node-02:garage},
+        \texttt{node-03:garden} e \texttt{node-04:hearth}), mediando requisições entre SBCs
+        e entregas de materiais antes de alternar perfeitamente para clusters pares externos
+        do Anel de Confiança $R_1$ via afinidade determinística \texttt{SplitMix64} e
+        compensação \texttt{BCC} soma-zero.
+\item \textbf{Privacidade Epistêmica Regulada por Hardware e Troca de Modalidade:} Em vez de
+        alucinar condições de sala ou solo quando sensores estão ausentes, o barramento de
+        hardware retorna \texttt{DENIED\_NO\_L2\_SENSOR} até que transdutores físicos
+        (\texttt{soil\_probe\_v1}, \texttt{irrigation\_valve\_v1},
+        \texttt{culinary\_vessel\_v1}) sejam explicitamente comissionados, deslocando
+        dinamicamente tarefas BPMN entre \texttt{MANUAL\_HUMAN\_OBSERVATION} e
+        \texttt{AUTOMATED\_L2\_EXECUTION}.
+\item \textbf{Parametrização Declarativa de Cultivares e Transporte por Fase da Matéria:} Um
+        único ciclo de vida BPMN ratificado
+        (\texttt{pea\_garden\_and\_soup\_lifecycles.bpmn.json}) é parametrizado via
+        catálogos JSON-LD (\texttt{fabaceae\_cultivars.jsonld}) entre cultivares diversas
+        fixadoras de nitrogênio e consumidoras de solo, enquanto o transporte físico impõe
+        invariantes de recipiente entre líquidos, particulados granulares e sólidos discretos
+        pesados.
+\item \textbf{Agência Somática sem Gamificação:} Ao separar a visibilidade das tarefas em
+        filas voluntárias de puxada em dois estágios (\texttt{Available} versus
+        \texttt{Committed}), renderizar estados humanos por meio de níveis qualitativos de
+        sensação somática de 1 a 5 em vez de placares de produtividade e acionar laços de
+        histerese contra esgotamento, o Lote~402 demonstrou que logística física complexa pode
+        rodar sem coerção algorítmica.
+\end{enumerate}
+
+\section*{Convocando o Conselho Arquitetural de Cinco Especialistas}
+
+Precisamente porque o Oasis tornou a Camada~4 concreta, ele também expôs os tetos
+estruturais exatos nos quais um protótipo de lote único fraturaria sob operação comunitária
+em escala plena. Passar de seis fluxos-semente em um lote residencial para um nó
+policêntrico maduro revelou atalhos sutis de protótipo que não sobreviveriam à implantação
+em produção: escadas imperativas de \texttt{if/else} disfarçadas de avaliação BPMN; travas
+de instância única que impediam plantar quatro canteiros escalonados de leguminosas
+simultaneamente; aritmética paralela de umidade do solo vazando para estruturas da Camada~4;
+temporizadores de letalidade culinária que deixavam de zerar em quedas térmicas na zona de
+perigo; expiração ausente de concessão por Relógio Lógico Híbrido em reivindicações de
+tarefas entre pares; uma discrepância de escala de $1000\times$ entre quilojoules e
+megajoules em um campo de pacote de escalonamento ascendente; e um modelo de paginação de
+interface com dois cartões que colapsaria sob centenas de processos concorrentes.
+
+Para resolver esses tetos sistematicamente em vez de recorrer a remendos improvisados, foi
+convocado um \textbf{Conselho Arquitetural da Camada~4 de Cinco Especialistas}:
+\begin{itemize}
+    \item O \textbf{Arquiteto de Oasis e Sistemas de Execução} auditou a topologia ativa de daemons POSIX, os leiautes de memória C++20, o duto de compilação antecipada de BPMN para WebAssembly, a ABI de hospedeiro \texttt{Wasmtime} medida por combustível e os portões de proveniência epistêmica.
+    \item O \textbf{Teórico de Coreografia BPMN e Concorrência} formalizou a semântica de fichas multi-instância, quadros de ficha de 64 bytes alinhados à linha de cache, coreografia intranó mediada por sinais e chaves de correlação e ordenação lexicográfica de concessões de recursos para eliminar interbloqueios de Coffman \parencite{coffman1971deadlocks}.
+    \item O \textbf{Arquiteto de Malha Distribuída e Protocolos} estabeleceu o fechamento estrito no Nível de Recursão~$N$ do Modelo de Sistema Viável (VSM) \parencite{beer1972,beer1979}, a liquidação multi-salto por Canal Bilateral de Compensação (\texttt{BCC}) e Contrato com Bloqueio Temporal por Hash (HTLC), barreiras ricardianas \texttt{Treaty\_CID} \parencite{grigg2004} e coreografia tolerante a partições através dos Anéis de Confiança $R_0$ a $R_4$.
+    \item O \textbf{Engenheiro de Cibernética e Controle de Bioprocessos} expurgou a física-sombra da Camada~4, substituindo escritas booleanas de atuadores por envelopes de atuação de 64 bytes com concessão de hardware (\texttt{ActuationEnvelopeV1}), fenologia por graus-dia fototérmicos de desenvolvimento e sagas de salvamento físico direto segundo a Segunda Lei \parencite{georgescu1971,garciamolina1987sagas}.
+    \item O \textbf{Auditor da Pilha Soberana e Fatores Humanos} expurgou desvios conceituais legados, formalizou credenciais \texttt{ClaimHandle} de 24 bytes cegas a DID e projetou a separação entre planos Autonômico e Somático, coalescência espacial de rondas e controle de admissão pela Lei de Little ($\rho_{\max} = 0{,}70$) \parencite{little1961proof} para que a serenidade humana se aprofunde em vez de erodir sob alta densidade de fluxos.
+\end{itemize}
+
+\section*{A Realidade da Coreografia de Nó em Alta Densidade}
+
+Por que um orquestrador de borda rodando em hardware frugal com vida útil de vinte anos
+precisa ser projetado para centenas ou milhares de máquinas de estado simultâneas? Uma
+ilusão recorrente no desenho de software é imaginar a vida comunitária como um fluxo de
+trabalho por vez: semear um canteiro, colher ervilhas, ferver sopa. Na realidade viva---como
+mapeado sistematicamente nos \textbf{25 Cenários Soberanos} (\texttt{Cenário Zero} até
+\texttt{Cenário Ômega})---mesmo uma residência modesta ou bem comum de bairro é um tecido
+metabólico densamente entrelaçado.
+
+Enquanto quatro canteiros elevados escalonados acumulam graus-dia fototérmicos em estágios
+fenológicos distintos, um arranjo solar MPPT equilibra continuamente um banco de baterias
+$\mathrm{LiFePO_4}$ de $48\,\mathrm{V}$; uma baia de compostagem termofílica avança por
+curvas térmicas de sanitização de patógenos; uma panela de caldo de ossos ou feijão sustenta
+letalidade de pasteurização na cozinha comunitária; leitos cultivados de águas cinzas
+acionam válvulas de dosagem hidráulica \parencite{kadlec1996}; entregas periódicas de
+triciclo elétrico compensam transferências de marmitas térmicas de inox e ferramentas pelo
+bairro; gabaritos de marcenaria aguardam janelas de cura de cola; núcleos de cuidado
+perinatal e de idosos mantêm calor de base e energia clínica ininterruptos; e compilações
+reprodutíveis de software (\texttt{Cenário Zero}) doam $80\%$ do calor residual de
+computação para laços hidráulicos de aquecimento.
+
+\begin{table}[htbp]
+\centering
+\caption{Densidade Empírica de Fluxos de Trabalho e Orçamento Computacional nos Estágios de Maturação de um Nó Soberano}
+\label{tab:preface-node-density}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llrrl@{}}
+\toprule
+\textbf{Estágio de Maturação} & \textbf{Topologia Cívica} & \textbf{Fluxos Concorrentes} & \textbf{Fichas Ativas / Tique} & \textbf{Envelope de Potência a 10 Hz} \\
+\midrule
+Estágio 1A: Semente Doméstica & 1 Lote (Cluster de 4 SBCs) & $38\text{--}68$ & $4\text{--}14$ & $< 0{,}8\,\mathrm{W}$ (SBC ARM) \\
+Estágio 1B: Malha de Bairro & $5\text{--}12$ Lotes (Anel $R_1$) & $95\text{--}185$ & $12\text{--}35$ & $< 1{,}5\,\mathrm{W}$ (Nó de Borda) \\
+Estágio 2: Carapaça Cooperativa & Comuns Cooperativo (Lei 5.764/71) & $260\text{--}620$ & $35\text{--}110$ & $< 2{,}8\,\mathrm{W}$ (x86 Reaproveitado) \\
+Estágio 3: Campus Soberano & Assentamento TTC / Fundo Perpétuo & $850\text{--}2{.}600+$ & $110\text{--}420$ & $< 5{,}0\,\mathrm{W}$ (Par Redundante) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+A Tabela~\ref{tab:preface-node-density} resume os envelopes empíricos de concorrência
+estabelecidos pelo Conselho nos quatro estágios de maturação cívica de um Nó Soberano. No
+Estágio~3, um único nó sustenta mais de duas mil instâncias concorrentes de fluxo de
+trabalho consumindo menos de cinco watts de potência elétrica contínua. Duas sacadas
+arquitetônicas tornam isso simultaneamente trivial do ponto de vista computacional e calmo
+socialmente. Primeiro, processos físicos e biológicos passam a imensa maioria de seus ciclos
+de vida aguardando transições térmicas, hidrológicas ou químicas na Camada~3; quadros de
+ficha indexados por conjuntos de bits permitem que o \texttt{col-execd} avalie apenas as
+$110\text{--}420$ fichas ativas em qualquer tique de $100\,\mathrm{ms}$ em microssegundos.
+Segundo, cerca de $85\text{--}90\%$ desses fluxos pertencem ao \textbf{Plano
+Autonômico}---supervisão homeostática em malha fechada que roda silenciosamente abaixo da
+consciência atenta---deixando apenas $10\text{--}15\%$ no \textbf{Plano Somático}, onde a
+coalescência espacial de rondas reúne verificações dispersas em caminhadas humanas
+tranquilas e cheias de sentido.
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    node distance=0.9cm and 1.4cm,
+    box/.style={draw, rounded corners=3pt, thick, align=center, font=\footnotesize, minimum height=1.0cm, inner sep=6pt},
+    plane/.style={draw, dashed, rounded corners=5pt, inner sep=8pt},
+    arr/.style={-{Stealth[length=2.4mm]}, thick}
+]
+    \node[box, fill=blue!6, minimum width=10.8cm] (l5) {
+        \textbf{Governança da Camada 5 (\texttt{col-kmsd})} $\cdot$ \texttt{workflow\_def\_cid} Ratificados, \texttt{Treaty\_CID} Ricardianos \& \texttt{ClaimHandle}s Cegos
+    };
+
+    \node[box, fill=green!7, minimum width=4.9cm, below left=1.1cm and -2.3cm of l5] (auto) {
+        \textbf{Plano Autonômico ($\approx 85\text{--}90\%$)}\\[2pt]
+        Balanceamento MPPT $\cdot$ Histerese de Zona Radicular\\
+        Manutenção de Pasteurização $\cdot$ Recuperação Hidrônica\\
+        \textit{Supervisão Homeostática Silenciosa}
+    };
+
+    \node[box, fill=orange!8, minimum width=4.9cm, below right=1.1cm and -2.3cm of l5] (soma) {
+        \textbf{Plano Somático ($\approx 10\text{--}15\%$)}\\[2pt]
+        Rondas Matinais Coalescidas de Horta $\cdot$ Marcenaria\\
+        Cuidado Perinatal \& Idosos $\cdot$ Marcos Artesanais\\
+        \textit{Zelo Humano Voluntário Baseado em Puxada}
+    };
+
+    \node[plane, fit=(auto) (soma), label={[font=\footnotesize\bfseries]above:\texttt{col-execd} $\cdot$ Motor Determinístico BPMN / Wasmtime a 10 Hz (38 a 2.600+ Fluxos Concorrentes)}] (l4fit) {};
+
+    \node[box, fill=gray!10, minimum width=10.8cm, below=1.15cm of l4fit] (l3) {
+        \textbf{Livro-Contábil Termodinâmico da Camada 3 (\texttt{col-storaged})} $\cdot$ RocksDB WAL, CRDTs Automerge, Concessões Ordenadas \& Envelopes PoTW
+    };
+
+    \draw[arr, <->] (l5.south -| auto.north) -- node[left, font=\scriptsize] {\texttt{l4\_l5.sock}} (l4fit.north -| auto.north);
+    \draw[arr, <->] (l5.south -| soma.north) -- node[right, font=\scriptsize] {\texttt{SO\_PEERCRED}} (l4fit.north -| soma.north);
+    \draw[arr, <->] (l4fit.south -| auto.south) -- node[left, font=\scriptsize] {\texttt{l3\_l4.sock}} (l3.north -| auto.south);
+    \draw[arr, <->] (l4fit.south -| soma.south) -- node[right, font=\scriptsize] {\texttt{BatchStepCommit}} (l3.north -| soma.south);
+    \draw[arr, <->, dotted] (auto.east) -- node[above, font=\scriptsize] {Sinais L3} (soma.west);
+\end{tikzpicture}%
+}
+\caption{Coreografia em Dois Planos de Nó em Alta Densidade na Camada~4 (\texttt{col-execd}), estritamente confinada entre a Governança da Camada~5 e o Armazenamento da Camada~3.}
+\label{fig:preface-two-plane}
+\end{figure}
+
+\section*{Estrutura Deste Volume Complementar}
+
+Este livro organiza-se em duas partes complementares para que engenheiros de sistemas,
+teóricos de controle e guardiões comunitários possam lê-lo tanto como uma especificação
+rigorosa de daemon quanto como uma referência enciclopédica viva através de todos os domínios
+da vida cívica.
+
+\textbf{A Parte~I (Capítulos~1--8)} estabelece a arquitetura central do Orquestrador
+Determinístico:
+\begin{itemize}
+\item \textbf{Capítulo~1} especifica a membrana bilateral de soquetes Unix
+        (\texttt{l3\_l4.sock} e \texttt{l4\_l5.sock}), o Retorno Constitucional em U da
+        Intenção, o papel da Camada~4 como alvo cibernético de compilação do Compilador
+        Societal Descendente da Camada~6 ($\Pi_{\mathrm{down}}$) e origem da Descompilação
+        Ascendente de Diff Semântico ($\Pi_{\mathrm{up}}^{\mathrm{diff}}$) nas cinco
+        classes canônicas de bloqueio rígido, a cegueira criptográfica sem chaves via
+        fichas \texttt{ClaimHandle} de 24 bytes e o fechamento no Nível de Recursão~$N$ do
+        VSM de Stafford Beer.
+\item \textbf{Capítulo~2} detalha o compilador antecipado de bytecode BPMN~2.0, a Lei do
+        Zero-Float através de arquiteturas heterogêneas de CPU, o Invariante Metrológico de
+        Duas Zonas contrastando o núcleo canônico SI de ponto fixo de 64 bits com a
+        localização de unidades na borda humana da Camada~6, o Franqueamento de Código
+        Aberto nas Três Bibliotecas Soberanas JSON-LD e quatro modos de instanciação, e a
+        máquina de 12 estados do \texttt{BpmnTokenFrame} de 64 bytes alinhado à linha de
+        cache.
+\item \textbf{Capítulo~3} formaliza a execução sem estado sobre quadros atômicos
+        \texttt{BatchStepCommit} na Camada~3, a ordenação lexicográfica livre de
+        interbloqueios \texttt{L3ResourceLeaseLock}, as concessões fractais de fronteira do
+        Hipervisor de Nó Envolvente (\texttt{EnvelopingBoundaryLeaseV50}) com
+        Jurisprudência de Duas Velocidades (preempção de perigo em Via Rápida na Camada~2 e
+        compilação de precedentes por Diff Semântico em Via Lenta), a Fila Constitucional de
+        Prioridades em 5 Níveis, o descarte de combustível por histerese de SoC e o controle
+        de admissão com horizonte antecipado.
+\item \textbf{Capítulo~4} desenvolve a coreografia intranó de alta densidade através de
+        centenas de fluxos concorrentes usando a Cascata de Adaptação de Hardware BPMN em 3
+        Camadas, sinais de difusão na Camada~3, chaves de correlação de 256 bits e grafos
+        acíclicos dirigidos de Lista de Materiais (BOM) temporal.
+\item \textbf{Capítulo~5} escala a coreografia entre nós---do cluster doméstico solo de 4 nós
+        à compensação de bairro via \texttt{BCC}/HTLC, despacho cinético de frete BPVP,
+        barreiras ricardianas \texttt{Treaty\_CID} e sagas de compensação sob partição de
+        malha.
+\item \textbf{Capítulo~6} ancora a cibernética supervisora na realidade física: contratos
+        \texttt{ActuationEnvelopeV1} de 64 bytes com concessão de hardware, a progressão da
+        Frota de Hardware em 3 Níveis dos aparelhos reaproveitados do Estágio~I da Camada~7
+        aos gêmeos nativos de especificação aberta do Estágio~III passando pelos Híbridos
+        Direito-ao-Reparo do Estágio~II, tempo biológico fototérmico, segurança de
+        pasteurização de Bigelow e sagas de salvamento físico direto pela Segunda Lei.
+\item \textbf{Capítulo~7} protege a autonomia humana em escala por meio da Fricção
+        Qualitativa, telemetria de níveis de sensação somática, coalescência espacial de
+        rondas, agrupamento causal de restrições, limites de capacidade pela Lei de Little e
+        Libertação Zero-Stat.
+\item \textbf{Capítulo~8} examina o campo de provas Oasis (\texttt{Camada 1b}) em detalhes
+        completos de código, documentando sua demarcação somente-externa \texttt{0x01} de
+        buffer circular UHAI em SITL, as auditorias estruturais e correções v5.0 do Conselho
+        do Horizonte e os portões de proveniência epistêmica em seis níveis.
+\end{itemize}
+
+\textbf{A Parte~II (Capítulos~9--14)} sintetiza coreografias concretas multi-fluxo através de
+todos os \textbf{25 Cenários Soberanos}, agrupados em seis ondas metabólicas horizontais
+(\textbf{Ondas~A a~F}): da auto-hospedagem autopoiética de software (\texttt{Zero}), gênese
+pluralista (\texttt{Tau}) e homeostase somática (\texttt{Sigma}) no Capítulo~9; passando por
+alimentação (\texttt{Gamma}), fabricação solar (\texttt{Alpha}) e trânsito em cinco
+artérias (\texttt{Beta}) no Capítulo~10; cuidado perinatal (\texttt{Delta}), parentesco
+escolhido (\texttt{Omicron}), aprendizagem bayesiana (\texttt{Kappa}) e hospitalidade
+(\texttt{Zeta}) no Capítulo~11; silvicultura (\texttt{Eta}), biorrefinarias (\texttt{Mu}),
+metalurgia (\texttt{Theta}), têxteis (\texttt{Nu}) e arquitetura de construção aberta
+(\texttt{Xi}) no Capítulo~12; coworking (\texttt{Epsilon}), ciência epistêmica
+(\texttt{Iota}), comuns culturais (\texttt{Lambda}) e guildas artesanais (\texttt{Pi}) no
+Capítulo~13; até atendimento paramédico agudo (\texttt{Chi}), choque ecológico
+(\texttt{Upsilon}), santuário de idosos (\texttt{Phi}), justiça restaurativa (\texttt{Psi}),
+imunidade adversarial (\texttt{Rho}) e desacoplamento terminal do legado (\texttt{Omega}) no
+Capítulo~14.
+
+\section*{Navegando no Repositório Vivo Junto com Este Texto}
+
+Ao longo da Parte~I e da Parte~II, invariantes arquitetônicos estão ancorados diretamente nos
+artefatos vivos em C++20 e BPMN declarativo do repositório da Coletividade para que leitores
+possam inspecionar código em funcionamento ao lado das demonstrações matemáticas:
+\begin{itemize}
+\item \texttt{core/4\_orchestrator/workflows/pea\_garden\_and\_soup\_lifecycles.bpmn.json}
+        e \texttt{core/6\_intent/cultivars/fabaceae\_cultivars.jsonld}: Topologias
+        declarativas de processo BPMN~2.0, declarações de adjacência de soquetes,
+        especificações de transporte por fase da matéria e catálogos JSON-LD de parâmetros
+        de cultivares.
+\item \texttt{src/stack/shared\_stack\_runtime.hpp}: Registradores SI puramente inteiros,
+        gênese em folha limpa no Dia~1, alternância entre cluster doméstico solo de 4 nós e
+        enxame $R_1$, troca de modalidade regulada por hardware e acumuladores de resto com
+        transporte preservado.
+\item \texttt{src/daemons/col-execd/execd\_self\_host.hpp} e \texttt{main.cpp}: Portões de
+        verificação reprodutível por três construtores do Cenário~Zero
+        (\texttt{VerifySoftwareReleasePipeline}), recuperação hidráulica de $80\%$ do calor
+        computacional (\texttt{ComputeHydronicHeatRecoveryAndBcc}), resolução recursiva de
+        BOM em 3 níveis (\texttt{ResolveRecursiveBomNode}) e o laço determinístico de
+        $10\,\mathrm{Hz}$.
+\item \texttt{src/daemons/col-storaged/storaged\_engine.hpp} e
+        \texttt{core/1\_simulation/src/uhai/uhai\_ring\_buffer.hpp}: Consenso de artefatos
+        Merkle endereçado por conteúdo, transferências soma-zero em microjoules de
+        \texttt{PairwiseBccChannel}, proteção de cuidado de base não comensurável
+        (\texttt{AttemptTokenizeBaselineCare}) e buffers circulares UHAI alinhados à linha de
+        cache.
+\end{itemize}
+
+O que emerge através destes quatorze capítulos não é nem uma utopia tecnocrática nem um
+manual de sobrevivência sob austeridade. É uma coreografia calma, matematicamente
+verificável, de água, calor, madeira, semente, silício e cuidado voluntário---uma
+arquitetura projetada para desaparecer em segundo plano para que comunidades vivas possam
+descansar, deliberar e florescer em liberdade.

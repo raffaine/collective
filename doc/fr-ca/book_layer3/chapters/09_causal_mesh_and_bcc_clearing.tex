@@ -1,0 +1,106 @@
+\chapter{Réplication sur maillage causal, compensation BCC par paires et quarantaine d'oracle (\texttt{col-storaged} + \texttt{col-meshd})}
+\label{ch:causal-mesh-bcc}
+
+\epigraph{Les registres distribués mondiaux s'effondrent lors des partitions réseau rurales parce qu'ils exigent que chaque vallée s'accorde sur un seul bassin planétaire de dépense avant que deux voisins puissent échanger une caisse de pommes contre une cuisson au four de potier. Pré-partitionnez vos fragments de garde physique, compensez les échanges inter-n\oe{}uds par des canaux bilatéraux à somme nulle, et une fibre optique sectionnée par le verglas devient un non-événement.}{---Charte architecturale du Collectif, Groupe de travail Stockage et Maillage de Couche~3}
+
+\section{Persistance à double moteur : arbres LSM RocksDB et CRDT Automerge/Yrs}
+\label{sec:ch9-dual-engine}
+
+Pour fonctionner de manière fiable sur des ordinateurs monocartes frugaux récupérés vieux de vingt ans ($\le 512\,\mathrm{MiB}$ de budget RAM) à travers des liaisons intermittentes LoRaWAN (\texttt{ISDE Canada 915~MHz}), Wi-Fi HaLow et de messagerie physique *sneakernet* par triporteur à pneus cloutés (\texttt{Scénario Bêta} et \texttt{Scénario Upsilon}), la Couche~3 rejette les ensembles mondiaux lourds de validateurs byzantins (tels que pBFT ou les registres à preuve d'enjeu) ainsi que les enchevêtrements à graphe orienté acyclique (DAG) à preuve de travail. À la place, \texttt{col-storaged} associe deux moteurs locaux déterministes synchronisés horizontalement par \texttt{col-meshd} :
+
+\begin{enumerate}
+    \item \textbf{Le journal d'ajout immuable (\texttt{RocksDB} WAL + SSTables) :} Chaque époque télémétrique de Couche~2 signée par le matériel (\texttt{l2\_l3.sock}), chaque trame \texttt{BatchStepCommit} de Couche~4 (\texttt{l3\_l4.sock}), chaque \texttt{ThermodynamicProofRecordV50} et chaque \texttt{FastPathPreemptionReceiptV50} est inscrit dans un arbre LSM (\textit{Log-Structured Merge-tree}) RocksDB embarqué \parencite{oneil1996lsm,dong2021rocksdb}, indexé par un horodatage monotone d'horloge logique hybride (\texttt{HLC}) \parencite{kulkarni2014logical} et chaîné en blocs Merkle-DAG IPLD SHA-256 adressés par leur contenu.
+    \item \textbf{L'état opérationnel répliqué sans conflit (CRDT \texttt{Automerge} / \texttt{Yrs}) :} L'état opérationnel mutable --- vecteurs de stocks locaux $\mathbf{S}_u(\tau)$, tables actives \texttt{EnvelopingBoundaryLeaseV50}, baux de garde d'outillage et index de la Bibliothèque souveraine --- est structuré sous forme de types de données répliqués sans conflit (CRDT) basés sur l'état et sur les deltas \parencite{shapiro2011crdt,kleppmann2017automerge}.
+\end{enumerate}
+
+\subsection{Partitionnement cryptographique préalable}
+Pourquoi deux sous-maillages partitionnés peuvent-ils fusionner leurs deltas d'état CRDT après une tempête hivernale ou une crise de verglas de 72~heures dans les Laurentides sans jamais rencontrer de double dépense physique ? Parce que la Couche~3 impose un \textbf{partitionnement cryptographique préalable} : chaque lot de stock physique ou réserve de batterie $\mathcal{E}_i$ est lié cryptographiquement au n\oe{}ud physique précis et au domaine spatial $\mathcal{D}_u$ qui détient la garde matérielle de cette masse ou de cette exergie :
+\begin{equation}
+\mathcal{S}_{\mathrm{local}}(u) = \Bigl\{ \mathcal{E}_i \;\Big|\; \mathrm{Custodian}(\mathcal{E}_i) = u \;\land\; \mathrm{Location}(\mathcal{E}_i) \in \mathcal{D}_u \Bigr\}
+\label{eq:ch9-local-shard}
+\end{equation}
+Durant une partition réseau, le N\oe{}ud~$u$ ne peut allouer, transformer ou consommer que les actifs physiques contenus dans $\mathcal{S}_{\mathrm{local}}(u)$. Parce que des fragments physiques disjoints ne modifient jamais concurremment le même registre de gardien physique, les fusions par demi-treillis de jointure CRDT après reconnexion ($\mathbf{S}_u \sqcup \mathbf{S}_v$) sont mathématiquement exemptes de conflit.
+
+\section{Raisonnement spatial maillé et quarantaine passive (abolition de la confiscation d'enjeu)}
+\label{sec:ch9-passive-quarantine}
+
+Les premières ébauches d'octobre~2026 de la Couche~3 avaient proposé une «~confiscation adversariale d'enjeu~» (\textit{Adversarial Slashing}) qui détruisait $50\,\%$ des unités d'exergie engagées d'un n\oe{}ud en cas d'équivocation télémétrique. Le Conseil de l'Horizon a aboli de façon permanente cette confiscation pour deux raisons constitutionnelles : d'abord, détruire des crédits abstraits ne répare pas un thermocouple défectueux ; ensuite, infliger une ruine financière à l'intérieur d'une communauté physique viole la \textbf{doctrine «~L'erreur avant la malice~»} et menace l'inviolable plancher de survie $B_{\mathrm{baseline}}$.
+
+À la place, \texttt{col-storaged} résout le problème physique de l'oracle grâce au \textbf{raisonnement spatial maillé} couplé à la \textbf{quarantaine passive} :
+\begin{itemize}
+    \item \textbf{Vérifications de conservation croisée entre capteurs :} Les allégations télémétriques entrantes de Couche~2 sont recoupées avec les lois de conservation physique avant leur validation dans le vecteur d'état actif. Par exemple, une pompe de puits foré déclarant un débit volumétrique d'eau $Q_{\mathrm{water}}$ (\texttt{mL}) contre une hauteur manométrique dynamique $h_{\mathrm{head}}$ (\texttt{mm}) doit satisfaire la borne de travail électromécanique du Premier Principe face à l'exergie électrique mesurée sur l'onduleur $\Delta E_{\mathrm{pump}}$ (\texttt{uJ}) :
+    \begin{equation}
+    \Delta E_{\mathrm{pump}} \cdot \eta_{\mathrm{motor},\mathrm{bp}} \ge 10\,000 \cdot \rho_{\mathrm{water}} \cdot g \cdot Q_{\mathrm{water}} \cdot h_{\mathrm{head}}
+    \label{eq:ch9-pump-conservation}
+    \end{equation}
+    De même, un contrôleur solaire MPPT qui déclare une production de $5\,000\,000\,\mathrm{mW}$ alors que les pyranomètres adjacents et les toitures voisines de l'Anneau~$R_1$ rapportent la nuit échoue au consensus médian spatial ($\hat{y} = \mathrm{median}(y_1, \dots, y_n)$).
+    \item \textbf{Quarantaine passive et révocation de capacité du Pilier~II :} Lorsqu'un capteur ou un contrôleur d'outil enfreint les bornes de conservation ou émet des signatures Ed25519/\texttt{ATECC608A} contradictoires \parencite{bernstein2012high,microchip_atecc608a}, \texttt{col-storaged} ne déclenche aucune sirène punitive et ne retranche jamais l'accès à la survie. Il active \texttt{QUARANTINE\_ORACLE\_DIVERGENCE} sur cette clé publique matérielle, isole sa branche CRDT pour l'empêcher de frapper des preuves d'exergie ou de gardiennage, et signale aux Couches~4 et~5 sur \texttt{l3\_l4.sock} de révoquer le bail d'actionnement automatisé de Pilier~II de l'outil et de planifier une inspection physique d'étalonnage.
+\end{itemize}
+
+\section{Canaux bilatéraux de compensation à somme nulle (\texttt{BCC}) et contrats HTLC multi-sauts}
+\label{sec:ch9-bcc-htlc}
+
+Lorsque des n\oe{}uds souverains autonomes $u$ et $v$ échangent des surplus d'électricité, du bois d'{\oe}uvre, des pièces de fonderie ou du gardiennage de guilde au sein d'une fédération biorégionale comme celle du bassin du Saint-Laurent, ils ne compensent jamais à travers une banque centrale ni un grand livre mondial de jetons. Ils règlent leurs échanges par des \textbf{Canaux bilatéraux de compensation par paires (\texttt{PairwiseBccChannel})} régis par la loi stricte de conservation à somme nulle :
+\begin{equation}
+B_{u \to v}(\tau) + B_{v \to u}(\tau) = 0, \qquad -C_{u \to v} \le B_{u \to v}(\tau) \le +C_{v \to u}
+\label{eq:ch9-bcc-zero-sum}
+\end{equation}
+libellés en microjoules entiers (\texttt{\_uj}) d'exergie incorporée ou nette vérifiée à l'intérieur de fenêtres de crédit d'entraide bilatéralement ratifiées $[-C_{u \to v}, +C_{v \to u}]$ (par défaut $200\,\mathrm{MJ} = \texttt{200'000'000'000'000LL uJ}$).
+
+\begin{enumerate}
+    \item \textbf{Reçus de livraison en deux phases vérifiés par capteurs :} La Phase~1 bloque un engagement en transit en microjoules lorsque le N\oe{}ud~$u$ expédie du fret physique ou de l'énergie. La Phase~2 finalise le basculement de solde $B_{u \to v}(\tau^+) = B_{u \to v}(\tau) + \Delta E_{\mathrm{verified},\mathrm{uJ}}$ uniquement lorsque le compteur de livraison ou la balance de réception de Couche~2 du N\oe{}ud~$v$ retourne un reçu d'arrivée physique signé par \texttt{ATECC608A}, $\sigma_{\mathrm{delivery}}$.
+    \item \textbf{Contrats à verrouillage temporel haché en chaîne multi-sauts (HTLC) :} Sur des routes multi-sauts du protocole à vecteur de chemin biorégional (BPVP) $A \to B \to C$ (\texttt{col-meshd}), le règlement atomique est garanti par verrou de hachage $H(S) = \mathrm{SHA256}(S)$ et des verrous temporels HLC strictement décroissants ($\Delta t_{A \to B} > \Delta t_{B \to C}$). Lorsque la livraison physique est vérifiée par capteurs à la destination $C$, la préimage $S$ remonte en cascade $C \to B \to A$, réglant atomiquement chaque saut \texttt{BCC} par paires.
+    \item \textbf{Compensation non monétaire, Jubilé des communs et cadre juridique québécois et canadien :} Les canaux portent zéro intérêt, ne peuvent être ni négociés ni titrisés, et se soldent par livraison physique contre-saisonnière, dépêche de main-d'{\oe}uvre de guilde ou par un \textbf{Jubilé des communs} ratifié en congrès de bassin versant à la suite de chocs écologiques majeurs (\texttt{Scénario Upsilon}, tel qu'un épisode de grand verglas). Parce que \texttt{col-storaged} n'exerce aucun courtage commercial, mutualise les coûts internes à prix coûtant au sein de \textbf{coopératives de solidarité et de travail} régies par la \textit{Loi sur les coopératives} (\texttt{RLRQ, c. C-67.2}) et la \textit{Loi sur l'économie sociale} (\texttt{RLRQ, c. E-1.1.1}) ou de \textbf{Fiducies d'utilité sociale} (\texttt{FUS}, \texttt{art. 1270--1298 C.c.Q.}), s'inscrit dans la tradition québécoise du \textbf{Réseau des \textit{Accorderies}} et de la \textbf{Caisse d'économie solidaire Desjardins} (cantonnant tout flux fiduciaire éventuel sur \texttt{VLAN~40}), impose une \textbf{inconvertibilité fiduciaire stricte} hors du champ d'application de l'\textbf{\textit{Autorité des marchés financiers} (\texttt{AMF})} et de la \textit{Loi sur les valeurs mobilières} (\texttt{RLRQ, c. V-1.1}) --- en cohérence avec la doctrine comparative nord-américaine sur les contrats d'investissement \parencite{howey1946,reves1990} ---, protège la liberté d'association garantie par l'\textbf{\texttt{art. 3} de la Charte québécoise (\texttt{RLRQ, c. C-12}) et l'\texttt{art. 2d} de la Charte canadienne}, et assure une minimisation ainsi qu'une non-existence mathématique des identités personnelles conformes à la \textbf{\texttt{Loi 25} (\texttt{RLRQ, c. P-39.1})} (en parallèle comparatif avec la jurisprudence constitutionnelle sur l'anonymat associatif \parencite{naacp1958}), il demeure structurellement étranger au courtage commercial, à l'émission de valeurs mobilières et à la déclaration de troc commercial.
+\end{enumerate}
+
+\begin{lstlisting}[language=C++,caption={Règlement à somme nulle \texttt{PairwiseBccChannel}, engagement conditionnel HTLC multi-sauts et invariant \texttt{AttemptTokenizeBaselineCare() == false} dans \texttt{col-storaged}.},label={lst:ch9-bcc-engine}]
+#pragma once
+#include <cstdint>
+#include <limits>
+
+namespace collective::l3 {
+
+struct alignas(8) PairwiseBccChannel {
+    int64_t  balance_u_to_v_uj{0};                       // [0..7]   Solde net noeud u vs v (uJ)
+    int64_t  balance_v_to_u_uj{0};                       // [8..15]  Solde net noeud v vs u (uJ)
+    int64_t  credit_limit_u_to_v_uj{200'000'000'000'000LL}; // [16..23] Fenetre d'entraide 200 MJ
+    int64_t  credit_limit_v_to_u_uj{200'000'000'000'000LL}; // [24..31] Fenetre d'entraide 200 MJ
+    uint64_t peer_did_hash{0};                           // [32..39] Empreinte identite noeud pair (40B)
+};
+static_assert(sizeof(PairwiseBccChannel) == 40, "PairwiseBccChannel must be exactly 40 bytes.");
+
+[[nodiscard]] constexpr bool SettlePairwiseBccTransfer(
+    PairwiseBccChannel& ch,
+    uint64_t transfer_uj) noexcept {
+    if ((ch.balance_u_to_v_uj + ch.balance_v_to_u_uj) != 0) {
+        return false; // Precondition de somme nulle violee
+    }
+    if (transfer_uj > static_cast<uint64_t>(std::numeric_limits<int64_t>::max()) ||
+        ch.credit_limit_u_to_v_uj < 0 || ch.credit_limit_v_to_u_uj < 0) {
+        return false;
+    }
+    const int64_t delta_uj = static_cast<int64_t>(transfer_uj);
+    if (delta_uj > 0 && ch.balance_u_to_v_uj > (std::numeric_limits<int64_t>::max() - delta_uj)) {
+        return false;
+    }
+    const int64_t next_u_to_v = ch.balance_u_to_v_uj + delta_uj;
+    const int64_t next_v_to_u = ch.balance_v_to_u_uj - delta_uj;
+    if (next_u_to_v > ch.credit_limit_u_to_v_uj || (-next_v_to_u) > ch.credit_limit_v_to_u_uj) {
+        return false; // Depasse la fenetre bilaterale de credit d'entraide
+    }
+    ch.balance_u_to_v_uj = next_u_to_v;
+    ch.balance_v_to_u_uj = next_v_to_u;
+    return (ch.balance_u_to_v_uj + ch.balance_v_to_u_uj) == 0;
+}
+
+/**
+ * @brief Invariant constitutionnel de non-commensurabilite (CCI-2) :
+ * Les soins et la survie de base R0 ne peuvent jamais etre jetonises ni factures en credits BCC.
+ */
+[[nodiscard]] constexpr bool AttemptTokenizeBaselineCare(uint16_t care_category = 0) noexcept {
+    (void)care_category;
+    return false;
+}
+
+} // namespace collective::l3
+\end{lstlisting}

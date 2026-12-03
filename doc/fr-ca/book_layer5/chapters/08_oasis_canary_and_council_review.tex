@@ -1,0 +1,297 @@
+\chapter{Oasis (\texttt{Couche 1b}) en pratique : faits saillants de gouvernance, audit du Conseil des spécialistes et évolution}
+\label{ch:l5-oasis-council}
+
+\epigraph{Les bonnes institutions ne sont jamais conçues dans le vide pour être parachutées d'un bloc sur une communauté ; elles se forgent de manière itérative là où les règles formelles se frottent au réel vivant, pourvu que nous ayons l'humilité de mettre nos hypothèses à l'épreuve sans danger avant d'y engager des vies humaines.}{---Adapté de \textcite{ostrom1990} et \textcite{grieves2014digital}}
+
+Les protocoles de gouvernance sont notoirement faciles à idéaliser dans des livres blancs et notoirement fragiles lorsqu'ils sont confrontés aux frottements quotidiens du monde matériel. Une cérémonie de signature à seuil qui omet la vérification des signataires en double autorise silencieusement l'auto-attribution ; un fichier JSON d'atténuation de la confiance sérialisé en virgule flottante IEEE-754 dérive entre architectures matérielles hétérogènes ; un tableau de bord diagnostique HTTP jumelé à un point de terminaison commode de «~commande développeur~» ouvre accidentellement une porte dérobée administrative non authentifiée contournant tout le processus démocratique ; et une table de flux de travail statique bâtie pour quatre tâches tutorielles s'effondre dès qu'un nœud de quartier montréalais passe à l'échelle de centaines de machines à états simultanées en agroforesterie, cuisine collective, petite enfance et micro-réseau électrique.
+
+Tout au long de la maturation de La Pile Souveraine, \textbf{Oasis (\texttt{Layer 1b})}---notre diorama 3D \textit{low-poly} et banc d'essai déterministe \textit{Software-in-the-Loop} (SITL) instancié sur la parcelle de référence du \textbf{Lot~402} (dans une ruelle verte de Rosemont--La Petite-Patrie à Montréal)---a servi de miroir honnête où les abstractions de gouvernance de la Couche~5 rencontrent le silicium C++20 en exécution. Ce chapitre final de la Partie~I jette un pont entre la théorie formelle des chapitres~\ref{ch:l5-bilateral-membrane} à~\ref{ch:l5-sanctuary-justice} et la base de code vivante telle qu'elle s'exécute aujourd'hui. Nous établissons d'abord le cloisonnement constitutionnel entre Oasis (\texttt{Layer 1b}) et les logements physiques (\texttt{Layer 1a}). Nous parcourons ensuite \textbf{sept réalisations fonctionnelles de la Couche~5} qui tournent déjà de bout en bout à travers \texttt{col-kmsd}, \texttt{SharedStackRuntime}, \texttt{col-gatewayd}, \texttt{col-swarmd} et \texttt{col-execd}. Troisièmement, nous présentons les conclusions complètes de l'\textbf{Audit du Conseil d'Architecture à Cinq Spécialistes de la Couche~5}, qui diagnostique \textbf{huit plafonds d'exécution concrets} dans le prototype actuel---avec chemins de fichiers exacts, numéros de lignes et agencements mémoire---assortis de correctifs C++20 en virgule fixe ratifiés pour la v3.1. Enfin, nous traçons la feuille de route d'ingénierie en quatre jalons qui élève \texttt{col-kmsd} de sa graine du Lot~402 vers la pleine souveraineté à l'échelle des milliers de flux de travail du bassin versant du Saint-Laurent.
+
+\section{Démarcation constitutionnelle SITL et porte du Scénario Zéro}
+\label{sec:ch8-sitl-demarcation}
+
+Comme établi dans \texttt{docs/BOOK\_TEAM\_DRIFT\_REPORT.md} et le Volume~1 (\textit{System Call : Montréal Grise}), Oasis (\texttt{Layer 1b}) n'est \textit{jamais} un miroir de surveillance qui ingère les capteurs en direct d'un foyer habité, ni une «~interface transitionnelle~» ludifiée brouillant le jeu avec des obligations juridiques réelles \parencite{zuboff2019}. Oasis est plutôt un banc d'essai synthétique émettant strictement vers l'extérieur et un studio de prospective écologique (Système~4 du VSM) :
+\begin{enumerate}
+\item Chaque trame synthétique de télémétrie ou de promotion de confiance émise par Oasis porte l'octet de provenance \texttt{QUALITY\_SIMULATED = 0x01} (\texttt{uhai\_ring\_buffer.hpp}), que \texttt{HardwareAirgapFilter::Evaluate()} dans \texttt{col-telemetryd} rejette sans condition (\texttt{DROPPED\_SIMULATED\_SECURITY\_VIOLATION}) avant qu'aucun relais physique de Couche~1a ne puisse s'actionner (exigeant \texttt{QUALITY\_HARDWARE\_ROOT = 0x02} signé par une véritable puce \texttt{ATECC608A}).
+\item Inversement, en vertu du Scénario~Zéro (\texttt{src/daemons/col-execd/execd\_self\_host.hpp}, lignes~135--172), \texttt{VerifySoftwareReleasePipeline()} bloque toute mise à niveau de \texttt{col-kmsd} ou de \texttt{col-execd} à moins que \textbf{trois compilateurs matériels indépendants} (\texttt{x86\_64}, \texttt{aarch64}, \texttt{riscv64}) ne produisent des condensats SHA-256 bit à bit identiques, que \texttt{floating\_point\_opcodes\_in\_l3\_l5 == 0}, qu'un Gardien ou une Gardienne humaine cosigne la version (\texttt{human\_steward\_co\_signed == true}), et que le candidat passe $\ge 10\,000$ pas déterministes d'immersion fantôme dans Oasis sans aucune panique d'invariant.
+\end{enumerate}
+
+\section{Sept percées fonctionnelles de Couche 5 en production sur le Lot 402}
+\label{sec:ch8-working-highlights}
+
+Avant de braquer le microscope du Conseil des spécialistes sur les limites actuelles du prototype, il importe de reconnaître tout ce que la vision constitutionnelle de la Couche~5 exécute déjà proprement en C++20 et en JSON-LD au sein du dépôt.
+
+\subsection{Fait saillant 1 : Droits de base en virgule fixe et statut protégé par les boucliers de soin}
+
+Dans \texttt{src/daemons/\allowbreak col-kmsd/\allowbreak kms\_assimilation.hpp} (lignes~350--484) et \texttt{core/5\_governance/\allowbreak policies/\allowbreak stage1\_baseline\_and\_envelopes.json}, le code actif met en œuvre des structures alignées sur ligne de cache, propres face à \texttt{-Wpadded} et sans aucun flottant pour garantir la dignité constitutionnelle et la progression civique :
+\begin{itemize}
+\item \texttt{BaselineExistenceEntitlement} (16~octets, \texttt{alignas(8)}) : Code en dur les garanties inconditionnelles de survie \texttt{RING\_R0\_CONSTITUTIONAL} en unités SI entières (\texttt{daily\_hearth\_kcal = 2200U}, \texttt{warm\_shower\_and\_heating\_mk = 293150U} [$20{,}0\,^\circ\mathrm{C}$, vital contre les hivers québécois à $-25\,^\circ\mathrm{C}$], eau potable, assainissement, soins d'urgence aigus et accès à l'Agora ouverte).
+\item \texttt{CitizenGovernanceStanding} (72~octets, \texttt{alignas(8)}) et \texttt{EvaluateCitizenBurnAndGovernance()} : Ramène à zéro la ponction mensuelle héritée en monnaie fiduciaire pour l'épicerie (\texttt{45000} cents, soit $450{,}00\,\$\,\mathrm{CAD}$) et les services publics comme Hydro-Québec (\texttt{22000} cents, soit $220{,}00\,\$\,\mathrm{CAD}$) dès qu'un ménage adhère au socle commun local ; suit le statut entier en points de base à travers le cycle \texttt{Learn -> Work -> Govern} ; gèle la décroissance exponentielle par demi-vie (\texttt{HALF\_LIFE\_TICKS = 31536000ULL}) chaque fois que \texttt{care\_leave\_shield\_active} est vrai ; et conditionne la cosignature de domaine à \texttt{(reputation\_wealth\_bp >= 2500U) \&\& holds\_domain\_credential}.
+\end{itemize}
+
+\subsection{Fait saillant 2 : Assimilation des nouveaux arrivants en trois étapes ($R_6 \to R_3 \to R_1$) avec $B_t$ inviolable}
+
+Dans \texttt{KmsAssimilationEngine} (\texttt{kms\_assimilation.hpp:71--337}), les cohortes qui arrivent en situation de crise ou d'exil climatique intègrent l'anneau \texttt{RING\_R6\_UNVERIFIED\_MIGRANT} avec \texttt{has\_bt\_survival\_floor = true}, zéro exposition de crédit sur les Canaux de compensation bilatéraux (\texttt{BCC}) et zéro poids de vote. La promotion vers \texttt{RING\_R3\_PROBATIONARY\_RESIDENT} applique un verrou explicite contre la promotion passive exigeant \textit{à la fois} $\ge 7$ jours consécutifs d'abri et une contribution vérifiée par Preuve de Travail Thermodynamique, émettant un événement binaire \texttt{TrustRingPromotionEvent} de 32~octets (enveloppé dans un \texttt{SpscRingSlot} de 64~octets sur ligne de cache) sur \texttt{/uhai\_trust\_promotions}. Fait crucial, \texttt{RecordBehavioralRegressionOrConflict()} gèle la promotion d'anneau et déclenche une médiation réparatrice (inspirée de l'approche \textit{Équijustice}) tout en \textit{préservant sans condition} \texttt{has\_bt\_survival\_floor = true}. L'étape~3 vers \texttt{R1} (\texttt{ExecuteFrostStewardVouchCeremony()}) dédoublonne les \texttt{DID} signataires, rejette l'auto-cautionnement et impose $\ge 30$ jours sans conflit en \texttt{R3} ainsi qu'au moins $2$ cosignataires Gardien(ne)s \texttt{R1} distincts.
+
+\subsection{Fait saillant 3 : Genèse vierge et réadaptation dynamique des politiques d'actifs}
+
+Dans \texttt{src/stack/shared\_stack\_runtime.hpp} (lignes~661--698, 1205--1361 et 3663--4157), le Lot~402 démarre au Jour~1 avec des vecteurs de flux et de tâches vides (\texttt{workflows\_.clear(); tasks\_.clear();}) et quatre dossiers d'actifs de Couche~5 non ratifiés (\texttt{dec:pea\_cultivation}, \texttt{dec:pea\_soup\_hearth}, \texttt{dec:poultry\_and\_soil}, \texttt{dec:garage\_l7\_woodwork}, couvrant la culture de pois secs du Québec, la soupe aux pois jaunes au foyer, les poules rustiques et le sol, ainsi que l'atelier de menuiserie Couche~7). C'est uniquement lorsque le Gardien ou la Gardienne ratifie ou adapte les paramètres \texttt{SourcingMode}, \texttt{DistributionPolicy} et \texttt{TaskReleaseRing} d'un \texttt{L5GovernedAsset} que \texttt{EnsureWorkflowsSpawnedForAsset()} instancie le cycle de vie BPMN lié et propage la visibilité \texttt{R1\_PEER\_CLUSTERS} aux tâches non assignées---tandis que \texttt{DefineNewMeshNeed()} permet la création à chaud de nouveaux besoins communautaires gouvernés.
+
+\subsection{Fait saillant 4 : Membrane en lecture seule \texttt{HTTP 405} et compilation descendante en U-Turn}
+
+Dans \texttt{src/daemons/col-gatewayd/gateway\_server.hpp} (lignes~545--625 et 1351--1443), \texttt{GatewayServer::HandleRequest()} applique l'Invariant~7 de La Pile Souveraine sur les chemins diagnostiques : toute requête \texttt{POST}, \texttt{PUT}, \texttt{PATCH} ou \texttt{DELETE} visant \texttt{/api/v1/l4/*} retourne \texttt{HTTP 405} (\texttt{L4\_IS\_STRICTLY\_READ\_ONLY\_NO\_MUTATIONS}) et visant \texttt{/api/v1/l5/*} retourne \texttt{HTTP 405} (\texttt{L5\_GOVERNANCE\_IS\_READ\_ONLY}). Les approbations humaines légitimes entrent par \texttt{POST /api/v1/l6/intent}, calculent un \texttt{intent\_cid} SHA-256 et poussent un paquet \texttt{GovernanceResolutionPacket} de 416~octets sur \texttt{/uhai\_l5\_resolutions}.
+
+\subsection{Fait saillant 5 : Sas de vie privée pour grappe solo à 4 nœuds vs essaim \texttt{BCC} à somme nulle sur l'anneau~1}
+
+\texttt{SharedStackRuntime::SetExternalR1SwarmEnabled()} (lignes~930, 1040--1074) place par défaut le Lot~402 en mode privé \texttt{SOLO\_STEWARD\_4\_NODE\_CLUSTER} afin que les voisins autonomes dans \texttt{col-swarmd} (\texttt{swarm\_engine.hpp:250--377}) ne réclament jamais silencieusement des tâches domestiques. Désactiver la fédération externe rappelle immédiatement les tâches \texttt{RELEASED\_TO\_R1\_PEERS} sous l'intendance locale, tandis que les complétions actives entre pairs de l'anneau~1 se règlent via \texttt{L3PeerBccRecord} (\texttt{shared\_stack\_runtime.hpp:794--883}), vérifiant la conservation entière exacte des microjoules (\texttt{balance\_local\_to\_peer\_uj + balance\_peer\_to\_local\_uj == 0}) dans des bornes symétriques de crédit de confiance de $200\,\mathrm{MJ}$.
+
+\subsection{Fait saillant 6 : Paquets de gouvernance UHAI alignés sur cache et vetos de conscience du studio}
+
+Dans \texttt{core/1\_simulation/src/uhai/uhai\_ring\_buffer.hpp} (lignes~218--390), les structures binaires SPSC de gouvernance---\texttt{UpwardYieldPacket} (456~o), \texttt{GovernanceResolutionPacket} (416~o), \texttt{L5GovernanceTelemetry} (64~o), \texttt{TreatyRatificationPayload} (280~o) et \texttt{TrustRingPromotionEvent} (32~o)---imposent à la compilation les assertions \texttt{sizeof}, \texttt{is\_standard\_layout\_v} et \texttt{is\_trivially\_copyable\_v}. Parallèlement, \texttt{EvaluateStudioVetoAndSbomDag()} et \texttt{ResolveRecursiveBomNode()} dans \texttt{execd\_self\_host.hpp} appliquent le \texttt{Protocole de Refus} contre les interfaces manipulatrices (\textit{dark patterns}) et ne cèdent vers le haut (\texttt{Gate\_L7\_GPO\_Procurement}) qu'après épuisement du stock local de niveau~1 et des échanges \texttt{BCC} de l'anneau~1 (niveau~2).
+
+\subsection{Fait saillant 7 : Filtrage de capacités dans Oasis et modestie épistémique du \texttt{VirtualPinBus}}
+
+Dans Oasis (\texttt{affordance\_system.hpp:150--359} et \texttt{virtual\_pin\_bus.hpp:60--153}), \texttt{QueryEntityAffordances()} autorise toujours les actions non destructives \texttt{look}/\texttt{inspect} tout en verrouillant les affordances d'outils physiques derrière \texttt{required\_capability\_tag}, et \texttt{VirtualPinBus} renvoie \texttt{DENIED\_NO\_L2\_SENSOR} dès qu'un transducteur n'a pas encore été branché physiquement---basculant dynamiquement les étapes BPMN entre l'observation qualitative humaine et l'exécution automatisée de Couche~2 via des enveloppes de cultivars JSON-LD (\texttt{fabaceae\_cultivars.jsonld}, adaptées aux cultivars nordiques et aux \textit{Trois Sœurs} de \textit{Tiohtià:ke}).
+
+\section{Audit du Conseil des cinq spécialistes : huit plafonds du prototype et correctifs}
+\label{sec:ch8-council-audit}
+
+C'est précisément parce que ces sept mécanismes fonctionnent concrètement sur le Lot~402 que notre Conseil d'Architecture à Cinq Spécialistes a pu auditer le dépôt ligne par ligne et cerner \textbf{huit plafonds structurels} séparant le prototype actuel de la pleine souveraineté de production v3.1 (résumés au Tableau~\ref{tab:ch8-council-ceilings}).
+
+\begin{table}[htbp]
+\centering
+\caption{Synthèse de l'audit du Conseil de Couche~5 à cinq spécialistes sur Oasis et \texttt{col-kmsd}}
+\label{tab:ch8-council-ceilings}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}clll@{}}
+\toprule
+\textbf{\#} & \textbf{Plafond du prototype et emplacement source exact} & \textbf{Responsable au Conseil} & \textbf{Correctif d'ingénierie ratifié v3.1} \\
+\midrule
+C1 & Champs \texttt{float}/\texttt{double} dans \texttt{kms\_assimilation.hpp:45--47} et \texttt{trust\_gates.json} & Systèmes déterministes & Entiers SI 64 bits purs (\texttt{uJ}, \texttt{bp}, \texttt{cents}) + table LUT sous-linéaire \\
+C2 & Cerveau divisé \texttt{col-kmsd/main.cpp:127} vs \texttt{SharedStackRuntime} en RAM & Systèmes déterministes & Boucle événementielle unifiée \texttt{col-kmsd} sur \texttt{l4\_l5} et \texttt{l5\_l6.sock} \\
+C3 & Contournement \texttt{POST /api/v1/command} (\texttt{gateway\_server.hpp:673}) et TCP brut & Systèmes déterministes & Sceller le RPC commande ; TLS~1.3 + \texttt{/api/v1/l6/intent} signé seul \\
+C4 & «~FROST~» sur vecteurs de chaînes, zéro \texttt{BBS+}/BKT, caps tout-ouvert Oasis & Enclave cryptographique & \texttt{ATECC608A} PKCS\#11, \texttt{FROST} Schnorr, SMT \texttt{BBS+}, \texttt{ClaimHandle} 24~o \\
+C5 & Fuites globales \texttt{did:mesh:lot402} et compteur UI statique \texttt{dijkstra: 148} & Graphes et routage & \texttt{did:peer} par paire, EigenTrust fixe ($\alpha=1500\,\mathrm{bp}$), \texttt{BPVP} à 4 RIB \\
+C6 & Chaînes \texttt{if/else} pois/soupe codées en dur et dérive ID JSON/C++ & Concurrence polycentrique & AST \texttt{PolicyBundle\_CID} adressé par contenu et coalesceur \textit{single-flight} \\
+C7 & Mutation sur place sans version et \texttt{SafeHarbor} cosmétique dans le DOM & Éthique et jurisprudence & Drain d'époque de politique, \texttt{SafeHarbor} ZK $<500\,\mathrm{ms}$, Quarantaine Passive \\
+C8 & \texttt{required\_skill\_vc} non vérifié dans \texttt{SwarmEngine} et parité soins absente & Éthique et concurrence & Masque binaire \texttt{ClaimHandle} obligatoire + parité \texttt{disability\_flare\_shield} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{Plafond 1 : Dérive en virgule flottante IEEE-754 et divergence de la formule linéaire de statut}
+
+\paragraph{Diagnostic d'audit.}
+Bien que \texttt{scn\_zero\_daemons\_manifest.jsonld} (ligne~95) impose zéro code opération en virgule flottante dans \texttt{col-kmsd}, la section d'assimilation antérieure de \texttt{src/daemons/col-kmsd/kms\_assimilation.hpp} intègre encore \texttt{double bcc\_credit\_limit\_ec} (ligne~45), \texttt{double voting\_weight} (ligne~46) et \texttt{float verified\_sweat\_equity\_mj} (ligne~47), aux côtés de champs \texttt{float} dans \texttt{TrustRingPromotionEvent} (\texttt{uhai\_ring\_buffer.hpp:367}) et de flottants JSON (\texttt{0.85}, \texttt{1.85}, \texttt{150.0}) dans \texttt{trust\_gates.json} et \texttt{polycentric\_asset\_policies.json}. De plus, \texttt{stage1\_baseline\_and\_envelopes.json} (ligne~26) déclare \texttt{"sublinearCapBp": 8000}, alors que \texttt{EvaluateCitizenBurnAndGovernance()} (lignes~453--466) calcule une somme linéaire plafonnée à \texttt{10000ULL}.
+
+\paragraph{Correctif ratifié v3.1.}
+Remplacer chaque champ \texttt{float}/\texttt{double} restant dans \texttt{kms\_assimilation.hpp}, \texttt{uhai\_ring\_buffer.hpp} et les catalogues JSON de Couche~5 par des microjoules entiers 64~bits exacts (\texttt{36,000,000,000ULL uJ} $= 36\,\mathrm{MJ}$), des cents entiers et des points de base (\texttt{bp}), et évaluer le statut logarithmique concave par une approximation entière combinant largeur binaire et table de correspondance, plafonnant le statut personnel à \texttt{8000 bp} et la part de vote d'un(e) Gardien(ne) unique en chambre à $\le 800\,\mathrm{bp}$ ($8\,\%$; Listage~\ref{lst:ch8-fixedpoint-assimilation}).
+
+\begin{lstlisting}[language=C++,caption={Correctif sans flottants v3.1 de \texttt{MigrantAssimilationStateV31} avec parité handicap et soin (Plafonds 1 et 8).},label={lst:ch8-fixedpoint-assimilation}]
+#include <cstdint>
+
+namespace collective::l5 {
+
+struct alignas(8) MigrantAssimilationStateV31 {
+    uint64_t pairwise_did_hash{0};          // Hash SipHash/BLAKE3 did:peer non correlable (8 o)
+    uint64_t wave_id{0};                    // Identifiant de cohorte humanitaire (8 o)
+    uint64_t last_transition_hlc{0};        // Horodatage HLC monotone (8 o)
+    uint64_t verified_potw_sweat_uj{0};     // Microjoules entiers purs (36 MJ = 36e9 uJ) (8 o)
+    int64_t  bcc_credit_limit_uj{0};        // R6=0, R3=90e9 uJ, R1=360e9 uJ (8 o)
+    uint32_t commons_vote_weight_bp{0};     // R6/R3=0 bp, R1=10000 bp (1p1v) (4 o)
+    uint32_t unresolved_mediations{0};      // Compteur de cercles reparateurs ouverts (4 o)
+    uint16_t sheltered_days_consecutive{0}; // Continuite d'homeostasie L3 (2 o)
+    uint16_t days_in_r3_consecutive{0};     // Continuite de residence en R3 (2 o)
+    uint8_t  current_ring{6U};              // 6=R6, 3=R3, 1=R1 (1 o)
+    uint8_t  regression_frozen{0U};         // Gele l'avance d'anneau; JAMAIS B_baseline (1 o)
+    uint8_t  disability_or_care_shield{0U}; // Porte de parite adaptative Tau/Sigma (1 o)
+    uint8_t  has_bt_survival_floor{1U};     // Inviolable : invariant == 1U toujours (1 o)
+    uint8_t  bbs_plus_vc_issued{0U};        // Drapeau d'attestation BLS12-381 verifiee (1 o)
+    uint8_t  reserved_pad[7]{0};            // Alignement explicite en queue sur 8 octets (7 o)
+};
+static_assert(sizeof(MigrantAssimilationStateV31) == 64,
+              "MigrantAssimilationStateV31 must fit in one 64-byte cache line.");
+
+[[nodiscard]] constexpr bool CanPromoteR6ToR3(
+    const MigrantAssimilationStateV31& s) noexcept
+{
+    constexpr uint64_t kReqPotwUj = 36'000'000'000ULL; // Exactement 36,0 MJ en uJ
+    if (s.current_ring != 6U || s.regression_frozen != 0U || s.unresolved_mediations > 0U) {
+        return false;
+    }
+    const bool work_or_parity_met =
+        (s.verified_potw_sweat_uj >= kReqPotwUj) || (s.disability_or_care_shield != 0U);
+    return (s.sheltered_days_consecutive >= 7U) && work_or_parity_met;
+}
+
+} // namespace collective::l5
+\end{lstlisting}
+
+\subsection{Plafond 2 : Cerveau divisé entre le démon \texttt{col-kmsd} et \texttt{SharedStackRuntime}}
+
+\paragraph{Diagnostic d'audit.}
+Dans \texttt{src/daemons/col-kmsd/main.cpp} (lignes~127--136), le mode démon continu ne scrute actuellement que \texttt{/uhai\_migration\_waves} toutes les $100\,\mathrm{ms}$, n'exécutant son test complet d'assimilation en 3~étapes que lorsqu'il est invoqué avec \texttt{--once} (lignes~95--123). Pendant ce temps, \texttt{col-gatewayd} (\texttt{gateway\_server.hpp:1553}) et \texttt{col-swarmd} (\texttt{col-swarmd/main.cpp:90}) instancient chacun des copies privées et déconnectées de \texttt{SharedStackRuntime} dans leurs propres espaces d'adressage sans appeler \texttt{col-kmsd}.
+
+\paragraph{Correctif ratifié v3.1.}
+Consolider l'ensemble de l'état faisant autorité en Couche~5---politiques, statut, graphe de confiance et capacités---dans le processus unique \texttt{col-kmsd} adossé à \texttt{/var/lib/collective/l5/vault.enc}, en desservant \texttt{col-execd} sur \texttt{l4\_l5.sock} et \texttt{col-commonsd}/\texttt{col-gatewayd} sur \texttt{l5\_l6.sock} au moyen d'une boucle événementielle non bloquante \texttt{epoll}/\texttt{kqueue}, tout en réservant \texttt{SharedStackRuntime} strictement comme harnais SITL embarqué monobinaire pour les tests unitaires et les aperçus WebAssembly dans le navigateur.
+
+\subsection{Plafond 3 : Absence de sockets \texttt{SOCK\_SEQPACKET} et contournement \texttt{/api/v1/command}}
+
+\paragraph{Diagnostic d'audit.}
+Bien que \texttt{gateway\_server.hpp} rejette correctement \texttt{POST /api/v1/l5/*} avec \texttt{HTTP 405} (à l'exception d'une porte dérobée de test héritée \texttt{is\_legacy\_sprint10\_l5\_test} aux lignes~575--581 correspondant à \texttt{"did:mesh:node01"}), les lignes~673--674 et 1014--1029 exposent un RPC non authentifié \texttt{POST /api/v1/command} sur TCP \texttt{AF\_INET} en clair qui appelle directement \texttt{stack\_runtime\_.DispatchJsonCommand(req.body)}---permettant à tout client TCP local d'approuver des décisions de Couche~5 ou d'achever des tâches de Couche~4 sans U-Turn de Couche~6 ni signature. Qui plus est, \texttt{HandleL6Intent()} (lignes~1383--1418) résout \texttt{pending\_yields\_.front()} par recherche de sous-chaîne sans vérifier le \texttt{yield\_id} cible ni dépiler la file.
+
+\paragraph{Correctif ratifié v3.1.}
+Supprimer \texttt{is\_legacy\_sprint10\_l5\_test} et exclure par compilation \texttt{POST /api/v1/command} de toute compilation hors SITL (\texttt{\#if defined(OASIS\_SITL\_DEV\_HARNESS)}), imposer TLS~1.3 sur le port~8443 du VLAN~30, remplacer le balayage par sous-chaîne par une recherche stricte sur \texttt{yield\_id} validée par schéma suivie d'un \texttt{erase()}, et lier de véritables descripteurs \texttt{AF\_UNIX} \texttt{SOCK\_SEQPACKET} à \texttt{/run/collective/ipc/l4\_l5.sock} et \texttt{l5\_l6.sock}.
+
+\subsection{Plafond 4 : Signatures factices, absence de \texttt{ClaimHandle}/BKT et capacités tout-ouvert au démarrage}
+
+\paragraph{Diagnostic d'audit.}
+\texttt{ExecuteFrostStewardVouchCeremony()} (\texttt{kms\_assimilation.hpp:277--292}) vérifie présentement \texttt{unique\_signers.size() >= 2} sur de simples chaînes de caractères sans mathématique Schnorr à seuil ; \texttt{GovernanceResolutionPacket::ed25519\_signature[64]} est laissé rempli de zéros (\texttt{gateway\_server.hpp:1397}) ; les structures \texttt{ClaimHandle} de 24~octets et BKT entières ne sont pas encore câblées dans \texttt{src/} ; et \texttt{OasisApplication::Initialize()} (\texttt{oasis\_application.hpp:486--494}) accorde sans condition les 16~chaînes de capacité à \texttt{steward\_caps\_} dès le démarrage.
+
+\paragraph{Correctif ratifié v3.1.}
+Câbler la vérification \texttt{FROST} à 2~rondes sous \texttt{libsodium}/Ristretto255, les preuves à divulgation sélective BLS12-381 \texttt{BBS+} face à l'accumulateur SMT 256~bits, et la frappe PRF HMAC-SHA256 sur \texttt{ATECC608A} des \texttt{ClaimHandle} de 24~octets (chapitre~\ref{ch:l5-trust-rings}). Dans Oasis \texttt{Layer 1b}, initialiser \texttt{steward\_caps\_} uniquement avec les balises d'observation de base et domestiques du Jour~1, en déverrouillant progressivement \texttt{WOODSHOP\_JOINERY}, \texttt{HVDC\_HOTWORK} et les contacteurs de fonderie à mesure que la personne acquiert la maîtrise BKT entière ($P(L_t) \ge 9\,500\,\mathrm{bp}$) et les validations 3-sur-3 de la guilde.
+
+\subsection{Plafond 5 : Fuites globales \texttt{did:mesh:*} et absence d'implémentation \texttt{BPVP}/EigenTrust}
+
+\paragraph{Diagnostic d'audit.}
+Tandis que \texttt{kms\_assimilation.hpp} génère des \texttt{did:peer:migrant:*}, \texttt{shared\_stack\_runtime.hpp} (lignes~1129, 2758--2785) et \texttt{trust\_gates.json} embarquent encore des chaînes corrélables au lot \texttt{did:mesh:lot402:steward}, et \texttt{governance\_manager.js} (ligne~74) affiche un compteur d'interface statique \texttt{dijkstra\_Evaluations: 148} sans graphe C++ ni moteur \texttt{BPVP}.
+
+\paragraph{Correctif ratifié v3.1.}
+Restreindre \texttt{did:mesh:*} strictement aux ancres de routage des nœuds physiques tout en faisant pivoter toutes les attestations humaines et de parenté choisie vers des identifiants \texttt{did:peer} non corrélables par paire, et intégrer le moteur EigenTrust ancré en virgule fixe ($\alpha = 1\,500\,\mathrm{bp}$, convergence dynamique par résidu) et \texttt{BPVP} à 4~RIB directement dans \texttt{col-kmsd} (chapitres~\ref{ch:l5-trust-rings} et~\ref{ch:l5-bpvp-federation}).
+
+\subsection{Plafond 6 : Branchements pois-soupe codés en dur et dérive de schéma d'identifiants d'actifs}
+
+\paragraph{Diagnostic d'audit.}
+\texttt{SharedStackRuntime} code en dur des tests de chaînes pour \texttt{"dec:garage\_l7\_woodwork"} et 11~identifiants de tâches dans \texttt{ApplyPhysicalChoreographyOnTaskCompleted()} (lignes~2836--2977), tout en nommant les actifs \texttt{"asset:pea\_cultivation"} en C++ contre \texttt{"asset:backyard\_pea\_and\_mirepoix\_beds"} dans \texttt{core/5\_governance/templates/polycentric\_asset\_policies.json} (lequel n'est jamais chargé par le C++), et s'appuie sur une recherche JSON par sous-chaîne sans suivi d'accolades (\texttt{FindKeyValueStart}, ligne~250).
+
+\paragraph{Correctif ratifié v3.1.}
+Ingérer \texttt{polycentric\_asset\_policies.json} et les plans \texttt{*.jsonld} au démarrage via un analyseur JSON-LD canonique déterministe suivant la profondeur, en compilant chaque modèle de politique permanent en un AST \texttt{PolicyBundle\_CID} adressé par contenu et en fusionnant les remontées simultanées de rupture de stock par une table de hachage \textit{single-flight} \texttt{(resource\_cid, policy\_scope\_id)} afin que des centaines de flux s'exécutent sans un seul branchement C++ \texttt{if/else} propre au domaine.
+
+\subsection{Plafond 7 : Mutation de politique non versionnée, \texttt{SafeHarbor} cosmétique et «~coupe punitive~»}
+
+\paragraph{Diagnostic d'audit.}
+\texttt{ApplyGovernancePolicyToAsset()} (\texttt{shared\_stack\_runtime.hpp:3771--3831}) modifie des énumérations sur place sans versionnage d'époque de politique ni période de refroidissement ; \texttt{SafeHarborSeverance} n'existe que comme simulation DOM dans le navigateur (\texttt{governance\_manager.js:312--337}) ; et \texttt{GOVERNANCE\_SPEC.md} (ligne~16) ainsi que \texttt{trust\_gates.json} (ligne~13) mentionnent encore l'ancien \texttt{-1.0} de «~Social Slashing~» (pénalisation sociale punitive).
+
+\paragraph{Correctif ratifié v3.1.}
+Lier chaque bail de tâche actif à un couple immuable \texttt{(policy\_bundle\_cid, policy\_epoch)} afin que les mises à jour de politique drainent proprement les tâches en cours ; implémenter \texttt{SafeHarborSeverance} à la vitesse du noyau ($<500\,\mathrm{ms}$) à l'intérieur de \texttt{col-kmsd} (rotation des clés de serrure \texttt{Zêta} et injection de masques d'exclusion de co-ordonnancement ZK symétriques dans \texttt{L5ToL4ClaimCommand}, en cohérence au Québec avec la résiliation immédiate prévue à l'\texttt{art.~1974.1 C.c.Q.}) ; et remplacer définitivement toute coupe punitive par la \textbf{Quarantaine Passive} (qui coupe le crédit discrétionnaire et l'actionnement dangereux tout en préservant les $10\,000\,\mathrm{bp}$ de $B_{\mathrm{baseline}}$).
+
+\subsection{Plafond 8 : Attestations de compétence non vérifiées dans l'essaim et parité d'assimilation handicap}
+
+\paragraph{Diagnostic d'audit.}
+Bien que \texttt{L4TaskItem} déclare \texttt{required\_skill\_vc} (ligne~580), ni \texttt{CommitTaskToSteward()} ni \texttt{StepPeerClusterSwarm()} (\texttt{swarm\_engine.hpp:279}) ne vérifient que la personne réclamante détient une attestation vérifiable \texttt{SkillCredential} non révoquée avant d'accepter un travail ; parallèlement, \texttt{RecordLayer3HomeostasisAndPoTWAttestation()} exige $36\,\mathrm{MJ}$ d'apport physique cinétique sans vérifier le bouclier \texttt{disability\_flare\_shield} du Scénario~Tau.
+
+\paragraph{Correctif ratifié v3.1.}
+Appliquer l'opération binaire \texttt{(claim\_handle.capability\_mask \& task.required\_cap\_mask) == task.required\_cap\_mask} tant sur les engagements locaux des Gardiens que sur les réclamations entrantes des pairs \texttt{BPVP} de l'anneau~1 (Listage~\ref{lst:ch8-claim-gate}), et honorer la parité \texttt{disability\_or\_care\_shield} dans \texttt{CanPromoteR6ToR3()} (Listage~\ref{lst:ch8-fixedpoint-assimilation}).
+
+\begin{lstlisting}[language=C++,caption={Porte obligatoire de masque binaire de capacité et d'époque de politique pour les réclamations locales et de l'essaim R1 (Plafonds 7 et 8).},label={lst:ch8-claim-gate}]
+#include <cstdint>
+
+namespace collective::l5 {
+
+struct alignas(8) VersionedClaimGateInput {
+    uint64_t ephemeral_token_id{0};   // Jeton aveugle par PRF emis par col-kmsd (8 o)
+    uint64_t holder_cap_mask{0};      // Masque VC BBS+ verifie et non revoque (8 o)
+    uint64_t required_cap_mask{0};    // Exigence VC de securite/hygiene de la tache (8 o)
+    uint64_t claim_expiry_hlc{0};     // Borne de bail HLC adaptee a la distance (8 o)
+    uint64_t current_hlc{0};          // HLC du pas deterministe courant (8 o)
+    uint32_t handle_policy_epoch{0};  // Epoque de PolicyBundle_CID a l'emission (4 o)
+    uint32_t asset_policy_epoch{0};   // Epoque ratifiee courante de la politique d'actif (4 o)
+    uint16_t dijkstra_dist_bp{0};     // Cout de chemin de confiance (10000 bp = 1,0 saut) (2 o)
+    uint16_t max_allowed_dist_bp{0};  // Borne d'anneau de l'enveloppe (ex. 15000 bp) (2 o)
+    uint8_t  safe_harbor_conflict{0}; // 1 si l'angle mort de proximite ZK se declenche (1 o)
+    uint8_t  reserved_pad[11]{0};     // Remplissage sur ligne de cache exacte de 64 octets (11 o)
+};
+static_assert(sizeof(VersionedClaimGateInput) == 64);
+
+[[nodiscard]] constexpr bool AuthorizeTaskClaimV31(
+    const VersionedClaimGateInput& g) noexcept
+{
+    if (g.ephemeral_token_id == 0ULL || g.current_hlc >= g.claim_expiry_hlc) return false;
+    if (g.handle_policy_epoch != g.asset_policy_epoch) return false;
+    if (g.safe_harbor_conflict != 0U) return false;
+    if (g.dijkstra_dist_bp > g.max_allowed_dist_bp) return false;
+    return (g.holder_cap_mask & g.required_cap_mask) == g.required_cap_mask;
+}
+
+} // namespace collective::l5
+\end{lstlisting}
+
+\begin{invariant}[Zéro actionnement dangereux sans attestation et zéro révocation du plancher de survie]
+\label{inv:ch8-council-safety}
+Tant dans les essais d'immersion SITL d'Oasis (\texttt{Layer 1b}) que sur les nœuds en production : (i)~aucun Gardien local ni aucune grappe de pairs fédérés ne peut faire passer une tâche ayant $\mathtt{required\_cap\_mask} \neq 0$ en exécution à moins que \texttt{AuthorizeTaskClaimV31()} ne retourne \texttt{true} ; et (ii)~aucun échec de \texttt{AuthorizeTaskClaimV31()}, aucun basculement d'époque de politique ni aucune transition en Quarantaine Passive ne peut jamais mettre $\mathtt{has\_bt\_survival\_floor} = 0$.
+\end{invariant}
+
+\section{Feuille de route en quatre jalons vers la pleine souveraineté de production}
+\label{sec:ch8-roadmap}
+
+Pour séquencer ces huit correctifs du Conseil sans perturber la boucle de simulation fonctionnelle du Lot~402, le développement progresse selon quatre jalons déterministes (Figure~\ref{fig:ch8-roadmap}) :
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    node distance=0.7cm,
+    ms/.style={draw, rounded corners=3pt, thick, fill=gray!8, align=left, font=\scriptsize, text width=3.15cm, minimum height=2.35cm, inner sep=5pt},
+    arr/.style={-{Stealth[length=2.4mm]}, very thick}
+]
+    \node[ms, fill=cyan!8] (m1) {\textbf{J1 : Entiers purs et scellement de membrane}\\[3pt] $\bullet$ Purger tout flottant dans \texttt{kms\_assimilation} et JSON\\ $\bullet$ Sceller \texttt{/api/v1/command}\\ $\bullet$ Lier les sockets \texttt{SEQPACKET} \texttt{l4\_l5} et \texttt{l5\_l6}};
+    \node[ms, fill=blue!7, right=of m1] (m2) {\textbf{J2 : Crypto matérielle et jetons aveugles}\\[3pt] $\bullet$ \texttt{ATECC608A} PKCS\#11 + \texttt{did:peer} par paire\\ $\bullet$ \texttt{FROST} 2~rondes et \texttt{BBS+} SMT 256~bits\\ $\bullet$ \texttt{ClaimHandle} 24~o + BKT};
+    \node[ms, fill=teal!8, right=of m2] (m3) {\textbf{J3 : Enveloppes permanentes et 300+ flux}\\[3pt] $\bullet$ AST JSON-LD canonique \texttt{PolicyBundle\_CID}\\ $\bullet$ Coalesceur \textit{single-flight} et drain d'époque\\ $\bullet$ \texttt{SafeHarbor} ZK $<500\,\mathrm{ms}$};
+    \node[ms, fill=green!8, right=of m3] (m4) {\textbf{J4 : EigenTrust ancré et BPVP 4-RIB}\\[3pt] $\bullet$ EigenTrust fixe ($\alpha=1500\,\mathrm{bp}$) + coupe\\ $\bullet$ \texttt{BPVP} 4-RIB ($\eta \ge 6000\,\mathrm{bp}$)\\ $\bullet$ \texttt{Treaty\_CID} ricardien sur 25~scénarios};
+
+    \draw[arr] (m1) -- (m2);
+    \draw[arr] (m2) -- (m3);
+    \draw[arr] (m3) -- (m4);
+\end{tikzpicture}%
+}
+\caption{Feuille de route d'ingénierie en quatre jalons élevant la Couche~5 (\texttt{col-kmsd}) du prototype du Lot~402 à la pleine souveraineté polycentrique du bassin versant.}
+\label{fig:ch8-roadmap}
+\end{figure}
+
+Après avoir audité à la fois les fondations fonctionnelles et les correctifs d'ingénierie spécialisés de la Partie~I, nous concluons ce chapitre par l'Addenda d'audit v3.2 / \texttt{v5.0.0-HORIZON} couvrant les mises à niveau de l'\textit{Architecture du Temps Sans Limite} (\texttt{D1--D8}), avant d'aborder la \textbf{Partie~II (chapitres~\ref{ch:l5-wave-a} à~\ref{ch:l5-wave-f})}.
+
+\section{Addenda d'audit v3.2 / \texttt{v5.0.0-HORIZON} : mises à niveau du noyau Temps Sans Limite}
+\label{sec:ch8-v32-horizon-addendum}
+
+À la suite des dialogues sur l'\textit{Architecture du Temps Sans Limite} (\texttt{D1--D8}), le Conseil de l'Horizon a audité \texttt{src/daemons/col-kmsd/}, \texttt{src/stack/shared\_stack\_runtime.hpp}, \texttt{src/daemons/col-storaged/} et \texttt{src/daemons/col-execd/} au regard des Six Invariants Transversaux (\texttt{CCI-1}--\texttt{CCI-6}) et ratifié quatre mises à niveau supplémentaires v3.2 pour le noyau \texttt{col-kmsd} :
+
+\begin{enumerate}
+\item \textbf{Corriger la dérive \texttt{KMS-1} / \texttt{SSR-1} ($V_i(t) = 1 + R_i(t)$ unifié et moteur d'Équilibre Dormant) :} \texttt{L3NodeLedger::steward\_reputation\_bp} (\texttt{shared\_stack\_runtime.hpp:1091}) et \texttt{CitizenGovernanceStanding} (\texttt{kms\_assimilation.hpp:453--482}) évaluent présentement un seuil plat de cosignature de $2\,500\,\mathrm{bp}$ plutôt que le poids de vote par membre d'adhésion au nœud $V_{i,\mathrm{bp}}(t) = 10\,000 + R_{i,\mathrm{bp}}(t)$ (\texttt{NodeMemberVoiceStateV50}). La mise à niveau de \texttt{col-kmsd} vers \texttt{NodeMemberVoiceStateV50} garantit l'immunité contre le détournement par un mainteneur unique en nœud dormant lorsque $R_i(t) \to 0$ pour $N_s = 1$, $N_s = 2$ et $N_s \gg 2$ ($N_s > R_{\max} + 2$).
+\item \textbf{Corriger la dérive \texttt{KMS-2} / \texttt{SSR-3} (Hyperviseur de Nœud Enveloppant et Jurisprudence à Deux Vitesses) :} \texttt{HomesteadClusterNode} (\texttt{shared\_stack\_runtime.hpp:862--878}) code en dur quatre sous-nœuds sous une hypothèse unique de gouvernance uniforme. L'ajout de \texttt{EnvelopingBoundaryLeaseV50} et \texttt{TwoSpeedJurisprudenceEventV50} permet à des nœuds enfants $N_s = 1$ et $N_s > 1$ cohabitant dans un même bâtiment (par exemple un triplex ou un îlot coopératif montréalais) de partager l'édifice par des baux acoustiques (\texttt{cB}), électriques (\texttt{mW}), thermiques (\texttt{mK}) et spatiaux (\texttt{mm}) aveugles au domaine, avec préemption de danger en Voie Rapide L2 et compilation de précédents par \textit{Semantic Diff} en Voie Lente.
+\item \textbf{Corriger la dérive \texttt{KMS-3} / \texttt{SSR-2} (Dépouillement de la demande à divulgation nulle pour \textit{Le Garde-Manger} et la Boulangerie à double boucle) :} Le \texttt{col-kmsd} local dépouille les identifiants personnels \texttt{did:peer} au moyen de preuves à divulgation nulle d'appartenance en anneau \texttt{BBS+} avant d'émettre des trames \texttt{AnonymousAppetiteLeaseV50} de 64~octets vers les Couches~4 et~3, permettant à la lentille \textit{Le Garde-Manger} d'absorber automatiquement des escapades spontanées de fin de semaine (vers les Laurentides ou l'Estrie) tout en préservant l'autogestion des $N_s$ membres de la Guilde de Boulangerie et le partage $85\,\%$ pain de base / $15\,\%$ \textit{montage}.
+\item \textbf{Frappe de Preuve d'Intendance pour rétrofit hybride Droit à la réparation (\texttt{D8} / \texttt{CCI-6}) :} Les véritables nœuds d'amorce Stade~1A démarrent avec des électroménagers de Couche~7 récupérés (sur \textit{Kijiji} ou \textit{Marketplace} à Montréal) affectés de quatre pénalités structurelles (\textit{Cales L2 intrusives}, \textit{Blocages durs aveugles en milieu de lot}, \textit{Escalade du tribut fiduciaire L7} et \textit{Pénalités L3 $\lambda_{\mathrm{ERC}}$}). Lorsque des Gardiens remplacent une carte PCB propriétaire verrouillée par une carte contrôleur ouverte RISC-V/STM32/ESP32 de Couche~2 et des adaptateurs métriques imprimables en 3D (\textbf{Flotte Hybride Droit à la réparation Stade~II}, alignée avec le Projet de loi~29 du Québec), \texttt{col-storaged} et \texttt{col-kmsd} vérifient \texttt{ProofOfStewardshipRetrofitRecordV50} (Listage~\ref{lst:ch8-retrofit-stewardship}) et frappent une prime de Preuve d'Intendance de premier rang $\Delta R_{i,\mathrm{bp}} > 0$ vers la \textbf{Flotte Native Open-Spec Stade~III} et la \textbf{Libération Zéro-Stat}.
+\end{enumerate}
+
+\begin{lstlisting}[language=C++,caption={Enregistrement de Preuve d'Intendance Couche 3/5 de premier rang lors du rétrofit de matériel Couche 7 récupéré (Stade I) en jumeaux hybrides Droit à la réparation (Stade II) dans \texttt{col-kmsd}.},label={lst:ch8-retrofit-stewardship}]
+#include <array>
+#include <cstdint>
+
+namespace collective::l5 {
+
+struct alignas(8) ProofOfStewardshipRetrofitRecordV50 {
+    std::array<uint8_t, 32> retrofit_tx_cid{};        // CID du lot de retrofit adresse par contenu
+    std::array<uint8_t, 32> tool_did_hash{};          // ID du jumeau numerique de l'appareil retrofite
+    std::array<uint8_t, 32> steward_did_hash{};       // did:peer par paire du gardien ayant effectue le retrofit
+    int64_t rescued_chassis_embodied_exergy_uj{0};    // Exergie intrinseque sauvee du rebut (uJ)
+    int64_t pre_retrofit_erc_per_cycle_uj{0};         // ERC cale Stade I par cycle (uJ)
+    int64_t post_retrofit_erc_per_cycle_uj{0};        // ERC a cerveau ouvert Stade II par cycle (uJ)
+    int64_t eliminated_l7_tribute_cents_per_yr{0};    // Saignee annuelle de pieces L7 eliminee (cents)
+    int64_t minted_stewardship_bonus_bp{0};           // Delta R_i(t) credite dans col-kmsd (bp)
+};
+static_assert(sizeof(ProofOfStewardshipRetrofitRecordV50) == 136,
+              "ProofOfStewardshipRetrofitRecordV50 must be 136 bytes.");
+
+[[nodiscard]] constexpr bool ValidateRetrofitStewardshipMint(
+    const ProofOfStewardshipRetrofitRecordV50& rec) noexcept
+{
+    return (rec.rescued_chassis_embodied_exergy_uj > 0LL) &&
+           (rec.post_retrofit_erc_per_cycle_uj < rec.pre_retrofit_erc_per_cycle_uj) &&
+           (rec.minted_stewardship_bonus_bp > 0LL);
+}
+
+} // namespace collective::l5
+\end{lstlisting}
+
+Nous entrons maintenant dans la \textbf{Partie~II (chapitres~\ref{ch:l5-wave-a} à~\ref{ch:l5-wave-f})}, retraçant la manière dont ces portes exactes en virgule fixe, ces régimes d'échelle $V_i(t) = 1 + R_i(t)$, ces baux frontaliers de l'Hyperviseur de Nœud Enveloppant et ces précédents de Jurisprudence à Deux Vitesses gouvernent des centaines de flux de travail imbriqués à travers l'ensemble des \textbf{25~Scénarios Souverains}.

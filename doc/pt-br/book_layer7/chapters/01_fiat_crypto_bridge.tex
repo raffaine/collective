@@ -1,0 +1,155 @@
+\chapter{A Carapaça Bidirecional: Arquitetura de Dupla Membrana e Incomensurabilidade de Valores}
+\label{ch:l7-bidirectional-carapace}
+
+\epigraph{Um sistema viável precisa manter um equilíbrio homeostático interno enquanto filtra e atenua a imensa variedade ambiental que incide sobre sua fronteira externa.}{---\textcite{beer1972}, \textit{Brain of the Firm}}
+
+A Camada~7 ocupa uma posição estrutural singular na Pilha Soberana. As Camadas~1 a~6 constituem uma comunidade ciberfísica fechada e determinística: a Camada~1 (\texttt{Layer~1a} realidade física e \texttt{Layer~1b} o simulador-sombra SITL Oasis) encarna as leis da física; a Camada~2 (\texttt{col-telemetryd} e \texttt{col-meshd}) quantiza leituras de transdutores físicos diretamente em inteiros canônicos SI de ponto fixo de 64 bits; a Camada~3 (\texttt{col-storaged}) conserva saldos vetoriais físicos multidimensionais e o Custo de Reposição Ecológica ($\lambda_{\mathrm{ERC}}$); a Camada~4 (\texttt{col-execd} e \texttt{col-swarmd}) executa fluxos de trabalho BPMN~2.0 e redes de Petri sem ponto flutuante; a Camada~5 (\texttt{col-kmsd}) garante constituições policêntricas e democracia $V_i(t) = 1 + R_i(t)$; e a Camada~6 (\texttt{col-commonsd} e \texttt{col-gatewayd}) serve a superfície de protocolo semântico e as Lentes de Aplicação plurais \parencite{beer1979,ashby1956}.
+
+Do lado de fora desse núcleo soberano estendem-se o Estado-nação legado e a economia de mercado capitalista --- um domínio regido não pela conservação termodinâmica nem pelo cuidado incomensurável, mas por dívida fiduciária escalar, personalidade jurídica estatutária, tributação coercitiva e monopólios proprietários de cadeias de suprimento \parencite{polanyi1944great,georgescu1971entropy}. Este capítulo estabelece a lei arquitetônica que governa a fronteira entre esses dois mundos: a \textbf{Doutrina da Dupla Membrana}, o \textbf{Invariante de Adjacência Estrita das 7 Camadas (\texttt{CCI-1})} e o \textbf{Teorema da Incomensurabilidade de Valores (\texttt{CCI-6})}.
+
+\section{A Doutrina da Dupla Membrana}
+\label{sec:l7-dual-membrane}
+
+A Doutrina da Dupla Membrana rejeita dois fracassos históricos simétricos:
+\begin{enumerate}
+    \item \textbf{A Falácia da Secessão Extraterritorial:} Projetos ciberpunk iniciais e comunidades intencionais ingênuas imaginavam com frequência poder declarar imunidade unilateral frente a códigos de zoneamento municipais, autoridades fiscais ou normas trabalhistas, ou recorrer a metáforas adversariais de ``sanguessugagem da rede''. Na prática, o Estado territorial detém o monopólio da coerção legal; derivações elétricas clandestinas, sonegação fiscal ou ocupações sem regularidade entregam às autoridades hostis um pretexto imediato e irrefutável para interditar o lote e desmantelar o assentamento.
+    \item \textbf{A Falácia da Assimilação Comercial:} Em sentido oposto, cooperativas de trabalho tradicionais e ecovilas que permitem a entrada de preços externos de mercado, cotas patrimoniais de investidores ou pontes especulativas de tokens em sua contabilidade interna acabam subordinando gradualmente o cuidado doméstico e a regeneração ecológica à maximização de receita comercial --- a clássica crise de degeneração cooperativa documentada por \textcite{cornforth1995}.
+\end{enumerate}
+
+Para derrotar ambos os modos de falha simultaneamente, a Pilha Soberana ergue duas membranas operacionais concêntricas e semipermeáveis, operando na fronteira externa como \textbf{O Cimbre de Madeira}:
+\begin{itemize}
+    \item \textbf{Membrana~1 --- A Carapaça Jurídica Cooperativa Externa (Camada~7):} Um envoltório jurídico lícito, substantivamente regular e irrepreensível diante de fiscais municipais de obras (\texttt{COE-SP}), vigilância sanitária (\texttt{COVISA-SP}), Receita Federal e Secretaria da Fazenda (\texttt{SF-SP}), concessionárias (\texttt{Enel SP}, \texttt{SABESP}), bancos e fornecedores industriais. A Membrana~1 detém a titulação fundiária coletiva indivisível (\texttt{TTC} / \texttt{Lei 13.465/17}), apresenta declarações fiscais e contábeis regulares (\texttt{ECF}, \texttt{NFS-e Paulistana}), mantém cobertura securitária e previdenciária e liquida faturas externas em inteiros de moeda fiduciária (\texttt{centavos} / \texttt{cents}).
+    \item \textbf{Membrana~2 --- O Núcleo Soberano Interno (Camadas~1--6):} Os bens comuns não monetários, termodinâmicos e epistêmicos no interior do assentamento. A Membrana~2 opera com contabilidade vetorial SI em ponto fixo de 64 bits (\texttt{uJ}, \texttt{mW}, \texttt{mg}, \texttt{mm}, \texttt{mL}, \texttt{mK}, \texttt{cB}, \texttt{ms}, \texttt{bp}), identificadores descentralizados par-a-par (\texttt{did:peer}), provas de capacidade em conhecimento zero \texttt{BBS+}, piso existencial incondicional ($B_{\mathrm{baseline}} = 10.000\,\mathrm{bp}$) e governança por Membros do Nó ($V_i(t) = 1 + R_i(t)$).
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    node distance=0.8cm and 1.1cm,
+    ext/.style={draw=red!70!black, rounded corners=3pt, thick, fill=red!5, align=center, font=\scriptsize, minimum width=3.8cm, minimum height=1.15cm, inner sep=4pt},
+    dmz/.style={draw=orange!80!black, rounded corners=3pt, very thick, fill=orange!8, align=center, font=\footnotesize, minimum width=4.8cm, minimum height=2.6cm, inner sep=5pt},
+    l6/.style={draw=blue!75!black, rounded corners=3pt, very thick, fill=blue!6, align=center, font=\footnotesize, minimum width=4.6cm, minimum height=2.6cm, inner sep=5pt},
+    core/.style={draw=teal!75!black, rounded corners=3pt, thick, fill=teal!6, align=center, font=\scriptsize, minimum width=3.8cm, minimum height=2.6cm, inner sep=4pt},
+    arr/.style={-{Stealth[length=2.3mm]}, thick}
+]
+    \node[ext] (state) {\textbf{Estado \& Mercado Legados}\\TJSP, Receita Federal, SF-SP,\\Enel SP, SABESP, Bancos \& Fornecedores};
+    \node[dmz, right=1.0cm of state] (l7) {\textbf{Camada 7 DMZ (VLAN 40)}\\Daemon: \texttt{col-adversaryd}\\[3pt]\scriptsize Razão Estatutário SQLCipher\\Moeda Inteira (\texttt{centavos/cents})\\CNAE Comum / Lei 5.764/71\\Motor DES \& Rastreador de Tributo};
+    \node[l6, right=1.25cm of l7] (l6node) {\textbf{Daemon Semântico Camada 6}\\Daemons: \texttt{col-commonsd}\\+ \texttt{col-gatewayd} (VLAN 30)\\[3pt]\scriptsize Compilador/Descompilador Social\\Camuflagem \& Sandbox Dividida\\Lentes de Aplicação Plurais};
+    \node[core, right=1.0cm of l6node] (inner) {\textbf{Núcleo Soberano (L1--L5)}\\\texttt{col-kmsd} (L5: $1+R_i(t)$)\\\texttt{col-execd} / \texttt{col-swarmd} (L4)\\\texttt{col-storaged} (L3 Razão SI)\\\texttt{col-telemetryd} / \texttt{meshd} (L2)\\Realidade Física \& Oasis (L1)};
+
+    \draw[arr, <->] (state.east) -- node[above, font=\tiny]{TLS 1.3 / Declarações} node[below, font=\tiny]{Faturas (\texttt{centavos})} (l7.west);
+    \draw[arr, <->] (l7.east) -- node[above, font=\tiny\ttfamily]{l6\_l7.sock} node[below, font=\tiny]{\texttt{SEQPACKET} + Camuflagem} (l6node.west);
+    \draw[arr, <->] (l6node.east) -- node[above, font=\tiny\ttfamily]{l5\_l6.sock} node[below, font=\tiny]{Vetores SI (\texttt{uJ}, \texttt{mg}, \texttt{bp})} (inner.west);
+\end{tikzpicture}%
+}
+\caption{A Fronteira da Dupla Membrana: \texttt{col-adversaryd} reside em um namespace isolado na \texttt{VLAN 40} (DMZ), comunicando-se para fora com instituições legadas em inteiros \texttt{centavos} (\texttt{cents}) e estritamente para dentro com a Camada~6 (\texttt{col-commonsd}) por meio de \texttt{/run/collective/ipc/l6\_l7.sock}.}
+\label{fig:ch1-dual-membrane}
+\end{figure}
+
+\section{Adjacência Estrita das 7 Camadas e a Fronteira DMZ na VLAN 40 (\texttt{CCI-1})}
+\label{sec:l7-daemon-isolation}
+
+No runtime nativo em C++20 da Pilha Soberana, a Camada~7 é executada pelo daemon \texttt{col-adversaryd} em conjunto com a fronteira HTTP somente-leitura imposta por \texttt{col-gatewayd}. O Invariante Transversal~\textbf{CCI-1} determina que toda compilação descendente e toda descompilação ascendente percorram exclusivamente soquetes de domínio Unix estritamente adjacentes:
+\begin{equation}
+\mathrm{L7}\;\xleftrightarrow{\texttt{l6\_l7.sock}}\;\mathrm{L6}\;\xleftrightarrow{\texttt{l5\_l6.sock}}\;\mathrm{L5}\;\xleftrightarrow{\texttt{l4\_l5.sock}}\;\mathrm{L4}\;\xleftrightarrow{\texttt{l3\_l4.sock}}\;\mathrm{L3}\;\xleftrightarrow{\texttt{l2\_l3.sock}}\;\mathrm{L2}\;\xleftrightarrow{\texttt{l2\_l1.sock}}\;\mathrm{L1}
+\label{eq:ch1-strict-adjacency}
+\end{equation}
+
+\begin{invariant}[Contenção DMZ da Camada~7 e Acoplamento Zero com Camadas Inferiores]
+\label{inv:l7-dmz-containment}
+O daemon da Camada~7 \texttt{col-adversaryd} executa no interior de um namespace de rede e montagem Linux/POSIX sem privilégios atribuído à \textbf{VLAN~40 (DMZ)} sob o usuário dedicado \texttt{uid\_col\_adversaryd}. Ele satisfaz cinco propriedades de isolamento impostas por hardware e núcleo do sistema operacional:
+\begin{enumerate}
+    \item \textbf{Soquete Único para Dentro (\texttt{l6\_l7.sock}):} \texttt{col-adversaryd} vincula-se e conecta-se para dentro exclusivamente a \texttt{/run/collective/ipc/l6\_l7.sock} (\texttt{AF\_UNIX}, \texttt{SOCK\_SEQPACKET}) verificado via \texttt{SO\_PEERCRED} do kernel contra \texttt{uid\_col\_commonsd}. Ele não possui nenhum caminho no sistema de arquivos nem descritor de soquete para \texttt{l5\_l6.sock}, \texttt{l4\_l5.sock}, \texttt{l3\_l4.sock}, \texttt{l2\_l3.sock} ou \texttt{bus.sock}.
+    \item \textbf{Bloqueio HTTP 405 Somente-Leitura em \texttt{col-gatewayd}:} Qualquer tentativa de um cliente externo ou lente de aplicação da Camada~6 de emitir um verbo HTTP mutante (\texttt{POST}, \texttt{PUT}, \texttt{DELETE}, \texttt{PATCH}) diretamente contra \texttt{/api/v1/l7/*}, \texttt{/api/v1/l1..l5/} ou \texttt{/api/telemetry} é rejeitada incondicionalmente no perímetro do gateway com \texttt{HTTP 405 Method Not Allowed}.
+    \item \textbf{Demarcação Oasis SITL Exclusivamente para Fora (\texttt{SBR-5}):} O motor de simulação Oasis (\texttt{Layer~1b}) é estritamente um produtor externo de telemetria física simulada marcada com \texttt{QUALITY\_SIMULATED = 0x01}. Nem o Oasis nem \texttt{col-adversaryd} jamais gravam pacotes simulados ou externos diretamente em \texttt{/uhai\_telemetry} ou nos anéis físicos de atuação da Camada~2 (\texttt{direct\_uhai\_telemetry\_blocked == true}, \texttt{direct\_bus\_sock\_blocked == true}).
+    \item \textbf{Verificação de Adjacência Interna para Ondas de Migração Macroeconômica:} Quando \texttt{col-adversaryd} modela estresse macroeconômico externo ($D_{\mathrm{legacy}}(t) \ge 6.500\,\mathrm{bp}$) disparando a chegada de um contingente de migrantes não verificados, \texttt{PropagateMigrationWaveInward()} impõe a travessia completa de 5 saltos para dentro ($\mathrm{L7} \to \mathrm{L6} \to \mathrm{L5} \to \mathrm{L4} \to \mathrm{L3} \to \mathrm{L2}$), onde a Camada~5 (\texttt{col-kmsd}) atribui o Anel de Confiança $R_6$ (\texttt{UNVERIFIED\_MIGRANT\_TRUST\_RING}) e garante incondicionalmente o piso de sobrevivência $B_{\mathrm{baseline}}$.
+    \item \textbf{Iniciativa Autônoma Zero:} \texttt{col-adversaryd} jamais inicia compras, jamais assina contratos comerciais e jamais altera cotas de exportação por autoridade própria. Toda ação externa exige um quadro criptograficamente assinado \texttt{L6ToL7InstructionFrameV50} referenciando um hash de resolução ratificado na Camada~5 (\texttt{Treaty\_CID} ou \texttt{PolicyBundle\_CID}).
+\end{enumerate}
+\end{invariant}
+
+\section{Dois Sistemas de Valores, Taxa de Câmbio Zero (\texttt{CCI-6})}
+\label{sec:l7-value-incommensurability}
+
+O erro arquitetônico mais perigoso em projetos legados de ``Web3'' e ``criptocooperativas'' é a construção de uma ponte financeira bidirecional ou de um Formador de Mercado Automatizado (AMM) que estabeleça uma taxa de câmbio flutuante entre moeda fiduciária externa e unidades contábeis internas. No instante em que uma unidade termodinâmica interna pode ser comprada com Reais ou resgatada por Reais:
+\begin{itemize}
+    \item Atores externos abastados podem comprar influência de governança interna ou apropriar-se antecipadamente de concessões de oficinas e moradias;
+    \item Guardiões internos passam a ter incentivo para entesourar créditos visando saque em moeda fiduciária em vez de circular capacidade localmente; e
+    \item As autoridades fazendárias (como a \textbf{Receita Federal do Brasil} sob as normas de permuta, \texttt{ECF} e \texttt{IN RFB 1.888/2019}, bem como a \textbf{Secretaria da Fazenda do Estado de São Paulo}) reclassificam o livro-razão interno como bolsa comercial ou operação de escambo tributável por \texttt{IRPJ}, \texttt{PIS/COFINS} e \texttt{ICMS}.
+\end{itemize}
+
+\begin{theorem}[Incomensurabilidade Termodinâmico-Fiduciária]
+\label{thm:l7-incommensurability}
+Seja $\mathcal{V}_{\mathrm{L3}} = (\mathbb{Z}_{64})^{\text{dim}}$ o espaço vetorial físico SI multidimensional em ponto fixo de 64 bits conservado pela Camada~3 (\texttt{col-storaged}) através de microjoules (\texttt{uJ}), miligramas (\texttt{mg}), mililitros (\texttt{mL}), milímetros (\texttt{mm}), milikelvins (\texttt{mK}), centibéis (\texttt{cB}), milissegundos (\texttt{ms}) e pontos-base (\texttt{bp}), e seja $\mathcal{F}_{\mathrm{L7}} = \mathbb{Z}_{64}$ o saldo escalar de tesouraria fiduciária rastreado pela Camada~7 (\texttt{col-adversaryd}) em inteiros de \texttt{centavos} (\texttt{cents}). Não existe nenhum homomorfismo de protocolo, oráculo de taxa de câmbio ou funtor de conversão $f : \mathcal{F}_{\mathrm{L7}} \leftrightarrow \mathcal{V}_{\mathrm{L3}}$ em lugar algum da Pilha Soberana:
+\begin{equation}
+\texttt{AttemptConvertFiatToExergyCredits()} \equiv \texttt{false}, \qquad \texttt{AttemptTokenizeBaselineCare()} \equiv \texttt{false}
+\label{eq:ch1-no-exchange-rate}
+\end{equation}
+Aquilo que atravessa a fronteira física do assentamento é estritamente \textbf{matéria e energia}: bens físicos produzidos ou energia elétrica em conformidade com a \texttt{Lei 14.300/2022} / \texttt{ABNT NBR 16149} / \texttt{IEEE 1547} ($E_{\mathrm{export},\mu\mathrm{J}}$) saem do nó para liquidar obrigações externas em \texttt{centavos}, enquanto matérias-primas físicas, ferramentas ou componentes de reposição ingressam no nó para serem inventariados pelas Camadas~2 e~3 estritamente conforme sua massa física (\texttt{mg}), volume (\texttt{mL}) e Custo de Reposição Ecológica ao longo do ciclo de vida ($\lambda_{\mathrm{ERC}}$ em \texttt{uJ}).
+\end{theorem}
+
+\begin{table}[htbp]
+\centering
+\caption{Demarcação Metrológica Estrita Entre as Camadas Soberanas Internas (L2--L6) e a Carapaça da Camada~7 (\texttt{CCI-6})}
+\label{tab:ch1-metrological-demarcation}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Dimensão} & \textbf{Núcleo Soberano Interno (Camadas 2--5)} & \textbf{Superfície Semântica Camada 6 (\texttt{col-commonsd})} & \textbf{Carapaça Camada 7 (\texttt{col-adversaryd})} \\
+\midrule
+Energia / Exergia & \texttt{int64\_t} microjoules (\texttt{uJ}, $10^{-6}\,\mathrm{J}$) & Localizado em \texttt{kWh}, \texttt{MJ}, \texttt{kcal} & Faturas tarifárias \texttt{Enel SP} em \texttt{centavos} \\
+Potência & \texttt{int64\_t} miliwatts (\texttt{mW}, $10^{-3}\,\mathrm{W}$) & Localizado em \texttt{W}, \texttt{kW} & Encargos de demanda contratada em \texttt{centavos} \\
+Massa & \texttt{int64\_t} miligramas (\texttt{mg}) / microgramas (\texttt{ug}) & Localizado em \texttt{g}, \texttt{kg}, xícara, colher & Romaneio / peso em \texttt{NF-e} e \texttt{centavos} \\
+Temperatura & \texttt{int64\_t} milikelvins (\texttt{mK}, $10^{-3}\,\mathrm{K}$) & Localizado em $^\circ\mathrm{C}$ & Registros sanitários \texttt{ANVISA/COVISA-SP} \\
+Fluxo Acústico & \texttt{int64\_t} centibéis (\texttt{cB}, $10^{-1}\,\mathrm{dB}$) & Localizado em \texttt{dBA} (\texttt{ABNT NBR 10151}) & Conformidade de ruído urbano (\texttt{PSIU/COE-SP}) \\
+Voz de Governança & $V_{i,\mathrm{bp}}(t) = 10.000 + R_{i,\mathrm{bp}}(t)$ (restrito a $N_s$) & Cédulas de Diff Semântico \& Leitura Determinística & Livro estatutário 1-cooperado-1-voto (\texttt{Lei 5.764/71}) \\
+Cuidado Doméstico & Incomensurável ($B_{\mathrm{baseline}} = 10.000\,\mathrm{bp}$) & Lentes Calmas de Cuidado, Santuário e Despensa & Visibilidade zero (Não-Existência de Dados / \texttt{LGPD}) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{Especificação de Quadro em Ponto Fixo C++20 Através de \texttt{l6\_l7.sock}}
+\label{sec:l7-wire-spec}
+
+Para eliminar o não determinismo de ponto flutuante (\texttt{floating\_point\_opcodes == 0}) e prevenir vulnerabilidades de injeção por concatenação de delimitadores (\texttt{Drift COM-1} e \texttt{Drift ADV-1} na Auditoria do Conselho do Horizonte), todos os quadros que cruzam \texttt{/run/collective/ipc/l6\_l7.sock} entre \texttt{col-commonsd} e \texttt{col-adversaryd} utilizam estruturas inteiras de 64 bits alinhadas em linha de cache e hashing SHA-256 separado por domínio e prefixado por comprimento:
+\begin{equation}
+\mathrm{Treaty\_CID} = \mathrm{SHA256}\Bigl(\texttt{"COL-TREATY-V3.2\textbackslash0"} \;\parallel\; \mathrm{BE64}(|P|) \parallel P \;\parallel\; \mathrm{BE64}(|J|) \parallel J \;\parallel\; \mathrm{BE64}(|B|) \parallel B\Bigr)
+\label{eq:ch1-length-prefixed-cid}
+\end{equation}
+em que $P$ é a prosa jurídica em UTF-8, $J$ é o grafo de parâmetros JSON-LD canonicalizado segundo W3C \texttt{RDFC-1.0} / \texttt{RFC 8785 JCS}, e $B$ é o resumo determinístico de bytecode invariante BPMN~2.0 \parencite{rfc8785,w3c2024rdfc,grigg2004}.
+
+\begin{lstlisting}[language=C++,caption={Quadros de Instrução e Tributo Camada 6 para Camada 7 Alinhados em Linha de Cache e Ponto Fixo (\texttt{l6\_l7\_wire.hpp})}]
+#pragma once
+#include <cstdint>
+#include <array>
+
+namespace collective::l7 {
+
+enum class L7InstructionOpcode : uint16_t {
+    kExecuteRatifiedProcurement   = 0x0701, // Desembolsa <= ceiling_cents contra item da Lista de Necessidades
+    kAuthorizeResidualExportBatch = 0x0702, // Autoriza exportacao interrompivel dentro de (R_t, L_t)
+    kSegregateTaxEscrowReserve    = 0x0703, // Segrega rho_t_cents em reserva tributaria estatutaria
+    kFreezeOrderIntakeBillZeroed  = 0x0704, // Desligamento automatico Phi_t == 0 de vendas externas
+    kWrapInterNodeTripartiteBol   = 0x0705, // Gera manifesto (Ajuda Mutua / Ato Cooperativo Lei 5.764/71)
+    kInitiateTerminalDecoupling   = 0x07FF  // Transicao Fase 4 Fundo Patrimonial & SIGTERM em col-adversaryd
+};
+
+struct alignas(64) L6ToL7InstructionFrameV50 {
+    std::array<uint8_t, 32> treaty_or_policy_cid; // [0..31]  SHA-256 prefixado por comprimento vindo de L5/L6
+    int64_t  authorized_fiat_ceiling_cents{0};    // [32..39] Teto exato em centavos inteiros (zero floats)
+    int64_t  embodied_exergy_budget_uj{0};        // [40..47] Limite verificado do residual R_t na L3 (uJ)
+    uint64_t issued_hlc_ms{0};                    // [48..55] Relogio Logico Hibrido monotonico (ms)
+    uint32_t target_naics_code{111400};           // [56..59] Codigo CNAE/NAICS ordinario de camuflagem semantica
+    L7InstructionOpcode opcode{L7InstructionOpcode::kExecuteRatifiedProcurement}; // [60..61] (2B)
+    uint8_t  origin_vlan_id{30};                  // [62]     Deve originar da VLAN 30 col-commonsd
+    uint8_t  quality_flags{0x02};                 // [63]     0x02=HardwareRoot, 0x01=Simulated
+};
+static_assert(sizeof(L6ToL7InstructionFrameV50) == 64,
+              "L6ToL7InstructionFrameV50 must occupy exactly 1 cache line (64 bytes).");
+
+} // namespace collective::l7
+\end{lstlisting}
+
+Ao confinar a moeda fiduciária estritamente a inteiros \texttt{int64\_t} em \texttt{centavos} (\texttt{cents}) dentro de \texttt{col-adversaryd} na \texttt{VLAN 40} e exigir que toda transação externa referencie um \texttt{treaty\_or\_policy\_cid} prefixado por comprimento, ratificado pela Camada~5 e compilado pela Camada~6, a carapaça bidirecional impede que a lógica mercantil jamais penetre a comunidade soberana interna.

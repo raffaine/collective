@@ -1,0 +1,95 @@
+\chapter{Percursos da Onda C: Cuidado, Parentesco, Aprendizagem e o Hipervisor Envolvente Predial (\texttt{Delta}, \texttt{Omicron}, \texttt{Kappa}, \texttt{Zeta})}
+\label{ch:wave-c-walkthroughs}
+
+\epigraph{A verdadeira medida de uma arquitetura de automação está na delicadeza com que se comporta perto de um bebê dormindo, na paciência com que integra um aprendiz novato com reputação zero e na presteza com que preempta um arrendamento de horário silencioso quando uma adutora rompe no porão.}{--- Comentário Arquitetônico sobre os Diálogos~3 e~6 (\texttt{D3}, \texttt{D6}), Síntese do Conselho do Horizonte}
+
+\section{Visão Geral da Onda C (Fase 2: Reprodução Social e Habitat)}
+\label{sec:l2-wave-c-overview}
+
+À medida que uma malha de bairro se consolida em uma Carapaça Cooperativa de Fase~2, a \textbf{Onda~C} ancora a reprodução social, o parentesco multigeracional, a aprendizagem técnica e a arquitetura residencial compartilhada. A Tabela~\ref{tab:l2-wave-c-matrix} resume as vinculações da Camada~2 do Conselho do Horizonte v3.2 através dos quatro cenários da Onda~C: \textbf{Cenário Delta} (\texttt{delta\_childcare}), \textbf{Cenário Omicron} (\texttt{omicron\_kinship}), \textbf{Cenário Kappa} (\texttt{kappa\_apprenticeship}) e \textbf{Cenário Zeta} (\texttt{zeta\_lodging}).
+
+\begin{table}[htbp]
+\centering
+\caption{Matriz Arquitetônica de Vinculação da Camada~2 do Conselho do Horizonte v3.2 para a Onda~C (Fase~2).}
+\label{tab:l2-wave-c-matrix}
+\footnotesize
+\begin{tabular}{@{}p{2.5cm}p{2.1cm}p{2.9cm}p{3.0cm}p{3.2cm}@{}}
+\toprule
+\textbf{ID \& Slug do Cenário} & \textbf{Regime de Nó ($N_s$)} & \textbf{Lente Primária Camada 6} & \textbf{Lease de Fronteira Envolvente (\texttt{cB}, \texttt{mW}, \texttt{mK})} & \textbf{Arquétipo de Reflexo L2 \& Retrofit de Frota} \\
+\midrule
+\textbf{\texttt{SCN-DELTA-CHILDCARE}} (\texttt{delta\_childcare}) & $N_s = 4 \to 18$ guardiões de cuidado \& pais & \textit{A Despensa} (TTL fórmula/leite) + \textit{Lente Envelope} & Envelope Ala Berçário: escudo rigoroso soneca $\le 4.000\,\mathrm{cB}$, piso $294.150\,\mathrm{mK}$ & Escudo acústico Via Rápida Prioridade \texttt{950} limitando oficinas vizinhas; perímetro BLE AoA. \\
+\addlinespace[3pt]
+\textbf{\texttt{SCN-OMICRON-KINSHIP}} (\texttt{omicron\_kinship}) & $N_s = 2 \to 15$ (díade $N=2$ \& lar $N \gg 2$) & \textit{A Despensa} + \textit{Lente Hipervisor Nó Envolvente} & Envelope Parentesco Multissuíte: \texttt{mW} lavanderia/cozinha \& silêncio \texttt{cB} & Divisão/fusão sem atrito de leases de disjuntor/térmicos; lavadora Estágio~I $\to$ \texttt{kit:hydro-wash-v2} Estágio~II. \\
+\addlinespace[3pt]
+\textbf{\texttt{SCN-KAPPA-APPRENTICESHIP}} (\texttt{kappa\_apprenticeship}) & $N_s = 2 \to 20$ ($R_{\mathrm{mentor}} > 0$, $R_{\mathrm{apprentice}}(0) = 0$) & \textit{A Oficina} (tarefas dupla chave Nível-0 \& Nível-1 Pilar~II) & Envelope Baia de Treino: $\le 7.500\,\mathrm{cB}$, potência intertravada dupla chave \texttt{mW} & Intertravamento em Hardware de Dupla Chave Mentor-Aprendiz resolvendo partida a frio $R_i=0$ via retrofits Estágio~II. \\
+\addlinespace[3pt]
+\textbf{\texttt{SCN-ZETA-LODGING}} (\texttt{zeta\_lodging}) & $N_s = 20 \to 120$ moradores (piso cívico $B=1$ cada) & \textit{Lente Hipervisor de Nó Envolvente} & \textbf{Hipervisor Envolvente Primário Predial e de Quadra} (\texttt{cB}, \texttt{mW}, \texttt{mK}, \texttt{mm}) & Executa Jurisprudência de Duas Velocidades (override alagamento/fogo Via Rápida + compilação \texttt{cB} Via Lenta). \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ==========================================================================
+\section{Cenário Delta: Santuário Perinatal, Escudos Acústicos de Soneca e BLE AoA Localizado (\texttt{SCN-DELTA-CHILDCARE} / \texttt{delta\_childcare})}
+\label{sec:l2-wave-c-delta}
+
+O Cenário~Delta ($N_s = 4 \to 18$ guardiões de cuidado, educadores de CEI comunitário e famílias) sustenta a não comensurabilidade constitucional (\texttt{AttemptTokenizeBaselineCare() == false}): o cuidado infantil jamais é precificado, medido para salários nem submetido à vigilância por câmeras. Na Camada~2, o Cenário~Delta apoia-se em três proteções especializadas em hardware:
+\begin{enumerate}
+    \item \textbf{Escudo Acústico de Sono do Berçário com Prioridade \texttt{950} (\texttt{4.000 cB}) e Piso Térmico (\texttt{294.150 mK}):} Dentro do Hipervisor de Nó Envolvente do edifício, a Ala do Berçário detém um arrendamento de Escudo de Cuidado de prioridade~\texttt{950} impondo faixa interna de conforto térmico de $294.150 \pm 1.000\,\mathrm{mK}$ ($21,0 \pm 1,0\,^\circ\mathrm{C}$) e teto acústico de partição em janela de soneca de $\mathtt{max\_acoustic\_cb} = 4.000\,\mathrm{cB}$ ($40,0\,\mathrm{dBA}$). Se uma Bancada Maker adjacente ou fluxo no pátio fizer com que o microfone PDM MEMS da divisória do berçário (com zeroização da forma de onda, Equação~\eqref{eq:l2-centibel-spl}) aproxime-se de $4.000\,\mathrm{cB}$ durante um arrendamento ativo de soneca, o \texttt{col-execd} e o \texttt{col-actuated} reduzem ou pausam automaticamente o arrendamento adjacente da máquina de alto decibel de nível~\texttt{100} em tempo de hardware.
+    \item \textbf{Cadeia Fria de Leite Humano Doado e Fórmula em \textit{A Despensa} (\texttt{275.150..277.150 mK}):} Refrigeradores dedicados de grau clínico para leite materno doado e fórmula infantil registram continuamente tempo térmico de Arrhenius via PT100 de 4 fios (\texttt{PantryPerishableBatchV50}) respaldados por reserva ininterrupta de bateria $\mathrm{LiFePO_4}$ Nível~1 ($\Theta_{\mathrm{enter}} = 0\,\mathrm{bp}$). Frascos de leite humano pasteurizado portam etiquetas NFC passivas verificadas contra registros térmicos de retenção de Bigelow (pasteurização Holder a $\ge 335.650\,\mathrm{mK}$ [$62,5\,^\circ\mathrm{C}$] por $1.800\,\mathrm{s}$).
+    \item \textbf{Radiogoniometria BLE Hiperlocalizada (Cerca Virtual por Ângulo de Chegada):} Para alertar os guardiões caso uma criança pequena caminhe em direção a um portão externo ou ao limiar da oficina sem implantar câmeras ópticas nem rastreadores GPS na nuvem, os batentes de perímetro montam matrizes multiantena Bluetooth Low Energy (\texttt{BLE~5.1}) por Ângulo de Chegada (\texttt{AoA}). Medir a diferença de fase da portadora $\Delta\phi$ entre elementos de antena separados por distância $d$ fornece o ângulo de azimute espacial $\theta$:
+    \begin{equation}
+        \theta = \arccos\!\left(\frac{\lambda_{\mathrm{rf}}\, \Delta\phi}{2\pi d}\right),
+        \label{eq:l2-ble-aoa}
+    \end{equation}
+    fornecendo alertas sub-métricos de limiar estritamente dentro da malha local do Domínio~1 do Zephyr enquanto zero pacotes de localização jamais cruzam para fora da sub-rede do berçário.
+\end{enumerate}
+
+% ==========================================================================
+\section{Cenário Omicron: Envelopes de Parentesco Multissuíte e Divisão/Fusão de Arrendamentos (\texttt{SCN-OMICRON-KINSHIP} / \texttt{omicron\_kinship})}
+\label{sec:l2-wave-c-omicron}
+
+O Cenário~Omicron ($N_s = 2 \to 15$ membros em parcerias diádicas $N=2$ e núcleos de família escolhida multigeracional $N \gg 2$, apoiados juridicamente pelo reconhecimento de multiparentalidade do \texttt{STF Tema 622} e pela proteção da \texttt{Lei Maria da Penha 11.340/2006} para saída unilateral segura) rejeita a armadilha da hipoteca única da família nuclear ao permitir que os lares expandam, contraiam ou reconfigurem dinamicamente suítes habitacionais adjacentes sem atrito de senhorio:
+\begin{itemize}
+    \item \textbf{Matrizes Modulares de CT em Subquadro e Válvulas Hidrônicas Motorizadas de Zona:} Toda fronteira de suíte residencial é cabeada com canais CT de estado sólido por ramal (\texttt{INA228}, \texttt{mW}, \texttt{uJ}) e válvulas hidrônicas motorizadas PEX-a por zona (\texttt{mK}, \texttt{mL/s}). Quando duas suítes de parentesco adjacentes votam em sua \textit{Lente Hipervisor de Nó Envolvente} para fundir seus comuns de cozinha e lavanderia compartilhadas (ou quando um jovem adulto bifurca uma suíte estúdio privada $N=1$), o \texttt{col-kmsd} e o \texttt{col-telemetryd} revinculam os canais de arrendamento acústico de partição (\texttt{cB}) e de disjuntor (\texttt{mW}) em software em questão de segundos---sem refazer um único fio de instalação.
+    \item \textbf{Agrupamento de Refeições de \textit{A Despensa} e Retrofits de Lavanderia Estágio~II:} Despensas compartilhadas de parentesco unem vetores de consumo das células de carga de \textit{A Despensa} e pausas de desvio de fim de semana de maneira fluida por todo o núcleo, enquanto lavanderias compartilhadas atualizam lavadoras comerciais sucateadas de Estágio~I com placas abertas \texttt{RP2350} \texttt{kit:hydro-wash-v2} que recuperam calor da água de enxágue cinza e eliminam bloqueios por fichas ou cartões proprietários.
+\end{itemize}
+
+% ==========================================================================
+\section{Cenário Kappa: Intertravamentos de Aprendizagem de Dupla Chave do Pilar II (\texttt{SCN-KAPPA-APPRENTICESHIP} / \texttt{kappa\_apprenticeship})}
+\label{sec:l2-wave-c-kappa}
+
+O Cenário~Kappa ($N_s = 2 \to 20$ mentores e aprendizes) é a vitrine constitucional para o \textbf{Regime de Escala~II (Assimetria Diádica Mentor-Aprendiz)} sob $V_i(t) = 1 + R_i(t)$ e o \textbf{Pilar~II (\texttt{collective:WorkCapabilityMatrix})} (\texttt{D3}, \texttt{D6}).
+
+Rascunhos iniciais de outubro de 2026 da Camada~2 propuseram erroneamente verificar horas de aprendiz via ``Prova Criptográfica de Trabalho''---usando sensores de efeito Hall nas ferramentas e IMUs 6-DoF para pontuar assinaturas de movimento do trabalhador. Conforme estabelecido no Capítulo~\ref{ch:non-panoptic-membrane}, esse modelo de vigilância trabalhista está permanentemente abolido. Em seu lugar, a Camada~2 implementa \textbf{Intertravamentos de Hardware de Dupla Chave do Pilar~II} dentro do Envelope da Baia de Treinamento ($\le 7.500\,\mathrm{cB}$):
+\begin{enumerate}
+    \item \textbf{Tarefas Seguras de Preparo Sem Supervisão Nível-0 ($R_{\mathrm{apprentice}}(0) = 0$):} Uma pessoa recém-integrada começa com $R_2(0) = 0$ e base cívica não decrescente $B = 1$ ($V_2(0) = 10.000\,\mathrm{bp}$). Travas NFC no paioleiro da Camada~2 permitem que qualquer membro com $B=1$ retire ferramentas manuais Nível-0 de baixo risco, execute montagem não energizada de PCBs ou conduza etapas de calibração a frio sem supervisão, conquistando $\Delta R_2 > 0$ inicial quando dispositivos de teste da Camada~2 verificam o artefato concluído.
+    \item \textbf{Tarefas de Alta Exergia Coassinadas por Dupla Chave Nível-1 (\texttt{require\_dual\_key\_kappa = 1}):} Quando o aprendiz avança para operar uma fresadora CNC de 3 eixos de $4.500.000\,\mathrm{mW}$, uma máquina de solda TIG ou uma bancada viva de \textit{burn-in} de eletrodomésticos \textit{Right-to-Repair} Estágio~II em $220\,\mathrm{V}_{\mathrm{CA}}$ (\texttt{NR-10} / \texttt{NR-12}), o \texttt{col-actuated} impõe uma \textbf{Porta AND Física em Hardware de Dupla Chave} na bobina de retenção do contator Classe-T:
+    \begin{equation}
+        \Phi_{\mathrm{kappa\_dual}} \iff \mathrm{Verify}_{\mathrm{BBS+}}\bigl(\pi_{\mathrm{apprentice\_tier1}}\bigr) \;\land\; \mathrm{Verify}_{\mathrm{Ed25519}}\bigl(\sigma_{\mathrm{mentor\_key\_switch}},\, R_{\mathrm{mentor\_bp}} \ge R_{\min,\mathrm{cert}}\bigr).
+        \label{eq:l2-kappa-dual-key}
+    \end{equation}
+    Tanto o token de capacidade do aprendiz quanto a chave rotativa física da mentora supervisora no console da máquina devem estar engatados simultaneamente. Mediante conclusão verificada da peça usinada ou do kit de retrofit Estágio~II (\texttt{RetrofitBurnInAttestationV50}), a Camada~3 credita guarda plena $\Delta R_{2,\mathrm{bp}}$ ao aprendiz sem jamais monitorar seus movimentos corporais.
+\end{enumerate}
+
+% ==========================================================================
+\section{Cenário Zeta: O Hipervisor Envolvente Predial e Hospitalidade Criptográfica (\texttt{SCN-ZETA-LODGING} / \texttt{zeta\_lodging})}
+\label{sec:l2-wave-c-zeta}
+
+O Cenário~Zeta ($N_s = 20 \to 120$ moradores do edifício, cada qual detendo o piso cívico não decrescente $B = 1 \equiv 10.000\,\mathrm{bp}$) opera o \textbf{Hipervisor de Nó Envolvente Primário Predial e de Quadra} envolvendo todos os nós filhos internos (suítes residenciais, Cozinha/Lareira no térreo, Bancada Maker no subsolo e Estúdio Acústico):
+
+\subsection{1. Fechaduras Inteligentes Offline-First por Lease de Capacidade com Saída Mecânica à Prova de Falhas}
+
+Quando um hóspede federado ou morador destranca a porta de uma suíte, seu dispositivo local apresenta um token anônimo de arrendamento de capacidade \texttt{BBS+} ou \texttt{Ed25519} via NFC / BLE ao controlador de Nível~2 \texttt{ESP32-C6} da porta. Após verificação de assinatura contra a raiz cacheada da Camada~5 dentro do Domínio~0, o microcontrolador aciona um MOSFET energizando a bobina solenoide da lingueta. Pelas leis de Ampère e Faraday, a força de tração magnética $F_{\mathrm{mag}}$ através do entreferro $g$ é \parencite{griffiths2005introduction}:
+\begin{equation}
+    F_{\mathrm{mag}} = \frac{\mu_0\, N_{\mathrm{turns}}^2\, I^2\, A_{\mathrm{core}}}{2 g^2},
+    \label{eq:l2-solenoid-force}
+\end{equation}
+escalada em milinewtons (\texttt{mN}) a partir da corrente de bobina $I_{\mathrm{ma}}$ e da folga $g_{\mathrm{um}}$. Em estrita conformidade com a \textbf{Regra da Alavanca Vermelha} e os códigos de segurança contra incêndio do Código de Obras de São Paulo (\texttt{COE-SP}), a maçaneta interna da porta é acoplada mecanicamente de forma direta ao came de retração do trinco: qualquer ocupante sempre consegue sair com uma única mão mesmo que a energia do prédio e o silício falhem por completo, e o controlador da porta jamais registra carimbos de entrada e saída vinculados a identidades na Camada~3.
+
+\subsection{2. Execução em Escala Predial da Jurisprudência de Duas Velocidades}
+
+A rede de partição de Camada~2 do Cenário~Zeta (módulos \texttt{EnvelopingPartitionTelemetryFrameV50} em cada caixa de escada, prumada e parede divisória) executa o motor de \textbf{Jurisprudência de Duas Velocidades} do edifício (Capítulo~\ref{ch:fast-path-hazard-interlocks}):
+\begin{itemize}
+    \item \textbf{Via Rápida:} CTs de estado sólido no quadro secundário aplicam a envoltória diurna de potência do prédio; microfones MEMS de divisória (\texttt{cB}) impõem o horário noturno de silêncio (\texttt{22:00--07:00}: $\le 4.000\,\mathrm{cB}$, compatível com a \texttt{ABNT NBR 10151}); e sensores de entrada de água/fumaça nas prumadas hidráulicas disparam preempção instantânea de risco com prioridade~\texttt{950} (fechando solenoides principais de água sob limites de taxa de variação de Joukowsky e sobrepondo-se a arrendamentos silenciosos de estúdio para extração emergencial com aspirador de água).
+    \item \textbf{Via Lenta:} Sempre que dois nós filhos colidem em um arrendamento não mapeado de pátio ou elevador, o \texttt{col-telemetryd} fornece o rastro físico objetivo assinado (\texttt{cB}, \texttt{mW}, \texttt{mK}, \texttt{ms}) para decompilação ascendente em uma votação por \textit{Semantic Diff} na Camada~6 cujo precedente ratificado compila diretamente de volta para as tabelas de guarda das Camadas~4 e~2 do edifício.
+\end{itemize}

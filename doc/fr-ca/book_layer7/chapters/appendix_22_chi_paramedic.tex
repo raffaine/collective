@@ -1,0 +1,38 @@
+\chapter{Scénario Chi (\texttt{SCN-CHI-PARAMEDIC}) : Triage clinique sans LLM, préemption de priorité 999 et pharmacopée ouverte}
+\label{app:scenario-chi}
+
+\section{Portée en mode double en Couche~7 et carapace juridique coopérative}
+Le Scénario Chi (\texttt{docs/scenarios/chi\_paramedic/qc/}, Vague~F, Stade~1A $\to$ 3) assure une intervention paramédicale de proximité en $<180\,\mathrm{s}$, un triage clinique déterministe sans LLM (téléavertisseur $<500\,\mathrm{ms}$), des soins primaires ainsi que la préparation magistrale de pharmacopée générique et boréale vérifiée par HPLC/GC-MS ($\ge 9\,950\,\mathrm{bp}$ de pureté).
+\begin{itemize}
+    \item \textbf{Mode de portée en Couche~7 :} \textit{Mode double (Bouclier du bon samaritain / clinique coopérative et approvisionnement transitoire en précurseurs pharmaceutiques)}. Acquiert des principes actifs bruts (API), fils de suture stériles et réactifs diagnostiques selon la liste des besoins ratifiée ($\Phi_t$), tout en offrant $100\,\%$ des soins cliniques gratuitement (\texttt{AttemptTokenizeBaselineCare() == false}).
+    \item \textbf{Carapace juridique québécoise :} Exonération du secours d'urgence prévue à l'\texttt{art.~1471 C.c.Q.} pour la stabilisation de première ligne, jumelée à une \textbf{coopérative de santé communautaire / clinique sans but lucratif} (\textit{Loi sur les coopératives}, \texttt{RLRQ, c.~C-67.2}) exerçant sous la responsabilité professionnelle de médecins, infirmières, pharmaciens, sages-femmes et paramédics membres régis par le \textit{Code des professions} (\texttt{RLRQ, c.~C-26} : \textbf{\texttt{CMQ}}, \textbf{\texttt{OIIQ}}, \textbf{\texttt{OPQ}}, \textbf{\texttt{OSFQ}}), avec inexistence absolue des dossiers patients en Couche~7 (\texttt{col-adversaryd} ne stocke aucun dossier médical, en plein respect du secret professionnel, des \texttt{art.~10--11 C.c.Q.} et de la \textbf{Loi~25}, \texttt{RLRQ, c.~P-39.1}).
+    \item \textbf{Ancrage montréalais et intégration universelle (\texttt{qc/README.md}) :} Passerelle fluide avec le système public québécois (\textbf{\texttt{LSSSS} / \texttt{RAMQ} / \texttt{RPAM} / \texttt{CLSC}} et \textbf{Urgences-santé \texttt{911}} vers les hôpitaux \texttt{CHUM}, \texttt{CUSM} et \texttt{CHU Sainte-Justine}), suites non carcérales de répit psychique, apothicairerie boréale et transport d'échantillons à froid en hiver assuré par le \texttt{Scénario Bêta}.
+\end{itemize}
+
+\section{Arrimage architectural du Conseil de l'Horizon v3.2 (\texttt{D5}--\texttt{D8}, \texttt{CCI-1}--\texttt{CCI-6})}
+\begin{enumerate}
+    \item \textbf{Appartenance au n\oe{}ud ($N_s = 8 \to 35$) et quorum clinique de sécurité obligatoire :} Gouverné par des paramédics, infirmières, médecins et chimistes analytiques accrédités via $V_{i,\mathrm{bp}}(t) = 10\,000 + R_{i,\mathrm{bp}}(t)$ avec quorum technique de sécurité des Piliers~II et~III ($R_{\min,\mathrm{safety}}$) et zéro intervention de modèle de langage (LLM) dans les arbres décisionnels de triage aigu.
+    \item \textbf{Préemption rapide de priorité 999 et blocages matériels réels de Niveau~3 (\texttt{CCI-4}, \texttt{CCI-5}) :} Au sein des \textbf{Hyperviseurs de N\oe{}ud enveloppant} de bâtiment et de rue, l'envoi pour traumatisme clinique détient le palier maximal de préemption (\texttt{preemption\_priority\_tier = 999}), libérant instantanément les baux d'ascenseur/corridor (\texttt{mm}) et électriques (\texttt{mW}). À l'inverse, lors de la synthèse de réactifs ou d'insuline ouverte, si les capteurs particulaires de flux laminaire sortent de la classe ISO~5 ($<3\,520\text{ particules/m}^3$) ou si la pureté HPLC chute sous $9\,950\,\mathrm{bp}$ ($99{,}50\,\%$), la Couche~4 déclenche un \textbf{blocage matériel réel de Niveau~3} non contournable.
+    \item \textbf{Lentilles primaires de Couche~6 :} \textbf{\textit{La Lentille du Garde-Manger}} (cloison de chaîne du froid médicale suivant les durées Arrhenius du sang, de l'insuline et des vaccins entre $275\,150\text{ et }279\,150\,\mathrm{mK}$) et \textbf{\textit{La Lentille de l'Atelier}} (cycles d'étalonnage des défibrillateurs DEA, autoclaves $F_0$ et colonnes HPLC).
+\end{enumerate}
+
+\section{Progression de la flotte matérielle en 3 stades, nomenclature de rétrofit et élimination du tribut}
+\begin{table}[htbp]
+\centering
+\caption{Scénario Chi (\texttt{SCN-CHI-PARAMEDIC}) : progression de la flotte matérielle et courbe d'élimination du tribut fiduciaire}
+\label{tab:app22-chi-hardware}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llllr@{}}
+\toprule
+\textbf{Stade de la flotte} & \textbf{Flotte clinique, chaîne du froid et laboratoire analytique} & \textbf{Provenance C2 et télémétrie} & \textbf{Nomenclature (BOM) du kit de rétrofit R2R Stade~II} & \textbf{Tribut C7 annuel} \\
+\midrule
+\textbf{Stade~I :} Rescapé C7 & Pompes à perfusion, autoclaves et HPLC Agilent hospitaliers récupérés à DRM & \texttt{0x04} (Verrouillages de clé d'entretien fournisseur, blocs-piles propriétaires coûteux) & Enregistreur de chaîne du froid PT1000 externe + dérivation série de chromatogramme & $165\,000\,\text{cents/an}$ \\
+\textbf{Stade~II :} Hybride R2R & Cuve d'autoclave et pompe HPLC conservées + contrôleur analytique ouvert STM32H7 & \texttt{0x08} (CAN détecteur UV-Vis 24 bits direct + stérilisation Bigelow $F_0$ vérifiée) & CAN de chromatographie ouvert STM32H7 + bloc d'alimentation onduleur médical 48V & $19\,000\,\text{cents/an}$ \\
+\textbf{Stade~III :} Spéc. ouverte & Autoclave vapeur, pousse-seringue et téléavertisseur traumatisme LoRa natifs ouverts & \texttt{0x02} (Échange prédictif en 5 min du joint silicone de porte et clapet anti-retour) & Cuve sous pression inox 316L \texttt{Scénario Thêta} + plateaux d'instruments Gastronorm & $0\,\text{cents/an}$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\textbf{Déclencheur de découplage ($D_{\mathrm{clinical},t} \le 400\,\mathrm{bp}$) :} Atteint lorsque $100\,\%$ des soins primaires, de la stabilisation des traumatismes, de la stérilisation et des 40 principaux médicaments génériques et extraits boréaux essentiels sont préparés et dosés au sein de la fédération régionale.

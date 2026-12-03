@@ -1,0 +1,396 @@
+\chapter{Compilation de bytecode BPMN 2.0 et moteur WASM déterministe}
+\label{ch:wasm-engine}
+
+\epigraph{Les diagrammes sont des instruments de consensus humain ; les machines à états sont des instruments de redevabilité physique. Entre les deux doit se dresser un compilateur qui refuse toute ambiguïté avant qu'un seul relais ne se ferme.}{--- Notes d'ingénierie du compilateur de Couche~4, Forge du Saint-Laurent}
+
+Un mode de défaillance récurrent des projets d'automatisation communautaire réside dans l'accumulation graduelle de logique impérative «~spaghetti~». Une développeuse écrit un rapide branchement \texttt{if/else} en C++ ou en Python pour ouvrir un volet de serre lorsque la température monte, ajoute un drapeau imbriqué pour la pluie, rapièce un cas spécial pour les semis et produit bientôt une boucle de contrôle indéchiffrable à laquelle seul son auteur initial ose toucher. Les Gardiens non programmeurs perdent la capacité d'auditer les règles qui gouvernent leur propre eau et leur propre nourriture, tandis que de subtils bogues d'explosion d'états se cachent dans des combinaisons non testées de branches impératives \parencite{harel1987statecharts,vanderaalst1998application}.
+
+Comme l'a relevé l'audit du banc d'essai Oasis mené par le Conseil (Plafond~\#1), même notre prototype initial \texttt{SharedStackRuntime} manifestait cette tension : tandis que \texttt{pea\_garden\_and\_soup\_lifecycles.bpmn.json} déclarait des graphes Business Process Model and Notation (BPMN~2.0) épurés \parencite{omg2011bpmn,chinosi2012bpmn}, le prototype C++ évaluait plusieurs transitions par l'intermédiaire de méthodes propres au domaine telles que \texttt{EnsureSpecificWorkflowSpawned()} et \texttt{StepGardenWorkflowBiologyAndTimers()}, tandis que \texttt{col-execd/main.cpp} opérait comme un harnais de tampon circulaire télémétrique UHAI à $10\,\mathrm{Hz}$ en attente d'une exécution réelle sur bytecode.
+
+La version~3.1 de \texttt{col-execd} élimine tout branchement C++ spécifique à un domaine à l'intérieur de l'orchestrateur. La Couche~4 est strictement une \textbf{machine à états générique déterministe et une machine virtuelle de bytecode}. Qu'un nœud inocule des semences de \textit{Pisum sativum} avec \textit{Rhizobium leguminosarum}, maintienne un bouillon d'os ou une soupe aux pois à la létalité de pasteurisation de Bigelow, achemine des tournées de tricycles électriques cargo ou compile sa propre arborescence source de démon sous le \texttt{Scénario Zéro}, chaque processus entre dans \texttt{col-execd} sous la forme d'un paquet de bytecode BPMN~2.0 adressé par contenu, jumelé à un module de prédicats WebAssembly (\texttt{Wasmtime}) sans virgule flottante \parencite{haas2017wasm}.
+
+Dans ce chapitre, nous spécifions la chaîne de compilation anticipée, formalisons le franchisage libre («~Le système \textit{Speedee Service} sans la rente~») à travers les Trois Bibliothèques Souveraines JSON-LD adressées par contenu et quatre modes d'instanciation, démontrons pourquoi les instructions IEEE-754 en virgule flottante doivent être éradiquées au chargement des modules, établissons l'invariant métrologique à deux zones opposant le noyau canonique du Système international (SI) à virgule fixe à la localisation des unités humaines de bordure en Couche~6 parallèlement à la division euclidienne à retenue propagée (résolvant le défaut de mise à l'échelle kilojoule contre mégajoule du prototype), et détaillons le cadre \texttt{BpmnTokenFrame} de 64~octets aligné sur ligne de cache ainsi que son cycle d'exécution à 12~états.
+
+\section{Compilation du BPMN 2.0 déclaratif et des invariants ricardiens}
+\label{sec:ch2-bpmn-compilation}
+
+Les êtres humains raisonnent mieux sur des graphes topologiques visuels ; les microprocesseurs exécutent plus rapidement sur des tableaux contigus adressés par indice. La Couche~4 jette un pont entre ces deux mondes grâce à une chaîne de compilation hermétique anticipée (AOT) (\texttt{col-bpmnc}) exécutée à l'intérieur de la forge reproductible à trois constructeurs du Scénario~Zéro avant que la Couche~5 ne ratifie tout flux de travail pour déploiement.
+
+\subsection{Trois entrées vers un seul paquet adressé par contenu}
+
+Chaque paquet de processus exécutable ingéré sur \texttt{/run/collective/ipc/l4\_l5.sock} est synthétisé à partir d'un maximum de trois artefacts déclaratifs :
+
+\begin{enumerate}
+\item \textbf{Topologie structurelle du processus (BPMN~2.0 XML/JSON) :} Dérivé du formalisme de concurrence de Carl Adam Petri \parencite{petri1962kommunikation} et normalisé dans BPMN~2.0 \parencite{omg2011bpmn,vanderaalst2016process}, le graphe de flux énumère des \texttt{StartEvent}, \texttt{ServiceTask}, \texttt{UserTask}, \texttt{ExclusiveGateway} (\texttt{XOR}), \texttt{ParallelGateway} (\texttt{AND}), \texttt{InclusiveGateway} (\texttt{OR}), \texttt{IntermediateCatchEvent} (minuteries, signaux Couche~3, messages corrélés), \texttt{BoundaryEvent} interruptifs et non interruptifs ainsi que des \texttt{EndEvent}. Par exemple, \texttt{pea\_garden\_and\_soup\_lifecycles.bpmn.json} précise les liaisons exactes de sockets (\texttt{ipc\_socket}), les listes de verrous d'inventaire (\texttt{L3\_QUERY\_AND\_LOCK\_INVENTORY}), les spécifications de manutention par phase de matière et les signaux de déficit en remontée ascendante (\texttt{YIELD\_UPWARD\_L5}).
+\item \textbf{Catalogues paramétriques JSON-LD (\texttt{Schema\_JSON-LD}) :} Plutôt que de dupliquer un graphe BPMN complet pour chaque variété culturale, essence forestière ou alliage métallurgique, les flux déclarent des emplacements paramétriques typés liés à l'instanciation depuis des catalogues W3C JSON-LD \parencite{w3c2020jsonld}. Dans le Lot~402, \texttt{fabaceae\_cultivars.jsonld} paramètre une unique topologie de culture de légumineuses entre pois patrimoniaux fixateurs d'azote, pois canaris virtuels rapides et haricots nains consommateurs d'azote du sol en injectant des champs entiers tels que \texttt{target\_min\_vwc\_bp}, \texttt{irrigation\_dose\_ml}, \texttt{min\_growth\_temp\_mk} et \texttt{trellis\_ridge\_height\_mm}.
+\item \textbf{Garde-fous des traités ricardiens (\texttt{Invariants\_BPMN}) :} Chaque fois qu'un flux participe à l'entraide inter-nœuds ou au transit de corridor sous un contrat ricardien ratifié \parencite{grigg2004},
+    \begin{equation}
+    \mathrm{Treaty\_CID} = \mathrm{SHA256}\!\left(\mathrm{Text}_{\mathrm{prose}} \parallel \mathrm{Schema}_{\mathrm{JSON\text{-}LD}} \parallel \mathrm{Invariants}_{\mathrm{BPMN}}\right),
+    \label{eq:ch2-treaty-cid}
+    \end{equation}
+le compilateur tisse $\mathrm{Invariants}_{\mathrm{BPMN}}$ --- plafonds d'exergie de corridor, limites de rampe, échéances de reçus de livraison en deux phases et sagas automatiques de gel bilatéral de crédit --- comme conditions préalables et gardes de frontière incontournables autour de chaque tâche constitutive.
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    node distance=0.75cm and 1.1cm,
+    stage/.style={draw, rounded corners=3pt, thick, align=center, font=\footnotesize, minimum height=0.92cm, inner sep=5pt},
+    input/.style={draw, rounded corners=2pt, fill=blue!6, align=center, font=\scriptsize, minimum width=3.2cm, minimum height=0.78cm},
+    arr/.style={-{Stealth[length=2.2mm]}, thick}
+]
+    \node[input] (in1) {Graphe BPMN 2.0\\(\texttt{.bpmn.json / .xml})};
+    \node[input, right=0.5cm of in1] (in2) {Schéma paramétrique JSON-LD\\(\texttt{fabaceae\_cultivars.jsonld})};
+    \node[input, right=0.5cm of in2] (in3) {Garde-fous ricardiens\\(\texttt{Invariants\_BPMN})};
+
+    \node[stage, fill=yellow!10, minimum width=10.6cm, below=0.8cm of in2] (verify) {
+        \textbf{Étape A : Vérificateur statique de structure et de sécurité (\texttt{col-bpmnc})}\\
+        Attente bornée $\cdot$ Correction / absence d'interblocage $\cdot$ Préconditions de plancher écologique $\cdot$ Adjacence de sockets
+    };
+
+    \node[stage, fill=green!8, minimum width=5.0cm, below left=0.85cm and -2.3cm of verify] (flat) {
+        \textbf{Table de transitions plate}\\
+        \texttt{BpmnNodeDesc[]} à pas fixe\\
+        Masques binaires 64 bits d'arêtes et jonctions
+    };
+
+    \node[stage, fill=cyan!8, minimum width=5.0cm, below right=0.85cm and -2.3cm of verify] (wasm) {
+        \textbf{Module WASM sans flottant}\\
+        Codes op. flottants 0x43/0x44 = 0\\
+        ABI hôte à 4 importations + coûts de carburant
+    };
+
+    \node[stage, fill=gray!12, minimum width=10.6cm, below=2.15cm of verify] (cid) {
+        \textbf{Consensus reproductible à 3 constructeurs $\to$ \texttt{workflow\_def\_cid = SHA256(Table || WASM)} immuable}\\
+        Ratifié par Couche 5 (\texttt{col-kmsd}) $\xrightarrow{\texttt{l4\_l5.sock}}$ Exécuté à $10\,\mathrm{Hz}$ ($100\,\mathrm{ms}$) dans \texttt{col-execd}
+    };
+
+    \draw[arr] (in1.south) -- (in1.south |- verify.north);
+    \draw[arr] (in2.south) -- (verify.north);
+    \draw[arr] (in3.south) -- (in3.south |- verify.north);
+    \draw[arr] (verify.south -| flat.north) -- (flat.north);
+    \draw[arr] (verify.south -| wasm.north) -- (wasm.north);
+    \draw[arr] (flat.south) -- (flat.south |- cid.north);
+    \draw[arr] (wasm.south) -- (wasm.south |- cid.north);
+\end{tikzpicture}%
+}
+\caption{Compilation hermétique anticipée des graphes BPMN~2.0, des schémas JSON-LD et des invariants ricardiens en bytecode adressé par contenu et WebAssembly sans virgule flottante.}
+\label{fig:ch2-compiler-pipeline}
+\end{figure}
+
+\subsection{Vérification statique de correction et ABI hôte à quatre importations}
+
+Tel qu'illustré à la figure~\ref{fig:ch2-compiler-pipeline}, \texttt{col-bpmnc} impose quatre portails de correction à la compilation issus de la théorie de vérification des réseaux de flux \parencite{vanderaalst1998application} avant d'émettre le moindre octet de code machine :
+
+\begin{enumerate}
+\item \textbf{Aucun état d'attente non borné :} Chaque \texttt{IntermediateCatchEvent}, \texttt{UserTask}, attente de bail de ressource ou état de prise par un pair doit porter une échéance finie d'horloge logique hybride $\Delta_{\mathrm{timeout\_ms}} > 0$ câblée vers une arête explicite d'expiration ou de compensation. Des flux zombies qui verrouilleraient indéfiniment des outils communautaires ne peuvent pas compiler.
+\item \textbf{Encapsulation obligatoire par les planchers écologiques :} Chaque \texttt{ServiceTask} émettant une \texttt{ActuationEnvelopeV1} reçoit en préfixe les prédicats de plancher écologique de palier~1 du nœud ($F_{\mathrm{eco}}$) devant son appel d'actionnement, de sorte qu'aucun auteur ne puisse omettre une vérification d'aquifère ou de plafond thermique.
+\item \textbf{Interdiction des boucles instantanées :} Tout cycle dirigé dans le graphe de flux séquentiel BPMN doit traverser au moins une frontière cédant le cycle d'horloge (\texttt{WAITING\_TIMER}, \texttt{WAITING\_SIGNAL\_OR\_MSG}, \texttt{WAITING\_HUMAN\_CLAIM} ou \texttt{YIELDED\_UPWARD\_L5}), garantissant la terminaison en un seul cycle de $100\,\mathrm{ms}$ avant même que la mesure du carburant d'instructions WebAssembly n'intervienne.
+\item \textbf{ABI hôte WebAssembly hermétique à quatre importations :} Les expressions de garde et les calculs stœchiométriques se compilent en un module WebAssembly autonome (\texttt{nostd}, zéro importation de système de fichiers, d'horloge ou de socket WASI) restreint à \textbf{quatre fonctions hôtes} dans l'espace de noms \texttt{col\_l4\_abi} :
+    \begin{itemize}
+        \item \texttt{l3\_read\_slot\_i64(entity\_id: i64, prop\_hash: i64) -> i64}
+        \item \texttt{l3\_propose\_lease(res\_class: i32, res\_id: i64, qty: i64, ttl\_ms: i64) -> i32}
+        \item \texttt{l3\_emit\_envelope(target\_id: i64, env\_ptr: i32, env\_len: i32) -> i32}
+        \item \texttt{l5\_emit\_yield(reason: i32, gate\_hash: i64, deficit\_uj: i64) -> i32}
+    \end{itemize}
+\end{enumerate}
+
+Dans \texttt{VerifySoftwareReleasePipeline()} (\texttt{src/daemons/col-execd/execd\_self\_host.hpp}), tout module constitutionnel signalant \texttt{external\_network\_calls\_during\_build > 0}, \texttt{layer\_skipping\_imports\_detected > 0} ou des condensats divergents entre trois nœuds constructeurs indépendants (\texttt{builder\_1\_sha256}, \texttt{builder\_2\_sha256}, \texttt{builder\_3\_sha256}) est rejeté sans condition.
+
+\subsection{Le franchisage libre («~Le système \textit{Speedee Service} sans la rente~», \texttt{CCI-5}, \texttt{D7})}
+\label{subsec:ch2-open-source-franchising}
+
+Comme l'établissent le Dialogue~7 (\texttt{D7}) et l'invariant transversal~\texttt{CCI-5}, la Couche~4 n'est pas simplement un solveur abstrait de réseaux de Petri ; elle constitue le moteur d'exécution du \textbf{franchisage libre («~Le système \textit{Speedee Service} sans la rente~»)}. Dans l'économie héritée de Couche~7, les franchises industrielles et culinaires (illustrées à l'origine par le système \textit{Speedee Service} de McDonald's) ont résolu un authentique problème de coordination opérationnelle --- empaqueter la chorégraphie des postes, les tampons de chaîne du froid, l'ergonomie de préparation, les nomenclatures d'équipement validées et les boucles de salubrité dans un gabarit clé en main répétable --- tout en couplant cette science opérationnelle à \textbf{la propriété intellectuelle monopolistique, au verrouillage matériel propriétaire, à l'uniformité corporative forcée et à l'extraction perpétuelle de redevances financières}.
+
+La Pile Souveraine découple la maîtrise opérationnelle de l'extraction de rente en organisant tous les plans cyber-physiques réutilisables à travers les \textbf{Trois Bibliothèques Souveraines JSON-LD adressées par contenu} répliquées sur la Couche~3 (\texttt{col-storaged} et \texttt{col-meshd}), résumées au tableau~\ref{tab:ch2-sovereign-libraries}.
+
+\begin{table}[htbp]
+\centering
+\caption{Les Trois Bibliothèques Souveraines JSON-LD adressées par contenu répliquées sur Couche~3 pour le franchisage libre de Couche~4 (\texttt{CCI-5}, \texttt{D5}, \texttt{D7})}
+\label{tab:ch2-sovereign-libraries}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}p{3.8cm}p{5.2cm}p{7.0cm}@{}}
+\toprule
+\textbf{Bibliothèque souveraine} & \textbf{Type racine JSON-LD \& Couche propriétaire} & \textbf{Contenu \& Rôle métrologique} \\
+\midrule
+\textbf{1. Le Graphe ontologique} & \texttt{collective:OntologicalArtifactGraph} (L2 / L3 / L4) & Définitions adressées par contenu de matériaux, outils, boulonnerie (\texttt{M6}, \texttt{M8}), contenants modulaires (\texttt{Gastronorm GN 1/1}, \texttt{bac ISO 600x400 mm}), justificatifs de capacité, classes d'équivalence fonctionnelle et interfaces d'actionneurs physiques \parencite{w3c2020jsonld}. \\
+\addlinespace
+\textbf{2. Le Registre d'orchestration} & \texttt{collective:ParameterizedBpmnTemplate} (L4 \texttt{col-execd}) & Graphes de processus BPMN~2.0 / réseaux de Petri composables et paramétrés où chaque nœud de tâche déclare des \textbf{contraintes fonctionnelles abstraites et des intervalles SI canoniques} (\texttt{uJ}, \texttt{mW}, \texttt{mK}, \texttt{mg}, \texttt{mL}, \texttt{ms}) plutôt que des marques commerciales codées en dur. \\
+\addlinespace
+\textbf{3. La Référence physique} & \texttt{collective:ThermodynamicBenchmarkLedger} / \texttt{collective:thermodynamicProof} (L2 / L3) & Distributions télémétriques empiriques signées consignant l'exergie réelle consommée par masse produite ($\mu\mathrm{J}/\mathrm{mg}$), la durée de cycle (\texttt{ms}), les taux de pertes et rebuts (\texttt{bp}), le temps moyen observé entre pannes (\texttt{observed\_mtbf\_sec}) et le Coût de remplacement écologique ($\lambda_{\mathrm{ERC}}$) atteints en déploiements physiques. \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+Chaque gabarit de flux paramétré du Registre d'orchestration prend en charge \textbf{quatre modes d'instanciation de franchise en Couche~4} :
+
+\begin{enumerate}
+\item \textbf{Mode 1 --- Instanciation clé en main («~Compétence dès le premier jour~») :} Un nœud de quartier nouvellement formé (par exemple trois Gardiens qui amorcent une boulangerie communautaire de pain croûté au levain dans le \texttt{Scénario Gamma}, un foyer culinaire collectif ou un dépôt de réparation de tricycles électriques dans le \texttt{Scénario Bêta}) tire un paquet de franchise JSON-LD éprouvé (\texttt{cid:bafy...hearth-sourdough-v4}) en Couche~6. \texttt{col-commonsd} compile ses portails de sécurité testés de Couche~5 et ses flux de poste de Couche~4 vers le bas à travers \texttt{l5\_l6.sock} et \texttt{l4\_l5.sock}, où \texttt{col-execd} lie les rôles d'outils abstraits aux appareils locaux du jumeau numérique de Couche~2 (invoquant la Cascade d'adaptation matérielle BPMN à 3~niveaux détaillée au chapitre~4 dès que les capacités de l'équipement local diffèrent) et guide les Gardiens à travers chaque vague de poste en quelques minutes.
+\item \textbf{Mode 2 --- Bifurcation sémantique localisée (\texttt{prov:wasDerivedFrom} \& recompilation par delta) :} Lorsque les réalités locales ou les préférences culturelles divergent --- points d'ébullition en altitude dans les Andes, adaptation aux hivers à $-25\,^\circ\mathrm{C}$, taux d'hydratation d'une farine de blé biologique ou d'épeautre du Québec, courbes de maturité de cultivars locaux ou plages de calme nocturne --- les Gardiens personnalisent le plan en termes humains à l'intérieur de leur lentille de métier de Couche~6. Le Compilateur sociétal de Couche~6 ($\Pi_{\mathrm{down}}$) calcule le delta structurel d'AST par rapport à \texttt{parentBlueprintCid}, consigne un lien immuable de lignée \texttt{prov:wasDerivedFrom} et recompile \textit{uniquement} le paramètre modifié ou le delta de sous-processus vers le bas à travers les Couches~5 et~4, tout en laissant intacts les invariants de base de salubrité de Bigelow et de sécurité.
+\item \textbf{Mode 3 --- Classement empirique par lignée via \texttt{collective:thermodynamicProof} :} Comment des nœuds fédérés savent-ils si un plan bifurqué constitue une véritable amélioration thermodynamique ou une régression inefficace sans agences de notation corporatives ni budgets de marketing ? Chaque fois que \texttt{col-execd} achève un lot et que les transducteurs matériels de Couche~2 vérifient la production physique, la Couche~3 ajoute un enregistrement anonyme signé cryptographiquement \texttt{collective:thermodynamicProof} résumant l'exergie par kilogramme ($\mu\mathrm{J}/\mathrm{mg}$), le taux de rebut/gaspillage (\texttt{bp}), l'usure d'outillage ($\lambda_{\mathrm{ERC}}$) et \texttt{observed\_mtbf\_sec}. Les nœuds qui consultent le Registre d'orchestration classent les lignées de bifurcation strictement selon leur performance physique empirique.
+\item \textbf{Mode 4 --- Montage en terrain vierge (La réserve expérimentale de $15\,\%$) :} En utilisant l'allocation constitutionnelle du Pilier~I de \textbf{$85\,\%$ de produits de base vérifiés / $15\,\%$ de \textit{montage} compositionnel} (\texttt{D4}, \texttt{D7}), les pionniers animés par une idée culinaire ou de fabrication non sollicitée composent de nouvelles macro-activités BPMN de Couche~4 via les ateliers de Couche~6 (\texttt{Sovereign Forge Studio}). Une fois validées par les cellules de pesée de dégagement d'étagère en Couche~2 et les enregistrements \texttt{collective:thermodynamicProof} en Couche~3, les expériences de \textit{montage} réussies sont republiées vers le Registre d'orchestration comme nouvelles franchises amont pour les communs mondiaux.
+\end{enumerate}
+
+\section{La loi du zéro-flottant (\texttt{floating\_point\_opcodes == 0})}
+\label{sec:ch2-zero-float-law}
+
+Pourquoi la Pile Souveraine va-t-elle au-delà de la simple «~canonisation~» des \texttt{NaN} à virgule flottante pour \textbf{bannir d'emblée toutes les instructions IEEE-754 en virgule flottante} dans les Couches~3 et~4 ?
+
+Un nœud souverain est conçu pour une longévité matérielle de vingt ans sur du silicium hétérogène, récupéré et réparé par la communauté : un ThinkPad reconditionné (\texttt{x86\_64}) dans la salle de cotravail, une carte basse consommation ARM Cortex-A55 (\texttt{aarch64}) dans le cabanon de jardin et une carte matérielle ouverte RISC-V (\texttt{riscv64}) supervisant le seuil micro-hydroélectrique. Chaque fois que des nœuds pairs vérifient une transition de Preuve de travail thermodynamique (PoTW) ou rejouent un journal de flux depuis le Merkle-DAG IPLD de Couche~3, ils doivent dériver \textbf{exactement la même racine d'état sur 256~bits}.
+
+L'arithmétique à virgule flottante IEEE-754 (\texttt{float} / \texttt{double}, WebAssembly \texttt{f32} / \texttt{f64}) compromet le déterminisme inter-architectures par quatre mécanismes matériels distincts :
+
+\begin{enumerate}
+\item \textbf{Non-associativité algébrique :} En arithmétique IEEE-754, $(a \oplus b) \oplus c \neq a \oplus (b \oplus c)$ en raison de l'arrondi intermédiaire de la mantisse à 24 ou 53~bits. Sommer les apports solaires d'un microréseau ou les deltas de compensation bilatérale dans un ordre de collecte légèrement différent modifie les bits de poids faible et brise les hachages d'arbre de Merkle.
+\item \textbf{Divergence de charge utile et de signe des \texttt{NaN} entre jeux d'instructions :} Bien que la spécification WebAssembly~1.0 définisse des ensembles de \texttt{NaN} «~arithmétiques~» et «~canoniques~» \parencite{haas2017wasm}, \texttt{x86\_64} SSE/AVX propage la charge utile du \texttt{NaN} silencieux du premier opérande avec bits de signe inversés sur certaines instructions, \texttt{aarch64} exige une configuration explicite du mode \texttt{FPCR.DN} (Default NaN), et \texttt{riscv64} impose de retourner l'unique \texttt{NaN} silencieux canonique \texttt{0x7fc00000} / \texttt{0x7ff8000000000000} indépendamment des charges d'entrée. Émuler par logiciel des vérifications de \texttt{NaN} canonique autour de chaque instruction flottante impose un surcoût JIT prohibitif sur des cœurs de bordure basse consommation.
+\item \textbf{Multiplication-addition fusionnée (\texttt{FMA}) et vidage des dénormaux :} Le matériel doté de \texttt{FMA} natif calcule $\mathrm{rn}(a \cdot b + c)$ avec une seule étape d'arrondi, tandis que les processeurs abaissant la même expression en $\mathrm{rn}(\mathrm{rn}(a \cdot b) + c)$ arrondissent deux fois. De même, les drapeaux ambiants de mise à zéro des nombres sous-normaux (\texttt{FTZ}/\texttt{DAZ}) annulent silencieusement de petits taux de décroissance sur certains environnements embarqués.
+\item \textbf{Annulation catastrophique en comptabilité cumulative :} Ajouter un incrément de charge d'entretien de $100\,\mathrm{ms}$ ($10\,\mathrm{mW} \times 100\,\mathrm{ms} = 1\,000\,\mu\mathrm{J}$) à un total énergétique saisonnier de plusieurs gigajoules en \texttt{f32} 32~bits ramène silencieusement l'incrément à zéro dès que l'accumulateur dépasse $2^{24}\,\mu\mathrm{J} \approx 16{,}7\,\mathrm{J}$, violant ainsi la première loi de la thermodynamique par perte silencieuse d'arrondi !
+\end{enumerate}
+
+\subsection{Rejet des codes d'opération WebAssembly au chargement}
+
+Pour rendre toute divergence d'état induite par les flottants impossible par construction, \texttt{col-execd} intègre un analyseur binaire de bytecode en temps linéaire en amont de la compilation \texttt{Wasmtime} (correspondant à \texttt{r.floating\_point\_opcodes\_detected == 0} dans \texttt{execd\_self\_host.hpp}). Tout binaire WASM contenant l'une quelconque des séquences d'octets suivantes est rejeté avant l'instanciation :
+\begin{itemize}
+\item Descripteurs de type de valeur \texttt{0x7D} (\texttt{f32}) ou \texttt{0x7C} (\texttt{f64}) dans les signatures de fonctions, variables locales ou globales ;
+\item Codes d'opération immédiats constants \texttt{0x43} (\texttt{f32.const}) ou \texttt{0x44} (\texttt{f64.const}) ;
+\item Chargements et stockages de flottants en mémoire linéaire (\texttt{0x2A}--\texttt{0x2B}, \texttt{0x38}--\texttt{0x39}) ;
+\item Codes d'opération de comparaison, d'arithmétique unaire/binaire et de conversion entier-flottant (\texttt{0x5B}--\texttt{0x66}, \texttt{0x8B}--\texttt{0xA6}, \texttt{0xB2}--\texttt{0xBF}), ainsi que les troncatures saturantes flottant-vers-entier \texttt{0xFC} et les opérations vectorielles SIMD sur flottants \texttt{0xFD}.
+\end{itemize}
+
+\begin{theorem}[Équivalence binaire d'exécution inter-architectures]
+\label{thm:ch2-cross-isa}
+Soit $M$ un module de flux WebAssembly accepté par le validateur au chargement de \texttt{col-execd} (zéro code d'opération en virgule flottante, mémoire linéaire mono-fil bornée par le plafond d'arène statique $B_{\max}$, ABI déterministe à 4~importations et table de coût en carburant strictement positive par code d'opération $F$). Pour tout instantané d'état de Couche~3 $S_t$, cycle HLC $t$ et budget initial de carburant $\Phi_0 \in \mathbb{N}$, l'exécution de $M$ sur \texttt{x86\_64}, \texttt{aarch64} et \texttt{riscv64} produit une mémoire linéaire terminale $M'$, un carburant résiduel $\Phi'$ et une séquence d'octets \texttt{BatchStepCommit} émise rigoureusement identiques au bit près.
+\end{theorem}
+
+\begin{proof}
+Une fois tous les codes \texttt{f32}/\texttt{f64}, les flottants SIMD, les fils/opérations atomiques (\texttt{0xFE}) et les importations ambiantes de l'hôte exclus, le jeu d'instructions de $M$ se restreint à l'arithmétique entière en complément à deux sur 32 et 64~bits, aux décalages bit à bit avec masques modulo-largeur, à la division entière à trappe déterministe (\texttt{i64.div\_s}/\texttt{i64.rem\_s}), aux accès mémoire linéaire petit-boutiste et au flot de contrôle structuré. Selon la sémantique opérationnelle formelle à petits pas de WebAssembly \parencite{haas2017wasm}, la relation de transition $(S_t, \sigma_k, \Phi_k) \to (S_t, \sigma_{k+1}, \Phi_k - F(\mathrm{op}_k))$ sur ce sous-ensemble entier est une fonction déterministe totale indépendante du boutisme de l'hôte (la mémoire linéaire WASM est strictement petit-boutiste) et des registres de contrôle de l'unité flottante hôte. Une récurrence sur le nombre borné de pas $k \le \Phi_0 / \min F$ établit l'identité bit à bit de $(M', \Phi')$ et de la séquence ordonnée d'appels à l'ABI hôte sur les trois architectures.
+\end{proof}
+
+\section{Unités SI canoniques à virgule fixe et division à retenue propagée}
+\label{sec:ch2-fixed-point-si}
+
+Bannir les nombres à virgule flottante ne réduit en rien la précision physique ; au contraire, l'arithmétique entière 64~bits à virgule fixe offre \textbf{19~chiffres décimaux significatifs} sur une grille exacte et uniforme (contre environ 15 à 17~chiffres à espacement variable en IEEE-754 \texttt{f64}). Pour prévenir le chaos de conversion d'unités lorsque des centaines de flux échangent des signaux entre science du sol, hydronique, pasteurisation culinaire, menuiserie et compensation de microréseau, le Conseil architectural a ratifié une unique \textbf{Table canonique d'unités SI à virgule fixe}, présentée au tableau~\ref{tab:ch2-si-units}.
+
+\begin{table}[htbp]
+\centering
+\caption{Table canonique ratifiée des unités SI entières à virgule fixe en Couche~3 / Couche~4}
+\label{tab:ch2-si-units}
+\footnotesize
+\begin{tabular}{@{}llllp{5.5cm}@{}}
+\toprule
+\textbf{Grandeur} & \textbf{Suffixe} & \textbf{Type C++} & \textbf{1 unité de base vaut} & \textbf{Ancrage physique et notes de plage} \\
+\midrule
+Température & \texttt{\_mk} & \texttt{uint32\_t} & $1\,\mathrm{K} = 1\,000\,\mathrm{mK}$ & $0\,^\circ\mathrm{C} = 273\,150\,\mathrm{mK}$ ; $100\,^\circ\mathrm{C} = 373\,150\,\mathrm{mK}$ ; atteint $4{,}29 \times 10^6\,\mathrm{K}$ (sûr pour arc de fonderie). \\
+Temps thermique & \texttt{\_mks} & \texttt{uint64\_t} & $1\,\mathrm{K\cdot s} = 1\,000\,\mathrm{mK\cdot s}$ & $1\,\mathrm{DJC}$ ($\mathrm{K\cdot jour}$) $= 86\,400\,000\,\mathrm{mK\cdot s}$ ; intégration phénologique exacte à $10\,\mathrm{Hz}$. \\
+Rapport sans dim. & \texttt{\_bp} & \texttt{int32\_t} & $1{,}0 = 10\,000\,\mathrm{bp}$ & $1\,\mathrm{bp} = 0{,}01\,\%$ ; utilisé pour SoC, humidité VWC, rendement et nécrose. \\
+Exergie / Énergie & \texttt{\_uj} & \texttt{int64\_t} & $1\,\mathrm{J} = 10^6\,\mu\mathrm{J}$ & $1\,\mathrm{MJ} = 10^{12}\,\mu\mathrm{J}$ ; $1\,\mathrm{kWh} = 3{,}6 \times 10^{12}\,\mu\mathrm{J}$ ; $\max \texttt{int64\_t} \approx 9{,}22\,\mathrm{TJ}$ ($2{,}56\,\mathrm{GWh}$). \\
+Puissance & \texttt{\_mw} & \texttt{int64\_t} & $1\,\mathrm{W} = 1\,000\,\mathrm{mW}$ & Identité exacte : $1\,\mathrm{mW} \times 1\,\mathrm{ms} = 1\,\mu\mathrm{J}$ sans division ni arrondi ! \\
+Masse & \texttt{\_mg} & \texttt{int64\_t} & $1\,\mathrm{kg} = 10^6\,\mathrm{mg}$ & $1\,\mathrm{t} = 10^9\,\mathrm{mg}$ ; garantit la conservation exacte au milligramme dans les sagas de récupération. \\
+Volume & \texttt{\_ml} / \texttt{\_ul} & \texttt{uint64\_t} & $1\,\mathrm{L} = 10^3\,\mathrm{mL} = 10^6\,\mu\mathrm{L}$ & Doses d'irrigation en \texttt{\_ml} ; microdosage clinique et réactif en \texttt{\_ul}. \\
+Acidité (pH) & \texttt{\_mph} & \texttt{uint32\_t} & $1{,}0\,\mathrm{pH} = 1\,000\,\mathrm{mpH}$ & Neutre $\mathrm{pH}\;7{,}000 = 7\,000\,\mathrm{mpH}$ ; bande de culture légumineuse $[6\,000, 7\,200]\,\mathrm{mpH}$. \\
+Concentration & \texttt{\_ppm} / \texttt{\_ppb} & \texttt{uint32\_t} & $1\,\mathrm{mg/kg} = 1\,\mathrm{ppm}$ & Minéraux du sol $\mathrm{N/P/K}$ en \texttt{\_ppm} ; contaminants traces potables en \texttt{\_ppb}. \\
+Longueur / Tolér. & \texttt{\_um} & \texttt{int64\_t} & $1\,\mathrm{mm} = 1\,000\,\mu\mathrm{m}$ & Unifie trajets CNC microniques ($5\,\mu\mathrm{m}$) et profondeur de semis $30\,000\,\mu\mathrm{m}$ ($30\,\mathrm{mm}$). \\
+Pression & \texttt{\_mpa} & \texttt{int64\_t} & $1\,\mathrm{Pa} = 1\,000\,\mathrm{mPa}$ & $1\,\mathrm{atm} = 101\,325\,000\,\mathrm{mPa}$ ; couvre des canaux d'eau grise aux conduites vapeur. \\
+Signal / Acoustique & \texttt{\_cb} & \texttt{int32\_t} & $1\,\mathrm{B} = 10\,\mathrm{dB} = 100\,\mathrm{cB}$ & Résolution de $0{,}1\,\mathrm{dB}$ pour RSSI/RSB LoRa et seuils acoustiques de confort en atelier. \\
+Durée / Cycle & \texttt{\_ms} & \texttt{uint64\_t} & $1\,\mathrm{s} = 1\,000\,\mathrm{ms}$ & Cycle à $10\,\mathrm{Hz}$ $= 100\,\mathrm{ms}$ ; s'aligne directement sur les millisecondes d'époque physique HLC. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{L'identité exacte $\mathrm{mW} \times \mathrm{ms} = \mu\mathrm{J}$ et l'audit d'échelle en $10^9$}
+
+Observons l'élégance algébrique qui relie la puissance (\texttt{\_mw}), le temps (\texttt{\_ms}) et l'énergie (\texttt{\_uj}) dans le tableau~\ref{tab:ch2-si-units} :
+\begin{equation}
+\Delta E_{\mu\mathrm{J}} = P_{\mathrm{mW}} \times \Delta t_{\mathrm{ms}} = \left(10^{-3}\,\mathrm{W}\right) \times \left(10^{-3}\,\mathrm{s}\right) = 10^{-6}\,\mathrm{J} = 1\,\mu\mathrm{J}.
+\label{eq:ch2-mw-ms-uj}
+\end{equation}
+À chaque cycle de $100\,\mathrm{ms}$ de \texttt{col-execd}, l'intégration de la sortie d'un onduleur électrique ou du tirage d'un chauffe-eau à induction exige \textbf{zéro division} : une bouilloire de $2\,400\,\mathrm{W}$ ($2\,400\,000\,\mathrm{mW}$) fonctionnant pendant un cycle de $100\,\mathrm{ms}$ dépense exactement $240\,000\,000\,\mu\mathrm{J}$ ($240\,\mathrm{J}$).
+
+Pourquoi l'uniformité de bout en bout en microjoules (\texttt{\_uj}) est-elle si cruciale ? Lors de l'audit de code de \texttt{src/daemons/col-execd/execd\_self\_host.hpp} mené par le Conseil (Plafond~\#6), nos ingénieurs ont découvert un bogue classique de frontière d'unités à la ligne~324 dans \texttt{ResolveRecursiveBomNode()} :
+\begin{lstlisting}[language=C++,caption={Le défaut de mise à l'échelle $10^9$ kilojoule contre mégajoule découvert dans le prototype \texttt{execd\_self\_host.hpp:324} et sa résolution v3.1.},label={lst:ch2-uj-scaling-fix}]
+// DEFAUT DU PROTOTYPE (execd_self_host.hpp:324) :
+// 1 MJ = 1 000 000 000 000 uJ (10^12 uJ), PAS 10^9 uJ (qui vaut 1 kJ) !
+// Diviser par 10^9 étiquetait à tort des kilojoules comme mégajoules (erreur 1000x),
+// et tronquait à zéro tout déficit d'exergie inférieur à 1 kJ !
+out_yield_packet->required_exergy_mj =
+    static_cast<int64_t>(required_exergy_uj / 1000000000ULL); // BOGUE : 10^9 = kJ !
+
+// RESOLUTION FILAIRE RATIFIEE V3.1 :
+// Ne jamais diviser ni changer de préfixe SI à travers les structs IPC !
+// Transporter les microjoules (_uj) signés/non signés de bout en bout L2->L3->L4->L5.
+// Max int64_t = 9 223 372 036 854 775 807 uJ (~9,22 TJ = 2,56 GWh).
+out_yield_packet_v31->required_exergy_uj =
+    static_cast<int64_t>(required_exergy_uj); // Exact à 1 uJ près ; zéro division !
+\end{lstlisting}
+En bannissant les divisions de changement d'échelle d'unités à travers les paquets filaires et en normalisant chaque canal du Grand Livre (\texttt{PairwiseBccChannel::balance\_u\_to\_v\_uj}), nœud de nomenclature (\texttt{RecursiveBomNode::required\_exergy\_uj}) et paquet de remontée ascendante strictement en \texttt{\_uj}, les discordances de préfixe de facteur $1000\times$ disparaissent définitivement.
+
+\subsection{Division euclidienne à retenue propagée avec accumulateurs de reste persistants}
+
+Alors que l'intégration puissance-temps évite toute division, les lois cinétiques physiques --- telles que le prélèvement d'humidité par évapotranspiration, les rapports de récupération d'échangeur thermique ou la progression de maturité photothermique sur $43\,200\,\mathrm{s}$ --- divisent inévitablement un produit par un dénominateur d'échelle $D > 0$. Si un flux calcule naïvement $\Delta x_t = \lfloor N_t / D \rfloor$ à chaque cycle de $100\,\mathrm{ms}$ et rejette le reste, tout taux produisant $N_t < D$ par cycle donne $\Delta x_t = 0$ pour toujours, gelant complètement les processus biologiques lents !
+
+Les Couches~1b et~4 éliminent la dérive de troncature entière au moyen d'\textbf{accumulateurs persistants de reste euclidien} (illustrés par \texttt{growth\_sub\_accum} et \texttt{moisture\_et\_sub\_accum} dans \texttt{SharedStackRuntime}) :
+
+\begin{lstlisting}[language=C++,caption={Division entière euclidienne déterministe à retenue propagée avec dérive cumulative de troncature nulle.},label={lst:ch2-euclidean-accum}]
+struct alignas(8) EuclideanRateAccumulator {
+    int64_t rem{0}; // Reste persistant strictement dans [0, den - 1]
+};
+
+[[nodiscard]] constexpr int64_t StepCarrySaveDivide(
+    int64_t num,
+    int64_t den,
+    EuclideanRateAccumulator& state) noexcept {
+    if (den <= 0) {
+        return 0;
+    }
+    const int64_t accum = num + state.rem;
+    int64_t delta = accum / den;
+    int64_t next_rem = accum % den;
+    // Applique la vraie division euclidienne : 0 <= next_rem < den même si accum < 0
+    if (next_rem < 0) {
+        next_rem += den;
+        delta -= 1;
+    }
+    state.rem = next_rem;
+    return delta;
+}
+\end{lstlisting}
+
+\begin{invariant}[Conservation sous-LSB de l'intégration à retenue propagée]
+\label{inv:ch2-carry-save}
+Pour toute suite de numérateurs de cycle $\{N_k\}_{k=1}^{T}$ dans $\mathbb{Z}$ et tout dénominateur constant $D \in \mathbb{N}^+$ initialisé avec $r_0 = 0$, la sortie entière cumulée $\sum_{k=1}^{T} \Delta_k$ produite par \texttt{StepCarrySaveDivide} satisfait l'identité exacte :
+\begin{equation}
+D \sum_{k=1}^{T} \Delta_k + r_T = \sum_{k=1}^{T} N_k, \qquad 0 \le r_T < D.
+\end{equation}
+Par conséquent, l'écart cumulé de quantification sur un horizon arbitraire de plusieurs années $T \to \infty$ ne croît jamais avec $T$ ; il reste strictement borné dans $[0, 1)$ unité de poids faible de sortie.
+\end{invariant}
+
+\subsection{L'invariant métrologique à deux zones (\texttt{CCI-6}, \texttt{D8})}
+\label{subsec:ch2-two-zone-metrology}
+
+Un constat fondateur du Dialogue~8 (\texttt{D8}) et de l'invariant transversal~\texttt{CCI-6} explique pourquoi les marchés propriétaires de Couche~7 font proliférer quinze idiomes de mesure incompatibles, des fixations propriétaires et des géométries de contenants non interchangeables, alors que la Pile Souveraine converge volontairement vers des standards métriques modulaires (bacs \texttt{Gastronorm GN 1/1}, bacs \texttt{ISO 600x400 mm}, boulonnerie métrique \texttt{M6}/\texttt{M8}) tout en laissant les artisans humains penser et parler dans leurs unités de métier familières.
+
+Dès que la Couche~3 tarife le \textbf{Coût de remplacement écologique ($\lambda_{\mathrm{ERC}}$)} en microjoules ($\mu\mathrm{J}$) et microgrammes ($\mu\mathrm{g}$) incorporés sur l'ensemble du cycle de vie du berceau au berceau, les dimensions propriétaires sur mesure se révèlent pour ce qu'elles sont : du pur gaspillage thermodynamique (faible nombre de cycles de réutilisation $N_{\mathrm{reuse\_cycles}}$ et coût élevé d'outillage amorti), entraînant une convergence naturelle par descente de gradient vers la géométrie SI modulaire ouverte. Dans le même temps, obliger une boulangère de pain croûté au levain à faire du calcul mental en millikelvins ou un menuisier chevronné à convertir de tête des madriers récupérés en pouces violerait une conception conviviale et sereine.
+
+La Pile Souveraine résout simultanément les deux exigences par l'\textbf{invariant métrologique à deux zones} :
+\begin{enumerate}
+\item \textbf{Zone 1 --- Noyau métrologique SI canonique à virgule fixe 64~bits (Couches~2, 3 et~4) :} Chaque paquet filaire, registre RocksDB, document CRDT, emplacement paramétrique BPMN et prédicat \texttt{Wasmtime} à travers \texttt{col-telemetryd}, \texttt{col-storaged} et \texttt{col-execd} s'exécute exclusivement en entiers SI canoniques 64~bits à virgule fixe (\texttt{int64\_t} \texttt{uJ}, \texttt{mW}, \texttt{mg}/\texttt{ug}, \texttt{mm}/\texttt{um}, \texttt{mL}/\texttt{uL}, \texttt{mK}, \texttt{cB}, \texttt{ms}, \texttt{bp} ; avec \texttt{floating\_point\_opcodes == 0}).
+\item \textbf{Zone 2 --- Lentille de localisation des unités humaines de bordure (Couche~6 \texttt{col-commonsd} + \texttt{col-gatewayd}) :} Les lentilles d'application de Couche~6 acceptent les idiomes culturels, régionaux ou de métier à la frontière de saisie humaine ($\mathcal{U}_{\mathrm{loc}}$, incluant au Québec le mélange authentique de SI officiel et de gabarits impériaux d'atelier/cuisine tels que les madriers $2\times 4$ et la tasse métrique canadienne de $250\,\mathrm{mL}$) et les compilent de façon déterministe en entiers SI canoniques 64~bits à virgule fixe ($\mathrm{SI}_{\mathrm{fixed}}$) avant la relecture déterministe de stade~4 et la signature cryptographique. À la relecture de stade~4, la lentille de Couche~6 affiche \textbf{les deux} --- l'expression humaine localisée et l'engagement entier SI canonique exact côte à côte (par exemple : \textit{«~Maintenir temp. à cœur >= 74,0 C (165,2 F / 347\,150 mK) pendant 120 s (120\,000 ms)~»}).
+\end{enumerate}
+
+Le tableau~\ref{tab:ch2-two-zone-localization} illustre le foncteur déterministe de localisation de bordure à travers les cinq traductions de métier canoniques spécifiées dans \texttt{D7} et \texttt{D8}.
+
+\begin{table}[htbp]
+\centering
+\caption{L'invariant métrologique à deux zones : localisation des unités humaines de bordure en Couche~6 compilée en entiers SI canoniques 64~bits à virgule fixe dans les Couches~2--4 (\texttt{CCI-6}, \texttt{D7}, \texttt{D8})}
+\label{tab:ch2-two-zone-localization}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llllp{5.8cm}@{}}
+\toprule
+\textbf{Métier / Domaine physique} & \textbf{Entrée humaine L6} & \textbf{Type \& unité SI L2--L4} & \textbf{Valeur compilée L2--L4} & \textbf{Affichage côte à côte de relecture déterministe stade~4} \\
+\midrule
+Hydratation pâte boulangère & \texttt{78,00 \%} d'hydratation & \texttt{int64\_t} (\texttt{bp}, $10^{-4}$) & $7\,800\,\mathrm{bp}$ & \texttt{"Taux d'hydratation : 78,00 \% (7\,800 bp)"} \\
+Menuiserie bois récupéré & \texttt{1,50 po} d'épaisseur & \texttt{int64\_t} (\texttt{um}, $10^{-6}\,\mathrm{m}$) & $38\,100\,\mu\mathrm{m}$ ($38{,}1\,\mathrm{mm}$) & \texttt{"Épaisseur bois : 1,50 po / 38,1 mm (38\,100 um)"} \\
+Pasteurisation culinaire & \texttt{74,0 C / 165,2 F} & \texttt{int64\_t} (\texttt{mK}, $10^{-3}\,\mathrm{K}$) & $347\,150\,\mathrm{mK}$ & \texttt{"Maintien à cœur : >= 74,0 C (165,2 F / 347\,150 mK)"} \\
+Bruit sur cloison d'enveloppe & \texttt{42,0 dBA} plafond & \texttt{int64\_t} (\texttt{cB}, $10^{-1}\,\mathrm{dB}$) & $420\,\mathrm{cB}$ & \texttt{"Plafond calme : <= 42,0 dBA (420 cB)"} \\
+Exergie électrique de lot & \texttt{1,30 kWh} budget & \texttt{int64\_t} (\texttt{uJ}, $10^{-6}\,\mathrm{J}$) & $4\,680\,000\,000\,000\,\mu\mathrm{J}$ & \texttt{"Bail d'exergie : 1,30 kWh / 4,68 MJ (4\,680\,000\,000\,000 uJ)"} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{Cadre \texttt{BpmnTokenFrame} de 64~octets aligné sur le cache et cycle de vie à 12~états}
+\label{sec:ch2-token-frame}
+
+Dans le prototype Oasis (Plafond~\#2), \texttt{L4WorkflowInstance} souffrait de trois goulots structurels dès que l'on dépassait les six flux semences du Lot~402 : (1) \texttt{HasWorkflow(wf\_id)} imposait un verrou mono-instance par définition de flux, rendant impossible de conduire quatre planches décalées de pois ou douze jarres de lactofermentation en parallèle sous le même graphe BPMN ; (2) des champs propres au domaine (\texttt{crop\_growth\_bp}, \texttt{estimated\_nitrogen\_ppm}) étaient enfouis directement dans la structure de l'orchestrateur aux côtés de \texttt{std::string} allouées sur le tas qui dispersaient l'état à travers les lignes de cache du processeur ; et (3) \texttt{BpmnTokenState} ne suivait que cinq états grossiers via un balayage linéaire de vecteur.
+
+Dans la version~3.1, toutes les variables spécifiques au domaine sont expulsées hors de la Couche~4 vers des registres d'entités adressés par contenu en Couche~3, indexés par \texttt{(scope\_entity\_id, prop\_hash)}. Plusieurs instances simultanées d'un même \texttt{workflow\_def\_cid} sont adressées de façon unique par le triplet \texttt{(workflow\_def\_cid, scope\_entity\_id, instance\_nonce)} --- permettant à \texttt{bed\_01} jusqu'à \texttt{bed\_04} d'exécuter des cycles de vie indépendants et décalés sur un bytecode identique.
+
+\subsection{Agencement exact du \texttt{BpmnTokenFrame} de 64~octets sur ligne de cache L1}
+
+Dans l'arène de \texttt{col-execd}, chaque jeton d'exécution occupe \textbf{précisément une ligne de cache CPU de 64~octets} (\texttt{alignas(64)}), sans aucun pointeur sur le tas ni aucune allocation \texttt{std::string} :
+
+\begin{lstlisting}[language=C++,caption={Cadre \texttt{BpmnTokenFrame} de 64~octets aligné sur ligne de cache et énumération du cycle de vie à 12~états dans \texttt{col-execd} v3.1.},label={lst:ch2-token-frame}]
+enum class TokenLifecycleState : uint8_t {
+    DORMANT                = 0,  // Emplacement non alloué dans l'arène de jetons
+    READY                  = 1,  // Exécutable dans la file de priorité 5 paliers ce cycle
+    WAITING_SEQUENCE_JOIN  = 2,  // À une jonction AND/OR en attente de bits frères
+    BLOCKED_PRECONDITION   = 3,  // Prédicat de garde faux ; réveil sur registre surveillé L3
+    WAITING_LEASE          = 4,  // En file sur L3ResourceLeaseLock lexicographique
+    ACTIVE_EXECUTING       = 5,  // Exécution dans VM Wasmtime ou maintien enveloppe L2
+    WAITING_TIMER          = 6,  // Garé dans roue temporelle jusqu'à deadline_hlc
+    WAITING_SIGNAL_OR_MSG  = 7,  // Abonné à sig:* L3 ou clé de corrélation 256 bits
+    WAITING_HUMAN_CLAIM    = 8,  // Offert via L5 ; en attente ou détenteur d'un ClaimHandle
+    YIELDED_UPWARD_L5      = 9,  // UpwardYieldPacket en transit sur l4_l5.sock
+    SALVAGE_COMPENSATING   = 10, // Libération réversible ou saga de récupération 2e loi
+    TERMINATED_SETTLED     = 11  // Fidéicommis réglé en L3 ; emplacement prêt à recycler
+};
+
+struct alignas(64) BpmnTokenFrame {
+    uint64_t instance_id{0};             // [0..7]   Nonce unique d'instance de flux
+    uint64_t workflow_def_cid_prefix{0}; // [8..15]  Préfixe 64 bits épinglé du CID de déf.
+    uint64_t scope_entity_id{0};         // [16..23] Entité cible L3 (ex. bed_03)
+    uint64_t deadline_or_wake_hlc{0};    // [24..31] Prochaine échéance minuterie, bail ou prise
+    uint64_t claim_or_corr_id{0};        // [32..39] ID éphémère ClaimHandle ou hachage corr.
+    uint64_t join_arrived_mask{0};       // [40..47] Masque binaire des branches parallèles arrivées
+    uint32_t fuel_budget_remaining{0};   // [48..51] Instructions Wasmtime restantes
+    uint16_t current_node_idx{0};        // [52..53] Indice dans la table plate BpmnNodeDesc[]
+    uint16_t salvage_handler_idx{0};     // [54..55] Indice du nœud frontière/récupération épinglé
+    TokenLifecycleState state{TokenLifecycleState::DORMANT}; // [56] État 0..11
+    uint8_t  priority_tier{4};           // [57]     Palier constitutionnel 1..5
+    uint8_t  token_lane_idx{0};          // [58]     Voie parallèle 0..63 dans l'instance
+    uint8_t  migration_policy{0};        // [59]     0=DRAIN, 1=SAFEPOINT, 2=COMPENSATE
+    uint32_t step_epoch_seq{0};          // [60..63] Compteur barrière monotone pour WAL L3
+};
+static_assert(sizeof(BpmnTokenFrame) == 64, "BpmnTokenFrame must fit 1 CPU cache line.");
+static_assert(alignof(BpmnTokenFrame) == 64, "BpmnTokenFrame must be 64-byte aligned.");
+\end{lstlisting}
+
+\subsection{Balayage matériel par champ de bits (\texttt{std::countr\_zero}) sous haute densité}
+
+Rappelons d'après le tableau~\ref{tab:preface-node-density} qu'un campus souverain de stade~3 exécute jusqu'à $2\,600$ instances de flux simultanées, alors qu'à tout cycle donné de $100\,\mathrm{ms}$, environ $85\text{--}95\,\%$ des jetons dorment en état \texttt{WAITING\_TIMER} (en attente de degrés-jours de croissance du sol ou de fermentation de la pâte), \texttt{WAITING\_SIGNAL\_OR\_MSG} ou \texttt{WAITING\_HUMAN\_CLAIM}. Balayer linéairement $2\,600 \times 8 = 20\,800$ emplacements de jetons toutes les $100\,\mathrm{ms}$ saturerait inutilement le cache de données L1.
+
+À la place, \texttt{col-execd} maintient un champ de bits hiérarchique exécutable à deux niveaux : un tableau \texttt{uint64\_t runnable\_words[512]} par palier de priorité (indexant jusqu'à $32\,768$ cadres de jetons dans $4\,\mathrm{KiB}$ de SRAM statique), couplé à un masque binaire récapitulatif de haut niveau sur 8~mots. Lorsque la Couche~3 livre un delta d'état ou que la roue temporelle hiérarchique dépasse \texttt{deadline\_or\_wake\_hlc}, seul le bit de surveillance correspondant bascule de $0$ à $1$, faisant passer le jeton à \texttt{READY}. Durant le balayage du cycle à $10\,\mathrm{Hz}$, l'ordonnanceur extrait les emplacements exécutables au moyen de l'instruction C++20 \texttt{std::countr\_zero(mask)} --- compilée vers une unique instruction matérielle de comptage des zéros de poids faible (\texttt{TZCNT} sur \texttt{x86\_64}, \texttt{RBIT+CLZ} sur \texttt{aarch64}, \texttt{CTZ} sur \texttt{riscv64} Zbb) --- visitant $k$ jetons exécutables en $O(k)$ instructions et ne touchant \textit{aucune} ligne de cache appartenant aux flux endormis. Même $400$ jetons actifs s'exécutent largement sous $1{,}2\,\mathrm{ms}$ sur un cœur ARM récupéré à $1{,}5\,\mathrm{GHz}$, maintenant le taux d'occupation processeur total de \texttt{col-execd} sous $1{,}5\,\%$.
+
+\begin{table}[htbp]
+\centering
+\caption{Résumé des 12~états canoniques du cycle de vie \texttt{BpmnTokenFrame} et résidence dans le champ de bits exécutable}
+\label{tab:ch2-12-states}
+\footnotesize
+\begin{tabular}{@{}clcl@{}}
+\toprule
+\textbf{ID} & \textbf{Nom d'état} & \textbf{Bit exéc.} & \textbf{Déclencheur de réveil / transition} \\
+\midrule
+0 & \texttt{DORMANT} & 0 & Instancié via trame de création L5 ratifiée $\to$ \texttt{READY}. \\
+1 & \texttt{READY} & 1 & Dépilé par ordre de palier $1 \succ 5$ $\to$ \texttt{ACTIVE\_EXECUTING}. \\
+2 & \texttt{WAITING\_SEQUENCE\_JOIN} & 0 & Masque bit à bit \texttt{(join\_arrived\_mask \& req) == req} $\to$ \texttt{READY}. \\
+3 & \texttt{BLOCKED\_PRECONDITION} & 0 & Le hachage du registre L3 surveillé mute $\to$ \texttt{READY}. \\
+4 & \texttt{WAITING\_LEASE} & 0 & \texttt{L3ResourceLeaseLock} accordé ou TTL expiré $\to$ \texttt{READY}. \\
+5 & \texttt{ACTIVE\_EXECUTING} & 1 & Exécute WASM / émet enveloppe $\to$ attente suivante, jonction ou règlement. \\
+6 & \texttt{WAITING\_TIMER} & 0 & L'horloge HLC franchit \texttt{deadline\_or\_wake\_hlc} $\to$ \texttt{READY}. \\
+7 & \texttt{WAITING\_SIGNAL\_OR\_MSG} & 0 & Signal \texttt{sig:*} L3 ou clé de corrélation $\kappa$ 256~bits concordante $\to$ \texttt{READY}. \\
+8 & \texttt{WAITING\_HUMAN\_CLAIM} & 0 & L5 livre \texttt{ClaimHandle}, preuve d'achèvement ou TTL expiré $\to$ \texttt{READY}. \\
+9 & \texttt{YIELDED\_UPWARD\_L5} & 0 & \texttt{GovernanceResolutionPacket} arrive sur \texttt{l4\_l5.sock} $\to$ \texttt{READY}. \\
+10 & \texttt{SALVAGE\_COMPENSATING} & 1 & Défaut de frontière / abandon déclenche libération ou saga de récupération physique. \\
+11 & \texttt{TERMINATED\_SETTLED} & 0 & \texttt{BatchStepCommit} final acquitté par L3 $\to$ \texttt{DORMANT}. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Épinglage immuable de version \texttt{workflow\_def\_cid} et mises à niveau en plein vol}
+\label{sec:ch2-version-pinning}
+
+Les flux agricoles, sylvicoles et architecturaux s'étendent sur des semaines, des saisons ou des années. Au fil d'un cycle cultural de six mois, la communauté affinera inévitablement ses bandes mortes d'irrigation ou modifiera une recette en juin à la lumière des leçons apprises en mai. Dans les moteurs de scripts dynamiques naïfs, écraser un fichier de flux sur disque altère le graphe sous des instances en cours d'exécution --- échouant des jetons sur des indices de nœuds supprimés ou sautant des arêtes de libération de ressources.
+
+Dans \texttt{col-execd}, le bytecode est \textbf{adressé par contenu et immuable}. Chaque \texttt{BpmnTokenFrame} épingle son \texttt{workflow\_def\_cid} exact à la création, et la Couche~3 conserve chaque objet binaire de bytecode historique référencé par au moins une instance non terminée. Lorsque la Couche~5 ratifie un paquet successeur $\mathrm{CID}_{\mathrm{new}}$ pour une famille logique de flux, la gouvernance doit explicitement choisir l'une de trois politiques déterministes de transition :
+
+\begin{enumerate}
+\item \textbf{\texttt{DRAIN\_NATURAL} (Politique conservatrice par défaut) :} Toutes les instances en vol continuent de progresser sur leur $\mathrm{CID}_{\mathrm{old}}$ épinglé jusqu'à atteindre \texttt{TERMINATED\_SETTLED} ; toutes les instances nouvellement créées se lient à $\mathrm{CID}_{\mathrm{new}}$. Aucune traduction d'état en plein vol ne survient.
+\item \textbf{\texttt{SAFEPOINT\_MIGRATE} (Injection d'état vérifiée par le compilateur) :} La gouvernance fournit un descripteur explicite de correspondance de nœuds et de baux $M : V_{\mathrm{old}} \rightharpoonup V_{\mathrm{new}}$. Avant la ratification, \texttt{col-bpmnc} vérifie statiquement que chaque point de sauvegarde quiescent dans $\mathrm{dom}(M) \subseteq \{\texttt{WAITING\_TIMER}, \texttt{WAITING\_HUMAN\_CLAIM}, \texttt{BLOCKED\_PRECONDITION}\}$ préserve des ensembles identiques de \texttt{L3ResourceLeaseLock} détenus et de gestionnaires de récupération dans $V_{\mathrm{new}}$. À l'exécution, \texttt{col-execd} réécrit atomiquement \texttt{workflow\_def\_cid\_prefix} et \texttt{current\_node\_idx} uniquement lorsqu'une instance se gare à un point de sauvegarde vérifié.
+\item \textbf{\texttt{COMPENSATE\_AND\_RESTART} (Drainage de sécurité d'urgence) :} Réservé aux défauts critiques de sécurité, quarantaines de pathogènes ou traités rompus. Dès réception sur \texttt{l4\_l5.sock}, \texttt{col-execd} fait transiter immédiatement tous les jetons en vol de $\mathrm{CID}_{\mathrm{old}}$ vers \texttt{SALVAGE\_COMPENSATING} (\texttt{salvage\_handler\_idx}), garant les actionneurs en sécurité, libérant les fidéicommis numériques ou orientant la biomasse partiellement transformée vers des flux de récupération avant de créer éventuellement une instance propre sous $\mathrm{CID}_{\mathrm{new}}$.
+\end{enumerate}
+
+Grâce à la compilation anticipée de correction BPMN, à la loi du zéro-flottant au chargement, à l'arithmétique SI à virgule fixe exacte au microjoule, aux accumulateurs euclidiens à retenue propagée, aux cadres de jetons de 64~octets sur ligne de cache et à l'épinglage de version adressé par contenu, \texttt{col-execd} transforme les diagrammes de processus communautaires en une exécution machine déterministe digne d'une infrastructure civique prévue pour vingt ans.

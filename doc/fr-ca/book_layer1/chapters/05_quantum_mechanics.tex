@@ -1,0 +1,353 @@
+\chapter{Mécanique quantique et propriétés des matériaux}
+\label{chap:quantum_mechanics}
+
+\providecommand{\epigraph}[2]{%
+  \begin{quote}
+    \textit{#1} \\
+    \raggedleft--- #2
+  \end{quote}
+}
+
+\epigraph{
+    «~La génération de courant électrique à partir de la lumière constitue fondamentalement un échange entre un champ quantique et une structure de bandes électroniques. Le rendement théorique maximal d'un convertisseur à jonction simple n'est pas un accident technologique ; c'est la conséquence mathématique du bilan détaillé entre les photons solaires et la réémission du corps noir.~»
+}{--- \textit{William Shockley et Hans-Joachim Queisser}, \textnormal{Detailed Balance Limit of Efficiency of p-n Junction Solar Cells} \cite{shockley1961detailed}}
+
+\epigraph{
+    «~Un système isolé atteint rapidement un état d'entropie maximale, qui est la mort. Un organisme vivant évite cette dégradation en puisant de l'entropie négative dans son environnement\ldots{} un organisme se maintient dans un état stationnaire à un niveau d'ordre relativement élevé en absorbant continuellement de l'ordre de son environnement.~»
+}{--- \textit{Erwin Schr\"odinger}, \textnormal{What is Life?} \cite{schrodinger1944life}}
+
+\epigraph{
+    «~Les équations fondamentales de la physique du solide décrivent des électrons se déplaçant dans le potentiel électrostatique périodique d'un réseau atomique. De cette périodicité émerge la bande interdite --- la barrière énergétique qui rend possibles à la fois le calcul et l'énergie photovoltaïque.~»
+}{--- \textit{Walter Kohn}, \textnormal{Self-Consistent Equations Including Exchange and Correlation Effects} \cite{kohn1965self}}
+
+\section{Le socle microscopique : la physique quantique dans l'autonomie à grande échelle}
+
+Bien que le fonctionnement macroscopique d'un établissement souverain soit régi par la mécanique newtonienne, la dynamique des fluides de Navier-Stokes et la thermodynamique classique, les interfaces primaires par lesquelles un n\oe{}ud capte l'exergie et exécute du calcul sont fondamentalement de nature quantique. Le Soleil ne livre pas un fluide thermodynamique continu ; il émet un flux discret de photons quantifiés obéissant à la distribution de Planck. Le silicium ne conduit pas l'électricité comme un tuyau classique transporte l'eau ; il véhicule des électrons et des trous dont les énergies permises sont rigoureusement contraintes par la périodicité quantique des réseaux cristallins.
+
+Une pathologie répandue des premières architectures cybernétiques consistait à traiter le matériel physique comme un substrat abstrait et désincarné. Les panneaux solaires étaient modélisés par de simples pourcentages de rendement constants ; les ordinateurs monocartes étaient assimilés à des machines à états sans frottement ; les batteries étaient réduites à des réservoirs de charge sans perte. En réalité, chaque limite physique rencontrée dans une infrastructure souveraine --- de la puissance maximale extractible d'un champ photovoltaïque sur un toit montréalais sous la chaleur estivale jusqu'à la limite de dissipation thermique d'une puce de microprocesseur, et de la défaillance de charge sous zéro d'une batterie au lithium lors d'un froid de $-25\,^\circ\mathrm{C}$ ($248\,150\,\mathrm{mK}$) jusqu'à l'aléa cryptographique d'un élément sécurisé --- constitue une manifestation incontournable de la physique quantique du solide.
+
+La Couche~1 ancre ces limites dans la réalité mathématique et physique. Qu'il s'agisse d'un duplex de Rosemont--La Petite-Patrie, d'un entrepôt réhabilité de Pointe-Saint-Charles ou d'un poste isolé des Laurentides, le n\oe{}ud ne peut pas négocier avec la bande interdite d'un semi-conducteur, pas plus qu'il ne peut contourner par une architecture logicielle astucieuse les voies de dégradation quantiques d'une cellule électrochimique. Pour bâtir une infrastructure résiliente et autarcique au sein du Collectif, les ingénieurs systèmes et les Gardien(ne)s techniques doivent maîtriser la physique du solide des matériaux qui capturent les photons, stockent les ions et commutent les bits numériques dans La Pile Souveraine.
+
+\section{Structure de bandes quantique, jonctions \texorpdfstring{$p$-$n$}{p-n} et excitation photovoltaïque}
+
+L'extraction d'exergie électrique à partir du rayonnement solaire repose sur la structure électronique quantique des matériaux semi-conducteurs. Dans un atome isolé, les énergies des électrons sont confinées à des niveaux quantiques discrets. Lorsque des milliards d'atomes s'assemblent en un réseau cristallin périodique, le recouvrement des fonctions d'onde atomiques élargit ces niveaux discrets en bandes d'énergie continues, séparées par des zones d'énergie interdites appelées bandes interdites ($E_g$).
+
+\subsection{Ondes de Bloch et potentiel périodique du réseau}
+
+Un électron se déplaçant à travers un réseau cristallin subit un potentiel spatialement périodique $V(\mathbf{r}) = V(\mathbf{r} + \mathbf{R})$, où $\mathbf{R}$ désigne tout vecteur du réseau de Bravais. En vertu du théorème de Bloch, l'équation de Schr\"odinger à une particule :
+\begin{equation}
+\left( -\frac{\hbar^2}{2m} \nabla^2 + V(\mathbf{r}) \right) \psi_{\mathbf{k}}(\mathbf{r}) = E(\mathbf{k}) \psi_{\mathbf{k}}(\mathbf{r})
+\label{eq:bloch_schrodinger}
+\end{equation}
+produit des fonctions d'onde caractérisées par une quantité de mouvement cristalline $\hbar \mathbf{k}$ modulée par une amplitude $u_{\mathbf{k}}(\mathbf{r})$ possédant la périodicité du réseau :
+\begin{equation}
+\psi_{\mathbf{k}}(\mathbf{r}) = e^{i \mathbf{k} \cdot \mathbf{r}} u_{\mathbf{k}}(\mathbf{r}), \quad u_{\mathbf{k}}(\mathbf{r} + \mathbf{R}) = u_{\mathbf{k}}(\mathbf{r})
+\label{eq:bloch_wave}
+\end{equation}
+La résolution de l'équation~\eqref{eq:bloch_schrodinger} sur l'ensemble de la zone de Brillouin engendre la structure de bandes $E_n(\mathbf{k})$. La bande occupée la plus élevée au zéro absolu ($T = 0\,\mathrm{K}$) est la \textbf{bande de valence}, où les électrons sont verrouillés dans des orbitales de liaison covalente. La bande inoccupée la plus basse est la \textbf{bande de conduction}, où les électrons sont délocalisés et libres de transporter une charge électrique. La différence d'énergie entre le sommet de la bande de valence ($E_v$) et le bas de la bande de conduction ($E_c$) définit la bande interdite fondamentale :
+\begin{equation}
+E_g = E_c - E_v
+\label{eq:bandgap_def}
+\end{equation}
+
+Dans les semi-conducteurs à bande interdite directe (tels que l'arséniure de gallium, GaAs, $E_g \approx 1{,}42\,\mathrm{eV}$), le minimum de la bande de conduction et le maximum de la bande de valence coïncident à la même quantité de mouvement cristalline ($\mathbf{k} = 0$), permettant des transitions optiques directes. Dans les semi-conducteurs à bande interdite indirecte (tels que le silicium cristallin, c-Si, $E_g \approx 1{,}12\,\mathrm{eV}$ à $300\,\mathrm{K}$), le minimum de la bande de conduction est décalé dans l'espace $\mathbf{k}$, ce qui exige l'absorption ou l'émission simultanée d'un phonon de réseau ($\hbar \Omega$) afin de conserver la quantité de mouvement :
+\begin{equation}
+E_{\mathrm{photon}} = h\nu \ge E_g \pm \hbar \Omega
+\label{eq:indirect_absorption}
+\end{equation}
+Comme cette transition optique de second ordre est sensiblement moins probable, le silicium présente un coefficient d'absorption optique plus faible près de son seuil de bande, nécessitant des épaisseurs actives d'absorbeur de l'ordre de $100$--$180\,\mu\mathrm{m}$, alors que les couches minces à bande interdite directe n'exigent que $1$--$2\,\mu\mathrm{m}$.
+
+\subsection{L'équilibre thermodynamique de la jonction \texorpdfstring{$p$-$n$}{p-n}}
+
+Pour extraire les porteurs de charge photogénérés avant qu'ils ne se recombinent, le semi-conducteur doit comporter un champ électrostatique interne. Celui-ci est façonné en créant une jonction métallurgique entre du silicium de type $p$ (dopé par des accepteurs trivalents de bore, $N_A \approx 10^{16}\,\mathrm{cm}^{-3}$) et du silicium de type $n$ (dopé par des donneurs pentavalents de phosphore, $N_D \approx 10^{18}\,\mathrm{cm}^{-3}$).
+
+À l'équilibre thermodynamique, les électrons mobiles diffusent de la région $n$ vers la région $p$, et les trous diffusent de la région $p$ vers la région $n$, laissant derrière eux des dopants ionisés non compensés. Cette charge d'espace non compensée engendre un champ électrique interne $\mathcal{E}(x)$ qui s'oppose à la poursuite de la diffusion. Sous la condition que le potentiel électrochimique (niveau de Fermi $E_F$) demeure spatialement constant à travers la jonction ($\nabla E_F = 0$), la barrière de potentiel interne $V_{bi}$ est donnée par :
+\begin{equation}
+V_{bi} = \frac{k_B T}{q} \ln\left( \frac{N_A N_D}{n_i^2} \right)
+\label{eq:built_in_potential}
+\end{equation}
+où $k_B$ est la constante de Boltzmann, $T$ est la température absolue, $q$ est la charge élémentaire et $n_i$ est la concentration intrinsèque de porteurs ($n_i \approx 1{,}5 \times 10^{10}\,\mathrm{cm}^{-3}$ pour le silicium à $300\,\mathrm{K}$).
+
+La largeur résultante $W$ de la zone de déplétion (ou zone de charge d'espace) découle de l'équation de Poisson $\frac{d^2 V}{dx^2} = -\frac{\rho(x)}{\varepsilon_s}$ :
+\begin{equation}
+W = \sqrt{ \frac{2 \varepsilon_s}{q} \left( \frac{1}{N_A} + \frac{1}{N_D} \right) (V_{bi} - V) }
+\label{eq:depletion_width}
+\end{equation}
+où $\varepsilon_s$ désigne la permittivité diélectrique du semi-conducteur ($\varepsilon_s \approx 11{,}7\,\varepsilon_0$ pour le silicium) et $V$ une tension de polarisation appliquée de l'extérieur.
+
+Lorsque des photons solaires frappent l'absorbeur avec une énergie $h\nu \ge E_g$, ils excitent des électrons à travers la bande interdite, créant des paires électron-trou à un taux de génération $G(x) = \int \alpha(\lambda) \Phi(\lambda) e^{-\alpha(\lambda) x} d\lambda$. Les porteurs minoritaires qui diffusent jusqu'au bord de la zone de déplétion sont balayés de part et d'autre par le champ interne $\mathcal{E}$, engendrant un photocourant photo-induit $I_L$ dirigé du côté $n$ vers le côté $p$, ce qui produit une puissance électrique externe exploitable.
+
+\section{La limite de Shockley-Queisser, le désaccord spectral et le déclassement thermique}
+
+Le rendement ultime de conversion d'un dispositif photovoltaïque à jonction simple est fondamentalement borné par la mécanique statistique quantique et le second principe de la thermodynamique. Cette frontière thermodynamique a été démontrée par William Shockley et Hans-Joachim Queisser en 1961 au moyen du principe du bilan détaillé \cite{shockley1961detailed}.
+
+\subsection{Formulation par bilan détaillé}
+
+Considérons une cellule photovoltaïque fonctionnant à la température $T_c$, exposée à un rayonnement solaire provenant du Soleil modélisé comme un corps noir à la température $T_s \approx 5\,778\,\mathrm{K}$, sous-tendant un angle solide $\Omega_s \approx 6{,}85 \times 10^{-5}\,\mathrm{sr}$ dans le ciel. La cellule baigne également dans le rayonnement ambiant du corps noir à la température $T_a \approx 300\,\mathrm{K}$ sur l'angle solide restant $2\pi - \Omega_s$.
+
+Le flux total de photons incidents sur la cellule par unité de surface possédant une énergie supérieure à la bande interdite s'écrit :
+\begin{equation}
+\dot{N}_{\mathrm{ph}}(E_g) = \frac{2\pi}{c^2 h^3} \int_{E_g}^{\infty} \frac{E^2}{\exp\left(\frac{E}{k_B T_s}\right) - 1} dE
+\label{eq:incident_photon_flux}
+\end{equation}
+Sous les hypothèses idéales de Shockley-Queisser :
+\begin{enumerate}
+    \item Chaque photon incident satisfaisant $h\nu \ge E_g$ produit exactement une paire électron-trou avec une efficacité quantique unitaire ($\eta_Q = 1$).
+    \item Les photons d'énergie $h\nu < E_g$ sont intégralement non absorbés et transmis sans interaction.
+    \item L'énergie des porteurs excédant la bande interdite ($h\nu - E_g$) est instantanément dissipée dans le réseau sous forme de chaleur par diffusion de phonons (thermalisation).
+    \item Le seul mécanisme de recombinaison est la recombinaison radiative, qui, par bilan détaillé, doit égaler l'émission de photons de corps noir de la cellule à la température $T_c$ et sous la différence de potentiel électrochimique $qV$.
+\end{enumerate}
+
+La densité nette de courant $J(V)$ extraite de la cellule sous une tension de polarisation externe $V$ correspond à la différence entre la photogénération et la recombinaison radiative :
+\begin{equation}
+J(V) = q \left[ \dot{N}_{\mathrm{ph}}(E_g) - \dot{N}_{\mathrm{rad}}(E_g, V, T_c) \right]
+\label{eq:sq_current_density}
+\end{equation}
+où le flux de recombinaison radiative à la tension de polarisation $V$ est régi par la loi généralisée du rayonnement de Planck :
+\begin{equation}
+\dot{N}_{\mathrm{rad}}(E_g, V, T_c) = \frac{2\pi}{c^2 h^3} \int_{E_g}^{\infty} \frac{E^2}{\exp\left(\frac{E - qV}{k_B T_c}\right) - 1} dE
+\label{eq:generalized_planck}
+\end{equation}
+
+\subsection{Pertes spectrales et plafond théorique de \texorpdfstring{$33{,}7\,\%$}{33,7 \%}}
+
+La densité totale de puissance électrique extraite vaut $P(V) = J(V) \cdot V$. Le point de puissance maximale ($V_{mp}, J_{mp}$) survient là où $\frac{dP}{dV} = 0$. Le rendement théorique de conversion $\eta_{\mathrm{SQ}}$ s'exprime par :
+\begin{equation}
+\eta_{\mathrm{SQ}} = \frac{J_{mp} V_{mp}}{P_{\mathrm{solar}}} = \frac{V_{oc} J_{sc} FF}{P_{\mathrm{solar}}}
+\label{eq:sq_efficiency}
+\end{equation}
+où $V_{oc}$ est la tension en circuit ouvert (atteinte lorsque $J(V) = 0$), $J_{sc}$ est la densité de courant de court-circuit ($J(0)$) et $FF = \frac{V_{mp} J_{mp}}{V_{oc} J_{sc}}$ désigne le facteur de forme.
+
+Pour un spectre solaire terrestre AM1.5G non concentré ($P_{\mathrm{solar}} \approx 1\,000\,\mathrm{W/m^2}$), la courbe de Shockley-Queisser atteint un maximum absolu d'environ $33{,}7\,\%$ pour une bande interdite optimale de $E_g \approx 1{,}34\,\mathrm{eV}$. Pour le silicium cristallin ($E_g = 1{,}12\,\mathrm{eV}$), la limite théorique est d'environ $32{,}2\,\%$. En conditions réelles, les modules commerciaux monocristallins en silicium à jonction simple atteignent un rendement de module de $20$--$22\,\%$, plafonnés par la recombinaison non radiative d'Auger ($R_{\mathrm{Auger}} = C_n n^2 p + C_p n p^2$), la résistance série des doigts de contact et la réflexion optique de surface.
+
+\subsection{Déclassement thermique, géométrie hivernale et dégradation de tension}
+
+Un paramètre critique de physique du solide dans la conception d'un microréseau est le coefficient de température négatif de la conversion photovoltaïque. À mesure que la température de fonctionnement de la cellule $T_c$ augmente, deux phénomènes physiques opposés se manifestent :
+\begin{enumerate}
+    \item La bande interdite du semi-conducteur rétrécit légèrement selon la relation empirique de Varshni :
+    \begin{equation}
+    E_g(T) = E_g(0) - \frac{\alpha T^2}{T + \beta}
+    \label{eq:varshni_equation}
+    \end{equation}
+    Pour le silicium, cela provoque une hausse mineure du courant de court-circuit ($\frac{dJ_{sc}}{dT} \approx +0{,}05\,\%/^\circ\mathrm{C}$) à mesure qu'un nombre marginalement supérieur de photons de basse énergie dépasse $E_g$.
+    \item En revanche, la concentration intrinsèque de porteurs $n_i(T)$ croît exponentiellement :
+    \begin{equation}
+    n_i^2(T) = N_c N_v \exp\left( -\frac{E_g(T)}{k_B T} \right) \propto T^3 \exp\left( -\frac{E_g(T)}{k_B T} \right)
+    \label{eq:intrinsic_density_temp}
+    \end{equation}
+    Puisque la densité de courant de saturation inverse $J_0 \propto n_i^2$, la tension en circuit ouvert chute rapidement avec la température :
+    \begin{equation}
+    \frac{dV_{oc}}{dT} \approx -\frac{\frac{E_g(0)}{q} - V_{oc} + \frac{\gamma k_B T}{q}}{T} \approx -1{,}8 \text{ à } -2{,}2\,\mathrm{mV/^\circ C}
+    \label{eq:dvoc_dt}
+    \end{equation}
+\end{enumerate}
+
+Pour les panneaux standards en silicium cristallin, cela se traduit par un coefficient de déclassement thermique en puissance de $\beta_{P_{\max}} \approx -0{,}35\,\%/^\circ\mathrm{C}$ et un coefficient de tension de $\beta_{V_{oc}} \approx -0{,}28\,\%/^\circ\mathrm{C}$. Dans le bassin du Saint-Laurent, l'architecture photovoltaïque doit composer avec l'ensemble de l'amplitude climatique annuelle du Québec, qui s'étend de $-25\,^\circ\mathrm{C}$ ($248\,150\,\mathrm{mK}$, jusqu'à $-35\,^\circ\mathrm{C}$ avec le refroidissement éolien) à $+32\,^\circ\mathrm{C}$ ($305\,150\,\mathrm{mK}$) à l'ombre. Lors d'un après-midi clair de canicule estivale à Montréal ou en Montérégie, lorsque l'air ambiant au-dessus d'une toiture foncée atteint localement $35\,^\circ\mathrm{C}$ ($308\,150\,\mathrm{mK}$), le rayonnement solaire porte la température de jonction des cellules jusqu'à $T_c \approx 65\,^\circ\mathrm{C}$ ($338\,150\,\mathrm{mK}$, soit $\Delta T = +40\,^\circ\mathrm{C}$ au-dessus des conditions d'essai normalisées de $25\,^\circ\mathrm{C}$, ou $298\,150\,\mathrm{mK}$). Cette hausse thermique ampute de $14\,\%$ la puissance électrique nominale du champ solaire, démontrant pourquoi des canaux physiques de ventilation sous les modules et le refroidissement hydronique constituent des interventions thermodynamiques indispensables.
+
+Inversement, l'hiver québécois soumet la matrice solaire à la physique opposée : sous un froid sec de $-25\,^\circ\mathrm{C}$ ($248\,150\,\mathrm{mK}$, $\Delta T = -50\,^\circ\mathrm{C}$), la chute de $n_i^2(T)$ accroît la tension en circuit ouvert $V_{oc}$ d'environ $+14\,\%$, ce qui impose de dimensionner la marge de tension d'entrée des régulateurs MPPT afin d'éviter le claquage par surtension à l'aube hivernale. Sur le plan mécanique, les champs solaires du bassin du Saint-Laurent doivent être installés à un angle hivernal prononcé (souvent $\ge 55^\circ$--$60^\circ$ sur charpente conforme aux surcharges de neige du Code de construction du Québec, CCQ), favorisant le délestage gravitaire de la neige et prévenant l'accumulation de glace lors d'épisodes de verglas comparables au Grand Verglas de janvier 1998.
+
+\section{Réseaux cristallins électrochimiques : sécurité de l'olivine \texorpdfstring{$\mathrm{LiFePO}_4$}{LiFePO4} contre emballement NMC}
+
+L'énergie récoltée durant le jour doit être stockée par voie électrochimique pour soutenir les opérations continues du n\oe{}ud. Dans La Pile Souveraine, la chimie canonique de stockage énergétique est le phosphate de fer lithié ($\mathrm{LiFePO}_4$, abrégé LFP), spécifié dans la nomenclature matérielle (BOM) du N\oe{}ud~0 sous forme d'un banc 16S de $280\,\mathrm{Ah}$ (cellules EVE LF280K, $51{,}2\,\mathrm{V}$ nominal, capacité nette de $14{,}34\,\mathrm{kWh}$). Le choix du LFP plutôt que du nickel-manganèse-cobalt conventionnel ($\mathrm{LiNi}_x\mathrm{Mn}_y\mathrm{Co}_z\mathrm{O}_2$, abrégé NMC) s'enracine dans les liaisons quantiques à l'état solide.
+
+\subsection{La matrice cristalline d'olivine et la forte liaison covalente \texorpdfstring{$P\text{--}O$}{P-O}}
+
+Le LFP cristallise dans une structure \textbf{olivine} ordonnée appartenant au groupe d'espace orthorhombique $Pnma$. Le réseau cristallin est composé de :
+\begin{itemize}
+    \item Octaèdres $\mathrm{FeO}_6$ partageant des sommets et formant des plans ondulés.
+    \item Octaèdres $\mathrm{LiO}_6$ partageant des arêtes et formant des tunnels linéaires de diffusion unidimensionnels parallèles à la direction cristallographique $[010]$.
+    \item Unités polyanioniques tétraédriques $(\mathrm{PO}_4)^{3-}$ qui pontent les octaèdres de fer.
+\end{itemize}
+
+La caractéristique physique déterminante du réseau d'olivine réside dans la liaison covalente exceptionnellement robuste entre le phosphore et l'oxygène au sein des tétraèdres $(\mathrm{PO}_4)^{3-}$. L'atome de phosphore partage de fortes liaisons covalentes hybrides $sp^3$ avec quatre atomes d'oxygène. Cette énergie de liaison élevée ($>400\,\mathrm{kJ/mol}$) stabilise l'oxygène à l'intérieur du réseau cristallin même lorsque tous les ions lithium ont été extraits électrochimiquement à pleine charge :
+\begin{equation}
+\mathrm{LiFePO}_4 \xrightarrow{\text{charge}} \mathrm{FePO}_4 + \mathrm{Li}^+ + e^-
+\label{eq:lfp_delithiation}
+\end{equation}
+Cette réaction biphasique topotactique progresse entre la triphylite ($\mathrm{LiFePO}_4$) et l'hétérosite ($\mathrm{FePO}_4$) avec une contraction volumique d'à peine $\approx 6{,}81\,\%$, minimisant la fatigue mécanique au fil de milliers de cycles de charge-décharge.
+
+Plus important encore, le seuil de décomposition thermique du $\mathrm{FePO}_4$ délithié se situe au-dessus de $270\,^\circ\mathrm{C}$. Lorsque cette décomposition survient à des températures extrêmes ($>350\,^\circ\mathrm{C}$), elle produit des phases stables de phosphate de fer ($\mathrm{Fe}_2\mathrm{P}_2\mathrm{O}_7$) avec un \textbf{dégagement nul d'oxygène gazeux élémentaire} :
+\begin{equation}
+2\,\mathrm{FePO}_4 \xrightarrow{\Delta} \mathrm{Fe}_2\mathrm{P}_2\mathrm{O}_7 + \frac{1}{2}\,\mathrm{O}_2 \quad (\text{cinétiquement inhibée, } \Delta H > 0)
+\label{eq:lfp_thermal_decomp}
+\end{equation}
+Sans oxygène moléculaire libre pour entretenir la combustion, une cellule LFP ne peut pas alimenter un incendie par emballement thermique auto-accéléré, même dans l'éventualité d'une perforation grave du séparateur interne ou d'un écrasement physique.
+
+\subsection{Dégradation des oxydes lamellaires NMC et combustion auto-entretenue}
+
+En contraste frappant, les chimies NMC emploient une structure lamellaire de type sel gemme $\alpha$-$\mathrm{NaFeO}_2$ (groupe d'espace $R\bar{3}m$). Dans ce réseau, des feuillets d'octaèdres $(\mathrm{Ni, Mn, Co})\mathrm{O}_6$ partageant des arêtes alternent avec des feuillets d'ions lithium mobiles. Si cette structure lamellaire procure une densité énergétique massique plus élevée ($220$--$260\,\mathrm{Wh/kg}$ contre $140$--$170\,\mathrm{Wh/kg}$ pour le LFP), les liaisons métal de transition--oxygène ($M\text{--}\mathrm{O}$) y sont nettement plus faibles que les liaisons covalentes $P\text{--}O$ de l'olivine.
+
+Lorsqu'une cathode NMC est chargée au-delà de $4{,}2\,\mathrm{V}$, les ions $\mathrm{Ni}^{4+}$ fortement oxydés déstabilisent le réseau. À température élevée ($150$--$210\,^\circ\mathrm{C}$), l'oxyde lamellaire subit une transition de phase irréversible vers une phase spinelle désordonnée puis sel gemme, libérant spontanément du dioxygène gazeux ($\mathrm{O}_2$) directement à l'intérieur de la cellule scellée :
+\begin{equation}
+\mathrm{Li}_{1-x}\mathrm{Ni}_{0{,}8}\mathrm{Co}_{0{,}1}\mathrm{Mn}_{0{,}1}\mathrm{O}_2 \xrightarrow{>180^\circ\mathrm{C}} \text{Phases sel-gemme} + \frac{x}{2}\,\mathrm{O}_2 \uparrow
+\label{eq:nmc_oxygen_release}
+\end{equation}
+L'oxygène libéré réagit aussitôt de manière exothermique avec les solvants carbonates organiques inflammables de l'électrolyte (carbonate d'éthylène $\mathrm{C}_3\mathrm{H}_4\mathrm{O}_3$, carbonate de diméthyle $\mathrm{C}_3\mathrm{H}_6\mathrm{O}_3$) :
+\begin{equation}
+\mathrm{C}_3\mathrm{H}_4\mathrm{O}_3 + \frac{5}{2}\,\mathrm{O}_2 \longrightarrow 3\,\mathrm{CO}_2 + 2\,\mathrm{H}_2\mathrm{O} + \Delta H_{\mathrm{combustion}} \quad (\Delta H \approx -1\,160\,\mathrm{kJ/mol})
+\label{eq:solvent_combustion}
+\end{equation}
+Cette combustion libère une chaleur colossale à des rythmes dépassant $100\,^\circ\mathrm{C}/\mathrm{minute}$, déclenchant un emballement thermique qui se propage instantanément aux cellules voisines. Pour des établissements souverains fonctionnant en duplex ou triplex montréalais serrés, dans des ateliers en bois d'Estrie ou dans des abris éloignés sans surveillance continue --- et à plus forte raison lorsque des rues verglacées ou des pannes majeures du réseau paralysent les services d'incendie comme lors du Grand Verglas de 1998 --- le NMC constitue un danger systémique inacceptable. Le réseau d'olivine du LFP forme le socle physique non négociable de la sécurité communautaire des Gardien(ne)s et du voisinage.
+
+\section{Chimie sodium-ion et résilience aux températures négatives}
+
+Bien que le LFP offre une sécurité exceptionnelle et une grande longévité ($>6\,000$ cycles jusqu'à $80\,\%$ de capacité), une infrastructure souveraine doit également anticiper les vulnérabilités des chaînes d'approvisionnement et les contraintes d'exploitation sous zéro degré. La technologie de batterie sodium-ion ($\mathrm{Na}^+$) représente la prochaine étape évolutive du stockage électrochimique souverain au Québec.
+
+\subsection{Structure cristallographique des cathodes au blanc de Prusse}
+
+Les cellules sodium-ion remplacent les sels de lithium rares par des composés de sodium abondants dans la croûte terrestre, en utilisant des cathodes au blanc de Prusse ($\mathrm{Na}_{2-x}\mathrm{Fe}[\mathrm{Fe}(\mathrm{CN})_6]$) et des anodes en carbone dur. La charpente du blanc de Prusse consiste en un réseau cubique à faces centrées d'ions $\mathrm{Fe}^{2+}$ et $\mathrm{Fe}^{3+}$ alternés, pontés par des ligands cyanure ($\mathrm{C}\equiv\mathrm{N}$), créant des canaux interstitiels tridimensionnels ouverts dotés d'un paramètre de maille d'environ $10{,}2\text{ \AA}$.
+
+Parce que le rayon ionique du sodium ($r_{\mathrm{Na}^+} = 1{,}02\text{ \AA}$) est plus grand que celui du lithium ($r_{\mathrm{Li}^+} = 0{,}76\text{ \AA}$), le sodium ne peut pas s'intercaler dans du graphite cristallin ordonné sans co-intercalation destructive du solvant. Les batteries sodium-ion emploient plutôt du \textbf{carbone dur} --- des carbones non graphitisables synthétisés par pyrolyse de biomasse (par exemple coques de noix de coco, lignine ou cellulose issue de résidus forestiers). Le carbone dur comporte des feuillets de graphène courbés et désordonnés présentant un espacement interfeuillet élargi ($d_{002} > 3{,}7\text{ \AA}$) entrecoupé de nanopores, ce qui permet l'insertion du sodium par une région initiale en pente (intercalation interfeuillet) suivie d'un plateau à bas potentiel (remplissage des nanopores).
+
+\subsection{Cinétique de désolvatation et exploitation en armoires extérieures sous zéro}
+
+L'avantage thermodynamique de la chimie sodium-ion réside dans sa thermodynamique de solvatation. En raison de la plus faible densité de charge du sodium, sa coordination acide-base de Lewis avec les molécules organiques de solvant est moins forte que celle du lithium. Par conséquent, l'énergie de désolvatation $\Delta G_{\mathrm{desolv}}$ des ions $\mathrm{Na}^+$ à l'interface électrolyte-électrode est sensiblement inférieure à celle du $\mathrm{Li}^+$ :
+\begin{equation}
+\Delta G_{\mathrm{desolv}}(\mathrm{Na}^+) \approx 30\text{--}40\,\mathrm{kJ/mol} \quad \text{contre} \quad \Delta G_{\mathrm{desolv}}(\mathrm{Li}^+) \approx 50\text{--}70\,\mathrm{kJ/mol}
+\label{eq:desolvation_energy}
+\end{equation}
+
+Cette barrière cinétique plus basse permet aux cellules sodium-ion de conserver des vitesses de transfert de charge élevées à des températures où les batteries lithium-ion figent. Les cellules sodium-ion délivrent plus de $80\,\%$ de leur capacité nominale à $-20\,^\circ\mathrm{C}$ ($253\,150\,\mathrm{mK}$) et peuvent être chargées à $-10\,^\circ\mathrm{C}$ ($263\,150\,\mathrm{mK}$) sans placage dendritique de sodium métallique. Dans la réalité hivernale du Québec, elles s'imposent comme le vecteur idéal pour les \textbf{armoires extérieures non chauffées} jusqu'à $-20\,^\circ\mathrm{C}$ ($253\,150\,\mathrm{mK}$) --- tels les relais maillés WISP en toiture ou en poteau, les stations hydrométriques du bassin du Saint-Laurent ou les abris techniques extérieurs ---, tandis que les bancs principaux $\mathrm{LiFePO}_4$ demeurent logés en sous-sol isolé ou en caveau à racines tempéré par thermopompe \textbf{R290 grand froid}. De plus, les cellules sodium-ion peuvent être déchargées jusqu'à $0{,}0\,\mathrm{V}$ sans dissolution du collecteur de courant en cuivre (puisque le carbone dur utilise des feuilles d'aluminium aux bornes positive et négative), autorisant un entreposage et un transport de longue durée à énergie nulle et intrinsèquement sûrs.
+
+\section{Cinétique de l'interphase électrolyte-solide (SEI) et risque de placage de lithium sous zéro}
+
+Dans toutes les batteries au lithium à électrolyte liquide dotées d'anodes en graphite, la dégradation à long terme et la défaillance par temps froid sont gouvernées par le comportement électrochimique de l'interface de l'électrode négative.
+
+\subsection{Passivation SEI et cinétique de vieillissement d'Arrhenius}
+
+Lorsqu'une électrode de graphite est chargée pour la première fois, son potentiel électrochimique de service chute sous $0{,}2\,\mathrm{V}$ par rapport à $\mathrm{Li/Li}^+$, soit bien en deçà de la limite thermodynamique de stabilité en réduction des solvants carbonates ($\approx 0{,}8$--$1{,}0\,\mathrm{V}$ par rapport à $\mathrm{Li/Li}^+$). Par conséquent, les molécules de solvant se décomposent à la surface du graphite, formant une couche passivante nanométrique nommée \textbf{interphase électrolyte-solide (SEI)} :
+\begin{equation}
+2\,\mathrm{Li}^+ + 2\,e^- + \mathrm{C}_3\mathrm{H}_4\mathrm{O}_3 \longrightarrow \mathrm{Li}_2\mathrm{CO}_3 \downarrow + \mathrm{C}_2\mathrm{H}_4 \uparrow
+\label{eq:sei_formation}
+\end{equation}
+La couche SEI idéale agit comme un isolant électronique (bloquant tout transfert ultérieur d'électrons vers l'électrolyte) tout en demeurant un conducteur ionique (permettant le passage de $\mathrm{Li}^+$). Au fil des années d'exploitation, les molécules de solvant diffusent lentement à travers des microfissures de la SEI, provoquant une croissance parabolique continue de celle-ci et consommant l'inventaire de lithium cyclable. Ce taux de perte de capacité est régi par une cinétique d'Arrhenius limitée par la diffusion :
+\begin{equation}
+\Delta Q_{\mathrm{SEI}}(t) = k_{\mathrm{SEI}} \cdot \sqrt{t} \cdot \exp\left( -\frac{E_a}{R T_{\mathrm{cell}}} \right)
+\label{eq:sei_growth_kinetics}
+\end{equation}
+où l'énergie d'activation vaut $E_a \approx 50\,\mathrm{kJ/mol}$. Les températures élevées accélèrent la croissance de la SEI, réduisant de moitié la durée de vie calendaire pour chaque hausse de $10\,^\circ\mathrm{C}$ au-dessus de $25\,^\circ\mathrm{C}$ ($298\,150\,\mathrm{mK}$).
+
+\subsection{Le danger du placage de lithium sous zéro}
+
+Alors que les températures élevées accélèrent le vieillissement chimique, les températures négatives introduisent un mode de défaillance physique immédiat et catastrophique : le \textbf{placage de lithium métallique}.
+
+L'intercalation du lithium dans la matrice hôte de graphite exige trois étapes physiques séquentielles :
+\begin{enumerate}
+    \item Le transport de masse des ions $\mathrm{Li}^+$ solvatés à travers l'électrolyte liquide jusqu'à la surface de l'électrode.
+    \item La désolvatation et la conduction ionique à travers le film passivant solide SEI.
+    \item La diffusion à l'état solide du lithium neutre entre les feuillets cristallins du graphite :
+    \begin{equation}
+    D_{\mathrm{Li}}(T) = D_0 \exp\left( -\frac{E_{a,\mathrm{diff}}}{k_B T} \right)
+    \label{eq:solid_diffusion}
+    \end{equation}
+\end{enumerate}
+
+Lorsque la température d'une cellule approche $0{,}0\,^\circ\mathrm{C}$ ($273\,150\,\mathrm{mK}$), le coefficient de diffusion à l'état solide $D_{\mathrm{Li}}$ s'effondre abruptement, passant d'environ $10^{-10}\,\mathrm{m^2/s}$ à $25\,^\circ\mathrm{C}$ ($298\,150\,\mathrm{mK}$) à moins de $10^{-14}\,\mathrm{m^2/s}$ à $-10\,^\circ\mathrm{C}$ ($263\,150\,\mathrm{mK}$). Lorsqu'un courant de charge $I_{\mathrm{chg}}$ est imposé à la cellule à basse température, les ions lithium qui s'intercalent ne parviennent pas à diffuser assez rapidement au c\oe{}ur du graphite.
+
+La surtension de transfert de charge $\eta_{\mathrm{anode}}$ qui en résulte abaisse le potentiel local de surface de l'électrode sous le potentiel thermodynamique réversible du lithium métallique :
+\begin{equation}
+\Phi_{\mathrm{anode}} = \Phi_{\mathrm{eq}} - I_{\mathrm{chg}} R_{\mathrm{SEI}} - \eta_{\mathrm{ct}} < 0{,}0\,\mathrm{V} \text{ par rapport à } \mathrm{Li/Li}^+
+\label{eq:plating_potential}
+\end{equation}
+Dès que $\Phi_{\mathrm{anode}} < 0{,}0\,\mathrm{V}$, la réduction des ions lithium en lithium métallique devient thermodynamiquement favorisée par rapport à l'intercalation :
+\begin{equation}
+\mathrm{Li}^+ + e^- \longrightarrow \mathrm{Li}^0 \quad (\text{placage métallique})
+\label{eq:metallic_plating}
+\end{equation}
+
+Au lieu de s'intercaler harmonieusement entre les feuillets de graphène, le lithium métallique se dépose sous forme d'aiguilles dendritiques à très grande surface spécifique. Ces dendrites de lithium croissent continuellement vers le séparateur, percent la mince membrane polymère poreuse ($16\,\mu\mathrm{m}$) et entrent en contact avec la cathode positive, provoquant un court-circuit interne microscopique irréversible. L'échauffement local par effet Joule qui s'ensuit peut enflammer l'électrolyte adjacent et détruire la cellule.
+
+\textbf{La règle d'interverrouillage physique (matériel et micrologiciel) :} Lors d'une vague de froid de $-25\,^\circ\mathrm{C}$ ($248\,150\,\mathrm{mK}$) à Montréal ou d'une panne de courant prolongée à l'image du Grand Verglas de 1998, un appentis ou un sous-sol non chauffé franchit rapidement le point de congélation. Parce que le placage de lithium obéit à la thermodynamique du solide et ne peut jamais être compensé par des artifices logiciels, La Pile Souveraine applique un verrouillage matériel et micrologiciel strict. Le système de gestion de batterie (BMS) sous \textbf{Zephyr RTOS} échantillonne continuellement en millikelvins entiers (\texttt{mK}, sans virgule flottante) des thermistances PT1000 et NTC noyées entre les bornes des cellules (comme celles du banc EVE LF280K). Si une seule cellule enregistre une température $T_{\mathrm{cell}} \le 0{,}0\,^\circ\mathrm{C}$ ($273\,150\,\mathrm{mK}$), le contacteur de charge est maintenu physiquement ouvert, plafonnant strictement le courant de charge $\mathrm{LiFePO}_4$ à $0{,}0\,\mathrm{A}$ ($0\,\mathrm{mA}$) afin d'empêcher tout placage de dendrites de lithium. Des couvertures chauffantes alimentées par le surplus disponible du microréseau à $48\,\mathrm{V}$ CC --- combinées à l'isolation thermique et à la récupération de chaleur --- doivent ramener l'ensemble des cellules au-dessus de $+5{,}0\,^\circ\mathrm{C}$ ($278\,150\,\mathrm{mK}$) avant que l'acceptation de charge ne soit autorisée.
+
+\section{Électronique de puissance à large bande interdite : SiC et GaN dans le suivi MPPT à haut rendement}
+
+La conversion de l'électricité en courant continu haute tension provenant des chaînes photovoltaïques ($150$--$450\,\mathrm{V}$) vers le bus batterie natif de $48\,\mathrm{V}$ exige des convertisseurs à découpage haute fréquence. Dans les infrastructures héritées, ces convertisseurs abaisseurs (\textit{buck}) à suivi du point de puissance maximale (MPPT) s'appuyaient sur des MOSFET de puissance et des IGBT au silicium. La Pile Souveraine fait évoluer ces convertisseurs vers des composants semi-conducteurs \textbf{à large bande interdite} (WBG, pour \textit{wide-bandgap}) : le carbure de silicium ($4\mathrm{H}$-SiC) et le nitrure de gallium (GaN).
+
+\subsection{Propriétés physiques des matériaux à large bande interdite}
+
+Le tableau~\ref{tab:wbg-properties} compare les propriétés fondamentales à l'état solide du silicium avec celles du $4\mathrm{H}$-SiC et du GaN.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{|l|c|c|c|c|}
+\hline
+\textbf{Propriété} & \textbf{Symbole [Unité]} & \textbf{Silicium (Si)} & \begin{tabular}{@{}c@{}}\textbf{Carbure de silicium}\\\textbf{(4H-SiC)}\end{tabular} & \begin{tabular}{@{}c@{}}\textbf{Nitrure de gallium}\\\textbf{(GaN)}\end{tabular} \\
+\hline
+Énergie de bande interdite & $E_g$ [$\mathrm{eV}$] & 1,12 & 3,26 & 3,40 \\
+Champ de claquage critique & $\mathcal{E}_c$ [$\mathrm{MV/cm}$] & 0,3 & 2,8 & 3,3 \\
+Mobilité électronique & $\mu_e$ [$\mathrm{cm^2/V\cdot s}$] & 1\,400 & 900 & 2\,000 \\
+Conductivité thermique & $\kappa$ [$\mathrm{W/m\cdot K}$] & 150 & 490 & 230 \\
+Vitesse de dérive à saturation & $v_{\mathrm{sat}}$ [$10^7\,\mathrm{cm/s}$] & 1,0 & 2,0 & 2,5 \\
+Facteur de mérite de Baliga & $\mathrm{BFOM}$ [relatif] & 1,0 & 730 & 2\,400 \\
+\hline
+\end{tabular}
+\caption{Propriétés fondamentales à l'état solide du silicium et des semi-conducteurs à large bande interdite à $300\,\mathrm{K}$.}
+\label{tab:wbg-properties}
+\end{table}
+
+Le principal critère de performance pour les composants de puissance est le facteur de mérite de Baliga (BFOM), défini par $\mathrm{BFOM} = \varepsilon_s \mu_e \mathcal{E}_c^3$. Comme le champ de claquage critique $\mathcal{E}_c$ est près de dix fois supérieur dans le SiC et le GaN que dans le silicium, une région de dérive à large bande interdite peut être conçue dix fois plus mince et dopée d'un ordre de grandeur plus fortement pour une tenue en tension donnée ($650\,\mathrm{V}$ ou $1\,200\,\mathrm{V}$).
+
+La résistance spécifique à l'état passant $R_{\mathrm{on},\mathrm{sp}}$ varie en raison inverse du cube du champ de claquage :
+\begin{equation}
+R_{\mathrm{on},\mathrm{sp}} = \frac{4 V_{\mathrm{breakdown}}^2}{\varepsilon_s \mu_e \mathcal{E}_c^3}
+\label{eq:ron_sp}
+\end{equation}
+Les commutateurs à large bande interdite réduisent ainsi les pertes par conduction de deux ordres de grandeur par rapport à des puces en silicium équivalentes.
+
+\subsection{Commutation haute fréquence et miniaturisation des composants réactifs}
+
+De plus, les transistors à large bande interdite présentent une charge de recouvrement inverse négligeable ($Q_{rr} \approx 0$) lors de la commutation de diode de structure. Dans les transistors à haute mobilité électronique au GaN (HEMT), la conduction s'effectue au sein d'un gaz d'électrons bidimensionnel (2DEG) formé à l'hétéro-interface $\mathrm{AlGaN/GaN}$, éliminant totalement le stockage de porteurs minoritaires.
+
+Cela permet aux convertisseurs de puissance de fonctionner à des fréquences de commutation de $100\,\mathrm{kHz}$ à $1\,\mathrm{MHz}$, contre les limites de $10$--$30\,\mathrm{kHz}$ des IGBT au silicium. L'inductance $L$ et la capacité $C$ requises dans un convertisseur MPPT abaisseur décroissent en raison inverse de la fréquence de commutation $f_{\mathrm{sw}}$ :
+\begin{equation}
+L = \frac{V_{\mathrm{out}} (V_{\mathrm{in}} - V_{\mathrm{out}})}{f_{\mathrm{sw}} \cdot \Delta I_L \cdot V_{\mathrm{in}}}
+\label{eq:mppt_inductance}
+\end{equation}
+Décupler $f_{\mathrm{sw}}$ réduit d'un ordre de grandeur le volume physique et la masse des inductances en cuivre et des condensateurs électrolytiques. On obtient ainsi des rendements de conversion $\eta_{\mathrm{MPPT}} \ge 98{,}5\,\%$, on abaisse la dissipation à vide sous $15\,\mathrm{W}$ ($15\,000\,\mathrm{mW}$) --- un gain précieux durant les courtes journées d'hiver du bassin du Saint-Laurent où chaque watt récolté compte --- et l'on réduit drastiquement la dépendance au cuivre extrait et aux noyaux magnétiques à base de terres rares.
+
+\section{Effet tunnel quantique et entropie cryptographique dans les modules HSM matériels}
+
+Au sommet informatique de la Couche~1 repose l'ancre cryptographique du n\oe{}ud : le coprocesseur cryptographique sécurisé Microchip ATECC608A, spécifié dans la nomenclature matérielle du N\oe{}ud~0. Cet élément physique protège l'identité souveraine, les clés privées racines Ed25519 ainsi que les signatures de télémétrie destinées à l'ensemble des transactions de Couche~2.
+
+\subsection{Bruit d'avalanche et effet tunnel quantique dans la génération de nombres vraiment aléatoires}
+
+Une pile cryptographique souveraine ne peut se fier à des générateurs de nombres pseudo-aléatoires déterministes (PRNG) initialisés à partir d'horloges système, qui demeurent vulnérables aux attaques par reconstruction par canal auxiliaire et par réinitialisation d'état. L'ATECC608A intègre un véritable générateur matériel de nombres vraiment aléatoires (TRNG) dont l'entropie est puisée directement dans des phénomènes quantiques microscopiques.
+
+La source physique de bruit consiste en une diode Zener polarisée en inverse et exploitée près de son coude de claquage. Dans ce régime, la conduction du courant est régie par deux processus quantiques simultanés :
+\begin{enumerate}
+    \item \textbf{Effet tunnel quantique bande à bande (effet Zener) :} Dans des jonctions $p^+$-$n^+$ fortement dopées sous polarisation inverse, le champ électrique dans l'étroite zone de déplétion ($W < 10\,\mathrm{nm}$) dépasse $10^6\,\mathrm{V/cm}$. La bande de conduction du côté $n$ s'aligne énergétiquement avec la bande de valence du côté $p$. Les électrons traversent directement la bande interdite par effet tunnel avec une probabilité de transmission régie par l'approximation WKB :
+    \begin{equation}
+    T_{\mathrm{tunnel}} \approx \exp\left( -\frac{4 \sqrt{2 m^*} E_g^{3/2}}{3 q \hbar \mathcal{E}} \right)
+    \label{eq:wkb_tunneling}
+    \end{equation}
+    \item \textbf{Multiplication par avalanche (ionisation par impact) :} Les porteurs traversant la zone de déplétion acquièrent entre deux événements de diffusion une énergie cinétique suffisante pour arracher des électrons de valence vers la bande de conduction, amorçant des cascades stochastiques d'ionisation par impact.
+\end{enumerate}
+
+L'instant d'apparition et l'amplitude des impulsions individuelles d'ionisation sont intrinsèquement non déterministes, dictés par la réduction du paquet d'ondes quantique. Ce bruit blanc de l'ordre du microvolt est couplé en alternatif, amplifié par des amplificateurs opérationnels différentiels à gain élevé et échantillonné par un comparateur rapide cadencé à des intervalles asynchrones. Le flux binaire brut traverse un filtre de débiaisage de Von Neumann puis un extracteur d'entropie cryptographique SHA-256 conforme aux normes NIST SP 800-90A/B/C, délivrant des mots aléatoires à pleine entropie dotés d'une entropie de Shannon $H \ge 0{,}999\,\mathrm{bits/bit}$.
+
+\subsection{Treillis actifs anti-effraction et mise à zéro physique}
+
+Dans un environnement hérité hostile, un adversaire peut tenter l'extraction physique des clés cryptographiques racines par microsondage par faisceau d'ions focalisés (FIB), par injection de fautes par laser ou par imagerie infrarouge à travers la face arrière du silicium.
+
+Pour déjouer les attaques physiques, la puce de silicium de l'ATECC608A est encapsulée sous un treillis actif planaire de blindage de sécurité. Ce maillage est constitué de pistes de cuivre serpentines continues et entrelacées transportant des signaux numériques dynamiques pseudo-aléatoires. Si un attaquant recourt à la gravure chimique ou à l'ablation laser pour mettre à nu le bus mémoire sous-jacent, la capacité ou la résistance des pistes du treillis est altérée, ou l'une d'elles est sectionnée. Des circuits comparateurs analogiques détectent ce glissement d'impédance en quelques nanosecondes et déclenchent une mise à zéro matérielle immédiate et autonome : les pompes de charge internes déchargent leurs réserves capacitives, envoyant des impulsions d'écriture haute tension qui écrasent avec des zéros tous les emplacements de clés cryptographiques en EEPROM avant que les signaux du bus ne puissent être sondés.
+
+\subsection{La limite thermodynamique de Landauer des opérations épistémiques}
+
+Enfin, la physique quantique du solide régit le coût physique ultime du calcul. En 1961, Rolf Landauer a démontré que si des opérations logiques réversibles peuvent théoriquement s'exécuter sans dissipation d'énergie, l'effacement d'information --- tel que la remise à zéro d'un registre mémoire binaire depuis un état inconnu --- est strictement irréversible et comporte un coût thermodynamique irréductible \cite{landauer1961irreversibility}.
+
+L'effacement d'un bit d'information réduit l'entropie théorique de l'information du système de $\Delta S = -k_B \ln 2$. En vertu du second principe de la thermodynamique, cette entropie doit être dissipée vers le réservoir thermique environnant à la température $T$ sous forme de chaleur :
+\begin{equation}
+\Delta Q_{\mathrm{Landauer}} \ge k_B T \ln 2
+\label{eq:landauer_limit_qm}
+\end{equation}
+À température ambiante $T = 300\,\mathrm{K}$, la limite de Landauer s'établit à :
+\begin{equation}
+E_{\mathrm{bit}} \ge (1{,}3806 \times 10^{-23}\,\mathrm{J/K})(300\,\mathrm{K})(0{,}6931) \approx 2{,}87 \times 10^{-21}\,\mathrm{J} \approx 0{,}0179\,\mathrm{eV}
+\label{eq:landauer_value}
+\end{equation}
+
+Les microprocesseurs commerciaux modernes gravés à $5\,\mathrm{nm}$ et $8\,\mathrm{nm}$ (tels que les ordinateurs monocartes Rockchip RK3588 spécifiés dans la nomenclature matérielle du N\oe{}ud~0) dissipent environ $10^7$ à $10^8$ fois la limite de Landauer par transition logique ($\approx 10^{-14}\,\mathrm{J} = 10\,\mathrm{fJ}$ par commutation de porte), principalement en raison de la charge des capacités parasites de grille ($E = \frac{1}{2} C V_{dd}^2$), des courants de fuite sous le seuil au drain et de la résistance des fils d'interconnexion.
+
+Dans une infrastructure souveraine, le calcul n'est pas considéré comme une abstraction immatérielle, mais comme une transformation thermodynamique physique. La dissipation de trois puces RK3588 à pleine charge ($75\,\mathrm{W}$, soit $75\,000\,\mathrm{mW}$) représente une perte d'exergie de haute qualité qui doit être captée par des plaques froides hydroniques en aluminium et acheminée directement vers l'étage~0 de la cascade thermique de l'établissement --- contribuant notamment, durant les hivers montréalais, au préchauffage des coffrets de batteries ou de l'eau de procédé du n\oe{}ud. Silicium, cellules solaires, batteries et coprocesseurs sécurisés ne forment pas des artefacts techniques disjoints ; ils sont les manifestations d'une réalité unifiée du solide qui enracine La Pile Souveraine dans les lois immuables du monde quantique.

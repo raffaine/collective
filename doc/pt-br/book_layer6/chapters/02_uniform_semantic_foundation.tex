@@ -1,0 +1,360 @@
+\chapter{A Superfície Ontológica: JSON-LD Pluralista, Canonicalização, Lentes SHACL e Grafos Estequiométricos}
+\label{ch:semantic-foundation}
+
+\epigraph{Uma ontologia é uma especificação explícita de uma conceitualização\ldots{} Quando o conhecimento de um domínio é representado em um formalismo declarativo, o conjunto de objetos que podem ser representados denomina-se universo de discurso.}{---\textcite{gruber1993ontology}, ``A Translation Approach to Portable Ontology Specifications''}
+
+No Capítulo~\ref{ch:constellation-membrane}, estabelecemos por que a Camada~6 rejeita a arquitetura autoritária de um único ``superaplicativo'' monolítico em favor de uma \textbf{Constelação de Lentes de Aplicação} aberta e estritamente delimitada entre \texttt{l5\_l6.sock} e \texttt{l6\_l7.sock}. Contudo, a pluralidade aberta de aplicações impõe uma questão imediata de engenharia de sistemas: se uma placa E-Ink lavável de cozinha comunitária, um caderno de campo agroecológico offline, um terminal de marcenaria na oficina, um estúdio de tratados biorregionais e um script de shell POSIX inventarem cada qual nomes privados de propriedades JSON, convenções ad-hoc de unidades ou hashes dependentes da ordem de serialização, a Constelação se fragmenta em um arquipélago de dialetos incompatíveis. Um lote de grãos secos colhido no tablet da horta falharia na validação de esquema no caldeirão da cozinha solidária; um tratado Ricardiano redigido em uma lente calcularia um identificador de conteúdo SHA-256 (\texttt{Treaty\_CID}) distinto ao ser verificado em outra.
+
+A Camada~6 resolve essa tensão expondo uma \textbf{Superfície Ontológica de Propósito Amplo} abaixo de cada lente da Constelação. Em vez de acoplar aplicações a controladores imperativos de servidor ou modelos de visualização REST frágeis, o \texttt{col-commonsd} representa todo o estado cívico e metabólico do nó como grafos autodescritivos \textbf{W3C JSON-LD~1.1} \parencite{w3c2020jsonld,bernerslee2001semantic}, projetados em visões específicas de domínio por meio de \textbf{Enquadramento W3C JSON-LD (\texttt{@frame})}, restringidos por formulários declarativos da \textbf{Linguagem de Restrição de Formas (\texttt{SHACL})} \parencite{w3c2017shacl}, normalizados por \textbf{Canonicalização JSON RFC~8785 (\texttt{JCS})} \parencite{rfc8785} e \textbf{Canonicalização de Conjuntos de Dados RDF W3C (\texttt{RDFC-1.0})} \parencite{w3c2024rdfc}, e quantificados exclusivamente em unidades do Sistema Internacional (\texttt{SI}) em ponto fixo inteiro de 64 bits ancoradas no vocabulário \textbf{QUDT} \parencite{qudt2024}. Crucialmente, uniformidade no substrato criptográfico e termodinâmico jamais implica monocultura cultural na superfície humana: a Camada~6 sustenta explicitamente \textbf{ontologias pluralistas sobrepostas}, permitindo que grafos de conhecimento agronômico, de engenharia, ecológico, indígena e quilombola situados no território coexistam sobre a mesma bacia hidrográfica física sem achatar o sentido vivido em legibilidade estatal padronizada \parencite{scott1998,costanzachock2020design}.
+
+\section{Harmonização da Superfície Ontológica e Grafos Pluralistas Sobrepostos}
+\label{sec:pluralistic-ontologies}
+
+\subsection{Diagnosticando e Unificando a Deriva de Namespaces em \texttt{core/6\_intent/}}
+
+Uma auditoria honesta de engenharia dos artefatos semânticos iniciais do repositório sob \texttt{core/6\_intent/} ilustra com que facilidade a deriva de namespaces surge durante a prototipagem inicial. Nos catálogos-semente iniciais, três raízes distintas de Identificador Internacionalizado de Recursos (\texttt{IRI}) apareceram simultaneamente:
+\begin{enumerate}
+    \item \texttt{https://collective.network/ontology/v1/} (e subcaminhos \texttt{needs/}, \texttt{computational\_models/}) dentro de \texttt{pea\_to\_soup\_needs.jsonld} e dos manifestos \texttt{NodeFacilityBlueprint};
+    \item \texttt{https://collective.mesh/ontology/v1\#} (apelidado como \texttt{col:}) dentro de \texttt{fabaceae\_cultivars.jsonld}; e
+    \item \texttt{https://w3id.org/collective/agora/v1} dentro dos esboços de leilão duplo contínuo do \texttt{col-commonsd} (\texttt{src/daemons/col-commonsd/main.cpp}).
+\end{enumerate}
+
+Quando um único cliente web inicial analisa chaves JSON brutas por casamento de strings sem expandir os mapeamentos \texttt{@context} do JSON-LD, essa divergência de IRIs permanece latente. No instante em que duas Lentes de Aplicação independentes expandem e canonicalizam quádruplas RDF antes da assinatura em hardware, porém, \texttt{https://collective.network/ontology/v1/SovereignNeed} e \texttt{https://collective.mesh/ontology/v1\#SovereignNeed} expandem para predicados não idênticos, quebrando a equivalência criptográfica.
+
+A Versão~3.1 ratifica, portanto, um único namespace-raiz governado em todos os esquemas da Camada~6, preservando apelidos retrocompatíveis permanentes dentro de pacotes de contexto offline endereçados por conteúdo:
+\begin{equation}
+    \mathcal{N}_{\mathrm{core}} = \texttt{https://w3id.org/collective/v1/}
+\end{equation}
+Crucialmente, \textbf{nenhum daemon ou Lente de Aplicação da Camada~6 realiza jamais resolução HTTP ao vivo de URLs externas em tempo de execução}. Buscar \texttt{https://schema.org/} ou \texttt{https://w3id.org/} na internet pública durante a compilação de intenções violaria tanto a soberania offline local-first \parencite{kleppmann2019localfirst} quanto a higiene de isolamento aéreo da VLAN~30. Em vez disso, cada documento de contexto é fixado dentro de \texttt{/var/lib/collective/ontologies/} pelo seu identificador de conteúdo SHA-256 (\texttt{Context\_CID}) e ratificado por uma decisão de governança da Camada~5 antes de o \texttt{col-commonsd} carregá-lo em memória.
+
+\begin{table}[htbp]
+\centering
+\caption{Registro Offline Governado de Namespaces \texttt{@context} Unificando a Superfície Ontológica da Camada~6}
+\label{tab:ch2-namespace-registry}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Prefixo} & \textbf{IRI Canônica Governada} & \textbf{Escopo na Superfície Ontológica} & \textbf{Apelido Legado Mapeado} \\
+\midrule
+\texttt{col:} & \texttt{https://w3id.org/collective/v1/core\#} & Plantas-modelo, fluxos, capacidades, proveniência HLC & \texttt{collective.mesh/ontology/v1\#} \\
+\texttt{need:} & \texttt{https://w3id.org/collective/v1/needs\#} & Necessidades estequiométricas, BOMs, subprodutos fechados & \texttt{collective.network/ontology/v1/needs/} \\
+\texttt{agro:} & \texttt{https://w3id.org/collective/v1/agro\#} & Fenologia de cultivares, VWC do solo, N-P-K, talhadia & \texttt{col:LegumeCultivarSpec} \\
+\texttt{agora:} & \texttt{https://w3id.org/collective/v1/agora\#} & Ordens de compensação de exergia, \texttt{Treaty\_CID} Ricardiano & \texttt{w3id.org/collective/agora/v1} \\
+\texttt{nlu:} & \texttt{https://w3id.org/collective/v1/models\#} & Pesos de modelo na borda, gramáticas GBNF, custo \texttt{uJ}/token & \texttt{.../v1/computational\_models/} \\
+\texttt{qudt:} & \texttt{http://qudt.org/schema/qudt/} & Dimensões físicas e escala SI em ponto fixo de 64 bits & Subconjunto QUDT v2.1 fixado offline \\
+\texttt{sh:} & \texttt{http://www.w3.org/ns/shacl\#} & Geração declarativa de formulários e restrições de fronteira & Núcleo W3C SHACL fixado offline \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{Grafos Pluralistas Sobrepostos sem Achatamento Epistêmico}
+
+James C.\ Scott demonstrou em \textit{Seeing Like a State} \parencite{scott1998} que sistemas administrativos alto-modernistas destroem a resiliência ecológica e cultural quando forçam paisagens vivas a caber em uma única taxonomia utilitária---reduzindo uma bacia hidrográfica de floresta madura a ``metros cúbicos de madeira comercial em tora''. A Camada~6 impede a monocultura ontológica explorando uma propriedade fundamental dos Grafos Nomeados RDF \parencite{w3c2020jsonld}: um único identificador de sujeito físico URI (como uma parcela de manancial na Bacia do Alto Tietê, um lote de sementes crioulas ou um bosque manejado no Cenário~\texttt{Eta}) pode ser descrito simultaneamente por múltiplos Grafos Nomeados sobrepostos e assinados criptograficamente sem exigir que o vocabulário de uma comunidade sobrescreva o de outra.
+
+Formalmente, suponha que uma entidade $e$ porte um identificador de sujeito canônico compartilhado $u_e$. O repositório semântico do nó $\mathcal{D}$ mantém uma tupla de grafos nomeados:
+\begin{equation}
+    \mathcal{D}(u_e) = \bigl\langle G_{\mathrm{thermo}}(u_e),\; G_{\mathrm{gov}}(u_e),\; G_{\mathrm{dialect}}^{(1)}(u_e),\; \dots,\; G_{\mathrm{dialect}}^{(m)}(u_e) \bigr\rangle
+\end{equation}
+Aqui $G_{\mathrm{thermo}}(u_e)$ codifica os predicados invariantes estequiométricos e de segurança exigidos pelas Camadas~4 e~3 (por exemplo, limites em milikelvins da zona radicular, teor volumétrico de água em pontos-base ou milissegundos de retenção de pasteurização Bigelow), ao passo que $G_{\mathrm{dialect}}^{(k)}(u_e)$ codifica classificações biorregionais, indígenas, quilombolas, caiçaras, artesanais ou linguísticas locais governadas pelas comunidades de prática nos Anéis de Confiança $R_1 \dots R_4$. No território paulista e brasileiro, isso ancora diretamente as ontologias vivas de \textit{Tekoha} e \textit{Nhandereko} dos povos Guarani Mbya nas Terras Indígenas do Jaraguá, de Tenondé Porã (Parelheiros) e do Litoral Sul de São Paulo---para os quais a terra é corpo vivo inseparável da água, da mata e dos parentes, fundamentando o polígono de veto da Árvore-Mãe (\texttt{MotherTreeSanctuaryPolygon} no Cenário~\texttt{Eta}) e a personalidade da bacia hidrográfica no Cenário~\texttt{Psi}---bem como os saberes quilombolas e caiçaras do Vale do Ribeira e da Serra do Mar em torno do manejo de roça de coivara regenerativa, do mutirão de troca de dias e da guarda de sementes crioulas (em diálogo comparado com tradições como o \textit{Ayllu} andino). Quando uma Lente Caderno de Sementes e Campo Agroecológico renderiza $u_e$ para uma guardiã indígena ou quilombola, ela enquadra $G_{\mathrm{dialect}}^{(k)}(u_e)$ lado a lado com $G_{\mathrm{thermo}}(u_e)$; quando o \texttt{col-commonsd} compila parâmetros para baixo por \texttt{l5\_l6.sock}, extrai exatamente os invariantes de segurança em ponto fixo preservando integralmente os predicados de veto de santuário declarados em $G_{\mathrm{gov}}(u_e)$.
+
+\section{Hashing Canônico, Pureza QUDT em Ponto Fixo, Enquadramento JSON-LD e Lentes SHACL}
+\label{sec:canonicalization-shacl}
+
+\subsection{Derrotando a Deriva de Serialização e as Colisões por Delimitador}
+
+Em uma Constelação de Lentes de Aplicação heterogêneas---PWAs em JavaScript rodando em motores de navegador, daemons de estação em C++20 em terminais \texttt{x86\_64} reaproveitados, scripts CLI em Rust/Python e microcontroladores E-Ink---duas lentes que criam exatamente a mesma intenção semântica serializarão rotineiramente chaves JSON em ordens distintas ou emitirão variações de espaçamento em branco. Pior ainda, a concatenação ingênua de strings introduz vulnerabilidades clássicas de segunda pré-imagem criptográfica. No protótipo inicial do \texttt{col-commonsd} (\texttt{src/daemons/col-commonsd/main.cpp}, linhas~178--187), \texttt{RicardianTreaty::ComputeCID()} concatenava três strings brutas separadas por um caractere barra vertical sem escape:
+\begin{equation*}
+    \mathrm{SHA256}\bigl(\texttt{legal\_prose} \;\|\; \text{``\texttt{|}''} \;\|\; \texttt{jsonld\_schema} \;\|\; \text{``\texttt{|}''} \;\|\; \texttt{bpmn\_invariants}\bigr) \quad \text{(Esboço Inicial Vulnerável)}
+\end{equation*}
+Como o delimitador \texttt{"|"} pode ocorrer legitimamente dentro de prosa jurídica ou expressões BPMN sem enquadramento de comprimento, deslocar bytes através de uma fronteira de barra vertical produz resumos SHA-256 idênticos para tratados distintos!
+
+A Versão~3.1 elimina tanto a deriva de serialização quanto a ambiguidade por delimitadores por meio de um protocolo de canonicalização em duas camadas pareado com enquadramento explícito de comprimento big-endian de 64 bits e rótulos de separação de domínio:
+\begin{enumerate}
+    \item \textbf{Canonicalização no Nível de Grafo (\texttt{RDFC-1.0}):} Qualquer intenção ou grafo de esquema JSON-LD $G$ é expandido contra o registro offline fixado de \texttt{@context} (rejeitando quaisquer propriedades não mapeadas via modo estrito \texttt{@vocab: null} para que erros de digitação nunca desapareçam silenciosamente durante a expansão) e normalizado em N-Quads canônicos pelo algoritmo W3C RDF Dataset Canonicalization (\texttt{RDFC-1.0}, sucessor do \texttt{URDNA2015}) \parencite{w3c2024rdfc}. Identificadores de nós em branco são renomeados deterministicamente (\texttt{\_:c14n0}, \texttt{\_:c14n1}, $\dots$) exclusivamente por isomorfismo de grafo.
+    \item \textbf{Canonicalização de Envelope de Fio (\texttt{RFC 8785 JCS}):} Envelopes de metadados de transporte que envolvem N-Quads canônicos são serializados estritamente sob o esquema IETF RFC~8785 JSON Canonicalization Scheme \parencite{rfc8785}, impondo ordenação lexicográfica de chaves em UTF-16 e formatação inteira determinística.
+    \item \textbf{Compromissos com Prefixo de Comprimento e Separação de Domínio:} Todo compromisso composto antepõe um separador de domínio ASCII versionado $\tau \in \{\texttt{"COL-INTENT-V3.1\textbackslash0"}, \texttt{"COL-TREATY-V3.1\textbackslash0"}\}$ seguido por comprimentos explícitos em bytes sem sinal de 64 bits em big-endian $\mathrm{BE64}(|x_i|)$ para cada carga constituinte $x_i$:
+    \begin{equation}
+        \mathrm{CID}(\tau, x_1, \dots, x_k) = \mathrm{SHA256}\!\left(\tau \;\middle\|\; \big\|_{i=1}^{k} \bigl(\mathrm{BE64}(|x_i|) \,\|\, x_i\bigr)\right)
+        \label{eq:length-prefixed-cid}
+    \end{equation}
+\end{enumerate}
+
+\begin{theorem}[Equivalência de Hash Semântico Entre Toda a Constelação e Resistência a Colisões]
+\label{thm:semantic-hash-equivalence}
+Sejam $\mathcal{L}_1$ e $\mathcal{L}_2$ quaisquer duas Lentes de Aplicação operando sobre o pacote de contexto offline fixado $\mathcal{C}$. Para quaisquer dois documentos JSON-LD $d_1, d_2$ aceitos sob expansão estrita ($\texttt{@vocab: null}$), $\mathrm{Intent\_CID}(d_1) = \mathrm{Intent\_CID}(d_2)$ se e somente se $d_1$ e $d_2$ denotam conjuntos de dados RDF isomorfos $\mathcal{G}(d_1) \cong \mathcal{G}(d_2)$ (até a resistência a colisões criptográficas do SHA-256). Além disso, para qualquer tupla tripartida $(P, S, B)$ submetida a hash pela Equação~\eqref{eq:length-prefixed-cid}, nenhum deslocamento de fronteira de bytes delimitadores entre $P$, $S$ e $B$ pode produzir uma pré-imagem idêntica.
+\end{theorem}
+\begin{proof}
+Sob expansão estrita JSON-LD~1.1 offline contra $\mathcal{C}$, toda chave e valor JSON mapeia deterministicamente para uma quádrupla RDF ou interrompe com \texttt{ERR\_UNMAPPED\_TERM}. Pela completude e correção da canonicalização W3C \texttt{RDFC-1.0} \parencite{w3c2024rdfc}, a serialização canônica N-Quad $\mathrm{c14n}(\mathcal{G})$ produz sequências idênticas de bytes UTF-8 se e somente se $\mathcal{G}(d_1) \cong \mathcal{G}(d_2)$. Para o enquadramento de fronteiras, suponha que $(\tau, x_1, \dots, x_k)$ e $(\tau, x'_1, \dots, x'_k)$ produzam o mesmo fluxo de bytes concatenado na Equação~\eqref{eq:length-prefixed-cid}. A leitura do prefixo de largura fixa de 16~bytes $\tau$ e do primeiro inteiro de 8~bytes $\mathrm{BE64}(|x_1|) = \mathrm{BE64}(|x'_1|)$ fixa unicamente $|x_1| = |x'_1|$, e portanto fixa a fatia exata $x_1 = x'_1$. Por indução sobre $i = 2, \dots, k$, tem-se $x_i = x'_i$ para todo $i$, eliminando todas as segundas pré-imagens por deslocamento de delimitador.
+\end{proof}
+
+\subsection{Pureza QUDT em Ponto Fixo de 64 Bits: Banindo Floats IEEE-754 na Origem}
+
+A canonicalização por si só não salva o determinismo se os esquemas admitirem números de ponto flutuante IEEE-754. Em \texttt{pea\_to\_soup\_needs.jsonld} (linha~35), uma entrada inicial escreveu \texttt{"quantity": 4.68, "unit": "MJ"}, enquanto \texttt{col-commonsd/main.cpp} (linhas~203, 229--231) armazenava \texttt{double max\_exergy\_joules} e \texttt{double price\_joules\_per\_unit}. Entre navegadores móveis ARM64 e daemons POSIX \texttt{x86\_64}, o arredondamento decimal-para-binário de floats e instruções de multiplicação-soma fundidas divergem em $1\text{--}2\,\mathrm{ULP}$, fraturando tanto a serialização \texttt{RFC 8785} quanto a compensação no livro-contábil da Camada~3.
+
+\begin{invariant}[Invariante de Esquema Semântico Zero-Float]
+\label{inv:zero-float-jsonld}
+Toda grandeza física, termodinâmica, temporal, acústica, química e proporcional dentro de um grafo JSON-LD da Camada~6 DEVE ser codificada como um inteiro exato de 64~bits com ou sem sinal (\texttt{xsd:long} ou \texttt{xsd:unsignedLong}, limitado dentro de $\pm(2^{53}-1)$ quando trocado diretamente com ambientes JavaScript sem empacotamento em string \texttt{BigInt}, ou strings decimais inteiras canônicas para faixas completas de 64~bits em microjoules) pareado a uma unidade em ponto fixo mapeada ao QUDT dentre as treze dimensões canônicas da Pilha Soberana: \texttt{uJ} ($1\,\mathrm{kWh} = 3{.}600{.}000{.}000{.}000\,\mu\mathrm{J}$), \texttt{mW}, \texttt{mV}, \texttt{mK} ($0\,^\circ\mathrm{C} = 273{.}150\,\mathrm{mK}$), \texttt{mks}, \texttt{bp} ($10{.}000\,\mathrm{bp} = 100\%$), \texttt{mg}, \texttt{mL}, \texttt{mm}, \texttt{mpH}, \texttt{ppm}, \texttt{cB} e \texttt{ms}. Qualquer token JSON que corresponda à gramática lexical de uma fração decimal (\texttt{[.eE]}) em uma posição numérica é rejeitado na entrada do \texttt{col-gatewayd} com \texttt{ERR\_FLOAT\_PROHIBITED}.
+\end{invariant}
+
+\subsection{Como Funcionam as Lentes de Aplicação: Enquadramento JSON-LD (\texttt{@frame}) e Formulários SHACL Declarativos}
+
+Como duas Lentes de Aplicação completamente distintas projetam exatamente o mesmo grafo ontológico subjacente em duas interfaces de usuário distintas e ergonômicas sem escrever endpoints de servidor sob medida? A Camada~6 provê dois mecanismos W3C complementares:
+
+\begin{enumerate}
+    \item \textbf{Projeção de Lente no Caminho de Leitura via Enquadramento W3C JSON-LD:} Uma Lente de Aplicação submete um Quadro declarativo JSON-LD $F_a$ ao assinar o \texttt{col-gatewayd}. Por exemplo, a \textit{Lente da Cozinha \& Despensa} enquadra nós \texttt{need:SovereignNeed} filtrados por \texttt{need:category: "NOURISHMENT\_R0\_BASELINE"}, embutindo \texttt{need:recipeBom} e milikelvins de pasteurização enquanto omite predicados de N-P-K do solo e encaixes de marcenaria. Inversamente, a \textit{Lente da Biorrefinaria de Solo \& Compostagem} enquadra exatamente o mesmo grafo enraizado em \texttt{need:thermophilic\_compost}, invertendo as arestas de subprodutos \texttt{need:routesTo} para mostrar cada fluxo da cozinha e da horta alimentando a baia de compostagem!
+    \item \textbf{Geração de Formulários no Caminho de Escrita via W3C SHACL (\texttt{sh:NodeShape}):} Todo tipo de intenção ratificado porta um \texttt{sh:NodeShape} companheiro especificando classes-alvo, propriedades obrigatórias (\texttt{sh:minCount}), limites físicos de segurança em ponto fixo (\texttt{sh:minInclusive}, \texttt{sh:maxInclusive}) e rótulos multilíngues legíveis por humanos. Qualquer Lente de Aplicação---seja um tablet gráfico, um assistente de CLI ou um gerador de formulários imprimíveis em papel---introspecciona o \texttt{sh:NodeShape} diretamente para renderizar controles acessíveis de entrada e pré-checagens no cliente enquanto o \texttt{col-commonsd} impõe o idêntico \texttt{sh:NodeShape} na entrada.
+\end{enumerate}
+
+\begin{lstlisting}[language=C++,caption={Construtor de CID canônico com prefixo de comprimento e validador SHACL zero-float no \texttt{col-commonsd} (C++20).}]
+#include <array>
+#include <cstdint>
+#include <cstring>
+#include <span>
+#include <string_view>
+
+namespace col::commons::semantic {
+
+struct CanonicalDigest256 {
+    std::array<std::uint8_t, 32> bytes{};
+};
+
+// Escreve prefixo de comprimento big-endian de 64 bits para eliminar colisoes por delimitador.
+inline void AppendLengthPrefixedField(class Sha256Hasher& hasher,
+                                      std::span<const std::uint8_t> payload) noexcept {
+    const std::uint64_t len = static_cast<std::uint64_t>(payload.size());
+    const std::array<std::uint8_t, 8> be_len = {
+        static_cast<std::uint8_t>((len >> 56U) & 0xFFU),
+        static_cast<std::uint8_t>((len >> 48U) & 0xFFU),
+        static_cast<std::uint8_t>((len >> 40U) & 0xFFU),
+        static_cast<std::uint8_t>((len >> 32U) & 0xFFU),
+        static_cast<std::uint8_t>((len >> 24U) & 0xFFU),
+        static_cast<std::uint8_t>((len >> 16U) & 0xFFU),
+        static_cast<std::uint8_t>((len >>  8U) & 0xFFU),
+        static_cast<std::uint8_t>((len >>  0U) & 0xFFU),
+    };
+    hasher.Update(be_len);
+    hasher.Update(payload);
+}
+
+enum class ShaclValidationCode : std::uint8_t {
+    VALID_FIXED_POINT       = 0,
+    ERR_UNMAPPED_TERM       = 1,
+    ERR_FLOAT_PROHIBITED    = 2,
+    ERR_RANGE_OUT_OF_BOUNDS = 3
+};
+
+struct IntegerPropertyConstraint {
+    std::int64_t min_inclusive;
+    std::int64_t max_inclusive;
+};
+
+[[nodiscard]] constexpr ShaclValidationCode ValidateLexicalIntegerSlot(
+    std::string_view raw_json_token,
+    std::int64_t parsed_value,
+    IntegerPropertyConstraint bounds) noexcept {
+    for (const char ch : raw_json_token) {
+        if (ch == '.' || ch == 'e' || ch == 'E') {
+            return ShaclValidationCode::ERR_FLOAT_PROHIBITED;
+        }
+    }
+    if (parsed_value < bounds.min_inclusive || parsed_value > bounds.max_inclusive) {
+        return ShaclValidationCode::ERR_RANGE_OUT_OF_BOUNDS;
+    }
+    return ShaclValidationCode::VALID_FIXED_POINT;
+}
+
+} // namespace col::commons::semantic
+\end{lstlisting}
+
+\section{DAGs Estequiométricos de Necessidades, Ontologias de Cultivares e Plantas Multicamada de Instalação}
+\label{sec:needs-cultivars-blueprints}
+
+Para enxergar como essa superfície ontológica modela a realidade física e cibernética de um assentamento vivo, examinamos as três famílias semânticas fundadoras dentro de \texttt{core/6\_intent/}.
+
+\subsection{DAGs Recursivos de Necessidades e Ciclos Tróficos Fechados (\texttt{pea\_to\_soup\_needs.jsonld})}
+
+Em softwares convencionais de comércio eletrônico ou ERP municipal, uma ``necessidade'' é um item isolado de SKU cujas dependências ecológicas a montante e fluxos residuais a jusante são externalizados. Em \texttt{core/6\_intent/needs/pea\_to\_soup\_needs.jsonld}, ao contrário, cada \texttt{SovereignNeed} forma um vértice em um \textbf{grafo estequiométrico de laço fechado} \parencite{georgescu1971}:
+\begin{itemize}
+    \item \textbf{Necessidades Ativas vs.\ Descobríveis:} Dez necessidades centrais carregam \texttt{mapping\_status: "MAPPED\_ACTIVE"} (como \texttt{need:pea\_soup}, \texttt{need:split\_peas}, \texttt{need:mirepoix\_roots}, \texttt{need:bone\_broth}, \texttt{need:pasture\_eggs}, \texttt{need:calcium\_grit}, \texttt{need:thermophilic\_compost} e \texttt{need:pyrolysis\_biochar}), enquanto três carregam \texttt{"UNMAPPED\_CANDIDATE"} (\texttt{DiscoverableNeedCandidate}: pão de fermentação natural, conserva lactofermentada de horta e tisana seca de camomila com hortelã). Quando um Guardião descobre ou define uma necessidade não mapeada em qualquer Lente de Aplicação, o \texttt{col-commonsd} registra a definição semântica e abre uma proposta de governança na Camada~5 para vincular fluxos de trabalho---jamais mutando a Camada~4 diretamente.
+    \item \textbf{\texttt{recipe\_bom} Recursivo e Ciclos Fechados de \texttt{byproducts}:} Embora a árvore de dependências ascendente de uma fornada ou panela (\texttt{recipe\_bom}) seja aciclicamente resolúvel no planejamento, seus \texttt{byproducts} materiais fecham deliberadamente ciclos ecológicos! O cozimento lento de \texttt{need:bone\_broth} rende ossos exauridos calcinados em \texttt{need:calcium\_grit}; a farinha mineral cálcica alimenta galinhas caipiras de piquete que produzem \texttt{need:pasture\_eggs} e ossos rotacionados; cascas da cozinha, cascas de ovo e ramas exauridas ricas em nitrogênio (\texttt{2.800 g} por lote) seguem para \texttt{need:thermophilic\_compost}, que se combina ao \texttt{need:pyrolysis\_biochar} para regenerar o solo vivo onde crescem leguminosas e ervilhas/feijões secos (\texttt{need:split\_peas}).
+    \item \textbf{Etiquetagem de Fase da Matéria e Quarentena de Fronteira da Camada~7:} Toda necessidade declara \texttt{matter\_phase} (\texttt{LIQUID}, \texttt{GRANULAR\_PARTICULATE} ou \texttt{DISCRETE\_SOLID}), permitindo às Camadas~4 e~6 coalescer viagens compatíveis de transporte (Capítulo~\ref{ch:cognitive-triage}), juntamente com sinalizadores explícitos \texttt{constitutional\_r0\_baseline: true} que garantem zero cunhagem doméstica de tokens. Vínculos legados de contingência estatutária (\texttt{l7\_channel\_bindings}) são segregados em subobjetos dedicados, consumidos apenas quando um Retorno de Intenção ascendente alcança a Camada~7.
+\end{itemize}
+
+\subsection{Parametrização Declarativa de Cultivares (\texttt{fabaceae\_cultivars.jsonld})}
+
+Uma marca de projeto ontológico sólido é separar a \textit{topologia invariante de processo} dos \textit{parâmetros declarativos de domínio}. Considere as leguminosas trepadeiras e anãs em \texttt{core/6\_intent/cultivars/fabaceae\_cultivars.jsonld}. Variedades tradicionais de estação amena (\texttt{little\_marvel\_pea}, variedade crioula de 1908), ervilhas-partidas trepadeiras altas (\texttt{alderman\_telephone\_pea}, 1891, altura de tutoramento de $1{.}850\,\mathrm{mm}$), feijões-vagem trepadeiros de estação quente (\texttt{kentucky\_wonder\_bean}, 1864---adaptados na agrofloresta sintrópica paulista lado a lado com feijão-guandu, feijão-de-corda e variedades crioulas do Vale do Ribeira) e fenótipos acelerados de ensaio (\texttt{chrono\_virtual\_pea}) executam todos sobre o \textbf{exatamente mesmo fluxo de trabalho da Camada~4} (\texttt{wf:pea\_cultivation}) sem recompilar um único byte da lógica de máquina de estados!
+
+Selecionar um cultivar na Lente Caderno de Campo Agroecológico emite uma intenção paramétrica semântica assinada que vincula limiares em milikelvins da zona radicular (\texttt{min\_growth\_temp\_mk: 277150} para ervilhas de inverno vs.\ \texttt{285150} para feijões de estação quente), faixas de teor volumétrico de água (\texttt{target\_opt\_vwc\_bp}), fixação atmosférica de $\mathrm{N}_2$ vs.\ extração de N-P-K do solo (\texttt{fixes\_atmospheric\_n2}) e altura de espaldeira (\texttt{900 mm} vs.\ \texttt{1850 mm}). Assim que \texttt{crop\_sown != 0} é atestado na Camada~3, o fenótipo trava de forma imutável para o restante do ciclo biológico.
+
+\subsection{Plantas Ontológicas Multicamada (\texttt{NodeFacilityBlueprint})}
+
+Por fim, \texttt{core/6\_intent/blueprints/*.jsonld} demonstra como a superfície ontológica coordena múltiplas camadas da Pilha Soberana dentro de um único documento autodescritivo. Cada \texttt{NodeFacilityBlueprint} (como \texttt{bp\_gamma\_stage1\_hearth\_and\_garden.jsonld} e \texttt{bp\_zero\_stage1\_homelab\_workstation.jsonld}) une quatro subgrafos ortogonais canônicos sob um único \texttt{treatyCid} ratificado:
+\begin{enumerate}
+    \item \texttt{realWorldEngineeringSpec}: Tolerâncias físicas exatas, retenções de pasteurização Bigelow $F_0$ ($\ge 347{.}150\,\mathrm{mK}$ por $120{.}000\,\mathrm{ms}$), portões de acidez fermentativa ($\le 4{.}600\,\mathrm{mpH}$), retenções sanitárias de compostagem termofílica Classe~A ($\ge 328{.}150\,\mathrm{mK}$ por $72\,\mathrm{h}$, compatíveis com diretrizes CONAMA/CETESB e referência EPA~503) e massas de \texttt{billOfMaterials} em ponto fixo em miligramas.
+    \item \texttt{layer5GovernancePolicy}: Vínculos constitucionais da carapaça jurídica (como estatuto de associação privada de alimentação e Cozinha Solidária sob CF/88 Art.~5º, XVII--XXI e Lei~14.628/2023), regras antipanópticas de sensores (permitindo sondas PT100 e de pH enquanto proíbem câmeras e microfones), credenciais BBS+ obrigatórias (\texttt{Food\_Safety\_Steward\_L1}) e limites de excedente $Q_{\mathrm{avail}} = \max(0, Q_{\mathrm{inv}} - F_{\mathrm{eco}} - B_{\mathrm{baseline}})$.
+    \item \texttt{layer4CustomizableWorkflow}: Vínculos determinísticos de etapas, incluindo retornos explícitos de Retorno de Intenção \texttt{L4 -> L5 -> L6 -> L7} quando o estoque local da despensa sofre falta no Dia~1.
+    \item \textbf{Projeções Espaciais e de Fidelidade:} Geometria de caixa envolvente, orçamentos calóricos ergonômicos e perfis de fidelidade multirresolução (\texttt{MACRO\_ABSTRACTED} para planejamento arquitetônico, \texttt{MULTI\_STAGE\_SUBSET} para coreografia doméstica diária e \texttt{FULL\_STOICHIOMETRIC\_HIL} para verificação com hardware no laço).
+\end{enumerate}
+
+\begin{lstlisting}[language=jsonld,caption={Fragmento canônico JSON-LD v3.1 harmonizando estequiometria de \texttt{SovereignNeed} com unidades puras em ponto fixo de 64 bits (\texttt{uJ}, \texttt{mg}, \texttt{mL} e \texttt{mK}).}]
+{
+  "@context": {
+    "@version": 1.1,
+    "@vocab": null,
+    "col": "https://w3id.org/collective/v1/core#",
+    "need": "https://w3id.org/collective/v1/needs#",
+    "qudt": "http://qudt.org/schema/qudt/"
+  },
+  "@id": "need:pea_soup",
+  "@type": "need:SovereignNeed",
+  "col:title": "Caldo Comunitario de Ervilha ou Feijao com Mirepoix e Caldo de Ossos",
+  "need:mappingStatus": "MAPPED_ACTIVE",
+  "need:category": "NOURISHMENT_R0_BASELINE",
+  "need:constitutionalR0Baseline": true,
+  "need:domesticCareTokenMinting": 0,
+  "need:matterPhase": "LIQUID",
+  "need:standardBatchVolumeMl": 4000,
+  "need:exergyCostMicrojoules": 4680000000000,
+  "need:minPasteurizationTempMk": 347150,
+  "need:minPasteurizationHoldMs": 120000,
+  "need:recipeBom": [
+    { "need:inputNeed": "need:split_peas", "need:massMg": 600000, "need:role": "PRIMARY_LEGUME" },
+    { "need:inputNeed": "need:mirepoix_roots", "need:massMg": 800000, "need:role": "AROMATIC_BASE" },
+    { "need:inputNeed": "need:bone_broth", "need:volumeMl": 1500, "need:role": "COLLAGEN_STOCK" },
+    { "need:inputNeed": "need:node_electricity", "need:energyUj": 4680000000000, "need:role": "INDUCTION_HEAT" }
+  ],
+  "need:byproducts": [
+    { "need:outputItem": "mirepoix_peelings_and_shells", "need:massMg": 180000, "need:routesTo": "need:thermophilic_compost" }
+  ]
+}
+\end{lstlisting}
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    node distance=0.9cm and 1.1cm,
+    box/.style={draw=blue!75!black, rounded corners=3pt, semithick, fill=blue!5, align=center, font=\scriptsize, minimum width=3.6cm, minimum height=1.05cm, inner sep=4pt},
+    canon/.style={draw=teal!80!black, rounded corners=3pt, thick, fill=teal!7, align=center, font=\scriptsize, minimum width=12.2cm, minimum height=1.0cm, inner sep=5pt},
+    cycle/.style={draw=green!60!black, rounded corners=3pt, semithick, fill=green!6, align=center, font=\scriptsize, minimum width=2.7cm, minimum height=0.9cm, inner sep=3pt},
+    arr/.style={-{Stealth[length=2.2mm]}, thick}
+]
+    \node[box] (g1) {\textbf{Grafo Termodinâmico $G_{\mathrm{thermo}}$}\\Unidades SI 64 bits (\texttt{uJ}, \texttt{mK}, \texttt{bp}, \texttt{mg})\\Limites SHACL e Fase de Transporte};
+    \node[box, right=0.55cm of g1] (g2) {\textbf{Grafo de Governança $G_{\mathrm{gov}}$}\\\texttt{R0\_BASELINE} (\texttt{0} Cunhagem Token)\\Portões BBS+ e Vetos de Santuário};
+    \node[box, right=0.55cm of g2] (g3) {\textbf{Grafo Pluralista $G_{\mathrm{dialect}}^{(k)}$}\\Léxicos Tekoha, Quilombolas e Caipiras\\Visões de Lente JSON-LD \texttt{@frame}};
+
+    \node[canon, below=0.85cm of g2] (c14n) {
+        \textbf{\texttt{@context} Offline Fixado (\texttt{w3id.org/collective/v1/}) + W3C \texttt{RDFC-1.0} e \texttt{RFC 8785 JCS}}\\[2pt]
+        SHA-256 com Prefixo de Tamanho e Separação de Domínio $\longrightarrow$ \texttt{Intent\_CID} / \texttt{Treaty\_CID} Idêntico em Todas as Lentes
+    };
+
+    \node[cycle, below left=1.0cm and 2.5cm of c14n] (soup) {\textbf{\texttt{need:pea\_soup}}\\\texttt{4000 mL}, \texttt{347150 mK}};
+    \node[cycle, right=0.65cm of soup] (compost) {\textbf{\texttt{need:compost}}\\\texttt{328150 mK}, $72\,\mathrm{h}$};
+    \node[cycle, right=0.65cm of compost] (peas) {\textbf{\texttt{need:split\_peas}}\\\texttt{fabaceae\_cultivars}};
+    \node[cycle, right=0.65cm of peas] (broth) {\textbf{\texttt{need:bone\_broth}}\\$\leftrightarrow$ \texttt{calcium\_grit}};
+
+    \foreach \g in {g1,g2,g3} {
+        \draw[arr] (\g.south) -- (c14n.north -| \g.south);
+    }
+    \draw[arr] (c14n.south) -- ++(0,-0.35cm) -| (soup.north);
+    \draw[arr] (soup.east) -- node[above, font=\tiny] {cascas} (compost.west);
+    \draw[arr] (compost.east) -- node[above, font=\tiny] {húmus} (peas.west);
+    \draw[arr, bend left=22] (peas.south) to node[below, font=\tiny] {\texttt{recipe\_bom} (\texttt{600000 mg}) / ramas retornam à composteira} (soup.south);
+    \draw[arr, <->] (peas.east) -- node[above, font=\tiny] {ovos/cinzas} (broth.west);
+\end{tikzpicture}%
+}
+\caption{Grafos Nomeados pluralistas normalizados por meio de canonicalização offline \texttt{RDFC-1.0} e \texttt{RFC 8785} e projetados via Enquadramento JSON-LD em Lentes de Aplicação especializadas que conduzem ciclos fechados de \texttt{SovereignNeed} e \texttt{LegumeCultivarSpec}.}
+\label{fig:ch2-semantic-foundation}
+\end{figure}
+
+\section{A Camada~6 como Compilador Societário, Descompilador de Diff Semântico e Lente de Localização SI na Borda Humana}
+\label{sec:societal-compiler-si-localization}
+
+Por que a Pilha Soberana traça uma fronteira computacional tão nítida entre as Camadas~4--5 (\texttt{col-execd} e \texttt{col-kmsd}) e a Camada~6 (\texttt{col-commonsd} e Lentes de Aplicação)? Porque as Camadas~4 e~5 são motores formais de execução cibernética que operam em representações de máquina: bytecode WASM sem ponto flutuante, estruturas \texttt{BpmnTokenFrame} de 64~bytes, máscaras de bits de capacidade, travas lexicográficas de recursos e livros-contábeis em ponto fixo SI de 64~bits. Nunca se espera que seres humanos programem à mão matrizes brutas de capacidade da Camada~5 nem máquinas de estado em rede de Petri da Camada~4. A \textbf{Camada~6 carrega $100\%$ do fardo do significado humano}---atuando como o \textbf{compilador societário descendente} ($\Pi_{\mathrm{down}} : \mathrm{L6} \to \mathrm{L5} \to \mathrm{L4}$) e o \textbf{descompilador societário ascendente} ($\Pi_{\mathrm{up}}^{\mathrm{diff}} : \mathrm{L4} \to \mathrm{L5} \to \mathrm{L6}$).
+
+\subsection{O Invariante Metrológico de Duas Zonas e o Funtor de Localização SI na Borda Humana ($\mathcal{U}_{\mathrm{loc}} \leftrightarrow \mathrm{SI}_{\mathrm{fixed}}$)}
+\label{subsec:si-localization-functor}
+
+Na economia legada da Camada~7, a fragmentação de mercado e convenções de medição descoordenadas desencadeiam rotineiramente falhas de conversão de unidades enquanto forçam trabalhadoras e artesãos a contas mentais penosas. Em São Paulo e no Brasil, um padeiro pensa naturalmente em \textbf{porcentagem de hidratação de padeiro} ($78\%$) ou em medidas volumétricas de cozinha como \textbf{xícara de chá} ($240\,\mathrm{mL}$) e \textbf{colher de sopa} ($15\,\mathrm{mL}$), um marceneiro ou carpinteiro de obra mede madeira comercial e ferragens reaproveitadas em bitolas locais como \textbf{caibro~$5\times 6$} ($50{.}000\,\mu\mathrm{m} \times 60{.}000\,\mu\mathrm{m}$), \textbf{sarrafo~$2{,}5\times 5$}, \textbf{chapa~\#16} ou \textbf{meia polegada} ($12{.}700\,\mu\mathrm{m}$), uma cozinheira lê receitas térmicas em \textbf{graus Celsius} ($74{,}0\,^\circ\mathrm{C}$), e um técnico de áudio especifica isolamento de estúdio segundo a \texttt{ABNT NBR 10151} em \textbf{decibéis ponderados em A} ($42{,}0\,\mathrm{dBA}$).
+
+Para evitar deriva de ponto flutuante entre arquiteturas de CPU (\texttt{x86\_64}, \texttt{aarch64}, \texttt{riscv64}) ao mesmo tempo honrando expressões situadas do ofício humano, a Pilha Soberana impõe o \textbf{Invariante Metrológico de Duas Zonas (\texttt{CCI-6})}:
+\begin{enumerate}
+    \item \textbf{Zona 1 --- O Núcleo Metrológico SI Canônico em Ponto Fixo de 64 Bits (Camadas~2, 3 e~4):} Internamente, todo pacote de fio, lançamento no livro-contábil em RocksDB e predicado de guarda BPMN executa exclusivamente em um único núcleo metrológico SI em inteiros com sinal de 64~bits (\texttt{int64\_t}, \texttt{floating\_point\_opcodes == 0}). Em particular, energia e exergia são armazenadas estritamente em \textbf{microjoules} (\texttt{uJ}, em que $1\,\mathrm{J} = 10^6\,\mu\mathrm{J}$ e $1\,\mathrm{MJ} = 10^{12}\,\mu\mathrm{J}$, evitando o erro de escala $10^9\,\mu\mathrm{J} = 1\,\mathrm{kJ}$).
+    \item \textbf{Zona 2 --- O Funtor de Localização SI na Borda Humana da Camada~6 ($\mathcal{U}_{\mathrm{loc}} \leftrightarrow \mathrm{SI}_{\mathrm{fixed}}$):} As Lentes de Aplicação aceitam expressões culturais, regionais ou de ofício na borda de entrada humana e as convertem deterministicamente via aritmética exata \texttt{Decimal}/\texttt{Fraction} em inteiros SI canônicos em ponto fixo de 64~bits \emph{antes} da Releitura Determinística do Estágio~4 e da assinatura em hardware. Crucialmente, a Releitura Determinística do Estágio~4 exibe \textbf{ambos}: a expressão humana localizada e o compromisso exato em inteiros SI canônicos:
+    \begin{center}
+    \small\texttt{"Manter temp. interna >= 74,0 C (347.150 mK) por 120 s (120.000 ms)"}
+    \end{center}
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\caption{O Invariante Metrológico de Duas Zonas: Núcleo SI Canônico em Ponto Fixo de 64 Bits (L2--L4) vs.\ Localização na Borda Humana (Camada~6 São Paulo)}
+\label{tab:ch2-two-zone-metrology}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llllp{4.8cm}@{}}
+\toprule
+\textbf{Grandeza Física} & \textbf{Tipo Fio L2--L4} & \textbf{Unidade Base SI Canônica} & \textbf{Valor Canônico L2--L4} & \textbf{Localização na Borda L6 e Releitura (SP)} \\
+\midrule
+Energia / Exergia & \texttt{int64\_t} & Microjoules (\texttt{uJ}, $10^{-6}\,\mathrm{J}$) & \texttt{4'680'000'000'000 uJ} & \texttt{4,68 MJ} ou \texttt{1,30 kWh} ($1\,\mathrm{MJ} = 10^{12}\,\mu\mathrm{J}$) \\
+Potência & \texttt{int64\_t} & Miliwatts (\texttt{mW}, $10^{-3}\,\mathrm{W}$) & \texttt{2'200'000 mW} & \texttt{2,20 kW} de demanda contínua no disjuntor \\
+Massa & \texttt{int64\_t} & Miligramas (\texttt{mg}, $10^{-6}\,\mathrm{kg}$) / \texttt{ug} & \texttt{750'000 mg} & \texttt{750 g} ou \texttt{5 xícaras de chá} de farinha (a $150\,\mathrm{g/xíc.}$) \\
+Comprimento / Bitola & \texttt{int64\_t} & Milímetros (\texttt{mm}) / Micrômetros (\texttt{um}) & \texttt{50'000 x 60'000 um} & \texttt{50 x 60 mm} (\texttt{caibro 5x6}) ou \texttt{meia polegada} (\texttt{12.700 um}) \\
+Volume & \texttt{int64\_t} & Mililitros (\texttt{mL}) / Microlitros (\texttt{uL}) & \texttt{240'000 uL} (\texttt{240 mL}) & \texttt{240 mL} (\texttt{1 xícara de chá}) ou \texttt{15 mL} (\texttt{colher de sopa}) \\
+Temperatura & \texttt{int64\_t} & Milikelvins (\texttt{mK}, $10^{-3}\,\mathrm{K}$) & \texttt{347'150 mK} & \texttt{74,0 C} piso de pasteurização térmica \\
+Nível Acústico & \texttt{int64\_t} & Centibéis (\texttt{cB}, $10^{-1}\,\mathrm{dB}$) & \texttt{420 cB} (ou \texttt{4'200 mcB}) & \texttt{42,0 dBA} teto acústico de divisa (\texttt{ABNT NBR 10151}) \\
+Tempo / Duração & \texttt{int64\_t} & Milissegundos (\texttt{ms}, $10^{-3}\,\mathrm{s}$) / \texttt{us} & \texttt{2'700'000 ms} & \texttt{45 min 00 s} de patamar térmico \\
+Razões / Voz & \texttt{int64\_t} & Pontos-base (\texttt{bp}, $10^{-4}$) & \texttt{7'800 bp} / \texttt{10'000 bp} & \texttt{78,00\%} hidratação de massa / \texttt{1,0000 B} base cívica \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{Por que a Fragmentação de Mercado se Dissolve em Convergência Modular SI ($\lambda_{\mathrm{ERC}}$)}
+
+Nos mercados da Camada~7, fabricantes proliferam quinze suportes incompatíveis de bateria, dimensões proprietárias de caixas plásticas e cabeças exclusivas de parafusos para fabricar custos de troca e rendas sobre peças de reposição enquanto externalizam o descarte na biosfera. Na Pilha Soberana, a Camada~3 (\texttt{col-storaged}) contabiliza o \textbf{Custo de Reposição Ecológica ($\lambda_{\mathrm{ERC}}$)} de cada componente ao longo de todo o seu ciclo de vida do berço ao berço em microjoules (\texttt{uJ}):
+\begin{equation}
+    \lambda_{\mathrm{ERC}}(c) = E_{\mathrm{embodied}}(c) + E_{\mathrm{transport}}(c) + \frac{E_{\mathrm{retooling\_amortized}}(c)}{N_{\mathrm{reuse\_cycles}}(c)} - E_{\mathrm{recoverable\_stock}}(c)
+    \label{eq:ch2-erc-convergence}
+\end{equation}
+Um recipiente proprietário sob medida com baixo número de ciclos de reúso $N_{\mathrm{reuse\_cycles}}$ carrega um $\lambda_{\mathrm{ERC}}$ elevado por ciclo, ao passo que um padrão modular aberto---uma \textbf{cuba ou marmita Gastronorm GN~1/1 de aço inox ($530 \times 325\,\mathrm{mm}$)}, uma \textbf{caixa retornável modular ISO $600 \times 400\,\mathrm{mm}$} ou um \textbf{parafuso sextavado interno métrico ISO \texttt{M6} / \texttt{M8}}---encaixa-se em fornos, triciclos de carga e gabaritos de marcenaria ao longo de todos os vinte e cinco cenários com $N_{\mathrm{reuse\_cycles}} \to 10^4$. Como o solucionador de fluxos da Camada~4 minimiza $\sum (E_{\mathrm{direct}} + \lambda_{\mathrm{ERC}})$ e o navegador de bibliotecas da Camada~6 ranqueia linhagens de plantas-modelo pelo $\lambda_{\mathrm{ERC}}$ empírico, os assentamentos convergem voluntariamente para cubas Gastronorm, caixas ISO e fixadores M6/M8 por descida de gradiente termodinâmica, sem nenhuma burocracia central de padronização.
+
+\subsection{O Compilador Societário Descendente ($\Pi_{\mathrm{down}}$) e o Descompilador Ascendente de Diff Semântico ($\Pi_{\mathrm{up}}^{\mathrm{diff}}$)}
+\label{subsec:compiler-decompiler}
+
+Quando um Guardião elabora uma intenção ou personaliza uma planta de franquia local (por exemplo, bifurcando um cardápio pronto de cozinha solidária para adaptar temperos e leguminosas locais ou ajustando horários de silêncio em um Nó Envolvente), o \texttt{col-commonsd} executa \textbf{Recompilação por Delta ($\Pi_{\mathrm{down}}$)}: calcula a diferença estrutural de AST contra \texttt{prov:wasDerivedFrom} (\texttt{parentBlueprintCid}) e compila apenas o delta ratificado para baixo em um \texttt{PolicyBundle\_CID} da Camada~5 (via \texttt{l5\_l6.sock}) e em vínculos de parâmetros \texttt{workflow\_def\_cid} da Camada~4 (via \texttt{l4\_l5.sock}), mantendo intactos os intertravamentos verificados de sanitização Bigelow $F_0$ e bloqueio LOTO.
+
+Inversamente, quando um fluxo da Camada~4 encontra heterogeneidade de hardware, o \texttt{col-execd} avalia primeiro sua \textbf{Cascata BPMN de Adaptação de Hardware em 3 Níveis (\texttt{CCI-5})}:
+\begin{enumerate}
+    \item \textbf{Nível~1 --- Escalonamento Automático de Parâmetros SI:} Se uma batedeira, amassadeira ou aquecedor local corresponde ao arquétipo da planta em volume menor ($10{.}000\,\mathrm{mL}$ vs.\ $20{.}000\,\mathrm{mL}$) ou menor potência ($1{.}800{.}000\,\mathrm{mW}$ vs.\ $2{.}400{.}000\,\mathrm{mW}$ em rede paulistana de $127\,\mathrm{V}/220\,\mathrm{V}$), a Camada~4 fraciona o lote automaticamente ($2 \times 10\,\mathrm{kg}$) e integra a duração da rampa térmica ($\Delta t_{\mathrm{ms}} = E_{\mathrm{uJ}} / P_{\mathrm{mW}}$) com zero interrupção humana.
+    \item \textbf{Nível~2 --- Substituição de Macroatividade:} Se o escalonamento escalar não conseguir transpor uma diferença de ferramenta (por exemplo, um modelo solicita \texttt{process:LaserSeamWeld}, mas a oficina conta com furadeira de bancada e fixadores métricos), a Camada~4 consulta o Grafo Ontológico buscando correspondências de \texttt{collective:functionalEquivalenceClass} e enxerta \texttt{macro:FlangedM6BoltedJointWithGasket} no lugar do subfluxo de solda a laser.
+    \item \textbf{Nível~3 --- Bloqueio Rígido de Restrição Real:} Somente quando nem o escalonamento nem a macrosubstituição conseguem satisfazer uma lei física ou piso sanitário (por exemplo, falta de câmara fria abaixo de $277{.}150\,\mathrm{mK}$ / $4{,}0\,^\circ\mathrm{C}$ no verão paulistano) é que a Camada~4 interrompe e emite um \texttt{UpwardYieldPacketV31} estruturado através da Camada~5 até a Camada~6.
+\end{enumerate}
+
+Ao receber um retorno insolúvel da Camada~5 através de \texttt{l5\_l6.sock}, o \texttt{col-commonsd} executa a \textbf{Descompilação Ascendente de Diff Semântico ($\Pi_{\mathrm{up}}^{\mathrm{diff}}$)}---traduzindo hashes brutos de registradores de máquina e índices de bytecode em um \textbf{Cartão de Diff Semântico da Camada~6} em linguagem clara nas quatro classes canônicas de bloqueio rígido da Tabela~\ref{tab:ch2-semantic-diff-classes}.
+
+\begin{table}[htbp]
+\centering
+\caption{As Quatro Classes Canônicas de Bloqueio Rígido Descompiladas pelo \texttt{col-commonsd} em Cartões de Diff Semântico da Camada~6}
+\label{tab:ch2-semantic-diff-classes}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llp{4.1cm}p{5.5cm}@{}}
+\toprule
+\textbf{Classe de Bloqueio Rígido} & \textbf{Opcode de Retorno L4/L5} & \textbf{Gatilho Cibernético Subjacente} & \textbf{Cartão de Diff Semântico Descompilado na Lente L6} \\
+\midrule
+\textbf{1. Deriva de Substrato} & \texttt{SUBSTRATE\_DRIFT\_ADAPTER\_REQUIRED} & Revisão \texttt{0x04} de hardware L2 emite quadro dielétrico de 24~bits fora da ABI estacionária WASM \texttt{v1.2}. & \textit{``Deriva de Hardware na Sonda de Solo nº~2: Nova placa ESP32-S3 emite quadro de 24~bits incompatível com \texttt{wf:pea\_cultivation v1.2}. [Abrir RFC no Cenário Zero para construir e ratificar adaptador L2->L4] ou [Observação Manual].''} \\
+\addlinespace[3pt]
+\textbf{2. Contenção de Concessão Envolvente} & \texttt{ENVELOPE\_LEASE\_CONTENTION} & Bancada de Oficina pede concessão de fuso a $750\,\mathrm{cB}$ ($75\,\mathrm{dBA}$) enquanto Envelope da Casa detém concessão silenciosa de Estúdio a $420\,\mathrm{cB}$ ($42\,\mathrm{dBA}$). & \textit{``Conflito de Fronteira Acústica no Envelope da Casa: Corte CNC na Bancada ($75\,\mathrm{dBA}$) excede o teto de $42\,\mathrm{dBA}$ (NBR~10151) enquanto a concessão de gravação do Estúdio Solo está ativa (faltam 38~min). [Agendar CNC para 14h00], [Atestar Enclausuramento Fechado ($-35\,\mathrm{dBA}$)] ou [Pedir Variação].''} \\
+\addlinespace[3pt]
+\textbf{3. Conflito não Mapeado em Via Lenta} & \texttt{UNMAPPED\_POLICY\_CONFLICT} & Dois fluxos de Nível~4 pedem o polígono do pátio no sábado às 10h00 sem precedente prévio de desempate. & \textit{``Contenção não Mapeada do Pátio (Cédula de Precedente Via Lenta): Descarga do Forno Cerâmico e Ensaio de Teatro/Maracatu pedem concessão de sábado 10h00. Ratificar uma resolução compila um precedente permanente na Camada~4 para nunca mais votar nisto.''} \\
+\addlinespace[3pt]
+\textbf{4. Bloqueio Rígido de Restrição Real} & \texttt{TRUE\_CONSTRAINT\_HARDWARE\_GAP} & Modelo pronto de cozinha requer câmara fria $\le 277{.}150\,\mathrm{mK}$ ($4{,}0\,^\circ\mathrm{C}$); Gêmeo L2 tem apenas $291{.}150\,\mathrm{mK}$ ($18{,}0\,^\circ\mathrm{C}$). & \textit{``Planta Interrompida --- Falta de Cadeia Fria: Exige $\ge 120\,\mathrm{L}$ em câmara fria a $\le 4{,}0\,^\circ\mathrm{C}$ ($277{.}150\,\mathrm{mK}$). Gêmeo local acusa mín. de $18{,}0\,^\circ\mathrm{C}$. [Vincular Concessão de Câmara Fria do Vizinho $R_1$], [Adaptar Geladeira] ou [Bifurcar Cardápio de Grãos Secos].''} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+A Figura~\ref{fig:ch2-semantic-foundation} ilustra por que a Superfície Ontológica de Propósito Amplo, pareada com o Funtor de Localização SI na Borda Humana e o Compilador/Descompilador Societário, liberta a Camada~6 do aprisionamento a um único aplicativo. Ainda assim, antes que qualquer \texttt{Intent\_CID} canônico ou concessão anônima de apetite possa cruzar \texttt{l5\_l6.sock} para comprometer recursos ou ratificar um precedente de Via Lenta, a Camada~6 precisa provar que um ser humano vivo redigiu, releu e assinou conscientemente aquele compromisso sem submeter os moradores a rastreamento panóptico de consumo. Essa cerimônia é o tema do Capítulo~\ref{ch:authorship-crdt}.

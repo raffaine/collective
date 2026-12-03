@@ -1,0 +1,49 @@
+\chapter{Prefácio: A Física da Exaustão}
+
+\epigraph{``Não é o Estado que nos dá a vida, nem é o mercado que a sustenta, mas a cadeia ininterrupta de solidariedade cinética---o solo, o sol e as mãos dos nossos vizinhos.''}{--- \textit{Carta Interna do Nó, 2026}}
+
+Estamos profundamente exaustos.
+
+Essa exaustão não é apenas psicológica; ela é explicitamente termodinâmica. A arquitetura legada do século XXI---o que hoje chamamos de Pilha Legada---foi projetada desde a base como um motor extrativista. Ela atomiza o ser humano em uma unidade nuclear hiperfinanceirizada, rompendo deliberadamente nossos vínculos intrínsecos com a bacia hidrográfica local, com os ritmos das estações e uns com os outros. Ela nos obriga a terceirizar a própria sobrevivência para cadeias globais de suprimento frágeis e monopólios estatais ou concessionários centralizados e opacos, que otimizam a extração de renda em vez da resiliência humana.
+
+Como observa Byung-Chul Han, o capitalismo tardio transita de uma sociedade disciplinar para uma sociedade do desempenho, na qual internalizamos a exigência de crescimento infinito até entrarmos literalmente em colapso por dentro \parencite{han2015}. Tornamo-nos nossos próprios capatazes, queimando nossa exergia cognitiva e física para alimentar sistemas que não oferecem nenhum nutriente real em retorno. Quando a rede elétrica centralizada cai em uma tempestade, ficamos no escuro e sem água em apartamentos selados. Quando a cadeia de suprimentos \textit{just-in-time} se rompe, passamos fome em meio à abundância. Quando sofremos o esgotamento emocional inevitável desse arranjo antinatural, somos patologizados, institucionalizados ou ainda mais mercantilizados por uma indústria do bem-estar que trata os sintomas enquanto ignora a doença estrutural.
+
+Mark Fisher descreveu essa falta sufocante de horizonte como \textit{Realismo Capitalista}---a sensação paralisante e onipresente de que é mais fácil imaginar o fim do mundo do que o fim do capitalismo \parencite{fisher2009}. Mas precisamos compreender que essa incapacidade de imaginar uma alternativa não é uma falha do espírito humano; é meramente uma falha de infraestrutura. Não é possível sair apenas pelo pensamento de uma armadilha construída de aço e silício; precisamos construir uma nova realidade material.
+
+\textit{A Pilha Soberana} é um manual técnico para construir essa realidade. Nos capítulos seguintes, você lerá sobre Grafos Acíclicos Direcionados (DAGs), criptografia Ed25519, Tipos de Dados Replicados Livres de Conflito (CRDTs) e motores termodinâmicos baseados em voxels. Mas, antes de tocarmos uma única linha de C++ ou instanciarmos um único Gêmeo Digital, precisamos ancorar firmemente esses detalhes técnicos em seu verdadeiro propósito humano.
+
+Na Coletividade, a tecnologia não é projetada para nos abstrair da realidade, como fez a internet legada com seus \textit{feeds} infinitos e avatares desencarnados. Ela é projetada para nos enraizar de maneira irrevogável ainda mais fundo na terra, na água e na comunidade.
+
+Apoiamo-nos fortemente na tradição anarquista de Piotr Kropotkin, que demonstrou matemática e historicamente que a ajuda mútua---e não a competição implacável---é o fator primário da sobrevivência evolutiva \parencite{kropotkin1902}. Operacionalizamos os modelos de governança policêntrica de Elinor Ostrom, provando que comunidades locais podem gerir bens comuns complexos---de aquíferos e nascentes a laboratórios de fabricação---sem a tragédia da exaustão nem a intervenção violenta do Estado \parencite{ostrom1990}. E estruturamos nossos dados coletivos utilizando a cibernética organizacional de Stafford Beer, tratando a comunidade como um Modelo de Sistema Viável (VSM)---um sistema nervoso biológico descentralizado, capaz de homeostase autônoma \parencite{beer1972}.
+
+Este volume principal serve como âncora arquitetural para a série de monografias da Versão~3.2 de \textit{A Pilha Soberana}, apoiado por sete volumes técnicos complementares dedicados em profundidade a cada camada da arquitetura (Tabela~\ref{tab:preface-series-catalog}) e validado ponta a ponta ao longo de vinte e cinco cenários canônicos de desenvolvimento---do Cenário~Zero (\texttt{SCN-ZERO-SOFTWARE}, o comum auto-hospedado de software e computação) até vinte e quatro cenários físicos e sociais ($\alpha$ a $\omega$), organizados em Seis Ondas Horizontais (Ondas~A até~F) e Quatro Estágios de Maturidade (Estágios~1A, 1B, 2 e~3).
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{|p{0.17\textwidth}|p{0.34\textwidth}|p{0.41\textwidth}|}
+\hline
+\textbf{Volume} & \textbf{Título (Linha de Base Horizonte v3.2)} & \textbf{Escopo Arquitetural e Daemons Principais} \\
+\hline
+Volume Principal & \textit{A Pilha Soberana: Um Roteiro para Ecologia Cibernética e Ajuda Mútua} & Filosofia transcamadas, síntese das 7 camadas, protocolo Gênese Primordial e os 25 Cenários MVS (Ondas~A--F). \\
+\hline
+Monografia Camada 1 & \textit{Camada 1: Fundamentos Físicos e o Campo de Provas SITL Oasis} & Termodinâmica, cascatas de exergia em 4 estágios, microrredes 48V DC, desgaste de Arrhenius vs.\ mecânico e Oasis com airgap (\texttt{Layer 1b}). \\
+\hline
+Monografia Camada 2 & \textit{Camada 2: A Membrana Ciberfísica e o Gêmeo Digital de Borda} & Hierarquia de MCUs Zephyr RTOS em 3 níveis, núcleo SI em ponto fixo de 64 bits, telemetria de frota em 3 estágios e \texttt{col-telemetryd} / \texttt{col-meshd}. \\
+\hline
+Monografia Camada 3 & \textit{Camada 3: O Livro-Contábil Termodinâmico e Crédito Mútuo} & Prova de Trabalho Termodinâmico, \textit{demurrage} físico, Custo de Reposição Ecológica ($\lambda_{\mathrm{ERC}}$), \texttt{BCC} par-a-par e \texttt{col-storaged}. \\
+\hline
+Monografia Camada 4 & \textit{Camada 4: O Orquestrador Determinístico e Franquia de Código Aberto} & Execução BPMN~2.0 em WASM sem ponto flutuante, cascata de adaptação de hardware em 3 camadas, Bibliotecas Soberanas e \texttt{col-execd} / \texttt{col-swarmd}. \\
+\hline
+Monografia Camada 5 & \textit{Camada 5: O Kernel Constitucional, Linha de Base Universal e Hipervisor de Nó Envolvente} & Governança unificada $V_i(t) = 1 + R_i(t)$, imunidade do Equilíbrio Dormente, Hipervisores de Nó Envolvente, Jurisprudência em Duas Velocidades e \texttt{col-kmsd}. \\
+\hline
+Monografia Camada 6 & \textit{Camada 6: A Comunidade Semântica e Lentes de Aplicação Plurais} & Daemon Semântico local (\texttt{col-commonsd} + \texttt{col-gatewayd}), compilação societal descendente/ascendente e lentes plurais (\textit{A Despensa}, \textit{A Oficina}, \textit{A Lareira Comunal}, \textit{Estúdio Forja}). \\
+\hline
+Monografia Camada 7 & \textit{Camada 7: A Carapaça Brasileira e a Ponte de Assimilação} & Carapaça de Dupla Membrana (\texttt{col-adversaryd} na VLAN~40), Chassi Jurídico Tripartite, desligamento por zeramento fiscal $\Phi_t = 0$ e transição de hardware pelo Direito ao Reparo. \\
+\hline
+\end{tabular}
+\caption{Catálogo da Série de Monografias da Pilha Soberana Versão 3.2.}
+\label{tab:preface-series-catalog}
+\end{table}
+
+Este livro traduz esses imponentes referenciais teóricos em uma realidade prática e localizada. Ele é um guia para construir um Nó: uma vizinhança digitalmente orquestrada e fisicamente soberana, capaz de abrigar, alimentar e curar seus moradores, desacoplando-se progressivamente da matriz legada até sustentar-se sobre os próprios alicerces na Bacia do Alto Tietê e além. Chegou a hora de parar de apenas sobreviver à máquina e começar a cultivar o jardim.

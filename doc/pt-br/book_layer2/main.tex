@@ -1,0 +1,234 @@
+\documentclass[11pt,a4paper]{book}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazilian]{babel}
+\AtBeginDocument{\shorthandoff{"}}
+
+% --- Bloco de Segurança Unicode para pdflatex ---
+\DeclareUnicodeCharacter{202F}{\,}
+\DeclareUnicodeCharacter{00A0}{~}
+\DeclareUnicodeCharacter{2014}{\textemdash}
+\DeclareUnicodeCharacter{2013}{\textendash}
+\DeclareUnicodeCharacter{2019}{\textquoteright}
+\DeclareUnicodeCharacter{2018}{\textquoteleft}
+\DeclareUnicodeCharacter{201C}{\textquotedblleft}
+\DeclareUnicodeCharacter{201D}{\textquotedblright}
+\DeclareUnicodeCharacter{00AB}{\guillemotleft}
+\DeclareUnicodeCharacter{00BB}{\guillemotright}
+\DeclareUnicodeCharacter{0153}{\oe}
+\DeclareUnicodeCharacter{0152}{\OE}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2194}{\ensuremath{\leftrightarrow}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{00B1}{\ensuremath{\pm}}
+\DeclareUnicodeCharacter{00B0}{\ensuremath{^\circ}}
+\DeclareUnicodeCharacter{00B5}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\neq}}
+\DeclareUnicodeCharacter{221E}{\ensuremath{\infty}}
+\DeclareUnicodeCharacter{2026}{\dots}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{00B2}{\ensuremath{^2}}
+\DeclareUnicodeCharacter{00B3}{\ensuremath{^3}}
+
+\usepackage{tgpagella}
+\usepackage[scale=0.92]{tgheros}
+\usepackage[scale=0.86]{tgcursor}
+\linespread{1.05}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,shapes.multipart,automata,calc,fit,backgrounds,decorations.pathreplacing}
+\usepackage{listings}
+\usepackage{geometry}
+\geometry{a4paper, margin=1in}
+\IfFileExists{epigraph.sty}{%
+    \usepackage{epigraph}%
+    \setlength{\epigraphwidth}{0.68\textwidth}%
+    \renewcommand{\epigraphrule}{0pt}%
+}{%
+    \newcommand{\epigraph}[2]{%
+        \begin{flushright}%
+        \begin{minipage}{0.68\textwidth}%
+        \small\itshape ##1\par\vspace{0.35em}%
+        \upshape\raggedleft ##2\par%
+        \end{minipage}%
+        \end{flushright}%
+        \vspace{1.2em}%
+    }%
+}
+\usepackage{csquotes}
+\usepackage{xcolor}
+\newif\ifusebiblatex
+\IfFileExists{biblatex.sty}{%
+    \usebiblatextrue
+    \usepackage[style=authoryear,backend=bibtex]{biblatex}
+    \addbibresource{references.bib}
+}{%
+    \usebiblatexfalse
+    \usepackage[round,authoryear]{natbib}
+    \newcommand{\parencite}[2][]{\ifx\relax##1\relax\citep{##2}\else\citep[##1]{##2}\fi}
+    \newcommand{\textcite}[2][]{\ifx\relax##1\relax\citet{##2}\else\citet[##1]{##2}\fi}
+}
+
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    filecolor=magenta,
+    urlcolor=teal,
+    citecolor=gray,
+    pdftitle={A Pilha Soberana --- Volume Complementar: Camada 2: A Membrana Ciberfísica e o Gêmeo Digital de Borda},
+    pdfauthor={Conselho Arquitetônico da Coletividade},
+}
+
+% --- Quebra de Linha e Tipografia de Cabeçalho ---
+\setlength{\emergencystretch}{3em}
+\DeclareRobustCommand{\_}{\ifmmode\text{\symbol{95}}\else\symbol{95}\allowbreak\fi}
+\pdfstringdefDisableCommands{\def\_{_}}
+\usepackage{fancyhdr}
+\setlength{\headheight}{22pt}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancyhead[LE]{\small\thepage}
+\fancyhead[RE]{\parbox[b]{0.86\textwidth}{\raggedleft\footnotesize\itshape\nouppercase{\leftmark}}}
+\fancyhead[LO]{\parbox[b]{0.86\textwidth}{\raggedright\footnotesize\itshape\nouppercase{\rightmark}}}
+\fancyhead[RO]{\small\thepage}
+
+% --- Ambientes de Teoremas e Definições ---
+\theoremstyle{plain}
+\newtheorem{theorem}{Teorema}[chapter]
+\newtheorem{invariant}[theorem]{Invariante}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definição}
+
+% --- Configuração de Listagens e Paleta de Diagramas ---
+\definecolor{amber}{rgb}{0.85,0.55,0.05}
+\definecolor{codebg}{rgb}{0.97,0.97,0.98}
+\definecolor{codeframe}{rgb}{0.82,0.84,0.87}
+\definecolor{codekw}{rgb}{0.12,0.28,0.58}
+\definecolor{codecmt}{rgb}{0.35,0.42,0.38}
+
+\lstdefinelanguage{jsonld}{
+    morestring=[b]",
+    morecomment=[l]{//},
+    extendedchars=true,
+    literate=
+      {á}{{\'{a}}}1 {à}{{\`{a}}}1 {â}{{\^{a}}}1 {ã}{{\~{a}}}1
+      {é}{{\'{e}}}1 {ê}{{\^{e}}}1 {í}{{\'{i}}}1
+      {ó}{{\'{o}}}1 {ô}{{\^{o}}}1 {õ}{{\~{o}}}1
+      {ú}{{\'{u}}}1 {ü}{{\"{u}}}1 {ç}{{\c{c}}}1
+      {Á}{{\'{A}}}1 {À}{{\`{A}}}1 {Â}{{\^{A}}}1 {Ã}{{\~{A}}}1
+      {É}{{\'{E}}}1 {Ê}{{\^{E}}}1 {Í}{{\'{I}}}1
+      {Ó}{{\'{O}}}1 {Ô}{{\^{O}}}1 {Õ}{{\~{O}}}1
+      {Ú}{{\'{U}}}1 {Ü}{{\"{U}}}1 {Ç}{{\c{C}}}1
+      {º}{{\textordmasculine}}1 {ª}{{\textordfeminine}}1 {§}{{\S}}1 {°}{{\textdegree}}1
+      {—}{{---}}1 {–}{{--}}1
+      {:}{{{\color{codekw}{:}}}}{1}
+      {,}{{{\color{codekw}{,}}}}{1}
+      {\{}{{{\color{codekw}{\{}}}}{1}
+      {\}}{{{\color{codekw}{\}}}}}{1}
+      {[}{{{\color{codekw}{[}}}}{1}
+      {]}{{{\color{codekw}{]}}}}{1}
+}
+\lstset{
+    basicstyle=\footnotesize\ttfamily,
+    backgroundcolor=\color{codebg},
+    frame=single,
+    rulecolor=\color{codeframe},
+    keywordstyle=\bfseries\color{codekw},
+    commentstyle=\itshape\color{codecmt},
+    breaklines=true,
+    columns=fullflexible,
+    keepspaces=true,
+    showstringspaces=false,
+    aboveskip=0.8em,
+    belowskip=0.8em,
+    extendedchars=true,
+    literate=
+      {á}{{\'{a}}}1 {à}{{\`{a}}}1 {â}{{\^{a}}}1 {ã}{{\~{a}}}1
+      {é}{{\'{e}}}1 {ê}{{\^{e}}}1 {í}{{\'{i}}}1
+      {ó}{{\'{o}}}1 {ô}{{\^{o}}}1 {õ}{{\~{o}}}1
+      {ú}{{\'{u}}}1 {ü}{{\"{u}}}1 {ç}{{\c{c}}}1
+      {Á}{{\'{A}}}1 {À}{{\`{A}}}1 {Â}{{\^{A}}}1 {Ã}{{\~{A}}}1
+      {É}{{\'{E}}}1 {Ê}{{\^{E}}}1 {Í}{{\'{I}}}1
+      {Ó}{{\'{O}}}1 {Ô}{{\^{O}}}1 {Õ}{{\~{O}}}1
+      {Ú}{{\'{U}}}1 {Ü}{{\"{U}}}1 {Ç}{{\c{C}}}1
+      {º}{{\textordmasculine}}1 {ª}{{\textordfeminine}}1 {§}{{\S}}1 {°}{{\textdegree}}1
+      {—}{{---}}1 {–}{{--}}1}
+
+\begin{document}
+
+\frontmatter
+\begin{titlepage}
+    \thispagestyle{empty}
+    \begin{center}
+        \vspace*{3.0cm}
+        {\Large \textsc{A Pilha Soberana $\cdot$ Série Técnica Complementar}} \\[1.1cm]
+        {\scalebox{1.45}{\textbf{Camada 2: A Membrana Ciberfísica}}} \\[0.35cm]
+        {\scalebox{1.32}{\textbf{e o Gêmeo Digital de Borda}}} \\[0.85cm]
+        {\Large \textit{Transdução Não Panóptica, Metrologia SI Canônica em Ponto Fixo de 64 Bits,}} \\[0.25cm]
+        {\Large \textit{Progressão de Frota de Hardware em Três Estágios e Reflexos de Fronteira de Nós}} \\[0.25cm]
+        {\Large \textit{Envolventes em Assentamentos Soberanos}} \\[2.3cm]
+        {\large \textbf{Conselho Arquitetônico da Coletividade}} \\[0.4cm]
+        {\normalsize Monografia Complementar Ratificada v3.2 (Conselho do Horizonte \texttt{D1--D8} \& Síntese dos 25 Cenários)}
+        \vfill
+        {\large Biorregião do Alto Tietê $\cdot$ São Paulo $\cdot$ 2026}
+        \vspace*{2.0cm}
+    \end{center}
+    \clearpage
+\end{titlepage}
+
+\tableofcontents
+
+\input{chapters/00_preface}
+
+\mainmatter
+
+% ==========================================================================
+% PARTE I: TRANSDUÇÃO CIBERFÍSICA NUCLEAR, FROTA EM 3 ESTÁGIOS E REFLEXOS
+% ==========================================================================
+\part{Transdução Ciberfísica Nuclear, Progressão de Frota em Três Estágios e Reflexos de Borda}
+
+\input{chapters/01_non_panoptic_membrane}
+\input{chapters/02_canonical_si_metrology}
+\input{chapters/03_stage1_scavenged_shims}
+\input{chapters/04_stage2_right_to_repair_retrofits}
+\input{chapters/05_stage3_open_spec_twins}
+\input{chapters/06_enveloping_node_partition_sensing}
+\input{chapters/07_fast_path_hazard_interlocks}
+\input{chapters/08_pantry_vs_workshop_telemetry}
+\input{chapters/09_hardware_root_of_trust_and_mesh}
+
+% ==========================================================================
+% PARTE II: ONDAS HORIZONTAIS E REFERÊNCIA DE TELEMETRIA DOS CENÁRIOS SOBERANOS
+% ==========================================================================
+\part{Ondas Horizontais e Referência de Telemetria de Borda dos Cenários Soberanos}
+
+\input{chapters/10_waves_a_and_b_walkthroughs}
+\input{chapters/11_wave_c_walkthroughs}
+\input{chapters/12_wave_d_walkthroughs}
+\input{chapters/13_waves_e_and_f_walkthroughs}
+\input{chapters/14_conclusion_silent_machines}
+
+\backmatter
+\ifusebiblatex
+    \printbibliography[heading=bibintoc,title={Referências Bibliográficas}]
+\else
+    \cleardoublepage
+    \phantomsection
+    \renewcommand{\bibname}{Referências Bibliográficas}
+    \addcontentsline{toc}{chapter}{Referências Bibliográficas}
+    \bibliographystyle{plainnat}
+    \bibliography{references}
+\fi
+
+\end{document}

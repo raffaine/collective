@@ -1,0 +1,363 @@
+\chapter{Physique écologique et télémétrie géospatiale}
+\label{chap:ecology_geospatial}
+
+\epigraph{
+    «~L'objectif premier de l'aménagement hydraulique Keyline est de transformer le sol, d'une peau fragile qui laisse ruisseler la pluie, en une éponge absorbante qui la retient... En comprenant la géométrie des courbes de niveau, nous dirigeons l'eau de la vallée vers la crête, convertissant le ruissellement en fertilité vivante.~»
+}{--- \textit{P. A. Yeomans}, \textnormal{The Challenge of Landscape: The Keyline Plan} \cite{yeomans1958}}
+
+\epigraph{
+    «~Le bilan de l'agriculture est le bilan de la vie. Le sol n'est pas un milieu mort et inerte qu'il faudrait arroser de sels synthétiques, mais un vaste cosmos biologique vivant... Le droit imprescriptible de la terre est le retour des résidus de l'organisme vivant à la terre vivante.~»
+}{--- \textit{Sir Albert Howard}, \textnormal{Testament agricole (An Agricultural Testament)} \cite{howard1943}}
+
+\epigraph{
+    «~La comptabilité environnementale fondée sur l'énergie incorporée (émergie) révèle le véritable travail thermodynamique de la biosphère. La nature produit une richesse réelle par les flux solaires, hydrologiques et biogéochimiques qu'aucun prix de marché ne peut capter.~»
+}{--- \textit{Howard T. Odum}, \textnormal{Environmental Accounting: Emergy and Environmental Decision Making} \cite{odum1996environmental}}
+
+\section{Terrassements hydrologiques à l'échelle du bassin versant et aménagement Keyline}
+\label{sec:keyline_earthworks}
+
+Dans l'agriculture industrielle héritée, le sol est traité comme un substrat mécanique inerte qu'on façonne à coups de chevaux-vapeur diesel et d'intrants chimiques. Lorsque des pluies orageuses ou une fonte brutale des neiges d'avril frappent des coteaux déboisés ou labourés en pente dans les Laurentides, en Estrie ou dans la vallée du Richelieu, l'eau s'agrège en ruissellement turbulent en nappe, creusant rigoles et ravines dans l'axe des vallons, arrachant la terre noire arable et asséchant les crêtes avoisinantes.
+
+La Pile Souveraine aborde l'intendance du territoire par la physique de la topographie à l'échelle du bassin versant et l'\textbf{aménagement Keyline}, conçu par l'ingénieur australien P.~A. Yeomans \cite{yeomans1958}. La géométrie Keyline exploite les courbes de niveau naturelles du relief pour inverser la descente de l'eau vers le fond des vallées, redirigeant les surplus de pluie et de fonte printanière vers les crêtes plus sèches par le seul travail de la gravité.
+
+\subsection{Géométrie topographique : vallées, crêtes et point clé (\textit{Keypoint})}
+Les versants topographiques se divisent naturellement en crêtes convexes et en vallons concaves. À mesure que l'eau dévale une crête convexe, les courbes de niveau divergent, dispersant le ruissellement sur des surfaces croissantes. À l'inverse, dans les vallons concaves, les courbes de niveau convergent, concentrant l'eau en écoulements érosifs à haute énergie :
+\begin{equation}
+\nabla \cdot \mathbf{q}_{\mathrm{surface}} = 
+\begin{cases}
+< 0 & \text{(Crêtes : ruissellement divergent, déficit hydrique net)} \\
+> 0 & \text{(Vallons : écoulement convergent, saturation et érosion)}
+\end{cases}
+\label{eq:contour_divergence}
+\end{equation}
+L'inflexion critique sur le profil d'une pente primaire est le \textbf{Point clé} (\textit{Keypoint}) --- le point de transition où le profil passe d'une pente convexe de dégradation à une accumulation concave de vallée. La courbe de niveau passant par le Point clé à travers le sous-bassin versant définit la \textbf{ligne clé} (\textit{Keyline}).
+
+En traçant des sillons de sous-solage parallèles à la Keyline (légèrement inclinés en pente descendante de $0{,}5\,\% - 1{,}5\,\%$ depuis le creux du vallon vers les crêtes adjacentes), le paysage accomplit une dérivation cinétique passive de l'eau :
+\begin{equation}
+\mathbf{v}_{\mathrm{furrow}} = \frac{1}{n} \, R_h^{2/3} \, S_{\mathrm{slope}}^{1/2}
+\label{eq:manning_furrow}
+\end{equation}
+où $n$ est le coefficient de rugosité de Manning ($n \approx 0{,}035 - 0{,}050$ pour des chenaux enherbés), $R_h$ le rayon hydraulique ($A/P$) et $S_{\mathrm{slope}}$ la pente hydraulique. Le ruissellement qui aurait autrement dévalé le fond du vallon est intercepté par les sillons et acheminé latéralement vers les croupes sèches. Les sommets de crête, historiquement lessivés, absorbent l'eau captée, transformant toute la colline en réservoir hydrique souterrain.
+
+\subsection{Baissières en courbes de niveau et dynamique d'infiltration de Green-Ampt}
+En complément du sous-solage Keyline, l'aménagement du terrain intègre des \textbf{baissières en courbes de niveau} (\textit{contour swales}) à seuil horizontal --- des fossés excavés rigoureusement à niveau sur une courbe d'altitude, adossés à un talus non compacté en aval planté de guildes d'arbres pérennes (érable à sucre \textit{Acer saccharum}, noyer noir, amélanchier, camerisier). Une baissière ne transporte pas l'eau ; elle retient les pointes de crue orageuses ou de fonte nivale, convertissant un écoulement horizontal rapide en infiltration verticale lente dans le sous-sol.
+
+La vitesse d'infiltration $f(t)$ ($\mathrm{m/s}$) dans la tranchée non compactée de la baissière est modélisée selon la formulation physique de Green-Ampt :
+\begin{equation}
+f(t) = K_{\mathrm{sat}} \left( 1 + \frac{\psi_f \, \Delta \theta}{F(t)} \right)
+\label{eq:green_ampt_eco}
+\end{equation}
+où $K_{\mathrm{sat}}$ est la conductivité hydraulique à saturation, $\psi_f$ la charge de succion au front d'humectation, $\Delta \theta = \theta_s - \theta_i$ le déficit initial en humidité et $F(t) = \int_0^t f(\tau) d\tau$ la lame cumulée infiltrée.
+
+Lors des gros orages estivaux ou des fontes printanières, l'eau retenue dans la baissière génère une charge hydrostatique positive qui pousse l'humidité profondément dans le sous-sol sous la zone d'évaporation. Il se forme ainsi une «~lentille d'eau~» souterraine qui migre lentement vers l'aval à raison de quelques centimètres par jour, abreuvant les racines des érablières et vergers nordiques durant les périodes sèches de juillet-août et réalimentant les sources des nappes peu profondes. Des déversoirs d'urgence à seuil horizontal stabilisés par des joncs, des carex rustiques et des fascines de saules indigènes (\textit{Salix} spp.) dissipent les débordements extrêmes sans aucune contrainte de cisaillement érosive ($\tau_{\mathrm{bed}} < \tau_{\mathrm{critical}}$).
+
+\subsection{Cascades d'étangs gravitaires et gestion de la hauteur de charge}
+Là où les courbes Keyline croisent des ravins naturels sur les coteaux des Cantons-de-l'Est ou des Laurentides, la communauté aménage des digues en terre et des étangs de tête gravitaires. Plutôt que de dépendre de pompes électriques qui épuiseraient le bus $48\,\mathrm{V}$~CC du microréseau, l'eau d'irrigation est mise sous pression par la seule énergie potentielle gravitationnelle :
+\begin{equation}
+\Delta P_{\mathrm{hydro}} = \rho \, g \, \Delta z - \Delta P_{\mathrm{friction}}
+\label{eq:gravity_head}
+\end{equation}
+Pour une masse volumique de l'eau $\rho = 1\,000\,\mathrm{kg/m^3}$ et une accélération gravitationnelle $g = 9{,}81\,\mathrm{m/s^2}$, chaque dénivelé vertical de $10{,}2\,\mathrm{mètres}$ ($\Delta z$) procure $1{,}0\,\mathrm{bar}$ ($100\,\mathrm{kPa}$) de pression hydrostatique. Des étangs en cascade dévalant un versant de $30\,\mathrm{mètres}$ livrent $3{,}0\,\mathrm{bar}$ de pression propre au collecteur de la serre en vallée, assurant une pression amplement suffisante pour l'irrigation goutte-à-goutte et les filtres vortex à purge sédimentaire avec zéro consommation électrique.
+
+\subsection{Ingénierie microclimatique : aérodynamique des brise-vent et déficit de pression de vapeur}
+Un carrefour essentiel entre la mécanique des fluides classique et l'écologie végétale réside dans l'aérodynamique des haies brise-vent multi-strates. Les grands vents d'hiver venus du nord-ouest ou les rafales sèches de juillet balayant un terrain nu engendrent un refroidissement convectif intense et une traînée aérodynamique :
+\begin{equation}
+F_{\mathrm{drag}} = \frac{1}{2} \, \rho_{\mathrm{air}} \, v^2 \, C_d \, A_{\mathrm{canopy}}
+\label{eq:wind_drag}
+\end{equation}
+Plus crucial encore, les vents violents font grimper brutalement le déficit de pression de vapeur (DPV / VPD) de la couche limite :
+\begin{equation}
+\mathrm{VPD} = P_{\mathrm{sat}}(T_{\mathrm{leaf}}) - P_{\mathrm{actual}}(T_{\mathrm{ambient}})
+\label{eq:vpd_definition}
+\end{equation}
+Lorsqu'un vent sec et turbulent cisaille une canopée cultivée, il arrache la couche limite d'air humide stagnante qui enveloppe les stomates, poussant la transpiration au-delà de la capacité d'absorption racinaire et forçant la fermeture stomatique, ce qui interrompt l'assimilation photosynthétique du carbone.
+
+En plantant des brise-vent étagés denses et plurispécifiques (grands conifères rustiques côté vent dominant tels qu'épinette blanche, pin blanc et thuya occidental/cèdre blanc ; feuillus intermédiaires au centre tels qu'érable à sucre \textit{Acer saccharum} et bouleau jaune/merisier ; arbustes fruitiers et fixateurs d'azote en lisière abritée tels qu'argousier, amélanchier et camerisier) perpendiculairement aux axes des tempêtes dominantes, le nœud crée une zone microclimatique protégée :
+\begin{itemize}
+    \item La vitesse du vent est réduite de $50\,\% - 85\,\%$ sur une distance sous le vent s'étendant de $15$ à $25$ fois la hauteur du brise-vent mature ($15H - 25H$).
+    \item Les pertes thermiques par convection des serres solaires passives et des habitations hivernales diminuent de plus de $30\,\%$ sous les rafales glaciales à $-25^\circ\mathrm{C}$, car les coefficients d'échange convectif extérieur augmentent non linéairement avec la vitesse du vent ($h_c \approx 10{,}45 - v + 10 \sqrt{v}$).
+    \item L'évapotranspiration des cultures ($ET_0$) dans la zone abritée chute de $20\,\% - 25\,\%$, réduisant nettement la demande d'arrosage durant les chaleurs sèches estivales.
+\end{itemize}
+
+\section{Physique des sols, porosité et équation de Richards dans les substrats vivants}
+\label{sec:soil_physics_richards}
+
+Dans le treillis de simulation d'Oasis (discrétisé en voxels uniformes de $1\,\mathrm{dm}$), le sol n'est pas une simple texture graphique inerte ; c'est un milieu poreux multiphasique complexe gouverné par l'hydrodynamique, la succion matricielle et la structuration biologique.
+
+\subsection{Équation de Richards pour l'écoulement hydrique en sol non saturé}
+Le transport de l'eau dans un sol non saturé obéit à la loi de Darcy étendue par L.~A. Richards pour intégrer la succion matricielle et la conductivité hydraulique variable \cite{crank1979mathematics}. L'équation continue de conservation de la masse pour l'écoulement poreux non saturé s'écrit :
+\begin{equation}
+\frac{\partial \theta}{\partial t} = \nabla \cdot \left[ K(\theta) \, \nabla H \right] + S(\mathbf{x}, t)
+\label{eq:richards_equation}
+\end{equation}
+où :
+\begin{itemize}
+    \item $\theta \in [\theta_r, \theta_s]$ est la teneur en eau volumique du sol ($\mathrm{m^3/m^3}$), bornée entre l'humidité résiduelle $\theta_r$ et la porosité à saturation $\theta_s$.
+    \item $H = \psi(\theta) + z$ est la charge hydraulique totale ($\mathrm{m}$), combinant le potentiel de succion matricielle $\psi(\theta) < 0$ (pression capillaire négative) et la cote d'élévation $z$.
+    \item $K(\theta)$ est le tenseur de conductivité hydraulique non saturée ($\mathrm{m/s}$).
+    \item $S(\mathbf{x}, t)$ est un terme source/puits volumique ($\mathrm{s^{-1}}$) représentant l'absorption d'eau par les racines ou l'infiltration.
+\end{itemize}
+
+La relation non linéaire entre la succion matricielle $\psi$ et la teneur en eau $\theta$ est paramétrée par le modèle constitutif de van Genuchten--Mualem :
+\begin{equation}
+\Theta = \frac{\theta - \theta_r}{\theta_s - \theta_r} = \left[ 1 + (\alpha \, |\psi|)^n \right]^{-m}, \quad m = 1 - \frac{1}{n}
+\label{eq:van_genuchten_swrc}
+\end{equation}
+\begin{equation}
+K(\Theta) = K_{\mathrm{sat}} \, \Theta^l \left[ 1 - \left( 1 - \Theta^{1/m} \right)^m \right]^2
+\label{eq:mualem_conductivity}
+\end{equation}
+où $\Theta \in [0, 1]$ est la saturation effective du sol, $\alpha$ est lié à l'inverse de la succion d'entrée d'air, $n$ caractérise la distribution de taille des pores et $l$ est un paramètre de connectivité des pores (typiquement $l = 0{,}5$).
+
+\subsection{Discrétisation en volumes finis sur voxels}
+Dans le moteur de simulation discret d'Oasis, l'équation de Richards est résolue sur la grille de voxels 3D par une méthode des volumes finis (FVM) centrée aux mailles avec intégration temporelle implicite d'Euler rétrograde :
+\begin{equation}
+\frac{\theta_i^{n+1} - \theta_i^n}{\Delta t} = \frac{1}{\Delta z} \left[ K_{i+1/2}^{n+1} \left( \frac{\psi_{i+1}^{n+1} - \psi_i^{n+1}}{\Delta z} + 1 \right) - K_{i-1/2}^{n+1} \left( \frac{\psi_i^{n+1} - \psi_{i-1}^{n+1}}{\Delta z} + 1 \right) \right] + S_i^{n+1}
+\label{eq:fvm_richards}
+\end{equation}
+où les conductivités aux interfaces entre mailles $K_{i \pm 1/2}$ sont évaluées par la moyenne harmonique des états des voxels adjacents afin de garantir la continuité des flux à travers les transitions abruptes de matériaux (p.~ex., entre un horizon de paillis forestier et l'argile de la mer de Champlain amendée au biochar) :
+\begin{equation}
+K_{i+1/2} = \frac{2 \, K_i \, K_{i+1}}{K_i + K_{i+1}}
+\label{eq:harmonic_conductivity}
+\end{equation}
+Cette formulation implicite garantit la stabilité numérique lors des épisodes d'humectation extrême (telle la fonte rapide printanière), évitant toute divergence oscillatoire des flux.
+
+\subsection{Amendement au biochar et restructuration du réseau poreux}
+Lorsque du biochar (produit dans nos cornues de pyrolyse autothermique) est concassé et incorporé dans des sols agricoles dégradés ($10 - 20\,\mathrm{tonnes\ métriques/hectare}$), il modifie durablement les paramètres hydrauliques physiques du voxel \cite{lehmann2015biochar} :
+\begin{enumerate}
+    \item \textbf{Expansion de la microporosité :} La terre minérale brute est dominée par des macropores entre grains de sable et de limon, laissant l'eau percer rapidement hors de la zone racinaire. Le biochar hautement poreux introduit un immense réseau interne de méso- et micropores ($<2\,\mu\mathrm{m}$), faisant passer la surface spécifique du sol de $<10\,\mathrm{m^2/g}$ à $>300 - 400\,\mathrm{m^2/g}$.
+    \item \textbf{Modification de la courbe de rétention d'eau (SWRC) :} Le paramètre $\alpha$ de van Genuchten diminue tandis que la teneur en eau à saturation $\theta_s$ grimpe de $0{,}35$ à $>0{,}55\,\mathrm{m^3/m^3}$.
+    \item \textbf{Réserve utile en eau pour les plantes (PAWC) :} La réserve utile représente l'eau retenue entre la capacité au champ ($\psi = -33\,\mathrm{kPa}$) et le point de flétrissement permanent ($\psi = -1\,500\,\mathrm{kPa}$) :
+    \begin{equation}
+    \mathrm{PAWC} = \theta(-33\,\mathrm{kPa}) - \theta(-1\,500\,\mathrm{kPa})
+    \label{eq:pawc_definition}
+    \end{equation}
+    L'amendement au biochar accroît la PAWC de $25\,\% - 45\,\%$. Les cultures implantées dans des voxels amendés au biochar survivent à des périodes sèches prolongées sans irrigation, résistant aux pointes de sécheresse estivales de juillet et d'août dans la vallée du Saint-Laurent.
+    \item \textbf{Capacité d'échange cationique (CEC) :} Les particules de biochar vieillies s'oxydent en surface, développant des groupements fonctionnels carboxyles ($\mathrm{-COOH}$) et phénoliques ($\mathrm{-OH}$) porteurs de charges négatives. Cela augmente considérablement la CEC du sol, retenant les cations nutritifs positifs ($\mathrm{NH}_4^+, \mathrm{K}^+, \mathrm{Ca}^{2+}, \mathrm{Mg}^{2+}$) sur la matrice carbonée et prévenant le lessivage chimique lors de la fonte des neiges ou des pluies diluviennes.
+\end{enumerate}
+
+\subsection{Réseaux mycorhiziens et agrégation des sols par la glomaline}
+La physique d'un sol vivant ne peut être modélisée par les seules fractions minérales sable-limon-argile. L'architecture physique des agrégats du sol est bâtie par des agents biologiques vivants, au premier chef les \textbf{champignons mycorhiziens arbusculaires (CMA / AMF)} ainsi que les réseaux ectomycorhiziens de nos érablières à sucre (\textit{Acer saccharum}) et conifères boréaux.
+
+Les hyphes fongiques s'infiltrent dans des micropores inaccessibles aux racines végétales ($d_{\mathrm{hypha}} \approx 2 - 5\,\mu\mathrm{m}$ contre $d_{\mathrm{root}} \approx 100 - 500\,\mu\mathrm{m}$), multipliant par plus de $100\times$ la surface d'absorption effective du système racinaire. Les hyphes des CMA exsudent de la \textbf{glomaline}, une glycoprotéine insoluble et hydrophobe qui cimente les particules minérales en macro-agrégats stables et résistants à l'eau ($>0{,}25\,\mathrm{mm}$). Dans le modèle en voxels d'Oasis, le paramètre de glomaline module directement la résistance au cisaillement inter-voxels et les seuils d'arrachement érosif, protégeant les pentes laurentiennes et estriennes contre le ravinement lors des averses intenses.
+
+\subsection{Préoccupation de dérive de code 2 : Moteur thermodynamique déconnecté contre physique des milieux continus}
+Un audit rigoureux du code source actif d'Oasis révèle un écart significatif entre la physique théorique des sols et l'implémentation courante. Dans \texttt{core/1\_simulation/src/core/thermodynamic\_engine.cpp} (lignes 21--54), l'humidité et la température du sol sont mises à jour par de simples incréments entiers discrets :
+\begin{verbatim}
+if (boundary.IsInside(x, y, z)) {
+    if (v.temperature > 22) { v.temperature -= 1; }
+    else if (v.temperature < 22) { v.temperature += 1; }
+    if (v.moisture > 0 && v.temperature > 50) { v.moisture -= 1; }
+}
+\end{verbatim}
+Plus critique encore, une inspection complète du dépôt montre que \texttt{ThermodynamicEngine} n'est actuellement ni lié ni instancié dans la boucle principale Flecs de \texttt{main.cpp}. La simulation active n'exécute aucune diffusion hydraulique ou thermique continue à travers le tableau de voxels.
+
+Cet écart souligne le défi architectural en cours : si les livrables de sprint reposent sur des valeurs factices temporaires pour tenir une cible de rendu à $60\,\mathrm{IPS}$ sous WebGPU, l'intégrité à long terme du jumeau numérique exige de remplacer ces décréments entiers simplistes par le solveur de Richards en volumes finis aligné en cache (Éq.~\ref{eq:fvm_richards}) opérant sur les tableaux de composants Flecs ECS.
+
+\section{Cinétique de cornue de pyrolyse autothermique et récupération thermique}
+\label{sec:pyrolysis_kinetics}
+
+La production de biochar n'est pas un brûlage primitif en fosse ouverte ; c'est un procédé thermochimique rigoureusement maîtrisé mené dans une cornue isolée et autothermique (telle une cornue Adam ou un pyrolyseur continu à vis), valorisant les résidus d'éclaircie de taillis de saule, de merisier, d'érable et de frêne touché par l'agrile.
+
+\subsection{Étapes réactionnelles de la pyrolyse et fenêtres thermiques}
+La biomasse ligneuse se compose principalement de cellulose, d'hémicellulose, de lignine et de cendres minérales. Dans une enceinte inerte ou appauvrie en oxygène, la dégradation thermique traverse quatre régimes cinétiques distincts :
+\begin{enumerate}
+    \item \textbf{Séchage et dévolatilisation endothermique ($T < 200^\circ\mathrm{C}$) :} L'humidité libre et liée s'évapore. L'apport énergétique correspond uniquement à la chaleur sensible et latente.
+    \item \textbf{Décomposition de l'hémicellulose ($200^\circ\mathrm{C} - 280^\circ\mathrm{C}$) :} Rupture des liaisons glycosidiques avec libération de dioxyde de carbone ($\mathrm{CO}_2$), d'acide acétique et de composés organiques oxygénés légers.
+    \item \textbf{Craquage de la cellulose et transition exothermique ($280^\circ\mathrm{C} - 400^\circ\mathrm{C}$) :} Clivage thermique rapide des polymères de glucose produisant du gaz de synthèse ($\mathrm{CO}, \mathrm{H}_2, \mathrm{CH}_4$) et des vapeurs de bio-huile. Au-dessus de $300^\circ\mathrm{C}$, la réaction devient autonome et légèrement exothermique ($\Delta H_{\mathrm{pyro}} \approx -0{,}4 - -1{,}2\,\mathrm{MJ/kg}$).
+    \item \textbf{Carbonisation de la lignine et aromatisation du réseau ($400^\circ\mathrm{C} - 550^\circ\mathrm{C}$) :} Les noyaux de lignine se réticulent en un réseau polycyclique aromatique de carbone hautement récalcitrant. Si la température dépasse $650^\circ\mathrm{C}$, le rendement en réseau carboné chute et les pores commencent à s'effondrer en scorie vitreuse.
+\end{enumerate}
+La fenêtre idéale d'une cornue souveraine est strictement maintenue entre $450^\circ\mathrm{C}$ et $550^\circ\mathrm{C}$, produisant $\sim 30\,\% - 35\,\%$ de carbone fixe en masse sèche doté d'une demi-vie de récalcitrance biologique excédant $500\,\mathrm{ans}$ dans nos sols tempérés et boréaux.
+
+\subsection{Postcombustion cyclonique du gaz de synthèse et couplage à la cascade thermique}
+Plutôt que d'éventer les gaz de synthèse volatils comme polluants atmosphériques ou hydrocarbures imbrûlés, la cornue achemine les gaz chauds combustibles dans une chambre de postcombustion cyclonique :
+\begin{equation}
+2\,\mathrm{CO} + \mathrm{O}_2 \to 2\,\mathrm{CO}_2, \quad 2\,\mathrm{H}_2 + \mathrm{O}_2 \to 2\,\mathrm{H}_2\mathrm{O}, \quad \mathrm{CH}_4 + 2\,\mathrm{O}_2 \to \mathrm{CO}_2 + 2\,\mathrm{H}_2\mathrm{O}
+\label{eq:syngas_combustion}
+\end{equation}
+Des injecteurs secondaires d'air préchauffé maintiennent la combustion tourbillonnaire à $T > 950^\circ\mathrm{C}$, détruisant intégralement les hydrocarbures aromatiques polycycliques (HAP) dangereux et les dioxines.
+
+Les gaz de combustion surchauffés ($850^\circ\mathrm{C} - 950^\circ\mathrm{C}$) sortent de la chambre de postcombustion à travers un échangeur tubulaire à calandre en acier inoxydable 316, transférant leur exergie thermique à un circuit hydronique pressurisé :
+\begin{equation}
+\dot{Q}_{\mathrm{recup}} = \dot{m}_{\mathrm{flue}} \, c_{p,\mathrm{flue}} \, (T_{\mathrm{in}} - T_{\mathrm{out}}) = U \, A_{\mathrm{hex}} \, \Delta T_{\mathrm{LMTD}}
+\label{eq:lmtd_hex}
+\end{equation}
+où $\Delta T_{\mathrm{LMTD}}$ est la différence de température moyenne logarithmique :
+\begin{equation}
+\Delta T_{\mathrm{LMTD}} = \frac{(T_{\mathrm{flue, in}} - T_{\mathrm{water, out}}) - (T_{\mathrm{flue, out}} - T_{\mathrm{water, in}})}{\ln\left( \frac{T_{\mathrm{flue, in}} - T_{\mathrm{water, out}}}{T_{\mathrm{flue, out}} - T_{\mathrm{water, in}}} \right)}
+\label{eq:lmtd_formula}
+\end{equation}
+Ce flux thermique récupéré charge un ballon tampon stratifié de $5\,000\,\mathrm{litres}$ au-delà de $>85^\circ\mathrm{C}$. Cette eau chaude sert de source primaire à haute température pour la cascade d'exergie thermique à 4~étages : alimenter le chauffage hydronique de la zone racinaire des serres lors des nuits de gel à $-25^\circ\mathrm{C}$ et maintenir les digesteurs anaérobies mésophiles à une température optimale de $37{,}5^\circ\mathrm{C}$ douze mois par année.
+
+\section{Bilans massiques biogéochimiques en boucle fermée}
+\label{sec:biogeochemical_mass_balances}
+
+Un nœud souverain opère à l'intérieur d'un périmètre physique incontournable. Le premier principe de la thermodynamique impose que toute masse franchissant la frontière s'accumule dans le sol et la biomasse ou en ressorte \cite{odum1996environmental}. Le volume équilibre son métabolisme écologique sur quatre cycles élémentaires critiques : Eau ($\mathrm{H_2O}$), Carbone ($\mathrm{C}$), Azote ($\mathrm{N}$) et Phosphore ($\mathrm{P}$).
+
+\subsection{Conservation différentielle des espèces à travers la frontière \texorpdfstring{$\Omega$}{Omega}}
+Pour tout élément chimique ou espèce conservée $k$, la conservation à l'intérieur de la frontière spatiale $\Omega$ obéit à :
+\begin{equation}
+\frac{d M_k}{dt} = \sum_{\mathrm{in}} \dot{M}_{k,\mathrm{in}} - \sum_{\mathrm{out}} \dot{M}_{k,\mathrm{out}} + \sum_r \nu_{k,r} \, \dot{\xi}_r
+\label{eq:species_mass_conservation}
+\end{equation}
+où $\nu_{k,r}$ est le coefficient stœchiométrique de l'espèce $k$ dans la réaction $r$, et $\dot{\xi}_r$ est le taux de renouvellement réactionnel ($\mathrm{mol/s}$).
+
+\subsection{Le cycle de l'azote et la stœchiométrie du compostage thermophile}
+L'azote est le principal nutriment limitant des écosystèmes terrestres. L'engrais azoté synthétique issu du procédé Haber-Bosch exige d'énormes quantités de méthane fossile et d'électricité ($\approx 40\,\mathrm{MJ/kg\ N}$). Les nœuds souverains referment le cycle de l'azote biologiquement :
+\begin{enumerate}
+    \item \textbf{Fixation biologique de l'azote (BNF) :} Les bactéries symbiotiques \textit{Rhizobium} logées dans les nodosités racinaires des cultures de couverture légumineuses rustiques au Québec (trèfle blanc et rouge, vesce velue, luzerne, pois secs) cassent la triple liaison du diazote atmosphérique ($N_2$) :
+    \begin{equation}
+    N_2 + 8\,\mathrm{H}^+ + 8\,\mathrm{e}^- + 16\,\mathrm{ATP} \to 2\,\mathrm{NH}_3 + \mathrm{H}_2 + 16\,\mathrm{ADP} + 16\,\mathrm{P}_i
+    \label{eq:nitrogen_fixation}
+    \end{equation}
+    fixant ainsi de $80$ à $250\,\mathrm{kg\ N/hectare/an}$ directement depuis l'atmosphère sous forme d'engrais vert organique.
+    \item \textbf{Stœchiométrie du compostage thermophile :} Les résidus organiques humains et agricoles sont transformés en humus vivant par compostage aérobie. Pour éviter la perte volatile d'azote sous forme d'ammoniac gazeux ($NH_3 \uparrow$), le mélange brut doit conserver un rapport carbone sur azote strictement borné :
+    \begin{equation}
+    25 \le \left( \frac{\mathrm{C}}{\mathrm{N}} \right)_{\mathrm{feedstock}} \le 30
+    \label{eq:cn_ratio_bound}
+    \end{equation}
+    Si le rapport $C:N$ descend sous $20:1$, l'excès d'azote ne peut être incorporé aux protéines microbiennes et se volatilise en ammoniac nauséabond ($NH_3 \uparrow$) tout en acidifiant le compost. Si $C:N > 35:1$, la carence en azote ralentit la décomposition biologique.
+    \item \textbf{Destruction des pathogènes :} En maintenant la température au cœur du tas à $T \ge 55^\circ\mathrm{C}$ durant un minimum de $72\,\mathrm{heures\ consécutives}$ par retournements et aération régulière (à l'abri du gel dans un composteur isolé en hiver), les micro-organismes pathogènes (\textit{Escherichia coli}, \textit{Salmonella spp.} et œufs d'helminthes) sont irréversiblement inactivés, produisant un humus assaini et exempt de pathogènes.
+\end{enumerate}
+
+\subsection{Récupération du phosphore par précipitation de struvite séparée à la source}
+Contrairement à l'azote, le phosphore ne peut être fixé depuis l'atmosphère. L'agriculture industrielle mondiale repose sur l'épuisement de gisements de roches phosphatées minées. Dans un métabolisme souverain à échelle humaine, le cycle du phosphore est bouclé par la séparation des flux à la source.
+
+Plus de $80\,\%$ du phosphore excrété par l'être humain réside dans l'urine, alors que les pathogènes se concentrent presque exclusivement dans les matières fécales. Le nœud déploie des toilettes sèches à séparation d'urine (UDDT). L'urine stockée et hydrolysée (où l'urée s'est convertie naturellement en carbamate d'ammonium, élevant le $\mathrm{pH}$ entre $8{,}8$ et $9{,}2$) est dosée à l'oxyde de magnésium ($\mathrm{MgO}$), provoquant la précipitation chimique rapide de \textbf{struvite} cristalline (phosphate double de magnésium et d'ammonium hexahydraté) :
+\begin{equation}
+\mathrm{Mg}^{2+} + \mathrm{NH}_4^+ + \mathrm{PO}_4^{3-} + 6\,\mathrm{H}_2\mathrm{O} \to \mathrm{MgNH}_4\mathrm{PO}_4 \cdot 6\,\mathrm{H}_2\mathrm{O} \downarrow
+\label{eq:struvite_reaction}
+\end{equation}
+Le précipité blanc décante en réacteurs coniques en 45~minutes. Une simple filtration gravitaire sur toile de lin récupère $>95\,\%$ de l'orthophosphate soluble sous forme d'un engrais cristallin sec, inodore et à libération lente ($5\text{--}28\text{--}0 + 10\,\%\,\mathrm{Mg}$), refermant de façon permanente la boucle métabolique du phosphore.
+
+\subsection{Phyto-épuration en marais filtrants construits : Cinétique de Kadlec-Knight}
+Les eaux grises des éviers de la cuisine collective et des douches sont épurées sur place grâce à des lits filtrants horizontaux à écoulement souterrain plantés de \textit{Phragmites australis} et de \textit{Typha latifolia}. L'eau grise percole horizontalement à travers du gravier lavé ($d_{10} \approx 5 - 10\,\mathrm{mm}$) sous la surface et sous paillis isolant hivernal, éliminant odeurs, moustiques et contact humain.
+
+L'abattement des polluants (Demande Biochimique en Oxygène, $\mathrm{DBO}_5$ / $\mathrm{BOD}_5$) suit une cinétique d'écoulement piston de premier ordre régie par le modèle $k-C^*$ de Kadlec-Knight \cite{kadlec2008} :
+\begin{equation}
+C_{\mathrm{out}} = C^* + (C_{\mathrm{in}} - C^*) \exp\left( -\frac{k_T \, A_{\mathrm{bed}} \, \epsilon \, d}{Q_{\mathrm{grey}}} \right)
+\label{eq:kadlec_knight_eco}
+\end{equation}
+où $C^*$ est la concentration résiduelle de fond ($C^* \approx 2 - 5\,\mathrm{mg/L}$ pour la $\mathrm{BOD}_5$), $A_{\mathrm{bed}}$ la surface du lit filtrant ($\mathrm{m^2}$), $\epsilon \approx 0{,}38$ la porosité du gravier, $d \approx 0{,}6\,\mathrm{m}$ la profondeur du lit et $Q_{\mathrm{grey}}$ le débit hydraulique journalier ($\mathrm{m^3/jour}$). La constante cinétique $k_T$ obéit à la loi thermique d'Arrhenius :
+\begin{equation}
+k_T = k_{20} \, \theta_T^{(T - 20)}, \quad k_{20} \approx 0{,}18\,\mathrm{jour^{-1}}, \; \theta_T = 1{,}06
+\label{eq:arrhenius_wetland_eco}
+\end{equation}
+Avec un temps de séjour hydraulique $\tau_{\mathrm{HRT}} = \frac{A_{\mathrm{bed}} \epsilon d}{Q_{\mathrm{grey}}} \ge 5\,\mathrm{jours}$, les roselières filtrantes assurent un abattement $>90\,\%$ du carbone organique, des matières en suspension et des tensioactifs. L'effluent poli s'écoule par gravité directement vers les baissières agroforestières.
+
+\subsection{Digestion anaérobie : Énergétique du méthane et fractionnement du digestat}
+Les déchets organiques à teneur excessive en humidité ($>80\,\%$ d'eau en masse, comme les épluchures de cuisine collective, fumiers et fruits déclassés) ne conviennent pas au compostage thermophile sec parce que l'eau obstrue les macropores et provoque une putréfaction anaérobie incontrôlée. Ces fractions humides sont dirigées vers un digesteur anaérobie mésophile à réacteur parfaitement agité (CSTR) maintenu en enceinte isolée à $37{,}5^\circ\mathrm{C} \pm 0{,}5^\circ\mathrm{C}$ avec un temps de rétention hydraulique $\mathrm{HRT} \approx 25 - 30\,\mathrm{jours}$.
+
+La dégradation méthanogène s'accomplit en quatre étapes biochimiques couplées : hydrolyse, acidogenèse, acétogenèse et méthanogenèse. Le rendement théorique en méthane est prédit par la relation stœchiométrique de Buswell :
+\begin{equation}
+\mathrm{C}_n \mathrm{H}_a \mathrm{O}_b \mathrm{N}_c + \left( n - \frac{a}{4} - \frac{b}{2} + \frac{3c}{4} \right) \mathrm{H}_2\mathrm{O} \to \left( \frac{n}{2} + \frac{a}{8} - \frac{b}{4} - \frac{3c}{8} \right) \mathrm{CH}_4 + \left( \frac{n}{2} - \frac{a}{8} + \frac{b}{4} + \frac{3c}{8} \right) \mathrm{CO}_2 + c \, \mathrm{NH}_3
+\label{eq:buswell_methane}
+\end{equation}
+Le biogaz produit ($\sim 60\,\% - 65\,\%\,\mathrm{CH}_4, \; 35\,\% - 40\,\%\,\mathrm{CO}_2, \; <500\,\mathrm{ppm}\,\mathrm{H}_2\mathrm{S}$) traverse un épurateur à éponge de fer de désulfuration ($\mathrm{Fe}_2\mathrm{O}_3 + 3\,\mathrm{H}_2\mathrm{S} \to \mathrm{Fe}_2\mathrm{S}_3 + 3\,\mathrm{H}_2\mathrm{O}$) avant d'entrer dans une cloche gazométrique basse pression. Ce biogaz fournit une exergie combustible propre et à haute densité pour les fours de la boulangerie 85/15 et les fours à céramique sans tirer sur la puissance électrique.
+
+Le digestat sortant subit une séparation mécanique par presse à vis :
+\begin{itemize}
+    \item \textbf{Fraction liquide :} Saturée en ammonium dissous biodisponible ($\mathrm{NH}_4^+$), potassium et oligo-éléments. Diluée à $1:10$ avec de l'eau de pluie, elle constitue un biofertilisant liquide puissant pour la fertirrigation foliaire et goutte-à-goutte.
+    \item \textbf{Gâteau fibreux solide :} Solides lignocellulosiques récalcitrants riches en matière organique. Ce gâteau est inoculé de champignons mycorhiziens et de vers de compost (\textit{Eisenia fetida}) dans des lits de lombricompostage abrités du gel en sous-sol ou caveau, livrant un lombricompost microbien de première qualité en quatre semaines.
+\end{itemize}
+
+\section{Zonage cadastral spatial et système à double fenêtre de visualisation}
+\label{sec:cadastre_dual_viewport}
+
+\subsection{Zonage cadastral concentrique \texorpdfstring{($R_0 \dots R_2$)}{(R0 ... R2)} et l'Hyperviseur d'Enveloppe de bassin versant biorégional}
+Les droits fonciers physiques dans un nœud souverain ne sont pas des lots spéculatifs financiarisés échangés sur des chaînes de blocs (\textit{blockchains}). La terre est gérée hors-marché par une \textbf{Fiducie d'utilité sociale (\texttt{FUS}, art. 1270--1298 C.c.Q.)} et un zonage cadastral spatial transparent reflétant l'intendance des communs d'Ostrom :
+\begin{itemize}
+    \item \textbf{Zone de communs publics ($R_0$) :} Sentiers piétonniers ouverts, ruelles vertes, sources publiques et bordures de vergers pérennes accessibles sans condition à tout être humain.
+    \item \textbf{Zone de communs de guilde ($R_1$) :} Baissières Keyline, allées agroforestières, fours communaux, érablières et taillis. L'accès et les quotas de récolte sont gouvernés par la participation active à la guilde agricole ou forestière.
+    \item \textbf{Zone d'enceinte de pacte ($R_2$) :} Logements coopératifs, caveaux de conservation des semences et légumes-racines, et enceintes du cœur du microréseau. L'accès est réservé aux résidents désignés en vertu de pactes mutuels.
+\end{itemize}
+
+Tel que formalisé dans le Dialogue~D6 du Conseil de l'Horizon (Invariant \textbf{CCI-4}), ce cadastre spatial s'étend fractalement vers le haut à travers une hiérarchie d'\textbf{Hyperviseurs d'Enveloppe de nœud de Couche~5 aveugles au domaine} :
+\begin{equation}
+\text{Enveloppe Pièce / Bâtiment} \;\subset\; \text{Enveloppe Ruelle / Microréseau} \;\subset\; \text{Hyperviseur d'Enveloppe du bassin versant biorégional}
+\label{eq:fractal_watershed_envelope}
+\end{equation}
+Alors qu'un hyperviseur d'enveloppe de pièce ou de bâtiment régit l'acoustique des cloisons ($\mathrm{cB}$), la puissance aux disjoncteurs ($\mathrm{mW}$) et le rejet thermique CVCA ($\mathrm{mK}$), et qu'une enveloppe de ruelle ou de rue gouverne la capacité des transformateurs de ligne et le bruit nocturne, l'\textbf{Hyperviseur d'Enveloppe du bassin versant biorégional} au sommet encadre l'ensemble du bassin versant (p.~ex., un sous-bassin du Saint-Laurent, de la rivière Richelieu ou des Laurentides) délimité par la ligne topographique de partage des eaux ($\nabla z \cdot \hat{\mathbf{n}}_{\mathrm{ridge}} = 0$).
+
+Chaque nœud de vie enfant, guilde forestière d'érablières (\textit{Acer saccharum}) et de taillis (\texttt{SCN-ETA-COPPICE}) ou carrière de récupération minérale (\texttt{SCN-MU-EXTRACTION}) opérant dans le bassin versant est membre constitutionnel ($V_i(t) = 1 + R_i(t)$) de l'Enveloppe du bassin versant biorégional. Tout en demeurant rigoureusement aveugle aux recettes internes ou horaires d'atelier de chaque communauté, l'Hyperviseur d'Enveloppe de bassin versant applique quatre invariants physiques durs de frontière à travers le substrat biorégional via des baux de capacité de Couche~4 et des transducteurs hydrologiques et écologiques de Couche~2 :
+\begin{enumerate}
+    \item \textbf{Plafond de prélèvement de nappe et d'eau de surface ($\mathrm{mL/s}$) :} L'extraction totale d'eau souterraine et de source à travers tous les nœuds enfants ne doit jamais dépasser le taux vérifié de recharge par infiltration Green-Ampt et Keyline ($\sum_k \dot{Q}_{\mathrm{extract},k} \le \eta_{\mathrm{safe}} \dot{Q}_{\mathrm{recharge}}$, mesuré en millilitres par seconde canoniques, $\mathrm{mL/s}$), prévenant tout rabattement de nappe lors des étés secs.
+    \item \textbf{Plafond exergétique de récolte de biomasse et régénération de taillis ($\mu\mathrm{J}$) :} L'extraction de bois d'œuvre, d'eau d'érable et de bois de taillis (\texttt{SCN-ETA-COPPICE}) est bornée par l'accumulation photosynthétique primaire nette ($E_{\mathrm{harvest\_window}} \le E_{\mathrm{regen\_uj}}$ en microjoules, $\mu\mathrm{J}$), garantissant une structure forestière pérenne sans épuisement (protégeant notamment les peuplements matures d'\textit{Acer saccharum}, de merisier et de pin blanc).
+    \item \textbf{Verrouillages d'effluents et de flux particulaires de bassin versant ($\mu\mathrm{g}$, $\mathrm{mpH}$) :} Les exutoires de marais filtrants souterrains et les eaux de ruissellement de carrière doivent respecter des plafonds stricts de flux massique de matières en suspension ($\dot{m}_{\mathrm{PM}} \le \dot{m}_{\max}$ en microgrammes, $\mu\mathrm{g}$) et des plages de pH neutre ($\mathrm{mpH}$), vérifiés par sondes optiques de turbidité et de conductivité de Couche~2 avant de rejoindre les cours d'eau riverains du bassin du Saint-Laurent.
+    \item \textbf{Asymptotes du coût de remplacement écologique régional ($\lambda_{\mathrm{ERC}}$) :} L'Enveloppe de bassin versant suit l'épuisement minéral et matériel agrégé à l'échelle du bassin, encourageant la récupération de phosphore par struvite en boucle fermée ($>95\,\%$) et la remise à neuf matérielle de Stade~II/III afin que l'exportation entropique nette de la biorégion reste en deçà de sa capacité photosynthétique.
+\end{enumerate}
+
+\subsection{Le système à double fenêtre d'Oasis : projection perspective contre isométrique}
+Dans l'environnement d'exécution de simulation et de suivi d'Oasis (Récit~6.5 implémenté dans \texttt{core/1\_simulation/src/main.cpp} et \texttt{shaders/raymarch.wgsl}), les gardiens observent la réalité physique à travers deux représentations spatiales complémentaires :
+\begin{enumerate}
+    \item \textbf{Fenêtre perspective à hauteur humaine :} Une caméra à la troisième personne à champ de vision standard de $60^\circ$ permettant d'inspecter les détails physiques fins : observer la floraison des tomates en serre hivernale, vérifier la position d'une poignée de vanne ou contrôler la vapeur qui s'élève d'un andain de compost.
+    \item \textbf{Fenêtre cadastrale isométrique :} Une vue cartographique cadastrale orthographique à projection parallèle dotée d'un azimut et d'une élévation fixes ($\theta = 35{,}264^\circ, \phi = 45^\circ$, la projection axonométrique canonique). Dans ce mode, les distances et superficies de parcelles sont conservées sans aucune distorsion de raccourci perspectif, permettant aux assemblées humaines de mesurer des surfaces de sol, calculer les emprises de toiture pour la récolte d'eau de pluie et planifier l'espacement des rangées d'arbres avec une précision d'arpentage.
+\end{enumerate}
+
+\subsection{Implémentation shader et tampon uniforme de 256 octets}
+Dans les shaders WebGPU/WGSL, les uniformes de caméra sont transmis via un tampon uniforme strictement aligné de 256~octets lié à \texttt{@group(0) @binding(0)} :
+\begin{verbatim}
+struct CameraUniforms {
+    view_matrix:        mat4x4<f32>, // 64 octets (decalage 0)
+    proj_matrix:        mat4x4<f32>, // 64 octets (decalage 64)
+    inv_view_proj:      mat4x4<f32>, // 64 octets (decalage 128)
+    camera_pos:         vec3<f32>,   // 12 octets (decalage 192)
+    padding0:           f32,         // 4 octets  (decalage 204)
+    camera_target:      vec3<f32>,   // 12 octets (decalage 208)
+    padding1:           f32,         // 4 octets  (decalage 220)
+    params:             vec4<f32>,   // 16 octets (decalage 224: blend, aspect, time, fov)
+    reserved:           vec4<f32>,   // 16 octets (decalage 240)
+};
+\end{verbatim}
+
+\subsection{Transition de caméra par polynôme d'Hermite \texorpdfstring{$C^1$}{C1} (\textit{Smoothstep})}
+Basculer brusquement entre la projection perspective et la projection orthographique provoque une désorientation spatiale chez les opérateurs humains. Oasis met en œuvre une interpolation continue et fluide de la caméra régie par le polynôme cubique d'Hermite \textit{smoothstep} de classe $C^1$ :
+\begin{equation}
+h(u) = 3u^2 - 2u^3, \quad u = \frac{t - t_0}{\Delta t} \in [0, 1]
+\label{eq:hermite_smoothstep_cam}
+\end{equation}
+La matrice de projection mixte $\mathbf{P}(u)$ interpole linéairement entre les bornes du frustum de vue :
+\begin{equation}
+\mathbf{P}_{\mathrm{blended}}(u) = (1 - h(u)) \cdot \mathbf{P}_{\mathrm{perspective}} + h(u) \cdot \mathbf{P}_{\mathrm{isometric}}
+\label{eq:camera_matrix_blend}
+\end{equation}
+Parce que la dérivée première satisfait $h'(0) = h'(1) = 0$, la caméra glisse sans à-coup de l'exploration terrestre à l'échelle humaine jusqu'à la gouvernance cadastrale régionale sans aucune discontinuité de vitesse.
+
+\section{Télémétrie géospatiale multispectrale et étalonnage de vérité terrain}
+\label{sec:geospatial_telemetry}
+
+\subsection{Photogrammétrie multispectrale par drone et indice NDVI}
+Pour suivre la vigueur du couvert forestier à travers de vastes guildes agroforestières et érablières sans piétinement quotidien intrusif, le nœud déploie des planeurs autonomes légers ou multicoptères à source ouverte. Les caméras multispectrales captent des bandes étroites de réflectance dans le rouge ($\lambda \approx 660\,\mathrm{nm}$) et le proche infrarouge ($\lambda \approx 840\,\mathrm{nm}$).
+
+La végétation en santé absorbe la lumière rouge via les chlorophylles~$a$ et~$b$ tout en réfléchissant le rayonnement proche infrarouge à travers les parois cellulaires du mésophylle spongieux des feuilles. La vigueur de la canopée est cartographiée par l'indice de végétation par différence normalisée (NDVI) :
+\begin{equation}
+\mathrm{NDVI} = \frac{\rho_{\mathrm{NIR}} - \rho_{\mathrm{Red}}}{\rho_{\mathrm{NIR}} + \rho_{\mathrm{Red}}}
+\label{eq:ndvi_equation}
+\end{equation}
+Une canopée dense et photosynthétiquement active affiche $\mathrm{NDVI} \approx 0{,}70 - 0{,}88$, tandis qu'un stress hydrique, une carence minérale ou une défoliation par insectes (telle la livrée des forêts ou l'agrile) se manifeste par une chute sous $0{,}45$ des semaines avant que la chlorose ne devienne visible à l'œil nu.
+
+\subsection{Bio-acoustique en périphérie et entropie informationnelle de Shannon}
+La biodiversité des forêts vivantes (érablières des Cantons-de-l'Est, boisés périurbains ou corridors riverains du Saint-Laurent) est auditée au moyen d'enregistreurs acoustiques autonomes alimentés à l'énergie solaire et résistants aux hivers québécois. Les écosystèmes sains présentent des paysages sonores complexes marqués par une biophonie riche (oiseaux migrateurs, amphibiens printaniers, insectes) occupant des niches fréquentielles distinctes \cite{pijanowski2011soundscape}.
+
+Le système numérise les échantillons audio et calcule l'entropie informationnelle spectrale de Shannon $H_{\mathrm{acoustic}}$ sur $K$ bandes de fréquence discrètes :
+\begin{equation}
+H_{\mathrm{acoustic}} = - \sum_{k=1}^{K} p_k \, \log_2(p_k), \quad p_k = \frac{E_k}{\sum_{j=1}^K E_j}
+\label{eq:acoustic_entropy}
+\end{equation}
+Une canopée florissante et diversifiée présente une forte entropie acoustique ($H_{\mathrm{acoustic}} \approx 0{,}85 - 0{,}95$), reflétant une multitude d'espèces communiquant sur des bandes sonores réparties. Une chute soudaine de $H_{\mathrm{acoustic}}$ signale une perturbation localisée, une contamination chimique ou un départ aviaire.
+
+De manière cruciale, dans la Pile Souveraine, les baisses d'entropie acoustique \textbf{ne déclenchent jamais de verrouillages logiciels autonomes} ni d'interdictions algorithmiques automatisées. Ces anomalies remontent sous forme d'avis calmes et discrets destinés à la guilde forestière ou agricole. Les gardiens humains marchent dans le boisé, examinent les érables et les épinettes, écoutent de leurs propres oreilles et délibèrent en assemblée avant d'arrêter une pause de récolte ou une action réparatrice.
+
+\subsection{Étalonnage de vérité terrain in situ}
+Les données de télédétection sont intrinsèquement exposées aux artefacts optiques : ombres de nuages, sécheresse superficielle de l'horizon supérieur ou givre et poussière sur les lentilles. Conformément à l'engagement de la Pile envers la vérité physique de terrain, toute télémétrie aérienne est continuellement contre-étalonnée par des sondes physiques plantées dans le sol :
+\begin{enumerate}
+    \item \textbf{Sondes diélectriques par réflectométrie dans le domaine temporel (TDR) :} Des guides d'ondes métalliques insérés à demeure dans la zone racinaire sous la ligne de gel émettent des impulsions électromagnétiques haute fréquence ($>1\,\mathrm{GHz}$). La vitesse de propagation $v_p$ dans le sol dépend de la permittivité diélectrique apparente $\kappa_a$, elle-même dominée massivement par l'eau liquide ($\kappa_{\mathrm{water}} \approx 80$ contre $\kappa_{\mathrm{mineral}} \approx 3 - 5$) :
+    \begin{equation}
+    \theta = c_0 + c_1 \sqrt{\kappa_a} + c_2 \kappa_a
+    \label{eq:topp_tdr}
+    \end{equation}
+    (équation universelle de Topp, mise au point d'ailleurs à Agriculture Canada à Ottawa).
+    \item \textbf{Échantillonnage de potentiel hydrique foliaire à la chambre de Scholander :} Des mesures physiques périodiques du potentiel hydrique foliaire de midi ($\Psi_{\mathrm{leaf}}$) à l'aide de chambres à pression confirment si les houppiers des arbres subissent un réel risque de cavitation du xylème ou une simple poussière foliaire superficielle.
+\end{enumerate}
+
+En unissant les terrassements hydrologiques Keyline du bassin du Saint-Laurent, la physique de l'humidité des sols de Richards, les cornues à pyrolyse autothermique, les bilans massiques en boucle fermée et la télémétrie ancrée sur la vérité terrain, la Couche~1 fournit le substrat écologique vivant sur lequel prospère l'autonomie physique souveraine.

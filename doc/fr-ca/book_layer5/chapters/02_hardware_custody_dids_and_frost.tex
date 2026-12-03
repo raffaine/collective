@@ -1,0 +1,245 @@
+\chapter{Garde en enclave matérielle, identité par paires et cérémonies à seuil}
+\label{ch:l5-hardware-custody}
+
+\epigraph{Si la liberté signifie quoi que ce soit, elle signifie que la place d'un citoyen dans sa propre communauté ne peut être saisie par une assignation judiciaire, clonée à partir d'un vidage de base de données ni arrachée de son corps à un poste de contrôle.}{--- Adapté d'\textcite{arendt1963} et de \textcite{naacp1958}}
+
+Tout système de gouvernance décentralisée tient ou s'effondre sur une question physique que les articles purement mathématiques passent systématiquement sous silence : \textit{où réside réellement le scalaire secret ?} Si la clé privée d'un gardien dérive d'une phrase de passe mémorisée, l'entropie cognitive humaine devient le maillon faible face à l'hameçonnage ou à la fatigue. Si les clés dorment dans le stockage non chiffré d'un navigateur ou chez un fournisseur d'identité infonuagique, une seule faille à distance ou un gel de compte corporatif éteint la personnalité civique du jour au lendemain. À l'inverse, si un système tente de lier l'identité cryptographique au corps humain par lecteurs d'empreintes digitales, caméras iriennes ou gabarits de reconnaissance faciale, il érige un panoptique biométrique irréversible --- un système où un gabarit compromis ne peut jamais être renouvelé et où la coercition corporelle physique devient un vecteur d'authentification \parencite{zuboff2019}.
+
+La Couche~5 (\texttt{col-kmsd}) ancre l'identité dans du \textbf{silicium physique non exportable}, une \textbf{non-corrélabilité relationnelle par paires} et des \textbf{cérémonies distribuées à seuil}. Ce chapitre spécifie les quatre fondations cryptographiques de l'identité souveraine en v3.1 : (1)~la garde par élément sécurisé matériel (\texttt{ATECC608A}, module TPM~2.0 discret et cartes à puce NFC) assortie de l'interdiction constitutionnelle inconditionnelle de la biométrie ; (2)~la taxonomie à trois étages des identifiants décentralisés (DID) et la dérivation de \texttt{did:peer} par paires empêchant la constitution de dossiers transversaux inter-conseils ; (3)~les cérémonies de signatures de Schnorr à seuil optimisées à rondes flexibles (\texttt{FROST}) \parencite{komlo2020frost} pour la genèse Faraday du Nœud~0 et le parrainage 2-sur-3 entre gardiens ; et (4)~la récupération sociale de clés en personne par partage $(M, N)$ de Shamir \parencite{shamir1979}.
+
+\section{Garde sur silicium matériel et interdiction inconditionnelle de la biométrie}
+\label{sec:ch2-hardware-silicon}
+
+À travers l'ensemble des sept couches de la Pile Souveraine prévaut un invariant constitutionnel intangible :
+\[
+\mathtt{biometric\_packets\_captured} \equiv 0.
+\]
+Aucun Nœud Souverain ne peut déployer de caméras de reconnaissance faciale, de capteurs capacitifs d'empreintes digitales, de classificateurs d'empreinte vocale, de lecteurs d'iris ni de capteurs portables de fréquence cardiaque ou de cortisol. L'authentification repose strictement sur \textbf{un objet détenu dans du silicium isolé}, combiné pour les actes à forte conséquence à \textbf{une connaissance locale (un NIP vérifié localement) ou à une coprésence physique NFC de plusieurs gardiens}.
+
+\subsection{Isolement de l'enclave \texttt{ATECC608A} et vérification directe sur $\mathrm{I^2C}$}
+
+Sur chaque ordinateur monocarte de nœud et terminal d'atelier, \texttt{col-kmsd} ancre les clés racines de signature à l'intérieur d'un coprocesseur cryptographique matériel dédié --- canoniquement le \textbf{Microchip \texttt{ATECC608A}} relié sur \texttt{/dev/i2c-1} via PKCS\#11 \parencite{microchip_atecc608a} (ou un module équivalent OpenTitan / TPM~2.0 discret sur des hôtes \texttt{x86\_64} récupérés), jumelé aux cartes à puce NFC personnelles portées par les gardiens :
+\begin{itemize}
+\item \textbf{Génération interne par TRNG et non-exportabilité :} Les scalaires privés sont générés à l'intérieur du véritable générateur de nombres aléatoires matériel (TRNG) de l'élément sécurisé et verrouillés de façon permanente dans des emplacements fusibles/EEPROM dont la lecture est désactivée. Même si un attaquant obtient les privilèges \texttt{root} du noyau Linux sur l'ordinateur monocarte hôte, la clé privée brute de 256~bits n'entre jamais dans la DRAM hôte ; \texttt{col-kmsd} soumet un condensat de 32~octets sur $\mathrm{I^2C}$ et ne reçoit en retour que la signature de 64~octets.
+\item \textbf{Échec à l'usurpation par mémoire partagée en espace utilisateur :} Comme le démontre \texttt{verification/test\_remediation\_resolution.py}, se fier uniquement à un indicateur d'octet en espace utilisateur dans \texttt{/dev/shm} (\texttt{quality\_flags == 0x02}) permet à tout processus local disposant d'un accès en écriture à la mémoire partagée d'usurper la provenance matérielle. En v3.1, \texttt{col-kmsd} vérifie directement les signatures cryptographiques par rapport au répertoire de clés publiques épinglées et gravées dans son emplacement local \texttt{ATECC608A} avant d'honorer toute attestation matérielle ou résolution de gouvernance.
+\item \textbf{Mise à zéro physique sur effraction du boîtier :} Les boîtiers d'ancrage du Nœud~0 et des postes cliniques ou de guilde raccordent des microrupteurs physiques normalement fermés aux interruptions GPIO d'effraction, effaçant à zéro les clés volatiles du coffre SQLCipher en quelques microsecondes lors de toute intrusion non autorisée dans l'enceinte.
+\end{itemize}
+
+\begin{table}[htbp]
+\centering
+\caption{Niveaux de garde des clés matérielles et résilience aux menaces en Couche~5 (\texttt{col-kmsd})}
+\label{tab:ch2-custody-tiers}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lllll@{}}
+\toprule
+\textbf{Artéfact gardé} & \textbf{Support silicium} & \textbf{Suite crypto.} & \textbf{Porte NIP / Cérémonie} & \textbf{Survie au \texttt{root} hôte ?} \\
+\midrule
+Clé d'ancrage du nœud & \texttt{ATECC608A} (\texttt{/dev/i2c-1}) & Ed25519 / P-256 & Attestation de démarrage + boucle d'effraction & Oui (non exportable) \\
+Clé de poche du gardien & Carte à puce NFC ISO~14443 & Schnorr / BLS12-381 & NIP local + effleurement ($\le 4\,\mathrm{cm}$) & Oui (carte isolée hors ligne) \\
+Racine genèse Nœud~0 & 5 cartes de fiduciaires & \texttt{FROST} 3-sur-5 & Assemblée en enceinte Faraday isolée & Oui (2 parts insuffisantes) \\
+Quorum de parrainage R1 & 3 cartes de gardiens & \texttt{FROST} 2-sur-3 & RSSI NFC simultané $> -55\,\mathrm{dBm}$ & Oui (Schnorr à seuil) \\
+Fragments de récupération & $N$ enclaves de proches & Shamir $(M, N)$ GF($p$) & Effleurement en personne + verrou $72\,\mathrm{h}$ & Oui ($<M$ parts révèlent $0$~bit) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{Taxonomie DID à trois étages et non-corrélabilité des \texttt{did:peer} par paires}
+\label{sec:ch2-did-taxonomy}
+
+Les premiers systèmes d'identité décentralisée ont commis une erreur fatale : attribuer à chaque être humain un identifiant public unique et résoluble mondialement (souvent ancré sur une chaîne de blocs publique) et rattacher chaque justificatif, vote et lien social à ce seul pseudonyme. Une telle conception offre sur un plateau un graphe social clé en main aux États hostiles, aux employeurs et aux courtiers en données. Au Québec, une telle architecture heurte de plein fouet le droit au respect de la vie privée et la liberté d'association protégés par la \textit{Charte des droits et libertés de la personne} (\texttt{RLRQ, c. C-12, art. 3 et 5}) ainsi que les exigences de minimisation de la \texttt{Loi 25} (\texttt{RLRQ, c. P-39.1}), tout comme elle contrevient à la doctrine comparative de protection associative reconnue dans \emph{NAACP v.\ Alabama} \parencite{naacp1958} : la liste de membres la plus sûre face à une assignation (\textit{subpoena}) abusive demeure une liste qui \textbf{n'existe structurellement pas}.
+
+\texttt{col-kmsd} déploie les identifiants décentralisés du W3C \parencite{w3c2022did} selon trois portées strictement cloisonnées :
+\begin{enumerate}
+\item \textbf{Identifiants de nœuds d'infrastructure (\texttt{did:mesh:...}) :} Attribués strictement aux \textit{nœuds de routage physiques et aux stations communes} (jamais à des êtres humains) pour ancrer les annonces de capacité \texttt{BPVP} et les canaux de compensation bilatérale (\texttt{BCC}) nœud à nœud de Couche~3.
+\item \textbf{Identifiants de session éphémères (\texttt{did:key:...}) :} Clés de transport à courte durée de vie renouvelées à chaque session TLS/WebSocket sur le VLAN~30 des compagnons ou par bail HMAC hors ligne de porte d'invité.
+\item \textbf{Identifiants relationnels par paires (\texttt{did:peer:...}) :} Pour chaque relation bilatérale entre pairs, conseil de guilde, îlot de soin ou pacte de parenté choisie $c$, l'enclave d'un gardien dérive de manière déterministe une paire de clés indépendante et non corrélable $(sk_{u,c}, pk_{u,c})$ au moyen d'une fonction de dérivation par extraction-expansion HMAC (HKDF) :
+        \[
+            sk_{u,c} = \mathrm{HKDF\text{-}Expand}\!\big(mk_u,\; \texttt{"COL5-DID-PEER-V31"} \parallel \mathrm{context\_salt}_c\big) \bmod \ell,
+        \]
+        ne partageant \textit{zéro} élément de groupe public entre des contextes distincts $c_1 \neq c_2$.
+\end{enumerate}
+
+\begin{definition}[Inexistence structurelle des données entre contextes de gouvernance]
+\label{def:ch2-structural-nonexistence}
+Un coffre de gouvernance de Couche~5 satisfait l'inexistence structurelle des données si aucune table, aucun index ni aucun journal ne relie le nom légal de Couche~7 d'un membre à un quelconque \texttt{did:peer}, ni ne relie le \texttt{did:peer} du Conseil de l'eau $d_{u,\mathrm{water}}$ à son \texttt{did:peer} de l'îlot périnatal $d_{u,\mathrm{delta}}$ ou à son \texttt{did:peer} de santé $d_{u,\mathrm{chi}}$. Les preuves de sécurité transversales s'exécutent exclusivement par divulgation sélective sans connaissance préalable \texttt{BBS+} (chapitre~\ref{ch:l5-trust-rings}).
+\end{definition}
+
+\begin{theorem}[Non-corrélabilité inter-conseils des \texttt{did:peer} par paires]
+\label{thm:ch2-pairwise-unlinkability}
+Soit $mk_u \in \{0,1\}^{256}$ une graine maîtresse verrouillée dans le matériel d'un gardien, et soient $c_1 \neq c_2$ deux conseils de gouvernance produisant les transcriptions publiques $\mathcal{T}_{c_1}, \mathcal{T}_{c_2}$. Sous l'hypothèse de pseudo-aléatoire de $\mathrm{HKDF\text{-}SHA256}$ et de difficulté du problème décisionnel de Diffie--Hellman / logarithme discret sur la courbe sous-jacente, tout adversaire en temps polynomial $\mathcal{A}$ observant $(\mathcal{T}_{c_1}, \mathcal{T}_{c_2})$ sans posséder $mk_u$ n'a qu'un avantage négligeable $\mathrm{Adv}^{\mathrm{link}}_{\mathcal{A}}(\lambda) \le \epsilon_{\mathrm{HKDF}}(\lambda)$ pour déterminer si $pk_{u,c_1}$ et $pk_{v,c_2}$ appartiennent au même gardien humain ($u = v$) ou à deux gardiens distincts ($u \neq v$).
+\end{theorem}
+
+\begin{proof}
+Comme $mk_u$ n'est jamais exportée de l'élément sécurisé et que $\mathrm{context\_salt}_{c_1} \neq \mathrm{context\_salt}_{c_2}$ sont des chaînes séparées par domaine, remplacer $\mathrm{HKDF\text{-}Expand}(mk_u, \cdot)$ par une véritable fonction aléatoire $R$ ne modifie la probabilité de sortie de $\mathcal{A}$ que d'au plus $\epsilon_{\mathrm{HKDF}}(\lambda)$. Sous $R$, les scalaires $sk_{u,c_1}$ et $sk_{u,c_2}$ sont des éléments uniformes indépendants dans $\mathbb{Z}_\ell$, distribués de façon identique à $(sk_{u,c_1}, sk_{v,c_2})$ pour des graines indépendantes $mk_u, mk_v$. Comme les signatures dans $\mathcal{T}_{c_1}$ et $\mathcal{T}_{c_2}$ sont à divulgation nulle de $sk$ au-delà de $pk = [sk]G$, les distributions conjointes des clés publiques et des transcriptions sont indiscernables sur le plan calculatoire.
+\end{proof}
+
+\section{Cérémonies à seuil \texttt{FROST} : genèse Faraday et parrainage}
+\label{sec:ch2-frost-ceremonies}
+
+Aucun être humain isolé --- aucun fondateur, administrateur système ou maître de guilde --- ne doit jamais détenir un pouvoir racine unilatéral sur un Nœud Souverain ni admettre unilatéralement une identité non vérifiée dans l'anneau~$R_1$. La Couche~5 élimine tout risque de goulot à clé unique grâce aux \textbf{signatures de Schnorr à seuil optimisées à rondes flexibles (\texttt{FROST})} \parencite{komlo2020frost} sur Ristretto255/Ed25519.
+
+Contrairement à la simple concaténation de multi-signatures (dont la taille en octets croît linéairement avec le nombre de signataires $t$ et révèle quel sous-ensemble précis de fiduciaires a voté), une cérémonie \texttt{FROST} $t$-sur-$n$ exécute une génération distribuée de clés (DKG) par partage de secret vérifiable de Feldman de sorte que la clé publique agrégée du groupe $PK_{\mathrm{group}}$ tienne en un unique point de courbe de 32~octets, et que n'importe quels $t$ participants produisent une unique signature de Schnorr standard de 64~octets $(R, z)$ en deux rondes de communication \textit{sans jamais reconstruire le scalaire secret du groupe $s$ dans la mémoire d'aucun appareil}.
+
+\subsection{La cérémonie de genèse Faraday du Nœud~0 et le parrainage 2-sur-3 entre gardiens}
+
+Deux cérémonies physiques canoniques ancrent chaque milieu de vie (figure~\ref{fig:ch2-frost-ceremony}) :
+\begin{enumerate}
+\item \textbf{Genèse prime du Nœud~0 (\texttt{FROST} 3-sur-5, Scénario Tau) :} À l'intérieur d'une enceinte Faraday isolée hors réseau, la cohorte fondatrice mélange trois flux indépendants d'entropie physique --- une diode à bruit thermique d'avalanche, le TRNG interne de l'\texttt{ATECC608A} et le bruit radio atmosphérique brut échantillonné sur un émetteur-récepteur LoRa \texttt{SX1262} --- via extraction BLAKE3 pour ensemencer une cérémonie DKG \texttt{FROST} 3-sur-5. Les parts polynomiales $(i, s_i)$ sont gravées directement sur cinq cartes à puce de fiduciaires ; la clé agrégée $PK_{\mathrm{genesis}}$ et le condensat SHA-256 du Pacte de genèse ratifié sont brûlés de façon permanente dans la mémoire EEPROM programmable une seule fois (OTP) de l'\texttt{ATECC608A}.
+\item \textbf{Parrainage de gardien de l'anneau $R_1$ (\texttt{FROST} 2-sur-3 + proximité NFC) :} La promotion d'un résident en période probatoire ($R_3$, après $\ge 30$ jours sans conflit) au statut de gardien parrainé de plein droit ($R_1$) exige une cérémonie \texttt{FROST} 2-sur-3 en personne parmi des gardiens $R_1$ existants issus de ménages distincts. Pour mettre en échec les relais de réseaux de robots distants, le terminal de parrainage vérifie simultanément l'intensité physique du champ NFC $\mathtt{nfc\_rssi\_mdbm} > -55{,}000$ ($>-55.0\,\mathrm{dBm}$), rejette strictement les empreintes de signataires en double et les auto-parrainages (renforçant le contrôle déjà prototypé dans \texttt{kms\_assimilation.hpp:249--316}) et émet le justificatif vérifiable \texttt{BBS+} de gardien du nouveau membre.
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    node distance=0.8cm and 1.3cm,
+    ent/.style={draw, rounded corners=3pt, thick, fill=orange!8, align=center, font=\scriptsize, minimum width=3.1cm, minimum height=0.82cm},
+    core/.style={draw, rounded corners=4pt, very thick, fill=cyan!10, align=center, font=\footnotesize, minimum width=4.4cm, minimum height=1.15cm},
+    card/.style={draw, rounded corners=3pt, thick, fill=green!8, align=center, font=\scriptsize, minimum width=3.2cm, minimum height=0.85cm},
+    arr/.style={-{Stealth[length=2.2mm]}, thick}
+]
+    \node[ent] (e1) {Diode à bruit d'avalanche\\ (Entropie thermique de grenaille)};
+    \node[ent, below=0.45cm of e1] (e2) {TRNG silicium \texttt{ATECC608A}\\ (\texttt{/dev/i2c-1} isolé)};
+    \node[ent, below=0.45cm of e2] (e3) {Bruit RF LoRa \texttt{SX1262}\\ (Entropie atmosphérique)};
+
+    \node[core, right=1.4cm of e2] (dkg) {\textbf{Conditionneur BLAKE3 Faraday}\\ \textbf{\& DKG \texttt{FROST} $(t,n)$}\\ {\scriptsize Zéro reconstruction du secret maître}\\ {\scriptsize Éphémères effacés par \texttt{explicit\_bzero()}}};
+
+    \node[card, right=1.4cm of dkg, yshift=0.9cm] (otp) {\textbf{OTP \texttt{ATECC608A} du nœud}\\ Épingle $PK_{\mathrm{group}}$ \& CID genèse};
+    \node[card, right=1.4cm of dkg, yshift=-0.9cm] (cards) {\textbf{$n$ cartes à puce de gardiens}\\ Parts non exportables $(i, s_i)$\\ RSSI NFC $> -55{,}000\,\mathrm{mdBm}$};
+
+    \draw[arr] (e1.east) -- (dkg.north west);
+    \draw[arr] (e2.east) -- (dkg.west);
+    \draw[arr] (e3.east) -- (dkg.south west);
+    \draw[arr] (dkg.north east) -- (otp.west);
+    \draw[arr] (dkg.south east) -- (cards.west);
+\end{tikzpicture}%
+}
+\caption{Conditionnement d'entropie physique multisource et cérémonie de clés à seuil \texttt{FROST} sans reconstruction en Couche~5.}
+\label{fig:ch2-frost-ceremony}
+\end{figure}
+
+\begin{lstlisting}[language=C++,caption={Vérificateur à virgule fixe de cérémonie de parrainage \texttt{FROST} 2-sur-3 filtrée par NFC dans \texttt{col-kmsd}.},label={lst:ch2-frost-vouch}]
+#include <array>
+#include <cstdint>
+
+namespace collective::l5 {
+
+struct alignas(8) FrostVouchSignerAttestation {
+    uint64_t signer_pairwise_did_hash{0}; // R1 Steward pairwise DID hash (8B)
+    uint64_t signer_household_id{0};      // Enforces distinct households (8B)
+    int32_t  nfc_rssi_mdbm{-100000};      // Milli-dBm; must exceed -55000 (4B)
+    uint32_t enclave_slot_verified{0};    // 1 if ATECC608A MAC passed (4B)
+};
+static_assert(sizeof(FrostVouchSignerAttestation) == 24);
+
+struct alignas(8) FrostR1VouchCeremonyFrame {
+    uint64_t candidate_did_hash{0};                  // Probationary R3 candidate (8B)
+    uint64_t candidate_household_id{0};              // Candidate hearth scope (8B)
+    uint64_t ceremony_hlc{0};                        // Monotonic HLC timestamp (8B)
+    std::array<FrostVouchSignerAttestation, 3> s{};  // Up to 3 R1 co-signers (72B)
+    std::array<uint8_t, 64> frost_schnorr_sig{};     // Aggregated (R, z) sig (64B)
+    uint16_t candidate_r3_days{0};                   // Must be >= 30 days (2B)
+    uint16_t unresolved_mediations{0};               // Must be == 0 (2B)
+    uint8_t  frost_sig_math_valid{0};                // Verified vs PK_ring1 (1B)
+    uint8_t  reserved_pad[3]{0};                     // Explicit 8-byte pad (3B)
+};
+static_assert(sizeof(FrostR1VouchCeremonyFrame) == 168);
+
+[[nodiscard]] constexpr bool ValidateFrostR1VouchPreconditions(
+    const FrostR1VouchCeremonyFrame& f) noexcept
+{
+    if (f.candidate_did_hash == 0ULL || f.candidate_r3_days < 30U ||
+        f.unresolved_mediations != 0U || f.frost_sig_math_valid == 0U) {
+        return false;
+    }
+    uint32_t valid_distinct = 0U;
+    uint64_t seen_dids[3]{0ULL, 0ULL, 0ULL};
+    uint64_t seen_homes[3]{0ULL, 0ULL, 0ULL};
+
+    for (uint32_t i = 0U; i < 3U; ++i) {
+        const auto& a = f.s[i];
+        if (a.signer_pairwise_did_hash == 0ULL) continue;
+        if (a.signer_pairwise_did_hash == f.candidate_did_hash) return false; // No self-vouch
+        if (a.nfc_rssi_mdbm <= -55000 || a.enclave_slot_verified == 0U) return false;
+        for (uint32_t j = 0U; j < valid_distinct; ++j) {
+            if (seen_dids[j] == a.signer_pairwise_did_hash) return false; // No replay
+            if (seen_homes[j] == a.signer_household_id) return false;     // Anti-nepotism
+        }
+        seen_dids[valid_distinct]  = a.signer_pairwise_did_hash;
+        seen_homes[valid_distinct] = a.signer_household_id;
+        ++valid_distinct;
+    }
+    return valid_distinct >= 2U;
+}
+
+} // namespace collective::l5
+\end{lstlisting}
+
+\section{Récupération sociale de clés en personne par partage $(M, N)$ de Shamir}
+\label{sec:ch2-shamir-recovery}
+
+Une carte à puce physique peut être écrasée dans une scierie, échapper dans les eaux glacées du Saint-Laurent ou d'une rivière des Laurentides, ou être perdue lors d'une évacuation pendant un grand verglas (\texttt{Scénario Upsilon}). Dans les plateformes héritées, perdre un jeton matériel oblige à recourir aux contrôles d'identité centralisés d'un « service à la clientèle » ; dans les portefeuilles cryptographiques naïfs, perdre sa phrase de récupération équivaut à une mort civique définitive.
+
+La Couche~5 résout la perte de clé sans autorité centrale ni biométrie grâce au \textbf{partage de secret $(M, N)$ de Shamir} \parencite{shamir1979} (typiquement $3\text{-sur-}5$) sur un corps fini premier $\mathbb{F}_p$ :
+\begin{enumerate}
+\item Lors de l'accueil, l'enclave du gardien fragmente un secret d'enveloppement de récupération $K_{\mathrm{rec}}$ en $N = 5$ évaluations polynomiales $\{(x_i, f(x_i))\}_{i=1}^5$ ($\deg f = M - 1 = 2$) et scelle chaque fragment à l'intérieur de l'enclave matérielle d'un proche choisi ou d'un gardien de ruelle. Toute collusion de $M - 1 = 2$ gardiens n'apprend \textbf{zéro bit de Shannon} sur $K_{\mathrm{rec}}$.
+\item Si la carte du gardien est détruite, $M = 3$ gardiens effleurent physiquement leurs cartes à puce en personne avec lui devant un terminal local, reconstruisant une intention signée de rotation de clé qui lie une nouvelle clé publique de carte à puce $pk_{\mathrm{new}}$ à la sauvegarde permanente chiffrée du gardien.
+\item \textbf{Alarme de temporisation anti-coercition de 72~heures :} À moins d'être cosignée sous un état actif de refuge en cas de sinistre de bassin versant (\texttt{Scénario Upsilon}), toute rotation de clé entre dans une fenêtre de refroidissement obligatoire de $259{,}200\,\mathrm{s}$ ($72\text{~heures}$) durant laquelle l'ancienne clé (si elle se trouve toujours entre les mains d'un gardien victime d'ingénierie sociale) peut opposer un veto unilatéral à la rotation d'un seul effleurement. Pendant ces $72\,\mathrm{heures}$, les repas, le logement chauffé et les soins $B_{\mathrm{baseline}}$ du gardien demeurent actifs à $10{,}000\,\mathrm{bp}$.
+\end{enumerate}
+
+\begin{invariant}[Zéro fuite d'information en collusion et fenêtre de veto anti-coercition]
+\label{inv:ch2-shamir-safety}
+Sous récupération de Shamir $(M, N)$ sur $\mathbb{F}_p$ : (i)~pour tout sous-ensemble $S$ de gardiens tel que $|S| < M$, l'information mutuelle vaut identiquement $I(K_{\mathrm{rec}};\, \{f(x_i)\}_{i \in S}) = 0$ ; et (ii)~toute rotation de récupération dépourvue d'une attestation active de sinistre physique demeure annulable par l'enclave matérielle primaire pendant $\Delta_{\mathrm{cooloff}} = 259{,}200\,\mathrm{s}$ avant le remplacement de la clé dans l'arbre de Merkle clairsemé.
+\end{invariant}
+
+\section{Lier la garde sur silicium aux interverrouillages d'apprentissage du Pilier~II (\texttt{collective:WorkCapabilityMatrix})}
+\label{sec:ch2-pillar-two-interlocks}
+
+Une énigme institutionnelle majeure résolue par les directives du Conseil v3.2 (\texttt{D6} / \S3.5) est le \textbf{paradoxe du démarrage à froid de l'apprenti} : si la preuve opérationnelle de gérance $R_i(t)$ s'acquiert en complétant des flux physiques ou épistémiques en Couche~4, alors que les outils à haute exergie (fonderies par induction, défonceuses CNC 5~axes, bus HVDC $380\,\mathrm{V}$, autoclaves cliniques) exigent des justificatifs de sécurité vérifiés avant que \texttt{col-kmsd} ne délivre un \texttt{ClaimHandle} \texttt{0x0503}, comment un nouveau venu partant à $R_i(0) = 0$ ($V_i(0) = B = 1$) peut-il jamais obtenir son premier crédit de gérance ?
+
+La Couche~5 résout ce nœud directement dans le matériel en liant les cartes à puce \texttt{did:peer} par paires et les multi-signatures \texttt{FROST} au \textbf{Pilier~II (\texttt{collective:WorkCapabilityMatrix})} à travers deux paliers d'intégration :
+\begin{enumerate}
+\item \textbf{Palier~0 --- Tâches préparatoires et d'entretien sécuritaires sans supervision :} Les nouveaux arrivants ayant $R_i(0) = 0$ peuvent immédiatement réclamer des tâches de Couche~4 à faible danger --- préparation culinaire, mise en place, nettoyage, tri et assemblage standard --- par un simple effleurement de leur carte à puce. Sur vérification physique en Couches~2/3, ces tâches créditent immédiatement un $\Delta R_{i,\mathrm{bp}} > 0$ initial complet et font progresser la maîtrise en traçage bayésien des connaissances (\texttt{BKT}).
+\item \textbf{Palier~1 --- Interverrouillages matériels cosignés par mentor :} Pour la machinerie de haute précision ou à haut risque (apprentissage \texttt{L0} du \texttt{Scénario Kappa}), le terminal d'établi exige un \textbf{interverrouillage matériel à double clé} : l'apprenti effleure sa carte à puce NFC ($R_i \ge 0$) \textit{et} un mentor certifié \texttt{L2}/\texttt{L3} effleure la sienne tout en maintenant une coprésence physique à bande ultralarge (UWB) $\le 2{,}000\,\mathrm{mm}$. Les deux enclaves cosignent le bail de session, mettant le relais machine sous tension tout en créditant l'apprenti de la totalité de $\Delta R_{i,\mathrm{bp}}$ dès la vérification en Couches~2/3 d'une exécution sans pointe de coût de remplacement écologique ($\lambda_{\mathrm{ERC}}$).
+\end{enumerate}
+
+\begin{lstlisting}[language=C++,caption={Interverrouillage matériel à double clé mentor-apprenti du Pilier~II (\texttt{collective:WorkCapabilityMatrix}) dans \texttt{col-kmsd}.},label={lst:ch2-pillar2-interlock}]
+#include <cstdint>
+
+namespace collective::l5 {
+
+struct alignas(8) PillarTwoDualKeyInterlockV50 {
+    uint64_t apprentice_pairwise_did_hash{0}; // Apprentice did:peer (may have R_i == 0)
+    uint64_t mentor_pairwise_did_hash{0};     // Certified L2/L3 mentor did:peer
+    uint64_t task_node_cid_prefix{0};         // Layer 4 BPMN task node identifier
+    uint16_t mentor_uwb_distance_mm{0};       // Must be <= 2000 mm for Tier-1 hazard
+    uint16_t minted_stewardship_delta_bp{0};  // Delta R_i(t) credited on L2/L3 verify
+    uint8_t  hazard_tier{0};                  // 0 = Tier-0 Unsupervised, 1 = Dual-Key
+    uint8_t  dual_atecc608a_cosigned{0};      // 1 iff apprentice + mentor enclaves signed
+    uint8_t  l2_l3_erc_spike_zero{0};         // 1 iff L2/L3 verified 0 ERC fault spike
+    uint8_t  apprentice_initial_r_zero_ok{1}; // Always 1: solves cold-start R_i(0)=0
+};
+static_assert(sizeof(PillarTwoDualKeyInterlockV50) == 32,
+              "PillarTwoDualKeyInterlockV50 must be 32 bytes.");
+
+[[nodiscard]] constexpr bool AuthorizePillarTwoWorkAndMintR(
+    const PillarTwoDualKeyInterlockV50& g) noexcept
+{
+    if (g.apprentice_pairwise_did_hash == 0ULL || g.l2_l3_erc_spike_zero == 0U) {
+        return false;
+    }
+    if (g.hazard_tier == 0U) {
+        return true; // Tier-0 unsupervised prep/assembly task: immediate R_i minting
+    }
+    return (g.mentor_pairwise_did_hash != 0ULL) &&
+           (g.mentor_pairwise_did_hash != g.apprentice_pairwise_did_hash) &&
+           (g.dual_atecc608a_cosigned == 1U) &&
+           (g.mentor_uwb_distance_mm <= 2000U);
+}
+
+} // namespace collective::l5
+\end{lstlisting}
+
+Ayant établi comment les identités souveraines sont ancrées dans un silicium inviolable, maintenues non corrélables par paires d'un conseil à l'autre, récupérées par solidarité humaine et liées aux interverrouillages d'apprentissage à double clé du Pilier~II, nous examinons au chapitre~\ref{ch:l5-trust-rings} comment \texttt{col-kmsd} cartographie les anneaux de confiance concentriques, évalue la loi unifiée de vote $V_i(t) = 1 + R_i(t)$ à travers les régimes d'échelle $N_s = 1$, $N_s = 2$ et $N_s \gg 2$, et sépare strictement l'appartenance au nœud ($N_s$) de la demande externe sans surveillance ($N_p$).

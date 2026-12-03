@@ -1,0 +1,350 @@
+\chapter{Mecânica Quântica e Propriedades dos Materiais}
+\label{chap:quantum_mechanics}
+
+\providecommand{\epigraph}[2]{%
+  \begin{quote}
+    \textit{#1} \\
+    \raggedleft--- #2
+  \end{quote}
+}
+
+\epigraph{
+    ``A geração de corrente elétrica a partir da luz é fundamentalmente uma troca entre um campo quântico e uma estrutura de bandas eletrônicas. A eficiência teórica máxima de um conversor de junção única não é um acidente tecnológico; é a consequência matemática do balanço detalhado entre fótons solares e reemissão de corpo negro.''
+}{--- \textit{William Shockley e Hans-Joachim Queisser}, \textnormal{Limite de Balanço Detalhado da Eficiência de Células Solares de Junção p-n} \cite{shockley1961detailed}}
+
+\epigraph{
+    ``Um sistema isolado atinge rapidamente um estado de entropia máxima, que é a morte. Um organismo vivo evita essa decadência extraindo entropia negativa de seu ambiente... um organismo mantém-se em estado estacionário em um nível bastante elevado de ordem retirando continuamente ordem de seu entorno.''
+}{--- \textit{Erwin Schr\"odinger}, \textnormal{O Que é a Vida?} \cite{schrodinger1944life}}
+
+\epigraph{
+    ``As equações fundamentais da física do estado sólido descrevem elétrons movendo-se no potencial eletrostático periódico de uma rede atômica. Dessa periodicidade emerge o bandgap---a barreira energética que torna possíveis tanto a computação quanto a geração fotovoltaica.''
+}{--- \textit{Walter Kohn}, \textnormal{Equações Autoconsistentes Incluindo Efeitos de Troca e Correlação} \cite{kohn1965self}}
+
+\section{O Alicerce Microscópico: Física Quântica na Autonomia em Macroescala}
+
+Embora a operação macroscópica de um assentamento soberano seja regida pela mecânica newtoniana, pela dinâmica de fluidos de Navier-Stokes e pela termodinâmica clássica, as interfaces primárias pelas quais um nó capta exergia e executa computação são fundamentalmente quânticas. O sol não entrega um fluido termodinâmico contínuo; ele entrega um fluxo discreto de fótons quantizados governado pela distribuição de Planck. O silício não conduz eletricidade como um cano clássico conduz água; ele conduz elétrons e lacunas cujas energias permitidas são estritamente limitadas pela periodicidade quântica das redes cristalinas.
+
+Uma patologia recorrente do projeto cibernético inicial foi tratar o hardware físico como um substrato abstrato e desencarnado. Painéis solares eram modelados como percentuais planos de eficiência; computadores de placa única eram tratados como máquinas de estados sem atrito; baterias eram simplificadas em reservatórios de carga sem perdas. Na realidade, todo limite físico encontrado na infraestrutura soberana---da potência máxima captável de um arranjo fotovoltaico ao limite de dissipação térmica da pastilha de um microprocessador, e da falha de carregamento em baixas temperaturas de uma bateria de lítio à aleatoriedade criptográfica de um elemento seguro---é uma manifestação inevitável da física quântica do estado sólido.
+
+A Camada~1 ancora esses limites na realidade matemática e física. O nó não consegue negociar com o \textit{bandgap} de um semicondutor, nem consegue contornar as rotas quânticas de degradação de uma célula eletroquímica mediante arquitetura engenhosa de software. Para construir infraestrutura resiliente e autárquica, engenheiros de sistemas precisam compreender a física do estado sólido dos materiais que capturam fótons, armazenam íons e chaveiam bits digitais.
+
+\section{Estrutura de Bandas Quânticas, Junções \texorpdfstring{$p$-$n$}{p-n} e Excitação Fotovoltaica}
+
+A extração de exergia elétrica da luz solar apoia-se na estrutura eletrônica quântica de materiais semicondutores. Em um átomo isolado, as energias eletrônicas ficam confinadas a níveis quânticos discretos. Quando bilhões de átomos organizam-se em uma rede cristalina periódica, a sobreposição das funções de onda atômicas faz com que esses níveis discretos alarguem-se em bandas contínuas de energia, separadas por zonas de energia proibidas conhecidas como bandas proibidas ou \textit{bandgaps} ($E_g$).
+
+\subsection{Ondas de Bloch e o Potencial Periódico da Rede}
+
+Um elétron que se move através de uma rede cristalina experimenta um potencial espacialmente periódico $V(\mathbf{r}) = V(\mathbf{r} + \mathbf{R})$, onde $\mathbf{R}$ é qualquer vetor da rede de Bravais. Pelo teorema de Bloch, a equação de Schr\"odinger de partícula única:
+\begin{equation}
+\left( -\frac{\hbar^2}{2m} \nabla^2 + V(\mathbf{r}) \right) \psi_{\mathbf{k}}(\mathbf{r}) = E(\mathbf{k}) \psi_{\mathbf{k}}(\mathbf{r})
+\label{eq:bloch_schrodinger}
+\end{equation}
+produz funções de onda caracterizadas por um momento cristalino $\hbar \mathbf{k}$ modulado por uma amplitude periódica com a rede $u_{\mathbf{k}}(\mathbf{r})$:
+\begin{equation}
+\psi_{\mathbf{k}}(\mathbf{r}) = e^{i \mathbf{k} \cdot \mathbf{r}} u_{\mathbf{k}}(\mathbf{r}), \quad u_{\mathbf{k}}(\mathbf{r} + \mathbf{R}) = u_{\mathbf{k}}(\mathbf{r})
+\label{eq:bloch_wave}
+\end{equation}
+Resolver a Eq.~\eqref{eq:bloch_schrodinger} ao longo da zona de Brillouin fornece a estrutura de bandas $E_n(\mathbf{k})$. A banda ocupada mais alta no zero absoluto ($T = 0\,\mathrm{K}$) é a \textbf{banda de valência}, na qual os elétrons estão presos em orbitais covalentes de ligação. A banda desocupada mais baixa é a \textbf{banda de condução}, na qual os elétrons estão deslocalizados e livres para transportar carga elétrica. A diferença energética entre o topo da banda de valência ($E_v$) e o fundo da banda de condução ($E_c$) define o \textit{bandgap} fundamental:
+\begin{equation}
+E_g = E_c - E_v
+\label{eq:bandgap_def}
+\end{equation}
+
+Em semicondutores de \textit{bandgap} direto (como o Arsenieto de Gálio, GaAs, $E_g \approx 1{,}42\,\mathrm{eV}$), o mínimo da banda de condução e o máximo da banda de valência alinham-se no mesmo momento cristalino ($\mathbf{k} = 0$), permitindo transições ópticas diretas. Em semicondutores de \textit{bandgap} indireto (como o Silício cristalino, c-Si, $E_g \approx 1{,}12\,\mathrm{eV}$ a $300\,\mathrm{K}$), o mínimo da banda de condução encontra-se deslocado no espaço $\mathbf{k}$, exigindo a absorção ou emissão simultânea de um fônon da rede ($\hbar \Omega$) para conservar o momento:
+\begin{equation}
+E_{\mathrm{photon}} = h\nu \ge E_g \pm \hbar \Omega
+\label{eq:indirect_absorption}
+\end{equation}
+Como essa transição óptica de segunda ordem é significativamente menos provável, o silício possui um coeficiente de absorção óptica menor junto à borda da banda, exigindo espessuras ativas de absorvedor da ordem de $100\text{--}180\,\mu\mathrm{m}$, enquanto filmes finos de \textit{bandgap} direto demandam apenas $1\text{--}2\,\mu\mathrm{m}$.
+
+\subsection{O Equilíbrio Termodinâmico da Junção \texorpdfstring{$p$-$n$}{p-n}}
+
+Para extrair portadores de carga fotogerados antes que se recombinem, o semicondutor precisa conter um campo eletrostático interno. Isso é projetado criando uma junção metalúrgica entre silício tipo-$p$ (dopado com aceitadores trivalentes de boro, $N_A \approx 10^{16}\,\mathrm{cm}^{-3}$) e silício tipo-$n$ (dopado com doadores pentavalentes de fósforo, $N_D \approx 10^{18}\,\mathrm{cm}^{-3}$).
+
+Em equilíbrio termodinâmico, elétrons móveis difundem-se da região-$n$ para a região-$p$, e lacunas difundem-se da região-$p$ para a região-$n$, deixando para trás dopantes ionizados não compensados. Essa carga espacial não compensada cria um campo elétrico embutido $\mathcal{E}(x)$ que se opõe à difusão adicional. Sob a condição de que o potencial eletroquímico (nível de Fermi $E_F$) seja espacialmente constante através da junção ($\nabla E_F = 0$), a barreira de potencial embutida $V_{bi}$ é dada por:
+\begin{equation}
+V_{bi} = \frac{k_B T}{q} \ln\left( \frac{N_A N_D}{n_i^2} \right)
+\label{eq:built_in_potential}
+\end{equation}
+onde $k_B$ é a constante de Boltzmann, $T$ é a temperatura, $q$ é a carga elementar e $n_i$ é a concentração intrínseca de portadores ($n_i \approx 1{,}5 \times 10^{10}\,\mathrm{cm}^{-3}$ para o silício a $300\,\mathrm{K}$).
+
+A largura resultante da região de depleção de carga espacial $W$ deriva da equação de Poisson $\frac{d^2 V}{dx^2} = -\frac{\rho(x)}{\varepsilon_s}$:
+\begin{equation}
+W = \sqrt{ \frac{2 \varepsilon_s}{q} \left( \frac{1}{N_A} + \frac{1}{N_D} \right) (V_{bi} - V) }
+\label{eq:depletion_width}
+\end{equation}
+onde $\varepsilon_s$ é a permissividade dielétrica do semicondutor ($\varepsilon_s \approx 11{,}7 \varepsilon_0$ para o silício) e $V$ é uma tensão de polarização aplicada externamente.
+
+Quando fótons solares incidem sobre o absorvedor com energia $h\nu \ge E_g$, excitam elétrons através do \textit{bandgap}, criando pares elétron-lacuna a uma taxa de geração $G(x) = \int \alpha(\lambda) \Phi(\lambda) e^{-\alpha(\lambda) x} d\lambda$. Portadores minoritários que se difundem até a borda da região de depleção são varridos pelo campo embutido $\mathcal{E}$, gerando uma fotocorrente induzida pela luz $I_L$ direcionada do lado-$n$ para o lado-$p$ e produzindo potência elétrica externa utilizável.
+
+\section{O Limite de Shockley-Queisser, Descasamento Espectral e Derating Térmico}
+
+A eficiência última de conversão de um dispositivo fotovoltaico de junção única é fundamentalmente restringida pela mecânica estatística quântica e pela Segunda Lei da Termodinâmica. Essa fronteira termodinâmica foi derivada por William Shockley e Hans-Joachim Queisser em 1961 utilizando o princípio do balanço detalhado \cite{shockley1961detailed}.
+
+\subsection{Formulação de Balanço Detalhado}
+
+Considere uma célula fotovoltaica operando à temperatura $T_c$ exposta à irradiância solar proveniente do Sol modelado como um corpo negro à temperatura $T_s \approx 5\,778\,\mathrm{K}$, subentendendo um ângulo sólido $\Omega_s \approx 6{,}85 \times 10^{-5}\,\mathrm{sr}$ no céu. A célula também está imersa em radiação de corpo negro ambiente à temperatura $T_a \approx 300\,\mathrm{K}$ sobre o ângulo sólido restante $2\pi - \Omega_s$.
+
+O fluxo total de fótons incidente sobre a célula por unidade de área com energia acima do \textit{bandgap} é:
+\begin{equation}
+\dot{N}_{\mathrm{ph}}(E_g) = \frac{2\pi}{c^2 h^3} \int_{E_g}^{\infty} \frac{E^2}{\exp\left(\frac{E}{k_B T_s}\right) - 1} dE
+\label{eq:incident_photon_flux}
+\end{equation}
+Sob as hipóteses ideais de Shockley-Queisser:
+\begin{enumerate}
+    \item Todo fóton incidente com $h\nu \ge E_g$ produz exatamente um par elétron-lacuna com eficiência quântica unitária ($\eta_Q = 1$).
+    \item Fótons com $h\nu < E_g$ permanecem completamente não absorvidos e são transmitidos sem interação.
+    \item A energia do portador acima do \textit{bandgap} ($h\nu - E_g$) é instantaneamente dissipada para a rede cristalina na forma de calor por espalhamento de fônons (termalização).
+    \item O único mecanismo de recombinação é a recombinação radiativa, que por balanço detalhado deve igualar a emissão de fótons de corpo negro pela célula à temperatura $T_c$ e diferença de potencial eletroquímico $qV$.
+\end{enumerate}
+
+A densidade líquida de corrente $J(V)$ extraída da célula sob tensão externa de polarização $V$ é dada pela diferença entre fotogeração e recombinação radiativa:
+\begin{equation}
+J(V) = q \left[ \dot{N}_{\mathrm{ph}}(E_g) - \dot{N}_{\mathrm{rad}}(E_g, V, T_c) \right]
+\label{eq:sq_current_density}
+\end{equation}
+onde o fluxo de recombinação radiativa sob tensão $V$ é governado pela lei generalizada da radiação de Planck:
+\begin{equation}
+\dot{N}_{\mathrm{rad}}(E_g, V, T_c) = \frac{2\pi}{c^2 h^3} \int_{E_g}^{\infty} \frac{E^2}{\exp\left(\frac{E - qV}{k_B T_c}\right) - 1} dE
+\label{eq:generalized_planck}
+\end{equation}
+
+\subsection{Perdas Espectrais e o Teto Teórico de \texorpdfstring{$33{,}7\%$}{33,7\%}}
+
+A densidade total de potência elétrica extraída é $P(V) = J(V) \cdot V$. O ponto de máxima potência ($V_{mp}, J_{mp}$) ocorre onde $\frac{dP}{dV} = 0$. A eficiência teórica de conversão $\eta_{\mathrm{SQ}}$ é:
+\begin{equation}
+\eta_{\mathrm{SQ}} = \frac{J_{mp} V_{mp}}{P_{\mathrm{solar}}} = \frac{V_{oc} J_{sc} FF}{P_{\mathrm{solar}}}
+\label{eq:sq_efficiency}
+\end{equation}
+onde $V_{oc}$ é a tensão de circuito aberto (alcançada quando $J(V) = 0$), $J_{sc}$ é a densidade de corrente de curto-circuito ($J(0)$) e $FF = \frac{V_{mp} J_{mp}}{V_{oc} J_{sc}}$ é o fator de preenchimento (\textit{fill factor}).
+
+Para um espectro solar terrestre AM1.5G não concentrado ($P_{\mathrm{solar}} \approx 1\,000\,\mathrm{W/m^2}$), a curva de Shockley-Queisser exibe um máximo absoluto de $\approx 33{,}7\%$ em um \textit{bandgap} ótimo de $E_g \approx 1{,}34\,\mathrm{eV}$. Para o silício cristalino ($E_g = 1{,}12\,\mathrm{eV}$), o limite teórico é $\approx 32{,}2\%$. Módulos comerciais reais de silício monocristalino de junção única atingem $20\text{--}22\%$ de eficiência de módulo, limitados pela recombinação não radiativa de Auger ($R_{\mathrm{Auger}} = C_n n^2 p + C_p n p^2$), resistência série nos contatos metálicos e reflexão óptica superficial.
+
+\subsection{Derating Térmico e Degradação de Tensão}
+
+Um parâmetro crítico do estado sólido no projeto de microrredes---especialmente sob o sol intenso de verão em São Paulo---é o coeficiente negativo de temperatura da conversão fotovoltaica. Conforme a temperatura operacional da célula $T_c$ aumenta, dois fenômenos físicos opostos ocorrem:
+\begin{enumerate}
+    \item O \textit{bandgap} do semicondutor encolhe ligeiramente de acordo com a relação empírica de Varshni:
+    \begin{equation}
+    E_g(T) = E_g(0) - \frac{\alpha T^2}{T + \beta}
+    \label{eq:varshni_equation}
+    \end{equation}
+    Para o silício, isso causa um pequeno acréscimo na corrente de curto-circuito ($\frac{dJ_{sc}}{dT} \approx +0{,}05\%/^\circ\mathrm{C}$) à medida que marginalmente mais fótons de baixa energia superam $E_g$.
+    \item Entretanto, a concentração intrínseca de portadores $n_i(T)$ cresce exponencialmente:
+    \begin{equation}
+    n_i^2(T) = N_c N_v \exp\left( -\frac{E_g(T)}{k_B T} \right) \propto T^3 \exp\left( -\frac{E_g(T)}{k_B T} \right)
+    \label{eq:intrinsic_density_temp}
+    \end{equation}
+    Como a densidade de corrente de saturação reversa $J_0 \propto n_i^2$, a tensão de circuito aberto despenca rapidamente com a temperatura:
+    \begin{equation}
+    \frac{dV_{oc}}{dT} \approx -\frac{\frac{E_g(0)}{q} - V_{oc} + \frac{\gamma k_B T}{q}}{T} \approx -1{,}8 \text{ a } -2{,}2\,\mathrm{mV/^\circ C}
+    \label{eq:dvoc_dt}
+    \end{equation}
+\end{enumerate}
+
+Para painéis padrão de silício cristalino, isso se traduz em um coeficiente térmico de perda de potência de $\beta_{P_{\max}} \approx -0{,}35\%/^\circ\mathrm{C}$ e um coeficiente de tensão de $\beta_{V_{oc}} \approx -0{,}28\%/^\circ\mathrm{C}$. Em uma tarde ensolarada de verão na Bacia do Alto Tietê com temperatura ambiente do ar de $35^\circ\mathrm{C}$, a irradiância solar eleva a temperatura das junções celulares para $T_c \approx 65^\circ\mathrm{C}$ ($\Delta T = +40^\circ\mathrm{C}$ acima das Condições Padrão de Teste de $25^\circ\mathrm{C}$). Essa elevação térmica suprime $14\%$ da potência elétrica nominal do arranjo, demonstrando por que canais físicos de ventilação por convecção natural e resfriamento hidrônico sob painéis solares são intervenções termodinâmicas essenciais.
+
+\section{Redes Cristalinas Eletroquímicas: Segurança da Olivina \texorpdfstring{$\mathrm{LiFePO}_4$}{LiFePO4} vs.\ Fuga Térmica NMC}
+
+A energia colhida durante o dia precisa ser armazenada eletroquimicamente para sustentar as operações contínuas do nó. Na Pilha Soberana, a química canônica de armazenamento de energia é o Fosfato de Ferro-Lítio ($\mathrm{LiFePO}_4$, abreviado LFP), especificado na BOM do Nó~0 como um banco 16S de $280\,\mathrm{Ah}$ ($51{,}2\,\mathrm{V}$ nominais, $14{,}34\,\mathrm{kWh}$ de capacidade líquida). A escolha do LFP em detrimento do Níquel-Manganês-Cobalto convencional ($\mathrm{LiNi}_x\mathrm{Mn}_y\mathrm{Co}_z\mathrm{O}_2$, abreviado NMC) enraíza-se nas ligações quânticas do estado sólido.
+
+\subsection{A Matriz Cristalina Olivina e as Fortes Ligações Covalentes \texorpdfstring{$P\text{--}O$}{P-O}}
+
+O LFP cristaliza-se em uma estrutura ordenada de \textbf{olivina} pertencente ao grupo espacial ortorrômbico $Pnma$. A rede cristalina consiste em:
+\begin{itemize}
+    \item Octaedros $\mathrm{FeO}_6$ que compartilham vértices formando planos corrugados.
+    \item Octaedros $\mathrm{LiO}_6$ que compartilham arestas formando túneis lineares unidimensionais de difusão paralelos à direção cristalográfica $[010]$.
+    \item Unidades polianiônicas tetraédricas $(\mathrm{PO}_4)^{3-}$ que interligam em ponte os octaedros de ferro.
+\end{itemize}
+
+A característica física crítica da rede olivina é a ligação covalente excepcionalmente forte entre fósforo e oxigênio no interior dos poliânions tetraédricos $(\mathrm{PO}_4)^{3-}$. O átomo de fósforo compartilha ligações covalentes híbridas $sp^3$ intensas com quatro átomos de oxigênio. Essa elevada energia de ligação ($>400\,\mathrm{kJ/mol}$) estabiliza o oxigênio dentro da rede cristalina mesmo quando todos os íons de lítio são extraídos eletroquimicamente durante a carga total:
+\begin{equation}
+\mathrm{LiFePO}_4 \xrightarrow{\text{carga}} \mathrm{FePO}_4 + \mathrm{Li}^+ + e^-
+\label{eq:lfp_delithiation}
+\end{equation}
+Essa reação bifásica topotática ocorre entre a trifilita ($\mathrm{LiFePO}_4$) e a heterosita ($\mathrm{FePO}_4$) com uma contração volumétrica de apenas $\approx 6{,}81\%$, minimizando o estresse mecânico ao longo de milhares de ciclos de carga e descarga.
+
+Mais importante ainda, o início da decomposição térmica do $\mathrm{FePO}_4$ delitiado ocorre apenas acima de $270^\circ\mathrm{C}$. Quando a decomposição de fato acontece em temperaturas extremas ($>350^\circ\mathrm{C}$), ela gera fases estáveis de pirofosfato de ferro ($\mathrm{Fe}_2\mathrm{P}_2\mathrm{O}_7$) com \textbf{zero liberação de gás oxigênio elementar}:
+\begin{equation}
+2\,\mathrm{FePO}_4 \xrightarrow{\Delta} \mathrm{Fe}_2\mathrm{P}_2\mathrm{O}_7 + \frac{1}{2}\,\mathrm{O}_2 \quad (\text{cineticamente inibida, } \Delta H > 0)
+\label{eq:lfp_thermal_decomp}
+\end{equation}
+Sem oxigênio molecular livre para sustentar a combustão, uma célula LFP não consegue manter um incêndio autoacelerado de fuga térmica (\textit{thermal runaway}), mesmo no caso de perfuração severa do separador interno ou esmagamento físico.
+
+\subsection{Degradação de Óxidos em Camadas NMC e Combustão Autossustentada de Oxigênio}
+
+Em nítido contraste, as químicas NMC empregam uma estrutura lamelar tipo sal-gema $\alpha$-$\mathrm{NaFeO}_2$ (grupo espacial $R\bar{3}m$). Nessa rede, folhas de octaedros $(\mathrm{Ni, Mn, Co})\mathrm{O}_6$ alternam-se com planos de íons móveis de lítio. Embora essa estrutura lamelar proporcione maior densidade energética gravimétrica ($220\text{--}260\,\mathrm{Wh/kg}$ contra $140\text{--}170\,\mathrm{Wh/kg}$ no LFP), as ligações metal de transição-oxigênio ($M\text{--}\mathrm{O}$) são significativamente mais fracas do que as ligações covalentes $P\text{--}O$ da olivina.
+
+Quando um cátodo NMC é carregado acima de $4{,}2\,\mathrm{V}$, íons $\mathrm{Ni}^{4+}$ altamente oxidados desestabilizam a rede. Em temperaturas elevadas ($150\text{--}210^\circ\mathrm{C}$), o óxido lamelar sofre uma transformação de fase irreversível para uma fase desordenada espinélio e sal-gema, liberando espontaneamente oxigênio gasoso diatômico ($\mathrm{O}_2$) diretamente no interior da célula lacrada:
+\begin{equation}
+\mathrm{Li}_{1-x}\mathrm{Ni}_{0{,}8}\mathrm{Co}_{0{,}1}\mathrm{Mn}_{0{,}1}\mathrm{O}_2 \xrightarrow{>180^\circ\mathrm{C}} \mathrm{Fases\ Sal\text{-}Gema} + \frac{x}{2}\,\mathrm{O}_2 \uparrow
+\label{eq:nmc_oxygen_release}
+\end{equation}
+O oxigênio liberado reage imediatamente de modo exotérmico com os solventes orgânicos inflamáveis de carbonato do eletrólito (carbonato de etileno $\mathrm{C}_3\mathrm{H}_4\mathrm{O}_3$, carbonato de dimetilo $\mathrm{C}_3\mathrm{H}_6\mathrm{O}_3$):
+\begin{equation}
+\mathrm{C}_3\mathrm{H}_4\mathrm{O}_3 + \frac{5}{2}\,\mathrm{O}_2 \longrightarrow 3\,\mathrm{CO}_2 + 2\,\mathrm{H}_2\mathrm{O} + \Delta H_{\mathrm{combustion}} \quad (\Delta H \approx -1\,160\,\mathrm{kJ/mol})
+\label{eq:solvent_combustion}
+\end{equation}
+Essa combustão libera calor imenso a taxas superiores a $100^\circ\mathrm{C}/\mathrm{minuto}$, desencadeando uma fuga térmica que se propaga instantaneamente em cascata às células vizinhas. Para assentamentos soberanos operando em moradias adensadas de São Paulo ou em sítios rurais remotos de Parelheiros e da Cantareira em compartimentos sem supressão municipal dedicada contra incêndios químicos, o NMC representa um risco sistêmico inaceitável. A rede olivina do LFP é a linha de base física inegociável para a segurança comunitária.
+
+\section{Química de Íons de Sódio e Resiliência em Baixas Temperaturas}
+
+Embora o LFP ofereça segurança e vida cíclica excepcionais ($>6\,000$ ciclos até $80\%$ da capacidade), a infraestrutura soberana também precisa antecipar vulnerabilidades nas cadeias de suprimentos de lítio e restrições operacionais em temperaturas frias. A tecnologia de baterias de íons de sódio ($\mathrm{Na}^+$) representa o próximo estágio evolutivo do armazenamento eletroquímico soberano.
+
+\subsection{Estrutura Cristalográfica de Cátodos de Branco da Prússia}
+
+As células de íons de sódio substituem sais escassos de lítio por compostos abundantes de sódio, empregando cátodos de branco da Prússia ($\mathrm{Na}_{2-x}\mathrm{Fe}[\mathrm{Fe}(\mathrm{CN})_6]$) e ânodos de carbono duro (\textit{hard carbon}). A estrutura de branco da Prússia consiste em uma rede cúbica de faces centradas de íons alternados de $\mathrm{Fe}^{2+}$ e $\mathrm{Fe}^{3+}$ ligados em ponte por ligantes cianeto ($\mathrm{C}\equiv\mathrm{N}$), formando canais intersticiais tridimensionais abertos com parâmetro de rede de $\approx 10{,}2\text{ \AA}$.
+
+Como o raio iônico do sódio ($r_{\mathrm{Na}^+} = 1{,}02\text{ \AA}$) é maior do que o do lítio ($r_{\mathrm{Li}^+} = 0{,}76\text{ \AA}$), o sódio não consegue intercalar em grafite cristalina ordenada sem co-intercalação destrutiva de solvente. Em vez disso, baterias de íons de sódio empregam \textbf{carbono duro}---carbonos não grafitizáveis sintetizados a partir da pirólise de biomassa (como cascas de coco, lignina e celulose abundantes na agroecologia brasileira). O carbono duro apresenta folhas de grafeno curvas e desordenadas com espaçamento interplanar expandido ($d_{002} > 3{,}7\text{ \AA}$) entremeado por nanoporos, permitindo a inserção de sódio por meio de uma região inicial inclinada (intercalação interplanar) seguida de um patamar de baixo potencial (preenchimento de nanoporos).
+
+\subsection{Cinética de Dessolvatação e Operação Abaixo de Zero}
+
+A vantagem termodinâmica da química de íons de sódio reside em sua termodinâmica de solvatação. Devido à menor densidade de carga do sódio, sua coordenação ácido-base de Lewis com moléculas orgânicas de solvente é mais fraca do que a do lítio. Consequentemente, a energia de dessolvatação $\Delta G_{\mathrm{desolv}}$ dos íons $\mathrm{Na}^+$ na interface eletrólito-eletrodo é significativamente menor do que a do $\mathrm{Li}^+$:
+\begin{equation}
+\Delta G_{\mathrm{desolv}}(\mathrm{Na}^+) \approx 30\text{--}40\,\mathrm{kJ/mol} \quad \text{vs.} \quad \Delta G_{\mathrm{desolv}}(\mathrm{Li}^+) \approx 50\text{--}70\,\mathrm{kJ/mol}
+\label{eq:desolvation_energy}
+\end{equation}
+
+Essa barreira cinética inferior permite que células de íons de sódio mantenham elevadas taxas de transferência de carga em temperaturas nas quais baterias de íons de lítio travam. Células de íons de sódio entregam mais de $80\%$ de sua capacidade nominal a $-20^\circ\mathrm{C}$ e podem ser carregadas a $-10^\circ\mathrm{C}$ sem deposição de dendritos de sódio metálico. Além disso, podem ser descarregadas até $0{,}0\,\mathrm{V}$ sem dissolução do coletor de corrente de cobre (uma vez que o carbono duro utiliza folhas de alumínio tanto no terminal positivo quanto no negativo), permitindo armazenamento e transporte prolongados em energia zero e intrinsecamente seguros.
+
+\section{Cinética da Interfase Sólida de Eletrólito (SEI) e o Risco de Deposição de Lítio Abaixo de Zero}
+
+Em todas as baterias de lítio com eletrólito líquido e ânodos de grafite, a degradação de longo prazo e a falha em tempo frio são regidas pelo comportamento eletroquímico da interface do eletrodo negativo.
+
+\subsection{Passivação SEI e Cinética de Envelhecimento de Arrhenius}
+
+Quando um eletrodo de grafite é carregado pela primeira vez, seu potencial eletroquímico operacional cai abaixo de $0{,}2\,\mathrm{V}$ vs.\ $\mathrm{Li/Li}^+$, situando-se bem abaixo do limite de estabilidade termodinâmica à redução dos solventes de carbonato ($\approx 0{,}8\text{--}1{,}0\,\mathrm{V}$ vs.\ $\mathrm{Li/Li}^+$). Consequentemente, moléculas de solvente decompõem-se sobre a superfície da grafite, formando uma camada passivadora nanométrica conhecida como \textbf{Interfase Sólida de Eletrólito (SEI)}:
+\begin{equation}
+2\,\mathrm{Li}^+ + 2\,e^- + \mathrm{C}_3\mathrm{H}_4\mathrm{O}_3 \longrightarrow \mathrm{Li}_2\mathrm{CO}_3 \downarrow + \mathrm{C}_2\mathrm{H}_4 \uparrow
+\label{eq:sei_formation}
+\end{equation}
+A camada SEI ideal atua como isolante eletrônico (bloqueando transferência adicional de elétrons para o eletrólito), mas condutor iônico (permitindo transporte de $\mathrm{Li}^+$). Ao longo de anos de operação, moléculas de solvente difundem-se lentamente através de microfissuras na SEI, causando crescimento parabólico contínuo da SEI e consumindo o inventário de lítio ciclável. Essa taxa de perda de capacidade é regida por uma cinética de Arrhenius limitada por difusão:
+\begin{equation}
+\Delta Q_{\mathrm{SEI}}(t) = k_{\mathrm{SEI}} \cdot \sqrt{t} \cdot \exp\left( -\frac{E_a}{R T_{\mathrm{cell}}} \right)
+\label{eq:sei_growth_kinetics}
+\end{equation}
+onde a energia de ativação é $E_a \approx 50\,\mathrm{kJ/mol}$. Temperaturas elevadas (como picos de verão $>35^\circ\mathrm{C}$ em São Paulo sem ventilação adequada da casa de máquinas) aceleram o crescimento da SEI, reduzindo a vida de calendário pela metade a cada elevação de $10^\circ\mathrm{C}$ acima de $25^\circ\mathrm{C}$.
+
+\subsection{O Risco de Deposição de Lítio Metálico Abaixo de Zero}
+
+Enquanto temperaturas altas aceleram o envelhecimento químico, temperaturas frias introduzem um modo de falha físico imediato e catastrófico: a \textbf{deposição de lítio metálico} (\textit{lithium plating}).
+
+A intercalação do lítio na matriz hospedeira de grafite exige três etapas físicas sequenciais:
+\begin{enumerate}
+    \item Transporte de massa de íons $\mathrm{Li}^+$ solvatados através do eletrólito líquido até a superfície do eletrodo.
+    \item Dessolvatação e condução iônica através do filme passivador sólido da SEI.
+    \item Difusão no estado sólido de lítio neutro no interior das folhas cristalinas de grafite:
+    \begin{equation}
+    D_{\mathrm{Li}}(T) = D_0 \exp\left( -\frac{E_{a,\mathrm{diff}}}{k_B T} \right)
+    \label{eq:solid_diffusion}
+    \end{equation}
+\end{enumerate}
+
+À medida que a temperatura da célula se aproxima de $0^\circ\mathrm{C}$ (evento raro na área central de São Paulo, porém possível em abrigos externos expostos durante frentes frias polares secas de inverno nas cotas elevadas da Serra da Cantareira ou em Parelheiros), o coeficiente de difusão no estado sólido $D_{\mathrm{Li}}$ despenca de $\approx 10^{-10}\,\mathrm{m^2/s}$ a $25^\circ\mathrm{C}$ para menos de $10^{-14}\,\mathrm{m^2/s}$ a $-10^\circ\mathrm{C}$. Quando uma corrente de carregamento $I_{\mathrm{chg}}$ é forçada para dentro da célula em baixas temperaturas, os íons de lítio não conseguem difundir-se para o interior do volume da grafite com rapidez suficiente.
+
+O sobrepotencial resultante de transferência de carga $\eta_{\mathrm{anode}}$ empurra o potencial local da superfície do eletrodo abaixo do potencial termodinâmico reversível do lítio metálico:
+\begin{equation}
+\Phi_{\mathrm{anode}} = \Phi_{\mathrm{eq}} - I_{\mathrm{chg}} R_{\mathrm{SEI}} - \eta_{\mathrm{ct}} < 0{,}0\,\mathrm{V} \text{ vs.\ } \mathrm{Li/Li}^+
+\label{eq:plating_potential}
+\end{equation}
+Quando $\Phi_{\mathrm{anode}} < 0\,\mathrm{V}$, a redução de íons de lítio em lítio metálico torna-se termodinamicamente favorecida frente à intercalação:
+\begin{equation}
+\mathrm{Li}^+ + e^- \longrightarrow \mathrm{Li}^0 \quad (\text{deposição metálica})
+\label{eq:metallic_plating}
+\end{equation}
+
+Em vez de intercalação suave entre folhas de grafeno, o lítio metálico deposita-se como agulhas dendríticas de elevada área superficial. Esses dendritos de lítio crescem continuamente rumo ao separador, perfuram a fina membrana polimérica porosa ($16\,\mu\mathrm{m}$) e tocam o cátodo positivo, causando um microcurto-circuito interno irreversível. O aquecimento Joule localizado resultante pode inflamar o eletrólito adjacente, destruindo a célula.
+
+\textbf{A Regra de Intertravamento Físico:} Como a deposição de lítio é governada pela termodinâmica do estado sólido e não pode ser evitada por compensação em software, a Pilha Soberana implementa um intertravamento físico e de firmware estrito. O Sistema de Gerenciamento de Baterias (BMS) em Zephyr RTOS amostra continuamente termistores PT1000 e NTC embutidos entre os terminais das células. Se qualquer célula registrar temperatura $T_{\mathrm{cell}} \le 0{,}0^\circ\mathrm{C}$, o contator de carga é mantido aberto, grampeando a corrente de carga estritamente em $0{,}0\,\mathrm{A}$. Mantas de aquecimento alimentadas por excedente disponível da microrrede CC precisam elevar a temperatura das células acima de $+5{,}0^\circ\mathrm{C}$ antes que a aceitação de carga seja autorizada.
+
+\section{Eletrônica de Potência de Bandgap Largo: SiC e GaN em MPPT de Alta Eficiência}
+
+A conversão de eletricidade CC em alta tensão oriunda de fileiras fotovoltaicas ($150\text{--}450\,\mathrm{V}$) para o barramento nativo de baterias em $48\,\mathrm{V}$ exige conversores chaveados de alta frequência. Em infraestrutura legada, esses conversores \textit{buck} de Rastreamento de Ponto de Máxima Potência (MPPT) apoiavam-se em MOSFETs e IGBTs de silício. A Pilha Soberana realiza a transição desses conversores para dispositivos semicondutores de \textbf{bandgap largo (WBG)}: Carbeto de Silício ($4\mathrm{H}$-SiC) e Nitreto de Gálio (GaN).
+
+\subsection{Propriedades Físicas de Materiais de Bandgap Largo}
+
+A Tabela~\ref{tab:wbg-properties} contrasta as propriedades fundamentais de estado sólido do silício com o $4\mathrm{H}$-SiC e o GaN.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{|l|c|c|c|c|}
+\hline
+\textbf{Propriedade} & \textbf{Símbolo [Unidade]} & \textbf{Silício (Si)} & \textbf{Carbeto de Silício (4H-SiC)} & \textbf{Nitreto de Gálio (GaN)} \\
+\hline
+Energia de Bandgap & $E_g$ [$\mathrm{eV}$] & 1,12 & 3,26 & 3,40 \\
+Campo Crítico de Ruptura & $\mathcal{E}_c$ [$\mathrm{MV/cm}$] & 0,3 & 2,8 & 3,3 \\
+Mobilidade Eletrônica & $\mu_e$ [$\mathrm{cm^2/V\cdot s}$] & 1400 & 900 & 2000 \\
+Condutividade Térmica & $\kappa$ [$\mathrm{W/m\cdot K}$] & 150 & 490 & 230 \\
+Velocidade de Deriva Saturada & $v_{\mathrm{sat}}$ [$10^7\,\mathrm{cm/s}$] & 1,0 & 2,0 & 2,5 \\
+Figura de Mérito de Baliga & $\mathrm{BFOM}$ [relativa] & 1,0 & 730 & 2400 \\
+\hline
+\end{tabular}
+\caption{Propriedades fundamentais de estado sólido do silício e de semicondutores de bandgap largo a $300\,\mathrm{K}$.}
+\label{tab:wbg-properties}
+\end{table}
+
+A principal figura de mérito para dispositivos de potência é a Figura de Mérito de Baliga (BFOM), definida como $\mathrm{BFOM} = \varepsilon_s \mu_e \mathcal{E}_c^3$. Como o campo crítico de ruptura $\mathcal{E}_c$ é quase dez vezes maior no SiC e no GaN do que no silício, uma região de deriva de \textit{bandgap} largo pode ser projetada dez vezes mais fina e dopada uma ordem de grandeza mais intensamente para uma dada tensão nominal de ruptura ($650\,\mathrm{V}$ ou $1\,200\,\mathrm{V}$).
+
+A resistência específica em estado ligado $R_{\mathrm{on},\mathrm{sp}}$ escala inversamente com o cubo do campo de ruptura:
+\begin{equation}
+R_{\mathrm{on},\mathrm{sp}} = \frac{4 V_{\mathrm{breakdown}}^2}{\varepsilon_s \mu_e \mathcal{E}_c^3}
+\label{eq:ron_sp}
+\end{equation}
+Chaves de \textit{bandgap} largo reduzem as perdas de condução em duas ordens de grandeza frente a pastilhas equivalentes de silício.
+
+\subsection{Chaveamento em Alta Frequência e Minimização de Componentes Reativos}
+
+Ademais, transistores de \textit{bandgap} largo exibem carga de recuperação reversa desprezível ($Q_{rr} \approx 0$) durante a comutação do diodo intrínseco. Em Transistores de Alta Mobilidade Eletrônica (HEMTs) de GaN, a condução ocorre no interior de um Gás de Elétrons Bidimensional (2DEG) formado na heterointerface $\mathrm{AlGaN/GaN}$, eliminando por completo o armazenamento de portadores minoritários.
+
+Isso permite que os conversores de potência operem em frequências de chaveamento de $100\,\mathrm{kHz}$ a $1\,\mathrm{MHz}$, frente aos limites de $10\text{--}30\,\mathrm{kHz}$ dos IGBTs de silício. A indutância $L$ e a capacitância $C$ exigidas em um conversor MPPT \textit{buck} escalam inversamente com a frequência de chaveamento $f_{\mathrm{sw}}$:
+\begin{equation}
+L = \frac{V_{\mathrm{out}} (V_{\mathrm{in}} - V_{\mathrm{out}})}{f_{\mathrm{sw}} \cdot \Delta I_L \cdot V_{\mathrm{in}}}
+\label{eq:mppt_inductance}
+\end{equation}
+Elevar $f_{\mathrm{sw}}$ dez vezes reduz em uma ordem de grandeza o volume físico e a massa de indutores de cobre e capacitores eletrolíticos exigidos. Isso alcança eficiências de conversão $\eta_{\mathrm{MPPT}} \ge 98{,}5\%$, reduz a dissipação em vazio (tara) para menos de $15\,\mathrm{W}$ e diminui drasticamente a dependência de cobre minerado e núcleos magnéticos de terras raras.
+
+\section{Tunelamento Quântico e Entropia Criptográfica em HSMs de Hardware}
+
+No vértice computacional da Camada~1 repousa a âncora criptográfica do nó: o coprocessador criptográfico seguro Microchip ATECC608A, especificado na BOM do Nó~0. Esse elemento físico resguarda a identidade soberana, as chaves privadas raiz Ed25519 e as assinaturas de telemetria de todas as transações da Camada~2.
+
+\subsection{Ruído de Avalanche e Tunelamento Quântico na Geração de Números Aleatórios Verdadeiros}
+
+Uma pilha criptográfica soberana não pode depender de geradores determinísticos de números pseudoaleatórios (PRNGs) semeados por relógios do sistema, os quais são vulneráveis à reconstrução por canal lateral e a ataques de reinicialização de estado. O ATECC608A integra um autêntico Gerador de Números Aleatórios Verdadeiros em Hardware (TRNG) cuja entropia é colhida diretamente de fenômenos quânticos microscópicos.
+
+A fonte física de ruído consiste em um diodo Zener polarizado reversamente e operado próximo ao joelho de ruptura. Nesse regime, a condução de corrente é governada por dois processos quânticos simultâneos:
+\begin{enumerate}
+    \item \textbf{Tunelamento Quântico Banda-a-Banda (Efeito Zener):} Em junções $p^+$-$n^+$ fortemente dopadas sob polarização reversa, o campo elétrico na estreita região de depleção ($W < 10\,\mathrm{nm}$) ultrapassa $10^6\,\mathrm{V/cm}$. A banda de condução do lado-$n$ alinha-se energeticamente com a banda de valência do lado-$p$. Elétrons tunelam diretamente através do \textit{bandgap} proibido com probabilidade de transmissão governada pela aproximação WKB:
+    \begin{equation}
+    T_{\mathrm{tunnel}} \approx \exp\left( -\frac{4 \sqrt{2 m^*} E_g^{3/2}}{3 q \hbar \mathcal{E}} \right)
+    \label{eq:wkb_tunneling}
+    \end{equation}
+    \item \textbf{Multiplicação por Avalanche (Ionização por Impacto):} Portadores que atravessam a região de depleção adquirem energia cinética suficiente entre eventos de espalhamento para arrancar elétrons de valência para a banda de condução, iniciando cascatas estocásticas de ionização por impacto.
+\end{enumerate}
+
+O instante e a amplitude dos pulsos individuais de ionização são intrinsecamente não determinísticos, ditados pelo colapso quântico de pacotes de onda. Esse ruído branco na escala de microvolts é acoplado em CA, amplificado por amplificadores operacionais diferenciais de alto ganho e amostrado por um comparador de alta velocidade cronometrado em intervalos assíncronos. O fluxo bruto de bits passa por um filtro de remoção de viés de Von Neumann e por um extrator criptográfico de entropia SHA-256 compatível com NIST SP~800-90A/B/C, entregando palavras aleatórias de entropia plena com entropia de Shannon $H \ge 0{,}999\,\mathrm{bits/bit}$.
+
+\subsection{Malhas Ativas Antiviolação e Zeroização Física}
+
+Em um ambiente legado hostil, um adversário pode tentar a extração física das chaves criptográficas raiz utilizando microssondagem por feixe de íons focalizado (FIB), injeção de falhas por laser ou imageamento infravermelho pela face traseira do silício.
+
+Para derrotar ataques físicos, a pastilha de silício do ATECC608A é encapsulada sob uma malha planar ativa de blindagem de segurança. Essa malha consiste em trilhas contínuas e entrelaçadas de cobre em serpentina conduzindo sinais digitais pseudoaleatórios dinâmicos. Se um atacante usar ataque químico ou ablação a laser para expor o barramento de memória subjacente, a capacitância ou resistência das trilhas da malha é alterada, ou uma trilha é rompida. Circuitos comparadores analógicos detectam esse desvio de impedância em nanossegundos, disparando a zeroização autônoma imediata em hardware: bombas de carga internas descarregam reservas capacitivas, aplicando pulsos de escrita em alta tensão que sobrescrevem todos os compartimentos EEPROM de chaves criptográficas com zeros antes que os sinais do barramento possam ser sondados.
+
+\subsection{O Limite Termodinâmico de Landauer nas Operações Epistêmicas}
+
+Por fim, a física quântica do estado sólido rege o custo físico derradeiro da computação. Em 1961, Rolf Landauer provou que, embora operações lógicas reversíveis possam teoricamente prosseguir sem dissipação de energia, o apagamento de informação---tal como zerar um registrador binário de memória a partir de um estado desconhecido---é estritamente não reversível e carrega um custo termodinâmico irredutível \cite{landauer1961irreversibility}.
+
+O apagamento de um bit de informação reduz a entropia informacional do sistema em $\Delta S = -k_B \ln 2$. Pela Segunda Lei da Termodinâmica, essa entropia deve ser dissipada para o reservatório térmico circundante à temperatura $T$ na forma de calor:
+\begin{equation}
+\Delta Q_{\mathrm{Landauer}} \ge k_B T \ln 2
+\label{eq:landauer_limit_qm}
+\end{equation}
+À temperatura ambiente $T = 300\,\mathrm{K}$, o limite de Landauer é:
+\begin{equation}
+E_{\mathrm{bit}} \ge (1{,}3806 \times 10^{-23}\,\mathrm{J/K})(300\,\mathrm{K})(0{,}6931) \approx 2{,}87 \times 10^{-21}\,\mathrm{J} \approx 0{,}0179\,\mathrm{eV}
+\label{eq:landauer_value}
+\end{equation}
+
+Microprocessadores comerciais modernos operando em nós litográficos de $5\,\mathrm{nm}$ e $8\,\mathrm{nm}$ (como os SBCs Rockchip RK3588 especificados na BOM do Nó~0) dissipam aproximadamente $10^7$ a $10^8$ vezes o limite de Landauer por transição lógica ($\approx 10^{-14}\,\mathrm{J} = 10\,\mathrm{fJ}$ por chaveamento de porta), principalmente devido ao carregamento da capacitância parasita de porta ($E = \frac{1}{2} C V_{dd}^2$), à corrente de fuga sublimiar de dreno e à resistência das trilhas de interconexão.
+
+Na infraestrutura soberana, a computação é reconhecida não como uma abstração imaterial, mas como uma transformação termodinâmica física. A dissipação de três pastilhas RK3588 sob carga plena ($75\,\mathrm{W}$) representa uma perda de exergia de alta qualidade que deve ser capturada por placas frias hidrônicas e roteada diretamente para o Estágio~0 da cascata térmica do assentamento. Silício, células solares, baterias e coprocessadores seguros não são artefatos técnicos separados; são manifestações de uma realidade unificada de estado sólido que ancora a Pilha Soberana nas leis imutáveis do mundo quântico.

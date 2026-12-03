@@ -1,0 +1,166 @@
+\chapter{Comptabilité aux frontières du N\oe{}ud Enveloppant et grands livres de jurisprudence à deux vitesses}
+\label{ch:enveloping-node-boundary}
+
+\epigraph{Le zonage moderniste a décrété qu'un bâtiment est soit un logement, soit un bureau, soit une usine parce que le droit hérité manquait d'un hyperviseur aveugle au domaine pour l'espace physique partagé. Lorsqu'un même duplex ou triplex montréalais abrite un Foyer de quatre personnes, un Studio d'enregistrement solo et un Établi de fabrication solo, ils n'ont pas besoin de $O(K^2)$ traités bilatéraux sur les régimes RPM des broches ou les recettes de pain au levain. Ils ont besoin d'un N\oe{}ud Enveloppant qui mesure les décibels, les watts, les kelvins et les millimètres à la cloison --- et qui préempte en quelques millisecondes une séance d'enregistrement calme lorsqu'un tuyau éclaté par le gel hivernal exige un aspirateur eau et poussière.}{---Dialogue~6 du Conseil de l'Horizon (\texttt{D6}), \textit{L'Architecture du temps sans bornes}}
+
+\section{N\oe{}uds polycentriques chevauchants et hyperviseur spatial aveugle au domaine (\texttt{CCI-4})}
+\label{sec:ch8-enveloping-hypervisor}
+
+Dans l'urbanisme du vingtième siècle, le zonage euclidien en monoculture séparait de force les logements résidentiels, la fabrication artisanale, la production culinaire et les ateliers culturels en districts géographiques cloisonnés \parencite{scott1998}. Dans Le Collectif, la topologie institutionnelle de Couche~5 est délibérément découplée des coordonnées spatiales de Couche~2 (\texttt{D5}, \texttt{D6}). Un même bâtiment physique --- qu'il s'agisse d'un duplex ou triplex montréalais au \texttt{Lot~402} (dans Rosemont--La Petite-Patrie ou Pointe-Saint-Charles, \texttt{Scénario Tau}) ou d'un plateau de cotravail à usage mixte conforme au Code de construction du Québec (\texttt{CCQ}, \texttt{Scénario Épsilon} et \texttt{Scénario Zêta}) --- héberge couramment $K$ n\oe{}uds polycentriques chevauchants de façon simultanée :
+\begin{itemize}
+    \item Un \textbf{N\oe{}ud Foyer domestique} ($N_s = 4$ résidentes et résidents partageant la cuisine et les pièces de vie) ;
+    \item Un \textbf{N\oe{}ud Studio acoustique / logiciel solo} ($N_s = 1$, où la gardienne ou le gardien détient $100\,\%$ de la voix interne $V_1(t) = 1 + R_1(t)$) ;
+    \item Un \textbf{N\oe{}ud Établi de fabrication / lutherie solo} ($N_s = 1$, important des conventions externes de sécurité d'outillage de Couche~5 issues des \texttt{Scénario Alpha} et \texttt{Scénario Kappa}).
+\end{itemize}
+
+Si $K$ n\oe{}uds colocalisés devaient négocier des traités horizontaux deux à deux au sujet de chaque débordement physique (bruit de broche, capacité des disjoncteurs électriques, chaleur résiduelle de four de potier, emprise au sol), la complexité de coordination exploserait quadratiquement en $O(K^2)$.
+
+Comme établi dans le Dialogue~6 (\texttt{D6}) et l'Invariant transversal \texttt{CCI-4}, La Pile Souveraine élimine la politique horizontale en $O(K^2)$ en enveloppant les emprises physiques partagées à l'intérieur d'une \textbf{Hiérarchie fractale d'hyperviseurs spatiaux de N\oe{}ud Enveloppant aveugles au domaine} :
+\begin{equation}
+\text{Enveloppe Pièce / Duplex} \;\subset\; \text{Enveloppe Ruelle / Micro-réseau} \;\subset\; \text{Enveloppe Bassin versant biorégional}
+\label{eq:ch8-fractal-envelopes}
+\end{equation}
+Chaque être humain exploitant un n\oe{}ud enfant à l'intérieur de cette emprise physique est automatiquement membre ($V_i(t) = 1 + R_i(t)$ avec $B = 10\,000\,\mathrm{bp}$) du N\oe{}ud Enveloppant. Point essentiel : le N\oe{}ud Enveloppant demeure \textbf{totalement aveugle au domaine} quant aux affaires internes des n\oe{}uds enfants ; il ne vote jamais sur la température de buse de l'imprimante 3D de l'Établi ni sur le carnet \texttt{Scénario Zéro} du Studio. Il ratifie, mesure en Couche~3 (\texttt{col-storaged}) et fait appliquer en Couche~4 (\texttt{col-execd}) uniquement des \textbf{invariants de frontière physique partagée} conformes au \texttt{CCQ} :
+\begin{enumerate}
+    \item \textbf{Flux acoustique de cloison (\texttt{max\_acoustic\_cb}) :} Mesuré en centibels (\texttt{cB}, $10^{-1}\,\mathrm{dB}$) par des microphones étalonnés en Couche~2 sur les cloisons mitoyennes (par exemple, un plafond calme de $4\,200\,\mathrm{cB} = 42{,}0\,\mathrm{dBA}$ contre une fenêtre diurne de fabrication de $7\,500\,\mathrm{cB} = 75{,}0\,\mathrm{dBA}$).
+    \item \textbf{Puissance instantanée et fenêtre exergétique (\texttt{max\_power\_mw}, \texttt{max\_exergy\_budget\_uj}) :} Mesurées par des pinces ampèremétriques statiques de sous-disjoncteur face à la limite de l'artère du logement ou de la pièce (par exemple, $9\,600\,000\,\mathrm{mW} = 9{,}6\,\mathrm{kW}$ sur le panneau principal résidentiel ou $1\,500\,000\,\mathrm{mW} = 1{,}5\,\mathrm{kW}$ sur un circuit dérivé conforme au Chapitre~V du \texttt{CCQ}).
+    \item \textbf{Rejet thermique et flux particulaire (\texttt{max\_thermal\_delta\_mk}) :} Mesurés en millikelvins (\texttt{mK}) à travers les plénums de ventilation et CVAC partagés.
+    \item \textbf{Polygone englobant spatial (\texttt{bounding\_box\_mm[6]}) et TTL de bail fini (\texttt{lease\_ttl\_ms}) :} Mesurés en millimètres (\texttt{mm}) et en millisecondes d'horloge logique hybride (\texttt{ms}).
+\end{enumerate}
+
+\section{Verrouillage lexicographique de baux sans interblocage dans \texttt{col-storaged}}
+\label{sec:ch8-lexicographic-locks}
+
+Lorsqu'un flux BPMN de Couche~4 d'un n\oe{}ud enfant s'apprête à alimenter un outil (par exemple, démarrer une toupie CNC à $750\,\mathrm{cB}$ / $75\,\mathrm{dBA}$ sur l'Établi de fabrication), \texttt{col-execd} sollicite un bail atomique multi-ressources (\texttt{L3ResourceLeaseLock}) auprès de \texttt{col-storaged} sur \texttt{l3\_l4.sock}, couvrant à la fois le jumeau d'outil du n\oe{}ud enfant et le budget acoustique et électrique de frontière du N\oe{}ud Enveloppant.
+
+Afin de prévenir les interblocages par attente circulaire \parencite{coffman1971deadlocks} lorsque des dizaines de flux concurrents réclament des baux chevauchants sur des matériaux, outils et enveloppes, \texttt{col-storaged} impose un \textbf{ordonnancement lexicographique strict des CID} :
+\begin{invariant}[Acquisition lexicographique de baux sans interblocage]
+\label{inv:ch8-lexicographic-leases}
+Toute requête de réservation multi-ressources $\mathcal{R} = \{ \ell_1, \ell_2, \dots, \ell_k \}$ soumise à \texttt{col-storaged} sur \texttt{l3\_l4.sock} doit être triée en ordre lexicographique strictement croissant sur 256~bits des identifiants de contenu (CID) des ressources cibles :
+\begin{equation}
+\mathrm{CID}(\ell_1) <_{\mathrm{lex}} \mathrm{CID}(\ell_2) <_{\mathrm{lex}} \dots <_{\mathrm{lex}} \mathrm{CID}(\ell_k)
+\label{eq:ch8-lex-order}
+\end{equation}
+Tout lot de baux qui enfreint l'équation~\eqref{eq:ch8-lex-order} est rejeté atomiquement sans acquérir de verrou partiel, éliminant la quatrième condition d'interblocage de Coffman (\textit{l'attente circulaire}) dans tous les flux intra-n\oe{}ud et de frontière d'enveloppe.
+\end{invariant}
+
+\section{Jurisprudence à deux vitesses : préemption rapide sur aléa contre grands livres lents de précédent}
+\label{sec:ch8-two-speed-jurisprudence}
+
+Que se passe-t-il lorsque la réalité physique entre en collision avec un bail actif du N\oe{}ud Enveloppant ? Dans le Dialogue~6 (\texttt{D6}), le Conseil a structuré la Couche~5 autour des \textbf{Quatre Piliers Constitutionnels} (\textit{Attribution des surfaces}, \textit{Capacités de travail}, \textit{Voix de processus} et \textit{Règles de jurisprudence}) et a adossé le Pilier~IV en Couche~3 à la \textbf{Jurisprudence à deux vitesses} :
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    >=Stealth,
+    node distance=0.95cm and 1.25cm,
+    box/.style={draw, rounded corners=3pt, thick, align=center, font=\footnotesize, minimum height=1.0cm, inner sep=6pt},
+    arr/.style={->, thick}
+]
+    \node[box, fill=red!8, minimum width=4.1cm] (l2haz) {
+        \textbf{Voie rapide : Capteur d'aléa C2}\\
+        Tuyau gelé éclaté : humidité + pression\\
+        \texttt{HAZARD\_WATER\_INGRESS} (Palier 990)
+    };
+    \node[box, fill=orange!12!yellow!12, minimum width=4.3cm, right=1.2cm of l2haz] (l3pre) {
+        \textbf{Couche 3 (\texttt{col-storaged})}\\
+        Préempte bail calme Studio (\texttt{4200 cB})\\
+        Accorde aspirateur eau (\texttt{8200 cB})\\
+        Scelle \texttt{FastPathPreemptionReceiptV50}
+    };
+    \node[box, fill=blue!7, minimum width=4.1cm, right=1.2cm of l3pre] (l6diff) {
+        \textbf{Voie lente : Diff C4$\to$C5$\to$C6}\\
+        Décompile conflit non cartographié\\
+        Ratifie précédent $V_i(t)=1+R_i(t)$\\
+        Compile garde C4 permanente
+    };
+
+    \draw[arr] (l2haz.east) -- node[above, font=\scriptsize\bfseries] {$< 5\,\mathrm{ms}$} node[below, font=\scriptsize] {\texttt{l2\_l3.sock}} (l3pre.west);
+    \draw[arr] (l3pre.east) -- node[above, font=\scriptsize\bfseries] {Post-événement / Blocage} node[below, font=\scriptsize] {\texttt{l3\_l4} $\to$ \texttt{l6}} (l6diff.west);
+\end{tikzpicture}%
+}
+\caption{Jurisprudence à deux vitesses en Couche~3 : la Voie rapide de télémétrie d'aléa physique de Couche~2 préempte les baux de frontière de palier inférieur du N\oe{}ud Enveloppant en quelques millisecondes sans aucun délai de scrutin, tandis que les conflits non cartographiés de la Voie lente remontent vers un Diff sémantique de Couche~6 et se compilent en précédent permanent.}
+\label{fig:ch8-two-speed-jurisprudence}
+\end{figure}
+
+\begin{enumerate}
+    \item \textbf{La Voie rapide (TTL de bail finis et préemption sur aléa en temps matériel) :}
+    \begin{itemize}
+        \item Chaque \texttt{EnvelopingBoundaryLeaseV50} porte une durée finie obligatoire (\texttt{lease\_ttl\_ms > 0}) ; aucun studio ni atelier ne peut verrouiller indéfiniment un plafond acoustique ou électrique.
+        \item Chaque bail porte un palier déterministe de priorité de préemption (\texttt{preemption\_priority\_tier}). Les baux courants d'artisanat ou d'enregistrement en studio opèrent au palier \texttt{100} ; les boucliers d'heures de sieste en halte-garderie (\texttt{Scénario Delta}) et les planchers de sanctuaire pour aînés (\texttt{Scénario Phi}) opèrent au palier \texttt{950} ; la remédiation aux aléas structurels ou sécuritaires aigus (\texttt{HAZARD\_CLASS\_WATER\_INGRESS}, extinction d'incendie, intervention traumatologique clinique du \texttt{Scénario Chi}) opère aux paliers \texttt{990..999}.
+        \item Lorsqu'une conduite d'eau éclate sous le gel hivernal dans le Foyer domestique du duplex pendant que le Studio solo détient un bail actif d'enregistrement calme à $4\,200\,\mathrm{cB}$ ($42\,\mathrm{dBA}$), la télémétrie d'humidité de Couche~2 déclenche \texttt{HAZARD\_CLASS\_WATER\_INGRESS} sur \texttt{l2\_l3.sock}. En quelques millisecondes --- et avec \textbf{zéro délai de scrutin humain} --- \texttt{col-storaged} et \texttt{col-execd} préemptent le bail calme de palier~\texttt{100} du Studio, autorisent le bail d'extraction d'urgence par aspirateur eau et poussière de palier~\texttt{990} ($8\,200\,\mathrm{cB}$, $2\,200\,000\,\mathrm{mW}$), et ajoutent un reçu immuable \texttt{FastPathPreemptionReceiptV50} au journal d'audit RocksDB.
+    \end{itemize}
+    \item \textbf{La Voie lente (Conflit non cartographié $\to$ Diff sémantique Couche~6 $\to$ Précédent compilé) :}
+    \begin{itemize}
+        \item Les votes humains ne se déclenchent \textit{que} lorsque la Couche~4 bloque net sur un conflit non cartographié entre baux de priorité égale (ou lorsque les gardiennes et gardiens raffinent un seuil de préemption après un incident).
+        \item Le conflit se décompile vers le haut ($\mathrm{C3} \to \mathrm{C4} \to \mathrm{C5} \to \mathrm{C6}$) en une \textbf{Carte de Diff sémantique de Couche~6} lisible. Une fois que les membres du N\oe{}ud Enveloppant ont ratifié la résolution sous $V_i(t) = 1 + R_i(t)$, le compilateur sociétal repousse le nouveau prédicat de garde entier vers la Couche~4 et notarie son CID de précédent adressé par son contenu en Couche~3 afin que \textbf{personne n'ait jamais à voter deux fois sur la même question}.
+    \end{itemize}
+\end{enumerate}
+
+\begin{lstlisting}[language=C++,caption={Structures aveugles au domaine \texttt{EnvelopingBoundaryLeaseV50} et \texttt{FastPathPreemptionReceiptV50} dans \texttt{col-storaged}.},label={lst:ch8-envelope-lease}]
+#pragma once
+#include <cstdint>
+#include <array>
+
+namespace collective::l3 {
+
+/**
+ * @brief Bail de frontiere d'hyperviseur de Noeud Enveloppant aveugle au domaine,
+ * stocke dans col-storaged et applique par col-execd & col-kmsd (D6, CCI-4). Entiers SI purs.
+ */
+struct alignas(64) EnvelopingBoundaryLeaseV50 {
+    uint64_t lease_cid_hash{0};                     // [0..7]   ID de bail adresse par le contenu
+    uint64_t enveloping_node_id_hash{0};            // [8..15]  Enveloppe Piece/Duplex, Rue ou Bassin versant
+    uint64_t child_node_id_hash{0};                 // [16..23] ex. Etabli, Boulangerie ou Studio N=1
+    uint64_t lease_start_hlc_ms{0};                 // [24..31] Horodatage HLC d'activation du bail (ms)
+    int64_t  lease_ttl_ms{0};                       // [32..39] TTL fini obligatoire (invariant Voie rapide)
+    int64_t  max_exergy_budget_uj{5'400'000'000'000LL}; // [40..47] Budget fenetre (ex. 5.4 MJ = 5.4e12 uJ)
+    int32_t  max_power_mw{1'500'000};               // [48..51] Plafond continu disjoncteur (1.5 kW = 1,500,000 mW)
+    int16_t  max_acoustic_cb{4'200};                // [52..53] Plafond acoustique cloison (4,200 cB = 42.0 dBA)
+    int16_t  max_thermal_delta_mk{3'000};           // [54..55] Plafond ecart rejet thermique (+3.0 K = 3,000 mK)
+    uint16_t preemption_priority_tier{100};         // [56..57] Courant=100, BouclierSoins=950, AleaC2=990
+    uint16_t active_hazard_override_code{0};        // [58..59] Non nul lorsque preempte par un alea C2
+    uint32_t spatial_zone_polygon_id{0};            // [60..63] Index dans table polygones en mm (64B total)
+};
+static_assert(sizeof(EnvelopingBoundaryLeaseV50) == 64,
+              "EnvelopingBoundaryLeaseV50 must occupy exactly 1 cache line (64 bytes).");
+
+struct alignas(64) FastPathPreemptionReceiptV50 {
+    uint64_t receipt_cid_hash{0};                   // [0..7]   CID du recu WAL RocksDB immuable
+    uint64_t preempted_lease_cid_hash{0};           // [8..15]  ex. Bail calme Studio 4,200 cB
+    uint64_t overriding_lease_cid_hash{0};          // [16..23] ex. Bail urgence aspirateur eau 8,200 cB
+    uint64_t l2_hazard_telemetry_merkle_root{0};    // [24..31] Preuve humidite/pression signee ATECC608A
+    uint64_t preemption_hlc_ms{0};                  // [32..39] HLC de declenchement materiel sous la ms
+    int64_t  observed_acoustic_cb{0};               // [40..47] Mesure decibels cloison durant derogation
+    int64_t  observed_power_mw{0};                  // [48..55] Appel puissance disjoncteur durant derogation
+    uint16_t preempted_priority_tier{100};          // [56..57] Palier du bail suspendu
+    uint16_t overriding_priority_tier{990};         // [58..59] Palier du flux d'alea C2
+    uint32_t compiled_precedent_rule_id{0};         // [60..63] ID regle ratifiee Voie lente (64B total)
+};
+static_assert(sizeof(FastPathPreemptionReceiptV50) == 64,
+              "FastPathPreemptionReceiptV50 must occupy exactly 1 cache line (64 bytes).");
+
+[[nodiscard]] constexpr bool EvaluateFastPathPreemptionV50(
+    EnvelopingBoundaryLeaseV50& active_lease,
+    const EnvelopingBoundaryLeaseV50& candidate_hazard_lease,
+    uint64_t current_hlc_ms,
+    uint16_t verified_l2_hazard_code) noexcept {
+    // 1. Application du TTL fini : les baux expires se liberent automatiquement
+    if (active_lease.lease_ttl_ms <= 0 ||
+        current_hlc_ms >= (active_lease.lease_start_hlc_ms + static_cast<uint64_t>(active_lease.lease_ttl_ms))) {
+        active_lease = candidate_hazard_lease;
+        return true;
+    }
+    // 2. Preemption sur alea C2 verifie par le materiel (ex. palier 990 aspirateur preempte palier 100 studio)
+    if (verified_l2_hazard_code != 0 &&
+        candidate_hazard_lease.preemption_priority_tier > active_lease.preemption_priority_tier) {
+        active_lease = candidate_hazard_lease;
+        active_lease.active_hazard_override_code = verified_l2_hazard_code;
+        return true;
+    }
+    return false;
+}
+
+} // namespace collective::l3
+\end{lstlisting}

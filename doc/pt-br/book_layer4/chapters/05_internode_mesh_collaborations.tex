@@ -1,0 +1,704 @@
+\chapter{Colaborações Inter-Nós em Múltiplas Escalas Através de Malhas Soberanas}
+\label{ch:internode-mesh}
+
+\epigraph{``Quando os usuários dos recursos desenham suas próprias regras operacionais no interior de empreendimentos aninhados, sistemas policêntricos alcançam uma coerência adaptativa que nem Leviatãs centrais nem mercados atomizados conseguem sustentar.''}{\textsc{Elinor Ostrom}, \textit{Governing the Commons} (1990)}
+
+O Capítulo~\ref{ch:intranode-choreography} demonstrou como centenas de fluxos de trabalho concorrentes
+executam com segurança dentro de um único nó governado, sem memória mutável compartilhada. Contudo,
+nenhum domicílio, oficina ou campus cooperativo constitui uma ilha termodinâmica fechada
+\parencite{odum1971}. Mesmo em um único lote doméstico---como uma casa-semente no \textbf{Lote 402} em
+São Paulo---computadores de placa única (\texttt{SBC}s) embarcados ficam fisicamente distribuídos por
+zonas distintas de calor, umidade e poeira: um coordenador de mesa no escritório interno, uma garagem de
+marcenaria tomada por serragem, um invólucro agroecológico externo sujeito às chuvas de verão e uma
+cozinha com fogão de indução. Para além da divisa do lote, domicílios vizinhos formam núcleos de ajuda
+mútua do Anel 1 (\texttt{R1}), cooperativas do Estágio 2 compartilham cozinhas industriais e capacidade de
+fabricação CNC, e federações de bacia hidrográfica do Estágio 3 atravessam enlaces intermitentes LoRa e
+Wi-Fi HaLow por relevos acidentados da Serra da Cantareira e da Mata Atlântica.
+
+Um orquestrador convencional em nuvem trata a distribuição multi-nós elegendo um líder central de
+\textit{cluster} Raft ou Paxos que reduz cada cômodo, oficina e residência remota a uma \textit{thread}
+subordinada de trabalho. Na Pilha Soberana, tal centralização é constitucionalmente proibida. Pelo
+Teorema da Recursão do Modelo de Sistema Viável (\texttt{VSM}) de Stafford Beer
+\parencite{beer1972,beer1979}, todo sistema viável contém sistemas viáveis e está inserido em sistemas
+viáveis mais amplos, preservando plena autonomia operacional de Nível de Recursão-$N$ sobre seu próprio
+piso metabólico. Se o rompimento de fibra no bairro ou um apagão preventivo da Enel SP em tempestade de
+verão interromper a comunicação entre duas ruas, nem a cozinha, nem a cisterna, nem o núcleo perinatal de
+nenhuma das ruas pode travar esperando um escalonador mestre remoto.
+
+O padrão BPMN 2.0 fornece a distinção estrutural exata para honrar a recursão \texttt{VSM}
+\parencite{omg2011bpmn,chinosi2012bpmn}: enquanto um \emph{Processo} intra-nó move fichas ao longo de
+fluxos de sequência dentro de um único motor, uma \emph{Colaboração} inter-nós trata cada nó soberano
+como uma \emph{Piscina Participante} (\emph{Participant Pool}) opaca do tipo caixa-preta. Fluxos de
+sequência jamais atravessam a fronteira de uma piscina; as piscinas coordenam-se exclusivamente por meio
+de \emph{Fluxos de Mensagem} assíncronos e validados por esquema. Este capítulo traça como a Camada 4
+materializa colaborações BPMN com isolamento de piscinas em três escalas espaciais e institucionais---o
+\textit{cluster} de quatro nós intralote, a malha bilateral de compensação de bairro e a federação
+biorregional tolerante a atrasos---preservando a contabilidade termodinâmica sem moeda e o direito limpo
+de fissão e saída \parencite{hirschman1970}.
+
+\section{Coreografia em Microescala: O \textit{Cluster} Multi-Nó Intralote (\texttt{SOLO\_4\_NODE\_CLUSTER})}
+\label{sec:micro-scale-four-node}
+
+A coreografia inter-nós começa antes mesmo de um guardião federar-se com vizinhos externos. Em um sítio
+ou lote urbano real---modelado canonicamente pelo \textbf{Lote 402} (inspirado em uma casa-semente
+paulistana da Penha, Butantã ou Parelheiros) no campo de provas \texttt{Camada 1b} do Oasis e em
+\texttt{SharedStackRuntime}---estender cabos analógicos longos de termistores e válvulas solenoides desde
+os canteiros *keyline* do quintal, atravessando paredes de alvenaria até um computador na sala, convida a
+\textit{loops} de terra, surtos de descargas atmosféricas das tempestades tropicais de verão e pontos
+únicos de falha elétrica. Em vez disso, até mesmo um guardião solitário opera um \textit{cluster} soberano
+pessoal de quatro nós (\texttt{SOLO\_4\_NODE\_CLUSTER}, serializado no estado instantâneo como
+\texttt{SOLO\_STEWARD\_4\_NODE\_CLUSTER} quando a federação externa de enxame \texttt{R1} está pausada),
+particionando os \textit{daemons} e transdutores \texttt{L2} entre quatro nós zonais especializados
+interligados pelo transporte local de malha da Camada 3 (\texttt{col-meshd}).
+
+\begin{table}[htbp]
+\centering
+\caption{Topologia física e lógica do \texttt{SOLO\_4\_NODE\_CLUSTER} intralote no Lote 402.}
+\label{tab:lot402-four-node-cluster}
+\footnotesize
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{ID da Piscina / Nó} & \textbf{Zona Voxel} & \textbf{Daemons Hospedados} & \textbf{Domínio Principal \& Transdutores \texttt{L2}} \\
+\midrule
+\texttt{node-01:office} & Escritório $(13,1,3)$ & \texttt{col-gatewayd}, \texttt{col-kmsd}, & Política L6/L5, identidade KMS, \\
+\textit{(Coordenador)} & & \texttt{col-commonsd}, \texttt{col-adversaryd} & piso de reserva R0 solar/cisterna \\
+\addlinespace[2pt]
+\texttt{node-02:garage} & Oficina $(9,1,13)$ & \texttt{col-execd} (\texttt{fab-lane}), & Marcenaria de canteiros, forno \texttt{TLUD} \\
+\textit{(Mini-Fábrica)} & & \texttt{col-storaged} & e galinheiro; teto acústico \texttt{550 cb} \\
+\addlinespace[2pt]
+\texttt{node-03:garden} & Quintal $(20,1,5)$ & \texttt{col-execd} (\texttt{agro-lane}), & Canteiros de ervilha/horta, composto, \\
+\textit{(Agroecologia)} & & \texttt{col-telemetryd}, \texttt{col-meshd} & \texttt{soil\_probe\_v1}, \texttt{irrigation\_valve\_v1} \\
+\addlinespace[2pt]
+\texttt{node-04:hearth} & Cozinha $(11,1,3)$ & \texttt{col-execd} (\texttt{hearth-lane}), & Caldo nutritivo $24\,\mathrm{h}$, caldo de ervilha, \\
+\textit{(Cozinha de Indução)} & & \texttt{col-telemetryd} & marmitas térmicas, \texttt{culinary\_vessel\_v1} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Conforme resume a Tabela~\ref{tab:lot402-four-node-cluster}, cada nó executa sua própria piscina
+\texttt{col-execd} isolada por raia, em vez de compartilhar um \textit{heap} monolítico em C++. Quando
+\texttt{node-03:garden} inicia \texttt{wf.garden.erect\_trellis} e constata que não há nenhum kit
+fresado de treliça em A no estoque do quintal, ele não altera em memória o vetor de tarefas de
+\texttt{node-02:garage}. Em vez disso, emite um déficit ascendente \texttt{YIELD\_UPWARD\_L5} para
+\texttt{node-01:office} (\texttt{col-kmsd}), que despacha um fluxo de mensagem assinado
+\texttt{L4\_CROSS\_NODE\_REQUISITION} para \texttt{node-02:garage} correlacionado por
+$\kappa = \mathrm{H}(\texttt{lot\_cid} \parallel \texttt{stage\_id} \parallel \texttt{epoch\_hlc})$.
+Assim que o guardião desempena as peças de eucalipto tratado ou cedrinho (\texttt{ABNT NBR 7190}) e
+entalha as espigas na bancada da oficina, a conclusão da tarefa emite um evento
+\texttt{L3\_INTERNODE\_HANDOFF} carregando o \texttt{lot\_cid} endereçado por conteúdo do kit produzido
+através do registro CRDT local \parencite{shapiro2011crdt} até \texttt{node-03:garden}.
+
+\subsection{Física do Transporte por Mudança de Fase da Matéria Entre Fronteiras de Piscina}
+
+Crucialmente, concluir um fluxo de mensagem digital entre \texttt{node-02:garage} e
+\texttt{node-03:garden} não teletransporta matéria física pelos quatorze metros de quintal! Toda
+transferência material entre piscinas deve instanciar uma tarefa BPMN explícita de transporte físico
+regida pela mecânica em inteiros puros de \texttt{hauling\_physics.hpp} e tipada por
+\texttt{HaulModality}. A Camada 4 impõe três leis físicas de transporte por fase da matéria através de
+quatro modalidades canônicas entre cômodos, resumidas na Tabela~\ref{tab:haul-modality-laws}:
+
+\begin{table}[htbp]
+\centering
+\caption{Modalidades de transporte físico entre piscinas por fase da matéria impostas em \texttt{hauling\_physics.hpp}.}
+\label{tab:haul-modality-laws}
+\footnotesize
+\begin{tabular}{@{}lllrr@{}}
+\toprule
+\textbf{Modalidade (\texttt{HaulModality})} & \textbf{Fase da Matéria} & \textbf{Limite Mão Nua} & \textbf{Carga Equipada} & \textbf{Velocidade} \\
+\midrule
+\texttt{HAND\_GRANULAR} & \texttt{GRANULAR\_PARTICULATE} & $500\,\mathrm{g}$ ($3.500\,\mathrm{bp}$ lento) & $20.000\,\mathrm{g}$ (balde/saco) & $9.000\,\mathrm{bp}$ \\
+\texttt{BUCKET\_LIQUID} & \texttt{LIQUID} & $0\,\mathrm{mL}$ (proibido) & $10.000\text{--}20.000\,\mathrm{mL}$ (regador) & $9.000\,\mathrm{bp}$ \\
+\texttt{WHEELBARROW\_HEAVY} & \texttt{DISCRETE\_SOLID} & $35.000\,\mathrm{g}$ (piso $5.500\,\mathrm{bp}$) & $120\,\mathrm{kg}$ / $200\,\mathrm{kg}$ (carr./prancha) & $10.000\,\mathrm{bp}$ \\
+\texttt{TIFFIN\_CARRIER} & \texttt{LIQUID} ($\ge 338.150\,\mathrm{mK}$) & $0\,\mathrm{mL}$ (proibido) & $2.000\text{--}8.000\,\mathrm{mL}$ (inox 304) & $9.500\,\mathrm{bp}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{enumerate}
+    \item \textbf{Lei 1 --- Contenção de Líquidos (\texttt{BUCKET\_LIQUID} e \texttt{TIFFIN\_CARRIER}):}
+    A capacidade não contida de transporte líquido apenas com as mãos nuas é estritamente zero mililitro
+    (\texttt{kBarehandLiquidMaxMl == 0u}). Qualquer passo de fluxo movendo água da cisterna para os
+    canteiros elevados ($10.000\,\mathrm{mL}$ em \texttt{wf.garden.irrigate\_and\_weed\_manual}) sem um
+    \texttt{watering\_can} ou \texttt{bucket} alocado em custódia avalia para
+    \texttt{IMPOSSIBLE\_NEEDS\_LIQUID\_VESSEL}. Da mesma forma, transferir $2.000\,\mathrm{mL}$
+    ($2.160\,\mathrm{g}$) de caldo pasteurizado de ervilha de \texttt{node-04:hearth} até a bancada de
+    entrega na varanda exige \texttt{TIFFIN\_CARRIER} (\texttt{TIFFIN\_CARRIER\_HAUL}), verificando o
+    envase térmico a quente $\ge 338.150\,\mathrm{mK}$ ($65{,}0^\circ\mathrm{C}$) dentro de marmitas
+    térmicas isoladas em aço inoxidável 304.
+    \item \textbf{Lei 2 --- Divisibilidade de Particulados Granulares (\texttt{HAND\_GRANULAR}):}
+    Sólidos a granel divisíveis como terra vegetal, composto termofílico e biocarvão de pirólise
+    ($49.000\,\mathrm{g}$ no total em \texttt{wf.garden.plow\_and\_amend\_soil}) podem tecnicamente ser
+    apanhados com as mãos nuas (\texttt{GRANULAR\_HAUL}), mas \texttt{HaulingPhysics} limita punhados
+    sem recipiente a \texttt{kBarehandGranularHandfulMassG = 500u} e penaliza a velocidade de deslocamento
+    para \texttt{kBarehandGranularSpeedBp = 3500u} ($35\%$), exigindo $\lceil 49.000 / 500 \rceil = 98$
+    viagens exaustivas de ida e volta (\texttt{VERY\_SLOW\_BAREHAND\_GRANULAR}) contra $3$ viagens ágeis
+    a $9.000\,\mathrm{bp}$ com balde de $20\,\mathrm{kg}$ ou $1$ única viagem a $10.000\,\mathrm{bp}$ com
+    uma carriola de $120\,\mathrm{kg}$.
+    \item \textbf{Lei 3 --- Tetos de Levantamento de Sólidos Discretos (\texttt{WHEELBARROW\_HEAVY}):}
+    Conjuntos fabricados indivisíveis obedecem à biomecânica ergonômica humana: a caminhada sem
+    penalidade sustenta até \texttt{kBarehandComfortSolidMassG = 20000u} ($20\,\mathrm{kg}$, permitindo
+    carregar à mão o kit de treliça de $18{,}5\,\mathrm{kg}$), degrada linearmente até o teto rígido de
+    ergonomia humana \texttt{kBarehandMaxSolidLiftMassG = 35000u} ($35\,\mathrm{kg}$, permitindo a custo
+    reduzido o quadro de canteiro de madeira de $32\,\mathrm{kg}$), e rejeita estritamente unidades
+    indivisíveis mais pesadas (\texttt{IMPOSSIBLE\_TOO\_HEAVY\_BAREHAND}). Assim, transportar o forno de
+    pirólise \texttt{TLUD} de $68\,\mathrm{kg}$, o tambor rotativo de compostagem de $74\,\mathrm{kg}$ ou
+    o galinheiro móvel à prova de predadores de $115\,\mathrm{kg}$ de \texttt{node-02:garage} até
+    \texttt{node-03:garden} (\texttt{WHEELBARROW\_DOLLY\_HEAVY\_HAUL}) exige adquirir um arrendamento
+    (\textit{lease}) L3 sobre uma \texttt{wheelbarrow} (teto de $120\,\mathrm{kg}$) ou um
+    \texttt{hand\_dolly} (teto de $200\,\mathrm{kg}$, requerendo \texttt{path\_is\_paved == true}).
+\end{enumerate}
+
+Para uma distância unilateral em voxels $d_{\mathrm{vox}}$ ($1\,\mathrm{voxel} = 1.000\,\mathrm{mm}$) à
+velocidade base de caminhada $v_0 = 1.400\,\mathrm{mm/s}$, \texttt{EstimateTotalHaulDurationSimMs} calcula
+o tempo determinístico de transporte ida-e-volta em milissegundos inteiros ($4.000\,\mathrm{ms}$ de
+sobrecarga de carga e descarga por viagem):
+\begin{equation}
+\label{eq:haul-duration-ms}
+T_{\mathrm{haul,ms}} = N_{\mathrm{trips}} \cdot \left( \left\lfloor \frac{2.000 \cdot \max(1, d_{\mathrm{vox}}) \cdot 1.000}{\max\bigl(100,\, \lfloor v_0 \cdot \eta_{\mathrm{speed,bp}} / 10.000 \rfloor\bigr)} \right\rfloor + 4.000 \right),
+\end{equation}
+garantindo que os temporizadores de correlação de fluxo de mensagem BPMN no Lote 402 reflitam passos
+físicos reais e restrições reais de equipamento.
+
+\section{Colaborações em Mesoescala: Enxame de Bairro (\texttt{col-swarmd}), BPVP e Compensação Bilateral}
+\label{sec:meso-scale-bpvp-bcc}
+
+Quando um guardião habilita a federação do Anel 1 (\texttt{R1}), o \textit{cluster} doméstico de quatro
+nós une-se a uma malha de bairro e cooperativa (Estágios 1B--2). Na pilha viva, \texttt{col-swarmd}
+(\texttt{swarm\_engine.hpp}) modela três núcleos pares vizinhos ao redor do Lote 402:
+\texttt{cluster:north\_oak\_commons} ($5$ domicílios especializados em agroecologia e solo, correspondendo
+ao mutirão agroecológico da quadra norte), \texttt{cluster:creekside\_guild} ($4$ oficinas de bairro
+especializadas em marcenaria e transporte pesado) e \texttt{cluster:sunnyside\_care\_ring} ($6$
+famílias especializadas em marmitas térmicas de cozinha e cuidado puerperal e de idosos).
+
+\subsection{Determinismo de Simulação \texttt{SplitMix64} vs.\ Seleção Viva por \texttt{FIB} BPVP}
+
+Em arcabouços reprodutíveis de simulação (\texttt{col-swarmd}), reivindicações de tarefas por pares e
+ofertas semiestocásticas de excedentes devem executar com determinismo bit a bit entre arquiteturas
+\texttt{x86\_64} e \texttt{ARM64} sem tocar pontos flutuantes IEEE-754 ou reservas de entropia do
+sistema operacional. \texttt{SwarmState} incorpora, portanto, um gerador inteiro \texttt{SplitMix64}
+alinhado em $8$ bytes avançado pelo incremento da razão áurea \texttt{0x9E3779B97F4A7C15ULL} e pelas
+constantes de mistura de Stafford \texttt{0xBF58476D1CE4E5B9ULL} e \texttt{0x94D049BB133111EBULL}.
+Quando uma tarefa local é liberada aos pares \texttt{R1} (\texttt{RELEASED\_TO\_R1\_PEERS}),
+\texttt{SelectClusterIndexForTask} roteia $75\%$ das demandas por afinidade física de especialidade
+(marcenaria e cargas pesadas para a Guilda Creekside; marmitas térmicas de cozinha para o Anel
+Sunnyside; tarefas de solo para o Comum North-Oak) e $25\%$ via balanceamento de carga de vizinhança
+por \texttt{SplitMix64}, disparando eventos de cadência da malha contra um limiar inteiro em pontos-base
+(\texttt{event\_probability\_bp = 7000U}).
+
+Em implantações multi-nós em campo, a seleção por PRNG sintético é substituída pelo
+\textbf{Protocolo de Vetor de Política de Fronteira (\texttt{BPVP})} da Camada 5---um protocolo de
+roteamento por vetor de caminho preservador de soberania inspirado no BGP-4 \parencite{rekhter2006}, mas
+que anuncia capacidades ratificadas em tratado, folga de exergia excedente e limite de crédito bilateral
+em vez de prefixos IP. A Camada 5 (\texttt{col-kmsd}) compila anúncios \texttt{BPVP} verificados em uma
+\textbf{Base de Informações de Encaminhamento (\texttt{FIB})} local. Quando \texttt{col-execd} cede uma
+falta de estoque através de \texttt{l4\_l5.sock} sob a política \texttt{R1\_MESH\_PEERS},
+\texttt{col-kmsd} consulta sua \texttt{FIB} \texttt{BPVP} pela rota de par em conformidade com o tratado
+de menor atrito e injeta um \texttt{Dispatch\_Intent} assinado de volta pelo \texttt{l4\_l5.sock}
+contendo identificadores ofuscados do par remoto---mantendo \texttt{col-execd} completamente sem estado
+em relação à topologia da malha.
+
+\subsection{Canais de Compensação Bilateral Entre Pares (\texttt{BCC}) com Zero Moeda Global}
+
+Como núcleos autônomos de vizinhança retribuem trabalho termodinâmico, madeira serrada certificada,
+biocarvão e marmitas térmicas quentes sem reintroduzir moeda fiduciária, tokens especulativos de
+utilidade ou um livro-razão global em \textit{blockchain}? A Camada 3 (\texttt{col-storaged}) implementa
+\textbf{Canais de Compensação Bilateral Entre Pares (\texttt{BCC})}, representados em
+\texttt{shared\_stack\_runtime.hpp} por \texttt{L3PeerBccRecord}. Cada par de vizinhos federados $(u, v)$
+mantém um registro contábil isolado e coassinado mutuamente, denominado estritamente em microjoules
+inteiros ($\mu\mathrm{J}$) de exergia incorporada \parencite{odum1971,ostrom1990}:
+
+\begin{invariant}[Compensação de Exergia de Soma Zero Entre Pares e Tetos de Crédito]
+\label{inv:bcc-zero-sum}
+Para toda aresta ativa de tratado bilateral $\{u, v\}$ com janela de crédito mutuamente ratificada
+$L_{u,v} \ge 0$ (assumindo como padrão $200\,\mathrm{MJ} = 200.000.000.000\,\mu\mathrm{J}$ em
+\texttt{L3PeerBccRecord::credit\_limit\_uj}), os saldos assinados do canal
+$B_{u \to v}, B_{v \to u} \in \mathbb{Z}$ satisfazem em todo \textit{tick} consolidado:
+\begin{equation}
+\label{eq:bcc-invariants}
+B_{u \to v} + B_{v \to u} = 0 \qquad \text{e} \qquad |B_{u \to v}| \le L_{u,v}.
+\end{equation}
+Qualquer variação proposta de liquidação $\Delta_{u \to v} \in \mathbb{Z}$ que violar
+$|B_{u \to v} + \Delta_{u \to v}| \le L_{u,v}$ é rejeitada deterministicamente antes da atuação física,
+impedindo o parasitismo irrestrito enquanto exige zero oferta monetária global, zero dívida com juros e
+zero nós terceiros de consenso.
+\end{invariant}
+
+\begin{lstlisting}[language=C++, caption={PRNG topológico exato \texttt{SplitMix64} e liquidação \texttt{L3PeerBccRecord} de soma zero.}]
+struct alignas(8) SplitMix64 {
+    uint64_t state{0x9E3779B97F4A7C15ULL};
+
+    [[nodiscard]] constexpr uint64_t Next() noexcept {
+        uint64_t z = (state += 0x9E3779B97F4A7C15ULL);
+        z = (z ^ (z >> 30U)) * 0xBF58476D1CE4E5B9ULL;
+        z = (z ^ (z >> 27U)) * 0x94D049BB133111EBULL;
+        return z ^ (z >> 31U);
+    }
+};
+static_assert(sizeof(SplitMix64) == 8, "SplitMix64 deve ocupar 8 bytes.");
+
+struct alignas(8) L3PeerBccCore {
+    int64_t  balance_local_to_peer_uj{0};
+    int64_t  balance_peer_to_local_uj{0};
+    int64_t  credit_limit_uj{200000000000LL}; // Teto de 200 MJ em uJ
+    uint64_t total_cleared_volume_uj{0};
+
+    [[nodiscard]] constexpr bool IsZeroSumValid() const noexcept {
+        return (balance_local_to_peer_uj + balance_peer_to_local_uj) == 0;
+    }
+
+    [[nodiscard]] constexpr bool SettleSignedDelta(int64_t delta_uj) noexcept {
+        if (!IsZeroSumValid() || credit_limit_uj < 0) {
+            return false;
+        }
+        const int64_t next_local = balance_local_to_peer_uj + delta_uj;
+        const int64_t next_peer  = balance_peer_to_local_uj - delta_uj;
+        if (next_local > credit_limit_uj || next_local < -credit_limit_uj ||
+            next_peer  > credit_limit_uj || next_peer  < -credit_limit_uj) {
+            return false;
+        }
+        balance_local_to_peer_uj = next_local;
+        balance_peer_to_local_uj = next_peer;
+        total_cleared_volume_uj += static_cast<uint64_t>(delta_uj >= 0 ? delta_uj : -delta_uj);
+        return IsZeroSumValid();
+    }
+};
+\end{lstlisting}
+
+\subsection{HTLCs Encadeados Multi-Salto, Recibos Termodinâmicos de Entrega e Salvaguardas Ricardianas \texttt{Treaty\_CID}}
+
+Canais diretos entre pares atendem vizinhos imediatos, mas em uma malha cooperativa maior do Estágio 1B
+ou Estágio 2, o Anel de Cuidado Sunnyside ($u$) pode requisitar peças de marcenaria secas em estufa ou
+marmitas quentes da cozinha coletiva da Guilda Creekside ($w$) quando $u$ e $w$ ainda não firmaram um
+tratado \texttt{BCC} direto, embora ambos mantenham canais \texttt{BCC} ativos com o Comum North-Oak
+($v$). Além disso, ao contrário de redes puramente digitais de pagamento em que revelar um segredo
+criptográfico encerra a transferência, a logística física em malha precisa unir \emph{átomos e bits}: o
+que impede um intermediário ou entregador de reivindicar crédito de exergia enquanto entrega um caldo
+derramado ou morno?
+
+As Camadas 4 e 5 compõem três mecanismos criptográficos para garantir colaboração multi-salto atômica e
+verificada fisicamente:
+
+\begin{enumerate}
+    \item \textbf{Salvaguardas WASM Ricardianas \texttt{Treaty\_CID}:} Toda piscina de colaboração
+    inter-nós é regida por um contrato ricardiano \parencite{grigg2004} que unifica texto jurídico/comum
+    legível por humanos, esquemas JSON-LD legíveis por máquina \parencite{w3c2020jsonld} e invariantes
+    executáveis em um único identificador endereçado por conteúdo:
+    \begin{equation}
+    \label{eq:treaty-cid}
+    \texttt{Treaty\_CID} = \mathrm{SHA256}\bigl(\texttt{Text\_prose} \parallel \texttt{Schema\_JSON-LD} \parallel \texttt{Invariants\_BPMN}\bigr).
+    \end{equation}
+    Na ratificação do tratado, \texttt{Invariants\_BPMN} é compilado em um módulo determinístico de
+    salvaguarda WASM sem ponto flutuante fixado na Camada 3. Antes de \texttt{col-execd} aceitar qualquer
+    mensagem entrante de outra piscina ou liquidar qualquer entrega sainte, ele executa a salvaguarda
+    \texttt{Treaty\_CID} sobre a carga proposta (verificando janelas acústicas da \texttt{ABNT NBR 10151},
+    limites fitossanitários de umidade $< 1.400\,\mathrm{bp}$ e tetos de crédito $L_{u,v}$).
+    \item \textbf{Contratos Hash com Bloqueio Temporal Encadeados Multi-Salto (\texttt{HTLC}s):} Ao longo
+    do caminho $u \to v \to w$, o enclave de hardware receptor do consumidor $u$ gera uma pré-imagem nova
+    de $256$ bits $R \in \{0,1\}^{256}$ e publica a trava criptográfica $h = \mathrm{H}(R)$ no cabeçalho da
+    requisição. O salto $u \to v$ bloqueia em custódia $\Delta E\,\mu\mathrm{J}$ de capacidade
+    \texttt{BCC} condicionada a $h = \mathrm{H}(R)$ com expiração externa em Relógio Lógico Híbrido
+    $T_1 = T_0 + 2\Delta_{\mathrm{hop}}$, enquanto o salto $v \to w$ bloqueia $\Delta E\,\mu\mathrm{J}$
+    condicionada ao mesmo $h = \mathrm{H}(R)$ com expiração interna estritamente mais curta
+    $T_2 = T_0 + \Delta_{\mathrm{hop}}$ ($\Delta_{\mathrm{hop}} > 0$). Escalonar
+    $T_1 - T_2 = \Delta_{\mathrm{hop}}$ garante que, assim que o produtor $w$ reivindicar crédito de $v$
+    apresentando $(R, \sigma_{\mathrm{delivery}})$ antes de $T_2$, o intermediário $v$ possua margem
+    HLC determinística $\Delta_{\mathrm{hop}}$ para encaminhar $R$ e liquidar contra $u$ antes que $T_1$
+    expire.
+    \item \textbf{Recibos Termodinâmicos de Entrega em Duas Fases ($\sigma_{\mathrm{dispatch}},
+        \sigma_{\mathrm{delivery}}$):}
+    A pré-imagem $R$ permanece selada dentro de credenciais atestadas por hardware nas Camadas 5 e 2
+    \parencite{camenisch2004signature,w3c2022vc,microchip_atecc608a} e só é liberada quando dois recibos
+    físicos co-verificam:
+    \begin{itemize}
+        \item \emph{Fase 1 ($\sigma_{\mathrm{dispatch}}$):} Na partida a partir do produtor $w$, registradores
+        calibrados de balança e sonda assinam $(\texttt{lot\_cid}, m_{\mathrm{disp,g}},
+        T_{\mathrm{disp,mk}}, \tau_{\mathrm{disp}})$.
+        \item \emph{Fase 2 ($\sigma_{\mathrm{delivery}}$):} No destino $u$, registradores receptores de
+        balança e termistor medem $(m_{\mathrm{recv,g}}, T_{\mathrm{recv,mk}}, \tau_{\mathrm{recv}})$ e
+        coassinam $\sigma_{\mathrm{delivery}}$---liberando $R$ para liquidar o \texttt{HTLC} encadeado---se
+        e somente se a conservação de massa $|m_{\mathrm{recv,g}} - m_{\mathrm{disp,g}}| \le
+        \epsilon_{m,\mathrm{g}}$ e a segurança térmica ($T_{\mathrm{recv,mk}} \ge 338.150\,\mathrm{mK}$
+        para marmitas quentes ou $\le 277.150\,\mathrm{mK}$ para biológicos em cadeia fria) permanecerem
+        dentro dos limites do tratado.
+    \end{itemize}
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+    font=\footnotesize,
+    >=Latex,
+    lifeline/.style={draw=black!60, thick, dashed},
+    actor/.style={draw=black!80, thick, rounded corners=2pt, fill=gray!10, minimum width=3.4cm, minimum height=0.85cm, align=center},
+    msg/.style={->, thick, blue!70!black},
+    phys/.style={->, very thick, teal!75!black},
+    settle/.style={->, thick, violet!80!black}
+]
+    % Atores
+    \node[actor] (u) at (-4.8, 0) {\textbf{Nó $u$: Sunnyside}\\(\small Piscina Consumidora)};
+    \node[actor] (v) at (0.0, 0) {\textbf{Polo $v$: North-Oak}\\(\small Retransmissor BPVP / BCC)};
+    \node[actor] (w) at (4.8, 0) {\textbf{Nó $w$: Creekside}\\(\small Piscina Produtora)};
+
+    % Linhas de vida
+    \draw[lifeline] (u.south) -- (-4.8, -6.4);
+    \draw[lifeline] (v.south) -- (0.0, -6.4);
+    \draw[lifeline] (w.south) -- (4.8, -6.4);
+
+    % Passo 1: BPVP + Salvaguarda de Tratado + HTLC Salto 1
+    \draw[msg] (-4.8, -1.0) -- node[above, font=\scriptsize] {1. Trava BCC $\Delta E$, $h=\mathrm{H}(R)$, $T_1 = T_0 + 2\Delta_{\mathrm{hop}}$} (0.0, -1.3);
+    \node[anchor=west, font=\scriptsize, text=black!70] at (-4.7, -0.68) {\texttt{BPVP FIB} $\to$ \texttt{Treaty\_CID} WASM OK};
+
+    % Passo 2: HTLC Salto 2
+    \draw[msg] (0.0, -1.7) -- node[above, font=\scriptsize] {2. Trava BCC $\Delta E$, $h=\mathrm{H}(R)$, $T_2 = T_0 + \Delta_{\mathrm{hop}}$} (4.8, -2.0);
+
+    % Passo 3: Produção Física & Recibo de Despacho Fase 1
+    \node[draw=teal!75!black, fill=teal!6, rounded corners=2pt, font=\scriptsize, align=center] at (4.8, -2.75) {Prepara Lote \& Assina $\sigma_{\mathrm{dispatch}}$\\ $(m_{\mathrm{disp}}, T_{\mathrm{disp}}, \tau_{\mathrm{disp}})$};
+
+    % Passo 4: Frete Físico em Triciclo Elétrico de Carga
+    \draw[phys] (4.8, -3.45) -- node[above, font=\scriptsize\bfseries] {3. Frete em Triciclo Elétrico de Carga + $\sigma_{\mathrm{dispatch}}$ (\texttt{lot\_cid})} (-4.8, -3.85);
+
+    % Passo 5: Verificação de Entrega Fase 2 & Liberação de R
+    \node[draw=violet!80!black, fill=violet!6, rounded corners=2pt, font=\scriptsize, align=center] at (-4.8, -4.55) {Verifica $|m_{\mathrm{recv}}-m_{\mathrm{disp}}|\le\epsilon_m$\\ Coassina $\sigma_{\mathrm{delivery}}$, Revela $R$};
+
+    % Passo 6: Revela R para w, liquida v->w antes de T_2, depois u->v antes de T_1
+    \draw[settle] (-4.8, -5.2) -- node[above, font=\scriptsize] {4. Recibo de Entrega $(\sigma_{\mathrm{delivery}}, R)$} (4.8, -5.45);
+    \draw[settle] (4.8, -5.75) -- node[above, font=\scriptsize] {5. Resgata $(R < T_2)$: $B_{v\to w} \mathrel{-}= \Delta E$} (0.0, -5.95);
+    \draw[settle] (0.0, -6.05) -- node[above, font=\scriptsize] {6. Resgata $(R < T_1)$: $B_{u\to v} \mathrel{-}= \Delta E$} (-4.8, -6.25);
+\end{tikzpicture}
+\caption{Colaboração BPMN em mesoescala entre três piscinas de \textit{clusters} autônomos combinando salvaguardas WASM \texttt{Treaty\_CID}, compensação encadeada \texttt{HTLC} com HLC escalonado ($T_1 > T_2$) e recibos termodinâmicos de entrega em duas fases ($\sigma_{\mathrm{dispatch}}, \sigma_{\mathrm{delivery}}$).}
+\label{fig:meso-mesh-htlc-collaboration}
+\end{figure}
+
+\begin{lstlisting}[language=C++, caption={Estruturas de \texttt{HTLC} encadeado e recibo termodinâmico em duas fases (zero ponto flutuante).}]
+struct alignas(8) ChainedHtlcEscrowV1 {
+    uint8_t  treaty_cid[32]{};          // SHA256(Text_prose || Schema_JSONLD || Invariants_BPMN)
+    uint8_t  hashlock_sha256[32]{};     // h = SHA256(R)
+    uint64_t exergy_escrow_uj{0ULL};    // Credito BCC bilateral bloqueado em microjoules
+    uint64_t expiry_hlc{0ULL};          // Escalonado: T_outer = T_0 + k * delta_hop_hlc
+    uint32_t hop_distance{1U};          // Saltos restantes ate a piscina produtora
+    uint8_t  state{0U};                 // 0=LOCKED, 1=SETTLED_PREIMAGE, 2=EXPIRED_REVERTED
+    uint8_t  pad_[3]{0U, 0U, 0U};
+};
+static_assert(sizeof(ChainedHtlcEscrowV1) == 88, "ChainedHtlcEscrowV1 deve ter 88 bytes.");
+
+struct alignas(8) ThermodynamicDeliveryReceiptV1 {
+    uint8_t  lot_cid[32]{};             // Identificador de lote fisico enderecado por conteudo
+    uint8_t  preimage_r[32]{};          // Segredo HTLC de 256 bits R revelado em recibo valido
+    uint64_t dispatch_hlc{0ULL};
+    uint64_t delivery_hlc{0ULL};
+    uint32_t dispatch_mass_g{0U};       // Massa calibrada na origem (gramas)
+    uint32_t delivery_mass_g{0U};       // Massa calibrada no destino (gramas)
+    uint32_t dispatch_temp_mk{0U};      // Temperatura nuclear na origem (mili-Kelvin)
+    uint32_t delivery_temp_mk{0U};      // Temperatura nuclear na chegada (mili-Kelvin)
+    uint32_t max_mass_loss_tol_g{25U};  // Tolerancia de quebra/evaporacao do tratado
+    uint32_t min_hot_hold_mk{338150U};  // >= 65,0 C para marmitas quentes (0 se solido seco)
+    uint8_t  sig_dispatch_ed25519[64]{};
+    uint8_t  sig_delivery_ed25519[64]{};
+};
+
+[[nodiscard]] constexpr bool IsThermodynamicReceiptValid(
+    const ThermodynamicDeliveryReceiptV1& rcpt
+) noexcept {
+    if (rcpt.delivery_hlc <= rcpt.dispatch_hlc) {
+        return false;
+    }
+    const uint32_t mass_diff = (rcpt.dispatch_mass_g >= rcpt.delivery_mass_g)
+        ? (rcpt.dispatch_mass_g - rcpt.delivery_mass_g)
+        : (rcpt.delivery_mass_g - rcpt.dispatch_mass_g);
+    if (mass_diff > rcpt.max_mass_loss_tol_g) {
+        return false;
+    }
+    if (rcpt.min_hot_hold_mk > 0U && rcpt.delivery_temp_mk < rcpt.min_hot_hold_mk) {
+        return false;
+    }
+    return true;
+}
+\end{lstlisting}
+
+Se o triciclo elétrico de carga sofrer um furo de pneu em uma rua alagada e uma marmita quente esfriar
+abaixo de $338.150\,\mathrm{mK}$ antes da chegada, \texttt{IsThermodynamicReceiptValid} retorna
+\texttt{false}: $R$ nunca é revelado, a trava interna $T_2$ expira de forma limpa seguida pela trava
+externa $T_1$, ambos os canais \texttt{BCC} revertem seus microjoules em custódia com deriva zero de
+saldo e o lote morno ingressa em uma saga local de aproveitamento físico do
+Capítulo~\ref{ch:cybernetics-salvage}, em vez de expor vizinhos a risco alimentar ou corromper as contas
+bilaterais.
+
+\section{Federação em Macroescala, Partições DTN Reticulum e Fissão Limpa}
+\label{sec:macro-scale-dtn-fission}
+
+Na escala biorregional do Estágio 3 (como a malha entre núcleos da Bacia do Alto Tietê, Rio Claro, Serra
+da Cantareira e Vale do Paraíba), campi soberanos interligam-se através de quilômetros de mata atlântica,
+escarpas serranas ou tecido urbano denso empregando LoRa sub-gigahertz, IEEE 802.11ah Wi-Fi HaLow e
+pacotes de armazenamento-e-encaminhamento de Redes Tolerantes a Atrasos (\texttt{DTN}) Reticulum
+\parencite{fall2003}. Nesses enlaces, partições de rede de várias horas ou dias não constituem casos de
+borda excepcionais---são parte rotineira do clima sazonal e da geografia de serra.
+
+\subsection{Fragmentos Limitados por Custódia Pré-Partição ($\mathcal{S}_{\mathrm{local}}(u)$)}
+
+Um perigo clássico de Tipos de Dados Replicados Livres de Conflito (\texttt{CRDT}s) ingênuos
+\parencite{shapiro2011crdt} em logística material é a \emph{sobrealocação física sob partição}: se um
+único mapa Automerge compartilhado rastreia $12$ tábuas de madeira armazenadas no galpão do Nó $u$
+enquanto a conectividade LoRa cai sob uma tempestade na serra, e tanto o Nó $u$ quanto o vizinho
+particionado Nó $v$ reservam otimisticamente $8$ tábuas para fluxos locais de marcenaria, mesclar os
+registros CRDT após a reconexão gera $-4$ tábuas físicas---um estado impossível de matéria negativa!
+
+As Camadas 3 e 4 eliminam a alocação física em cérebro dividido (\textit{split-brain}) sem exigir
+consenso global síncrono (o que paralisaria o trabalho local durante partições
+\parencite{kleppmann2017designing}) impondo o \textbf{Particionamento Limitado por Custódia}
+(\textbf{Custody-Bounded Sharding}):
+
+\begin{theorem}[Não-Gasto-Duplo de Custódia Local Seguro Contra Partições]
+\label{thm:custody-shard-safety}
+Seja $\mathcal{L}$ o universo global de lotes físicos discretos e a granel através de uma malha federada
+$V$. Particione $\mathcal{L}$ a cada instante em fragmentos de custódia disjuntos dois a dois
+$\bigl\{\mathcal{S}_{\mathrm{local}}(u)\bigr\}_{u \in V}$ (\,$\mathcal{S}_{\mathrm{local}}(u) \cap
+\mathcal{S}_{\mathrm{local}}(v) = \emptyset$ para $u \neq v$\,), onde $\ell \in
+\mathcal{S}_{\mathrm{local}}(u)$ vale se e somente se o estado de custódia mais recente consolidado
+criptograficamente de $\ell$ designa a piscina soberana $u$ como custodiante física (ou transportadora
+exclusiva \texttt{IN\_TRANSIT}). Sob a \textbf{Regra de Custódia Exclusiva do Custodiante}---que
+restringe a autoridade de escrita de \texttt{L3\_QUERY\_AND\_LOCK\_INVENTORY} sobre $\ell \in
+\mathcal{S}_{\mathrm{local}}(u)$ estritamente ao motor local \texttt{col-storaged} da piscina $u$---partições
+arbitrárias de rede $V = V_1 \sqcup \dots \sqcup V_k$ permitem que todo nó $u \in V$ execute fluxos
+BPMN locais sobre $\mathcal{S}_{\mathrm{local}}(u)$ na taxa plena de $10\,\mathrm{Hz}$, garantindo zero
+alocação dupla na reconvergência antientropia dos CRDTs.
+\end{theorem}
+
+\begin{proof}
+Considere qualquer lote físico $\ell \in \mathcal{L}$ com quantidade escalar não negativa $Q(\ell) \ge 0$
+na época pré-partição $\tau_0$. Pela disjunção da partição de custódia, existe um único custodiante
+$u^* \in V_m$ tal que $\ell \in \mathcal{S}_{\mathrm{local}}(u^*)$. Durante a partição de rede,
+qualquer nó $v \neq u^*$ (seja dentro de $V_m$ ou em um componente desconectado $V_{m'}$) carece de
+capacidade de escrita sobre $\mathcal{S}_{\mathrm{local}}(u^*)$; qualquer requisição inter-nós iniciada
+por $v$ deve bloquear em uma fronteira assíncrona de captura de mensagem BPMN aguardando um recibo
+explícito de transferência de custódia assinado por $u^*$. Enquanto isso, dentro de $u^*$, o
+\texttt{col-storaged} local serializa todas as travas de fluxo intra-nó $\sum_i q_i \le Q(\ell)$ por meio
+de transações RocksDB de nó único. Como apenas $u^*$ anexa mutações de alocação ao registro de operações
+de escritor único (\textit{single-writer oplog}) de $\ell$ durante a partição, o conjunto de mutações sobre
+$\ell$ através de todos os componentes $V_1, \dots, V_k$ é totalmente ordenado pelo número de sequência
+monotônico de $u^*$. Quando os enlaces DTN Reticulum cicatrizam e os registros CRDT convergem, a
+reexecução do registro de escritor único de $u^*$ preserva $\sum_i q_i \le Q(\ell)$ de maneira idêntica
+em todas as réplicas.
+\end{proof}
+
+\subsection{Sagas Determinísticas de Expiração de Arrendamento Sob Rompimento de Enlace}
+
+Durante nossa auditoria dos primeiros protótipos de enxame do Oasis (Teto do Conselho \#5), constatamos
+que, se uma tarefa ingressasse em \texttt{CLAIMED\_BY\_PEER\_CLUSTER} imediatamente antes de um núcleo
+par desconectar-se, o fluxo local podia ficar pendurado indefinidamente aguardando conclusão. No protocolo
+ratificado, toda assunção de tarefa entre piscinas ou reserva \texttt{IN\_TRANSIT} carrega explicitamente
+um prazo de arrendamento em Relógio Lógico Híbrido \texttt{claim\_lease\_expiry\_hlc}. Se pacotes DTN
+Reticulum deixarem de entregar uma renovação de batimento ou \texttt{ThermodynamicDeliveryReceiptV1}
+antes de \texttt{claim\_lease\_expiry\_hlc}, a roda de temporizadores de \texttt{col-execd} dispara
+deterministicamente um evento de fronteira de escalonamento interruptivo:
+
+\begin{enumerate}
+    \item Se a tarefa ainda não transferiu custódia física para fora de $\mathcal{S}_{\mathrm{local}}(u)$
+    (Regime 1), \texttt{col-execd} revoga \texttt{CLAIMED\_BY\_PEER\_CLUSTER}, incrementa a ficha de cerca
+    de época (\textit{fencing token}) para que qualquer pacote atrasado e obsoleto do par seja ignorado com
+    limpeza, e devolve a tarefa ao estado local \texttt{UNASSIGNED} ou cede para cima à Camada 5 para
+    rerroteamento alternativo via \texttt{BPVP}.
+    \item Se bens físicos já estiverem \texttt{IN\_TRANSIT} através de um enlace rompido, o fluxo local
+    instancia um monitor não destrutivo \texttt{WAIT\_DTN\_RECONCILIATION} enquanto autoriza a Camada 5 a
+    sacar do estoque regulador local para que as refeições básicas dos domicílios nunca parem.
+\end{enumerate}
+
+\subsection{Saída em Porto Seguro e Fissão Limpa de Tratado (\texttt{Scenario Omicron} \& \texttt{Scenario Psi})}
+
+O teste definitivo de um orquestrador não coercitivo não é a suavidade com que os nós entram em uma
+malha, mas a limpeza com que podem \emph{sair} dela. Monopólios de plataforma e coletivos autoritários
+aprisionam participantes por meio de aprisionamento (\textit{lock-in}), multas punitivas de saída e
+livros-razão entrelaçados \parencite{hirschman1970,scott1998}. Em contraste, os Cenários Soberanos
+\texttt{Omicron} (\textit{Parentesco Pluralístico e Reconfiguração Domiciliar}) e \texttt{Psi}
+(\textit{Justiça Restaurativa e Resolução Não Punitiva de Conflitos}, articulado em São Paulo aos
+\texttt{CEJUSC}s do TJSP e aos Círculos de Paz sem gravação conforme a Resolução CNJ 225/2016)
+\parencite{zehr1990} determinam que qualquer pessoa, núcleo de parentesco ou nó inteiro de vizinhança
+possa executar uma \textbf{Fissão de Tratado} unilateral ou mediada sem perder sua autonomia de
+sobrevivência.
+
+Quando a Camada 5 ratifica um \texttt{Fission\_Intent} através de \texttt{l4\_l5.sock}, \texttt{col-execd}
+instancia uma \textbf{Saga de Fissão em Porto Seguro} determinística em quatro etapas:
+
+\begin{enumerate}
+    \item \textbf{Destaque Constitucional do Piso \texttt{R0}:} Antes que qualquer obrigação compartilhada
+    seja apurada, a Camada 3 isola o kit estatutário de sobrevivência \texttt{R0} do guardião ou nó
+    sainte (água potável, despensa calórica de base, ferramentas pessoais, chaves criptográficas de
+    identidade e dispositivos médicos, em consonância com a proteção ao Bem de Família no Art.~1.711 do
+    Código Civil) como estritamente impenhorável. Nenhum desequilíbrio \texttt{BCC} jamais pode gravar
+    ônus sobre ativos de suporte à vida \texttt{R0}.
+    \item \textbf{Drenagem Graciosa em Voo e Quiescência \texttt{HTLC}:} Novas rotas entrantes de
+    \texttt{Dispatch\_Intent} \texttt{BPVP} através da aresta de tratado em fissão são imediatamente
+    cercadas (\texttt{DRAINING}), enquanto tarefas físicas em curso já além de $t_{\mathrm{actuate}}$
+    (como uma queima de forno em andamento ou uma panela de caldo puerperal) seguem até seu próximo marco
+    seguro de liquidação ou expiram de forma limpa via \texttt{claim\_lease\_expiry\_hlc}.
+    \item \textbf{Liquidação Física \texttt{BCC} Sem Juros:} Qualquer saldo bilateral residual diferente de
+    zero $B_{u \to v} \neq 0$ é convertido em um cronograma limitado e isento de juros de entregas padrão
+    de excedentes materiais (por exemplo, tábuas secas, sacas de biocarvão ou microjoules de recarga
+    solar) limitado à capacidade de Nível 3 (\texttt{Discretionary}), de modo que o desmonte nunca sufoque
+    o cuidado básico de Nível 1 de nenhuma das partes---ou é mutuamente perdoado por meio de acordo
+    restaurativo no \texttt{Scenario Psi}.
+    \item \textbf{Revogação Criptográfica de \texttt{Treaty\_CID} e Partição de Custódia:} Assinaturas
+    multipartidárias compartilhadas de observação e capacidades \texttt{Treaty\_CID} são revogadas na
+    Camada 3, particionando $\mathcal{S}_{\mathrm{local}}$ com limpeza em fragmentos soberanos
+    independentes. Ambos os nós continuam pulsando suavemente a $10\,\mathrm{Hz}$ já no ciclo seguinte de
+    $100\,\mathrm{ms}$---provando que a federação na Pilha Soberana é sempre um pacto voluntário entre pares
+    autossuficientes, nunca uma gaiola algorítmica.
+\end{enumerate}
+
+\subsection{Descoberta Federada de Bloqueio Rígido de Restrição Real de Nível 3 e Fofoca das Bibliotecas Soberanas (\texttt{CCI-5}, \texttt{D7}, \texttt{D8})}
+\label{subsec:tier3-federation-and-library-gossip}
+
+O Capítulo~\ref{ch:intranode-choreography} estabeleceu como \texttt{col-execd} resolve a heterogeneidade
+local de equipamentos por meio do Nível 1 Escalonamento Automático de Parâmetros SI
+(\texttt{kTier1SiParameterScaled}) e do Nível 2 Substituição de Macro-Atividade
+(\texttt{kTier2MacroActivitySpliced}). Contudo, leis físicas impõem fronteiras intensivas rígidas que
+nenhum domicílio isolado ou guilda de bairro nascente consegue escalar ou substituir internamente. Quando
+\texttt{EvaluateBpmnHardwareCascadeV50} retorna
+\texttt{BpmnCascadeResolution::kTier3TrueConstraintHardBlock}, a malha inter-nós transforma o que seria
+um gargalo local intransponível em uma colaboração BPMN federada entre pares dos Anéis $R_1$ e $R_2$.
+
+\subsubsection{Resolução em Dupla Via de Bloqueios Rígidos de Restrição Real de Nível 3}
+
+Considere dois Bloqueios Rígidos de Restrição Real de Nível 3 canônicos encontrados durante a
+instanciação de modelos de franquia aberta e fabricação avançada:
+\begin{enumerate}
+    \item \textbf{Ausência de Piso de Cadeia Fria (\texttt{Scenario Gamma} Cozinha Chave-na-Mão):} Uma
+    equipe de três pessoas instancia um projeto chave-na-mão de Lanchonete/Cozinha do Registro de
+    Orquestração em um ponto de bairro paulistano exigindo $\ge 120.000\,\mathrm{mL}$ ($120\,\mathrm{L}$) de
+    armazenamento refrigerado mantendo temperatura nuclear $T_{\mathrm{cold}} \le 277.150\,\mathrm{mK}$
+    ($4{,}00^\circ\mathrm{C}$) para impedir proliferação de patógenos em lotes frescos. Sua cozinha
+    improvisada possui no momento apenas uma despensa ambiente sem refrigeração a $291.150\,\mathrm{mK}$
+    ($18{,}00^\circ\mathrm{C}$). Nem a divisão de lotes do Nível 1 nem a substituição de utensílios do
+    Nível 2 conseguem alterar a cinética de crescimento microbiano a $291.150\,\mathrm{mK}$.
+    \item \textbf{Déficit de Sinterização em Alta Temperatura (\texttt{Scenario Alpha} / \texttt{Scenario Theta} Ferramental Cerâmico-Metálico):}
+    Um fluxo de reparo exige sinterizar um inserto de desgaste de alumina-titânio técnico a
+    $T_{\mathrm{req}} = 1.923.150\,\mathrm{mK}$ ($1.650{,}00^\circ\mathrm{C}$), enquanto o forno
+    resistivo da guilda local atinge no máximo $T_{\max,\mathrm{tool}} = 1.473.150\,\mathrm{mK}$
+    ($1.200{,}00^\circ\mathrm{C}$), deixando um déficit intensivo de temperatura de
+    $\texttt{temp\_deficit\_mk} = 450.000\,\mathrm{mK}$ ($450{,}00\,\mathrm{K}$).
+\end{enumerate}
+
+Quando \texttt{col-execd} intercepta qualquer uma dessas fronteiras de Nível 3, ele executa uma sequência
+sincronizada de \textbf{Descompilação Ascendente e Descoberta Lateral em Malha} através de
+\texttt{l4\_l5.sock} e \texttt{l3\_l4.sock}:
+
+\begin{itemize}
+    \item \textbf{Descompilação Ascendente (Cartão de Diff Semântico $\mathrm{L4} \to \mathrm{L5} \to \mathrm{L6}$):}
+    \texttt{col-execd} emite um \texttt{UpwardYieldPacketV31} marcado com
+    \texttt{YieldReason::TRUE\_CONSTRAINT\_HARDWARE\_GAP}, codificando o vetor exato de requisitos SI de
+    64 bits e o déficit local ($\texttt{required\_temp\_mk} = 277.150\,\mathrm{mK}$ vs.\ local
+    $291.150\,\mathrm{mK}$, ou $\texttt{temp\_deficit\_mk} = 450.000\,\mathrm{mK}$). A Camada 5
+    (\texttt{col-kmsd}) encaminha a cessão por \texttt{l5\_l6.sock} para a Camada 6 (\texttt{col-commonsd}),
+    que descompila a armadilha binária de registrador em um \textbf{Cartão de Diff Semântico da Camada 6}
+    legível por humanos na lente de ofício da equipe.
+    \item \textbf{Descoberta Simultânea de Capacidade \texttt{BPVP} via \texttt{col-meshd} e \texttt{col-swarmd}:}
+    Em paralelo à descompilação ascendente, \texttt{col-kmsd} consulta sua Base de Informações de
+    Encaminhamento (\texttt{FIB}) do Protocolo de Vetor de Política de Fronteira (\texttt{BPVP}) e
+    despacha uma sonda de descoberta de capacidade através de \texttt{col-meshd} / \texttt{col-swarmd}
+    sobre tratados dos Anéis $R_1$ e $R_2$. Como os anúncios de rota \texttt{BPVP} divulgam os extremos de
+    capacidade ratificados no Gêmeo Digital da Camada 2 de cada nó federado (como volume de câmara fria
+    disponível a $\le 275.150\,\mathrm{mK}$ ou folga de forno a indução/vácuo a $\ge 2.000.000\,\mathrm{mK}$)
+    junto à folga de exergia do Canal de Compensação Bilateral (\texttt{BCC}) $L_{u,v} - |B_{u \to v}|$, a
+    consulta de descoberta retorna arrendamentos candidatos de pares em milissegundos.
+    \item \textbf{Vínculo Federado de Sub-Arrendamento em Um Clique:} Quando o guardião visualiza o Cartão
+    de Diff Semântico da Camada 6, a correspondência federada \texttt{BPVP} já aparece pré-preenchida ao
+    lado das alternativas locais:
+    \begin{itemize}
+        \item Para a lacuna de cadeia fria da cozinha: \texttt{[Vincular Sub-Arrendamento de Câmara Fria R1 Vizinha ($150\,\mathrm{L}$ a $275.650\,\mathrm{mK}$, $45\,\mathrm{m}$ a pé no Comum North-Oak)]}, \texttt{[Adquirir/Retrofittar Refrigerador Estágio II]} ou \texttt{[Alternar para Fork de Cardápio Seco Estável de Feijão e Grãos]}.
+        \item Para a lacuna de sinterização a $1.923.150\,\mathrm{mK}$: \texttt{[Despachar Sub-Fluxo de Sinterização para Fundição Creekside (Custódia HTLC R1: $18{,}4\,\mathrm{MJ}$)]} ou \texttt{[Selecionar Macro-Fork Parafusado com Bucha de Bronze]}.
+    \end{itemize}
+    Ratificar a opção federada compila uma Atividade de Chamada (\textit{Call Activity}) BPMN entre
+    piscinas envolta em um \texttt{ChainedHtlcEscrowV1} encadeado e em um
+    \texttt{ThermodynamicDeliveryReceiptV1} em duas fases ($\sigma_{\mathrm{dispatch}},
+    \sigma_{\mathrm{delivery}}$), convertendo um bloqueio rígido local de Nível 3 em uma colaboração de
+    bairro contínua.
+\end{itemize}
+
+\begin{lstlisting}[language=C++, caption={Consulta de descoberta federada para Bloqueio Rígido de Nível 3 e oferta de sub-arrendamento de capacidade via \texttt{col-meshd}.}]
+struct alignas(8) Tier3FederationCapabilityQueryV50 {
+    uint8_t  template_cid[32]{};           // CID do modelo BPMN bloqueado
+    uint64_t correlation_nonce{0ULL};      // Token nao vinculavel de correlacao da consulta
+    int64_t  req_min_temp_mk{0};           // ex.: 1,923,150 mK para forno de sinterizacao
+    int64_t  req_max_cold_temp_mk{0};      // ex.: <= 277,150 mK (4,0 C) para camara fria
+    int64_t  req_volume_ml{0};             // ex.: 120,000 mL de volume refrigerado
+    int64_t  req_duration_ms{0};           // Janela solicitada de arrendamento de custodia (ms)
+    uint16_t max_ring_hop_distance{2U};    // R1 = 1 salto, R2 = 2 saltos
+    uint16_t pad_[3]{0U, 0U, 0U};
+};
+static_assert(sizeof(Tier3FederationCapabilityQueryV50) == 80,
+              "Tier3FederationCapabilityQueryV50 deve ter 80 bytes.");
+
+struct alignas(8) NeighborCapabilitySubLeaseOfferV50 {
+    uint8_t  provider_pool_id_hash[32]{};  // Identificador ofuscado de rota FIB BPVP
+    uint8_t  treaty_cid[32]{};             // Treaty_CID Ricardiano regente
+    uint64_t correlation_nonce{0ULL};
+    int64_t  offered_temp_capability_mk{0};
+    int64_t  offered_volume_ml{0};
+    int64_t  required_bcc_exergy_escrow_uj{0}; // Microjoules inteiros (1 MJ = 10^12 uJ)
+    uint32_t one_way_haul_distance_mm{0U};     // Distancia fisica para HaulingPhysics
+    uint16_t trust_ring_tier{1U};              // 1 = Vizinho R1, 2 = Cooperativa R2
+    uint16_t offer_ttl_sec{900U};              // Janela efemera de reserva de 15 minutos
+};
+static_assert(sizeof(NeighborCapabilitySubLeaseOfferV50) == 104,
+              "NeighborCapabilitySubLeaseOfferV50 deve ter 104 bytes.");
+\end{lstlisting}
+
+\subsubsection{Fofoca Tolerante a Atrasos das Três Bibliotecas Soberanas e \texttt{collective:thermodynamicProof}}
+
+Além do arrendamento de capacidades em tempo real, \texttt{col-meshd} atua como espinha dorsal de
+replicação para a \textbf{Franquia Aberta (``O Sistema Speedee Sem Aluguel'')} (\texttt{CCI-5},
+\texttt{D7}). Como sítios rurais dispersos em Parelheiros, cooperativas urbanas na Zona Leste e campi
+biorregionais partilham fluxos aprimorados de culinária, agronomia e fabricação sem uma nuvem central de
+registros ou uma loja corporativa de aplicativos?
+
+Sobre enlaces de armazenamento-e-encaminhamento de Redes Tolerantes a Atrasos (\texttt{DTN}) Reticulum
+\parencite{fall2003} e sincronização antientropia local da Camada 3 (\texttt{col-storaged}),
+\texttt{col-meshd} propaga continuamente por fofoca (\textit{gossip}) pacotes JSON-LD imutáveis e
+endereçados por conteúdo pertencentes às \textbf{Três Bibliotecas Soberanas}:
+\begin{enumerate}
+    \item \textbf{O Grafo Ontológico (\texttt{collective:OntologicalArtifactGraph}):} Definições
+    endereçadas por conteúdo de materiais, recipientes modulares abertos (cubas Gastronorm GN 1/1 de
+    $530\times 325\,\mathrm{mm}$, caixas Euro-tote ISO de $600\times 400\,\mathrm{mm}$), fixadores
+    métricos ($\mathrm{M6}$, $\mathrm{M8}$), mapeamentos \texttt{collective:functionalEquivalenceClass}
+    para macro-substituição de Nível 2 e kits de adaptação (\textit{retrofit}) PCB/CAD de Direito ao
+    Reparo do Estágio II.
+    \item \textbf{O Registro de Orquestração (\texttt{collective:ParameterizedBpmnTemplate}):} Modelos
+    parametrizados BPMN 2.0 compilados sem ponto flutuante e salvaguardas Wasmtime ligados a um DAG de
+    proveniência via \texttt{prov:wasDerivedFrom} sempre que um nó executa um Fork Semântico Localizado do
+    Modo 2 ou publica um fluxo de Montagem do Modo 4.
+    \item \textbf{A Linha de Base Física (\texttt{collective:ThermodynamicBenchmarkLedger}):} Resumos
+    empíricos assinados de execução de lotes---\texttt{collective:thermodynamicProof}---gravados
+    automaticamente pelas Camadas 2 e 3 na conclusão de todo lote físico de fluxo de trabalho.
+\end{enumerate}
+
+\begin{lstlisting}[language=C++, caption={\texttt{ThermodynamicProofGossipRecordV50} em ponto fixo propagado por \texttt{col-meshd} para ranqueamento empírico de linhagens.}]
+struct alignas(8) ThermodynamicProofGossipRecordV50 {
+    uint8_t  proof_cid[32]{};              // Resumo de prova IPLD enderecado por conteudo
+    uint8_t  workflow_template_cid[32]{};  // Receita BPMN alvo no Registro de Orquestracao
+    uint8_t  parent_template_cid[32]{};    // Pai de linhagem prov:wasDerivedFrom (0 se raiz)
+    int64_t  specific_exergy_uj_per_g{0};  // Eficiencia empirica de exergia (uJ por g obtido)
+    int64_t  erc_incurred_per_batch_uj{0}; // Custo de Reposicao Ecologica L3 (lambda_ERC)
+    uint64_t observed_mtbf_sec{0ULL};      // Tempo medio entre bloqueios nao programados (s)
+    uint32_t completed_batch_count{0U};    // Tamanho amostral que sustenta a prova agregada
+    uint16_t spoilage_or_scrap_rate_bp{0U};// Taxa de perda/refugo em pontos-base [0..10000]
+    uint8_t  hardware_fleet_tier{0U};      // 0=Estagio I L7, 1=Estagio II Hibrido, 2=Estagio III Nativo
+    uint8_t  quality_flags{0x02U};         // Deve ser 0x02 (raiz fisica de hardware ATECC608A)
+    uint8_t  zk_ring_attestation[64]{};    // Assinatura em anel BBS+ anonima (zero vazamento DID)
+};
+static_assert(sizeof(ThermodynamicProofGossipRecordV50) == 192,
+              "ThermodynamicProofGossipRecordV50 deve ter 192 bytes.");
+\end{lstlisting}
+
+Crucialmente, \texttt{col-meshd} impõe dois invariantes criptográficos antes de mesclar qualquer pacote
+entrante \texttt{ThermodynamicProofGossipRecordV50} ao registro local da Linha de Base Física. Primeiro,
+\texttt{quality\_flags} deve ser igual a \texttt{QUALITY\_PHYSICAL\_AUTHENTICATED} (\texttt{0x02},
+atestado em hardware pela proveniência \texttt{ATECC608A} da Camada 2 \parencite{microchip_atecc608a});
+quadros canários simulados do Oasis (\texttt{QUALITY\_SIMULATED = 0x01}) são estritamente filtrados dos
+ranqueamentos empíricos de linhagem para que execuções sintéticas de simulação nunca distorçam métricas
+físicas reais (\texttt{CCI-1}). Segundo, a prova é assinada com um atestado em anel de conhecimento zero
+BBS+ \parencite{camenisch2004signature} comprovando que o emissor é um nó federado ativo sem expor seu
+inventário doméstico privado ou as identidades dos guardiões. Quando qualquer equipe navega pelo Registro
+de Orquestração em sua lente da Camada 6, as variantes (\textit{forks}) são ordenadas estritamente pelo
+desempenho termodinâmico verificado---menor exergia específica ($\mu\mathrm{J/g}$), menor Custo de
+Reposição Ecológica ($\lambda_{\mathrm{ERC}}$), menor taxa de perda ($\mathrm{bp}$) e maior
+\texttt{observed\_mtbf\_sec}---substituindo \textit{royalties} corporativos de franquia e publicidade
+pela verdade física verificada entre pares.

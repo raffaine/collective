@@ -1,0 +1,37 @@
+\chapter{Scénario Epsilon (\texttt{SCN-EPSILON-COWORKING}) : Tiers-lieu d'accueil, hyperviseur polycentrique de plateau et carapace coopérative québécoise}
+\label{app:scenario-epsilon}
+
+\section{Portée en mode double en Couche~7 et carapace juridique coopérative}
+Le Scénario Epsilon (\texttt{docs/scenarios/epsilon\_coworking/qc/}, Vague~E, Stade~1A $\to$ 3) constitue le perron accueillant et le commun de cotravail multi-guildes du milieu de vie : un café de quartier sans pièce d'identité, une enclave partagée de fibre et de calcul, et une \textbf{«~Carapace-comme-Service~»} coopérative enveloppant $K$ guildes co-localisées sur un même plateau de bâtiment.
+\begin{itemize}
+    \item \textbf{Mode de portée en Couche~7 :} \textit{Mode double (Bouclier juridique/VLAN multi-guildes défensif et compensation groupée transitoire d'achats GPO/B2B)}. Fournit un parapluie coopératif partagé permettant à des artisans autonomes ($N_s = 1$) et à de petites guildes de compenser des factures d'exportation résiduelles, de regrouper des commandes de composantes en gros et d'accueillir des voisins curieux sans constituer $K$ personnes morales distinctes.
+    \item \textbf{Carapace juridique québécoise et canadienne :} \textbf{Coopérative de solidarité ou de travail à services partagés} (\textit{Loi sur les coopératives}, \texttt{RLRQ, c.~C-67.2} ; \textit{Loi sur l'économie sociale}, \texttt{RLRQ, c.~E-1.1.1}) prenant à bail son plateau auprès de la \textbf{Fiducie d'utilité sociale (\texttt{FUS}, \texttt{art.~1270--1298 C.c.Q.})} du \texttt{Scénario Zêta}, imposant une bifurcation stricte du travail (rémunération conforme à la \textit{Loi sur les normes du travail}, \texttt{LNT}, \texttt{RLRQ, c.~N-1.1}, aux planchers syndicaux et à la fiscalité \texttt{TPS/TVQ} exclusivement pour les heures d'exportation externe, versée directement au fonds fiduciaire privé non custodial en $R_0$ ; entraide non marchande sous \texttt{art.~2186 C.c.Q.} à l'interne) et une diode de données optique physique entre \texttt{VLAN 40} (Wi-Fi invité sans journalisation conforme à la \textbf{Loi~25}) et \texttt{VLAN 30} (maillage souverain).
+    \item \textbf{Ancrage montréalais et économie sociale (\texttt{qc/README.md}) :} Soutien institutionnel de l'écosystème québécois (\textit{Chantier de l'économie sociale}, \textit{CDR du Québec}, \textit{PME MTL}), comptes dédiés à la \textbf{Caisse d'économie solidaire Desjardins}, compensation des échanges d'entraide via le \textbf{Réseau des Accorderies} de Montréal, et interconnexion fibre communautaire au \textbf{QIX}.
+\end{itemize}
+
+\section{Arrimage architectural du Conseil de l'Horizon v3.2 (\texttt{D5}, \texttt{D6}, \texttt{CCI-2}--\texttt{CCI-5})}
+\begin{enumerate}
+    \item \textbf{Vitrine canonique de l'hyperviseur enveloppant multi-guildes de plateau (\texttt{D6}, \texttt{CCI-4}) :} Élimine $O(K^2)$ traités horizontaux bilatéraux entre $N_s = 15 \to 80$ gardiens en cotravail exploitant $K$ n\oe{}uds-enfants imbriqués (établi de lutherie $N=1$, îlot logiciel Scénario Zéro $N=4$, laboratoire d'électronique $N=6$ et café public) dans un même espace physique. Chaque membre d'un n\oe{}ud-enfant détient $V_i(t) = 1 + R_i(t)$ dans le N\oe{}ud enveloppant du plateau.
+    \item \textbf{Baux physiques aveugles au domaine et jurisprudence à deux vitesses :} Le N\oe{}ud enveloppant ne vote jamais sur le code ou le métier interne d'un n\oe{}ud-enfant ; il n'applique que les limites d'\texttt{EnvelopingBoundaryLeaseV50} pour l'acoustique des cloisons (\texttt{cB}), la puissance des circuits de dérivation (\texttt{mW}), la charge thermique CVAC (\texttt{mK}) et les coordonnées de baie (\texttt{mm}) via \textbf{\textit{La Lentille de l'Hyperviseur du N\oe{}ud enveloppant}} et \textbf{\textit{La Lentille de l'Atelier}}.
+\end{enumerate}
+
+\section{Progression de la flotte matérielle en 3 stades, nomenclature de rétrofit et élimination du tribut}
+\begin{table}[htbp]
+\centering
+\caption{Scénario Epsilon (\texttt{SCN-EPSILON-COWORKING}) : progression de la flotte matérielle et courbe d'élimination du tribut fiduciaire}
+\label{tab:app05-epsilon-hardware}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llllr@{}}
+\toprule
+\textbf{Stade de la flotte} & \textbf{Flotte matérielle de tiers-lieu et de réseau} & \textbf{Provenance C2 et télémétrie} & \textbf{Nomenclature (BOM) du kit de rétrofit R2R Stade~II} & \textbf{Tribut C7 annuel} \\
+\midrule
+\textbf{Stade~I :} Rescapé C7 & Routeurs Wi-Fi gérés en nuage propriétaire, machine à espresso commerciale & \texttt{0x04} (Verrou d'abonnement infonuagique, panne de carte résinée de chaudière) & Pince ampèremétrique CA externe + dérivation de relais mécanique en série & $68\,000\,\text{cents/an}$ \\
+\textbf{Stade~II :} Hybride R2R & Routeurs flashés OpenWrt/Reticulum + chaudière à espresso PID sur STM32 & \texttt{0x08} (Diode matérielle VLAN 40/30 + capteurs de salle calibrés cB/mW) & Micrologiciel OpenWrt + carte thermocouple STM32 + microphones de bordure cB & $6\,000\,\text{cents/an}$ \\
+\textbf{Stade~III :} Spéc. ouverte & Passerelle maillée RISC-V native + comptoir café hydronique modulaire & \texttt{0x02} (Échange prédictif du joint de pompe en 5 min, zéro contact nuage) & Diode VLAN optique spéc. ouverte + éviers Gastronorm + fixations M6 & $0\,\text{cents/an}$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\textbf{Déclencheur de découplage ($D_{\mathrm{cowork},t} \le 200\,\mathrm{bp}$) :} Atteint lorsque $100\,\%$ des communications intra-biorégionales transitent par des liaisons souveraines Reticulum/fibre au \texttt{QIX} et que le bail foncier en \texttt{FUS} du plateau est doté à perpétuité.

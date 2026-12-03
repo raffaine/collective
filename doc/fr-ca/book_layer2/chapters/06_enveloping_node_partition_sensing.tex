@@ -1,0 +1,203 @@
+\chapter{Détection de cloisonnement du nœud enveloppant~: matériel d'hyperviseur spatial aveugle au domaine}
+\label{ch:enveloping-node-partition-sensing}
+
+\epigraph{Les bonnes clôtures ne font pas seulement de bons voisins~; dans un commun polycentrique, une cloison acoustique et thermodynamique bien instrumentée permet à un atelier de menuiserie, à un studio d'enregistrement, à un foyer communautaire et à une halte-garderie de partager un même toit sans qu'un seul comité bureaucratique n'ait à trancher.}{--- Commentaire architectural sur le Dialogue~6 (\texttt{D6}), Synthèse du Conseil de l'Horizon}
+
+\section{Nœuds polycentriques chevauchants et hyperviseur fractal du nœud enveloppant (\texttt{D5}, \texttt{D6})}
+\label{sec:l2-enveloping-hypervisor-overview}
+
+L'urbanisme moderniste du XX\textsuperscript{e} siècle imposait un zonage monoculturel autoritaire~: un bâtiment n'était légalement autorisé à être \textit{soit} une résidence domestique, \textit{soit} un bureau, \textit{soit} un atelier, \textit{soit} une boulangerie \parencite{scott1998,habraken1972supports}. Dans le Dialogue~5 et le Dialogue~6 (\texttt{CCI-4}), le Conseil de l'Horizon a dissocié la topologie institutionnelle de Couche~5 des coordonnées spatiales de Couche~2~: \textbf{une seule enveloppe de bâtiment physique peut héberger simultanément plusieurs nœuds autonomes de Couche~5 qui se chevauchent} tout en partageant un même démon sémantique local de Couche~6 (\texttt{col-commonsd}).
+
+À titre d'exemple, un grand duplex ou triplex montréalais du Lot~402 dans une ruelle verte de Rosemont--La Petite-Patrie ou de Pointe-Saint-Charles --- ou encore un plateau partagé du \texttt{Scénario Épsilon~: Tiers-lieu souverain} --- peut abriter simultanément~:
+\begin{itemize}
+    \item \textbf{Nœud enfant A~:} Le Foyer domestique de quatre personnes ($N_s = 4$, gérant les horaires de la cuisine collective et les réserves du garde-manger)~;
+    \item \textbf{Nœud enfant B~:} Le Studio solo audio et logiciel de Maya ($N_s = 1$, important les clauses du Scénario~Zéro et exigeant une fenêtre d'enregistrement silencieuse $< 4\,200\,\mathrm{cB}$ [$42{,}0\,\mathrm{dBA}$])~;
+    \item \textbf{Nœud enfant C~:} Un Établi d'atelier de fabrication ($N_s = 1$ ou $N_s = 6$, \texttt{Scénario Alpha}, important les clauses externes de cadenassage LOTO conformes \texttt{CNESST / RSST / CSA Z460} d'une guilde d'outillage et exploitant une broche CNC à $7\,500\,\mathrm{cB}$ [$75{,}0\,\mathrm{dBA}$] ainsi qu'un dépoussiéreur cyclonique de $2\,200\,000\,\mathrm{mW}$).
+\end{itemize}
+
+Si $K$ nœuds colocalisés devaient négocier des traités horizontaux bilatéraux portant sur le bruit, l'ampérage des disjoncteurs, la chaleur rejetée et les poussières, la complexité de coordination exploserait en $O(K^2)$. La Pile Souveraine élimine cette politique horizontale en $O(K^2)$ en enveloppant l'espace physique partagé dans un \textbf{Nœud enveloppant de Couche~5 aveugle au domaine}, qui agit à la manière d'un hyperviseur de conteneurs de système d'exploitation~:
+\begin{enumerate}
+    \item \textbf{Suffrage universel des résidents et résidentes ($1 + R_i(t)$)~:} Chaque humain exploitant un nœud enfant à l'intérieur de cette empreinte physique est automatiquement membre ($V_i(t) = 1 + R_i(t)$) du Nœud enveloppant.
+    \item \textbf{Cécité stricte au domaine~:} L'hyperviseur du nœud enveloppant ne vote jamais sur la vitesse d'avance de la CNC de l'Établi d'atelier, sur l'hydratation du levain de La Boulangerie ni sur le carnet de tâches C++ du Studio solo. Il gouverne et mesure \textbf{exclusivement les invariants de frontière physique à travers les cloisons partagées}, au moyen de baux de capacité de Couche~4 (\texttt{EnvelopingBoundaryLeaseV50}) et de capteurs de cloison de Couche~2 aveugles au domaine (\texttt{EnvelopingPartitionTelemetryFrameV50}).
+    \item \textbf{Subsidiarité spatiale fractale~:} Exactement la même primitive de détection de frontière de Couche~2 passe à l'échelle de manière fractale à travers trois horizons physiques, jusqu'à l'échelle du Bassin du Saint-Laurent~:
+    \begin{equation}
+        \text{\textbf{Enveloppe de pièce / bâtiment}} \;\longrightarrow\; \text{\textbf{Enveloppe de ruelle / micro-réseau}} \;\longrightarrow\; \text{\textbf{Enveloppe de bassin versant biorégional}}.
+        \label{eq:l2-fractal-envelope-scale}
+    \end{equation}
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    node distance=0.85cm and 1.1cm,
+    envbox/.style={draw=blue!75!black, rounded corners=4pt, very thick, fill=blue!4, inner sep=8pt},
+    childbox/.style={draw=black!80, rounded corners=3pt, thick, fill=white, align=center, font=\scriptsize, minimum width=3.6cm, minimum height=2.1cm, inner sep=5pt},
+    sens/.style={draw=teal!80!black, rounded corners=2pt, fill=teal!8, font=\scriptsize\ttfamily, align=center, inner sep=3.5pt},
+    arr/.style={-{Stealth[length=2.2mm]}, thick}
+]
+    \node[childbox] (studio) {
+        \textbf{Nœud enfant A~: Studio solo ($N_s=1$)}\\
+        Importe le gabarit L5 Scénario Zéro\\
+        Bail silencieux actif~: $\le 4\,200\,\mathrm{cB}$\\
+        Bail électrique~: $\le 450\,000\,\mathrm{mW}$
+    };
+
+    \node[childbox, right=1.3cm of studio] (hearth) {
+        \textbf{Nœud enfant B~: Foyer domestique ($N_s=4$)}\\
+        Lentilles \textit{Le Garde-Manger} \& \textit{Le Foyer}\\
+        Plafond acoustique~: $\le 6\,000\,\mathrm{cB}$\\
+        Bail induction~: $\le 3\,500\,000\,\mathrm{mW}$
+    };
+
+    \node[childbox, right=1.3cm of hearth] (maker) {
+        \textbf{Nœud enfant C~: Établi d'atelier ($N_s=1$)}\\
+        Importe la clause LOTO Fab Alpha\\
+        Bail de jour~: $\le 7\,500\,\mathrm{cB}$\\
+        Bail broche CNC~: $\le 2\,400\,000\,\mathrm{mW}$
+    };
+
+    \node[sens, below=0.75cm of studio] (s1) {Réseau de cloison \#1\\PDM MEMS (\texttt{cB}) + TI (\texttt{mW})};
+    \node[sens, below=0.75cm of hearth] (s2) {Réseau de cloison \#2\\RTD diff. (\texttt{mK}) + Flotteur/Débit};
+    \node[sens, below=0.75cm of maker] (s3) {Réseau de cloison \#3\\PM2,5 (\texttt{ug}) + SPAD ToF (\texttt{mm})};
+
+    \node[draw=blue!75!black, rounded corners=4pt, thick, fill=blue!8, minimum width=13.4cm, below=0.8cm of s2, align=center, font=\footnotesize] (hyper) {
+        \textbf{Hyperviseur du nœud enveloppant du bâtiment (\texttt{col-telemetryd} $\to$ \texttt{col-storaged} $\to$ \texttt{col-execd} $\to$ \texttt{col-kmsd})}\\
+        Arbitrage aveugle au domaine de \texttt{EnvelopingBoundaryLeaseV50} (Disjoncteur principal $\le 9\,600\,000\,\mathrm{mW}$, horaire diurne en \texttt{cB}, priorité voie rapide sur danger)
+    };
+
+    \draw[arr, teal!80!black] (studio.south) -- (s1.north);
+    \draw[arr, teal!80!black] (hearth.south) -- (s2.north);
+    \draw[arr, teal!80!black] (maker.south) -- (s3.north);
+    \draw[arr] (s1.south) -- (hyper.north -| s1.south);
+    \draw[arr] (s2.south) -- (hyper.north -| s2.south);
+    \draw[arr] (s3.south) -- (hyper.north -| s3.south);
+\end{tikzpicture}%
+}
+\caption{Réseaux de capteurs de cloison de Couche~2 aveugles au domaine appliquant les invariants \texttt{EnvelopingBoundaryLeaseV50} entre nœuds enfants polycentriques colocalisés sous une même enveloppe de bâtiment.}
+\label{fig:l2-enveloping-partition-array}
+\end{figure}
+
+\section{Architecture matérielle des quatre réseaux de capteurs de cloison aveugles au domaine}
+\label{sec:l2-four-partition-sensor-arrays}
+
+Chaque cloison physique séparant des nœuds enfants colocalisés est instrumentée au moyen d'un \textbf{module capteur de frontière enveloppante de Couche~2} normalisé (piloté par un microcontrôleur de niveau~2 \texttt{ESP32-S3} ou \texttt{ESP32-C6} sur bus CAN-FD isolé). Le module mesure quatre flux physiques strictement aveugles au domaine~:
+
+\subsection{1. Flux acoustique de frontière en centibels (\texttt{cB}) avec mise à zéro matérielle de la forme d'onde}
+
+Afin de vérifier qu'un nœud enfant respecte son bail acoustique de cloison ($L_{\mathrm{boundary\_cb}} \le \mathtt{max\_acoustic\_cb}$, par exemple $4\,200\,\mathrm{cB} = 42{,}0\,\mathrm{dBA}$ pendant les heures d'enregistrement du Studio ou $4\,000\,\mathrm{cB} = 40{,}0\,\mathrm{dBA}$ devant l'aile de sieste d'une halte-garderie du \texttt{Scénario Delta}) sans jamais enregistrer la moindre conversation humaine~:
+\begin{enumerate}
+    \item Un microphone MEMS numérique (tel que le Knowles \texttt{SPH0645LM4H}) monté à affleurement dans le gypse de la cloison achemine des échantillons audio en modulation par densité d'impulsions (\texttt{PDM}) sur 1~bit ou en $I^2S$ sur 24~bits vers un tampon circulaire DMA dédié à l'intérieur du \textbf{Domaine~1 de la MPU} à $f_s = 16\,000\,\mathrm{Hz}$.
+    \item À l'intérieur de la routine d'interruption (\texttt{ISR}) non réseautée du Domaine~1, le microcontrôleur applique un filtre biquad en cascade à pondération~A selon la norme CEI~61672 en virgule fixe et intègre la pression acoustique efficace $p_{\mathrm{rms}}$ sur une fenêtre de pondération temporelle rapide $T_{\mathrm{win}} = 125\,\mathrm{ms}$ ($N = 2\,000$ échantillons)~:
+    \begin{equation}
+        L_{p,\mathrm{cb}} = \left\lfloor 200 \cdot \log_{10}\!\left(\frac{p_{\mathrm{rms}}}{p_{\mathrm{ref}}}\right) \right\rfloor = \left\lfloor 100 \cdot \log_{10}\!\left(\frac{\frac{1}{N}\sum_{n=0}^{N-1} p_A^2(n)}{p_{\mathrm{ref}}^2}\right) \right\rfloor \quad [\text{\texttt{cB}}],
+        \label{eq:l2-centibel-spl}
+    \end{equation}
+    où $p_{\mathrm{ref}} = 20\,\mu\mathrm{Pa}$ est la pression acoustique de référence normalisée dans l'air et $1\,\mathrm{dB} = 10\,\mathrm{cB}$ exact.
+    \item \textbf{Mise à zéro obligatoire de la SRAM~:} Immédiatement après avoir verrouillé l'entier scalaire $L_{p,\mathrm{cb}}$ dans le registre de sortie, la routine d'interruption exécute un effacement mémoire volatil (\texttt{explicit\_bzero(pdm\_dma\_buf, sizeof(pdm\_dma\_buf))}) avant de quitter le Domaine~1. La forme d'onde temporelle brute et toute phase spectrale susceptible de reconstruire la parole sont physiquement détruites en mémoire vive dans les $125\,\mathrm{ms}$ suivant l'arrivée de l'onde acoustique.
+\end{enumerate}
+
+\subsection{2. Mesure à semi-conducteurs de puissance de dérivation (\texttt{mW}) et de fenêtre exergétique (\texttt{uJ})}
+
+Au panneau électrique secondaire du bâtiment --- alimenté en aval de l'entrée de service \texttt{Hydro-Québec} ($120\,\mathrm{V}/240\,\mathrm{V}$ à $60\,\mathrm{Hz}$ selon le \textit{Code canadien de l'électricité} \texttt{CSA C22.1} et le \textit{Code de construction du Québec}, Chapitre~V, menant au bus interne souverain $48\,\mathrm{V}$ CC TBTS) ---, le circuit de dérivation de chaque nœud enfant traverse un transformateur de courant isolé à effet Hall ou à porte de flux (\texttt{INA228} / série \texttt{LEM HO}) apparié à un disjoncteur à semi-conducteurs à commutation au passage par zéro. En échantillonnant la tension et le courant à $4\,000\,\mathrm{Hz}$, le module calcule la puissance active instantanée $P_{\mathrm{instant\_mw}}$ et l'exergie cumulative sur la fenêtre de bail $E_{\mathrm{window\_uj}} = \sum P_{\mathrm{instant\_mw}} \cdot \Delta t_{\mathrm{ms}}$.
+
+Si le disjoncteur principal de l'Enveloppe du bâtiment est calibré à $P_{\mathrm{main\_mw}} = 9\,600\,000\,\mathrm{mW}$ ($9{,}6\,\mathrm{kW}$, soit $40\,\mathrm{A}$ à $240\,\mathrm{V}$) et que Le Foyer détient un bail actif de $6\,000\,000\,\mathrm{mW}$ pour la cuisson du souper à l'induction pendant que Le Studio consomme $450\,000\,\mathrm{mW}$, l'hyperviseur du nœud enveloppant plafonne automatiquement le bail de puissance disponible pour l'Établi d'atelier à $3\,150\,000\,\mathrm{mW}$.
+
+\subsection{3. Plénums thermiques différentiels (\texttt{mK}) et compteurs de particules (\texttt{ug})}
+
+Lorsqu'un Établi d'atelier (\texttt{Scénario Alpha}), un four à céramique (\texttt{Scénario Lambda}) ou un four de boulangerie du Foyer (\texttt{Scénario Gamma}) rejette de la chaleur résiduelle ou des poussières en direction d'une cloison partagée~:
+\begin{itemize}
+    \item Des sondes RTD PT100 à 4~fils appariées sur les plénums d'alimentation et de reprise d'air mesurent la perturbation thermique de frontière $\Delta T_{\mathrm{exhaust\_mk}} = T_{\mathrm{partition\_mk}} - T_{\mathrm{ambient\_mk}}$ par rapport au plafond du bail $\mathtt{max\_thermal\_delta\_mk}$ (typiquement $+2\,000$ à $+4\,500\,\mathrm{mK}$).
+    \item Un capteur optique de particules par diffusion laser (Sensirion \texttt{SPS30}) mesure la concentration massique de $\mathrm{PM}_{2{,}5}$ et de $\mathrm{PM}_{10}$ en microgrammes par mètre cube ($\mu\mathrm{g/m^3}$) ainsi que le flux massique en microgrammes par seconde ($\mathtt{particulate\_flux\_ug\_s}$). Si une défaillance du dépoussiéreur laisse la concentration de $\mathrm{PM}_{2{,}5}$ à la cloison dépasser le seuil de sécurité établi selon les règles de prévention \texttt{CNESST / RSST}, la Couche~2 déclenche directement le contacteur de la broche via l'équation~\eqref{eq:alpha-loto}.
+\end{itemize}
+
+\subsection{4. Rideaux spatiaux à seuil par temps de vol SPAD non panoptiques (\texttt{mm})}
+
+Afin de faire respecter des polygones de baie spatiale ($\mathtt{bounding\_box\_mm}[6] = [x_{\min}, y_{\min}, z_{\min}, x_{\max}, y_{\max}, z_{\max}]$ en millimètres) dans des ateliers partagés (\texttt{Scénario Alpha}), des tiers-lieux (\texttt{Scénario Épsilon}) et des travées d'architecture (\texttt{Scénario Xi}) sans jamais déployer de caméras optiques~:
+\begin{itemize}
+    \item La Couche~2 installe le long des poutres de plafond et des seuils de baie des matrices télémétriques laser à temps de vol (\texttt{ToF}) à photodiodes à avalanche à photon unique (\texttt{SPAD}, composant \texttt{VL53L5CX} émettant des impulsions infrarouges sans danger oculaire à $940\,\mathrm{nm}$).
+    \item La mesure du temps d'aller-retour des photons $\Delta t_{\mathrm{tof}}$ donne la distance exacte en millimètres $d_{\mathrm{mm}} = \lfloor (c \cdot \Delta t_{\mathrm{tof}}) / 2 \rfloor$. Une matrice de distance grossière $8 \times 8$ vérifie si une palette ou un lot de matériaux demeure à l'intérieur du polygone de plancher qui lui est loué ou si un membre a franchi le périmètre d'un rideau lumineux de sécurité d'une machine-outil (conformément au cadenassage \texttt{CSA Z460}) --- sans aucune capacité de capter les traits du visage ni l'identité d'une personne.
+\end{itemize}
+
+\section{Trace verticale de la pile pour l'application des frontières enveloppantes (\texttt{L2 $\to$ L3 $\to$ L4 $\to$ L5 $\to$ L6})}
+\label{sec:l2-enveloping-vertical-trace}
+
+Le Listage~\ref{lst:l2-enveloping-partition-frame} spécifie la trame canonique de 64~octets \texttt{EnvelopingPartitionTelemetryFrameV50} émise par \texttt{col-telemetryd} (comblant le canal manquant de télémétrie de frontière identifié à la Partie~V, \S5.11.2 des Directives du Conseil) ainsi que son évaluateur déterministe de conformité au bail.
+
+\begin{lstlisting}[language=C++,caption={Trame canonique de 64~octets \texttt{EnvelopingPartitionTelemetryFrameV50} émise par \texttt{col-telemetryd} pour appliquer les baux de frontière aveugles au domaine de l'hyperviseur du nœud enveloppant.},label={lst:l2-enveloping-partition-frame}]
+#pragma once
+#include <cstdint>
+#include <array>
+
+namespace collective::layer2 {
+
+enum class PhysicalHazardClass : uint16_t {
+    kNominalNoHazard             = 0,
+    kWaterIngressFloodAlert      = 1, // Bris de tuyau ou débordement de puisard -> préemption pompe voie rapide
+    kThermalRunawayFireAlert     = 2, // Surchauffe batterie ou conduit -> coupure instantanée du contacteur
+    kParticulateDustBreachAlert  = 3, // Perte du dépoussiéreur cyclonique -> arrêt immédiat de la broche
+    kClinicalTraumaSurgeOverride = 4  // Préemption corridor/puissance priorité 999 du Scénario Chi
+};
+
+/**
+ * @brief Trame de télémétrie de cloison enveloppante aveugle au domaine de 64 octets (1 ligne de cache, v5.0).
+ * Diffusée par col-telemetryd sur l2_l3.sock vers col-storaged et col-execd.
+ * Zéro forme d'onde audio, zéro image optique, zéro flottant IEEE-754.
+ */
+struct alignas(64) EnvelopingPartitionTelemetryFrameV50 {
+    uint64_t frame_sequence_id{0};         // [0..7]   Compteur d'époque matériel monotone
+    uint64_t timestamp_hlc_ms{0};          // [8..15]  Horodatage HLC en millisecondes
+    uint64_t active_lease_cid_prefix{0};   // [16..23] Préfixe CID du bail EnvelopingBoundaryLeaseV50 actif
+    int64_t  boundary_acoustic_cb{3'500};  // [24..31] Niveau sonore de cloison en centibels (3500 cB = 35,0 dBA)
+    int64_t  instant_power_mw{0};          // [32..39] Puissance instantanée sur dérivation du nœud enfant (mW)
+    int64_t  window_exergy_consumed_uj{0}; // [40..47] Exergie cumulative consommée dans la fenêtre du bail (uJ)
+    int32_t  exhaust_delta_mk{0};          // [48..51] Hausse thermique différentielle au plénum (mK)
+    uint32_t particulate_pm25_ug_m3{0};    // [52..55] Densité de poussières PM2.5 à la cloison (ug/m^3)
+    uint16_t max_polygon_overrun_mm{0};    // [56..57] Dépassement de la boîte englobante SPAD ToF (mm; 0 = dedans)
+    PhysicalHazardClass active_hazard{PhysicalHazardClass::kNominalNoHazard}; // [58..59] (2 o)
+    uint8_t  pdm_waveform_zeroized{1};     // [60]     Attestation matérielle: 1 = audio SRAM effacé
+    uint8_t  quality_flags{0x02};          // [61]     0x02 = Racine matérielle ATECC608A
+    uint8_t  reserved_pad[2]{0};           // [62..63] Rembourrage explicite pour ligne de cache (2 o)
+};
+static_assert(sizeof(EnvelopingPartitionTelemetryFrameV50) == 64,
+              "EnvelopingPartitionTelemetryFrameV50 must occupy exactly 1 cache line (64 bytes).");
+
+struct BoundaryViolationMask {
+    bool acoustic_exceeded{false};
+    bool power_exceeded{false};
+    bool exergy_exceeded{false};
+    bool thermal_exceeded{false};
+    bool spatial_polygon_exceeded{false};
+    bool acute_hazard_preemption{false};
+
+    [[nodiscard]] constexpr bool AnyLeaseViolation() const noexcept {
+        return acoustic_exceeded || power_exceeded || exergy_exceeded ||
+               thermal_exceeded  || spatial_polygon_exceeded;
+    }
+};
+
+[[nodiscard]] constexpr BoundaryViolationMask EvaluatePartitionBoundaryFrame(
+    const EnvelopingPartitionTelemetryFrameV50& frame,
+    int64_t max_acoustic_cb,
+    int64_t max_power_mw,
+    int64_t max_exergy_uj,
+    int32_t max_thermal_delta_mk) noexcept {
+    BoundaryViolationMask m{};
+    m.acoustic_exceeded        = (frame.boundary_acoustic_cb > max_acoustic_cb);
+    m.power_exceeded           = (frame.instant_power_mw > max_power_mw);
+    m.exergy_exceeded          = (frame.window_exergy_consumed_uj > max_exergy_uj);
+    m.thermal_exceeded         = (frame.exhaust_delta_mk > max_thermal_delta_mk);
+    m.spatial_polygon_exceeded = (frame.max_polygon_overrun_mm > 0);
+    m.acute_hazard_preemption  = (frame.active_hazard != PhysicalHazardClass::kNominalNoHazard);
+    return m;
+}
+
+} // namespace collective::layer2
+\end{lstlisting}
+
+Lorsqu'un nœud enfant tente de lancer une tâche à haut niveau sonore pendant le bail silencieux d'un autre nœud enfant --- par exemple, l'Établi d'atelier demandant une passe de fraisage CNC à $7\,500\,\mathrm{cB}$ ($75{,}0\,\mathrm{dBA}$) alors que le Studio solo détient un bail d'enregistrement actif à $4\,200\,\mathrm{cB}$ ($42{,}0\,\mathrm{dBA}$) sur l'Enveloppe du bâtiment ---, la pile verticale résout le conflit sans affrontement humain~:
+\begin{enumerate}
+    \item La Couche~4 (\texttt{col-execd}) vérifie l'empreinte acoustique attendue du flux de travail CNC candidat par rapport à la table active \texttt{EnvelopingBoundaryLeaseV50} de l'Enveloppe du bâtiment.
+    \item Constatant que $7\,500\,\mathrm{cB} > 4\,200\,\mathrm{cB}$, \texttt{col-execd} bloque la mise sous tension de la broche avant même qu'un seul décibel ne soit émis (ou bride la vitesse de rotation de la broche si un caisson acoustique est attesté fermé, procurant une atténuation de $-3\,500\,\mathrm{cB}$ vérifiée par le microphone MEMS de la cloison).
+    \item Si la broche ne peut respecter le seuil de $4\,200\,\mathrm{cB}$ même avec le caisson fermé, \texttt{col-execd} émet \texttt{YieldReason::ENVELOPE\_LEASE\_CONTENTION} à travers \path{l4_l5.sock} $\to$ \path{l5_l6.sock}, que \texttt{col-commonsd} décompile en une \textbf{Carte de diff sémantique de Couche~6} limpide proposant, en un seul toucher, la mise en file d'attente pour le prochain créneau à forte tolérance acoustique dès l'expiration du bail du Studio.
+\end{enumerate}

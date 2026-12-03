@@ -1,0 +1,144 @@
+\chapter{Cadeia Fria Perecível vs.\ Telemetria de Ferramentas Duráveis: \textit{A Despensa}, \textit{A Oficina} e \textit{A Padaria de Duplo Loop}}
+\label{ch:pantry-vs-workshop-telemetry}
+
+\epigraph{Um prego na caixa de ferramentas não se importa se você sobe a serra no fim de semana; uma garrafa de leite fresco e um pão quentinho importam-se muito. Quando o software confunde ferro durável com biologia que respira, ele desperdiça comida ou escraviza a pessoa a uma agenda de notificações \textit{push}.}{--- Comentário Arquitetônico sobre os Diálogos~4 e~5 (\texttt{D4}, \texttt{D5}), Síntese do Conselho do Horizonte}
+
+\section{Base Termodinâmica da Separação de Lentes na Camada 6 (\texttt{CCI-3}, \texttt{D1}, \texttt{D5})}
+\label{sec:l2-thermodynamic-lens-separation}
+
+Na Parte~II (\S2.2) da Diretriz do Conselho do Horizonte (\texttt{CCI-3}), o Conselho estabeleceu por que a Camada~6 não é um único ``superaplicativo monolítico de inventário'', mas um Daemon Semântico local em estilo HTTP (\texttt{col-commonsd} + \texttt{col-gatewayd}) que serve Lentes de Aplicação distintas: \textbf{\textit{A Despensa}}, \textbf{\textit{A Oficina}}, \textbf{\textit{A Padaria / Cozinha Solidária}} e o \textbf{\textit{Estúdio de Forja do Cenário Zero}}.
+
+Essa separação na Camada~6 não é uma preferência superficial de interface; ela espelha três regimes físicos e metrológicos fundamentalmente incompatíveis lá embaixo nas Camadas~1 e~2:
+\begin{enumerate}
+    \item \textbf{Entropia Biológica Perecível (Lente \textit{A Despensa}):} Regida por cinética bioquímica contínua dependente da temperatura (deterioração de Arrhenius e respiração microbiana). O tempo corre implacavelmente mesmo quando ninguém toca a prateleira.
+    \item \textbf{Ciclos Mecânicos Duráveis (Lente \textit{A Oficina}):} Regida por trabalho discreto de uso, rotações de fuso, ciclos térmicos e torque mecânico. Uma plaina de ferro fundido ou uma caixa de parafusos inoxidáveis \texttt{M6} sofre degradação zero enquanto permanece guardada em uma prateleira seca durante um feriado prolongado.
+    \item \textbf{Transformação Térmica Estequiométrica (Lente \textit{A Padaria / Lareira}):} Regida por letalidade irreversível de patógenos de Bigelow ($F_0$), acidificação de fermentação ($\mathrm{mpH}$) e equilíbrio físico de escoamento na prateleira entre itens básicos verificados do bairro ($8.500\,\mathrm{bp}$) e experimentos composicionais de \textit{montage} ($1.500\,\mathrm{bp}$).
+\end{enumerate}
+
+\section{Telemetria de \textit{A Despensa}: Integração Térmica-Temporal de Arrhenius e Absorção Assíncrona de Desvio de Fim de Semana (\texttt{D4}, \texttt{D5})}
+\label{sec:l2-pantry-arrhenius-detour}
+
+Toda câmara fria, geladeira doméstica da OLX e despensa comunitária acoplada à lente \textit{A Despensa} é instrumentada com dois canais não panópticos de Camada~2: uma sonda RTD PT100 de 4 fios ou sonda digital medindo a temperatura de armazenagem $T_{\mathrm{pantry\_mk}}(t)$ em milikelvins (\texttt{mK}) e uma prateleira com célula de carga em ponte de Wheatstone com subtração de tara (\texttt{HX711} / \texttt{ADS1232}) medindo a massa restante de estoque $m_{\mathrm{stock\_mg}}(t)$ em miligramas (\texttt{mg}) (além de etiquetas NFC/RFID passivas de lote nos recipientes).
+
+\subsection{Integração de Vida Útil de Arrhenius em Ponto Fixo (\texttt{mK $\cdot$ ms})}
+
+Uma data de validade fixa de calendário impressa em um pote de alimento é fisicamente ingênua: leite fresco ou folhas de taioba mantidos a $275.150\,\mathrm{mK}$ ($2,0\,^\circ\mathrm{C}$) degradam cerca de quatro vezes mais devagar que o mesmo lote exposto a um transiente de porta aberta a $285.150\,\mathrm{mK}$ ($12,0\,^\circ\mathrm{C}$). Seguindo a lei da taxa de reação de Svante Arrhenius $k(T) = A \exp(-E_a / R T)$ \parencite{arrhenius1889reaction} e a aproximação biológica pelo quociente de temperatura $Q_{10}$, a Camada~2 (\texttt{col-sensord}) integra o tempo efetivo de envelhecimento biológico $\Delta \tau_{\mathrm{bio\_ms}}$ a cada \textit{tick} de $\Delta t_{\mathrm{ms}} = 1.000\,\mathrm{ms}$ usando um fator polinomial/tabela de aceleração em ponto fixo $\alpha_{\mathrm{arr\_bp}}\bigl(T_{\mathrm{pantry\_mk}}(t)\bigr)$ referenciado à temperatura base de cadeia fria $T_{\mathrm{ref\_mk}} = 277.150\,\mathrm{mK}$ ($4,00\,^\circ\mathrm{C}$, onde $\alpha_{\mathrm{arr\_bp}}(277.150) = 10.000\,\mathrm{bp} = 1,0000\times$):
+\begin{equation}
+    \tau_{\mathrm{remaining\_ttl\_ms}}(t + \Delta t_{\mathrm{ms}}) = \tau_{\mathrm{remaining\_ttl\_ms}}(t) - \left\lfloor \frac{\alpha_{\mathrm{arr\_bp}}\bigl(T_{\mathrm{pantry\_mk}}(t)\bigr) \cdot \Delta t_{\mathrm{ms}} + r_{\mathrm{ttl}}(t)}{10.000} \right\rfloor.
+    \label{eq:l2-arrhenius-ttl}
+\end{equation}
+A $T_{\mathrm{pantry\_mk}} = 287.150\,\mathrm{mK}$ ($14,0\,^\circ\mathrm{C}$ com $Q_{10} = 2,5$), $\alpha_{\mathrm{arr\_bp}} = 25.000\,\mathrm{bp}$ ($2,50\times$ a velocidade do relógio biológico); se a temperatura entrar na zona de perigo bacteriano acima de $281.150\,\mathrm{mK}$ ($8,0\,^\circ\mathrm{C}$) por mais tempo que a janela de segurança do cultivar, \texttt{spoilage\_hazard\_bp} escala rumo a $10.000\,\mathrm{bp}$.
+
+\subsection{Como a Camada 2 Resolve o ``Desvio Espontâneo de Fim de Semana'' Sem Vigilância}
+
+Nos Diálogos~4 e~5, o Conselho propôs um teste decisivo da liberdade humana: suponha que quarenta vizinhos normalmente buscam pão francês ou pão de fermentação natural na manhã de sábado, e uma tarde ensolarada de sexta-feira inspira vinte deles a subir espontaneamente a serra (para a Cantareira, Parelheiros ou a Serra do Mar) no fim de semana. Como o assentamento evita que vinte pães virem desperdício alimentar na Camada~1 \textit{sem} transformar a Camada~6 em um gerenciador corporativo intrusivo de agendas que importuna moradores com notificações \textit{push} (\textit{``Confirme sua vaga de pão de sábado em até 2 horas ou perca sua fornada!''}) nem rastreia o GPS dos celulares?
+
+A Camada~2 e \textit{A Despensa} resolvem isso termodinamicamente por meio de \textbf{Disparo por Consumo Gravimétrico} e \textbf{Arrendamentos de Intenção de Retirada Autoexpiráveis de Curta Duração} (\texttt{AnonymousAppetiteLeaseV50}):
+\begin{enumerate}
+    \item \textbf{Emissão de Lease Acionada por Consumo Real:} A produção de curto prazo da padaria não é guiada por promessas rígidas de calendário semanal. Em vez disso, \textit{A Despensa} monitora a célula de carga da prateleira doméstica de pão/marmitas $m_{\mathrm{stock\_mg}}(t)$ e a taxa móvel de retirada $\dot{m}_{\mathrm{draw\_mg\_day}}$. Somente quando o consumo físico cruza a curva local de reposição é que \textit{A Despensa} emite um arrendamento anônimo de intenção de retirada na Camada~3 desprovido de identidade via ZK (\texttt{AnonymousAppetiteLeaseV50} com $\mathtt{lease\_ttl\_ms} = 43.200.000\,\mathrm{ms}$ finito [12 horas]).
+    \item \textbf{Modulação Automática por Desvio (\texttt{auto\_throttled\_by\_detour = 1}):} Quando um guardião parte espontaneamente para a serra na manhã de sexta-feira, o consumo físico nas células de carga da cozinha doméstica cai a zero ($\dot{m}_{\mathrm{draw\_mg\_day}} \to 0$). Como a massa na despensa permanece acima do gatilho de reposição---e qualquer \textit{lease} prévio de curto prazo expira silenciosamente em $\mathtt{expiry\_hlc\_ms}$ sem renovação---\textit{A Despensa} marca automaticamente \texttt{auto\_throttled\_by\_detour = 1} e retém o arrendamento de retirada da manhã de sábado. A agenda da Camada~4 da padaria comunitária (\texttt{col-execd}) vê a demanda agregada da coorte na noite de sexta cair de 40 para 20 lotes antes da mistura em massa da madrugada---\textbf{com zero rastreamento de GPS, zero inspeção de agenda e zero notificações insistentes}.
+    \item \textbf{Compartilhamento de Excedente Pré-Deterioração com Vizinhos:} Simultaneamente, se a célula de carga na geladeira do morador ausente detectar $800.000\,\mathrm{mg}$ ($800\,\mathrm{g}$) de verduras frescas (como couve e ora-pro-nóbis) cujo TTL de Arrhenius ($\tau_{\mathrm{remaining\_ttl\_ms}}$ na Equação~\eqref{eq:l2-arrhenius-ttl}) cruzará sua janela de compartilhamento pré-deterioração ($\mathtt{surplus\_share\_window\_ms} = 86.400.000\,\mathrm{ms}$ [24 horas]) enquanto $\dot{m}_{\mathrm{draw\_mg\_day}} == 0$, a regra permanente da Camada~5 de \textit{A Despensa} publica automaticamente uma oferta anônima de excedente no Anel~$R_1$ (\texttt{L3SurplusOffer}) para que a Despensa de uma vizinha resgate as verduras antes que apodreçam em resíduo da Camada~1.
+\end{enumerate}
+
+\section{Telemetria de \textit{A Oficina}: Ciclos Duráveis Agnósticos ao Calendário e Arrendamentos de Custódia (\texttt{D5})}
+\label{sec:l2-workshop-durable-telemetry}
+
+Em contraste com \textit{A Despensa}, uma ferramenta física na lente \textbf{\textit{A Oficina}} (\texttt{Scenario Alpha: Fab Lab}, \texttt{Scenario Beta: Transit Depot}, \texttt{Scenario Eta: Sawmill}) é regida por \textbf{ciclos discretos de uso agnósticos ao calendário}. Seu gêmeo de Camada~2 (\texttt{WorkshopDurableToolTwinV50}, Listagem~\ref{lst:l2-pantry-workshop-bakery}) ignora o decaimento de calendário do relógio de parede ($\mathrm{d}\tau_{\mathrm{ttl}}/\mathrm{d}t_{\mathrm{idle}} = 0$) e integra quatro grandezas mecânicas durante arrendamentos ativos de custódia:
+\begin{itemize}
+    \item \textbf{Duração Acumulada Ativa Sob Carga (\texttt{cumulative\_use\_ms}):} Incrementada apenas quando a corrente do fuso ou motor excede o limiar em vazio $I_{\mathrm{load\_ma}} > I_{\mathrm{idle\_ma}}$.
+    \item \textbf{Trabalho Mecânico e Contagem de Ciclos (\texttt{cumulative\_cycles}, \texttt{work\_integral\_uj}):} Conta golpes discretos de prensa, atuações de relé, ciclos de carga-descarga de bateria ou rotações de fuso por meio de encoders Hall ou ópticos.
+    \item \textbf{Desgaste Direto de Ferramenta e Deriva de Calibração (\texttt{cutter\_wear\_um}, \texttt{wear\_index\_bp}):} Medidos por checagens automatizadas de batimento com apalpador pós-trabalho (\texttt{Scenario Alpha}) ou deslocamento harmônico em FFT piezoelétrica ($\mathrm{BPFO}$ na Equação~\eqref{eq:l2-stage3-fft}). Quando $\mathtt{wear\_index\_bp} \ge 8.500\,\mathrm{bp}$ ($85,0\%$), a Camada~2 sinaliza \texttt{calibration\_or\_sharpening\_due = 1}, gerando uma tarefa de afiação na Camada~4 ou uma troca métrica de 5 minutos.
+\end{itemize}
+
+\section{Telemetria da \textit{Padaria de Duplo Loop}: Escoamento de Prateleira 85\% Básicos / 15\% \textit{Montage} (\texttt{D4})}
+\label{sec:l2-dual-loop-bakery-telemetry}
+
+No Diálogo~4 (\texttt{CCI-2}, \texttt{CCI-3}), o Conselho do Horizonte formalizou a \textbf{Arquitetura da Padaria de Duplo Loop} (\texttt{Scenario Gamma}, espelhada nas Cozinhas Solidárias paulistanas):
+\begin{itemize}
+    \item \textbf{Loop 1 (Governança de Membros do Nó, $N_s$):} O peso de voto $V_i(t) = 1 + R_i(t)$ dentro da guilda da padaria pertence estritamente aos $N_s$ padeiros ativos ($N_s = 5$), jamais aos $N_p = 500$ consumidores de pão do bairro.
+    \item \textbf{Loop 2 (Demanda Sem Vigilância e Validação Física na Camada~2):} Os $N_s$ padeiros dedicam \textbf{$8.500\,\mathrm{bp}$ ($85\%$) da capacidade de agenda de forno da Camada~4} aos itens básicos verificados da vizinhança---como o pão francês crocante de miolo macio (\texttt{CrispyFluffyFrenchBreadRecipeV50}, além de opção sem glúten com farinha de arroz e polvilho doce) respondendo aos vetores agregados de demanda \texttt{AnonymousAppetiteLeaseV50}---e reservam \textbf{$1.500\,\mathrm{bp}$ ($15\%$) da capacidade para a \textit{montage} composicional da Dra.\ Sofia (\texttt{Dr\_Sofia})} (experimentos culinários não solicitados, como pães de milho crioulo com missô ou focaccia de fermentação selvagem).
+\end{itemize}
+
+Como os padeiros sabem se um experimento não solicitado de $15\%$ de \textit{montage} ressoou com o bairro sem forçar moradores a preencher pesquisas de marketing ou rastrear identidades individuais no balcão de pão? \textbf{Telemetria Gravimétrica de Escoamento na Prateleira de Retirada na Camada~2:}
+\begin{enumerate}
+    \item Cada nicho de resfriamento e retirada da padaria é construído ao redor de uma cuba padrão inoxidável \textbf{Gastronorm GN~1/1 ($530 \times 325\,\mathrm{mm}$)} apoiada sobre uma célula de carga em ponte de Wheatstone calibrada de 24 bits ($\pm 500\,\mathrm{mg}$ de resolução) pareada com uma sonda PT100 ambiente de resfriamento.
+    \item Quando uma padeira dispõe 12 pães experimentais de milho crioulo com missô ($m_{\mathrm{initial\_mg}} = 9.600.000\,\mathrm{mg}$ [$9,6\,\mathrm{kg}$]) na prateleira de \textit{Montage} às \texttt{07:30}, o \texttt{col-sensord} registra o \textit{timestamp} da fornada e a massa inicial.
+    \item À medida que os vizinhos passam pela Cozinha Solidária e retiram livremente pães ou metades sob $B_{\mathrm{baseline}}$, a célula de carga acompanha a curva física de escoamento de massa $m_{\mathrm{shelf\_mg}}(t)$ e computa a \textbf{Velocidade de Escoamento na Prateleira} ($\mathtt{clearance\_rate\_bp\_per\_hr}$) e a \textbf{Massa Residual de Sobra} ao final da janela de serviço.
+    \item A Camada~3 pareia a exergia exata da fornada do forno (\texttt{uJ} do \textit{shunt} \texttt{INA226} do disjuntor) com a taxa de escoamento na prateleira. Se a fornada de $15\%$ de \textit{montage} esvaziar a prateleira em 90 minutos com desperdício zero (e opcionalmente receber notas anônimas \texttt{MONTAGE\_TASTE\_FEEDBACK} na Camada~6), a Camada~4 expõe a ressonância empírica na \textit{Lente de Ofício da Padaria} para que a guilda vote sob $1 + R_i(t)$ pela promoção da receita ao Registro Permanente de Orquestração.
+\end{enumerate}
+
+\begin{lstlisting}[language=C++,caption={Especificações de registradores da Camada~2 para \textit{A Despensa} (TTL de Arrhenius \& pausa por desvio de fim de semana), \textit{A Oficina} (desgaste por ciclo durável) e \textit{A Padaria de Duplo Loop} (escoamento 85/15) em \texttt{SharedStackRuntime} e \texttt{col-telemetryd}.},label={lst:l2-pantry-workshop-bakery}]
+#pragma once
+#include <cstdint>
+#include <array>
+#include "05_stage3_open_spec_twins.hpp"
+
+namespace collective::layer2 {
+
+/**
+ * @brief Lote de Estoque Perecível Camada 2 que sustenta a Lente "A Despensa" (v5.0).
+ * Remedia a Lacuna SSR-2 em src/stack/shared_stack_runtime.hpp.
+ */
+struct PantryPerishableBatchV50 {
+    uint64_t batch_lot_cid_prefix{0};
+    int64_t  current_mass_mg{0};                   // Massa ao vivo da célula de carga da prateleira (mg)
+    int64_t  rolling_drawdown_mg_per_day{0};       // Taxa de consumo em 24h (0 no desvio p/ serra!)
+    int64_t  replenishment_threshold_mg{500'000};  // Emite lease de retirada L3 apenas se massa <= limiar
+    int64_t  ambient_storage_temp_mk{276'150};     // Leitura RTD cadeia fria (276150 mK = 3,00 C)
+    int64_t  remaining_arrhenius_ttl_ms{432'000'000LL}; // TTL biológico integrado por temperatura (ms)
+    int64_t  surplus_share_window_ms{86'400'000LL};// Ofertar a vizinhos R1 se TTL < 24h & retirada == 0
+    uint32_t ttl_remainder_accum{0};               // Resto submili-s carry-save p/ passo de Arrhenius
+    uint16_t spoilage_hazard_bp{0};                // 0..10000 bp
+    uint8_t  detour_pause_detected{0};             // 1 = Retirada L2 pausada -> modula leases saída
+    uint8_t  r1_surplus_offer_emitted{0};          // 1 = Oferta anônima de excedente publicada
+};
+
+[[nodiscard]] constexpr void StepPantryArrhenius1Hz(
+    PantryPerishableBatchV50& lot,
+    uint32_t arrhenius_accel_bp) noexcept {
+    const uint64_t num = static_cast<uint64_t>(arrhenius_accel_bp) * 1000ULL + lot.ttl_remainder_accum;
+    const int64_t  decay_ms = static_cast<int64_t>(num / 10'000ULL);
+    lot.ttl_remainder_accum = static_cast<uint32_t>(num % 10'000ULL);
+    lot.remaining_arrhenius_ttl_ms =
+        (lot.remaining_arrhenius_ttl_ms > decay_ms) ? (lot.remaining_arrhenius_ttl_ms - decay_ms) : 0;
+    lot.detour_pause_detected = (lot.rolling_drawdown_mg_per_day == 0) ? 1u : 0u;
+    if (lot.detour_pause_detected == 1u &&
+        lot.remaining_arrhenius_ttl_ms <= lot.surplus_share_window_ms &&
+        lot.current_mass_mg > 0) {
+        lot.r1_surplus_offer_emitted = 1u;
+    }
+}
+
+/**
+ * @brief Gêmeo Digital de Ferramenta Durável Camada 2 que sustenta a Lente "A Oficina" (v5.0).
+ * Agnóstico ao calendário: degrada estritamente por ciclos de uso sob carga e desgaste mecânico.
+ */
+struct WorkshopDurableToolTwinV50 {
+    std::array<uint8_t, 32> tool_did_hash;
+    HardwareFleetTier fleet_tier{HardwareFleetTier::kNativeOpenSpec};
+    uint64_t active_custody_lease_cid_prefix{0};
+    int64_t  cumulative_use_ms{0};                 // Incrementado apenas sob carga mecânica
+    int64_t  cumulative_cycles{0};                 // Ciclos discretos de fuso/golpe/carga
+    int64_t  calibration_due_use_ms{360'000'000LL};// 100 horas operacionais entre calibrações
+    int64_t  erc_amortized_per_cycle_uj{35'000'000LL};
+    uint32_t cutter_or_bearing_wear_um{0};         // Batimento medido ou desgaste harmônico FFT (um)
+    uint16_t wear_index_bp{0};                     // >= 8500 bp dispara troca preditiva L4 de 5 min
+    uint8_t  quality_flags{0x02};                  // 0x04=EstágioI, 0x08=EstágioII, 0x02=EstágioIII
+    uint8_t  predictive_swap_queued{0};
+};
+
+/**
+ * @brief Registradores de Escoamento na Prateleira da Padaria validando a divisão 85% Básico / 15% Montage.
+ */
+struct BakeryShelfClearanceRegistersV50 {
+    uint64_t recipe_batch_cid_prefix{0};
+    int64_t  oven_batch_exergy_uj{0};              // Medido pelo shunt INA226 do forno L2 (uJ)
+    int64_t  initial_loaded_mass_mg{0};            // Massa inicial na prateleira Gastronorm GN 1/1 (mg)
+    int64_t  remaining_shelf_mass_mg{0};           // Leitura ao vivo da célula de carga (mg)
+    uint32_t core_pasteurization_temp_mk{368'150}; // Verificada >= 347150 mK letalidade Bigelow
+    uint16_t staple_vs_montage_flag{0};            // 0 = 85% Básico Verificado; 1 = 15% Experimento Montage
+    uint16_t clearance_ratio_bp{0};                // (initial - remaining) * 10000 / initial
+};
+
+} // namespace collective::layer2
+\end{lstlisting}

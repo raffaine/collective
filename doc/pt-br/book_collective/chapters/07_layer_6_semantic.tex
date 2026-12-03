@@ -1,0 +1,440 @@
+\chapter[Camada 6: O Motor Semântico e Lentes de Aplicação]{Camada 6: O Motor de Intenção Semântica e as Lentes Plurais de Aplicação}
+
+A Camada~6 é o lugar onde as pessoas encontram a Pilha. Enquanto as Camadas~4 e~5 (\texttt{col-execd} e \texttt{col-kmsd}) operam como motores cibernéticos determinísticos de execução sobre código de bytes WebAssembly, máscaras de bits de capacidade e inteiros SI de ponto fixo de 64 bits, \textbf{a Camada~6 carrega $100\%$ do fardo do sentido humano}. Ela traduz entre a expressão humana e os registros estruturados da Camada~5; compila modelos prontos e ramificados (\textit{forked}) das Bibliotecas Soberanas para baixo e descompila bloqueios rígidos de máquina para cima em Diferenças Semânticas legíveis por pessoas; hospeda a deliberação local e federada na Ágora; e conduz as decisões ratificadas da comunidade para fora até a Camada~7, a carapaça que encara o mundo legado.
+
+A Camada~6 faz interface estritamente com a Camada~5 abaixo e com a Camada~7 acima (\texttt{CCI-1}). Sob a lei da Adjacência Estrita, ela não altera diretamente o Livro-Contábil Termodinâmico nem o Orquestrador (o \texttt{col-gatewayd} impõe \texttt{HTTP 405 Method Not Allowed} em todos os caminhos de mutação direta às camadas inferiores), e possui zero drivers brutos de hardware. Tudo o que ela sabe sobre o mundo físico chega como registros estruturados assinados criptograficamente ou instantâneos diagnósticos somente de leitura elevados para o seu Grafo Ontológico W3C JSON-LD~1.1 ($\mathcal{G}_{\mathrm{surface}}$).
+
+Em nível de sistema, a Camada~6 é executada pelo \textbf{Daemon Semântico Local de Camada~6} --- composto pelo \texttt{col-commonsd} (o Daemon dos Comuns Semânticos) pareado ao \texttt{col-gatewayd} (o mediador local de capacidades TLS~1.3 na VLAN~30, porta \texttt{:8443}). O Volume Complementar~6 (\textit{Camada~6: O Motor de Intenção Semântica e Lentes Plurais de Aplicação}) desenvolve os esquemas completos em W3C JSON-LD/SHACL e os esboços de telas das lentes nos 25 cenários; este capítulo apresenta a base arquitetural da Camada~6 e suas interconexões através de dois Unix domain sockets estritamente definidos:
+\begin{itemize}
+  \item \textbf{Socket Interno de Governança}\newline
+  \texttt{/run/collective/ipc/l5\_l6.sock}: Conecta o \texttt{col-commonsd} diretamente ao \texttt{col-kmsd} dentro do enclave seguro interno. Por essa fronteira, a Camada~5 entrega ofertas de tarefas, propostas deliberativas, listagens de capacidades e intenções de negociação de tratados federados. Em contrapartida, a Camada~6 envia cédulas assinadas de membros, delegações líquidas, pacotes ratificados de Tratados Ricardianos ($\mathrm{Treaty\_CID}$) e pactos de janelas bilaterais de crédito.
+  \item \textbf{Socket Externo para o Mundo Legado}\newline
+  \texttt{/run/collective/ipc/l6\_l7.sock}: Conecta o \texttt{col-commonsd} para fora, atravessando o corta-fogo interno da DMZ até a VLAN~40, onde opera o \texttt{col-adversaryd}. Por essa fronteira, a Camada~6 transmite instruções para ações voltadas ao mundo legado (aquisições, declarações estatutárias, contratos com fornecedores) e instrumentos jurídicos que revestem tratados ratificados entre nós (Acordos Bilaterais de Ajuda Mútua sob associação civil nos termos do Art.~5º, XVII--XXI da CF/88 e Arts.~53--61 do Código Civil, Contratos Intercooperativos de Serviços Compartilhados em Ato Cooperativo sob o Art.~79 da Lei~5.764/1971 e servidões ambientais ou de passagem vinculadas a TTCs e RPPNs sob as Leis~13.465/2017 e~9.985/2000). Em retorno, a Camada~7 encaminha documentos recebidos do mundo legado (notas fiscais, notificações judiciais, correspondência regulatória) para o duto de ingresso não confiável da Camada~6.
+\end{itemize}
+
+A Camada~6 é também a única camada na qual uma máquina --- especificamente, um modelo local de linguagem --- interpõe-se diretamente entre as pessoas e sua própria governança. Uma proposta mal traduzida pode converter-se em norma vinculante, um resumo enviesado pode conduzir um debate e uma instrução adversária injetada pode se passar por uma decisão. Toda a arquitetura da camada organiza-se, portanto, em torno de uma única regra fundante: \textit{a máquina auxilia, as pessoas elaboram e somente pessoas assinam}.
+
+Rascunhos anteriores descreviam a Camada~6 como a interface que um dia seria ``a única interface de que a humanidade precisaria para interagir com o mundo''. Essa pretensão fica decisivamente retirada. A Camada~6 é a interface da comunidade com sua própria infraestrutura e governança. O solo, as assembleias, o ofício manual e a companhia humana não mediada continuam sendo os modos primários pelos quais as pessoas encontram o mundo vivo; a Camada~6 serve a eles e jamais deve substituí-los. À medida que sistemas legados recuam, a Camada~7 encolherá, mas a Camada~6 permanecerá como uma ferramenta convivial entre muitas, projetada sob a lei da \textbf{Libertação Zero-Stat} para tirar o ser humano \textit{para fora} da tela e devolvê-lo à lareira física, à horta agroflorestal ou à oficina em menos de trinta segundos.
+
+\section{Camada 6 como Daemon Semântico Semelhante ao HTTP vs.\ Lentes Plurais de Aplicação}
+\label{sec:l6-http-lenses}
+
+\subsection{A Analogia do HTTP: Um Único Daemon Semântico Local, Muitas Lentes Especializadas}
+
+Um princípio fundador da arquitetura v3.2 do Conselho do Horizonte (\texttt{D5}, \texttt{D7}, \texttt{CCI-3}) é a \textbf{Analogia do HTTP para a Camada~6}: assim como o HTTP não é ``um único site gigante para governar todos os outros'', mas um protocolo compartilhado de camada de aplicação sobre o qual operam milhões de sítios distintos, \textbf{a Camada~6 não é um superaplicativo monolítico nem uma casca única de sistema operacional}. A Camada~6 é um protocolo semântico e uma fronteira de compilação e descompilação:
+\begin{enumerate}
+  \item \textbf{Daemon Semântico Local Único (\texttt{col-commonsd} + \texttt{col-gatewayd}):} Mantém o Grafo Ontológico W3C JSON-LD~1.1 soberano do nó ($\mathcal{G}_{\mathrm{surface}}$) e detém a única conexão de socket descendente com a Camada~5 (\path{/run/collective/ipc/l5_l6.sock}). Mesmo quando uma única casa ou lote urbano em São Paulo abriga múltiplos nós sobrepostos de Camada~5 --- uma Lareira Doméstica $N_s=4$, um Estúdio Solo $N_s=1$ e uma Bancada de Fabricação $N_s=1$ envolvidos por um Nó Envolvente da Casa --- todos os dispositivos no lote falam com esse único Daemon Semântico local de Camada~6, que roteia intenções assinadas para o espaço de nomes correspondente no \texttt{col-kmsd}.
+  \item \textbf{Constelação Aberta de Lentes de Aplicação ($\mathcal{L}_a : \mathcal{G}_{\mathrm{surface}} \to \mathcal{V}_a$):} Lentes de Aplicação jamais abrem sockets diretamente para as Camadas~1--5. Em vez disso, cada lente embarca um manifesto declarativo de capacidades (\texttt{AppCapabilityManifestV1} / \texttt{granted\_rbac\_mask}), consulta Enquadramento JSON-LD escopado por tópico (\texttt{/api/v1/l6/frame?lens=pantry|workshop|hearth|forge\_studio}) e introspecção de formas SHACL (\texttt{/api/v1/l6/shacl/<intent\_type>}), submetendo compromissos assinados por humanos através do daemon local.
+\end{enumerate}
+
+\subsection{\textit{A Despensa} vs.\ \textit{A Oficina} vs.\ \textit{A Padaria} vs.\ \textit{Cenário Zero}}
+
+Agrupar perecíveis e ferramentas duráveis em uma única ``interface genérica de inventário'' oculta dois regimes termodinâmicos incompatíveis nas Camadas~1--3. A Constelação separa, portanto, quatro Lentes de Aplicação nucleares através de ontologias físicas distintas (Tabela~\ref{tab:l6-lens-taxonomy}):
+
+\begin{table}[htbp]
+\centering
+\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{|p{0.20\textwidth}|p{0.24\textwidth}|p{0.25\textwidth}|p{0.25\textwidth}|}
+\hline
+\textbf{Lente de Camada 6} & \textbf{Regime Termodinâmico L1--L3} & \textbf{Predicados JSON-LD Nucleares} & \textbf{Compilação Descendente L5/L4/L3} \\
+\hline
+\textbf{1.\ \textit{A Despensa}} (Lente do Lar e do Núcleo) & \textbf{Entropia Biológica Perecível} (curvas TTL de Arrhenius, cadeia fria $275.150\text{--}277.150\,\mathrm{mK}$). & \texttt{pantry:StockLot}, \texttt{pantry:expiryHlcMs}, \texttt{pantry:spoilageHazardBp}, \texttt{pantry:surplusShareWindowMs}. & Emite vetores de apetite sem IDs via ZK, concessões autoexpiráveis de retirada (\texttt{AnonymousAppetiteLeaseV50}) e ofertas de excedente no Anel~$R_1$. \\
+\hline
+\textbf{2.\ \textit{A Oficina}} (Lente do Paiol de Ferramentas --- Cenário~$\alpha$) & \textbf{Ciclos Mecânicos Duráveis} (desgaste de Archard e Palmgren-Miner agnóstico ao calendário). & \texttt{workshop:ToolAsset}, \texttt{workshop:cumulativeUseMs}, \texttt{workshop:wearIndexBp}, \texttt{workshop:fleetTier} ($1\dots 3$). & Verifica VCs \texttt{BBS+} de capacidade do Cenário~$\kappa$, trava concessões de custódia na L3 e agenda retrofits Estágio~I$\to$III ou trocas métricas. \\
+\hline
+\textbf{3.\ \textit{A Padaria / Lareira}} (Lente Culinária --- Cenário~$\gamma$) & \textbf{Transformação Térmica Estequiométrica} (Bigelow $F_0 \ge 347.150\,\mathrm{mK}$). & \texttt{hearth:RecipeBatch}, \texttt{hearth:stapleAllocationBp} (\texttt{8500}), \texttt{hearth:montageAllocationBp} (\texttt{1500}). & Funde apetite coletivo da L3 + leitura de prateleira na L2; agenda \textbf{85\% itens básicos / 15\% \textit{montage}} sob voz da guilda $N_s$. \\
+\hline
+\textbf{4.\ \textit{Cenário Zero}} (Lente do \textit{Estúdio da Forja} e GTs) & \textbf{Especificação Digital Autopoiética + Pegada L1/L2 Leve} (\texttt{mW}/\texttt{uJ} de servidor, $\ge 8.000\,\mathrm{bp}$ reúso de calor). & \texttt{zero:SoftwareArtifact}, \texttt{zero:AppCapabilityManifest}, \texttt{zero:dormantEquilibriumFlag}. & Executa ciclo BPMN Khronos L4--L6 em 5 fases; desperta do \textbf{Equilíbrio Dormente} mediante diferenças de \textbf{Desvio de Substrato} da L2. \\
+\hline
+\end{tabular}
+\caption{Taxonomia Termodinâmica das Lentes Nucleares de Aplicação da Camada 6 Servidas pelo \texttt{col-commonsd}.}
+\label{tab:l6-lens-taxonomy}
+\end{table}
+
+\subsection{Captura Local de Necessidades Sem Vigilância, Absorção de Desvios de Fim de Semana e a Padaria de Duplo Laço}
+
+Nos Diálogos~\texttt{D4} e~\texttt{D5}, surge um risco físico clássico de coordenação: suponha que quarenta vizinhos expressem afinidade pelo pão francês artesanal ou pão de fermentação natural de sábado, e uma manhã ensolarada inspire metade deles a subir espontaneamente a Serra da Cantareira ou descer rumo ao litoral. Um cronograma rígido assa vinte filões de desperdício alimentar na Camada~1; inversamente, perturbar moradores com alertas de confirmação na sexta-feira à tarde transforma a Camada~6 de volta em um gerenciador ansioso de agendas corporativas.
+
+\textit{A Despensa} e \textit{A Padaria / Lareira} resolvem esse impasse por meio da \textbf{Arquitetura da Padaria de Duplo Laço}:
+\begin{itemize}
+  \item \textbf{Laço 1 (Governança Escopada do Ofício, $N_s$):} O peso de voto $V_i(t) = 1 + R_i(t)$ dentro do nó da padaria pertence exclusivamente aos $N_s$ padeiros ativos; os $N_p$ moradores consumidores de pão jamais votam sobre hidratação de fermento ou gestão do forno.
+  \item \textbf{Laço 2 (Demanda Sem Vigilância e Absorção de Desvio Espontâneo de Fim de Semana, $N_p$):} Os lares acompanham ritmos alimentares e retiradas de estoque localmente dentro de \textit{A Despensa}. Somente quando o estoque físico da prateleira ou geladeira cruza sua curva de reposição é que \textit{A Despensa} emite uma concessão curta de intenção de retirada (\texttt{lease\_ttl\_ms = 43200000} [12 horas]), da qual o \texttt{col-kmsd} local remove todos os DIDs pessoais por meio de prova ZKP de pertencimento em anel \texttt{BBS+} antes de publicar \texttt{AnonymousAppetiteLeaseV50} na Camada~3. Se uma família viaja espontaneamente para a serra ou praia, as retiradas da prateleira na Camada~2 pausam automaticamente e qualquer concessão não renovada expira silenciosamente em \texttt{expiry\_hlc\_ms} --- \textbf{modulando a demanda da padaria com zero rastreamento por GPS, zero vigilância de calendário e zero notificações insistentes}.
+  \item \textbf{A Divisão 85\% Itens Básicos / 15\% \textit{Montage}:} O escalonador de Camada~4 da padaria combina o apetite anônimo do grupo na Camada~3 com as células de carga das prateleiras de retirada da Camada~2, dedicando $8.500\,\mathrm{bp}$ ($85\%$) da capacidade do forno a itens básicos verificados (pão francês crocante de miolo macio, broas e pães do cotidiano) e reservando $1.500\,\mathrm{bp}$ ($15\%$) para experimentos culinários livres de \textit{montage} validados organicamente pelo esvaziamento das bandejas e por notas anônimas opcionais de sabor.
+\end{itemize}
+
+\subsection{Compilador Societal Descendente, Localização SI na Borda Humana e Descompilador Ascendente de Diferença Semântica}
+
+Como as Camadas~2, 3 e~4 executam estritamente em inteiros SI de ponto fixo de 64 bits (\texttt{CCI-6}) enquanto as Camadas~4 e~5 operam sobre representações formais de máquina (\texttt{CCI-1}), a Camada~6 realiza compilação societal bidirecional (Volume Complementar~6, Capítulos~2 e~3):
+\begin{enumerate}
+  \item \textbf{O Compilador Societal Descendente ($\Pi_{\mathrm{down}} : \text{Intenção Humana L6} \to \text{AST de Política L5} \to \text{BPMN/WASM L4}$) e Localização SI na Borda:} Uma padeira pode informar $78\%$ de hidratação no fermento natural; um carpinteiro experiente em obra paulistana pode medir madeira reaproveitada em bitolas vernaculares (``caibro 5x6'', ``sarrafo 2,5x5'' ou conexões de ``meia polegada''); uma cozinheira pode seguir uma receita em ``xícaras de chá (240 mL)'', ``colheres de sopa (15 mL)'' ou graus Celsius ($74{,}0\,^\circ\mathrm{C}$); ou um técnico de acústica pode pensar em decibéis ($42{,}0\,\mathrm{dBA}$ segundo a \texttt{ABNT NBR 10151}). A Lente de Aplicação acolhe expressões culturais e artesanais na borda humana e as normaliza deterministicamente em inteiros SI canônicos de 64 bits (\texttt{7.800 bp}, \texttt{50.000 um x 60.000 um}, \texttt{12.700 um}, \texttt{347.150 mK}, \texttt{420 cB}) antes do Estágio~4 de Leitura Determinística de Conferência, que exibe \textit{tanto} a expressão humana localizada quanto o compromisso SI canônico exato (\texttt{"Manter temp. interna >= 74,0 C (347.150 mK) por 120 s (120.000 ms)"}). Quando um guardião bifurca um projeto pronto das Bibliotecas Soberanas, o \texttt{col-commonsd} calcula o delta da AST contra \texttt{parentBlueprintCid} e compila para baixo apenas o delta ratificado através de \path{l5_l6.sock}.
+  \item \textbf{O Descompilador Ascendente de Diferença Semântica ($\Pi_{\mathrm{up}}^{\mathrm{diff}} : \text{Bloqueio L4} \to \text{Escalonamento L5} \to \text{Diferença Semântica L6}$):} Sempre que a Camada~4 (\texttt{col-execd}) esbarra em um limite insolúvel e escalona um quadro binário \texttt{UpwardYieldPacketV31} pela Camada~5 até \path{l5_l6.sock}, o \texttt{col-commonsd} descompila o estado dos registradores da máquina em um \textbf{Cartão de Diferença Semântica de Camada~6} compreensível por pessoas em quatro classes canônicas: (a) \textit{Desvio de Substrato} (\texttt{SUBSTRATE\_DRIFT\_ADAPTER\_REQUIRED}, despertando um grupo de trabalho dormente do Cenário~Zero para construir adaptador para um novo chip sensor de Camada~2); (b) \textit{Disputa de Concessão do Nó Envolvente} (\texttt{ENVELOPE\_LEASE\_CONTENTION}, oferecendo enfileirar um corte CNC de $750\,\mathrm{cB}$ ou atestar o fechamento da capota acústica de $-350\,\mathrm{cB}$); (c) \textit{Precedente de Jurisprudência em Caminho Lento} (\texttt{UNMAPPED\_POLICY\_CONFLICT}, compilando a votação ratificada em um desempate inteiro permanente na Camada~4); e (d) \textit{Lacuna Verdadeira de Hardware de Nível~3} (\texttt{TRUE\_CONSTRAINT\_HARDWARE\_GAP}, apontando em unidades SI exatas qual capacidade fria ou de forno está ausente).
+\end{enumerate}
+
+\section{Princípios de Projeto}
+
+Os seguintes princípios regem todas as operações da Camada~6 e do \texttt{col-commonsd}:
+\begin{itemize}
+  \item \textit{Autoria humana.} Todo registro que ingressa na Camada~5 é redigido e assinado por um ser humano. A máquina pode rascunhar; nunca assina e nunca submete em nome de ninguém.
+  \item \textit{Leitura de conferência antes da assinatura.} Uma pessoa só assina após visualizar uma renderização em linguagem simples gerada deterministicamente a partir da exata carga estruturada que está prestes a assinar.
+  \item \textit{Fundamentado ou silencioso.} Explicações geradas precisam citar os registros da Camada~5 nos quais se apoiam. Uma afirmação sem fonte criptográfica verificável jamais é exibida.
+  \item \textit{Determinístico onde a segurança importa.} Alertas críticos de segurança utilizam redação fixa e testada, jamais texto gerado dinamicamente.
+  \item \textit{Degradação graciosa.} Toda função de governança, deliberação e tradução permanece plenamente utilizável sem um modelo de linguagem.
+  \item \textit{Privacidade por construção.} A Camada~6 renderiza os próprios registros de cada pessoa para essa pessoa e os agregados públicos para todos. Jamais monta um grafo de quem confia, delega ou vota com quem.
+  \item \textit{Pluralidade.} Vocabulários, interfaces e formatos deliberativos podem ser adaptados às línguas, tradições e culturas de cada Nó, sem colonialismo ontológico.
+  \item \textit{O direito ao espaço não mediado.} Qualquer conversa, conselho ou assembleia pode ocorrer sem processamento por máquina, transcrição ou captura digital.
+  \item \textit{Camuflagem semântica mundana na fronteira legada.} Todas as instruções enviadas para fora através de \texttt{/run/collective/ipc/l6\_l7.sock} precisam traduzir a terminologia soberana interna para expressões jurídicas cooperativas e associativas rotineiras, protegendo o Nó contra exposição regulatória e consolidação jurídica.
+\end{itemize}
+
+\section{Posição na Pilha}
+
+\subsection{Interfaces}
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{|p{0.22\textwidth}|p{0.70\textwidth}|}
+\hline
+\textit{Direção} & \textit{Conteúdo} \\
+\hline
+Camada~5 para Camada~6 & Ofertas de tarefas para Guardiões elegíveis; alertas com público já definido; decisões com registros de justificativa; propostas em deliberação; apurações públicas e votos de delegados; estatuto pessoal, delegações e recibos de cédulas de cada pessoa; descrições estruturadas da infraestrutura necessárias para explicação; designações sob o Protocolo de Recusa; intenções deliberativas de tratados entre nós; anúncios federados de capacidade ($\mathcal{A}$) e propostas bilaterais de janela de crédito pelos Anéis de Confiança ($R_2 \dots R_6$). \\
+\hline
+Camada~6 para Camada~5 & Propostas assinadas; cédulas; delegações e revogações; aceites de tarefas; impugnações e recursos; autodeclarações de capacidade e licença-cuidado; depoimentos de audiências, inclusive de não membros; registros de justificativa e respostas a eles; pacotes ratificados de Tratados Ricardianos ($\mathrm{Treaty\_CID}$) vinculando pactos em prosa, esquemas JSON-LD e invariantes BPMN; negociações bilaterais de janela de crédito $[-C_{u \to v}, +C_{v \to u}]$. \\
+\hline
+Camada~6 para Camada~7 & Instruções para ações voltadas ao mundo legado derivadas de decisões ratificadas (aquisições, contratos comerciais, registros societários, declarações fiscais); diretivas de execução de instrumentos jurídicos bilaterais (Acordos Bilaterais de Ajuda Mútua sob CF/88 Art.~5º, XVII--XXI e CC Arts.~53--61; Contratos de Serviços Compartilhados em Ato Cooperativo sob Art.~79 da Lei~5.764/1971; Servidões Ambientais e de Passagem em TTC/RPPN sob Leis~13.465/2017 e~9.985/2000) revestindo Tratados Ricardianos ($\mathrm{Treaty\_CID}$), higienizadas pela Camuflagem Semântica Mundana. \\
+\hline
+Camada~7 para Camada~6 & Documentos e mensagens legadas (notas fiscais, minutas contratuais, correspondência, notificações judiciais e intimações regulatórias), tratados integralmente como entrada não confiável entregue por \texttt{/run/collective/ipc/l6\_l7.sock}. \\
+\hline
+\end{tabular}
+\caption{O que atravessa as fronteiras da Camada~6.}
+\label{tab:l6-interfaces}
+\end{table}
+
+\subsection{O Que a Camada 6 Não Faz}
+
+A Camada~6 não lê telemetria bruta nem identificadores de dispositivos, não explica o Orquestrador inspecionando-o diretamente e não apura votos nem armazena identidade. As chaves criptográficas de uma pessoa vivem exclusivamente em um dispositivo físico controlado por ela, e a assinatura criptográfica ocorre ali. A Camada~6 fornece a interface de apresentação para esse dispositivo, mas jamais detém chaves privadas. Quando a Camada~6 explica por que um fluxo de irrigação mudou, está renderizando um alerta e uma justificativa que a Camada~5 enviou para cima, e não inspecionando a Camada~4 ou consultando sensores físicos.
+
+\subsection{O Modelo Semântico, Ontologias Plurais e Sua Proveniência}
+
+Para explicar eventos em termos humanos, a Camada~6 mantém um modelo semântico que vincula conceitos como ``Estufa~B'', ``abastecimento de verduras de inverno'' e ``Bomba~3'', bem como as relações entre eles --- por exemplo, que a Estufa~B fornece um quinto das hortaliças de inverno da comunidade. Todo fato nesse modelo chega como descrição estruturada vinda da Camada~5. O modelo não contém telemetria bruta, endereços MAC ou IP físicos, nem nada que a Camada~5 não tenha fornecido explicitamente.
+
+O modelo é expresso em JSON-LD \parencite{w3c2020jsonld}, permitindo que cada Nó publique seu próprio vocabulário enquanto o mapeia a um pequeno núcleo comum necessário à interoperabilidade. Evita-se raciocínio ontológico pesado em hardware de borda. Mais importante ainda, rejeita-se por princípio uma ontologia única abrangente --- o \textit{colonialismo ontológico} em que quem define as colunas da planilha determina tudo o que pode ser dito. A Camada~6 suporta, por isso, múltiplos Grafos Nomeados (\textit{Named Graphs}) sobrepostos sobre os mesmos fatos físicos: um curso d'água da Bacia do Alto Tietê ou da Serra do Mar pode ser descrito ao mesmo tempo como fonte de irrigação em mililitros por segundo em um vocabulário agronômico e, sem que uma descrição apague ou subjugue a outra, como corpo vivo sagrado e parente comunitário na ontologia \textbf{\textit{Tekoha} / \textit{Nhandereko}} Guarani Mbya (viva nas Terras Indígenas do Jaraguá, em Tenondé Porã / Parelheiros e no litoral sul de São Paulo) ou nos \textbf{saberes quilombolas e caiçaras do Vale do Ribeira}, nos quais roças de coivara regenerativa, mutirões de troca de dias, sementes crioulas e árvores-mãe carregam direitos próprios e poder vinculante de veto no compilador (Cenário~$\eta$ e Cenário~$\psi$). Vocabulários são objetos governados: são adotados e emendados através da Camada~5, cada qual com seu registro de justificativa.
+
+\section{Tradução}
+
+\subsection{Das Pessoas para a Camada 5: Rascunho, Leitura de Conferência, Assinatura}
+
+Todo registro que uma pessoa envia para a Camada~5 segue a mesma sequência:
+\begin{enumerate}
+  \item A pessoa expressa sua intenção em qualquer língua ou modalidade suportada: texto digitado, fala, formulário em papel transcrito por um acompanhante ou tela estruturada.
+  \item Um modelo rascunhador converte a intenção em uma carga estruturada do tipo que a Camada~5 espera, como uma proposta, delegação, recurso, autodeclaração ou pacto de tratado entre nós. Para propostas que alteram fluxos operacionais, Guardiões com as habilidades pertinentes podem refinar o BPMN resultante, conforme descreve o Capítulo~6; saber desenhar BPMN nunca é exigido para participar.
+  \item Se a intenção estiver ambígua, o modelo rascunhador para e pede esclarecimento. Ele não adivinha. Ambiguidades não resolvidas são encaminhadas a um intérprete humano.
+  \item A carga estruturada é renderizada de volta para a pessoa em linguagem simples por um renderizador determinístico: gabaritos fixos guiados diretamente pelos campos da carga, e não por um modelo de linguagem. A leitura de conferência (\textit{read-back}) exibe, portanto, exatamente o que será assinado, e não o que o modelo acredita ter escrito.
+  \item A pessoa confirma, edita ou abandona o rascunho. A confirmação consiste em uma assinatura Ed25519 gerada no próprio dispositivo de hardware da pessoa.
+  \item A carga assinada é despachada para a Camada~5 com um marcador verificado de proveniência (Seção~\ref{sec:l6-provenance}).
+\end{enumerate}
+A leitura determinística de conferência é a salvaguarda arquitetural mais vital da Camada~6. Ela defende contra erro de modelo, desvio semântico e injeção de comandos (\textit{prompt injection}) igualmente, porque nada alcança a Camada~5 sem que quem assina tenha verificado o conteúdo renderizado diretamente a partir da própria carga estruturada.
+
+\subsection{Da Camada 5 para as Pessoas: Classes de Renderização}
+
+Nem tudo o que a Camada~5 envia para cima deve passar por um modelo de linguagem. A Tabela~\ref{tab:l6-render} define três classes de renderização.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{|p{0.22\textwidth}|p{0.34\textwidth}|p{0.34\textwidth}|}
+\hline
+\textit{Classe} & \textit{Exemplos} & \textit{Renderização} \\
+\hline
+Crítica de segurança & Evacuação, incêndio, enchente, vazamento de gás, contaminação hídrica & Gabaritos fixos, pré-traduzidos para todas as línguas suportadas e testados em simulados. Zero intervenção de modelo de linguagem. \\
+\hline
+Rotineira & Ofertas de tarefas, avisos de decisão, prazos, recibos de entrega & Gabaritos fixos, com detalhamento opcional por modelo apenas sob solicitação. \\
+\hline
+Explicativa & Por que um fluxo mudou; resumos de propostas, registros de justificativa e pactos de tratados & Geração ancorada por recuperação (RAG), citando exatamente os registros de Camada~5 utilizados. Afirmações sem citação são suprimidas. \\
+\hline
+\end{tabular}
+\caption{Classes de renderização para conteúdos vindos da Camada~5.}
+\label{tab:l6-render}
+\end{table}
+
+A geração explicativa recupera primeiro os registros pertinentes da Camada~5 e gera o texto estritamente a partir deles \parencite{lewis2020rag}. Cada frase gerada aponta diretamente para seus registros criptográficos de origem, e quem lê pode sempre inspecionar a carga estruturada subjacente.
+
+\subsection{Proveniência do Texto}
+\label{sec:l6-provenance}
+
+Todo trecho de texto exibido na Camada~6 carrega um de quatro marcadores de proveniência, apresentado de modo proeminente na interface:
+\begin{itemize}
+  \item \texttt{human\_authored}: redigido diretamente por uma pessoa e assinado com sua chave privada;
+  \item \texttt{machine\_drafted\_human\_approved}: rascunhado por um modelo, verificado via leitura determinística de conferência e assinado por uma pessoa;
+  \item \texttt{machine\_generated}: produzido autonomamente por um modelo de linguagem e não aprovado por uma pessoa, como explicações contextuais e resumos de debates;
+  \item \texttt{system\_authenticated}: emitido pela Camada~5 e assinado criptograficamente, como alertas, decisões ratificadas e apurações oficiais de votos.
+\end{itemize}
+Conteúdo autenticado pelo sistema é assinado criptograficamente pelo \texttt{col-kmsd}, impedindo que qualquer participante ou ator hostil forje uma notificação oficial de conselho.
+
+\subsection{Línguas, Dialetos e Tradição Oral}
+
+Modelos de linguagem têm maior desempenho nas línguas e registros mais frequentes em seus acervos de treinamento e menor desempenho em línguas originárias, falares regionais e tradições orais. A Camada~6 compensa essa assimetria de quatro maneiras. Cada Nó mantém um vocabulário controlado que mapeia seus próprios termos caipiras, paulistanos, quilombolas, caiçaras e expressões Guarani Mbya (\textit{Tekoha} / \textit{Nhandereko}) ao esquema nuclear compartilhado. Comunidades podem ajustar localmente seus modelos em acervos aprovados --- como falas gravadas, atas locais de conselhos e histórias orais --- somente mediante consentimento explícito daqueles cujas palavras são utilizadas. Contribuições faladas são transcritas e mostradas de volta para confirmação física antes de ingressarem em qualquer registro de governança. Por fim, intérpretes humanos (inclusive em Guarani Mbya e Libras) são tratados como participantes de primeira classe na Ágora, e não como remendo tardio.
+
+\subsection{Quando a Tradução Falha ou É Contestada}
+
+Qualquer membro pode contestar formalmente uma renderização de máquina, seja um resumo de debate que distorceu uma divergência minoritária, seja uma explicação que interpretou mal uma decisão de conselho. Uma renderização contestada recebe imediatamente etiqueta de disputa em todas as interfaces, e o registro estruturado subjacente da Camada~5 prevalece sempre sobre qualquer texto renderizado. Disputas de tradução e falhas sistemáticas alimentam diretamente o fluxo de avaliação de modelos descrito na Seção~\ref{sec:l6-models}.
+
+\section{Os Modelos de Linguagem}
+\label{sec:l6-models}
+
+\subsection{Executando em Hardware Reaproveitado}
+
+A Camada~6 executa modelos de linguagem pequenos e eficientes, comprimidos para caber dentro dos limites de memória de hardware de borda garimpado e de segunda vida. A quantização pós-treinamento (como GPTQ e AWQ de 4 bits e 3 bits) reduz várias vezes a pegada de memória preservando a qualidade essencial de raciocínio e síntese \parencite{frantar2023gptq}. Uma implantação típica aloca um modelo compacto (3B a 7B parâmetros) em estações locais da comunidade para rascunho ágil e transcrição de voz, e um modelo quantizado um pouco maior (13B a 30B parâmetros) no servidor principal do assentamento para explicação ancorada em recuperação. A latência de inferência mede-se em segundos e não em milissegundos, e a interface é explicitamente estruturada para acolher ritmos deliberativos assíncronos em vez de mensagens instantâneas compulsivas.
+
+\subsection{Inferência como Dispêndio de Exergia}
+
+Toda inferência de modelo consome eletricidade física. A Camada~6 opera dentro de uma cota computacional estrita de exergia ratificada na Camada~5 e orçada pelo Orquestrador de Camada~4 como qualquer outro processo físico (Capítulo~5). Quando a disponibilidade de exergia contrai --- durante semanas nubladas de inverno ou emergências de rede elétrica --- o orçamento de inferência reduz-se automaticamente. A Camada~6 descarta carga computacional em sequência determinística: resumos opcionais e elaborações estilísticas são suspensos primeiro; expansões rotineiras de avisos vêm em seguida. Auxílio de rascunho, gabaritos determinísticos de conferência e despacho de alertas críticos de segurança nunca sofrem degradação, operando os dois últimos sem modelos de linguagem.
+
+\subsection{Degradação Graciosa}
+
+Se todos os modelos de linguagem tornarem-se indisponíveis --- por exaustão total de hardware ou racionamento extremo de energia --- toda função de governança na Camada~6 continua operacional. Formulários estruturados substituem a redação em linguagem natural, gabaritos fixos substituem a geração explicativa, registros criptográficos brutos permanecem diretamente inspecionáveis e intérpretes humanos, escreventes e cédulas físicas em papel continuam de pé. Uma comunidade que perde seus modelos computacionais perde conveniência administrativa, jamais sua soberania democrática.
+
+\subsection{Governança de Modelos e Cadeia de Suprimento}
+
+Pesos de modelos, prompts de sistema, índices de recuperação e vocabulários semânticos são bens comuns governados. Adotar ou modificar qualquer componente de modelo exige ratificação formal na Camada~5 acompanhada de um registro de justificativa. Todo artefato de modelo aprovado é indexado por seu hash criptográfico SHA-256, e o \texttt{col-commonsd} recusa-se a carregar qualquer arquivo de pesos ou configuração cuja assinatura não coincida com uma ratificação ativa.
+
+Antes da adoção, modelos candidatos passam por avaliações transparentes de equipe vermelha (\textit{red-team}). A avaliação mede a acurácia de tradução nas línguas específicas do assentamento, audita vieses demográficos e coloniais potenciais e testa robustez contra injeção adversária de comandos. Modelos treinados sobre acervos públicos da internet absorvem inevitavelmente vieses corporativos, coloniais e mercantis \parencite{bender2021parrots,noble2018}; isolar fisicamente uma rede neural da rede externa não a purifica das premissas de seu treinamento. Um registro local de proveniência de acervo documenta a origem exata e a linhagem de ajuste fino de cada modelo implantado, e toda saída gerada exibe o identificador do modelo específico que a produziu.
+
+\section{Segurança}
+
+\subsection{A Alegação do Isolamento Físico, Corrigida}
+
+Embora os modelos de linguagem da Camada~6 rodem localmente sem conexão com APIs proprietárias em nuvem, a Camada~6 não está de modo algum imune a ataques adversários. Ela ingere texto não estruturado de participantes humanos e, através da Camada~7, do mundo legado externo: contratos comerciais, notas fiscais de fornecedores, citações regulatórias e correspondência jurídica. Texto não estruturado ingerido por um modelo de linguagem pode abrigar instruções maliciosas projetadas para sequestrar o contexto de execução do modelo --- uma vulnerabilidade conhecida como injeção indireta de comandos (\textit{indirect prompt injection}) \parencite{greshake2023injection}, reconhecida como ameaça primária a sistemas autônomos \parencite{owasp2023llm}.
+
+\subsection{Separação entre Leitura e Rascunho}
+
+Para neutralizar a injeção indireta de comandos, a Camada~6 impõe isolamento físico e arquitetural estrito entre modelos que ingerem texto não confiável e modelos que rascunham cargas de governança.
+\begin{itemize}
+  \item \textbf{O Modelo de Ingresso:} Opera dentro de uma caixa de areia isolada e sem privilégios. Processa documentos legados recebidos através de \texttt{/run/collective/ipc/l6\_l7.sock} bem como petições públicas externas. Sua saída é restringida por motores rígidos de gramática formal para emitir exclusivamente campos fixos de esquema (como valores em moeda corrente, datas, razões sociais, dispositivos legais citados). Não possui capacidade alguma de rascunho nem acesso a modelos de propostas da Camada~5.
+  \item \textbf{O Modelo Rascunhador:} Recebe apenas entrada humana verificada e campos tipados de esquema. É arquiteturalmente impedido de ler texto bruto não confiável oriundo da Camada~7.
+\end{itemize}
+Nenhum dos modelos detém chaves criptográficas privadas, e nenhum consegue submeter uma transação à Camada~5. Toda ação de governança requer confirmação física do usuário mediante leitura determinística de conferência, que atua como barreira definitiva: mesmo se um adversário manipulasse com sucesso uma extração intermediária de esquema, a aberração resultante seria exibida explicitamente em linguagem simples no dispositivo físico pessoal antes da execução da assinatura.
+
+\subsection{Dados Privados e Recuperação}
+
+Dados classificados como privados sob as regras de governança da Camada~5 ficam permanentemente excluídos de índices de recuperação, vetores de incorporação (\textit{embeddings}) e janelas de contexto dos modelos. Essa proibição abrange cédulas secretas de assembleia, arestas de delegação líquida, registros pessoais de licença-cuidado, autodeclarações de capacidade, recusas de tarefas e pseudônimos criptográficos pareados. A busca semântica é estritamente restrita ao usuário autenticado e ao conselho específico em que participa ativamente. Registros de deliberação são cifrados ponta a ponta, sujeitos a políticas automatizadas de retenção ratificadas na Camada~5 e jamais incorporados em conjuntos de treinamento sem consentimento unânime.
+
+\subsection{Avaliação Adversária no Oasis}
+
+As defesas de segurança passam por avaliação empírica contínua. Suítes de testes adversários --- incluindo injeções sofisticadas de comandos, cargas de evasão semântica e notificações legadas falsificadas --- são simuladas proceduralmente no Oasis e executadas contra modelos candidatos antes da implantação, assegurando que o \texttt{col-commonsd} mantenha higiene rigorosa de fronteira.
+
+\section{Atenção e Acesso}
+
+\subsection{Tecnologia Calma}
+
+A Camada~6 adere aos princípios da tecnologia calma, projetando interfaces que informam sem sobrecarregar a atenção humana, transitando graciosamente entre a periferia e o centro da consciência \parencite{weiser1996calm}. O sistema contém zero algoritmos de otimização de engajamento, não mede duração de sessões e não incorpora sequências de dias (\textit{streaks}), medalhas, laços algorítmicos de recomendação nem fluxos infinitos. O prestígio reputacional jamais é exibido como placar competitivo.
+
+\subsection{Classes de Notificação}
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{|p{0.2\textwidth}|p{0.36\textwidth}|p{0.34\textwidth}|}
+\hline
+\textit{Classe} & \textit{Comportamento} & \textit{Exemplos} \\
+\hline
+Emergência & Interrupção imediata em todos os canais configurados (sirenes audíveis, pagers físicos, mostradores prioritários). & Contaminação, incêndio florestal, ruptura de barragem/talude, intrusão física. \\
+\hline
+Ação necessária & Entrega pronta sem insistência nem urgência artificial. & Agendamento de audiência recursal; encerramento próximo de votação. \\
+\hline
+Deliberação & Agrupada em resumos programados nos intervalos escolhidos pelo membro. & Novas propostas em assembleia, atas de audiências, boletins de conselho. \\
+\hline
+Ofertas e informações & Disponíveis estritamente sob busca ativa; jamais empurradas como notificação. & Ofertas voluntárias de tarefas, atualizações de estoque comunal. \\
+\hline
+\end{tabular}
+\caption{Classes de notificação. Recusar uma oferta de tarefa exige uma única ação e gera zero pressão posterior.}
+\label{tab:l6-notify}
+\end{table}
+
+\subsection{Participação Sem Tela}
+
+Todo mecanismo de governança na Camada~6 é acessível sem tela digital. Pautas e propostas podem ser difundidas por sintetizadores de áudio ou impressas em papel físico. Cédulas de assembleia podem ser marcadas à mão e conferidas por trilhas verificáveis em papel. Depoimentos podem ser prestados oralmente em assembleias e transcritos por Guardiões designados para confirmação. Membros podem autorizar acompanhantes de confiança para auxiliar na leitura e transcrição, mas auxiliares não podem assinar em nome de outrem, e procedimentos assistidos de voto preservam sigilo estrito da cédula. Interpretação certificada em língua brasileira de sinais (Libras) e interfaces táteis são providas como infraestrutura padrão.
+
+\subsection{Acessibilidade}
+
+A conformidade com as Diretrizes de Acessibilidade para Conteúdo Web (WCAG 2.2 AAA) representa o piso mínimo \parencite{w3c2023wcag}. Além disso:
+\begin{itemize}
+  \item Todo diagrama visual BPMN é acompanhado de uma explicação equivalente em prosa linearmente estruturada;
+  \item Toda proposta técnica passa por verificação automatizada que assegura clareza em linguagem simples;
+  \item Densidade de informação, contraste visual, tamanho de fonte e modalidades de entrada podem ser ajustados às necessidades físicas individuais.
+\end{itemize}
+
+\section{A Ágora: Conselhos Locais e Assembleias Biorregionais}
+
+A Ágora abrange os espaços deliberativos da Camada~6, coordenados pelo daemon \texttt{col-commonsd}. A estrutura de cada fórum deliberativo reflete diretamente as regras decisórias e parâmetros de confiança estabelecidos na Camada~5 (Capítulo~6).
+
+\subsection{Formatos Deliberativos}
+
+A Camada~6 oferece uma tipologia rica de ferramentas deliberativas: fóruns abertos para geração de ideias, mapas estruturados de argumentação que colocam afirmações concorrentes e contraevidências lado a lado e Assembleias Cidadãs por sorteio escolhidas aleatoriamente para deliberar sobre questões comunais complexas em nome do assentamento \parencite{fishkin1991}. Ela abriga painéis de Gerações Futuras encarregados da zeladoria ecológica (em diálogo com os saberes \textit{Tekoha/Nhandereko} Guarani Mbya e das comunidades quilombolas e caiçaras do Vale do Ribeira) e Conselhos de Revisão que julgam petições de justiça restaurativa. Para assembleias presenciais, a Camada~6 oferece transcrição em tempo real, legendagem multilíngue e arquivamento verificável de atas.
+
+\subsection{O Papel da Máquina na Deliberação}
+
+Dentro da Ágora, modelos de linguagem atuam como facilitadores administrativos neutros: transcrevendo falas, traduzindo idiomas, recuperando evidências verificadas do arquivo da Camada~5 e gerando resumos equilibrados. A participação da máquina submete-se a quatro restrições estritas:
+\begin{enumerate}
+  \item Resumos precisam seguir esquema estruturado, isolando pontos de consenso, argumentos majoritários e divergências minoritárias em campos separados com citações diretas às fontes;
+  \item Qualquer resumo destinado a um registro oficial de justificativa precisa receber aprovação formal de representantes de cada perspectiva representada; dissidentes aprovam explicitamente a formulação de sua divergência;
+  \item O modelo é proibido de ranquear argumentos, recomendar votos específicos ou sintetizar retórica persuasiva por iniciativa própria;
+  \item Todo texto assistido por modelo recebe permanentemente a marca \texttt{machine\_generated}.
+\end{enumerate}
+
+\subsection{Espaços Não Mediados e o Protocolo de Recusa}
+
+Qualquer participante pode inspecionar a transcrição bruta subjacente a qualquer resumo gerado. Ademais, qualquer conselho, grupo de trabalho ou assembleia pode designar uma reunião ou canal como \textit{não mediado}. Em um espaço não mediado, o \texttt{col-commonsd} desativa toda gravação, transcrição, sumarização e indexação vetorial; apenas as atas redigidas manualmente e aprovadas pelos participantes humanos entram no registro permanente. Conselhos também podem colocar temas sensíveis sob o Protocolo de Recusa (Capítulo~6), estendendo proteção criptográfica e social a conhecimentos tradicionais sagrados indígenas, quilombolas e caiçaras, a hábitats ecológicos sensíveis da Mata Atlântica e a tradições comunais privadas.
+
+\subsection{Renderizando a Governança Sem Expor Pessoas}
+
+A Camada~6 exibe a cada membro seu próprio estatuto pessoal, saldo de Riqueza Reputacional, delegações ativas e recibos privados de votação. Para o coletivo, exibe apenas agregados públicos autorizados: propostas ratificadas, declarações registradas de justificativa, percentuais de comparecimento e apurações anonimizadas de cédulas. Ela recusa-se a construir ou exibir placares globais de reputação e jamais publica o grafo social de quem confia, delega ou vota com quem.
+
+\subsection{A Ágora Biorregional Através dos Anéis de Confiança}
+
+A deliberação na Pilha Soberana não termina no perímetro do assentamento local. Por meio da arquitetura de Malha Federada estabelecida no Capítulo~6, a Camada~6 expande a Ágora para fora através dos 7 Anéis de Confiança concêntricos ($R_0$ a $R_6$):
+\begin{itemize}
+  \item \textbf{Anel $R_0$ (Santuário Pessoal e Doméstico):} Acordos domésticos privados, círculos de cuidadores e pactos pareados de apoio mútuo.
+  \item \textbf{Anel $R_1$ (O Nó Local / Assembleia da Lareira):} A assembleia soberana primária que governa a terra local, os pisos termodinâmicos e a partilha interna de tarefas.
+  \item \textbf{Anel $R_2$ (Malha de Bairro, Vila ou Subprefeitura):} Assentamentos irmãos adjacentes que compartilham microbacias, corredores locais de ciclomobilidade e bibliotecas de ferramentas.
+  \item \textbf{Anel $R_3$ (Congressos de Bacia Hidrográfica):} Sub-bacias hidrográficas (como sub-bacias do Alto Tietê, Billings, Guarapiranga e Cantareira) coordenando vazões sazonais, restauração de matas ciliares e contenção de enchentes entre dezenas de Nós.
+  \item \textbf{Anel $R_4$ (Guildas e Assembleias Biorregionais):} Coordenação macrorregional através de serras e vales (até $150$~km, integrando a Região Metropolitana de São Paulo, Vale do Paraíba, Vale do Ribeira e bacia de Rio Claro), deliberando fundição industrial pesada, saúde diagnóstica móvel e balanceamento elétrico em alta tensão.
+  \item \textbf{Anel $R_5$ (Federação Continental):} Tratados interbiorregionais regendo corredores ferroviários continentais, intercâmbios minerais de longa distância e repositórios tecnológicos compartilhados.
+  \item \textbf{Anel $R_6$ (Comuns Planetários):} Pactos ecológicos globais, padrões científicos de código aberto e protocolos planetários de estabilização climática.
+\end{itemize}
+
+Deliberar pelos Anéis de Confiança externos ($R_3 \dots R_5$) exige lidar com alta latência e transporte intermitente de pacotes por enlaces direcionais LoRa e malha Reticulum. A Ágora Biorregional opera de modo assíncrono: debates desdobram-se ao longo de semanas em vez de horas, mapas estruturados de argumentação acumulam depoimentos entre vales e painéis por sorteio extraídos entre Nós pares não envolvidos arbitram compensações regionais de recursos.
+
+De modo mais decisivo, a Ágora Biorregional é onde Nós irmãos negociam e ratificam os termos da federação econômica horizontal: estabelecendo tetos bilaterais de crédito $[-C_{u \to v}, +C_{v \to u}]$ nos Canais Bilaterais de Compensação da Camada~3, definindo taxonomias compartilhadas de recursos $\mathcal{T}_{\mathrm{res}}$ e deliberando Jubileus dos Comuns periódicos que reequilibram assimetrias estruturais pela biorregião sem extração monetária.
+
+\section{Tratados Ricardianos Entre Nós}
+
+A federação horizontal entre Nós soberanos não pode repousar sobre entendimentos verbais informais, tampouco submeter-se a livros-contábeis globais centralizados. Em vez disso, pactos econômicos e logísticos entre nós são redigidos, compilados e executados como \textit{Tratados Ricardianos Entre Nós} \parencite{grigg2004}.
+
+\subsection{A Arquitetura Contratual Tripartida}
+
+Um Tratado Ricardiano Entre Nós vincula três representações distintas em um artefato unificado e criptograficamente imutável usando hashing prefixado por comprimento big-endian de 64 bits e separado por domínio sobre canonização W3C \texttt{RDFC-1.0} e \texttt{RFC 8785 JCS}:
+\begin{equation}
+\mathrm{Treaty\_CID} = \mathrm{SHA256}\left( \texttt{"COL-TREATY-V3.1\textbackslash0"} \parallel \mathrm{BE64}(|\mathrm{Text}_{\mathrm{prose}}|) \parallel \mathrm{Text}_{\mathrm{prose}} \parallel \mathrm{BE64}(|\mathrm{Schema}_{\mathrm{JCS}}|) \parallel \mathrm{Schema}_{\mathrm{JCS}} \parallel \mathrm{Invariants}_{\mathrm{BPMN}} \right)
+\label{eq:ch7_treaty_cid}
+\end{equation}
+As três faces do tratado dirigem-se a três leitores distintos:
+\begin{enumerate}
+  \item \textbf{Prosa Humana ($\mathrm{Text}_{\mathrm{prose}}$):} O pacto em linguagem natural articulando amizade biorregional, compromissos de ajuda mútua, fronteiras ecológicas compartilhadas e ritos de resolução de conflitos. Redigido e debatido por Guardiões humanos na Ágora, esse texto define a intenção moral e social da aliança.
+  \item \textbf{Esquema de Máquina ($\mathrm{Schema}_{\mathrm{JSON-LD}}$):} Uma estrutura de dados fortemente tipada e verificável por máquina que define parâmetros operacionais concretos: identidades dos pares ($AN_{\mathrm{id}}$), janelas bilaterais de crédito mútuo $[-C_{u \to v}, +C_{v \to u}]$, categorias permitidas de recursos ($\mathcal{T}_{\mathrm{res}}$), critérios de verificação de entrega e razões termodinâmicas de compensação denominadas em unidades de Crédito de Exergia de $3{,}6\,\mathrm{MJ}$ ($1{,}0\,\mathrm{kWh}$).
+  \item \textbf{Invariantes de Processo ($\mathrm{Invariants}_{\mathrm{BPMN}}$):} Uma máquina de estados formal expressa em BPMN~2.0 XML e compilada em código de bytes WebAssembly. Executadas pelo motor determinístico Wasmtime da Camada~4, essas invariantes regem prazos de entrega, travas físicas de atuação e gatilhos autônomos de corte.
+\end{enumerate}
+
+\subsection{O Fluxo de Compilação em 4 Estágios}
+
+A autoria e implantação de um tratado entre nós seguem um fluxo estrito de compilação em 4 estágios executado pelo \texttt{col-commonsd}:
+
+\begin{enumerate}
+  \item \textbf{Estágio 1: Autoria da Intenção e Deliberação na Ágora ($\mathrm{Text}_{\mathrm{prose}}$):}
+  Guardiões representando os Nós pareados iniciam tratativas na Ágora Biorregional (Anel $R_3$ ou $R_4$). O modelo rascunhador auxilia na estruturação de cláusulas e identificação de ambiguidades potenciais de fronteira. Alcançado o consenso, o acordo em prosa é exibido via leitura determinística de conferência e confirmado com assinaturas criptográficas Ed25519 em limiar pelos delegados ratificados de cada assentamento.
+  
+  \item \textbf{Estágio 2: Extração Determinística de Esquema ($\mathrm{Schema}_{\mathrm{JSON-LD}}$):}
+  O \texttt{col-commonsd} extrai do acordo ratificado os parâmetros operacionais precisos: endereços de rede dos pares, limites da janela de crédito $[-C_{u \to v}, +C_{v \to u}]$, tipos permitidos de recursos $\mathcal{T}_{\mathrm{res}}$ e critérios físicos de verificação por sensores. Essa extração é validada contra definições rígidas de esquema JSON-LD; qualquer parâmetro sem lastro ou ambiguidade sintática interrompe o fluxo para resolução humana.
+  
+  \item \textbf{Estágio 3: Compilação de Invariantes de Processo ($\mathrm{Invariants}_{\mathrm{BPMN}}$):}
+  As invariantes operacionais (por exemplo, latência máxima de entrega $\tau_{\mathrm{deadline}}$, verificação por recibo de sensor em duas fases e caminhos de escalonamento para painéis de revisão por sorteio) são compiladas em grafos de execução BPMN~2.0. Esses grafos são transformados em binários WebAssembly determinísticos voltados à imposição em tempo de execução na Camada~4.
+  
+  \item \textbf{Estágio 4: Hashing Canônico e Despacho:}
+  Os três artefatos são canonizados segundo as Regras de Canonização JSON da RFC~8785 e concatenados em um fluxo de bytes. O hash SHA-256 desse fluxo produz o Identificador de Conteúdo canônico: $\mathrm{Treaty\_CID}$. O pacote concluído do tratado é despachado simultaneamente através de duas fronteiras internas de socket:
+  \begin{itemize}
+    \item \textbf{Para dentro até a Camada~5}\newline
+    \texttt{/run/collective/ipc/l5\_l6.sock}: O \texttt{col-kmsd} ingere o tratado, registra os anúncios de capacidade do par na tabela de roteamento do Protocolo de Vetor de Caminho Biorregional (BPVP) e instrui a Camada~3 (\texttt{col-storaged}) a inicializar um Canal Bilateral de Compensação ($BCC$) pareado.
+    \item \textbf{Para fora até a Camada~7}\newline
+    \texttt{/run/collective/ipc/l6\_l7.sock}: O \texttt{col-commonsd} gera uma diretiva operacional instruindo o \texttt{col-adversaryd} a revestir o tratado em um chassi jurídico legado adequado, conforme detalhado a seguir.
+  \end{itemize}
+\end{enumerate}
+
+\section[Direcionando a Camada 7: Carapaça Jurídica]{Direcionando a Camada 7: Carapaça Jurídica Brasileira e Camuflagem Semântica Mundana}
+
+A Pilha Soberana rejeita o purismo ideológico. Nós individuais não operam em um vácuo jurídico; habitam jurisdições concretas sujeitas a planos diretores municipais, registros em juntas comerciais, regulação elétrica e fiscalização tributária. Quando uma comunidade decide interagir com o mundo externo --- ou quando Nós irmãos estabelecem interligações físicas de intercâmbio através de território legado --- a Camada~6 direciona a Camada~7 para erguer uma carapaça jurídica protetora.
+
+\subsection{Instruindo o Daemon Adversário Através da DMZ}
+
+Toda comunicação entre a Camada~6 e a Camada~7 flui através do Unix domain socket de fronteira:
+\begin{center}
+\texttt{/run/collective/ipc/l6\_l7.sock}
+\end{center}
+atravessando o perímetro da DMZ que separa o núcleo soberano da VLAN~40. O daemon \texttt{col-commonsd} atua como autoridade comandantes; o \texttt{col-adversaryd} atua como procurador legado de execução.
+
+Ao despachar instruções para o \texttt{col-adversaryd}, a Camada~6 impõe minimização estrita de dados (em plena observância à \texttt{LGPD}, Lei~13.709/2018):
+\begin{itemize}
+  \item Instruções referenciam apenas hashes opacos de ratificação ($\mathrm{Treaty\_CID}$) ou ordens específicas de tarefa administrativa;
+  \item Zero DIDs pareados internos, zero credenciais verificáveis BBS+, zero apurações de assembleia e zero identidades pessoais jamais cruzam o socket;
+  \item Documentos recebidos da Camada~7 (notas fiscais, notificações tributárias, intimações judiciais) são ingeridos estritamente pelo duto isolado de ingresso e tratados como dados não confiáveis.
+\end{itemize}
+
+\subsection{Revestindo Tratados no Chassi Jurídico Tripartido Brasileiro}
+
+Quando um Tratado Ricardiano entre nós ($\mathrm{Treaty\_CID}$) envolve transferência física de massa, equipamentos ou exergia elétrica através de território paulista ou brasileiro, a Camada~6 instrui o \texttt{col-adversaryd} a revestir o pacto dentro do \textit{Chassi Jurídico Tripartido} detalhado no Capítulo~8:
+
+\begin{enumerate}
+  \item \textbf{Acordos Bilaterais de Ajuda Mútua (ABAM) sob a CF/88 Art.~5º, XVII--XXI e Código Civil Arts.~53--61:} Para compartilhamento emergencial de energia, socorro em enxurradas, trabalho voluntário em mutirão de colheita e empréstimo recíproco de ferramentas. A Camada~6 formata o instrumento externo sob a liberdade constitucional de associação civil sem fins lucrativos (vedada interferência estatal nos termos do Art.~5º, XVIII da CF/88), comodato gratuito e atuação solidária sem fins mercantis (em harmonia com a Lei~14.628/2023 das Cozinhas Solidárias). O documento afasta intuito comercial e contraprestação pecuniária, excluindo as transferências da incidência de ICMS, ISS e obrigações mercantis.
+  
+  \item \textbf{Contratos Intercooperativos de Serviços Compartilhados em Ato Cooperativo (Art.~79 da Lei~5.764/1971):} Para colaboração econômica regular e contínua entre cooperativas independentes registradas na \textbf{JUCESP} e vinculadas à \textbf{OCESP} --- como compartilhamento regional de fresadora CNC, operação de moinho de grãos ou compras conjuntas no atacado. Amparada pela Lei Geral das Cooperativas (Lei~5.764/1971, Art.~79), pelo Art.~146, III, ``c'' da CF/88, pela Lei~12.690/2012 e pelo Princípio~6 da ACI, a Camada~6 instrui a Camada~7 a documentar todos os fluxos físicos a preço estrito de rateio de custo sem margem de lucro mercantil, garantindo não incidência tributária própria do Ato Cooperativo sobre operações entre cooperados e evitando enquadramento como transportadora comercial de carga.
+  
+  \item \textbf{Servidões Ambientais, de Passagem e Vínculos em TTC / RPPN (Lei~13.465/2017, Lei~9.985/2000 e Lei~6.938/1981):} Para infraestrutura física que cruza divisas de lotes (cabos de microrrede 48V CC sob \texttt{ABNT NBR 16149} e \texttt{PRODIST}, adutoras por gravidade, dutos de fibra escura Reticulum, trilhas de carga). A Camada~6 instrui a Camada~7 a instituir servidões reais prediais (Código Civil Art.~1.378) e Servidões Ambientais (Art.~9º-A da Lei~6.938/1981) articuladas a \textbf{Termos Territoriais Coletivos (\texttt{TTC} --- Lei~13.465/2017)}, zonas \textbf{ZEIS} do Plano Diretor Estratégico de São Paulo (\texttt{PDE-SP}) ou \textbf{Reservas Particulares do Patrimônio Natural (\texttt{RPPN} --- Lei~9.985/2000)}, fixando corredores físicos perpétuos como direitos reais sem gerar operações comerciais tributáveis nem submetê-los ao regime de concessão pública comercial de energia ou telecomunicação (observados os limites da \texttt{Lei~14.300/2022} e da dispensa \texttt{ANATEL SCM} para até 5.000 acessos).
+\end{enumerate}
+
+\subsection{O Filtro de Camuflagem Semântica Mundana}
+
+A função de segurança mais crítica que o \texttt{col-commonsd} desempenha na fronteira da Camada~7 é a execução do \textit{Filtro de Camuflagem Semântica Mundana}.
+
+Fiscais externos hostis, malhas automatizadas de auditoria tributária e advogados litigantes frequentemente empregam raspadores lexicais automatizados para mirar associações incomuns. Terminologia cibernética interna --- como Teia de Confiança, Prova de Trabalho Termodinâmico, Créditos de Exergia, Roteamento Biorregional por Vetor de Caminho e Tratados Ricardianos --- soa exótica ou suspeita às instituições jurídicas legadas, atraindo escrutínio administrativo infundado, investigações sobre supostos ativos financeiros irregulares ou questionamentos concorrenciais.
+
+Antes que qualquer instrução, minuta contratual ou declaração regulatória atravesse o socket de fronteira legada (\texttt{/run/\allowbreak collective/\allowbreak ipc/\allowbreak l6\_l7.sock}), o \texttt{col-commonsd} submete o texto a um filtro determinístico de compilação semântica que mapeia conceitos soberanos internos para terminologia jurídica cooperativa e associativa perfeitamente ordinária e corriqueira no Brasil, conforme sintetiza a Tabela~\ref{tab:l6-camouflage}.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{|p{0.46\textwidth}|p{0.46\textwidth}|}
+\hline
+\textbf{Conceito Soberano Interno} & \textbf{Camuflagem Semântica Externa (Camada 7)} \\
+\hline
+Teia de Confiança / Anéis de Confiança ($R_0 \dots R_6$) & Quadro de Associados ou Cooperados; Áreas Geográficas de Atendimento Local. \\
+\hline
+Prova de Trabalho Termodinâmico / Créditos de Exergia ($3{,}6\,\mathrm{MJ}$) & Mutirão voluntário não remunerado; unidades internas de rateio de custos; registros de geração e consumo em quilowatts-hora. \\
+\hline
+Canais Bilaterais de Compensação ($BCC$) & Contas correntes recíprocas de rateio de serviços compartilhados; comodatos mútuos de equipamentos. \\
+\hline
+Tratado Ricardiano Entre Nós ($\mathrm{Treaty\_CID}$) & Contrato Intercooperativo de Serviços Compartilhados (Ato Cooperativo); Acordo Bilateral de Ajuda Mútua Associativa; Servidão Ambiental e de Passagem. \\
+\hline
+Comunidade Biorregional / Malha Federada & Rede de intercooperação associativa sem fins lucrativos; aliança regional de economia solidária e agricultura familiar. \\
+\hline
+A Ágora / Painel Cidadão por Sorteio & Assembleia geral ou comissão consultiva de associados/cooperados; núcleo comunitário de mediação e justiça restaurativa. \\
+\hline
+Protocolo de Recusa & Cláusula padrão de confidencialidade associativa, reserva de patrimônio cultural tradicional e minimização pela LGPD. \\
+\hline
+\end{tabular}
+\caption{Os mapeamentos de tradução da Camuflagem Semântica Mundana.}
+\label{tab:l6-camouflage}
+\end{table}
+
+Sob esse filtro:
+\begin{itemize}
+  \item Registros societários adotam códigos padrão da Classificação Nacional de Atividades Econômicas (\textbf{CNAE}): \texttt{CNAE 0121-1/01} (Horticultura), \texttt{CNAE 6201-5/01} (Desenvolvimento de programas de computador sob encomenda), \texttt{CNAE 4321-5/00} (Instalação e manutenção elétrica) ou \texttt{CNAE 9499-5/00} (Atividades associativas não especificadas anteriormente);
+  \item Declarações fiscais são transmitidas regularmente nos sistemas da Receita Federal e do Município de São Paulo (\textbf{ECF/ECD/SPED} para cooperativas e associações sem fins lucrativos, e emissão de \textbf{NFS-e Paulistana} estritamente na VLAN~40 apenas quando houver receita externa ratificada), reportando receitas modestas e margens nulas ou irrisórias de sobras operacionais que não acionam alertas de malha fiscal;
+  \item Pedidos de informação sobre governança interna produzem atas ordinárias rotineiras de uma associação civil ou cooperativa regular, enquanto pesos de voto, chaves criptográficas e topologias da malha fisicamente não existem nos arquivos da Camada~7 --- assegurando imunidade robusta contra devassas pelo sigilo associativo constitucional (Art.~5º, XVII--XXI da CF/88), pela minimização obrigatória da \texttt{LGPD} (Lei~13.709/2018, Art.~6º, III) e, em perspectiva jurídica comparada, pela doutrina de \parencite{naacp1958}.
+\end{itemize}
+
+\section{Não Membros e Vizinhos}
+
+Em consonância com o Capítulo~1, moradores fora da comunidade não são tratados nem como inimigos nem como figurantes passivos. A Camada~6 oferece a não membros um portal comunitário aberto na borda municipal sem exigir identidade criptográfica alguma na Teia de Confiança. O portal aceita texto em linguagem simples e interação falada, garantindo a vizinhos não membros legitimidade para protocolar demandas ao conselho local, prestar depoimento em audiências públicas e receber as respostas formais por escrito exigidas pelas regras de governança da Camada~5. Visitantes e moradores vizinhos jamais são perfilados digitalmente, e zero telemetria de vigilância é retida além das petições específicas que eles próprios submetem voluntariamente.
+
+\section{Oasis e Cenário Zero: Espaço de Protocolo Compartilhado, Modos Distintos}
+
+Como tudo o que não é estritamente simulação física de Camada~1 habita o espaço de protocolo da Camada~6, e não o laço de renderização C++ voxel/ECS do Oasis (\texttt{D1}, \texttt{D5}), um agente autônomo dentro do campo de provas do Oasis (\texttt{Layer 1b}) e um lar real em um lote físico paulistano (\texttt{Layer 1a}) interagem com as \textbf{exatas mesmas Lentes de Aplicação da Camada~6} (\textit{A Despensa}, \textit{A Oficina}, \textit{A Padaria / Lareira} e \textit{Estúdio da Forja do Cenário Zero}) servidas pelo Daemon Semântico local de Camada~6. Ao mesmo tempo, o próprio Oasis é zelado como um \textbf{Artefato de Software canônico de Camada~6} sob o \textbf{Cenário Zero (\texttt{SCN-ZERO-SOFTWARE})} ao longo de seu ciclo de vida em cinco fases estilo Khronos/OpenGL (\textit{Atrito até RFC $\to$ Carta do Grupo de Trabalho $\to$ Concepção e Construção $\to$ Ratificação da Especificação $\to$ Manutenção e Equilíbrio Dormente}). Habilidades aprendidas na simulação transferem-se diretamente à governança democrática no mundo real, enquanto casos extremos descobertos no Oasis expõem falhas em protocolos deliberativos antes que possam causar danos físicos.
+
+Contudo, compartilhar componentes arquiteturais não significa confundir realidades operacionais. A Camada~6 impõe segregação modal estrita:
+\begin{itemize}
+  \item \textbf{Demarcação Visual e Audível:} O modo realidade opera dentro de uma moldura visual persistente e inconfundível e uma temperatura de cor exclusiva que o motor de simulação Oasis é travado em código para jamais renderizar;
+  \item \textbf{Assinatura por Chave Física:} Todas as ações que afetam o assentamento físico exigem assinatura explícita no dispositivo de hardware pessoal do morador; o Oasis detém zero chaves criptográficas de assinatura para infraestrutura física;
+  \item \textbf{Marcação de Dados:} Todas as variáveis de estado geradas dentro da simulação recebem marca imutável de dado simulado (Capítulo~3);
+  \item \textbf{Expurgo da Gamificação:} Mecânicas de jogo --- como pontos de experiência, rankings competitivos e níveis de progressão --- são estritamente banidas do modo realidade.
+\end{itemize}
+
+Aprimoramentos de interface desenvolvidos e avaliados dentro da simulação Oasis só são introduzidos no Nó físico por meio de proposta formal, deliberação e ratificação na Camada~5. Desse modo, cada assentamento soberano preserva plena autonomia para adaptar suas metáforas semânticas, expressões deliberativas e formas estéticas às suas tradições culturais singulares, enquanto os protocolos matemáticos e criptográficos subjacentes permanecem perfeitamente federados através da biorregião viva.

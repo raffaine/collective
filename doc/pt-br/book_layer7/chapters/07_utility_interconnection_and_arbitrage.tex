@@ -1,0 +1,74 @@
+\chapter{Interconexão Lícita com Concessionárias Municipais, Arbitragem Tarifária e Ilhamento sob \texttt{PRODIST} / \texttt{ABNT NBR 16149} / \texttt{IEEE 1547}}
+\label{ch:l7-utility-interconnection}
+
+\epigraph{A confiabilidade em uma rede policêntrica não nasce de dominar o macrossistema, nem de esconder-se no escuro; ela nasce de contatores limpos de fronteira capazes de cooperar ao meio-dia e sustentar-se sozinhos durante a tempestade.}{---\textcite{ieee1547}, \textit{IEEE Std 1547-2018 Interconnection Principles}}
+
+Em estrita conformidade com \texttt{docs/BOOK\_TEAM\_DRIFT\_REPORT.md} e com a diretriz v3.2 do Conselho do Horizonte (\S 1.4 e \S 5.1/5.8), todas as antigas referências a ``sanguessugagem física da rede'' (como acoplamentos indutivos não autorizados em linhas de média tensão de $13,8\,\mathrm{kV}$ ou ligações clandestinas em adutoras de água) estão permanentemente extirpadas da arquitetura da Pilha Soberana. Intervenções irregulares em redes públicas são fisicamente perigosas, violam normas de segurança elétrica e sanitária (\texttt{ABNT NBR 5410}, \texttt{NR-10}) e entregam às concessionárias um mandado cível e penal imediato (\texttt{UTILITY\_DISCONNECT\_ORDER} e \texttt{REGULATORY\_CIVIL\_INJUNCTION} em \texttt{col-adversaryd}) para cortar e interditar o assentamento.
+
+Em vez disso, um nó da Pilha Soberana em São Paulo conecta-se às infraestruturas públicas de eletricidade, saneamento e telecomunicações por meio da \textbf{Interconexão Lícita Homologada}, da \textbf{Arbitragem Tarifária Termodinâmica}, do \textbf{Ilhamento Subciclo conforme \texttt{PRODIST} / \texttt{ABNT NBR 16149} / \texttt{IEEE 1547-2018}} e das \textbf{Concessões de Alimentador de Nó Envolvente (\texttt{CCI-4})}.
+
+\section{Arquitetura de Conexão à Rede e Sincronismo por Laço de Fase (PLL)}
+\label{sec:l7-ieee1547-pll}
+
+Durante os Estágios~1A, 1B e~2, a maioria dos nós urbanos e periurbanos na Bacia do Alto Tietê mantém um ponto de acoplamento comum (PAC / ponto de entrega) com a distribuidora elétrica local --- tipicamente a \textbf{\texttt{Enel Distribuição São Paulo}} (ou concessionárias do interior/RMSP como CPFL/Elektro) em tensão $127/220\,\mathrm{V}_{\mathrm{CA}}$ bifásica ou $220/380\,\mathrm{V}_{\mathrm{CA}}$ trifásica a $60\,\mathrm{Hz}$, com padrão de entrada conforme \texttt{ABNT NBR 5410} e tomadas de três pinos \texttt{ABNT NBR 14136} --- enquanto implanta suas microrredes internas solares e de armazenamento em $48\,\mathrm{V}_{\mathrm{CC}}$ \texttt{SELV} ($<60\,\mathrm{V}_{\mathrm{CC}}$ no lote) e $380\,\mathrm{V}_{\mathrm{CC}}$ (na quadra) (\texttt{Scenario Beta}, \texttt{Scenario Upsilon}). De modo análogo, a interface hídrica articula cisternas pluviais de $15.000\text{--}30.000\,\mathrm{L}$ com a rede da \textbf{\texttt{SABESP}}, outorgas ou isenções de usos insignificantes junto ao \textbf{\texttt{DAEE-SP}} e a \textbf{Lei Municipal de Reúso de Água}, ao passo que a conectividade externa opera sob \textbf{\texttt{ANATEL SCM-Dispensado}} ($\le 5.000$ acessos, Resolução 680/2017) com troca de tráfego no \textbf{\texttt{IX.br} (\texttt{PTTMetro São Paulo})}.
+
+No PAC elétrico, o inversor híbrido bidirecional controlado pela Camada~2 (\texttt{col-telemetryd}) e delimitado pela Camada~4 (\texttt{col-execd}) mantém conformidade integral com os procedimentos do \textbf{\texttt{PRODIST} (Módulo~3, ANEEL)}, com a norma brasileira \textbf{\texttt{ABNT NBR 16149}} e com o padrão internacional \textbf{\texttt{IEEE Std 1547-2018}}:
+\begin{enumerate}
+    \item \textbf{Rastreamento Síncrono por Laço de Fase (PLL):} Quando o contator de acoplamento à rede está fechado, o DSP \texttt{STM32H7} do inversor acompanha a forma de onda de tensão da concessionária $v_g(t) = V_m \sin(\omega_g t + \theta_g)$, igualando frequência ($\omega_g \approx 2\pi \times 60\,\mathrm{Hz}$), ângulo de fase ($\theta_g$) e amplitude de tensão dentro de $\pm 50\,\mathrm{bp}$ antes de fechar o relé de estado sólido de interconexão.
+    \item \textbf{Barreira Galvânica e Cibernética no PAC:} O medidor de faturamento da concessionária permanece estritamente do lado legado externo do PAC. Transformadores de corrente de circuitos derivados internos, registradores de Estado de Carga (SoC) das baterias $\mathrm{LiFePO_4}$ e sensores de ambiente do Nó Envolvente jamais compartilham barramento de dados com o medidor da distribuidora.
+\end{enumerate}
+
+\section{Arbitragem de Tarifa Horossazonal e Zeramento da Fatura ($\Phi_{\mathrm{utility},t} \to 0$)}
+\label{sec:l7-tariff-arbitrage}
+
+Distribuidoras concessionárias e estruturas tarifárias convencionais (modeladas nos cenários de estresse de \texttt{col-adversaryd}) impõem tarifas horárias diferenciadas (como a Tarifa Branca e horários de ponta paulistanos), encargos de demanda e reajustes abruptos (\texttt{UTILITY\_SURPRISE\_RATE\_ADJUSTMENT}, escalando até $300\%$ em \texttt{LEVEL\_2\_HOSTILE}).
+
+Em vez de violar o padrão de entrada, a Camada~4 (\texttt{col-execd}) e a Camada~7 (\texttt{col-adversaryd}) executam \textbf{Arbitragem Tarifária Termodinâmica} determinística estritamente dentro do marco legal brasileiro da \textbf{Geração Distribuída Compartilhada (\texttt{Lei 14.300/2022} e \texttt{REN ANEEL 1.000/2021})}, estruturada como \textbf{Empreendimento com Múltiplas Unidades Consumidoras (\texttt{EMUC})} ou cooperativa/consórcio de geração compartilhada homologado junto à \texttt{Enel SP}:
+\begin{itemize}
+    \item \textbf{Absorção Solar ao Meio-Dia e Fora de Ponta:} Quando a geração fotovoltaica nos telhados excede a carga base imediata --- ou em janelas tarifárias de madrugada fora de ponta --- a Camada~4 carrega os bancos de baterias $\mathrm{LiFePO_4}$ / íon-sódio ($48.000\,\mathrm{mV}$) com ventilação ativa para picos térmicos de verão paulistano ($>35\,^\circ\mathrm{C}$) e agenda lotes térmicos de alta exergia (aquecimento de reservatórios de água sanitária no \texttt{Scenario Zeta}, pré-aquecimento da massa refratária da padaria no \texttt{Scenario Gamma} ou corridas de indução no \texttt{Scenario Theta}).
+    \item \textbf{Autoconsumo em Horário de Ponta e Compensação Residual de Energia:} Durante as janelas tarifárias de ponta no fim da tarde e início da noite (\texttt{17:30--21:30}), o inversor do PAC zera a importação da rede ($P_{\mathrm{import,mW}} = 0$) e, caso a Camada~3 confirme saldo residual positivo de exergia $R_t > 0$ após atendidos todos os cinco níveis de prioridade internos ($F_t, B_t, C_t, O_t, M_t$), injeta excedente limitado ($X_{t,\mu\mathrm{J}} \le R_{t,\mu\mathrm{J}}$) exclusivamente até o montante necessário para zerar as taxas mínimas de disponibilidade elétrica, tarifa da \texttt{SABESP} e contas de água/IPTU do nó ($\Phi_{\mathrm{utility},t} \to 0\,\text{centavos}$).
+\end{itemize}
+
+\section{Ilhamento Subciclo ($\le 16\,\mathrm{ms}$) e Concessões de Alimentador de Nó Envolvente (\texttt{CCI-4})}
+\label{sec:l7-subcycle-islanding}
+
+Quando a rede de distribuição externa sofre um apagão causado por tempestades convectivas de verão em São Paulo, afundamentos severos de tensão ou desligamento administrativo hostil (\texttt{UTILITY\_DISCONNECT\_ORDER} em \texttt{col-adversaryd}), o nó precisa desconectar-se instantaneamente para não realimentar tensão letal contra eletricistas trabalhando na rede caída nem colapsar suas próprias cargas críticas internas.
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    node distance=0.7cm and 0.9cm,
+    grid/.style={draw=red!75!black, rounded corners=3pt, thick, fill=red!5, align=center, font=\scriptsize, minimum width=3.4cm, minimum height=1.35cm, inner sep=4pt},
+    relay/.style={draw=orange!85!black, rounded corners=3pt, very thick, fill=orange!10, align=center, font=\scriptsize, minimum width=3.9cm, minimum height=1.35cm, inner sep=4pt},
+    env/.style={draw=blue!75!black, rounded corners=3pt, very thick, fill=blue!6, align=center, font=\scriptsize, minimum width=4.3cm, minimum height=1.35cm, inner sep=4pt},
+    child/.style={draw=teal!75!black, rounded corners=3pt, thick, fill=teal!6, align=center, font=\scriptsize, minimum width=3.8cm, minimum height=1.35cm, inner sep=4pt},
+    arr/.style={-{Stealth[length=2.2mm]}, thick}
+]
+    \node[grid] (pcc) {\textbf{Rede Concessionária (Enel SP)}\\Medidor PAC (VLAN 40)\\Tarifas Horárias \& Apagões};
+    \node[relay, right=0.85cm of pcc] (sic) {\textbf{ATS SiC MOSFET \& PLL}\\\texttt{PRODIST / NBR 16149 / IEEE 1547}\\Abre em $\le 12.000\,\mu\mathrm{s}$ ($12\,\mathrm{ms}$)};
+    \node[env, right=0.85cm of sic] (hyper) {\textbf{Nó Envolvente Rua / Casa}\\Limite Alimentador: $9.600.000\,\mathrm{mW}$\\Corte de Carga em 5 Níveis SoC};
+    \node[child, right=0.85cm of hyper] (loads) {\textbf{Concessões Nós-Filhos (\texttt{CCI-4})}\\Nível 1: Clínica/Creche/Despensa (\texttt{999})\\Níveis 4--5: Fundição/CNC Desligam Antes};
+
+    \draw[arr, <->] (pcc.east) -- node[above, font=\tiny]{Tie CA} (sic.west);
+    \draw[arr, <->] (sic.east) -- node[above, font=\tiny]{48V/380V CC} (hyper.west);
+    \draw[arr] (hyper.east) -- node[above, font=\tiny]{\texttt{max\_power\_mw}} (loads.west);
+\end{tikzpicture}%
+}
+\caption{Ilhamento Subciclo \texttt{PRODIST / ABNT NBR 16149 / IEEE 1547-2018} e Arbitragem de Alimentador de Nó Envolvente: chaves de estado sólido de Carbeto de Silício (SiC MOSFET) abrem o PAC em até $12\,\mathrm{ms}$ ($< 16\,\mathrm{ms}$, menos de um ciclo de $60\,\mathrm{Hz}$) diante de falta na rede externa, enquanto o Hipervisor de Nó Envolvente reduz concessões de potência de nós-filhos de menor prioridade.}
+\label{fig:ch7-ieee1547-islanding}
+\end{figure}
+
+\begin{enumerate}
+    \item \textbf{Atuação de Hardware Subciclo ($\le 12.000\,\mu\mathrm{s}$):} O laço de proteção no \texttt{STM32H7} da Camada~2 monitora a Taxa de Variação de Frequência ($df/dt$, ROCOF) e o salto vetorial de fase a $20\,\mathrm{kHz}$. No instante em que tensão ou frequência sai do envelope anti-ilhamento exigido pela \texttt{ABNT NBR 16149} / \texttt{PRODIST} / \texttt{IEEE 1547}, chaves de transferência em estado sólido com MOSFETs de Carbeto de Silício (SiC) abrem fisicamente o PAC em até $12.000\,\mu\mathrm{s}$ ($12\,\mathrm{ms}$, abaixo de três quartos de um ciclo de $60\,\mathrm{Hz}$ e dentro do limite rigoroso de $<16\,\mathrm{ms}$), transitando o assentamento sem interrupção para operação formadora de rede em modo ilhado (\texttt{Scenario Upsilon}).
+    \item \textbf{Deslastre de Carga em 5 Níveis de SoC pelo Hipervisor de Nó Envolvente (\texttt{CCI-4}):} Uma vez ilhado, os \textbf{Hipervisores de Nó Envolvente} de Rua e de Edificação ajustam imediatamente as concessões elétricas ativas de seus nós-filhos (\texttt{EnvelopingBoundaryLeaseV50::max\_power\_mw}) ao longo da hierarquia de prioridades de 5 níveis por Estado de Carga (SoC):
+    \begin{itemize}
+        \item \textbf{Nível~5 (Exportação Residual) e Nível~4 (Indústria Pesada / Fundição / CNC Não Essencial):} Preempção imediata via Jurisprudência de Via Rápida (\texttt{preemption\_priority\_tier < 500}).
+        \item \textbf{Nível~1 (Piso de Sobrevivência $B_t$, Cadeia Fria Clínica \texttt{Scenario Chi}, Escudo Térmico da Creche \texttt{Scenario Delta}, Santuário dos Idosos \texttt{Scenario Phi} e Câmara Fria de \textit{A Despensa}):} Mantém prioridade \texttt{950--999}, garantindo $>72\,\mathrm{horas}$ de operação autônoma ininterrupta mesmo sob apagão completo da distribuidora externa.
+    \end{itemize}
+\end{enumerate}
+
+\section{Ofuscação de Telemetria na DMZ Contra Vigilância por Medidores Inteligentes}
+\label{sec:l7-telemetry-obfuscation}
+
+Medidores eletrônicos inteligentes de alta frequência são instrumentos notórios de \textbf{Monitoramento Não Intrusivo de Carga (NILM)}: corretores externos de dados analisam transientes de potência em $1\,\mathrm{Hz}$ no ponto de entrega para inferir quando os moradores acordam, tomam banho, cozinham ou acionam máquinas específicas na oficina. A Camada~7 neutraliza fisicamente a vigilância NILM no PAC: como o banco local de baterias $\mathrm{LiFePO_4}$ e o barramento CC de $48\,\mathrm{V}$ atuam como um amortecedor termodinâmico passa-baixa entre os nós-filhos internos e o medidor da concessionária, a rede pública enxerga apenas um patamar plano e programado de carga constante ou uma curva suave de compensação dentro da \texttt{Lei 14.300/2022}. Todos os transientes de chaveamento interno extinguem-se na Camada~2, não revelando nenhum padrão de vida íntima ao mundo externo.

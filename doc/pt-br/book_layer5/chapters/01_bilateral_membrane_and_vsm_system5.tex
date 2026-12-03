@@ -1,0 +1,554 @@
+\chapter{A Membrana Bilateral de Governança, Isolamento de Cofre e Fechamento do Sistema 5 do VSM}
+\label{ch:l5-bilateral-membrane}
+
+\epigraph{O metassistema não manda nos elementos operacionais microgerenciando suas transições diárias de estado; ele guarda a identidade normativa do todo, fechando o laço homeostático entre aquilo que o organismo é no presente e aquilo que ele pode responsavelmente vir a ser.}{---Adaptado de \textcite{beer1979}}
+
+No software distribuído convencional, a ``política'' raramente constitui uma camada arquitetural
+isolada. Verificações de autorização espalham-se por middlewares de frameworks web, procedimentos
+armazenados dentro de bancos relacionais compartilhados, tokens JSON codificados em microsserviços e
+provedores de identidade em nuvem de terceiros \parencite{saltzer1975protection,rose2020zero}. Quando
+uma organização tenta enxertar governança democrática sobre tal emaranhado, duas patologias emergem de
+imediato. Ou as interfaces de usuário adquirem portas dos fundos mutáveis diretamente sobre o
+maquinário operacional---tornando meramente cerimoniais as votações formais da comunidade---ou o
+próprio motor de políticas transforma-se em um banco central de vigilância que guarda a identidade de
+cada moradora e morador junto a registros datados de cada ferramenta tocada, sala acessada e tarefa
+recusada.
+
+Dentro da Pilha Soberana de sete camadas, a \textbf{Camada~5: Governança Policêntrica e Confiança}
+(\texttt{col-kmsd}) elimina ambos os modos de falha por meio do isolamento topológico e
+criptográfico. Situado diretamente entre o orquestrador determinístico sem chaves (\texttt{col-execd}
+na Camada~4) e a Ágora semântica voltada para humanos (\texttt{col-commonsd} e \texttt{col-gatewayd}
+na Camada~6), o \texttt{col-kmsd} atua como o único custodiante da identidade soberana, da topologia
+dos anéis de confiança, da emissão de capacidades, dos envelopes permanentes de política e dos
+tratados ricardianos internós. Contudo, apesar de deter a autoridade normativa da comunidade, o
+\texttt{col-kmsd} não pode abrir um socket TCP para a internet, não pode acionar um pino físico de
+GPIO, não pode ler nem escrever linhas brutas no Livro-Contábil Termodinâmico da Camada~3 e não pode
+aceitar mutações HTTP não mediadas vindas de um navegador.
+
+Este capítulo de abertura estabelece os quatro invariantes estruturais do daemon de Camada~5:
+(1)~adjacência bilateral estrita \texttt{AF\_UNIX} \texttt{SOCK\_SEQPACKET} através de
+\texttt{l4\_l5.sock} e \texttt{l5\_l6.sock}; (2)~endurecimento de processo, particionamento do
+cofre SQLCipher e limites determinísticos de memória ARM64; (3)~Gênese Limpa no Dia~1, o capô
+diagnóstico somente leitura e o Retorno em U da Intenção Constitucional em três saltos; e (4)~três
+níveis de metarrecursão cibernética ancorados no Sistema~5 e no Sistema~$3^*$ do Modelo de Sistema
+Viável (VSM) de Stafford Beer \parencite{beer1972,beer1979}.
+
+\section{Adjacência Estrita de Sete Camadas e a Membrana Bilateral de Governança}
+\label{sec:ch1-bilateral-sockets}
+
+Sob a \textbf{Lei da Adjacência Estrita} da Pilha Soberana \parencite{saltzer1984end}, um daemon que
+executa na Camada~$k$ só pode trocar quadros de comunicação entre processos (IPC) exclusivamente com
+a Camada~$k-1$ e a Camada~$k+1$. Para o \texttt{col-kmsd} ($k = 5$), todo o perímetro de IPC consiste
+em dois sockets ponto a ponto de domínio Unix POSIX operando em modo \texttt{SOCK\_SEQPACKET}
+orientado a conexão, conforme codificado em
+\texttt{core/6\_intent/blueprints/scn\_zero\_daemons\_manifest.jsonld} e
+\texttt{core/5\_governance/templates/polycentric\_asset\_policies.json}:
+
+\begin{enumerate}
+\item \textbf{Membrana Descendente para o Orquestrador (\texttt{/run/collective/ipc/l4\_l5.sock}):}
+        Conecta o \texttt{col-kmsd} exclusivamente ao \texttt{col-execd} (Camada~4, UID efetivo
+        \texttt{uid\_col\_execd}). Por esse canal descendente, o \texttt{col-kmsd} implanta resumos
+        criptográficos ratificados de bytecode BPMN/WebAssembly (\texttt{workflow\_def\_cid}),
+        autoriza instanciações escopadas de fluxos de trabalho, injeta tokens \texttt{ClaimHandle}
+        de 24~bytes cegos quanto a DIDs, envia rotas compiladas da Base de Informações de
+        Encaminhamento (\texttt{FIB}) do Protocolo Vetor-Caminho Biorregional (\texttt{BPVP}) e
+        guardas ricardianas \texttt{Invariants\_BPMN}, recebe escalações coalescidas
+        \texttt{UpwardYieldPacketV31} e devolve vereditos assinados
+        \texttt{GovernanceResolutionPacket}.
+\item \textbf{Membrana Ascendente para a Ágora Semântica (\texttt{/run/collective/ipc/l5\_l6.sock}):}
+        Conecta o \texttt{col-kmsd} exclusivamente à Camada~6 (\texttt{col-commonsd} e
+        \texttt{col-gatewayd}, UIDs efetivos \texttt{uid\_col\_commonsd} e
+        \texttt{uid\_col\_gatewayd}). Por esse canal ascendente, o \texttt{col-kmsd} ingere
+        intenções humanas JSON-LD assinadas em hardware, cédulas criptografadas de assembleia,
+        ativações de Escudo de Licença-Cuidado e eventos sanitizados de fronteira da Camada~7, ao
+        mesmo tempo em que publica projeções filtradas de elegibilidade de tarefas, pautas de
+        governança \texttt{ESCALATE\_PENDING\_DECISION\_L6} e Registros Criptográficos de
+        Fundamento (\textit{Rationale Records}).
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\caption{Adjacência nas Sete Camadas e Isolamento de Privilégios em Relação à Camada~5 (\texttt{col-kmsd})}
+\label{tab:ch1-l5-adjacency}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}clll@{}}
+\toprule
+\textbf{Camada} & \textbf{Daemon / Subsistema} & \textbf{Canal para \texttt{col-kmsd}} & \textbf{Imposição Estrutural de Fronteira} \\
+\midrule
+L7 & \texttt{col-adversaryd} (Jurídico/GPO) & \textit{Proibido} (0 caminhos diretos) & Mediado via $\mathrm{L5}\leftrightarrow\mathrm{L6}\leftrightarrow\mathrm{L7}$ (\texttt{l6\_l7.sock}) \\
+L6 & \texttt{col-commonsd} / \texttt{gatewayd} & \texttt{l5\_l6.sock} (\texttt{SEQPACKET}) & UID via \texttt{SO\_PEERCRED} + esquema de intenção L6 assinado \\
+\textbf{L5} & \textbf{\texttt{col-kmsd} (Governança/KMS)} & \textbf{Próprio (\texttt{uid\_col\_kmsd})} & \textbf{\texttt{mlockall}, \texttt{AF\_INET} bloqueado, enclave \texttt{/dev/i2c-1}} \\
+L4 & \texttt{col-execd} (Orquestrador) & \texttt{l4\_l5.sock} (\texttt{SEQPACKET}) & UID \texttt{SO\_PEERCRED} == \texttt{uid\_col\_execd}; cego a DID \\
+L3 & \texttt{col-storaged} (Livro-Contábil CRDT) & \textit{Proibido} (0 descritores de BD) & Zero chaves estrangeiras compartilhadas RocksDB/SQLCipher \\
+L2 & \texttt{col-telemetryd} / \texttt{meshd} & \textit{Proibido} (0 sockets de rádio) & Pacotes da malha atravessam $\mathrm{L5}\leftrightarrow\mathrm{L4}\leftrightarrow\mathrm{L3}\leftrightarrow\mathrm{L2}$ \\
+L1 / 1b & Bioma Físico \& Gêmeo Oasis & \textit{Proibido} (SHM somente leitura) & Isolamento por airgap \texttt{QUALITY\_SIMULATED = 0x01} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{Faixas Disjuntas de Opcodes e Imunidade a Inundação Não Bloqueante}
+
+Assim como a Camada~4 restringe \texttt{0x0300..0x03FF} a \texttt{l3\_l4.sock}, o \texttt{col-kmsd}
+impõe partições disjuntas de opcodes de 16~bits entre seus dois sockets para que um gateway
+comprometido na Camada~6 jamais possa forjar uma devolução ascendente de execução da Camada~4, nem
+uma instância faltosa da Camada~4 consiga injetar uma cédula humana. Os opcodes
+\texttt{0x0500..0x05FF} são válidos exclusivamente em \texttt{l4\_l5.sock}, enquanto os opcodes
+\texttt{0x0600..0x06FF} são válidos exclusivamente em \texttt{l5\_l6.sock}
+(Tabela~\ref{tab:ch1-l5-opcodes}).
+
+\begin{table}[htbp]
+\centering
+\caption{Opcodes Canônicos de Barramento Ratificados v3.1 em \texttt{l4\_l5.sock} e \texttt{l5\_l6.sock}}
+\label{tab:ch1-l5-opcodes}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Opcode} & \textbf{Socket \& Direção} & \textbf{Identificador de Quadro} & \textbf{Carga Determinística de Governança} \\
+\midrule
+\texttt{0x0501} & \texttt{L5 -> L4} (\texttt{l4\_l5}) & \texttt{L5\_DEPLOY\_WORKFLOW\_CID} & \texttt{workflow\_def\_cid} ratificado + modo dreno/corte \\
+\texttt{0x0502} & \texttt{L5 -> L4} (\texttt{l4\_l5}) & \texttt{L5\_SPAWN\_INSTANCE} & Escopado \texttt{(workflow\_def\_cid, entity\_id, env\_cid)} \\
+\texttt{0x0503} & \texttt{L5 -> L4} (\texttt{l4\_l5}) & \texttt{L5\_GRANT\_CLAIM\_HANDLE} & \texttt{L5ToL4ClaimCommand} 64B envolvendo \texttt{ClaimHandle} 24B \\
+\texttt{0x0504} & \texttt{L5 -> L4} (\texttt{l4\_l5}) & \texttt{L5\_PUSH\_BPVP\_FIB\_TREATY} & Rotas \texttt{FIB} compiladas \& guardas \texttt{Invariants\_BPMN} \\
+\texttt{0x0505} & \texttt{L4 -> L5} (\texttt{l4\_l5}) & \texttt{L4\_EMIT\_UPWARD\_YIELD} & \texttt{UpwardYieldPacketV31} 456B coalescido em ponto fixo \\
+\texttt{0x0506} & \texttt{L5 -> L4} (\texttt{l4\_l5}) & \texttt{L5\_GOVERNANCE\_RESOLUTION} & \texttt{GovernanceResolutionPacket} 416B (\texttt{RATIFIED}/\texttt{COMP}) \\
+\midrule
+\texttt{0x0601} & \texttt{L6 -> L5} (\texttt{l5\_l6}) & \texttt{L6\_SUBMIT\_SIGNED\_INTENT} & Resumo JSON-LD verificado em leitura + ass.\ hardware + seq \\
+\texttt{0x0602} & \texttt{L5 -> L6} (\texttt{l5\_l6}) & \texttt{L5\_ESCALATE\_DECISION\_DOCKET} & Pauta de deliberação humana disparada por fronteira \\
+\texttt{0x0603} & \texttt{L6 -> L5} (\texttt{l5\_l6}) & \texttt{L6\_DECLARE\_CARE\_SHIELD} & Envelope autodeclarado \texttt{Sigma}/\texttt{Delta}/\texttt{SafeHarbor} \\
+\texttt{0x0604} & \texttt{L5 -> L6} (\texttt{l5\_l6}) & \texttt{L5\_PUBLISH\_RATIONALE\_RECORD} & Fundamento da Cerca de Chesterton assinado \& agenda de expiração \\
+\texttt{0x0605} & \texttt{L6 -> L5} (\texttt{l5\_l6}) & \texttt{L6\_FORWARD\_BOUNDARY\_EVENT} & Evento sanitizado L7 de chegada/tarifa (\texttt{MigrationWave}) \\
+\texttt{0x0606} & \texttt{L5 -> L6} (\texttt{l5\_l6}) & \texttt{L5\_PROJECT\_ELIGIBLE\_OFFERS} & Quadro voluntário de retirada filtrado por capacidade \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+De modo crucial, ambos os sockets são configurados com \texttt{O\_NONBLOCK} e buffers limitados no
+kernel (\texttt{SO\_SNDBUF = 262144}). Conforme verificado empiricamente em
+\texttt{verification/test\_uds\_ipc\_strict\_adjacency\_r2.py}, uma rajada de inundação com
+$25{.}000$ quadros de governança ($600\,\mathrm{KB}$) através da membrana \texttt{SEQPACKET} não
+bloqueante completa em menos de $500\,\mathrm{ms}$ com zero impasse (\textit{deadlock}) de produtor:
+o excesso de telemetria de baixa prioridade encontra contrapressão determinística \texttt{EAGAIN},
+enquanto um daemon completamente travado na Camada~7 provoca zero bloqueio de fila (\textit{head-of-line
+blocking}) nas Camadas~1 a~5.
+
+Igualmente importante é compreender como funciona a federação horizontal. Como dois daemons
+\texttt{col-kmsd} em nós vizinhos---digamos, entre Parelheiros e um núcleo no Vale do Paraíba ou na
+Serra da Cantareira---trocam anúncios de capacidade \texttt{BPVP}, cotas de assinatura por limiar
+\texttt{FROST} ou contra-assinaturas de tratados ricardianos \texttt{Treaty\_CID} se o
+\texttt{col-kmsd} possui zero sockets de rede? Toda carga federada de governança é encapsulada como
+um envelope assinado e endereçado por conteúdo e enviada \textit{para baixo} através da pilha local
+($\mathrm{L5} \to \mathrm{L4} \to \mathrm{L3} \to \mathrm{L2}$), transmitida pelo transporte de Rede
+Tolerante a Atrasos (DTN) Reticulum via LoRa ou fibra escura do \texttt{col-meshd}
+\parencite{fall2003}, e verificada para cima ($\mathrm{L2} \to \mathrm{L3} \to \mathrm{L4} \to
+\mathrm{L5}$) no nó receptor. A governança jamais abre canais laterais contornando o livro-contábil
+ou a membrana física de transporte.
+
+\begin{lstlisting}[language=C++,caption={Portão de opcode vinculado ao socket e autenticador de UID do par no kernel em \texttt{col-kmsd}.},label={lst:ch1-l5-membrane-gate}]
+#include <cstdint>
+#include <sys/socket.h>
+#include <unistd.h>
+
+namespace collective::l5 {
+
+enum class KmsSocketPort : uint8_t {
+    DOWNWARD_L4_ORCHESTRATOR = 1, // /run/collective/ipc/l4_l5.sock
+    UPWARD_L6_SEMANTIC_AGORA = 2  // /run/collective/ipc/l5_l6.sock
+};
+
+struct alignas(8) L5SeqPacketHeader {
+    uint32_t magic{0x434F4C35U};       // Magia de barramento "COL5" (4B)
+    uint16_t protocol_version{0x0301U};// ABI ratificada v3.1 (2B)
+    uint16_t opcode{0};                // 0x0500..0x05FF ou 0x0600..0x06FF (2B)
+    uint64_t sender_hlc{0};            // Relógio Lógico Híbrido monotônico (8B)
+    uint64_t correlation_id{0};        // Nonce de devolução / pauta / intenção (8B)
+    uint32_t payload_bytes{0};         // Limitado a <= 65536 bytes (4B)
+    uint32_t crc32c_digest{0};         // CRC-32C Castagnoli sobre a carga (4B)
+};
+static_assert(sizeof(L5SeqPacketHeader) == 32, "L5SeqPacketHeader must be 32 bytes.");
+
+[[nodiscard]] constexpr bool IsOpcodeAllowedOnPort(
+    KmsSocketPort port, uint16_t opcode) noexcept
+{
+    if (port == KmsSocketPort::DOWNWARD_L4_ORCHESTRATOR) {
+        return opcode >= 0x0501U && opcode <= 0x05FFU;
+    }
+    if (port == KmsSocketPort::UPWARD_L6_SEMANTIC_AGORA) {
+        return opcode >= 0x0601U && opcode <= 0x06FFU;
+    }
+    return false;
+}
+
+} // namespace collective::l5
+\end{lstlisting}
+
+\begin{invariant}[Contenção Bilateral Estrita da Governança]
+\label{inv:ch1-l5-containment}
+Em todo instante $t$ do Relógio Lógico Híbrido após a inicialização, o conjunto de descritores de
+arquivo abertos $\mathcal{F}_t^{(\mathrm{L5})}$ do \texttt{col-kmsd} satisfaz:
+\[
+\mathcal{F}_t^{(\mathrm{L5})} \subseteq \big\{\,
+    \mathrm{fd}_{\mathrm{l4\_l5}},\;
+    \mathrm{fd}_{\mathrm{l5\_l6}},\;
+    \mathrm{fd}_{\mathrm{vault\_sqlcipher}},\;
+    \mathrm{fd}_{\mathrm{i2c\_enclave}},\;
+    \mathrm{fd}_{\mathrm{uhai\_telem\_out}}
+\,\big\},
+\]
+com $\mathcal{F}_t^{(\mathrm{L5})} \cap \mathcal{F}_{\mathrm{AF\_INET/6}} = \varnothing$ e
+$\mathcal{F}_t^{(\mathrm{L5})} \cap \mathcal{F}_{\mathrm{L3\_RocksDB}} = \varnothing$. Qualquer
+quadro IPC cujo \texttt{opcode} viole \texttt{IsOpcodeAllowedOnPort()} é descartado antes da
+desserialização da carga.
+\end{invariant}
+
+\section{Endurecimento de Processo, Particionamento de Cofre e Pegada Frugal}
+\label{sec:ch1-vault-isolation}
+
+Como o \texttt{col-kmsd} avalia arestas da Teia de Confiança, nonces de cegamento e compromissos de
+assinatura por limiar, sua memória volátil e persistente deve resistir tanto ao furto físico de um
+computador de placa única (\textit{SBC}) de borda quanto ao comprometimento de daemons vizinhos em
+espaço de usuário.
+
+\subsection{Fixação em RAM, Disciplina Zero-Dump e Limpeza Efêmera}
+
+Durante a inicialização, antes de comunicar-se com seu elemento seguro de hardware ou abrir
+\texttt{/var/lib/collective/l5/vault.enc}, o \texttt{col-kmsd} executa três primitivas irreversíveis
+de endurecimento do sistema operacional:
+\begin{enumerate}
+\item \textbf{Proibição de Swap (\texttt{mlockall}):} Invocar
+        \texttt{mlockall(MCL\_CURRENT | MCL\_FUTURE)} fixa todas as páginas virtuais atuais e futuras
+        na DRAM física, garantindo que o kernel Linux nunca grave páginas SQLCipher descriptografadas,
+        subchaves de cegamento PRF ou escalares testemunha \texttt{BBS+} em partições de swap em
+        mídia flash.
+\item \textbf{Imunidade contra Ptrace e Core-Dump:} Invocar \texttt{prctl(PR\_SET\_DUMPABLE, 0)}
+        bloqueia a geração de arquivos \textit{core} em caso de término anormal e proíbe anexação de
+        depuração por mesmo UID, complementado por filtragem de syscalls via \texttt{seccomp-bpf}.
+\item \textbf{Zeração Imediata Pós-Cerimônia:} Qualquer escalar efêmero, cota de recuperação Shamir
+        ou fator de cegamento de sessão construído em RAM é apagado imediatamente ao sair do escopo
+        via \texttt{explicit\_bzero()} (impedindo eliminação de escrita morta por compiladores
+        C++20 otimizantes).
+\end{enumerate}
+
+\subsection{Zero Armazenamento Compartilhado Entre a Camada 3 e a Camada 5}
+
+Uma regra fundante de privacidade da Pilha Soberana é a \textbf{Partição Estrita Entre Verdade
+Termodinâmica e Identidade Social}. A Camada~3 (\texttt{col-storaged}) armazena balanços físicos de
+massa, fluxos de exergia em microjoules, arrendamentos de recursos e Canais Bilaterais de Compensação
+(\texttt{BCC}) nó a nó dentro de RocksDB e CRDTs Automerge \parencite{shapiro2011crdt}. A Camada~5
+(\texttt{col-kmsd}) armazena registros pareados \texttt{did:peer}, arestas locais da Teia de
+Confiança, Riqueza Reputacional escopada por domínio ($\mathcal{R}_d$) e seu acumulador de revogação
+de credenciais em Árvore de Merkle Esparsa (SMT) de 256~bits dentro de um cofre SQLCipher independente
+criptografado em AES-256-GCM (\texttt{/var/lib/collective/l5/vault.enc}), chaveado por derivação
+Argon2id assistida por hardware.
+
+Nenhum dos dois bancos guarda uma única chave estrangeira apontando para o outro. A Camada~3 sabe que
+um lote de pasteurização na Cozinha Solidária consumiu $4{,}2\,\mathrm{MJ}$ de eletricidade solar e
+cumpriu a letalidade térmica de Bigelow \parencite{bigelow1921thermal}, e que o identificador anônimo
+\texttt{ephemeral\_token\_id} \texttt{0x9fa3...} concluiu a tarefa de mexer o caldeirão; ela nunca
+sabe qual ser humano portou aquele identificador. Reciprocamente, a Camada~5 sabe quais moradores
+detêm credenciais válidas \texttt{Sovereign\_Kitchen\_Steward\_VC}, mas possui zero privilégios de
+escrita sobre saldos físicos de estoque.
+
+\subsection{Pegada Frugal de 48 MB em ARM64 Dentro do Orçamento de 320 MB da Pilha}
+
+Os Nós Soberanos são constitucionalmente obrigados a operar em notebooks resgatados e computadores de
+placa única ARM64/RISC-V frugais com vida útil de vinte anos (\texttt{minSalvagedHardwareRamMiB =
+512} em \texttt{scn\_zero\_daemons\_manifest.jsonld}). Conforme verificado em
+\texttt{verification/test\_edge\_daemon\_footprint\_r2.py}, toda a Pilha Soberana de oito daemons
+consome $243\,\mathrm{MB}$ de \textit{Resident Set Size} (RSS) em regime permanente contra um teto
+rígido de \texttt{cgroups v2} de $320\,\mathrm{MB}$, dentro do qual o \texttt{col-kmsd} opera em um
+orçamento determinístico em regime permanente de \textbf{$48\,\mathrm{MB}$ RSS}:
+\begin{itemize}
+\item Código fixado com \texttt{mlockall}, pilha e arena endurecida de alocador: $24\text{--}28\,\mathrm{MB}$;
+\item Cadeia de referência comum BLS12-381 em fluxo e bloco de rascunho de emparelhamentos: $8\,\mathrm{MB}$;
+\item Cache de páginas criptografado SQLCipher (estritamente limitado via \texttt{PRAGMA cache\_size}): $4\,\mathrm{MB}$;
+\item Matriz de adjacência de confiança em ponto fixo \texttt{uint32\_t} para $1{.}024$ nós e tabelas RIB do BPVP: $4\,\mathrm{MB}$;
+\item Cache quente da Árvore de Merkle Esparsa de 256~bits e coalescedor de devoluções em voo único: $4\,\mathrm{MB}$.
+\end{itemize}
+
+\section{Gênese Limpa, Capô Somente Leitura e o Retorno em U da Intenção}
+\label{sec:ch1-intent-uturn}
+
+Em \texttt{SharedStackRuntime::InitializeGenesisDecisionsAndWorkflows()}, a Pilha Soberana impõe a
+\textbf{Gênese Limpa no Dia~1}: um nó recém-inicializado instancia \textit{zero} fluxos não
+solicitados, colocando políticas candidatas de ativos (\texttt{dec:pea\_cultivation},
+\texttt{dec:pea\_soup\_hearth}, \texttt{dec:poultry\_and\_soil}, \texttt{dec:garage\_l7\_woodwork})
+em uma pauta não ratificada enquanto as necessidades domésticas permanecem tranquilamente roteadas
+para alternativas transparentes da Camada~7. A autoridade de governança começa pelo consentimento
+humano explícito, nunca por presunção algorítmica.
+
+\subsection{O Capô Cibernético Somente Leitura (\texttt{HTTP 405}) e Proteção Offline Contra Replay}
+
+Para impedir que interfaces de usuário ou sessões comprometidas de navegador mutem políticas pelas
+costas dos moradores, o \texttt{col-gatewayd} expõe o estado da Camada~5 exclusivamente como projeção
+diagnóstica imutável (\texttt{GET /api/v1/l5/*}) alimentada fora de banda por buffers circulares
+sem travas 1:1 Produtor-Único Consumidor-Único (SPSC) (\texttt{L5GovernanceTelemetry}, 64~bytes).
+Todo verbo HTTP mutante que mire \texttt{/api/v1/l5/*} é rejeitado incondicionalmente com
+\texttt{HTTP 405} (\texttt{L5\_GOVERNANCE\_IS\_READ\_ONLY}).
+
+Todas as ações humanas lícitas de governança entram por uma única abertura constitucional:
+\texttt{POST /api/v1/l6/intent}, seguindo a cerimônia obrigatória em três passos:
+\[
+{\small \text{Rascunho Opcional de LLM na L6} \rightarrow
+\text{Leitura Determinística de Conferência em Modelo} \rightarrow
+\text{Assinatura em Enclave de Hardware}.}
+\]
+Como Guardiãs e Guardiões em áreas rurais de Parelheiros ou em malhas ilhadas por tempestades
+convectivas de verão frequentemente assinam intenções enquanto estão temporariamente fora do alcance
+de Wi-Fi, depender apenas de uma janela estreita de relógio de parede de $\pm 3{.}000\,\mathrm{ms}$
+rejeitaria falsamente pacotes legítimos de Rede Tolerante a Atrasos. Conforme provado em
+\texttt{verification/test\_remediation\_resolution.py}, o \texttt{col-kmsd} pareia Relógios Lógicos
+Híbridos \parencite{kulkarni2014logical} com um contador estritamente monotônico por dispositivo
+(\texttt{X-Collective-Sequence}), rejeitando ataques de \textit{replay} deterministicamente enquanto
+aceita com limpeza assinaturas humanas enfileiradas offline no momento da sincronização.
+
+\begin{definition}[Separação L4--L7 em Três Saltos no Retorno em U da Intenção Constitucional]
+\label{def:ch1-three-hop-uturn}
+Não existe socket direto (\texttt{l4\_l7.sock}) entre a Camada~4 (\texttt{col-execd}) e a Camada~7
+(\texttt{col-adversaryd}). Toda escalação ascendente da execução física para aquisição jurídica ou
+fiduciária externa percorre a cadeia de três saltos
+$\mathrm{L4} \xrightarrow{\mathtt{l4\_l5}} \mathrm{L5} \xrightarrow{\mathtt{l5\_l6}} \mathrm{L6} \xrightarrow{\mathtt{l6\_l7}} \mathrm{L7}$,
+e todo evento de fronteira jurídico/humanitário entrante percorre a cadeia inversa
+$\mathrm{L7} \to \mathrm{L6} \to \mathrm{L5} \to \mathrm{L4}$.
+\end{definition}
+
+\begin{theorem}[Impossibilidade de Mutação Operacional ou Fiduciária Externa Não Ratificada]
+\label{thm:ch1-unratified-mutation}
+Suponha que a autenticação \texttt{SO\_PEERCRED} do kernel valha em todos os sockets
+\texttt{/run/collective/ipc/*}, que o \texttt{col-gatewayd} imponha rejeição somente leitura em
+\texttt{/api/v1/l1..l5/*} e \texttt{/api/v1/l7/*}, e que as chaves do enclave \texttt{ATECC608A}
+permaneçam não comprometidas. Então nem um modelo de linguagem alucinando na Camada~6 nem um
+adversário de rede externo na Camada~7 pode (i)~implantar ou mutar um fluxo BPMN na Camada~4, ou
+(ii)~disparar um gasto não orçado de compras coletivas (\texttt{GPO}) na Camada~7, sem passar pela
+verificação determinística de política dentro do \texttt{col-kmsd}.
+\end{theorem}
+
+\begin{proof}
+Considere o grafo direcionado de IPC $G_{\mathrm{IPC}} = (V, E)$ sobre $V = \{\mathrm{L1}, \dots,
+\mathrm{L7}\}$, onde arestas existem exclusivamente entre camadas adjacentes $k$ e $k+1$. Remover o
+vértice $\mathrm{L5}$ particiona $G_{\mathrm{IPC}}$ em dois componentes desconexos
+$V_{\mathrm{baixo}} = \{\mathrm{L1}, \mathrm{L2}, \mathrm{L3}, \mathrm{L4}\}$ e
+$V_{\mathrm{alto}} = \{\mathrm{L6}, \mathrm{L7}\}$; logo, $\mathrm{L5}$ é um corte de vértices
+estrito entre $\{\mathrm{L6}, \mathrm{L7}\}$ e $\mathrm{L4}$. Qualquer mutação descendente que
+alcance $\mathrm{L4}$ precisa atravessar \texttt{l4\_l5.sock} a partir do UID
+\texttt{uid\_col\_kmsd}. Dentro do \texttt{col-kmsd}, quadros que chegam em \texttt{l5\_l6.sock} ou
+correspondem a um envelope permanente de política previamente ratificado (cujo teto de liquidação
+automática é limitado em inteiros \texttt{cents}) ou exigem uma assinatura válida do enclave de
+hardware sobre o resumo determinístico do modelo com sequência monotônica $s > s_{\mathrm{last}}$.
+Como nem pesos de LLM da Camada~6 nem chamadores externos da Camada~7 possuem acesso à chave de
+assinatura do \texttt{ATECC608A}, cargas não ratificadas falham na verificação de assinatura ou de
+envelope dentro do \texttt{col-kmsd} e nunca emitem opcodes \texttt{0x0501..0x0504} nem
+autorizações coassinadas de aquisição em \texttt{l6\_l7.sock}.
+\end{proof}
+
+\section{Metarrecursão Cibernética e Fechamento do Sistema 5 do VSM}
+\label{sec:ch1-vsm-system5}
+
+Para compreender como a Camada~5 evita degenerar em um planejador central autoritário, situamos o
+\texttt{col-kmsd} na teoria dos sistemas cibernéticos. Seguindo \textcite{ashby1956}, qualquer
+instituição que governe um ecossistema vivo deve igualar a variedade requerida das perturbações locais
+sem esmagar a autonomia local. O \texttt{col-kmsd} alcança isso por meio de \textbf{Três Níveis de
+Metarrecursão Cibernética} acoplados ao \textbf{Modelo de Sistema Viável (VSM)} de Stafford Beer
+\parencite{beer1972,beer1974,beer1979} (Figura~\ref{fig:ch1-vsm-recursion}):
+
+\begin{enumerate}
+\item \textbf{Metarrecursão Nível 1 (Política Operacional):} Governa como o \texttt{col-execd}
+        executa fluxos---envelopes permanentes de ativos, máscaras de capacidade de segurança de
+        64~bits, pisos de recursos em 5~níveis e tabelas compiladas de encaminhamento \texttt{BPVP}.
+\item \textbf{Metarrecursão Nível 2 (Governança Institucional):} Governa como o próprio
+        \texttt{col-kmsd} agrega a vontade coletiva---regras de atenuação da Teia de Confiança,
+        meia-vida $\tau_{1/2}$ da Riqueza Reputacional, matemática de quórum bicameral, painéis de
+        sorteio VRF e círculos restaurativos do Cenário~Psi.
+\item \textbf{Metarrecursão Nível 3 (Autoemenda Constitucional):} Governa emendas às metarregras
+        por meio da hierarquia constitucional autoentrincheirada de três níveis (Política Ordinária,
+        Metarregras de $6{.}600\,\mathrm{bp}$ com datas de expiração da Cerca de Chesterton e o
+        Núcleo Entrincheirado de dupla supermaioria de $8{.}000\,\mathrm{bp}$;
+        Capítulo~\ref{ch:l5-intranode-envelopes}).
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    node distance=0.8cm and 1.5cm,
+    vsmbox/.style={draw, rounded corners=3pt, thick, align=center, font=\footnotesize, minimum width=5.6cm, minimum height=0.92cm, inner sep=5pt},
+    side/.style={draw, rounded corners=3pt, dashed, thick, align=center, font=\scriptsize, minimum width=3.8cm, minimum height=0.92cm, inner sep=5pt},
+    arr/.style={-{Stealth[length=2.3mm]}, thick}
+]
+    \node[vsmbox, fill=cyan!10] (s5) {\textbf{Sistema 5 do VSM: \texttt{col-kmsd} (Camada 5)}\\ Identidade Constitucional, Pisos ($F_{\mathrm{eco}}, B_{\mathrm{baseline}}$) \& Tratados};
+    \node[vsmbox, fill=blue!7, below left=1.0cm and -1.8cm of s5] (s4) {\textbf{Sistema 4 do VSM: Camada 6 + Oasis \texttt{L1b}}\\ Previsão Ecológica ``Fora-e-Depois''\\ \& Simulação Canário de 10.000 Ticks};
+    \node[vsmbox, fill=green!8, below right=1.0cm and -1.8cm of s5] (s3) {\textbf{Sistema 3 \& 2 do VSM: \texttt{col-execd} (Camada 4)}\\ Estabilidade BPMN 10 Hz ``Dentro-e-Agora''\\ \& Amortecimento Ordenado de Arrendamentos};
+    \node[vsmbox, fill=gray!12, below=2.35cm of s5] (s1) {\textbf{Sistema 1 do VSM: Estações Camadas 1--3}\\ Canteiros, Cozinhas, Solar, Oficinas \& Cuidado};
+    \node[side, fill=amber!10, fill=orange!8, right=0.9cm of s5] (s3star) {\textbf{Auditoria Sistema $3^*$ VSM}\\ \texttt{BBS+} Conhecimento Zero,\\ PoTW \texttt{ATECC608A} \& SMT};
+
+    \draw[arr, <->] (s5.south west) -- node[left, font=\scriptsize] {\texttt{l5\_l6.sock}} (s4.north);
+    \draw[arr, <->] (s5.south east) -- node[right, font=\scriptsize] {\texttt{l4\_l5.sock}} (s3.north);
+    \draw[arr, <->] (s4.east) -- node[above, font=\scriptsize] {Homeostato} (s3.west);
+    \draw[arr, <->] (s3.south) -- node[right, font=\scriptsize] {\texttt{l3\_l4.sock}} (s1.north east);
+    \draw[arr, dashed] (s4.south) -- node[left, font=\scriptsize] {SITL Externo 0x01} (s1.north west);
+    \draw[arr, <->] (s5.east) -- (s3star.west);
+    \draw[arr, dotted] (s3star.south) |- node[pos=0.75, below, font=\scriptsize] {Auditoria Criptográfica Cega (Zero Vigilância)} (s1.east);
+\end{tikzpicture}%
+}
+\caption{Modelo de Sistema Viável de Stafford Beer no Nível de Recursão~$N$, mostrando o \texttt{col-kmsd} como Sistema~5 arbitrando o homeostato Sistema~3/Sistema~4 enquanto executa auditorias em conhecimento zero do Sistema~$3^*$.}
+\label{fig:ch1-vsm-recursion}
+\end{figure}
+
+No VSM de Beer no \textbf{Nível de Recursão~$N$} (um único Nó Soberano), todo organismo viável
+vivencia uma tensão criativa permanente entre o \textbf{Sistema~3} (o \texttt{col-execd} otimizando
+a homeostase presente ``dentro-e-agora'' entre fluxos ativos) e o \textbf{Sistema~4} (a Camada~6 e
+o Oasis \texttt{Layer 1b} explorando adaptações futuras ``fora-e-depois'', viradas climáticas e
+novos projetos). Deixado sem freio, o Sistema~3 congela em conservadorismo quebradiço, enquanto o
+Sistema~4 persegue experimentos desestabilizadores. O \textbf{Sistema~5 (\texttt{col-kmsd})} fecha
+esse homeostato ao fornecer a identidade constitucional: impondo pisos ecológicos e de dignidade
+invioláveis enquanto ratifica atualizações comprovadas em canário. Simultaneamente, o
+\texttt{col-kmsd} coimplementa a \textbf{auditoria esporádica do Sistema~$3^*$} por meio de provas
+criptográficas em conhecimento zero---verificando atestações PoTW assinadas em hardware e
+não revogação \texttt{BBS+} sem inspecionar a vida privada das pessoas.
+
+\begin{lstlisting}[language=C++,caption={Descritor em ponto fixo do orçamento de memória e recursão VSM imposto na inicialização do \texttt{col-kmsd}.},label={lst:ch1-vsm-boot-config}]
+#include <cstdint>
+
+namespace collective::l5 {
+
+struct alignas(8) KmsDaemonConstitutionalConfig {
+    uint64_t node_mesh_did_hash{0};         // Hash ancora do Nivel de Recursao N (8B)
+    uint32_t max_rss_budget_kib{49152U};    // Teto rigido cgroup ARM64 48 MiB (4B)
+    uint32_t sqlcipher_cache_kib{4096U};    // Cache criptografado limitado a 4 MiB (4B)
+    uint16_t downward_opcode_min{0x0501U};  // Limite inferior l4_l5.sock (2B)
+    uint16_t downward_opcode_max{0x05FFU};  // Limite superior l4_l5.sock (2B)
+    uint16_t upward_opcode_min{0x0601U};    // Limite inferior l5_l6.sock (2B)
+    uint16_t upward_opcode_max{0x06FFU};    // Limite superior l5_l6.sock (2B)
+    uint8_t  mlockall_enforced{1U};         // Deve ser 1 em producao (1B)
+    uint8_t  dumpable_prohibited{1U};       // PR_SET_DUMPABLE == 0 (1B)
+    uint8_t  af_inet_sockets_allowed{0U};   // Estritamente 0 sockets de rede (1B)
+    uint8_t  biometric_capture_allowed{0U}; // Estritamente 0 em todas as camadas (1B)
+    uint32_t reserved_pad{0U};              // Preenchimento explicito de alinhamento 8B (4B)
+};
+static_assert(sizeof(KmsDaemonConstitutionalConfig) == 32,
+              "KmsDaemonConstitutionalConfig must be exactly 32 bytes.");
+
+} // namespace collective::l5
+\end{lstlisting}
+
+\begin{invariant}[Subsidiariedade Policêntrica Recursiva Entre os Níveis $N-1$, $N$ e $N+1$]
+\label{inv:ch1-recursive-subsidiarity}
+Nenhum Nó externo ou Conselho de Bacia Hidrográfica no Nível de Recursão~$N+1$ possui acesso direto
+de escrita ao \texttt{l4\_l5.sock} ou ao \texttt{vault.enc} de um Nó constituinte no Nível de
+Recursão~$N$, e nenhuma Assembleia de Assentamento no Nível~$N$ possui autoridade de sensor ou
+requisição dentro de um Santuário Íntimo de Lareira~$R_0$ no Nível~$N-1$. A coordenação entre níveis
+ocorre exclusivamente por meio de tratados ricardianos voluntariamente contra-assinados
+(\texttt{Treaty\_CID}) e pisos constitucionais invioláveis.
+\end{invariant}
+
+\section{Por Que a Meritocracia Pura ($B=0$) Falha em Comuns Maduros: O Sequestro de Nó Dormente por Mantenedor Único}
+\label{sec:ch1-dormant-hijack}
+
+Uma percepção fundante da síntese Horizonte v3.2 (\textit{Arquitetura do Tempo Sem Limites},
+Diálogos~\texttt{D2}, \texttt{D3} e \texttt{D8}) diz respeito ao que acontece com um nó de governança
+cibernética \textit{depois} que sua engenharia dá certo. Sob o capitalismo de risco de Camada~7,
+protocolos de software e de oficina jamais têm permissão para ficar prontos, pois a extração
+recorrente de renda exige rotatividade perpétua de interfaces e obsolescência fabricada. Na
+Coletividade, ao contrário, as Camadas~4 e~5 (\texttt{col-execd} e \texttt{col-kmsd}) operam como
+motores cibernéticos formais de execução, enquanto a Camada~6 (\texttt{col-commonsd} e Lentes de
+Aplicação especializadas) atua como o \textbf{compilador societal descendente}
+($\Pi_{\mathrm{down}} : \mathrm{L6} \to \mathrm{L5} \to \mathrm{L4}$) e o \textbf{descompilador
+ascendente de \textit{Semantic Diff}} ($\Pi_{\mathrm{up}} : \mathrm{L4} \to \mathrm{L5} \to
+\mathrm{L6}$).
+
+Em qualquer nó de domínio específico---seja um grupo de trabalho de software
+(\texttt{SCN-ZERO-SOFTWARE}, zelando por uma especificação de software de Camada~6 da mesma forma
+que o Khronos Group zela pelo OpenGL), um repositório de lutieria acústica
+(\texttt{SCN-LAMBDA-CULTURE}) ou um forno metalúrgico de precisão (\texttt{SCN-ALPHA-FAB} /
+\texttt{SCN-THETA-FOUNDRY})---a atividade de zeladoria segue naturalmente uma \textbf{curva S de
+maturidade termodinâmica e funcional}:
+\begin{enumerate}
+\item \textbf{Fase Fundadora de Alta Velocidade:} Arquitetos e operadores resolvem dezenas de
+        fluxos BPMN de Camada~4 por semana, acumulando pesos de Prova de Zeladoria específicos de
+        domínio $R_i(t) > 0$.
+\item \textbf{Equilíbrio Dormente (``A Assíntota do \TeX{}''):} Como o sistema de tipografia \TeX{}
+        de Donald Knuth ou um utilitário UNIX endurecido, um artefato de software bem engenheirado de
+        Camada~6 rodando dentro de máquinas de estados WebAssembly determinísticas na Camada~4 acaba
+        convergindo para quase zero defeitos. Os incidentes de manutenção caem a zero, liberando
+        Guardiãs e Guardiões humanos para girar livremente para novos capítulos da vida
+        (\textit{montage} composicional) sem drama de renúncia nem servidão vitalícia de
+        mantenedor.
+\item \textbf{Entropia Reputacional Exponencial ($\lambda > 0$):} Como a Camada~5 aplica uma
+        constante contínua de decaimento $\lambda = \frac{\ln 2}{\tau_{1/2}}$ (por exemplo,
+        $\tau_{1/2} = 180$ ou $365\,\mathrm{dias}$) a todas as pontuações históricas de Prova de
+        Zeladoria para impedir gerontocracia permanente:
+        \begin{equation}
+            R_i(t) = R_i(t_0)\cdot e^{-\lambda(t - t_0)} + \int_{t_0}^{t} \dot{r}_i(\tau)\,e^{-\lambda(t - \tau)}\,d\tau,
+        \end{equation}
+        durante o Equilíbrio Dormente ($\dot{r}_i(\tau) \to 0$), a pontuação operacional de zeladoria
+        de todo membro fundador decai assintoticamente rumo a zero:
+        \[
+            \lim_{t \to \infty} R_i(t) = 0 \quad \forall i \in \mathcal{M}_{\mathrm{node}}.
+        \]
+\item \textbf{O Ciclo de Despertar por Deriva do Substrato:} ``Apodrecimento de bits''
+        (\textit{bit-rot}) nunca é o código imutável de Camada~6 decaindo; é a física de Camada~1 e
+        o hardware de Camada~2 derivando sob uma especificação estacionária (uma nova revisão de
+        silício, desvio de tolerância de sensor ou transdutor gasto). Quando uma revisão de borda de
+        Camada~2 viola uma premissa antiga, a telemetria sobe pela Camada~3 até a Camada~4,
+        disparando um bloqueio rígido de estado desconhecido que o \texttt{col-kmsd} escala por
+        \texttt{l5\_l6.sock} na forma de um \textbf{Cartão de \textit{Semantic Diff} de Camada~6}.
+\end{enumerate}
+
+Aqui surge a falha fatal da meritocracia pura ($V_i(t) = R_i(t)$ com $B = 0$). Quando um nó maduro
+de $N_s$ membros repousa em Equilíbrio Dormente de modo que $\sum_{j=1}^{N_s} R_j(t) \to \epsilon
+\approx 0$, um único ator oportunista que entra apenas para enviar um adaptador trivial de deriva de
+hardware ou um pequeno ciclo de calibração ($\Delta R_{\mathrm{attacker}} = 0{,}05$) captura
+instantaneamente quase $100\%$ do peso de voto da Camada~5 do nó:
+\[
+    \frac{V_{\mathrm{attacker}}^{\mathrm{pure\text{-}R}}(t)}{\sum_{j=1}^{N_s} V_j^{\mathrm{pure\text{-}R}}(t)}
+    = \frac{0{,}05}{0{,}05 + N_s \cdot \epsilon} \;\xrightarrow{\;\epsilon \to 0\;}\; 1{,}00 \quad (100\%).
+\]
+Sob $B = 0$, esse único autor de remendo poderia reescrever unilateralmente os pactos ricardianos do
+nó, expropriar a custódia de ferramentas ou injetar dependências hostis em um comum maduro enquanto
+seus $N_s = 50$ membros-guardiões ativos teriam zero defesa constitucional (\textbf{Sequestro de Nó
+Dormente por Mantenedor Único}).
+
+\begin{theorem}[Imunidade ao Sequestro de Nó Dormente por Mantenedor Único Sob $V_i(t) = 1 + R_i(t)$]
+\label{thm:ch1-dormant-hijack-immunity}
+Seja todo membro admitido $i \in \mathcal{M}_{\mathrm{node}}$ ($|\mathcal{M}_{\mathrm{node}}| = N_s$)
+portador do peso constitucional unificado de voto
+\[
+    V_i(t) = B + R_i(t) = 1 + R_i(t) \quad
+    \bigl(\text{ponto fixo: } V_{i,\mathrm{bp}}(t) = 10{.}000 + R_{i,\mathrm{bp}}(t)\bigr),
+\]
+onde $B = 1$ ($10{.}000\,\mathrm{bp}$) é a Base Cívica Universal não decrescente e $R_i(t) \ge 0$
+decai sob entropia reputacional $\lambda > 0$. Quando o nó entra em Equilíbrio Dormente
+($R_j(t) \to 0$ para todo $j$), qualquer ator isolado que acumule um crédito pontual de manutenção
+$\Delta R_{\mathrm{attacker}} > 0$ tem sua parcela total de voto estritamente limitada por
+\[
+    S_{\mathrm{attacker}}(t) = \frac{1 + \Delta R_{\mathrm{attacker}}}{N_s + \Delta R_{\mathrm{attacker}}},
+\]
+o que satisfaz $S_{\mathrm{attacker}}(t) < \frac{1}{2}$ sempre que $N_s > \Delta R_{\mathrm{attacker}} + 2$,
+e $S_{\mathrm{attacker}}(t) < \theta_{\mathrm{const}} = \frac{2}{3}$ sempre que
+$N_s > \frac{1}{2}\Delta R_{\mathrm{attacker}} + \frac{3}{2}$.
+\end{theorem}
+
+\begin{proof}
+No limite de Equilíbrio Dormente $\lim_{t\to\infty} R_j(t) = 0$, todo membro $j \in \{1,\dots,N_s\}$
+retém $V_j(t) = B = 1$ ($10{.}000\,\mathrm{bp}$), de modo que o peso agregado de base vale
+$\sum_{j=1}^{N_s} B = N_s$. Quando um membro ou colaborador recém-admitido executa um evento
+isolado de manutenção que rende $\Delta R_{\mathrm{attacker}} > 0$, seu peso torna-se
+$1 + \Delta R_{\mathrm{attacker}}$, enquanto os $N_s - 1$ membros restantes mantêm
+$(N_s - 1)\cdot 1$, resultando em peso total do nó $N_s + \Delta R_{\mathrm{attacker}}$ e parcela
+$S_{\mathrm{attacker}} = \frac{1 + \Delta R_{\mathrm{attacker}}}{N_s + \Delta R_{\mathrm{attacker}}}$.
+O rearranjo algébrico produz $S_{\mathrm{attacker}} < \frac{1}{2} \iff
+2 + 2\Delta R_{\mathrm{attacker}} < N_s + \Delta R_{\mathrm{attacker}} \iff
+N_s > \Delta R_{\mathrm{attacker}} + 2$. Para $N_s = 50$ e $\Delta R_{\mathrm{attacker}} = 0{,}5$
+($5{.}000\,\mathrm{bp}$), obtém-se $S_{\mathrm{attacker}} = \frac{1{,}5}{50{,}5} \approx 2{,}97\%
+\ll 66{,}7\%$. Assim, o nó faz a transição automática da engenharia ativa ponderada por zeladoria
+durante o desenvolvimento intenso para a custódia cívica de um-membro-um-voto durante o Equilíbrio
+Dormente, sem nenhuma chave manual de troca de modo.
+\end{proof}
+
+Com a membrana bilateral de sockets selada, o cofre SQLCipher isolado, o Sistema~5 do VSM limitado no
+Nível de Recursão~$N$ e o Sequestro de Nó Dormente fechado matematicamente via $V_i(t) = 1 + R_i(t)$,
+passamos agora no Capítulo~\ref{ch:l5-hardware-custody} ao silício físico dentro do qual chaves
+soberanas e intertravamentos de capacidade mestre--aprendiz nascem, são guardados e são recuperados.

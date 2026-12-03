@@ -1,0 +1,38 @@
+\chapter{Scénario Bêta (\texttt{SCN-BETA-TRANSIT}) : Logistique à cinq artères, tournées en chaîne du froid et principe du \texttt{No-Transit}}
+\label{app:scenario-beta}
+
+\section{Portée en mode double en Couche~7 et carapace juridique coopérative}
+Le Scénario Bêta (\texttt{docs/scenarios/beta\_transit/qc/}, Vague~B, Stade~1A $\to$ 3) coordonne les cinq artères physiques de la logistique du milieu de vie : tournées consolidées en triporteur cargo à pneus cloutés l'hiver et véhicule électrique léger ($\eta_{\mathrm{route}} \ge 6\,000\,\mathrm{bp}$), interconnexions de microréseau $48\,\mathrm{V}/380\,\mathrm{V}_{\mathrm{CC}}$, conduites d'eau potable/grise, artères fibre/LoRa Reticulum et le principe constitutionnel du \textbf{\texttt{No-Transit}} (éliminant la navette quotidienne grâce à des ateliers polycentriques de proximité).
+\begin{itemize}
+    \item \textbf{Mode de portée en Couche~7 :} \textit{Mode double (Bouclier tripartite de corridor public et arbitrage tarifaire d'autoproduction Hydro-Québec)}. Protège le fret inter-n\oe{}uds circulant sur les rues municipales contre la requalification en vente commerciale assujettie aux taxes de vente (\texttt{TPS/TVQ}) et aux permis de transport rémunéré tout en gérant l'autoproduction et l'îlotage $<16\,\mathrm{ms}$ conformes à \texttt{IEEE~1547-2018} et aux normes d'interconnexion d'\textbf{Hydro-Québec} jusqu'à $\Phi_{\mathrm{utility},t} = 0$.
+    \item \textbf{Carapace juridique québécoise et canadienne :} Châssis juridique tripartite (\S\ref{sec:l7-tripartite-chassis}) : (1) \textbf{Ententes de services partagés (\texttt{ESP})} sous la \textit{Loi sur les coopératives} (\texttt{RLRQ, c.~C-67.2}) pour les manifestes inter-coopératifs à prix coûtant renvoyant à des hachages ricardiens opaques \texttt{Treaty\_CID}, doublées du \textbf{prêt à usage gratuit} (\texttt{art.~2313 C.c.Q.}), du \textbf{dépôt gratuit} (\texttt{art.~2280 C.c.Q.}) et de l'exclusion du transport rémunéré à $0\,\mathrm{CAD}$ (\texttt{RLRQ, c.~T-11.2}) ; (2) \textbf{servitudes réelles d'utilité et de passage} (\texttt{art.~1177 C.c.Q.}) pour les câbles CC enterrés sous la ligne de gel ($\ge 1{,}5\,\mathrm{m}$), conduites d'eau et corridors de triporteurs ; et (3) ententes d'interconnexion d'autoproduction avec \textbf{Hydro-Québec} (\texttt{120V/240V 60Hz}, \textbf{CSA~C22.1 / CSA~C22.2 No.~107.1 / CCQ Chapitre~V / IEEE~1547-2018}).
+    \item \textbf{Ancrage montréalais, télécoms et hiver boréal (\texttt{qc/README.md}) :} Dessertes en ruelle verte et le long des axes STM/REM à Montréal avec batteries \textbf{Sodium-ion} opérationnelles jusqu'à $-20\,^\circ\mathrm{C}$ et verrouillage matériel interdisant la charge \texttt{LiFePO4} sous $\le 0{,}0\,^\circ\mathrm{C}$ ($273\,150\,\mathrm{mK}$) ; liaisons radio sans licence conformes à \textbf{ISDE Canada} (\texttt{CNR-210}/\texttt{CNR-247}), appairage fibre communautaire au \textbf{QIX}, et étanchéité des données sous la \textbf{Loi~25} (\texttt{RLRQ, c.~P-39.1}).
+\end{itemize}
+
+\section{Arrimage architectural du Conseil de l'Horizon v3.2 (\texttt{D1}--\texttt{D8}, \texttt{CCI-1}--\texttt{CCI-6})}
+\begin{enumerate}
+    \item \textbf{Appartenance au n\oe{}ud ($N_s = 6 \to 25$) et seuil anti-capture :} Exploité par $N_s = 6 \to 25$ mécaniciens et coursiers selon $V_{i,\mathrm{bp}}(t) = 10\,000 + R_{i,\mathrm{bp}}(t)$ (échelle communautaire $N_s > R_{\max} + 2$), tandis que les demandes de livraison du quartier arrivent sous forme de vecteurs anonymisés à divulgation nulle de cohorte ($N_p$).
+    \item \textbf{Consommation des versions du Scénario Zéro et lentilles primaires de Couche~6 :} Consomme les algorithmes déterministes de tournées CVRP ratifiés par le \texttt{Scénario Zéro}. Les coursiers utilisent le \textbf{Tableau de guidon local} du Domaine~B et les mécaniciens utilisent \textbf{\textit{La Lentille de l'Atelier}} (suivant les cycles de couple des moteurs-roues et la résistance interne des cellules de batterie au froid).
+    \item \textbf{Bail du N\oe{}ud enveloppant et mise à l'échelle par bacs ISO de Niveau~1 :} Opère sous un bail enveloppant de corridor de ruelle et de dépôt de recharge ($L_{\max} = 8\,200\,\mathrm{cB}$, puissance de départ \texttt{max\_power\_mw}, polygone d'accotement en \texttt{mm}). La \textbf{mise à l'échelle paramétrique SI de Niveau~1} de la Couche~4 répartit les charges multi-n\oe{}uds dans des \textbf{Euro-bacs normalisés ISO $600 \times 400\,\mathrm{mm}$} et des inserts isothermes Gastronorm \texttt{GN 1/1} pour chaîne du froid ($275\,150\text{--}277\,150\,\mathrm{mK}$).
+\end{enumerate}
+
+\section{Progression de la flotte matérielle en 3 stades, nomenclature de rétrofit et élimination du tribut}
+\begin{table}[htbp]
+\centering
+\caption{Scénario Bêta (\texttt{SCN-BETA-TRANSIT}) : progression de la flotte matérielle et courbe d'élimination du tribut fiduciaire}
+\label{tab:app02-beta-hardware}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llllr@{}}
+\toprule
+\textbf{Stade de la flotte} & \textbf{Configuration de la flotte de transit et microréseau} & \textbf{Provenance C2 et télémétrie} & \textbf{Nomenclature (BOM) du kit de rétrofit R2R Stade~II} & \textbf{Tribut C7 annuel} \\
+\midrule
+\textbf{Stade~I :} Rescapé C7 & Vélos-cargos électriques commerciaux à BMS verrouillé sur CAN et onduleur résiné & \texttt{0x04} (Risque de verrouillage fournisseur, blocages aveugles de déséquilibre) & Pince shunt CC externe + capteur optique d'état de chargeur & $54\,000\,\text{cents/an}$ \\
+\textbf{Stade~II :} Hybride R2R & Châssis chromoly de triporteur conservé + BMS ouvert 48V et contrôleur VESC & \texttt{0x08} (Télémétrie par cellule $\mathrm{mV}$/$\mathrm{mK}$ + îlotage SiC $\le 12\,\mathrm{ms}$) & Contrôleur moteur ouvert STM32 VESC + BMS ouvert 16S $\mathrm{LiFePO_4}$ + porte-bacs ISO & $5\,000\,\text{cents/an}$ \\
+\textbf{Stade~III :} Spéc. ouverte & Triporteur cargo Kigumi/chromoly soudé localement + bloc Sodium-ion 48V grand froid & \texttt{0x02} (Alertes prédictives 5 min de roulement de moyeu et tension de rayon) & Cadre tubulaire \texttt{Scénario Alpha} + supports d'essieu M8 + n\oe{}ud ATECC608A & $0\,\text{cents/an}$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\textbf{Déclencheur de découplage ($D_{\mathrm{transit},t} \le 250\,\mathrm{bp}$) :} Atteint lorsque $100\,\%$ des tournées intra-îlot et inter-n\oe{}uds s'exécutent sur des triporteurs cargos $48\,\mathrm{V}_{\mathrm{CC}}$ rechargés au solaire/microréseau et que l'onduleur du point de couplage commun (PCC) soutient un îlotage autonome $>72\,\mathrm{h}$ (résilience du Grand Verglas).

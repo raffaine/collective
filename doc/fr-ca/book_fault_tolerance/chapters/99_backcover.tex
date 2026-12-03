@@ -1,0 +1,69 @@
+% =========================================================================
+% --- Quatrième de couverture (Placement absolu) ---
+% =========================================================================
+\newpage
+\thispagestyle{empty}
+% Assure l'existence de la page
+\mbox{}
+
+% 1. Placer l'image d'arrière-plan
+\AddToShipoutPictureBG*{
+    \AtPageLowerLeft{
+        \includegraphics[width=\paperwidth, height=\paperheight]{../../book_fault_tolerance/backcover.png}
+    }
+}
+
+% 2. Placer le texte superposé
+\AddToShipoutPictureFG*{
+    \AtPageLowerLeft{
+        \put(\LenToUnit{0.1\paperwidth},\LenToUnit{0.15\paperheight}){
+            \begin{minipage}[b][0.7\paperheight][c]{0.8\paperwidth}
+                \color{signalGold}\setstretch{1.2}\headerfont
+
+                \begin{center}
+                    \fontsize{18}{22}\selectfont\textbf{LA BÊTE SE MEURT} \\
+                    \fontsize{18}{22}\selectfont\textbf{LA TERRE RESPIRE À NOUVEAU}
+                \end{center}
+                
+                \vspace{4ex}
+
+                \fontsize{10.5}{13}\selectfont
+                Le vieux monde de la contrainte monétaire, de la pénurie fabriquée et de la violence bureaucratique s'effondre sous son propre poids thermodynamique. Des cendres de l'ancien État-nation s'élève un vaste Commonwealth biorégional polycentrique.
+                
+                \vspace{2ex}
+                Elara et Silas sont les gardiens de la Fonderie, cœur battant d'acier et de feu au sein d'un maillage décentralisé d'entraide. Mais lorsque la bête mourante de l'ancien système frappe pour reprendre son territoire par les blocus, les tribunaux et l'escouade antiémeute, la véritable épreuve de leur société commence.
+                
+                \vspace{2ex}
+                Ils doivent défendre la réalité tangible de la terre, de l'eau et de l'atelier contre la paperasserie étouffante de l'ordre ancien, en s'appuyant sur la confiance radicale et la justice réparatrice de la Pile Souveraine pour tenir la ligne. Ils ne plieront pas. Ils bâtissent une civilisation conçue avec une \textbf{Tolérance aux Pannes}.
+                
+                \vspace{4ex}
+
+                \begin{center}
+                    \begin{tikzpicture}
+                        \node[draw=collectiveBlue, fill=blue!5, rounded corners, inner sep=10pt, text width=0.6\paperwidth, align=left] 
+                        {\monofont\footnotesize\color{collectiveBlue} 
+                            STATUT : DÉCOUPLAGE TERMINAL \\
+                            ACTION : ROMPRE LES LIENS HÉRITÉS \\
+                            PROTOCOLE : INVIOLABILITÉ DES PLANCHERS LOCAUX
+                        };
+                    \end{tikzpicture}
+                \end{center}
+                
+                \vspace{4ex}
+
+                \begin{center}
+                    \fontsize{11}{14}\selectfont\textbf{Une épopée solarpunk viscérale, de la terre sous les ongles.} \\
+                    \fontsize{11}{14}\selectfont\textbf{La suite de \textit{System Call}.}
+                \end{center}
+
+                \vspace{8ex}
+
+                \begin{center}
+                    \fontsize{10}{12}\selectfont
+                    J.C. NOVAIS RAFFAINE \\ \url{github.com/raffaine/collective}
+                \end{center}
+            \end{minipage}
+        }
+    }
+}
+\newpage

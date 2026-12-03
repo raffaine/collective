@@ -1,0 +1,174 @@
+\documentclass[11pt,a4paper]{book}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazilian]{babel}
+\AtBeginDocument{\shorthandoff{"}}
+\usepackage{tgpagella} % Clone de Palatino, excelente legibilidade
+\usepackage[scale=0.92]{tgheros}
+\usepackage[scale=0.86]{tgcursor}
+\linespread{1.05}      % Leve aumento de entrelinha para Palatino
+\usepackage{microtype} % Melhora a tipografia (kerning e protrusão)
+\usepackage{amsmath,amssymb}
+
+% Mapeamentos de segurança UTF-8 -> pdflatex (T1)
+\DeclareUnicodeCharacter{202F}{\,}
+\DeclareUnicodeCharacter{00A0}{~}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{2013}{--}
+\DeclareUnicodeCharacter{2019}{'}
+\DeclareUnicodeCharacter{2018}{`}
+\DeclareUnicodeCharacter{201C}{``}
+\DeclareUnicodeCharacter{201D}{''}
+\DeclareUnicodeCharacter{00AB}{{\guillemotleft}}
+\DeclareUnicodeCharacter{00BB}{{\guillemotright}}
+\DeclareUnicodeCharacter{0153}{{\oe}}
+\DeclareUnicodeCharacter{0152}{{\OE}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\ge}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{2194}{\ensuremath{\leftrightarrow}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{00B1}{\ensuremath{\pm}}
+\DeclareUnicodeCharacter{00B0}{{\textdegree}}
+\DeclareUnicodeCharacter{00B5}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\neq}}
+\DeclareUnicodeCharacter{221E}{\ensuremath{\infty}}
+\DeclareUnicodeCharacter{2026}{{\ldots}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{00B2}{\ensuremath{^2}}
+\DeclareUnicodeCharacter{00B3}{\ensuremath{^3}}
+
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{babel}
+\usepackage{geometry}
+\geometry{a4paper, margin=1in}
+\IfFileExists{epigraph.sty}{%
+    \usepackage{epigraph}%
+    \setlength{\epigraphwidth}{0.65\textwidth}%
+    \renewcommand{\epigraphrule}{0pt}%
+}{%
+    \newcommand{\epigraph}[2]{%
+        \begin{flushright}%
+        \begin{minipage}{0.65\textwidth}%
+        \small\itshape ##1\par\vspace{0.35em}%
+        \upshape\raggedleft ##2\par%
+        \end{minipage}%
+        \end{flushright}%
+        \vspace{1.2em}%
+    }%
+    \newenvironment{epigraphs}{}{}%
+    \newcommand{\qitem}[2]{\epigraph{##1}{##2}}%
+}
+\usepackage{csquotes}
+\usepackage{xcolor}
+\newif\ifusebiblatex
+\IfFileExists{biblatex.sty}{%
+    \usebiblatextrue
+    \usepackage[style=authoryear,backend=bibtex]{biblatex}
+    \addbibresource{collective.bib}
+}{%
+    \usebiblatexfalse
+    \usepackage[round,authoryear]{natbib}
+    \newcommand{\parencite}[2][]{\ifx\relax##1\relax\citep{##2}\else\citep[##1]{##2}\fi}
+    \newcommand{\textcite}[2][]{\ifx\relax##1\relax\citet{##2}\else\citet[##1]{##2}\fi}
+}
+\usepackage{hyperref}
+\hypersetup{
+    pdftitle={A Pilha Soberana: Um Roteiro para Ecologia Cibernética e Ajuda Mútua},
+    pdfauthor={A Coletividade},
+    pdfsubject={Arquitetura da Pilha Soberana — Versão 3.2 (Edição Conselho do Horizonte)},
+    pdflang={pt-BR},
+    colorlinks=true,
+    linkcolor=blue,
+    filecolor=magenta,      
+    urlcolor=teal,
+    citecolor=gray,
+}
+
+\setlength{\emergencystretch}{3em}
+\DeclareRobustCommand{\_}{\ifmmode\text{\symbol{95}}\else\symbol{95}\allowbreak\fi}
+\pdfstringdefDisableCommands{\def\_{_}}
+
+% --- Página de Rosto e Capa ---
+\begin{document}
+
+\frontmatter
+\begin{titlepage}
+    % Página 1: Capa Sangrada
+    \begin{tikzpicture}[remember picture,overlay]
+        \node[inner sep=0pt] at (current page.center) {
+            \includegraphics[width=\paperwidth,height=\paperheight,keepaspectratio=false]{cover_v2.jpg}
+        };
+        \node[anchor=north, yshift=-3cm] at (current page.north) {
+            \scalebox{2.1}{\Huge \textbf{\textcolor{white}{\fontfamily{qag}\selectfont A Pilha Soberana}}}
+        };
+        \node[anchor=south, yshift=2.5cm] at (current page.south) {
+            \scalebox{2}{\Large \textbf{\textcolor{white}{\fontfamily{qag}\selectfont A Coletividade}}}
+        };
+    \end{tikzpicture}
+    
+    \clearpage
+    % Página 2: Verso em branco da capa
+    \thispagestyle{empty}
+    \null
+    \clearpage
+    
+    % Página 3: Folha de Rosto Interna
+    \thispagestyle{empty}
+    \begin{center}
+        \vspace*{4cm}
+        {\scalebox{1.6}{\textbf{A Pilha Soberana}}} \\[1cm]
+        {\Large \textit{Um Roteiro para Ecologia Cibernética e Ajuda Mútua}} \\[3cm]
+        {\Large \textbf{A Coletividade}} \\[3cm]
+        \vfill
+        {\large Versão 3.2 (Edição Conselho do Horizonte)} \\[0.2cm]
+        {\large Biorregião do Alto Tietê / São Paulo, 2026}
+        \vspace*{3cm}
+    \end{center}
+    \clearpage
+\end{titlepage}
+\tableofcontents
+
+\input{chapters/00_preface}
+
+\mainmatter
+
+\input{chapters/01_anatomy_of_a_node}
+
+\input{chapters/02_layer_1_physical_reality}
+
+\input{chapters/03_layer_2_digital_twin}
+
+\input{chapters/04_layer_3_thermodynamic_ledger}
+
+\input{chapters/05_layer_4_orchestrator}
+
+\input{chapters/06_layer_5_governance}
+
+\input{chapters/07_layer_6_semantic}
+
+\input{chapters/08_layer_7_legacy}
+
+\input{chapters/09_genesis_protocol}
+
+\input{chapters/10_collective_bringup}
+
+\input{chapters/11_mvs_scenarios}
+
+\input{chapters/12_prime_genesis}
+
+\ifusebiblatex
+    \printbibliography[title={Referências Bibliográficas}]
+\else
+    \cleardoublepage
+    \phantomsection
+    \addcontentsline{toc}{chapter}{Referências Bibliográficas}
+    \renewcommand{\bibname}{Referências Bibliográficas}
+    \bibliographystyle{plainnat}
+    \bibliography{collective}
+\fi
+
+\end{document}

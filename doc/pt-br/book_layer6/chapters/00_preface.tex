@@ -1,0 +1,121 @@
+\chapter*{Prefácio: A Superfície Humana de uma Comunidade Cibernética}
+\addcontentsline{toc}{chapter}{Prefácio}
+\markboth{Prefácio}{Prefácio}
+
+\epigraph{As pessoas precisam não apenas obter coisas; elas precisam acima de tudo da liberdade para fazer coisas entre as quais possam viver, dar-lhes forma segundo o próprio gosto e colocá-las em uso no cuidado mútuo e pelo outro.}{---\textcite{illich1973}, \textit{Tools for Conviviality}}
+
+Para a imensa maioria dos seres humanos que vivem, cozinham, cultivam a terra, produzem em oficina, criam crianças, deliberam ou visitam um assentamento governado de forma autônoma, a \textbf{Camada~6 é a Pilha Soberana}. Quase ninguém mexendo um caldeirão de caldo numa cozinha comunitária, conferindo a umidade do solo ao longo de uma vala de infiltração em curva de nível, abrindo uma espiga e mecha de madeira numa marcenaria de bairro ou acolhendo uma pessoa idosa num santuário de cuidado jamais inspecionará uma tabela de interrupções de microcontrolador da Camada~2, um grafo causal Merkle-CRDT da Camada~3, uma instrução de bytecode BPMN~2.0 em Wasmtime na Camada~4 ou um compromisso polinomial de conhecimento zero na Camada~5. Nem deveria precisar fazê-lo. Se uma comunidade autogerida exigisse que cada morador pensasse como programador de sistemas para pedir ingredientes de feijão ou sopa, tomar emprestado um gabarito de tupia, tirar um dia de descanso ou votar num pacto de bacia hidrográfica, a arquitetura fracassaria no primeiro teste de convivencialidade \parencite{illich1973,weiser1996calm}.
+
+Este volume complementar constitui, portanto, ao mesmo tempo a \textbf{especificação constitucional} e o \textbf{manual prático de desenvolvimento} para a \textbf{Camada~6: A Comunidade Semântica}---materializada no nível de sistema pelo Daemon Semântico Comunitário local (\texttt{col-commonsd}) e pelo mediador de fronteira de rede local (\texttt{col-gatewayd}). Ele responde a duas questões fundadoras para arquitetos, desenvolvedores de aplicações e especialistas de domínio:
+\begin{enumerate}
+    \item Como construir um \textbf{protocolo semântico de propósito amplo e uma superfície ontológica} que traduza a intricada realidade cibernética subjacente (Camadas~1 a~5) e a carapaça jurídica/fiscal voltada para fora (Camada~7) em conceitos autodescritivos e plenos de significado humano, sem perder o determinismo matemático nem a segurança física?
+    \item Como sustentar uma \textbf{constelação aberta de aplicações} que operem como \textbf{lentes semânticas} feitas sob medida sobre essa realidade subjacente---permitindo que qualquer guilda, coletivo de acessibilidade ou pessoa desenvolvedora molde a ferramenta certa para um ambiente físico específico, sem jamais criar um ``superaplicativo'' monolítico nem embutir lógica de negócio privada dentro das interfaces de usuário?
+\end{enumerate}
+
+\section*{As Cinco Leis Arquitetônicas da Camada~6 na Versão~3.2}
+
+Ao longo dos diálogos arquitetônicos de \textit{A Arquitetura do Tempo Sem Limites}, cinco leis centrais governam o modo como a Camada~6 conecta o sentido humano à execução cibernética:
+
+\begin{enumerate}
+    \item \textbf{Lei 1 --- Camada~6 como Protocolo Semântico Semelhante ao HTTP (\texttt{col-commonsd} + \texttt{col-gatewayd} vs.\ Lentes de Aplicação Plurais):}
+          Assim como o HTTP não é ``um único site gigante para governar todos os outros'', mas um protocolo compartilhado na camada de aplicação sobre o qual operam milhões de programas independentes, a Camada~6 é um \textbf{protocolo semântico e uma fronteira de compilação e descompilação}. Um único \textbf{Daemon Semântico da Camada~6} local (\texttt{col-commonsd} pareado com \texttt{col-gatewayd} na VLAN~30 TLS~1.3 \texttt{:8443}) mantém o Grafo Ontológico soberano W3C JSON-LD~1.1 do nó ($\mathcal{G}_{\mathrm{surface}}$), impõe \texttt{HTTP 405 Method Not Allowed} em todos os endpoints diretos de telemetria das camadas inferiores (\texttt{/api/telemetry}, \texttt{/api/v1/l1..l5/*}, \texttt{/api/v1/l7/*}) e comunica-se estritamente para baixo com a Camada~5 (\texttt{col-kmsd} via \texttt{/run/collective/ipc/l5\_l6.sock}) e para fora com a Camada~7 (\texttt{col-adversaryd} via \texttt{/run/collective/ipc/l6\_l7.sock}). Mesmo quando uma mesma edificação física abriga múltiplos nós policêntricos sobrepostos da Camada~5---como uma Casa-Lareira Doméstica ($N_s=4$), um Estúdio Solo ($N_s=1$) e uma Bancada de Oficina ($N_s=1$) envolvidos por um \textbf{Hipervisor de Nó Envolvente} cego ao domínio interno---todas as lentes nos dispositivos de um Guardião conversam com o mesmo Daemon Semântico local da Camada~6, que roteia cada intenção assinada para baixo rumo ao namespace correspondente da Camada~5.
+    \item \textbf{Lei 2 --- Separação Termodinâmica das Lentes de Aplicação Centrais (\textit{A Despensa} vs.\ \textit{A Oficina} vs.\ \textit{A Padaria / Cozinha} vs.\ \textit{Cenário Zero} vs.\ \textit{O Nó Envolvente}):}
+          Misturar alimentos perecíveis com ferramentas duráveis dentro de uma ``interface genérica de estoque'', ou confundir o consumo doméstico da despensa com a produção comunitária da cozinha e padaria, obscurece leis físicas fundamentalmente distintas nas Camadas~1 e~2. A Camada~6 separa cinco arquétipos canônicos de lentes sobre o \texttt{col-commonsd}:
+          \begin{itemize}
+              \item \textbf{\textit{Lente A Despensa} (\texttt{/api/l6/v1/pantry}):} Rastreia a \textbf{Entropia Biológica Perecível} (curvas TTL de vida de prateleira integradas por temperatura via lei de Arrhenius, baixas de estoque, desaceleração automática em desvios espontâneos de fim de semana, concessões efêmeras de retirada com autoexpiração e partilha pré-deterioração de excedentes no Anel~$R_1$ de vizinhos).
+              \item \textbf{\textit{Lente A Oficina} (\texttt{/api/l6/v1/workshop}):} Rastreia \textbf{Ciclos Mecânicos Duráveis} (desgaste discreto por uso independente de calendário, horas de eixo-árvore, intervalos de calibração, retiradas por credenciais BBS+ do Pilar~II \texttt{Scenario Kappa}, termos de custódia e a progressão da frota de hardware em três estágios, passando de eletrodomésticos e máquinas \textit{Estágio~I Adaptados da Camada~7} com sucata reaproveitada, por \textit{Estágio~II Retrofits Híbridos de Direito ao Reparo}, até \textit{Estágio~III Gêmeos Nativos de Especificação Aberta da Coletividade}).
+              \item \textbf{\textit{Lente A Padaria / Cozinha Comunitária} (\texttt{/api/l6/v1/bakery}):} Orquestra a \textbf{Transformação Térmica Estequiométrica} sob a divisão constitucional do Pilar~I de \textbf{$85\%$ de Itens Básicos Verificados (\texttt{8.500 bp}) / $15\%$ de \textit{Montage} Composicional (\texttt{1.500 bp})} da capacidade de forno e caldeirão.
+              \item \textbf{\textit{Lente Estúdio de Forja Cenário Zero} (\texttt{/api/l6/v1/scenario-zero}):} Governa o \textbf{Ciclo de Vida de Software em Cinco Fases no Estilo Khronos/OpenGL}, monitorando o \textbf{Equilíbrio Dormente (``A Assíntota do \TeX{}'')} à medida que a custódia operacional decai ($R_i(t) \to 0$) enquanto a Linha de Base Cívica Universal não decrescente ($B = 1 = 10{.}000\,\mathrm{bp}$) protege contra captura por mantenedor único, e trazendo à tona cartões de Diff Semântico de \textbf{Deriva de Substrato} quando o hardware das camadas inferiores evolui.
+              \item \textbf{\textit{Lente do Hipervisor de Nó Envolvente} (\texttt{/api/l6/v1/envelope}):} Arbitra \textbf{Concessões Espaciais de Fronteira Cegas ao Domínio} (\texttt{EnvelopingBoundaryLeaseV50}: acústica de partição em \texttt{cB}, potência de disjuntor em \texttt{mW}, exergia em \texttt{uJ}, delta térmico em \texttt{mK}, polígono espacial em \texttt{mm} e \texttt{lease\_ttl\_ms} finito obrigatório) através de envelopes fractais (\textit{Sala/Edificação $\to$ Rua/Microrrede $\to$ Bacia Hidrográfica Biorregional}) por meio da \textbf{Jurisprudência em Duas Velocidades} (\textit{Preempção de Perigo em Via Rápida na Camada~2} e \textit{Compilação de Precedentes por Diff Semântico em Via Lenta}).
+          \end{itemize}
+    \item \textbf{Lei 3 --- Captura Local de Necessidades sem Vigilância e a Padaria de Duplo Laço ($N_s$ de Membros vs.\ $N_p$ de Apetite Anônimo):}
+          Todo nó da Camada~5 avalia o peso de voto do membro como $V_i(t) = B + R_i(t) = 1 + R_i(t)$ (em pontos-base de ponto fixo: $V_{i,\mathrm{bp}}(t) = 10{.}000 + R_{i,\mathrm{bp}}(t)$), restrito estritamente aos \textbf{Membros Ativos do Nó ($N_s$)} nos regimes de Gênese Solo ($N_s=1$), Colaboração Diádica ($N_s=2$) e Comum Comunitário ($N_s \gg 2$, limiar anticaptura $N_s > R_{\max} + 2$). Consumidores externos de liquidação ($N_p$) nunca votam sobre a hidratação da massa ou os horários de forno internos de uma guilda produtora, nem passam por rastreamento vinculado à identidade no balcão de retirada; em vez disso, \textit{A Despensa} capta ritmos alimentares localmente, remove os DIDs pessoais na Camada~5 local (\texttt{col-kmsd}) via provas de conhecimento zero de pertencimento ao anel BBS+ e emite vetores anônimos de apetite de coorte de 64 bytes e concessões curtas de retirada (\texttt{AnonymousAppetiteLeaseV50}) para a Camada~3.
+    \item \textbf{Lei 4 --- Camada~6 como Compilador Societário ($\Pi_{\mathrm{down}} : \mathrm{L6} \to \mathrm{L5} \to \mathrm{L4}$) e Descompilador Ascendente de Diff Semântico ($\Pi_{\mathrm{up}}^{\mathrm{diff}} : \mathrm{L4} \to \mathrm{L5} \to \mathrm{L6}$):}
+          As Camadas~4 (\texttt{col-execd}) e~5 (\texttt{col-kmsd}) são motores cibernéticos formais que operam em bytecode WASM, máscaras de bits de capacidade e livros-contábeis em ponto fixo; a \textbf{Camada~6 carrega $100\%$ do fardo do significado humano}. Na descida ($\Pi_{\mathrm{down}}$), a Camada~6 viabiliza a \textbf{Franquia de Código Aberto (``O Sistema Speedee sem o Aluguel'')} nas \textbf{Três Bibliotecas Soberanas Endereçadas por Conteúdo em JSON-LD} (\textit{Grafo Ontológico}, \textit{Registro de Orquestração} e \textit{Linha de Base Física} ranqueada por \texttt{collective:thermodynamicProof} e Custo de Reposição Ecológica $\lambda_{\mathrm{ERC}}$). Na subida ($\Pi_{\mathrm{up}}^{\mathrm{diff}}$), sempre que a \textbf{Cascata BPMN de Adaptação de Hardware em 3 Camadas} da Camada~4 (\textit{Nível~1: Escalonamento de Parâmetros SI $\to$ Nível~2: Substituição de Macroatividade $\to$ Nível~3: Bloqueio Rígido de Restrição Real}) ou o motor de políticas da Camada~5 atinge uma fronteira insolúvel, o \texttt{col-commonsd} descompila o pacote de retorno de máquina em um \textbf{Cartão de Diff Semântico da Camada~6} em linguagem clara.
+    \item \textbf{Lei 5 --- O Invariante Metrológico de Duas Zonas e a Libertação Zero-Stat:}
+          Internamente, as Camadas~2, 3 e~4 executam exclusivamente em um único \textbf{Núcleo Metrológico SI Canônico em Ponto Fixo de 64 Bits} (\texttt{int64\_t} em \texttt{uJ}, \texttt{mW}, \texttt{mg}, \texttt{mm}, \texttt{mL}, \texttt{mK}, \texttt{cB}, \texttt{ms}, \texttt{bp}; \texttt{floating\_point\_opcodes == 0}, com $1\,\mathrm{MJ} = 10^{12}\,\mu\mathrm{J}$). Na borda humana, a Camada~6 provê um \textbf{Funtor Determinístico de Localização SI} ($\mathcal{U}_{\mathrm{loc}} \leftrightarrow \mathrm{SI}_{\mathrm{fixed}}$) que aceita expressões culturais e de ofício familiares (porcentagem de hidratação de padeiro, xícaras de chá de $240\,\mathrm{mL}$, bitolas de marcenaria como caibro~$5\times 6$ ou meia polegada, $^\circ\mathrm{C}$, $\mathrm{dBA}$) e exibe tanto a expressão humana quanto o inteiro SI canônico exato na Releitura Determinística do Estágio~4. Toda lente da Camada~6 é projetada para a \textbf{Libertação Zero-Stat}: zero barras de XP gamificadas, zero bônus fictícios de RPG e interações de $<30$~segundos que devolvem os Guardiões imediatamente à vida física sem monitoramento.
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\caption{Densidade de Fluxos de Trabalho, Atenuação de Variedade Cibernética e Lentes de Aplicação Plurais nos Estágios de Maturação do Nó}
+\label{tab:preface-l6-density}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llrrrl@{}}
+\toprule
+\textbf{Estágio de Maturação} & \textbf{Escopo Cívico} & \textbf{Fluxos L4 Simultâneos} & \textbf{Transições Brutas / Dia} & \textbf{Rondas Humanas Coalescidas} & \textbf{Lentes de Aplicação da Camada~6 Ativas} \\
+\midrule
+Estágio 1A: Lote-Semente Doméstico & 1 Lote ($N_s=1\text{--}4$) & $38\text{--}68$ & $1.400\text{--}3.200$ & $2\text{--}4\text{ / dia}$ & \textit{A Despensa}, \textit{A Oficina}, \textit{Nó Envolvente} \& \textit{Estúdio de Forja} \\
+Estágio 1B: Núcleo de Vizinhança & $5\text{--}12$ Lotes ($R_1\text{--}R_2$) & $95\text{--}185$ & $6.500\text{--}14.000$ & $2\text{--}4\text{ / guardião}$ & + \textit{A Padaria/Cozinha} (Montage 85/15), Entregador \& Painel de Cuidado \\
+Estágio 2: Comum Cooperativo & Planta Multiguilda & $260\text{--}620$ & $24.000\text{--}68.000$ & $2\text{--}3\text{ / guardião}$ & + Hipervisor Envolvente Multiguilda, Leitor Ágora \& Portal do Vizinho \\
+Estágio 3: Campus Biorregional & Federação TTC / RPPN & $850\text{--}2.600+$ & $110.000\text{--}380.000$ & $2\text{--}3\text{ / guardião}$ & Constelação Completa de Lentes + Bibliotecas Soberanas + Papel/Voz/E-Ink \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    node distance=0.85cm and 0.9cm,
+    app/.style={draw=teal!75!black, rounded corners=3pt, semithick, fill=teal!6, align=center, font=\scriptsize, minimum width=2.55cm, minimum height=1.05cm, inner sep=3pt},
+    sdk/.style={draw=purple!75!black, rounded corners=3pt, thick, fill=purple!6, align=center, font=\scriptsize, minimum width=13.8cm, minimum height=0.9cm, inner sep=4pt},
+    core/.style={draw=blue!75!black, rounded corners=3pt, thick, fill=blue!6, align=center, font=\footnotesize, minimum width=13.8cm, minimum height=1.15cm, inner sep=5pt},
+    adj/.style={draw=black!75, rounded corners=3pt, semithick, fill=gray!9, align=center, font=\scriptsize, minimum width=6.5cm, minimum height=1.0cm, inner sep=4pt},
+    arr/.style={-{Stealth[length=2.2mm]}, thick}
+]
+    \node[app] (a1) {\textbf{Lente A Despensa}\\TTL Arrhenius \&\\Concessões de Desvio};
+    \node[app, right=0.25cm of a1] (a2) {\textbf{Lente A Oficina}\\Desgaste por Ciclo,\\Custódia \& Estágios I--III};
+    \node[app, right=0.25cm of a2] (a3) {\textbf{Padaria / Cozinha}\\85\% Básicos / 15\%\\Ofício \textit{Montage}};
+    \node[app, right=0.25cm of a3] (a4) {\textbf{Forja Cenário Zero}\\Ciclo Khronos \&\\Diffs de Deriva};
+    \node[app, right=0.25cm of a4] (a5) {\textbf{Nó Envolvente}\\Concessões (\texttt{cB}, \texttt{mW},\\\texttt{mK}) \& Votações};
+
+    \node[sdk, below=0.65cm of a3] (lens) {
+        \textbf{SDK de Lentes de Aplicação da Camada 6}: \texttt{AppCapabilityManifestV1} $\cdot$ Localização SI na Borda ($\mathcal{U}_{\mathrm{loc}}\leftrightarrow\mathrm{SI}_{\mathrm{fixed}}$) $\cdot$ Enquadramento JSON-LD $\cdot$ Releitura Pré-Assinatura
+    };
+
+    \node[core, below=0.65cm of lens] (sem) {
+        \textbf{Daemon Semântico Local da Camada 6 (\texttt{col-gatewayd} + \texttt{col-commonsd} na VLAN 30 \texttt{:8443})}\\[2pt]
+        \scriptsize Compilador Societário ($\Pi_{\mathrm{down}}$) $\cdot$ Descompilador de Diff Semântico ($\Pi_{\mathrm{up}}^{\mathrm{diff}}$) $\cdot$ 3 Bibliotecas Soberanas $\cdot$ Libertação Zero-Stat
+    };
+
+    \node[adj, below left=0.85cm and -3.25cm of sem] (l5) {
+        \textbf{Realidade Cibernética Subjacente (Camadas 1--5)}\\
+        \texttt{/run/collective/ipc/l5\_l6.sock} (\texttt{SEQPACKET}) + Anéis SPSC RO\\
+        $V_i(t)=1+R_i(t)$ ($N_s$) $\cdot$ Hipervisor Envolvente $\cdot$ Cascata BPMN 3 Níveis
+    };
+    \node[adj, below right=0.85cm and -3.25cm of sem] (l7) {
+        \textbf{Carapaça Jurídica e Fiscal Externa (Camada 7, VLAN 40)}\\
+        \texttt{/run/collective/ipc/l6\_l7.sock} (\texttt{SEQPACKET})\\
+        Camuflagem Semântica Mundana \& Eliminação de Tributo de Reparo
+    };
+
+    \foreach \n in {a1,a2,a3,a4,a5} {
+        \draw[arr, <->] (\n.south) -- (lens.north -| \n.south);
+    }
+    \draw[arr, <->] (lens.south) -- (sem.north);
+    \draw[arr, <->] (sem.south -| l5.north) -- (l5.north);
+    \draw[arr, <->] (sem.south -| l7.north) -- (l7.north);
+\end{tikzpicture}%
+}
+\caption{Arquitetura da Camada~6 v3.2: Cinco famílias canônicas de Lentes de Aplicação e lentes de domínio abertas operando sobre o Daemon Semântico Local da Camada~6 semelhante ao HTTP (\texttt{col-gatewayd} + \texttt{col-commonsd}), que atua como Compilador Societário descendente ($\Pi_{\mathrm{down}}$) e Descompilador de Diff Semântico ascendente ($\Pi_{\mathrm{up}}^{\mathrm{diff}}$).}
+\label{fig:preface-constellation}
+\end{figure}
+
+\section*{Estrutura Desta Monografia Complementar}
+
+A Parte~I (Capítulos~1--8) desenvolve a especificação completa de engenharia para construir a Camada~6 e suas Lentes de Aplicação plurais:
+\begin{itemize}
+    \item O \textbf{Capítulo~1} estabelece a \textbf{Analogia do Protocolo HTTP/Navegador}, a membrana bilateral de sockets (\texttt{l5\_l6.sock} e \texttt{l6\_l7.sock}), a guarda de telemetria somente leitura (\texttt{HTTP 405 Method Not Allowed}), a taxonomia termodinâmica que separa \textit{A Despensa}, \textit{A Oficina}, \textit{A Padaria/Cozinha}, \textit{O Estúdio de Forja Cenário Zero} e \textit{A Lente do Hipervisor de Nó Envolvente}, o \textbf{Contrato de Desenvolvedor de Lentes de Aplicação} em cinco partes e a \textbf{Libertação Zero-Stat}.
+    \item O \textbf{Capítulo~2} especifica a \textbf{Superfície Ontológica}, o \textbf{Invariante Metrológico de Duas Zonas} (o Funtor Determinístico de Localização SI na Borda Humana $\mathcal{U}_{\mathrm{loc}} \leftrightarrow \mathrm{SI}_{\mathrm{fixed}}$, convertendo xícaras de chá, porcentagem de hidratação, bitolas de marcenaria paulistana como caibro~$5\times 6$ e meia polegada, $^\circ\mathrm{C}$ e $\mathrm{dBA}$ em inteiros SI canônicos de ponto fixo de 64 bits \texttt{uJ}, \texttt{mW}, \texttt{mg}, \texttt{mm}, \texttt{mL}, \texttt{mK}, \texttt{cB}, \texttt{ms}, \texttt{bp}), o \textbf{Compilador Societário Descendente ($\Pi_{\mathrm{down}}$)} e o \textbf{Descompilador Ascendente de Diff Semântico ($\Pi_{\mathrm{up}}^{\mathrm{diff}}$)} nas quatro classes canônicas de bloqueio rígido das Camadas~4 e~5.
+    \item O \textbf{Capítulo~3} formaliza o fluxo de seis estágios de autoria humana, chaves não exportáveis Web Crypto e \texttt{ATECC608A}, sincronização Automerge CRDT local-first em Domínio~A/Domínio~B e a \textbf{Captura Local de Necessidades sem Vigilância}---provando como \textit{A Despensa} absorve \textbf{Desvios Espontâneos de Fim de Semana} por meio de concessões curtas de retirada com autoexpiração (\texttt{AnonymousAppetiteLeaseV50}), enquanto a \textbf{Padaria de Duplo Laço} separa a governança dos membros da guilda ($N_s$, em que $V_i(t)=1+R_i(t)$) do apetite comunitário anônimo ($N_p$).
+    \item O \textbf{Capítulo~4} resolve a ergonomia cognitiva em alta densidade através de centenas de fluxos simultâneos por meio da atenuação de variedade em três estágios e da \textbf{Coalescência Espacial de Rondas Domésticas}, e fornece o \textbf{Catálogo Definitivo de Referência das Cinco Lentes} (máquinas de estado completas, esquemas de carga JSON-LD e wireframes serenos para \textit{A Despensa}, \textit{A Oficina} com progressão da frota de hardware Estágio~I$\to$II$\to$III, \textit{A Padaria/Cozinha} com agendamento de $85\%/15\%$ em \textit{montage}, \textit{Estúdio de Forja Cenário Zero} e \textit{Lente do Hipervisor de Nó Envolvente}).
+    \item O \textbf{Capítulo~5} confina modelos de linguagem locais opcionais de borda dentro de uma arquitetura de duplo sandbox, detalhando como parsers locais restringidos por gramática auxiliam o \texttt{col-commonsd} a descompilar \textbf{Bloqueios Rígidos de Restrição Real de Nível~3} da Camada~4 em \textbf{Cartões de Diff Semântico} em linguagem simples, sem APIs em nuvem nem limiares alucinados.
+    \item O \textbf{Capítulo~6} detalha a física termodinâmica de mostradores (E-Ink biestável de $0\,\mathrm{mW}$, NFC passivo, descarte de carga em partida a frio de 72 horas), modalidades sem tela, Espaços Não Mediados fisicamente seccionados por hardware e terminais de oficina e cozinha WCAG~2.2 Nível~AAA projetados para a \textbf{Libertação Zero-Stat} (laços de interação $<30$~segundos).
+    \item O \textbf{Capítulo~7} escala a superfície semântica para a federação biorregional: deliberação na Ágora, compensação de exergia puramente inteira, compilação Ricardiana em quatro estágios de \texttt{Treaty\_CID}, \textbf{Franquia de Código Aberto (``O Sistema Speedee sem o Aluguel'')} nas \textbf{Três Bibliotecas Soberanas} (\textit{Grafo Ontológico}, \textit{Registro de Orquestração} e \textit{Linha de Base Física} ranqueada por \texttt{collective:thermodynamicProof} e $\lambda_{\mathrm{ERC}}$) e o Filtro de Camuflagem Semântica Mundana.
+    \item O \textbf{Capítulo~8} audita a implementação de referência ativa em C++20 e JavaScript do repositório (\texttt{core/6\_intent/}, \texttt{col-commonsd}, \texttt{col-gatewayd} e \texttt{companion\_l6.js}), detalha a UX de votação da Camada~6 para o \textbf{Peso de Voto Constitucional Unificado $V_i(t) = B + R_i(t) = 1 + R_i(t)$} e a \textbf{Ratificação de Diff Semântico da Jurisprudência em Via Lenta}, e apresenta a matriz de remediação de daemons v3.2 e a lista de verificação para desenvolvedores.
+\end{itemize}
+
+A Parte~II (Capítulos~9--14) percorre então as Ondas Horizontais~A até~F através de todos os vinte e cinco Cenários Soberanos (\texttt{Cenário Zero} até \texttt{Cenário Ômega}), demonstrando como cada cenário integra seu regime de membros $N_s$, suas lentes primárias da Camada~6, a concessão de fronteira do Hipervisor de Nó Envolvente, a cascata de hardware BPMN em 3 níveis da Camada~4 e a progressão da frota de hardware Estágio~I$\to$III em uma experiência humana serena e libertadora.

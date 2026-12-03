@@ -1,0 +1,119 @@
+\documentclass[11pt,oneside]{book}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{tgpagella}
+\usepackage{tgcursor}
+\linespread{1.05}
+\usepackage{microtype}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{graphicx}
+\usepackage{geometry}
+\geometry{a4paper, margin=1in}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{csquotes}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+% --- Bloc de sécurité Unicode pour pdflatex (29 entrées) ---
+\DeclareUnicodeCharacter{202F}{\,}
+\DeclareUnicodeCharacter{00A0}{~}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{2013}{--}
+\DeclareUnicodeCharacter{2019}{'}
+\DeclareUnicodeCharacter{2018}{`}
+\DeclareUnicodeCharacter{201C}{``}
+\DeclareUnicodeCharacter{201D}{''}
+\DeclareUnicodeCharacter{00AB}{\guillemotleft}
+\DeclareUnicodeCharacter{00BB}{\guillemotright}
+\DeclareUnicodeCharacter{0153}{\oe}
+\DeclareUnicodeCharacter{0152}{\OE}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\ge}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{2194}{\ensuremath{\leftrightarrow}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{00B1}{\ensuremath{\pm}}
+\DeclareUnicodeCharacter{00B0}{\ensuremath{^\circ}}
+\DeclareUnicodeCharacter{00B5}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{00B7}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\neq}}
+\DeclareUnicodeCharacter{221E}{\ensuremath{\infty}}
+\DeclareUnicodeCharacter{2026}{\ldots}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{00B2}{\ensuremath{^2}}
+\DeclareUnicodeCharacter{00B3}{\ensuremath{^3}}
+
+\addto\captionsfrench{\renewcommand{\bibname}{Bibliographie}}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    citecolor=teal,
+    urlcolor=cyan,
+    pdfencoding=auto,
+    plainpages=false,
+    pdftitle={Couche 1 : Fondations Physiques --- Simulation et Représentations Matérielles pour la Pile Souveraine},
+    pdfauthor={Agents Architectes et Spécialistes de Domaine},
+}
+
+% --- Définition d'épigraphe ---
+\newcommand{\epigraph}[2]{%
+  \begin{flushright}
+  \begin{minipage}{0.75\textwidth}
+    \raggedleft
+    \textit{#1} \\
+    \vspace{0.2em}
+    \textnormal{--- #2}
+  \end{minipage}
+  \end{flushright}
+  \vspace{1em}
+}
+
+\title{
+    \Huge \textbf{Couche 1 : Fondations Physiques} \\
+    \vspace{0.5cm}
+    \Large Simulation et Représentations Matérielles pour la Pile Souveraine
+}
+\author{Agents Architectes \& Spécialistes de Domaine}
+\date{\today}
+
+\begin{document}
+
+\frontmatter
+\hypersetup{pageanchor=false}
+\maketitle
+\hypersetup{pageanchor=true}
+\tableofcontents
+
+\mainmatter
+\part{Fondations de la simulation physique}
+\include{chapters/01_introduction}
+\include{chapters/02_classical_mechanics}
+\include{chapters/03_electromagnetism}
+
+\part{Complexité et émergence}
+\include{chapters/04_thermodynamics}
+\include{chapters/05_quantum_mechanics}
+
+\part{Représentations matérielles et mise en œuvre}
+\include{chapters/06_simulation_methods}
+\include{chapters/07_harnessing_layer1}
+\include{chapters/08_biophysics_chemistry}
+\include{chapters/09_psychology_behavior}
+\include{chapters/10_ecology_geospatial}
+\include{chapters/11_information_epistemology}
+\include{chapters/12_multiscale_legacy}
+
+\backmatter
+\cleardoublepage
+\phantomsection
+\renewcommand{\bibname}{Bibliographie}
+\addcontentsline{toc}{chapter}{Bibliographie}
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}

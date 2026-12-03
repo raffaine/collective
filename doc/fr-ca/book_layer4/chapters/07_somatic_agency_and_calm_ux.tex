@@ -1,0 +1,499 @@
+\chapter{Agentivité somatique et ergonomie apaisée sous trois cents flux de travail}
+\label{ch:somatic-ux}
+
+\epigraph{«~La meilleure technologie est silencieuse~: elle informe sans exiger notre attention, demeurant en périphérie jusqu'à ce que nous choisissions de l'amener au centre.~»}{--- Adapté de Mark Weiser et John Seely Brown, \emph{The Coming Age of Calm Technology} \parencite{weiser1996calm}}
+
+Un moteur de flux de travail industriel transposé tel quel dans un milieu de vie cesse d'être un instrument d'émancipation et mute rapidement en panoptique domestique. Dans les déploiements BPMN d'entreprise classiques \parencite{omg2011bpmn,vanderaalst2016process}, les êtres humains sont modélisés symétriquement aux microservices de bases de données et aux bras robotiques~: ils constituent des bassins de ressources adressables auxquels un répartiteur central pousse des tâches, attache des minuteries de niveau de service et enregistre les latences d'exécution individuelles. Lorsqu'on transpose cette logique d'un plancher d'entrepôt vers un lot domestique souverain ou un commun de quartier, une telle sémantique d'attribution imposée reproduit le taylorisme algorithmique jusque dans le salon \parencite{scott1998,zuboff2019}. Même lorsque les serveurs appartiennent localement à une coopérative, un système qui assigne des corvées à des personnes nommées, fait clignoter des pastilles ambrées de retard sur les tablettes de cuisine ou pénalise un gardien fatigué qui décline une récolte du soir engendre exactement l'auto-exploitation épuisante diagnostiquée par \textcite{han2015}.
+
+La Couche~4 (\texttt{col-execd}) résout cette tension structurelle en inversant la polarité entre l'état déterministe de la machine et l'agentivité somatique humaine. Suivant le critère des \emph{outils conviviaux} d'Ivan Illich \parencite{illich1973} et le Modèle du Système Viable de Stafford Beer \parencite{beer1972,beer1974}, la rigueur déterministe dans la Pile Souveraine s'applique strictement à la comptabilité physique, à la provenance cryptographique et aux enveloppes de sécurité thermodynamique ---~jamais à la coercition du travail humain. Les machines exécutent les transitions d'état~; les gardiens et gardiennes exercent un tirage volontaire. Toutefois, la convivialité affronte un test quantitatif sévère à mesure qu'un milieu de vie mûrit. Alors qu'un nœud naissant n'exécute qu'une demi-douzaine de flux, un duplex ou un îlot fédéré pleinement instrumenté exécute couramment $N \ge 300$ instances BPMN simultanées couvrant l'écrêtage MPPT du microréseau, le dosage des bassins de roseaux d'eaux grises, l'équilibrage hydrique des sols, la culture des légumineuses, la pasteurisation par lots, la menuiserie de cèdre et l'entretien préventif des outils. Sans atténuation cybernétique formelle \parencite{ashby1956}, trois cents flux de travail produiraient un mur infranchissable d'avis et d'alertes.
+
+Ce chapitre établit l'architecture des facteurs humains, les frontières cryptographiques de vie privée, les boucles d'homéostasie somatique et les lois d'échelle de la théorie des files d'attente qui maintiennent la Couche~4 calme à grande échelle. En ancrant chaque mécanisme dans l'implémentation réelle C++20 et JavaScript à travers \texttt{src/stack/shared\_stack\_runtime.hpp}, \texttt{core/1\_simulation/src/core/chill\_loop.hpp}, \texttt{core/1\_simulation/src/web/js/hud\_feel.js} et l'ABI ratifiée cible de \texttt{col-execd}, nous retraçons comment la Pile Souveraine préserve une autonomie humaine paisible depuis l'amorçage du Jour~1 jusqu'au régime permanent à trois cents flux.
+
+\section{Convivialité contre taylorisme algorithmique}
+\label{sec:conviviality-vs-taylorism}
+
+Pour concevoir un orchestrateur de flux qui ne puisse dégénérer en contremaître, nous devons cerner les primitives architecturales exactes par lesquelles les moteurs de tâches d'entreprise exercent une pression psychologique. Trois mécanismes expliquent la quasi-totalité de la coercition numérique dans les plateformes de travail contemporaines~:
+\begin{enumerate}
+  \item \textbf{Attribution poussée asymétrique~:} L'ordonnanceur choisit une identité de travailleur spécifique $u \in \mathcal{U}$ et modifie la file de cette personne sans consentement préalable, convertissant un besoin matériel ambiant en obligation personnelle.
+  \item \textbf{Télémétrie de rendement liée à l'identité~:} Chaque transition d'état consigne un triplet $(\text{\texttt{actor\_did}}, t_{\text{start}}, t_{\text{end}})$ dans un registre interrogeable, rendant possibles les palmarès explicites ou la pression sociale informelle \parencite{freeman1972,zuboff2019}.
+  \item \textbf{Admission de file non bornée~:} Les planificateurs en amont engendrent des flux plus vite que des mains humaines ne peuvent les servir, poussant l'utilisation $\rho \to 1$ de sorte que la file humaine diverge vers l'infini tandis que les interfaces intensifient l'urgence des alarmes.
+\end{enumerate}
+
+Dans la Pile Souveraine, la Couche~4 élimine ces trois mécanismes à la frontière même du protocole binaire plutôt que de s'en remettre à la politesse d'une interface graphique. Premièrement, \texttt{col-execd} ignore tout des identifiants décentralisés humains (DID), des graphes sociaux ou des profils de compétences~; son socket de domaine UNIX vers la Couche~5 (\texttt{l4\_l5.sock}) ne transporte que des poignées de capacité aveuglées sans DID. Deuxièmement, la Couche~4 ne pousse jamais de tâche à une personne~; lorsqu'un jeton atteint un nœud BPMN \texttt{userTask} ou exige une observation physique là où aucun capteur de Couche~2 n'existe, \texttt{col-execd} stationne le jeton dans un état anonyme de Bassin commun et émet vers le haut un paquet passif de cession ascendante. Troisièmement, la Couche~4 est constitutionnellement en lecture seule pour tous les clients HTTP et WebSocket externes. Dans \texttt{src/daemons/col-gatewayd/main.cpp}, toute requête directe de mutation (\texttt{POST}, \texttt{PUT}, \texttt{PATCH} ou \texttt{DELETE}) ciblant \texttt{/api/v1/l4/*} est rejetée au périmètre avec le code HTTP \texttt{403}/\texttt{405} et le motif \texttt{L4\_IS\_STRICTLY\_READ\_ONLY\_NO\_MUTATIONS}. Toute action humaine doit parcourir la boucle complète du demi-tour d'intention~:
+\[
+  \text{Gardien(ne)} \longrightarrow \text{Compagnon L6} \longrightarrow \text{Gouvernance L5} \longrightarrow \text{Orchestrateur L4} \longrightarrow \text{[Cession ascendante]} \longrightarrow \text{L5} \longrightarrow \text{L6}.
+\]
+Parce que la personne initie ses intentions vers le bas à travers la Couche~6 et la Couche~5 plutôt que de recevoir des ordres venus d'en haut ou de la Couche~4, l'orchestrateur demeure un substrat de comptabilité et de séquencement ---~jamais un supérieur hiérarchique \parencite{habraken1972supports,ostrom1990}. Au sens de la théorie de l'autopoïèse de Maturana et Varela \parencite{maturana1980}, la maisonnée ou l'îlot de ruelle verte préserve sa clôture opérationnelle sur son rythme social vécu tout en déléguant la comptabilité stœchiométrique et thermodynamique au silicium déterministe.
+
+\section{Genèse à table rase au Jour~1 et sémantique de tirage volontaire}
+\label{sec:clean-slate-voluntary-pull}
+
+La convivialité commence à \texttt{tick = 0}. Un anti-patron récurrent tant dans les jeux de gestion de ressources que dans les contrôleurs de bâtiments intelligents consiste à démarrer sur un arriéré pré-rempli de billets d'entretien urgents, de listes d'accueil clignotantes et de comptes à rebours. De telles conceptions fabriquent une pénurie artificielle avant même que l'habitant n'ait arpenté le terrain.
+
+\subsection{Zéro flux pré-engendré à \texttt{tick = 0}}
+
+Dans \texttt{SharedStackRuntime::InitializeGenesisDecisionsAndWorkflows()} (\texttt{src/stack/shared\_stack\_runtime.hpp}), l'environnement d'exécution vide explicitement \texttt{workflows\_.clear()} et démarre avec \emph{zéro} instance BPMN active en Couche~4. À la genèse du Jour~1, le champ de bits des jetons actifs de l'orchestrateur est entièrement nul~; aucun ordonnanceur en arrière-plan ne harcèle le gardien pour qu'il sème des pois, scie du bois ou câble des panneaux photovoltaïques. À la place, la Couche~5 initialise une ardoise paisible de propositions de gouvernance constitutionnelles en attente ---~\texttt{dec:pea\_cultivation}, \texttt{dec:pea\_soup\_hearth}, \texttt{dec:poultry\_and\_soil} et \texttt{dec:garage\_l7\_woodwork}~--- chacune reposant tranquillement dans l'état \texttt{PENDING\_L6\_RATIFICATION}.
+
+Seulement lorsque la gardienne ou le gardien ouvre volontairement le Compagnon citoyen de Couche~6, délibère sur les compromis de ressources et ratifie une proposition de gouvernance, la Couche~5 lie la définition BPMN correspondante (telle que \texttt{pea\_garden\_and\_soup\_lifecycles.bpmn.json}) et autorise \texttt{col-execd} à instancier des jetons. Si la personne choisit de passer le Jour~1 à arpenter le Lot~402 dans sa ruelle verte de Rosemont--La Petite-Patrie ou son boisé des Laurentides, à inspecter le ruissellement pluvial ou à se reposer sous l'abri en bois de cèdre, la Couche~4 n'exécute aucune interruption somatique. Le silence est la ligne de base constitutionnelle.
+
+\subsection{Bassin commun \texttt{Available} contre liste \texttt{Committed} et \texttt{ClaimHandle} aveuglé}
+
+Une fois les flux ratifiés en cours d'exécution, les jetons rencontrent inévitablement des étapes requérant des mains ou des yeux humains ---~semer des pois inoculés dans la planche~A, écumer une marmite de bouillon frémissante ou vérifier l'équerrage d'un assemblage à l'établi du garage. Dans l'environnement de référence du Lot~402 (\texttt{src/stack/shared\_stack\_runtime.hpp}), \texttt{TaskCommitmentState} sépare les tâches en \texttt{UNASSIGNED} (affiché dans l'interface Couche~6 comme le bassin commun ambiant \emph{Disponible}), \texttt{COMMITTED\_BY\_PLAYER} (la liste personnelle \emph{Engagée} de la personne), \texttt{RELEASED\_TO\_R1\_PEERS}, \texttt{CLAIMED\_BY\_PEER\_CLUSTER} et \texttt{COMPLETED}.
+
+Dans l'architecture ratifiée v3.1 du démon \texttt{col-execd}, cette séparation est durcie cryptographiquement à travers la frontière \texttt{l4\_l5.sock} (\texttt{SOCK\_SEQPACKET} authentifié via \texttt{SO\_PEERCRED} du noyau) de sorte que la Couche~4 ne puisse jamais retracer d'historiques individuels de travail même si son entrepôt d'état RocksDB faisait l'objet d'une extraction forensique~:
+
+\begin{enumerate}
+  \item \textbf{Entrée en \texttt{WAITING\_HUMAN} (Bassin commun)~:} Lorsqu'un jeton atteint une \texttt{userTask}, \texttt{col-execd} fait transiter la trame du jeton vers \texttt{WAITING\_HUMAN} et émet un \texttt{UpwardYieldPacket} contenant le \texttt{token\_id}, la coordonnée de station physique, le masque de capacité requis et le palier de priorité thermodynamique. Aucun identifiant personnel ne figure dans la trame~; aucune notification n'est poussée vers aucun appareil individuel.
+  \item \textbf{Tirage volontaire via \texttt{ClaimHandle} aveuglé sur 24~octets~:} Lorsqu'un gardien parcourt le Bassin commun ambiant en Couche~6 et choisit de tirer une tâche, la Couche~5 vérifie son attestation à divulgation sélective zéro-connaissance BBS+ \parencite{camenisch2004signature,w3c2022vc} si le flux manie des appareils haute tension ou de salubrité alimentaire, et demande à \texttt{col-kmsd} un \texttt{ClaimHandle} éphémère de 24~octets. Cette poignée se compose d'un nonce aléatoire de session de 16~octets concaténé à un MAC Blake3 à clé tronqué à 8~octets lié à l'époque du jeton. La Couche~4 n'enregistre que ce \texttt{ClaimHandle} de 24~octets non reliables et fait transiter le jeton vers \texttt{CLAIMED\_HUMAN}.
+  \item \textbf{Libération sans culpabilité par \texttt{UnclaimTask}~:} L'énergie humaine fluctue de manière imprévisible~; un enfant se réveille, une averse ou du verglas commence, ou la fatigue s'installe. À tout instant avant l'actionnement physique irréversible, la personne peut invoquer \texttt{UnclaimTask} (le droit de sortie sans pénalité d'Hirschman \parencite{hirschman1970}). La Couche~4 remet à zéro le \texttt{ClaimHandle} de 24~octets et replace proprement le jeton en \texttt{WAITING\_HUMAN} (ou transmet une demande fédérée d'entraide via \texttt{RELEASED\_TO\_R1\_PEERS} à \texttt{col-swarmd}). Aucun «~compteur d'abandon~», aucune pénalité de surestarie ni aucun delta négatif de réputation n'est jamais calculé \parencite{zehr1990}.
+  \item \textbf{Escalade anonyme vers le commun pour les planchers de Niveau~1 et~2~:} Que faire si une tâche non réclamée protège une frontière écologique ou vitale ---~telle que fermer un évent de serre avant une chute sous $-25\,^\circ\mathrm{C}$ ou purger un filtre d'eaux grises proche du débordement~? Plutôt que de cibler une personne nommée à coups d'alarmes croissantes, \texttt{col-execd} élève l'indicateur de priorité ambiante de l'élément \texttt{WAITING\_HUMAN} sur l'\emph{ensemble} du Bassin commun (et, si la politique Couche~5 le prévoit, diffuse une balise d'entraide de voisinage sur l'Anneau~1 \parencite{kropotkin1902}). La responsabilité des planchers de survie demeure collective, jamais coercitive.
+\end{enumerate}
+
+\begin{invariant}[Tirage volontaire aveuglé par DID et libération sans culpabilité]
+\label{inv:voluntary-pull}
+Pour toute trame de jeton interactive avec l'humain $\tau$ gérée par \texttt{col-execd}, notons $h(\tau) \in \{0,1\}^{192}$ son \texttt{ClaimHandle} actif. (i)~Aucune transition $\texttt{WAITING\_HUMAN} \to \texttt{CLAIMED\_HUMAN}$ ne peut survenir sans une trame descendante signée \texttt{ClaimTask} issue de la Couche~6 / Couche~5~; (ii)~étant donné deux prises en charge distinctes $h(\tau_1), h(\tau_2)$ exécutées par le même gardien sur des jetons distincts, $h(\tau_1)$ et $h(\tau_2)$ sont indiscernables par le calcul de chaînes uniformément aléatoires de 24~octets au sein de la Couche~4~; et (iii)~la transition $\texttt{CLAIMED\_HUMAN} \xrightarrow{\texttt{UnclaimTask}} \texttt{WAITING\_HUMAN}$ est totale, sans pénalité et idempotente pour tous les jetons pré-actionnement.
+\end{invariant}
+
+\subsection{Formatage binaire sur le fil des prises en charge aveuglées sur \texttt{l4\_l5.sock}}
+
+Pour concrétiser l'invariant~\ref{inv:voluntary-pull}, le listing~\ref{lst:blinded-claim-abi} oppose les structures IPC binaires à taille fixe ratifiées transmises sur \texttt{l4\_l5.sock} aux assignations de tâches classiques porteuses d'identité. En dimensionnant \texttt{ClaimHandle} à exactement $24$~octets et en alignant l'enveloppe entière \texttt{L5ToL4ClaimCommand} sur $64$~octets (une seule ligne de cache processeur), \texttt{col-execd} valide les prises en charge en temps constant sans allocation sur le tas ni analyse de chaînes.
+
+\begin{lstlisting}[language=C++,label={lst:blinded-claim-abi},caption={Structures filaires sur \texttt{l4\_l5.sock} du \texttt{ClaimHandle} de 24~octets aveuglé par DID et de la libération sans culpabilité.}]
+#include <array>
+#include <cstdint>
+
+struct BlindedClaimHandle {
+    std::array<uint8_t, 16> session_nonce;   // Nonce CSPRNG emis par prise en charge par col-kmsd
+    uint64_t                epoch_mac_tag;   // Blake3-64 a cle sur (nonce || token_id || epoch)
+};
+static_assert(sizeof(BlindedClaimHandle) == 24, "ClaimHandle must be exactly 24 bytes");
+
+enum class HumanClaimOp : uint8_t {
+    CLAIM_VOLUNTARY_PULL     = 1, // WAITING_HUMAN -> CLAIMED_HUMAN
+    UNCLAIM_GUILT_FREE       = 2, // CLAIMED_HUMAN -> WAITING_HUMAN (zero penalite)
+    DELEGATE_TO_R1_COMMONS   = 3, // WAITING_HUMAN -> ESCALATED_R1_SWARM
+    COMPLETE_WITH_ATTEST     = 4  // CLAIMED_HUMAN -> RUNNABLE (avancer jeton)
+};
+
+struct alignas(64) L5ToL4ClaimCommand {
+    uint64_t           hlc_timestamp;        // Tic monotone d'horloge logique hybride
+    uint64_t           workflow_instance_id; // ID d'emplacement d'instance BPMN active
+    uint64_t           token_id;             // ID specifique du jeton userTask en attente
+    BlindedClaimHandle claim_handle;         // Jeton de capacite sans DID non relie (24 o)
+    uint32_t           zk_capability_mask;   // Masque de competence BBS+ verifie en L5
+    HumanClaimOp       op;                   // Operation de tirage ou liberation demandee
+    std::array<uint8_t, 11> reserved_zero;   // Bourrage deterministe explicite a zero
+};
+static_assert(sizeof(L5ToL4ClaimCommand) == 64, "Single cache-line IPC frame");
+\end{lstlisting}
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    >=Stealth,
+    node distance=2.6cm and 3.4cm,
+    statebox/.style={
+        rectangle, rounded corners=4pt, draw=black!80, thick,
+        fill=gray!8, minimum width=3.3cm, minimum height=1.05cm,
+        align=center, font=\footnotesize\sffamily
+    },
+    poolbox/.style={
+        rectangle, rounded corners=4pt, draw=black!90, very thick,
+        fill=gray!18, minimum width=3.6cm, minimum height=1.15cm,
+        align=center, font=\footnotesize\sffamily\bfseries
+    },
+    edgelbl/.style={font=\scriptsize\ttfamily, align=center}
+]
+    \node[statebox] (runnable) {\textbf{RUNNABLE}\\ (Étape Wasm autonome)};
+    \node[poolbox, right=3.4cm of runnable] (waiting) {WAITING\_HUMAN\\ {\normalfont\scriptsize Bassin commun ambiant}\\ {\normalfont\scriptsize (\texttt{claim\_handle = 0x00..00})}};
+    \node[statebox, right=3.4cm of waiting] (claimed) {\textbf{CLAIMED\_HUMAN}\\ {\scriptsize Liste personnelle engagée}\\ {\scriptsize (\texttt{ClaimHandle} aveuglé 24 o)}};
+    \node[statebox, below=2.1cm of waiting] (escalated) {\textbf{COMMONS\_ESCALATED}\\ {\scriptsize Plancher ambiant Niv. 1/2}\\ {\scriptsize (Entraide collective / R1)}};
+    \node[statebox, below=2.1cm of claimed] (completed) {\textbf{STEP\_COMPLETED}\\ {\scriptsize Attesté Ed25519 / L2}\\ {\scriptsize Avancer jeton BPMN}};
+
+    \draw[->, thick] (runnable) -- node[above, edgelbl] {\texttt{UpwardYield}\\ (userTask / sans L2)} (waiting);
+    \draw[->, thick] ([yshift=5pt]waiting.east) -- node[above, edgelbl] {Tirage volontaire\\ (\texttt{ClaimTask})} ([yshift=5pt]claimed.west);
+    \draw[->, thick, dashed] ([yshift=-5pt]claimed.west) -- node[below, edgelbl] {Sortie sans faute\\ (\texttt{UnclaimTask})} ([yshift=-5pt]waiting.east);
+    \draw[->, thick] (claimed) -- node[right, edgelbl] {\texttt{CompleteTask}\\ (Zéro DID journalisé)} (completed);
+    \draw[->, thick] ([xshift=-6pt]waiting.south) -- node[left, edgelbl] {Minuterie frontière\\ SLA Niv. 1/2} ([xshift=-6pt]escalated.north);
+    \draw[->, thick] ([xshift=6pt]escalated.north) -- node[right, edgelbl] {Tout gardien ou\\ pair R1 volontaire} ([xshift=6pt]waiting.south);
+    \draw[->, thick, rounded corners=6pt] (completed.south) -- ++(0,-0.65) -| node[pos=0.25, below, edgelbl] {Reprendre flux de séquence aval} (runnable.south);
+\end{tikzpicture}%
+}
+\caption{Automate à états de tirage volontaire à travers la frontière Couche~4/Couche~5. Les jetons ne s'assignent jamais de force à un individu~; \texttt{UnclaimTask} remet les tâches proprement au Bassin commun anonyme sans pénalité, tandis que les minuteries critiques de sûreté Niveau~1/2 escaladent collectivement.}
+\label{fig:voluntary-pull-fsm}
+\end{figure}
+
+\section{Paliers épistémiques \texttt{BiologicalFeelTiers} de 1 à 5 et friction qualitative}
+\label{sec:epistemic-feel-tiers}
+
+Même lorsque la prise en charge des tâches est strictement volontaire, une interface utilisateur peut subvertir l'agentivité apaisée par l'\emph{hyper-quantification}. Afficher la fréquence cardiaque d'un gardien à deux décimales (\texttt{118,4 bpm}), ses réserves caloriques en entier exact (\texttt{1 412 kcal}) ou un sol de jardin non instrumenté à \texttt{21,84 \% VWC} commet deux erreurs simultanées~: sur le plan épistémique, cela fabrique une télémétrie omnisciente là où aucun capteur physique n'est même installé~; sur le plan psychologique, cela transforme la vie corporelle en tableau de bord d'optimisation \parencite{han2015,weiser1996calm}.
+
+\subsection{L'enveloppe sur 8~octets \texttt{BiologicalFeelTiers}}
+
+Dans \texttt{core/1\_simulation/src/core/chill\_loop.hpp}, le moteur définit une structure compacte de 8~octets, \texttt{BiologicalFeelTiers}, qui quantifie les registres homéostatiques internes continus en cinq paliers d'expérience somatique ordinale (\texttt{1 = Déficit critique} jusqu'à \texttt{5 = Épanoui}) jumelés à des booléens explicites de présence matérielle~:
+
+\begin{lstlisting}[language=C++,caption={Structure épistémique de quantification somatique en 5~paliers et verrouillage de capteurs (\texttt{chill\_loop.hpp}).}]
+struct BiologicalFeelTiers {
+    uint8_t hunger_tier{5};   // 1 = Affame     .. 5 = Bien nourri
+    uint8_t energy_tier{5};   // 1 = Epuise     .. 5 = Plein d'allant
+    uint8_t focus_tier{5};    // 1 = Eparpille  .. 5 = Immerge
+    uint8_t mood_tier{5};     // 1 = Tendu      .. 5 = Serein
+    uint8_t social_tier{4};   // 1 = Isole      .. 5 = Fraternel
+    bool l2_biometric_sensor_installed{false};
+    bool l2_soil_sensor_installed{false};
+    uint8_t reserved_pad{0};
+};
+static_assert(sizeof(BiologicalFeelTiers) == 8, "BiologicalFeelTiers must be 8 bytes");
+\end{lstlisting}
+
+Sur la surface de présentation compagnon (\texttt{core/1\_simulation/src/web/js/hud\_feel.js}), \texttt{FEEL\_TIERS} restitue chaque axe somatique au moyen de cinq pastilles tactiles sobres accompagnées de mots humains à échelle sensible (\emph{Affamé, Creux, Petit creux, Rassasié, Bien nourri} pour la nutrition~; \emph{Épuisé, Las, Reposé, Alerte, Plein d'allant} pour l'énergie~; \emph{Éparpillé, Embrumé, Stable, Lucide, Immergé} pour la clarté cognitive~; \emph{Tendu, Inquiet, Enraciné, Content, Serein} pour l'humeur~; et \emph{Isolé, Discret, Relié, Chaleureux, Fraternel} pour l'appartenance sociale). Point crucial, \texttt{hud\_feel.js} impose un invariant de visibilité épistémique~: à moins que \texttt{l2\_biometric\_sensor\_installed} ne vaille explicitement \texttt{true} (représentant une personne ayant volontairement appairé un bracelet optique biométrique local isolé de Couche~2), les relevés numériques bruts (\texttt{heart\_rate\_bpm}, \texttt{kcal\_burned}, \texttt{hydration\_pct}) sont entièrement supprimés du DOM. Le corps humain est d'abord vécu somatiquement, jamais comme un flux de télémétrie par défaut.
+
+\subsection{Friction qualitative de domaine au-dessus de la physique exacte en virgule fixe}
+
+La même discipline épistémique régit les flux écologiques et culinaires. Sous le capot, la Couche~1b et la Couche~3 maintiennent des registres SI déterministes exacts en virgule fixe~: \texttt{SoilCellRegisters::moisture\_vwc\_bp} suit la teneur volumique en eau en points de base ($0\text{--}10\,000\,\text{bp}$), et \texttt{ThermalVesselRegisters::core\_temp\_mk} suit la température d'une soupe aux pois en millikelvins ($293\,150\,\text{mK} = 20{,}00\,^\circ\text{C}$). Toutefois, lorsque \texttt{l2\_soil\_sensor\_installed == false}, l'interrogation de \texttt{VirtualPinBus::ReadSoilProbe} (\texttt{core/1\_simulation/src/engine/l2\_bridge/virtual\_pin\_bus.hpp}) renvoie \texttt{PinReadStatus::DENIED\_NO\_L2\_SENSOR} avec des registres numériques remis à zéro. Pour faire progresser un flux de jardin sans sondes de Couche~2 fabriquées de toutes pièces, la personne enfonce un doigt dans la planche de terre et consigne un descripteur qualitatif en cinq paliers. Même après l'installation d'une sonde capacitive physique de Couche~2 (\texttt{soil\_probe\_v1}) ou d'un doigt de gant RTD (\texttt{culinary\_vessel\_v1}), les vues courantes de Couche~6 projettent les entiers bruts sur des états qualitatifs calmes de 1 à 5, n'ouvrant les tiroirs diagnostiques en millikelvins ou en points de base que sur inspection délibérée (tableau~\ref{tab:epistemic-feel-tiers}).
+
+\begin{table}[htbp]
+\centering
+\caption{Correspondance entre registres SI déterministes en virgule fixe sous-jacents, verrous épistémiques de capteurs matériels de Couche~2 et descripteurs qualitatifs calmes de 1 à 5.}
+\label{tab:epistemic-feel-tiers}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}cllll@{}}
+\toprule
+\textbf{Palier} & \textbf{Énergie somatique} & \textbf{Clarté cognitive} & \textbf{Humidité du sol (\texttt{vwc\_bp})} & \textbf{Marmite / Foyer (\texttt{core\_temp\_mk})} \\
+\midrule
+\textbf{1} & Épuisé ($<1500\,\text{bp}$) & Éparpillé ($<1500\,\text{bp}$) & Croûte sèche ($<800\,\text{bp}$) & Froid ambiant ($<308\,150\,\text{mK}$) \\
+\textbf{2} & Las ($1500\text{--}2999\,\text{bp}$) & Embrumé ($1500\text{--}3499\,\text{bp}$) & Terreau poudreux ($800\text{--}1599\,\text{bp}$) & Tiède ($308\,150\text{--}333\,149\,\text{mK}$) \\
+\textbf{3} & Reposé ($3000\text{--}5999\,\text{bp}$) & Stable ($3500\text{--}6499\,\text{bp}$) & Frais et friable ($1600\text{--}2800\,\text{bp}$) & Maintien chaud ($333\,150\text{--}358\,149\,\text{mK}$) \\
+\textbf{4} & Alerte ($6000\text{--}8499\,\text{bp}$) & Lucide ($6500\text{--}8499\,\text{bp}$) & Humide et riche ($2801\text{--}3800\,\text{bp}$) & Mijotement doux ($358\,150\text{--}371\,149\,\text{mK}$) \\
+\textbf{5} & Plein d'allant ($\ge 8500\,\text{bp}$) & Immergé ($\ge 8500\,\text{bp}$) & Saturé d'eau ($>3800\,\text{bp}$) & Ébullition franche ($\ge 371\,150\,\text{mK}$) \\
+\midrule
+\textbf{Verrou} & \multicolumn{2}{l}{\texttt{l2\_biometric\_sensor\_installed} (Bracelet L2 facultatif)} & \texttt{soil\_probe\_v1} (Racine \texttt{0x02}) & \texttt{culinary\_vessel\_v1} (Sonde RTD) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{Homéostasie somatique, hystérésis d'épuisement et plafonds acoustiques}
+\label{sec:homeostasis-and-acoustic-caps}
+
+Walter Cannon a forgé le concept d'\emph{homéostasie} pour décrire les boucles de rétroaction coordonnées par lesquelles les organismes vivants préservent leur stabilité interne face aux perturbations extérieures \parencite{cannon1932}, un principe généralisé cybernétiquement par \textcite{ashby1952}. Si la Couche~4 optimise uniquement le débit matériel ---~en maximisant les kilogrammes de pois récoltés ou les kilowattheures d'usinage à la scierie~---, elle traite le repos humain comme un temps mort improductif. À l'inverse, la Pile Souveraine élève la récupération somatique et la paix acoustique au rang de contraintes dures frontières sur l'exécution des flux de travail.
+
+\subsection{Hystérésis de séjour calme et récupération en abri isolé}
+
+En simulation autonome comme en ordonnancement d'aide à la décision, les maximiseurs d'utilité naïfs souffrent de \emph{battement}~: dès que deux tâches possèdent des scores de priorité voisins, de minuscules variations d'état d'un tic à l'autre font osciller fébrilement le recommandeur entre préparation de cuisine, désherbage et nettoyage d'atelier. Dans \texttt{UtilityAutonomySystem} (\texttt{core/1\_simulation/src/engine/ai/utility\_autonomy.hpp}), le moteur impose une fenêtre obligatoire de séjour par hystérésis bornée par \texttt{kMinCalmDwellSimMs = 1,200,000} ($20$~minutes) et \texttt{kMaxCalmDwellSimMs = 2,400,000} ($40$~minutes). Une fois engagée dans une activité constructive ou réparatrice, aucune fluctuation de score non urgente ne peut la préempter avant la fin de la fenêtre de séjour.
+
+La récupération elle-même s'ancre dans l'architecture physique plutôt que dans des minuteries abstraites. Dans \texttt{ChillLoop::EvaluateThermalEnclosure} et \texttt{StepInsulatedSleepRecovery} (\texttt{core/1\_simulation/src/core/chill\_loop.hpp}), la concentration cognitive et l'endurance somatique se reconstituent à plein régime physiologique (\texttt{FOCUS\_RECOVERY\_PER\_SIM\_HOUR = 45.0f / 255.0f} dans le prototype, transposé à $1\,765\,\text{bp/h}$ en unités entières à virgule fixe) uniquement à l'intérieur d'un abri thermiquement clos vérifié. Une recherche en largeur 3D bornée sur $512$ voxels sans allocation sur le tas vérifie que les murs, le toit et les portes de bois fermées (\texttt{MAT\_DOOR\_TIMBER = 15u}, franchissables pour la navigation tout en isolant du refroidissement éolien hivernal) protègent l'habitant des intempéries extérieures. Lorsqu'un gardien active le flux constitutionnel \texttt{wf-rest-lock-sigma-v1} (\emph{Scénario Sigma}, \texttt{mesh:RestIntent} dans \texttt{core/4\_orchestrator/web/bpmn\_scheduler.js}), ou referme le loquet de repos en bois et laiton, la Couche~5 enclenche un bouclier temporel de repos inaliénable~: \texttt{col-execd} supprime toutes les cessions ascendantes discrétionnaires de Niveaux~3 à~5 vers cette session compagnon jusqu'à l'expiration de la plage de repos ou sa levée volontaire.
+
+\subsection{Le frein somatique de distorsion temporelle (\texttt{10x} $\to$ \texttt{1x}) et les plafonds acoustiques en bordure}
+
+Durant la planification sur jumeau numérique dans Oasis (\texttt{Layer 1b}) et \texttt{col-sim}, les gardiens enclenchent fréquemment des multiplicateurs d'accélération temporelle (\texttt{2x}, \texttt{5x}, \texttt{10x}) pour observer la fermeture du couvert cultural sur plusieurs semaines, la maturation thermophile du compost ou l'autonomie hivernale des batteries. Le temps accéléré recèle un danger somatique subtil~: sous un facteur \texttt{10x}, douze heures d'effort physique simulé et d'épuisement calorique s'écoulent en soixante-douze secondes d'horloge murale, pouvant conduire un habitant simulé à l'épuisement grave avant que l'opérateur ne réagisse.
+
+Pour empêcher l'épuisement somatique incontrôlé, le moteur couple \texttt{TimeWarpController::EvaluateEmergencyWarpBrake} (\texttt{core/1\_simulation/src/core/time\_warp\_controller.hpp}) et \texttt{OasisApplication} (\texttt{core/1\_simulation/src/engine/app/oasis\_application.hpp}) dans un \textbf{Frein de distorsion temporelle} inconditionnel. Dès que les registres somatiques passent sous \texttt{energy < 3000 bp} ($30{,}00\,\%$), \texttt{morale < 3000 bp} ($30{,}00\,\%$), que l'hydratation chute sous son plancher de sûreté ou qu'un stress physiologique aigu survient, le contrôleur d'horloge ramène immédiatement le multiplicateur de simulation de \texttt{10x} (ou \texttt{5x}/\texttt{2x}) à \texttt{1x} en temps réel et verrouille une bannière de pause somatique non punitive. La prévision accélérée n'est autorisée que tant que l'organisme demeure confortablement à l'intérieur de son enveloppe homéostatique.
+
+La technologie apaisée est sensorielle autant que visuelle~: un moteur de flux qui déclenche silencieusement une défonceuse CNC de $2{,}2\,\text{kW}$, un broyeur à marteaux ou une pompe de rétrolavage des eaux grises haute pression à \texttt{23 h 30} détruit le sommeil de la maisonnée même si zéro notification n'apparaît à l'écran. À l'inverse, placer des microphones en réseau dans les ateliers ou les logements pour surveiller le bruit violerait la constitution anti-surveillance fondatrice de la Pile Souveraine \parencite{zuboff2019}. La pile résout ce dilemme grâce aux \textbf{plafonds acoustiques scalaires en bordure de Couche~2} sur microcontrôleurs Zephyr \parencite{zephyr2024}~:
+\begin{enumerate}
+  \item Chaque \texttt{serviceTask} mécanique porte une déclaration statique \texttt{rated\_acoustic\_cb} en centibels ($\text{cB}$, où $450\,\text{cB} = 45{,}0\,\text{dBA}$). Durant les heures de calme nocturne (par exemple \texttt{21 h 00--07 h 00} heure solaire locale) ou les boucliers de repos actifs du \emph{Scénario Sigma}, \texttt{col-execd} retient les baux d'actionnement pour tout flux dont \texttt{rated\_acoustic\_cb > 450}.
+  \item Lorsqu'une vérification acoustique physique est posée sur une enceinte d'atelier, un microcontrôleur de Couche~2 isolé du réseau échantillonne un transducteur MEMS analogique par DMA, calcule une valeur efficace scalaire entière pondérée~A en centibels sur une fenêtre de $1\,000\,\text{ms}$ entièrement en SRAM volatile, et détruit aussitôt le tampon d'échantillons. Seul l'entier non signé sur 16~bits \texttt{ambient\_spl\_cb} (par exemple \texttt{412} pour $41{,}2\,\text{dBA}$) franchit \texttt{col-telemetryd}. Aucune forme d'onde PCM, aucun spectrogramme FFT et aucune caractéristique vocale ne peut jamais atteindre la Couche~3 ou la Couche~4.
+\end{enumerate}
+
+Le listing~\ref{lst:homeostasis-guards} regroupe le frein de distorsion temporelle en entiers purs et la barrière acoustique de calme nocturne appliqués avant l'envoi de toute étape de flux.
+
+\begin{lstlisting}[language=C++,label={lst:homeostasis-guards},caption={Frein somatique de distorsion temporelle en entiers purs et barrière acoustique scalaire de Couche~2.}]
+#include <cstdint>
+
+struct SomaticHomeostasisSnapshot {
+    uint16_t energy_bp;          // 0..10000 points de base
+    uint16_t morale_bp;          // 0..10000 points de base
+    uint16_t hydration_bp;       // 0..10000 points de base
+    uint16_t ambient_spl_cb;     // Niveau sonore efficace scalaire en centibels (450 = 45.0 dBA)
+    bool     rest_shield_active; // mesh:RestIntent du Scenario Sigma actif
+    bool     night_quiet_window; // Heure solaire locale dans [21:00, 07:00)
+};
+
+// Frein inconditionnel : ramene {2, 5, 10}x -> 1x en cas d'epuisement somatique
+constexpr uint8_t EvaluateSomaticTimeWarpMultiplier(
+    uint8_t requested_warp,
+    const SomaticHomeostasisSnapshot& snap) noexcept
+{
+    if (requested_warp <= 1U) {
+        return 1U;
+    }
+    if (snap.energy_bp < 3000U || snap.morale_bp < 3000U || snap.hydration_bp < 3500U) {
+        return 1U; // Freinage immediat a 1x temps reel
+    }
+    return requested_warp;
+}
+
+// Porte acoustique heures calmes : bloque serviceTask bruyante sans audio brut
+constexpr bool AuthorizeMechanicalAcousticEnvelope(
+    uint16_t task_rated_acoustic_cb,
+    const SomaticHomeostasisSnapshot& snap) noexcept
+{
+    constexpr uint16_t kQuietHourCapCb = 450U; // Plafond nuit / repos 45.0 dBA
+    if (snap.rest_shield_active || snap.night_quiet_window) {
+        return (task_rated_acoustic_cb <= kQuietHourCapCb) &&
+               (snap.ambient_spl_cb <= kQuietHourCapCb);
+    }
+    constexpr uint16_t kDaytimeSafeCapCb = 780U; // Plafond auditif sur de jour 78.0 dBA
+    return task_rated_acoustic_cb <= kDaytimeSafeCapCb;
+}
+\end{lstlisting}
+
+\begin{invariant}[Honnêteté épistémique des capteurs et vie privée acoustique sans forme d'onde]
+\label{inv:epistemic-acoustic-privacy}
+À travers tout nœud d'habitat physique ou simulé~:
+\begin{enumerate}
+  \item \textbf{Honnêteté épistémique des capteurs~:} Chaque fois que le bit de présence matérielle $b_{\text{sensor}}(p) = 0$ sur la broche \texttt{VirtualPinBus} $p$, les requêtes de registres numériques renvoient \texttt{DENIED\_NO\_L2\_SENSOR} avec des champs scalaires à zéro, et les vues courantes de Couche~6 n'exposent que des descripteurs ordinaux somatiques ou écologiques de~$1$ à~$5$.
+  \item \textbf{Frontière acoustique sans forme d'onde~:} Les moniteurs de sûreté acoustique de Couche~2 transmettent au maximum un seul entier scalaire non signé sur 16~bits de valeur efficace en centibels (\texttt{ambient\_spl\_cb}) par fenêtre de $1\,000\,\text{ms}$~; les tampons audio PCM bruts dans le domaine temporel, les bandes spectrales et les traits vocaux sont remis à zéro dans la SRAM du microcontrôleur et ne traversent jamais \texttt{col-telemetryd}.
+\end{enumerate}
+\end{invariant}
+
+\section{Les quatre lois d'échelle de la technologie apaisée pour 300+ flux de travail}
+\label{sec:four-calm-scaling-laws}
+
+Dans le premier prototype web du Lot~402 (\texttt{hud\_feel.js}), le tiroir des tâches disponibles paginait des étapes de flux non groupées à \texttt{availablePageSize: 2}. Avec $4$ flux, deux tâches par page paraissent épurées~; à $N = 300$ flux domestiques simultanés, une pagination plate naïve explose à $150$~pages de micro-invites fragmentées, induisant une paralysie cognitive immédiate. En vertu de la loi de la variété requise d'Ashby \parencite{ashby1956}, si l'attention consciente humaine dispose d'une capacité de canal bornée $C_{\text{stewards}}$ alors que la complexité d'état du milieu croît linéairement avec $N$, l'orchestrateur doit intégrer des atténuateurs structurels de variété entre l'état des jetons de Couche~4 et la périphérie visuelle de Couche~6.
+
+Nous formalisons quatre \textbf{lois d'échelle de la technologie apaisée} orthogonales qui compriment $N \ge 300$ flux BPMN simultanés en moins d'une douzaine de choix quotidiens calmes et actionnables.
+
+\begin{definition}[Pipeline calme d'atténuation périphérique]
+\label{def:calm-attenuation}
+Soit $\mathcal{W}(t)$ l'ensemble des $N = |\mathcal{W}(t)|$ instances de flux actives à l'instant d'horloge logique hybride $t$, et soit $\mathcal{T}_{\text{raw}}(t)$ le multi-ensemble de tous les jetons BPMN actifs sur $\mathcal{W}(t)$. L'opérateur de projection Couche~4 vers Couche~6 $\Pi_{\text{calm}} = \Pi_{\text{admit}} \circ \Pi_{\text{causal}} \circ \Pi_{\text{spatial}} \circ \Pi_{\text{plane}}$ applique $\mathcal{T}_{\text{raw}}(t)$ sur l'ensemble visible du Bassin commun $\mathcal{V}(t)$ par quatre contractions séquentielles~:
+\begin{enumerate}
+  \item \textbf{Loi~1 (Séparation des plans autonome et somatique, $\Pi_{\text{plane}}$)~:} Partitionner $\mathcal{T}_{\text{raw}}(t) = \mathcal{T}_{\text{auto}}(t) \sqcup \mathcal{T}_{\text{som}}(t)$. Tout jeton exécutant une détection et un actionnement en boucle fermée de Couche~2/Couche~3 (équilibrage MPPT, impulsions Schmitt de vannes goutte à goutte, égalisation de cellules de batterie, minuteries automatiques de pasteurisation) appartient à $\mathcal{T}_{\text{auto}}(t)$ et satisfait $\Pi_{\text{plane}}(\tau) = \varnothing$ à moins qu'une erreur frontière BPMN interruptive ou un événement d'escalade sécuritaire ne se déclenche. Empiriquement sur un lot mature, $|\mathcal{T}_{\text{auto}}| / |\mathcal{T}_{\text{raw}}| \in [0{,}85,\, 0{,}92]$, éliminant immédiatement $85\text{--}92\,\%$ des flux actifs des tiroirs humains.
+  \item \textbf{Loi~2 (Regroupement par tournée spatiale et affinité d'outil, $\Pi_{\text{spatial}}$)~:} Définir une relation d'équivalence $\sim_{\text{round}}$ sur les jetons somatiques en attente $\tau_i, \tau_j \in \mathcal{T}_{\text{som}}(t)$ telle que $\tau_i \sim_{\text{round}} \tau_j$ si et seulement si ils partagent la même zone topologique physique \texttt{spatial\_zone\_id}, un masque \texttt{tool\_affinity\_mask} compatible et des fenêtres de battement chevauchantes $[t_{\text{earliest}}, t_{\text{latest}}]$. L'application quotient $\Pi_{\text{spatial}}$ fusionne chaque classe d'équivalence $[\tau]_{\sim_{\text{round}}}$ en une carte composite unique de \textbf{Tournée d'intendance} (par exemple en regroupant $18$ relevés d'humidité de planches, palissages de vrilles de pois et mesures de température du compost dans \texttt{garden\_zone\_east} en $1$ \emph{Tournée matinale au jardin} facultative).
+  \item \textbf{Loi~3 (Regroupement causal d'effacement par cause racine, $\Pi_{\text{causal}}$)~:} Soit $G_{\text{dep}} = (V, E)$ le graphe orienté acyclique des dépendances de ressources et de préconditions maintenu entre les Couches~3 et~4, où une arête $r \to \tau$ signifie que le jeton $\tau$ se trouve à l'état \texttt{SUSPENDED\_EXERGY} ou \texttt{BLOCKED\_BY\_PRECONDITION} dans l'attente d'une condition racine $r$ (ex. faible état de charge de la batterie solaire ou lot amont non récolté). Plutôt que d'émettre $m = |\text{descendants}(r)|$ alertes distinctes (comme $22$ jetons de fabrication et de déshydratation suspendus durant une semaine grise de novembre), $\Pi_{\text{causal}}$ supprime toutes les alertes filles ayant $\text{degré-entrant}_{G_{\text{dep}}}(\tau) \ge 1$ et n'affiche qu'\emph{une seule} bannière ambiante de cause racine ancrée à $r$.
+  \item \textbf{Loi~4 (Contrôle d'admission par capacité humaine selon la loi de Little, $\Pi_{\text{admit}}$)~:} La Couche~5 filtre l'admission de nouveaux flux discrétionnaires (Paliers de priorité~4 et~5) afin que l'utilisation somatique à long terme ne dépasse jamais le plafond convivial $\rho_{\max} = 0{,}70$.
+\end{enumerate}
+\end{definition}
+
+\begin{theorem}[File commune bornée et prévention de l'épuisement sous la Loi~4]
+\label{thm:littles-law-calm}
+Soit $C_{\text{stewards}} > 0$ le budget quotidien agrégé de temps d'intendance volontaire déclaré par le ménage ou l'îlot (en secondes par jour), $\lambda_{\text{human}}$ le taux d'arrivée des tournées somatiques interactives humaines franchissant $\Pi_{\text{spatial}}$, et $\bar{\tau}_{\text{service}}$ la durée moyenne d'exécution physique par tournée de coefficients de variation au carré $c_s^2$ (service) et $c_a^2$ (arrivées). Définissons l'intensité de trafic somatique~:
+\begin{equation}
+\label{eq:human-utilization}
+\rho_{\text{human}} \;=\; \frac{\lambda_{\text{human}} \, \bar{\tau}_{\text{service}}}{C_{\text{stewards}}}.
+\end{equation}
+Si le contrôle d'admission de Couche~5 rejette ou diffère les instanciations discrétionnaires de flux de Palier~4/5 chaque fois qu'admettre un flux candidat $w^*$ ferait passer $\rho_{\text{human}} > \rho_{\max} = 0{,}70$, alors~:
+\begin{enumerate}
+  \item Par la loi de Little \parencite{little1961proof}, le nombre moyen temporel de tournées actives engagées par unité de capacité de gardien satisfait $\bar{L}_{\text{active}} = \lambda_{\text{human}} \bar{\tau}_{\text{service}} \le 0{,}70 \, C_{\text{stewards}}$.
+  \item Par l'approximation de trafic lourd $G/G/1$ de Kingman \parencite{kleinrock1975queueing}, l'arriéré moyen en attente $\bar{L}_q$ avant tirage volontaire reste strictement borné supérieurement par
+  \[
+    \bar{L}_q \;\approx\; \frac{\rho_{\text{human}}^2}{1 - \rho_{\text{human}}} \cdot \frac{c_a^2 + c_s^2}{2} \;\le\; \frac{0{,}49}{0{,}30}\left(\frac{c_a^2 + c_s^2}{2}\right) \;=\; \frac{49}{60}(c_a^2 + c_s^2) \;<\; \infty,
+  \]
+  garantissant au moins $30\,\%$ de capacité libre non planifiée pour le repos, la vie sociale spontanée et les imprévus écologiques. À l'inverse, sans contrôle d'admission ($\rho_{\text{human}} \to 1^{-}$), $\bar{L}_q \propto (1 - \rho_{\text{human}})^{-1} \to +\infty$, garantissant mathématiquement la divergence de l'arriéré et l'épuisement cognitif quel que soit le graphisme de l'interface.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Dans tout système de file d'attente conservatif où chaque tournée somatique admise finit par sortir soit par achèvement physique soit par annulation explicite, la stabilité exige $\rho_{\text{human}} < 1$ \parencite{kleinrock1975queueing}. L'application de \textcite{little1961proof} au poste de service donne $\bar{L}_{\text{active}} = \lambda_{\text{human}} \bar{\tau}_{\text{service}}$, ce qui, en substituant l'équation~\eqref{eq:human-utilization} et le verrou d'admission $\rho_{\text{human}} \le 0{,}70$, borne la charge à $0{,}70\,C_{\text{stewards}}$. L'application de la borne sur les moments de Kingman à la file $G/G/1$ du bassin d'attente donne $\bar{W}_q \approx \frac{\rho_{\text{human}}}{1 - \rho_{\text{human}}} \frac{c_a^2 + c_s^2}{2} \bar{\tau}_{\text{service}}$~; en multipliant par $\lambda_{\text{human}}$ et en évaluant la fonction croissante monotone $f(\rho) = \rho^2/(1-\rho)$ en $\rho = 0{,}70$, on obtient $f(0{,}70) = 0{,}49/0{,}30 = 49/30$, d'où $\bar{L}_q \le \frac{49}{60}(c_a^2 + c_s^2)$. Lorsque $\rho_{\text{human}} \uparrow 1$, $(1 - \rho_{\text{human}})^{-1} \to +\infty$, prouvant que le regroupement visuel seul ne peut sauver un milieu surchargé sans la barrière d'admission de la Loi~4.
+\end{proof}
+
+Le listing~\ref{lst:calm-coalescer} présente les structures de données entières déterministes et le verrou d'admission de la Loi~4 employés pour borner l'utilisation somatique sans arithmétique flottante.
+
+\begin{lstlisting}[language=C++,label={lst:calm-coalescer},caption={Structures entières déterministes et barrière d'admission de la Loi~4 pour la mise à l'échelle apaisée.}]
+#include <cstdint>
+#include <span>
+
+struct SomaticTokenSummary {
+    uint64_t token_id;
+    uint64_t root_blocker_cid;     // 0 si debloque ; >0 si bloque par cause racine amont
+    uint32_t spatial_zone_id;      // Zone topologique du lot (ex. GARDEN_EAST = 3)
+    uint32_t tool_affinity_mask;   // Masque d'outils manuels / EPI requis
+    uint32_t est_service_sec;      // Temps somatique moyen en secondes entieres
+    uint8_t  priority_tier;        // 1 = Plancher vie/eco .. 5 = Loisir discretionnaire
+    bool     is_autonomic_l2_l3;   // true si execution L2/L3 en boucle fermee
+    bool     has_boundary_fault;   // true uniquement si L2/L3 a escalade une anomalie
+};
+
+struct CoalescedStewardRound {
+    uint32_t spatial_zone_id;
+    uint32_t tool_affinity_mask;
+    uint32_t member_token_count;
+    uint32_t total_service_sec;
+    uint8_t  highest_priority_tier; // Plus petit entier de palier (1 = urgence maximale)
+};
+
+// Porte d'admission entiere Loi 4 : rho_bp = (projected_sec * 10000) / capacity_sec_per_day
+constexpr bool AdmitDiscretionaryWorkflow(
+    uint64_t current_committed_sec_per_day,
+    uint64_t candidate_service_sec_per_day,
+    uint64_t steward_capacity_sec_per_day,
+    uint8_t  candidate_priority_tier) noexcept
+{
+    if (candidate_priority_tier <= 2U) {
+        return true; // Planchers ecologiques et vitaux Niv. 1/2 toujours admis
+    }
+    if (steward_capacity_sec_per_day == 0ULL) {
+        return false;
+    }
+    const uint64_t projected_sec =
+        current_committed_sec_per_day + candidate_service_sec_per_day;
+    const uint64_t rho_bp = (projected_sec * 10000ULL) / steward_capacity_sec_per_day;
+    return rho_bp <= 7000ULL; // Impose rho_human <= 0.70 (7000 points de base)
+}
+\end{lstlisting}
+
+Afin que la passe de regroupement demeure entièrement autonome et exempte d'allocation dynamique sur le tas, le listing~\ref{lst:calm-coalescer-loop} expose la boucle de projection spatiale et causale en passe unique exécutée lors de la construction de chaque instantané du Bassin commun de Couche~6.
+
+\begin{lstlisting}[language=C++,label={lst:calm-coalescer-loop},caption={Filtrage autonome en passe unique, suppression des causes racines et regroupement par tournée spatiale.}]
+inline uint32_t BuildCalmStewardRounds(
+    std::span<const SomaticTokenSummary> raw_tokens,
+    std::span<CoalescedStewardRound> out_rounds,
+    uint32_t& out_unique_root_blockers) noexcept
+{
+    uint32_t round_count = 0U;
+    uint64_t seen_blocker_bloom = 0ULL;
+    out_unique_root_blockers = 0U;
+
+    for (const auto& tok : raw_tokens) {
+        // Loi 1 : les jetons autonomes restent silencieux sauf panne frontiere
+        if (tok.is_autonomic_l2_l3 && !tok.has_boundary_fault) {
+            continue;
+        }
+        // Loi 3 : masquer les enfants bloques en aval ; compter causes racines uniques
+        if (tok.root_blocker_cid != 0ULL) {
+            const uint64_t bit = 1ULL << (tok.root_blocker_cid & 63ULL);
+            if ((seen_blocker_bloom & bit) == 0ULL) {
+                seen_blocker_bloom |= bit;
+                ++out_unique_root_blockers;
+            }
+            continue;
+        }
+        // Loi 2 : regrouper par (spatial_zone_id, tool_affinity_mask)
+        bool merged = false;
+        for (uint32_t i = 0U; i < round_count; ++i) {
+            if (out_rounds[i].spatial_zone_id == tok.spatial_zone_id &&
+                out_rounds[i].tool_affinity_mask == tok.tool_affinity_mask) {
+                ++out_rounds[i].member_token_count;
+                out_rounds[i].total_service_sec += tok.est_service_sec;
+                if (tok.priority_tier < out_rounds[i].highest_priority_tier) {
+                    out_rounds[i].highest_priority_tier = tok.priority_tier;
+                }
+                merged = true;
+                break;
+            }
+        }
+        if (!merged && round_count < out_rounds.size()) {
+            out_rounds[round_count++] = CoalescedStewardRound{
+                tok.spatial_zone_id,
+                tok.tool_affinity_mask,
+                1U,
+                tok.est_service_sec,
+                tok.priority_tier
+            };
+        }
+    }
+    return round_count;
+}
+\end{lstlisting}
+
+\subsection{Passage à l'échelle quantitatif selon la maturité de l'habitat ($N = 6 \to 320$)}
+
+Le tableau~\ref{tab:calm-scaling-benchmark} retrace l'effet quantitatif de $\Pi_{\text{calm}}$ à travers cinq stades d'instrumentation du milieu de vie, en supposant un budget quotidien d'intendance volontaire d'un seul gardien de $C_{\text{stewards}} = 14\,400\,\text{s}$ ($4{,}0\,\text{heures/jour}$).
+
+\begin{table}[htbp]
+\centering
+\caption{Atténuation des jetons BPMN actifs selon l'échelle de l'habitat sous les quatre lois de technologie apaisée ($C_{\text{stewards}} = 4{,}0\,\text{h/jour}$).}
+\label{tab:calm-scaling-benchmark}
+\footnotesize
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+\textbf{Flux} & \textbf{Pages UI} & \textbf{Après Loi~1} & \textbf{Après Loi~3} & \textbf{Après Loi~2} & \textbf{Bannières} & \textbf{Utilisation} \\
+\textbf{actifs} & \textbf{naïves} & \textbf{Somatiques} & \textbf{Débloqués} & \textbf{Tournées} & \textbf{cause} & \textbf{admise} \\
+$N$ & (\texttt{sz=2}) & $|\mathcal{T}_{\text{som}}|$ & \textbf{Jetons} & \textbf{visibles} & $|\mathcal{B}_{\text{root}}|$ & $\rho_{\text{human}}$ \\
+\midrule
+$0$ (Jour~1) & $0$ & $0$ & $0$ & \textbf{0} & $0$ & $0{,}00$ \\
+$6$ (Graine) & $3$ & $4$ & $4$ & \textbf{2} & $0$ & $0{,}18$ \\
+$50$ (Duplex) & $25$ & $11$ & $8$ & \textbf{3} & $1$ & $0{,}34$ \\
+$150$ (Lot complet) & $75$ & $23$ & $14$ & \textbf{4} & $1$ & $0{,}51$ \\
+$320$ (Lot~402 mûr) & $160$ & $38$ & $19$ & \textbf{3--5} & $1\text{--}2$ & $0{,}54 \le 0{,}70$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Considérons la ligne du régime permanent à $N = 320$ à \texttt{08 h 00} par un matin printanier partiellement nuageux~:
+\begin{itemize}
+  \item \textbf{Après la Loi~1 ($\Pi_{\text{plane}}$)~:} $282$ flux ($88{,}1\,\%$) sont des contrôleurs autonomes en boucle fermée (suivi solaire MPPT, équilibrage BMS LFP, hystérésis d'humidité des lignes goutte à goutte, clapets d'aération du compost, régulation Peltier du caveau à racines). Aucun ne présente de panne frontière active. Seuls $38$ jetons somatiques subsistent.
+  \item \textbf{Après la Loi~3 ($\Pi_{\text{causal}}$)~:} La couverture nuageuse nocturne a laissé la batterie du microréseau à $42\,\%$ d'état de charge, suspendant $19$ jetons énergivores de sciage, de séchage au four et de mise en conserve par lots derrière une seule cause racine de délestage solaire ($r_{\text{soc}}$). La Loi~3 condense les $19$ jetons bloqués en \emph{une seule} bannière d'état calme~: \emph{«~19 tâches d'atelier et thermiques en pause dans l'attente d'un seuil batterie de 65 \%.~»} Il reste maintenant $19$ jetons somatiques actionnables.
+  \item \textbf{Après la Loi~2 ($\Pi_{\text{spatial}}$)~:} Sur ces $19$ jetons, $11$ se situent dans \texttt{garden\_zone\_east} (palissage des pois, vérification d'humidité de la planche~B, inspection des ravageurs sur brassicacées), $5$ dans \texttt{hearth\_galley} (trempage des pois jaunes secs, rinçage des bocaux Mason) et $3$ au poulailler \texttt{poultry\_run}. La Loi~2 les fusionne en \textbf{trois} Tournées d'intendance calmes dans le Bassin disponible de Couche~6 ---~tenant sur un seul écran tranquille sans aucune pagination, sans notification poussée et avec $\rho_{\text{human}} = 0{,}54 \le 0{,}70$.
+\end{itemize}
+
+\subsection{Entraide fédérée en Anneau~1 sous saturation somatique locale}
+
+La Loi~4 rejette les passe-temps discrétionnaires de Paliers~4 et~5 lorsque $\rho_{\text{human}} > 0{,}70$, mais la maladie, une blessure, un deuil ou une tempête hivernale majeure peuvent temporairement ramener la capacité effective d'un ménage $C_{\text{stewards}} \to 0$ alors même que les planchers non reportables de Niveaux~1 et~2 (abreuvement des animaux, protection contre le gel, dégagement du déversoir d'eaux grises) continuent d'arriver. Dans un système purement isolé, rétrécir $C_{\text{stewards}}$ sous la demande de Niveau~1/2 forcerait tout de même $\rho_{\text{human}} > 1$.
+
+C'est ici que la Pile Souveraine couple l'interface calme locale à l'entraide polycentrique \parencite{kropotkin1902,ostrom2010}. Lorsqu'un gardien active un bouclier prolongé de repos ou de maladie du \emph{Scénario Sigma} ---~ou choisit explicitement \texttt{DELEGATE\_TO\_R1\_COMMONS}~--- la Couche~5 autorise \texttt{col-swarmd} (\texttt{src/daemons/col-swarmd/swarm\_engine.hpp}) à publier une requête d'entraide sans données nominatives à travers les grappes de voisinage adjacentes de l'Anneau~1 (\texttt{cluster:north\_oak\_commons}, \texttt{cluster:creekside\_guild}, \texttt{cluster:sunnyside\_care\_ring}). Les voisins voient apparaître une tournée de \emph{corvée} facultative d'entraide dans leur propre Bassin commun ambiant, bornée par le verrou d'admission $\rho_{\text{human}} \le 0{,}70$ de leur propre grappe et compensée par crédit mutuel bilatéral à somme nulle (\texttt{PairwiseBccChannel}) ou par réciprocité non monétisée de cercle de soin. Selon le théorème~\ref{thm:littles-law-calm}, la fédération en Anneau~1 mutualise temporairement $C_{\text{stewards}}^{\text{R1}} = \sum_{k \in \text{R1}} C_{\text{stewards}}^{(k)}$, rétablissant $\rho_{\text{human}} \ll 0{,}70$ sans jamais relancer ni culpabiliser un résident indisposé.
+
+\subsection{Libération Zéro-Stat et absorption asynchrone des escapades de fin de semaine (\texttt{CCI-3}, \texttt{CCI-6}, \texttt{D4}, \texttt{D5}, \texttt{D8})}
+\label{subsec:zero-stat-liberation-and-weekend-detour}
+
+Les quatre lois d'échelle de la technologie apaisée bornent l'utilisation somatique en régime permanent $\rho_{\text{human}} \le 0{,}70$, mais les dialogues du Conseil de l'Horizon (\emph{L'architecture du temps illimité}, \texttt{D1}--\texttt{D8}) poussent la convivialité un pas décisif plus loin. Tant dans les plateformes de ludification corporatives que dans les jeux de simulation classiques, le progrès est figuré comme un tapis roulant sans fin d'inflation statistique numérique~: «~Débloquez le Niveau~2 de Science culinaire pour $+25\,\%$ de vitesse de cuisson~!~» ou «~Atteignez le Niveau~10 de Menuiserie pour $+15\,\%$ d'avance de défonceuse~!~» Sous le capitalisme de plateforme de Couche~7, de tels tapis roulants statistiques existent pour fabriquer un engagement perpétuel devant l'écran~; dans la réalité physique, on ne peut ordonner à des pois secs ou à une pâte au levain de fermenter $25\,\%$ plus vite sans violer la stœchiométrie.
+
+\subsubsection{Libération Zéro-Stat~: éliminer les interruptions surprises plutôt que gonfler des multiplicateurs de vitesse}
+
+Dans la Pile Souveraine (\texttt{CCI-6}, \texttt{D8}), passer d'une \textbf{flotte récupérée de Couche~7 de Stade~I} (\texttt{kScavengedLayer7Shimmed}) à une \textbf{flotte hybride Droit à la réparation de Stade~II} (\texttt{kRightToRepairHybrid}) puis à une \textbf{flotte collective native à spécification ouverte de Stade~III} (\texttt{kNativeOpenSpec}) ne confère aucun bonus artificiel de vitesse. Un chaudron à induction à spécification ouverte de Stade~III maintient tout de même la soupe aux pois jaunes à $\ge 347\,150\,\mathrm{mK}$ ($74{,}00\,^\circ\mathrm{C}$) pendant l'intégrale exacte de pasteurisation de Bigelow exigée par la microbiologie. À la place, la récompense de la maturation matérielle est la \textbf{Libération Zéro-Stat}~:
+
+\begin{enumerate}
+    \item \textbf{Silence sur le bus de pannes (élimination des interruptions aveugles en plein lot)~:} Au Jour~0, un appareil récupéré de Stade~I muni d'une carte propriétaire noyée dans la résine (\texttt{unscheduled\_fault\_prob\_bp = 350}, soit $3{,}50\,\%$ par cycle) meurt périodiquement en pleine cuisson sans avertissement, lançant une interruption \texttt{SCAVENGED\_L7\_BLIND\_HARDBLOCK} qui arrache la personne à sa concentration d'atelier ou à son repos pour exécuter d'urgence une saga physique de récupération Régime~2. Passer au Stade~II et au Stade~III ($\texttt{unscheduled\_fault\_prob\_bp} \le 5\,\mathrm{bp}$) remplace ces urgences chaotiques en plein lot par une télémétrie continue d'harmoniques de roulement et d'enroulement en Couche~2, permettant à \texttt{col-execd} de placer des \textbf{remplacements métriques préventifs prévisibles de 5~minutes} entre deux vagues de production.
+    \item \textbf{Élimination de l'hémorragie fiduciaire de pièces vers la Couche~7~:} Parce que les rétrofits hybrides de Stade~II et les jumeaux natifs de Stade~III utilisent des cartes RISC-V/STM32 ouvertes, des fixations $\mathrm{M6}$/$\mathrm{M8}$ et des joints fabriqués localement, le tribut externe de pièces détachées (\texttt{ScavengedHardwareTributeEvent}) tombe à zéro cent par année, libérant le ménage de devoir courir après des dollars de Couche~7 juste pour faire tourner sa cuisine ou son atelier.
+    \item \textbf{L'horizon d'interaction de 30~secondes et le \emph{Montage} compositionnel de Dr\_Sofia~:} Le but téléologique de la Couche~6 (\texttt{col-commonsd} + lentilles d'application) et de la Couche~4 (\texttt{col-execd}) est de \textbf{faire sortir l'être humain de l'application et le ramener au foyer physique, au jardin ou à l'atelier en moins de 30~secondes}. En éliminant à la fois les bris surprises en plein lot et la paperasse administrative, la pile libère les heures non surveillées et non structurées de Dr\_Sofia pour le \emph{montage} créatif ---~cette capacité expérimentale constitutionnelle de $1\,500\,\mathrm{bp}$ ($15\,\%$) où s'explorent en paix pains au miso et sarrasin du Québec non commandés, acoustique de lutherie ou embranchements logiciels du \texttt{Scénario Zéro}.
+\end{enumerate}
+
+\subsubsection{Résoudre le problème de l'«~escapade spontanée de fin de semaine~» via la lentille \emph{Le Garde-Manger} et les baux auto-expirants}
+
+Un deuxième test décisif de la Libération Zéro-Stat surgit chaque fois que la spontanéité humaine croise la logistique des denrées périssables (\texttt{CCI-3}, \texttt{D4}, \texttt{D5}). Supposons que quarante ménages de ruelle verte savourent le pain au levain et le pain croûté du samedi matin préparés par la Boulangerie à double boucle du \texttt{Scénario Gamma} (où $N_s = 5$ boulangères et boulangers actifs détiennent une voix de gouvernance $V_i(t) = 1 + R_i(t)$ au sein du nœud boulangerie tandis que $N_p = 500$ voisins émettent des vecteurs de demande sans surveillance). Un vendredi après-midi limpide, un beau soleil d'automne ou une bordée de poudreuse fraîche dans les Laurentides ou les Cantons-de-l'Est inspire la moitié de ces membres à boucler leur sac à dos et à filer spontanément au chalet ou en forêt pour la fin de semaine ---~sans la moindre envie de mettre à jour un agenda numérique ni de répondre à des notifications harcelantes («~Confirmez votre cueillette de pain du samedi d'ici 2~heures ou perdez votre tour~!~»).
+
+Si le calendrier de Couche~4 de la boulangerie reposait sur des engagements hebdomadaires statiques et rigides, vingt miches cuiraient dans un quartier déserté et se dégraderaient en perte de Couche~1~; si le système exigeait une confirmation le vendredi ou scrutait les agendas ou le GPS personnel, il réintroduirait l'anxiété panoptique corporative \parencite{zuboff2019,han2015}. La lentille \emph{Le Garde-Manger} (\texttt{col-commonsd}) et la Couche~4 (\texttt{col-execd}) résolvent le \textbf{problème de l'escapade spontanée de fin de semaine} avec zéro surveillance et zéro notification grâce à un protocole thermodynamique en trois volets~:
+
+\begin{enumerate}
+    \item \textbf{Baux d'intention de cueillette de courte durée et auto-expirants (\texttt{AnonymousAppetiteLeaseV50})~:}
+    Plutôt que d'enchaîner la production boulangère à court terme à des abonnements hebdomadaires figés, la lentille \emph{Le Garde-Manger} émet des trames \texttt{AnonymousAppetiteLeaseV50} dépouillées de DID et authentifiées en anneau BBS+ (\texttt{DemandCommitmentTier::SHORT\_LIVED\_PICKUP\_LEASE}) à travers \texttt{l5\_l6.sock} $\to$ \texttt{l4\_l5.sock} $\to$ \texttt{l3\_l4.sock} uniquement lorsque les cellules de pesée du garde-manger de Couche~2 ou les vérifications de bacs enregistrent un véritable prélèvement de stock domestique sous le seuil de réapprovisionnement. Fait essentiel, chaque bail d'intention de cueillette à court terme porte un horizon borné d'horloge logique hybride de $\texttt{lease\_ttl\_ms} = 43\,200\,000\,\mathrm{ms}$ ($12\,\mathrm{heures}$).
+    \item \textbf{Freinage automatique par escapade (\texttt{auto\_throttled\_by\_detour = 1})~:}
+    Lorsqu'un gardien file spontanément vers les Laurentides ou l'Estrie, les prélèvements physiques sur les étagères de Couche~2 de son logement s'interrompent aussitôt. Comme la réserve domestique reste au-dessus de son déclencheur de tirage ---~et que tout bail de 12~heures antérieur atteint silencieusement \texttt{expiry\_hlc\_ms} sur la roue de minuterie de \texttt{col-storaged} ou bascule $\texttt{auto\_throttled\_by\_detour} = 1$~--- \emph{Le Garde-Manger} freine automatiquement la demande sortante vers la boulangerie. Sur \texttt{l3\_l4.sock}, le \texttt{col-execd} de la boulangerie de quartier voit la demande agrégée de la cohorte du samedi passer doucement de $40$ miches à $20$ miches avant même le début du pointage en masse du vendredi soir, sans aucune lecture d'agenda, aucun pistage GPS et aucune notification poussée.
+    \item \textbf{Partage permanent de surplus avant péremption sur l'Anneau~$R_1$ (\texttt{L3SurplusOffer})~:}
+    Qu'advient-il des denrées périssables déjà présentes dans le réfrigérateur ou le caveau à racines de la personne partie dont la courbe biologique continue de durée de vie d'Arrhenius (\texttt{pantry:expiryHlcMs}) franchira le seuil de risque de gâchis (\texttt{pantry:spoilageHazardBp}) avant lundi soir~? Sans réveiller ni texter le gardien en randonnée ou au chalet, \texttt{col-execd} évalue la règle permanente de Couche~5 pré-ratifiée par le foyer~: dès que $\texttt{auto\_throttled\_by\_detour} == 1$ et qu'un lot non consommé entre dans sa fenêtre de partage avant perte (\texttt{pantry:surplusShareWindowMs}), la Couche~4 publie automatiquement une offre anonyme de surplus en Anneau~$R_1$ (\texttt{L3SurplusOffer}) via \texttt{col-swarmd} vers le casier de cueillette du porche dans la ruelle verte, permettant au Garde-Manger d'un voisin de réclamer le lait frais ou la verdure bien avant qu'ils ne dégradent en compost de Régime~2.
+\end{enumerate}
+
+\begin{lstlisting}[language=C++, label={lst:pantry-weekend-detour-v50}, caption={Bail sans surveillance \texttt{AnonymousAppetiteLeaseV50} ($64\,\mathrm{o}$) et absorption d'escapade par \texttt{L3SurplusOffer} avant péremption en Couche~3/4 (\texttt{CCI-3}, \texttt{D4}, \texttt{D5}).}]
+namespace collective::l3 {
+
+enum class DemandCommitmentTier : uint8_t {
+    AMBIENT_TASTE_AFFINITY     = 0, // Preference saisonniere souple (prevision non contraignante)
+    SHORT_LIVED_PICKUP_LEASE   = 1, // Bail ferme court terme du Garde-Manger (expiration 12 h)
+    MONTAGE_TASTE_FEEDBACK     = 2  // Appreciation anonyme facultative post-cueillette (15 %)
+};
+
+struct alignas(64) AnonymousAppetiteLeaseV50 {
+    uint64_t lease_nonce_hash{0ULL};       // [0..7]   Jeton PRF de bail non reliables
+    uint64_t target_need_cid_prefix{0ULL}; // [8..15]  ex. need:sourdough_rye / need:pea_soup
+    uint64_t issued_hlc_ms{0ULL};          // [16..23] Horodatage d'emission (HLC ms)
+    uint64_t expiry_hlc_ms{0ULL};          // [24..31] Auto-expiration (lease_ttl_ms = 43 200 000 [12 h])
+    uint64_t zk_ring_membership_tag{0ULL}; // [32..39] Verifie voisin R1 valide sans DID
+    uint32_t requested_mass_mg{0U};        // [40..43] Masse de portion demandee en milligrammes
+    uint32_t allergen_exclusion_mask{0U};  // [44..47] Masque de disjonction anaphylactique BBS+
+    uint16_t taste_affinity_bp{5000U};     // [48..49] Resonance gustative 0..10000 bp
+    uint16_t target_cohort_zone_id{1U};    // [50..51] Grappe de porche de livraison de quartier
+    DemandCommitmentTier tier{DemandCommitmentTier::SHORT_LIVED_PICKUP_LEASE}; // [52] (1 o)
+    uint8_t  auto_throttled_by_detour{0U}; // [53]     1 si consommation L2 du Garde-Manger en pause
+    uint8_t  quality_flags{0x02U};         // [54]     0x02=RacineMaterielle, 0x01=Simule
+    uint8_t  reserved_pad[9]{0U};          // [55..63] Bourrage explicite ligne de cache (9 o)
+};
+static_assert(sizeof(AnonymousAppetiteLeaseV50) == 64,
+              "AnonymousAppetiteLeaseV50 must occupy exactly 1 cache line (64 bytes).");
+
+struct alignas(8) L3SurplusOffer {
+    uint64_t offer_nonce_hash{0ULL};       // Jeton anonyme de casier de porche R1
+    uint64_t stock_lot_cid_prefix{0ULL};   // Lot perissable approchant sa fenetre TTL Arrhenius
+    uint64_t expiry_hlc_ms{0ULL};          // Seuil de duree de vie biologique (pantry:expiryHlcMs)
+    uint32_t available_mass_mg{0U};        // Masse excedentaire offerte aux pairs R1 (mg)
+    uint16_t spoilage_hazard_bp{0U};       // Risque Arrhenius actuel [0..10000] bp
+    uint16_t pickup_porch_zone_id{1U};     // Coordonnee du casier de quartier R1
+};
+static_assert(sizeof(L3SurplusOffer) == 32, "L3SurplusOffer must be 32 bytes.");
+
+} // namespace collective::l3
+\end{lstlisting}
+
+En unissant le tirage volontaire aveuglé par DID, le filtrage qualitatif des ressentis de 1 à 5, les boucliers somatiques de repos, les plafonds acoustiques scalaires en bordure, le délestage polycentrique des soins sur l'Anneau~1, les quatre lois d'échelle de la technologie apaisée, la Libération Zéro-Stat et l'absorption asynchrone des escapades de fin de semaine, la Couche~4 prouve que l'orchestration déterministe de calibre industriel et la convivialité humaine paisible ne s'opposent nullement. Bien au contraire, c'est précisément parce que la machine suit de façon déterministe chaque milligramme, chaque microjoule et chaque précondition en arrière-plan que l'être humain est libéré pour habiter le premier plan en paix. Ayant établi les invariants tournés vers l'humain de la Couche~4, le chapitre~\ref{ch:oasis-council} se tourne vers le canari actif Oasis (\texttt{Layer 1b}) en logiciel-dans-la-boucle sur le Lot~402 ---~auditant à la fois ses six percées d'ingénierie opérationnelles et les sept plafonds d'exécution ciblés pour l'évolution du prochain cycle.

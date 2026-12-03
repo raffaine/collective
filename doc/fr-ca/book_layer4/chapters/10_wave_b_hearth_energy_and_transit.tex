@@ -1,0 +1,374 @@
+\chapter{Vague B : Le c{\oe}ur métabolique --- Foyer, atelier solaire et logistique (\texttt{Gamma}, \texttt{Alpha}, \texttt{Beta})}
+\label{ch:wave-b}
+
+\epigraph{Tout organisme vivant et tout établissement humain ne persiste qu'en puisant dans un flux continu d'exergie solaire à faible entropie, en tissant la matière à travers des boucles biogéochimiques fermées avant de restituer une chaleur dégradée vers le ciel.}{--- \textcite{georgescu1971}}
+
+\section{Métabolisme thermodynamique de l'établissement}
+\label{sec:wave-b-intro}
+
+Une fois que la Vague A a établi la vérification binaire autopoïétique (\texttt{Zero}), la genèse matérielle et de gardiennage sur table rase (\texttt{Tau}) et la cadence anti-épuisement du système nerveux (\texttt{Sigma}), la \textbf{Vague B} donne vie à l'établissement physique dans la biorégion du Saint-Laurent en retirant dès le premier jour les chaînes d'épicerie extractives, les monopoles électriques fossiles, la fabrication consumériste à obsolescence programmée et les flottes de livraison monopolisées par les plateformes \parencite{odum1971,raworth2017}. La Vague B couple trois scénarios à haute densité en un seul moteur métabolique fermé, ancré dans les hivers de Montréal Grise à $-25^\circ\mathrm{C}$ et la mémoire collective du Grand Verglas de janvier 1998 : le \textbf{Scénario Gamma} (\textit{La cuisine des communs à six piliers et les sols vivants nordiques}), le \textbf{Scénario Alpha} (\textit{Micro-réseau solaire $48\,\mathrm{V}$ CC, cascade d'exergie et laboratoire de fabrication distribué}), et le \textbf{Scénario Beta} (\textit{Routage CVRP de triporteurs cargos électriques et cinq artères de transit biorégional}).
+
+Au sein de \texttt{col-execd}, la Vague B démontre pourquoi un véritable n{\oe}ud souverain doit exécuter des centaines d'instances simultanées de flux BPMN~2.0 par grappe tout en gardant la charge cognitive humaine calme et posée \parencite{vanderaalst1998application,weiser1996calm}. Une planche de jardin maraîcher sous serre solaire passive ne peut être cadencée uniquement par des minuteries d'horloge murale ; elle intègre des degrés-secondes biologiques photothermiques adaptés à la saison courte du Québec. Une marmite de soupe aux pois jaunes qui mijote ne peut pas être annulée par retour arrière comme une ligne de base de données infonuagique ; si l'alimentation chute jusque dans la zone de danger bactérien lors d'une panne de givre, \texttt{col-execd} doit exécuter une saga de récupération vers l'avant conforme au deuxième principe de la thermodynamique qui conserve $10\,000\,\mathrm{bp}$ de masse organique par bioconversion d'insectes ou compostage thermophile \parencite{garciamolina1987sagas}. Une fraiseuse CNC d'atelier dans une ruelle verte de Rosemont ne peut pas réserver une broche si cela prive de chaleur une thermopompe R290 grand froid d'une garderie coopérative ou provoque un interblocage avec la réservation d'échange de batterie d'un triporteur cargo d'un n{\oe}ud voisin \parencite{coffman1971deadlocks}.
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    >=Stealth,
+    node distance=1.2cm and 1.5cm,
+    dombox/.style={draw=black!80, rounded corners=3pt, thick, fill=gray!5, inner sep=7pt, minimum width=4.2cm, minimum height=4.5cm},
+    pill/.style={draw=blue!65!black, rounded corners=2pt, fill=blue!5, font=\scriptsize, align=center, minimum width=3.75cm, inner sep=3.5pt},
+    somp/.style={draw=teal!70!black, rounded corners=2pt, fill=teal!6, font=\scriptsize, align=center, minimum width=3.75cm, inner sep=3.5pt},
+    edgelbl/.style={font=\scriptsize\ttfamily, fill=white, inner sep=1.5pt}
+]
+    % Alpha Box
+    \node[dombox] (alpha) {};
+    \node[anchor=north, font=\footnotesize\bfseries] at ($(alpha.north)+(0,-0.12)$) {Scénario Alpha (Solaire \& Atelier)};
+    \node[pill] (a1) at ($(alpha.north)+(0,-0.95)$) {MPPT 48V $\mathrm{LiFePO_4}$/Na-ion\\ \& délestage 5 paliers \texttt{SoC\_bp}};
+    \node[pill] (a2) at ($(alpha.north)+(0,-2.05)$) {Cascade thermique 4 étages\\($800\,\mathrm{K} \to 340\,\mathrm{K} \to 315\,\mathrm{K}$)};
+    \node[somp] (a3) at ($(alpha.north)+(0,-3.15)$) {Cadenassage LOTO lexicographique\\CNC/soudeuse \& DAG BOM récursif};
+    \node[pill] (a4) at ($(alpha.north)+(0,-4.05)$) {Saga de calibration post-tâche};
+
+    % Gamma Box
+    \node[dombox, right=1.15cm of alpha] (gamma) {};
+    \node[anchor=north, font=\footnotesize\bfseries] at ($(gamma.north)+(0,-0.12)$) {Scénario Gamma (96+ flux)};
+    \node[pill] (g1) at ($(gamma.north)+(0,-0.95)$) {Piliers 1--2 : GDD photothermique,\\irrigation \texttt{vwc\_bp} \& poulaillers};
+    \node[pill] (g2) at ($(gamma.north)+(0,-2.05)$) {Piliers 3--4 : Autoclave Bigelow $F_0$,\\ $\mathrm{mpH} \le 4600$ \& fermentations 21\,j};
+    \node[somp] (g3) at ($(gamma.north)+(0,-3.15)$) {Pilier 5 : Porte allergènes BBS+\\ \& portions gamelles $B_{\mathrm{baseline}}$};
+    \node[pill] (g4) at ($(gamma.north)+(0,-4.05)$) {Pilier 6 : BSFL \& retour \texttt{Mu}};
+
+    % Beta Box
+    \node[dombox, right=1.15cm of gamma] (beta) {};
+    \node[anchor=north, font=\footnotesize\bfseries] at ($(beta.north)+(0,-0.12)$) {Scénario Beta (5 artères)};
+    \node[pill] (b1) at ($(beta.north)+(0,-0.95)$) {Solveur entier WASM \texttt{CVRP}\\($\eta_{\mathrm{route}} \ge 6000\,\mathrm{bp}$)};
+    \node[pill] (b2) at ($(beta.north)+(0,-2.05)$) {Baux d'échange 48V en dépôt\\ \& chaîne thermique des bacs};
+    \node[somp] (b3) at ($(beta.north)+(0,-3.15)$) {HTLC BPVP multi-sauts\\(tournées $A \to B \to C$)};
+    \node[pill] (b4) at ($(beta.north)+(0,-4.05)$) {HVDC 380V, RPZ \& mulet DTN};
+
+    % Inter-domain couplings
+    \draw[->, thick, orange!80!black] (a1.east) -- node[edgelbl, above] {exergie} (g1.west);
+    \draw[->, thick, red!75!black] (a2.east) -- node[edgelbl, above] {PEX} (g2.west);
+    \draw[->, thick, blue!75!black] (g3.east) -- node[edgelbl, above] {gamelles} (b2.west);
+    \draw[<->, thick, purple!75!black] (a3.south) to[bend right=18] node[edgelbl, below] {\texttt{YIELD\_UPWARD\_L5} sous-commandes BOM + \texttt{FreightCourierIntent}} (b3.south);
+\end{tikzpicture}%
+}
+\caption{Chorégraphie métabolique fermée de la Vague B au sein de \texttt{col-execd}, reliant les paliers d'exergie solaire et nomenclatures récursives de machines-outils du Scénario Alpha, le réseau nourricier à six piliers du Scénario Gamma, ainsi que le transit CVRP entier et les cinq artères de distribution du Scénario Beta.}
+\label{fig:wave-b-metabolic-loop}
+\end{figure}
+
+% ==========================================================================
+\section{Scénario Gamma : La cuisine des communs à six piliers et les sols vivants (\texttt{SCN-GAMMA-KITCH})}
+\label{sec:wave-b-gamma}
+
+Le Scénario Gamma unifie la culture agroécologique nordique, le petit élevage en rotation, la biosynthèse microbienne en acier inoxydable réutilisable, la chimie culinaire inorganique, la conservation thermique et acide des aliments dans l'esprit des cuisines collectives sans but lucratif du \textbf{Regroupement des cuisines collectives du Québec (\texttt{RCCQ})} et des \textbf{Fermiers de famille}, la table commune du Foyer et la récupération en boucle fermée des nutriments par insectes et compost, sous une seule garantie constitutionnelle : une alimentation nourrissante constitue un droit inconditionnel d'appartenance vivante ($B_{\mathrm{baseline}}$) ancré dans l'Anneau de confiance $R_0$, sans aucune tarification des repas, sans extraction de plateforme et avec une fermeture des boucles du phosphore et de l'azote $> 9500\,\mathrm{bp}$ ($95\,\%$), dans le plein respect de la distinction du \textbf{\texttt{MAPAQ}} (\textit{Loi sur les produits alimentaires}, \texttt{RLRQ, c.~P-29}) entre partage mutuel non marchand et mise en marché commerciale.
+
+\subsection{Chorégraphie multi-flux : 96 flux concurrents dans une grappe de Stade 2}
+
+Pour saisir pourquoi \texttt{col-execd} évince l'état du domaine vers la Couche 3 (\texttt{col-storaged}) indexée par \texttt{(scope\_entity\_id, prop\_hash)} plutôt que de figer des verrous d'instance unique, prenons l'exemple d'une \textbf{grappe Foyer et jardin maraîcher de Stade 2} typique d'un îlot montréalais nourrissant 60 à 90 voisins (inspirée d'un triplex coopératif ou d'une cuisine communautaire de Rosemont--La Petite-Patrie ou de Verdun). À n'importe quel battement de $10\,\mathrm{Hz}$ à midi, \texttt{col-execd} supervise simultanément \textbf{96 instances concurrentes de flux Scénario Gamma} réparties sur l'ensemble des six piliers --- tout en ne soumettant aux gardiens et gardiennes que 3 à 5 rondes somatiques calmes et spatialement regroupées par quart :
+\begin{enumerate}
+    \item \textbf{Pilier 1 --- Sols vivants nordiques et cohortes de cultivars échelonnées (36 instances) :}
+    Vingt-huit planches surélevées échelonnées, caveaux à racines et couloirs de serres solaires passives à mur thermique paramétrés via \texttt{fabaceae\_cultivars.jsonld} (pois secs du Québec en guilde \textit{Fabaceae}) et des ontologies de racines et brassicacées (\texttt{wf.gamma.cultivar\_cohort}), plus huit blocs de fructification de champignons (\textit{Pleurotus}, \textit{Lentinula}) sur bran de scie pasteurisé de feuillus laurentiens valorisant la lignocellulose des Scénarios Alpha et Eta. Des jetons autonomes surveillent l'humidité du sol (\texttt{vwc\_bp}) et le chauffage hydronique en zone racinaire ($293\,150\text{--}298\,150\,\mathrm{mK}$), regroupant l'entretien humain en une seule marche matinale au jardin.
+    \item \textbf{Pilier 2 --- Petit élevage, pollinisateurs et aquaponie (10 instances) :}
+    Quatre suivis de rotation en sylvopâturage meneur-suiveur pour chèvres et volailles (\texttt{wf.gamma.pasture\_rotation}), deux verrouillages solaires automatisés de trappes de poulailler à l'aube et au crépuscule (\texttt{wf.gamma.coop\_door\_envelope}), deux boucles de biofiltre de nitrification aquaponique en circuit fermé, et deux moniteurs thermiques de ruchers d'hivernage.
+    \item \textbf{Pilier 3 --- Foyer thermique, biosynthèse et chimie inorganique (14 instances) :}
+    Quatre marmites à induction pour la soupe aux pois jaunes québécoise (sans viande industrielle, carottes et oignons de conservation en caveau, sarriette) et bouillons de collagène sur $86\,400\,000\,\mathrm{ms}$ ($24\text{ heures}$) (\texttt{wf.gamma.thermal\_hearth}), trois autoclaves de pasteurisation laitière HTST et de mise en conserve sous pression conformes aux guides sanitaires du \texttt{MAPAQ}, quatre cuves réutilisables en acier inoxydable \texttt{316L} de fermentation de précision et de protéines unicellulaires oxydant $\mathrm{H_2}$ (\textit{Cupriavidus necator}) sur surplus solaire, ainsi que trois lots de chimie culinaire inorganique (cristallisation fractionnée de sel marin $\mathrm{NaCl}$ et \textit{nigari} $\mathrm{MgCl_2}$ à $1214\text{--}1250\,\mathrm{mg/mL}$ et trempage de nixtamalisation \textit{masa} à la chaux $\mathrm{Ca(OH)_2}$ calcinée au four du Scénario Theta à $363\,150\,\mathrm{mK}$, $\mathrm{pH} \approx 12\,400\,\mathrm{mpH}$).
+    \item \textbf{Pilier 4 --- Lactofermentation de 21 jours et affinage en caveau (18 instances) :}
+    Douze cruches anaérobies en grès échelonnées sur $1\,814\,400\,000\,\mathrm{ms}$ ($21\text{ jours}$) pour choux, carottes, courges et récoltes d'automne (\texttt{wf.gamma.lacto\_ferment\_21d}) ainsi que six lots souterrains d'affinage de fromages, de koji et de miso maintenus en caveau frais à $284\,150\,\mathrm{mK}$ ($11^\circ\mathrm{C}$) et $8500\,\mathrm{bp}$ d'humidité relative.
+    \item \textbf{Pilier 5 --- Arrêt strict allergènes et mise en gamelles inconditionnelle (10 instances) :}
+    Deux flux de service familial $R_0$ au Foyer et huit banques de casiers réfrigérés ($275\,150\text{--}277\,150\,\mathrm{mK}$) et maintenus au chaud ($\ge 336\,150\,\mathrm{mK}$) pour \textbf{gamelles thermiques en inox} à puce NFC desservant les gardiens et gardiennes de quart de nuit (\texttt{Chi}) et les ménages en post-partum (\texttt{Delta}).
+    \item \textbf{Pilier 6 --- Bioconversion par mouches soldats noires et retour au compost (8 instances) :}
+    Cinq plateaux de bioconversion de 14 jours de larves de mouches soldats noires (\textit{Hermetia illucens}, BSFL) transformant les parures fraîches de légumes en moulée à $4200\,\mathrm{bp}$ de protéines pour poules et truites ainsi qu'en frass chitineux de jardin, une boucle de calcination d'os et de coquilles d'{\oe}ufs en hydroxyapatite calcique, et deux pipelines \texttt{CompostRoutingIntent} alimentant les tambours thermophiles du Scénario Mu.
+\end{enumerate}
+
+\subsection{Invariants SI à virgule fixe, léthalité de Bigelow et sagas de récupération}
+
+En résolvant le Plafond \#3 des prototypes du chapitre~8, \texttt{col-execd} élimine toute virgule flottante et toute «~biologie fantôme~» sur horloge murale hors de la Couche 4. La maturité phénologique des cultures au Pilier 1 est intégrée en Couche 1b et Couche 2 sous forme de \textbf{degrés-secondes de croissance} photothermiques en entiers exacts (\texttt{thermal\_time\_mks}, en millikelvins-secondes au-dessus du seuil de base $T_{\mathrm{base\_mk}}$ du cultivar) via un accumulateur euclidien 64 bits à report de reste (\texttt{growth\_sub\_accum}), tandis que les vannes d'irrigation fonctionnent de façon autonome en Couche 2 sous des baux matériels \texttt{ActuationEnvelopeV1} de 64 octets à hystérésis de Schmitt ($\mathtt{vwc\_bp} \in [\mathtt{target\_min\_vwc\_bp}, \mathtt{target\_opt\_vwc\_bp}]$). Au Pilier 2, la Couche 3 impose l'\textbf{Invariant de non-compétition trophique} : $0\,\mathrm{mg}$ de céréales ou légumineuses comestibles par l'humain ne peuvent être alloués au bétail dès que les réserves de l'établissement passent sous $B_{\mathrm{baseline}} + F_{\mathrm{eco}}$, et les enclos en rotation imposent un repos minimal $\Delta t_{\mathrm{rest}} \ge 2\,592\,000\,000\,\mathrm{ms}$ ($30\text{ jours}$).
+
+La salubrité alimentaire à travers les Piliers 3, 4 et 5 repose sur la \textbf{léthalité thermique de Bigelow} en entiers quadratiques par morceaux \parencite{bigelow1921thermal}, sur des portes d'acidification anaérobie et sur des verrouillages cryptographiques à divulgation nulle de connaissance pour les allergènes \parencite{camenisch2004signature}.
+
+\begin{invariant}[Réinitialisation de zone de danger Bigelow, acidification et arrêt strict allergènes ZKP]
+\label{inv:gamma-haccp}
+Soit $T_{\mathrm{core\_mk}}(t)$ la température interne de la cuve de cuisson, de pasteurisation ou de mise en conserve échantillonnée chaque $\Delta t = 1000\,\mathrm{ms}$. La libération culinaire et l'alimentation du loquet du garde-manger intelligent exigent :
+{\footnotesize
+\begin{align}
+    &\text{(Réinit.\ zone danger)} && T_{\mathrm{core\_mk}}(t) \in [277\,150,\, 333\,150] \;\land\; F_{0,\mathrm{ms}}(t) < F_{0,\mathrm{req}} \implies F_{0,\mathrm{ms}}(t^+) = 0, \label{eq:gamma-reset}\\
+    &\text{(Thermique / Autoclave)} && F_{0,\mathrm{ms}} \ge F_{0,\mathrm{req}} \;\big(\text{HTST } T \ge 345\,150\,\mathrm{mK}\text{ / }15\,\mathrm{s};\;\text{volaille } \ge 347\,150\,\mathrm{mK}\big), \label{eq:gamma-bigelow}\\
+    &\text{(Acidité botulisme)} && \text{Lot stable à temp.\ ambiante} \implies \mathrm{pH}_{\mathrm{mph}} \le 4600 \;\lor\; F_{0,\mathrm{retort\_ms}} \ge 180\,000, \label{eq:gamma-ph}\\
+    &\text{(Allergènes \& Prix)} && \mathrm{Verify}_{\mathrm{BBS+}}\!\big(\pi_{\mathrm{diet}}, \mathrm{MerkleRoot}_{\mathrm{ingr}}\big) = 1 \;\land\; P_{\mathrm{meal\_price}} = 0. \label{eq:gamma-allergen}
+\end{align}
+}
+Si le séjour cumulé dans la zone de danger bactérien $[277\,150, 333\,150]\,\mathrm{mK}$ dépasse $\Delta t_{\mathrm{dz}} > 7\,200\,000\,\mathrm{ms}$ ($120\text{ minutes}$) sans satisfaire l'équation~\eqref{eq:gamma-bigelow} ou \eqref{eq:gamma-ph}, une minuterie frontière BPMN interruptive déclenche \texttt{DangerZoneAbort}.
+\end{invariant}
+
+L'équation~\eqref{eq:gamma-reset} élimine le risque subtil de non-réinitialisation où un mijotage interrompu pourrait cumuler des intervalles tièdes disjoints lors d'un creux d'alimentation en zone de danger. L'équation~\eqref{eq:gamma-allergen} garantit deux principes constitutionnels au casier à gamelles : premièrement, un allergène incompatible ou une exclusion alimentaire éthique bloque mathématiquement le déverrouillage du solénoïde par preuve \texttt{BBS+} anonyme sans jamais exposer de dossier médical ; deuxièmement, les repas ne portent jamais de jetons, de rabais dynamiques de péremption ni de rationnement tarifé par surestarie. Lorsque \texttt{DangerZoneAbort} se déclenche en \textbf{Régime 2} ($t \ge t_{\mathrm{actuate}}$), un retour arrière infonuagique est physiquement impossible ; à la place, \texttt{col-execd} verrouille le loquet de consommation humaine et exécute \texttt{wf.gamma.physical\_salvage\_saga}, conservant $10\,000\,\mathrm{bp}$ de la masse en milligrammes en acheminant les parures de préparation intactes vers les plateaux BSFL du Pilier 6 et le contenu avarié de la cuve par \texttt{sig:gamma.salvage\_to\_mu} vers l'éradication thermophile des pathogènes du Scénario Mu ($\ge 328\,150\,\mathrm{mK}$).
+
+\begin{lstlisting}[language=C++,caption={Intégration entière de léthalité Bigelow avec réinitialisation obligatoire en zone de danger et arrêt ZKP allergènes.},label={lst:gamma-bigelow-gate}]
+struct alignas(8) GammaVesselSafetyRegisters {
+    uint64_t batch_mass_mg;             // Masse conservee 10000 bp (repas ou recuperation Mu)
+    uint32_t core_temp_mk;              // 347150 mK = 74 degC ; 394150 mK = 121 degC
+    uint32_t accumulated_f0_ms;         // Millisecondes equivalentes de letalite
+    uint32_t required_f0_ms;            // Cible reduction 7-log / 12-log des pathogenes
+    uint32_t danger_zone_elapsed_ms;    // Temps cumule dans [277150, 333150] mK
+    uint16_t batch_acidity_mph;         // Porte botulisme <= 4600 mpH si non autoclave
+    uint8_t  bbs_allergen_zkp_clear;    // 1 = zero chevauchement avec exclusions du receveur
+    uint8_t  salvage_routed_to_mu;      // 1 = loquet consommateur verrouille, route vers compost
+};
+
+inline bool StepGammaVesselHaccp1Hz(GammaVesselSafetyRegisters& v, uint32_t rate_f0_ms_per_s) noexcept {
+    if (v.salvage_routed_to_mu != 0u) return false;
+    if (v.core_temp_mk >= 277150u && v.core_temp_mk <= 333150u) {
+        if (v.accumulated_f0_ms < v.required_f0_ms) {
+            v.accumulated_f0_ms = 0u; // Reinitialisation obligatoire sur baisse en zone de danger !
+        }
+        v.danger_zone_elapsed_ms += 1000u;
+        if (v.danger_zone_elapsed_ms > 7200000u && v.batch_acidity_mph > 4600u) {
+            v.salvage_routed_to_mu = 1u; // Declenche la recuperation physique vers l'avant (Regime 2)
+            return false;
+        }
+    } else if (v.core_temp_mk > 333150u) {
+        v.accumulated_f0_ms += rate_f0_ms_per_s;
+    }
+    return (v.accumulated_f0_ms >= v.required_f0_ms) && (v.bbs_allergen_zkp_clear == 1u);
+}
+\end{lstlisting}
+
+\subsection{Contrats de connecteurs bilatéraux (\texttt{l3\_l4.sock} et \texttt{l4\_l5.sock})}
+
+Vers le bas sur \texttt{l3\_l4.sock}, \texttt{col-execd} lit \texttt{gamma:bed:<id>:thermal\_time\_mks} et \texttt{vwc\_bp}, écrit des baux \texttt{ActuationEnvelopeV1} de 64 octets pour l'irrigation et les portes solaires de poulailler, acquiert des verrous lexicographiques sur les plaques à induction et les cuves \texttt{316L}, vérifie \texttt{Curtailment\_Surplus\_Flag} ($\mathrm{SoC} \ge 9800\,\mathrm{bp}$) avant d'alimenter les électrolyseurs $\mathrm{H_2}$ des protéines solaires, et compense les échanges spécialisés inter-n{\oe}uds (sel marin $\mathrm{NaCl}$/\textit{nigari} côtier du Bas-Saint-Laurent ou de Gaspésie, fromage vieilli des Cantons-de-l'Est, sirop d'érable de Montérégie, \textit{masa} nixtamalisée) sur des canaux bilatéraux à somme nulle (\texttt{BCC}) et des contrats HTLC chaînés tout en gardant tous les repas domestiques strictement non monétisés. Vers le haut sur \texttt{l4\_l5.sock}, \texttt{col-execd} vérifie le plafond de surplus d'exportation $Q_{\mathrm{avail}} = \max(0, Q_{\mathrm{inv}} - F_{\mathrm{eco}} - B_{\mathrm{baseline}})$, applique les vetos \texttt{Dietary\_And\_Husbandry\_Charter} du n{\oe}ud (sanctuaire végétalien, végétarien ou sylvopastoral), contrôle les preuves anaphylactiques \texttt{BBS+} et émet \texttt{YIELD\_UPWARD\_L5} lors de déficits en oligo-éléments inorganiques (\texttt{KI}, $\mathrm{NaCl}$).
+
+\subsection{\emph{Le Garde-Manger} contre \emph{La Boulangerie / Le Foyer}, boulangerie à double boucle et répartition 85/15 en \emph{montage} (\texttt{D4}, \texttt{D5})}
+\label{sec:gamma-dual-loop-bakery}
+
+Une contribution architecturale majeure du Conseil de l'Horizon v3.2 (\texttt{D4}, \texttt{D5}) réside dans la séparation thermodynamique et constitutionnelle entre la consommation périssable du ménage --- \emph{\textbf{Le Garde-Manger}} --- et la production culinaire communale --- \emph{\textbf{La Lentille d'atelier de La Boulangerie / Le Foyer}} --- servies par le démon sémantique local de Couche~6 (\texttt{col-commonsd} + \texttt{col-gatewayd}) :
+
+\begin{enumerate}
+    \item \textbf{Séparation thermodynamique entre \emph{Le Garde-Manger} et \emph{La Boulangerie / Le Foyer} :}
+    Regrouper un réfrigérateur domestique et une boulangerie coopérative de quartier sous une même «~interface d'inventaire~» générique occulte deux dynamiques physiques distinctes. \emph{\textbf{Le Garde-Manger}} est une \textbf{lentille d'entropie biologique périssable} : il intègre des courbes continues d'altération temps-température d'Arrhenius ($T(t)$ en $\mathrm{mK} \cdot \mathrm{ms}$ sur des fenêtres de chaîne du froid de $275\,150\text{--}277\,150\,\mathrm{mK}$), suit les taux d'écoulement des réserves locales (\texttt{pantry:drawdownRateMgPerDay}) et résout le \textbf{problème du détour spontané de fin de semaine} sans aucune surveillance. Imaginons quarante voisins qui manifestent une préférence ambiante pour le pain croûté au levain du samedi (\texttt{CrispyFluffyFrenchBreadRecipeV50}, farine de blé biologique du Québec), et qu'un matin ensoleillé d'automne en incite la moitié à filer spontanément randonner dans les Laurentides ou en Estrie. Sous les applications de Couche~7, le système cuit vingt miches gaspillées ou harcèle les citoyens par des notifications de confirmation dès le vendredi. Dans Le Collectif, la production à court terme est pilotée par des baux d'intention de ramassage courts et à expiration automatique en Couche~3 (\texttt{AnonymousAppetiteLeaseV50}, \texttt{lease\_ttl\_ms = 43,200,000} [$12\text{ heures}$]) émis uniquement lorsque les capteurs de charge des tablettes ou du frigo de Couche~2 franchissent leur seuil de réapprovisionnement. Quand une résidente part dans les Laurentides, la consommation locale de Couche~2 se met en pause, les baux non renouvelés expirent silencieusement à \texttt{expiry\_hlc\_ms} et \emph{Le Garde-Manger} réduit la demande sortante \textbf{sans aucune inspection d'agenda, sans suivi GPS et sans alerte insistante} --- tout en publiant automatiquement des offres de surplus entre voisins avant péremption (\texttt{L3SurplusOffer}) si des verdures fraîches ou du lait approchent de leur plafond TTL d'Arrhenius pendant l'absence du gardien.
+
+    \item \textbf{L'architecture de boulangerie à double boucle ($N_s$ gouvernance de métier contre $N_p$ demande sans surveillance) :}
+    Une boulangerie de quartier échoue si $N_p = 500$ mangeurs de pain externes votent sur l'hydratation du levain, l'horaire de préchauffage des fours ou l'ergonomie des quarts de travail, tout autant qu'elle échoue si $N_s = 5$ boulangers devinent la fournée du lendemain à l'aveuglette \parencite{ostrom1990}. Le Scénario Gamma résout cette tension par deux boucles cybernétiques strictement découplées :
+    \begin{itemize}
+        \item \emph{Boucle 1 (Gouvernance des membres du n{\oe}ud, $N_s$) :} Le poids de vote constitutionnel $V_i(t) = B + R_i(t) = 1 + R_i(t)$ ($V_{i,\mathrm{bp}}(t) = 10\,000 + R_{i,\mathrm{bp}}(t)$) au sein du noyau \texttt{col-kmsd} de la Guilde des boulangers est strictement circonscrit aux $N_s$ membres-boulangers actifs de ce n{\oe}ud (\texttt{NodeMemberVoiceStateV50}). Les consommateurs de pain externes ($N_p$) ne détiennent jamais de droit de vote dans la constitution opérationnelle de la boulangerie (même si tous les résidents co-localisés détiennent $B=1$ au sein de l'\textbf{Hyperviseur de n{\oe}ud enveloppant} de rue ou d'immeuble pour régir l'acoustique nocturne à 03~h~00 \texttt{max\_acoustic\_cb} et les rejets thermiques de cheminée \texttt{max\_thermal\_delta\_mk}).
+        \item \emph{Boucle 2 (Demande sans surveillance et validation physique, $N_p \to \mathrm{L3} \to \mathrm{L4}$) :}
+        Les citoyens consignent leurs rythmes alimentaires et affinités de saveurs localement dans \emph{Le Garde-Manger} ; leur \texttt{col-kmsd} local retire tout DID personnel au moyen d'une preuve à divulgation nulle d'appartenance en anneau \texttt{BBS+} \parencite{camenisch2004signature} avant que le \texttt{col-execd} local ne publie un vecteur \texttt{AnonymousAppetiteLeaseV50} de 64 octets vers la Couche~3 (\texttt{col-storaged}). Le \texttt{col-execd} de la boulangerie fusionne la carte météo anonyme d'appétit de cohorte qui en résulte avec les compteurs physiques en wattheures des fours de Couche~2 (\texttt{uJ}), les sondes de température à c{\oe}ur (\texttt{mK}) et les capteurs de charge de retrait sur les étagères (\texttt{mg}).
+    \end{itemize}
+
+    \item \textbf{La répartition d'horaire 85\,\% de denrées de base vérifiées / 15\,\% de \emph{montage} compositionnel :}
+    Afin d'éviter que l'appariement de la demande piloté par les données ne réduise les boulangers à des commis mécaniques d'exécution de commandes, le Pilier~I (\texttt{collective:SurfaceAllocationPolicy}) de la charte du Foyer du Scénario Gamma partitionne la capacité des fours et marmites de \texttt{col-execd} en deux bandes constitutionnelles :
+    \begin{equation}
+    \begin{aligned}
+        \mathtt{hearth:stapleAllocationBp} &= 8\,500\,\mathrm{bp}\;(85\,\%), \\
+        \mathtt{hearth:montageAllocationBp} &= 1\,500\,\mathrm{bp}\;(15\,\%).
+    \end{aligned}
+        \label{eq:gamma-85-15-montage}
+    \end{equation}
+    Quatre-vingt-cinq pour cent des créneaux de lots en Couche~4 répondent aux denrées de base vérifiées du quartier (pain croûté de campagne au levain, seigle aux graines, variante sans gluten sarrasin/psyllium, gamelles de base de soupe aux pois jaunes), tandis que quinze pour cent sont constitutionnellement réservés au \textbf{\emph{montage} compositionnel de Dr\_Sofia} --- des créations culinaires non sollicitées comme des pains au sarrasin et miso rôti ou des fougasses au romarin et fermentation sauvage. Personne n'a eu à faire de requête préalable pour la miche surprise ; les capteurs de charge de l'étagère de retrait en Couche~2 et les notes anonymes optionnelles \texttt{MONTAGE\_TASTE\_FEEDBACK} en Couche~6 indiquent aussitôt à la guilde si l'expérience a trouvé preneur et mérite d'être promue en créneau permanent de denrée de base en Couche~4.
+\end{enumerate}
+
+Le listage~\ref{lst:anonymous-appetite-lease-v50} présente le contrat binaire C++20 ratifié de 64 octets aligné sur ligne de cache (\texttt{AnonymousAppetiteLeaseV50}) partagé entre \texttt{col-execd} et \texttt{col-storaged}.
+
+\begin{lstlisting}[language=C++,label={lst:anonymous-appetite-lease-v50},caption={Bail de demande d'appétit de cohorte en Couche~3 sans surveillance et à expiration automatique sur 64 octets (\texttt{AnonymousAppetiteLeaseV50}) pour la boulangerie à double boucle.}]
+namespace collective::l3 {
+
+enum class DemandCommitmentTier : uint8_t {
+    AMBIENT_TASTE_AFFINITY     = 0, // Preference saisonniere souple (prevision non contraignante)
+    SHORT_LIVED_PICKUP_LEASE   = 1, // Bail ferme a court terme du Garde-Manger (expire auto)
+    MONTAGE_TASTE_FEEDBACK     = 2  // Evaluation anonyme optionnelle post-retrait sur essai 15%
+};
+
+/**
+ * @brief Bail d'appetit de cohorte en Couche 3 sans surveillance et a expiration automatique.
+ *
+ * Depouille de tout DID personnel par la Couche 5 locale (col-kmsd) via preuve ZKP en anneau BBS+
+ * avant de franchir l4_l5.sock -> l3_l4.sock. Strictement 64 octets (1 ligne de cache), zero float.
+ */
+struct alignas(64) AnonymousAppetiteLeaseV50 {
+    uint64_t lease_nonce_hash{0};         // [0..7]   Jeton PRF de bail non relie
+    uint64_t target_need_cid_prefix{0};   // [8..15]  ex. need:sourdough_rye / need:pea_soup
+    uint64_t issued_hlc_ms{0};            // [16..23] Horodatage d'emission (HLC ms)
+    uint64_t expiry_hlc_ms{0};            // [24..31] Expire auto lors d'un detour de fin de semaine !
+    uint64_t zk_ring_membership_tag{0};   // [32..39] Verifie un voisin R1 valide sans DID
+    uint32_t requested_mass_mg{0};        // [40..43] Masse de portion demandee en milligrammes
+    uint32_t allergen_exclusion_mask{0};  // [44..47] Masque binaire de disjonction anaphylactique BBS+
+    uint16_t taste_affinity_bp{5000};     // [48..49] Resonance gustative 0..10000 bp
+    uint16_t target_cohort_zone_id{1};    // [50..51] Zone grossiere de porche de livraison de quartier
+    DemandCommitmentTier tier{DemandCommitmentTier::SHORT_LIVED_PICKUP_LEASE}; // [52] (1B)
+    uint8_t  auto_throttled_by_detour{0}; // [53]     1 si la conso L2 du Garde-Manger est en pause (1B)
+    uint8_t  quality_flags{0x02};         // [54]     0x02=HardwareRoot, 0x01=Simulated (1B)
+    uint8_t  reserved_pad[9]{0};          // [55..63] Remplissage explicite de ligne de cache (9B)
+};
+static_assert(sizeof(AnonymousAppetiteLeaseV50) == 64,
+              "AnonymousAppetiteLeaseV50 must occupy exactly 1 cache line (64 bytes).");
+
+} // namespace collective::l3
+\end{lstlisting}
+
+% ==========================================================================
+\section{Scénario Alpha : Micro-réseau solaire, cascade d'exergie et atelier de fabrication distribué (\texttt{SCN-ALPHA-FAB})}
+\label{sec:wave-b-alpha}
+
+Le Scénario Alpha jumelle l'épine dorsale solaire et thermique à $48\,\mathrm{V}$ CC TBTS/SELV de l'établissement avec un maillage fédéré de fabrication multimodale et de bibliothèques d'outils («~Concevoir globalement, fabriquer localement~») \parencite{ostrom2010,illich1973}. Plutôt que d'entasser des outils électriques dormants dans des garages ou des hangars isolés ou de se soumettre au travail salarié aliéné d'usine, les n{\oe}uds installent des capacités complémentaires de menuiserie, d'usinage CNC multiaxes et métallurgie, d'extrusion de polymères, de soudure par refusion électronique et de biocomposites --- tout en conservant un \textbf{veto souverain de conception} inconditionnel contre les armes, l'équipement de surveillance ou les gadgets jetables.
+
+\subsection{Topologie des flux et enchaînement récursif de nomenclatures (\texttt{BOM})}
+
+Le Scénario Alpha exécute trois superviseurs autonomes continus parallèlement à quatre pistes somatiques de fabrication, de réparation et d'intendance d'outillage :
+\begin{itemize}
+    \item \textbf{Plan autonome :} \texttt{wf.alpha.mppt\_soc\_governor} échantillonne la télémétrie de dérivation à $48\,000\,\mathrm{mV}$ des bancs $\mathrm{LiFePO_4}$ (avec verrouillage matériel strict sous $\le 0{,}0^\circ\mathrm{C}$, soit $273\,150\,\mathrm{mK}$, pour prévenir le placage de dendrites, relayé jusqu'à $-20^\circ\mathrm{C}$ par des cellules Sodium-ion dans les armoires extérieures non chauffées) à $10\,\mathrm{Hz}$ pour diffuser des signaux d'admission à 5 paliers ; \texttt{wf.alpha.exergy\_cascade\_router} module des vannes hydroniques faisant descendre en cascade les rejets haute température d'atelier ou de four ($750\,000\text{--}850\,000\,\mathrm{mK}$) à travers des planchers radiants couplés aux thermopompes R290 grand froid ($330\,000\text{--}350\,000\,\mathrm{mK}$) et des couches racinaires de serres ($305\,000\text{--}325\,000\,\mathrm{mK}$) jusqu'aux puits souterrains ($285\,000\,\mathrm{mK}$) ; et \texttt{wf.alpha.tool\_crib\_charger} surveille les batteries d'outils arrimées à la bibliothèque de quartier (\texttt{soc\_bp}) ainsi que leurs heures cumulées de fonctionnement.
+    \item \textbf{Plan somatique et résolution récursive de \texttt{BOM} :} Lorsque \texttt{wf.alpha.recursive\_bom\_dag} reçoit un \texttt{ManufacturingOrderIntent} ratifié ou un diagnostic de réparation sur cycle de vie, il parcourt le graphe orienté acyclique de nomenclature fonctionnelle (\texttt{fBOM}) : (1)~les sous-pièces locales engendrent des instances d'atelier enfants ; (2)~les sous-ensembles manquants (par exemple un coussinet en bronze du Scénario Theta ou une poutre de robinier ou d'érable à sucre séché du Scénario Eta) émettent \texttt{YIELD\_UPWARD\_L5} sur \texttt{l4\_l5.sock}, s'appariant aux annonces BPVP \texttt{Loc-RIB} des pairs $\mathbf{C}_{\mathrm{prod}} = \langle \mathrm{CID}, \mathcal{E}_{\mathrm{active}}, \mathcal{E}_{\mathrm{feedstock}}, \mathcal{E}_{\mathrm{wear}}, L_{\mathrm{steward}}, \Delta t_{\mathrm{lead}} \rangle$ et s'enchaînant automatiquement à un \texttt{FreightCourierIntent} du Scénario Beta ; et (3)~les pièces feuilles irréductibles introuvables dans le maillage (comme des puces MOSFET SiC ou des plaquettes de carbure) déclenchent un \texttt{ProcurementIntent} borné de Couche~7 consigné dans le \textbf{Registre des dépendances héritées} ($D_t = E^{\mathrm{fiat}}_t / E^{\mathrm{in}}_t$) pour substitution future d'importations. En dehors des séries collectives, \texttt{wf.alpha.personal\_maker\_slot} accorde aux citoyens accrédités des plages créatives libres en bac à sable sur les machines.
+\end{itemize}
+
+\subsection{Délestage en 5 paliers sur \texttt{SoC\_bp}, baux lexicographiques, \texttt{LOTO} et sagas de calibration}
+
+Pour prévenir les pannes en cascade du micro-réseau (sous \textbf{Code canadien de l'électricité \texttt{CSA C22.1}} et \textbf{Code de construction du Québec \texttt{CCQ} Chapitre~V}, derrière l'interconnexion d'\textbf{Hydro-Québec} en $120\mathrm{V}/240\mathrm{V}$ $60\mathrm{Hz}$) et les interblocages multi-flux sur fraiseuses CNC, imprimantes 3D, soudeuses TIG et chariots de manutention partagés, le Scénario Alpha impose un délestage déterministe de batterie à 5 paliers jumelé à un ordonnancement lexicographique total des ressources \parencite{coffman1971deadlocks,liu1973scheduling}.
+
+\begin{invariant}[Admission en 5 paliers \texttt{SoC\_bp}, baux lexicographiques et sécurité \texttt{LOTO}]
+\label{inv:alpha-fab}
+Soit $\mathrm{SoC}_{\mathrm{bp}}(t) \in [0, 10\,000]$ l'état de charge du banc $48\,\mathrm{V}$ $\mathrm{LiFePO_4}$/Sodium-ion avec hystérésis de réentrée de Schmitt de $+400\,\mathrm{bp}$. Le palier de file $q \in \{1..5\}$ n'est admis que lorsque $\mathrm{SoC}_{\mathrm{bp}}(t) \ge \Theta_{\mathrm{enter}}(q)$ :
+\begin{equation}
+    \Theta_{\mathrm{enter}} = \big\langle \underbrace{0}_{\text{T1 : } F_{\mathrm{eco}}/\text{Sécurité}},\;
+    \underbrace{2000}_{\text{T2 : } B_{\mathrm{baseline}}},\;
+    \underbrace{4000}_{\text{T3 : Entraide/Répar.}},\;
+    \underbrace{6000}_{\text{T4 : Atelier/CNC}},\;
+    \underbrace{8500}_{\text{T5 : Fonderie/Surplus}} \big\rangle\,\mathrm{bp}.
+    \label{eq:alpha-soc-tiers}
+\end{equation}
+Chaque tâche de fabrication $j$ acquiert ses ressources requises de manière atomique selon l'ordre lexicographique strict $\prec_{\mathrm{res}}$ au sein de \texttt{col-storaged} avec une durée de vie TTL bornée par horloge logique hybride (HLC) $\Delta t_{\mathrm{hlc}}$ \parencite{kulkarni2014logical} :
+{\small
+\begin{equation}
+    \mathtt{0:EXERGY} \;\prec_{\mathrm{res}}\; \mathtt{1:STATION\;(CNC \mid 3D \mid WELDER)} \;\prec_{\mathrm{res}}\; \mathtt{2:HAUL\_TOOL} \;\prec_{\mathrm{res}}\; \mathtt{3:MATERIAL\_LOT}.
+    \label{eq:alpha-lex}
+\end{equation}
+}
+La Couche~2 (\texttt{col-actuated}) ferme le contacteur physique de broche ou de soudeuse $\mathbf{\Phi}_m$ si et seulement si :
+{\small
+\begin{equation}
+\begin{aligned}
+    \mathbf{\Phi}_m &= \mathtt{LeaseValid} \;\land\; \mathtt{KappaZkpOrSupervised} \;\land\; (\dot{V}_{\mathrm{dust\_ml\_s}} \ge \dot{V}_{\min}) \\
+    &\quad \land\; (L_{\mathrm{perim\_cb}} \le L_{\mathrm{zone\_cb}}) \;\land\; \neg\mathtt{LOTO\_PadlockOpen}.
+\end{aligned}
+    \label{eq:alpha-loto}
+\end{equation}
+}
+\end{invariant}
+
+L'équation~\eqref{eq:alpha-loto} couple l'ordonnancement numérique à la sécurité fonctionnelle physique de \textbf{cadenassage (\texttt{LOTO})} conforme aux exigences québécoises \textbf{\texttt{CNESST / RSST / CSA Z460}} \parencite{iec61508} : ouvrir un moraillon d'entretien physique, interrompre un rideau optique, perdre l'aspiration du dépoussiéreur ou dépasser le plafond acoustique résidentiel en limite de lot de \texttt{550 cB} au \texttt{Stade 1A} coupe matériellement le contacteur de Classe~T en moins de $< 10\,\mathrm{ms}$. Si une fraise brise ou si un blocage thermique interrompt l'usinage en \textbf{Régime~2}, \texttt{wf.alpha.salvage\_and\_recalibrate} achemine les milligrammes d'alliage ou de polymère endommagés via \texttt{SalvageIntent} vers la refonte des Scénarios Theta et Mu, rembourse le séquestre de microjoules non dépensé ($\mathcal{E}_{\mathrm{fab}} = \int P\,\mathrm{d}t + \sum m_k \epsilon_k + \mathcal{E}_{\mathrm{wear}}$, où $\mathrm{mW} \times \mathrm{ms} = \mu\mathrm{J}$ exactement) et maintient le poste en \texttt{POST\_JOB\_CALIBRATION} --- exécutant une vérification automatisée du faux-rond et du jeu à la sonde et mettant un \texttt{MaintenanceIntent} en file d'attente si \texttt{cutter\_wear\_um} dépasse la tolérance --- avant de relâcher \texttt{1:STATION} vers le flux suivant.
+
+\subsection{Contrats de connecteurs bilatéraux (\texttt{l3\_l4.sock} et \texttt{l4\_l5.sock})}
+
+Sur \texttt{l3\_l4.sock}, \texttt{col-execd} exécute des acquisitions de baux RocksDB tout-ou-rien ordonnées par l'équation~\eqref{eq:alpha-lex}, lit \texttt{alpha:grid:soc\_bp} et \texttt{alpha:crib:tool\_present\_mask}, séquestre les microjoules de Preuve de travail thermodynamique ($1\,\mathrm{EC} \equiv 3\,600\,000\,000\,000\,\mu\mathrm{J}$) et valide les reçus de livraison par capteurs en deux phases $\sigma_{\mathrm{delivery}}$ sur des canaux bilatéraux \texttt{BCC} (le partage domestique d'outils en $R_0$ demeure entièrement non monétisé). Sur \texttt{l4\_l5.sock}, \texttt{col-execd} vérifie la conformité à \texttt{Ratified\_Catalog\_Root}, valide les preuves d'opérateur \texttt{BBS+} du Scénario Kappa, émet \texttt{YIELD\_UPWARD\_L5} pour les sous-commandes de nomenclatures multi-n{\oe}uds ou les achats de pièces feuilles en Couche~7, et diffuse vers le haut les métriques empiriques de MTBF \texttt{LifecycleDurabilityReport} afin que le routage évolutif de Couche~5 favorise les conceptions à grande longévité et ramène progressivement $D_t \to 0$.
+
+\subsection{Lentille \emph{L'Atelier}, franchise ouverte, cascade matérielle BPMN à 3 paliers et progression de flotte en 3 stades (\texttt{D5}, \texttt{D7}, \texttt{D8})}
+\label{sec:alpha-franchising-cascade-fleet}
+
+En contraste direct avec \emph{Le Garde-Manger} (qui intègre une décroissance biologique continue d'Arrhenius sur calendrier pour les denrées périssables), la lentille d'application de Couche~6 du Scénario Alpha --- \emph{\textbf{L'Atelier}} --- modélise des \textbf{cycles mécaniques durables indépendants du calendrier} (\texttt{D5}). Les clous, attaches inoxydables M6/M8, bancs de tour en fonte et cartes contrôleur RISC-V ne pourrissent pas lors d'une fin de semaine ensoleillée ; \emph{L'Atelier} suit l'usure par cycles discrets d'utilisation (\texttt{workshop:cumulativeUseMs}, \texttt{workshop:wearIndexBp}), les tours de broche, les cycles de contrainte thermique, les baux de garde de la bibliothèque d'outils et les intervalles d'étalonnage (\texttt{workshop:calibrationDueUse}), tout en vérifiant les justificatifs d'aptitude au travail \texttt{BBS+} du Scénario Kappa (Pilier~II \texttt{WorkCapabilityMatrix}, permettant aux apprentis à $R_i(0)=0$ d'exécuter des tâches de préparation de palier~0 ou des étapes d'usinage de palier~1 cosignées par un mentor pour gagner un premier $\Delta R_{i,\mathrm{bp}}$) avant d'alimenter les contacteurs de Couche~2.
+
+De plus, le Scénario Alpha et le Scénario Beta illustrent comment \texttt{col-execd} rend opérationnelle la \textbf{Franchise ouverte («~le système Speedee sans la rente~», \texttt{D7})} ainsi que la transition des machines d'entreprise récupérées vers un outillage natif à spécifications ouvertes (\texttt{D8}) :
+
+\begin{enumerate}
+    \item \textbf{Franchise ouverte à travers les Trois Bibliothèques Souveraines :}
+    Le \emph{Speedee Service System} de McDonald's et les usines clés en main industrielles ont démontré la puissance opérationnelle de l'empaquetage de la chorégraphie des postes, des nomenclatures et des boucles d'hygiène et de sécurité en un plan directeur répétable --- perverti uniquement par les monopoles de propriété intellectuelle de Couche~7 et la capture de redevances. Le Collectif consigne les modèles éprouvés d'ateliers, de cuisines collectives et de dépôts de transit dans trois dépôts JSON-LD adressés par contenu, répliqués via \texttt{col-storaged} et \texttt{col-meshd} : (i)~\textbf{Le Graphe ontologique} (\texttt{collective:OntologicalArtifactGraph}, définissant les Euro-bacs ISO $600 \times 400\,\mathrm{mm}$, bacs Gastronorm GN~1/1 et fixations M6/M8 sélectionnés par minimisation du Coût de remplacement écologique $\lambda_{\mathrm{ERC}}$ en Couche~3), (ii)~\textbf{Le Registre d'orchestration} (\texttt{collective:ParameterizedBpmnTemplate}), et (iii)~\textbf{La Ligne de base physique} (\texttt{collective:ThermodynamicBenchmarkLedger}). Les n{\oe}uds instancient les plans selon quatre modes : \emph{Instanciation clé en main}, \emph{Dérivation sémantique localisée} (compilation différentielle \texttt{prov:wasDerivedFrom} via $\Pi_{\mathrm{down}}$), \emph{Classement empirique de lignée} via enregistrements de lots signés \texttt{collective:thermodynamicProof} ($\mathrm{uJ/mg}$, points de base de rebuts, $\lambda_{\mathrm{ERC}}$ et \texttt{observed\_mtbf\_sec}), et \emph{Montage expérimental sur terrain vierge} ($15\,\%$ de capacité réservée).
+
+    \item \textbf{La cascade d'adaptation matérielle BPMN en Couche~4 à 3 paliers (\texttt{EvaluateBpmnHardwareCascadeV50}) :}
+    Lorsqu'un plan d'atelier ou de cuisine clé en main est instancié dans un garage improvisé ou une baie coopérative dotée d'équipement hétérogène en Jumeau numérique de Couche~2, \texttt{col-execd} résout de façon déterministe l'hétérogénéité matérielle sur trois paliers avant de s'arrêter :
+    \begin{itemize}
+        \item \emph{Palier~1 --- Mise à l'échelle automatique des paramètres SI (\texttt{kTier1SiParameterScaled}) :} Si l'outil local correspond à l'archétype fonctionnel avec un volume ou une puissance moindre (p.~ex.\ un pétrin de $10\,000\,\mathrm{mL}$ ou un élément chauffant de $1\,800\,000\,\mathrm{mW}$ pour une tâche de $20\,000\,\mathrm{mL}$ et $7\,200\,000\,000\,\mu\mathrm{J}$), \texttt{col-execd} conserve le sous-processus intact, fractionne le travail en $k = \lceil V_{\mathrm{req}} / V_{\mathrm{tool}} \rceil$ sous-lots et met à l'échelle la durée de rampe thermique $\Delta t_{\mathrm{ms}} = E_{\mathrm{uj}} / P_{\mathrm{mw}}$ en unités SI canoniques de 64 bits.
+        \item \emph{Palier~2 --- Substitution de macro-activité (\texttt{kTier2MacroActivitySpliced}) :} Si la mise à l'échelle scalaire ne peut combler un écart de modalité (p.~ex.\ un gabarit de fabrication prescrit \texttt{process:LaserSeamWeld} sur un boîtier ou une saisie sur plaque, alors que le n{\oe}ud local ne possède qu'une perceuse à colonne CNC avec stock de boulons M6 ou un four à convection), \texttt{col-execd} interroge le Graphe ontologique pour trouver une correspondance vérifiée \texttt{collective:functionalEquivalenceClass} et insère le sous-flux d'activité d'appel BPMN équivalent (\texttt{macro:FlangedM6BoltedJointWithGasket}) derrière des contrats stricts d'interface matérielle.
+        \item \emph{Palier~3 --- Blocage dur sur contrainte physique vraie (\texttt{kTier3TrueConstraintHardBlock}) :}
+        C'est seulement lorsqu'une véritable loi physique intensive est violée (p.~ex.\ une étape de frittage exigeant $1\,923\,150\,\mathrm{mK}$ sur un four plafonnant à $1\,473\,150\,\mathrm{mK}$, ou l'absence de chaîne du froid $\le 277\,150\,\mathrm{mK}$) que \texttt{col-execd} s'arrête et émet \texttt{UpwardYieldReasonV50::TRUE\_CONSTRAINT\_HARDWARE\_GAP}, décompilant le déficit SI exact ($\Delta T = 450\,000\,\mathrm{mK}$) en une Carte de différence sémantique de Couche~6 tout en interrogeant \texttt{col-meshd} / \texttt{col-swarmd} pour obtenir un bail de capacité chez un voisin d'Anneau~$R_1$.
+    \end{itemize}
+
+    \item \textbf{La progression de flotte matérielle en 3 stades (remplaçant les faux arbres technologiques de jeu de rôle) :}
+    Tant les véritables N{\oe}uds d'amorçage de Stade~1A (démarrant à Montréal avec la réserve fiduciaire $\Phi_0$ de $20\,000\,\$\,\mathrm{CAD}$, soit $2\,000\,000$ de cents) que les simulations Oasis (\texttt{Layer 1b}) rejettent les «~arbres technologiques~» artificiels de jeu de rôle. À la place, la machinerie des Scénarios Alpha, Gamma et Beta progresse selon trois stades de fiabilité thermodynamique :
+    \begin{itemize}
+        \item \emph{Stade~I --- Flotte récupérée de Couche~7 (\texttt{kScavengedLayer7Shimmed}, \texttt{0x04}) :}
+        Des électroménagers et outils usagés verrouillés par DRM récupérés sur \emph{Kijiji} ou \emph{Marketplace} Montréal, enveloppés dans des \textbf{cales d'interface de dérivation de Couche~2} (\textit{l'impôt de la récupération} : pinces ampèremétriques externes, thermistances rubanées, lecteurs optiques 7 segments consommant une puissance de veille supplémentaire \texttt{parasitic\_shim\_overhead\_mw} avec une gigue de $\pm 1\,500\,\mathrm{bp}$). Parce que les circuits imprimés résinés cachent l'usure interne, les outils de Stade~I subissent des \textbf{blocages durs aveugles en cours de lot} (\texttt{unscheduled\_fault\_prob\_bp = 350}), déclenchant l'\textbf{escalade de tribut en Couche~7} (\texttt{ScavengedHardwareTributeEvent} drainant les maigres réserves fiduciaires $\Phi_t$ et bloquant les flux des jours entiers dans l'attente de livreurs externes) ainsi que des \textbf{pénalités ERC en Couche~3} ($\lambda_{\mathrm{ERC}}$ grimpe lors de la mise au rebut de sous-ensembles propriétaires).
+        \item \emph{Stade~II --- Flotte hybride du droit à la réparation (\texttt{kRightToRepairHybrid}, \texttt{0x08}) :}
+        Les gardiens conservent les châssis lourds en fonte ou en acier (sauvant leur exergie intrinsèque \texttt{rescued\_chassis\_embodied\_exergy\_uj}) tout en remplaçant l'électronique propriétaire moulée par une carte contrôleur ouverte ESP32/RISC-V/STM32 de Couche~2 et des adaptateurs métriques imprimés en 3D ($\pm 350\,\mathrm{bp}$ d'incertitude). Publier et exécuter une trousse de rétrofit vérifiée est enregistré via \texttt{ProofOfStewardshipRetrofitRecordV50} comme un \textbf{événement de frappe de premier ordre de Preuve d'intendance en Couche~3 ($\Delta V$) et de réputation en Couche~5 ($\Delta R_{i,\mathrm{bp}}$)}.
+        \item \emph{Stade~III --- Flotte collective native à spécifications ouvertes (\texttt{kNativeOpenSpec}, \texttt{0x02}) :}
+        Construite nativement selon une géométrie métrique ouverte (\texttt{Règle d'une seule clé} : boulons M6/M8, roulements ISO, modularité Gastronorm/Euro) avec capteurs internes ancrés sur \texttt{ATECC608A} ($\pm 50\,\mathrm{bp}$ d'incertitude) diffusant en continu le régime moteur et l'usure harmonique des roulements vers la Couche~3. \texttt{col-execd} détecte la dégradation d'un roulement $40$ heures d'utilisation avant la panne et planifie un \textbf{remplacement métrique prédictif de 5 minutes} fabriqué localement sur le banc d'atelier, ramenant à zéro le tribut externe vers la Couche~7 ($D_t \to 0$) et accomplissant la \textbf{Libération zéro-stat}.
+    \end{itemize}
+\end{enumerate}
+
+% ==========================================================================
+\section{Scénario Beta : Routage CVRP de triporteurs cargos et transit biorégional en cinq artères (\texttt{SCN-BETA-TRANS})}
+\label{sec:wave-b-beta}
+
+Le Scénario Beta constitue le système circulatoire qui relie les Vagues A à F à travers l'espace. Plutôt que de cloisonner la mobilité, le fret, l'électricité, l'eau et les télécommunications au sein de monopoles d'entreprise fragiles, le Scénario Beta orchestre \textbf{cinq artères physiques et numériques de distribution} sous un routage thermodynamique unifié : \textbf{Artère~1} (\textit{Mobilité conviviale des passagers}), \textbf{Artère~2} (\textit{Fret de matériaux, d'outils et des Scénarios Alpha/Gamma}), \textbf{Artère~3} (\textit{Exergie CC $48\,\mathrm{V}$ intra-n{\oe}ud et liaison asynchrone HVDC $380\,\mathrm{V}$ inter-n{\oe}uds enterrée sous le seuil de gel à $\ge 1{,}5\,\mathrm{m}$}), \textbf{Artère~4} (\textit{Eau potable protégée par dispositif antirefoulement RPZ/espace d'air, eaux grises sur marais filtrants, gestion pluviale de ruelles bleues-vertes et fluides thermiques PEX-a de quartier}), et \textbf{Artère~5} (\textit{Fibre optique OS2, RF Reticulum LoRa/HaLow sans licence \texttt{ISDE Canada}, mulets véhiculaires de données en réseau tolérant aux délais DTN et partage WAN Couche~7 nettoyé de tout DID via le \texttt{QIX}}) \parencite{fall2003,rekhter2006}.
+
+\subsection{Topologie des flux et couplages des cinq artères}
+
+Dans chaque dépôt de quartier montréalais, \texttt{col-execd} exécute des superviseurs de conduits continus (\texttt{wf.beta.hvdc\_dab\_intertie}, \texttt{wf.beta.hydro\_flume\_balancer}, \texttt{wf.beta.reticulum\_dtn\_sync}) parallèlement à des répartiteurs véhiculaires dynamiques (\texttt{wf.beta.cvrp\_milk\_run} et \texttt{wf.beta.trajectory\_carpool}). Dès que le Scénario Alpha achève un sous-ensemble pair, que le Scénario Gamma remplit des bacs isothermes de gamelles en inox, que le Scénario Delta prépare les seaux matinaux de couches lavables ou que les Scénarios Zero et Iota mettent en file d'attente des archives CAO et épistémiques de plusieurs gigaoctets, \texttt{col-execd} consolide les charges sortantes, les retours réciproques à vide et les \textbf{paquets de données matériels DTN} sur des tournées planifiées en triporteurs cargos électriques $48\,\mathrm{V}$ adaptés à la neige et en fourgonnettes électriques partagées --- transportant des téraoctets de données hors ligne à un coût marginal d'exergie quasi nul tout en gardant les véhicules lourds hors des clairières et ruelles vertes résidentielles \texttt{No-Transit}.
+
+\subsection{Solveur CVRP entier en WASM, baux d'échange de batterie, chaîne du froid et HTLC multi-sauts}
+
+La consolidation d'itinéraires dans \texttt{col-execd} s'exécute sous forme d'un module WebAssembly déterministe sans virgule flottante résolvant le \textbf{Problème de routage de véhicules avec contraintes de capacité en entiers (\texttt{CVRP})} par économies parallèles de Clarke-Wright et échange d'arêtes 2-opt en millimètres exacts (\texttt{mm}), milligrammes (\texttt{cargo\_mass\_mg}), millilitres (\texttt{volume\_ml}) et microjoules (\texttt{traction\_uj}). Les itinéraires candidats doivent satisfaire quatre invariants :
+\begin{enumerate}
+    \item \textbf{Rendement thermodynamique et bornes de détour :} Le ratio d'exergie effective livrée $\eta_{\mathrm{route}}(\mathcal{P}) = \lfloor (\mathcal{E}_{\mathrm{eff}} \cdot 10\,000) / \mathcal{E}_0 \rfloor \ge 6000\,\mathrm{bp}$ ($60\,\%$), le détour de covoiturage passagers $\le 3000\,\mathrm{bp}$ ($30\,\%$), et zéro intersection avec les clairières sous veto \texttt{No-Transit} BPVP ou les corridors de fraie du saumon et de l'omble des tributaires du Saint-Laurent.
+    \item \textbf{Baux de réservation d'échange de batterie en dépôt :} Avant qu'un triporteur cargo ne s'élance sur un segment multi-sauts de bassin versant ($A \to B \to C$), \texttt{wf.beta.cvrp\_milk\_run} acquiert une réservation lexicographique bornée par HLC (\texttt{lease:depot:B:batt\_pack}) sur un bloc $48\,\mathrm{V}$ $\mathrm{LiFePO_4}$/Sodium-ion arrimé dans un caisson tempéré vérifié à $\mathrm{SoC} \ge 9000\,\mathrm{bp}$ au dépôt relais~$B$, garantissant zéro immobilisation en plein hiver.
+    \item \textbf{Enveloppes thermiques en transit pour chaîne du froid et gamelles chaudes :} Les conteneurs intelligents transportant les produits laitiers et repas du Scénario Gamma ou le lait maternel pasteurisé de donneuses et produits biologiques des Scénarios Chi et Delta embarquent des enveloppes continues à thermocouples de Couche~2 ($[275\,150, 277\,150]\,\mathrm{mK}$ en chaîne du froid ou $\ge 336\,150\,\mathrm{mK}$ pour les gamelles chaudes). Tout écart hors des bornes temps-température sûres déclenche une \textbf{\texttt{ColdChainBreachSaga} de Régime~2}, verrouillant le loquet alimentaire ou clinique du destinataire à l'arrivée et déroutant la masse organique vers les larves BSFL ou le compost tout en avertissant les Scénarios Chi et Gamma de réexpédier depuis la réserve de secours.
+    \item \textbf{Relais HTLC BPVP multi-sauts et plausibilité hydraulique des conduits :} Entre dépôts intermédiaires $A \to B \to C$, la Couche~3 verrouille des contrats chaînés à verrouillage temporel haché (\texttt{HTLC}) $\mathrm{HTLC}_i = \langle H(S), \Delta t_i, Q_{\mathrm{uj}}, u_i, v_i \rangle$ avec des délais strictement décroissants ($\Delta t_{A\to B} > \Delta t_{B\to C} + \Delta t_{\mathrm{margin}}$). La destination $C$ ne révèle la préimage $S$ que lorsque sa balance à capteur de charge de Couche~2 et son défi BLE signent $\sigma_{\mathrm{delivery}}$ --- réglant atomiquement $B \leftrightarrow C$ et $A \leftrightarrow B$ tout en préservant $B_{u\to v} + B_{v\to u} = 0$. Simultanément, l'Artère~4 contre-vérifie le débit d'eau pompé par rapport à l'exergie moteur ($\Delta E_{\mathrm{pump\_uj}} \ge \lfloor \rho g Q_{\mathrm{water}} h_{\mathrm{head}} / \eta_{\mathrm{motor}} \rfloor$) ainsi que l'isolement physique RPZ / lame d'air ($\Delta h \ge 2 D_{\mathrm{pipe}}$), mettant automatiquement en quarantaine les capteurs de débit falsifiés.
+\end{enumerate}
+
+\begin{lstlisting}[language=C++,caption={Segment CVRP en WASM sans flottant, bail d'échange de batterie, contrôle chaîne du froid et porte HTLC multi-sauts dans le Scénario Beta.},label={lst:beta-cvrp-htlc}]
+struct alignas(8) BetaCvrpAndHtlcLeg {
+    uint64_t payload_mass_mg;           // Doit etre <= vehicule max_payload_mg
+    uint64_t max_payload_mg;
+    uint64_t traction_energy_uj;        // Travail mecanique m*g*dh/eta + m*Crr*d
+    uint64_t effective_delivered_uj;    // Exige eta_route >= 6000 bp (60%)
+    uint32_t upstream_htlc_timeout_ms;  // Delta t_(A->B)
+    uint32_t downstream_htlc_timeout_ms;// Delta t_(B->C) ; exige une marge stricte
+    uint32_t tote_temp_mk;              // Chaine du froid [275150, 277150] mK
+    uint16_t swap_pack_reserved_soc_bp; // Bloc 48V reserve au depot relais >= 9000 bp
+    uint16_t carpool_detour_bp;         // Detour passager <= 3000 bp
+    uint8_t  hits_no_transit_glade;     // 0 = voie libre ; 1 = veto BPVP L5
+    uint8_t  cold_chain_required;       // 1 = produits laitiers / lait maternel / clinique
+};
+
+[[nodiscard]] constexpr bool ValidateBetaMultiHopDispatch(const BetaCvrpAndHtlcLeg& leg) noexcept {
+    if (leg.hits_no_transit_glade != 0u || leg.payload_mass_mg > leg.max_payload_mg) return false;
+    if (leg.carpool_detour_bp > 3000u || leg.swap_pack_reserved_soc_bp < 9000u) return false;
+    if (leg.upstream_htlc_timeout_ms <= leg.downstream_htlc_timeout_ms + 600000u) return false;
+    const uint64_t total_uj = leg.effective_delivered_uj + leg.traction_energy_uj;
+    if (total_uj == 0ULL || (leg.effective_delivered_uj * 10000ULL) / total_uj < 6000ULL) {
+        return false;
+    }
+    if (leg.cold_chain_required != 0u) {
+        if (leg.tote_temp_mk < 275150u || leg.tote_temp_mk > 277150u) return false;
+    }
+    return true;
+}
+\end{lstlisting}
+
+\subsection{Contrats de connecteurs bilatéraux (\texttt{l3\_l4.sock} et \texttt{l4\_l5.sock})}
+
+Vers le bas sur \texttt{l3\_l4.sock}, \texttt{col-execd} verrouille les baux d'échange de batterie en dépôt, engage les contrats HTLC multi-sauts, met en file d'attente les CID d'archives IPFS/DTN sur les briques de stockage embarquées des véhicules et commande les transferts à isolation galvanique par pont double actif (DAB) HVDC $380\,\mathrm{V}$. Point crucial, la Couche~3 n'ouvre jamais de connecteur WAN direct : les deltas d'horloge vectorielle CRDT inter-n{\oe}uds et les préimages HTLC transitent strictement vers le bas de \texttt{col-storaged} sur \texttt{l3\_l2.sock} vers \texttt{col-meshd} (Reticulum sur fibre OS2, LoRa SX1262, HaLow ou mulet DTN), où le partitionnement préalable $\mathcal{S}_{\mathrm{local}}(u)$ garantit zéro risque de cerveau scindé durant les coupures de tempête de verglas \parencite{shapiro2011crdt}. Vers le haut sur \texttt{l4\_l5.sock}, \texttt{col-execd} interroge les chemins \texttt{FIB} BPVP sans boucle filtrés par les vetos \texttt{No-Transit} et les bornes de surplus d'exportation, tandis que la Couche~7 (\texttt{col-adversaryd}) épure les DID internes à travers les liaisons montantes WAN partagées WireGuard/Tor (\texttt{QIX}) et émet les connaissements inter-coopératifs non commerciaux sous le régime de la \textit{Loi sur les coopératives} du Québec (\texttt{RLRQ, c.~C-67.2}).
+
+En outre, les dépôts de quartier de triporteurs cargos et de fourgonnettes électriques du Scénario Beta exploitent exactement la même \textbf{Franchise ouverte} et la même \textbf{Progression de flotte matérielle en 3 stades} (\texttt{D7}, \texttt{D8}) établies dans le Scénario Alpha : un dépôt d'îlot de Stade~1B nouvellement formé instancie clé en main un plan directeur \emph{Dépôt de triporteurs cargos \& d'échange de batteries} issu du Registre d'orchestration, adapte les durées de rampe de chargeur via la Mise à l'échelle des paramètres SI de Palier~1 (\texttt{EvaluateBpmnHardwareCascadeV50}) et modernise progressivement ses vélos électriques commerciaux récupérés de Stade~I (remplaçant les boîtiers BMS propriétaires sujets aux blocages aveugles en plein trajet hivernal par des cartes Smart-BMS RISC-V ouvertes de Stade~II via \texttt{ProofOfStewardshipRetrofitRecordV50}) avant de passer aux triporteurs cargos natifs $48\,\mathrm{V}$ à spécifications ouvertes de Stade~III utilisant des Euro-bacs isothermes normalisés ISO $600 \times 400\,\mathrm{mm}$ et des paniers de gamelles Gastronorm GN~1/1 --- tandis que Reticulum et les mulets véhiculaires DTN de l'Artère~5 propagent dans toute la biorégion les plans adressés par contenu des Bibliothèques Souveraines et les classements de lignée \texttt{collective:thermodynamicProof}.
+
+% ==========================================================================
+\section{Progression de maturité conviviale de la Vague B (\texttt{Stade 1A} à \texttt{Stade 3})}
+\label{sec:wave-b-maturity}
+
+La Vague B passe de manière fluide d'un seul jardin de cour arrière ou d'un duplex montréalais équipé d'un banc solaire de $400\,\mathrm{W}$ à $6{,}4\,\mathrm{kW}$ et d'un triporteur cargo (\texttt{Stade 1A}) à une fédération agro-industrielle biorégionale et fluviale de barges et liaisons HVDC dans le bassin du Saint-Laurent (\texttt{Stade 3}). Le tableau~\ref{tab:wave-b-maturity} synthétise la montée en charge de la concurrence à travers les stades, illustrant comment les trames de jetons sans état de \texttt{col-execd} absorbent plus de 96 flux \texttt{Gamma} concurrents au \texttt{Stade 2} et plus d'un millier de flux de Vague B au \texttt{Stade 3} dans une enveloppe CPU $< 5\,\mathrm{W}$.
+
+\begin{table}[htbp]
+\centering
+\caption{Progression de la concurrence des flux et de la topologie physique de la Vague B (\texttt{Gamma}, \texttt{Alpha}, \texttt{Beta}) par n{\oe}ud à travers les stades de maturité (\texttt{col-execd} à $10\,\mathrm{Hz}$).}
+\label{tab:wave-b-maturity}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}p{2.1cm}p{2.6cm}p{2.8cm}p{2.8cm}p{2.9cm}@{}}
+\toprule
+\textbf{Dimension} & \textbf{Stade 1A : Graine} (1 lot, $R_0\text{--}R_1$) & \textbf{Stade 1B : Maillage} (5--12 lots, $R_1\text{--}R_2$) & \textbf{Stade 2 : Carapace coop} (\texttt{RLRQ c.~C-67.2}, $R_2\text{--}R_3$) & \textbf{Stade 3 : Campus} (\texttt{FUS}, $R_3\text{--}R_5$) \\
+\midrule
+\textbf{Flux actifs Vague B} & $18\text{--}32$ instances ($2\text{--}6$ jetons/cycle ; $84\,\%$ autonomes) & $48\text{--}92$ instances ($6\text{--}16$ jetons/cycle ; $86\,\%$ autonomes) & $135\text{--}280$ instances ($16\text{--}48$ jetons/cycle ; $87\,\%$ autonomes) & $420\text{--}1\,150+$ instances ($50\text{--}185$ jetons/cycle ; $89\,\%$ autonomes) \\
+\addlinespace[3pt]
+\textbf{\texttt{Gamma} Foyer \& Sols} & $10\text{--}16$ flux : \emph{Garde-Manger} TTL Arrhenius, pois/caveau, soupe 24h, $R_0$, BSFL & $26\text{--}48$ flux : \texttt{AnonymousAppetiteLeaseV50} 64\,o, détour auto-expiré, gamelles & $90\text{--}145$ flux (96 nom.) : Boulangerie double boucle ($N_s$ vs $N_p$), 85/15 \emph{montage}, HTST \texttt{RCCQ}/\texttt{MAPAQ} & $240\text{--}580$ flux : sylvopâturage rotatif, SCP solaire $\mathrm{H_2}$, raffinerie sel/nixtamal \\
+\addlinespace[3pt]
+\textbf{\texttt{Alpha} Solaire \& Atelier} & $5\text{--}10$ flux : cales Kijiji Stade~I (\texttt{0x04}), MPPT $48\,\mathrm{V}$ Na-ion, $\le 550\,\mathrm{cB}$ & $14\text{--}26$ flux : Cascade BPMN 3 paliers, rétrofits hybrides Stade~II (\texttt{0x08}, $\Delta R_i$) & $30\text{--}85$ flux : lentille \emph{L'Atelier}, LOTO CNC/TIG triphasé \texttt{CNESST}, Franchise ouverte & $110\text{--}340$ flux : Stade~III natif (\texttt{0x02}), échanges prédictifs 5\,min, $D_t \to 0$ \\
+\addlinespace[3pt]
+\textbf{\texttt{Beta} 5 artères transit} & $3\text{--}6$ flux : triporteur $48\,\mathrm{V}$, citerne + Levier Rouge, fibre/Wi-Fi local & $8\text{--}18$ flux : tournées \texttt{CVRP} WASM entier, rétrofits Open-BMS, LoRa \texttt{ISDE} & $15\text{--}50$ flux : liaisons DAB HVDC $380\,\mathrm{V}$, VÉ chaîne du froid ISO/GN, synchro Bibliothèques & $70\text{--}230$ flux : navettes et barges canal de Lachine/Saint-Laurent, PEX-a de quartier, HTLC multi-sauts \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}

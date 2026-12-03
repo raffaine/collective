@@ -359,13 +359,13 @@
             if (locCode === 'pt-br') {
                 regionalCard.setAttribute('href', api.resolve(info.biblePath));
                 regionalBadge.classList.remove('is-planned');
-                regionalBadge.textContent = '🇧🇷 25/25 bra/ AO VIVO + Bíblia SP';
-                mythosBadge.textContent = 'Vol I PT-BR AO VIVO + Genesis EN';
+                regionalBadge.textContent = '🇧🇷 25/25 Oasis + 25/25 Horizons bra/ AO VIVO';
+                mythosBadge.textContent = 'Vol I, Vol II & Genesis PT-BR AO VIVO';
             } else if (locCode === 'fr-ca') {
                 regionalCard.setAttribute('href', api.resolve(info.biblePath));
                 regionalBadge.classList.remove('is-planned');
-                regionalBadge.textContent = '🇨🇦 Bible Montréal/QC Prête · 0/25 qc/';
-                mythosBadge.textContent = 'FR-CA en préparation · EN/PT-BR Live';
+                regionalBadge.textContent = '🇨🇦 25/25 Oasis + 25/25 Horizons qc/ EN LIGNE';
+                mythosBadge.textContent = 'Vol I, Vol II & Genesis FR-CA EN LIGNE';
             } else {
                 const hEN = api.getAsset('scenarios', 'horizons_25', 'en-us');
                 const hCount = hEN && typeof hEN.count === 'number' ? hEN.count : 25;

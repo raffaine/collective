@@ -1,0 +1,390 @@
+\chapter{Atténuation de la variété, regroupement spatial des tournées et catalogue définitif de référence des cinq lentilles}
+\label{ch:cognitive-triage}
+
+\epigraph{«~Les technologies les plus profondes sont celles qui s'effacent. Elles se tissent dans la trame du quotidien jusqu'à ne plus s'en distinguer\ldots{} Une technologie calme sollicite à la fois le centre et la périphérie de notre attention, et passe avec aisance de l'un à l'autre.~»}{--- \textcite{weiser1996calm}, «~Designing Calm Technology~»}
+
+Au chapitre~\ref{ch:authorship-crdt}, nous avons établi comment un engagement humain unique traverse le pipeline en six étapes, depuis l'expression jusqu'à la relecture déterministe, la signature matérielle et la synchronisation locale d'abord par CRDT. Toutefois, garantir l'intégrité cryptographique d'un clic isolé ne résout que la moitié du défi ergonomique de la Couche~6. Une pathologie autrement plus subtile menace l'autogouvernance coopérative dès qu'un milieu de vie dépasse sa première semaine d'existence : la \textbf{surcharge de variété opérationnelle} \parencite{ashby1956,beer1979}.
+
+Les premiers prototypes de logiciels civiques postulent presque toujours un monde jouet où une communauté gère trois ou quatre listes linéaires de tâches à la fois. Les vingt-cinq Scénarios Souverains codifiés dans \texttt{03\_SCENARIOS.md} dissipent cette illusion à jamais. Même un seul nœud d'habitation gouverné (\textbf{Stade~1A}, tel que le \textit{Lot~402} d'une ruelle verte montréalaise) orchestre de $38$ à $68$ flux de travail simultanés sur ses ordinateurs monocartes dédiés par pièce (\texttt{office-coordinator}, \texttt{garage-fab}, \texttt{garden-agro} et \texttt{hearth-galley}) ; lorsqu'une coopérative de quartier (\textbf{Stade~2}) ou un campus biorégional dans le bassin du Saint-Laurent (\textbf{Stade~3}) atteint sa maturité métabolique, de $850$ à plus de $2\,600$ flux intra-nœuds et inter-nœuds s'exécutent en parallèle. Si la Couche~6 projetait ces flux sur les écrans humains sous forme de tableau de bord d'entreprise sans filtre, de flux continu de notifications ou de «~journal de quêtes~» ludifié, les résidents et résidentes sombreraient dans la fatigue d'alarme et l'épuisement cognitif \parencite{miller1956magical,sweller1988cognitive,han2015}.
+
+Ce chapitre formalise l'architecture cybernétique par laquelle la Couche~6 absorbe des milliers de transitions simultanées de flux de travail tout en préservant une sérénité humaine sans hâte : une \textbf{atténuation de la variété} en trois étapes, le \textbf{regroupement spatial des tournées du domaine} contraint par les phases physiques de transport, des \textbf{bandes épistémiques de ressenti biologique} de 1 à 5, des \textbf{jetons de réclamation aveuglés} uniquement sur tirage volontaire, et le \textbf{Protocole de refus} inconditionnel et sans pénalité.
+
+\section{Le problème des nœuds à haute densité : bornes informationnelles de la sérénité humaine}
+\label{sec:high-density-problem}
+
+\subsection{Quantifier la densité des flux simultanés aux Stades~1A à~3}
+
+Pourquoi un seul nœud gouverné exécute-t-il des centaines de flux de travail concurrents ? Parce que le métabolisme physique ne s'interrompt pas pendant que les humains dorment ou mangent. Sur un îlot habité, des sondes d'humidité du sol échantillonnent les zones racinaires entre des guildes décalées de fabacées et de mirepoix (pois jaunes, carottes et oignons de conservation en caveau à racines) ; des jarres de lactofermentation dégagent du $\mathrm{CO}_2$ vers le seuil de sûreté de $4\,600\,\mathrm{mpH}$ ; des tambours de compostage thermophile maintiennent $\ge 328\,150\,\mathrm{mK}$ pendant des fenêtres d'hygiénisation de $72$~heures conformes aux normes québécoises ; des régulateurs de charge solaires MPPT arbitrent les paliers d'admission d'état de charge des batteries (\texttt{SoC\_bp}) --- incluant le verrouillage strict de charge \texttt{LiFePO4} sous $0{,}0\,^\circ\mathrm{C}$ et les bancs Sodium-ion extérieurs en hiver --- pour les broches CNC de l'atelier et les compilations du laboratoire local ; des boucles hydroniques récupèrent la chaleur des serveurs vers les réservoirs d'eau chaude domestique des duplex et triplex à $-25\,^\circ\mathrm{C}$ ; des canaux bilatéraux de compensation (\texttt{BCC}) réconcilient les tournées de livraison en triporteur électrique hivernal à pneus cloutés ; et des comités asynchrones par tirage au sort délibèrent sur des servitudes de bassin versant sur des fenêtres de plusieurs semaines.
+
+Soit $\mathcal{W}(t) = \{w_1, w_2, \dots, w_N\}$ l'ensemble des instances de flux de travail BPMN actives en Couche~4 sur un nœud ou une grappe de voisinage à l'époque $t$, émettant des événements agrégés de transition d'état au taux d'arrivée $\Lambda_{\mathrm{raw}}$ (mesuré en transitions par jour). Selon la loi de la variété requise de W.~Ross Ashby \parencite{ashby1956}, un contrôleur viable doit égaler la variété des perturbations du système régulé ; or la mémoire de travail consciente humaine est physiologiquement bornée à $4 \pm 1$ jusqu'à $7 \pm 2$ unités simultanées \parencite{miller1956magical,sweller1988cognitive}, et le débit délibératif humain $C_{\mathrm{human}}$ dépasse rarement $12$ à $20$ basculements physiques non triviaux par jour sans induire un stress autonome et une fatigue de changement de tâche \parencite{little1961proof,han2015}.
+
+Chaque fois qu'une interface transmet directement les transitions opérationnelles brutes $\Lambda_{\mathrm{raw}}$ à l'attention humaine sans un atténuateur cybernétique intermédiaire $\mathcal{A}$ tel que
+\begin{equation}
+    \Lambda_{\mathrm{somatic}} = \mathcal{A}(\Lambda_{\mathrm{raw}}) \le C_{\mathrm{human}},
+    \label{eq:ashby-attenuation-bound}
+\end{equation}
+la longueur de file $L = \Lambda_{\mathrm{somatic}} W$ explose par la loi de Little \parencite{little1961proof}, dégradant le gardiennage civique en vérification compulsive d'écran.
+
+\begin{table}[htbp]
+\centering
+\caption{Atténuation cybernétique quantitative de la variété, des transitions brutes de Couche~4 aux tournées humaines calmes.}
+\label{tab:ch4-variety-attenuation}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+\textbf{Stade de maturation} & \textbf{Flux actifs $N$} & \textbf{Événements L4 bruts $\Lambda_{\mathrm{raw}}$/j} & \textbf{Filtrés autonomes ($\%$)} & \textbf{Jetons somatiques/j} & \textbf{Tournées regroupées/gardien/j} & \textbf{Ratio d'atténuation} \\
+\midrule
+Stade 1A (Lot-graine 4~SBC, Lot~402) & $38\text{--}68$ & $1\,400\text{--}3\,200$ & $89{,}5\,\%$ & $14\text{--}28$ & $2\text{--}4$ & $\approx 500 : 1$ \\
+Stade 1B (Grappe $R_1$, $5\text{--}12$~lots) & $95\text{--}185$ & $6\,500\text{--}14\,000$ & $90{,}8\,\%$ & $42\text{--}85$ & $2\text{--}4$ & $\approx 950 : 1$ \\
+Stade 2 (Communs coopératifs) & $260\text{--}620$ & $24\,000\text{--}68\,000$ & $91{,}6\,\%$ & $130\text{--}310$ & $2\text{--}3$ & $\approx 1\,800 : 1$ \\
+Stade 3 (Campus biorégional) & $850\text{--}2\,600+$ & $110\,000\text{--}380\,000$ & $92{,}4\,\%$ & $480\text{--}1\,250$ & $2\text{--}3$ & $\approx 3\,200 : 1$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+Le tableau~\ref{tab:ch4-variety-attenuation} démontre l'invariant ergonomique central de la Couche~6 : même lorsque la simultanéité des flux du milieu de vie est multipliée par quarante du Stade~1A au Stade~3, \textbf{le nombre de tournées somatiques vécues par chaque gardien ou gardienne reste borné entre $2$ et $4$ marches calmes par jour}.
+
+\section{Atténuation de la variété en trois étapes et regroupement spatial des tournées}
+\label{sec:spatial-round-coalescing}
+
+La Couche~6 obtient les ratios d'atténuation de $500:1$ à $3\,200:1$ du tableau~\ref{tab:ch4-variety-attenuation} grâce à trois filtres compositionnels exécutés dans \texttt{col-commonsd} et \texttt{col-gatewayd} avant qu'un seul pixel ne soit rafraîchi sur une surface de la Constellation.
+
+\subsection{Filtre~1 : suppression autonome et flux delta cloisonnés par sujet}
+
+Premièrement, de $89$ à $92\,\%$ de toutes les transitions de flux de Couche~4 surviennent purement dans le \textbf{plan autonome} --- impulsions automatisées d'électrovannes de goutte-à-goutte (\texttt{wf.garden.irrigate\_l2\_automated}), ajustements des paliers de charge MPPT, compilations Nix d'arrière-plan et minuteries phénologiques \texttt{DORMANT} de plusieurs jours (comme les rotations de taillis de saule ou les paliers de compostage de $72$~heures). À moins qu'une boucle autonome ne franchisse une borne de sécurité physique ou ne rencontre un défaut de cache exigeant un demi-tour d'intention vers le haut, \texttt{col-commonsd} la supprime totalement des fils de tâches somatiques, ne la conservant que dans les vues d'inspection diagnostique passives.
+
+Deuxièmement, plutôt que d'interroger l'instantané complet d'un nœud toutes les $1\,500\,\mathrm{ms}$ à travers un DOM monolithique à quatre onglets (un plafond de prototype diagnostiqué au chapitre~\ref{ch:oasis-council-l6}), \texttt{col-gatewayd} multiplexe des \textbf{flux delta CBOR/JSON-Patch cloisonnés par sujet} sur \texttt{/ws/v1/subscribe}. Chaque application de la Constellation s'abonne exclusivement aux espaces de noms sémantiques autorisés par son \texttt{AppCapabilityManifestV1} : la tablette E-Ink du Foyer reçoit les deltas correspondant à \texttt{topic:hearth.*} et aux minuteries \texttt{need:pea\_soup}, sans jamais réveiller son contrôleur électrophorétique lorsqu'une défonceuse achève un gabarit dans \textit{L'Atelier}.
+
+\subsection{Filtre~2 : regroupement spatial des tournées avec contraintes \texttt{HaulingPhysics}}
+
+Même après avoir filtré les transitions autonomes silencieuses, un domaine ou un îlot coopératif accumule encore $14$ à $85$ jetons exigeant une action humaine (\texttt{WAITING\_HUMAN}) par jour --- vérifier l'humidité du sol sur la planche~B, ramasser quatre œufs de pâturage au poulailler, écumer le bouillon à la cuisine, tourner le tambour à compost et porter les épluchures au bac des larves de mouches soldats noires. Présentées comme $18$ sonneries horodatées séparément au fil de la journée, ces tâches fragmentent l'attention en micro-interruptions incessantes.
+
+Dans la pratique agraire et artisanale vécue, toutefois, les gardiens et gardiennes ne courent pas dix-huit fois d'un bout à l'autre de la cour et de la ruelle verte ; ils marchent une \textbf{tournée matinale du domaine} et une \textbf{tournée du foyer en soirée} sans hâte \parencite{hutchins1995cognition,suchman1987plans}. \texttt{col-commonsd} formalise ce rythme situé au moyen du \textbf{regroupement spatial des tournées du domaine}.
+
+Soit $G_{\mathrm{space}} = (Z, E_Z)$ le graphe orienté des trajets pédestres reliant les zones spatiales d'une parcelle (par exemple, $z_{\mathrm{hearth}} \leftrightarrow z_{\mathrm{patio}} \leftrightarrow z_{\mathrm{garden}} \leftrightarrow z_{\mathrm{coop}} \leftrightarrow z_{\mathrm{compost}} \leftrightarrow z_{\mathrm{garage}}$), pondéré par les temps de marche $d(z_u, z_v)$ en millisecondes. Chaque jeton de flux en attente d'action humaine $\tau_i$ porte :
+\begin{itemize}
+    \item une zone d'origine $z_{\mathrm{orig}}(\tau_i) \in Z$ et une zone de destination optionnelle $z_{\mathrm{dest}}(\tau_i) \in Z$ ;
+    \item une fenêtre de validité $[e_i, l_i]$ dérivée de la marge de minuterie limite BPMN $\sigma(\tau_i) = l_i - t_{\mathrm{now}}$ ;
+    \item une masse physique $m_i$ (en milligrammes \texttt{mg}) et un volume $v_i$ (en millilitres \texttt{mL}) ; et
+    \item une phase thermodynamique de la matière $\phi_i \in \{\texttt{NONE}, \texttt{LIQUID}, \texttt{GRANULAR\_PARTICULATE}, \texttt{DISCRETE\_SOLID}\}$ associée à une classe sanitaire $\chi_i \in \{\texttt{POTABLE\_CULINARY}, \texttt{CLEAN\_DRY}, \texttt{ORGANIC\_RESIDUE}\}$.
+\end{itemize}
+
+Point crucial : la Couche~6 ne propose jamais de combinaisons physiquement absurdes ou insalubres --- comme transporter des résidus de compost non scellés dans le même contenant qu'une gamelle thermique en inox remplie de soupe aux pois potable, ni dépasser l'ergonomie confortable d'un seul trajet humain ($M_{\max} = 12\,000\,000\,\mathrm{mg} = 12\,\mathrm{kg}$ pour un panier porté à la main, ou $35\,000\,000\,\mathrm{mg}$ avec une brouette de jardin). Deux tâches de portage $\tau_i, \tau_j$ sont \textbf{compatibles en portage} ($\mathrm{Compat}(\tau_i, \tau_j) = 1$) le long d'un sous-trajet si et seulement si leurs fenêtres temporelles se chevauchent ($[e_i, l_i] \cap [e_j, l_j] \neq \emptyset$), si leurs classes sanitaires ne mélangent jamais \texttt{ORGANIC\_RESIDUE} et \texttt{POTABLE\_CULINARY} dans un porte-charge non compartimenté, et si la masse cumulée sur chaque arête respecte $\sum m_k \le M_{\mathrm{carrier}}$.
+
+\begin{lstlisting}[language=C++,caption={Regroupeur déterministe de tournées spatiales du domaine respectant les phases de la matière et les frontières sanitaires de \texttt{HaulingPhysics} (C++20).}]
+#include <cstdint>
+#include <span>
+#include <vector>
+
+namespace col::commons::triage {
+
+enum class MatterPhase : std::uint8_t {
+    NONE                 = 0,
+    LIQUID               = 1,
+    GRANULAR_PARTICULATE = 2,
+    DISCRETE_SOLID       = 3
+};
+
+enum class SanitationClass : std::uint8_t {
+    CLEAN_DRY        = 0,
+    POTABLE_CULINARY = 1,
+    ORGANIC_RESIDUE  = 2
+};
+
+struct ActionableToken {
+    std::uint64_t   blinded_claim_id;
+    std::uint16_t   origin_zone_id;
+    std::uint16_t   dest_zone_id;
+    std::int64_t    window_earliest_ms;
+    std::int64_t    window_latest_ms;
+    std::int64_t    haul_mass_mg;
+    MatterPhase     phase;
+    SanitationClass sanitation;
+};
+
+struct CoalescedHomesteadRound {
+    std::uint16_t              anchor_zone_id{};
+    std::int64_t               latest_deadline_ms{};
+    std::int64_t               peak_carried_mass_mg{};
+    SanitationClass            dominant_sanitation{SanitationClass::CLEAN_DRY};
+    std::vector<std::uint64_t> ordered_claim_ids{};
+};
+
+[[nodiscard]] constexpr bool AreSanitationClassesCompatible(
+    SanitationClass a, SanitationClass b) noexcept {
+    if ((a == SanitationClass::POTABLE_CULINARY && b == SanitationClass::ORGANIC_RESIDUE) ||
+        (a == SanitationClass::ORGANIC_RESIDUE && b == SanitationClass::POTABLE_CULINARY)) {
+        return false; // Ne jamais melanger recipients culinaires et residus de compost bruts dans un meme contenant.
+    }
+    return true;
+}
+
+[[nodiscard]] inline bool TryAppendToRound(
+    CoalescedHomesteadRound& round,
+    const ActionableToken& candidate,
+    std::int64_t max_ergonomic_mass_mg,
+    std::int64_t coalescing_horizon_ms) {
+    if (candidate.window_earliest_ms > round.latest_deadline_ms + coalescing_horizon_ms) {
+        return false;
+    }
+    if (!AreSanitationClassesCompatible(round.dominant_sanitation, candidate.sanitation)) {
+        return false;
+    }
+    if (round.peak_carried_mass_mg + candidate.haul_mass_mg > max_ergonomic_mass_mg) {
+        return false;
+    }
+    round.ordered_claim_ids.push_back(candidate.blinded_claim_id);
+    round.peak_carried_mass_mg += candidate.haul_mass_mg;
+    if (candidate.window_latest_ms < round.latest_deadline_ms) {
+        round.latest_deadline_ms = candidate.window_latest_ms;
+    }
+    if (candidate.sanitation != SanitationClass::CLEAN_DRY) {
+        round.dominant_sanitation = candidate.sanitation;
+    }
+    return true;
+}
+
+} // namespace col::commons::triage
+\end{lstlisting}
+
+Au lieu de six alertes harcelantes, la tablette du Foyer ou du Jardin affiche une seule carte calme et lisible : \textit{«~Marche matinale du jardin et du poulailler ($\approx 14\,\mathrm{min}$, panier de $3{,}2\,\mathrm{kg}$) : porter les épluchures de mirepoix du Foyer vers la baie de compostage, vérifier l'humidité des pois Alderman dans la planche~2, et ramasser 4~œufs au retour.~»}
+
+\section{Ressenti somatique épistémique, tirage volontaire et Protocole de refus}
+\label{sec:feel-pull-refusal}
+
+\subsection{Échelles qualitatives \texttt{BiologicalFeelTiers} de 1 à 5 sans fausse précision biométrique}
+
+Les applications industrielles de bien-être aliènent les gens de leur propre corps en fabriquant des «~scores de préparation~» pseudo-précis («~Récupération : $73{,}4\,\%$~») ou en diffusant en continu la télémétrie intime de fréquence cardiaque vers des serveurs infonuagiques \parencite{zuboff2019}. La Couche~6 impose une stricte \textbf{honnêteté somatique épistémique}, déjà ancrée dans \texttt{core/1\_simulation/src/core/chill\_loop.hpp} et \texttt{hud\_feel.js}, et en parfaite conformité avec la protection des renseignements biométriques sous la \texttt{Loi 25} du Québec (\texttt{RLRQ, c.~P-39.1}) :
+\begin{enumerate}
+    \item Cinq axes ordinaux qualitatifs --- Énergie, Hydratation, Alimentation, Confort thermique et Calme autonome (faisant écho à \textit{L'Œil Intérieur}) --- sont rendus exclusivement sur une échelle verbale lisible de 1 à 5 (par exemple, \textit{Épuisé / Fatigué / Stable / Reposé / Énergisé}, ou \textit{Tendu / Crispé / Ancré / Calme / Serein}).
+    \item Les chiffres physiologiques quantitatifs bruts (\texttt{bpm}, \texttt{kcal}, millikelvins cutanés) sont \textbf{supprimés par défaut} à moins que des capteurs biométriques locaux attestés matériellement ne soient explicitement installés et appariés par la personne (\texttt{l2\_biometric\_installed == true}), et même dans ce cas ils demeurent strictement dans la mémoire locale $R_0$ --- jamais propagés sur \texttt{l5\_l6.sock} ni consignés en Couche~3.
+\end{enumerate}
+
+\subsection{Tirage volontaire en deux étapes par \texttt{BlindedClaimHandle} et zéro palmarès}
+
+La Couche~4 ne conserve ni DID, ni graphes de toile de confiance, ni files d'attente poussées nominatives. Lorsqu'une étape de flux entre dans l'état \texttt{WAITING\_HUMAN}, la Couche~4 émet une exigence de capacité anonyme vers le haut à travers \texttt{l4\_l5.sock} vers la Couche~5, qui filtre la visibilité aux seuls gardiens et gardiennes titulaires du justificatif de compétence BBS+ à divulgation nulle de connaissance correspondant (par exemple, \texttt{Food\_Safety\_Steward\_L1} ou \texttt{Woodshop\_Router\_Safe}) \parencite{camenisch2004signature}. La Couche~6 présente alors une surface strictement volontaire en deux étapes :
+\begin{enumerate}
+    \item \textbf{Bassin des communs (\texttt{Available Tasks / Coalesced Rounds}) :} Cartes paginées, accessibles uniquement par tirage volontaire (\textit{pull-only}), affichant la portée physique, la marge horaire et l'équipement de protection requis --- avec \textbf{zéro série de victoires ludifiée, zéro compteur public d'achèvement et zéro palmarès de pression sociale}.
+    \item \textbf{Gardiennage personnel (\texttt{My Committed Rounds}) :} Réclamer une offre lie un jeton aléatoire de 24~octets \texttt{BlindedClaimHandle} via \texttt{l5\_l6.sock}, faisant passer le jeton de \texttt{OPEN\_POOL} à \texttt{CLAIMED\_BLINDED} sans révéler l'identité de la personne volontaire au moteur d'exécution de Couche~4.
+\end{enumerate}
+
+\subsection{Le Protocole de refus inconditionnel, \texttt{RestShield} et les quatre niveaux de notification}
+
+Comme l'a observé Albert O.~Hirschman dans \textit{Exit, Voice, and Loyalty} \parencite{hirschman1970} et comme l'a diagnostiqué Byung-Chul Han dans \textit{La Société de la fatigue} \parencite{han2015}, la coopération volontaire dégénère en auto-exploitation dès que le fait de prendre du recul entraîne une honte algorithmique subtile ou un verrouillage irréversible. Dans le premier widget de tâches d'amorçage (\texttt{hud\_feel.js}, lignes~771--809), une fois qu'un gardien cliquait sur \texttt{Commit}, aucun bouton \texttt{Step Back / Unclaim} n'existait encore --- une lacune corrigée constitutionnellement dès la version~3.1.
+
+\begin{invariant}[Protocole de refus inconditionnel et libération sans pénalité]
+\label{inv:protocol-of-refusal}
+Toute surface de la Constellation affichant une tâche \texttt{CLAIMED\_BLINDED} ou une demande de gouvernance DOIT exposer un contrôle immédiat en un seul geste \textbf{Prendre du recul / Remettre au bassin} (\texttt{UNCLAIM\_GUILT\_FREE}) accompagné d'un interrupteur matériel ou logiciel \textbf{Bouclier de repos} (\texttt{RestShield}). L'invocation de \texttt{UNCLAIM\_GUILT\_FREE} ou l'entrée en \texttt{RestShield} (suggérée automatiquement par hystérésis à déclencheur de Schmitt lorsque le ressenti somatique local atteint le palier~1 \textit{Épuisé} ou \textit{Tendu}, soit $\ge 8\,500\,\mathrm{bp}$ de charge cumulée, et ne se levant qu'en dessous de $\le 4\,500\,\mathrm{bp}$) :
+\begin{enumerate}
+    \item remet proprement le \texttt{BlindedClaimHandle} dans le bassin commun de Couche~5 (ou déclenche un maintien sécurisé L2 si une machine-outil active exige une mise à l'arrêt cadenassée \texttt{LOTO} conforme \texttt{CNESST / RSST / CSA~Z460}) avec \textbf{zéro pénalité réputationnelle} ($\Delta R = 0\,\mathrm{bp}$), \textbf{zéro réduction du plancher de subsistance} ($B_{\mathrm{baseline}} = 10\,000\,\mathrm{bp}$ invariant) et \textbf{zéro registre public de refus} ; et
+    \item coupe $100\,\%$ des notifications de Classe~2, Classe~3 et Classe~4 jusqu'à ce que la personne quitte volontairement son sanctuaire de repos.
+\end{enumerate}
+\end{invariant}
+
+Pour faire appliquer l'invariant~\ref{inv:protocol-of-refusal} sur chaque périphérique audio, visuel et tactile, \texttt{col-commonsd} classe toutes les communications sortantes vers l'humain en exactement quatre classes d'attention imposées matériellement :
+\begin{enumerate}
+    \item \textbf{Classe~1 --- Urgence vitale ou d'infrastructure (percée immédiate) :} Alertes paramédicales cliniques (Scénario~\texttt{Chi}, relais \texttt{Urgences-santé / 911}), verrous d'allergènes anaphylactiques, emballements thermiques, incendies ou ruptures de conduites par gel hivernal. Contourne \texttt{RestShield} grâce à des gabarits déterministes fixes sans aucun LLM (latence $\le 500\,\mathrm{ms}$).
+    \item \textbf{Classe~2 --- Rappel doux pour gardien engagé sur tâche critique :} Avertissements de minuterie limite sur une tâche \textit{déjà réclamée volontairement} par le gardien actif (par exemple, marmite approchant la fin des $120\,\mathrm{s}$ de pasteurisation \texttt{MAPAQ}). Supprimé immédiatement si la tâche est remise au bassin commun.
+    \item \textbf{Classe~3 --- Synthèse de délibération groupée (tirage calme planifié, 1--2$\times$/jour) :} Propositions de l'Agora, relectures de traités ricardiens, cartes de réconciliation de fracture du jumeau et revues d'entretien non urgentes, livrées strictement aux heures de synthèse choisies par la personne (ou par rafraîchissement passif d'un mur E-Ink).
+    \item \textbf{Classe~4 --- Offres ambiantes du bassin commun (tirage sans interruption uniquement) :} Tournées du domaine regroupées et besoins non assignés. Les éléments de Classe~4 ne font \textbf{jamais} sonner une cloche, vibrer un cellulaire en poche ni afficher une pastille de notification ; ils attendent en silence qu'une personne ouvre une surface de la Constellation lorsqu'elle souhaite contribuer.
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    node distance=0.85cm and 1.0cm,
+    src/.style={draw=gray!80!black, rounded corners=3pt, semithick, fill=gray!8, align=center, font=\scriptsize, minimum width=3.1cm, minimum height=1.1cm, inner sep=4pt},
+    filt/.style={draw=blue!75!black, rounded corners=3pt, thick, fill=blue!6, align=center, font=\scriptsize, minimum width=3.3cm, minimum height=1.15cm, inner sep=4pt},
+    surf/.style={draw=teal!80!black, rounded corners=3pt, thick, fill=teal!7, align=center, font=\scriptsize, minimum width=3.6cm, minimum height=1.15cm, inner sep=4pt},
+    refuse/.style={draw=purple!75!black, rounded corners=3pt, thick, fill=purple!6, align=center, font=\scriptsize, minimum width=7.5cm, minimum height=0.95cm, inner sep=4pt},
+    arr/.style={-{Stealth[length=2.2mm]}, thick}
+]
+    \node[src] (raw) {\textbf{Moteur L4 haute densité}\\ $38\text{--}2\,600+$ flux\\ $\Lambda_{\mathrm{raw}} \le 3{,}8 \times 10^5$/jour};
+    \node[filt, right=0.65cm of raw] (f1) {\textbf{Filtre 1 : Porte autonome}\\Supprime $89\text{--}92\,\%$ boucles\\Delta par sujet \texttt{/ws/v1}};
+    \node[filt, right=0.65cm of f1] (f2) {\textbf{Filtre 2 : Regroupeur spatial}\\Graphe pédestre $G_{\mathrm{space}}$\\Phases \texttt{HaulingPhysics}};
+    \node[surf, right=0.65cm of f2] (calm) {\textbf{UX Constellation calme}\\ $2\text{--}4$ tournées/jour\\Tirage \texttt{BlindedClaimHandle}};
+
+    \node[refuse, below=0.85cm of f2, xshift=0.9cm] (shield) {
+        \textbf{Protocole de refus inconditionnel \& \texttt{RestShield} à hystérésis ($8\,500 / 4\,500\,\mathrm{bp}$)}\\[2pt]
+        1 geste \texttt{UNCLAIM\_GUILT\_FREE} ($\Delta R = 0\,\mathrm{bp}$, $B_{\mathrm{baseline}}$ intact) $\longrightarrow$ Remet le jeton au bassin commun L5
+    };
+
+    \draw[arr] (raw.east) -- node[above, font=\tiny] {100\,\%} (f1.west);
+    \draw[arr] (f1.east) -- node[above, font=\tiny] {$\approx 9\,\%$} (f2.west);
+    \draw[arr] (f2.east) -- node[above, font=\tiny] {$2\text{--}4$/j} (calm.west);
+    \draw[arr, dashed] (calm.south) |- (shield.east);
+    \draw[arr, dashed] (shield.west) -| node[pos=0.25, below, font=\tiny] {Remise en file sans journal d'identité} (f2.south);
+\end{tikzpicture}%
+}
+\caption{Pipeline cybernétique d'atténuation de la variété en trois étapes transformant jusqu'à $380\,000$ transitions quotidiennes de Couche~4 en $2$ à $4$ tournées humaines calmes et spatialement regroupées, protégées par le Protocole de refus sans pénalité.}
+\label{fig:ch4-variety-attenuation}
+\end{figure}
+
+\section{Le catalogue définitif de référence des cinq lentilles : machines à états, schémas JSON-LD et maquettes calmes}
+\label{sec:five-lens-reference-catalog}
+
+Pour ancrer l'architecture de démon sémantique de type HTTP du chapitre~\ref{ch:constellation-membrane} dans des spécifications concrètes d'ingénierie, cette section présente les machines à états, les schémas de charge utile JSON-LD, les liaisons filaires C++20 et les maquettes d'interface calmes des \textbf{cinq familles canoniques de Lentilles d'application de Couche~6} servies par \texttt{col-commonsd} et \texttt{col-gatewayd} : (1)~\textit{Le Garde-Manger}, (2)~\textit{L'Atelier}, (3)~\textit{La Boulangerie / Le Foyer}, (4)~\textit{Le Studio Forge Scénario Zéro}, et (5)~\textit{L'Hyperviseur de Nœud Enveloppant}.
+
+\subsection{Lentille~1 : \textit{Le Garde-Manger} (\texttt{/api/l6/v1/pantry}) --- entropie périssable d'Arrhenius et absorption des détours}
+\label{subsec:lens-pantry}
+
+À la différence des outils manuels durables, les réserves alimentaires biologiques subissent une dégradation thermodynamique continue régie par la cinétique d'énergie d'activation d'Arrhenius du rancissement microbien et enzymatique à température ambiante $T(t)$ (mesurée en millikelvins \texttt{mK} par les sondes de chaîne du froid de Couche~2 dans les réfrigérateurs et caveaux à racines). \textit{Le Garde-Manger} intègre la durée de conservation résiduelle TTL en millisecondes (\texttt{pantry:expiryHlcMs}) et exécute un cycle de vie de réserve alimentaire en quatre états :
+\begin{equation}
+    \texttt{STOCKED\_FRESH} \;\xrightarrow{\text{prélèvement L2}}\; \texttt{REPLENISH\_LEASE\_ACTIVE} \;\xrightarrow{\text{pause L2 } > 12\,\mathrm{h}}\; \texttt{DETOUR\_AUTO\_THROTTLED} \;\xrightarrow{\text{TTL } < 24\,\mathrm{h}}\; \texttt{R1\_SURPLUS\_OFFERED}
+\end{equation}
+Lorsqu'un ménage part spontanément en randonnée dans les Laurentides ou les Cantons-de-l'Est pour la fin de semaine, les prélèvements sur les cellules de charge des tablettes en Couche~2 se mettent en pause. \textit{Le Garde-Manger} bascule automatiquement vers \texttt{DETOUR\_AUTO\_THROTTLED}, laissant tout bail de ramassage de courte durée (\texttt{AnonymousAppetiteLeaseV50}) expirer en silence sans aucune alerte de relance tout en publiant les denrées proches de la péremption sur le tableau des surplus de voisinage d'Anneau~$R_1$ (au-dessus d'unités courantes de cuisine comme la tasse métrique canadienne de $250\,\mathrm{mL}$, les grammes et les degrés Celsius convertis en entiers \texttt{mL}, \texttt{mg} et \texttt{mK}).
+
+\subsection{Lentille~2 : \textit{L'Atelier} (\texttt{/api/l6/v1/workshop}) --- usure cyclique durable, échelles du Pilier~II et paliers de flotte I à III}
+\label{subsec:lens-workshop}
+
+Un tour, une défonceuse CNC ou une surjeteuse ne pourrit pas sur une tablette calendaire ; ces machines s'usent par cycles mécaniques discrets, heures de broche et contraintes thermiques (\texttt{workshop:cumulativeUseMs}, \texttt{workshop:wearIndexBp}). \textit{L'Atelier} réunit trois responsabilités opérationnelles :
+\begin{enumerate}
+    \item \textbf{Intégration d'apprenti à double clé du Pilier~II (\texttt{collective:WorkCapabilityMatrix}) :} Résout le paradoxe de démarrage à froid de l'apprenti ($R_i(0) = 0$) en séparant les \textbf{tâches non supervisées de palier~0} (préparation de pièces de bois d'épinette-pin-sapin «~2$\times$4~» de $38\,000 \times 89\,000\,\mu\mathrm{m}$ sous norme \texttt{CSA~O86}, nettoyage, assortiment de boulonnerie \texttt{M6/M8}) des \textbf{tâches cosignées par mentor de palier~1}, où une personne en apprentissage exécute une étape sur machine de précision sous le verrouillage matériel à double clé \texttt{ATECC608A} d'un mentor certifié (laisse BLE $\le 2\,000\,\mathrm{mm}$) pour mériter son premier $\Delta R_{i,\mathrm{bp}} > 0$.
+    \item \textbf{Les quatre pénalités structurelles du matériel récupéré de Couche~7 au Stade~I :} Les milieux de vie démarrent au Jour~0 avec des appareils commerciaux récupérés sur \textit{Kijiji} ou \textit{Marketplace Montréal} (\texttt{HardwareFleetTier::kScavengedLayer7Shimmed}). \textit{L'Atelier} rend visibles les quatre pénalités mécaniques des micrologiciels verrouillés de Couche~7 sans inventer d'arbres technologiques factices de jeu vidéo :
+    \begin{itemize}
+        \item \textit{Pénalité~1 --- Cales d'instrumentation externes de Couche~2 :} Les pinces ampèremétriques externes et lecteurs optiques de DEL d'erreur entraînent une consommation de veille additionnelle (\texttt{parasitic\_shim\_overhead\_mw}) et une incertitude d'inférence de $\pm 1\,500\,\mathrm{bp}$.
+        \item \textit{Pénalité~2 --- Blocages durs aveugles en milieu de lot en Couche~4 :} Parce que le micrologiciel propriétaire dissimule l'usure des roulements derrière une DEL opaque \texttt{FAULT\_ERR\_42}, la machine subit des bris imprévus en pleine coupe (\texttt{unscheduled\_fault\_prob\_bp = 350}).
+        \item \textit{Pénalité~3 --- Escalade du tribut en Couche~7 :} Des éléments chauffants à puce DRM ou des cartes électroniques noyées dans la résine drainent les réserves fiduciaires externes ($\Phi_t$ en \texttt{cents} CAD) et paralysent les flux pendant des jours en attente de livraison externe.
+        \item \textit{Pénalité~4 --- Pénalités de coût de remplacement écologique $\lambda_{\mathrm{ERC}}$ en Couche~3 :} Envoyer au rebut un châssis moulé de $15\,\mathrm{kg}$ à cause d'un joint d'étanchéité de 2\,\$~CAD multiplie le $\lambda_{\mathrm{ERC}}$ par cycle d'un facteur $5\times$ à $20\times$.
+    \end{itemize}
+    \item \textbf{Rétrofits hybrides «~Droit à la réparation~» de Stade~II et Libération Zero-Stat de Stade~III :} Lorsqu'une guilde exécute un \textbf{rétrofit hybride Droit à la réparation} (\texttt{kRightToRepairHybrid}, appuyé au Québec par les dispositions de la \textit{Loi sur la protection du consommateur}, \texttt{RLRQ, c.~P-40.1}) --- en conservant le lourd bâti en fonte tout en remplaçant la carte verrouillée par une carte ouverte RISC-V/STM32 de Couche~2 et un adaptateur métrique imprimable --- la Couche~3 frappe une \textbf{prime de Preuve de gardiennage de première classe ($\Delta R_{i,\mathrm{bp}}$)} (\texttt{ProofOfStewardshipRetrofitRecordV50}) proportionnelle à l'exergie intrinsèque sauvée (\texttt{rescued\_chassis\_embodied\_exergy\_uj}). Au \textbf{Stade~III (\texttt{kNativeOpenSpec})}, la télémétrie acoustique et harmonique intégrale des roulements permet à la Couche~4 de planifier des remplacements préventifs calmes de 5~minutes sur boulonnerie métrique, réalisant la \textbf{Libération Zero-Stat}.
+\end{enumerate}
+
+\subsection{Lentille~3 : \textit{La Boulangerie / Le Foyer} (\texttt{/api/l6/v1/bakery}) --- métier à double boucle $85\,\%$ classiques / $15\,\%$ \textit{montage}}
+\label{subsec:lens-bakery}
+
+Restreinte strictement aux $N_s$ boulangers-membres intronisés du nœud du Foyer ($V_i(t) = 1 + R_i(t)$), \textit{La Boulangerie / Le Foyer} fusionne les cartes météorologiques anonymes d'appétit de cohorte en Couche~3 (\texttt{AnonymousAppetiteLeaseV50}) avec les cellules de charge de prélèvement sur étagère en Couche~2. Sous le Pilier~I (\texttt{collective:SurfaceAllocationPolicy}), la lentille alloue \textbf{$8\,500\,\mathrm{bp}$ ($85\,\%$) de la capacité des fours et chaudrons} aux denrées de base vérifiées du quartier (boules de pain croûté à mie moelleuse au levain \texttt{CrispyFluffyFrenchBreadRecipeV50}, variante sans gluten sarrasin/riz/psyllium, et gamelles thermiques en inox de soupe aux pois jaunes québécoise conformes aux normes \texttt{RCCQ / MAPAQ}) et réserve \textbf{$1\,500\,\mathrm{bp}$ ($15\,\%$) de capacité au \textit{montage} compositionnel de la Dre~Sofia} (\texttt{Dr\_Sofia}) --- des expérimentations culinaires non commandées dont la viabilité est validée après cuisson par le dégagement physique des tablettes et les notes anonymes optionnelles \texttt{MONTAGE\_TASTE\_FEEDBACK}.
+
+\subsection{Lentille~4 : \textit{Le Studio Forge Scénario Zéro} (\texttt{/api/l6/v1/scenario-zero}) --- cycle de vie Khronos, asymptote \TeX{} et dérive du substrat}
+\label{subsec:lens-forge-studio}
+
+\textit{Le Studio Forge Scénario Zéro} modélise le logiciel comme un objet gouverné de Couche~6 à la manière de Khronos/OpenGL traversant cinq phases canoniques (\textit{1.~Friction vers RFC $\to$ 2.~Charte de groupe de travail $\to$ 3.~Amorçage et construction $\to$ 4.~Ratification de spécification $\to$ 5.~Maintenance et équilibre dormant}). Lorsqu'un artefact logiciel ratifié atteint une maturité inébranlable (\textbf{L'asymptote \TeX{}}), les incidents tombent à zéro et le gardiennage opérationnel de chaque mainteneur décroît ($R_i(t) \to 0$) tandis que leur plancher civique universel non décroissant ($B = 1 = 10\,000\,\mathrm{bp}$) empêche toute prise de contrôle par un mainteneur unique sur un nœud dormant. La lentille sommeille en état \texttt{DORMANT\_EQUILIBRIUM} jusqu'à ce qu'une révision matérielle de Couche~2 déclenche une \textbf{carte de réveil par diff sémantique de dérive du substrat}.
+
+\subsection{Lentille~5 : \textit{L'Hyperviseur de Nœud Enveloppant} (\texttt{/api/l6/v1/envelope}) --- baux spatiaux aveugles au domaine et jurisprudence à deux vitesses}
+\label{subsec:lens-enveloping-hypervisor}
+
+Lorsque $K$ nœuds polycentriques autonomes (p.\ ex.\ un Foyer domestique $N_s=4$, un Studio d'enregistrement acoustique $N_s=1$ et une Guilde de menuiserie $N_s=12$) partagent un même triplex ou bâtiment montréalais de Rosemont ou de Pointe-Saint-Charles, une rue ou un bassin versant, \textit{L'Hyperviseur de Nœud Enveloppant} élimine la friction politique bilatérale en $O(K^2)$ en enveloppant l'espace partagé dans $O(K)$ baux frontaliers aveugles au domaine (\texttt{EnvelopingBoundaryLeaseV50}) :
+\begin{itemize}
+    \item \textbf{Invariants physiques aveugles au domaine :} La lentille n'affiche jamais les assemblages internes de l'atelier de bois ni les pistes de mixage du studio ; elle affiche uniquement les décibels à la cloison (\texttt{max\_acoustic\_cb}, p.\ ex.\ plafond calme de $4\,200\,\mathrm{cB} = 42{,}0\,\mathrm{dBA}$ c.\ fenêtre diurne d'atelier à $8\,500\,\mathrm{cB}$), la puissance au disjoncteur (\texttt{max\_power\_mw}), l'exergie par fenêtre (\texttt{max\_exergy\_budget\_uj}), le delta d'échappement thermique (\texttt{max\_thermal\_delta\_mk}), le polygone 3D (\texttt{bounding\_box\_mm[6]}) et la durée de validité finie obligatoire \texttt{lease\_ttl\_ms}.
+    \item \textbf{Tableau de bord de jurisprudence à deux vitesses :} Affiche en temps réel les reçus de \textbf{préemption de danger sur voie rapide en Couche~2} (par exemple, une conduite d'eau éclatée par le gel hivernal déclenchant les sondes d'humidité et octroyant aussitôt un bail d'aspirateur à eau d'urgence à $8\,200\,\mathrm{cB}$ qui supplante en temps matériel milliseconde un bail calme de studio actif à $4\,500\,\mathrm{cB}$) parallèlement aux \textbf{scrutins asynchrones de précédent par diff sémantique sur voie lente} qui compilent de façon permanente les règles d'arbitrage ratifiées dans \texttt{col-execd}.
+\end{itemize}
+
+\begin{lstlisting}[language=jsonld,caption={Charge utile JSON-LD canonique unifiant les projections des cinq Lentilles de Couche~6 sur \texttt{col-commonsd} (v3.2).},label={lst:ch4-five-lens-jsonld}]
+{
+  "@context": {
+    "@version": 1.1,
+    "@vocab": null,
+    "col": "https://w3id.org/collective/v1/core#",
+    "pantry": "https://w3id.org/collective/v1/pantry#",
+    "workshop": "https://w3id.org/collective/v1/workshop#",
+    "hearth": "https://w3id.org/collective/v1/hearth#",
+    "zero": "https://w3id.org/collective/v1/zero#",
+    "env": "https://w3id.org/collective/v1/envelope#"
+  },
+  "@id": "urn:collective:l6:five-lens-composite-view-v32",
+  "pantry:activeStockLot": {
+    "@type": "pantry:StockLot",
+    "pantry:itemNeedRef": "need:sourdough_rye",
+    "pantry:ambientTempMk": 276150,
+    "pantry:expiryHlcMs": 1763856000000,
+    "pantry:drawdownRateMgPerDay": 450000,
+    "pantry:spoilageHazardBp": 820,
+    "pantry:detourAutoThrottled": false,
+    "pantry:surplusShareWindowMs": 43200000
+  },
+  "workshop:activeToolTwin": {
+    "@type": "workshop:ToolAsset",
+    "workshop:toolId": "tool:cnc-router-3axis-bay2",
+    "workshop:fleetTier": "STAGE_II_RIGHT_TO_REPAIR_HYBRID",
+    "workshop:cumulativeUseMs": 144000000,
+    "workshop:wearIndexBp": 1850,
+    "workshop:calibrationDueUseMs": 360000000,
+    "workshop:rescuedChassisExergyUj": 18500000000000,
+    "workshop:mintedRetrofitStewardshipBp": 4200
+  },
+  "hearth:dailyScheduleSplit": {
+    "@type": "hearth:RecipeBatch",
+    "hearth:nodeMembershipCountNs": 5,
+    "hearth:stapleAllocationBp": 8500,
+    "hearth:montageAllocationBp": 1500,
+    "hearth:activeMontageExperiment": "Boule au levain sauvage miso-sarrasin"
+  },
+  "zero:governedArtifact": {
+    "@type": "zero:SoftwareArtifact",
+    "zero:artifactId": "pkg:col-transit-router-v2",
+    "zero:khronosLifecyclePhase": "PHASE_5_DORMANT_EQUILIBRIUM",
+    "zero:dormantEquilibriumFlag": true,
+    "zero:universalBaselinePerMemberBp": 10000
+  },
+  "env:activeBoundaryLease": {
+    "@type": "env:BoundaryLease",
+    "env:envelopingNodeId": "node:house-envelope-block4",
+    "env:childNodeId": "node:solo-acoustic-studio",
+    "env:leaseTtlMs": 10800000,
+    "env:maxAcousticCb": 4200,
+    "env:maxPowerMw": 1500000,
+    "env:maxThermalDeltaMk": 2000,
+    "env:preemptionPriorityTier": 100
+  }
+}
+\end{lstlisting}
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    node distance=0.55cm and 0.6cm,
+    wire/.style={draw=teal!80!black, rounded corners=3pt, thick, fill=teal!5, align=left, font=\scriptsize, minimum width=4.3cm, minimum height=2.25cm, inner sep=5pt},
+    envwire/.style={draw=blue!80!black, rounded corners=3pt, thick, fill=blue!6, align=left, font=\scriptsize, minimum width=9.2cm, minimum height=2.25cm, inner sep=5pt}
+]
+    \node[wire] (w1) {
+        \textbf{1. Le Garde-Manger} (\texttt{<30\,s})\\[2pt]
+        $\bullet$ Chaîne du froid : \texttt{3,0}~$^\circ\mathrm{C}$ \texttt{(276\,150 mK)}\\
+        $\bullet$ Miches seigle TTL : \texttt{38 h} (Arrhenius)\\
+        $\bullet$ Bail ramassage : \texttt{Exp. auto 12 h}\\
+        $\bullet$ État détour : \texttt{Actif / Zéro harcèlement}\\
+        $\bullet$ \texttt{[Offrir surplus R1 avant perte]}
+    };
+    \node[wire, right=0.45cm of w1] (w2) {
+        \textbf{2. L'Atelier} (\texttt{<30\,s})\\[2pt]
+        $\bullet$ Baie CNC 2 : \texttt{Stade II Hybride}\\
+        $\bullet$ Usure : \texttt{1\,850 bp} (Proch. échange : \texttt{60 h})\\
+        $\bullet$ Garde : \texttt{Pilier II Double-Clé OK}\\
+        $\bullet$ ERC sauvé : \texttt{18,5 MJ} ($\Delta R = +4\,200\,\mathrm{bp}$)\\
+        $\bullet$ \texttt{[Réserver 2 h] [Consigner échange]}
+    };
+    \node[wire, right=0.45cm of w2] (w3) {
+        \textbf{3. La Boulangerie / Le Foyer} ($N_s=5$)\\[2pt]
+        $\bullet$ Demande cohorte L3 : \texttt{36 miches}\\
+        $\bullet$ \textbf{85\,\% Classiques} (\texttt{8\,500 bp}) : Levain\\
+        $\bullet$ \textbf{15\,\% Montage} (\texttt{1\,500 bp}) : Miso-seigle\\
+        $\bullet$ Bigelow $F_0$ : \texttt{74,0}~$^\circ\mathrm{C}$ / \texttt{347\,150 mK}\\
+        $\bullet$ \texttt{[Signer fournée matinale]}
+    };
+
+    \node[wire, below=0.55cm of w1] (w4) {
+        \textbf{4. Studio Forge Scénario Zéro}\\[2pt]
+        $\bullet$ Voix GT : $V_i = 10\,000 + R_{i,\mathrm{bp}}(t)$\\
+        $\bullet$ État : \texttt{Dormant} (Asymptote \TeX{})\\
+        $\bullet$ Chaleur baie $\to$ ECS : \texttt{8\,400 bp}\\
+        $\bullet$ Alerte : \texttt{Dérive sonde sol v0x04}\\
+        $\bullet$ \texttt{[Charte RFC adaptateur] [Veille]}
+    };
+    \node[envwire, right=0.45cm of w4] (w5) {
+        \textbf{5. Lentille Hyperviseur de Nœud Enveloppant} (\textit{Pièce $\to$ Rue $\to$ Bassin versant})\\[2pt]
+        $\bullet$ Nœuds enfants actifs : \texttt{Foyer (N=4)}, \texttt{Studio (N=1)}, \texttt{Établi (N=1)}\\
+        $\bullet$ Bail calme (\texttt{20h00-08h00}) : Plafond \texttt{4\,200 cB (42 dBA)}, \texttt{1,5 kW}, TTL \texttt{3 h}\\
+        $\bullet$ \textbf{Journal voie rapide :} \texttt{21h15 Fuite tuyau Aspirateur eau-poussière (8\,200 cB) a préempté Studio}\\
+        $\bullet$ \textbf{Scrutin diff sémantique voie lente :} \texttt{Ratifier Précédent Double-Capteur + Comp 120 m}\\
+        $\bullet$ \texttt{[Maintenir 500 ms pour cosigner -> Compiler vers col-execd]}
+    };
+\end{tikzpicture}%
+}
+\caption{Maquettes d'interface calmes pour les cinq Lentilles d'application canoniques de Couche~6 sur \texttt{col-commonsd}, conçues pour la Libération Zero-Stat (boucles d'interaction $<30$~secondes, zéro barre de points d'expérience ludifiée et relectures SI exactes).}
+\label{fig:ch4-five-lens-wireframes}
+\end{figure}
+
+La figure~\ref{fig:ch4-five-lens-wireframes} synthétise le catalogue définitif de référence des cinq lentilles conjointement avec le pipeline d'atténuation de la variété en trois étapes de la figure~\ref{fig:ch4-variety-attenuation}. En supprimant le bruit autonome, en projetant les deltas cloisonnés par domaine sur cinq familles de lentilles thermodynamiquement distinctes, en regroupant les tâches colocalisées le long de boucles pédestres sanitairement propres et en garantissant une sortie sans culpabilité à chaque étape, la Couche~6 assure que la technologie s'efface calmement à la périphérie de la vie communautaire. Ensuite, le chapitre~\ref{ch:edge-llms} examine comment des modèles de langage locaux optionnels assistent l'expression humaine et l'analyse à arrêt dur de diffs sémantiques au sein de cette frontière calme, sans jamais introduire de dépendance infonuagique, de gaspillage exergétique ni de vulnérabilité aux injections indirectes d'invites.

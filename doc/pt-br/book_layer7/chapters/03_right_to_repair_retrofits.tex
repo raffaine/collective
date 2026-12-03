@@ -1,0 +1,117 @@
+\chapter{Rompendo o DRM e a Coleira de Peças Proprietárias: Retrofits Híbridos de Direito ao Reparo e a Progressão da Frota em 3 Estágios}
+\label{ch:l7-right-to-repair}
+
+\epigraph{Quando as coisas que possuímos são projetadas para falhar e travadas contra nossas próprias mãos, o reparo deixa de ser mera manutenção e torna-se um ato de autogoverno constitucional.}{---\textcite{perzanowski2022right}, \textit{The Right to Repair}}
+
+Como um assentamento autônomo escapa das quatro penalidades estruturais do Hardware Reaproveitado da Camada~7 sem desperdiçar a imensa exergia incorporada já imobilizada no aço, cobre e ferro fundido das máquinas existentes? Se uma padaria solidária de bairro (\texttt{Scenario Gamma}) ou uma oficina de usinagem (\texttt{Scenario Alpha}) jogasse no aterro sanitário um forno comercial de lastro de $400\,\mathrm{kg}$ ou um torno mecânico de $1.200\,\mathrm{kg}$ simplesmente porque sua placa eletrônica proprietária foi afogada em epóxi e travada por DRM, a Camada~3 (\texttt{col-storaged}) registraria um pico catastrófico de Custo de Reposição Ecológica ($\lambda_{\mathrm{ERC}}$).
+
+No Diálogo~8 (\texttt{D8}) e no Invariante Transversal~\textbf{CCI-6}, o Conselho do Horizonte formalizou a \textbf{Progressão da Frota de Hardware em Três Estágios}. Em vez de descartar chassis pesados ou inventar melhorias estatísticas fictícias de videogame, as comunidades percorrem uma transição termodinâmica e de engenharia autêntica:
+\begin{equation}
+\textbf{Estágio~I: Frota L7 Reaproveitada} \;\xrightarrow{\text{Kit Híbrido de Direito ao Reparo}}\; \textbf{Estágio~II: Frota Híbrida} \;\xrightarrow{\text{Remanufatura Local Open-Spec}}\; \textbf{Estágio~III: Frota Nativa Open-Spec}
+\label{eq:ch3-three-tier-progression}
+\end{equation}
+
+Este capítulo especifica a anatomia de engenharia de um \textbf{Kit Híbrido de Retrofit de Direito ao Reparo do Estágio~II}, seu reconhecimento como \textbf{evento de primeira classe de Prova de Guardião na Camada~3}, seus escudos jurídicos estatutários na Camada~7 brasileira e como o \textbf{Hardware Nativo Open-Spec do Estágio~III} realiza a \textbf{Libertação Zero-Stat}.
+
+\section{Anatomia de Engenharia de um Retrofit Híbrido de Direito ao Reparo (Estágio II)}
+\label{sec:l7-stage2-anatomy}
+
+Em quase todo eletrodoméstico ou máquina comercial legada, a estrutura física que incorpora $95\%$ da exergia termodinâmica de manufatura --- a pedra ou chapa refratária do forno, o tambor de aço inoxidável da lavadora, o enrolamento do motor de indução, o barramento de ferro fundido retificado do torno ou o gabinete isolado do refrigerador --- permanece mecanicamente íntegra por 30 a 80 anos. O que falha ou bloqueia o guardião no quarto ano é a placa controladora proprietária de $250\,\mathrm{g}$ e uma articulação plástica barata.
+
+Um \textbf{Kit Híbrido de Retrofit de Direito ao Reparo} é um artefato de engenharia endereçado por conteúdo da Camada~6 (\texttt{collective:HardwareRetrofitBlueprint}, licenciado sob \texttt{CERN-OHL-S-2.0} e \texttt{AGPL-3.0}) publicado no \textbf{Grafo Ontológico} e no \textbf{Registro de Orquestração} por guildas federadas de hardware (\texttt{Scenario Alpha} e \texttt{Scenario Pi}). Todo kit de retrofit compreende três camadas padronizadas:
+\begin{enumerate}
+    \item \textbf{A Placa Controladora Aberta de Substituição na Camada~2:} Uma placa portadora de microcontrolador de hardware aberto baseada na hierarquia de três níveis com Zephyr RTOS da Pilha Soberana (\texttt{STM32H7} para controle determinístico em tempo real de movimento/inversores, \texttt{ESP32-S3} para telemetria local de ambiente ou \texttt{RP2040/RP2350} para interfaceamento de máquinas de estados PIO), protegida por opto-isolação galvânica de $2,5\,\mathrm{kV}_{\mathrm{RMS}}$ e um chip criptográfico de raiz de confiança \texttt{ATECC608A} embarcado.
+    \item \textbf{Chicote Direto de Transdutores Internos:} A equipe de retrofit remove a placa resinada legada e as garras externas de adaptação, ligando termopares tipo K internos, sensores de efeito Hall para corrente de fase de motor, encoders ópticos de eixo-árvore e acelerômetros piezoelétricos de rolamento diretamente aos canais ADC abertos da Camada~2.
+    \item \textbf{Adaptadores Mecânicos Métricos Imprimíveis em 3D / Usináveis em CNC:} Arquivos paramétricos STEP/OpenSCAD para suportes de fixação, acoplamentos de eixo e prensa-cabos de vedação que convertem travas plásticas proprietárias e buchas fora de padrão para parafusos métricos ISO padronizados \texttt{M6}/\texttt{M8} e rolamentos industriais de prateleira (como rolamentos padronizados \texttt{608-2RS} ou \texttt{6204-ZZ}).
+\end{enumerate}
+
+Quando o fluxo BPMN~2.0 de retrofit conclui e é aprovado no teste de intertravamento de segurança das Camadas~2/4, \texttt{col-telemetryd} promove o registrador de proveniência do gêmeo da ferramenta de \texttt{QUALITY\_SCAVENGED\_L7\_SHIM = 0x04} para \texttt{QUALITY\_RETROFIT\_HYBRID = 0x08}. Conforme quantificado na Tabela~\ref{tab:ch2-fleet-penalty-comparison}:
+\begin{itemize}
+    \item A sobrecarga de energia em espera cai em mais de $92\%$ (de $45.000\,\mathrm{mW}$ para $3.500\,\mathrm{mW}$);
+    \item A incerteza da telemetria estreita-se de $\pm 1.500\,\mathrm{bp}$ para $\pm 350\,\mathrm{bp}$;
+    \item Os bloqueios cegos não programados no meio do lote despencam quase $9\times$ (de $350\,\mathrm{bp}$ para $40\,\mathrm{bp}$); e
+    \item O tributo fiduciário anualizado com peças OEM cai em mais de $90\%$ (de $48.000\,\text{centavos/ano}$ para $4.500\,\text{centavos/ano}$ com relés ou rolamentos genéricos de mercado).
+\end{itemize}
+
+\section{Retrofits de Direito ao Reparo como Prova de Guardião de Primeira Classe na Camada 3 (\texttt{D8})}
+\label{sec:l7-retrofit-stewardship}
+
+Durante os Estágios~1A e~1B da gênese, realizar a engenharia reversa de um eletrodoméstico comum, redigir um novo kit de retrofit ou executar uma conversão verificada do Estágio~I $\to$ Estágio~II em uma máquina comunitária representa uma das contribuições termodinâmicas de maior alavancagem que um guardião pode realizar. Ela resgata centenas de megajoules de exergia incorporada no chassi contra o descarte em aterro sanitário enquanto reduz permanentemente o índice de dependência fiduciária externa $D_t$ do assentamento.
+
+Consequentemente, o Diálogo~8 (\texttt{D8}) e o Invariante Transversal~\textbf{CCI-6} determinam que a Camada~3 (\texttt{col-storaged}) e a Camada~5 (\texttt{col-kmsd}) tratem Retrofits Híbridos de Direito ao Reparo verificados como \textbf{eventos de primeira classe de Prova de Guardião ($\Delta V$ e $\Delta R_{i,\mathrm{bp}}$)} por meio de \texttt{ProofOfStewardshipRetrofitRecordV50}:
+
+\begin{theorem}[Verificação Termodinâmica da Cunhagem de Guardião por Direito ao Reparo]
+\label{thm:l7-retrofit-minting}
+Seja $c_{\mathrm{tool}}$ um aparelho reaproveitado da Camada~7 de Estágio~I com exergia incorporada de chassi $E_{\mathrm{chassis},\mu\mathrm{J}}$, Custo de Reposição Ecológica pré-retrofit por ciclo $\lambda_{\mathrm{ERC,pre}}$ e tributo anualizado externo da Camada~7 $\Phi_{\mathrm{tribute,pre}}$. Quando um guardião ou dupla mentor-aprendiz (\texttt{Scenario Kappa}) conclui um fluxo de retrofit na Camada~4 (\texttt{wf:right\_to\_repair\_retrofit}) e a Camada~2 (\texttt{col-telemetryd}) verifica que a ferramenta passou a transmitir telemetria assinada \texttt{0x08} com $\lambda_{\mathrm{ERC,post}} < \lambda_{\mathrm{ERC,pre}}$ pós-retrofit, o bônus de guardião $\Delta R_{i,\mathrm{bp}} > 0$ emitido no estado de membro da Camada~5 $V_{i,\mathrm{bp}}(t) = 10.000 + R_{i,\mathrm{bp}}(t)$ é estritamente limitado pela economia termodinâmica verificada:
+\begin{equation}
+\Delta R_{i,\mathrm{bp}} = \left\lfloor \frac{\alpha_{\mathrm{rescue}} \cdot E_{\mathrm{chassis},\mu\mathrm{J}} + \beta_{\mathrm{ERC}} \cdot N_{\mathrm{horizon}} \cdot \bigl(\lambda_{\mathrm{ERC,pre}} - \lambda_{\mathrm{ERC,post}}\bigr)}{E_{\mathrm{ref},\mu\mathrm{J}}} \right\rfloor
+\label{eq:ch3-retrofit-stewardship}
+\end{equation}
+em que $E_{\mathrm{ref},\mu\mathrm{J}} = 3.600.000.000.000\,\mu\mathrm{J}$ ($3,6\,\mathrm{MJ}$), satisfazendo o Invariante Anti-Farming (\texttt{D3}): zero $\Delta R_{i,\mathrm{bp}}$ pode ser emitido a menos que a telemetria física das Camadas~2/3 confirme a redução em $\lambda_{\mathrm{ERC}}$ e no consumo de adaptação.
+\end{theorem}
+
+\begin{lstlisting}[language=C++,caption={Registro de Primeira Classe de Prova de Guardião na Camada 3 para Retrofits de Direito ao Reparo (Estágio I $\to$ Estágio II)}]
+#pragma once
+#include <cstdint>
+#include <array>
+
+namespace collective::layer4 {
+
+struct ProofOfStewardshipRetrofitRecordV50 {
+    std::array<uint8_t, 32> retrofit_tx_cid;
+    std::array<uint8_t, 32> tool_did_hash;
+    std::array<uint8_t, 32> steward_did_hash;
+    int64_t rescued_chassis_embodied_exergy_uj{0}; // Exergia incorporada salva do descarte prematuro (uJ)
+    int64_t pre_retrofit_erc_per_cycle_uj{0};      // ERC Estagio I por ciclo (ex.: 850.000.000 uJ)
+    int64_t post_retrofit_erc_per_cycle_uj{0};     // ERC Estagio II por ciclo (ex.: 120.000.000 uJ)
+    int64_t eliminated_l7_tribute_cents_per_yr{0}; // Tributo OEM anual eliminado (centavos/ano)
+    int64_t minted_stewardship_bonus_bp{0};        // Delta R_i emitido em NodeMemberVoiceStateV50 da L5
+};
+
+} // namespace collective::layer4
+\end{lstlisting}
+
+De modo decisivo, conforme estabelecido na Parte~III (\S 3.5, Pilar~II \texttt{collective:WorkCapabilityMatrix}), os retrofits híbridos de Direito ao Reparo do Estágio~II também resolvem o \textbf{Paradoxo do Aprendiz em Partida Fria}: quem chega pela primeira vez com $R_i(0) = 0$ ($V_i(0) = B = 1$) pode coexecutar um retrofit de Estágio~II ao lado de uma pessoa mentora certificada sob intertravamento de hardware de chave dupla, aprimorando o ferramental físico da comunidade, dominando eletrônica de hardware aberto e conquistando seu peso inicial verificado de guardião $\Delta R_{i,\mathrm{bp}}$.
+
+\section{Frota Nativa Open-Spec do Estágio III e a ``Libertação Zero-Stat''}
+\label{sec:l7-stage3-zero-stat}
+
+À medida que a metalurgia regional (\texttt{Scenario Theta}) e as guildas de fabricação (\texttt{Scenario Alpha}, \texttt{Scenario Pi}) amadurecem nos Estágios~2 e~3, chassis híbridos desgastados são remanufaturados em \textbf{Hardware Nativo de Especificação Aberta da Coletividade de Estágio~III} (\texttt{QUALITY\_OPEN\_SPEC\_NATIVE = 0x02}):
+\begin{itemize}
+    \item Cada assento de rolamento, canaleta de retentor e furo de fixação obedece à \textbf{Regra de Uma Única Chave} (parafusos métricos ISO \texttt{M6}/\texttt{M8} de cabeça cilíndrica com sextavado interno) e envelopes modulares padronizados (\textbf{recipientes Gastronorm GN~1/1} e \textbf{caixas empilháveis ISO $600 \times 400\,\mathrm{mm}$}).
+    \item Chicotes internos de sensores transmitem continuamente RPM do motor, deriva de resistência dos enrolamentos e registradores de desgaste harmônico-acústico dos rolamentos diretamente pela Camada~2 (\texttt{col-telemetryd}) e Camada~3 (\texttt{col-storaged}).
+    \item Quando a assinatura acústico-harmônica de um rolamento cruza seu limiar preventivo de desgaste 40 horas antes da falha mecânica, a Camada~4 (\texttt{col-execd}) agenda automaticamente uma \textbf{troca métrica preditiva de 5 minutos} entre ondas de produção e pré-posiciona a peça exata fabricada localmente na lente \textbf{\textit{A Oficina}}.
+\end{itemize}
+
+Esta é a \textbf{Libertação Zero-Stat} (\texttt{D8}, \texttt{CCI-6}):
+\begin{quote}
+\textit{Evoluir do Hardware Reaproveitado de Estágio~I para uma Frota Nativa Open-Spec de Estágio~III nunca concede um multiplicador fictício de ``$+25\%$ na velocidade de assar pão''. Em vez disso, a sangria fiduciária externa com peças sobressalentes cai a zero ($\Phi_{\mathrm{tribute}} = 0\,\text{centavos}$) e as interrupções surpresa no meio do lote desaparecem ($350\,\mathrm{bp} \to 5\,\mathrm{bp}$). A máquina silencia no barramento de falhas, libertando o tempo humano sem limites de \texttt{Dr\_Sofia} para descanso, estudo e \textit{montage} criativa.}
+\end{quote}
+
+\section{Defesas Estatutárias de Direito ao Reparo na Camada 7 Brasileira}
+\label{sec:l7-statutory-r2r-shield}
+
+Fabricantes proprietários frequentemente ameaçam oficinas independentes de reparo com notificações extrajudiciais alegando violação de proteção tecnológica de software, infração de patente ou diluição de marca quando placas controladoras abertas de reposição são publicadas. A Camada~7 protege o assentamento e as guildas federadas (\texttt{Scenario Pi}) em São Paulo e no Brasil por meio de seis escudos jurídicos e técnicos complementares:
+
+\begin{table}[htbp]
+\centering
+\caption{Defesas Jurídicas Estatutárias de Direito ao Reparo e Hardware Aberto na Camada~7 (Brasil, São Paulo e Referência Comparada)}
+\label{tab:ch3-r2r-legal-shields}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Vetor Jurídico} & \textbf{Base Normativa Brasileira (e Comparada)} & \textbf{Defesa Operacional \& de Licenciamento da Camada~7} \\
+\midrule
+Substituição de Firmware Travado & \texttt{Lei 9.609/1998} (Lei de Software, Art.~6{\textordmasculine}, III) \& \texttt{Lei 9.610/1998} & Substituição integral da placa: os kits do Estágio~II removem e reciclam a placa original, executando Zephyr RTOS limpo sem copiar ou distribuir binários proprietários. \\
+Vedação de Venda Casada \& Garantia & \texttt{CDC --- Lei 8.078/1990} (Arts.~21, 32 e 39, I e IX) & Proíbe condicionamento de assistência ou garantia a peças exclusivas do fabricante (\textit{venda casada}) e impõe oferta contínua de componentes e manuais. \\
+Exaustão de Patente \& Uso Cooperativo & \texttt{LPI --- Lei 9.279/1996} (Art.~43, I, II e IV) & A venda lícita original esgota direitos patentários sobre o chassi adquirido; a Lei da Propriedade Industrial resguarda reparo privado e atos cooperativos sem fim mercantil. \\
+Conformidade RF, Elétrica \& Trabalho & \texttt{ANATEL Res.~680/2017} (Radiação Restrita), \texttt{ABNT NBR 5410}, \texttt{NR-10/12} & Substitui módulos legados por controladores homologados de baixa potência / cabo RS-485 isolado em \texttt{48V SELV} dentro das normas técnicas brasileiras vigentes. \\
+Referência Comparada Internacional & Diretiva (\texttt{UE}) 2024/1799 \parencite{eu_r2r_2024} (Direito ao Reparo) & Interoperabilidade de projetos de retrofit com redes irmãs europeias, proibindo travas de pareamento serializado (\textit{part-pairing}) e exigindo reparabilidade. \\
+Trava Copyleft Recíproca & \texttt{CERN-OHL-S-2.0} \parencite{cern_ohl_v2} \& \texttt{AGPL-3.0} \parencite{agplv3} & Impede que qualquer corporação externa cerque uma placa de retrofit do Estágio~II em produto fechado sem liberar integralmente os arquivos CAD/Gerber derivados. \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+De modo decisivo, como um Retrofit Híbrido de Direito ao Reparo do Estágio~II \textbf{substitui completamente} a placa controladora proprietária do fabricante por um controlador de código aberto com Zephyr RTOS executando firmware limpo da Pilha Soberana, o nó jamais copia, corrige binariamente ou redistribui um único byte de firmware proprietário protegido por direito autoral. O circuito original é fisicamente desparafusado e destinado à recuperação mineral no \texttt{Scenario Mu}, tornando reivindicações de violação de software juridicamente sem objeto desde o primeiro instante.

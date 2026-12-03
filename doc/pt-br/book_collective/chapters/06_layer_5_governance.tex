@@ -1,0 +1,957 @@
+\chapter[Camada 5: Governança e a Malha Federada]{Camada 5: Governança, a Teia de Confiança e a Malha Federada}
+\label{chap:layer5_governance}
+
+\epigraph{
+    ``A confederação é uma rede de conselhos administrativos cujos membros ou delegados são eleitos por assembleias democráticas populares presenciais... Seu propósito é interligar comunidades em um todo viável sem comprometer a vitalidade democrática da base.''
+}{--- \textit{Murray Bookchin}, \textnormal{A Ecologia da Liberdade} \parencite{bookchin1982}}
+
+\epigraph{
+    ``Um sistema viável é um organismo que sobrevive em um ambiente de complexidade mutável. Ele preserva sua identidade por meio da autonomia no nível operacional, coordenada por retroalimentação cibernética, e não por decreto autoritário.''
+}{--- \textit{Stafford Beer}, \textnormal{Cérebro da Firma} \parencite{beer1972}}
+
+\epigraph{
+    ``Empreendimentos aninhados: atividades de apropriação, provisão, monitoramento, aplicação de regras, resolução de conflitos e governança são organizadas em múltiplas camadas de empreendimentos aninhados.''
+}{--- \textit{Elinor Ostrom}, \textnormal{Governando os Comuns} \parencite{ostrom1990}}
+
+Se você entrar em uma sala onde pessoas tentam se autogovernar no mundo legado, encontrará quase com certeza uma atmosfera de exaustão silenciosa.
+
+Verá cadeiras dobráveis enfileiradas sob lâmpadas fluorescentes zumbindo, mesas abarrotadas de embalagens de marmita pela metade e impressões jurídicas, e gente apertando os olhos diante de planilhas. Verá atrito interpessoal: o militante barulhento que monopoliza toda fala; a artesã silenciosa cujo saber essencial nunca é ouvido; a mãe solo que precisou sair mais cedo porque a creche comunitária fechou às 17h30; a disputa amarga de facções por cem reais no caixa pequeno de uma associação de bairro. O mundo legado nos ensinou a interpretar essa miséria como natureza humana. Disse-nos que a autogovernança é uma vaidade ineficiente, que a democracia direta degenera inevitavelmente em caos e que a única forma prática de administrar um assentamento humano é através da hierarquia fria da diretoria corporativa ou da engrenagem distante do Estado representativo.
+
+A Pilha Soberana rejeita esse veredito. O esgotamento da organização coletiva moderna não é uma falha biológica inata; é um artefato de ferramentas quebradas. Obrigamos seres humanos a carregar em suas mentes ansiosas aquilo que nenhuma mente humana foi feita para carregar: rastrear quem trabalhou quantas horas, auditar se o inversor solar comunitário está degradando, calcular se a reserva de água da cisterna do próximo mês suporta uma onda de calor e negociar confiança mútua do zero em toda reunião de terça-feira à noite.
+
+A Camada~5 existe para erguer esse peso administrativo dos ombros do espírito humano.
+
+Ela é a consciência metabólica da Pilha Soberana. Abaixo dela, as Camadas~1 a~4 descrevem a física intransigente da terra e do calor: o que é mecanicamente verdadeiro, o que é termodinamicamente custeável e como motores determinísticos de estado agendam o trabalho físico. A Camada~5 não toca o solo, não lê a tensão de um inversor e não aciona uma válvula de água. Sua responsabilidade é social, ética e política: ela determina quais fluxos são \textit{legítimos}, quem detém legitimidade para propô-los, como o trabalho é reconhecido e como comunidades soberanas se federam por vales, microbacias e biorregiões sem recriar o Estado imperial.
+
+\section{Posição na Pilha: A Membrana Legislativa}
+\label{sec:l5-position}
+
+\subsection{Adjacência Estrita e a Tríade de Daemons}
+
+A Pilha Soberana impõe separação absoluta de responsabilidades. Modelos monolíticos de execução e atalhos que saltam camadas são estritamente proibidos. A Camada~5 não existe como um conjunto amorfo de scripts; ela é instanciada como um daemon POSIX autônomo em C++20 com isolamento de chaves: \texttt{col-kmsd} (o Daemon de Gestão de Chaves e Governança Constitucional), executando puramente em aritmética inteira de ponto fixo de 64 bits em SI e pontos-base (\texttt{bp}, onde $10.000\,\mathrm{bp} = 1{,}0000$) com zero instruções de ponto flutuante. O Volume Complementar~5 (\textit{Camada~5: O Núcleo Constitucional, o Piso Universal e o Hipervisor do Nó Envolvente}) desenvolve os protocolos criptográficos completos e os portões de governança dos 25 cenários; este capítulo apresenta a arquitetura constitucional da Camada~5 e suas interconexões entre camadas.
+
+O daemon de governança opera como uma \textit{Membrana Legislativa} estritamente delimitada. Situa-se entre a Camada~4 abaixo e a Camada~6 acima, mantendo comunicação exclusivamente através de Unix Domain Sockets locais:
+\begin{itemize}
+  \item \textbf{Adjacência Descendente (\texttt{/run/collective/ipc/l4\_l5.sock}):} O \texttt{col-kmsd} faz interface com a Camada~4 (\texttt{col-execd}, o Orquestrador Determinístico). A Camada~5 ratifica fluxos de trabalho, estabelece políticas permanentes (como pisos ecológicos e tetos de capacidade humana) e emite identificadores anônimos de reivindicação para tarefas aceitas. Em contrapartida, o \texttt{col-execd} reporta fatos físicos agregados, alertas e provas de conclusão de tarefas.
+  \item \textbf{Adjacência Ascendente (\texttt{/run/collective/ipc/l5\_l6.sock}):} O \texttt{col-kmsd} faz interface com a Camada~6 (\texttt{col-commonsd}, o Daemon da Ágora Semântica). A Camada~5 entrega ofertas de tarefas, propostas deliberativas e explicações de decisões. Em retorno, o \texttt{col-commonsd} envia intenções humanas estruturadas, cédulas criptografadas, delegações líquidas e ofertas de intercâmbio compiladas a partir da linguagem natural.
+  \item \textbf{Federação Horizontal (\texttt{col-kmsd} para \texttt{col-kmsd} Par):} Ao coordenar com Nós irmãos através da biorregião, a Camada~5 troca anúncios de capacidade, atualizações de rotas por vetor de caminho e pactos de tratados bilaterais. De modo crucial, a Camada~5 nunca toca diretamente interfaces físicas de rede: cargas horizontais de governança descem pela Camada~4, são registradas no repositório CRDT da Camada~3 e transmitidas fisicamente por enlaces em malha Reticulum pela Camada~2 (\texttt{col-meshd}).
+\end{itemize}
+
+A Tabela~\ref{tab:l5-interfaces} resume tudo o que atravessa as fronteiras da Camada~5.
+
+\begin{table}[htbp]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{|p{0.24\textwidth}|p{0.72\textwidth}|}
+\hline
+\textbf{Direção} & \textbf{Conteúdo} \\
+\hline
+\textbf{Camada 5 para Camada 4} & Fluxos ratificados; políticas permanentes (pisos ecológicos, ordem de prioridades, piso de sobrevivência, manuais de emergência, teto de capacidade humana); cotas de exportação entre Nós e restrições de pareamento; migrações e drenagens de fluxos em curso; suspensões ordenadas em recurso; identificadores anônimos de reivindicação para tarefas aceitas. \\
+\hline
+\textbf{Camada 4 para Camada 5} & Intenções de tarefa; alertas e exceções; escalonamentos de conflito piso-contra-piso; atestações de conclusão; telemetria física agregada necessária à política (taxas de recarga, vazão de córregos, níveis de reserva, provas medidas de transferência física). \\
+\hline
+\textbf{Camada 5 para Camada 6} & Ofertas de tarefas para Guardiões elegíveis; alertas com público-alvo definido; explicações de decisões para as pessoas afetadas; propostas e registros de justificativa para deliberação; anúncios de rotas de recursos entre Nós liberados para pareamento na Ágora. \\
+\hline
+\textbf{Camada 6 para Camada 5} & Intenções humanas e propostas; cédulas criptografadas; delegações; impugnações e recursos; autodeclarações de capacidade e licença-cuidado; depoimentos de audiências; intenções estruturadas de troca na Ágora (lances, ofertas e pactos bilaterais em JSON-LD). \\
+\hline
+\textbf{Camada 5 para Camada 5 Par} & Anúncios de Capacidade; Anúncios de Rota; Intenções de Requisição de Recursos; compromissos em Canais Bilaterais de Compensação; Retiradas de Rota (\texttt{WITHDRAW}); Pactos de Tratado Biorregional. \\
+\hline
+\end{tabular}
+\caption{O que atravessa as fronteiras verticais e horizontais da Camada 5.}
+\label{tab:l5-interfaces}
+\end{table}
+
+As interfaces que um Guardião utiliza para governar no Nó físico são idênticas às interfaces de Camada~6 usadas para governar agentes simulados no Oasis. O retorno dos participantes durante simulações sombra (Capítulo~10) testa diretamente sob estresse e aprimora a experiência real de governança.
+
+\subsection{O Que a Camada 5 Recusa-se a Fazer}
+
+Uma arquitetura define-se tanto pelo que o sistema se recusa a fazer quanto pelo que executa. A Camada~5 impõe três fronteiras operacionais estritas:
+\begin{enumerate}
+  \item \textbf{A Camada 5 Nunca Executa Ações Físicas:} Não possui drivers, não lê registradores Modbus e não energiza contatores. A imposição de regras sobre a realidade física é executada deterministicamente pela Camada~4 (\texttt{col-execd}) contra o Livro-Contábil Termodinâmico da Camada~3; o cuidado com regras de conduta humana é conduzido por pessoas vivas por meio da justiça restaurativa.
+  \item \textbf{A Camada 5 Nunca Analisa Linguagem Natural:} Deliberação, debate, nuance emocional e explicação textual são atividades da Camada~6. O \texttt{col-commonsd} traduz linguagem humana natural para registros JSON-LD canônicos e assinados antes de enviá-los para baixo. A Camada~5 processa apenas cargas tipadas e assinadas criptograficamente.
+  \item \textbf{A Camada 5 Detém Zero Identidade Jurídica Legada:} Nomes civis, pessoas jurídicas, CNPJ, registros fiscais e conformidade estatutária pertencem exclusivamente à Camada~7 (\texttt{col-adversaryd}). Colisões entre pactos comunitários e leis municipais ou estaduais legadas sobem através da Camada~6 para a Camada~7 como itens de política, em vez de serem tratadas dentro da Teia de Confiança.
+\end{enumerate}
+
+\subsection{Os Três Níveis de Metarrecursão}
+
+A Camada~5 é a única camada metarrecursiva da Pilha Soberana. Ela governa simultaneamente em três profundidades recursivas distintas:
+\begin{itemize}
+  \item \textbf{Nível Um (Governando a Camada Abaixo):} Ratificar, migrar e drenar fluxos da Camada~4; estabelecer as políticas permanentes, ordens de prioridade de exergia e envelopes de segurança de atuação que o Orquestrador impõe.
+  \item \textbf{Nível Dois (Governando Seu Próprio Domínio):} Gerir identidade, Riqueza Reputacional, delegação líquida, espaços de nomes de conselhos, ritos de assembleia e sanções restaurativas.
+  \item \textbf{Nível Três (Governando a Si Mesma):} Estabelecer as regras constitucionais pelas quais regras de governança são promulgadas, emendadas, auditadas e contestadas.
+\end{itemize}
+Um defeito no Nível Um para uma máquina; um defeito no Nível Dois gera atrito social; mas um defeito no Nível Três pode tornar uma injustiça permanente. Por essa razão, a governança de Nível Três é protegida pelas salvaguardas matemáticas, procedimentais e culturais mais rigorosas de toda a pilha.
+
+\section{Identidade: A Teia de Confiança Sem o Estado}
+\label{sec:l5-identity}
+
+\subsection{Identidade Sem o Estado}
+
+No mundo legado, a identidade humana é uma concessão outorgada por uma autoridade externa: um governo nacional emite um passaporte ou RG, um banco abre uma conta, ou um monopólio corporativo concede um acesso OAuth. O que o Estado soberano concede, o Estado pode revogar. Um decreto administrativo ou bloqueio judicial automatizado pode congelar as contas bancárias de um dissidente, cancelar suas credenciais ou torná-lo civilmente inexistente.
+
+A Camada~5 substitui a identidade concedida por uma \textit{Teia de Confiança} enraizada na realidade física. A identidade de um Guardião não é uma linha em um banco de dados centralizado; é um conjunto de chaves criptográficas protegidas em hardware e a teia viva de atestações entre pares vinculadas a elas.
+
+\subsection{Resistência Sybil e Semeadura Física}
+
+Um sistema de governança que conta seres humanos precisa distinguir uma pessoa de muitas. Em ambientes puramente virtuais, a identidade pseudônima convida a ataques Sybil: um adversário pode subir dez mil robôs de software na nuvem para inundar uma assembleia, capturar uma votação ou exaurir um recurso comum.
+
+A Pilha Soberana resolve a resistência Sybil por meio da \textit{Semeadura Física} (\textit{Physical Seeding}). Identidades criptográficas não podem ser cunhadas pela internet. Uma nova identidade só conquista estatuto de membro quando membros existentes a coassinam presencialmente em um encontro ou assembleia física (o Protocolo Gênesis, Capítulo~9). Os coassinantes atestam fisicamente que partilharam pão ou café, trabalharam lado a lado e verificaram presencialmente que quem ingressa é um ser humano vivo. O número exigido de coassinantes e sua independência topológica no grafo de confiança são metarregras ratificadas no Pacto Gênesis.
+
+\subsection{Identificadores Pareados e Divulgação Seletiva}
+
+Esquemas antigos de privacidade pressupunham que guardar credenciais em bancos separados de cada conselho impediria correlações. Na prática, trata-se de uma ilusão perigosa: se a mesma chave pública aparece no registro do Conselho da Água e nos prontuários do Conselho de Saúde, um observador consegue cruzar as chaves e reconstruir um perfil comportamental completo.
+
+Na Camada~5, a privacidade é embutida diretamente na derivação da identidade:
+\begin{itemize}
+  \item \textbf{Identidade Mestra e Enclaves de Hardware:} Cada Guardião mantém uma chave mestra de identidade guardada em um elemento físico isolado de segurança (como um coprocessador ATECC608A ou TPM em hardware). Essa chave mestra jamais é exposta a conselhos, sockets de rede ou pares.
+  \item \textbf{Identificadores Pareados (\texttt{did:peer}):} Para cada conselho, guilda ou relação entre pares de que participa, o \texttt{col-kmsd} deriva deterministicamente um \textit{identificador descentralizado pareado} distinto \parencite{w3c2022vc}. Identificadores pareados não compartilham parâmetros públicos e não podem ser vinculados entre si sem o consentimento explícito e criptograficamente assinado do Guardião.
+  \item \textbf{Credenciais BBS+ de Divulgação Seletiva:} Certificações (como habilitação clínica, autorização para alta tensão elétrica ou boas práticas sanitárias em cozinha) são emitidas como Credenciais Verificáveis BBS+. Usando provas de conhecimento zero, um Guardião pode provar que detém uma certificação válida da classe exigida sem revelar seu nome, outras credenciais ou identificadores usados em outros conselhos.
+\end{itemize}
+
+Quando uma tarefa exige habilitação em alta tensão, o cliente do Guardião comprova elegibilidade ao \texttt{col-kmsd} mediante uma prova de conhecimento zero. O \texttt{col-kmsd} confirma a validade e emite um identificador anônimo de reivindicação (\texttt{ClaimHandle}) para a Camada~4. O Orquestrador aprende apenas que uma pessoa autorizada aceitou a tarefa; jamais descobre quem é essa pessoa.
+
+\subsection{Perda de Chave, Recuperação Social e Revogação}
+
+Perder uma chave física não pode significar perder o lar, a voz ou a comunidade. A Camada~5 implementa recuperação social de chaves em limiar $M$-de-$N$ \parencite{shamir1979}. Cada Guardião divide seu segredo de recuperação em cotas cifradas distribuídas entre companheiros de confiança de sua escolha. Se uma chave se perde ou é destruída, $M$ dos $N$ guardiães se reúnem pessoalmente com o Guardião. Após confirmarem a identidade presencialmente, os guardiães assinam uma transação de recuperação que revincula o estatuto, as credenciais e a Riqueza Reputacional do Guardião a uma chave física recém-gerada.
+
+Credenciais também podem ser revogadas: uma habilitação técnica pode vencer, uma guilda emissora pode constatar um erro de inspeção ou uma credencial pode ser suspensa como sanção restaurativa. A revogação é publicada por registros acumuladores criptográficos. Verificadores conseguem provar matematicamente que uma credencial apresentada não foi revogada sem descobrir qual credencial específica estão auditando.
+
+\subsection{O Armazenamento Particionado de Governança}
+
+A Camada~5 mantém um banco de dados isolado de governança, particionado por espaço de nomes de conselho e replicado entre nós de borda usando SQLCipher e Árvores de Merkle Esparsas (SMT). Ele é estritamente desacoplado do Livro-Contábil Termodinâmico:
+\begin{itemize}
+  \item \textbf{Armazenamento de Governança (Camada 5):} Conselhos, regras, registros de justificativa, delegações cifradas e cédulas.
+  \item \textbf{Livro-Contábil Termodinâmico (Camada 3):} Contas físicas de exergia, Prova de Trabalho Termodinâmico, hashes de sensores e registros de atuação.
+\end{itemize}
+Os dois repositórios jamais compartilham chaves estrangeiras de banco de dados, e a Camada~5 detém zero privilégios de escrita sobre a Camada~3.
+
+\section{Estatuto de Membro, Zeladoria e a Lei Unificada de Peso Constitucional de Voto}
+\label{sec:l5-standing}
+
+\subsection{A Lei Unificada de Peso Constitucional de Voto: \texorpdfstring{$V_i(t) = B + R_i(t) = 1 + R_i(t)$}{V\_i(t) = 1 + R\_i(t)}}
+
+Uma falha fatal tanto das corporações capitalistas quanto das primeiras DAOs da Web3 é a confusão entre riqueza financeira e voz na governança. Inversamente, uma meritocracia pura ($V_i(t) = R_i(t)$ com piso cívico igual a zero) sofre de uma vulnerabilidade sutil e catastrófica em comuns maduros (\texttt{D2}, \texttt{D3}, Volume Complementar~5 Capítulo~1): à medida que um protocolo de software bem projetado (Cenário~Zero) ou uma oficina atinge maturidade estável --- o que chamamos de \textbf{Equilíbrio Dormente (``A Assíntota do \TeX{}'')} --- os incidentes de manutenção caem a zero e a reputação operacional de todo membro fundador decai sob a entropia reputacional $\lambda$ rumo a $R_i(t) \to 0$, liberando os criadores para viver uma vida composicional de \textit{montage}. Se o peso de voto fosse puramente $R_i(t)$, um nó dormente onde $\sum_j R_j(t) \to \epsilon \approx 0$ ficaria indefeso contra o \textbf{Sequestro de Nó Dormente por Mantenedor Único}: um único ator oportunista que submetesse um remendo trivial de desvio de hardware ($\Delta R_{\mathrm{attacker}} = 0{,}05$) capturaria instantaneamente $\frac{0{,}05}{0{,}05 + N_s \epsilon} \to 100\%$ do poder de voto da Camada~5 naquele nó!
+
+Para tornar o Sequestro de Nó Dormente por Mantenedor Único matematicamente impossível enquanto preserva a liderança técnica conquistada em campo durante operações ativas, o \texttt{col-kmsd} impõe a \textbf{Lei Unificada de Peso Constitucional de Voto (\texttt{CCI-2})}:
+\begin{equation}
+V_i(t) = B + R_i(t) = 1 + R_i(t) \qquad \bigl(\text{ponto fixo: } V_{i,\mathrm{bp}}(t) = B_{\mathrm{bp}} + R_{i,\mathrm{bp}}(t) = 10.000 + R_{i,\mathrm{bp}}(t)\bigr)
+\label{eq:l5_unified_voting_law}
+\end{equation}
+para todo membro empossado $i \in \mathcal{M}_{\mathrm{node}}$ de um nó de Camada~5 ($N_s = |\mathcal{M}_{\mathrm{node}}|$), armazenada em \texttt{NodeMemberVoiceStateV50}:
+\begin{enumerate}
+  \item \textbf{O Piso Cívico Universal Não Decrescente ($B = 1 \equiv 10.000\,\mathrm{bp}$):} Conferido automaticamente a todo membro humano do nó ($N_s$). Não pode ser comprado, transferido ou perdido por inatividade ($\frac{dB}{dt} = 0$), e nos Nós Envolventes residenciais assegura uma reivindicação incondicional sobre o piso de sobrevivência ($B_{\mathrm{baseline}}$).
+  \item \textbf{O Bônus Decrescente de Prova de Guardião ($R_i(t) \ge 0 \equiv R_{i,\mathrm{bp}}(t)$):} Peso operacional específico do domínio conquistado exclusivamente dentro da ontologia daquele nó e sujeito à entropia reputacional exponencial $\lambda$ (Equação~\ref{eq:reputation_decay}).
+\end{enumerate}
+
+Sob a Equação~\eqref{eq:l5_unified_voting_law}, quando um nó maduro com $N_s = 50$ membros entra em Equilíbrio Dormente ($R_j(t) \to 0$), o peso total de voto do nó converge para o piso cívico $\sum_{j=1}^{N_s} V_j(t) = N_s \cdot B = 50$. Um único mantenedor que realize um ajuste isolado ($\Delta R = 0{,}5$) detém apenas $\frac{1 + 0{,}5}{50 + 0{,}5} \approx 2{,}97\%$ do peso de governança --- conduzindo suavemente o nó da engenharia ativa ponderada por mérito durante a implantação de alta rotação até a custódia cívica de um membro, um voto durante a dormência, sem uma única chave manual de troca de modo.
+
+\subsection{Regimes Universais de Escala (\texorpdfstring{$N_s = 1$, $N_s = 2$, $N_s \gg 2$}{N\_s = 1, 2, >> 2}) e Escopo Estrito de \texorpdfstring{$N_s$ vs.\ $N_p$}{N\_s vs. N\_p}}
+
+A Equação~\eqref{eq:l5_unified_voting_law} escala sem atritos por todos os três regimes estruturais humanos (Volume Complementar~5, Capítulo~3):
+\begin{itemize}
+  \item \textbf{Regime I --- Nó Gênesis Solo ($N_s = 1$):} Uma artesã solitária ou fundadora de estúdio detém $V_1(t) / V_1(t) = 100\%$ da voz interna de Camada~5 de seu nó pessoal desde o Dia~0 ($R_1(0) = 0 \implies V_1(0) = 1$), desfrutando autonomia pessoal sem atrito enquanto importa pactos externos de segurança de ferramentas e obedece às concessões espaciais de fronteira do Hipervisor do Nó Envolvente.
+  \item \textbf{Regime II --- Colaboração Diádica ($N_s = 2$):} Qualquer zeladoria conquistada $R_1(t) > R_2(t)$ desempata um impasse operacional entre duas pessoas em favor do praticante ativo (por exemplo, uma mestra experiente orientando um aprendiz $R_2 = 0$ no Cenário~$\kappa$), enquanto artefatos abertos endereçados por conteúdo na Camada~6 garantem liberdade de bifurcação (\textit{fork}) ontológica sem atrito caso duas cofundadoras divirjam criativamente.
+  \item \textbf{Regime III --- Comum Comunitário Policêntrico ($N_s \gg 2$):} Assim que o quadro ativo ultrapassa o \textbf{Limiar Anticaptura} $N_s > R_{\max} + 2$ (ou $N_s \cdot 10.000\,\mathrm{bp} > R_{\max,\mathrm{bp}} + 20.000\,\mathrm{bp}$), mesmo a fatia da engenheira mestra de maior reputação cai estritamente abaixo de $50\%$, pareando liderança operacional conquistada com um teto democrático de segurança.
+\end{itemize}
+
+De modo crucial, o peso de voto $V_i(t) = 1 + R_i(t)$ dentro de um nó produtor ou guilda de ofício restringe-se estritamente aos \textbf{Membros do Nó ($N_s$)}, jamais aos consumidores externos ($N_p$) (\texttt{D4}). Na \textbf{Padaria e Cozinha Solidária de Duplo Laço} (Cenário~$\gamma$), 500 moradores do bairro que consomem pão francês ($N_p$) não recebem $B=1$ dentro da Guilda da Padaria de 5 pessoas ($N_s = 5$); dar a 500 não-padeiros voto sobre hidratação do fermento natural esmagaria a autonomia trabalhadora e exigiria rastreamento panóptico de consumo no balcão. Em vez disso, os moradores registram suas necessidades localmente na Camada~6 (\textit{A Despensa}), e seu \texttt{col-kmsd} local remove todos os DIDs pessoais por meio de uma prova de conhecimento zero de pertencimento em anel \texttt{BBS+} antes de enviar vetores anônimos de apetite coletivo (\texttt{AnonymousAppetiteLeaseV50}) para baixo até as Camadas~4 e~3. Moradores externos exercem poder de contrapeso sem vigilância seja retirando concessões anônimas de retirada (ou abrindo outro turno de forno adjacente), seja por meio de seu voto $B=1$ no \textbf{Nó Envolvente de Bairro ou Habitação} que cede espaço físico, energia e orçamento acústico à padaria.
+
+\subsection{Invariante Anticontagem Artificial, Entropia Reputacional (\texorpdfstring{$\lambda$}{Lambda}) e o Escudo da Licença-Cuidado}
+
+Diferentemente de esquemas especulativos de tokens da Web3, $R_{i,\mathrm{bp}}(t)$ não pode ser cultivado artificialmente mediante tarefas ociosas autoatribuídas ou contribuições sintéticas. No \texttt{col-kmsd}, cunhar $\Delta R_{i,\mathrm{bp}} > 0$ exige uma conjunção criptográfica de três camadas:
+\begin{equation}
+\Delta R_{i,\mathrm{bp}} > 0 \iff \text{Concessão de Demanda Validada na L6} \;\land\; \text{Tarefa BPMN Concluída na L4} \;\land\; \text{Verificação em Hardware na L2/L3 }(\Delta \lambda_{\mathrm{ERC}} \le 0)
+\label{eq:l5_anti_farming}
+\end{equation}
+Quando a Camada~4 (\texttt{col-execd}) reporta a conclusão de uma tarefa verificada ou de um retrofit híbrido de Direito ao Reparo referenciada a um identificador cego de 24 bytes \texttt{ClaimHandle}, o \texttt{col-kmsd} credita $\Delta R_{i,\mathrm{bp}}$ ao Guardião enquanto a exergia física da PoTW reverte diretamente aos comuns da comunidade na Camada~3. O trabalho de cuidado, a educação infantil em ciranda e a mediação de conflitos são igualmente atestados pelos Conselhos de Guilda sem jamais monetizar nem tokenizar o afeto.
+
+Para prevenir gerontocracia permanente enquanto protege o descanso humano, o \texttt{col-kmsd} aplica três limites matemáticos:
+\begin{itemize}
+  \item \textbf{Entropia Reputacional Exponencial ($\lambda$):} A Prova de Guardião operacional $R_i(t)$ decai continuamente com meia-vida sazonal $\tau_{1/2} = \frac{\ln 2}{\lambda}$ (padrão de $180$ dias em \texttt{NodeMemberVoiceStateV50}), enquanto o piso cívico $B = 10.000\,\mathrm{bp}$ nunca decai:
+  \begin{equation}
+      R_i(t) = R_i(t_0) \, e^{-\lambda (t - t_0)} + \int_{t_0}^{t} \dot{r}_i(\tau)\,e^{-\lambda(t - \tau)}\,d\tau
+      \label{eq:reputation_decay}
+  \end{equation}
+  \item \textbf{Tetos Sublineares e Limites de Concentração:} O bônus operacional satura de forma sublinear, e o peso delegado é limitado ($\le 20\%$ do peso total do nó) de modo que a compulsão por trabalho (\textit{workaholism}) jamais monopolize um conselho.
+  \item \textbf{O Escudo da Licença-Cuidado:} Um Guardião pode acionar um Escudo privado de Licença-Cuidado pela Camada~6 (ou correr o ferrolho físico de latão do Santuário no quarto no Cenário~$\sigma$) para parentalidade, puerpério, adoecimento, luto ou descanso. Enquanto ativo, o relógio de decaimento congela por completo ($\lambda \gets 0$).
+\end{itemize}
+
+\subsection{Delegação Líquida Limitada}
+
+Nenhum cidadão dispõe de tempo ou inclinação para votar em toda especificação técnica municipal ou de engenharia. Guardiões podem delegar seu peso de zeladoria em um conselho específico a um par de confiança, podendo revogar ou redirecionar essa delegação a qualquer instante.
+
+Entretanto, delegação líquida irrestrita concentra poder de forma previsível em oligarcas carismáticos \parencite{michels1911}. A Camada~5 limita a delegação por meio de quatro invariantes estruturais:
+\begin{enumerate}
+  \item \textbf{Limite Estrito de Um Salto:} Peso delegado não pode ser redelegado. Cadeias restringem-se a exatamente um salto ($A \to B$; $B$ não pode delegar o peso de $A$ para $C$).
+  \item \textbf{Absorção por Teto:} Todo peso delegado recebido é limitado pelo teto máximo pessoal da delegada $\mathcal{W}_{max}$. Peso excedente além do teto é descartado da apuração.
+  \item \textbf{Expiração Periódica:} Delegações expiram automaticamente ao fim de cada ciclo sazonal e precisam ser renovadas ativamente.
+  \item \textbf{Exercício Público, Origem Privada:} Os votos de uma delegada proferidos com peso delegado são públicos, pois representam poder comunitário confiado. Contudo, a aresta criptográfica que identifica quem delegou a quem permanece privada em conhecimento zero.
+\end{enumerate}
+O estatuto de membro na Câmara dos Comuns não pode ser delegado sob nenhuma circunstância.
+
+\section{A Comunidade Política Interna: Hipervisores de Nó Envolvente, os Quatro Pilares Constitucionais e a Jurisprudência de Duas Velocidades}
+\label{sec:l5-polity}
+
+\subsection{Nós Sobrepostos Policêntricos e o Hipervisor do Nó Envolvente Agnóstico ao Domínio}
+\label{subsec:l5-enveloping-hypervisor}
+
+O zoneamento urbano modernista impôs uma monocultura espacial rígida à vida humana: um imóvel só tinha permissão legal para ser \textit{ou} residência, \textit{ou} escritório, \textit{ou} oficina. Como estabelece o Volume Complementar~5 (Capítulos~4 e~5) sob os Diálogos~\texttt{D5} e~\texttt{D6}, a Camada~5 desacopla a topologia institucional das coordenadas espaciais (\texttt{CCI-4}). Uma única casa de bairro no Lote~402 ou uma laje cooperativa na Zona Leste paulistana pode abrigar simultaneamente uma Lareira Doméstica de $N_s = 4$ moradores, um Estúdio Solo de Gravação de $N_s = 1$ e uma Bancada de Fabricação de Precisão de $N_s = 1$ --- todos conversando com um único Daemon Semântico local de Camada~6 enquanto mantêm espaços de nomes independentes de Camada~5 no \texttt{col-kmsd}. Mesmo um nó solo $N_s = 1$ pode importar modelos externos de governança de Camada~5 (como portões de liberação do Cenário~Zero ou pactos de segurança de guilda de ferramentas) para interoperar com oficinas irmãs sem ceder controle sobre seu espaço privado.
+
+Se $K$ nós coabitando uma edificação compartilhada precisassem negociar tratados horizontais bilaterais uns com os outros sobre ruído, amperagem de disjuntores, calor e serragem, o atrito de coordenação explodiria em $O(K^2)$. A Pilha Soberana elimina a política horizontal $O(K^2)$ envolvendo pegadas físicas compartilhadas dentro de uma hierarquia fractal de \textbf{Hipervisores de Nó Envolvente Agnósticos ao Domínio}:
+\begin{center}
+\textit{Envelope do Cômodo / Casa} (\texttt{cB}, \texttt{mW}, \texttt{mK}, \texttt{mm}) $\longrightarrow$ \textit{Envelope da Rua / Microrrede} ($\mathrm{kVA}$ do transformador, acústica noturna da rua) $\longrightarrow$ \textit{Envelope da Bacia Hidrográfica Biorregional} (captação do aquífero em $\mathrm{mL/s}$, assíntotas de $\lambda_{\mathrm{ERC}}$)
+\end{center}
+Cada pessoa que opera um nó filho dentro daquela pegada física detém filiação $V_i(t) = 1 + R_i(t)$ no Nó Envolvente. De modo crucial, o Nó Envolvente é \textbf{estritamente agnóstico ao domínio}: ele jamais vota sobre a velocidade de avanço da CNC da Bancada de Fabricação, sobre a receita do caldo da Lareira ou sobre a mixagem do Estúdio. Ele ratifica e impõe apenas \textbf{invariantes físicas compartilhadas de fronteira}, encapsuladas em estruturas de ponto fixo de 64 bits \textbf{\texttt{EnvelopingBoundaryLeaseV50}} (\texttt{max\_acoustic\_cb}, \texttt{max\_power\_mw}, \texttt{max\_exergy\_budget\_uj}, \texttt{max\_thermal\_delta\_mk}, \texttt{bounding\_box\_mm[6]} em 3D e \texttt{lease\_ttl\_ms} finito obrigatório), verificadas na divisa por sensores de Camada~2 igualmente agnósticos ao domínio.
+
+\subsection{Os Quatro Pilares Constitucionais e a Jurisprudência de Duas Velocidades}
+\label{subsec:l5-four-pillars-jurisprudence}
+
+Toda constituição de nó de Camada~5 no \texttt{col-kmsd} estrutura-se sobre \textbf{Quatro Pilares Constitucionais} (\texttt{D6}, Volume Complementar~5 Capítulo~4):
+\begin{enumerate}
+  \item \textbf{Pilar I --- Alocação de Superfície (\texttt{collective:SurfaceAllocationPolicy}):} Rege a multiplexação por divisão de tempo, baias espaciais, TTLs finitos de concessão e orçamentos de fronteira do Nó Envolvente (\texttt{cB}, \texttt{mW}, \texttt{mK}, \texttt{mm}), incluindo a divisão na Padaria de Duplo Laço de $8.500\,\mathrm{bp}$ ($85\%$) para itens básicos verificados e $1.500\,\mathrm{bp}$ ($15\%$) para \textit{montage} experimental.
+  \item \textbf{Pilar II --- Capacidades de Trabalho (\texttt{collective:WorkCapabilityMatrix}):} Libera a atuação operacional verificando credenciais de segurança em conhecimento zero \texttt{BBS+} (Cenário~$\kappa$) antes que tarefas da Camada~4 possam energizar hardware da Camada~2. O Pilar~II resolve o \textbf{Paradoxo da Aprendizagem a Frio} ($R_i(0) = 0$) definindo \textit{Tarefas de Preparo Não Supervisionadas de Nível~0} e \textit{Tarefas de Aprendiz Coassinadas por Mentor de Nível~1} (travas físicas duplas de chave \texttt{FROST}) para que recém-chegados executem fluxos reais com segurança e construam $R_i(t) > 0$ desde o Dia~1.
+  \item \textbf{Pilar III --- Voz no Processo (\texttt{collective:ProcessVoiceCharter}):} Codifica o registro de membros do nó $\mathcal{M}_{\mathrm{node}}$ ($N_s$), a lei unificada de voto $V_i(t) = 1 + R_i(t)$ (com portões críticos de calibração de Camada~2/3 exigindo aprovação simultânea de $\sum_{i \in \text{Sim}} R_{i,\mathrm{bp}}(t) \ge R_{\min,\mathrm{safety}}$ entre guardiões habilitados), a meia-vida reputacional $\tau_{1/2}$ e a proteção do Equilíbrio Dormente.
+  \item \textbf{Pilar IV --- Regras de Jurisprudência (\texttt{collective:JurisprudenceEngine}):} Arbitra disputas físicas por meio da \textbf{Jurisprudência de Duas Velocidades}:
+  \begin{itemize}
+    \item \textbf{O Caminho Rápido (TTLs Finitos de Concessão e Preempção de Risco em Milissegundos):} Nenhuma concessão de capacidade ou de espaço é perpétua (\texttt{lease\_ttl\_ms} impede o monopólio indefinido de recursos). Sempre que sensores de borda da Camada~2 detectam risco agudo à integridade física (\texttt{preemption\_priority\_tier >= 900}, como um cano hidráulico rompido exigindo um aspirador de emergência de $820\,\mathrm{cB}$), a Camada~4 sobrepõe-se automaticamente às concessões não emergenciais de menor prioridade (como uma concessão ativa de gravação silenciosa de $420\,\mathrm{cB}$ no Estúdio) em milissegundos e sem atraso por votação, gravando um recibo criptográfico de preempção na Camada~3.
+    \item \textbf{O Caminho Lento (Compilação de Disputa em Precedente via Diferença Semântica):} Votações comunitárias disparam \textit{apenas} quando a Camada~4 sofre bloqueio rígido por um conflito não emergencial não mapeado (\texttt{UNMAPPED\_POLICY\_CONFLICT}), escalonando através de \path{l4_l5.sock} e \path{l5_l6.sock} até gerar um \textbf{Cartão de Diferença Semântica de Camada~6} legível por pessoas. Assim que os membros afetados ratificam uma resolução sob $V_i(t) = 1 + R_i(t)$, a Camada~6 compila a decisão de volta para as Camadas~5 e~4 como um predicado inteiro permanente de guarda, de modo que a comunidade \textit{nunca vote duas vezes sobre o mesmo conflito}.
+  \end{itemize}
+\end{enumerate}
+
+\subsection{Nível Um: Governando o Orquestrador}
+\label{subsec:l5-level-one}
+
+\subsubsection{O Ciclo de Vida da Política}
+
+Qualquer alteração na lógica que rege o Nó percorre seis fases estruturadas:
+\begin{enumerate}
+  \item \textbf{Formulação da Proposta:} Iniciada como intenção em linguagem simples pela Camada~6 (\texttt{col-commonsd}); saber desenhar fluxos BPMN não é pré-requisito para a participação humana. Guardiões experientes, apoiados pelas ferramentas da Camada~6, traduzem a intenção em fluxos formais.
+  \item \textbf{Simulação e Testes de Estresse:} Fluxos que afetam a realidade física são simulados no Oasis contra séries históricas locais e condições extremas de estresse climático. Domínios protegidos sob o Protocolo de Recusa (Seção~\ref{sec:l5-refusal}) são estritamente excluídos da simulação como entrada decisória.
+  \item \textbf{Deliberação em Conselho:} A proposta é debatida no conselho responsável, com audiências abertas às partes afetadas, incluindo vizinhos não membros (Seção~\ref{sec:l5-neighbours}).
+  \item \textbf{Ratificação:} O conselho decide conforme seu procedimento decisório ratificado nas câmaras exigidas.
+  \item \textbf{Vinculação da Justificativa:} Um registro de justificativa é vinculado por hash criptográfico à decisão (Seção~\ref{sec:l5-memory}).
+  \item \textbf{Compilação e Implantação:} O fluxo ratificado segue através de \texttt{/run/collective/ipc/l4\_l5.sock} até a Camada~4 (\texttt{col-execd}), cujo compilador aplica verificações determinísticas de segurança. Um fluxo reprovado na validação retorna ao conselho e jamais é implantado.
+\end{enumerate}
+
+\subsubsection{Instrumentos Permanentes}
+
+O Orquestrador apoia-se em políticas permanentes que a Camada~5 ratifica e a Camada~4 impõe sobre os envelopes físicos de atuação (Tabela~\ref{tab:l5-instruments}).
+
+\begin{table}[htbp]
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{|p{0.20\textwidth}|p{0.34\textwidth}|p{0.28\textwidth}|p{0.10\textwidth}|}
+\hline
+\textbf{Instrumento} & \textbf{O Que a Camada 5 Decide} & \textbf{Como a Camada 4 Aplica} & \textbf{Nível} \\
+\hline
+\textbf{Pisos ecológicos} & Que os pisos existem (núcleo pétreo); quais recursos têm piso e seus valores numéricos (ordinário, lastreado em evidência ecológica). & Pré-condições compiladas em todo envelope de atuação. & Pétreo / Ordinário \\
+\hline
+\textbf{Piso de sobrevivência} & Existência, escopo e volume calórico/hídrico da provisão incondicional. & Financiado imediatamente após os pisos ecológicos. & Pétreo \\
+\hline
+\textbf{Ordem de prioridades} & Ordenação de demandas concorrentes sob disputa de recursos. & Avaliada quando intenções de reserva conflitam. & Meta \\
+\hline
+\textbf{Manuais de emergência} & Gatilhos, envelopes e duração máxima de atuação em hardware. & Executados automaticamente no disparo de sensor; gravados para auditoria. & Ordinário (limitado por Meta) \\
+\hline
+\textbf{Teto de capacidade humana} & Método de agregação para a capacidade autodeclarada. & Limita a demanda por tarefas humanas nos fluxos em curso. & Meta \\
+\hline
+\textbf{Migrações e drenagens} & Como instâncias em curso migram para novas versões ou encerram com segurança. & Aplicado às instâncias de fluxos em andamento. & Ordinário \\
+\hline
+\textbf{Tetos de exportação e lista de necessidades em moeda corrente} & Exergia residual disponível para exportação; lista ratificada de insumos externos que podem demandar moeda corrente (Capítulo~8). & Reservas de exportação ficam em último lugar e são cortadas primeiro. & Ordinário (limitado por Meta) \\
+\hline
+\end{tabular}
+\caption{Instrumentos permanentes ratificados pela Camada 5 e impostos pela Camada 4.}
+\label{tab:l5-instruments}
+\end{table}
+
+\subsubsection{Fluxos em Andamento e Escalonamentos}
+
+Quando um conselho emenda um fluxo, as instâncias em curso prosseguem sob sua versão de origem, salvo se o conselho ratificar explicitamente uma migração que mapeie estados antigos para novos ou ordenar uma drenagem que conduza as instâncias ao caminho de compensação. Conflitos entre dois pisos invioláveis são escalonados da Camada~4 às instâncias designadas de escalonamento sob janelas temporais rígidas; caso não chegue resolução, permanece em vigor o envelope mais seguro.
+
+\subsubsection{Pareamento de Tarefas}
+\label{sec:l5-matching}
+
+Intenções de tarefa chegam da Camada~4 desprovidas de identificadores pessoais. A Camada~5 avalia a elegibilidade mediante provas de conhecimento zero BBS+ e entrega as ofertas à Camada~6. Quando um Guardião elegível aceita, a Camada~5 devolve um identificador anônimo de reivindicação à Camada~4, que reserva os envelopes da tarefa. Na conclusão, a Camada~4 retorna uma atestação vinculada àquele identificador, permitindo à Camada~5 creditar Riqueza Reputacional preservando integralmente a privacidade de quem trabalhou. Recusar uma tarefa é sempre livre e livre de penalidade.
+
+\subsection{Nível Dois: Governando o Próprio Domínio}
+\label{subsec:l5-level-two}
+
+\subsubsection{Fronteiras e as Duas Câmaras}
+
+Todo conselho ancorado fisicamente opera por meio de duas câmaras deliberativas distintas:
+\begin{itemize}
+  \item \textbf{A Câmara de Guardiões (A Câmara de Competência):} Membros votam ponderados por sua Riqueza Reputacional decrescente e limitada naquele domínio específico. Essa câmara decide questões de \textit{método}: implementação técnica, desenho de fluxos de trabalho, cronogramas de manutenção e escolhas de engenharia.
+  \item \textbf{A Câmara dos Comuns (A Câmara de Propósito):} Todo morador reconhecido afetado pelos recursos do conselho detém exatamente um voto igualitário ($B = 1$). Essa câmara decide questões de \textit{propósito}: quais objetivos perseguir, quais limites ecológicos vigoram, como os bens são distribuídos e se um projeto proposto deve ou não seguir adiante.
+\end{itemize}
+
+Ajustes operacionais rotineiros requerem apenas a Câmara de Guardiões, embora uma petição subscrita por um quórum de membros dos Comuns possa avocar qualquer decisão operacional para revisão em assembleia plena. Regras de partilha, extrações de recursos e emendas constitucionais exigem maiorias concorrentes em \textit{ambas} as câmaras. Essa estrutura bicameral satisfaz o princípio nuclear de desenho institucional de Ostrom \parencite{ostrom1990}: quem é afetado pelas regras operacionais participa ativamente de sua formulação, preservando ao mesmo tempo a competência prática de guardiões experientes.
+
+\subsubsection{Procedimentos Decisórios Plugáveis}
+
+Comunidades humanas chegam a acordos por caminhos culturais diversos. Uma pilha técnica monolítica não pode impor uma única cultura decisória sobre a terra. Cada conselho escolhe seu procedimento decisório a partir de uma biblioteca de protocolos verificados:
+\begin{itemize}
+  \item \textbf{Supermaioria Deliberativa:} Votação formal exigindo um limiar definido (por exemplo, $66\%$ ou $75\%$) após deliberação estruturada.
+  \item \textbf{Sociocracia por Consentimento:} Propostas são aprovadas salvo se algum membro apresentar uma objeção fundamentada e primordial baseada na missão central da comunidade.
+  \item \textbf{Assembleia por Consenso:} Consentimento unânime pleno, adequado a núcleos íntimos de convivência e lareiras fundadoras \parencite{mansbridge1980}.
+  \item \textbf{Painéis de Revisão por Sorteio:} Júris cidadãos deliberativos sorteados entre os membros, encarregados de avaliar questões contenciosas livres de cooptação por facções.
+\end{itemize}
+A escolha do procedimento decisório de um conselho constitui uma metarregra, alterável apenas mediante o quórum qualificado do nível Meta.
+
+\subsubsection{Imposição Sem Violência: Justiça Restaurativa}
+\label{sec:l5-sanctions}
+
+Os primeiros utopistas cibernéticos afirmavam que a automação por software tornaria obsoleta a coerção política. Essa afirmação é falsa. Uma válvula automatizada pode recusar-se a abrir quando uma cota de irrigação é atingida, mas não consegue deter um indivíduo armado com uma chave grifo; e um algoritmo que corte água potável de um ser humano constitui, por si só, um ato de violência.
+
+A Camada~5 separa a imposição em dois domínios distintos:
+\begin{itemize}
+  \item \textbf{Restrições sobre Ações (Máquinas Determinísticas):} A Camada~4 rejeita automaticamente envelopes de atuação que violem pisos ecológicos ratificados ou pisos de sobrevivência. Essas restrições aplicam-se uniformemente a todos, não visam indivíduos específicos e jamais comprometem linhas vitais de subsistência.
+  \item \textbf{Respostas às Pessoas (Justiça Restaurativa):} Quando alguém viola pactos comunitários ou burla controles físicos, a resposta é conduzida por pessoas vivas por meio da \textit{Justiça Restaurativa} \parencite{zehr1990} --- em sintonia direta com a Política Nacional de Justiça Restaurativa (Resolução CNJ~nº~225/2016) e os núcleos restaurativos do TJSP. A resposta inicial nunca é punitiva: é um círculo de paz facilitado que reúne quem foi atingido e a pessoa responsável para compreender o contexto, atender necessidades subjacentes e firmar termos concretos de reparação, mantendo o acionamento imediato de proteção em casos de violência doméstica ou de gênero sob a Lei Maria da Penha (Lei~11.340/2006).
+\end{itemize}
+
+Somente se os processos restaurativos fracassarem ou forem recusados aplicam-se sanções graduadas \parencite{ostrom1990}. Sanções podem incluir suspensão temporária de credenciais específicas, redução de peso de zeladoria no conselho afetado ou acompanhamento obrigatório por pares durante o uso de maquinário. Toda sanção é estritamente limitada no tempo e define um caminho claro e alcançável de retorno à plena participação. \textbf{Nenhuma sanção pode jamais retirar ou reduzir o piso de sobrevivência.} A retirada integral do estatuto de membro é medida extraordinária reservada a violência insolúvel, regida pelas garantias plenas do devido processo.
+
+\subsubsection{Devido Processo e Conselhos de Revisão por Sorteio}
+\label{sec:l5-dueprocess}
+
+Qualquer sanção disciplinar ou suspensão de credencial exige devido processo rigoroso: notificação escrita do dano alegado, oportunidade de ser ouvido, direito a acompanhamento por defensores de sua escolha, razões registradas e direito incondicional de recurso.
+
+Os recursos são julgados por um \textbf{Conselho de Revisão} cujos integrantes são escolhidos por \textit{sorteio} entre os membros em geral por mandatos curtos e escalonados. A seleção por sorteio blinda a instância recursal contra as facções políticas que dominaram a disputa originária. Quando um recurso demonstra violação plausível do Núcleo Pétreo, o Conselho de Revisão pode emitir medida suspensiva, paralisando a aplicação de uma regra ordinária enquanto o caso é apurado.
+
+\subsection{Nível Três: Governando a Si Mesma}
+\label{subsec:l5-level-three}
+
+\subsubsection{A Regra de Reconhecimento e o Pacto Gênesis}
+
+Toda ordem constitucional duradoura requer uma regra última que identifique quais normas são válidas \parencite{hart1961}. Na Camada~5, esse fundamento é o \textit{Pacto Gênesis}: o acordo constitucional fundador ratificado por unanimidade, presencialmente, pelos Guardiões fundadores que formam o Conselho Gênesis durante o Protocolo Gênesis (Capítulo~9). O Pacto estabelece o Núcleo Pétreo, as Metarregras e os procedimentos pelos quais cada um pode ser emendado. Uma regra é válida no Nó se, e somente se, tiver sido promulgada por um procedimento reconhecido pelo Pacto.
+
+\subsubsection{Os Três Níveis de Regras e Salvaguardas contra Autoemenda}
+\label{sec:l5-tiers}
+
+Para proteger a ordem jurídica do paradoxo da autoemenda --- em que uma maioria simples altera a constituição para perpetuar seu próprio poder --- as regras são estratificadas em três níveis distintos (Tabela~\ref{tab:l5-tiers}):
+
+\begin{table}[htbp]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{|p{0.18\textwidth}|p{0.38\textwidth}|p{0.38\textwidth}|}
+\hline
+\textbf{Nível da Regra} & \textbf{Escopo Constitucional} & \textbf{Requisito de Emenda} \\
+\hline
+\textbf{Núcleo Pétreo} & Piso incondicional de sobrevivência; existência de pisos ecológicos; direito de recusa; direito de saída; sigilo de cédulas, saúde e licença-cuidado; devido processo; mandato restaurativo. & Dupla supermaioria em ambas as câmaras (tipicamente $80\%$), separada por período obrigatório de reflexão de 60 dias e ratificada em assembleia física presencial. \\
+\hline
+\textbf{Metarregras} & Procedimentos decisórios; limiares de votação; tetos e expiração de delegações; meias-vidas de decaimento; seleção do Conselho de Revisão; rotas de escalonamento; ordens de prioridade. & Supermaioria em ambas as câmaras (tipicamente $66\%$) com período de reflexão de 30 dias. \\
+\hline
+\textbf{Política Ordinária} & Definições específicas de fluxos; cotas numéricas; valores sazonais de pisos; manuais de emergência; atribuições de tarefas; pactos bilaterais de intercâmbio. & Procedimento decisório ratificado pelo conselho responsável em suas câmaras exigidas. \\
+\hline
+\end{tabular}
+\caption{Os três níveis de regras e seus requisitos constitucionais de emenda.}
+\label{tab:l5-tiers}
+\end{table}
+
+Três salvaguardas constitucionais protegem essa hierarquia:
+\begin{enumerate}
+  \item \textbf{Invariante de Limiar:} Um limiar de emenda só pode ser alterado pelo próprio limiar que atualmente exige. Uma maioria de $51\%$ nunca pode votar para rebaixar uma exigência de supermaioria de $80\%$.
+  \item \textbf{Petrificação das Cláusulas Pétreas:} As cláusulas que definem o Núcleo Pétreo integram, elas próprias, o Núcleo Pétreo.
+  \item \textbf{Datas Obrigatórias de Revisão (Cerca de Chesterton):} Toda regra acima do nível ordinário carrega uma data de expiração para revisão. Nessa data, a comunidade precisa revisitar o registro original de justificativa da norma (Seção~\ref{sec:l5-culture}). Uma regra só é mantida se a comunidade reafirmar ativamente por que foi construída.
+\end{enumerate}
+
+\subsection{Poderes de Emergência e Saída Incondicional}
+
+Manuais de emergência são ratificados em assembleias serenas e armazenados na Camada~5 para execução determinística quando ocorrem gatilhos (como telemetria de enchente ou desconexão da rede elétrica). A Camada~5 limita estritamente poderes emergenciais: todo manual carrega um temporizador imutável em hardware (por exemplo, 72 horas) após o qual caduca automaticamente, salvo reautorização explícita por voto do conselho. Ademais, poderes de emergência jamais podem suspender o Núcleo Pétreo nem contornar o Corta-Fogo das Necessidades Básicas.
+
+Por fim, todo membro possui um \textbf{Direito de Saída} incondicional \parencite{hirschman1970}. Qualquer pessoa pode partir a qualquer momento, levando consigo seus registros pessoais, credenciais criptográficas e ferramentas. Uma comunidade que pode ser deixada livremente precisa persuadir em vez de coagir; a disponibilidade da saída preserva a integridade moral da voz.
+
+\section{Malha Federada: Intercâmbio Entre Nós e Roteamento de Recursos}
+\label{sec:l5-federation}
+
+\subsection{A Falácia do Jardim Murado}
+
+Há uma patologia recorrente que assombra comunidades intencionais e movimentos ecológicos radicais: a fantasia da ilha autossuficiente.
+
+Por mais de dois séculos, experimentos utópicos tentaram recuar para trás de cercas fundiárias ou vales isolados, declarando autarquia total \parencite{kanter1972, christian2003}. Acreditando que qualquer interação com o mundo mais amplo representaria contaminação ideológica, tentam cultivar todo o próprio alimento, gerar toda a própria energia e fabricar todas as próprias ferramentas em alguns alqueires de terra.
+
+O desfecho histórico desses experimentos é tragicamente consistente. Nenhum lote isolado de oito hectares contém jazida de ferro, fundição de silício, torre de trefilação de fibra óptica e uma farmacopeia botânica completa. Quando o único trator da comunidade quebra uma engrenagem temperada do diferencial, ou quando uma geada fora de época destrói o banco de sementes, o assentamento isolado enfrenta um trilema brutal: suportar privação aguda, abandonar seus princípios para comprar de fornecedores corporativos ou dissolver-se por exaustão.
+
+A autarquia na escala de um assentamento isolado é uma impossibilidade termodinâmica. A verdadeira resiliência ecológica não é monástica; é \textit{micelial}.
+
+Em uma floresta madura da Mata Atlântica, um jequitibá ou uma peroba-rosa solitária não sobrevive a uma infestação severa de brocas nem a cinco meses de estiagem apenas com suas reservas internas. Ela sobrevive porque sob a serrapilheira do solo estende-se uma densa rede micorrízica policêntrica. Através dessa malha fúngica, árvores trocam excedente de carbono e açúcares com maciços vizinhos de ingás, embaúbas e ipês em troca de nitrogênio, fósforo e umidade. Quando um ataque de pragas irrompe, sinais bioquímicos de alerta propagam-se pela rede de hifas, induzindo árvores distantes a sintetizar taninos defensivos antes da chegada do inseto. Não existe árvore-mestra comandando a floresta, nem banco central fúngico precificando nutrientes. A floresta é uma comunidade antifrágil de pares soberanos federados por reciprocidade metabólica localizada.
+
+Se a Pilha Soberana parasse na fronteira de um único Nó, construiria jardins murados frágeis. Para assegurar perenidade civilizatória, a Camada~5 fornece os protocolos pelos quais Nós autônomos federam sua riqueza material em uma malha biorregional interconectada.
+
+\subsection{A Cibernética da Viabilidade: Sistemas 1 a 5}
+
+A governança de uma rede interconectada de comunidades soberanas obedece à Lei da Variedade Requisitada de \textcite{ashby1956}: um sistema de controle só mantém estabilidade se sua variedade interna igualar ou exceder a variedade do ambiente que regula:
+\begin{equation}
+    V_R \ge V_E
+    \label{eq:ashby_law}
+\end{equation}
+Em uma biorregião aberta composta por $N$ Nós soberanos, a variedade operacional combinada --- dinâmica microbiana do solo, chuvas de microclima, degradação de baterias e necessidades humanas de cuidado --- é combinatorialmente imensa:
+\begin{equation}
+    V_E = \prod_{i=1}^N |\Omega_i|
+    \label{eq:bioregional_variety}
+\end{equation}
+Qualquer sistema centralizado que roteie recursos físicos por meio de um planejador central único ou de um livro-contábil global único sofre inevitavelmente de um déficit fatal de variedade ($V_{central} \ll V_E$). Para conservar controle, o planejador central é matematicamente compelido a destruir variedade: impondo cotas rígidas de produção, padronizando necessidades humanas e suprimindo a autonomia local. Quando um choque ambiental ultrapassa sua estreita largura de banda, o gargalo central colapsa.
+
+A Camada~5 evita essa armadilha implementando o \textit{Modelo de Sistema Viável} (VSM) de Stafford Beer em níveis recursivos \parencite{beer1972, beer1979}:
+\begin{enumerate}
+    \item \textbf{Sistema 1 (Autonomia Operacional):} Cada Nó individual constitui um Sistema~1 autônomo. Na cibernética de Beer, unidades do Sistema~1 detêm autonomia operacional plena. A federação biorregional não possui autoridade alguma sobre o Orquestrador interno de um Nó (\texttt{col-execd}), sobre seu livro-contábil local ou sobre seu pareamento de tarefas. A variedade é absorvida na origem.
+    \item \textbf{Sistema 2 (Coordenação Antioscilatória):} Deixadas sem coordenação, unidades operacionais independentes produzem oscilações violentas de excesso e escassez --- o clássico efeito chicote em cadeias de suprimento distribuídas \parencite{forrester1961}. O Sistema~2 amortece essas oscilações. É instanciado pelo protocolo descentralizado de roteamento, no qual os Nós trocam vetores de capacidade e cronogramas de transporte para sincronizar transferências físicas sem ordens de cima para baixo.
+    \item \textbf{Sistema 3 e Sistema 3* (Homeostase e Auditoria em Conhecimento Zero):} O Sistema~3 monitora a sinergia interna e equilibra fluxos de exergia através da rede. O Sistema~3* provê o canal de auditoria. Em vez de empregar inspetores intrusivos ou vigilância panóptica, o Sistema~3* opera mediante \textit{Provas de Conhecimento Zero e assinaturas de limiar} \parencite{rose2020zero}. Quando um Nó cumpre uma transferência de exergia, prova a entrega via Prova criptográfica de Trabalho Termodinâmico sem revelar seu estoque interno, lista de membros ou telemetria privada.
+    \item \textbf{Sistema 4 (Prospectiva e Simulação Biorregional):} O Sistema~4 olha para fora e para a frente. Ele conecta os gêmeos digitais de Nós pareados em simulações no Oasis para prever hidrologia de longo prazo da bacia, estiagens sazonais e rupturas da infraestrutura legada, alimentando painéis inter-Nós de Gerações Futuras.
+    \item \textbf{Sistema 5 (Identidade Normativa e Política Invariante):} O Sistema~5 mantém o ethos sistêmico e a identidade. Encarna-se no Pacto da Federação Biorregional e no Núcleo Pétreo, garantindo que trocas entre Nós jamais violem compromissos fundantes: pisos incondicionais de sobrevivência, pisos ecológicos e o direito de recusa.
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{|p{0.18\textwidth}|p{0.38\textwidth}|p{0.38\textwidth}|}
+\hline
+\textbf{Subsistema VSM} & \textbf{Papel Interno no Nó (Camadas 1--5)} & \textbf{Papel na Federação Biorregional} \\
+\hline
+\textbf{Sistema 1} & Células autônomas de produção, microrredes, oficinas & Nós soberanos autônomos \\
+\hline
+\textbf{Sistema 2} & Escalonador de fluxos do Orquestrador (\texttt{col-execd}) & Protocolo de roteamento por vetor de caminho (\texttt{col-kmsd}); amortecimento nos Anéis de Confiança \\
+\hline
+\textbf{Sistema 3 / 3*} & Assembleia Bicameral local; Prova de Trabalho Termodinâmico & Tratados bilaterais de pareamento; auditorias de entrega em Conhecimento Zero \\
+\hline
+\textbf{Sistema 4} & Simulação local no Oasis; telemetria de sensores & Modelagem climática da bacia hidrográfica; painéis inter-Nós \\
+\hline
+\textbf{Sistema 5} & Pacto Gênesis; direitos do núcleo pétreo & Pacto da Federação Biorregional; direito universal de recusa \\
+\hline
+\end{tabular}
+\caption{Mapeamento do Modelo de Sistema Viável de Stafford Beer entre operações internas e malha federada.}
+\label{tab:l5-vsm-mapping}
+\end{table}
+
+\subsection{A Dialética das Partes e do Todo}
+
+A malha federada resolve a antiga tensão política entre a parte autônoma e o todo coletivo. O erro centralista subordina a parte ao todo, sacrificando a liberdade em nome da otimização burocrática; o erro atomista isola a parte do todo, produzindo uma precariedade autárquica na qual uma única falha localizada traz ruína.
+
+A síntese cibernética demonstra que o todo emerge estritamente da associação voluntária e não coercitiva de partes livres. Como demonstrou \textcite{kropotkin1902}, a ajuda mútua não é um gesto de altruísmo sentimental, mas um mecanismo evolutivo objetivo para sobreviver a ambientes severos. Ademais, seguindo a filosofia da individuação de \textcite{simondon2020}, um Nó soberano não abre mão de sua identidade ao parear-se; pelo contrário, sua soberania \textit{atualiza-se} por meio da relação transindividual. Um assentamento isolado é apenas um reduto sitiado. Um Nó em rede desfruta resiliência metabólica porque seu excedente de exergia flui para fora ao longo de linhas de confiança mútua, criando créditos recíprocos que o protegem durante adversidades locais.
+
+De modo decisivo, seguindo a teoria dos sistemas autopoiéticos de \textcite{luhmann1995}, a cooperação entre Nós exige rigoroso \textit{fechamento operacional}. Um Nó consegue abrir suas interfaces de roteamento aos nós vizinhos precisamente porque sua fronteira constitucional interna --- seu Pacto Gênesis, Teia de Confiança e Livro-Contábil Termodinâmico --- é impermeável à execução externa. A federação não penetra o Nó; ela faz interface com ele.
+
+\subsection{Comuns Policêntricos Através dos Anéis de Confiança}
+
+O intercâmbio entre Nós estrutura-se como um comum policêntrico, traduzindo diretamente os princípios institucionais de \textcite{ostrom1990, ostrom2010} em mecanismos criptográficos (Tabela~\ref{tab:l5-ostrom-mapping}).
+
+\begin{table}[htbp]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{|p{0.26\textwidth}|p{0.70\textwidth}|}
+\hline
+\textbf{Princípio de Ostrom} & \textbf{Implementação da Pilha Soberana na Camada 5} \\
+\hline
+\textbf{1. Fronteiras Claramente Definidas} & Levantamentos físicos de Termo Territorial Coletivo (TTC) / RPPN; DIDs pareados; credenciais verificáveis BBS+; Anéis de Confiança ($R_0$ a $R_6$) limitando a propagação de anúncios de rota. \\
+\hline
+\textbf{2. Congruência com Condições Locais} & Políticas de roteamento e tetos de exportação calibrados às curvas locais de entropia termodinâmica, estado de carga de baterias e capacidades de suporte da bacia hidrográfica. \\
+\hline
+\textbf{3. Arranjos de Escolha Coletiva} & Tratados bilaterais, acordos de pareamento e tetos de exportação ratificados por ambas as Câmaras (Guardiões e Comuns) dos Nós participantes. \\
+\hline
+\textbf{4. Monitoramento Responsável} & Auditorias de entrega em conhecimento zero do Sistema~3*; recibos criptográficos de Prova de Trabalho Termodinâmico; custódias multiassinatura em limiar. \\
+\hline
+\textbf{5. Sanções Graduadas} & Rebaixamento algorítmico de rota $\to$ estrangulamento de anúncios de rota $\to$ suspensão temporária de pareamento $\to$ revogação formal de tratado. Zero coerção física. \\
+\hline
+\textbf{6. Mecanismos de Resolução de Conflitos} & Painéis biorregionais de revisão sorteados entre Nós pares não envolvidos; mediação restaurativa facilitada antes da revisão do tratado. \\
+\hline
+\textbf{7. Reconhecimento Mínimo do Direito à Auto-organização} & Autonomia constitucional interna absoluta; Pactos Gênesis não podem ser emendados, contestados nem anulados por órgãos externos da federação. \\
+\hline
+\textbf{8. Empreendimentos Aninhados (Subsidiariedade)} & Aninhamento policêntrico: Núcleo Habitacional $\to$ Conselho do Nó $\to$ Agrupamento de Bairro/Vale $\to$ Guilda da Microbacia $\to$ Federação Biorregional $\to$ Espinha Dorsal Continental da Malha. \\
+\hline
+\end{tabular}
+\caption{Tradução dos oito princípios de desenho institucional de Elinor Ostrom na Malha Federada da Camada 5.}
+\label{tab:l5-ostrom-mapping}
+\end{table}
+
+\subsection{A Hierarquia dos 7 Anéis de Confiança}
+\label{subsec:l5-trust-rings}
+
+Relações de pareamento, visibilidade e políticas de roteamento irradiam-se através de sete \textit{Anéis de Confiança} concêntricos ($R_0$ a $R_6$), ilustrados na Figura~\ref{fig:l5-trust-rings-topology}:
+
+\begin{enumerate}
+  \item \textbf{Anel 0 (O Santuário Convivial / A Lareira):} Lareira doméstica co-localizada e santuário público incondicional. Água potável, acesso à despensa comunitária, recarga solar de aparelhos e triagem médica abertos a qualquer ser humano sem chaves, cadastro ou vigilância. Obedece à doutrina da Imunidade Social; peso de voto igual a zero na governança.
+  \item \textbf{Anel 1 (O Assentamento / Comuns da Guilda):} Perímetro vivo do Nó Gênesis ($\le 500$~m), aprendizes e voluntários ativos. DIDs pareados efêmeros (\texttt{did:peer}) e atestações de segurança BBS+. Uso supervisionado de ferramentas; voz consultiva nas assembleias de Guardiões.
+  \item \textbf{Anel 2 (Os Comuns / Vizinhos de Bairro ou Vila):} Comunidade alcançável a pé ($\le 5$~km). Guardiões signatários do pacto com chaves mestras em enclaves de hardware (\texttt{ATECC608A}). Direito pleno de voto bicameral. Compartilhamento direto de ferramentas, bancos de sementes e canais bilaterais de compensação.
+  \item \textbf{Anel 3 (A Guilda de Bacia Hidrográfica / Vizinhos Físicos):} Agrupamento da bacia fluvial ($\le 30$~km). Enlaces diretos LoRa, malha Wi-Fi 802.11s, interligações CC de microrrede e utilitários elétricos compartilhados. Linhas bilaterais de crédito de ajuda mútua e balanceamento energético em tempo real.
+  \item \textbf{Anel 4 (A Federação Biorregional):} Federação regional de bacias ($\le 150$~km, como a Bacia do Alto Tietê e o Vale do Paraíba). Conectada por elos de corrente contínua em alta tensão (HVDC), transceptores ópticos em fibra escura e corredores hidroviários ou ferroviários. Governada por Conselhos Policêntricos de Bacia Hidrográfica usando assinaturas agregadas em limiar (FROST/BLS). Coordena pisos ecológicos compartilhados, piracema sazonal e reservas coletivas de grãos.
+  \item \textbf{Anel 5 (O Corredor Continental / Macromalha):} Corredores ecológicos e federações transcontinentais ($\le 1000$~km) comunicando-se via Redes Tolerantes a Atrasos (DTN) \parencite{fall2003} sobre rádio-pacote, fibra escura ou portadores físicos. Media trocas de ferramentas não perecíveis, reciclagem de metais estratégicos e socorro em desastres.
+  \item \textbf{Anel 6 (O Ecúmeno / Perímetro Legado):} Guildas abertas planetárias de ofício, organismos de normalização técnica e a fronteira legada adversária. Governado estritamente dentro da Camada~7 (\texttt{col-adversaryd}) por meio de zonas desmilitarizadas frias (DMZ) e carapaças associativas ou fundos patrimoniais perpétuos. Captação fiduciária estritamente vinculada à lista ratificada de necessidades; zero credenciais internas expostas.
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.88, every node/.style={transform shape}]
+    % Concentric Trust Rings
+    \draw[fill=teal!5, draw=teal!40, thick, dashed] (0,0) circle (5.4cm);
+    \draw[fill=cyan!8, draw=cyan!50, thick, dashed] (0,0) circle (4.1cm);
+    \draw[fill=blue!8, draw=blue!50, thick, dashed] (0,0) circle (2.8cm);
+    \draw[fill=green!60!black!15, draw=green!60!black!70, thick] (0,0) circle (1.5cm);
+    \draw[fill=orange!50!yellow!25, draw=orange!50!yellow!80, thick] (0,0) circle (0.65cm);
+
+    % Ring Labels
+    \node at (0, 0) {\textbf{\tiny $R_0$}};
+    \node at (0, 1.0) {\textbf{\scriptsize $R_1$: Assentamento}};
+    \node at (0, 2.1) {\textbf{\scriptsize $R_2$: Comuns / Bairro}};
+    \node at (0, 3.4) {\textbf{\small $R_3$: Guilda da Bacia}};
+    \node at (0, 4.7) {\textbf{\small $R_4$: Federação Biorregional}};
+
+    % Nodes in R1
+    \node[circle, fill=green!60!black!80, text=white, inner sep=1.5pt] (N0) at (0.2,-0.2) {\tiny $N_0$};
+
+    % Nodes in R2
+    \node[circle, fill=blue!70, text=white, inner sep=1.5pt] (N1) at (-1.8, 0.8) {\tiny $N_1$};
+    \node[circle, fill=blue!70, text=white, inner sep=1.5pt] (N2) at (1.6, -1.2) {\tiny $N_2$};
+
+    % Nodes in R3
+    \node[circle, fill=cyan!80, text=white, inner sep=1.5pt] (N3) at (-2.8, -1.8) {\tiny $N_3$};
+    \node[circle, fill=cyan!80, text=white, inner sep=1.5pt] (N4) at (3.1, 1.4) {\tiny $N_4$};
+
+    % Nodes in R4
+    \node[circle, fill=teal!90, text=white, inner sep=1.5pt] (N5) at (-4.2, 2.2) {\tiny $N_5$};
+    \node[circle, fill=teal!90, text=white, inner sep=1.5pt] (N6) at (4.0, -2.6) {\tiny $N_6$};
+
+    % Peering Links and Path Vectors
+    \draw[<->, thick, green!60!black!90] (N0) -- node[above, sloped]{\tiny BCC} (N1);
+    \draw[<->, thick, green!60!black!90] (N0) -- node[below, sloped]{\tiny BCC} (N2);
+    \draw[<->, thick, blue!80] (N1) -- node[above, sloped]{\tiny HVDC} (N3);
+    \draw[<->, thick, blue!80] (N2) -- node[below, sloped]{\tiny Carga} (N4);
+    \draw[<->, thick, cyan!90] (N3) -- node[above, sloped]{\tiny Trilho} (N5);
+    \draw[<->, thick, cyan!90] (N4) -- node[below, sloped]{\tiny FibraEscura} (N6);
+
+    % Path Vector Annotation Arrow
+    \draw[->, ultra thick, red!70, dashed] (N5) to[bend left=20] node[midway, above, sloped]{\tiny Vetor de Caminho: $[(N_3, R_4), (N_1, R_3), (N_0, R_2)]$} (N0);
+\end{tikzpicture}
+\caption{Anéis de Confiança concêntricos ($R_0$ a $R_4$) e topologia de pareamento por vetor de caminho em uma bacia hidrográfica biorregional.}
+\label{fig:l5-trust-rings-topology}
+\end{figure}
+
+\subsection{O Protocolo de Vetor de Caminho Biorregional (BPVP)}
+
+Para rotear recursos físicos sem um coordenador central, a Camada~5 adapta a arquitetura do Border Gateway Protocol (BGP-4, RFC~4271) \parencite{rekhter2006} à conservação de massa e à termodinâmica.
+
+No \textbf{Protocolo de Vetor de Caminho Biorregional (BPVP)} --- também denominado \textbf{Protocolo Federado de Roteamento de Recursos (FRRP)} --- cada Nó Soberano opera como um \textit{Nó Autônomo} ($AN$), o análogo sociotécnico direto de um Sistema Autônomo (AS) da internet.
+
+\begin{table}[htbp]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{|p{0.22\textwidth}|p{0.36\textwidth}|p{0.36\textwidth}|}
+\hline
+\textbf{Métrica Arquitetural} & \textbf{BGP da Internet (RFC 4271)} & \textbf{Camada 5 BPVP / FRRP} \\
+\hline
+\textbf{Unidade Soberana Básica} & Sistema Autônomo (AS, ASN) & Nó Autônomo ($AN$, DID Canônico) \\
+\hline
+\textbf{Entidade Roteada} & Cargas úteis de pacotes IP sem estado (dados) & Exergia física e massa material (joules, kg, horas) \\
+\hline
+\textbf{Informação de Roteamento} & Alcançabilidade de Camada de Rede (NLRI) & Anúncios de Capacidade e Intenções de Recursos \\
+\hline
+\textbf{Daemon de Roteamento} & \texttt{bgpd} / BIRD / FRRouting & \texttt{col-kmsd} (Motor Criptográfico e de Política) \\
+\hline
+\textbf{Roteamento Interno} & OSPF / IS-IS (saltos internos de pacotes) & \texttt{col-execd} (Orquestração BPMN 2.0 em Wasmtime) \\
+\hline
+\textbf{Motor de Política} & Mapas de rota, filtros de AS-path, comunidades & Anéis de Confiança, Tratados Ricardianos, Pisos Ecológicos \\
+\hline
+\textbf{Prevenção de Laços} & Inspeção de atributo AS-path & Inspeção de Vetor Caminho-Anel ($\mathcal{P}$); descarte imediato \\
+\hline
+\textbf{Trilho de Liquidação} & Câmaras de compensação, taxas de trânsito, moeda corrente & Canais Bilaterais de Compensação (paridade de $3{,}6\,\mathrm{MJ}$ exergia) \\
+\hline
+\end{tabular}
+\caption{Mapeamento comparativo entre BGP da Internet e Roteamento Federado de Recursos da Camada 5.}
+\label{tab:bgp_comparison}
+\end{table}
+
+\subsubsection{Anúncios de Capacidade e o Vetor Caminho-Anel}
+
+Diferentemente de roteadores IP que anunciam prefixos de endereços, Nós Autônomos anunciam \textit{Anúncios de Capacidade} assinados. Um anúncio $\mathcal{A}$ transmitido pelo Nó $u$ pelos enlaces de pareamento define-se formalmente como:
+\begin{equation}
+\mathcal{A} = \big\langle \mathrm{adv\_id}, \, v_{\mathrm{orig}}, \, \mathcal{T}_{\mathrm{res}}, \, \mathbf{u}, \, Q_{\mathrm{avail}}, \, [\tau_{\mathrm{start}}, \tau_{\mathrm{end}}], \, \mathcal{P}, \, \mathcal{C}, \, H_{\mathrm{ttl}}, \, \sigma \big\rangle
+\label{eq:capability_advertisement}
+\end{equation}
+onde $v_{\mathrm{orig}}$ é o DID do Nó de origem, $\mathcal{T}_{\mathrm{res}} \in \{\mathrm{Exergy}, \mathrm{Mass}, \mathrm{Tool}, \mathrm{Service}\}$ denota a classe de recurso, $\mathbf{u}$ codifica especificações técnicas e credenciais de segurança BBS+, $Q_{\mathrm{avail}}$ é a quantidade exportável, $[\tau_{\mathrm{start}}, \tau_{\mathrm{end}}]$ é a janela temporal de disponibilidade, $\mathcal{P}$ é o Vetor Caminho-Anel, $\mathcal{C}$ é a métrica acumulada de custo termodinâmico, $H_{\mathrm{ttl}}$ é o limite restante de saltos e $\sigma$ é uma assinatura criptográfica em limiar.
+
+De forma crucial, a quantidade disponível para exportação $Q_{\mathrm{avail}}(t)$ não pode ser fabricada arbitrariamente. A Camada~5 impõe estritamente que um Nó só anuncie excedente de exportação a partir de ativos físicos verificados que ultrapassem tanto seu piso ecológico inviolável quanto seu piso de sobrevivência:
+\begin{equation}
+Q_{\mathrm{avail}}(t) = \max\left(0, \, Q_{\mathrm{inventory}}(t) - F_{\mathrm{eco}}(t) - B_{\mathrm{baseline}}(t)\right) \cdot \mathbf{1}_{\mathrm{export}}
+\label{eq:export_surplus_bound}
+\end{equation}
+onde $\mathbf{1}_{\mathrm{export}} \in \{0, 1\}$ é a autorização booleana de exportação ratificada pela Assembleia Bicameral local.
+
+\subsubsection{A Invariante de Ausência de Laços}
+
+Para garantir que anúncios de roteamento jamais circulem em laços infinitos, cada anúncio carrega o \textit{Vetor Caminho-Anel} $\mathcal{P}$, registrando a sequência de saltos soberanos e suas classificações de Anel de Confiança:
+\begin{equation}
+\mathcal{P} = \big[ (v_k, r_k), \, (v_{k-1}, r_{k-1}), \, \dots, \, (v_0, r_0) \big]
+\label{eq:ring_path_vector}
+\end{equation}
+onde $v_0 = v_{\mathrm{orig}}$ e $v_k$ é o par encaminhador imediato. Quando o Nó $w$ recebe um anúncio, o \texttt{col-kmsd} avalia a invariante de ausência de laços:
+\begin{equation}
+\mathrm{LoopCheck}(w, \mathcal{P}) = 
+\left\{ \begin{array}{ll}
+\mathrm{DISCARD}, & \mbox{se } \exists (v_i, r_i) \in \mathcal{P} \mbox{ tal que } v_i = w, \\
+\mathrm{ACCEPT}, & \mbox{caso contr\'ario}.
+\end{array} \right.
+\label{eq:loop_check}
+\end{equation}
+Se o identificador do próprio Nó destinatário aparecer em qualquer ponto do Caminho-Anel, o anúncio é descartado instantaneamente. A descoberta de rotas em múltiplos saltos termina deterministicamente em tempo $O(D)$, onde $D$ é o diâmetro da rede.
+
+\subsubsection{Métrica de Atenuação Termodinâmica do Caminho}
+
+O roteamento clássico de dados minimiza contagens de saltos ou milissegundos. No roteamento de recursos físicos, deslocar massa ou transmitir energia elétrica incorre em dissipação termodinâmica irreversível. O protocolo avalia caminhos candidatos usando o \textit{Funcional de Custo Termodinâmico} acumulado $\mathcal{C}(\mathcal{P})$:
+\begin{equation}
+\mathcal{C}(\mathcal{P}) = \sum_{i=1}^{k} \Big( E_{\mathrm{transport}}(v_{i-1}, v_i, m, \Delta h) + \alpha \cdot \Delta t_{i-1, i} + \beta \cdot \Phi(r_i) + \lambda \cdot \mathcal{E}_{\mathrm{demurrage}}(t) \Big)
+\label{eq:thermo_cost}
+\end{equation}
+onde:
+\begin{itemize}
+  \item $E_{\mathrm{transport}}$ é o trabalho mecânico necessário para mover massa $m$ através do desnível $\Delta h$ e distância $d$ ($m g \Delta h / \eta + m C_{rr} d$), ou a dissipação térmica de transmissão elétrica ($I^2 R \Delta t$);
+  \item $\alpha \cdot \Delta t$ penaliza o atraso de transporte para gêneros alimentícios biológicos perecíveis;
+  \item $\Phi(r_i)$ representa o atrito social de Anel de Confiança (nulo nos anéis íntimos, não nulo através de fronteiras biorregionais);
+  \item $\lambda \cdot \mathcal{E}_{\mathrm{demurrage}}$ contabiliza o decaimento entrópico físico durante o trânsito (Capítulo~4).
+\end{itemize}
+
+A \textbf{Exergia Efetiva Entregue} $\mathcal{E}_{\mathrm{eff}}(\mathcal{P})$ para uma exergia inicial ofertada $\mathcal{E}_0$ é:
+\begin{equation}
+\mathcal{E}_{\mathrm{eff}}(\mathcal{P}) = \mathcal{E}_0 \prod_{k=1}^n (1 - \lambda_k) - \sum_{k=1}^n \mathcal{E}_{\mathrm{transport}}(e_k)
+\label{eq:effective_exergy}
+\end{equation}
+onde $\lambda_k$ é o fator de perda resistiva na transmissão sobre o enlace $e_k$.
+
+\textbf{Invariante Constitucional de Roteamento:} A política da Camada~5 proíbe estritamente ratificar qualquer rota de intercâmbio cuja eficiência líquida $\eta_{route}(\mathcal{P}) = \mathcal{E}_{eff}(\mathcal{P}) / \mathcal{E}_0$ caia abaixo do limiar ratificado pela comunidade $\eta_{min}$ (tipicamente $\ge 0{,}60$). Recursos físicos nunca devem ser transportados por longas distâncias na malha se substitutos biorregionais locais oferecerem utilidade exergética líquida superior.
+
+\subsection{Bases Locais de Informação e Seleção Descentralizada de Rotas}
+
+Em cumprimento estrito à autonomia local, não existe diretório mestre algum. Todo Nó mantém tabelas locais de roteamento dentro do \texttt{col-kmsd} (Figura~\ref{fig:l5-routing-architecture}):
+\begin{enumerate}
+  \item \textbf{Adj-RIB-In (Base Adjacente de Informações de Recursos --- Ingresso):} Armazena anúncios brutos de capacidade recebidos de vizinhos pareados.
+  \item \textbf{Loc-RIB (Base Local de Informações de Recursos):} Armazena anúncios aprovados pelos filtros locais de política de ingresso da Camada~5 (verificando compatibilidade ecológica, credenciais de segurança e ausência de sanções). Para cada classe de recurso, a Loc-RIB calcula o caminho ótimo usando a hierarquia de decisão.
+  \item \textbf{FIB (Base de Informações de Encaminhamento / Tabela de Despacho Físico):} A tabela ativa compilada e exportada para a Camada~4 (\texttt{col-execd}). Quando um fluxo exige um bem externo, a Camada~4 consulta a FIB para obter o par do próximo salto, o corredor de transporte e o canal de reserva.
+  \item \textbf{Adj-RIB-Out (Base Adjacente de Informações de Recursos --- Egresso):} Armazena rotas selecionadas para reanúncio a pares, filtradas por tetos de exportação no egresso e travas de horizonte dos Anéis de Confiança.
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[node distance=1.3cm, auto, >=stealth,
+    box/.style={rectangle, draw=black!70, fill=gray!5, rounded corners=2pt, minimum width=3.8cm, minimum height=0.7cm, font=\small, align=center},
+    rib/.style={rectangle, draw=blue!70, fill=blue!5, rounded corners=2pt, minimum width=3.2cm, minimum height=0.65cm, font=\small, align=center},
+    lbox/.style={rectangle, draw=teal!80, fill=teal!10, thick, rounded corners=3pt, minimum width=10.5cm, minimum height=2.6cm},
+    arrow/.style={->, thick, draw=black!80}]
+
+    % Layer 5 Boundary Container
+    \node[lbox] (L5) at (0, 0) {};
+    \node[anchor=north west, font=\bfseries\small, text=teal!90] at (-5.1, 1.2) {Camada 5: Motor de Governança e Roteamento (\texttt{col-kmsd})};
+
+    % RIB Tables inside Layer 5
+    \node[rib] (adjin) at (-3.4, 0.1) {Adj-RIB-In\\ \tiny (Anúncios de Pares)};
+    \node[rib] (locrib) at (0, 0.1) {Loc-RIB\\ \tiny (Melhores Rotas Filtradas)};
+    \node[rib] (adjout) at (3.4, 0.1) {Adj-RIB-Out\\ \tiny (Anúncios de Saída)};
+
+    % Policies inside Layer 5
+    \node[font=\scriptsize, text=red!80, align=center] at (-1.7, 0.6) {Filtro de Entrada\\ \tiny (Pisos e Recusa)};
+    \node[font=\scriptsize, text=blue!80, align=center] at (1.7, 0.6) {Filtro de Saída\\ \tiny (Tetos Exportação)};
+
+    % Flow between RIBs
+    \draw[arrow] (adjin) -- (locrib);
+    \draw[arrow] (locrib) -- (adjout);
+
+    % Upper Layer: Layer 6
+    \node[box, fill=orange!50!yellow!10, draw=orange!50!yellow!80, minimum width=10.5cm] (L6) at (0, 2.2) {Camada 6: Interface da Ágora Semântica (\texttt{col-commonsd})\\ \footnotesize Intenções Humanas, Propostas Deliberadas, Livros de Ordens e Tratados Bilaterais};
+    \draw[arrow, <->] (0, 1.4) -- (0, 1.85);
+
+    % Lower Layer: Layer 4
+    \node[box, fill=green!60!black!10, draw=green!60!black!80, minimum width=10.5cm] (L4) at (0, -2.1) {Camada 4: Orquestrador Determinístico (\texttt{col-execd})\\ \footnotesize Base de Informações de Encaminhamento (FIB) $\to$ Despacho Cinético e de Tarefas};
+    \draw[arrow] (locrib) -- node[right, font=\tiny]{Compilar FIB} (0, -1.7);
+
+    % Lowest Layer: Layer 3 & 2
+    \node[box, fill=purple!10, draw=purple!80, minimum width=10.5cm] (L3) at (0, -3.8) {Camada 3 / 2: Livro-Contábil Termodinâmico e Malha Reticulum\\ \footnotesize Canais Bilaterais ($BCC$), Prova de Trabalho e Rádios em Malha P2P};
+    \draw[arrow, <->] (0, -2.5) -- (0, -3.4);
+
+    % External Peers
+    \draw[arrow] (-4.8, -0.6) -- node[above, font=\tiny, sloped]{Anúncios Entrada} (adjin);
+    \draw[arrow] (adjout) -- node[above, font=\tiny, sloped]{Anúncios Saída} (4.8, -0.6);
+\end{tikzpicture}
+\caption{Pilha de roteamento descentralizado da Camada 5: bases de informações (RIBs), filtros de política e interfaces com camadas adjacentes.}
+\label{fig:l5-routing-architecture}
+\end{figure}
+
+A Hierarquia de Decisão de Rota avalia caminhos candidatos na Loc-RIB deterministicamente:
+\begin{enumerate}
+  \item \textbf{Preferência Política (Local Pref):} Priorizar tratados bilaterais de ajuda mútua e alianças entre nós irmãos ratificadas pela Câmara dos Comuns local.
+  \item \textbf{Menor Raio de Anel de Confiança:} Preferir rotas com o menor índice máximo de anel (local antes de distante).
+  \item \textbf{Menor Métrica de Custo Termodinâmico:} Selecionar o caminho que minimiza $\mathcal{C}(\mathcal{P})$.
+  \item \textbf{Menor Comprimento em Saltos de Anel:} Selecionar o caminho com menor número de saltos intermediários $|\mathcal{P}|$.
+  \item \textbf{Desempate Determinístico:} Menor hash criptográfico do DID do Nó de origem.
+\end{enumerate}
+
+\subsection{Cascata Dinâmica de Requisições e Teias Antifrágil de Suprimento}
+
+Quando um Nó detecta um déficit interno (por exemplo, o motor de uma bomba de irrigação queima ou uma frente fria atípica demanda biomassa térmica suplementar), ele gera uma \textit{Intenção de Requisição de Recurso} (RRI) assinada:
+\begin{equation}
+\mathcal{Q} = \langle \mathrm{req\_id}, \, v_{\mathrm{requester}}, \, \mathcal{T}_{\mathrm{res}}, \, \mathbf{u}_{\mathrm{needed}}, \, Q_{\mathrm{req}}, \, \tau_{\mathrm{deadline}}, \, R_{\mathrm{curr}}, \, \sigma \rangle
+\label{eq:resource_request_intent}
+\end{equation}
+Em vez de inundar o planeta, o pedido propaga-se em cascata para fora através dos Anéis de Confiança concêntricos:
+\begin{enumerate}
+  \item \textbf{Fase 1: Assentamento Local ($R_0 / R_1$):} Consulta reservas imediatas domésticas e do assentamento. Se disponível, é atendido instantaneamente com exergia de transporte nula.
+  \item \textbf{Fase 2: Expansão para os Comuns ($R_2$, $\le 5$~km):} Se não atendido após o prazo $T_1$, expande para bibliotecas de ferramentas e pares de microrrede adjacentes via triciclos elétricos de carga.
+  \item \textbf{Fase 3: Federação de Bacia Hidrográfica ($R_3$, $\le 30$~km):} Se não atendido após o prazo $T_2$, alcança a guilda cooperativa da bacia, agendando transferência por utilitários elétricos compartilhados ou barcaças fluviais.
+  \item \textbf{Fase 4: Malha Biorregional ($R_4$, $\le 150$~km):} Se não atendido após o prazo $T_3$, aciona parceiros de tratados biorregionais para fundição pesada, energia HVDC ou transporte ferroviário.
+  \item \textbf{Fase 5: Esgotamento e Caminho de Compensação:} Se nenhuma rota responder antes de $\tau_{\mathrm{deadline}}$, a Camada~5 informa a Camada~4, que dispara o caminho de compensação do fluxo (como entrar em modo de conservação de baixa potência ou colher culturas substitutas).
+\end{enumerate}
+
+Essa ampliação progressiva cria verdadeira \textit{antifragilidade} \parencite{meadows2008}. Perturbações locais são absorvidas localmente. Se um deslizamento de encosta interrompe uma estrada da Serra do Mar ou da Cantareira, ou se um inversor falha, Nós adjacentes propagam uma mensagem de retirada de rota (\texttt{WITHDRAW}). Em segundos, motores locais de roteamento reavaliam suas tabelas Loc-RIB e comutam para corredores alternativos ou barcaças fluviais sem paralisação administrativa central.
+
+\subsection{Canais Bilaterais de Compensação: Intercâmbio Sem Livro-Contábil Central}
+
+Como Nós soberanos liquidam trocas físicas sem uma moeda fiduciária global ou livro-contábil planetário universal?
+
+Nós adjacentes mantêm \textit{Canais Bilaterais de Compensação} (BCC) na Camada~3. Para dois Nós pareados $u$ e $v$, o estado bilateral obedece à conservação estrita:
+\begin{equation}
+B_{u \to v}(t) + B_{v \to u}(t) = 0
+\label{eq:channel_conservation}
+\end{equation}
+O saldo oscila dentro de uma \textit{Janela de Crédito de Ajuda Mútua} $[-C_{u \to v}, +C_{v \to u}]$ ratificada pela Assembleia Bicameral de cada Nó:
+\begin{equation}
+-C_{u \to v} \le B_{u \to v}(t) \le C_{v \to u}
+\label{eq:credit_window}
+\end{equation}
+
+Quando o Nó $A$ recebe recursos físicos do Nó $C$ através do Nó roteador intermediário $B$:
+\begin{itemize}
+  \item O Nó $A$ não transmite pagamento algum a um livro-contábil global.
+  \item $A$ e $B$ ajustam seu canal bilateral: $\Delta B_{A \to B} = -Q$.
+  \item Simultaneamente, $B$ e $C$ ajustam seu canal bilateral: $\Delta B_{B \to C} = -Q$.
+  \item A atomicidade é garantida por recibos criptográficos em duas fases: o destinatário físico assina um recibo de entrega verificado por sensor na chegada (Camada~1/2), liberando os estados bilaterais em custódia ao longo do trajeto.
+\end{itemize}
+
+A dívida entre Nós nunca é financeirizada, juros compostos são matematicamente impossíveis e a falência não existe. A compensação ocorre por três mecanismos naturais:
+\begin{enumerate}
+  \item \textbf{Entrega Física Recíproca:} Intercâmbio contrassazonal (por exemplo, o Nó $u$ fornece energia solar de verão; o Nó $v$ retribui em lenha seca ou grãos na estiagem de inverno).
+  \item \textbf{Despacho de Trabalho de Guardião:} O Nó $u$ envia Guardiões habilitados em manutenção para apoiar o Nó $v$ na colheita ou revisão de turbina.
+  \item \textbf{Jubileu dos Comuns:} Perdão periódico por ajuda mútua ratificado em assembleias biorregionais quando desastres ecológicos (estiagens severas, incêndios ou enchentes) causam déficits estruturais.
+\end{enumerate}
+
+\subsection{Preservando a Soberania do Nó: As Partes vs.\ O Todo}
+
+Um princípio cibernético nuclear da Pilha Soberana é que a autonomia dos Nós individuais (``as partes'') jamais pode ser sacrificada em favor da eficiência da rede biorregional (``o todo''). Isso é imposto por quatro corta-fogos constitucionais:
+\begin{itemize}
+  \item \textbf{A Inviolabilidade dos Pisos Locais:} Nenhum pedido externo, por mais urgente ou abastado que seja, pode compelir um Nó a liberar recursos que violariam seus pisos ecológicos internos ($F_{\mathrm{eco}}$) ou seu piso de sobrevivência ($B_{\mathrm{baseline}}$). O compilador do Orquestrador rejeita qualquer envelope de atuação que viole essa invariante.
+  \item \textbf{O Corta-Fogo do Protocolo de Recusa:} Qualquer sítio sagrado, banco de sementes crioulas ou oficina íntima colocada sob o Protocolo de Recusa (Seção~\ref{sec:l5-culture}) é criptograficamente extirpada dos anúncios de capacidade. O daemon de roteamento é estruturalmente incapaz de publicar ou rotear ativos recusados.
+  \item \textbf{Veto Autônomo de Trânsito (\texttt{No-Transit}):} Um Nó retém o direito absoluto de recusar roteamento em trânsito por seu território. Se uma comunidade se opõe à passagem de cargas pesadas por sua alameda residencial, seu filtro de ingresso na Camada~5 descarta a rota de trânsito, desviando o tráfego para hidrovias ou contornos perimetrais alternativos.
+  \item \textbf{Direito Incondicional de Saída:} Qualquer Nó pode dissolver unilateralmente um tratado de pareamento a qualquer momento. Retiradas de rota propagam-se pela malha por meio de anúncios assinados de revogação, e contas bilaterais em custódia liquidam-se de modo limpo sem multa punitiva.
+\end{itemize}
+
+\subsection{Especificações Algorítmicas}
+
+\paragraph{Algoritmo 1: Ingresso de Anúncio de Capacidade e Processamento de RIB Livre de Laços}
+\begin{enumerate}
+  \item \textbf{Verificação:} Verificar a assinatura criptográfica em limiar $\sigma$ contra $v_{\mathrm{orig}}$. Descartar se inválida, se $H_{\mathrm{ttl}} \le 0$ ou se expirada.
+  \item \textbf{Verificação de Laço:} Para cada $(v_i, r_i) \in \mathcal{P}$, se $v_i == u_{\mathrm{local}}$, descartar imediatamente (laço de roteamento detectado).
+  \item \textbf{Filtro de Política:} Avaliar a política local de ingresso da Camada~5. Se $v_{\mathrm{orig}}$ estiver em quarentena ou se o recurso $\mathcal{T}_{\mathrm{res}}$ violar padrões ecológicos locais, descartar.
+  \item \textbf{Inserção na RIB:} Inserir o anúncio bruto na \texttt{Adj-RIB-In}.
+  \item \textbf{Compilação da Loc-RIB:} Comparar a rota com a melhor rota atual na \texttt{Loc-RIB} usando a Hierarquia de Decisão. Se superior, atualizar a \texttt{Loc-RIB}, compilar entrada de encaminhamento na \texttt{FIB} e notificar a Camada~4 (\texttt{col-execd}).
+  \item \textbf{Propagação no Egresso:} Aplicar filtros de política de exportação; agendar anúncio aos vizinhos pareados elegíveis via \texttt{Adj-RIB-Out}.
+\end{enumerate}
+
+\paragraph{Algoritmo 2: Cascata Dinâmica Hierárquica de Requisições}
+\begin{enumerate}
+  \item \textbf{Verificação Local:} Consultar inventário local ($R_0 / R_1$). Se a quantidade atender ao déficit, despachar atuação local imediatamente.
+  \item \textbf{Laço em Cascata:} Definir índice inicial de anel $r = 2$ (Comuns). Enquanto $r \le 4$ e o prazo não expirar:
+  \begin{itemize}
+    \item Verificar na \texttt{Loc-RIB} rotas já anunciadas dentro do anel $r$. Se encontradas, tentar reserva. Se confirmada, iniciar despacho bilateral.
+    \item Difundir Intenção de Requisição de Recurso (RRI) restrita ao anel $r$.
+    \item Aguardar oferta de par até o tempo limite $T_r$. Se chegar oferta, confirmar canal bilateral e despachar.
+    \item Se o tempo limite expirar sem correspondência, ampliar horizonte: $r \gets r + 1$.
+  \end{itemize}
+  \item \textbf{Recuo Homeostático:} Se o anel $R_4$ esgotar-se sem resolução, acionar o caminho de compensação da Camada~4 (conservar, racionar ou substituir).
+\end{enumerate}
+
+\section{Escrutínio Criptográfico: Votação Secreta e Verificável}
+\label{sec:l5-voting}
+
+\subsection{Verificabilidade Ponta a Ponta sob Criptografia Homomórfica}
+
+O voto aberto gera pressão social, compra de votos e coerção; o voto puramente em papel secreto exige confiar nos apuradores centrais da urna. A Camada~5 adota votação criptográfica verificável ponta a ponta baseada em criptografia homomórfica \parencite{adida2008helios}.
+
+Nesse sistema:
+\begin{itemize}
+  \item \textbf{Verificabilidade Individual:} Cada votante recebe um recibo criptográfico que lhe permite confirmar que sua cédula cifrada foi incluída na urna sem revelar como votou.
+  \item \textbf{Verificabilidade Universal:} Qualquer pessoa na comunidade pode verificar a prova matemática de que a apuração publicada corresponde exatamente à soma de todas as cédulas válidas incluídas.
+  \item \textbf{Apuração Homomórfica:} As cédulas são cifradas sob a chave pública em limiar do conselho. A totalização é computada multiplicando diretamente os textos cifrados ($E(m_1) \cdot E(m_2) = E(m_1 + m_2)$). A decifragem ocorre apenas uma única vez sobre a soma agregada, de modo que votos individuais jamais são decifrados.
+\end{itemize}
+
+Votantes comprovam elegibilidade e peso de zeladoria por meio de provas de conhecimento zero.
+
+\subsection{Resistência à Coerção: A Invariante do Reenvio Silencioso}
+
+Para resistir à coerção --- na qual um parceiro abusivo, empregador ou chefe de facção exige assistir um membro votar --- a Camada~5 implementa a invariante do reenvio silencioso \parencite{juels2005coercion}. Um membro pode depositar um voto sob coerção e, em seguida, depositar uma nova cédula em privado antes do encerramento da janela eleitoral. Somente a última cédula válida entra na apuração homomórfica. O recibo gerado sob coação parece matematicamente válido ao coator, mas é sobreposto silenciosamente dentro da apuração privada.
+
+\subsection{A Demarcação da Transparência}
+
+A Tabela~\ref{tab:l5-privacy} estabelece a fronteira padrão entre transparência pública e santuário privado na Camada~5.
+
+\begin{table}[htbp]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{|p{0.46\textwidth}|p{0.46\textwidth}|}
+\hline
+\textbf{Informação Pública} & \textbf{Informação Privada} \\
+\hline
+Propostas, registros de justificativa e divergências formais & Cédulas individuais de voto \\
+Totalizações e provas criptográficas de verificação & Quem delegou a quem \\
+Votos proferidos com peso de zeladoria delegado & Capacidade autodeclarada e licença-cuidado \\
+Regras, ritos e mapas de fronteira dos conselhos & Quais identificadores pareados pertencem à mesma pessoa \\
+Decisões de sanção e suas razões (identidade protegida mediante pedido) & Recusas de tarefas \\
+\hline
+\end{tabular}
+\caption{A divisão padrão entre transparência pública e santuário privado na Camada 5.}
+\label{tab:l5-privacy}
+\end{table}
+
+\subsection{Os Limites da Matemática}
+
+Uma apuração pode ser computada com perfeição matemática; a legitimidade, não. Uma prova criptográfica demonstra apenas que um protocolo formal foi seguido. Se um desfecho merece adesão depende de seres humanos terem sido ouvidos, de divergências minoritárias terem sido registradas e de a decisão honrar o pacto vivo da comunidade. A matemática serve à assembleia; nunca a substitui.
+
+\section{Cultura, Memória e a Dimensão Coletiva}
+\label{sec:l5-culture}
+
+\subsection{Legitimidade Além do Procedimento: A Assembleia Viva}
+
+Certas decisões precisam ser tomadas cara a cara, não através de telas luminosas de vidro. Ratificar o Pacto Gênesis, emendar o Núcleo Pétreo e acolher novos integrantes por coassinatura física acontecem em assembleias físicas vivas. O software registra o desfecho; a assembleia é onde a comunidade reconhece sua própria alma viva.
+
+\subsection{Memória Coletiva: Registros de Justificativa e a Cerca de Chesterton}
+\label{sec:l5-memory}
+
+Uma comunidade que esquece por que criou uma regra acabará derrubando uma cerca cujo propósito protetor já não recorda \parencite{chesterton1929}. Na Camada~5, toda regra promulgada é vinculada por hash criptográfico a um \textit{Registro de Justificativa}.
+
+O registro de justificativa documenta:
+\begin{enumerate}
+  \item O problema concreto que motivou a norma;
+  \item As evidências e os dados termodinâmicos considerados;
+  \item As propostas alternativas rejeitadas e o porquê;
+  \item As divergências formais apresentadas pela minoria;
+  \item As condições de revisão e os gatilhos ecológicos que devem acionar reavaliação.
+\end{enumerate}
+Qualquer proposta para revogar ou emendar uma regra precisa responder explicitamente ao seu registro original de justificativa.
+
+\subsection{Dever Intergeracional: O Painel das Gerações Futuras}
+
+Decisões com consequências ecológicas duradouras --- desviar um curso d'água, manejar um bosque maduro ou isolar rejeitos históricos --- sobrevivem aos humanos que as tomam. Qualquer proposta cujos efeitos físicos ultrapassem um horizonte fixado nas metarregras (tipicamente vinte e cinco anos) recebe a marca de \textit{Longo Horizonte}.
+
+Propostas de longo horizonte precisam ser analisadas por um \textbf{Painel das Gerações Futuras}, sorteado entre os membros com o mandato explícito de defender seres humanos e ecossistemas sete gerações adiante no futuro \parencite{wales2015future}, em ressonância direta com a ética intergeracional do \textit{Tekoha} / \textit{Nhandereko} Guarani Mbya. O painel detém um \textit{veto suspensivo}: não pode barrar um projeto permanentemente, mas pode suspender sua promulgação por até um ano, exigindo que o conselho proponente responda às objeções intergeracionais dentro do registro de justificativa.
+
+\subsection{O Protocolo de Recusa: Defendendo o Sagrado}
+\label{sec:l5-refusal}
+
+Uma comunidade pode decidir que determinados lugares, linhagens de sementes, cerimônias ou vínculos humanos jamais devem ser medidos, simulados ou otimizados: um bosque sagrado ou nascente protegida sob o \textit{Tekoha} / \textit{Nhandereko} Guarani Mbya (como nas Terras Indígenas do Jaraguá ou Tenondé Porã, em Parelheiros), um território tradicional quilombola ou caiçara do Vale do Ribeira, um banco comunitário de sementes crioulas ou a intimidade de um lar.
+
+O \textbf{Protocolo de Recusa} permite à Câmara dos Comuns designar tais domínios. Uma designação produz quatro efeitos técnicos e normativos imediatos:
+\begin{itemize}
+  \item O domínio não pode figurar como alvo de otimização em fluxo algum;
+  \item É excluído criptograficamente das simulações no Oasis;
+  \item Nenhum sensor físico pode ser instalado em seu interior;
+  \item A Camada~4 o compila como piso absoluto: nenhum envelope de atuação pode alterá-lo, salvo para protegê-lo.
+\end{itemize}
+A designação é deliberadamente assimétrica: instituir uma recusa exige maioria ordinária; revogar uma recusa exige o limiar elevado do nível Meta. Deve ser sempre mais fácil proteger o sagrado contra a quantificação do que expô-lo.
+
+\subsection{Pluralidade Cultural e o Direito à Informalidade}
+
+Nós não são obrigados a compartilhar uma cultura uniforme. Além do Núcleo Pétreo e das interfaces entre camadas, os rituais, assembleias e arquiteturas de cada Nó são próprios. Ademais, conselhos governam infraestrutura, e não o amor humano. Famílias, amizades, rodas de poesia, saraus e jantares informais operam sem credenciais nem registro em software. A pilha de governança é uma ferramenta disponível, jamais um senhor onipresente.
+
+\subsection{Não-Guardiões e Comunidades Vizinhas}
+\label{sec:l5-neighbours}
+
+Pessoas fora da comunidade não são nem inimigas nem paisagem invisível. Bairros ou municípios a jusante que compartilham uma microbacia e vizinhos não membros que vivem na divisa dispõem de três canais formais:
+\begin{itemize}
+  \item O direito de protocolar pautas nas agendas dos conselhos;
+  \item Audiências públicas obrigatórias antes de decisões que afetem bens compartilhados;
+  \item O direito a uma resposta formal por escrito anexada ao registro de justificativa da decisão.
+\end{itemize}
+Sua participação é acolhida sem exigir ingresso na Teia de Confiança. Colisões com leis legadas de propriedade são encaminhadas para cima até a Camada~7.
+
+\section{Representação Concreta: Esquemas e Daemons}
+\label{sec:l5-representation}
+
+\subsection{A Arquitetura do \texttt{col-kmsd}}
+
+O daemon de tempo de execução da Camada~5, \texttt{col-kmsd}, é implementado como um serviço POSIX assíncrono em C++20/Rust. Ele mantém um banco de dados SQLCipher criptografado, uma Árvore de Merkle Esparsa (SMT) para provas de acumulador criptográfico e um grafo acíclico dirigido (DAG) em memória da Teia de Confiança. Segredos mestres são protegidos via interfaces PKCS\#11 ao elemento criptográfico embarcado ATECC608A.
+
+\subsection{Principais Registros de Dados de Governança}
+
+A Tabela~\ref{tab:l5-records} define as principais estruturas de dados mantidas no repositório de governança da Camada~5.
+
+\begin{table}[htbp]
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{|p{0.24\textwidth}|p{0.70\textwidth}|}
+\hline
+\textbf{Tipo de Registro} & \textbf{Estrutura de Dados e Campos} \\
+\hline
+\textbf{Espaço de Conselho} & Escopo de jurisdição (geográfico ou por afinidade); conselho pai; fronteira de filiação; procedimento decisório; pesos das câmaras. \\
+\hline
+\textbf{Regra} & Hash de conteúdo; nível da regra; referência do rito promulgador; hash do registro de justificativa; data de revisão; marcadores de longo horizonte e recusa. \\
+\hline
+\textbf{Registro de Justificativa} & Enunciado do problema; evidências consideradas; alternativas rejeitadas; divergências da minoria; gatilhos de revisão; respostas a emendas. \\
+\hline
+\textbf{Atestação} & Credencial Verificável vinculada a identificador pareado; DID emissor; assinatura BBS+; referência no registro acumulador criptográfico. \\
+\hline
+\textbf{Contribuição Reputacional e Estado de Voz} & \texttt{NodeMemberVoiceStateV50}: \texttt{member\_did\_hash}, \texttt{node\_id\_hash}, \texttt{civic\_baseline\_bp = 10000} não decrescente, \texttt{stewardship\_bonus\_bp} decrescente, \texttt{half\_life\_ms} e \texttt{certified\_capability\_mask} do Pilar~II. \\
+\hline
+\textbf{Concessão de Fronteira Envolvente} & \texttt{EnvelopingBoundaryLeaseV50}: \texttt{enveloping\_node\_id}, \texttt{child\_node\_id}, \texttt{lease\_ttl\_ms} finito, \texttt{max\_acoustic\_cb}, \texttt{max\_power\_mw}, \texttt{max\_exergy\_budget\_uj}, \texttt{max\_thermal\_delta\_mk}, \texttt{bounding\_box\_mm[6]} e \texttt{preemption\_priority\_tier}. \\
+\hline
+\textbf{Delegação} & Aresta cifrada de delegação; marca temporal de expiração; visível apenas ao delegante e na apuração homomórfica agregada. \\
+\hline
+\textbf{Cédula} & Texto cifrado homomórfico $E(v)$; prova de peso em conhecimento zero; nonce de recibo individual; CID da eleição. \\
+\hline
+\textbf{Sanção} & Descrição do dano; ata do processo restaurativo; termos da sanção; duração; caminho de retorno; estado de recurso no Conselho de Revisão. \\
+\hline
+\textbf{Definição de Anel de Confiança} & Índice do anel ($R_0$--$R_6$); cercamento topológico; predicado criptográfico de ingresso; esquema BBS+; máscara de capacidade de pareamento. \\
+\hline
+\textbf{Anúncio de Capacidade} & Classe de recurso $\mathcal{T}_{\mathrm{res}}$; vetor de capacidade $\mathbf{u}$; quantidade $Q_{\mathrm{avail}}$; janela de disponibilidade; Caminho-Anel $\mathcal{P}$; custo $\mathcal{C}$; assinatura em limiar $\sigma$. \\
+\hline
+\textbf{Tratado Bilateral de Pareamento} & $AN_{\mathrm{id}}$ do par; limite mútuo de crédito $[-C_1, +C_2]$; identificador do canal de compensação; restrições ecológicas comuns; bit de permissão de trânsito. \\
+\hline
+\textbf{Recibo de Entrega Termodinâmica} & ID do recurso; quantidade transferida; telemetria física duplamente assinada por sensores; referência ao hash PoTW da Camada~3; sequência de saltos da rota. \\
+\hline
+\end{tabular}
+\caption{Principais registros no repositório de governança da Camada 5 (incorporando estruturas da Malha Federada).}
+\label{tab:l5-records}
+\end{table}
+
+\subsection{O Esquema Ricardiano de Tratado Entre Nós}
+
+Tratados bilaterais entre Nós pareados são compilados como contratos ricardianos de dupla camada \parencite{grigg2004} utilizando hashing prefixado por comprimento big-endian de 64 bits e separado por domínio sobre canonização W3C \texttt{RDFC-1.0} e \texttt{RFC 8785 JCS}:
+\begin{equation}
+\mathrm{Treaty\_CID} = \mathrm{SHA256}\left( \texttt{"COL-TREATY-V3.1\textbackslash0"} \parallel \mathrm{BE64}(|\mathrm{Text}_{\mathrm{prose}}|) \parallel \mathrm{Text}_{\mathrm{prose}} \parallel \mathrm{BE64}(|\mathrm{Schema}_{\mathrm{JCS}}|) \parallel \mathrm{Schema}_{\mathrm{JCS}} \parallel \mathrm{Invariants}_{\mathrm{BPMN}} \right)
+\label{eq:treaty_hash}
+\end{equation}
+O texto legível por humanos articula a amizade biorregional, as intenções de ajuda mútua e o zelo pela bacia hidrográfica; a especificação JSON-LD verificável por máquina define limites de crédito, razões de conversão exergética e critérios de verificação de entrega; e as invariantes BPMN compilam-se diretamente no motor de execução da Camada~4.
+
+\section{Crescendo: A República dos Nós Autônomos}
+\label{sec:l5-crescendo}
+
+Começamos este capítulo dentro do santuário silencioso do Nó local: examinando como chaves pareadas protegem o espírito humano do panóptico, como duas câmaras equilibram competência técnica com propósito comunal e como círculos restaurativos curam os atritos inevitáveis da vida compartilhada. Concluímos no vasto horizonte da biorregião.
+
+A prova definitiva de qualquer arquitetura política reside em saber se ela responde ao antigo enigma cibernético formulado por Stafford Beer: \textit{Como alcançar coesão na escala do todo sem sufocar a liberdade na escala da parte?}
+
+Ao longo da história humana, a civilização oscilou violentamente entre dois polos catastróficos.
+
+De um lado ergue-se o \textbf{Leviatã}: o império centralizado, o Estado-nação burocrático e a plataforma corporativa monopolista. O Leviatã alcança vasta coordenação logística, mas compra essa coordenação ao preço da padronização totalitária. Ele despoja comunidades locais de sua autodeterminação, trata seres humanos como peças intercambiáveis e exaure a ecologia viva do planeta para alimentar sua fornalha central.
+
+Do outro lado jaz o \textbf{Deserto Atomizado}: a paisagem fragmentada de comunas isoladas, cidades-Estado beligerantes ou agentes competitivos de mercado. O deserto atomizado celebra a autonomia local, mas é frágil, paroquial e vulnerável. Quando a estiagem aperta, quando a safra fracassa ou quando um vizinho predatório avança pelo vale, o assentamento isolado é quebrado e varrido.
+
+A Pilha Soberana rompe essa roda milenar.
+
+Por meio da Camada~5, não erguemos nem um império nem um deserto atomizado, mas uma \textbf{Comunidade Biorregional Policêntrica}.
+
+Nessa arquitetura, cada Nó é um santuário inviolável. Seu solo está protegido por pisos ecológicos; suas pessoas estão blindadas pelo Corta-Fogo das Necessidades Básicas; suas deliberações íntimas repousam seladas em enclaves criptográficos de hardware. Nenhum rei, nenhum comitê central e nenhum algoritmo planetário automatizado pode comandar seus atuadores ou exigir sua rendição. As partes permanecem teimosa e belamente autônomas.
+
+Contudo, por meio da Malha Federada, esses santuários soberanos entrelaçam-se em um escudo inquebrável. Como as hifas da teia fúngica que corre sob a serrapilheira da floresta, nossos rádios direcionais e fios de fibra escura tecem vale a vale, microbacia a microbacia, da serra ao litoral. Quando uma comunidade irmã tropeça, nossos vetores de capacidade se abrem; quando a seca fere uma bacia vizinha, nossa exergia flui além da crista da serra; quando autoridades legadas externas ameaçam um assentamento isolado, todo o peso político e jurídico da confederação biorregional acorre em sua defesa.
+
+Não governamos contando votos em um livro-contábil imperial. Governamos tecendo uma teia de pactos vivos entre pessoas livres que pisam com firmeza sobre o próprio chão.
+
+As ferramentas estão prontas. Os protocolos estão compilados. A teia de confiança está aberta.

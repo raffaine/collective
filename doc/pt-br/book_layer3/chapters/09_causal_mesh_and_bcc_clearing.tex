@@ -1,0 +1,106 @@
+\chapter{Replicação em Malha Causal, Compensação Pareada BCC e Quarentena de Oráculos (\texttt{col-storaged} + \texttt{col-meshd})}
+\label{ch:causal-mesh-bcc}
+
+\epigraph{Consensos distribuídos globais em cadeia colapsam sob partições de rede rurais porque exigem que cada vale concorde sobre um único fundo de gasto planetário antes que dois vizinhos possam trocar uma caixa de alimentos por uma queima de olaria. Pré-particione seus fragmentos de custódia física, compense as trocas entre nós através de canais bilaterais de soma zero e uma fibra óptica rompida torna-se um não-evento.}{---Carta Arquitetônica da Coletividade, Grupo de Trabalho de Armazenamento \& Malha da Camada~3}
+
+\section{Persistência de Motor Duplo: Árvores LSM do RocksDB e CRDTs Automerge/Yrs}
+\label{sec:ch9-dual-engine}
+
+Para operar com confiabilidade em computadores de placa única frugais e reaproveitados com vinte anos de uso (orçamento de RAM $\le 512\,\mathrm{MiB}$) sobre enlaces intermitentes de LoRaWAN, Wi-Fi HaLow e transporte físico em triciclo de carga (\textit{sneakernet}, \texttt{Scenario Beta} e \texttt{Scenario Upsilon}), a Camada~3 rejeita conjuntos globais pesados de validadores bizantinos (como pBFT ou cadeias \textit{Proof-of-Stake}) e emaranhados de prova de trabalho em Grafos Acíclicos Dirigidos (DAG). Em vez disso, o \texttt{col-storaged} combina dois motores locais determinísticos de armazenamento sincronizados horizontalmente via \texttt{col-meshd}:
+
+\begin{enumerate}
+    \item \textbf{O Log Imutável de Acréscimo (\texttt{RocksDB} WAL + SSTables):} Toda época de telemetria da Camada~2 assinada em hardware (\texttt{l2\_l3.sock}), quadro \texttt{BatchStepCommit} da Camada~4 (\texttt{l3\_l4.sock}), \texttt{ThermodynamicProofRecordV50} e \texttt{FastPathPreemptionReceiptV50} é gravada em uma Árvore de Mesclagem Estruturada em Log (LSM-tree) embarcada do RocksDB \parencite{oneil1996lsm,dong2021rocksdb}, indexada por um carimbo monotônico de Relógio Lógico Híbrido (\texttt{HLC}) \parencite{kulkarni2014logical} e encadeada em blocos Merkle-DAG IPLD SHA-256 endereçados por conteúdo.
+    \item \textbf{O Estado Operacional Replicado Livre de Conflitos (\texttt{Automerge} / \texttt{Yrs} CRDTs):} O estado operacional mutável---vetores de estoque locais $\mathbf{S}_u(\tau)$, tabelas ativas de \texttt{EnvelopingBoundaryLeaseV50}, concessões de custódia de ferramentas e índices da Biblioteca Soberana---é estruturado como Tipos de Dados Replicados Livres de Conflitos baseados em estado e em deltas (CRDTs) \parencite{shapiro2011crdt,kleppmann2017automerge}.
+\end{enumerate}
+
+\subsection{Fragmentação Criptográfica Pré-Partição}
+Por que duas submalhas particionadas conseguem fundir seus deltas de estado CRDT após uma tempestade convectiva de 72~horas na Serra do Mar ou no Alto Tietê sem enfrentar um gasto duplo físico? Porque a Camada~3 impõe \textbf{Fragmentação Criptográfica Pré-Partição}: todo lote de estoque físico ou reserva de bateria $\mathcal{E}_i$ é vinculado criptograficamente ao nó físico específico e ao domínio espacial $\mathcal{D}_u$ que detém a custódia material daquela massa ou exergia:
+\begin{equation}
+\mathcal{S}_{\mathrm{local}}(u) = \Bigl\{ \mathcal{E}_i \;\Big|\; \mathrm{Custodian}(\mathcal{E}_i) = u \;\land\; \mathrm{Location}(\mathcal{E}_i) \in \mathcal{D}_u \Bigr\}
+\label{eq:ch9-local-shard}
+\end{equation}
+Durante uma partição de rede, o Nó~$u$ só pode alocar, transformar ou consumir ativos físicos pertencentes a $\mathcal{S}_{\mathrm{local}}(u)$. Como fragmentos físicos disjuntos nunca sofrem mutação concorrente do mesmo registrador de custódia material, as fusões pós-partição em semirreticulado de junção CRDT ($\mathbf{S}_u \sqcup \mathbf{S}_v$) são matematicamente livres de conflitos.
+
+\section{Raciocínio Espacial em Malha e Quarentena Passiva (Eliminando o Corte Punitivo)}
+\label{sec:ch9-passive-quarantine}
+
+Os primeiros rascunhos de outubro de~2026 da Camada~3 propuseram um ``Corte Punitivo Adversarial'' (\textit{Adversarial Slashing}) que queimava $50\%$ dos tokens de exergia depositados em garantia por um nó diante de equivocação telemétrica. O Conselho do Horizonte aboliu em definitivo qualquer confisco punitivo por duas razões constitucionais: primeiro, queimar tokens abstratos não conserta um termopar defeituoso; segundo, o confisco financeiro dentro de uma comunidade física viola a doutrina \textbf{``Falha Antes de Malícia''} e ameaça o piso inviolável de sobrevivência $B_{\mathrm{baseline}}$.
+
+Em seu lugar, o \texttt{col-storaged} resolve o Problema do Oráculo físico por meio de \textbf{Raciocínio Espacial em Malha} acoplado à \textbf{Quarentena Passiva}:
+\begin{itemize}
+    \item \textbf{Verificações Cruzadas de Conservação entre Sensores:} As alegações telemétricas recebidas da Camada~2 passam por verificação cruzada contra leis físicas de conservação antes de serem gravadas no vetor de estado ativo. Por exemplo, uma bomba de poço artesiano que declara vazão volumétrica de água $Q_{\mathrm{water}}$ (\texttt{mL}) contra altura manométrica dinâmica $h_{\mathrm{head}}$ (\texttt{mm}) deve satisfazer o limite de trabalho eletromecânico da Primeira Lei frente à exergia elétrica medida no inversor $\Delta E_{\mathrm{pump}}$ (\texttt{uJ}):
+    \begin{equation}
+    \Delta E_{\mathrm{pump}} \cdot \eta_{\mathrm{motor},\mathrm{bp}} \ge 10{.}000 \cdot \rho_{\mathrm{water}} \cdot g \cdot Q_{\mathrm{water}} \cdot h_{\mathrm{head}}
+    \label{eq:ch9-pump-conservation}
+    \end{equation}
+    Da mesma forma, um controlador solar MPPT que alega geração de $5{.}000{.}000\,\mathrm{mW}$ enquanto piranômetros adjacentes e arranjos fotovoltaicos vizinhos no Anel~$R_1$ reportam noite fechada falha no consenso de mediana espacial ($\hat{y} = \mathrm{median}(y_1, \dots, y_n)$).
+    \item \textbf{Quarentena Passiva \& Revogação de Capacidade do Pilar~II:} Quando um sensor ou controlador de ferramenta viola limites de conservação ou emite assinaturas Ed25519/\texttt{ATECC608A} conflitantes \parencite{bernstein2012high,microchip_atecc608a}, o \texttt{col-storaged} não dispara alarmes punitivos nem corta o acesso à sobrevivência. Ele marca \texttt{QUARANTINE\_ORACLE\_DIVERGENCE} sobre aquela chave pública de hardware, isola seu ramo CRDT impedindo a emissão de provas de exergia ou de Prova de Guardião e sinaliza às Camadas~4 e~5 via \texttt{l3\_l4.sock} para revogar a concessão de atuação automatizada do Pilar~II daquela ferramenta e agendar uma inspeção física de calibração.
+\end{itemize}
+
+\section{Canais Bilaterais de Compensação de Soma Zero (\texttt{BCC}) e HTLCs Multi-Salto}
+\label{sec:ch9-bcc-htlc}
+
+Quando Nós Soberanos autônomos $u$ e $v$ (como núcleos de agrofloresta na Serra do Mar e cozinhas ou oficinas no Alto Tietê e no litoral paulista) permutam eletricidade excedente, madeira manejada, peças fundidas ou horas de cooperação entre guildas ao longo de uma federação biorregional, eles nunca compensam por meio de um banco central nem de um livro-contábil global de tokens. Eles liquidam através de \textbf{Canais Bilaterais de Compensação Pareados (\texttt{PairwiseBccChannel})} ponto a ponto regidos pela lei estrita de conservação de soma zero:
+\begin{equation}
+B_{u \to v}(\tau) + B_{v \to u}(\tau) = 0, \qquad -C_{u \to v} \le B_{u \to v}(\tau) \le +C_{v \to u}
+\label{eq:ch9-bcc-zero-sum}
+\end{equation}
+denominados em microjoules inteiros (\texttt{\_uj}) de exergia líquida ou incorporada verificada, dentro de janelas de crédito de ajuda mútua ratificadas bilateralmente $[-C_{u \to v}, +C_{v \to u}]$ (padrão de $200\,\mathrm{MJ} = \texttt{200'000'000'000'000LL uJ}$).
+
+\begin{enumerate}
+    \item \textbf{Recibos de Entrega em Duas Fases Verificados por Sensores:} A Fase~1 bloqueia uma custódia em trânsito em microjoules quando o Nó~$u$ despacha carga física ou energia. A Fase~2 finaliza a variação de saldo $B_{u \to v}(\tau^+) = B_{u \to v}(\tau) + \Delta E_{\mathrm{verified},\mathrm{uJ}}$ somente quando o medidor fiscal ou a balança receptora da Camada~2 do Nó~$v$ devolve um recibo de chegada física $\sigma_{\mathrm{delivery}}$ assinado por \texttt{ATECC608A}.
+    \item \textbf{Contratos Hashed Timelock Encadeados Multi-Salto (HTLCs):} Ao longo de rotas multi-salto do Protocolo Vetorial de Caminhos Biorregionais (BPVP) $A \to B \to C$ (\texttt{col-meshd}), a liquidação atômica é assegurada pela trava de hash $H(S) = \mathrm{SHA256}(S)$ e por travas temporais HLC estritamente decrescentes ($\Delta t_{A \to B} > \Delta t_{B \to C}$). Quando a entrega física é verificada por sensor no destino $C$, a pré-imagem $S$ cascateia de volta $C \to B \to A$, liquidando atomicamente cada salto \texttt{BCC} pareado.
+    \item \textbf{Compensação Não Monetária, Jubileu dos Comuns \& Enquadramento na Carapaça Jurídica Brasileira:} Os canais rendem zero juros, não podem ser negociados ou securitizados e compensam-se mediante entrega física contrassazonal, despacho de trabalho entre guildas ou um \textbf{Jubileu dos Comuns} ratificado pelo Congresso da Bacia Hidrográfica após choques ecológicos (\texttt{Scenario Upsilon}). Na Camada~7 brasileira, como o \texttt{col-storaged} realiza zero intermediação mercantil, rateia custos e excedentes internos em regime de \textbf{Ato Cooperativo} (Art.~79 da Lei nº~5.764/1971 e Art.~146, III, `c' da Constituição Federal de~1988), mantém separação rigorosa frente a eventuais Bancos Comunitários de Desenvolvimento (\textbf{BCDs} / Nota Técnica BACEN nº~2011/2012) atuantes apenas na borda externa, impõe \textbf{inconversibilidade fiduciária perante a CVM}---convergindo em doutrina comparada com os parâmetros de \textit{Howey} e \textit{Reves} \parencite{howey1946,reves1990}---e não armazena nenhuma identidade civil pessoal de consumo, permanecendo blindado pelo \textbf{sigilo associativo} (Art.~5º, XVII--XXI da CF/88) e pelo princípio da minimização da \textbf{LGPD} (Lei nº~13.709/2018, Art.~6º, III), em paralelo comparado a \textit{NAACP v.\ Alabama} \parencite{naacp1958}. Assim, a compensação bilateral \texttt{BCC} situa-se estruturalmente fora do escopo de corretagem mercantil ou arranjo de pagamento tributável.
+\end{enumerate}
+
+\begin{lstlisting}[language=C++,caption={Liquidação de soma zero em \texttt{PairwiseBccChannel}, custódia HTLC multi-salto e \texttt{AttemptTokenizeBaselineCare() == false} no \texttt{col-storaged}.},label={lst:ch9-bcc-engine}]
+#pragma once
+#include <cstdint>
+#include <limits>
+
+namespace collective::l3 {
+
+struct alignas(8) PairwiseBccChannel {
+    int64_t  balance_u_to_v_uj{0};                       // [0..7]   Saldo líquido do Nó u frente a v (uJ)
+    int64_t  balance_v_to_u_uj{0};                       // [8..15]  Saldo líquido do Nó v frente a u (uJ)
+    int64_t  credit_limit_u_to_v_uj{200'000'000'000'000LL}; // [16..23] Janela de ajuda mútua de 200 MJ
+    int64_t  credit_limit_v_to_u_uj{200'000'000'000'000LL}; // [24..31] Janela de ajuda mútua de 200 MJ
+    uint64_t peer_did_hash{0};                           // [32..39] Hash de identidade do nó par (40B)
+};
+static_assert(sizeof(PairwiseBccChannel) == 40, "PairwiseBccChannel must be exactly 40 bytes.");
+
+[[nodiscard]] constexpr bool SettlePairwiseBccTransfer(
+    PairwiseBccChannel& ch,
+    uint64_t transfer_uj) noexcept {
+    if ((ch.balance_u_to_v_uj + ch.balance_v_to_u_uj) != 0) {
+        return false; // Pré-condição de soma zero violada
+    }
+    if (transfer_uj > static_cast<uint64_t>(std::numeric_limits<int64_t>::max()) ||
+        ch.credit_limit_u_to_v_uj < 0 || ch.credit_limit_v_to_u_uj < 0) {
+        return false;
+    }
+    const int64_t delta_uj = static_cast<int64_t>(transfer_uj);
+    if (delta_uj > 0 && ch.balance_u_to_v_uj > (std::numeric_limits<int64_t>::max() - delta_uj)) {
+        return false;
+    }
+    const int64_t next_u_to_v = ch.balance_u_to_v_uj + delta_uj;
+    const int64_t next_v_to_u = ch.balance_v_to_u_uj - delta_uj;
+    if (next_u_to_v > ch.credit_limit_u_to_v_uj || (-next_v_to_u) > ch.credit_limit_v_to_u_uj) {
+        return false; // Excede a janela bilateral de crédito de ajuda mútua
+    }
+    ch.balance_u_to_v_uj = next_u_to_v;
+    ch.balance_v_to_u_uj = next_v_to_u;
+    return (ch.balance_u_to_v_uj + ch.balance_v_to_u_uj) == 0;
+}
+
+/**
+ * @brief Invariante Constitucional de Incomensurabilidade (CCI-2):
+ * O cuidado humano e a sobrevivência básica do Anel R0 jamais podem ser tokenizados ou cobrados em créditos BCC.
+ */
+[[nodiscard]] constexpr bool AttemptTokenizeBaselineCare(uint16_t care_category = 0) noexcept {
+    (void)care_category;
+    return false;
+}
+
+} // namespace collective::l3
+\end{lstlisting}

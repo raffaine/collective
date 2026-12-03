@@ -1,0 +1,144 @@
+\chapter{Télémétrie de la chaîne du froid périssable et de l'outillage durable~: \textit{Le Garde-Manger}, \textit{L'Atelier} et \textit{La Boulangerie à Double Boucle}}
+\label{ch:pantry-vs-workshop-telemetry}
+
+\epigraph{Un clou dans un coffre à outils se moque bien que vous partiez dans les Laurentides ou les Cantons-de-l'Est pour la fin de semaine~; une bouteille de lait cru et une miche de pain au levain tiède s'en soucient énormément. Lorsque le logiciel confond le fer durable avec la biologie qui respire, soit il gaspille la nourriture, soit il asservit le citoyen à un calendrier de notifications intrusives.}{--- Commentaire architectural sur les Dialogues~4 et~5 (\texttt{D4}, \texttt{D5}), Synthèse du Conseil de l'Horizon}
+
+\section{Fondement thermodynamique de la séparation des lentilles de Couche~6 (\texttt{CCI-3}, \texttt{D1}, \texttt{D5})}
+\label{sec:l2-thermodynamic-lens-separation}
+
+Dans la Partie~II (\S2.2) des Directives du Conseil de l'Horizon (\texttt{CCI-3}), le Conseil a établi pourquoi la Couche~6 n'est pas une «~super-application d'inventaire~» monolithique, mais plutôt un démon sémantique local de type HTTP (\texttt{col-commonsd} + \texttt{col-gatewayd}) servant des lentilles d'application distinctes~: \textbf{\textit{Le Garde-Manger}}, \textbf{\textit{L'Atelier}}, \textbf{\textit{La Boulangerie / Le Foyer}} et \textbf{\textit{L'Atelier de Forge du Scénario Zéro}}.
+
+Cette séparation en Couche~6 n'est pas une coquetterie d'ergonomie~; elle reflète trois régimes physiques et métrologiques fondamentalement incompatibles en Couche~1 et en Couche~2~:
+\begin{enumerate}
+    \item \textbf{Entropie biologique périssable (Lentille \textit{Le Garde-Manger})~:} Régie par une cinétique biochimique continue dépendante de la température (altération d'Arrhenius et respiration microbienne). Le temps s'écoule implacablement même lorsqu'aucun humain ne touche à l'étagère.
+    \item \textbf{Cycles mécaniques durables (Lentille \textit{L'Atelier})~:} Régie par le travail d'usage discret, les tours de broche, les cycles thermiques et le couple mécanique. Un rabot en fonte ou une boîte de boulons inoxydables \texttt{M6} ne subit aucune dégradation pendant qu'il repose sur une tablette sèche durant une longue fin de semaine.
+    \item \textbf{Transformation thermique stœchiométrique (Lentille \textit{La Boulangerie / Le Foyer})~:} Régie par la létalité pathogène irréversible de Bigelow ($F_0$), l'acidification fermentaire ($\mathrm{mpH}$) et l'équilibre physique d'écoulement sur présentoir entre les classiques vérifiés du quartier ($8\,500\,\mathrm{bp}$) et les expériences compositionnelles de \textit{montage} ($1\,500\,\mathrm{bp}$).
+\end{enumerate}
+
+\section{Télémétrie de \textit{Le Garde-Manger}~: intégration thermique-temporelle d'Arrhenius et absorption asynchrone de l'escapade de fin de semaine (\texttt{D4}, \texttt{D5})}
+\label{sec:l2-pantry-arrhenius-detour}
+
+Chaque caveau à racines (\textit{root cellar}), réfrigérateur domestique et étagère de réserve communautaire (conforme aux règles d'hygiène et de traçabilité du \texttt{RCCQ} et du \texttt{MAPAQ}) couplé à la lentille \textit{Le Garde-Manger} est instrumenté au moyen de deux canaux de Couche~2 non panoptiques~: une sonde PT100 à 4~fils ou RTD numérique mesurant la température d'entreposage $T_{\mathrm{pantry\_mk}}(t)$ en millikelvins (\texttt{mK}) et une tablette à cellule de pesée à pont de Wheatstone tarée (\texttt{HX711} / \texttt{ADS1232}) mesurant la masse de réserve restante $m_{\mathrm{stock\_mg}}(t)$ en milligrammes (\texttt{mg}), en plus d'étiquettes passives NFC/RFID sur les lots de contenants.
+
+\subsection{Intégration en virgule fixe de la durée de conservation selon Arrhenius (\texttt{mK $\cdot$ ms})}
+
+Une date de péremption fixe imprimée sur le calendrier d'un contenant alimentaire est physiquement naïve~: du lait ou des verdures feuillues maintenus à $275\,150\,\mathrm{mK}$ ($2{,}0\,^\circ\mathrm{C}$) se dégradent environ quatre fois plus lentement que le même lot exposé à une pointe de $285\,150\,\mathrm{mK}$ ($12{,}0\,^\circ\mathrm{C}$) lors de l'ouverture d'une porte. Suivant la loi de vitesse de réaction de Svante Arrhenius $k(T) = A \exp(-E_a / R T)$ \parencite{arrhenius1889reaction} et l'approximation biologique du quotient thermique $Q_{10}$, la Couche~2 (\texttt{col-sensord}) intègre le temps de vieillissement biologique effectif $\Delta \tau_{\mathrm{bio\_ms}}$ à chaque battement $\Delta t_{\mathrm{ms}} = 1\,000\,\mathrm{ms}$ au moyen d'un facteur d'accélération en virgule fixe (table de correspondance ou polynôme) $\alpha_{\mathrm{arr\_bp}}\bigl(T_{\mathrm{pantry\_mk}}(t)\bigr)$ rapporté à la température de référence de la chaîne du froid $T_{\mathrm{ref\_mk}} = 277\,150\,\mathrm{mK}$ ($4{,}00\,^\circ\mathrm{C}$, où $\alpha_{\mathrm{arr\_bp}}(277\,150) = 10\,000\,\mathrm{bp} = 1{,}0000\times$)~:
+\begin{equation}
+    \tau_{\mathrm{remaining\_ttl\_ms}}(t + \Delta t_{\mathrm{ms}}) = \tau_{\mathrm{remaining\_ttl\_ms}}(t) - \left\lfloor \frac{\alpha_{\mathrm{arr\_bp}}\bigl(T_{\mathrm{pantry\_mk}}(t)\bigr) \cdot \Delta t_{\mathrm{ms}} + r_{\mathrm{ttl}}(t)}{10\,000} \right\rfloor.
+    \label{eq:l2-arrhenius-ttl}
+\end{equation}
+À $T_{\mathrm{pantry\_mk}} = 287\,150\,\mathrm{mK}$ ($14{,}0\,^\circ\mathrm{C}$ avec $Q_{10} = 2{,}5$), $\alpha_{\mathrm{arr\_bp}} = 25\,000\,\mathrm{bp}$ ($2{,}50\times$ la vitesse de l'horloge biologique)~; si la température pénètre dans la zone de danger bactérien au-dessus de $281\,150\,\mathrm{mK}$ ($8{,}0\,^\circ\mathrm{C}$) plus longtemps que la fenêtre de salubrité du cultivar, \texttt{spoilage\_hazard\_bp} grimpe vers $10\,000\,\mathrm{bp}$.
+
+\subsection{Comment la Couche~2 résout «~l'escapade spontanée de fin de semaine~» sans surveillance}
+
+Dans les Dialogues~4 et~5, le Conseil a posé un test crucial pour la liberté humaine~: supposons que quarante voisins et voisines viennent habituellement chercher leur pain croûté au levain le samedi matin, et qu'un beau vendredi après-midi ensoleillé en incite vingt à filer spontanément dans les Laurentides ou les Cantons-de-l'Est pour la fin de semaine. Comment le milieu de vie évite-t-il que vingt miches finissent en déchet alimentaire de Couche~1 \textit{sans} transformer la Couche~6 en un gestionnaire d'agenda corporatif intrusif qui harcèle les citoyens à coups de notifications sur leur cellulaire (\textit{«~Confirmez votre créneau de pain du samedi d'ici 2~heures ou perdez votre miche~!~»}) ni ne piste leur position GPS~?
+
+La Couche~2 et \textit{Le Garde-Manger} résolvent ce problème de façon purement thermodynamique grâce à la \textbf{régulation par prélèvement gravimétrique} et à des \textbf{baux d'intention de cueillette éphémères à expiration automatique} (\texttt{AnonymousAppetiteLeaseV50})~:
+\begin{enumerate}
+    \item \textbf{Émission de bail déclenchée par le prélèvement~:} La production boulangerie à court terme n'est pas pilotée par des engagements rigides d'agenda hebdomadaire. Au lieu de cela, \textit{Le Garde-Manger} observe la cellule de pesée de la tablette à pain et des gamelles thermiques en inox du foyer $m_{\mathrm{stock\_mg}}(t)$ ainsi que le taux de prélèvement glissant $\dot{m}_{\mathrm{draw\_mg\_day}}$. Ce n'est que lorsque le prélèvement physique franchit la courbe locale de réapprovisionnement que \textit{Le Garde-Manger} émet un bail d'intention de cueillette de Couche~3 anonyme et dépouillé par preuve à divulgation nulle (\texttt{AnonymousAppetiteLeaseV50}, muni d'une durée de vie finie $\mathtt{lease\_ttl\_ms} = 43\,200\,000\,\mathrm{ms}$ [12~heures]).
+    \item \textbf{Freinage automatique sur escapade (\texttt{auto\_throttled\_by\_detour = 1})~:} Lorsqu'un gardien ou une gardienne part spontanément dans les Laurentides ou les Cantons-de-l'Est le vendredi matin, la consommation physique sur les cellules de pesée de la cuisine domestique tombe à zéro ($\dot{m}_{\mathrm{draw\_mg\_day}} \to 0$). Puisque la masse en réserve demeure au-dessus du seuil de réapprovisionnement --- et que tout bail antérieur à court terme expire silencieusement à $\mathtt{expiry\_hlc\_ms}$ sans renouvellement ---, \textit{Le Garde-Manger} positionne automatiquement \texttt{auto\_throttled\_by\_detour = 1} et retient le bail de cueillette du samedi matin. L'horaire de Couche~4 de la boulangerie de quartier (\texttt{col-execd}) voit la demande agrégée de la cohorte passer dès le vendredi soir de 40 à 20~miches avant même le pétrissage en cuve de la pâte --- \textbf{sans aucun pistage GPS, sans aucune inspection de calendrier ni de courriel, et sans aucune notification harcelante}.
+    \item \textbf{Partage de surplus entre voisins avant gaspillage~:} Simultanément, si la cellule de pesée du réfrigérateur de la personne absente détecte $800\,000\,\mathrm{mg}$ ($800\,\mathrm{g}$) de verdures fraîches dont la durée de vie d'Arrhenius ($\tau_{\mathrm{remaining\_ttl\_ms}}$ dans l'équation~\eqref{eq:l2-arrhenius-ttl}) franchira sa fenêtre de partage pré-altération ($\mathtt{surplus\_share\_window\_ms} = 86\,400\,000\,\mathrm{ms}$ [24~heures]) alors que $\dot{m}_{\mathrm{draw\_mg\_day}} == 0$, la règle permanente de Couche~5 de \textit{Le Garde-Manger} publie automatiquement une offre anonyme de surplus dans l'anneau~$R_1$ (\texttt{L3SurplusOffer}) afin que le Garde-Manger d'un voisin réclame les verdures avant qu'elles ne se dégradent en perte de Couche~1.
+\end{enumerate}
+
+\section{Télémétrie de \textit{L'Atelier}~: cycles durables indépendants du calendrier et baux de garde (\texttt{D5})}
+\label{sec:l2-workshop-durable-telemetry}
+
+À l'opposé de \textit{Le Garde-Manger}, un outil physique dans la lentille \textbf{\textit{L'Atelier}} (\texttt{Scénario Alpha~: FabLab}, \texttt{Scénario Bêta~: Dépôt de mobilité}, \texttt{Scénario Êta~: Scierie}) obéit à des \textbf{cycles d'usage discrets indépendants du calendrier}. Son jumeau numérique de Couche~2 (\texttt{WorkshopDurableToolTwinV50}, Listage~\ref{lst:l2-pantry-workshop-bakery}) ignore la dérive du calendrier mural ($\mathrm{d}\tau_{\mathrm{ttl}}/\mathrm{d}t_{\mathrm{idle}} = 0$) et intègre quatre grandeurs mécaniques durant les baux de garde actifs~:
+\begin{itemize}
+    \item \textbf{Durée cumulée active en charge (\texttt{cumulative\_use\_ms})~:} Incrémentée uniquement lorsque le courant de la broche ou du moteur dépasse le seuil de marche à vide $I_{\mathrm{load\_ma}} > I_{\mathrm{idle\_ma}}$.
+    \item \textbf{Travail mécanique et décompte de cycles (\texttt{cumulative\_cycles}, \texttt{work\_integral\_uj})~:} Compte les coups de presse discrets, les manœuvres de relais, les cycles de charge-décharge de batterie ou les tours de broche via encodeurs optiques ou à effet Hall.
+    \item \textbf{Usure directe de l'outil et dérive d'étalonnage (\texttt{cutter\_wear\_um}, \texttt{wear\_index\_bp})~:} Mesurées par contrôles automatisés de faux-rond par palpeur après usinage (\texttt{Scénario Alpha}) ou par glissement harmonique FFT piézoélectrique ($\mathrm{BPFO}$ dans l'équation~\eqref{eq:l2-stage3-fft}). Dès que $\mathtt{wear\_index\_bp} \ge 8\,500\,\mathrm{bp}$ ($85{,}0\,\%$), la Couche~2 active \texttt{calibration\_or\_sharpening\_due = 1}, déclenchant une tâche de Couche~4 d'affûtage ou de remplacement métrique en 5~minutes.
+\end{itemize}
+
+\section{Télémétrie de \textit{La Boulangerie à Double Boucle}~: partage 85\,\% classiques / 15\,\% \textit{montage} à l'étal (\texttt{D4})}
+\label{sec:l2-dual-loop-bakery-telemetry}
+
+Dans le Dialogue~4 (\texttt{CCI-2}, \texttt{CCI-3}), le Conseil de l'Horizon a formalisé l'architecture de \textbf{La Boulangerie à Double Boucle} (\texttt{Scénario Gamma}, opérée selon les protocoles de cuisine collective \texttt{RCCQ / MAPAQ})~:
+\begin{itemize}
+    \item \textbf{Boucle~1 (Gouvernance des membres du nœud, $N_s$)~:} Le poids de vote $V_i(t) = 1 + R_i(t)$ au sein de la guilde boulangère appartient strictement aux $N_s$ boulangers et cuisiniers actifs ($N_s = 5$), jamais aux $N_p = 500$ mangeurs du quartier.
+    \item \textbf{Boucle~2 (Demande sans surveillance et validation physique en Couche~2)~:} Les $N_s$ boulangers consacrent \textbf{$8\,500\,\mathrm{bp}$ ($85\,\%$) de la capacité d'horaire des fours de Couche~4} aux classiques vérifiés du quartier --- notamment le pain croûté à mie moelleuse au levain (\texttt{CrispyFluffyFrenchBreadRecipeV50}, incluant la variante sans gluten sarrasin/riz/psyllium) et la soupe aux pois jaunes québécoise servie en gamelles thermiques en inox --- répondant aux vecteurs agrégés de demande \texttt{AnonymousAppetiteLeaseV50}, et réservent \textbf{$1\,500\,\mathrm{bp}$ ($15\,\%$) de la capacité au \textit{montage} compositionnel de \texttt{Dre Sofia}} (expériences culinaires non sollicitées telles que des miches au sarrasin et miso ou des focaccias à fermentation sauvage).
+\end{itemize}
+
+Comment les boulangers savent-ils si une expérience de \textit{montage} à $15\,\%$ non demandée a trouvé écho dans le quartier sans forcer les citoyens à remplir des sondages marketing obligatoires ni pister les identités individuelles au comptoir à pain~? Par la \textbf{télémétrie gravimétrique d'écoulement au comptoir de cueillette de Couche~2}~:
+\begin{enumerate}
+    \item Chaque casier de refroidissement et de cueillette de la boulangerie est bâti autour d'un bac normalisé \textbf{Gastronorm GN~1/1 ($530 \times 325\,\mathrm{mm}$)} en acier inoxydable reposant sur une cellule de pesée calibrée à pont de Wheatstone 24~bits (résolution $\pm 500\,\mathrm{mg}$) jumelée à une sonde de refroidissement ambiante PT100 assurant la traçabilité thermique \texttt{MAPAQ}.
+    \item Lorsqu'un boulanger dépose 12~miches expérimentales miso-sarrasin ($m_{\mathrm{initial\_mg}} = 9\,600\,000\,\mathrm{mg}$ [$9{,}6\,\mathrm{kg}$]) sur le présentoir \textit{Montage} à 07~h~30, \texttt{col-sensord} enregistre l'horodatage du lot et sa masse initiale.
+    \item À mesure que les voisins traversent Le Foyer et prennent librement des demi-miches ou des miches entières sous $B_{\mathrm{baseline}}$, la cellule de pesée suit la courbe physique d'écoulement massique $m_{\mathrm{shelf\_mg}}(t)$ et calcule la \textbf{vitesse d'écoulement au comptoir} ($\mathtt{clearance\_rate\_bp\_per\_hr}$) ainsi que la \textbf{masse résiduelle d'invendus} en fin de fenêtre de service.
+    \item La Couche~3 associe l'exergie exacte de cuisson du four (\texttt{uJ} issus du shunt \texttt{INA226}) à la vitesse d'écoulement sur étagère. Si la miche \textit{montage} à $15\,\%$ vide le présentoir en 90~minutes avec zéro perte (et reçoit éventuellement des notes anonymes \texttt{MONTAGE\_TASTE\_FEEDBACK} en Couche~6), la Couche~4 fait remonter cette résonance empirique dans la \textit{Lentille de l'artisanat boulanger} afin que la guilde puisse voter sous $1 + R_i(t)$ la promotion de la recette dans le Registre d'orchestration permanent.
+\end{enumerate}
+
+\begin{lstlisting}[language=C++,caption={Spécifications de registres de Couche~2 pour \textit{Le Garde-Manger} (TTL d'Arrhenius et pause d'escapade de fin de semaine), \textit{L'Atelier} (usure par cycles durables) et \textit{La Boulangerie à Double Boucle} (écoulement 85/15 sur étagère) dans \texttt{SharedStackRuntime} et \texttt{col-telemetryd}.},label={lst:l2-pantry-workshop-bakery}]
+#pragma once
+#include <cstdint>
+#include <array>
+#include "05_stage3_open_spec_twins.hpp"
+
+namespace collective::layer2 {
+
+/**
+ * @brief Lot de stock périssable de Couche 2 appuyant la lentille "Le Garde-Manger" de Couche 6 (v5.0).
+ * Corrige l'écart SSR-2 dans src/stack/shared_stack_runtime.hpp.
+ */
+struct PantryPerishableBatchV50 {
+    uint64_t batch_lot_cid_prefix{0};
+    int64_t  current_mass_mg{0};                   // Masse en direct sur cellule de pesée d'étagère (mg)
+    int64_t  rolling_drawdown_mg_per_day{0};       // Taux de consommation sur 24 h (0 en escapade de fin de semaine!)
+    int64_t  replenishment_threshold_mg{500'000};  // N'émet un bail de cueillette L3 que si masse <= seuil
+    int64_t  ambient_storage_temp_mk{276'150};     // Lecture RTD chaîne du froid (276150 mK = 3,00 C)
+    int64_t  remaining_arrhenius_ttl_ms{432'000'000LL}; // TTL biologique intégré en température (ms)
+    int64_t  surplus_share_window_ms{86'400'000LL};// Offre aux voisins R1 si TTL < 24 h et prélèvement == 0
+    uint32_t ttl_remainder_accum{0};               // Accumulateur sous-ms à retenue conservée pour pas d'Arrhenius
+    uint16_t spoilage_hazard_bp{0};                // 0..10000 bp
+    uint8_t  detour_pause_detected{0};             // 1 = prélèvement L2 en pause -> freiner baux sortants
+    uint8_t  r1_surplus_offer_emitted{0};          // 1 = offre anonyme de surplus voisin publiée
+};
+
+[[nodiscard]] constexpr void StepPantryArrhenius1Hz(
+    PantryPerishableBatchV50& lot,
+    uint32_t arrhenius_accel_bp) noexcept {
+    const uint64_t num = static_cast<uint64_t>(arrhenius_accel_bp) * 1000ULL + lot.ttl_remainder_accum;
+    const int64_t  decay_ms = static_cast<int64_t>(num / 10'000ULL);
+    lot.ttl_remainder_accum = static_cast<uint32_t>(num % 10'000ULL);
+    lot.remaining_arrhenius_ttl_ms =
+        (lot.remaining_arrhenius_ttl_ms > decay_ms) ? (lot.remaining_arrhenius_ttl_ms - decay_ms) : 0;
+    lot.detour_pause_detected = (lot.rolling_drawdown_mg_per_day == 0) ? 1u : 0u;
+    if (lot.detour_pause_detected == 1u &&
+        lot.remaining_arrhenius_ttl_ms <= lot.surplus_share_window_ms &&
+        lot.current_mass_mg > 0) {
+        lot.r1_surplus_offer_emitted = 1u;
+    }
+}
+
+/**
+ * @brief Jumeau numérique d'outil durable de Couche 2 appuyant la lentille "L'Atelier" de Couche 6 (v5.0).
+ * Indépendant du calendrier: se dégrade uniquement selon les cycles d'usage en charge et l'usure mécanique.
+ */
+struct WorkshopDurableToolTwinV50 {
+    std::array<uint8_t, 32> tool_did_hash;
+    HardwareFleetTier fleet_tier{HardwareFleetTier::kNativeOpenSpec};
+    uint64_t active_custody_lease_cid_prefix{0};
+    int64_t  cumulative_use_ms{0};                 // Incrémenté uniquement sous charge mécanique
+    int64_t  cumulative_cycles{0};                 // Cycles discrets de broche, course ou charge
+    int64_t  calibration_due_use_ms{360'000'000LL};// 100 heures de fonctionnement entre étalonnages
+    int64_t  erc_amortized_per_cycle_uj{35'000'000LL};
+    uint32_t cutter_or_bearing_wear_um{0};         // Faux-rond mesuré ou usure harmonique FFT (um)
+    uint16_t wear_index_bp{0};                     // >= 8500 bp déclenche un remplacement L4 prédictif de 5 min
+    uint8_t  quality_flags{0x02};                  // 0x04=StadeI, 0x08=StadeII, 0x02=StadeIII
+    uint8_t  predictive_swap_queued{0};
+};
+
+/**
+ * @brief Registres d'écoulement sur étagère de Couche 2 validant le partage 85 % Classiques / 15 % Montage.
+ */
+struct BakeryShelfClearanceRegistersV50 {
+    uint64_t recipe_batch_cid_prefix{0};
+    int64_t  oven_batch_exergy_uj{0};              // Mesuré par le shunt INA226 du four de Couche 2 (uJ)
+    int64_t  initial_loaded_mass_mg{0};            // Masse initiale sur présentoir Gastronorm GN 1/1 (mg)
+    int64_t  remaining_shelf_mass_mg{0};           // Lecture en direct de la cellule de pesée (mg)
+    uint32_t core_pasteurization_temp_mk{368'150}; // Vérifié >= 347150 mK pour létalité de Bigelow
+    uint16_t staple_vs_montage_flag{0};            // 0 = Classique vérifié 85 %; 1 = Expérience Montage 15 %
+    uint16_t clearance_ratio_bp{0};                // (initial - remaining) * 10000 / initial
+};
+
+} // namespace collective::layer2
+\end{lstlisting}

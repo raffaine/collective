@@ -1,0 +1,273 @@
+\chapter{Vague B : Foyer souverain, micro-fabrication et logistique des cinq artères (\texttt{Gamma}, \texttt{Alpha}, \texttt{Beta})}
+\label{ch:l5-wave-b}
+
+\epigraph{Donnez aux gens la maîtrise de leur propre cuisine, de leur propre établi et des chemins qui relient leurs portes, et la moitié de l'appareil de dépendance industrielle se dissout du jour au lendemain.}{---Adapté de \textcite{illich1973} et \textcite{kropotkin1902}}
+
+Une fois l'intégrité binaire de la Vague~A (\texttt{Zero}), la parité d'accueil (\texttt{Tau}) et les boucliers anti-épuisement (\texttt{Sigma}) ancrés dans le silicium, la \textbf{Vague~B} gouverne le moteur métabolique quotidien du milieu de vie : le \textbf{Scénario~Gamma} (\textit{Le Foyer Souverain, le sylvopâturage et la fermentation de précision}), le \textbf{Scénario~Alpha} (\textit{Micro-fabrication distribuée et dérive évolutive}) et le \textbf{Scénario~Beta} (\textit{Logistique des Cinq Artères et veto autonome \texttt{No-Transit}}). Au sein d'un seul nœud de Stade~2 ou de Stade~3 à Montréal, la Vague~B exécute couramment de $150$ à $600$~flux de travail simultanés---coordonnant l'irrigation des potagers, la pasteurisation des bouillons, les loquets de gamelles thermiques sans allergènes, les baux d'usinage CNC, l'équilibrage des batteries MPPT grand froid, les vannes des lits à roseaux pour eaux grises et les tournées de triporteurs-cargos d'hiver---sous des enveloppes permanentes de Couche~5 sans aucune réunion routinière.
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    >=Stealth,
+    plane/.style={rectangle, rounded corners=4pt, draw=black!75, thick, fill=gray!6, inner sep=7pt},
+    gate/.style={rectangle, rounded corners=3pt, draw=teal!75!black, semithick, fill=teal!6, minimum width=4.0cm, minimum height=1.4cm, align=center, font=\scriptsize},
+    act/.style={rectangle, rounded corners=3pt, draw=blue!70!black, semithick, fill=blue!5, minimum width=4.0cm, minimum height=1.25cm, align=center, font=\scriptsize}
+]
+    \node[plane, minimum width=13.8cm, minimum height=2.45cm] (l5) {};
+    \node[anchor=north west, font=\scriptsize\bfseries] at ($(l5.north west)+(0.15,-0.12)$) {Couche 5 (\texttt{col-kmsd}) : Enveloppes permanentes Vague B, boucliers ZKP de sûreté et vetos spatiaux};
+
+    \node[gate, anchor=north west] (ggamma) at ($(l5.north west)+(0.3,-0.65)$) {\textbf{Foyer \texttt{SCN-GAMMA}}\\$0\,\mathrm{mg}$ grain humain au bétail\\CIP $\ge 347\,150\,\mathrm{mK}$ $\cdot$ \texttt{BBS+}};
+    \node[gate, right=0.5cm of ggamma] (galpha) {\textbf{Fab et dérive \texttt{SCN-ALPHA}}\\Veto éthique Communs $\cdot$ \texttt{Kappa L1+}\\Gain MTBF en \texttt{Loc-RIB} BPVP};
+    \node[gate, right=0.5cm of galpha] (gbeta) {\textbf{5~Artères \texttt{SCN-BETA}}\\Plancher rivière $\ge 8000\,\mathrm{bp}$\\Polygone \texttt{No-Transit} + Double-NFC};
+
+    \node[plane, minimum width=13.8cm, minimum height=2.05cm, below=0.8cm of l5] (l4) {};
+    \node[anchor=north west, font=\scriptsize\bfseries] at ($(l4.north west)+(0.15,-0.12)$) {Couche 4 (\texttt{col-execd} / \texttt{l4\_l5.sock}) : Centaines de flux imbriqués de cuisine, d'atelier et d'artères};
+
+    \node[act, anchor=north west] (fgamma) at ($(l4.north west)+(0.3,-0.6)$) {Loquet gamelle intelligente\\Coupure auto export $\Phi_t = 0\,\mathrm{c}$};
+    \node[act, right=0.5cm of fgamma] (falpha) {Broche $R_0$ plafonnée en bruit\\FIB plans BPVP \texttt{0x0504}};
+    \node[act, right=0.5cm of falpha] (fbeta) {Délestage HVDC / Eau / Hydronique\\Triporteur-cargo HTLC chaîné};
+
+    \draw[->, thick, teal!75!black] (ggamma) -- (fgamma);
+    \draw[->, thick, teal!75!black] (galpha) -- (falpha);
+    \draw[->, thick, teal!75!black] (gbeta) -- (fbeta);
+    \draw[<->, thick, blue!70!black, dashed] (fgamma.east) -- node[above, font=\scriptsize]{Gamelle} (fbeta.west);
+\end{tikzpicture}%
+}
+\caption{Gouvernance intra- et inter-nœuds à haute densité de la Vague~B à travers \texttt{Gamma}, \texttt{Alpha} et \texttt{Beta}}
+\label{fig:waveb-choreography}
+\end{figure}
+
+\section{Scénario Gamma (\texttt{SCN-GAMMA-KITCHEN}) : Le Foyer Souverain}
+\label{sec:waveb-gamma}
+
+Le Scénario~Gamma transforme l'alimentation d'une chaîne d'approvisionnement industrielle opaque en un commun démarchandisé $B_{\mathrm{baseline}}$ reliant les jardins potagers de ruelle verte, les serres solaires passives à mur thermique, les caveaux à racines hivernaux, le sylvopâturage rotatif, la fermentation de précision et les cuisines collectives de quartier inspirées du \textbf{Regroupement des cuisines collectives du Québec (\texttt{RCCQ})} \parencite{bigelow1921thermal}. Ancré dans la gastronomie populaire québécoise, il assure dès le Jour~1 le partage de la \textbf{soupe aux pois jaunes québécoise} (pois secs du Québec, légumes-racines de caveau et sarriette) et du \textbf{pain français croûté à mie moelleuse au levain}.
+
+\subsection{Quatre portes constitutionnelles du Foyer et boucliers anti-allergènes à divulgation nulle}
+
+\texttt{col-kmsd} gouverne des centaines de flux culinaires et agricoles quotidiens au moyen de quatre portes déterministes de Couche~5 :
+\begin{enumerate}
+    \item \textbf{Non-compétition trophique et bien-être animal rotatif :} Les troupeaux et volailles rustiques (telles les poules Chantecler du Québec) pâturent strictement sur les résidus de culture, les rognures alimentaires, les larves d'insectes (en bioréacteur hivernal) et les sous-bois en sylvopâturage rotatif ($\mathtt{human\_edible\_grain\_fed\_mg} \equiv 0$, $\mathtt{pasture\_rest\_days} \ge 30$), garantissant que les animaux ne concurrencent jamais les estomacs humains pour les céréales arables.
+    \item \textbf{Pureté des bioprocédés et zéro métal lourd :} Les cuves de fermentation de précision et les autoclaves à pression exigent des cycles de nettoyage en place (\texttt{CIP}) en acier inoxydable alimentaire \texttt{316L}, sans aucune doublure de plastique à usage unique ($\mathtt{single\_use\_plastic\_flag} = 0$), et un maintien thermique Bigelow vérifié $\ge 347\,150\,\mathrm{mK}$ ($74{,}0\,^\circ\mathrm{C}$) pendant $\ge 120\,\mathrm{s}$ (ou $394\,150\,\mathrm{mK}$ [$121{,}0\,^\circ\mathrm{C}$] pour la mise en conserve d'aliments peu acides), assurant une traçabilité thermique et de $\mathrm{pH}$ complète conforme aux exigences sanitaires du \textbf{\texttt{MAPAQ}} (\textit{Loi sur les produits alimentaires}, \texttt{RLRQ, c.~P-29}).
+    \item \textbf{Bouclier cryptographique anaphylactique et éthique alimentaire :} Plutôt que de tenir une base de données centrale des allergies médicales ou des régimes religieux et éthiques des résidents (halal, casher, jaïn, végétalien), la carte à puce de chaque convive présente une preuve à divulgation nulle \texttt{BBS+} \parencite{camenisch2004signature} au loquet de la gamelle thermique en inox, vérifiant localement en $O(1)$ par opération de masque binaire que $(\mathtt{batch\_allergen\_ethics\_mask} \mathbin{\&} \mathtt{diner\_zk\_exclusion\_mask}) == 0$.
+    \item \textbf{Surplus de la Loi~3 et coupure automatique $\Phi_t$ :} La distribution marchande transitoire sous \texttt{policy:commons\_plus\_l7\_zero\_bill}---strictement isolée de l'entraide alimentaire non marchande des cuisines collectives \texttt{RCCQ} et portée en Couche~7 par la coopérative de solidarité (\texttt{RLRQ, c.~C-67.2})---s'exécute uniquement au-delà de $F_{\mathrm{eco}} + B_{\mathrm{baseline}}$ et se ferme automatiquement à l'instant où les factures mensuelles municipales, scolaires et d'Hydro-Québec atteignent \texttt{0 cents}.
+\end{enumerate}
+
+\begin{invariant}[Sûreté anaphylactique à divulgation nulle au loquet et non-compétition trophique]
+\label{inv:waveb-gamma-safety}
+Aucun loquet de gamelle intelligente ne peut se déverrouiller si $(\mathtt{batch\_allergen\_ethics\_mask} \mathbin{\&} \mathtt{diner\_zk\_exclusion\_mask}) \ne 0$, et aucun flux d'élevage ne peut consommer de grain comestible par l'humain ($\mathtt{human\_edible\_grain\_fed\_mg} \equiv 0$).
+\end{invariant}
+
+\begin{lstlisting}[language=C++, caption={Porte trophique, de pasteurisation et d'allergènes ZK du Scénario Gamma (\texttt{col-kmsd})}, label={lst:waveb-gamma-gate}]
+#include <cstdint>
+
+namespace collective::l5::wave_b {
+
+struct alignas(8) GammaHearthCharterGateV31 {
+    uint64_t human_edible_grain_fed_mg;  // Loi constitutionnelle : DOIT valoir 0 mg
+    uint64_t batch_allergen_ethics_mask; // Vecteur 64 bits ingredients/allergenes/ethique
+    uint64_t diner_zk_exclusion_mask;    // Masque predicatif aveugle BBS+ au loquet gamelle
+    uint64_t monthly_l7_bill_rem_cents;  // 0 cents => arret automatique vente transitoire L7
+    uint32_t pasteurization_temp_mk;     // >= 347 150 mK (74,0 C) ou 394 150 mK autoclave
+    uint32_t pasteurization_hold_sec;    // >= 120 s de maintien de destruction thermique
+    uint16_t pasture_rest_days;          // >= 30 jours de repos en sylvopaturage
+    uint8_t  single_use_plastic_flag;    // Doit valoir 0
+    uint8_t  stainless_316l_cip_ok;      // Doit valoir 1
+    uint32_t reserved_pad;
+};
+static_assert(sizeof(GammaHearthCharterGateV31) == 48, "GammaHearthCharterGateV31 ABI");
+
+[[nodiscard]] constexpr bool authorize_gamma_tiffin_release(
+    const GammaHearthCharterGateV31& g, bool is_l7_cottage_export) noexcept {
+    if (g.human_edible_grain_fed_mg != 0ULL || g.pasture_rest_days < 30U) return false;
+    if (g.single_use_plastic_flag != 0U || g.stainless_316l_cip_ok != 1U) return false;
+    if (g.pasteurization_temp_mk < 347150U || g.pasteurization_hold_sec < 120U) return false;
+    if ((g.batch_allergen_ethics_mask & g.diner_zk_exclusion_mask) != 0ULL) return false;
+    if (is_l7_cottage_export && g.monthly_l7_bill_rem_cents == 0ULL) return false;
+    return true;
+}
+
+} // namespace collective::l5::wave_b
+\end{lstlisting}
+
+\subsection{Contrats bilatéraux sur sockets (\texttt{l4\_l5.sock} et \texttt{l5\_l6.sock})}
+
+Les attestations de maintien thermique de lot et les remontées de rupture de stock traversent \texttt{l4\_l5.sock} (\texttt{0x0505}) ; les octrois \texttt{ClaimHandle} pour loquets de gamelles empruntent \texttt{0x0503}, tandis que les scrutins sur les cultivars frontaliers (tels que \texttt{dec:pea\_cultivation} au Lot~402) remontent sur \texttt{l5\_l6.sock} (\texttt{0x0602}).
+
+\subsection{L'anonymiseur de boulangerie à double boucle, l'absorption d'escapade dans \textit{Le Garde-Manger} et le partage 85/15 \textit{Montage}}
+
+Tel qu'établi dans la synthèse Horizon v3.2 (\texttt{D4}, \texttt{D5} / \S2.2--\S2.3), le Scénario~Gamma sépare nettement la consommation périssable domestique (\textbf{La Lentille \textit{Le Garde-Manger}}, qui suit les courbes biologiques d'Arrhenius et les retraits en stock) de la production culinaire commune (\textbf{La Lentille de métier \textit{La Boulangerie / Le Foyer}}) grâce à l'\textbf{Architecture de Boulangerie à Double Boucle} :
+\begin{enumerate}
+\item \textbf{Boucle 1 --- Gouvernance d'adhésion au nœud ($N_s$ boulangères et boulangers actifs) :} Le poids de vote $V_i(t) = 1 + R_i(t)$ au sein de la Guilde de Boulangerie appartient exclusivement aux $N_s$ membres actifs (jamais aux $N_p = 500$ mangeuses et mangeurs externes). En vertu du Pilier~I (\texttt{collective:SurfaceAllocationPolicy}), les boulangers consacrent \textbf{$8\,500\,\mathrm{bp}$ ($85\,\%$)} de la capacité des fours et marmites de Couche~4 aux aliments de base vérifiés du quartier (pain au levain croûté à mie moelleuse, gamelles de soupe aux pois jaunes) et réservent \textbf{$1\,500\,\mathrm{bp}$ ($15\,\%$)} au \textit{montage} compositionnel de Dr\_Sofia (expérimentations culinaires non commandées validées par les cellules de pesée en Couche~2 sur les tablettes et par d'éventuelles notes de goût anonymes).
+\item \textbf{Boucle 2 --- Dépouillement de la demande sans surveillance et absorption des escapades spontanées de fin de semaine ($N_p$) :} Lorsque la lentille locale \textit{Le Garde-Manger} d'un foyer franchit un seuil de réapprovisionnement, le \texttt{col-kmsd} local dépouille tous les identifiants personnels \texttt{did:peer} au moyen d'une preuve à divulgation nulle d'appartenance en anneau \texttt{BBS+} avant d'émettre un \textbf{\texttt{AnonymousAppetiteLeaseV50}} de 64~octets (Listage~\ref{lst:waveb-appetite-lease}) muni d'un \texttt{expiry\_hlc\_ms} de courte durée s'éteignant automatiquement ($12\,\mathrm{heures}$). Si la moitié du quartier décide spontanément de partir vers les Laurentides ou les Cantons-de-l'Est un samedi ensoleillé, la baisse locale du garde-manger de Couche~2 met en pause automatiquement les renouvellements et les baux de cueillette non renouvelés expirent en silence---ajustant les fournées de la boulangerie pour éviter tout gaspillage alimentaire avec \textbf{zéro suivi GPS, zéro surveillance d'agenda et zéro alerte de confirmation agaçante}.
+\end{enumerate}
+
+\begin{lstlisting}[language=C++, caption={\texttt{AnonymousAppetiteLeaseV50} de 64 octets sans surveillance, dépouillé de tout DID par \texttt{col-kmsd} local (v3.2)}, label={lst:waveb-appetite-lease}]
+#include <cstdint>
+
+namespace collective::l5::wave_b {
+
+enum class DemandCommitmentTier : uint8_t {
+    AMBIENT_TASTE_AFFINITY   = 0, // Prevision douce de preference saisonniere
+    SHORT_LIVED_PICKUP_LEASE = 1, // Bail ferme a court terme du Garde-Manger (auto-expiration)
+    MONTAGE_TASTE_FEEDBACK   = 2  // Evaluation anonyme apres cueillette sur essai 15%
+};
+
+struct alignas(64) AnonymousAppetiteLeaseV50 {
+    uint64_t lease_nonce_hash{0};         // [0..7]   Jeton PRF de bail non correlable
+    uint64_t target_need_cid_prefix{0};   // [8..15]  ex. need:sourdough_rye / pea_soup
+    uint64_t issued_hlc_ms{0};            // [16..23] Horodatage d'emission (HLC ms)
+    uint64_t expiry_hlc_ms{0};            // [24..31] Expire en silence lors d'une escapade!
+    uint64_t zk_ring_membership_tag{0};   // [32..39] Valide un voisin R1 sans DID
+    uint32_t requested_mass_mg{0};        // [40..43] Masse de portion demandee (mg)
+    uint32_t allergen_exclusion_mask{0};  // [44..47] Masque binaire surete anaphylactique BBS+
+    uint16_t taste_affinity_bp{5000};     // [48..49] Resonance gustative 0..10000 bp
+    uint16_t target_cohort_zone_id{1};    // [50..51] Grappe grossiere de porche de livraison
+    DemandCommitmentTier tier{DemandCommitmentTier::SHORT_LIVED_PICKUP_LEASE}; // [52]
+    uint8_t  auto_throttled_by_detour{0}; // [53]     1 si consommation L2 en pause
+    uint8_t  quality_flags{0x02};         // [54]     0x02=HardwareRoot, 0x01=Simulated
+    uint8_t  reserved_pad[9]{0};          // [55..63] Remplissage exact ligne de cache 64 o
+};
+static_assert(sizeof(AnonymousAppetiteLeaseV50) == 64,
+              "AnonymousAppetiteLeaseV50 must occupy one 64-byte cache line.");
+
+} // namespace collective::l5::wave_b
+\end{lstlisting}
+
+\section{Scénario Alpha (\texttt{SCN-ALPHA-FAB}) : Micro-fabrication et dérive évolutive}
+\label{sec:waveb-alpha}
+
+Le Scénario~Alpha gouverne les ateliers de menuiserie de ruelle (charpente et outillage en essences du Québec conformes à \texttt{CSA O86}), les fraiseuses CNC, les lignes d'assemblage de circuits imprimés et les baies de réparation d'outillage agricole à travers $R_0\text{--}R_6$, remplaçant l'obsolescence programmée corporative par l'évolution matérielle ouverte et le droit à la réparation.
+
+\subsection{Veto éthique de conception, accès créateur personnel $R_0$ et dérive MTBF}
+
+Tout plan partagé entrant dans \texttt{ratifiedBlueprintCids} franchit une vérification bicamérale : les tolérances techniques au sein de la Chambre des Gardiens plus le \textbf{Veto éthique de conception de la Chambre des Communs} bloquant les armes, les dispositifs de surveillance clandestine et les assemblages artificiellement non réparables (en cohérence avec l'esprit du \textit{Projet de loi~29} du Québec sur le droit à la réparation). Simultanément, les Gardiens jouissent d'un \textbf{Accès créateur personnel $R_0$} sans entrave durant les heures creuses d'atelier pour fabriquer des cadeaux, des meubles ou de l'art sans aucune approbation de comité, conditionné uniquement à une preuve de sécurité \texttt{BBS+} \texttt{L1+} du Scénario~Kappa (cadenassage conforme \texttt{CNESST / RSST / CSA Z460}) et aux couvre-feux acoustiques municipaux montréalais ($\le 550\,\mathrm{cB}$ le jour, $\le 380\,\mathrm{cB}$ la nuit).
+
+À travers les nœuds fédérés, le \textbf{Moteur de dérive évolutive} de \texttt{col-kmsd} ingère la télémétrie signée de temps moyen entre pannes (\texttt{observed\_mtbf\_sec}) issue de la Couche~3 : lorsqu'un palier de pompe modifié par un nœud voisin dure $2{,}4\times$ plus longtemps dans l'eau limoneuse de la fonte printanière d'un ruisseau laurentien que le fichier CAO de base, \texttt{col-kmsd} rehausse de façon déterministe la valeur \texttt{local\_pref\_bp} de ce fork dans la \texttt{Loc-RIB} BPVP, propageant par stigmergie une durabilité supérieure tout en consignant les puces ou plaquettes carbure encore importées au \textbf{Registre de dépendance héritée} en vue d'une substitution par les Scénarios~Thêta et~Zéro ($D_t \to 0$).
+
+\begin{invariant}[Veto éthique sur les plans et liberté de création $R_0$ bornée acoustiquement]
+\label{inv:waveb-alpha-maker}
+Aucun plan militarisé ou à obsolescence programmée ne peut entrer dans \texttt{Loc-RIB} ($\mathtt{commons\_ethics\_veto} = 0$), et les séances d'atelier personnelles en $R_0$ n'exigent \textit{que} la maîtrise sécurité \texttt{Kappa L1+} et la conformité acoustique ($\le 550\,\mathrm{cB}$ jour / $\le 380\,\mathrm{cB}$ nuit).
+\end{invariant}
+
+\begin{lstlisting}[language=C++, caption={Veto éthique de conception, porte créateur et dérive MTBF du Scénario Alpha (\texttt{col-kmsd})}, label={lst:waveb-alpha-gate}]
+#include <cstdint>
+#include <array>
+
+namespace collective::l5::wave_b {
+
+struct alignas(8) AlphaBlueprintDriftGateV31 {
+    std::array<uint8_t, 32> blueprint_cid; // CID materiel ouvert CERN-OHL-S v2
+    uint64_t observed_mtbf_sec;            // Intervalle de reparation L3 verifie sur le terrain (s)
+    uint16_t base_local_pref_bp;           // Preference BPVP Loc-RIB de base (bp)
+    uint16_t corridor_noise_cb;            // Bruit mesure en limite de couloir/lot (centibels)
+    uint8_t  kappa_l1_zkp_valid;           // 1 => securite machine sans supervision verifiee
+    uint8_t  commons_ethics_veto;          // 1 => veto armes / surveillance / obsolescence
+    uint8_t  night_curfew_window;          // 1 => heures calmes 22h00..07h00 actives
+    uint8_t  legacy_precursor_flag;        // 1 => suivi au Registre de dependance Omega
+};
+static_assert(sizeof(AlphaBlueprintDriftGateV31) == 48, "AlphaBlueprintDriftGateV31 ABI");
+
+[[nodiscard]] constexpr uint16_t compute_alpha_locrib_pref_bp(
+    const AlphaBlueprintDriftGateV31& a, uint64_t baseline_mtbf_sec) noexcept {
+    if (a.commons_ethics_veto != 0U || a.kappa_l1_zkp_valid == 0U) return 0U;
+    const uint16_t max_cb = (a.night_curfew_window != 0U) ? 380U : 550U;
+    if (a.corridor_noise_cb > max_cb || baseline_mtbf_sec == 0ULL) return 0U;
+    const uint64_t drift_bonus_bp = (1000ULL * a.observed_mtbf_sec) / baseline_mtbf_sec;
+    const uint64_t total_bp = static_cast<uint64_t>(a.base_local_pref_bp) + drift_bonus_bp;
+    return (total_bp > 10000ULL) ? 10000U : static_cast<uint16_t>(total_bp);
+}
+
+} // namespace collective::l5::wave_b
+\end{lstlisting}
+
+\subsection{Contrats bilatéraux sur sockets (\texttt{l4\_l5.sock} et \texttt{l5\_l6.sock})}
+
+Les baux \texttt{ClaimHandle} de broche passent par \texttt{0x0503}, tandis que les plans gagnants mis à jour dans \texttt{Loc-RIB} se compilent vers le bas vers \texttt{col-execd} via \texttt{0x0504 L5\_PUSH\_BPVP\_FIB\_TREATY}.
+
+\section{Scénario Beta (\texttt{SCN-BETA-TRANSIT}) : Logistique des cinq artères et veto \texttt{No-Transit}}
+\label{sec:waveb-beta}
+
+Le Scénario~Beta gouverne les cinq artères physiques qui relient les foyers et les nœuds entre eux : (1)~les micro-réseaux DC $48\,\mathrm{V}/380\,\mathrm{V}$ enterrés sous le seuil de gel ($\ge 1{,}5\,\mathrm{m}$) avec îlotage $< 16\,\mathrm{ms}$ conforme à l'interconnexion \textbf{Hydro-Québec} (\texttt{CSA C22.2} / \texttt{IEEE 1547}) et verrouillage matériel \texttt{LiFePO4} sous $\le 0{,}0\,^\circ\mathrm{C}$ jumelé aux cellules Sodium-ion grand froid ($-20\,^\circ\mathrm{C}$), (2)~l'eau en cascade potable/grise/noire (reliée aux \textit{ruelles bleues-vertes} et éponges urbaines de la Ville de Montréal contre les refoulements), (3)~les boucles thermiques hydroniques en PEX-a hors gel, (4)~la fibre optique (appuyée par \texttt{QIX}) + DTN Reticulum LoRa $915\,\mathrm{MHz}$ sans licence \textbf{\texttt{ISDE Canada}} \parencite{fall2003}, et (5)~les triporteurs-cargos électriques à pneus cloutés d'hiver ainsi que les barges électriques sur le bassin du Saint-Laurent.
+
+\subsection{Planchers écologiques en rivière, polygones \texttt{No-Transit} et garde par HTLC chaîné}
+
+À travers les cinq artères, \texttt{col-kmsd} applique la Hiérarchie canonique de contention à cinq niveaux (chapitre~\ref{ch:l5-constitutional-floors}), verrouillant $\ge 8\,000\,\mathrm{bp}$ ($80\,\%$) du débit naturel des ruisseaux et rivières à saumon atlantique et à omble de fontaine pour les écosystèmes riverains avant toute prise d'eau agricole ou industrielle. Pour le fret physique, les communautés spatiales constitutives tracent des \textbf{Polygones géorepérés cryptographiques \texttt{No-Transit}} autour des haltes-garderies \texttt{Delta}, des corridors fauniques \texttt{Êta}, des cérémonies \texttt{Lambda} et des cours intérieures paisibles \texttt{Zêta} ; les rovers autonomes et chariots lourds sont rejetés dès la compilation d'itinéraire, à moins qu'un(e) paramédic (réseau \textit{Urgences-santé}) ou pompier(\textit{SIM}) humain n'affirme une préemption manuelle de sécurité vitale \texttt{Chi}/\texttt{Upsilon}. Les transferts de cargaison inter-nœuds se règlent de façon atomique par préimages HTLC chaînées jumelées aux doubles effleurements NFC de garde des deux Gardiens.
+
+\begin{invariant}[Plancher hydrologique en cours d'eau et préemption sanctuaire \texttt{No-Transit}]
+\label{inv:waveb-beta-notransit}
+Les flux de captage d'eau s'arrêtent dès que le débit écologique en rivière tombe sous $8\,000\,\mathrm{bp}$, et aucun flux de fret autonome ne peut traverser un polygone \texttt{No-Transit} ratifié ($\mathtt{no\_transit\_polygon\_hit} = 1 \implies \mathtt{manual\_chi\_upsilon\_override} = 1$).
+\end{invariant}
+
+\begin{lstlisting}[language=C++, caption={Plancher écologique des cinq artères et porte \texttt{No-Transit} du Scénario Beta (\texttt{col-kmsd})}, label={lst:waveb-beta-gate}]
+#include <cstdint>
+
+namespace collective::l5::wave_b {
+
+struct alignas(8) BetaArteryTransitGateV31 {
+    uint64_t polygon_geofence_id;          // Condensat de frontiere de la communaute spatiale
+    uint16_t instream_flow_preserved_bp;   // Doit satisfaire >= 8000 bp (plancher riviere 80,00%)
+    uint8_t  no_transit_polygon_hit;       // 1 => l'itineraire croise un polygone sanctuaire
+    uint8_t  manual_chi_upsilon_override;  // 1 => deroute manuelle ambulance/incendie humaine
+    uint8_t  dual_nfc_custody_signed;      // 1 => effleurement NFC expediteur + transporteur verifie
+    uint8_t  htlc_preimage_valid;          // 1 => verrou de compensation atomique L3/L5 valide
+    uint16_t reserved_pad;
+};
+static_assert(sizeof(BetaArteryTransitGateV31) == 16, "BetaArteryTransitGateV31 ABI");
+
+[[nodiscard]] constexpr bool authorize_beta_artery_dispatch(
+    const BetaArteryTransitGateV31& b) noexcept {
+    if (b.instream_flow_preserved_bp < 8000U) return false;
+    if (b.no_transit_polygon_hit != 0U && b.manual_chi_upsilon_override == 0U) {
+        return false;
+    }
+    return (b.dual_nfc_custody_signed != 0U) && (b.htlc_preimage_valid != 0U);
+}
+
+} // namespace collective::l5::wave_b
+\end{lstlisting}
+
+\subsection{Contrats bilatéraux sur sockets (\texttt{l4\_l5.sock} et \texttt{l5\_l6.sock})}
+
+Les corridors FIB de transit compilés et les bornes de traités HTLC descendent sur \texttt{l4\_l5.sock} (\texttt{0x0504}), tandis que les amendements aux polygones spatiaux \texttt{No-Transit} sont ratifiés vers le haut par la Chambre des Communs locale sur \texttt{l5\_l6.sock} (\texttt{0x0601}).
+
+\section{Synthèse de la Vague B : maturité conviviale, $V_i(t)=1+R_i(t)$, baux enveloppants et Jurisprudence à Deux Vitesses}
+\label{sec:waveb-synthesis}
+
+Dans le Scénario~Alpha (\texttt{SCN-ALPHA-FAB}), la v3.2 associe \textbf{La Lentille durable \textit{L'Atelier}} (qui suit les heures discrètes de broche, l'usure mécanique, les intervalles d'étalonnage et les baux de garde à travers les trois Bibliothèques Souveraines : \textit{Graphe ontologique}, \textit{Registre d'orchestration} et \textit{Socle physique}) à la progression matérielle à trois niveaux (\texttt{D7}, \texttt{D8}) : passant des \textbf{Appareils Couche~7 récupérés de Stade~I} (souffrant de cales L2 intrusives et de blocages durs aveugles en milieu de lot) aux \textbf{Rétrofits hybrides Droit à la réparation de Stade~II} (frappant une Preuve d'Intendance Couche~3/5 de premier rang $\Delta R_{i,\mathrm{bp}} > 0$ via \texttt{ProofOfStewardshipRetrofitRecordV50}) et au \textbf{Matériel natif à spécifications ouvertes de Stade~III} (échanges métriques prédictifs en 5~minutes et \textbf{Libération Zéro-Stat}). Les Tableaux~\ref{tab:waveb-maturity} et~\ref{tab:waveb-v32-jurisprudence} synthétisent la Vague~B à travers les stades de maturité et les paramètres du noyau v3.2.
+
+\begin{table}[htbp]
+\centering
+\caption{Gouvernance Couche~5 de la Vague~B (\texttt{Gamma}, \texttt{Alpha}, \texttt{Beta}) selon les stades de maturité conviviale}
+\label{tab:waveb-maturity}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lllll@{}}
+\toprule
+\textbf{Scénario} & \textbf{Stade 1A (Graine de quartier)} & \textbf{Stade 1B (Maillage de ruelle)} & \textbf{Stade 2 (Pôle coopératif)} & \textbf{Stade 3 (Campus souverain FUS)} \\
+\midrule
+\texttt{Gamma} (Foyer) & TTL \textit{Garde-Manger} + garde-manger $R_0$ & Boulangerie double boucle ($85/15$) + bail escapade & Autoclave CIP \texttt{316L} \texttt{MAPAQ} + cap $\Phi_t = 0\,\mathrm{c}$ & Sylvopâturage rotatif ($0\,\mathrm{mg}$ grain) \\
+\texttt{Alpha} (Fab) & Établi récupéré Stade~I (Kijiji) ; $\le 380\,\mathrm{cB}$ nuit & Frappe Droit à la réparation Stade~II $\Delta R_i$ & Franchise JSON-LD clé en main + veto éthique & Open-Spec Stade~III + FIB dérive MTBF \\
+\texttt{Beta} (Transit) & Baril pluie + batterie $48\,\mathrm{V}$ + LoRa \texttt{ISDE} & Échanges triporteur double-NFC en bordure & Boucle hydronique PEX-a + cours \texttt{No-Transit} & Plancher rivière $8000\,\mathrm{bp}$ + micro-réseau $380\,\mathrm{V}$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Paramètres constitutionnels du noyau v3.2 Vague~B : $(N_s, B=1, R_i(t), \tau_{1/2})$, Baux de Nœud Enveloppant et Jurisprudence à Deux Vitesses}
+\label{tab:waveb-v32-jurisprudence}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lllll@{}}
+\toprule
+\textbf{Scénario} & \textbf{Voix $(N_s, B, R_i, \tau_{1/2})$} & \textbf{Bail de frontière enveloppant} & \textbf{Préemption danger Voie Rapide} & \textbf{Précédent Semantic Diff Voie Lente} \\
+\midrule
+\texttt{Gamma} (Foyer) & $N_s$ boulangers ($V_i=1+R_i$, $\tau_{1/2}=180\mathrm{j}$) ; demande ZK $N_p$ seule & Niv.~\texttt{700} : $\le 600\,\mathrm{cB}$, fours $\le 4\,500\,000\,\mathrm{mW}$, conduit $+4000\,\mathrm{mK}$, TTL $8\mathrm{h}$ & Rupture chaîne froide ($>277\,150\,\mathrm{mK}$) ou masque \texttt{BBS+} stoppe loquet en $<5\,\mathrm{ms}$ & \texttt{TRUE\_CONSTRAINT\_HARDWARE\_GAP} (chambre $\le 277\,150\,\mathrm{mK}$) $\to$ Diff L6 lie bail chambre froide $R_1$ \\
+\texttt{Alpha} (Fab) & $N_s=1$ solo ou $N_s$ guilde ; $B=10\,000\,\mathrm{bp}$ ; $\tau_{1/2}=180\mathrm{j}$ & Niv.~\texttt{400} : $\le 550\,\mathrm{cB}$ jour / $\le 380\,\mathrm{cB}$ nuit, $\le 2\,400\,000\,\mathrm{mW}$, TTL $4\mathrm{h}$ & Micro mitoyen $>550\,\mathrm{cB}$ ou bouclier sommeil Niv.~\texttt{850} bride la broche CNC & \texttt{ENVELOPE\_LEASE\_CONTENTION} (CNC $750\,\mathrm{cB}$ vs Studio $420\,\mathrm{cB}$) $\to$ Diff L6 compile règle capot acoustique \\
+\texttt{Beta} (Transit) & $N_s$ Gardiens d'artère ; $B=10\,000\,\mathrm{bp}$ ; $\tau_{1/2}=365\mathrm{j}$ & Artère de rue $\le 25\,000\,000\,\mathrm{mW}$, polygone \texttt{No-Transit} de cour en mm & Préemption manuelle \texttt{Chi}/\texttt{Upsilon} Niv.~\texttt{950} (ambulance/incendie) passe \texttt{No-Transit} & Contention baisse tension micro-réseau sur 20~foyers $\to$ Diff L6 ratifie charge échelonnée des triporteurs \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}

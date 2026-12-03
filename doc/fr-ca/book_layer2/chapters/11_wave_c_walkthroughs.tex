@@ -1,0 +1,95 @@
+\chapter{Parcours de la vague C~:~Soin, parenté choisie, apprentissage et Hyperviseur de nœud enveloppant (\texttt{Delta}, \texttt{Omicron}, \texttt{Kappa}, \texttt{Zêta})}
+\label{ch:wave-c-walkthroughs}
+
+\epigraph{La véritable mesure d'une architecture d'automatisation se révèle dans la douceur avec laquelle elle entoure un nourrisson endormi, la patience avec laquelle elle accueille une personne apprentie novice sans réputation, et la célérité avec laquelle elle préempte un bail d'heures de silence lorsqu'une conduite d'eau éclate au sous-sol.}{--- Commentaire architectural sur les dialogues~3 et~6 (\texttt{D3}, \texttt{D6}), Synthèse du Conseil de l'Horizon}
+
+\section{Vue d'ensemble de la vague C (Stade 2~:~Reproduction sociale et habitat)}
+\label{sec:l2-wave-c-overview}
+
+À mesure qu'une maille de quartier montréalaise se consolide en \textbf{Carapace coopérative de Stade~2} (régie notamment par la \textit{Loi sur les coopératives}, \texttt{RLRQ, c. C-67.2}, et la \textit{Fiducie d'utilité sociale}), la \textbf{Vague~C} ancre la reproduction sociale, la parenté choisie multigénérationnelle, l'apprentissage technique et l'architecture résidentielle partagée. Le tableau~\ref{tab:l2-wave-c-matrix} résume les liaisons de Couche~2 du Conseil de l'Horizon v3.2 pour les quatre scénarios de la Vague~C~: \textbf{Scénario Delta} (\texttt{delta\_childcare}), \textbf{Scénario Omicron} (\texttt{omicron\_kinship}), \textbf{Scénario Kappa} (\texttt{kappa\_apprenticeship}) et \textbf{Scénario Zêta} (\texttt{zeta\_lodging}).
+
+\begin{table}[htbp]
+\centering
+\caption{Matrice de liaison architecturale de Couche~2 du Conseil de l'Horizon v3.2 pour la Vague~C (Stade~2).}
+\label{tab:l2-wave-c-matrix}
+\footnotesize
+\begin{tabular}{@{}p{2.5cm}p{2.1cm}p{2.9cm}p{3.0cm}p{3.2cm}@{}}
+\toprule
+\textbf{ID \& Slug du scénario} & \textbf{Régime de nœud ($N_s$)} & \textbf{Lentille primaire de Couche~6} & \textbf{Bail de frontière enveloppante (\texttt{cB}, \texttt{mW}, \texttt{mK})} & \textbf{Réflexe de Couche~2 \& archétype de rétrofit} \\
+\midrule
+\textbf{\texttt{SCN-DELTA-CHILDCARE}} (\texttt{delta\_childcare}) & $N_s = 4 \to 18$ gardiens de soin \& parents & \textit{Le Garde-Manger} (TTL préparations) + \textit{Lentille de l'Enveloppe} & Enveloppe d'aile de halte-garderie/CPE~:~bouclier sieste strict $\le 4\,000\,\mathrm{cB}$, plancher $294\,150\,\mathrm{mK}$ & Bouclier acoustique de voie rapide priorité \texttt{950} freinant les baux d'atelier adjacents~; périmètre BLE AoA. \\
+\addlinespace[3pt]
+\textbf{\texttt{SCN-OMICRON-KINSHIP}} (\texttt{omicron\_kinship}) & $N_s = 2 \to 15$ ($N=2$ dyadique \& $N \gg 2$ maisonnée) & \textit{Le Garde-Manger} + \textit{Lentille Hyperviseur de nœud enveloppant} & Enveloppe de parenté multi-logements~:~buanderie/cuisine partagées \texttt{mW} \& silence \texttt{cB} & Scission/fusion sans friction des baux de disjoncteur/thermique par logement~; laveuse Stade~I $\to$ Stade~II \texttt{kit:hydro-wash-v2}. \\
+\addlinespace[3pt]
+\textbf{\texttt{SCN-KAPPA-APPRENTICESHIP}} (\texttt{kappa\_apprenticeship}) & $N_s = 2 \to 20$ ($R_{\mathrm{mentor}} > 0$, $R_{\mathrm{apprentice}}(0) = 0$) & \textit{L'Atelier} (tâches Pilier~II palier~0 \& palier~1 à double clé) & Enveloppe de baie de formation~:~$\le 7\,500\,\mathrm{cB}$, puissance sur interverrouillage double clé \texttt{mW} & Interverrouillage matériel mentor-apprenti à double clé résolvant le démarrage à froid $R_i=0$ via rétrofits Stade~II. \\
+\addlinespace[3pt]
+\textbf{\texttt{SCN-ZETA-LODGING}} (\texttt{zeta\_lodging}) & $N_s = 20 \to 120$ résidents (plancher civique $B=1$ chacun) & \textit{Lentille Hyperviseur de nœud enveloppant} & \textbf{Hyperviseur enveloppant primaire d'immeuble \& d'îlot} (\texttt{cB}, \texttt{mW}, \texttt{mK}, \texttt{mm}) & Exécute la Jurisprudence à deux vitesses (dérivation voie rapide inondation/incendie + compilation précédents \texttt{cB} voie lente). \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ==========================================================================
+\section{Scénario Delta~:~Sanctuaire périnatal, boucliers acoustiques de sieste et localisation BLE AoA (\texttt{SCN-DELTA-CHILDCARE} / \texttt{delta\_childcare})}
+\label{sec:l2-wave-c-delta}
+
+Le Scénario~Delta ($N_s = 4 \to 18$ gardiens de soin et parents au sein d'un cocon post-partum soutenu par le \texttt{RQAP} ou d'une halte-garderie coopérative et \texttt{CPE} de quartier) maintient l'incommensurabilité constitutionnelle (\texttt{AttemptTokenizeBaselineCare() == false})~:~le soin des enfants n'est jamais tarifé, mesuré pour salaire ni soumis à une surveillance par caméra. En Couche~2, le Scénario~Delta repose sur trois protections matérielles spécialisées~:
+\begin{enumerate}
+    \item \textbf{Bouclier acoustique de sieste de pouponnière priorité \texttt{950} (\texttt{4,000 cB}) et plancher thermique (\texttt{294,150 mK})~:} À l'intérieur de l'Hyperviseur de Nœud Enveloppant de l'immeuble, l'aile de la halte-garderie détient un bail de Bouclier de soin de priorité~\texttt{950} imposant une bande de confort thermique intérieur de $294\,150 \pm 1\,000\,\mathrm{mK}$ ($21{,}0 \pm 1{,}0\,^\circ\mathrm{C}$, essentielle durant les hivers montréalais à $-25\,^\circ\mathrm{C}$) et un plafond acoustique de cloison durant les fenêtres de sieste de $\mathtt{max\_acoustic\_cb} = 4\,000\,\mathrm{cB}$ ($40{,}0\,\mathrm{dBA}$). Si un banc d'atelier adjacent ou une activité de ruelle amène le microphone MEMS PDM de la cloison (avec mise à zéro de la forme d'onde, équation~\eqref{eq:l2-centibel-spl}) près de $4\,000\,\mathrm{cB}$ pendant un bail de sieste actif, \texttt{col-execd} et \texttt{col-actuated} réduisent ou mettent automatiquement en pause le bail machine de palier~\texttt{100} adjacent en temps matériel.
+    \item \textbf{Chaîne du froid de lait maternel de donneuses et préparations pour nourrissons dans \textit{Le Garde-Manger} (\texttt{275,150..277,150 mK})~:} Des réfrigérateurs dédiés de qualité médicale pour lait maternel et préparations infantiles enregistrent en continu le temps thermique d'Arrhenius sur PT100 à 4~fils (\texttt{PantryPerishableBatchV50}), soutenus par une réserve ininterrompue sur batterie $\mathrm{LiFePO_4}$ de palier~1 ($\Theta_{\mathrm{enter}} = 0\,\mathrm{bp}$). Les biberons de lait maternel pasteurisé portent des étiquettes NFC passives vérifiées par rapport aux registres de maintien thermique de Bigelow (pasteurisation Holder $\ge 335\,650\,\mathrm{mK}$ [$62{,}5\,^\circ\mathrm{C}$] pendant $1\,800\,\mathrm{s}$).
+    \item \textbf{Radiogoniométrie BLE hyper-locale (géorepérage par angle d'arrivée)~:} Afin d'avertir les gardiens si un bambin s'approche d'un portail extérieur donnant sur la ruelle ou d'un seuil d'atelier sans jamais déployer de caméras optiques ni de traceurs GPS infonuagiques (\texttt{Loi 25}), les encadrements de portes périphériques montent des réseaux d'antennes Bluetooth Low Energy (\texttt{BLE~5.1}) à angle d'arrivée (\texttt{AoA}). La mesure de la différence de phase porteuse $\Delta\phi$ entre éléments d'antenne séparés d'une distance $d$ donne l'angle de relèvement spatial $\theta$~:
+    \begin{equation}
+        \theta = \arccos\!\left(\frac{\lambda_{\mathrm{rf}}\, \Delta\phi}{2\pi d}\right),
+        \label{eq:l2-ble-aoa}
+    \end{equation}
+    fournissant des alertes de seuil sous-métriques strictement confinées au maillage local Zephyr du Domaine~1, sans qu'aucun paquet de localisation ne sorte jamais du sous-réseau du sanctuaire.
+\end{enumerate}
+
+% ==========================================================================
+\section{Scénario Omicron~:~Enveloppes de parenté choisie multi-logements et scission/fusion de baux (\texttt{SCN-OMICRON-KINSHIP} / \texttt{omicron\_kinship})}
+\label{sec:l2-wave-c-omicron}
+
+Le Scénario~Omicron ($N_s = 2 \to 15$ membres au sein de partenariats dyadiques $N=2$ et d'îlots familiaux choisis multigénérationnels $N \gg 2$, typiques d'un duplex ou triplex montréalais) rejette le piège de l'hypothèque unifamiliale isolée en permettant aux maisonnées d'étendre, de contracter ou de reconfigurer dynamiquement des logements mitoyens sans friction de bailleur (tout en garantissant au besoin la sortie sécuritaire unilatérale en $< 500\,\mathrm{ms}$ appuyée par l'\texttt{art. 1974.1 C.c.Q.})~:
+\begin{itemize}
+    \item \textbf{Réseaux modulaires de transformateurs de courant en sous-panneau et vannes de zone hydroniques motorisées~:} Chaque limite de logement résidentiel est câblée avec des canaux CT à semi-conducteurs \texttt{INA228} par dérivation (\texttt{mW}, \texttt{uJ}) et des vannes de zone hydroniques \texttt{PEX-a} motorisées (\texttt{mK}, \texttt{mL/s}). Lorsque deux suites de parenté adjacentes votent dans leur \textit{Lentille Hyperviseur de nœud enveloppant} pour fusionner leurs communs de cuisine et de buanderie (ou lorsqu'une jeune personne adulte détache un studio privé $N=1$), \texttt{col-kmsd} et \texttt{col-telemetryd} réassocient en quelques secondes de façon purement logicielle les canaux de baux acoustiques (\texttt{cB}) et électriques (\texttt{mW}) --- sans aucun recâblage.
+    \item \textbf{Mise en commun des repas dans \textit{Le Garde-Manger} et rétrofits de buanderie de Stade~II~:} Les réserves de parenté partagées regroupent de façon fluide les vecteurs de prélèvement sur cellules de charge du \textit{Garde-Manger} et les pauses d'escapade de fin de semaine, tandis que les buanderies collectives mettent à niveau des laveuses commerciales récupérées de Stade~I grâce aux cartes ouvertes \texttt{RP2350} \texttt{kit:hydro-wash-v2} qui récupèrent la chaleur des eaux grises de rinçage et éliminent les monnayeurs ou lecteurs à carte propriétaires.
+\end{itemize}
+
+% ==========================================================================
+\section{Scénario Kappa~:~Interverrouillages d'apprentissage à double clé du Pilier II (\texttt{SCN-KAPPA-APPRENTICESHIP} / \texttt{kappa\_apprenticeship})}
+\label{sec:l2-wave-c-kappa}
+
+Le Scénario~Kappa ($N_s = 2 \to 20$ mentors et apprentis) constitue la vitrine constitutionnelle du \textbf{Régime d'échelle~II (Asymétrie dyadique mentor-apprenti)} sous $V_i(t) = 1 + R_i(t)$ et du \textbf{Pilier~II (\texttt{collective:WorkCapabilityMatrix})} (\texttt{D3}, \texttt{D6}).
+
+Les premières ébauches d'octobre 2026 de la Couche~2 proposaient à tort de vérifier les heures d'apprentissage par une «~Preuve cryptographique de labeur~» --- recourant à des capteurs à effet Hall sur les outils et à des centrales IMU 6-DoF pour noter la signature gestuelle des travailleurs. Comme établi au chapitre~\ref{ch:non-panoptic-membrane}, ce modèle de surveillance des travailleurs est définitivement aboli. À la place, la Couche~2 met en œuvre des \textbf{Interverrouillages matériels à double clé du Pilier~II} à l'intérieur de l'Enveloppe de baie de formation ($\le 7\,500\,\mathrm{cB}$, en conformité avec les exigences de sécurité machine \texttt{CNESST / RSST / CSA Z460})~:
+\begin{enumerate}
+    \item \textbf{Tâches préparatoires sûres sans supervision de niveau~0 ($R_{\mathrm{apprentice}}(0) = 0$)~:} Une personne nouvellement accueillie débute avec $R_2(0) = 0$ et un socle civique non décroissant $B = 1$ ($V_2(0) = 10\,000\,\mathrm{bp}$). Les loquets NFC de la réserve d'outils en Couche~2 permettent à tout membre détenant $B=1$ d'emprunter des outils à main de niveau~0 à faible danger, d'assembler des circuits imprimés hors tension ou d'exécuter des étapes d'étalonnage à froid sans supervision, obtenant ses premiers $\Delta R_2 > 0$ lorsque les bancs d'essai de Couche~2 vérifient l'artefact achevé.
+    \item \textbf{Tâches à haute exergie cosignées à double clé de niveau~1 (\texttt{require\_dual\_key\_kappa = 1})~:} Lorsque l'apprentie ou l'apprenti passe à l'utilisation d'une fraiseuse CNC 3~axes de $4\,500\,000\,\mathrm{mW}$, d'un poste de soudage TIG ou d'un banc de déverminage sous tension $240\,\mathrm{V}_{\mathrm{CA}}$ pour appareils de Stade~II sous le régime du \textit{Droit à la réparation}, \texttt{col-actuated} applique une \textbf{porte ET matérielle physique à double clé} sur la bobine de maintien du contacteur de classe~T~:
+    \begin{equation}
+        \Phi_{\mathrm{kappa\_dual}} \iff \mathrm{Verify}_{\mathrm{BBS+}}\bigl(\pi_{\mathrm{apprentice\_tier1}}\bigr) \;\land\; \mathrm{Verify}_{\mathrm{Ed25519}}\bigl(\sigma_{\mathrm{mentor\_key\_switch}},\, R_{\mathrm{mentor\_bp}} \ge R_{\min,\mathrm{cert}}\bigr).
+        \label{eq:l2-kappa-dual-key}
+    \end{equation}
+    Le jeton de capacité de l'apprenti ainsi que le commutateur rotatif physique à clé de la personne mentore sur la console machine doivent tous deux être engagés simultanément. Une fois attestée l'achèvement de la pièce usinée ou de la trousse de rétrofit de Stade~II (\texttt{RetrofitBurnInAttestationV50}), la Couche~3 crédite l'intégralité du gardiennage $\Delta R_{2,\mathrm{bp}}$ à la personne apprentie sans jamais surveiller ses mouvements corporels.
+\end{enumerate}
+
+% ==========================================================================
+\section{Scénario Zêta~:~L'Hyperviseur de nœud enveloppant d'immeuble et l'hospitalité cryptographique (\texttt{SCN-ZETA-LODGING} / \texttt{zeta\_lodging})}
+\label{sec:l2-wave-c-zeta}
+
+Le Scénario~Zêta ($N_s = 20 \to 120$ résidents d'un immeuble collectif démarchandisé --- par exemple en coopérative d'habitation \texttt{FECHIMM} ou en \textbf{Fiducie d'utilité sociale [\texttt{FUS}, \texttt{art. 1270--1298 C.c.Q.}]} inspirée du modèle historique de \textbf{Milton-Parc} à Montréal --- chacun détenant un statut civique non décroissant $B = 1 \equiv 10\,000\,\mathrm{bp}$) exploite l'\textbf{Hyperviseur primaire de nœud enveloppant d'immeuble et d'îlot} qui encadre tous les nœuds enfants intérieurs (logements résidentiels, Foyer au rez-de-chaussée, Atelier au sous-sol et Studio acoustique)~:
+
+\subsection{1. Serrures intelligentes à bail de capacité hors ligne et sortie mécanique à sécurité intrinsèque}
+
+Lorsqu'une personne invitée de la fédération ou résidente déverrouille la porte d'un logement, son appareil local présente un jeton de bail de capacité anonyme \texttt{BBS+} ou \texttt{Ed25519} par NFC / BLE au contrôleur \texttt{ESP32-C6} de palier~2 de la porte. Après vérification de la signature contre la racine de Couche~5 mise en cache dans le Domaine~0, le microcontrôleur pilote un MOSFET alimentant la bobine du solénoïde de pêne dormant. Par les lois d'Ampère et de Faraday, la force de traction magnétique $F_{\mathrm{mag}}$ à travers l'entrefer $g$ vaut \parencite{griffiths2005introduction}~:
+\begin{equation}
+    F_{\mathrm{mag}} = \frac{\mu_0\, N_{\mathrm{turns}}^2\, I^2\, A_{\mathrm{core}}}{2 g^2},
+    \label{eq:l2-solenoid-force}
+\end{equation}
+mise à l'échelle en millinewtons (\texttt{mN}) à partir du courant de bobine $I_{\mathrm{ma}}$ et de l'entrefer $g_{\mathrm{um}}$. En stricte conformité avec \textbf{La Règle du Levier Rouge} et les exigences de sécurité incendie du \textbf{Code de construction du Québec (\texttt{CCQ})}, la poignée intérieure de la porte est mécaniquement couplée directement à la came de rétraction du pêne dormant~:~une personne occupante peut toujours sortir d'une seule main même si l'alimentation de l'immeuble et le silicium tombent entièrement en panne, et le contrôleur de porte ne journalise jamais d'horodatages d'entrée/sortie liés à une identité vers la Couche~3.
+
+\subsection{2. Exécution de la jurisprudence à deux vitesses à l'échelle de l'immeuble}
+
+Le réseau de cloisonnement de Couche~2 du Scénario~Zêta (modules \texttt{EnvelopingPartitionTelemetryFrameV50} sur chaque cage d'escalier, colonne montante et mur mitoyen) exécute le moteur de \textbf{Jurisprudence à deux vitesses} de l'immeuble (chapitre~\ref{ch:fast-path-hazard-interlocks})~:
+\begin{itemize}
+    \item \textbf{Voie rapide~:} Les transformateurs de courant à semi-conducteurs en sous-panneau appliquent l'enveloppe de puissance diurne de l'immeuble~; les microphones MEMS de cloison (\texttt{cB}) veillent au respect des heures de silence nocturnes (\texttt{22:00--07:00}~:~$\le 4\,000\,\mathrm{cB}$)~; enfin, les capteurs d'infiltration d'eau (cruciale lors des gels de conduites ou dégels printaniers) et de fumée en gaine technique déclenchent instantanément une préemption de danger de priorité~\texttt{950} (fermant les électrovannes principales d'eau sous les limites de rampe de Joukowsky et outrepassant les baux de silence du studio pour l'extraction d'urgence par aspirateur eau et poussière).
+    \item \textbf{Voie lente~:} Chaque fois que deux nœuds enfants entrent en collision sur un bail non cartographié de cour intérieure ou de monte-charge, \texttt{col-telemetryd} fournit la trace physique objective signée (\texttt{cB}, \texttt{mW}, \texttt{mK}, \texttt{ms}) en vue d'une décompilation ascendante vers un scrutin de diff sémantique en Couche~6 dont le précédent ratifié se recompile directement dans les tables de garde de Couche~4 et de Couche~2 de l'immeuble.
+\end{itemize}

@@ -1,0 +1,413 @@
+\chapter{Thermodynamique, physique de l'exergie et cascade thermique à 4 étages}
+\label{chap:layer1_thermodynamics}
+
+\providecommand{\epigraph}[2]{%
+  \begin{quote}
+    \textit{#1} \\
+    \raggedleft--- #2
+  \end{quote}
+}
+
+\epigraph{
+    «~La production de la puissance motrice est donc due, dans les machines à vapeur, non à une consommation réelle du calorique, mais à son transport d'un corps chaud à un corps froid... Il ne suffit pas de produire de la chaleur ; il faut savoir en diriger le flux et en extraire le potentiel de travail avant qu'elle ne se dissipe dans le vide.~»
+}{--- \textit{Sadi Carnot}, \textnormal{Réflexions sur la puissance motrice du feu} \cite{carnot1824motrice}}
+
+\epigraph{
+    «~L'énergie de l'univers est constante ; l'entropie de l'univers tend vers un maximum.~»
+}{--- \textit{Rudolf Clausius}, \textnormal{Théorie mécanique de la chaleur} \cite{clausius1865mechanical}}
+
+\epigraph{
+    «~L'exergie mesure la distance d'un système par rapport à l'état mort d'équilibre thermodynamique... C'est la mesure physique universelle de l'organisation, de la capacité de travail et de la complexité du vivant.~»
+}{--- \textit{Sven Erik J{\o}rgensen}, \textnormal{Vers une théorie thermodynamique des systèmes écologiques} \cite{jorgensen2004towards}}
+
+Dans la réalité physique de la Couche~1, la thermodynamique demeure l'arbitre suprême de la viabilité. L'énergie ne peut être ni créée ni détruite ; elle ne peut qu'être transformée. Toutefois, si le premier principe de la thermodynamique garantit la conservation absolue de la quantité d'énergie, le deuxième principe dicte la dégradation implacable et irréversible de la qualité de cette énergie.
+
+Dans l'ingénierie et l'économie héritées du vieux monde, un angle mort catastrophique confond l'énergie et l'exergie. Les architectes logiciels et les gestionnaires de réseaux publics traitent tous les kilowattheures comme des nombres scalaires identiques dans un tableur. Au Québec comme ailleurs, cette myopie pousse à confondre le travail électrique de haute qualité --- capable d'entraîner des moteurs à induction ou de faire commuter des transistors de silicium --- avec la chaleur tiède dissipée dans l'air ambiant par une plinthe électrique résistive pendant une bordée de janvier à $-25\,^\circ\mathrm{C}$ ($248\,150\,\mathrm{mK}$, ou $-35\,^\circ\mathrm{C}$ en refroidissement éolien).
+
+Ce chapitre établit les fondements thermodynamiques rigoureux de la Couche~1 au sein de \textbf{La Pile Souveraine}. Nous commençons par exorciser le sophisme du premier principe et par dériver le théorème de Gouy-Stodola sur la destruction d'exergie. Nous condamnons mathématiquement le chauffage direct par résistance électrique comme un crime entropique et formulons la thermodynamique des thermopompes à compression de vapeur, notamment les unités grand froid au $\mathrm{R290}$ adaptées aux hivers du bassin du Saint-Laurent. Nous établissons la cascade d'exergie thermique à 4 étages qui recycle la chaleur du silicium de calcul à travers les planchers radiants, les sols de serres agricoles hivernales et les digesteurs anaérobies. Enfin, nous épurons les espaces domestiques de toute spéculation tokénomique et de toute surveillance tayloriste, en ancrant le milieu de vie du \textbf{Collectif} dans la clôture biophysique autopoïétique.
+
+% ============================================================================
+% SECTION 4.1 : EXERGIE CONTRE ÉNERGIE ET GOUY-STODOLA
+% ============================================================================
+\section{Exergie contre énergie : le deuxième principe et le théorème de Gouy-Stodola}
+\label{sec:th_exergy_gouy}
+
+Le premier principe de la thermodynamique stipule que l'énergie se conserve à travers toutes les transformations physiques :
+\begin{equation}
+\Delta U = Q - W
+\label{eq:first_law_conservation}
+\end{equation}
+où $U$ représente l'énergie interne, $Q$ la chaleur transférée dans le système et $W$ le travail effectué par le système. Selon la comptabilité du premier principe, brûler un érable abattu, court-circuiter une batterie ou faire fondre la glace d'un trottoir montréalais apparaissent tous comme de simples transferts énergétiques où le total des joules entrants égale le total des joules sortants. La comptabilité du premier principe est aveugle à la directionnalité et aveugle à la dégradation.
+
+\subsection{Définition de l'exergie}
+La véritable monnaie physique de la vie et du travail est l'\textbf{exergie} ($B$) --- le travail utile maximal théorique qu'il est possible d'extraire d'un système lorsqu'on l'amène en équilibre mécanique, thermique et chimique réversible complet avec un état mort environnemental de référence donné ($T_0, P_0, \mu_{i0}$) \cite{szargut1988exergy} :
+\begin{equation}
+B = (H - H_0) - T_0 (S - S_0) + \sum_{i} (\mu_i - \mu_{i0}) N_i
+\label{eq:exergy_thermo_definition}
+\end{equation}
+où $H$ est l'enthalpie, $S$ est l'entropie, $N_i$ est la quantité molaire de l'espèce chimique $i$, et l'indice $0$ désigne les propriétés intensives évaluées à l'état mort de référence (typiquement $T_0 = 273{,}15\,\mathrm{K}$ à $293{,}15\,\mathrm{K}$ en régime tempéré, pouvant descendre jusqu'à $T_0 = 248{,}15\,\mathrm{K}$ soit $248\,150\,\mathrm{mK}$ lors des froids de $-25\,^\circ\mathrm{C}$ à Montréal, avec $P_0 = 101{,}325\,\mathrm{kPa}$ et la composition chimique de l'air ambiant).
+
+L'exergie ne se conserve pas. Alors que l'énergie ne peut jamais être détruite, l'exergie est détruite dans tout processus physique réel et irréversible.
+
+\subsection{Le théorème de Gouy-Stodola}
+En vertu du deuxième principe de la thermodynamique, le taux de génération totale d'entropie $\dot{S}_{\mathrm{gen}}$ à l'intérieur de la frontière d'un système ouvert est strictement non négatif :
+\begin{equation}
+\dot{S}_{\mathrm{gen}} = \frac{dS}{dt} - \sum_k \frac{\dot{Q}_k}{T_k} - \sum_{\mathrm{in}} \dot{m}_i s_i + \sum_{\mathrm{out}} \dot{m}_e s_e \ge 0
+\label{eq:entropy_generation_rate}
+\end{equation}
+Le théorème de Gouy-Stodola démontre que le taux de destruction d'exergie $\dot{B}_{\mathrm{destroyed}}$ est directement proportionnel à la génération interne d'entropie \cite{szargut1988exergy} :
+\begin{equation}
+\dot{B}_{\mathrm{destroyed}} = T_0 \dot{S}_{\mathrm{gen}} \ge 0
+\label{eq:gouy_stodola_theorem}
+\end{equation}
+Chaque joule d'exergie détruit représente un potentiel de travail mécanique définitivement perdu pour l'univers, se manifestant sous forme de bruit thermique ambiant dispersé.
+
+\subsection{Le facteur de qualité thermique de Carnot}
+Pour un flux thermique $\dot{Q}$ délivré à une température absolue $T$, le taux de transfert d'exergie $\dot{B}_Q$ est régi par le facteur adimensionnel de qualité thermique de Carnot $\theta_C(T)$ :
+\begin{equation}
+\dot{B}_Q = \dot{Q} \left( 1 - \frac{T_0}{T} \right) = \dot{Q} \cdot \theta_C(T)
+\label{eq:carnot_exergy_factor}
+\end{equation}
+Examinons les conséquences fondamentales de l'équation~\eqref{eq:carnot_exergy_factor} :
+\begin{itemize}
+    \item Le travail mécanique pur ou la puissance électrique opèrent à $\theta_C = 1{,}0$ : toute énergie électrique est de l'exergie pure ($B_{\mathrm{el}} = W_{\mathrm{el}}$).
+    \item La chaleur à haute température issue du solaire concentré ou de la pyrolyse de la biomasse à $T = 1\,000\,\mathrm{K}$ ($T_0 = 293{,}15\,\mathrm{K}$) transporte une forte exergie : $\theta_C = 1 - \frac{293{,}15}{1\,000} \approx 0{,}707$ ($70{,}7\,\%$ de potentiel de travail).
+    \item La chaleur de confort à basse température à $T = 293{,}15\,\mathrm{K}$ ($20\,^\circ\mathrm{C}$) par une journée d'hiver où $T_0 = 273{,}15\,\mathrm{K}$ ($0\,^\circ\mathrm{C}$) ne transporte qu'une exergie minime : $\theta_C = 1 - \frac{273{,}15}{293{,}15} \approx 0{,}0682$ (seulement $6{,}82\,\%$ de potentiel de travail). Même au cœur d'une vague de froid québécoise à $-25\,^\circ\mathrm{C}$ ($T_0 = 248{,}15\,\mathrm{K}$, soit $248\,150\,\mathrm{mK}$), cette même chaleur ambiante intérieure conserve un facteur de Carnot plafonné à $\theta_C = 1 - \frac{248{,}15}{293{,}15} \approx 0{,}1535$ ($15{,}35\,\%$).
+\end{itemize}
+
+\subsection{Élimination de l'erreur d'intégration énergétique du premier principe}
+Dans les premières ébauches des spécifications de thermodynamique computationnelle, l'Équation~140 assimilait erronément l'intégration directe de la puissance électrique brute à l'exergie thermique :
+\begin{equation}
+\text{Formulation erronée du brouillon : } Q_{\mathrm{exergy}} = \int_{t_0}^{t_f} P(t) \, dt
+\label{eq:erroneous_draft_eq}
+\end{equation}
+Cette formulation constitue une erreur physique fatale. Intégrer la puissance électrique $\int P(t)\,dt$ calcule de l'\textbf{énergie} brute en joules, et non de l'exergie thermique. L'exergie thermique exige une pondération par la qualité de Carnot $\theta_C(T)$. Confondre l'énergie brute avec l'exergie thermique revient à mêler la qualité du travail et la quantité de chaleur, ce qui détruit le fondement mathématique de l'analyse selon le deuxième principe. La Couche~1 extirpe complètement cette erreur et comptabilise l'exergie électrique et l'exergie thermique comme deux grandeurs physiques distinctes, reliées par les rendements de conversion de Carnot.
+
+% ============================================================================
+% SECTION 4.2 : CONDAMNATION DU CHAUFFAGE RÉSISTIF ET COP DE THERMOPOMPE
+% ============================================================================
+\section{La catastrophe entropique du chauffage résistif direct et la thermodynamique des thermopompes}
+\label{sec:th_resistive_heatpump}
+
+Armés du théorème de Gouy-Stodola et du facteur de qualité de Carnot, nous pouvons maintenant analyser rigoureusement l'une des erreurs de conception les plus répandues de la société industrielle et du parc immobilier québécois : le chauffage direct par résistance électrique.
+
+\subsection{La catastrophe entropique du chauffage résistif}
+Considérons une pièce d'un noyau maintenue à une température de confort intérieure $T_{\mathrm{room}} = 293{,}15\,\mathrm{K}$ ($20\,^\circ\mathrm{C}$) par une journée d'hiver où la température ambiante de l'état mort est $T_0 = 273{,}15\,\mathrm{K}$ ($0\,^\circ\mathrm{C}$).
+
+Si un(e) Gardien(ne) ou un occupant enclenche une plinthe électrique résistive alimentée par une puissance électrique $\dot{W}_{\mathrm{el}} = 1\,000\,\mathrm{W}$, le premier principe affirme que l'efficacité de chauffage atteint $100\,\%$ : la totalité des $1\,000\,\mathrm{W}$ d'électricité se convertit en $1\,000\,\mathrm{W}$ de chaleur thermique ($\dot{Q} = 1\,000\,\mathrm{W}$).
+
+Évaluons toutefois le \textbf{rendement exergétique selon le deuxième principe} $\eta_{\mathrm{II}}$ :
+\begin{equation}
+\eta_{\mathrm{II, resistive}} = \frac{\dot{B}_{\mathrm{output}}}{\dot{B}_{\mathrm{input}}} = \frac{\dot{Q} \left(1 - \frac{T_0}{T_{\mathrm{room}}}\right)}{\dot{W}_{\mathrm{el}}} = 1 - \frac{273{,}15}{293{,}15} = 0{,}0682 \quad (6{,}82\,\%)
+\label{eq:resistive_second_law_eff}
+\end{equation}
+Le taux de destruction d'exergie selon le théorème de Gouy-Stodola s'établit à :
+\begin{equation}
+\dot{B}_{\mathrm{destroyed}} = \dot{W}_{\mathrm{el}} - \dot{B}_{\mathrm{output}} = 1\,000\,\mathrm{W} - 68{,}2\,\mathrm{W} = 931{,}8\,\mathrm{W} \quad (93{,}18\,\%)
+\label{eq:resistive_destruction_calc}
+\end{equation}
+Le chauffage par résistance électrique directe détruit \textbf{$93{,}18\,\%$ de l'exergie électrique de haute qualité disponible}. Même lors d'un froid mordant montréalais à $-25\,^\circ\mathrm{C}$ ($248\,150\,\mathrm{mK}$), la plinthe résistive gaspille encore $84{,}65\,\%$ du potentiel de travail. Elle s'empare d'un potentiel électrostatique pur --- qui a exigé du silicium photovoltaïque, de la pâte d'argent, des cellules de batterie et des onduleurs pour être récolté --- et le dégrade en chaleur tiède qu'on aurait pu obtenir facilement par le rayonnement solaire passif ou la récupération de chaleur fatale. Le chauffage des locaux par résistance directe est un crime entropique strictement interdit comme charge de base dans La Pile Souveraine --- une vulnérabilité critique que la mémoire collective du Grand Verglas de 1998 a gravée dans chaque quartier de Montréal lorsque les plinthes électriques sont devenues muettes du jour au lendemain.
+
+\subsection{Thermodynamique des thermopompes à compression de vapeur}
+Pour fournir le chauffage des espaces et le préchauffage de l'eau chaude domestique à basse température sans anéantir l'exergie de haute qualité, La Pile Souveraine impose l'usage de thermopompes à compression de vapeur.
+
+Une thermopompe ne fabrique pas de chaleur à partir d'électricité ; elle utilise un travail mécanique $\dot{W}_{\mathrm{comp}}$ pour pomper de la chaleur ambiante $\dot{Q}_C$ depuis un réservoir à basse température $T_C$ (air extérieur, nappe phréatique, sol enfoui sous le seuil de gel à $\ge 1{,}5\,\mathrm{m}$ ou caveaux à racines tamponnés) vers un réservoir à plus haute température $T_H$ (boucles radiantes hydroniques sous plancher), livrant une chaleur totale $\dot{Q}_H = \dot{Q}_C + \dot{W}_{\mathrm{comp}}$.
+
+Selon le cycle de Carnot inverse idéal, le Coefficient de Performance maximal théorique ($\mathrm{COP}_{\mathrm{Carnot}}$) en mode chauffage vaut :
+\begin{equation}
+\mathrm{COP}_{\mathrm{heating, Carnot}} = \frac{\dot{Q}_H}{\dot{W}_{\mathrm{comp}}} = \frac{T_H}{T_H - T_C}
+\label{eq:carnot_cop_heating}
+\end{equation}
+Les thermopompes réelles à compression de vapeur --- faisant appel à des compresseurs à spirale (\textit{scroll}) et à des réfrigérants écologiques comme le propane $\mathrm{R290}$ (très performant dans les thermopompes $\mathrm{R290}$ grand froid maintenant un $\mathrm{COP}$ utile jusqu'à $-20\,^\circ\mathrm{C}$ / $253\,150\,\mathrm{mK}$, voire $-25\,^\circ\mathrm{C}$ avec pré-tempérage souterrain) ou le dioxyde de carbone $\mathrm{R744}$ --- atteignent un rendement exergétique de compresseur selon le deuxième principe $\eta_{\mathrm{II, HP}} \approx 0{,}50 - 0{,}60$ :
+\begin{equation}
+\mathrm{COP}_{\mathrm{actual}} = \eta_{\mathrm{II, HP}} \cdot \mathrm{COP}_{\mathrm{heating, Carnot}} = \eta_{\mathrm{II, HP}} \left( \frac{T_H}{T_H - T_C} \right)
+\label{eq:actual_cop_heating}
+\end{equation}
+
+\subsection{Performance quantitative empirique}
+Pour une thermopompe hydronique géothermique (ou couplée à un puits enfoui sous la profondeur de gel des basses-terres du Saint-Laurent) délivrant un chauffage radiant sous plancher à $T_H = 308{,}15\,\mathrm{K}$ ($35\,^\circ\mathrm{C}$) à partir d'une eau souterraine à $T_C = 281{,}15\,\mathrm{K}$ ($8\,^\circ\mathrm{C}$) :
+\begin{equation}
+\mathrm{COP}_{\mathrm{Carnot}} = \frac{308{,}15}{308{,}15 - 281{,}15} = \frac{308{,}15}{27{,}0} \approx 11{,}41
+\label{eq:ground_cop_carnot}
+\end{equation}
+\begin{equation}
+\mathrm{COP}_{\mathrm{actual}} \approx 0{,}50 \times 11{,}41 \approx 5{,}70
+\label{eq:ground_cop_actual}
+\end{equation}
+Pour chaque $1{,}0\,\mathrm{kWh}$ d'exergie électrique investi, la thermopompe livre $5{,}70\,\mathrm{kWh}$ d'énergie thermique aux espaces habités. En combinaison avec des thermopompes $\mathrm{R290}$ grand froid et l'inertie de caveaux à racines en pierre et terre dans les sous-sols montréalais, la thermopompe \textbf{réduit de $82{,}5\,\%$ les besoins en production électrique primaire et en capacité de stockage par batterie} par rapport au chauffage par plinthe résistive.
+
+% ============================================================================
+% SECTION 4.3 : LA CASCADE D'EXERGIE THERMIQUE À 4 ÉTAGES
+% ============================================================================
+\section{La cascade d'exergie thermique à 4 étages dans la conception d'un milieu de vie souverain}
+\label{sec:th_cascade}
+
+Au-delà du recours aux thermopompes, La Pile Souveraine réduit au minimum la destruction d'exergie grâce à la \textbf{cascade d'exergie thermique à 4 étages}. Plutôt que d'évacuer la chaleur fatale directement dans l'atmosphère glaciale de l'hiver, le noyau structure l'ensemble de ses flux thermiques telle une chute thermodynamique descendante, acheminant séquentiellement la chaleur depuis le silicium de calcul à haute température jusqu'aux espaces domestiques, aux sols agricoles sous serre et aux digesteurs biologiques.
+
+\subsection{Architecture de la cascade et paliers de température}
+La cascade opère sur quatre paliers thermiques successifs :
+\begin{enumerate}
+    \item \textbf{Étage 0 ($55\,^\circ\mathrm{C}\text{--}65\,^\circ\mathrm{C}$, $\theta_C \approx 0{,}18$) : Récolte hydronique sur silicium de calcul.}
+    Des plaques froides à microcanaux de cuivre plaqué nickel sont serrées directement sur les 3$\times$ puces de processeur ARM64 Rockchip RK3588 et sur les inductances de commutation haute puissance de l'onduleur hybride. Dissipant de $60\,\mathrm{W}$ à $150\,\mathrm{W}$ de puissance thermique continue, la boucle hydronique fermée maintient la température de jonction du silicium à $T_j \le 65\,^\circ\mathrm{C}$ tout en refoulant de l'eau chaude entre $55\,^\circ\mathrm{C}$ et $65\,^\circ\mathrm{C}$.
+
+    \item \textbf{Étage 1 ($35\,^\circ\mathrm{C}\text{--}45\,^\circ\mathrm{C}$, $\theta_C \approx 0{,}11$) : Boucles radiantes sous plancher et préchauffage de l'eau chaude domestique (ECD).}
+    L'effluent de l'Étage~0 traverse un échangeur à plaques brasées, préchauffant l'eau potable domestique froide (souvent admise entre $5\,^\circ\mathrm{C}$ et $10\,^\circ\mathrm{C}$ en provenance des conduites enfouies sous le gel hivernal) jusqu'à $40\,^\circ\mathrm{C}$, tout en circulant dans des collecteurs en polyéthylène réticulé (PEX-a) noyés dans les dalles intérieures de terre battue ou de maçonnerie pour assurer un confort radiant doux.
+
+    \item \textbf{Étage 2 ($22\,^\circ\mathrm{C}\text{--}28\,^\circ\mathrm{C}$, $\theta_C \approx 0{,}07$) : Chauffage racinaire en serre agricole d'hiver.}
+    L'eau tiède quittant l'Étage~1 ($30\,^\circ\mathrm{C}\text{--}35\,^\circ\mathrm{C}$) circule dans des boucles PEX souterraines enfouies à $250\,\mathrm{mm}$ de profondeur sous les planches de culture des serres solaires passives d'hiver. Maintenir la zone racinaire à $22\,^\circ\mathrm{C}\text{--}25\,^\circ\mathrm{C}$ accélère l'assimilation biologique des nutriments. Selon la loi biologique d'Arrhenius ($Q_{10} \approx 2{,}0 - 2{,}5$), réchauffer le sol de $10\,^\circ\mathrm{C}$ fait plus que doubler la minéralisation microbienne de l'azote et l'accumulation de biomasse végétale (verdure, micropousses et fines herbes), même lorsque la température extérieure à Montréal chute à $-25\,^\circ\mathrm{C}$ ($248\,150\,\mathrm{mK}$).
+
+    \item \textbf{Étage 3 ($18\,^\circ\mathrm{C}\text{--}22\,^\circ\mathrm{C}$, $\theta_C \approx 0{,}05$) : Chemisage des digesteurs anaérobies mésophiles.}
+    L'effluent résiduel à basse température ($22\,^\circ\mathrm{C}\text{--}25\,^\circ\mathrm{C}$) enveloppe les digesteurs de biogaz anaérobies mésophiles, stabilisant les populations d'archées méthanogènes entre $20\,^\circ\mathrm{C}$ et $22\,^\circ\mathrm{C}$ afin de maintenir une production continue de biométhane avant la dissipation finale dans une tranchée drainante de gravier enfouie sous la ligne de gel.
+\end{enumerate}
+
+\subsection{Formulation mathématique de la récupération en cascade}
+Le taux total d'exergie récupérée $\dot{B}_{\mathrm{recovered, cascade}}$ à travers la cascade à 4 étages correspond à la somme des exergies valorisées à chaque palier de température :
+\begin{equation}
+\dot{B}_{\mathrm{recovered, cascade}} = \sum_{k=0}^{3} \dot{Q}_k \left( 1 - \frac{T_0}{T_k} \right) = \sum_{k=0}^{3} \dot{Q}_k \cdot \theta_C(T_k)
+\label{eq:cascade_exergy_sum}
+\end{equation}
+où $\dot{Q}_k = \dot{m}_{\mathrm{fluid}} c_{p,\mathrm{water}} (T_{k,\mathrm{in}} - T_{k,\mathrm{out}})$.
+
+En structurant l'exergie thermique sous forme de cascade, le milieu de vie extrait de multiples services de travail utile à partir du même joule d'énergie originel à mesure qu'il descend vers l'équilibre ambiant. La chaleur fatale du silicium de calcul --- que les centres de données corporatifs dépensent de l'électricité à rejeter --- devient ainsi le moteur premier de la sécurité alimentaire hivernale du Collectif.
+
+% ============================================================================
+% SECTION 4.4 : MASSE THERMIQUE DE L'ENVELOPPE DU BÂTIMENT
+% ============================================================================
+\section{Masse thermique de l'enveloppe du bâtiment et inertie à capacité localisée}
+\label{sec:th_envelope}
+
+La stabilité thermique passive constitue l'atténuateur de variété fondamental de la Couche~1. Si l'enveloppe d'un bâtiment est constituée de matériaux synthétiques légers et à faible capacité thermique, les températures intérieures oscillent brutalement au gré des caprices météorologiques extérieurs --- une vulnérabilité critique sous les blizzards et les coups de gel soudains de la vallée du Saint-Laurent ---, imposant un cyclage mécanique à haute fréquence des systèmes CVCA.
+
+\subsection{Dynamique thermique à capacité localisée}
+L'enveloppe d'un bâtiment souverain est formalisée par la physique du bâtiment à capacité localisée (\textit{lumped-capacitance}) :
+\begin{equation}
+C_{\mathrm{th}} \frac{dT_{\mathrm{indoor}}}{dt} = \frac{T_{\mathrm{ambient}}(t) - T_{\mathrm{indoor}}(t)}{R_{\mathrm{th}}} + \dot{Q}_{\mathrm{internal}} + \dot{Q}_{\mathrm{solar}}(t)
+\label{eq:lumped_capacitance_ode}
+\end{equation}
+où $R_{\mathrm{th}}$ est la résistance thermique totale de l'enveloppe ($\mathrm{K/W}$), $C_{\mathrm{th}}$ est la capacité thermique localisée totale ($\mathrm{J/K}$), $\dot{Q}_{\mathrm{internal}}$ représente la génération de chaleur métabolique et électrique, et $\dot{Q}_{\mathrm{solar}}(t)$ correspond à l'ensoleillement solaire direct capté à travers un double ou triple vitrage orienté au sud.
+
+La résistance et la capacité thermiques de l'enveloppe sont des intégrales physiques sur les matériaux structuraux :
+\begin{equation}
+R_{\mathrm{th}} = \left( \sum_{i} \frac{k_i A_i}{L_i} \right)^{-1}, \quad C_{\mathrm{th}} = \sum_{j} m_j c_{p,j} = \sum_{j} \rho_j V_j c_{p,j}
+\label{eq:r_th_c_th_definitions}
+\end{equation}
+
+\subsection{La constante de temps de relaxation thermique \texorpdfstring{($\tau_{\mathrm{th}}$)}{(tau\_th)}}
+Le temps de réponse thermique caractéristique du bâtiment est régi par la constante de temps :
+\begin{equation}
+\tau_{\mathrm{th}} = R_{\mathrm{th}} C_{\mathrm{th}}
+\label{eq:thermal_tau}
+\end{equation}
+Pour une construction conventionnelle à ossature légère en bois avec des matelas minces de laine de fibre de verre, $\tau_{\mathrm{th}} \approx 4 - 8\,\mathrm{heures}$.
+
+À l'opposé, le Nœud~0 prescrit une masse thermique interne dense --- telle que des murs structuraux en pisé damé ou des voûtes de pierre et de terre inspirées des caveaux à racines québécois, abrités à l'intérieur d'une double ossature en bois d'épinette-pin-sapin conforme à la norme \textbf{CSA~O86} et aux surcharges de neige du \textbf{Code de construction du Québec (CCQ)}. Prenons la configuration canonique de référence en pisé damé ($400\,\mathrm{mm}$ d'épaisseur, masse volumique $\rho = 2\,100\,\mathrm{kg/m^3}$, chaleur massique $c_p = 1{,}8\,\mathrm{kJ/kg\cdot K}$, conductivité thermique $k = 1{,}2\,\mathrm{W/m\cdot K}$). Pour une enceinte habitable de $100\,\mathrm{m^2}$ ceinturée par $400\,\mathrm{mm}$ de pisé damé :
+\begin{equation}
+C_{\mathrm{th}} \approx (80\,000\,\mathrm{kg}) \times (1\,800\,\mathrm{J/kg\cdot K}) = 1{,}44 \times 10^8\,\mathrm{J/K} \quad (\approx 40{,}0\,\mathrm{kWh/K})
+\label{eq:rammed_earth_c}
+\end{equation}
+Avec une isolation extérieure continue (liège expansé, ballots de paille ou béton de chanvre-chaux à haute valeur $R$) offrant $R_{\mathrm{th}} \approx 0{,}0018\,\mathrm{K/W}$, la constante de temps thermique diurne atteint :
+\begin{equation}
+\tau_{\mathrm{th}} = (0{,}0018\,\mathrm{K/W}) \times (1{,}44 \times 10^8\,\mathrm{J/K}) = 259\,200\,\mathrm{secondes} = 72{,}0\,\mathrm{heures}
+\label{eq:rammed_earth_tau_calc}
+\end{equation}
+
+\subsection{Amortissement de l'onde thermique diurne et déphasage}
+Pour des variations sinusoïdales périodiques de la température ambiante extérieure $T_{\mathrm{ambient}}(t) = \bar{T} + \Delta T_0 \cos(\omega t)$ où $\omega = \frac{2\pi}{24\,\mathrm{heures}} = 7{,}27 \times 10^{-5}\,\mathrm{rad/s}$, la diffusion thermique unidimensionnelle à travers un mur massif obéit à l'équation de champ de Fourier :
+\begin{equation}
+\frac{\partial T}{\partial t} = \alpha_{\mathrm{diff}} \frac{\partial^2 T}{\partial x^2}, \quad \alpha_{\mathrm{diff}} = \frac{k}{\rho c_p} \approx \frac{1{,}2}{(2\,100)(1\,800)} \approx 3{,}17 \times 10^{-7}\,\mathrm{m^2/s}
+\label{eq:fourier_diffusion}
+\end{equation}
+L'amplitude de l'oscillation thermique décroît exponentiellement avec la profondeur $x$, tandis que son pic subit un retard de phase temporel $\Delta t_{\mathrm{lag}}$ :
+\begin{equation}
+\Delta T(x) = \Delta T_0 \exp\left( -x \sqrt{\frac{\omega}{2 \alpha_{\mathrm{diff}}}} \right), \quad \Delta t_{\mathrm{lag}} = \frac{x}{2} \sqrt{\frac{2}{\omega \alpha_{\mathrm{diff}}}}
+\label{eq:thermal_damping_lag}
+\end{equation}
+À la profondeur $x = 0{,}40\,\mathrm{m}$ :
+\begin{equation}
+x \sqrt{\frac{\omega}{2 \alpha_{\mathrm{diff}}}} = 0{,}40 \sqrt{\frac{7{,}27 \times 10^{-5}}{2(3{,}17 \times 10^{-7})}} = 0{,}40 \sqrt{114{,}7} \approx 4{,}28
+\label{eq:thermal_damping_arg}
+\end{equation}
+\begin{equation}
+\frac{\Delta T(0{,}40\,\mathrm{m})}{\Delta T_0} = e^{-4{,}28} \approx 0{,}0138 \quad (1{,}38\,\%)
+\label{eq:damping_ratio}
+\end{equation}
+\begin{equation}
+\Delta t_{\mathrm{lag}} = \frac{4{,}28}{\omega} = \frac{4{,}28}{7{,}27 \times 10^{-5}\,\mathrm{rad/s}} \approx 58\,872\,\mathrm{secondes} \approx 16{,}3\,\mathrm{heures}
+\label{eq:phase_lag_hours}
+\end{equation}
+Une amplitude thermique diurne extérieure extrême de $25\,^\circ\mathrm{C}$ --- typique des redoux et gels brutaux de fin d'hiver au Québec --- se trouve atténuée à moins de $0{,}35\,^\circ\mathrm{C}$ sur la paroi intérieure, et la chaleur du soleil de midi atteint les espaces habités seize heures plus tard, durant les heures glaciales précédant l'aube. La masse thermique physique --- prolongée au sous-sol par des caveaux à racines en maçonnerie enterrée --- procure une atténuation passive irréprochable de la variété, avec zéro pièce mobile, zéro logiciel et zéro électricité.
+
+% ============================================================================
+% SECTION 4.5 : THERMODYNAMIQUE COMPUTATIONNELLE ET LIMITES DE LANDAUER
+% ============================================================================
+\section{Thermodynamique computationnelle : limites de Landauer et dissipation thermique du silicium}
+\label{sec:th_computation}
+
+Le calcul n'est pas une opération mathématique éthérée ; c'est un processus thermodynamique irréversible borné par la mécanique statistique.
+
+\subsection{La limite de Landauer pour le traitement irréversible de l'information}
+Rolf Landauer a établi que toute opération logiquement irréversible --- en particulier l'effacement d'un bit d'information physique, qui réinitialise un état binaire depuis une valeur inconnue $\{0, 1\}$ vers un état de référence connu $\{0\}$ --- doit dissiper une quantité minimale d'exergie thermodynamique dans son puits de chaleur ambiant \cite{landauer1961irreversibility} :
+\begin{equation}
+E_{\mathrm{bit}} \ge k_B T_0 \ln 2
+\label{eq:landauer_limit}
+\end{equation}
+où $k_B = 1{,}3806 \times 10^{-23}\,\mathrm{J/K}$ est la constante de Boltzmann et $T_0$ est la température ambiante. À la température ambiante $T_0 = 300{,}0\,\mathrm{K}$ :
+\begin{equation}
+E_{\mathrm{Landauer}} = (1{,}3806 \times 10^{-23}\,\mathrm{J/K})(300{,}0\,\mathrm{K})(0{,}69315) \approx 2{,}87 \times 10^{-21}\,\mathrm{J} \quad (\approx 0{,}0179\,\mathrm{eV})
+\label{eq:landauer_val_300k}
+\end{equation}
+Charles Bennett a démontré que le calcul logiquement réversible (tel que les portes logiques conservatives de Fredkin ou de Toffoli) peut théoriquement fonctionner sans aucune dissipation d'énergie \cite{bennett1982thermodynamics}. Toutefois, dans les microprocesseurs physiques réels, chaque cycle d'horloge et chaque mutation d'état dissipent une énergie supérieure de plusieurs ordres de grandeur à la borne de Landauer.
+
+\subsection{Dissipation physique du silicium dans la puce ARM64 RK3588}
+L'ancre de calcul du Nœud~0 repose sur $3\times$ processeurs Rockchip RK3588 gravés selon un procédé semiconducteur FinFET de $8\,\mathrm{nm}$. La dissipation de puissance dynamique $P_{\mathrm{dyn}}$ de la logique CMOS s'exprime par :
+\begin{equation}
+P_{\mathrm{dyn}} = \alpha_{\mathrm{act}} C_{\mathrm{load}} V_{dd}^2 f_{\mathrm{clk}}
+\label{eq:cmos_dynamic_power}
+\end{equation}
+où $\alpha_{\mathrm{act}}$ est le facteur d'activité des portes, $C_{\mathrm{load}}$ est la capacité parasite des grilles et des interconnexions, $V_{dd} \approx 0{,}85\,\mathrm{V}$ est la tension d'alimentation du cœur, et $f_{\mathrm{clk}} \approx 2{,}4\,\mathrm{GHz}$ est la fréquence d'horloge des cœurs Cortex-A76. La puissance totale inclut également les fuites statiques sous le seuil par effet tunnel quantique $P_{\mathrm{leak}} = V_{dd} I_{\mathrm{leak}}(T_j)$, qui croissent exponentiellement avec la température de jonction $T_j$ de la puce.
+
+À pleine charge computationnelle (exécution du consensus cryptographique local et du jumeau numérique Oasis), chaque RK3588 dissipe jusqu'à $25{,}0\,\mathrm{W}$ sur une surface active à peine égale à $110\,\mathrm{mm^2}$, produisant une densité de flux thermique localisée de :
+\begin{equation}
+q_{\mathrm{die}} = \frac{25{,}0\,\mathrm{W}}{1{,}10 \times 10^{-4}\,\mathrm{m^2}} \approx 227\,272\,\mathrm{W/m^2} \approx 22{,}7\,\mathrm{W/cm^2}
+\label{eq:die_heat_flux}
+\end{equation}
+Cette densité de flux thermique rivalise avec celle des crayons de combustible nucléaire. Si cette puissance thermique n'est pas extraite immédiatement, la température de jonction $T_j$ dépasse le plafond de bridage thermique du silicium ($85\,^\circ\mathrm{C}$), provoquant une électromigration catastrophique et une défaillance irréversible des transistors.
+
+\subsection{Modélisation de la résistance thermique et couplage hydronique}
+L'extraction de chaleur par la plaque froide hydronique est régie par le réseau de résistances thermiques :
+\begin{equation}
+T_j = T_{\mathrm{fluid}} + P_{\mathrm{chip}} \cdot \left( R_{\theta,jc} + R_{\theta,cs} + R_{\theta,sa} \right)
+\label{eq:junction_temp_network}
+\end{equation}
+où :
+\begin{itemize}
+    \item $R_{\theta,jc} \approx 0{,}35\,\mathrm{K/W}$ est la résistance thermique jonction-boîtier du silicium.
+    \item $R_{\theta,cs} \approx 0{,}12\,\mathrm{K/W}$ est la résistance du matériau d'interface thermique (TIM) à changement de phase.
+    \item $R_{\theta,sa} \approx 0{,}15\,\mathrm{K/W}$ est la résistance thermique convective entre les microcanaux de cuivre et l'eau en circulation à $2{,}0\,\mathrm{L/min}$.
+\end{itemize}
+La résistance thermique totale vaut $R_{\theta,\mathrm{total}} = 0{,}35 + 0{,}12 + 0{,}15 = 0{,}62\,\mathrm{K/W}$. À $P_{\mathrm{chip}} = 25{,}0\,\mathrm{W}$ :
+\begin{equation}
+\Delta T_{\mathrm{die}} = P_{\mathrm{chip}} R_{\theta,\mathrm{total}} = (25{,}0\,\mathrm{W})(0{,}62\,\mathrm{K/W}) = 15{,}5\,^\circ\mathrm{C}
+\label{eq:die_temp_rise}
+\end{equation}
+Avec un fluide caloporteur entrant à $45{,}0\,^\circ\mathrm{C}$, la puce fonctionne à $T_j = 45{,}0 + 15{,}5 = 60{,}5\,^\circ\mathrm{C}$, confortablement sous le plafond de $85\,^\circ\mathrm{C}$, tout en exportant une eau à $55\,^\circ\mathrm{C}$ directement vers l'Étage~0 de la cascade d'exergie thermique.
+
+% ============================================================================
+% SECTION 4.6 : ÉPURATION DES TOKÉNOMIQUES ET COMPTABILITÉ CONVIVIALE
+% ============================================================================
+\section{Épuration des tokénomiques et de la facturation à l'exergie exacte : comptabilité physique conviviale}
+\label{sec:th_purge_tokenomics}
+
+Dans les itérations préliminaires de La Pile Souveraine, la thermodynamique computationnelle avait été récupérée par une rhétorique économique spéculative. Des ébauches de conception avaient introduit des «~jetons de valeur~» (\textit{Value Tokens}), des décotes dynamiques en jetons et une dystopique «~facturation à l'exergie exacte~», soumettant les résident(e)s à un micro-comptage en temps réel qui leur infligeait des amendes en jetons cryptographiques s'ils ouvraient une fenêtre ou cuisinaient durant les heures de pointe du réseau.
+
+La Pile Souveraine répudie et épure catégoriquement ce taylorisme cybernétique :
+\begin{enumerate}
+    \item \textbf{Élimination des jetons de valeur de la Couche~1 :} Les lois de la physique n'exécutent pas de registres monétaires. Un thermocouple enregistre des kelvins ; un ampèremètre enregistre des ampères. La comptabilité économique appartient strictement à la Couche~3 (via les Canaux bilatéraux à somme nulle dans Le Grand Livre Thermodynamique) et à la Couche~6 (l'Agora). Injecter de la frappe de jetons spéculatifs dans les équations physiques de la Couche~1 constitue une violation architecturale.
+    \item \textbf{Abolition des amendes de facturation à l'exergie exacte :} Les sanctuaires de vie domestique doivent demeurer des espaces de paix, de dignité humaine et de convivialité. Remplacer les monopoles des services publics corporatifs par une surveillance algorithmique à micro-amendes ne constitue pas une libération ; c'est une servitude numérique. En vertu des principes de \textbf{Technologie Calme} de Mark Weiser, les capteurs environnementaux doivent se retirer à la périphérie ambiante.
+    \item \textbf{Unités physiques conviviales et métrologie SI canonique en virgule fixe :} La comptabilité de l'énergie physique et de la matière est maintenue strictement en unités SI infalsifiables --- représentées dans les Couches~2, 3 et~4 sous forme d'entiers 64 bits en virgule fixe : microjoules ($\mu\mathrm{J}$), milliwatts ($\mathrm{mW}$), millikelvins ($\mathrm{mK}$), milligrammes ($\mathrm{mg}$), millimètres ($\mathrm{mm}$), millilitres ($\mathrm{mL}$), centibels ($\mathrm{cB}$), millisecondes ($\mathrm{ms}$) et \textbf{Points de base ($\mathrm{bp}$)} (Invariant \textbf{CCI-6}). L'entretien communautaire interne au sein du Collectif est gouverné par les principes de conception des communs d'Elinor Ostrom et par la \textbf{Corvée} collective d'entraide, jamais par des enchères de jetons.
+\end{enumerate}
+
+\subsection{Exergie intrinsèque thermodynamique et coût de remplacement écologique \texorpdfstring{($\lambda_{\mathrm{ERC}}$)}{(lambda\_ERC)}}
+\label{subsec:th_erc_modular_convergence}
+Pourquoi les marchés hérités de la Couche~7 multiplient-ils quinze formats de contenants incompatibles, des agrafes de plastique sur mesure, des traîneaux de batteries propriétaires et des pièces de rechange non interchangeables ? Dans un marché capitaliste, la fragmentation géométrique artificielle est rentable parce que le fabricant externalise vers la biosphère les coûts thermodynamiques d'élimination du berceau à la tombe tout en capturant une rente de monopole sur les pièces de remplacement (Dialogue~D8).
+
+Lorsque La Pile Souveraine évalue des outils physiques et des contenants, la Couche~3 (\texttt{col-storaged}) chiffre le \textbf{Coût de remplacement écologique ($\lambda_{\mathrm{ERC}}$)} sur l'ensemble du cycle de vie de chaque composant physique $c$ directement en microjoules canoniques ($\mu\mathrm{J}$) d'exergie thermodynamique intrinsèque (et en microgrammes $\mu\mathrm{g}$ d'épuisement de minéraux critiques) :
+\begin{equation}
+\lambda_{\mathrm{ERC}}(c) = E_{\mathrm{embodied}}(c) + E_{\mathrm{transport}}(c) + \frac{E_{\mathrm{retooling\_amortized}}(c)}{N_{\mathrm{reuse\_cycles}}(c)} - E_{\mathrm{recoverable\_stock}}(c) \quad (\mu\mathrm{J})
+\label{eq:thermodynamic_erc_lifecycle}
+\end{equation}
+où $E_{\mathrm{embodied}}(c) = \int \dot{B}_{\mathrm{in}}\,dt$ représente l'exergie cumulée totale dépensée pour l'extraction minière, la fonderie, l'usinage ou le moulage du composant, $E_{\mathrm{retooling\_amortized}}(c)$ est l'exergie de fabrication des matrices et moules amortie sur $N_{\mathrm{reuse\_cycles}}(c)$ cycles opérationnels, et $E_{\mathrm{recoverable\_stock}}(c)$ correspond à l'exergie matière en boucle fermée récupérée en fin de vie.
+
+L'équation~\eqref{eq:thermodynamic_erc_lifecycle} révèle deux conséquences physiques profondes :
+\begin{itemize}
+    \item \textbf{La pénalité thermodynamique de l'obsolescence programmée :} Lorsqu'un appareil de Couche~7 récupéré au Stade~I (par exemple un électroménager trouvé sur \textit{Kijiji} ou \textit{Marketplace Montréal}) renferme une carte électronique noyée dans la résine ou un boîtier soudé par ultrasons qui contraint à jeter tout un sous-ensemble de $15\,\mathrm{kg}$ à cause d'un joint d'étanchéité de $2\,\mathrm{g}$ ($N_{\mathrm{reuse\_cycles}} \to 1$, $E_{\mathrm{recoverable\_stock}} \to 0$), $\lambda_{\mathrm{ERC}}(c)$ bondit de $5\times\text{--}20\times$. À l'inverse, lorsque les Gardien(ne)s d'un noyau du Collectif réalisent une \textbf{modernisation hybride de Stade~II fondée sur le droit à la réparation} --- en conservant le châssis en fonte de $400\,\mathrm{kg}$ d'un four commercial montréalais ou d'un tour d'usinage récupéré tout en remplaçant sa carte de commande verrouillée par un contrôleur ouvert ESP32-S3/RISC-V de Couche~2 ---, ce sont des centaines de mégajoules ($10^{14}\,\mu\mathrm{J}$) d'exergie de fonderie intrinsèque (\texttt{rescued\_chassis\_embodied\_exergy\_uj}) qui sont arrachées à la ferraille prématurée.
+    \item \textbf{Convergence émergente vers une géométrie modulaire ouverte :} Un bac normalisé en acier inoxydable \textbf{Gastronorm GN~1/1} ($530 \times 325\,\mathrm{mm}$), une caisse modulaire \textbf{ISO $600 \times 400\,\mathrm{mm}$} ou un boulon métrique ISO \textbf{M6}/\textbf{M8} s'adaptent sans modification à des centaines de fours, de supports de caveaux à racines, de triporteurs utilitaires montréalais et de gabarits d'atelier à travers les 25 scénarios du Collectif, propulsant $N_{\mathrm{reuse\_cycles}} \to 10^4$ et minimisant $\lambda_{\mathrm{ERC}}$ par cycle. Puisque le solveur à réseaux de Petri de la Couche~4 minimise l'exergie totale des trajectoires $\sum(E_{\mathrm{direct}} + \lambda_{\mathrm{ERC}})$ et que la Couche~6 classe les plans ouverts de franchises selon leur preuve empirique \texttt{collective:thermodynamicProof}, les nœuds indépendants convergent volontairement vers les normes métriques et Gastronorm ouvertes par pure descente de gradient thermodynamique --- sans qu'aucun ministère bureaucratique de normalisation n'ait à intervenir.
+\end{itemize}
+
+\subsection{Entropie biologique périssable (\textit{Le Garde-Manger}) contre usure cyclique durable (\textit{L'Atelier}) et couplage thermique d'enveloppe}
+\label{subsec:th_pantry_vs_workshop_enveloping}
+À l'échelle macroscopique d'un milieu de vie souverain, la génération d'entropie selon le deuxième principe scinde les inventaires domestiques et de guildes en deux régimes thermodynamiques distincts (Dialogues~D4, D5 et D6, Invariant \textbf{CCI-3}) :
+\begin{enumerate}
+    \item \textbf{Entropie biologique périssable (Régime de la lentille \textit{Le Garde-Manger}) :} Les denrées alimentaires, les produits laitiers, la verdure fraîche et les réactifs cliniques subissent une dégradation biochimique continue et irréversible dictée par l'agitation thermique ambiante $T(t)$ (mesurée en millikelvins, $\mathrm{mK}$). Même sans être touché, un lot de stock périssable perd sa durée de vie résiduelle ($\tau_{\mathrm{TTL}}$ en millisecondes, $\mathrm{ms}$) selon l'intégrale de risque de dégradation d'Arrhenius intégrée en température :
+    \begin{equation}
+    \Lambda_{\mathrm{spoilage}}(t) = \int_{t_0}^{t} A_{\mathrm{bio}} \exp\left( -\frac{E_a}{R \cdot T_{\mathrm{mK}}(\tau) \cdot 10^{-3}} \right) d\tau
+    \label{eq:pantry_arrhenius_ttl_integral}
+    \end{equation}
+    Le maintien de la chaîne de froid entre $275\,150\,\mathrm{mK}$ et $277\,150\,\mathrm{mK}$ ($2{,}0\,^\circ\mathrm{C}\text{--}4{,}0\,^\circ\mathrm{C}$), facilité au Québec par l'inertie thermique souterraine des \textbf{caveaux à racines} et par les chambres froides tamponnées par thermopompes $\mathrm{R290}$, ralentit exponentiellement $\Lambda_{\mathrm{spoilage}}(t)$. En Couche~6, la lentille d'application \textit{Le Garde-Manger} suit cette courbe continue d'entropie biologique pour émettre des baux éphémères d'intention de cueillette à expiration automatique et des offres de surplus entre voisin(e)s et Gardien(ne)s avant péremption --- absorbant les détours spontanés de fin de semaine sans aucune surveillance d'agenda.
+
+    \item \textbf{Cycles mécaniques durables (Régime de la lentille \textit{L'Atelier}) :} À l'inverse, les attaches métalliques, les outils à main et les charpentes de fours possèdent des énergies d'activation $E_a \gg k_B T_{\mathrm{ambient}}$, ce qui rend leur dégradation calendaire à température ambiante pratiquement nulle. Leur production d'entropie est régie strictement par les cycles discrets de travail mécanique et thermique ($\Delta S_{\mathrm{gen}} = \oint \frac{\delta W_{\mathrm{friction}}}{T}$), suivis par la lentille \textit{L'Atelier} via des compteurs de cycles d'utilisation et des baux de garde.
+\end{enumerate}
+
+Enfin, lorsque plusieurs nœuds de Couche~5 chevauchants partagent une même enveloppe bâtie --- par exemple une lentille \textit{La Boulangerie / Le Foyer} au rez-de-chaussée d'un duplex ou bâtiment coopératif montréalais exploitant des fours à $503\,150\,\mathrm{mK}$ ($230\,^\circ\mathrm{C}$), un cabinet de serveurs du \textit{Scénario Zéro} rejetant $450\,000\,\mathrm{mW}$ de chaleur informatique continue, et une aile résidentielle ou pouponnière exigeant un confort de $294\,150\,\mathrm{mK}$ ($21\,^\circ\mathrm{C}$) ---, leurs flux de chaleur fatale se couplent à travers les cloisons intérieures et les plénums partagés :
+\begin{equation}
+C_{\mathrm{th},k} \frac{dT_k}{dt} = \sum_{j \in \mathcal{N}(k)} \frac{T_j(t) - T_k(t)}{R_{\mathrm{th},jk}} + \dot{Q}_{\mathrm{process},k}(t) - \dot{Q}_{\mathrm{hydronic\_capture},k}(t)
+\label{eq:enveloping_node_thermal_coupling}
+\end{equation}
+L'\textbf{Hyperviseur de nœud enveloppant}, agissant de manière aveugle au domaine applicatif, applique un plafond strict d'échappement thermique de frontière $\Delta T_{\mathrm{exhaust}} \le \Delta T_{\mathrm{lease\_max}}$ (par exemple $+2\,000\,\mathrm{mK}$ pour un cabinet de serveurs ou $+3\,000\,\mathrm{mK}$ à travers une cloison mitoyenne), contraignant les nœuds enfants à haute dissipation thermique à dérouter au moins $8\,000\,\mathrm{bp}$ ($80\,\%$) de leur dissipation thermique directement vers les Étages~0 et~1 de la cascade d'exergie thermique hydronique plutôt que de surchauffer les pièces adjacentes.
+
+% ============================================================================
+% SECTION 4.7 : PYROLYSE DE LA BIOMASSE ET CORNUES AUTOTHERMIQUES
+% ============================================================================
+\section{Pyrolyse de la biomasse, combustion du gaz de synthèse et cornues autothermiques}
+\label{sec:th_pyrolysis}
+
+Sous les climats nordiques rigoureux comme celui du bassin du Saint-Laurent et de Montréal, où l'ensoleillement hivernal chute de plus de $70\,\%$ entre novembre et janvier tandis que le mercure plonge à $-25\,^\circ\mathrm{C}$ ($248\,150\,\mathrm{mK}$, $-35\,^\circ\mathrm{C}$ en refroidissement éolien), l'exergie thermique doit être complétée par la conversion thermochimique du bois de taillis biogénique local --- notamment l'érable, le bouleau jaune (merisier) et le saule à courte rotation issus des boisés aménagés du \textit{Scénario Eta}. Cependant, la combustion ouverte et non maîtrisée de biomasse humide constitue un désastre entropique.
+
+\subsection{La pénalité d'humidité et la combustion nette négative}
+Le bois vert fraîchement abattu présente souvent une teneur en humidité $M_w \ge 50\,\%$ sur base humide. Avant que l'oxydation exothermique de la cellulose et de la lignine ne puisse libérer une exergie thermique utile, toute l'eau liée doit être portée au point d'ébullition et vaporisée en vapeur d'eau. L'énergie thermique parasite drainée par la vaporisation de l'humidité est :
+\begin{equation}
+Q_{\mathrm{vaporize}} = m_{\mathrm{H_2O}} \left[ c_{p,\mathrm{water}} (100\,^\circ\mathrm{C} - T_0) + L_v \right]
+\label{eq:moisture_penalty_calc}
+\end{equation}
+où $L_v \approx 2\,260\,\mathrm{kJ/kg}$ est la chaleur latente de vaporisation de l'eau et $c_{p,\mathrm{water}} = 4{,}184\,\mathrm{kJ/kg\cdot K}$.
+
+Pour une biomasse affichant $55\,\%$ d'humidité, la chaleur latente requise pour évaporer l'eau excède le pouvoir calorifique inférieur (PCI) du bois, abaissant la température de flamme sous le seuil d'ignition des suies ($T_{\mathrm{flame}} < 600\,^\circ\mathrm{C}$), engendrant une fumée chargée de créosote toxique et détruisant l'exergie. La Pile Souveraine prescrit un séchage en séchoir solaire passif (construit en bois local conforme aux exigences de la norme \textbf{CSA~O86} et du \textbf{CCQ}) déshydratant le bois de taillis jusqu'à $M_w \le 15\,\%$ avant tout traitement thermochimique.
+
+\subsection{Pyrolyse en cornue autothermique et combustion du gaz de synthèse}
+Pour extraire de la chaleur à haute qualité exergétique tout en séquestrant du carbone récalcitrant, le Nœud~0 intègre une \textbf{cornue à biochar autothermique}. La cornue fonctionne par séparation thermique en deux temps :
+\begin{enumerate}
+    \item \textbf{Chambre de pyrolyse primaire ($450\,^\circ\mathrm{C}\text{--}550\,^\circ\mathrm{C}$) :} La biomasse sèche (érable, bouleau jaune ou saule) est chauffée dans un cylindre étanche appauvri en oxygène, subissant un craquage thermique endothermique et légèrement exothermique :
+    \begin{equation}
+    \mathrm{C_6H_{10}O_5}_{(s)} \xrightarrow{\Delta} \text{Biochar}_{(s)} + \text{Syngas}_{(g)} \left(\mathrm{CO}, \mathrm{H_2}, \mathrm{CH_4}, \mathrm{CO_2}\right) + \text{Vapeurs de bio-huile}_{(g)}
+    \label{eq:pyrolysis_stoichiometry}
+    \end{equation}
+    Les gaz d'hydrocarbures volatils et le gaz de synthèse (\textit{syngas}) sont expulsés par la pression de vapeur interne.
+
+    \item \textbf{Post-combustion cyclonique du gaz de synthèse ($>950\,^\circ\mathrm{C}$) :} Le gaz de synthèse chaud et volatil est injecté tangentiellement dans une chambre de combustion cyclonique réfractaire isolée, alimentée en air secondaire préchauffé. Opérant au-dessus de $950\,^\circ\mathrm{C}$ avec un temps de séjour gazeux $\tau_{\mathrm{res}} > 2{,}0\,\mathrm{secondes}$, la totalité des hydrocarbures aromatiques polycycliques cancérogènes (goudrons) est craquée et oxydée proprement :
+    \begin{equation}
+    2\mathrm{CO} + \mathrm{O_2} \to 2\mathrm{CO_2}, \quad 2\mathrm{H_2} + \mathrm{O_2} \to 2\mathrm{H_2O}, \quad \mathrm{CH_4} + 2\mathrm{O_2} \to \mathrm{CO_2} + 2\mathrm{H_2O}
+    \label{eq:syngas_combustion_rxns}
+    \end{equation}
+    La combustion s'effectue totalement sans fumée et sans émission de particules fines.
+\end{enumerate}
+
+\subsection{Double sortie exergétique : chaleur hydronique et biochar pour les sols}
+La cornue autothermique produit deux actifs souverains distincts de haute valeur :
+\begin{itemize}
+    \item \textbf{Exergie hydronique à haute température :} Les gaz de combustion propres traversent un économiseur de fumées en acier inoxydable, portant l'eau à $85\,^\circ\mathrm{C}$ pour charger des ballons tampons isolés à stratification thermique alimentant l'Étage~0 de la cascade thermique à 4 étages.
+    \item \textbf{Biochar agricole récalcitrant :} Le résidu solide de carbone représente $>35\,\%$ de la masse sèche initiale de biomasse. Il forme un réseau polyaromatique microporeux de carbone (surface spécifique $>350\,\mathrm{m^2/g}$). Une fois éteint par trempe et inoculé par des thés de compost microbiens, il est incorporé aux couches arables agricoles et aux planches de serres nordiques, créant un puits de carbone irréversible sur plusieurs siècles qui accroît la capacité de rétention en eau et la capacité d'échange cationique (CEC) des sols.
+\end{itemize}
+
+% ============================================================================
+% SECTION 4.8 : AUTOPOÏÈSE ET CLÔTURE BIOPHYSIQUE
+% ============================================================================
+\section{Autopoïèse et clôture biophysique du Nœud Souverain}
+\label{sec:th_autopoiesis}
+
+L'objectif ultime de l'ingénierie de Couche~1 est la réalisation de l'\textbf{autopoïèse} thermodynamique --- la capacité d'un organisme ou d'un établissement humain à régénérer et à maintenir continuellement sa propre organisation physique grâce à des cycles métaboliques autonomes \cite{maturana1980autopoiesis}.
+
+\subsection{Le critère de clôture thermodynamique}
+Un nœud souverain atteint l'autopoïèse thermodynamique lorsque son taux interne de génération d'entropie irréversible $\dot{S}_{\mathrm{gen}}$ est intégralement compensé par le flux net d'entropie négative extrait de son environnement biorégional local :
+\begin{equation}
+\frac{dS_{\mathrm{node}}}{dt} = \dot{S}_{\mathrm{gen}} + \dot{S}_{\mathrm{flux}} \le 0
+\label{eq:autopoiesis_condition}
+\end{equation}
+où le flux de récolte exergétique satisfait :
+\begin{equation}
+-\dot{S}_{\mathrm{flux}} = \frac{\dot{B}_{\mathrm{harvested}}}{T_0} \ge \dot{S}_{\mathrm{gen}}
+\label{eq:negentropy_harvest_target}
+\end{equation}
+
+Lorsque l'équation~\eqref{eq:negentropy_harvest_target} est satisfaite grâce à l'intégration du microréseau $48\,\mathrm{V}$ CC, du banc de stockage par batterie $\mathrm{LiFePO}_4$ 16S (protégé thermiquement au-dessus du point de congélation en complément des armoires extérieures Sodium-ion), des thermopompes $\mathrm{R290}$ grand froid, de la cascade d'exergie thermique à 4 étages et de la masse thermique de pisé ou de caveaux à racines protégée sous enveloppe \textbf{CSA~O86} / \textbf{CCQ}, le nœud atteint le \textbf{découplage biophysique}. Il ne dépend plus des subventions extractives, des réseaux de combustibles fossiles ni des monnaies fiduciaires adossées à la dette de l'État hérité.
+
+Enraciné dans la vérité physique implacable du deuxième principe de la thermodynamique, le milieu de vie souverain s'érige tel une structure dissipative durable --- un îlot de néguentropie vivante, de dignité humaine et de liberté technologique.

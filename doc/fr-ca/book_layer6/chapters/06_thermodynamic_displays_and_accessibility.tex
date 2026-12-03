@@ -1,0 +1,175 @@
+\chapter{Physique thermodynamique des afficheurs, modalités sans écran et accessibilité radicale}
+\label{ch:thermodynamic-accessibility}
+
+\epigraph{La justice par le design repense les processus de conception, place au centre les personnes habituellement marginalisées par le design et mobilise des pratiques collaboratives et créatives pour relever les défis les plus profonds de nos communautés.}{---\textcite{costanzachock2020design}, \textit{Design Justice}}
+
+Au chapitre~\ref{ch:edge-llms}, nous avons borné l'empreinte exergétique et sécuritaire des modèles de langage locaux sur silicium réemployé. Pourtant, le calcul sur silicium ne représente que la moitié du budget physique d'interface. Chaque pixel allumé dans un atelier, chaque trame radio émise d'un bout à l'autre d'un jardin collectif et chaque cible tactile rendue sur une dalle de verre consomment des microjoules réels sur le micro-réseau solaire-batteries de la communauté, tout en imposant des exigences sensorielles, motrices et visuelles réelles aux corps humains \parencite{georgescu1971,fitts1954information,w3c2023wcag}.
+
+Les logiciels grand public conventionnels traitent un téléphone intelligent OLED à rafraîchissement élevé allumé en permanence, une vue sans déficience, une motricité fine à deux pouces et une connectivité infonuagique continue comme des prérequis universels de la participation civique. La Couche~6 rejette ces quatre postulats. Dans un milieu de vie intergénérationnel vivant --- regroupant des nourrissons et des parents épuisés protégés par le cocon post-partum (scénario~\texttt{Delta}), des apprentis portant d'épais gants de soudage (scénario~\texttt{Theta}), des aînés atteints de dégénérescence maculaire ou de tremblements (scénario~\texttt{Phi}), des gardiens et gardiennes neurodivergents sensibles au scintillement visuel (scénario~\texttt{Tau}), des voisins rassemblés pour une soirée de musique acoustique sans médiation numérique (scénario~\texttt{Lambda}) et des îlots entiers traversant un démarrage autonome de $72$~heures sur micro-réseau îloté lors d'une tempête de verglas hivernale à $-25\,^\circ\mathrm{C}$ évoquant le Grand Verglas de 1998 (scénario~\texttt{Upsilon}) ---, la souveraineté exige une \textbf{sobriété thermodynamique des afficheurs}, une \textbf{participation de plein droit sans écran}, des \textbf{espaces non médiatisés imposés cryptographiquement} et une \textbf{ergonomie universelle WCAG~2.2 niveau~AAA}.
+
+\section{La thermodynamique des pixels, des radios et des surfaces tangibles}
+\label{sec:display-thermodynamics}
+
+\subsection{Afficheurs émissifs c.\ papier électronique électrophorétique bistable et NFC passif}
+
+Une tablette LCD ou OLED émissive de $60\text{--}120\,\mathrm{Hz}$ tire continuellement de $1\,800$ à $4\,500\,\mathrm{mW}$ dès que son rétroéclairage ou ses diodes organiques demeurent actifs --- consommant de $6{,}48 \times 10^{9}$ à $1{,}62 \times 10^{10}\,\mu\mathrm{J}$ par heure uniquement pour afficher une recette statique ou une nomenclature d'atelier. Sur vingt tablettes de poste laissées allumées $12\,\mathrm{heures}$ par jour pendant un sombre mois de décembre à Montréal Grise sous ciel couvert et froid extrême --- alors que les cellules lithium-fer-phosphate (\texttt{LiFePO4}) sont matériellement verrouillées contre la charge sous $\le 0{,}0\,^\circ\mathrm{C}$ et relayées par des bancs sodium-ion et des thermopompes \texttt{R290} ---, les seuls écrans émissifs engloutiraient $1{,}9\text{--}3{,}9\,\mathrm{MJ/jour}$ ($530\text{--}1\,080\,\mathrm{Wh/jour}$) de précieuse réserve sur batterie sans même mijoter une seule marmite de soupe aux pois jaunes.
+
+Les afficheurs électrophorétiques \textbf{E-Ink bistables} inversent cette équation thermodynamique \parencite{weiser1996calm}. Des microcapsules chargées de dioxyde de titane et de noir de carbone conservent indéfiniment leur réflectance optique à une \textbf{puissance statique rigoureusement nulle ($0\,\mathrm{mW}$)} une fois commutées, ne consommant qu'une brève impulsion de $180\text{--}420\,\mathrm{mJ}$ ($180\,000\text{--}420\,000\,\mu\mathrm{J}$) lors d'un changement de page. Jumelés à des étiquettes passives de communication en champ proche (\texttt{NFC}) ISO/IEC~14443 intégrées dans les couvercles de gamelles thermiques en inox, les bocaux de semences et les jetons d'outillage en laiton (récupération inductive sans pile de $0\,\mathrm{mW}$ à portée $\le 40\,\mathrm{mm}$) \parencite{ishii1997tangible}, un poste d'atelier ou de foyer de la Constellation fonctionne pendant des semaines sur des milliwatts-heures plutôt que sur des kilowatts-heures.
+
+\begin{table}[htbp]
+\centering
+\caption{Puissance thermodynamique, budget exergétique et palier de survie en démarrage autonome à travers les surfaces de la Constellation en Couche~6}
+\label{tab:ch6-display-exergy}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrl@{}}
+\toprule
+\textbf{Surface / modalité de la Constellation} & \textbf{Maintien statique (\texttt{mW})} & \textbf{Impulsion de mise à jour (\texttt{uJ})} & \textbf{Budget sur 24\,h (\texttt{uJ})} & \textbf{Politique de délestage selon le SoC du micro-réseau} \\
+\midrule
+Poste de bureau multipanneaux CAO \& traités & $18\,000\text{--}65\,000$ & Continu $60\,\mathrm{Hz}$ & $\ge 2{,}6 \times 10^{11}$ & Suspendu en premier sous \texttt{SoC < 5500 bp} \\
+Ardoise personnelle émissive OLED/LCD & $1\,800\text{--}4\,200$ & Trame continue & $2{,}5 \times 10^{10}$ & Mise en veille auto / thème sombre sous \texttt{3500 bp} \\
+Tableau E-Ink bistable 1~bit / 16~gris & $0$ & $240\,000\text{ / basculement}$ & $1{,}44 \times 10^{7}$ ($60$ basculements) & Actif jusqu'à \texttt{SoC = 500 bp} en démarrage autonome \\
+Téléavertisseur d'urgence LoRa / Reticulum & $12$ (cycle RX) & $85\,000\text{ / paquet}$ & $1{,}04 \times 10^{9}$ & Bus protégé sécurité des personnes palier~1 (\texttt{Chi}/\texttt{Upsilon}) \\
+Étiquette passive NFC ISO 14443 outil/bac & $0$ & $0$ (inductif) & $0$ & Fonctionnement indéfini sans pile \\
+Fiche de suivi / bulletin papier QR/OCR & $0$ & Encre/presse unique & $0$ (après impression) & Fonctionne à \texttt{0\%} d'électricité réseau \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{Délestage des afficheurs en démarrage autonome de 72~heures (\texttt{Scénario Upsilon})}
+
+Le tableau~\ref{tab:ch6-display-exergy} régit directement la \textbf{machine à états automatique de délestage exergétique des afficheurs} au sein de \texttt{col-gatewayd}. À mesure que l'état de charge du micro-réseau local (\texttt{SoC\_bp}, remonté en points de base depuis les shunts du BMS de Couche~2 via la Couche~3) décroît lors de journées sans soleil ou d'un îlotage par rapport au réseau d'Hydro-Québec :
+\begin{itemize}
+    \item \textbf{Palier A (\texttt{SoC >= 5500 bp}) :} Disponibilité complète de la Constellation, incluant les postes de bureau multipanneaux CAO/traités et l'assistance locale par LLM de rédaction.
+    \item \textbf{Palier B (\texttt{3500 bp <= SoC < 5500 bp}) :} Les postes GPU de bureau à forte consommation se suspendent après sauvegarde de session ; les clients web émissifs de la Constellation basculent automatiquement vers des palettes sombres économes en énergie à haut contraste et allongent les intervalles de mise à jour différentielle en arrière-plan.
+    \item \textbf{Palier C (\texttt{1500 bp <= SoC < 3500 bp}) :} La génération locale de jetons par LLM s'efface proprement au profit de formulaires SHACL structurés ; les panneaux E-Ink de poste passent à des rafraîchissements partiels regroupés toutes les $15$~minutes.
+    \item \textbf{Palier D (\texttt{SoC < 1500 bp}, survie en démarrage autonome de 72~heures) :} Seuls les tableaux E-Ink 1~bit de poste, les téléavertisseurs d'urgence LoRa/Reticulum, les lectures NFC passives et les fiches de suivi de lot imprimées sur papier demeurent actifs, réservant strictement les microjoules de batterie à la réfrigération de l'insuline et des vaccins, aux pompes UV d'eau potable et au triage clinique des urgences locales.
+\end{itemize}
+
+\subsection{Surfaces E-Ink calmes et terminaux d'atelier pour la Libération Zero-Stat}
+\label{subsec:eink-zero-stat-liberation}
+
+Les tableaux E-Ink bistables et les étiquettes NFC passives font bien plus qu'économiser des microjoules de batterie : ils ancrent matériellement la \textbf{Libération Zero-Stat} (\textbf{Loi~5 / \texttt{CCI-6}}) dans la cuisine, le garde-manger et l'atelier. Parce qu'un panneau électrophorétique se rafraîchit par changements de page discrets et calmes ($0\,\mathrm{mW}$ en maintien statique) plutôt qu'en diffusant des animations à $120\,\mathrm{Hz}$, il ne peut héberger ni fils de défilement infini addictifs, ni écussons clignotants de récompense à ratio variable, ni fausses barres de jeu de rôle du type «~$+25\,\%$ de vitesse du four~».
+
+Sur un terminal E-Ink fixé de la \textit{Lentille de l'Atelier} à côté d'un tour hybride Droit à la réparation de Stade~II, ou sur un afficheur E-Ink de la \textit{Lentille du Garde-Manger} posé sur la porte d'un caveau à racines ou d'une chambre froide, la boucle d'interaction physique est volontairement bornée à \textbf{moins de $30$~secondes} :
+\begin{enumerate}
+    \item \textbf{Effleurer l'étiquette NFC passive ($< 1\,\mathrm{s}$) :} Le gardien ou la gardienne approche un jeton d'outil en laiton, un couvercle en inox de gamelle thermique (ou bac Gastronorm GN~1/1) ou son insigne matériel personnel du lecteur inductif de la station.
+    \item \textbf{Consulter la Relecture stationnaire SI + localisée ($3\text{--}8\,\mathrm{s}$) :} L'écran bistable bascule une seule fois pour afficher les paramètres exacts de la tâche ou du bail --- par exemple l'indice d'usure de l'outil (\texttt{1\,850 bp}, prochain remplacement métrique de roulement en 5~minutes dans $60\,\mathrm{h}$), l'état d'aptitude d'apprenti à double clé du Pilier~II ou le plafond acoustique actif du N\oe{}ud enveloppant (\texttt{8\,500 cB / 85,0 dBA} en fenêtre diurne).
+    \item \textbf{Maintenir le bouton matériel $500\,\mathrm{ms}$ et revenir au métier ($< 15\,\mathrm{s}$ au total) :} Appuyer sur le bouton de confirmation \texttt{ATECC608A} du boîtier signe le bail de garde ou l'achèvement d'étape et ramène l'écran E-Ink à une veille passive de $0\,\mathrm{mW}$, rendant immédiatement la personne gardienne à l'artisanat physique et à la conversation sans surveillance.
+\end{enumerate}
+
+\section{Participation sans écran et espaces cryptographiquement non médiatisés}
+\label{sec:screenless-unmediated}
+
+\subsection{Quatre modalités civiques sans écran de premier ordre}
+
+Un engagement constitutionnel fondateur du tome~1 (chapitre~7) énonce que \textbf{nulle personne ne peut jamais être exclue de l'alimentation, de la garde du travail ou du vote démocratique parce qu'elle n'aime pas, ne peut pas lire ou choisit de ne pas porter un écran numérique} \parencite{illich1973,costanzachock2020design}. La Couche~6 implémente donc quatre modalités sans écran de premier ordre comme pairs natifs au sein de la Surface sémantique uniforme :
+
+\begin{enumerate}
+    \item \textbf{Fiches de suivi de lot imprimables sur papier QR/OCR :} Dans les boulangeries enfarinées, les serres et cabanons de jardin humides et les fonderies de bronze en fusion où les écrans tactiles capacitifs échouent, \texttt{col-commonsd} restitue toute recette de flux de Couche~4 ou liste de contrôle sous forme d'une fiche papier propre à haut contraste portant un en-tête déterministe repère fiduciaire + QR (\texttt{Workflow\_CID}, \texttt{BlindedClaimHandle} et cases à cocher en virgule fixe). Les gardiens notent les achèvements ou relevés entiers manuscrits avec un simple crayon à mine ; un passage unique de la feuille à une station optique d'entrée compile les marques en une carte de Relecture déterministe prête pour la signature matérielle.
+    \item \textbf{Bulletins d'assemblée sur papier marqués à la main et vérifiables :} Chaque comité tiré au sort de Couche~5, amendement constitutionnel et élection de guilde génère des bulletins papier imprimables dotés de codes de suivi cryptographiques non reliables de style Helios \parencite{adida2008helios,juels2005coercion}. Les votants cochent le papier dans des isoloirs privés, conservent leur talon détachable de suivi pour vérifier l'inclusion au tableau d'affichage public et déposent le bulletin physique dans une urne d'audit scellée --- garantissant une vérité terrain $100\,\%$ recomptable sur papier même si chaque ordinateur de la parcelle était détruit.
+    \item \textbf{Boucles vocales locales hors ligne avec confirmation tactile :} Pour les artisans dont les yeux sont occupés, les aînés et les gardiens aveugles, une boucle locale hors ligne de reconnaissance et synthèse vocales (\texttt{STT/TTS}) s'exécutant localement sur \texttt{col-commonsd} --- en français québécois naturel conforme à la \texttt{Loi~101 / Loi~96}, ainsi que dans les langues autochtones et communautaires ratifiées --- énonce les rondes domestiques en attente et relit mot à mot les intentions JSON-LD compilées par conduction osseuse ou haut-parleur local. Point critique : \textbf{la voix seule ne signe jamais} ; l'engagement exige d'appuyer et de maintenir un bouton matériel tactile physique pendant $500\,\mathrm{ms}$ (\texttt{ATECC608A}) une fois la relecture vocale terminée.
+    \item \textbf{Commandes mécaniques en laiton rouge et transcription assistée par procuration :} Chaque vanne critique, registre de four et verrou de porte de sanctuaire associe l'actionnement numérique à une \textbf{Commande manuelle en laiton rouge} surveillée par un interrupteur de fin de course qui remonte fidèlement l'état physique réel vers la Couche~2 sans permission logicielle. De même, un voisin ou une voisine préférant la parole humaine directe peut dicter une intention à un scribe pair (\texttt{proxy:transcribe}), tout en signant uniquement avec son propre jeton matériel personnel afin que la garde des clés ne soit jamais déléguée.
+\end{enumerate}
+
+\subsection{Espaces non médiatisés : le coupe-circuit civique attesté par matériel}
+
+L'informatique conviviale exige de savoir où le calcul doit s'arrêter. Les foyers de repas communs, les cercles de deuil et de justice réparatrice (modèle \emph{Équijustice} / modes privés de règlement des différends, scénario~\texttt{Psi}), les salles d'allaitement et de soin périnatal (scénario~\texttt{Delta}), les veillées de soins palliatifs (scénario~\texttt{Phi}) et les veillées de musique acoustique (scénario~\texttt{Lambda}) s'étiolent sous la captation ambiante, la transcription ou le résumé algorithmique \parencite{zuboff2019}.
+
+\begin{invariant}[Invariant d'espace non médiatisé imposé par matériel]
+\label{inv:unmediated-spaces}
+Chaque fois que le \textbf{Loquet mécanique d'espace non médiatisé} d'une pièce physique est basculé (ouvrant un relais physique en série sur le bus microphone/caméra, dans la lignée du \emph{Loquet de repos en laiton}) ou qu'un horaire de sanctuaire de Couche~5 passe à \texttt{UNMEDIATED\_ACTIVE}, \texttt{col-commonsd} et \texttt{col-gatewayd} DOIVENT :
+\begin{enumerate}
+    \item libérer tous les descripteurs DMA des périphériques audio et optiques et rejeter toute requête de \texttt{STT}, de transcription, de synthèse ou d'indexation RAG ciblant cet identifiant de zone avec \texttt{ERR\_UNMEDIATED\_SANCTUARY} ; et
+    \item allumer un témoin bicolore passif mécanique ou à DEL sans équivoque confirmant l'ouverture matérielle du circuit de capteurs, sans jamais journaliser d'identifiants DID de présence (conformément à la \texttt{Loi~25}).
+\end{enumerate}
+\end{invariant}
+
+\section{Ergonomie WCAG 2.2 niveau AAA, pluralité linguistique et portails du voisinage}
+\label{sec:wcag-aaa}
+
+\subsection{Contraste mathématique de luminance, typographie fluide et cibles selon la loi de Fitts}
+
+Lorsque les gardiens et gardiennes utilisent bel et bien des applications graphiques de la Constellation, ces interfaces doivent honorer l'ergonomie humaine universelle plutôt qu'un microtexte «~cyberpunk~» compact. Comme le documente notre Conseil de spécialistes au chapitre~\ref{ch:oasis-council-l6}, la feuille de styles initiale d'amorçage avait hérité d'habitudes de tableau de bord diagnostique dense --- codant en dur des tailles de police de $8{,}5\text{--}9{,}5\,\mathrm{px}$, des boutons $< 24\,\mathrm{px}$, des contours \texttt{:focus} supprimés et un texte gris ardoise atténué sur fond bleu marine offrant un contraste de $\approx 5{,}6{:}1$.
+
+La version~3.1 impose la conformité \textbf{W3C WCAG~2.2 niveau~AAA} \parencite{w3c2023wcag} sur chaque feuille de jetons de design de la Constellation en production :
+\begin{enumerate}
+    \item \textbf{Contraste de luminance relative $\ge 7{,}0 : 1$ :} Pour des luminances linéarisées de canaux sRGB $L = 0{,}2126 R_{\mathrm{lin}} + 0{,}7152 G_{\mathrm{lin}} + 0{,}0722 B_{\mathrm{lin}}$, le rapport de contraste avant-plan sur arrière-plan pour tout texte courant et toute télémétrie numérique DOIT satisfaire :
+    \begin{equation}
+        C(L_1, L_2) = \frac{\max(L_1, L_2) + 0{,}05}{\min(L_1, L_2) + 0{,}05} \ge 7{,}0 \quad (\text{et } \ge 4{,}5 \text{ sur les bordures et icônes non textuelles}).
+    \end{equation}
+    \item \textbf{Typographie relative fluide (\texttt{rem}) et rendu adapté à la dyslexie :} Le texte verrouillé en pixels sous $12\,\mathrm{px}$ est proscrit. Le corps de texte de base démarre à $\ge 1{,}0\,\mathrm{rem}$ ($16\,\mathrm{px}$ minimum, s'adaptant proprement jusqu'à un agrandissement navigateur de $200\,\%$ sans perte de redistribution ni défilement horizontal), avec bascule en un geste vers \texttt{OpenDyslexic} ou la police à haute lisibilité Atkinson Hyperlegible et chiffres tabulaires (\texttt{font-variant-numeric: tabular-nums}) pour les grandeurs en virgule fixe.
+    \item \textbf{Cibles motrices selon la loi de Fitts ($\ge 48 \times 48\,\mathrm{CSS\,px}$) :} D'après la loi de Fitts \parencite{fitts1954information}, le temps de mouvement $MT = a + b \log_2(1 + D/W)$ se dégrade brusquement avec des gants d'hiver ou de soudage, des doigts mouillés ou un tremblement moteur lorsque la largeur de cible $W$ rétrécit. Tandis que WCAG~2.2 AA fixe un plancher de $24 \times 24\,\mathrm{px}$, la Couche~6 impose le minimum AAA / plancher d'atelier de \textbf{$48 \times 48\,\mathrm{CSS\,px}$} ($\ge 64 \times 64\,\mathrm{px}$ sur les interfaces de triporteur hivernal et d'intervention paramédicale) avec un espacement de garde entre cibles de $\ge 8\,\mathrm{px}$.
+    \item \textbf{Focus clavier, ARIA itinérant et équivalents BPMN en prose linéaire :} Chaque élément interactif affiche un anneau \texttt{:focus-visible} à haut contraste de $3\,\mathrm{px}$ ; les contrôles d'onglets implémentent WAI-ARIA \texttt{role="tablist"}, \texttt{aria-selected}, \texttt{aria-controls} et un \texttt{tabindex} itinérant aux touches fléchées ; \texttt{prefers-reduced-motion: reduce} désactive toutes les transitions ; et \textbf{chaque graphe visuel d'état BPMN génère un parcours linéaire synchronisé en prose navigable par lecteur d'écran} afin que les gardiens aveugles disposent d'une parité de $100\,\%$ dans l'audit des flux de Couche~4.
+\end{enumerate}
+
+\begin{lstlisting}[caption={Jetons de design adaptatifs WCAG 2.2 AAA et E-Ink / Impression ratifiés en v3.1 remplaçant les styles HUD inférieurs à 10px.}]
+:root {
+  /* Palette calme sombre WCAG 2.2 AAA : #f8fafc sur #090d16 => Contraste 17,8 : 1 */
+  --col-bg-surface: #090d16;
+  --col-fg-primary: #f8fafc;
+  /* Texte attenue #cbd5e1 sur #090d16 => Contraste 12,6 : 1 (>= plancher AAA 7,0) */
+  --col-fg-secondary: #cbd5e1;
+  --col-focus-ring: #fde047;       /* Focus clavier haute visibilite 15,1 : 1 */
+  --col-font-base: clamp(1rem, 0.95rem + 0.25vw, 1.1875rem);
+  --col-target-min: 3rem;          /* Cible tactile/gant minimale Fitts-law de 48px */
+  --col-target-gap: 0.5rem;        /* Marge de garde de 8px contre appui accidentel */
+}
+
+@media (prefers-contrast: more), (monochrome) {
+  /* Theme automatique E-Ink bistable 1-bit & haut contraste basse vision (21 : 1) */
+  :root {
+    --col-bg-surface: #ffffff;
+    --col-fg-primary: #000000;
+    --col-fg-secondary: #000000;
+    --col-focus-ring: #000000;
+  }
+  * { transition: none !important; animation: none !important; box-shadow: none !important; }
+}
+
+.col-action-btn:focus-visible {
+  outline: 3px solid var(--col-focus-ring);
+  outline-offset: 3px;
+}
+\end{lstlisting}
+
+\subsection{Lexiques dialectaux communautaires et portail municipal du voisinage sans identifiant}
+
+L'accessibilité s'étend au-delà du contraste visuel à l'inclusion linguistique et civique. Chaque libellé SHACL et chaque gabarit de Relecture déterministe au sein de \texttt{col-commonsd} se résout à travers des jeux de ressources multilingues gouvernés par la communauté (balises \texttt{@language} en JSON-LD) : ils assurent la primauté du français québécois naturel pour les interfaces, la synthèse vocale et la documentation conformément à la \texttt{Loi~101 / Loi~96}, tout en prenant en charge les langues autochtones du territoire ratifiées par leurs locuteurs (\emph{kanien'kéha} à Tiohtià:ke, \emph{anishinaabemowin} à Mooniyang, \emph{innu-aimun} au Nitassinan), les langues des voisinages montréalais issus de l'immigration et des formulations en langage clair pour l'accessibilité cognitive. Enfin, pour les voisins des alentours qui ne font pas partie de la Toile de confiance, \texttt{col-gatewayd} dessert un \textbf{Portail municipal du voisinage} ouvert, sans témoin de connexion (\emph{cookie}) et sans DID (respectant strictement la minimisation de la \texttt{Loi~25}), sur une borne E-Ink/web de passage : toute personne du pâté de maisons peut ainsi consulter la télémétrie publique du bassin versant du Saint-Laurent ou du bruit de ruelle, réserver une salle communautaire (scénario~\texttt{Epsilon}), repérer les haltes-chaleur lors d'une tempête ou panne hivernale (scénario~\texttt{Upsilon}) ou déposer une pétition de voisinage sans jamais créer de compte.
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    node distance=0.85cm and 0.95cm,
+    mod/.style={draw=teal!80!black, rounded corners=3pt, semithick, fill=teal!6, align=center, font=\scriptsize, minimum width=2.95cm, minimum height=1.1cm, inner sep=4pt},
+    hub/.style={draw=blue!75!black, rounded corners=3pt, thick, fill=blue!6, align=center, font=\scriptsize, minimum width=13.2cm, minimum height=1.05cm, inner sep=5pt},
+    kill/.style={draw=red!75!black, rounded corners=3pt, thick, fill=red!6, align=center, font=\scriptsize, minimum width=13.2cm, minimum height=0.9cm, inner sep=4pt},
+    arr/.style={-{Stealth[length=2.2mm]}, thick}
+]
+    \node[mod] (m1) {\textbf{Ardoises WCAG 2.2 AAA}\\Contraste $\ge 7{:}1$, \texttt{rem}\\Cibles gants $\ge 48\,\mathrm{px}$};
+    \node[mod, right=0.45cm of m1] (m2) {\textbf{E-Ink bistable 0 mW}\\Étiquettes NFC passives\\Prêt démarrage 72\,h};
+    \node[mod, right=0.45cm of m2] (m3) {\textbf{Papier QR/OCR \&}\\Bulletins papier Helios\\Parité zéro électricité};
+    \node[mod, right=0.45cm of m3] (m4) {\textbf{STT/TTS hors ligne \&}\\Braille / contacteur CAA\\Signature matériel 500\,ms};
+
+    \node[hub, below=0.85cm of m2, xshift=1.7cm] (core) {
+        \textbf{Délesteur exergétique d'afficheurs (\texttt{SoC\_bp} paliers A--D) \& synthétiseur BPMN en prose linéaire (\texttt{col-commonsd})}\\[2pt]
+        Jeux JSON-LD \texttt{@language} multilingues $\cdot$ Transcription assistée par procuration (zéro délégation de clé) $\cdot$ Portail voisin sans ID
+    };
+
+    \node[kill, below=0.75cm of core] (unmed) {
+        \textbf{Loquet d'espace non médiatisé attesté par matériel \& commandes manuelles en laiton rouge} : coupure physique micro/caméra (\texttt{ERR\_UNMEDIATED\_SANCTUARY})
+    };
+
+    \foreach \m in {m1,m2,m3,m4} {
+        \draw[arr, <->] (\m.south) -- (core.north -| \m.south);
+    }
+    \draw[arr] (unmed.north) -- (core.south);
+\end{tikzpicture}%
+}
+\caption{Hiérarchie thermodynamique des afficheurs, parité civique sans écran (E-Ink, NFC passif, fiches de suivi et bulletins papier, voix hors ligne et Braille), jetons WCAG~2.2~AAA et espaces non médiatisés à coupure matérielle.}
+\label{fig:ch6-thermodynamic-accessibility}
+\end{figure}
+
+La figure~\ref{fig:ch6-thermodynamic-accessibility} démontre que l'accessibilité et la sobriété thermodynamique se renforcent mutuellement : concevoir pour l'E-Ink à puissance nulle, les commutateurs tactiles, les fiches papier et les lecteurs d'écran rend l'ensemble de la communauté infiniment plus résilient durant les tempêtes hivernales et les pannes de réseau. Ayant établi l'ergonomie à échelle humaine à l'intérieur du milieu de vie, le chapitre~\ref{ch:agora-treaties} passe à l'échelle biorégionale : délibération en Agora, compensation exergétique en entiers purs, traités ricardiens et Filtre de camouflage sémantique ordinaire.

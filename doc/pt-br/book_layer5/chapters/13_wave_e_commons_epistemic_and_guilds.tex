@@ -1,0 +1,268 @@
+\chapter{Onda E: Carapaça Compartilhada, Ciência Epistêmica, Comum Cultural e Guildas Policêntricas (\texttt{Epsilon}, \texttt{Iota}, \texttt{Lambda}, \texttt{Pi})}
+\label{ch:l5-wave-e}
+
+\epigraph{A ciência, a arte e o ofício não florescem nem sob monopólios corporativos de patentes nem sob comissários ideológicos, mas em Repúblicas das Letras abertas nas quais pares testam a realidade livremente e compartilham ferramentas através de fronteiras porosas.}{---Adaptado de \textcite{ostrom2010} e \textcite{illich1973}}
+
+A \textbf{Onda~E} eleva a governança policêntrica do metabolismo físico à coordenação jurídica, científica, artística e interguildas compartilhada ao longo de quatro cenários: o \textbf{Cenário~Epsilon} (\textit{Coworking Federado e Carapaça-como-Serviço Ancorada}), o \textbf{Cenário~Iota} (\textit{Comum Epistêmico Aberto, Replicação Anti-Sybil e Currículo Vivo}), o \textbf{Cenário~Lambda} (\textit{Anfiteatro STEAM, Bolsas Culturais e Recusa Sagrada}) e o \textbf{Cenário~Pi} (\textit{Guildas Policêntricas, Enxames de Mutirão e Faróis de Crescimento ZK}).
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    >=Stealth,
+    plane/.style={rectangle, rounded corners=4pt, draw=black!75, thick, fill=gray!6, inner sep=6pt},
+    pill/.style={rectangle, rounded corners=3pt, draw=blue!70!black, semithick, fill=blue!5, minimum width=3.15cm, minimum height=1.6cm, align=center, font=\scriptsize},
+    outbox/.style={rectangle, rounded corners=3pt, draw=teal!75!black, semithick, fill=teal!6, minimum width=3.15cm, minimum height=1.2cm, align=center, font=\scriptsize}
+]
+    \node[plane, minimum width=14.0cm, minimum height=2.65cm] (l5) {};
+    \node[anchor=north west, font=\scriptsize\bfseries] at ($(l5.north west)+(0.15,-0.12)$) {Camada 5 (\texttt{col-kmsd}): Carapaça Jurídica Ancorada da Onda E, Ciência Anti-Sybil, Recusa Cultural e Faróis de Guildas};
+
+    \node[pill, anchor=north west] (geps) at ($(l5.north west)+(0.25,-0.65)$) {\textbf{Carapaça \texttt{SCN-EPSILON}}\\$0$ Comando VSM sobre Pares\\Corte Automático $\Phi_{\mathrm{cluster}}$\\LED Âmbar Restaurativo};
+    \node[pill, right=0.28cm of geps] (giota) {\textbf{Ciência \texttt{SCN-IOTA}}\\$\ge 3$ Nós $R_3\text{--}R_5$\\Deriva $\le 50\,\mathrm{bp}$ $\cdot$ $p<100\,\mathrm{bp}$\\$100\%$ Paridade Nulo};
+    \node[pill, right=0.28cm of giota] (glamb) {\textbf{Cultura \texttt{SCN-LAMBDA}}\\1p1v Acústica e Bolsas\\$\mathcal{R}_{\mathrm{culture}} \le 800\,\mathrm{bp}$\\Relé Vigília Sagrada Aberto};
+    \node[pill, right=0.28cm of glamb] (gpi) {\textbf{Guildas \texttt{SCN-PI}}\\Matriz Ostrom 3 Eixos\\Faróis Crescimento ZK\\Enxame $\to$ \texttt{ZERO\_AUTH}};
+
+    \node[plane, minimum width=14.0cm, minimum height=2.0cm, below=0.75cm of l5] (l4) {};
+    \node[anchor=north west, font=\scriptsize\bfseries] at ($(l4.north west)+(0.15,-0.12)$) {Camada 4 (\texttt{col-execd} / \texttt{l4\_l5.sock}): VLANs Federadas, Calibração Gêmeo Oasis, Rigging e Mutirões};
+
+    \node[outbox, anchor=north west] (feps) at ($(l4.north west)+(0.25,-0.58)$) {VLAN \texttt{802.1Q} + $\ge 8000\,\mathrm{bp}$\\Calor Servidor p/ \texttt{Zeta}};
+    \node[outbox, right=0.28cm of feps] (fiota) {Patch Física Oasis \texttt{L1b}\\Diodo Arte Prévia \texttt{DPL v1}};
+    \node[outbox, right=0.28cm of fiota] (flamb) {Logs Escalares \texttt{cB} ($0$ Áudio)\\$0$ NFTs de Arte Emitidos};
+    \node[outbox, right=0.28cm of flamb] (fpi) {FIB Guilda BPVP \texttt{0x0504}\\Reciprocidade $\ge 7000\,\mathrm{bp}$};
+
+    \draw[->, thick, blue!70!black] (geps) -- (feps);
+    \draw[->, thick, blue!70!black] (giota) -- (fiota);
+    \draw[->, thick, blue!70!black] (glamb) -- (flamb);
+    \draw[->, thick, blue!70!black] (gpi) -- (fpi);
+\end{tikzpicture}%
+}
+\caption{Governança Federada da Onda~E entre \texttt{Epsilon}, \texttt{Iota}, \texttt{Lambda} e \texttt{Pi}}
+\label{fig:wavee-choreography}
+\end{figure}
+
+\section{Cenário Epsilon (\texttt{SCN-EPSILON-COWORK}): Carapaça-como-Serviço Ancorada}
+\label{sec:wavee-epsilon}
+
+Durante as transições dos Estágios~1 e~2, núcleos emergentes de bairro raramente querem gastar milhares de reais pagando honorários e taxas cartoriais para constituir cooperativas redundantes. O Cenário~Epsilon permite que um polo-âncora ofereça \textbf{Carapaça-como-Serviço Ancorada} (\textit{Docked Carapace-as-a-Service}) por meio de um \texttt{SharedCarapaceDockingIntent} ricardiano (\texttt{Treaty\_CID}) sob o \textbf{Chassi Jurídico Tripartite Brasileiro}---combinando \textbf{Associação Civil sem Fins Lucrativos (CF/88 Art. 5º, XVII--XXI e Arts. 53--61 do Código Civil)}, \textbf{Sociedade Cooperativa sob Ato Cooperativo (Art. 79 da Lei nº 5.764/1971, Art. 146, III, \texttt{'c'} da CF/88 e Lei nº 12.690/2012, com registro na JUCESP/OCESP e emissão de NFS-e Paulistana na \texttt{VLAN 40})} e \textbf{Termo Territorial Coletivo (\texttt{TTC} — Lei nº 13.465/2017) / Fundação de Direito Privado de Fim Perpétuo (Arts. 62--69 CC) em \texttt{ZEIS} do \texttt{PDE-SP}}, em diálogo externo com \textbf{Bancos Comunitários de Desenvolvimento (\texttt{BCDs})}---enquanto exerce \textbf{zero autoridade de comando VSM} ($\mathtt{vsm\_command\_over\_docked} \equiv 0$) sobre a governança interna de qualquer nó ancorado.
+
+\subsection{Autodesligamento por $\Phi_{\mathrm{cluster}}$ do Aglomerado, Acústica Restaurativa e Isolamento de VLAN}
+
+O \texttt{col-kmsd} agrega as obrigações externas de tributos e concessionárias dos nós ancorados em $\Phi_{\mathrm{cluster}} = \sum_i \Phi_{t,i}$ e encerra automaticamente as diárias externas de coworking na Camada~7 e a captação de consultorias no instante em que $\Phi_{\mathrm{cluster}}$ atinge $100\%$ de quitação. Dentro do salão de coworking, ruído contínuo $> 550\,\mathrm{cB}$ por mais de $180\,\mathrm{s}$ acende um LED âmbar sereno na mesa e oferece uma cabine de chamadas à prova de som \texttt{STC-50} sem qualquer penalidade reputacional; dispositivos de visitantes são isolados em VLANs \texttt{802.1Q} por sessão, clientes externos interagem apenas com identificadores pseudônimos de guilda, e $\ge 8{.}000\,\mathrm{bp}$ ($80\%$) do calor residual dos servidores é roteado para o laço hidrônico do Cenário~Zeta.
+
+\begin{invariant}[Autonomia do Nó Ancorado e Autodesligamento pelo Teto Fiduciário do Aglomerado]
+\label{inv:wavee-epsilon-dock}
+Ancorar-se sob uma carapaça jurídica compartilhada confere ao nó hospedeiro \textit{zero} voto ou veto dentro do nó ancorado (\texttt{vsm\_command\_over\_docked} $= 0$), e a captação externa na L7 cessa sempre que \texttt{cluster\_fiat\_earned\_cents} $\ge$ \texttt{cluster\_fiat\_target\_cents}.
+\end{invariant}
+
+\begin{lstlisting}[language=C++, caption={Portão de Ancoragem de Carapaça Compartilhada e $\Phi_{\mathrm{cluster}}$ do Cenário Epsilon (\texttt{col-kmsd})}, label={lst:wavee-epsilon-gate}]
+#include <cstdint>
+
+namespace collective::l5::wave_e {
+
+struct alignas(8) EpsilonCarapaceDockGateV31 {
+    uint64_t cluster_fiat_target_cents;  // Obrigacao agregada Phi_cluster (centavos)
+    uint64_t cluster_fiat_earned_cents;  // Compensacao arrecadada no mes corrente (centavos)
+    uint16_t open_floor_noise_cb;        // > 550 cB por > 180 s => oferta em LED ambar
+    uint16_t noise_sustain_sec;          // Duracao acima do limiar de silencio (s)
+    uint16_t server_heat_recapture_bp;   // Deve satisfazer >= 8000 bp (80% para PEX Zeta)
+    uint8_t  vsm_command_over_docked;    // Lei constitucional: DEVE ser igual a 0
+    uint8_t  vlan_8021q_isolated;        // Deve ser igual a 1 (isolamento de rede por sessao)
+};
+static_assert(sizeof(EpsilonCarapaceDockGateV31) == 24, "EpsilonCarapaceDockGateV31 ABI");
+
+[[nodiscard]] constexpr bool allow_epsilon_l7_consultancy_intake(
+    const EpsilonCarapaceDockGateV31& e) noexcept {
+    if (e.vsm_command_over_docked != 0U || e.vlan_8021q_isolated == 0U) return false;
+    if (e.server_heat_recapture_bp < 8000U) return false;
+    return e.cluster_fiat_earned_cents < e.cluster_fiat_target_cents;
+}
+
+} // namespace collective::l5::wave_e
+\end{lstlisting}
+
+\subsection{Contratos Bilaterais de Soquete (\texttt{l4\_l5.sock} e \texttt{l5\_l6.sock})}
+
+Tratados de ancoragem são ratificados por \texttt{l5\_l6.sock} (\texttt{0x0601}) e enviam envelopes \texttt{802.1Q} e $\Phi_{\mathrm{cluster}}$ ao \texttt{col-execd} sobre \texttt{l4\_l5.sock} (\texttt{0x0504}).
+
+\section{Cenário Iota (\texttt{SCN-IOTA-EPISTEMIC}): Ciência Epistêmica Aberta}
+\label{sec:wavee-iota}
+
+O Cenário~Iota substitui periódicos pagos, endividamento por mensalidades e viés de publicação pela investigação descomodificada ($\mathtt{tuition\_charged\_cents} \equiv 0$, zero vigilância estudantil, zero notas classificatórias em curva normal) e por um \textbf{Portão Criptográfico Topológico de Replicação Anti-Sybil} que governa atualizações nos coeficientes de simulação do Oasis (\texttt{Layer 1b}) \parencite{douceur2002sybil,grieves2014digital}.
+
+\subsection{Replicação Anti-Sybil em Três Nós, Paridade de Resultado Nulo e Recusa Indígena}
+
+Nenhum nó isolado---nem um aglomerado local conluiado---pode injetar produtividades de safra, curvas de bateria ou constantes farmacológicas falsificadas no motor físico \texttt{L1b} do Oasis da federação. Atualizar um coeficiente empírico canônico da \texttt{L1b} exige pacotes experimentais assinados por \textbf{$\ge 3$ Nós Autônomos topologicamente distintos} através de $R_3\text{--}R_5$ com raízes de hardware \texttt{ATECC608A} independentes, deriva de calibração instrumental $\le 50\,\mathrm{bp}$ ($0{,}50\%$) e significância estatística combinada $p < 100\,\mathrm{bp}$ ($1{,}00\%$). Replicações nulas e negativas bem controladas conquistam \textbf{$10{.}000\,\mathrm{bp}$ ($100\%$) de paridade de reconhecimento} com descobertas positivas; resultados publicados ingressam no comum defensivo de arte prévia \texttt{DPL v1}; e saberes ecológicos tradicionais indígenas (como os dos \textbf{Guarani Mbya} do Jaraguá/Tenondé Porã, quilombolas e caiçaras do Vale do Ribeira) permanecem blindados sob o Protocolo de Recusa (\texttt{Protocol of Refusal}) e contra biopirataria (\textbf{Lei nº 13.123/2015 — SisGen}) \parencite{kimmerer2013}.
+
+\begin{theorem}[Integridade Epistêmica Anti-Sybil das Atualizações Físicas do Oasis \texttt{L1b}]
+\label{thm:wavee-iota-replication}
+Sob o portão de replicação do Cenário~Iota que exige $m \ge 3$ nós atestados em hardware em $R_3\text{--}R_5$ disjuntos por vértices com deriva de calibração $\le 50\,\mathrm{bp}$, nenhum adversário que controle menos do que três enclaves físicos de nós independentes através de cortes distintos de abono na bacia consegue alterar qualquer parâmetro físico federado do Oasis \texttt{L1b}.
+\end{theorem}
+\begin{proof}
+Cada pacote de replicação carrega uma assinatura de conselho \texttt{FROST} vinculada ao \texttt{ATECC608A} cuja linhagem deve atravessar caminhos BPVP de abono disjuntos por vértices em $R_3\text{--}R_5$ (Capítulo~\ref{ch:l5-trust-rings}). Pelo teorema de Menger \parencite{ford1956maximal}, forjar $m \ge 3$ atestações disjuntas por vértices exige comprometer ao menos três enclaves físicos de nós separados em cortes de confiança independentes; com $\le 2$ nós comprometidos, \texttt{independent\_r3\_r5\_nodes < 3} rejeita o \textit{patch} deterministicamente.
+\end{proof}
+
+\begin{lstlisting}[language=C++, caption={Portão Topológico de Replicação Anti-Sybil e Resultado Nulo do Cenário Iota (\texttt{col-kmsd})}, label={lst:wavee-iota-gate}]
+#include <cstdint>
+
+namespace collective::l5::wave_e {
+
+struct alignas(8) IotaEpistemicReplicationV31 {
+    uint64_t tuition_charged_cents;           // Lei constitucional: DEVE ser igual a 0 centavos
+    uint16_t max_calibration_drift_bp;        // Deve satisfazer <= 50 bp (0,50% metrologia)
+    uint16_t combined_p_value_bp;             // Deve satisfazer < 100 bp (p < 0,01)
+    uint16_t negative_result_parity_bp;       // Sempre 10000 bp (100% credito resultado nulo)
+    uint8_t  independent_r3_r5_nodes;         // Deve satisfazer >= 3 raizes de enclave distintas
+    uint8_t  student_surveillance_or_refusal; // Deve ser 0 (sem rastreio / sem hit Recusa)
+};
+static_assert(sizeof(IotaEpistemicReplicationV31) == 16, "IotaEpistemicReplicationV31 ABI");
+
+[[nodiscard]] constexpr bool authorize_oasis_l1b_coeff_patch(
+    const IotaEpistemicReplicationV31& i) noexcept {
+    return (i.tuition_charged_cents == 0ULL) &&
+           (i.student_surveillance_or_refusal == 0U) &&
+           (i.negative_result_parity_bp == 10000U) &&
+           (i.independent_r3_r5_nodes >= 3U) &&
+           (i.max_calibration_drift_bp <= 50U) &&
+           (i.combined_p_value_bp < 100U);
+}
+
+} // namespace collective::l5::wave_e
+\end{lstlisting}
+
+\subsection{Contratos Bilaterais de Soquete (\texttt{l4\_l5.sock} e \texttt{l5\_l6.sock})}
+
+Replicações verificadas de \texttt{StudyBundle\_CID} são ratificadas por \texttt{l5\_l6.sock} (\texttt{0x0604}) e atualizam as tabelas de calibração do Oasis por meio de sagas controladas de implantação em \texttt{l4\_l5.sock} (\texttt{0x0501}).
+
+\section{Cenário Lambda (\texttt{SCN-LAMBDA-CULTURE}): Anfiteatro e Recusa Sagrada}
+\label{sec:wavee-lambda}
+
+O Cenário~Lambda protege a alma do comum---música, teatro, luteria, saraus, festas sazonais e vigílias de luto---por meio da soberania cultural bicameral com \textbf{zero NFTs de arte ou tokens especulativos} ($\mathtt{art\_nft\_tokens\_minted} \equiv 0$).
+
+\subsection{Bolsas Culturais Bicamerais, Tetos Acústicos e Cortes Físicos de Vigília}
+
+A Câmara do Comum igualitária (1p1v) ratifica calendários de festivais, \textbf{Bolsas Culturais} (liberando artistas e músicos de turnos rotineiros de oficina sem triagem humilhante de renda) e limites acústicos de perímetro segundo a \textbf{ABNT NBR 10151} ($\le 550\,\mathrm{cB}$ dia, $\le 450\,\mathrm{cB}$ noite e $\le 650\,\mathrm{cB}$ \texttt{dBC} em baixa frequência protegendo a fauna de \texttt{Eta}), enquanto a Câmara de Guardiões (com teto de participação individual $\mathcal{R}_{\mathrm{culture}} \le 800\,\mathrm{bp}$) governa a segurança de \textit{rigging} de palco e pirotecnia. Durante vigílias de luto ou cerimônias sagradas, acionar o Protocolo de Recusa (\texttt{Protocol of Refusal}) abre fisicamente relés em hardware que cortam a energia de todos os microfones e câmeras do palco enquanto monitores de perímetro registram apenas inteiros escalares em centibéis ($\mathtt{raw\_audio\_bytes\_retained} \equiv 0$).
+
+\begin{invariant}[Zero Financeirização da Arte e Zero Retenção de Áudio Bruto]
+\label{inv:wavee-lambda-culture}
+O \texttt{col-kmsd} impõe $\mathtt{art\_nft\_tokens\_minted} \equiv 0$, $\mathtt{raw\_audio\_bytes\_retained} \equiv 0$ e $\mathcal{R}_{\mathrm{culture}} \le 800\,\mathrm{bp}$.
+\end{invariant}
+
+\begin{lstlisting}[language=C++, caption={Portão de Toque de Silêncio Acústico, Teto de Rigging e Recusa de Vigília do Cenário Lambda (\texttt{col-kmsd})}, label={lst:wavee-lambda-gate}]
+#include <cstdint>
+
+namespace collective::l5::wave_e {
+
+struct alignas(8) LambdaCulturalCharterV31 {
+    uint64_t raw_audio_bytes_retained; // Lei constitucional: DEVE ser igual a 0 bytes
+    uint16_t perimeter_spl_cb;         // <= 550 cB dia / <= 450 cB noite
+    uint16_t low_freq_wildlife_dbc_cb; // <= 650 cB dBC teto do corredor de fauna
+    uint16_t stewardship_share_cap_bp; // <= 800 bp (teto antioligarquia de 8,00%)
+    uint8_t  sacred_vigil_relay_open;  // 1 => corte fisico de mic/cam verificado
+    uint8_t  art_nft_tokens_minted;    // Lei constitucional: DEVE ser igual a 0
+};
+static_assert(sizeof(LambdaCulturalCharterV31) == 16, "LambdaCulturalCharterV31 ABI");
+
+[[nodiscard]] constexpr bool verify_lambda_event_envelope(
+    const LambdaCulturalCharterV31& l, bool is_night, bool is_sacred_vigil) noexcept {
+    if (l.raw_audio_bytes_retained != 0ULL || l.art_nft_tokens_minted != 0U) return false;
+    if (l.stewardship_share_cap_bp > 800U || l.low_freq_wildlife_dbc_cb > 650U) return false;
+    if (is_sacred_vigil && l.sacred_vigil_relay_open == 0U) return false;
+    const uint16_t limit_cb = is_night ? 450U : 550U;
+    return l.perimeter_spl_cb <= limit_cb;
+}
+
+} // namespace collective::l5::wave_e
+\end{lstlisting}
+
+\subsection{Contratos Bilaterais de Soquete (\texttt{l4\_l5.sock} e \texttt{l5\_l6.sock})}
+
+Votações de Bolsas Culturais são ratificadas em \texttt{l5\_l6.sock} (\texttt{0x0601}), enquanto reivindicações de segurança de palco atravessam \texttt{l4\_l5.sock} (\texttt{0x0503}).
+
+\section{Cenário Pi (\texttt{SCN-PI-GUILD}): Guildas Policêntricas e Faróis de Crescimento ZK}
+\label{sec:wavee-pi}
+
+O Cenário~Pi operacionaliza a Matriz Jurisdicional Ostromiana em Três Eixos e os Faróis Homomórficos de Crescimento em Conhecimento Zero estabelecidos no Capítulo~\ref{ch:l5-bpvp-federation}, garantindo que enxames de mutirão (\texttt{TaskSwarm\_CID}, amparados na Carapaça como condição resolutiva expressa sob os Arts. 127--128 do Código Civil) se dissolvam deterministicamente para \texttt{ZERO\_AUTHORITY} em \texttt{swarm\_ttl\_hlc} enquanto impõem reciprocidade anti-sifão e anti-açambarcamento ($\ge 7{.}000\,\mathrm{bp}$).
+
+\begin{theorem}[Dissolução Temporal Determinística da Autoridade de Enxames de Tarefas]
+\label{thm:wavee-pi-swarm}
+Para todo \texttt{TaskSwarm\_CID} instituído com expiração $\mathtt{swarm\_ttl\_hlc}$, em todos os ticks de Relógio Lógico Híbrido $\mathtt{current\_hlc} \ge \mathtt{swarm\_ttl\_hlc}$ sem renovação explícita, o \texttt{col-kmsd} avalia $\mathtt{swarm\_authority\_state} = 0$ (\texttt{ZERO\_AUTHORITY}), impedindo que coordenadores temporários de emergência ou de mutirão de obra se ossifiquem em chefes permanentes.
+\end{theorem}
+\begin{proof}
+Toda checagem de reivindicação \texttt{0x0503} e de FIB \texttt{0x0504} avalia o predicado em inteiros puros $\mathtt{current\_hlc} < \mathtt{swarm\_ttl\_hlc}$ antes de emitir capacidades. Como os carimbos de tempo HLC avançam monotonicamente \parencite{kulkarni2014logical}, assim que $\mathtt{current\_hlc} \ge \mathtt{swarm\_ttl\_hlc}$, todas as avaliações subsequentes de capacidade retornam \texttt{false} de modo idêntico com atraso zero de revogação manual.
+\end{proof}
+
+\begin{lstlisting}[language=C++, caption={Portão de Dissolução por TTL de Enxame de Tarefas e Reciprocidade do Cenário Pi (\texttt{col-kmsd})}, label={lst:wavee-pi-gate}]
+#include <cstdint>
+
+namespace collective::l5::wave_e {
+
+struct alignas(8) PiGuildBeaconGateV31 {
+    uint64_t three_hop_haul_energy_uj;   // >= 18 GJ/mes aciona BEACON_GRAVITY_WELL
+    uint64_t current_hlc;                // Relogio Logico Hibrido monotonico
+    uint64_t swarm_ttl_hlc;              // Expiracao deterministica -> ZERO_AUTHORITY
+    uint16_t local_bay_utilization_bp;   // >= 7000 bp reciprocidade antes de saque cronico R3
+    uint8_t  active_regional_producers;  // < 3 aciona BEACON_SPOF_FRAGILITY
+    uint8_t  r0_surveillance_packets;    // Lei constitucional: DEVE ser igual a 0
+    uint8_t  unratified_l7_resale_proof; // 1 => quarentena de exportacao Anti-Sifao
+    uint8_t  swarm_authority_state;      // 0 = ZERO_AUTHORITY, 1 = ACTIVE_SCOPED
+    uint16_t reserved_pad;
+};
+static_assert(sizeof(PiGuildBeaconGateV31) == 32, "PiGuildBeaconGateV31 ABI lock");
+
+[[nodiscard]] constexpr uint8_t evaluate_pi_swarm_authority(
+    const PiGuildBeaconGateV31& p) noexcept {
+    if (p.r0_surveillance_packets != 0U || p.unratified_l7_resale_proof != 0U) return 0U;
+    if (p.current_hlc >= p.swarm_ttl_hlc) return 0U; // Colapsado para ZERO_AUTHORITY
+    if (p.local_bay_utilization_bp < 7000U) return 0U;
+    return p.swarm_authority_state;
+}
+
+} // namespace collective::l5::wave_e
+\end{lstlisting}
+
+\subsection{Contratos Bilaterais de Soquete (\texttt{l4\_l5.sock} e \texttt{l5\_l6.sock})}
+
+Faróis ZK de crescimento agregam-se para cima e para baixo através do BPVP (\texttt{0x0504}) sem vazar o estado de livro-contábil $R_0$ de um único domicílio.
+
+\section{Síntese da Onda E: Maturidade Convivial, $V_i(t)=1+R_i(t)$, Concessões Envolventes e Jurisprudência de Duas Velocidades}
+\label{sec:wavee-synthesis}
+
+Na Onda~E, a colocalização policêntrica alcança sua expressão mais plena: um Estúdio Solo de Luteria ($N_s = 1$), um Nó de Masterização Acústica ($N_s = 4$, \texttt{SCN-LAMBDA-CULTURE}), uma Guilda de Marcenaria ($N_s = 12$, \texttt{SCN-PI-GUILD}) e um Salão de Coworking ancorado (\texttt{SCN-EPSILON-COWORK}) compartilham um único edifício cooperativo em São Paulo envolvido por um \textbf{Hipervisor de Nó Envolvente de Sala/Edifício} cego ao domínio (Tabelas~\ref{tab:wavee-maturity} e~\ref{tab:wavee-v32-jurisprudence}).
+
+\begin{table}[htbp]
+\centering
+\caption{Governança de Camada~5 da Onda E (\texttt{Epsilon}, \texttt{Iota}, \texttt{Lambda}, \texttt{Pi}) nos Estágios de Maturidade}
+\label{tab:wavee-maturity}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lllll@{}}
+\toprule
+\textbf{Cenário} & \textbf{Estágio 1A (Semente Urbana)} & \textbf{Estágio 1B (Malha de Bairro)} & \textbf{Estágio 2 (Polo Cooperativo)} & \textbf{Estágio 3 (Campus Soberano TTC)} \\
+\midrule
+\texttt{Epsilon} (Cowork) & VLAN de estúdio $N_s=1$ + reuso calor & Tratado Associação/Ato Cooperativo & Nó Envolvente predial + $\Phi_{\mathrm{cluster}}$ & Carapaça multinó ($0$ mando VSM) \\
+\texttt{Iota} (Ciência) & Caderno aberto; $0$ mensalidade & Bancada calibrada solo/HPTLC ($\le 50\,\mathrm{bp}$) & Replicação \texttt{L1b} $\ge 3$ nós + paridade nulo & Malha de pesquisa na bacia + \texttt{DPL v1} \\
+\texttt{Lambda} (Cultura) & Roda acústica na sala ($\le 450\,\mathrm{cB}$) & Sarau na varanda + monitor escalar \texttt{cB} & Bolsas Culturais 1p1v ($0$ NFTs) & Anfiteatro + relé físico de corte vigília \\
+\texttt{Pi} (Guildas) & Mutirão de fim de semana com TTL & Checagens compartilhadas em guildas $R_1/R_2$ & Matriz Ostrom 3 eixos + portão Anti-Sifão & Faróis ZK de Crescimento ($R_3\text{--}R_5$) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Parâmetros Constitucionais de Kernel v3.2 da Onda E: $(N_s, B=1, R_i(t), \tau_{1/2})$, Concessões de Nó Envolvente e Jurisprudência de Duas Velocidades}
+\label{tab:wavee-v32-jurisprudence}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lllll@{}}
+\toprule
+\textbf{Cenário} & \textbf{Voz $(N_s, B, R_i, \tau_{1/2})$} & \textbf{Concessão de Fronteira Envolvente} & \textbf{Preempção de Risco em Via Rápida} & \textbf{Precedente de Semantic Diff em Via Lenta} \\
+\midrule
+\texttt{Epsilon} (Cowork) & $N_{\mathrm{envelope}}$ membros colocalizados ($V_i=1+R_i$, $\tau_{1/2}=180\mathrm{d}$); $0$ VSM em filhos & Salão aberto $\le 550\,\mathrm{cB}$, VLAN \texttt{802.1Q}, $\ge 8000\,\mathrm{bp}$ calor a \texttt{Zeta}, TTL $8\mathrm{h}$ & $\Phi_{\mathrm{cluster}}$ em $100\%$ de quitação ou $>550\,\mathrm{cB}$ por $>180\,\mathrm{s}$ redireciona à cabine & Contenção diurna Marcenaria ($850\,\mathrm{cB}$) e Cowork $\to$ Diff L6 compila turno 08:00--20:00 \\
+\texttt{Iota} (Ciência) & $N_s$ guardiões de lab ($V_i=1+R_i$, $\tau_{1/2}=365\mathrm{d}$); $100\%$ paridade nulo & Envelope vibração/EMI de sala limpa e óptica, $\le 1{.}500{.}000\,\mathrm{mW}$, \texttt{No-Transit} mm & Deriva $>50\,\mathrm{bp}$ ou queda de fluxo na capela trava síntese de reagente em $<10\,\mathrm{ms}$ & Divergência de coeficiente \texttt{L1b} entre bacias $\to$ Diff L6 ratifica protocolo $\ge 3$ nós \\
+\texttt{Lambda} (Cultura) & $N_s=1$ luthier ou $N_s$ estúdio ($B=10{.}000\,\mathrm{bp}$, $\mathcal{R}_{\mathrm{culture}}\le 800\,\mathrm{bp}$) & Concessão silêncio Nível~\texttt{200}: $\le 450\,\mathrm{cB}$ noite, $\le 650\,\mathrm{cB}$ dBC fauna, TTL $3\mathrm{h}$ & Aspirador de vazamento (\texttt{HAZARD\_CLASS\_WATER\_INGRESS}, $820\,\mathrm{cB}$, Nível~\texttt{950}) supera estúdio & Estúdio contesta disparo de sensor único $\to$ Diff L6 compila checagem dupla + $+120\,\mathrm{min}$ \\
+\texttt{Pi} (Guildas) & $N_s$ membros da guilda ($V_i=1+R_i$, $N_s > R_{\max}+2$); TTL enxame $\to 0$ & \texttt{EnvelopingBoundaryLeaseV50} importada ($\le 550\,\mathrm{cB}$, $\le 1{,}5\,\mathrm{kW}$, TTL $\le \mathtt{swarm\_ttl}$) & \texttt{current\_hlc >= swarm\_ttl\_hlc} ou flag Anti-Sifão colapsa autoridade para \texttt{ZERO\_AUTHORITY} & \texttt{BEACON\_GRAVITY\_WELL} ($\ge 18\,\mathrm{GJ/mês}$ 3 saltos) $\to$ Diff L6 institui clone local de forno $R_1/R_2$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}

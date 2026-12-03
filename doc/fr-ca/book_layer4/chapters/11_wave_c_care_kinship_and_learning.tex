@@ -1,0 +1,304 @@
+\chapter{Vague C : Soin, parenté choisie, apprentissage et hospitalité (\texttt{Delta}, \texttt{Omicron}, \texttt{Kappa}, \texttt{Zeta})}
+\label{ch:wave-c}
+
+\epigraph{Une société conviviale doit être conçue pour permettre à tous ses membres l'action la plus autonome au moyen d'outils les moins contrôlés par autrui. Les humains éprouvent de la joie, par opposition au simple plaisir, dans la mesure où leurs activités sont créatrices.}{--- \textcite{illich1973}}
+
+\section{Orchestrer les conditions préalables d'un épanouissement humain non quantifié}
+\label{sec:wave-c-intro}
+
+Les Vagues A et B ont établi les logiciels auto-hébergés (\texttt{Zero}), la genèse matérielle et de gardiennage (\texttt{Tau}), le rythme anti-épuisement (\texttt{Sigma}), l'alimentation à six piliers (\texttt{Gamma}), la fabrication solaire (\texttt{Alpha}) et la logistique en cinq artères (\texttt{Beta}). La \textbf{Vague C} franchit le seuil des sphères les plus intimes de la vie communautaire à Montréal et au Québec : le \textbf{Scénario Delta} (\textit{Garde coopérative à deux adultes et Cocon du quatrième trimestre}), le \textbf{Scénario Omicron} (\textit{Parenté polycentrique et rupture de Havre sûr en $< 500\,\mathrm{ms}$}), le \textbf{Scénario Kappa} (\textit{Apprentissage, BKT entier et chefs-d'{\oe}uvre 3-sur-3}) et le \textbf{Scénario Zeta} (\textit{Hospitalité de sanctuaire, DWHR et assainissement à trois flux}).
+
+La Vague C incarne un principe fondamental de frontière de La Pile Souveraine \parencite{kropotkin1902,ostrom1990} : \texttt{col-execd} ne tente \textbf{jamais} de tarifer, de noter ni de jeteriser l'affection parentale, l'amour romantique ou des familles choisies, le mentorat pédagogique ou l'hospitalité de sanctuaire (\texttt{domestic\_care\_token\_minting == 0}). Quantifier la tendresse humaine la corrompt. À la place, la Couche~4 orchestre de manière déterministe les \textbf{conditions matérielles, environnementales, cryptographiques et sécuritaires} autour de ces liens : livrer des bouillons chauds de post-partum et des couches lavables autoclavées afin que les nouveaux parents puissent se reposer ; garantir une sortie unilatérale en moins de $500\,\mathrm{ms}$ hors de tout foyer dangereux vers une suite refuge confidentielle ; maintenir ouverts les contacteurs des machines à haut risque tant que mentors et apprentis n'ont pas cosigné ; et boucler les cycles de l'eau, de la chaleur et du phosphore sous des logements sans hypothèque ni loyer spéculatif placés en Fiducie d'utilité sociale (\texttt{FUS}).
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    >=Stealth,
+    node distance=1.1cm and 1.3cm,
+    cbox/.style={draw=black!80, rounded corners=3pt, thick, fill=gray!5, inner sep=6pt, minimum width=6.3cm, minimum height=2.55cm},
+    tag/.style={draw=blue!65!black, rounded corners=2pt, fill=blue!5, font=\scriptsize, align=center, minimum width=5.8cm, inner sep=3pt},
+    prio/.style={draw=red!75!black, rounded corners=2pt, fill=red!6, font=\scriptsize, align=center, minimum width=5.8cm, inner sep=3pt},
+    lbl/.style={font=\scriptsize\ttfamily, fill=white, inner sep=1.5pt}
+]
+    % Top left: Delta
+    \node[cbox] (delta) {};
+    \node[anchor=north, font=\footnotesize\bfseries] at ($(delta.north)+(0,-0.1)$) {Scénario Delta (Périnatal \& Îlots)};
+    \node[tag] at ($(delta.north)+(0,-0.9)$) {Cocon 4e trimestre 90\,j ($B_{\mathrm{baseline}}\uparrow$, \texttt{RQAP})\\Sans caméra : $\mathrm{CO_2} \le 1000\,\mathrm{ppm}$, $293\text{--}297\,\mathrm{K}$};
+    \node[prio] at ($(delta.north)+(0,-1.95)$) {Règle double \texttt{ClaimHandle} deux adultes\\($N_{\mathrm{adults}}=1 \implies$ alerte relève $180\,\mathrm{s}$)};
+
+    % Top right: Omicron
+    \node[cbox, right=0.95cm of delta] (omicron) {};
+    \node[anchor=north, font=\footnotesize\bfseries] at ($(omicron.north)+(0,-0.1)$) {Scénario Omicron (Parenté plurielle)};
+    \node[tag] at ($(omicron.north)+(0,-0.9)$) {\texttt{KinshipCovenant\_CID} $N$-aire + armure \texttt{C.c.Q.}\\Parité coparentale 100\,\% \& pare-feu anti-moralisme};
+    \node[prio] at ($(omicron.north)+(0,-1.95)$) {\texttt{SafeHarborSeverance} priorité 0 ($<500\,\mathrm{ms}$)\\Révoquer serrures + jeton aveugle + suite refuge};
+
+    % Bottom left: Kappa
+    \node[cbox, below=1.0cm of delta] (kappa) {};
+    \node[anchor=north, font=\footnotesize\bfseries] at ($(kappa.north)+(0,-0.1)$) {Scénario Kappa (Maîtrise de guilde)};
+    \node[tag] at ($(kappa.north)+(0,-0.9)$) {BKT entier virgule fixe ($\ge 9500\,\mathrm{bp}$)\\ \& réflexe arrêt urgence ($\le 1500\,\mathrm{ms}$, zéro frais)};
+    \node[tag] at ($(kappa.north)+(0,-1.95)$) {Co-réclamation supervisée ($\le 2000\,\mathrm{mm}$)\\+ chef-d'{\oe}uvre 3-sur-3 $\to$ VC \texttt{BBS+} anonyme};
+
+    % Bottom right: Zeta
+    \node[cbox, right=0.95cm of kappa] (zeta) {};
+    \node[anchor=north, font=\footnotesize\bfseries] at ($(zeta.north)+(0,-0.1)$) {Scénario Zeta (Refuge \& boucle 3 flux)};
+    \node[tag] at ($(zeta.north)+(0,-0.9)$) {\texttt{FUS} perpétuelle sans loyer + refuge inconditionnel\\DWHR cuivre ($\ge 5500\,\mathrm{bp}$) \& marais de Kadlec};
+    \node[tag] at ($(zeta.north)+(0,-1.95)$) {Urine $\to$ struvite \texttt{Mu} ($\ge 9000\,\mathrm{bp}$ N/P)\\ \& eaux noires thermophiles ($\ge 333\,150\,\mathrm{mK}$)};
+
+    % Cross-scenario arrows
+    \draw[<->, thick, teal!75!black] (delta.east) -- node[lbl, above] {coparents} (omicron.west);
+    \draw[->, very thick, red!75!black] (omicron.south) -- node[lbl, right] {refuge $<500\,\mathrm{ms}$} (zeta.north);
+    \draw[<->, thick, blue!75!black] (delta.south) -- node[lbl, left] {gel} (kappa.north);
+    \draw[<->, thick, purple!75!black] (kappa.east) -- node[lbl, below] {troc \textit{Wanderjahre}} (zeta.west);
+\end{tikzpicture}%
+}
+\caption{Chorégraphie de la Vague C dans \texttt{col-execd}, reliant les Cocons périnataux et chiens de garde à deux adultes (\texttt{Delta}), la parité de parenté $N$-aire et les interruptions Havre sûr sous $500\,\mathrm{ms}$ (\texttt{Omicron}), les verrouillages de mentorat BKT entier (\texttt{Kappa}) et l'habitat démarchandisé avec DWHR et assainissement à trois flux (\texttt{Zeta}).}
+\label{fig:wave-c-choreography}
+\end{figure}
+
+% ==========================================================================
+\section{Scénario Delta : Garde coopérative à deux adultes et Cocon du quatrième trimestre (\texttt{SCN-DELTA-CHILD})}
+\label{sec:wave-c-delta}
+
+Le Scénario Delta abolit l'isolement de la famille nucléaire ainsi que l'extraction tarifaire et les pénalités de retard des services de garde commerciaux de Couche~7 en enveloppant futurs parents, nouveau-nés, bambins et jeunes enfants dans un sanctuaire d'entraide multi-ménages --- sans jamais installer de caméras optiques, de microphones audio ni de capteurs corporels de suivi infantile (\texttt{workplace\_surveillance\_cameras == 0}). Au Québec, cette enveloppe communautaire s'articule naturellement avec le \textbf{Régime québécois d'assurance parentale (\texttt{RQAP})}, les équipes de périnatalité des \textbf{\texttt{CLSC}}, les sages-femmes des \textbf{Maisons de naissance (\texttt{OSFQ})} et la couverture universelle \textbf{\texttt{RAMQ}}.
+
+\subsection{Topologie des flux et Cocon du quatrième trimestre de 90 jours}
+
+Le Scénario Delta associe trois boucles autonomes de sécurité et de logistique à trois flux somatiques de famille et d'îlot de garde. Dès l'inscription au troisième trimestre ou à la naissance, \texttt{wf.delta.fourth\_trimester\_cocoon} active le \textbf{Cocon de ménage post-partum de 90 jours ($7\,776\,000\,000\,\mathrm{ms}$)} (appuyé sur la carapace externe par les prestations \texttt{RQAP} et un bouclier interne de congé de soin périnatal de $180\text{--}365\text{ jours}$ gelant à la fois la décroissance de réputation $\mathcal{R}$ en Couche~5 et celle de récence de compétence du Scénario Kappa pour chaque coparent biologique et non biologique reconnu sous le Scénario Omicron). Automatiquement :
+\begin{enumerate}
+    \item \textbf{Exemption de corvées des paliers 3--5 et expansion de la ligne de base :} Toutes les obligations de guilde des paliers 3--5 du ménage sont suspendues et réacheminées vers le bassin communautaire tandis que la Couche~3 élargit le quota quotidien inconditionnel $B_{\mathrm{baseline}}$ du ménage en nutrition, en eau chaude sanitaire et en chauffage hydronique adapté aux froids de $-25^\circ\mathrm{C}$.
+    \item \textbf{Couplage quotidien gamelles chaudes, matériel de pouponnière et autoclave à couches (\texttt{Delta} $\leftrightarrow$ \texttt{Gamma} + \texttt{Zeta} + \texttt{Alpha}/\texttt{Nu}) :} Chaque matin, \texttt{col-execd} enchaîne une livraison de repas post-partum du Scénario Gamma (bouillons riches en fer et en collagène ou soupe aux pois nourrissante déposés dans des casiers isothermes de porche) avec un échange par triporteur cargo du Scénario Beta de seaux scellés de couches lavables acheminés vers les laveuses thermiques solaires commerciales de Delta/Zeta ($\ge 358\,150\,\mathrm{mK}$ / $85^\circ\mathrm{C}$ à l'ozone dissous $\mathrm{O_3}$ maintenu pendant $\ge 900\,000\,\mathrm{ms}$ [$15\text{ min}$]), et prête des lits en bois franc massif conformes aux normes canadiennes, des baignoires thermostatiques pour nourrissons et des langes biologiques depuis la Bibliothèque d'équipement de pouponnière Alpha/Nu.
+    \item \textbf{Couplages cliniques et banque de lait maternel (\texttt{Delta} $\leftrightarrow$ \texttt{Chi} + \texttt{Phi}) :} \texttt{wf.delta.holder\_milk\_pasteurizer} vérifie la pasteurisation coopérative du lait humain de donneuses ($335\,650\,\mathrm{mK}$ [$62{,}5^\circ\mathrm{C}$] pendant $1\,800\,000\,\mathrm{ms}$ suivie d'un refroidissement rapide à $275\,150\,\mathrm{mK}$), le Scénario Chi assure des corridors prioritaires de transfert obstétrical vers les Maisons de naissance (\texttt{OSFQ}) ou centres hospitaliers (\texttt{CHU Sainte-Justine}, \texttt{CUSM}, \texttt{CHUM}), et les aînés du Scénario Phi co-ancrent des clairières intergénérationnelles de jeu pour les tout-petits.
+\end{enumerate}
+
+\subsection{Invariant de présence à deux adultes, baux de frontière de n{\oe}ud enveloppant et baux d'appétit anonymes}
+
+Afin de protéger à la fois les enfants et les gardiens dans les îlots collectifs de petite enfance ($1\text{--}6\text{ ans}$) sans flux vidéo panoptiques, \texttt{wf.delta.pod\_session\_watchdog} impose la \textbf{Règle cryptographique des deux adultes} conjuguée à des ratios d'encadrement pondérés selon l'âge et la neurodivergence ainsi qu'à de strictes enveloppes ambiantes non invasives. Sous l'\textbf{Hyperviseur de n{\oe}ud enveloppant ratifié v3.2} (\texttt{D6}, \texttt{CCI-4}), le bouclier acoustique de sommeil de la pouponnière ($\le 4\,000\,\mathrm{cB}$ / $40{,}0\,\mathrm{dBA}$ durant la sieste et plafond $< 650\,\mathrm{cB}$ en jeu actif) ainsi que l'enveloppe de confort thermique ($T_{\mathrm{room\_mk}} \in [293\,150,\, 297\,150]$) sont enregistrés comme un \textbf{\texttt{EnvelopingBoundaryLeaseV50}} aveugle au domaine, appliqué par \texttt{col-execd} à travers tous les n{\oe}uds enfants co-localisés partageant l'empreinte du duplex, du triplex ou du bâtiment. Simultanément, les livraisons de gamelles post-partum et demandes de banque de lait maternel transitent depuis la lentille \textit{Le Garde-Manger} (\texttt{D4}, \texttt{D5}) sous forme de vecteurs de demande courts \textbf{\texttt{AnonymousAppetiteLeaseV50}} sans surveillance, à expiration automatique par TTL HLC --- dépouillés des DID du ménage par preuves d'appartenance à divulgation nulle en Couche~5 afin que ni les horaires d'allaitement ni les déplacements familiaux de fin de semaine ne génèrent jamais de télémétrie persistante de consommation.
+
+\begin{invariant}[Non-commensurabilité, escalade à deux adultes en \texttt{180 s} et baux enveloppants de pouponnière]
+\label{inv:delta-pod}
+Soit $N_{\mathrm{adults}}(t)$ le nombre de \texttt{ClaimHandle} adultes distincts, vérifiés \texttt{BBS+} avec certification \texttt{Pediatric\_CPR\_Steward\_L1}, maintenant une co-présence NFC/BLE locale active dans la zone d'îlot $z$, et soit $w_i \in [10\,000, 25\,000]\,\mathrm{bp}$ le poids de soutien développemental et neurodivergent de l'enfant accueilli $i \in \{1..k\}$ :
+{\footnotesize
+\begin{align}
+    &\text{(Zéro jeton de soin)} && E_{\mathrm{care\_minted\_uj}} = 0 \;\land\; N_{\mathrm{cameras}}(z) = 0, \label{eq:delta-nontoken}\\
+    &\text{(Deux adultes \& ratio)} && N_{\mathrm{adults}}(t) \ge 2 \;\land\; \sum_{i=1}^{k} w_i \le 40\,000 \cdot N_{\mathrm{adults}}(t), \label{eq:delta-ratio}\\
+    &\text{(Minuterie relève 180 s)} && N_{\mathrm{adults}}(t_0) = 1 \;\land\; \forall\,\tau \in [t_0, t_0 + 180\,\mathrm{s}],\; N_{\mathrm{adults}}(\tau) < 2 \implies \mathtt{EmitCommonsRelief}(), \label{eq:delta-180s}\\
+    &\text{(Enveloppe \& bain)} && L_{\mathrm{nap\_cb}} \le 4\,000 \;\land\; \mathrm{CO_2}_{\mathrm{ppm}} \le 1000 \;\land\; T_{\mathrm{room\_mk}} \in [293\,150,\, 297\,150] \;\land\; T_{\mathrm{bath\_mk}} \le 311\,150. \label{eq:delta-env}
+\end{align}
+}
+\end{invariant}
+
+L'équation~\eqref{eq:delta-180s} gère avec souplesse les imprévus humains réels : si l'un des deux gardiens d'îlot s'absente brièvement (faisant passer $N_{\mathrm{adults}}$ de $2$ à $1$), une minuterie frontière BPMN interruptive passe à l'état \texttt{SINGLE\_ADULT\_GRACE\_WATCH}. Si un second jeton adulte vérifié ne pointe pas son badge dans les \textbf{\texttt{180 s} (\texttt{180,000 ms})}, \texttt{col-execd} émet des \textbf{alertes de relève des communs} prioritaires croissantes auprès des gardiens d'îlot $R_1$ voisins et des aînés du Scénario Phi co-localisés jusqu'à ce que $N_{\mathrm{adults}} \ge 2$ soit rétabli. Parallèlement, l'équation~\eqref{eq:delta-env} régit le bail \texttt{EnvelopingBoundaryLeaseV50} de la pouponnière (\texttt{max\_acoustic\_cb = 4000}, \texttt{preemption\_priority\_tier = 850}) : si un n{\oe}ud enfant d'atelier adjacent approche de la limite acoustique mitoyenne de $4\,000\,\mathrm{cB}$ pendant la sieste, \texttt{col-execd} bride le régime de broche du voisin en vertu de la \textbf{Jurisprudence à deux vitesses} (\texttt{D6}) --- où les alertes physiques de danger en \textbf{Voie rapide} de Couche~2 (\texttt{preemption\_priority\_tier >= 900}, comme une fuite d'eau ou un début d'incendie) peuvent préempter des baux non sécuritaires en temps matériel sous la seconde, tandis que les conflits d'horaires diurnes non cartographiés montent par la \textbf{Voie lente} ($\mathrm{L4} \to \mathrm{L5} \to \mathrm{L6}$) vers une \textbf{Carte de différence sémantique} dont la résolution ratifiée se recompile en prédicats de garde BPMN permanents en Couche~4. Des volets motorisés d'air frais s'actionnent via \texttt{ActuationEnvelopeV1} dès que le capteur NDIR $\mathrm{CO_2}$ franchit $800\,\mathrm{ppm}$ (plafond strict à $1000\,\mathrm{ppm}$), et des mitigeurs bimétalliques à cire de Couche~1 s'associent aux coupures de Couche~2 à $\le 311\,150\,\mathrm{mK}$ ($38^\circ\mathrm{C}$) pour rendre physiquement impossible toute brûlure d'un nourrisson au bain.
+
+\subsection{Contrats de connecteurs bilatéraux (\texttt{l3\_l4.sock} et \texttt{l4\_l5.sock})}
+
+Sur \texttt{l3\_l4.sock}, \texttt{col-execd} interroge \texttt{delta:pod:<id>:adult\_handle\_count}, \texttt{co2\_ppm}, \texttt{temp\_mk} et \texttt{delta:laundry:diaper\_wash\_mk}, acquiert les baux de bouclier de sommeil \texttt{EnvelopingBoundaryLeaseV50}, ingère les baux de ramassage de gamelles et de banque de lait dépouillés par ZKP \texttt{AnonymousAppetiteLeaseV50}, élargit les créneaux $B_{\mathrm{baseline}}$ du ménage à coût de jetons nul et compense le partage inter-n{\oe}uds de lait maternel de donneuses ou de matériel pédiatrique sur des canaux \texttt{BCC} bilatéraux à somme nulle. Sur \texttt{l4\_l5.sock}, tous les poids de soutien $w_i$ des enfants et les horaires familiaux restent chiffrés strictement pour les anneaux \texttt{did:peer} de l'îlot conformément à la \texttt{Loi 25}, tandis que \texttt{col-kmsd} vérifie les preuves \texttt{BBS+} de RCR et de collations sans allergènes des gardiens, applique les périmètres BPVP \texttt{No-Transit} de pouponnière et diffuse les appels de relève de \texttt{180 s}.
+
+% ==========================================================================
+\section{Scénario Omicron : Parenté polycentrique et rupture de Havre sûr en $< 500\,\mathrm{ms}$ (\texttt{SCN-OMICRON-KIN})}
+\label{sec:wave-c-omicron}
+
+Le Scénario Omicron libère la formation des familles ainsi que la coutume corporelle et cognitive tant du contrôle étatique patriarcal que de l'emprisonnement domestique financiarisé \parencite{hirschman1970,freeman1972}. Remplaçant les schémas binaires rigides \texttt{spouse\_id} et le verrouillage de propriété du «~chef de ménage~», le Scénario Omicron modélise la parenté sous forme de \textbf{Pactes souverains de parenté} $N$-aires volontaires (\texttt{KinshipCovenant\_CID}) accordant une parité constitutionnelle de $10\,000\,\mathrm{bp}$ aux couples de même sexe et allosexuels, aux gardiens trans et non binaires, aux constellations polyamoureuses ($N \ge 2$), aux triades platoniques de coparentalité, aux îlots multigénérationnels d'aînés du Scénario Phi et aux contemplatifs vivant en solo.
+
+\subsection{Topologie des flux, enveloppes polycentriques chevauchantes de maison et échanges de quarts sans moralisme}
+
+Le Scénario Omicron coordonne trois flux somatiques et de gouvernance ainsi qu'une interruption temps réel dure d'urgence, reliant directement les constellations de parenté polycentrique aux n{\oe}uds chevauchants au sein d'une maison ou d'un plex partagé (\texttt{D3}, \texttt{D5}, \texttt{D6}) :
+\begin{enumerate}
+    \item \textbf{Pacte $N$-aire, n{\oe}uds résidentiels chevauchants et bifurcation sans friction sous $V_i(t) = 1 + R_i(t)$ (\texttt{wf.omicron.ratify\_covenant}) :}
+    Parce que la topologie institutionnelle de Couche~5 est découplée des coordonnées spatiales de Couche~2, une seule maison physique (comme un triplex montréalais mis en commun) héberge simultanément plusieurs sanctuaires personnels autonomes $N_s = 1$ (Régime~I : $V_1(t) = 1 + R_1(t) = 100\,\%$ d'autonomie personnelle souveraine) aux côtés d'îlots de parenté $N_s \ge 2$ et de foyers de cuisine partagés coexistant sous un \textbf{Hyperviseur de n{\oe}ud enveloppant de maison} aveugle au domaine (où chaque résident détient $V_i(t) = B + R_i(t) = 1 + R_i(t)$ avec socle civique non décroissant $B = 1$ [$10\,000\,\mathrm{bp}$]). Sur cosignature NFC \texttt{ATECC608A} mutuelle, \texttt{col-execd} alloue des suites principales de superficie égale bornées par \texttt{EnvelopingBoundaryLeaseV50} via le réseau de cloisons démontables \texttt{STC >= 55} ($\ge 550\,\mathrm{cB}$) du Scénario Xi, enregistre la qualité de mandataire médical de chevet dans les Scénarios Chi et Phi, et étend l'intégralité du Bouclier de congé de soin post-partum du Scénario Delta à chaque coparent désigné, biologique ou non biologique. Lorsque des colocataires dyadiques ou $N$-aires d'intendance comparable ($R_1 \approx R_2$) divergent sur les routines domestiques ou rythmes spatiaux, les Couches~5 et~4 garantissent une \textbf{bifurcation ontologique et spatiale sans friction} : les sous-îlots dérivent leurs horaires domestiques JSON-LD, partagent en multiplexage temporel les baux du foyer ou reconfigurent les cloisons démontables d'aménagement intérieur (\textit{Infill}) sans tyrannie de vote décisif coercitif.
+    \item \textbf{Armure juridique automatisée en Couche~7 (\texttt{Omicron} $\to$ \texttt{Epsilon}) :}
+    Pour défendre les familles de même sexe, allosexuelles et à partenaires multiples contre des tiers hostiles, les blocages hospitaliers ou le zonage municipal unifamilial restrictif, \texttt{wf.omicron.compile\_l7\_armor} déclenche la compilation documentaire d'instruments civils pleinement reconnus en droit québécois : \textbf{Mandats de protection réciproques (\texttt{art. 2166 C.c.Q.})}, \textbf{Directives médicales anticipées (\textit{Loi concernant les soins de fin de vie}, \texttt{RLRQ, c.~S-32.0001})}, autorisations d'accès au dossier clinique et ententes de confidentialité conformes à la \textbf{\texttt{Loi 25} (\texttt{RLRQ, c.~P-39.1})} et à l'\textbf{\texttt{art. 5} de la Charte québécoise}, conventions d'exercice de l'autorité parentale et fiducies familiales de coparentalité (\texttt{C.c.Q.}), ainsi que baux d'occupation irrévocables à droit d'accroissement au sein d'une \textbf{Fiducie d'utilité sociale (\texttt{FUS}, \texttt{art. 1270--1298 C.c.Q.})} ou d'une coopérative d'habitation (\texttt{FECHIMM}, modèle de Milton-Parc), tout en protégeant l'anonymat des registres internes contre toute divulgation associative non consentie.
+    \item \textbf{Pare-feu anti-moralisme et échanges de quarts sans stigmate (\texttt{wf.omicron.somatic\_shift\_swap}) :} La Couche~5 rejette constitutionnellement toute motion visant à policer l'intimité consensuelle entre adultes ou l'exploration cérémonielle ou enthéogène en $R_0/R_1$ (\texttt{attempt\_moralistic\_penalty == false}), sous réserve uniquement des trois piliers objectifs du \textbf{Pacte social durable} : le consentement adulte avec quiétude nocturne extérieure $\le 450\,\mathrm{cB}$ (échelle de frontière $4\,500\,\mathrm{cB}$) appliquée par l'Hyperviseur de n{\oe}ud enveloppant de maison, la pureté botanique par HPTLC du Scénario Iota (\texttt{toxic\_adulterant\_mass\_mg == 0}), et la mise en pause automatique des verrouillages de machinerie à haut risque du Scénario Kappa (\texttt{Alpha}/\texttt{Theta}/\texttt{Beta}) couplée à un échange de quart sans pénalité durant tout état modifié ou d'intégration.
+\end{enumerate}
+
+\subsection{Rupture unilatérale de Havre sûr en moins de $500\,\mathrm{ms}$}
+
+Parce que lier le toit ou la survie à l'hypothèque ou à l'approbation d'un partenaire enferme les personnes dans des relations dangereuses, le Scénario Omicron garantit une \textbf{Rupture unilatérale d'urgence de Havre sûr} \parencite{hirschman1970}, appuyée sur le plan civil par le droit de résiliation immédiate du bail pour violence conjugale ou agression sexuelle (\textbf{\texttt{art. 1974.1 C.c.Q.}}). Aucun médiateur, comité de guilde ou partenaire séparé ne peut retarder ni opposer de veto à une sortie.
+
+\begin{invariant}[Rupture unilatérale de Havre sûr de Priorité 0 en $< 500\,\mathrm{ms}$]
+\label{inv:omicron-safeharbor}
+Lorsqu'un gardien ou une gardienne émet un \texttt{SafeHarborSeveranceIntent} signé à l'instant $t_0$, \texttt{col-kmsd} injecte un \textbf{Sous-processus événementiel interruptif de Priorité 0} sur \texttt{l4\_l5.sock} qui préempte tous les jetons de paliers 1 à 5 au cycle de $100\,\mathrm{ms}$ ($10\,\mathrm{Hz}$) suivant de \texttt{col-execd} et s'achève de bout en bout à $t_{\mathrm{done}}$ :
+{\footnotesize
+\begin{align}
+    &\text{(Borne de latence)} && t_{\mathrm{done}} - t_0 = \Delta t_{\mathrm{L5}} + \Delta t_{\mathrm{L4\_preempt}} + \Delta t_{\mathrm{L3\_wal}} + \Delta t_{\mathrm{L2\_lock}} < 500\,\mathrm{ms}, \label{eq:omicron-500ms}\\
+    &\text{(Rotation des baux)} && \forall\,a \in \mathcal{A}_{\mathrm{shared}}:\; \mathtt{RevokeActuatorLease}(a) \;\land\; \mathtt{RotateDeadboltHmac}(), \label{eq:omicron-revoke}\\
+    &\text{(Confidentialité refuge)} && \mathtt{AssignConfidentialZetaSuite}(s) \;\land\; N_{\mathrm{public\_ledger\_leaks}} = 0, \label{eq:omicron-refuge}\\
+    &\text{(Zéro pénalité)} && B_{\mathrm{baseline\_bp}}(s) = 10\,000 \;\land\; \Delta\mathcal{R}_{\mathrm{slashed}} = 0 \;\land\; \mathtt{DeltaCoParentShieldPreserved}. \label{eq:omicron-parity}
+\end{align}
+}
+\end{invariant}
+
+\begin{lstlisting}[language=C++,caption={Transition d'état interruptive de Priorité 0 pour rupture de Havre sûr exécutée en $< 500\,\mathrm{ms}$ sur \texttt{l4\_l5.sock} et \texttt{l3\_l4.sock}.},label={lst:omicron-safeharbor}]
+struct alignas(8) SafeHarborInterruptFrame {
+    uint64_t trigger_hlc_ms;            // Horodatage d'entree t_0 a la membrane L5/L4
+    uint64_t completion_hlc_ms;         // Requis : completion_hlc_ms - trigger_hlc_ms < 500
+    uint32_t old_shared_pod_lease_id;   // Cible de revocation immediate des baux porte/actionneur
+    uint32_t new_blinded_refuge_slot;   // Creneau de suite refuge confidentielle Zeta prechauffee
+    uint16_t baseline_preserved_bp;     // Force a 10000 bp (socle de survie 100%)
+    uint16_t reputation_slashed_bp;     // Force a 0 bp (garantie de sortie sans faute)
+    uint8_t  mediator_approval_needed;  // Strictement 0 : unilateral, zero filtrage !
+    uint8_t  public_crdt_gossip_emitted;// Strictement 0 : l'ID de chambre refuge ne fuite jamais !
+    uint8_t  delta_coparent_preserved;  // 1 = bouclier de conge de soin Delta demeure intact
+    uint8_t  deadbolt_hmac_rotated;     // 1 = defi BLE/NFC ATECC608A L2 renouvele
+};
+
+[[nodiscard]] constexpr bool VerifySafeHarborExecution(const SafeHarborInterruptFrame& f) noexcept {
+    if (f.mediator_approval_needed != 0u || f.public_crdt_gossip_emitted != 0u) return false;
+    if (f.completion_hlc_ms < f.trigger_hlc_ms) return false;
+    if ((f.completion_hlc_ms - f.trigger_hlc_ms) >= 500ULL) return false;
+    return (f.baseline_preserved_bp == 10000u) && (f.reputation_slashed_bp == 0u) &&
+           (f.deadbolt_hmac_rotated == 1u);
+}
+\end{lstlisting}
+
+Tel qu'illustré au listage~\ref{lst:omicron-safeharbor}, \texttt{col-execd} maintient en garde locale de Couche~3 un bassin préchauffé de logements refuges d'urgence non attribués du Scénario Zeta (incluant des suites acceptant les animaux de compagnie, levant un obstacle critique documenté en hébergement d'urgence) afin qu'aucun aller-retour réseau ne soit jamais requis lors d'une sortie d'urgence. Les jetons de capacité partagés subissent une rotation simultanée de sorte que les anciens pairs du foyer ne puissent inférer ni la chambre refuge, ni l'horaire, ni les défis de serrure de la personne sortante ; une médiation réparatrice optionnelle du Scénario Psi (dans l'esprit d'\textit{Équijustice}) pour les effets personnels ou les calendriers de coparentalité n'intervient strictement qu'après coup et par consentement libre et volontaire \parencite{zehr1990}.
+
+\subsection{Contrats de connecteurs bilatéraux (\texttt{l3\_l4.sock} et \texttt{l4\_l5.sock})}
+
+Sur \texttt{l3\_l4.sock}, \texttt{col-execd} exécute \texttt{L3\_PRIORITY0\_SEVER\_AND\_REFUGE} (en écrivant uniquement dans une famille de colonnes RocksDB locale non diffusée afin qu'aucune métadonnée ne fuite dans les trames de synchronisation CRDT), met en pause les baux d'atelier à haut risque pendant les plages de repos cérémoniel et compense les visites inter-n{\oe}uds de parenté sur des canaux \texttt{BCC} bilatéraux. Sur \texttt{l4\_l5.sock}, \texttt{col-kmsd} applique le pare-feu \texttt{SCHEMA\_VIOLATION\_MORALISTIC\_OVERREACH}, rejette les DID Sybil non parrainés sur le graphe de confiance NFC, effectue la rotation des jetons de capacité aveuglés lors des interruptions Havre sûr et achemine les liasses juridiques québécoises (\texttt{art. 1974.1 C.c.Q.}, \texttt{art. 2166 C.c.Q.}, \texttt{FUS}) vers le haut.
+
+% ==========================================================================
+\section{Scénario Kappa : Apprentissage, BKT entier et chefs-d'{\oe}uvre 3-sur-3 (\texttt{SCN-KAPPA-APPRENTICE})}
+\label{sec:wave-c-kappa}
+
+Tandis que le Scénario Iota veille sur la vérité scientifique ontologique, le Scénario Kappa orchestre la \textbf{validation sociologique de la préparation humaine} dans les vingt-cinq domaines --- déployant une échelle somatique à quatre échelons allant de \texttt{L0} (\textit{Apprenti observateur} après réussite de la théorie Iota et de la simulation de risques 3D Oasis) à \texttt{L1} (\textit{Opérateur somatique certifié}) et \texttt{L2} (\textit{Mainteneur diagnostique et cosignataire de plans}) jusqu'à \texttt{L3} (\textit{Maître pédagogue et arbitre de sécurité}), avec zéro dette de scolarité (\texttt{fiat\_tuition\_debt\_cents == 0}) et zéro monétisation du mentorat.
+
+\subsection{Pilier constitutionnel II (\texttt{collective:WorkCapabilityMatrix}), paradoxe de démarrage à froid de l'apprenti et rétrofits hybrides de Stade~II}
+
+Le Scénario Kappa exécute trois flux centraux : \texttt{wf.kappa.supervised\_practice} (gérant les séances d'établi cosignées dans \texttt{Alpha}, \texttt{Theta}, \texttt{Gamma}, \texttt{Eta} et \texttt{Chi}), \texttt{wf.kappa.capstone\_3of3\_panel} (orchestrant essais métrologiques, exercices d'arrêt d'urgence et revue indépendante multisignatures) et \texttt{wf.kappa.skill\_fade\_governor} (suivant les horizons de récence pratique par domaine, tels que $180\text{ jours}$ pour la réanimation néonatale ou $365\text{ jours}$ pour la fusion par induction, rétrogradant en douceur les justificatifs expirés de \texttt{OPERATIONAL\_UNSUPERVISED} vers \texttt{ARMED\_SUPERVISED} jusqu'à une vérification de remise à niveau de 30 minutes entre pairs --- tout en respectant les boucliers de double gel Sigma/Delta). Les compagnons itinérants (\textit{Wanderjahre}) s'arriment aux séjours d'échange de travail du Scénario Zeta, tandis que la Couche~7 compile les heures supervisées en relevés réglementaires sans dette ouvrant passerelle vers les certificats de compétence et cartes de compagnon du Québec (\texttt{CCQ} pour électricien, tuyauteur-plombier ou soudeur haute pression, technicien ambulancier paramédic et sage-femme \texttt{OSFQ}).
+
+Sur le plan constitutionnel, le Scénario Kappa met en {\oe}uvre le \textbf{Pilier constitutionnel II de Couche~5 (\texttt{collective:WorkCapabilityMatrix})} (\texttt{D3}, \texttt{D6}, \texttt{D8}), qui résout de façon déterministe le \textbf{Paradoxe de démarrage à froid de l'apprenti ($R_i(0) = 0 \to R_i(t) > 0$)}. Si les outils à haute exergie exigent une certification de domaine et que la voix de gouvernance dépend de la Preuve d'intendance $R_i(t)$, comment une nouvelle venue arrivant au Jour~0 avec $R_i(0) = 0$ acquiert-elle jamais droit de cité sans être réduite au rang de subalterne sans voix ? La Pile Souveraine résout cette aporie par trois mécanismes imbriqués :
+\begin{enumerate}
+    \item \textbf{Socle civique universel immédiat ($B = 1$, $10\,000\,\mathrm{bp}$) et équilibre dyadique en Régime~II :}
+    Dès son admission dans un n{\oe}ud de guilde ou d'atelier ($i \in \mathcal{M}_{\mathrm{node}}$), l'apprentie ayant $R_2(0) = 0$ détient immédiatement le socle civique non décroissant $B = 1$ ($10\,000\,\mathrm{bp}$) sous $V_i(t) = B + R_i(t) = 1 + R_i(t)$. Dans une \textbf{Collaboration dyadique de Régime~II ($N_s = 2$)} jumelant un maître mentor certifié ($R_1 = 2{,}0 \implies V_1 = 3{,}0$, soit $30\,000\,\mathrm{bp}$ [$75\,\%$ du poids opérationnel]) avec un apprenti au Jour~0 ($R_2 = 0{,}0 \implies V_2 = 1{,}0$, soit $10\,000\,\mathrm{bp}$ [$25\,\%$ du plancher de socle civique]), le mentor conserve l'autorité décisive de sécurité face aux risques de débutant tandis que l'apprenti détient dès l'instant zéro un plancher constitutionnel et une pleine liberté de bifurcation.
+    \item \textbf{Tâches de préparation/assemblage non supervisées de palier~0 et tâches d'apprenti cosignées de palier~1 :}
+    \texttt{collective:WorkCapabilityMatrix} associe chaque n{\oe}ud de tâche BPMN de Couche~4 à un palier de risque explicite. Les nouveaux venus à $R_i(0) = 0$ réclament immédiatement des \textbf{tâches de préparation et d'assemblage non supervisées de palier~0} (préparation de matériaux, ébavurage, montage métrologique, sous-assemblages normalisés) et exécutent des \textbf{tâches d'apprenti cosignées de palier~1} sur machinerie à haute exergie sous le verrouillage matériel à double clé d'un mentor certifié. Les deux voies satisfont la conjonction anti-fermage à trois facteurs ($\text{Bail de demande L6} \land \text{Achèvement BPMN L4} \land \text{Vérification matérielle L2/L3}$), frappant une Preuve d'intendance vérifiée $\Delta R_{i,\mathrm{bp}} > 0$ dès le Jour~1.
+    \item \textbf{Trousses de rétrofit hybride du droit à la réparation de Stade~II comme intendance de premier ordre (\texttt{ProofOfStewardshipRetrofitRecordV50}) :}
+    Un parcours de chef-d'{\oe}uvre emblématique du Scénario Kappa durant les Stades~1A à~2 consiste à concevoir et installer des \textbf{trousses de rétrofit hybride du droit à la réparation de Stade~II} sur des machines d'atelier récupérées de Couche~7 (\texttt{kScavengedLayer7Shimmed} $\to$ \texttt{kRightToRepairHybrid}). Apprentis et mentors retirent les cartes propriétaires verrouillées par DRM de vieux tours industriels, autoclaves ou fours à sole dénichés sur \emph{Kijiji}, câblent des cartes contrôleur ouvertes RISC-V / STM32 / ESP32 de Couche~2 équipées de thermocouples type~K directs, de pinces ampèremétriques et de supports métriques (\texttt{M6}/\texttt{M8}) imprimés en 3D, puis téléversent le micrologiciel natif du Jumeau de bord. Dès que les Couches~2 et~3 vérifient la baisse du Coût de remplacement écologique par cycle ($\Delta\lambda_{\mathrm{ERC}} > 0$), l'exergie intrinsèque sauvée du bâti (\texttt{rescued\_chassis\_embodied\_exergy\_uj}) et l'élimination du tribut récurrent en pièces de rechange de Couche~7 (\texttt{eliminated\_l7\_tribute\_cents\_per\_yr}), \texttt{col-storaged} consigne un enregistrement \texttt{ProofOfStewardshipRetrofitRecordV50} créditant un gain substantiel $\Delta R_{i,\mathrm{bp}} > 0$ dans \texttt{NodeMemberVoiceStateV50} de \texttt{col-kmsd}.
+\end{enumerate}
+
+\subsection{BKT entier à virgule fixe, verrouillages de co-réclamation et chefs-d'{\oe}uvre 3-sur-3}
+
+Pour suivre la maîtrise procédurale dans \texttt{col-execd} sans flottants IEEE-754, le Scénario Kappa implémente un \textbf{Suivi bayésien des connaissances (\texttt{BKT}) entier exact à virgule fixe} \parencite{corbett1995bkt} sur des points de base $[0, 10\,000]\,\mathrm{bp}$.
+
+\begin{definition}[BKT entier à virgule fixe, co-réclamation supervisée et chef-d'{\oe}uvre 3-sur-3]
+\label{def:kappa-bkt}
+Soient $L_t = \mathtt{p\_known\_bp} \in [0, 10\,000]$, $T = \mathtt{p\_learn\_bp}$, $S = \mathtt{p\_slip\_bp}$ et $G = \mathtt{p\_guess\_bp}$ des paramètres en points de base évalués en entiers non signés sur 64 bits. Étant donné une observation $o_t \in \{0, 1\}$ sur une étape supervisée de grille, la maîtrise a posteriori $L'_{t,\mathrm{bp}}$ et la transition $L_{t+1,\mathrm{bp}}$ valent :
+\begin{align}
+    L'_{t,\mathrm{bp}}(1) &= \left\lfloor \frac{L_t (10\,000 - S) \cdot 10\,000}{L_t (10\,000 - S) + (10\,000 - L_t) G} \right\rfloor, \quad
+    L'_{t,\mathrm{bp}}(0) = \left\lfloor \frac{L_t S \cdot 10\,000}{L_t S + (10\,000 - L_t)(10\,000 - G)} \right\rfloor, \label{eq:kappa-bkt-post}\\
+    L_{t+1,\mathrm{bp}} &= L'_{t,\mathrm{bp}}(o_t) + \left\lfloor \frac{\big(10\,000 - L'_{t,\mathrm{bp}}(o_t)\big) \cdot T}{10\,000} \right\rfloor. \label{eq:kappa-bkt-step}
+\end{align}
+Les verrouillages d'équipements à haut risque et l'émission des justificatifs appliquent trois portes :
+\begin{enumerate}
+    \item \textbf{Verrouillage de co-réclamation supervisée (\texttt{L0} ou \texttt{L1+} rouillé) :} La Couche~2 maintient le contacteur machine en \texttt{LOCKED\_UNAUTHORIZED} jusqu'à ce que \textbf{les deux} \texttt{ClaimHandle} de l'apprenti et d'un compagnon actif \texttt{L2}/\texttt{L3} cosignent le bail du poste \textbf{et} que la proximité UWB/BLE vérifie $d_{\mathrm{mentor\_mm}} \le 2000\,\mathrm{mm}$ (\texttt{ARMED\_SUPERVISED}).
+    \item \textbf{Porte de maîtrise somatique et de réflexe :} L'admissibilité au chef-d'{\oe}uvre exige $L_{t,\mathrm{bp}} \ge 9500\,\mathrm{bp}$ ($95\,\%$), les heures supervisées complétées, une erreur métrologique de chef-d'{\oe}uvre $\le \epsilon_{\max\,\mu\mathrm{m}}$ et une latence de réflexe sur arrêt d'urgence inopiné $\Delta t_{\mathrm{estop}} \le 1500\,\mathrm{ms}$.
+    \item \textbf{Chef-d'{\oe}uvre 3-sur-3 anti-népotisme $\to$ Justificatif \texttt{BBS+} anonyme :}
+    Trois signataires Ed25519 distincts et indépendants quant au ménage ($\text{1 Maître mentor L3} + \text{2 Gardiens L2/L3 indépendants}$) doivent attester du sang-froid et du jugement avant que \texttt{col-kmsd} ne délivre un justificatif vérifiable W3C à \textbf{signatures à divulgation nulle \texttt{BBS+}} \parencite{camenisch2004signature,w3c2022vc} déverrouillant \texttt{OPERATIONAL\_UNSUPERVISED} sans aucune caméra en atelier.
+\end{enumerate}
+\end{definition}
+
+\begin{lstlisting}[language=C++,caption={Pas de Suivi bayésien des connaissances entier exact 64 bits et verrouillage matériel de co-réclamation supervisée.},label={lst:kappa-bkt-coclaim}]
+[[nodiscard]] constexpr uint16_t StepIntegerBktBasisPoints(
+    uint16_t p_known_bp, uint16_t p_learn_bp, uint16_t p_slip_bp, uint16_t p_guess_bp, bool success
+) noexcept {
+    const uint64_t L = p_known_bp, T = p_learn_bp, S = p_slip_bp, G = p_guess_bp;
+    uint64_t num = 0ULL, den = 0ULL;
+    if (success) {
+        num = L * (10000ULL - S) * 10000ULL;
+        den = L * (10000ULL - S) + (10000ULL - L) * G;
+    } else {
+        num = L * S * 10000ULL;
+        den = L * S + (10000ULL - L) * (10000ULL - G);
+    }
+    const uint64_t post_bp = (den > 0ULL) ? (num / den) : L;
+    const uint64_t next_bp = post_bp + ((10000ULL - post_bp) * T) / 10000ULL;
+    return static_cast<uint16_t>(next_bp > 10000ULL ? 10000ULL : next_bp);
+}
+
+[[nodiscard]] constexpr uint8_t EvaluateKappaStationInterlock(
+    uint8_t tier, bool bbs_zkp_ok, bool recency_valid,
+    bool apprentice_and_mentor_cosigned, uint32_t mentor_dist_mm, bool guards_closed
+) noexcept {
+    if (!guards_closed || !bbs_zkp_ok) return 0u; // 0 = LOCKED_UNAUTHORIZED
+    if (tier >= 1u && recency_valid)   return 2u; // 2 = OPERATIONAL_UNSUPERVISED
+    if (apprentice_and_mentor_cosigned && mentor_dist_mm <= 2000u) {
+        return 1u;                                // 1 = ARMED_SUPERVISED (Co-reclamation active)
+    }
+    return 0u;
+}
+\end{lstlisting}
+
+Si un frein de sécurité se déclenche durant la formation, la \textbf{Compensation de sécurité sans blâme de Régime~2} met le poste au neutre, n'enregistre aucune amende punitive et planifie sous 48 heures un Cercle de sécurité de guilde sans blâme afin d'affiner les cursus du Scénario Iota ou les enveloppes de fatigue du Scénario Sigma.
+
+\subsection{Contrats de connecteurs bilatéraux (\texttt{l3\_l4.sock} et \texttt{l4\_l5.sock})}
+
+Sur \texttt{l3\_l4.sock}, \texttt{col-execd} met à jour \texttt{kappa:bkt:<blinded\_slot>}, acquiert les verrous doubles \texttt{lease:coclaim:<station\_id>} et compense \textbf{uniquement} l'exergie physique machine et l'usure d'outillage sur des canaux \texttt{BCC} bilatéraux (\texttt{pedagogical\_care\_monetized\_uj == 0}). Sur \texttt{l4\_l5.sock}, \texttt{col-kmsd} vérifie l'indépendance de ménage des trois signataires du chef-d'{\oe}uvre 3-sur-3, émet des justificatifs de capacité \texttt{BBS+} anonymes non transférables et gère les indicateurs de récence contre l'oubli technique.
+
+% ==========================================================================
+\section{Scénario Zeta : Hospitalité de sanctuaire, DWHR et assainissement à trois flux (\texttt{SCN-ZETA-LODGE})}
+\label{sec:wave-c-zeta}
+
+Le Scénario Zeta boucle les cycles humains du logement, de l'hygiène, de l'hospitalité et des nutriments : loger $10\,000\,\mathrm{bp}$ ($100\,\%$) des résidents dans des demeures sans loyer spéculatif placées en \textbf{Fiducie d'utilité sociale perpétuelle (\texttt{FUS}, \texttt{art. 1270--1298 C.c.Q.})} ou en \textbf{coopérative d'habitation (\texttt{FECHIMM}, modèle historique de Milton-Parc à Montréal)} avec zéro capteur de surveillance intérieure \parencite{habraken1972supports}, accueillir des personnes en refuge et des voyageurs inter-n{\oe}uds, récupérer $\ge 5500\,\mathrm{bp}$ ($55\,\%$) de la chaleur des douches, et séparer $\ge 9000\,\mathrm{bp}$ ($90\,\%$) de l'azote et du phosphore humains en engrais du Scénario Mu et en humus forestier avec zéro rejet d'eaux usées brutes \parencite{kadlec1996}.
+
+\subsection{Topologie des flux : Baux d'hébergement enveloppants, rotation des chambres et échanges selon les étapes de vie}
+
+Le Scénario Zeta orchestre trois pistes concurrentes enveloppées dans l'\textbf{Hyperviseur de n{\oe}ud enveloppant} aveugle au domaine du bâtiment (\texttt{D6}, \texttt{CCI-4}) :
+\begin{enumerate}
+    \item \textbf{Logements résidentiels, baux de frontière enveloppants multi-suites et adaptation aux étapes de la vie (\texttt{wf.zeta.homestead\_stewardship}) :} Chaque suite résidentielle privée, chambre d'invité et n{\oe}ud de ménage co-localisé au sein d'un immeuble ou triplex du Scénario Zeta fonctionne sous un \textbf{\texttt{EnvelopingBoundaryLeaseV50}} explicite appliqué par \texttt{col-execd} au collecteur de cloison extérieure (régissant l'acoustique mitoyenne $\le 450\,\mathrm{cB}$ [$4\,500\,\mathrm{cB}$ en échelle de frontière] après 21~h~00, la puissance par circuit de dérivation en $\mathrm{mW}$, le budget de fenêtre d'exergie de $43\,200\,000\,000\,000\,\mu\mathrm{J/jour}$ [$43{,}2\,\mathrm{MJ}$], le confort thermique hivernal et estival $291\,150\text{--}297\,150\,\mathrm{mK}$ et les polygones englobants 3D en $\mathrm{mm}$) avec zéro surveillance intérieure. En vertu de la \textbf{Jurisprudence à deux vitesses}, la télémétrie matérielle de danger en \textbf{Voie rapide} de Couche~2 (\texttt{preemption\_priority\_tier >= 900}, p.~ex.\ fuite d'eau de plomberie ou surpression de plénum de fumée) préempte les baux de frontière ordinaires des chambres en temps matériel sous la seconde, tandis que les différends diurnes d'horaires ou de limites thermiques entre suites décompilent en \textbf{Voie lente} ($\mathrm{L4} \to \mathrm{L5} \to \mathrm{L6}$) vers une \textbf{Carte de différence sémantique} ratifiée par l'assemblée $V_i(t) = 1 + R_i(t)$ des résidents de l'immeuble et recompilée en prédicats de garde BPMN permanents de Couche~4. Parallèlement, les demandes de repas des invités circulent depuis la lentille \textit{Le Garde-Manger} comme intentions courtes anonymes \textbf{\texttt{AnonymousAppetiteLeaseV50}}, et les requêtes \texttt{HousingAdaptationIntent} s'enchaînent aux ajouts modulaires de pièces du Scénario Xi ou aux échanges volontaires d'appartements selon les étapes de vie (\texttt{Delta} $\leftrightarrow$ \texttt{Phi}).
+    \item \textbf{Rotation des chambres de sanctuaire et de voyageurs (\texttt{wf.zeta.hospitality\_turnover}) :}
+    Les personnes en quête de sanctuaire $R_0$ inconditionnel et les sorties de Havre sûr du Scénario Omicron s'enregistrent sans aucuns frais ni contrôle d'identité ; les voyageurs pairs $R_2\dots R_5$ verrouillent des séjours \texttt{BCC} compensés par des heures d'artisanat ou de récolte vérifiées \texttt{SkillOfferingBarterIntent}, effectuant la rotation des clés éphémères de pêne dormant BLE/NFC \texttt{ATECC608A} de Couche~2 dès le départ et déclenchant la désinfection rotative du linge par la Guilde d'hospitalité via des jetons de réclamation anonymes (\texttt{anon\_handle\_*}). Les séjours d'accueil éco-touristiques externes en Couche~7 amortissent strictement les emprunts fonciers résiduels jusqu'à concurrence du plafond $\Phi_t$ avant gel automatique.
+    \item \textbf{Récupération DWHR des bains collectifs et assainissement à trois flux (\texttt{wf.zeta.three\_stream\_loop}) :}
+    Surveille de manière autonome les serpentins en cuivre de récupération de chaleur des eaux de drainage, les temps de séjour des marais filtrants construits, les cuves d'urine jaune et les voûtes de compostage au bio-charbon en dépression négative.
+\end{enumerate}
+
+\subsection{DWHR, minuteries de marais de Kadlec et sagas d'assainissement à trois flux}
+
+Chaque salle de bain domestique et chaque établissement collectif de bains et sauna nordique obéit à une conservation stricte à virgule fixe de la chaleur et des trois flux d'effluents :
+
+\begin{invariant}[DWHR en cuivre, temps de séjour en marais de Kadlec et assainissement à trois flux]
+\label{inv:zeta-sanitation}
+Soient $T_{\mathrm{cold\_mk}}$, $T_{\mathrm{preheat\_mk}}$ et $T_{\mathrm{drain\_mk}}$ les températures du collecteur DWHR en cuivre à contre-courant ; $V_{\mathrm{bed\_ml}}$ et $\epsilon_{\mathrm{por\_bp}}$ le volume et la porosité du marais souterrain à \textit{Typha}/\textit{Phragmites} sous débit d'entrée d'eaux grises $\dot{Q}_{\mathrm{in\_ml\_s}}$ \parencite{kadlec1996} ; et $\Delta P_{\mathrm{vault\_pa}}$ la pression différentielle de la cuve rotative de compostage des fèces au bio-charbon :
+\begin{align}
+    &\text{(Zéro loyer \& vie privée)} && \mathtt{Rent}_{\mathrm{uj}} = 0 \;\land\; N_{\mathrm{interior\_sensors}} = 0 \;\land\; V_{\mathrm{raw\_sewage\_ml}} = 0, \label{eq:zeta-rent}\\
+    &\text{(Porte DWHR cuivre)} && \eta_{\mathrm{DWHR\_bp}} = \left\lfloor \frac{(T_{\mathrm{preheat\_mk}} - T_{\mathrm{cold\_mk}}) \cdot 10\,000}{T_{\mathrm{drain\_mk}} - T_{\mathrm{cold\_mk}}} \right\rfloor \ge 5500, \label{eq:zeta-dwhr}\\
+    &\text{(HRT marais Kadlec)} && \tau_{\mathrm{HRT\_ms}} = \left\lfloor \frac{V_{\mathrm{bed\_ml}} \cdot \epsilon_{\mathrm{por\_bp}}}{\dot{Q}_{\mathrm{in\_ml\_s}} \cdot 10} \right\rfloor \ge 259\,200\,000\;\;(72\,\mathrm{h}), \label{eq:zeta-kadlec}\\
+    &\text{(Struvite \& pathogènes)} && \eta_{\mathrm{NP\_to\_Mu\_bp}} \ge 9000 \;\land\; \Delta P_{\mathrm{vault\_pa}} \le -25 \;\land\; T_{\mathrm{compost\_mk}} \ge 333\,150\;\text{sur } 7\,\mathrm{j}. \label{eq:zeta-mu}
+\end{align}
+\end{invariant}
+
+Dans le Flux~1 (\textit{Eaux grises}), les eaux de lavage au savon de potassium biocompatible traversent des filtres à charpie et des serpentins DWHR (équation~\eqref{eq:zeta-dwhr}) vers des marais filtrants souterrains à flux horizontal (isolés et enfouis sous le seuil de gel montréalais) ; si l'affluence de pointe aux bains menace de faire chuter le temps de séjour hydraulique $\tau_{\mathrm{HRT\_ms}}$ sous le plancher d'affinage $\mathrm{DBO}_5$/nitrates de $72\text{ heures}$ de Kadlec (équation~\eqref{eq:zeta-kadlec}), \texttt{col-execd} dévie le surplus de débit vers un bassin tampon doseur via \texttt{ActuationEnvelopeV1}. Dans le Flux~2 (\textit{Eaux jaunes}), l'urine séparée à la source atteignant $8000\,\mathrm{bp}$ de capacité de réservoir émet \texttt{SanitationCollectionIntent} vers le réacteur à $\mathrm{MgO}$ du Scénario Mu ($\mathrm{pH} = 8800\text{--}9200\,\mathrm{mpH}$), précipitant de la \textbf{struvite} cristalline ($\mathrm{MgNH_4PO_4 \cdot 6H_2O}$) destinée aux jardins du Scénario Gamma. Dans le Flux~3 (\textit{Matières fécales solides}), des ventilateurs d'extraction en pression négative ($\le -25\,\mathrm{Pa}$, zéro odeur) et des doses de vis sans fin de $150\,\mathrm{g}$ de bio-charbon et bran de scie du Scénario Mu ($25 \le \mathrm{C:N} \le 30$) scellent les tambours pour une \textbf{sanitisation thermophile continue obligatoire de $604\,800\,000\,\mathrm{ms}$ ($7\text{ jours}$) à $\ge 333\,150\,\mathrm{mK}$ ($60^\circ\mathrm{C}$)}. Toute baisse de température réinitialise l'accumulateur de maintien sur 7 jours (\textbf{Saga de confinement biosécuritaire de Régime~2}), verrouillant la sortie vers la foresterie jusqu'à destruction complète des pathogènes et maturation mycélienne de 12 mois.
+
+\subsection{Contrats de connecteurs bilatéraux (\texttt{l3\_l4.sock} et \texttt{l4\_l5.sock})}
+
+Sur \texttt{l3\_l4.sock}, \texttt{col-execd} surveille les dérivations de surconsommation extérieure des services publics, le rendement DWHR (\texttt{zeta:dwhr:eff\_bp}), les minuteries de dosage Kadlec, les niveaux de cuves d'urine et les pressions de voûtes, réglant les séjours \texttt{BCC} des voyageurs à la surconsommation mesurée exacte nette de la récupération DWHR et des heures de troc de travail vérifiées ($\Delta \mathcal{E}_{\mathrm{lodging}} = \max(0, \mathcal{E}_{\mathrm{turn}} + \mathcal{E}_{\mathrm{util}} - \mathcal{E}_{\mathrm{barter}})$). Sur \texttt{l4\_l5.sock}, \texttt{col-kmsd} applique les garanties anti-éviction en \texttt{FUS} / coopérative d'habitation \texttt{FECHIMM}, réserve les logements refuges Havre sûr préchauffés, fait respecter la quiétude nocturne des invités $\le 450\,\mathrm{cB}$ et gèle automatiquement les calendriers éco-touristiques de Couche~7 dès que le plafond mensuel d'hypothèque ou de taxes foncières $\Phi_t$ est atteint.
+
+% ==========================================================================
+\section{Progression de maturité conviviale de la Vague C (\texttt{Stade 1A} à \texttt{Stade 3})}
+\label{sec:wave-c-maturity}
+
+À travers les Stades~1A à~3, la Vague C évolue d'un duplex ou d'une maison de cohabitation de quartier avec pavillon de cour arrière (\texttt{ADU}), coopérative parentale de salon, chambre d'invités Havre sûr et établi de mentorat au garage vers un éco-village intergénérationnel libre de dettes et sans clôtures en Fiducie d'utilité sociale (\texttt{FUS}) et une École polytechnique des guildes. Le tableau~\ref{tab:wave-c-maturity} résume la montée en charge de la concurrence et de la topologie à travers les quatre scénarios de la Vague C.
+
+\begin{table}[htbp]
+\centering
+\caption{Progression de la concurrence des flux et de la topologie de la Vague C (\texttt{Delta}, \texttt{Omicron}, \texttt{Kappa}, \texttt{Zeta}) par n{\oe}ud à travers les stades de maturité (\texttt{col-execd} à $10\,\mathrm{Hz}$).}
+\label{tab:wave-c-maturity}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}p{2.1cm}p{2.6cm}p{2.8cm}p{2.8cm}p{2.9cm}@{}}
+\toprule
+\textbf{Dimension} & \textbf{Stade 1A : Graine} (1 lot, $R_0\text{--}R_1$) & \textbf{Stade 1B : Maillage} (5--12 lots, $R_1\text{--}R_2$) & \textbf{Stade 2 : Carapace coop} (\texttt{RLRQ c.~C-67.2}, $R_2\text{--}R_3$) & \textbf{Stade 3 : Campus} (\texttt{FUS}, $R_3\text{--}R_5$) \\
+\midrule
+\textbf{Flux actifs Vague C} & $12\text{--}22$ instances ($1\text{--}4$ jetons/cycle ; $85\,\%$ autonomes) & $25\text{--}55$ instances ($3\text{--}9$ jetons/cycle ; $86\,\%$ autonomes) & $65\text{--}165$ instances ($9\text{--}28$ jetons/cycle ; $88\,\%$ autonomes) & $240\text{--}680+$ instances ($28\text{--}95$ jetons/cycle ; $89\,\%$ autonomes) \\
+\addlinespace[3pt]
+\textbf{\texttt{Delta} Périnatal \& Îlots} & Îlot de garde au salon (règle 2 adultes $180\,\mathrm{s}$, bail $\le 4000\,\mathrm{cB}$) ; cocon 90\,j (\texttt{RQAP}) & Îlots rotatifs de ruelle ($\sum w_i \le 40\mathrm{k}\cdot N$) ; boucle couches triporteur ; prêt matériel & Annexe pouponnière co-localisée ; autoclave couches $\ge 358\,150\,\mathrm{mK}$ ; salle \texttt{OSFQ} & Sanctuaire de naissance ; banque lait maternel Holder ; école en forêt \texttt{Phi}/\texttt{Eta} \\
+\addlinespace[3pt]
+\textbf{\texttt{Omicron} Parenté \& Sortie} & Cercle famille choisie $R_0/R_1$ ; enveloppe $N=1\text{--}N\ge 2$ ; refuge $<500\,\mathrm{ms}$ & Pactes $N$-aires multi-lots ; parité coparentale 100\,\% ; échanges sans stigmate & Suites multi-primaires démontables \texttt{STC >= 55} ; armure \texttt{art. 2166/1974.1 C.c.Q.} & Maisons longues et cottages pluriels ; sanctuaires de refus boisés ; pleine armure \texttt{FUS} \\
+\addlinespace[3pt]
+\textbf{\texttt{Kappa} Maîtrise de guilde} & Établi de garage ; co-réclamation palier 0/1 Pilier~II ($R_2(0)=0, B=1$) ; rétrofits Stade~II & Chefs-d'{\oe}uvre 3-sur-3 anti-népotisme inter-lots ; cliniques itinérantes ; VC \texttt{BBS+} & Maison des guildes ; OBNL Partie~III (\texttt{c.~C-38}) ; passerelle compagnon \texttt{CCQ}/\texttt{OSFQ} & Polytechnique biorégionale des guildes ; dôme simulation haut risque ; maillage \textit{Wanderjahre} \\
+\addlinespace[3pt]
+\textbf{\texttt{Zeta} Refuge \& boucles} & Triplex/maison 6 pièces + \texttt{ADU} (\texttt{EnvelopingBoundaryLeaseV50}) ; DWHR cuivre ($\ge 5500\,\mathrm{bp}$) & Cours décloisonnées en ruelle verte ; marais Kadlec eaux grises ; urine $\to$ struvite \texttt{Mu} & Co-habitat \texttt{FECHIMM} / Milton-Parc + auberge éco (amortissement $\Phi_t$) ; sauna nordique & Éco-village \texttt{FUS} 100\,\% sans loyer ; assainissement 3 flux ($0\,\mathrm{mL}$ égout brut) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}

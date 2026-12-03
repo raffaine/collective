@@ -1,0 +1,152 @@
+\chapter{Adaptações Híbridas de Direito ao Reparo como Eventos de Prova de Guardião de Primeira Classe}
+\label{ch:right-to-repair-stewardship}
+
+\epigraph{Um assentamento gênese de verdade não inicializa dentro de uma sala limpa de ficção científica repleta de hardware sob medida de código aberto. Ele inicializa com uma reserva equivalente a cem mil reais (\texttt{R\$~100.000}) e uma garagem cheia de geladeiras usadas garimpadas na OLX, placas controladoras resinadas da Santa Ifigênia ou da feira do rolo e fresadoras CNC travadas por DRM. A libertação não é uma árvore tecnológica falsa de RPG que adiciona magicamente $+25\%$ de velocidade de cozimento; libertação é arrancar a placa fechada, ligar um gêmeo digital RISC-V aberto ao chassi pesado de ferro fundido e silenciar para sempre o barramento de falhas inesperadas.}{---Diálogo 8 do Conselho do Horizonte (\texttt{D8}), \textit{A Arquitetura do Tempo Ilimitado}}
+
+\section{A Anatomia do Atrito do Hardware Garimpado da Camada~7 (``O Imposto da Gambiarra'')}
+\label{sec:ch6-scavenged-friction}
+
+Tanto nos Nós Gênese reais do Estágio~1A (inicializando no Lote~402 em São Paulo com a reserva fiduciária inicial $\Phi_0$ de \texttt{R\$~100.000}, equivalente a \texttt{2'000'000 cents} ou \texttt{US\$~20.000}) quanto dentro do campo de provas de simulação do Oasis (\texttt{Layer 1b}), as comunidades começam garimpando eletrodomésticos e equipamentos acessíveis e onipresentes da Camada~7 em canais como OLX, Rua Santa Ifigênia e feiras do rolo: fornos comerciais de lastro, câmaras frias domésticas de segunda mão, pacotes usados de baterias de bicicletas elétricas e máquinas-ferramenta usadas.
+
+Conforme codificado no Invariante Transversal \texttt{CCI-6}, a Pilha Soberana proíbe estritamente ``Árvores Tecnológicas'' falsas de RPG (por exemplo, gastar ``500 Pontos de Pesquisa'' para desbloquear um bônus arbitrário de ``$+15\%$ de Eficiência no Forno''). Em vez disso, o incentivo para evoluir de maquinário corporativo garimpado para adaptações híbridas e ferramental nativo de especificação aberta emerge mecanicamente da eliminação de \textbf{quatro penalidades estruturais impostas por hardware hostil em caixa-preta da Camada~7} ao longo da pilha de sete camadas:
+
+\begin{table}[htbp]
+\centering
+\caption{As Quatro Penalidades Estruturais do Estágio~I (Frota Garimpada da Camada~7) ao Longo da Pilha Soberana (\texttt{D8}, \texttt{CCI-6})}
+\label{tab:ch6-four-penalties}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Classe de Penalidade} & \textbf{Camadas Primárias} & \textbf{Mecanismo Ciberfísico} & \textbf{Impacto Concreto no Livro-Contábil da Camada~3 e na Operação} \\
+\midrule
+\textbf{1. Shims de Dreno na Camada~2} & L2 (\texttt{col-telemetryd}) $\to$ L3 & Firmware bloqueado obriga o uso de alicates amperímetros TC externos, termistores fixados com fita e relés inteligentes (\texttt{QUALITY\_SCAVENGED\_L7\_SHIM = 0x04}). & Alta incerteza diagnóstica ($\pm 1{.}500\,\mathrm{bp}$) + consumo fantasma contínuo em espera (\texttt{parasitic\_shim\_overhead\_mw}). \\
+\textbf{2. Bloqueios Rígidos Cegos na L4} & L2 $\to$ L3 $\to$ L4 (\texttt{col-execd}) & Placas seladas ocultam desgaste interno de rolamentos e enrolamentos atrás de LEDs binários opacos de falha, impedindo curvas de degradação. & Bloqueios rígidos súbitos e não programados no meio do lote (\texttt{unscheduled\_fault\_prob\_bp = 350}) enquanto os relógios de TTL perecível d'\textit{A Despensa} correm. \\
+\textbf{3. Escalada de Tributo à Camada~7} & L4 $\to$ L5 $\to$ L6 $\to$ L7 (\texttt{col-adversaryd}) & Especificações CAD ausentes e peças serializadas por DRM forçam compras ascendentes junto a fornecedores externos da Camada~7. & Drena reservas escassas de moeda fiduciária externa ($\Phi_t$, contabilizada em \texttt{cents} / reais) e trava fluxos por dias aguardando transportadora externa. \\
+\textbf{4. Penalidades de ERC na Camada~3} & L3 (\texttt{col-storaged}) & Eletrônica encapsulada em resina e carcaças coladas forçam o descarte de todo um subconjunto de $15\,\mathrm{kg}$ por causa de um capacitor ou retentor degradado de R\$~10. & Multiplica o Custo de Reposição Ecológica por ciclo ($\lambda_{\mathrm{ERC}}$) em $5\times\text{--}20\times$ sem gerar valor local de Prova de Guardião $\Delta R_{i,\mathrm{bp}}$. \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{A Progressão da Frota de Hardware em Três Estágios e a Libertação Zero-Stat}
+\label{sec:ch6-three-tier-fleet}
+
+Em vez de sucatear prematuramente um forno de padaria em ferro fundido de $400\,\mathrm{kg}$ ou um torno mecânico de $1{.}200\,\mathrm{kg}$ apenas porque sua PCB controladora proprietária foi resinada em epóxi---o que infligiria uma baixa massiva de exergia incorporada no Livro-Contábil Termodinâmico da Camada~3---as comunidades avançam por três níveis físicos de confiabilidade da frota de hardware:
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    >=Stealth,
+    node distance=1.0cm and 1.2cm,
+    tier/.style={draw, rounded corners=3pt, thick, align=center, font=\footnotesize, minimum width=4.0cm, minimum height=2.5cm, inner sep=6pt},
+    arr/.style={->, very thick}
+]
+    \node[tier, fill=red!7] (t1) {
+        \textbf{Estágio I: Frota Garimpada da L7}\\
+        (\texttt{QUALITY\_SCAVENGED\_L7\_SHIM = 0x04})\\[4pt]
+        Shim de Alicate TC e Termistor (Gambiarra)\\
+        Incerteza $\pm 1{.}500\,\mathrm{bp}$ $\cdot$ Falhas Cegas\\
+        Alto $\lambda_{\mathrm{ERC}}$ \& Dreno Fiduciário à L7
+    };
+    \node[tier, fill=orange!12!yellow!12, right=1.25cm of t1] (t2) {
+        \textbf{Estágio II: Frota Híbrida de Direito ao Reparo}\\
+        (\texttt{QUALITY\_RETROFIT\_HYBRID = 0x08})\\[4pt]
+        Chassi Pesado de Ferro Resgatado\\
+        Cérebro Aberto ESP32/RISC-V/STM32 na L2\\
+        \textbf{Emite Prova de Guardião L3 ($\Delta R_i$)}
+    };
+    \node[tier, fill=green!8, right=1.25cm of t2] (t3) {
+        \textbf{Estágio III: Frota Nativa de Especificação Aberta}\\
+        (\texttt{QUALITY\_OPEN\_SPEC\_NATIVE = 0x02})\\[4pt]
+        Assinado por \texttt{ATECC608A} ($\pm 50\,\mathrm{bp}$)\\
+        RPM Contínuo \& Harmônicas de Rolamento\\
+        \textbf{Trocas Preditivas em 5~Min (Zero-Stat)}
+    };
+
+    \draw[arr] (t1.east) -- node[above, font=\scriptsize\bfseries] {Kit de Retrofit L6} node[below, font=\scriptsize] {PCB + Adaptador Métrico} (t2.west);
+    \draw[arr] (t2.east) -- node[above, font=\scriptsize\bfseries] {Remanufatura em Ciclo Fechado} node[below, font=\scriptsize] {M6/M8 \& Rolamentos ISO} (t3.west);
+\end{tikzpicture}%
+}
+\caption{A Progressão da Frota de Hardware em Três Estágios na Camada~3 (\texttt{col-storaged}), substituindo árvores tecnológicas artificiais de RPG por avanços verificáveis em termodinâmica e confiabilidade.}
+\label{fig:ch6-fleet-progression}
+\end{figure}
+
+\begin{enumerate}
+    \item \textbf{Estágio I: Frota Garimpada da Camada~7 (\texttt{kScavengedLayer7Shimmed = 0}):} Implantação rápida no Dia~0 a partir da reserva Gênese de \texttt{R\$~100.000} (\texttt{2'000'000 cents}), porém onerada pelo Imposto da Gambiarra: dreno contínuo em watts das adaptações (\texttt{parasitic\_shim\_overhead\_mw}), elevada incerteza telemétrica ($\pm 1{.}500\,\mathrm{bp}$), bloqueios rígidos inesperados no meio do lote (\texttt{350 bp}) e tributo recorrente em peças sobressalentes à Camada~7.
+    \item \textbf{Estágio II: Frota Híbrida de Direito ao Reparo (\texttt{kRightToRepairHybrid = 1}):} Guildas de ofício e eletrônica (\texttt{Scenario Alpha} e \texttt{Scenario Pi}) realizam engenharia reversa em eletrodomésticos e máquinas comerciais comuns, publicando placas controladoras substitutas abertas da Camada~2 em ESP32-S3, STM32H7 ou RISC-V e adaptadores mecânicos métricos imprimíveis em 3D como kits de retrofit endereçados por conteúdo na Camada~6. Executar uma adaptação do Estágio~II resgata o chassi estrutural pesado ($E_{\mathrm{rescued\_chassis}}$), reduz a incerteza para $\pm 350\,\mathrm{bp}$, derruba o $\lambda_{\mathrm{ERC}}$ por ciclo e corta o tributo a fornecedores externos.
+    \item \textbf{Estágio III: Frota Nativa de Especificação Aberta (\texttt{kNativeOpenSpec = 2}):} Fabricada ou remanufaturada nativamente segundo especificações abertas da Coletividade (fixadores métricos \texttt{M6}/\texttt{M8}, rolamentos padrão ISO, geometria Gastronorm/Euro e chicotes de sensores assinados nativamente por \texttt{ATECC608A} com incerteza de $\pm 50\,\mathrm{bp}$). Como a Camada~2 transmite continuamente a rotação do motor e as harmônicas acústicas de rolamento diretamente através da Camada~3, a Camada~4 agenda \textbf{trocas métricas preventivas em cinco minutos}, fabricadas em uma Bancada Maker vizinha entre as ondas de produção.
+\end{enumerate}
+
+\textbf{Libertação Zero-Stat:} Observe o que acontece quando um nó faz a transição do Estágio~I para o Estágio~III. Um forno do Estágio~III não assa magicamente um pão de fermentação natural em cinco minutos violando a física da gelatinização do amido. Em vez disso, \textbf{o sangramento fiduciário em peças sobressalentes cai a zero e as interrupções inesperadas no meio da fornada desaparecem}. A máquina deixa de emboscar os horários humanos, devolvendo horas de tempo livre não estruturado e não vigiado aos guardiões (\textit{A Arquitetura do Tempo Ilimitado}).
+
+\section{Contabilidade da Camada~3 para Prova de Guardião em Retrofits de Direito ao Reparo (\texttt{ProofOfStewardshipRetrofitRecordV50})}
+\label{sec:ch6-retrofit-accounting}
+
+No Diálogo~8 (\texttt{D8}), o Conselho do Horizonte ratificou que fazer engenharia reversa e instalar kits de adaptação da Frota Híbrida de Direito ao Reparo em equipamentos garimpados da Camada~7 é uma \textbf{atividade de Prova de Guardião de primeira classe na Camada~3}. Quando uma equipe conclui um fluxo de retrofit Estágio~I $\to$ Estágio~II e a Camada~2 verifica a assinatura de telemetria do novo controlador aberto sobre \texttt{l2\_l3.sock}, o \texttt{col-storaged} registra um \texttt{ProofOfStewardshipRetrofitRecordV50} e computa o crédito de Prova de Guardião $\Delta R_{i,\mathrm{bp}}$ a partir de três grandezas físicas verificadas:
+\begin{equation}
+\Delta E_{\mathrm{stewardship}}(c) = E_{\mathrm{rescued\_chassis}}(c) + N_{\mathrm{remaining\_cycles}} \cdot \bigl(\lambda_{\mathrm{ERC}}^{\mathrm{pre}}(c) - \lambda_{\mathrm{ERC}}^{\mathrm{post}}(c)\bigr)
+\label{eq:ch6-retrofit-exergy-saved}
+\end{equation}
+
+\begin{lstlisting}[language=C++,caption={Estrutura C++20 de produção \texttt{ProofOfStewardshipRetrofitRecordV50} e verificador determinístico de Prova de Guardião de retrofit no \texttt{col-storaged}.},label={lst:ch6-retrofit-record}]
+#pragma once
+#include <cstdint>
+#include <array>
+
+namespace collective::l3 {
+
+enum class HardwareFleetTier : uint8_t {
+    kScavengedLayer7Shimmed = 0, // Estágio I:   QUALITY_SCAVENGED_L7_SHIM (0x04), incerteza +/- 1500 bp
+    kRightToRepairHybrid    = 1, // Estágio II:  QUALITY_RETROFIT_HYBRID   (0x08), incerteza +/- 350 bp
+    kNativeOpenSpec         = 2  // Estágio III: QUALITY_OPEN_SPEC_NATIVE  (0x02), incerteza +/- 50 bp
+};
+
+/**
+ * @brief Registro de primeira classe de Prova de Guardião na Camada 3 ao adaptar
+ * hardware do Estágio I (Frota Garimpada L7) para o Estágio II (Híbrida de Direito ao Reparo) (D7, D8, CCI-6).
+ */
+struct alignas(64) ProofOfStewardshipRetrofitRecordV50 {
+    uint64_t retrofit_tx_cid_hash{0};               // [0..7]   CID da transação endereçada por conteúdo
+    uint64_t tool_did_hash{0};                      // [8..15]  ID do gêmeo digital do equipamento/ferramenta na L2
+    uint64_t retrofit_kit_blueprint_cid{0};         // [16..23] CID na L6 da PCB aberta + CAD do adaptador métrico
+    uint64_t blinded_claim_handle_hash{0};          // [24..31] Resumo do ClaimHandle de 24 bytes da L4/L5
+    int64_t  rescued_chassis_embodied_exergy_uj{0}; // [32..39] Exergia incorporada salva do aterro (uJ)
+    int64_t  pre_retrofit_erc_per_cycle_uj{0};      // [40..47] ERC por ciclo com PCB resinada Estágio I (uJ)
+    int64_t  post_retrofit_erc_per_cycle_uj{0};     // [48..55] ERC por ciclo com reparo modular Estágio II (uJ)
+    int32_t  eliminated_l7_tribute_cents_per_yr{0}; // [56..59] Tributo fiduciário anual externo cortado (cents)
+    int16_t  minted_stewardship_bonus_bp{0};        // [60..61] Delta R_{i,bp} creditado em NodeMemberVoice
+    HardwareFleetTier prior_tier{HardwareFleetTier::kScavengedLayer7Shimmed}; // [62] (1B)
+    HardwareFleetTier new_tier{HardwareFleetTier::kRightToRepairHybrid};      // [63] (1B -> 64B no total)
+};
+static_assert(sizeof(ProofOfStewardshipRetrofitRecordV50) == 64,
+              "ProofOfStewardshipRetrofitRecordV50 must occupy exactly 1 cache line (64 bytes).");
+
+[[nodiscard]] constexpr bool VerifyAndComputeRetrofitStewardshipV50(
+    ProofOfStewardshipRetrofitRecordV50& rec,
+    int64_t expected_remaining_cycles = 1'000) noexcept {
+    if (rec.retrofit_tx_cid_hash == 0 ||
+        rec.retrofit_kit_blueprint_cid == 0 ||
+        rec.rescued_chassis_embodied_exergy_uj <= 0 ||
+        rec.post_retrofit_erc_per_cycle_uj >= rec.pre_retrofit_erc_per_cycle_uj ||
+        static_cast<uint8_t>(rec.new_tier) <= static_cast<uint8_t>(rec.prior_tier)) {
+        rec.minted_stewardship_bonus_bp = 0;
+        return false;
+    }
+    const int64_t erc_delta_per_cycle_uj =
+        rec.pre_retrofit_erc_per_cycle_uj - rec.post_retrofit_erc_per_cycle_uj;
+    const int64_t total_rescued_uj =
+        rec.rescued_chassis_embodied_exergy_uj + (erc_delta_per_cycle_uj * expected_remaining_cycles);
+
+    // 100 bp (0,01 unidade de R_i) por 3,6 MJ (1 kWh = 3.600.000.000.000 uJ) de exergia incorporada resgatada,
+    // limitado a 2.500 bp (0,25 unidade de R_i) por evento único de retrofit de equipamento.
+    constexpr int64_t kUjPerHundredBp = 3'600'000'000'000LL;
+    const int64_t raw_bp = (total_rescued_uj * 100LL) / kUjPerHundredBp;
+    rec.minted_stewardship_bonus_bp = static_cast<int16_t>(
+        (raw_bp > 2'500LL) ? 2'500LL : ((raw_bp < 50LL) ? 50LL : raw_bp));
+    return true;
+}
+
+} // namespace collective::l3
+\end{lstlisting}

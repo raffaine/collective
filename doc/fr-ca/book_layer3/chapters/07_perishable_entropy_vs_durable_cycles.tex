@@ -1,0 +1,123 @@
+\chapter{Entropie périssable d'Arrhenius contre amortissement par cycles durables}
+\label{ch:perishable-vs-durable}
+
+\epigraph{Un sac de carottes d'hiver en caveau à racines et une dégauchisseuse d'atelier en fonte obéissent à deux flèches du temps tout à fait distinctes. Les carottes respirent continuellement au rythme de l'horloge thermique ambiante en kelvins, que quelqu'un y touche ou non ; la dégauchisseuse ignore le calendrier et ne s'use que lorsque le bois traverse ses couteaux en rotation. Confondre les deux dans une même table d'inventaire générique rend la collectivité aveugle tant au gaspillage alimentaire qu'à l'entretien mécanique.}{---Dialogue~5 du Conseil de l'Horizon (\texttt{D5}), \textit{L'Architecture du temps sans bornes}}
+
+\section{Pourquoi la Couche~3 sépare l'entropie biologique périssable des cycles mécaniques durables (\texttt{CCI-3})}
+\label{sec:ch7-thermodynamic-split}
+
+Dans le Dialogue~5 (\texttt{D5}), le Conseil a établi que la Couche~6 constitue une couche protocolaire sémantique de type HTTP servie localement par \texttt{col-commonsd} et \texttt{col-gatewayd} sous une constellation plurielle de Lentilles d'application spécialisées. Au premier rang de ces lentilles figurent \textbf{\textit{Le Garde-Manger}} (la lentille de l'entropie biologique périssable) et \textbf{\textit{L'Atelier}} (la lentille des cycles mécaniques durables).
+
+Fait crucial : parce que ni \textit{Le Garde-Manger} ni \textit{L'Atelier} ne sont codés en dur dans le moteur de simulation de Couche~1 d'Oasis --- les deux étant des applications natives du Collectif tournant par-dessus La Pile Souveraine --- un agent autonome d'Oasis et un ménage réel au \texttt{Lot~402} de Montréal exécutent exactement la même logique de réserves, de péremption et de garde d'outillage. Pour soutenir cette séparation sans dérive en virgule flottante, la Couche~3 (\texttt{col-storaged}) partitionne son dépôt d'actifs matériels en deux machines à états thermodynamiques distinctes :
+\begin{enumerate}
+    \item \textbf{\texttt{PantryPerishableBatchV50} (Intégration thermique-temporelle continue d'Arrhenius) :} Modélise les denrées alimentaires (soupe aux pois jaunes, légumes-racines en caveau hivernal, lait cru), les lots de semences, les cultures biologiques et les réactifs cliniques en chaîne du froid (\texttt{Scénario Gamma}, \texttt{Scénario Delta}, \texttt{Scénario Chi}) dont la durée de vie biologique restante (TTL) se dégrade continuellement en fonction exponentielle de la température ambiante d'entreposage $T(t) \in \mathrm{mK}$ \parencite{arrhenius1889}.
+    \item \textbf{\texttt{WorkshopDurableToolTwinV50} (Amortissement par cycles d'usage discrets indépendant du calendrier) :} Modélise les outils manuels, les broches CNC, les fours à induction, les métiers à tisser et les transmissions de triporteurs à pneus cloutés (\texttt{Scénario Alpha}, \texttt{Scénario Bêta}, \texttt{Scénario Thêta}, \texttt{Scénario Nu}) qui ne subissent pratiquement aucune dégradation au repos sec sur un râtelier et vieillissent strictement en fonction des cycles de travail opérationnels discrets, des millisecondes de broche et des intégrales de couple mécanique.
+\end{enumerate}
+
+\section{Cinétique thermique-temporelle d'Arrhenius dans le grand livre du \textit{Garde-Manger}}
+\label{sec:ch7-arrhenius-kinetics}
+
+En biochimie physique, le taux d'altération $k(T)$ d'un lot biologique périssable n'est pas régi par les seules heures d'horloge murale, mais par la loi d'énergie d'activation de Svante Arrhenius \parencite{arrhenius1889} :
+\begin{equation}
+k(T) = A \cdot \exp\left(-\frac{E_a}{R \cdot T}\right)
+\label{eq:ch7-arrhenius}
+\end{equation}
+où $E_a$ est l'énergie d'activation de l'altération, $R$ est la constante universelle des gaz parfaits et $T$ est la température absolue en kelvins. Un lot de lait cru, de soupe aux pois jaunes ou de flacons de vaccins conservé à une température de référence idéale de chaîne du froid ou de caveau à racines $T_{\mathrm{ref}} = 277\,150\,\mathrm{mK}$ ($4{,}0\,^\circ\mathrm{C}$) se dégrade à la vitesse nominale de base $M_{\mathrm{rate}}(T_{\mathrm{ref}}) = 10\,000\,\mathrm{bp}$ ($1{,}0000\times$). Si un réfrigérateur récupéré de Stade~I subit une défaillance de compresseur et dérive jusqu'à $T = 287\,150\,\mathrm{mK}$ ($14{,}0\,^\circ\mathrm{C}$), la respiration microbienne accélère d'un facteur $Q_{10}$ de $2{,}2\times$ à $3{,}0\times$ ($22\,000\text{--}30\,000\,\mathrm{bp}$).
+
+Pour évaluer l'équation~\eqref{eq:ch7-arrhenius} de façon déterministe dans \texttt{col-storaged} avec zéro opcode en virgule flottante, chaque archétype périssable définit une température de référence en chaîne du froid $T_{\mathrm{ref},\mathrm{mK}}$, une durée de conservation nominale $\mathrm{TTL}_{0,\mathrm{ms}}$ à $T_{\mathrm{ref},\mathrm{mK}}$, et un coefficient entier de doublement $Q_{10,\mathrm{bp}}$ par excursion de $10\,000\,\mathrm{mK}$ ($10{,}0\,\mathrm{K}$). Sur chaque intervalle de télémétrie de Couche~2 $\Delta t_{\mathrm{ms}}$ à la température mesurée $T_{\mathrm{mK}}$, la consommation effective de TTL biologique $\Delta \tau_{\mathrm{bio},\mathrm{ms}}$ est intégrée en virgule fixe :
+\begin{equation}
+\Delta \tau_{\mathrm{bio},\mathrm{ms}} = \left\lfloor \frac{\Delta t_{\mathrm{ms}} \cdot \Phi_{\mathrm{Arrhenius},\mathrm{bp}}(T_{\mathrm{mK}}, T_{\mathrm{ref},\mathrm{mK}}, Q_{10,\mathrm{bp}})}{10\,000} \right\rfloor
+\label{eq:ch7-arrhenius-fixed}
+\end{equation}
+Lorsque la TTL biologique restante descend sous la fenêtre de partage des surplus ($\tau_{\mathrm{rem},\mathrm{ms}} \le \tau_{\mathrm{surplus\_window},\mathrm{ms}}$) pendant que la consommation locale est mise en pause (par exemple lors d'une escapade spontanée de fin de semaine dans les Laurentides ou les Cantons-de-l'Est), \texttt{col-storaged} active \texttt{surplus\_offer\_active = 1}, permettant à la lentille \textit{Le Garde-Manger} de diffuser une offre anonyme de réclamation aux voisins de l'Anneau~$R_1$ avant que les aliments --- lait, soupe aux pois ou légumes du caveau --- ne deviennent des déchets de Couche~1.
+
+\section{Amortissement par cycles d'usage discrets et baux de garde dans le grand livre de \textit{L'Atelier}}
+\label{sec:ch7-workshop-ledger}
+
+À l'opposé, les clous, clés dynamométriques, cartes électroniques et mandrins de tour dans \textit{L'Atelier} ignorent le calendrier. Pour chaque actif durable, \texttt{col-storaged} suit :
+\begin{itemize}
+    \item \textbf{Service actif cumulé (\texttt{cumulative\_active\_use\_ms} et \texttt{cumulative\_cycles}) :} Incrémenté uniquement lorsque les transformateurs de courant ou codeurs de broche de Couche~2 signalent une charge active sous une enveloppe valide \texttt{ActuationEnvelopeV1} de Couche~4.
+    \item \textbf{Indice d'usure discret (\texttt{wear\_index\_bp} $\in [0, 10\,000\,\mathrm{bp}]$) et compte à rebours d'étalonnage (\texttt{cycles\_until\_calibration}) :} Dès que \texttt{wear\_index\_bp} franchit le seuil d'entretien préventif ($8\,500\,\mathrm{bp}$ sur les outils de Stade~II/III), la Couche~3 émet un signal d'entretien prédictif vers la Couche~4, insérant un échange planifié de roulement ou de lame en 5~minutes entre deux vagues de travail.
+    \item \textbf{Baux de garde finis (\texttt{custody\_lease\_cid} et \texttt{custody\_expiry\_hlc\_ms}) :} Lorsqu'une gardienne ou un gardien emprunte un outil partagé via la lentille \textit{L'Atelier}, la Couche~3 enregistre un bail de garde à durée de vie finie lié à un \texttt{ClaimHandle} aveuglé de 24~octets, libérant automatiquement la réservation au retour de l'outil ou à l'expiration du TTL.
+\end{itemize}
+
+\begin{lstlisting}[language=C++,caption={Structures C++20 à double grand livre \texttt{PantryPerishableBatchV50} et \texttt{WorkshopDurableToolTwinV50} dans \texttt{col-storaged}.},label={lst:ch7-pantry-workshop-structs}]
+#pragma once
+#include <cstdint>
+#include <algorithm>
+
+namespace collective::l3 {
+
+/**
+ * @brief Enregistrement C3 d'entropie biologique perissable appuyant la lentille "Le Garde-Manger" (D1, D5, CCI-3).
+ * Integre la decroissance thermique-temporelle continue d'Arrhenius (mK * ms) sans virgule flottante. 64 octets exacts.
+ */
+struct alignas(64) PantryPerishableBatchV50 {
+    uint64_t batch_lot_cid_hash{0};          // [0..7]   CID du lot alimentaire/reactif adresse par contenu
+    uint64_t cultivar_or_recipe_cid{0};      // [8..15]  CID de l'archetype du Graphe Ontologique
+    int64_t  current_mass_mg{0};             // [16..23] Masse physique restante en milligrammes (mg)
+    int64_t  remaining_bio_ttl_ms{0};        // [24..31] TTL biologique d'Arrhenius restant (ms)
+    int64_t  surplus_share_window_ms{86'400'000LL}; // [32..39] Declenche offre voisin a <= 24h restantes
+    int64_t  reference_temp_mk{277'150};     // [40..47] Temp. de base (4.0 C = 277,150 mK)
+    int64_t  last_measured_temp_mk{277'150}; // [48..55] Derniere lecture sonde chaine du froid C2 (mK)
+    uint16_t q10_acceleration_bp{25'000};    // [56..57] Vitesse d'alteration 2.50x par +10,000 mK (+10 K)
+    uint16_t spoilage_hazard_bp{0};          // [58..59] Risque cumulatif d'alteration 0..10000 bp
+    uint8_t  surplus_offer_active{0};        // [60]     1 si diffuse aux voisins R1 avant perte
+    uint8_t  detour_pause_detected{0};       // [61]     1 si prelevement domestique local en pause
+    uint16_t reserved_pad{0};                // [62..63] Rembourrage explicite ligne de cache (64B total)
+};
+static_assert(sizeof(PantryPerishableBatchV50) == 64,
+              "PantryPerishableBatchV50 must occupy exactly 1 cache line (64 bytes).");
+
+/**
+ * @brief Enregistrement C3 de cycles mecaniques durables appuyant la lentille "L'Atelier" (D5, D7, CCI-3, CCI-6).
+ * Independant du calendrier ; vieillit strictement par cycles actifs, ms de broche et travail mecanique. 64 octets exacts.
+ */
+struct alignas(64) WorkshopDurableToolTwinV50 {
+    uint64_t tool_did_hash{0};               // [0..7]   Empreinte d'identite materielle Jumeau Numerique C2
+    uint64_t custody_lease_cid{0};           // [8..15]  CID du bail de garde a TTL fini actif (0=libre)
+    uint64_t custody_expiry_hlc_ms{0};       // [16..23] Horodatage obligatoire d'expiration du bail fini
+    int64_t  cumulative_active_use_ms{0};    // [24..31] Temps actif cumule moteur/broche (ms)
+    int64_t  erc_amortized_per_cycle_uj{0};  // [32..39] lambda_ERC C3 par cycle de travail (uJ)
+    int64_t  cumulative_cycles{0};           // [40..47] Cycles discrets d'actionnement / fabrication
+    int32_t  cycles_until_calibration{500};  // [48..51] Decompte vers etalonnage planifie C4
+    uint32_t required_capability_mask{0};    // [52..55] Masque de justificatif VC Scenario Kappa Pilier II
+    uint16_t wear_index_bp{0};               // [56..57] 0..10000 bp (8500 bp declenche echange 5 min)
+    uint16_t unscheduled_fault_prob_bp{350}; // [58..59] Stade I: 350 bp, Stade II: 40 bp, Stade III: 5 bp
+    uint8_t  fleet_tier{0};                  // [60]     0=ScavengedL7, 1=RightToRepairHybrid, 2=OpenSpec
+    uint8_t  predictive_swap_queued{0};      // [61]     1 si echange metrique preventif 5 min planifie
+    uint16_t reserved_pad{0};                // [62..63] Rembourrage explicite ligne de cache (64B total)
+};
+static_assert(sizeof(WorkshopDurableToolTwinV50) == 64,
+              "WorkshopDurableToolTwinV50 must occupy exactly 1 cache line (64 bytes).");
+
+constexpr void StepPantryArrheniusDecayV50(
+    PantryPerishableBatchV50& lot,
+    int64_t ambient_temp_mk,
+    int64_t dt_ms,
+    int64_t initial_nominal_ttl_ms) noexcept {
+    if (dt_ms <= 0 || lot.remaining_bio_ttl_ms <= 0) {
+        return;
+    }
+    lot.last_measured_temp_mk = ambient_temp_mk;
+    const int64_t delta_mk = ambient_temp_mk - lot.reference_temp_mk;
+    // Multiplicateur Q10 lineaire-exponentiel par morceaux en points de base par 10,000 mK (10 K)
+    int64_t rate_multiplier_bp = 10'000;
+    if (delta_mk > 0) {
+        const int64_t excess_slope_bp = static_cast<int64_t>(lot.q10_acceleration_bp) - 10'000;
+        rate_multiplier_bp = 10'000 + ((delta_mk * excess_slope_bp) / 10'000);
+    }
+    const int64_t bio_burn_ms = (dt_ms * rate_multiplier_bp) / 10'000;
+    lot.remaining_bio_ttl_ms = std::max<int64_t>(0, lot.remaining_bio_ttl_ms - bio_burn_ms);
+    if (initial_nominal_ttl_ms > 0) {
+        const int64_t consumed_ms = initial_nominal_ttl_ms - lot.remaining_bio_ttl_ms;
+        lot.spoilage_hazard_bp = static_cast<uint16_t>(
+            std::clamp<int64_t>((consumed_ms * 10'000LL) / initial_nominal_ttl_ms, 0, 10'000));
+    }
+    if (lot.remaining_bio_ttl_ms <= lot.surplus_share_window_ms && lot.remaining_bio_ttl_ms > 0) {
+        lot.surplus_offer_active = 1;
+    }
+}
+
+} // namespace collective::l3
+\end{lstlisting}

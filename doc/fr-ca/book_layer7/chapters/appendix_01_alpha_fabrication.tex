@@ -1,0 +1,38 @@
+\chapter{Scénario Alpha (\texttt{SCN-ALPHA-FAB}) : Fabrication conviviale, plans paramétriques et bibliothèque d'outils}
+\label{app:scenario-alpha}
+
+\section{Portée en mode double en Couche~7 et carapace juridique coopérative}
+Le Scénario Alpha (\texttt{docs/scenarios/alpha\_fabrication/qc/}, Vague~B, Stade~1A $\to$ 3) régit la bibliothèque d'outils de quartier, l'atelier d'usinage et le commun de fabrication paramétrique.
+\begin{itemize}
+    \item \textbf{Mode de portée en Couche~7 :} \textit{Mode double (Approvisionnement transitoire en alliages/composantes et exportation résiduelle d'usinage CNC de précision)}. Acquiert des barres brutes, microcontrôleurs silicium et plaquettes carbure via le résolveur récursif de nomenclature en 3 paliers (\texttt{UPWARD\_YIELD\_L7\_PROCUREMENT}) uniquement après que le stock local (\texttt{Tier~A}) et les pairs fédérés des anneaux~$R_1\text{--}R_3$ en \texttt{BCC} (\texttt{Tier~B}) répondent vides ; exporte les pièces d'usinage CNC de haute facture sous le bouclier exergétique ($V \le \kappa E$) jusqu'à $\Phi_t = 0$.
+    \item \textbf{Carapace juridique québécoise et canadienne :} Bibliothèque d'outils en \textbf{association sans personnalité morale} (\texttt{art.~2186 C.c.Q.}) et contrat de \textbf{prêt à usage gratuit / commodat} (\texttt{art.~2313--2326 C.c.Q.}) aux Stades~1A/1B, évoluant vers une \textbf{coopérative de solidarité ou de travail} (\textit{Loi sur les coopératives}, \texttt{RLRQ, c.~C-67.2}) exécutant des ententes de services partagés (\texttt{ESP}) à prix coûtant et s'appuyant sur les protections du \textbf{Projet de loi~29 sur le droit à la réparation du Québec} (\texttt{L.Q.~2023, c.~21}, modifiant la \textit{Loi sur la protection du consommateur}, \texttt{RLRQ, c.~P-40.1}, contre l'obsolescence programmée et le blocage de pièces) ainsi que sur la réciprocité matérielle ouverte \textbf{CERN-OHL-S-2.0}.
+    \item \textbf{Ancrage montréalais et sécurité industrielle (\texttt{qc/README.md}) :} Ateliers communautaires des ruelles vertes (Pointe-Saint-Charles, Hochelaga-Maisonneuve, Rosemont) et d'Estrie, immobilisant l'outillage lourd hors marché dans une \textbf{Fiducie d'utilité sociale (\texttt{FUS}, \texttt{art.~1270--1298 C.c.Q.})}, appliquant le cadenassage matériel \texttt{LOTO} conforme aux normes \textbf{CNESST / LSST (\texttt{RLRQ, c.~S-2.1}) / RSST / CSA~Z460}, et convertissant les mesures de chantier québécoises (\texttt{"2×4"}, \texttt{"3/4 de pouce"}, \texttt{"contreplaqué 4×8"}) en entiers SI 64 bits.
+\end{itemize}
+
+\section{Arrimage architectural du Conseil de l'Horizon v3.2 (\texttt{D5}--\texttt{D8}, \texttt{CCI-2}--\texttt{CCI-6})}
+\begin{enumerate}
+    \item \textbf{Appartenance au n\oe{}ud ($N_s = 1 \to 6$) et échelle d'apprentissage du Pilier~II :} Le poids décisionnel $V_{i,\mathrm{bp}}(t) = 10\,000 + R_{i,\mathrm{bp}}(t)$ est circonscrit aux gardiens actifs de l'atelier ($N_s$). L'activation des machines exige des attestations vérifiables de capacité \texttt{BBS+} du \texttt{Scénario Kappa} (coupure matérielle \texttt{LOTO} en $<10\,\mathrm{ms}$), tandis que les nouveaux venus ($R_i = 0$) acquièrent leur première intendance en cosignant avec un mentor des rétrofits Droit à la réparation de Stade~II.
+    \item \textbf{Lentille primaire de Couche~6 (\textit{L'Atelier} vs \textit{Le Garde-Manger}) :} \textbf{\textit{La Lentille de l'Atelier}} suit les cycles d'usage discrets indépendants du calendrier (\texttt{workshop:cumulativeUseMs}, \texttt{wearIndexBp}, \texttt{calibrationDueUse}), les baux de garde d'outils et les créneaux créatifs privés en $R_0$.
+    \item \textbf{Bail d'hyperviseur du N\oe{}ud enveloppant et cascade BPMN en 3 niveaux :} Opère dans un bail enveloppant de baie industrielle ($L_{\max} = 8\,500\,\mathrm{cB}$ le jour / $5\,000\,\mathrm{cB}$ la nuit, $P_{\max} = 4\,500\,000\,\mathrm{mW}$). Lorsqu'un plan exige une soudure laser indisponible localement, la \textbf{substitution de macro-activité de Niveau~2} de la Couche~4 y insère \texttt{macro:FlangedM6BoltedJointWithGasket} conformément à la \textbf{Règle de la Clé Unique} (boulonnerie inox 316 \texttt{M6}/\texttt{M8}).
+\end{enumerate}
+
+\section{Progression de la flotte matérielle en 3 stades, nomenclature de rétrofit et élimination du tribut}
+\begin{table}[htbp]
+\centering
+\caption{Scénario Alpha (\texttt{SCN-ALPHA-FAB}) : progression de la flotte matérielle et courbe d'élimination du tribut fiduciaire}
+\label{tab:app01-alpha-hardware}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llllr@{}}
+\toprule
+\textbf{Stade de la flotte} & \textbf{Configuration d'outillage de fabrication} & \textbf{Provenance C2 et télémétrie} & \textbf{Nomenclature (BOM) du kit de rétrofit R2R Stade~II} & \textbf{Tribut C7 annuel} \\
+\midrule
+\textbf{Stade~I :} Rescapé C7 & Toupie CNC 3 axes verrouillée par DRM et soudeuse MIG résinée (Kijiji Montréal) & \texttt{0x04} ($p_{\mathrm{fault}}=350\,\mathrm{bp}$, gigue d'adaptation $\pm 1\,500\,\mathrm{bp}$) & Pince ampèremétrique externe de broche + capteur optique sur DEL de défaut & $85\,000\,\text{cents/an}$ \\
+\textbf{Stade~II :} Hybride R2R & Portique CNC en fonte conservé + cerveau de mouvement ouvert RISC-V/STM32H7 & \texttt{0x08} ($p_{\mathrm{fault}}=40\,\mathrm{bp}$, rétroaction d'encodeur en boucle fermée) & Carte STM32H7 LinuxCNC/GRBL, optocoupleurs $2{,}5\,\mathrm{kV}$, table rainurée T M6/M8 & $7\,500\,\text{cents/an}$ \\
+\textbf{Stade~III :} Spéc. ouverte & Fraiseuse 5 axes et tour natifs à spéc. ouverte avec jumeaux acoustiques de roulements & \texttt{0x02} ($p_{\mathrm{fault}}=5\,\mathrm{bp}$, échange prédictif de roulement de broche en 5 min) & Bâti coulé localement (\texttt{Scénario Thêta}) + roulements ISO 6204 + ATECC608A & $0\,\text{cents/an}$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\textbf{Déclencheur de découplage ($D_{\mathrm{fab},t} \le 300\,\mathrm{bp}$) :} Atteint lorsque $\ge 95\,\%$ des fixations et équerres mécaniques respectent les standards modulaires \texttt{M6}/\texttt{M8} et que la métallurgie de récupération locale du \texttt{Scénario Thêta} fournit tout le stock structural d'aluminium et d'acier.

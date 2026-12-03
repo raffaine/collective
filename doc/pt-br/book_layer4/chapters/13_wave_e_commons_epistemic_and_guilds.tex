@@ -1,0 +1,316 @@
+\chapter{Onda E: Terceiros Lugares, Comuns Epistêmicos, Cultura e Guildas de Ofício (\texttt{Epsilon}, \texttt{Iota}, \texttt{Lambda}, \texttt{Pi})}
+\label{ch:wave-e}
+
+\epigraph{As ferramentas são intrínsecas às relações sociais. Um indivíduo relaciona-se em ação com sua sociedade pelo uso de ferramentas que ele domina ativamente, ou pelas quais sofre passivamente a ação alheia. Ferramentas conviviais são aquelas que dão a cada pessoa que as usa a maior oportunidade de enriquecer o ambiente com os frutos de sua visão.}{--- Ivan Illich, \textit{A Convivencialidade} \parencite{illich1973}}
+
+As Ondas A até D asseguram o substrato metabólico, energético, ecológico e arquitetônico de um agrupamento de bairro. Porém, o florescimento humano não pode ser reduzido a quilocalorias, megajoules e madeira laminada cruzada \parencite{raworth2017,illich1973}. Quando o capitalismo comercial cerca a vida cívica, praças de bairro degeneram em franquias de café onde se paga para sentar, a investigação científica desaparece atrás de barreiras pagas de editoras e crises de reprodutibilidade, a música ao vivo capitula diante de monopólios de bilheteria biométrica ou denúncias de ruído, e o ofício técnico fragmenta-se em segredos comerciais proprietários \parencite{zuboff2019,han2015}. Inversamente, se uma cooperativa tenta coordenar espaços compartilhados de trabalho, laboratórios revisados por pares, festivais para centenas de pessoas e guildas de ofício entre bacias por meio de pontuações panópticas de reputação ou mercados de arte tokenizados, ela corrói exatamente a motivação intrínseca que busca libertar \parencite{ostrom1990,weiser1996calm}.
+
+A Onda E demonstra como a Camada~4 (\texttt{col-execd}) orquestra os comuns cívicos, epistêmicos, estéticos e de guildas policêntricas em quatro cenários sem jamais cruzar a fronteira da vigilância comportamental ou da mercantilização coercitiva: o Cenário \texttt{Epsilon} (Coworking como Terceiro Lugar, Bibliotecas de Ferramentas e a Carapaça Cooperativa da Camada~7), o Cenário \texttt{Iota} (Comuns Epistêmicos, Ciência Aberta Reprodutível e Investigação Intergeracional), o Cenário \texttt{Lambda} (Anfiteatros Culturais, Envelopes Perimetrais Acústicos e Encontros Lixo Zero) e o Cenário \texttt{Pi} (Guildas de Ofício Policêntricas Ostromianas, Credenciais de Revelação Seletiva BBS+ e Captura de Demanda Orientada por Intenções).
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    node distance=1.5cm and 2.1cm,
+    box/.style={rectangle, rounded corners=3pt, draw=black!75, thick, fill=gray!8, text width=3.4cm, align=center, font=\footnotesize, minimum height=1.25cm},
+    shield/.style={rectangle, rounded corners=3pt, draw=teal!75!black, very thick, fill=teal!6, text width=3.6cm, align=center, font=\footnotesize\bfseries, minimum height=1.3cm},
+    flow/.style={-{Stealth[length=2.4mm]}, thick, draw=black!75},
+    zkp/.style={-{Stealth[length=2.4mm]}, thick, dashed, draw=blue!70!black}
+]
+    \node[shield] (epsilon) {\textbf{Cenário \texttt{Epsilon}}\\Terceiro Lugar, Ferramentaria\\\& Central \texttt{GPO} na L7};
+    \node[box, right=2.3cm of epsilon] (iota) {\textbf{Cenário \texttt{Iota}}\\\texttt{AlexandriaDAG} 3 Clusters\\\& Ciência Reprodutível};
+    \node[box, below=1.7cm of epsilon] (lambda) {\textbf{Cenário \texttt{Lambda}}\\Festivais, Limites \texttt{cB} Escalares\\\& Sagas Lixo-Zero};
+    \node[shield, right=2.3cm of lambda] (pi) {\textbf{Cenário \texttt{Pi}}\\Guildas Translocais, Capacidades\\BBS+ \& Faróis de Demanda};
+
+    \draw[flow] (epsilon) -- node[above, font=\scriptsize, align=center] {8000\,\texttt{bp} Calor Rack\\\& Estúdios Equitativos} (iota);
+    \draw[flow] (iota) -- node[right, font=\scriptsize, align=center] {Padrões Calibrados\\\& Especificações \texttt{DPL v1}} (pi);
+    \draw[zkp] (pi) -- node[above, sloped, font=\scriptsize, text=blue!70!black] {\texttt{ClaimHandle} Cego 24 Bytes} (epsilon);
+    \draw[zkp] (pi) -- node[below, font=\scriptsize, text=blue!70!black, align=center] {Provas Segurança\\Montagem \& Áudio} (lambda);
+    \draw[flow] (epsilon) -- node[left, font=\scriptsize, align=center] {Escudo Eventos\\Lei 5.764/71 ($\Phi_t$)} (lambda);
+    \draw[flow] (iota) to[bend right=16] node[above, sloped, font=\scriptsize] {Acústica Aberta \& Gráfica} (lambda);
+\end{tikzpicture}%
+}
+\caption{Coreografia cívica, epistêmica, cultural e de guildas policêntricas da Onda E. Setas contínuas representam fluxos físicos de ferramentas, exergia hidrônica, acervo e carapaça jurídica; setas azuis tracejadas denotam provas de capacidade BBS+ com identidade cega emitidas pelo \texttt{col-kmsd} através de \texttt{/run/collective/ipc/l4\_l5.sock}.}
+\label{fig:wave-e-topology}
+\end{figure}
+
+% ==========================================================================
+\section{Cenário \texttt{Epsilon}: Terceiro Lugar de Coworking, Bibliotecas de Ferramentas e a Carapaça Cooperativa}
+\label{sec:scn-epsilon}
+
+Trabalhadores remotos modernos oscilam entre quartos isolados e redes comerciais de coworking que monetizam a escassez de mesas por precificação dinâmica enquanto vazam metadados de Wi-Fi corporativo; ao mesmo tempo, cooperativas de bairro nascentes enfrentam ágios de varejo e atritos burocráticos municipais ao transacionar com fornecedores externos da Camada~7. O Cenário \texttt{Epsilon} (\texttt{SCN-EPSILON-COWORK}) une um Terceiro Lugar calmo e não vigiado com uma biblioteca calibrada de ferramentas à ponte jurídico-econômica da Carapaça Cooperativa da Camada~7 em São Paulo: o \textbf{Ato Cooperativo (\texttt{Art.~79 da Lei 5.764/1971}, \texttt{Art.~146, III, `c' da CF/88} e \texttt{Lei 12.690/2012} das Cooperativas de Trabalho)}, com registro na \textbf{\texttt{JUCESP}} e \textbf{\texttt{OCESP}}, articulação aos programas de Economia Solidária da \textbf{\texttt{SMDET}} e emissão de \textbf{\texttt{NFS-e Paulistana}} estritamente na \texttt{VLAN 40} como Central de Compras Coletivas (\texttt{GPO}) e \emph{Carapaça como Serviço} (\emph{Carapace-as-a-Service}), além de diálogo direto com Bancos Comunitários paulistanos (como o Banco União Sampaio e o Banco Comunitário Paulo Freire).
+
+\subsection{Arrendamentos Equitativos de Estúdio, Pacotes de Cuidado Infantil e Sagas da Biblioteca de Ferramentas}
+
+Quando um membro ou par de guilda visitante solicita uma mesa ergonômica, cabine acústica de podcast ou bancada de eletrônica, o \texttt{col-execd} executa um \textbf{Fluxo Determinístico de Reserva Equitativa de Estúdio} que proíbe constitucionalmente precificação dinâmica ou leilão de vagas (invariante \texttt{surge\_multiplier\_bp == 10000}). As reservas adquirem um \texttt{L3ResourceLeaseLock} limitado no tempo ordenado sob $\prec_{\mathrm{res}}$ (\texttt{1:STATION:DESK\_04} $\to$ \texttt{2:TOOL:OSCILLOSCOPE\_RIGOL}). A chegada é verificada por um aperto de mão efêmero local via BLE contra um \texttt{ClaimHandle} cego de 24~bytes; se a pessoa não confirmar presença dentro do temporizador de tolerância de $900000\,\mathrm{ms}$ ($15\text{ minutos}$), um evento de fronteira interruptivo transiciona o token para \texttt{CANCELLED} ($t < t_{\mathrm{actuate}}$) e devolve a mesa ao pool de entrada livre sem qualquer penalidade punitiva. No momento do check-in, um switch gerenciável de borda provisiona uma VLAN IEEE 802.1Q isolada por sessão com isolamento cliente-a-cliente de quadros e registro zero de DNS ou carga de pacotes \parencite{rose2020zero}. Crucialmente, mães e pais que enviam um \texttt{ChildCareBundleIntent} disparam uma porta paralela sincronizada nos Cenários \texttt{Delta} (reservando uma vaga no núcleo de brincadeira confiável) e \texttt{Gamma} (enfileirando uma tigela de refeição quente ao meio-dia), garantindo que o trabalho de foco profundo jamais seja condicionado ao isolamento doméstico.
+
+Para a biblioteca compartilhada de ferramentas do bairro (câmeras térmicas, torquímetros, multímetros Fluke, máquinas overloque), a retirada pivota na liberação física da trava do armário ($t_{\mathrm{actuate}}$). Toda devolução executa uma \textbf{Saga Determinística de Inspeção de Calibração \& Desgaste}: células de carga e marcadores fiduciais ópticos conferem a integridade do conjunto, incrementam contadores acumulados de uso (\texttt{tool\_wear\_ms}) e---sempre que o tempo de uso ultrapassa intervalos metrológicos do fabricante ou um usuário relata espontaneamente um instrumento que caiu no chão---desviam a ferramenta para \texttt{SALVAGE\_COMPENSATING} (\texttt{CALIBRATION\_QUARANTINE}), abrindo automaticamente um chamado de recalibração de bancada nos Cenários \texttt{Alpha}/\texttt{Pi} sem jamais multar o relato honesto.
+
+\subsection{Mediação Acústica Restaurativa, Nós Policêntricos Sobrepostos e Jurisprudência em Duas Velocidades (\texttt{D6})}
+
+Terceiros lugares em planta aberta fracassam quando ligações telefônicas não mediadas estilhaçam a concentração coletiva ou quando fiscais humanos policiam o silêncio. O Cenário \texttt{Epsilon} delega as normas acústicas a um \textbf{Envelope de Mediação Acústica Restaurativa} calmo e sem memória na Camada~2 \parencite{weiser1996calm}, alinhado à \texttt{ABNT NBR 10151}. Microfones MEMS de borda calculam níveis escalares em decibéis ponderados em A diretamente em buffers DMA de hardware (\texttt{pcm\_bytes\_persisted == 0}). Em zonas silenciosas de foco limitadas a $L_{\mathrm{focus}} \le 550\,\mathrm{cB}$ ($55{,}0\,\mathrm{dBA}$), tosses ou risadas passageiras são ignoradas; apenas se o som ambiente exceder $550\,\mathrm{cB}$ continuamente por $\Delta t > 180000\,\mathrm{ms}$ ($180\text{ segundos}$) é que \texttt{ActuationEnvelopeV1} pulsa suavemente uma luminária de mesa âmbar e despacha um convite local efêmero oferecendo uma cabine acústica \texttt{STC-50} desocupada.
+
+De forma mais ampla, o Cenário \texttt{Epsilon} e o Cenário \texttt{Lambda} exemplificam \textbf{Nós Policêntricos Sobrepostos em um Único Edifício Físico} (\texttt{D5}, \texttt{D6}, \texttt{CCI-4}). Considere o exemplo canônico do Conselho Horizon de uma artesã solo ($N_s = 1$, como a Bancada Pessoal de Luteria/Oficina de Maya \texttt{Node-Luthier-Maya} ou um Estúdio de Gravação de 1 pessoa) trabalhando às 22h00 em uma sala do edifício compartilhado \texttt{Node-Habitat-Block4} na Mooca ou na Vila. Dentro de seu próprio nó de ofício $N_s = 1$, Maya detém $V_{\mathrm{Maya}}(t) = 1 + R_{\mathrm{Maya}}(t) = 100\%$ de controle soberano sobre o projeto de seu instrumento e o ramo JSON-LD de seu fluxo. Contudo, para operar uma tupia CNC de precisão de 5~eixos na Sala~104 às 22h00, seu nó $N_s = 1$ importa automaticamente dois pactos externos da Camada~5 aplicados pelo \texttt{col-execd}:
+\begin{enumerate}
+    \item \textbf{Pacto Externo de Guilda de Ferramentas (\texttt{Node-FabGuild-Alpha}):} Verifica o \texttt{ClaimHandle} cego de 24~bytes de Maya frente a \texttt{cnc:5axis:operator} sob o Pilar~II (\texttt{collective:WorkCapabilityMatrix}) e vincula sua sessão ao livro-razão de amortização de desgaste $\lambda_{\mathrm{ERC}}$ da máquina na lente \textit{A Oficina}.
+    \item \textbf{Arrendamento do Nó Envolvente do Edifício (\texttt{EnvelopingBoundaryLeaseV50} de \texttt{Node-Habitat-Block4}):} Aplica os limites noturnos de divisória cegos ao domínio do edifício após as 21h00 (\texttt{max\_acoustic\_cb = 5500} [$55{,}0\,\mathrm{dBA}$ na escala de divisa], \texttt{max\_power\_mw = 1500000} [$1{,}5\,\mathrm{kW}$], \texttt{max\_thermal\_delta\_mk = 3000} [$+3{,}0\,\mathrm{K}$] e um \texttt{lease\_ttl\_ms} finito obrigatório).
+\end{enumerate}
+
+Quando arrendamentos físicos colidem dentro do edifício compartilhado, o \texttt{col-kmsd} e o \texttt{col-execd} executam a \textbf{Jurisprudência em Duas Velocidades} (\texttt{D6}) sem congelar a segurança física atrás de uma votação parlamentar:
+\begin{itemize}
+    \item \textbf{(1) O Caminho Rápido (\texttt{lease\_ttl\_ms} Finito \& Preempção Emergencial de Aspirador por Cano Estourado):}
+    Todo \texttt{EnvelopingBoundaryLeaseV50} carrega um \texttt{lease\_ttl\_ms} finito imposto em hardware para que nenhum estúdio ou bancada possa privar vizinhos indefinidamente. Além disso, suponha que um Estúdio de Gravação Acústica adjacente do Cenário \texttt{Lambda} detenha um arrendamento ativo de horário silencioso (\texttt{max\_acoustic\_cb = 4500}, ou $45{,}0\,\mathrm{dBA}$, \texttt{preemption\_priority\_tier = 200}) das 20h00 às 23h00. Às 21h15, um cano d'água rompe no poço de passagem sob o estúdio e sensores de umidade e pressão da Camada~2 disparam um alerta \texttt{HAZARD\_CLASS\_WATER\_INGRESS}. Sob o Pilar~IV (\texttt{collective:JurisprudenceEngine}), o fluxo de contenção estrutural \texttt{bpmn:EmergencyWetVacExtraction} (\texttt{preemption\_priority\_tier = 950}, exigindo $8.200\,\mathrm{cB}$ [$82{,}0\,\mathrm{dBA}$] e $2.200.000\,\mathrm{mW}$ [$2{,}2\,\mathrm{kW}$]) \textbf{preempciona} o arrendamento silencioso de $4.500\,\mathrm{cB}$ do Estúdio em tempo subsegundo de hardware: o \texttt{col-execd} concede o arrendamento emergencial de sobreposição acústica e elétrica ao aspirador de líquidos e à bomba de recalque, baixa em segurança a bandeira de gravação mestre do estúdio e registra um recibo criptográfico de preempção no \texttt{col-storaged}.
+    \item \textbf{(2) O Caminho Lento (Descompilação Ascendente de Diferença Semântica \& Compilação Descendente de Precedente):}
+    Depois que o alagamento é contido (ou sempre que ocorre uma disputa de fronteira não emergencial ainda não mapeada), o \texttt{col-execd} emite um \texttt{UpwardYieldPacketV31} ascendente (\texttt{ENVELOPE\_LEASE\_CONTENTION}) através de $\mathrm{L4} \to \mathrm{L5} \to \mathrm{L6}$, onde o \texttt{col-commonsd} descompila o rastro exato de telemetria SI em um \textbf{Cartão de Diferença Semântica da Camada~6} legível por humanos. Os membros do Nó Envolvente do edifício ($V_i(t) = 1 + R_i(t)$) revisam e ratificam um precedente permanente em \textit{diff}---exigindo corroboração por sensor duplo (\texttt{MoistureSensor > 100 mL AND FlowRateDelta > 50 mL/s}) antes de preempcionar uma tomada mestre ativa de Estúdio e concedendo automaticamente às sessões interrompidas um arrendamento prioritário de compensação de \texttt{+120 min} ($7.200.000\,\mathrm{ms}$). Uma vez ratificado, o \texttt{col-commonsd} compila o novo precedente de volta para baixo ($\mathrm{L6} \to \mathrm{L5} \to \mathrm{L4}$) em predicados inteiros permanentes de guarda BPMN na Camada~4 para que ninguém precise votar duas vezes sobre o mesmo conflito.
+\end{itemize}
+
+Simultaneamente, racks comunitários de computação refrigerados a líquido (hospedando réplicas do \texttt{col-storaged}, espelhos de conhecimento do Cenário \texttt{Iota} e trabalhos de CI do Cenário Zero) acoplam-se ao coletor hidrônico PEX-a do Cenário \texttt{Beta} por trocadores de calor a placas brasadas. A Camada~4 impõe eficiência de recuperação de calor residual $\eta_{\mathrm{rack}} \ge 8000\,\mathrm{bp}$ ($80\%$) no pré-aquecimento de água quente doméstica sempre que há demanda térmica de inverno ou banho, e estrangula automaticamente tarefas de computação em lote de Níveis 4--5 sempre que o estado de carga da bateria do microgrid cai abaixo de $\mathrm{SoC} < 3000\,\mathrm{bp}$ ($30\%$).
+
+Externamente, o Cenário \texttt{Epsilon} hospeda os portões determinísticos de execução para o acoplamento comercial com a Camada~7: agregação de compras coletivas no atacado como Central de Compras (\texttt{GPO}) sob o Ato Cooperativo (\texttt{Lei 5.764/1971}) --- convertendo compras em paletes no atacado em lotes internos de estoque em miligramas --- e faturamento de guilda \emph{Carapace-as-a-Service} com emissão de \texttt{NFS-e Paulistana} na \texttt{VLAN 40}. Todo fluxo comercial externo roda estritamente no \textbf{Nível de Prioridade 5 (Exportação)} e é limitado pelo teto estatutário de ingresso do agrupamento $\Phi_{\mathrm{cluster}}$ ($10.000\,\mathrm{bp}$ do orçamento de transição ratificado).
+
+\begin{invariant}[Calma do Terceiro Lugar, Recuperação Exergética de Rack e Autocongelamento de $\Phi_{\mathrm{cluster}}$]
+\label{inv:epsilon-gates}
+Para todo arrendamento ativo de estúdio do Cenário \texttt{Epsilon}, laço de rack computacional e fluxo de liquidação da carapaça na Camada~7 de Nível~5, o \texttt{col-execd} impõe:
+\begin{align}
+\mathtt{surge\_price\_bp} &= 10.000, \quad \mathtt{pcm\_audio\_bytes} = 0, \quad \eta_{\mathrm{rack\_hydronic}} \ge 8000\,\mathrm{bp}, \\
+\mathrm{SoC}_{\mathrm{grid}} < 3000\,\mathrm{bp} &\implies P_{\mathrm{batch\_tier4\_5}} = 0\,\mathrm{mW}, \\
+R_t > 0 &\land \left(\Phi_{\mathrm{cluster}} \ge 10.000\,\mathrm{bp} \implies \mathtt{external\_intake\_frozen} = \mathtt{true}\right),
+\end{align}
+onde $R_t > 0$ denota margem positiva de reserva ecológica local e de linha de base verificada antes de qualquer execução de exportação de Nível~5.
+\end{invariant}
+
+\begin{lstlisting}[caption={Quadro de envelope acústico, hidrônica de computação e corte da carapaça de Nível~5 do Cenário \texttt{Epsilon}},label={lst:epsilon-structs}]
+struct alignas(8) EpsilonThirdPlaceAndCarapaceState {
+    uint64_t studio_lease_hlc_expiry_ms;    // TTL equitativo; 0 precificacao dinamica
+    uint16_t focus_zone_scalar_cb;          // Teto calmo <= 550 cB (55,0 dBA)
+    uint32_t acoustic_exceedance_accum_ms;  // Convite para cabine apenas se > 180000 ms
+    uint16_t rack_heat_recovery_bp;         // Piso hidronico PEX-a >= 8000 bp
+    uint16_t microgrid_soc_bp;              // Estrangula lotes Nivel 4-5 se < 3000 bp
+    uint16_t phi_t_node_utilization_bp;     // Teto comercial externo local (bp)
+    uint16_t phi_cluster_utilization_bp;    // Autocongela entrada L7 em 10000 bp
+    uint8_t  reserve_margin_rt_positive;    // Deve ser 1 antes da admissao Nivel 5
+    uint8_t  vlan_client_isolation_active;  // IEEE 802.1Q zero-farejamento == 1
+    uint8_t  raw_pcm_or_dns_bytes_logged;   // Invariante constitucional == 0
+};
+\end{lstlisting}
+
+\subsection{Contratos Bilaterais de Socket e Progressão de Maturidade}
+
+Sobre \texttt{/run/collective/ipc/l3\_l4.sock}, o \texttt{col-execd} gerencia registros \texttt{L3ResourceLeaseLock} de mesas e ferramentas, atualiza \texttt{l3:epsilon:tool:<id>:wear\_ms} e registra divisões de lotes atacadistas \texttt{GPO} nos estoques dos Cenários \texttt{Gamma}/\texttt{Alpha}/\texttt{Nu}. Sobre \texttt{/run/collective/ipc/l4\_l5.sock}, o \texttt{col-kmsd} fornece contratos ricardianos assinados \texttt{Treaty\_CID} \parencite{grigg2004} vinculando alocações de retorno cooperativo e sobras sob o \textbf{Ato Cooperativo (\texttt{Art.~79 da Lei 5.764/1971} e \texttt{Art.~146, III, `c' da CF/88})} e difunde estados em tempo real do acumulador $\Phi_t$ / $\Phi_{\mathrm{cluster}}$; a Camada~4 jamais toca diretamente em APIs bancárias fiduciárias, emitindo comprovantes selados de liquidação de volta para cima aos adaptadores da Camada~6/7 via Retorno em U de Intenções (\textit{Intent U-Turn}). O Cenário \texttt{Epsilon} escala de uma mesa de estudos na sala de jantar, painel de ferramentas no corredor e grupo de compras coletivas de bairro no Estágio~1A, a um ponto de estudo e eletrônica na garagem com pré-aquecimento de água pelo calor residual no Estágio~1B, a um Terceiro Lugar de porta para a rua (integrado à economia solidária da \texttt{SMDET} e a um Banco Comunitário local) com carapaça cooperativa \texttt{Lei 5.764/71} (\texttt{JUCESP}/\texttt{OCESP}) no Estágio~2, até um pavilhão de coworking em campus e biblioteca metrológica biorregional de instrumentação no Estágio~3.
+
+% ==========================================================================
+\section{Cenário \texttt{Iota}: Comuns Epistêmicos, Ciência Aberta Reprodutível e Círculos de Investigação}
+\label{sec:scn-iota}
+
+A resiliência civilizatória entra em colapso quando a literatura científica fica trancada atrás de editoras comerciais, experimentos publicados falham na replicação básica independente e a escolarização reduz crianças a coortes vigiadas por notas de prova ranqueadas ao longo de curvas normais coercitivas \parencite{illich1973,corbett1995bkt}. O Cenário \texttt{Iota} (\texttt{SCN-IOTA-EPISTEMIC}) orquestra um DAG de conhecimento da \emph{Biblioteca de Alexandria} resistente à censura, pipelines de replicação experimental em múltiplos agrupamentos ancorados em proveniência de sensores físicos e círculos de investigação multietários totalmente expurgados de mensalidades e vigilância em sala de aula.
+
+\subsection{Fixação Geográfica em 3 Clusters, as Três Bibliotecas Soberanas JSON-LD e Reconstruções no Excedente Solar}
+
+Para garantir a sobrevivência do conhecimento humano prático e teórico frente a partições de rede ou censura institucional, o \texttt{col-execd} executa um \textbf{Fluxo Determinístico de Fixação Geográfica de Acervo em 3 Clusters} sobre o \texttt{AlexandriaKnowledgeDAG}. Sob a \textbf{Arquitetura Ratificada v3.2 de Franquia em Código Aberto (``O Sistema Speedee Sem o Aluguel'')} (\texttt{D7}, \texttt{CCI-5}), o Cenário \texttt{Iota} e o Cenário \texttt{Pi} organizam todo o conhecimento ciberfísico nas \textbf{Três Bibliotecas Soberanas JSON-LD Endereçadas por Conteúdo} replicadas sobre a Camada~3 (\texttt{col-storaged} / \texttt{col-meshd}):
+\begin{enumerate}
+    \item \textbf{1.\ O Grafo Ontológico (\texttt{collective:OntologicalArtifactGraph}):} Definições W3C JSON-LD endereçadas por conteúdo de materiais, ferramentas, fixadores métricos padrão (\texttt{M6}, \texttt{M8}), contêineres modulares (\texttt{Gastronorm GN 1/1}, caixa \texttt{ISO 600x400 mm}), classes de equivalência funcional, credenciais de capacidade e esquemas de \textbf{Kits de Retrofit Híbrido Direito ao Reparo de Estágio~II}.
+    \item \textbf{2.\ O Registro de Orquestração (\texttt{collective:ParameterizedBpmnTemplate}):} Modelos de franquia BPMN~2.0 / redes de Petri componíveis e parametrizados em que cada nó de tarefa declara restrições funcionais abstratas e intervalos SI canônicos de 64~bits em vez de modelos proprietários de máquinas, suportando \textit{Instanciação Chave-na-Mão}, \textit{Fork Semântico Localizado} (\texttt{prov:wasDerivedFrom}) e \textit{Montage em Campo Aberto} (15\% de capacidade experimental).
+    \item \textbf{3.\ A Linha de Base Física (\texttt{collective:ThermodynamicBenchmarkLedger}):} Distribuições empíricas de telemetria assinadas (\textbf{\texttt{collective:thermodynamicProof}}) registrando a exergia específica real consumida ($\mathrm{uJ / mg}$), taxa de falha por refugo ou deterioração (pontos-base $\mathrm{bp}$), duração do ciclo ($\mathrm{ms}$), tempo médio observado entre falhas (\texttt{observed\_mtbf\_sec}) e Custo Ecológico de Reposição da Camada~3 ($\lambda_{\mathrm{ERC}}$) atingidos por cada linhagem de receita em implantações físicas reais---viabilizando \textit{Classificação Empírica de Linhagens} sem agências corporativas de classificação.
+\end{enumerate}
+Todo CID raiz IPLD ratificado nas Três Bibliotecas Soberanas e acervos científicos abertos (instantâneos Kiwix, cadeias de compiladores POSIX/Rust/RISC-V, manuais de guarda de sementes crioulas e léxicos multilíngues incluindo português brasileiro e Guarani Mbya) precisa ser fixado criptograficamente em pelo menos $k \ge 3$ agrupamentos de bacias $R_3 \dots R_5$ geográfica e topologicamente distintos \parencite{fall2003,shapiro2011crdt} sobre espelhos ZFS com ECC. Tarefas mensais de varredura contra degradação silenciosa de bits verificam árvores de Merkle BLAKE3; se um setor de disco se degradar ou um agrupamento remoto sair do ar, uma saga autonômica de reparo busca os blocos IPLD faltantes via enlaces BPVP/DTN até restaurar a redundância em $3\text{ clusters}$.
+
+Reconstruções completas de índice invertido de texto integral, passagens de OCR multilíngue e compilações curriculares em 4~modalidades (gerando manipuláveis táteis em madeira via Cenário \texttt{Alpha}, apostilas impressas em risografia com tinta à base de soja/vegetal encadernadas em papel de trapo dos Cenários \texttt{Lambda}/\texttt{Mu}, pacotes e-ink offline e kits práticos de laboratório acoplados ao letramento em governança do Cenário \texttt{Kappa}) são agendadas estritamente como \textbf{Fluxos Elásticos em Lote no Excedente Solar}: os tokens aguardam estacionados em \texttt{WAITING\_SIGNAL} até que \texttt{sig:alpha.solar\_curtailment\_imminent} dispare, convertendo fótons fotovoltaicos do meio-dia que seriam cortados em estrutura epistêmica permanente.
+
+Nos \emph{Círculos de Investigação Multietários}, os aprendizes exploram grafos de maestria inspirados em rastreamento de conhecimento em ritmo próprio \parencite{corbett1995bkt} guardados estritamente em cofres privados locais em $R_0$: a Camada~4 impõe \texttt{tuition\_fiat\_cents == 0}, \texttt{student\_surveillance\_sensors == 0} (zero rastreamento ocular por webcam, registro de teclas ou pontuação de engajamento) e \texttt{coercive\_bell\_curve\_grading == false}.
+
+\subsection{Replicação Experimental com Proveniência de Hardware e Atualização de Constantes do Oasis}
+
+Resolver a crise de reprodutibilidade científica exige vincular afirmações experimentais diretamente à metrologia física à prova de adulteração, e não a planilhas autodeclaradas. Quando o laboratório de um nó publica um \texttt{ExperimentalProtocolBPMN} (como testar uma formulação de biocarvão do Cenário \texttt{Mu}, uma mistura geopolimérica do Cenário \texttt{Theta} ou um extrato micelial do Cenário \texttt{Eta}), o \texttt{col-execd} despacha convites cegos de replicação para $N \ge 3$ nós topologicamente independentes de $R_3 \dots R_5$.
+
+Antes que qualquer ensaio de replicação possa transicionar de \texttt{READY} para \texttt{EXECUTING}, a Camada~4 verifica duas precondições estritas: primeiro, o certificado de calibração de cada instrumento participante precisa apresentar desvio $\le 50\,\mathrm{bp}$ ($0{,}50\%$) frente a constantes físicas primárias (como uma célula de ponto triplo da água a $273160\,\mathrm{mK}$, ou $0{,}01^\circ\mathrm{C}$, e massas-padrão Classe E2); segundo, todo fluxo de telemetria ingerido da Camada~2 precisa carregar \texttt{QUALITY\_HARDWARE\_ROOT} (\texttt{0x02}) e proveniência de assinatura do enclave \texttt{ATECC608A} (\texttt{0x20}) \parencite{microchip_atecc608a}, vinculando leituras brutas em séries temporais diretamente a cadernos de laboratório IPLD assinados e rejeitando entradas sintéticas \texttt{0x01}.
+
+\begin{theorem}[Portão Epistêmico de Replicação Multinó Atestada em Hardware]
+\label{thm:iota-replication}
+Uma atualização empírica de parâmetro $\hat{\theta}$ (com limiar inteiro de confiança de efeito $p_{\mathrm{scaled}} < 100\,\mathrm{bp}$, ou seja, $p < 0{,}01$) é admitida no \texttt{AlexandriaKnowledgeDAG} ratificado e autorizada a atualizar constantes inteiras de simulação do Oasis (\texttt{L1b}) se e somente se pelo menos $N \ge 3$ agrupamentos independentes $\{C_1, \dots, C_N\}$ satisfizerem:
+\begin{equation}
+\forall i \in \{1,\dots,N\}:\quad \mathrm{Drift}_i \le 50\,\mathrm{bp} \;\land\;
+(\mathtt{prov\_flags}_i \,\&\, \mathtt{0x22}) = \mathtt{0x22} \;\land\;
+|\hat{\theta}_i - \bar{\theta}| \le \epsilon_{\mathrm{rep}}.
+\end{equation}
+Crucialmente, \textbf{replicações nulas ou negativas} rigorosamente executadas recebem $10.000\,\mathrm{bp}$ ($100\%$) de paridade igual de reconhecimento ao guardião frente a descobertas positivas, eliminando o viés de publicação na raiz do protocolo, enquanto toda descoberta ratificada emite imediatamente um diodo com carimbo de anterioridade sob Licença de Publicação Defensiva (\texttt{DPL v1}) para bloquear o cercamento por patentes externas (no \texttt{INPI} e globalmente).
+\end{theorem}
+
+\begin{lstlisting}[caption={Estruturas do Cenário \texttt{Iota} para fixação em 3 clusters, portão metrológico e privacidade na investigação},label={lst:iota-structs}]
+struct alignas(8) IotaEpistemicAndReplicationRegs {
+    uint8_t  corpus_geo_cluster_pins;       // Piso rigido de redundancia >= 3 clusters
+    uint8_t  independent_replications_n;    // Portao de ratificacao >= 3 nos R3..R5
+    uint16_t instrument_drift_bp;           // Calibracao <= 50 bp vs 273160 mK
+    uint8_t  sensor_provenance_mask;        // Deve casar 0x22 (HW_ROOT | ATECC608A)
+    uint16_t p_value_threshold_bp;          // Portao estatistico < 100 bp (p < 0.01)
+    uint16_t negative_result_parity_bp;     // Invariante antivies == 10000 bp
+    uint32_t tuition_fiat_cents;            // Invariante constitucional == 0
+    uint8_t  student_surveillance_sensors;  // Invariante constitucional == 0
+    uint8_t  bell_curve_ranking_enabled;    // Invariante constitucional == 0
+    uint8_t  dpl_v1_prior_art_published;    // Escudo defensivo de patente == 1
+};
+\end{lstlisting}
+
+\subsection{Contratos Bilaterais de Socket e Progressão de Maturidade}
+
+Através de \texttt{l3\_l4.sock}, o \texttt{col-execd} fixa DAGs IPLD verificados de cadernos de laboratório (\texttt{l3:iota:notebook:<cid>}), dispara atualizações \texttt{OasisConstantPatch} quando o Teorema~\ref{thm:iota-replication} tem êxito e agenda rodadas de encadernação em risografia durante o excedente solar. Através de \texttt{l4\_l5.sock}, o \texttt{col-kmsd} verifica a independência topológica dos $N \ge 3$ nós replicadores via disjunção de caminhos AS no BPVP, assina faróis defensivos de anterioridade \texttt{DPL v1} e impõe isolamento absoluto em $R_0$ sobre registros de maestria do aprendiz. O Cenário \texttt{Iota} cresce de uma estante offline Kiwix em Raspberry Pi/Rockchip, mesa de estudos doméstica e kit científico com balança de cozinha de precisão no Estágio~1A, a núcleos de investigação de bairro e bancadas compartilhadas de microscopia óptica no Estágio~1B, a laboratórios comunitários abertos de metrologia e ciências úmidas e casas editoras em risografia no Estágio~2, até observatórios biorregionais de pesquisa e campi politécnicos abertos no Estágio~3.
+
+% ==========================================================================
+\section{Cenário \texttt{Lambda}: Encontros Culturais, Envelopes Acústicos Perimetrais e Lixo Zero}
+\label{sec:scn-lambda}
+
+Festivais comerciais geram montanhas de plástico descartável, excluem vizinhos trabalhadores pelo cambismo algorítmico, implantam catracas com reconhecimento facial e disparam subgraves sobre limites residenciais e de fauna silvestre; enquanto isso, ``economias de criadores'' tokenizadas reduzem a música e a escultura a micromercadorias especulativas \parencite{han2015,zuboff2019}. O Cenário \texttt{Lambda} (\texttt{SCN-LAMBDA-CULTURE}) orquestra apresentações alegres para centenas de pessoas, festas solsticiais e residências artísticas amparadas por bolsas culturais incondicionais (\texttt{LC}) com \texttt{art\_tokens\_minted == 0}, envelopes escalares estritos em decibéis no perímetro conforme a \texttt{ABNT NBR 10151} e circularidade material de $10.000\,\mathrm{bp}$ sem deixar rastro (\textit{Leave-No-Trace}).
+
+\subsection{Coreografia Multicênica de Festivais e Ciclos Materiais Artesanais}
+
+Um festival regional de solstício ou espetáculo teatral ao ar livre representa uma das coreografias de maior ramificação dentro do \texttt{col-execd}, disparando centenas de tokens filhos sincronizados em seis cenários sob uma chave compartilhada de correlação do evento $\kappa_{\mathrm{event}}$:
+\begin{itemize}
+    \item \textbf{Nutrição \& Louça Reutilizável (\texttt{Gamma}):} Pré-posiciona fermentações em grande escala e caldeirões da Lareira ao lado de um ciclo de lavagem de $10.000\,\mathrm{bp}$ com copos e pratos de aço inoxidável (zero descartáveis plásticos).
+    \item \textbf{Picos de Transporte \& Santuários \texttt{No-Transit} (\texttt{Beta}):} Programa reforços de vans e triciclos elétricos ligando às estações de metrô e trem da \texttt{CPTM} enquanto ativa barreiras dinâmicas de geocerca \texttt{No-Transit} em torno de praças de pedestres e zonas silenciosas dos Cenários \texttt{Psi}/\texttt{Phi}.
+    \item \textbf{Hospitalidade \& Saneamento sob Pressão Negativa (\texttt{Zeta} \& \texttt{Mu}):} Aloca alojamentos para visitantes e implanta módulos sanitários sob pressão negativa com biocarvão e separação de urina para estruvita cujos cassetes cheios seguem diretamente para compostagem termofílica de $72\text{ horas}$.
+    \item \textbf{Suprimento de Palco no Microgrid \& Mídias Artesanais (\texttt{Alpha}, \texttt{Eta}, \texttt{Theta}, \texttt{Nu}):} Pré-carrega bancos exclusivos de baterias LFP de evento para que a iluminação cênica e os amplificadores de PA jamais drenem reservas residenciais de $B_{\mathrm{baseline}}$, enquanto luthiers (de violas caipiras, rabecas e violões), gravadores e figurinistas trabalham com madeira sonora $100\%$ circular seca até $\le 800\,\mathrm{bp}$ ($8{,}0\%$) de umidade (\texttt{Eta}), ocres de óxidos minerais e sinos de bronze (\texttt{Theta}), papel de trapo (\texttt{Mu}) e cortinas cênicas com tingimento natural (\texttt{Nu}).
+\end{itemize}
+
+Crucialmente, as comunidades podem acionar o sinalizador de \textbf{Encontro Sagrado \& Não Mediado (\texttt{Protocolo de Recusa})} para vigílias de luto, música acústica de câmara ou cerimônias rituais e práticas sagradas como o \emph{Nhandereko} nas Terras Indígenas Guarani Mbya (Jaraguá e Tenondé Porã / Parelheiros) e tradições quilombolas: o \texttt{col-execd} executa uma checagem prévia de segurança e então desenergiza fisicamente a telemetria ambiental não essencial e a automação luminosa em todo o anfiteatro até o amanhecer.
+
+\subsection{Envelopes Escalares de Decibéis por Horário e Sagas de Desmontagem Lixo-Zero}
+
+Para harmonizar som ao vivo vibrante com crianças dormindo (\texttt{Delta}), idosos (\texttt{Phi}), vizinhos de bairros adensados de São Paulo e anfíbios e corujas noturnas das bordas da Cantareira e Mata Atlântica (\texttt{Eta}), taludes acústicos de terra projetados com o Cenário \texttt{Xi} fornecem $\ge 180\,\mathrm{cB}$ ($18{,}0\,\mathrm{dB}$) de atenuação geométrica passiva, apoiados por \textbf{Envelopes Perimetrais Escalares de Decibéis} arrendados em hardware rodando em postes Zephyr de divisa segundo os referenciais da \texttt{ABNT NBR 10151}:
+\begin{enumerate}
+    \item \textbf{Perímetro Residencial Diurno (\texttt{09h00--22h00} local):} Teto escalar ponderado em A na divisa $L_{\mathrm{day}} \le 550\,\mathrm{cB}$ ($55{,}0\,\mathrm{dBA}$).
+    \item \textbf{Recolher Noturno Silencioso (\texttt{22h00--09h00} local):} Estreita automaticamente o envelope em hardware para $L_{\mathrm{night}} \le 450\,\mathrm{cB}$ ($45{,}0\,\mathrm{dBA}$), transferindo encontros madrugada adentro para abóbadas acústicas aterradas ou transmissões locais em FM de baixa potência / Opus por fones de ouvido.
+    \item \textbf{Teto de Baixa Frequência em Corredor de Fauna:} O teto de subgraves ponderado em C $L_{\mathrm{wild,C}} \le 650\,\mathrm{cB}$ ($65{,}0\,\mathrm{dBC}$) protege continuamente zonas de nidificação florestal adjacentes contra vibração de graves acoplada pelo solo.
+\end{enumerate}
+
+A $9000\,\mathrm{bp}$ ($90\%$) de qualquer teto ativo de decibéis, o sinalizador na mesa da técnica de som passa para âmbar e um limitador DSP de borda aplica compressão suave; somente se o som na divisa violar o teto continuamente por $50$ tiques consecutivos de $10\,\mathrm{Hz}$ ($5000\,\mathrm{ms}$) o \texttt{col-actuated} executa um corte suave de relé de PA no cruzamento por zero. Os postes perimetrais calculam energia RMS estritamente em registradores DMA voláteis (\texttt{0} bytes de forma de onda PCM bruta ou biometria vocal jamais deixam o ADC do microfone).
+
+\begin{invariant}[Conformidade Acústica Perimetral, Zero Tokenização de Arte e Fechamento Lixo-Zero]
+\label{inv:lambda-culture}
+Todo encontro cultural $\kappa_{\mathrm{event}}$ do Cenário \texttt{Lambda} impõe limites acústicos em tempo real durante a apresentação e fechamento Lixo-Zero conservador de massa em até $86400000\,\mathrm{ms}$ ($24\text{ horas}$) após o encerramento:
+\begin{align}
+L_{\mathrm{perim,A}}(t) &\le \begin{cases} 550\,\mathrm{cB} & t \in \mathcal{T}_{\mathrm{day}} \\ 450\,\mathrm{cB} & t \in \mathcal{T}_{\mathrm{night}} \end{cases}, \quad
+L_{\mathrm{wild,C}}(t) \le 650\,\mathrm{cB}, \quad \mathtt{pcm\_bytes} = 0, \\
+\mathtt{art\_tokens\_minted} &= 0, \quad \mathtt{biometric\_tickets} = 0, \quad M_{\mathrm{landfill\_waste}} = 0\,\mathrm{mg}.
+\end{align}
+Uma instância de evento não pode transicionar de \texttt{TEARDOWN\_ACTIVE} para \texttt{COMPLETED} até que a contagem de louças do Cenário \texttt{Gamma} concilie, os pesos dos cassetes do Cenário \texttt{Mu} fechem o balanço e as vistorias de umidade e compactação do gramado sejam aprovadas.
+\end{invariant}
+
+\begin{lstlisting}[caption={Estado do envelope perimetral de decibéis por horário e da saga Lixo-Zero do Cenário \texttt{Lambda}},label={lst:lambda-structs}]
+struct alignas(8) LambdaAcousticAndFestivalState {
+    uint16_t perim_dba_day_cap_cb;          // Teto 09:00-22:00 <= 550 cB
+    uint16_t perim_dba_night_cap_cb;        // Teto 22:00-09:00 <= 450 cB
+    uint16_t wildlife_dbc_bass_cap_cb;      // Teto subgrave fauna <= 650 cB (dBC)
+    uint16_t berm_passive_attenuation_cb;   // Talude de terra Xi >= 180 cB (18 dB)
+    uint16_t breach_consecutive_ticks;      // Corte suave no zero em 50 tiques (5s)
+    uint16_t tonewood_kiln_moisture_bp;     // Portao madeira luteria <= 800 bp (8,0%)
+    uint64_t landfill_residual_waste_mg;    // Portao Lixo-Zero == 0 mg
+    uint32_t art_or_ticket_tokens_minted;   // Antimercantilizacao == 0
+    uint8_t  protocol_of_refusal_sacred;    // Desenergiza sensores ambientais quando 1
+    uint8_t  raw_audio_or_face_bytes;       // Invariante antivigilancia == 0
+};
+\end{lstlisting}
+
+\subsection{Contratos Bilaterais de Socket e Progressão de Maturidade}
+
+Sobre \texttt{l3\_l4.sock}, o \texttt{col-execd} adquire travas sincronizadas de recursos multicenário (\texttt{0:EXERGY:EVENT\_LFP} $\to$ \texttt{1:STATION:AMPHITHEATER} $\to$ \texttt{2:HAUL:SHUTTLE\_02} $\to$ \texttt{3:LOT:STAINLESS\_DISH\_SET}) e acompanha listas de conclusão da desmontagem Lixo-Zero. Sobre \texttt{l4\_l5.sock}, o \texttt{col-kmsd} valida manipuladores de capacidade BBS+ \texttt{Rigging\_Safety\_L2} antes de energizar talhas motorizadas de palco (alinhado à \texttt{NR-35} e \texttt{NR-10}), desembolsa bolsas não condicionais \texttt{LC} de Fomento Cultural e emite passes anônimos cegos de lotação quando se aplicam tetos de ocupação do Corpo de Bombeiros. O Cenário \texttt{Lambda} evolui de saraus acústicos na sala de estar e rodas de quintal ($\le 450\,\mathrm{cB}$ após 22h00) no Estágio~1A, a murais de pátio, bancadas de luteria e palcos de festa de rua no Estágio~1B, a teatros caixa-preta acústicos e gráficas cooperativas no Estágio~2, até anfiteatros de bacia protegidos por taludes de terra sediando festivais regionais sem geração de lixo no Estágio~3.
+
+% ==========================================================================
+\section{Cenário \texttt{Pi}: Guildas de Ofício Policêntricas, Capacidades BBS+ e Faróis de Demanda}
+\label{sec:scn-pi}
+
+Ministérios estatais centralizados asfixiam o ofício local sob licenciamentos burocráticos rígidos \parencite{scott1998}, ao passo que a precarização atomizada do mercado obriga cada bairro a reinventar protocolos de segurança, reter segredos de ofício e sofrer gargalos ocultos de ponto único de falha no abastecimento. Apoiando-se na síntese institucional policêntrica de Elinor Ostrom \parencite{ostrom1990,ostrom2010}, o Cenário \texttt{Pi} (\texttt{SCN-PI-GUILD}) tece uma \textbf{Colcha de Retalhos Policêntrica Ostromiana} ao longo de três eixos ortogonais: comunidades espaciais contíguas de bairro ($R_1 \dots R_4$), guildas de ofício translocais não espaciais (serradores, metalúrgicos de fundição, manipuladores clínicos, eletricistas de alta tensão, luthiers) e enxames efêmeros interclusters \texttt{TaskSwarm\_CID} em regime de \textbf{Mutirão Autodissolúvel}.
+
+\subsection{Ratificação de Segurança da Guilda, Auditorias entre Pares por VRF e Destravamento de Equipamentos por BBS+}
+
+As guildas translocais detêm zero monopólio territorial sobre a terra ou subsistência básica; em vez disso, guardam padrões compartilhados de ofício, currículos de aprendizagem (acoplados ao Cenário \texttt{Iota}) e envelopes de segurança ratificados como documentos ricardianos versionados \texttt{Treaty\_CID} \parencite{grigg2004}. Quando uma guardiã conclui aprendizagem prática em fresadora CNC de 5~eixos (\texttt{Alpha}), forno de indução de $1773\,\mathrm{K}$ (\texttt{Theta}), serraria hidráulica de fita (\texttt{Eta}) ou talha de treliça cênica (\texttt{Lambda}), um quórum de mestres da guilda assina uma Credencial Verificável W3C \parencite{w3c2022vc} usando \textbf{Assinaturas de Revelação Seletiva BBS+} \parencite{camenisch2004signature}.
+
+Para impedir que a Camada~4 se torne um panóptico de trabalho registrando qual humano operou qual máquina em qual minuto, a verificação de capacidade atravessa estritamente a fronteira \texttt{l4\_l5.sock}:
+\begin{enumerate}
+    \item Quando uma guardiã se apresenta a uma máquina de alta energia da Camada~2, o \texttt{col-kmsd} (Camada~5) verifica sua prova de conhecimento zero BBS+ de certificação de guilda válida e não revogada (por exemplo, \texttt{CNC\_5Axis\_Safety\_v3}) e confere se os intervalos obrigatórios de descanso do Cenário \texttt{Sigma} estão respeitados.
+    \item O \texttt{col-kmsd} cunha um \textbf{\texttt{ClaimHandle} de 24~bytes} efêmero e não correlacionável, vinculado a um TTL curto de sessão, e repassa \emph{apenas} esse manipulador cego para baixo ao \texttt{col-execd} sobre \texttt{/run/collective/ipc/l4\_l5.sock} \parencite{dennis1966programming,miller2006robust}.
+    \item O \texttt{col-execd} vincula o \texttt{ClaimHandle} dentro do \texttt{ActuationEnvelopeV1} enviado ao controlador de intertravamento Zephyr da máquina, energizando o contator com certeza matemática da competência do operador enquanto retém \textbf{zero DID de operador ou correlação de identidade} nos registros de execução das Camadas 3 e~4.
+\end{enumerate}
+
+Para evitar deriva complacente de autocertificação local, o Cenário \texttt{Pi} realiza \textbf{Auditorias Cooperativas Cruzadas de Calibração por VRF}: uma Função Aleatória Verificável seleciona guardiões pares de guildas de agrupamentos não adjacentes para inspecionar calibração de torque, radiografias de solda e registros de letalidade de autoclaves, renovando endossos da guilda no agrupamento após aprovação física limpa.
+
+Ademais, sob o \textbf{Núcleo Constitucional Ratificado v3.2} (\texttt{D3}, \texttt{D4}, \texttt{D8}, \texttt{CCI-2}), o Cenário \texttt{Pi} impõe três invariantes fundacionais de governança de guilda:
+\begin{enumerate}
+    \item \textbf{Escopo Estrito de $V_i(t) = 1 + R_i(t)$ aos Membros Ativos da Guilda ($N_s$) vs.\ Beneficiários Externos do Assentamento ($N_p$):}
+    Dentro de qualquer nó de produtor ou guilda de ofício, o peso de voto constitucional $V_i(t) = B + R_i(t) = 1 + R_i(t)$ (com linha de base cívica não decrescente $B = 1$, ou $10.000\,\mathrm{bp}$, e bônus decrescente de guarda $R_{i,\mathrm{bp}}(t)$) restringe-se estritamente aos \textbf{Membros Ativos da Guilda ($N_s$)}---de modo que 500 beneficiários externos do assentamento ($N_p$) que comem pão ou tocam instrumentos não possam suplantar no voto os $N_s$ guardiões ativos quanto a curvas de queima do forno, hidratação do fermento ou limites de segurança do eixo-árvore, tampouco a pilha rastreia IDs persistentes de votantes consumidores. Em contrapartida, moradores externos ($N_p$) exercem contrapeso por meio dos arrendamentos anônimos de apetite $\mathrm{L6} \to \mathrm{L3}$ (\texttt{AnonymousAppetiteLeaseV50}), da liberdade de bifurcação e de sua própria pertinência $B = 1$ no \textbf{Nó Envolvente de Habitat/Bairro} ($N_{\mathrm{envelope}}$) que concede os arrendamentos de fronteira espacial, acústica e elétrica da guilda.
+    \item \textbf{O Invariante Antifabricação Entre Camadas:} Prova de Guarda $\Delta R_{i,\mathrm{bp}} > 0$ nunca pode ser autocunhada por commits sintéticos ou trabalho artificial não solicitado; o \texttt{col-execd} e o \texttt{col-kmsd} cunham $\Delta R_{i,\mathrm{bp}} > 0$ se e somente se a conjunção tripla entre camadas for verdadeira:
+    \begin{equation}
+    \begin{aligned}
+        \Delta R_{i,\mathrm{bp}} > 0 \iff{} &\text{Arrendamento Demanda L6} \;\land\; \text{Conclusão BPMN L4} \\
+        &\land\; \text{Verificação Hardware L2/L3 }\bigl(\Delta S_{\mathrm{actual}} \le \Delta S_{\mathrm{expected}},\, \Delta\lambda_{\mathrm{ERC\_spike}} = 0\bigr).
+    \end{aligned}
+        \label{eq:pi-antifarm}
+    \end{equation}
+    \item \textbf{Publicação pela Guilda de Kits de Retrofit Híbrido Direito ao Reparo de Estágio~II (\texttt{ProofOfStewardshipRetrofitRecordV50}):}
+    Durante a Gênese de Estágios 1A--2, uma missão central das guildas de ofício do Cenário \texttt{Pi} é realizar engenharia reversa de eletrodomésticos garimpados onipresentes da Camada~7 e publicar placas controladoras substitutas abertas RISC-V/STM32/ESP32, chicotes de termopar Tipo-K e suportes métricos imprimíveis em 3D (\texttt{M6}/\texttt{M8}) no \textit{Grafo Ontológico} e no \textit{Registro de Orquestração}. Cada \textit{retrofit} verificado consolida um \textbf{\texttt{ProofOfStewardshipRetrofitRecordV50}} de primeira classe na Camada~3 (\texttt{col-storaged}), creditando $\Delta R_{i,\mathrm{bp}} > 0$ proporcional à exergia incorporada do chassi resgatado (\texttt{rescued\_chassis\_embodied\_exergy\_uj}), à redução $\Delta\lambda_{\mathrm{ERC}}$ e ao tributo anual eliminado de peças de reposição à Camada~7 (\texttt{eliminated\_l7\_tribute\_cents\_per\_yr}).
+\end{enumerate}
+
+\subsection{Captura de Demanda Orientada por Intenções e Salvaguardas de Reciprocidade Anti-Sifão}
+
+Como uma federação não mercantil descobre onde construir uma nova fundição por indução, moinho de grãos ou laboratório óptico sem inflação de preços nem Planos Quinquenais centralizados? O Cenário \texttt{Pi} implementa a \textbf{Captura de Demanda Orientada por Intenções com Preservação de Privacidade}. Em cada agrupamento, intenções de fluxo não atendidas ou atrasadas são agregadas via consolidações homomórficas em conhecimento zero (removendo origens domiciliares) em sinais públicos \texttt{MeshGrowthBeacon} sempre que qualquer um de quatro limiares estruturais dispara:
+\begin{enumerate}
+    \item \textbf{Saturação de Fila Local:} Tempos de espera de estação excedem limites de estabilidade da Lei de Little ($\lambda W > \tau_{\mathrm{queue}}$) \parencite{little1961proof}.
+    \item \textbf{Poços Gravitacionais de Transporte Espacial:} A exergia acumulada de transporte interclusters do Cenário \texttt{Beta} para um componente recorrente excede $E_{\mathrm{haul}} \ge 18000000000\,\mathrm{kJ}$ ($18\,\mathrm{GJ}$, sinalizando que localizar o ferramental vence transportar massa).
+    \item \textbf{Sangria de Importação na Camada~7:} Saídas recorrentes da Central de Compras Cooperativas (\texttt{GPO}, \texttt{Lei 5.764/1971}) revelam dependência externa persistente (oportunidade de redução de $D_d(t)$ para o Cenário \texttt{Omega}).
+    \item \textbf{Fragilidade de Ponto Único de Falha ($k < 3$):} Menos de três agrupamentos independentes na bacia possuem capacidade ativa para uma peça sobressalente crítica ou reagente clínico de $B_{\mathrm{baseline}}$.
+\end{enumerate}
+
+Por fim, para proteger os comuns abertos de guilda contra aproveitamento extrativo (efeito carona) por entidades comerciais externas, empréstimos de equipamentos entre agrupamentos e despachos de \texttt{TaskSwarm\_CID} passam por um \textbf{Portão de Razão de Reciprocidade Anti-Sifão (\texttt{ReciprocityRatioGate})}: agrupamentos pares além de $R_2$ precisam manter uma razão móvel bilateral de reciprocidade \texttt{BCC}/ajuda mútua $R_{\mathrm{recip}} \ge 7000\,\mathrm{bp}$ ($70\%$, dispensada automaticamente durante emergências agudas dos Cenários \texttt{Upsilon}/\texttt{Chi}) e passar pela quarentena constitucional de Alinhamento de Fim-Objetivo (bloqueando entidades sifão com fins lucrativos).
+
+\begin{theorem}[Solidez de Capacidade Cega à Identidade e Estabilidade Anti-Sifão]
+\label{thm:pi-bbs-capability}
+Seja $\mathsf{Verify}_{\mathrm{BBS+}}(\pi, \mathtt{Treaty\_CID})$ a verificação em conhecimento zero da Camada~5 de uma prova de segurança de guilda $\pi$. Uma estação de alta energia da Camada~2 $S$ transiciona para \texttt{ENERGIZED} se e somente se o \texttt{col-execd} detiver um \texttt{ClaimHandle} de 24~bytes não expirado $h$ tal que:
+\begin{equation}
+\mathsf{ValidHandle}(h, S, t_{\mathrm{hlc}}) = 1 \;\land\; \mathcal{I}_{\mathrm{DID}}(\mathtt{L3\_Log}, h) = 0\,\mathrm{bits},
+\end{equation}
+onde $\mathcal{I}_{\mathrm{DID}}$ denota a informação mútua entre os registros de execução persistidos das Camadas 3/4 e o DID pessoal do operador. Simultaneamente, o roteamento externo de recursos da guilda exige $R_{\mathrm{recip}} \ge 7000\,\mathrm{bp}$, salvo quando estiver ativa a preempção emergencial de Níveis de Prioridade 1--3.
+\end{theorem}
+
+\begin{lstlisting}[caption={Estruturas do Cenário \texttt{Pi} para \texttt{ClaimHandle} cego BBS+, \texttt{MeshGrowthBeacon} e proteção Anti-Sifão},label={lst:pi-structs}]
+struct alignas(8) PiGuildCapabilityAndBeaconState {
+    uint8_t  blinded_claim_handle[24];      // Token de capacidade nao correlacionavel L5->L4
+    uint64_t handle_hlc_expiry_ms;          // Arrendamento limitado por turno; 0 DID operador
+    uint8_t  treaty_cid_blake3[32];         // CID do padrao de seguranca ratificado da guilda
+    uint64_t spatial_haul_gravity_mj;       // Emite farol se >= 18000000 MJ (18 GJ)
+    uint8_t  active_watershed_spof_k;       // Emite farol de redundancia se k < 3
+    uint16_t peer_reciprocity_ratio_bp;     // Portao anti-sifao >= 7000 bp (70%)
+    uint8_t  emergency_tier_waiver_active;  // Dispensa portao 7000 bp em Upsilon/Chi
+    uint8_t  operator_did_bytes_in_l4;      // Invariante constitucional == 0
+};
+\end{lstlisting}
+
+\subsection{Contratos Bilaterais de Socket e Progressão de Maturidade}
+
+Sobre \texttt{l3\_l4.sock}, o \texttt{col-execd} lê profundidades agregadas de fila das estações, calcula acumuladores inteiros de exergia de transporte para publicar \texttt{l3:pi:beacon:<capability\_id>} e coordena alocações temporárias de ferramentas e beliches para equipes visitantes de mutirões \texttt{TaskSwarm\_CID}. Sobre \texttt{l4\_l5.sock}, o \texttt{col-kmsd} executa toda a criptografia de emparelhamentos BBS+ \parencite{camenisch2004signature}, aplica \texttt{ReciprocityRatioGate} ($\ge 7000\,\mathrm{bp}$) e checagens de Alinhamento de Fim-Objetivo em solicitações BPVP entre agrupamentos e rotaciona chaves de sessão de \texttt{ClaimHandle}. O Cenário \texttt{Pi} escala de trocas informais de saberes entre vizinhos e listas de verificação de segurança no Estágio~1A, a mutirões de reparo entre quadras e padrões compartilhados de calibração no Estágio~1B, a guildas de ofício cooperativas translocais com intertravamentos de ferramentas em BBS+ e auditorias por VRF entre pares no Estágio~2, até federações biorregionais de guildas policêntricas guiando a substituição de importações em toda a bacia hidrográfica no Estágio~3.
+
+% ==========================================================================
+\section{Síntese da Onda E: Progressão Convivial de Maturidade (\texttt{Estágio 1A} ao \texttt{Estágio 3})}
+\label{sec:wave-e-maturity}
+
+A Onda E prova que coordenação cívica, científica, artística e técnica de alta confiança não exige nem monopólios corporativos de plataforma nem vigilância burocrática. No \textbf{Estágio~1A (Semente Doméstica)}, um único domicílio abriga uma mesa silenciosa de estudos, um espelho offline Kiwix em servidor de placa única, noites musicais acústicas na sala de estar ($\le 450\,\mathrm{cB}$ após 22h00) e conferências de segurança entre pares (38--68 fluxos no nó). No \textbf{Estágio~1B (Malha de Vizinhança)}, 5--12 lares conectam uma sala de coworking de garagem e biblioteca calibrada de ferramentas (com calor computacional aquecendo água doméstica), círculos multietários de investigação no quintal, festas comunitárias de rua e enxames de Mutirão do bairro (95--185 fluxos). No \textbf{Estágio~2 (Carapaça Cooperativa)}, uma carapaça cooperativa sob a \texttt{Lei 5.764/1971} (\texttt{JUCESP}/\texttt{OCESP}) na rua comercial (\texttt{Epsilon}) protege compras coletivas \texttt{GPO} e faturamento da guilda em \texttt{NFS-e Paulistana} até $\Phi_{\mathrm{cluster}} = 10.000\,\mathrm{bp}$, enquanto laboratórios abertos de ciência úmida em 3 clusters (\texttt{Iota}), teatros caixa-preta acústicos (\texttt{Lambda}) e oficinas de guilda protegidas por BBS+ (\texttt{Pi}) florescem (260--620 fluxos). No \textbf{Estágio~3 (Campus Soberano)}, terceiros lugares de campus, observatórios biorregionais de pesquisa, anfiteatros aterrados Lixo-Zero e federações de ofício da bacia operam como uma civilização epistêmica e cultural autogovernada (850--2.600+ fluxos).
+
+\begin{table}[htbp]
+\centering
+\caption{Densidade de orquestração da Onda E, portões SI e de conhecimento zero e maturidade convivial nos Estágios 1A--3}
+\label{tab:wave-e-maturity}
+\footnotesize
+\setlength{\tabcolsep}{4.2pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}p{1.45cm}p{2.65cm}p{2.55cm}p{2.55cm}p{2.65cm}p{2.65cm}@{}}
+\toprule
+\textbf{Cenário} & \textbf{Portões SI \& Criptográficos Centrais} & \textbf{Estágio 1A: Semente Doméstica ($R_0\text{--}R_1$)} & \textbf{Estágio 1B: Malha Vizinha ($R_1\text{--}R_2$)} & \textbf{Estágio 2: Carapaça Co-op ($R_2\text{--}R_3$)} & \textbf{Estágio 3: Campus Soberano ($R_3\text{--}R_5$)} \\
+\midrule
+\textbf{\texttt{Epsilon}} \newline Terceiro Lugar \& L7 & Foco $\le 550\,\mathrm{cB}$ ($180\,\mathrm{s}$); calor rack $\ge 8000\,\mathrm{bp}$; $\mathrm{SoC} \ge 3000\,\mathrm{bp}$; $\Phi_{\mathrm{cluster}} \le 10000\,\mathrm{bp}$. & Mesa estudos compartilhada, lease estúdio $N_s=1$, clube de compras, $0$ tarifa dinâmica. & Sala eletrônica garagem, armário BLE ferramentas, pré-aquecedor PEX servidor. & Coworking porta-rua + cabines \texttt{STC-50}, Central \texttt{GPO} \& Carapaça Lei 5.764/71 (\texttt{JUCESP}). & Pavilhão Terceiro Lugar campus, ferramentaria metrológica, ocaso pós-carapaça. \\
+\addlinespace[4pt]
+\textbf{\texttt{Iota}} \newline Epistêmico \& Ciência & 3 Bibliotecas Soberanas; $k \ge 3$ geo-pins; $N \ge 3$ replicações; desvio $\le 50\,\mathrm{bp}$; prov.\ \texttt{0x22}. & Espelho offline Kiwix SBC, kits investigação em casa, diário maestria $R_0$. & Núcleo multietário de quintal, microscópio comum \& célula ponto triplo. & Acervo ZFS 3 clusters, ranking \texttt{thermodynamicProof}, risografia solar, \texttt{DPL v1}. & Observatório biorregional, calibração física no Oasis, comuns politécnicos abertos. \\
+\addlinespace[4pt]
+\textbf{\texttt{Lambda}} \newline Cultura \& Anfiteatro & Dia $\le 550\,\mathrm{cB}$, noite $\le 450\,\mathrm{cB}$, grave $\le 650\,\mathrm{cB}$ (\texttt{NBR 10151}); Duas Velocidades; $0\,\mathrm{mg}$ lixo. & Sarau acústico, preempção $8200\,\mathrm{cB}$ cano estourado, \texttt{Protocolo de Recusa}. & Murais de pátio, madeira luteria $\le 800\,\mathrm{bp}$, ceias de rua em louça inox. & Teatro caixa-preta, bolsas \texttt{LC} a artistas, gráfica papel trapo \& ocre. & Anfiteatro aterrado ($180\,\mathrm{cB}$), festivais Lixo-Zero para centenas de pessoas. \\
+\addlinespace[4pt]
+\textbf{\texttt{Pi}} \newline Guildas Policêntricas & $V_i=1+R_i$ ($N_s$ vs.\ $N_p$); \texttt{ClaimHandle} BBS+ 24B; kits retrofit II; $\ge 7000\,\mathrm{bp}$ recip. & Conferência segurança entre pares, kits retrofit I$\to$II, LOTO manual. & Mutirões de construção entre quadras, gabaritos compartilhados torque/solda. & \texttt{Treaty\_CID}s translocais de guildas, travas CNC/forno BBS+, auditorias VRF. & Malha policêntrica na bacia, faróis ZK de demanda guiando substituição de importações. \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}

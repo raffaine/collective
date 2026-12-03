@@ -1,0 +1,363 @@
+\chapter{Física Ecológica e Telemetria Geoespacial}
+\label{chap:ecology_geospatial}
+
+\epigraph{
+    ``O objetivo primário do manejo hídrico Keyline é transformar o solo de uma casca frágil que repele a chuva em uma esponja absorvente que a retém... Ao compreender a geometria das curvas de nível, conduzimos a água do vale para a crista, convertendo escoamento em fertilidade viva.''
+}{--- \textit{P. A. Yeomans}, \textnormal{The Challenge of Landscape: The Keyline Plan} \cite{yeomans1958}}
+
+\epigraph{
+    ``O balanço patrimonial da agricultura é o balanço da vida. O solo não é um meio morto e inerte para ser encharcado com sais sintéticos, mas um vasto cosmos biológico vivo... O direito natural da terra é a devolução dos resíduos do organismo vivo à terra viva.''
+}{--- \textit{Sir Albert Howard}, \textnormal{An Agricultural Testament} \cite{howard1943}}
+
+\epigraph{
+    ``A contabilidade ambiental baseada em energia incorporada (emergia) revela o verdadeiro trabalho termodinâmico da biosfera. A natureza contribui com riqueza real através de fluxos solares, hidrológicos e biogeoquímicos que nenhum preço de mercado consegue capturar.''
+}{--- \textit{Howard T. Odum}, \textnormal{Environmental Accounting: Emergy and Environmental Decision Making} \cite{odum1996environmental}}
+
+\section{Terraplanagem Hidrológica em Escala de Bacia e Design Keyline}
+\label{sec:keyline_earthworks}
+
+Na agricultura legada, o solo é tratado como um substrato mecânico inerte a ser moldado por cavalos-vapor a diesel e insumos químicos. Quando chuvas convectivas intensas --- tão características do verão na Bacia do Alto Tietê e nas escarpas da Mata Atlântica --- atingem encostas desmatadas, impermeabilizadas ou aradas sem engenharia hídrica, a água agrega-se em escoamento turbulento em lâmina, abrindo sulcos e voçorocas ao longo dos eixos dos vales, arrastando o solo superficial fértil e ressecando os espigões e cristas adjacentes.
+
+A Pilha Soberana aborda o cuidado com a terra pela física da topografia em escala de bacia hidrográfica e pelo \textbf{Design Keyline}, concebido pelo engenheiro australiano P.~A. Yeomans \cite{yeomans1958}. A geometria Keyline explora as curvas de nível naturais da paisagem para inverter o fluxo da água rumo ao fundo do vale, redirecionando o excedente pluviométrico para as cristas mais secas apenas por trabalho gravitacional.
+
+\subsection{Geometria Topográfica: Vales, Cristas e o Keypoint}
+As encostas topográficas dividem-se naturalmente em cristas convexas (espigões) e vales côncavos (grotas e talvegues). À medida que a água desce por uma crista convexa, as curvas de nível divergem, dispersando o escoamento sobre áreas crescentes. Inversamente, em vales côncavos, as curvas de nível convergem, concentrando a água em fluxos erosivos de alta energia:
+\begin{equation}
+\nabla \cdot \mathbf{q}_{\mathrm{surface}} = 
+\begin{cases}
+< 0 & \text{(Cristas: escoamento divergente, déficit hídrico líquido)} \\
+> 0 & \text{(Vales: fluxo convergente, saturação hídrica e erosão)}
+\end{cases}
+\label{eq:contour_divergence}
+\end{equation}
+A inflexão crítica em um perfil primário de encosta é o \textbf{Keypoint} (ponto-chave) --- o ponto de transição onde o perfil muda de declive convexo em degradação para vale côncavo de acumulação. A curva de nível que passa pelo Keypoint ao longo da bacia é definida como a \textbf{Keyline}.
+
+Ao subsolar sulcos de descompactação fora da curva de nível paralelos à Keyline (com caimento suave descendente de $0{,}5\%\text{--}1{,}5\%$ afastando-se do eixo do vale rumo às cristas vizinhas), a paisagem executa um desvio cinético passivo de água:
+\begin{equation}
+\mathbf{v}_{\mathrm{furrow}} = \frac{1}{n} \, R_h^{2/3} \, S_{\mathrm{slope}}^{1/2}
+\label{eq:manning_furrow}
+\end{equation}
+onde $n$ é o coeficiente de rugosidade de Manning ($n \approx 0{,}035\text{--}0{,}050$ para canais em terra vegetados), $R_h$ é o raio hidráulico ($A/P$) e $S_{\mathrm{slope}}$ é a declividade hidráulica. O escoamento que de outro modo despencaria pelo centro do vale em enxurrada é interceptado pelas linhas de subsolagem e canalizado lateralmente para os espigões mais secos. Os topos de crista, historicamente lavados e secos, absorvem a enxurrada interceptada, transformando toda a encosta em um reservatório subterrâneo vivo de água.
+
+\subsection{Valas de Infiltração em Curva de Nível (Swales) e Dinâmica de Green-Ampt}
+Complementando a subsolagem Keyline, a paisagem física incorpora \textbf{valas de infiltração em nível (\textit{contour swales})} e jardins de chuva --- valas horizontais escavadas ao longo de cotas topográficas exatas, acompanhadas a jusante por camalhões não compactados plantados com consórcios perenes de agrofloresta sintrópica. Uma vala de infiltração não transporta água; ela represa temporariamente o escoamento das tempestades, convertendo o fluxo rápido em lâmina horizontal em infiltração vertical lenta no subsolo.
+
+A taxa de infiltração $f(t)$ ($\mathrm{m/s}$) na vala não compactada é modelada pela formulação física de Green-Ampt:
+\begin{equation}
+f(t) = K_{\mathrm{sat}} \left( 1 + \frac{\psi_f \, \Delta \theta}{F(t)} \right)
+\label{eq:green_ampt_eco}
+\end{equation}
+onde $K_{\mathrm{sat}}$ é a condutividade hidráulica saturada, $\psi_f$ é a carga de sucção na frente de umedecimento, $\Delta \theta = \theta_s - \theta_i$ é o déficit inicial de umidade e $F(t) = \int_0^t f(\tau) d\tau$ é a profundidade acumulada de infiltração.
+
+Durante aguaceiros de verão intensos na Serra da Cantareira, em Parelheiros ou no Alto Tietê, a água parada na vala gera uma carga de pressão hidrostática positiva, empurrando a água profundamente para o subsolo abaixo da zona de evaporação. Isso forma uma ``lente de água'' subterrânea que migra lentamente encosta abaixo a velocidades de centímetros por dia, hidratando raízes arbóreas durante toda a estiagem seca de junho a setembro e recarregando nascentes de aquíferos rasos. Vertedouros de emergência em nível revestidos com denso capim-vetiver (\textit{Chrysopogon zizanioides}) dissipam extravasamentos extremos com tensão cisalhante erosiva nula ($\tau_{\mathrm{bed}} < \tau_{\mathrm{critical}}$).
+
+\subsection{Cascatas de Açudes por Gravidade e Gestão de Carga Hidráulica}
+Onde as curvas Keyline cruzam grotas naturais, a comunidade escava pequenos barramentos de terra em curva de nível e açudes de cabeceira. Em vez de depender de conjuntos de motobombas elétricas que drenam o barramento de $48\,\mathrm{V}$ CC da microrrede, a água de irrigação é pressurizada apenas pela energia potencial gravitacional:
+\begin{equation}
+\Delta P_{\mathrm{hydro}} = \rho \, g \, \Delta z - \Delta P_{\mathrm{friction}}
+\label{eq:gravity_head}
+\end{equation}
+Para massa específica da água $\rho = 1{.}000\,\mathrm{kg/m^3}$ e aceleração gravitacional $g = 9{,}81\,\mathrm{m/s^2}$, cada $10{,}2\,\mathrm{metros}$ de desnível vertical ($\Delta z$) fornece $1{,}0\,\mathrm{bar}$ ($100\,\mathrm{kPa}$) de pressão estática. Açudes em cascata descendo uma encosta de $30\,\mathrm{metros}$ entregam $3{,}0\,\mathrm{bar}$ de pressão hidrostática limpa no coletor da estufa do vale, garantindo pressão de sobra para linhas de gotejamento e filtros hidrociclônicos autolimpantes sem nenhum consumo elétrico.
+
+\subsection{Engenharia de Microclima: Aerodinâmica de Quebra-Ventos e Déficit de Pressão de Vapor}
+Uma interseção crítica entre a mecânica clássica dos fluidos e a ecologia botânica é a aerodinâmica de quebra-ventos multiestratos e cercas vivas agroflorestais. Ventos velozes varrendo terreno exposto exercem resfriamento convectivo substancial e arrasto aerodinâmico:
+\begin{equation}
+F_{\mathrm{drag}} = \frac{1}{2} \, \rho_{\mathrm{air}} \, v^2 \, C_d \, A_{\mathrm{canopy}}
+\label{eq:wind_drag}
+\end{equation}
+Mais criticamente, ventos fortes elevam de modo abrupto o Déficit de Pressão de Vapor (VPD) da camada-limite foliar:
+\begin{equation}
+\mathrm{VPD} = P_{\mathrm{sat}}(T_{\mathrm{leaf}}) - P_{\mathrm{actual}}(T_{\mathrm{ambient}})
+\label{eq:vpd_definition}
+\end{equation}
+Quando rajadas secas de inverno ou ventos quentes varrem lavouras expostas, eles arrancam a camada-limite estagnada de umidade que envolve os estômatos, elevando a transpiração além da capacidade de absorção radicular e forçando o fechamento estomático, o que interrompe a assimilação fotossintética de carbono.
+
+Ao plantar quebra-ventos densos e escalonados inspirados na \textbf{agrofloresta sintrópica} de Ernst Götsch --- com árvores emergentes no flanco a barlavento (eucalipto manejado, araucária e angico), espécies de dossel médio no centro (ingá, juçara e bracatinga) e bordaduras arbustivas floríferas de Mata Atlântica a sotavento (cambuci, ora-pro-nóbis, bananeira de biomassa e bambu estrutural) --- perpendiculares aos ventos dominantes, o núcleo estabelece uma zona microclimática protegida:
+\begin{itemize}
+    \item A velocidade do vento é reduzida em $50\%\text{--}85\%$ por uma distância a sotavento de $15$ a $25$ vezes a altura do quebra-vento maduro ($15H\text{--}25H$).
+    \item A perda de calor convectivo de estufas solares passivas e habitações cai em mais de $30\%$, pois os coeficientes externos de transferência térmica convectiva escalam não linearmente com a velocidade do vento ($h_c \approx 10{,}45 - v + 10 \sqrt{v}$).
+    \item A evapotranspiração da cultura ($ET_0$) na zona abrigada cai em $20\%\text{--}25\%$, reduzindo drasticamente a demanda por irrigação durante os ventos secos do inverno paulistano e resfriando o microclima sob o dossel em até $4{.}000\,\mathrm{mK}$ ($4^\circ\mathrm{C}$) no verão.
+\end{itemize}
+
+\section{Física do Solo, Porosidade e a Equação de Richards em Substratos Vivos}
+\label{sec:soil_physics_richards}
+
+Na malha de simulação Oasis (discretizada em voxels uniformes de $1\,\mathrm{dm}$), o solo não é uma textura gráfica vazia; é um meio poroso multifásico complexo regido pela hidrodinâmica, pela sucção mátrica e pela estrutura biológica.
+
+\subsection{Equação de Richards para Fluxo de Umidade em Solo Não Saturado}
+O transporte de água através do solo não saturado obedece à lei de Darcy estendida por L.~A. Richards para contemplar a sucção mátrica e a condutividade hidráulica variável \cite{crank1979mathematics}. A equação contínua de conservação de massa para escoamento poroso não saturado é formulada como:
+\begin{equation}
+\frac{\partial \theta}{\partial t} = \nabla \cdot \left[ K(\theta) \, \nabla H \right] + S(\mathbf{x}, t)
+\label{eq:richards_equation}
+\end{equation}
+onde:
+\begin{itemize}
+    \item $\theta \in [\theta_r, \theta_s]$ é o teor volumétrico de água no solo ($\mathrm{m^3/m^3}$), limitado entre a umidade residual $\theta_r$ e a porosidade saturada $\theta_s$.
+    \item $H = \psi(\theta) + z$ é a carga hidráulica total ($\mathrm{m}$), composta pelo potencial de sucção mátrica $\psi(\theta) < 0$ (pressão capilar negativa) e pela cota de elevação $z$.
+    \item $K(\theta)$ é o tensor de condutividade hidráulica não saturada ($\mathrm{m/s}$).
+    \item $S(\mathbf{x}, t)$ é um termo volumétrico de fonte/sumidouro ($\mathrm{s^{-1}}$) representando absorção de água pelas raízes ou infiltração.
+\end{itemize}
+
+A relação não linear entre sucção mátrica $\psi$ e teor de umidade $\theta$ é parametrizada pelo modelo constitutivo de van Genuchten--Mualem:
+\begin{equation}
+\Theta = \frac{\theta - \theta_r}{\theta_s - \theta_r} = \left[ 1 + (\alpha \, |\psi|)^n \right]^{-m}, \quad m = 1 - \frac{1}{n}
+\label{eq:van_genuchten_swrc}
+\end{equation}
+\begin{equation}
+K(\Theta) = K_{\mathrm{sat}} \, \Theta^l \left[ 1 - \left( 1 - \Theta^{1/m} \right)^m \right]^2
+\label{eq:mualem_conductivity}
+\end{equation}
+em que $\Theta \in [0, 1]$ é a saturação efetiva do solo, $\alpha$ relaciona-se ao inverso da sucção de entrada de ar, $n$ caracteriza a distribuição do tamanho dos poros e $l$ é um parâmetro de conectividade dos poros (tipicamente $l = 0{,}5$).
+
+\subsection{Discretização em Volumes Finitos por Voxels}
+No motor de simulação discreta do Oasis, a equação de Richards é resolvida sobre a grade de voxels 3D usando o Método dos Volumes Finitos (FVM) centrado na célula com integração temporal implícita de Euler regressivo:
+\begin{equation}
+\frac{\theta_i^{n+1} - \theta_i^n}{\Delta t} = \frac{1}{\Delta z} \left[ K_{i+1/2}^{n+1} \left( \frac{\psi_{i+1}^{n+1} - \psi_i^{n+1}}{\Delta z} + 1 \right) - K_{i-1/2}^{n+1} \left( \frac{\psi_i^{n+1} - \psi_{i-1}^{n+1}}{\Delta z} + 1 \right) \right] + S_i^{n+1}
+\label{eq:fvm_richards}
+\end{equation}
+onde as condutividades interfaciais $K_{i \pm 1/2}$ são avaliadas usando a média harmônica dos estados dos voxels adjacentes para garantir continuidade de fluxo através de fronteiras materiais abruptas (por exemplo, entre cobertura morta de palha e latossolo argiloso da Mata Atlântica enriquecido com biocarvão):
+\begin{equation}
+K_{i+1/2} = \frac{2 \, K_i \, K_{i+1}}{K_i + K_{i+1}}
+\label{eq:harmonic_conductivity}
+\end{equation}
+Essa formulação implícita assegura estabilidade numérica durante eventos extremos de umedecimento, evitando divergências oscilatórias de fluxo.
+
+\subsection{Condicionamento com Biocarvão e Reestruturação da Rede de Poros}
+Quando o biocarvão (\textit{biochar}, produzido em retortas de pirólise autotérmica com madeira de poda ou bambu) é triturado e incorporado a solos agrícolas degradados ($10\text{--}20\,\text{toneladas métricas/hectare}$), ele transforma permanentemente os parâmetros hidráulicos físicos do voxel \cite{lehmann2015biochar}:
+\begin{enumerate}
+    \item \textbf{Expansão da Microporosidade:} A terra mineral bruta consiste predominantemente em macroporos entre grãos de areia ou agregados compactados de argila, permitindo que a água escoe rapidamente abaixo da zona radicular ou sele a superfície. O biocarvão altamente poroso introduz uma imensa rede interna de meso e microporos ($<2\,\mu\mathrm{m}$), ampliando a área superficial específica do solo de $<10\,\mathrm{m^2/g}$ para $>300\text{--}400\,\mathrm{m^2/g}$.
+    \item \textbf{Alteração da Curva de Retenção de Água no Solo (SWRC):} O parâmetro $\alpha$ de van Genuchten diminui enquanto o teor saturado de água $\theta_s$ expande de $0{,}35$ para $>0{,}55\,\mathrm{m^3/m^3}$.
+    \item \textbf{Capacidade de Água Disponível às Plantas (PAWC):} A PAWC representa a água retida entre a Capacidade de Campo ($\psi = -33\,\mathrm{kPa}$) e o Ponto de Murcha Permanente ($\psi = -1{.}500\,\mathrm{kPa}$):
+    \begin{equation}
+    \mathrm{PAWC} = \theta(-33\,\mathrm{kPa}) - \theta(-1{.}500\,\mathrm{kPa})
+    \label{eq:pawc_definition}
+    \end{equation}
+    A incorporação de biocarvão eleva a PAWC em $25\%\text{--}45\%$. Cultivos em voxels enriquecidos com biocarvão sobrevivem a períodos secos prolongados sem irrigação, resistindo aos picos de estiagem simulados no fim da seca (a Estiagem de Agosto no Alto Tietê e na Cantareira).
+    \item \textbf{Capacidade de Troca Catiônica (CTC / CEC):} Partículas envelhecidas de biocarvão oxidam em suas superfícies externas, desenvolvendo grupos funcionais carboxila ($\mathrm{-COOH}$) e fenólicos ($\mathrm{-OH}$) portadores de cargas superficiais negativas. Isso eleva dramaticamente a CTC de latossolos tropicais muito intemperizados, retendo cátions nutrientes positivos ($\mathrm{NH}_4^+, \mathrm{K}^+, \mathrm{Ca}^{2+}, \mathrm{Mg}^{2+}$) na matriz de carbono e impedindo a lixiviação química durante chuvas torrenciais de verão.
+\end{enumerate}
+
+\subsection{Redes Micorrízicas e Agregação do Solo por Glomalina}
+A física de um solo vivo não pode ser modelada apenas por frações minerais inertes de areia, silte e argila. A arquitetura física dos agregados do solo é construída por agentes biológicos vivos, predominantemente \textbf{Fungos Micorrízicos Arbusculares (FMA / AMF)}.
+
+As hifas fúngicas penetram microporos inalcançáveis por raízes vegetais ($d_{\mathrm{hypha}} \approx 2\text{--}5\,\mu\mathrm{m}$ contra $d_{\mathrm{root}} \approx 100\text{--}500\,\mu\mathrm{m}$), multiplicando a área efetiva de absorção do sistema radicular em mais de $100\times$. As hifas dos FMA exsudam \textbf{glomalina}, uma glicoproteína insolúvel e hidrofóbica que cimenta partículas minerais em macroagregados estáveis resistentes à água ($>0{,}25\,\mathrm{mm}$). No modelo de voxels do Oasis, o parâmetro de glomalina modula diretamente a resistência ao cisalhamento entre voxels e os limiares de desprendimento erosivo, protegendo encostas íngremes da Serra do Mar e da Cantareira contra sulcos e arrastamento durante trombas d'água intensas.
+
+\subsection{Preocupação de Deriva 2: Motor Termodinâmico Desconectado vs. Física do Contínuo}
+Uma auditoria rigorosa da base de código ativa do Oasis revela uma lacuna significativa entre a física teórica do solo e a realidade implementada. Em \texttt{core/1\_simulation/src/core/thermodynamic\_engine.cpp} (linhas 21--54), a umidade e a temperatura do solo são atualizadas com incrementos inteiros discretos simples:
+\begin{verbatim}
+if (boundary.IsInside(x, y, z)) {
+    if (v.temperature > 22) { v.temperature -= 1; }
+    else if (v.temperature < 22) { v.temperature += 1; }
+    if (v.moisture > 0 && v.temperature > 50) { v.moisture -= 1; }
+}
+\end{verbatim}
+Mais criticamente, uma inspeção abrangente do código revela que \texttt{ThermodynamicEngine} não está atualmente vinculado nem instanciado no laço principal do jogo em Flecs dentro de \texttt{main.cpp}. A simulação em execução realiza zero difusão hidráulica ou térmica contínua através do arranjo de voxels.
+
+Essa discrepância evidencia o desafio arquitetural contínuo: embora entregas de sprint utilizem valores substitutivos provisórios para sustentar metas de 60~FPS em WebGPU, a integridade de longo prazo do gêmeo digital exige substituir esses decrementos inteiros simplórios pelo solucionador de Richards em Volumes Finitos alinhado em cache (Eq.~\ref{eq:fvm_richards}) operando sobre os arrays de componentes Flecs ECS.
+
+\section{Cinética de Retorta de Pirólise Autotérmica e Aproveitamento Térmico}
+\label{sec:pyrolysis_kinetics}
+
+A produção de biocarvão não é uma queima primitiva a céu aberto; trata-se de um processo termoquímico precisamente controlado, conduzido em uma retorta autotérmica isolada (como uma retorta tipo Adam ou um pirolisador contínuo de rosca).
+
+\subsection{Estágios da Reação de Pirólise e Janelas Térmicas}
+A biomassa (podas rotacionadas de eucalipto, bambu, galhada de agrofloresta sintrópica e resíduos lenhosos urbanos) consiste primariamente em celulose, hemicelulose, lignina e cinzas inorgânicas. Em ambiente inerte ou privado de oxigênio, a degradação térmica avança por quatro regimes cinéticos distintos:
+\begin{enumerate}
+    \item \textbf{Secagem e Desvolatilização Endotérmica ($T < 200^\circ\mathrm{C}$):} A umidade livre e ligada é evaporada. O aporte energético é puramente calor sensível e latente.
+    \item \textbf{Decomposição da Hemicelulose ($200^\circ\mathrm{C}\text{--}280^\circ\mathrm{C}$):} Clivagem de ligações glicosídicas e liberação de dióxido de carbono ($\mathrm{CO}_2$), ácido acético e compostos orgânicos oxigenados leves.
+    \item \textbf{Craqueamento da Celulose e Transição Exotérmica ($280^\circ\mathrm{C}\text{--}400^\circ\mathrm{C}$):} Clivagem térmica rápida de polímeros de glicose produzindo gás de síntese ($\mathrm{CO}, \mathrm{H}_2, \mathrm{CH}_4$) e vapores de bio-óleo. Acima de $300^\circ\mathrm{C}$, a reação torna-se autossustentável e levemente exotérmica ($\Delta H_{\mathrm{pyro}} \approx -0{,}4\text{ a }-1{,}2\,\mathrm{MJ/kg}$).
+    \item \textbf{Carbonização da Lignina e Aromatização da Rede ($400^\circ\mathrm{C}\text{--}550^\circ\mathrm{C}$):} Anéis de lignina reticulam-se em uma rede policíclica aromática de carbono altamente recalcitrante. Se a temperatura ultrapassar $650^\circ\mathrm{C}$, o rendimento da rede carbônica cai e os poros começam a colapsar em escória vítrea.
+\end{enumerate}
+A janela ideal da retorta soberana é mantida estritamente entre $450^\circ\mathrm{C}$ e $550^\circ\mathrm{C}$, rendendo $\sim 30\%\text{--}35\%$ de carbono fixo em massa seca com meia-vida de recalcitrância biológica superior a $500\,\mathrm{anos}$ no solo.
+
+\subsection{Pós-Combustão Ciclônica de Syngas e Acoplamento à Cascata Térmica}
+Em vez de ventilar gás de síntese volátil como poluente atmosférico ou hidrocarbonetos não queimados, a retorta direciona os gases combustíveis quentes para uma câmara de pós-combustão ciclônica:
+\begin{equation}
+2\,\mathrm{CO} + \mathrm{O}_2 \to 2\,\mathrm{CO}_2, \quad 2\,\mathrm{H}_2 + \mathrm{O}_2 \to 2\,\mathrm{H}_2\mathrm{O}, \quad \mathrm{CH}_4 + 2\,\mathrm{O}_2 \to \mathrm{CO}_2 + 2\,\mathrm{H}_2\mathrm{O}
+\label{eq:syngas_combustion}
+\end{equation}
+Injetores secundários de ar pré-aquecido mantêm combustão em vórtice a $T > 950^\circ\mathrm{C}$, destruindo por completo hidrocarbonetos policíclicos aromáticos (HPAs) perigosos e dioxinas.
+
+Os gases de exaustão superaquecidos ($850^\circ\mathrm{C}\text{--}950^\circ\mathrm{C}$) deixam o pós-combustor através de um trocador de calor casco-e-tubos de aço inoxidável 316, transferindo exergia térmica para um circuito hidrônico pressurizado:
+\begin{equation}
+\dot{Q}_{\mathrm{recup}} = \dot{m}_{\mathrm{flue}} \, c_{p,\mathrm{flue}} \, (T_{\mathrm{in}} - T_{\mathrm{out}}) = U \, A_{\mathrm{hex}} \, \Delta T_{\mathrm{LMTD}}
+\label{eq:lmtd_hex}
+\end{equation}
+em que $\Delta T_{\mathrm{LMTD}}$ é a Diferença Média Logarítmica de Temperatura:
+\begin{equation}
+\Delta T_{\mathrm{LMTD}} = \frac{(T_{\mathrm{flue, in}} - T_{\mathrm{water, out}}) - (T_{\mathrm{flue, out}} - T_{\mathrm{water, in}})}{\ln\left( \frac{T_{\mathrm{flue, in}} - T_{\mathrm{water, out}}}{T_{\mathrm{flue, out}} - T_{\mathrm{water, in}}} \right)}
+\label{eq:lmtd_formula}
+\end{equation}
+Esse fluxo térmico recuperado carrega um tanque acumulador térmico estratificado de $5{.}000\,\mathrm{litros}$ até $>85^\circ\mathrm{C}$. Essa água quente serve como alimentação primária de alta temperatura para a Cascata de Exergia Térmica de 4 Estágios: impulsionando o aquecimento hidrônico de bancadas radiculares e berçários de mudas nas madrugadas frias de inverno e mantendo biodigestores anaeróbios mesofílicos a constantes $37{,}5^\circ\mathrm{C}$ o ano inteiro.
+
+\section{Balanços de Massa Biogeoquímicos em Ciclo Fechado}
+\label{sec:biogeochemical_mass_balances}
+
+Um nó soberano opera dentro de um perímetro físico inescapável. A Primeira Lei da Termodinâmica determina que toda massa que entra na fronteira deve acumular-se no solo e na biomassa ou sair através da fronteira \cite{odum1996environmental}. O volume equilibra seu metabolismo ecológico através de quatro ciclos elementares críticos: Água ($\mathrm{H_2O}$), Carbono ($\mathrm{C}$), Nitrogênio ($\mathrm{N}$) e Fósforo ($\mathrm{P}$).
+
+\subsection{Conservação Diferencial de Espécies Através da Fronteira \texorpdfstring{$\Omega$}{Omega}}
+Para qualquer elemento químico ou espécie conservada $k$, a conservação dentro da fronteira espacial $\Omega$ é regida por:
+\begin{equation}
+\frac{d M_k}{dt} = \sum_{\mathrm{in}} \dot{M}_{k,\mathrm{in}} - \sum_{\mathrm{out}} \dot{M}_{k,\mathrm{out}} + \sum_r \nu_{k,r} \, \dot{\xi}_r
+\label{eq:species_mass_conservation}
+\end{equation}
+onde $\nu_{k,r}$ é o coeficiente estequiométrico da espécie $k$ na reação $r$, e $\dot{\xi}_r$ é a taxa de renovação da reação ($\mathrm{mol/s}$).
+
+\subsection{O Ciclo do Nitrogênio e a Estequiometria da Compostagem Termofílica}
+O nitrogênio é o principal nutriente limitante nos sistemas biológicos. O fertilizante sintético Haber-Bosch exige aportes massivos de metano fóssil e eletricidade ($\approx 40\,\mathrm{MJ/kg\ N}$). Nós soberanos fecham o ciclo do nitrogênio biologicamente:
+\begin{enumerate}
+    \item \textbf{Fixação Biológica de Nitrogênio (FBN / BNF):} Bactérias simbióticas do gênero \textit{Rhizobium} nos nódulos radiculares de leguminosas de cobertura e árvores de serviço da agrofloresta sintrópica (como feijão-guandu \textit{Cajanus cajan}, mucuna, crotalária, ingá, trevo e alfafa) quebram o dinitrogênio atmosférico ($\mathrm{N}_2$):
+    \begin{equation}
+    N_2 + 8\,\mathrm{H}^+ + 8\,\mathrm{e}^- + 16\,\mathrm{ATP} \to 2\,\mathrm{NH}_3 + \mathrm{H}_2 + 16\,\mathrm{ADP} + 16\,\mathrm{P}_i
+    \label{eq:nitrogen_fixation}
+    \end{equation}
+    fixando $80\text{--}250\,\mathrm{kg\ N/hectare/ano}$ diretamente da atmosfera na forma de adubo verde orgânico.
+    \item \textbf{Estequiometria da Compostagem Termofílica:} Resíduos orgânicos humanos e agrícolas são convertidos em húmus vivo por compostagem aeróbia. Para evitar a perda volátil de nitrogênio como amônia gasosa ($\mathrm{NH}_3 \uparrow$), a mistura bruta deve manter uma relação Carbono-Nitrogênio estritamente limitada:
+    \begin{equation}
+    25 \le \left( \frac{\mathrm{C}}{\mathrm{N}} \right)_{\mathrm{feedstock}} \le 30
+    \label{eq:cn_ratio_bound}
+    \end{equation}
+    Se a razão $C:N$ cair abaixo de $20:1$, o nitrogênio em excesso não consegue ser incorporado às proteínas celulares microbianas, volatilizando como gás amônia nocivo ($\mathrm{NH}_3 \uparrow$) e acidificando o composto. Se $C:N > 35:1$, a carência de nitrogênio desacelera a decomposição biológica.
+    \item \textbf{Destruição de Patógenos:} Mantendo a temperatura central da leira em $T \ge 55^\circ\mathrm{C}$ por no mínimo $72\,\mathrm{horas\ consecutivas}$ mediante revolvimento regular e aeração, microrganismos patogênicos (\textit{Escherichia coli}, \textit{Salmonella spp.} e ovos de helmintos) são irreversivelmente inativados, gerando húmus sanitizado livre de patógenos.
+\end{enumerate}
+
+\subsection{Recuperação de Fósforo via Precipitação de Estruvita com Separação na Fonte}
+Diferentemente do nitrogênio, o fósforo não pode ser fixado a partir da atmosfera. A agricultura industrial global depende de jazidas finitas de rocha fosfática minerada. Em um metabolismo soberano em escala humana, o ciclo do fósforo é fechado separando os fluxos de resíduos na origem.
+
+Mais de $80\%$ do fósforo excretado pelo ser humano reside na urina, enquanto os patógenos concentram-se majoritariamente nas fezes. O nó implanta Sanitários Secos Desviadores de Urina (UDDT). A urina armazenada e hidrolisada (onde a ureia se converteu naturalmente em carbamato de amônio, elevando o $\mathrm{pH}$ para $8{,}8\text{--}9{,}2$) recebe dosagem de óxido de magnésio ($\mathrm{MgO}$), induzindo a rápida precipitação química de \textbf{estruvita} cristalina (fosfato de amônio e magnésio hexahidratado):
+\begin{equation}
+\mathrm{Mg}^{2+} + \mathrm{NH}_4^+ + \mathrm{PO}_4^{3-} + 6\,\mathrm{H}_2\mathrm{O} \to \mathrm{MgNH}_4\mathrm{PO}_4 \cdot 6\,\mathrm{H}_2\mathrm{O} \downarrow
+\label{eq:struvite_reaction}
+\end{equation}
+O precipitado branco decanta em reatores cônicos em até 45~minutos. Uma filtração simples por gravidade em tecido de linho recupera $>95\%$ do ortofosfato solúvel como um fertilizante cristalino seco, inodoro e de liberação lenta ($5\text{--}28\text{--}0 + 10\%\,\mathrm{Mg}$), fechando de vez o ciclo metabólico do fósforo mesmo em latossolos paulistas altamente fixadores.
+
+\subsection{Fitopurificação em Jardins Filtrantes: Cinética de Kadlec-Knight}
+As águas cinzas provenientes das pias da cozinha comunitária e dos chuveiros das casas de banhos são purificadas no próprio local através de leitos filtrantes subsuperficiais de fluxo horizontal plantados com macrófitas adaptadas ao Alto Tietê e à Mata Atlântica, como taboa (\textit{Typha domingensis} / \textit{Typha latifolia}) e caniço-d'água (\textit{Phragmites australis}). As águas residuárias escoam horizontalmente através de brita lavada ($d_{10} \approx 5\text{--}10\,\mathrm{mm}$) abaixo da superfície, eliminando odores, proliferação de mosquitos (como o \textit{Aedes aegypti}) e contato humano direto.
+
+A degradação de poluentes (Demanda Bioquímica de Oxigênio, $\mathrm{BOD}_5$) obedece à cinética de fluxo pistão de primeira ordem regida pelo modelo $k-C^*$ de Kadlec-Knight \cite{kadlec2008}:
+\begin{equation}
+C_{\mathrm{out}} = C^* + (C_{\mathrm{in}} - C^*) \exp\left( -\frac{k_T \, A_{\mathrm{bed}} \, \epsilon \, d}{Q_{\mathrm{grey}}} \right)
+\label{eq:kadlec_knight_eco}
+\end{equation}
+onde $C^*$ é a concentração residual de fundo ($C^* \approx 2\text{--}5\,\mathrm{mg/L}$ para $\mathrm{BOD}_5$), $A_{\mathrm{bed}}$ é a área superficial do leito filtrante ($\mathrm{m^2}$), $\epsilon \approx 0{,}38$ é a porosidade da brita, $d \approx 0{,}6\,\mathrm{m}$ é a profundidade do leito e $Q_{\mathrm{grey}}$ é a vazão hidráulica volumétrica diária ($\mathrm{m^3/dia}$). A constante de taxa de reação $k_T$ obedece à relação térmica de Arrhenius:
+\begin{equation}
+k_T = k_{20} \, \theta_T^{(T - 20)}, \quad k_{20} \approx 0{,}18\,\mathrm{dia^{-1}}, \; \theta_T = 1{,}06
+\label{eq:arrhenius_wetland_eco}
+\end{equation}
+Com tempo de retenção hidráulica $\tau_{\mathrm{HRT}} = \frac{A_{\mathrm{bed}} \epsilon d}{Q_{\mathrm{grey}}} \ge 5\,\mathrm{dias}$, os jardins filtrantes alcançam remoção $>90\%$ de carbono orgânico, sólidos suspensos e surfactantes. O efluente polido alimenta diretamente por gravidade as valas de infiltração agroflorestais.
+
+\subsection{Digestão Anaeróbia: Energética do Metano e Particionamento do Digestato}
+Resíduos orgânicos com teor excessivo de umidade ($>80\%$ de água em massa, como aparas de preparo culinário, estercos animais e frutas passadas) são inadequados para compostagem termofílica seca porque a água obstrui os macroporos, induzindo anaerobiose fétida descontrolada. Essas frações muito úmidas são encaminhadas para um biodigestor anaeróbio mesofílico de mistura contínua (CSTR) operado a $37{,}5^\circ\mathrm{C} \pm 0{,}5^\circ\mathrm{C}$ com tempo de retenção hidráulica $\mathrm{HRT} \approx 25\text{--}30\,\mathrm{dias}$.
+
+A degradação metanogênica ocorre em quatro estágios bioquímicos acoplados: hidrólise, acidogênese, acetogênese e metanogênese. O rendimento teórico de metano é previsto pela relação estequiométrica de Buswell:
+\begin{equation}
+\mathrm{C}_n \mathrm{H}_a \mathrm{O}_b \mathrm{N}_c + \left( n - \frac{a}{4} - \frac{b}{2} + \frac{3c}{4} \right) \mathrm{H}_2\mathrm{O} \to \left( \frac{n}{2} + \frac{a}{8} - \frac{b}{4} - \frac{3c}{8} \right) \mathrm{CH}_4 + \left( \frac{n}{2} - \frac{a}{8} + \frac{b}{4} + \frac{3c}{8} \right) \mathrm{CO}_2 + c \, \mathrm{NH}_3
+\label{eq:buswell_methane}
+\end{equation}
+O biogás produzido ($\sim 60\%\text{--}65\%\,\mathrm{CH}_4, \; 35\%\text{--}40\%\,\mathrm{CO}_2, \; <500\,\mathrm{ppm}\,\mathrm{H}_2\mathrm{S}$) passa por um lavador dessulfurizador de esponja de óxido de ferro ($\mathrm{Fe}_2\mathrm{O}_3 + 3\,\mathrm{H}_2\mathrm{S} \to \mathrm{Fe}_2\mathrm{S}_3 + 3\,\mathrm{H}_2\mathrm{O}$) rumo a um gasômetro de baixa pressão. O biogás fornece exergia combustível limpa e de alto grau para fornos de padaria e fornos cerâmicos sem consumo de potência elétrica.
+
+O digestato efluente passa por separação mecânica em prensa de rosca:
+\begin{itemize}
+    \item \textbf{Fração Líquida:} Saturada com amônio dissolvido biodisponível ($\mathrm{NH}_4^+$), potássio e micronutrientes. Diluída $1:10$ em água de chuva, serve como biofertilizante líquido de alta potência para adubação foliar e fertirrigação por gotejamento.
+    \item \textbf{Torta Fibrosa Sólida:} Sólidos lignocelulósicos recalcitrantes ricos em matéria orgânica. Essa torta é inoculada com fungos micorrízicos e minhocas (\textit{Eisenia fetida}) em leitos de vermicompostagem, produzindo húmus de minhoca microbiano de primeira linha em quatro semanas.
+\end{itemize}
+
+\section{Zoneamento Cadastral Espacial e o Sistema de Viewport Duplo}
+\label{sec:cadastre_dual_viewport}
+
+\subsection{Zoneamento Cadastral Concêntrico \texorpdfstring{($R_0 \dots R_2$)}{(R0 ... R2)} e o Hipervisor de Nó Envolvente da Bacia Biorregional}
+Os direitos físicos sobre a terra em um nó soberano não são lotes especulativos financeirizados negociados em bolsas ou blockchains. A terra é administrada por meio de zoneamento cadastral espacial transparente que reflete a guarda dos comuns de Ostrom e instrumentos territoriais brasileiros como o Termo Territorial Coletivo (\texttt{TTC}) e a \texttt{RPPN}:
+\begin{itemize}
+    \item \textbf{Zona de Comuns Públicos ($R_0$):} Caminhos de pedestres sem cercas, bicas e nascentes públicas e pomares perenes de beira de via abertos incondicionalmente a todos os seres humanos.
+    \item \textbf{Zona de Comuns das Guildas ($R_1$):} Valas Keyline, alamedas de agrofloresta sintrópica, fornos comunitários e talhões rotacionados de madeira de talhadia. O acesso e as cotas de manejo obedecem à participação ativa na guilda agrícola.
+    \item \textbf{Zona de Recinto Pactuado ($R_2$):} Moradias familiares, bancos de sementes crioulas e recintos nucleares da microrrede. O acesso é restrito aos moradores designados sob pactos mútuos.
+\end{itemize}
+
+Conforme formalizado no Diálogo do Conselho Horizonte~D6 (Invariante \textbf{CCI-4}), esse cadastro espacial escala fractalmente para cima por meio de uma hierarquia de \textbf{Hipervisores de Nó Envolvente de Camada~5} cegos ao domínio:
+\begin{equation}
+\text{Envelope de Cômodo / Edifício} \;\subset\; \text{Envelope de Rua / Microrrede} \;\subset\; \text{Hipervisor Envelope da Bacia Biorregional}
+\label{eq:fractal_watershed_envelope}
+\end{equation}
+Enquanto um Hipervisor Envelope de Cômodo ou Edifício governa a acústica interna entre divisórias ($\mathrm{cB}$, balizada pela \texttt{ABNT NBR 10151}), a potência de disjuntor ($\mathrm{mW}$) e a exaustão térmica de climatização ($\mathrm{mK}$), e um Envelope de Rua governa a capacidade do transformador alimentador e o ruído noturno da rua, o \textbf{Hipervisor Envelope da Bacia Biorregional} de nível máximo envolve toda a bacia hidrográfica (como a Bacia do Alto Tietê e Rio Claro em São Paulo) delimitada pelo divisor topográfico de águas ($\nabla z \cdot \hat{\mathbf{n}}_{\mathrm{ridge}} = 0$).
+
+Todo nó de assentamento filho, guilda de manejo florestal sintrópico (\texttt{SCN-ETA-COPPICE}) e pedreira ou frente de desconstrução e recuperação mineral (\texttt{SCN-MU-EXTRACTION}) operando dentro da bacia hidrográfica é membro constitucional ($V_i(t) = 1 + R_i(t)$) do Envelope da Bacia Biorregional. Permanecendo completamente cego às receitas culinárias internas ou escalas de oficina de cada assentamento, o Hipervisor Envelope da Bacia impõe quatro invariantes físicos rígidos de fronteira em todo o substrato biorregional por meio de concessões de capacidade da Camada~4 e transdutores hidrológicos e ecológicos da Camada~2:
+\begin{enumerate}
+    \item \textbf{Teto Hidrológico de Rebaixamento de Aquífero e Águas Superficiais ($\mathrm{mL/s}$):} A extração total de água subterrânea e de nascentes em todos os nós filhos jamais pode exceder a taxa verificada de recarga por infiltração Green-Ampt e Keyline ($\sum_k \dot{Q}_{\mathrm{extract},k} \le \eta_{\mathrm{safe}} \dot{Q}_{\mathrm{recharge}}$, medida em mililitros canônicos por segundo, $\mathrm{mL/s}$), prevenindo o rebaixamento do lençol freático durante as estiagens de inverno.
+    \item \textbf{Teto de Exergia de Colheita de Biomassa e Regeneração de Talhadia ($\mu\mathrm{J}$):} A extração de madeira estrutural e lenha de talhadia (\texttt{SCN-ETA-COPPICE}) é limitada pelo acúmulo fotossintético primário líquido ($E_{\mathrm{harvest\_window}} \le E_{\mathrm{regen\_uj}}$ em microjoules, $\mu\mathrm{J}$), garantindo estrutura florestal da Mata Atlântica não-depletiva e respeito absoluto aos santuários das Árvores-Mãe.
+    \item \textbf{Intertravamentos de Efluentes de Bacia e Fluxo de Particulados ($\mu\mathrm{g}$, $\mathrm{mpH}$):} O efluente dos jardins filtrantes subsuperficiais e o escoamento de frentes minerais devem satisfazer tetos estritos de fluxo de massa de particulados em suspensão ($\dot{m}_{\mathrm{PM}} \le \dot{m}_{\max}$ em microgramas, $\mu\mathrm{g}$) e janelas neutras de acidez ($\mathrm{mpH}$), verificados por sondas ópticas de turbidez e condutividade da Camada~2 antes de alcançar córregos e ribeirões compartilhados.
+    \item \textbf{Assíntotas Regionais do Custo de Substituição Ecológica ($\lambda_{\mathrm{ERC}}$):} O Envelope da Bacia rastreia a depleção mineral e material agregada em toda a bacia, incentivando a recuperação em ciclo fechado de fósforo via estruvita ($>95\%$) e a remanufatura de hardware nos Estágios~II e~III para que a exportação entrópica líquida da biorregião permaneça dentro de sua capacidade de suporte fotossintético.
+\end{enumerate}
+
+\subsection{O Sistema de Viewport Duplo do Oasis: Projeção Perspectiva vs. Isométrica}
+No ambiente de execução de simulação e monitoramento do Oasis (História~6.5 implementada em \texttt{core/1\_simulation/src/main.cpp} e \texttt{shaders/raymarch.wgsl}), os guardiões do nó monitoram a realidade física por meio de duas representações espaciais complementares:
+\begin{enumerate}
+    \item \textbf{Viewport Perspectivo ao Nível do Solo:} Uma câmera padrão em terceira pessoa com campo de visão de $60^\circ$, permitindo aos guardiões inspecionar detalhes físicos finos: examinar a florada de um tomateiro ou cambuci, conferir a posição de uma alavanca de válvula ou observar o vapor de uma leira de compostagem.
+    \item \textbf{Viewport Cadastral Isométrico:} Uma vista de mapa cadastral ortográfica em projeção paralela com azimute e elevação fixos ($\theta = 35{,}264^\circ, \phi = 45^\circ$, a projeção axonométrica canônica). Nesse modo, distâncias e áreas de parcelas são preservadas sem distorção de escorço, permitindo que assembleias humanas meçam áreas de solo, calculem superfícies de captação pluvial de telhados e planejem o espaçamento das linhas agroflorestais com precisão topográfica.
+\end{enumerate}
+
+\subsection{Implementação de Shader e o Uniform Buffer de 256 Bytes}
+Nos shaders WebGPU/WGSL, os uniformes de câmera são passados por meio de um \textit{uniform buffer} estritamente alinhado de 256 bytes vinculado em \texttt{@group(0) @binding(0)}:
+\begin{verbatim}
+struct CameraUniforms {
+    view_matrix:        mat4x4<f32>, // 64 bytes (offset 0)
+    proj_matrix:        mat4x4<f32>, // 64 bytes (offset 64)
+    inv_view_proj:      mat4x4<f32>, // 64 bytes (offset 128)
+    camera_pos:         vec3<f32>,   // 12 bytes (offset 192)
+    padding0:           f32,         // 4 bytes  (offset 204)
+    camera_target:      vec3<f32>,   // 12 bytes (offset 208)
+    padding1:           f32,         // 4 bytes  (offset 220)
+    params:             vec4<f32>,   // 16 bytes (offset 224: blend, aspect, time, fov)
+    reserved:           vec4<f32>,   // 16 bytes (offset 240)
+};
+\end{verbatim}
+
+\subsection{Transição Suave de Câmera por Hermite Smoothstep \texorpdfstring{$C^1$}{C1}}
+Alternar bruscamente entre projeções de câmera perspectiva e ortográfica induz desorientação espacial nos operadores humanos. O Oasis implementa uma interpolação de câmera contínua e suave regida pelo polinômio cúbico \textit{smoothstep} de Hermite de classe $C^1$:
+\begin{equation}
+h(u) = 3u^2 - 2u^3, \quad u = \frac{t - t_0}{\Delta t} \in [0, 1]
+\label{eq:hermite_smoothstep_cam}
+\end{equation}
+A matriz de projeção interpolada da câmera $\mathbf{P}(u)$ interpola linearmente através das fronteiras do frusto de visualização:
+\begin{equation}
+\mathbf{P}_{\mathrm{blended}}(u) = (1 - h(u)) \cdot \mathbf{P}_{\mathrm{perspective}} + h(u) \cdot \mathbf{P}_{\mathrm{isometric}}
+\label{eq:camera_matrix_blend}
+\end{equation}
+Como a primeira derivada satisfaz $h'(0) = h'(1) = 0$, a câmera desliza sem solavancos da exploração humana no nível do chão até a governança cadastral regional com descontinuidade de velocidade nula.
+
+\section{Telemetria Geoespacial Multiespectral e Verificação em Solo}
+\label{sec:geospatial_telemetry}
+
+\subsection{Fotogrametria Multiespectral por Drone e NDVI}
+Para monitorar o vigor do dossel ao longo de extensos talhões de agrofloresta sintrópica sem exigir pisoteio diário intrusivo, o nó emprega planadores autônomos leves de código aberto ou multicópteros. Câmeras multiespectrais capturam bandas estreitas de reflectância nos comprimentos de onda do vermelho ($\lambda \approx 660\,\mathrm{nm}$) e do infravermelho próximo ($\lambda \approx 840\,\mathrm{nm}$).
+
+A vegetação saudável absorve luz vermelha por meio da clorofila-$a$ e da clorofila-$b$, enquanto reflete radiação no infravermelho próximo através das paredes celulares do mesófilo esponjoso foliar. O vigor do dossel é mapeado por meio do Índice de Vegetação por Diferença Normalizada (NDVI):
+\begin{equation}
+\mathrm{NDVI} = \frac{\rho_{\mathrm{NIR}} - \rho_{\mathrm{Red}}}{\rho_{\mathrm{NIR}} + \rho_{\mathrm{Red}}}
+\label{eq:ndvi_equation}
+\end{equation}
+Um dossel denso e fotossinteticamente ativo exibe $\mathrm{NDVI} \approx 0{,}70\text{--}0{,}88$, ao passo que estresse hídrico na estiagem, deficiência mineral ou desfolhamento por pragas manifestam-se como queda abaixo de $0{,}45$ semanas antes que a clorose se torne visível a olho nu.
+
+\subsection{Bioacústica com IA na Borda e Entropia Informacional de Shannon}
+A biodiversidade nas matas em regeneração é auditada por gravadores acústicos de borda alimentados por energia solar e protegidos contra intempéries. Ecossistemas saudáveis da Mata Atlântica exibem paisagens sonoras ricas caracterizadas pela biofonia (aves como sabiás, jacus e saíras, anfíbios de brejo e insetos polinizadores das floradas de juçara e cambuci) ocupando nichos acústicos distintos ao longo das bandas de frequência \cite{pijanowski2011soundscape}.
+
+O sistema digitaliza amostras de áudio e calcula a entropia informacional espectral de Shannon $H_{\mathrm{acoustic}}$ sobre $K$ faixas discretas de frequência:
+\begin{equation}
+H_{\mathrm{acoustic}} = - \sum_{k=1}^{K} p_k \, \log_2(p_k), \quad p_k = \frac{E_k}{\sum_{j=1}^K E_j}
+\label{eq:acoustic_entropy}
+\end{equation}
+Um dossel diverso e próspero exibe alta entropia acústica ($H_{\mathrm{acoustic}} \approx 0{,}85\text{--}0{,}95$), refletindo diversas espécies comunicando-se através de bandas acústicas distribuídas. Uma queda súbita em $H_{\mathrm{acoustic}}$ sinaliza perturbação localizada, contaminação química ou debandada da avifauna.
+
+Crucialmente, na Pilha Soberana, quedas na entropia acústica \textbf{jamais disparam travas autônomas de políticas em software} nem bloqueios algorítmicos automáticos. Tais anomalias são exibidas como notificações ambientais brandas para a guilda agrícola. Os guardiões humanos caminham pela agrofloresta, examinam as árvores, escutam com os próprios ouvidos e deliberam em assembleia antes de qualquer pausa no manejo ou ação corretiva.
+
+\subsection{Calibração por Verificação Direta em Solo}
+Dados de sensoriamento remoto são inerentemente vulneráveis a artefatos ópticos: sombras de nuvens carregadas de garoa, ressecamento superficial da serapilheira e poeira na lente do sensor. Em consonância com o compromisso da Pilha com a verdade física em campo, toda telemetria aérea remota é continuamente calibrada em cruzamento com sondas físicas enterradas no solo:
+\begin{enumerate}
+    \item \textbf{Sondas Dielétricas de Reflectometria no Domínio do Tempo (TDR):} Guias de onda metálicos inseridos permanentemente na zona radicular do solo emitem pulsos eletromagnéticos de alta frequência ($>1\,\mathrm{GHz}$). A velocidade de propagação $v_p$ através do solo é ditada pela permissividade dielétrica aparente $\kappa_a$, governada esmagadoramente pela água líquida ($\kappa_{\mathrm{water}} \approx 80$ vs. $\kappa_{\mathrm{mineral}} \approx 3\text{--}5$):
+    \begin{equation}
+    \theta = c_0 + c_1 \sqrt{\kappa_a} + c_2 \kappa_a
+    \label{eq:topp_tdr}
+    \end{equation}
+    (equação universal de Topp).
+    \item \textbf{Amostragem com Câmara de Pressão Foliar de Scholander:} Medições físicas periódicas do potencial hídrico foliar ao meio-dia ($\Psi_{\mathrm{leaf}}$) usando câmaras de pressão confirmam se as copas das árvores estão sofrendo risco real de cavitação hidráulica no xilema ou apenas poeira superficial nas folhas.
+\end{enumerate}
+
+Ao unir terraplanagem hidrológica Keyline de bacia, física da umidade do solo de Richards, retortas de pirólise autotérmica, balanços de massa em ciclo fechado e telemetria verificada em solo, a Camada~1 fornece o substrato ecológico vivo sobre o qual a autonomia física soberana prospera.

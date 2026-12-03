@@ -1,0 +1,500 @@
+\chapter{Autorat humain, relecture déterministe et synchronisation locale d'abord par CRDT}
+\label{ch:authorship-crdt}
+
+\epigraph{«~Le langage n'est pas un simple conduit pour des faits préexistants ; parler au sein d'une institution partagée, c'est contracter un engagement dont une personne répond des conséquences.~»}{--- Adapté de Terry Winograd et Fernando Flores, \emph{Understanding Computers and Cognition} \parencite{winograd1986understanding}}
+
+Dans les applications infonuagiques conventionnelles, cliquer sur un bouton d'interface émet une requête HTTP éphémère dont le sens est entièrement défini par une logique d'affaires mutable côté serveur. L'opérateur humain ne maîtrise ni la représentation canonique de ce qui a été demandé, ni la conservation d'un registre cryptographique indépendant de ce qui a été approuvé ; si la connectivité vers un centre de données distant tombe, toute capacité d'agir s'interrompt net \parencite{kleppmann2019localfirst}. Transposer cette posture client-serveur sur un milieu de vie physique autogouverné serait constitutionnellement fatal. Lorsqu'un geste alloue des microjoules d'exergie solaire stockée, lie des paramètres culturaux sur un flux agroécologique de plusieurs semaines, ratifie une règle de crédit mutuel de ruelle ou autorise un contrat externe à travers la Carapace juridique de Couche~7 (arrimée au \emph{Code civil du Québec}, aux fiducies d'utilité sociale et aux coopératives de solidarité), une interaction à l'écran cesse d'être un événement jetable de suivi de clics. Elle devient un engagement civique durable.
+
+Ce chapitre établit les protocoles cryptographiques, ergonomiques et de systèmes distribués par lesquels la Couche~6 garantit l'autorat humain tant sur les terminaux intérieurs branchés que lors des opérations de terrain déconnectées. En s'appuyant sur la membrane bilatérale sur socket du chapitre~\ref{ch:constellation-membrane} et sur le vocabulaire canonique W3C JSON-LD~1.1 du chapitre~\ref{ch:semantic-foundation}, nous formalisons quatre garanties solidaires. Premièrement, enracinée dans la perspective langage-action \parencite{winograd1986understanding,habermas1996between}, toute intention modifiant l'état traverse un pipeline déterministe d'autorat en six étapes qui fait respecter la maxime constitutionnelle : \emph{la machine assiste, les personnes rédigent et seules les personnes signent}. Deuxièmement, les clés privées de signature résident exclusivement dans des contextes W3C Web Crypto non exportables \parencite{w3c2017webcrypto} ou dans des éléments sécurisés matériels dédiés \texttt{ATECC608A} \parencite{microchip_atecc608a}, isolés des fenêtres spatiales mobiles par le \textbf{principe de relecture stationnaire} et protégés contre les interfaces trompeuses \parencite{gray2018darkpatterns} par un ralentisseur tactile de Fitts de $500\,\mathrm{ms}$ \parencite{fitts1954information,norman2013design}. Troisièmement, une architecture d'authentification et de synchronisation à double domaine relie les sessions temps réel sur VLAN~30 (Domaine~A) aux types de données répliqués sans conflit (CRDT) Automerge locaux d'abord \parencite{kleppmann2017automerge,shapiro2011crdt} et aux messagers de réseautage tolérant aux délais (DTN) \parencite{fall2003} (Domaine~B), culminant dans une \textbf{réconciliation déterministe de fracture du jumeau}. Quatrièmement, la Couche~6 impose la \textbf{capture locale des besoins sans surveillance} et la \textbf{Boulangerie à double boucle ($N_s$ c.\ $N_p$)} : démontrant comment \textit{Le Garde-Manger} absorbe les détours spontanés de fin de semaine grâce à des baux de ramassage anonymes à courte durée de vie et à expiration automatique (\texttt{AnonymousAppetiteLeaseV50}), sans jamais pister les agendas personnels ni constituer de profils de consommation persistants au sens de la \texttt{Loi 25}.
+
+\section{Engagements par actes de langage et invariant constitutionnel d'autorat}
+\label{sec:speech-acts-authorship}
+
+Le génie logiciel courant traite généralement la saisie humaine comme une simple sérialisation syntaxique de formulaire : un navigateur collecte des champs, expédie un bloc JSON vers un point de terminaison applicatif et s'en remet au serveur d'arrière-plan pour deviner l'intention. Dans leur critique fondatrice de la conception de systèmes cognitivistes, \textcite{winograd1986understanding} ont démontré que la coordination humaine au sein de toute institution durable n'opère pas par l'échange de paquets de données neutres, mais par l'accomplissement d'\emph{actes de langage} structurés --- requêtes, promesses, assertions, déclarations et révocations --- chacun assorti de conditions de satisfaction explicites. \textcite{suchman1987plans} a montré de manière analogue que des acteurs humains situés s'appuient sur une intelligibilité mutuelle transparente plutôt que sur l'inférence opaque de plans par la machine face aux contingences physiques, tandis que \textcite{habermas1996between} fondait le droit démocratique légitime sur des actes communicationnels dont chaque participant peut inspecter et contester les prétentions à la validité.
+
+Au sein de la Communauté sémantique, la Couche~6 concrétise cette ontologie des actes de langage à la frontière binaire entre \texttt{col-gatewayd} (VLAN~30) et \texttt{col-kmsd} (Couche~5 sur \texttt{/run/collective/ipc/l5\_l6.sock}). Tel que mis en œuvre dans le périmètre actif de la passerelle (\texttt{src/daemons/col-gatewayd/main.cpp} et \texttt{gateway\_server.hpp}), les requêtes directes \texttt{POST}, \texttt{PUT}, \texttt{PATCH} ou \texttt{DELETE} ciblant \texttt{/api/v1/l2/*}, \texttt{/api/v1/l3/*}, \texttt{/api/v1/l4/*}, \texttt{/api/v1/l5/*} ou \texttt{/api/v1/l7/*} sont rejetées sans exception avec le code HTTP \texttt{403}/\texttt{405} (\texttt{L4\_IS\_STRICTLY\_READ\_ONLY\_NO\_MUTATIONS}). Chaque changement d'état amorcé par un résident ou une résidente doit entrer sous forme d'engagement sémantique signé de Couche~6 (\texttt{POST /api/v1/l6/intent}, amorcé en Phase~1 via \texttt{/api/v1/command} dans \texttt{companion\_l6.js} et \texttt{daemon\_client.js}) et boucler intégralement le demi-tour cybernétique d'intention à travers la vérification de politique de Couche~5 avant qu'un seul jeton de flux de travail de Couche~4 ou qu'un adaptateur externe de Couche~7 ne puisse agir.
+
+\subsection{Le pipeline d'autorat civique en six étapes}
+\label{subsec:six-stage-pipeline}
+
+À mesure que les applications de la Constellation intègrent la transcription vocale, la lecture de codes à barres et des modèles de langage locaux quantifiés facultatifs \parencite{willard2023outlines}, une frontière nette doit séparer l'assistance statistique de la machine et l'intention humaine souveraine. Un modèle stochastique ne peut assumer de responsabilité civique \parencite{bender2021parrots,illich1973}. La Couche~6 exige par conséquent que toute action mutante franchisse séquentiellement six étapes déterministes avant de traverser \texttt{col-gatewayd} :
+
+\begin{enumerate}
+  \item \textbf{Étape~1 --- Exprimer (\textit{Express}) :} Un gardien ou une gardienne exprime un besoin, un ajustement de politique, une observation ou un engagement de tâche au moyen de n'importe quelle modalité de la Constellation : contrôles de formulaire structurés (comme la définition d'un besoin de maillage ou la sélection de \texttt{cultivar\_id}, \texttt{sourcing\_mode} et \texttt{distribution\_policy} dans \texttt{companion\_l6.js}), énoncé parlé dans une boucle vocale hors ligne, saisie au stylet sur un carnet de terrain agroécologique, ou lecture optique d'une fiche de suivi papier à \textit{L'Atelier}.
+  \item \textbf{Étape~2 --- Ébauche de schéma (\textit{Schema Draft}) :} Le client projette l'expression sur un document JSON-LD~1.1 typé \parencite{w3c2020jsonld} ancré dans \texttt{https://w3id.org/collective/v1/} et valide tous les champs au regard des formes W3C SHACL compilées \parencite{w3c2017shacl}. Lorsqu'un modèle de langage local de périphérie assiste la rédaction à partir du langage naturel (en français québécois ou en langue autochtone locale conformément à la \texttt{Loi 101 / Loi 96}), le masquage de logits par automates à grammaire hors-contexte \parencite{willard2023outlines} contraint strictement la sortie vers du JSON-LD valide peuplé d'entiers SI canoniques à virgule fixe sur 64~bits (\texttt{uJ}, \texttt{mW}, \texttt{mK}, \texttt{bp}, \texttt{mg}, \texttt{mL}, \texttt{mm}, \texttt{ms}).
+  \item \textbf{Étape~3 --- Arrêt d'ambiguïté (\textit{Ambiguity Halt}) :} Si un énoncé ou un formulaire partiel laisse une propriété SHACL requise sous-déterminée --- par exemple demander «~semer des pois dans la planche est~» alors que les deux variétés \texttt{cultivar:oregon\_sugar\_pod} et \texttt{cultivar:tall\_telephone\_alderman} se trouvent dans la réserve du garage, ou omettre un horizon temporel (\texttt{NOW} c.\ \texttt{SCHEDULED\_FUTURE}) --- le pipeline bascule dans un état explicite \texttt{AMBIGUITY\_HALT}. À l'image de la carte d'invite \texttt{UnmodeledStepAdapter} dans \texttt{companion\_l6.js}, l'interface refuse de deviner ou de substituer silencieusement des valeurs par défaut cachées ; elle s'arrête et présente des choix nets et mutuellement exclusifs jusqu'à ce que la personne lève chaque ambiguïté.
+  \item \textbf{Étape~4 --- Relecture déterministe par gabarit (\textit{Deterministic Template Read-Back}) :} Dès qu'une ébauche JSON-LD complète $d$ réussit la validation SHACL, le client canonise $d$ en une séquence d'octets déterministe $B_{\mathrm{canon}} = \mathrm{JCS}(d)$ selon la norme RFC~8785 \parencite{rfc8785} (jumelée à la canonisation de jeux de données W3C \texttt{RDFC-1.0} \parencite{w3c2024rdfc} pour l'équivalence de graphe inter-contextes). Une fonction de gabarit pure, sans aucun modèle de langage ($0$~LLM), $R(B_{\mathrm{canon}})$ génère alors une phrase de \textbf{relecture déterministe} en langage clair directement à partir des octets canoniques --- jamais depuis la requête libre initiale ni depuis un état d'interface mutable. Ce que le gardien ou la gardienne lit à l'étape~4 est une projection déterministe du tableau d'octets exact sur le point d'être signé (\textit{What You See Is What You Sign} --- ce que vous lisez est exactement ce que vous signez).
+  \item \textbf{Étape~5 --- Signature matérielle personnelle (\textit{Personal Hardware Sign}) :} Après avoir examiné la relecture de l'étape~4, la personne effectue un geste de confirmation physique délibéré (maintien tactile de $500\,\mathrm{ms}$ ou validation par broche de contact matérielle), invoquant une clé privée Ed25519 non exportable sur le condensat composite $H_{\mathrm{sign}} = \mathrm{SHA256}(B_{\mathrm{canon}} \parallel \mathrm{SHA256}(R(B_{\mathrm{canon}})) \parallel \tau_{\mathrm{prov}})$.
+  \item \textbf{Étape~6 --- Envoi étiqueté par provenance (\textit{Provenance-Tagged Dispatch}) :} L'enveloppe signée est estampillée d'une balise cryptographique de provenance immuable $\tau_{\mathrm{prov}}$, puis soit transmise immédiatement sur une session connectée de Domaine~A, soit ajoutée au journal local CRDT Automerge de Domaine~B dans \texttt{IndexedDB}.
+\end{enumerate}
+
+\subsection{Les quatre balises cryptographiques obligatoires de provenance}
+\label{subsec:provenance-tags}
+
+Pour garantir que les pistes d'audit, les lecteurs de délibération et les évaluateurs constitutionnels de Couche~5 puissent distinguer l'autorat humain sans intermédiaire d'une ébauche assistée par machine ou d'une télémétrie de démon en arrière-plan, chaque trame traversant la Couche~6 porte l'un de quatre discriminants de provenance mutuellement exclusifs dans son en-tête signé (\texttt{collective:provenanceTag}). Le tableau~\ref{tab:provenance-tags} spécifie le lien cryptographique et les règles d'acceptation en Couche~5 (\texttt{col-kmsd}) pour chaque balise.
+
+\begin{table}[htbp]
+\centering
+\caption{Les quatre balises cryptographiques obligatoires de provenance appliquées entre \texttt{col-gatewayd} et \texttt{col-kmsd}.}
+\label{tab:provenance-tags}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lllll@{}}
+\toprule
+\textbf{Balise de provenance ($\tau_{\mathrm{prov}}$)} & \textbf{Processus d'origine} & \textbf{Signataire} & \textbf{Relecture étape~4} & \textbf{Portée permise Couche~5 / Couche~7} \\
+\midrule
+\texttt{human\_authored} & Composition humaine directe ou formulaire & Clé Ed25519 du gardien & Obligatoire (\texttt{WYSIWYS}) & Pleine autorité civique, gouvernance, tâches et L7 \\
+\texttt{machine\_drafted\_human\_approved} & Ébauche NLU / gabarit révisée et ratifiée & Clé Ed25519 du gardien & Obligatoire (\texttt{WYSIWYS}) & Pleine autorité civique, gouvernance, tâches et L7 \\
+\texttt{machine\_generated} & Résumé, étiqueteur ou index RAG autonome & Clé éphémère de bac à sable & Avis non exécutoire & Zéro autorité de mutation ; rejet (\texttt{403}) sur gouv./L4/L7 \\
+\texttt{system\_authenticated} & Démon POSIX déterministe (\texttt{col-telemetryd}, \texttt{col-execd}) & \texttt{SO\_PEERCRED} noyau + clé nœud & S.O. (plan machine) & Instantanés lecture seule, minuteries et remontées \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+L'asymétrie entre \texttt{machine\_drafted\_human\_approved} et \texttt{machine\_generated} est constitutionnelle, et non cosmétique. Si un modèle quantifié local résume vingt fils de délibération de l'Agora pour économiser du temps de lecture, ce résumé est étiqueté \texttt{machine\_generated} ; \texttt{col-kmsd} rejette structurellement tout paquet portant \texttt{machine\_generated} qui tenterait de déposer un bulletin de vote, de ratifier une proposition de gouvernance \texttt{PENDING}, de tirer un jeton \texttt{WAITING\_HUMAN} de Couche~4 ou de déclencher une transaction de Carapace juridique de Couche~7. À l'inverse, lorsqu'une gardienne parle dans une tablette du Foyer pour ébaucher une demande de lot de soupe aux pois jaunes de quartier (conforme aux cuisines collectives du \texttt{RCCQ} et aux barèmes thermiques du \texttt{MAPAQ}), inspecte la relecture déterministe de l'étape~4 (\emph{«~Demander 4~portions de soupe aux pois jaunes communautaire (\texttt{need:pea\_soup}) pour le Jour~3 ; budget exergétique \texttt{2\,500\,000\,000 uJ} (\texttt{2,50 MJ}) ; approvisionnement \texttt{R0\_LOCAL\_WORKFLOWS}~»}) et signe avec sa clé matérielle personnelle, l'engagement résultant porte \texttt{machine\_drafted\_human\_approved} et transfère l'entière responsabilité civique à la personne signataire.
+
+\begin{invariant}[Autorat humain constitutionnel et séparation de provenance]
+\label{inv:human-authorship}
+Dans toute application de la Constellation et sur chaque point de terminaison de \texttt{col-gatewayd} : (i)~aucun démon logiciel, ordonnanceur en arrière-plan ou modèle statistique ne détient de capacité d'accès à la clé privée de signature Ed25519 d'un gardien ou d'une gardienne ; (ii)~toute intention portant \texttt{human\_authored} ou \texttt{machine\_drafted\_human\_approved} lie le hachage cryptographique de sa relecture déterministe par gabarit d'étape~4 $R(\mathrm{JCS}(d))$ à l'intérieur du condensat signé ; et (iii)~\texttt{col-kmsd} rejette inconditionnellement avec le code \texttt{403 PROVENANCE\_INSUFFICIENT\_FOR\_GOVERNANCE} toute trame mutante de gouvernance, d'allocation de ressources, de réclamation de tâche ou de directive de Couche~7 dont la balise de provenance vaut \texttt{machine\_generated} ou \texttt{system\_authenticated}.
+\end{invariant}
+
+\section{Garde matérielle non exportable des clés et ralentisseurs civiques}
+\label{sec:hardware-custody-speedbumps}
+
+L'autorat cryptographique s'effondre dès qu'une application conserve des octets bruts de clé privée dans le \texttt{localStorage} du navigateur, dans des témoins de session ou dans des tampons mémoire non chiffrés où une faille de script intersite ou une extension malveillante pourrait les exfiltrer. Parallèlement, exiger des résidents et résidentes qu'ils mémorisent des phrases secrètes de vingt-quatre mots ou manipulent des trousseaux PGP en ligne de commande viole l'accessibilité conviviale \parencite{illich1973,costanzachock2020design}. La Couche~6 résout cette tension en liant les identifiants décentralisés (\texttt{did:collective:...}) \parencite{w3c2022did} et les manifestes de session à portée capacitaire (\texttt{AppCapabilityManifestV1}) \parencite{miller2006robust} à des modules cryptographiques non exportables ancrés dans le matériel ou isolés par le système d'exploitation.
+
+\subsection{W3C Web Crypto (\texttt{extractable: false}) et garde par station \texttt{ATECC608A}}
+\label{subsec:key-custody}
+
+Les points de terminaison de la Constellation opèrent selon deux profils de déploiement physique, chacun imposant la non-exportabilité stricte des clés :
+
+\begin{enumerate}
+  \item \textbf{Applications mobiles personnelles et de bureau de la Constellation (W3C Web Crypto + \texttt{IndexedDB}) :} Lorsqu'un gardien ou une gardienne approvisionne un appareil compagnon personnel (téléphone cellulaire ou tablette), le client invoque l'API W3C Web Cryptography \parencite{w3c2017webcrypto} via \texttt{crypto.subtle.generateKey(\{ name: "Ed25519" \}, false, ["sign", "verify"])}. Fixer \texttt{extractable: false} ordonne au fournisseur cryptographique sous-jacent de la plateforme (adossé à une enclave sécurisée, à StrongBox ou au TPM du système) de générer la paire de clés à l'intérieur d'un stockage isolé et de ne retourner qu'un descripteur opaque \texttt{CryptoKey}. Ce descripteur est persisté par clonage structuré dans la base \texttt{IndexedDB} isolée par origine. Même si l'exécution JavaScript à l'intérieur de l'onglet était compromise, tout appel à \texttt{crypto.subtle.exportKey(...)} lève immédiatement une erreur \texttt{InvalidAccessError} ; les scalaires privés bruts de 32~octets n'entrent jamais dans le tas V8 ou SpiderMonkey. De plus, plutôt que d'accorder à chaque application de la Constellation une autorité globale sous le DID racine de la personne, \texttt{col-kmsd} délivre des délégations à capacité atténuée \texttt{AppCapabilityManifestV1} \parencite{miller2006robust,w3c2022vc} --- ainsi la clé d'une tablette du Garde-Manger peut signer des mises à jour de stock \texttt{topic:culinary.*} et des réclamations de tâches, mais ne peut jamais signer un traité ricardien de servitude foncière ou d'utilisation en Fiducie d'utilité sociale (\texttt{FUS}, \texttt{art.~1270 C.c.Q.}).
+  \item \textbf{Terminaux partagés d'atelier, de foyer et de terrain (élément sécurisé \texttt{ATECC608A}) :} Sur le matériel communautaire --- tel qu'un terminal E-Ink de nomenclature (\textit{BOM}) étanche au bran de scie dans \texttt{node-02:garage-fab} ou une tablette d'accueil de sanctuaire de soins --- l'état du navigateur est partagé ou sans interface graphique dédiée. Ces stations raccordent un coprocesseur cryptographique Microchip \texttt{ATECC608A} \parencite{microchip_atecc608a} sur un bus $\mathrm{I^2C}$ local (adresse \texttt{0x60}) couplé à un bouton capacitif de présence physique et à un lecteur d'insigne NFC de gardien. Les clés privées sont générées à l'interne dans les emplacements EEPROM du \texttt{ATECC608A} avec \texttt{SlotConfig.ReadKey = 0x00} (interdisant de façon permanente toute lecture de clé), des compteurs monotones matériels actifs (\texttt{Counter[0]}, \texttt{Counter[1]}) empêchant tout retour en arrière, et un verrouillage par présence physique garantissant que la puce ne signe un condensat SHA-256 que pendant une pression réelle d'un doigt humain sur la plage de contact du châssis.
+\end{enumerate}
+
+\subsection{Le principe de relecture stationnaire : séparer l'inspection spatiale de l'engagement}
+\label{subsec:anti-canvas}
+
+Une règle cruciale d'ergonomie humaine régissant toutes les Lentilles d'application de Couche~6 est le \textbf{principe de relecture stationnaire} : \emph{aucune ratification de gouvernance, allocation de ressources, engagement de crédit mutuel ou règlement externe de Couche~7 ne peut jamais être déclenché depuis l'intérieur d'une carte spatiale mobile, d'un canevas CAO ou d'une fenêtre de visualisation animée}.
+
+Dans les interfaces spatiales CAO, les cartes de courbes de niveau SIG ou les lentilles de visite d'installations, les clics de pointeur servent à la navigation continue, au panoramique et au zoom, au basculement de calques et à l'inspection en lecture seule d'objets. Placer un bouton exécutable «~Approuver la proposition~» ou «~Autoriser la commande L7~» sur une couche spatiale mouvante invite aux erreurs classiques de mode et aux clics accidentels par déplacement de perspective \parencite{norman2013design} : un panoramique de carte ou une mise à jour d'image déplace une zone cliquable directement sous un curseur en train de descendre. En vertu du principe de relecture stationnaire, cliquer sur une entité dans toute visualisation spatiale ouvre tout au plus une fiche d'inspection en lecture seule ou suit un lien profond (\texttt{col://...}) vers une surface de Lentille d'application de Couche~6 orthogonale et typographiquement stable, où la relecture déterministe d'étape~4 et la signature d'étape~5 s'effectuent sur des contrôles~2D immobiles.
+
+\subsection{Ralentisseurs tactiles de $500\,\mathrm{ms}$ selon la loi de Fitts contre les interfaces trompeuses}
+\label{subsec:fitts-speedbumps}
+
+Les plateformes commerciales conçoivent leurs interfaces autour d'une friction asymétrique \parencite{gray2018darkpatterns} : les engagements lourds de conséquences (achats en un clic, abonnements récurrents, consentements vastes au partage de données) s'exécutent dès le relâchement instantané du pointeur, alors que la révocation ou la sortie est enfouie sous des labyrinthes de confirmation multi-écrans. Selon la loi de Fitts \parencite{fitts1954information}, le temps de mouvement $MT$ pour atteindre une cible de largeur $W$ à une distance $D$ obéit à :
+\begin{equation}
+\label{eq:fitts-law}
+MT \;=\; a + b \log_2\!\left(1 + \frac{D}{W}\right),
+\end{equation}
+ce qui signifie qu'un grand bouton aux couleurs vives placé tout près du curseur au repos ($D/W \to 0$) abaisse le temps d'acquisition motrice sous les $180\,\mathrm{ms}$ --- plus vite que la vérification sémantique préfrontale d'un nouveau texte à l'écran.
+
+La Couche~6 inverse la friction commerciale grâce à la conception sensible aux valeurs (\textit{Value Sensitive Design}) \parencite{friedman2019vsd} :
+\begin{itemize}
+  \item \textbf{Sortie et report sans friction :} Les actions non destructrices ou protectrices --- reporter une proposition de gouvernance (\texttt{data-defer-dec} dans \texttt{companion\_l6.js}), libérer une tâche réclamée (\texttt{UnclaimTask}) ou activer un bouclier de repos somatique --- s'exécutent immédiatement en une seule activation nette et sans aucune boîte modale culpabilisante du type «~Êtes-vous sûr ?~».
+  \item \textbf{Ralentisseur civique délibéré de $500\,\mathrm{ms}$ pour les signatures contraignantes :} Toute signature d'étape~5 engageant des budgets d'exergie, instanciant des flux de Couche~4, déposant un bulletin à l'Agora ou expédiant une directive de Couche~7 exige un maintien continu de $T_{\mathrm{hold}} = 500\,\mathrm{ms}$ (avec pleine équivalence clavier WCAG~2.2 sur \texttt{Espace}/\texttt{Entrée} et contacteurs d'assistance \parencite{w3c2023wcag}). Durant la progression du remplissage de $500\,\mathrm{ms}$, un anneau de progression calme s'illumine autour de l'encadré de relecture déterministe d'étape~4 pendant qu'un doux retour haptique et sonore confirme la prise en compte ; relâcher plus tôt annule proprement l'opération avec zéro mutation d'état. Cette pause d'une demi-seconde comble le fossé d'exécution et le fossé d'évaluation de Norman \parencite{norman2013design}, laissant à la fixation oculaire humaine le temps de vérifier les grandeurs clés à virgule fixe (\texttt{2,50 MJ}, \texttt{Jour 3}, \texttt{R0\_LOCAL\_WORKFLOWS}) avant que la signature Ed25519 ne se déclenche.
+\end{itemize}
+
+Le listage~\ref{lst:companion-signer} présente le contrôleur de signature de référence de la Constellation combinant la canonisation JCS RFC~8785, la liaison du hachage de relecture d'étape~4, la garde par maintien tactile de $500\,\mathrm{ms}$ et la signature Ed25519 non exportable par Web Crypto.
+
+\begin{lstlisting}[label={lst:companion-signer},caption={Vérification par relecture déterministe, ralentisseur tactile de 500 ms et signature Ed25519 non exportable par Web Crypto dans un client Constellation.}]
+export type ProvenanceTag =
+  | "human_authored"
+  | "machine_drafted_human_approved";
+
+export interface SignedCivicEnvelope {
+  canonicalJsonLd: string;        // Chaine UTF-8 deterministe RFC 8785 JCS
+  readBackText: string;           // Projection deterministe par gabarit sans LLM
+  provenanceTag: ProvenanceTag;
+  actorDid: string;               // ex. "did:collective:valley-north:steward"
+  deviceId: string;               // ex. "dev:hearth-slate-04"
+  sequenceNum: string;            // Chaine decimale monotone uint64
+  dependencyHeads: string[];      // CID causaux Automerge + instantanes L3/L4
+  hlcTimestampMs: number;         // Horloge logique hybride locale (epoch ms)
+  signatureHex: string;           // Signature Ed25519 (64 octets) sur condensat composite
+}
+
+export async function signWithCivicSpeedbump(
+  canonicalJsonLd: string,
+  deterministicTemplateFn: (jcsBytes: Uint8Array) => string,
+  provenanceTag: ProvenanceTag,
+  holdDurationMs: number,
+  privateCryptoKey: CryptoKey,    // Descripteur opaque IndexedDB (extractable === false)
+  meta: { actorDid: string; deviceId: string; seq: bigint; heads: string[]; hlcMs: number }
+): Promise<SignedCivicEnvelope> {
+  if (privateCryptoKey.extractable) {
+    throw new Error("SECURITY_VIOLATION: Exportable signing keys are forbidden in Layer 6");
+  }
+  if (holdDurationMs < 500) {
+    throw new Error("SPEEDBUMP_ABORT: Tactile confirmation held < 500 ms; signature cancelled");
+  }
+
+  const enc = new TextEncoder();
+  const jcsBytes = enc.encode(canonicalJsonLd);
+  const readBackText = deterministicTemplateFn(jcsBytes);
+  const readBackDigest = new Uint8Array(
+    await crypto.subtle.digest("SHA-256", enc.encode(readBackText))
+  );
+
+  // Lier charge JCS + condensat relecture etape 4 + provenance + sequence causale + tetes
+  const headerStr = `${provenanceTag}|${meta.actorDid}|${meta.deviceId}|` +
+                    `${meta.seq.toString()}|${meta.heads.slice().sort().join(",")}|${meta.hlcMs}`;
+  const headerBytes = enc.encode(headerStr);
+
+  const composite = new Uint8Array(jcsBytes.length + readBackDigest.length + headerBytes.length);
+  composite.set(jcsBytes, 0);
+  composite.set(readBackDigest, jcsBytes.length);
+  composite.set(headerBytes, jcsBytes.length + readBackDigest.length);
+
+  const sigBuf = await crypto.subtle.sign({ name: "Ed25519" }, privateCryptoKey, composite);
+  const sigHex = Array.from(new Uint8Array(sigBuf))
+    .map((b) => b.toString(16).padStart(2, "0"))
+    .join("");
+
+  return {
+    canonicalJsonLd,
+    readBackText,
+    provenanceTag,
+    actorDid: meta.actorDid,
+    deviceId: meta.deviceId,
+    sequenceNum: meta.seq.toString(),
+    dependencyHeads: meta.heads.slice().sort(),
+    hlcTimestampMs: meta.hlcMs,
+    signatureHex: sigHex
+  };
+}
+\end{lstlisting}
+
+\section{Authentification à double domaine et synchronisation locale d'abord par CRDT Automerge}
+\label{sec:dual-domain-crdt}
+
+Un milieu de vie biorégional ne loge pas dans une baie de serveurs climatisée dotée d'Ethernet gigabit ininterrompu. Tandis qu'un gardien ou une gardienne qui vérifie les soldes mensuels de compensation de factures de Couche~7 au poste \texttt{node-01:office-coordinator} (facturation \texttt{Hydro-Québec} et \texttt{TPS/TVQ} isolée sur \texttt{VLAN~40}) profite d'un Wi-Fi VLAN~30 à faible latence, une arboricultrice taillant des baissières en courbe de niveau dans une érablière des Laurentides ou de l'Estrie, un herboriste consignant la friabilité du sol sous un châssis froid non alimenté ou un messager pédalant un \textbf{triporteur électrique utilitaire à pneus cloutés} en $48\,\mathrm{V}$ CC du Scénario~Bêta (\texttt{cargo\_etrike} dans \texttt{core\_catalog.json}) entre les grappes de voisinage de l'Anneau~1 de \textit{Montréal Grise} --- du \textit{Lot~402} de Rosemont--La Petite-Patrie jusqu'à Pointe-Saint-Charles --- opèrent couramment à travers des zones d'ombre radio de plusieurs heures. Si \texttt{col-gatewayd} n'appliquait que des jetons de session étroits liés à l'horloge murale, un travail de terrain valide expirerait à mi-parcours. Inversement, si \texttt{col-gatewayd} acceptait des signatures intemporelles sans bornes anti-rejeu sur les sockets interactifs intérieurs, des trames interceptées sur le réseau local pourraient être rejouées.
+
+La Couche~6 résout ce dilemme classique des systèmes distribués \parencite{saltzer1984end,rose2020zero} par l'\textbf{authentification à double domaine}, qui partitionne la vérification du transport entre le \textbf{Domaine~A (appariement de session en temps réel)} et le \textbf{Domaine~B (synchronisation causale locale d'abord par CRDT)}.
+
+\subsection{Domaine~A : appariement de session VLAN~30 en temps réel et bornage de dérive HLC}
+\label{subsec:domain-a}
+
+Lorsqu'un client de la Constellation maintient une connexion TLS~1.3 active (\texttt{port = 8443} sur VLAN~30 dans \texttt{GatewaySecurityConfig}, \texttt{src/daemons/col-gatewayd/main.cpp}), il opère dans le \textbf{Domaine~A}. Chaque requête véhicule une signature Ed25519 accompagnée de l'en-tête d'époque d'horloge logique hybride \parencite{kulkarni2014logical,lamport1978time} \texttt{X-Collective-HLC-Ms} et d'un nonce cryptographique de requête de 128~bits \texttt{X-Collective-Nonce} :
+
+\begin{enumerate}
+  \item \textbf{Bornage serré de la dérive d'époque ($\pm 3\,000\,\mathrm{ms}$) :} À la réception à l'époque physique HLC de la passerelle $t_{\mathrm{gw}}$, \texttt{col-gatewayd} calcule $\Delta t_{\mathrm{epoch}} = t_{\mathrm{client}} - t_{\mathrm{gw}}$. Le Domaine~A exige :
+  \begin{equation}
+  \label{eq:domain-a-drift}
+  |\Delta t_{\mathrm{epoch}}| \;=\; |t_{\mathrm{client}} - t_{\mathrm{gw}}| \;\le\; 3\,000\,\mathrm{ms}.
+  \end{equation}
+  Si l'horloge d'une tablette a dérivé au-delà de $\pm 3\,000\,\mathrm{ms}$, \texttt{col-gatewayd} répond avec le code HTTP \texttt{425 Too Early} / \texttt{401 Clock Skew} porteur de sa balise HLC monotone signée afin que le client ajuste graduellement son décalage d'horloge logique sans demander de privilèges administrateur du système d'exploitation.
+  \item \textbf{Fenêtre glissante de nonces anti-rejeu de $120\,\mathrm{s}$ :} \texttt{col-gatewayd} maintient un tampon circulaire sans verrou des paires \texttt{(device\_id, nonce\_128)} déjà observées sur un horizon glissant de $W_{\mathrm{nonce}} = 120\,000\,\mathrm{ms}$ ($120\,\mathrm{s}$). Puisque l'équation~\eqref{eq:domain-a-drift} rejette tout paquet plus ancien que $3\,000\,\mathrm{ms}$, borner le cache des nonces à $120\,\mathrm{s}$ garantit une acceptation de rejeu rigoureusement nulle dans une empreinte SRAM minuscule et déterministe.
+\end{enumerate}
+
+\subsection{Domaine~B : mise en file \texttt{IndexedDB} déconnectée, monotonie de séquence et CRDT Automerge}
+\label{subsec:domain-b}
+
+Dès que les sondes de liaison détectent une perte radio, une liaison LoRa à forte perte de paquets ou un mode terrain hors ligne explicite, la Lentille d'application bascule sans couture du Domaine~A vers le \textbf{Domaine~B} sans interrompre le travail du gardien ou de la gardienne \parencite{kleppmann2019localfirst}. Tandis qu'un client minimal d'amorçage se contente d'afficher une bannière hors ligne une fois déconnecté, les lentilles complètes de la Constellation traitent le fonctionnement déconnecté comme un mode opérationnel de première classe adossé à une réplique embarquée \textbf{CRDT JSON Automerge} \parencite{kleppmann2017automerge,shapiro2011crdt} persistée dans \texttt{IndexedDB}.
+
+En Domaine~B, la fraîcheur d'horloge murale $|\Delta t_{\mathrm{epoch}}| \le 3\,000\,\mathrm{ms}$ est intentionnellement suspendue --- une observation agroécologique signée à \texttt{09 h 15} dans un verger ou une érablière de coteau peut ne rejoindre \texttt{col-gatewayd} qu'à \texttt{16 h 40}, lorsque le triporteur électrique hivernal s'arrime au chargeur du garage. La protection contre le rejeu et l'intégrité causale sont plutôt ancrées par deux en-têtes HTTP/paquet obligatoires signés à l'intérieur de l'enveloppe Ed25519 de l'étape~5 :
+
+\begin{itemize}
+  \item \textbf{\texttt{X-Collective-Sequence} ($s_{d,k} \in \mathbb{N}^+$) :} Chaque paire approvisionnée \texttt{(actor\_did, device\_id)} tient un registre de séquence non signé 64~bits strictement monotone. Pour chaque enveloppe signée hors ligne $e_k$, $s_{d,k} = s_{d,k-1} + 1$. Sur \texttt{col-kmsd}, la séquence validée la plus élevée $S_{\max}(d)$ par appareil est persistée atomiquement dans RocksDB ; toute enveloppe de Domaine~B arrivant avec $s_{d,k} \le S_{\max}(d)$ est dédupliquée de manière déterministe comme un paquet déjà ingéré, tandis que $s_{d,k} > S_{\max}(d) + 1$ retient l'enveloppe dans un tampon causal ordonné jusqu'à ce que les opérations prédécesseures $S_{\max}(d)+1 \dots s_{d,k}-1$ arrivent dans le flux CRDT.
+  \item \textbf{\texttt{X-Collective-Dependency-Vector} ($\mathbf{v}_{\mathrm{dep}}$) :} Encode un tableau trié d'identifiants de contenu (CID) Blake3/SHA-256 de 32~octets représentant (a)~les têtes exactes du graphe de changements Automerge \parencite{kleppmann2017automerge} visibles sur l'appareil lors de la relecture de l'étape~4, et (b)~le plus récent CID d'instantané d'état physique de Couche~3/Couche~4 (\texttt{snapshot\_cid}) mis en cache avant la déconnexion. En signant $\mathbf{v}_{\mathrm{dep}}$, l'enveloppe prouve \emph{quel état du monde la personne croyait vrai} au moment de prendre son engagement.
+\end{itemize}
+
+\subsection{Triporteur DTN, LoRa et navette physique : les états de garde «~En attente du messager~»}
+\label{subsec:dtn-courier}
+
+Dans le sillage de l'architecture de réseautage tolérant aux délais (DTN) de Kevin Fall \parencite{fall2003}, le Domaine~B traite le déplacement physique des gardiens, gardiennes et véhicules comme des liaisons de données par stockage-transport-retransmission (\textit{store-carry-forward}). Plutôt que d'alarmer un travailleur sur le terrain avec des erreurs rouges clignotantes «~Échec de connexion --- Réessayer~», les applications de la Constellation affichent des pastilles calmes de garde qui suivent chaque engagement signé hors ligne à travers cinq états déterministes :
+
+\begin{enumerate}
+  \item \texttt{SIGNED\_LOCAL\_CUSTODY} : Signature Ed25519 d'étape~5 vérifiée et synchronisée par \texttt{fsync} dans le stockage local Automerge \texttt{IndexedDB} (aucune perte de données en cas d'épuisement de batterie au grand froid ou de redémarrage du navigateur).
+  \item \texttt{WAITING\_FOR\_COURIER} : Enveloppe empaquetée dans un lot CBOR DTN signé en attente d'une découverte opportuniste de lien local (pair maillé 802.11s, trame de télémétrie LoRa $915\,\mathrm{MHz}$ conforme aux bandes sans licence d'\texttt{ISDE Canada} pour attestations scalaires compactes, navette de stockage USB-C, fiche imprimable à code QR ou pont de messagerie d'un triporteur électrique utilitaire du Scénario~Bêta).
+  \item \texttt{IN\_COURIER\_TRANSIT} : Garde du lot accusée par un reçu cryptographique de transfert de garde d'un triporteur passant ou du carnet de terrain d'un voisin (\texttt{custody\_ack\_sig}), fournissant une sauvegarde physique redondante durant le trajet vers la grappe de résidence.
+  \item \texttt{GATEWAY\_RECONCILING} : Lot livré à \texttt{col-gatewayd} sur VLAN~30 (\texttt{POST /api/v1/l6/dtn\_sync}) ; graphe causal Automerge fusionné et vecteur de dépendance causale $\mathbf{v}_{\mathrm{dep}}$ en cours d'évaluation face aux registres actifs de Couche~2 et Couche~3.
+  \item \texttt{COMMITTED} ou \texttt{TWIN\_FRACTURE\_HOLD} : Soit appliqué proprement à l'état de Couche~5/Couche~4, soit garé en sécurité dans une fiche non destructrice de réconciliation de fracture du jumeau.
+\end{enumerate}
+
+\section{Réconciliation de fracture entre jumeau physique et jumeau numérique}
+\label{sec:twin-fracture}
+
+Dans un logiciel local d'abord purement informationnel --- tel que l'édition collaborative de texte ou les agendas partagés \parencite{kleppmann2019localfirst,kleppmann2017automerge} --- fusionner des éditions hors ligne concurrentes via un demi-treillis de jointure CRDT basé sur les opérations $(\mathcal{S}, \sqcup)$ suffit à obtenir une cohérence éventuelle forte \parencite{shapiro2011crdt} : chaque fois que deux répliques ont reçu le même ensemble d'opérations signées, leurs états documentaires JSON convergent à l'identique sans coordination.
+
+Dans un milieu de vie cyber-physique \parencite{grieves2014digital,kleppmann2017designing}, toutefois, \textbf{la convergence sémantique n'implique pas la conservation physique}. Les graphes JSON-LD forment un demi-treillis mathématique de jointure ; les citernes d'eau, les parcs de batteries au lithium-fer-phosphate, les râteliers de cèdre blanc et les marmites de soupe aux pois qui mijotent n'en forment pas un. Considérons un scénario concret de milieu de vie :
+\begin{itemize}
+  \item À \texttt{08 h 30}, la gardienne~A met en cache l'instantané $C_0$ indiquant \texttt{potable\_water\_liters = 18,000 mL} ($18{,}0\,\mathrm{L}$) dans la citerne du jardin et descend hors ligne vers la terrasse inférieure avec un carnet de terrain agroécologique. À \texttt{09 h 10}, la gardienne~A signe en Domaine~B un achèvement de tâche et une allocation d'irrigation puisant $12\,000\,\mathrm{mL}$ pour des brassicacées fraîchement repiquées (\texttt{X-Collective-Dependency-Vector} référençant $C_0$).
+  \item Entre-temps à \texttt{09 h 25}, un flux de cuisine connecté (\texttt{CookCommunalPeaSoupBatch}) combiné à une impulsion automatisée d'électrovanne de goutte-à-goutte de Couche~2 (\texttt{irrigation\_valve\_v1} rapportée via \texttt{col-telemetryd}) puise $10\,000\,\mathrm{mL}$ dans la même citerne physique, confirmé par une sonde de pression hydrostatique active de Couche~2 lisant \texttt{remaining\_volume\_ml = 8,000 mL} à l'état $C_4$.
+  \item À \texttt{11 h 00}, la gardienne~A revient à portée Wi-Fi et Automerge fusionne proprement les deux journaux d'opérations JSON-LD sans aucune collision de clé syntaxique. Pourtant, soustraire $12\,000\,\mathrm{mL}$ de $8\,000\,\mathrm{mL}$ produirait $-4\,000\,\mathrm{mL}$ d'eau physique --- ou, si la gardienne~A avait mis en file une commande différée d'ouverture de vanne, ferait tourner la pompe de la citerne à sec !
+\end{itemize}
+
+Nous nommons cette divergence entre une projection sémantique CRDT fusionnée hors ligne et la réalité conservée faisant autorité en Couche~2/Couche~3 une \textbf{fracture du jumeau physique-numérique} (\textit{Physical-Digital Twin Fracture}).
+
+\begin{definition}[Fracture du jumeau physique-numérique]
+\label{def:twin-fracture}
+Soit $e = (B_{\mathrm{canon}}, \tau_{\mathrm{prov}}, s_{d,k}, \mathbf{v}_{\mathrm{dep}}, \sigma)$ une enveloppe signée valide de Domaine~B rédigée contre un instantané physique en cache $C_0 \in \mathbf{v}_{\mathrm{dep}}$, dotée d'une empreinte de préconditions $\Phi_{\mathrm{pre}}(e)$ spécifiant les variations de stocks conservés requises $\Delta q_r$ (en \texttt{mg}, \texttt{mL} ou \texttt{uJ}) et les bornes de sécurité physique $[L_p, U_p]$ sur les registres de Couche~2 $p \in \mathcal{P}$. Soit $\Sigma_{\mathrm{phys}}(t_{\mathrm{ingest}})$ le vecteur de registres de Couche~2/Couche~3 faisant autorité au moment de l'ingestion à la passerelle $t_{\mathrm{ingest}}$. L'enveloppe $e$ présente une \emph{fracture du jumeau} ssi la fusion de graphe CRDT réussit syntaxiquement, mais l'application de $\Phi_{\mathrm{pre}}(e)$ à $\Sigma_{\mathrm{phys}}(t_{\mathrm{ingest}})$ viole la non-négativité de masse ou d'exergie ($Q_r(t_{\mathrm{ingest}}) - \Delta q_r < 0$), enfreint une précondition d'état monotone (p.\ ex.\ \texttt{crop\_sown} déjà basculé ou actif mis hors service) ou franchit une limite physique de Couche~2 ($x_p(t_{\mathrm{ingest}}) \notin [L_p, U_p]$).
+\end{definition}
+
+\begin{theorem}[Sûreté anti-rejeu causale-monotone et détection déterministe de fracture du jumeau]
+\label{thm:domain-b-fracture}
+Supposons que \texttt{col-gatewayd} et \texttt{col-kmsd} appliquent l'invariant~\ref{inv:human-authorship}, persistent le filigrane de séquence monotone par appareil $S_{\max}(d)$, vérifient les têtes de dépendance causale $\mathbf{v}_{\mathrm{dep}}$ et évaluent $\Phi_{\mathrm{pre}}(e)$ atomiquement face à $\Sigma_{\mathrm{phys}}(t_{\mathrm{ingest}})$ avant toute action en Couche~4/Couche~3. Alors, à travers des partitions réseau DTN arbitraires, des réordonnancements de paquets et une dérive d'horloge murale non bornée $\Delta t_{\mathrm{epoch}}$ :
+\begin{enumerate}
+  \item \textbf{Zéro rejeu et intégrité causale :} Chaque engagement valide de Domaine~B $e_{d,k}$ est accepté dans le journal d'audit Automerge \emph{au plus une fois} et strictement dans l'ordre causal par appareil $k = 1, 2, \dots$, sans exiger d'horloges murales synchronisées.
+  \item \textbf{Préservation de la conservation sous fracture :} Aucune opération CRDT fusionnée hors ligne ne peut rendre négatif un inventaire de ressource conservée de Couche~3 ni expédier une commande d'actionneur de Couche~2 hors enveloppe ; chaque fracture du jumeau est isolée de manière déterministe dans un enregistrement explicite de résolution de gouvernance \texttt{TWIN\_FRACTURE\_HOLD}, tout en préservant l'observation empirique signée du gardien ou de la gardienne dans le journal de provenance immuable.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Pour l'énoncé~(1), soit $e_{d,k}$ une enveloppe quelconque arrivant par le Domaine~B (potentiellement dupliquée à la fois via un lot de triporteur utilitaire et via un relais LoRa différé). Comme \texttt{deviceId} $d$, \texttt{sequenceNum} $s_{d,k} = k$ et \texttt{dependencyHeads} $\mathbf{v}_{\mathrm{dep}}$ sont liés à l'intérieur du message composite signé Ed25519 (listage~\ref{lst:companion-signer}), un adversaire ou un relais défaillant ne peut modifier ni $k$ ni $\mathbf{v}_{\mathrm{dep}}$ sans invalider la signature $\sigma$ sous la clé publique non exportable du gardien enregistrée dans \texttt{col-kmsd}. À l'ingestion, \texttt{col-kmsd} compare $k$ au filigrane durable $S_{\max}(d)$ à l'intérieur d'un lot d'écriture sérialisable RocksDB : si $k \le S_{\max}(d)$, le doublon est écarté de façon idempotente ; si $k > S_{\max}(d) + 1$, $e_{d,k}$ patiente dans une file d'attente bornée par appareil jusqu'à ce que $k' = S_{\max}(d)+1$ soit validé ; ce n'est que lorsque $k = S_{\max}(d) + 1$ et que tous les CID Automerge parents de $\mathbf{v}_{\mathrm{dep}}$ sont présents que \texttt{col-kmsd} fait avancer $S_{\max}(d) \leftarrow k$. Comme aucune étape ne se réfère à l'horloge murale $\Delta t_{\mathrm{epoch}}$, la sûreté anti-rejeu et l'ordre causal tiennent pour tout délai DTN arbitraire $T_{\mathrm{delay}} \in [0, \infty)$.
+
+Pour l'énoncé~(2), partitionnons l'effet de $e_{d,k}$ en son opération documentaire épistémique CRDT $\delta_{\mathrm{crdt}}(e_{d,k})$ et son delta physique de ressource ou d'actionnement $\Phi_{\mathrm{pre}}(e_{d,k})$. L'ajout de $\delta_{\mathrm{crdt}}(e_{d,k})$ à l'historique Automerge préserve l'enregistrement signé d'intention ou d'observation de terrain du gardien ou de la gardienne. Avant d'émettre tout paquet \texttt{GovernanceResolutionPacket} ou \texttt{L5ToL4ClaimCommand} vers le bas, le validateur évalue $Q_r(t_{\mathrm{ingest}}) - \Delta q_r \ge 0$ pour tous les stocks conservés $r$ et $x_p(t_{\mathrm{ingest}}) \in [L_p, U_p]$ pour tous les capteurs actifs de Couche~2 $p$. Si chaque prédicat est satisfait, $Q_r$ est décrémenté atomiquement et l'exécution se poursuit. Si un prédicat échoue (définition~\ref{def:twin-fracture}), la réalité physique (télémétrie de Couche~2 \texttt{QUALITY\_VERIFIED} et conservation du Grand Livre de Couche~3) prévaut strictement sur l'instantané périmé en cache $C_0$ : l'exécution s'arrête, aucun solde conservé n'est violé et \texttt{col-kmsd} émet une fiche delta déterministe \texttt{TWIN\_FRACTURE\_HOLD} vers la Couche~6 offrant à la personne trois choix de réconciliation sans pénalité : (a)~ajuster la quantité $\Delta q_r' \le Q_r(t_{\mathrm{ingest}})$ au moyen d'une nouvelle signature étape~4/étape~5, (b)~réacheminer l'approvisionnement vers l'entraide de l'Anneau~1 (\texttt{R1\_MESH\_PEERS}), ou (c)~archiver proprement l'intention rendue caduque.
+\end{proof}
+
+Le listage~\ref{lst:domain-fracture-cpp} détaille le vérificateur en C++20 à virgule fixe et le détecteur de fracture du jumeau exécutés à la frontière d'entrée \texttt{col-gatewayd} / \texttt{col-kmsd}.
+
+\begin{lstlisting}[language=C++,label={lst:domain-fracture-cpp},caption={Vérificateur d'entrée C++20 à double domaine et détecteur de fracture du jumeau physique-numérique (\texttt{col-gatewayd} / \texttt{col-kmsd}).}]
+#include <array>
+#include <cstdint>
+#include <span>
+
+enum class AuthDomain : uint8_t {
+    DOMAIN_A_REALTIME_VLAN30 = 0,
+    DOMAIN_B_LOCAL_FIRST_DTN = 1
+};
+
+enum class ProvenanceKind : uint8_t {
+    HUMAN_AUTHORED                 = 0,
+    MACHINE_DRAFTED_HUMAN_APPROVED = 1,
+    MACHINE_GENERATED              = 2,
+    SYSTEM_AUTHENTICATED           = 3
+};
+
+enum class IngressVerdict : uint8_t {
+    COMMIT_CLEAN                        = 0,
+    REJECT_PROVENANCE_FORBIDDEN         = 1,
+    REJECT_DOMAIN_A_CLOCK_SKEW          = 2,
+    REJECT_DOMAIN_A_NONCE_REPLAY        = 3,
+    DEDUP_DOMAIN_B_SEQUENCE_ALREADY_SEEN= 4,
+    STAGE_DOMAIN_B_AWAITING_PREDECESSOR = 5,
+    HOLD_TWIN_FRACTURE_RECONCILIATION   = 6
+};
+
+struct ConservedPrecondition {
+    uint32_t resource_slot_id;
+    int64_t  required_delta_units;     // Virgule fixe mg, mL ou uJ (zero float)
+    int32_t  min_l2_temp_mk;           // 0 si non contraint; sinon plancher mK
+    int32_t  max_l2_moisture_bp;       // 10000 si non contraint; sinon plafond bp
+};
+
+struct LivePhysicalRegister {
+    uint32_t resource_slot_id;
+    int64_t  available_stock_units;    // Inventaire conserve L2/L3 faisant autorite
+    int32_t  live_l2_temp_mk;          // Lecture col-telemetryd active en mK
+    int32_t  live_l2_moisture_bp;      // Lecture col-telemetryd active en bp
+};
+
+struct CivicEnvelopeHeader {
+    AuthDomain     domain;
+    ProvenanceKind provenance;
+    bool           mutates_governance_or_actuation;
+    int64_t        client_hlc_ms;
+    uint64_t       sequence_num;       // X-Collective-Sequence
+    uint64_t       snapshot_base_cid;  // Hachage instantane physique dans vecteur dep
+    uint64_t       nonce_lo;
+};
+
+[[nodiscard]] constexpr IngressVerdict ValidateDualDomainAndTwinFracture(
+    const CivicEnvelopeHeader& env,
+    int64_t gateway_hlc_ms,
+    bool nonce_seen_in_120s_window,
+    uint64_t durable_max_seq_for_device,
+    std::span<const ConservedPrecondition> preconditions,
+    std::span<const LivePhysicalRegister> live_truth) noexcept
+{
+    // 1. Appliquer l'invariant 3.1 : machine_generated ne peut muter gouvernance ni L4/L7
+    if (env.mutates_governance_or_actuation &&
+        (env.provenance == ProvenanceKind::MACHINE_GENERATED ||
+         env.provenance == ProvenanceKind::SYSTEM_AUTHENTICATED)) {
+        return IngressVerdict::REJECT_PROVENANCE_FORBIDDEN;
+    }
+
+    // 2. Verification anti-rejeu et ordre causal propre au domaine
+    if (env.domain == AuthDomain::DOMAIN_A_REALTIME_VLAN30) {
+        const int64_t skew = (env.client_hlc_ms >= gateway_hlc_ms)
+            ? (env.client_hlc_ms - gateway_hlc_ms)
+            : (gateway_hlc_ms - env.client_hlc_ms);
+        if (skew > 3000LL) { // Bornage HLC temps reel strict +/- 3000 ms
+            return IngressVerdict::REJECT_DOMAIN_A_CLOCK_SKEW;
+        }
+        if (nonce_seen_in_120s_window) {
+            return IngressVerdict::REJECT_DOMAIN_A_NONCE_REPLAY;
+        }
+    } else {
+        // Domaine B : derive d'horloge murale non bornee; sequence strictement monotone
+        if (env.sequence_num <= durable_max_seq_for_device) {
+            return IngressVerdict::DEDUP_DOMAIN_B_SEQUENCE_ALREADY_SEEN;
+        }
+        if (env.sequence_num > durable_max_seq_for_device + 1ULL) {
+            return IngressVerdict::STAGE_DOMAIN_B_AWAITING_PREDECESSOR;
+        }
+    }
+
+    // 3. Controle de fracture du jumeau physique-numerique face a la verite L2/L3 active
+    for (const auto& pre : preconditions) {
+        for (const auto& reg : live_truth) {
+            if (reg.resource_slot_id != pre.resource_slot_id) {
+                continue;
+            }
+            if (reg.available_stock_units < pre.required_delta_units) {
+                return IngressVerdict::HOLD_TWIN_FRACTURE_RECONCILIATION;
+            }
+            if (pre.min_l2_temp_mk > 0 && reg.live_l2_temp_mk < pre.min_l2_temp_mk) {
+                return IngressVerdict::HOLD_TWIN_FRACTURE_RECONCILIATION;
+            }
+            if (reg.live_l2_moisture_bp > pre.max_l2_moisture_bp) {
+                return IngressVerdict::HOLD_TWIN_FRACTURE_RECONCILIATION;
+            }
+        }
+    }
+    return IngressVerdict::COMMIT_CLEAN;
+}
+\end{lstlisting}
+
+La figure~\ref{fig:dual-domain-fracture} synthétise le cycle de vie complet à travers le pipeline d'autorat en six étapes, l'envoi temps réel en Domaine~A, la garde par messager DTN en Domaine~B et la réconciliation de fracture du jumeau.
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    >=Stealth,
+    node distance=1.45cm and 2.1cm,
+    stagebox/.style={
+        rectangle, rounded corners=3pt, draw=black!80, thick,
+        fill=gray!8, minimum width=2.7cm, minimum height=0.92cm,
+        align=center, font=\scriptsize\sffamily
+    },
+    domainbox/.style={
+        rectangle, rounded corners=4pt, draw=black!85, thick,
+        fill=gray!14, minimum width=3.5cm, minimum height=1.05cm,
+        align=center, font=\scriptsize\sffamily
+    },
+    gatebox/.style={
+        rectangle, rounded corners=4pt, draw=black!90, very thick,
+        fill=gray!20, minimum width=3.8cm, minimum height=1.15cm,
+        align=center, font=\scriptsize\sffamily\bfseries
+    },
+    outcome/.style={
+        rectangle, rounded corners=3pt, draw=black!80, thick,
+        fill=gray!6, minimum width=3.4cm, minimum height=0.95cm,
+        align=center, font=\scriptsize\sffamily
+    },
+    lbl/.style={font=\scriptsize\ttfamily, align=center}
+]
+    % Rangée supérieure : pipeline d'autorat en 6 étapes condensé
+    \node[stagebox] (s12) {\textbf{1--2. Exprimer \& Ébaucher}\\JSON-LD + SHACL\\SI à virgule fixe};
+    \node[stagebox, right=1.35cm of s12] (s3) {\textbf{3. Arrêt d'ambiguïté}\\Zéro devinette ;\\Choix explicite};
+    \node[stagebox, right=1.35cm of s3] (s4) {\textbf{4. Relecture}\\Sans LLM $R(\mathrm{JCS}(d))$\\(\texttt{WYSIWYS})};
+    \node[stagebox, right=1.35cm of s4] (s56) {\textbf{5--6. Signature matérielle}\\Maintien $500\,\mathrm{ms}$ + Ed25519\\(\texttt{extractable: false})};
+
+    \draw[->, thick] (s12) -- (s3);
+    \draw[->, thick] (s3) -- (s4);
+    \draw[->, thick] (s4) -- (s56);
+
+    % Rangée médiane : bifurcation Domaine A c. Domaine B
+    \node[domainbox, below left=1.65cm and -0.4cm of s3] (domA) {\textbf{Domaine A : VLAN 30 connecté}\\TLS 1.3 $\cdot$ $|\Delta t_{\mathrm{epoch}}| \le 3\,000\,\mathrm{ms}$\\Anneau de nonces glissant $120\,\mathrm{s}$};
+    \node[domainbox, below right=1.65cm and -0.4cm of s4] (domB1) {\textbf{Domaine B : CRDT local d'abord}\\Ajout Automerge \texttt{IndexedDB}\\\texttt{X-Collective-Sequence} $s_{d,k}$};
+    \node[domainbox, below=1.2cm of domB1] (domB2) {\textbf{DTN «~En attente du messager~»}\\Triporteur / LoRa / Passeur QR\\\texttt{X-Collective-Dependency-Vector} signé};
+
+    \draw[->, thick, rounded corners=4pt] (s56.south) -- ++(0,-0.55) -| node[pos=0.22, above, lbl] {En ligne (:8443)} (domA.north);
+    \draw[->, thick, rounded corners=4pt] (s56.south) -- ++(0,-0.55) -| node[pos=0.25, above, lbl] {Terrain / Hors ligne} (domB1.north);
+    \draw[->, thick] (domB1) -- node[right, lbl] {Stocker-Porter-Relayer} (domB2);
+
+    % Passerelle et réconciliation KMS
+    \node[gatebox, below=2.6cm of domA, xshift=2.8cm] (gateway) {Entrée \texttt{col-gatewayd} $\to$ \texttt{col-kmsd}\\Vérifier provenance $\tau_{\mathrm{prov}}$ + fusion Automerge\\Comparer $\Phi_{\mathrm{pre}}(e)$ c.\ L2/L3 active $\Sigma_{\mathrm{phys}}(t_{\mathrm{ingest}})$};
+
+    \draw[->, thick, rounded corners=4pt] (domA.south) |- ([yshift=6pt]gateway.west);
+    \draw[->, thick, rounded corners=4pt] (domB2.west) -| ([xshift=18pt]gateway.north);
+
+    % Issues inférieures : validation physique propre c. fracture du jumeau
+    \node[outcome, below left=1.35cm and 0.4cm of gateway] (clean) {\textbf{Validation physique propre}\\Avancer $S_{\max}(d) \leftarrow s_{d,k}$\\Émettre résolution L5 $\to$ L4};
+    \node[outcome, below right=1.35cm and 0.4cm of gateway] (fracture) {\textbf{Maintien fracture du jumeau}\\Vérité L2 prévaut ; zéro stock négatif\\Émettre fiche de réconciliation calme};
+
+    \draw[->, thick] (gateway.south west) -- node[left, lbl] {$\Sigma_{\mathrm{phys}}$ satisfaite} (clean.north);
+    \draw[->, thick, dashed] (gateway.south east) -- node[right, lbl] {Stock / L2 divergeant} (fracture.north);
+\end{tikzpicture}%
+}
+\caption{Pipeline d'autorat humain en six étapes, transport à double domaine (Domaine~A temps réel c.\ Domaine~B CRDT Automerge et messager DTN) et réconciliation de fracture du jumeau physique-numérique.}
+\label{fig:dual-domain-fracture}
+\end{figure}
+
+\subsection{Ergonomie de résolution sans perte de données}
+\label{subsec:fracture-ergonomics}
+
+Comment une fracture du jumeau se vit-elle pour un gardien ou une gardienne lorsque son triporteur électrique utilitaire revient dans la cour de la ruelle verte au crépuscule ? Point crucial : rien de ce que la personne a observé ou consigné sur le terrain n'est jamais perdu. Supposons qu'un arboriculteur ait passé trois heures sous la pluie froide à greffer des porte-greffes de pommiers rustiques et à saisir douze observations d'horizons pédologiques en parallèle d'une demande de puisage en citerne dont le volume d'eau a été réduit entre-temps par le chaudron de soupe aux pois de la cuisine collective. Comme Automerge fusionne les opérations fines le long de sous-arbres d'objets indépendants \parencite{kleppmann2017automerge}, les douze observations pédologiques se valident proprement (\texttt{COMMIT\_CLEAN}) dans \texttt{col-commonsd} dès la première passe. Seule l'unique sous-intention surallouée de puisage entre dans l'état \texttt{HOLD\_TWIN\_FRACTURE\_RECONCILIATION}, remontant calmement dans la prochaine synthèse de délibération groupée de la personne avec une explication physique exacte : \emph{«~La citerne \texttt{water\_tote\_01} contient \texttt{8\,000 mL} (sonde L2 active), sous les \texttt{12\,000 mL} demandés hors ligne et signés contre l'instantané de \texttt{08 h 30}. Appliquer \texttt{8\,000 mL} maintenant, puiser \texttt{4\,000 mL} dans le baril de toiture secondaire ou annuler ?~»}
+
+\section{Capture locale des besoins sans surveillance, détours spontanés de fin de semaine et Boulangerie à double boucle ($N_s$ c.\ $N_p$)}
+\label{sec:zero-surveillance-need-capture}
+
+Une frontière constitutionnelle fondamentale de la Version~3.2 (\textbf{Loi~3 / \texttt{CCI-2}}) régit la manière dont les besoins individuels des ménages dans \textit{Le Garde-Manger} interagissent avec les guildes productrices telles que \textit{La Boulangerie / Le Foyer} (\texttt{SCN-GAMMA-KITCHEN}) ou \textit{L'Atelier} de fabrication (\texttt{SCN-ALPHA-FAB}).
+
+\subsection{Séparation stricte entre gouvernance des membres du nœud ($N_s$) et appétit communautaire ($N_p$)}
+
+Considérons une boulangerie de quartier animée par $N_s = 5$ boulangers-membres actifs qui nourrit $N_p = 500$ résidents et résidentes des rues environnantes (par exemple autour d'un îlot de Rosemont ou de Pointe-Saint-Charles). Si l'on accordait à chacun des $500$ mangeurs de pain ($N_p$) la voix du plancher civique universel $B = 1$ ($10\,000\,\mathrm{bp}$) \emph{à l'intérieur} du nœud de la guilde boulangère de cinq personnes, deux défaillances catastrophiques s'ensuivraient aussitôt :
+\begin{enumerate}
+    \item \textbf{Tyrannie des consommateurs sur les travailleurs :} Cinq cents mangeurs de pain occasionnels pourraient mettre en minorité les cinq véritables boulangers par $500 : \bigl(5 + \sum_{i=1}^{5} R_i(t)\bigr)$ sur les taux d'hydratation du levain, les horaires de préchauffage des fours à 04~h~00 du matin et l'ergonomie interne des quarts de travail.
+    \item \textbf{Surveillance panoptique de la consommation :} Déterminer quels résidents se qualifient comme «~mangeurs réguliers de pain au levain~» exigerait une journalisation persistante liée à l'identité au comptoir de ramassage --- recréant les résidus de surveillance comportementale du capitalisme de plateforme de Couche~7 \parencite{zuboff2019}, en violation directe des principes de minimisation et de protection des renseignements personnels consacrés au Québec par la \texttt{Loi 25} (\texttt{RLRQ, c.~P-39.1}).
+\end{enumerate}
+
+La Pile Souveraine prévient ces deux modes de défaillance grâce à l'\textbf{architecture de Boulangerie à double boucle} :
+\begin{itemize}
+    \item \textbf{Boucle~1 --- Gouvernance des membres du nœud ($N_s$) :} La voix constitutionnelle pondérée
+    \begin{equation}
+        V_i(t) = B + R_i(t) = 1 + R_i(t) \qquad \bigl(V_{i,\mathrm{bp}}(t) = 10\,000 + R_{i,\mathrm{bp}}(t)\bigr)
+        \label{eq:ch3-unified-voting-weight}
+    \end{equation}
+    au sein de tout nœud de Couche~5 appartient \emph{exclusivement} aux $N_s$ gardiens et gardiennes actifs intronisés dans ce nœud ($i \in \mathcal{M}_{\mathrm{node}}$). Qui plus est, le gardiennage opérationnel $R_{i,\mathrm{bp}}(t)$ ne peut pas être accumulé artificiellement par de l'activisme auto-attribué ; frapper $\Delta R_{i,\mathrm{bp}} > 0$ exige la conjonction cryptographique d'un bail de demande validé en Couche~6, d'une tâche BPMN achevée en Couche~4 et d'une vérification matérielle de Couche~2/Couche~3 sans pic de coût de remplacement écologique ($\lambda_{\mathrm{ERC}}$).
+    \item \textbf{Boucle~2 --- Signalisation de la demande sans surveillance ($N_p$) :} Les $N_p$ résidents et résidentes du voisinage ne votent jamais sur les opérations internes de la boulangerie ; à la place, leurs lentilles locales du \textit{Garde-Manger} transmettent des \textbf{vecteurs d'appétit de cohorte anonymisés à divulgation nulle de connaissance et des baux d'intention de ramassage de courte durée}. Si une guilde ignore les goûts du milieu, les baux de ramassage anonymes pour sa production tarissent naturellement (ou une autre équipe de trois personnes instancie une variante de recette concurrente sur un créneau de four voisin), tandis que chaque habitant conserve sa pleine voix $B = 1$ à l'intérieur de l'\textbf{Hyperviseur de nœud enveloppant d'immeuble ou de rue} ($N_{\mathrm{envelope}}$) qui loue la surface physique de plancher, la puissance au disjoncteur (\texttt{mW}) et les budgets acoustiques nocturnes (\texttt{cB}) à la boulangerie.
+\end{itemize}
+
+\subsection{Comment \textit{Le Garde-Manger} résout le problème du «~détour spontané de fin de semaine~» sans surveillance}
+
+Supposons que quarante voisins expriment une préférence habituelle pour le pain croûté au levain du samedi, et qu'un beau samedi matin ensoleillé inspire à vingt d'entre eux de partir spontanément vers les Laurentides ou les Cantons-de-l'Est. Si la boulangerie enfourne quarante miches sur la foi d'un engagement calendaire statique, vingt miches deviennent du gaspillage alimentaire en Couche~1 ; inversement, si la Couche~6 harcèle les résidents à coup de notifications poussées le vendredi après-midi (\emph{«~Confirmez votre ramassage de pain dans les 2 heures ou perdez votre part !~»}), l'interface dégénère en gestionnaire d'agenda corporatif coercitif.
+
+\textit{La Lentille du Garde-Manger} résout ce risque de coordination de façon thermodynamique par l'\textbf{absorption asynchrone des détours} et une \textbf{signalisation de la demande à deux paliers} :
+\begin{enumerate}
+    \item \textbf{Palier~1 --- Profil ambiant de goûts et de rythme alimentaire (graphe privé Domaine~A/B) :} Les affinités gustatives à long terme (p.\ ex.\ seigle aux graines, pain croûté au levain, gamelles de soupe aux pois jaunes conforme \texttt{RCCQ / MAPAQ}) et les masques d'exclusion d'allergènes anaphylactiques BBS+ à divulgation nulle de connaissance vivent en privé à l'intérieur du graphe local du \textit{Garde-Manger} du ménage, n'orientant que les semailles saisonnières et les réserves de grains secs.
+    \item \textbf{Palier~2 --- Baux d'intention de ramassage à courte durée et expiration automatique (\texttt{AnonymousAppetiteLeaseV50}) :} Les vagues de cuisson à court terme sont pilotées par \textit{Le Garde-Manger} agissant comme un \textbf{tampon thermodynamique}. Les capteurs de charge des tablettes et réfrigérateurs de Couche~2 ainsi que les courbes de durée de vie (TTL) intégrées en température selon Arrhenius remontent des Couches~3 à~5 jusque dans le démon sémantique local de Couche~6. Ce n'est que lorsque la réserve de pain ou de gamelles du foyer franchit effectivement son seuil local de réapprovisionnement que \textit{Le Garde-Manger} demande à \texttt{col-kmsd} local de retirer le \texttt{did:peer} du ménage au moyen d'une preuve d'appartenance à l'Anneau~$R_1$ par BBS+ et d'émettre un bail de ramassage anonyme et éphémère en Couche~3 (\texttt{lease\_ttl\_ms = 43,200,000} [$12\,\mathrm{heures}$]).
+    \item \textbf{Freinage automatique sur détour et partage du surplus avant péremption :} Lorsqu'un ménage part spontanément vers les Laurentides ou l'Estrie pour la fin de semaine, les prélèvements locaux sur les capteurs de charge en Couche~2 s'arrêtent automatiquement. Parce que le stock du garde-manger demeure au-dessus de la courbe de réapprovisionnement (et que tout bail de ramassage non renouvelé expire silencieusement à \texttt{expiry\_hlc\_ms}), \textit{Le Garde-Manger} freine la demande sortante vers la boulangerie avec \textbf{zéro suivi GPS, zéro inspection d'agenda personnel et zéro alerte de confirmation}. Si une denrée déjà présente dans \textit{Le Garde-Manger} approche de sa courbe de dégradation d'Arrhenius pendant l'absence du ménage, une règle permanente publie une offre anonyme d'Anneau~$R_1$ \texttt{L3SurplusOffer} afin qu'un voisin ou une voisine réclame le stock périssable avant qu'il ne tourne en perte.
+\end{enumerate}
+
+Le listage~\ref{lst:ch3-anonymous-appetite-lease} fournit la spécification filaire C++20 alignée sur une ligne de cache de 64~octets pour \texttt{AnonymousAppetiteLeaseV50} partagée entre \texttt{col-commonsd}, \texttt{col-kmsd} et \texttt{col-storaged}.
+
+\begin{lstlisting}[language=C++,label={lst:ch3-anonymous-appetite-lease},caption={Structure C++20 de 64 octets en Couche 3 pour l'appétit de cohorte sans surveillance et le bail de ramassage à expiration automatique (\texttt{AnonymousAppetiteLeaseV50}).}]
+namespace collective::l3 {
+
+enum class DemandCommitmentTier : uint8_t {
+    AMBIENT_TASTE_AFFINITY   = 0, // Preference saisonniere souple (prevision non contraignante)
+    SHORT_LIVED_PICKUP_LEASE = 1, // Bail ferme a court terme du Garde-Manger (expiration auto)
+    MONTAGE_TASTE_FEEDBACK   = 2  // Evaluation anonyme optionnelle post-ramassage sur les 15 %
+};
+
+struct alignas(64) AnonymousAppetiteLeaseV50 {
+    uint64_t lease_nonce_hash{0};         // [0..7]   Jeton PRF non rattachable (lease_cid)
+    uint64_t target_need_cid_prefix{0};   // [8..15]  ex. need:sourdough_rye / need:pea_soup
+    uint64_t issued_hlc_ms{0};            // [16..23] Horodatage d'emission (HLC ms)
+    uint64_t expiry_hlc_ms{0};            // [24..31] Expire auto lors d'un detour de fin de semaine!
+    uint64_t zk_ring_membership_tag{0};   // [32..39] Verifie voisin R1 valide sans DID
+    uint32_t requested_mass_mg{0};        // [40..43] Masse de portion demandee en milligrammes
+    uint32_t allergen_exclusion_mask{0};  // [44..47] Masque binaire disjonction anaphylactique BBS+
+    uint16_t taste_affinity_bp{5000};     // [48..49] Resonance gustative 0..10000 bp
+    uint16_t target_cohort_zone_id{1};    // [50..51] Grappe de porches de livraison de quartier
+    DemandCommitmentTier tier{DemandCommitmentTier::SHORT_LIVED_PICKUP_LEASE}; // [52] (1B)
+    uint8_t  auto_throttled_by_detour{0}; // [53]     1 si consommation L2 Garde-Manger en pause (1B)
+    uint8_t  quality_flags{0x02};         // [54]     0x02=HardwareRoot, 0x01=Simulated (1B)
+    uint8_t  reserved_pad[9]{0};          // [55..63] Rembourrage explicite ligne de cache (9B)
+};
+static_assert(sizeof(AnonymousAppetiteLeaseV50) == 64,
+              "AnonymousAppetiteLeaseV50 must occupy exactly 1 cache line (64 bytes).");
+
+} // namespace collective::l3
+\end{lstlisting}
+
+En réunissant la provenance des actes de langage, les clés matérielles non exportables, la séparation spatiale par relecture stationnaire, les ralentisseurs de Fitts de $500\,\mathrm{ms}$, les CRDT Automerge locaux d'abord, la réconciliation de fracture du jumeau respectueuse de la conservation et la signalisation de demande sans surveillance \texttt{AnonymousAppetiteLeaseV50}, la Couche~6 garantit que les êtres humains demeurent les auteurs souverains de leurs engagements civiques sans jamais devenir les sujets pistés d'une base de données panoptique. Mais comment ces garanties se manifestent-elles concrètement à travers les cinq Lentilles d'application canoniques lorsqu'un milieu de vie en maturation passe à l'échelle de plus de deux mille flux de travail simultanés ? Le chapitre~\ref{ch:cognitive-triage} répond à cette question en associant l'atténuation cybernétique de la variété au \textbf{catalogue complet de référence des cinq lentilles}.

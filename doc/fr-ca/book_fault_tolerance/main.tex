@@ -1,0 +1,163 @@
+\documentclass[11pt, openany]{book}
+
+% === Core Packages ===
+\usepackage[paperwidth=5.5in, paperheight=8.5in, margin=0.75in]{geometry} % Standard Trade Paperback
+\usepackage[french]{babel}
+\usepackage{fontspec}
+
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{setspace}
+\usepackage{fancyhdr}
+\usepackage{csquotes}
+\usepackage{url}
+\usepackage{pdfpages} % Allows full-page image insertion
+\usepackage{eso-pic} % For absolute positioning of elements
+\usepackage{hyperref}
+
+% === Custom Colors (Metabolic Palette) ===
+\definecolor{collectiveBlue}{HTML}{0070FF}
+\definecolor{legacyGrey}{HTML}{4D4D4D}
+\definecolor{signalGold}{HTML}{FFD700}
+
+% === Typography ===
+% Classical serif for prose (EB Garamond)
+\setmainfont[
+  BoldFont={EBGaramond-Bold},
+  ItalicFont={EBGaramond-Italic},
+  BoldItalicFont={EBGaramond-BoldItalic}
+]{EB Garamond}
+
+\newcommand{\monofont}{\ttfamily} % Pour données système et afficheurs
+
+\newcommand{\headerfont}{\sffamily} % Sans empattement moderne pour les éléments système
+
+% === Chapter Styling ===
+\titleformat{\chapter}[display]
+  {\headerfont\bfseries\huge\color{legacyGrey}}
+  {\begin{center}\includegraphics[width=0.8\textwidth]{images/chapters/ch\thechapter.jpg}\end{center}\vspace{1ex}\filleft\headerfont\fontsize{60}{60}\selectfont\color{gray!20}\thechapter}
+  {1ex}
+  {\titlerule\vspace{1ex}\filright}
+
+\titleformat{name=\chapter, numberless}[display]
+  {\headerfont\bfseries\huge\color{legacyGrey}}
+  {\begin{center}\includegraphics[width=0.8\textwidth]{images/chapters/ch24.jpg}\end{center}\vspace{1ex}}
+  {1ex}
+  {\titlerule\vspace{1ex}\filright}
+
+% === Custom Environments ===
+
+% 1. The Epigraph (At the start of chapters)
+\newcommand{\epigraph}[2]{
+    \begin{flushright}
+    \begin{minipage}{0.7\textwidth}
+        \begin{flushright}
+        \itshape\small #1 \\
+        \vspace{0.5ex}
+        \headerfont\upshape\scriptsize #2
+        \end{flushright}
+    \end{minipage}
+    \end{flushright}
+    \vspace{4ex}
+}
+
+% === Header/Footer ===
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE,RO]{\headerfont\scriptsize\thepage}
+\fancyhead[RE]{\headerfont\scriptsize\leftmark}
+\fancyhead[LO]{\headerfont\scriptsize TOLÉRANCE AUX PANNES}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% === Document Info ===
+\title{\headerfont\Huge\textbf{TOLÉRANCE AUX PANNES}}
+\author{\headerfont J.C. Novais Raffaine}
+\date{}
+
+\hypersetup{
+    pdftitle={TOLÉRANCE AUX PANNES},
+    pdfauthor={J.C. Novais Raffaine},
+    pdfsubject={Guerre métabolique},
+    colorlinks=true,
+    linkcolor=collectiveBlue,
+    urlcolor=collectiveBlue
+}
+
+\graphicspath{{./images/}{../../book_fault_tolerance/}{../../book_fault_tolerance/images/}}
+
+\begin{document}
+
+% === Front Cover ===
+\includepdf[pages={1}, width=\paperwidth, height=\paperheight, keepaspectratio=false]{../../book_fault_tolerance/cover.png}
+
+% === Copyright Page (Verso) ===
+\newpage
+\thispagestyle{empty}
+\vspace*{\fill}
+
+\begin{flushleft}
+    {\headerfont\large\textbf{TOLÉRANCE AUX PANNES}} \\
+    {\headerfont\small Une épopée solarpunk du Commonwealth biorégional polycentrique} \\
+    \vspace{2ex}
+    
+    {\small \copyright\ 2026 J.C. NOVAIS RAFFAINE. Tous droits réservés.} \\
+    \vspace{2ex}
+    
+    {\small Cette œuvre est publiée sous licence Creative Commons Attribution / Partage dans les Mêmes Conditions 4.0 International.} \\
+    \vspace{2ex}
+
+    {\footnotesize 
+    Ceci est une œuvre de fiction. Les noms, personnages, lieux et incidents sont le fruit de l'imagination de l'auteur ou utilisés de manière fictive. Toute ressemblance avec des personnes réelles, vivantes ou décédées, ou avec des événements réels serait purement fortuite. \\
+    \vspace{1ex}
+    
+    Les protocoles et spécifications techniques décrits dans cet ouvrage sont publiés sous la Collective Open Source License. Pour en savoir plus, visitez : \\
+    \headerfont\color{collectiveBlue} github.com/raffaine/collective
+    }
+    
+    \vspace{4ex}
+    
+    {\headerfont\scriptsize PREMIÈRE ÉDITION QUÉBÉCOISE} \\
+    {\headerfont\scriptsize IMPRIMÉ DANS LE COMMONWEALTH BIORÉGIONAL POLYCENTRIQUE} \\
+    \vspace{2ex}
+    
+    {\headerfont\tiny 10 9 8 7 6 5 4 3 2 1}
+\end{flushleft}
+\vspace{2ex}
+
+% === Title Page (Recto) and TOC ===
+\frontmatter
+\maketitle
+\tableofcontents
+
+% === Main Content ===
+\mainmatter
+
+\input{chapters/01_the_dream_and_the_weight.tex}
+\input{chapters/02_beyond_the_turnstile.tex}
+\input{chapters/03_genesis.tex}
+\input{chapters/04_friction_and_threads.tex}
+\input{chapters/05_fourteenth_street.tex}
+\input{chapters/06_nourishing_the_resistance.tex}
+\input{chapters/07_re-architecting_the_space.tex}
+\input{chapters/08_learning_and_unlearning.tex}
+\input{chapters/09_the_heat_of_the_foundry.tex}
+\input{chapters/10_the_permaculture_dilemma.tex}
+\input{chapters/11_the_soil_and_the_soul.tex}
+\input{chapters/12_the_unbuilding.tex}
+\input{chapters/13_salt_in_water.tex}
+\input{chapters/14_the_politics_of_collapse.tex}
+\input{chapters/15_the_federated_resolution.tex}
+\input{chapters/16_ignition_and_echoes.tex}
+\input{chapters/17_maintenance_and_entropy.tex}
+\input{chapters/18_the_elder_wisdom.tex}
+\input{chapters/19_the_anatomy_of_conflict.tex}
+\input{chapters/20_fracture_lines.tex}
+\input{chapters/21_new_growth.tex}
+\input{chapters/22_the_brink_of_severance.tex}
+\input{chapters/23_terminal_decoupling.tex}
+\input{chapters/24_epilogue.tex}
+\input{chapters/99_backcover.tex}
+\end{document}

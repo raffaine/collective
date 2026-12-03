@@ -1,0 +1,180 @@
+\chapter{Metrologia SI Canônica em Ponto Fixo de 64 Bits e Atenuação de Variedade Aferente}
+\label{ch:canonical-si-metrology}
+
+\epigraph{Viver efetivamente é viver com informação adequada. Assim, comunicação e controle pertencem à essência da vida interior do ser humano, tanto quanto pertencem à sua vida em sociedade\dots\ Somente variedade pode destruir variedade.}{--- \textcite{wiener1954} e \textcite{ashby1956}}
+
+\section{Por Que a Fragmentação de Mercado Se Dissolve na Uniformidade Canônica do SI (\texttt{D6}, \texttt{D8})}
+\label{sec:l2-two-zone-metrology}
+
+Nos mercados legados da Camada~7, a fragmentação metrológica e mecânica é deliberadamente projetada. Conglomerados de eletrodomésticos proliferam quinze suportes de bateria incompatíveis, cabeças de parafusos proprietárias em polegadas e frações, curvas Beta exclusivas de termistores e dimensões fora de padrão para bandejas, impondo custos de troca e capturando rendas monopolistas de peças de reposição. Dentro das pilhas de software, controladores industriais legados agravam essa fragmentação transmitindo valores em ponto flutuante IEEE-754 não tipados através das fronteiras de rede---precipitando falhas de conversão de unidades sempre que um subsistema interpreta um \textit{float} como galões por minuto ou graus Fahrenheit enquanto outro espera litros por segundo ou kelvins.
+
+Nos Diálogos~6 e~8 (\texttt{CCI-6}), o Conselho do Horizonte resolveu como a Pilha Soberana elimina tanto o não determinismo de ponto flutuante quanto a fragmentação metrológica sem erguer uma burocracia central autoritária de planejamento:
+\begin{enumerate}
+    \item \textbf{Descida de Gradiente Termodinâmico via $\lambda_{\mathrm{ERC}}$:} Uma vez que a Camada~3 (\texttt{col-storaged}) computa o \textbf{Custo de Reposição Ecológica ($\lambda_{\mathrm{ERC}}$)} no ciclo de vida de cada componente físico em microjoules canônicos (\texttt{uJ}), peças proprietárias fora de padrão expõem-se como puro desperdício termodinâmico (baixos ciclos de reuso $N_{\mathrm{reuse\_cycles}}$ e alta exergia amortizada de retooling). Nós independentes que minimizam a exergia total do caminho do fluxo de trabalho $\sum (E_{\mathrm{direct}} + \lambda_{\mathrm{ERC}})$ convergem voluntariamente para padrões modulares abertos: \textbf{cubas Gastronorm GN~1/1 ($530 \times 325\,\mathrm{mm}$)}, \textbf{caixas modulares ISO $600 \times 400\,\mathrm{mm}$} e \textbf{fixadores métricos ISO \texttt{M6} / \texttt{M8}}.
+    \item \textbf{O Invariante Metrológico de Duas Zonas (\texttt{CCI-6}):} Internamente, \textbf{as Camadas~2, 3 e~4 impõem um único núcleo metrológico canônico em ponto fixo de 64 bits do Sistema Internacional (SI)} (\texttt{int64\_t}, com \texttt{floating\_point\_opcodes == 0}), enquanto \textbf{a Camada~6 atua como uma lente de localização humana} que traduz idiomas familiares de ofício e cultura (porcentagens de hidratação de padeiro, caibros $5\times 6$ ou sarrafos $2,5\times 5$ de marcenaria paulistana, graus Celsius, xícaras de chá de $240\,\mathrm{mL}$, decibéis ponderados em A) na borda humana antes da Leitura Determinística de Estágio~4.
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\caption{O Invariante Metrológico de Duas Zonas (\texttt{CCI-6}): Núcleo SI Canônico em Ponto Fixo de 64 Bits (Camadas~2--4) vs.\ Localização de Borda na Camada~6.}
+\label{tab:l2-canonical-si-core}
+\footnotesize
+\begin{tabular}{@{}llllp{4.3cm}@{}}
+\toprule
+\textbf{Observável Físico} & \textbf{Tipo Wire L2--L4} & \textbf{Unidade SI Base} & \textbf{Identidade Exata de Escala} & \textbf{Exemplo Valor L2--L4 $\leftrightarrow$ Exibição Lente L6} \\
+\midrule
+\textbf{Energia / Exergia} & \texttt{int64\_t} & Microjoule (\texttt{uJ}) & $10^{-6}\,\mathrm{J}$ ($1\,\mathrm{MJ} = 10^{12}\,\mu\mathrm{J}$) & \texttt{3'600'000'000'000 uJ} $\leftrightarrow$ \texttt{3,60 MJ} (\texttt{1,00 kWh}) \\
+\textbf{Potência Ativa} & \texttt{int64\_t} & Miliwatt (\texttt{mW}) & $10^{-3}\,\mathrm{W}$ ($1\,\mathrm{mW}\cdot\mathrm{ms} = 1\,\mu\mathrm{J}$) & \texttt{2'200'000 mW} $\leftrightarrow$ \texttt{2,20 kW} \\
+\textbf{Potencial Elétrico} & \texttt{int32\_t} & Milivolt (\texttt{mV}) & $10^{-3}\,\mathrm{V}$ & \texttt{48'000 mV} $\leftrightarrow$ \texttt{Barramento 48,00 V DC} \\
+\textbf{Corrente Elétrica} & \texttt{int32\_t} & Miliampere (\texttt{mA}) & $10^{-3}\,\mathrm{A}$ ($1\,\mathrm{mV}\cdot\mathrm{mA} = 1\,\mu\mathrm{W}$) & \texttt{24'520 mA} $\leftrightarrow$ \texttt{24,52 A} \\
+\textbf{Massa} & \texttt{int64\_t} & Miligrama (\texttt{mg}) / \texttt{ug} & $10^{-6}\,\mathrm{kg}$ / $10^{-9}\,\mathrm{kg}$ & \texttt{750'000 mg} $\leftrightarrow$ \texttt{750 g} (\texttt{farinha p/ pão francês}) \\
+\textbf{Comprimento / Tolerância} & \texttt{int64\_t} & Milímetro (\texttt{mm}) / \texttt{um} & $10^{-3}\,\mathrm{m}$ / $10^{-6}\,\mathrm{m}$ & \texttt{50'000 um} $\times$ \texttt{60'000 um} $\leftrightarrow$ \texttt{caibro 5x6} \\
+\textbf{Volume / Vazão} & \texttt{int64\_t} & Mililitro (\texttt{mL}) / \texttt{uL} & $10^{-6}\,\mathrm{m^3}$ / $10^{-9}\,\mathrm{m^3}$ & \texttt{240'000 uL} (\texttt{240 mL}) $\leftrightarrow$ \texttt{1 xícara de chá} \\
+\textbf{Temperatura} & \texttt{int64\_t} & Milikelvin (\texttt{mK}) & $10^{-3}\,\mathrm{K}$ ($0^\circ\mathrm{C} = 273.150\,\mathrm{mK}$) & \texttt{347'150 mK} $\leftrightarrow$ $74,0\,^\circ\mathrm{C}$ \\
+\textbf{Tempo Térmico} & \texttt{int64\_t} & Milikelvin-s (\texttt{mks}) & $10^{-3}\,\mathrm{K\cdot s}$ & \texttt{86'400'000 mks} $\leftrightarrow$ \texttt{86,4 kK$\cdot$s GDD} \\
+\textbf{Pressão Acústica} & \texttt{int64\_t} & Centibel (\texttt{cB}) & $10^{-1}\,\mathrm{dB}$ ($1\,\mathrm{dBA} = 10\,\mathrm{cB}$) & \texttt{4'200 cB} (ou \texttt{420 cB} rel) $\leftrightarrow$ \texttt{42,0 dBA} \\
+\textbf{Duração / Época} & \texttt{int64\_t} & Milissegundo (\texttt{ms}) / \texttt{us} & $10^{-3}\,\mathrm{s}$ / $10^{-6}\,\mathrm{s}$ & \texttt{2'700'000 ms} $\leftrightarrow$ \texttt{45 min 00 s} \\
+\textbf{Razão / Umidade} & \texttt{int64\_t} & Ponto-base (\texttt{bp}) & $10^{-4}$ ($10.000\,\mathrm{bp} = 100,00\%$) & \texttt{7'800 bp} $\leftrightarrow$ \texttt{78,00\% Hidratação Padeiro} \\
+\textbf{Acidez} & \texttt{uint16\_t} & Mili-pH (\texttt{mpH}) & $10^{-3}\,\mathrm{pH}$ & \texttt{4'600 mpH} $\leftrightarrow$ \texttt{pH 4,60 Limiar Botulinum} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{invariant}[Identidade Exata de Integração em Microjoules e a Lei de Escala de $10^{12}$ para Megajoules]
+\label{inv:l2-microjoule-identity}
+Em todo integrador de potência ADC da Camada~2 (\texttt{col-sensord}), registro de livro-contábil da Camada~3 (\texttt{col-storaged}) e passo de fluxo de trabalho da Camada~4 (\texttt{col-execd}), a potência elétrica ou térmica $P_{\mathrm{mw}} \in \mathbb{Z}$ (em miliwatts, $10^{-3}\,\mathrm{W}$) integrada sobre o intervalo discreto de amostragem $\Delta t_{\mathrm{ms}} \in \mathbb{Z}$ (em milissegundos, $10^{-3}\,\mathrm{s}$) produz exatamente inteiros em microjoules $\Delta E_{\mathrm{uj}} \in \mathbb{Z}$ ($10^{-6}\,\mathrm{J}$) com zero divisão e zero erro de truncamento:
+\begin{equation}
+    \Delta E_{\mathrm{uj}} = P_{\mathrm{mw}} \times \Delta t_{\mathrm{ms}} \qquad \Bigl(10^{-3}\,\mathrm{W} \times 10^{-3}\,\mathrm{s} = 10^{-6}\,\mathrm{J} = 1\,\mu\mathrm{J}\Bigr).
+    \label{eq:l2-exact-uj}
+\end{equation}
+Além disso, como $1\,\mathrm{J} = 10^6\,\mu\mathrm{J}$ e $1\,\mathrm{MJ} = 10^6\,\mathrm{J} = 10^{12}\,\mu\mathrm{J}$, qualquer projeção diagnóstica ascendente de microjoules para megajoules deve dividir por \texttt{1'000'000'000'000LL} ($10^{12}$), nunca por $10^9$ ($1\,\mathrm{kJ}$).
+\end{invariant}
+
+\section{Física dos Transdutores de Borda e Quantização Direta em Inteiros}
+\label{sec:l2-adc-transducer-physics}
+
+Todo fenômeno analógico que entra em um microcontrolador de Nível~1 (\texttt{STM32H743}) ou Nível~2 (\texttt{ESP32-S3}) é convertido diretamente a partir de contagens brutas de ADC para sua representação canônica em inteiros SI de 64 bits dentro do Domínio~1 da MPU do Zephyr usando calibração polinomial inteira e acumuladores euclidianos de resto com propagação de transporte (\textit{carry-save}).
+
+\subsection{Shunt de Corrente no Lado Alto e Medição de Exergia (\texttt{uJ}, \texttt{mW})}
+
+Para racks de servidores (\texttt{Scenario Zero}), bancos de baterias $\mathrm{LiFePO_4}$ de $48\,\mathrm{V}$ (\texttt{Scenario Alpha}) e disjuntores de ramal (\texttt{Scenario Zeta}), amplificadores sensores de corrente no lado alto (Texas Instruments \texttt{INA226} / \texttt{INA228}) medem o potencial do barramento $V_{\mathrm{bus}}$ e a queda diferencial $V_{\mathrm{shunt}}$ através de um resistor \textit{shunt} de manganina de precisão $R_{\mathrm{shunt}}$ (tipicamente $500\,\mu\Omega$ com deriva térmica $< 15\,\mathrm{ppm/K}$). A potência ativa instantânea em miliwatts é:
+\begin{equation}
+    P_{\mathrm{mw}}(k) = \left\lfloor \frac{V_{\mathrm{bus\_mv}}(k) \cdot I_{\mathrm{shunt\_ma}}(k) + r_{\mathrm{p}}(k-1)}{1.000} \right\rfloor, \qquad I_{\mathrm{shunt\_ma}}(k) = \frac{V_{\mathrm{shunt\_uv}}(k) \cdot 1.000}{R_{\mathrm{shunt\_uohm}}},
+    \label{eq:l2-shunt-power}
+\end{equation}
+onde $r_{\mathrm{p}}(k) = \bigl(V_{\mathrm{bus\_mv}}(k) \cdot I_{\mathrm{shunt\_ma}}(k) + r_{\mathrm{p}}(k-1)\bigr) \bmod 1.000$ é o acumulador de resto submiliwatt garantindo deriva energética zero no longo prazo. Para um ADC Delta-Sigma ou SAR de $N$ bits ($N = 16$ a $24$), a Relação Sinal-Ruído de Quantização teórica é $\mathrm{SNR}_{\mathrm{dB}} = 6,02 N + 1,76\,\mathrm{dB}$ ($98,08\,\mathrm{dB}$ em 16 bits; $146,24\,\mathrm{dB}$ em 24 bits) \parencite{kester2005data}. A amostra bruta $q(k)$ do ADC é ceifada contra saturação por transientes de entrada via:
+\begin{equation}
+    q(k) = \mathrm{clamp}\!\left( \left\lfloor \frac{V(k T_s) - V_{\min}}{\Delta V} + \frac{1}{2} \right\rfloor,\; 0,\; 2^N - 1 \right), \qquad \Delta V = \frac{V_{\max} - V_{\min}}{2^N - 1}.
+    \label{eq:l2-adc-clamp}
+\end{equation}
+
+\subsection{Termopares Seebeck e RTDs PT100 a 4 Fios (\texttt{mK})}
+
+Em caldeirões comunitários de feijão e caldos (\texttt{culinary\_vessel\_v1} no \texttt{Scenario Gamma}), autoclaves clínicas (\texttt{Scenario Chi}) e fornos de indução metalúrgicos (\texttt{Scenario Theta}), a temperatura é digitalizada em milikelvins (\texttt{mK}, onde $0,00\,^\circ\mathrm{C} = 273.150\,\mathrm{mK}$).
+\begin{itemize}
+    \item \textbf{RTDs PT100 Classe A a 4 Fios ($200.000\text{--}673.150\,\mathrm{mK}$):} Uma fonte de corrente constante de precisão ($I_{\mathrm{ex}} = 1.000\,\mu\mathrm{A}$) alimenta dois terminais externos enquanto um ADC radiométrico de 24 bits (\texttt{MAX31865}) mede o potencial através dos dois fios internos de detecção, cancelando integralmente a resistência dos cabos de ligação. A linearização de Callendar-Van Dusen é avaliada em aritmética inteira de 64 bits por meio de um polinômio em ponto fixo fatorado de Horner.
+    \item \textbf{Termopares Tipo K e Tipo S ($273.150\text{--}1.973.150\,\mathrm{mK}$):} Operando pelo efeito Seebeck $V_{\mathrm{tc}} = \int_{T_{\mathrm{cold}}}^{T_{\mathrm{hot}}} S(T)\,\mathrm{d}T$ \parencite{rowe1995crc}, digitalizadores isolados \texttt{MAX31855}/\texttt{MAX31856} executam compensação interna de junta fria e emitem inteiros com sinal em milikelvins diretamente via SPI.
+\end{itemize}
+
+\subsection{Células de Carga em Ponte de Wheatstone (\texttt{mg}), Dielétrica de Solo FDR (\texttt{bp}) e Gás NDIR (\texttt{ppm})}
+
+\begin{itemize}
+    \item \textbf{Células de Carga Gravimétricas (\texttt{mg}):} Nas prateleiras de \textit{A Despensa}, nos balcões de retirada da \textit{Padaria de Duplo Loop} e nas balanças de pátios de compostagem, quatro extensômetros ligados em ponte de Wheatstone fornecem saída diferencial $\Delta V = V_{\mathrm{ex}}\bigl(\frac{R_1}{R_1+R_2} - \frac{R_3}{R_3+R_4}\bigr)$ \parencite{fraden2010handbook}. Digitalizada por um ADC de ponte de 24 bits (\texttt{HX711} ou \texttt{ADS1232}) e compensada pela temperatura ambiente (\texttt{mK}), a massa líquida é reportada em miligramas exatos (\texttt{mg}).
+    \item \textbf{Sondas Multiparamétricas FDR de Rizosfera (\texttt{soil\_probe\_v1}, \texttt{bp}):} Em vez de sondas resistivas CC que sofrem eletrólise e corroem em poucas semanas no solo ácido da Mata Atlântica, as sondas de solo da Camada~2 emitem um campo elétrico oscilante por Refletometria no Domínio da Frequência (FDR) de $70\text{--}150\,\mathrm{MHz}$ na zona radicular. Como a água líquida possui permissividade relativa $\varepsilon_r \approx 80$ contra $\varepsilon_r \approx 3\text{--}5$ do solo mineral seco, a permissividade dielétrica ressonante mapeia via tabela inteira do polinômio de Topp diretamente para Teor Volumétrico de Água em pontos-base ($\mathtt{moisture\_vwc\_bp} \in [0, 10.000]$), pareada com $\mathtt{soil\_temp\_mk}$, $\mathtt{nitrogen\_ppm}$, $\mathtt{phosphorus\_ppm}$, $\mathtt{potassium\_ppm}$, $\mathtt{organic\_carbon\_bp}$ e $\mathtt{ph\_centi}$ (ver \path{core/2_membrane/schemas/soil_probe_v1.json}).
+    \item \textbf{Infravermelho Não Dispersivo (NDIR) para Biogás e Qualidade do Ar Interno (\texttt{ppm}):} Em biodigestores anaeróbios (\texttt{Scenario Mu}) e salões compartilhados de trabalho (\texttt{Scenario Epsilon}), a concentração gasosa $c_{\mathrm{ppm}}$ ($\mathrm{CO_2}$ em $\lambda = 4,26\,\mu\mathrm{m}$, $\mathrm{CH_4}$ em $\lambda = 3,31\,\mu\mathrm{m}$) deriva da lei de absorção óptica de Beer-Lambert $I = I_0 e^{-\varepsilon c l}$ \parencite{hodgkinson2013non}, isolando completamente as janelas ópticas do $\mathrm{H_2S}$ corrosivo.
+\end{itemize}
+
+\section{Lei de Ashby e o Pipeline de Atenuação de Variedade Aferente em Cinco Estágios}
+\label{sec:l2-variety-attenuation}
+
+Pela Lei da Variedade Requisitada de W.~Ross Ashby \parencite{ashby1956}, a capacidade de um regulador é limitada por $\log_2 |V_R| \ge \log_2 |V_E| - \log_2 |V_O|$. Como a variedade ambiental da Camada~1 é contínua e não enumeravelmente infinita ($V_E = \aleph_1$), enquanto o livro-contábil RocksDB/Automerge da Camada~3 e o motor BPMN a $10\,\mathrm{Hz}$ da Camada~4 são discretos e finitos ($V_{\mathrm{stack}} \in \mathbb{Z}^k$), a Camada~2 precisa evitar dois modos de falha opostos:
+\begin{itemize}
+    \item \textbf{Saturação Entrópica:} Encaminhar ruído bruto de ADC em quilohertz para cima inunda sockets Unix, incha SSTables do RocksDB e provoca tempestades de mesclagem CRDT.
+    \item \textbf{Colapso Catastrófico de Variedade:} Tirar médias ingênuas das leituras analógicas esmaga precursores diagnósticos de alta frequência---como o aumento da variância da resistência interna de baterias ou o chocalhar harmônico de rolamentos---cegando o assentamento até uma máquina sofrer quebra catastrófica no meio do lote.
+\end{itemize}
+
+A Camada~2 resolve essa tensão por meio de um \textbf{Pipeline Determinístico de Atenuação de Variedade Aferente em Cinco Estágios}:
+\begin{enumerate}
+    \item \textbf{Estágio 1 --- Antialiasing Ativo Sallen-Key de 4ª Ordem:} Sinais analógicos passam por filtros passa-baixa Butterworth em hardware com frequência de corte $f_c \le \frac{1}{2} f_s$ satisfazendo o teorema da amostragem de Nyquist-Shannon \parencite{nyquist1928,shannon1948}, rejeitando harmônicos de chaveamento PWM de inversores de $16\text{--}100\,\mathrm{kHz}$ antes do pino do ADC.
+    \item \textbf{Estágio 2 --- Quantização em Ponto Fixo com Ceifamento por Saturação:} Conversão para inteiros canônicos SI de 64 bits (Tabela~\ref{tab:l2-canonical-si-core}) via Equação~\eqref{eq:l2-adc-clamp}.
+    \item \textbf{Estágio 3 --- Estimação Discreta de Estado de Kalman em Ponto Fixo:} Todo canal de Nível~1/Nível~2 executa um Filtro de Kalman Discreto em ponto fixo \parencite{kalman1960,grewal2014kalman} escalado em aritmética inteira Q32.32:
+    \begin{align}
+        \hat{\mathbf{x}}_{k|k} &= \hat{\mathbf{x}}_{k|k-1} + \mathbf{K}_k \bigl(\mathbf{z}_k - \mathbf{H}_k \hat{\mathbf{x}}_{k|k-1}\bigr), \label{eq:l2-kalman-update}\\
+        \mathbf{P}_{k|k} &= \bigl(\mathbf{I} - \mathbf{K}_k \mathbf{H}_k\bigr)\mathbf{P}_{k|k-1}, \label{eq:l2-kalman-cov}
+    \end{align}
+    separando a trajetória termodinâmica verdadeira $\hat{\mathbf{x}}_{k|k}$ do ruído gaussiano de média zero do transdutor.
+    \item \textbf{Estágio 4 --- Detecção de Anomalias por Resíduo de Inovação Normalizado:} Em vez de descartar o resíduo de inovação $\tilde{\mathbf{y}}_k = \mathbf{z}_k - \mathbf{H}_k \hat{\mathbf{x}}_{k|k-1}$ e a covariância de inovação $\mathbf{S}_k = \mathbf{H}_k \mathbf{P}_{k|k-1} \mathbf{H}_k^T + \mathbf{R}_k$, a Camada~2 integra a variância de inovação padronizada de Mahalanobis ao longo de $N_{\mathrm{eff}} = T_{\mathrm{detect}} \cdot f_s$ amostras:
+    \begin{equation}
+        \mathcal{M}_i(t) = \frac{1}{N_{\mathrm{eff}}} \sum_{m=0}^{N_{\mathrm{eff}}-1} \frac{\tilde{y}_{i,k-m}^2}{\sigma_i^2} > 1 + \frac{3}{\sqrt{N_{\mathrm{eff}}}},
+        \label{eq:l2-mahalanobis-anomaly}
+    \end{equation}
+    ou, na forma inteira sem raiz quadrada L1 normal dobrada ($\mathbb{E}[|\tilde{y}_i|] = \sigma_i\sqrt{2/\pi} \approx 7.979\,\mathrm{bp}\cdot\sigma_i$):
+    \begin{equation}
+        \frac{1}{N_{\mathrm{eff}}} \sum_{m=0}^{N_{\mathrm{eff}}-1} \Bigl(10.000\cdot|\tilde{y}_{i,k-m}| - 7.979\cdot\sigma_i\Bigr) > \frac{18.083\cdot\sigma_i}{\sqrt{N_{\mathrm{eff}}}}.
+        \label{eq:l2-folded-normal-integer}
+    \end{equation}
+    Violar a Equação~\eqref{eq:l2-folded-normal-integer} sinaliza degradação incipiente de hardware (por exemplo, vazamento subterrâneo em tubulação, falha de diodo de \textit{bypass} em \textit{string} fotovoltaica ou desgaste em rolamento de fuso) semanas antes que os valores médios do processo cruzem um limite de alarme.
+    \item \textbf{Estágio 5 --- Emissão Delta em Banda Morta Acionada por Significância:} Quadros ascendentes são emitidos em \path{l2_l3.sock} apenas quando $|\hat{x}(t) - \hat{x}(t_{\mathrm{last}})| \ge \delta_{\mathrm{sig}}$ ou $(t - t_{\mathrm{last}}) \ge \tau_{\mathrm{heartbeat}}$, cortando o tráfego ocioso de escrita no livro-contábil em $> 90\%$ enquanto preserva captura de transientes em sub-milissegundo.
+\end{enumerate}
+
+\section{Expurgando Floats IEEE-754 das Estruturas Wire em Memória Compartilhada UHAI (\texttt{Drift UHAI-1})}
+\label{sec:l2-uhai-zero-float-remediation}
+
+Conforme auditado na Parte~I (\S1.3.A e \S5.11.1) da Diretriz do Conselho do Horizonte, o cabeçalho legado v4.0 \path{core/1_simulation/src/uhai/uhai_ring_buffer.hpp} continha campos em ponto flutuante IEEE-754 (\texttt{float fps}, \texttt{float founder\_stress}, \texttt{float world\_x/y/z}, \texttt{double rate\_per\_tick}, \texttt{float target\_state}) que violavam tanto a Lei Zero-Float (\texttt{floating\_point\_opcodes == 0}) quanto as Regras de Fronteira de Pilha \texttt{SBR-2}/\texttt{SBR-3} (que proíbem métricas de renderização de motor de jogos como \texttt{fps} ou estatísticas psicológicas de entidades de jogo como \texttt{founder\_stress} dentro de cabeçalhos da Pilha Soberana).
+
+A Listagem~\ref{lst:l2-uhai-v50} especifica as estruturas \textit{wire} UHAI v5.0 remediadas de 64 bytes alinhadas em linha de cache (\texttt{TelemetrySampleV50} e \texttt{ActuationEnvelopeV1}), substituindo todo \textit{float} por registradores SI canônicos em ponto fixo de 64 bits.
+
+\begin{lstlisting}[language=C++,caption={Estruturas wire UHAI Zero-Float de 64 bytes alinhadas em cache (\texttt{TelemetrySampleV50} e \texttt{ActuationEnvelopeV1}) erradicando \texttt{Drift UHAI-1}.},label={lst:l2-uhai-v50}]
+#pragma once
+#include <cstdint>
+
+namespace collective::layer2::uhai {
+
+/**
+ * @brief Amostra Canônica de Telemetria da Camada 2 de 64 bytes (1 linha de cache) (v5.0).
+ * Substitui float fps / founder_stress legados por registradores SI puros em ponto fixo.
+ * Estritamente zero membros em ponto flutuante IEEE-754 (CCI-6, SBR-2, SBR-3).
+ */
+struct alignas(64) TelemetrySampleV50 {
+    uint64_t frame_sequence_id{0};         // [0..7]   Contador monotônico de amostra HW/SITL
+    uint64_t timestamp_hlc_ms{0};          // [8..15]  Timestamp do Relógio Lógico Híbrido (ms)
+    int64_t  primary_value_si{0};          // [16..23] Valor SI canônico (uJ, mW, mK, mg, mL, cB, bp)
+    int64_t  cumulative_exergy_uj{0};      // [24..31] Exergia integrada em microjoules (1 mW*ms = 1 uJ)
+    uint32_t sensor_channel_id{0};         // [32..35] ID registrado do transdutor / partição L2
+    uint32_t sample_interval_us{10'000};   // [36..39] Período de amostragem em us (substitui float fps)
+    int32_t  innovation_residual_bp{0};    // [40..43] Resíduo de Kalman normalizado em pontos-base
+    uint16_t diagnostic_uncertainty_bp{50};// [44..45] 50 bp (Est. III), 350 bp (Est. II), 1500 bp (Est. I)
+    uint16_t homeostatic_strain_bp{0};     // [46..47] Esforço térmico/carga do sistema em bp (0..10000)
+    uint8_t  si_unit_code{0};              // [48]     Tag enum de dimensão SI canônica
+    uint8_t  quality_flags{0x02};          // [49]     0x01=SITL, 0x02=EstágioIII, 0x04=EstágioI, 0x08=EstágioII
+    uint8_t  hardware_fleet_tier{2};       // [50]     0=ScavengedL7, 1=HybridRetrofit, 2=NativeOpenSpec
+    uint8_t  active_hazard_class{0};       // [51]     0=Nominal, >=1 dispara Preempção Via Rápida
+    uint8_t  reserved_pad[12]{0};          // [52..63] Preenchimento explícito de linha de cache (12B)
+};
+static_assert(sizeof(TelemetrySampleV50) == 64,
+              "TelemetrySampleV50 must occupy exactly 1 CPU cache line (64 bytes).");
+
+/**
+ * @brief Envelope Eferente Canônico de Atuação de 64 bytes descendo por l3_l2.sock (v5.0).
+ * Substitui float target_state e double rate_per_tick por limites SI em ponto fixo.
+ */
+struct alignas(64) ActuationEnvelopeV1 {
+    uint64_t command_nonce_cid{0};         // [0..7]   ID único de correlação de comando
+    uint64_t exergy_lease_cid_prefix{0};   // [8..15]  Voucher de Lease de Exergia Custodiada L3 (Phi_lease)
+    uint64_t lease_expiry_hlc_ms{0};       // [16..23] Prazo rígido de lease (TTL finito obrigatório)
+    int64_t  target_setpoint_si{0};        // [24..31] Setpoint comandado em SI canônico (mW, mK, mL/s, bp)
+    int64_t  max_exergy_escrow_uj{0};      // [32..39] Retirada máxima permitida de exergia (uJ)
+    int32_t  max_slew_rate_si_per_s{0};    // [40..43] Limite de taxa de variação (Phi_slew, ex. válvula Joukowsky)
+    uint32_t min_dwell_time_ms{0};         // [44..47] Bloqueio de permanência Schmitt antichatter (Phi_dwell)
+    uint32_t actuator_channel_id{0};       // [48..51] Canal atuador HAL de hardware alvo
+    uint16_t preemption_priority_tier{100};// [52..53] Nível Pilar IV (fluxos de risco L2 portam >= 900)
+    uint16_t deadband_hysteresis_bp{200};  // [54..55] Largura de banda morta Schmitt em pontos-base
+    uint8_t  si_unit_code{0};              // [56]     Tag de unidade SI esperada pelo atuador
+    uint8_t  require_dual_key_kappa{0};    // [57]     1 = Intertravamento mentor+aprendiz Pilar II
+    uint8_t  reserved_pad[6]{0};           // [58..63] Preenchimento explícito de linha de cache (6B)
+};
+static_assert(sizeof(ActuationEnvelopeV1) == 64,
+              "ActuationEnvelopeV1 must occupy exactly 1 CPU cache line (64 bytes).");
+
+} // namespace collective::layer2::uhai
+\end{lstlisting}

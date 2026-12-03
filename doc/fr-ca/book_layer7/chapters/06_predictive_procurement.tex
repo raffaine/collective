@@ -1,0 +1,76 @@
+\chapter{Approvisionnement lié à une finalité ratifiée, cascade matérielle BPMN à 3 niveaux et coupure automatique à \texorpdfstring{$\Phi_t = 0$}{Phi\_t = 0}}
+\label{ch:l7-predictive-procurement}
+
+\epigraph{Lorsque l'approvisionnement est divorcé de la nécessité physique, les outils se multiplient tandis que l'autonomie rétrécit. C'est seulement lorsqu'une communauté sait exactement ce que ses propres mains et ses voisins ne savent pas encore fabriquer que le commerce extérieur devient un instrument de libération plutôt qu'une laisse.}{---\textcite{illich1973}, \textit{Tools for Conviviality}}
+
+Un principe constitutionnel fondamental de la Couche~7 veut que \textbf{la monnaie fiduciaire soit strictement liée à une finalité ratifiée} : le milieu de vie n'accumule jamais une trésorerie spéculative sans plafond, ne joue jamais sur les marchés financiers et n'achète jamais à l'extérieur une marchandise pouvant être satisfaite par le stock local, l'usinage de quartier ou un nœud voisin de la maille fédérée. Qu'un nœud alloue sa réserve de genèse initiale du Stade~1A de $20\,000\,\$\,\mathrm{CAD}$ (\texttt{2\,000\,000 cents}, $\Phi_0$ dans le \texttt{Scénario Tau}) ou qu'il puise dans ses recettes d'exportation résiduelle au Stade~2, chaque bon de commande externe exécuté par \texttt{col-adversaryd} constitue le dernier recours d'une cascade inter-couches déterministe.
+
+Ce chapitre formalise le lien entre la \textbf{Cascade d'adaptation matérielle BPMN à 3 niveaux de Couche~4 (\texttt{D8}, \texttt{CCI-5})}, le \textbf{Résolveur récursif de nomenclature (BOM) à 3 niveaux}, la \textbf{Lentille d'enrobage des achats de Couche~6}, la \textbf{Liste des besoins ratifiée ($\Phi_t$)} et la \textbf{coupure automatique d'auto-annulation à $\Phi_t = 0$}.
+
+\section{Épuisement pré-achat : la Cascade d'adaptation matérielle BPMN à 3 niveaux (\texttt{CCI-5})}
+\label{sec:l7-bpmn-cascade-gate}
+
+Dans les organisations classiques, dès qu'une nouvelle fiche de fabrication demande un pétrin de $20\,\mathrm{L}$ ou une soudeuse laser absente de l'atelier, la gestion émet aussitôt un bon de commande vers un fournisseur externe. Dans la Pile Souveraine, la Couche~4 (\texttt{col-execd}) a interdiction formelle d'escalader un manque matériel vers la Couche~7 tant qu'elle n'a pas épuisé la \textbf{Cascade d'adaptation matérielle BPMN à 3 niveaux} arrêtée dans le Dialogue~8 (\texttt{D8}) et la Partie~IV (\S 4.2) :
+
+\begin{enumerate}
+    \item \textbf{Palier~1 --- Mise à l'échelle automatique des paramètres SI (\texttt{kTier1SiParameterScaled}) :} Lorsqu'un gabarit JSON-LD clé en main du \textbf{Registre d'orchestration} demande un volume de lot $V_{\mathrm{req}} = 20\,000\,\mathrm{mL}$ et une énergie thermique $E_{\mathrm{req}} = 7\,200\,000\,000\,\mu\mathrm{J}$ à $T_{\mathrm{req}} = 503\,150\,\mathrm{mK}$ ($230,0\,^\circ\mathrm{C}$), alors que le jumeau numérique local en Couche~2 signale un four de $V_{\mathrm{tool}} = 10\,000\,\mathrm{mL}$ et $P_{\mathrm{tool}} = 1\,800\,000\,\mathrm{mW}$, la fonction \texttt{EvaluateBpmnHardwareCascadeV50()} scinde automatiquement la tâche en $k = \lceil 20\,000 / 10\,000 \rceil = 2$ sous-fournées et ajuste la durée à $\Delta t = 2 \times (7\,200\,000\,000 / 1\,800\,000) = 8\,000\,\mathrm{ms}$ (plus les paliers thermiques requis), avec \textbf{zéro achat externe}.
+    \item \textbf{Palier~2 --- Substitution de macro-activité (\texttt{kTier2MacroActivitySpliced}) :} Lorsqu'une mise à l'échelle scalaire SI ne peut pas combler une différence de procédé (par exemple, un plan exige une soudure continue laser ou ultrasonique tandis que l'atelier dispose d'une perceuse à colonne CNC et de boulonnerie inox \texttt{M6}), \texttt{col-execd} interroge le \textbf{Graphe ontologique} pour trouver une classe d'équivalence fonctionnelle approuvée (\texttt{macro:FlangedM6BoltedJointWithGasket}) et épisse sur place le sous-graphe substitutif --- là encore avec \textbf{zéro achat externe}.
+    \item \textbf{Palier~3 --- Blocage sec sur contrainte physique vraie (\texttt{kTier3TrueConstraintHardBlock}) :} C'est uniquement lorsqu'une loi physique intensive ou une contrainte impérative de salubrité ne peut pas être atteinte sur place (par exemple, un protocole sanitaire du \texttt{MAPAQ} exige un maintien au froid à $\le 277\,150\,\mathrm{mK}$ [$4,0\,^\circ\mathrm{C}$] alors que la pièce ne dispose que d'un garde-manger tempéré à $291\,150\,\mathrm{mK}$, ou qu'une étape métallurgique requiert $1\,923\,150\,\mathrm{mK}$ quand le four plafonne à $1\,473\,150\,\mathrm{mK}$, laissant un déficit $\Delta T_{\mathrm{deficit}} = 450\,000\,\mathrm{mK}$) que \texttt{col-execd} s'arrête et lance le \textbf{Résolveur récursif de nomenclature (BOM) et de capacité à 3 niveaux}.
+\end{enumerate}
+
+\section{Le résolveur récursif BOM à 3 niveaux et la règle du maillage d'abord}
+\label{sec:l7-recursive-bom}
+
+Lorsqu'un blocage sec de Palier~3 ou un manque d'intrant matériel survient, \texttt{col-execd} (\texttt{src/daemons/col-execd/execd\_self\_host.hpp}) exécute le \textbf{Protocole récursif de résolution BOM à 3 niveaux} :
+\begin{equation}
+\text{Niveau A : }\texttt{LOCAL\_STOCK\_OR\_FAB} \;\longrightarrow\; \text{Niveau B : }\texttt{MESH\_PEER\_BCC\_SUBORDER} \;\longrightarrow\; \text{Niveau C : }\texttt{UPWARD\_YIELD\_L7\_PROCUREMENT}
+\label{eq:ch6-three-tier-bom}
+\end{equation}
+
+\begin{itemize}
+    \item \textbf{Niveau~A (Stock local ou fabrication en atelier) :} Inspecte la Couche~3 (\texttt{col-storaged}) pour vérifier l'inventaire sur place ou lance une tâche BPMN enfant dans \textbf{\textit{L'Atelier}} (\texttt{Scénario Alpha}) si la matière brute et la capacité d'usinage existent localement.
+    \item \textbf{Niveau~B (Sous-commande \texttt{BCC} entre pairs de la maille --- Règle du maillage d'abord) :} Avant de dépenser le moindre cent fiduciaire, \texttt{col-execd} et \texttt{col-swarmd} interrogent les nœuds voisins des Anneaux~$R_1 \dots R_3$ (entre Rosemont, Pointe-Saint-Charles, la Montérégie ou l'Estrie) via \texttt{col-meshd}. Si un nœud sœur possède la chambre froide, le four à induction haute température (\texttt{Scénario Thêta}) ou la pièce de rechange, le besoin est comblé horizontalement par un bail \texttt{BCC} à somme nulle en Couche~3, encadré juridiquement par une entente coopérative de services partagés (\texttt{RLRQ, c.~C-67.2}) ou un prêt à usage gratuit (\texttt{art.~2313 C.c.Q.}).
+    \item \textbf{Niveau~C (Remontée ascendante vers l'achat Couche~7) :} Uniquement lorsque les Niveaux~A et~B reviennent vides (par exemple, cellules $\mathrm{LiFePO_4}$ ou sodium-ion brutes, microcontrôleurs STM32H7/ESP32-S3, tubes de verre borosilicaté ou réactifs analytiques), \texttt{col-execd} émet un \texttt{UpwardYieldPacketV50} portant le motif \texttt{UPWARD\_YIELD\_L7\_PROCUREMENT}.
+\end{itemize}
+
+\begin{invariant}[Cécité sans clé de Couche~4 et mise à l'échelle exacte $10^{12}\,\mu\mathrm{J/\mathrm{MJ}}$ dans les remontées]
+\label{inv:l7-exec-yield-fix}
+En correction de la dérive \textbf{Drift EXEC-1} relevée par l'audit du Conseil Horizon (\texttt{execd\_self\_host.hpp:324--328}) :
+\begin{enumerate}
+    \item \textbf{Zéro DID en clair dans les paquets de remontée de Couche~4 :} La Couche~4 (\texttt{col-execd}) est cryptographiquement sans clé et aveugle aux identités. Un paquet de remontée d'achat ou de demande ne doit jamais contenir de chaîne en clair telle que \texttt{"did:peer:steward:..."} dans \texttt{claimant\_did} ; il transporte uniquement un \texttt{ClaimHandle} aveuglé par PRF de 24 octets ou un \texttt{anonymous\_lease\_cid} à divulgation nulle de 32 octets (\texttt{CCI-2}).
+    \item \textbf{Conversion exacte microjoules-mégajoules ($1\,\mathrm{MJ} = 10^{12}\,\mu\mathrm{J}$) :} Puisque $1\,\mathrm{J} = 10^6\,\mu\mathrm{J}$ et $1\,\mathrm{MJ} = 10^6\,\mathrm{J} = 10^{12}\,\mu\mathrm{J}$, tous les paquets de remontée conservent la valeur brute \texttt{int64\_t required\_exergy\_uj} et ne divisent par \texttt{1'000'000'000'000LL} ($10^{12}$, jamais $10^9$ qui correspond à $1\,\mathrm{kJ}$) qu'au moment d'afficher les mégajoules entiers pour l'humain en Couche~6.
+\end{enumerate}
+\end{invariant}
+
+\section{Liste des besoins ratifiée ($\Phi_t$), ségrégation de réserve fiscale ($\rho_t$) et budget de genèse $\Phi_0$}
+\label{sec:l7-needs-list-equations}
+
+Lorsque \texttt{col-commonsd} décompile un paquet \texttt{UPWARD\_YIELD\_L7\_PROCUREMENT} en une \textbf{Carte de Diff sémantique de Couche~6} lisible en français clair (\texttt{Loi 101}), les membres du nœud ($N_s$) délibèrent et votent selon $V_i(t) = 1 + R_i(t)$ pour inscrire l'article à la \textbf{Liste des besoins} du cycle.
+
+Soient $\{c_1, c_2, \dots, c_m\}$ les coûts entiers en monnaie fiduciaire (\texttt{cents CAD}) des $m$ articles ratifiés de la Liste des besoins pour le cycle~$t$, soit $\rho_{t,\mathrm{cents}}$ la réserve statutaire obligatoire de conformité et d'impôts (fiducie de taxes foncières municipales et scolaires, \texttt{TPS/TVQ}, droits annuels \texttt{REQ} et cotisations \texttt{CNESST}), et soit $T_{t,\mathrm{cents}}$ la réserve de trésorerie utilisable déjà détenue par \texttt{col-adversaryd} (telle que la réserve de genèse Stade~1A $\Phi_0 = 2\,000\,000\,\text{cents} = 20\,000,00\,\$\,\mathrm{CAD}$). La \textbf{Cible fiduciaire nette ($\Phi_{t,\mathrm{cents}}$)} du cycle s'établit à :
+\begin{equation}
+\Phi_{t,\mathrm{cents}} = \max\!\left(0,\; \sum_{k=1}^{m} c_{k,\mathrm{cents}} + \rho_{t,\mathrm{cents}} - T_{t,\mathrm{cents}}\right)
+\label{eq:ch6-fiat-target-cents}
+\end{equation}
+
+Chaque dollar entrant de recette commerciale externe perçue par \texttt{col-adversaryd} passe d'abord par la \textbf{Ségrégation automatique de réserve fiscale} :
+\begin{equation}
+\Delta \rho_{t,\mathrm{cents}} = \left\lfloor \frac{\Delta V_{\mathrm{gross,cents}} \cdot \tau_{\mathrm{effective,bp}}}{10\,000} \right\rfloor
+\label{eq:ch6-tax-segregation}
+\end{equation}
+où $\tau_{\mathrm{effective,bp}}$ représente le taux statutaire effectif certifié en points de base (tenant compte des déductions pour amortissement \texttt{DPA} fédérales et québécoises, des ristournes coopératives sous la \textit{Loi sur les coopératives} \texttt{RLRQ, c.~C-67.2} et de la \textit{Loi sur les impôts} \texttt{RLRQ, c.~I-3}, ainsi que de la remise nette de \texttt{TPS/TVQ}). Cette réserve cloisonnée garantit que la coopérative ne puisse jamais dépenser en matériel des sommes dues aux autorités fiscales.
+
+\section{La coupure automatique d'auto-annulation à \texorpdfstring{$\Phi_t = 0$}{Phi\_t = 0} et la lentille d'achat Couche~7}
+\label{sec:l7-bill-zeroing-shutoff}
+
+À l'opposé d'une entreprise capitaliste dont la fonction objectif est $\max(\text{Revenus})$, la Couche~7 obéit à une règle d'arrêt homéostatique automatique :
+\begin{theorem}[La coupure automatique d'auto-annulation à $\Phi_t = 0$]
+\label{thm:l7-bill-zeroing}
+À l'instant précis où les encaissements nets cumulés au cycle~$t$ ramènent à zéro le déficit restant de la Liste des besoins ($\Phi_{t,\mathrm{cents}} = 0$), \texttt{col-commonsd} transmet l'opcode \texttt{0x0704 kFreezeOrderIntakeBillZeroed} sur \texttt{l6\_l7.sock} vers \texttt{col-adversaryd}. Dès réception :
+\begin{enumerate}
+    \item \texttt{col-adversaryd} ferme aussitôt la prise de commandes commerciales externes sur \texttt{VLAN 40}, interrompt toute exportation électrique d'arbitrage au-delà du solde nul des factures et libère toutes les heures allouées à l'exportation ($L_t \to 0$) vers le soin interne des communs et le temps libre non structuré ;
+    \item tout léger surplus résiduel $\Delta T_{\mathrm{surplus,cents}} > 0$ issu de règlements en cours de traitement se reporte uniquement pour abaisser la cible du cycle suivant ($\Phi_{t+1,\mathrm{cents}} \leftarrow \max(0, \Phi_{t+1,\mathrm{cents}} - \Delta T_{\mathrm{surplus,cents}})$), garantissant qu'un cycle productif entraîne toujours \textbf{moins} d'engagement marchand externe au cycle suivant, jamais plus.
+\end{enumerate}
+\end{theorem}
+
+Lors de l'exécution d'un achat approuvé de la Liste des besoins, la \textbf{Lentille d'enrobage des achats Couche~6} (surnommée le «~filtre d'approvisionnement sobre~» lors de l'accueil Stade~1A) présente au gardien une comparaison calme et transparente des fournisseurs externes, classés non par publicité manipulatrice mais selon le plus faible \textbf{Coût de remplacement écologique ($\lambda_{\mathrm{ERC}}$) de Couche~3}, la \textbf{conformité modulaire Gastronorm/ISO/M6} et la \textbf{disponibilité de schémas Droit à la réparation Stade~II/III}. Une fois la relecture déterministe de phase~4 signée par clé matérielle Ed25519, \texttt{col-adversaryd} règle la facture via les rails bancaires de la \textit{Caisse d'économie solidaire Desjardins} (virement \texttt{TEF/EFT}) sur le \texttt{VLAN 40} et enregistre la livraison attendue pour sa prise en charge physique en Couches~2 et~3.

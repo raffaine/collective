@@ -1,0 +1,358 @@
+\chapter{Biophysique et cinétique chimique}
+\label{chap:biophysics}
+
+\providecommand{\epigraph}[2]{%
+  \begin{quote}
+    \textit{#1} \\
+    \raggedleft--- #2
+  \end{quote}
+}
+
+\epigraph{
+    «~La véritable richesse d'un système se mesure à sa capacité de soutenir la vie sans épuiser son fondement physique. Une communauté vivante est un réseau de hiérarchies énergétiques, où chaque niveau trophique transforme des flux à haute entropie en structure organisée à basse entropie.~»
+}{--- \textit{Howard T. Odum}, \textnormal{Environment, Power, and Society} \cite{odum1971environment}}
+
+\epigraph{
+    «~Dans la lutte pour l'existence, l'avantage appartient aux organismes dont les dispositifs de captation d'énergie sont les plus efficaces pour orienter l'énergie disponible vers des canaux favorables à la préservation de l'espèce.~»
+}{--- \textit{Alfred J. Lotka}, \textnormal{Elements of Physical Biology} \cite{lotka1925elements}}
+
+\epigraph{
+    «~La santé désigne un processus d'adaptation. Elle désigne la capacité de s'adapter à des environnements changeants, de grandir et de vieillir, de guérir lorsqu'on est blessé, de souffrir et d'accueillir sereinement la mort. La santé embrasse l'avenir et inclut donc notre angoisse et les ressources pour vivre avec elle.~»
+}{--- \textit{Ivan Illich}, \textnormal{Némésis médicale : l'expropriation de la santé (Medical Nemesis)} \cite{illich1976medical}}
+
+\section{Le nœud vivant comme système dissipatif loin de l'équilibre}
+
+Dans la philosophie mécanique de l'ère industrielle, les établissements humains étaient conceptualisés comme des usines : des conduits linéaires d'entrée-sortie où le combustible, l'eau et les aliments entraient à une extrémité, tandis que marchandises manufacturées, fumées et eaux d'égout étaient expulsées à l'autre. Lorsque les premiers cybernéticiens ont tenté d'optimiser ce flux, ils ont fréquemment commis l'erreur du \textbf{taylorisme cybernétique} --- traitant les êtres humains comme des servomécanismes biologiques dont les mouvements et les cycles de repos devaient être micro-gérés par des boucles de régulation algorithmiques afin de maximiser le débit brut.
+
+La Pile Souveraine rejette cette illusion mécaniste. Un milieu de vie souverain n'est ni une usine ni une machine. Dans le langage de la thermodynamique hors d'équilibre, une communauté est une \textbf{structure dissipative autopoïétique} \cite{maturana1980autopoiesis, prigogine1977time}. Elle maintient son ordre morphologique interne, sa culture et son infrastructure physique loin de l'équilibre thermodynamique en dissipant continuellement de l'exergie environnementale de haute qualité (photons solaires, précipitations et neige fondue du bassin du Saint-Laurent, vent) et en rejetant de la chaleur fatale à basse température vers le puits cosmique.
+
+Les êtres humains sont les gardiens conscients de ce métabolisme vivant, jamais ses rouages. Les soins aux proches, le compagnonnage, l'éducation des enfants et la présence auprès des aînés ne constituent pas des «~fardeaux de complexité entropique~» à minimiser par des algorithmes d'ordonnancement ; ils représentent les expressions biologiques et culturelles premières de la vie humaine, pour lesquelles l'infrastructure physique existe. La Couche~1 formalise la cinétique physique et chimique du vivant --- non pour contrôler les personnes, mais pour garantir que l'environnement matériel offre la capacité de charge biophysique nécessaire à une dignité humaine inconditionnelle.
+
+\section{Bilans massiques biogéochimiques couplés à travers la frontière souveraine}
+
+Pour atteindre une véritable souveraineté à long terme, un nœud doit rompre avec l'extraction linéaire. Il doit réaliser la conservation de la masse en boucle fermée à travers sa frontière physique $\Omega$.
+
+\subsection{Équations différentielles de conservation des espèces}
+
+Considérons une frontière arbitraire $\Omega$ de milieu de vie souverain englobant un volume $V$ délimité par une surface frontière $\partial \Omega$. Pour chaque espèce biogéochimique fondamentale $k \in \{\mathrm{H_2O, C, N, P}\}$ (eau, carbone, azote et phosphore), la conservation de la masse est régie par le théorème de transport de Reynolds :
+\begin{equation}
+\frac{d M_k}{dt} = \dot{M}_{k,\mathrm{in}} - \dot{M}_{k,\mathrm{out}} + \sum_{r=1}^{R} \nu_{k,r} \dot{\xi}_r
+\label{eq:mass_conservation_general}
+\end{equation}
+où :
+\begin{itemize}
+    \item $M_k = \int_{\Omega} \rho_k(\mathbf{r}, t) dV$ est la masse totale stockée de l'espèce $k$ à l'intérieur de la frontière du nœud.
+    \item $\dot{M}_{k,\mathrm{in}} = -\oint_{\partial \Omega} (\rho_k \mathbf{v}) \cdot \hat{\mathbf{n}} \, dA$ est le flux massique entrant à travers la frontière (p.~ex., précipitations liquides et nivales, $\mathrm{CO}_2$ atmosphérique, fixation biologique de l'azote).
+    \item $\dot{M}_{k,\mathrm{out}} = \oint_{\partial \Omega} (\rho_k \mathbf{v}) \cdot \hat{\mathbf{n}} \, dA$ est le flux massique sortant à travers la frontière (p.~ex., évapotranspiration, ruissellement printanier, volatilisation gazeuse).
+    \item $\nu_{k,r}$ est le coefficient stœchiométrique de l'espèce $k$ dans la réaction chimique ou biologique interne $r$.
+    \item $\dot{\xi}_r$ est le taux de réaction de la transformation interne $r$ [$\mathrm{mol/s}$].
+\end{itemize}
+
+\subsection{Fermetures stœchiométriques en régime stationnaire}
+
+Dans un nœud autarcique fonctionnant en régime stationnaire cyclique sur un cycle saisonnier annuel québécois ($\oint \frac{d M_k}{dt} dt = 0$, de la fonte des neiges d'avril au gel de janvier), les apports externes nets doivent compenser exactement les fuites environnementales irréductibles :
+\begin{equation}
+\oint \dot{M}_{k,\mathrm{in}} \, dt = \oint \dot{M}_{k,\mathrm{out}} \, dt
+\label{eq:steady_state_closure}
+\end{equation}
+Si les boucles internes de recyclage des nutriments restent incomplètes, la communauté subit un appauvrissement exponentiel de ses éléments vitaux. Par exemple, si la récupération du phosphore n'atteint que $80\,\%$ ($\eta_{\mathrm{P}} = 0{,}80$), le nœud perd $20\,\%$ de son réservoir actif de phosphore pédologique à chaque cycle agricole, le condamnant tôt ou tard à dépendre de l'importation d'engrais minéraux externes. La souveraineté exige de refermer ces cycles avec précision chimique et biologique.
+
+\section{Récolte hydrologique, infiltration souterraine et évapotranspiration}
+
+L'eau est le solvant primaire et le vecteur massique du métabolisme du nœud. La Couche~1 modélise le continuum hydrologique complet, des précipitations atmosphériques jusqu'à la recharge des nappes phréatiques du bassin du Saint-Laurent.
+
+\subsection{Dynamique de ruissellement sur toitures en acier à joints debout}
+
+La récupération d'eau de pluie et d'eau de fonte sur des toitures en acier à joints debout --- conçues pour résister aux lourdes surcharges de neige et de verglas du \textit{Code de construction du Québec} (\texttt{CCQ}) et faciliter le glissement gravitaire --- fournit une réserve de base limpide pour les besoins potables et domestiques. Le débit volumique instantané $\dot{Q}_{\mathrm{rain}}(t)$ capté par une toiture de surface horizontale projetée $A_{\mathrm{roof}}$ soumise à une intensité pluviométrique $i(t)$ [$\mathrm{mm/h}$] vaut :
+\begin{equation}
+\dot{Q}_{\mathrm{rain}}(t) = C_{\mathrm{runoff}} \cdot i(t) \cdot A_{\mathrm{roof}} \cdot \left( \frac{10^{-3}\,\mathrm{m/mm}}{3600\,\mathrm{s/h}} \right)
+\label{eq:runoff_rate}
+\end{equation}
+Pour les toitures métalliques à joints debout, le coefficient de ruissellement est particulièrement élevé : $C_{\mathrm{runoff}} \approx 0{,}95$. Les premiers $0{,}5\,\mathrm{mm}$ de précipitation ($\approx 50\,\mathrm{L}$ par $100\,\mathrm{m}^2$) sont automatiquement déviés par un \textbf{dérivateur de première chasse} (\textit{First-Flush Diverter}) mécanique et non alimenté, utilisant une chambre à flotteur sphérique, qui évacue vers le sol les dépôts atmosphériques, le pollen printanier et les fientes d'oiseaux avant d'acheminer une eau claire vers les citernes gravitaires principales isolées hors gel.
+
+\subsection{Physique de l'infiltration de Green-Ampt dans les sols vivants}
+
+La pluie et la fonte printanière qui atteignent les surfaces de sol nu s'infiltrent dans le sol non saturé. La vitesse d'infiltration $f(t)$ [$\mathrm{m/s}$] est régie par le modèle physique de Green-Ampt :
+\begin{equation}
+f(t) = K_{\mathrm{sat}} \left( 1 + \frac{\psi_f \Delta\theta}{F(t)} \right)
+\label{eq:green_ampt}
+\end{equation}
+où :
+\begin{itemize}
+    \item $K_{\mathrm{sat}}$ est la conductivité hydraulique à saturation du sol [$\mathrm{m/s}$] ($10^{-4}\,\mathrm{m/s}$ pour un loam sableux des basses-terres laurentiennes ; $10^{-6}\,\mathrm{m/s}$ pour l'argile compactée de la mer de Champlain ; $10^{-3}\,\mathrm{m/s}$ pour une couche arable de permaculture amendée au biochar).
+    \item $\psi_f$ est la charge de succion au front d'humectation [$\mathrm{m}$] (pression capillaire attirant l'eau dans les pores secs).
+    \item $\Delta\theta = \theta_{\mathrm{sat}} - \theta_i$ est le déficit initial d'humidité volumique.
+    \item $F(t) = \int_{0}^{t} f(\tau) d\tau$ est la lame d'eau cumulée infiltrée [$\mathrm{m}$].
+\end{itemize}
+
+Lorsque l'intensité de la pluie d'orage estivale ou d'un redoux dépasse la capacité d'infiltration ($i(t) > f(t)$), un flaquage superficiel apparaît, amorçant le ruissellement en nappe. Les terrassements du milieu de vie (baissières en courbes de niveau \textit{Keyline} et fossés hors-niveau, ainsi que les ruelles bleues-vertes éponges en milieu montréalais) interceptent ce ruissellement, retiennent l'eau sur les courbes d'élévation et convertissent l'énergie érosive potentielle en recharge profonde du sous-sol.
+
+\subsection{Évapotranspiration des cultures par la formulation Penman-Monteith FAO-56}
+
+L'eau quitte la plante biologique par refroidissement transpiratoire et évaporation du sol. L'évapotranspiration de référence $ET_0$ [$\mathrm{mm/jour}$] se calcule selon l'équation normalisée internationale Penman-Monteith FAO-56 \cite{allen1998crop} :
+\begin{equation}
+ET_0 = \frac{0{,}408 \Delta (R_n - G) + \gamma \frac{900}{T + 273} u_2 (e_s - e_a)}{\Delta + \gamma(1 + 0{,}34 u_2)}
+\label{eq:penman_monteith}
+\end{equation}
+où :
+\begin{itemize}
+    \item $R_n$ est le flux de rayonnement net à la surface de la culture [$\mathrm{MJ/m^2\cdot jour}$].
+    \item $G$ est la densité de flux thermique dans le sol [$\mathrm{MJ/m^2\cdot jour}$].
+    \item $T$ est la température moyenne quotidienne de l'air à $2{,}0\,\mathrm{m}$ de hauteur [$^\circ\mathrm{C}$].
+    \item $u_2$ est la vitesse du vent à $2{,}0\,\mathrm{m}$ de hauteur [$\mathrm{m/s}$].
+    \item $e_s - e_a$ est le déficit de pression de vapeur de l'air [$\mathrm{kPa}$].
+    \item $\Delta = \frac{4098 \left[ 0{,}6108 \exp\left(\frac{17{,}27 T}{T + 237{,}3}\right) \right]}{(T + 237{,}3)^2}$ est la pente de la courbe de pression de vapeur saturante en fonction de la température [$\mathrm{kPa/^\circ C}$].
+    \item $\gamma \approx 0{,}067\,\mathrm{kPa/^\circ C}$ est la constante psychrométrique.
+\end{itemize}
+
+La demande hydrique réelle de la culture $ET_c$ évolue selon $ET_c = K_c \cdot ET_0$, où le coefficient cultural $K_c$ varie de $0{,}4$ (levée printanière) à $1{,}15$ (canopée estivale pleinement développée). En évaluant l'Éq.~\eqref{eq:penman_monteith} à partir de la télémétrie météorologique ambiante de la Couche~2, les systèmes d'irrigation du nœud calculent l'épuisement exact de l'humidité souterraine et déclenchent l'arrosage goutte-à-goutte en soirée pour éviter les pertes d'exergie par évaporation.
+
+\section{Phyto-épuration : Cinétique de Kadlec-Knight en marais filtrants construits}
+
+Les eaux grises domestiques doivent être assainies sans intrants chimiques municipaux toxiques (chlore, sulfate d'aluminium) ni surpresseurs d'aération dépendants du réseau électrique. La Pile Souveraine achemine les eaux grises à travers des \textbf{marais filtrants construits} à écoulement horizontal souterrain plantés de roseau commun (\textit{Phragmites australis}), de quenouille à feuilles larges (\textit{Typha latifolia}) et d'iris versicolore indigène du Québec (\textit{Iris versicolor}) ou d'iris jaune (\textit{Iris pseudacorus}).
+
+\subsection{Formulation cinétique d'écoulement piston de premier ordre}
+
+L'eau grise s'écoule horizontalement par gravité dans un lit de gravier non pressurisé sous la zone de paillis isolant ($d \approx 0{,}6\,\mathrm{m}$, granulométrie $10$--$20\,\mathrm{mm}$, porosité $\epsilon \approx 0{,}38$). L'abattement des contaminants organiques (mesuré par la Demande Biochimique en Oxygène à 5~jours, $\mathrm{DBO}_5$ / $\mathrm{BOD}_5$) et des bactéries pathogènes suit la cinétique d'écoulement piston de premier ordre de Kadlec-Knight avec concentration résiduelle de fond \cite{kadlec2008treatment} :
+\begin{equation}
+\frac{C_{\mathrm{out}} - C^*}{C_{\mathrm{in}} - C^*} = \exp\left( -\frac{k_T A_{\mathrm{bed}} \epsilon d}{Q_{\mathrm{grey}}} \right)
+\label{eq:kadlec_knight}
+\end{equation}
+où :
+\begin{itemize}
+    \item $C_{\mathrm{in}}$ est la concentration entrante de contaminants [$\mathrm{mg/L}$] (eaux grises domestiques typiques $\mathrm{DBO}_5 \approx 150$--$250\,\mathrm{mg/L}$).
+    \item $C_{\mathrm{out}}$ est la concentration sortante [$\mathrm{mg/L}$] (cible $<10\,\mathrm{mg/L}$ pour une irrigation souterraine sécuritaire conforme aux exigences sanitaires).
+    \item $C^*$ est la concentration de fond irréductible du marais filtrant ($C^* \approx 1{,}5\,\mathrm{mg/L}$ pour la $\mathrm{DBO}_5$).
+    \item $A_{\mathrm{bed}}$ est la surface au sol du lit filtrant [$\mathrm{m^2}$].
+    \item $Q_{\mathrm{grey}}$ est le débit hydraulique journalier d'eaux grises [$\mathrm{m^3/jour}$].
+    \item $k_T$ est la constante cinétique surfacique dépendante de la température [$\mathrm{m/jour}$].
+\end{itemize}
+
+\subsection{Correction thermique d'Arrhenius de la phyto-cinétique}
+
+L'oxydation biologique des contaminants par les biofilms microbiens fixés aux surfaces de gravier et aux radicelles des plantes est gouvernée par la relation d'Arrhenius modifiée :
+\begin{equation}
+k_T = k_{20} \cdot \theta^{(T - 20)}
+\label{eq:arrhenius_wetland}
+\end{equation}
+où $k_{20} \approx 0{,}18\,\mathrm{m/jour}$ est la constante cinétique à $20{,}0^\circ\mathrm{C}$ et $\theta \approx 1{,}06$ est le coefficient de température adimensionnel.
+
+Durant les rigoureux mois d'hiver au Québec, sous un épais couvert de neige et une couche isolante de copeaux de cèdre blanc et de paille maintenant le lit fluide hors gel à $T = 5{,}0^\circ\mathrm{C}$ malgré une température extérieure de $-25^\circ\mathrm{C}$, la vitesse cinétique descend à :
+\begin{equation}
+k_5 = 0{,}18 \cdot (1{,}06)^{-15} = 0{,}18 \times 0{,}417 \approx 0{,}075\,\mathrm{m/jour}
+\label{eq:k5_rate}
+\end{equation}
+Pour respecter la norme de rejet exigée ($C_{\mathrm{out}} \le 10\,\mathrm{mg/L}$) dans les conditions hivernales les plus contraignantes, la surface du marais doit être dimensionnée sur ce minimum hivernal :
+\begin{equation}
+A_{\mathrm{bed}} = -\frac{Q_{\mathrm{grey}}}{k_5 \epsilon d} \ln\left( \frac{C_{\mathrm{out}} - C^*}{C_{\mathrm{in}} - C^*} \right)
+\label{eq:wetland_sizing}
+\end{equation}
+Pour une maisonnée ou un duplex coopératif de 10~personnes produisant $Q_{\mathrm{grey}} = 1{,}0\,\mathrm{m^3/jour}$ à $C_{\mathrm{in}} = 200\,\mathrm{mg/L}$, la superficie requise est $A_{\mathrm{bed}} \approx 36{,}8\,\mathrm{m^2}$ --- une emprise biologique tout à fait réalisable dans une cour arrière ou ruelle verte montréalaise, convertissant les eaux grises domestiques en habitat humide luxuriant, en ressources pour les pollinisateurs indigènes et en eau d'irrigation propre sans aucune pompe électrique.
+
+\section{Stœchiométrie du compostage thermophile et confinement de l'ammoniac}
+
+Le traitement des résidus biologiques solides humains et animaux exige un compostage aérobie thermophile pour garantir l'élimination totale des pathogènes et la stabilisation des nutriments.
+
+\subsection{Stœchiométrie de l'oxydation aérobie}
+
+La dégradation biologique des déchets organiques mixtes (représentés empiriquement par $\mathrm{C}_{10}\mathrm{H}_{19}\mathrm{O}_3\mathrm{N}$) s'effectue par respiration microbienne aérobie :
+\begin{equation}
+\mathrm{C}_{10}\mathrm{H}_{19}\mathrm{O}_3\mathrm{N} + 12{,}5\,\mathrm{O}_2 \longrightarrow 10\,\mathrm{CO}_2 + 8\,\mathrm{H}_2\mathrm{O} + \mathrm{NH}_3 + \Delta H_{\mathrm{compost}}
+\label{eq:compost_stoichiometry}
+\end{equation}
+Cette réaction est fortement exothermique, dégageant $\Delta H_{\mathrm{compost}} \approx -18{,}6\,\mathrm{MJ}$ par kilogramme de matière organique sèche oxydée --- une source précieuse de chaleur biologique capable de maintenir l'activité du tas même au cœur des grands froids laurentiens lorsqu'il est logé dans un caisson isolé.
+
+\subsection{Le rapport Carbone sur Azote \texorpdfstring{($C:N$)}{(C:N)} et la volatilisation de l'ammoniac}
+
+L'équilibre stœchiométrique entre le carbone (source d'énergie) et l'azote (synthèse protéique) constitue la variable de contrôle primordiale du compostage :
+\begin{itemize}
+    \item \textbf{Rapport $C:N$ faible ($<20:1$) :} L'azote est en excès. Les populations microbiennes ne parviennent pas à assimiler tous les ions ammonium dans la biomasse cellulaire. Le pH monte au-dessus de $8{,}0$, déplaçant l'équilibre :
+    \begin{equation}
+    \mathrm{NH}_4^+ + \mathrm{OH}^- \rightleftharpoons \mathrm{NH}_3 \uparrow + \mathrm{H}_2\mathrm{O}
+    \label{eq:ammonia_equilibrium}
+    \end{equation}
+    L'ammoniac gazeux ($\mathrm{NH}_3$) se volatilise dans l'atmosphère, provoquant des odeurs âcres et dépouillant le sol agricole du nœud d'un azote précieux.
+    \item \textbf{Rapport $C:N$ élevé ($>40:1$) :} L'azote manque. La multiplication microbienne ralentit, la respiration biologique chute et le tas n'atteint pas les températures thermophiles, laissant survivre les pathogènes.
+\end{itemize}
+
+Le rapport carbone sur azote optimal est strictement maintenu entre $25:1$ et $30:1$ en mélangeant des résidus biologiques riches en azote ($C:N \approx 10:1$) à des amendements carbonés secs locaux (bran de scie de feuillus d'érable et de merisier, feuilles mortes d'automne ramassées dans les ruelles, paille de céréales du Québec, $C:N \approx 100:1\text{ à }400:1$). L'humidité est maintenue entre $50$ et $60\,\%$ pour soutenir le transport en biofilm aqueux sans saturer les macropores ni déclencher de putréfaction anaérobie.
+
+\subsection{Destruction des pathogènes par cinétique de temps de mort thermique (TDT)}
+
+La destruction des agents pathogènes dans le compost obéit à la cinétique de mort thermique. Le temps de réduction décimale (valeur~$D$) correspond à la durée nécessaire à la température $T$ pour réduire de $90\,\%$ les pathogènes viables (réduction de $1$-log) :
+\begin{equation}
+D_T = D_{T_{\mathrm{ref}}} \cdot 10^{\frac{T_{\mathrm{ref}} - T}{z}}
+\label{eq:decimal_reduction}
+\end{equation}
+où $z$ est la variation de température requise pour modifier d'un facteur dix la valeur~$D$ ($z \approx 4{,}0$--$6{,}0^\circ\mathrm{C}$ pour les entérobactéries).
+
+Pour les pathogènes \textit{Salmonella enterica} et \textit{Escherichia coli} O157:H7 :
+\begin{equation}
+D_{55^\circ\mathrm{C}} \approx 12{,}0\,\mathrm{minutes}, \quad D_{60^\circ\mathrm{C}} \approx 1{,}2\,\mathrm{minutes}
+\label{eq:pathogen_dvalues}
+\end{equation}
+
+\textbf{Le verrouillage thermophile de 72~heures :} Pour éliminer les pathogènes coriaces, les spores fongiques et les œufs d'helminthes (œufs d'\textit{Ascaris lumbricoides}, qui exigent $D_{55^\circ\mathrm{C}} \approx 60\,\mathrm{minutes}$), le compost doit soutenir une température à cœur ininterrompue de :
+\begin{equation}
+T_{\mathrm{core}} \ge 55{,}0^\circ\mathrm{C} \quad \text{pendant une fenêtre ininterrompue de } t \ge 72\,\mathrm{heures}
+\label{eq:compost_interlock}
+\end{equation}
+ou $T_{\mathrm{core}} \ge 60{,}0^\circ\mathrm{C}$ pendant $\ge 24\,\mathrm{heures}$. Des sondes à thermistance de Couche~2 enfouies dans l'andain surveillent en continu cette intégrale thermique. Le compost mûr obtenu devient un humus biologique sain : exempt de pathogènes, riche en mycorhizes et structurellement prêt pour la séquestration du carbone dans le sol.
+
+\section{Récupération du phosphore par précipitation de struvite séparée à la source}
+
+Le phosphore est un élément irremplaçable et non renouvelable, indispensable à l'ADN, au transfert énergétique cellulaire de l'ATP et aux membranes cellulaires. Les gisements mondiaux de phosphate naturel sont concentrés dans des régions géopolitiquement vulnérables et souvent contaminés par des métaux lourds (cadmium, uranium). Un milieu de vie souverain ne peut dépendre d'une consommation linéaire de phosphore importé.
+
+\subsection{Séparation de l'urine à la source}
+
+Dans le métabolisme d'un établissement humain, plus de $65\,\%$ du phosphore excrété et $80\,\%$ de l'azote excrété se concentrent dans l'urine, qui ne représente pourtant que moins de $1\,\%$ du volume total des eaux usées. Lorsque l'urine est mélangée à l'eau domestique dans les égouts conventionnels, ce flux nutritif de haute pureté est dilué de trois ordres de grandeur, rendant son extraction énergétiquement et matériellement prohibitive.
+
+La Pile Souveraine applique la séparation à la source grâce aux toilettes sèches à séparation d'urine (UDDT). L'urine stockée subit une hydrolyse naturelle par l'uréase :
+\begin{equation}
+\mathrm{CO}(\mathrm{NH}_2)_2 + 2\,\mathrm{H}_2\mathrm{O} \xrightarrow{\text{uréase}} 2\,\mathrm{NH}_4^+ + \mathrm{CO}_3^{2-}
+\label{eq:urea_hydrolysis}
+\end{equation}
+Cette transformation élève naturellement le pH de la solution entre $8{,}8$ et $9{,}2$, précipitant les métaux traces et produisant une liqueur riche en ammonium et en phosphate.
+
+\subsection{Réaction de précipitation de la struvite et récupération}
+
+Pour extraire le phosphore sous une forme sèche, inodore et aisément conservable pendant l'hiver, l'urine hydrolysée réagit avec de l'oxyde de magnésium ($\mathrm{MgO}$) ou du chlorure de magnésium ($\mathrm{MgCl}_2$). Cette réaction provoque la cristallisation instantanée de \textbf{struvite} (phosphate double de magnésium et d'ammonium hexahydraté, $\mathrm{MgNH}_4\mathrm{PO}_4 \cdot 6\mathrm{H}_2\mathrm{O} \downarrow$) :
+\begin{equation}
+\mathrm{Mg}^{2+} + \mathrm{NH}_4^+ + \mathrm{PO}_4^{3-} + 6\,\mathrm{H}_2\mathrm{O} \longrightarrow \mathrm{MgNH}_4\mathrm{PO}_4 \cdot 6\mathrm{H}_2\mathrm{O} \downarrow
+\label{eq:struvite_precipitation}
+\end{equation}
+
+Le produit de solubilité de la struvite est régi par :
+\begin{equation}
+K_{\mathrm{sp}} = [\mathrm{Mg}^{2+}][\mathrm{NH}_4^+][\mathrm{PO}_4^{3-}] \approx 10^{-13{,}26} \quad (\text{à } 25^\circ\mathrm{C})
+\label{eq:struvite_ksp}
+\end{equation}
+
+En maintenant un rapport molaire $\mathrm{Mg}:\mathrm{P} = 1{,}2:1{,}0$ à $\mathrm{pH} = 9{,}0$, le rendement de précipitation dépasse :
+\begin{equation}
+\eta_{\mathrm{P, recovery}} > 95{,}0\,\%
+\label{eq:phosphorus_recovery_eff}
+\end{equation}
+La struvite cristalline blanche précipite rapidement dans de simples cuves coniques de décantation. Les cristaux sont filtrés sur toile, rincés et séchés à l'air sur des claies grillagées. La struvite constitue un engrais minéral exceptionnel : non brûlant pour les jeunes semis, inodore et insoluble dans l'eau pure mais soluble dans les acides organiques faibles des racines, fournissant une libération lente de phosphore, d'azote et de magnésium ($12{,}6\,\%\,\mathrm{P}, 5{,}7\,\%\,\mathrm{N}, 9{,}9\,\%\,\mathrm{Mg}$) qui referme durablement le cycle du phosphore du nœud.
+
+\section{Cinétique chimique et cinétique microbienne de salubrité alimentaire}
+
+La conservation des récoltes dans les caveaux à racines, la préparation des extraits d'apothicairerie nordique et les fermentations lactiques obéissent aux lois classiques de la cinétique chimique.
+
+\subsection{L'équation d'Arrhenius dans les bioprocédés}
+
+Chaque vitesse de réaction biochimique $k$ dépend exponentiellement de la température selon l'équation d'Arrhenius \cite{laidler1987chemical} :
+\begin{equation}
+k(T) = A \exp\left( -\frac{E_a}{R T} \right)
+\label{eq:arrhenius_general}
+\end{equation}
+où $A$ est le facteur pré-exponentiel de fréquence, $E_a$ est l'énergie d'activation [$\mathrm{J/mol}$] et $R = 8{,}314\,\mathrm{J/mol\cdot K}$ est la constante universelle des gaz parfaits.
+
+Dans la synthèse de la pharmacopée souveraine (Scénario~$\chi$), l'extraction chimique (p.~ex., teintures, distillation d'huiles essentielles de conifères boréaux, macérations de plantes médicinales nordiques) exige une régulation thermique rigoureuse. Si la température de réaction dérive hors des bornes étalonnées, des réactions secondaires de dégradation à plus forte énergie d'activation s'accélèrent et décomposent les polyphénols et terpènes fragiles en sous-produits inactifs ou toxiques.
+
+\subsection{Cinétique de croissance microbienne et zone de danger alimentaire}
+
+Dans la conservation des aliments (Scénario~$\Gamma$ : La Cuisine Collective, arrimée aux principes de salubrité du \texttt{MAPAQ} sous la \textit{Loi sur les produits alimentaires}, \texttt{RLRQ, c. P-29}, et aux pratiques du Regroupement des cuisines collectives du Québec \texttt{RCCQ}), la réplication bactérienne des pathogènes mésophiles d'origine alimentaire (\textit{Salmonella}, \textit{Staphylococcus aureus}, \textit{Clostridium perfringens}) suit une croissance exponentielle :
+\begin{equation}
+\frac{dN}{dt} = \mu(T) N \implies N(t) = N_0 \exp\left( \mu(T) t \right)
+\label{eq:microbial_growth}
+\end{equation}
+où $N$ est la population de colonies bactériennes et $\mu(T)$ le taux de croissance spécifique [$\mathrm{h^{-1}}$].
+
+Dans le régime thermique sous-optimal ($4{,}0^\circ\mathrm{C} < T < 45{,}0^\circ\mathrm{C}$), le taux de croissance est fidèlement prédit par le \textbf{modèle à racine carrée de Ratkowsky} \cite{ratkowsky1982relationship} :
+\begin{equation}
+\sqrt{\mu(T)} = b (T - T_{\min})
+\label{eq:ratkowsky_model}
+\end{equation}
+où $T_{\min} \approx 2{,}0$--$4{,}0^\circ\mathrm{C}$ est la température minimale théorique sous laquelle les enzymes métaboliques cessent leur activité, et $b$ est une constante propre à l'espèce.
+
+Sous $4{,}0^\circ\mathrm{C}$ ($277\,150\,\mathrm{mK}$, réfrigération active ou caveau froid d'hiver régulé), $\mu(T) \to 0$, arrêtant la prolifération pathogène. Au-dessus de $60{,}0^\circ\mathrm{C}$ ($333\,150\,\mathrm{mK}$, cuisson et maintien à chaud, et $\ge 347\,150\,\mathrm{mK}$ / $74{,}0^\circ\mathrm{C}$ pour la létalité thermique $F_0$ de Bigelow), la dénaturation thermique des protéines provoque une lyse cellulaire irréversible. L'intervalle compris entre $4{,}0^\circ\mathrm{C}$ ($277\,150\,\mathrm{mK}$) et $60{,}0^\circ\mathrm{C}$ ($333\,150\,\mathrm{mK}$) constitue la \textbf{zone de danger thermique} physique. Si des aliments préparés séjournent dans cette plage, $N(t)$ double toutes les $20\,\mathrm{minutes}$, atteignant des seuils toxiques en quelques heures.
+
+\subsection{Cinétique d'altération d'Arrhenius dans la lentille \textit{Le Garde-Manger} et coût de remplacement écologique \texorpdfstring{($\lambda_{\mathrm{ERC}}$)}{(lambda\_ERC)}}
+\label{subsec:bio_pantry_arrhenius_erc}
+Tel que formalisé dans les Dialogues~D4, D5 et D8 du Conseil de l'Horizon (Invariants \textbf{CCI-3} et \textbf{CCI-6}), la biophysique de la Couche~1 fournit le substrat thermodynamique continu à la lentille d'application \textbf{\textit{Le Garde-Manger}} de la Couche~6 (distincte de \textbf{\textit{L'Atelier}} pour les cycles durables et de \textbf{\textit{La Boulangerie / Le Foyer}} pour les arts du feu) :
+\begin{enumerate}
+    \item \textbf{Durée de conservation intégrée selon Arrhenius (\texttt{pantry:expiryHlcMs}) :} Chaque lot périssable (lait frais de coopérative, verdures de serre solaire hivernale, miches de pain croûté au levain, gamelles thermiques en inox de soupe aux pois jaunes québécoise, légumes-racines de caveau ou réactifs sanguins et vaccinaux du Scénario~$\chi$) subit une respiration enzymatique et microbienne continue gouvernée par la trajectoire de température ambiante $T_{\mathrm{mK}}(t)$ (échantillonnée par des sondes RTD de chaîne du froid de Couche~2 en millikelvins canoniques, $\mathrm{mK}$, et intégrée sur des millisecondes, $\mathrm{ms}$). En notant $k_{\mathrm{ref}}$ le taux d'altération à la température de référence de chaîne du froid $T_{\mathrm{ref}} = 277\,150\,\mathrm{mK}$ ($4{,}0^\circ\mathrm{C}$), la vitesse effective de dégradation biologique à la température instantanée $T_{\mathrm{mK}}(t)$ s'écrit :
+    \begin{equation}
+    k_{\mathrm{spoil}}(T_{\mathrm{mK}}) = k_{\mathrm{ref}} \exp\left[ \frac{E_a}{R} \left( \frac{1}{277{,}15} - \frac{1}{T_{\mathrm{mK}} \cdot 10^{-3}} \right) \right]
+    \label{eq:pantry_arrhenius_rate}
+    \end{equation}
+    La durée de vie biologique restante $\tau_{\mathrm{TTL}}(t)$ (en millisecondes) évolue continûment selon :
+    \begin{equation}
+    \tau_{\mathrm{TTL}}(t) = \tau_{\mathrm{TTL},0} - \int_{t_0}^{t} \frac{k_{\mathrm{spoil}}\bigl(T_{\mathrm{mK}}(\tau)\bigr)}{k_{\mathrm{ref}}} \, d\tau
+    \label{eq:pantry_remaining_ttl_ms}
+    \end{equation}
+    Si une porte de chambre froide ou de caveau reste entrouverte, ou si un réfrigérateur récupéré de Stade~I (déniché sur \textit{Kijiji Montréal}) subit un blocage aveugle du compresseur ($T_{\mathrm{mK}}$ grimpant de $277\,150\,\mathrm{mK}$ à $293\,150\,\mathrm{mK}$), l'intégrande accélère d'un facteur $4\times\text{--}8\times$, comprimant rapidement $\tau_{\mathrm{TTL}}(t)$ et relevant le registre de risque d'altération (\texttt{pantry:spoilageHazardBp}).
+    \item \textbf{Absorption des escapades de fin de semaine et partage de surplus sans surveillance :} Lorsqu'une personne gardienne part spontanément dans les Laurentides ou en Estrie pour la fin de semaine, les cellules de charge sur tablette et les capteurs optiques de Couche~2 détectent que le prélèvement domestique (\texttt{pantry:drawdownRateMgPerDay}) s'est mis en pause. \textit{Le Garde-Manger} freine automatiquement les baux éphémères sortants d'intention de cueillette de Couche~3 (\texttt{AnonymousAppetiteLeaseV50}) auprès de la boulangerie de quartier (\texttt{SCN-GAMMA-KITCHEN}) sans aucun suivi GPS, sans espionnage d'agenda et sans notifications harcelantes. Simultanément, si un lot périssable déjà stocké approche de sa fenêtre de pré-altération (\texttt{pantry:surplusShareWindowMs}) avant le retour du membre, la règle permanente de Couche~5 du \textit{Garde-Manger} publie une offre anonyme dans l'Anneau~$R_1$ afin qu'un voisin ou une voisine de palier profite des denrées avant qu'elles ne se dégradent en rebut de Couche~1.
+    \item \textbf{Fondement biophysique du coût de remplacement écologique ($\lambda_{\mathrm{ERC}}$) :} Prévenir le gaspillage alimentaire et matériel préserve directement l'exergie réelle incorporée $\lambda_{\mathrm{ERC}}$ (en microjoules, $\mu\mathrm{J}$) investie par les sols du bassin du Saint-Laurent, les ouvrages hydrauliques et les fours de la boulangerie. Chaque gramme d'aliment avarié représente du rayonnement solaire photosynthétique, de l'eau pompée et de l'exergie thermique de cuisson gaspillés que la biosphère vivante devra régénérer.
+\end{enumerate}
+
+\section{Énergétique métabolique humaine, stress thermique et Protocole inviolable de refus}
+
+Au cœur de la Couche~1 se trouve le corps humain physique. L'organisme humain obéit à la thermodynamique mammalienne, bornée par un apport calorique fini, la dissipation de chaleur métabolique et le stress thermique ambiant.
+
+\subsection{Métabolisme basal et limites de l'effort physique}
+
+Le corps humain consomme de l'exergie en permanence. Au repos et à jeun, le \textbf{métabolisme basal (MB / BMR)} représente la puissance continue requise pour entretenir les pompes sodium-potassium cellulaires, le pompage cardiaque, la respiration et l'activité cérébrale :
+\begin{equation}
+P_{\mathrm{BMR}} \approx 80\text{--}100\,\mathrm{W} \quad (\approx 1650\text{--}2050\,\mathrm{kcal/jour})
+\label{eq:bmr_power}
+\end{equation}
+
+Lors d'un travail physique manuel soutenu (p.~ex., creuser des baissières, débarder du bois de chauffage, retourner les andains de compost ou pelleter après une bordée de neige), la puissance mécanique musculaire produite est bornée par la biomécanique humaine :
+\begin{equation}
+P_{\mathrm{mech, sustained}} \approx 75\text{--}150\,\mathrm{W}
+\label{eq:mechanical_output}
+\end{equation}
+Parce que le rendement musculaire humain n'atteint que $\eta_{\mathrm{muscle}} \approx 20$--$25\,\%$, fournir $100\,\mathrm{W}$ de travail mécanique génère une production interne de chaleur métabolique de :
+\begin{equation}
+P_{\mathrm{metabolic}} = \frac{P_{\mathrm{mech}}}{\eta_{\mathrm{muscle}}} = \frac{100\,\mathrm{W}}{0{,}22} \approx 455\,\mathrm{W}
+\label{eq:metabolic_heat_gen}
+\end{equation}
+Le corps doit évacuer le surplus de $355\,\mathrm{W}$ de chaleur dans l'air ambiant par convection, rayonnement et sudation afin de maintenir l'homéostasie centrale ($T_{\mathrm{core}} \approx 37{,}0^\circ\mathrm{C}$).
+
+\subsection{Stress thermique environnemental et température au thermomètre-globe mouillé (WBGT)}
+
+Lors des canicules humides d'été dans la vallée du Saint-Laurent, lorsque la température de l'air et l'humidité relative grimpent simultanément, le principal mécanisme de refroidissement corporel --- l'évaporation de la sueur --- perd son efficacité. Le taux maximal de dissipation thermique évaporative $\dot{Q}_{\mathrm{evap}}$ est gouverné par le gradient de pression de vapeur entre la peau saturée et l'air ambiant :
+\begin{equation}
+\dot{Q}_{\mathrm{evap}} = h_e A_{\mathrm{body}} (P_{\mathrm{skin, sat}} - P_{\mathrm{air, v}})
+\label{eq:evaporative_cooling}
+\end{equation}
+où $P_{\mathrm{skin, sat}} \approx 5{,}62\,\mathrm{kPa}$ à $T_{\mathrm{skin}} = 35{,}0^\circ\mathrm{C}$. Lorsque l'humidité relative ambiante approche $100\,\%$, $P_{\mathrm{air, v}} \to P_{\mathrm{skin, sat}}$, et la perte de chaleur par évaporation tombe à zéro ($\dot{Q}_{\mathrm{evap}} \to 0$).
+
+Pour quantifier le stress thermique ambiant, la Couche~1 surveille la \textbf{température au thermomètre-globe mouillé (WBGT)} :
+\begin{equation}
+\mathrm{WBGT} = 0{,}7 T_{\mathrm{nw}} + 0{,}2 T_g + 0{,}1 T_d
+\label{eq:wbgt_equation}
+\end{equation}
+où $T_{\mathrm{nw}}$ est la température humide naturelle, $T_g$ la température radiante au globe noir et $T_d$ la température sèche de l'air.
+
+Les plafonds d'effort physique sont dictés strictement par la biophysique :
+\begin{itemize}
+    \item \textbf{$\mathrm{WBGT} \ge 28{,}0^\circ\mathrm{C}$ (Modulation travail-repos) :} Le travail manuel lourd soutenu doit être réduit à un cycle de service de $50\,\%$ ($30\,\mathrm{minutes}$ de travail, $30\,\mathrm{minutes}$ de repos à l'ombre avec refroidissement hydronique et hydratation).
+    \item \textbf{$\mathrm{WBGT} \ge 32{,}0^\circ\mathrm{C}$ (Arrêt absolu du travail) :} La chaleur métabolique humaine ne peut plus être dissipée sans élévation létale de la température interne ($T_{\mathrm{core}} > 40{,}5^\circ\mathrm{C}$, déclenchant coup de chaleur et dénaturation des protéines cellulaires). Tout labeur manuel extérieur est interrompu inconditionnellement.
+\end{itemize}
+
+\subsection{Thermorégulation mammalienne et isolation vestimentaire}
+
+Dans nos environnements froids hivernaux (où les grands froids à Montréal descendent couramment à $-25^\circ\mathrm{C}$, avec facteur éolien de $-35^\circ\mathrm{C}$), la perte thermique est freinée par l'isolation vestimentaire, mesurée en unités \textbf{clo} ($1\,\mathrm{clo} = 0{,}155\,\mathrm{m^2\cdot K/W}$) :
+\begin{equation}
+\dot{Q}_{\mathrm{loss}} = \frac{A_{\mathrm{body}} (T_{\mathrm{skin}} - T_{\mathrm{ambient}})}{0{,}155 \cdot I_{clo}}
+\label{eq:clo_heat_loss}
+\end{equation}
+où $A_{\mathrm{body}} \approx 1{,}8\,\mathrm{m^2}$ pour un adulte moyen. Entretenir des textiles chauds et durables en laine foulée et en fibres naturelles multicouches constitue donc une intervention thermodynamique de premier plan pour prévenir la thermogenèse par frissonnement et l'épuisement calorique lors des corvées extérieures d'hiver.
+
+\subsection{Le Protocole inviolable de refus}
+
+La limite biophysique ultime en ingénierie souveraine n'est pas une équation technique, mais un impératif éthique fondé sur la souveraineté corporelle humaine : \textbf{le Protocole inconditionnel de refus}.
+
+Dans les systèmes salariaux hérités, le travail physique est extorqué par la menace de dénuement : l'individu doit travailler ou perdre l'accès à la nourriture, au logement et aux soins de santé. Dans la cybernétique technocratique, le travail est extorqué par la dégradation dynamique de réputation et des algorithmes d'enchères de corvées.
+
+La Pile Souveraine rejette toute forme de coercition au travail. Dans un nœud souverain :
+\begin{enumerate}
+    \item \textbf{Le droit inaliénable au repos :} Chaque personne participante possède un droit absolu, inconditionnel et non pénalisé de se reposer, de dormir, de guérir et de refuser un travail physique à tout moment, pour n'importe quel motif, sans justification ni vérification comptable.
+    \item \textbf{Le plancher biophysique inconditionnel :} L'accès à l'eau potable propre, à une alimentation adéquate, à un abri sûr et chauffé à $20^\circ\mathrm{C}$ même par $-25^\circ\mathrm{C}$, à l'hygiène et aux soins médicaux est un droit humain inaliénable issu de l'appartenance à la famille humaine. Il n'est \textbf{jamais} conditionnel à une contribution de travail, au rendement sur une tâche, à un solde de jetons ou à une note sociale.
+    \item \textbf{L'intendance conviviale volontaire :} L'entretien communautaire s'accomplit à travers la \textbf{Corvée conviviale} --- des rassemblements collectifs festifs enracinés dans l'entraide, les repas partagés autour d'une marmite fumante de soupe aux pois et du pain chaud, la musique et la camaraderie intergénérationnelle --- jamais par assignation algorithmique ni par dette coercitive.
+\end{enumerate}
+
+L'infrastructure physique existe pour servir le corps vivant ; le corps vivant n'est jamais le serviteur de l'infrastructure. En fondant notre ingénierie sur les capacités de charge biophysiques, les bilans de masse en boucle fermée et l'inviolabilité de la vie humaine, la Couche~1 bâtit un monde matériel où la liberté humaine peut pleinement s'épanouir.

@@ -1,0 +1,162 @@
+\chapter{Anatomie de la friction du matériel récupéré de Couche~7 : les quatre pénalités structurelles}
+\label{ch:l7-scavenged-hardware-friction}
+
+\epigraph{Dans une société de consommation, il existe inévitablement deux sortes d'esclaves : les prisonniers de la dépendance et les prisonniers de l'envie. Les outils conviviaux sont ceux qui offrent à chaque personne qui s'en sert la plus grande possibilité d'enrichir son milieu par les fruits de sa propre vision.}{---\textcite{illich1973}, \textit{Tools for Conviviality}}
+
+Lorsqu'un véritable nœud de genèse du Stade~1A démarre sur un lot de ruelle verte à Rosemont--La Petite-Patrie ou à Pointe-Saint-Charles avec sa réserve fiduciaire initiale de $20\,000\,\$\,\mathrm{CAD}$ (\texttt{2\,000\,000 cents}, $\Phi_0$) --- ou lorsqu'une cohorte fondatrice lance un milieu de vie sur le terrain d'essai Oasis (\texttt{Layer~1b}) --- la communauté ne déballe pas un conteneur maritime de machines industrielles ouvertes fabriquées sur mesure. Elle amorce son métabolisme avec du \textbf{Matériel récupéré de Couche~7} : réfrigérateurs commerciaux d'occasion dénichés sur \textit{Kijiji} ou \textit{Marketplace} à Montréal, fours à convection provenant de liquidations de boulangeries du plateau, fraiseuses CNC usagées dotées de contrôleurs propriétaires noyés dans l'époxy, laveuses résidentielles à cartes électroniques encapsulées et blocs-batteries de vélos électriques verrouillés derrière des poignées de main chiffrées sur bus CAN \parencite{perzanowski2022right}.
+
+Dans le Dialogue~8 (\texttt{D8}) de \textit{L'Architecture du Temps Illimité} et l'Invariant transversal~\textbf{CCI-6}, le Conseil Horizon a édicté une loi d'ingénierie fondatrice : \textbf{ni Oasis ni les monographies de la Pile Souveraine ne peuvent jamais modéliser le progrès technique par de faux «~arbres technologiques~» de jeu de rôle} (comme payer «~500 points de science~» pour débloquer un modificateur magique de «~$+25\,\%$ de vitesse de cuisson~»). Un élément chauffant de $2\,200\,000\,\mathrm{mW}$ ($2,2\,\mathrm{kW}$) obéit exactement à la même première loi de la thermodynamique qu'il soit monté dans un appareil commercial récupéré ou dans un chaudron collectif natif de spécification ouverte.
+
+Pourquoi, dès lors, un milieu de vie qui tourne exclusivement sur du matériel récupéré de Couche~7 subit-il un stress chronique, une fragilité constante et une dépendance persistante au travail salarié externe ? Parce que le matériel corporatif hostile impose \textbf{quatre pénalités structurelles concrètes («~la taxe de bricolage~» ou \textit{Shim Tax})} à travers les Couches~2, 3, 4 et~7. Ce chapitre dissèque la mécanique cyber-physique de chacune de ces quatre pénalités.
+
+\section{Pourquoi le matériel de Couche~7 est conçu pour résister à l'intendance}
+\label{sec:l7-planned-obsolescence}
+
+Sous le capitalisme actionnarial de la Couche~7, un fabricant d'appareils industriels ou électroménagers fait face à une contradiction structurelle : dès qu'une machine durable est vendue, une conception véritablement fiable et facilement réparable tarit la demande future de ce client \parencite{georgescu1971entropy,perzanowski2022right}. Afin de soutenir la croissance trimestrielle des revenus et d'extraire des rentes après-vente récurrentes, les manufacturiers hérités injectent délibérément trois formes de friction anticonviviales dans la quincaillerie :
+\begin{enumerate}
+    \item \textbf{Opacification épistémique et sérialisation par micrologiciel :} Les registres internes des capteurs (courant moteur, vibration des roulements, courbes de thermistance) sont dissimulés derrière des chargeurs d'amorçage chiffrés et des appariements cryptographiques de pièces (par exemple des éléments chauffants ou des systèmes de gestion de batterie qui bloquent l'appareil si on les remplace par un équivalent générique).
+    \item \textbf{Encapsulation physique anti-réparation :} L'électronique de commande est noyée dans une résine de polyuréthane thermodurcissable ; les boîtiers sont soudés par ultrasons ou collés plutôt que boulonnés ; et les sous-ensembles mécaniques utilisent des empreintes de vis propriétaires (pentalobe, cannelures de sécurité exclusives) ainsi que des filetages hybrides hors norme.
+    \item \textbf{Monolithisation des sous-ensembles :} Un joint d'étanchéité en élastomère de $200\,\mathrm{mg}$ ou un roulement à billes à gorge profonde de $5\,\mathrm{g}$ est emmanché à force de manière irréversible à l'intérieur d'un bloc moteur-tambour scellé de $15\,000\,000\,\mathrm{mg}$ ($15\,\mathrm{kg}$), si bien qu'une usure bénigne force le rachat d'un module propriétaire complet.
+\end{enumerate}
+
+Lorsqu'un nœud du Collectif au Stade~1A intègre ces machines récupérées à sa boucle cybernétique, ces trois choix industriels se traduisent à travers les sept couches par quatre pénalités mesurables.
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    node distance=0.65cm and 0.9cm,
+    box/.style={draw=red!75!black, rounded corners=3pt, thick, fill=red!5, align=left, font=\scriptsize, minimum width=6.6cm, minimum height=1.6cm, inner sep=5pt},
+    core/.style={draw=black!80, rounded corners=3pt, very thick, fill=gray!10, align=center, font=\footnotesize, minimum width=5.4cm, minimum height=1.35cm, inner sep=5pt},
+    arr/.style={-{Stealth[length=2.2mm]}, thick, red!75!black}
+]
+    \node[core] (hw) {\textbf{Stade I : Appareil récupéré de Couche 7}\\Carte noyée $\cdot$ Micrologiciel chiffré $\cdot$ Boîtier collé};
+
+    \node[box, above left=0.8cm and 0.6cm of hw] (p1) {\textbf{Pénalité 1 : Pontages externes Couche 2 (\texttt{0x04})}\\Pinces ampèremétriques, thermistances collées \& capteurs\\optiques sur DEL $\to$ $+45\,000\,\mathrm{mW}$ en veille\\et $\pm 1\,500\,\mathrm{bp}$ d'incertitude d'inférence d'état.};
+
+    \node[box, above right=0.8cm and 0.6cm of hw] (p2) {\textbf{Pénalité 2 : Blocages aveugles mi-lot en Couche 4}\\Zéro télémétrie interne roulement/bobine $\to$ panne soudaine\\en pleine cuisson ($p_{\mathrm{fault}} = 350\,\mathrm{bp}$) alors que\\les horloges d'Arrhenius du \textit{Garde-Manger} avancent.};
+
+    \node[box, below left=0.8cm and 0.6cm of hw] (p3) {\textbf{Pénalité 3 : Escalade du tribut fiduciaire Couche 7}\\Absence de plans CAO/PCB remonte la panne au VLAN 40\\(\texttt{col-adversaryd}) $\to$ draine $\Phi_t$ (\texttt{cents}) et\\bloque l'atelier $72\text{--}168\,\mathrm{h}$ en attente de messagerie.};
+
+    \node[box, below right=0.8cm and 0.6cm of hw] (p4) {\textbf{Pénalité 4 : Pointes d'ERC en Couche 3 ($\lambda_{\mathrm{ERC}}$)}\\Jeter un bloc scellé de $15\,\mathrm{kg}$ pour un joint de $2\,\$\,\mathrm{CAD}$\\fait bondir $\lambda_{\mathrm{ERC}}$ ($850\,\mathrm{MJ/cycle}$) et abaisse\\le rang du nœud dans \texttt{collective:thermodynamicProof}.};
+
+    \draw[arr] (hw.north west) -- (p1.south east);
+    \draw[arr] (hw.north east) -- (p2.south west);
+    \draw[arr] (hw.south west) -- (p3.north east);
+    \draw[arr] (hw.south east) -- (p4.north west);
+\end{tikzpicture}%
+}
+\caption{Les quatre pénalités structurelles («~la taxe de bricolage~» / \textit{Shim Tax}) imposées par le matériel récupéré de Couche~7 au Stade~I à travers les Couches~2, 3, 4 et~7 (\texttt{CCI-6}).}
+\label{fig:ch2-four-penalties}
+\end{figure}
+
+\section{Pénalité 1 : Pontages externes de Couche~2 (\texttt{QUALITY\_SCAVENGED\_L7\_SHIM = 0x04})}
+\label{sec:l7-penalty-shims}
+
+Puisqu'un appareil récupéré de Couche~7 refuse d'exposer une table déterministe de registres Modbus RS-485 ou CANopen à \texttt{col-telemetryd}, les gardiens ne peuvent pas lire directement son état interne. Pour mettre la machine en service dès le Jour~1, le nœud doit l'envelopper d'une \textbf{interface de pontage externe en Couche~2} (marquée dans le protocole par l'indicateur hérité \texttt{QUALITY\_SCAVENGED\_L7\_SHIM = 0x04}) :
+\begin{itemize}
+    \item un transformateur de courant (TC) à noyau ouvrant pincé autour du cordon secteur $120/240\,\mathrm{V}$ afin de déduire si le compresseur ou la résistance chauffante est sous tension ;
+    \item un thermocouple de type K ou une thermistance NTC collée sur l'enveloppe extérieure ou glissée dans le joint de porte pour estimer la température interne de la cavité ;
+    \item une barrette de photodiodes plaquée sur un afficheur à 7 segments pour capter des codes d'erreur opaques (\texttt{ERR\_42}) ; et
+    \item un contacteur statique en ligne ou un relais proxy local qui coupe ou rétablit grossièrement l'alimentation depuis l'extérieur.
+\end{itemize}
+
+Dans \texttt{col-telemetryd}, toute trame issue d'une machine ainsi instrumentée de l'extérieur reçoit le drapeau de provenance \texttt{QUALITY\_SCAVENGED\_L7\_SHIM = 0x04}. Ce pontage externe impose deux taxes thermodynamiques et informationnelles immédiates :
+\begin{enumerate}
+    \item \textbf{Consommation fantôme de veille et surcoût exergétique du pontage ($P_{\mathrm{shim}}$) :} Maintenir sous tension le transformateur interne de l'appareil hérité, son module Wi-Fi de télémétrie propriétaire et la passerelle externe de traduction en Couche~2 consomme une puissance continue de pontage $P_{\mathrm{shim}} \in [15\,000,\, 85\,000]\,\mathrm{mW}$ ($15\text{--}85\,\mathrm{W}$). Sur une tâche de durée $\Delta t_{\mathrm{ms}}$, l'exergie gaspillée en microjoules (\texttt{uJ}, selon l'identité SI exacte $1\,\mathrm{mW} \times 1\,\mathrm{ms} = 1\,\mu\mathrm{J}$) s'établit à :
+    \begin{equation}
+    E_{\mathrm{shim\_waste},\mu\mathrm{J}} = P_{\mathrm{shim},\mathrm{mW}} \times \Delta t_{\mathrm{ms}} + P_{\mathrm{standby},\mathrm{mW}} \times \Delta t_{\mathrm{idle,ms}}
+    \label{eq:ch2-shim-waste}
+    \end{equation}
+    \item \textbf{Inférence d'état grossière et déphasée ($\sigma_{\mathrm{shim}} = \pm 1\,500\,\mathrm{bp}$) :} Comme une thermistance fixée sur une tôle d'acier inoxydable accuse un retard par rapport au cœur thermique en raison de la résistance thermique $R_{\mathrm{th}}$ et de la capacité $C_{\mathrm{th}}$, les résidus d'innovation du filtre de Kalman en Couche~2 portent une bande d'incertitude diagnostique de $\pm 15,00\,\%$ ($\pm 1\,500\,\mathrm{bp}$), obligeant la Couche~4 (\texttt{col-execd}) à allonger par prudence les paliers de maintien thermique.
+\end{enumerate}
+
+\section{Pénalité 2 : Blocages secs à l'aveugle en milieu de lot en Couche~4}
+\label{sec:l7-penalty-blind-hardblocks}
+
+Sur un outil natif à spécification ouverte (Stade~III), \texttt{col-telemetryd} surveille en continu les harmoniques du courant de phase moteur, les émissions acoustiques des roulements de broche (\texttt{cB}) et la température de jonction des MOSFET (\texttt{mK}), anticipant le temps avant défaillance avec 40 heures de fonctionnement d'avance.
+
+Sur une machine récupérée de Stade~I, le micrologiciel propriétaire étouffe tout signal de dégradation progressive jusqu'à ce qu'un seuil interne déclenche un verrouillage binaire fatal. L'appareil semble fonctionner normalement au début d'une fournée matinale de pain français au levain ou d'un usinage de charpente, puis s'arrête net en plein milieu du lot sans préavis :
+\begin{itemize}
+    \item \texttt{col-execd} détecte une chute brutale du courant à zéro accompagnée d'un drapeau optique de défaut et émet un \texttt{UpwardYieldPacketV31} avec le motif \texttt{YieldReason::SCAVENGED\_L7\_BLIND\_HARDBLOCK} ($p_{\mathrm{fault}} \approx 350\,\mathrm{bp} = 3,50\,\%$ par cycle).
+    \item Pendant ce temps, l'entropie biologique en Couche~1 ne prend pas de pause : dans les lentilles \textbf{\textit{Le Garde-Manger}} et \textbf{\textit{La Boulangerie / Le Foyer}}, la pâte hydratée ou le lait chauffé reposent à température ambiante ($295\,150\,\mathrm{mK}$ / $22,0\,^\circ\mathrm{C}$), accélérant la courbe d'altération d'Arrhenius tandis que les gardiens réacheminent d'urgence le lot inachevé vers un four de secours via la Cascade d'adaptation matérielle BPMN à 3 niveaux de la Couche~4.
+\end{itemize}
+
+\section{Pénalité 3 : Escalade du tribut fiduciaire en Couche~7 (\texttt{ScavengedHardwareTributeEventV50})}
+\label{sec:l7-penalty-tribute}
+
+Lorsqu'un blocage sec à l'aveugle survient sur un appareil récupéré de Couche~7 pour lequel la collectivité ne possède ni plans CAO ouverts ni schémas de carte électronique de remplacement, le résolveur récursif de nomenclature (BOM) à 3 niveaux de la Couche~4 (\texttt{execd\_self\_host.hpp}) tente d'approvisionner la pièce :
+\begin{equation}
+\texttt{LOCAL\_STOCK\_OR\_FAB} \;\xrightarrow{\text{absent}}\; \texttt{MESH\_PEER\_BCC\_SUBORDER} \;\xrightarrow{\text{absent}}\; \texttt{UPWARD\_YIELD\_L7\_PROCUREMENT}
+\label{eq:ch2-bom-escalation}
+\end{equation}
+Parce que la composante claquée est un module de commande propriétaire noyé dans l'époxy ou une vanne sérialisée par DRM qu'aucun atelier local (\textbf{\textit{L'Atelier}}) ni aucun voisin fédéré en Anneaux~$R_1\text{--}R_3$ ne peut fabriquer, la panne remonte jusqu'aux Couches~5 et~6 à travers \texttt{l6\_l7.sock} pour atteindre la Couche~7 (\texttt{col-adversaryd}).
+
+Cela déclenche une \textbf{Escalade du tribut fiduciaire en Couche~7} :
+\begin{enumerate}
+    \item \textbf{Ponction directe sur la réserve fiduciaire ($\Delta \Phi_{\mathrm{tribute,cents}}$) :} Le milieu de vie doit débourser sa rare devise fiduciaire externe issue de sa réserve de genèse $\Phi_0$ de $20\,000\,\$\,\mathrm{CAD}$ (ou de son tampon d'exportation) afin d'acheter un sous-ensemble OEM surtarifé ($c_{\mathrm{OEM}} \in [18\,000,\, 95\,000]\,\text{cents}$, soit $180\text{--}950\,\$\,\mathrm{CAD}$) majoré des frais de livraison et taxes.
+    \item \textbf{Immobilisation multi-jours sur transporteur externe ($\Delta t_{\mathrm{courier,ms}}$) :} Alors que le remplacement d'un roulement métrique standard prend 5 minutes ($300\,000\,\mathrm{ms}$) à même le stock local, l'attente d'un colis expédié par messagerie commerciale immobilise le poste de travail de $3\text{ à }7\text{ jours}$ ($259\,200\,000\text{--}604\,800\,000\,\mathrm{ms}$).
+\end{enumerate}
+
+\section{Pénalité 4 : Pointes du Coût de remplacement écologique en Couche~3 ($\lambda_{\mathrm{ERC}}$)}
+\label{sec:l7-penalty-erc}
+
+Enfin, la Couche~3 (\texttt{col-storaged}) évalue le coût thermodynamique de chaque cycle d'outillage au moyen de l'équation complète du berceau au berceau du \textbf{Coût de remplacement écologique ($\lambda_{\mathrm{ERC}}$)} issue du Dialogue~6 (\texttt{D6}) et de la Partie~IV (\S 4.3) :
+\begin{equation}
+\lambda_{\mathrm{ERC}}(c) = E_{\mathrm{embodied}}(c) + E_{\mathrm{transport}}(c) + \frac{E_{\mathrm{retooling\_amortized}}(c)}{N_{\mathrm{reuse\_cycles}}(c)} - E_{\mathrm{recoverable\_stock}}(c)
+\label{eq:ch2-erc-formula}
+\end{equation}
+
+Lorsqu'un appareil récupéré de Couche~7 impose la mise au rebut prématurée d'un module électro-pompe noyé de $15\,\mathrm{kg}$ après seulement $N_{\mathrm{reuse\_cycles}} = 400$ cycles avec une récupérabilité locale quasi nulle ($E_{\mathrm{recoverable\_stock}} \approx 0$) et une forte exergie de transport externe ($E_{\mathrm{transport}}$), son $\lambda_{\mathrm{ERC}}$ amorti par cycle grimpe à $850\,000\,000\,\mu\mathrm{J}$ ($850\,\mathrm{J}$ à $850\,\mathrm{kJ}$ selon la masse du sous-système) --- soit $5\times$ à $20\times$ plus élevé qu'un équivalent modulaire ouvert.
+
+\begin{table}[htbp]
+\centering
+\caption{Comparaison quantitative des quatre pénalités de friction matérielle à travers le parc à 3 paliers (\texttt{CCI-6})}
+\label{tab:ch2-fleet-penalty-comparison}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+\textbf{Métrique cyber-physique (SI virgule fixe 64 bits)} & \textbf{Stade I : Couche 7 ponté} & \textbf{Stade II : Hybride réparé} & \textbf{Stade III : Natif Open-Spec} \\
+\midrule
+Indicateur de provenance matérielle L2 & \texttt{0x04} (\texttt{SCAVENGED\_L7\_SHIM}) & \texttt{0x08} (\texttt{RETROFIT\_HYBRID}) & \texttt{0x02} (\texttt{OPEN\_SPEC\_NATIVE}) \\
+Surconsommation de veille de pontage (\texttt{parasitic\_shim\_overhead\_mw}) & $45\,000\,\mathrm{mW}$ ($45\,\mathrm{W}$) & $3\,500\,\mathrm{mW}$ ($3,5\,\mathrm{W}$) & $0\,\mathrm{mW}$ (bus intégré) \\
+Bande d'incertitude diagnostique L2 ($\sigma_{\mathrm{telemetry}}$) & $\pm 1\,500\,\mathrm{bp}$ ($\pm 15,0\,\%$) & $\pm 350\,\mathrm{bp}$ ($\pm 3,5\,\%$) & $\pm 50\,\mathrm{bp}$ ($\pm 0,5\,\%$) \\
+Taux de blocage sec mi-lot imprévu (\texttt{unscheduled\_fault\_prob\_bp}) & $350\,\mathrm{bp}$ ($3,50\,\%\text{ / cycle}$) & $40\,\mathrm{bp}$ ($0,40\,\%\text{ / cycle}$) & $5\,\mathrm{bp}$ ($0,05\,\%\text{ / cycle}$) \\
+Temps d'arrêt moyen par panne ($\Delta t_{\mathrm{downtime}}$) & $345\,600\,000\,\mathrm{ms}$ ($96\,\mathrm{h}$ messagerie) & $2\,700\,000\,\mathrm{ms}$ ($45\,\mathrm{min}$ local) & $300\,000\,\mathrm{ms}$ ($5\,\mathrm{min}$ prédictif) \\
+Tribut fiduciaire annuel pièces L7 (\texttt{cents / an}) & $48\,000\,\text{cents}$ ($480,00\,\$\,\mathrm{CAD/an}$) & $4\,500\,\text{cents}$ ($45,00\,\$\,\mathrm{CAD/an}$) & $0\,\text{cents}$ (fab. locale/maille $100\,\%$) \\
+$\lambda_{\mathrm{ERC}}$ amorti en Couche 3 par cycle (\texttt{erc\_amortized\_per\_cycle\_uj}) & $850\,000\,000\,\mu\mathrm{J}$ & $120\,000\,000\,\mu\mathrm{J}$ & $25\,000\,000\,\mu\mathrm{J}$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{Modélisation C++20 de l'escalade du tribut Couche~7 dans \texttt{col-adversaryd}}
+\label{sec:l7-tribute-struct}
+
+Pour remplacer les anciennes approximations en virgule flottante dans \texttt{src/daemons/col-adversaryd/adversary\_engine.hpp} par une comptabilité déterministe v5.0 en virgule fixe, \texttt{col-adversaryd} consigne chaque panne de matériel récupéré échappant à la résolution BOM locale ou maillée sous forme d'un enregistrement de 64 octets \texttt{ScavengedHardwareTributeEventV50} :
+
+\begin{lstlisting}[language=C++,caption={Enregistrement en virgule fixe d'escalade du tribut matériel Couche~7 dans \texttt{col-adversaryd} (\texttt{adversary\_engine.hpp})}]
+#pragma once
+#include <cstdint>
+#include <array>
+
+namespace collective::l7 {
+
+struct alignas(64) ScavengedHardwareTributeEventV50 {
+    std::array<uint8_t, 32> failed_tool_did_hash; // [0..31]  Identifiant du jumeau outil Couche 2
+    uint64_t fault_hlc_ms{0};                     // [32..39] Horodatage HLC du blocage sec a l'aveugle
+    int64_t  fiat_parts_tribute_cents{0};         // [40..47] Cout piece OEM + transport (cents CAD)
+    int64_t  erc_landfill_penalty_uj{0};          // [48..55] Exergie intriquee du module jete (uJ)
+    uint32_t courier_stall_duration_sec{345'600}; // [56..59] Delai transporteur externe (96h = 345 600s)
+    uint16_t fault_code_scraped{42};              // [60..61] Code erreur opaque 7 segments (ex: ERR_42)
+    uint8_t  fleet_tier_at_fault{0};              // [62]     0 = Stade I recupere ponte
+    uint8_t  retrofit_kit_available_in_graph{0};  // [63]     1 si plan de conversion Stade II en L6
+};
+static_assert(sizeof(ScavengedHardwareTributeEventV50) == 64,
+              "ScavengedHardwareTributeEventV50 must occupy exactly 1 cache line (64 bytes).");
+
+} // namespace collective::l7
+\end{lstlisting}
+
+On notera l'octet~63 (\texttt{retrofit\_kit\_available\_in\_graph}) : dès qu'une machine du Stade~I subit un blocage sec à l'aveugle et déclenche une escalade de tribut en Couche~7, \texttt{col-commonsd} interroge automatiquement le Graphe ontologique pour vérifier si une guilde fédérée (\texttt{Scénario Pi} ou \texttt{Scénario Alpha}) a publié une \textbf{trousse de conversion hybride Droit à la réparation de Stade~II} pour ce modèle. Le cas échéant, la carte de Diff sémantique présentée aux gardiens offre immédiatement une voie de sortie permettant d'exécuter la conversion sur place et de rompre définitivement la laisse du manufacturier.

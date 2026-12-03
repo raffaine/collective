@@ -1,0 +1,76 @@
+\chapter{Compras Vinculadas a Propósito, Cascata de Hardware BPMN em 3 Níveis e Desligamento Automático em \texorpdfstring{$\Phi_t = 0$}{Phi\_t = 0}}
+\label{ch:l7-predictive-procurement}
+
+\epigraph{Quando a aquisição é divorciada da necessidade física, as ferramentas multiplicam-se enquanto a autonomia encolhe. Somente quando uma comunidade sabe exatamente o que suas próprias mãos e vizinhos ainda não conseguem fazer é que o comércio externo torna-se instrumento de libertação e não uma coleira.}{---\textcite{illich1973}, \textit{Tools for Conviviality}}
+
+Um princípio constitucional basilar da Camada~7 é que \textbf{a moeda fiduciária é estritamente vinculada a propósito}: o assentamento jamais acumula tesouraria financeira sem destinação, jamais especula em mercados financeiros e jamais adquire externamente um insumo que possa ser suprido por estoque local, fabricação na oficina do bairro ou nó vizinho na malha federada. Quer o nó esteja alocando sua reserva semente inicial do Estágio~1A de $\Phi_0 = 2.000.000\text{ centavos}$ ($\text{R\$}~20.000,00$ de base Oasis), quer esteja utilizando receitas residuais de exportação no Estágio~2, cada pedido de compra executado por \texttt{col-adversaryd} constitui o desfecho terminal de uma cascata determinística entre camadas.
+
+Este capítulo formaliza a ligação entre a \textbf{Cascata de Adaptação de Hardware BPMN em 3 Níveis da Camada~4 (\texttt{D8}, \texttt{CCI-5})}, o \textbf{Resolvedor Recursivo de Lista de Materiais (BOM) em 3 Níveis da Camada~4}, a \textbf{Lente Invólucro de Compras da Camada~6}, a \textbf{Lista de Necessidades Ratificada ($\Phi_t$)} e o \textbf{Desligamento Automático em $\Phi_t = 0$}.
+
+\section{Exaustão Pré-Compra: A Cascata de Adaptação de Hardware BPMN em 3 Níveis (\texttt{CCI-5})}
+\label{sec:l7-bpmn-cascade-gate}
+
+Em empresas convencionais, sempre que um novo roteiro de produção especifica uma batedeira de $20\,\mathrm{L}$ ou uma soldadora a laser que a instalação não possui, a gerência emite imediatamente uma ordem de compra de capital a um fornecedor externo. Na Pilha Soberana, a Camada~4 (\texttt{col-execd}) é proibida de escalar uma lacuna de hardware para a Camada~7 antes de esgotar a \textbf{Cascata de Adaptação de Hardware BPMN em 3 Níveis} instituída no Diálogo~8 (\texttt{D8}) e na Parte~IV (\S 4.2):
+
+\begin{enumerate}
+    \item \textbf{Nível~1 --- Escalonamento Automático de Parâmetros SI (\texttt{kTier1SiParameterScaled}):} Quando um projeto JSON-LD pronto do \textbf{Registro de Orquestração} exige volume de lote $V_{\mathrm{req}} = 20.000\,\mathrm{mL}$ e energia térmica $E_{\mathrm{req}} = 7.200.000.000\,\mu\mathrm{J}$ a $T_{\mathrm{req}} = 503.150\,\mathrm{mK}$ ($230,0\,^\circ\mathrm{C}$), e o Gêmeo Digital local da Camada~2 informa um forno com $V_{\mathrm{tool}} = 10.000\,\mathrm{mL}$ e $P_{\mathrm{tool}} = 1.800.000\,\mathrm{mW}$, \texttt{EvaluateBpmnHardwareCascadeV50()} divide automaticamente a tarefa em $k = \lceil 20.000 / 10.000 \rceil = 2$ sublotes e escala a duração para $\Delta t = 2 \times (7.200.000.000 / 1.800.000) = 8.000\,\mathrm{ms}$ (acrescido do patamar de retenção térmica adequado), exigindo \textbf{zero compras externas}.
+    \item \textbf{Nível~2 --- Substituição de Macroatividade (\texttt{kTier2MacroActivitySpliced}):} Quando o escalonamento escalar SI não consegue transpor uma divergência de modalidade de processo (por exemplo, o projeto especifica solda contínua a laser ou ultrassom, enquanto a oficina dispõe de furadeira de coluna CNC e fixadores inoxidáveis \texttt{M6}), \texttt{col-execd} consulta o \textbf{Grafo Ontológico} em busca de uma classe de equivalência funcional aprovada (\texttt{macro:FlangedM6BoltedJointWithGasket}) e enxerta o subgrafo DAG substituto no fluxo --- novamente com \textbf{zero compras externas}.
+    \item \textbf{Nível~3 --- Bloqueio Rígido de Restrição Verdadeira (\texttt{kTier3TrueConstraintHardBlock}):} Somente quando uma lei física intensiva ou restrição rígida de segurança não pode ser satisfeita localmente (por exemplo, um roteiro sanitário exige conservação refrigerada a $\le 277.150\,\mathrm{mK}$ [$4,0\,^\circ\mathrm{C}$] enquanto o local possui apenas despensa seca a $291.150\,\mathrm{mK}$, ou uma etapa metalúrgica exige $1.923.150\,\mathrm{mK}$ quando o forno local alcança no máximo $1.473.150\,\mathrm{mK}$, restando um déficit $\Delta T_{\mathrm{deficit}} = 450.000\,\mathrm{mK}$) é que \texttt{col-execd} interrompe a execução e aciona o \textbf{Resolvedor Recursivo de BOM e Capacidades em 3 Níveis}.
+\end{enumerate}
+
+\section{O Resolvedor Recursivo de BOM em 3 Níveis e a Regra da Malha Primeiro}
+\label{sec:l7-recursive-bom}
+
+Quando ocorre um Bloqueio Rígido de Nível~3 ou falta de insumo material físico, \texttt{col-execd} (\texttt{src/daemons/col-execd/execd\_self\_host.hpp}) executa o \textbf{Protocolo de Resolução Recursiva de BOM em 3 Níveis}:
+\begin{equation}
+\text{Nível A: }\texttt{LOCAL\_STOCK\_OR\_FAB} \;\longrightarrow\; \text{Nível B: }\texttt{MESH\_PEER\_BCC\_SUBORDER} \;\longrightarrow\; \text{Nível C: }\texttt{UPWARD\_YIELD\_L7\_PROCUREMENT}
+\label{eq:ch6-three-tier-bom}
+\end{equation}
+
+\begin{itemize}
+    \item \textbf{Nível~A (Estoque Local ou Fabricação na Oficina Local):} Verifica na Camada~3 (\texttt{col-storaged}) o inventário local existente ou dispara uma ordem filha BPMN de fabricação em \textbf{\textit{A Oficina}} (\texttt{Scenario Alpha}) caso matéria-prima e capacidade de usinagem estejam disponíveis no nó.
+    \item \textbf{Nível~B (Subpedido \texttt{BCC} a Par da Malha Federada --- A Regra da Malha Primeiro):} Antes de tocar em um único centavo de moeda fiduciária, \texttt{col-execd} e \texttt{col-swarmd} consultam nós vizinhos nos Anéis de Confiança $R_1 \dots R_3$ sobre \texttt{col-meshd}. Se um nó irmão na Bacia do Alto Tietê possuir a câmara fria necessária, o forno de indução de alta temperatura (\texttt{Scenario Theta}) ou o componente sobressalente, o requisito é atendido horizontalmente por uma concessão de soma zero em Canal Bilateral de Compensação (\texttt{BCC}) da Camada~3, amparada por um \textbf{Ato Cooperativo} sob a \texttt{Lei 5.764/1971} (\texttt{Art.~79}) ou pacto vicinal de ajuda mútua.
+    \item \textbf{Nível~C (Escalonamento Ascendente para Compra na Camada~7):} Somente quando tanto o Nível~A quanto o Nível~B retornam vazios (por exemplo, células brutas de $\mathrm{LiFePO_4}$, pastilhas de silício \texttt{STM32H7}/\texttt{ESP32-S3}, tubos de vidro borossilicato ou precursores farmacêuticos de grau analítico) é que \texttt{col-execd} emite um \texttt{UpwardYieldPacketV50} com motivo \texttt{UPWARD\_YIELD\_L7\_PROCUREMENT}.
+\end{itemize}
+
+\begin{invariant}[Cegueira sem Chaves na Camada 4 e Escala Exata $10^{12}\,\mu\mathrm{J/\mathrm{MJ}}$ nos Escalonamentos Ascendentes]
+\label{inv:l7-exec-yield-fix}
+Em remediação ao \textbf{Desvio EXEC-1} apontado pela Auditoria do Conselho do Horizonte (\texttt{execd\_self\_host.hpp:324--328}):
+\begin{enumerate}
+    \item \textbf{Zero DIDs em Texto Claro nos Pacotes de Escalonamento da Camada~4:} A Camada~4 (\texttt{col-execd}) é criptograficamente desprovida de chaves e cega a identidades. Um pacote ascendente de compra ou demanda jamais deve conter uma string em texto claro como \texttt{"did:peer:steward:..."} em \texttt{claimant\_did}; ele carrega apenas um \texttt{ClaimHandle} ofuscado por PRF de 24 bytes ou um \texttt{anonymous\_lease\_cid} de conhecimento zero de 32 bytes (\texttt{CCI-2}).
+    \item \textbf{Escala Exata de Microjoule para Megajoule ($1\,\mathrm{MJ} = 10^{12}\,\mu\mathrm{J}$):} Como $1\,\mathrm{J} = 10^6\,\mu\mathrm{J}$ e $1\,\mathrm{MJ} = 10^6\,\mathrm{J} = 10^{12}\,\mu\mathrm{J}$, todos os pacotes ascendentes preservam o inteiro bruto \texttt{int64\_t required\_exergy\_uj} e dividem por \texttt{1'000'000'000'000LL} ($10^{12}$, nunca $10^9$, que equivale a $1\,\mathrm{kJ}$) exclusivamente ao projetar megajoules inteiros para leitura humana na Camada~6.
+\end{enumerate}
+\end{invariant}
+
+\section{A Lista de Necessidades Ratificada ($\Phi_t$), Segregação Fiscal ($\rho_t$) e o Orçamento Gênese ($\Phi_0$)}
+\label{sec:l7-needs-list-equations}
+
+Quando \texttt{col-commonsd} descompila um pacote \texttt{UPWARD\_YIELD\_L7\_PROCUREMENT} em um \textbf{Cartão de Diff Semântico da Camada~6} legível em português, os membros do nó ($N_s$) deliberam e votam via $V_i(t) = 1 + R_i(t)$ para ratificar o item na \textbf{Lista de Necessidades} do ciclo.
+
+Sejam $\{c_1, c_2, \dots, c_m\}$ os custos inteiros em moeda fiduciária (em \texttt{centavos} / \texttt{cents}) dos $m$ itens ratificados na Lista de Necessidades para o ciclo operacional~$t$, seja $\rho_{t,\mathrm{cents}}$ a reserva estatutária obrigatória de tributos e encargos (provisão de \texttt{IPTU}/\texttt{ITR}, recolhimentos de \texttt{ISS}/\texttt{ICMS}/\texttt{INSS} sobre eventuais vendas externas fora do Ato Cooperativo e taxas de registro na \texttt{JUCESP}), e seja $T_{t,\mathrm{cents}}$ o saldo utilizável em moeda fiduciária já mantido por \texttt{col-adversaryd} (como a reserva semente do Estágio~1A $\Phi_0 = 2.000.000\,\text{centavos} = \text{R\$}~20.000,00$ na escala base Oasis). A \textbf{Meta Fiduciária Líquida ($\Phi_{t,\mathrm{cents}}$)} do ciclo é:
+\begin{equation}
+\Phi_{t,\mathrm{cents}} = \max\!\left(0,\; \sum_{k=1}^{m} c_{k,\mathrm{cents}} + \rho_{t,\mathrm{cents}} - T_{t,\mathrm{cents}}\right)
+\label{eq:ch6-fiat-target-cents}
+\end{equation}
+
+Cada Real bruto de receita comercial externa recebido por \texttt{col-adversaryd} na \texttt{VLAN 40} passa primeiro pela \textbf{Segregação Automática de Reserva Tributária}:
+\begin{equation}
+\Delta \rho_{t,\mathrm{cents}} = \left\lfloor \frac{\Delta V_{\mathrm{gross,cents}} \cdot \tau_{\mathrm{effective,bp}}}{10.000} \right\rfloor
+\label{eq:ch6-tax-segregation}
+\end{equation}
+em que $\tau_{\mathrm{effective,bp}}$ é a alíquota efetiva estatutária certificada em pontos-base (considerando as exclusões constitucionais do \textbf{Ato Cooperativo} da \texttt{Lei 5.764/1971} sobre operações internas com cooperados e as alíquotas incidentes sobre atos com terceiros não cooperados na \texttt{NFS-e Paulistana} / \texttt{ECF}). Essa reserva segregada impede matematicamente que a cooperativa gaste em hardware valores devidos às fazendas municipal, estadual ou federal.
+
+\section{O Desligamento Automático em \texorpdfstring{$\Phi_t = 0$}{Phi\_t = 0} e a Lente Invólucro de Compras da Camada 7}
+\label{sec:l7-bill-zeroing-shutoff}
+
+Ao contrário de uma empresa capitalista cuja função objetivo é $\max(\text{Receita})$, a Camada~7 é regida por uma regra homeostática automática de parada:
+\begin{theorem}[O Desligamento Automático de Quitação em $\Phi_t = 0$]
+\label{thm:l7-bill-zeroing}
+No instante em que as receitas fiduciárias líquidas acumuladas no ciclo~$t$ reduzem a zero o déficit remanescente da Lista de Necessidades ($\Phi_{t,\mathrm{cents}} = 0$), \texttt{col-commonsd} despacha o opcode \texttt{0x0704 kFreezeOrderIntakeBillZeroed} através de \texttt{l6\_l7.sock} para \texttt{col-adversaryd}. Ao recebê-lo:
+\begin{enumerate}
+    \item \texttt{col-adversaryd} encerra imediatamente a entrada de novos pedidos comerciais externos, suspende a exportação por arbitragem tarifária além do estrito zeramento da fatura de concessionária e devolve todas as horas de trabalho alocadas à exportação ($L_t \to 0$) ao cuidado interno dos bens comuns e ao tempo livre não estruturado;
+    \item Qualquer excedente fiduciário residual $\Delta T_{\mathrm{surplus,cents}} > 0$ oriundo de liquidações em trânsito rola exclusivamente para abater a meta do ciclo seguinte ($\Phi_{t+1,\mathrm{cents}} \leftarrow \max(0, \Phi_{t+1,\mathrm{cents}} - \Delta T_{\mathrm{surplus,cents}})$), assegurando que um ciclo produtivo resulte sempre em \textbf{menos} engajamento mercantil externo no ciclo subsequente, jamais em mais.
+\end{enumerate}
+\end{theorem}
+
+Ao executar uma aquisição aprovada na Lista de Necessidades, a \textbf{Lente Invólucro de Compras da Camada~6} (apelidada no acolhimento do Estágio~1A de ``Invólucro Verde de Compras'') apresenta ao guardião uma comparação calma e transparente das opções de fornecedores externos ordenadas não por publicidade manipulativa, mas pelo menor \textbf{Custo de Reposição Ecológica ($\lambda_{\mathrm{ERC}}$) da Camada~3}, conformidade com a \textbf{Lista Suja do Trabalho Escravo (MTE)} e cooperativas da Economia Solidária, \textbf{modularidade Gastronorm/ISO/M6} e \textbf{disponibilidade de esquemáticos de Direito ao Reparo Estágio~II/III}. Concluído o Estágio~4 de Leitura Determinística em Voz Clara e assinado com chave física Ed25519, \texttt{col-adversaryd} liquida a fatura na \texttt{VLAN 40} via arranjos bancários cooperativos (\texttt{PIX} / \texttt{TED} / \texttt{Open Finance}) e registra o recebimento físico para integração nas Camadas~2 e~3.

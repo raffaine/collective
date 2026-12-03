@@ -1,0 +1,151 @@
+\chapter{Preuve de gardiennage ($R_{i,\mathrm{bp}}(t)$), surestarie physique et entropie réputationnelle ($\lambda$)}
+\label{ch:proof-of-stewardship-entropy}
+
+\epigraph{Sous le capitalisme de risque, un logiciel n'est jamais autorisé à être achevé parce que la rente d'abonnement exige un roulement perpétuel. Dans Le Collectif, lorsqu'un artéfact mature atteint l'Asymptote de \TeX{}, les incidents d'entretien tombent à zéro, la réputation opérationnelle $R_i(t)$ décroît paisiblement vers zéro, et le plancher civique universel $B = 1$ empêche tout inconnu opportuniste de détourner les communs endormis.}{---Dialogues~2 et~3 du Conseil de l'Horizon (\texttt{D2}, \texttt{D3}), \textit{L'Architecture du temps sans bornes}}
+
+\section{La conjonction de frappe anti-fermage à trois voies pour la preuve de gardiennage}
+\label{sec:ch5-anti-farming}
+
+Dans les organisations autonomes décentralisées (DAO) à vote par jetons de Couche~7 et les plateformes de productivité ludifiées, le poids de gouvernance peut soit s'acheter directement sur des marchés secondaires, soit se «~fermer~» artificiellement en inondant le dépôt de micro-validations triviales, en ouvrant des billets synthétiques ou en exécutant des tâches auto-assignées sans utilité réelle. Qui plus est, les premières ébauches d'octobre~2026 de la Couche~3 avaient erronément proposé une «~preuve cryptographique de travail~» qui échantillonnait des capteurs de courant à effet Hall sur les outils et des centrales inertielles (IMU) afin de frapper des jetons de valeur proportionnels à l'effort physique du travailleur --- une architecture de surveillance panoptique du travail à la pièce absolument intolérable, abolie de façon permanente par le Conseil.
+
+Dans la version~v3.2 de La Pile Souveraine, la Couche~3 (\texttt{col-storaged}) ne surveille jamais les corps humains et ne frappe jamais de jetons circulants. À la place, lorsqu'un membre actif $i \in \mathcal{M}_{\mathrm{node}}$ ($N_s$) d'un n\oe{}ud de Couche~5 mène à bien un flux opérationnel, la Couche~3 vérifie le résultat physique et émet une \textbf{incrémentation attestée cryptographiquement de Preuve de gardiennage ($\Delta R_{i,\mathrm{bp}} > 0$)} à travers \texttt{l3\_l4.sock} $\to$ \texttt{l4\_l5.sock} vers \texttt{col-kmsd}.
+
+\begin{invariant}[La conjonction de gardiennage anti-fermage à trois voies (\texttt{D3}, \texttt{CCI-2})]
+\label{inv:ch5-anti-farming}
+\texttt{col-storaged} atteste une incrémentation non nulle de Preuve de gardiennage $\Delta R_{i,\mathrm{bp}} > 0$ si et seulement si trois conditions cryptographiques inter-couches indépendantes sont vérifiées simultanément :
+\begin{equation}
+\Delta R_{i,\mathrm{bp}} > 0 \iff \underbrace{\mathrm{ValidL6Demand}(L_{\mathrm{cid}})}_{\text{1. Besoin Couche 6 / Bail RFC}} \;\land\; \underbrace{\mathrm{CompletedL4Task}(W_{\mathrm{cid}}, H_{\mathrm{claim}})}_{\text{2. Finalité d'état BPMN Couche 4}} \;\land\; \underbrace{\mathrm{VerifiedL2L3Physics}(\Delta\mathbf{S}_{\mathrm{actual}}, \Delta\lambda_{\mathrm{ERC}} \le 0)}_{\text{3. Conservation C2/C3 \& pic ERC nul}}
+\label{eq:ch5-anti-farming-conjunction}
+\end{equation}
+où $H_{\mathrm{claim}}$ est le \texttt{ClaimHandle} de Couche~4 de 24~octets aveuglé par PRF et lié à l'intérieur de la Couche~5 au membre $i \in \mathcal{M}_{\mathrm{node}}$. Toute tâche auto-assignée dépourvue d'un artéfact de besoin préalable en Couche~6 ou d'un bail anonyme de demande, ou toute exécution de flux provoquant une pointe non compensée du Coût de remplacement écologique ($\lambda_{\mathrm{ERC}}$) ou échouant aux vérifications matérielles de conservation de Couche~2, frappe exactement $\Delta R_{i,\mathrm{bp}} \equiv 0$.
+\end{invariant}
+
+\section{Non-commensurabilité constitutionnelle des soins de base (\texttt{AttemptTokenizeBaselineCare() == false})}
+\label{sec:ch5-non-commensurability}
+
+Avant d'examiner comment $R_{i,\mathrm{bp}}(t)$ décroît et alimente la gouvernance de Couche~5, nous devons poser la frontière la plus sacrée de la Couche~3 : \textbf{la non-commensurabilité inconditionnelle des soins humains et de la survie de base ($B_{\mathrm{baseline}}$)}.
+
+Tel qu'implémenté dans \texttt{src/daemons/col-storaged/storaged\_engine.hpp} (\texttt{AttemptTokenizeBaselineCare}), la Couche~3 refuse structurellement de tarifer, de comptabiliser par personne la consommation, d'ouvrir des enchères ou de déduire des crédits de Canaux bilatéraux de compensation (\texttt{BCC}) pour les six catégories de l'existence humaine de base en Anneau~$R_0$ :
+\begin{enumerate}
+    \item \texttt{HUMBLE\_HEARTH\_PEA\_SOUP\_BEAN\_STEW} (repas nourrissants de base au foyer communautaire : soupe aux pois jaunes québécoise et ragoûts de légumineuses) ;
+    \item \texttt{WARM\_SHOWER\_AND\_HYDRONIC\_HEATING} (chaleur domestique par les hivers à $-25\,^\circ\mathrm{C}$ et eau chaude sanitaire) ;
+    \item \texttt{SANITATION\_AND\_COMPOST\_STEWARDSHIP} (eau potable et assainissement écologique par compostage) ;
+    \item \texttt{PERINATAL\_AND\_CHILDCARE\_AFFECTION} (soins périnatals et halte-garderie ou CPE coopératif d'entraide du \texttt{Scénario Delta}) ;
+    \item \texttt{ELDER\_AND\_EMERGENCY\_HEALTH\_CARE} (sanctuaire pour aînés du \texttt{Scénario Phi} et réponse traumatologique d'urgence du \texttt{Scénario Chi}) ;
+    \item \texttt{OPEN\_KNOWLEDGE\_AGORA\_LEARNING} (apprentissage sans dette et partage libre du savoir des \texttt{Scénario Kappa} et \texttt{Scénario Iota}).
+\end{enumerate}
+L'allocation des ressources dans \texttt{col-storaged} obéit à la hiérarchie constitutionnelle stricte de préemption lexicographique à cinq paliers :
+\begin{equation}
+F_{\mathrm{eco}}\;(\text{Plancher écologique}) \;\succ\; B_{\mathrm{baseline}}\;(\text{Survie \& soins inconditionnels}) \;\succ\; \text{Entraide fédérée} \;\succ\; \text{Discrétionnaire local} \;\succ\; \text{Exportation } \Phi_t
+\label{eq:ch5-lexicographic-hierarchy}
+\end{equation}
+
+\section{Surestarie physique sur l'exergie stockée contre entropie réputationnelle ($\lambda$) en équilibre dormant}
+\label{sec:ch5-demurrage-and-entropy}
+
+Dans l'univers physique, tant le potentiel thermodynamique stocké que la familiarité opérationnelle subissent la flèche du temps \parencite{kondepudi2014modern,landauer2010}. La Couche~3 modélise deux processus distincts de décroissance exponentielle en virgule fixe :
+
+\subsection{1. Surestarie physique sur les réserves matérielles et exergétiques stockées}
+Les batteries électrochimiques s'autodéchargent par leur résistance de fuite interne ; les réservoirs d'eau hydroniques isolés perdent leur gradient thermique à travers leur jaquette ; le grain entreposé en silo respire. Afin d'éviter tout décalage entre les inscriptions au Grand Livre Thermodynamique et la réalité physique, \texttt{col-storaged} applique une \textbf{surestarie physique} propre à chaque milieu, $\lambda_{\mathrm{phys}}$, sur les réserves d'exergie entreposées :
+\begin{equation}
+\mathcal{E}(\tau) = \mathcal{E}(\tau_0) \cdot e^{-\lambda_{\mathrm{phys}}(\tau - \tau_0)}
+\label{eq:ch5-physical-demurrage}
+\end{equation}
+correspondant à la demi-vie physique réelle du milieu de stockage (banc $\mathrm{LiFePO_4}$ ou Sodium-ion, ballon tampon hydronique, ou silo à grain scellé).
+
+\subsection{2. Entropie réputationnelle ($\lambda$), «~L'Asymptote de \TeX{}~» et $V_i(t) = 1 + R_i(t)$}
+Dans le Dialogue~2 (\texttt{D2}), le Conseil a examiné ce qui se produit lorsqu'un logiciel (\texttt{Scénario Zéro}) ou un procédé d'atelier atteint une véritable maturité fonctionnelle --- \textbf{«~L'Asymptote de \TeX{}~»}, nommée d'après le moteur de composition typographique \TeX{} de Donald Knuth, dont les numéros de version convergent asymptotiquement vers $\pi$ à mesure que les défauts s'évanouissent \parencite{knuth1984tex}.
+\begin{itemize}
+    \item Lorsque les bogues et les incidents de service tombent à zéro, aucun nouveau flux de maintenance de Couche~4 n'a besoin d'être exécuté ($\dot{r}_i(\tau) \to 0$).
+    \item Sous l'effet de l'entropie réputationnelle $\lambda > 0$ (de demi-vie $\tau_{1/2} = \frac{\ln 2}{\lambda}$, par défaut $180\,\mathrm{jours} = 15\,552\,000\,000\,\mathrm{ms}$), le boni opérationnel de gardiennage $R_{i,\mathrm{bp}}(t)$ de chaque membre décroît régulièrement vers zéro :
+    \begin{equation}
+    R_{i,\mathrm{bp}}(t) = \left\lfloor R_{i,\mathrm{bp}}(t_0) \cdot 2^{-(t - t_0)/\tau_{1/2}} \right\rfloor \xrightarrow{t \to \infty} 0
+    \label{eq:ch5-reputational-decay}
+    \end{equation}
+    Cette décroissance libère les fondatrices et fondateurs comme Dr\_Sofia pour bifurquer vers de nouveaux chapitres de vie (\textit{montage}) sans culpabilité ni servitude perpétuelle de maintenance.
+    \item \textbf{Le risque de détournement par un seul mainteneur en n\oe{}ud dormant (\texttt{D3}) :} Si la Couche~5 évaluait le poids de vote selon une méritocratie pure ($V_i(t) = R_i(t)$ avec $B = 0$), alors dès qu'un n\oe{}ud mature entrerait en Équilibre dormant ($\sum_{j=1}^{N_s} R_j(t) \to 0$), le premier inconnu opportuniste qui corrigerait un billet trivial de dérive matérielle ($\Delta R_{\mathrm{attacker}} = 500\,\mathrm{bp}$) détiendrait instantanément $100\,\%$ du poids décisionnel du n\oe{}ud !
+\end{itemize}
+
+Pour déjouer le détournement par mainteneur unique en n\oe{}ud dormant à travers chaque scénario et chaque régime d'échelle, la Couche~3 et la Couche~5 jumellent la réputation opérationnelle décroissante $R_{i,\mathrm{bp}}(t)$ au \textbf{Plancher civique universel non décroissant $B = 1$ ($B_{\mathrm{bp}} = 10\,000\,\mathrm{bp}$)}, strictement circonscrit à l'appartenance au n\oe{}ud ($N_s$) :
+\begin{equation}
+V_i(t) = B + R_i(t) = 1 + R_i(t) \qquad \Bigl(\text{virgule fixe : } V_{i,\mathrm{bp}}(t) = 10\,000 + R_{i,\mathrm{bp}}(t)\Bigr)
+\label{eq:ch5-unified-voting-formula}
+\end{equation}
+
+\begin{theorem}[Anti-capture universelle pour $N_s = 1$, $N_s = 2$ et $N_s \gg 2$ (\texttt{CCI-2})]
+\label{thm:ch5-anti-capture}
+En vertu de la Loi constitutionnelle unifiée du poids de vote $V_{i,\mathrm{bp}}(t) = 10\,000 + R_{i,\mathrm{bp}}(t)$ circonscrite aux membres actifs du n\oe{}ud $i \in \{1, \dots, N_s\}$ :
+\begin{enumerate}
+    \item \textbf{N\oe{}ud solo de genèse ($N_s = 1$) :} $V_1(t) / \sum V_j(t) = 100\,\%$ dès le Jour~0 ($R_1(0) = 0$), offrant une autonomie personnelle sans friction sur son propre studio ou établi pendant que les effets spatiaux externes demeurent bornés par l'Hyperviseur spatial du N\oe{}ud Enveloppant.
+    \item \textbf{Scission dyadique ($N_s = 2$) :} Tout gardiennage mérité $R_1(t) > R_2(t)$ départage une égalité entre deux personnes en faveur du contributeur actif (ou protège l'autorité de sécurité de la mentore ou du mentor en apprentissage), tandis que les artéfacts adressés par leur contenu en Couches~3 et~6 garantissent au partenaire dissident une liberté nette de bifurcation (\textit{fork}).
+    \item \textbf{Échelle communautaire ($N_s \gg 2$) et immunité en Équilibre dormant :} La part de vote d'un seul membre $i$ demeure strictement inférieure à $50\,\%$ dès que l'effectif total du n\oe{}ud satisfait la condition de croisement :
+    \begin{equation}
+    N_s > \frac{R_{i,\mathrm{bp}}(t)}{10\,000} + 2 \quad \Longleftrightarrow \quad N_s \cdot 10\,000\,\mathrm{bp} > R_{i,\mathrm{bp}}(t) + 20\,000\,\mathrm{bp}
+    \label{eq:ch5-crossover}
+    \end{equation}
+    En Équilibre dormant ($R_j(t) \to 0 \;\forall j$), si un acteur opportuniste accumule $\Delta R_{\mathrm{attacker}}$, sa part est bornée par $\frac{10\,000 + \Delta R_{\mathrm{attacker},\mathrm{bp}}}{N_s \cdot 10\,000 + \Delta R_{\mathrm{attacker},\mathrm{bp}}} \ll \theta_{\mathrm{supermajority}}$, rendant le détournement par mainteneur unique mathématiquement impossible.
+\end{enumerate}
+\end{theorem}
+
+\begin{lstlisting}[language=C++,caption={Décroissance par entropie réputationnelle en virgule fixe ($\tau_{1/2}$), garde de frappe de gardiennage à 3~voies et évaluateur $V_{i,\mathrm{bp}}(t) = 10\,000 + R_{i,\mathrm{bp}}(t)$.},label={lst:ch5-stewardship-voice}]
+#pragma once
+#include <cstdint>
+#include <array>
+
+namespace collective::l3 {
+
+inline constexpr int64_t kUniversalCivicBaselineBp = 10'000;          // B = 1.0000 (ne decroit jamais)
+inline constexpr int64_t kDefaultHalfLifeMs        = 15'552'000'000LL; // 180 jours en millisecondes
+
+struct alignas(64) NodeMemberStewardshipRecordV50 {
+    uint64_t member_did_hash{0};                        // [0..7]   Limite strictement aux membres du noeud (N_s)
+    uint64_t node_id_hash{0};                           // [8..15]  ID de guilde polycentrique ou noeud enveloppant
+    int64_t  civic_baseline_bp{kUniversalCivicBaselineBp}; // [16..23] Plancher fixe B = 10,000 bp
+    int64_t  stewardship_bonus_bp{0};                   // [24..31] Boni decroissant R_{i,bp}(t) >= 0
+    uint64_t last_decay_hlc_ms{0};                      // [32..39] Horodatage HLC de la derniere entropie
+    uint64_t half_life_ms{kDefaultHalfLifeMs};          // [40..47] Demi-vie tau_{1/2} en ms
+    uint64_t last_verified_proof_cid{0};                // [48..55] CID ThermodynamicProofRecord C3
+    uint32_t certified_capability_mask{0};              // [56..59] Masque de capacite travail Pilier II
+    uint32_t completed_stewardship_count{0};            // [60..63] Taches C4 verifiees cumulees (64B total)
+
+    [[nodiscard]] constexpr int64_t TotalVotingWeightBp() const noexcept {
+        return civic_baseline_bp + (stewardship_bonus_bp > 0 ? stewardship_bonus_bp : 0);
+    }
+};
+static_assert(sizeof(NodeMemberStewardshipRecordV50) == 64,
+              "NodeMemberStewardshipRecordV50 must occupy exactly 1 cache line (64 bytes).");
+
+/**
+ * @brief Decroissance deterministe entiere de demi-vie par interpolation Pade/Taylor a 4 termes.
+ * Garantit R_{i,bp}(t) -> 0 en Equilibre dormant (Asymptote de TeX) tandis que B = 10,000 bp tient.
+ */
+constexpr void ApplyReputationalEntropyDecayV50(
+    NodeMemberStewardshipRecordV50& member,
+    uint64_t current_hlc_ms) noexcept {
+    if (current_hlc_ms <= member.last_decay_hlc_ms || member.stewardship_bonus_bp <= 0) {
+        member.last_decay_hlc_ms = current_hlc_ms;
+        return;
+    }
+    const uint64_t elapsed_ms = current_hlc_ms - member.last_decay_hlc_ms;
+    const uint64_t tau_ms     = (member.half_life_ms > 0) ? member.half_life_ms : kDefaultHalfLifeMs;
+
+    // Decalage binaire exact pour les demi-vies completes ecoulees
+    const uint64_t whole_half_lives = elapsed_ms / tau_ms;
+    if (whole_half_lives >= 62U) {
+        member.stewardship_bonus_bp = 0;
+        member.last_decay_hlc_ms = current_hlc_ms;
+        return;
+    }
+    int64_t r_bp = member.stewardship_bonus_bp >> whole_half_lives;
+
+    // Decroissance fractionnaire en points de base : 2^{-f} ~= (10000 - 3466*f) / (10000 + 3466*f)
+    const int64_t frac_bp = static_cast<int64_t>(((elapsed_ms % tau_ms) * 10'000ULL) / tau_ms);
+    const int64_t kLn2HalfBp = 3'466; // (ln(2)/2) * 10,000 = 3465.7359
+    const int64_t num = 100'000'000LL - (kLn2HalfBp * frac_bp);
+    const int64_t den = 100'000'000LL + (kLn2HalfBp * frac_bp);
+    member.stewardship_bonus_bp = (r_bp * num) / den;
+    member.last_decay_hlc_ms = current_hlc_ms;
+}
+
+} // namespace collective::l3
+\end{lstlisting}

@@ -1,0 +1,217 @@
+\chapter{La Membrane non panoptique : perméabilité sélective, silicium Zephyr et coupures d'air matérielles}
+\label{ch:non-panoptic-membrane}
+
+\epigraph{Un outil convivial est celui qui donne à chaque personne qui l'utilise la plus grande occasion d'enrichir son environnement des fruits de sa propre vision\dots\ Les outils favorisent la convivialité dans la mesure où ils peuvent être aisément utilisés, par n'importe qui, aussi souvent ou aussi rarement qu'on le désire, pour l'accomplissement d'un dessein choisi par l'utilisateur.}{--- \textcite{illich1973}}
+
+\section{Le seuil de perception et le mandat anti-panoptique}
+\label{sec:l2-threshold-anti-panopticon}
+
+Dans la topologie constitutionnelle en sept couches de La Pile Souveraine, la Couche~1 (Réalité physique) ne renferme aucun logiciel, aucun microgiciel et aucune clé cryptographique ; elle répond uniquement aux lois de conservation de la masse, de la quantité de mouvement et de l'énergie \parencite{georgescu1971,odum1971}. Au-dessus d'elle, les Couches~3 à~7 exécutent des machines à états discrets, adressées par leur contenu, sur des registres entiers déterministes de 64 bits, des modules WebAssembly isolés par capacités, des signatures à seuil et des graphes sémantiques JSON-LD. Entre le continuum analogique bruyant de la Couche~1 et les invariants cryptographiques discrets de la Couche~3 se dresse la \textbf{Couche~2 : La Membrane Cyber-Physique}.
+
+En autopoïèse biologique, une cellule vivante ne survit que parce que sa bicouche phospholipidique exerce une \textit{perméabilité sélective} \parencite{maturana1980,varela1979,margulis1998}. Une paroi étanche affame l'organisme d'exergie métabolique ; une ouverture sans garde laisse le bruit extérieur et les toxines détruire l'ordre homéostatique interne. La Couche~2 assume exactement cette fonction biologique pour tout nœud souverain :
+\begin{enumerate}
+    \item \textbf{La membrane entrante (Télémétrie afférente) :} Elle échantillonne des gradients microvolts de thermocouples, des chutes de tension sur shunts en manganine, des variations capacitives diélectriques et des vibrations acoustiques de parois, puis les conditionne à travers des barrières galvaniques et des filtres de Kalman pour produire des assertions entières SI de 64 bits, dimensionnellement pures et signées matériellement, poussées vers le haut par \path{/run/collective/ipc/l2_l3.sock}.
+    \item \textbf{La membrane sortante (Actionnement efférent) :} Elle reçoit des enveloppes d'actionnement de 64 octets sous bail matériel (\texttt{ActuationEnvelopeV1}) descendant de la Couche~4 via la Couche~3 sur \path{/run/collective/ipc/l3_l2.sock}, vérifie cinq prédicats de sécurité physique en moins d'une milliseconde matérielle et pilote des relais statiques, des ponts MOSFET et des vannes motorisées sur \path{/run/collective/ipc/l1_l2.sock}.
+\end{enumerate}
+
+\subsection{Éradiquer le panoptique IdO corporatif et la dérive de «~Preuve de labeur~»}
+
+Avant de spécifier un seul amplificateur ou bus de terrain, la Couche~2 impose une interdiction constitutionnelle absolue (\texttt{CCI-2}) : \textbf{la Membrane Cyber-Physique capte les machines, les lots de stocks matériels et les frontières de partition spatiale --- jamais les corps humains}.
+
+Sous le capitalisme de plateforme tardif, les capteurs ont été retournés contre les travailleurs et les ménages \parencite{zuboff2019,han2015}. Les lecteurs d'entrepôt chronométraient les pauses aux toilettes ; les bracelets biométriques suivaient la variabilité de la fréquence cardiaque ; les caméras de vision par ordinateur analysaient la posture faciale ; et même certains prototypes décentralisés précoces sont tombés dans le piège de la «~preuve cryptographique de labeur~» --- proposant de fixer des capteurs à effet Hall et des centrales inertielles 6-DoF sur les outils à main afin qu'un processeur de signal numérique embarqué atteste la signature d'effort physique d'un travailleur et frappe des «~jetons de valeur~».
+
+La spécification v3.2 du Conseil de l'Horizon purge définitivement de la Couche~2 la surveillance ouvrière par «~preuve de labeur~», les «~jetons de valeur~» scalaires, le pistage optique des personnes et la télémétrie continue des signes vitaux :
+\begin{itemize}
+    \item \textbf{Aucune surveillance du travailleur ni signature d'effort :} La Couche~2 ne vérifie jamais \textit{qui} tenait un fer à souder ni avec quelle vigueur une menuisière poussait une scie. Au sein du Collectif, la Preuve de Gardiennage ($\Delta R_{i,\mathrm{bp}}(t)$ alimentant le poids de vote unifié de Couche~5 $V_i(t) = 1 + R_i(t)$) est frappée exclusivement lorsqu'un flux BPMN ratifié de Couche~4 résout un besoin communautaire attesté par des transitions d'état matériel ou thermodynamique objectives en Couche~2 et en Couche~3 (p. ex. une citerne hors-gel remplie, un palier de pasteurisation complété ou une carte contrôleur de rétrofit «~Droit de réparer~» réussissant ses diagnostics matériels en boucle fermée).
+    \item \textbf{Interdiction des transducteurs portés sur le corps et biométriques :} Aucun capteur mesurant la fréquence cardiaque, la réponse électrodermale, l'électroencéphalographie, le nombre de pas, le regard ou la respiration thoracique pendant le sommeil n'est toléré sur un bus de Couche~2. Même dans les logements d'aînés (\texttt{Scénario Phi}), la sécurité repose sur une télémétrie ambiante non biométrique (appel de puissance d'appareillage fixe, détecteurs de ruissellement/thermiques au plancher de salle de bain et cordons d'appel tactiles volontaires), jamais sur un suivi radar non consensuel des signes vitaux.
+    \item \textbf{Mise à zéro des formes d'onde sur les canaux acoustiques et optiques :} Lorsque la Couche~2 mesure l'acoustique d'une pièce pour faire respecter les baux de tranquillité du Nœud Enveloppant (Chapitre~\ref{ch:enveloping-node-partition-sensing}), le tampon DMA $I^2S$ du microcontrôleur convertit immédiatement les échantillons de modulation par densité d'impulsions (PDM) en centibels efficaces scalaires (\texttt{cB}) et écrase la mémoire de la forme d'onde avec des zéros avant qu'une seule trame puisse entrer dans la pile réseau. La parole et les visages sont physiquement inexistants pour le registre.
+\end{itemize}
+
+\begin{invariant}[Loi de la membrane matérielle non panoptique (\texttt{CCI-2})]
+\label{inv:l2-non-panoptic}
+Soit $\mathcal{S}_{\mathrm{L2}}$ l'ensemble de tous les registres de télémétrie exposés sur \path{/run/collective/ipc/l2_l3.sock} et \path{/dev/shm/oasis_telemetry}. Tout registre $r \in \mathcal{S}_{\mathrm{L2}}$ doit représenter un état thermodynamique intensif ou extensif d'une machine, d'un lot de stock matériel ou d'une frontière de partition architecturale :
+\begin{equation}
+    \forall r \in \mathcal{S}_{\mathrm{L2}}: \quad \mathrm{Subject}(r) \in \{\text{\normalfont MachineTwin},\; \text{\normalfont MaterialStockLot},\; \text{\normalfont PartitionBoundary}\} \;\land\; \mathrm{BiometricOrIdentityBits}(r) = 0.
+    \label{eq:l2-non-panoptic}
+\end{equation}
+Toute image microgicielle ou tout schéma d'appareil important des symboles d'identification personnelle, de suivi optique facial ou de démarche, de diffusion audio brute ou de pointage d'effort du travailleur est rejeté à la compilation et par le chargeur d'amorçage sécurisé matériel Zephyr.
+\end{invariant}
+
+\section{Adjacence stricte des sept couches et répertoire des neuf démons}
+\label{sec:l2-strict-adjacency-daemons}
+
+La Couche~2 n'ouvre jamais de connecteur (\textit{socket}) directement vers la Couche~4 (\texttt{col-execd}), la Couche~5 (\texttt{col-kmsd}), la Couche~6 (\texttt{col-commonsd} / \texttt{col-gatewayd}) ou la Couche~7 (\texttt{col-adversaryd}). Toutes les transitions montantes et descendantes traversent des connecteurs de domaine Unix strictement adjacents (\texttt{AF\_UNIX} \texttt{SOCK\_SEQPACKET} avec vérification des justificatifs du noyau par \texttt{SO\_PEERCRED}) à l'intérieur du moteur d'exécution à neuf démons de La Pile Souveraine (Tableau~\ref{tab:l2-nine-daemon-roster}).
+
+\begin{table}[htbp]
+\centering
+\caption{Topologie canonique des neuf démons de La Pile Souveraine et frontières de connecteurs de la Couche~2 (v3.2).}
+\label{tab:l2-nine-daemon-roster}
+\footnotesize
+\begin{tabular}{@{}llllp{5.4cm}@{}}
+\toprule
+\textbf{Couche} & \textbf{Démon POSIX} & \textbf{Connecteur aval} & \textbf{Connecteur amont} & \textbf{Responsabilité cyber-physique principale} \\
+\midrule
+\textbf{C7} & \texttt{col-adversaryd} & \texttt{l6\_l7.sock} & DMZ VLAN 40 & Carapace juridique tripartite, arbitrage tarifaire municipal, suivi du tribut de pièces Stade~I et injecteur de pannes de chaos. \\
+\textbf{C6} & \texttt{col-gatewayd} & \texttt{l6\_gateway.sock} & TLS 1.3 \texttt{:8443} & Cadrage HTTP des lentilles (\textit{Garde-Manger}, \textit{Atelier}, \textit{Boulangerie}, \textit{Forge}, \textit{Enveloppe}) ; garde lecture seule \texttt{HTTP 405} sur C1--C5. \\
+\textbf{C6} & \texttt{col-commonsd} & \texttt{l5\_l6.sock} & \texttt{l6\_l7.sock} & Démon sémantique local : graphe ontologique JSON-LD, normalisateur SI de bordure, compilateur aval et décompilateur de différentiel sémantique. \\
+\textbf{C5} & \texttt{col-kmsd} & \texttt{l4\_l5.sock} & \texttt{l5\_l6.sock} & Noyau constitutionnel : $V_i(t) = 1 + R_i(t)$, Quatre Piliers, Hyperviseur de nœud enveloppant, jurisprudence à deux vitesses et filtrage ZK de la demande. \\
+\textbf{C4} & \texttt{col-execd} & \texttt{l3\_l4.sock} & \texttt{l4\_l5.sock} & Orchestrateur BPMN/WASM déterministe à $10\,\mathrm{Hz}$, cascade d'adaptation matérielle en 3 niveaux et moteur de franchise ouverte. \\
+\textbf{C4/3} & \texttt{col-swarmd} & \texttt{l3\_l4.sock} & IPC maillage pair & Simulateur d'essaim entier pur \texttt{SplitMix64}, routeur fédéré de blocages Niveau~3 et générateur de baux d'appétit de cohorte. \\
+\textbf{C3} & \texttt{col-storaged} & \texttt{l2\_l3.sock} / \texttt{l3\_l2.sock} & \texttt{l3\_l4.sock} & Registre vectoriel SI 64 bits (RocksDB + CRDT Automerge), $\lambda_{\mathrm{ERC}}$, \texttt{thermodynamicProof}, baux anonymes et gardiennage de rétrofit. \\
+\textbf{C2} & \texttt{col-telemetryd} & \texttt{l1\_l2.sock} & \texttt{l2\_l3.sock} / \texttt{l3\_l2.sock} & Membrane cyber-physique (\texttt{col-membraned}, \texttt{col-sensord}, \texttt{col-actuated}) : \texttt{HardwareAirgapFilter}, étiquettes 3 stades et interverrouillages $\mathbf{\Phi}$. \\
+\textbf{C2} & \texttt{col-meshd} & LoRa / Fibre / DTN & \texttt{l3\_l2.sock} & Transport par radio paquets Reticulum, fibre optique OS2 et messagerie véhiculaire DTN pour deltas CRDT et Bibliothèques souveraines. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Sur la grappe d'ordinateurs monocartes (\texttt{SBC}) du nœud principal (p. ex. Rockchip RK3588 ou hôte \texttt{x86\_64} récupéré), \texttt{col-telemetryd} orchestre trois processus ouvriers à privilèges séparés, cloisonnés par \texttt{systemd} et les capacités Linux :
+\begin{itemize}
+    \item \textbf{\texttt{col-membraned} (Arbitre central de la Membrane) :} Verrouillé en RAM physique via \texttt{mlockall(\allowbreak MCL\_CURRENT | MCL\_FUTURE)} sous priorité \texttt{SCHED\_FIFO}~80 (\texttt{CAP\_IPC\_LOCK}). Il gère les tampons circulaires en mémoire partagée UHAI alignés sur les lignes de cache, applique le filtre \texttt{HardwareAirgapFilter}, vérifie les pièces justificatives \texttt{Lease\_CID} de Couche~3 sur les ordres descendants \texttt{ActuationEnvelopeV1} et surveille le bail de battement de cœur inter-démons de $1\,000\,\mathrm{ms}$ sur \path{/run/collective/ipc/l3_l2.sock}.
+    \item \textbf{\texttt{col-sensord} (Agrégateur des bus afférents) :} Restreint à \texttt{DeviceAllow=/dev/ttyUSB* rw} et \texttt{spidev*}. Il interroge les bus isolés CAN-FD et RS-485 Modbus RTU, exécute le filtrage de Kalman en entiers, marque les trames avec les fanions de provenance matérielle (\texttt{0x02}, \texttt{0x04}, \texttt{0x08}) et coordonne l'agrégation Merkle par époque \texttt{BLAKE2b} à $1\,\mathrm{Hz}$ avec l'élément sécurisé \texttt{ATECC608A}.
+    \item \textbf{\texttt{col-actuated} (Superviseur d'interverrouillage efférent et PID) :} Restreint à \texttt{gpiochip*} et \texttt{pwmchip*}. Il évalue les cinq prédicats d'invariance physique $\mathbf{\Phi}$ avant d'exciter toute broche de sortie, exécute les boucles PID avec antiemballement par rétrocalcul et ramène les actionneurs en état de repos sûr dès l'expiration du bail ou lors d'une préemption de danger par voie rapide.
+\end{itemize}
+
+\section{La hiérarchie de microcontrôleurs en trois niveaux sous Zephyr RTOS}
+\label{sec:l2-zephyr-mcu-hierarchy}
+
+Les transducteurs physiques ne peuvent être raccordés directement à un processeur d'application Linux multitâche sans inviter la gigue d'ordonnancement du noyau et une panne catastrophique sur point unique. La Couche~2 distribue l'intelligence en bordure sur une \textbf{hiérarchie de microcontrôleurs en trois niveaux} (Tableau~\ref{tab:l2-mcu-taxonomy}), harmonisée sur l'ensemble des 25 Scénarios souverains.
+
+\begin{table}[htbp]
+\centering
+\caption{Taxonomie des microcontrôleurs en bordure à trois niveaux pour la Couche~2 sous Zephyr RTOS.}
+\label{tab:l2-mcu-taxonomy}
+\footnotesize
+\begin{tabular}{@{}p{2.3cm}p{2.8cm}p{3.4cm}p{5.2cm}@{}}
+\toprule
+\textbf{Niveau silicium} & \textbf{Composant de référence} & \textbf{Cœur, mémoire et horloges} & \textbf{Rôle cyber-physique en Couche~2} \\
+\midrule
+\textbf{Niveau 1 : Agrégateur temps réel} & STMicroelectronics \texttt{STM32H743ZIT6} \parencite{st_stm32h743} & ARM Cortex-M7 @ $480\,\mathrm{MHz}$ ; $2\,\mathrm{Mo}$ Flash ; $1\,\mathrm{Mo}$ SRAM ($128\,\mathrm{Ko}$ DTCM sans attente) ; $3 \times$ CAN 16 bits & Agrégation analogique rapide, arbitrage CAN-FD, régulation de micro-réseau \texttt{48V}~CC / $\pm 380\,\mathrm{V}$~HVDC, diagnostics FFT piézoélectriques de roulements et filtrage de Kalman en virgule fixe. \\
+\addlinespace[3pt]
+\textbf{Niveau 2 : Module distribué de biome} & Espressif \texttt{ESP32-S3-WROOM-1} / \texttt{ESP32-C6} (RISC-V) & Double Xtensa LX7 @ $240\,\mathrm{MHz}$ (ou RV32IMAC) ; $512\,\mathrm{Ko}$ SRAM ; $8\,\mathrm{Mo}$ Flash ; coprocesseur ULP ($< 10\,\mu\mathrm{A}$) & Matrices d'humidité du sol FDR en rhizosphère, intégrateurs d'Arrhenius de chaîne du froid (\textit{Garde-Manger}), moniteurs SPL de frontière (\texttt{cB}) du Nœud Enveloppant et cartes de rétrofit «~Droit de réparer~» Stade~II. \\
+\addlinespace[3pt]
+\textbf{Niveau 3 : Pont de récupération \& PIO} & Raspberry Pi \texttt{RP2040} / \texttt{RP2350} (ARM/Hazard3 RISC-V) & Double Cortex-M0+/M33 ou Hazard3 RISC-V @ $150\,\mathrm{MHz}$ ; $264\text{--}520\,\mathrm{Ko}$ SRAM ; $8\text{--}12\times$ machines d'état PIO & Décodage au cycle près des cales parasitaires de Couche~2 Stade~I : lecteurs optiques d'afficheurs 7 segments, encodeurs rotatifs en code Gray, chaînes 1-Wire et ports série patrimoniaux récupérés. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Exécution déterministe et cloisonnement MPU sous Zephyr RTOS}
+
+Les trousses de développement propriétaires des fabricants et les superboucles improvisées sur silicium nu sont proscrits en Couche~2. Chaque microcontrôleur exécute un microgiciel à code source ouvert bâti sur \textbf{Zephyr RTOS} \parencite{zephyr2024}, assurant trois garanties soutenues par le matériel :
+\begin{enumerate}
+    \item \textbf{Abstraction immuable par arbre de périphériques (\texttt{.dts}) :} Le multiplexage des broches, les canaux DMA, les arbres d'horloge SPI/I$^2$C et les lignes d'interruption sont liés de manière déclarative via \texttt{DEVICE\_DT\_GET}. Lors d'un choc d'approvisionnement en semi-conducteurs (\texttt{Scénario Upsilon}) ou d'un rétrofit «~Droit de réparer~» de Stade~II (\texttt{Scénario Pi}), les gardiens peuvent recompiler exactement le même code source de télémétrie et de PID d'un ARM Cortex-M7 vers un microcontrôleur ouvert \texttt{riscv64}/\texttt{rv32imac} en permutant simplement la surcouche d'arbre de périphériques de la carte.
+    \item \textbf{Bandes de priorité préemptives temps réel à 32 niveaux :} Les priorités coopératives non préemptibles ($0\text{--}4$) sont réservées aux déclenchements physiques de danger par voie rapide (comparateurs matériels de surintensité, coupures d'urgence d'inondation, ouverture de moraillon de cadenassage \texttt{LOTO} conforme \texttt{CNESST} / \texttt{CSA Z460}) avec une latence d'interruption pire cas $< 2\,\mu\mathrm{s}$. Les fils temps réel préemptibles ($5\text{--}15$) exécutent les gestionnaires de fin DMA des CAN, les filtres de Kalman en virgule fixe et le hachage Merkle \texttt{BLAKE2b}, tandis que le tramage de bus de terrain d'arrière-plan s'exécute dans les bandes de basse priorité ($16\text{--}31$).
+    \item \textbf{Partitions par unité de protection mémoire matérielle (\texttt{CONFIG\_USERSPACE=y}) :} La MPU ARM/RISC-V divise la SRAM en trois domaines de protection isolés :
+    \begin{itemize}
+        \item \textit{Domaine~0 (Noyau privilégié et bus cryptographique) :} Héberge le micronoyau Zephyr, les routines d'interruption de chien de garde et le pilote I$^2$C isolé à $400\,\mathrm{kHz}$ dialoguant avec le coprocesseur cryptographique \texttt{ATECC608A}. Les fils non privilégiés ne disposent d'aucun droit de lecture ni d'écriture dans le Domaine~0.
+        \item \textit{Domaine~1 (Conditionnement afférent et bassin de mise à zéro) :} Exécute la mise à l'échelle entière des CAN, le suivi d'innovation de Kalman et l'intégration acoustique PDM $I^2S$ en centibels. Les tampons audio PDM bruts sont mappés exclusivement à l'intérieur du bloc-notes du Domaine~1 et effacés immédiatement après le calcul de la valeur efficace (RMS).
+        \item \textit{Domaine~2 (Bac à sable du bus de terrain non fiable et de l'analyseur de cales Stade~I) :} Analyse les trames externes RS-485 Modbus RTU, les charges utiles CAN-FD et les cales protocolaires d'appareils récupérés de Stade~I. Encerclé par des pages de garde de pile MPU matérielles, tout paquet malformé ou débordement de tampon sur le fil d'un appareil récupéré déclenche immédiatement une faute matérielle \texttt{MemManage} qui redémarre le Domaine~2 en $< 500\,\mu\mathrm{s}$ sans perturber le maintien vital du Domaine~0 ni la télémétrie du Domaine~1.
+    \end{itemize}
+\end{enumerate}
+
+\section{Isolation galvanique et immunité des bus de terrain industriels}
+\label{sec:l2-galvanic-isolation}
+
+Dans un micro-réseau réel d'îlot montréalais (\texttt{Scénario Alpha}, \texttt{Scénario Thêta}) raccordé à l'entrée électrique \texttt{120V/240V 60 Hz} d'Hydro-Québec (normes \texttt{CSA C22.1} et \texttt{CCQ Chapitre V}) tout en alimentant un bus interne souverain en très basse tension de sécurité \texttt{48V CC TBTS} (\texttt{SELV}), la commutation d'un four à induction de $5\,\mathrm{kW}$ ou l'absorption d'une surtension orageuse ou de manœuvre hivernale induit des transitoires de mode commun ($\mathrm{d}V/\mathrm{d}t > 50\,000\,000\,\mathrm{mV/\mu s}$) et des élévations de potentiel de terre entre l'électronique de puissance et les boîtiers logiques. Un câblage conducteur direct détruit le silicium des microcontrôleurs et corrompt la télémétrie.
+
+La Couche~2 impose une \textbf{isolation galvanique complète} à travers chaque frontière physique de transducteur :
+\begin{itemize}
+    \item \textbf{Isolateurs numériques capacitifs ($2{,}5\,\mathrm{kV}_{\mathrm{RMS}}$) :} Toutes les lignes logiques SPI, UART et CAN-FD traversent une barrière diélectrique en silice via des isolateurs Texas Instruments \texttt{ISO7741} (tenue continue de $2{,}5\,\mathrm{kV}_{\mathrm{RMS}}$, tenue aux chocs de $5{,}0\,\mathrm{kV}_{\mathrm{RMS}}$ selon UL~1577 / CEI~60747-17 / \texttt{CSA C22.2}, immunité aux transitoires en mode commun $> 100\,\mathrm{kV/\mu s}$).
+    \item \textbf{Îlots d'alimentation CC-CC isolés ($3{,}0\,\mathrm{kV}_{\mathrm{CC}}$) :} Les étages d'entrée des capteurs sont alimentés par des convertisseurs CC-CC isolés Murata \texttt{NXE2}, coupant la masse des transducteurs de terrain (\texttt{ISO\_GND}) de la masse logique numérique (\texttt{DGND}).
+    \item \textbf{Dorsale industrielle CAN-FD (ISO 11898-1:2015) :} La télémétrie rapide intra-bâtiment et les capteurs de frontière du Nœud Enveloppant transitent par CAN-FD \parencite{iso11898_2015} via des contrôleurs Microchip \texttt{MCP2518FD} et des émetteurs-récepteurs isolés \texttt{TCAN1042} (phase d'arbitrage à $500\,\mathrm{kbps}$, phase de données à $2{,}0\,\mathrm{Mbps}$, CRC matériel sur 21 bits et arbitrage de priorité bit à bit non destructif où les trames de danger de voie rapide portent le préfixe d'ID CAN \texttt{0x001..0x01F}).
+    \item \textbf{Bus RS-485 Modbus RTU isolé à sécurité intégrée :} Les sondes de sol de la rhizosphère (\texttt{soil\_probe\_v1}), les cuves à induction (\texttt{culinary\_vessel\_v1}) et les onduleurs industriels existants se raccordent par des émetteurs-récepteurs semi-duplex Maxim \texttt{MAX14840E} (protection DES/ESD $\pm 35\,\mathrm{kV}$ avec polarisation de sécurité intégrée par résistances de tirage de $560\,\Omega$).
+\end{itemize}
+
+\section{Démarcation SITL strictement sortante et filtre de coupure d'air matérielle (\texttt{CCI-1}, \texttt{SBR-5})}
+\label{sec:l2-hardware-airgap-filter}
+
+Une correction architecturale cruciale ratifiée par le Conseil de l'Horizon dans le Livrable~\#2 (\texttt{CCI-1} et \texttt{SBR-5}) tranche la relation ontologique entre les établissements physiques (\texttt{Couche 1a}) et le banc d'essai de simulation logicielle en boucle (\texttt{SITL}) Oasis (\texttt{Couche 1b}).
+
+Les premières ébauches du volume principal décrivaient à tort une transition de phase «~Miroir Vivant~» dans laquelle Oasis devait ingérer en direct la télémétrie physique à $60\,\mathrm{Hz}$ de vrais logements via \path{/dev/shm/oasis_telemetry}. Ce modèle d'ingestion bidirectionnelle est \textbf{architecturalement proscrit} :
+\begin{enumerate}
+    \item \textbf{Oasis (\texttt{Couche 1b}) est strictement un producteur sortant de télémétrie simulée \texttt{0x01} :} Oasis est un banc d'essai C++20 autonome et une piste de rodage canari du Scénario~Zéro ($\ge 10\,000$ pas d'horloge déterministes). Il injecte de la télémétrie physique synthétique portant le fanion de provenance \texttt{QUALITY\_SIMULATED = 0x01} dans le tampon circulaire sans verrou UHAI afin que les véritables démons de La Pile Souveraine (\texttt{col-telemetryd} $\to$ \texttt{col-storaged} $\to$ \texttt{col-execd} $\to$ \texttt{col-kmsd} $\to$ \texttt{col-commonsd}) soient éprouvés face à des sécheresses simulées, des grands verglas sous $-25\,^\circ\mathrm{C}$ et des bris matériels. Oasis n'ingère jamais la télémétrie en direct de ménages physiques.
+    \item \textbf{Le filtre de coupure d'air matérielle dans \texttt{col-telemetryd} :} Inversement, sur un nœud physique, aucune trame de simulation synthétique (\texttt{0x01}) ne doit jamais pouvoir exciter de vrais MOSFET, électrovannes ou contacteurs haute tension. À l'intérieur de \path{src/daemons/col-telemetryd/airgap_filter.hpp}, le composant \texttt{HardwareAirgapFilter} inspecte le registre 8 bits \texttt{quality\_flags} de chaque trame entrante avant qu'un seul état ne puisse franchir les relais d'actionnement de la couche d'abstraction matérielle (\texttt{HAL}).
+\end{enumerate}
+
+Dans la version v3.2 du Conseil de l'Horizon, \texttt{HardwareAirgapFilter} est étendu afin de discriminer à la fois la coupure d'air SITL et les \textbf{fanions de provenance du parc matériel en trois stades} (Chapitres~\ref{ch:stage1-scavenged-shims} à~\ref{ch:stage3-open-spec-twins}), tels que formalisés au Listing~\ref{lst:l2-airgap-filter-v50}.
+
+\begin{lstlisting}[language=C++,caption={\texttt{HardwareAirgapFilter} durci v3.2 imposant l'isolement SITL \texttt{0x01} strictement sortant et la discrimination de provenance du parc matériel en 3 stades dans \texttt{col-telemetryd}.},label={lst:l2-airgap-filter-v50}]
+#pragma once
+#include <cstdint>
+#include <string_view>
+
+namespace collective::layer2 {
+
+// Fanions canoniques v3.2 / v5.0 de provenance UHAI et de qualite materielle
+inline constexpr uint8_t QUALITY_SIMULATED          = 0x01; // Couche 1b SITL Oasis (Rejet coupure d'air!)
+inline constexpr uint8_t QUALITY_OPEN_SPEC_NATIVE   = 0x02; // Stade III Specifications ouvertes natives (+/- 50 bp)
+inline constexpr uint8_t QUALITY_SCAVENGED_L7_SHIM  = 0x04; // Stade I Cale parasitaire C2 (+/- 1500 bp)
+inline constexpr uint8_t QUALITY_RETROFIT_HYBRID    = 0x08; // Stade II Droit de reparer (+/- 350 bp)
+
+enum class AirgapDecision : uint8_t {
+    ACCEPTED_STAGE3_OPEN_SPEC_NATIVE       = 0, // 0x02: Jumeau predictif complet, incertitude +/- 50 bp
+    ACCEPTED_STAGE2_RETROFIT_HYBRID        = 1, // 0x08: Retrofit MCU ouvert sur bati recupere
+    ACCEPTED_STAGE1_SCAVENGED_L7_SHIM      = 2, // 0x04: Cale pince CT/thermistance (forte incertitude)
+    DROPPED_SIMULATED_SECURITY_VIOLATION   = 3, // 0x01: Trame SITL Oasis exclue de la HAL physique
+    DROPPED_INVALID_FLAG                   = 4  // Octet de provenance inconnu ou corrompu
+};
+
+struct AirgapFilterStatsV50 {
+    uint64_t total_inspected{0};
+    uint64_t accepted_stage3_native{0};
+    uint64_t accepted_stage2_hybrid{0};
+    uint64_t accepted_stage1_shimmed{0};
+    uint64_t dropped_simulated{0};
+    uint64_t dropped_invalid{0};
+};
+
+class HardwareAirgapFilterV50 {
+public:
+    constexpr HardwareAirgapFilterV50() noexcept = default;
+
+    [[nodiscard]] constexpr AirgapDecision Evaluate(uint8_t quality_flag) noexcept {
+        stats_.total_inspected++;
+        switch (quality_flag) {
+            case QUALITY_OPEN_SPEC_NATIVE:
+                stats_.accepted_stage3_native++;
+                return AirgapDecision::ACCEPTED_STAGE3_OPEN_SPEC_NATIVE;
+            case QUALITY_RETROFIT_HYBRID:
+                stats_.accepted_stage2_hybrid++;
+                return AirgapDecision::ACCEPTED_STAGE2_RETROFIT_HYBRID;
+            case QUALITY_SCAVENGED_L7_SHIM:
+                stats_.accepted_stage1_shimmed++;
+                return AirgapDecision::ACCEPTED_STAGE1_SCAVENGED_L7_SHIM;
+            case QUALITY_SIMULATED:
+                stats_.dropped_simulated++;
+                return AirgapDecision::DROPPED_SIMULATED_SECURITY_VIOLATION;
+            default:
+                stats_.dropped_invalid++;
+                return AirgapDecision::DROPPED_INVALID_FLAG;
+        }
+    }
+
+    [[nodiscard]] constexpr bool IsAuthorizedForPhysicalHal(uint8_t quality_flag) noexcept {
+        const auto d = Evaluate(quality_flag);
+        return d == AirgapDecision::ACCEPTED_STAGE3_OPEN_SPEC_NATIVE ||
+               d == AirgapDecision::ACCEPTED_STAGE2_RETROFIT_HYBRID  ||
+               d == AirgapDecision::ACCEPTED_STAGE1_SCAVENGED_L7_SHIM;
+    }
+
+    [[nodiscard]] static constexpr int64_t DiagnosticUncertaintyBp(uint8_t quality_flag) noexcept {
+        switch (quality_flag) {
+            case QUALITY_OPEN_SPEC_NATIVE:  return 50;    // +/- 0,50 %
+            case QUALITY_RETROFIT_HYBRID:   return 350;   // +/- 3,50 %
+            case QUALITY_SCAVENGED_L7_SHIM: return 1'500; // +/- 15,00 %
+            default:                        return 10'000;
+        }
+    }
+
+    [[nodiscard]] constexpr const AirgapFilterStatsV50& GetStats() const noexcept { return stats_; }
+
+private:
+    AirgapFilterStatsV50 stats_{};
+};
+
+} // namespace collective::layer2
+\end{lstlisting}
+
+Par \texttt{HardwareAirgapFilterV50}, \texttt{col-telemetryd} garantit deux propriétés simultanées : premièrement, aucun paquet synthétique \texttt{0x01} issu d'un essai canari Oasis ne peut jamais fermer un relais physique sur le plancher de l'établissement ; deuxièmement, chaque échantillon physique authentique (\texttt{0x02}, \texttt{0x04}, \texttt{0x08}) porte avec exactitude sa bande d'incertitude métrologique ($\pm 50\,\mathrm{bp}$, $\pm 350\,\mathrm{bp}$ ou $\pm 1\,500\,\mathrm{bp}$) vers les Couches~3 et~4.

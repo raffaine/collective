@@ -1,0 +1,117 @@
+\documentclass[11pt,oneside]{book}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazilian]{babel}
+\AtBeginDocument{\shorthandoff{"}}
+\usepackage{tgpagella}
+\usepackage{tgcursor}
+\linespread{1.05}
+\usepackage{microtype}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{graphicx}
+\usepackage{geometry}
+\geometry{a4paper, margin=1in}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{csquotes}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+% --- Bloco de Segurança Unicode para pdflatex ---
+\DeclareUnicodeCharacter{202F}{\,}
+\DeclareUnicodeCharacter{00A0}{~}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{2013}{--}
+\DeclareUnicodeCharacter{2019}{'}
+\DeclareUnicodeCharacter{2018}{`}
+\DeclareUnicodeCharacter{201C}{``}
+\DeclareUnicodeCharacter{201D}{''}
+\DeclareUnicodeCharacter{00AB}{\guillemotleft}
+\DeclareUnicodeCharacter{00BB}{\guillemotright}
+\DeclareUnicodeCharacter{0153}{\oe}
+\DeclareUnicodeCharacter{0152}{\OE}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\ge}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{2194}{\ensuremath{\leftrightarrow}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{00B1}{\ensuremath{\pm}}
+\DeclareUnicodeCharacter{00B0}{\ensuremath{^\circ}}
+\DeclareUnicodeCharacter{00B5}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\neq}}
+\DeclareUnicodeCharacter{221E}{\ensuremath{\infty}}
+\DeclareUnicodeCharacter{2026}{\ldots}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{00B2}{\ensuremath{^2}}
+\DeclareUnicodeCharacter{00B3}{\ensuremath{^3}}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    citecolor=teal,
+    urlcolor=cyan,
+    pdfencoding=auto,
+    plainpages=false,
+    pdftitle={Camada 1: Fundamentos Físicos --- Simulação e Representações Rígidas para a Pilha Soberana},
+    pdfauthor={Agentes Arquitetos e Especialistas de Domínio},
+}
+
+% --- Definição de Epígrafe ---
+\newcommand{\epigraph}[2]{%
+  \begin{flushright}
+  \begin{minipage}{0.75\textwidth}
+    \raggedleft
+    \textit{#1} \\
+    \vspace{0.2em}
+    \textnormal{--- #2}
+  \end{minipage}
+  \end{flushright}
+  \vspace{1em}
+}
+
+\title{
+    \Huge \textbf{Camada 1: Fundamentos Físicos} \\
+    \vspace{0.5cm}
+    \Large Simulação e Representações Rígidas para a Pilha Soberana
+}
+\author{Agentes Arquitetos \& Especialistas de Domínio}
+\date{\today}
+
+\begin{document}
+
+\frontmatter
+\hypersetup{pageanchor=false}
+\maketitle
+\hypersetup{pageanchor=true}
+\tableofcontents
+
+\mainmatter
+\part{Fundamentos da Simulação Física}
+\include{chapters/01_introduction}
+\include{chapters/02_classical_mechanics}
+\include{chapters/03_electromagnetism}
+
+\part{Complexidade e Emergência}
+\include{chapters/04_thermodynamics}
+\include{chapters/05_quantum_mechanics}
+
+\part{Representações Rígidas e Implementação}
+\include{chapters/06_simulation_methods}
+\include{chapters/07_harnessing_layer1}
+\include{chapters/08_biophysics_chemistry}
+\include{chapters/09_psychology_behavior}
+\include{chapters/10_ecology_geospatial}
+\include{chapters/11_information_epistemology}
+\include{chapters/12_multiscale_legacy}
+
+\backmatter
+\cleardoublepage
+\phantomsection
+\renewcommand{\bibname}{Referências Bibliográficas}
+\addcontentsline{toc}{chapter}{Referências Bibliográficas}
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}

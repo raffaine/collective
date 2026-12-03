@@ -1,0 +1,38 @@
+\chapter{Cenário Qui (\texttt{SCN-CHI-PARAMEDIC}): Triagem Clínica Zero-LLM, Preempção de Prioridade~999 e Farmacopeia Aberta (\texttt{SUS} / Farmácias Vivas)}
+\label{app:scenario-chi}
+
+\section{Alcance em Modo Duplo na Camada 7 e Carapaça Jurídica Cooperativa}
+O Cenário Qui (\texttt{docs/scenarios/chi\_paramedic/bra/}, Onda~F, Estágio~1A $\to$ 3) entrega atendimento pré-hospitalar de bairro em \texttt{<180 s}, triagem clínica determinística livre de LLMs (bipe em \texttt{<500 ms}), atenção primária e manipulação farmacopeica genérica via HPLC/GC-MS (pureza $\ge 9{.}950\,\mathrm{bp}$).
+\begin{itemize}
+    \item \textbf{Modo de Alcance na Camada 7:} \textit{Modo Duplo (Escudo Defensivo de Clínica Comunitária / Socorro Solidário e Aquisição Transitória de Precursores de IFA)}. Adquire insumos farmacêuticos ativos (IFAs), suturas estéreis e reagentes diagnósticos conforme a Lista de Necessidades ratificada ($\Phi_t$), prestando $100\%$ do cuidado clínico gratuitamente (\texttt{AttemptTokenizeBaselineCare() == false}).
+    \item \textbf{Carapaça Jurídica Federal (Brasil):} Integração complementar ao \textbf{Sistema Único de Saúde (\texttt{SUS}, \texttt{Art.~196 CF/88} \parencite{brazil_cf88} e \texttt{Lei 8.080/1990})}, \textbf{Farmácias Vivas (\texttt{Portaria MS 886/2010}, \texttt{RENISUS} e \texttt{ANVISA RDC 18/2013})}, atenção psicossocial não-manicomial (\texttt{Lei 10.216/2001}), responsabilidade técnica de profissionais de saúde associados sob o conselho da categoria e proteção absoluta de prontuários sob a \texttt{LGPD (Lei 13.709/2018, Art.~11)} \parencite{brazil_lgpd2018} (\texttt{col-adversaryd} armazena zero prontuários clínicos).
+    \item \textbf{Instrumentos Estaduais e Municipais (São Paulo / SP):} Articulação com \textbf{UBS / CAPS III / SAMU 192 (SMS-SP)}, atuação de médicos, enfermeiros e farmacêuticos guardiões com registro ativo em \textbf{CRM-SP / COREN-SP / CRF-SP}, orientações sanitárias da \textbf{COVISA-SP} para manipulação limpa em sala controlada e abastecimento fitoterápico oriundo da botica do \texttt{Cenário Eta}.
+\end{itemize}
+
+\section{Vinculação Arquitetural do Conselho Horizon v3.2 (\texttt{D5}--\texttt{D8}, \texttt{CCI-1}--\texttt{CCI-6})}
+\begin{enumerate}
+    \item \textbf{Pertencimento ao Nó ($N_s = 8 \to 35$) e Quórum Clínico de Segurança Obrigatório:} Governado por socorristas, enfermeiros, médicos e químicos analíticos certificados via $V_{i,\mathrm{bp}}(t) = 10{.}000 + R_{i,\mathrm{bp}}(t)$ com quórum técnico rígido de segurança do Pilar~II/III ($R_{\min,\mathrm{safety}}$) e zero interferência de LLMs em árvores de decisão de triagem aguda.
+    \item \textbf{Preempção de Via Rápida Prioridade 999 e Bloqueios Rígidos Nível~3 (\texttt{CCI-4}, \texttt{CCI-5}):} Dentro dos \textbf{Hipervisores de Nó Envolvente} de edifício e de via, o despacho de trauma clínico detém o nível máximo de prioridade de preempção (\texttt{preemption\_priority\_tier = 999}), liberando instantaneamente concessões de elevador/corredor (\texttt{mm}) e força elétrica (\texttt{mW}). Inversamente, durante a síntese de reagentes ou insulina aberta, se os sensores de fluxo laminar saírem da Classe ISO~5 (\texttt{<3.520 partículas/m}$^3$) ou a pureza HPLC cair abaixo de $9{.}950\,\mathrm{bp}$ ($99{,}50\%$), a Camada~4 aciona um \textbf{Bloqueio Rígido de Restrição Real de Nível~3} intransponível.
+    \item \textbf{Lentes Primárias da Camada~6:} A \textbf{\textit{Lente A Despensa}} (partição médica de cadeia fria rastreando validades Arrhenius de sangue, insulina e vacinas em $275{.}150\text{--}279{.}150\,\mathrm{mK}$) e a \textbf{\textit{Lente A Oficina}} (ciclos de calibração de desfibrilador DEA, esterilização $F_0$ em autoclave e coluna HPLC).
+\end{enumerate}
+
+\section{Progressão da Frota de Hardware em 3 Estágios, BOM de Retrofit e Eliminação de Tributo}
+\begin{table}[htbp]
+\centering
+\caption{Cenário Qui (\texttt{SCN-CHI-PARAMEDIC}): Progressão da Frota de Hardware e Curva de Eliminação do Tributo Fiduciário}
+\label{tab:app22-chi-hardware}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llllr@{}}
+\toprule
+\textbf{Estágio da Frota} & \textbf{Frota Clínica, de Cadeia Fria e Analítica} & \textbf{Proveniência L2 e Telemetria} & \textbf{BOM do Kit de Retrofit \textit{Right-to-Repair} Estágio II} & \textbf{Tributo L7 Anual} \\
+\midrule
+\textbf{Estágio I:} Resgatado L7 & Bombas de infusão hospitalares, autoclaves e HPLC usados com DRM & \texttt{0x04} (Bloqueios por chave de serviço do fabricante, baterias proprietárias caras) & Registrador de cadeia fria PT1000 externo + derivação serial do cromatograma & $165{.}000\,\text{centavos/ano}$ \\
+\textbf{Estágio II:} Híbrido R2R & Vaso da autoclave e bomba HPLC mantidos + controlador de ensaio STM32H7 aberto & \texttt{0x08} (ADC UV-Vis 24 bits direto + esterilização Bigelow $F_0$ verificada) & ADC cromatográfico STM32H7 aberto + banco UPS médico 48V & $19{.}000\,\text{centavos/ano}$ \\
+\textbf{Estágio III:} Espec. Aberta & Autoclave a vapor nativa aberta, bomba de seringa aberta e pager LoRa & \texttt{0x02} (Troca preditiva da gaxeta de silicone da porta e válvula em 5 min) & Vaso de pressão inox 316L do \texttt{Cenário Teta} + bandejas Gastronorm & $0\,\text{centavos/ano}$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\textbf{Gatilho de Ruptura ($D_{\mathrm{clinical},t} \le 400\,\mathrm{bp}$):} Atingido quando $100\%$ da atenção primária, estabilização de trauma, esterilização e os 40 medicamentos genéricos/fitoterápicos essenciais são manipulados e ensaiados na federação regional.

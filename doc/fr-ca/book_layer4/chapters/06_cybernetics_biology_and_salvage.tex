@@ -1,0 +1,425 @@
+\chapter{Cybernétique de la matière vivante~: enveloppes d'actionnement, phénologie et sagas de récupération}
+\label{ch:cybernetics-salvage}
+
+\epigraph{«~La matière-énergie entre dans le processus économique dans un état de basse entropie et en ressort dans un état de haute entropie~; aucune équation mécanique ne peut inverser le sens d'une transformation vivante ou thermique.~»}{\textsc{Nicholas Georgescu-Roegen}, \textit{The Entropy Law and the Economic Process} (1971)}
+
+Un moteur de flux infonuagique orchestre des symboles qui obéissent à une algèbre réversible. Si un microservice de réservation aérienne plante en pleine transaction, l'annulation d'une ligne PostgreSQL ramène l'univers du discours à un état indiscernable de celui qui précédait la transaction \parencite{garciamolina1987sagas}. Un orchestrateur souverain ancré dans la terre, le bouillon, le bois d'œuvre, le bronze en fusion et les cultures microbiennes ne jouit d'aucun luxe semblable. La matière physique et biologique évolue en continu entre les tics discrets de l'orchestrateur, intègre de manière non linéaire son histoire thermique et radiative et obéit au deuxième principe de la thermodynamique \parencite{georgescu1971,odum1971}. On ne peut ni décuire une soupe aux pois jaunes, ni déverser à rebours une coulée de bronze figée à froid, ni réparer par un \texttt{ROLLBACK} de base de données la lyse cellulaire de méristèmes de pois foudroyés par un gel printanier.
+
+Parallèlement, tenter de transformer la Couche~4 (\texttt{col-execd}) en solveur temps réel dur d'équations différentielles continues ou en manipulateur brut de broches GPIO détruirait sa simplicité déterministe et violerait l'ingénierie de sécurité fonctionnelle \parencite{iec61508,astrom2008feedback}. Un processus POSIX en espace utilisateur exécutant du code octogonal Wasmtime à $10\,\mathrm{Hz}$ (tics de $100\,\mathrm{ms}$) est un \emph{coordinateur cybernétique de supervision} ---~les Systèmes~2 et~3 du Modèle du Système Viable de Beer \parencite{beer1972,cannon1932}~--- jamais une boucle proportionnelle-intégrale-dérivée (\texttt{PID}) à $1\,\mathrm{kHz}$ ni un pilote de grille MOSFET. Ce chapitre établit les trois passerelles fondamentales grâce auxquelles une chorégraphie entière discrète à $10\,\mathrm{Hz}$ gouverne en toute sécurité la matière vivante et thermodynamique~: (1)~les contrats \texttt{ActuationEnvelopeV1} loués matériellement et appliqués de façon autonome sur les microcontrôleurs de Couche~2, (2)~la phénologie biologique photothermique et la létalité de Bigelow ($F_0$) en entiers quadratiques par morceaux, et (3)~le modèle de saga à deux régimes pivotant sur l'instant d'actionnement physique ($t_{\mathrm{actuate}}$) pour conserver $10\,000\,\mathrm{bp}$ de masse en milligrammes à travers des sagas physiques de récupération vers l'avant.
+
+\section{Contrats \texttt{ActuationEnvelopeV1} loués matériellement et réflexes en bordure}
+\label{sec:actuation-envelope-reflexes}
+
+Dans les piles domotiques naïves, un script de haut niveau ouvre une vanne d'eau ou alimente un élément chauffant de $2{,}4\,\mathrm{kW}$ en écrivant un registre booléen non gardé (\texttt{valve\_open = 1} ou \texttt{heater\_on = true}) sur un bus série, avec l'intention d'écrire \texttt{0} lorsqu'une interrogation ultérieure constatera l'humidité ou la température cible. Lors de notre audit des premières définitions de flux d'Oasis (Plafond du Conseil~\#3), nous avons relevé à quel point l'actionnement booléen brut devient dangereux sous injection de pannes~: si \texttt{col-execd} fige, si un tampon de socket UNIX sature ou si un câble est débranché alors que \texttt{valve\_open == 1}, une citerne peut se vider entièrement dans une zone racinaire gorgée d'eau (\texttt{moisture\_vwc\_bp >= 9200}) ou une marmite à sec peut grimper jusqu'à la brûlure de l'élément (\texttt{kMaxDryVesselSafetyTempMk = 523150 mK}).
+
+De plus, la stabilisation physique à haute fréquence ---~telle la modulation par largeur d'impulsion (\texttt{PWM}) à $1\,\mathrm{kHz}$ d'une bobine à induction, l'amorçage de triac au passage par zéro ou le déclenchement d'un disjoncteur de surintensité~--- exige un déterminisme d'interruption à la microseconde qu'un espace utilisateur Linux non temps réel ne peut garantir \parencite{liu1973scheduling,zephyr2024}. La Couche~4 résout ces deux périls en interdisant strictement les écritures GPIO brutes ou booléennes ouvertes. À la place, \texttt{col-execd} délivre des \textbf{enveloppes d'actionnement de supervision} bornées et louées dans le temps, acheminées via la Couche~3 vers les microcontrôleurs de terrain sous Zephyr RTOS en Couche~2 \parencite{zephyr2024}.
+
+\subsection{Contrat mémoire exact sur 64~octets de \texttt{ActuationEnvelopeV1}}
+
+Toute commande d'actionnement physique transitant de \texttt{col-execd} par \texttt{l3\_l4.sock} vers la Couche~2 respecte la trame binaire \texttt{ActuationEnvelopeV1} de $64$~octets alignée sur ligne de cache illustrée au listing~\ref{lst:actuation-envelope-v1}.
+
+\begin{lstlisting}[language=C++, label={lst:actuation-envelope-v1}, caption={Contrat exact sur 64~octets \texttt{ActuationEnvelopeV1} loué matériellement et appliqué par le RTOS de Couche~2.}]
+struct alignas(64) ActuationEnvelopeV1 {
+    uint64_t fencing_token{0ULL};        // [0..7]   Jeton monotone d'epoque de bail L3
+    uint64_t issued_hlc{0ULL};           // [8..15]  Horodatage HLC d'emission
+    uint32_t target_pin_id{0U};          // [16..19] ID canonique d'actionneur UHAI L2
+    uint32_t lease_ttl_ms{5000U};        // [20..23] Horizon d'expiration autonome L2 (ms)
+    int32_t  setpoint_low{0};            // [24..27] Seuil bas Schmitt (mK, bp, ou mL)
+    int32_t  setpoint_high{0};           // [28..31] Seuil haut Schmitt (mK, bp, ou mL)
+    uint32_t deadband{0U};               // [32..35] Marge d'hysteresis anti-battement
+    uint32_t dose_cap_units{0U};         // [36..39] Plafond cumulatif dur (mL ou mJ)
+    uint16_t max_duty_bp{10000U};        // [40..41] Plafond PWM / puissance [0..10000] bp
+    uint16_t safe_fallback_state{0U};    // [42..43] Niveau de repli sur (0=FERME/ARRET)
+    uint32_t workflow_instance_id{0U};   // [44..47] ID d'instance pour piste d'audit
+    uint8_t  control_mode{0U};           // [48]     0=PARK, 1=HYSTERESIS, 2=DOSE_CAP
+    uint8_t  provenance_req_mask{0x20U}; // [49]     Racine capteur L2 requise (ATECC608A)
+    uint16_t crc16_ccitt{0U};            // [50..51] Somme de controle d'integrite trame
+    uint8_t  reserved_pad[12]{};         // [52..63] Remplissage a zero explicite a 64 octets
+};
+static_assert(sizeof(ActuationEnvelopeV1) == 64, "ActuationEnvelopeV1 must be 64 bytes.");
+static_assert(alignof(ActuationEnvelopeV1) == 64, "Envelope must be cache-line aligned.");
+\end{lstlisting}
+
+Chaque champ de \texttt{ActuationEnvelopeV1} joue un rôle cybernétique et sécuritaire distinct~:
+
+\begin{itemize}
+    \item \textbf{Escrime monotone (\texttt{fencing\_token})~:} Dérivée du compteur séquentiel \texttt{L3ResourceLeaseLock} de Couche~3 \parencite{kleppmann2017designing}. Le pilote Zephyr de Couche~2 mémorise \texttt{max\_seen\_fencing\_token} par broche d'actionneur et rejette immédiatement toute trame retardée ou rejouée dont $\texttt{fencing\_token} < \texttt{max\_seen\_fencing\_token}$, rendant physiquement impossible l'actionnement par un processus zombie.
+    \item \textbf{Hystérésis de Schmitt et écrêtage de rapport cyclique (\texttt{setpoint\_low}, \texttt{setpoint\_high}, \texttt{deadband}, \texttt{max\_duty\_bp})~:} Plutôt que de commuter un relais dix fois par seconde via IPC, la Couche~2 exécute localement une boucle réflexe fermée à $100\,\mathrm{Hz}\text{--}1\,\mathrm{kHz}$ dans la plage $[\texttt{setpoint\_low} - \texttt{deadband},\; \texttt{setpoint\_high} + \texttt{deadband}]$, plafonnée à $\texttt{max\_duty\_bp} \in [0, 10\,000]$ (permettant au délestage solaire non interruptif de limiter la puissance de chauffe à $4\,300\,\mathrm{bp}$ sans modifier les consignes thermiques).
+    \item \textbf{Expiration autonome dure du bail (\texttt{lease\_ttl\_ms}, \texttt{safe\_fallback\_state})~:} À la réception d'une enveloppe, le microcontrôleur de Couche~2 arme un compte à rebours chien de garde matériel pour \texttt{lease\_ttl\_ms} (typiquement $2\,000\text{--}10\,000\,\mathrm{ms}$). Les flux actifs de Couche~4 renouvellent le bail périodiquement avant la moitié du TTL~; si \texttt{col-execd} plante, reçoit \texttt{SIGKILL} ou perd l'alimentation du bus, la minuterie de Couche~2 expire et ramène directement l'actionneur à \texttt{safe\_fallback\_state} (fermeture des électrovannes d'irrigation, mise hors tension des bobines à induction et ouverture des clapets de décompression sûrs) en moins de $1\,\mathrm{ms}$.
+\end{itemize}
+
+\begin{invariant}[Mise en sécurité autonome de Couche~2 sous panne de l'orchestrateur]
+\label{inv:l2-safe-parking}
+Pour tout actionneur physique piloté par \texttt{ActuationEnvelopeV1}, l'apport total non commandé d'énergie ou de fluide suivant un plantage, blocage ou sectionnement IPC arbitraire de \texttt{col-execd} à l'instant $t_{\mathrm{fault}}$ est strictement majoré par $\min\bigl(\texttt{dose\_cap\_units},\; P_{\max} \cdot (\texttt{max\_duty\_bp}/10\,000) \cdot \texttt{lease\_ttl\_ms}\bigr)$, après quoi le matériel entre de façon déterministe en \texttt{safe\_fallback\_state} sans aucune intervention de la Couche~4.
+\end{invariant}
+
+\subsection{Réveils déclenchés sur front par \texttt{L3WatchSubscription} et changement de modalité}
+
+Dans le sens ascendant de la télémétrie, \texttt{col-execd} ne scrute jamais activement les transducteurs physiques à chaque tic de $100\,\mathrm{ms}$. À la place, lorsqu'un jeton BPMN atteint un \texttt{IntermediateCatchEvent} ou arme un sous-processus événementiel frontière, il enregistre une \texttt{L3WatchSubscription} sur \texttt{l3\_l4.sock} ciblant des registres de schéma canoniques~: \texttt{soil\_probe\_v1} (humidité racinaire \texttt{moisture\_vwc\_bp} et température \texttt{soil\_temp\_mk}), \texttt{irrigation\_valve\_v1} (\texttt{valve\_open} et débit cumulé en millilitres), \texttt{culinary\_vessel\_v1} (\texttt{core\_temp\_mk}, \texttt{liquid\_volume\_ml} et \texttt{lethality\_equivalent\_ms}), et \texttt{enclosure\_env\_v1} (température ambiante, humidité relative et particules fines \texttt{AQI}). \texttt{col-storaged} évalue les mises à jour entrantes du tampon circulaire de \texttt{col-telemetryd} par rapport aux franchissements de seuils enregistrés et ne réveille \texttt{col-execd} que sur transition de plage.
+
+Que se passe-t-il si un ménage amorçant en Phase~1A sur une ruelle verte montréalaise n'a pas encore câblé de sonde diélectrique FDR dans sa planche surélevée de pois~? Plutôt que d'inventer des lectures de capteurs factices, \texttt{VirtualPinBus} renvoie \texttt{DENIED\_NO\_L2\_SENSOR}, et \texttt{col-execd} sélectionne proprement la modalité BPMN \texttt{MANUAL\_HUMAN\_OBSERVATION} (\texttt{wf.garden.irrigate\_and\_weed\_manual}), planifiant de calmes vérifications humaines périodiques du sol au doigt (\texttt{WAITING\_TIMER}) attestées par des observations signées du gardien. Dès l'instant où \texttt{soil\_probe\_v1} et \texttt{irrigation\_valve\_v1} entrent en ligne avec provenance matérielle \texttt{ATECC608A} \parencite{microchip_atecc608a}, le flux bascule sans heurt vers \texttt{AUTOMATED\_L2\_EXECUTION} (\texttt{wf.garden.irrigate\_l2\_automated}) sans perdre l'état de la cohorte culturale.
+
+\section{Temps biologique contre temps d'horloge murale}
+\label{sec:biological-vs-wallclock}
+
+Lors de la révision par le Conseil de spécialistes (Plafond~\#3), deux défauts subtils de modélisation biologique ont été découverts dans le premier prototype~: d'abord, \texttt{L4WorkflowInstance} exécutait un estimateur de sol fantôme en Couche~4 régi par une durée murale fixe \texttt{maturity\_sim\_seconds}, divergeant des \texttt{SoilCellRegisters} physiques de la Couche~1b~; ensuite, \texttt{thermal\_vessel.hpp} accumulait les secondes de pasteurisation de manière monotone sans remise à zéro lorsqu'une marmite refroidissait dans la zone de danger bactérien. Les cellules vivantes et les spores bactériennes ne lisent pas les horloges murales ---~elles répondent à des intégrales thermodynamiques continues.
+
+\subsection{Degrés-jours photothermiques (\texttt{thermal\_time\_mks}) et humidité rhizosphérique}
+
+Dans l'architecture ratifiée, la Couche~4 ne contient \emph{zéro} solveur biologique~; elle s'abonne strictement à l'état rhizosphérique physique ou simulé dans \texttt{soil\_physics.hpp}. Plutôt que de déclarer une culture de pois mûre après un minuteur mural fixe de $43\,200\,\mathrm{s}$ indépendamment d'un printemps frais ou d'un ciel couvert sur le Saint-Laurent, la progression phénologique intègre le temps biologique photothermique (\texttt{thermal\_time\_mks}, mesuré en millikelvins-secondes entiers $\mathrm{mK\cdot s}$ au-dessus de la température de base du cultivar $T_{\mathrm{base}} = \texttt{min\_growth\_temp\_mk}$, par exemple $277\,150\,\mathrm{mK} = 4{,}00\,^\circ\mathrm{C}$ pour \emph{Pisum sativum})~:
+\begin{equation}
+\label{eq:photo-thermal-mks}
+\Delta \Theta_{\mathrm{mks}} = \left\lfloor
+\frac{\Delta T_{\mathrm{eff,mk}}(T_{\mathrm{soil}}) \cdot \Phi_{\mathrm{PAR,bp}} \cdot \Phi_{\mathrm{VWC,bp}}(\theta) \cdot \Phi_{\mathrm{NPK,bp}}}{10^{12}}
+\cdot \Delta t_{\mathrm{s}}
+\right\rfloor,
+\end{equation}
+où $\Delta T_{\mathrm{eff,mk}}$ monte linéairement jusqu'au plateau optimal $[288\,150,\, 301\,150]\,\mathrm{mK}$ et s'atténue jusqu'à zéro au plafond de stress thermique $313\,150\,\mathrm{mK}$ ($40{,}0\,^\circ\mathrm{C}$), $\Phi_{\mathrm{PAR,bp}} \in [0, 10\,000]$ saisit le rayonnement photosynthétiquement actif, et des accumulateurs euclidiens de reste (\texttt{growth\_sub\_accum}, \texttt{moisture\_sub\_accum}, \texttt{nitrogen\_sub\_accum}) préservent les restes sous-unitaires afin que $\Delta t_{\mathrm{s}} = 1\,\mathrm{s}$ et $\Delta t_{\mathrm{s}} = 60\,\mathrm{s}$ produisent des trajectoires rigoureusement identiques.
+
+La teneur volumique en eau de la zone racinaire (\texttt{moisture\_vwc\_bp} $\in [0, 10\,000]\,\mathrm{bp}$) se couple directement à la régénération du carbone du sol. L'incorporation de biochar de pyrolyse et de compost thermophile (\texttt{AmendSoilWithBiochar}, \texttt{AmendSoilWithCompost}) augmente \texttt{organic\_carbon\_bp}, élevant la capacité au champ de type Terra Preta (\texttt{ComputeSoilFieldCapacityBp}) linéairement de $2\,500\,\mathrm{bp}$ ($25{,}0\,\%$ VWC en sol minéral non amendé) jusqu'à $4\,800\,\mathrm{bp}$ ($48{,}0\,\%$ VWC), réduisant l'évaporation jusqu'à $55\,\%$ par capillarité microporeuse, allongeant la constante de temps de relaxation thermique $\tau_{\mathrm{soil}} \in [3\,600,\, 18\,000]\,\mathrm{s}$ contre les gels soudains printaniers et les froids polaires québécois à $-25\,^\circ\mathrm{C}$, tout en soutenant la fixation symbiotique d'azote par \emph{Rhizobium leguminosarum} (\texttt{+1 ppm} de $\mathrm{N}$ minéral par $600\,\mathrm{s}$ à chaleur optimale lorsque \texttt{is\_legume\_fixing\_n == 1}).
+
+\subsection{Intégrale continue de stress cellulaire (\texttt{necrosis\_damage\_bp})}
+
+Lorsque le sol gèle ou se dessèche, la croissance ne se contente pas de faire une pause innocente jusqu'au mois suivant~: les tissus vivants accumulent une nécrose cellulaire irréversible. Les Couches~1b et~2 intègrent donc un registre monotone de stress $\texttt{necrosis\_damage\_bp} \in [0, 10\,000]\,\mathrm{bp}$ gouverné par quatre régimes de danger physiologique~:
+
+\begin{enumerate}
+    \item \textbf{Anoxie racinaire (\texttt{moisture\_vwc\_bp >= 9200 bp})~:} Les pores saturés d'eau privent les racines de $\mathrm{O_2}$ dissous et favorisent la pourriture des racines à \emph{Pythium}.
+    \item \textbf{Dessiccation de flétrissement permanent (\texttt{moisture\_vwc\_bp <= 600 bp})~:} La cavitation du xylème effondre la turgescence des stipules foliaires au-delà de toute réhydratation possible.
+    \item \textbf{Lyse intracellulaire par le gel (\texttt{soil\_temp\_mk < 273150 mK})~:} La nucléation de cristaux de glace sous zéro rompt les membranes des cellules méristématiques non endurcies.
+    \item \textbf{Échaudure protéique par la chaleur (\texttt{soil\_temp\_mk > 313150 mK})~:} Des températures supra-optimales du sol et du couvert dénaturent la Rubisco et font avorter la floraison des légumineuses.
+\end{enumerate}
+
+Dès que $\texttt{necrosis\_damage\_bp}$ franchit un seuil frontière interruptif (canoniquement $6\,500\,\mathrm{bp}$), \texttt{col-storaged} émet un événement conditionnel interruptif vers \texttt{col-execd}, interrompant immédiatement le flux de culture condamné plutôt que de gaspiller des semaines d'eau de citerne rare sur des plants morts, et basculant vers la récupération phytosanitaire de la biomasse.
+
+\subsection{Létalité thermique de Bigelow ($F_0$) en entiers quadratiques par morceaux et règle de remise à zéro en zone de danger}
+
+La salubrité alimentaire thermique et la stérilisation des bioprocédés obéissent à la cinétique logarithmique de destruction microbienne du premier ordre établie par \textcite{bigelow1921thermal}. Le taux instantané de létalité relatif à une température de référence $T_{\mathrm{ref}}$ avec constante de résistance thermique $z$ (l'écart de température requis pour diviser par dix le temps de réduction décimale $D$) s'écrit~:
+\begin{equation}
+\label{eq:bigelow-exact}
+L(T) = 10^{(T - T_{\mathrm{ref}}) / z}.
+\end{equation}
+Évaluer $\texttt{pow}(10.0, \dots)$ via \texttt{libm} IEEE-754 à l'intérieur d'un prédicat de flux de travail est interdit dans \texttt{col-execd}, car les approximations transcendantes en virgule flottante varient dans leurs bits de poids faible selon les bibliothèques standard C et les microarchitectures de processeur. À la place, la Pile Souveraine évalue la létalité de Bigelow dans deux régimes biologiques canoniques par \textbf{découpage exact par décade entière et interpolation quadratique par morceaux}~:
+
+\begin{itemize}
+    \item \textbf{Pasteurisation végétative en marmite ouverte (\texttt{thermal\_vessel.hpp})~:} Cible \emph{Salmonella}, \emph{Listeria} et les pathogènes végétatifs dans les soupes aux pois jaunes mijotées à pression atmosphérique à $T_{\mathrm{pasteur}} = 347\,150\,\mathrm{mK}$ ($74{,}00\,^\circ\mathrm{C}$) et $z_{\mathrm{veg}} = 5\,000\,\mathrm{mK}$ ($5{,}0\,^\circ\mathrm{C}$), exigeant un maintien équivalent cumulatif $\ge 120\,\mathrm{s}$ ($120\,000\,\mathrm{ms}_{\mathrm{eq}}$).
+    \item \textbf{Stérilisation des spores en autoclave sous pression ($F_0$)~:} Cible les spores protéolytiques de \emph{Clostridium botulinum} dans les bocaux peu acides ($\mathrm{mpH} \ge 4\,600$) destinés aux caveaux de cuisine collective et aux autoclaves médicaux, avec la température de référence canonique $T_{\mathrm{ref}} = 394\,260\,\mathrm{mK}$ ($121{,}11\,^\circ\mathrm{C}$ / $250\,^\circ\mathrm{F}$) et $z = 10\,000\,\mathrm{mK}$ ($10{,}0\,^\circ\mathrm{C}$).
+\end{itemize}
+
+Pour l'intégration de $F_0$ à partir du seuil d'apparition létal $T_{\mathrm{onset}} = T_{\mathrm{ref}} - 2z = 374\,260\,\mathrm{mK}$ ($101{,}11\,^\circ\mathrm{C}$, où $L = 10^{-2}$), posons $u = T - T_{\mathrm{onset}}$, l'indice de décade $d = \min(4, \lfloor u / z \rfloor)$ et le reste intradécade $r = u \bmod z \in [0, 10\,000)$. Sur $r \in [0, z]$, le polynôme entier $Q(r) = 1\,000 + \lfloor 800 r / z \rfloor + \lfloor 8\,200 r^2 / z^2 \rfloor$ projette $[0, z] \to [1\,000, 10\,000]$ de manière lisse, monotone et sans aucune instruction en virgule flottante~!
+
+Fait déterminant, le Conseil a également ratifié la \textbf{règle de remise à zéro non monotone en zone de danger}~: si un récipient culinaire non scellé refroidit sous $327\,000\,\mathrm{mK}$ ($53{,}85\,^\circ\mathrm{C}$), pénétrant dans la zone d'incubation bactérienne thermophile et mésophile, tout maintien de pasteurisation végétative incomplet (\texttt{pasteurization\_hold\_s}, \texttt{lethality\_equivalent\_ms}) \textbf{doit être remis à zéro}. Pire encore, si le séjour cumulatif sous $327\,000\,\mathrm{mK}$ (et au-dessus du plafond de réfrigération de $277\,150\,\mathrm{mK}$) dépasse $7\,200\,\mathrm{s}$ ($2\,\mathrm{h}$), le réchauffage à ébullition est strictement proscrit~: les entérotoxines thermostables synthétisées par \emph{Staphylococcus aureus} ou \emph{Bacillus cereus} survivent à une ébullition à $373\,150\,\mathrm{mK}$, déclenchant une condamnation interruptive immédiate vers la récupération non alimentaire~!
+
+\begin{lstlisting}[language=C++, caption={Taux de Bigelow $F_0$ sans flottant quadratique par morceaux et remise à zéro non monotone en zone de danger.}]
+inline constexpr uint32_t kDangerZoneUpperMk = 327000U; // Plafond incubation 53.85 C
+inline constexpr uint32_t kF0ReferenceTempMk = 394260U; // Reference botulinum 121.11 C
+inline constexpr uint32_t kF0ZValueMk        = 10000U;  // Pente z par decade 10.00 C
+inline constexpr uint32_t kF0OnsetTempMk     = kF0ReferenceTempMk - (2U * kF0ZValueMk);
+
+// Retourne les microsecondes equivalentes F_0 accumulees par seconde reelle de maintien :
+// A 374 260 mK : 10 000 us/s (0.01x) ; a 394 260 mK : 1 000 000 us/s (1.00x).
+[[nodiscard]] constexpr uint64_t ComputeBigelowF0RateUsPerSec(uint32_t temp_mk) noexcept {
+    if (temp_mk < kF0OnsetTempMk) {
+        return 0ULL;
+    }
+    const uint32_t over_mk = temp_mk - kF0OnsetTempMk;
+    const uint32_t decades = (over_mk / kF0ZValueMk > 4U) ? 4U : (over_mk / kF0ZValueMk);
+    const uint64_t r       = (decades >= 4U) ? 0ULL : static_cast<uint64_t>(over_mk % kF0ZValueMk);
+
+    uint64_t mult = 10ULL; // 10 * 1000 = 10 000 us/s a -2 decades (374.26 K)
+    for (uint32_t d = 0U; d < decades; ++d) {
+        mult *= 10ULL;
+    }
+    const uint64_t quad = 1000ULL + ((800ULL * r) / 10000ULL)
+                                  + ((8200ULL * r * r) / 100000000ULL);
+    return mult * quad;
+}
+
+inline void StepCulinarySafetyGate(
+    uint32_t core_temp_mk,
+    uint32_t dt_s,
+    uint8_t  vessel_hermetically_sealed,
+    uint32_t& vegetative_hold_s,
+    uint32_t& danger_zone_dwell_s,
+    uint8_t&  condemned_enterotoxin_risk
+) noexcept {
+    if (core_temp_mk < kDangerZoneUpperMk && core_temp_mk > 277150U) {
+        if (vessel_hermetically_sealed == 0U) {
+            vegetative_hold_s = 0U; // Remise a zero non monotone sur chute en zone danger
+        }
+        danger_zone_dwell_s += dt_s;
+        if (danger_zone_dwell_s > 7200U) {
+            condemned_enterotoxin_risk = 1U; // Condamnation irreversible pour toxine > 2 h
+        }
+    }
+}
+\end{lstlisting}
+
+\section{Entropie irréversible et modèle de saga à deux régimes}
+\label{sec:two-regime-salvage-sagas}
+
+Qu'advient-il lorsqu'un flux de travail doit avorter en plein vol ---~parce qu'un délestage solaire prive un four à induction, qu'une bourrasque de neige ou un gel tardif de mai saisit une planche de pois, ou qu'une panne de courant laisse une marmite de soupe tiédir dans la zone de danger pendant trois heures~? En théorie des bases de données distribuées, \textcite{garciamolina1987sagas} ont défini une \emph{Saga} comme une séquence de transactions locales $T_1, T_2, \dots, T_n$ jumelées à des transactions compensatoires arrière $C_1, C_2, \dots, C_{n-1}$ de sorte que l'exécution de $T_1, \dots, T_k, C_k, \dots, C_1$ efface sémantiquement l'exécution partielle.
+
+En orchestration cyber-physique, la compensation arrière frappe un mur thermodynamique dur à l'instant exact d'horloge logique hybride $t_{\mathrm{actuate}}$ où la première enveloppe d'actionnement physique s'ouvre ou où la main humaine transforme la matière. La Couche~4 formalise cette asymétrie comme le \textbf{modèle de saga à deux régimes}~:
+
+\begin{definition}[L'horizon thermodynamique d'actionnement ($t_{\mathrm{actuate}}$)]
+\label{def:two-regime-saga}
+Toute instance de flux BPMN $W$ partitionne sa ligne temporelle d'exécution à l'horizon physique irréversible $t_{\mathrm{actuate}}$~:
+\begin{enumerate}
+    \item \textbf{Régime~1 ($t < t_{\mathrm{actuate}}$, séquestre numérique pré-actionnement)~:} Le flux ne détient que des réservations informationnelles ---~verrous d'inventaire de Couche~3 (\texttt{L3\_QUERY\_AND\_LOCK\_INVENTORY}), baux de station ordonnés (\texttt{L3ResourceLeaseLock}) et \texttt{HTLC} maillés non révélés. Zéro atome physique n'a été mélangé, chauffé, coupé ou déplacé. L'abandon à $t < t_{\mathrm{actuate}}$ exécute une \emph{annulation numérique arrière} classique, libérant tous les séquestres dans l'ordre inverse exact de leur acquisition avec une perte de masse ou d'exergie nulle ($\Delta S_{\mathrm{matter}} = 0$).
+    \item \textbf{Régime~2 ($t \ge t_{\mathrm{actuate}}$, entropie physique post-actionnement)~:} La matière physique a subi une transformation chimique, thermique, mécanique ou biologique irréversible ($\Delta S_{\mathrm{univ}} > 0$). L'annulation arrière est interdite par le deuxième principe de la thermodynamique. Toute panne interruptive, expiration de délai ou frontière de contamination à $t \ge t_{\mathrm{actuate}}$ fait transiter le \texttt{BpmnTokenFrame} vers l'état \texttt{SALVAGE\_COMPENSATING}, invoquant une \textbf{saga physique de récupération vers l'avant} qui met le matériel L2 en sécurité et achemine chaque milligramme de matière dégradée le long de la cascade exergétique écologique (bioraffinerie du \texttt{Scénario Mu}, refonte en fonderie ou phytoremédiation) tout en conservant strictement $10\,000\,\mathrm{bp}$ ($100{,}00\,\%$) de la masse~!
+\end{enumerate}
+\end{definition}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+    font=\footnotesize,
+    >=Latex,
+    box/.style={draw=black!75, rounded corners=2pt, fill=white, align=center, inner sep=4pt, minimum height=0.8cm},
+    reg1/.style={draw=blue!65!black, rounded corners=3pt, fill=blue!5, inner sep=6pt},
+    reg2/.style={draw=red!70!black, rounded corners=3pt, fill=red!4, inner sep=6pt},
+    salv/.style={draw=teal!75!black, thick, rounded corners=2pt, fill=teal!6, align=center, inner sep=4pt}
+]
+    % Boîte Régime 1
+    \node[reg1, minimum width=5.4cm, minimum height=3.8cm] (r1) at (-4.1, 0) {};
+    \node[anchor=north, font=\scriptsize\bfseries, text=blue!75!black] at ($(r1.north)+(0,-0.1)$) {Régime~1 ($t < t_{\mathrm{actuate}}$)~: Numérique seul};
+    \node[box, text width=4.5cm] (esc) at (-4.1, 0.65) {Baux inventaire \& stations L3\\+ Séquestre \texttt{HTLC} échelonné};
+    \node[box, fill=blue!10, text width=4.5cm] (rev) at (-4.1, -0.95) {Annulation algébrique arrière~:\\Libérer verrous ($\Delta m = 0, \Delta S = 0$)};
+    \draw[->, thick, blue!70!black] (esc.south) -- node[right, font=\scriptsize] {Abandon $< t_{\mathrm{actuate}}$} (rev.north);
+
+    % Ligne d'horizon
+    \draw[very thick, dashed, red!80!black] (-1.05, 2.15) -- (-1.05, -2.15);
+    \node[fill=white, inner sep=2pt, font=\scriptsize\bfseries, text=red!80!black] at (-1.05, 2.35) {Horizon $t_{\mathrm{actuate}}$};
+
+    % Boîte Régime 2
+    \node[reg2, minimum width=7.5cm, minimum height=3.8cm] (r2) at (3.05, 0) {};
+    \node[anchor=north, font=\scriptsize\bfseries, text=red!75!black] at ($(r2.north)+(0,-0.1)$) {Régime~2 ($t \ge t_{\mathrm{actuate}}$)~: Irréversible (2e loi)};
+    \node[box, text width=6.6cm] (act) at (3.05, 0.72) {Étape thermique / biologique / fonderie active\\(Bris frontière~: zone danger, nécrose, figement à froid)};
+    \node[salv, text width=6.6cm] (fwd) at (3.05, -0.95) {\textbf{Saga physique de récupération} (\texttt{SALVAGE\_COMPENSATING})\\Stationner L2 sûr $\to$ Acheminer $10\,000\,\mathrm{bp}$ masse (\texttt{BSFL} / Four / Refonte)};
+
+    \draw[->, very thick] (esc.east) -- (act.west);
+    \draw[->, thick, red!75!black] (act.south) -- node[right, font=\scriptsize] {Interruption $\ge t_{\mathrm{actuate}}$} (fwd.north);
+\end{tikzpicture}
+\caption{Le modèle de saga à deux régimes autour de l'horizon thermodynamique d'actionnement $t_{\mathrm{actuate}}$. Les abandons pré-actionnement s'annulent numériquement~; les pannes post-actionnement s'acheminent vers l'avant dans une récupération physique conservant $10\,000\,\mathrm{bp}$ de masse.}
+\label{fig:two-regime-salvage-saga}
+\end{figure}
+
+\begin{theorem}[Conservation exacte de la masse au milligramme dans les sagas de récupération vers l'avant]
+\label{thm:mass-conserving-salvage}
+Soit un flux de travail de Régime~2 interrompu détenant une masse physique d'entrée en séquestre $M_{\mathrm{in}} \in \mathbb{N}$ milligrammes (corrigée pour l'échange gazeux évaporatif mesuré $M_{\mathrm{evap}}$ journalisé dans \texttt{ThermalVesselRegisters}), et soit un vecteur de routage de récupération ratifié spécifiant $k \ge 1$ bassins puits en aval avec des poids entiers en points de base $(w_1, \dots, w_k) \in \mathbb{N}^k$ vérifiant $\sum_{j=1}^k w_j = 10\,000\,\mathrm{bp}$. Sous l'allocation déterministe par quotient et reste
+\begin{equation}
+\label{eq:salvage-mass-conservation}
+m_j = \left\lfloor \frac{M_{\mathrm{rem}} \cdot w_j}{10\,000} \right\rfloor + \mathbb{I}(j = j^*)\cdot R_{\mathrm{rem}}, \qquad
+R_{\mathrm{rem}} = M_{\mathrm{rem}} - \sum_{i=1}^k \left\lfloor \frac{M_{\mathrm{rem}} \cdot w_i}{10\,000} \right\rfloor,
+\end{equation}
+où $M_{\mathrm{rem}} = M_{\mathrm{in}} - M_{\mathrm{evap}}$ et $j^* = \arg\max_j w_j$ (en départageant les égalités par le plus petit indice), la masse totale créditée en récupération satisfait $\sum_{j=1}^k m_j = M_{\mathrm{rem}}$ sans perte ni création fantôme au registre, tandis que chaque lot puits $\ell_j$ reçoit un grade exergétique thermodynamique strictement inférieur $\mathcal{G}(\ell_j) < \mathcal{G}(\text{primaire})$, empêchant toute oscillation infinie entre récupération et filière primaire.
+\end{theorem}
+
+\begin{proof}
+La somme de l'équation~\ref{eq:salvage-mass-conservation} sur $j = 1, \dots, k$ donne~:
+\[
+\sum_{j=1}^k m_j = \sum_{j=1}^k \left\lfloor \frac{M_{\mathrm{rem}} \cdot w_j}{10\,000} \right\rfloor
++ R_{\mathrm{rem}} \cdot \sum_{j=1}^k \mathbb{I}(j = j^*)
+= \sum_{j=1}^k \left\lfloor \frac{M_{\mathrm{rem}} \cdot w_j}{10\,000} \right\rfloor + R_{\mathrm{rem}} = M_{\mathrm{rem}},
+\]
+puisque $j^*$ est choisi de façon unique et que $0 \le R_{\mathrm{rem}} < k$ est positif ou nul car $\sum_i \lfloor M_{\mathrm{rem}} w_i / 10\,000 \rfloor \le M_{\mathrm{rem}} \sum_i w_i / 10\,000 = M_{\mathrm{rem}}$. De plus, comme chaque classe de puits de récupération $\mathcal{G}(\ell_j)$ occupe un rang strictement inférieur au grade primaire culinaire ou structurel dans le treillis fini des grades de matière ($\text{Potable/Comestible} \succ \text{Fourrage/Vinaigre} \succ \text{BSFL/Digesteur} \succ \text{Thermophile/Pyrolyse} \succ \text{Minéral inerte}$), toute panne secondaire en chaîne dans un flux de récupération peut descendre au plus $4$ échelons avant de se terminer en cendre minérale inerte ou en confinement, garantissant une terminaison finie.
+\end{proof}
+
+\subsection{Les six domaines physiques canoniques de récupération}
+
+Le tableau~\ref{tab:six-domain-salvage-sagas} codifie les six sagas canoniques de récupération de Régime~2 normalisées à travers les vingt-cinq Scénarios souverains de la Partie~II, montrant comment la Couche~4 convertit chaque brassée gâtée ou coulée avortée en intrant écologique en boucle fermée plutôt qu'en rebut d'enfouissement non comptabilisé.
+
+\begin{table}[htbp]
+\centering
+\caption{Les six sagas physiques canoniques de récupération vers l'avant conservant $10\,000\,\mathrm{bp}$ de masse.}
+\label{tab:six-domain-salvage-sagas}
+\footnotesize
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Domaine et prédicat déclencheur} & \textbf{Repli sûr L2} & \textbf{Partage de masse $10\,000\,\mathrm{bp}$} & \textbf{Quarantaine / Verrou obligatoire} \\
+\midrule
+1. \textbf{Zone de danger culinaire} & Chauffe \texttt{0 mW}, & $7\,200\,\mathrm{bp}$ liquide $\to$ biogaz/struvite~; & \texttt{CompostRoutingIntent} + \\
+($< 327\,000\,\mathrm{mK}$ pendant $> 7\,200\,\mathrm{s}$) & couvercle verrouillé & $2\,800\,\mathrm{bp}$ solides $\to$ \texttt{BSFL} / compost & verrou autoclave marmite \\
+\addlinespace[2pt]
+2. \textbf{Nécrose culturale} & Vanne goutte \texttt{0}, & \emph{Mildiou~:} $10\,000\,\mathrm{bp} \to$ biochar \texttt{TLUD}~; & Drapeau phytosanitaire interdit \\
+(\texttt{necrosis\_damage\_bp >= 6500}) & planche au repos & \emph{Gel~:} $8\,500$ paillis, $1\,500$ racines & paillage à froid sur mildiou \\
+\addlinespace[2pt]
+3. \textbf{Figement à froid en fonderie} & Induction \texttt{0}, & $9\,600\,\mathrm{bp}$ lingot refonte trié par alliage~; & Bac strict par CID d'alliage \\
+($T_{\mathrm{pour}} < T_{\mathrm{liquidus}}$) & refroidissement moule & $400\,\mathrm{bp}$ laitier silicaté écumé (abrasif) & prévient pollution au $\mathrm{Cu}$ \\
+\addlinespace[2pt]
+4. \textbf{Blocage de pH en fermentation} & Jaquette \texttt{OFF}, & \emph{Sain~:} $10\,000\,\mathrm{bp} \to$ vinaigre/distillation~; & Verrou botulisme interdit \\
+($\mathrm{mpH} \ge 4\,600$ à $t > 48\,\mathrm{h}$) & joint hydraulique scellé & \emph{Putride~:} $10\,000\,\mathrm{bp} \to$ biodigesteur & garde-manger $\ge 4\,600\,\mathrm{mpH}$ \\
+\addlinespace[2pt]
+5. \textbf{Excursion de chaîne du froid} & Peltier au max & \emph{Réactif~:} $10\,000\,\mathrm{bp}$ lot en quarantaine~; & Révoquer CV primaire~; \\
+($T_{\mathrm{MKT}} > 281\,150\,\mathrm{mK}$) & ou coffre verrouillé & \emph{Bouillon~:} autoclave immédiat / \texttt{BSFL} & exiger essai ou stérilisation \\
+\addlinespace[2pt]
+6. \textbf{Turbidité des eaux grises} & Vanne 3~voies & $10\,000\,\mathrm{bp}$ dérivation hydraulique vers bassin & Protège racines de roselière \\
+(Bris turbidité / conductivité EC) & bascule $< 50\,\mathrm{ms}$ & étanche phytoremédiation / évaporation & contre choc solvants/sels \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{lstlisting}[language=C++, caption={Ventilation déterministe de récupération \texttt{CompostRoutingIntent} conservant $10\,000\,\mathrm{bp}$ de masse.}]
+enum class SalvageSinkPool : uint8_t {
+    BSFL_LARVAE_RAMP          = 0,
+    STRUVITE_BIOGAS_DIGESTER  = 1,
+    THERMOPHILIC_COMPOST_DRUM = 2,
+    TLUD_PYROLYSIS_KILN       = 3, // Obligatoire >= 773 150 mK (500 C) pour biomasse infectee
+    ALLOY_SEGREGATED_REMELT   = 4,
+    ACETIC_DISTILLATION_STILL = 5,
+    LINED_GREYWATER_BYPASS    = 6
+};
+
+struct alignas(8) CompostRoutingIntent {
+    uint64_t        source_lot_cid_lo{0ULL};
+    uint64_t        total_salvage_mass_mg{0ULL};
+    uint64_t        sink_masses_mg[3]{0ULL, 0ULL, 0ULL};
+    uint16_t        sink_weights_bp[3]{7200U, 2800U, 0U}; // Somme obligatoirement egale a 10 000 bp
+    SalvageSinkPool sink_pools[3]{
+        SalvageSinkPool::STRUVITE_BIOGAS_DIGESTER,
+        SalvageSinkPool::BSFL_LARVAE_RAMP,
+        SalvageSinkPool::THERMOPHILIC_COMPOST_DRUM
+    };
+    uint8_t         requires_vessel_sanitization{1U};
+};
+
+[[nodiscard]] constexpr bool ComputeMassBalancedSalvage(CompostRoutingIntent& intent) noexcept {
+    const uint32_t w_sum = static_cast<uint32_t>(intent.sink_weights_bp[0]) +
+                           static_cast<uint32_t>(intent.sink_weights_bp[1]) +
+                           static_cast<uint32_t>(intent.sink_weights_bp[2]);
+    if (w_sum != 10000U) {
+        return false;
+    }
+    uint64_t allocated_mg = 0ULL;
+    size_t   max_idx      = 0U;
+    for (size_t i = 0U; i < 3U; ++i) {
+        intent.sink_masses_mg[i] =
+            (intent.total_salvage_mass_mg * static_cast<uint64_t>(intent.sink_weights_bp[i])) / 10000ULL;
+        allocated_mg += intent.sink_masses_mg[i];
+        if (intent.sink_weights_bp[i] > intent.sink_weights_bp[max_idx]) {
+            max_idx = i;
+        }
+    }
+    intent.sink_masses_mg[max_idx] += (intent.total_salvage_mass_mg - allocated_mg);
+    return (intent.sink_masses_mg[0] + intent.sink_masses_mg[1] + intent.sink_masses_mg[2]) ==
+           intent.total_salvage_mass_mg;
+}
+\end{lstlisting}
+
+Notons l'intelligence écologique encodée dans ces six sagas vers l'avant. Dans le Domaine~1, lorsqu'une panne électrique condamne $4\,000\,\mathrm{mL}$ de soupe aux pois jaunes dans la zone de danger, \texttt{col-execd} ne permet ni à un humain distrait de servir une soupe insalubre ni de jeter des matières organiques à forte DBO à l'égout~: \texttt{CompostRoutingIntent} dirige la fraction aqueuse vers la récupération de phosphore en struvite et les solides vers les rampes protéiques à larves \texttt{BSFL} pour la volaille, tout en posant un bail dur de quarantaine L3 sur le chaudron jusqu'à l'achèvement d'un flux d'assainissement. Dans le Domaine~2, si une planche de pois subit une nécrose due à l'ascochytose (\emph{Ascochyta}), le paillage à froid répandrait les spores fongiques dans le sol de la saison suivante~; la passerelle de récupération inspecte le drapeau phytosanitaire et achemine $10\,000\,\mathrm{bp}$ exclusivement vers le four à pyrolyse \texttt{TLUD} à $> 773\,150\,\mathrm{mK}$ ($500\,^\circ\mathrm{C}$), stérilisant chaque spore en carbone Terra Preta stable. Ainsi, la Couche~4 honore la flèche du temps~: les promesses numériques s'annulent proprement avant l'actionnement, tandis que la matière vivante s'écoule vers l'avant sans gaspillage à travers le réseau métabolique du commun.
+
+\section{Coût écologique de remplacement ($\lambda_{\mathrm{ERC}}$), friction du matériel récupéré de Couche~7 et progression en 3~stades de la flotte matérielle (\texttt{CCI-6}, \texttt{D5}, \texttt{D8})}
+\label{sec:erc-scavenged-l7-fleet-progression}
+
+Le deuxième principe de la thermodynamique ne gouverne pas seulement les transformations biologiques et culinaires dans une cuve, mais aussi les outils physiques, contenants, fixations et contrôleurs électroniques qui exécutent ces transformations \parencite{georgescu1971,odum1971}. Tant dans les premiers prototypes de maison intelligente que dans les jeux de gestion de ressources, l'inventaire physique est couramment aplati en une table homogène unique où une miche de pain au levain frais et une fraiseuse en fonte ne diffèrent que par une chaîne d'identifiant d'objet. Pire encore, lorsque les jeux ou simulations tentent de modéliser le progrès technologique, ils inventent presque toujours de faux «~arbres technologiques~» de jeu de rôle («~Dépenser 500 points de science pour débloquer $+20\,\%$ d'efficacité du four~»).
+
+La Pile Souveraine \texttt{v5.0.0-HORIZON} rejette ces deux abstractions (\texttt{CCI-3}, \texttt{CCI-6}, \texttt{D5}, \texttt{D8}). D'abord, elle établit une démarcation thermodynamique stricte entre l'\textbf{entropie périssable continue d'Arrhenius} (le domaine de la lentille \emph{Le Garde-Manger}) et l'\textbf{usure mécanique discrète par cycles} (le domaine de la lentille \emph{L'Atelier}). Ensuite, elle évalue le \textbf{coût écologique de remplacement ($\lambda_{\mathrm{ERC}}$)} du berceau au berceau de chaque composant matériel en microjoules canoniques ($\mu\mathrm{J}$), entraînant une convergence volontaire vers une géométrie modulaire ouverte. Enfin, elle modélise la friction réelle d'amorçage en Phase~1A sur le \textbf{matériel récupéré de Couche~7} et remplace les bonus statistiques fictifs par la \textbf{progression physique en 3~stades de la flotte matérielle}.
+
+\subsection{Entropie périssable continue d'Arrhenius (\emph{Le Garde-Manger}) contre usure mécanique discrète par cycles (\emph{L'Atelier})}
+\label{subsec:arrhenius-pantry-vs-workshop-wear}
+
+Pourquoi la Couche~6 doit-elle séparer \emph{Le Garde-Manger} de \emph{L'Atelier} comme lentilles d'application distinctes au-dessus de \texttt{col-commonsd}, et pourquoi \texttt{col-execd} doit-il les ordonnancer selon des horloges mathématiques distinctes~? Parce que les stocks organiques périssables et l'outillage mécanique durable obéissent à des régimes d'entropie orthogonaux aux Couches~1, 2 et~3~:
+
+\begin{enumerate}
+    \item \textbf{Entropie périssable continue d'Arrhenius (Lentille \emph{Le Garde-Manger})~:}
+    Les denrées biologiques, lactofermentations, semences et produits biologiques cliniques (\texttt{pantry:StockLot}) se dégradent continuellement avec le temps mural, qu'un humain y touche ou non. Leur durée de vie utile (\texttt{pantry:expiryHlcMs}) est régie par la respiration enzymatique et microbienne activée par la température, intégrée continuellement en millikelvins-millisecondes ($\mathrm{mK \cdot ms}$). Lorsque la chambre froide ou le caveau maintient $T(t) \in [275\,150,\, 277\,150]\,\mathrm{mK}$ ($2{,}0\text{--}4{,}0\,^\circ\mathrm{C}$), le taux de risque d'Arrhenius $\dot{h}_{\mathrm{spoil}}(T)$ demeure minimal~; si un joint de porte fuit ou si la température ambiante grimpe à $293\,150\,\mathrm{mK}$ ($20{,}0\,^\circ\mathrm{C}$), la Couche~2 intègre la courbe accélérée d'épuisement temps-température en points de base entiers (\texttt{pantry:spoilageHazardBp}), déclenchant des offres de surplus aux voisins avant perte (\texttt{L3SurplusOffer}) ou des flux préventifs de mise en conserve en autoclave en Couche~4 avant que le lot ne bascule dans les pertes de Régime~2.
+    \item \textbf{Usure mécanique discrète par cycles (Lentille \emph{L'Atelier})~:}
+    À l'inverse, une boîte de vis à tête creuse cylindrique $\mathrm{M6}$, un bac Gastronorm en inox~304, un rabot à main ou une broche CNC (\texttt{workshop:ToolAsset}) ne \emph{pourrit pas} sur son étagère le vendredi après-midi. Sa dégradation est indépendante du calendrier et strictement proportionnelle à l'actionnement physique discret~: millisecondes cumulées de broche sous tension (\texttt{workshop:cumulativeUseMs}), cycles de dilatation-contraction thermique et intégrales d'impulsion de couple mécanique (\texttt{workshop:wearIndexBp}). Par conséquent, \texttt{col-execd} ne planifie jamais l'étalonnage d'un outil ou le remplacement d'un roulement sur une tâche périodique naïve de 30~jours au calendrier~; il déclenche les flux de maintenance préventive strictement lorsque les registres cumulatifs d'usage de Couche~2 franchissent l'horizon d'usure mécanique vérifié de l'outil (\texttt{workshop:calibrationDueUse}).
+\end{enumerate}
+
+\subsection{Coût écologique de remplacement de Couche~3 ($\lambda_{\mathrm{ERC}}$) et convergence modulaire émergente}
+\label{subsec:lambda-erc-modular-convergence}
+
+Sur les marchés hérités de Couche~7, les entreprises multiplient délibérément quinze traîneaux de piles incompatibles, des clips de verrouillage en plastique moulés sur mesure, des têtes de vis propriétaires et des plateaux hors norme. La fragmentation artificielle est lucrative sous le capitalisme parce que le fournisseur externalise sur la biosphère l'entropie d'extraction et d'enfouissement du berceau à la tombe tout en captant des rentes de monopole sur les pièces de rechange. Comment la Pile Souveraine converge-t-elle vers des normes matérielles universelles et interchangeables sans instaurer de ministère central autoritaire de normalisation \parencite{scott1998}~?
+
+La réponse réside dans la comptabilité exacte du cycle de vie tenue par la Couche~3 (\texttt{col-storaged}) pour le \textbf{coût écologique de remplacement ($\lambda_{\mathrm{ERC}}$)}. Pour chaque classe de composant physique ou de contenant $c$ du Graphe ontologique, la Couche~3 calcule son exergie de remplacement amortie par cycle en microjoules entiers canoniques sur 64~bits ($\mu\mathrm{J}$, où $1\,\mathrm{MJ} = 10^{12}\,\mu\mathrm{J}$)~:
+\begin{equation}
+\label{eq:lambda-erc-definition}
+\lambda_{\mathrm{ERC}}(c) = E_{\mathrm{embodied}}(c) + E_{\mathrm{transport}}(c) + \frac{E_{\mathrm{retooling\_amortized}}(c)}{N_{\mathrm{reuse\_cycles}}(c)} - E_{\mathrm{recoverable\_stock}}(c),
+\end{equation}
+où $E_{\mathrm{embodied}}(c)$ est l'exergie primaire de fusion, de synthèse ou d'usinage requise pour produire $c$~; $E_{\mathrm{transport}}(c)$ est l'exergie d'acheminement requise pour approvisionner $c$~; $E_{\mathrm{retooling\_amortized}}(c)$ est l'exergie de mise en place des matrices, moules ou gabarits divisée par le nombre empirique de cycles de réutilisation sur la durée de vie $N_{\mathrm{reuse\_cycles}}(c)$~; et $E_{\mathrm{recoverable\_stock}}(c)$ est le crédit de refonte en boucle fermée ou de réemploi récupéré en fin de vie.
+
+\begin{proposition}[Descente de gradient thermodynamique vers les normes modulaires ouvertes]
+\label{prop:erc-modular-convergence}
+Soit $\mathcal{P}$ l'ensemble des chemins d'exécution de flux admissibles évalués par le solveur à réseau de Petri de \texttt{col-execd} pour une transformation matérielle, où chaque chemin $p \in \mathcal{P}$ consomme une exergie opérationnelle directe $E_{\mathrm{direct}}(p)$ et mobilise un ensemble d'outillages et de contenants $C(p)$. Lorsque \texttt{col-execd} minimise l'exergie totale du cycle de vie du chemin
+\begin{equation}
+\label{eq:erc-solver-objective}
+J(p) = \sum_{s \in p} \Bigl( E_{\mathrm{direct}}(s) + \lambda_{\mathrm{ERC}}\bigl(c(s)\bigr) \Bigr),
+\end{equation}
+et que le Registre d'orchestration de Couche~6 classe les variantes de recettes selon l'efficacité empirique \texttt{collective:thermodynamicProof}, les nœuds souverains indépendants convergent volontairement vers des normes modulaires ouvertes ---~en particulier les \textbf{bacs inox Gastronorm GN~1/1 ($530 \times 325\,\mathrm{mm}$)}, les \textbf{bacs Euro ISO $600 \times 400\,\mathrm{mm}$} et la \textbf{visserie métrique ISO $\mathrm{M6}$ / $\mathrm{M8}$}~--- avec zéro coercition bureaucratique.
+\end{proposition}
+
+\begin{proof}
+Comparons un contenant ou une fixation propriétaire sur mesure $c_{\mathrm{prop}}$ à une norme modulaire ouverte $c_{\mathrm{open}}$ (telle qu'un bac Gastronorm GN~1/1 en acier inoxydable~304 de $530 \times 325\,\mathrm{mm}$). Pour $c_{\mathrm{prop}}$, l'absence d'interchangeabilité entre stations restreint $N_{\mathrm{reuse\_cycles}}(c_{\mathrm{prop}})$ à un faible total local ($\sim 10^1\text{--}10^2$), maintenant $E_{\mathrm{retooling\_amortized}} / N_{\mathrm{reuse\_cycles}}$ élevé, tandis qu'une construction en composite collé ou noyé dans la résine force $E_{\mathrm{recoverable\_stock}}(c_{\mathrm{prop}}) \approx 0$ et impose un remplacement par messagerie Couche~7 sur longue distance ($E_{\mathrm{transport}} \gg 0$). À l'inverse, comme $c_{\mathrm{open}}$ s'adapte aux fours mixtes à vapeur, aux chariots de chambre froide, aux caissons de triporteurs cargo électriques, aux stations de lactofermentation et aux préhenseurs robotiques à travers les vingt-cinq Scénarios souverains, son horizon de réutilisation approche $N_{\mathrm{reuse\_cycles}}(c_{\mathrm{open}}) \ge 10^4$, tirant $\lfloor E_{\mathrm{retooling\_amortized}} / N_{\mathrm{reuse\_cycles}} \rfloor \to 0$, tandis qu'une recyclabilité locale de l'alliage à $100\,\%$ maximise $E_{\mathrm{recoverable\_stock}}(c_{\mathrm{open}})$. Ainsi $\lambda_{\mathrm{ERC}}(c_{\mathrm{open}}) \ll \lambda_{\mathrm{ERC}}(c_{\mathrm{prop}})$, de sorte que minimiser l'équation~\ref{eq:erc-solver-objective} sélectionne strictement $c_{\mathrm{open}}$.
+\end{proof}
+
+\subsection{Les quatre pénalités structurelles du matériel récupéré de Couche~7 («~L'Impôt de la récupération~»)}
+\label{subsec:four-penalties-scavenged-l7}
+
+Les véritables nœuds de genèse en Phase~1A (s'amorçant avec la réserve fiduciaire de $20\,000\,\$$ / $2\,000\,000\,\text{cents}$ $\Phi_0$ sur le Lot~402) ne tombent pas du ciel équipés d'une suite complète de machines matérielles ouvertes sur mesure. Ils s'amorcent en acquérant du \textbf{matériel récupéré de Couche~7}~: réfrigérateurs d'occasion dénichés sur \emph{Kijiji} ou \emph{Marketplace} Montréal, fours à sole commerciaux dont la carte contrôleur est noyée dans la résine, électroménagers verrouillés par DRM et outils électroportatifs grand public aux boîtiers soudés par ultrasons. À travers les sept couches de la pile, le matériel opaque et hostile de Couche~7 impose \textbf{quatre pénalités structurelles («~L'Impôt de la récupération~» ou \emph{Taxe de bricolage})}, codifiées au tableau~\ref{tab:four-scavenged-l7-penalties}.
+
+\begin{table}[htbp]
+\centering
+\caption{Les quatre pénalités structurelles du matériel récupéré de Couche~7 («~L'Impôt de la récupération~») à travers la Pile Souveraine (\texttt{CCI-6}, \texttt{D8}).}
+\label{tab:four-scavenged-l7-penalties}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Classe de pénalité} & \textbf{Couche et registre / structure} & \textbf{Mécanisme cyber-physique} & \textbf{Conséquence opérationnelle dans \texttt{col-execd}} \\
+\midrule
+1. \textbf{Shims L2 à ponction} & Couche~2 (\texttt{col-telemetryd}) & Micrologiciel verrouillé impose pinces ampère- & Forte incertitude diagnostique ($\pm 1\,500\,\mathrm{bp}$), \\
+\textbf{fantôme} & \texttt{QUALITY\_SCAVENGED\_L7\_SHIM = 0x04} & métriques externes, thermistances rubanées, lecteurs & inférence d'état retardée et fuite continue \\
+& \texttt{parasitic\_shim\_overhead\_mw} & optiques 7~segments et relais intelligents externes. & en veille ($45\,000\,\mathrm{mW}$ par outil ponté). \\
+\addlinespace[3pt]
+2. \textbf{Blocages durs aveugles} & Couche~4 (\texttt{col-execd}) & Carte scellée dissimule l'usure des roulements, & Zéro avertissement préventif~; l'outil tourne \\
+\textbf{L4 en plein lot} & \texttt{unscheduled\_fault\_prob\_bp} & la résistance des enroulements et la fatigue thermique & jusqu'à la panne soudaine en plein lot ($350\,\mathrm{bp}$ \\
+& \texttt{SCAVENGED\_L7\_BLIND\_HARDBLOCK} & derrière un seul témoin opaque \texttt{ERR\_42}. & $= 3{,}50\,\%$), forçant une saga de récupération Régime~2. \\
+\addlinespace[3pt]
+3. \textbf{Escalade du tribut} & Couche~7 (\texttt{col-adversaryd} / \texttt{gatewayd}) & Cartes de contrôle sérialisées par DRM, joints & Épuise la réserve fiduciaire rare $\Phi_t$ (\texttt{cents}) et \\
+\textbf{fiduciaire L7} & \texttt{ScavengedHardwareTributeEvent} & propriétaires et cartouches non métriques impossibles & bloque les flux dépendants plusieurs jours durant \\
+& \texttt{eliminated\_l7\_tribute\_cents} & à usiner localement à l'établi du fablab. & les délais de livraison de messagerie Couche~7. \\
+\addlinespace[3pt]
+4. \textbf{Pénalités L3 $\lambda_{\mathrm{ERC}}$} & Couche~3 (\texttt{col-storaged}) & Boîtiers soudés par ultrasons et électronique & Multiplie $\lambda_{\mathrm{ERC}}$ par cycle par $5\times\text{--}20\times$, \\
+(Pic de $\lambda_{\mathrm{ERC}}$) & \texttt{erc\_amortized\_per\_cycle\_uj} & noyée forcent à jeter un sous-ensemble de $15\,\mathrm{kg}$ & abaissant le classement empirique du nœud dans \\
+& (multiplicateur $\lambda_{\mathrm{ERC}}$ $5\times\text{--}20\times$) & lorsqu'un condensateur de $2\,\mathrm{g}$ ou joint de $10\,\mathrm{g}$ lâche. & \texttt{collective:thermodynamicProof}. \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{La progression en 3~stades de la flotte matérielle (zéro faux arbre technologique RPG)}
+\label{subsec:three-tier-hardware-fleet-progression}
+
+Plutôt que de récompenser les joueurs ou les gardiens par des multiplicateurs statistiques magiques de jeu de rôle, la Pile Souveraine modélise la maturation matérielle comme l'élimination systématique des quatre pénalités structurelles à travers trois paliers physiques de provenance (\texttt{HardwareFleetTier})~:
+
+\begin{enumerate}
+    \item \textbf{Stade~I (\texttt{kScavengedLayer7Shimmed}, \texttt{QUALITY\_SCAVENGED\_L7\_SHIM = 0x04}) --- Flotte récupérée de Couche~7~:}
+    Permet un amorçage physique rapide dès le Jour~0 sur la réserve de genèse $\Phi_0$ de $20\,000\,\$$, mais subit les quatre pénalités du tableau~\ref{tab:four-scavenged-l7-penalties}~: forte surcharge \texttt{parasitic\_shim\_overhead\_mw}, incertitude de capteur de $\pm 1\,500\,\mathrm{bp}$, blocages durs aveugles chroniques en plein lot (\texttt{unscheduled\_fault\_prob\_bp = 350}), tribut fiduciaire récurrent pour pièces de rechange en Couche~7 (\texttt{ScavengedHardwareTributeEvent}) et $\lambda_{\mathrm{ERC}}$ élevé.
+
+    \item \textbf{Stade~II (\texttt{kRightToRepairHybrid}, \texttt{QUALITY\_RETROFIT\_HYBRID = 0x08}) --- Flotte hybride Droit à la réparation~:}
+    Mettre au rebut un four à sole commercial en fonte de $400\,\mathrm{kg}$ ou un tour parallèle de $1\,200\,\mathrm{kg}$ simplement parce que sa carte électronique propriétaire est verrouillée gaspillerait des dizaines de gigajoules d'exergie métallurgique incorporée. À la place, les guildes de bricoleurs et d'ingénierie rétro-conçoivent les appareils courants de Couche~7 et publient des cartes de contrôle ouvertes de Couche~2 (ESP32 / RISC-V / STM32 câblés directement sur thermocouples de type~K, transformateurs de courant et accéléromètres MEMS) accompagnées d'adaptateurs mécaniques métriques imprimables en 3D comme artefacts de mise à niveau adressés par contenu en Couche~6. L'exécution d'un flux BPMN de rétrofit Stade~I $\to$ Stade~II sauve le lourd châssis de fonte, abaisse l'incertitude des capteurs à $\pm 350\,\mathrm{bp}$, tranche le fil du tribut de pièces détachées de Couche~7, et est reconnue par la Couche~3 (\texttt{col-storaged}) et la Couche~5 (\texttt{col-kmsd}) comme une \textbf{activité de preuve d'intendance de premier rang} (\texttt{ProofOfStewardshipRetrofitRecordV50}, listing~\ref{lst:proof-of-stewardship-retrofit-v50}) qui émet de la réputation opérationnelle décroissante $\Delta R_{i,\mathrm{bp}} > 0$ dans la voix de gouvernance $V_i(t) = 1 + R_i(t)$ du membre.
+
+    \item \textbf{Stade~III (\texttt{kNativeOpenSpec}, \texttt{QUALITY\_OPEN\_SPEC\_NATIVE = 0x02}) --- Flotte collective native à spécification ouverte~:}
+    Conçue nativement autour de la géométrie modulaire ouverte (visserie $\mathrm{M6}$/$\mathrm{M8}$, roulements ISO standards, bacs Gastronorm/Euro) et de jumeaux numériques de Couche~2 authentifiés par \texttt{ATECC608A} (précision de $\pm 50\,\mathrm{bp}$). L'analyse continue des harmoniques acoustiques de roulement et la télémétrie de résistance des enroulements moteurs détectent l'usure $40\,\mathrm{heures\ d'exploitation}$ avant la défaillance physique ($\texttt{unscheduled\_fault\_prob\_bp} \le 5\,\mathrm{bp}$). Au lieu de subir des abandons catastrophiques de soupe ou de fonderie en plein lot, \texttt{col-execd} insère automatiquement un \textbf{remplacement métrique préventif de 5~minutes} entre deux lots de production au moyen d'une bague ou d'un joint usiné localement sur un établi voisin ---~bouclant la boucle matérielle à l'intérieur du sous-réseau avec zéro contact fiduciaire en Couche~7.
+\end{enumerate}
+
+\begin{lstlisting}[language=C++, label={lst:proof-of-stewardship-retrofit-v50}, caption={Enregistrement de preuve d'intendance Couche~3 de premier rang émis lors du rétrofit de matériel récupéré Stade~I en jumeau hybride Droit à la réparation Stade~II (\texttt{CCI-6}, \texttt{D8}).}]
+namespace collective::layer4 {
+
+// Enregistrement Couche 3 de Preuve d'Intendance lors du retrofit Stade I -> Stade II
+struct ProofOfStewardshipRetrofitRecordV50 {
+    std::array<uint8_t, 32> retrofit_tx_cid;
+    std::array<uint8_t, 32> tool_did_hash;
+    std::array<uint8_t, 32> steward_did_hash;
+    int64_t rescued_chassis_embodied_exergy_uj{0}; // Exergie incorporee sauvee du rebut (uJ)
+    int64_t pre_retrofit_erc_per_cycle_uj{0};
+    int64_t post_retrofit_erc_per_cycle_uj{0};
+    int64_t eliminated_l7_tribute_cents_per_yr{0};
+    int64_t minted_stewardship_bonus_bp{0};        // Delta R_i emis dans col-kmsd NodeMemberVoiceStateV50
+};
+
+} // namespace collective::layer4
+\end{lstlisting}
+
+En ancrant l'évolution matérielle dans \texttt{ProofOfStewardshipRetrofitRecordV50} et dans la télémétrie continue d'usure de Couche~2 plutôt que dans des arbres technologiques fictifs, le chapitre~\ref{ch:cybernetics-salvage} et le chapitre~\ref{ch:somatic-ux} unissent la thermodynamique physique à la libération humaine~: chaque rétrofit Stade~II et chaque outil à spécification ouverte Stade~III réduisent directement les urgences de récupération en plein lot de Régime~2, rendant des heures calmes et non surveillées au commun humain.

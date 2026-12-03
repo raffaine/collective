@@ -1,0 +1,957 @@
+\chapter[Couche 5 : Gouvernance et Maille fédérée]{Couche 5 : Gouvernance, Toile de confiance et Maille fédérée}
+\label{chap:layer5_governance}
+
+\epigraph{
+    «~La confédération est un réseau de conseils administratifs dont les membres ou les délégués sont élus au sein d'assemblées démocratiques populaires en face à face\ldots{} Son but est de relier les communautés en un tout viable sans compromettre la vitalité démocratique de la base.~»
+}{--- \textit{Murray Bookchin}, \textnormal{The Ecology of Freedom} \parencite{bookchin1982}}
+
+\epigraph{
+    «~Un système viable est un organisme qui survit dans un environnement de complexité changeante. Il préserve son identité grâce à l'autonomie au niveau opérationnel, coordonnée par rétroaction cybernétique, et non par décret autoritaire.~»
+}{--- \textit{Stafford Beer}, \textnormal{Brain of the Firm} \parencite{beer1972}}
+
+\epigraph{
+    «~Entreprises imbriquées : les activités d'appropriation, d'approvisionnement, de surveillance, d'application des règles, de résolution des conflits et de gouvernance sont organisées en multiples paliers d'entreprises imbriquées.~»
+}{--- \textit{Elinor Ostrom}, \textnormal{Governing the Commons} \parencite{ostrom1990}}
+
+Si vous entrez dans une salle où des gens tentent de se gouverner eux-mêmes dans le monde hérité, vous y sentirez presque à coup sûr une atmosphère d'épuisement sourd.
+
+Vous verrez des chaises pliantes alignées sous le bourdonnement des néons, des tables encombrées de boîtes de mets à emporter à moitié mangées et d'imprimés juridiques, ainsi que des visages plissant les yeux devant des chiffriers. Vous verrez les frictions interpersonnelles : le militant loquace qui monopolise chaque prise de parole ; l'artisane discrète dont le savoir essentiel reste inaudible ; le parent seul qui a dû quitter la salle tôt parce que le service de garde de fin de journée a fermé ou a imposé des frais de retard ; la querelle de clan amère autour de vingt dollars dans une petite caisse. Le monde hérité nous a dressés à interpréter cette misère comme la nature humaine. Il nous a répété que l'autogouvernance est une vanité inefficace, que la démocratie directe dégénère fatalement en chaos, et que la seule façon réaliste d'administrer un établissement humain passe par la hiérarchie froide d'un conseil d'administration corporatif ou la machinerie lointaine de l'État représentatif.
+
+La Pile Souveraine rejette ce verdict. L'épuisement du militantisme et de l'organisation contemporaine n'est pas une tare biologique innée ; c'est le produit d'outils brisés. Nous avons forcé des êtres humains à porter dans leur tête anxieuse ce qu'aucun esprit humain n'a été conçu pour retenir : compter qui a effectué combien d'heures de corvée, vérifier si l'onduleur solaire communautaire se dégrade, calculer si la réserve d'eau du mois prochain tiendra le coup devant une canicule, et renégocier la confiance mutuelle à partir de zéro à chaque assemblée du mardi soir.
+
+La Couche~5 existe pour soulager l'esprit humain de ce fardeau administratif.
+
+Elle est la conscience métabolique de la Pile Souveraine. Sous elle, les Couches~1 à~4 décrivent la physique implacable de la terre, du givre et de la chaleur : ce qui est mécaniquement vrai, ce qui est thermodynamiquement soutenable, et la manière dont des moteurs d'état déterministes planifient le travail matériel. La Couche~5 ne touche pas au sol, ne lit pas la tension d'un onduleur et ne commande aucune vanne d'eau. Sa responsabilité est sociale, éthique et politique : elle détermine quels flux de travail sont \textit{légitimes}, qui possède la qualité pour les proposer, comment le labeur est reconnu, et comment des communautés souveraines se fédèrent à travers les vallées, les bassins versants et les biorégions sans jamais recréer l'État impérial.
+
+\section{Position dans la Pile : la Membrane législative}
+\label{sec:l5-position}
+
+\subsection{Adjacence stricte et triade de démons}
+
+La Pile Souveraine impose une séparation absolue des préoccupations. Les modèles à fils monolithiques et les raccourcis court-circuitant les couches sont strictement proscrits. La Couche~5 n'existe pas comme un ramassis amorphe de scripts ; elle s'incarne dans un démon POSIX C++20 autonome et isolé par clés cryptographiques : \texttt{col-kmsd} (le Démon de gestion des clés et de gouvernance constitutionnelle), exécuté exclusivement en arithmétique à virgule fixe entière 64 bits SI et en points de base (\texttt{bp}, où $10\,000\,\mathrm{bp} = 1{,}0000$, soit $100\,\%$), avec zéro instruction en virgule flottante. Le Volume compagnon~5 (\textit{Couche 5 : Le Noyau constitutionnel, le socle universel et l'hyperviseur de n\oe{}ud enveloppant}) développe l'intégralité des protocoles cryptographiques et les portes de gouvernance des 25 scénarios ; le présent chapitre expose l'architecture constitutionnelle de la Couche~5 et ses interconnexions transversales.
+
+Le démon de gouvernance agit comme une \textit{Membrane législative} rigoureusement bornée. Il siège entre la Couche~4 en dessous et la Couche~6 au-dessus, en maintenant ses communications exclusivement par des sockets de domaine Unix locaux :
+\begin{itemize}
+  \item \textbf{Adjacence descendante (\texttt{/run/collective/ipc/l4\_l5.sock}) :} \texttt{col-kmsd} dialogue avec la Couche~4 (\texttt{col-execd}, l'Orchestrateur déterministe). La Couche~5 ratifie les flux de travail, fixe les politiques permanentes (telles que les planchers écologiques et les plafonds de capacité humaine) et délivre des jetons de prise en charge anonymes (\textit{claim handles}) pour les tâches acceptées. En retour, \texttt{col-execd} rapporte des faits physiques agrégés, des alertes et des preuves d'accomplissement.
+  \item \textbf{Adjacence montante (\texttt{/run/collective/ipc/l5\_l6.sock}) :} \texttt{col-kmsd} dialogue avec la Couche~6 (\texttt{col-commonsd}, le Démon de l'Agora sémantique). La Couche~5 transmet des offres de tâches, des propositions délibératives et des explications de décisions. En retour, \texttt{col-commonsd} achemine des intentions humaines structurées, des bulletins de vote, des délégations liquides et des offres d'échange compilées à partir du langage naturel.
+  \item \textbf{Fédération horizontale (\texttt{col-kmsd} vers \texttt{col-kmsd} pair) :} Lorsqu'il se coordonne avec des n\oe{}uds frères à travers la biorégion, le démon de Couche~5 échange des annonces de capacité, des mises à jour de routes par vecteur de chemin et des pactes bilatéraux. Fait crucial, la Couche~5 ne touche jamais directement aux interfaces réseau physiques : les charges utiles de gouvernance horizontale descendent par la Couche~4, sont journalisées dans le magasin CRDT de la Couche~3, puis transmises physiquement sur les liens maillés Reticulum par la Couche~2 (\texttt{col-meshd}).
+\end{itemize}
+
+Le Tableau~\ref{tab:l5-interfaces} résume tout ce qui franchit les frontières de la Couche~5.
+
+\begin{table}[htbp]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{|p{0.24\textwidth}|p{0.72\textwidth}|}
+\hline
+\textbf{Direction} & \textbf{Contenu} \\
+\hline
+\textbf{Couche 5 vers Couche 4} & Flux de travail ratifiés ; politiques permanentes (planchers écologiques, ordre de priorité, socle de survie, plans d'urgence, plafond de capacité humaine) ; quotas d'exportation inter-n\oe{}uds et contraintes d'appairage ; migrations et vidanges des flux en cours ; suspensions ordonnées en appel ; poignées anonymes de réclamation pour les tâches acceptées. \\
+\hline
+\textbf{Couche 4 vers Couche 5} & Intentions de tâches ; alertes et exceptions ; escalades de conflit entre deux planchers ; attestations d'achèvement ; télémétrie physique agrégée nécessaire aux politiques (taux de recharge, débit des cours d'eau, niveaux des réserves, preuves mesurées de transfert physique). \\
+\hline
+\textbf{Couche 5 vers Couche 6} & Offres de tâches destinées aux Gardiens et Gardiennes admissibles ; alertes avec leur public cible ; explications des décisions aux personnes concernées ; propositions et dossiers de justification pour délibération ; annonces de routes de ressources inter-n\oe{}uds approuvées pour l'appariement des carnets d'ordres de l'Agora. \\
+\hline
+\textbf{Couche 6 vers Couche 5} & Intentions et propositions humaines ; bulletins de vote chiffrés ; délégations ; contestations et appels ; autodéclarations de capacité et de congé de soin ; témoignages d'audiences ; intentions d'échange structurées de l'Agora (offres, demandes et pactes bilatéraux JSON-LD). \\
+\hline
+\textbf{Couche 5 vers Couche 5 paire} & Annonces de capacité ; annonces de routes ; intentions de demande de ressources ; engagements de canaux bilatéraux de compensation ; retraits de routes (\texttt{WITHDRAW}) ; pactes de traité biorégional. \\
+\hline
+\end{tabular}
+\caption{Ce qui franchit les frontières verticales et horizontales de la Couche~5.}
+\label{tab:l5-interfaces}
+\end{table}
+
+Les interfaces qu'un Gardien ou une Gardienne utilise pour gouverner au sein du n\oe{}ud physique sont rigoureusement identiques aux interfaces de Couche~6 employées pour gouverner les agents simulés dans Oasis. Les retours des participantes et participants lors des simulations miroirs (chapitre~10) mettent directement à l'épreuve, stressent et affinent l'expérience réelle de gouvernance.
+
+\subsection{Ce que la Couche 5 refuse d'accomplir}
+
+Une architecture se définit tout autant par ce qu'un système refuse de faire que par ce qu'il exécute. La Couche~5 impose trois limites opérationnelles infranchissables :
+\begin{enumerate}
+  \item \textbf{La Couche 5 n'exécute jamais d'actions physiques :} Elle ne possède aucun pilote matériel, ne lit aucun registre Modbus et n'alimente aucun contacteur. L'application des règles relatives à la réalité physique est exécutée de façon déterministe par la Couche~4 (\texttt{col-execd}) en regard du Grand Livre Thermodynamique de la Couche~3 ; l'application des règles relatives à la conduite humaine est assurée par des personnes vivantes par le biais de la justice réparatrice et transformatrice.
+  \item \textbf{La Couche 5 n'analyse jamais le langage naturel :} La délibération, le débat, la nuance émotionnelle et l'explication textuelle relèvent de la Couche~6. \texttt{col-commonsd} traduit le langage humain naturel en enregistrements JSON-LD canoniques et signés avant de les transmettre vers le bas. La Couche~5 ne traite que des charges utiles typées et signées cryptographiquement.
+  \item \textbf{La Couche 5 ne détient aucune identité juridique héritée :} Les dénominations sociales, les formes d'incorporation (\textit{coopérative de solidarité} sous la \texttt{RLRQ, c.~C-67.2}, \textit{Fiducie d'utilité sociale} sous les \texttt{art.~1270--1298 C.c.Q.}, \textit{OBNL} sous la Partie~III de la \textit{Loi sur les compagnies}), les inscriptions fiscales (\texttt{TPS}/\texttt{TVQ}, \texttt{REQ}) et la conformité statutaire appartiennent exclusivement à la Couche~7 (\texttt{col-adversaryd}), notre \textit{Carapace} qui soutient l'édifice à la manière du \textit{Cintre de bois} médiéval sans jamais l'assujettir. Les frictions entre pactes communautaires et lois municipales ou provinciales héritées remontent par la Couche~6 vers la Couche~7 à titre de points de politique, au lieu d'être traitées dans la Toile de confiance.
+\end{enumerate}
+
+\subsection{Les trois niveaux de méta-récursion}
+
+La Couche~5 est la seule couche méta-récursive de la Pile Souveraine. Elle gouverne simultanément à trois profondeurs récursives distinctes :
+\begin{itemize}
+  \item \textbf{Niveau un (Gouverner la couche inférieure) :} Ratifier, migrer et vidanger les flux de travail de la Couche~4 ; établir les politiques permanentes, les ordres de priorité exergétique et les enveloppes de sécurité d'actionnement que l'Orchestrateur applique.
+  \item \textbf{Niveau deux (Gouverner son propre domaine) :} Gérer l'identité, la richesse réputationnelle, la délégation liquide, les espaces de noms des conseils, les procédures d'assemblée et les mesures réparatrices.
+  \item \textbf{Niveau trois (Se gouverner soi-même) :} Établir les règles constitutionnelles selon lesquelles les règles de gouvernance sont adoptées, amendées, auditées et contestées.
+\end{itemize}
+Un défaut au Niveau un arrête une machine ; un défaut au Niveau deux engendre des frictions sociales ; mais un défaut au Niveau trois peut rendre l'injustice permanente. Pour cette raison, la gouvernance de Niveau trois est protégée par les garde-fous mathématiques, procéduraux et culturels les plus rigoureux de toute la Pile.
+
+\section{Identité : la Toile de confiance sans État}
+\label{sec:l5-identity}
+
+\subsection{Une identité sans l'État}
+
+Dans le monde hérité, l'identité humaine est une concession accordée par une autorité extérieure : un gouvernement national délivre un passeport, une banque attribue un numéro de compte, ou un monopole corporatif octroie un jeton de connexion OAuth. Ce que l'État souverain donne, l'État peut le révoquer. Un décret administratif peut geler les comptes bancaires d'une personne dissidente, annuler ses titres de voyage ou l'effacer civilement.
+
+La Couche~5 remplace l'identité octroyée par une \textit{Toile de confiance} enracinée dans la réalité physique. L'identité d'un Gardien ou d'une Gardienne n'est pas une ligne dans une base de données centralisée ; c'est un jeu de clés cryptographiques protégées sur support matériel et le tissu vivant d'attestations entre pairs qui y est lié.
+
+\subsection{Résistance aux attaques Sybil et Ensemencement physique}
+
+Un système de gouvernance qui compte des êtres humains doit savoir distinguer une personne de plusieurs. Dans les environnements purement virtuels, l'identité pseudonyme ouvre la porte aux attaques Sybil : un adversaire peut lancer dix mille robots logiciels pour submerger une assemblée, capturer un scrutin ou épuiser une ressource commune.
+
+La Pile Souveraine résout la résistance Sybil par l'\textit{Ensemencement physique}. Les identités cryptographiques ne peuvent pas être frappées sur Internet. Une nouvelle identité n'acquiert la qualité de membre que lorsque des membres existants la cosignent en personne lors d'une assemblée physique (le Protocole de Genèse, chapitre~9). Les cosignataires attestent physiquement avoir partagé le pain, travaillé côte à côte et vérifié que la personne requérante est un être humain vivant. Le nombre de cosignataires requis et leur indépendance topologique dans le graphe de confiance sont des méta-règles ratifiées dans le Pacte de Genèse.
+
+\subsection{Identifiants par paires et divulgation sélective}
+
+Les premiers schémas de protection de la vie privée supposaient que le stockage des justificatifs dans des bases de données de conseils distinctes suffirait à empêcher la corrélation. En pratique, c'est une illusion dangereuse : si la même clé publique apparaît dans le registre du Conseil de l'eau et dans les dossiers du Conseil de la santé, un observateur peut recouper les clés et dresser un profil comportemental complet --- exposant ce que même les régimes hérités comme la \texttt{Loi~25} du Québec (\texttt{RLRQ, c.~P-39.1}) peinent à protéger une fois les données agrégées.
+
+En Couche~5, la confidentialité est intégrée directement dans la dérivation d'identité :
+\begin{itemize}
+  \item \textbf{Identité maîtresse et enclaves matérielles :} Chaque Gardien ou Gardienne détient une clé d'identité maîtresse logée dans un élément de sécurité matériel isolé (tel qu'un coprocesseur ATECC608A ou un module TPM matériel). Cette clé maîtresse n'est jamais exposée aux conseils, aux sockets réseau ni aux pairs.
+  \item \textbf{Identifiants par paires (\texttt{did:peer}) :} Pour chaque conseil, guilde ou relation entre pairs qu'un Gardien rejoint, \texttt{col-kmsd} dérive de façon déterministe un \textit{identifiant décentralisé par paire} distinct \parencite{w3c2022vc}. Les identifiants par paires ne partagent aucun paramètre public et ne peuvent être reliés sans le consentement explicite et signé cryptographiquement de la personne concernée.
+  \item \textbf{Attestations à divulgation sélective BBS+ :} Les certifications (telles que les permis médicaux, les habilitations électriques haute tension ou les qualifications en salubrité alimentaire) sont délivrées sous forme de justificatifs vérifiables BBS+. Grâce aux preuves à divulgation nulle de connaissance, un Gardien ou une Gardienne peut prouver qu'il ou elle détient une certification valide de la classe exigée sans révéler son nom, ses autres attestations ni ses identifiants dans d'autres conseils.
+\end{itemize}
+
+Lorsqu'une tâche requiert une habilitation haute tension, le client du Gardien prouve son admissibilité à \texttt{col-kmsd} au moyen d'une preuve à divulgation nulle de connaissance. \texttt{col-kmsd} confirme la validité et émet une poignée anonyme de réclamation vers la Couche~4. L'Orchestrateur apprend uniquement qu'une personne habilitée a accepté la tâche ; il n'apprend jamais qui est cette personne.
+
+\subsection{Perte de clé, récupération sociale et révocation}
+
+Perdre une clé matérielle ne doit jamais signifier perdre son logement, son statut ou sa communauté. La Couche~5 met en \oe{}uvre une récupération sociale de clé à seuil $M$-sur-$N$ \parencite{shamir1979}. Chaque Gardien fragmente son secret de récupération en parts chiffrées réparties parmi des compagnons de confiance de son choix. Si une clé est perdue ou détruite, $M$ des $N$ dépositaires se réunissent en personne avec le Gardien. Après vérification de l'identité en face à face, ces dépositaires signent une transaction de récupération qui rattache le statut, les attestations et la richesse réputationnelle du Gardien à une clé matérielle nouvellement générée.
+
+Les attestations peuvent également être révoquées : une certification professionnelle peut expirer, une guilde émettrice peut découvrir une erreur d'inspection, ou un titre peut être suspendu à titre de mesure réparatrice. La révocation est publiée via des registres à accumulateurs cryptographiques. Les vérificateurs peuvent prouver mathématiquement qu'une attestation présentée n'a pas été révoquée sans apprendre quelle attestation précise ils auditent.
+
+\subsection{Le magasin de gouvernance partitionné}
+
+La Couche~5 maintient une base de données de gouvernance isolée, partitionnée par espace de noms de conseil et répliquée sur les n\oe{}uds de bordure au moyen de SQLCipher et d'arbres de Merkle creux (SMT). Elle est strictement découplée du Grand Livre Thermodynamique :
+\begin{itemize}
+  \item \textbf{Magasin de gouvernance (Couche 5) :} Conseils, règles, dossiers de justification, délégations chiffrées et bulletins de vote.
+  \item \textbf{Grand Livre Thermodynamique (Couche 3) :} Comptes d'exergie physique, Preuves de travail thermodynamique (PoTW), empreintes de capteurs et journaux d'actionnement.
+\end{itemize}
+Les deux magasins ne partagent jamais de clés étrangères de base de données, et la Couche~5 ne détient aucun privilège d'écriture sur la Couche~3.
+
+\section{Qualité pour agir, gardiennage et Loi constitutionnelle unifiée du vote}
+\label{sec:l5-standing}
+
+\subsection{La Loi constitutionnelle unifiée du poids de vote : \texorpdfstring{$V_i(t) = B + R_i(t) = 1 + R_i(t)$}{V\_i(t) = 1 + R\_i(t)}}
+
+Un défaut fatal tant des sociétés par actions capitalistes que des premières DAO du Web3 réside dans la confusion entre richesse financière et voix dans la gouvernance. À l'inverse, une méritocratie pure ($V_i(t) = R_i(t)$ avec un socle civique nul) souffre d'une vulnérabilité subtile et catastrophique dans les communs arrivés à maturité (\texttt{D2}, \texttt{D3}, Volume compagnon~5, chapitre~1) : lorsqu'un protocole logiciel bien conçu (Scénario~Zéro) ou un atelier atteint une stabilité à toute épreuve --- ce que nous nommons l'\textbf{Équilibre dormant («~L'Asymptote de \TeX{}~»)} --- les incidents d'entretien tombent à zéro et la réputation opérationnelle de chaque membre fondateur décroît sous l'entropie réputationnelle $\lambda$ vers $R_i(t) \to 0$, libérant les créateurs pour une existence compositionnelle de \textit{montage}. Si le poids de vote se réduisait à $R_i(t)$, un n\oe{}ud dormant où $\sum_j R_j(t) \to \epsilon \approx 0$ serait sans défense face au \textbf{détournement d'un n\oe{}ud dormant par un mainteneur unique} : un seul acteur opportuniste soumettant un correctif matériel trivial ($\Delta R_{\mathrm{attaquant}} = 0{,}05$) capterait instantanément $\frac{0{,}05}{0{,}05 + N_s \epsilon} \to 100\,\%$ du pouvoir de vote de Couche~5 du n\oe{}ud !
+
+Pour rendre mathématiquement impossible le détournement d'un n\oe{}ud dormant par un mainteneur unique tout en préservant le leadership technique gagné sur le terrain durant les opérations actives, \texttt{col-kmsd} applique la \textbf{Loi constitutionnelle unifiée du poids de vote (\texttt{CCI-2})} :
+\begin{equation}
+V_i(t) = B + R_i(t) = 1 + R_i(t) \qquad \bigl(\text{virgule fixe : } V_{i,\mathrm{bp}}(t) = B_{\mathrm{bp}} + R_{i,\mathrm{bp}}(t) = 10\,000 + R_{i,\mathrm{bp}}(t)\bigr)
+\label{eq:l5_unified_voting_law}
+\end{equation}
+pour chaque membre intronisé $i \in \mathcal{M}_{\mathrm{node}}$ d'un n\oe{}ud de Couche~5 ($N_s = |\mathcal{M}_{\mathrm{node}}|$), stocké dans \texttt{NodeMemberVoiceStateV50} :
+\begin{enumerate}
+  \item \textbf{Le Plancher civique universel non décroissant ($B = 1 \equiv 10\,000\,\mathrm{bp}$) :} Conféré automatiquement à chaque membre humain du n\oe{}ud ($N_s$). Il ne peut être acheté, cédé ni perdu par inactivité ($\frac{dB}{dt} = 0$), et dans les N\oe{}uds enveloppants résidentiels il garantit un droit inconditionnel au socle de survie ($B_{\mathrm{baseline}}$).
+  \item \textbf{La Prime décroissante de Preuve de gardiennage ($R_i(t) \ge 0 \equiv R_{i,\mathrm{bp}}(t)$) :} Poids opérationnel propre au domaine, gagné exclusivement au sein de l'ontologie de ce n\oe{}ud et soumis à l'entropie réputationnelle exponentielle $\lambda$ (Équation~\ref{eq:reputation_decay}).
+\end{enumerate}
+
+En vertu de l'Équation~\eqref{eq:l5_unified_voting_law}, lorsqu'un n\oe{}ud mature de $N_s = 50$ membres entre en Équilibre dormant ($R_j(t) \to 0$), le poids de vote total du n\oe{}ud converge vers le plancher civique $\sum_{j=1}^{N_s} V_j(t) = N_s \cdot B = 50$. Un mainteneur unique effectuant une rustine isolée ($\Delta R = 0{,}5$) ne détient que $\frac{1 + 0{,}5}{50 + 0{,}5} \approx 2{,}97\,\%$ du poids décisionnel --- assurant une transition gracieuse d'une ingénierie active pondérée par le métier lors d'un démarrage mouvementé vers une garde civique «~une personne, une voix~» durant la dormance, sans le moindre commutateur de mode manuel.
+
+\subsection{Régimes d'échelle universels (\texorpdfstring{$N_s = 1$, $N_s = 2$, $N_s \gg 2$}{N\_s = 1, 2, >> 2}) et portée stricte \texorpdfstring{$N_s$ c.\ $N_p$}{N\_s c. N\_p}}
+
+L'Équation~\eqref{eq:l5_unified_voting_law} s'adapte sans couture aux trois régimes structurels humains (Volume compagnon~5, chapitre~3) :
+\begin{itemize}
+  \item \textbf{Régime I --- N\oe{}ud de Genèse en solo ($N_s = 1$) :} Une artisane ou un fondateur de studio travaillant seul détient $V_1(t) / V_1(t) = 100\,\%$ de la voix interne de Couche~5 de son n\oe{}ud personnel dès le Jour~0 ($R_1(0) = 0 \implies V_1(0) = 1$), jouissant d'une autonomie personnelle sans friction tout en important des pactes externes de sécurité d'outillage et en respectant les baux de frontière spatiale de l'Hyperviseur de n\oe{}ud enveloppant.
+  \item \textbf{Régime II --- Collaboration dyadique ($N_s = 2$) :} Tout gardiennage acquis $R_1(t) > R_2(t)$ départage une égalité opérationnelle entre deux personnes en faveur de la praticienne active (par exemple, une mentore chevronnée guidant un apprenti à $R_2 = 0$ dans le Scénario~$\kappa$), tandis que des artefacts ouverts de Couche~6 adressés par contenu garantissent la liberté de bifurcation ontologique sans friction si deux cofondateurs divergent sur le plan créatif.
+  \item \textbf{Régime III --- Communs communautaires polycentriques ($N_s \gg 2$) :} Dès que l'effectif actif dépasse le \textbf{seuil d'anti-capture} $N_s > R_{\max} + 2$ (soit $N_s \cdot 10\,000\,\mathrm{bp} > R_{\max,\mathrm{bp}} + 20\,000\,\mathrm{bp}$), même la part de l'ingénieur maître le plus réputé passe strictement sous $50\,\%$, jumelant leadership opérationnel mérité et plafond démocratique de sécurité.
+\end{itemize}
+
+Point crucial, le poids de vote $V_i(t) = 1 + R_i(t)$ au sein d'un n\oe{}ud de producteurs ou d'une guilde de métier s'applique strictement à l'\textbf{effectif du n\oe{}ud ($N_s$)}, jamais aux consommateurs externes ($N_p$) (\texttt{D4}). Dans la \textbf{Boulangerie à double boucle} (Scénario~$\gamma$), les 500 mangeurs de pain du quartier ($N_p$) ne reçoivent pas $B=1$ à l'intérieur de la Guilde de la Boulangerie de 5 personnes ($N_s = 5$) ; accorder à 500 non-boulangers un droit de vote sur l'hydratation du levain écraserait l'autonomie des travailleurs et exigerait un pistage panoptique de la consommation au comptoir. Au lieu de cela, les citoyennes et citoyens consignent leurs besoins localement en Couche~6 (\textit{Le Garde-Manger}), et leur \texttt{col-kmsd} local efface tous les DID personnels au moyen d'une preuve à divulgation nulle de connaissance d'appartenance en anneau \texttt{BBS+} avant de transmettre des vecteurs anonymes d'appétit de cohorte (\texttt{AnonymousAppetiteLeaseV50}) vers la Couche~4 et la Couche~3. Les résidents externes exercent un contre-pouvoir sans surveillance soit en retirant leurs baux anonymes de cueillette (ou en bifurquant vers un créneau de four adjacent), soit par leur adhésion $B=1$ au \textbf{N\oe{}ud Enveloppant de voisinage ou d'habitat} qui loue l'espace physique, l'alimentation électrique et le budget acoustique à la boulangerie.
+
+\subsection{Invariant anti-accumulation artificielle, entropie réputationnelle (\texorpdfstring{$\lambda$}{Lambda}) et Bouclier de congé de soin}
+
+Contrairement aux schémas spéculatifs à jetons du Web3, $R_{i,\mathrm{bp}}(t)$ ne peut être accumulé artificiellement par des tâches fictives auto-attribuées ou des validations synthétiques. Dans \texttt{col-kmsd}, l'émission d'un gain $\Delta R_{i,\mathrm{bp}} > 0$ exige une conjonction cryptographique à trois couches :
+\begin{equation}
+\Delta R_{i,\mathrm{bp}} > 0 \iff \text{Bail de demande validé L6} \;\land\; \text{Tâche BPMN accomplie L4} \;\land\; \text{Vérification matérielle L2/L3 }(\Delta \lambda_{\mathrm{ERC}} \le 0)
+\label{eq:l5_anti_farming}
+\end{equation}
+Lorsque la Couche~4 (\texttt{col-execd}) rapporte une tâche vérifiée ou l'achèvement d'une modernisation hybride Droit à la réparation liée à un \texttt{ClaimHandle} aveugle de 24 octets, \texttt{col-kmsd} crédite $\Delta R_{i,\mathrm{bp}}$ au Gardien tandis que l'exergie physique PoTW revient directement aux communs communautaires sur la Couche~3. Le travail de soin, l'éducation à la petite enfance et la médiation de conflits sont de même attestés par les conseils de guilde sans jamais monétiser ni jetoniser le soin.
+
+Pour empêcher une gérontocratie permanente tout en protégeant le repos humain, \texttt{col-kmsd} applique trois bornes mathématiques :
+\begin{itemize}
+  \item \textbf{Entropie réputationnelle exponentielle ($\lambda$) :} Le gardiennage opérationnel $R_i(t)$ décroît continuellement selon une demi-vie saisonnière $\tau_{1/2} = \frac{\ln 2}{\lambda}$ (par défaut $180$ jours dans \texttt{NodeMemberVoiceStateV50}), alors que le plancher civique $B = 10\,000\,\mathrm{bp}$ ne décroît jamais :
+  \begin{equation}
+      R_i(t) = R_i(t_0) \, e^{-\lambda (t - t_0)} + \int_{t_0}^{t} \dot{r}_i(\tau)\,e^{-\lambda(t - \tau)}\,d\tau
+      \label{eq:reputation_decay}
+  \end{equation}
+  \item \textbf{Plafonds sous-linéaires et seuils de concentration :} La prime opérationnelle sature de manière sous-linéaire, et le poids délégué est plafonné ($\le 20\,\%$ du poids total du n\oe{}ud) afin que l'hyperactivité laborieuse ne puisse jamais monopoliser un conseil.
+  \item \textbf{Le Bouclier de congé de soin :} Un Gardien ou une Gardienne peut activer un Bouclier de congé de soin privé via la Couche~6 (ou glisser physiquement le Loquet de repos en laiton --- \textit{Sanctuary Latch} --- de sa chambre dans le Scénario~$\sigma$) en cas de parentalité ou de cocon postnatal (\texttt{RQAP}), de maladie, de deuil ou de repos. Tant qu'il est actif, l'horloge de décroissance gèle complètement ($\lambda \gets 0$).
+\end{itemize}
+
+\subsection{Délégation liquide bornée}
+
+Aucun citoyen ni aucune citoyenne ne dispose du temps ou de l'envie de voter sur chaque devis d'ingénierie municipale. Les Gardiens peuvent déléguer leur poids de gardiennage au sein d'un conseil précis à un pair de confiance, et révoquer ou réorienter cette délégation à tout moment.
+
+Toutefois, la délégation liquide sans garde-fou concentre immanquablement le pouvoir entre les mains d'oligarques charismatiques \parencite{michels1911}. La Couche~5 encadre la délégation par quatre invariants structurels :
+\begin{enumerate}
+  \item \textbf{Limite stricte à un saut :} Le poids délégué ne peut être sous-délégué. Les chaînes se limitent à exactement un saut ($A \to B$ ; $B$ ne peut pas déléguer le poids de $A$ à $C$).
+  \item \textbf{Plafond d'absorption :} Tout poids délégué entrant est borné par le plafond personnel maximal $\mathcal{W}_{\max}$ de la personne déléguée. L'excédent au-delà du plafond est écarté du décompte.
+  \item \textbf{Expiration périodique :} Les délégations expirent automatiquement à la fin de chaque cycle saisonnier et doivent être activement renouvelées.
+  \item \textbf{Exercice public, source privée :} Les votes exprimés par une personne déléguée avec du poids délégué sont publics, car ils représentent un mandat de confiance communautaire. En revanche, le lien cryptographique identifiant qui a délégué à qui demeure privé à divulgation nulle de connaissance.
+\end{enumerate}
+La qualité de membre à la Chambre des communs ne peut être déléguée en aucune circonstance.
+
+\section{La cité intérieure : Hyperviseurs de n\oe{}uds enveloppants, les Quatre Piliers constitutionnels et la Jurisprudence à deux vitesses}
+\label{sec:l5-polity}
+
+\subsection{N\oe{}uds polycentriques chevauchants et Hyperviseur de n\oe{}ud enveloppant aveugle au domaine}
+\label{subsec:l5-enveloping-hypervisor}
+
+Le zonage urbain moderniste a imposé une monoculture spatiale rigide à la vie humaine : un bâtiment avait légalement le droit d'être \textit{soit} une résidence, \textit{soit} un bureau, \textit{soit} un atelier. Comme l'établit le Volume compagnon~5 (chapitres~4 et~5) sous les Dialogues~\texttt{D5} et~\texttt{D6}, la Couche~5 découple la topologie institutionnelle des coordonnées spatiales (\texttt{CCI-4}). Une même maison de ruelle verte, un triplex montréalais ou un plateau coopératif peut héberger simultanément un Foyer domestique $N_s = 4$, un Studio d'enregistrement solo $N_s = 1$ et un Établi de fabrication de précision $N_s = 1$ --- chacun conversant avec un unique démon sémantique local de Couche~6 tout en maintenant des espaces de noms de n\oe{}uds de Couche~5 indépendants dans \texttt{col-kmsd}. Même un n\oe{}ud solo $N_s = 1$ peut importer des gabarits externes de gouvernance de Couche~5 (tels que les portes de publication du Scénario~Zéro ou des pactes de sécurité de guilde d'outillage) pour interopérer avec des guildes extérieures sans céder le contrôle de son espace privé.
+
+Si $K$ n\oe{}uds colocalisés dans un même immeuble devaient négocier entre eux des traités horizontaux bilatéraux sur le bruit, l'ampérage des disjoncteurs, la chaleur et la poussière, la friction de coordination exploserait en $O(K^2)$. La Pile Souveraine élimine la politique horizontale en $O(K^2)$ en enveloppant les emprises physiques partagées dans une hiérarchie fractale d'\textbf{Hyperviseurs de n\oe{}uds enveloppants aveugles au domaine} :
+\begin{center}
+\textit{Enveloppe de pièce / logement / triplex} (\texttt{cB}, \texttt{mW}, \texttt{mK}, \texttt{mm}) $\longrightarrow$ \textit{Enveloppe de ruelle verte / micro-réseau} (transformateur $\mathrm{kVA}$, acoustique nocturne de ruelle) $\longrightarrow$ \textit{Enveloppe de bassin versant biorégional} (rabattement d'aquifère $\mathrm{mL/s}$, asymptotes $\lambda_{\mathrm{ERC}}$)
+\end{center}
+Chaque être humain exploitant un n\oe{}ud enfant à l'intérieur de cette emprise physique détient une adhésion $V_i(t) = 1 + R_i(t)$ au N\oe{}ud Enveloppant. Fait déterminant, le N\oe{}ud Enveloppant est \textbf{strictement aveugle au domaine} : il ne vote jamais sur la vitesse d'avance CNC de l'Établi, la recette de soupe aux pois du Foyer ou le mixage sonore du Studio. Il ratifie et applique uniquement les \textbf{invariants partagés de frontière physique} encapsulés dans des structures à virgule fixe 64 bits \textbf{\texttt{EnvelopingBoundaryLeaseV50}} (\texttt{max\_acoustic\_cb}, \texttt{max\_power\_mw}, \texttt{max\_exergy\_budget\_uj}, \texttt{max\_thermal\_delta\_mk}, \texttt{bounding\_box\_mm[6]} en 3D, et \texttt{lease\_ttl\_ms} fini obligatoire), vérifiés à la cloison par des capteurs de Couche~2 aveugles au domaine.
+
+\subsection{Les Quatre Piliers constitutionnels et la Jurisprudence à deux vitesses}
+\label{subsec:l5-four-pillars-jurisprudence}
+
+Chaque constitution de n\oe{}ud de Couche~5 dans \texttt{col-kmsd} s'articule autour de \textbf{Quatre Piliers constitutionnels} (\texttt{D6}, Volume compagnon~5, chapitre~4) :
+\begin{enumerate}
+  \item \textbf{Pilier I --- Allocation des surfaces (\texttt{collective:SurfaceAllocationPolicy}) :} Régit le multiplexage temporel, les baies spatiales, les durées de vie finies de baux (\texttt{lease\_ttl\_ms}) et les budgets de frontière du N\oe{}ud Enveloppant (\texttt{cB}, \texttt{mW}, \texttt{mK}, \texttt{mm}), incluant la répartition de la Boulangerie à double boucle à $8\,500\,\mathrm{bp}$ ($85\,\%$) de classiques vérifiés et $1\,500\,\mathrm{bp}$ ($15\,\%$) de \textit{montage} expérimental.
+  \item \textbf{Pilier II --- Capacités de travail (\texttt{collective:WorkCapabilityMatrix}) :} Conditionne l'actionnement opérationnel à la vérification d'attestations de sécurité \texttt{BBS+} à divulgation nulle de connaissance (Scénario~$\kappa$) avant que les tâches de Couche~4 puissent mettre sous tension le matériel de Couche~2. Le Pilier~II résout le \textbf{Paradoxe du démarrage à froid de l'apprenti} ($R_i(0) = 0$) en définissant des \textit{tâches de préparation non supervisées de palier~0} et des \textit{tâches d'apprenti cosignées par un mentor de palier~1} (verrouillages matériels à double clé \texttt{FROST}) afin que les nouveaux arrivants exécutent en toute sécurité de véritables flux de travail et bâtissent $R_i(t) > 0$ dès le Jour~1.
+  \item \textbf{Pilier III --- Voix procédurale (\texttt{collective:ProcessVoiceCharter}) :} Encode le registre des membres du n\oe{}ud $\mathcal{M}_{\mathrm{node}}$ ($N_s$), la loi unifiée du vote $V_i(t) = 1 + R_i(t)$ (les portes d'étalonnage critiques pour la sécurité en Couche~2/3 exigeant l'adoption concomitante de $\sum_{i \in \text{Oui}} R_{i,\mathrm{bp}}(t) \ge R_{\min,\mathrm{sécurité}}$ parmi les Gardiens certifiés), la demi-vie réputationnelle $\tau_{1/2}$, et la protection en Équilibre dormant.
+  \item \textbf{Pilier IV --- Règles de jurisprudence (\texttt{collective:JurisprudenceEngine}) :} Arbitre les différends physiques grâce à la \textbf{Jurisprudence à deux vitesses} :
+  \begin{itemize}
+    \item \textbf{La Voie rapide (Durées de bail finies et préemption de danger à la milliseconde) :} Aucun bail de capacité ou d'espace n'est perpétuel (\texttt{lease\_ttl\_ms} empêche l'accaparement indéfini des ressources). Dès que les capteurs de bordure de Couche~2 détectent un danger aigu d'intégrité physique (\texttt{preemption\_priority\_tier >= 900}, par exemple un tuyau d'eau éclaté par le gel hivernal exigeant un aspirateur d'urgence bruyant à $820\,\mathrm{cB}$), la Couche~4 préempte automatiquement en quelques millisecondes les baux non sécuritaires de rang inférieur (comme un bail d'enregistrement calme à $420\,\mathrm{cB}$ du Studio) sans aucun délai de scrutin, tout en consignant un reçu cryptographique de préemption en Couche~3.
+    \item \textbf{La Voie lente (Compilation de différend en précédent par diff sémantique) :} Les votes communautaires ne se déclenchent \textit{que} lorsque la Couche~4 bloque nettement sur un conflit non urgent non mappé (\texttt{UNMAPPED\_POLICY\_CONFLICT}), remontant à travers \path{l4_l5.sock} et \path{l5_l6.sock} sous forme d'une \textbf{Carte de diff sémantique de Couche~6} lisible par l'humain. Une fois que les membres concernés ratifient une résolution selon $V_i(t) = 1 + R_i(t)$, la Couche~6 recompile la décision vers la Couche~5 et la Couche~4 en prédicat de garde entier permanent afin que la communauté \textit{ne vote jamais deux fois sur le même conflit}.
+  \end{itemize}
+\end{enumerate}
+
+\subsection{Niveau un : gouverner l'Orchestrateur}
+\label{subsec:l5-level-one}
+
+\subsubsection{Le cycle de vie des politiques}
+
+Toute modification à la logique qui fait tourner le n\oe{}ud traverse six phases structurées :
+\begin{enumerate}
+  \item \textbf{Formulation de la proposition :} Amorçage sous forme d'intention en langage clair via la Couche~6 (\texttt{col-commonsd}) ; savoir rédiger des flux BPMN n'est pas une condition préalable à la participation humaine. Des Gardiens et Gardiennes d'expérience, appuyés par l'outillage de Couche~6, traduisent l'intention en flux formels.
+  \item \textbf{Simulation et épreuve de contrainte :} Les flux qui touchent à la réalité physique sont simulés dans Oasis sur des jeux de données historiques et des scénarios extrêmes (vagues de froid à $-25\,^\circ\mathrm{C}$, pannes d'îlotage, pointes d'étiage ou crues printanières). Les domaines protégés par le Protocole de refus (Section~\ref{sec:l5-refusal}) sont strictement exclus de la simulation comme intrant décisionnel.
+  \item \textbf{Délibération en conseil :} La proposition est débattue au sein du conseil compétent, avec audiences publiques ouvertes aux parties touchées, incluant les voisins non-membres (Section~\ref{sec:l5-neighbours}).
+  \item \textbf{Ratification :} Le conseil tranche selon sa procédure décisionnelle ratifiée à travers les chambres requises.
+  \item \textbf{Liaison de justification :} Un dossier de justification est lié par empreinte cryptographique à la décision (Section~\ref{sec:l5-memory}).
+  \item \textbf{Compilation et déploiement :} Le flux ratifié est transmis via \texttt{/run/collective/ipc/l4\_l5.sock} à la Couche~4 (\texttt{col-execd}), dont le compilateur applique des vérifications de sécurité déterministes. Tout flux qui échoue à la validation retourne en conseil et n'est jamais déployé.
+\end{enumerate}
+
+\subsubsection{Les instruments permanents}
+
+L'Orchestrateur s'appuie sur des politiques permanentes que la Couche~5 ratifie et que la Couche~4 fait respecter face aux enveloppes d'actionnement physique (Tableau~\ref{tab:l5-instruments}).
+
+\begin{table}[htbp]
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{|p{0.20\textwidth}|p{0.34\textwidth}|p{0.28\textwidth}|p{0.10\textwidth}|}
+\hline
+\textbf{Instrument} & \textbf{Ce que décide la Couche 5} & \textbf{Comment la Couche 4 l'applique} & \textbf{Palier} \\
+\hline
+\textbf{Planchers écologiques} & L'existence des planchers (Noyau) ; quelles ressources en reçoivent et leurs valeurs numériques (Ordinaire, appuyé sur des preuves écologiques). & Préconditions compilées sur chaque enveloppe d'actionnement. & Noyau / Ordinaire \\
+\hline
+\textbf{Socle de survie} & Existence, portée et volume calorique/hydrique d'approvisionnement inconditionnel. & Financé immédiatement après les planchers écologiques. & Noyau \\
+\hline
+\textbf{Ordre de priorité} & Classement des demandes concurrentes lors de contention sur les ressources. & Évalué lorsque des intentions de réservation entrent en conflit. & Méta \\
+\hline
+\textbf{Plans d'urgence} & Déclencheurs, enveloppes et durée matérielle maximale. & Exécutés automatiquement sur déclencheur de capteur ; journalisés pour audit. & Ordinaire (borné par Méta) \\
+\hline
+\textbf{Plafond de capacité humaine} & Méthode d'agrégation des capacités autodéclarées. & Plafonne la demande en tâches humaines des flux en cours. & Méta \\
+\hline
+\textbf{Migrations et vidanges} & Comment les instances en cours basculent vers de nouvelles versions ou s'arrêtent sûrement. & Appliqués aux instances de flux actives en vol. & Ordinaire \\
+\hline
+\textbf{Plafonds d'export et besoins en devises} & Exergie résiduelle disponible pour l'exportation ; liste ratifiée des besoins externes pouvant motiver une levée de devises fiduciaires (chapitre~8). & Réservations d'export classées en dernier et réduites en premier. & Ordinaire (borné par Méta) \\
+\hline
+\end{tabular}
+\caption{Instruments permanents ratifiés par la Couche~5 et appliqués par la Couche~4.}
+\label{tab:l5-instruments}
+\end{table}
+
+\subsubsection{Flux de travail en cours et escalades}
+
+Lorsqu'un conseil amende un flux de travail, les instances en cours poursuivent leur exécution sous leur version d'origine, à moins que le conseil ne ratifie explicitement une migration reliant les anciens états aux nouveaux, ou n'ordonne une vidange acheminant les instances vers leur voie de compensation. Les conflits entre deux planchers inviolables remontent de la Couche~4 vers les autorités d'escalade désignées à l'intérieur de fenêtres temporelles strictes ; si aucune résolution ne survient, l'enveloppe de repli la plus sûre demeure en vigueur.
+
+\subsubsection{Appariement des tâches}
+\label{sec:l5-matching}
+
+Les intentions de tâches arrivent de la Couche~4 sans identifiants personnels. La Couche~5 vérifie l'admissibilité par preuves BBS+ à divulgation nulle de connaissance et livre les offres à la Couche~6. Lorsqu'un Gardien ou une Gardienne admissible accepte, la Couche~5 renvoie une poignée anonyme de réclamation à la Couche~4, qui réserve les enveloppes de la tâche. À l'achèvement, la Couche~4 retourne une attestation indexée à cette poignée, permettant à la Couche~5 de créditer la richesse réputationnelle tout en préservant l'intimité totale de la travailleuse ou du travailleur. Le refus d'une tâche est toujours libre et sans pénalité.
+
+\subsection{Niveau deux : gouverner son propre domaine}
+\label{subsec:l5-level-two}
+
+\subsubsection{Frontières et les deux Chambres}
+
+Tout conseil ancré physiquement opère à travers deux chambres délibératives distinctes :
+\begin{itemize}
+  \item \textbf{La Chambre de gardiennage (Chambre de compétence) :} Les membres votent avec un poids proportionnel à leur richesse réputationnelle décroissante et plafonnée dans ce domaine précis. Cette chambre tranche les questions de \textit{méthode} : mise en \oe{}uvre technique, conception des flux, calendriers d'entretien et arbitrages d'ingénierie.
+  \item \textbf{La Chambre des communs (Chambre de finalité) :} Chaque résident reconnu touché par les ressources du conseil détient exactement une voix. Cette chambre tranche les questions de \textit{finalité} : quels objectifs poursuivre, quelles limites écologiques s'appliquent, comment répartir les ressources, et si un projet proposé doit même voir le jour.
+\end{itemize}
+
+Les ajustements opérationnels courants ne requièrent que la Chambre de gardiennage, bien qu'une pétition signée par un seuil de membres des Communs puisse évoquer toute décision opérationnelle devant l'assemblée plénière. Les règles d'allocation, les prélèvements sur les ressources et les amendements constitutionnels exigent des majorités concomitantes dans les \textit{deux} chambres. Ce bicaméralisme satisfait le principe fondamental de conception d'Ostrom \parencite{ostrom1990} : les personnes touchées par les règles opérationnelles participent activement à leur formulation, tout en préservant la compétence pratique des Gardiens et Gardiennes d'expérience.
+
+\subsubsection{Procédures de décision enfichables}
+
+Les communautés humaines parviennent à l'accord par des chemins culturels pluriels. Une pile monolithique ne doit jamais imposer une culture décisionnelle unique à la terre entière. Chaque conseil choisit sa procédure de décision dans une bibliothèque de protocoles vérifiés :
+\begin{itemize}
+  \item \textbf{Supermajorité délibérative :} Vote formel exigeant un seuil défini (p.~ex. $66\,\%$ ou $75\,\%$) après une délibération structurée.
+  \item \textbf{Sociocratie par consentement :} Les propositions sont adoptées sauf si un membre soulève une objection motivée et prépondérante fondée sur la mission essentielle de la communauté.
+  \item \textbf{Assemblée par consensus :} Consentement unanime intégral, adapté aux unités de vie intimes et aux foyers fondateurs \parencite{mansbridge1980}.
+  \item \textbf{Comités de révision par tirage au sort :} Jurys citoyens délibératifs tirés au sort parmi les membres, chargés d'évaluer les dossiers litigieux à l'abri du lobbyisme factionnel.
+\end{itemize}
+Le choix de la procédure décisionnelle d'un conseil constitue une méta-règle, modifiable uniquement selon le seuil rehaussé du palier Méta.
+
+\subsubsection{Application sans violence : justice réparatrice et transformatrice}
+\label{sec:l5-sanctions}
+
+Les premiers utopistes de la cybernétique prétendaient que l'automatisation logicielle rendrait la coercition politique caduque. Cette prétention est fausse. Une vanne automatisée peut refuser de s'ouvrir lorsque le quota d'irrigation est atteint, mais elle ne peut arrêter une personne armée d'une clé à tuyaux ; et un algorithme qui coupe l'eau potable à un être humain commet lui-même un acte de violence.
+
+La Couche~5 scinde l'application des règles en deux domaines distincts :
+\begin{itemize}
+  \item \textbf{Contraintes sur les actions (Machines déterministes) :} La Couche~4 rejette automatiquement les enveloppes d'actionnement qui enfreignent les planchers écologiques ratifiés ou les socles de survie. Ces contraintes s'appliquent uniformément à tous, ne ciblent jamais un individu et ne compromettent jamais les socles vitaux.
+  \item \textbf{Réponses aux personnes (Justice réparatrice et transformatrice) :} Lorsqu'un individu enfreint les accords communautaires ou contourne les verrous physiques, la réponse est menée par des personnes vivantes selon les principes de la \textit{Justice réparatrice} \parencite{zehr1990} --- dans la lignée des approches québécoises d'\textit{Équijustice} et des modes privés de prévention et de règlement des différends (\texttt{PRD}, \texttt{art.~1--7} et \texttt{Livre~VII, art.~605--655 C.p.c.}). La réponse initiale n'est jamais punitive : c'est un cercle animé réunissant les personnes lésées et la personne responsable afin de comprendre le contexte, répondre aux besoins sous-jacents et convenir de modalités concrètes de réparation. Tout danger de violence conjugale, d'agression ou de coercition échappe toutefois immédiatement au cercle par un contournement de Havre sûr en $< 500\,\mathrm{ms}$ (\texttt{SafeHarborSeverance}), appuyé côté Couche~7 par le droit de résiliation immédiate du bail prévu à l'\texttt{art.~1974.1 C.c.Q.} : aucune personne survivante n'est jamais contrainte à la médiation avec son agresseur.
+\end{itemize}
+
+Ce n'est que si les démarches réparatrices échouent ou sont refusées que des sanctions graduées s'appliquent \parencite{ostrom1990}. Ces mesures peuvent inclure la suspension temporaire d'habilitations précises, la réduction du poids de gardiennage dans le conseil touché, ou l'accompagnement obligatoire par un pair lors de l'usage d'outillage. Chaque mesure est strictement bornée dans le temps et trace un chemin clair et atteignable vers le rétablissement complet des droits. \textbf{Aucune sanction ne peut jamais retirer ni réduire le socle de survie.} Le retrait intégral du statut de membre demeure une mesure extraordinaire réservée à la violence irrésolue, encadrée par toutes les garanties d'équité procédurale.
+
+\subsubsection{Équité procédurale et Conseils de révision par tirage au sort}
+\label{sec:l5-dueprocess}
+
+Toute sanction disciplinaire ou suspension d'habilitation exige un respect rigoureux de l'équité procédurale : avis écrit du tort allégué, possibilité d'être entendu, droit à l'accompagnement par des porte-parole choisis, motifs consignés par écrit et droit d'appel inconditionnel.
+
+Les appels sont entendus par un \textbf{Conseil de révision} dont les membres sont désignés par \textit{tirage au sort} (\textit{sortition}) parmi l'ensemble des membres pour des mandats courts et échelonnés. Le tirage au sort isole l'instance d'appel des factions politiques qui ont dominé le différend initial. Lorsqu'un appel démontre une violation plausible du Noyau intangible, le Conseil de révision peut prononcer une injonction suspensive, gelant l'exécution d'une règle ordinaire le temps de l'enquête.
+
+\subsection{Niveau trois : se gouverner soi-même}
+\label{subsec:l5-level-three}
+
+\subsubsection{La règle de reconnaissance et le Pacte de Genèse}
+
+Tout ordre constitutionnel durable exige une règle ultime permettant d'identifier quelles règles sont valides \parencite{hart1961}. En Couche~5, ce fondement est le \textit{Pacte de Genèse} : l'accord constitutionnel fondateur ratifié à l'unanimité, en personne, par les Gardiens et Gardiennes fondateurs qui constituent le Conseil de Genèse lors du Protocole de Genèse (chapitre~9). Le Pacte établit le Noyau intangible, les Méta-règles et les procédures selon lesquelles chacun peut être amendé. Une règle est valide dans le n\oe{}ud si et seulement si elle a été adoptée selon une procédure reconnue par le Pacte.
+
+\subsubsection{Les trois paliers de règles et garanties d'auto-amendement}
+\label{sec:l5-tiers}
+
+Pour protéger l'ordre juridique contre le paradoxe de l'auto-amendement --- où une majorité ordinaire modifie la constitution pour verrouiller son propre pouvoir --- les règles sont stratifiées en trois paliers distincts (Tableau~\ref{tab:l5-tiers}) :
+
+\begin{table}[htbp]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{|p{0.18\textwidth}|p{0.38\textwidth}|p{0.38\textwidth}|}
+\hline
+\textbf{Palier de règle} & \textbf{Portée constitutionnelle} & \textbf{Exigence d'amendement} \\
+\hline
+\textbf{Noyau intangible} & Socle de survie inconditionnel ; existence des planchers écologiques ; droit de refus ; droit de sortie ; confidentialité des bulletins, de la santé et des congés de soin ; équité procédurale ; mandat réparateur. & Double supermajorité dans les deux chambres (typiquement $80\,\%$), séparée par une période de réflexion obligatoire de 60 jours, ratifiée en assemblée physique en personne. \\
+\hline
+\textbf{Méta-règles} & Procédures de décision ; seuils de vote ; plafonds et expiration des délégations ; demi-vies de décroissance ; sélection du Conseil de révision ; voies d'escalade ; ordres de priorité. & Supermajorité dans les deux chambres (typiquement $66\,\%$) avec période de réflexion de 30 jours. \\
+\hline
+\textbf{Politique ordinaire} & Définitions précises des flux de travail ; quotas numériques ; valeurs saisonnières des planchers ; plans d'urgence ; attribution des tâches ; pactes commerciaux bilatéraux. & Procédure de décision ratifiée du conseil responsable dans ses chambres requises. \\
+\hline
+\end{tabular}
+\caption{Les trois paliers de règles et leurs exigences d'amendement constitutionnel.}
+\label{tab:l5-tiers}
+\end{table}
+
+Trois garde-fous constitutionnels protègent cette hiérarchie :
+\begin{enumerate}
+  \item \textbf{Invariant de seuil :} Un seuil d'amendement ne peut être modifié que par le seuil qu'il exige présentement. Une majorité à $51\,\%$ ne peut jamais voter l'abaissement d'une exigence de supermajorité à $80\,\%$.
+  \item \textbf{Intangibilité des clauses d'intangibilité :} Les clauses qui définissent le Noyau intangible font elles-mêmes partie du Noyau intangible.
+  \item \textbf{Dates de révision obligatoires (Clôture de Chesterton) :} Toute règle située au-dessus du palier ordinaire porte une date d'examen d'expiration. À cette échéance, la communauté doit relire le dossier de justification d'origine de la règle (Section~\ref{sec:l5-culture}). Une règle n'est maintenue que si la communauté réaffirme activement pourquoi elle a été érigée.
+\end{enumerate}
+
+\subsection{Pouvoirs d'urgence et droit de sortie inconditionnel}
+
+Les plans d'urgence sont ratifiés en assemblées calmes et stockés en Couche~5 en vue d'une exécution déterministe lorsque des déclencheurs surviennent (tels que la télémétrie de crue printanière ou une déconnexion du réseau électrique comme lors d'un épisode de grand verglas). La Couche~5 encadre strictement les pouvoirs d'urgence : chaque plan porte une minuterie matérielle immuable (p.~ex. 72 heures) au terme de laquelle il expire automatiquement à moins d'être explicitement réautorisé par vote du conseil. Qui plus est, les pouvoirs d'urgence ne peuvent jamais suspendre le Noyau intangible ni contourner le Pare-feu des besoins fondamentaux.
+
+Enfin, chaque membre jouit d'un \textbf{Droit de sortie} inconditionnel \parencite{hirschman1970}. Toute personne peut partir à tout instant, en emportant ses dossiers personnels, ses attestations cryptographiques et ses outils. Une communauté que l'on peut quitter librement doit persuader plutôt que contraindre ; la disponibilité de la sortie préserve l'intégrité morale de la prise de parole.
+
+\section{Maillage fédéré : échanges inter-n\oe{}uds et routage des ressources}
+\label{sec:l5-federation}
+
+\subsection{L'illusion du jardin clos}
+
+Une pathologie récurrente hante les communautés intentionnelles et les mouvements écologiques radicaux : le fantasme de l'île autosuffisante.
+
+Depuis plus de deux siècles, des expériences utopiques ont tenté de se retrancher derrière des clôtures foncières ou au fond de vallées isolées en proclamant l'autarcie totale \parencite{kanter1972, christian2003}. Convaincues que toute interaction avec le reste du monde équivaut à une contamination idéologique, elles tentent de cultiver toute leur nourriture, de produire toute leur énergie et de fabriquer tous leurs outils sur une terre d'une vingtaine d'acres.
+
+Le bilan historique de ces tentatives est tragiquement constant. Aucune parcelle de vingt acres ne renferme à la fois un gisement de fer, une fonderie de silicium, une tour d'étirage de fibre optique et une pharmacopée botanique complète. Lorsque l'unique tracteur du domaine casse un engrenage différentiel en acier trempé ou qu'un gel tardif de mai détruit les semences, la communauté isolée fait face à un trilemme brutal : subir une privation aiguë, renier ses principes pour acheter auprès de fournisseurs corporatifs, ou se dissoudre dans l'épuisement.
+
+L'autarcie à l'échelle d'un établissement isolé est une impossibilité thermodynamique. La véritable résilience écologique n'est pas monastique ; elle est \textit{mycélienne}.
+
+Dans une forêt mature des Laurentides ou de l'Estrie, un érable à sucre ou une épinette noire solitaire ne peut survivre à une grave infestation d'insectes ni à une sécheresse prolongée sur ses seules réserves internes. L'arbre survit parce que, sous le tapis forestier, s'étend un réseau mycorhizien dense et polycentrique. À travers cette maille fongique, les arbres échangent leurs surplus de carbone et de sucres avec les peuplements voisins de merisiers (bouleaux jaunes) et de cèdres blancs contre de l'azote, du phosphore et de l'humidité. Lorsqu'une attaque de ravageurs survient, des signaux biochimiques d'alerte se propagent dans le réseau d'hyphes, incitant les arbres éloignés à synthétiser des tanins défensifs avant même l'arrivée du fléau. Nul arbre maître ne commande la forêt, et nulle banque fongique centrale ne tarife les nutriments. La forêt forme une communauté antifragile de pairs souverains fédérés par réciprocité métabolique localisée.
+
+Si la Pile Souveraine s'arrêtait à la frontière d'un seul n\oe{}ud, elle bâtirait de fragiles jardins clos. Pour assurer la durée civilisationnelle, la Couche~5 fournit les protocoles grâce auxquels des n\oe{}uds autonomes fédèrent leur richesse matérielle au sein d'une maille biorégionale interconnectée.
+
+\subsection{La cybernétique de la viabilité : les Systèmes 1 à 5}
+
+La gouvernance d'un réseau interconnecté de communautés souveraines obéit à la loi de la variété requise d'\textcite{ashby1956} : un système de régulation ne peut maintenir la stabilité que si sa variété interne égale ou dépasse la variété de l'environnement qu'il régule :
+\begin{equation}
+    V_R \ge V_E
+    \label{eq:ashby_law}
+\end{equation}
+Dans une biorégion ouverte comprenant $N$ n\oe{}uds souverains, la variété opérationnelle combinée --- dynamique microbienne des sols, précipitations microclimatiques, dégradation des batteries sous le gel et besoins humains de soin --- est combinatoirement immense :
+\begin{equation}
+    V_E = \prod_{i=1}^N |\Omega_i|
+    \label{eq:bioregional_variety}
+\end{equation}
+Tout système centralisé qui achemine les ressources physiques via un planificateur central unique ou un grand livre distribué mondial souffre inévitablement d'un déficit fatal de variété ($V_{\mathrm{central}} \ll V_E$). Pour conserver le contrôle, un planificateur central est mathématiquement contraint de détruire la variété : il impose des quotas rigides de production, normalise les besoins humains et étouffe l'autonomie locale. Dès qu'un choc environnemental dépasse son étroite bande passante, le goulot central s'effondre.
+
+La Couche~5 évite ce piège en mettant en \oe{}uvre le \textit{Modèle du système viable} (MSV / VSM) de Stafford Beer à travers des paliers récursifs \parencite{beer1972, beer1979} :
+\begin{enumerate}
+    \item \textbf{Système 1 (Autonomie opérationnelle) :} Chaque n\oe{}ud individuel constitue un Système~1 autonome. Dans la cybernétique de Beer, les unités du Système~1 jouissent d'une autonomie opérationnelle complète. La fédération biorégionale ne détient aucune autorité sur l'Orchestrateur interne d'un n\oe{}ud (\texttt{col-execd}), son grand livre local ou son appariement de tâches. La variété est absorbée à la source.
+    \item \textbf{Système 2 (Coordination anti-oscillatoire) :} Laissées sans coordination, des unités opérationnelles indépendantes produisent de violentes oscillations d'essor et de pénurie --- le classique effet coup de fouet dans les chaînes d'approvisionnement distribuées \parencite{forrester1961}. Le Système~2 amortit ces oscillations. Il s'incarne dans le protocole de routage décentralisé, où les n\oe{}uds échangent des vecteurs de capacité et des horaires de transport pour synchroniser les transferts physiques sans ordres descendants.
+    \item \textbf{Système 3 et Système 3* (Homéostasie et audit à divulgation nulle) :} Le Système~3 veille à la synergie interne et équilibre les flux d'exergie sur le réseau. Le Système~3* fournit le canal d'audit. Plutôt que de déployer des inspecteurs intrusifs ou une surveillance panoptique, le Système~3* opère par \textit{preuves à divulgation nulle de connaissance et signatures à seuil} \parencite{rose2020zero}. Lorsqu'un n\oe{}ud exécute un transfert d'exergie, il prouve la livraison par une Preuve cryptographique de travail thermodynamique sans révéler son inventaire interne, ses listes de membres ni sa télémétrie privée.
+    \item \textbf{Système 4 (Prospective et simulation biorégionale) :} Le Système~4 regarde vers l'extérieur et vers l'avenir. Il relie les jumeaux numériques des n\oe{}uds appairés dans des simulations Oasis afin de prévoir l'hydrologie à long terme des bassins versants, les sécheresses saisonnières et les défaillances des infrastructures héritées, alimentant les comités inter-n\oe{}uds des générations futures.
+    \item \textbf{Système 5 (Identité normative et politique invariante) :} Le Système~5 préserve l'éthos et l'identité systémiques. Il s'incarne dans le Pacte de fédération biorégionale et le Noyau intangible, veillant à ce que les échanges inter-n\oe{}uds ne violent jamais les engagements fondateurs : socles de survie inconditionnels, planchers écologiques et droit de refus.
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{|p{0.18\textwidth}|p{0.38\textwidth}|p{0.38\textwidth}|}
+\hline
+\textbf{Sous-système VSM} & \textbf{Rôle interne du n\oe{}ud (Couches 1--5)} & \textbf{Rôle dans la Fédération biorégionale} \\
+\hline
+\textbf{Système 1} & Cellules autonomes de production, micro-réseaux, ateliers & N\oe{}uds souverains autonomes \\
+\hline
+\textbf{Système 2} & Ordonnanceur de flux de l'Orchestrateur (\texttt{col-execd}) & Protocole de routage à vecteur de chemin (\texttt{col-kmsd}) ; amortissement par Anneaux de confiance \\
+\hline
+\textbf{Système 3 / 3*} & Assemblée bicamérale locale ; Preuve de travail thermodynamique & Traités bilatéraux d'appairage ; audits de livraison à divulgation nulle \\
+\hline
+\textbf{Système 4} & Simulation Oasis locale ; télémétrie des capteurs & Modélisation climatique de bassin versant biorégional ; comités inter-n\oe{}uds \\
+\hline
+\textbf{Système 5} & Pacte de Genèse ; droits du Noyau intangible & Pacte de fédération biorégionale ; droit universel de refus \\
+\hline
+\end{tabular}
+\caption{Correspondance du Modèle du système viable de Stafford Beer entre opérations internes et maillage fédéré.}
+\label{tab:l5-vsm-mapping}
+\end{table}
+
+\subsection{La dialectique des parties et du tout}
+
+Le maillage fédéré résout la tension politique millénaire entre la partie autonome et le tout collectif. L'erreur centraliste subordonne la partie au tout, sacrifiant la liberté à l'optimisation bureaucratique ; l'erreur atomiste isole la partie du tout, engendrant une précarité autarcique où la moindre défaillance locale entraîne la ruine.
+
+La synthèse cybernétique démontre que le tout émerge strictement de l'association volontaire et non coercitive de parties libres. Comme l'a démontré \textcite{kropotkin1902}, l'entraide n'est pas un altruisme sentimental, mais un mécanisme évolutif objectif de survie dans les milieux rigoureux. De plus, selon la philosophie de l'individuation de \textcite{simondon2020}, un n\oe{}ud souverain n'abandonne pas son identité par l'appairage ; sa souveraineté s'\textit{actualise} au contraire à travers la relation transindividuelle. Un établissement isolé n'est qu'une redoute assiégée. Un n\oe{}ud maillé jouit d'une résilience métabolique parce que son surplus d'exergie rayonne le long de lignes de confiance mutuelle, tissant des droits réciproques qui le protègent dans l'adversité locale.
+
+Fait décisif, suivant la théorie des systèmes autopoïétiques de \textcite{luhmann1995}, la coopération inter-n\oe{}uds exige une stricte \textit{clôture opérationnelle}. Un n\oe{}ud peut ouvrir ses interfaces de routage aux n\oe{}uds voisins précisément parce que sa frontière constitutionnelle interne --- son Pacte de Genèse, sa Toile de confiance et son Grand Livre Thermodynamique --- reste imperméable à toute exécution extérieure. La fédération ne pénètre pas le n\oe{}ud ; elle s'interface avec lui.
+
+\subsection{Communs polycentriques à travers les Anneaux de confiance}
+
+L'échange inter-n\oe{}uds est structuré en commun polycentrique, traduisant directement les principes de conception institutionnelle d'\textcite{ostrom1990, ostrom2010} en mécanismes cryptographiques (Tableau~\ref{tab:l5-ostrom-mapping}).
+
+\begin{table}[htbp]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{|p{0.26\textwidth}|p{0.70\textwidth}|}
+\hline
+\textbf{Principe de conception d'Ostrom} & \textbf{Mise en \oe{}uvre dans la Couche 5 de la Pile Souveraine} \\
+\hline
+\textbf{1. Limites clairement définies} & Arpentages physiques de Fiducie d'utilité sociale (\texttt{FUS}, \texttt{art.~1270--1298 C.c.Q.}) et de fiducie foncière communautaire (modèle de Milton-Parc) ; DID par paires ; attestations vérifiables BBS+ ; Anneaux de confiance ($R_0$ à $R_6$) bornant la propagation des annonces de routes. \\
+\hline
+\textbf{2. Concordance avec les conditions locales} & Politiques de routage et plafonds d'exportation calibrés sur les courbes d'entropie thermodynamique locales, l'état de charge des batteries et la capacité portante du bassin versant. \\
+\hline
+\textbf{3. Dispositifs de choix collectif} & Traités bilatéraux, ententes d'appairage et plafonds d'exportation ratifiés à la fois par la Chambre de gardiennage et la Chambre des communs des n\oe{}uds participants. \\
+\hline
+\textbf{4. Surveillance responsable} & Audits de livraison à divulgation nulle du Système~3* ; reçus cryptographiques de Preuve de travail thermodynamique ; comptes séquestres à multi-signatures à seuil. \\
+\hline
+\textbf{5. Sanctions graduées} & Déclassement algorithmique de chemin $\to$ limitation du débit des annonces de routes $\to$ suspension temporaire d'appairage $\to$ révocation formelle du traité. Zéro coercition physique. \\
+\hline
+\textbf{6. Mécanismes de résolution des conflits} & Comités de révision biorégionaux tirés au sort parmi des n\oe{}uds pairs non impliqués ; médiation réparatrice facilitée avant toute révision de traité. \\
+\hline
+\textbf{7. Reconnaissance minimale du droit d'organisation} & Autonomie constitutionnelle interne absolue ; les Pactes de Genèse ne peuvent être amendés, contestés ni annulés par des instances fédérales externes. \\
+\hline
+\textbf{8. Entreprises imbriquées (Subsidiarité)} & Imbrication polycentrique : Cellule de vie $\to$ Conseil du n\oe{}ud $\to$ Grappe de vallée ou de quartier $\to$ Guilde de bassin versant $\to$ Fédération biorégionale $\to$ Dorsale maillée continentale. \\
+\hline
+\end{tabular}
+\caption{Traduction des huit principes des communs d'Elinor Ostrom dans le maillage fédéré de Couche~5.}
+\label{tab:l5-ostrom-mapping}
+\end{table}
+
+\subsection{La hiérarchie des Anneaux de confiance à 7 paliers}
+\label{subsec:l5-trust-rings}
+
+Les relations d'appairage, la visibilité et les politiques de routage rayonnent vers l'extérieur à travers sept \textit{Anneaux de confiance} concentriques ($R_0$ à $R_6$), illustrés à la Figure~\ref{fig:l5-trust-rings-topology} :
+
+\begin{enumerate}
+  \item \textbf{Anneau 0 (Le Sanctuaire convivial / Le Foyer) :} Foyer domestique colocalisé et sanctuaire public inconditionnel. Eau potable, accès au garde-manger, recharge solaire d'appareils et triage médical ouverts à tout être humain sans clé, sans inscription et sans surveillance. Conforme à la doctrine d'immunité sociale ; poids de vote de gouvernance nul.
+  \item \textbf{Anneau 1 (L'Établissement / Communs de guilde) :} Périmètre de vie du n\oe{}ud de Genèse ($\le 500$~m), apprentis et bénévoles actifs. DID éphémères par paires (\texttt{did:peer}) et attestations de sécurité BBS+. Accès supervisé aux outils ; voix consultative aux assemblées de gardiennage.
+  \item \textbf{Anneau 2 (Les Communs / Voisins de ruelle verte ou de village) :} Communauté accessible à pied ($\le 5$~km). Gardiens et Gardiennes du pacte dotés de clés maîtresses en enclaves matérielles (\texttt{ATECC608A}). Plein droit de vote bicaméral. Partage direct d'outillage, grainothèques et canaux bilatéraux de compensation.
+  \item \textbf{Anneau 3 (La Guilde de bassin versant / Voisins physiques) :} Grappe d'un sous-bassin hydrologique ($\le 30$~km, par exemple entre rives de l'archipel d'Hochelaga, vallées du Richelieu ou des Laurentides). Liaisons directes LoRa, maille Wi-Fi 802.11s, interconnexions CC de micro-réseaux et tracteurs utilitaires électriques partagés. Lignes bilatérales de crédit d'entraide et équilibrage électrique en temps réel.
+  \item \textbf{Anneau 4 (La Fédération biorégionale) :} Fédération régionale de bassin versant ($\le 150$~km, couvrant le Bassin du Saint-Laurent entre Montréal, la Montérégie, les Laurentides et l'Estrie). Reliée par liaisons haute tension à courant continu (HVDC), émetteurs-récepteurs optiques sur fibre noire et corridors ferroviaires ou fluviaux. Gouvernée par des Conseils polycentriques de bassin versant au moyen de signatures à seuil agrégées (FROST/BLS). Coordonne les planchers écologiques partagés, la montaison saisonnière des poissons et les réserves collectives de grains.
+  \item \textbf{Anneau 5 (Le Corridor continental / Macro-Maille) :} Corridors écologiques et fédérations transcontinentaux ($\le 1000$~km) communiquant par réseautage tolérant aux délais (DTN) \parencite{fall2003} sur radiopaquet, fibre noire ou messagers physiques. Assure l'échange d'outillage non périssable, le recyclage des métaux rares et l'entraide en cas de sinistre.
+  \item \textbf{Anneau 6 (L'Écoumène / Périmètre hérité) :} Guildes planétaires ouvertes de métiers, organismes de normalisation et frontière adversariale héritée. Gouverné strictement à l'intérieur de la Couche~7 (\texttt{col-adversaryd}) via zones démilitarisées en stockage à froid (\textit{cold-store DMZ}) et Fiducies d'utilité sociale perpétuelles. Captation de devises fiduciaires (\texttt{CAD}) bornée strictement aux listes ratifiées de besoins ; zéro justificatif interne exposé.
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.88, every node/.style={transform shape}]
+    % Concentric Trust Rings
+    \draw[fill=teal!5, draw=teal!40, thick, dashed] (0,0) circle (5.4cm);
+    \draw[fill=cyan!8, draw=cyan!50, thick, dashed] (0,0) circle (4.1cm);
+    \draw[fill=blue!8, draw=blue!50, thick, dashed] (0,0) circle (2.8cm);
+    \draw[fill=green!60!black!15, draw=green!60!black!70, thick] (0,0) circle (1.5cm);
+    \draw[fill=orange!50!yellow!25, draw=orange!50!yellow!80, thick] (0,0) circle (0.65cm);
+
+    % Ring Labels
+    \node at (0, 0) {\textbf{\tiny $R_0$}};
+    \node at (0, 1.0) {\textbf{\scriptsize $R_1$ : Établissement}};
+    \node at (0, 2.1) {\textbf{\scriptsize $R_2$ : Communs / Quartier}};
+    \node at (0, 3.4) {\textbf{\small $R_3$ : Guilde de bassin}};
+    \node at (0, 4.7) {\textbf{\small $R_4$ : Fédération biorégionale}};
+
+    % Nodes in R1
+    \node[circle, fill=green!60!black!80, text=white, inner sep=1.5pt] (N0) at (0.2,-0.2) {\tiny $N_0$};
+
+    % Nodes in R2
+    \node[circle, fill=blue!70, text=white, inner sep=1.5pt] (N1) at (-1.8, 0.8) {\tiny $N_1$};
+    \node[circle, fill=blue!70, text=white, inner sep=1.5pt] (N2) at (1.6, -1.2) {\tiny $N_2$};
+
+    % Nodes in R3
+    \node[circle, fill=cyan!80, text=white, inner sep=1.5pt] (N3) at (-2.8, -1.8) {\tiny $N_3$};
+    \node[circle, fill=cyan!80, text=white, inner sep=1.5pt] (N4) at (3.1, 1.4) {\tiny $N_4$};
+
+    % Nodes in R4
+    \node[circle, fill=teal!90, text=white, inner sep=1.5pt] (N5) at (-4.2, 2.2) {\tiny $N_5$};
+    \node[circle, fill=teal!90, text=white, inner sep=1.5pt] (N6) at (4.0, -2.6) {\tiny $N_6$};
+
+    % Peering Links and Path Vectors
+    \draw[<->, thick, green!60!black!90] (N0) -- node[above, sloped]{\tiny BCC} (N1);
+    \draw[<->, thick, green!60!black!90] (N0) -- node[below, sloped]{\tiny BCC} (N2);
+    \draw[<->, thick, blue!80] (N1) -- node[above, sloped]{\tiny HVDC} (N3);
+    \draw[<->, thick, blue!80] (N2) -- node[below, sloped]{\tiny Cargo} (N4);
+    \draw[<->, thick, cyan!90] (N3) -- node[above, sloped]{\tiny Rail} (N5);
+    \draw[<->, thick, cyan!90] (N4) -- node[below, sloped]{\tiny FibreNoire} (N6);
+
+    % Path Vector Annotation Arrow
+    \draw[->, ultra thick, red!70, dashed] (N5) to[bend left=20] node[midway, above, sloped]{\tiny Vecteur de chemin : $[(N_3, R_4), (N_1, R_3), (N_0, R_2)]$} (N0);
+\end{tikzpicture}
+\caption{Anneaux de confiance concentriques ($R_0$ à $R_4$) et topologie d'appairage par vecteur de chemin dans un bassin versant biorégional.}
+\label{fig:l5-trust-rings-topology}
+\end{figure}
+
+\subsection{Le Protocole biorégional à vecteur de chemin (BPVP)}
+
+Pour acheminer des ressources physiques sans coordonnateur central, la Couche~5 adapte l'architecture du protocole BGP-4 (\textit{Border Gateway Protocol}, RFC~4271) \parencite{rekhter2006} à la conservation de la masse et à la thermodynamique.
+
+Dans le \textbf{Protocole biorégional à vecteur de chemin (BPVP)} --- également appelé \textbf{Protocole fédéré de routage des ressources (FRRP)} --- chaque N\oe{}ud souverain fonctionne comme un \textit{N\oe{}ud autonome} ($AN$), l'équivalent sociotechnique direct d'un Système autonome Internet (AS).
+
+\begin{table}[htbp]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{|p{0.22\textwidth}|p{0.36\textwidth}|p{0.36\textwidth}|}
+\hline
+\textbf{Métrique architecturale} & \textbf{BGP Internet (RFC 4271)} & \textbf{BPVP / FRRP de Couche 5} \\
+\hline
+\textbf{Unité souveraine de base} & Système autonome (AS, ASN) & N\oe{}ud autonome ($AN$, DID canonique) \\
+\hline
+\textbf{Entité routée} & Paquets IP sans état (données) & Exergie physique et masse matérielle (joules, kg, heures) \\
+\hline
+\textbf{Information de routage} & Accessibilité de couche réseau (NLRI) & Annonces de capacité et intentions de ressources \\
+\hline
+\textbf{Démon de routage} & \texttt{bgpd} / BIRD / FRRouting & \texttt{col-kmsd} (moteur politique et cryptographique) \\
+\hline
+\textbf{Routage intérieur} & OSPF / IS-IS (sauts internes de paquets) & \texttt{col-execd} (orchestration BPMN 2.0 Wasmtime) \\
+\hline
+\textbf{Moteur de politiques} & Cartes de routes, filtres AS-path, communautés & Anneaux de confiance, traités ricardiens, planchers écologiques \\
+\hline
+\textbf{Prévention des boucles} & Inspection de l'attribut AS-path & Inspection du vecteur de chemin par anneau ($\mathcal{P}$) ; rejet instantané \\
+\hline
+\textbf{Rail de règlement} & Chambres de compensation, frais de transit, monnaie fiduciaire (\$) & Canaux bilatéraux de compensation (parité exergétique de $3{,}6\,\mathrm{MJ}$) \\
+\hline
+\end{tabular}
+\caption{Comparaison architecturale entre le BGP d'Internet et le routage fédéré des ressources de Couche~5.}
+\label{tab:bgp_comparison}
+\end{table}
+
+\subsubsection{Annonces de capacité et vecteur de chemin par anneau}
+
+Contrairement aux routeurs IP qui annoncent des préfixes d'adresses, les N\oe{}uds autonomes diffusent des \textit{Annonces de capacité} signées. Une annonce $\mathcal{A}$ diffusée par le N\oe{}ud $u$ sur les liens d'appairage se définit formellement par :
+\begin{equation}
+\mathcal{A} = \big\langle \mathrm{adv\_id}, \, v_{\mathrm{orig}}, \, \mathcal{T}_{\mathrm{res}}, \, \mathbf{u}, \, Q_{\mathrm{avail}}, \, [\tau_{\mathrm{start}}, \tau_{\mathrm{end}}], \, \mathcal{P}, \, \mathcal{C}, \, H_{\mathrm{ttl}}, \, \sigma \big\rangle
+\label{eq:capability_advertisement}
+\end{equation}
+où $v_{\mathrm{orig}}$ est le DID du n\oe{}ud d'origine, $\mathcal{T}_{\mathrm{res}} \in \{\mathrm{Exergy}, \mathrm{Mass}, \mathrm{Tool}, \mathrm{Service}\}$ désigne la classe de ressource, $\mathbf{u}$ encode les spécifications techniques et les attestations de sécurité BBS+, $Q_{\mathrm{avail}}$ est la quantité exportable, $[\tau_{\mathrm{start}}, \tau_{\mathrm{end}}]$ est la fenêtre temporelle de disponibilité, $\mathcal{P}$ est le vecteur de chemin par anneau, $\mathcal{C}$ est la métrique de coût thermodynamique accumulé, $H_{\mathrm{ttl}}$ est la limite de sauts restante, et $\sigma$ est une signature cryptographique à seuil.
+
+Point capital, la quantité exportable disponible $Q_{\mathrm{avail}}(t)$ ne peut être fabriquée arbitrairement. La Couche~5 impose strictement qu'un n\oe{}ud n'annonce un surplus exportable qu'à partir d'actifs physiques vérifiés dépassant à la fois son plancher écologique inviolable et son socle de survie :
+\begin{equation}
+Q_{\mathrm{avail}}(t) = \max\left(0, \, Q_{\mathrm{inventory}}(t) - F_{\mathrm{eco}}(t) - B_{\mathrm{baseline}}(t)\right) \cdot \mathbf{1}_{\mathrm{export}}
+\label{eq:export_surplus_bound}
+\end{equation}
+où $\mathbf{1}_{\mathrm{export}} \in \{0, 1\}$ est le booléen d'autorisation d'exportation ratifié par l'Assemblée bicamérale locale.
+
+\subsubsection{L'invariant d'absence de boucle}
+
+Pour garantir que les annonces de routage ne circulent jamais en boucles infinies, chaque annonce transporte le \textit{Vecteur de chemin par anneau} $\mathcal{P}$, consignant la séquence des sauts souverains et les classifications d'Anneaux de confiance :
+\begin{equation}
+\mathcal{P} = \big[ (v_k, r_k), \, (v_{k-1}, r_{k-1}), \, \dots, \, (v_0, r_0) \big]
+\label{eq:ring_path_vector}
+\end{equation}
+où $v_0 = v_{\mathrm{orig}}$ et $v_k$ est le pair transmetteur immédiat. Lorsque le N\oe{}ud $w$ reçoit une annonce, \texttt{col-kmsd} évalue l'invariant d'absence de boucle :
+\begin{equation}
+\mathrm{LoopCheck}(w, \mathcal{P}) = 
+\left\{ \begin{array}{ll}
+\mathrm{DISCARD}, & \mbox{si } \exists (v_i, r_i) \in \mathcal{P} \mbox{ tel que } v_i = w, \\
+\mathrm{ACCEPT}, & \mbox{sinon}.
+\end{array} \right.
+\label{eq:loop_check}
+\end{equation}
+Si l'identifiant du n\oe{}ud destinataire figure n'importe où dans le vecteur $\mathcal{P}$, l'annonce est instantanément écartée. La découverte de routes multi-sauts converge de manière déterministe en temps $O(D)$, où $D$ est le diamètre du réseau.
+
+\subsubsection{Métrique d'atténuation thermodynamique du chemin}
+
+Le réseautage de données classique minimise le nombre de sauts ou les millisecondes. Dans le routage de ressources physiques, déplacer de la masse ou transmettre de l'énergie entraîne une dissipation thermodynamique irréversible. Le protocole évalue les chemins candidats à l'aide de la \textit{Fonctionnelle de coût thermodynamique} cumulée $\mathcal{C}(\mathcal{P})$ :
+\begin{equation}
+\mathcal{C}(\mathcal{P}) = \sum_{i=1}^{k} \Big( E_{\mathrm{transport}}(v_{i-1}, v_i, m, \Delta h) + \alpha \cdot \Delta t_{i-1, i} + \beta \cdot \Phi(r_i) + \lambda \cdot \mathcal{E}_{\mathrm{demurrage}}(t) \Big)
+\label{eq:thermo_cost}
+\end{equation}
+où :
+\begin{itemize}
+  \item $E_{\mathrm{transport}}$ est le travail mécanique requis pour déplacer la masse $m$ sur le dénivelé $\Delta h$ et la distance $d$ ($m g \Delta h / \eta + m C_{rr} d$), ou la dissipation thermique par effet Joule lors du transport électrique ($I^2 R \Delta t$) ;
+  \item $\alpha \cdot \Delta t$ pénalise la latence de transport pour les denrées biologiques périssables ;
+  \item $\Phi(r_i)$ représente la friction sociale liée à l'Anneau de confiance (nulle au sein des anneaux intimes, non nulle au franchissement des frontières biorégionales) ;
+  \item $\lambda \cdot \mathcal{E}_{\mathrm{demurrage}}$ rend compte de la décroissance entropique physique durant le transit (chapitre~4).
+\end{itemize}
+
+L'\textbf{Exergie effective livrée} $\mathcal{E}_{\mathrm{eff}}(\mathcal{P})$ pour une exergie initiale offerte $\mathcal{E}_0$ s'établit à :
+\begin{equation}
+\mathcal{E}_{\mathrm{eff}}(\mathcal{P}) = \mathcal{E}_0 \prod_{k=1}^n (1 - \lambda_k) - \sum_{k=1}^n \mathcal{E}_{\mathrm{transport}}(e_k)
+\label{eq:effective_exergy}
+\end{equation}
+où $\lambda_k$ est le facteur de perte résistive en ligne sur le lien $e_k$.
+
+\textbf{Invariant constitutionnel de routage :} La politique de Couche~5 interdit strictement de ratifier toute route d'échange dont le rendement net $\eta_{\mathrm{route}}(\mathcal{P}) = \mathcal{E}_{\mathrm{eff}}(\mathcal{P}) / \mathcal{E}_0$ tombe sous le seuil ratifié par la communauté $\eta_{\min}$ (typiquement $\ge 0{,}60$). Les ressources matérielles ne doivent jamais être trimballées à travers la maille si des substituts biorégionaux locaux procurent une utilité exergétique nette supérieure.
+
+\subsection{Bases d'information locales et sélection décentralisée des routes}
+
+Dans le respect strict de l'autonomie locale, aucun annuaire maître n'existe. Chaque n\oe{}ud entretient ses tables de routage au sein de \texttt{col-kmsd} (Figure~\ref{fig:l5-routing-architecture}) :
+\begin{enumerate}
+  \item \textbf{Adj-RIB-In (Base d'information des ressources adjacentes --- Entrante) :} Stocke les annonces de capacité brutes reçues des voisins appairés.
+  \item \textbf{Loc-RIB (Base d'information des ressources locales) :} Stocke les annonces ayant franchi les filtres locaux de politique entrante de Couche~5 (vérification de la compatibilité écologique, des attestations de sécurité et de l'absence de sanctions). Pour chaque classe de ressource, \texttt{Loc-RIB} calcule le chemin optimal selon la hiérarchie de décision.
+  \item \textbf{FIB (Base d'information de transmission / Table de répartition physique) :} La table active compilée et exportée vers la Couche~4 (\texttt{col-execd}). Lorsqu'un flux requiert un bien externe, la Couche~4 consulte la FIB pour obtenir le pair de saut suivant, le corridor de transport et le canal de réservation.
+  \item \textbf{Adj-RIB-Out (Base d'information des ressources adjacentes --- Sortante) :} Stocke les routes sélectionnées pour réannonce aux pairs, filtrées selon les plafonds d'exportation sortante et les bornes d'horizon des Anneaux de confiance.
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[node distance=1.3cm, auto, >=stealth,
+    box/.style={rectangle, draw=black!70, fill=gray!5, rounded corners=2pt, minimum width=3.8cm, minimum height=0.7cm, font=\small, align=center},
+    rib/.style={rectangle, draw=blue!70, fill=blue!5, rounded corners=2pt, minimum width=3.2cm, minimum height=0.65cm, font=\small, align=center},
+    lbox/.style={rectangle, draw=teal!80, fill=teal!10, thick, rounded corners=3pt, minimum width=10.5cm, minimum height=2.6cm},
+    arrow/.style={->, thick, draw=black!80}]
+
+    % Layer 5 Boundary Container
+    \node[lbox] (L5) at (0, 0) {};
+    \node[anchor=north west, font=\bfseries\small, text=teal!90] at (-5.1, 1.2) {Couche 5 : Moteur de gouvernance et de routage (\texttt{col-kmsd})};
+
+    % RIB Tables inside Layer 5
+    \node[rib] (adjin) at (-3.4, 0.1) {Adj-RIB-In\\ \tiny (Annonces des pairs)};
+    \node[rib] (locrib) at (0, 0.1) {Loc-RIB\\ \tiny (Meilleures routes filtrées)};
+    \node[rib] (adjout) at (3.4, 0.1) {Adj-RIB-Out\\ \tiny (Annonces sortantes)};
+
+    % Policies inside Layer 5
+    \node[font=\scriptsize, text=red!80, align=center] at (-1.7, 0.6) {Filtre d'entrée\\ \tiny (Planchers et Refus)};
+    \node[font=\scriptsize, text=blue!80, align=center] at (1.7, 0.6) {Filtre de sortie\\ \tiny (Plafonds d'export)};
+
+    % Flow between RIBs
+    \draw[arrow] (adjin) -- (locrib);
+    \draw[arrow] (locrib) -- (adjout);
+
+    % Upper Layer: Layer 6
+    \node[box, fill=orange!50!yellow!10, draw=orange!50!yellow!80, minimum width=10.5cm] (L6) at (0, 2.2) {Couche 6 : Interface d'Agora sémantique (\texttt{col-commonsd})\\ \footnotesize Intentions humaines, propositions délibérées, carnets d'ordres et traités bilatéraux};
+    \draw[arrow, <->] (0, 1.4) -- (0, 1.85);
+
+    % Lower Layer: Layer 4
+    \node[box, fill=green!60!black!10, draw=green!60!black!80, minimum width=10.5cm] (L4) at (0, -2.1) {Couche 4 : Orchestrateur déterministe (\texttt{col-execd})\\ \footnotesize Base d'information de transmission (FIB) $\to$ Répartition des tâches et cinétique};
+    \draw[arrow] (locrib) -- node[right, font=\tiny]{Compiler FIB} (0, -1.7);
+
+    % Lowest Layer: Layer 3 & 2
+    \node[box, fill=purple!10, draw=purple!80, minimum width=10.5cm] (L3) at (0, -3.8) {Couche 3 / 2 : Grand Livre Thermodynamique et Maille Reticulum\\ \footnotesize Canaux bilatéraux de compensation ($BCC$), Preuve de travail et radios P2P};
+    \draw[arrow, <->] (0, -2.5) -- (0, -3.4);
+
+    % External Peers
+    \draw[arrow] (-4.8, -0.6) -- node[above, font=\tiny, sloped]{Annonces entrantes} (adjin);
+    \draw[arrow] (adjout) -- node[above, font=\tiny, sloped]{Annonces sortantes} (4.8, -0.6);
+\end{tikzpicture}
+\caption{Pile de routage décentralisé de Couche~5 : bases d'information (RIB), filtres de politiques et interfaces des couches adjacentes.}
+\label{fig:l5-routing-architecture}
+\end{figure}
+
+La hiérarchie de décision de route évalue de façon déterministe les chemins candidats dans \texttt{Loc-RIB} :
+\begin{enumerate}
+  \item \textbf{Préférence de politique (\textit{Local Pref}) :} Donner la priorité aux traités bilatéraux d'entraide et aux alliances de n\oe{}uds frères ratifiés par la Chambre des communs locale.
+  \item \textbf{Rayon minimal d'Anneau de confiance :} Privilégier les routes présentant le plus petit indice maximal d'anneau (le local avant le lointain).
+  \item \textbf{Plus faible métrique de coût thermodynamique :} Choisir le chemin qui minimise $\mathcal{C}(\mathcal{P})$.
+  \item \textbf{Plus courte longueur de chemin par anneau :} Choisir le chemin comportant le moins de sauts intermédiaires $|\mathcal{P}|$.
+  \item \textbf{Départage déterministe :} Plus petite empreinte cryptographique du DID du n\oe{}ud d'origine.
+\end{enumerate}
+
+\subsection{Cascade dynamique de requêtes et réseaux d'approvisionnement antifragiles}
+
+Lorsqu'un n\oe{}ud détecte un déficit interne (par exemple le moteur d'une pompe d'irrigation brûle ou un froid hâtif exige un supplément de biomasse thermique), il génère une \textit{Intention de demande de ressources} (RRI) signée :
+\begin{equation}
+\mathcal{Q} = \langle \mathrm{req\_id}, \, v_{\mathrm{requester}}, \, \mathcal{T}_{\mathrm{res}}, \, \mathbf{u}_{\mathrm{needed}}, \, Q_{\mathrm{req}}, \, \tau_{\mathrm{deadline}}, \, R_{\mathrm{curr}}, \, \sigma \rangle
+\label{eq:resource_request_intent}
+\end{equation}
+Au lieu d'inonder la planète entière, la requête se propage en cascade vers l'extérieur à travers les Anneaux de confiance concentriques :
+\begin{enumerate}
+  \item \textbf{Phase 1 : Établissement local ($R_0 / R_1$) :} Interroge les réserves immédiates du foyer et de l'établissement. Si la ressource est disponible, elle est fournie instantanément à exergie de transport nulle.
+  \item \textbf{Phase 2 : Expansion aux Communs ($R_2$, $\le 5$~km) :} Si la demande reste insatisfaite après le délai $T_1$, elle s'élargit aux bibliothèques d'outils du quartier et aux pairs du micro-réseau via triporteurs électriques et vélos-cargos.
+  \item \textbf{Phase 3 : Fédération de bassin versant ($R_3$, $\le 30$~km) :} Si elle reste insatisfaite après $T_2$, elle joint la guilde coopérative de vallée ou d'îlot, planifiant le transfert par camionnettes utilitaires électriques partagées ou barges sur le canal de Lachine et les cours d'eau navigables.
+  \item \textbf{Phase 4 : Maillage biorégional ($R_4$, $\le 150$~km) :} Si elle reste insatisfaite après $T_3$, elle sollicite les partenaires de traité biorégionaux pour la fonderie lourde, l'énergie HVDC ou le transport ferroviaire.
+  \item \textbf{Phase 5 : Épuisement et voie de compensation :} Si aucune route ne correspond avant $\tau_{\mathrm{deadline}}$, la Couche~5 informe la Couche~4, qui déclenche la voie de compensation du flux (par exemple passer en mode de conservation à basse puissance ou récolter des cultures de remplacement).
+\end{enumerate}
+
+Cet élargissement progressif engendre une véritable \textit{antifragilité} \parencite{meadows2008}. Les perturbations locales sont absorbées localement. Si un glissement de terrain ou un épisode de verglas sévère coupe une route des Laurentides ou qu'un onduleur tombe en panne, les n\oe{}uds adjacents propagent un message de retrait de route (\texttt{WITHDRAW}). En quelques secondes, les moteurs de routage locaux réévaluent leurs tables \texttt{Loc-RIB} et basculent vers des corridors de transport alternatifs ou des barges fluviales sans aucun temps d'arrêt administratif central.
+
+\subsection{Canaux bilatéraux de compensation : échanger sans grand livre central}
+
+Comment des n\oe{}uds souverains règlent-ils leurs échanges physiques sans monnaie fiduciaire mondiale ni grand livre distribué universel ?
+
+Les n\oe{}uds adjacents maintiennent des \textit{Canaux bilatéraux de compensation} (BCC) en Couche~3. Pour deux n\oe{}uds appairés $u$ et $v$, l'état bilatéral obéit à une conservation stricte :
+\begin{equation}
+B_{u \to v}(t) + B_{v \to u}(t) = 0
+\label{eq:channel_conservation}
+\end{equation}
+Le solde fluctue à l'intérieur d'une \textit{Fenêtre de crédit d'entraide} $[-C_{u \to v}, +C_{v \to u}]$ ratifiée par l'Assemblée bicamérale de chaque n\oe{}ud :
+\begin{equation}
+-C_{u \to v} \le B_{u \to v}(t) \le C_{v \to u}
+\label{eq:credit_window}
+\end{equation}
+
+Lorsque le N\oe{}ud $A$ reçoit des ressources physiques du N\oe{}ud $C$ via le n\oe{}ud routeur intermédiaire $B$ :
+\begin{itemize}
+  \item Le N\oe{}ud $A$ ne diffuse pas de paiement sur un registre mondial public.
+  \item $A$ et $B$ ajustent leur canal bilatéral : $\Delta B_{A \to B} = -Q$.
+  \item Simultanément, $B$ et $C$ ajustent leur canal bilatéral : $\Delta B_{B \to C} = -Q$.
+  \item L'atomicité est garantie par des reçus cryptographiques en deux phases : le destinataire physique signe un reçu de livraison vérifié par capteur dès l'arrivée (Couche~1/2), libérant les états bilatéraux mis sous séquestre le long du chemin.
+\end{itemize}
+
+La dette inter-n\oe{}uds n'est jamais financiarisée, l'intérêt composé est mathématiquement impossible, et la faillite n'existe pas. La compensation s'opère par trois mécanismes naturels :
+\begin{enumerate}
+  \item \textbf{Livraison physique réciproque :} Échange contre-saisonnier (p.~ex. le N\oe{}ud $u$ fournit de l'électricité solaire estivale ; le N\oe{}ud $v$ rembourse en bois de chauffage sec ou en bûches d'érable fendu à l'automne).
+  \item \textbf{Détachement de travail de gardiennage :} Le N\oe{}ud $u$ envoie des Gardiens qualifiés en entretien prêter main-forte au N\oe{}ud $v$ pour la récolte ou la révision d'une turbine.
+  \item \textbf{Jubilé des communs :} Remise périodique de dette d'entraide ratifiée en assemblées biorégionales lorsque des désastres écologiques (sécheresses, feux de forêt, tempêtes de verglas majeures) provoquent des déficits structurels.
+\end{enumerate}
+
+\subsection{Préserver la souveraineté des n\oe{}uds : les parties contre le tout}
+
+Un principe cybernétique fondamental de La Pile Souveraine veut que l'autonomie des n\oe{}uds individuels («~les parties~») ne soit jamais sacrifiée à l'efficacité du réseau biorégional («~le tout~»). Quatre pare-feu constitutionnels assurent ce verrou :
+\begin{itemize}
+  \item \textbf{L'inviolabilité des planchers locaux :} Aucune demande extérieure, si urgente ou riche soit-elle, ne peut contraindre un n\oe{}ud à libérer des ressources qui entameraient ses planchers écologiques internes ($F_{\mathrm{eco}}$) ou son socle de survie ($B_{\mathrm{baseline}}$). Le compilateur de l'Orchestrateur rejette toute enveloppe d'actionnement violant cet invariant.
+  \item \textbf{Le Pare-feu du Protocole de refus :} Tout lieu sacré, stock de semences patrimoniales ou atelier d'artisanat intime placé sous le Protocole de refus (Section~\ref{sec:l5-culture}) est cryptographiquement excisé des annonces de capacité. Le démon de routage est structurellement incapable de publier ou de router des biens placés sous refus.
+  \item \textbf{Veto autonome de transit (\texttt{No-Transit}) :} Un n\oe{}ud conserve le droit absolu de refuser le routage de transit à travers son territoire. Si une communauté s'oppose au passage de fret lourd à travers sa clairière résidentielle, son boisé ou sa ruelle verte, son filtre d'entrée de Couche~5 rejette la route de transit, déviant le trafic vers des voies navigables ou des contournements périphériques.
+  \item \textbf{Droit de sortie inconditionnel :} Tout n\oe{}ud peut dissoudre unilatéralement un traité d'appairage à tout moment. Les retraits de routes se propagent sur la maille par des annonces de révocation signées, et les comptes séquestres bilatéraux se soldent proprement sans indemnité punitive.
+\end{itemize}
+
+\subsection{Spécifications algorithmiques}
+
+\paragraph{Algorithme 1 : Réception des annonces de capacité et traitement RIB sans boucle}
+\begin{enumerate}
+  \item \textbf{Vérification :} Vérifier la signature cryptographique à seuil $\sigma$ contre $v_{\mathrm{orig}}$. Écarter si elle est invalide, si $H_{\mathrm{ttl}} \le 0$ ou si elle est expirée.
+  \item \textbf{Contrôle de boucle :} Pour chaque $(v_i, r_i) \in \mathcal{P}$, si $v_i == u_{\mathrm{local}}$, écarter immédiatement (boucle de routage détectée).
+  \item \textbf{Filtre de politique :} Évaluer la politique d'entrée locale de Couche~5. Si $v_{\mathrm{orig}}$ est en quarantaine ou si la ressource $\mathcal{T}_{\mathrm{res}}$ enfreint les normes écologiques locales, écarter.
+  \item \textbf{Insertion RIB :} Insérer l'annonce brute dans \texttt{Adj-RIB-In}.
+  \item \textbf{Compilation Loc-RIB :} Comparer la route à la meilleure route actuelle dans \texttt{Loc-RIB} selon la hiérarchie de décision. Si elle est meilleure, mettre à jour \texttt{Loc-RIB}, compiler l'entrée de transmission dans \texttt{FIB} et aviser la Couche~4 (\texttt{col-execd}).
+  \item \textbf{Propagation sortante :} Appliquer les filtres de politique d'exportation ; planifier l'annonce vers les voisins appairés admissibles via \texttt{Adj-RIB-Out}.
+\end{enumerate}
+
+\paragraph{Algorithme 2 : Cascade hiérarchique dynamique de requêtes}
+\begin{enumerate}
+  \item \textbf{Vérification locale :} Interroger l'inventaire local ($R_0 / R_1$). Si la quantité comble le déficit, déclencher l'actionnement local immédiatement.
+  \item \textbf{Boucle de cascade :} Initialiser l'indice d'anneau courant à $r = 2$ (Communs). Tant que $r \le 4$ et que l'échéance n'est pas atteinte :
+  \begin{itemize}
+    \item Vérifier \texttt{Loc-RIB} pour trouver des routes déjà annoncées dans l'anneau $r$. Si trouvée, tenter une réservation. Si confirmée, lancer la répartition bilatérale.
+    \item Diffuser l'Intention de demande de ressources (RRI) limitée à l'anneau $r$.
+    \item Attendre une offre d'un pair jusqu'au délai $T_r$. Si une offre arrive, engager le canal bilatéral et expédier.
+    \item Si le délai expire sans correspondance, élargir l'horizon : $r \gets r + 1$.
+  \end{itemize}
+  \item \textbf{Repli homéostatique :} Si l'anneau $R_4$ est épuisé sans résolution, enclencher la voie de compensation de la Couche~4 (conserver, rationner ou substituer).
+\end{enumerate}
+
+\section{Scrutin cryptographique : vote secret et vérifiable}
+\label{sec:l5-voting}
+
+\subsection{Vérifiabilité de bout en bout sous chiffrement homomorphe}
+
+Le vote à main levée engendre pression sociale, marchandage et coercition ; le bulletin papier purement secret oblige à faire aveuglément confiance aux personnes qui dépouillent l'urne centrale. La Couche~5 adopte un scrutin cryptographique vérifiable de bout en bout reposant sur le chiffrement homomorphe \parencite{adida2008helios}.
+
+Dans ce dispositif :
+\begin{itemize}
+  \item \textbf{Vérifiabilité individuelle :} Chaque votante ou votant reçoit un reçu cryptographique qui lui permet de confirmer que son bulletin chiffré a bien été inclus dans l'urne sans jamais dévoiler son choix.
+  \item \textbf{Vérifiabilité universelle :} N'importe quel membre de la communauté peut vérifier la preuve mathématique attestant que le total publié correspond à la somme exacte de tous les bulletins valides inclus.
+  \item \textbf{Dépouillements homomorphes :} Les bulletins sont chiffrés sous la clé publique à seuil du conseil. Le décompte est calculé en multipliant directement les textes chiffrés ($E(m_1) \cdot E(m_2) = E(m_1 + m_2)$). Le déchiffrement n'est effectué qu'une seule fois sur la somme agrégée, de sorte qu'aucun bulletin individuel n'est jamais déchiffré.
+\end{itemize}
+
+Les électrices et électeurs prouvent leur admissibilité et leur poids de gardiennage au moyen de preuves à divulgation nulle de connaissance.
+
+\subsection{Résistance à la coercition : l'invariant de revote silencieux}
+
+Pour résister à la coercition --- lorsqu'un conjoint violent, un employeur ou un chef de faction exige d'observer un membre pendant qu'il vote --- la Couche~5 applique l'invariant de revote silencieux \parencite{juels2005coercion}. Un membre peut déposer un bulletin sous contrainte, puis soumettre secrètement un nouveau bulletin avant la fermeture du scrutin. Seul le dernier bulletin valide entre dans le dépouillement homomorphe. Le reçu généré sous contrainte paraît mathématiquement valide aux yeux du manipulateur, tout en étant silencieusement annulé dans le calcul final. Et dès qu'une personne subit violence ou intimidation domestique, la sortie unilatérale de Havre sûr en $< 500\,\mathrm{ms}$ (\texttt{SafeHarborSeverance}) rompt immédiatement l'emprise --- appuyée en Couche~7 québécoise par la résiliation de bail sans délai de l'\texttt{art.~1974.1 C.c.Q.}
+
+\subsection{La démarcation de la transparence}
+
+Le Tableau~\ref{tab:l5-privacy} trace la frontière par défaut entre transparence publique et sanctuaire privé en Couche~5, assurant par construction mathématique une stérilité de données qui surpasse les exigences de la \texttt{Loi~25} (\texttt{RLRQ, c.~P-39.1}).
+
+\begin{table}[htbp]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{|p{0.46\textwidth}|p{0.46\textwidth}|}
+\hline
+\textbf{Information publique} & \textbf{Information privée} \\
+\hline
+Propositions, dossiers de justification et dissidences formelles & Bulletins de vote individuels \\
+Résultats globaux et preuves cryptographiques de vérification & Qui a délégué à qui \\
+Votes exprimés avec un poids de gardiennage délégué & Capacité autodéclarée et congé de soin \\
+Règles des conseils, procédures et cartes de frontières & Quels identifiants par paires appartiennent à une même personne \\
+Décisions de mesures réparatrices et motifs (identité protégée sur demande) & Refus individuels de tâches \\
+\hline
+\end{tabular}
+\caption{La division par défaut entre transparence publique et sanctuaire privé en Couche~5.}
+\label{tab:l5-privacy}
+\end{table}
+
+\subsection{Les limites des mathématiques}
+
+Un dépouillement peut être calculé avec une perfection mathématique ; la légitimité, jamais. Une preuve cryptographique démontre uniquement qu'un protocole formel a été respecté. Qu'une décision mérite l'adhésion dépend du fait que des êtres humains aient été écoutés, que les dissidences minoritaires aient été consignées, et que la décision honore le pacte vivant de la communauté. Les mathématiques servent l'assemblée ; elles ne la remplacent jamais.
+
+\section{Culture, mémoire et dimension collective}
+\label{sec:l5-culture}
+
+\subsection{La légitimité au-delà de la procédure : l'assemblée vivante}
+
+Certaines décisions doivent être prises face à face, et non à travers des écrans de verre lumineux. La ratification du Pacte de Genèse, la modification du Noyau intangible et l'accueil de nouveaux membres par cosignature physique se déroulent dans des assemblées physiques vivantes. Le logiciel consigne l'issue ; l'assemblée est le lieu où la communauté reconnaît son âme vivante.
+
+\subsection{Mémoire collective : dossiers de justification et clôture de Chesterton}
+\label{sec:l5-memory}
+
+Une communauté qui oublie pourquoi elle a adopté une règle finira par abattre une clôture dont elle ne comprend plus la fonction protectrice \parencite{chesterton1929}. En Couche~5, chaque règle adoptée est liée par empreinte cryptographique à un \textit{Dossier de justification}.
+
+Le dossier de justification documente :
+\begin{enumerate}
+  \item Le problème concret ayant motivé la règle ;
+  \item Les données probantes et relevés thermodynamiques examinés ;
+  \item Les propositions de rechange écartées et leurs motifs de rejet ;
+  \item Les dissidences formelles exprimées par la minorité ;
+  \item Les conditions de réexamen et déclencheurs écologiques devant provoquer une révision.
+\end{enumerate}
+Toute proposition visant à abroger ou amender une règle doit répondre explicitement à son dossier de justification initial.
+
+\subsection{Devoir intergénérationnel : le Comité des générations futures}
+
+Les décisions aux conséquences écologiques à long terme --- détourner une rivière, couper une érablière ou un boisé mature, ou enfouir des résidus miniers dans le Bouclier laurentien --- survivent largement aux humains qui les adoptent. Toute proposition dont les effets physiques dépassent un horizon fixé dans les méta-règles (typiquement vingt-cinq ans) est étiquetée \textit{Long-Horizon}.
+
+Les propositions de long horizon doivent être examinées par un \textbf{Comité des générations futures}, tiré au sort parmi les membres avec le mandat explicite de plaider au nom des humains et des écosystèmes sept générations plus tard \parencite{wales2015future}. À Montréal et au Québec, cette architecture fait écho avec respect à l'horizon des \textbf{Sept Générations} de la Grande Loi de la Paix (\textit{Kaianere'kó:wa}) portée sur l'île de \textit{Tiohtià:ke} par la Confédération Haudenosaunee / Kanien'kehá:ka, ainsi qu'à la réciprocité territoriale des traditions \textit{Mooniyang} (Anishinaabeg) et \textit{Nitassinan} (Innu) envers le fleuve Saint-Laurent (\textit{Kaniatarowanenneh}) et la forêt boréale --- sans jamais s'approprier ces ordres juridiques souverains, mais en ménageant un espace constitutionnel où le temps long des vivants prime sur le calcul à court terme. Le comité détient un \textit{veto suspensif} : il ne peut bloquer un projet indéfiniment, mais il peut en suspendre l'entrée en vigueur jusqu'à un an, obligeant le conseil porteur à répondre par écrit aux objections intergénérationnelles au sein même du dossier de justification.
+
+\subsection{Le Protocole de refus : défendre le sacré}
+\label{sec:l5-refusal}
+
+Une communauté peut décréter que certains lieux, lignées de semences, cérémonies ou liens humains ne doivent jamais être mesurés, simulés ni optimisés : une érablière ou un bosquet sacré, un lieu de sépulture, un territoire protégé en réciprocité avec les communautés \textit{Tiohtià:ke}, \textit{Mooniyang} ou \textit{Nitassinan}, un cultivar patrimonial comme les semences des Trois S\oe{}urs, ou la vie intime d'un foyer.
+
+Le \textbf{Protocole de refus} (\textit{Protocol of Refusal}) permet à la Chambre des communs de désigner de tels domaines. Cette désignation produit quatre effets juridiques et techniques immédiats :
+\begin{itemize}
+  \item Le domaine ne peut apparaître comme cible d'optimisation dans aucun flux de travail ;
+  \item Il est cryptographiquement exclu des simulations Oasis ;
+  \item Aucun capteur physique ne peut y être installé ;
+  \item La Couche~4 le compile comme un plancher absolu : aucune enveloppe d'actionnement ne peut l'altérer, sauf pour le protéger.
+\end{itemize}
+La désignation est volontairement asymétrique : décréter un refus exige une majorité ordinaire ; révoquer un refus requiert le seuil relevé du palier Méta. Il doit toujours être plus facile de protéger le sacré contre la quantification que de l'y exposer.
+
+\subsection{Pluralité culturelle et droit à l'informalité}
+
+Les n\oe{}uds ne sont nullement tenus de partager une culture uniforme. Au-delà du Noyau intangible et des interfaces entre couches, les rituels, les assemblées et l'architecture de chaque n\oe{}ud lui appartiennent en propre --- et la Charte de la langue française (\texttt{Loi~101} / \texttt{Loi~96}) garantit au Québec des interfaces de travail et une documentation vivantes en français québécois, dans le respect des langues autochtones et des communautés locales. Qui plus est, les conseils gouvernent des infrastructures, jamais l'amour humain. Les familles, les amitiés, les cercles de poésie et les soupers informels entre voisins fonctionnent sans justificatifs ni journalisation logicielle. La pile de gouvernance est un outil disponible, jamais un maître omniprésent.
+
+\subsection{Non-Gardiens et communautés voisines}
+\label{sec:l5-neighbours}
+
+Les personnes extérieures à la communauté ne sont ni des ennemies ni un décor invisible. Les municipalités situées en aval le long d'un même bassin versant ou les voisins non-membres vivant en bordure du terrain disposent de trois voies formelles :
+\begin{itemize}
+  \item Le droit de porter des points par pétition à l'ordre du jour des conseils ;
+  \item Des audiences publiques obligatoires avant toute décision touchant des ressources partagées ;
+  \item Le droit à une réponse écrite formelle jointe au dossier de justification de la décision.
+\end{itemize}
+Leur participation est accueillie sans exiger qu'elles rejoignent la Toile de confiance. Les collisions avec les lois foncières ou municipales héritées remontent vers la Couche~7.
+
+\section{Représentation concrète : schémas et démons}
+\label{sec:l5-representation}
+
+\subsection{L'architecture de \texttt{col-kmsd}}
+
+Le démon d'exécution de la Couche~5, \texttt{col-kmsd}, est implémenté comme un service POSIX asynchrone en C++20/Rust. Il entretient une base de données SQLCipher chiffrée, un arbre de Merkle creux (SMT) pour les preuves d'accumulateur cryptographique, ainsi qu'un graphe orienté acyclique (DAG) en mémoire représentant la Toile de confiance. Les secrets maîtres sont protégés via des interfaces PKCS\#11 reliées à l'élément cryptographique embarqué ATECC608A.
+
+\subsection{Principaux enregistrements de données de gouvernance}
+
+Le Tableau~\ref{tab:l5-records} définit les principales structures de données conservées dans le magasin de gouvernance de la Couche~5.
+
+\begin{table}[htbp]
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{|p{0.24\textwidth}|p{0.70\textwidth}|}
+\hline
+\textbf{Type d'enregistrement} & \textbf{Structure de données et champs} \\
+\hline
+\textbf{Espace de noms de conseil} & Champ de compétence (géographique ou fondé sur l'affinité) ; conseil parent ; frontière d'adhésion ; procédure de décision ; poids des chambres. \\
+\hline
+\textbf{Règle} & Empreinte de contenu ; palier de règle ; référence de procédure d'adoption ; empreinte du dossier de justification ; date de révision ; étiquettes long horizon et refus. \\
+\hline
+\textbf{Dossier de justification} & Énoncé du problème ; preuves examinées ; solutions écartées ; dissidences minoritaires ; déclencheurs de réexamen ; réponses aux amendements. \\
+\hline
+\textbf{Attestation} & Justificatif vérifiable lié à un identifiant par paire ; DID de l'émetteur ; signature BBS+ ; référence au registre d'accumulateur cryptographique. \\
+\hline
+\textbf{Contribution réputationnelle et état de voix} & \texttt{NodeMemberVoiceStateV50} : \texttt{member\_did\_hash}, \texttt{node\_id\_hash}, \texttt{civic\_baseline\_bp = 10000} non décroissant, \texttt{stewardship\_bonus\_bp} décroissant, \texttt{half\_life\_ms}, et \texttt{certified\_capability\_mask} du Pilier~II. \\
+\hline
+\textbf{Bail de frontière enveloppante} & \texttt{EnvelopingBoundaryLeaseV50} : \texttt{enveloping\_node\_id}, \texttt{child\_node\_id}, \texttt{lease\_ttl\_ms} fini, \texttt{max\_acoustic\_cb}, \texttt{max\_power\_mw}, \texttt{max\_exergy\_budget\_uj}, \texttt{max\_thermal\_delta\_mk}, \texttt{bounding\_box\_mm[6]}, et \texttt{preemption\_priority\_tier}. \\
+\hline
+\textbf{Délégation} & Arête de délégation chiffrée ; horodatage d'expiration ; visible uniquement de la personne délégante et du dépouillement homomorphe agrégé. \\
+\hline
+\textbf{Bulletin} & Texte chiffré homomorphe $E(v)$ ; preuve à divulgation nulle de poids ; nonce de reçu individuel ; CID du scrutin. \\
+\hline
+\textbf{Mesure réparatrice} & Description du tort ; compte rendu du processus réparateur ; modalités de réparation ; durée ; chemin de retour ; état d'appel devant le Conseil de révision. \\
+\hline
+\textbf{Définition d'Anneau de confiance} & Indice d'anneau ($R_0$--$R_6$) ; périmètre topologique ; prédicat cryptographique d'entrée ; schéma BBS+ ; masque de capacité d'appairage. \\
+\hline
+\textbf{Annonce de capacité} & Classe de ressource $\mathcal{T}_{\mathrm{res}}$ ; vecteur de capacité $\mathbf{u}$ ; quantité $Q_{\mathrm{avail}}$ ; fenêtre de disponibilité ; chemin d'anneau $\mathcal{P}$ ; coût $\mathcal{C}$ ; signature à seuil $\sigma$. \\
+\hline
+\textbf{Traité bilatéral d'appairage} & Pair $AN_{\mathrm{id}}$ ; limite de crédit mutuel $[-C_1, +C_2]$ ; poignée du canal de compensation ; contraintes écologiques partagées ; bit d'autorisation de transit. \\
+\hline
+\textbf{Reçu de livraison thermodynamique} & Identifiant de ressource ; quantité transférée ; télémétrie de capteur physique cosignée ; référence d'empreinte PoTW de Couche~3 ; séquence du chemin de sauts. \\
+\hline
+\end{tabular}
+\caption{Principaux enregistrements du magasin de gouvernance de Couche~5 (intégrant les structures du Maillage fédéré).}
+\label{tab:l5-records}
+\end{table}
+
+\subsection{Le schéma de traité ricardien inter-n\oe{}uds}
+
+Les traités bilatéraux entre n\oe{}uds appairés sont compilés sous forme de contrats ricardiens à double couche \parencite{grigg2004} à l'aide d'un hachage préfixé par longueur sur 64 bits gros-boutiste (\textit{big-endian}) et séparé par domaine sur canonicalisation W3C \texttt{RDFC-1.0} et \texttt{RFC 8785 JCS} :
+\begin{equation}
+\mathrm{Treaty\_CID} = \mathrm{SHA256}\left( \texttt{"COL-TREATY-V3.1\textbackslash0"} \parallel \mathrm{BE64}(|\mathrm{Text}_{\mathrm{prose}}|) \parallel \mathrm{Text}_{\mathrm{prose}} \parallel \mathrm{BE64}(|\mathrm{Schema}_{\mathrm{JCS}}|) \parallel \mathrm{Schema}_{\mathrm{JCS}} \parallel \mathrm{Invariants}_{\mathrm{BPMN}} \right)
+\label{eq:treaty_hash}
+\end{equation}
+Le texte lisible par l'humain exprime l'amitié biorégionale, les intentions d'entraide et le gardiennage du bassin versant ; la spécification JSON-LD vérifiable par machine fixe les plafonds de crédit, les rapports de conversion exergétique et les prédicats de vérification de livraison ; et les invariants BPMN se compilent dans le moteur d'exécution de la Couche~4.
+
+\section{Crescendo : la République des n\oe{}uds autonomes}
+\label{sec:l5-crescendo}
+
+Nous avons entamé ce chapitre à l'intérieur du sanctuaire calme du n\oe{}ud local : en observant comment les clés par paires protègent l'esprit humain du panoptique, comment deux chambres équilibrent compétence d'ingénierie et finalité communautaire, et comment les cercles réparateurs guérissent les frictions inévitables de la vie partagée. Nous concluons au vaste horizon de la biorégion.
+
+L'épreuve suprême de toute architecture politique consiste à répondre à l'énigme cybernétique formulée par Stafford Beer : \textit{Comment obtenir la cohésion à l'échelle du tout sans étouffer la liberté à l'échelle de la partie ?}
+
+Tout au long de l'histoire humaine, la civilisation a oscillé violemment entre deux pôles catastrophiques.
+
+D'un côté se dresse le \textbf{Léviathan} : l'empire centralisé, l'État-nation impérial et la plateforme corporative monopolistique. Le Léviathan réalise une immense coordination logistique, mais il achète cette coordination au prix d'une normalisation totalitaire. Il dépouille les communautés locales de leur autodétermination, traite les êtres humains comme des rouages interchangeables et épuise l'écologie vivante de la planète pour alimenter sa fournaise centrale.
+
+De l'autre côté s'étend le \textbf{Désert atomisé} : le paysage fragmenté de communes repliées sur elles-mêmes, de cités-États belligérantes ou d'acteurs marchands concurrents. Ce désert célèbre l'autonomie locale, mais il reste fragile, étroit et vulnérable. Lorsque l'hiver s'abat, lorsque la récolte échoue ou qu'un voisin prédateur traverse la vallée, l'établissement isolé est brisé et balayé.
+
+La Pile Souveraine brise cette roue millénaire.
+
+À travers la Couche~5, nous ne bâtissons ni un empire ni un désert atomisé, mais une \textbf{Communauté biorégionale polycentrique}.
+
+Dans cette architecture, chaque n\oe{}ud est un sanctuaire inviolable. Sa terre est protégée par des planchers écologiques ; ses habitants sont abrités par le Pare-feu des besoins fondamentaux ; ses délibérations privées sont scellées dans des enclaves cryptographiques matérielles. Aucun roi, aucun comité central et aucun algorithme planétaire automatisé ne peut commander ses actionneurs ni exiger sa capitulation. Les parties demeurent obstinément, magnifiquement autonomes.
+
+Pourtant, grâce à la Maille fédérée, ces sanctuaires souverains s'imbriquent en un bouclier indestructible. Tels les hyphes du réseau fongique qui court sous le tapis forestier, nos radios directionnelles et nos fils de fibre noire tissent lien après lien, de vallée en vallée, de bassin versant en bassin versant, du Bouclier laurentien aux basses-terres du Saint-Laurent et jusqu'à la mer. Lorsqu'une communauté s\oe{}ur trébuche, nos vecteurs de capacité s'ouvrent ; lorsque la sécheresse ou le grand verglas frappe un bassin voisin, notre exergie franchit la crête ; lorsque des autorités héritées menacent un établissement isolé, tout le poids politique et juridique de la confédération biorégionale se porte à sa défense.
+
+Nous ne gouvernons pas en comptant des votes sur un grand livre impérial. Nous gouvernons en tissant une toile de pactes vivants entre des personnes libres qui se tiennent solidement sur leur propre sol.
+
+Les outils sont prêts. Les protocoles sont compilés. La toile de confiance est ouverte.

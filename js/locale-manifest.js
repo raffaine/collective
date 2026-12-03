@@ -132,12 +132,12 @@ window.COLLECTIVE_LOCALE_REGISTRY = {
           "pdf": "doc/book_collective/main.pdf"
         },
         "pt-br": {
-          "status": "planned",
-          "targetPath": "doc/pt-br/book_collective/main.pdf"
+          "status": "live",
+          "pdf": "doc/pt-br/book_collective/main.pdf"
         },
         "fr-ca": {
-          "status": "planned",
-          "targetPath": "doc/fr-ca/book_collective/main.pdf"
+          "status": "live",
+          "pdf": "doc/fr-ca/book_collective/main.pdf"
         }
       },
       "book_layer1": {
@@ -146,12 +146,12 @@ window.COLLECTIVE_LOCALE_REGISTRY = {
           "pdf": "doc/book_layer1/main.pdf"
         },
         "pt-br": {
-          "status": "planned",
-          "targetPath": "doc/pt-br/book_layer1/main.pdf"
+          "status": "live",
+          "pdf": "doc/pt-br/book_layer1/main.pdf"
         },
         "fr-ca": {
-          "status": "planned",
-          "targetPath": "doc/fr-ca/book_layer1/main.pdf"
+          "status": "live",
+          "pdf": "doc/fr-ca/book_layer1/main.pdf"
         }
       },
       "book_layer2": {
@@ -160,12 +160,12 @@ window.COLLECTIVE_LOCALE_REGISTRY = {
           "pdf": "doc/book_layer2/main.pdf"
         },
         "pt-br": {
-          "status": "planned",
-          "targetPath": "doc/pt-br/book_layer2/main.pdf"
+          "status": "live",
+          "pdf": "doc/pt-br/book_layer2/main.pdf"
         },
         "fr-ca": {
-          "status": "planned",
-          "targetPath": "doc/fr-ca/book_layer2/main.pdf"
+          "status": "live",
+          "pdf": "doc/fr-ca/book_layer2/main.pdf"
         }
       },
       "book_layer3": {
@@ -174,12 +174,12 @@ window.COLLECTIVE_LOCALE_REGISTRY = {
           "pdf": "doc/book_layer3/main.pdf"
         },
         "pt-br": {
-          "status": "planned",
-          "targetPath": "doc/pt-br/book_layer3/main.pdf"
+          "status": "live",
+          "pdf": "doc/pt-br/book_layer3/main.pdf"
         },
         "fr-ca": {
-          "status": "planned",
-          "targetPath": "doc/fr-ca/book_layer3/main.pdf"
+          "status": "live",
+          "pdf": "doc/fr-ca/book_layer3/main.pdf"
         }
       },
       "book_layer4": {
@@ -188,12 +188,12 @@ window.COLLECTIVE_LOCALE_REGISTRY = {
           "pdf": "doc/book_layer4/main.pdf"
         },
         "pt-br": {
-          "status": "planned",
-          "targetPath": "doc/pt-br/book_layer4/main.pdf"
+          "status": "live",
+          "pdf": "doc/pt-br/book_layer4/main.pdf"
         },
         "fr-ca": {
-          "status": "planned",
-          "targetPath": "doc/fr-ca/book_layer4/main.pdf"
+          "status": "live",
+          "pdf": "doc/fr-ca/book_layer4/main.pdf"
         }
       },
       "book_layer5": {
@@ -202,12 +202,12 @@ window.COLLECTIVE_LOCALE_REGISTRY = {
           "pdf": "doc/book_layer5/main.pdf"
         },
         "pt-br": {
-          "status": "planned",
-          "targetPath": "doc/pt-br/book_layer5/main.pdf"
+          "status": "live",
+          "pdf": "doc/pt-br/book_layer5/main.pdf"
         },
         "fr-ca": {
-          "status": "planned",
-          "targetPath": "doc/fr-ca/book_layer5/main.pdf"
+          "status": "live",
+          "pdf": "doc/fr-ca/book_layer5/main.pdf"
         }
       },
       "book_layer6": {
@@ -216,12 +216,12 @@ window.COLLECTIVE_LOCALE_REGISTRY = {
           "pdf": "doc/book_layer6/main.pdf"
         },
         "pt-br": {
-          "status": "planned",
-          "targetPath": "doc/pt-br/book_layer6/main.pdf"
+          "status": "live",
+          "pdf": "doc/pt-br/book_layer6/main.pdf"
         },
         "fr-ca": {
-          "status": "planned",
-          "targetPath": "doc/fr-ca/book_layer6/main.pdf"
+          "status": "live",
+          "pdf": "doc/fr-ca/book_layer6/main.pdf"
         }
       },
       "book_layer7": {
@@ -230,12 +230,12 @@ window.COLLECTIVE_LOCALE_REGISTRY = {
           "pdf": "doc/book_layer7/main.pdf"
         },
         "pt-br": {
-          "status": "planned",
-          "targetPath": "doc/pt-br/book_layer7/main.pdf"
+          "status": "live",
+          "pdf": "doc/pt-br/book_layer7/main.pdf"
         },
         "fr-ca": {
-          "status": "planned",
-          "targetPath": "doc/fr-ca/book_layer7/main.pdf"
+          "status": "live",
+          "pdf": "doc/fr-ca/book_layer7/main.pdf"
         }
       }
     },
@@ -253,10 +253,10 @@ window.COLLECTIVE_LOCALE_REGISTRY = {
           "sourceDir": "doc/pt-br/book_syscall"
         },
         "fr-ca": {
-          "status": "planned",
-          "targetPath": "book/assets/system_call_qc.pdf",
-          "targetEpub": "book/assets/system_call_qc.epub",
-          "targetDir": "doc/fr-ca/book_syscall"
+          "status": "live",
+          "pdf": "book/assets/system_call_qc.pdf",
+          "epub": "book/assets/system_call_qc.epub",
+          "sourceDir": "doc/fr-ca/book_syscall"
         }
       },
       "fault_tolerance": {
@@ -272,8 +272,10 @@ window.COLLECTIVE_LOCALE_REGISTRY = {
           "sourceDir": "doc/pt-br/book_fault_tolerance"
         },
         "fr-ca": {
-          "status": "planned",
-          "targetPath": "doc/fr-ca/book_fault_tolerance/main.pdf"
+          "status": "live",
+          "pdf": "book/assets/fault_tolerance_qc.pdf",
+          "epub": "book/assets/fault_tolerance_qc.epub",
+          "sourceDir": "doc/fr-ca/book_fault_tolerance"
         }
       },
       "genesis_visual": {
@@ -287,14 +289,22 @@ window.COLLECTIVE_LOCALE_REGISTRY = {
           "sourceDir": "doc/origin_syscall"
         },
         "pt-br": {
-          "status": "planned",
+          "status": "live",
           "url": "book/genesis.html?lang=pt-br",
-          "targetPath": "doc/pt-br/origin_syscall"
+          "chapters": 6,
+          "shots": 145,
+          "pages": 54,
+          "runtime": "19:07",
+          "sourceDir": "doc/pt-br/origin_syscall"
         },
         "fr-ca": {
-          "status": "planned",
+          "status": "live",
           "url": "book/genesis.html?lang=fr-ca",
-          "targetPath": "doc/fr-ca/origin_syscall"
+          "chapters": 6,
+          "shots": 145,
+          "pages": 54,
+          "runtime": "19:07",
+          "sourceDir": "doc/fr-ca/origin_syscall"
         }
       }
     },
@@ -366,12 +376,16 @@ window.COLLECTIVE_LOCALE_REGISTRY = {
         },
         "pt-br": {
           "status": "planned",
+          "scriptsStatus": "complete",
           "url": "book/podcast.html?lang=pt-br&season=oasis",
+          "guide": "doc/podcast/oasis/pt-br/README.md",
           "targetPath": "doc/podcast/oasis/pt-br/README.md"
         },
         "fr-ca": {
           "status": "planned",
+          "scriptsStatus": "complete",
           "url": "book/podcast.html?lang=fr-ca&season=oasis",
+          "guide": "doc/podcast/oasis/fr-ca/README.md",
           "targetPath": "doc/podcast/oasis/fr-ca/README.md"
         }
       }
@@ -407,18 +421,18 @@ window.COLLECTIVE_LOCALE_REGISTRY = {
           "guide": "docs/horizons_scenarios/README.md"
         },
         "pt-br": {
-          "status": "planned",
-          "count": 0,
+          "status": "live",
+          "count": 25,
           "total": 25,
           "subdir": "bra",
-          "targetPath": "docs/horizons_scenarios/README.md"
+          "guide": "docs/horizons_scenarios/README.md"
         },
         "fr-ca": {
-          "status": "planned",
-          "count": 0,
+          "status": "live",
+          "count": 25,
           "total": 25,
           "subdir": "qc",
-          "targetPath": "docs/horizons_scenarios/README.md"
+          "guide": "docs/horizons_scenarios/README.md"
         }
       }
     },

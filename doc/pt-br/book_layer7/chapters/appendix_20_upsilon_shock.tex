@@ -1,0 +1,37 @@
+\chapter{Cenário Ípsilon (\texttt{SCN-UPSILON-SHOCK}): Choques Ecológicos, Microrredes \textit{Black-Start} em Subciclo \texttt{PRODIST}/\texttt{IEEE~1547} e Refúgio de Lareira Aberta}
+\label{app:scenario-upsilon}
+
+\section{Alcance em Modo Duplo na Camada 7 e Carapaça Jurídica Cooperativa}
+O Cenário Ípsilon (\texttt{docs/scenarios/upsilon\_shock/bra/}, Onda~F, Estágio~1A $\to$ 3) governa como o assentamento sobrevive a choques externos agudos---apagões da rede elétrica metropolitana, ondas severas de calor urbano ($32\text{--}36\,^{\circ}\mathrm{C}$), tempestades convectivas com enxurradas, colapsos de estiagem hídrica (como a crise do Cantareira), fumaça de queimadas e picos hiperinflacionários fiduciários ($D_{\mathrm{legacy,bp}}(t) \ge 6{.}500\,\mathrm{bp}$)---enquanto abre suas portas como refúgio incondicional de ajuda mútua aos vizinhos do entorno.
+\begin{itemize}
+    \item \textbf{Modo de Alcance na Camada 7:} \textit{Puramente Defensivo (Ilhamento em Subciclo \texttt{PRODIST}/\texttt{IEEE~1547-2018}, Refúgio de Defesa Civil Solidária e Suspensão de Exportação por Força Maior)}. No instante em que um choque elétrico ou climático atinge o território, a Camada~4 (\texttt{col-execd}) suspende toda exportação comercial Nível~5 ($X_t = 0, L_t = 0$) e a Camada~7 (\texttt{col-adversaryd}) emite avisos automatizados de suspensão por força maior em todos os contratos comerciais abertos.
+    \item \textbf{Carapaça Jurídica Federal (Brasil):} \textit{Microgeração Distribuída com Ilhamento Seguro em Subciclo} conforme \texttt{PRODIST Módulo~3 (ANEEL)}, \texttt{Lei 14.300/2022}, \texttt{REN ANEEL 1.000/2021}, \texttt{ABNT NBR 16149} e \texttt{IEEE Std 1547-2018} \parencite{ieee1547} (\S\ref{sec:l7-subcycle-islanding}), combinada a acordos bilaterais de ajuda mútua sob o \texttt{Art.~5{\textordmasculine}, XVII--XXI CF/88} \parencite{brazil_cf88} e ao regime de cooperação solidária e proteção em emergências do \textbf{Sistema Nacional de Proteção e Defesa Civil (\texttt{Lei 12.608/2012})} resguardando o Refúgio de Lareira Aberta e o ponto gratuito de água potável.
+    \item \textbf{Instrumentos Estaduais e Municipais (São Paulo / SP):} Homologação de proteção anti-ilhamento junto à \textbf{Enel Distribuição São Paulo}, protocolos operacionais de cooperação não-custodial com a \textbf{Defesa Civil de São Paulo (COMDEC)} e o \textbf{Corpo de Bombeiros}, além de reservação autônoma em \textbf{cisternas de $15{.}000\text{--}30{.}000\,\mathrm{L}$} e \textbf{jardins de chuva Keyline} sob isenção de usos insignificantes de captação pluvial no \textbf{DAEE-SP} e interface com a \textbf{SABESP}.
+\end{itemize}
+
+\section{Vinculação Arquitetural do Conselho Horizon v3.2 (\texttt{D3}--\texttt{D8}, \texttt{CCI-1}--\texttt{CCI-6})}
+\begin{enumerate}
+    \item \textbf{Continuidade Constitucional sob Choque ($V_i(t) = 1 + R_i(t)$ e Refúgio Anel $R_6$):} A crise nunca suspende a democracia interna nem instaura estado de exceção. A governança do nó permanece ancorada em $V_{i,\mathrm{bp}}(t) = 10{.}000 + R_{i,\mathrm{bp}}(t)$, enquanto refugiados climáticos ou de apagão encaminhados para dentro por \texttt{col-adversaryd} (\texttt{PropagateMigrationWaveInward()}) recebem o Anel de Confiança~$R_6$ e têm garantido incondicionalmente o piso de sobrevivência $B_{\mathrm{baseline}}$.
+    \item \textbf{Hipervisor Envolvente de Choque da Microrrede e Bacia (\texttt{CCI-4}):} Contatores de estado sólido MOSFET SiC abrem o ponto de acoplamento comum da concessionária em $\le 12{.}000\,\mu\mathrm{s}$ ($12\,\mathrm{ms}$, abaixo do limite de $16\,\mathrm{ms}$ da \texttt{ABNT NBR 16149}). Os \textbf{Hipervisores de Nó Envolvente} de Rua e Edifício executam \textbf{Descarte Rápido de Carga por SoC em 5 Níveis}: desligando concessões industriais pesadas de Nível~4/5 (\texttt{Cenário Teta}, \texttt{Cenário Alfa}) em milissegundos para preservar $>72\,\mathrm{horas}$ de energia autônoma à cadeia fria clínica Nível~1 (\texttt{Cenário Qui}, prioridade \texttt{999}), santuários térmicos infantis e de idosos (\texttt{Cenário Delta}, \texttt{Cenário Fi}, prioridade \texttt{950}) e câmaras frias d'\textbf{\textit{A Despensa}}.
+\end{enumerate}
+
+\section{Progressão da Frota de Hardware em 3 Estágios, BOM de Retrofit e Eliminação de Tributo}
+\begin{table}[htbp]
+\centering
+\caption{Cenário Ípsilon (\texttt{SCN-UPSILON-SHOCK}): Progressão da Frota de Hardware e Curva de Eliminação do Tributo Fiduciário}
+\label{tab:app20-upsilon-hardware}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llllr@{}}
+\toprule
+\textbf{Estágio da Frota} & \textbf{Frota de Microrrede, QTA e Reserva Hídrica} & \textbf{Proveniência L2 e Telemetria} & \textbf{BOM do Kit de Retrofit \textit{Right-to-Repair} Estágio II} & \textbf{Tributo L7 Anual} \\
+\midrule
+\textbf{Estágio I:} Resgatado L7 & Inversores solares dependentes de nuvem (travam sem internet!), geradores & \texttt{0x04} (Falha de autenticação em nuvem no apagão, QTA mecânico lento $200\,\mathrm{ms}$) & Caixa local de emulação Modbus TCP + intertravamento manual de transferência & $96{.}000\,\text{centavos/ano}$ \\
+\textbf{Estágio II:} Híbrido R2R & Inversor formador de rede offline + QTA estático SiC MOSFET $\le 12\,\mathrm{ms}$ & \texttt{0x08} (\textit{Black-start} sem nuvem + painel E-Ink $0\,\mathrm{mW}$ + pager LoRa) & Placa de disparo ROCOF/PLL STM32H7 + arranjo de disjuntores SiC MOSFET 1200V & $8{.}200\,\text{centavos/ano}$ \\
+\textbf{Estágio III:} Espec. Aberta & Microrrede biorregional nativa 380V DC + cisternas Keyline por gravidade & \texttt{0x02} (Troca modular de braço de fase SiC em 5 min, \textit{black-start} infinito) & Inversor formador de rede aberto do \texttt{Cenário Pi} + banco estacionário íon-sódio & $0\,\text{centavos/ano}$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\textbf{Gatilho de Ruptura ($D_{\mathrm{resilience},t} = 0\,\mathrm{bp}$):} Atingido quando o assentamento sustenta 14 dias completos de operação ilhada com partida a frio (\textit{black-start}) em energia, água potável e estoques calóricos da despensa com importação fóssil igual a zero.

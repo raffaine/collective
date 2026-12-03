@@ -1,0 +1,181 @@
+\chapter{Maturidade de Hardware do Estágio III: Gêmeos Coletivos Nativos Open-Spec e Deriva de Substrato}
+\label{ch:stage3-open-spec-twins}
+
+\epigraph{A perfeição é alcançada não quando não há mais nada a acrescentar, mas quando não há mais nada a retirar---quando a máquina trabalha tão silenciosa e previsivelmente que seus construtores ficam livres para esquecê-la e caminhar sob o sol da tarde.}{--- segundo Antoine de Saint-Exup\'ery, citado na Carta do Grupo de Trabalho do Cenário~Zero}
+
+\section{Gêmeos Coletivos Nativos Open-Spec em Estágio III e a Libertação Zero-Stat (\texttt{D7}, \texttt{D8})}
+\label{sec:l2-stage3-native-open-spec}
+
+À medida que um assentamento amadurece da Fase~1B e da Fase~2 para um campus federado de Fase~3 (\texttt{Scenario Theta: Foundry}, \texttt{Scenario Alpha: Fab Lab} e \texttt{Scenario Pi: Guild}), carcaças sucateadas desgastadas são progressivamente remanufaturadas ou substituídas por \textbf{Gêmeos Coletivos Nativos \textit{Open-Spec} de Estágio~III} (\texttt{HardwareFleetTier::kNativeOpenSpec}, marcados com \texttt{QUALITY\_OPEN\_SPEC\_NATIVE = 0x02}).
+
+Diferentemente do maquinário corporativo projetado para obsolescência programada e aprisionamento proprietário, uma máquina de Estágio~III é construída desde a base em torno de três invariantes físicos:
+\begin{enumerate}
+    \item \textbf{Geometria Modular Aberta Conduzida pela Convergência de $\lambda_{\mathrm{ERC}}$ (\texttt{D6}, \texttt{D8}):} Todo fixador estrutural usa parafusos sextavados internos métricos padrão ISO \texttt{M6} ou \texttt{M8} (a \textit{Regra da Chave Única}); todo eixo rotativo gira sobre mancais e rolamentos métricos padrão ISO (\texttt{608}, \texttt{6204}, \texttt{6206}); toda câmara culinária aceita cubas padrão \textbf{Gastronorm GN~1/1 ($530 \times 325\,\mathrm{mm}$)}; e todo veículo de transporte trava \textbf{caixas modulares padrão ISO $600 \times 400\,\mathrm{mm}$}. Como placas de desgaste, juntas e alojamentos de rolamentos de reposição podem ser fundidos ou usinados em CNC localmente em uma Bancada Maker vizinha a partir de arquivos STEP compartilhados endereçados por conteúdo no Grafo Ontológico, o Custo de Reposição Ecológica por ciclo ($\lambda_{\mathrm{ERC}}$) cai ao seu piso termodinâmico e o tributo fiduciário externo à Camada~7 cai a zero ($\Delta \Phi_{\mathrm{tribute}} = 0$).
+    \item \textbf{Chicotes Prognósticos Internos Embarcados ($\pm 50\,\mathrm{bp}$ de Incerteza):} Em vez de medir temperatura superficial pelo lado de fora (Estágio~I) ou adaptar sondas em uma estrutura antiga (Estágio~II), as máquinas de Estágio~III embutem acelerômetros piezoelétricos diretamente sobre os assentos dos rolamentos, terminais de medição Kelvin a 4 fios nos enrolamentos de estatores de motores, encoders absolutos magnéticos (\texttt{AS5600}) nos eixos de transmissão e matrizes internas de PT100 a 4 fios assinadas na borda de silício por um elemento seguro \texttt{ATECC608A}. A incerteza diagnóstica retrai-se para $\pm 50\,\mathrm{bp}$ ($\pm 0,50\%$).
+    \item \textbf{Libertação Zero-Stat (Substituindo Quebras Imprevistas por Trocas Preditivas de 5 Minutos):} Em um videogame convencional, evoluir uma máquina para o ``Nível~3'' concede um multiplicador imaginário de atributos (``$+25\%$ de velocidade de forneamento''). Na Pilha Soberana, o Estágio~III alcança a \textbf{Libertação Zero-Stat}: um forno de Estágio~III continua assando pão francês ou massa mãe a $503.150\,\mathrm{mK}$ ($230,0\,^\circ\mathrm{C}$) pelos mesmos tempos físicos exigidos pela química do amido e da reação de Maillard, pois a bioquímica da panificação não acelera para agradar ao silício. O que muda é que \textbf{os bloqueios bruscos não programados no meio do lote praticamente desaparecem} ($\mathtt{unscheduled\_fault\_prob\_bp}$ cai de $350\,\mathrm{bp}$ no Estágio~I para $5\,\mathrm{bp}$ no Estágio~III). Em vez de perder quatro horas da tarde em uma desmontagem emergencial e com massa estragada, a Camada~2 detecta o deslocamento harmônico acústico de um rolamento com 40 horas de operação de antecedência, permitindo à Camada~4 (\texttt{col-execd}) agendar uma troca métrica preventiva e tranquila de cinco minutos entre fornadas---devolvendo à Dra.\ Sofia (\texttt{Dr\_Sofia}) e à equipe de padaria seu tempo humano ilimitado.
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\caption{Comparação Metrológica e Termodinâmica Quantitativa Entre os Três Estágios da Frota de Hardware (\texttt{CCI-6}, \texttt{D7}, \texttt{D8}).}
+\label{tab:l2-three-tier-fleet-comparison}
+\footnotesize
+\begin{tabular}{@{}p{3.4cm}p{3.3cm}p{3.3cm}p{3.5cm}@{}}
+\toprule
+\textbf{Parâmetro Camada 2 / 3 / 4} & \textbf{Estágio I: Frota L7 Sucateada (\texttt{0x04})} & \textbf{Estágio II: Híbrido Right-to-Repair (\texttt{0x08})} & \textbf{Estágio III: Nativo Open-Spec (\texttt{0x02})} \\
+\midrule
+\textbf{Tag Enum C++20} & \texttt{kScavengedLayer7Shimmed} & \texttt{kRightToRepairHybrid} & \texttt{kNativeOpenSpec} \\
+\textbf{Byte Proveniência UHAI} & \texttt{0x04} & \texttt{0x08} & \texttt{0x02} (raiz \texttt{ATECC608A}) \\
+\textbf{Incerteza Diagnóstica} & $\pm 1.500\,\mathrm{bp}$ ($\pm 15,00\%$) & $\pm 350\,\mathrm{bp}$ ($\pm 3,50\%$) & $\pm 50\,\mathrm{bp}$ ($\pm 0,50\%$) \\
+\textbf{Sobrecarga de Shim} & $15.000\text{--}65.000\,\mathrm{mW}$ & $0\,\mathrm{mW}$ (\textit{shim} removido) & $0\,\mathrm{mW}$ (sono profundo nativo) \\
+\textbf{Prob. Falha Cega} & $350\,\mathrm{bp}$ ($3,50\%$ / ciclo) & $45\,\mathrm{bp}$ ($0,45\%$ / ciclo) & $5\,\mathrm{bp}$ ($0,05\%$ / ciclo) \\
+\textbf{$\lambda_{\mathrm{ERC}}$ Amortizado / Ciclo} & $850.000.000\,\mu\mathrm{J}$ ($850\,\mathrm{J}$) & $190.000.000\,\mu\mathrm{J}$ ($190\,\mathrm{J}$) & $35.000.000\,\mu\mathrm{J}$ ($35\,\mathrm{J}$) \\
+\textbf{Tributo L7 / Falha} & $8.000\text{--}45.000\,\text{\texttt{cents}} + 72\,\mathrm{h}$ & $0\,\text{\texttt{cents}}$ (placa aberta/3D) & $0\,\text{\texttt{cents}}$ (troca M6/M8 local) \\
+\textbf{Modalidade Manutenção} & Quebra cega no lote \& saga de resgate & Alerta de resíduo \& troca modular de placa & Antecedência de 40h $\to$ troca métrica agendada de 5 min \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Física Prognóstica em Gêmeos Estágio III: FFT de Rolamentos, Deriva de Enrolamentos e Back-EMF}
+\label{sec:l2-stage3-prognostic-physics}
+
+Como uma máquina nativa \textit{Open-Spec} de Estágio~III prevê fadiga mecânica 40 horas de operação antes da falha física? Microcontroladores de Nível~1 (\texttt{STM32H743}) executam três malhas contínuas de processamento de sinais em inteiros sobre canais internos de transdutores:
+
+\subsection{1. FFT Modal Piezoelétrica e Harmônicos de Passagem de Esferas em Rolamentos}
+
+Acelerômetros piezoelétricos aderidos diretamente aos mancais de fusos, turbinas e amassadeiras amostram a vibração estrutural $x(n)$ a $f_s = 25.600\,\mathrm{Hz}$. Uma Transformada Rápida de Fourier (FFT) radix-2 em ponto fixo de 1.024 pontos calcula a densidade espectral discreta de potência $X(k)$ \parencite{brincker2015introduction}:
+\begin{equation}
+    X(k) = \sum_{n=0}^{N-1} x(n)\, e^{-j \frac{2\pi}{N} k n}, \qquad \omega_{\mathrm{res}} = \sqrt{\frac{k_{\mathrm{stiff}}}{m}}.
+    \label{eq:l2-stage3-fft}
+\end{equation}
+Quando um membro estrutural ou pista de rolamento desenvolve descamação submilimétrica ou microfissuras, sua rigidez efetiva $k_{\mathrm{stiff}}$ diminui, deslocando para baixo a frequência de ressonância estrutural $\omega_{\mathrm{res}}$ enquanto excita harmônicos característicos da Frequência de Passagem de Esferas na Pista Externa ($\mathrm{BPFO}$). Quando a energia espectral inteira na banda lateral de $\mathrm{BPFO}$ ultrapassa $+600\,\mathrm{cB}$ ($+6,0\,\mathrm{dB}$) acima da assinatura de linha de base comissionada da máquina, o \texttt{col-sensord} marca \texttt{predictive\_swap\_recommended = 1} com vida útil restante estimada ($\mathtt{rul\_operating\_ms} \approx 144.000.000\,\mathrm{ms}$ [40 horas]), permitindo que a Camada~4 enfileire uma troca de rolamento \texttt{ISO 6204} de cinco minutos durante a próxima janela silenciosa de manutenção.
+
+\subsection{2. Prevenção de Estol via Back-EMF em Malha Fechada e Encoder Magnético}
+
+Em fresadoras CNC, impressoras 3D e válvulas automatizadas de Estágio~III (\texttt{Scenario Alpha}), o controle de passo em malha aberta é substituído por controle em malha fechada que combina encoders rotativos magnéticos diametrais de 12 bits (\texttt{AS5600}) com sensoriamento contínuo de Força Contra-Eletromotriz (\textit{Back-EMF}, \texttt{TMC2209}) \parencite{hughes2019electric}:
+\begin{equation}
+    V_{\mathrm{emf}}(t) = -K_e \frac{\mathrm{d}\theta}{\mathrm{d}t}, \qquad e_{\theta}(t) = \theta_{\mathrm{target}}(t) - \theta_{\mathrm{actual}}(t).
+    \label{eq:l2-back-emf}
+\end{equation}
+Se uma fresa encontra um nó duro em madeira de eucalipto ou acúmulo de cavacos, o ângulo de fase entre a corrente do motor e $V_{\mathrm{emf}}$ desloca-se instantaneamente. O microcontrolador de Nível~1 reduz a taxa de avanço em $< 250\,\mu\mathrm{s}$ (Escalonamento de Parâmetros SI Nível~1) antes que passos sejam perdidos ou a ferramenta quebre.
+
+\section{Alimentando a Cascata de Adaptação de Hardware BPMN em 3 Níveis da Camada 4 (\texttt{D5}, \texttt{D8})}
+\label{sec:l2-bpmn-adaptation-cascade}
+
+Quando uma guardiã puxa um projeto de franquia \textit{open-source} pronto para uso das Bibliotecas Soberanas na Camada~6 (\textit{``O Sistema Speedee Sem o Aluguel''} do Diálogo~7) e o compila para a Camada~4 (\texttt{col-execd}), os requisitos abstratos de tarefa em SI do projeto (\texttt{BpmnTaskRequirementV50}) devem ser confrontados com o inventário real do Gêmeo Digital de Camada~2 da sala local (\texttt{ToolTwinCapabilityV50}).
+
+Conforme ratificado na Parte~IV (\S4.2 e \S4.4) da Diretriz do Conselho (\texttt{CCI-5}), a Camada~2 expõe os registradores exatos de capacidade (\texttt{max\_volume\_ml}, \texttt{max\_power\_mw}, \texttt{max\_temp\_mk}, \texttt{parasitic\_shim\_overhead\_mw}, \texttt{erc\_amortized\_per\_cycle\_uj}) que acionam a \textbf{Cascata Determinística de Adaptação de Hardware BPMN em 3 Níveis} da Camada~4 (Listagem~\ref{lst:l2-bpmn-cascade-v50}):
+\begin{enumerate}
+    \item \textbf{Nível 1 --- Escalonamento Automático de Parâmetros SI (\texttt{kTier1SiParameterScaled}):} Quando o aparelho local de Camada~2 corresponde ao arquétipo funcional e ao limite intensivo de temperatura do projeto ($\mathtt{required\_temp\_mk} \le \mathtt{max\_temp\_mk}$), mas possui câmara volumétrica menor ($\mathtt{max\_volume\_ml} = 10.000\,\mathrm{mL}$ contra $20.000\,\mathrm{mL}$) ou potência nominal distinta ($\mathtt{max\_power\_mw}$), a Camada~4 mantém o subfluxo intacto, divide o lote em $k = \lceil V_{\mathrm{req}} / V_{\mathrm{tool}} \rceil$ sublotes e recalcula a duração de rampa térmica $\Delta t_{\mathrm{ms}} = E_{\mathrm{req\_uj}} / P_{\mathrm{tool\_mw}}$ diretamente a partir da telemetria da Camada~2.
+    \item \textbf{Nível 2 --- Substituição de Macroatividade (\texttt{kTier2MacroActivitySpliced}):} Quando o escalonamento escalar não consegue transpor uma diferença de modalidade de processo (por exemplo, um projeto de Cozinha Solidária especifica um sub-processo de chapa de indução enquanto o gêmeo local da Camada~2 reporta apenas um forno de convecção, ou um projeto de chassi pede solda a laser enquanto o gêmeo da oficina reporta apenas furadeira de bancada CNC e estoque de fixadores \texttt{M6}), a Camada~4 enxerta a Atividade de Chamada BPMN funcionalmente equivalente (\texttt{macro\_substitute\_cid}) sob contratos materiais estritos sem alterar o preparo a montante.
+    \item \textbf{Nível 3 --- Bloqueio Rígido de Restrição Verdadeira (\texttt{kTier3TrueConstraintHardBlock}):} Somente quando nem o escalonamento de Nível~1 nem a substituição de Nível~2 conseguem satisfazer leis físicas de segurança ou leis termodinâmicas intensivas---por exemplo, um projeto de cozinha exigindo armazenamento frio a $\le 277.150\,\mathrm{mK}$ ($4,0\,^\circ\mathrm{C}$) quando a Camada~2 reporta apenas uma despensa ambiente a $291.150\,\mathrm{mK}$ ($18,0\,^\circ\mathrm{C}$), ou uma tarefa de sinterização de titânio exigindo $1.923.150\,\mathrm{mK}$ quando o forno local limita-se a $1.473.150\,\mathrm{mK}$---a Camada~4 trava e escala o déficit exato em SI ($\mathtt{temp\_deficit\_mk} = 450.000\,\mathrm{mK}$) via Camada~5 para um \textbf{Cartão de \textit{Semantic Diff} na Camada~6} legível por humanos.
+\end{enumerate}
+
+\begin{lstlisting}[language=C++,caption={Contrato de registradores \texttt{ToolTwinCapabilityV50} da Camada~2 e avaliador determinístico da Cascata de Adaptação de Hardware BPMN em 3 Níveis (\texttt{EvaluateBpmnHardwareCascadeV50}).},label={lst:l2-bpmn-cascade-v50}]
+#pragma once
+#include <cstdint>
+#include <array>
+
+namespace collective::layer2 {
+
+enum class HardwareFleetTier : uint8_t {
+    kScavengedLayer7Shimmed = 0, // Estágio I: Cérebro proprietário + shim L2 externo (0x04)
+    kRightToRepairHybrid    = 1, // Estágio II: Carcaça pesada resgatada + cérebro L2 aberto (0x08)
+    kNativeOpenSpec         = 2  // Estágio III: Mecânica open-spec + gêmeo L2 preditivo pleno (0x02)
+};
+
+enum class BpmnCascadeResolution : uint8_t {
+    kDirectExecution              = 0,
+    kTier1SiParameterScaled       = 1, // Contagem de lotes ou rampa térmica escalada em SI
+    kTier2MacroActivitySpliced    = 2, // Subfluxo equivalente substituído do Grafo Ontológico
+    kTier3TrueConstraintHardBlock = 3  // Déficit físico intensivo -> decompila p/ Semantic Diff L6
+};
+
+struct ToolTwinCapabilityV50 {
+    std::array<uint8_t, 32> tool_did_hash;
+    HardwareFleetTier fleet_tier{HardwareFleetTier::kScavengedLayer7Shimmed};
+    int64_t max_volume_ml{10'000};                 // Mililitros canônicos (mL)
+    int64_t max_power_mw{1'800'000};               // Miliwatts canônicos (mW)
+    int64_t max_temp_mk{523'150};                  // Milikelvins canônicos (523,15 K = 250,0 C)
+    int64_t parasitic_shim_overhead_mw{45'000};    // Consumo extra em espera/shim p/ Estágio I
+    int64_t erc_amortized_per_cycle_uj{850'000'000LL}; // ERC por ciclo Camada 3 (uJ)
+    int64_t unscheduled_fault_prob_bp{350};        // Estágio I: 350 bp; II: 45 bp; III: 5 bp
+    bool has_macro_substitute_available{false};
+    std::array<uint8_t, 32> macro_substitute_cid{};
+};
+
+struct BpmnTaskRequirementV50 {
+    int64_t required_volume_ml{20'000};
+    int64_t required_thermal_energy_uj{7'200'000'000LL};
+    int64_t required_temp_mk{503'150};             // 230,0 C
+    bool allow_batch_splitting{true};
+};
+
+struct BpmnCascadeOutcomeV50 {
+    BpmnCascadeResolution resolution{BpmnCascadeResolution::kDirectExecution};
+    int64_t scaled_sub_batch_count{1};
+    int64_t scaled_duration_ms{0};
+    int64_t total_exergy_with_erc_uj{0};
+    int64_t temp_deficit_mk{0};                    // Não nulo em Bloqueio Rígido Nível 3
+};
+
+[[nodiscard]] constexpr BpmnCascadeOutcomeV50 EvaluateBpmnHardwareCascadeV50(
+    const BpmnTaskRequirementV50& req,
+    const ToolTwinCapabilityV50& tool) noexcept {
+    BpmnCascadeOutcomeV50 out{};
+    if (req.required_temp_mk > tool.max_temp_mk) {
+        if (tool.has_macro_substitute_available) {
+            out.resolution = BpmnCascadeResolution::kTier2MacroActivitySpliced;
+            return out;
+        }
+        out.resolution = BpmnCascadeResolution::kTier3TrueConstraintHardBlock;
+        out.temp_deficit_mk = req.required_temp_mk - tool.max_temp_mk;
+        return out;
+    }
+    int64_t batches = 1;
+    if (req.required_volume_ml > tool.max_volume_ml) {
+        if (!req.allow_batch_splitting) {
+            out.resolution = tool.has_macro_substitute_available
+                ? BpmnCascadeResolution::kTier2MacroActivitySpliced
+                : BpmnCascadeResolution::kTier3TrueConstraintHardBlock;
+            return out;
+        }
+        batches = (req.required_volume_ml + tool.max_volume_ml - 1) / tool.max_volume_ml;
+    }
+    // 1 mW * 1 ms = 1 uJ exato -> duration_ms = energy_uj / power_mw
+    const int64_t single_batch_duration_ms =
+        (tool.max_power_mw > 0) ? (req.required_thermal_energy_uj / tool.max_power_mw) : 0;
+    out.scaled_sub_batch_count = batches;
+    out.scaled_duration_ms = batches * single_batch_duration_ms;
+    const int64_t shim_waste_uj = tool.parasitic_shim_overhead_mw * out.scaled_duration_ms;
+    out.total_exergy_with_erc_uj =
+        (batches * req.required_thermal_energy_uj) + shim_waste_uj + (batches * tool.erc_amortized_per_cycle_uj);
+    out.resolution = (batches > 1)
+        ? BpmnCascadeResolution::kTier1SiParameterScaled
+        : BpmnCascadeResolution::kDirectExecution;
+    return out;
+}
+
+} // namespace collective::layer2
+\end{lstlisting}
+
+\section{Equilíbrio Dormente (``A Assíntota do \TeX'') e Despertares por Deriva de Substrato (\texttt{D2})}
+\label{sec:l2-substrate-drift-wakeup}
+
+No Diálogo~2, o Conselho do Horizonte expôs por que o software sob o capitalismo de risco da Camada~7 nunca tem permissão para \textit{ficar pronto}: a extração recorrente por assinaturas SaaS exige rotatividade perpétua de interface e quebra fabricada de APIs. Na Coletividade, uma vez que um artefato de software da Camada~6 e sua máquina de estado WASM compilada na Camada~4 atingem estabilidade genuína---como o motor de composição tipográfica \TeX\ de Donald Knuth \parencite{knuth1984texbook}---os chamados de manutenção caem a zero, a reputação operacional de cada membro do grupo de trabalho $R_i(t)$ decai assintoticamente a zero sob entropia reputacional $\lambda$ enquanto sua base cívica não decrescente $B = 1$ ($10.000\,\mathrm{bp}$) impede captura por mantenedor único (\texttt{CCI-2}), e o grupo de trabalho do Cenário~Zero entra em \textbf{Equilíbrio Dormente}.
+
+O que, então, desperta um nó de software do Equilíbrio Dormente? \textbf{A Deriva de Substrato nas Camadas~1 e~2.}
+
+``Apodrecimento de bits'' (\textit{bit-rot}) nunca é uma especificação imutável da Camada~6 endereçada por conteúdo apodrecendo no armazenamento; é a \textbf{física da Camada~1 e o hardware da Camada~2 derivando por baixo de uma especificação estacionária}:
+\begin{itemize}
+    \item Uma transição na cadeia de suprimentos de semicondutores força a guilda de hardware (\texttt{Scenario Pi}) a substituir um ADC Modbus descontinuado de 16 bits para sonda de solo por uma nova placa de sonda dielétrica RISC-V de 24 bits emitindo a revisão de esquema \texttt{l2.schema.soil\_probe.v2}.
+    \item O acúmulo mineral em um vertedouro envelhecido de bacia hidrográfica altera o coeficiente de descarga do bico de uma válvula agulha micro-hidrelétrica Pelton fora da curva de calibração assumida pelo controlador WASM.
+\end{itemize}
+
+Quando o \texttt{col-telemetryd} detecta uma versão de esquema de registrador não reconhecida ou uma divergência de resíduo de inovação ($\mathcal{M}_i(t)$ na Equação~\eqref{eq:l2-mahalanobis-anomaly}) que viola o contrato ABI do WASM compilado, ele se recusa a adivinhar silenciosamente ou coagir a leitura. Em vez disso, a pilha executa o \textbf{Ciclo de Despertar por Deriva de Substrato}:
+\begin{enumerate}
+    \item O \texttt{col-telemetryd} sinaliza o canal com \texttt{STATUS\_SUBSTRATE\_DRIFT\_SCHEMA\_MISMATCH} e registra o descritor bruto assinado no \texttt{col-storaged} via \path{l2_l3.sock}.
+    \item O \texttt{col-execd} atinge um bloqueio rígido de estado desconhecido e emite um \texttt{UpwardYieldPacketV31} com \texttt{YieldReason::SUBSTRATE\_DRIFT\_ADAPTER\_REQUIRED} através de \path{l4_l5.sock}.
+    \item O \texttt{col-kmsd} escala a cessão através de \path{l5_l6.sock} para o \texttt{col-commonsd}, que decompila o delta de registradores de hardware em um \textbf{Cartão de \textit{Semantic Diff} da Camada~6} legível por humanos dentro da lente \textit{Estúdio de Forja do Cenário Zero} (por exemplo, \textit{``Deriva de Hardware Detectada na Sonda de Solo \#2 do Quintal: Nova placa ESP32-C6 emite quadros dielétricos de 24 bits incompatíveis com \texttt{wf:pea\_cultivation v1.2}. [Abrir RFC Cenário Zero para construir e ratificar adaptador L2$\to$L4]''}).
+    \item Qualquer pessoa engenheira que se importe o suficiente \textit{hoje} entra no Cenário~Zero, escreve o adaptador determinístico de registradores em ponto fixo, passa no teste canário de imersão de $10.000$ \textit{ticks} no Oasis, acumula novo $\Delta R_i(t)$ a partir do zero, ratifica o \textit{patch} sob $V_i(t) = 1 + R_i(t)$ e deixa o grupo de trabalho adormecer silenciosamente outra vez.
+\end{enumerate}

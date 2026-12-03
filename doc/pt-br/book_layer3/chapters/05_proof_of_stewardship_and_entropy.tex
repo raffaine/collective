@@ -1,0 +1,151 @@
+\chapter{Prova de Guardião ($R_{i,\mathrm{bp}}(t)$), Demurrage Física e Entropia Reputacional ($\lambda$)}
+\label{ch:proof-of-stewardship-entropy}
+
+\epigraph{Sob o capitalismo de risco, o software nunca tem permissão para ser concluído porque a renda de assinatura exige rotatividade perpétua. Na Coletividade, quando um artefato maduro atinge a Assíntota do \TeX{}, os incidentes de manutenção caem a zero, a reputação operacional $R_i(t)$ decai pacificamente rumo a zero e o piso cívico universal $B = 1$ impede que qualquer recém-chegado oportunista sequestre os comuns adormecidos.}{---Diálogos 2 e 3 do Conselho do Horizonte (\texttt{D2}, \texttt{D3}), \textit{A Arquitetura do Tempo Ilimitado}}
+
+\section{A Conjunção Tripla Anti-Cultivo para Emissão da Prova de Guardião}
+\label{sec:ch5-anti-farming}
+
+Nas DAOs de votação por tokens da Camada~7 e em plataformas gamificadas de produtividade, o peso de governança pode ser comprado diretamente em mercados secundários ou ``cultivado'' artificialmente (\textit{farmado}) por meio do disparo em massa de commits triviais, abertura de chamados sintéticos ou execução de tarefas fúteis autoatribuídas. Além disso, os primeiros rascunhos de outubro de~2026 da Camada~3 propuseram erroneamente uma ``Prova Criptográfica de Trabalho'' (\textit{Cryptographic Proof of Labor}) que amostrava sensores de corrente de efeito Hall de ferramentas e unidades de medição inercial (IMUs) para cunhar tokens de valor proporcionais ao esforço físico de quem trabalha---uma arquitetura panóptica intolerável de vigilância por produção em peça que foi permanentemente abolida pelo Conselho do Horizonte.
+
+Na versão~v3.2 da Pilha Soberana, a Camada~3 (\texttt{col-storaged}) nunca vigia corpos humanos e nunca cunha tokens circulantes. Em vez disso, quando um membro ativo $i \in \mathcal{M}_{\mathrm{node}}$ ($N_s$) de um nó da Camada~5 conclui um fluxo operacional de trabalho, a Camada~3 verifica o desfecho físico real e emite um \textbf{incremento de Prova de Guardião atestado criptograficamente ($\Delta R_{i,\mathrm{bp}} > 0$)} através de \texttt{l3\_l4.sock} $\to$ \texttt{l4\_l5.sock} até o \texttt{col-kmsd}.
+
+\begin{invariant}[A Conjunção Tripla Anti-Cultivo da Prova de Guardião (\texttt{D3}, \texttt{CCI-2})]
+\label{inv:ch5-anti-farming}
+O \texttt{col-storaged} atesta um incremento não nulo de Prova de Guardião $\Delta R_{i,\mathrm{bp}} > 0$ se e somente se três condições criptográficas independentes entre camadas forem satisfeitas simultaneamente:
+\begin{equation}
+\Delta R_{i,\mathrm{bp}} > 0 \iff \underbrace{\mathrm{ValidL6Demand}(L_{\mathrm{cid}})}_{\text{1. Necessidade na Camada 6 / Concessão RFC}} \;\land\; \underbrace{\mathrm{CompletedL4Task}(W_{\mathrm{cid}}, H_{\mathrm{claim}})}_{\text{2. Finalidade de Estado BPMN na Camada 4}} \;\land\; \underbrace{\mathrm{VerifiedL2L3Physics}(\Delta\mathbf{S}_{\mathrm{actual}}, \Delta\lambda_{\mathrm{ERC}} \le 0)}_{\text{3. Conservação Camadas 2/3 \& Zero Pico de ERC}}
+\label{eq:ch5-anti-farming-conjunction}
+\end{equation}
+em que $H_{\mathrm{claim}}$ é o \texttt{ClaimHandle} de 24~bytes da Camada~4 ofuscado por função pseudoaleatória (PRF) e vinculado no interior da Camada~5 ao membro $i \in \mathcal{M}_{\mathrm{node}}$. Ocupação artificial autoatribuída sem um artefato prévio de requisito na Camada~6 ou sem uma concessão anônima de demanda, bem como qualquer execução de fluxo de trabalho que induza um pico não compensado no Custo de Reposição Ecológica ($\lambda_{\mathrm{ERC}}$) ou falhe nas verificações físicas de conservação de hardware da Camada~2, gera exatamente $\Delta R_{i,\mathrm{bp}} \equiv 0$.
+\end{invariant}
+
+\section{Incomensurabilidade Constitucional do Cuidado Básico (\texttt{AttemptTokenizeBaselineCare() == false})}
+\label{sec:ch5-non-commensurability}
+
+Antes de examinar como $R_{i,\mathrm{bp}}(t)$ decai e alimenta a governança da Camada~5, é indispensável enunciar a fronteira mais sagrada da Camada~3: \textbf{a incomensurabilidade incondicional do cuidado humano e da sobrevivência básica ($B_{\mathrm{baseline}}$)}.
+
+Conforme implementado em \texttt{src/daemons/col-storaged/storaged\_engine.hpp} (\texttt{AttemptTokenizeBaselineCare}), a Camada~3 recusa estruturalmente precificar, medir consumo individual por pessoa, abrir leilões ou descontar créditos de Canais Bilaterais de Compensação (\texttt{BCC}) para as seis categorias de existência humana básica do Anel~$R_0$:
+\begin{enumerate}
+    \item \texttt{HUMBLE\_HEARTH\_PEA\_SOUP\_BEAN\_STEW} (refeições básicas nutritivas --- como caldo de ervilha, arroz e feijão --- preparadas na lareira comunitária ou Cozinha Solidária);
+    \item \texttt{WARM\_SHOWER\_AND\_HYDRONIC\_HEATING} (banho quente e conforto térmico hidrônico doméstico);
+    \item \texttt{SANITATION\_AND\_COMPOST\_STEWARDSHIP} (água limpa, saneamento ecológico e manejo de compostagem);
+    \item \texttt{PERINATAL\_AND\_CHILDCARE\_AFFECTION} (cuidado perinatal e acolhimento infantil do \texttt{Scenario Delta});
+    \item \texttt{ELDER\_AND\_EMERGENCY\_HEALTH\_CARE} (santuário para pessoas idosas do \texttt{Scenario Phi} e resposta emergencial a traumas do \texttt{Scenario Chi});
+    \item \texttt{OPEN\_KNOWLEDGE\_AGORA\_LEARNING} (aprendizagem aberta e ágora de saberes do \texttt{Scenario Kappa} e do \texttt{Scenario Iota}).
+\end{enumerate}
+A alocação de recursos no \texttt{col-storaged} obedece à estrita hierarquia constitucional lexicográfica em 5~níveis de preempção:
+\begin{equation}
+F_{\mathrm{eco}}\;(\text{Piso Ecológico}) \;\succ\; B_{\mathrm{baseline}}\;(\text{Sobrevivência \& Cuidado Incondicional}) \;\succ\; \text{Ajuda Mútua Federada} \;\succ\; \text{Discricionário Local} \;\succ\; \text{Exportação }\Phi_t
+\label{eq:ch5-lexicographic-hierarchy}
+\end{equation}
+
+\section{Demurrage Física em Exergia Armazenada vs.\ Entropia Reputacional ($\lambda$) em Equilíbrio Dormente}
+\label{sec:ch5-demurrage-and-entropy}
+
+No universo físico, tanto o potencial termodinâmico armazenado quanto a familiaridade operacional estão sujeitos à flecha do tempo \parencite{kondepudi2014modern,landauer2010}. A Camada~3 modela dois processos exponenciais distintos de decaimento em ponto fixo:
+
+\subsection{1. Demurrage Física sobre Reservas Armazenadas de Matéria e Exergia}
+Baterias eletroquímicas sofrem autodescarga por resistência interna de fuga; tanques térmicos hidrônicos isolados perdem gradiente térmico através de suas paredes de isolamento; grãos estocados respiram. Para impedir qualquer descolamento entre os registros do Livro-Contábil Termodinâmico e a realidade física, o \texttt{col-storaged} aplica uma \textbf{Demurrage Física} $\lambda_{\mathrm{phys}}$ específica por meio de armazenamento às reservas de exergia estocadas:
+\begin{equation}
+\mathcal{E}(\tau) = \mathcal{E}(\tau_0) \cdot e^{-\lambda_{\mathrm{phys}}(\tau - \tau_0)}
+\label{eq:ch5-physical-demurrage}
+\end{equation}
+acompanhando a meia-vida física real do meio armazenador (banco eletroquímico de $\mathrm{LiFePO_4}$, reservatório pulmão hidrônico ou silo hermético de grãos).
+
+\subsection{2. Entropia Reputacional ($\lambda$), ``A Assíntota do \TeX{}'' e $V_i(t) = 1 + R_i(t)$}
+No Diálogo~2 (\texttt{D2}), o Conselho do Horizonte examinou o que ocorre quando uma peça de software (\texttt{Scenario Zero}) ou um processo de oficina atinge maturidade funcional genuína---\textbf{``A Assíntota do \TeX{},''} batizada em homenagem ao sistema tipográfico \TeX{} de Donald Knuth, cujos números de versão convergem assintoticamente para $\pi$ conforme os defeitos desaparecem \parencite{knuth1984tex}.
+\begin{itemize}
+    \item À medida que falhas de código e incidentes de manutenção caem a zero, nenhum novo fluxo de manutenção da Camada~4 precisa ser executado ($\dot{r}_i(\tau) \to 0$).
+    \item Sob a entropia reputacional $\lambda > 0$ (com meia-vida $\tau_{1/2} = \frac{\ln 2}{\lambda}$, padrão de $180\,\mathrm{dias} = 15{.}552{.}000{.}000\,\mathrm{ms}$), o bônus operacional de Prova de Guardião $R_{i,\mathrm{bp}}(t)$ de cada membro decai suavemente em direção a zero:
+    \begin{equation}
+    R_{i,\mathrm{bp}}(t) = \left\lfloor R_{i,\mathrm{bp}}(t_0) \cdot 2^{-(t - t_0)/\tau_{1/2}} \right\rfloor \xrightarrow{t \to \infty} 0
+    \label{eq:ch5-reputational-decay}
+    \end{equation}
+    Esse decaimento liberta fundadoras como a Dra.\ Sofia para migrarem a novos capítulos de vida (\textit{montage}) sem culpa nem servidão vitalícia de mantenedora.
+    \item \textbf{O Risco de Sequestro por Mantenedor Único em Nó Dormente (\texttt{D3}):} Se a Camada~5 avaliasse o peso de voto por meritocracia pura ($V_i(t) = R_i(t)$ com $B = 0$), então, uma vez que um nó maduro entrasse em Equilíbrio Dormente ($\sum_{j=1}^{N_s} R_j(t) \to 0$), o primeiro recém-chegado oportunista que resolvesse um chamado trivial de deriva de hardware ($\Delta R_{\mathrm{attacker}} = 500\,\mathrm{bp}$) passaria a deter instantaneamente $100\%$ do peso de voto do nó!
+\end{itemize}
+
+Para derrotar o sequestro de nó dormente por mantenedor único em todos os cenários e regimes de escala, a Camada~3 e a Camada~5 combinam a reputação operacional decadente $R_{i,\mathrm{bp}}(t)$ com o \textbf{Piso Cívico Universal não decadente $B = 1$ ($B_{\mathrm{bp}} = 10{.}000\,\mathrm{bp}$)}, escopado estritamente ao Pertencimento ao Nó ($N_s$):
+\begin{equation}
+V_i(t) = B + R_i(t) = 1 + R_i(t) \qquad \Bigl(\text{ponto fixo: } V_{i,\mathrm{bp}}(t) = 10{.}000 + R_{i,\mathrm{bp}}(t)\Bigr)
+\label{eq:ch5-unified-voting-formula}
+\end{equation}
+
+\begin{theorem}[Anticaptura Universal para $N_s = 1$, $N_s = 2$ e $N_s \gg 2$ (\texttt{CCI-2})]
+\label{thm:ch5-anti-capture}
+Sob a Lei Constitucional Unificada de Peso de Voto $V_{i,\mathrm{bp}}(t) = 10{.}000 + R_{i,\mathrm{bp}}(t)$ escopada aos membros ativos do nó $i \in \{1, \dots, N_s\}$:
+\begin{enumerate}
+    \item \textbf{Nó Solitário Gênese ($N_s = 1$):} $V_1(t) / \sum V_j(t) = 100\%$ desde o Dia~0 ($R_1(0) = 0$), garantindo autonomia pessoal sem atrito sobre o próprio estúdio ou bancada, enquanto eventuais efeitos espaciais externos permanecem limitados pelo Hipervisor Espacial do Nó Envolvente.
+    \item \textbf{Divisão Diádica ($N_s = 2$):} Qualquer Prova de Guardião conquistada $R_1(t) > R_2(t)$ desempata uma divergência entre duas pessoas em favor de quem contribui ativamente (ou protege a primazia de segurança da pessoa mentora em regimes de aprendizagem), enquanto artefatos endereçados por conteúdo nas Camadas~3 e~6 asseguram à parte divergente plena liberdade de bifurcação limpa (\textit{fork}).
+    \item \textbf{Escala Comunitária ($N_s \gg 2$) \& Imunidade no Equilíbrio Dormente:} A fração de voto de qualquer membro isolado $i$ é estritamente inferior a $50\%$ sempre que o total de membros do nó satisfizer a condição de cruzamento:
+    \begin{equation}
+    N_s > \frac{R_{i,\mathrm{bp}}(t)}{10{.}000} + 2 \quad \Longleftrightarrow \quad N_s \cdot 10{.}000\,\mathrm{bp} > R_{i,\mathrm{bp}}(t) + 20{.}000\,\mathrm{bp}
+    \label{eq:ch5-crossover}
+    \end{equation}
+    No Equilíbrio Dormente ($R_j(t) \to 0 \;\forall j$), caso um agente oportunista acumule $\Delta R_{\mathrm{attacker}}$, sua parcela de voto fica limitada por $\frac{10{.}000 + \Delta R_{\mathrm{attacker},\mathrm{bp}}}{N_s \cdot 10{.}000 + \Delta R_{\mathrm{attacker},\mathrm{bp}}} \ll \theta_{\mathrm{supermajority}}$, tornando matematicamente impossível o sequestro por um único mantenedor.
+\end{enumerate}
+\end{theorem}
+
+\begin{lstlisting}[language=C++,caption={Decaimento em ponto fixo por entropia reputacional ($\tau_{1/2}$), guarda tripla de emissão da Prova de Guardião e avaliador $V_{i,\mathrm{bp}}(t) = 10{.}000 + R_{i,\mathrm{bp}}(t)$.},label={lst:ch5-stewardship-voice}]
+#pragma once
+#include <cstdint>
+#include <array>
+
+namespace collective::l3 {
+
+inline constexpr int64_t kUniversalCivicBaselineBp = 10'000;          // B = 1 (10.000 bp, nunca decai)
+inline constexpr int64_t kDefaultHalfLifeMs        = 15'552'000'000LL; // 180 dias em milissegundos
+
+struct alignas(64) NodeMemberStewardshipRecordV50 {
+    uint64_t member_did_hash{0};                        // [0..7]   Escopado estritamente ao Pertencimento ao Nó (N_s)
+    uint64_t node_id_hash{0};                           // [8..15]  ID da guilda policêntrica ou do nó envolvente
+    int64_t  civic_baseline_bp{kUniversalCivicBaselineBp}; // [16..23] B = 10.000 bp não decadente
+    int64_t  stewardship_bonus_bp{0};                   // [24..31] R_{i,bp}(t) >= 0 decadente
+    uint64_t last_decay_hlc_ms{0};                      // [32..39] Carimbo HLC da última atualização de entropia
+    uint64_t half_life_ms{kDefaultHalfLifeMs};          // [40..47] Meia-vida tau_{1/2} em ms
+    uint64_t last_verified_proof_cid{0};                // [48..55] CID de ThermodynamicProofRecord da L3
+    uint32_t certified_capability_mask{0};              // [56..59] Máscara de bits de capacidade de trabalho (Pilar II)
+    uint32_t completed_stewardship_count{0};            // [60..63] Tarefas L4 verificadas acumuladas (64B no total)
+
+    [[nodiscard]] constexpr int64_t TotalVotingWeightBp() const noexcept {
+        return civic_baseline_bp + (stewardship_bonus_bp > 0 ? stewardship_bonus_bp : 0);
+    }
+};
+static_assert(sizeof(NodeMemberStewardshipRecordV50) == 64,
+              "NodeMemberStewardshipRecordV50 must occupy exactly 1 cache line (64 bytes).");
+
+/**
+ * @brief Decaimento determinístico inteiro de meia-vida por interpolação de subépoca de Taylor/Pade de 4 termos.
+ * Garante R_{i,bp}(t) -> 0 no Equilíbrio Dormente ("A Assíntota do TeX") enquanto B = 10.000 bp permanece intacto.
+ */
+constexpr void ApplyReputationalEntropyDecayV50(
+    NodeMemberStewardshipRecordV50& member,
+    uint64_t current_hlc_ms) noexcept {
+    if (current_hlc_ms <= member.last_decay_hlc_ms || member.stewardship_bonus_bp <= 0) {
+        member.last_decay_hlc_ms = current_hlc_ms;
+        return;
+    }
+    const uint64_t elapsed_ms = current_hlc_ms - member.last_decay_hlc_ms;
+    const uint64_t tau_ms     = (member.half_life_ms > 0) ? member.half_life_ms : kDefaultHalfLifeMs;
+
+    // Deslocamento exato de bits para meias-vidas inteiras decorridas
+    const uint64_t whole_half_lives = elapsed_ms / tau_ms;
+    if (whole_half_lives >= 62U) {
+        member.stewardship_bonus_bp = 0;
+        member.last_decay_hlc_ms = current_hlc_ms;
+        return;
+    }
+    int64_t r_bp = member.stewardship_bonus_bp >> whole_half_lives;
+
+    // Decaimento fracionário de meia-vida em pontos-base: 2^{-f} ~= (10000 - 3466*f) / (10000 + 3466*f)
+    const int64_t frac_bp = static_cast<int64_t>(((elapsed_ms % tau_ms) * 10'000ULL) / tau_ms);
+    const int64_t kLn2HalfBp = 3'466; // (ln(2)/2) * 10.000 = 3465,7359
+    const int64_t num = 100'000'000LL - (kLn2HalfBp * frac_bp);
+    const int64_t den = 100'000'000LL + (kLn2HalfBp * frac_bp);
+    member.stewardship_bonus_bp = (r_bp * num) / den;
+    member.last_decay_hlc_ms = current_hlc_ms;
+}
+
+} // namespace collective::l3
+\end{lstlisting}

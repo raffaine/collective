@@ -1,0 +1,440 @@
+\chapter[Couche 6 : Le moteur sémantique et les lentilles d'application]{Couche 6 : Le moteur d'intention sémantique et les lentilles d'application plurielles}
+
+La Couche~6 est l'endroit où les personnes rencontrent la Pile. Alors que les Couches~4 et~5 (\texttt{col-execd} et \texttt{col-kmsd}) fonctionnent comme des moteurs d'exécution cybernétiques déterministes opérant sur du bytecode WebAssembly, des masques de bits de capacité et des entiers SI à virgule fixe de 64~bits, \textbf{la Couche~6 porte $100\,\%$ du fardeau du sens humain}. Elle assure la traduction entre l'expression humaine et les enregistrements structurés de la Couche~5 ; elle compile vers le bas les modèles de n\oe{}uds clés en main ou dérivés issus des Bibliothèques souveraines et décompile vers le haut les blocages stricts machine en différentiels sémantiques lisibles par l'humain ; elle héberge la délibération locale et fédérée au sein de l'Agora ; et elle achemine les décisions ratifiées de la collectivité vers l'extérieur, à destination de la Couche~7, la Carapace qui fait face au monde hérité.
+
+La Couche~6 s'interface strictement avec la Couche~5 en dessous d'elle et avec la Couche~7 au-dessus d'elle (\texttt{CCI-1}). En vertu de la loi de contiguïté stricte, elle ne modifie jamais directement le Grand Livre Thermodynamique ni l'Orchestrateur (\texttt{col-gatewayd} applique un renvoi \texttt{HTTP 405 Method Not Allowed} sur toutes les voies de mutation directe vers les couches inférieures) et ne possède aucun pilote matériel brut. Tout ce qu'elle sait du monde physique lui parvient sous la forme d'enregistrements structurés signés cryptographiquement ou d'instantanés diagnostiques en lecture seule, élevés dans son graphe ontologique W3C JSON-LD~1.1 ($\mathcal{G}_{\mathrm{surface}}$).
+
+Au niveau système, la Couche~6 est exécutée par le \textbf{démon sémantique local de Couche~6}---composé de \texttt{col-commonsd} (le démon des communs sémantiques) jumelé à \texttt{col-gatewayd} (le médiateur local de capacités TLS~1.3 sur le VLAN~30, au port \texttt{:8443}). Le volume compagnon~6 (\textit{Couche~6 : Le moteur d'intention sémantique et les lentilles d'application plurielles}) développe l'ensemble des schémas W3C JSON-LD/SHACL et les maquettes de lentilles pour les 25~scénarios ; le présent chapitre expose les fondements architecturaux de la Couche~6 et ses interconnexions à travers deux connecteurs Unix locaux strictement définis :
+\begin{itemize}
+  \item \textbf{Connecteur de gouvernance interne}\newline
+  \texttt{/run/collective/ipc/l5\_l6.sock} : Relie directement \texttt{col-commonsd} à \texttt{col-kmsd} à l'intérieur de l'enclave sécurisée interne. À travers cette frontière, la Couche~5 transmet les offres de tâches, les propositions délibératives, les listes de capacités et les intentions de négociation de traités fédérés. En retour, la Couche~6 soumet les bulletins de vote signés des membres, les délégations liquides, les paquets de Traités ricardiens ratifiés ($\mathrm{Treaty\_CID}$) ainsi que les pactes de fenêtres de crédit bilatérales.
+  \item \textbf{Connecteur hérité externe}\newline
+  \texttt{/run/collective/ipc/l6\_l7.sock} : Relie \texttt{col-commonsd} vers l'extérieur, à travers le pare-feu interne de la zone démilitarisée (DMZ), jusque dans le VLAN~40 où opère \texttt{col-adversaryd}. À travers cette frontière, la Couche~6 transmet les directives destinées aux démarches tournées vers le monde hérité (achats, déclarations statutaires, contrats de fournisseurs) ainsi que les instruments juridiques civilistes enveloppant les traités inter-n\oe{}uds ratifiés (accords bilatéraux d'entraide et de prêt à usage gratuit en vertu des articles~2186, 2267--2279 et~2313 du Code civil du Québec [\texttt{C.c.Q.}], ententes de services partagés entre coopératives sous la \textit{Loi sur les coopératives} [\texttt{RLRQ, c. C-67.2}], et servitudes réelles de conservation en vertu de l'article~1177 \texttt{C.c.Q.} ou de réserves naturelles reconnues sous \texttt{RLRQ, c. C-61.01}). En retour, la Couche~7 achemine les documents entrants du monde hérité (factures, avis juridiques, correspondance réglementaire) vers le pipeline d'admission non fiable de la Couche~6.
+\end{itemize}
+
+La Couche~6 est aussi la seule couche où une machine---précisément un modèle de langage local---s'interpose directement entre les personnes et leur propre gouvernance. Une proposition mal traduite peut devenir règle contraignante, un résumé biaisé peut orienter un débat, et une instruction adversariale injectée peut usurper une décision. Toute l'architecture de la couche s'ordonne donc autour d'une unique règle fondamentale : \textit{la machine assiste, les humains rédigent et seuls les humains signent}.
+
+Des ébauches antérieures décrivaient la Couche~6 comme l'interface qui deviendrait un jour « la seule interface dont l'humanité a besoin pour interagir avec le monde ». Cette prétention est formellement retirée. La Couche~6 est l'interface de la collectivité avec sa propre infrastructure et sa gouvernance. La terre, les assemblées, le travail manuel et la présence humaine sans médiation demeurent les voies premières par lesquelles les gens rencontrent le monde vivant ; la Couche~6 les sert et ne doit jamais les remplacer. À mesure que les systèmes hérités reculeront, la Couche~7 se résorbera, tandis que la Couche~6 demeurera un outil convivial parmi d'autres, conçu selon la loi de \textbf{Libération Zéro-Stat} pour faire \textit{sortir} l'être humain de l'interface et le ramener au foyer physique, au potager ou à l'atelier en moins de trente secondes.
+
+\section{La Couche 6 comme démon sémantique de type HTTP face aux lentilles d'application plurielles}
+\label{sec:l6-http-lenses}
+
+\subsection{L'analogie HTTP : un seul démon sémantique local, de multiples lentilles spécialisées}
+
+Un principe fondateur de l'architecture v3.2 du Conseil de l'Horizon (\texttt{D5}, \texttt{D7}, \texttt{CCI-3}) est l'\textbf{analogie HTTP pour la Couche~6} : tout comme HTTP n'est pas « un immense site Web unique pour les gouverner tous », mais un protocole applicatif partagé sur lequel fonctionnent des millions de sites distincts, \textbf{la Couche~6 n'est ni une super-application monolithique ni un interpréteur unique de système d'exploitation}. La Couche~6 est un protocole sémantique et une frontière de compilation/décompilation :
+\begin{enumerate}
+  \item \textbf{Un seul démon sémantique local (\texttt{col-commonsd} + \texttt{col-gatewayd}) :} Maintient le graphe ontologique W3C JSON-LD~1.1 souverain du n\oe{}ud ($\mathcal{G}_{\mathrm{surface}}$) et détient l'unique connexion descendante vers la Couche~5 (\path{/run/collective/ipc/l5_l6.sock}). Même lorsqu'un même bâtiment physique---par exemple un duplex ou un triplex montréalais---héberge plusieurs n\oe{}uds de Couche~5 superposés, soit un Foyer familial ($N_s=4$), un Studio solo ($N_s=1$) et un Établi de fabrication ($N_s=1$) englobés dans un N\oe{}ud enveloppant domestique, tous les appareils du lot communiquent avec ce seul démon sémantique local de Couche~6, qui achemine les intentions signées vers l'espace de noms de Couche~5 correspondant dans \texttt{col-kmsd}.
+  \item \textbf{Une constellation ouverte de lentilles d'application ($\mathcal{L}_a : \mathcal{G}_{\mathrm{surface}} \to \mathcal{V}_a$) :} Les lentilles d'application n'ouvrent jamais de connecteurs directs vers les Couches~1 à~5. Au lieu de cela, chaque lentille embarque un manifeste de capacités déclaratif (\texttt{AppCapabilityManifestV1} / \texttt{granted\_rbac\_mask}), interroge le cadrage JSON-LD filtré par domaine (\texttt{/api/v1/l6/frame?lens=pantry|workshop|hearth|forge\_studio}) ainsi que l'introspection de formes SHACL (\texttt{/api/v1/l6/shacl/<intent\_type>}), et soumet les engagements signés par les humains par l'entremise du démon local.
+\end{enumerate}
+
+\subsection{\textit{Le Garde-Manger} vs \textit{L'Atelier} vs \textit{La Boulangerie / Le Foyer} vs \textit{Scénario Zéro}}
+
+Regrouper des denrées périssables et des outils durables dans une même « interface d'inventaire » générique masque deux régimes thermodynamiques incompatibles jusque dans les Couches~1 à~3. La Constellation sépare donc quatre lentilles d'application fondamentales selon des ontologies physiques distinctes (tableau~\ref{tab:l6-lens-taxonomy}) :
+
+\begin{table}[htbp]
+\centering
+\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{|p{0.20\textwidth}|p{0.24\textwidth}|p{0.25\textwidth}|p{0.25\textwidth}|}
+\hline
+\textbf{Lentille Couche 6} & \textbf{Régime thermodynamique L1--L3} & \textbf{Prédicats JSON-LD centraux} & \textbf{Compilation descendante L5/L4/L3} \\
+\hline
+\textbf{1.\ \textit{Le Garde-Manger}} (Lentille de réserve du ménage et de la grappe) & \textbf{Entropie biologique périssable} (courbes de conservation d'Arrhenius, chaîne du froid $275\,150\text{--}277\,150\,\mathrm{mK}$). & \texttt{pantry:StockLot}, \texttt{pantry:expiryHlcMs}, \texttt{pantry:spoilageHazardBp}, \texttt{pantry:surplusShareWindowMs}. & Émet des vecteurs d'appétit dépouillés par preuve à divulgation nulle (ZKP), des baux de cueillette à expiration automatique (\texttt{AnonymousAppetiteLeaseV50}) et des offres de surplus d'Anneau~$R_1$. \\
+\hline
+\textbf{2.\ \textit{L'Atelier}} (Lentille d'outillage du Scénario~$\alpha$) & \textbf{Cycles mécaniques durables} (usure d'Archard et de Palmgren-Miner indépendante du calendrier). & \texttt{workshop:ToolAsset}, \texttt{workshop:cumulativeUseMs}, \texttt{workshop:wearIndexBp}, \texttt{workshop:fleetTier} ($1\dots 3$). & Vérifie les justificatifs de capacité \texttt{BBS+} du Scénario~$\kappa$, verrouille les baux de garde de Couche~3 et orchestre les rétrofits de Stade~I$\to$III ou les remplacements de pièces métriques. \\
+\hline
+\textbf{3.\ \textit{La Boulangerie / Le Foyer}} (Lentille culinaire du Scénario~$\gamma$) & \textbf{Transformation thermique st\oe{}chiométrique} (Bigelow $F_0 \ge 347\,150\,\mathrm{mK}$). & \texttt{hearth:RecipeBatch}, \texttt{hearth:stapleAllocationBp} (\texttt{8500}), \texttt{hearth:montageAllocationBp} (\texttt{1500}). & Fusionne l'appétit de cohorte de Couche~3 et le dégagement des tablettes de Couche~2 ; planifie \textbf{85\,\% d'aliments de base / 15\,\% de \textit{montage}} sous la voix de guilde~$N_s$. \\
+\hline
+\textbf{4.\ \textit{Scénario Zéro}} (Lentille \textit{Studio Forge} et groupes de travail) & \textbf{Spécification numérique autopoiétique + empreinte L1/L2 modérée} (serveur \texttt{mW}/\texttt{uJ}, réutilisation thermique $\ge 8\,000\,\mathrm{bp}$). & \texttt{zero:SoftwareArtifact}, \texttt{zero:AppCapabilityManifest}, \texttt{zero:dormantEquilibriumFlag}. & Exécute le cycle de vie BPMN L4--L6 Khronos en 5~phases ; se réveille de l'\textbf{Équilibre Dormant} lors de différentiels de \textbf{Dérive du Substrat} en Couche~2. \\
+\hline
+\end{tabular}
+\caption{Taxonomie thermodynamique des lentilles d'application fondamentales de la Couche~6 servies par \texttt{col-commonsd}.}
+\label{tab:l6-lens-taxonomy}
+\end{table}
+
+\subsection{Saisie locale des besoins sans surveillance, absorption des escapades de fin de semaine et boulangerie à double boucle}
+
+Dans les dialogues~\texttt{D4} et~\texttt{D5}, un écueil classique de coordination physique se présente : supposons que quarante voisins d'une ruelle verte manifestent une affinité pour le pain croûté au levain du samedi, et qu'un beau matin ensoleillé inspire la moitié d'entre eux à partir pour une escapade spontanée de fin de semaine dans les Laurentides ou les Cantons-de-l'Est. Un horaire rigide cuit alors vingt miches de gaspillage alimentaire en Couche~1 ; à l'inverse, harceler les membres par des rappels de confirmation le vendredi après-midi ravale la Couche~6 au rang d'un gestionnaire de calendrier corporatif anxieux.
+
+\textit{Le Garde-Manger} et \textit{La Boulangerie / Le Foyer} résolvent ce dilemme grâce à l'\textbf{architecture de la boulangerie à double boucle} :
+\begin{itemize}
+  \item \textbf{Boucle 1 (Gouvernance ciblée de métier, $N_s$) :} Le poids de vote $V_i(t) = 1 + R_i(t)$ à l'intérieur du n\oe{}ud boulanger appartient exclusivement aux $N_s$ boulangers et boulangères actifs ; les $N_p$ consommateurs de pain ne votent jamais sur le taux d'hydratation du levain ni sur la gestion des fours.
+  \item \textbf{Boucle 2 (Demande sans surveillance et absorption des escapades spontanées de fin de semaine, $N_p$) :} Les ménages suivent leurs rythmes alimentaires et la baisse de leurs réserves localement dans \textit{Le Garde-Manger}. Ce n'est que lorsque les stocks physiques sur tablette ou au réfrigérateur franchissent leur courbe de réapprovisionnement que \textit{Le Garde-Manger} émet un bail d'intention de cueillette de courte durée (\texttt{lease\_ttl\_ms = 43\,200\,000} [12~heures]), dont le démon local \texttt{col-kmsd} retire tout identifiant DID personnel au moyen d'une preuve à divulgation nulle d'appartenance à un anneau \texttt{BBS+} avant de publier \texttt{AnonymousAppetiteLeaseV50} vers la Couche~3. Si un ménage part à l'improviste vers les Laurentides ou les Cantons-de-l'Est, les prélèvements sur les tablettes de Couche~2 s'interrompent d'eux-mêmes et tout bail de cueillette non renouvelé expire silencieusement à \texttt{expiry\_hlc\_ms}---\textbf{modulant la demande boulangère sans aucun suivi GPS, sans surveillance d'agenda et sans aucune notification harcelante}.
+  \item \textbf{La répartition 85\,\% d'aliments de base / 15\,\% de \textit{montage} :} L'ordonnanceur de Couche~4 de la boulangerie croise l'appétit anonyme de la cohorte en Couche~3 avec les capteurs de charge de dégagement des tablettes en Couche~2, affectant $8\,500\,\mathrm{bp}$ ($85\,\%$) de la capacité des fours aux aliments de base éprouvés (pain croûté au levain et soupe aux pois jaunes québécoise) et réservant $1\,500\,\mathrm{bp}$ ($15\,\%$) à des essais culinaires non sollicités en \textit{montage}, validés organiquement par le vide réel des tablettes et par de brèves notes de dégustation anonymes et facultatives.
+\end{itemize}
+
+\subsection{Compilateur sociétal descendant, localisation SI à la bordure humaine et décompilateur de différentiels sémantiques ascendant}
+
+Parce que les Couches~2, 3 et~4 s'exécutent strictement en entiers SI à virgule fixe de 64~bits (\texttt{CCI-6}) tandis que les Couches~4 et~5 opèrent sur des représentations formelles machine (\texttt{CCI-1}), la Couche~6 assure une compilation sociétale bidirectionnelle (volume compagnon~6, chapitres~2 et~3) :
+\begin{enumerate}
+  \item \textbf{Le compilateur sociétal descendant ($\Pi_{\mathrm{down}} : \text{Intention humaine L6} \to \text{AST politique L5} \to \text{BPMN/WASM L4}$) et localisation SI à la bordure humaine :} Au Québec, la vie quotidienne de chantier et de cuisine mêle le système métrique officiel et les mesures nord-américaines d'usage courant. Un boulanger peut saisir $78\,\%$ d'hydratation du levain, un menuisier d'expérience peut mesurer du bois de charpente récupéré selon les cotes d'atelier québécoises («~2$\times$4~» blanchi de $38\,000 \times 89\,000\,\mu\mathrm{m}$ ou contreplaqué de «~3/4 de pouce~» de $19\,050\,\mu\mathrm{m}$), une cuisinière peut suivre une recette en «~tasse~» métrique canadienne ($250\,\mathrm{mL}$) et degrés Celsius ($74{,}0\,^\circ\mathrm{C}$, ou $165{,}2\,^\circ\mathrm{F}$ dans un cahier ancien), ou encore un acousticien peut raisonner en décibels ($42{,}0\,\mathrm{dBA}$). La lentille d'application accepte ces idiomes culturels et de métier à la bordure humaine et les normalise de façon déterministe en entiers SI à virgule fixe de 64~bits canoniques (\texttt{7\,800 bp}, \texttt{38\,000\,$\times$\,89\,000 um}, \texttt{19\,050 um}, \texttt{250 mL}, \texttt{347\,150 mK}, \texttt{420 cB}) avant la relecture déterministe de l'étape~4, qui affiche \textit{à la fois} l'expression humaine localisée et l'engagement SI canonique exact (\texttt{"Maintenir T >= 74,0 C (347\,150 mK) [165,2 F] pendant 120 s (120\,000 ms)"}). Lorsqu'un Gardien ou une Gardienne bifurque un plan clé en main des Bibliothèques souveraines, \texttt{col-commonsd} calcule le différentiel d'arbre syntaxique abstrait (AST) par rapport à \texttt{parentBlueprintCid} et ne compile vers le bas, à travers \path{l5_l6.sock}, que le différentiel ratifié.
+  \item \textbf{Le décompilateur de différentiels sémantiques ascendant ($\Pi_{\mathrm{up}}^{\mathrm{diff}} : \text{Blocage strict L4} \to \text{Escalade L5} \to \text{Différentiel sémantique L6}$) :} Chaque fois que la Couche~4 (\texttt{col-execd}) heurte une limite insoluble et escalade une trame binaire \texttt{UpwardYieldPacketV31} par l'entremise de la Couche~5 vers \path{l5_l6.sock}, \texttt{col-commonsd} décompile l'état des registres machine en une \textbf{Carte de différentiel sémantique de Couche~6} compréhensible par l'humain, répartie en quatre classes canoniques : (a) \textit{Dérive du substrat} (\texttt{SUBSTRATE\_DRIFT\_ADAPTER\_REQUIRED}, réveillant un groupe de travail du Scénario~Zéro en équilibre dormant pour écrire l'adaptateur d'une nouvelle puce de capteur de Couche~2) ; (b) \textit{Contention de bail de n\oe{}ud enveloppant} (\texttt{ENVELOPE\_LEASE\_CONTENTION}, proposant de mettre en file une découpe CNC de $750\,\mathrm{cB}$ ou d'attester la fermeture du caisson acoustique de $-350\,\mathrm{cB}$) ; (c) \textit{Précédent jurisprudentiel de voie lente} (\texttt{UNMAPPED\_POLICY\_CONFLICT}, compilant le bulletin ratifié en règle de départage permanente en Couche~4) ; et (d) \textit{Écart matériel sous contrainte réelle de palier~3} (\texttt{TRUE\_CONSTRAINT\_HARDWARE\_GAP}, désignant exactement en unités SI la capacité manquante de chaîne du froid ou de four).
+\end{enumerate}
+
+\section{Principes de conception}
+
+Les principes suivants régissent l'ensemble des opérations de la Couche~6 et de \texttt{col-commonsd} :
+\begin{itemize}
+  \item \textit{Paternité humaine.} Tout enregistrement entrant en Couche~5 est rédigé et signé par un être humain. La machine peut ébaucher ; elle ne signe jamais et ne soumet jamais quoi que ce soit au nom de quiconque.
+  \item \textit{Relecture avant signature.} Une personne ne signe qu'après avoir pris connaissance d'un rendu en langage clair généré de façon déterministe à partir de la charge utile structurée exacte qu'elle s'apprête à signer.
+  \item \textit{Ancré ou silencieux.} Les explications générées doivent citer les enregistrements de Couche~5 sur lesquels elles s'appuient. Une affirmation dépourvue de source cryptographique vérifiable n'est jamais affichée.
+  \item \textit{Déterministe là où la sécurité prime.} Les alertes critiques pour la sécurité utilisent des formulations fixes et testées, jamais du texte généré par un modèle.
+  \item \textit{Dégradation gracieuse.} Chaque fonction de gouvernance, de délibération et de traduction demeure pleinement utilisable sans modèle de langage.
+  \item \textit{Vie privée par construction.} La Couche~6 présente à chaque personne ses propres enregistrements et à tout le monde les agrégats publics. Elle n'assemble jamais le graphe de qui fait confiance à qui, délègue à qui ou vote pour qui.
+  \item \textit{Pluralité.} Les vocabulaires, les interfaces et les formats délibératifs s'adaptent aux langues, aux traditions et à la culture de chaque N\oe{}ud.
+  \item \textit{Droit à l'espace non médiatisé.} Toute conversation, réunion de conseil ou assemblée peut se tenir sans traitement machine, transcription ni captation numérique.
+  \item \textit{Camouflage sémantique ordinaire à la frontière héritée.} Toutes les instructions sortantes acheminées par \texttt{/run/collective/ipc/l6\_l7.sock} doivent traduire la terminologie souveraine interne en expressions juridiques coopératives usuelles et banales, afin de protéger le N\oe{}ud contre l'exposition réglementaire et la consolidation juridique.
+\end{itemize}
+
+\section{Position dans la Pile}
+
+\subsection{Interfaces}
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{|p{0.22\textwidth}|p{0.70\textwidth}|}
+\hline
+\textit{Direction} & \textit{Contenu} \\
+\hline
+Couche~5 vers Couche~6 & Offres de tâches destinées aux Gardiens et Gardiennes admissibles ; alertes dont le public cible est déjà déterminé ; décisions accompagnées de leurs motifs consignés ; propositions en délibération ; décomptes publics et votes des délégués ; statut personnel, délégations et reçus de vote de chaque personne ; descriptions structurées de l'infrastructure requises pour les explications ; désignations sous le Protocole de refus ; intentions de délibération de traités inter-n\oe{}uds ; annonces de capacités fédérées ($\mathcal{A}$) et propositions de fenêtres de crédit bilatérales à travers les Anneaux de confiance ($R_2 \dots R_6$). \\
+\hline
+Couche~6 vers Couche~5 & Propositions signées ; bulletins de vote ; délégations et révocations ; acceptations de tâches ; contestations et appels ; autodéclarations de capacité et de congé de soins ; témoignages d'audiences, y compris de non-membres ; dossiers de motifs et réponses à ceux-ci ; paquets de Traités ricardiens ratifiés ($\mathrm{Treaty\_CID}$) liant pactes en prose, schémas JSON-LD et invariants BPMN ; négociations de fenêtres de crédit bilatérales $[-C_{u \to v}, +C_{v \to u}]$. \\
+\hline
+Couche~6 vers Couche~7 & Instructions pour les démarches tournées vers le monde hérité issues de décisions ratifiées (achats, contrats commerciaux, immatriculations au Registraire des entreprises du Québec [\texttt{REQ}], déclarations statutaires) ; directives d'exécution d'instruments juridiques bilatéraux (accords bilatéraux d'entraide [BMAA] sous les art.~2186, 2267--2279 et~2313 \texttt{C.c.Q.}, ententes coopératives de services partagés [SSA] sous \texttt{RLRQ, c. C-67.2}, servitudes réelles sous l'art.~1177 \texttt{C.c.Q.} et \texttt{RLRQ, c. C-61.01}) enveloppant les Traités ricardiens ratifiés ($\mathrm{Treaty\_CID}$), assainis par le camouflage sémantique ordinaire. \\
+\hline
+Couche~7 vers Couche~6 & Documents et messages du monde hérité (factures, contrats, correspondance, avis juridiques, déclarations réglementaires), tous traités comme des entrées non fiables livrées à travers \texttt{/run/collective/ipc/l6\_l7.sock}. \\
+\hline
+\end{tabular}
+\caption{Ce qui traverse les frontières de la Couche~6.}
+\label{tab:l6-interfaces}
+\end{table}
+
+\subsection{Ce que la Couche 6 ne fait pas}
+
+La Couche~6 ne lit ni la télémétrie brute ni les identifiants d'appareils, n'explique pas l'Orchestrateur en l'inspectant directement, ne dépouille pas les bulletins de vote et ne conserve pas l'identité des membres. Les clés cryptographiques d'une personne résident exclusivement sur un dispositif matériel qu'elle maîtrise, et la signature cryptographique s'y opère sur place. La Couche~6 fournit l'interface de rendu vers ce dispositif, mais ne détient jamais les clés privées. Lorsque la Couche~6 explique pourquoi un flux d'irrigation a changé, elle restitue une alerte et un dossier de motifs que la Couche~5 lui a transmis vers le haut, sans jamais inspecter la Couche~4 ni interroger de capteurs physiques.
+
+\subsection{Le modèle sémantique et sa provenance}
+
+Pour expliquer les événements en termes humains, la Couche~6 maintient un modèle sémantique reliant des concepts tels que « Serre~B », « approvisionnement alimentaire hivernal » et « Pompe~3 », ainsi que les relations qui les unissent---par exemple le fait que la Serre~B fournit le cinquième des légumes d'hiver de la collectivité. Chaque fait inscrit dans ce modèle arrive comme description structurée en provenance de la Couche~5. Le modèle ne renferme aucune télémétrie brute, aucune adresse MAC ou IP physique, ni rien que la Couche~5 n'ait explicitement fourni.
+
+Le modèle est exprimé en JSON-LD \parencite{w3c2020jsonld}, ce qui permet à chaque N\oe{}ud de publier son propre vocabulaire tout en l'alignant sur un petit noyau partagé indispensable à l'interopérabilité. On évite le raisonnement ontologique lourd sur le matériel de bordure. Plus fondamentalement, on rejette par principe toute ontologie unique et hégémonique : quiconque impose les catégories façonne ce qui peut être dit. La Couche~6 prend donc en charge plusieurs graphes nommés superposés sans colonialisme ontologique : ainsi, les eaux du fleuve Saint-Laurent (\textit{Kaniatarowanenneh}) ou d'un affluent peuvent être décrites simultanément comme source d'irrigation ou couloir hydrologique dans un vocabulaire technique d'agronomie, comme horizon de réciprocité envers les Sept Générations dans l'ontologie de \textit{Tiohtià:ke} (Kanien'kehá:ka / Confédération Haudenosaunee et Grande Loi de la Paix \textit{Kaianere'kó:wa}), et comme sujet relationnel vivant dans les ontologies territoriales \textit{Mooniyang} (Anishinaabeg / Algonquins) et \textit{Nitassinan} (Innu), sans qu'aucune de ces descriptions n'écrase les autres. Les vocabulaires sont des objets gouvernés : ils sont adoptés et modifiés par l'intermédiaire de la Couche~5, chacun avec un dossier de motifs consigné.
+
+\section{Traduction}
+
+\subsection{Des personnes vers la Couche 5 : brouillon, relecture, signature}
+
+Chaque enregistrement qu'une personne envoie à la Couche~5 suit exactement la même séquence :
+\begin{enumerate}
+  \item La personne exprime son intention dans n'importe quelle langue ou modalité prise en charge : texte saisi, parole, formulaire papier transcrit par une personne aidante ou formulaire structuré à l'écran.
+  \item Un modèle de rédaction convertit l'intention en une charge utile structurée du type attendu par la Couche~5, comme une proposition, une délégation, un appel, une autodéclaration ou un pacte de traité inter-n\oe{}uds. Pour les propositions qui modifient des flux opérationnels, les Gardiens et Gardiennes possédant les compétences requises peuvent affiner l'ébauche BPMN produite, comme le décrit le chapitre~6 ; savoir tracer du BPMN n'est jamais exigé pour participer.
+  \item Si l'intention est ambiguë, le modèle de rédaction s'arrête et demande une clarification. Il ne devine jamais. Toute ambiguïté non résolue est renvoyée à une ou un interprète humain.
+  \item La charge utile est restituée à la personne en langage clair par un moteur de rendu déterministe : des gabarits fixes alimentés par les champs mêmes de la charge utile, jamais par un modèle de langage. La relecture montre donc ce qui sera véritablement signé, et non ce que le modèle croit avoir écrit.
+  \item La personne confirme, modifie ou abandonne l'ébauche. La confirmation prend la forme d'une signature Ed25519 générée sur le dispositif matériel personnel de la signataire.
+  \item La charge utile signée est acheminée vers la Couche~5 avec une étiquette de provenance vérifiée (section~\ref{sec:l6-provenance}).
+\end{enumerate}
+La relecture déterministe constitue le garde-fou architectural le plus vital de la Couche~6. Elle protège à la fois contre les erreurs du modèle, la dérive sémantique et l'injection d'instructions malveillantes, car rien n'atteint la Couche~5 sans que la personne signataire ne l'ait vérifié tel que restitué directement depuis la charge utile structurée elle-même.
+
+\subsection{De la Couche 5 vers les personnes : classes de rendu}
+
+Tout ce que la Couche~5 envoie vers le haut ne doit pas passer par un modèle de langage. Le tableau~\ref{tab:l6-render} définit trois classes de rendu.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{|p{0.22\textwidth}|p{0.34\textwidth}|p{0.34\textwidth}|}
+\hline
+\textit{Classe} & \textit{Exemples} & \textit{Rendu} \\
+\hline
+Critique pour la sécurité & Évacuation, incendie, inondation, fuite de gaz, contamination de l'eau & Gabarits fixes, prétraduits dans toutes les langues prises en charge et testés en exercice. Zéro intervention d'un modèle de langage. \\
+\hline
+Courant & Offres de tâches, avis de décision, échéances, reçus de livraison & Gabarits fixes, avec développement facultatif par modèle sur demande. \\
+\hline
+Explicatif & Pourquoi un flux de travail a changé ; résumés de propositions, dossiers de motifs et pactes de traités & Génération ancrée sur recherche documentaire, citant exactement les enregistrements de Couche~5 utilisés. Toute affirmation non citée est supprimée. \\
+\hline
+\end{tabular}
+\caption{Classes de rendu pour le contenu provenant de la Couche~5.}
+\label{tab:l6-render}
+\end{table}
+
+La génération explicative récupère d'abord les enregistrements pertinents de Couche~5 et génère strictement à partir d'eux \parencite{lewis2020rag}. Chaque phrase générée renvoie directement à ses enregistrements sources cryptographiques, et la lectrice ou le lecteur peut toujours inspecter la charge utile structurée sous-jacente.
+
+\subsection{Provenance du texte}
+\label{sec:l6-provenance}
+
+Chaque fragment de texte affiché dans la Couche~6 porte l'une des quatre étiquettes de provenance suivantes, rendue bien en vue dans l'interface utilisateur :
+\begin{itemize}
+  \item \texttt{human\_authored} : rédigé directement par une personne et signé avec sa clé privée ;
+  \item \texttt{machine\_drafted\_human\_approved} : ébauché par un modèle, vérifié par relecture déterministe et signé par une personne ;
+  \item \texttt{machine\_generated} : produit de manière autonome par un modèle de langage sans approbation humaine, comme les explications contextuelles et les résumés de débats ;
+  \item \texttt{system\_authenticated} : émis par la Couche~5 et signé cryptographiquement, comme les alertes, les décisions ratifiées et les décomptes officiels des votes.
+\end{itemize}
+Le contenu authentifié par le système est signé cryptographiquement par \texttt{col-kmsd}, empêchant tout participant ou acteur hostile de falsifier une notification officielle du conseil.
+
+\subsection{Langues, dialectes et tradition orale}
+
+Les modèles de langage excellent dans les langues et les registres standardisés les plus fréquents dans leurs corpus d'entraînement, mais faiblissent dans les langues minoritaires, les parlers régionaux et les traditions orales---qu'il s'agisse du québécois populaire, du \textit{joual}, des tournures de l'Estrie ou des Laurentides, ou encore des langues autochtones telles que le \textit{kanien'kéha}, l'\textit{anishinaabemowin} et l'\textit{innu-aimun}. La Couche~6 compense cette limite de quatre façons. Chaque N\oe{}ud maintient un vocabulaire contrôlé reliant ses expressions familières, ses régionalismes et ses formulations autochtones au schéma central partagé. Les collectivités peuvent affiner leurs modèles locaux sur des corpus approuvés par la communauté---tels que des enregistrements vocaux, des procès-verbaux de conseils locaux et des récits oraux---uniquement avec le consentement explicite des personnes dont les paroles sont utilisées. Les contributions orales sont transcrites et présentées pour confirmation physique avant d'entrer dans tout registre de gouvernance. Enfin, les interprètes humains sont traités comme des participants de plein droit à l'Agora, et non comme un ajout secondaire.
+
+\subsection{Lorsque la traduction échoue ou est contestée}
+
+Tout membre peut contester formellement un rendu machine, qu'il s'agisse d'un résumé de débat qui déforme une dissidence minoritaire ou d'une explication qui interprète mal une décision du conseil. Un rendu contesté est immédiatement étiqueté dans toutes les interfaces, et l'enregistrement structuré sous-jacent de Couche~5 prévaut toujours sur toute restitution textuelle. Les contestations de traduction et les défaillances systématiques alimentent directement le pipeline d'évaluation des modèles décrit à la section~\ref{sec:l6-models}.
+
+\section{Les modèles de langage}
+\label{sec:l6-models}
+
+\subsection{Exécution sur du matériel récupéré}
+
+La Couche~6 exécute de petits modèles de langage efficaces, compressés pour tenir dans la mémoire restreinte de matériel de bordure récupéré et de seconde vie. La quantification post-entraînement (telle que GPTQ et AWQ à 4~bits et 3~bits) réduit l'empreinte mémoire de plusieurs ordres tout en préservant la qualité de raisonnement et de synthèse de base \parencite{frantar2023gptq}. Un déploiement type affecte un modèle compact (3 à 7~milliards de paramètres) sur les postes de travail communautaires locaux pour la rédaction rapide et la transcription vocale, et un modèle quantifié légèrement plus vaste (13 à 30~milliards de paramètres) sur le serveur principal du milieu de vie pour l'explication ancrée sur recherche documentaire. La latence d'inférence se mesure en secondes plutôt qu'en millisecondes, et l'interface utilisateur est explicitement conçue pour épouser des rythmes délibératifs asynchrones plutôt que la messagerie instantanée compulsive.
+
+\subsection{L'inférence comme dépense d'exergie}
+
+Chaque inférence de modèle consomme de l'électricité physique. La Couche~6 fonctionne à l'intérieur d'une enveloppe stricte d'exergie computationnelle ratifiée en Couche~5 et budgétée par l'Orchestrateur de Couche~4 comme tout autre procédé physique (chapitre~5). Lorsque la disponibilité d'exergie se contracte---durant les périodes hivernales à faible ensoleillement, les pointes de grand froid hivernal sous $-25\,^\circ\mathrm{C}$ ou les urgences du réseau---le budget d'inférence se réduit automatiquement. La Couche~6 déleste sa charge de calcul selon une séquence déterministe : les résumés facultatifs et les développements stylistiques sont suspendus en premier ; les développements d'avis courants suivent. L'aide à la rédaction, les gabarits de relecture déterministe et l'envoi des alertes critiques pour la sécurité ne sont jamais dégradés, et ces deux derniers fonctionnent sans aucun modèle de langage.
+
+\subsection{Dégradation gracieuse}
+
+Si tous les modèles de langage deviennent indisponibles---en raison d'une panne matérielle totale ou d'un rationnement énergétique extrême---chaque fonction de gouvernance de la Couche~6 demeure opérationnelle. Des formulaires structurés remplacent la rédaction en langage naturel, des gabarits fixes remplacent la génération explicative, les enregistrements cryptographiques bruts restent directement inspectables, et les interprètes humains, les secrétaires de séance ainsi que les bulletins papier demeurent en fonction. Une collectivité qui perd ses modèles computationnels perd une commodité administrative, jamais sa souveraineté démocratique.
+
+\subsection{Gouvernance des modèles et chaîne d'approvisionnement}
+
+Les poids des modèles, les instructions système, les index de recherche et les vocabulaires sémantiques sont des actifs communaux gouvernés. Adopter ou modifier toute composante de modèle exige une ratification formelle en Couche~5 accompagnée d'un dossier de motifs. Chaque artéfact de modèle approuvé est indexé par son empreinte cryptographique SHA-256, et \texttt{col-commonsd} refuse de charger tout fichier de poids ou toute configuration d'instruction dont l'empreinte ne correspond pas à un acte de ratification actif.
+
+Avant leur adoption, les modèles candidats subissent des évaluations transparentes par équipe rouge. Cette évaluation mesure la justesse de traduction à travers les langues propres au milieu de vie, audite les biais démographiques potentiels et met à l'épreuve la robustesse face à l'injection adversariale d'instructions. Les modèles entraînés sur des jeux de données publics d'Internet absorbent inévitablement des biais corporatifs, coloniaux et commerciaux \parencite{bender2021parrots,noble2018} ; isoler physiquement un réseau neuronal du réseau externe ne le purge pas de ses présupposés d'entraînement. Un registre local de provenance des corpus consigne l'origine exacte et la lignée d'affinage de chaque modèle déployé, et toutes les sorties générées affichent l'identifiant du modèle précis qui les a produites.
+
+\section{Sécurité}
+
+\subsection{Le mythe de l'isolement physique absolu, corrigé}
+
+Bien que les modèles de langage de la Couche~6 s'exécutent localement sans connexion aux API infonuagiques propriétaires, la Couche~6 n'est nullement à l'abri des attaques adversariales. Elle ingère du texte non structuré provenant de participants humains et, par la Couche~7, du monde hérité extérieur : contrats commerciaux, factures de fournisseurs, citations réglementaires et correspondance juridique. Tout texte non structuré ingéré par un modèle de langage peut dissimuler des instructions malveillantes conçues pour détourner le contexte d'exécution du modèle---une vulnérabilité connue sous le nom d'injection indirecte d'instructions (\textit{indirect prompt injection}) \parencite{greshake2023injection}, reconnue comme une menace majeure pesant sur les systèmes autonomes \parencite{owasp2023llm}.
+
+\subsection{Séparation entre lecture et rédaction}
+
+Pour neutraliser l'injection indirecte d'instructions, la Couche~6 impose un cloisonnement physique et architectural strict entre les modèles qui ingèrent du texte non fiable et ceux qui rédigent des charges utiles de gouvernance :
+\begin{itemize}
+  \item \textbf{Le modèle d'admission :} Fonctionne à l'intérieur d'un bac à sable isolé et sans privilèges. Il traite les documents entrants du monde hérité acheminés via \texttt{/run/collective/ipc/l6\_l7.sock} ainsi que les pétitions publiques externes. Sa sortie est contrainte par des moteurs grammaticaux stricts afin de n'émettre que des champs de schéma fixes (p.~ex.\ montants monétaires, dates, raisons sociales, dispositions législatives citées). Il ne possède aucune capacité de rédaction et n'a aucun accès aux gabarits de propositions de Couche~5.
+  \item \textbf{Le modèle de rédaction :} Reçoit uniquement des entrées humaines vérifiées et des champs de schéma typés. Il lui est architecturalement interdit de lire le texte brut non fiable provenant de la Couche~7.
+\end{itemize}
+Ni l'un ni l'autre des modèles ne détient de clés cryptographiques privées, et aucun ne peut soumettre de transaction à la Couche~5. Toutes les actions de gouvernance exigent une confirmation physique de l'utilisatrice ou de l'utilisateur au moyen de la relecture déterministe, qui agit comme ultime barrière : même si un adversaire parvenait à manipuler une extraction intermédiaire de schéma, l'aberration résultante serait rendue explicitement en langage clair sur le dispositif matériel personnel de la signataire avant l'exécution de la signature.
+
+\subsection{Données privées et recherche documentaire}
+
+Les données classées comme privées selon les règles de gouvernance de Couche~5 sont exclues en permanence des index de recherche documentaire, des plongements vectoriels et des fenêtres de contexte des modèles. Cette interdiction couvre les bulletins secrets d'assemblée, les liens de délégation liquide, les dossiers personnels de congé de soins, les autodéclarations de capacité, les refus de tâches et les pseudonymes cryptographiques par paires. La recherche sémantique est strictement circonscrite à la personne authentifiée et au conseil particulier auquel elle participe activement. Les journaux de délibération sont chiffrés de bout en bout, soumis à des politiques de conservation automatisées ratifiées en Couche~5, et ne sont jamais incorporés dans les ensembles d'entraînement des modèles sans consentement unanime.
+
+\subsection{Simulation adversariale dans Oasis}
+
+Les défenses de sécurité font l'objet d'une évaluation empirique continue. Des bancs d'essai adversariaux---comprenant des injections d'instructions sophistiquées, des charges d'évasion sémantique et de faux avis juridiques hérités---sont simulés de manière procédurale dans Oasis et exécutés contre les modèles candidats avant déploiement, garantissant que \texttt{col-commonsd} maintient une hygiène de frontière robuste.
+
+\section{Attention et accès}
+
+\subsection{Technologie calme}
+
+La Couche~6 adhère aux principes de la technologie calme, en concevant des interfaces qui informent sans submerger l'attention humaine, passant avec souplesse de la périphérie au centre de la conscience \parencite{weiser1996calm}. Le système ne renferme aucun algorithme d'optimisation de l'engagement, ne mesure aucune durée de session et n'intègre ni séries quotidiennes, ni écussons, ni boucles de recommandation algorithmique, ni fils d'actualité infinis. La réputation d'un membre n'est jamais affichée sous forme de palmarès compétitif.
+
+\subsection{Classes de notifications}
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{|p{0.2\textwidth}|p{0.36\textwidth}|p{0.34\textwidth}|}
+\hline
+\textit{Classe} & \textit{Comportement} & \textit{Exemples} \\
+\hline
+Urgence & Interruption immédiate sur tous les canaux configurés (sirènes audibles, téléavertisseurs physiques, affichages prioritaires). & Contamination, feu de forêt, rupture de barrage ou verglas critique, intrusion physique. \\
+\hline
+Action requise & Livraison rapide sans harcèlement ni urgence artificielle. & Horaire d'audience d'appel ; clôture imminente d'un scrutin. \\
+\hline
+Délibération & Regroupées en condensés périodiques aux intervalles choisis par le membre. & Nouvelles propositions d'assemblée, transcriptions d'audiences, synthèses de conseil. \\
+\hline
+Offres et information & Disponibles uniquement sur demande explicite ; jamais poussées par notification. & Offres volontaires de tâches, mises à jour d'inventaire communal. \\
+\hline
+\end{tabular}
+\caption{Classes de notifications. Décliner une offre de tâche ne demande qu'un seul geste et ne génère aucune pression de relance.}
+\label{tab:l6-notify}
+\end{table}
+
+\subsection{Participation sans écran}
+
+Chaque mécanisme de gouvernance de la Couche~6 est accessible sans écran numérique. Les ordres du jour et les propositions peuvent être diffusés par synthétiseurs vocaux ou imprimés sur papier physique. Les bulletins d'assemblée peuvent être cochés à la main et vérifiés au moyen de pistes d'audit papier vérifiables. Les témoignages peuvent être livrés verbalement en assemblée et transcrits par des Gardiens ou Gardiennes désignés pour confirmation. Les membres peuvent autoriser des proches de confiance à les aider pour la lecture et la transcription, mais les personnes aidantes ne peuvent pas signer au nom d'autrui, et les procédures de vote assisté préservent strictement le secret du scrutin. L'interprétation certifiée en langue des signes (telle que la langue des signes québécoise) et les interfaces tactiles sont prévues comme infrastructure standard.
+
+\subsection{Accessibilité}
+
+La conformité aux Règles pour l'accessibilité des contenus Web (WCAG~2.2 AAA) constitue le seuil minimal \parencite{w3c2023wcag}. En outre :
+\begin{itemize}
+  \item Chaque diagramme BPMN visuel est accompagné d'une explication en prose structurée de façon linéaire et équivalente ;
+  \item Chaque proposition technique passe une vérification automatisée garantissant la compréhensibilité en langage clair ;
+  \item La densité d'information, le contraste visuel, la taille des polices et les modalités de saisie peuvent être ajustés aux besoins physiques de chaque personne.
+\end{itemize}
+
+\section{L'Agora : conseils locaux et assemblées biorégionales}
+
+L'Agora englobe les espaces délibératifs de la Couche~6, coordonnés par le démon \texttt{col-commonsd}. La structure de chaque forum délibératif reflète directement les règles de décision et les paramètres de confiance établis en Couche~5 (chapitre~6).
+
+\subsection{Formats délibératifs}
+
+La Couche~6 offre une riche typologie d'outils délibératifs : forums ouverts pour faire émerger des idées, cartes d'arguments structurées mettant côte à côte thèses concurrentes et contre-preuves, et assemblées citoyennes tirées au sort pour délibérer sur des questions communales complexes au nom de l'ensemble du milieu de vie \parencite{fishkin1991}. Elle héberge des comités des Générations futures (ou des Sept Générations) chargés de l'intendance écologique ainsi que des conseils de révision statuant sur les demandes de justice réparatrice et transformatrice. Pour les assemblées en présence, la Couche~6 assure la transcription en temps réel, le sous-titrage multilingue et l'archivage vérifiable des procès-verbaux.
+
+\subsection{Le rôle de la machine dans la délibération}
+
+Au sein de l'Agora, les modèles de langage jouent le rôle de facilitateurs administratifs neutres : transcrire la parole, traduire les langues, extraire des preuves vérifiées des archives de Couche~5 et produire des résumés équilibrés. La participation de la machine est encadrée par quatre contraintes strictes :
+\begin{enumerate}
+  \item Les résumés doivent suivre un schéma structuré qui isole les points de consensus, les arguments majoritaires et les dissidences minoritaires dans des champs distincts accompagnés de citations directes des sources ;
+  \item Tout résumé destiné à un dossier officiel de motifs doit recevoir l'approbation formelle de représentantes ou représentants de chaque point de vue exprimé ; les personnes dissidentes approuvent explicitement le rendu de leur dissidence ;
+  \item Il est interdit au modèle de classer les arguments, de recommander un vote donné ou de composer de son propre chef une rhétorique persuasive ;
+  \item Tout texte assisté par modèle porte en permanence l'étiquette \texttt{machine\_generated}.
+\end{enumerate}
+
+\subsection{Espaces non médiatisés et Protocole de refus}
+
+Tout participant peut inspecter la transcription brute qui sous-tend un résumé généré. De plus, tout conseil, groupe de travail ou assemblée peut désigner une séance ou un canal comme \textit{non médiatisé}. Dans un espace non médiatisé, \texttt{col-commonsd} désactive tout enregistrement, toute transcription, toute synthèse et toute indexation vectorielle ; seuls les procès-verbaux consignés manuellement et approuvés par les participants humains entrent au registre permanent. Les conseils peuvent également placer des sujets sensibles sous le Protocole de refus (chapitre~6), étendant une protection cryptographique et sociale aux savoirs culturels sacrés, aux habitats écologiques vulnérables et aux traditions communales privées.
+
+\subsection{Rendre la gouvernance lisible sans exposer les personnes}
+
+La Couche~6 affiche à chaque membre son statut personnel, son solde de Richesse réputationnelle, ses délégations actives et ses reçus privés de scrutin. À la collectivité, elle n'affiche que les agrégats publics autorisés : propositions ratifiées, énoncés de motifs consignés, taux de participation électorale et décomptes anonymisés des votes. Elle refuse de construire ou d'afficher des classements globaux de réputation et ne publie jamais le graphe social indiquant qui fait confiance à qui, délègue à qui ou vote avec qui.
+
+\subsection{L'Agora biorégionale à travers les Anneaux de confiance}
+
+La délibération dans la Pile Souveraine ne s'arrête pas au périmètre du milieu de vie local. Grâce à l'architecture de maillage fédéré établie au chapitre~6, la Couche~6 étend l'Agora vers l'extérieur à travers les 7~Anneaux de confiance concentriques ($R_0$ à $R_6$) :
+\begin{itemize}
+  \item \textbf{Anneau $R_0$ (Sanctuaire personnel et domestique) :} Ententes domestiques privées, cercles d'aidants et pactes bilatéraux d'entraide.
+  \item \textbf{Anneau $R_1$ (Le N\oe{}ud local / Assemblée du foyer) :} L'assemblée souveraine de base qui gouverne les lots locaux, les planchers thermodynamiques et la répartition interne des corvées.
+  \item \textbf{Anneau $R_2$ (Maille de ruelle, de vallée et de quartier municipal) :} Milieux de vie s\oe{}urs voisins partageant micro-bassins versants, corridors de transport collectif et bibliothèques d'outils.
+  \item \textbf{Anneau $R_3$ (Congrès de bassin versant) :} Sous-bassins hydrologiques---tels que les affluents du Saint-Laurent, la rivière des Prairies ou la vallée du Richelieu---coordonnant les débits saisonniers, la restauration des bandes riveraines et la prévention des crues à travers des dizaines de N\oe{}uds.
+  \item \textbf{Anneau $R_4$ (Guildes et assemblées biorégionales) :} Coordination macrorégionale à travers le Bouclier laurentien, les Laurentides, les Cantons-de-l'Est et les basses-terres du Saint-Laurent (jusqu'à $150~\mathrm{km}$), délibérant de fonderie industrielle lourde, de soins médicaux diagnostiques mobiles et d'équilibrage électrique à haute tension.
+  \item \textbf{Anneau $R_5$ (Fédération continentale) :} Traités interbiorégionaux régissant les corridors ferroviaires continentaux, les échanges minéraux à longue distance et les dépôts technologiques partagés.
+  \item \textbf{Anneau $R_6$ (Communs planétaires) :} Pactes écologiques mondiaux, normes scientifiques libres et protocoles planétaires de stabilisation climatique.
+\end{itemize}
+
+Délibérer à travers les Anneaux de confiance extérieurs ($R_3 \dots R_5$) exige de composer avec une latence élevée et un transport intermittent des paquets sur des liens maillés directionnels LoRa et Reticulum. L'Agora biorégionale opère de façon asynchrone : les débats se déploient sur des semaines plutôt qu'en quelques heures, les cartes d'arguments structurées accumulent des témoignages de plusieurs bassins et des jurys tirés au sort parmi des N\oe{}uds pairs non parties prenantes arbitrent les compromis régionaux de ressources.
+
+Plus crucialement encore, l'Agora biorégionale est le lieu où des N\oe{}uds s\oe{}urs négocient et ratifient les conditions de la fédération économique horizontale : ils fixent les plafonds de crédit bilatéraux $[-C_{u \to v}, +C_{v \to u}]$ sur les Canaux de compensation bilatéraux de Couche~3, définissent les taxonomies partagées de ressources $\mathcal{T}_{\mathrm{res}}$ et délibèrent des Jubilés périodiques des communs qui rééquilibrent les asymétries structurelles d'échanges dans la biorégion sans aucune extraction monétaire.
+
+\section{Traités ricardiens inter-n\oe{}uds}
+
+La fédération horizontale entre N\oe{}uds souverains ne peut reposer ni sur des ententes verbales informelles ni sur des registres mondiaux centralisés. Les pactes économiques et logistiques inter-n\oe{}uds sont plutôt rédigés, compilés et exécutés sous forme de \textit{Traités ricardiens inter-n\oe{}uds} \parencite{grigg2004}.
+
+\subsection{L'architecture contractuelle tripartite}
+
+Un Traité ricardien inter-n\oe{}uds lie trois représentations distinctes en un artéfact unique et cryptographiquement immuable au moyen d'un hachage à séparation de domaine et préfixé par longueur grand-boutiste sur 64~bits, après canonisation W3C \texttt{RDFC-1.0} et \texttt{RFC 8785 JCS} :
+\begin{equation}
+\mathrm{Treaty\_CID} = \mathrm{SHA256}\left( \texttt{"COL-TREATY-V3.1\textbackslash0"} \parallel \mathrm{BE64}(|\mathrm{Text}_{\mathrm{prose}}|) \parallel \mathrm{Text}_{\mathrm{prose}} \parallel \mathrm{BE64}(|\mathrm{Schema}_{\mathrm{JCS}}|) \parallel \mathrm{Schema}_{\mathrm{JCS}} \parallel \mathrm{Invariants}_{\mathrm{BPMN}} \right)
+\label{eq:ch7_treaty_cid}
+\end{equation}
+Les trois facettes du traité s'adressent à trois auditoires distincts :
+\begin{enumerate}
+  \item \textbf{Prose humaine ($\mathrm{Text}_{\mathrm{prose}}$) :} Le pacte en langage naturel énonçant l'amitié biorégionale, les engagements d'entraide, les limites écologiques partagées et les protocoles de règlement des différends. Rédigé et débattu par les Gardiens et Gardiennes humains au sein de l'Agora, ce texte définit l'intention morale et sociale de l'alliance.
+  \item \textbf{Schéma machine ($\mathrm{Schema}_{\mathrm{JSON-LD}}$) :} Une structure de données fortement typée et vérifiable par machine définissant les paramètres opérationnels concrets : identités des pairs ($AN_{\mathrm{id}}$), fenêtres de crédit mutuel bilatérales $[-C_{u \to v}, +C_{v \to u}]$, catégories de ressources admissibles ($\mathcal{T}_{\mathrm{res}}$), prédicats de vérification de livraison et ratios de compensation thermodynamique libellés en unités de Crédit d'exergie de $3{,}6\,\mathrm{MJ}$ ($1{,}0\,\mathrm{kWh}$).
+  \item \textbf{Invariants de processus ($\mathrm{Invariants}_{\mathrm{BPMN}}$) :} Une machine à états formelle exprimée en BPMN~2.0 XML et compilée en bytecode WebAssembly. Exécutés par l'environnement déterministe Wasmtime de la Couche~4, ces invariants gouvernent les délais d'expiration de livraison, les verrouillages d'actionnement physique et les déclencheurs de délestage autonome.
+\end{enumerate}
+
+\subsection{Le pipeline de compilation en 4 étapes}
+
+La rédaction et le déploiement d'un traité inter-n\oe{}uds suivent un pipeline strict de compilation en 4~étapes exécuté par \texttt{col-commonsd} :
+
+\begin{enumerate}
+  \item \textbf{Étape 1 : Rédaction de l'intention et délibération à l'Agora ($\mathrm{Text}_{\mathrm{prose}}$) :} 
+  Les Gardiens et Gardiennes représentant des N\oe{}uds homologues amorcent la discussion dans l'Agora biorégionale (Anneau~$R_3$ ou~$R_4$). Le modèle de rédaction aide à structurer les clauses et à repérer d'éventuelles ambiguïtés de frontière. Une fois le consensus atteint, l'entente en prose est affichée par relecture déterministe et confirmée par les signatures cryptographiques Ed25519 à seuil des délégués ratifiés de chaque milieu de vie.
+  
+  \item \textbf{Étape 2 : Extraction déterministe du schéma ($\mathrm{Schema}_{\mathrm{JSON-LD}}$) :}
+  \texttt{col-commonsd} extrait les paramètres opérationnels précis de l'entente ratifiée : adresses réseau des pairs, bornes de plafond de crédit $[-C_{u \to v}, +C_{v \to u}]$, types de ressources autorisés $\mathcal{T}_{\mathrm{res}}$ et critères physiques de vérification par capteurs. Cette extraction est validée selon des définitions strictes de schéma JSON-LD ; tout paramètre non ancré ou toute ambiguïté syntaxique interrompt le pipeline en vue d'une résolution humaine.
+  
+  \item \textbf{Étape 3 : Compilation des invariants de processus ($\mathrm{Invariants}_{\mathrm{BPMN}}$) :}
+  Les invariants opérationnels (p.~ex.\ la latence maximale de livraison $\tau_{\mathrm{deadline}}$, la vérification de réception par capteurs en deux phases et les voies d'escalade vers les jurys de révision tirés au sort) sont compilés en graphes d'exécution BPMN~2.0. Ces graphes sont transformés en binaires WebAssembly déterministes destinés à l'application par l'environnement d'exécution de Couche~4.
+  
+  \item \textbf{Étape 4 : Hachage canonique et acheminement :}
+  Les trois artéfacts sont canonisés selon les règles de canonisation JSON RFC~8785 et concaténés en un flux d'octets. Le hachage SHA-256 de ce flux produit l'identifiant canonique de contenu : $\mathrm{Treaty\_CID}$. Le paquet de traité achevé est transmis simultanément à travers deux frontières internes de connecteurs :
+  \begin{itemize}
+    \item \textbf{Vers l'intérieur, à la Couche~5}\newline
+    \texttt{/run/collective/ipc/l5\_l6.sock} : \texttt{col-kmsd} ingère le traité, enregistre les annonces de capacités du pair dans la table de routage du protocole à vecteurs de chemins biorégionaux (BPVP) et charge la Couche~3 (\texttt{col-storaged}) d'initialiser un Canal de compensation bilatéral ($BCC$) par paires.
+    \item \textbf{Vers l'extérieur, à la Couche~7}\newline
+    \texttt{/run/collective/ipc/l6\_l7.sock} : \texttt{col-commonsd} génère une directive opérationnelle chargeant \texttt{col-adversaryd} d'envelopper le traité dans un châssis juridique hérité approprié, comme détaillé ci-après.
+  \end{itemize}
+\end{enumerate}
+
+\section[Diriger la Couche 7 : Carapace juridique]{Diriger la Couche 7 : Carapace juridique et camouflage sémantique ordinaire}
+
+La Pile Souveraine rejette le purisme idéologique. Les N\oe{}uds individuels n'opèrent pas dans un vide juridique ; ils habitent des juridictions réelles soumises aux règlements municipaux de zonage, aux obligations d'immatriculation et de déclaration corporative, aux normes des services publics et à l'examen fiscal. Lorsqu'une collectivité décide d'interagir avec le monde extérieur---ou lorsque des N\oe{}uds s\oe{}urs établissent des interconnexions physiques d'échange à travers des terrains régis par le droit commun hérité---la Couche~6 dirige la Couche~7 afin d'ériger une Carapace juridique protectrice, jouant le rôle du \textit{Cintre de Bois} qui soutient l'arche sans jamais en dicter l'architecture interne.
+
+\subsection{Donner des directives au démon adversaire à travers la DMZ}
+
+Toute communication entre la Couche~6 et la Couche~7 circule par le connecteur Unix local frontalier :
+\begin{center}
+\texttt{/run/collective/ipc/l6\_l7.sock}
+\end{center}
+traversant le périmètre DMZ qui sépare le noyau souverain du VLAN~40. Le démon \texttt{col-commonsd} agit comme autorité de commandement ; \texttt{col-adversaryd} agit comme mandataire d'exécution vers le monde hérité.
+
+Lorsqu'elle transmet des directives à \texttt{col-adversaryd}, la Couche~6 impose une minimisation stricte des données :
+\begin{itemize}
+  \item Les directives ne font référence qu'à des empreintes opaques de ratification ($\mathrm{Treaty\_CID}$) ou à des ordres précis de tâches municipales ;
+  \item Aucun DID interne par paires, aucun justificatif vérifiable BBS+, aucun décompte de vote en assemblée et aucune identité personnelle ne traverse jamais le connecteur ;
+  \item Les documents entrants en provenance de la Couche~7 (factures, avis fiscaux, citations en justice) sont ingérés strictement par le pipeline d'admission isolé et traités comme des données non fiables.
+\end{itemize}
+
+\subsection{Envelopper les traités dans le châssis juridique tripartite}
+
+Lorsqu'un Traité ricardien inter-n\oe{}uds ($\mathrm{Treaty\_CID}$) comporte le transfert physique de masse, d'équipement ou d'exergie électrique, la Couche~6 ordonne à \texttt{col-adversaryd} d'envelopper le pacte dans le \textit{Châssis juridique tripartite} établi au chapitre~8, adapté au droit civil du Québec et au droit fédéral canadien :
+
+\begin{enumerate}
+  \item \textbf{Accords bilatéraux d'entraide (BMAA) sous le Code civil du Québec (\texttt{art. 2186, 2267--2279 C.c.Q.}) et OBNL Partie~III (\texttt{RLRQ, c. C-38}) :} Pour le partage d'électricité en situation d'urgence ou de verglas, les secours en cas d'inondation, les corvées bénévoles de récolte et le prêt réciproque d'outillage. La Couche~6 met en forme l'entente juridique externe en s'appuyant sur le contrat d'association non dotée de la personnalité morale (\texttt{art. 2186} et \texttt{2267--2279 C.c.Q.}) ou sur un organisme sans but lucratif constitué sous la Partie~III de la \textit{Loi sur les compagnies} (\texttt{RLRQ, c. C-38}), combiné aux dispositions civiles sur le prêt à usage gratuit (\texttt{art. 2313 C.c.Q.}), le dépôt gratuit (\texttt{art. 2280 C.c.Q.}) et l'exonération de responsabilité lors d'un secours désintéressé (\texttt{art. 1471 C.c.Q.}). L'instrument écarte expressément toute contrepartie commerciale et toute intention marchande, soustrayant ces transferts aux règles du contrat de vente (\texttt{art. 1708 C.c.Q.}) et protégeant les N\oe{}uds contre l'imposition comme recettes commerciales taxables.
+  
+  \item \textbf{Ententes de services partagés (SSA) entre coopératives (\texttt{RLRQ, c. C-67.2} et \texttt{RLRQ, c. E-1.1.1}) :} Pour la collaboration économique régulière et continue entre coopératives autonomes---telle que le partage régional de machines CNC, la meunerie de grains ou l'achat groupé de matières premières. Encadrée par la \textit{Loi sur les coopératives} (\texttt{RLRQ, c. C-67.2}) et la \textit{Loi sur l'économie sociale} (\texttt{RLRQ, c. E-1.1.1}), avec l'accompagnement de l'écosystème montréalais (\textit{Chantier de l'économie sociale}, \textit{PME MTL}), la Couche~6 charge la Couche~7 de documenter tous les flux physiques strictement à prix coûtant sans marge de profit marchande, dégageant un revenu corporatif net nul et évitant les régimes commerciaux de courtage et de transport rémunéré de marchandises (\texttt{RLRQ, c. T-11.2}).
+  
+  \item \textbf{Servitudes réelles d'utilité et de conservation en fiducie foncière (\texttt{art. 1177 C.c.Q.}, \texttt{FUS art. 1270--1298 C.c.Q.}, \texttt{RLRQ, c. C-61.01}) :} Pour les infrastructures physiques traversant les limites cadastrales des lots (câbles de micro-réseau électrique, conduites d'eau, fourreaux de fibre noire Reticulum, sentiers de transport). La Couche~6 charge la Couche~7 d'établir des servitudes réelles réciproques d'utilité et de conservation (\texttt{art. 1177 C.c.Q.}), adossées au besoin à une Fiducie d'utilité sociale (\texttt{FUS}, \texttt{art. 1270--1298 C.c.Q.}) ou au statut de Réserve naturelle reconnue en vertu de la \textit{Loi sur la conservation du patrimoine naturel} (\texttt{RLRQ, c. C-61.01}). Attachées aux fonds de terre à perpétuité, ces servitudes créent des corridors physiques permanents à titre de droits réels immobiliers hors spéculation, s'articulant avec les normes d'autoproduction et d'interconnexion d'Hydro-Québec sans assujettir les lots voisins au statut d'entreprise publique de transport d'électricité.
+\end{enumerate}
+
+\subsection{Le filtre de camouflage sémantique ordinaire}
+
+La fonction de sécurité la plus critique que \texttt{col-commonsd} exécute à la frontière de la Couche~7 est l'application du \textit{Filtre de camouflage sémantique ordinaire}.
+
+Des autorités réglementaires hostiles, des vérificateurs fiscaux ou des plaideurs corporatifs emploient fréquemment des analyseurs lexicaux automatisés pour repérer et cibler les associations atypiques. La terminologie cybernétique interne---telle que la Toile de confiance, la Preuve de travail thermodynamique, les Crédits d'exergie, le routage biorégional par vecteurs de chemins et les Traités ricardiens---paraît subversive ou suspecte aux institutions juridiques héritées, attirant les vérifications administratives, les enquêtes sur les valeurs mobilières et les contestations en droit de la concurrence.
+
+Avant que toute directive, ébauche de contrat ou déclaration réglementaire ne franchisse le connecteur frontalier hérité (\texttt{/run/\allowbreak collective/\allowbreak ipc/\allowbreak l6\_l7.sock}), \texttt{col-commonsd} passe le texte dans un filtre déterministe de compilation sémantique qui transpose les concepts souverains internes en une terminologie juridique coopérative banale et parfaitement classique au Québec, rédigée en français conformément à la \textit{Charte de la langue française} (\texttt{Loi 101} / \texttt{Loi 96}), comme le résume le tableau~\ref{tab:l6-camouflage}.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{|p{0.46\textwidth}|p{0.46\textwidth}|}
+\hline
+\textbf{Concept souverain interne} & \textbf{Camouflage sémantique externe (Couche 7)} \\
+\hline
+Toile de confiance / Anneaux de confiance ($R_0 \dots R_6$) & Registre des membres de l'association ou de la coopérative ; districts géographiques de service définis. \\
+\hline
+Preuve de travail thermodynamique / Crédits d'exergie ($3{,}6\,\mathrm{MJ}$) & Entraide bénévole et corvées non rémunérées ; unités internes de partage de coûts ; registres comptables de kilowattheures. \\
+\hline
+Canaux de compensation bilatéraux ($BCC$) & Comptes réciproques de services partagés ; prêts à usage gratuit d'équipement d'entraide (\texttt{art. 2313 C.c.Q.}). \\
+\hline
+Traité ricardien inter-n\oe{}uds ($\mathrm{Treaty\_CID}$) & Entente intercoopérative de services partagés (SSA, \texttt{RLRQ, c. C-67.2}) ; accord bilatéral d'entraide (BMAA, \texttt{art. 2186, 2267--2279 C.c.Q.}) ; servitude réelle perpétuelle de conservation (\texttt{art. 1177 C.c.Q.} / \texttt{RLRQ, c. C-61.01}). \\
+\hline
+Collectivité biorégionale / Maille fédérée & Regroupement sectoriel sans but lucratif (\texttt{RLRQ, c. C-38}) ; alliance régionale agricole ou d'économie sociale (\texttt{RLRQ, c. E-1.1.1}). \\
+\hline
+L'Agora / Jury citoyen tiré au sort & Réunion de comité d'une association non personnifiée ; séance consultative ordinaire des membres usagers. \\
+\hline
+Protocole de refus & Clause usuelle de non-divulgation, de secret commercial et de protection des renseignements personnels (\texttt{Loi 25}, \texttt{RLRQ, c. P-39.1}). \\
+\hline
+\end{tabular}
+\caption{Correspondances de traduction du camouflage sémantique ordinaire.}
+\label{tab:l6-camouflage}
+\end{table}
+
+Sous l'effet de ce filtre :
+\begin{itemize}
+  \item Les immatriculations externes auprès du \textit{Registraire des entreprises du Québec} (\texttt{REQ}) adoptent des codes standards du \textit{Système de classification des industries de l'Amérique du Nord} (\texttt{SCIAN}) : \texttt{SCIAN 1114} (Cultures en serre et en pépinière et floriculture), \texttt{SCIAN 541512} (Conception de systèmes informatiques et services connexes), \texttt{SCIAN 238210} (Entrepreneurs en électricité et autres installations de câblage) ou \texttt{SCIAN 624210} (Services communautaires d'alimentation) ;
+  \item Les déclarations fiscales sont produites sur les formulaires ordinaires de \textit{Revenu Québec} et de l'\textit{Agence du revenu du Canada} (\texttt{ARC})---\texttt{CO-17} et \texttt{T2} pour les sociétés et coopératives, ou \texttt{TP-985.22} et \texttt{T3010} pour les organismes sans but lucratif et organismes de bienfaisance enregistrés---faisant état de revenus bruts modestes et de marges quasi nulles qui évitent de déclencher les drapeaux de vérification automatisés ;
+  \item Les demandes d'information relatives à la gouvernance interne produisent des procès-verbaux ordinaires en français (\texttt{Loi 101} / \texttt{Loi 96}) d'une association sans but lucratif ou coopérative usuelle, tandis que les pondérations de vote internes, les clés cryptographiques et les topologies de maille n'existent tout simplement pas dans les registres de la Couche~7---garantissant une protection absolue contre les assignations abusives et la divulgation forcée des membres en vertu des articles~3 et~5 de la \textit{Charte des droits et libertés de la personne} du Québec (\texttt{RLRQ, c. C-12}) et de la \textit{Loi~25} (\texttt{RLRQ, c. P-39.1}), dans le droit fil protecteur illustré en jurisprudence comparée par l'arrêt \textit{NAACP v.\ Alabama} \parencite{naacp1958}.
+\end{itemize}
+
+\section{Non-membres et voisins}
+
+Conformément au chapitre~1, les personnes qui habitent à l'extérieur de la collectivité ne sont traitées ni comme des ennemies ni comme un décor passif. La Couche~6 offre aux non-membres un portail municipal ouvert qui n'exige aucune identité cryptographique dans la Toile de confiance. Ce portail prend en charge les échanges textuels et vocaux en langage clair, conférant aux non-membres le droit de déposer des pétitions auprès du conseil local, de présenter des témoignages lors des audiences publiques et de recevoir les réponses écrites formelles exigées par les règles de gouvernance de la Couche~5. Les visiteurs et les résidents voisins ne font jamais l'objet d'un profilage numérique, et aucune télémétrie de surveillance n'est conservée au-delà des requêtes particulières qu'ils soumettent volontairement.
+
+\section{Oasis et Scénario Zéro : espace protocolaire partagé, modes distincts}
+
+Parce que tout ce qui ne relève pas strictement de la simulation physique de Couche~1 vit dans l'espace protocolaire de la Couche~6 plutôt qu'à l'intérieur de la boucle de rendu voxel/ECS en C++ d'Oasis (\texttt{D1}, \texttt{D5}), un agent autonome au sein du terrain d'essai Oasis (\texttt{Layer 1b}) et un ménage réel sur un lot physique (\texttt{Layer 1a}) interagissent avec les \textbf{mêmes lentilles d'application exactes de Couche~6} (\textit{Le Garde-Manger}, \textit{L'Atelier}, \textit{La Boulangerie / Le Foyer} et \textit{Studio Forge Scénario Zéro}) adossées au démon sémantique local de Couche~6. Parallèlement, Oasis lui-même est administré en tant qu'\textbf{artéfact logiciel canonique de Couche~6} sous le \textbf{Scénario Zéro (\texttt{SCN-ZERO-SOFTWARE})} tout au long de son cycle de vie de groupe de travail en cinq phases de style Khronos/OpenGL (\textit{Friction vers RFC $\to$ Charte de groupe de travail $\to$ Amorçage et construction $\to$ Ratification de spécification $\to$ Entretien et Équilibre Dormant}). Les habiletés acquises dans la simulation se transposent directement dans la gouvernance démocratique réelle, tandis que les cas limites rencontrés dans Oasis mettent au jour les failles des protocoles délibératifs avant qu'ils puissent causer un tort physique.
+
+Toutefois, partager des composantes architecturales ne signifie pas confondre les réalités opérationnelles. La Couche~6 applique une ségrégation modale stricte :
+\begin{itemize}
+  \item \textbf{Démarcation visuelle et sonore :} Le mode réalité s'exécute dans un cadre visuel persistant et indubitable ainsi qu'une température de couleur propre que le moteur de simulation d'Oasis a pour interdiction câblée de jamais reproduire ;
+  \item \textbf{Signature par clé physique :} Toutes les actions touchant le milieu de vie physique exigent une signature explicite sur le dispositif matériel personnel de l'usager ; Oasis ne détient aucune clé de signature cryptographique pour l'infrastructure physique ;
+  \item \textbf{Étiquetage des données :} Toutes les variables d'état produites dans la simulation ludique sont marquées de manière immuable comme données simulées (chapitre~3) ;
+  \item \textbf{Purge de la ludification :} Les mécaniques de jeu---telles que les points d'expérience, les palmarès et les paliers de progression---sont rigoureusement bannies du mode réalité.
+\end{itemize}
+
+Les améliorations d'interface utilisateur conçues et évaluées dans la simulation Oasis ne sont introduites dans le N\oe{}ud physique qu'au moyen d'une proposition formelle, d'une délibération et d'une ratification en Couche~5. De cette manière, chaque milieu de vie souverain conserve l'autonomie d'adapter ses métaphores sémantiques, ses idiomes délibératifs et ses formes esthétiques à ses traditions culturelles propres, tandis que les protocoles mathématiques et cryptographiques sous-jacents demeurent fédérés sans couture à travers la biorégion vivante.

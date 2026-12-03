@@ -1,0 +1,419 @@
+\chapter{Modelos de Linguagem Locais Ancorados, Medição de Exergia e Isolamento Contra Injeção de Prompts}
+\label{ch:edge-llms}
+
+\epigraph{Um modelo estatístico de linguagem costura formas linguísticas segundo coocorrências probabilísticas; confundir sua fluência sintática com intenção comunicativa ou responsabilidade moral entrega o julgamento humano a um espelho sem ancoragem no mundo.}{--- Adaptado de Emily M. Bender, Timnit Gebru, Angelina McMillan-Major e Shmargaret Shmitchell, \emph{On the Dangers of Stochastic Parrots} \parencite{bender2021parrots}}
+
+Nas Camadas~1 a~5 da Pilha Soberana, as transições de estado são regidas por aritmética determinística: contadores inteiros de microjoules em ponto fixo na Camada~3, máquinas de estados limitadas em WebAssembly na Camada~4 e assinaturas Ed25519 por limiar na Camada~5. A Camada~6 introduz um artefato computacional qualitativamente distinto na arquitetura cívica. Ela é o único estrato em que um modelo estatístico de sequências---um modelo neural de linguagem hospedado localmente e quantizado---posiciona-se diretamente entre a expressão humana vernacular e a norma comunitária vinculante. Empregado com disciplina, um modelo de borda reduz a barreira burocrática à participação democrática: uma agrofloresteira cansada pode falar uma frase entrecortada em seu falar regional e obter um rascunho sintaticamente válido de proposta em JSON-LD sem estudar especificações de esquemas \parencite{w3c2020jsonld,w3c2017shacl}; um jurado de sorteio pode consultar cinco anos de registros de fundamentação sobre uma bacia hidrográfica e inspecionar uma síntese ancorada em citações verificáveis \parencite{fishkin1991,lewis2020rag}. Empregado sem cuidado, exatamente o mesmo mecanismo estatístico torna-se instrumento de distorção epistêmica e comprometimento de segurança: uma cláusula alucinada pode mutar um pacto de tratado, vieses prévios não auditados de pré-treinamento podem marginalizar falares minoritários \parencite{bender2021parrots,noble2018}, inferências de GPU não orçadas podem drenar reservas da microrrede durante dias fechados de chuva ou estiagem \parencite{georgescu1971}, e uma instrução hostil ocultada dentro da nota fiscal de um fornecedor externo pode sequestrar o contexto de atenção do modelo \parencite{greshake2023injection,owasp2023llm}.
+
+A Camada~6 resolve esses perigos não confiando que redes neurais se comportem virtuosamente, nem recuando para APIs corporativas hospedadas na nuvem que extraem superávit comportamental \parencite{zuboff2019}, mas encerrando todo modelo estatístico dentro de fronteiras termodinâmicas, criptográficas e teórico-linguísticas rígidas impostas pelo \texttt{col-commonsd}. Cada escolha arquitetônica deste capítulo decorre da única regra constitucional estabelecida no Volume~1: \emph{a máquina assiste, as pessoas criam e somente pessoas assinam} \parencite{wiener1954,illich1973}. A inferência neural na Camada~6 detém zero chaves privadas, inicia zero efetivações autônomas de socket sobre \texttt{/run/collective/ipc/l5\_l6.sock}, não toca nenhum alerta de emergência crítico à vida \parencite{iec61508} e permanece 100\% opcional sob degradação graciosa.
+
+Este capítulo especifica a engenharia física, de segurança e termodinâmica dos modelos de linguagem dentro da Comunidade Semântica. A Seção~\ref{sec:salvaged-edge-inference} deriva as leis de memória, quantização, acústica e governança de cadeia de suprimentos para executar modelos de borda em hardware reaproveitado com 10 a 15~anos de idade. A Seção~\ref{sec:split-sandbox-isolation} refuta a ingênua premissa de segurança por ``isolamento aéreo'' e projeta uma divisão em duplo sandbox restringida por gramática entre a entrada não confiável de documentos da Camada~7 e a redação autenticada de intenções para a Camada~5. A Seção~\ref{sec:rendering-rag-exergy} formaliza as três classes de renderização descendente, a exclusão vetorial por privacidade por construção, a medição exata em microjoules (\texttt{uJ}) por token ancorada em \texttt{ontology\_computational\_models.jsonld}, o descarte determinístico de carga sob baixa carga da bateria e a operação completa sem nenhum LLM.
+
+\section{Física da Inferência de Borda em Hardware Reaproveitado e Governança de Modelos}
+\label{sec:salvaged-edge-inference}
+
+A inteligência artificial comercial contemporânea pressupõe obsolescência acelerada de hardware, data centers de megawatts e atrelamento proprietário à nuvem. Um assentamento soberano regido pelo \emph{Mandato de Longevidade de Hardware Reaproveitado de 20 Anos} opera sob restrições físicas opostas: deve executar redação em linguagem natural, transcrição de voz e explicação fundamentada por recuperação integralmente em notebooks usados de segunda vida, mini-PCs recondicionados de leilão ou garimpados na Santa Ifigênia e GPUs reaproveitadas de estações de trabalho, sem violar tetos acústicos domésticos nem orçamentos solares da microrrede.
+
+\subsection{Quantização Pós-Treinamento Dentro de Envelopes de Memória Reaproveitada}
+\label{subsec:ptq-memory-physics}
+
+Em precisão de ponto flutuante de 16~bits não quantizada (\texttt{FP16} ou \texttt{BF16}), um transformador com $P$ parâmetros requer $2P$~bytes apenas para manter os pesos estáticos em memória RAM, tornando até mesmo um modelo de 7~bilhões de parâmetros ($14\,\mathrm{GiB}$ antes dos buffers de ativação) inutilizável em um ThinkPad usado com 8--16\,\textrm{GiB} de memória. A Camada~6 elimina a residência de pesos em precisão plena por meio de quantização pós-treinamento consciente da matriz Hessiana de segunda ordem---especificamente formatos quantizados por blocos de 4~bits e 3~bits como GPTQ, AWQ e GGUF \parencite{frantar2023gptq}. Durante a preparação offline do modelo, matrizes de pesos por camada $\mathbf{W} \in \mathbb{R}^{d_{\mathrm{out}} \times d_{\mathrm{in}}}$ são quantizadas sobre uma grade inteira discreta de largura de bit $b_w \in \{3, 4\}$ em grupos contíguos de $g \in \{64, 128\}$ pesos minimizando o erro quadrático de reconstrução na saída da camada ponderado pela Hessiana inversa empírica $\mathbf{H}^{-1} = (2 \mathbf{X}\mathbf{X}^\top + \lambda \mathbf{I})^{-1}$:
+\begin{equation}
+\widehat{\mathbf{W}} = \arg\min_{\mathbf{Q} \in \mathcal{Q}_{b_w, g}} \left\| \mathbf{W}\mathbf{X} - \mathbf{Q}\mathbf{X} \right\|_2^2.
+\label{eq:gptq-objective}
+\end{equation}
+Com cada grupo de $g$ inteiros quantizados acompanhado por um fator de escala de 16~bits e deslocamento de ponto zero ($b_s = 32$~bits por grupo), a pegada estática de memória $M_{\mathrm{weights}}$ em bytes é estritamente limitada por:
+\begin{equation}
+M_{\mathrm{weights}}(P, b_w, g) = P \cdot \left( \frac{b_w}{8} + \frac{b_s}{8 \cdot g} \right).
+\label{eq:weight-memory-bound}
+\end{equation}
+Avaliar a Equação~\eqref{eq:weight-memory-bound} em $b_w = 4$ e $g = 128$ fornece $0{,}53125$~byte por parâmetro---uma compressão de $3{,}76\times$ em relação ao \texttt{FP16} com degradação desprezível de perplexidade em tarefas de extração estruturada e sumarização \parencite{frantar2023gptq}.
+
+Essa compressão viabiliza uma topologia física em dois níveis na execução local em VLAN~30 de um Nó sem violar a linha de base frugal estabelecida em \texttt{bp\_zero\_stage1\_homelab\_workstation.jsonld}, na qual o Sistema Operacional Soberano determinístico e todos os oito daemons POSIX centrais ocupam $\le 240\,\mathrm{MiB}$ de RAM ociosa dentro de um teto constitucional de $512\,\mathrm{MiB}$:
+\begin{enumerate}
+  \item \textbf{Nível de Borda em Estação de Trabalho (3B--7B Parâmetros):} Estações domésticas \texttt{x86\_64} ou \texttt{ARM64} recondicionadas com 10 a 15~anos (\texttt{salvaged\_thinkpad\_or\_minipc\_host}, envelope nominal de cômputo de $65{.}000\,\mathrm{mW}$) mapeiam sob demanda um modelo de 3B a 7B em 4~bits ($1{,}65$--$3{,}85\,\mathrm{GiB}$ de pesos estáticos) na memória de espaço de usuário recuperável para rascunho local de intenções, extração por autômato finito na entrada e transcrição offline de fala para texto (STT). Ao concluir o rascunho, o \texttt{col-commonsd} invoca \texttt{madvise(MADV\_DONTNEED)} ou desmapeia a arena de forma limpa.
+  \item \textbf{Nível de Servidor Comum do Assentamento (13B--30B Parâmetros):} Na maturidade do Anel~$R_1$, um único servidor compartilhado do assentamento equipado com aceleradores reaproveitados de segunda vida (por exemplo, duas placas usadas de 12--24\,\textrm{GiB}) hospeda um modelo de 13B a 30B em 3/4~bits ($6{,}9$--$15{,}9\,\mathrm{GiB}$ de pesos estáticos) dedicado à geração aumentada por recuperação (RAG) travada por citações sobre arquivos ratificados da Camada~5 e tradução multilíngue entre dialetos.
+\end{enumerate}
+
+\subsection{Arenas Paginadas de KV-Cache, Cadência Assíncrona e Limites Hidrônico-Acústicos}
+\label{subsec:kv-cache-acoustics}
+
+O crescimento irrestrito de contexto é a principal causa de falhas por falta de memória em implantações locais ingênuas de LLMs. Para um transformador com $n_{\mathrm{layers}}$ camadas, $n_{\mathrm{kv}}$ cabeças de chave-valor agrupadas de dimensão $d_{\mathrm{head}}$, largura de quantização de chave-valor de $b_{\mathrm{kv}}$~bytes e comprimento ativo de contexto de $L_{\mathrm{ctx}}$ tokens, a pegada transitória do cache chave-valor satisfaz:
+\begin{equation}
+M_{\mathrm{KV}}(L_{\mathrm{ctx}}) = 2 \cdot n_{\mathrm{layers}} \cdot n_{\mathrm{kv}} \cdot d_{\mathrm{head}} \cdot b_{\mathrm{kv}} \cdot L_{\mathrm{ctx}}.
+\label{eq:kv-cache-arena}
+\end{equation}
+Sob o \texttt{col-commonsd}, nem o Sandbox de Entrada nem o Sandbox de Redação podem invocar crescimento dinâmico de heap durante a geração de tokens. Na inicialização do trabalhador, o supervisor pai pré-aloca uma fatia fixa, alinhada a páginas, de $N_{\mathrm{pages}}$ blocos KV contíguos de 256~tokens ($L_{\mathrm{ctx,max}} = 4{.}096$ em estações de trabalho, exigindo $\approx 256\,\mathrm{MiB}$ sob quantização KV de 8~bits para um modelo 7B com atenção agrupada; $L_{\mathrm{ctx,max}} = 16{.}384$ no servidor RAG do Anel~$R_1$) dentro de uma partição estrita Linux \texttt{cgroup v2} \texttt{memory.max} com memória de troca (\textit{swap}) desabilitada. Mesmo sob saturação de pior caso do prompt, um trabalhador de inferência jamais pode deixar \texttt{col-execd}, \texttt{col-kmsd} ou \texttt{col-storaged} sem memória.
+
+Igualmente decisivos são os envelopes temporais e físicos da inferência reaproveitada:
+\begin{itemize}
+  \item \textbf{Latência Deliberativa por Projeto:} Em CPUs AVX2 reaproveitadas ou GPUs integradas antigas, um modelo de 3B--7B em 4~bits gera de $5$ a $18\,\mathrm{tokens/s}$, concluindo um rascunho estruturado de proposta JSON-LD em $2{.}500$ a $8{.}000\,\mathrm{ms}$. Em vez de disfarçar essa latência atrás de animações contínuas de digitação que mimetizam um interlocutor senciente, as interfaces companheiras da Constelação exibem uma barra de progresso estática e serena rotulada \texttt{COMPILANDO CARGA DE RASCUNHO}. Uma resposta em vários segundos harmoniza-se naturalmente com a reflexão deliberativa em lugar dos ciclos compulsivos de mensagens instantâneas \parencite{weiser1996calm,han2015}.
+  \item \textbf{Teto Acústico Residencial ($\le 380\,\mathrm{cB}$) e Recuperação Térmica Hidrônica:} Conforme codificado na Planta do Homelab Estágio-1 (\texttt{perimeterAcousticCeilingCb: 380}), estações domésticas submetem-se a um teto acústico rígido de $380\,\mathrm{cB}$ ($38{,}0\,\mathrm{dBA}$, compatível com o rigor noturno da \texttt{ABNT NBR 10151}) a um metro de distância, de modo que uma sessão autopoiética de programação ou redação nunca transforme um cômodo de moradia numa sala ruidosa de servidores. Ruído sustentado de ventoinha sob alta potência dispara estrangulamento automático de threads no \texttt{col-commonsd}. Inversamente, no servidor compartilhado do assentamento no Anel~$R_1$ ($160{.}000$--$240{.}000\,\mathrm{mW}$ sob carga de RAG), o calor residual Joule não é jogado inutilmente para o ar externo \parencite{georgescu1971}; placas frias líquidas direcionam o rejeito térmico de baixa temperatura ($308{.}150$--$315{.}150\,\mathrm{mK}$) para o pré-aquecimento da água sanitária de banho/cozinha ou para a bancada de germinação de mudas no inverno paulistano.
+\end{itemize}
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{@{}p{0.21\textwidth}p{0.16\textwidth}p{0.16\textwidth}p{0.19\textwidth}p{0.18\textwidth}@{}}
+\toprule
+\textbf{Nível de Execução} & \textbf{Tamanho \& Precisão} & \textbf{Arena RAM / VRAM} & \textbf{Potência \& Exergia/Token} & \textbf{Papel Constitucional} \\
+\midrule
+Nível~0: Motor Determinístico de Modelos & $0$~parâm. (C++20 / Wasm compilado) & $< 4\,\mathrm{MiB}$ binário estático & $< 50\,\mathrm{mW}$; $0\,\mu\mathrm{J/tok}$ (neural) & Alertas segurança (\texttt{IEC 61508}), releitura, formulários SHACL \\
+\addlinespace
+Nível~1: Borda Acústica (STT / TTS) & $75\mathrm{M}$--$240\mathrm{M}$ (\texttt{INT8} / \texttt{Q4}) & $180$--$420\,\mathrm{MiB}$ fatia limitada & $8{.}000$--$15{.}000\,\mathrm{mW}$; $\approx 4{,}5 \times 10^5\,\mu\mathrm{J/pal}$ & Transcrição offline de fala e síntese sonora da releitura \\
+\addlinespace
+Nível~2: Entrada / Redação Estação & $3\mathrm{B}$--$7\mathrm{B}$ (GPTQ / GGUF 4~bits) & $2{,}1$--$4{,}6\,\mathrm{GiB}$ (KV paginado) & $28{.}000$--$65{.}000\,\mathrm{mW}$; $1{,}8$--$6{,}5 \times 10^6\,\mu\mathrm{J/tok}$ & Entrada isolada de slots L7; rascunho JSON-LD L6-para-L5 \\
+\addlinespace
+Nível~3: Servidor RAG Assentamento ($R_1$) & $13\mathrm{B}$--$30\mathrm{B}$ (AWQ / GPTQ 3/4~bits) & $8{,}2$--$18{,}5\,\mathrm{GiB}$ (rack hidrônico) & $140{.}000$--$220{.}000\,\mathrm{mW}$; $9{,}0$--$18{,}0 \times 10^6\,\mu\mathrm{J/tok}$ & RAG travado em citações e tradução entre dialetos \\
+\bottomrule
+\end{tabular}
+\caption{Arenas de memória em hardware reaproveitado, envelopes de potência e orçamentos por token em microjoules (\texttt{uJ}) nos níveis de execução da Camada~6 (teto acústico doméstico $\le 380\,\mathrm{cB}$).}
+\label{tab:edge-llm-tiers}
+\end{table}
+
+\subsection{Governança Comunitária de Modelos, Fixação SHA-256 e Soberania Dialetal}
+\label{subsec:model-governance-supply-chain}
+
+Cortar os cabos de rede que levam a provedores comerciais na nuvem resolve a exfiltração de dados, mas nada faz para sanear os vieses ideológicos embutidos nas matrizes de pesos pré-treinadas. Como demonstram \textcite{bender2021parrots} e \textcite{noble2018}, grandes corpora raspados da web comercial super-representam o inglês hegemônico, jargões gerenciais corporativos e pressupostos extrativistas de propriedade, ao mesmo tempo em que distorcem ou apagam línguas minoritárias, falares regionais e tradições orais indígenas e quilombolas. Sem governança, um modelo local de redação reescreve sutilmente propostas populares de mutirão em juridiquês burocrático ou interpreta mal dissensos coloquiais.
+
+A Camada~6 trata pesos de modelos, tokenizadores, definições de gramática, prompts de sistema e adaptadores locais de ajuste fino (LoRAs) como infraestrutura pública constitucional governada através da Camada~5:
+\begin{enumerate}
+  \item \textbf{Fixação Criptográfica por Resumo:} Todo componente aprovado de modelo é registrado em um \texttt{ModelArtifactManifest} na Camada~5 assinado por ratificação do conselho e acompanhado de um registro público de fundamentação. Antes de o \texttt{col-commonsd} mapear qualquer arquivo de pesos, tabela de tokenizador ou prompt de sistema em memória, ele transmite o artefato pelo seu motor interno NIST FIPS~180-4 \texttt{Sha256} (\texttt{src/daemons/col-commonsd/main.cpp}) e verifica igualdade bit a bit contra o resumo ativo de ratificação da Camada~5. Pesos não ratificados ou adulterados disparam recusa imediata de carregamento.
+  \item \textbf{Testes Adversariais e Auditorias de Viés Pré-Implantação:} Modelos candidatos precisam passar por uma suíte offline padronizada de avaliação da Camada~6 antes da ratificação: medindo fidelidade de tradução entre todos os idiomas e falares presentes no assentamento (incluindo variantes de português brasileiro paulistano/caipira, espanhol, línguas de imigrantes e vocabulários indígenas/quilombolas locais), auditando neutralidade demográfica em cenários de cuidado e justiça restaurativa e sobrevivendo a corpora procedimentais de injeção indireta de prompts gerados pelo \texttt{col-adversaryd}.
+  \item \textbf{Adaptação Dialetal Local Mediante Consentimento:} Cada Nó mantém um vocabulário controlado governado em JSON-LD mapeando expressões locais, termos agroecológicos e conceitos indígenas e tradicionais (como \textit{Tekoha/Nhandereko} Guarani Mbya do Jaraguá e de Tenondé Porã, ou práticas de roça de coivara e sementes crioulas quilombolas/caiçaras do Vale do Ribeira) para os esquemas centrais compartilhados sem achatar nuances culturais. As comunidades podem ajustar adaptadores de baixo posto sobre atas locais de conselho ou histórias orais \emph{exclusivamente} com o consentimento registrado e revogável de cada pessoa falante cuja voz ou palavra conste no corpus de treinamento.
+  \item \textbf{Proveniência Visível e Contestação Formal de Tradução:} Toda string renderizada na Camada~6 exibe um de quatro selos imutáveis de proveniência---\texttt{human\_authored}, \texttt{machine\_drafted\_human\_approved}, \texttt{machine\_generated} ou \texttt{system\_authenticated}---ao lado do resumo curto do modelo gerador. Qualquer Guardião pode sinalizar um resumo ou tradução \texttt{machine\_generated} como contestado em um único gesto; o \texttt{col-commonsd} anexa imediatamente uma faixa visível de contestação em todos os clientes, eleva o registro estruturado subjacente da Camada~5 como autoritativo e grava o caso de falha para o próximo ciclo de auditoria do modelo.
+\end{enumerate}
+
+\begin{invariant}[Fixação Criptográfica da Cadeia de Suprimentos de Pesos e Prompts]
+\label{inv:model-supply-chain}
+Seja $\mathcal{M}_{\mathrm{active}}$ o conjunto de tuplas \texttt{ModelArtifactManifest} $\langle h_{\mathrm{weights}}, h_{\mathrm{tok}}, h_{\mathrm{prompt}}, h_{\mathrm{grammar}} \rangle \in (\{0,1\}^{256})^4$ portadoras de assinaturas vigentes de ratificação da Camada~5 provenientes do \texttt{col-kmsd}. O daemon \texttt{col-commonsd} instancia um trabalhador de inferência sobre a tupla de artefatos $A$ se e somente se $\mathrm{SHA256}(A) \in \mathcal{M}_{\mathrm{active}}$, e todo envelope de saída \texttt{machine\_generated} ou \texttt{machine\_drafted\_human\_approved} embute o exato resumo do manifesto $h_{\mathrm{manifest}} = \mathrm{SHA256}(A)$ que o produziu.
+\end{invariant}
+
+\section{Isolamento por Modelo Dividido em Duplo Sandbox Contra Injeção Indireta de Prompts}
+\label{sec:split-sandbox-isolation}
+
+Um equívoco perigoso em comunidades de software auto-hospedado é equiparar ``inferência local offline'' a imunidade contra manipulação adversarial. Como os modelos da Camada~6 executam sem sockets externos à internet, nenhum servidor externo pode espionar prompts diretamente. Contudo, a Camada~6 é constitucionalmente obrigada a se comunicar através de \texttt{/run/collective/ipc/l6\_l7.sock} com o \texttt{col-adversaryd} na DMZ da VLAN~40, ingerindo documentos não confiáveis do mundo externo legado: faturas e notas fiscais de fornecedores, notificações municipais de zoneamento ou fiscalização, guias tributárias, intimações estatutárias e petições públicas não autenticadas.
+
+\subsection{Refutando a Falácia do Isolamento Aéreo na Fronteira da Camada~7}
+\label{subsec:airgap-fallacy}
+
+Em arquiteturas padrão de transformadores, instruções de sistema e tokens de dados ingeridos ocupam uma única sequência indiferenciada $\mathbf{X} = [\mathbf{x}_{\mathrm{sys}} \parallel \mathbf{x}_{\mathrm{user}} \parallel \mathbf{x}_{\mathrm{untrusted}}]$, interagindo globalmente em toda cabeça de autoatenção:
+\begin{equation}
+\mathrm{Attention}(\mathbf{Q}, \mathbf{K}, \mathbf{V}) = \mathrm{softmax}\!\left(\frac{\mathbf{Q}\mathbf{K}^\top}{\sqrt{d_k}} + \mathbf{M}_{\mathrm{causal}}\right)\mathbf{V}.
+\label{eq:self-attention-mixing}
+\end{equation}
+Como a linguagem natural carece de um bit de privilégio em hardware que distinga tokens de ``instrução'' de tokens de ``dados'', um adversário que controle $\mathbf{x}_{\mathrm{untrusted}}$---por exemplo, embutindo texto microscópico para OCR dentro de uma conta de energia em PDF ou redigindo uma nota de rodapé jurídica enganosa---pode desviar a distribuição de atenção para sobrepor $\mathbf{x}_{\mathrm{sys}}$ \parencite{greshake2023injection,owasp2023llm}. Se um único modelo de linguagem monolítico na Camada~6 lesse simultaneamente faturas de fornecedores vindas da Camada~7 e redigisse desembolsos de tesouraria da Camada~5 ou emendas de Tratados Ricardianos, uma injeção indireta de prompt poderia sintetizar uma carga de governança plausível porém não autorizada, manipular um resumo de debate ou exfiltrar contexto do conselho em uma resposta externa da Camada~7.
+
+\subsection{Separação Arquitetônica: Sandbox de Entrada sem Privilégios vs.\ Sandbox de Redação Autenticado}
+\label{subsec:intake-vs-drafting-sandboxes}
+
+Seguindo o princípio da menor autoridade \parencite{miller2006robust,saltzer1984end} e a segmentação de fronteira confiança-zero do NIST \parencite{rose2020zero}, o \texttt{col-commonsd} abole fisicamente a execução monolítica de modelos. Ler texto externo não confiável e redigir registros soberanos de governança são particionados em dois sandboxes de sistema operacional mutuamente isolados e separados por um tubo binário determinístico de esquema fixo (Figura~\ref{fig:split-sandbox-hygiene}):
+
+\begin{enumerate}
+  \item \textbf{Pré-Normalizador de Quarentena (\texttt{col-utf8-scrub}):} Bytes que chegam por \texttt{/run/collective/ipc/l6\_l7.sock} passam primeiro por uma máquina de estados determinística em C++20 (zero pesos neurais) que remove substituições bidirecionais invisíveis Unicode (\texttt{U+202A}--\texttt{U+202E}), junções de largura zero, sequências de controle por homóglifos e marcações embutidas, emitindo texto simples UTF-8 NFC canônico limitado a um teto estrito de bytes.
+  \item \textbf{O Sandbox de Entrada sem Privilégios (\texttt{col-intake-llm}):} Instanciado dentro de namespaces Linux sem privilégios de usuário, montagem, PID, IPC e rede (\texttt{CLONE\_NEWUSER | CLONE\_NEWNS | CLONE\_NEWPID | CLONE\_NEWIPC | CLONE\_NEWNET}) sob uma lista restrita \texttt{seccomp-bpf} (apenas \texttt{read}, \texttt{write}, \texttt{futex}, \texttt{exit\_group}), com o cache KV efêmero apagado de forma limpa via \texttt{explicit\_bzero} após cada documento único. O Modelo de Entrada possui \emph{zero} descritores de arquivo para \texttt{l5\_l6.sock}, \emph{zero} acesso a esquemas de propostas da Camada~5 ou modelos BPMN e \emph{zero} visibilidade sobre identidades de Guardiões ou históricos da Ágora. Crucialmente, seu amostrador de tokens é travado em cada passo de decodificação $t$ por um motor compilado de autômato finito / gramática livre de contexto \parencite{willard2023outlines}. Dado o estado gramatical $\sigma_t \in \Sigma_{\mathrm{FSM}}$ e o vocabulário $\mathcal{V}$, qualquer token $v \notin \mathcal{L}_{\mathrm{valid}}(\sigma_t)$ tem seu logit forçado para $-\infty$ antes do argmax ou da amostragem:
+  \begin{equation}
+  \tilde{z}_t(v) =
+  \begin{cases}
+  z_t(v), & \text{se } \delta_{\mathrm{FSM}}(\sigma_t, v) \neq \bot, \\
+  -\infty, & \text{caso contrário.}
+  \end{cases}
+  \label{eq:fsm-logit-mask}
+  \end{equation}
+  Consequentemente, o \texttt{col-intake-llm} é matematicamente incapaz de emitir prosa imperativa, instruções embutidas ou chaves JSON arbitrárias; ele só pode produzir \emph{unicamente} um \texttt{TypedIntakeSlotFrame} fixo conversível em binário contendo escalares fortemente tipados (valores inteiros de 64~bits em centavos/exergia, datas calendáricas ISO-8601, códigos CNAE ou identificadores de cláusulas estatutárias enumeradas e identificadores alfanuméricos de referência com teto de comprimento).
+  \item \textbf{O Sandbox de Redação Autenticado (\texttt{col-draft-llm}):} Opera em um namespace separado conectado exclusivamente a fluxos autenticados de entrada do Guardião (texto de teclado, transcrições STT locais verificadas ou seleções na UI companheira) e, ao referenciar um protocolo ou documento legado, aos compartimentos escalares saneados e validados de \texttt{TypedIntakeSlotFrame}. Ele é arquiteturalmente impedido de ler buffers brutos de texto da Camada~7. Sua saída é validada contra formas W3C SHACL \parencite{w3c2017shacl}; se a intenção do Guardião estiver subespecificada ou ambígua, o \texttt{col-draft-llm} emite \texttt{CLARIFICATION\_REQUIRED} em vez de adivinhar, escalando casos de borda não resolvidos para um intérprete humano.
+  \item \textbf{Releitura Determinística por Modelo Fixo e Assinatura em Hardware Pessoal:} Nenhum dos dois sandboxes detém chaves de assinatura, e nenhum pode escrever em \texttt{l5\_l6.sock}. A carga estruturada candidata é canonicalizada via RFC~8785 JCS \parencite{rfc8785} e renderizada em prosa humana simples por um \emph{motor de modelos determinístico zero-LLM} dirigido puramente pelos campos canônicos da carga. Somente após inspecionar essa releitura determinística é que o Guardião aciona uma assinatura Ed25519 dentro de seu token pessoal de hardware (\texttt{ATECC608A} \parencite{microchip_atecc608a} ou chave Web Crypto com \texttt{extractable: false} \parencite{w3c2017webcrypto}).
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    >=Stealth,
+    node distance=1.1cm and 1.35cm,
+    dmzbox/.style={
+        rectangle, rounded corners=3pt, draw=black!85, thick, dashed,
+        fill=gray!10, minimum width=2.9cm, minimum height=1.25cm,
+        align=center, font=\footnotesize\sffamily
+    },
+    sandbox/.style={
+        rectangle, rounded corners=4pt, draw=black!90, very thick,
+        fill=gray!16, minimum width=3.45cm, minimum height=1.55cm,
+        align=center, font=\footnotesize\sffamily
+    },
+    detbox/.style={
+        rectangle, rounded corners=4pt, draw=black!85, thick,
+        fill=white, minimum width=3.15cm, minimum height=1.35cm,
+        align=center, font=\footnotesize\sffamily
+    },
+    hwbox/.style={
+        rectangle, rounded corners=4pt, draw=black, ultra thick,
+        fill=gray!24, minimum width=3.2cm, minimum height=1.4cm,
+        align=center, font=\footnotesize\sffamily\bfseries
+    },
+    lbl/.style={font=\scriptsize\ttfamily, align=center}
+]
+    \node[dmzbox] (l7) {\textbf{DMZ VLAN 40}\\ \texttt{col-adversaryd}\\ {\scriptsize Docs L7 Não Confiáveis}};
+    \node[detbox, right=1.35cm of l7] (scrub) {\textbf{Higienizador UTF-8}\\ {\scriptsize Remove Bidi / Controle}\\ {\scriptsize Normalizador Zero-LLM}};
+    \node[sandbox, right=1.35cm of scrub] (intake) {\textbf{Sandbox de Entrada}\\ \texttt{col-intake-llm}\\ {\scriptsize Isolado Rede/IPC; Sem L5}\\ {\scriptsize Máscara Logit FSM $\tilde{z}_t(v)$}};
+    \node[detbox, right=1.35cm of intake] (pipe) {\textbf{Tubo Unidirecional}\\ \texttt{TypedIntakeSlotFrame}\\ {\scriptsize Inteiro / Enum Fixo}\\ {\scriptsize Zero Prosa Livre}};
+
+    \node[detbox, below=1.75cm of scrub] (steward) {\textbf{Intenção Autenticada}\\ \textbf{do Guardião}\\ {\scriptsize Voz / Texto / Formulário}};
+    \node[sandbox, below=1.75cm of intake] (draft) {\textbf{Sandbox de Redação}\\ \texttt{col-draft-llm}\\ {\scriptsize Zero Acesso L7 Bruto}\\ {\scriptsize Saída Esquema SHACL}};
+    \node[detbox, below=1.75cm of pipe] (readback) {\textbf{Motor Determinístico}\\ \textbf{de Releitura}\\ {\scriptsize Modelos Fixos Zero-LLM}\\ {\scriptsize de Campos Canônicos}};
+    \node[hwbox, right=1.35cm of readback] (hwsign) {Assinante Pessoal\\ Ed25519 em Hardware\\ {\normalfont\scriptsize \texttt{ATECC608A} / WebCrypto}\\ {\normalfont\scriptsize \texttt{l5\_l6.sock} $\to$ L5}};
+
+    \draw[->, thick] (l7) -- node[above, lbl] {\texttt{l6\_l7.sock}} (scrub);
+    \draw[->, thick] (scrub) -- node[above, lbl] {Texto NFC} (intake);
+    \draw[->, thick] (intake) -- node[above, lbl] {Restringido\\ CFG/FSM} (pipe);
+    \draw[->, very thick] (pipe.south) -- node[right, lbl] {Apenas Escalares\\ Verificados (128B)} (draft.north east);
+
+    \draw[->, thick] (steward) -- node[above, lbl] {Sessão Assinada} (draft);
+    \draw[->, thick] (draft) -- node[above, lbl] {RFC 8785 JCS} (readback);
+    \draw[->, very thick] (readback) -- node[above, lbl] {Humano Inspeciona\\ Campos Exatos} (hwsign);
+
+    \draw[thick, dotted] ([xshift=-0.4cm,yshift=-0.85cm]l7.south west) -- ([xshift=0.3cm,yshift=-0.85cm]pipe.south east)
+        node[pos=0.18, above, font=\scriptsize\itshape] {Plano de Entrada em Quarentena (Dados L7 Não Confiáveis)};
+\end{tikzpicture}%
+}
+\caption{Arquitetura de modelo dividido em duplo sandbox no \texttt{col-commonsd}. Documentos não confiáveis da Camada~7 nunca entram na janela de atenção do Modelo de Redação; o fluxo entre planos restringe-se a compartimentos escalares mascarados por FSM, seguidos de releitura determinística sem LLM e assinatura em hardware pessoal.}
+\label{fig:split-sandbox-hygiene}
+\end{figure}
+
+\subsection{Por que a Cadeia em Quatro Estágios Quebra a Injeção Indireta Arbitrária de Prompts}
+\label{subsec:injection-proof}
+
+Podemos agora enunciar com precisão por que uma carga adversarial embutida dentro de uma fatura ou petição externa da Camada~7 não consegue sequestrar a execução da governança. Sob a injeção indireta clássica de prompts \parencite{greshake2023injection}, um atacante depende de três propriedades estruturais: (a)~largura de banda expressiva irrestrita entre o documento não confiável e o contexto a jusante seguidor de instruções, (b)~privilégios implícitos de execução de ferramentas anexados às conclusões do modelo e (c)~pós-processamento opaco em que o usuário humano aprova um resumo em lugar da mutação literal de estado.
+
+O fluxo da Camada~6 rompe os três elos simultaneamente:
+\begin{itemize}
+  \item \textbf{Gargalo de Canal em Alfabeto Finito:} Entre \texttt{col-intake-llm} e \texttt{col-draft-llm}, linguagem natural bruta é fisicamente irrepresentável. Conforme mostra a Listagem~\ref{lst:typed-intake-slot-pipe}, a estrutura de fio entre sandboxes \texttt{TypedIntakeSlotFrame} contém apenas inteiros de largura fixa (\texttt{amount\_minor\_units}, \texttt{due\_iso\_yyyymmdd}), discriminadores estritos \texttt{enum class} em C++20 (\texttt{LegacyDocKind}, \texttt{StatutoryClauseCode}) e um identificador ASCII de documento restrito por classe de caracteres (\texttt{[A-Z0-9-]\{1,24\}}). Mesmo sob comprometimento total das ativações internas do Modelo de Entrada, a perturbação adversarial máxima através do tubo é falsificar um compartimento escalar limitado (por exemplo, informar erroneamente a data de vencimento ou um valor inteiro)---jamais contrabandear um comando imperativo para o \texttt{col-draft-llm}.
+  \item \textbf{Zero Autoridade Ambiente:} Nenhum dos sandboxes possui sockets de rede, manipuladores IPC para o \texttt{col-kmsd} nem chaves de assinatura \parencite{miller2006robust}. Uma conclusão comprometida de modelo é um buffer inerte de bytes em memória.
+  \item \textbf{Completude da Releitura Determinística:} Suponha que um leiaute PDF adversarial engane o \texttt{col-intake-llm} fazendo-o extrair \texttt{950000} centavos em vez de \texttt{9500}. Como a string de releitura é sintetizada deterministicamente a partir dos campos JSON-LD canonicalizados por JCS sem tocar nenhum modelo de linguagem, o dispositivo pessoal do Guardião exibe explicitamente a quantidade anômala exata ao lado do hash original do documento em quarentena antes da confirmação física no botão de hardware.
+\end{itemize}
+
+\begin{invariant}[Não Transitividade de Instruções Não Confiáveis da Camada~7]
+\label{inv:prompt-injection-isolation}
+Seja $D_{\mathrm{L7}} \in \{0,1\}^*$ uma sequência arbitrária de bytes não confiáveis chegando através de \texttt{/run/collective/ipc/l6\_l7.sock}. Sob o \texttt{col-commonsd}: (i)~nenhuma subcadeia bruta de $D_{\mathrm{L7}}$ com comprimento $> 24$ caracteres alfanuméricos restritos de identificação entra jamais no buffer de prompt do \texttt{col-draft-llm}; (ii)~todo valor entre sandboxes $s = \mathrm{Intake}(D_{\mathrm{L7}})$ satisfaz $s \in \mathcal{S}_{\mathrm{FSM}}$, onde $\mathcal{S}_{\mathrm{FSM}}$ é um produto cartesiano finito de inteiros de largura fixa, datas e enumerações ratificadas; e (iii)~nenhuma carga descendente $P$ alcança \texttt{l5\_l6.sock} sem passar por $\mathrm{VerifyEd25519}(pk_{\mathrm{hw}}, \mathrm{JCS}(P), \sigma_{\mathrm{steward}}) = \mathsf{true}$ após releitura determinística sem LLM de $\mathrm{JCS}(P)$.
+\end{invariant}
+
+\begin{lstlisting}[language=C++,label={lst:typed-intake-slot-pipe},caption={Estrutura de leiaute fixo de 128 bytes \texttt{TypedIntakeSlotFrame} e validador de fronteira determinístico em C++20 isolando \texttt{col-intake-llm} de \texttt{col-draft-llm}.}]
+#include <array>
+#include <cstdint>
+
+namespace collective::l6::hygiene {
+
+enum class LegacyDocKind : uint8_t {
+    UNKNOWN_QUARANTINED   = 0,
+    UTILITY_STATEMENT     = 1,
+    SUPPLIER_INVOICE      = 2,
+    MUNICIPAL_NOTICE      = 3,
+    STATUTORY_FILING_ACK  = 4,
+    NEIGHBOR_PETITION_REF = 5
+};
+
+enum class StatutoryClauseCode : uint16_t {
+    NONE                  = 0,
+    UUNAA_SEC6_MUTUAL_AID = 101, // Carapaca BR/SP: Associacao privada CF/88 Art. 5 XVII-XXI / CC 53-61
+    IRC_SUBCHAPTER_T_SSA  = 204, // Carapaca BR/SP: Ato Cooperativo Lei 5.764/71 Art. 79 / Lei 12.690/12
+    UCEA_CONSERVATION_EAS = 309, // Carapaca BR/SP: RPPN Lei 9.985/00 / Servidao Ambiental / PSA
+    MUNICIPAL_ZONING_STD  = 412  // Carapaca BR/SP: PDE-SP / ZEIS / COE-SP Lei 16.642/17
+};
+
+struct alignas(64) TypedIntakeSlotFrame {
+    uint64_t                quarantine_doc_hlc;     // Tick HLC monotonico de recebimento
+    std::array<uint8_t, 32> raw_doc_sha256;         // Fixado ao blob imutavel em quarentena
+    int64_t                 amount_minor_units;     // Unidades inteiras em centavos (zero float)
+    uint64_t                claimed_exergy_uj;      // Microjoules inteiros se fatura de energia
+    uint32_t                issue_iso_yyyymmdd;     // Data decimal empacotada ex. 20261101
+    uint32_t                due_iso_yyyymmdd;       // Data limite empacotada ou 0
+    StatutoryClauseCode     statutory_code;         // Enum travado por FSM (sem prosa)
+    LegacyDocKind           doc_kind;               // Classe de documento travada por FSM
+    uint8_t                 extraction_conf_bp_div; // Confianca em [0..100] por cento
+    std::array<char, 24>    ref_slug_ascii;         // Slug estrito [A-Z0-9-], preenchido com NUL
+    std::array<uint8_t, 32> intake_manifest_sha256; // Hash do Modelo de Entrada ratificado
+    std::array<uint8_t, 12> reserved_zero;          // Preenchimento deterministico explicito
+};
+static_assert(sizeof(TypedIntakeSlotFrame) == 128, "Exact 2-cache-line slot frame");
+
+[[nodiscard]] constexpr bool ValidateSlotFrame(const TypedIntakeSlotFrame& f) noexcept {
+    if (f.doc_kind > LegacyDocKind::NEIGHBOR_PETITION_REF) return false;
+    if (f.amount_minor_units < 0 || f.amount_minor_units > 100'000'000'00LL) return false;
+    bool seen_nul = false;
+    for (char c : f.ref_slug_ascii) {
+        if (c == '\0') { seen_nul = true; continue; }
+        if (seen_nul) return false; // Proibe bytes ocultos apos NUL
+        const bool ok = (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9') || c == '-';
+        if (!ok) return false;      // Rejeita espacos, aspas e sintaxe de prompt
+    }
+    for (uint8_t z : f.reserved_zero) {
+        if (z != 0) return false;
+    }
+    return seen_nul;
+}
+
+} // namespace collective::l6::hygiene
+\end{lstlisting}
+
+\section{Classes de Renderização Descendente, RAG com Escopo de Privacidade, Descarte por Exergia e Degradação Graciosa}
+\label{sec:rendering-rag-exergy}
+
+Assim como a compilação ascendente de intenções impõe releitura determinística, a comunicação descendente da Camada~5 (\texttt{col-kmsd}) aos Guardiões humanos recusa-se a tratar cada notificação como oportunidade para prosa generativa.
+
+\subsection{As Três Classes Constitucionais de Renderização e o RAG Travado por Citações}
+\label{subsec:rendering-classes-rag}
+
+Todo registro estruturado que chega por \texttt{/run/collective/ipc/l5\_l6.sock} carrega um cabeçalho imutável \texttt{RenderingClass} avaliado pelo \texttt{col-commonsd}:
+\begin{enumerate}
+  \item \textbf{Classe~I: Alertas Críticos à Segurança (Modelos Determinísticos Zero-LLM):} Ordens de evacuação, perímetros de incêndio florestal ou queimada, transbordamentos de represa, enxurradas ou jardins de chuva, vazamentos de metano/CO e eventos de contaminação de água potável obedecem à disciplina de segurança funcional \texttt{IEC 61508} \parencite{iec61508}. Eles contornam processos neurais em tempo de execução por completo ($0\,\mu\mathrm{J}$ de exergia de modelo, latência de formatação $< 2\,\mathrm{ms}$), formatando parâmetros inteiros ratificados em modelos estáticos pré-traduzidos e testados em simulados em todas as línguas da comunidade.
+  \item \textbf{Classe~II: Avisos Cívicos Rotineiros (Modelos com Elaboração Apenas sob Puxada):} Ofertas voluntárias de tarefas do Fundo Comum, aberturas de janela de votação, recibos de compensação de tratados e agendas de recurso renderizam por padrão via modelos de campo concisos e determinísticos. Um Guardião pode solicitar explicitamente expansão contextual em linguagem simples sob demanda (\textit{pull}), mas avisos rotineiros nunca invocam geração não solicitada em segundo plano.
+  \item \textbf{Classe~III: Resumos Explicativos (RAG Ancorado Travado por Citações):} Quando um Guardião pergunta \emph{por que} um cronograma de irrigação mudou ou pede uma síntese de um debate de várias semanas da Ágora Biorregional, o \texttt{col-commonsd} executa geração aumentada por recuperação \parencite{lewis2020rag} estritamente sobre registros JSON-LD ratificados da Camada~5 $\mathcal{D}_{\mathrm{L5}}$. Sob a regra constitucional \emph{ancorado ou silencioso}, cada sentença gerada $s_k$ precisa emitir uma tupla não vazia de citações $C(s_k) = \langle \mathrm{cid}_1, \dots, \mathrm{cid}_m \rangle \subseteq \mathcal{D}_{\mathrm{L5}}$ restringida pela decodificação gramatical. Antes da transmissão para a UI, um verificador determinístico confere se cada \texttt{cid} citado existe no conjunto recuperado de contexto e satisfaz implicação lexical/de campo; qualquer sentença com $C(s_k) = \emptyset$ ou hash pendente é suprimida em vez de exibida. Dentro de resumos de debate da Ágora, o esquema de saída particiona estritamente \texttt{consensus\_points}, \texttt{majority\_arguments} e \texttt{minority\_dissents} em campos separados, proíbe recomendações de voto e exige aprovação explícita de representantes de cada visão dissidente antes que um resumo possa ingressar em um registro oficial de fundamentação.
+\end{enumerate}
+
+\subsection{Exclusão dos Índices Vetoriais por Privacidade por Construção}
+\label{subsec:privacy-scoped-rag}
+
+Um índice de embeddings vetoriais ($v \in \mathbb{R}^{d}$) é uma compressão com perdas de conteúdo semântico capaz de vazar relacionamentos sensíveis sob sondagem por vizinhos mais próximos. A Camada~6 impõe \emph{privacidade por construção} no momento da ingestão no índice em vez de confiar em filtros pós-recuperação de prompt. O indexador dentro do \texttt{col-commonsd} descarta estruturalmente---e recusa calcular embeddings sobre---seis classes protegidas de registros da Camada~5:
+\begin{itemize}
+  \item Cédulas secretas de assembleia e recibos individuais de voto \parencite{adida2008helios,juels2005coercion};
+  \item Arestas de delegação líquida (quem confia ou delega autoridade de domínio a quem);
+  \item Ativações pessoais de licença de cuidado, declarações de saúde e autoavaliações de capacidade somática;
+  \item Recusas voluntárias de tarefas (eventos \texttt{UnclaimTask}) e designações sob o Protocolo de Recusa;
+  \item Identificadores Descentralizados pareados (\texttt{did:peer}) e provas de credenciais BBS+ \parencite{camenisch2004signature,w3c2022did};
+  \item Qualquer sessão de conselho marcada como \texttt{UNMEDIATED\_SPACE}.
+\end{itemize}
+Fragmentos de recuperação permitidos são fisicamente particionados por escopo de capacidade do conselho e purgados criptograficamente segundo os cronogramas de retenção da Camada~5; registros de deliberação nunca são incorporados em pesos de ajuste fino de modelos sem consentimento unânime registrado.
+
+\begin{invariant}[Exclusão Vetorial sem Vazamentos e Supressão Travada por Citações]
+\label{inv:rag-privacy-citation}
+Seja $\mathcal{P}_{\mathrm{priv}}$ a união de cédulas secretas, arestas de delegação, registros de licença de cuidado, recusas de tarefas, DIDs pareados e registros de sessões não mediadas, e seja $\mathcal{I}_{\mathrm{vec}}$ o conjunto de todos os índices vetoriais e invertidos mantidos pelo \texttt{col-commonsd}. Então $\mathcal{P}_{\mathrm{priv}} \cap \mathrm{Dom}(\mathcal{I}_{\mathrm{vec}}) = \emptyset$ incondicionalmente. Além disso, para toda sequência de saída explicativa Classe~III $S = (s_1, \dots, s_n)$, qualquer cláusula $s_k$ desprovida de ponteiro criptográfico verificado $C(s_k) \subseteq \mathcal{D}_{\mathrm{L5}} \setminus \mathcal{P}_{\mathrm{priv}}$ é deterministicamente elidida antes da emissão pelo socket.
+\end{invariant}
+
+\subsection{Medição de Tokens em Microjoules (\texttt{uJ}) em Ponto Fixo e Descarte de Carga por SoC}
+\label{subsec:exergy-metering-shedding}
+
+Cada passagem direta por uma rede neural dissipa exergia elétrica de alta qualidade em calor de baixa qualidade \parencite{georgescu1971}. Em \texttt{core/6\_intent/ontologies/ontology\_computational\_models.jsonld}, a Pilha Soberana formaliza três classes termodinâmicas acopladas: \texttt{mesh:MacroComputeEfficiency} (dissipação TDP de hardware), \texttt{mesh:LLMTokenEnergyCost} (energia por token gerado via \texttt{mesh:joulesPerToken}) e \texttt{mesh:CyclomaticEntropyEquation} (modelando o atrito de inchamento de software reduzido por meio de \texttt{RefactorIntents} deliberados regidos por \texttt{mesh:negentropyCoefficient}).
+
+Para preservar o determinismo entre arquiteturas (\texttt{floatingPointOpcodesInDeterministicDaemons == 0} em \texttt{bp\_zero\_stage1\_homelab\_workstation.jsonld}), o \texttt{col-commonsd} compila \texttt{mesh:joulesPerToken} em inteiros sem sinal exatos de 64~bits em microjoules (\texttt{uJ}, onde $1\,\mathrm{J} = 10^6\,\mu\mathrm{J}$ e $1\,\mathrm{kWh} = 3{,}6\,\mathrm{MJ} = 3{,}6 \times 10^{12}\,\mu\mathrm{J}$). Para um trabalho de inferência que processa $N_{\mathrm{in}}$ tokens de entrada ao custo de preenchimento (\textit{prefill}) $e_{\mathrm{prefill}}$~($\mu\mathrm{J/tok}$) e emite $N_{\mathrm{out}}$ tokens de conclusão ao custo de decodificação $e_{\mathrm{decode}}$~($\mu\mathrm{J/tok}$) mais a potência estática amortizada de retenção de arena $P_{\mathrm{hold}}$~($\mathrm{mW}$) ao longo da duração $\Delta t$~($\mathrm{ms}$), o dispêndio inteiro exato de exergia $\Delta E_{\mathrm{infer}}$ em microjoules é:
+\begin{equation}
+\Delta E_{\mathrm{infer}} = N_{\mathrm{in}} \cdot e_{\mathrm{prefill}} + N_{\mathrm{out}} \cdot e_{\mathrm{decode}} + P_{\mathrm{hold}} \cdot \Delta t,
+\label{eq:exact-uj-inference}
+\end{equation}
+notando a identidade dimensional exata $1\,\mathrm{mW} \times 1\,\mathrm{ms} = 10^{-3}\,\mathrm{W} \times 10^{-3}\,\mathrm{s} = 10^{-6}\,\mathrm{J} = 1\,\mu\mathrm{J}$, que elimina por completo divisão e erro de arredondamento.
+
+O \texttt{col-commonsd} deduz $\Delta E_{\mathrm{infer}}$ contra a cota diária de exergia computacional ratificada do Nó e acopla a disponibilidade de modelos diretamente ao Estado de Carga inteiro da bateria da microrrede (\texttt{soc\_bp}, denominado em pontos-base onde $10{.}000\,\mathrm{bp} = 100\%$). Durante semanas nubladas e fechadas de garoa na Bacia do Alto Tietê ou emergências de ilhamento após temporais convectivos na rede elétrica paulistana, a carga computacional é descartada em quatro estágios determinísticos (Listagem~\ref{lst:exergy-governor}):
+\begin{itemize}
+  \item \textbf{Estágio~0 ($\mathrm{soc\_bp} \ge 6{.}500\,\mathrm{bp}$):} Inferência plena da Constelação habilitada dentro do teto diário ratificado em \texttt{uJ} (Nível~1 STT/TTS, Nível~2 redação/entrada em estação, Nível~3 RAG do assentamento).
+  \item \textbf{Estágio~1 ($4{.}000\,\mathrm{bp} \le \mathrm{soc\_bp} < 6{.}500\,\mathrm{bp}$):} Resumos autônomos de debates em segundo plano e elaborações estilísticas suspensos; RAG Classe~III limitado a puxadas explícitas por consulta do Guardião.
+  \item \textbf{Estágio~2 ($2{.}000\,\mathrm{bp} \le \mathrm{soc\_bp} < 4{.}000\,\mathrm{bp}$):} Servidor RAG Classe~III do assentamento desligado por completo; expansões rotineiras Classe~II desabilitadas; permanecem ativos apenas o Nível~2 compacto 3B de estação e o Nível~1 STT offline.
+  \item \textbf{Estágio~3 ($\mathrm{soc\_bp} < 2{.}000\,\mathrm{bp}$ ou Falha Total de Modelo --- Modo Soberano Zero-LLM):} Todos os modelos neurais de linguagem desmapeados ($0\,\mu\mathrm{J}$ de consumo de inferência).
+\end{itemize}
+
+\begin{lstlisting}[language=C++,label={lst:exergy-governor},caption={Medidor de inferência em microjoules inteiros (\texttt{uJ}) zero-float e portão determinístico de descarte de carga por SoC no \texttt{col-commonsd}.}]
+#include <cstdint>
+
+namespace collective::l6::exergy {
+
+enum class InferenceTaskClass : uint8_t {
+    SAFETY_CRITICAL_ALERT  = 0, // Sempre zero-LLM (Classe I)
+    DETERMINISTIC_READBACK = 1, // Sempre modelo fixo zero-LLM
+    DRAFT_OR_SLOT_INTAKE   = 2, // Modelo compacto de borda Nivel 2
+    EXPLANATORY_RAG_PULL   = 3, // Modelo RAG do assentamento Nivel 3
+    BACKGROUND_ELABORATION = 4  // Menor prioridade; descartado primeiro
+};
+
+struct ExergyBudgetState {
+    uint64_t epoch_quota_uj;        // Orcamento diario de computo L6 ratificado (uJ)
+    uint64_t epoch_consumed_uj;     // Acumulador inteiro monotonico (uJ)
+    uint16_t microgrid_soc_bp;      // SoC da bateria em pontos-base [0..10000]
+    uint16_t homelab_acoustic_cb;   // Ruido medido da estacao em centibeis
+};
+
+[[nodiscard]] constexpr uint64_t ComputeInferenceCostUj(
+    uint32_t prompt_tokens,
+    uint32_t completion_tokens,
+    uint64_t prefill_uj_per_tok,
+    uint64_t decode_uj_per_tok,
+    uint32_t hold_power_mw,
+    uint32_t elapsed_ms) noexcept
+{
+    // Identidade exata: 1 mW * 1 ms == 1 uJ (zero opcodes de ponto flutuante)
+    const uint64_t prefill_uj = static_cast<uint64_t>(prompt_tokens) * prefill_uj_per_tok;
+    const uint64_t decode_uj  = static_cast<uint64_t>(completion_tokens) * decode_uj_per_tok;
+    const uint64_t hold_uj    = static_cast<uint64_t>(hold_power_mw) * elapsed_ms;
+    return prefill_uj + decode_uj + hold_uj;
+}
+
+[[nodiscard]] constexpr bool AuthorizeModelDispatch(
+    const ExergyBudgetState& state,
+    InferenceTaskClass task,
+    uint64_t worst_case_reserve_uj) noexcept
+{
+    if (task == InferenceTaskClass::SAFETY_CRITICAL_ALERT ||
+        task == InferenceTaskClass::DETERMINISTIC_READBACK) {
+        return false; // Lei constitucional: jamais rotear seguranca ou releitura para um LLM
+    }
+    if (state.homelab_acoustic_cb > 380) return false; // Impor teto <= 380 cB
+    if (state.epoch_consumed_uj + worst_case_reserve_uj > state.epoch_quota_uj) {
+        return false; // Descartar limpo para formulario SHACL estruturado / modelo fixo
+    }
+    if (state.microgrid_soc_bp < 2000) return false; // Estagio 3: Modo Soberano Zero-LLM
+    if (state.microgrid_soc_bp < 4000) {
+        return task == InferenceTaskClass::DRAFT_OR_SLOT_INTAKE; // Estagio 2
+    }
+    if (state.microgrid_soc_bp < 6500) {
+        return task != InferenceTaskClass::BACKGROUND_ELABORATION; // Estagio 1
+    }
+    return true; // Estagio 0: Orcamento pleno da Constelacao disponivel
+}
+
+} // namespace collective::l6::exergy
+\end{lstlisting}
+
+\subsection{Degradação Graciosa 100\% Livre de LLMs}
+\label{subsec:zero-llm-graceful-degradation}
+
+O Estágio~3 não é um modo de emergência manco que congela a vida democrática; ele é a prova estrutural basal de que a Pilha Soberana nunca depende de inteligência artificial para a autogovernança \parencite{illich1973,ostrom1990}. Quando \texttt{AuthorizeModelDispatch} retorna \texttt{false}---seja durante uma semana fechada de garoa residual e neblina densa de serra, uma falha total de GPU no Ano~17 da vida de uma estação reaproveitada, ou por deliberação comunitária intencional---toda aplicação da Constelação substitui sem atrito equivalentes determinísticos:
+\begin{enumerate}
+  \item \textbf{Formulários Estruturados Dirigidos por SHACL Substituem Redação em Linguagem Natural:} Em vez de ditar prosa livre ao \texttt{col-draft-llm}, os Guardiões elaboram propostas, delegações, avisos de licença de cuidado (\texttt{domestic\_care\_token\_minting == 0}) e pactos bilaterais de crédito por meio de assistentes acessíveis de formulário gerados diretamente das formas W3C SHACL ratificadas \parencite{w3c2017shacl}.
+  \item \textbf{Modelos Diretos de Campo e Inspeção Bruta de Grafos Substituem o RAG:} Consultas Classe~III recaem em busca facetada determinística sobre registros JSON-LD canônicos da Camada~5 e resumos de fundamentação escritos por humanos.
+  \item \textbf{Escribas Humanos, Intérpretes e Cédulas em Papel Permanecem Permanentes:} Intérpretes humanos multilíngues na Ágora, Guardiões escribas transcrevendo testemunhos orais de audiência e cédulas verificáveis em papel marcadas à mão permanecem vias constitucionais de primeira classe em todos os momentos.
+\end{enumerate}
+
+\subsection{Parsers Semânticos Locais na Borda para Descompilar Bloqueios Rígidos de Restrição Real de Nível~3 da Camada~4}
+\label{subsec:tier3-semantic-diff-parsing}
+
+Como apresentado no Capítulo~\ref{ch:semantic-foundation} (Tabela~\ref{tab:ch2-semantic-diff-classes}), sempre que o \texttt{col-execd} esgota o \textbf{Nível~1 (Escalonamento Automático de Parâmetros SI)} e o \textbf{Nível~2 (Substituição de Macroatividade)} de sua Cascata BPMN de Adaptação de Hardware em 3 Níveis, ele dispara um \textbf{Bloqueio Rígido de Restrição Real de Nível~3} e escala um \texttt{UpwardYieldPacketV31} binário por \texttt{l4\_l5.sock} $\to$ \texttt{l5\_l6.sock} para o \texttt{col-commonsd}.
+
+Como o \texttt{col-commonsd} descompila um pacote binário bruto de retorno---contendo um CID abstrato de tarefa BPMN, uma temperatura exigida de \texttt{1.923.150 mK} (ou teto de cadeia fria \texttt{277.150 mK}), um teto de capacidade do Gêmeo Digital local da Camada~2 de \texttt{1.473.150 mK} e um déficit inteiro de \texttt{450.000 mK}---em um \textbf{Cartão de Diff Semântico da Camada~6} acionável?
+\begin{enumerate}
+  \item \textbf{Descompilação Nuclear Determinística Zero-LLM (Sempre Ativa, $0\,\mu\mathrm{J}$):} Primeiro, o descompilador determinístico em C++20 do \texttt{col-commonsd} extrai a lacuna exata de capacidade SI em ponto fixo ($\Delta T_{\mathrm{deficit}} = 450{.}000\,\mathrm{mK}$, $\Delta V_{\mathrm{deficit}}$ ou lacuna de concessão acústica $\Delta L_{\mathrm{cB}}$), projeta tanto unidades humanas localizadas quanto inteiros SI canônicos por meio do Funtor de Localização SI na Borda e enumera os caminhos válidos de resolução no Grafo Ontológico (por exemplo, \textit{(a)~consultar \texttt{col-meshd} / \texttt{col-swarmd} em busca de um nó federado vizinho capaz de aceitar uma subconcessão para aquela etapa de sinterização em alta temperatura}, \textit{(b)~preparar um Retrofit Híbrido de Direito ao Reparo Estágio~II} ou \textit{(c)~bifurcar a receita para um ramo material alternativo}).
+  \item \textbf{Elaboração Local Opcional na Borda Restringida por Gramática (Zero Chamadas em Nuvem):} Quando o Estado de Carga da microrrede satisfaz $\mathrm{soc\_bp} \ge 4{.}000\,\mathrm{bp}$ (Estágios~0--1), o sandbox local autenticado \texttt{col-draft-llm} pode opcionalmente sintetizar uma nota comparativa em linguagem simples resumindo as concessões candidatas entre pares federados ou bifurcações locais de cardápio das Três Bibliotecas Soberanas. Criticamente, o mascaramento de logits restringido por gramática ($\tilde{z}_t(v)$ na Equação~\ref{eq:fsm-logit-mask}) trava todo número na elaboração aos exatos registradores inteiros de \texttt{UpwardYieldPacketV31}, impedindo que o modelo de borda alucine limiares físicos e operando $100\%$ offline com zero dependência de APIs externas em nuvem.
+\end{enumerate}
+
+A Listagem~\ref{lst:jsonld-model-manifest} exibe o manifesto canônico de governança em JSON-LD unindo fixação SHA-256 na cadeia de suprimentos (Invariante~\ref{inv:model-supply-chain}) com medição inteira em \texttt{uJ} por token vinda de \texttt{ontology\_computational\_models.jsonld}. Uma comunidade cujos aceleradores neurais apagam perde um conveniente assistente clerical; ela jamais abre mão de um único voto, alerta de segurança, canal de compensação de ajuda mútua ou direito constitucional.
+
+\begin{lstlisting}[language=jsonld,label={lst:jsonld-model-manifest},caption={Manifesto ratificado \texttt{ModelArtifactManifest} da Camada~6 vinculando hashes SHA-256 da cadeia de suprimentos e limites inteiros em \texttt{uJ} de \texttt{LLMTokenEnergyCost}.}]
+{
+  "@context": [
+    "https://w3id.org/collective/v1/",
+    "https://collective.network/ontology/v1/computational_models/"
+  ],
+  "@type": ["ModelArtifactManifest", "mesh:LLMTokenEnergyCost"],
+  "manifestId": "urn:collective:model:workstation-draft-4bit-v3.1",
+  "sandboxRole": "AUTHENTICATED_DRAFTING_ONLY",
+  "ratifiedByLayer5Decision": "dec:l5_ratify_qwen25_3b_q4_alto_tiete_v2",
+  "weightsFormat": "GGUF_Q4_K_M",
+  "parameterCount": 3090000000,
+  "maxKvArenaMiB": 256,
+  "perimeterAcousticCeilingCb": 380,
+  "sha256Weights": "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08",
+  "sha256Tokenizer": "4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a",
+  "sha256SystemPrompt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "sha256ShaclGrammar": "7d865e959b2466918c9863afca942d0fb89d7c9ac0c99bafc3749504ded97730",
+  "prefillMicrojoulesPerToken": 420000,
+  "decodeMicrojoulesPerToken": 2150000,
+  "minOperatingSocBp": 2000,
+  "consentVerifiedLocalLoraCorpus": "urn:collective:corpus:alto-tiete-oral-consent-2026"
+}
+\end{lstlisting}

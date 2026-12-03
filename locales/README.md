@@ -35,13 +35,13 @@ In **The Sovereign Stack**, localization is **not** a word-for-word translation 
 | Content Surface | `en-us` (Seattle, WA) | `pt-br` (São Paulo, SP) | `fr-ca` (Montréal, QC) |
 | :--- | :--- | :--- | :--- |
 | **Regionalization Bible** | *(Canonical root)* | [`locales/pt-br/REGIONALIZATION_BIBLE.md`](./pt-br/REGIONALIZATION_BIBLE.md) | [`locales/fr-ca/REGIONALIZATION_BIBLE.md`](./fr-ca/REGIONALIZATION_BIBLE.md) |
-| **Books & Monographs** | `doc/book_collective/`, `doc/book_layer1..7/`, `doc/book_fault_tolerance/`, `doc/book_syscall/` | `doc/pt-br/` ([index](../doc/pt-br/README.md)) · `book_syscall` LIVE (`book/assets/system_call_br.{pdf,epub}`) | `doc/fr-ca/` ([index](../doc/fr-ca/README.md)) · Target PDFs in `book/assets/*_qc.pdf` |
-| **Voiced Cine-Script (*Genesis*)** | `doc/origin_syscall/` (6 Ch, 145 shots, 54 pp) | `doc/pt-br/origin_syscall/` *(planned)* | `doc/fr-ca/origin_syscall/` *(planned)* |
-| **Radio Lambda — Season 1** | `doc/podcast/` (12 eps, 10h 45m, EN-US) | `doc/podcast/pt-br/` (11 eps, 3h 16m, PT-BR) | `doc/podcast/fr-ca/` ([guide](../doc/podcast/fr-ca/README.md), planned) |
-| **Radio Lambda — Season 2** | `doc/podcast/season2/` (10 eps + 10 songs, 9h 28m, EN-US) | `doc/podcast/season2/pt-br/` (17 eps + 10 songs, 5h 15m, PT-BR) | `doc/podcast/season2/fr-ca/` ([guide](../doc/podcast/season2/fr-ca/README.md), planned) |
-| **Radio Lambda — Oasis Special** | `doc/podcast/oasis/` (49:27, EN-US) | `doc/podcast/oasis/pt-br/` *(planned)* | `doc/podcast/oasis/fr-ca/` *(planned)* |
-| **25 Oasis Scenarios** | `docs/scenarios/<slug>/` (25/25) | `docs/scenarios/<slug>/bra/` (25/25 LIVE) | `docs/scenarios/<slug>/qc/` *(planned — see [layout](../docs/scenarios/LOCALIZATION_LAYOUT.md))* |
-| **25 Horizons Macro Dossiers** | `docs/horizons_scenarios/<slug>/` (19/25) | `docs/horizons_scenarios/<slug>/bra/` *(planned)* | `docs/horizons_scenarios/<slug>/qc/` *(planned)* |
+| **Books & Monographs** | `doc/book_collective/`, `doc/book_layer1..7/`, `doc/book_fault_tolerance/`, `doc/book_syscall/` | `doc/pt-br/` ([index](../doc/pt-br/README.md)) · 8/8 Monographs LIVE (`main.pdf`) · Vol I & II LIVE (`book/assets/{system_call,fault_tolerance}_br.{pdf,epub}`) | `doc/fr-ca/` ([index](../doc/fr-ca/README.md)) · 8/8 Monographs LIVE (`main.pdf`) · Vol I & II LIVE (`book/assets/{system_call,fault_tolerance}_qc.{pdf,epub}`) |
+| **Voiced Cine-Script (*Genesis*)** | `doc/origin_syscall/` (6 Ch, 145 shots, 54 pp) | `doc/pt-br/origin_syscall/` + `book/genesis_locale_pt.js` (LIVE — 145 shots / 54 pp) | `doc/fr-ca/origin_syscall/` + `book/genesis_locale_fr.js` (LIVE — 145 shots / 54 pp) |
+| **Radio Lambda — Season 1** | `doc/podcast/` (12 eps, 10h 45m, EN-US) | `doc/podcast/pt-br/` (11 eps, 3h 16m, PT-BR, LIVE) | `doc/podcast/fr-ca/` ([guide](../doc/podcast/fr-ca/README.md) · scripts/prompts complete, audio pending) |
+| **Radio Lambda — Season 2** | `doc/podcast/season2/` (10 eps + 10 songs, 9h 28m, EN-US) | `doc/podcast/season2/pt-br/` (17 eps + 10 songs, 5h 15m, PT-BR, LIVE) | `doc/podcast/season2/fr-ca/` ([guide](../doc/podcast/season2/fr-ca/README.md) · 17 scripts/lyrics/prompts complete, audio pending) |
+| **Radio Lambda — Oasis Special** | `doc/podcast/oasis/` (49:27, EN-US, LIVE) | `doc/podcast/oasis/pt-br/` (source pack, cues & metadata complete; audio pending) | `doc/podcast/oasis/fr-ca/` (source pack, cues & metadata complete; audio pending) |
+| **25 Oasis Scenarios** | `docs/scenarios/<slug>/` (25/25 LIVE) | `docs/scenarios/<slug>/bra/` (25/25 LIVE) | `docs/scenarios/<slug>/qc/` (25/25 LIVE) |
+| **25 Horizons Macro Dossiers** | `docs/horizons_scenarios/<slug>/` (25/25 LIVE) | `docs/horizons_scenarios/<slug>/bra/` (25/25 LIVE) | `docs/horizons_scenarios/<slug>/qc/` (25/25 LIVE) |
 | **Landing Page Map Video** | `images/seattlemap.{webm,mp4}` (LIVE) | `images/saopaulomap.{webm,mp4}` *(planned; falls back to Seattle until rendered)* | `images/montrealmap.{webm,mp4}` *(planned; falls back to Seattle until rendered)* |
 
 ---

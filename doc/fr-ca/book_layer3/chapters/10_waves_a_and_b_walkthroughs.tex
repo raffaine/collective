@@ -1,0 +1,93 @@
+\chapter{Vagues A et B dans le Grand Livre (\texttt{Zero}, \texttt{Tau}, \texttt{Sigma}, \texttt{Gamma}, \texttt{Alpha}, \texttt{Beta})}
+\label{ch:waves-a-and-b}
+
+\epigraph{Avant qu'un établissement humain puisse se fédérer à l'échelle d'un bassin versant comme celui du Saint-Laurent, il doit prouver que son logiciel sait s'endormir sans se faire détourner, que sa cuisine collective peut cuire pour quarante voisins sans pister leurs fins de semaine, et que son atelier sait arracher une fraiseuse CNC récupérée à son exil propriétaire.}{---Synthèse du Conseil de l'Horizon, Vagues A et B (Stades 1A et 1B)}
+
+\section{Vue d'ensemble des Vagues A et B (Stades de maturité 1A et 1B)}
+\label{sec:ch10-overview}
+
+La Partie~II de cette monographie retrace la façon dont les neuf primitives fondamentales de Couche~3 établies dans la Partie~I s'incarnent à travers les \textbf{25 scénarios souverains réorganisés} (\texttt{docs/03\_SCENARIOS.md}), compilés ici pour la réalité hivernale, juridique et matérielle de Montréal et du Québec. Nous amorçons ce parcours avec la \textbf{Vague~A (Stade~1A : Noyau domestique d'amorçage et méta-infrastructure fondatrice)}---regroupant \texttt{SCN-ZERO-SOFTWARE}, \texttt{SCN-TAU-GENESIS} et \texttt{SCN-SIGMA-BURNOUT}---puis la \textbf{Vague~B (Stade~1B : Métabolisme maillé de voisinage et de ruelle verte)}---regroupant \texttt{SCN-GAMMA-KITCHEN}, \texttt{SCN-ALPHA-FAB} et \texttt{SCN-BETA-TRANSIT}.
+
+\begin{table}[htbp]
+\centering
+\caption{Matrice de liaison du Grand Livre Thermodynamique de Couche~3 (Conseil de l'Horizon v3.2) pour la Vague~A (Stade~1A) et la Vague~B (Stade~1B)}
+\label{tab:ch10-wave-ab-matrix}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lllll@{}}
+\toprule
+\textbf{Identifiant et slug} & \textbf{Régime $N_s$ et $V_i(t)$} & \textbf{Lentilles de Couche~6 actives} & \textbf{Bail de frontière du N\oe{}ud Enveloppant} & \textbf{Inscriptions de Couche~3 et progression matérielle} \\
+\midrule
+\textbf{\texttt{SCN-ZERO-SOFTWARE}} (\texttt{zero\_software}) & $N_s = 1 \to 12$ ; Asymptote de \TeX{} $R_i \to 0, B=1$ & \textit{Studio Forge Scénario Zéro} & Bail du placard serveur : \texttt{4200 cB}, \texttt{450,000 mW}, \texttt{+2000 mK} & \texttt{MerkleArtifactRecord} à 3 bâtisseurs (32~o) ; récupération hydronique $\ge 8\,000\,\mathrm{bp}$ (\texttt{uJ}) ; provenance de diff pour dérive du substrat. \\
+\textbf{\texttt{SCN-TAU-GENESIS}} (\texttt{tau\_genesis}) & $N_s = 1 \to 4$ maisonnée ($B=1$ dès le jour~0) & \textit{Le Garde-Manger} + \textit{L'Atelier} + \textit{Enveloppe} & Enveloppe du Lot~402 (Montréal) : \texttt{5500/3800 cB}, \texttt{9,600,000 mW} & Amorçage vierge au jour~1 ; réserve $\Phi_0$ de $20\,000~\mathrm{CAD}$ (\texttt{2,000,000 cents}) ; import clé en main ; coût d'adaptateur L7 Stade~I (\texttt{mW}). \\
+\textbf{\texttt{SCN-SIGMA-BURNOUT}} (\texttt{sigma\_burnout}) & $N_s = 1 \to 6$ ; $B=1$ préservé durant le repos & \textit{L'Atelier} + \textit{Le Garde-Manger} (Triage calme) & Bouclier de quiétude du Sanctuaire : plafond \texttt{3800 cB}, 0 alerte hors danger & \texttt{AttemptTokenizeBaselineCare() == false} ; reçus de délestage anti-épuisement ; \textbf{Libération Zéro-Stat} Stades~I$\to$III. \\
+\textbf{\texttt{SCN-GAMMA-KITCHEN}} (\texttt{gamma\_kitchen}) & $N_s = 5$ boulangers $\neq N_p = 500$ convives (85/15) & \textit{Le Garde-Manger} + \textit{La Boulangerie / Le Foyer} & Enveloppe du foyer de ruelle : \texttt{6800 cB}, \texttt{6,000,000 mW}, \texttt{+4500 mK} & \texttt{AnonymousAppetiteLeaseV50} (expiration d'escapade TTL) ; \texttt{PantryPerishableBatchV50} ; $\lambda_{\mathrm{ERC}}$ bac \texttt{GN 1/1} ; rétrofit PID de four Stade~II. \\
+\textbf{\texttt{SCN-ALPHA-FAB}} (\texttt{alpha\_fabrication}) & $N_s = 1 \to 6$ machinistes ; échelle du Pilier~II & \textit{Lentille de L'Atelier} (usure par cycles durables) & Enveloppe baie industrielle : \texttt{8500/5000 cB}, \texttt{4,500,000 mW} & \texttt{WorkshopDurableToolTwinV50} ; \texttt{ProofOfStewardshipRetrofitRecordV50} (CNC Stade~I $\to$ RISC-V ouvert Stade~II) ; $\lambda_{\mathrm{ERC}}$ \texttt{M6}/\texttt{M8}. \\
+\textbf{\texttt{SCN-BETA-TRANSIT}} (\texttt{beta\_transit}) & $N_s = 6 \to 25$ coursiers/mécanos ($N \gg 2$) & \textit{L'Atelier} + \textit{Lentille d'appétit de transit} & Enveloppe rue et dépôt : \texttt{8200 cB}, artère \texttt{mW}, bordure \texttt{mm} & \texttt{PairwiseBccChannel} multisauts et reçus HTLC de fret ; bacs \texttt{ISO 600x400 mm} ; triporteurs cloutés et BMS ouvert Stade~II. \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{Parcours de la Vague A : \texttt{Zero}, \texttt{Tau} et \texttt{Sigma}}
+\label{sec:ch10-wave-a}
+
+\subsection{1. Scénario Zéro (\texttt{SCN-ZERO-SOFTWARE}) : Cycle de vie Khronos, récupération thermique des serveurs et l'Asymptote de \texorpdfstring{\TeX{}}{TeX}}
+Comme établi dans le Dialogue~1 (\texttt{D1}) et le Dialogue~2 (\texttt{D2}), Oasis (\texttt{Couche~1b}) et chaque logiciel du Collectif constituent un \textbf{Objet logiciel de Couche~6} gouverné par un \textbf{Groupe de travail de Couche~5} ($N_s = 1 \to 12$), à l'image du groupe Khronos assurant l'intendance d'OpenGL. À l'intérieur d'Oasis, aucun logiciel n'exécute d'émulation binaire interne ; la Couche~3 (\texttt{col-storaged}) suit plutôt son \textbf{empreinte physique légère en Couches~1 et~2} parallèlement à son \textbf{cycle de vie organisationnel en cinq phases} :
+\begin{enumerate}
+    \item \textit{Phase~1 (De la friction à la RFC) :} Lorsqu'une perte de coordination ou un décalage matériel se manifeste sous la forme d'une pointe $\lambda_{\mathrm{ERC}}$ en Couche~3, les n\oe{}uds touchés inscrivent une intention adressée par contenu \texttt{SoftwareRequirementRfcIntent} dans \texttt{col-storaged}.
+    \item \textit{Phase~2 et Phase~3 (Charte du groupe de travail, compilation et récupération thermique hydronique) :} Pendant que le groupe de travail mandaté exécute des compilations hermétiques sur trois architectures (\texttt{x86\_64}, \texttt{aarch64}, \texttt{riscv64}) ainsi que des bancs d'essai canari Oasis sur $10\,000$~pas de simulation, la Couche~2 mesure la puissance électrique tirée par le bâti serveur ($P_{\mathrm{rack}} \le 450\,000\,\mathrm{mW}$) et la chaleur captée directement sur les puces par blocs de refroidissement en cuivre à circulation d'eau. \texttt{col-storaged} vérifie qu'au moins $8\,000\,\mathrm{bp}$ ($80\,\%$) de l'exergie électrique dissipée ($\Delta E_{\mathrm{compute},\mathrm{uJ}}$) est transférée vers le ballon d'eau chaude sanitaire ou le tampon hydronique d'une serre hivernale à $318\,150\text{--}328\,150\,\mathrm{mK}$ ($45\text{--}55\,^\circ\mathrm{C}$), valorisant chaque watt informatique contre le froid québécois.
+    \item \textit{Phase~4 (Ratification de la spécification) :} Dès que \texttt{VerifyMerkleArtifactConsensus} confirme $\texttt{builder\_consensus\_count} \ge 3$ et l'absence totale d'instructions à virgule flottante, \texttt{col-storaged} active le \texttt{MerkleArtifactRecord} de 32~octets et crédite $\Delta R_{i,\mathrm{bp}}$ aux bâtisseuses et bâtisseurs.
+    \item \textit{Phase~5 (Équilibre dormant et réveil sur dérive du substrat) :} Lorsqu'un progiciel mature atteint l'\textbf{Équilibre dormant («~L'Asymptote de \TeX{}~»)}, les incidents tombent à zéro et la Preuve de gardiennage $R_{i,\mathrm{bp}}(t)$ de chaque membre décroît exponentiellement par entropie réputationnelle $\lambda$ vers $0\,\mathrm{bp}$. Puisque chaque membre du groupe de travail conserve son \textbf{plancher civique universel} non décroissant $B = 10\,000\,\mathrm{bp}$ ($V_{i,\mathrm{bp}}(t) = 10\,000 + R_{i,\mathrm{bp}}(t)$), le module endormi demeure mathématiquement immunisé contre tout détournement par mainteneur unique. Lorsqu'une nouvelle révision de capteur de Couche~2 invalide une ancienne hypothèse d'interface binaire (\textbf{Dérive du substrat}), la Couche~4 déclenche un arrêt dur et émet un cadre de cession structuré qui se décompile en Diff sémantique de Couche~6, réveillant le groupe de travail le temps de ratifier un correctif d'adaptation avant de retourner au sommeil.
+\end{enumerate}
+
+\subsection{2. Scénario Tau (\texttt{SCN-TAU-GENESIS}) : Amorçage vierge au Lot~402 de Montréal et adaptateurs de Stade~I}
+Lorsqu'une maisonnée fondatrice ($N_s = 1 \to 4$) amorce un n\oe{}ud de Stade~1A sur le \textbf{Lot~402} d'une ruelle verte montréalaise (par exemple dans Rosemont--La Petite-Patrie ou Pointe-Saint-Charles), \texttt{col-storaged} s'initialise avec une table opérationnelle vierge (\texttt{workflows\_.empty()}), un registre initial de réserve fiduciaire externe en Couche~7 $\Phi_0 = \texttt{2'000'000 cents}$ ($20\,000~\mathrm{CAD}$), ainsi que la politique d'enveloppe du bâtiment du Lot~402 ($5\,500\,\mathrm{cB}$ le jour / $3\,800\,\mathrm{cB}$ la nuit en plafond acoustique, $9\,600\,000\,\mathrm{mW}$ au disjoncteur principal raccordé à l'entrée d'Hydro-Québec $120/240\,\mathrm{V}$ à $60\,\mathrm{Hz}$). Parce que les foyers du Jour~1 s'équipent d'électroménagers de Couche~7 récupérés sur \textit{Kijiji} ou \textit{Marketplace Montréal} (\texttt{QUALITY\_SCAVENGED\_L7\_SHIM = 0x04}), \texttt{col-storaged} mesure explicitement la perte résiduelle en veille de ces adaptateurs transitoires (\texttt{parasitic\_shim\_overhead\_mw = 45'000 mW}) et leur forte incertitude diagnostique ($\pm 1\,500\,\mathrm{bp}$). Cette transparence rend immédiatement visible l'exact coût thermodynamique du verrouillage propriétaire---ce que nous nommons la \textbf{Taxe de bricolage (ou l'Impôt de la récupération)}.
+
+\subsection{3. Scénario Sigma (\texttt{SCN-SIGMA-BURNOUT}) : Homéostasie somatique et Libération Zéro-Stat}
+Dans le \texttt{Scénario Sigma}, la Couche~3 applique deux garanties constitutionnelles contre l'épuisement professionnel et civique. Premièrement, \texttt{AttemptTokenizeBaselineCare()} retourne inconditionnellement \texttt{false} : une gardienne ou un gardien qui active un \texttt{RestShield} volontaire ou récupère d'une fatigue hivernale ne subit jamais aucune ponction sur ses repas chauds, son chauffage hydronique ni sa voix civique $B = 10\,000\,\mathrm{bp}$. Deuxièmement, \texttt{col-storaged} suit le taux d'interruptions imprévues sur panne (\texttt{unscheduled\_fault\_prob\_bp}). À mesure que la maisonnée remplace ses boîtiers récupérés de Stade~I (\texttt{350 bp} d'arrêts durs aveugles) par des rétrofits hybrides Droit à la réparation de Stade~II (\texttt{40 bp}), puis par une flotte native à spécification ouverte de Stade~III (\texttt{5 bp} avec remplacements planifiés en cinq minutes), les alertes d'urgence s'évanouissent---réalisant la \textbf{Libération Zéro-Stat}.
+
+\section{Parcours de la Vague B : \texttt{Gamma}, \texttt{Alpha} et \texttt{Beta}}
+\label{sec:ch10-wave-b}
+
+\subsection{4. Scénario Gamma (\texttt{SCN-GAMMA-KITCHEN}) : Boulangerie à double boucle, escapades de fin de semaine et convergence GN~1/1}
+Le \texttt{Scénario Gamma} réunit quatre mécanismes phares de Couche~3 au sein du foyer communautaire et de la boulangerie de ruelle verte ($N_s = 5$ boulangères et boulangers actifs desservant $N_p = 500$ résidentes et résidents du quartier, dans la lignée des cuisines collectives du \textbf{Regroupement des cuisines collectives du Québec (\texttt{RCCQ})} et de la traçabilité non marchande conforme au \textbf{\texttt{MAPAQ}}) :
+\begin{itemize}
+    \item \textbf{Demande à double boucle et escapades spontanées de fin de semaine :} Les lentilles domestiques \textit{Le Garde-Manger} émettent des enregistrements \texttt{AnonymousAppetiteLeaseV50} de 64~octets dépouillés de toute identité par preuve à divulgation nulle de connaissance. Lorsque vingt voisins décident spontanément le vendredi après-midi de partir en fin de semaine dans les \textbf{Laurentides} ou les \textbf{Cantons-de-l'Est}, leurs prélèvements locaux de réfrigérateur, de garde-manger et de caveau à racines en Couche~2 s'interrompent, et leurs baux de cueillette non renouvelés expirent silencieusement à \texttt{expiry\_hlc\_ms}. À l'heure de tombée du pétrissage de 02~h~00, \texttt{AggregateActiveBakeryDemandV50()} ne planifie que la masse active non expirée des classiques vérifiés ($8\,500\,\mathrm{bp}$ / $85\,\%$ de la capacité---\textbf{pain croûté au levain} et \textbf{soupe aux pois jaunes québécoise}), augmentée du lot expérimental de \textit{montage} de Dr\_Sofia ($1\,500\,\mathrm{bp}$ / $15\,\%$)---zéro miche gaspillée et zéro alerte harcelante sur cellulaire.
+    \item \textbf{Pasteurisation Bigelow $F_0$ et chaînes du froid d'Arrhenius :} Pour la soupe aux pois jaunes et les bouillons en bocaux, \texttt{col-storaged} enregistre l'intégrale quadratique par morceaux de létalité thermique de Bigelow ($T \ge 347\,150\,\mathrm{mK}$ / $74{,}0\,^\circ\mathrm{C}$ pendant $\ge 120\,000\,\mathrm{ms}$), tandis que les chambres froides et caveaux à racines intègrent la dérive d'Arrhenius dans \texttt{PantryPerishableBatchV50} entre $275\,150$ et $277\,150\,\mathrm{mK}$.
+    \item \textbf{Convergence $\lambda_{\mathrm{ERC}}$ Gastronorm GN~1/1 et rétrofit de four Stade~II :} En normalisant tout le cycle sur des \textbf{bacs Gastronorm GN~1/1 ($530 \times 325\,\mathrm{mm}$)} en acier inoxydable $316$ de la préparation jusqu'au transport en \textbf{gamelles thermiques en inox} par triporteurs à pneus cloutés, la boulangerie divise le $\lambda_{\mathrm{ERC}}$ de ses contenants par $76\times$ (Tableau~\ref{tab:ch2-erc-comparison}). Lorsque l'équipe équipe son four à sole commercial récupéré d'une carte PID ouverte STM32/MAX31856 à thermocouple type~K, \texttt{col-storaged} inscrit un \texttt{ProofOfStewardshipRetrofitRecordV50}, créant $\Delta R_{i,\mathrm{bp}}$ et mettant fin à toute dépendance aux thermostats propriétaires externes.
+\end{itemize}
+
+\subsection{5. Scénario Alpha (\texttt{SCN-ALPHA-FAB}) : Grand livre durable de \textit{L'Atelier} et rétrofits CNC Droit à la réparation}
+Dans la baie de fabrication alimentée par énergie solaire et micro-réseau ($N_s = 1 \to 6$ machinistes sous un bail d'Enveloppe industrielle de $8\,500\,\mathrm{cB}$ le jour / $5\,000\,\mathrm{cB}$ la nuit et $4\,500\,000\,\mathrm{mW}$), \texttt{col-storaged} tient à jour un jumeau \texttt{WorkshopDurableToolTwinV50} pour chaque tour, imprimante~3D et fraiseuse CNC 5~axes. L'amortissement des machines demeure rigoureusement indépendant du calendrier, n'accumulant de microjoules $\lambda_{\mathrm{ERC}}$ que durant les millisecondes actives de rotation de broche. Lorsqu'un gabarit clé en main importé exige une soudure laser au cordon absente de la baie locale, la Couche~4 exécute une \textbf{Substitution de macro-activité de niveau~2} (\texttt{D8}), insérant un sous-flux ouvert de \textbf{bride boulonnée métrique ISO \texttt{M6}} tiré du Graphe ontologique et consignant la substitution dans le \texttt{ThermodynamicProofRecordV50} du lot.
+
+\subsection{6. Scénario Beta (\texttt{SCN-BETA-TRANSIT}) : Fret cinétique à cinq artères, bacs modulaires ISO et compensation BCC/HTLC}
+Le \texttt{Scénario Beta} coordonne les triporteurs cargo électriques à \textbf{pneus cloutés} (indispensables sur la glace noire et la gadoue des ruelles montréalaises), les remorques utilitaires et les tournées de ravitaillement de quartier ($N_s = 6 \to 25$, où $N_s > R_{\max} + 2$ assure une gouvernance communautaire à l'abri de la capture). Les charges physiques voyagent dans des \textbf{bacs modulaires ISO $600 \times 400\,\mathrm{mm}$} (qui logent côte à côte deux bacs Gastronorm GN~1/1 sans aucun volume perdu). Les livraisons inter-n\oe{}uds se compensent à travers des contrats HTLC multisauts sur \texttt{PairwiseBccChannel} dès validation par les capteurs de charge en Couche~2, tandis que la conversion du raccordement externe \texttt{Hydro-Québec} $120\,\mathrm{V}/240\,\mathrm{V}$ ($60\,\mathrm{Hz}$) vers le bus souverain interne $48\,\mathrm{V}$~CC TBTS et le remplacement des systèmes de gestion de batterie (BMS) CAN verrouillés par des cartes BMS ouvertes RISC-V confèrent la Preuve de gardiennage Stade~II Droit à la réparation.
+
+\begin{lstlisting}[language=C++,caption={Vérification d'intégration Vagues A/B : récupération thermique hydronique du Scénario Zéro et engagement de lot sensible aux escapades de la Boulangerie à double boucle dans \texttt{col-storaged}.},label={lst:ch10-wave-ab-code}]
+#pragma once
+#include <cstdint>
+
+namespace collective::l3::wave_ab {
+
+struct ScenarioZeroBuildHeatReceiptV50 {
+    uint64_t build_artifact_cid{0};
+    int64_t  rack_electrical_input_uj{0};     // Consommation electrique totale du poste/serveur (uJ)
+    int64_t  hydronic_captured_heat_uj{0};    // Chaleur recuperee vers l'eau sanitaire ou la serre (uJ)
+    int64_t  coolant_outlet_temp_mk{323'150}; // 50,0 C = 323 150 mK
+    uint16_t recovery_efficiency_bp{0};       // Doit etre >= 8 000 bp (80,00 %) pour plein credit PoTW
+};
+
+[[nodiscard]] constexpr bool VerifyScenarioZeroHydronicRecoveryV50(
+    ScenarioZeroBuildHeatReceiptV50& rec) noexcept {
+    if (rec.rack_electrical_input_uj <= 0 || rec.hydronic_captured_heat_uj < 0 ||
+        rec.hydronic_captured_heat_uj > rec.rack_electrical_input_uj) {
+        return false; // Violation du premier principe de la thermodynamique
+    }
+    rec.recovery_efficiency_bp = static_cast<uint16_t>(
+        (rec.hydronic_captured_heat_uj * 10'000LL) / rec.rack_electrical_input_uj);
+    return rec.recovery_efficiency_bp >= 8'000U;
+}
+
+} // namespace collective::l3::wave_ab
+\end{lstlisting}

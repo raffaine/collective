@@ -1,0 +1,38 @@
+\chapter{Scénario Thêta (\texttt{SCN-THETA-FOUNDRY}) : Fonderie secondaire, métallurgie de récupération XRF et coulée de la flotte native de Stade~III}
+\label{app:scenario-theta}
+
+\section{Portée en mode double en Couche~7 et carapace juridique coopérative}
+Le Scénario Thêta (\texttt{docs/scenarios/theta\_foundry/qc/}, Vague~D, Stade~1A $\to$ 3) boucle le cycle lourd des métaux et des silicates : tri des ferrailles urbaines par fluorescence des rayons X (XRF), fusions par lots alimentées à l'hydroélectricité/solaire par induction et coulée des bâtis de machines, bacs Gastronorm et quincaillerie \texttt{M6}/\texttt{M8} qui font basculer le milieu de vie vers une \textbf{flotte collective native à spécification ouverte de Stade~III}.
+\begin{itemize}
+    \item \textbf{Mode de portée en Couche~7 :} \textit{Mode double (Approvisionnement transitoire en éléments d'alliage et ententes inter-coopératives industrielles de services partagés)}. Reçoit de l'aluminium, de l'acier, du cuivre et du bronze de récupération triés par XRF depuis le \texttt{Scénario Mu} afin d'éliminer l'importation de billettes vierges ; partage la capacité de fusion par induction entre n\oe{}uds s\oe{}urs au moyen d'ententes de services partagés (\texttt{ESP}) sans marge bénéficiaire.
+    \item \textbf{Carapace juridique québécoise :} \textbf{Coopérative métallurgique de recyclage et de fonderie secondaire} (\textit{Loi sur les coopératives}, \texttt{RLRQ, c.~C-67.2} et \textit{Loi sur l'économie sociale}, \texttt{RLRQ, c.~E-1.1.1}) exploitée en zone industrielle légère ou agricole autorisée avec télémétrie continue en Couche~2 des particules de dépoussiéreur ($\mu\mathrm{g/m}^3$) conforme à la \textit{Loi sur la qualité de l'environnement} (\textbf{LQE}, \texttt{RLRQ, c.~Q-2}) et au \textbf{Règlement sur l'assainissement de l'atmosphère (\texttt{RAA})}, ainsi que cadenassage et sécurité thermique conformes aux normes \textbf{CNESST / LSST / RSST / CSA~Z460}.
+    \item \textbf{Ancrage montréalais et économie circulaire (\texttt{qc/README.md}) :} Implantation dans l'est de Montréal / Pointe-Saint-Charles profitant des tarifs hors pointe d'\textbf{Hydro-Québec}, avec preuves cryptographiques de conformité atmosphérique (\textbf{Ville de Montréal}) et traçabilité licite de provenance des métaux récupérés sans exposer les nomenclatures (\texttt{BOM}) internes sur \texttt{l6\_l7.sock}.
+\end{itemize}
+
+\section{Arrimage architectural du Conseil de l'Horizon v3.2 (\texttt{D5}--\texttt{D8}, \texttt{CCI-2}--\texttt{CCI-6})}
+\begin{enumerate}
+    \item \textbf{Appartenance au n\oe{}ud ($N_s = 8 \to 35$) et double clé homme-mort de coulée :} Gouverné par des gardiens fondeurs certifiés selon $V_{i,\mathrm{bp}}(t) = 10\,000 + R_{i,\mathrm{bp}}(t)$ avec quorum technique de sécurité obligatoire $R_{\min,\mathrm{safety}}$ (\S~3.2) et verrouillage matériel bipersonnel à commande homme-mort $\le 250\,\mathrm{ms}$.
+    \item \textbf{Lentille primaire de Couche~6 et archétype de blocage matériel réel de Niveau~3 :} \textbf{\textit{La Lentille de l'Atelier}} suit les cycles de choc thermique des creusets, l'érosion des garnissages réfractaires et la bibliothèque ouverte de matrices \texttt{M6}/\texttt{M8}. Lorsqu'un n\oe{}ud équipé d'un petit four à $1\,473\,150\,\mathrm{mK}$ tente une fusion d'alliage réclamant $1\,923\,150\,\mathrm{mK}$, \texttt{EvaluateBpmnHardwareCascadeV50()} déclenche un \textbf{blocage matériel réel de Niveau~3} (\texttt{temp\_deficit\_mk = 450,000 mK}), décompilant une carte de \textit{diff sémantique} qui sous-loue automatiquement la coulée au four à induction du Scénario Thêta via \texttt{col-swarmd}.
+    \item \textbf{Bail enveloppant de fonderie lourde :} Borné par $L_{\max} = 9\,200\,\mathrm{cB}$, baux de puissance mégawatt calés sur les crêtes solaires et hors pointe (\texttt{max\_power\_mw}) et verrouillages continus d'épurateur de fumées ($\mu\mathrm{g}$).
+\end{enumerate}
+
+\section{Progression de la flotte matérielle en 3 stades, nomenclature de rétrofit et élimination du tribut}
+\begin{table}[htbp]
+\centering
+\caption{Scénario Thêta (\texttt{SCN-THETA-FOUNDRY}) : progression de la flotte matérielle et courbe d'élimination du tribut fiduciaire}
+\label{tab:app08-theta-hardware}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llllr@{}}
+\toprule
+\textbf{Stade de la flotte} & \textbf{Flotte matérielle de fonderie et métallurgie} & \textbf{Provenance C2 et télémétrie} & \textbf{Nomenclature (BOM) du kit de rétrofit R2R Stade~II} & \textbf{Tribut C7 annuel} \\
+\midrule
+\textbf{Stade~I :} Rescapé C7 & Alimentation commerciale à induction IGBT récupérée & \texttt{0x04} (Verrous propriétaires sur débit d'eau/défauts, claquages aveugles d'IGBT) & Pince pyromètre optique externe + dérivation de débitmètre de refroidissement & $210\,000\,\text{cents/an}$ \\
+\textbf{Stade~II :} Hybride R2R & Bobine et bâti d'induction conservés + pilote résonant PLL ouvert STM32H7 & \texttt{0x08} (Suivi temps réel de fréquence de résonance + double verrouillage pyromètre IR) & Pilote IGBT isolé par fibre STM32H7 + réseau ouvert de thermocouples réfractaires & $18\,000\,\text{cents/an}$ \\
+\textbf{Stade~III :} Spéc. ouverte & Four à induction CC solaire natif + fondeuse centrifuge de visserie M6/M8 & \texttt{0x02} (Alerte prédictive 5 min de dérive de résistance du réfractaire) & Creusets alumine-silicate frittés localement + pont SiC 380V CC & $0\,\text{cents/an}$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\textbf{Déclencheur de découplage ($D_{\mathrm{metallurgy},t} \le 250\,\mathrm{bp}$) :} Atteint lorsque l'affinage secondaire des ferrailles récupérées fournit $\ge 97{,}5\,\%$ des composantes mécaniques en fonte, aluminium et acier inoxydable du milieu de vie.

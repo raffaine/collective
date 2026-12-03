@@ -1,0 +1,166 @@
+\chapter{Contabilidade de Fronteira do Nó Envolvente e Livros-Contábeis de Jurisprudência de Duas Velocidades}
+\label{ch:enveloping-node-boundary}
+
+\epigraph{O zoneamento modernista decretou que uma edificação é ou uma moradia, ou um escritório, ou uma fábrica porque o direito legado carecia de um hipervisor cego ao domínio para o espaço físico compartilhado. Quando uma única casa abriga um Lar de quatro pessoas, um Estúdio de Gravação individual e uma Bancada Maker individual, eles não precisam de $O(K^2)$ tratados bilaterais sobre rotações de eixo-árvore ou receitas de pão de fermentação natural. Eles precisam de um Nó Envolvente que meça decibéis, watts, kelvins e milímetros na divisória da parede---e interrompa preventivamente em milissegundos uma sessão silenciosa de gravação quando um cano estourado exige um aspirador de água.}{---Diálogo 6 do Conselho do Horizonte (\texttt{D6}), \textit{A Arquitetura do Tempo Ilimitado}}
+
+\section{Nós Policêntricos Sobrepostos e o Hipervisor Espacial Cego ao Domínio (\texttt{CCI-4})}
+\label{sec:ch8-enveloping-hypervisor}
+
+No planejamento urbano do século~XX, o zoneamento euclidiano monocultural segregou à força habitação residencial, fabricação artesanal, produção culinária e estúdios culturais em distritos geográficos desconectados \parencite{scott1998}. Na Coletividade, a topologia institucional da Camada~5 é deliberadamente desacoplada das coordenadas espaciais da Camada~2 (\texttt{D5}, \texttt{D6}). Uma única estrutura física---seja uma casa de bairro no Lote~402 (\texttt{Scenario Tau}) ou um galpão de uso misto compartilhado em São Paulo (\texttt{Scenario Epsilon} e \texttt{Scenario Zeta})---rotineiramente hospeda $K$ nós policêntricos sobrepostos ao mesmo tempo:
+\begin{itemize}
+    \item Um \textbf{Nó Doméstico do Lar} ($N_s = 4$ residentes compartilhando cozinha e áreas de convivência);
+    \item Um \textbf{Nó Individual de Estúdio Acústico / Software} ($N_s = 1$, no qual o guardião detém $100\%$ da voz interna $V_1(t) = 1 + R_1(t)$);
+    \item Um \textbf{Nó Individual de Bancada Maker / Luteria} ($N_s = 1$, importando pactos externos da Camada~5 de segurança de ferramental oriundos do \texttt{Scenario Alpha} e do \texttt{Scenario Kappa}).
+\end{itemize}
+
+Se $K$ nós colocalizados tivessem de negociar tratados horizontais par a par entre si acerca de cada transbordamento físico (ruído de eixo-árvore, capacidade do disjuntor elétrico, calor residual de forno, ocupação de piso), a complexidade de coordenação explodiria quadraticamente como $O(K^2)$.
+
+Conforme estabelecido no Diálogo~6 (\texttt{D6}) e no Invariante Transversal \texttt{CCI-4}, a Pilha Soberana elimina a política horizontal $O(K^2)$ envolvendo pegadas físicas compartilhadas dentro de uma \textbf{Hierarquia Fractal de Hipervisores Espaciais de Nó Envolvente Cegos ao Domínio}:
+\begin{equation}
+\text{Envelope de Cômodo / Casa} \;\subset\; \text{Envelope de Rua / Microrrede} \;\subset\; \text{Envelope de Bacia Hidrográfica Biorregional}
+\label{eq:ch8-fractal-envelopes}
+\end{equation}
+Cada ser humano que opera um nó-filho dentro dessa pegada física torna-se automaticamente membro ($V_i(t) = 1 + R_i(t)$ com $B = 10{.}000\,\mathrm{bp}$) do Nó Envolvente. Crucialmente, o Nó Envolvente é \textbf{completamente cego ao domínio} quanto aos assuntos internos dos nós-filhos: ele nunca vota sobre a temperatura do bico da impressora 3D da Bancada Maker nem sobre a fila de tarefas de \texttt{Scenario Zero} do Estúdio. Ele ratifica, mede na Camada~3 (\texttt{col-storaged}) e faz cumprir na Camada~4 (\texttt{col-execd}) estritamente \textbf{invariantes físicos de fronteira compartilhada}:
+\begin{enumerate}
+    \item \textbf{Fluxo Acústico na Divisória (\texttt{max\_acoustic\_cb}):} Medido em centibéis (\texttt{cB}, $10^{-1}\,\mathrm{dB}$) por microfones calibrados na divisória de parede da Camada~2 (por exemplo, teto silencioso de $4{.}200\,\mathrm{cB} = 42{,}0\,\mathrm{dBA}$ vs.\ janela diurna de fabricação de $7{.}500\,\mathrm{cB} = 75{,}0\,\mathrm{dBA}$, compatível com os limites urbanos de vizinhança da norma \texttt{ABNT NBR 10151}).
+    \item \textbf{Potência Instantânea \& Exergia por Janela (\texttt{max\_power\_mw}, \texttt{max\_exergy\_budget\_uj}):} Medida por alicates amperímetros TC de estado sólido no subdisjuntor contra o limite do alimentador do cômodo ou edifício (por exemplo, $9{.}600{.}000\,\mathrm{mW} = 9{,}6\,\mathrm{kW}$ no disjuntor geral residencial ou $1{.}500{.}000\,\mathrm{mW} = 1{,}5\,\mathrm{kW}$ em circuito de ramal).
+    \item \textbf{Exaustão Térmica \& Fluxo de Particulados (\texttt{max\_thermal\_delta\_mk}):} Medida em milikelvins (\texttt{mK}) através de dutos e câmaras compartilhadas de ventilação e exaustão.
+    \item \textbf{Polígono Delimitador Espacial (\texttt{bounding\_box\_mm[6]}) e TTL Finito de Concessão (\texttt{lease\_ttl\_ms}):} Medidos em milímetros (\texttt{mm}) e em milissegundos do Relógio Lógico Híbrido (\texttt{ms}).
+\end{enumerate}
+
+\section{Travamento Lexicográfico Livre de Deadlock de Concessões no \texttt{col-storaged}}
+\label{sec:ch8-lexicographic-locks}
+
+Quando o fluxo BPMN da Camada~4 de um nó-filho se prepara para energizar uma ferramenta (por exemplo, acionar uma fresadora CNC de $750\,\mathrm{cB}$ / $75\,\mathrm{dBA}$ na Bancada Maker), o \texttt{col-execd} solicita uma trava atômica de concessão multirrecurso (\texttt{L3ResourceLeaseLock}) ao \texttt{col-storaged} através de \texttt{l3\_l4.sock}, abrangendo tanto o gêmeo digital da ferramenta do nó-filho quanto o orçamento de fronteira acústica e elétrica do Nó Envolvente.
+
+Para impedir impasses de espera circular (\textit{deadlocks}) \parencite{coffman1971deadlocks} quando dezenas de fluxos concorrentes requisitam concessões sobrepostas de materiais, ferramentas e envelopes, o \texttt{col-storaged} impõe a \textbf{Ordenação Lexicográfica Estrita de CIDs}:
+\begin{invariant}[Aquisição Lexicográfica de Concessões Livre de Deadlock]
+\label{inv:ch8-lexicographic-leases}
+Toda requisição de reserva multirrecurso $\mathcal{R} = \{ \ell_1, \ell_2, \dots, \ell_k \}$ submetida ao \texttt{col-storaged} através de \texttt{l3\_l4.sock} deve estar ordenada em ordem lexicográfica estritamente crescente dos Identificadores de Conteúdo (CIDs) de 256~bits dos respectivos recursos-alvo:
+\begin{equation}
+\mathrm{CID}(\ell_1) <_{\mathrm{lex}} \mathrm{CID}(\ell_2) <_{\mathrm{lex}} \dots <_{\mathrm{lex}} \mathrm{CID}(\ell_k)
+\label{eq:ch8-lex-order}
+\end{equation}
+Qualquer pacote de concessões que viole a Equação~\eqref{eq:ch8-lex-order} é rejeitado atomicamente sem adquirir travas parciais, eliminando a quarta condição de deadlock de Coffman (\textit{espera circular}) em todos os fluxos de trabalho internos do nó e de fronteira do envelope.
+\end{invariant}
+
+\section{Jurisprudência de Duas Velocidades: Preempção por Risco na Via Rápida vs.\ Livros-Contábeis de Precedentes na Via Lenta}
+\label{sec:ch8-two-speed-jurisprudence}
+
+O que acontece quando a realidade física colide com uma concessão ativa do Nó Envolvente? No Diálogo~6 (\texttt{D6}), o Conselho do Horizonte estruturou a Camada~5 em torno dos \textbf{Quatro Pilares Constitucionais} (\textit{Alocação de Superfície}, \textit{Capacidades de Trabalho}, \textit{Voz de Processo} e \textit{Regras de Jurisprudência}) e respaldou o Pilar~IV na Camada~3 com a \textbf{Jurisprudência de Duas Velocidades}:
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    >=Stealth,
+    node distance=0.95cm and 1.25cm,
+    box/.style={draw, rounded corners=3pt, thick, align=center, font=\footnotesize, minimum height=1.0cm, inner sep=6pt},
+    arr/.style={->, thick}
+]
+    \node[box, fill=red!8, minimum width=4.1cm] (l2haz) {
+        \textbf{Via Rápida: Sensor de Risco L2}\\
+        Umidade de Cano Estourado + Queda de Pressão\\
+        \texttt{HAZARD\_WATER\_INGRESS} (Nível 990)
+    };
+    \node[box, fill=orange!12!yellow!12, minimum width=4.3cm, right=1.2cm of l2haz] (l3pre) {
+        \textbf{Camada 3 (\texttt{col-storaged})}\\
+        Preempta Concessão Silenciosa do Estúdio (\texttt{4200 cB})\\
+        Autoriza Sobreposição de Aspirador (\texttt{8200 cB})\\
+        Registra \texttt{FastPathPreemptionReceiptV50}
+    };
+    \node[box, fill=blue!7, minimum width=4.1cm, right=1.2cm of l3pre] (l6diff) {
+        \textbf{Via Lenta: Diff L4$\to$L5$\to$L6}\\
+        Decompila Conflito Não Mapeado\\
+        Ratifica Precedente $V_i(t)=1+R_i(t)$\\
+        Compila Guarda Permanente na L4
+    };
+
+    \draw[arr] (l2haz.east) -- node[above, font=\scriptsize\bfseries] {$< 5\,\mathrm{ms}$} node[below, font=\scriptsize] {\texttt{l2\_l3.sock}} (l3pre.west);
+    \draw[arr] (l3pre.east) -- node[above, font=\scriptsize\bfseries] {Pós-Evento / Bloqueio} node[below, font=\scriptsize] {\texttt{l3\_l4} $\to$ \texttt{l6}} (l6diff.west);
+\end{tikzpicture}%
+}
+\caption{Jurisprudência de Duas Velocidades na Camada~3: na Via Rápida, a telemetria física de risco da Camada~2 preempta em milissegundos concessões de fronteira de menor prioridade do Nó Envolvente sem atraso de votação, enquanto na Via Lenta conflitos não mapeados escalam para um Diff Semântico na Camada~6 e compilam de volta para baixo em precedente permanente.}
+\label{fig:ch8-two-speed-jurisprudence}
+\end{figure}
+
+\begin{enumerate}
+    \item \textbf{A Via Rápida (TTLs Finitos de Concessão \& Preempção por Risco em Tempo de Hardware):}
+    \begin{itemize}
+        \item Toda \texttt{EnvelopingBoundaryLeaseV50} carrega uma duração finita obrigatória (\texttt{lease\_ttl\_ms > 0}); nenhum estúdio ou oficina pode travar indefinidamente um teto acústico ou elétrico.
+        \item Toda concessão carrega um nível determinístico \texttt{preemption\_priority\_tier}. Concessões rotineiras de oficina ou gravação em estúdio executam no nível \texttt{100}; escudos da hora da soneca na creche (\texttt{Scenario Delta}) e pisos de santuário para pessoas idosas (\texttt{Scenario Phi}) executam no nível \texttt{950}; mitigação de riscos estruturais e de segurança agudos (\texttt{HAZARD\_CLASS\_WATER\_INGRESS}, combate a incêndio, resposta clínica a traumas no \texttt{Scenario Chi}) executa nos níveis \texttt{990..999}.
+        \item Quando um cano estoura no Lar enquanto o Estúdio Individual mantém ativa uma concessão silenciosa de gravação de $4{.}200\,\mathrm{cB}$ ($42\,\mathrm{dBA}$), a telemetria de umidade da Camada~2 dispara \texttt{HAZARD\_CLASS\_WATER\_INGRESS} sobre \texttt{l2\_l3.sock}. Em poucos milissegundos---com \textbf{zero atraso de votação humana}---o \texttt{col-storaged} e o \texttt{col-execd} preemptam a concessão silenciosa de nível~\texttt{100} do Estúdio, autorizam a concessão emergencial de extração com aspirador de água de nível~\texttt{990} ($8{.}200\,\mathrm{cB}$, $2{.}200{.}000\,\mathrm{mW}$) e acrescentam um registro imutável \texttt{FastPathPreemptionReceiptV50} ao log de auditoria no RocksDB.
+    \end{itemize}
+    \item \textbf{A Via Lenta (Conflito Não Mapeado $\to$ Diff Semântico da Camada~6 $\to$ Precedente Compilado):}
+    \begin{itemize}
+        \item Votações humanas são acionadas \textit{apenas} quando a Camada~4 sofre um bloqueio rígido diante de um conflito não mapeado entre concessões de igual prioridade (ou quando os guardiões refinam um limiar de preempção após um incidente).
+        \item O conflito é decompilado de baixo para cima ($\mathrm{L3} \to \mathrm{L4} \to \mathrm{L5} \to \mathrm{L6}$) em um \textbf{Cartão de Diff Semântico da Camada~6} legível. Assim que os membros do Nó Envolvente ratificam a resolução sob $V_i(t) = 1 + R_i(t)$, o compilador societal empurra o novo predicado inteiro de guarda de volta para a Camada~4 e autentica seu CID de precedente endereçado por conteúdo na Camada~3 para que \textbf{ninguém jamais vote duas vezes sobre a mesma questão}.
+    \end{itemize}
+\end{enumerate}
+
+\begin{lstlisting}[language=C++,caption={Estruturas cegas ao domínio \texttt{EnvelopingBoundaryLeaseV50} e \texttt{FastPathPreemptionReceiptV50} no \texttt{col-storaged}.},label={lst:ch8-envelope-lease}]
+#pragma once
+#include <cstdint>
+#include <array>
+
+namespace collective::l3 {
+
+/**
+ * @brief Concessão de fronteira cega ao domínio do Hipervisor do Nó Envolvente armazenada no col-storaged
+ * e aplicada por col-execd e col-kmsd (D6, CCI-4). Estritamente em inteiros SI de ponto fixo.
+ */
+struct alignas(64) EnvelopingBoundaryLeaseV50 {
+    uint64_t lease_cid_hash{0};                     // [0..7]   ID da concessão endereçada por conteúdo
+    uint64_t enveloping_node_id_hash{0};            // [8..15]  Envelope de Cômodo/Casa, Rua ou Bacia Hidrográfica
+    uint64_t child_node_id_hash{0};                 // [16..23] ex.: Bancada Maker, Padaria ou Estúdio N=1
+    uint64_t lease_start_hlc_ms{0};                 // [24..31] Carimbo HLC de ativação da concessão (ms)
+    int64_t  lease_ttl_ms{0};                       // [32..39] TTL finito obrigatório (invariante da Via Rápida)
+    int64_t  max_exergy_budget_uj{5'400'000'000'000LL}; // [40..47] Orçamento da janela (ex.: 5,4 MJ = 5,4e12 uJ)
+    int32_t  max_power_mw{1'500'000};               // [48..51] Limite contínuo do disjuntor (1,5 kW = 1.500.000 mW)
+    int16_t  max_acoustic_cb{4'200};                // [52..53] Teto acústico na divisória (4.200 cB = 42,0 dBA)
+    int16_t  max_thermal_delta_mk{3'000};           // [54..55] Teto de delta térmico de exaustão (+3,0 K = 3.000 mK)
+    uint16_t preemption_priority_tier{100};         // [56..57] Rotina=100, EscudoCuidado=950, RiscoL2=990
+    uint16_t active_hazard_override_code{0};        // [58..59] Diferente de zero quando preemptado por risco L2
+    uint32_t spatial_zone_polygon_id{0};            // [60..63] Índice na tabela de caixa delimitadora em mm (64B no total)
+};
+static_assert(sizeof(EnvelopingBoundaryLeaseV50) == 64,
+              "EnvelopingBoundaryLeaseV50 must occupy exactly 1 cache line (64 bytes).");
+
+struct alignas(64) FastPathPreemptionReceiptV50 {
+    uint64_t receipt_cid_hash{0};                   // [0..7]   CID do recibo imutável no WAL do RocksDB
+    uint64_t preempted_lease_cid_hash{0};           // [8..15]  ex.: Concessão silenciosa de 4.200 cB do Estúdio
+    uint64_t overriding_lease_cid_hash{0};          // [16..23] ex.: Concessão emergencial de aspirador 8.200 cB
+    uint64_t l2_hazard_telemetry_merkle_root{0};    // [24..31] Prova de umidade/pressão assinada por ATECC608A
+    uint64_t preemption_hlc_ms{0};                  // [32..39] HLC de disparo em hardware submilissegundo
+    int64_t  observed_acoustic_cb{0};               // [40..47] Leitura de decibéis na divisória durante a sobreposição
+    int64_t  observed_power_mw{0};                  // [48..55] Potência puxada no disjuntor durante a sobreposição
+    uint16_t preempted_priority_tier{100};          // [56..57] Nível da concessão suspensa
+    uint16_t overriding_priority_tier{990};         // [58..59] Nível do fluxo de risco da L2
+    uint32_t compiled_precedent_rule_id{0};         // [60..63] ID da regra ratificada na Via Lenta (64B no total)
+};
+static_assert(sizeof(FastPathPreemptionReceiptV50) == 64,
+              "FastPathPreemptionReceiptV50 must occupy exactly 1 cache line (64 bytes).");
+
+[[nodiscard]] constexpr bool EvaluateFastPathPreemptionV50(
+    EnvelopingBoundaryLeaseV50& active_lease,
+    const EnvelopingBoundaryLeaseV50& candidate_hazard_lease,
+    uint64_t current_hlc_ms,
+    uint16_t verified_l2_hazard_code) noexcept {
+    // 1. Aplicação do TTL finito: concessões expiradas são liberadas automaticamente
+    if (active_lease.lease_ttl_ms <= 0 ||
+        current_hlc_ms >= (active_lease.lease_start_hlc_ms + static_cast<uint64_t>(active_lease.lease_ttl_ms))) {
+        active_lease = candidate_hazard_lease;
+        return true;
+    }
+    // 2. Preempção por risco verificada em hardware na L2 (ex.: nível 990 do aspirador preempta nível 100 do estúdio)
+    if (verified_l2_hazard_code != 0 &&
+        candidate_hazard_lease.preemption_priority_tier > active_lease.preemption_priority_tier) {
+        active_lease = candidate_hazard_lease;
+        active_lease.active_hazard_override_code = verified_l2_hazard_code;
+        return true;
+    }
+    return false;
+}
+
+} // namespace collective::l3
+\end{lstlisting}

@@ -1,0 +1,121 @@
+\chapter*{Préface : La surface humaine d'une communauté cybernétique}
+\addcontentsline{toc}{chapter}{Préface}
+\markboth{Préface}{Préface}
+
+\epigraph{Les êtres humains ont besoin non seulement d'obtenir des choses, mais avant tout de la liberté de façonner eux-mêmes les objets parmi lesquels ils vivent, de leur donner forme selon leurs propres goûts et de les mettre au service du soin mutuel.}{---\textcite{illich1973}, \textit{La Convivialité}}
+
+Pour l'immense majorité des personnes qui habitent, cuisinent, jardinent, fabriquent, élèvent des enfants, délibèrent ou séjournent au sein d'un milieu de vie gouverné collectivement, \textbf{la Couche~6 est La Pile Souveraine}. Presque personne en train de brasser une grande marmite de soupe aux pois dans un foyer communautaire, de vérifier l'humidité du sol le long d'une baissière en courbe de niveau, d'usiner une mortaise de charpente dans un atelier de ruelle ou d'accueillir un aîné dans un sanctuaire de santé n'aura jamais à inspecter une table d'interruption de microcontrôleur en Couche~2, un graphe causal Merkle-CRDT en Couche~3, une instruction de code octet BPMN~2.0 Wasmtime en Couche~4 ni un engagement polynomial à divulgation nulle de connaissance en Couche~5. Et personne ne devrait y être forcé. Si une communauté autogérée exigeait de chaque voisin qu'il pense comme un programmeur système pour demander des ingrédients à soupe, emprunter un gabarit de défonceuse, prendre une journée de repos ou voter sur un pacte de bassin versant, l'architecture échouerait au tout premier test de convivialité \parencite{illich1973,weiser1996calm}.
+
+La présente monographie complémentaire constitue donc à la fois la \textbf{spécification constitutionnelle} et le \textbf{manuel pratique du développeur} pour la \textbf{Couche~6 : La Communauté Sémantique} --- concrétisée au niveau système par le démon local des communs sémantiques (\texttt{col-commonsd}) et par le médiateur de frontière sur réseau local (\texttt{col-gatewayd}). Elle répond à deux questions fondamentales pour les architectes, les créateurs d'applications et les spécialistes de domaine :
+\begin{enumerate}
+    \item Comment bâtir un \textbf{protocole sémantique et une surface ontologique à large spectre} qui traduisent la réalité cybernétique sous-jacente (Couches~1 à~5) ainsi que la Carapace juridique et fiscale extérieure --- notre \textit{Cintre de Bois} québécois --- (Couche~7) en concepts autodescriptifs et porteurs de sens humain, sans sacrifier le déterminisme mathématique ni la sécurité physique~?
+    \item Comment soutenir une \textbf{constellation ouverte d'applications} qui agissent comme des \textbf{lentilles d'application sémantiques} spécialisées sur cette réalité sous-jacente --- permettant à toute guilde, tout collectif d'accessibilité ou tout développeur de forger l'outil juste pour un milieu physique donné, sans jamais ériger de «~super-application~» monolithique ni enfouir de logique d'affaires privée à l'intérieur des interfaces utilisateur~?
+\end{enumerate}
+
+\section*{Les cinq lois architecturales de la Couche~6 (version~3.2)}
+
+À travers les dialogues architecturaux de \textit{L'Architecture du Temps Illimité}, cinq lois fondamentales gouvernent la manière dont la Couche~6 relie le sens humain et l'exécution cybernétique :
+
+\begin{enumerate}
+    \item \textbf{Loi~1 --- La Couche~6 comme protocole sémantique de type HTTP (\texttt{col-commonsd} + \texttt{col-gatewayd} c.\ Lentilles d'application plurielles) :}
+          Tout comme HTTP n'est pas «~un seul site web géant pour les gouverner tous~», mais un protocole de couche applicative sur lequel opèrent des millions d'applications indépendantes, la Couche~6 est un \textbf{protocole sémantique et une frontière de compilation et de décompilation}. Un unique \textbf{démon sémantique local de Couche~6} (\texttt{col-commonsd} jumelé à \texttt{col-gatewayd} sur VLAN~30 TLS~1.3 \texttt{:8443}) maintient le graphe ontologique W3C JSON-LD~1.1 souverain du nœud ($\mathcal{G}_{\mathrm{surface}}$), impose \texttt{HTTP 405 Method Not Allowed} sur les points d'accès directs de télémétrie des couches inférieures (\texttt{/api/telemetry}, \texttt{/api/v1/l1..l5/*}, \texttt{/api/v1/l7/*}) et communique strictement vers le bas avec la Couche~5 (\texttt{col-kmsd} via \texttt{/run/collective/ipc/l5\_l6.sock}) et vers l'extérieur avec la Couche~7 (\texttt{col-adversaryd} via \texttt{/run/collective/ipc/l6\_l7.sock}). Même lorsqu'un seul bâtiment physique (tel un triplex montréalais ou un atelier communautaire) héberge plusieurs nœuds polycentriques superposés de Couche~5 --- par exemple un foyer familial ($N_s=4$), un studio solo ($N_s=1$) et un établi d'artisan ($N_s=1$) enveloppés par un \textbf{Hyperviseur de nœud enveloppant} aveugle au domaine --- toutes les lentilles sur les appareils d'un gardien dialoguent avec cet unique démon sémantique local de Couche~6, qui achemine chaque intention signée vers l'espace de noms correspondant en Couche~5.
+    \item \textbf{Loi~2 --- Séparation thermodynamique des lentilles d'application fondamentales (\textit{Le Garde-Manger} c.\ \textit{L'Atelier} c.\ \textit{La Boulangerie / Le Foyer} c.\ \textit{Le Studio Forge Scénario Zéro} c.\ \textit{L'Hyperviseur de nœud enveloppant}) :}
+          Confondre des denrées périssables et des outils durables dans une «~interface d'inventaire~» générique, ou mélanger la consommation d'un garde-manger domestique et la production d'une cuisine collective, occulte des lois physiques fondamentalement distinctes aux Couches~1 et~2. La Couche~6 sépare cinq archétypes de lentilles canoniques au-dessus de \texttt{col-commonsd} :
+          \begin{itemize}
+              \item \textbf{\textit{La Lentille du Garde-Manger} (\texttt{/api/l6/v1/pantry}) :} Suit l'\textbf{entropie biologique périssable} (courbes de durée de conservation TTL d'Arrhenius intégrées en température entre le caveau à racines à $+4\,^\circ\mathrm{C}$ et l'hiver extérieur à $-25\,^\circ\mathrm{C}$, tirages de stock, freinage de la demande lors de \textbf{détours spontanés de fin de semaine}, baux d'intention de cueillette éphémères à expiration automatique et partage du surplus avant gaspillage dans l'anneau~$R_1$ entre voisins).
+              \item \textbf{\textit{La Lentille de l'Atelier} (\texttt{/api/l6/v1/workshop}) :} Suit les \textbf{cycles mécaniques durables} (usure discrète indépendante du calendrier, heures de broche, intervalles d'étalonnage, emprunts par capabilité BBS+ du \texttt{Scénario Kappa} sous Pilier~II, baux de garde et progression matérielle en trois stades : des appareils récupérés du \textit{Stade~I avec cintre d'adaptation en Couche~7} jusqu'aux \textit{rétrofits hybrides Droit à la réparation du Stade~II} et aux \textit{jumeaux collectifs natifs à spécification ouverte du Stade~III}).
+              \item \textbf{\textit{La Lentille de la Boulangerie / du Foyer communautaire} (\texttt{/api/l6/v1/bakery}) :} Orchestre la \textbf{transformation thermique stœchiométrique} selon la répartition constitutionnelle du Pilier~I : \textbf{$85\%$ de denrées de base vérifiées (\texttt{8,500 bp}) / $15\%$ de \textit{montage} compositionnel (\texttt{1,500 bp})}.
+              \item \textbf{\textit{La Lentille du Studio Forge Scénario Zéro} (\texttt{/api/l6/v1/scenario-zero}) :} Gouverne le \textbf{cycle de vie logiciel en cinq phases de style Khronos/OpenGL}, surveille l'\textbf{Équilibre dormant («~L'asymptote \TeX{}~»)} lorsque la garde opérationnelle décroît ($R_i(t) \to 0$) pendant que le socle civique universel non décroissant ($B = 1 = 10\,000\,\mathrm{bp}$) protège contre la capture par un mainteneur unique, et fait émerger des cartes de diff sémantique de \textbf{dérive du substrat} lorsque le matériel des couches inférieures évolue.
+              \item \textbf{\textit{La Lentille de l'Hyperviseur de nœud enveloppant} (\texttt{/api/l6/v1/envelope}) :} Arbitre des \textbf{baux de frontière spatiale aveugles au domaine} (\texttt{EnvelopingBoundaryLeaseV50} : acoustique de cloison en \texttt{cB}, puissance de disjoncteur en \texttt{mW}, exergie en \texttt{uJ}, delta thermique en \texttt{mK}, polygone spatial en \texttt{mm} et durée finie obligatoire \texttt{lease\_ttl\_ms}) à travers des enveloppes fractales (\textit{Logement/Bâtiment $\to$ Ruelle/Micro-réseau $\to$ Bassin versant biorégional}) par \textbf{Jurisprudence à deux vitesses} (\textit{préemption rapide des dangers en Couche~2} et \textit{compilation lente des précédents par diff sémantique}).
+          \end{itemize}
+    \item \textbf{Loi~3 --- Capture locale des besoins sans surveillance et Boulangerie à double boucle ($N_s$ appartenance c.\ $N_p$ appétit anonyme) :}
+          Chaque nœud de Couche~5 évalue le poids de vote d'un membre selon $V_i(t) = B + R_i(t) = 1 + R_i(t)$ (en points de base à virgule fixe : $V_{i,\mathrm{bp}}(t) = 10\,000 + R_{i,\mathrm{bp}}(t)$), borné strictement aux \textbf{membres actifs du nœud ($N_s$)} en Genèse solo ($N_s=1$), en collaboration dyadique ($N_s=2$) et en commun communautaire ($N_s \gg 2$, seuil d'anti-capture $N_s > R_{\max} + 2$). Les consommateurs externes de règlement ($N_p$) ne votent jamais sur l'hydratation de la pâte ou les horaires de four internes d'une guilde productrice, et ne subissent aucun pistage nominatif au comptoir de cueillette : \textit{Le Garde-Manger} capte plutôt les rythmes alimentaires localement, retire les identifiants DID personnels en Couche~5 locale (\texttt{col-kmsd}) par preuves à divulgation nulle de connaissance d'appartenance à un anneau BBS+, et émet vers la Couche~3 des vecteurs anonymes d'appétit de cohorte de 64~octets ainsi que des baux de cueillette éphémères (\texttt{AnonymousAppetiteLeaseV50}).
+    \item \textbf{Loi~4 --- La Couche~6 comme Compilateur sociétal ($\Pi_{\mathrm{down}} : \mathrm{L6} \to \mathrm{L5} \to \mathrm{L4}$) et Décompilateur ascendant de diff sémantique ($\Pi_{\mathrm{up}}^{\mathrm{diff}} : \mathrm{L4} \to \mathrm{L5} \to \mathrm{L6}$) :}
+          Les Couches~4 (\texttt{col-execd}) et~5 (\texttt{col-kmsd}) sont des moteurs formels d'exécution cybernétique opérant sur du code octet WASM, des masques binaires de capabilité et des grands livres en virgule fixe ; \textbf{la Couche~6 assume $100\%$ de la charge du sens humain}. Vers le bas ($\Pi_{\mathrm{down}}$), la Couche~6 permet le \textbf{Franchisage ouvert («~Le système de service Speedee sans la rente~»)} à travers les \textbf{Trois Bibliothèques souveraines adressées par le contenu en JSON-LD} (\textit{Graphe ontologique}, \textit{Registre d'orchestration} et \textit{Référentiel physique} classés selon \texttt{collective:thermodynamicProof} et le coût de remplacement écologique $\lambda_{\mathrm{ERC}}$). Vers le haut ($\Pi_{\mathrm{up}}^{\mathrm{diff}}$), chaque fois que la \textbf{Cascade d'adaptation matérielle BPMN en 3~niveaux} de la Couche~4 (\textit{Niveau~1 : mise à l'échelle des paramètres SI $\to$ Niveau~2 : substitution de macro-activité $\to$ Niveau~3 : arrêt dur de contrainte réelle}) ou le moteur de politiques de Couche~5 bute sur une limite irréductible, \texttt{col-commonsd} décompile le paquet de rendement machine en une \textbf{carte de diff sémantique de Couche~6} en langage clair.
+    \item \textbf{Loi~5 --- L'Invariant métrologique à deux zones et la Libération Zero-Stat :}
+          À l'interne, les Couches~2, 3 et~4 s'exécutent exclusivement dans un unique \textbf{noyau métrologique SI canonique 64~bits à virgule fixe} (\texttt{int64\_t} \texttt{uJ}, \texttt{mW}, \texttt{mg}, \texttt{mm}, \texttt{mL}, \texttt{mK}, \texttt{cB}, \texttt{ms}, \texttt{bp} ; \texttt{floating\_point\_opcodes == 0}, avec $1\,\mathrm{MJ} = 10^{12}\,\mu\mathrm{J}$). À la bordure humaine, la Couche~6 fournit un \textbf{foncteur déterministe de localisation SI} ($\mathcal{U}_{\mathrm{loc}} \leftrightarrow \mathrm{SI}_{\mathrm{fixed}}$) acceptant les expressions culturelles et artisanales familières au Québec (pourcentage d'hydratation boulangère~$\%$, tasses métriques canadiennes de $250\,\mathrm{mL}$, bois d'œuvre $2{\times}4$ ramené à $38\,000 \times 89\,000\,\mu\mathrm{m}$, températures en $^\circ\mathrm{C}$ et niveaux sonores en $\mathrm{dBA}$) et affichant à la fois l'expression humaine et l'entier SI canonique exact lors de la Relecture déterministe à l'étape~4. Chaque lentille de Couche~6 est conçue pour la \textbf{Libération Zero-Stat} : zéro barre d'expérience ludifiée, zéro bonus fictif de jeu de rôle et des interactions de $<30$~secondes qui rendent immédiatement les gardiens à la vie physique sans surveillance.
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\caption{Densité des flux, atténuation de variété cybernétique et lentilles d'application plurielles selon les stades de maturation du nœud}
+\label{tab:preface-l6-density}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llrrrl@{}}
+\toprule
+\textbf{Stade de maturation} & \textbf{Portée civique} & \textbf{Flux L4 simultanés} & \textbf{Transitions brutes / jour} & \textbf{Rondes humaines fusionnées} & \textbf{Lentilles d'application actives en Couche~6} \\
+\midrule
+Stade 1A : Maison-graine & 1 lot ($N_s=1\text{--}4$) & $38\text{--}68$ & $1\,400\text{--}3\,200$ & $2\text{--}4\text{ / jour}$ & \textit{Le Garde-Manger}, \textit{L'Atelier}, \textit{Nœud enveloppant} \& \textit{Studio Forge} \\
+Stade 1B : Grappe de ruelle & $5\text{--}12$ lots ($R_1\text{--}R_2$) & $95\text{--}185$ & $6\,500\text{--}14\,000$ & $2\text{--}4\text{ / gardien}$ & + \textit{La Boulangerie / Foyer} (Montage 85/15), Tableau courrier \& Ardoise soin \\
+Stade 2 : Communs coopératifs & Plateau multi-guildes & $260\text{--}620$ & $24\,000\text{--}68\,000$ & $2\text{--}3\text{ / gardien}$ & + Hyperviseur enveloppant multi-guildes, Lecteur Agora \& Portail voisin \\
+Stade 3 : Campus biorégional & Fédération FUS / Réserve & $850\text{--}2\,600+$ & $110\,000\text{--}380\,000$ & $2\text{--}3\text{ / gardien}$ & Constellation complète de lentilles + Bibliothèques souveraines + Papier/Voix/E-Ink \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    node distance=0.85cm and 0.9cm,
+    app/.style={draw=teal!75!black, rounded corners=3pt, semithick, fill=teal!6, align=center, font=\scriptsize, minimum width=2.55cm, minimum height=1.05cm, inner sep=3pt},
+    sdk/.style={draw=purple!75!black, rounded corners=3pt, thick, fill=purple!6, align=center, font=\scriptsize, minimum width=13.8cm, minimum height=0.9cm, inner sep=4pt},
+    core/.style={draw=blue!75!black, rounded corners=3pt, thick, fill=blue!6, align=center, font=\footnotesize, minimum width=13.8cm, minimum height=1.15cm, inner sep=5pt},
+    adj/.style={draw=black!75, rounded corners=3pt, semithick, fill=gray!9, align=center, font=\scriptsize, minimum width=6.5cm, minimum height=1.0cm, inner sep=4pt},
+    arr/.style={-{Stealth[length=2.2mm]}, thick}
+]
+    \node[app] (a1) {\textbf{Le Garde-Manger}\\TTL d'Arrhenius \&\\Baux de détour};
+    \node[app, right=0.25cm of a1] (a2) {\textbf{L'Atelier}\\Usure cyclique, garde\\ \& Flotte Stades I--III};
+    \node[app, right=0.25cm of a2] (a3) {\textbf{Boulangerie / Foyer}\\85\,\% Denrées / 15\,\%\\\textit{Montage} artisanal};
+    \node[app, right=0.25cm of a3] (a4) {\textbf{Forge Scénario Zéro}\\Cycle Khronos \&\\Diffs dérive substrat};
+    \node[app, right=0.25cm of a4] (a5) {\textbf{Nœud enveloppant}\\Baux frontière (\texttt{cB},\\\texttt{mW}, \texttt{mK}) \& Scrutins};
+
+    \node[sdk, below=0.65cm of a3] (lens) {
+        \textbf{SDK Lentille d'application Couche~6} : \texttt{AppCapabilityManifestV1} $\cdot$ Localisation SI bordure ($\mathcal{U}_{\mathrm{loc}}\leftrightarrow\mathrm{SI}_{\mathrm{fixed}}$) $\cdot$ Cadrage JSON-LD $\cdot$ Relecture pré-signature
+    };
+
+    \node[core, below=0.65cm of lens] (sem) {
+        \textbf{Démon sémantique local Couche~6 (\texttt{col-gatewayd} + \texttt{col-commonsd} sur VLAN 30 \texttt{:8443})}\\[2pt]
+        \scriptsize Compilateur sociétal ($\Pi_{\mathrm{down}}$) $\cdot$ Décompilateur diff sémantique ($\Pi_{\mathrm{up}}^{\mathrm{diff}}$) $\cdot$ 3 Bibliothèques souveraines $\cdot$ Libération Zero-Stat
+    };
+
+    \node[adj, below left=0.85cm and -3.25cm of sem] (l5) {
+        \textbf{Réalité cybernétique sous-jacente (Couches 1--5)}\\
+        \texttt{/run/collective/ipc/l5\_l6.sock} (\texttt{SEQPACKET}) + Anneaux SPSC RO\\
+        $V_i(t)=1+R_i(t)$ ($N_s$) $\cdot$ Hyperviseur enveloppant $\cdot$ Cascade BPMN 3 niveaux
+    };
+    \node[adj, below right=0.85cm and -3.25cm of sem] (l7) {
+        \textbf{Carapace juridique \& fiscale extérieure (Couche 7, VLAN 40)}\\
+        \texttt{/run/collective/ipc/l6\_l7.sock} (\texttt{SEQPACKET})\\
+        Camouflage sémantique banal \& Élimination du tribut Droit à la réparation
+    };
+
+    \foreach \n in {a1,a2,a3,a4,a5} {
+        \draw[arr, <->] (\n.south) -- (lens.north -| \n.south);
+    }
+    \draw[arr, <->] (lens.south) -- (sem.north);
+    \draw[arr, <->] (sem.south -| l5.north) -- (l5.north);
+    \draw[arr, <->] (sem.south -| l7.north) -- (l7.north);
+\end{tikzpicture}%
+}
+\caption{Architecture de la Couche~6 v3.2 : cinq familles canoniques de lentilles d'application et lentilles de domaine ouvertes opérant au-dessus du démon sémantique local de type HTTP (\texttt{col-gatewayd} + \texttt{col-commonsd}), qui agit comme compilateur sociétal descendant ($\Pi_{\mathrm{down}}$) et décompilateur ascendant de diff sémantique ($\Pi_{\mathrm{up}}^{\mathrm{diff}}$).}
+\label{fig:preface-constellation}
+\end{figure}
+
+\section*{Structure de la présente monographie}
+
+La Partie~I (chapitres~1 à~8) déploie la spécification d'ingénierie complète pour bâtir la Couche~6 et sa constellation de lentilles d'application plurielles dans le respect des exigences linguistiques et culturelles du Québec (\texttt{Loi 101 / Loi 96}, \texttt{Loi 25}) et des ontologies autochtones et territoriales du bassin du Saint-Laurent :
+\begin{itemize}
+    \item \textbf{Chapitre~1} établit l'\textbf{analogie du protocole HTTP/navigateur}, la membrane bilatérale par connecteurs locaux (\texttt{l5\_l6.sock} et \texttt{l6\_l7.sock}), la garde de télémétrie en lecture seule (\texttt{HTTP 405 Method Not Allowed}), la taxonomie thermodynamique séparant \textit{Le Garde-Manger}, \textit{L'Atelier}, \textit{La Boulangerie / Le Foyer}, \textit{Le Studio Forge Scénario Zéro} et \textit{La Lentille de l'Hyperviseur de nœud enveloppant}, le \textbf{contrat du développeur de lentille d'application} en cinq volets et la \textbf{Libération Zero-Stat}.
+    \item \textbf{Chapitre~2} spécifie la \textbf{surface ontologique} (incluant les graphes nommés coexistants pour Tiohtià:ke / \textit{Kanien'kehá:ka} sur l'horizon des Sept Générations, \textit{Mooniyang / Anishinaabeg} et \textit{Nitassinan / Innu}), l'\textbf{invariant métrologique à deux zones} (le foncteur déterministe de localisation SI à la bordure humaine $\mathcal{U}_{\mathrm{loc}} \leftrightarrow \mathrm{SI}_{\mathrm{fixed}}$ convertissant tasses de $250\,\mathrm{mL}$, hydratation~$\%$, mesures impériales de charpente comme le $2{\times}4$ ramené à $38\,000 \times 89\,000\,\mu\mathrm{m}$, $^\circ\mathrm{C}$ et $\mathrm{dBA}$ en entiers SI canoniques 64~bits à virgule fixe \texttt{uJ}, \texttt{mW}, \texttt{mg}, \texttt{mm}, \texttt{mL}, \texttt{mK}, \texttt{cB}, \texttt{ms}, \texttt{bp}), le \textbf{compilateur sociétal descendant ($\Pi_{\mathrm{down}}$)} et le \textbf{décompilateur ascendant de diff sémantique ($\Pi_{\mathrm{up}}^{\mathrm{diff}}$)} couvrant les quatre classes canoniques d'arrêts durs de Couche~4 et Couche~5.
+    \item \textbf{Chapitre~3} formalise la chaîne humaine d'authentification en six étapes, les clés non exportables Web Crypto et \texttt{ATECC608A}, la synchronisation CRDT Automerge locale d'abord en Domaine~A et Domaine~B, et la \textbf{capture locale des besoins sans surveillance} --- démontrant comment \textit{Le Garde-Manger} absorbe les \textbf{détours spontanés de fin de semaine} grâce à des baux de cueillette éphémères à expiration automatique (\texttt{AnonymousAppetiteLeaseV50}), tandis que la \textbf{Boulangerie à double boucle} sépare la gouvernance interne des membres de guilde ($N_s$, où $V_i(t)=1+R_i(t)$) de l'appétit communautaire anonyme ($N_p$).
+    \item \textbf{Chapitre~4} résout l'ergonomie cognitive à haute densité sur des centaines de flux simultanés par atténuation de variété en trois étages et \textbf{coalescence spatiale des rondes domestiques}, et présente le \textbf{catalogue de référence définitif des cinq lentilles} (machines à états complètes, schémas de charge utile JSON-LD et maquettes d'interface pour \textit{Le Garde-Manger}, \textit{L'Atelier} avec progression matérielle Stades~I$\to$II$\to$III, \textit{La Boulangerie / Le Foyer} avec planification $85\%/15\%$ de \textit{montage}, \textit{Le Studio Forge Scénario Zéro} et \textit{La Lentille de l'Hyperviseur de nœud enveloppant}).
+    \item \textbf{Chapitre~5} encadre les modèles de langage locaux optionnels à la périphérie dans une architecture à double bac à sable, détaillant comment des analyseurs locaux contraints par grammaire assistent \texttt{col-commonsd} pour décompiler les \textbf{arrêts durs de contrainte réelle de Niveau~3} de la Couche~4 en \textbf{cartes de diff sémantique} lisibles en français québécois sans API infonuagiques ni seuils hallucinés.
+    \item \textbf{Chapitre~6} décrit la physique des afficheurs thermodynamiques (papier électronique bistable à $0\,\mathrm{mW}$, NFC passif, délestage pour démarrage autonome sur 72~heures en plein hiver québécois), les modalités sans écran, les espaces non médiatisés à coupure matérielle ainsi que les terminaux d'atelier et de foyer conformes WCAG~2.2 niveau~AAA conçus pour la \textbf{Libération Zero-Stat} (boucles d'interaction $<30$~secondes).
+    \item \textbf{Chapitre~7} déploie la surface sémantique à l'échelle de la fédération biorégionale du Saint-Laurent : délibération en Agora, compensation exergétique en entiers purs, compilation ricardienne en quatre étapes de \texttt{Treaty\_CID}, \textbf{Franchisage ouvert («~Le système de service Speedee sans la rente~»)} à travers les \textbf{Trois Bibliothèques souveraines} (\textit{Graphe ontologique}, \textit{Registre d'orchestration} et \textit{Référentiel physique} classé par \texttt{collective:thermodynamicProof} et $\lambda_{\mathrm{ERC}}$) et le filtre de camouflage sémantique banal pour le Cintre de Bois en Couche~7.
+    \item \textbf{Chapitre~8} audite l'implémentation de référence active en C++20 et JavaScript du dépôt (\texttt{core/6\_intent/}, \texttt{col-commonsd}, \texttt{col-gatewayd} et \texttt{companion\_l6.js}), détaille l'expérience de scrutin en Couche~6 pour le \textbf{poids de vote constitutionnel unifié $V_i(t) = B + R_i(t) = 1 + R_i(t)$} et la \textbf{ratification par diff sémantique de la jurisprudence à voie lente}, et fournit la matrice de remédiation des démons v3.2 ainsi que la liste de vérification du développeur.
+\end{itemize}
+
+La Partie~II (chapitres~9 à~14) parcourt ensuite les Vagues horizontales~A à~F à travers l'ensemble des vingt-cinq Scénarios Souverains (\texttt{Scénario Zéro} jusqu'au \texttt{Scénario Oméga}), en montrant comment chaque scénario lie son régime d'appartenance $N_s$, ses lentilles primaires de Couche~6 (incluant \textit{L'Œil Intérieur} au \texttt{Scénario Tau}), son bail de frontière de l'Hyperviseur de nœud enveloppant, sa cascade matérielle BPMN Couche~4 en 3~niveaux et sa progression de flotte matérielle Stades~I$\to$III vers une vie humaine calme et libérée.

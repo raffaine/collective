@@ -1,0 +1,369 @@
+\chapter{Onda B: O Núcleo Metabólico --- Lareira, Fabricação Solar e Logística (\texttt{Gamma}, \texttt{Alpha}, \texttt{Beta})}
+\label{ch:wave-b}
+
+\epigraph{Todo organismo vivo e todo assentamento humano persiste apenas extraindo um fluxo contínuo de exergia solar de baixa entropia, tecendo a matéria por ciclos biogeoquímicos fechados antes de devolver calor degradado ao céu.}{--- \textcite{georgescu1971}}
+
+\section{Metabolismo Termodinâmico do Assentamento}
+\label{sec:wave-b-intro}
+
+Uma vez que a Onda A estabelece a verificação binária autopoiética (\texttt{Zero}), a gênese limpa de hardware e guardiões (\texttt{Tau}) e o ritmo anti-esgotamento do sistema nervoso (\texttt{Sigma}), a \textbf{Onda B} dá vida física ao assentamento ao aposentar, já no Dia~1, cadeias extrativas de supermercados, concessionárias elétricas dependentes de combustíveis fósseis, manufatura de consumo com obsolescência programada e frotas de entrega monopolizadas por plataformas \parencite{odum1971,raworth2017}. A Onda B acopla três cenários de alta densidade em um único motor metabólico fechado: o \textbf{Cenário Gamma} (\textit{A Cozinha Solidária de Seis Pilares e o Solo Vivo}), o \textbf{Cenário Alpha} (\textit{Microgrid Solar, Cascata Exergética e Fab Lab Distribuído}) e o \textbf{Cenário Beta} (\textit{CVRP de Triciclos Elétricos de Carga e Trânsito Biorregional em Cinco Artérias}).
+
+Dentro do \texttt{col-execd}, a Onda B demonstra por que um nó soberano real precisa executar centenas de instâncias concorrentes de fluxos BPMN~2.0 por agrupamento enquanto mantém a carga cognitiva humana calma e sem atropelos \parencite{vanderaalst1998application,weiser1996calm}. Um canteiro agroflorestal não pode ser avançado apenas por temporizadores de relógio de parede; ele integra graus-segundo biológicos fototérmicos. Um caldeirão de caldo em fogo brando não pode sofrer \textit{rollback} como uma linha de banco de dados na nuvem; se a energia oscilar para dentro da zona de perigo bacteriano, o \texttt{col-execd} precisa executar uma saga prospectiva de resgate pela Segunda Lei da Termodinâmica que conserve $10.000\,\mathrm{bp}$ da massa orgânica na bioconversão por insetos ou na compostagem termofílica \parencite{garciamolina1987sagas}. Uma fresadora CNC não pode reivindicar um eixo-árvore se isso deixar sem energia o aquecedor do berçário ou gerar impasse (\textit{deadlock}) com a reserva de troca de bateria de um triciclo elétrico de carga de um nó par \parencite{coffman1971deadlocks}.
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    >=Stealth,
+    node distance=1.2cm and 1.5cm,
+    dombox/.style={draw=black!80, rounded corners=3pt, thick, fill=gray!5, inner sep=7pt, minimum width=4.2cm, minimum height=4.5cm},
+    pill/.style={draw=blue!65!black, rounded corners=2pt, fill=blue!5, font=\scriptsize, align=center, minimum width=3.75cm, inner sep=3.5pt},
+    somp/.style={draw=teal!70!black, rounded corners=2pt, fill=teal!6, font=\scriptsize, align=center, minimum width=3.75cm, inner sep=3.5pt},
+    edgelbl/.style={font=\scriptsize\ttfamily, fill=white, inner sep=1.5pt}
+]
+    % Alpha Box
+    \node[dombox] (alpha) {};
+    \node[anchor=north, font=\footnotesize\bfseries] at ($(alpha.north)+(0,-0.12)$) {Cenário Alpha (Solar \& Fab)};
+    \node[pill] (a1) at ($(alpha.north)+(0,-0.95)$) {MPPT 48V $\mathrm{LiFePO_4}$ \&\\Corte em 5 Níveis \texttt{SoC\_bp}};
+    \node[pill] (a2) at ($(alpha.north)+(0,-2.05)$) {Cascata Térmica de 4 Estágios\\($800\,\mathrm{K} \to 340\,\mathrm{K} \to 315\,\mathrm{K}$)};
+    \node[somp] (a3) at ($(alpha.north)+(0,-3.15)$) {LOTO Lexicográfico CNC/Solda\\\& DAG de BOM Recursiva};
+    \node[pill] (a4) at ($(alpha.north)+(0,-4.05)$) {Saga de Calibração Pós-Uso};
+
+    % Gamma Box
+    \node[dombox, right=1.15cm of alpha] (gamma) {};
+    \node[anchor=north, font=\footnotesize\bfseries] at ($(gamma.north)+(0,-0.12)$) {Cenário Gamma (96+ WFs)};
+    \node[pill] (g1) at ($(gamma.north)+(0,-0.95)$) {Pilar 1--2: GDD Fototérmico,\\Irrigação \texttt{vwc\_bp} \& Galinheiro};
+    \node[pill] (g2) at ($(gamma.north)+(0,-2.05)$) {Pilar 3--4: Autoclave Bigelow $F_0$,\\$\mathrm{mpH} \le 4600$ \& Fermentos 21d};
+    \node[somp] (g3) at ($(gamma.north)+(0,-3.15)$) {Pilar 5: Trava de Alergia BBS+\\\& Marmitas $B_{\mathrm{baseline}}$};
+    \node[pill] (g4) at ($(gamma.north)+(0,-4.05)$) {Pilar 6: BSFL \& Retorno \texttt{Mu}};
+
+    % Beta Box
+    \node[dombox, right=1.15cm of gamma] (beta) {};
+    \node[anchor=north, font=\footnotesize\bfseries] at ($(beta.north)+(0,-0.12)$) {Cenário Beta (5 Artérias)};
+    \node[pill] (b1) at ($(beta.north)+(0,-0.95)$) {Solucionador WASM \texttt{CVRP} Inteiro\\($\eta_{\mathrm{route}} \ge 6000\,\mathrm{bp}$)};
+    \node[pill] (b2) at ($(beta.north)+(0,-2.05)$) {Troca de Bateria 48V em Pátio\\\& Envelopes de Cadeia Fria};
+    \node[somp] (b3) at ($(beta.north)+(0,-3.15)$) {HTLCs BPVP Multi-Salto\\(Rotas \textit{Milk-Run} $A \to B \to C$)};
+    \node[pill] (b4) at ($(beta.north)+(0,-4.05)$) {380V HVDC, RPZ \& Mula DTN};
+
+    % Inter-domain couplings
+    \draw[->, thick, orange!80!black] (a1.east) -- node[edgelbl, above] {exergia} (g1.west);
+    \draw[->, thick, red!75!black] (a2.east) -- node[edgelbl, above] {PEX} (g2.west);
+    \draw[->, thick, blue!75!black] (g3.east) -- node[edgelbl, above] {marmitas} (b2.west);
+    \draw[<->, thick, purple!75!black] (a3.south) to[bend right=18] node[edgelbl, below] {\texttt{YIELD\_UPWARD\_L5} Subordens BOM + \texttt{FreightCourierIntent}} (b3.south);
+\end{tikzpicture}%
+}
+\caption{Coreografia metabólica fechada da Onda B dentro do \texttt{col-execd}, ligando os níveis de exergia solar e BOMs recursivas de máquinas-ferramenta do Cenário Alpha, a rede alimentar de seis pilares do Cenário Gamma e o trânsito CVRP inteiro e as cinco artérias de distribuição do Cenário Beta.}
+\label{fig:wave-b-metabolic-loop}
+\end{figure}
+
+% ==========================================================================
+\section{Cenário Gamma: A Cozinha Solidária de Seis Pilares e o Solo Vivo (\texttt{SCN-GAMMA-KITCH})}
+\label{sec:wave-b-gamma}
+
+O Cenário Gamma unifica o cultivo agroecológico, a criação animal rotacionada, a biossíntese microbiana em aço inoxidável reutilizável, a química culinária inorgânica, a conservação térmica e ácida de alimentos, o refeitório comunitário da Lareira e a recuperação em ciclo fechado de nutrientes por insetos e compostagem sob uma única garantia constitucional: alimento nutritivo é um direito incondicional de pertinência viva ($B_{\mathrm{baseline}}$) ancorado no Anel de Confiança $R_0$, com preço zero por refeição, extração de plataforma igual a zero e fechamento $> 9500\,\mathrm{bp}$ ($95\%$) dos ciclos de fósforo e nitrogênio---enraizado juridicamente na fronteira da Camada~7 paulistana pelo Programa Cozinha Solidária (\texttt{Lei 14.628/2023}), pela \texttt{RDC ANVISA 49/2013} e pela orientação sanitária da \texttt{COVISA-SP}.
+
+\subsection{Coreografia Multi-Fluxo: 96 Fluxos Concorrentes em um Núcleo de Estágio 2}
+
+Para compreender por que o \texttt{col-execd} despeja o estado de domínio para a Camada~3 (\texttt{col-storaged}) indexado por \texttt{(scope\_entity\_id, prop\_hash)} em vez de embutir travas de instância única em código fixo, considere um \textbf{Núcleo de Lareira e Horta Comunitária de Estágio 2} padrão alimentando de 60 a 90 vizinhos em um bairro paulistano (por exemplo, articulado às hortas urbanas da Zona Leste ou de Parelheiros). Em qualquer tique de meio-dia a $10\,\mathrm{Hz}$, o \texttt{col-execd} supervisiona \textbf{96 instâncias concorrentes de fluxos de trabalho do Cenário Gamma} simultaneamente pelos seis pilares---mas guardiões e guardiãs vivenciam apenas de 3 a 5 rondas somáticas calmas e coalescidas espacialmente por turno:
+\begin{enumerate}
+    \item \textbf{Pilar 1 --- Solo Vivo \& Coortes Escalonadas de Cultivares (36 instâncias):}
+    Vinte e oito canteiros elevados escalonados e linhas de estufa parametrizadas via \texttt{fabaceae\_cultivars.jsonld} (feijão-guandu, feijão-carioca, ervilha) e ontologias de raízes, brássicas e PANCs paulistanas como mandioca, taioba e ora-pro-nóbis (\texttt{wf.gamma.cultivar\_cohort}), além de oito blocos de frutificação de cogumelos em serragem pasteurizada de eucalipto manejado (\textit{Pleurotus}, \textit{Lentinula}) reaproveitando lignocelulose dos Cenários Alpha e Eta. Tokens autonômicos monitoram a umidade do solo (\texttt{vwc\_bp}) e o aquecimento hidrônico na zona radicular ($293.150\text{--}298.150\,\mathrm{mK}$), coalescendo o cuidado humano em uma única caminhada matinal pela horta.
+    \item \textbf{Pilar 2 --- Pequena Criação, Polinizadores \& Aquaponia (10 instâncias):}
+    Quatro rastreadores de rotação de piquetes silvipastoris líder-seguidor para galinhas caipiras e cabras em pomares agroflorestais (\texttt{wf.gamma.pasture\_rotation}), dois intertravamentos solares crepusculares de portas de galinheiro (\texttt{wf.gamma.coop\_door\_envelope}), dois laços de biofiltro nitrificante em aquaponia recirculante e dois monitores térmicos de colmeias de abelhas sem ferrão e polinizadores.
+    \item \textbf{Pilar 3 --- Lareira Térmica, Biossíntese \& Química Inorgânica (14 instâncias):}
+    Quatro caldeirões de indução para caldos de ervilha/feijão e caldos de ossos ricos em colágeno cozidos por $86.400.000\,\mathrm{ms}$ ($24\text{ horas}$) (\texttt{wf.gamma.thermal\_hearth}), três autoclaves de pasteurização láctea HTST e enlatamento sob pressão, quatro cubas reutilizáveis de aço inox \texttt{316L} para fermentação de precisão e proteína unicelular oxidante de $\mathrm{H_2}$ a partir de excedente solar (\textit{Cupriavidus necator}), além de três lotes de química culinária inorgânica (cristalização fracionada de sal marinho $\mathrm{NaCl}$/\textit{nigari} $\mathrm{MgCl_2}$ a $1214\text{--}1250\,\mathrm{mg/mL}$ vinda de trocas com o litoral e maceração alcalina de nixtamalização de milho crioulo com $\mathrm{Ca(OH)_2}$ calcinado no forno do Cenário Theta a $363.150\,\mathrm{mK}$ e $\mathrm{pH} \approx 12.400\,\mathrm{mpH}$).
+    \item \textbf{Pilar 4 --- Lacto-Fermentação de 21 Dias \& Maturação em Adega (18 instâncias):}
+    Doze potes cerâmicos anaeróbios escalonados de $1.814.400.000\,\mathrm{ms}$ ($21\text{ dias}$) (\texttt{wf.gamma.lacto\_ferment\_21d}) e seis lotes em câmara subterrânea de maturação de queijos artesanais, \textit{koji} e missô mantidos a $284.150\,\mathrm{mK}$ ($11^\circ\mathrm{C}$) e $8500\,\mathrm{bp}$ de umidade relativa.
+    \item \textbf{Pilar 5 --- Parada Dura de Alergênicos \& Porcionamento Incondicional em Marmitas (10 instâncias):}
+    Dois fluxos familiares em $R_0$ no salão da Lareira e oito bancos de escaninhos refrigerados ($275.150\text{--}277.150\,\mathrm{mK}$) e aquecidos ($\ge 336.150\,\mathrm{mK}$) para marmitas térmicas de inox com chip NFC em $R_1$, atendendo guardiões do turno noturno (\texttt{Chi}) e lares em resguardo pós-parto (\texttt{Delta}).
+    \item \textbf{Pilar 6 --- Bioconversão por BSFL \& Retorno por Compostagem (8 instâncias):}
+    Cinco bandejas de $14\text{ dias}$ de larvas de mosca-soldado-negra (\textit{Hermetia illucens}, \texttt{BSFL}) convertendo aparas vegetais frescas em ração proteica com $4200\,\mathrm{bp}$ para aves e trutas mais \textit{frass} quitinoso para os canteiros, um ciclo de calcinação de hidroxiapatita de cálcio de ossos e cascas de ovo e duas linhas \texttt{CompostRoutingIntent} alimentando os tambores termofílicos do Cenário Mu.
+\end{enumerate}
+
+\subsection{Invariantes SI em Ponto Fixo, Letalidade de Bigelow e Sagas de Resgate}
+
+Resolvendo o Teto de Protótipo n\textsuperscript{o}~3 do Capítulo~8, o \texttt{col-execd} expurga toda ``biologia sombra'' baseada em ponto flutuante e relógio de parede da Camada~4. A maturação fenológica das culturas no Pilar~1 é integrada na Camada~1b/Camada~2 como \textbf{Graus-Segundo de Crescimento} fototérmicos inteiros exatos (\texttt{thermal\_time\_mks}, em milikelvin-segundos acima da linha de base da cultivar $T_{\mathrm{base\_mk}}$) usando um acumulador euclidiano de resto com transporte em 64~bits (\texttt{growth\_sub\_accum}), enquanto as válvulas de irrigação operam autonomamente na Camada~2 sob bandas mortas de Schmitt em \texttt{ActuationEnvelopeV1} arrendado em hardware de 64~bytes ($\mathtt{vwc\_bp} \in [\mathtt{target\_min\_vwc\_bp}, \mathtt{target\_opt\_vwc\_bp}]$). No Pilar~2, a Camada~3 impõe o \textbf{Invariante de Não-Competição Trófica}: $0\,\mathrm{mg}$ de grãos ou leguminosas comestíveis por humanos podem ser alocados a animais sempre que as reservas do assentamento estiverem abaixo de $B_{\mathrm{baseline}} + F_{\mathrm{eco}}$, e os piquetes rotacionados garantem repouso $\Delta t_{\mathrm{rest}} \ge 2.592.000.000\,\mathrm{ms}$ ($30\text{ dias}$).
+
+A segurança alimentar nos Pilares~3, 4 e 5 apoia-se na \textbf{letalidade térmica de Bigelow} em inteiros quadráticos por partes \parencite{bigelow1921thermal}, em portões de acidificação anaeróbia e em intertravamentos criptográficos de conhecimento zero contra alergênicos \parencite{camenisch2004signature}.
+
+\begin{invariant}[Reinício da Zona de Perigo de Bigelow, Acidificação e Parada Dura ZKP de Alergênicos]
+\label{inv:gamma-haccp}
+Seja $T_{\mathrm{core\_mk}}(t)$ a temperatura do recipiente de cocção, pasteurização ou autoclave amostrada a cada $\Delta t = 1000\,\mathrm{ms}$. A liberação culinária e a energização da trava inteligente do escaninho exigem:
+{\footnotesize
+\begin{align}
+    &\text{(Reinício Zona Perigo)} && T_{\mathrm{core\_mk}}(t) \in [277.150,\, 333.150] \;\land\; F_{0,\mathrm{ms}}(t) < F_{0,\mathrm{req}} \implies F_{0,\mathrm{ms}}(t^+) = 0, \label{eq:gamma-reset}\\
+    &\text{(Térmico / Autoclave)} && F_{0,\mathrm{ms}} \ge F_{0,\mathrm{req}} \;\big(\text{HTST } T \ge 345.150\,\mathrm{mK}\text{ / }15\,\mathrm{s};\;\text{aves } \ge 347.150\,\mathrm{mK}\big), \label{eq:gamma-bigelow}\\
+    &\text{(Ácido Botulínico)} && \text{Lote estável em prateleira } \implies \mathrm{pH}_{\mathrm{mph}} \le 4600 \;\lor\; F_{0,\mathrm{retort\_ms}} \ge 180.000, \label{eq:gamma-ph}\\
+    &\text{(Alergênico \& Preço)} && \mathrm{Verify}_{\mathrm{BBS+}}\!\big(\pi_{\mathrm{diet}}, \mathrm{MerkleRoot}_{\mathrm{ingr}}\big) = 1 \;\land\; P_{\mathrm{meal\_price}} = 0. \label{eq:gamma-allergen}
+\end{align}
+}
+Se a permanência acumulada na zona de perigo bacteriano $[277.150, 333.150]\,\mathrm{mK}$ exceder $\Delta t_{\mathrm{dz}} > 7.200.000\,\mathrm{ms}$ ($120\text{ minutos}$) sem satisfazer a Equação~\eqref{eq:gamma-bigelow} ou \eqref{eq:gamma-ph}, um temporizador de fronteira interruptivo do BPMN dispara \texttt{DangerZoneAbort}.
+\end{invariant}
+
+A Equação~\eqref{eq:gamma-reset} elimina o risco sutil de não-reinício no qual um cozimento interrompido pudesse somar intervalos mornos desconexos durante uma queda de energia na zona de perigo. A Equação~\eqref{eq:gamma-allergen} impõe duas garantias constitucionais no escaninho de marmitas térmicas: primeiro, um alergênico incompatível ou exclusão alimentar ética bloqueia matematicamente a liberação da solenoide via prova anônima \texttt{BBS+} sem expor prontuários médicos; segundo, as refeições jamais carregam tokens, descontos dinâmicos de perecibilidade ou racionamento precificado por sobre-estadia. Quando \texttt{DangerZoneAbort} dispara no \textbf{Regime 2} ($t \ge t_{\mathrm{actuate}}$), o \textit{rollback} de nuvem é fisicamente impossível; em seu lugar, o \texttt{col-execd} trava o trinco de consumo humano e executa \texttt{wf.gamma.physical\_salvage\_saga}, conservando $10.000\,\mathrm{bp}$ da massa em miligramas ao encaminhar aparas de pré-preparo não estragadas para as bandejas de BSFL do Pilar~6 e a massa do recipiente comprometida via \texttt{sig:gamma.salvage\_to\_mu} para erradicação termofílica de patógenos no Cenário Mu ($\ge 328.150\,\mathrm{mK}$).
+
+\begin{lstlisting}[language=C++,caption={Integração inteira de letalidade de Bigelow com reinício obrigatório na zona de perigo e parada dura ZKP contra alergênicos.},label={lst:gamma-bigelow-gate}]
+struct alignas(8) GammaVesselSafetyRegisters {
+    uint64_t batch_mass_mg;             // Conserva 10000 bp em refeicao ou resgate Mu
+    uint32_t core_temp_mk;              // 347150 mK = 74 degC; 394150 mK = 121 degC
+    uint32_t accumulated_f0_ms;         // Equivalente de letalidade em milissegundos
+    uint32_t required_f0_ms;            // Meta de reducao de patogenos 7-log / 12-log
+    uint32_t danger_zone_elapsed_ms;    // Tempo acumulado em [277150, 333150] mK
+    uint16_t batch_acidity_mph;         // Trava botulismo exige <= 4600 mpH sem autoclave
+    uint8_t  bbs_allergen_zkp_clear;    // 1 = zero intersecao com exclusoes do receptor
+    uint8_t  salvage_routed_to_mu;      // 1 = trava de consumo travada, enviado ao composto
+};
+
+inline bool StepGammaVesselHaccp1Hz(GammaVesselSafetyRegisters& v, uint32_t rate_f0_ms_per_s) noexcept {
+    if (v.salvage_routed_to_mu != 0u) return false;
+    if (v.core_temp_mk >= 277150u && v.core_temp_mk <= 333150u) {
+        if (v.accumulated_f0_ms < v.required_f0_ms) {
+            v.accumulated_f0_ms = 0u; // Reinicio obrigatorio na queda pre-letalidade!
+        }
+        v.danger_zone_elapsed_ms += 1000u;
+        if (v.danger_zone_elapsed_ms > 7200000u && v.batch_acidity_mph > 4600u) {
+            v.salvage_routed_to_mu = 1u; // Dispara Resgate Fisico Prospectivo Regime 2
+            return false;
+        }
+    } else if (v.core_temp_mk > 333150u) {
+        v.accumulated_f0_ms += rate_f0_ms_per_s;
+    }
+    return (v.accumulated_f0_ms >= v.required_f0_ms) && (v.bbs_allergen_zkp_clear == 1u);
+}
+\end{lstlisting}
+
+\subsection{Contratos Bilaterais de Socket (\texttt{l3\_l4.sock} e \texttt{l4\_l5.sock})}
+
+Para baixo através de \texttt{l3\_l4.sock}, o \texttt{col-execd} lê \texttt{gamma:bed:<id>:thermal\_time\_mks} e \texttt{vwc\_bp}, grava arrendamentos de 64~bytes \texttt{ActuationEnvelopeV1} para irrigação e portas crepusculares de galinheiro, adquire travas lexicográficas em fogões de indução e cubas \texttt{316L}, verifica \texttt{Curtailment\_Surplus\_Flag} ($\mathrm{SoC} \ge 9800\,\mathrm{bp}$) antes de energizar eletrolisadores de proteína solar por $\mathrm{H_2}$ e compensa trocas especiais entre nós (sal marinho/\textit{nigari} do litoral paulista, queijos maturados da serra, \textit{masa} nixtamalizada) sobre \texttt{BCC}s em pares e HTLCs encadeados, mantendo todas as refeições domésticas estritamente não monetizadas. Para cima através de \texttt{l4\_l5.sock}, o \texttt{col-execd} verifica o Limite de Excedente de Exportação $Q_{\mathrm{avail}} = \max(0, Q_{\mathrm{inv}} - F_{\mathrm{eco}} - B_{\mathrm{baseline}})$, aplica os vetos de \texttt{Dietary\_And\_Husbandry\_Charter} do nó (Santuário Vegano, Vegetariano ou Silvipastoril), valida provas anafiláticas \texttt{BBS+} e emite \texttt{YIELD\_UPWARD\_L5} diante de déficits de micronutrientes minerais inorgânicos (\texttt{KI}, $\mathrm{NaCl}$).
+
+\subsection{\emph{A Despensa} vs.\ \emph{A Padaria / Lareira}, a Padaria de Laço Duplo e a Divisão 85/15 de \emph{Montage} (\texttt{D4}, \texttt{D5})}
+\label{sec:gamma-dual-loop-bakery}
+
+Uma contribuição arquitetural central do Conselho Horizon v3.2 (\texttt{D4}, \texttt{D5}) é a separação termodinâmica e constitucional entre o consumo perecível doméstico---\emph{\textbf{A Despensa}}---e a produção culinária comunitária---\emph{\textbf{A Lente de Ofício da Padaria / Lareira}}---servidos pelo Daemon Semântico local da Camada~6 (\texttt{col-commonsd} + \texttt{col-gatewayd}):
+
+\begin{enumerate}
+    \item \textbf{Divisão Termodinâmica Entre \emph{A Despensa} e \emph{A Padaria / Lareira}:}
+    Agrupar a geladeira de uma família e a padaria comunitária do bairro sob uma mesma ``interface genérica de estoque'' oculta duas dinâmicas físicas distintas. \emph{\textbf{A Despensa}} é uma \textbf{Lente de Entropia Biológica Perecível}: ela integra curvas contínuas de deterioração temperatura-tempo de Arrhenius ($T(t)$ em $\mathrm{mK} \cdot \mathrm{ms}$ nas janelas de cadeia fria $275.150\text{--}277.150\,\mathrm{mK}$), acompanha taxas locais de retirada do estoque (\texttt{pantry:drawdownRateMgPerDay}) e resolve o \textbf{Problema do Desvio Espontâneo de Fim de Semana} com vigilância zero. Suponha que quarenta vizinhos na Vila ou na Lapa manifestem preferência ambiente pelo pão rústico de sábado e que uma manhã de sol leve metade deles a pegar uma trilha na Serra da Cantareira ou seguir até Parelheiros de última hora. Sob aplicativos da Camada~7, o sistema ou assa vinte pães desperdiçados ou importuna os moradores com notificações de confirmação na sexta-feira. Na Coletividade, a produção de curto prazo é conduzida por arrendamentos curtos e autoexpiráveis de intenção de retirada na Camada~3 (\texttt{AnonymousAppetiteLeaseV50}, \texttt{lease\_ttl\_ms = 43200000} [$12\text{ horas}$]) emitidos apenas quando as células de carga da prateleira ou geladeira da Camada~2 cruzam seu limiar de reposição. Quando uma moradora parte para a serra, o consumo local na Camada~2 pausa, os arrendamentos não renovados expiram silenciosamente em \texttt{expiry\_hlc\_ms} e \emph{A Despensa} reduz a demanda de saída com \textbf{zero inspeção de agenda, zero rastreamento por GPS e zero alertas incômodos}---enquanto publica automaticamente ofertas de excedente pré-deterioração para vizinhos (\texttt{L3SurplusOffer}) caso folhas ou leite perecíveis se aproximem do teto de TTL de Arrhenius durante a ausência da pessoa.
+
+    \item \textbf{A Arquitetura da Padaria de Laço Duplo ($N_s$ Governança de Ofício vs.\ $N_p$ Demanda Sem Vigilância):}
+    Uma padaria de bairro fracassa se $N_p = 500$ consumidores externos de pão votam sobre a hidratação do fermento natural, horários de pré-aquecimento do forno ou ergonomia de turno, tanto quanto fracassa se $N_s = 5$ padeiras adivinham no escuro a fornada de amanhã \parencite{ostrom1990}. O Cenário Gamma resolve essa tensão por meio de dois laços cibernéticos estritamente desacoplados:
+    \begin{itemize}
+        \item \emph{Laço 1 (Governança dos Membros do Nó, $N_s$):} O peso de voto constitucional $V_i(t) = B + R_i(t) = 1 + R_i(t)$ ($V_{i,\mathrm{bp}}(t) = 10.000 + R_{i,\mathrm{bp}}(t)$) dentro do núcleo \texttt{col-kmsd} da Guilda da Padaria é restrito estritamente aos $N_s$ membros-padeiros ativos daquele nó (\texttt{NodeMemberVoiceStateV50}). Consumidores externos de pão ($N_p$) nunca detêm direito de voto na constituição operacional da padaria (embora todos os moradores colocalizados detenham $B=1$ no \textbf{Hipervisor do Nó Envolvente} da Rua ou Edifício que envolve o espaço para governar acústica de divisória às 03h00 \texttt{max\_acoustic\_cb} e exaustão térmica da chaminé \texttt{max\_thermal\_delta\_mk}).
+        \item \emph{Laço 2 (Demanda Sem Vigilância \& Validação Física, $N_p \to \mathrm{L3} \to \mathrm{L4}$):} Cidadãos registram ritmos alimentares e afinidades de sabor localmente em \emph{A Despensa}; o \texttt{col-kmsd} local remove todos os DIDs pessoais via prova de conhecimento zero de pertinência em anel \texttt{BBS+} \parencite{camenisch2004signature} antes que o \texttt{col-execd} local publique um \texttt{AnonymousAppetiteLeaseV50} de 64~bytes na Camada~3 (\texttt{col-storaged}). O \texttt{col-execd} da padaria funde o mapa meteorológico anônimo de apetite da coorte resultante com medidores físicos de watt-hora do forno na Camada~2 (\texttt{uJ}), sondas de temperatura central (\texttt{mK}) e células de carga de retirada da prateleira (\texttt{mg}).
+    \end{itemize}
+
+    \item \textbf{A Divisão de Agenda de 85\% Itens Básicos Verificados / 15\% \emph{Montage} Composicional:}
+    Para impedir que o casamento de demanda orientado a dados reduza padeiros a despachantes mecânicos de pedidos, o Pilar~I (\texttt{collective:SurfaceAllocationPolicy}) da carta da Lareira do Cenário Gamma particiona os espaços de forno e caldeirão no \texttt{col-execd} em duas faixas constitucionais:
+    \begin{equation}
+    \begin{aligned}
+        \mathtt{hearth:stapleAllocationBp} &= 8.500\,\mathrm{bp}\;(85\%), \\
+        \mathtt{hearth:montageAllocationBp} &= 1.500\,\mathrm{bp}\;(15\%).
+    \end{aligned}
+        \label{eq:gamma-85-15-montage}
+    \end{equation}
+    Oitenta e cinco por cento dos lotes da Camada~4 atendem aos básicos verificados da vizinhança (pão francês crocante de fermentação natural, pão rústico com centeio, marmitas básicas de caldo de ervilha e feijão carioca), enquanto quinze por cento são reservados constitucionalmente para a \textbf{\emph{montage} composicional da Dra.\ Sofia}---experimentos culinários não solicitados, como pães de trigo-sarraceno com missô torrado ou focaccia de alecrim em fermentação selvagem. Ninguém precisou protocolar pedido prévio pelo pão surpresa; as células de carga da prateleira de retirada na Camada~2 e notas anônimas opcionais \texttt{MONTAGE\_TASTE\_FEEDBACK} na Camada~6 informam imediatamente à guilda se o experimento esvaziou a prateleira e merece promoção para uma vaga permanente de item básico na Camada~4.
+\end{enumerate}
+
+A Listagem~\ref{lst:anonymous-appetite-lease-v50} apresenta o contrato binário C++20 ratificado de 64~bytes alinhado a linha de cache (\texttt{AnonymousAppetiteLeaseV50}) compartilhado entre o \texttt{col-execd} e o \texttt{col-storaged}.
+
+\begin{lstlisting}[language=C++,label={lst:anonymous-appetite-lease-v50},caption={Contrato de apetite de coorte na Camada~3 sem vigilância, com 64~bytes e intenção de retirada autoexpirável (\texttt{AnonymousAppetiteLeaseV50}) para a Padaria de Laço Duplo.}]
+namespace collective::l3 {
+
+enum class DemandCommitmentTier : uint8_t {
+    AMBIENT_TASTE_AFFINITY     = 0, // Preferencia sazonal leve (previsao nao vinculante)
+    SHORT_LIVED_PICKUP_LEASE   = 1, // Arrendamento curto da Despensa (autoexpira)
+    MONTAGE_TASTE_FEEDBACK     = 2  // Avaliacao anonima opcional pos-retirada nos 15%
+};
+
+/**
+ * @brief Arrendamento de Apetite de Coorte Sem Vigilancia na Camada 3.
+ *
+ * Limpo de todos os DIDs pessoais pela Camada 5 local (col-kmsd) via ZKP BBS+
+ * antes de cruzar l4_l5.sock -> l3_l4.sock. Estritamente 64 bytes, zero floats.
+ */
+struct alignas(64) AnonymousAppetiteLeaseV50 {
+    uint64_t lease_nonce_hash{0};         // [0..7]   Token PRF nao correlacionavel
+    uint64_t target_need_cid_prefix{0};   // [8..15]  ex.: need:pao_frances / need:caldo_ervilha
+    uint64_t issued_hlc_ms{0};            // [16..23] Carimbo de emissao (HLC ms)
+    uint64_t expiry_hlc_ms{0};            // [24..31] Autoexpira no desvio de fim de semana!
+    uint64_t zk_ring_membership_tag{0};   // [32..39] Verifica vizinho R1 valido sem DID
+    uint32_t requested_mass_mg{0};        // [40..43] Massa solicitada em miligramas
+    uint32_t allergen_exclusion_mask{0};  // [44..47] Mascara de bits para disjuncao BBS+
+    uint16_t taste_affinity_bp{5000};     // [48..49] 0..10000 bp ressonancia de sabor
+    uint16_t target_cohort_zone_id{1};    // [50..51] Agrupamento grosseiro de entrega local
+    DemandCommitmentTier tier{DemandCommitmentTier::SHORT_LIVED_PICKUP_LEASE}; // [52] (1B)
+    uint8_t  auto_throttled_by_detour{0}; // [53]     1 se consumo L2 da Despensa pausou (1B)
+    uint8_t  quality_flags{0x02};         // [54]     0x02=HardwareRoot, 0x01=Simulated (1B)
+    uint8_t  reserved_pad[9]{0};          // [55..63] Preenchimento explicito de cache (9B)
+};
+static_assert(sizeof(AnonymousAppetiteLeaseV50) == 64,
+              "AnonymousAppetiteLeaseV50 must occupy exactly 1 cache line (64 bytes).");
+
+} // namespace collective::l3
+\end{lstlisting}
+
+% ==========================================================================
+\section{Cenário Alpha: Microgrid Solar, Cascata Exergética e Fab Lab Distribuído (\texttt{SCN-ALPHA-FAB})}
+\label{sec:wave-b-alpha}
+
+O Cenário Alpha acopla a espinha dorsal exergética solar e térmica em $48\,\mathrm{V}$ DC do assentamento a uma malha federada multimodal de fabricação e biblioteca de ferramentas (\textit{``Projetar Global, Fabricar Local''}) \parencite{ostrom2010,illich1973}---conectando o barramento interno \texttt{SELV} ($< 60\,\mathrm{V}$ DC) à fronteira da rede \texttt{Enel Distribuição São Paulo} ($127/220\,\mathrm{V}$, $60\,\mathrm{Hz}$, padrões \texttt{ABNT NBR 5410} e \texttt{ABNT NBR 14136}) sob ilhamento homologado pela \texttt{ABNT NBR 16149} e pelo \texttt{PRODIST} da \texttt{ANEEL} (\texttt{Lei 14.300/2022}). Em vez de acumular ferramentas elétricas ociosas em garagens isoladas ou submeter-se ao trabalho assalariado fabril alienado, os nós instalam capacidades complementares de marcenaria, usinagem CNC multieixos e serralheria, extrusão de polímeros, refluxo eletrônico e biocompósitos---retendo um \textbf{Veto Soberano de Projeto} incondicional contra armas, equipamentos de vigilância ou bugigangas descartáveis.
+
+\subsection{Topologia de Fluxo e Encadeamento Recursivo de BOM}
+
+O Cenário Alpha executa três supervisores autonômicos contínuos ao lado de quatro trilhas somáticas de fabricação, reparo e guarda de ferramentas:
+\begin{itemize}
+    \item \textbf{Plano Autonômico:} \texttt{wf.alpha.mppt\_soc\_governor} amostra telemetria de derivação \textit{shunt} de $48.000\,\mathrm{mV}$ em bancos $\mathrm{LiFePO_4}$ (com ventilação térmica dimensionada contra picos de verão paulistanos $> 35^\circ\mathrm{C}$) a $10\,\mathrm{Hz}$ para difundir sinais de admissão em 5~níveis; \texttt{wf.alpha.exergy\_cascade\_router} modula válvulas hidrônicas fazendo descer em cascata o escapamento de alta qualidade de oficinas e fornos ($750.000\text{--}850.000\,\mathrm{mK}$) por pisos radiantes ($330.000\text{--}350.000\,\mathrm{mK}$) e canteiros radiculares de estufas ($305.000\text{--}325.000\,\mathrm{mK}$) até sumidouros no solo ($285.000\,\mathrm{mK}$); e \texttt{wf.alpha.tool\_crib\_charger} monitora baterias acopladas na Biblioteca de Ferramentas do bairro (\texttt{soc\_bp}) e horas acumuladas de operação.
+    \item \textbf{Plano Somático \& Resolução Recursiva de BOM:} Quando \texttt{wf.alpha.recursive\_bom\_dag} ingere um \texttt{ManufacturingOrderIntent} ratificado ou um reparo diagnóstico de ciclo de vida, ele percorre o grafo acíclico dirigido da Lista Funcional de Materiais (\texttt{fBOM}): (1)~subpeças locais geram instâncias filhas na oficina; (2)~subconjuntos faltantes (por exemplo, uma bucha de bronze do Cenário Theta ou uma viga seca de eucalipto manejado ou cumaru do Cenário Eta) emitem \texttt{YIELD\_UPWARD\_L5} sobre \texttt{l4\_l5.sock}, casando anúncios BPVP na \texttt{Loc-RIB} de pares $\mathbf{C}_{\mathrm{prod}} = \langle \mathrm{CID}, \mathcal{E}_{\mathrm{active}}, \mathcal{E}_{\mathrm{feedstock}}, \mathcal{E}_{\mathrm{wear}}, L_{\mathrm{steward}}, \Delta t_{\mathrm{lead}} \rangle$ e encadeando automaticamente em um \texttt{FreightCourierIntent} do Cenário Beta; e (3)~peças-folha irredutíveis indisponíveis em toda a malha (por exemplo, pastilhas MOSFET SiC ou insertos de metal duro) disparam um \texttt{ProcurementIntent} limitado na Camada~7 registrado no \textbf{Cadastro de Dependência Legada} ($D_t = E^{\mathrm{fiat}}_t / E^{\mathrm{in}}_t$) para futura substituição de importações. Fora das rodadas coletivas, \texttt{wf.alpha.personal\_maker\_slot} concede a cidadãos credenciados janelas criativas isoladas nas máquinas em privacidade $R_0$.
+\end{itemize}
+
+\subsection{Corte por \texttt{SoC\_bp} em 5 Níveis, Arrendamentos Lexicográficos, LOTO e Sagas de Calibração}
+
+Para prevenir apagões em cascata no microgrid e impasses multifluxo entre fresadoras CNC compartilhadas, impressoras 3D, soldadoras TIG e carrinhos de carga, o Cenário Alpha impõe corte determinístico de cargas de bateria em 5~níveis pareado a ordenamento lexicográfico total de recursos \parencite{coffman1971deadlocks,liu1973scheduling}.
+
+\begin{invariant}[Admissão por \texttt{SoC\_bp} em 5 Níveis, Arrendamentos Lexicográficos e Segurança LOTO]
+\label{inv:alpha-fab}
+Seja $\mathrm{SoC}_{\mathrm{bp}}(t) \in [0, 10.000]$ o Estado de Carga do banco $\mathrm{LiFePO_4}$ de $48\,\mathrm{V}$ com histerese de reentrada de Schmitt de $+400\,\mathrm{bp}$. O nível de fila $q \in \{1..5\}$ é admitido somente quando $\mathrm{SoC}_{\mathrm{bp}}(t) \ge \Theta_{\mathrm{enter}}(q)$:
+\begin{equation}
+    \Theta_{\mathrm{enter}} = \big\langle \underbrace{0}_{\text{T1: } F_{\mathrm{eco}}/\text{Segurança}},\;
+    \underbrace{2000}_{\text{T2: } B_{\mathrm{baseline}}},\;
+    \underbrace{4000}_{\text{T3: Ajuda Mútua/Reparo}},\;
+    \underbrace{6000}_{\text{T4: Oficina/CNC}},\;
+    \underbrace{8500}_{\text{T5: Fundição/Excedente}} \big\rangle\,\mathrm{bp}.
+    \label{eq:alpha-soc-tiers}
+\end{equation}
+Cada trabalho de fabricação $j$ adquire seus recursos necessários atomicamente em ordem lexicográfica estrita $\prec_{\mathrm{res}}$ dentro do \texttt{col-storaged} com TTL limitado por Relógio Lógico Híbrido $\Delta t_{\mathrm{hlc}}$ \parencite{kulkarni2014logical}:
+{\small
+\begin{equation}
+    \mathtt{0:EXERGY} \;\prec_{\mathrm{res}}\; \mathtt{1:STATION\;(CNC \mid 3D \mid WELDER)} \;\prec_{\mathrm{res}}\; \mathtt{2:HAUL\_TOOL} \;\prec_{\mathrm{res}}\; \mathtt{3:MATERIAL\_LOT}.
+    \label{eq:alpha-lex}
+\end{equation}
+}
+A Camada~2 (\texttt{col-actuated}) energiza o contator físico do eixo-árvore ou da soldadora $\mathbf{\Phi}_m$ se e somente se:
+{\small
+\begin{equation}
+\begin{aligned}
+    \mathbf{\Phi}_m &= \mathtt{LeaseValid} \;\land\; \mathtt{KappaZkpOrSupervised} \;\land\; (\dot{V}_{\mathrm{dust\_ml\_s}} \ge \dot{V}_{\min}) \\
+    &\quad \land\; (L_{\mathrm{perim\_cb}} \le L_{\mathrm{zone\_cb}}) \;\land\; \neg\mathtt{LOTO\_PadlockOpen}.
+\end{aligned}
+    \label{eq:alpha-loto}
+\end{equation}
+}
+\end{invariant}
+
+A Equação~\eqref{eq:alpha-loto} acopla o agendamento digital à segurança funcional física de \textbf{Bloqueio e Etiquetagem (\texttt{LOTO})} conforme a \texttt{NR-12} e \parencite{iec61508}: abrir um cadeado físico de manutenção, interromper uma cortina óptica de luz, perder o vácuo do coletor de pó ou exceder o limite acústico residencial na divisa de \texttt{550 cB} (\texttt{ABNT NBR 10151}) no \texttt{Estágio 1A} derruba o contator Classe-T em hardware em $< 10\,\mathrm{ms}$. Se uma fresa fraturar ou um estol térmico abortar a usinagem no \textbf{Regime 2}, \texttt{wf.alpha.salvage\_and\_recalibrate} encaminha miligramas de liga ou polímero danificados via \texttt{SalvageIntent} para refundição nos Cenários Theta/Mu, reembolsa o custeio em microjoules não gastos ($\mathcal{E}_{\mathrm{fab}} = \int P\,\mathrm{d}t + \sum m_k \epsilon_k + \mathcal{E}_{\mathrm{wear}}$, em que $\mathrm{mW} \times \mathrm{ms} = \mu\mathrm{J}$ exatos) e retém a estação em \texttt{POST\_JOB\_CALIBRATION}---executando checagens automatizadas de batimento e folga por apalpador e enfileirando um \texttt{MaintenanceIntent} caso \texttt{cutter\_wear\_um} exceda a tolerância---antes de liberar \texttt{1:STATION} para o fluxo seguinte.
+
+\subsection{Contratos Bilaterais de Socket (\texttt{l3\_l4.sock} e \texttt{l4\_l5.sock})}
+
+Através de \texttt{l3\_l4.sock}, o \texttt{col-execd} executa aquisições tudo-ou-nada de arrendamentos no RocksDB ordenadas pela Equação~\eqref{eq:alpha-lex}, lê \texttt{alpha:grid:soc\_bp} e \texttt{alpha:crib:tool\_present\_mask}, custodia microjoules de Prova de Trabalho Termodinâmico ($1\,\mathrm{EC} \equiv 3.600.000.000.000\,\mu\mathrm{J}$) e consolida recibos de entrega de sensores em duas fases $\sigma_{\mathrm{delivery}}$ através de \texttt{BCC}s em pares (o compartilhamento doméstico de ferramentas em $R_0$ permanece integralmente não monetizado). Através de \texttt{l4\_l5.sock}, o \texttt{col-execd} verifica conformidade com \texttt{Ratified\_Catalog\_Root}, valida provas \texttt{BBS+} de operadores do Cenário Kappa, emite \texttt{YIELD\_UPWARD\_L5} para subordens de BOM entre nós ou compras-folha na Camada~7 e transmite métricas empíricas de MTBF \texttt{LifecycleDurabilityReport} para cima, de modo que o roteamento evolutivo da Camada~5 eleve projetos de alta longevidade e conduza continuamente $D_t \to 0$.
+
+\subsection{A Lente \emph{A Oficina}, Franquia em Código Aberto, a Cascata de Hardware BPMN em 3 Camadas e a Progressão da Frota em 3 Estágios (\texttt{D5}, \texttt{D7}, \texttt{D8})}
+\label{sec:alpha-franchising-cascade-fleet}
+
+Em contraste direto com \emph{A Despensa} (que integra decaimento biológico contínuo de calendário/Arrhenius para perecíveis), a lente de aplicação da Camada~6 do Cenário Alpha---\emph{\textbf{A Oficina}}---modela \textbf{Ciclos Mecânicos Duráveis Agnósticos ao Calendário} (\texttt{D5}). Pregos, parafusos inox M6/M8, barramentos de torno em ferro fundido e placas controladoras RISC-V não estragam em um fim de semana ensolarado; \emph{A Oficina} rastreia desgaste discreto por ciclos de uso (\texttt{workshop:cumulativeUseMs}, \texttt{workshop:wearIndexBp}), contagens de rotações de eixo-árvore, ciclos de estresse térmico, custódia de empréstimo na ferramenta-teca e intervalos de calibração (\texttt{workshop:calibrationDueUse}), verificando credenciais \texttt{BBS+} de capacidade de trabalho do Cenário Kappa (Pilar~II \texttt{WorkCapabilityMatrix}, permitindo que aprendizes em $R_i(0)=0$ executem preparo Nível-0 ou etapas de usinagem Nível-1 coassinadas por mentores para conquistar o $\Delta R_{i,\mathrm{bp}}$ inicial) antes de energizar os contatores da Camada~2.
+
+Além disso, o Cenário Alpha e o Cenário Beta exemplificam como o \texttt{col-execd} operacionaliza a \textbf{Franquia em Código Aberto (``O Sistema Speedee Sem o Aluguel'', \texttt{D7})} e a transição de maquinário corporativo garimpado para ferramental nativo em especificação aberta (\texttt{D8}):
+
+\begin{enumerate}
+    \item \textbf{Franquia em Código Aberto nas Três Bibliotecas Soberanas:}
+    O \emph{Speedee Service System} do McDonald's e pacotes industriais chave-na-mão provaram o poder operacional de empacotar coreografia de estação, listas de materiais e laços de saneamento e segurança em uma planta repetível---corrompida apenas por monopólios de propriedade intelectual na Camada~7 e extração de \textit{royalties}. A Coletividade armazena modelos comprovados de oficinas, cozinhas e pátios de trânsito através de três repositórios JSON-LD endereçados por conteúdo replicados sobre \texttt{col-storaged} e \texttt{col-meshd}: (i)~\textbf{O Grafo Ontológico} (\texttt{collective:OntologicalArtifactGraph}, definindo caixas Euro ISO $600 \times 400\,\mathrm{mm}$, cubas Gastronorm GN~1/1 e fixadores métricos M6/M8 escolhidos pela minimização do Custo Ecológico de Reposição $\lambda_{\mathrm{ERC}}$ da Camada~3), (ii)~\textbf{O Registro de Orquestração} (\texttt{collective:ParameterizedBpmnTemplate}) e (iii)~\textbf{A Linha de Base Física} (\texttt{collective:ThermodynamicBenchmarkLedger}). Os nós instanciam plantas em quatro modos: \emph{Instanciação Chave-na-Mão}, \emph{Fork Semântico Localizado} (compilação delta \texttt{prov:wasDerivedFrom} via $\Pi_{\mathrm{down}}$), \emph{Classificação Empírica de Linhagem} por meio de registros de lote assinados \texttt{collective:thermodynamicProof} ($\mathrm{uJ/mg}$, pontos-base de refugo, $\lambda_{\mathrm{ERC}}$ e \texttt{observed\_mtbf\_sec}) e \emph{Montage em Campo Aberto} ($15\%$ de capacidade experimental).
+
+    \item \textbf{A Cascata de Adaptação de Hardware BPMN em 3 Camadas na Camada~4 (\texttt{EvaluateBpmnHardwareCascadeV50}):}
+    Quando uma planta chave-na-mão de oficina ou cozinha é instanciada dentro de uma garagem improvisada ou baia cooperativa paulistana com equipamentos não padronizados no Gêmeo Digital da Camada~2, o \texttt{col-execd} resolve a heterogeneidade de hardware deterministicamente em três camadas antes de interromper qualquer processo:
+    \begin{itemize}
+        \item \emph{Camada 1 --- Escalonamento Automático de Parâmetros SI (\texttt{kTier1SiParameterScaled}):} Se a ferramenta local corresponde ao arquétipo funcional em volume menor ou potência elétrica reduzida (por exemplo, uma batedeira de $10.000\,\mathrm{mL}$ ou um aquecedor de $1.800.000\,\mathrm{mW}$ diante de uma tarefa de $20.000\,\mathrm{mL}$ e $7.200.000.000\,\mu\mathrm{J}$), o \texttt{col-execd} preserva o subprocesso intacto, divide o trabalho em $k = \lceil V_{\mathrm{req}} / V_{\mathrm{tool}} \rceil$ sublotes e escala a duração da rampa térmica $\Delta t_{\mathrm{ms}} = E_{\mathrm{uj}} / P_{\mathrm{mw}}$ em unidades SI canônicas de 64~bits.
+        \item \emph{Camada 2 --- Substituição de Macro-Atividade (\texttt{kTier2MacroActivitySpliced}):} Se o escalonamento escalar não conseguir vencer uma lacuna de modalidade (por exemplo, um modelo de fabricação especifica \texttt{process:LaserSeamWeld} em uma carenagem ou uma chapa seladora, e o nó local dispõe apenas de furadeira de bancada CNC com estoque de parafusos M6 ou forno de convecção), o \texttt{col-execd} consulta o Grafo Ontológico em busca de uma equivalência \texttt{collective:functionalEquivalenceClass} verificada e enxerta o subfluxo \textit{Call Activity} BPMN equivalente (\texttt{macro:FlangedM6BoltedJointWithGasket}) sob contratos estritos de interface material.
+        \item \emph{Camada 3 --- Bloqueio Duro por Restrição Real (\texttt{kTier3TrueConstraintHardBlock}):} Somente quando uma lei física intensiva genuína é violada (por exemplo, uma etapa de sinterização exigindo $1.923.150\,\mathrm{mK}$ em um forno de $1.473.150\,\mathrm{mK}$, ou ausência de armazenamento em cadeia fria $\le 277.150\,\mathrm{mK}$), o \texttt{col-execd} trava e emite \texttt{UpwardYieldReasonV50::TRUE\_CONSTRAINT\_HARDWARE\_GAP}, descompilando o déficit SI exato ($\Delta T = 450.000\,\mathrm{mK}$) em um Cartão de Diferença Semântica na Camada~6 enquanto consulta \texttt{col-meshd} / \texttt{col-swarmd} por um arrendamento de capacidade em um vizinho do Anel~$R_1$.
+    \end{itemize}
+
+    \item \textbf{A Progressão da Frota de Hardware em 3 Estágios (Substituindo Árvores Tecnológicas Artificiais de RPG):}
+    Tanto os Nós Gênesis reais de Estágio~1A (partindo da reserva fiduciária inicial $\Phi_0$ de US\$\,20.000 / $\mathrm{R\$}\,100.000$, equivalente a $2.000.000$ de centavos de referência) quanto o Oasis (\texttt{Layer 1b}) rejeitam ``árvores tecnológicas'' sintéticas de RPG. Em vez disso, o maquinário nos Cenários Alpha, Gamma e Beta avança por três estágios termodinâmicos de confiabilidade:
+    \begin{itemize}
+        \item \emph{Estágio~I --- Frota Garimpada da Camada~7 (\texttt{kScavengedLayer7Shimmed}, \texttt{0x04}):} Eletrodomésticos usados comprados na OLX ou em feiras do rolo e ferramentas com travas DRM envolvidas em \textbf{Adaptadores de Adaptação/Gambiarra na Camada~2} (\textit{Shims}, como alicates amperímetros externos, termistores fixados por fita e leitores ópticos de 7~segmentos consumindo energia adicional \texttt{parasitic\_shim\_overhead\_mw} em espera com oscilação de $\pm 1.500\,\mathrm{bp}$). Como placas resinadas seladas ocultam o desgaste interno, ferramentas do Estágio~I sofrem \textbf{Bloqueios Duros Cegos no Meio do Lote} sem aviso (\texttt{unscheduled\_fault\_prob\_bp = 350}), disparando a \textbf{Escalada do Imposto de Adaptação da Camada~7} (\texttt{ScavengedHardwareTributeEvent}, drenando reserva fiduciária escassa $\Phi_t$ e paralisando fluxos por dias à espera de motoboys ou transportadoras externas) e \textbf{Penalidades ERC na Camada~3} (picos de $\lambda_{\mathrm{ERC}}$ pelo descarte de subconjuntos proprietários).
+        \item \emph{Estágio~II --- Frota Híbrida de Direito ao Reparo (\texttt{kRightToRepairHybrid}, \texttt{0x08}):} Guardiões preservam o chassi pesado em ferro fundido ou aço (resgatando sua exergia incorporada \texttt{rescued\_chassis\_embodied\_exergy\_uj}) enquanto substituem a eletrônica proprietária resinada por uma placa controladora aberta ESP32/RISC-V/STM32 de Camada~2 e adaptadores métricos impressos em 3D (incerteza de $\pm 350\,\mathrm{bp}$). Publicar e executar um kit de \textit{retrofit} verificado é gravado via \texttt{ProofOfStewardshipRetrofitRecordV50} como um \textbf{evento de cunhagem de primeira classe de Prova de Guarda ($\Delta V$) na Camada~3 e reputação ($\Delta R_{i,\mathrm{bp}}$) na Camada~5}.
+        \item \emph{Estágio~III --- Frota Coletiva Nativa Open-Spec (\texttt{kNativeOpenSpec}, \texttt{0x02}):} Construída nativamente segundo geometria métrica aberta (\texttt{Regra da Chave Única}: fixadores M6/M8, rolamentos ISO, modularidade Gastronorm/Euro) com sensores internos ancorados em \texttt{ATECC608A} (incerteza de $\pm 50\,\mathrm{bp}$) transmitindo continuamente rotação de motor e desgaste harmônico de rolamentos para a Camada~3. O \texttt{col-execd} detecta degradação de rolamentos $40$ horas de operação antes da falha e agenda uma \textbf{troca métrica preditiva de 5~minutos} fabricada localmente na Bancada da Oficina, zerando o tributo externo à Camada~7 ($D_t \to 0$) e alcançando a \textbf{Libertação Zero-Status}.
+    \end{itemize}
+\end{enumerate}
+
+% ==========================================================================
+\section{Cenário Beta: CVRP de Triciclos Elétricos e Trânsito Biorregional em Cinco Artérias (\texttt{SCN-BETA-TRANS})}
+\label{sec:wave-b-beta}
+
+O Cenário Beta é o sistema circulatório que interliga as Ondas A--F no espaço. Em vez de confinar mobilidade, frete, energia, água e telecomunicações em monopólios corporativos frágeis, o Cenário Beta orquestra \textbf{cinco artérias físicas e digitais de distribuição} sob roteamento termodinâmico unificado: \textbf{Artéria~1} (\textit{Mobilidade Convivial de Passageiros}), \textbf{Artéria~2} (\textit{Frete de Materiais, Ferramentas e Cargas dos Cenários Alpha/Gamma}), \textbf{Artéria~3} (\textit{Exergia $48\,\mathrm{V}$ DC Intranó e $380\,\mathrm{V}$ HVDC Assíncrona Internós}, integrada às regras da \texttt{Enel SP}, \texttt{ABNT NBR 16149}, \texttt{PRODIST} e \texttt{Lei 14.300/2022}), \textbf{Artéria~4} (\textit{Água Potável com Isolamento RPZ/Separação Atmosférica e Outorga \texttt{DAEE-SP}/\texttt{SABESP}, Águas Cinzas em Jardins Filtrantes e Fluidos Térmicos Distritais em PEX-a}) e \textbf{Artéria~5} (\textit{Fibra Óptica OS2, RF Reticulum LoRa/HaLow sob \texttt{ANATEL SCM-Dispensado}, Mulas Veiculares DTN Sneakernet e Compartilhamento WAN na Camada~7 via \texttt{IX.br / PTTMetro São Paulo} com Remoção de DID}) \parencite{fall2003,rekhter2006}.
+
+\subsection{Topologia de Fluxo e Acoplamentos nas Cinco Artérias}
+
+Em cada pátio ou entreposto de bairro (como bases ciclologísticas articuladas à \texttt{CET-SP} no Corredor Leste ou em Parelheiros), o \texttt{col-execd} executa supervisores contínuos de dutos (\texttt{wf.beta.hvdc\_dab\_intertie}, \texttt{wf.beta.hydro\_flume\_balancer}, \texttt{wf.beta.reticulum\_dtn\_sync}) ao lado de despachantes veiculares dinâmicos (\texttt{wf.beta.cvrp\_milk\_run} e \texttt{wf.beta.trajectory\_carpool}). Sempre que o Cenário Alpha conclui um subconjunto para um par, o Cenário Gamma preenche caixas isotérmicas com marmitas, o Cenário Delta prepara baldes matinais de fraldas de pano ou os Cenários Zero/Iota enfileiram acervos CAD e epistêmicos de múltiplos gigabytes, o \texttt{col-execd} consolida cargas de saída, fretes de retorno recíprocos e pacotes sólidos \textbf{DTN sneakernet} em rotas programadas (\textit{milk-runs}) de triciclos elétricos de carga $48\,\mathrm{V}$ e vans elétricas compartilhadas---transportando terabytes de dados offline a custo marginal de exergia próximo de zero enquanto mantém veículos pesados de aço fora de clareiras de convivência e pátios infantis \texttt{No-Transit}.
+
+\subsection{CVRP Inteiro em WASM, Arrendamentos de Troca de Bateria, Cadeia Fria e HTLCs Multi-Salto}
+
+A consolidação de rotas dentro do \texttt{col-execd} executa como um módulo WebAssembly determinístico e livre de ponto flutuante que resolve o \textbf{Problema de Roteamento de Veículos Capacitado em Inteiros (\texttt{CVRP})} por meio de economias paralelas de Clarke-Wright e troca de arestas 2-opt em milímetros exatos (\texttt{mm}), miligramas (\texttt{cargo\_mass\_mg}), mililitros (\texttt{volume\_ml}) e microjoules (\texttt{traction\_uj}). As rotas candidatas precisam satisfazer quatro invariantes:
+\begin{enumerate}
+    \item \textbf{Eficiência Termodinâmica \& Limites de Desvio:} Razão de exergia efetiva entregue $\eta_{\mathrm{route}}(\mathcal{P}) = \lfloor (\mathcal{E}_{\mathrm{eff}} \cdot 10.000) / \mathcal{E}_0 \rfloor \ge 6000\,\mathrm{bp}$ ($60\%$), desvio de carona de passageiros $\le 3000\,\mathrm{bp}$ ($30\%$) e interseção nula com clareiras vetadas pelo BPVP \texttt{No-Transit} ou corredores de nascentes e várzeas protegidas do Alto Tietê.
+    \item \textbf{Arrendamentos de Reserva de Troca de Bateria em Pátio:} Antes de um triciclo elétrico partir em uma perna multi-salto pela bacia ($A \to B \to C$), \texttt{wf.beta.cvrp\_milk\_run} adquire uma reserva lexicográfica limitada por HLC (\texttt{lease:depot:B:batt\_pack}) sobre um conjunto de baterias $\mathrm{LiFePO_4}$ de $48\,\mathrm{V}$ acoplado e verificado em $\mathrm{SoC} \ge 9000\,\mathrm{bp}$ no pátio intermediário $B$, garantindo zero imobilização no meio do trajeto.
+    \item \textbf{Envelopes Térmicos em Trânsito para Cadeia Fria \& Caixas Quentes:} Contêineres inteligentes que transportam laticínios/marmitas do Cenário Gamma ou leite humano pasteurizado e biológicos dos Cenários Chi/Delta carregam envelopes contínuos de termopar da Camada~2 ($[275.150, 277.150]\,\mathrm{mK}$ para cadeia fria ou $\ge 336.150\,\mathrm{mK}$ para marmitas quentes). Qualquer excursão além dos limites térmico-temporais seguros dispara uma \textbf{\texttt{ColdChainBreachSaga} de Regime~2}, travando o trinco alimentar ou clínico no destinatário na chegada e desviando a massa orgânica para BSFL/compostagem enquanto alerta os Cenários Chi/Gamma para redespachar do estoque de reserva.
+    \item \textbf{Entregas HTLC BPVP Multi-Salto \& Plausibilidade de Dutos:} Nos pátios intermediários $A \to B \to C$, a Camada~3 trava Contratos de Bloqueio Temporal com Hash encadeados $\mathrm{HTLC}_i = \langle H(S), \Delta t_i, Q_{\mathrm{uj}}, u_i, v_i \rangle$ com prazos estritamente decrescentes ($\Delta t_{A\to B} > \Delta t_{B\to C} + \Delta t_{\mathrm{margin}}$). O destino $C$ revela a pré-imagem $S$ somente quando sua balança de célula de carga na Camada~2 e o desafio BLE assinam $\sigma_{\mathrm{delivery}}$---liquidando atomicamente $B \leftrightarrow C$ e $A \leftrightarrow B$ e preservando $B_{u\to v} + B_{v\to u} = 0$. Simultaneamente, a Artéria~4 confere o fluxo de água bombeado contra a exergia do motor ($\Delta E_{\mathrm{pump\_uj}} \ge \lfloor \rho g Q_{\mathrm{water}} h_{\mathrm{head}} / \eta_{\mathrm{motor}} \rfloor$) e o isolamento físico RPZ/separação atmosférica ($\Delta h \ge 2 D_{\mathrm{pipe}}$), colocando em quarentena automaticamente sensores de vazão adulterados.
+\end{enumerate}
+
+\begin{lstlisting}[language=C++,caption={Perna CVRP em WASM livre de ponto flutuante, arrendamento de troca de bateria, verificação de cadeia fria e portão HTLC multi-salto no Cenário Beta.},label={lst:beta-cvrp-htlc}]
+struct alignas(8) BetaCvrpAndHtlcLeg {
+    uint64_t payload_mass_mg;           // Deve ser <= max_payload_mg do veiculo
+    uint64_t max_payload_mg;
+    uint64_t traction_energy_uj;        // Trabalho mecanico m*g*dh/eta + m*Crr*d
+    uint64_t effective_delivered_uj;    // Exige eta_route >= 6000 bp (60%)
+    uint32_t upstream_htlc_timeout_ms;  // Delta t_(A->B)
+    uint32_t downstream_htlc_timeout_ms;// Delta t_(B->C); exige margem estrita
+    uint32_t tote_temp_mk;              // Cadeia fria [275150, 277150] mK
+    uint16_t swap_pack_reserved_soc_bp; // Bateria 48V reservada no patio >= 9000 bp
+    uint16_t carpool_detour_bp;         // Desvio de carona <= 3000 bp
+    uint8_t  hits_no_transit_glade;     // 0 = livre; 1 = vetado pelo BPVP da L5
+    uint8_t  cold_chain_required;       // 1 = laticinios / leite materno / carga clinica
+};
+
+[[nodiscard]] constexpr bool ValidateBetaMultiHopDispatch(const BetaCvrpAndHtlcLeg& leg) noexcept {
+    if (leg.hits_no_transit_glade != 0u || leg.payload_mass_mg > leg.max_payload_mg) return false;
+    if (leg.carpool_detour_bp > 3000u || leg.swap_pack_reserved_soc_bp < 9000u) return false;
+    if (leg.upstream_htlc_timeout_ms <= leg.downstream_htlc_timeout_ms + 600000u) return false;
+    const uint64_t total_uj = leg.effective_delivered_uj + leg.traction_energy_uj;
+    if (total_uj == 0ULL || (leg.effective_delivered_uj * 10000ULL) / total_uj < 6000ULL) {
+        return false;
+    }
+    if (leg.cold_chain_required != 0u) {
+        if (leg.tote_temp_mk < 275150u || leg.tote_temp_mk > 277150u) return false;
+    }
+    return true;
+}
+\end{lstlisting}
+
+\subsection{Contratos Bilaterais de Socket (\texttt{l3\_l4.sock} e \texttt{l4\_l5.sock})}
+
+Para baixo através de \texttt{l3\_l4.sock}, o \texttt{col-execd} trava arrendamentos de troca de bateria em pátio, consolida contratos HTLC multi-salto, enfileira CIDs de arquivo IPFS/DTN nos módulos de armazenamento embarcados e comanda transferências em Ponte Ativa Dupla (\textit{Dual-Active-Bridge}, DAB) de $380\,\mathrm{V}$ HVDC isoladas galvanicamente. Crucialmente, a Camada~3 nunca abre sockets WAN diretos: deltas de relógio vetorial CRDT internós e pré-imagens HTLC passam estritamente para baixo do \texttt{col-storaged} sobre \texttt{l3\_l2.sock} até o \texttt{col-meshd} (Reticulum sobre fibra OS2, LoRa SX1262, HaLow ou mula DTN), onde o particionamento prévio $\mathcal{S}_{\mathrm{local}}(u)$ garante risco zero de \textit{split-brain} durante quedas por tempestades convectivas \parencite{shapiro2011crdt}. Para cima através de \texttt{l4\_l5.sock}, o \texttt{col-execd} consulta caminhos \texttt{FIB} BPVP livres de laços filtrados pelos vetos \texttt{No-Transit} e Limites de Excedente de Exportação, enquanto a Camada~7 (\texttt{col-adversaryd}) limpa DIDs internos em enlaces compartilhados WireGuard/Tor e emite guias de remessa intercooperativas não comerciais sob o regime de Transporte Associativo Próprio sem Fins Comerciais e Ato Cooperativo (\texttt{Art.~79 da Lei 5.764/1971} e comodato nos \texttt{Arts.~579 e 627 do Código Civil}).
+
+Ademais, os pátios de bairro de triciclos elétricos e vans de carga do Cenário Beta aproveitam exatamente a mesma \textbf{Franquia em Código Aberto} e \textbf{Progressão da Frota de Hardware em 3 Estágios} (\texttt{D7}, \texttt{D8}) estabelecidas no Cenário Alpha: um novo pátio de quarteirão de Estágio~1B instancia a planta chave-na-mão \emph{Entreposto de Triciclo de Carga \& Troca de Bateria} do Registro de Orquestração, adapta durações de rampa de carregadores via Escalonamento de Parâmetros SI de Camada~1 (\texttt{EvaluateBpmnHardwareCascadeV50}) e realiza o \textit{retrofit} progressivo de bicicletas elétricas comerciais garimpadas de Estágio~I (substituindo módulos BMS proprietários que sofrem travamentos cegos no meio da rota por placas abertas Smart-BMS RISC-V de Estágio~II via \texttt{ProofOfStewardshipRetrofitRecordV50}) antes de graduar para triciclos de carga $48\,\mathrm{V}$ nativos em especificação aberta de Estágio~III usando caixas Euro ISO $600 \times 400\,\mathrm{mm}$ padronizadas em cadeia fria e prateleiras de marmitas Gastronorm GN~1/1---enquanto o Reticulum da Artéria~5 e as mulas veiculares DTN sneakernet propagam pela biorregião as plantas endereçadas por conteúdo das Bibliotecas Soberanas e as classificações de linhagem \texttt{collective:thermodynamicProof}.
+
+% ==========================================================================
+\section{Progressão Convivial de Maturidade da Onda B (\texttt{Estágio 1A} ao \texttt{Estágio 3})}
+\label{sec:wave-b-maturity}
+
+A Onda B escala de forma contínua de uma única horta de quintal, bancada solar de garagem de $400\,\mathrm{W}\text{--}6{,}4\,\mathrm{kW}$ e triciclo elétrico de carga (\texttt{Estágio 1A}) até uma federação agroindustrial e de barcaças/HVDC na bacia hidrográfica (\texttt{Estágio 3}). A Tabela~\ref{tab:wave-b-maturity} sintetiza o escalonamento de concorrência entre estágios, ilustrando como os quadros de token sem estado do \texttt{col-execd} absorvem 96+ fluxos concorrentes do \texttt{Gamma} no \texttt{Estágio 2} e mais de mil fluxos da Onda B no \texttt{Estágio 3} dentro de um envelope de CPU $< 5\,\mathrm{W}$.
+
+\begin{table}[htbp]
+\centering
+\caption{Concorrência de fluxos da Onda B (\texttt{Gamma}, \texttt{Alpha}, \texttt{Beta}) e progressão da topologia física por nó nos estágios de maturidade do assentamento ($10\,\mathrm{Hz}$ \texttt{col-execd}).}
+\label{tab:wave-b-maturity}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}p{2.1cm}p{2.6cm}p{2.8cm}p{2.8cm}p{2.9cm}@{}}
+\toprule
+\textbf{Dimensão} & \textbf{Estágio 1A: Semente} (1 Lote, $R_0\text{--}R_1$) & \textbf{Estágio 1B: Malha} (5--12 Lotes, $R_1\text{--}R_2$) & \textbf{Estágio 2: Carapaça Co-op} (Lei 5.764/71, $R_2\text{--}R_3$) & \textbf{Estágio 3: Campus} (TTC / RPPN, $R_3\text{--}R_5$) \\
+\midrule
+\textbf{Fluxos Ativos da Onda B} & $18\text{--}32$ instâncias ($2\text{--}6$ tokens/tique; $84\%$ autonômico) & $48\text{--}92$ instâncias ($6\text{--}16$ tokens/tique; $86\%$ autonômico) & $135\text{--}280$ instâncias ($16\text{--}48$ tokens/tique; $87\%$ autonômico) & $420\text{--}1.150+$ instâncias ($50\text{--}185$ tokens/tique; $89\%$ autonômico) \\
+\addlinespace[3pt]
+\textbf{\texttt{Gamma} Lareira \& Solo} & $10\text{--}16$ WFs: \emph{Despensa} TTL Arrhenius, ervilha/mandioca, caldo 24h, sopa $R_0$, BSFL & $26\text{--}48$ WFs: \texttt{AnonymousAppetiteLeaseV50} 64B, autoexpiração de fim de semana, marmitas & $90\text{--}145$ WFs (96 nominal): Padaria Laço Duplo ($N_s$ vs.\ $N_p$), 85/15 \emph{montage}, HTST & $240\text{--}580$ WFs: silvipastoril rotacionado, SCP solar $\mathrm{H_2}$, nixtamal/refino de sal \\
+\addlinespace[3pt]
+\textbf{\texttt{Alpha} Solar \& Fab Lab} & $5\text{--}10$ WFs: Estágio~I L7 adaptado OLX (\texttt{0x04}), MPPT $48\,\mathrm{V}$, divisa $\le 550\,\mathrm{cB}$ & $14\text{--}26$ WFs: Cascata BPMN 3 Camadas, Retrofits Estágio~II (\texttt{0x08}, $\Delta R_i$) & $30\text{--}85$ WFs: Lente \emph{Oficina}, LOTO CNC/TIG trifásico, Franquia Aberta & $110\text{--}340$ WFs: Estágio~III Open-Spec (\texttt{0x02}), trocas preditivas 5-min, $D_t \to 0$ \\
+\addlinespace[3pt]
+\textbf{\texttt{Beta} 5 Artérias} & $3\text{--}6$ WFs: triciclo carga $48\,\mathrm{V}$, cisterna pluvial + Alavanca Vermelha, fibra/Wi-Fi local & $8\text{--}18$ WFs: rotas \texttt{CVRP} inteiras em WASM, retrofits Open-BMS, LoRa RNS & $15\text{--}50$ WFs: interconexões $380\,\mathrm{V}$ HVDC DAB (PRODIST), EVs cadeia fria ISO/GN, sincronia Bibliotecas & $70\text{--}230$ WFs: transporte de bacia/barcaças, PEX-a distrital, HTLCs multi-salto \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}

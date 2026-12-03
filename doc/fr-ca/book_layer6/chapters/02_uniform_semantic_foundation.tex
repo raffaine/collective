@@ -1,0 +1,366 @@
+\chapter{La surface ontologique : JSON-LD pluraliste, canonisation, lentilles SHACL et graphes st\oe{}chiométriques}
+\label{ch:semantic-foundation}
+
+\epigraph{Une ontologie est une spécification explicite d'une conceptualisation\ldots{} Lorsque la connaissance d'un domaine est représentée dans un formalisme déclaratif, l'ensemble des objets représentables s'appelle l'univers du discours.}{---\textcite{gruber1993ontology}, \textit{A Translation Approach to Portable Ontology Specifications}}
+
+Au Chapitre~\ref{ch:constellation-membrane}, nous avons établi pourquoi la Couche~6 rejette l'architecture autoritaire d'une unique «~super-application~» monolithique au profit d'une \textbf{Constellation ouverte de lentilles d'application} strictement bornée entre \texttt{l5\_l6.sock} et \texttt{l6\_l7.sock}. Or, une pluralité applicative ouverte soulève immédiatement une question d'ingénierie système : si une ardoise E-Ink lavable de cuisine, un carnet de terrain d'agroécologie hors ligne, un terminal d'ébénisterie en atelier, un studio de traités biorégionaux et un script shell POSIX inventaient chacun des noms de propriétés JSON privés, des conventions d'unités ponctuelles ou des hachages dépendants de l'ordre de sérialisation, la Constellation se fracturerait en un archipel de dialectes incompatibles. Un lot de pois jaunes secs récolté sur la tablette du jardin échouerait à la validation de schéma au chaudron de la cuisine collective ; un traité ricardien rédigé dans une lentille calculerait un identifiant de contenu SHA-256 (\texttt{Treaty\_CID}) distinct lors de sa vérification dans une autre.
+
+La Couche~6 résout cette tension en exposant une \textbf{Surface ontologique polyvalente} sous chaque lentille de la Constellation. Plutôt que de coupler les applications à des contrôleurs d'arrière-plan impératifs ou à des modèles de vue REST fragiles, \texttt{col-commonsd} représente l'ensemble de l'état civique et métabolique du nœud sous forme de graphes autodescriptifs \textbf{W3C JSON-LD~1.1} \parencite{w3c2020jsonld,bernerslee2001semantic}, projetés en vues propres à chaque domaine par \textbf{Cadrage W3C JSON-LD (\texttt{@frame})}, contraints par des formulaires déclaratifs \textbf{Shapes Constraint Language (\texttt{SHACL})} \parencite{w3c2017shacl}, normalisés selon la \textbf{Canonisation JSON RFC~8785 (\texttt{JCS})} \parencite{rfc8785} et la \textbf{Canonisation de jeux de données RDF W3C (\texttt{RDFC-1.0})} \parencite{w3c2024rdfc}, et quantifiés exclusivement en entiers 64~bits à virgule fixe du Système international (\texttt{SI}) ancrés dans \textbf{QUDT} \parencite{qudt2024}. Point crucial : l'uniformité du substrat cryptographique et thermodynamique n'implique jamais la monoculture culturelle à la surface humaine. La Couche~6 prend explicitement en charge les \textbf{ontologies chevauchantes pluralistes}, permettant aux graphes de connaissances agronomiques, d'ingénierie, écologiques et autochtones ancrés dans le territoire de coexister sur un même bassin versant physique sans aplanir le sens vécu en une lisibilité étatique réductrice \parencite{scott1998,costanzachock2020design}.
+
+\section{Harmoniser la surface ontologique et les graphes chevauchants pluralistes}
+\label{sec:pluralistic-ontologies}
+
+\subsection{Diagnostiquer et unifier la dérive des espaces de noms dans \texttt{core/6\_intent/}}
+
+Un audit honnête d'ingénierie des artefacts sémantiques d'amorçage du dépôt sous \texttt{core/6\_intent/} illustre la facilité avec laquelle une dérive d'espaces de noms émerge durant le prototypage initial. À travers les catalogues initiaux de référence, trois racines distinctes d'identifiants de ressources internationalisés (\texttt{IRI}) apparaissaient simultanément :
+\begin{enumerate}
+    \item \texttt{https://collective.network/ontology/v1/} (ainsi que les sous-chemins \texttt{needs/}, \texttt{computational\_models/}) à l'intérieur de \texttt{pea\_to\_soup\_needs.jsonld} et des manifestes \texttt{NodeFacilityBlueprint} ;
+    \item \texttt{https://collective.mesh/ontology/v1\#} (alias \texttt{col:}) à l'intérieur de \texttt{fabaceae\_cultivars.jsonld} ; et
+    \item \texttt{https://w3id.org/collective/agora/v1} à l'intérieur des ébauches d'ordres d'enchère double continue de \texttt{col-commonsd} (\texttt{src/daemons/col-commonsd/main.cpp}).
+\end{enumerate}
+
+Lorsqu'un unique client Web d'amorçage analyse des clés JSON brutes par simple correspondance de chaînes sans développer les mappages \texttt{@context} JSON-LD, une telle divergence d'IRI demeure latente. Dès l'instant où deux Lentilles d'application indépendantes développent et canonisent des quadruplets RDF avant signature matérielle, cependant, \texttt{https://collective.network/ontology/v1/SovereignNeed} et \texttt{https://collective.mesh/ontology/v1\#SovereignNeed} se développent en prédicats non identiques, brisant l'équivalence cryptographique.
+
+La Version~3.1 ratifie donc un espace de noms racine gouverné unique à travers tous les schémas de Couche~6 tout en préservant des alias rétrocompatibles permanents dans des trousses de contexte hors ligne adressées par le contenu :
+\begin{equation}
+    \mathcal{N}_{\mathrm{core}} = \texttt{https://w3id.org/collective/v1/}
+\end{equation}
+Point essentiel : \textbf{aucun démon de Couche~6 ni aucune Lentille d'application n'effectue jamais de déréférencement HTTP en direct d'URL externes à l'exécution}. Récupérer \texttt{https://schema.org/} ou \texttt{https://w3id.org/} sur l'Internet public durant la compilation d'une intention violerait à la fois la souveraineté locale d'abord hors ligne \parencite{kleppmann2019localfirst} et l'hygiène de coupure réseau du VLAN~30. À la place, chaque document de contexte est épinglé dans \texttt{/var/lib/collective/ontologies/} par son identifiant de contenu SHA-256 (\texttt{Context\_CID}) et ratifié par une décision de gouvernance de Couche~5 avant que \texttt{col-commonsd} ne le charge en mémoire.
+
+\begin{table}[htbp]
+\centering
+\caption{Registre gouverné des espaces de noms \texttt{@context} hors ligne unifiant la surface ontologique de Couche~6}
+\label{tab:ch2-namespace-registry}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Préfixe} & \textbf{IRI gouverné canonique} & \textbf{Portée sur la surface ontologique} & \textbf{Alias hérité mappé} \\
+\midrule
+\texttt{col:} & \texttt{https://w3id.org/collective/v1/core\#} & Plans directeurs, flux, capacités, provenance HLC & \texttt{collective.mesh/ontology/v1\#} \\
+\texttt{need:} & \texttt{https://w3id.org/collective/v1/needs\#} & Besoins st\oe{}chiométriques, nomenclatures BOM, sous-produits en boucle fermée & \texttt{collective.network/ontology/v1/needs/} \\
+\texttt{agro:} & \texttt{https://w3id.org/collective/v1/agro\#} & Phénologie des cultivars, VWC du sol, N-P-K, guildes de taillis & \texttt{col:LegumeCultivarSpec} \\
+\texttt{agora:} & \texttt{https://w3id.org/collective/v1/agora\#} & Ordres de compensation d'exergie, \texttt{Treaty\_CID} ricardien & \texttt{w3id.org/collective/agora/v1} \\
+\texttt{nlu:} & \texttt{https://w3id.org/collective/v1/models\#} & Poids de modèles locaux, grammaires GBNF, coût en \texttt{uJ} par jeton & \texttt{.../v1/computational\_models/} \\
+\texttt{qudt:} & \texttt{http://qudt.org/schema/qudt/} & Dimensions physiques et mise à l'échelle SI 64~bits à virgule fixe & Sous-ensemble QUDT v2.1 épinglé hors ligne \\
+\texttt{sh:} & \texttt{http://www.w3.org/ns/shacl\#} & Génération déclarative de formulaires et contraintes aux bornes & Noyau SHACL W3C épinglé hors ligne \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{Graphes chevauchants pluralistes sans aplanissement épistémique}
+
+James C.\ Scott a démontré dans \textit{Seeing Like a State} \parencite{scott1998} que les systèmes administratifs haut-modernistes détruisent la résilience écologique et culturelle lorsqu'ils contraignent des paysages vivants à entrer dans une taxonomie utilitariste unique --- réduisant un bassin versant forestier ancien à des «~pieds-planche de bois d'œuvre marchand~». La Couche~6 prévient la monoculture ontologique en exploitant une propriété fondamentale des graphes nommés RDF \parencite{w3c2020jsonld} : un unique URI de sujet physique (tel qu'une parcelle du bassin versant du Saint-Laurent, un lot de semences patrimoniales ou une érablière et un bosquet de taillis dans le Scénario~\texttt{Eta} des Laurentides ou de l'Estrie) peut être décrit simultanément par plusieurs graphes nommés chevauchants et signés cryptographiquement sans exiger que le vocabulaire d'une communauté écrase celui d'une autre.
+
+Formellement, soit une entité $e$ portant un identifiant de sujet canonique partagé $u_e$. Le dépôt sémantique du nœud $\mathcal{D}$ contient un n-uplet de graphes nommés :
+\begin{equation}
+    \mathcal{D}(u_e) = \bigl\langle G_{\mathrm{thermo}}(u_e),\; G_{\mathrm{gov}}(u_e),\; G_{\mathrm{dialect}}^{(1)}(u_e),\; \dots,\; G_{\mathrm{dialect}}^{(m)}(u_e) \bigr\rangle
+\end{equation}
+Ici, $G_{\mathrm{thermo}}(u_e)$ encode les prédicats st\oe{}chiométriques et de sûreté invariants requis par les Couches~4 et~3 (par exemple, les bornes en millikelvins de la zone racinaire, la teneur volumétrique en eau en points de base ou les millisecondes de maintien de pasteurisation Bigelow), tandis que $G_{\mathrm{dialect}}^{(k)}(u_e)$ encode les classifications biorégionales, autochtones, artisanales ou linguistiques gouvernées par les communautés de pratique des Anneaux de confiance $R_1 \dots R_4$. À Tiohtià:ke / Montréal et à travers le Québec, cette pluralité s'incarne nativement :
+\begin{itemize}
+    \item dans le graphe \textbf{Kanien'kehá:ka / Confédération Haudenosaunee (Tiohtià:ke)}, les clauses d'intendance à long terme s'expriment dans l'horizon des \textbf{Sept Générations} et les principes de la Grande Loi de la Paix (\textit{Kaianere'kó:wa}), harmonisés directement avec les verrous intergénérationnels des Scénarios~\texttt{Eta}, \texttt{Phi} et \texttt{Omega} ;
+    \item dans les graphes \textbf{Anishinaabeg / Algonquins (Mooniyang)} et \textbf{Innu (Nitassinan)}, le fleuve Saint-Laurent (\textit{Kaniatarowanenneh}) et la forêt boréale (érables à sucre, bouleaux jaunes ou merisiers, cèdres blancs, épinettes noires) figurent comme des sujets relationnels vivants régis par la réciprocité plutôt que comme de simples stocks marchands ; et
+    \item dans les lexiques paysans et artisanaux québécois, les indicateurs phénologiques saisonniers (dégel des sucres, dernier gel de la vallée du Richelieu), les interdictions cérémonielles de récolte (\texttt{MotherTreeSanctuaryPolygon} dans le Scénario~\texttt{Eta}) ou les notes de transmission culinaire en français québécois et en langues autochtones coexistent librement.
+\end{itemize}
+Lorsqu'une Lentille Carnet de cultivars restitue $u_e$ pour une gardienne ou un gardien de semences autochtone ou maraîcher, elle cadre $G_{\mathrm{dialect}}^{(k)}(u_e)$ aux côtés de $G_{\mathrm{thermo}}(u_e)$ ; lorsque \texttt{col-commonsd} compile les paramètres vers le bas via \texttt{l5\_l6.sock}, il extrait les invariants exacts de sûreté à virgule fixe tout en préservant intégralement tout prédicat de veto sanctuaire déclaré dans $G_{\mathrm{gov}}(u_e)$.
+
+\section{Hachage canonique, pureté QUDT à virgule fixe, cadrage JSON-LD et lentilles SHACL}
+\label{sec:canonicalization-shacl}
+
+\subsection{Déjouer la dérive de sérialisation et les collisions de délimiteurs}
+
+Dans une Constellation de Lentilles d'application hétérogènes --- applications Web progressives JavaScript exécutées dans des moteurs de navigateur, démons de station C++20 sur terminaux \texttt{x86\_64} récupérés, scripts CLI Rust/Python et microcontrôleurs E-Ink --- deux lentilles rédigeant exactement la même intention sémantique sérialiseront couramment les clés JSON dans des ordres différents ou émettront des variantes d'espacement. Pire encore, la concaténation naïve de chaînes introduit des vulnérabilités cryptographiques classiques de seconde préimage. Dans le prototype d'amorçage de \texttt{col-commonsd} (\texttt{src/daemons/col-commonsd/main.cpp}, lignes~178--187), \texttt{RicardianTreaty::ComputeCID()} concaténait trois chaînes brutes séparées par une barre verticale non échappée :
+\begin{equation*}
+    \mathrm{SHA256}\bigl(\texttt{legal\_prose} \;\|\; \text{«~\texttt{|}~»} \;\|\; \texttt{jsonld\_schema} \;\|\; \text{«~\texttt{|}~»} \;\|\; \texttt{bpmn\_invariants}\bigr) \quad \text{(Ébauche d'amorçage vulnérable)}
+\end{equation*}
+Parce que le délimiteur \texttt{"|"} peut légitimement apparaître à l'intérieur de la prose juridique ou des expressions BPMN sans encadrement de longueur, déplacer des octets de part et d'autre d'une frontière de barre verticale produit des empreintes SHA-256 identiques pour des traités distincts.
+
+La Version~3.1 élimine à la fois la dérive de sérialisation et l'ambiguïté de délimiteur grâce à un protocole de canonisation à deux niveaux jumelé à un encadrement explicite de longueur gros-boutiste (\textit{big-endian}) 64~bits et à des étiquettes de séparation de domaine :
+\begin{enumerate}
+    \item \textbf{Canonisation au niveau du graphe (\texttt{RDFC-1.0}) :} Tout graphe d'intention ou de schéma JSON-LD $G$ est développé contre le registre \texttt{@context} épinglé hors ligne (rejetant toute propriété non mappée via le mode strict \texttt{@vocab: null} afin qu'aucune faute de frappe ne disparaisse silencieusement au développement) et normalisé en N-Quads canoniques par l'algorithme de canonisation de jeux de données RDF W3C (\texttt{RDFC-1.0}, successeur de \texttt{URDNA2015}) \parencite{w3c2024rdfc}. Les identifiants de nœuds anonymes sont réétiquetés de manière déterministe (\texttt{\_:c14n0}, \texttt{\_:c14n1}, $\dots$) uniquement à partir de l'isomorphisme de graphe.
+    \item \textbf{Canonisation d'enveloppe filaire (\texttt{RFC 8785 JCS}) :} Les enveloppes de métadonnées de transport entourant les N-Quads canoniques sont sérialisées strictement selon le schéma de canonisation JSON IETF RFC~8785 \parencite{rfc8785}, imposant l'ordonnancement lexicographique UTF-16 des clés et le formatage déterministe des entiers.
+    \item \textbf{Engagements séparés par domaine et préfixés par la longueur :} Chaque engagement composite préfixe un séparateur de domaine versionné ASCII $\tau \in \{\texttt{"COL-INTENT-V3.1\textbackslash0"}, \texttt{"COL-TREATY-V3.1\textbackslash0"}\}$ suivi des longueurs explicites en octets non signées 64~bits gros-boutistes $\mathrm{BE64}(|x_i|)$ pour chaque charge utile constitutive $x_i$ :
+    \begin{equation}
+        \mathrm{CID}(\tau, x_1, \dots, x_k) = \mathrm{SHA256}\!\left(\tau \;\middle\|\; \big\|_{i=1}^{k} \bigl(\mathrm{BE64}(|x_i|) \,\|\, x_i\bigr)\right)
+        \label{eq:length-prefixed-cid}
+    \end{equation}
+\end{enumerate}
+
+\begin{theorem}[Équivalence sémantique des empreintes dans la Constellation et résistance aux collisions]
+\label{thm:semantic-hash-equivalence}
+Soient $\mathcal{L}_1$ et $\mathcal{L}_2$ deux Lentilles d'application quelconques opérant sur la trousse de contexte hors ligne épinglée $\mathcal{C}$. Pour toute paire de documents JSON-LD $d_1, d_2$ acceptés sous développement strict ($\texttt{@vocab: null}$), $\mathrm{Intent\_CID}(d_1) = \mathrm{Intent\_CID}(d_2)$ si et seulement si $d_1$ et $d_2$ dénotent des jeux de données RDF isomorphes $\mathcal{G}(d_1) \cong \mathcal{G}(d_2)$ (à la résistance aux collisions cryptographiques de SHA-256 près). De plus, pour tout triplet $(P, S, B)$ haché selon l'Équation~\eqref{eq:length-prefixed-cid}, aucun déplacement de frontière d'octets de délimiteur entre $P$, $S$ et $B$ ne peut produire une préimage identique.
+\end{theorem}
+\begin{proof}
+Sous le développement strict JSON-LD~1.1 hors ligne selon $\mathcal{C}$, chaque clé et valeur JSON correspond de façon déterministe à un quadruplet RDF ou s'arrête avec \texttt{ERR\_UNMAPPED\_TERM}. Par complétude et correction de la canonisation W3C \texttt{RDFC-1.0} \parencite{w3c2024rdfc}, la sérialisation en N-Quads canoniques $\mathrm{c14n}(\mathcal{G})$ produit des séquences d'octets UTF-8 identiques si et seulement si $\mathcal{G}(d_1) \cong \mathcal{G}(d_2)$. Pour l'encadrement des frontières, supposons que $(\tau, x_1, \dots, x_k)$ et $(\tau, x'_1, \dots, x'_k)$ produisent le même flux d'octets concaténé dans l'Équation~\eqref{eq:length-prefixed-cid}. La lecture du préfixe de largeur fixe de 16~octets $\tau$ et du premier entier de 8~octets $\mathrm{BE64}(|x_1|) = \mathrm{BE64}(|x'_1|)$ fixe de manière unique $|x_1| = |x'_1|$, et fixe donc la tranche exacte $x_1 = x'_1$. Par récurrence sur $i = 2, \dots, k$, on obtient $x_i = x'_i$ pour tout $i$, ce qui élimine toutes les secondes préimages par déplacement de délimiteur.
+\end{proof}
+
+\subsection{Pureté QUDT en virgule fixe 64~bits : bannir les flottants IEEE-754 à la source}
+
+La canonisation seule ne peut sauver le déterminisme si les schémas admettent des nombres en virgule flottante IEEE-754. Dans \texttt{pea\_to\_soup\_needs.jsonld} (ligne~35), une entrée d'amorçage initiale écrivait \texttt{"quantity": 4.68, "unit": "MJ"}, tandis que \texttt{col-commonsd/main.cpp} (lignes~203, 229--231) stockait \texttt{double max\_exergy\_joules} et \texttt{double price\_joules\_per\_unit}. Entre navigateurs mobiles ARM64 et démons POSIX x86\_64, l'arrondi décimal-vers-binaire et les instructions de multiplication-addition fusionnée divergent de $1\text{--}2\,\mathrm{ULP}$, fracturant à la fois la sérialisation \texttt{RFC 8785} et la compensation du grand livre de Couche~3.
+
+\begin{invariant}[Invariant de schéma sémantique sans flottant]
+\label{inv:zero-float-jsonld}
+Toute quantité physique, thermodynamique, temporelle, acoustique, chimique ou proportionnelle à l'intérieur d'un graphe JSON-LD de Couche~6 DOIT être encodée sous la forme d'un entier exact signé ou non signé sur 64~bits (\texttt{xsd:long} ou \texttt{xsd:unsignedLong}, borné dans $\pm(2^{53}-1)$ lors d'échanges directs avec des moteurs JavaScript sans encapsulage en chaîne \texttt{BigInt}, ou sous forme de chaînes d'entiers décimaux canoniques pour les plages complètes 64~bits de microjoules), jumelé à une unité explicite à virgule fixe mappée à QUDT parmi les treize dimensions canoniques de La Pile Souveraine : \texttt{uJ} ($1\,\mathrm{kWh} = 3\,600\,000\,000\,000\,\mu\mathrm{J}$), \texttt{mW}, \texttt{mV}, \texttt{mK} ($0\,^\circ\mathrm{C} = 273\,150\,\mathrm{mK}$), \texttt{mks}, \texttt{bp} ($10\,000\,\mathrm{bp} = 100\,\%$), \texttt{mg}, \texttt{mL}, \texttt{mm}, \texttt{mpH}, \texttt{ppm}, \texttt{cB} et \texttt{ms}. Tout jeton JSON correspondant à la grammaire lexicale d'une fraction décimale (\texttt{[.eE]}) dans un emplacement numérique est rejeté à l'entrée de \texttt{col-gatewayd} avec \texttt{ERR\_FLOAT\_PROHIBITED}.
+\end{invariant}
+
+\subsection{Fonctionnement des lentilles d'application : cadrage JSON-LD (\texttt{@frame}) et formulaires SHACL déclaratifs}
+
+Comment deux Lentilles d'application complètement différentes projettent-elles exactement le même graphe ontologique sous-jacent en deux interfaces utilisateur ergonomiques distinctes sans écrire de points d'extrémité dédiés côté serveur ? La Couche~6 fournit deux mécanismes W3C complémentaires :
+
+\begin{enumerate}
+    \item \textbf{Projection en lecture par cadrage W3C JSON-LD :} Une Lentille d'application soumet un cadre JSON-LD déclaratif $F_a$ lors de son abonnement à \texttt{col-gatewayd}. Par exemple, la \textit{Lentille Le Foyer \& Le Garde-Manger} cadre les nœuds \texttt{need:SovereignNeed} filtrés par \texttt{need:category: "NOURISHMENT\_R0\_BASELINE"}, intégrant \texttt{need:recipeBom} et les millikelvins de pasteurisation tout en omettant les prédicats N-P-K du sol et d'assemblage d'atelier. À l'inverse, la \textit{Lentille Bioraffinerie Sols \& Compost} cadre exactement le même graphe enraciné à \texttt{need:thermophilic\_compost}, inversant les arêtes de sous-produits \texttt{need:routesTo} pour afficher chaque flux de cuisine et de potager alimentant la cellule de compostage.
+    \item \textbf{Génération de formulaires en écriture par W3C SHACL (\texttt{sh:NodeShape}) :} Chaque type d'intention ratifié porte un \texttt{sh:NodeShape} compagnon spécifiant les classes cibles, les propriétés obligatoires (\texttt{sh:minCount}), les bornes physiques de sûreté à virgule fixe (\texttt{sh:minInclusive}, \texttt{sh:maxInclusive}) et les libellés multilingues lisibles par l'humain. Toute Lentille d'application --- tablette graphique, assistant CLI ou générateur de formulaires papier imprimables conforme aux exigences d'accessibilité linguistique de la \texttt{Loi~101 / Loi~96} --- introspecte directement le \texttt{sh:NodeShape} pour restituer des contrôles de saisie accessibles et des pré-vérifications côté client tandis que \texttt{col-commonsd} applique le même \texttt{sh:NodeShape} à l'entrée.
+\end{enumerate}
+
+\begin{lstlisting}[language=C++,caption={Constructeur canonique de CID préfixé par la longueur et validateur d'emplacement SHACL sans flottant dans \texttt{col-commonsd} (C++20).}]
+#include <array>
+#include <cstdint>
+#include <cstring>
+#include <span>
+#include <string_view>
+
+namespace col::commons::semantic {
+
+struct CanonicalDigest256 {
+    std::array<std::uint8_t, 32> bytes{};
+};
+
+// Ecrit un prefixe de longueur gros-boutiste 64 bits pour eliminer les collisions de decalage.
+inline void AppendLengthPrefixedField(class Sha256Hasher& hasher,
+                                      std::span<const std::uint8_t> payload) noexcept {
+    const std::uint64_t len = static_cast<std::uint64_t>(payload.size());
+    const std::array<std::uint8_t, 8> be_len = {
+        static_cast<std::uint8_t>((len >> 56U) & 0xFFU),
+        static_cast<std::uint8_t>((len >> 48U) & 0xFFU),
+        static_cast<std::uint8_t>((len >> 40U) & 0xFFU),
+        static_cast<std::uint8_t>((len >> 32U) & 0xFFU),
+        static_cast<std::uint8_t>((len >> 24U) & 0xFFU),
+        static_cast<std::uint8_t>((len >> 16U) & 0xFFU),
+        static_cast<std::uint8_t>((len >>  8U) & 0xFFU),
+        static_cast<std::uint8_t>((len >>  0U) & 0xFFU),
+    };
+    hasher.Update(be_len);
+    hasher.Update(payload);
+}
+
+enum class ShaclValidationCode : std::uint8_t {
+    VALID_FIXED_POINT       = 0,
+    ERR_UNMAPPED_TERM       = 1,
+    ERR_FLOAT_PROHIBITED    = 2,
+    ERR_RANGE_OUT_OF_BOUNDS = 3
+};
+
+struct IntegerPropertyConstraint {
+    std::int64_t min_inclusive;
+    std::int64_t max_inclusive;
+};
+
+[[nodiscard]] constexpr ShaclValidationCode ValidateLexicalIntegerSlot(
+    std::string_view raw_json_token,
+    std::int64_t parsed_value,
+    IntegerPropertyConstraint bounds) noexcept {
+    for (const char ch : raw_json_token) {
+        if (ch == '.' || ch == 'e' || ch == 'E') {
+            return ShaclValidationCode::ERR_FLOAT_PROHIBITED;
+        }
+    }
+    if (parsed_value < bounds.min_inclusive || parsed_value > bounds.max_inclusive) {
+        return ShaclValidationCode::ERR_RANGE_OUT_OF_BOUNDS;
+    }
+    return ShaclValidationCode::VALID_FIXED_POINT;
+}
+
+} // namespace col::commons::semantic
+\end{lstlisting}
+
+\section{Graphes orientés acycliques de besoins st\oe{}chiométriques, ontologies de cultivars et plans d'installation multicouches}
+\label{sec:needs-cultivars-blueprints}
+
+Pour voir comment cette surface ontologique modélise la réalité physique et cybernétique d'un milieu de vie habité, examinons les trois familles sémantiques fondatrices dans \texttt{core/6\_intent/}.
+
+\subsection{Graphes de besoins récursifs et boucles trophiques fermées (\texttt{pea\_to\_soup\_needs.jsonld})}
+
+Dans un logiciel classique de commerce électronique ou un PGI municipal, un «~besoin~» est un article de catalogue isolé dont les dépendances écologiques en amont et les flux résiduels en aval sont externalisés. Dans \texttt{core/6\_intent/needs/pea\_to\_soup\_needs.jsonld}, au contraire, chaque \texttt{SovereignNeed} forme un sommet dans un \textbf{graphe st\oe{}chiométrique en boucle fermée} \parencite{georgescu1971} :
+\begin{itemize}
+    \item \textbf{Besoins actifs contre besoins découvrables :} Dix besoins de base portent \texttt{mapping\_status: "MAPPED\_ACTIVE"} (tels que \texttt{need:pea\_soup} --- la soupe aux pois jaunes québécoise ---, \texttt{need:split\_peas}, \texttt{need:mirepoix\_roots}, \texttt{need:bone\_broth}, \texttt{need:pasture\_eggs}, \texttt{need:calcium\_grit}, \texttt{need:thermophilic\_compost} et \texttt{need:pyrolysis\_biochar}), tandis que trois portent \texttt{"UNMAPPED\_CANDIDATE"} (\texttt{DiscoverableNeedCandidate} : boule d'épeautre au levain, choucroute lactofermentée du jardin et tisane séchée camomille-menthe). Lorsqu'une gardienne ou un gardien découvre ou définit un besoin non cartographié dans n'importe quelle Lentille d'application, \texttt{col-commonsd} enregistre la définition sémantique et ouvre une proposition de gouvernance en Couche~5 pour y lier des flux --- sans jamais muter directement la Couche~4.
+    \item \textbf{Nomenclature récursive \texttt{recipe\_bom} et cycles fermés \texttt{byproducts} :} Tandis que l'arbre de dépendance ascendante d'un lot (\texttt{recipe\_bom}) est résoluble de manière acyclique au moment de la planification, ses sous-produits matériels (\texttt{byproducts}) referment délibérément les cycles écologiques ! Le mijotage de \texttt{need:bone\_broth} libère des os épuisés calcinés en \texttt{need:calcium\_grit} ; le grit calcique nourrit les poules en pâturage produisant \texttt{need:pasture\_eggs} et des os de volaille en rotation ; les épluchures de cuisine, coquilles d'\oe{}ufs et fanes de pois épuisées riches en azote ($2\,800\,\mathrm{g}$ par lot) sont acheminés vers \texttt{need:thermophilic\_compost}, qui se combine à \texttt{need:pyrolysis\_biochar} pour régénérer le sol vivant cultivant \texttt{need:split\_peas}.
+    \item \textbf{Étiquetage de phase matérielle et quarantaine de frontière Couche~7 :} Chaque besoin déclare \texttt{matter\_phase} (\texttt{LIQUID}, \texttt{GRANULAR\_PARTICULATE} ou \texttt{DISCRETE\_SOLID}), ce qui permet aux Couches~4 et~6 de regrouper les trajets de transport compatibles (Chapitre~\ref{ch:cognitive-triage}), parallèlement aux drapeaux explicites \texttt{constitutional\_r0\_baseline: true} garantissant zéro frappe de jeton domestique. Les liaisons statutaires de repli héritées (\texttt{l7\_channel\_bindings}) sont ségréguées dans des sous-objets dédiés, consommés uniquement lorsqu'un Demi-tour d'intention ascendant atteint la Couche~7.
+\end{itemize}
+
+\subsection{Paramétrage déclaratif des cultivars (\texttt{fabaceae\_cultivars.jsonld})}
+
+Une marque distinctive d'une conception ontologique saine consiste à séparer la \textit{topologie invariante du processus} des \textit{paramètres déclaratifs du domaine}. Considérons les légumineuses grimpantes et naines dans \texttt{core/6\_intent/cultivars/fabaceae\_cultivars.jsonld}. Les pois à écosser hâtifs rustiques de saison fraîche (\texttt{little\_marvel\_pea}, variété ancestrale de 1908 bien adaptée aux printemps frais du Québec), les grands pois jaunes grimpants (\texttt{alderman\_telephone\_pea}, variété de 1891, hauteur de tuteur de $1\,850\,\mathrm{mm}$), les haricots à rames de saison chaude (\texttt{kentucky\_wonder\_bean}, variété de 1864) et les phénotypes d'essai accélérés (\texttt{chrono\_virtual\_pea}) s'exécutent tous sur \textbf{exactement le même flux de Couche~4} (\texttt{wf:pea\_cultivation}) sans recompiler un seul octet de logique d'automate à états !
+
+Sélectionner un cultivar dans la Lentille Carnet d'agroécologie émet une intention paramétrique sémantique signée qui lie les seuils en millikelvins de la zone racinaire (\texttt{min\_growth\_temp\_mk: 277150} pour les pois hâtifs contre \texttt{285150} pour les haricots à rames), les plages de teneur volumétrique en eau (\texttt{target\_opt\_vwc\_bp}), la fixation atmosphérique de $\mathrm{N}_2$ par rapport au prélèvement N-P-K du sol (\texttt{fixes\_atmospheric\_n2}) et la hauteur de crête du treillis ($900\,\mathrm{mm}$ contre $1\,850\,\mathrm{mm}$). Une fois \texttt{crop\_sown != 0} attesté en Couche~3, le phénotype se verrouille de façon immuable pour le reste du cycle biologique.
+
+\subsection{Plans ontologiques d'installation multicouches (\texttt{NodeFacilityBlueprint})}
+
+Enfin, \texttt{core/6\_intent/blueprints/*.jsonld} démontre comment la surface ontologique coordonne plusieurs couches de La Pile Souveraine à l'intérieur d'un seul document autodescriptif. Chaque \texttt{NodeFacilityBlueprint} (comme \texttt{bp\_gamma\_stage1\_hearth\_and\_garden.jsonld} et \texttt{bp\_zero\_stage1\_homelab\_workstation.jsonld}) réunit quatre sous-graphes orthogonaux et canoniques sous un même \texttt{treatyCid} ratifié :
+\begin{enumerate}
+    \item \texttt{realWorldEngineeringSpec} : Tolérances physiques exactes, maintiens de pasteurisation Bigelow $F_0$ ($\ge 347\,150\,\mathrm{mK}$ pendant $120\,000\,\mathrm{ms}$), portes d'acidité de fermentation ($\le 4\,600\,\mathrm{mpH}$), paliers sanitaires de compostage thermophile conformes au critère québécois \texttt{BNQ~0413-200} / \texttt{MELCCFP} de catégorie~A ($\ge 328\,150\,\mathrm{mK}$, soit $55{,}0\,^\circ\mathrm{C}$ pendant $72\,\mathrm{h}$) et masses à virgule fixe \texttt{billOfMaterials} en milligrammes.
+    \item \texttt{layer5GovernancePolicy} : Liaisons constitutionnelles de la carapace juridique québécoise (telles que le statut de cuisine collective sans but lucratif \texttt{RCCQ / MAPAQ}, \textit{Loi sur les produits alimentaires}, \texttt{RLRQ, c. P-29}, et d'association privée d'entraide sous les \texttt{art.~2186, 2267--2279 C.c.Q.}), règles de capteurs anti-panoptiques (autorisant les sondes PT100 et pH tout en bannissant caméras et microphones), justificatifs BBS+ requis (\texttt{Food\_Safety\_Steward\_L1}) et bornes de surplus $Q_{\mathrm{avail}} = \max(0, Q_{\mathrm{inv}} - F_{\mathrm{eco}} - B_{\mathrm{baseline}})$.
+    \item \texttt{layer4CustomizableWorkflow} : Liaisons d'étapes déterministes, incluant les remontées explicites de Demi-tour d'intention \texttt{L4 -> L5 -> L6 -> L7} lorsque les réserves locales du garde-manger manquent au Jour~1.
+    \item \textbf{Projections spatiales et de fidélité :} Géométrie de boîte englobante, budgets caloriques ergonomiques et profils de fidélité multirésolution (\texttt{MACRO\_ABSTRACTED} pour la planification architecturale, \texttt{MULTI\_STAGE\_SUBSET} pour la chorégraphie domestique quotidienne et \texttt{FULL\_STOICHIOMETRIC\_HIL} pour la vérification matériel dans la boucle).
+\end{enumerate}
+
+\begin{lstlisting}[language=jsonld,caption={Fragment JSON-LD canonique v3.1 harmonisant la st\oe{}chiométrie \texttt{SovereignNeed} avec les unités pures à virgule fixe 64~bits \texttt{uJ}, \texttt{mg}, \texttt{mL} et \texttt{mK}.}]
+{
+  "@context": {
+    "@version": 1.1,
+    "@vocab": null,
+    "col": "https://w3id.org/collective/v1/core#",
+    "need": "https://w3id.org/collective/v1/needs#",
+    "qudt": "http://qudt.org/schema/qudt/"
+  },
+  "@id": "need:pea_soup",
+  "@type": "need:SovereignNeed",
+  "col:title": "Soupe collective aux pois jaunes et mirepoix au bouillon d'os collagenique",
+  "need:mappingStatus": "MAPPED_ACTIVE",
+  "need:category": "NOURISHMENT_R0_BASELINE",
+  "need:constitutionalR0Baseline": true,
+  "need:domesticCareTokenMinting": 0,
+  "need:matterPhase": "LIQUID",
+  "need:standardBatchVolumeMl": 4000,
+  "need:exergyCostMicrojoules": 4680000000000,
+  "need:minPasteurizationTempMk": 347150,
+  "need:minPasteurizationHoldMs": 120000,
+  "need:recipeBom": [
+    { "need:inputNeed": "need:split_peas", "need:massMg": 600000, "need:role": "PRIMARY_LEGUME" },
+    { "need:inputNeed": "need:mirepoix_roots", "need:massMg": 800000, "need:role": "AROMATIC_BASE" },
+    { "need:inputNeed": "need:bone_broth", "need:volumeMl": 1500, "need:role": "COLLAGEN_STOCK" },
+    { "need:inputNeed": "need:node_electricity", "need:energyUj": 4680000000000, "need:role": "INDUCTION_HEAT" }
+  ],
+  "need:byproducts": [
+    { "need:outputItem": "mirepoix_peelings_and_shells", "need:massMg": 180000, "need:routesTo": "need:thermophilic_compost" }
+  ]
+}
+\end{lstlisting}
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    node distance=0.9cm and 1.1cm,
+    box/.style={draw=blue!75!black, rounded corners=3pt, semithick, fill=blue!5, align=center, font=\scriptsize, minimum width=3.6cm, minimum height=1.05cm, inner sep=4pt},
+    canon/.style={draw=teal!80!black, rounded corners=3pt, thick, fill=teal!7, align=center, font=\scriptsize, minimum width=12.2cm, minimum height=1.0cm, inner sep=5pt},
+    cycle/.style={draw=green!60!black, rounded corners=3pt, semithick, fill=green!6, align=center, font=\scriptsize, minimum width=2.7cm, minimum height=0.9cm, inner sep=3pt},
+    arr/.style={-{Stealth[length=2.2mm]}, thick}
+]
+    \node[box] (g1) {\textbf{Graphe thermodynamique $G_{\mathrm{thermo}}$}\\Unités SI 64~bits (\texttt{uJ}, \texttt{mK}, \texttt{bp}, \texttt{mg})\\Bornes SHACL \& phase de transport};
+    \node[box, right=0.55cm of g1] (g2) {\textbf{Graphe de gouvernance $G_{\mathrm{gov}}$}\\\texttt{R0\_BASELINE} (\texttt{0} frappe de jeton)\\Portes BBS+ \& vetos sanctuaires};
+    \node[box, right=0.55cm of g2] (g3) {\textbf{Graphe pluraliste $G_{\mathrm{dialect}}^{(k)}$}\\Lexiques Tiohtià:ke, Mooniyang \& Nitassinan\\Vues de lentille JSON-LD \texttt{@frame}};
+
+    \node[canon, below=0.85cm of g2] (c14n) {
+        \textbf{\texttt{@context} épinglé hors ligne (\texttt{w3id.org/collective/v1/}) + W3C \texttt{RDFC-1.0} \& \texttt{RFC 8785 JCS}}\\[2pt]
+        SHA-256 préfixé par longueur et séparé par domaine $\longrightarrow$ \texttt{Intent\_CID} / \texttt{Treaty\_CID} identiques sur toutes les lentilles
+    };
+
+    \node[cycle, below left=1.0cm and 2.5cm of c14n] (soup) {\textbf{\texttt{need:pea\_soup}}\\\texttt{4000 mL}, \texttt{347150 mK}};
+    \node[cycle, right=0.65cm of soup] (compost) {\textbf{\texttt{need:compost}}\\\texttt{328150 mK}, $72\,\mathrm{h}$};
+    \node[cycle, right=0.65cm of compost] (peas) {\textbf{\texttt{need:split\_peas}}\\\texttt{fabaceae\_cultivars}};
+    \node[cycle, right=0.65cm of peas] (broth) {\textbf{\texttt{need:bone\_broth}}\\ $\leftrightarrow$ \texttt{calcium\_grit}};
+
+    \foreach \g in {g1,g2,g3} {
+        \draw[arr] (\g.south) -- (c14n.north -| \g.south);
+    }
+    \draw[arr] (c14n.south) -- ++(0,-0.35cm) -| (soup.north);
+    \draw[arr] (soup.east) -- node[above, font=\tiny] {épluchures} (compost.west);
+    \draw[arr] (compost.east) -- node[above, font=\tiny] {humus} (peas.west);
+    \draw[arr, bend left=22] (peas.south) to node[below, font=\tiny] {\texttt{recipe\_bom} (\texttt{600000 mg}) / fanes usées retournées au compost} (soup.south);
+    \draw[arr, <->] (peas.east) -- node[above, font=\tiny] {\oe{}ufs/cendre} (broth.west);
+\end{tikzpicture}%
+}
+\caption{Graphes nommés pluralistes normalisés par canonisation hors ligne \texttt{RDFC-1.0} et \texttt{RFC 8785}, et projetés par cadrage JSON-LD vers des Lentilles d'application spécialisées pilotant les cycles en boucle fermée \texttt{SovereignNeed} et \texttt{LegumeCultivarSpec}.}
+\label{fig:ch2-semantic-foundation}
+\end{figure}
+
+\section{La Couche~6 comme compilateur sociétal, décompilateur de diff sémantique et lentille de localisation SI à la bordure humaine}
+\label{sec:societal-compiler-si-localization}
+
+Pourquoi La Pile Souveraine trace-t-elle une frontière informatique aussi nette entre les Couches~4--5 (\texttt{col-execd} et \texttt{col-kmsd}) et la Couche~6 (\texttt{col-commonsd} et les Lentilles d'application) ? Parce que les Couches~4 et~5 sont des moteurs d'exécution cybernétiques formels qui opèrent dans des représentations machine : bytecode WASM sans flottant, structures \texttt{BpmnTokenFrame} de 64~octets, masques binaires de capacités, verrous de ressources lexicographiques et grands livres SI 64~bits à virgule fixe. On n'exige jamais d'un être humain qu'il câble à la main des matrices brutes de capacités de Couche~5 ni des automates à réseaux de Petri de Couche~4. \textbf{La Couche~6 porte $100\,\%$ du fardeau du sens humain} --- agissant comme le \textbf{Compilateur sociétal descendant} ($\Pi_{\mathrm{down}} : \mathrm{L6} \to \mathrm{L5} \to \mathrm{L4}$) et le \textbf{Décompilateur de diff sémantique ascendant} ($\Pi_{\mathrm{up}}^{\mathrm{diff}} : \mathrm{L4} \to \mathrm{L5} \to \mathrm{L6}$).
+
+\subsection{L'invariant métrologique à deux zones et le foncteur de localisation SI à la bordure humaine ($\mathcal{U}_{\mathrm{loc}} \leftrightarrow \mathrm{SI}_{\mathrm{fixed}}$)}
+\label{subsec:si-localization-functor}
+
+Dans l'économie héritée de Couche~7, la fragmentation marchande et des conventions de mesure non coordonnées déclenchent régulièrement des erreurs de conversion d'unités tout en imposant aux artisanes et artisans un calcul mental pénible. Au Québec, la vie quotidienne de chantier et de cuisine mêle nativement le système métrique SI officiel et l'héritage nord-américain de métier : une boulangère pense naturellement en \textbf{pourcentages d'hydratation boulangère} ($78\,\%$ d'hydratation), en \textbf{grammes} ($750\,\mathrm{g}$) ou en \textbf{tasses métriques canadiennes de $250\,\mathrm{mL}$} (\texttt{3~tasses de farine à pain} ou \texttt{1~tasse de bouillon}), un menuisier d'atelier mesure du bois de charpente blanchi de récupération en \textbf{dimensions nominales de chantier} («~un \texttt{2$\times$4}~» dont la section réelle blanchie conforme à \texttt{CSA~O86} vaut $38\,000 \times 89\,000\,\mu\mathrm{m}$, soit $38 \times 89\,\mathrm{mm}$ ou $1{,}50 \times 3{,}50\,\mathrm{po}$), une cuisinière lit la température à c\oe{}ur en \textbf{degrés Celsius} ($74{,}0\,^\circ\mathrm{C}$, ou $165{,}2\,^\circ\mathrm{F}$ sur un vieux thermomètre analogique), et un ingénieur du son spécifie l'isolation d'une cloison en \textbf{décibels pondérés A} ($42{,}0\,\mathrm{dBA}$).
+
+Pour empêcher toute dérive de virgule flottante entre architectures de processeurs (\texttt{x86\_64}, \texttt{aarch64}, \texttt{riscv64}) tout en respectant les idiomes situés du savoir-faire humain, La Pile Souveraine impose l'\textbf{Invariant métrologique à deux zones (\texttt{CCI-6})} :
+\begin{enumerate}
+    \item \textbf{Zone~1 --- Le noyau métrologique SI canonique 64~bits à virgule fixe (Couches 2, 3 et 4) :} En interne, chaque paquet filaire, entrée du grand livre RocksDB et prédicat de garde BPMN s'exécute exclusivement dans un unique noyau métrologique SI entier signé sur 64~bits (\texttt{int64\_t}, \texttt{floating\_point\_opcodes == 0}). En particulier, l'énergie et l'exergie sont stockées strictement en \textbf{microjoules} (\texttt{uJ}, où $1\,\mathrm{J} = 10^6\,\mu\mathrm{J}$ et $1\,\mathrm{MJ} = 10^{12}\,\mu\mathrm{J}$, prévenant l'erreur d'échelle $10^9\,\mu\mathrm{J} = 1\,\mathrm{kJ}$).
+    \item \textbf{Zone~2 --- Le foncteur de localisation SI à la bordure humaine en Couche~6 ($\mathcal{U}_{\mathrm{loc}} \leftrightarrow \mathrm{SI}_{\mathrm{fixed}}$) :} Les Lentilles d'application acceptent des expressions culturelles, artisanales ou régionales à la bordure de saisie humaine et les convertissent de façon déterministe en entiers SI canoniques 64~bits à virgule fixe \emph{avant} la Relecture déterministe de phase~4 et la signature matérielle. Point décisif : la Relecture déterministe de phase~4 affiche \textbf{à la fois} l'expression humaine localisée et l'engagement entier SI canonique exact :
+    \begin{center}
+    \small\texttt{"Maintenir temp. a coeur >= 74,0 deg C (165,2 deg F / 347 150 mK) pendant 120 s (120 000 ms)"}
+    \end{center}
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\caption{L'invariant métrologique à deux zones : noyau SI canonique 64~bits à virgule fixe L2--L4 contre localisation à la bordure humaine en Couche~6}
+\label{tab:ch2-two-zone-metrology}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llllp{4.8cm}@{}}
+\toprule
+\textbf{Grandeur physique} & \textbf{Type filaire L2--L4} & \textbf{Unité de base SI canonique} & \textbf{Valeur canonique L2--L4} & \textbf{Localisation de bordure Couche~6 \& relecture} \\
+\midrule
+Énergie / Exergie & \texttt{int64\_t} & Microjoules (\texttt{uJ}, $10^{-6}\,\mathrm{J}$) & \texttt{4'680'000'000'000 uJ} & \texttt{4,68 MJ} ou \texttt{1,30 kWh} ($1\,\mathrm{MJ} = 10^{12}\,\mu\mathrm{J}$) \\
+Puissance & \texttt{int64\_t} & Milliwatts (\texttt{mW}, $10^{-3}\,\mathrm{W}$) & \texttt{2'200'000 mW} & \texttt{2,20 kW} appel continu au disjoncteur (\texttt{Hydro-Québec}) \\
+Masse & \texttt{int64\_t} & Milligrammes (\texttt{mg}, $10^{-6}\,\mathrm{kg}$) / \texttt{ug} & \texttt{750'000 mg} & \texttt{750 g} ou \texttt{3 tasses de farine à pain} (densité $250\,\mathrm{g/tasse}$) \\
+Longueur / Géométrie & \texttt{int64\_t} & Millimètres (\texttt{mm}) / Micromètres (\texttt{um}) & \texttt{38'000 x 89'000 um} (\texttt{38 mm}) & \texttt{38 $\times$ 89 mm} («~2$\times$4~» blanchi \texttt{CSA O86} ; épaisseur \texttt{1,50 po} / \texttt{38\,100 um}) \\
+Volume & \texttt{int64\_t} & Millilitres (\texttt{mL}) / Microlitres (\texttt{uL}) & \texttt{250'000 uL} (\texttt{250 mL}) & \texttt{250 mL} ou \texttt{1 tasse métrique canadienne de bouillon} \\
+Température & \texttt{int64\_t} & Millikelvins (\texttt{mK}, $10^{-3}\,\mathrm{K}$) & \texttt{347'150 mK} & \texttt{74,0 deg C} (ou \texttt{165,2 deg F}) plancher de pasteurisation \\
+Niveau acoustique & \texttt{int64\_t} & Centibels (\texttt{cB}, $10^{-1}\,\mathrm{dB}$) & \texttt{420 cB} (ou \texttt{4'200 mcB}) & \texttt{42,0 dBA} plafond acoustique de frontière de cloison \\
+Temps / Durée & \texttt{int64\_t} & Millisecondes (\texttt{ms}, $10^{-3}\,\mathrm{s}$) / \texttt{us} & \texttt{2'700'000 ms} & \texttt{45 min 00 s} durée de maintien thermique \\
+Ratios / Voix & \texttt{int64\_t} & Points de base (\texttt{bp}, $10^{-4}$) & \texttt{7'800 bp} / \texttt{10'000 bp} & \texttt{78,00\,\%} hydratation de pâte / \texttt{1,0000 B} plancher civique \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{Pourquoi la fragmentation marchande se dissout en convergence modulaire SI ($\lambda_{\mathrm{ERC}}$)}
+
+Sur les marchés de Couche~7, les fabricants multiplient quinze traîneaux de batteries incompatibles, des bacs de plastique aux dimensions propriétaires et des têtes de vis exclusives afin d'ériger des coûts de changement et des rentes sur les pièces de rechange tout en externalisant la mise au rebut sur la biosphère. Dans La Pile Souveraine, la Couche~3 (\texttt{col-storaged}) tarifie le \textbf{Coût de remplacement écologique ($\lambda_{\mathrm{ERC}}$)} de chaque composant sur l'ensemble de son cycle de vie du berceau au berceau en microjoules (\texttt{uJ}) :
+\begin{equation}
+    \lambda_{\mathrm{ERC}}(c) = E_{\mathrm{embodied}}(c) + E_{\mathrm{transport}}(c) + \frac{E_{\mathrm{retooling\_amortized}}(c)}{N_{\mathrm{reuse\_cycles}}(c)} - E_{\mathrm{recoverable\_stock}}(c)
+    \label{eq:ch2-erc-convergence}
+\end{equation}
+Un contenant propriétaire sur mesure présentant un faible nombre de réutilisations $N_{\mathrm{reuse\_cycles}}$ supporte un $\lambda_{\mathrm{ERC}}$ élevé par cycle, tandis qu'un standard modulaire ouvert --- un \textbf{bac Gastronorm GN~1/1 en acier inoxydable ($530 \times 325\,\mathrm{mm}$)}, un \textbf{Euro-bac ISO $600 \times 400\,\mathrm{mm}$} ou une \textbf{vis à tête creuse métrique ISO \texttt{M6} / \texttt{M8}} --- s'ajuste aux fours, aux triporteurs-cargos hivernaux et aux gabarits d'atelier à travers les vingt-cinq scénarios avec $N_{\mathrm{reuse\_cycles}} \to 10^4$. Parce que le solveur de flux de Couche~4 minimise $\sum (E_{\mathrm{direct}} + \lambda_{\mathrm{ERC}})$ et que le navigateur de bibliothèques de Couche~6 classe les lignées de plans directeurs selon leur $\lambda_{\mathrm{ERC}}$ empirique, les communautés convergent volontairement vers les bacs Gastronorm, les caisses ISO et la visserie M6/M8 par descente de gradient thermodynamique sans bureaucratie centrale de normalisation.
+
+\subsection{Le compilateur sociétal descendant ($\Pi_{\mathrm{down}}$) et le décompilateur de diff sémantique ascendant ($\Pi_{\mathrm{up}}^{\mathrm{diff}}$)}
+\label{subsec:compiler-decompiler}
+
+Lorsqu'une gardienne ou un gardien rédige une intention ou adapte un plan de franchise local (par exemple, bifurquer un menu clé en main de foyer pour ajuster la garniture ou modifier les heures de calme dans un Nœud enveloppant), \texttt{col-commonsd} exécute une \textbf{Recompilation par delta ($\Pi_{\mathrm{down}}$)} : il calcule le diff structurel d'AST par rapport à \texttt{prov:wasDerivedFrom} (\texttt{parentBlueprintCid}) et compile uniquement le delta ratifié vers le bas en un \texttt{PolicyBundle\_CID} de Couche~5 (sur \texttt{l5\_l6.sock}) et des liaisons paramétriques \texttt{workflow\_def\_cid} de Couche~4 (sur \texttt{l4\_l5.sock}), tout en maintenant intacts les verrouillages vérifiés d'assainissement Bigelow $F_0$ et de cadenassage LOTO (\texttt{CNESST / CSA~Z460}).
+
+À l'inverse, lorsqu'un flux de Couche~4 rencontre une hétérogénéité matérielle, \texttt{col-execd} évalue d'abord sa \textbf{Cascade d'adaptation matérielle BPMN à 3~niveaux (\texttt{CCI-5})} :
+\begin{enumerate}
+    \item \textbf{Niveau~1 --- Mise à l'échelle automatique des paramètres SI :} Si un pétrin ou un élément chauffant local correspond à l'archétype du plan directeur à un volume plus petit ($10\,000\,\mathrm{mL}$ contre $20\,000\,\mathrm{mL}$) ou à une puissance moindre ($1\,800\,000\,\mathrm{mW}$ contre $2\,400\,000\,\mathrm{mW}$), la Couche~4 fractionne automatiquement le lot ($2 \times 10\,\mathrm{kg}$) et intègre la durée de montée thermique ($\Delta t_{\mathrm{ms}} = E_{\mathrm{uJ}} / P_{\mathrm{mW}}$) avec zéro interruption humaine.
+    \item \textbf{Niveau~2 --- Substitution de macro-activité :} Si la mise à l'échelle scalaire ne peut combler une différence d'outillage (par exemple, un gabarit demande \texttt{process:LaserSeamWeld} alors que l'atelier dispose d'une perceuse à colonne et de visserie métrique), la Couche~4 interroge le Graphe ontologique pour trouver des correspondances \texttt{collective:functionalEquivalenceClass} et insère \texttt{macro:FlangedM6BoltedJointWithGasket} à la place du sous-flux de soudure.
+    \item \textbf{Niveau~3 --- Arrêt dur de contrainte réelle :} C'est uniquement lorsque ni la mise à l'échelle ni la macro-substitution ne peuvent satisfaire une loi physique ou un plancher de sécurité (par exemple, absence de chambre froide sous $277\,150\,\mathrm{mK}$ / $4{,}0\,^\circ\mathrm{C}$) que la Couche~4 s'arrête et émet un paquet structuré \texttt{UpwardYieldPacketV31} à travers la Couche~5 vers la Couche~6.
+\end{enumerate}
+
+Dès réception d'une remontée irrésoluble provenant de la Couche~5 via \texttt{l5\_l6.sock}, \texttt{col-commonsd} exécute la \textbf{Décompilation ascendante de diff sémantique ($\Pi_{\mathrm{up}}^{\mathrm{diff}}$)} --- traduisant les hachages bruts de registres machine et les indices de bytecode en une \textbf{Carte de diff sémantique de Couche~6} en langage clair à travers les quatre classes canoniques d'arrêt dur du Tableau~\ref{tab:ch2-semantic-diff-classes}.
+
+\begin{table}[htbp]
+\centering
+\caption{Les quatre classes canoniques d'arrêt dur décompilées par \texttt{col-commonsd} en Cartes de diff sémantique de Couche~6}
+\label{tab:ch2-semantic-diff-classes}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llp{4.1cm}p{5.5cm}@{}}
+\toprule
+\textbf{Classe d'arrêt dur} & \textbf{Opcode de remontée L4/L5} & \textbf{Déclencheur cybernétique sous-jacent} & \textbf{Carte de diff sémantique de Couche~6 affichée dans la lentille} \\
+\midrule
+\textbf{1. Dérive du substrat} & \texttt{SUBSTRATE\_DRIFT\_ADAPTER\_REQUIRED} & La révision matérielle L2 \texttt{0x04} émet une trame diélectrique 24~bits hors de l'ABI WASM stationnaire \texttt{v1.2}. & \textit{«~Dérive matérielle sur Sonde de sol n\textsuperscript{o}~2 : la nouvelle carte ESP32-S3 émet une trame 24~bits incompatible avec \texttt{wf:pea\_cultivation v1.2}. [Ouvrir un RFC Scénario Zéro pour bâtir \& ratifier l'adaptateur L2->L4] ou [Observation manuelle].~»} \\
+\addlinespace[3pt]
+\textbf{2. Conflit de bail d'enveloppe} & \texttt{ENVELOPE\_LEASE\_CONTENTION} & L'Établi d'atelier demande un bail de broche de $750\,\mathrm{cB}$ ($75\,\mathrm{dBA}$) alors que l'Enveloppe du triplex détient un bail calme Studio de $420\,\mathrm{cB}$ ($42\,\mathrm{dBA}$). & \textit{«~Conflit de frontière acoustique dans l'Enveloppe du triplex : l'usinage CNC d'atelier ($75\,\mathrm{dBA}$) dépasse le plafond de $42\,\mathrm{dBA}$ pendant le bail d'enregistrement du Studio solo (38~min restantes). [Mettre la CNC en file pour 14~h~00], [Attester caisson fermé ($-35\,\mathrm{dBA}$)], ou [Demander une dérogation].~»} \\
+\addlinespace[3pt]
+\textbf{3. Conflit de Voie lente non cartographié} & \texttt{UNMAPPED\_POLICY\_CONFLICT} & Deux flux de niveau~4 demandent le polygone de ruelle verte ou cour intérieure du samedi 10~h~00 sans précédent préalable. & \textit{«~Contention non cartographiée de la ruelle/cour (scrutin de précédent Voie lente) : le Défournement du four à céramique et la Répétition de théâtre de marionnettes demandent tous deux le bail du samedi 10~h~00. Ratifier une résolution compile un précédent permanent de Couche~4 afin que vous ne votiez plus jamais sur ce cas.~»} \\
+\addlinespace[3pt]
+\textbf{4. Arrêt dur de contrainte réelle} & \texttt{TRUE\_CONSTRAINT\_HARDWARE\_GAP} & Le gabarit de cuisine clé en main exige une chaîne du froid $\le 277\,150\,\mathrm{mK}$ ($4{,}0\,^\circ\mathrm{C}$) ; le Jumeau L2 n'a que $291\,150\,\mathrm{mK}$ ($18{,}0\,^\circ\mathrm{C}$). & \textit{«~Plan directeur interrompu --- Contrainte manquante de chaîne du froid : exige $\ge 120\,\mathrm{L}$ à $\le 4{,}0\,^\circ\mathrm{C}$ ($277\,150\,\mathrm{mK}$). Le Jumeau local indique $18{,}0\,^\circ\mathrm{C}$ min. [Lier le bail chambre froide/caveau d'un voisin $R_1$], [Rétrofiter le refroidisseur], ou [Bifurquer vers un menu de pois et haricots secs].~»} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+La Figure~\ref{fig:ch2-semantic-foundation} illustre pourquoi la Surface ontologique polyvalente, jumelée au Foncteur de localisation SI à la bordure humaine et au Compilateur/Décompilateur sociétal, libère la Couche~6 de l'enfermement dans une application unique. Pourtant, avant qu'un \texttt{Intent\_CID} canonique ou qu'un bail anonyme d'appétit puisse traverser \texttt{l5\_l6.sock} pour engager des ressources ou ratifier un précédent de Voie lente, la Couche~6 doit prouver qu'un être humain vivant a consciemment rédigé, relu et signé cet engagement sans soumettre les citoyennes et citoyens à un pistage panoptique de leur consommation. Cette cérémonie fait l'objet du Chapitre~\ref{ch:authorship-crdt}.

@@ -1,0 +1,517 @@
+\chapter{Oasis (\texttt{Couche 1b}) en pratique~: percées opérationnelles, audit du Conseil des spécialistes et évolution}
+\label{ch:oasis-council}
+
+\epigraph{«~Un modèle de simulation n'est pas une boule de cristal destinée à prédire l'avenir exact d'une maison habitée~; c'est un laboratoire isolé du monde réel où les défauts structurels échouent sans danger dans le silicium avant de jamais toucher la terre, le bois ou la chair.~»}{--- Adapté de Jay W.\ Forrester, \emph{Industrial Dynamics} \parencite{forrester1961}, et Michael Grieves \parencite{grieves2014digital}}
+
+Les spécifications architecturales de moteurs de flux déterministes semblent couramment étanches sur papier tout en dissimulant de subtils décalages d'unités, des interblocages d'ordre de verrous ou des bogues thermodynamiques à cerveau divisé qui n'apparaissent qu'une fois couplés à la dynamique physique continue \parencite{meadows2008,astrom2008feedback}. Or, tester du code octogonal d'orchestration non vérifié directement sur le bus de batterie $48\,\mathrm{V}$, les collecteurs d'irrigation ou les marmites de pasteurisation d'un foyer habité violerait tous les principes de l'ingénierie de sûreté critique \parencite{iec61508}. Pour franchir le gouffre entre vérification formelle statique et actionnement physique, la Pile Souveraine couple le plan matériel réel (\texttt{Couche 1a}) à un laboratoire voxel et physique en virgule fixe \emph{in silico}~: \textbf{Oasis (\texttt{Couche 1b})}, instancié sur la parcelle de référence canonique dite \textbf{Lot~402} (modélisée comme un duplex de ruelle verte montréalaise ou un lot périurbain boréal).
+
+Ce chapitre de clôture de la Partie~I examine la Couche~4 là où la théorie rejoint le code en exécution. Premièrement, nous établissons la démarcation constitutionnelle entre la simulation synthétique de \texttt{Couche 1b} et le matériel physique de \texttt{Couche 1a}, en détaillant le \texttt{HardwareAirgapFilter} dans \texttt{col-telemetryd} et la barrière canari en $10\,000$ tics du \emph{Scénario Zéro} dans \texttt{col-execd}. Deuxièmement, nous parcourons six réalisations architecturales opérationnelles qui tournent déjà de bout en bout sur le Lot~402 en C++20 et JSON-LD. Troisièmement, nous présentons les conclusions intégrales de l'\textbf{Audit du Conseil architectural des cinq spécialistes} (diagnostiquant sept plafonds concrets d'exécution dans le prototype ainsi que leurs correctifs ratifiés v3.1) et de l'\textbf{Audit transversal du Conseil de l'Horizon v5.0} (\texttt{D1}--\texttt{D8} et lacunes \texttt{SSR-1} à \texttt{SSR-5} pour la version ratifiée v3.2 / Pile Souveraine \texttt{v5.0.0-HORIZON}). Enfin, nous exposons la feuille de route d'ingénierie priorisée en cinq jalons qui élève \texttt{col-execd} de son prototype du Lot~402 vers la pleine souveraineté en production Wasmtime à $300+$ flux et Temps illimité.
+
+\section{Démarcation constitutionnelle de la \texttt{Couche 1b} et barrière canari SITL}
+\label{sec:oasis-constitutional-demarcation}
+
+Dans les plateformes classiques de «~maison intelligente~» et d'Internet des objets industriel, un jumeau numérique ingère en continu la télémétrie réelle provenant de caméras, détecteurs de mouvement, compteurs intelligents et capteurs portés à l'intérieur d'un logement occupé afin de dresser un miroir en temps réel de ses résidents \parencite{zuboff2019}. La Pile Souveraine interdit catégoriquement cette architecture. En vertu de la constitution ratifiée de la pile, Oasis (\texttt{Couche 1b}) n'est \emph{jamais} un tableau de bord miroir en direct d'un foyer physique, n'ingère \emph{jamais} de télémétrie issue de maisons habitées et ne constitue \emph{jamais} une interface transitoire enveloppant une surveillance physique.
+
+À la place, Oasis remplit trois rôles strictement bornés et non surveillants~:
+\begin{enumerate}
+  \item \textbf{Banc canari déterministe en logiciel-dans-la-boucle (SITL)~:} Exercer les démons de production exacts des Couches~3 à~6 face à une physique synthétique des sols, de l'hydrologie, de la thermique, des structures et du transport avant tout déploiement matériel \parencite{grieves2014digital}.
+  \item \textbf{Laboratoire écologique et stœchiométrique de prospective~:} Permettre aux gardiens et aux apprenants d'explorer les rotations culturales pluriannuelles, le dimensionnement des batteries grand froid et les terrassements en courbes de niveau sous accélération temporelle (\texttt{2x}, \texttt{5x}, \texttt{10x}) avec étayage pédagogique par traçage bayésien des connaissances (\texttt{BKT}) \parencite{corbett1995bkt,forrester1961}.
+  \item \textbf{Producteur unidirectionnel de télémétrie synthétique~:} Émettre des trames de capteurs synthétiques strictement vers l'extérieur à travers le tampon circulaire de l'interface unifiée d'abstraction matérielle (\texttt{UHAI}) marquées de l'octet de provenance \texttt{QUALITY\_SIMULATED = 0x01}.
+\end{enumerate}
+
+\subsection{\texttt{QUALITY\_SIMULATED} (\texttt{0x01}) contre \texttt{QUALITY\_HARDWARE\_ROOT} (\texttt{0x02})}
+
+La démarcation binaire entre silicium simulé et réalité physique est appliquée à deux points d'étranglement indépendants~: l'anneau en mémoire partagée \texttt{UHAI} (\texttt{core/1\_simulation/src/uhai/uhai\_ring\_buffer.hpp}) et le filtre d'isolation matérielle de Couche~2 (\texttt{src/daemons/col-telemetryd/airgap\_filter.hpp}). Chaque trame \texttt{TelemetrySample} transporte un octet explicite \texttt{quality\_flags}~:
+\begin{itemize}
+  \item \texttt{QUALITY\_SIMULATED = 0x01}~: Assigné inconditionnellement à toutes les trames synthétisées par Oasis (\texttt{Couche 1b}) ou \texttt{col-sim}.
+  \item \texttt{QUALITY\_HARDWARE\_ROOT = 0x02}~: Assigné exclusivement aux trames de télémétrie physique dont le MAC de charge utile ou la signature Ed25519/ECDSA remonte à un élément sécurisé enraciné matériellement en Couche~2 (\texttt{ATECC608A}) sur un bus de terrain isolé du réseau \parencite{microchip_atecc608a,rose2020zero}.
+\end{itemize}
+
+À l'intérieur de \texttt{col-telemetryd}, \texttt{oasis::airgap::HardwareAirgapFilter::Evaluate()} inspecte chaque échantillon entrant avant qu'aucun relais physique de couche d'abstraction matérielle (\texttt{HAL}), pilote MOSFET ou vanne à bille motorisée ne puisse être adressé. Si \texttt{quality\_flags == QUALITY\_SIMULATED}, le filtre incrémente \texttt{stats\_.dropped\_simulated} et retourne \texttt{AirgapDecision::DROPPED\_SIMULATED\_SECURITY\_VIOLATION}~; tout drapeau non reconnu renvoie \texttt{DROPPED\_INVALID\_FLAG}. Par conséquent, une trame synthétique de sécheresse du Lot~402 ne peut jamais ouvrir une électrovanne physique de jardin, même si un développeur ponte accidentellement des sockets de test sur le même hôte.
+
+\begin{invariant}[Démarcation SITL unidirectionnelle et isolation par coupure matérielle]
+\label{inv:sitl-airgap}
+Soit $\mathcal{F}_{1b}$ le flux de trames émises par Oasis (\texttt{Couche 1b}) et $\mathcal{A}_{1a}$ l'ensemble des registres d'actionnement physique GPIO/bus de terrain de la \texttt{Couche 1a}. (i)~Le flux de données des capteurs domestiques réels de \texttt{Couche 1a} vers \texttt{Couche 1b} est identiquement vide ($\mathcal{F}_{1a \to 1b} = \varnothing$)~; (ii)~toute trame $f \in \mathcal{F}_{1b}$ porte \texttt{quality\_flags = 0x01}~; et (iii)~\texttt{HardwareAirgapFilter} n'autorise l'actionnement physique sur $a \in \mathcal{A}_{1a}$ que si et seulement si \texttt{quality\_flags == 0x02} est vérifié contre une racine matérielle \texttt{ATECC608A} active.
+\end{invariant}
+
+\subsection{La barrière canari en $10\,000$ tics du \emph{Scénario Zéro}}
+
+Bien que les trames \texttt{0x01} soient bannies des relais physiques, elles sont indispensables pour filtrer les mises à niveau logicielles de la Couche~4 elle-même. Lorsqu'un collectif ou un développeur compile un binaire \texttt{col-execd} amélioré ou ratifie un nouveau paquet de flux BPMN sous le \emph{Scénario Zéro} (\texttt{src/daemons/col-execd/execd\_self\_host.hpp}), \texttt{ExecdSelfHostEngine::VerifyCanaryGate()} impose trois prédicats de promotion non négociables avant l'activation atomique par lien symbolique~:
+\begin{enumerate}
+  \item \texttt{floating\_point\_opcodes\_detected == 0}~: Audit binaire statique confirmant zéro instruction IEEE-754 \texttt{f32}/\texttt{f64} dans les chemins de code déterministes de transition d'état.
+  \item \texttt{layer\_skipping\_imports\_detected == 0}~: Zéro socket direct ou importation de bibliothèque contournant les couches adjacentes de la pile \parencite{saltzer1984end}.
+  \item \texttt{oasis\_shadow\_soak\_ticks >= 10000U}~: Au moins $10\,000$ tics consécutifs déterministes de trempage fantôme sur le Lot~402 exécutés avec \texttt{invariant\_violations == 0}, vérifiant la conservation de la masse, la comptabilité exergétique et l'absence d'interblocage avant de toucher au matériel physique.
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    >=Stealth,
+    plane/.style={
+        rectangle, rounded corners=4pt, draw=black!85, thick,
+        fill=gray!8, minimum width=4.3cm, minimum height=1.35cm,
+        align=center, font=\footnotesize\sffamily
+    },
+    gate/.style={
+        rectangle, rounded corners=3pt, draw=black!90, very thick,
+        fill=gray!20, minimum width=4.6cm, minimum height=1.2cm,
+        align=center, font=\footnotesize\sffamily\bfseries
+    },
+    corebox/.style={
+        rectangle, rounded corners=4pt, draw=black!80, thick,
+        fill=white, minimum width=4.4cm, minimum height=1.15cm,
+        align=center, font=\footnotesize\sffamily
+    },
+    lbl/.style={font=\scriptsize\ttfamily, align=center}
+]
+    \node[plane] (l1b) {\textbf{Couche 1b~: Oasis SITL (Lot 402)}\\ {\scriptsize Voxel déterministe + Physique SI}\\ {\scriptsize Balise trames sortantes~: \texttt{0x01}}};
+    \node[plane, right=3.8cm of l1b] (l1a) {\textbf{Couche 1a~: Lot physique}\\ {\scriptsize MCU Zephyr + Racine \texttt{ATECC608A}}\\ {\scriptsize Signe trames matérielles~: \texttt{0x02}}};
+
+    \node[gate, below=1.6cm of l1b] (canary) {Barrière canari \texttt{Scénario Zéro}\\ {\normalfont\scriptsize \texttt{oasis\_shadow\_soak >= 10000}}\\ {\normalfont\scriptsize Zéro flottant / Zéro faille invariant}};
+    \node[gate, below=1.6cm of l1a] (airgap) {L2 \texttt{HardwareAirgapFilter}\\ {\normalfont\scriptsize Accepte \texttt{0x02} $\to$ HAL physique}\\ {\normalfont\scriptsize Rejette \texttt{0x01} (\texttt{SECURITY\_VIOLATION})}};
+
+    \node[corebox, below=1.6cm of canary] (l3l4sitl) {\textbf{\texttt{col-storaged} + \texttt{col-execd} fantômes}\\ {\scriptsize Vérification SITL \& bus prospective}};
+    \node[corebox, below=1.6cm of airgap] (l3l4hitl) {\textbf{\texttt{col-storaged} + \texttt{col-execd} actifs}\\ {\scriptsize Orchestration production du lot}};
+
+    \draw[->, thick] (l1b) -- node[left, lbl] {Anneau \texttt{UHAI} (\texttt{0x01})} (canary);
+    \draw[->, thick] (canary) -- node[left, lbl] {Rejeu fantôme} (l3l4sitl);
+    \draw[->, thick] (l1a) -- node[right, lbl] {Bus terrain signé (\texttt{0x02})} (airgap);
+    \draw[->, thick] (airgap) -- node[right, lbl] {Vérifié L2$\to$L3} (l3l4hitl);
+    \draw[->, very thick, dashed] (l3l4sitl.east) -- node[above, lbl] {Promouvoir binaire /} node[below, lbl] {\texttt{workflow\_def\_cid}} (l3l4hitl.west);
+    \draw[->, thick, dotted] (l1b.south east) -- node[sloped, above, lbl] {\texttt{0x01} bloqué au HAL} (airgap.north west);
+\end{tikzpicture}%
+}
+\caption{Isolation à double membrane entre Oasis (\texttt{Couche 1b}, \texttt{QUALITY\_SIMULATED = 0x01}) et le lot physique (\texttt{Couche 1a}, \texttt{QUALITY\_HARDWARE\_ROOT = 0x02}). Les données d'un foyer habité n'entrent jamais en \texttt{Couche 1b}~; les paquets synthétiques \texttt{0x01} n'actionnent jamais de relais physiques~; les binaires \texttt{col-execd} promus doivent franchir $10\,000$ tics de trempage SITL.}
+\label{fig:dual-membrane-airgap}
+\end{figure}
+
+\section{Six percées architecturales actives sur le Lot~402}
+\label{sec:six-oasis-highlights}
+
+Avant d'examiner les limites mises au jour par le Conseil de spécialistes, il est essentiel de documenter ce que la pile de référence du Lot~402 accomplit déjà en code actif. À travers \texttt{src/stack/shared\_stack\_runtime.hpp} ($4\,452$~lignes), \texttt{core/1\_simulation/src/engine/} et \texttt{core/4\_orchestrator/workflows/}, six patrons architecturaux non triviaux fonctionnent de façon déterministe aujourd'hui.
+
+\subsection{Percée~1~: Genèse à table rase et couplage jardin-à-soupe par cession ascendante}
+
+À \texttt{tick = 0}, \texttt{InitializeGenesisDecisionsAndWorkflows()} (\texttt{shared\_stack\_runtime.hpp:3663}) démarre avec zéro flux pré-engendré, dans l'attente de la ratification en Couche~6 des propositions de gouvernance (\texttt{dec:pea\_cultivation}, \texttt{dec:pea\_soup\_hearth}). Une fois ratifié, \texttt{core/4\_orchestrator/workflows/pea\_garden\_and\_soup\_lifecycles.bpmn.json} orchestre des cycles de vie couplés agricole (\texttt{wf.garden.*}) et culinaire (\texttt{wf.soup.*}) sans violer l'isolation des couches. Lorsque le flux de cuisine tente de verrouiller des pois jaunes récoltés via \texttt{L3\_QUERY\_AND\_LOCK\_INVENTORY} sur \texttt{l3\_l4.sock} et découvre un stock nul au garde-manger, \texttt{wf.soup.*} \emph{ne peut pas} directement instancier ni modifier \texttt{wf.garden.*}. À la place, il émet un paquet ascendant de rupture de stock \texttt{YIELD\_UPWARD\_L5} sur \texttt{l4\_l5.sock}, permettant à la politique de gouvernance de Couche~5 de corréler le déficit à la politique culturale ratifiée et d'instancier ou de lier proprement le flux de jardin en amont.
+
+\subsection{Percée~2~: Grappe domestique à quatre nœuds contre entraide fédérée en Anneau~1}
+
+Le Lot~402 modélise à la fois la spécialisation topologique intra-lot et la fédération inter-voisinages sans jamais confondre les deux~:
+\begin{itemize}
+  \item \textbf{Intra-lot (\texttt{SOLO\_STEWARD\_4\_NODE\_CLUSTER})~:} \texttt{InitializeFourNodeTopology()} (\texttt{shared\_stack\_runtime.hpp:3351--3395}) partitionne l'exécution locale sur quatre nœuds de station physiques ---~\texttt{node-01:office-coordinator}, \texttt{node-02:garage-fab}, \texttt{node-03:garden-agro} et \texttt{node-04:hearth-galley}~--- acheminant les dépendances matérielles inter-stations (tels les piquets de treillis en cèdre usinés dans \texttt{node-02} et requis par les pois grimpants dans \texttt{node-03}) via \texttt{L4\_CROSS\_NODE\_REQUISITION}.
+  \item \textbf{Inter-voisinages (\texttt{R1\_FEDERATED\_SWARM})~:} Dans \texttt{src/daemons/col-swarmd/swarm\_engine.hpp} (lignes~22--143 et 250--377), \texttt{SwarmEngine} fédère trois grappes de voisinage de l'Anneau~1 (\texttt{cluster:north\_oak\_commons}, \texttt{cluster:creekside\_guild} et \texttt{cluster:sunnyside\_care\_ring}) au moyen d'un routage déterministe à $75\,\%$ par affinité de domaine couplé à $25\,\%$ de partage de charge par \texttt{SplitMix64}. L'entraide inter-grappes se règle via des crédits mutuels bilatéraux à somme nulle (\texttt{PairwiseBccChannel} et \texttt{L3PeerBccRecord}) \parencite{grigg2004,ostrom1990}, imposant la conservation stricte $\text{local\_balance} + \text{remote\_balance} = 0$ sans jetons spéculatifs.
+\end{itemize}
+
+\subsection{Percée~3~: Vie privée épistémique de \texttt{VirtualPinBus} et commutation dynamique de modalité}
+
+Dans \texttt{core/1\_simulation/src/engine/l2\_bridge/virtual\_pin\_bus.hpp} (lignes~60--289), \texttt{VirtualPinBus} refuse de divulguer à la Couche~4 un état de simulation omniscient. L'appel à \texttt{ReadSoilProbe()} lorsque \texttt{has\_l2\_sensor == false} renvoie \texttt{PinReadStatus::DENIED\_NO\_L2\_SENSOR} avec des registres remis à zéro, contraignant la Couche~4 à céder vers le haut pour obtenir une observation qualitative humaine. Dès l'instant où la personne fabrique et installe des sondes ou actionneurs physiques de Couche~2 sur le Lot~402 (\texttt{soil\_probe\_v1}, \texttt{irrigation\_valve\_v1} ou \texttt{culinary\_vessel\_v1}), \texttt{RefreshL4AutomationModalities()} permute à chaud les liaisons des tâches BPMN correspondantes de \texttt{MANUAL\_HUMAN\_OBSERVATION} à \texttt{AUTOMATED\_L2\_EXECUTION} sans redémarrer les jetons de flux actifs.
+
+\subsection{Percée~4~: Accumulateurs euclidiens de reste sous-LSB et létalité de Bigelow}
+
+Les simulations discrètes classiques perdent de la masse ou de l'énergie thermique chaque fois que les incréments par tic tombent sous les seuils de troncature entière. Tant \texttt{SoilCellRegisters} ($40$~octets, \texttt{core/1\_simulation/src/engine/domains/soil\_physics.hpp:26--41}) que \texttt{ThermalVesselRegisters} ($32$~octets, \texttt{core/1\_simulation/src/engine/domains/thermal\_vessel.hpp:23--56}) éliminent la dérive par troncature sans une seule variable en virgule flottante grâce à des \textbf{accumulateurs euclidiens de retenue de reste} (\texttt{growth\_sub\_accum}, \texttt{nitrogen\_sub\_accum}, \texttt{moisture\_sub\_accum}, \texttt{evap\_sub\_ml\_accum} et \texttt{energy\_sub\_mj\_accum}). Étant donné une impulsion numérateur $\Delta N$ et un diviseur $D$~:
+\[
+  A_{t+1} = A_t + \Delta N, \qquad \Delta Q = \lfloor A_{t+1} / D \rfloor, \qquad R_{t+1} = A_{t+1} \bmod D,
+\]
+conservant chaque sous-milligramme et sous-millijoule à travers n'importe quelle cadence de tics. Simultanément, \texttt{ComputeBigelowLethalityRateMsPerSec()} (\texttt{thermal\_vessel.hpp:64--92}) intègre la létalité des pathogènes alimentaires \parencite{bigelow1921thermal} autour de la température de référence $T_{\text{ref}} = 358\,150\,\text{mK}$ ($85{,}0\,^\circ\text{C}$) avec $z = 5\,000\,\text{mK}$ ($5{,}0\,\text{K}$) par interpolation quadratique par morceaux en entiers purs.
+
+\subsection{Percée~5~: Paramétrage JSON-LD des cultivars et physique du transport à trois lois}
+
+Plutôt que de coder en dur une «~culture~» générique unique, \texttt{CultivarWorkflowSpec} (\texttt{shared\_stack\_runtime.hpp:432--462, 4163--4354}) ingère des ontologies agronomiques W3C JSON-LD (\texttt{fabaceae\_cultivars.jsonld}) \parencite{w3c2020jsonld} couvrant quatre phénotypes distincts~: le canari SITL rapide \texttt{chrono\_virtual\_pea}, le pois nain \texttt{little\_marvel\_pea}, le pois à rames grimpant \texttt{alderman\_telephone\_pea} ($180\,\text{cm}$ de hauteur déclenchant une barrière structurelle de treillis) et le haricot de saison chaude \texttt{kentucky\_wonder\_bean} (\emph{Phaseolus vulgaris}, exigeant un sol $\ge 288\,650\,\text{mK}$ et désactivant les crédits de fixation symbiotique d'azote). Le déplacement matériel entre stations obéit à \texttt{HaulingPhysics} (\texttt{core/1\_simulation/src/engine/logistics/hauling\_physics.hpp:112--243}), appliquant trois lois par phase de matière~:
+\begin{enumerate}
+  \item \textbf{Loi~1 (\texttt{LIQUID})~:} \texttt{0 ml} de transport à mains nues ---~l'eau et la soupe exigent strictement des récipients scellés ou une tuyauterie raccordée.
+  \item \textbf{Loi~2 (\texttt{GRANULAR\_PARTICULATE})~:} Plafond de \texttt{500 g} à mains nues avec une pénalité de vitesse de marche de \texttt{3500 bp} ($35\,\%$) à moins d'utiliser un sac, un seau ou une brouette.
+  \item \textbf{Loi~3 (\texttt{DISCRETE\_SOLID})~:} Cap ergonomique humain de levage à \texttt{35,000 g} ($35\,\text{kg}$), plus une vérification de surface voxel exigeant des dalles pavées contiguës pour un diable de manutention à petites roulettes (\texttt{hand\_dolly}) tout en autorisant le passage d'une brouette pneumatique (\texttt{wheelbarrow}) sur terreau non pavé.
+\end{enumerate}
+
+\subsection{Percée~6~: Passerelle ontologique à trois modes \texttt{UnmodeledStepAdapter}}
+
+Une bibliothèque BPMN décrivant $300+$ métiers concrets référence inévitablement des URI spécialisés (\texttt{col://process/ferment\_tempeh}, \texttt{col://process/dress\_millstone}) avant qu'Oasis ne possède des solveurs C++ 3D sur mesure de mécanique des fluides ou de fracture pour chaque geste. Dans \texttt{core/1\_simulation/src/engine/l2\_bridge/unmodeled\_step\_adapter.hpp} (lignes~16--20 et 154--198), \texttt{UnmodeledStepAdapter} classe chaque étape de flux selon trois modes d'exécution ---~\texttt{MODELED\_PHYSICAL\_DOMAIN}, \texttt{PLAYER\_OBSERVATION\_PROMPT} ou \texttt{DEFAULT\_VALUES\_AND\_TIMED\_STATION\_WORK}~--- permettant à des graphes BPMN \texttt{col://} arbitraires d'exécuter un travail minuté en station et des transferts stœchiométriques de masse sur le Lot~402 sans planter sur la microphysique non modélisée.
+
+\section{L'audit du Conseil des cinq spécialistes~: sept plafonds d'exécution et leurs correctifs}
+\label{sec:council-audit-seven-ceilings}
+
+Pour préparer le passage de la Couche~4 du prototype du Lot~402 vers la production auto-hébergée à $300$~flux, un \textbf{Conseil architectural des cinq spécialistes} ---~réunissant des experts en (1)~machines virtuelles déterministes, (2)~concurrence distribuée et stockage, (3)~physique des sols, thermique et contrôle, (4)~cryptographie zéro-confiance et (5)~ergonomie apaisée des facteurs humains~--- a mené un audit ligne par ligne du dépôt. Le Conseil a relevé \textbf{sept plafonds structurels d'exécution} dans le prototype et ratifié des remèdes binaires et algorithmiques exacts pour chacun.
+
+\subsection{Plafond~1~: Échelles impératives \texttt{if/else} en C++ et souche de démon \texttt{col-execd}}
+
+\paragraph{Diagnostic d'audit.}
+Dans \texttt{src/stack/shared\_stack\_runtime.hpp}, l'instanciation de flux au sein de \texttt{EnsureSpecificWorkflowSpawned()} (ligne~3833) et l'avancement des jetons au sein de \texttt{EvaluateBpmnTokensAndDependencies()} (ligne~3158) sont codés comme des cascades monolithiques \texttt{if/else} en C++ comparant des chaînes d'identifiants spécifiques (\texttt{"wf.garden.pea\_lifecycle"}, \texttt{"wf.soup.pea\_hearth"}). Parallèlement, le binaire autonome du démon \texttt{src/daemons/col-execd/main.cpp} (ligne~157) exécute présentement un bouchon de battement cardiaque \texttt{UHAI} à $10\,\text{Hz}$ plutôt que d'héberger le véritable automate. Ajouter $300$~flux sous forme de branches C++ obligerait à recompiler le binaire de l'orchestrateur à chaque amendement de gouvernance.
+
+\paragraph{Correctif ratifié v3.1.}
+Compiler hors ligne les définitions BPMN~2.0 JSON-LD ratifiées en paquets canoniques plats adressés par contenu identifiés par un \texttt{workflow\_def\_cid} Blake3 de 32~octets, exécutés dans \texttt{col-execd} par un bac à sable \textbf{Wasmtime} embarqué sans virgule flottante \parencite{haas2017wasm}. La validation du module rejette au chargement tous les opcodes WebAssembly flottants (\texttt{0x43} \texttt{f32.const}, \texttt{0x44} \texttt{f64.const} et toute l'arithmétique IEEE-754 \texttt{0x8B..0xA6}), expose une ABI hôte déterministe minimale à 4~importations et impose un comptage de carburant d'instructions déterministe à 5~paliers sensible à l'état de charge batterie (listing~\ref{lst:wasm-host-abi}).
+
+\begin{lstlisting}[language=C++,label={lst:wasm-host-abi},caption={Barrière d'opcodes Wasmtime sans flottant et ABI hôte déterministe à 4~importations de Couche~4 (Plafond~1).}]
+#include <cstdint>
+#include <span>
+
+// Rejette tout module Wasm contenant constantes, lectures ou calculs IEEE-754 f32/f64
+constexpr bool HasForbiddenWasmFloatOpcode(std::span<const uint8_t> wasm_code_sec) noexcept {
+    for (const uint8_t op : wasm_code_sec) {
+        if (op == 0x43U || op == 0x44U) return true; // f32.const, f64.const
+        if (op >= 0x2AU && op <= 0x2BU) return true; // f32.load, f64.load
+        if (op >= 0x38U && op <= 0x39U) return true; // f32.store, f64.store
+        if (op >= 0x5BU && op <= 0x66U) return true; // comparaisons f32/f64
+        if (op >= 0x8BU && op <= 0xA6U) return true; // arithmetique & conversions f32/f64
+    }
+    return false;
+}
+
+// ABI hote complete a 4 importations exposee aux modules BPMN Wasm isolés en L4
+struct ColExecdDeterministicHostAbi {
+    int64_t (*l3_read_slot)(uint64_t scope_entity_id, uint64_t prop_hash) noexcept;
+    int32_t (*l3_request_lease)(uint8_t res_class, uint64_t res_id, uint64_t ttl_hlc) noexcept;
+    int32_t (*l4_emit_actuation_envelope)(uint64_t env_ptr_offset) noexcept;
+    int32_t (*l4_yield_upward)(uint8_t yield_reason, uint64_t payload_hash) noexcept;
+};
+\end{lstlisting}
+
+\subsection{Plafond~2~: Verrou mono-instance \texttt{HasWorkflow}, balayage linéaire et pollution d'état}
+
+\paragraph{Diagnostic d'audit.}
+La ligne~3834 de \texttt{shared\_stack\_runtime.hpp} protège la création de flux par \texttt{if (HasWorkflow(wf\_id)) return;}, limitant le lot à au plus \emph{une} instance par définition de flux ---~rendant impossible la culture de quatre planches de pois décalées de deux semaines ou le mijotage simultané de deux marmites de soupe. En outre, \texttt{EvaluateBpmnTokensAndDependencies()} (lignes~3170--3205) effectue un balayage linéaire $O(N)$ en supposant un unique curseur d'étape actif par flux (bloquant la sémantique réelle de jetons en réseau de Petri pour les embranchements parallèles \texttt{AND} et les jonctions inclusives \texttt{OR} \parencite{petri1962kommunikation,vanderaalst1998application}), tandis que \texttt{L4WorkflowInstance} (lignes~757--788) enfouit des champs agronomiques propres aux pois (\texttt{cultivar\_id}, \texttt{vine\_height\_cm}, \texttt{inoculated\_rhizobia}) directement à l'intérieur de la structure générique de l'orchestrateur.
+
+\paragraph{Correctif ratifié v3.1.}
+Indexer les instances de flux par des triplets uniques \texttt{(workflow\_def\_cid, scope\_entity\_id, instance\_nonce)} afin que des planches et récipients concurrents s'instancie librement. Remplacer les champs de domaine de \texttt{L4WorkflowInstance} par des emplacements de propriétés RocksDB en Couche~3 indexés par \texttt{(scope\_entity\_id, prop\_hash)}. Représenter l'état d'exécution au moyen d'arènes de trames \texttt{BpmnTokenFrame} de 64~octets alignées en cache, indexées par un masque \texttt{active\_token\_bitset} de 64~bits (répartition exécutable en $O(1)$ par \texttt{std::countr\_zero}) à travers un cycle de vie formel à 12~états prenant en charge les barrières parallèles \texttt{AND}/\texttt{OR}.
+
+\subsection{Plafond~3~: Physique L4 à cerveau divisé, létalité sans remise à zéro et vannes booléennes}
+
+\paragraph{Diagnostic d'audit.}
+Le spécialiste en physique a mis au jour quatre anomalies de commande couplées~:
+\begin{enumerate}
+  \item \emph{Physique dupliquée à cerveau divisé~:} \texttt{StepGardenWorkflowBiologyAndTimers()} (\texttt{shared\_stack\_runtime.hpp:2980--3156}) recalcule une décroissance simplifiée de l'humidité du sol et la croissance des cultures en Couche~4, divergeant au fil des semaines du modèle faisant autorité \texttt{SoilCellRegisters} dans \texttt{soil\_physics.hpp}.
+  \item \emph{Maturité culturale par horloge murale~:} La progression des cultures utilise des secondes simulées écoulées (\texttt{maturity\_sim\_seconds}) plutôt que les degrés-jours photothermiques ($\text{GDD}$), et omet la \texttt{necrosis\_damage\_bp} cellulaire irréversible sous gel sévère ($<271\,150\,\text{mK}$) ou sécheresse au point de flétrissement.
+  \item \emph{Bogue du maintien en zone de danger lors de la pasteurisation~:} \texttt{thermal\_vessel.hpp:18} code en dur \texttt{kTargetPasteurizationHoldSec = 15u} tandis que \texttt{shared\_stack\_runtime.hpp:1679} vérifie \texttt{120} secondes~; pis encore, \texttt{thermal\_vessel.hpp:154--164} accumule \texttt{pasteurization\_hold\_s} et \texttt{lethality\_equivalent\_ms} de façon monotone \emph{sans les remettre à zéro} si un délestage électrique laisse \texttt{core\_temp\_mk} refroidir dans la zone de danger de germination des spores $[277\,150, 333\,150]\,\text{mK}$ ($4\,^\circ\text{C}\text{--}60\,^\circ\text{C}$).
+  \item \emph{Actionnement booléen en boucle ouverte~:} La Couche~4 bascule des booléens bruts d'ouverture/fermeture de vannes~; si \texttt{col-execd} fige en pleine irrigation, une vanne sans bail demeure ouverte indéfiniment.
+\end{enumerate}
+
+\paragraph{Correctif ratifié v3.1.}
+Purger toute intégration biologique et thermique de la Couche~4 afin que \texttt{col-execd} lise l'état uniquement via les projections de Couche~3. Mettre à niveau \texttt{soil\_physics.hpp} pour intégrer le temps photothermique \texttt{thermal\_time\_mks} (millikelvins-secondes au-dessus de la température de base du cultivar) et \texttt{necrosis\_damage\_bp} cumulatif. Unifier les cibles de pasteurisation dans les paramètres JSON-LD des cultivars et recettes, et remettre strictement \texttt{lethality\_equivalent\_ms} à zéro dès que \texttt{core\_temp\_mk < 333150U} dans un récipient non scellé (listing~\ref{lst:bigelow-reset}). Remplacer les écritures de broches booléennes par une enveloppe \texttt{ActuationEnvelopeV1} de 64~octets louée matériellement portant des bornes de bande morte de Schmitt \parencite{astrom2008feedback} et un bail dur HLC \texttt{expiry\_hlc} appliqué de manière autonome par le microcontrôleur L2 pour parquer les actionneurs dans \texttt{safe\_park\_state} à expiration.
+
+\begin{lstlisting}[language=C++,label={lst:bigelow-reset},caption={Accumulateur sûr de pasteurisation de Bigelow réinitialisant la létalité lors des chutes sous $60\,^\circ\text{C}$ en zone de danger (Plafond~3).}]
+constexpr void StepPasteurizationHoldSafe(
+    uint32_t core_temp_mk,
+    uint32_t dt_sec,
+    uint32_t lethality_rate_ms_per_sec,
+    uint32_t target_lethality_ms,
+    bool     hermetically_sealed,
+    uint32_t& io_lethality_equiv_ms,
+    bool&     io_pasteurized_valid) noexcept
+{
+    constexpr uint32_t kDangerZoneCeilingMk = 333150U; // 60.00 C (333.15 K)
+    if (!hermetically_sealed && core_temp_mk < kDangerZoneCeilingMk) {
+        // Refroidir dans [4 C, 60 C] permet la germination ; remettre le maintien a zero
+        io_lethality_equiv_ms = 0U;
+        io_pasteurized_valid  = false;
+        return;
+    }
+    if (core_temp_mk >= kDangerZoneCeilingMk) {
+        io_lethality_equiv_ms += lethality_rate_ms_per_sec * dt_sec;
+        if (io_lethality_equiv_ms >= target_lethality_ms) {
+            io_pasteurized_valid = true;
+        }
+    }
+}
+\end{lstlisting}
+
+\subsection{Plafond~4~: Énumération de jeton à cinq états, événements frontières manquants et entropie physique}
+
+\paragraph{Diagnostic d'audit.}
+L'énumération prototype \texttt{BpmnTokenState} ne comporte que cinq états grossiers et manque des événements frontières BPMN~2.0 interruptifs et non interruptifs de minuterie, d'erreur et d'escalade \parencite{omg2011bpmn,chinosi2012bpmn,harel1987statecharts}. De plus, les sagas compensatoires classiques des bases de données \parencite{garciamolina1987sagas} postulent que chaque étape possède un inverse algébrique $T_k^{-1}$ ---~une impossibilité physique en vertu de la deuxième loi de la thermodynamique \parencite{georgescu1971} dès qu'un madrier a été scié ou qu'une soupe a tourné.
+
+\paragraph{Correctif ratifié v3.1.}
+Étendre l'exécution des jetons vers un cycle de vie à 12~états avec sous-processus événementiels interruptifs et non interruptifs, jumelé à un \textbf{modèle de saga à deux régimes} pivotant sur la frontière physique d'actionnement $t_{\text{actuate}}$~:
+\begin{itemize}
+  \item \textbf{Régime pré-actionnement ($t < t_{\text{actuate}}$)~:} Annulation informationnelle pure ---~libérant proprement les réservations d'inventaire de Couche~3, les séquestres exergétiques et les baux de station sans production d'entropie.
+  \item \textbf{Régime post-actionnement ($t \ge t_{\text{actuate}}$)~:} Les pannes physiques irréversibles déclenchent obligatoirement des \textbf{sagas physiques de récupération vers l'avant} qui conservent $10\,000\,\text{bp}$ ($100{,}00\,\%$) de la masse entrante en milligrammes en acheminant la biomasse culinaire gâtée ($\Gamma \to \text{M}$) vers des larves de mouche soldat noire (\texttt{BSFL}) ou le compostage thermophile, les chutes de bois fendues ($\text{H} \to \text{M}$) vers la pyrolyse en biochar \texttt{TLUD}, et les coulées métalliques hors spécification ($\Theta \to \text{Niveau-2}$) vers le stock de refonte de fonderie.
+\end{itemize}
+
+\begin{invariant}[Conservation de masse de la deuxième loi à deux régimes aux frontières de saga]
+\label{inv:two-regime-saga}
+Pour toute instance de flux $w$ verrouillant une masse initiale de substrat sec ou humide $M_{\text{in}} \in \mathbb{N}$ (en milligrammes) et franchissant sa première enveloppe d'actionnement physique à l'instant HLC $t_{\text{actuate}}$~: (i)~si $w$ avorte à $t < t_{\text{actuate}}$, la libération du séquestre informationnel rétablit exactement les soldes de lots en Couche~3 $\Delta M = 0$~; (ii)~si $w$ échoue à $t \ge t_{\text{actuate}}$, l'effacement rétroactif d'état est interdit et la saga physique de récupération liée doit partitionner $M_{\text{in}} = M_{\text{salvage}} + M_{\text{evap\_gas}} + M_{\text{compost}}$ tel que $\sum_i M_i = M_{\text{in}}$ (clôture stœchiométrique à $10\,000\,\text{bp}$).
+\end{invariant}
+
+\subsection{Plafond~5~: Collisions de stations, nœuds en RAM partagée et réclamations paires sans bail}
+
+\paragraph{Diagnostic d'audit.}
+Les flux concurrents manquent présentement de verrous d'exclusion mutuelle sur les équipements physiques partagés (deux flux culinaires peuvent alimenter simultanément la même plaque à induction~; deux jetons de fabrication peuvent réclamer un seul établi de menuiserie ou l'unique brouette). En outre, \texttt{SOLO\_STEWARD\_4\_NODE\_CLUSTER} modifie la mémoire C++ partagée dans le même processus plutôt que d'encapsuler des paquets IPC, et \texttt{CLAIMED\_BY\_PEER\_CLUSTER} (\texttt{shared\_stack\_runtime.hpp:1407}) retient les tâches indéfiniment sans durée de vie de bail HLC si un routeur maillé voisin de l'Anneau~1 subit une partition \parencite{fall2003}.
+
+\paragraph{Correctif ratifié v3.1.}
+Éliminer les interblocages par attente circulaire de Coffman \parencite{coffman1971deadlocks} en acquérant des enregistrements atomiques RocksDB \texttt{L3ResourceLeaseLock} dans l'ordre lexicographique global strict $\prec_{\text{res}}$~:
+\[
+  \texttt{0:EXERGY\_BUDGET} \;\prec_{\text{res}}\; \texttt{1:PHYSICAL\_STATION} \;\prec_{\text{res}}\; \texttt{2:HAUL\_TOOL} \;\prec_{\text{res}}\; \texttt{3:MATERIAL\_LOT},
+\]
+triés secondairement par identifiant d'entité croissant sur 64~bits, avec expiration obligatoire du bail HLC (\texttt{lease\_expiry\_hlc}) tant sur les verrous de station locaux que sur les prises en charge paires \texttt{col-swarmd}, appuyés par un contrôle d'admission à horizon prédictif et un véritable cadrage IPC \texttt{SOCK\_SEQPACKET} entre démons.
+
+\begin{theorem}[Absence d'interblocage et de famine active sous baux de ressources HLC lexicographiques]
+\label{thm:lexicographic-deadlock-freedom}
+Soit $\mathcal{R}$ l'ensemble fini des ressources du lot en Couche~3 totalement ordonné par $(c(r), \text{\texttt{id}}(r))$ selon $\prec_{\text{res}}$. Si tout jeton $\tau$ acquiert ses baux strictement par ordre croissant selon $\prec_{\text{res}}$ et que chaque bail accordé porte une borne finie d'horloge logique hybride $L(r) = t_{\text{grant}} + \Delta_{\text{ttl}} < \infty$, alors le graphe d'attente \texttt{col-execd}/\texttt{col-storaged} $G_{\text{wait}}(t)$ est strictement acyclique à chaque tic $t$, et aucune grappe paire plantée ou isolée par partition réseau ne peut bloquer une station au-delà de $\Delta_{\text{ttl}}$.
+\end{theorem}
+
+\begin{proof}
+Supposons par l'absurde que $G_{\text{wait}}(t)$ contienne un cycle d'attente orienté $\tau_1 \to \tau_2 \to \cdots \to \tau_k \to \tau_1$. Chaque arête $\tau_i \to \tau_{i+1}$ implique que $\tau_i$ détient une ressource $r_i$ acquise précédemment tout en attendant une ressource $r_{i+1}$ détenue par $\tau_{i+1}$, ce qui, par la discipline d'acquisition croissante, entraîne $r_1 \prec_{\text{res}} r_2 \prec_{\text{res}} \cdots \prec_{\text{res}} r_k \prec_{\text{res}} r_1$, contredisant l'irréflexivité de l'ordre total strict $\prec_{\text{res}}$ \parencite{coffman1971deadlocks}. De plus, si le détenteur $\tau_j$ reste bloqué de l'autre côté d'une partition de l'Anneau~1, la progression monotone HLC conduit $t_{\text{hlc}} > L(r_j)$, révoquant de manière déterministe le bail expiré et mettant en sécurité tout actionneur de Couche~2 associé via \texttt{ActuationEnvelopeV1::expiry\_hlc}.
+\end{proof}
+
+\subsection{Plafond~6~: Le bogue d'échelle $1000\times$ des microjoules, les flottants résiduels et les DID en clair}
+
+\paragraph{Diagnostic d'audit.}
+L'inspection ligne par ligne de \texttt{src/daemons/col-execd/execd\_self\_host.hpp:324} a révélé un bogue critique d'échelle SI d'un facteur $1000\times$ dans le chemin comptable exergétique d'auto-hébergement~:
+\begin{lstlisting}[language=C++,caption={Bogue exact de conversion d'unité $1000\times$ dans \texttt{execd\_self\_host.hpp:324} et son correctif v3.1.}]
+// BOGUE DU PROTOTYPE dans src/daemons/col-execd/execd_self_host.hpp:324 :
+// 1 MJ = 10^6 J = 10^12 uJ, PAS 10^9 uJ (10^9 uJ est 1 kilojoule !).
+req.required_exergy_mj = static_cast<uint32_t>(spec.required_exergy_uj / 1000000000ULL);
+
+// CORRECTIF RATIFIE v3.1 : Sequestre uint64_t de bout en bout en uJ (1 mW * 1 ms = 1 uJ)
+constexpr uint64_t kMicrojoulesPerMegajoule = 1000000000000ULL; // 10^12 uJ == 1 MJ
+req.required_exergy_uj = spec.required_exergy_uj;
+const uint64_t display_mj_ceil =
+    (spec.required_exergy_uj + kMicrojoulesPerMegajoule - 1ULL) / kMicrojoulesPerMegajoule;
+\end{lstlisting}
+Diviser des microjoules ($\mu\text{J}$) par $10^9$ calcule des \emph{kilojoules} tout en étiquetant le registre \texttt{required\_exergy\_mj}, gonflant les déductions de mégajoules en séquestre de trois ordres de grandeur~! Au cours du même passage, le Conseil a signalé des champs résiduels \texttt{float}/\texttt{double} IEEE-754 dans \texttt{uhai\_ring\_buffer.hpp} (\texttt{fps}, \texttt{founder\_stress}, \texttt{rate\_per\_tick}, \texttt{vm\_tick\_rate\_hz}, \texttt{verified\_sweat\_equity\_mj}), \texttt{chill\_loop.hpp} et \texttt{bpmn\_scheduler.js}, ainsi que des chaînes d'identité en clair (\texttt{claimant\_did} dans \texttt{UpwardYieldPacket} à \texttt{shared\_stack\_runtime.hpp:226} et \texttt{requester\_did} dans \texttt{L6IntentRequest} à la ligne~648).
+
+\paragraph{Correctif ratifié v3.1.}
+Normaliser de bout en bout la comptabilité énergétique en microjoules entiers non signés sur 64~bits (\texttt{\_uj}, tirant parti de l'identité exacte $1\,\text{mW} \times 1\,\text{ms} = 1\,\mu\text{J}$ avec $1\,\text{MJ} = 1\,000\,000\,000\,000\,\mu\text{J}$), convertir tous les flottants résiduels des tampons circulaires en millihertz (\texttt{mHz}), millipH (\texttt{mpH}) et points de base (\texttt{bp}), et remplacer toutes les chaînes DID en Couche~4 par le \texttt{ClaimHandle} aveuglé de 24~octets (section~\ref{sec:clean-slate-voluntary-pull}).
+
+\subsection{Plafond~7~: Chaînes d'observation non signées, simulation de salubrité synthétique et pagination UI}
+
+\paragraph{Diagnostic d'audit.}
+Dans \texttt{AnswerUnmodeledMicroDetailPrompt()} (\texttt{shared\_stack\_runtime.hpp:1614}), la Couche~4 accepte toute chaîne non vide (\texttt{!answer.empty()}) comme achèvement valide d'étape sans signature cryptographique ni vérification des bornes physiques. Plus grave encore, \texttt{UnmodeledStepAdapter} (\texttt{unmodeled\_step\_adapter.hpp:134}) remplit par défaut les vérifications d'entreposage sec avec une valeur synthétique \texttt{pod\_moisture\_bp = 1380} ($13{,}80\,\%$), validant silencieusement le seuil de salubrité anti-moisissure \emph{Aspergillus}/aflatoxine $<1400\,\text{bp}$ ($14{,}00\,\%$) sans aucune mesure réelle~! Côté interface, \texttt{hud\_feel.js:116} code en dur \texttt{availablePageSize: 2}, fragmentant $300$~flux sur $150$~pages.
+
+\paragraph{Correctif ratifié v3.1.}
+Imposer un masque de bits à 6~paliers \texttt{TelemetryProvenanceFlags} entre les Couches~3 et~4~: les valeurs synthétiques par défaut (\texttt{0x01}) sont strictement bannies hors du mode SITL \texttt{Couche 1b}~; les observations agronomiques courantes acceptent des attestations Ed25519 signées par un seul gardien (\texttt{0x04})~; et les barrières vitales ou de salubrité alimentaire (létalité de pasteurisation, humidité de stockage des grains $<1400\,\text{bp}$, approbations de charge structurelle) exigent soit un \textbf{quorum de témoins} à deux gardiens (\texttt{0x08}) soit une télémétrie enracinée matériellement \texttt{ATECC608A} (\texttt{0x20}), jumelées aux quatre lois d'échelle de la technologie apaisée établies au chapitre~\ref{ch:somatic-ux}.
+
+Le listing~\ref{lst:v31-ratified-structs} spécifie les structures binaires C++20 ratifiées en virgule fixe qui résolvent les Plafonds~2, 3, 5, 6 et~7 dans \texttt{col-execd} et \texttt{col-storaged}.
+
+\begin{lstlisting}[language=C++,label={lst:v31-ratified-structs},caption={Structures binaires C++20 ratifiées v3.1 résolvant les Plafonds 2, 3, 5, 6 et 7.}]
+#include <array>
+#include <cstdint>
+
+// Plafond 7 : masque de provenance a 6 paliers bannissant les defauts synthetiques
+enum TelemetryProvenanceFlags : uint8_t {
+    PROV_SYNTHETIC_SITL_ONLY = 0x01, // Oasis Couche 1b seul ; rejete en Couche 1a active
+    PROV_UNVERIFIED_DRAFT    = 0x02, // Brouillon de planif ; ne peut avancer de jetons
+    PROV_STEWARD_ATTESTED    = 0x04, // Observation signee Ed25519 par un seul gardien
+    PROV_WITNESS_QUORUM_2OF2 = 0x08, // Attestation securite cosignee par 2 temoins
+    PROV_CALIBRATED_L2_BUS   = 0x10, // Capteur filaire L2 verifie par CRC
+    PROV_ATECC608A_HW_ROOT   = 0x20  // Attestation capteur a racine materielle crypto
+};
+
+// Plafonds 2 & 6 : trame de jeton BPMN de 64 o agnostique au domaine (zero flottant/DID)
+struct alignas(64) BpmnTokenFrame {
+    uint64_t token_id;
+    uint64_t workflow_instance_id;
+    uint64_t scope_entity_id;        // Cle d'entite L3 (ex. bed_03, vessel_01)
+    uint64_t wake_deadline_hlc;      // Minuterie frontiere / HLC expiration bail
+    uint64_t escrowed_exergy_uj;     // Microjoules exacts (1 MJ = 10^12 uJ)
+    uint32_t current_node_idx;       // Decalage d'instruction bytecode plat
+    uint32_t join_barrier_mask;      // Masque passerelle parallele AND / inclusive OR
+    uint8_t  lifecycle_state;        // Enumeration deterministe a 12 etats
+    uint8_t  priority_tier;          // Palier thermodynamique / ecologique 1..5
+    uint8_t  required_prov_mask;     // TelemetryProvenanceFlags minimal requis
+    std::array<uint8_t, 13> pad_zero;
+};
+static_assert(sizeof(BpmnTokenFrame) == 64, "Token frame must fit one 64B cache line");
+
+// Plafond 3 : enveloppe d'actionnement 64 o a bande morte Schmitt & bail HLC
+struct alignas(64) ActuationEnvelopeV1 {
+    uint64_t envelope_id;
+    uint64_t target_pin_uid;
+    uint64_t issued_hlc;
+    uint64_t expiry_hlc;             // Le MCU L2 parque l'actionneur si HLC > expiry_hlc
+    int32_t  setpoint_low_si;        // Seuil bas Schmitt (ex. 1800 bp VWC)
+    int32_t  setpoint_high_si;       // Seuil haut Schmitt (ex. 2600 bp VWC)
+    int32_t  safe_park_value_si;     // Etat sur hors tension (0 = ferme/arret)
+    uint32_t max_pulse_exergy_uj;    // Plafond energie par enveloppe en microjoules
+    uint16_t max_acoustic_cb;        // Plafond acoustique (450 cB = 45.0 dBA nuit)
+    uint8_t  required_quality_flag;  // 0x02 pour HAL physique ; 0x01 en ombre SITL
+    std::array<uint8_t, 13> signature_mac_trunc;
+};
+static_assert(sizeof(ActuationEnvelopeV1) == 64, "Actuation envelope must be 64 bytes");
+
+// Plafond 5 : bail mutex ordonne lexicographiquement en L3 sur stations et outils
+enum class LockResourceClass : uint8_t {
+    EXERGY_BUDGET    = 0,
+    PHYSICAL_STATION = 1,
+    HAUL_TOOL        = 2,
+    MATERIAL_LOT     = 3
+};
+
+struct L3ResourceLeaseLock {
+    LockResourceClass resource_class; // Acquis strictement dans l'ordre 0 -> 1 -> 2 -> 3
+    uint8_t           reserved_pad[7];
+    uint64_t          resource_entity_id;
+    uint64_t          holder_token_id;
+    uint64_t          lease_expiry_hlc;
+};
+
+// Plafond 7 : attestation signee remplacant !answer.empty() non signe
+struct alignas(64) StewardObservationAttestation {
+    uint64_t                token_id;
+    uint64_t                observed_hlc;
+    int64_t                 observed_value_si;   // Entier SI borne ou palier ressenti 1..5
+    uint8_t                 provenance_flags;    // 0x04 simple ou 0x08 quorum temoins 2-de-2
+    std::array<uint8_t, 7>  claim_mac_prefix;    // Lie au ClaimHandle actif de 24 o
+    std::array<uint8_t, 64> ed25519_sig_primary; // Verifie en L5 ; retire/aveugle en L4
+    std::array<uint8_t, 32> witness_quorum_hash; // Non nul quand porte securite 0x08 s'applique
+};
+static_assert(sizeof(StewardObservationAttestation) == 128, "Two cache lines (128B)");
+\end{lstlisting}
+
+\begin{table}[htbp]
+\centering
+\caption{Synthèse des sept plafonds d'exécution identifiés par le Conseil architectural des cinq spécialistes et de leurs résolutions ratifiées v3.1.}
+\label{tab:seven-ceilings-summary}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}cp{3.6cm}p{4.1cm}p{4.6cm}@{}}
+\toprule
+\textbf{\#} & \textbf{Emplacement dans le code} & \textbf{Plafond diagnostiqué du prototype} & \textbf{Résolution ratifiée v3.1} \\
+\midrule
+\textbf{1} & \texttt{shared\_stack\_runtime.hpp} (\texttt{:3158, :3833}); \texttt{col-execd/main.cpp:157} & Échelles \texttt{if/else} codées en dur en C++~; le démon autonome exécute une souche à $10\,\text{Hz}$. & Bytecode \texttt{workflow\_def\_cid} adressé par contenu + VM Wasmtime sans flottant ($4$ importations hôte, carburant par SoC). \\
+\addlinespace[3pt]
+\textbf{2} & \texttt{shared\_stack\_runtime.hpp} (\texttt{:757, :3170, :3834}) & Verrou mono-instance \texttt{HasWorkflow}~; balayage linéaire à 1 jeton~; champs pois dans \texttt{L4WorkflowInstance}. & Arène multi-instances \texttt{BpmnTokenFrame} 64~o + bitset actif 64~bits + propriétés de domaine déplacées vers RocksDB L3. \\
+\addlinespace[3pt]
+\textbf{3} & \texttt{shared\_stack\_runtime.hpp} (\texttt{:1679, :2980}); \texttt{thermal\_vessel.hpp:18,154} & Biologie L4 dupliquée~; maturité murale~; maintien de létalité $15\,\text{s}$ vs $120\,\text{s}$ sans remise à zéro~; vannes booléennes. & Purger physique L4~; $\text{GDD}$ photothermiques + nécrose en L1b~; réinitialiser maintien sous $60\,^\circ\text{C}$~; \texttt{ActuationEnvelopeV1} 64~o. \\
+\addlinespace[3pt]
+\textbf{4} & \texttt{shared\_stack\_runtime.hpp} (énum. jeton à 5 états) & Minuteries/erreurs frontières BPMN absentes~; annulation naïve viole la 2e loi après actionnement. & Cycle de vie à 12~états + sous-processus événementiels + sagas à deux régimes (récupération vers l'avant pour $t \ge t_{\text{actuate}}$). \\
+\addlinespace[3pt]
+\textbf{5} & \texttt{shared\_stack\_runtime.hpp} (\texttt{:1407, :3351}) & Collisions station/brouette~; partage RAM 4~nœuds intra-processus~; \texttt{CLAIMED\_BY\_PEER\_CLUSTER} sans TTL. & \texttt{L3ResourceLeaseLock} lexicographique $\prec_{\text{res}}$ (\texttt{0..3}) + TTL HLC de bail + IPC \texttt{SOCK\_SEQPACKET}. \\
+\addlinespace[3pt]
+\textbf{6} & \texttt{execd\_self\_host.hpp:324}; \texttt{uhai\_ring\_buffer.hpp}; \texttt{:226, :648} & Bogue $1000\times$ $\mu\text{J}\to\text{MJ}$ ($\div 10^9$ au lieu de $10^{12}$)~; flottants résiduels d'anneau~; \texttt{claimant\_did} en clair. & \texttt{uint64\_t \_uj} de bout en bout~; anneaux entiers en virgule fixe (\texttt{mHz}, \texttt{mpH}, \texttt{bp})~; \texttt{ClaimHandle} aveuglé 24~o. \\
+\addlinespace[3pt]
+\textbf{7} & \texttt{shared\_stack\_runtime.hpp} (\texttt{:1614}); \texttt{unmodeled\_step\_adapter.hpp:134}; \texttt{hud\_feel.js:116} & Chaînes \texttt{!answer.empty()} non signées~; \texttt{1380 bp} synthétique bernant le seuil moisissure~; UI \texttt{pageSize: 2}. & \texttt{TelemetryProvenanceFlags} 6~paliers (\texttt{0x08}/\texttt{0x20} en sûreté) + attestations Ed25519 + 4~lois UX apaisée. \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{Audit transversal du Conseil de l'Horizon v5.0 (\texttt{D1}--\texttt{D8} et lacunes \texttt{SSR-1} à \texttt{SSR-5})}
+\label{sec:horizon-v50-cross-stack-audit}
+
+À la suite de la ratification du noyau déterministe v3.1, le \textbf{Conseil de l'Horizon d'Oasis et de la Pile Souveraine} s'est réuni pour auditer l'ensemble de la base de code native C++20 à 9~démons (\texttt{src/stack/shared\_stack\_runtime.hpp} comptant $6\,716$~lignes et \texttt{src/daemons/col-*}) au regard des huit dialogues architecturaux de \emph{L'architecture du temps illimité} (\texttt{D1}--\texttt{D8}) et des six invariants transversaux obligatoires (\texttt{CCI-1}--\texttt{CCI-6}). Le Conseil a identifié cinq lacunes transversales (\texttt{Lacune SSR-1} à \texttt{Lacune SSR-5}) et les mises à niveau correspondantes au niveau des démons requises pour la version ratifiée v3.2 / Pile Souveraine \texttt{v5.0.0-HORIZON}~:
+
+\begin{enumerate}
+  \item \textbf{\texttt{Lacune SSR-1} / \texttt{KMS-1} (Formule unifiée du vote d'adhésion au nœud $V_{i,\mathrm{bp}}(t) = 10\,000 + R_{i,\mathrm{bp}}(t)$, entropie réputationnelle $\lambda$ et Équilibre dormant)~:}
+  Dans le prototype v3.1, \texttt{L3NodeLedger::steward\_reputation\_bp} (\texttt{shared\_stack\_runtime.hpp:1091}) et \texttt{L5GovernedAsset::steward\_reputation\_credit\_bp} (ligne~850) suivaient un seul entier scalaire, tandis que \texttt{CitizenGovernanceStanding} dans \texttt{col-kmsd} (\texttt{kms\_assimilation.hpp:453--482}) appliquait un seuil statique de \texttt{2500 bp}. Cette formulation omettait l'équation de vote par membre du nœud
+  \[
+    V_i(t) = B + R_i(t) = 1 + R_i(t), \qquad V_{i,\mathrm{bp}}(t) = 10\,000 + R_{i,\mathrm{bp}}(t),
+  \]
+  implémentée dans \texttt{NodeMemberVoiceStateV50} \parencite{ostrom1990}. À mesure qu'un module logiciel mature ou qu'un nœud artisanal tend vers zéro défaut ---~\textbf{Équilibre dormant («~L'Asymptote de \TeX{}~»)}~--- l'entropie réputationnelle $\lambda = \ln(2)/\tau_{1/2}$ fait décroître le bonus opérationnel de chaque membre $R_{i,\mathrm{bp}}(t) \to 0$. Sous une pondération purement méritocratique ($B=0$), le premier opportuniste soumettant un correctif mineur de dérive matérielle capturerait $100\,\%$ du poids décisionnel (\emph{détournement d'un nœud dormant par un mainteneur unique}). L'association du socle civique non décroissant $B_{\mathrm{bp}} = 10\,000\,\mathrm{bp}$ au bonus décroissant $R_{i,\mathrm{bp}}(t)$ garantit une mise à l'échelle harmonieuse entre \textbf{Genèse solitaire ($N_s=1$)}, \textbf{Collaboration dyadique ($N_s=2$)} et \textbf{Échelle communautaire polycentrique ($N_s \gg 2$)}, en imposant le seuil anti-capture $N_s > R_{\max} + 2$ ($N_s \cdot 10\,000\,\mathrm{bp} > R_{\max,\mathrm{bp}} + 20\,000\,\mathrm{bp}$) tout en restreignant $V_i(t)$ strictement aux membres actifs du nœud ($N_s$) plutôt qu'aux convives ou consommateurs externes ($N_p$).
+
+  \item \textbf{\texttt{Lacune SSR-2} / \texttt{COM-3} (Séparation de \emph{Le Garde-Manger}, \emph{L'Atelier} et \emph{La Boulangerie / Le Foyer} sous le démon sémantique local de Couche~6)~:}
+  \texttt{SharedStackRuntime} comptabilisait précédemment \texttt{timber\_planks\_stock\_}, \texttt{pea\_seed\_packets\_} et \texttt{pantry\_grocery\_meals\_} comme des compteurs plats monolithiques (lignes~1163--1168). Sous v3.2 / \texttt{v5.0.0-HORIZON}, le démon sémantique local de Couche~6 (\texttt{col-commonsd} + \texttt{col-gatewayd}) sert des lentilles d'application distinctes délimitées par capacités (\texttt{AppCapabilityManifestV1}) pour des régimes thermodynamiques distincts~:
+  \begin{itemize}
+    \item \emph{\textbf{Le Garde-Manger} (Lentille d'entropie biologique périssable)~:} Suit les courbes continues de péremption TTL d'Arrhenius, les cadences de prélèvement sur étagère et le freinage lors d'escapades spontanées de fin de semaine (avec zéro surveillance d'agenda), émettant des vecteurs anonymes d'appétit de cohorte dépouillés par ZK BBS+ et des baux d'intention de cueillette de courte durée auto-expirants (\texttt{AnonymousAppetiteLeaseV50}) ainsi que des offres aux voisins avant perte (\texttt{L3SurplusOffer}).
+    \item \emph{\textbf{L'Atelier} (Lentille de cycles mécaniques durables)~:} Suit l'usure discrète par cycles d'usage indépendante du calendrier, les heures de broche, les intervalles d'étalonnage et les baux de garde de l'outillage.
+    \item \emph{\textbf{La Boulangerie / Le Foyer} (Lentille d'artisanat stœchiométrique)~:} Consomme la demande anonyme de cohorte en Couche~3 et le retour des cellules de pesée d'étagère en Couche~2 selon une répartition horaire de \textbf{$85\,\%$ de classiques vérifiés / $15\,\%$ de \emph{montage} compositionnel} (\texttt{hearth:stapleAllocationBp = 8500}, \texttt{hearth:montageAllocationBp = 1500}).
+  \end{itemize}
+
+  \item \textbf{\texttt{Lacune SSR-3} / \texttt{KMS-2} (Hyperviseur dynamique de nœud enveloppant \texttt{EnvelopingBoundaryLeaseV50} et jurisprudence à deux vitesses)~:}
+  \texttt{HomesteadClusterNode} (\texttt{shared\_stack\_runtime.hpp:862--878}) codait précédemment en dur quatre sous-nœuds statiques avec une hypothèse de gouvernance uniforme. La Pile Souveraine \texttt{v5.0.0-HORIZON} remplace ces hypothèses rigides par l'\textbf{hyperviseur de nœud enveloppant aveugle au domaine} (\texttt{EnvelopingBoundaryLeaseV50}), permettant à un même bâtiment physique (tel un triplex ou immeuble coopératif montréalais) d'héberger des nœuds enfants polycentriques imbriqués ---~par exemple un atelier-studio solo $N_s=1$, un établi de fabrication $N_s=1$ (important les pactes de sécurité de sa guilde d'outillage externe) et un foyer domestique $N_s=4$~--- sans négociations bilatérales en $O(K^2)$ \parencite{ostrom2010}. S'échelonnant fractalement de la Pièce/Maison à la Rue et au Bassin versant biorégional, le Nœud enveloppant arbitre l'acoustique de mitoyenneté (\texttt{max\_acoustic\_cb}), la puissance (\texttt{max\_power\_mw}), l'exergie (\texttt{max\_exergy\_budget\_uj}), le rejet thermique (\texttt{max\_thermal\_delta\_mk}) et l'emprise spatiale (\texttt{bounding\_box\_mm}) selon une \textbf{jurisprudence à deux vitesses}~: des baux finis à TTL rapide (\texttt{lease\_ttl\_ms}) en \emph{voie rapide} et une préemption de danger en Couche~2 inférieure à la seconde (par exemple un aspirateur à eau d'urgence de $8\,200\,\mathrm{cB}$ préemptant un bail de calme d'atelier à $4\,500\,\mathrm{cB}$), jumelés à une escalade en \emph{voie lente} (\texttt{L4} $\to$ \texttt{L5} $\to$ Diff sémantique \texttt{L6}) qui recompile les résolutions ratifiées en précédents de garde BPMN permanents en Couche~4.
+
+  \item \textbf{\texttt{Lacune SSR-4} / \texttt{EXEC-2} (Cascade d'adaptation matérielle BPMN à 3~niveaux et décompilation structurée de Diff sémantique \texttt{UpwardYieldPacketV31})~:}
+  Pour soutenir le \textbf{franchisage à code source ouvert («~Le système Speedee sans la rente~»)} à travers les trois Bibliothèques souveraines (\emph{Graphe ontologique}, \emph{Registre d'orchestration} et \emph{Ligne de base physique}), \texttt{col-execd} remplace les branches impératives de flux par \texttt{EvaluateBpmnHardwareCascadeV50}~: (\textbf{Niveau~1}) \emph{mise à l'échelle automatique de paramètres SI} sur les volumes (\texttt{mL}) et la puissance thermique (\texttt{mW} $\to$ \texttt{ms}) $\to$ (\textbf{Niveau~2}) \emph{substitution de macro-activité} greffant des sous-flux fonctionnellement équivalents via des activités d'appel BPMN $\to$ (\textbf{Niveau~3}) \emph{blocage dur de contrainte vraie}. Lorsque \texttt{col-execd} bute sur une condition qu'il ne peut résoudre seul, il émet un \texttt{UpwardYieldPacketV31} de 64~octets portant des motifs explicites v5.0 (\texttt{SUBSTRATE\_DRIFT\_ADAPTER\_REQUIRED}, \texttt{ENVELOPE\_LEASE\_CONTENTION}, \texttt{TRUE\_CONSTRAINT\_HARDWARE\_GAP}, \texttt{SCAVENGED\_L7\_BLIND\_HARDBLOCK}) destinés à être décompilés vers le haut par \texttt{col-commonsd} en Cartes de Diff sémantique lisibles en Couche~6.
+
+  \item \textbf{\texttt{Lacune SSR-5} et mises à niveau \texttt{col-telemetryd} / \texttt{col-storaged} / \texttt{col-adversaryd} (Provenance de flotte matérielle en 3~stades, intendance de rétrofit et \texttt{collective:thermodynamicProof})~:}
+  Les établissements réels s'amorcent sur des appareils récupérés du commerce plutôt que sur de faux arbres technologiques de jeu de rôle. Afin de saisir la mécanique thermodynamique exacte de l'émancipation matérielle, \texttt{col-telemetryd} distingue trois drapeaux de provenance de flotte matérielle aux côtés de \texttt{QUALITY\_SIMULATED = 0x01}~:
+  \begin{itemize}
+    \item \texttt{QUALITY\_SCAVENGED\_L7\_SHIM = 0x04} (\textbf{Flotte récupérée de Couche~7 Stade~I})~: Shims à pince de courant et thermistance rubanée présentant une incertitude diagnostique de $\pm 1\,500\,\mathrm{bp}$, une ponction de veille continue \texttt{parasitic\_shim\_overhead\_mw} et des blocages durs aveugles inopinés en plein lot.
+    \item \texttt{QUALITY\_RETROFIT\_HYBRID = 0x08} (\textbf{Flotte hybride Droit à la réparation Stade~II})~: Châssis lourds récupérés dotés de cartes contrôleurs ouvertes ESP32/RISC-V/STM32 de Couche~2 et d'adaptateurs métriques imprimables ($\pm 350\,\mathrm{bp}$ d'incertitude), consignés dans \texttt{col-storaged} via \texttt{ProofOfStewardshipRetrofitRecordV50} comme événement de preuve d'intendance Couche~3 de premier rang ($\Delta V$ et $\Delta R_{i,\mathrm{bp}}$).
+    \item \texttt{QUALITY\_OPEN\_SPEC\_NATIVE = 0x02} (\textbf{Flotte native à spécification ouverte Stade~III})~: Télémétrie native signée \texttt{ATECC608A} ($\pm 50\,\mathrm{bp}$ d'incertitude) diffusant en continu des registres d'harmoniques de roulement et d'usure au régime moteur afin que \texttt{col-execd} planifie des remplacements métriques préventifs de 5~minutes sur l'établi voisin.
+  \end{itemize}
+  Parallèlement, \texttt{col-adversaryd} modélise \texttt{ScavengedHardwareTributeEvent} (quantifiant l'hémorragie fiduciaire de pièces en Couche~7 en \texttt{cents} entiers et les tics d'attente multi-jours de messagerie externe lorsqu'un appareil de Stade~I subit un blocage dur aveugle), tandis que \texttt{col-storaged} engage des résumés \texttt{ThermodynamicProofRecord} (\texttt{collective:thermodynamicProof}) pour classer les lignées de franchises ouvertes selon l'efficacité exergétique empirique, les pertes et le \texttt{observed\_mtbf\_sec}.
+\end{enumerate}
+
+\begin{lstlisting}[language=C++,label={lst:v50-horizon-audit-structs},caption={Drapeaux de provenance matérielle C++20 ratifiés v3.2 / v5.0.0-HORIZON, trame structurée de Diff sémantique \texttt{UpwardYieldPacketV31} et enregistrement d'escalade du tribut Couche~7.}]
+#include <array>
+#include <cstdint>
+
+namespace collective::v50 {
+
+// Lacune SSR-5 : drapeaux de provenance flotte materielle en 3 stades dans col-telemetryd
+enum HardwareFleetQualityFlags : uint8_t {
+    QUALITY_SIMULATED          = 0x01, // Producteur sortant Oasis Couche 1b SITL seul
+    QUALITY_OPEN_SPEC_NATIVE   = 0x02, // Stade III : ATECC608A natif (+/- 50 bp, usure predictive)
+    QUALITY_SCAVENGED_L7_SHIM  = 0x04, // Stade I : Shim L2 (+/- 1500 bp, taxe veille mW)
+    QUALITY_RETROFIT_HYBRID    = 0x08  // Stade II : Retrofit ouvert RISC-V/ESP32 (+/- 350 bp)
+};
+
+// Lacune SSR-4 / EXEC-2 : motifs ascendants structures pour Diff semantiques L4 -> L5 -> L6
+enum class UpwardYieldReasonV50 : uint8_t {
+    INVENTORY_STOCK_MISS              = 0,
+    SUBSTRATE_DRIFT_ADAPTER_REQUIRED  = 1, // Nouvelle revision capteur L2 viole ancien schema WASM
+    ENVELOPE_LEASE_CONTENTION         = 2, // Conflit acoustique/puissance dans Noeud enveloppant
+    UNMAPPED_POLICY_CONFLICT          = 3, // Scrutin precedent Jurisprudence voie lente requis
+    TRUE_CONSTRAINT_HARDWARE_GAP      = 4, // Deficit physique limite cascade BPMN Niveau 3
+    SCAVENGED_L7_BLIND_HARDBLOCK      = 5  // Panne imprevue carte scellee / pompe Stade I
+};
+
+// Trame ascendante strictement de 64 octets aveuglee par DID emise sur l4_l5.sock
+struct alignas(64) UpwardYieldPacketV31 {
+    uint64_t                yield_packet_id;
+    uint64_t                workflow_instance_id;
+    uint64_t                token_id;
+    uint64_t                scope_entity_id;
+    int64_t                 required_si_value;     // ex. temp requise mK ou acoustique cB
+    int64_t                 observed_si_capability;// ex. temp max outil mK ou plafond bail cB
+    std::array<uint8_t, 8>  claim_handle_prefix;   // Prefixe du ClaimHandle aveugle 24 o (zero DID)
+    UpwardYieldReasonV50    yield_reason;
+    uint8_t                 fleet_quality_flag;    // 0x04, 0x08 ou 0x02
+    std::array<uint8_t, 6>  reserved_pad;
+};
+static_assert(sizeof(UpwardYieldPacketV31) == 64, "UpwardYieldPacketV31 must be 64 bytes");
+
+// Lacune SSR-5 : escalade de tribut d'un blocage dur aveugle L7 dans col-adversaryd
+struct ScavengedHardwareTributeEvent {
+    uint64_t tool_entity_id;
+    uint64_t fault_hlc_ms;
+    int64_t  fiat_parts_tribute_cents; // Ponction sur reserve fiduciaire externe (cents entiers)
+    int64_t  courier_stall_duration_ms;// Arret de flux sur plusieurs jours attente messager L7
+    int64_t  unmitigated_erc_spike_uj; // Penalite d'exergie incorporee en decharge (lambda_ERC uJ)
+};
+
+} // namespace collective::v50
+\end{lstlisting}
+
+\section{Feuille de route d'ingénierie priorisée en cinq jalons}
+\label{sec:next-sprint-roadmap}
+
+Parce que chaque plafond et chaque lacune transversale interagit avec les couches adjacentes ---~corriger la physique à cerveau divisé (Plafond~3) suppose des emplacements de propriétés propres en Couche~3 (Plafond~2), promouvoir le moteur Wasmtime (Plafond~1) exige de satisfaire aux invariants corrigés de microjoules et de provenance (Plafonds~6 et~7) sous le \emph{Scénario Zéro}, et activer la fédération du Temps illimité (\texttt{Lacunes SSR-1}--\texttt{SSR-5}) s'appuie sur le substrat Wasmtime et \texttt{SOCK\_SEQPACKET}~--- le Conseil a ratifié une feuille de route d'ingénierie strictement séquencée en cinq jalons (tableau~\ref{tab:engineering-roadmap}).
+
+\begin{table}[htbp]
+\centering
+\caption{Feuille de route d'ingénierie priorisée en cinq jalons, du prototype du Lot~402 à la production auto-hébergée \texttt{v5.0.0-HORIZON} à Temps illimité et $300+$ flux.}
+\label{tab:engineering-roadmap}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}clp{4.4cm}p{5.1cm}@{}}
+\toprule
+\textbf{Jalon} & \textbf{Démons cibles} & \textbf{Livrables d'ingénierie fondamentaux} & \textbf{Porte de sortie et de vérification canari} \\
+\midrule
+\textbf{M1~: Hygiène numérique, vie privée \& salubrité} & \texttt{col-execd}, \texttt{col-telemetryd}, \texttt{uhai} & Corriger bogue $10^{12}\,\mu\text{J}/\text{MJ}$ (\texttt{execd\_self\_host.hpp:324})~; purger flottants d'anneau~; remplacer DID par \texttt{ClaimHandle} 24~o~; imposer provenance 6~paliers et réinitialiser maintien Bigelow sous $333\,150\,\text{mK}$. & Zéro flottant IEEE-754 dans en-têtes \texttt{uhai}/\texttt{col-execd}~; \texttt{0x01} synthétique rejeté aux portes alimentaires~; test chute en zone danger réussi. \\
+\addlinespace[4pt]
+\textbf{M2~: Arène multi-instances \& verrous L3} & \texttt{col-storaged}, \texttt{col-execd}, \texttt{col-swarmd} & Évacuer champs pois de L4 vers RocksDB L3~; déployer arène \texttt{BpmnTokenFrame} 64~o + bitset 64~bits~; supprimer singleton \texttt{HasWorkflow}~; ajouter \texttt{L3ResourceLeaseLock} $\prec_{\text{res}}$ + TTL HLC. & $4$ planches de pois décalées + $2$ marmites de soupe s'exécutent en parallèle sans collision de station ni interblocage sur $50\,000$ tics. \\
+\addlinespace[4pt]
+\textbf{M3~: Physique L1b fermée \& récupération} & \texttt{Oasis (L1b)}, \texttt{col-execd} & Purger minuteries bio L4~; ajouter $\text{GDD}$ photothermiques et nécrose gel/sécheresse dans \texttt{soil\_physics.hpp}~; câbler \texttt{ActuationEnvelopeV1} 64~o~; implémenter jetons 12~états et sagas de récupération vers l'avant. & Conservation de masse de $100{,}00\,\%$ ($10\,000\,\text{bp}$) vérifiée lors de pannes simulées, épisodes de gel et récupération \texttt{BSFL} de lots avariés. \\
+\addlinespace[4pt]
+\textbf{M4~: VM Wasmtime \& échelle calme 300~flux} & \texttt{col-execd}, \texttt{col-kmsd}, \texttt{col-commonsd} & Embarquer moteur bytecode Wasmtime sans flottant dans \texttt{col-execd/main.cpp}~; basculer vers \texttt{SOCK\_SEQPACKET}~; livrer 4~lois UX apaisée ($\Pi_{\text{calm}}$, $\rho_{\text{human}} \le 0{,}70$). & Porte \emph{Scénario Zéro} au vert~: $N = 320$ flux concurrents trempent $\ge 10\,000$ tics Lot~402 à $<5$ tournées quotidiennes visibles et zéro défaut. \\
+\addlinespace[4pt]
+\textbf{M5~: Intégration Temps illimité \texttt{v5.0.0-HORIZON}} & Les 9 démons (\texttt{col-execd}, \texttt{col-kmsd}, \texttt{col-commonsd}, \texttt{col-storaged}, \texttt{col-telemetryd}, \texttt{col-adversaryd}) & Livrer $V_{i,\mathrm{bp}}(t) = 10\,000 + R_{i,\mathrm{bp}}(t)$ et Équilibre dormant (\texttt{SSR-1})~; lentilles \emph{Garde-Manger}/\emph{Atelier}/\emph{Boulangerie} et \texttt{AnonymousAppetiteLeaseV50} 64~o (\texttt{SSR-2})~; \texttt{EnvelopingBoundaryLeaseV50} et Jurisprudence deux vitesses (\texttt{SSR-3})~; cascade matérielle BPMN 3~niveaux et Diffs sémantiques \texttt{UpwardYieldPacketV31} (\texttt{SSR-4})~; drapeaux flotte 3~stades (\texttt{0x04}/\texttt{0x08}/\texttt{0x02}) et \texttt{ProofOfStewardshipRetrofitRecordV50} (\texttt{SSR-5}). & Immunité contre détournement de nœud dormant vérifiée pour $N_s=1,2,50$~; bail fin de semaine auto-expire sans perte~; aspirateur à eau voie rapide préempte bail calme studio en $<100\,\mathrm{ms}$~; rétrofit Stade~I$\to$II$\to$III élimine tribut L7 et réalise la Libération Zéro-Stat. \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{Matrice déterministe de régression canari et basculement en auto-hébergement}
+
+Pour prévenir toute régression architecturale une fois les jalons~M1 à~M4 livrés, chaque soumission touchant \texttt{core/4\_orchestrator/} ou \texttt{src/daemons/col-execd/} exécute une suite déterministe d'injection de quatre pannes SITL sur le Lot~402 avant toute promotion sous le \emph{Scénario Zéro} \parencite{kleppmann2017designing}~:
+\begin{enumerate}
+  \item \textbf{Panne solaire en pleine pasteurisation~:} Fait chuter l'état de charge de la batterie du microréseau sous $25\,\%$ pendant que \texttt{culinary\_vessel\_v1} se trouve à $355\,150\,\text{mK}$, vérifiant la suspension par délestage, le refroidissement sous $333\,150\,\text{mK}$, la remise à zéro du maintien de létalité de Bigelow et la récupération subséquente vers l'avant par \texttt{BSFL} ($\Gamma \to \text{M}$) si le délai de reprise thermique expire.
+  \item \textbf{Contention simultanée quatre planches + double foyer~:} Instancie quatre planches décalées d'\texttt{alderman\_telephone\_pea} et deux marmites \texttt{wf.soup.*} concurrentes se disputant une seule brouette (\texttt{wheelbarrow}) et une plaque à induction, vérifiant l'acquisition acyclique de verrous $\prec_{\text{res}}$ et l'absence de famine.
+  \item \textbf{Partition du maillage Anneau~1 durant une prise en charge paire~:} Coupe le lien simulé vers \texttt{cluster:creekside\_guild} pendant qu'une tournée de récolte déléguée est active, vérifiant l'expiration déterministe du bail HLC et le retour propre au Bassin commun local \texttt{WAITING\_HUMAN}.
+  \item \textbf{Rejeu multi-architecture des racines d'état~:} Rejoue des journaux d'entrée \texttt{UHAI} (\texttt{0x01}) identiques sur $10\,000$ tics sur des exécuteurs \texttt{x86\_64} et \texttt{aarch64}, vérifiant l'identité bit à bit des racines de Merkle Blake3 de RocksDB à chaque tic de point de contrôle.
+\end{enumerate}
+
+\subsection{Synthèse~: l'Orchestrateur déterministe dans sa pleine perspective}
+
+À travers les huit chapitres de ce volume compagnon, une thèse architecturale unique a gouverné chaque décision de conception~: \emph{la liberté dans un commun matériel exige le déterminisme dans son substrat physique et la retenue dans son interface humaine} \parencite{beer1974,illich1973,ostrom1990}. Lorsqu'un moteur de flux s'en remet à des services infonuagiques non déterministes, à la dérive des flottants IEEE-754, à des chaînes non typées ou à des notifications poussées coercitives, les habitants ne peuvent faire confiance ni à ses enveloppes de sécurité ni à sa neutralité sociale. À l'inverse, lorsque la Couche~4 est ramenée à un automate adressé par contenu et sans flottant ---~lisant des entiers SI conservés en Couche~3, déléguant l'actionnement en boucle fermée par bande morte de Schmitt à des microcontrôleurs de Couche~2 enracinés matériellement, acheminant l'entropie irréversible dans des sagas physiques de récupération conservant la masse, éprouvant chaque mise à niveau sur $10\,000$ tics canaris isolés sur le Lot~402 et présentant aux gardiens et gardiennes des tournées volontaires calmes aveuglées par DID et bornées par $\rho_{\text{human}} \le 0{,}70$~--- l'orchestration s'efface dans l'arrière-plan silencieux de la vie quotidienne. Ce qui demeure au premier plan est ce qui comptait depuis toujours~: un sol fertile, des foyers partagés, des ruelles solidaires et une agentivité humaine sans hâte.

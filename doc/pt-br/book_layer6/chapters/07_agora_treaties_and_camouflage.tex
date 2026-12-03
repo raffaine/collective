@@ -1,0 +1,519 @@
+\chapter{A Ágora Biorregional, Tratados Ricardianos e Camuflagem Semântica Mundana}
+\label{ch:agora-treaties}
+
+\epigraph{Sistemas policêntricos tendem a aprimorar a inovação, o aprendizado, a adaptação, a confiabilidade, os níveis de cooperação dos participantes e o alcance de resultados mais eficazes, equitativos e sustentáveis em múltiplas escalas.}{--- Elinor Ostrom, \emph{Beyond Markets and States: Polycentric Governance of Complex Economic Systems} \parencite{ostrom2010}}
+
+Nenhum sítio, chácara ou núcleo de bairro é uma ilha de autossuficiência ecológica ou industrial. Uma comunidade resiliente em um lote de meio hectare consegue cultivar leguminosas perenes, zelar por compostagem em ciclo fechado e equilibrar uma microrrede de $48\,\mathrm{V}$ no telhado, mas não consegue fundir aço especial para rolamentos, fabricar células fotovoltaicas de silício, manter um centro cirúrgico de trauma terciário nem governar sozinha toda uma bacia hidrográfica \parencite{ostrom1990,georgescu1971}. Por outro lado, a história expõe os dois perigos gêmeos que destroem a autonomia local sempre que assentamentos se federam de forma descuidada: ou a coordenação horizontal degringola em mercados de mercadorias mediados por preço que financeirizam o cuidado doméstico e exaurem as águas da região \parencite{raworth2017,han2015}, ou instituições de auxílio mútuo não convencionais se anunciam em um vocabulário ideológico espalhafatoso que atrai imediatamente o cerco regulatório, fiscal e contencioso das burocracias estatais e corporativas legadas \parencite{scott1998}.
+
+A Camada~6 resolve ambos os perigos dentro do daemon \texttt{col-commonsd}. Através da fronteira do socket interno (\texttt{/run/collective/ipc/l5\_l6.sock}), o \texttt{col-commonsd} convoca a \textbf{Ágora Biorregional}: um comum deliberativo calmo e não gamificado que abrange sete Anéis Concêntricos de Confiança ($R_0 \dots R_6$), combinando Assembleias Cidadãs por sorteio, painéis ecológicos das Gerações Futuras e mapas de argumentos que preservam a dissidência com um Leilão Contínuo Duplo (\texttt{CDA}) em inteiros puros de 64 bits para excedentes industriais e ecológicos. Através da fronteira do socket externo (\texttt{/run/collective/ipc/l6\_l7.sock}), o \texttt{col-commonsd} compila pactos internodais ratificados em \textbf{Tratados Ricardianos Internodais} criptograficamente imutáveis \parencite{grigg2004}, enquanto submete toda diretiva destinada ao sistema legado ao \textbf{Filtro de Camuflagem Semântica Mundana}. Ao envolver fluxos físicos entre nós dentro de institutos cooperativos e fundiários convencionais do direito brasileiro e assegurar que zero bytes de Identificadores Descentralizados (\texttt{DID}s) internos, cédulas de votação ou arestas da Teia de Confiança jamais cruzem para a Camada~7, a Comunidade Semântica alcança escala regional policêntrica aliada à imunidade constitucional contra devassas e intimações por meio da inexistência arquitetural de dados \parencite{naacp1958}.
+
+\section{Formatos Deliberativos nos Anéis Concêntricos de Confiança ($R_0 \dots R_6$)}
+\label{sec:agora-trust-rings}
+
+Nas plataformas sociais convencionais, o discurso cívico é achatado em um único \emph{feed} global de engajamento ranqueado pela velocidade da indignação, pela contagem de seguidores e pela amplificação algorítmica \parencite{zuboff2019,gray2018darkpatterns}. Tais arquiteturas violam a Lei da Variedade Requisita de Stafford Beer \parencite{beer1972,ashby1956}: decisões íntimas do lar são superexpostas a desconhecidos, enquanto dilemas hidrográficos de toda uma bacia se afogam em ruído performativo. Seguindo os princípios de desenho de Elinor Ostrom para empreendimentos aninhados \parencite{ostrom1990,ostrom2010}, a Camada~6 estrutura a deliberação ao longo de sete Anéis Concêntricos de Confiança ($R_0$ a $R_6$), impostos criptograficamente pela Camada~5 (\texttt{col-kmsd}) e projetados de forma contextual pelas aplicações especializadas da Constelação.
+
+\subsection{Topologia e Formatos Institucionais dos Sete Anéis de Confiança}
+
+Cada Anel de Confiança vincula uma jurisdição espacial e social específica a uma cadência deliberativa, uma premissa de transporte em rede e uma postura de compensação econômica adequadas, conforme formalizado na Tabela~\ref{tab:concentric-trust-rings}.
+
+\begin{table}[htbp]
+\centering
+\caption{Anéis Concêntricos de Confiança ($R_0 \dots R_6$) da Ágora Biorregional: jurisdição espacial, substrato de transporte, formato deliberativo principal e postura econômica e de cuidado.}
+\label{tab:concentric-trust-rings}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}clp{3.1cm}p{3.6cm}p{3.8cm}@{}}
+\toprule
+\textbf{Anel} & \textbf{Jurisdição} & \textbf{Transporte e Latência} & \textbf{Formato Deliberativo Principal} & \textbf{Postura Econômica e de Cuidado} \\
+\midrule
+$R_0$ & Santuário Pessoal e Doméstico & Barramento local / VLAN~30 ($<5\,\mathrm{ms}$) & Rodas de lareira não mediadas; escudos de descanso somático; escalas de cuidado doméstico. & Piso incondicional $B_{\mathrm{baseline}}$; zero cunhagem de tokens (\texttt{== 0}). \\
+\addlinespace[3pt]
+$R_1$ & Nó Soberano Local / Assembleia da Lareira & LAN cabeada / Wi-Fi local ($<20\,\mathrm{ms}$) & Assembleia unitária consensual \parencite{mansbridge1980}; votações bicamerais por quórum; Conselhos de Revisão. & Retirada no Fundo Comum compartilhado; guarda interna a preço zero. \\
+\addlinespace[3pt]
+$R_2$ & Malha de Bairro, Vale e Subprefeitura (ex.: Lapa, Mooca, Parelheiros) & RF ponto-a-ponto de curto alcance / fibra ($<250\,\mathrm{ms}$) & Grupos de trabalho entre núcleos; agendamento compartilhado de biblioteca de ferramentas e ciclomobilidade. & Crédito mútuo pareado de soma zero \texttt{BCC} ($[-C_{u\to v}, +C_{v\to u}]$). \\
+\addlinespace[3pt]
+$R_3$ & Congressos de Bacia (Sub-Bacia do Alto Tietê / Guarapiranga / Rio Claro) & LoRa direcional / DTN Reticulum ($1\,\mathrm{s}$--$6\,\mathrm{h}$) & Assembleias Cidadãs por sorteio \parencite{fishkin1991}; painéis ecológicos das Gerações Futuras. & \texttt{BCC} limitado por tratado + multiplicadores hidrológicos $\lambda_{\mathrm{ERC}}$. \\
+\addlinespace[3pt]
+$R_4$ & Guildas e Assembleias Biorregionais ($\le 150\,\mathrm{km}$, Cantareira ao Vale do Ribeira) & Reticulum multissalto / mensageiro físico ($1\,\mathrm{h}$--$7\,\mathrm{d}$) & Mapas assíncronos de argumentos; normas técnicas interguildas e pactos de fundição pesada. & \texttt{CDA} de Exergia em inteiros puros descendo $\mathrm{L6}\to\mathrm{L3}$; Júbilos dos Comuns. \\
+\addlinespace[3pt]
+$R_5$ & Federação Continental & Transporte ferroviário \emph{store-and-forward} / troncos de gateway ($1\,\mathrm{d}$--$30\,\mathrm{d}$) & Congressos de delegados federados; tratados ricardianos de minerais e corredores ferroviários. & Escambo custodiado multimarco \texttt{Treaty\_CID} e comuns de conhecimento. \\
+\addlinespace[3pt]
+$R_6$ & Comum Planetário e Santuário de Chegada & Arquivos tolerantes a atraso / portal municipal aberto & Pactos de padrões científicos; petições abertas de vizinhos; acolhida de hóspedes e migrantes. & Piso universal de abrigo humanitário ($B_{\mathrm{baseline}}$); zero perfilamento. \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+Em vez de forçar toda questão coletiva pelo funil adversarial do voto majoritário simples, a Ágora equipa guardiões e guardiãs com quatro instituições deliberativas complementares, ajustadas ao caráter epistêmico de cada decisão:
+
+\begin{enumerate}
+  \item \textbf{Assembleias Unitárias de Lareira e Mapas Estruturados de Argumentos ($R_1 \dots R_4$):} Apoiando-se na distinção de Jane Mansbridge entre democracia unitária entre iguais presenciais e procedimentos adversariais diante de interesses divergentes \parencite{mansbridge1980}, assembleias locais $R_1$ deliberam primeiro em busca de síntese de alto consenso, escalando para cédulas bicamerais formais com supermaioria ($50\%$, $66\%$ ou limiares constitucionais de $80\%$) apenas quando conflitos reais persistem. Seguindo a ética do discurso de J\"{u}rgen Habermas \parencite{habermas1996between}, o \texttt{col-commonsd} exibe propostas contestadas como mapas de argumentos estruturados lado a lado, vinculando cada alegação factual a telemetria endereçada por conteúdo da Camada~3 ou evidências arquivísticas (\texttt{CID}s), em vez de \emph{threads} cronológicas de comentários que premiam quem grita mais alto ou tem mais fôlego para insistir \parencite{freeman1972}.
+  \item \textbf{Assembleias Cidadãs por Sorteio ($R_2 \dots R_5$):} Quando questões técnicas ou distributivas afetam dezenas de assentamentos---como realocar cotas de irrigação na estiagem paulista de junho a setembro ou definir o local de uma fundição por indução compartilhada---o \texttt{col-kmsd} e o \texttt{col-commonsd} convocam minipúblicos deliberativos escolhidos por sorteio criptográfico verificável \parencite{fishkin1991}. A amostragem aleatória estratificada entre os nós afetados impede que castas políticas cristalizadas ou elites informais capturem as pautas regionais \parencite{freeman1972}, garantindo às turmas rotativas alívio remunerado de exergia e tarefas cotidianas para ouvir laudos agronômicos e redigir opções equilibradas de decisão.
+  \item \textbf{Painéis Ecológicos das Gerações Futuras ($R_1 \dots R_6$):} Inspirada por mandatos estatutários de guarda intergeracional \parencite{wales2015future}, pelos limites biofísicos da Economia Donut \parencite{raworth2017} e pela concepção guarani Mbya do \emph{Tekoha} nas Terras Indígenas do Jaraguá e Tenondé Porã (Parelheiros), toda proposta que altere captação em bacia hidrográfica, trajetórias de carbono orgânico do solo ou infraestrutura de longa duração precisa passar pelo crivo de um painel permanente das Gerações Futuras. Munido de modelos determinísticos de prospecção biofísica em múltiplas décadas projetados sobre a superfície semântica, o painel detém poder de veto suspensivo sempre que o Custo Assintótico de Reposição Ecológica projetado ($\lambda_{\mathrm{ERC}}$) ultrapassar os limiares de recarga regenerativa.
+  \item \textbf{Conselhos de Revisão Restaurativa ($R_1 \dots R_3$):} Conflitos, quebras de pacto e danos interpessoais dentro de um nó ou entre nós vizinhos jamais são julgados por murais públicos de linchamento moral ou penalidades algorítmicas automatizadas. Ancorados na justiça restaurativa de Howard Zehr \parencite{zehr1990} e articulados aos núcleos restaurativos dos CEJUSCs (TJSP), os Conselhos de Revisão reúnem as partes afetadas e pares sorteados em círculos confidenciais voltados a nomear o dano concreto, reparar equilíbrios materiais e recompor laços relacionais, preservando integralmente o piso incondicional de sobrevivência de cada participante.
+\end{enumerate}
+
+\subsection{Esquemas de Justificativa que Preservam a Dissidência e Contenção de Máquina}
+
+Modelos de linguagem dentro da Ágora operam estritamente como instrumentos clericais delimitados---transcrevendo falas multilíngues, recuperando séries citadas da Camada~3 e formatando atas estruturadas---nunca como árbitros retóricos \parencite{bender2021parrots}. Sempre que uma assembleia conclui uma deliberação, o \texttt{col-commonsd} compila um documento JSON-LD candidato \texttt{DeliberationRationaleV1} sujeito a quatro restrições constitucionais rígidas:
+
+\begin{enumerate}
+  \item \textbf{Separação Estrutural Tripartite:} Todo resumo gerado deve particionar as proposições em três arranjos disjuntos---\texttt{consensus\_points}, \texttt{majority\_arguments} e \texttt{minority\_dissents}---ancorando cada enunciado a hashes explícitos de trechos da ata ou \texttt{CID}s de telemetria da Camada~3.
+  \item \textbf{Co-Assinatura Obrigatória da Dissidência (Regra de \emph{Steelman}):} Um resumo rascunhado por máquina ou por escrivão \emph{não pode} ingressar no registro imutável de governança da Camada~5 até que representantes de cada perspectiva registrada assinem criptograficamente suas respectivas seções. Em particular, cada entrada em \texttt{minority\_dissents} exige uma co-assinatura Ed25519 ou BBS+ explícita dos guardiões dissidentes confirmando que sua objeção foi reconstruída em sua versão mais forte e honesta (\emph{steel-manned}), em vez de caricaturada pela maioria.
+  \item \textbf{Zero Ranqueamento ou Recomendação de Voto:} A decodificação restrita por gramática dentro do \texttt{col-commonsd} remove adjetivos avaliativos comparativos, pontuações escalares de argumentos e recomendações prescritivas de voto.
+  \item \textbf{Etiquetagem Imutável de Proveniência e Sobreposição Não Mediada:} Todo campo resumido por máquina carrega \texttt{provenance = MACHINE\_DRAFTED\_HUMAN\_APPROVED} (ou \texttt{MACHINE\_GENERATED} enquanto aguarda revisão). Além disso, qualquer conselho ou assembleia pode invocar um \textbf{Espaço Não Mediado} ou o \textbf{Protocolo de Recusa} \parencite{hirschman1970,costanzachock2020design}: a captação por microfones de hardware, a transcrição de voz para texto, a sumarização por LLM e a indexação vetorial são fisicamente desativadas no \texttt{col-commonsd}, garantindo que saberes culturais sagrados indígenas ou quilombolas, círculos restaurativos íntimos e coordenadas de habitats sensíveis permaneçam integralmente fora do livro-contábil.
+\end{enumerate}
+
+\subsection{Renderização Antipanóptica, Malha Assíncrona DTN e Júbilos dos Comuns}
+
+Para impedir que a participação cívica sofra mutação para vigilância ou pressão de conformidade, a Camada~6 impõe visibilidade assimétrica estrita. A lousa pessoal Constelação de cada guardião exibe sua própria posição, delegações ativas e recibos de cédula verificáveis com auditoria aberta \parencite{adida2008helios,juels2005coercion}; as visões públicas da Ágora renderizam \emph{apenas} propostas ratificadas, registros de justificativa co-assinados, pontos-base agregados de participação e totais anonimizados de apuração. O \texttt{col-commonsd} recusa-se a construir, consultar ou exibir placares globais de reputação, rankings de contribuintes ou grafos sociais que revelem quem abonou, delegou para quem ou votou ao lado de quem.
+
+Nos Anéis de Confiança externos ($R_3 \dots R_6$), os assentamentos se comunicam por rádios LoRa direcionais, enlaces de pacotes Reticulum sobre cristas da Cantareira e da Serra do Mar e mensageiros em triciclos de carga (\emph{sneakernet}), onde latências de ida e volta levam horas ou dias \parencite{fall2003}. Em vez de pressupor sessões TCP síncronas, as deliberações da Ágora Biorregional propagam-se como pacotes CRDT Automerge endereçados por conteúdo e tolerantes a atraso \parencite{kleppmann2017automerge,shapiro2011crdt}, carimbados com Relógios Lógicos Híbridos (\texttt{HLC}) \parencite{kulkarni2014logical,lamport1978time}. As janelas de deliberação permanecem abertas por $14$ a $42$ dias para que núcleos de cabeceira na serra e núcleos de várzea ou estuário no Vale do Ribeira contribuam com evidências empíricas sem viés de conectividade em tempo real.
+
+Por fim, como microclimas, solos de origem e insolação variam de forma desigual ao longo de uma biorregião, trocas bilaterais honestas ao longo de várias estações podem acumular desequilíbrios estruturais líquidos de crédito---por exemplo, uma guilda madeireira em grota sombreada da Serra do Mar importando regularmente calorias de inverno de uma planície aluvial ensolarada do Alto Tietê ou do Vale do Paraíba. Em vez de cobrar juros compostos ou impor extração por austeridade, assembleias $R_3$ e $R_4$ convocam \textbf{Júbilos dos Comuns} sazonais \parencite{ostrom1990,kropotkin1902}. Durante um Júbilo ratificado, nós irmãos inspecionam a telemetria ecológica agregada, distinguem negligência de má-fé de assimetria geográfica estrutural e co-assinam uma reinicialização multilateral de saldos rumo a zero nos Canais Bilaterais de Compensação (\texttt{BCC}s) da Camada~3, convertendo déficits estruturais impagáveis em investimentos reconhecidos de guarda biorregional.
+
+\begin{invariant}[Co-Assinatura de Dissidência e Privacidade Antiplacar]
+\label{inv:dissent-and-privacy}
+Seja $\mathcal{R}$ qualquer artefato \texttt{DeliberationRationaleV1} da Camada~5 contendo o conjunto de dissidências minoritárias $D = \{d_1, \dots, d_m\}$, e seja $\mathcal{V}_{\mathrm{pub}}$ o conjunto de visões públicas emitidas pelo \texttt{col-commonsd}. (i)~$\mathcal{R}$ é aceito através de \texttt{l5\_l6.sock} se, e somente se, cada $d_j \in D$ portar uma assinatura válida $\sigma_j$ de seu identificador autor dissidente; e (ii)~nenhuma visão $v \in \mathcal{V}_{\mathrm{pub}}$ jamais projeta arestas pareadas de confiança $(u, w) \in E_{\mathrm{WoT}}$, alvos de delegação ou ranqueamentos ordinais de Riqueza Reputacional individual.
+\end{invariant}
+
+\section{Compensação da Ágora em Exergia em Inteiros Puros e Estrita Incomensurabilidade do Cuidado}
+\label{sec:agora-cda-clearing}
+
+Enquanto a subsistência cotidiana em $R_0$ e $R_1$ se coordena por retirada voluntária no Fundo Comum e auxílio mútuo sem preço, excedentes especializados trocados entre $R_2 \dots R_4$---como madeira de marcenaria seca em estufa solar, óleo vegetal prensado a frio, engrenagens CNC de reposição ou exportação diurna de microrrede---beneficiam-se de descoberta transparente de oferta e demanda. No \texttt{col-commonsd}, essa descoberta é executada por um \textbf{Leilão Contínuo Duplo (\texttt{CDA})} delimitado \parencite{smith1962experimental}, ancorado na economia termodinâmica de Nicholas Georgescu-Roegen \parencite{georgescu1971}: lances de compra e ofertas de venda são denominados em exergia física incorporada, em vez de moeda fiduciária arbitrária ou tokens especulativos globais.
+
+\subsection{Estrita Incomensurabilidade do Cuidado (\texttt{domestic\_care\_token\_minting == 0})}
+
+A fronteira mais consequente na economia da Camada~6 é aquilo que a Ágora \emph{se recusa} a precificar. Quando experiências cooperativas tentam registrar, precificar ou leiloar cozinha doméstica, cuidado de bebês, acompanhamento de idosos, apoio no luto, mentoria ou triagem clínica emergencial no mesmo livro-contábil usado para chapas metálicas e quilowatts-hora, a solidariedade intrínseca do parentesco corrói-se rapidamente em placar transacional \parencite{illich1973,han2015}, ao mesmo tempo em que atrai risco de reenquadramento salarial, trabalhista e tributário sob a legislação mercantil legada \parencite{alamo1985}.
+
+Sob a carta ratificada da Comunidade Semântica v3.1, os pisos de cuidado humano e sobrevivência (nutrição $B_{\mathrm{baseline}}$, água potável, abrigo térmico, cuidado doméstico $R_0$, cuidado de crianças e pessoas idosas, ensino de aprendizagem artesanal e triagem médica aguda) são \textbf{estritamente incomensuráveis} com créditos negociáveis de exergia:
+\begin{equation}
+  \texttt{domestic\_care\_token\_minting} \;\equiv\; 0.
+  \label{eq:care-non-commensurability}
+\end{equation}
+Dentro do \texttt{col-commonsd}, toda IRI de ontologia de recursos sob \texttt{https://w3id.org/collective/v1/taxonomy} mapeia para um \texttt{ResourceDomainClass} de 16 bits fortemente tipado. Qualquer tentativa de submeter uma \texttt{AgoraOrderV3} visando a faixa reservada \texttt{0x0000..0x0FFF} de cuidado e sobrevivência básica é rejeitada deterministicamente no ingresso da Camada~6 com \texttt{ERR\_CARE\_NON\_COMMENSURABLE} antes de alcançar o livro de ordens.
+
+\begin{invariant}[Estrita Incomensurabilidade do Cuidado]
+\label{inv:care-non-commensurability}
+Seja $\mathcal{T}_{\mathrm{care}}$ o conjunto de classes ontológicas que abrangem cuidado doméstico $R_0$, nutrição e abrigo $B_{\mathrm{baseline}}$, cuidado infantil e de idosos, pedagogia e triagem clínica, e seja $\mathcal{B}_{\mathrm{CDA}}$ o livro de ordens ativo do \texttt{col-commonsd}. Para todo tick $t$, $\mathcal{B}_{\mathrm{CDA}}(t) \cap \mathcal{T}_{\mathrm{care}} = \varnothing$, e o acumulado de unidades de exergia ou crédito mútuo cunhadas a partir de atividades de cuidado doméstico satisfaz $\sum_{t} \Delta E_{\mathrm{care}}(t) = 0$.
+\end{invariant}
+
+\subsection{Atualizando \texttt{AgoraOrder} para Microjoules em Inteiros Puros de 64 Bits (\texttt{AgoraOrderV3})}
+
+No protótipo inicial da Fase~1 (\texttt{src/daemons/col-commonsd/main.cpp:226--298}), \texttt{AgoraOrder} e \texttt{AgoraExecution} representavam preços e quantidades como variáveis IEEE-754 \texttt{double} (\texttt{double price\_exergy\_mj}, \texttt{double quantity\_kwh}) e liquidavam pontos médios via divisão em ponto flutuante \texttt{(P\_bid + P\_ask) / 2.0} com uma verificação arbitrária de anulação por épsilon \texttt{<= 0.0001}. Entre nós heterogêneos \texttt{x86\_64} e \texttt{aarch64} reproduzindo fluxos atrasados de ordens pela malha Reticulum, modos de arredondamento IEEE-754 e resíduos subnormais ameaçam o consenso bit a bit da raiz de estado.
+
+A especificação ratificada v3.1 substitui todos os campos de ponto flutuante da Ágora por inteiros SI puros de ponto fixo de 64 bits (\texttt{AgoraOrderV3}). Cada \textbf{Crédito de Exergia} canônico equivale exatamente a $1{,}0\,\mathrm{kWh} = 3{,}6\,\mathrm{MJ}$ expressos em microjoules ($\mu\mathrm{J}$):
+\begin{equation}
+  1\text{ Crédito de Exergia} \;=\; 3{,}6\,\mathrm{MJ} \;=\; 3{.}600{.}000{.}000{.}000\,\mu\mathrm{J} \;=\; 3{,}6 \times 10^{12}\,\mu\mathrm{J}.
+  \label{eq:exergy-credit-uj}
+\end{equation}
+Como $2^{64} - 1 \approx 1{,}844 \times 10^{19}\,\mu\mathrm{J} \approx 5{,}12\,\mathrm{GWh}$, microjoules em inteiros sem sinal de 64 bits representam desde um único pulso de sensor de miliwatt-milissegundo ($1\,\mathrm{mW} \times 1\,\mathrm{ms} = 1\,\mu\mathrm{J}$) até intercâmbios hidrotérmicos de armazenamento em escala biorregional com zero estouro e zero deriva fracionária.
+
+Dados o maior lance de compra cruzado $P_{\mathrm{bid}} \in \mathbb{N}$ e a menor oferta de venda $P_{\mathrm{ask}} \in \mathbb{N}$ (em $\mu\mathrm{J}$ por unidade canônica de lote) com $P_{\mathrm{bid}} \ge P_{\mathrm{ask}}$, a compensação determinística por ponto médio euclidiano calcula:
+\begin{equation}
+  P_{\mathrm{clear}} = \left\lfloor \frac{P_{\mathrm{bid}} + P_{\mathrm{ask}}}{2} \right\rfloor, \qquad
+  r_{\mathrm{odd}} = \left(P_{\mathrm{bid}} + P_{\mathrm{ask}}\right) \bmod 2 \;\in\; \{0, 1\},
+  \label{eq:euclidean-midpoint-cda}
+\end{equation}
+em que a adição intermediária ampla de 128 bits impede estouro da soma em 64 bits, empates no mesmo preço priorizam o \texttt{submitted\_hlc} mais antigo (prioridade temporal FIFO), e qualquer resto ímpar de paridade de $1\,\mu\mathrm{J}$ por lote $r_{\mathrm{odd}} \cdot Q_{\mathrm{matched}}$ é acumulado explicitamente no registrador \texttt{commons\_remainder\_pool\_uj} do tratado, de modo que o total de microjoules contabilizados permaneça estritamente conservado.
+
+\subsection{Descida de Liquidação em Quatro Camadas (\texttt{L6 -> L5 -> L4 -> L3})}
+
+De forma decisiva, o \texttt{col-commonsd} detém \textbf{zero autoridade} para alterar diretamente saldos da Camada~3. Um cruzamento dentro da Ágora Biorregional produz apenas uma proposta não ratificada \texttt{AgoraCandidateMatchV3} que precisa descer sequencialmente por todas as quatro membranas soberanas de verificação antes que um único microjoule seja liquidado:
+
+\begin{enumerate}
+  \item \textbf{Camada~6 (\texttt{col-commonsd} --- Descoberta de Candidatos):} Impõe \texttt{!IsCareDomain(taxonomy\_id)}, cruza lances e ofertas inteiros sob um \texttt{Treaty\_CID} ativo, calcula $(P_{\mathrm{clear}}, r_{\mathrm{odd}})$ e transmite \texttt{AgoraCandidateMatchV3} para dentro através de \texttt{/run/collective/ipc/l5\_l6.sock}.
+  \item \textbf{Camada~5 (\texttt{col-kmsd} --- Portão Criptográfico e Constitucional):} Verifica as provas anônimas de capacidade por Revelação Seletiva BBS+ de ambos os nós pares \parencite{camenisch2004signature,w3c2022vc} sem expor identidades humanas individuais, confere se a distância internodal no Anel de Confiança $d_{\mathrm{ring}}(u, v)$ satisfaz o limite ratificado do tratado $R_{\max}$ e confirma que nenhum dos assentamentos está em quarentena restaurativa.
+  \item \textbf{Camada~4 (\texttt{col-execd} --- Portão Estequiométrico e $\lambda_{\mathrm{ERC}}$):} Instancia o fluxo determinístico BPMN em Wasm de custódia do tratado, anexa concessões de prazo limite HLC para entrega e aplica o multiplicador de \textbf{Custo Assintótico de Reposição Ecológica} $\lambda_{\mathrm{ERC,bp}} \ge 10{.}000\,\mathrm{bp}$ ($1{,}0000\times$), refletindo a escassez em tempo real da bacia hidrográfica ou do aquífero:
+  \begin{equation}
+    \Delta E_{\mathrm{escrow\_uj}} = \left\lfloor \frac{Q_{\mathrm{lots}} \cdot P_{\mathrm{clear}} \cdot \lambda_{\mathrm{ERC,bp}}}{10{.}000} \right\rfloor.
+    \label{eq:erc-adjusted-escrow}
+  \end{equation}
+  À medida que o estoque local $S(t)$ se aproxima do piso ecológico $S_{\mathrm{crit}}$, $\lambda_{\mathrm{ERC,bp}} \to \infty$ assintoticamente, tornando a depleção extrativa automaticamente proibitiva antes que ocorra o colapso biofísico \parencite{raworth2017,meadows2008}.
+  \item \textbf{Camada~3 (\texttt{col-storaged} --- Liquidação Pareada de Soma Zero \texttt{BCC}):} Mediante atestado de recebimento ancorado em hardware da Camada~2 (\texttt{0x02}), o \texttt{col-storaged} verifica se a transferência ajustada respeita a janela de crédito do Canal Bilateral de Compensação pareado $[-C_{u \to v}, +C_{v \to u}]$ e registra o lançamento contábil de soma zero $B'_{u \to v} = B_{u \to v} - \Delta E_{\mathrm{escrow\_uj}}$, $B'_{v \to u} = -B'_{u \to v}$. Se o limite de crédito fosse violado, a liquidação aborta de forma limpa antes da atuação física e devolve o controle para cima, à Camada~5.
+\end{enumerate}
+
+A Listagem~\ref{lst:agora-order-v3} apresenta a implementação completa em C++20 livre de ponto flutuante de \texttt{AgoraOrderV3} e seu motor euclidiano de ponto médio com resto explícito.
+
+\begin{lstlisting}[language=C++,label={lst:agora-order-v3},caption={Motor \texttt{AgoraOrderV3} em microjoules de inteiros puros impondo \texttt{domestic\_care\_token\_minting == 0} e emitindo cruzamentos candidatos \texttt{L6->L5->L4->L3}.}]
+#include <algorithm>
+#include <array>
+#include <cstdint>
+#include <vector>
+
+namespace col::commons::v3 {
+
+inline constexpr uint64_t kMicrojoulesPerMegajoule    = 1'000'000'000'000ULL; // 10^12 uJ = 1 MJ
+inline constexpr uint64_t kMicrojoulesPerExergyCredit = 3'600'000'000'000ULL; // 3.6 MJ = 1 kWh
+inline constexpr uint16_t kCareTaxonomyCeiling        = 0x0FFFU;              // Cuidado R0/R1 reservado
+
+[[nodiscard]] constexpr bool IsNonCommensurableCareTaxonomy(uint16_t taxonomy_code) noexcept {
+    // Invariante Constitucional: domestic_care_token_minting == 0
+    return taxonomy_code <= kCareTaxonomyCeiling;
+}
+
+struct alignas(64) AgoraOrderV3 {
+    uint64_t                order_id;
+    uint64_t                submitted_hlc;      // Desempate FIFO em preco-limite igual
+    uint64_t                unit_price_uj;      // Microjoules por lote canonico de recurso
+    uint64_t                quantity_lots;      // Lotes inteiros exatos (mg, mL ou unidades discretas)
+    std::array<uint8_t, 24> peer_claim_handle;  // Handle cego de 24B do no/guilda (zero DID bruto)
+    uint16_t                taxonomy_code;      // Deve exceder 0x0FFF (apenas excedente nao-cuidado)
+    uint8_t                 trust_ring_scope;   // Escopo de federacao R2..R5
+    uint8_t                 is_bid;             // 1 = Lance de compra, 0 = Oferta de venda
+    uint32_t                reserved_zero;
+};
+static_assert(sizeof(AgoraOrderV3) == 64, "AgoraOrderV3 must occupy one 64B cache line");
+
+struct alignas(64) AgoraCandidateMatchV3 {
+    uint64_t                candidate_match_id;
+    uint64_t                bid_order_id;
+    uint64_t                ask_order_id;
+    uint64_t                clearing_price_uj;        // Floor((P_bid + P_ask) / 2)
+    uint64_t                matched_lots;             // Min(Q_bid, Q_ask)
+    uint64_t                odd_remainder_pool_uj;    // ((P_bid + P_ask) % 2) * matched_lots
+    std::array<uint8_t, 16> treaty_cid_prefix;        // Referencia de Tratado Ricardiano vinculado
+};
+static_assert(sizeof(AgoraCandidateMatchV3) == 64, "Candidate match fits one 64B cache line");
+
+enum class OrderSubmitStatus : uint8_t {
+    ACCEPTED_INTO_BOOK          = 0,
+    ERR_CARE_NON_COMMENSURABLE  = 1,
+    ERR_ZERO_PRICE_OR_QUANTITY  = 2
+};
+
+class DeterministicExergyCda {
+public:
+    OrderSubmitStatus SubmitOrder(const AgoraOrderV3& order) {
+        if (IsNonCommensurableCareTaxonomy(order.taxonomy_code)) {
+            return OrderSubmitStatus::ERR_CARE_NON_COMMENSURABLE;
+        }
+        if (order.unit_price_uj == 0ULL || order.quantity_lots == 0ULL) {
+            return OrderSubmitStatus::ERR_ZERO_PRICE_OR_QUANTITY;
+        }
+        if (order.is_bid != 0U) {
+            bids_.push_back(order);
+            std::sort(bids_.begin(), bids_.end(), [](const AgoraOrderV3& a, const AgoraOrderV3& b) {
+                return (a.unit_price_uj != b.unit_price_uj)
+                           ? (a.unit_price_uj > b.unit_price_uj)
+                           : (a.submitted_hlc < b.submitted_hlc);
+            });
+        } else {
+            asks_.push_back(order);
+            std::sort(asks_.begin(), asks_.end(), [](const AgoraOrderV3& a, const AgoraOrderV3& b) {
+                return (a.unit_price_uj != b.unit_price_uj)
+                           ? (a.unit_price_uj < b.unit_price_uj)
+                           : (a.submitted_hlc < b.submitted_hlc);
+            });
+        }
+        return OrderSubmitStatus::ACCEPTED_INTO_BOOK;
+    }
+
+    // Emite cruzamentos candidatos para verificacao L6 -> L5 -> L4 -> L3 (jamais muta L3!)
+    std::vector<AgoraCandidateMatchV3> EmitCandidateMatches(
+        const std::array<uint8_t, 16>& active_treaty_prefix)
+    {
+        std::vector<AgoraCandidateMatchV3> candidates;
+        while (!bids_.empty() && !asks_.empty()) {
+            AgoraOrderV3& bid = bids_.front();
+            AgoraOrderV3& ask = asks_.front();
+            if (bid.unit_price_uj < ask.unit_price_uj) {
+                break; // Spread sem cruzamento
+            }
+            const __uint128_t sum_uj =
+                static_cast<__uint128_t>(bid.unit_price_uj) + static_cast<__uint128_t>(ask.unit_price_uj);
+            const uint64_t clear_uj = static_cast<uint64_t>(sum_uj / 2U);
+            const uint64_t odd_bit  = static_cast<uint64_t>(sum_uj % 2U);
+            const uint64_t qty      = std::min(bid.quantity_lots, ask.quantity_lots);
+
+            candidates.push_back(AgoraCandidateMatchV3{
+                .candidate_match_id    = ++next_match_id_,
+                .bid_order_id          = bid.order_id,
+                .ask_order_id          = ask.order_id,
+                .clearing_price_uj     = clear_uj,
+                .matched_lots          = qty,
+                .odd_remainder_pool_uj = odd_bit * qty,
+                .treaty_cid_prefix     = active_treaty_prefix
+            });
+
+            bid.quantity_lots -= qty;
+            ask.quantity_lots -= qty;
+            if (bid.quantity_lots == 0ULL) bids_.erase(bids_.begin());
+            if (ask.quantity_lots == 0ULL) asks_.erase(asks_.begin());
+        }
+        return candidates;
+    }
+
+private:
+    std::vector<AgoraOrderV3> bids_{};
+    std::vector<AgoraOrderV3> asks_{};
+    uint64_t next_match_id_{0ULL};
+};
+
+} // namespace col::commons::v3
+\end{lstlisting}
+
+\section{O Compilador Tripartite de Tratados Ricardianos em 4 Estágios}
+\label{sec:ricardian-treaty-compiler}
+
+Canais Bilaterais de Compensação e livros de ordens da Ágora jamais flutuam em um vácuo institucional; toda relação econômica internodal é regida por um pacto explícito, ratificado por seres humanos. Apoiando-se na arquitetura do Contrato Ricardiano de Ian Grigg \parencite{grigg2004}, a Camada~6 compila cada pacto horizontal entre assentamentos irmãos em um \textbf{Tratado Ricardiano Internodal Tripartite} cujo único resumo criptográfico vincula simultaneamente a intenção moral em linguagem natural, a ontologia formal de Dados Ligados (\emph{Linked Data}) e o bytecode determinístico de execução.
+
+\subsection{Formalismo Canônico \texttt{Treaty\_CID} Prefixado por Comprimento}
+
+Um tratado ricardiano compreende três facetas sincronizadas:
+\begin{enumerate}
+  \item \textbf{Prosa Humana do Pacto ($\mathrm{Text}_{\mathrm{prose}}$):} Linguagem natural normalizada em UTF-8 NFC redigida e debatida na Ágora Biorregional, articulando solidariedade de auxílio mútuo, linhas vermelhas ecológicas, gatilhos de Júbilo dos Comuns e procedimentos restaurativos do Conselho de Revisão.
+  \item \textbf{Esquema Canônico em Dados Ligados ($\mathrm{Schema}_{\mathrm{JSON-LD}}$):} JSON-LD~1.1 fortemente tipado \parencite{w3c2020jsonld} validado contra formas SHACL \parencite{w3c2017shacl} sob \texttt{https://w3id.org/collective/v1/treaty}, especificando identificadores dos Nós Autônomos pares, limites de teto de crédito $[-C_{u \to v}, +C_{v \to u}]$ em microjoules, taxonomias permitidas de recursos não ligados ao cuidado $\mathcal{T}_{\mathrm{res}}$ e predicados de recibo dos sensores da Camada~2.
+  \item \textbf{Invariantes Determinísticos de Processo ($\mathrm{Invariants}_{\mathrm{BPMN}}$):} Coreografia BPMN~2.0 \parencite{omg2011bpmn} compilada em um binário WebAssembly livre de ponto flutuante \parencite{haas2017wasm}, impondo prazos de entrega HLC, travas de atestado em hardware em duas fases e paradas autônomas de contenção dentro do \texttt{col-execd}.
+\end{enumerate}
+
+Para garantir resistência a colisões e identidade bit a bit entre implementações, a v3.1 substitui a concatenação por delimitadores sem escape por um resumo canônico separado por domínio e prefixado por comprimento \emph{big-endian} de 64 bits:
+\begin{equation}
+  \mathrm{Treaty\_CID} = \mathrm{SHA256}\Big(
+    \texttt{"COL-TREATY-V3\textbackslash0"}
+    \;\parallel\; \mathrm{BE64}(|T|) \parallel T
+    \;\parallel\; \mathrm{BE64}(|S|) \parallel S
+    \;\parallel\; \mathrm{BE64}(|B|) \parallel B
+  \Big),
+  \label{eq:treaty-cid-v3}
+\end{equation}
+onde $T = \mathrm{NFC}(\mathrm{Text}_{\mathrm{prose}})$, $S = \mathrm{JCS}(\mathrm{Schema}_{\mathrm{JSON-LD}}) \parallel \mathrm{SHA256}(\mathrm{RDFC\text{-}1.0}(\mathrm{Schema}_{\mathrm{JSON-LD}}))$ combina a ordenação de bytes do Esquema de Canonicalização JSON RFC~8785 \parencite{rfc8785} com a Canonicalização de Conjuntos de Dados RDF W3C \texttt{RDFC-1.0} \parencite{w3c2024rdfc} de modo que grafos RDF isomórficos jamais divirjam sob renomeação de prefixos, e $B$ é o módulo Wasm reproduzível compilado a partir de $\mathrm{Invariants}_{\mathrm{BPMN}}$. Como cada faceta de comprimento variável é precedida por sua contagem exata de bytes em \emph{big-endian} de 8 bytes $\mathrm{BE64}(\cdot)$, colisões de segunda pré-imagem por deslocamento de fronteira tornam-se matematicamente impossíveis.
+
+\subsection{O Pipeline de Compilação em 4 Estágios e Despacho por Duplo Socket}
+
+Conforme ilustrado na Figura~\ref{fig:ricardian-camouflage-pipeline}, o \texttt{col-commonsd} executa a ratificação de tratados ao longo de um pipeline determinístico de quatro estágios:
+
+\begin{enumerate}
+  \item \textbf{Estágio~1 (Deliberação na Ágora e Leitura Determinística de Retorno):} Delegados dos assentamentos em articulação negociam $\mathrm{Text}_{\mathrm{prose}}$ de forma assíncrona nos Anéis $R_2 \dots R_5$. Antes que a assinatura por limiar seja destravada, o Estúdio de Tratados de cada delegado renderiza uma leitura determinística de retorno (\emph{Read-Back}) sem LLM de todos os limites numéricos extraídos ao lado das dissidências minoritárias co-assinadas, coletando assinaturas por limiar FROST / Ed25519 \parencite{shamir1979}.
+  \item \textbf{Estágio~2 (Canonicalização SHACL e \texttt{RDFC-1.0} do Esquema):} O \texttt{col-commonsd} expande $\mathrm{Schema}_{\mathrm{JSON-LD}}$ contra contextos locais endereçados por conteúdo (zero requisições HTTP externas), verifica invariantes SHACL (incluindo $\mathcal{T}_{\mathrm{res}} \cap \mathcal{T}_{\mathrm{care}} = \varnothing$ e $C_{u \to v}, C_{v \to u} \in \mathbb{N}$) e emite os bytes canônicos JCS + \texttt{RDFC-1.0} $S$. Qualquer termo não ancorado suspende a compilação para esclarecimento humano.
+  \item \textbf{Estágio~3 (Compilação de Invariantes BPMN para Wasm Livre de Ponto Flutuante):} Prazos de entrega $\tau_{\mathrm{deadline}}$, quóruns de testemunhas e gatilhos de contenção $\lambda_{\mathrm{ERC}}$ são compilados em bytecode Wasm determinístico $B$ e verificados contra o portão estático de opcodes de ponto flutuante ($0$ instruções IEEE-754).
+  \item \textbf{Estágio~4 (Hashing Canônico e Despacho Bilateral por Socket):} O \texttt{col-commonsd} calcula $\mathrm{Treaty\_CID}$ pela Equação~\eqref{eq:treaty-cid-v3} e despacha atomicamente duas projeções distintas através de suas membranas \texttt{SOCK\_SEQPACKET} adjacentes:
+  \begin{itemize}
+    \item \textbf{Para dentro através de \texttt{/run/collective/ipc/l5\_l6.sock} até o \texttt{col-kmsd}:} Transmite o pacote tripartite assinado integralmente para que a Camada~5 registre as capacidades dos pares no Protocolo de Vetor de Caminho Biorregional (\texttt{BPVP}), instale $B$ na Camada~4 (\texttt{col-execd}) e inicialize o livro-contábil pareado e delimitado \texttt{BCC} na Camada~3 (\texttt{col-storaged}).
+    \item \textbf{Para fora através de \texttt{/run/collective/ipc/l6\_l7.sock} até o \texttt{col-adversaryd}:} Remove todos os \texttt{DID}s internos, provas da Teia de Confiança e apurações de assembleia, passa o $\mathrm{Treaty\_CID}$ opaco e os parâmetros físicos de corredor pelo \textbf{Filtro de Camuflagem Semântica Mundana} e instrui a Camada~7 na DMZ da VLAN~40 a executar o invólucro jurídico correspondente.
+  \end{itemize}
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+    >=Stealth,
+    stagebox/.style={
+        rectangle, rounded corners=3pt, draw=black!85, thick,
+        fill=gray!8, minimum width=12.6cm, minimum height=0.88cm,
+        align=center, font=\footnotesize\sffamily
+    },
+    membox/.style={
+        rectangle, rounded corners=3pt, draw=black!90, very thick,
+        fill=gray!22, minimum width=5.8cm, minimum height=1.15cm,
+        align=center, font=\footnotesize\sffamily\bfseries
+    },
+    targetbox/.style={
+        rectangle, rounded corners=4pt, draw=black!80, thick,
+        fill=white, minimum width=5.8cm, minimum height=1.55cm,
+        align=center, font=\footnotesize\sffamily
+    },
+    lbl/.style={font=\scriptsize\ttfamily, align=center}
+]
+    \node[stagebox] (s1) {\textbf{Estágio 1: Deliberação na Ágora e \emph{Read-Back}} ($\mathrm{Text}_{\mathrm{prose}}$ NFC + Dissidências Co-Assinadas + Ed25519 por Limiar)};
+    \node[stagebox, below=0.45cm of s1] (s2) {\textbf{Estágio 2: Portão Ontológico e SHACL} ($\mathrm{Schema}_{\mathrm{JSON-LD}}$ $\to$ RFC 8785 JCS + W3C \texttt{RDFC-1.0}, Cuidado $\mathcal{T}_{\mathrm{res}} \cap \mathcal{T}_{\mathrm{care}} = \varnothing$)};
+    \node[stagebox, below=0.45cm of s2] (s3) {\textbf{Estágio 3: Compilação Determinística de Invariantes} ($\mathrm{Invariants}_{\mathrm{BPMN}}$ $\to$ Bytecode Wasm sem Floats + Custódias HLC)};
+    \node[stagebox, below=0.45cm of s3, fill=gray!16] (s4) {\textbf{Estágio 4: Hash Prefixado por Comprimento e Domínio} $\implies$ \texttt{Treaty\_CID} Imutável de 32 Bytes (\texttt{col-commonsd})};
+
+    \node[membox, below left=1.05cm and -2.6cm of s4] (inward) {Socket Interno \texttt{SOCK\_SEQPACKET}\\ {\normalfont\scriptsize \texttt{/run/collective/ipc/l5\_l6.sock}}};
+    \node[membox, below right=1.05cm and -2.6cm of s4] (outward) {Filtro de Camuflagem Mundana\\ {\normalfont\scriptsize \texttt{/run/collective/ipc/l6\_l7.sock}}};
+
+    \node[targetbox, below=0.8cm of inward] (l5l3) {\textbf{Núcleo Soberano (\texttt{col-kmsd} $\to$ L4 $\to$ L3)}\\ {\scriptsize Anúncio \texttt{BPVP} + Instalação Custódia Wasm}\\ {\scriptsize \texttt{BCC} Pareado Soma Zero $[-C_{u\to v}, +C_{v\to u}]$}\\ {\scriptsize BBS+ Verificado e Multiplicadores $\lambda_{\mathrm{ERC}}$}};
+    \node[targetbox, below=0.8cm of outward] (l7dmz) {\textbf{DMZ na VLAN 40 (\texttt{col-adversaryd})}\\ {\scriptsize Chassi Jurídico Tripartite: Comodato/CF-88,}\\ {\scriptsize Ato Coop.\ Lei 5.764/71, Servidão TTC/RPPN}\\ {\scriptsize \textbf{0 Bytes} de DIDs / Cédulas / Chaves Internas}};
+
+    \draw[->, thick] (s1) -- (s2);
+    \draw[->, thick] (s2) -- (s3);
+    \draw[->, thick] (s3) -- (s4);
+    \draw[->, very thick] (s4.south) -| (inward.north);
+    \draw[->, very thick] (s4.south) -| (outward.north);
+    \draw[->, thick] (inward) -- node[left, lbl] {Pacote Tripartite\\Completo} (l5l3);
+    \draw[->, thick] (outward) -- node[right, lbl] {\texttt{Treaty\_CID} Opaco\\+ Modelo Estatutário} (l7dmz);
+\end{tikzpicture}
+\caption{O compilador de Tratados Ricardianos Internodais em 4 estágios dentro do \texttt{col-commonsd}, mostrando o despacho por duplo socket para dentro através de \texttt{l5\_l6.sock} para inicializar a execução soberana das Camadas~3--5 e para fora através de \texttt{l6\_l7.sock} pelo Filtro de Camuflagem Semântica Mundana até o \emph{Cimbre} jurídico na VLAN~40.}
+\label{fig:ricardian-camouflage-pipeline}
+\end{figure}
+
+\section{O Chassi Jurídico Tripartite e o Filtro de Camuflagem Semântica Mundana}
+\label{sec:camouflage-legal-chassis}
+
+James C.\ Scott observou em \emph{Seeing Like a State} que Estados burocráticos não conseguem tributar, regular nem litigar aquilo que não logram mapear em categorias administrativas padronizadas---contudo, qualquer entidade que se anuncie como uma anomalia legível atrai fiscalização e retaliação desproporcionais \parencite{scott1998}. Assentamentos soberanos ocupam lotes urbanos e rurais reais em municípios como São Paulo, cruzam vias públicas com triciclos de carga e interligam microrredes através de divisas cadastradas em cartório. A Camada~6 rejeita, portanto, o isolacionismo jurídico ingênuo: sempre que um \texttt{Treaty\_CID} internodal ou uma compensação local de excedentes toca a jurisdição externa, o \texttt{col-commonsd} instrui o \texttt{col-adversaryd} por meio de \texttt{l6\_l7.sock} a vestir a relação física dentro de instrumentos cooperativos, associativos e fundiários consolidados no ordenamento brasileiro e paulista---o \textbf{Cimbre de Madeira} provisório que sustenta o arco até a pedra-fecho travar no lugar \parencite{ica1995}.
+
+\subsection{O Chassi Jurídico Tripartite Brasileiro e Paulista}
+
+Toda diretiva externalizada seleciona um (ou uma composição) de três invólucros estatutários testados na prática jurídica do Estado e do Município de São Paulo, segundo a modalidade física do tratado:
+
+\begin{enumerate}
+  \item \textbf{Associação Privada de Vizinhos e Comodato Gratuito de Bens (\texttt{CF/88 Art.\ 5\textordmasculine, XVII--XXI}, \texttt{Código Civil Arts.\ 53--61 e 579--585}):} Rege o socorro vicinal episódico, a solidariedade sazonal de colheita, o empréstimo emergencial de bancos de baterias e a partilha recíproca de ferramentas em mutirões. Estruturado sob a imunidade constitucional à interferência estatal na livre associação e sob o instituto civil do comodato gratuito de coisas não fungíveis e mútuo sem fins lucrativos \parencite{alamo1985}, o instrumento afasta expressamente a mercantilidade e a contraprestação pecuniária. Por inexistir preço comercial ou operação de circulação de mercadorias com intuito de lucro, as transferências permanecem fora da base de incidência de ICMS, ISSQN e obrigações consumeristas mercantis.
+  \item \textbf{Ato Cooperativo e Convênio de Rateio de Custos (\texttt{Lei 5.764/1971 Art.\ 79}, \texttt{CF/88 Art.\ 146, III, `c'}, e \texttt{Lei 12.690/2012}):} Rege a produção intercooperativa recorrente e estruturada---como moagem regional de grãos, usinagem CNC compartilhada, secagem solar de madeira manejada e compras coletivas atacadistas (\texttt{GPO}). Executado entre cooperativas registradas na \textbf{JUCESP} e vinculadas à \textbf{OCESP} ou aos programas de Economia Solidária da Prefeitura de São Paulo (\textbf{SMDET}) \parencite{ica1995}, todo rateio de serviços intercooperativos é contabilizado rigorosamente \textbf{a preço de custo}, devolvendo eventuais sobras para zerar a tributação comercial sobre o ato cooperativo típico, com emissão de \textbf{NFS-e Paulistana} estritamente isolada na \texttt{VLAN 40}, enquanto o transporte privado entre cooperados evita enquadramento como frete comercial rodoviário aberto.
+  \item \textbf{Servidão Ambiental, Termo Territorial Coletivo (\texttt{TTC}), \texttt{RPPN} e Direito Real de Superfície/Servidão (\texttt{Lei 13.465/2017}, \texttt{Lei 9.985/2000}, \texttt{Lei 6.938/1981} e \texttt{CC Arts.\ 1.369 e 1.378}):} Rege infraestrutura física estacionária que atravessa divisas de imóveis---incluindo alimentadores DC de $48\,\mathrm{V}/380\,\mathrm{V}$, valas de infiltração \emph{Keyline}, dutos de fibra escura Reticulum e passagens de triciclos de carga. Em vez de operar como concessionária clandestina vendendo energia elétrica ou água no varejo, os fundos territoriais irmãos averbam servidões reais recíprocas, \texttt{RPPN}s estaduais junto à \textbf{Fundação Florestal / SIMA-SP} e concessões em \texttt{ZEIS} sob o \textbf{Plano Diretor Estratégico de São Paulo (\texttt{PDE-SP})}, correndo perpetuamente com o imóvel como encargos reais de conservação ecológica e aproveitamento comum sem fato gerador mercantil.
+\end{enumerate}
+
+\subsection{Camuflagem Semântica Mundana Determinística e Inexistência de Dados Sob a LGPD e \emph{NAACP v.\ Alabama}}
+
+Órgãos de fiscalização, classificadores automatizados de malha fina fiscal e litigantes privados empregam rotineiramente raspadores de palavras-chave e extração de entidades sobre juntas comerciais, declarações fiscais e acervos processuais. Termos internos da engenharia cibernética---como \emph{Teia de Confiança}, \emph{Créditos de Exergia}, \emph{Canais Bilaterais de Compensação}, \emph{Roteamento por Vetor de Caminho Biorregional} e \emph{Assembleias Cidadãs por Sorteio}---são precisos na Ciência da Computação e na Cibernética \parencite{beer1972,ostrom1990}, mas para um classificador automático tributário ou de valores mobiliários assemelham-se a moedas digitais não registradas ou cartéis de fixação de preços.
+
+Antes que qualquer byte atravesse \texttt{/run/collective/ipc/l6\_l7.sock} rumo à VLAN~40, o \texttt{col-commonsd} executa um compilador lexical e estrutural determinístico sem LLM---o \textbf{Filtro de Camuflagem Semântica Mundana}---que traduz conceitos da ontologia interna para a terminologia estatutária ordinária do cooperativismo e do associativismo brasileiro (Tabela~\ref{tab:mundane-camouflage-v31}) e atribui códigos comuns da Classificação Nacional de Atividades Econômicas (\texttt{CNAE} / IBGE): \texttt{0121-1/01} / \texttt{0139-3/06} (Horticultura e viveiros agroecológicos), \texttt{6201-5/01} (Desenvolvimento de programas de computador sob encomenda), \texttt{4321-5/00} (Instalação e manutenção elétrica) e \texttt{8800-6/00} (Serviços comunitários de alimentação solidária e apoio social sem alojamento).
+
+\begin{table}[htbp]
+\centering
+\caption{Mapeamentos determinísticos de Camuflagem Semântica Mundana impostos pelo \texttt{col-commonsd} antes da saída por \texttt{l6\_l7.sock}.}
+\label{tab:mundane-camouflage-v31}
+\footnotesize
+\begin{tabular}{@{}p{0.44\textwidth}p{0.50\textwidth}@{}}
+\toprule
+\textbf{Ontologia Soberana Interna (Camadas 3--6)} & \textbf{Idioma Estatutário Camuflado Externo (DMZ Camada 7)} \\
+\midrule
+Teia de Confiança / Anéis Concêntricos ($R_0 \dots R_6$) & Quadro de Associados/Cooperados; Distritos Territoriais de Atendimento na Bacia. \\
+\addlinespace[3pt]
+Crédito de Exergia Incorporada ($3{,}6 \times 10^{12}\,\mu\mathrm{J}$) & Registro interno de rateio energético em quilowatts-hora (\texttt{kWh}); unidade de medição a preço de custo de equipamento compartilhado. \\
+\addlinespace[3pt]
+Canal Bilateral de Compensação Pareado (\texttt{BCC}) & Conta Recíproca de Rateio de Serviços Intercooperativos; Livro de Comodato Gratuito de Equipamentos. \\
+\addlinespace[3pt]
+Tratado Ricardiano Internodal (\texttt{Treaty\_CID}) & Convênio de Ato Cooperativo (\texttt{Lei 5.764/71}); Pacto Vicinal de Mútuo (\texttt{CF/88 Art.\ 5\textordmasculine}); Anexo de Servidão \texttt{TTC}/\texttt{RPPN}. \\
+\addlinespace[3pt]
+Ágora Biorregional / Assembleia Cidadã por Sorteio & Comissão Consultiva da Associação Civil; Assembleia Setorial Rotativa de Cooperados. \\
+\addlinespace[3pt]
+Painel das Gerações Futuras e Multiplicador $\lambda_{\mathrm{ERC}}$ & Revisão de Conformidade de Termo de Compromisso Ambiental e Conservação de Solo/Água; Tabela de Depreciação Física. \\
+\addlinespace[3pt]
+Protocolo de Recusa e Santuário Não Mediado & Reserva Padrão de Sigilo Técnico/Associativo e Confidencialidade de Mediação Extrajudicial (\texttt{Lei 13.140/2015}). \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+De forma decisiva, a tradução semântica é pareada com a \textbf{Inexistência Criptográfica e Física de Dados}. Em \emph{NAACP v.\ Alabama ex rel.\ Patterson} \parencite{naacp1958}, a Suprema Corte reconheceu que a revelação compulsória das listas de membros de uma associação viola a liberdade de associação; no direito brasileiro, essa mesma blindagem soma a vedação à interferência estatal nas associações e o sigilo de dados (\textbf{CF/88 Art.\ 5\textordmasculine, incisos XII e XVII--XXI}), o \textbf{princípio da necessidade e minimização da LGPD (\texttt{Lei 13.709/2018 Art.\ 6\textordmasculine, III})} e o \textbf{Marco Civil da Internet (\texttt{Lei 12.965/2014})}, sendo plenamente auditável perante a \textbf{\texttt{ANPD}} e o \textbf{\texttt{MP-SP}}. A Camada~6 reforça a doutrina constitucional com engenharia de sistemas rígida: o \texttt{col-adversaryd} na VLAN~40 fisicamente jamais recebe, armazena em cache ou tem alcance de socket à Teia de Confiança da Camada~5, a \texttt{DID}s pareados, credenciais BBS+, atas da Ágora ou apurações de votos. Todo pacote de saída que atravessa \texttt{l6\_l7.sock} é uma estrutura binária de tamanho e esquema fixos contendo apenas o \texttt{Treaty\_CID} opaco de 32 bytes, a enumeração do modelo estatutário selecionado, a classificação CNAE e quantidades físicas agregadas de corredor (Listagem~\ref{lst:camouflage-egress-v3}).
+
+\begin{invariant}[Saída Zero-DID em \texttt{l6\_l7.sock} e Inexistência de Dados sob Intimação]
+\label{inv:naacp-data-nonexistence}
+Seja $M_{6 \to 7}$ qualquer quadro de mensagem transmitido pelo \texttt{col-commonsd} através de \texttt{/run/collective/ipc/l6\_l7.sock} para o \texttt{col-adversaryd}, e seja $\mathcal{S}_{\mathrm{internal}}$ o conjunto de todos os identificadores internos \texttt{did:mesh:*}, bytes de provas BBS+, chaves privadas de assinatura, arestas da Teia de Confiança e registros de cédulas da Ágora. A informação mútua e a interseção de bytes entre $M_{6 \to 7}$ e $\mathcal{S}_{\mathrm{internal}}$ são identicamente nulas ($|M_{6 \to 7} \cap \mathcal{S}_{\mathrm{internal}}| = 0$ bytes), garantindo que hospedeiros comprometidos ou intimados na DMZ da Camada~7 contenham zero estado reconstruível de filiação ou deliberação.
+\end{invariant}
+
+\begin{lstlisting}[language=C++,label={lst:camouflage-egress-v3},caption={Construtor de \texttt{Treaty\_CID} prefixado por comprimento e guarda de saída Zero-DID da Camuflagem Semântica Mundana através de \texttt{l6\_l7.sock}.}]
+#include <array>
+#include <cstdint>
+#include <cstring>
+#include <span>
+#include <string_view>
+
+namespace col::commons::treaty {
+
+enum class LegalChassisTemplate : uint8_t {
+    CF88_CC_COMODATO_MUTUO         = 1, // Auxilio mutuo vicinal, voluntariado e comodato gratuito
+    LEI5764_ATO_COOPERATIVO_RATEIO = 2, // Rateio intercooperativo a preco de custo (JUCESP/OCESP)
+    TTC_RPPN_SERVIDAO_PERPETUA     = 3  // Servidao ambiental, TTC e infraestrutura de passagem
+};
+
+// Diretiva de saida em layout fixo de 128 bytes enviada por /run/collective/ipc/l6_l7.sock.
+// Fisicamente incapaz de transportar DIDs internos, cedulas, grafos WoT ou prosa sem camuflagem!
+struct alignas(64) L6ToL7CamouflagedDirectiveV3 {
+    std::array<uint8_t, 32> treaty_cid;              // Resumo Ricardiano SHA-256 opaco
+    uint64_t                issued_hlc;
+    uint64_t                annual_cap_kwh_equiv_uj; // Registrado fora como rateio padrao em kWh
+    uint32_t                cnae_code;               // Ex.: 0121101, 6201501, 4321500, 8800600 (CNAE)
+    LegalChassisTemplate    chassis_template;
+    uint8_t                 zero_did_verified_flag;  // Deve igualar 1 antes de sendmsg()
+    uint16_t                statutory_clause_mask;   // IDs pre-aprovados de clausula cooperativa
+    std::array<char, 64>    camouflaged_exhibit_ref; // Ex.: "RATEIO-COOP-2026-KWH-04"
+    std::array<uint8_t, 8>  pad_zero;
+};
+static_assert(sizeof(L6ToL7CamouflagedDirectiveV3) == 128, "Exact 2-cache-line DMZ directive");
+
+constexpr void AppendBe64(std::span<uint8_t, 8> out, uint64_t val) noexcept {
+    for (size_t i = 0; i < 8U; ++i) {
+        out[i] = static_cast<uint8_t>((val >> ((7U - i) * 8U)) & 0xFFU);
+    }
+}
+
+// Rejeita qualquer rotulo de anexo de saida contendo marcadores lexicos soberanos internos ou DID
+[[nodiscard]] constexpr bool PassesCamouflageLexicalAudit(std::string_view label) noexcept {
+    constexpr std::array<std::string_view, 6> kForbiddenTokens = {
+        "did:", "ExergyCredit", "WebOfTrust", "Sortition", "BPVP", "Ricardian"
+    };
+    for (const std::string_view tok : kForbiddenTokens) {
+        if (label.find(tok) != std::string_view::npos) {
+            return false;
+        }
+    }
+    return true;
+}
+
+[[nodiscard]] constexpr bool PrepareCamouflagedDirective(
+    const std::array<uint8_t, 32>& treaty_cid,
+    uint64_t                       issued_hlc,
+    uint64_t                       cap_uj,
+    uint32_t                       cnae_code,
+    LegalChassisTemplate           chassis,
+    std::string_view               exhibit_ref,
+    L6ToL7CamouflagedDirectiveV3&  out_pkt) noexcept
+{
+    if (!PassesCamouflageLexicalAudit(exhibit_ref) || exhibit_ref.size() >= out_pkt.camouflaged_exhibit_ref.size()) {
+        return false; // Interrompe saida: terminologia interna proibida detectada
+    }
+    out_pkt = L6ToL7CamouflagedDirectiveV3{};
+    out_pkt.treaty_cid              = treaty_cid;
+    out_pkt.issued_hlc              = issued_hlc;
+    out_pkt.annual_cap_kwh_equiv_uj = cap_uj;
+    out_pkt.cnae_code               = cnae_code;
+    out_pkt.chassis_template        = chassis;
+    out_pkt.zero_did_verified_flag  = 1U;
+    std::memcpy(out_pkt.camouflaged_exhibit_ref.data(), exhibit_ref.data(), exhibit_ref.size());
+    return true;
+}
+
+} // namespace col::commons::treaty
+\end{lstlisting}
+
+\subsection{Acesso Municipal Aberto para Vizinhos e Não Membros}
+
+Manter um \emph{Cimbre} jurídico protetor diante de instituições extrativas jamais implica hostilidade contra os vizinhos do entorno. Em consonância com a boa vizinhança policêntrica de Ostrom \parencite{ostrom2010} e as normas humanitárias do Anel~$R_6$, o \texttt{col-commonsd} expõe um \textbf{Portal Municipal Aberto} sem DID e em linguagem simples, acessível por quiosque E-Ink na calçada, formulário em papel impresso ou página web local. Moradores adjacentes da vila ou bairro que não detêm identidade criptográfica na Teia de Confiança podem inspecionar a telemetria pública da sub-bacia, protocolar solicitações sobre ruído ou drenagem pluvial, apresentar manifestações às assembleias locais e receber respostas escritas vinculantes dentro dos prazos previstos pela Camada~5---enquanto o \texttt{col-commonsd} mantém zero cookies de rastreamento, zero registros de IP e zero perfis comportamentais além do texto da petição voluntariamente entregue.
+
+\section{Franquia de Código Aberto (``O Sistema \emph{Speedee} Sem o Aluguel''): Navegando, Bifurcando e Ranqueando as Três Bibliotecas Soberanas}
+\label{sec:open-source-franchising}
+
+Na economia legada da Camada~7, franquias corporativas (como o \emph{Speedee Service System} original do McDonald's ou pacotes fechados de fábrica industrial) resolveram um problema operacional real---empacotar coreografias ergonômicas de estações, pulmões de cadeia fria, listas de materiais de equipamentos e ciclos de higienização em um projeto replicável---ao preço de aprisionar esse saber operacional em propriedade intelectual monopolista, uniformidade corporativa forçada e extração perpétua de renda.
+
+A Camada~6 desacopla a maestria operacional da extração de aluguel ao oferecer um navegador federado e um estúdio de bifurcação semântica sobre as \textbf{Três Bibliotecas Soberanas JSON-LD Endereçadas por Conteúdo (\texttt{CCI-5})}, replicadas pela Camada~3 (\texttt{col-storaged} e \texttt{col-meshd}):
+
+\begin{table}[htbp]
+\centering
+\caption{As Três Bibliotecas Soberanas JSON-LD Endereçadas por Conteúdo Navegadas e Bifurcadas Pelas Lentes da Camada~6}
+\label{tab:ch7-three-sovereign-libraries}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lllp{5.8cm}@{}}
+\toprule
+\textbf{Biblioteca Soberana} & \textbf{Tipo Raiz JSON-LD} & \textbf{Dono Primário na Pilha} & \textbf{Conteúdo e Papel na Lente da Camada~6} \\
+\midrule
+\textbf{1. O Grafo Ontológico} & \texttt{col:OntologicalArtifactGraph} & L2 / L3 / L4 / L6 & Definições endereçadas por conteúdo de materiais, ferramentas, fixadores (\texttt{M6}, \texttt{M8}), recipientes modulares (\texttt{Gastronorm GN 1/1}, caixa \texttt{ISO 600x400 mm}), VCs de capacidade do Pilar~II e classes de equivalência funcional. \\
+\addlinespace[3pt]
+\textbf{2. O Registro de Orquestração} & \texttt{col:ParameterizedBpmnTemplate} & L4 (\texttt{col-execd}) & Grafos de processo BPMN~2.0 componíveis e parametrizados, nos quais cada nó de tarefa declara restrições funcionais abstratas e intervalos SI canônicos de 64 bits em vez de modelos proprietários de máquina. \\
+\addlinespace[3pt]
+\textbf{3. A Linha de Base Física} & \texttt{col:ThermodynamicBenchmarkLedger} & L2 / L3 (\texttt{col-storaged}) & Distribuições empíricas assinadas de telemetria (\texttt{collective:thermodynamicProof}) registrando exergia real (\texttt{uJ/mg}), tempo de ciclo (\texttt{ms}), perda/refugo (\texttt{bp}), $\lambda_{\mathrm{ERC}}$ e \texttt{observed\_mtbf\_sec} em execuções físicas reais. \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{Os Quatro Modos de Instanciação de Franquia de Código Aberto na Camada~6}
+
+Quando um domicílio ou guilda abre \emph{A Lente da Padaria}, \emph{A Lente da Oficina} ou \emph{O Estúdio Forja Cenário Zero}, interage com as Três Bibliotecas Soberanas por meio de quatro modos operacionais de primeira classe:
+\begin{enumerate}
+    \item \textbf{Modo~1 --- Instanciação Pronta (``Competência no Dia Um''):} Um nó recém-formado (por exemplo, três vizinhos na Mooca ou em Parelheiros iniciando um forno de pão no \texttt{SCN-GAMMA-KITCHEN} ou um galpão de triciclos de carga no \texttt{SCN-BETA-TRANSIT}) seleciona um pacote JSON-LD de franquia testado em campo (\texttt{cid:bafy...hearth-sourdough-v4}). Mediante Leitura Determinística de Retorno do Estágio~4 e assinatura em hardware, o \texttt{col-commonsd} compila o modelo para baixo ($\Pi_{\mathrm{down}}$): o \texttt{col-kmsd} instala os portões verificados de segurança e vigilância sanitária dos Quatro Pilares, e o \texttt{col-execd} vincula os papéis abstratos de ferramentas ao inventário local do Gêmeo Digital da Camada~2 pela Cascata de Adaptação de Hardware BPMN em 3 Níveis.
+    \item \textbf{Modo~2 --- Bifurcação Semântica Localizada (\texttt{prov:wasDerivedFrom}):} Quando a realidade biorregional local difere---como o ponto de ebulição aos $760\,\mathrm{m}$ de altitude do planalto paulistano, a hidratação de farinhas locais e polvilho, ou a substituição por feijão-carioca, mandioca e cogumelos com PANCs como ora-pro-nóbis---guardiões ajustam parâmetros em expressões familiares do ofício dentro de sua lente da Camada~6. O \texttt{col-commonsd} preserva o grafo acíclico dirigido de proveniência a montante (\texttt{prov:wasDerivedFrom}) e recompila \emph{apenas o delta estrutural} para baixo rumo às Camadas~5 e~4, mantendo intactos os invariantes centrais de pasteurização de Bigelow $F_0$ e travamento LOTO de segurança.
+    \item \textbf{Modo~3 --- Ranqueamento Empírico de Linhagem via \texttt{collective:thermodynamicProof}:} Como as comunidades sabem se um projeto bifurcado representa um avanço genuíno ou uma regressão sem agências de classificação corporativas nem verbas de marketing? Cada lote concluído na Camada~4 e verificado por sensores da Camada~2 anexa um resumo assinado \texttt{collective:thermodynamicProof} à Camada~3. O navegador da biblioteca na Camada~6 ordena linhagens de receitas e ferramentas estritamente pelo \textbf{desempenho termodinâmico empírico}: exergia específica por unidade de massa ($\mathrm{uJ/mg}$), taxa de falha por deterioração ou sucata (\texttt{bp}), Custo de Reposição Ecológica ($\lambda_{\mathrm{ERC}}$) e tempo médio entre falhas (\texttt{observed\_mtbf\_sec}).
+    \item \textbf{Modo~4 --- \emph{Montage} em Terreno Novo:} Usando a reserva experimental de superfície de $15\%$ (\texttt{1.500 bp}) do Pilar~I, pioneiros compõem novas macroatividades BPMN no \emph{Estúdio Forja Cenário Zero} ou na \emph{Lente da Oficina}. Uma vez comprovada em ensaios físicos via \texttt{collective:thermodynamicProof}, sua criação ingressa no Registro de Orquestração global como uma nova franquia a montante de aluguel zero.
+\end{enumerate}
+
+\subsection{Como um Nó Solo $N_s = 1$ Importa Pactos Externos da Camada~5}
+
+A Franquia de Código Aberto também esclarece como um \textbf{Nó Gênesis Solo autônomo ($N_s = 1$)} colabora dentro de instalações físicas compartilhadas sem atrito. Dentro de seu nó artesanal pessoal (\texttt{Node-Luthier-Maya}, $N_s = 1$), uma luthier solo detém $V_{\mathrm{Maya}}(t) = 1 + R_{\mathrm{Maya}}(t) = 100\%$ do peso interno de governança. Contudo, quando sua \emph{Lente da Oficina} reserva um turno de 2 horas às 22h00 em uma tupia CNC de 5 eixos situada dentro de um bloco residencial compartilhado, o \texttt{col-commonsd} importa automaticamente dois pactos JSON-LD externos da Camada~5 para sua Leitura Determinística de Retorno do Estágio~4:
+\begin{enumerate}
+    \item \textbf{O Pacto de Capacidade e Custódia do Pilar~II da Guilda de Ferramentas:} Verificando sua credencial BBS+ \texttt{cnc:5axis:operator} e vinculando a sessão à regra de manutenção preventiva $\lambda_{\mathrm{ERC}}$ do equipamento; e
+    \item \textbf{A Concessão de Fronteira Espacial, Acústica e Elétrica do Nó Envolvente de Habitação:} Limitando a atividade na Sala~104 após as 21h00 conforme a \texttt{ABNT NBR 10151} a $L_{\max} = 5{.}500\,\mathrm{cB}$ ($55{,}0\,\mathrm{dBA}$) e $P_{\max} = 1{.}500{.}000\,\mathrm{mW}$ ($1{,}5\,\mathrm{kW}$).
+\end{enumerate}
+
+Com a arquitetura constitucional da Comunidade Semântica agora completa---das membranas bilaterais de socket, do Daemon Semântico em estilo HTTP, da localização SI na borda, da autoria local-first assinada em hardware, da captura de necessidades sem vigilância, do Catálogo de Referência em Cinco Lentes, dos modelos de linguagem de borda ancorados em duplo sandbox e dos painéis termodinâmicos WCAG~2.2~AAA até a Ágora Biorregional e a Franquia de Código Aberto---o Capítulo~\ref{ch:oasis-council-l6} volta-se diretamente à implementação de referência no repositório para auditar o que já executa de ponta a ponta hoje, especificar a experiência de cédula da Camada~6 para $V_i(t) = 1 + R_i(t)$ e Jurisprudência de Via Lenta, e traçar o roteiro de engenharia v3.2.

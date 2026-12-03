@@ -1,0 +1,413 @@
+\chapter{Mécanique classique, tribologie et dynamique des structures}
+\label{chap:layer1_mechanics}
+
+\providecommand{\epigraph}[2]{%
+  \begin{quote}
+    \textit{#1} \\
+    \raggedleft--- #2
+  \end{quote}
+}
+
+\epigraph{
+    «~Ce qu'il y a de remarquable avec les structures, c'est qu'elles doivent obéir aux lois de Newton, qu'elles le veuillent ou non. Une charpente ne cède pas par manque de théories mathématiques, mais par un excès de contrainte physique.~»
+}{--- \textit{J. E. Gordon}, \textnormal{Structures: Or Why Things Don't Fall Down} \cite{gordon2003structures}}
+
+\epigraph{
+    «~La nature ne produit ni géants ni arbres d'une hauteur illimitée ; car lorsque les dimensions augmentent, la masse croît comme le cube de l'échelle tandis que la résistance mécanique n'augmente que comme le carré.~»
+}{--- \textit{Galileo Galilei}, \textnormal{Dialogues Concerning Two New Sciences} \cite{galileo1638dialogues}}
+
+\epigraph{
+    «~Un outil est convivial lorsqu'il peut être aisément utilisé, par n'importe qui, aussi souvent ou aussi rarement qu'on le désire, pour accomplir un but choisi par l'usager. L'outil ne doit jamais devenir une boîte noire opaque qui paralyse la compétence autonome.~»
+}{--- \textit{Ivan Illich}, \textnormal{Tools for Conviviality} \cite{illich1973conviviality}}
+
+À l'interface macroscopique où se rencontrent le muscle humain, l'eau vive, l'acier de charpente, le bois d'œuvre \texttt{CSA O86} et les machines-outils, la réalité physique est régie par la mécanique classique. La Couche~1 ne peut se permettre les abstractions rassurantes de points matériels cinématiques glissant sur des surfaces sans frottement. Un établissement souverain est un théâtre implacable de forces mécaniques : la gravité chargeant les toitures de neige mouillée et de glace selon les surcharges du Code de construction du Québec (\texttt{CCQ}), les rafales hivernales du couloir du Saint-Laurent cisaillant les bâtis de panneaux solaires, les ondes de choc acoustiques parcourant les conduites d'eau lors de fermetures brusques de vannes, le frottement mécanique usant les glissières de tour et les pistes de roulements, et les contacteurs magnétiques haute tension s'ouvrant d'un coup sec contre des courants de défaut CC élevés.
+
+Pour simuler et exploiter ce substrat physique, la Couche~1 formalise la mécanique des milieux continus des corps rigides et déformables, la cinétique d'usure tribologique, l'élastostatique structurale et les interactions fluide-structure transitoires. De plus, dans le strict respect de l'ingénierie conviviale, tous les systèmes mécaniques sont bornés par la lisibilité humaine et des commandes manuelles physiques prioritaires.
+
+% ============================================================================
+% SECTION 2.1: CINÉMATIQUE DU CORPS RIGIDE ET DYNAMIQUE LAGRANGIENNE
+% ============================================================================
+\section{Cinématique du corps rigide et dynamique lagrangienne dans l'espace voxel}
+\label{sec:mech_lagrangian}
+
+Le mouvement mécanique macroscopique en Couche~1 est formalisé au moyen de la mécanique newtonienne classique et de la mécanique analytique lagrangienne, projetées directement sur la grille décimétrique de voxels 3D par analyseur différentiel numérique (DDA) du moteur Oasis.
+
+\subsection{Formulations newtonienne et lagrangienne}
+Pour un système de corps rigides interconnectés (tels que potences de levage, machines-outils d'atelier ou turbines micro-hydroélectriques), le mouvement de chaque corps de masse $m$ et de tenseur d'inertie $\mathbf{I}$ obéit à la deuxième loi de Newton et aux équations rotationnelles d'Euler :
+\begin{equation}
+\mathbf{F} = \frac{d\mathbf{p}}{dt} = m \mathbf{a}, \quad \boldsymbol{\tau} = \frac{d\mathbf{L}}{dt} = \mathbf{I}\boldsymbol{\alpha} + \boldsymbol{\omega} \times (\mathbf{I}\boldsymbol{\omega})
+\label{eq:newton_euler_motion}
+\end{equation}
+où $\mathbf{F}$ est la résultante des forces extérieures, $\mathbf{p} = m\mathbf{v}$ est la quantité de mouvement linéaire, $\boldsymbol{\tau}$ est le couple net, $\mathbf{L} = \mathbf{I}\boldsymbol{\omega}$ est le moment cinétique et $\boldsymbol{\omega}$ est la vitesse angulaire.
+
+Pour les chaînes cinématiques contraintes complexes (joints universels, chariots de tour manuel et tringleries hydrauliques), la mécanique analytique lagrangienne fournit une représentation invariante par changement de coordonnées. En définissant les coordonnées généralisées $\mathbf{q} = [q_1, q_2, \dots, q_n]^T$ et les vitesses généralisées $\mathbf{\dot{q}}$, le lagrangien du système se définit comme la différence entre l'énergie cinétique $T$ et l'énergie potentielle $V$ :
+\begin{equation}
+\mathcal{L}(\mathbf{q}, \mathbf{\dot{q}}, t) = T(\mathbf{q}, \mathbf{\dot{q}}) - V(\mathbf{q}) = \frac{1}{2} \sum_{j=1}^{n} \sum_{k=1}^{n} M_{jk}(\mathbf{q}) \dot{q}_j \dot{q}_k - V(\mathbf{q})
+\label{eq:lagrangian_definition}
+\end{equation}
+où $\mathbf{M}(\mathbf{q})$ est la matrice d'inertie généralisée symétrique et définie positive.
+
+Les équations du mouvement découlent des équations d'Euler-Lagrange intégrant les forces dissipatives généralisées non conservatives $Q_i^{\mathrm{non-cons}}$ (amortissement visqueux, frottement de Coulomb) :
+\begin{equation}
+\frac{d}{dt}\left(\frac{\partial \mathcal{L}}{\partial \dot{q}_i}\right) - \frac{\partial \mathcal{L}}{\partial q_i} = Q_i^{\mathrm{non-cons}} = -\frac{\partial \mathcal{D}_R}{\partial \dot{q}_i} + \sum_{k} \mathbf{F}_k \cdot \frac{\partial \mathbf{r}_k}{\partial q_i}
+\label{eq:euler_lagrange}
+\end{equation}
+où $\mathcal{D}_R = \frac{1}{2} \sum c_j \dot{q}_j^2$ est la fonction de dissipation de Rayleigh.
+
+\subsection{Discrétisation par voxels de la masse et de l'inertie}
+Dans le moteur de simulation Oasis, les corps rigides continus sont discrétisés sur la grille uniforme de voxels de $10\,\mathrm{cm} \times 10\,\mathrm{cm} \times 10\,\mathrm{cm}$ ($1\,\mathrm{dm}^3$). La masse totale $M$, le centre de masse $\mathbf{r}_{\mathrm{cm}}$ et le tenseur d'inertie $\mathbf{I}_{\mathrm{cm}}$ sont évalués sous forme de sommes de Riemann spatiales discrètes sur les voxels constitutifs :
+\begin{equation}
+M = \sum_{k \in \Omega} \rho_k V_k, \quad \mathbf{r}_{\mathrm{cm}} = \frac{1}{M} \sum_{k \in \Omega} \rho_k V_k \mathbf{r}_k
+\label{eq:voxel_mass_center}
+\end{equation}
+\begin{equation}
+\mathbf{I}_{\mathrm{cm}} = \sum_{k \in \Omega} \rho_k V_k \left( \|\mathbf{r}_k - \mathbf{r}_{\mathrm{cm}}\|^2 \mathbf{1} - (\mathbf{r}_k - \mathbf{r}_{\mathrm{cm}}) \otimes (\mathbf{r}_k - \mathbf{r}_{\mathrm{cm}}) \right)
+\label{eq:voxel_inertia_tensor}
+\end{equation}
+où $\rho_k$ est la masse volumique du matériau encodée dans les métadonnées du voxel, $V_k = 0{,}001\,\mathrm{m^3}$ et $\mathbf{1}$ est la matrice identité $3\times 3$.
+
+\subsection{Travail macroscopique de transport contre les sophismes de détour}
+Dans les premières ébauches des spécifications, l'efficacité du transport était erronément définie comme un rapport scalaire géométrique abstrait entre vecteurs de détour. La mécanique classique réfute de telles métriques non physiques. Le véritable travail thermodynamique $W_{\mathrm{trans}}$ requis pour transporter une charge utile de masse $m_{\mathrm{payload}}$ au moyen d'un véhicule de masse à vide $m_{\mathrm{veh}}$ le long d'une trajectoire $\Gamma$ est strictement régi par les variations d'énergie cinétique, la résistance au roulement, la traînée aérodynamique et le travail potentiel gravitationnel :
+\begin{equation}
+W_{\mathrm{trans}} = \int_{\Gamma} \left[ (m_{\mathrm{payload}} + m_{\mathrm{veh}}) \left( \mathbf{a} \cdot d\mathbf{r} + g \sin\theta \, ds + g C_{\mathrm{rr}} \, ds \right) + \frac{1}{2} \rho_{\mathrm{air}} v^2 C_d A \, ds \right]
+\label{eq:transport_work_integral}
+\end{equation}
+où $C_{\mathrm{rr}}$ est le coefficient sans dimension de résistance au roulement (par ex. $C_{\mathrm{rr}} \approx 0{,}002$ pour une roue d'acier sur rail d'acier contre $0{,}015$ pour un pneu sur l'asphalte ou la neige tapée montréalaise), $C_d$ est le coefficient de traînée aérodynamique, $A$ est la surface frontale et $\theta$ est l'angle de pente du parcours.
+
+L'équation~\eqref{eq:transport_work_integral} démontre pourquoi les établissements souverains privilégient les infrastructures consolidées sur rail ou en triporteur cargo à faible vitesse et forte charge utile plutôt que les véhicules motorisés individuels : déplacer un humain de $75\,\mathrm{kg}$ à bord d'une automobile héritée de $2\,000\,\mathrm{kg}$ dépense $96{,}4\%$ de son exergie mécanique uniquement pour vaincre l'inertie et la résistance au roulement du châssis même du véhicule.
+
+% ============================================================================
+% SECTION 2.2: MÉCANIQUE DU CONTACT DE HERTZ ET FROTTEMENT
+% ============================================================================
+\section{Mécanique du contact de Hertz, frottement et transfert d'impulsion}
+\label{sec:mech_contact}
+
+Lorsque des corps physiques entrent en collision ou s'appuient les uns contre les autres (tels les roulements de turbine Pelton, les dents d'engrenage de moulins à grain ou les boulons d'ancrage de fondation), les efforts de contact sont non linéaires et fortement localisés.
+
+\subsection{Contrainte de contact élastique de Hertz}
+Selon la théorie classique du contact de Hertz, la zone de contact entre deux surfaces courbes élastiques non conformes soumises à une force normale compressive $F_N$ se déforme en une ellipse ou un cercle de rayon $a$ :
+\begin{equation}
+a = \left( \frac{3 F_N R^*}{4 E^*} \right)^{1/3}
+\label{eq:hertz_contact_radius}
+\end{equation}
+où $R^*$ est le rayon de courbure équivalent relatif et $E^*$ est le module élastique composite effectif :
+\begin{equation}
+\frac{1}{R^*} = \frac{1}{R_1} + \frac{1}{R_2}, \quad \frac{1}{E^*} = \frac{1 - \nu_1^2}{E_1} + \frac{1 - \nu_2^2}{E_2}
+\label{eq:effective_contact_moduli}
+\end{equation}
+$E_i$ et $\nu_i$ désignant respectivement le module de Young et le coefficient de Poisson de chaque matériau en contact.
+
+La pression compressive maximale de contact $p_0$ survient au centre de la zone d'appui :
+\begin{equation}
+p_0 = \frac{3 F_N}{2 \pi a^2} = \left( \frac{6 F_N (E^*)^2}{\pi^3 (R^*)^2} \right)^{1/3}
+\label{eq:max_hertz_pressure}
+\end{equation}
+La contrainte de cisaillement maximale sous-surfacique apparaît à la profondeur $z \approx 0{,}48 a$ avec une amplitude $\tau_{\max} \approx 0{,}31 p_0$. Si $\tau_{\max}$ excède la limite élastique au cisaillement $\tau_y \approx \sigma_y / \sqrt{3}$ du matériau, une déformation plastique microscopique s'amorce sous la surface, créant des sites de nucléation pour les fissures de fatigue sous-cutanées et déclenchant la rupture par écaillage (\textit{spalling}).
+
+\subsection{Frottement et courbe de Stribeck}
+Les forces de traction tangentielles aux interfaces de contact sont modélisées par la loi généralisée de frottement de Coulomb-Amontons modulée par le régime de lubrification de Stribeck :
+\begin{equation}
+F_f = \mu(v_{\mathrm{rel}}, \eta_{\mathrm{lub}}, p_N) \cdot F_N
+\label{eq:coulomb_friction}
+\end{equation}
+Dans les paliers mécaniques et les glissières, le coefficient de frottement $\mu$ transite dynamiquement à travers trois régimes :
+\begin{enumerate}
+    \item \textbf{Lubrification limite :} Contact direct entre aspérités où $\mu \approx 0{,}1 - 0{,}2$, prédominant à basse vitesse ou sous forte charge.
+    \item \textbf{Lubrification mixte :} Séparation partielle par film hydrodynamique où $\mu$ chute rapidement vers un minimum d'environ $0{,}01 - 0{,}02$.
+    \item \textbf{Lubrification hydrodynamique :} Séparation complète par film fluide où $\mu \propto \frac{\eta_{\mathrm{lub}} v}{p_N}$, gouvernée par le cisaillement visqueux.
+\end{enumerate}
+
+\subsection{Dynamique des collisions par impulsion-quantité de mouvement}
+Les collisions entre entités voxel macroscopiques dans le moteur physique sont résolues par conservation de l'impulsion et de la quantité de mouvement :
+\begin{equation}
+\mathbf{J} = \int_{t_1}^{t_2} \mathbf{F}_c(t) \, dt = m_1 (\mathbf{v}_{1f} - \mathbf{v}_{1i}) = -m_2 (\mathbf{v}_{2f} - \mathbf{v}_{2i})
+\label{eq:collision_impulse}
+\end{equation}
+La vitesse relative après collision selon la normale de contact $\mathbf{n}$ est gouvernée par le coefficient cinématique de restitution $e \in [0, 1]$ :
+\begin{equation}
+(\mathbf{v}_{2f} - \mathbf{v}_{1f}) \cdot \mathbf{n} = -e \, (\mathbf{v}_{2i} - \mathbf{v}_{1i}) \cdot \mathbf{n}
+\label{eq:restitution_coefficient}
+\end{equation}
+L'énergie cinétique détruite durant l'impact se manifeste sous forme de travail irréversible de déformation plastique et de rayonnement acoustique :
+\begin{equation}
+\Delta E_k = \frac{1}{2} \left( \frac{m_1 m_2}{m_1 + m_2} \right) (1 - e^2) \left[ (\mathbf{v}_{1i} - \mathbf{v}_{2i}) \cdot \mathbf{n} \right]^2 \ge 0
+\label{eq:collision_energy_loss}
+\end{equation}
+
+% ============================================================================
+% SECTION 2.3: TRIBOLOGIE ET FATIGUE DE PALMGREN-MINER
+% ============================================================================
+\section{Tribologie, usure des outils et dégradation par fatigue de Palmgren-Miner}
+\label{sec:mech_tribology}
+
+Les actifs matériels de la Couche~1 ne demeurent pas intacts indéfiniment. Le travail physique, l'usinage, le travail du sol et le pompage infligent une usure surfacique continue ainsi qu'une dégradation structurale microscopique.
+
+\subsection{Équation d'usure abrasive et adhésive d'Archard}
+La perte volumique de matière $V_{\mathrm{wear}}$ résultant d'un contact glissant sur une distance $s$ sous charge normale $F_N$ obéit à la loi d'usure d'Archard \cite{dowling2012mechanical} :
+\begin{equation}
+V_{\mathrm{wear}} = K_{\mathrm{wear}} \frac{F_N \cdot s}{H_{\mathrm{mat}}}
+\label{eq:archard_wear}
+\end{equation}
+où $H_{\mathrm{mat}}$ est la dureté par indentation du matériau le plus tendre en contact, et $K_{\mathrm{wear}}$ est le coefficient d'usure sans dimension déterminé par la métallurgie de surface et le régime de lubrification ($K \approx 10^{-6}$ pour de l'acier à outils lubrifié contre $10^{-3}$ pour des socs de charrue non lubrifiés dans un sol siliceux abrasif).
+
+\subsection{L'hypothèse du dommage cumulatif de Palmgren-Miner}
+Lorsque des éléments structuraux (essieux de remorque, pales d'éolienne ou marteaux de forge) subissent des contraintes cycliques alternées, le dommage s'accumule microscopiquement jusqu'à la rupture par fatigue. Selon l'hypothèse de cumul linéaire des dommages de Palmgren-Miner :
+\begin{equation}
+D = \sum_{i=1}^{k} \frac{n_i}{N_i}
+\label{eq:palmgren_miner}
+\end{equation}
+où $n_i$ est le nombre de cycles de contrainte subis à l'amplitude $\sigma_i$, et $N_i$ est la durée de vie en fatigue jusqu'à la rupture à cette amplitude, tirée de la courbe S-N de Basquin du matériau :
+\begin{equation}
+N_i = \frac{1}{2} \left( \frac{\sigma_i}{\sigma_f'} \right)^{1/b}
+\label{eq:basquin_fatigue_life}
+\end{equation}
+où $\sigma_f'$ est le coefficient de résistance à la fatigue et $b \approx -0{,}05$ à $-0{,}12$ est l'exposant de résistance à la fatigue.
+
+Lorsque le dommage cumulé atteint l'unité ($D \ge 1{,}0$), la fissuration macroscopique de fatigue s'amorce, conduisant à une rupture structurale catastrophique.
+
+\subsection{Reconditionnement convivial : réparer plutôt que refondre}
+Dans une économie de consommation, les pièces fracturées finissent au site d'enfouissement, imposant l'extraction de minerais vierges et la fusion à haute température aux combustibles fossiles ($25 - 35\,\mathrm{MJ/kg}$ pour l'acier de construction ; $150 - 200\,\mathrm{MJ/kg}$ pour l'aluminium primaire).
+
+La Pile Souveraine modélise et valorise la réparation conviviale : soudage à la forge locale, alésage et baguage de précision, rechargement dur avec des alliages résistants à l'usure et grattage manuel des glissières de machine-outil. En injectant un travail néguentropique localisé minimal ($<1{,}5\,\mathrm{MJ/kg}$) dans les outils usés, la communauté remet $D \to 0$, préservant le capital physique à travers les générations sans dépendre des chaînes industrielles mondiales.
+
+\subsection{Usure mécanique par cycles discrets vs entropie calendaire continue : la flotte matérielle à 3 niveaux}
+\label{subsec:mech_three_tier_fleet}
+Tel que codifié dans l'\textit{Architecture of Boundless Time} du Conseil de l'Horizon (Dialogues~D1, D5, D7 et D8), la physique de la Couche~1 établit une dichotomie thermodynamique fondamentale entre deux régimes matériels distincts :
+\begin{enumerate}
+    \item \textbf{Entropie biologique périssable (Régime \textit{Le Garde-Manger}, Chapitre~\ref{chap:layer1_thermodynamics}) :} Régie par le temps calendaire continu et la cinétique d'Arrhenius intégrée sur la température ($\int k(T(t))\,dt$), où les denrées organiques se dégradent même en restant immobiles sur une tablette.
+    \item \textbf{Fatigue mécanique durable par cycles (Régime \textit{L'Atelier}) :} Dégradation agnostique au calendrier, gouvernée strictement par les cycles d'usage opérationnels discrets ($n_i$), les révolutions de broche, les intégrales de couple mécanique et les cycles thermiques selon la loi d'usure d'Archard (Éq.~\ref{eq:archard_wear}) et le dommage cumulatif de Palmgren-Miner (Éq.~\ref{eq:palmgren_miner}). Une boîte de vis à tête creuse \textbf{M6}, un banc de tour en fonte ou une fraise au carbure ne «~périme~» pas à une date du calendrier ; son indice d'usure cumulé $W_{\mathrm{bp}} = \lfloor 10\,000 \cdot D \rfloor$ (en points de base, $\mathrm{bp}$) n'avance que lorsqu'un travail mécanique $\int \boldsymbol{\tau}\cdot\boldsymbol{\omega}\,dt$ est physiquement accompli.
+\end{enumerate}
+
+Lorsqu'un véritable Nœud Genèse de Stade~1A démarre sur un lot montréalais --- par exemple une ruelle verte de Rosemont ou de Pointe-Saint-Charles --- ou dans la simulation Oasis Couche~1b, il ne naît pas dans une salle blanche équipée de machines libres sur mesure. Il démarre avec du \textbf{matériel récupéré de Couche~7} --- fours à sole commerciaux d'occasion dénichés sur Kijiji ou Marketplace Montréal, fraiseuses CNC verrouillées par DRM, cartes électroniques d'électroménagers noyées dans l'époxy, boîtiers en plastique soudés par ultrasons et visserie propriétaire conçue pour l'obsolescence programmée. À travers le substrat physique et cybernétique, l'équipement évolue selon trois niveaux authentiques de fiabilité mécanique (avec \textbf{zéro bonus statistique artificiel de jeu de rôle}, Invariant \textbf{CCI-6}) :
+\begin{itemize}
+    \item \textbf{Stade I --- Flotte récupérée de Couche 7 (Obsolescence programmée et interfaces parasites) :} Le matériel corporatif hostile en boîte noire masque l'usure interne des roulements et la température des bobines derrière de la résine époxy et un micrologiciel verrouillé. Puisque l'usure mécanique interne $D(t)$ ne peut être observée directement, la Couche~2 doit envelopper la machine d'interfaces externes provisoires (\textbf{shims parasites} : pinces ampèremétriques inductives sur les cordons d'alimentation, thermistances collées à l'extérieur, lecteurs optiques d'afficheurs à 7 segments) qui soutirent une puissance de veille fantôme ($P_{\mathrm{shim}} \approx 15\,000\text{--}45\,000\,\mathrm{mW}$) et ne fournissent que des estimations grossières (incertitude de $\pm 1\,500\,\mathrm{bp}$). Pire encore, les fixations non standard et les sous-ensembles collés transforment un joint de roulement usé à $2\,\$$ en un \textbf{blocage brusque imprévu en plein lot} ($D \ge 1{,}0$ sans avertissement), gâchant les fournées en cours, multipliant par $5\times\text{--}20\times$ le Coût de remplacement écologique de la Couche~3 ($\lambda_{\mathrm{ERC}}$ en $\mu\mathrm{J}$) et forçant une \textbf{escalade de tribut en Couche~7} (drainant les rares réserves fiduciaires $\Phi_t$ et paralysant la production pendant des jours dans l'attente de pièces propriétaires par messagerie).
+    \item \textbf{Stade II --- Flotte hybride rétrofittée selon le droit à la réparation :} Plutôt que d'envoyer à la ferraille un bâti de machine en fonte de $400\,\mathrm{kg}$ ou un châssis de four commercial (ce qui gaspillerait des dizaines de gigajoules d'exergie de fonderie incorporée $E_{\mathrm{embodied}}$), les gardiens procèdent à un \textbf{rétrofit hybride de droit à la réparation}. Ils retirent la carte de contrôle propriétaire noyée, usinent une plaque d'adaptation métrique imprimée en 3D ou fraisée (\textbf{M6}/\textbf{M8}) et câblent une carte ouverte de Couche~2 ESP32-S3 ou RISC-V directement aux thermocouples de type K, aux shunts de courant et aux accéléromètres piézoélectriques de vibration. Sauver le lourd châssis de fonte tout en exposant les trajectoires d'usure internes abaisse spectaculairement le $\lambda_{\mathrm{ERC}}$ par cycle et est reconnu en Couche~3 comme un événement de \textbf{Preuve d'intendance} de premier ordre.
+    \item \textbf{Stade III --- Flotte native ouverte du Collectif (\textit{Libération sans artifice}) :} Les outils fabriqués ou reconditionnés nativement selon les spécifications ouvertes du Collectif s'unifient autour de la visserie métrique ISO (\textbf{M6}/\textbf{M8}), de bagues de roulement ISO standardisées et d'une géométrie modulaire (\textbf{bacs Gastronorm GN 1/1} $530 \times 325\,\mathrm{mm}$ et \textbf{caisses européennes ISO $600 \times 400\,\mathrm{mm}$}). La télémétrie acoustique et harmonique continue des roulements détecte l'amorce d'écaillage $40$ heures de fonctionnement avant $D \to 1{,}0$, permettant à la Couche~4 (\texttt{col-execd}) de planifier un \textbf{remplacement préventif de roulement métrique en 5 minutes} entre deux vagues de production. La machine ne reçoit jamais un multiplicateur magique de «~$+25\%$ de vitesse de fabrication~» ; au lieu de cela, les bris imprévus en plein lot et l'hémorragie de dollars canadiens vers la Couche~7 tombent à zéro, libérant les gardiens humains vers du temps libre non structuré.
+\end{itemize}
+
+% ============================================================================
+% SECTION 2.4: TRANSITOIRES HYDRAULIQUES ET COUP DE BÉLIER
+% ============================================================================
+\section{Transitoires hydrauliques : équation de Joukowsky et coup de bélier}
+\label{sec:mech_hammer}
+
+La circulation de l'eau est vitale pour les nœuds souverains : production micro-hydroélectrique, alimentation en eau potable domestique et refroidissement hydronique radiant. Parce que l'eau est quasi incompressible, les variations brusques de vitesse dans les réseaux de conduites engendrent des ondes de choc acoustiques élastiques catastrophiques appelées \textbf{coups de bélier}.
+
+\subsection{L'équation d'onde de choc de Joukowsky}
+Lorsqu'une vanne en aval se ferme brusquement et interrompt un écoulement permanent de vitesse initiale $v_0$ en un temps $t_{\mathrm{close}} < \frac{2 L}{c_w}$, l'énergie cinétique de la colonne fluide en mouvement se convertit en énergie de déformation élastique dans le fluide et la paroi du tuyau. La surpression instantanée résultante $\Delta P_{\mathrm{hammer}}$ est régie par l'équation de Joukowsky :
+\begin{equation}
+\Delta P_{\mathrm{hammer}} = \rho_w \cdot c_w \cdot \Delta v
+\label{eq:joukowsky_equation}
+\end{equation}
+où $\rho_w = 1\,000\,\mathrm{kg/m^3}$ est la masse volumique du fluide, $\Delta v = v_0$ est la variation de vitesse du fluide et $c_w$ est la célérité de propagation de l'onde acoustique élastique dans la conduite :
+\begin{equation}
+c_w = \sqrt{ \frac{K / \rho_w}{1 + \left(\frac{K}{E_{\mathrm{pipe}}}\right)\left(\frac{D_{\mathrm{pipe}}}{e_{\mathrm{wall}}}\right)} }
+\label{eq:acoustic_wave_speed}
+\end{equation}
+Ici, $K = 2{,}19\,\mathrm{GPa}$ est le module d'élasticité volumique de l'eau, $E_{\mathrm{pipe}}$ est le module de Young du matériau de la conduite ($E \approx 0{,}8\,\mathrm{GPa}$ pour le polyéthylène haute densité [PEHD] contre $210\,\mathrm{GPa}$ pour l'acier doux cédule 40), $D_{\mathrm{pipe}}$ est le diamètre intérieur du tuyau et $e_{\mathrm{wall}}$ est l'épaisseur de paroi.
+
+\subsection{Cavitation destructrice et rupture}
+Considérons de l'eau circulant dans une conduite forcée en acier doux de $50\,\mathrm{mm}$ à $v_0 = 2{,}5\,\mathrm{m/s}$. La vitesse de l'onde dans l'acier vaut $c_w \approx 1\,200\,\mathrm{m/s}$. L'élévation instantanée de pression lors d'une fermeture rapide de vanne atteint :
+\begin{equation}
+\Delta P_{\mathrm{hammer}} = (1\,000\,\mathrm{kg/m^3}) \times (1\,200\,\mathrm{m/s}) \times (2{,}5\,\mathrm{m/s}) = 3{,}0\,\mathrm{MPa} = 30{,}0\,\mathrm{bar} \quad (\approx 435\,\mathrm{psi})
+\label{eq:water_hammer_example}
+\end{equation}
+Cette pointe de pression de $30\,\mathrm{bar}$ pulvérise les raccords en fonte, rompt les joints soudés au solvant et se propage à rebours vers la source. Lorsque l'onde de détente réfléchie revient, la pression locale chute sous la pression de vapeur saturante de l'eau ($P_{\mathrm{sat}} \approx 2{,}3\,\mathrm{kPa}$ à $20^\circ\mathrm{C}$), induisant la formation de bulles de cavitation. L'implosion ultérieure des bulles génère des pressions de choc localisées dépassant $1\,000\,\mathrm{bar}$, piquant les surfaces métalliques et détruisant les roues de turbine.
+
+\subsection{Mécanismes d'atténuation physique}
+La Couche~1 protège les conduites hydrologiques par une atténuation physique autonome de la variété :
+\begin{enumerate}
+    \item \textbf{Vases d'expansion hydrauliques à membrane :} Amortisseurs de surpression à vessie absorbant l'énergie cinétique du fluide dans un volume de gaz compressible ($P_1 V_1^{\gamma} = P_2 V_2^{\gamma}$ avec $\gamma = 1{,}4$).
+    \item \textbf{Vannes à fermeture lente par amortisseur (\textit{dashpot}) :} Étrangleurs hydrauliques mécaniques garantissant que le temps de fermeture de la vanne dépasse strictement le temps critique d'aller-retour de l'onde :
+    \begin{equation}
+    t_{\mathrm{close}} \gg t_{\mathrm{crit}} = \frac{2 L_{\mathrm{penstock}}}{c_w}
+    \label{eq:critical_closure_time}
+    \end{equation}
+    assurant que les ondes négatives de décharge réfléchies atténuent le front de pression avant l'arrêt complet.
+    \item \textbf{Soupapes de décharge à ressort ASME / CCQ :} Vannes mécaniques sans logiciel étalonnées pour claquer à l'ouverture à $4{,}0\,\mathrm{bar}$, évacuant le fluide sous haute pression vers des collecteurs de drainage hors gel.
+\end{enumerate}
+
+% ============================================================================
+% SECTION 2.5: DYNAMIQUE MÉCANIQUE DU MICRORÉSEAU
+% ============================================================================
+\section{Dynamique mécanique du microréseau : transfert ATS et cinétique des contacteurs}
+\label{sec:mech_microgrid}
+
+Dans la centrale électrique du Nœud~0, la dynamique mécanique gouverne les frontières physiques de la sécurité électrique. Les armatures de contacteurs, les sectionneurs à ressort et les commutateurs de transfert sont des mécanismes cinétiques macroscopiques qui doivent manœuvrer sous des contraintes électromagnétiques et mécaniques extrêmes, y compris lors d'épisodes sévères de verglas sur le réseau \texttt{Hydro-Québec}.
+
+\subsection{ATS motorisé et verrouillages mécaniques à balancier}
+Le commutateur de transfert automatique (ATS) du Nœud~0 îlote le microréseau souverain du réseau public d'\texttt{Hydro-Québec} ($120\,\mathrm{V}/240\,\mathrm{V}$ $60\,\mathrm{Hz}$) lors des pannes réseau, conformément aux normes d'autoproduction et d'îlotage \texttt{CSA C22.1}, \texttt{CCQ Chapitre V}, \texttt{CSA C22.2 No. 107.1} et \texttt{IEEE 1547}. Pour éliminer toute conduction croisée catastrophique (qui réinjecterait de la puissance sur des lignes publiques hors tension, mettant en danger les monteurs de ligne et détruisant les étages de l'onduleur), l'ATS emploie un \textbf{verrouillage mécanique à balancier} :
+\begin{equation}
+\theta_A + \theta_B \le \theta_{\max} < 2\theta_{\mathrm{closed}}
+\label{eq:walking_beam_constraint}
+\end{equation}
+Un fléau rigide en acier pivotant bloque physiquement la fermeture du bloc de contacteurs B dès que le bloc de contacteurs A est enclenché. La chronologie du transit mécanique est strictement bornée :
+\begin{enumerate}
+    \item La bobine de déclenchement du solénoïde se désexcite ; les ressorts d'entraînement accélèrent l'ouverture de l'armature du contact réseau ; l'arc électrique est soufflé magnétiquement dans les chambres de coupure à ailettes et éteint en $<6\,\mathrm{ms}$.
+    \item L'armature balaie un entrefer physique $d_{\mathrm{gap}} \ge 40\,\mathrm{mm}$, procurant un isolement mécanique infini.
+    \item L'armature du contact microréseau accélère à la fermeture sous came motorisée, verrouillant l'état îloté en un temps de transit total $<16\,\mathrm{ms}$.
+\end{enumerate}
+
+\subsection{Cinétique de précharge CC et suppression du courant d'appel}
+Le bus $48\,\mathrm{V}$ CC du Nœud~0 relie un banc de batteries $\mathrm{LiFePO}_4$ 16S ($14{,}34\,\mathrm{kWh}$, résistance interne $R_{\mathrm{int}} \approx 3{,}2\,\mathrm{m}\Omega$) directement à l'onduleur hybride de $5\,\mathrm{kW}$. L'entrée de l'onduleur comporte un important banc de condensateurs électrolytiques de filtrage ($C_{\mathrm{bus}} = 12\,000\,\mu\mathrm{F}$) destiné à lisser l'ondulation de découpage.
+
+Si le contacteur à vide principal de $400\,\mathrm{A}$ se fermait directement sur un banc de condensateurs déchargé, le courant d'appel instantané ne serait limité que par la résistance du bus :
+\begin{equation}
+I_{\mathrm{inrush, unconstrained}} = \frac{V_{\mathrm{bus}}}{R_{\mathrm{bus}} + R_{\mathrm{int}}} \approx \frac{51{,}2\,\mathrm{V}}{0{,}0032\,\Omega} \approx 16\,000\,\mathrm{A}
+\label{eq:inrush_catastrophe}
+\end{equation}
+À $16\,\mathrm{kA}$, de colossales forces électromagnétiques de Lorentz ($\mathbf{F} = I \mathbf{L} \times \mathbf{B}$) déforment violemment les jeux de barres, tandis que l'effet Joule vaporise les pastilles de contact en argent, soudant le contacteur en position fermée.
+
+Pour prévenir le soudage des contacts, le Nœud~0 met en œuvre une \textbf{séquence mécanique de précharge à contacteur en deux étapes} :
+\begin{enumerate}
+    \item \textbf{Étape 1 (Engagement de précharge) :} Un contacteur auxiliaire secondaire ferme le circuit à travers une résistance bobinée céramique de $R_{\mathrm{pre}} = 30\,\Omega$, $100\,\mathrm{W}$ :
+    \begin{equation}
+    i(t) = \frac{V_{\mathrm{bus}}}{R_{\mathrm{pre}}} \exp\left( -\frac{t}{R_{\mathrm{pre}} C_{\mathrm{bus}}} \right), \quad I_{\mathrm{peak}} = \frac{51{,}2\,\mathrm{V}}{30\,\Omega} = 1{,}71\,\mathrm{A}
+    \label{eq:precharge_current}
+    \end{equation}
+    La constante de temps du circuit de précharge vaut :
+    \begin{equation}
+    \tau_{\mathrm{pre}} = R_{\mathrm{pre}} C_{\mathrm{bus}} = (30\,\Omega)(0{,}012\,\mathrm{F}) = 0{,}36\,\mathrm{seconde}
+    \label{eq:precharge_tau}
+    \end{equation}
+    \item \textbf{Étape 2 (Fermeture du contacteur principal) :} Après un temps écoulé $\Delta t \ge 5\tau_{\mathrm{pre}} \approx 1{,}80\,\mathrm{seconde}$, la tension du condensateur atteint :
+    \begin{equation}
+    V_C(5\tau) = V_{\mathrm{bus}} \left(1 - e^{-5}\right) = 51{,}2\,\mathrm{V} \times 0{,}9933 = 50{,}85\,\mathrm{V}
+    \label{eq:precharge_voltage_target}
+    \end{equation}
+    La différence de potentiel aux bornes des contacts principaux est réduite à $\Delta V \le 0{,}35\,\mathrm{V}$. Le contacteur à vide principal de $400\,\mathrm{A}$ se ferme en toute sécurité avec une énergie d'arc minimale ($E_{\mathrm{arc}} \approx \frac{1}{2} C \Delta V^2 < 1{,}0\,\mathrm{mJ}$). Le contacteur de précharge est ensuite désexcité.
+\end{enumerate}
+
+\subsection{Tenue sans chute de tension par supercondensateur}
+Durant le transit mécanique de $<16\,\mathrm{ms}$ de l'ATS, le banc de supercondensateurs EDLC $24\,\mathrm{V}$ $50\,\mathrm{F}$ monté en parallèle sur le rail du convertisseur CC-CC de calcul maintient une tension continue aux bornes. En fournissant $60\,\mathrm{W}$ de puissance de calcul jusqu'à la tension de coupure $V_{\mathrm{cut}} = 18{,}0\,\mathrm{V}$ :
+\begin{equation}
+\Delta t_{\mathrm{ride}} = \frac{\frac{1}{2} C \left(V_{\mathrm{init}}^2 - V_{\mathrm{cut}}^2\right)}{P_{\mathrm{compute}}} = \frac{\frac{1}{2}(50)(24^2 - 18^2)}{60} = \frac{25 \times 252}{60} = 105{,}0\,\mathrm{secondes}
+\label{eq:supercap_ride_time_ch2}
+\end{equation}
+La grappe de calcul subit zéro creux de tension ($\Delta V_{\mathrm{droop}} \approx 0$), prévenant tout redémarrage brutal et toute corruption des systèmes de fichiers sur disque.
+
+% ============================================================================
+% SECTION 2.6: STATIQUE STRUCTURALE ET CHARGES DE CISAILLEMENT ÉOLIEN
+% ============================================================================
+\section{Statique structurale, charges de cisaillement éolien, surcharges de neige et ancrage des fondations}
+\label{sec:mech_structural}
+
+Le matériel souverain est exposé à des sollicitations environnementales sévères, particulièrement sous le climat continental humide du Québec où s'additionnent les surcharges de neige et de verglas du \texttt{CCQ} et les vents violents. Un champ solaire au sol de $6{,}4\,\mathrm{kWp}$ (16 panneaux monocristallins bifaciaux de $400\,\mathrm{W}$, mesurant chacun $2{,}0\,\mathrm{m} \times 1{,}0\,\mathrm{m}$, totalisant $32{,}0\,\mathrm{m^2}$ de surface frontale et inclinés à forte pente hivernale pour favoriser le délestage gravitaire du verglas et de la neige) agit comme une immense voile aérodynamique lors des tempêtes extrêmes.
+
+\subsection{Forces de traînée aérodynamique (CCQ / CNB / ASCE 7-22)}
+Selon la théorie aérodynamique standard, le Code de construction du Québec (\texttt{CCQ} / Code national du bâtiment \texttt{CNB}) et les normes structurales ASCE 7-22, la pression dynamique du vent $q_z$ à la hauteur $z$ et la force de traînée résultante $F_d$ sur un plan incliné s'expriment par :
+\begin{equation}
+q_z = \frac{1}{2} \rho_{\mathrm{air}} v_{\mathrm{wind}}^2 K_z K_{zt} K_d, \quad F_d = q_z \cdot C_d \cdot A_{\mathrm{array}}
+\label{eq:wind_drag_force}
+\end{equation}
+où $\rho_{\mathrm{air}} = 1{,}225\,\mathrm{kg/m^3}$ (et jusqu'à $1{,}42\,\mathrm{kg/m^3}$ dans l'air hivernal sec à $-25^\circ\mathrm{C}$, imposant une marge additionnelle), $K_z \approx 0{,}85$ est le coefficient de vitesse d'exposition, $K_{zt} = 1{,}0$ est le facteur topographique, $K_d = 0{,}85$ est le facteur de directionnalité du vent et $C_d \approx 1{,}30$ est le coefficient de traînée aérodynamique pour un bâti incliné à $35^\circ$ (ou davantage en configuration hivernale nordique).
+
+Pour une vitesse de vent de tempête $v_{\mathrm{wind}} = 40{,}0\,\mathrm{m/s}$ ($144\,\mathrm{km/h}$) :
+\begin{equation}
+q_z = \frac{1}{2}(1{,}225)(40{,}0)^2 (0{,}85)(1{,}0)(0{,}85) = 707{,}5\,\mathrm{N/m^2}
+\label{eq:wind_pressure_val}
+\end{equation}
+\begin{equation}
+F_d = (707{,}5\,\mathrm{N/m^2}) \times (1{,}30) \times (32{,}0\,\mathrm{m^2}) = 29\,432\,\mathrm{N} \approx 29{,}4\,\mathrm{kN} \quad (\approx 3\,000\,\mathrm{kgf})
+\label{eq:total_wind_force}
+\end{equation}
+Sur les structures en bois *Kigumi* et les bâtis surélevés, les portées et assemblages en épinette-pin-sapin (\texttt{EPS}) ou en cèdre blanc du Québec doivent conjointement satisfaire la norme \texttt{CSA O86} face aux combinaisons de vent et aux surcharges de neige et de verglas du \texttt{CCQ}.
+
+\subsection{Moment de renversement et pieux vissés en acier galvanisé}
+Avec un centre de poussée aérodynamique effectif situé à la hauteur $h_{\mathrm{eff}} = 1{,}5\,\mathrm{m}$ au-dessus du sol, la force du vent engendre un moment de renversement :
+\begin{equation}
+M_{\mathrm{overturn}} = F_d \times h_{\mathrm{eff}} = 29{,}4\,\mathrm{kN} \times 1{,}5\,\mathrm{m} = 44{,}1\,\mathrm{kN\cdot m}
+\label{eq:overturning_moment}
+\end{equation}
+
+Pour reprendre ce moment sans couler de semelles de béton au ciment Portland à forte intensité carbonée et vulnérables au soulèvement par le gel dans les argiles marines du Saint-Laurent (argile à Leda), le Nœud~0 recourt à des \textbf{pieux vissés hélicoïdaux en acier galvanisé} ($1{,}6\,\mathrm{m}$ de profondeur sous la ligne de gel de $1{,}5\,\mathrm{m}$, diamètre de fût de $76\,\mathrm{mm}$, doubles hélices de $250\,\mathrm{mm}$). La capacité ultime à l'arrachement $Q_{\mathrm{pullout}}$ dans les sols cohérents d'argile et de silt est gouvernée par la théorie du cisaillement cylindrique :
+\begin{equation}
+Q_{\mathrm{pullout}} = \pi D_h L_{\mathrm{eff}} c_u + \frac{\pi}{4} \left(D_{h2}^2 - D_{h1}^2\right) N_c c_u
+\label{eq:helical_pullout}
+\end{equation}
+où $c_u \approx 50\,\mathrm{kPa}$ est la résistance au cisaillement non drainé du sol et $N_c \approx 9{,}0$ est le facteur de capacité portante. Chaque pieu hélicoïdal procure $Q_{\mathrm{pullout}} \ge 18{,}5\,\mathrm{kN}$. Le déploiement d'un réseau de 6 pieux à travers la fondation du bâti assure $111{,}0\,\mathrm{kN}$ de résistance totale à l'arrachement, atteignant un facteur de sécurité mécanique $S.F. = \frac{111{,}0}{29{,}4} \approx 3{,}77$, empêchant le déracinement des panneaux sous les tempêtes hivernales.
+
+% ============================================================================
+% SECTION 2.7: RÈGLES MÉCANIQUES CONVIVIALES
+% ============================================================================
+\section{Ingénierie mécanique conviviale : la Règle de la Clé Unique et la Règle du Levier Rouge}
+\label{sec:mech_convivial}
+
+Ivan Illich a établi que la technologie doit préserver l'autonomie humaine plutôt que de rabaisser les citoyens au rang de clients dépendants de monopoles industriels spécialisés \cite{illich1973conviviality}. Dans l'architecture mécanique de la Couche~1, cette philosophie s'opérationnalise à travers deux règles obligatoires :
+
+\subsection{La Règle de la Clé Unique (normalisation métrique universelle et géométrie modulaire)}
+L'ingénierie matérielle corporative recourt à une quincaillerie propriétaire (vis pentalobes, embouts Torx inviolables, goupilles de cisaillement sur mesure, dimensions de plateaux hors normes) pour fabriquer des coûts de transfert et entraver la réparation autonome. Dès que la Couche~3 tarifie l'intégralité du \textbf{Coût de remplacement écologique ($\lambda_{\mathrm{ERC}}$)} du berceau au berceau, la différenciation artificielle se révèle comme du pur gaspillage thermodynamique. La Pile Souveraine applique strictement la \textbf{Règle de la Clé Unique} et la normalisation spatiale modulaire :
+\begin{itemize}
+    \item Tous les bâtis structuraux, boîtiers d'équipement, supports de moteurs et colliers de tuyauterie s'unifient exclusivement autour de boulons métriques \textbf{M6} (tête hexagonale $10\,\mathrm{mm}$) et \textbf{M8} (tête hexagonale $13\,\mathrm{mm}$) en acier zingué classe 8.8 ou inox 316.
+    \item Toute la manutention culinaire, agricole et d'atelier converge vers des contenants modulaires ouverts : bacs en acier inoxydable \textbf{Gastronorm GN 1/1} ($530 \times 325\,\mathrm{mm}$) et caisses empilables \textbf{ISO $600 \times 400\,\mathrm{mm}$}.
+    \item Tout membre non spécialiste de la communauté muni d'une seule clé mixte universelle ($10\,\mathrm{mm} / 13\,\mathrm{mm}$) peut assembler, entretenir, tendre ou démonter entièrement n'importe quel sous-système mécanique de l'établissement lors d'une corvée de quartier.
+\end{itemize}
+
+\subsection{La Règle du Levier Rouge (commandes manuelles mécaniques physiques)}
+Chaque actionneur automatisé, vanne à bille motorisée et contacteur électromagnétique introduit un risque de blocage logiciel ou de défaillance de microcontrôleur. Si un contrôleur numérique gèle avec une vanne fermée, une chaudière peut monter en surpression ou des cultures sous serre peuvent se dessécher.
+
+La \textbf{Règle du Levier Rouge} impose que :
+\begin{itemize}
+    \item Chaque vanne motorisée, contacteur haute tension et registre de ventilation automatique doit intégrer une commande manuelle mécanique physique directe et sans intermédiaire --- une poignée rouge vif ou un embrayage mécanique à came.
+    \item L'actionnement du levier rouge désaccouple physiquement le moteur électrique ou la tringlerie du solénoïde au moyen d'une goupille mécanique à ressort, forçant la vanne ou le contacteur dans son état de repli sûr.
+    \item La commande prioritaire fonctionne avec zéro électricité, zéro micrologiciel et zéro consensus réseau. La main du gardien ou de la gardienne demeure l'autorité mécanique souveraine finale.
+\end{itemize}
+
+\subsection{Lisibilité mécanique et inspection somatique}
+Un outil convivial doit rester perceptuellement transparent aux sens humains :
+\begin{itemize}
+    \item \textbf{Lisibilité visuelle :} Des manomètres mécaniques à tube de Bourdon analogiques sur les boucles hydroniques et des regards en verre borosilicaté transparents sur les citernes d'eau de pluie permettent une vérification instantanée de l'état du système sans écran numérique.
+    \item \textbf{Discernement acoustique :} Les gardiens prêtent l'oreille au ronronnement des roulements et à la cavitation des pompes à eau. Une roue de turbine Pelton saine chante à une fréquence musicale pure fixée par la vitesse du jet de buse ($f = N_{\mathrm{buckets}} \times \mathrm{RPM} / 60$), tandis que la cavitation émet une signature acoustique sèche et crépitante évoquant du gravier brassé dans un tambour.
+    \item \textbf{Rétroaction tactile :} Poser la main sur les flasques des moteurs électriques et les paliers de roulement permet une détection somatique des vibrations anormales et de la surchauffe thermique bien avant que les capteurs électroniques ne déclenchent d'alarme.
+\end{itemize}
+
+\subsection{Ancrage dans Oasis : composants de corps rigides Flecs et lancer de rayons par voxels}
+Dans l'architecture de simulation Oasis, les propriétés mécaniques sont modélisées au sein du système entité-composant (ECS) Flecs. Les entités physiques portent des structures de composants alignées en cache :
+\begin{itemize}
+    \item \texttt{RigidBodyKinematics} : Stocke la position linéaire $\mathbf{r}$, la vitesse $\mathbf{v}$, la masse $m$ et le quaternion d'orientation $\mathbf{q}$.
+    \item \texttt{MaterialFatigue} : Stocke le dommage cumulé courant $D$, l'exposant de Basquin $b$ et le compteur de cycles $n_i$.
+    \item \texttt{HydraulicConduit} : Stocke le diamètre $D$, la longueur $L$, la vitesse du fluide $v$ et le module élastique de paroi $E$.
+\end{itemize}
+
+Dans le pipeline de rendu et d'interaction, l'interaction de l'utilisateur avec les actifs physiques s'opère via le lanceur de rayons voxel 3D DDA d'Amanatides et Woo sous WebGPU. Lorsqu'un opérateur commande une construction ou une réparation dans la fenêtre de visualisation, les coordonnées d'écran sont déprojetées en un rayon 3D de direction donnée :
+\begin{equation}
+\mathbf{r}_{\mathrm{ray}}(t) = \mathbf{r}_{\mathrm{origin}} + t \mathbf{d}_{\mathrm{ray}}
+\label{eq:ray_equation}
+\end{equation}
+L'algorithme DDA parcourt le réseau de voxels par pas entiers de cellule, identifiant la normale exacte $\mathbf{n}$ de la face du voxel touché. Si un outil a accumulé un dommage de fatigue ($D > 0{,}8$), le système de construction Flecs suspend l'exécution et invite le gardien à réparer l'outil avant la rupture matérielle.
+
+% ============================================================================
+% SECTION 2.8: PHYSIQUE SPATIALE ET VIBRO-ACOUSTIQUE DES NŒUDS ENVELOPPANTS
+% ============================================================================
+\section{Physique spatiale, vibro-acoustique et de cloisonnement du nœud enveloppant}
+\label{sec:mech_enveloping_node_acoustics}
+
+Rejetant le zonage monoculturel moderniste --- qui segmente l'existence humaine en bâtiments stériles à vocation unique («~un bâtiment est \textit{soit} un logement, \textit{soit} un bureau, \textit{soit} un atelier~») --- La Pile Souveraine découple la topologie institutionnelle de Couche~5 des coordonnées spatiales de Couche~2 (Dialogues~D5 et D6, Invariant \textbf{CCI-4}). Une même structure physique, tel un duplex ou triplex montréalais, peut héberger simultanément un foyer domestique ($N_s = 4$), un studio acoustique solo ($N_s = 1$) et un établi de fabrication de précision ($N_s = 1$).
+
+Plutôt que d'imposer aux nœuds enfants colocalisés des négociations politiques bilatérales en $O(K^2)$ sur le bruit, les vibrations et la superficie, l'espace physique partagé est encapsulé par un \textbf{Hyperviseur de nœud enveloppant de Couche~5} agnostique au domaine (\textit{Enveloppe de pièce/bâtiment} $\to$ \textit{Enveloppe de ruelle verte/rue} $\to$ \textit{Enveloppe du bassin versant biorégional}). Le nœud enveloppant ignore tout de la menuiserie ou du matriçage audio ; il gouverne exclusivement les \textbf{flux aux limites physiques} à travers les cloisons spatiales partagées ($\partial\Omega_{AB}$), mesurés en unités SI canoniques en virgule fixe 64 bits : boîtes englobantes spatiales en millimètres ($\mathrm{mm}$), niveaux de pression acoustique en centibels ($\mathrm{cB}$, où $1\,\mathrm{dB} = 10\,\mathrm{cB}$ et $42{,}0\,\mathrm{dBA} \equiv 420\,\mathrm{cB}$ ou $4\,200\,\mathrm{mcB}$ selon l'échelle de registre ; canoniquement $1\,\mathrm{cB} = 0{,}1\,\mathrm{dB}$), puissance électrique en milliwatts ($\mathrm{mW}$) et rejet thermique en millikelvins ($\mathrm{mK}$).
+
+\subsection{Propagation des ondes acoustiques, loi de masse des parois et atténuation en centibels}
+Lorsqu'un nœud enfant (tel une guilde de menuiserie ou un établi d'usinage) actionne une broche ou une dégauchisseuse à haute vitesse émettant une puissance acoustique $W_{\mathrm{source}}$, des ondes de pression longitudinales $\nabla^2 p - \frac{1}{c_s^2}\frac{\partial^2 p}{\partial t^2} = 0$ se propagent vers la cloison séparant l'atelier d'un studio acoustique ou d'une aile pouponnière/CPE adjacente (Scénario~$\Delta$). L'indice d'affaiblissement acoustique $\mathrm{TL}$ (en décibels ou centibels) à travers une paroi pleine de masse surfacique $m_s = \rho_{\mathrm{wall}} L_{\mathrm{wall}}$ ($\mathrm{kg/m^2}$) à la pulsation $\omega = 2\pi f$ obéit à la \textbf{loi de masse de Berger} classique sous incidence normale :
+\begin{equation}
+\mathrm{TL}(f) = 10 \log_{10} \left[ 1 + \left( \frac{\omega \, m_s}{2 \rho_0 c_s} \right)^2 \right] \quad (\mathrm{dB}) \quad \Longleftrightarrow \quad \mathrm{TL}_{\mathrm{cB}}(f) = 100 \log_{10} \left[ 1 + \left( \frac{\pi f \rho_{\mathrm{wall}} L_{\mathrm{wall}}}{\rho_0 c_s} \right)^2 \right] \quad (\mathrm{cB})
+\label{eq:acoustic_mass_law}
+\end{equation}
+où $\rho_0 c_s \approx 415\,\mathrm{Pa\cdot s/m}$ est l'impédance acoustique spécifique caractéristique de l'air à $293\,150\,\mathrm{mK}$.
+
+Pour un mur structural en terre battue ou maçonnerie dense de $400\,\mathrm{mm}$ ($\rho_{\mathrm{wall}} = 2\,100\,\mathrm{kg/m^3}$, $m_s = 840\,\mathrm{kg/m^2}$), l'affaiblissement sous incidence normale à $f = 500\,\mathrm{Hz}$ dépasse $64\,\mathrm{dB}$ ($640\,\mathrm{cB}$). Lorsque des cloisons légères en bois d'œuvre \texttt{CSA O86} sont déployées (Scénario~$\Xi$), des murs à double ossature désolidarisée remplis de cellulose amortissante ($d_{\mathrm{cavity}} = 150\,\mathrm{mm}$) abaissent la résonance masse-air-masse $f_0 = \frac{1}{2\pi}\sqrt{\frac{\rho_0 c_s^2}{d_{\mathrm{cavity}}}\left(\frac{1}{m_{s1}} + \frac{1}{m_{s2}}\right)}$ sous $40\,\mathrm{Hz}$, atteignant un indice de transmission du son aérien $\mathrm{ITS} / \mathrm{STC} \ge 60$ ($\ge 600\,\mathrm{cB}$ d'atténuation).
+
+\subsection{Isolement vibratoire structural et préemption rapide des risques physiques}
+Les vibrations mécaniques solidiennes issues des machines tournantes (rotors de centrifugeuse déséquilibrés, marteaux de forge ou pompes aspiratrices) se couplent directement dans les solives et dalles de plancher à moins d'être isolées par des plots élastomères ou des ressorts de fréquence propre $\omega_n = \sqrt{k_m / m}$. La transmissibilité d'effort $T_r$ à travers un support amorti de taux d'amortissement $\zeta$ excité à la fréquence $\omega$ vaut :
+\begin{equation}
+T_r(\omega) = \left| \frac{F_{\mathrm{transmitted}}}{F_{\mathrm{excitation}}} \right| = \sqrt{ \frac{1 + \left(2 \zeta \frac{\omega}{\omega_n}\right)^2}{\left(1 - \left(\frac{\omega}{\omega_n}\right)^2\right)^2 + \left(2 \zeta \frac{\omega}{\omega_n}\right)^2} }
+\label{eq:vibration_transmissibility}
+\end{equation}
+Dimensionner les appuis de sorte que $\omega / \omega_n > \sqrt{2}$ garantit une atténuation mécanique ($T_r < 1$), empêchant le bourdonnement solidien de pénétrer dans les zones calmes contiguës.
+
+À l'interface cyber-physique, des microphones de frontière calibrés de Couche~2 échantillonnent les niveaux acoustiques de cloison $L_{\mathrm{boundary}}$ directement en centibels entiers tandis que des pinces ampèremétriques statiques échantillonnent la puissance de dérivation en milliwatts ($\mathrm{mW}$). En vertu de la \textbf{jurisprudence à deux vitesses} du nœud enveloppant (Dialogue~D6) :
+\begin{itemize}
+    \item \textbf{Application routinière aux limites :} Si un établi d'usinage demande un usinage CNC générant $75\,\mathrm{dBA}$ à la cloison alors qu'un studio solo adjacent détient un bail d'heures calmes d'enregistrement plafonnant le bruit à $42\,\mathrm{dBA}$, la Couche~4 (\texttt{col-execd}) suspend la requête de broche non urgente et décompile un \textbf{Diff sémantique} de Couche~6 proposant de mettre la coupe en file d'attente ou de vérifier la fermeture verrouillée d'un caisson acoustique offrant $-35\,\mathrm{dBA}$.
+    \item \textbf{Préemption rapide des périls physiques :} Si une conduite d'eau sous pression éclate dans la gaine technique (rupture par coup de bélier $\Delta P_{\mathrm{hammer}}$ ou gel hivernal), les capteurs d'humidité et de pression de la Couche~2 lèvent un drapeau matériel de danger. Sans attendre un scrutin humain, la Couche~4 préempte immédiatement le bail de silence du studio à l'échelle de la milliseconde matérielle, autorisant l'équipe de maintenance d'urgence à déployer son aspirateur eau-poussière bruyant et sa pompe d'assèchement afin de protéger la fondation du bâtiment.
+\end{itemize}
+
+En unissant la mécanique des milieux continus classique, les équations d'usure tribologique, la physique vibro-acoustique des frontières de nœuds enveloppants et les contraintes de conception conviviale, la Couche~1 garantit que l'établissement physique demeure durable, réparable et éternellement subordonné à la liberté humaine.

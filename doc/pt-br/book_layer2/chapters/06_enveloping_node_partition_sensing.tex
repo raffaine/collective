@@ -1,0 +1,203 @@
+\chapter{Sensoriamento de Partição do Nó Envolvente: Hardware do Hipervisor Espacial Cego ao Domínio}
+\label{ch:enveloping-node-partition-sensing}
+
+\epigraph{Boas cercas não fazem apenas bons vizinhos; em um comum policêntrico, uma partição acústica e termodinâmica bem instrumentada permite que uma marcenaria, um estúdio de gravação, uma cozinha comunitária e um berçário compartilhem um único teto sem um único comitê burocrático.}{--- Comentário Arquitetônico sobre o Diálogo~6 (\texttt{D6}), Síntese do Conselho do Horizonte}
+
+\section{Nós Policêntricos Sobrepostos e o Hipervisor Fractal de Nó Envolvente (\texttt{D5}, \texttt{D6})}
+\label{sec:l2-enveloping-hypervisor-overview}
+
+O urbanismo modernista do século XX impôs um zoneamento autoritário de monocultura: um edifício só tinha permissão legal para ser \textit{ou} residência doméstica \textit{ou} escritório \textit{ou} oficina \textit{ou} padaria \parencite{scott1998,habraken1972supports}. Nos Diálogos~5 e~6 (\texttt{CCI-4}), o Conselho do Horizonte desacoplou a topologia institucional da Camada~5 das coordenadas espaciais da Camada~2: \textbf{uma única envoltória física de edificação---como um sobrado urbano na Lapa, na Mooca ou no Butantã---pode hospedar simultaneamente múltiplos nós autônomos sobrepostos da Camada~5} compartilhando um único Daemon Semântico local de Camada~6 (\texttt{col-commonsd}).
+
+Por exemplo, uma casa ampla no Lote~402---ou uma laje urbana compartilhada no \texttt{Scenario Epsilon: Coworking}---pode abrigar ao mesmo tempo:
+\begin{itemize}
+    \item \textbf{Nó Filho A:} Uma Lareira Doméstica de quatro pessoas ($N_s = 4$, governando horários de cozinha e estoque de despensa);
+    \item \textbf{Nó Filho B:} O Estúdio Solo de Áudio e Software da Maya ($N_s = 1$, importando convênios do Cenário~Zero e exigindo janela silenciosa de gravação $< 4.200\,\mathrm{cB}$ [$42,0\,\mathrm{dBA}$]);
+    \item \textbf{Nó Filho C:} Uma Bancada Maker com $N_s = 1$ ou $N_s = 6$ (\texttt{Scenario Alpha}, importando convênios externos de segurança LOTO de guilda de ferramentas e operando um fuso CNC de $7.500\,\mathrm{cB}$ [$75,0\,\mathrm{dBA}$] e exaustor de pó de $2.200.000\,\mathrm{mW}$).
+\end{itemize}
+
+Se $K$ nós coabitantes tivessem de negociar tratados horizontais bilaterais sobre ruído, amperes no disjuntor, calor e poeira uns com os outros, a complexidade de coordenação explodiria como $O(K^2)$. A Pilha Soberana elimina a política horizontal $O(K^2)$ envolvendo o espaço físico compartilhado em um \textbf{Nó Envolvente de Camada~5 Cego ao Domínio} que funciona como um hipervisor de contêineres de sistema operacional:
+\begin{enumerate}
+    \item \textbf{Franquia Universal de Moradores ($1 + R_i(t)$):} Toda pessoa humana que opera um nó filho dentro daquela área física é automaticamente membro ($V_i(t) = 1 + R_i(t)$) do Nó Envolvente.
+    \item \textbf{Cegueira Estrita ao Domínio:} O Hipervisor de Nó Envolvente jamais vota na taxa de avanço da CNC da Bancada Maker, na hidratação do pão da Padaria ou no \textit{backlog} em C++ do Estúdio Solo. Ele governa e mede \textbf{exclusivamente invariantes físicos de fronteira entre partições compartilhadas} por meio de arrendamentos de capacidade da Camada~4 (\texttt{EnvelopingBoundaryLeaseV50}) e sensores de partição cegos ao domínio da Camada~2 (\texttt{EnvelopingPartitionTelemetryFrameV50}).
+    \item \textbf{Subsidiariedade Espacial Fractal:} Exatamente a mesma primitiva de sensoriamento de fronteira da Camada~2 escala fractalmente através de três horizontes físicos:
+    \begin{equation}
+        \text{\textbf{Envoltória de Cômodo / Edifício}} \;\longrightarrow\; \text{\textbf{Envoltória de Rua / Microrrede}} \;\longrightarrow\; \text{\textbf{Envoltória de Bacia Hidrográfica}}.
+        \label{eq:l2-fractal-envelope-scale}
+    \end{equation}
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    node distance=0.85cm and 1.1cm,
+    envbox/.style={draw=blue!75!black, rounded corners=4pt, very thick, fill=blue!4, inner sep=8pt},
+    childbox/.style={draw=black!80, rounded corners=3pt, thick, fill=white, align=center, font=\scriptsize, minimum width=3.6cm, minimum height=2.1cm, inner sep=5pt},
+    sens/.style={draw=teal!80!black, rounded corners=2pt, fill=teal!8, font=\scriptsize\ttfamily, align=center, inner sep=3.5pt},
+    arr/.style={-{Stealth[length=2.2mm]}, thick}
+]
+    \node[childbox] (studio) {
+        \textbf{Nó Filho A: Estúdio Solo ($N_s=1$)}\\
+        Importa Modelo L5 Cenário Zero\\
+        Lease Silêncio Ativo: $\le 4.200\,\mathrm{cB}$\\
+        Lease Potência: $\le 450.000\,\mathrm{mW}$
+    };
+
+    \node[childbox, right=1.3cm of studio] (hearth) {
+        \textbf{Nó Filho B: Lareira Doméstica ($N_s=4$)}\\
+        Lentes \textit{Despensa} \& \textit{Padaria/Lareira}\\
+        Teto Acústico: $\le 6.000\,\mathrm{cB}$\\
+        Lease Indução: $\le 3.500.000\,\mathrm{mW}$
+    };
+
+    \node[childbox, right=1.3cm of hearth] (maker) {
+        \textbf{Nó Filho C: Bancada Maker ($N_s=1$)}\\
+        Importa Convênio LOTO Fab Alpha\\
+        Lease Diurno: $\le 7.500\,\mathrm{cB}$\\
+        Lease Fuso: $\le 2.400.000\,\mathrm{mW}$
+    };
+
+    \node[sens, below=0.75cm of studio] (s1) {Matriz Partição \#1\\PDM MEMS (\texttt{cB}) + CT (\texttt{mW})};
+    \node[sens, below=0.75cm of hearth] (s2) {Matriz Partição \#2\\RTD Dif. (\texttt{mK}) + Bóia/Vazão};
+    \node[sens, below=0.75cm of maker] (s3) {Matriz Partição \#3\\PM2.5 (\texttt{ug}) + SPAD ToF (\texttt{mm})};
+
+    \node[draw=blue!75!black, rounded corners=4pt, thick, fill=blue!8, minimum width=13.4cm, below=0.8cm of s2, align=center, font=\footnotesize] (hyper) {
+        \textbf{Hipervisor de Nó Envolvente Predial (\texttt{col-telemetryd} $\to$ \texttt{col-storaged} $\to$ \texttt{col-execd} $\to$ \texttt{col-kmsd})}\\
+        Arbitragem Cega ao Domínio de \texttt{EnvelopingBoundaryLeaseV50} ($\le 9.600.000\,\mathrm{mW}$ Disjuntor Geral, Agenda \texttt{cB} Diurna, Override Via Rápida)
+    };
+
+    \draw[arr, teal!80!black] (studio.south) -- (s1.north);
+    \draw[arr, teal!80!black] (hearth.south) -- (s2.north);
+    \draw[arr, teal!80!black] (maker.south) -- (s3.north);
+    \draw[arr] (s1.south) -- (hyper.north -| s1.south);
+    \draw[arr] (s2.south) -- (hyper.north -| s2.south);
+    \draw[arr] (s3.south) -- (hyper.north -| s3.south);
+\end{tikzpicture}%
+}
+\caption{Matrizes de Sensores de Partição Cegos ao Domínio da Camada~2 aplicando invariantes de \texttt{EnvelopingBoundaryLeaseV50} entre nós filhos policêntricos coabitantes dentro de uma envoltória predial compartilhada.}
+\label{fig:l2-enveloping-partition-array}
+\end{figure}
+
+\section{Arquitetura de Hardware das Quatro Matrizes de Sensores de Partição Cegas ao Domínio}
+\label{sec:l2-four-partition-sensor-arrays}
+
+Toda partição física que separa nós filhos coabitantes é instrumentada com um \textbf{Módulo Sensor de Fronteira Envolvente da Camada~2} padronizado (alimentado por um microcontrolador de Nível~2 \texttt{ESP32-S3} ou \texttt{ESP32-C6} sobre CAN-FD isolado). O módulo mede quatro fluxos físicos cegos ao domínio:
+
+\subsection{1. Fluxo Acústico de Fronteira em Centibéis (\texttt{cB}) com Zeroização em Hardware da Forma de Onda}
+
+Para verificar se um nó filho respeita seu arrendamento acústico de partição ($L_{\mathrm{boundary\_cb}} \le \mathtt{max\_acoustic\_cb}$, por exemplo, $4.200\,\mathrm{cB} = 42,0\,\mathrm{dBA}$ durante horas de gravação do Estúdio, $4.000\,\mathrm{cB} = 40,0\,\mathrm{dBA}$ fora da ala de soneca de um berçário do \texttt{Scenario Delta}, ou limites de divisa urbana da \texttt{ABNT NBR 10151}) sem jamais gravar conversas humanas:
+\begin{enumerate}
+    \item Um microfone MEMS digital (por exemplo, Knowles \texttt{SPH0645LM4H}) montado embutido na parede divisória envia amostras de áudio em Modulação por Densidade de Pulsos (PDM) de 1 bit ou $I^2S$ de 24 bits para um buffer circular DMA dedicado dentro do \textbf{Domínio~1 da MPU} a $f_s = 16.000\,\mathrm{Hz}$.
+    \item Dentro da ISR sem acesso à rede do Domínio~1, o microcontrolador aplica um filtro em cascata biquad de ponderação A em ponto fixo conforme IEC~61672 e integra a pressão acústica eficaz $p_{\mathrm{rms}}$ sobre uma janela de ponderação temporal rápida $T_{\mathrm{win}} = 125\,\mathrm{ms}$ ($N = 2.000$ amostras):
+    \begin{equation}
+        L_{p,\mathrm{cb}} = \left\lfloor 200 \cdot \log_{10}\!\left(\frac{p_{\mathrm{rms}}}{p_{\mathrm{ref}}}\right) \right\rfloor = \left\lfloor 100 \cdot \log_{10}\!\left(\frac{\frac{1}{N}\sum_{n=0}^{N-1} p_A^2(n)}{p_{\mathrm{ref}}^2}\right) \right\rfloor \quad [\text{\texttt{cB}}],
+        \label{eq:l2-centibel-spl}
+    \end{equation}
+    onde $p_{\mathrm{ref}} = 20\,\mu\mathrm{Pa}$ é a pressão sonora de referência padrão no ar e $1\,\mathrm{dB} = 10\,\mathrm{cB}$ exato.
+    \item \textbf{Zeroização Obrigatória da SRAM:} Imediatamente após travar o inteiro escalar $L_{p,\mathrm{cb}}$ no registrador de saída, a ISR executa uma limpeza volátil de memória (\texttt{explicit\_bzero(pdm\_dma\_buf, sizeof(pdm\_dma\_buf))}) antes de sair do Domínio~1. A forma de onda bruta no domínio do tempo e qualquer fase espectral capaz de reconstruir fala são destruídas fisicamente na RAM em até $125\,\mathrm{ms}$ da chegada acústica.
+\end{enumerate}
+
+\subsection{2. Medição de Potência de Disjuntor de Ramal de Estado Sólido (\texttt{mW}) e Janela de Exergia (\texttt{uJ})}
+
+No quadro de distribuição secundário do imóvel (\texttt{ABNT NBR 5410}), o circuito de ramal de cada nó filho atravessa um transdutor de corrente isolado por efeito Hall ou \textit{fluxgate} (\texttt{INA228} / \texttt{LEM HO-series}) pareado com um disjuntor de estado sólido de cruzamento por zero. Amostrando tensão ($127\,\mathrm{V}/220\,\mathrm{V}$ a $60\,\mathrm{Hz}$ na Enel SP ou barramento CC de $48\,\mathrm{V}$) e corrente a $4.000\,\mathrm{Hz}$, o módulo calcula a potência ativa contínua $P_{\mathrm{instant\_mw}}$ e a exergia acumulada na janela de arrendamento $E_{\mathrm{window\_uj}} = \sum P_{\mathrm{instant\_mw}} \cdot \Delta t_{\mathrm{ms}}$.
+
+Se o disjuntor geral da Envoltória da Casa possui capacidade nominal de $P_{\mathrm{main\_mw}} = 9.600.000\,\mathrm{mW}$ ($9,6\,\mathrm{kW}$ em circuito bifásico de $220\,\mathrm{V}$ e $60\,\mathrm{Hz}$) e a Lareira mantém um arrendamento ativo de indução para o jantar de $6.000.000\,\mathrm{mW}$ enquanto o Estúdio consome $450.000\,\mathrm{mW}$, o Hipervisor de Nó Envolvente limita automaticamente o arrendamento de potência disponível para a Bancada Maker a $3.150.000\,\mathrm{mW}$.
+
+\subsection{3. Plenums Térmicos Diferenciais (\texttt{mK}) e Contadores de Particulados (\texttt{ug})}
+
+Quando uma Bancada Maker (\texttt{Scenario Alpha}), um Forno Cerâmico (\texttt{Scenario Lambda}) ou uma Padaria/Lareira (\texttt{Scenario Gamma}) rejeita calor residual ou poeira em direção a uma partição compartilhada:
+\begin{itemize}
+    \item RTDs PT100 a 4 fios pareados nos plenums de insuflamento e retorno medem a perturbação térmica de fronteira $\Delta T_{\mathrm{exhaust\_mk}} = T_{\mathrm{partition\_mk}} - T_{\mathrm{ambient\_mk}}$ contra o teto do arrendamento $\mathtt{max\_thermal\_delta\_mk}$ (tipicamente $+2.000$ a $+4.500\,\mathrm{mK}$).
+    \item Um sensor óptico de particulados por espalhamento a laser (Sensirion \texttt{SPS30}) mede a concentração mássica de $\mathrm{PM}_{2,5}$ e $\mathrm{PM}_{10}$ em microgramas por metro cúbico ($\mu\mathrm{g/m^3}$) e o fluxo mássico em microgramas por segundo ($\mathtt{particulate\_flux\_ug\_s}$). Se uma falha no exaustor de pó permitir que $\mathrm{PM}_{2,5}$ na divisória ultrapasse o limiar de segurança, a Camada~2 desarma diretamente o contator do fuso via Equação~\eqref{eq:alpha-loto}.
+\end{itemize}
+
+\subsection{4. Cortinas Espaciais Não Panópticas de Limiar por Tempo de Voo SPAD (\texttt{mm})}
+
+Para fiscalizar polígonos espaciais de baia ($\mathtt{bounding\_box\_mm}[6] = [x_{\min}, y_{\min}, z_{\min}, x_{\max}, y_{\max}, z_{\max}]$ em milímetros) em oficinas compartilhadas (\texttt{Scenario Alpha}), salões de trabalho (\texttt{Scenario Epsilon}) e baias de arquitetura (\texttt{Scenario Xi}) sem instalar câmeras ópticas:
+\begin{itemize}
+    \item A Camada~2 monta matrizes de telêmetro a laser por Tempo de Voo (\texttt{ToF}) com Diodo de Avalanche de Fóton Único (\texttt{SPAD}, modelo \texttt{VL53L5CX}, emitindo pulsos infravermelhos de $940\,\mathrm{nm}$ seguros aos olhos) ao longo das vigas de teto e limiares de baia.
+    \item Medir o tempo de ida e volta do fóton $\Delta t_{\mathrm{tof}}$ produz a distância exata em milímetros $d_{\mathrm{mm}} = \lfloor (c \cdot \Delta t_{\mathrm{tof}}) / 2 \rfloor$. Uma matriz grosseira de distância $8 \times 8$ verifica se paletes ou lotes de material permanecem dentro do polígono de piso arrendado ou se um membro humano invadiu o perímetro da cortina de luz de segurança de uma máquina-ferramenta---com zero capacidade de capturar traços faciais ou identidade pessoal.
+\end{itemize}
+
+\section{Rastro Vertical na Pilha da Aplicação de Fronteira Envolvente (\texttt{L2 $\to$ L3 $\to$ L4 $\to$ L5 $\to$ L6})}
+\label{sec:l2-enveloping-vertical-trace}
+
+A Listagem~\ref{lst:l2-enveloping-partition-frame} especifica o quadro canônico de 64 bytes \texttt{EnvelopingPartitionTelemetryFrameV50} emitido pelo \texttt{col-telemetryd} (remediando o canal ausente de telemetria de fronteira identificado na Parte~V, \S5.11.2 da Diretriz do Conselho) juntamente com seu avaliador determinístico de conformidade de arrendamento.
+
+\begin{lstlisting}[language=C++,caption={Quadro canônico de 64 bytes \texttt{EnvelopingPartitionTelemetryFrameV50} emitido pelo \texttt{col-telemetryd} para impor arrendamentos de fronteira do Hipervisor de Nó Envolvente cego ao domínio.},label={lst:l2-enveloping-partition-frame}]
+#pragma once
+#include <cstdint>
+#include <array>
+
+namespace collective::layer2 {
+
+enum class PhysicalHazardClass : uint16_t {
+    kNominalNoHazard             = 0,
+    kWaterIngressFloodAlert      = 1, // Cano estourado / transbordo -> Preempção Via Rápida
+    kThermalRunawayFireAlert     = 2, // Sobreaquecimento bateria/duto -> Corte instantâneo contator
+    kParticulateDustBreachAlert  = 3, // Perda do ciclone exaustor de pó -> Parada do fuso
+    kClinicalTraumaSurgeOverride = 4  // Preempção corredor/energia prioridade 999 Cenário Chi
+};
+
+/**
+ * @brief Quadro de Telemetria de Partição Envolvente Cego ao Domínio (64 bytes, 1 cache line, v5.0).
+ * Transmitido do col-telemetryd por l2_l3.sock para col-storaged e col-execd.
+ * Zero formas de onda de áudio, zero imagens ópticas, zero floats IEEE-754.
+ */
+struct alignas(64) EnvelopingPartitionTelemetryFrameV50 {
+    uint64_t frame_sequence_id{0};         // [0..7]   Contador monotônico de época em hardware
+    uint64_t timestamp_hlc_ms{0};          // [8..15]  Timestamp HLC em milissegundos
+    uint64_t active_lease_cid_prefix{0};   // [16..23] Prefixo CID do EnvelopingBoundaryLeaseV50 ativo
+    int64_t  boundary_acoustic_cb{3'500};  // [24..31] SPL na partição em centibéis (3500 cB = 35,0 dBA)
+    int64_t  instant_power_mw{0};          // [32..39] Potência no disjuntor de ramal do nó filho (mW)
+    int64_t  window_exergy_consumed_uj{0}; // [40..47] Exergia acumulada consumida na janela (uJ)
+    int32_t  exhaust_delta_mk{0};          // [48..51] Elevação térmica diferencial no plenum (mK)
+    uint32_t particulate_pm25_ug_m3{0};    // [52..55] Densidade de poeira PM2,5 na partição (ug/m^3)
+    uint16_t max_polygon_overrun_mm{0};    // [56..57] Excursão do polígono SPAD ToF (mm; 0 = interno)
+    PhysicalHazardClass active_hazard{PhysicalHazardClass::kNominalNoHazard}; // [58..59] (2B)
+    uint8_t  pdm_waveform_zeroized{1};     // [60]     Atestado de hardware: 1 = áudio SRAM apagado
+    uint8_t  quality_flags{0x02};          // [61]     0x02 = Raiz de Hardware ATECC608A
+    uint8_t  reserved_pad[2]{0};           // [62..63] Preenchimento explícito de linha de cache (2B)
+};
+static_assert(sizeof(EnvelopingPartitionTelemetryFrameV50) == 64,
+              "EnvelopingPartitionTelemetryFrameV50 must occupy exactly 1 cache line (64 bytes).");
+
+struct BoundaryViolationMask {
+    bool acoustic_exceeded{false};
+    bool power_exceeded{false};
+    bool exergy_exceeded{false};
+    bool thermal_exceeded{false};
+    bool spatial_polygon_exceeded{false};
+    bool acute_hazard_preemption{false};
+
+    [[nodiscard]] constexpr bool AnyLeaseViolation() const noexcept {
+        return acoustic_exceeded || power_exceeded || exergy_exceeded ||
+               thermal_exceeded  || spatial_polygon_exceeded;
+    }
+};
+
+[[nodiscard]] constexpr BoundaryViolationMask EvaluatePartitionBoundaryFrame(
+    const EnvelopingPartitionTelemetryFrameV50& frame,
+    int64_t max_acoustic_cb,
+    int64_t max_power_mw,
+    int64_t max_exergy_uj,
+    int32_t max_thermal_delta_mk) noexcept {
+    BoundaryViolationMask m{};
+    m.acoustic_exceeded        = (frame.boundary_acoustic_cb > max_acoustic_cb);
+    m.power_exceeded           = (frame.instant_power_mw > max_power_mw);
+    m.exergy_exceeded          = (frame.window_exergy_consumed_uj > max_exergy_uj);
+    m.thermal_exceeded         = (frame.exhaust_delta_mk > max_thermal_delta_mk);
+    m.spatial_polygon_exceeded = (frame.max_polygon_overrun_mm > 0);
+    m.acute_hazard_preemption  = (frame.active_hazard != PhysicalHazardClass::kNominalNoHazard);
+    return m;
+}
+
+} // namespace collective::layer2
+\end{lstlisting}
+
+Quando um nó filho tenta iniciar uma tarefa de alto decibel durante o arrendamento silencioso de outro nó filho---por exemplo, a Bancada Maker solicitando uma passagem de usinagem CNC de $7.500\,\mathrm{cB}$ ($75,0\,\mathrm{dBA}$) enquanto o Estúdio Solo detém um arrendamento ativo de gravação de $4.200\,\mathrm{cB}$ ($42,0\,\mathrm{dBA}$) no Envelope da Casa---a pilha vertical resolve a contenção sem confronto humano:
+\begin{enumerate}
+    \item A Camada~4 (\texttt{col-execd}) confere a pegada acústica esperada do fluxo CNC candidato contra a tabela ativa de \texttt{EnvelopingBoundaryLeaseV50} do Envelope da Casa.
+    \item Detectando que $7.500\,\mathrm{cB} > 4.200\,\mathrm{cB}$, o \texttt{col-execd} suspende a energização do fuso antes que um único decibel seja emitido (ou reduz a rotação do fuso caso um enclausuramento acústico seja atestado fechado, fornecendo $-3.500\,\mathrm{cB}$ de atenuação conforme verificado pelo microfone MEMS da partição).
+    \item Se o fuso não conseguir cumprir $4.200\,\mathrm{cB}$ nem com o enclausuramento fechado, o \texttt{col-execd} emite \texttt{YieldReason::ENVELOPE\_LEASE\_CONTENTION} por \path{l4_l5.sock} $\to$ \path{l5_l6.sock}, que o \texttt{col-commonsd} decompila em um Cartão de \textit{Semantic Diff} claro na Camada~6 oferecendo enfileiramento com um toque para a próxima janela de alta acústica após expirar o arrendamento do Estúdio.
+\end{enumerate}

@@ -1,0 +1,127 @@
+\chapter{Verrouillages matériels de danger en voie rapide, enveloppes d'actionnement et jurisprudence à deux vitesses}
+\label{ch:fast-path-hazard-interlocks}
+
+\epigraph{L'information peut circuler librement vers le haut, mais la force physique ne peut descendre qu'à travers des pare-feu mathématiques. Lorsqu'un tuyau éclate à minuit, le bâtiment ne doit pas attendre qu'un comité parlementaire se prononce pour mettre la pompe de puisard sous tension.}{--- Commentaire architectural sur le Dialogue~6 (\texttt{D6}), Synthèse du Conseil de l'Horizon}
+
+\section{L'amplificateur de variété efférent et les cinq prédicats invariants d'actionnement}
+\label{sec:l2-five-actuation-predicates}
+
+Alors que la membrane afférente atténue la variété physique continue en attestations discrètes destinées au Grand Livre Thermodynamique, la membrane efférente opère comme un \textbf{amplificateur de variété} au sens d'Ashby ($\beta_{\mathrm{amp}} \gg 10^5$) \parencite{ashby1956}. Une assemblée humaine (Couche~5) ou un orchestrateur de flux de travail (Couche~4) émet des enveloppes de politiques et de tâches compactes et à basse fréquence~; la Couche~2 (\texttt{col-actuated} et les contrôleurs de bordure sous Zephyr RTOS) doit synthétiser des millions de commutations de grilles à la microseconde, d'amorçages de triacs au passage par zéro et de corrections PID en boucle fermée tout en garantissant qu'aucun bogue logiciel au-dessus de la Couche~2 ne puisse jamais détruire le matériel ni mettre une vie en péril.
+
+Chaque fois qu'une enveloppe de 64~octets \texttt{ActuationEnvelopeV1} (Listage~\ref{lst:l2-uhai-v50}) descend de la Couche~4 à travers le tampon circulaire d'actionnement en mémoire à latence nulle de la Couche~3 via \path{/run/collective/ipc/l3_l2.sock}, la couche d'abstraction matérielle (\texttt{HAL}) de Couche~2 traite la commande comme une requête non fiable tant qu'elle ne satisfait pas les \textbf{Cinq Prédicats Invariants Mathématiques} $\mathbf{\Phi}$~:
+\begin{equation}
+    \mathbf{\Phi}\bigl(\mathbf{u}_{\mathrm{cmd}},\, \mathbf{x}(t),\, \mathcal{L}_{\mathrm{CID}}\bigr) = \Phi_{\mathrm{bound}} \;\land\; \Phi_{\mathrm{slew}} \;\land\; \Phi_{\mathrm{dwell}} \;\land\; \Phi_{\mathrm{lease}} \;\land\; \Phi_{\mathrm{safe}} \stackrel{?}{=} \mathbf{true}.
+    \label{eq:l2-composite-phi}
+\end{equation}
+
+\begin{enumerate}
+    \item \textbf{Invariant du domaine d'exploitation admissible ($\Phi_{\mathrm{bound}}$)~:} La consigne commandée $\mathbf{u}_{\mathrm{cmd}}$ doit résider strictement à l'intérieur de l'enveloppe physique sûre dépendante de l'état~:
+    \begin{equation}
+        \Phi_{\mathrm{bound}} \iff u_{\min}\bigl(\mathbf{x}(t)\bigr) \le \mathbf{u}_{\mathrm{cmd}} \le u_{\max}\bigl(\mathbf{x}(t)\bigr).
+        \label{eq:l2-phi-bound}
+    \end{equation}
+    Pour la recharge des accumulateurs $\mathrm{LiFePO_4}$ à $48\,\mathrm{V}$ CC TBTS (\texttt{Scénario Alpha}), le courant maximal de charge $I_{\max}(T_{\mathrm{cell\_mk}})$ chute à $0\,\mathrm{mA}$ dès que la température des cellules descend à ou sous $273\,150\,\mathrm{mK}$ ($0{,}0\,^\circ\mathrm{C}$, interdisant rigoureusement tout placage de dendrites de lithium métallique lors des hivers québécois, raison pour laquelle les coffrets extérieurs non chauffés jusqu'à $-20\,^\circ\mathrm{C}$ recourent aux cellules Sodium-ion) ou dépasse $318\,150\,\mathrm{mK}$ ($45{,}0\,^\circ\mathrm{C}$, prévenant l'emballement thermique). Pour les marmites à induction (\texttt{culinary\_vessel\_v1}), $\mathtt{volume\_ml} < 250\,\mathrm{mL}$ impose $\mathtt{heater\_power\_mw} = 0\,\mathrm{mW}$ (coupure dure anti-ébullition à sec).
+    \item \textbf{Invariant de vitesse de balayage et de coup de bélier de Joukowsky ($\Phi_{\mathrm{slew}}$)~:} Les pas d'actionnement doivent obéir aux limites mécaniques et hydrauliques du taux de variation~:
+    \begin{equation}
+        \Phi_{\mathrm{slew}} \iff \left| \frac{\mathbf{u}_{\mathrm{cmd}}(t) - \mathbf{u}_{\mathrm{actual}}(t^-)}{\Delta t_{\mathrm{ms}}} \right| \le \dot{u}_{\max}.
+        \label{eq:l2-phi-slew}
+    \end{equation}
+    Dans les conduites principales de distribution hydraulique (Artère~4 du \texttt{Scénario Bêta} et irrigation du \texttt{Scénario Êta}), la fermeture instantanée d'une vanne convertit la quantité de mouvement du fluide en une onde de choc destructive régie par l'équation du coup de bélier de Joukowsky~:
+    \begin{equation}
+        \Delta P_{\mathrm{pa}} = \rho_{\mathrm{fluid}} \cdot c_{\mathrm{sound}} \cdot \Delta v,
+        \label{eq:l2-joukowsky-hammer}
+    \end{equation}
+    où $\rho_{\mathrm{fluid}} = 1\,000\,\mathrm{kg/m^3}$ et la célérité de l'onde acoustique $c_{\mathrm{sound}} \approx 1\,200\,\mathrm{m/s}$ dans une tuyauterie Schedule~40 (où une coupure instantanée de $\Delta v = 2{,}5\,\mathrm{m/s}$ engendre un pic catastrophique de $3{,}0\,\mathrm{MPa} = 30\,\mathrm{bar}$ capable d'éclater les conduites). Les vannes papillon motorisées pas à pas de Couche~2 imposent matériellement une vitesse angulaire $\dot{\theta}_{\max} \le 50\,000\,\mathrm{mdeg/s}$ ($5{,}0\,^\circ/\mathrm{s}$).
+    \item \textbf{Invariant antirebond de Schmitt, temporisation de garde et passage par zéro ($\Phi_{\mathrm{dwell}}$)~:} Pour prévenir l'érosion d'arc des contacteurs et le décrochage à rotor bloqué des compresseurs, les actionneurs discrets combinent une hystérésis de déclencheur de Schmitt à double seuil $\mathcal{H}_{\Delta}$ \parencite{astrom2008feedback} avec une minuterie de temporisation minimale obligatoire $\tau_{\mathrm{dwell\_ms}}$~:
+    \begin{equation}
+        \Phi_{\mathrm{dwell}} \iff \Bigl(\bigl|\mathbf{u}_{\mathrm{cmd}} - \mathbf{u}_{\mathrm{actual}}\bigr| \le \epsilon_{\mathrm{deadband}}\Bigr) \;\lor\; \Bigl(t_{\mathrm{ms}} - t_{\mathrm{last\_toggle\_ms}} \ge \tau_{\mathrm{dwell\_ms}}\Bigr).
+        \label{eq:l2-phi-dwell}
+    \end{equation}
+    Les commutateurs de transfert automatique (\texttt{ATS}, exécutant l'îlotage $< 16\,\mathrm{ms}$ en conformité avec l'autoproduction \texttt{Hydro-Québec}, \texttt{CSA C22.2 No.~107.1} et \texttt{IEEE~1547}) imposent une temporisation mécanique à ouverture avant fermeture $\tau_{\mathrm{dwell\_ms}} \ge 50\,\mathrm{ms}$~; les compresseurs de thermopompes grand froid au \texttt{R290} imposent $\tau_{\mathrm{dwell\_ms}} \ge 180\,000\,\mathrm{ms}$ ($180\,\mathrm{s}$). De surcroît, les relais statiques (\texttt{SSR}) commutant des charges inductives en courant alternatif (\texttt{Scénario Upsilon}) utilisent la \textbf{détection matérielle du passage par zéro}~: le microcontrôleur n'amorce le triac interne que lorsque la tension instantanée de la ligne CA traverse $0\,\mathrm{mV}$, éliminant les pointes transitoires inductives $V = L\,\mathrm{d}i/\mathrm{d}t$ et les interférences électromagnétiques (\texttt{EMI}).
+    \item \textbf{Invariant du bon cryptographique de bail exergétique ($\Phi_{\mathrm{lease}}$)~:} Aucun actionneur consommateur d'énergie ne peut être mis sous tension sans un bon de bail exergétique de Couche~3 non expiré $\mathcal{L}_{\mathrm{CID}}$ (\texttt{exergy\_lease\_cid\_prefix}) dont le solde bloqué en microjoules couvre la trajectoire projetée~:
+    \begin{equation}
+        \Phi_{\mathrm{lease}} \iff \left(\sum_{k} P_{\mathrm{est\_mw}}(k)\cdot\Delta t_{\mathrm{ms}} \le E_{\mathrm{escrow\_uj}}(\mathcal{L}_{\mathrm{CID}})\right) \;\land\; \bigl(t_{\mathrm{hlc\_ms}} < \mathtt{lease\_expiry\_hlc\_ms}\bigr).
+        \label{eq:l2-phi-lease}
+    \end{equation}
+    \item \textbf{Invariant autonome de préemption matérielle de sécurité ($\Phi_{\mathrm{safe}}$)~:} Les comparateurs physiques locaux de sécurité ($\mathbf{x}(t) \in \mathcal{X}_{\mathrm{safe}}$~: cadenas de cadenassage LOTO fermé conforme \texttt{CNESST / RSST / CSA Z460}, rideau lumineux optique intact, débit d'extraction du dépoussiéreur $\dot{V}_{\mathrm{dust\_ml\_s}} \ge \dot{V}_{\min}$, absence de déclenchement fumée ou méthane) détiennent un veto matériel absolu sur toute commande logicielle.
+\end{enumerate}
+
+\section{Régulation PID avec anti-emballement par rétrocalcul et stabilité de Lyapunov}
+\label{sec:l2-pid-lyapunov}
+
+Pour les boucles de régulation continues (vannes mélangeuses hydroniques, modulation de puissance par induction, rampes thermiques de four), les micrologiciels de niveau~1 et de niveau~2 exécutent une commande Proportionnelle-Intégrale-Dérivée (\texttt{PID}) en virgule fixe dotée d'un anti-emballement par rétrocalcul (\textit{back-calculation anti-windup}) \parencite{astrom2008feedback}~:
+\begin{align}
+    v(t) &= K_p e(t) + I(t) + K_d \frac{\mathrm{d}e(t)}{\mathrm{d}t}, \qquad u(t) = \mathrm{sat}_{[u_{\min}, u_{\max}]}\bigl(v(t)\bigr), \label{eq:l2-pid-out}\\
+    \frac{\mathrm{d}I(t)}{\mathrm{d}t} &= K_i e(t) + \frac{1}{T_t}\bigl(u(t) - v(t)\bigr), \qquad T_t = \begin{cases} \sqrt{T_i T_d} & \text{si } T_d > 0, \\ T_i & \text{si } T_d = 0, \end{cases} \label{eq:l2-pid-antiwindup}
+\end{align}
+où le choix de la constante de temps de suivi $T_t = T_i = K_p / K_i$ chaque fois que l'action dérivée est désactivée ($T_d = 0$ sur les boucles de débit bruitées) évite toute singularité de division par zéro tout en purgeant la saturation de l'intégrateur durant la saturation de l'actionneur ($u \ne v$). Sous une fonction de stockage de Lyapunov définie positive $V(\mathbf{x}) = \frac{1}{2}\mathbf{x}^T \mathbf{P}\mathbf{x} > 0$, l'enveloppe bornée garantit $\dot{V}(\mathbf{x}) = \mathbf{x}^T\mathbf{P}\mathbf{A}\mathbf{x} + \mathbf{x}^T\mathbf{P}\mathbf{B}u \le -\alpha\|\mathbf{x}\|^2 < 0$ pour tout $\mathbf{x} \ne \mathbf{0}$. À l'issue de la fenêtre d'actionnement, le coprocesseur \texttt{ATECC608A} signe un reçu \texttt{ActuationReceipt} consignant les microjoules exacts consommés $E_{\mathrm{actual\_uj}}$ ainsi que la variation d'état physique $\Delta\mathbf{x}_{\mathrm{actual}}$ vers le haut à travers \path{l2_l3.sock}.
+
+\section{Exécution matérielle en Couche~2 de la jurisprudence à deux vitesses (\texttt{D4}, \texttt{D6})}
+\label{sec:l2-two-speed-jurisprudence}
+
+Dans le Dialogue~6 (\texttt{CCI-4}), le Conseil de l'Horizon a établi comment la Pile Souveraine résout les collisions physiques de ressources et de frontières à l'intérieur d'un Nœud enveloppant sans figer les interventions urgentes derrière des scrutins parlementaires. Le matériel de Couche~2 pilote directement les deux volets de la \textbf{Jurisprudence à deux vitesses}~:
+
+\subsection{1. La Voie rapide~: durée de vie finie obligatoire des baux et préemption de danger à la milliseconde}
+
+Chaque bail de capacité de Couche~4 ou bail de frontière d'un Nœud enveloppant porte une durée de vie finie obligatoire ($\mathtt{lease\_ttl\_ms}$, appliquée matériellement par \texttt{col-actuated} via l'équation~\eqref{eq:l2-phi-lease}), de sorte qu'un Studio solo ne puisse jamais verrouiller indéfiniment le bail des heures silencieuses d'un bâtiment.
+
+Plus encore, lorsque les capteurs du Jumeau Numérique de Bordure de Couche~2 détectent un danger aigu pour l'intégrité physique (\texttt{PhysicalHazardClass} $\ne 0$ dans \texttt{EnvelopingPartitionTelemetryFrameV50}), la pile exécute une \textbf{Préemption de danger en Voie rapide} en un temps matériel de l'ordre de la milliseconde~:
+\begin{itemize}
+    \item \textbf{Mise en situation canonique (le tuyau éclaté contre le bail silencieux du studio d'enregistrement)~:} Supposons que le Studio acoustique (\texttt{Scénario Lambda}) détienne un bail silencieux actif du Nœud enveloppant ($\mathtt{max\_acoustic\_cb} = 4\,200\,\mathrm{cB}$ [$42{,}0\,\mathrm{dBA}$], palier de priorité \texttt{100}) de 20~h~00 à 23~h~00.
+    \item À 21~h~15, une conduite d'eau sous pression éclate dans la gaine technique du Foyer située juste sous la cloison du studio (par exemple à la suite d'un gel brutal dans un mur mitoyen montréalais). La matrice capacitive d'humidité du plénum de plancher de Couche~2 ($\mathtt{water\_depth\_um} > 1\,500\,\mu\mathrm{m}$) et le débitmètre ultrasonique en ligne ($\Delta Q_{\mathrm{unaccounted}} > 80\,\mathrm{mL/s}$) déclenchent \texttt{PhysicalHazardClass::kWaterIngressFloodAlert} (\texttt{0x0001}) sur l'identifiant prioritaire CAN-FD \texttt{0x002}.
+    \item Selon les règles de Voie rapide du Pilier~IV (\texttt{collective:JurisprudenceEngine}), un flux de travail de remédiation structurale corroboré par la Couche~2 (\texttt{bpmn:EmergencyWetVacAndSumpExtraction}, porteur du palier de priorité \texttt{950}, exigeant $8\,200\,\mathrm{cB}$ [$82{,}0\,\mathrm{dBA}$] et $2\,200\,000\,\mathrm{mW}$) \textbf{préempte immédiatement} le bail silencieux de palier \texttt{100} du Studio sans le moindre délai de vote.
+    \item \texttt{col-actuated} ferme la vanne motorisée d'arrêt d'urgence de l'alimentation en eau (en respectant la rampe de Joukowsky $\Phi_{\mathrm{slew}}$), alimente le disjoncteur de $2{,}2\,\mathrm{kW}$ de l'aspirateur à eau et de la pompe de puisard, avise la lentille du Studio d'enregistrer son tampon audio et inscrit un reçu cryptographique de préemption signé dans \texttt{col-storaged} via \path{l2_l3.sock}.
+\end{itemize}
+
+\subsection{2. La Voie lente~: décompilation ascendante des traces de capteurs en précédents compilés}
+
+Qu'arrive-t-il si un nœud enfant préempté conteste, une fois l'eau épongée, la sensibilité du déclencheur de Voie rapide (en soutenant, par exemple, qu'une modeste goutte de condensation a provoqué une fausse préemption d'inondation pendant une séance de mastérisation)~? La Couche~5 bascule alors en \textbf{Voie lente}~:
+\begin{enumerate}
+    \item \textbf{Décompilation ascendante (\texttt{L2 $\to$ L3 $\to$ L4 $\to$ L5 $\to$ L6})~:} Le tampon circulaire signé de 60~secondes précédant l'incident en Couche~2 (\texttt{water\_depth\_um}, \texttt{flow\_delta\_ml\_s}, \texttt{boundary\_acoustic\_cb}) est empaqueté par \texttt{col-execd} et \texttt{col-kmsd}, puis décompilé par \texttt{col-commonsd} en une \textbf{Carte de diff sémantique de Couche~6} lisible par l'humain.
+    \item \textbf{Délibération et compilation de précédent (\texttt{L6 $\to$ L5 $\to$ L4 $\to$ L2})~:} Les membres du Nœud enveloppant votent sous $V_i(t) = 1 + R_i(t)$ pour ratifier un prédicat de garde affiné~: \textit{«~Exiger une corroboration par double capteur ($\mathtt{moisture\_ml} > 100\,\mathrm{mL} \;\land\; \mathtt{flow\_delta\_ml\_s} > 50\,\mathrm{mL/s}$) avant de préempter un bail actif de mastérisation du Studio.~»} Une fois ratifié, \texttt{col-commonsd} compile directement les nouveaux seuils entiers vers le bas jusque dans la table des comparateurs matériels de \texttt{col-execd} et \texttt{col-actuated}, afin que la communauté n'ait jamais à revoter sur le même conflit.
+\end{enumerate}
+
+\begin{lstlisting}[language=C++,caption={Préemption déterministe de danger en Voie rapide et évaluateur d'actionnement à cinq prédicats dans \texttt{col-actuated}.},label={lst:l2-fast-path-preemption}]
+#pragma once
+#include <cstdint>
+#include "02_canonical_si_metrology.hpp"
+#include "06_enveloping_node_partition_sensing.hpp"
+
+namespace collective::layer2 {
+
+struct FastPathCorroborationConfigV50 {
+    int32_t min_flood_moisture_ml{100};         // Compilé depuis un précédent de diff sémantique de Voie lente
+    int32_t min_flood_flow_delta_ml_s{50};      // Seuil de corroboration par double capteur
+    uint16_t hazard_preemption_tier_floor{900}; // Préempte les baux courants de paliers 100..500
+};
+
+[[nodiscard]] constexpr bool EvaluateFastPathHazardPreemption(
+    const EnvelopingPartitionTelemetryFrameV50& part,
+    int32_t observed_moisture_ml,
+    int32_t observed_flow_delta_ml_s,
+    uint16_t active_child_lease_priority_tier,
+    const FastPathCorroborationConfigV50& cfg) noexcept {
+    if (part.active_hazard == PhysicalHazardClass::kNominalNoHazard) {
+        return false;
+    }
+    if (part.active_hazard == PhysicalHazardClass::kWaterIngressFloodAlert) {
+        // Appliquer le précédent compilé en Voie lente de corroboration par double capteur
+        const bool dual_corroborated =
+            (observed_moisture_ml >= cfg.min_flood_moisture_ml) &&
+            (observed_flow_delta_ml_s >= cfg.min_flood_flow_delta_ml_s);
+        if (!dual_corroborated) return false;
+    }
+    return (cfg.hazard_preemption_tier_floor > active_child_lease_priority_tier);
+}
+
+} // namespace collective::layer2
+\end{lstlisting}
+
+\section{Chiens de garde à trois niveaux, mode de survie de base et Règle du Levier Rouge}
+\label{sec:l2-watchdogs-red-lever}
+
+Enfin, la Couche~2 garantit \textbf{l'autonomie physique locale d'abord}~: si les Couches~3 à~7 subissent un plantage logiciel total ou une panique du noyau, la Couche~2 ne laisse jamais un actionneur haute puissance verrouillé sous tension~:
+\begin{itemize}
+    \item \textbf{Confinement par chiens de garde à trois niveaux~:} (Niveau~0) le chien de garde indépendant du microcontrôleur (\texttt{IWDG}, cadencé par un oscillateur RC distinct de $32\,\mathrm{kHz}$) doublé d'un superviseur externe Texas Instruments \texttt{TPS3823} bascule les broches GPIO à haute impédance en moins de $1\,500\,\mathrm{ms}$ dès tout blocage du micrologiciel~; (Niveau~1) le dispositif Linux \path{/dev/watchdog} réinitialise le monocarte \texttt{RK3588} en cas de gel du noyau~; (Niveau~2) si \texttt{col-membraned} manque trois battements de cœur consécutifs de $1\,000\,\mathrm{ms}$ en provenance de \texttt{col-storaged} sur \path{l3_l2.sock}, il déclare un \textbf{événement de partition de la pile supérieure} et bascule en \textbf{Mode de survie de base} (ne maintenant que les réflexes autonomes Zephyr~: coupures de cellules $\mathrm{LiFePO_4}$ à $2\,500\text{--}3\,650\,\mathrm{mV}$ et blocage de charge à $\le 273\,150\,\mathrm{mK}$ [$0{,}0\,^\circ\mathrm{C}$], cycles antigel de serre à $275\,150\,\mathrm{mK}$ [$2{,}0\,^\circ\mathrm{C}$], et déclencheurs à flotteur contre la cavitation des forages).
+    \item \textbf{Contacteurs normalement ouverts et La Règle du Levier Rouge~:} Tous les contacteurs de forte puissance sont câblés normalement ouverts (\texttt{NO}) contre de lourds ressorts de rappel avec contacts liés mécaniquement (CEI~61810-3) \parencite{iec61810_3} et boucle physique d'arrêt d'urgence (\texttt{E-Stop}) à double canal conforme \texttt{CNESST / CSA Z460}. Chaque vanne motorisée et chaque registre d'air est jumelé à un levier de dérivation mécanique en laiton non électrifié (\textbf{La Règle du Levier Rouge}) ainsi qu'à un tube de niveau vitré et à un manomètre de Bourdon analogique, garantissant qu'une main humaine munie d'une simple clé \texttt{M6}/\texttt{M8} puisse toujours avoir le dernier mot sur le silicium.
+\end{itemize}

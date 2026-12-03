@@ -1,0 +1,230 @@
+\documentclass[11pt,a4paper]{book}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazilian]{babel}
+\AtBeginDocument{\shorthandoff{"}}
+\usepackage{tgpagella}
+\usepackage[scale=0.92]{tgheros}
+\usepackage[scale=0.86]{tgcursor}
+\linespread{1.05}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,shapes.multipart,automata,calc,fit,backgrounds,decorations.pathreplacing}
+\usepackage{listings}
+\usepackage{geometry}
+\geometry{a4paper, margin=1in}
+\IfFileExists{epigraph.sty}{%
+    \usepackage{epigraph}%
+    \setlength{\epigraphwidth}{0.68\textwidth}%
+    \renewcommand{\epigraphrule}{0pt}%
+}{%
+    \newcommand{\epigraph}[2]{%
+        \begin{flushright}%
+        \begin{minipage}{0.68\textwidth}%
+        \small\itshape ##1\par\vspace{0.35em}%
+        \upshape\raggedleft ##2\par%
+        \end{minipage}%
+        \end{flushright}%
+        \vspace{1.2em}%
+    }%
+}
+\usepackage{csquotes}
+\usepackage{xcolor}
+\newif\ifusebiblatex
+\IfFileExists{biblatex.sty}{%
+    \usebiblatextrue
+    \usepackage[style=authoryear,backend=bibtex]{biblatex}
+    \addbibresource{references.bib}
+}{%
+    \usebiblatexfalse
+    \usepackage[round,authoryear]{natbib}
+    \newcommand{\parencite}[2][]{\ifx\relax##1\relax\citep{##2}\else\citep[##1]{##2}\fi}
+    \newcommand{\textcite}[2][]{\ifx\relax##1\relax\citet{##2}\else\citet[##1]{##2}\fi}
+}
+
+% --- Safety Block for UTF-8 Unicode Characters under pdflatex ---
+\DeclareUnicodeCharacter{202F}{\,}
+\DeclareUnicodeCharacter{00A0}{~}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{2013}{--}
+\DeclareUnicodeCharacter{2019}{'}
+\DeclareUnicodeCharacter{2018}{`}
+\DeclareUnicodeCharacter{201C}{``}
+\DeclareUnicodeCharacter{201D}{''}
+\DeclareUnicodeCharacter{00AB}{\guillemotleft}
+\DeclareUnicodeCharacter{00BB}{\guillemotright}
+\DeclareUnicodeCharacter{0153}{\oe}
+\DeclareUnicodeCharacter{0152}{\OE}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\ge}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{2194}{\ensuremath{\leftrightarrow}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{00B1}{\ensuremath{\pm}}
+\DeclareUnicodeCharacter{00B0}{\textdegree}
+\DeclareUnicodeCharacter{00B5}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\neq}}
+\DeclareUnicodeCharacter{221E}{\ensuremath{\infty}}
+\DeclareUnicodeCharacter{2026}{\ldots}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{00B2}{\ensuremath{^2}}
+\DeclareUnicodeCharacter{00B3}{\ensuremath{^3}}
+
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    filecolor=magenta,
+    urlcolor=teal,
+    citecolor=gray,
+    pdftitle={A Pilha Soberana -- Volume Complementar: Camada 3: O Livro-Contábil Termodinâmico e Ecológico},
+    pdfauthor={O Conselho Arquitetônico da Coletividade},
+}
+
+% --- Line-Breaking & Running Header Typography ---
+\setlength{\emergencystretch}{3em}
+\DeclareRobustCommand{\_}{\ifmmode\text{\symbol{95}}\else\symbol{95}\allowbreak\fi}
+\pdfstringdefDisableCommands{\def\_{_}}
+\usepackage{fancyhdr}
+\setlength{\headheight}{22pt}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancyhead[LE]{\small\thepage}
+\fancyhead[RE]{\parbox[b]{0.86\textwidth}{\raggedleft\footnotesize\itshape\nouppercase{\leftmark}}}
+\fancyhead[LO]{\parbox[b]{0.86\textwidth}{\raggedright\footnotesize\itshape\nouppercase{\rightmark}}}
+\fancyhead[RO]{\small\thepage}
+
+% --- Theorem & Definition Environments ---
+\theoremstyle{plain}
+\newtheorem{theorem}{Teorema}[chapter]
+\newtheorem{invariant}[theorem]{Invariante}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definição}
+
+% --- Listings Setup ---
+\definecolor{codebg}{rgb}{0.97,0.97,0.98}
+\definecolor{codeframe}{rgb}{0.82,0.84,0.87}
+\definecolor{codekw}{rgb}{0.12,0.28,0.58}
+\definecolor{codecmt}{rgb}{0.35,0.42,0.38}
+\lstdefinelanguage{jsonld}{
+    morestring=[b]",
+    morecomment=[l]{//},
+    extendedchars=true,
+    literate=
+      {á}{{\'{a}}}1 {à}{{\`{a}}}1 {â}{{\^{a}}}1 {ã}{{\~{a}}}1
+      {é}{{\'{e}}}1 {ê}{{\^{e}}}1 {í}{{\'{i}}}1
+      {ó}{{\'{o}}}1 {ô}{{\^{o}}}1 {õ}{{\~{o}}}1
+      {ú}{{\'{u}}}1 {ü}{{\"{u}}}1 {ç}{{\c{c}}}1
+      {Á}{{\'{A}}}1 {À}{{\`{A}}}1 {Â}{{\^{A}}}1 {Ã}{{\~{A}}}1
+      {É}{{\'{E}}}1 {Ê}{{\^{E}}}1 {Í}{{\'{I}}}1
+      {Ó}{{\'{O}}}1 {Ô}{{\^{O}}}1 {Õ}{{\~{O}}}1
+      {Ú}{{\'{U}}}1 {Ü}{{\"{U}}}1 {Ç}{{\c{C}}}1
+      {º}{{\textordmasculine}}1 {ª}{{\textordfeminine}}1 {§}{{\S}}1 {°}{{\textdegree}}1
+      {—}{{---}}1 {–}{{--}}1
+      {:}{{{\color{codekw}{:}}}}{1}
+      {,}{{{\color{codekw}{,}}}}{1}
+      {\{}{{{\color{codekw}{\{}}}}{1}
+      {\}}{{{\color{codekw}{\}}}}}{1}
+      {[}{{{\color{codekw}{[}}}}{1}
+      {]}{{{\color{codekw}{]}}}}{1}
+}
+\lstset{
+    basicstyle=\footnotesize\ttfamily,
+    backgroundcolor=\color{codebg},
+    frame=single,
+    rulecolor=\color{codeframe},
+    keywordstyle=\bfseries\color{codekw},
+    commentstyle=\itshape\color{codecmt},
+    breaklines=true,
+    columns=fullflexible,
+    keepspaces=true,
+    showstringspaces=false,
+    extendedchars=true,
+    aboveskip=0.8em,
+    belowskip=0.8em,
+    literate=
+      {á}{{\'{a}}}1 {à}{{\`{a}}}1 {â}{{\^{a}}}1 {ã}{{\~{a}}}1
+      {é}{{\'{e}}}1 {ê}{{\^{e}}}1 {í}{{\'{i}}}1
+      {ó}{{\'{o}}}1 {ô}{{\^{o}}}1 {õ}{{\~{o}}}1
+      {ú}{{\'{u}}}1 {ü}{{\"{u}}}1 {ç}{{\c{c}}}1
+      {Á}{{\'{A}}}1 {À}{{\`{A}}}1 {Â}{{\^{A}}}1 {Ã}{{\~{A}}}1
+      {É}{{\'{E}}}1 {Ê}{{\^{E}}}1 {Í}{{\'{I}}}1
+      {Ó}{{\'{O}}}1 {Ô}{{\^{O}}}1 {Õ}{{\~{O}}}1
+      {Ú}{{\'{U}}}1 {Ü}{{\"{U}}}1 {Ç}{{\c{C}}}1
+      {º}{{\textordmasculine}}1 {ª}{{\textordfeminine}}1 {§}{{\S}}1 {°}{{\textdegree}}1
+      {—}{{---}}1 {–}{{--}}1
+}
+
+\begin{document}
+
+\frontmatter
+\begin{titlepage}
+    \thispagestyle{empty}
+    \begin{center}
+        \vspace*{3.0cm}
+        {\Large \textsc{A Pilha Soberana $\cdot$ Série Técnica Complementar}} \\[1.1cm]
+        {\scalebox{1.34}{\textbf{Camada 3: O Livro-Contábil Termodinâmico e Ecológico}}} \\[0.85cm]
+        {\Large \textit{Contabilidade Vetorial SI Multidimensional, Custo de Reposição Ecológica,}} \\[0.25cm]
+        {\Large \textit{Proveniência sem Vigilância e Sincronização em Malha CRDT Causal}} \\[2.4cm]
+        {\large \textbf{O Conselho Arquitetônico da Coletividade}} \\[0.4cm]
+        {\normalsize Monografia Complementar Ratificada v3.2 (Síntese do Oasis \texttt{L1b} e do Horizonte em 25 Cenários)}
+        \vfill
+        {\large Biorregião do Alto Tietê $\cdot$ São Paulo $\cdot$ 2026}
+        \vspace*{2.0cm}
+    \end{center}
+    \clearpage
+\end{titlepage}
+
+\tableofcontents
+
+\input{chapters/00_preface}
+
+\mainmatter
+
+% ==========================================================================
+% PARTE I: LIVRO-CONTÁBIL VETORIAL CENTRAL, ERC & PROVENIÊNCIA
+% ==========================================================================
+\part{Livro-Contábil Vetorial Central, Custo de Reposição Ecológica e Proveniência sem Vigilância}
+
+\input{chapters/01_vector_accounting_and_si_core}
+\input{chapters/02_ecological_replacement_cost}
+\input{chapters/03_provenance_and_physics_baseline}
+\input{chapters/04_anonymous_appetite_and_pickup_leases}
+\input{chapters/05_proof_of_stewardship_and_entropy}
+\input{chapters/06_right_to_repair_stewardship}
+\input{chapters/07_perishable_entropy_vs_durable_cycles}
+\input{chapters/08_enveloping_node_boundary_accounting}
+\input{chapters/09_causal_mesh_and_bcc_clearing}
+
+% ==========================================================================
+% PARTE II: ONDAS HORIZONTAIS & REFERÊNCIA DOS CENÁRIOS SOBERANOS
+% ==========================================================================
+\part{Referência do Livro-Contábil nas Ondas Horizontais e nos Cenários Soberanos}
+
+\input{chapters/10_waves_a_and_b_walkthroughs}
+\input{chapters/11_wave_c_walkthroughs}
+\input{chapters/12_wave_d_walkthroughs}
+\input{chapters/13_waves_e_and_f_walkthroughs}
+\input{chapters/14_conclusion_abundance_and_boundless_time}
+
+\backmatter
+\ifusebiblatex
+    \printbibliography[heading=bibintoc,title={Referências Bibliográficas}]
+\else
+    \cleardoublepage
+    \phantomsection
+    \renewcommand{\bibname}{Referências Bibliográficas}
+    \addcontentsline{toc}{chapter}{Referências Bibliográficas}
+    \bibliographystyle{plainnat}
+    \bibliography{references}
+\fi
+
+\end{document}

@@ -1,0 +1,170 @@
+\chapter{Réalité matérielle du Stade~I : cales parasitaires de Couche~2 sur appareils de Couche~7 récupérés}
+\label{ch:stage1-scavenged-shims}
+
+\epigraph{Lorsqu'un outil dépasse un certain seuil de complexité et d'enclosure propriétaire, il cesse d'être un instrument de liberté humaine pour devenir un moteur de dépendance obligatoire.}{--- d'après \textcite{illich1973}}
+
+\section{La réalité du démarrage au jour zéro : appareils récupérés et réserve de $20\,000\,\$$~CAD (\texttt{D7}, \texttt{D8})}
+\label{sec:l2-stage1-boot-reality}
+
+Une erreur persistante en ingénierie des systèmes utopiques consiste à supposer qu'une nouvelle communauté démarre dans une salle blanche de science-fiction peuplée dès le Jour~0 de silicium ouvert sur mesure, de machinerie modulaire coulée avec précision et de capteurs natifs sur bus de terrain. Dans la réalité physique---et à l'intérieur du banc d'essai de simulation Oasis (\texttt{Scénario Tau : Genèse} sur le Lot~402 d'une ruelle verte de Rosemont--La Petite-Patrie ou de Pointe-Saint-Charles à Montréal)---les communautés s'amorcent à partir des décombres et des surplus de la Couche~7.
+
+Lorsqu'un n\oe{}ud de genèse de Stade~1A démarre avec sa réserve initiale de $20\,000\,\$$~CAD ($\Phi_0 = 2\,000\,000\,\text{\texttt{cents}}$), les Gardiens et Gardiennes ne dépensent pas $18\,000\,\$$~CAD pour commander un autoclave industriel sur mesure ou un foyer à induction ouvert taillé sur spécification. Ils achètent des réfrigérateurs commerciaux d'occasion sur \textit{Kijiji} ou \textit{Marketplace Montréal}, récupèrent des fours à sole triphasés de boulangerie provenant de restaurants fermés (raccordés au réseau d'\textit{Hydro-Québec} à $120\,\mathrm{V}/240\,\mathrm{V}$ ou $600\,\mathrm{V}$ à $60\,\mathrm{Hz}$ avant conversion vers le bus interne $48\,\mathrm{V}$~CC TBTS), ramassent des laveuses résidentielles usagées, réaffectent des vélos-cargos électriques à bus CAN verrouillé conçus pour affronter nos hivers montréalais et héritent de fraiseuses CNC de bureau ou d'imprimantes 3D dont les cartes électroniques sont noyées dans une résine époxy noire et verrouillées par la gestion des droits numériques du fabricant (\texttt{DRM}).
+
+Lors du Dialogue~7 et du Dialogue~8 (\texttt{CCI-6}), le Conseil d'horizon a codifié une loi de conception fondamentale régissant la façon dont La Pile Souveraine modélise cette évolution matérielle~:
+
+\begin{quote}
+\textbf{Interdiction des arbres technologiques factices de jeu de rôle (\texttt{CCI-6})~:} Ni Oasis ni les monographies de La Pile Souveraine ne peuvent inventer un «~arbre technologique~» artificiel de jeu vidéo (par exemple, \textit{«~Dépensez 500 points de science pour débloquer des fours de niveau~2 offrant $+25\,\%$ de vitesse de cuisson~»}). Un élément chauffant de $2\,200\,000\,\mathrm{mW}$ obéit à la même Première loi de la thermodynamique, qu'il soit piloté par une carte propriétaire corporative ou par une carte RISC-V à code source ouvert. Chaque gain lié au passage du Stade~I (appareils de Couche~7 récupérés) vers le Stade~II (rétrofits hybrides «~Droit de réparer~») puis le Stade~III (jumeaux natifs à spécifications ouvertes du Collectif) découle \textbf{purement et mécaniquement de l'élimination de quatre pénalités de friction structurelle («~la taxe de la cale~» ou l'impôt de la récupération) à travers les Couches~2, 3, 4 et~7}.
+\end{quote}
+
+\section{Anatomie des quatre pénalités structurelles du matériel de Couche~7 récupéré}
+\label{sec:l2-four-penalties-shim-tax}
+
+Pourquoi le matériel opaque et hostile de Couche~7 coûte-t-il si cher à exploiter au sein d'un commun coopératif~? Lorsque le microcontrôleur interne d'une machine refuse de parler un protocole ouvert CAN-FD ou Modbus RTU, chiffre son bus diagnostique et scelle ses pièces d'usure dans des sous-ensembles non réparables, il inflige quatre pénalités cyber-physiques couplées à travers la pile à sept couches (Tableau~\ref{tab:l2-four-shim-penalties}).
+
+\begin{table}[htbp]
+\centering
+\caption{Les quatre pénalités structurelles («~la taxe de la cale~») du matériel de Couche~7 récupéré au Stade~I (\texttt{D7}, \texttt{D8}).}
+\label{tab:l2-four-shim-penalties}
+\footnotesize
+\begin{tabular}{@{}p{2.7cm}p{2.3cm}p{4.3cm}p{4.4cm}@{}}
+\toprule
+\textbf{Classe de pénalité} & \textbf{Couche primaire} & \textbf{Mécanisme cyber-physique} & \textbf{Coût opérationnel et thermodynamique} \\
+\midrule
+\textbf{1. Cales parasitaires de Couche~2} & Couche~2 (\texttt{col-telemetryd}) & Le micrologiciel verrouillé impose des pinces TC ouvrantes externes, des thermistances rubanées, des lecteurs optiques 7 segments et des mandataires locaux d'émulation infonuagique à l'extérieur de l'appareil. & Appel fantôme continu en veille ($\mathtt{parasitic\_shim\_overhead\_mw} \approx 15\,000\text{--}65\,000\,\mathrm{mW}$) plus une inférence thermique ou d'état grossière et déphasée (incertitude $\pm 1\,500\,\mathrm{bp}$). \\
+\addlinespace[3pt]
+\textbf{2. Blocages secs aveugles en plein lot} & Couche~4 (\texttt{col-execd}) & Le micrologiciel scellé cache les harmoniques de roulements, l'usure des balais et la dérive de résistance des bobines derrière une seule DEL opaque \texttt{ERR\_42}, empêchant tout pronostic sur résidu de Kalman. & Forte probabilité de panne imprévue en plein lot ($\mathtt{unscheduled\_fault\_prob\_bp} \approx 350\,\mathrm{bp}$)~; les arrêts soudains figent la Couche~4 pendant que les horloges de périssabilité du \textit{Garde-Manger} courent vers le gaspillage. \\
+\addlinespace[3pt]
+\textbf{3. Escalade de tribut en Couche~7} & Couche~7 (\texttt{col-adversaryd}) & L'absence de fichiers CAO et les modules chauffants ou pompes sérialisés par DRM forcent les pannes à escalader via les Couches~5 et~6 vers l'approvisionnement externe en Couche~7. & Draine les rares réserves fiduciaires externes ($\Phi_t$ en \texttt{cents} CAD) et immobilise les flux de production pendant $48\text{--}168\,\mathrm{heures}$ dans l'attente de livreurs corporatifs externes. \\
+\addlinespace[3pt]
+\textbf{4. Pics de $\lambda_{\mathrm{ERC}}$ en Couche~3} & Couche~3 (\texttt{col-storaged}) & L'électronique coulée et les boîtiers de plastique soudés par ultrasons forcent les Gardien(ne)s à jeter tout un sous-ensemble de $12\,\mathrm{kg}$ lorsqu'un condensateur à $2\,\$$ ou un joint élastomère de $10\,\mathrm{g}$ se dégrade. & Multiplie par $5\times\text{--}20\times$ le Coût de remplacement écologique par cycle ($\lambda_{\mathrm{ERC}}$ en \texttt{uJ}) sans générer ni $\Delta V$ local ni crédit de Gardiennage $\Delta R_i$ en Couche~5. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Ingénierie des cales parasitaires de Couche~2 (\texttt{QUALITY\_SCAVENGED\_L7\_SHIM = 0x04})}
+\label{sec:l2-parasitic-shim-engineering}
+
+Pour mettre en ligne dès le Jour~0 un appareil de Couche~7 récupéré de Stade~I sans enfreindre le coupe-circuit matériel ni compromettre sa fonction immédiate, la Couche~2 enveloppe la machine boîte noire d'une \textbf{cale parasitaire de Couche~2} non invasive pilotée par un n\oe{}ud de Niveau~3 \texttt{RP2040}/\texttt{RP2350} ou de Niveau~2 \texttt{ESP32-S3} (Figure~\ref{fig:l2-stage1-parasitic-shim}). Chaque trame émise par une telle interface porte explicitement l'étiquette de provenance \texttt{QUALITY\_SCAVENGED\_L7\_SHIM = 0x04} et une incertitude diagnostique de $\pm 1\,500\,\mathrm{bp}$ ($\pm 15{,}0\,\%$).
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    node distance=0.9cm and 1.3cm,
+    blk/.style={draw=black!80, rounded corners=3pt, thick, align=center, font=\footnotesize, inner sep=6pt},
+    shim/.style={draw=orange!80!black, rounded corners=3pt, thick, fill=orange!8, align=center, font=\footnotesize, inner sep=5.5pt},
+    arr/.style={-{Stealth[length=2.2mm]}, thick}
+]
+    \node[blk, fill=gray!18, minimum width=4.8cm, minimum height=3.8cm] (l7box) {};
+    \node[anchor=north, font=\footnotesize\bfseries] at ($(l7box.north)+(0,-0.15)$) {Appareil de Couche 7 récupéré};
+    \node[font=\scriptsize, align=center] at ($(l7box.center)+(0,-0.2)$) {
+        Carte DRM noyée dans l'époxy\\
+        Micrologiciel fermé (zéro bus de terrain)\\
+        Thermistance interne et moteur cachés\\
+        Afficheur DEL 7 segments (\texttt{ERR\_42})\\
+        Piège télémétrique «~nuage intelligent~» Wi-Fi
+    };
+
+    \node[shim, right=1.6cm of l7box, minimum width=5.6cm] (pio) {
+        \textbf{Cale parasitaire Niveau 3 RP2040 / ESP32-S3}\\[2pt]
+        1. Pince TC ouvrante sur cordon CA ($\hat{P}_{\mathrm{mw}}$)\\
+        2. Thermistance CTN collée en paroi ($\hat{T}_{\mathrm{skin\_mk}}$)\\
+        3. Matrice photodiodes sur DEL 7 seg. (ROC PIO)\\
+        4. Poussoir optocoupleur contact sec / relais statique\\
+        5. Répondeur local d'émulation nuage isolé sur VLAN
+    };
+
+    \node[blk, fill=blue!7, right=1.4cm of pio, minimum width=3.8cm] (telem) {
+        \textbf{\texttt{col-telemetryd}}\\[2pt]
+        \texttt{quality\_flags = 0x04}\\
+        \texttt{uncertainty = 1500 bp}\\
+        \texttt{shim\_overhead = 45 W}\\
+        $\to$ \texttt{l2\_l3.sock}
+    };
+
+    \draw[arr, dashed, orange!85!black] (l7box.east) -- node[above, font=\scriptsize] {Chaleur de paroi / Flux CA} node[below, font=\scriptsize] {Photons DEL} (pio.west);
+    \draw[arr] (pio.east) -- node[above, font=\scriptsize] {\texttt{RS-485} / \texttt{CAN-FD}} (telem.west);
+\end{tikzpicture}%
+}
+\caption{Anatomie d'une cale parasitaire de Couche~2 au Stade~I (\texttt{QUALITY\_SCAVENGED\_L7\_SHIM = 0x04}) enveloppant un appareil de Couche~7 à micrologiciel fermé.}
+\label{fig:l2-stage1-parasitic-shim}
+\end{figure}
+
+\subsection{Les cinq canaux matériels d'une cale parasitaire de Stade~I}
+
+\begin{enumerate}
+    \item \textbf{Inférence d'état non invasive par transformateur de courant ouvrant (TC)~:} Comme les relais de puissance internes de l'appareil ne peuvent pas être interrogés, une pince ampèremétrique ferromagnétique ouvrante (par exemple \texttt{SCT-013-030}) est refermée autour du conducteur d'alimentation CA externe ($60\,\mathrm{Hz}$ sur le réseau $120\,\mathrm{V}/240\,\mathrm{V}$ d'\textit{Hydro-Québec}, conforme aux règles de sécurité du \texttt{CCQ Chapitre V}). En échantillonnant l'enveloppe de courant à $50/60\,\mathrm{Hz}$ à une cadence de $2\,400\,\mathrm{Hz}$, la cale infère des états opérationnels grossiers à partir de plateaux de puissance quantifiés~:
+    \begin{itemize}
+        \item $P_{\mathrm{mw}} \in [2\,000,\; 12\,000]\,\mathrm{mW}$~: Tirage fantôme de veille au repos (carte Wi-Fi propriétaire et transformateur d'affichage).
+        \item $P_{\mathrm{mw}} \in [120\,000,\; 350\,000]\,\mathrm{mW}$~: Pompe de circulation ou moteur d'agitation actif.
+        \item $P_{\mathrm{mw}} \in [1\,800\,000,\; 3\,200\,000]\,\mathrm{mW}$~: Élément chauffant résistif principal ou compresseur en marche.
+    \end{itemize}
+    \item \textbf{Retard thermique de la thermistance collée à l'extérieur et incertitude grossière ($\pm 1\,500\,\mathrm{bp}$)~:} Lorsqu'un réfrigérateur scellé ou un four commercial dissimule sa sonde RTD interne sur un bus propriétaire, les Gardiens et Gardiennes fixent au ruban un thermocouple de surface ou une thermistance CTN sur la paroi externe ou le conduit d'évacuation. Comme la chaleur doit diffuser à travers la résistance thermique $R_{\mathrm{wall}}$ et la capacité thermique $C_{\mathrm{wall}}$ de l'isolant du châssis~:
+    \begin{equation}
+        \tau_{\mathrm{lag}} = R_{\mathrm{wall}} C_{\mathrm{wall}} \approx 180\,000\text{--}420\,000\,\mathrm{ms} \quad (3\text{--}7\,\text{minutes}),
+        \label{eq:l2-shim-thermal-lag}
+    \end{equation}
+    la température interne estimée $\hat{T}_{\mathrm{core\_mk}}(t) = T_{\mathrm{skin\_mk}}(t) + \alpha_{\mathrm{cal}}\bigl(T_{\mathrm{skin\_mk}}(t) - T_{\mathrm{amb\_mk}}(t)\bigr)$ souffre d'un fort déphasage et d'une bande d'incertitude de $\pm 1\,500\,\mathrm{bp}$ ($\pm 15\,\%$). Par conséquent, la Couche~4 (\texttt{col-execd}) doit rallonger les paliers de pasteurisation de Bigelow et les marges de chaîne du froid exigées par le \textit{MAPAQ} sur le matériel de Stade~I pour compenser ce retard de sonde.
+    \item \textbf{Lecteur de codes d'erreur à 7 segments par photodiodes PIO sur \texttt{RP2040}~:} De nombreux appareils commerciaux n'exposent leurs états d'erreur qu'en faisant clignoter un afficheur DEL à 7 segments multiplexé (\texttt{E04}, \texttt{F21}). Plutôt que de braquer une caméra énergivore sur la machine (ce qui risquerait de violer \texttt{INV\_ANTI\_PANOPTICON}), les Gardien(ne)s apposent un capot opaque imprimé en 3D contenant 14 photodiodes miniatures directement par-dessus les chiffres à 7 segments. Une machine d'état d'entrées-sorties programmables (\texttt{PIO}) du \texttt{RP2040} se verrouille sur l'impulsion de multiplexage cathodique à $250\,\mathrm{Hz}$ en cycles matériels déterministes et traduit les masques de bits des segments en codes d'erreur entiers (\texttt{SCAVENGED\_FAULT\_CODE\_E04}) avec zéro imagerie optique.
+    \item \textbf{Actionnement des boutons par optocoupleur et relais statique (SSR) en ligne~:} Pour démarrer ou arrêter un appareil de Stade~I sans accès au bus interne, la cale soude des optocoupleurs à relais Reed (\texttt{PC817}) en parallèle des boutons-poussoirs à membrane du panneau avant (ou utilise un doigt mécanique sur micro-servo) jumelés à un contacteur statique SSR à passage par zéro sur la ligne CA principale pour la coupure d'urgence matérielle conformément à La Règle du Levier Rouge.
+    \item \textbf{Répondeur local d'émulation infonuagique isolé sur VLAN~:} Certains appareils du capitalisme tardif (onduleurs solaires raccordés au nuage, imprimantes à filament ou thermopompes intelligentes \texttt{R290}) refusent de démarrer s'ils ne réalisent pas une poignée de main TLS avec un serveur télémétrique du vendeur toutes les 24 heures. La Couche~2 enferme l'adresse MAC Ethernet/Wi-Fi de l'appareil dans un pont local en cul-de-sac où un répondeur léger émule localement le battement JSON \texttt{200 OK} du vendeur tout en bloquant $100\,\%$ du trafic WAN sortant.
+\end{enumerate}
+
+\section{Modèle mathématique du surcoût de la cale de Stade~I et des blocages secs aveugles}
+\label{sec:l2-stage1-math-model}
+
+Dans \path{src/stack/shared_stack_runtime.hpp}, \path{src/daemons/col-telemetryd/main.cpp} et \path{src/daemons/col-adversaryd/adversary_engine.hpp}, la friction matérielle du Stade~I est régie par deux structures C++20 déterministes~: la taxe exergétique parasitaire et le générateur de blocage sec aveugle en plein lot (Listing~\ref{lst:l2-stage1-shim-tribute}).
+
+Étant donné un flux de travail par lot d'une durée $\Delta t_{\mathrm{batch\_ms}}$ exécuté sur une machine de Stade~I ayant une puissance active de procédé $P_{\mathrm{active\_mw}}$, une puissance de cale parasitaire et de veille $P_{\mathrm{shim\_mw}} = \mathtt{parasitic\_shim\_overhead\_mw}$ et un Coût de remplacement écologique de Stade~I élevé $\lambda_{\mathrm{ERC,StageI\_uj}}$, l'exergie totale du lot imputée en Couche~3 vaut~:
+\begin{equation}
+    E_{\mathrm{total,StageI\_uj}} = \bigl(P_{\mathrm{active\_mw}} + P_{\mathrm{shim\_mw}}\bigr)\cdot \Delta t_{\mathrm{batch\_ms}} + \lambda_{\mathrm{ERC,StageI\_uj}}.
+    \label{eq:l2-stage1-total-exergy}
+\end{equation}
+Même à l'arrêt entre deux lots ($\Delta t_{\mathrm{idle\_ms}}$), un appareil de Stade~I qui maintient sous tension son transformateur propriétaire et sa cale d'émulation nuage draine une exergie de veille continue $E_{\mathrm{standby\_uj}} = P_{\mathrm{shim\_mw}} \cdot \Delta t_{\mathrm{idle\_ms}}$.
+
+Pire encore, comme le circuit imprimé scellé masque la dégradation des composants internes ($\mathcal{M}_i(t)$ dans l'équation~\eqref{eq:l2-mahalanobis-anomaly} ne peut observer ni les enroulements internes du moteur ni les harmoniques de roulement), l'appareil présente une probabilité de panne imprévue par cycle $p_{\mathrm{fault\_bp}} = \mathtt{unscheduled\_fault\_prob\_bp} \approx 350\,\mathrm{bp}$ ($3{,}50\,\%$ par cycle intensif). Lorsqu'une panne aveugle frappe en plein lot~:
+\begin{enumerate}
+    \item La Couche~2 détecte une chute brutale de courant ($P_{\mathrm{mw}} \to P_{\mathrm{shim\_mw}}$) et une impulsion d'erreur 7 segments (\texttt{ERR\_42}), émettant un paquet \texttt{UpwardYieldPacketV31} muni du motif \texttt{YieldReason::SCAVENGED\_L7\_BLIND\_HARDBLOCK}.
+    \item La Couche~4 stoppe le jeton BPMN actif et déclenche une Saga de récupération physique directe de Régime~2 (acheminant une fournée de pâte à pain croûté à mie moelleuse mi-cuite ou une marmite de soupe aux pois jaunes québécoise en refroidissement vers le compostage ou les larves de mouche soldat noire avant le franchissement des limites de la zone de danger bactérien).
+    \item Puisqu'aucun fichier CAO ou schéma électronique ouvert n'existe encore pour l'unité de Stade~I, la panne escalade à travers les Couches~5 et~6 jusqu'à la Couche~7 (\texttt{col-adversaryd}), émettant un événement \texttt{ScavengedHardwareTributeEvent} qui soustrait de $\Phi_t$ le tribut fiduciaire externe pour pièce de rechange (\texttt{fiat\_tribute\_cents}) et bloque la station pendant $\mathtt{courier\_lead\_time\_ticks}$ ($48\text{--}120\,\mathrm{heures}$).
+\end{enumerate}
+
+\begin{lstlisting}[language=C++,caption={Structures de télémétrie de cale parasitaire de Couche~2 au Stade~I et d'événement d'escalade de tribut en Couche~7 (\texttt{col-telemetryd} et \texttt{col-adversaryd}).},label={lst:l2-stage1-shim-tribute}]
+#pragma once
+#include <cstdint>
+#include <array>
+
+namespace collective::layer2 {
+
+struct Stage1ParasiticShimRegistersV50 {
+    uint32_t appliance_tool_id{0};
+    int64_t  inferred_active_power_mw{0};        // Depuis pince TC ouvrante externe (mW)
+    int64_t  parasitic_shim_overhead_mw{45'000}; // 45,0 W taxe fantôme/cale continue (mW)
+    int64_t  exterior_skin_temp_mk{293'150};     // Thermistance de surface rubanée (mK)
+    int64_t  inferred_core_temp_mk{293'150};     // Estimation compensée du retard (+/- 1500 bp)
+    uint32_t thermal_lag_tau_ms{240'000};        // Retard de diffusion thermique de 4 min du châssis
+    uint16_t diagnostic_uncertainty_bp{1'500};   // Bande d'incertitude +/- 15,00 %
+    uint16_t unscheduled_fault_prob_bp{350};     // 3,50 % probabilité de blocage sec aveugle en plein lot
+    uint16_t pio_7seg_fault_code{0};             // 0 = OK, non nul = erreur optique 7 seg. (ex. 0xE04)
+    uint8_t  quality_flags{0x04};                // QUALITY_SCAVENGED_L7_SHIM = 0x04
+    uint8_t  blind_hardblock_latched{0};         // 1 = Panne en plein lot; escalade L4->L7
+};
+
+/**
+ * @brief Émis lorsqu'un appareil de Couche 7 récupéré de Stade I subit un blocage sec aveugle
+ * sans qu'une trousse de rétrofit hybride Droit de réparer de Stade II ne soit disponible.
+ */
+struct ScavengedHardwareTributeEventV50 {
+    std::array<uint8_t, 32> incident_cid;
+    uint32_t failed_appliance_tool_id{0};
+    uint16_t vendor_opaque_fault_code{0};        // ex., 0xE04 carte mère coulée défectueuse
+    int64_t  fiat_tribute_cents{18'500};         // 185,00 $ CAD drainés de la réserve 20 k$ Stade 1A
+    int64_t  discarded_module_mass_mg{4'200'000};// 4,2 kg de sous-ensemble scellé mis au rebut
+    int64_t  erc_penalty_spike_uj{68'000'000'000'000LL}; // Pénalité d'exergie intrinsèque de 68 MJ
+    uint64_t courier_delay_ms{259'200'000ULL};   // 72 heures (3 jours) d'arrêt pour livraison externe
+};
+
+} // namespace collective::layer2
+\end{lstlisting}
+
+C'est précisément cette hémorragie récurrente d'heures humaines, de fournées gâchées, de pénalités $\lambda_{\mathrm{ERC}}$ et de tributs fiduciaires externes qui pousse les machinistes et les Gardiens et Gardiennes en électronique d'une communauté à mener la révolution des rétrofits hybrides «~Droit de réparer~» de Stade~II détaillée au Chapitre~\ref{ch:stage2-right-to-repair-retrofits}.

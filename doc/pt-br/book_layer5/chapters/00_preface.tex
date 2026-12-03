@@ -1,0 +1,378 @@
+\chapter*{Prefácio: Governança Sem Governantes, Confiança Sem Vigilância}
+\addcontentsline{toc}{chapter}{Prefácio}
+\markboth{Prefácio}{Prefácio}
+
+\epigraph{Não há razão para supor que burocratas e políticos, por mais bem-intencionados que sejam, saibam resolver problemas melhor do que as pessoas que vivem no próprio território e têm o maior incentivo para acertar a solução. Contudo, a autogovernança só perdura quando as comunidades constroem fronteiras claras, responsabilização graduada e regras policêntricas aninhadas e ajustadas à realidade física.}{---Adaptado de \textcite{ostrom1990,ostrom2010}}
+
+Toda arquitetura técnica acaba revelando em quem confia para decidir e de que modo impõe obediência.
+Ao longo dos séculos XX e início do XXI, as sociedades modernas alternaram entre três modelos profundamente
+falhos de autoridade institucional. As burocracias estatais e corporativas concentraram o poder de
+autorização em tabelas hierárquicas de controle de acesso, ministérios credenciados e tribunais
+coercitivos, reduzindo bairros vivos a sujeitos passivos de decretos administrativos distantes
+\parencite{scott1998,hart1961}. Mais tarde, plataformas de vigilância substituíram a deliberação
+jurídica explícita por pontuação comportamental opaca, captura biométrica de identidade e panópticos
+de termos de serviço capazes de revogar o sustento de uma família da noite para o dia sem devido
+processo \parencite{zuboff2019}. Mais recentemente, experimentos especulativos de governança ``Web3''
+prometeram descentralização enquanto codificavam a plutocracia diretamente na lei do protocolo: voto
+ponderado por moeda, custódias financeirizadas, letras escarlates públicas permanentes comercializadas
+sob o nome de ``Soulbound Tokens'' e scripts automatizados de confisco (\textit{slashing}) que
+confundiam liquidação implacável de capital com confiança social.
+
+Enquanto isso, gerações de comunidades intencionais e cooperativas bem-intencionadas descobriram o
+modo de falha oposto. Rejeitar regras formais por completo não aboliu o poder; como diagnosticou
+\textcite{freeman1972}, a ausência de estrutura apenas mascarou panelinhas informais, domínio
+carismático e reuniões intermináveis e exaustivas que esgotaram mães, pais e cuidadores enquanto
+deixavam a infraestrutura crítica sem manutenção \parencite{michels1911,han2015}.
+
+A \textbf{Camada~5: Governança Policêntrica e Confiança}---materializada em silício POSIX como o
+daemon endurecido em C++20 \texttt{col-kmsd}---existe para transcender todos esses quatro modos de
+falha. Posicionada na Pilha Soberana diretamente acima do orquestrador determinístico sem chaves
+(\texttt{col-execd}, Camada~4) e diretamente abaixo da Ágora semântica em linguagem natural
+(\texttt{col-commonsd} e \texttt{col-gatewayd}, Camada~6), a Camada~5 é o sistema imunológico
+constitucional e o fechamento normativo de um Nó Soberano. Sua tese central de engenharia é exigente:
+\textit{uma comunidade livre pode governar centenas de fluxos físicos simultâneos em uma bacia
+hidrográfica viva sem governantes, sem cadastros de vigilância, sem tokens financeirizados e sem
+afogar a vida humana em reuniões perpétuas} \parencite{beer1974,illich1973,weiser1996calm}.
+
+\section*{Por Que a Governança Deve Ser Determinística, Isolada por Chaves e Não Financeirizada}
+
+No Volume~1 desta série e em sua monografia irmã sobre a Camada~4, demonstramos que qualquer daemon
+cujas saídas comandam relés físicos, microrredes solares, coletores hídricos, autoclaves clínicas e
+tinas de pasteurização de alimentos precisa obedecer a invariantes matemáticos determinísticos. Se a
+Camada~5 avaliasse pesos de confiança, pisos de regeneração ecológica ou tetos de crédito em aritmética
+de ponto flutuante IEEE-754, sutis divergências de arredondamento entre nós \texttt{x86\_64},
+\texttt{aarch64} e \texttt{riscv64} fraturariam a verificação bilateral de tratados e as raízes de
+estado em Árvores de Merkle Esparsas (\textit{Sparse Merkle Trees}). Pior ainda: se modelos de
+linguagem estocásticos na Camada~6 tivessem permissão para ratificar políticas ou assinar tokens de
+capacidade diretamente, uma injeção de \textit{prompt} ou um parâmetro alucinado poderia burlar
+travas de segurança ou violar limites de captação hídrica da bacia.
+
+Consequentemente, o \texttt{col-kmsd} impõe três fronteiras arquiteturais inegociáveis:
+\begin{enumerate}
+\item \textbf{Aritmética de Política em Ponto Fixo Puramente Inteiro:} Toda aresta de atenuação de
+        confiança, iteração de EigenTrust ancorado \parencite{kamvar2003}, pontuação de maestria por
+        Rastreamento Bayesiano de Conhecimento (\texttt{BKT}) \parencite{corbett1995bkt}, curva de
+        decaimento de Riqueza Reputacional e limite de excedente exportável executam estritamente em
+        inteiros de 64~bits no Sistema Internacional (SI) e em pontos-base (\texttt{bp}, onde
+        $10{.}000\,\mathrm{bp} = 100\%$), com zero opcodes de ponto flutuante.
+\item \textbf{Custódia Criptográfica Ancorada em Hardware com Cegueira Descendente:} Os Identificadores
+        Descentralizados de cidadãs e cidadãos (\texttt{did:peer}), as cotas de assinatura Schnorr
+        por limiar (\texttt{FROST}) \parencite{komlo2020frost} e as Credenciais Verificáveis de
+        divulgação seletiva em conhecimento zero (\texttt{BBS+})
+        \parencite{camenisch2004signature,w3c2022vc} são ancorados em elementos seguros de hardware
+        não exportáveis (\texttt{ATECC608A}) \parencite{microchip_atecc608a} e em memória local do
+        cofre fixada na RAM (\texttt{mlockall}). Identidades em texto claro \textit{jamais} descem para
+        a Camada~4 ou para a Camada~3; o \texttt{col-kmsd} autoriza a execução de tarefas humanas
+        exclusivamente por meio de tokens \texttt{ClaimHandle} de 24~bytes não correlacionáveis.
+\item \textbf{Incomensurabilidade Constitucional:} Alimentação, moradia, conforto térmico, saneamento,
+        atenção clínica aguda ($B_{\mathrm{baseline}}$), cuidado perinatal, cuidado de pessoas idosas e
+        mentoria em aprendizagem são direitos invioláveis de existência---jamais tokenizados,
+        leiloados ou revogados como punição \parencite{raworth2017,zehr1990}.
+\end{enumerate}
+
+\section*{Seis Leis Arquiteturais da Síntese Horizonte v3.2 (\textit{Arquitetura do Tempo Sem Limites})}
+
+Na edição v3.2 desta monografia---sincronizada com a Pilha Soberana \texttt{v5.0.0-HORIZON} e com os
+diálogos \textit{Architecture of Boundless Time} (\texttt{D1--D8}) do Conselho do Horizonte---seis leis
+constitucionais fundantes unificam o trabalho intranó, a coexistência espacial e a federação internós:
+
+\begin{enumerate}
+\item \textbf{A Lei Unificada do Peso Constitucional de Voto $V_i(t) = B + R_i(t) = 1 + R_i(t)$ e o
+        Equilíbrio Dormente (``A Assíntota do \TeX{}''):} Em um comum pós-capitalista, artefatos de
+        software maduros (\texttt{SCN-ZERO-SOFTWARE}, governados como uma especificação OpenGL por um
+        grupo de trabalho de Camada~5 no estilo Khronos) e oficinas bem calibradas convergem
+        naturalmente para um equilíbrio próximo de zero incidentes. À medida que a entropia
+        reputacional $\lambda > 0$ (meia-vida $\tau_{1/2}$) corrói pontuações históricas
+        $R_i(t) \to 0$ para que criadoras e criadores possam transitar livremente por novos ciclos de
+        vida, uma meritocracia pura ($V_i(t) = R_i(t)$ com $B = 0$) permitiria que um único ator
+        oportunista, ao enviar um único ajuste trivial de deriva de hardware ($\Delta R = 0{,}05$),
+        capturasse quase $100\%$ do peso de governança (\textit{Sequestro de Nó Dormente por
+        Mantenedor Único}). A Camada~5 elimina essa vulnerabilidade em definitivo ao parear uma
+        \textbf{Base Cívica Universal não decrescente ($B = 1 = 10{.}000\,\mathrm{bp}$)} com a
+        \textbf{Prova de Zeladoria (\textit{Proof of Stewardship}) decrescente por domínio
+        ($R_{i,\mathrm{bp}}(t) \ge 0$)}:
+        \[
+            V_i(t) = B + R_i(t) = 1 + R_i(t) \quad
+            \bigl(\text{ponto fixo: } V_{i,\mathrm{bp}}(t) = 10{.}000 + R_{i,\mathrm{bp}}(t)\bigr).
+        \]
+\item \textbf{Três Regimes Universais de Escala e a Fronteira Estrita entre $N_s$ e $N_p$:}
+        O peso de voto $V_i(t) = 1 + R_i(t)$ é escopado estritamente à \textbf{Membresia do Nó
+        ($N_s$)} através do \textbf{Regime~I: Gênese Solo ($N_s = 1$)} ($100\%$ de autonomia interna
+        desde o Dia~0), do \textbf{Regime~II: Colaboração Diádica ($N_s = 2$)} (assimetria de
+        segurança mestre--aprendiz combinada com liberdade sem atrito para bifurcação ontológica) e
+        do \textbf{Regime~III: Comum Comunitário Policêntrico ($N_s \gg 2$)} (onde o \textbf{Limiar
+        Anticaptura $N_s > R_{\max} + 2$} garante que nenhum(a) engenheiro(a) de alta reputação
+        possa superar o piso cívico coletivo). Consumidores externos ($N_p$, como $500$ moradores do
+        bairro que consomem pão francês e levain) \textit{nunca} votam na hidratação do fermento ou
+        nos horários de forno de uma Guilda de Padaria de $5$ pessoas; em vez disso, o
+        \texttt{col-kmsd} local remove DIDs pessoais por meio de provas em conhecimento zero de
+        pertencimento a anel \texttt{BBS+} a partir dos vetores de apetite da \textit{Despensa} e de
+        arrendamentos efêmeros e autoexpirantes de retirada (\texttt{AnonymousAppetiteLeaseV50}),
+        enquanto os padeiros dedicam $8{.}500\,\mathrm{bp}$ ($85\%$) da capacidade do forno a pães
+        básicos verificados e $1{.}500\,\mathrm{bp}$ ($15\%$) a experimentos composicionais de
+        \textit{montage} (\textbf{A Padaria de Laço Duplo}).
+\item \textbf{Nós Policêntricos Sobrepostos e o Hipervisor Espacial de Nó Envolvente Cego ao Domínio:}
+        Rejeitando o zoneamento monocultural modernista, uma única casa ou galpão cooperativo na
+        cidade pode abrigar simultaneamente uma Lareira Doméstica ($N_s = 4$), um Estúdio Solo de
+        Gravação ($N_s = 1$) e uma Bancada de Oficina Maker ($N_s = 1$). Mesmo um nó $N_s = 1$
+        importa convênios externos de guildas de ferramentas e segurança da Camada~5, enquanto todos
+        os nós colocalizados são encapsulados por um \textbf{Hipervisor Espacial de Nó Envolvente}
+        fractal e cego ao domínio (\textit{Envelope de Sala/Edificação $\to$ Envelope de
+        Rua/Microrrede $\to$ Envelope de Bacia Hidrográfica Biorregional}). Em vez de forçar $K$ nós
+        colocalizados a negociações políticas bilaterais $O(K^2)$, o Nó Envolvente impõe $O(K)$
+        contratos físicos de fronteira cegos ao domínio (\texttt{EnvelopingBoundaryLeaseV50}: acústica
+        de divisória em \texttt{cB}, potência contínua em \texttt{mW}, exergia em \texttt{uJ},
+        diferencial térmico em \texttt{mK} e caixa espacial em \texttt{mm}).
+\item \textbf{Os Quatro Pilares Constitucionais da Camada~5:} Toda constituição de nó na Camada~5
+        compila em quatro pilares verificáveis: \textbf{(I)~Alocação de Superfície}
+        (\texttt{collective:SurfaceAllocationPolicy}), \textbf{(II)~Capacidades de Trabalho}
+        (\texttt{collective:WorkCapabilityMatrix}, resolvendo o Paradoxo da Partida Fria do Aprendiz
+        $R_i(0)=0 \to R_i(t)>0$ via tarefas preparatórias Nível-0 sem supervisão e tarefas Nível-1
+        com dupla chave de mentor), \textbf{(III)~Voz de Processo}
+        (\texttt{collective:ProcessVoiceCharter}) e \textbf{(IV)~Regras de Jurisprudência}
+        (\texttt{collective:JurisprudenceEngine}).
+\item \textbf{Jurisprudência de Duas Velocidades (Preempção na Via Rápida vs.\ Precedentes de
+        \textit{Semantic Diff} na Via Lenta):} Conflitos físicos jamais travam atrás de debates de
+        comitê que duram horas. Na \textbf{Via Rápida}, todo arrendamento de capacidade carrega um
+        \texttt{lease\_ttl\_ms} finito obrigatório, e telemetrias agudas de risco físico da
+        Camada~2 (como um cano estourado exigindo extração emergencial por aspirador de água a
+        $8{.}200\,\mathrm{cB}$) preemptam imediatamente arrendamentos de prioridade inferior (como um
+        arrendamento de silêncio de estúdio de $4{.}500\,\mathrm{cB}$) em tempo de hardware na escala
+        de milissegundos. Na \textbf{Via Lenta}, bloqueios rígidos não mapeados da Camada~4 escalam
+        através do \texttt{col-kmsd} para a Camada~6 (\texttt{col-commonsd}) para descompilação em
+        um \textbf{Cartão de \textit{Semantic Diff}} legível por humanos; uma vez ratificada via
+        $V_i(t) = 1 + R_i(t)$, a resolução compila de volta para a Camada~4 como um predicado
+        permanente de guarda BPMN para que a comunidade nunca vote duas vezes sobre o mesmo conflito.
+\item \textbf{Prova de Zeladoria Antifarming e Progressão de Frota rumo ao Direito ao Reparo:}
+        A zeladoria operacional $\Delta R_{i,\mathrm{bp}} > 0$ não pode ser ``farmada'' por spam ou
+        ocupação vazia; ela é cunhada \textit{exclusivamente} mediante a conjunção criptográfica
+        tripla de uma demanda/arrendamento validado na Camada~6, uma tarefa BPMN concluída na
+        Camada~4 e uma verificação física nas Camadas~2/3 com zero picos de Custo de Reposição
+        Ecológica ($\lambda_{\mathrm{ERC}}$). De modo decisivo, adaptar eletrodomésticos e máquinas
+        caixa-preta resgatados da Camada~7 (Estágio~I, garimpados na OLX ou na Santa Ifigênia) com
+        placas de controle abertas RISC-V/STM32/ESP32 de Camada~2 e adaptadores métricos impressos em
+        3D (\textbf{Frota Híbrida de Direito ao Reparo, Estágio~II}) é honrado como evento de
+        primeira classe de Prova de Zeladoria nas Camadas~3/5
+        (\texttt{ProofOfStewardshipRetrofitRecordV50}), impulsionando o assentamento rumo ao
+        \textbf{Hardware Nativo de Especificação Aberta (Estágio~III)} e à \textbf{Libertação
+        Zero-Stat} (silêncio no barramento de falhas e tempo humano sem limites).
+\end{enumerate}
+
+\section*{Destaques do Campo de Provas Oasis (\texttt{Camada 1b})}
+
+Ao longo dos ciclos recentes de desenvolvimento, o \textbf{Oasis (\texttt{Layer 1b})}---nosso campo de
+provas \textit{Software-in-the-Loop} (SITL) exclusivamente voltado para fora e isolado por
+\textit{airgap} na parcela de referência \textbf{Lote~402} (no contexto paulistano, um lote-semente
+urbano/periurbano na Bacia do Alto Tietê, como na Lapa, Butantã, Zona Leste ou Parelheiros)
+\parencite{grieves2014digital}---amadureceu de um esboço conceitual para um rico laboratório ponta a
+ponta de governança policêntrica. Entre \texttt{src/daemons/col-kmsd/},
+\texttt{src/stack/shared\_stack\_runtime.hpp}, \texttt{src/daemons/col-gatewayd/} e
+\texttt{core/5\_governance/}, sete destaques arquiteturais já operam hoje:
+
+\begin{enumerate}
+\item \textbf{Pisos Constitucionais em Ponto Fixo e Estatuto Protegido pelo Cuidado:} Em
+        \texttt{kms\_assimilation.hpp}, structs inteiras alinhadas em cache
+        (\texttt{BaselineExistenceEntitlement} de 16~bytes e \texttt{CitizenGovernanceStanding} de
+        72~bytes) garantem incondicionalmente $2{.}200\,\mathrm{kcal/dia}$ de alimentação na lareira
+        comunitária e $293{.}150\,\mathrm{mK}$ ($20{,}0\,^\circ\mathrm{C}$) de conforto térmico,
+        reduzindo a zero o gasto legado equivalente a $\mathrm{US\$}\,670/\mathrm{m\hat{e}s}$
+        ($\sim\mathrm{R\$}\,3{.}350/\mathrm{m\hat{e}s}$ em supermercado e contas da Enel SP e SABESP
+        em São Paulo), enquanto congelam o decaimento de Riqueza Reputacional sempre que um Escudo
+        de Licença-Cuidado está ativo.
+\item \textbf{Assimilação de Migrantes em Três Estágios pelos Anéis de Confiança ($R_6 \to R_3 \to R_1$):}
+        Recém-chegados ingressam no Anel~$R_6$ com um piso de sobrevivência $B_t$ inviolável que é
+        preservado até durante congelamentos por conflito restaurativo, avançando para $R_3$ apenas
+        por meio de continuidade combinada de acolhimento/abrigo e zeladoria verificada, e
+        ingressando em $R_1$ por uma cerimônia deduplicada de abonação 2-de-3 de Guardiões que emite
+        quadros binários \texttt{TrustRingPromotionEvent}.
+\item \textbf{Gênese Limpa no Dia~1 e Adaptação Viva de Políticas:} O Lote~402 inicializa com zero
+        fluxos não solicitados, mantendo quatro propostas candidatas de governança de ativos em
+        espera até que a Guardiã ou o Guardião desloque conscientemente o suprimento de
+        \texttt{L7\_LEGACY\_CHANNEL} para \texttt{R0\_LOCAL\_WORKFLOWS} ou \texttt{R1\_MESH\_PEERS},
+        instanciando ciclos de vida BPMN sob demanda e reescopando dinamicamente os anéis de
+        liberação de tarefas.
+\item \textbf{Membrana Diagnóstica Somente Leitura \texttt{HTTP 405} e Retorno em U de Intenção:}
+        O \texttt{col-gatewayd} rejeita mutações diretas em \texttt{/api/v1/l5/*}
+        (\texttt{L5\_GOVERNANCE\_IS\_READ\_ONLY}), roteando aprovações humanas e devoluções ascendentes
+        de falta de estoque da Camada~4 (\texttt{YIELD\_UPWARD\_L5}) por meio de intenções de
+        Camada~6 endereçadas por conteúdo e envelopes binários \texttt{GovernanceResolutionPacket}.
+\item \textbf{Agrupamento Doméstico Solo vs.\ Crédito Mútuo Bilateral no Anel~1:} A governança distingue
+        limpidamente o cluster privado de 4~SBCs do Lote~402 do pareamento externo de vizinhança
+        (\texttt{SetExternalR1SwarmEnabled}), recolhendo tarefas não assumidas ao alternar o modo de
+        privacidade e liquidando a ajuda mútua entre pares por Canais Bilaterais de Compensação
+        (\texttt{BCC}) exatos de soma zero em microjoules ($B_{u\to v} + B_{v\to u} = 0$).
+\item \textbf{Portões Autopoiéticos de Lançamento e Vetos de Consciência de Estúdio:} No Cenário Zero
+        (\texttt{execd\_self\_host.hpp}), predicados de política do \texttt{col-kmsd} impõem consenso
+        reprodutível de compilação em 3~arquiteturas, zero padrões obscuros (\textit{dark patterns})
+        ou telemetria rastreadora, coassinatura humana de Guardiã(o) e uma imersão canário de
+        $10{.}000$~ticks no Oasis antes da implantação.
+\item \textbf{Controle Epistêmico por Modalidade de Sensor:} Quando sondas físicas de Camada~2 estão
+        ausentes (\texttt{DENIED\_NO\_L2\_SENSOR}), a governança recusa fabricar telemetria onisciente,
+        roteando tarefas por observação humana qualitativa até que os sensores sejam comissionados.
+\end{enumerate}
+
+\section*{Convocação do Conselho Arquitetônico de Cinco Especialistas da Camada 5}
+
+Com igual relevância, o Oasis expôs os atalhos exatos de prototipação em nosso código inicial da
+Camada~5 que exigem remediação especializada rigorosa antes de escalar do Lote~402 para uma bacia
+hidrográfica inteira: campos residuais IEEE-754 \texttt{float}/\texttt{double} dentro de
+\texttt{MigrantAssimilationState} e \texttt{trust\_gates.json}; uma divisão cerebral de processo
+(\textit{split-brain}) entre \texttt{col-kmsd/main.cpp} e o \texttt{SharedStackRuntime} em memória;
+vetores de strings provisórios ocupando o lugar de criptografia real \texttt{FROST} e \texttt{BBS+};
+ausência de vinculações \texttt{SOCK\_SEQPACKET} e um atalho não autenticado
+\texttt{POST /api/v1/command} no \texttt{col-gatewayd}; strings correlacionáveis \texttt{did:mesh:*}
+onde \texttt{did:peer} pareado é obrigatório; strings de política fixadas no código para ervilha e
+caldo; mutações de política no lugar sem versionamento; e chaves JSON legadas de ``Social Slashing''.
+
+Para resolver cada uma dessas limitações com rigor, convocamos o \textbf{Conselho Arquitetônico de
+Cinco Especialistas da Camada~5}:
+\begin{itemize}
+\item O \textbf{Especialista em Enclave Criptográfico e Segurança por Limiar} projetou a fronteira de
+        custódia PKCS\#11 do \texttt{ATECC608A}, a derivação pareada \texttt{did:peer}, as cerimônias
+        Schnorr 2-de-3 / 3-de-5 \texttt{FROST}, a divulgação seletiva BLS12-381 \texttt{BBS+} com
+        não revogação em Árvore de Merkle Esparsa de 256~bits e a emissão cega de
+        \texttt{ClaimHandle} de 24~bytes.
+\item O \textbf{Arquiteto de Sistemas Determinísticos e Membrana POSIX} erradicou todos os campos de
+        ponto flutuante em cabeçalhos e pacotes JSON da Camada~5, unificou o \texttt{col-kmsd} atrás
+        dos canais \texttt{l4\_l5.sock} e \texttt{l5\_l6.sock} fixados via \texttt{SO\_PEERCRED},
+        selou o desvio de comando do \texttt{col-gatewayd} e verificou o orçamento de memória ARM64
+        \texttt{mlockall}/SQLCipher de $48\,\mathrm{MB}$.
+\item O \textbf{Teórico de Grafos, Imunidade Sybil e Roteamento Federado} provou por que clusters Sybil
+        bipartidos $K_{25,25}$ derrotam filtros ingênuos de triângulos e por que sumidouros cíclicos
+        de ranque (\textit{rank sinks}) drenam iterações de potência não ancoradas, estabelecendo o
+        EigenTrust em ponto fixo ancorado em hardware ($\alpha = 1500\,\mathrm{bp}$), cotas de corte
+        por fluxo máximo de Ford--Fulkerson \parencite{ford1956maximal}, o Protocolo Vetor-Caminho
+        Biorregional (\texttt{BPVP}) de 4~RIBs e a compilação tripartida de tratados ricardianos
+        \texttt{Treaty\_CID} \parencite{grigg2004}.
+\item O \textbf{Especialista em Governança Policêntrica e Concorrência de Alta Densidade} formulou os
+        Envelopes Permanentes de Política de Ativos (do geral ao específico), a coalescência de
+        devoluções em DAG diamante, a drenagem de políticas versionadas por época, o Bicameralismo
+        Ortogonal (teto antioligarquia $\le 800\,\mathrm{bp}$) e o sorteio criptográfico VRF
+        \parencite{micali1999vrf} sobre a matriz tridimensional de jurisdição de Ostrom.
+\item O \textbf{Auditor de Ética Constitucional, Cuidado e Jurisprudência Restaurativa} substituiu o
+        antigo ``Social Slashing'' pela Quarentena Passiva, formalizou os Escudos de Licença-Cuidado
+        de Congelamento Duplo e Paridade na Deficiência, codificou a catraca assimétrica do
+        \texttt{Protocol of Refusal}, engenheirou a \texttt{SafeHarborSeverance} unilateral em
+        $<500\,\mathrm{ms}$ (alinhada à Lei Maria da Penha) e ancorou os Círculos de Paz do Cenário
+        Psi e os temporizadores emergenciais de expiração em hardware de 72~horas.
+\end{itemize}
+
+\section*{Governando Centenas de Fluxos Intrincados Sem Reuniões Intermináveis}
+
+O enriquecimento em dez vezes dos \textbf{25 Cenários Soberanos} (\texttt{docs/03\_SCENARIOS.md})
+ilumina uma verdade operacional decisiva: mesmo um único nó governado nunca está rodando ``apenas um
+projeto por vez''. Em um campus maduro---ou mesmo em um quarteirão de bairro vibrante com vários lotes
+na Zona Leste ou em Parelheiros---dezenas a milhares de fluxos intrincados conversam continuamente
+entre si dentro do nó e entre nós pareados: caldeirões de pasteurização da Cozinha Solidária conferem
+provas em conhecimento zero de alergênicos das pessoas atendidas enquanto puxam feijão e leguminosas
+colhidas de canteiros agroflorestais escalonados; controladores solares MPPT arbitram o estado de carga
+das baterias contra serras da marcenaria e carregadores de triciclos elétricos; cirandas de cuidado
+infantil aplicam razões dinâmicas de segurança adulto--criança enquanto preservam perímetros silenciosos
+de \texttt{No-Transit}; baias termofílicas de compostagem mantêm curvas de inativação de patógenos de
+$72\text{ horas}$ antes de liberar composto para a horta; e roteadores BPVP propagam em cascata
+pedidos de ajuda mútua através dos Anéis de Confiança da bacia hidrográfica.
+
+\begin{table}[htbp]
+\centering
+\caption{Escala de Governança de Alta Densidade, Pegada de Memória e Carga Humana de Deliberação ao Longo dos Estágios de Maturação do Nó}
+\label{tab:preface-l5-density}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llrrrl@{}}
+\toprule
+\textbf{Estágio de Maturação} & \textbf{Horizonte de Confiança} & \textbf{Fluxos Governados} & \textbf{Autoliquidados / Dia} & \textbf{Pautas Humanas / Sem.} & \textbf{RSS \texttt{col-kmsd}} \\
+\midrule
+Estágio 1A: Semente Doméstica & $R_0\text{--}R_1$ (Lote 4-SBC) & $38\text{--}68$ & $98{,}5\%$ (Env.\ Permanentes) & $1\text{--}2$ ($< 10\,\mathrm{min}$) & $18\,\mathrm{MB}$ \\
+Estágio 1B: Malha de Vizinhança & $R_1\text{--}R_2$ ($5\text{--}12$ Lotes) & $95\text{--}185$ & $99{,}1\%$ (BCC + Env.) & $2\text{--}4$ (Retirada Assínc.) & $26\,\mathrm{MB}$ \\
+Estágio 2: Carapaça Cooperativa & $R_2\text{--}R_3$ (Polo Acoplado) & $260\text{--}620$ & $99{,}4\%$ (Bicameral/VRF) & $3\text{--}6$ (Micropainéis) & $37\,\mathrm{MB}$ \\
+Estágio 3: Campus Soberano & $R_3\text{--}R_5$ (TTC / Bacia) & $850\text{--}2{.}600+$ & $99{,}7\%$ (BPVP + Tratados) & $4\text{--}8$ (Assembleia/VRF) & $\le 48\,\mathrm{MB}$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+A Tabela~\ref{tab:preface-l5-density} captura por que a alta densidade de fluxos não produz fadiga
+humana de governança. Seres humanos \textit{jamais} votam em ticks individuais de fluxo,
+arrendamentos rotineiros de recursos ou trocas padrão entre vizinhos. Em vez disso, Guardiãs e
+Guardiões ratificam \textbf{Envelopes Permanentes de Política de Ativos} (como
+\texttt{policy:r0\_household\_seed}, \texttt{policy:r1\_commons\_hearth} e
+\texttt{policy:commons\_plus\_l7\_zero\_bill}) e \textbf{Tratados Ricardianos} (\texttt{Treaty\_CID})
+cujos invariantes verificáveis por máquina são avaliados pelo \texttt{col-kmsd} em microssegundos
+sobre \texttt{l4\_l5.sock}, escalando para cima via \texttt{l5\_l6.sock} \textit{exclusivamente} quando
+um gatilho constitucional ou fiscal explícito de fronteira é cruzado
+(Figura~\ref{fig:preface-l5-hourglass}).
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    node distance=0.85cm and 1.3cm,
+    box/.style={draw, rounded corners=3pt, thick, align=center, font=\footnotesize, minimum height=0.95cm, inner sep=6pt},
+    enclave/.style={draw, dashed, rounded corners=5pt, thick, inner sep=8pt},
+    arr/.style={-{Stealth[length=2.4mm]}, thick}
+]
+    \node[box, fill=blue!6, minimum width=11.4cm] (l6) {
+        \textbf{Ágora Semântica de Camada 6 (\texttt{col-commonsd} / \texttt{col-gatewayd})} $\cdot$ Rascunho Calmo, Leitura Determinística \& Assinatura em Hardware
+    };
+
+    \node[box, fill=cyan!8, minimum width=5.3cm, below left=1.05cm and -2.6cm of l6] (intra) {
+        \textbf{Envelopes Permanentes Intranó}\\[2pt]
+        Políticas Níveis 1--3 $\cdot$ Pisos 5 Níveis\\
+        ZKP \texttt{BBS+} + \texttt{ClaimHandle} Cego 24B\\
+        Coalescência de Devoluções ($>99\%$ Auto)
+    };
+
+    \node[box, fill=teal!8, minimum width=5.3cm, below right=1.05cm and -2.6cm of l6] (inter) {
+        \textbf{Convênios Federados Internós}\\[2pt]
+        \texttt{did:peer} Pareado $\cdot$ EigenTrust Ancorado\\
+        \texttt{BPVP} 4-RIB ($\eta \ge 6000\,\mathrm{bp}$) $\cdot$ \texttt{FROST}\\
+        Pactos Ricardianos Tripartidos \texttt{Treaty\_CID}
+    };
+
+    \node[enclave, fit=(intra) (inter), label={[font=\footnotesize\bfseries]above:\texttt{col-kmsd} $\cdot$ Governança Policêntrica VSM Sistema 5 (\texttt{ATECC608A} + Cofre SQLCipher $\le 48\,\mathrm{MB}$)}] (l5fit) {};
+
+    \node[box, fill=green!8, minimum width=11.4cm, below=1.1cm of l5fit] (l4) {
+        \textbf{Orquestrador Determinístico de Camada 4 (\texttt{col-execd})} $\cdot$ 38 a 2.600+ Fluxos BPMN / Wasmtime Sem Chaves
+    };
+
+    \draw[arr, <->] (l6.south -| intra.north) -- node[left, font=\scriptsize] {\texttt{l5\_l6.sock} (\texttt{0x06..})} (l5fit.north -| intra.north);
+    \draw[arr, <->] (l6.south -| inter.north) -- node[right, font=\scriptsize] {Somente Escalações de Fronteira} (l5fit.north -| inter.north);
+    \draw[arr, <->] (l5fit.south -| intra.south) -- node[left, font=\scriptsize] {\texttt{l4\_l5.sock} (\texttt{0x05..})} (l4.north -| intra.south);
+    \draw[arr, <->] (l5fit.south -| inter.south) -- node[right, font=\scriptsize] {\texttt{FIB} \& \texttt{Invariants\_BPMN}} (l4.north -| inter.south);
+\end{tikzpicture}%
+}
+\caption{Camada~5 (\texttt{col-kmsd}) governando centenas de fluxos simultâneos intranó e federados através de \texttt{l4\_l5.sock} e \texttt{l5\_l6.sock} por meio de envelopes permanentes de política e tratados ricardianos.}
+\label{fig:preface-l5-hourglass}
+\end{figure}
+
+\section*{Estrutura Deste Volume Complementar e Guia do Repositório}
+
+A \textbf{Parte~I (Capítulos~\ref{ch:l5-bilateral-membrane}--\ref{ch:l5-oasis-council})} desenvolve a
+arquitetura completa de sistemas do \texttt{col-kmsd}: a membrana bilateral de sockets, o isolamento
+do cofre SQLCipher e o fechamento do Sistema~5 do VSM (Capítulo~\ref{ch:l5-bilateral-membrane}); a
+custódia de chaves em hardware \texttt{ATECC608A}, o \texttt{did:peer} pareado, as cerimônias
+\texttt{FROST} e a recuperação social de Shamir (Capítulo~\ref{ch:l5-hardware-custody}); os Anéis
+Concêntricos de Confiança $R_0\text{--}R_6$, o EigenTrust ancorado em ponto fixo, as credenciais em
+conhecimento zero \texttt{BBS+} e as capacidades \texttt{ClaimHandle} de 24~bytes
+(Capítulo~\ref{ch:l5-trust-rings}); os envelopes permanentes de política de ativos, o bicameralismo
+ortogonal e o sorteio VRF para coreografia intranó de alta densidade
+(Capítulo~\ref{ch:l5-intranode-envelopes}); o roteamento \texttt{BPVP} internós, a compilação
+ricardiana \texttt{Treaty\_CID} e a policentricidade tridimensional de Ostrom
+(Capítulo~\ref{ch:l5-bpvp-federation}); os pisos termodinâmicos, os Escudos de Licença-Cuidado
+incomensuráveis e a preempção em 5~níveis (Capítulo~\ref{ch:l5-constitutional-floors}); a privacidade
+de santuário, o \texttt{Protocol of Refusal}, a \texttt{SafeHarborSeverance}, a justiça
+transformativa e a defesa antiautoimune (Capítulo~\ref{ch:l5-sanctuary-justice}); e a revisão completa
+em nível de código dos destaques do Oasis (\texttt{Layer 1b}) e das remediações do Conselho de
+Especialistas (Capítulo~\ref{ch:l5-oasis-council}).
+
+A \textbf{Parte~II (Capítulos~\ref{ch:l5-wave-a}--\ref{ch:l5-wave-f})} sintetiza portões concretos de
+governança em ponto fixo, contratos de socket e progressões de maturidade dos Estágios~1A--3 ao longo
+de todos os \textbf{25 Cenários Soberanos} em seis ondas horizontais: Onda~A (\texttt{Zero, Tau, Sigma}),
+Onda~B (\texttt{Gamma, Alpha, Beta}), Onda~C (\texttt{Delta, Omicron, Kappa, Zeta}), Onda~D
+(\texttt{Eta, Mu, Theta, Nu, Xi}), Onda~E (\texttt{Epsilon, Iota, Lambda, Pi}) e Onda~F
+(\texttt{Chi, Upsilon, Phi, Psi, Rho, Omega}). Convidamos leitoras e leitores a inspecionar o
+repositório vivo ao lado destes capítulos, em especial
+\texttt{src/daemons/col-kmsd/kms\_assimilation.hpp}, \texttt{src/stack/shared\_stack\_runtime.hpp},
+\texttt{core/5\_governance/templates/polycentric\_asset\_policies.json},
+\texttt{verification/test\_eigentrust\_sybil.py} e
+\texttt{verification/test\_layer5\_federated\_routing\_challenge.py}.
