@@ -274,6 +274,46 @@
 }
 ```
 
+### 3.5 Montagem 5: `AgoraOntologicalMorphogenesisMontageV50` & `AgoraOntologicalDeliberationIntent` (*Lente `Agora` Orientada por Ontologias — De uma Rede Espalhada de Guardiões Solo $N=1$ até uma Comunidade Bicameral Plena*)
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "col": "https://w3id.org/collective/v1/",
+    "intentId": "col:intentId",
+    "intentType": "@type",
+    "montageType": "col:montageType",
+    "networkTopologyMode": "col:networkTopologyMode",
+    "ontologyBackedSchemaCid": "col:ontologyBackedSchemaCid",
+    "proposalSemanticDiffCid": "col:proposalSemanticDiffCid",
+    "constitutionalPrecheckPassed": "col:constitutionalPrecheckPassed",
+    "oasisShadowSimulationTicks": "col:oasisShadowSimulationTicks",
+    "polycentricForkFreedomPreserved": "col:polycentricForkFreedomPreserved",
+    "asyncDtnOfflineDeliberationSupported": "col:asyncDtnOfflineDeliberationSupported",
+    "algorithmicOutrageRankingBanned": "col:algorithmicOutrageRankingBanned",
+    "zeroStressCountdownTimersVerified": "col:zeroStressCountdownTimersVerified",
+    "participatingStewardNodesCount": "col:participatingStewardNodesCount",
+    "storageVolumeCm3": "col:storageVolumeCm3",
+    "transportMassMg": "col:transportMassMg"
+  },
+  "intentId": "urn:uuid:2b401019-8c01-4e40-8a11-000100020009",
+  "intentType": "col:AgoraOntologicalDeliberationIntent",
+  "montageType": "AgoraOntologicalMorphogenesisMontageV50",
+  "networkTopologyMode": "DISPERSED_SOLO_STEWARD_MESH",
+  "ontologyBackedSchemaCid": "bafybeiagoraliveontologyv33contextshacl001",
+  "proposalSemanticDiffCid": "bafybeisemanticdiffsolostewardgrainmillcoop09",
+  "constitutionalPrecheckPassed": true,
+  "oasisShadowSimulationTicks": 10000,
+  "polycentricForkFreedomPreserved": true,
+  "asyncDtnOfflineDeliberationSupported": true,
+  "algorithmicOutrageRankingBanned": true,
+  "zeroStressCountdownTimersVerified": true,
+  "participatingStewardNodesCount": 27,
+  "storageVolumeCm3": 1,
+  "transportMassMg": 1
+}
+```
+
 ---
 
 ## 4. Intenções Autopoéticas do Ciclo de Vida do Nó e da Ontologia (`v3.3`)

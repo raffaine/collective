@@ -274,6 +274,46 @@
 }
 ```
 
+### 3.5 Montage 5: `AgoraOntologicalMorphogenesisMontageV50` & `AgoraOntologicalDeliberationIntent` (*Ontology-Driven `Agora` Lens — From a Widespread Network of $N=1$ Solo Stewards to a Full Bicameral Community*)
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "col": "https://w3id.org/collective/v1/",
+    "intentId": "col:intentId",
+    "intentType": "@type",
+    "montageType": "col:montageType",
+    "networkTopologyMode": "col:networkTopologyMode",
+    "ontologyBackedSchemaCid": "col:ontologyBackedSchemaCid",
+    "proposalSemanticDiffCid": "col:proposalSemanticDiffCid",
+    "constitutionalPrecheckPassed": "col:constitutionalPrecheckPassed",
+    "oasisShadowSimulationTicks": "col:oasisShadowSimulationTicks",
+    "polycentricForkFreedomPreserved": "col:polycentricForkFreedomPreserved",
+    "asyncDtnOfflineDeliberationSupported": "col:asyncDtnOfflineDeliberationSupported",
+    "algorithmicOutrageRankingBanned": "col:algorithmicOutrageRankingBanned",
+    "zeroStressCountdownTimersVerified": "col:zeroStressCountdownTimersVerified",
+    "participatingStewardNodesCount": "col:participatingStewardNodesCount",
+    "storageVolumeCm3": "col:storageVolumeCm3",
+    "transportMassMg": "col:transportMassMg"
+  },
+  "intentId": "urn:uuid:2b401019-8c01-4e40-8a11-000100020009",
+  "intentType": "col:AgoraOntologicalDeliberationIntent",
+  "montageType": "AgoraOntologicalMorphogenesisMontageV50",
+  "networkTopologyMode": "DISPERSED_SOLO_STEWARD_MESH",
+  "ontologyBackedSchemaCid": "bafybeiagoraliveontologyv33contextshacl001",
+  "proposalSemanticDiffCid": "bafybeisemanticdiffsolostewardgrainmillcoop09",
+  "constitutionalPrecheckPassed": true,
+  "oasisShadowSimulationTicks": 10000,
+  "polycentricForkFreedomPreserved": true,
+  "asyncDtnOfflineDeliberationSupported": true,
+  "algorithmicOutrageRankingBanned": true,
+  "zeroStressCountdownTimersVerified": true,
+  "participatingStewardNodesCount": 27,
+  "storageVolumeCm3": 1,
+  "transportMassMg": 1
+}
+```
+
 ---
 
 ## 4. Autopoietic Node & Ontological Lifecycle Intents (`v3.3`)

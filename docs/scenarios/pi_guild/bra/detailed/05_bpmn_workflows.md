@@ -108,6 +108,45 @@ flowchart TD
 </bpmn:definitions>
 ```
 
+### 3.4 Montagem 4: `AgoraOntologicalMorphogenesisMontageV50` & `PiOntologicalAgoraDeliberationProcess` (`Agora` Orientada por Ontologias — De Redes Dispersas de Guardiões Solo $N=1$ a Comunidades Bicamerais Plenas)
+
+```mermaid
+flowchart TD
+    Trigger["Origem da Proposta: Pacto de Guardiões Solo N=1 Dispersos, Proposta Comunitária,\nSemantic Diff Ascendente de Substrate Drift L4 ou Calibração N >= 3 do Cenário Iota"]
+    ShaclGate["Pré-Voo Constitucional SHACL Fechado em Tempo Real (LENS-PI-08 Agora)\nComprova Zero Violação de F_eco, B_baseline (10.000 bp), Privacidade R0 & Veto No-Transit"]
+    OasisSim["Prévia Física Inline de 10.000 Ticks no Oasis (Camada 1b, 0x01)\nExibe Lado a Lado Prosa Vernácula <-> Semantic Diff <-> Consequência Metabólica"]
+    AsyncDelib["Deliberação Assíncrona Calma via DTN/Malha (0 Feeds de Indignação | 0 Cronômetros)\nRatificar sob V_i(t) = 1 + R_i(t), Bifurcar Dialeto Local ou Encaminhar ao Cenário Psi"]
+    CompileL4["Compilar Treaty_CID & Context_CID Ratificados para o col-execd na Camada 4\n(Trava de Equilíbrio Dormente Assíntota TeX Pronta para Ontologias Maduras)"]
+
+    Trigger --> ShaclGate --> OasisSim --> AsyncDelib --> CompileL4
+```
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/2010/0524/MODEL"
+                  xmlns:col="https://w3id.org/collective/v1/bpmn#"
+                  id="Definitions_PiOntologicalAgoraDeliberation_v33_BR"
+                  targetNamespace="https://w3id.org/collective/v1/pi/bpmn">
+  <bpmn:process id="PiOntologicalAgoraDeliberationProcess" name="Montagem 4: Deliberação Cívica da Agora Orientada por Ontologias &amp; Morfogênese de Guardiões Solo" isExecutable="true" col:zeroFloatVerified="true">
+    <bpmn:extensionElements>
+      <col:invariants floatAllowed="false" constitutionalPrecheckPassed="true" minOasisShadowSimulationTicks="10000" polycentricForkFreedomPreserved="true" asyncDtnOfflineDeliberationSupported="true" algorithmicOutrageRankingBanned="true" zeroStressCountdownTimersVerified="true" />
+    </bpmn:extensionElements>
+    <bpmn:startEvent id="Start_AgoraProposal" name="Receber AgoraOntologicalDeliberationIntent (Malha Solo N=1 Dispersa ou Comunidade Bicameral)" />
+    <bpmn:serviceTask id="Task_Agora_ShaclPrecheck" name="LENS-PI-08 Agora: Renderizar Semantic Diff JSON-LD/SHACL Vivo &amp; Verificar Pré-Voo Constitucional F_eco + B_baseline" col:daemon="col-commonsd" />
+    <bpmn:serviceTask id="Task_Agora_OasisShadowPreview" name="Oasis Camada 1b (0x01): Reproduzir &gt;=10.000 Ticks &amp; Anexar Prévia Física Determinística" col:daemon="col-curationd" />
+    <bpmn:userTask id="Task_Agora_AsyncCalmDeliberation" name="Deliberação Assíncrona Calma via DTN/Malha: Ratificar sob V_i(t) = 1 + R_i(t), Bifurcar Dialeto Local ou Acionar Mediação Psi" />
+    <bpmn:serviceTask id="Task_Agora_CompileDownward" name="Fixar Context_CID &amp; Treaty_CID nas Três Bibliotecas Soberanas &amp; Compilar Precedente no col-execd Camada 4" col:daemon="col-execd" />
+    <bpmn:endEvent id="End_AgoraMorphogenesisComplete" name="Decisão Ontológica da Agora Compilada com Zero Captura Burocrática &amp; Plena Liberdade de Fork" />
+
+    <bpmn:sequenceFlow id="ag1" sourceRef="Start_AgoraProposal" targetRef="Task_Agora_ShaclPrecheck" />
+    <bpmn:sequenceFlow id="ag2" sourceRef="Task_Agora_ShaclPrecheck" targetRef="Task_Agora_OasisShadowPreview" />
+    <bpmn:sequenceFlow id="ag3" sourceRef="Task_Agora_OasisShadowPreview" targetRef="Task_Agora_AsyncCalmDeliberation" />
+    <bpmn:sequenceFlow id="ag4" sourceRef="Task_Agora_AsyncCalmDeliberation" targetRef="Task_Agora_CompileDownward" />
+    <bpmn:sequenceFlow id="ag5" sourceRef="Task_Agora_CompileDownward" targetRef="End_AgoraMorphogenesisComplete" />
+  </bpmn:process>
+</bpmn:definitions>
+```
+
 ---
 
 ## 4. Fluxo de Trabalho BPMN do Ciclo de Vida Autopoético do Nó (`NodeGenesisIntent` $\to$ `NodeEvolutionIntent` $\to$ `NodeDecommissionIntent`)

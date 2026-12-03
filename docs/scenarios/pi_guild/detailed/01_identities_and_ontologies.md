@@ -303,6 +303,76 @@ col:SarauL7CulturalFirewallShape a sh:NodeShape ;
         sh:minInclusive 1 ;
         sh:minCount 1 ; sh:maxCount 1
     ] .
+
+col:AgoraOntologicalDeliberationShape a sh:NodeShape ;
+    sh:targetClass col:AgoraOntologicalDeliberationIntent ;
+    sh:closed true ;
+    sh:property [
+        sh:path col:intentId ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ; sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path col:networkTopologyMode ;
+        sh:in ( "DISPERSED_SOLO_STEWARD_MESH" "NEIGHBORHOOD_GUILD_POD" "COMMUNITY_BICAMERAL_AGORA" "R5_R6_MACRO_GUILD_CONVOCATION" ) ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Supports collective morphogenesis from a widespread asynchronous network of N=1 solo stewards up to full bicameral community and R5/R6 macro-guild deliberation."
+    ] ;
+    sh:property [
+        sh:path col:ontologyBackedSchemaCid ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Immutable Content-Addressed JSON-LD @context / SHACL shape CID dynamically rendering the Agora proposal surface."
+    ] ;
+    sh:property [
+        sh:path col:proposalSemanticDiffCid ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Canonical Semantic Diff CID linking vernacular prose, SI parameter diffs, and target Layer 4 BPMN/Treaty rules."
+    ] ;
+    sh:property [
+        sh:path col:constitutionalPrecheckPassed ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:message "Every Agora proposal MUST clear real-time SHACL pre-checks proving zero breach of F_eco, B_baseline == 10,000 bp, R0 privacy, No-Transit veto, or N_s > R_i(t) + 2 anti-capture."
+    ] ;
+    sh:property [
+        sh:path col:oasisShadowSimulationTicks ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 10000 ;
+        sh:minCount 1 ; sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path col:polycentricForkFreedomPreserved ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path col:asyncDtnOfflineDeliberationSupported ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path col:algorithmicOutrageRankingBanned ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path col:zeroStressCountdownTimersVerified ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path col:participatingStewardNodesCount ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
+        sh:minCount 1 ; sh:maxCount 1
+    ] .
 ```
 
 ---

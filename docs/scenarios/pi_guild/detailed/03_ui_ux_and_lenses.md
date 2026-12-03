@@ -6,7 +6,7 @@
 
 ---
 
-## 1. Constellation of 7 Sovereign Operational Lenses & Screenless Modalities
+## 1. Constellation of 8 Sovereign Operational Lenses & Screenless Modalities
 
 | Lens ID | Operational Lens Name | Target Node Domain & Persona | Key Constitutional UI/UX & Variety-Attenuation Guarantee |
 | :--- | :--- | :--- | :--- |
@@ -17,6 +17,7 @@
 | **`LENS-PI-05`** | **Stage II Right-to-Repair Hybrid Retrofit Kit & Open-Source Franchise Forge** | Domain B (`PiEphemeralSwarmAndStage2RetrofitForgeNode`) — Electronics & Mechanical Engineers | Designs and packages open-hardware RISC-V sensor/actuator retrofit kits (`Stage2RetrofitKitAndFranchiseLotV50`: `storageVolumeCm3`, `transportMassMg`, `franchiseRoyaltyAndRentBp == 0`). |
 | **`LENS-PI-06`** | **Pathway 4 Visiting Co-op Delegate & Open-Source Franchise Kiosk (`R0_GUEST`)** | Domain A & B — External Worker-Co-op Visitors & Artisans | Zero-login e-ink terminal issuing `AnonymousGuildAgoraAndRetrofitDiscoveryPassV50` to export zero-rent guild constitutions and Stage II Right-to-Repair PCB schematics from tick zero. |
 | **`LENS-PI-07`** | **`Sarau` (*Planetary $R_6$ Music Guild & Artist Production Lens*, Feeding `Scenario Lambda` `Jukebox`)** | Domain A & B (`pi:sarau`, `lambda:craft`, `zero:daw`) — Musicians, Composers, Sound Engineers & Luthiers | Surfaces blinded $k \ge 5$ societal resonance & cultural `MeshGrowthBeacon` invitations, books `Scenario Lambda` opt-in studios & instruments, hosts Git-like lossless multitrack stem collaboration repos (`SarauStemCollaborationRepoV50`), publishes straight to **`Jukebox`** (`0 bp` rent), and renders the **5-Barrier Anti-Metabolic-Corruption L7 Firewall Read-Back** (`SarauL7CulturalFirewallIntent`, `l7DrmAndTelemetryStrippedVerified == true`). |
+| **`LENS-PI-08`** | **`Agora` (*The Ontology-Driven Civic Deliberation & Morphogenesis Lens* — `/l6/pi/agora`)** | Domain A & B (`pi:agora`, `gov:deliberate`, `gov:ratify`) — All Community Members & Widespread $N=1$ Solo-Steward Networks | Dynamically renders proposals, Layer 4 *Substrate Drift* Semantic Diffs, `Scenario Iota` $N \ge 3$ updates, and dispersed solo-steward mutual-aid pacts directly from live W3C JSON-LD / `SHACL` graphs (`AgoraOntologicalDeliberationIntent`: real-time $F_{\mathrm{eco}} + B_{\mathrm{baseline}}$ pre-checks, 10,000-tick `Oasis` consequence preview, calm `DTN` async deliberation, `0` outrage algorithms, `0` stress timers, polycentric fork freedom, and 1-tap `Scenario Psi` mediation). |
 
 ---
 
@@ -125,5 +126,30 @@ All wire payloads remain strictly 64-bit integer SI / basis-point (`bp`) units (
 |  [3] Metabolic Airgap      : 0 L7 Fiat -> BCC/R_i | Direct to Tau R0 Vault   |
 |  [4] Anti-Vanity Diode     : 0 External Stream Counts / Viral Charts Imported|
 |  [5] Local Commons Cap     : L7 Commercial Studio Use = 1,500 bp (<= 2,000)  |
++------------------------------------------------------------------------------+
+```
+
+### 3.6 `LENS-PI-08`: `Agora` (*The Ontology-Driven Civic Deliberation & Morphogenesis Lens* — `/l6/pi/agora`)
+```text
++------------------------------------------------------------------------------+
+| [LENS-PI-08] AGORA — ONTOLOGY-DRIVEN CIVIC DELIBERATION & MORPHOGENESIS      |
+| Mode: [DISPERSED_SOLO_STEWARD_MESH (27 N=1 Nodes)] | [COMMUNITY_BICAMERAL]   |
+| Voice: V_i(t) = 1 + R_i(t) (Anti-Capture N_s > R_i + 2) | 0 Outrage Feeds    |
++------------------------------------------------------------------------------+
+| ACTIVE ONTOLOGICAL PROPOSAL (Dynamically Rendered from Live JSON-LD / SHACL):|
+|  • Source  : Upward L4 Substrate Drift / Iota N>=3 Update / Steward Proposal |
+|  • Topic   : Shared Stone Grain Mill & Harvest Work-Bee Pact (Valley West)   |
+|  • Schema  : bafybeiagoraliveontologyv33contextshacl001 (Zero Hardcoded UI)  |
++------------------------------------------------------------------------------+
+| [1. VERNACULAR PROSE]     | [2. LIVE SEMANTIC DIFF]   | [3. OASIS 10k PROOF] |
+| "27 solo homesteads pool  | + millHoursSoloCap: 240m  | Peak Load: 3.1 kW OK |
+|  stone-mill access & auto | + autoDissolveSwarm: true | F_eco Reserve: 100%  |
+|  dissolving harvest bee"  | + bccNetSumUj: 0          | B_baseline: 10,000bp |
++------------------------------------------------------------------------------+
+| REAL-TIME CONSTITUTIONAL PRE-FLIGHT (Closed SHACL Verification):             |
+|  [PASS] F_eco & B_baseline Intact | [PASS] R0 Privacy | [PASS] No-Transit OK |
+|  [INFO] TeX Asymptote Lock: OFF   | [SYNC] Async DTN Offline Ready (LoRa/LAN)|
++------------------------------------------------------------------------------+
+| [ Endorse / Co-Sign ] [ Propose Semantic Diff ] [ Fork Local Dialect ] [ Psi]|
 +------------------------------------------------------------------------------+
 ```

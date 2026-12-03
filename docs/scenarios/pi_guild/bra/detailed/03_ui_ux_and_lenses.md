@@ -6,7 +6,7 @@
 
 ---
 
-## 1. Constelação de 7 Lentes Operacionais Soberanas e Modalidades Sem Tela
+## 1. Constelação de 8 Lentes Operacionais Soberanas e Modalidades Sem Tela
 
 | ID da Lente | Nome da Lente Operacional | Domínio de Nó Alvo e Persona | Garantia Constitucional de UI/UX e Atenuação de Variedade |
 | :--- | :--- | :--- | :--- |
@@ -17,6 +17,7 @@
 | **`LENS-PI-05`** | **Forja de Kits Híbridos de Retrofit Direito-ao-Reparo de Estágio II e Franquias de Código Aberto** | Domínio B (`PiEphemeralSwarmAndStage2RetrofitForgeNode`) — Engenheiros Eletrônicos e Mecânicos | Projeta e empacota kits open-hardware RISC-V de sensores/atuadores (`Stage2RetrofitKitAndFranchiseLotV50`: `storageVolumeCm3`, `transportMassMg`, `franchiseRoyaltyAndRentBp == 0`). |
 | **`LENS-PI-06`** | **Quiosque da Via 4 para Delegados Cooperativos Visitantes e Franquias Abertas (`R0_GUEST`)** | Domínio A e B — Visitantes de Cooperativas de Trabalho e Artesãos | Terminal e-ink sem login emitindo `AnonymousGuildAgoraAndRetrofitDiscoveryPassV50` para exportar constituições de guilda com zero aluguel e esquemáticos de PCBs de Estágio II desde o tick zero. |
 | **`LENS-PI-07`** | **`Sarau` (*Guilda Planetária $R_6$ de Música & Lente de Produção do Artista*, Alimentando o `Jukebox` do `Cenário Lambda`)** | Domínio A e B (`pi:sarau`, `lambda:craft`, `zero:daw`) — Músicos, Compositores, Engenheiros de Som e Luthiers | Exibe ressonância social cega ($k \ge 5$) e convites culturais `MeshGrowthBeacon`, reserva estúdios opt-in e instrumentos do `Cenário Lambda`, hospeda repositórios abertos de pistas multicanal (`SarauStemCollaborationRepoV50`), publica direto no **`Jukebox`** (`0 bp` aluguel) e renderiza a **Leitura Determinística do Firewall L7 Anti-Corrupção Metabólica em 5 Barreiras** (`SarauL7CulturalFirewallIntent`, `l7DrmAndTelemetryStrippedVerified == true`). |
+| **`LENS-PI-08`** | **`Agora` (*A Lente Cívica de Deliberação & Morfogênese Orientada por Ontologias* — `/l6/pi/agora`)** | Domínio A e B (`pi:agora`, `gov:deliberate`, `gov:ratify`) — Todos os Membros da Comunidade & Redes Espalhadas de Guardiões Solo $N=1$ | Renderiza dinamicamente propostas, *Semantic Diffs* de *Substrate Drift* da Camada 4, atualizações $N \ge 3$ do `Cenário Iota` e pactos de ajuda mútua de guardiões solo diretamente dos grafos vivos W3C JSON-LD / `SHACL` (`AgoraOntologicalDeliberationIntent`: pré-checagem $F_{\mathrm{eco}} + B_{\mathrm{baseline}}$, prévia de 10.000 ticks no `Oasis`, deliberação assíncrona calma via `DTN`, `0` algoritmos de indignação, `0` cronômetros de estresse, liberdade policêntrica de *fork* e mediação `Cenário Psi` em 1 toque). |
 
 ---
 
@@ -125,5 +126,30 @@ Todos os payloads de fio permanecem estritamente em unidades SI inteiras de 64 b
 |  [3] Isolamento Metabólico : 0 Fiat L7 -> BCC/R_i | Direto ao Cofre R0 Tau   |
 |  [4] Diodo Anti-Vaidade    : 0 Plays Externos / Paradas Virais Importadas    |
 |  [5] Teto de Estúdio Local : Uso Comercial L7 = 1.500 bp (<= 2.000 bp / 20%) |
++------------------------------------------------------------------------------+
+```
+
+### 3.6 `LENS-PI-08`: `Agora` (*A Lente Cívica de Deliberação & Morfogênese Orientada por Ontologias* — `/l6/pi/agora`)
+```text
++------------------------------------------------------------------------------+
+| [LENS-PI-08] AGORA — DELIBERAÇÃO CÍVICA & MORFOGÊNESE ORIENTADA A ONTOLOGIAS |
+| Modo: [DISPERSED_SOLO_STEWARD_MESH (27 Nós N=1)] | [COMMUNITY_BICAMERAL]     |
+| Voz: V_i(t) = 1 + R_i(t) (Anticaptura N_s > R_i + 2) | 0 Feeds de Indignação |
++------------------------------------------------------------------------------+
+| PROPOSTA ONTOLÓGICA ATIVA (Renderizada Dinamicamente via JSON-LD / SHACL):   |
+|  • Origem  : Substrate Drift L4 / Atualização Iota N>=3 / Proposta de Guard. |
+|  • Tema    : Moinho de Pedra Compartilhado & Mutirão da Colheita (Vale Oeste)|
+|  • Esquema : bafybeiagoraliveontologyv33contextshacl001 (0 UI Fixa em Código)|
++------------------------------------------------------------------------------+
+| [1. PROSA VERNÁCULA]      | [2. SEMANTIC DIFF VIVO]   | [3. PROVA OASIS 10k] |
+| "27 sítios solo partilham | + millHoursSoloCap: 240m  | Pico Carga: 3,1kW OK |
+|  moinho de pedra e mutirão| + autoDissolveSwarm: true | Reserva F_eco: 100%  |
+|  autodissolúvel colheita" | + bccNetSumUj: 0          | B_baseline: 10.000bp |
++------------------------------------------------------------------------------+
+| PRÉ-VOO CONSTITUCIONAL EM TEMPO REAL (Verificação SHACL Fechada):            |
+|  [OK] F_eco & B_baseline Intactos | [OK] Privacidade R0 | [OK] No-Transit OK |
+|  [INFO] Trava Assíntota TeX: OFF  | [SYNC] DTN Assíncrono Offline (LoRa/LAN) |
++------------------------------------------------------------------------------+
+| [ Apoiar / Co-Assinar ] [ Propor Semantic Diff ] [ Fork Local ] [ Mediar Psi]|
 +------------------------------------------------------------------------------+
 ```
