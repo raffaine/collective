@@ -1,0 +1,179 @@
+# Module 01 : Identités, ontologies et cycle de vie opérationnel des ontologies — Scénario Iota (`SCN-IOTA-EPISTEMIC`)
+
+* **Scénario :** Scénario Iota — Science ouverte épistémique, réplication métrologique $N \ge 3$ et communs d'Alexandrie (`SCN-IOTA-EPISTEMIC`)
+* **Index détaillé principal :** [./README.md](./README.md)
+* **Version anglaise :** [../../detailed/01_identities_and_ontologies.md](../../detailed/01_identities_and_ontologies.md)
+* **Édition Brésil (PT-BR) :** [../../bra/detailed/01_identities_and_ontologies.md](../../bra/detailed/01_identities_and_ontologies.md)
+
+---
+
+## 1. Identités de nœuds souverains à deux domaines et passes de sanctuaire Voie 4
+
+Le Scénario Iota sépare l'étalonnage métrologique isolé des vibrations, les expériences de laboratoire humide préenregistrées et la canonisation multi-nœuds $N \ge 3$ des paramètres ontologiques de la bibliothèque maillée hors ligne d'Alexandrie, des Cercles d'investigation socratiques privés en $R_0$ et de l'atelier de reliure sur papier de chiffons 300 ans au moyen de deux classes distinctes de nœuds souverains de Couche 6 sur `col-commonsd` :
+
+| Classe ontologique / Identité | Domaine et portée d'anneau | Responsabilités constitutionnelles et physiques fondamentales |
+| :--- | :--- | :--- |
+| **`IotaEpistemicMetrologyAndReplicationNode`** | **Domaine A** (`R1_STEWARD` .. `R5_PLANETARY`) | Exploite la chambre de référence métrologique isolée des vibrations (`instrumentCalibrationDriftMaxBp <= 50` / porte de $0,5\,\%$ en cascade depuis les étalons primaires `CNRC` / `BNQ`), les cahiers de laboratoire épistémiques préenregistrés (`EpistemicResearchAndCurriculumIntent`), la vérification de réplication multi-nœuds $N \ge 3$ (`ReplicationDatasetAttestation`, `independentReplicationNodeCountN >= 3`) avec visibilité rigoureusement égale à $100\,\%$ pour les résultats nuls et négatifs (`nullResultPublicationParityVerified == true`), les mises à jour ontologiques auto-étalonnées (`OntologicalParameterCalibrationProposal`) dans les **Trois Bibliothèques Souveraines**, et le **Protocole strict de refus en biosécurité et usage dual**. |
+| **`IotaAlexandriaCommonsAndRagBinderyNode`** | **Domaine B** (`R0_SELF` .. `R4_BIOREGION`) | Maintient les **Communs d'Alexandrie** hors ligne adressés par contenu (fragments `IPFS`/`IPLD` incluant `Érudit`, `BAnQ`, `IRDA`, `OURANOS`, `arXiv` et `PubMed Central`, synchronisés par fibre noire `Scénario Beta` et cartouches NVMe en triporteur d'hiver), le tuteur socratique local à poids ouverts garantissant la confidentialité des questions en $R_0$ (`studentQueryR0PrivateVerified == true`), les Cercles d'investigation multi-âges sans notes punitives (`Scénario Delta` $\to$ `Iota` $\to$ `Kappa` $\to$ `Phi` avec bacs à sable 3D `Oasis`), et la **Papeterie et reliure d'archive sur papier de chiffons 300 ans** (`AlexandriaArchivalPrintIntent`, défibrant les chiffons de lin, chanvre du Québec et coton en fin de vie du `Scénario Nu` avec chaux alcaline du `Scénario Theta` entre `7 500` et `8 500 mpH`). |
+| **`AnonymousAlexandriaAndMetrologySanctuaryPassV50`** | **Sanctuaire Voie 4** (`R0_GUEST`, zéro surveillance) | Accorde aux voisins, étudiants, producteurs agricoles et enseignants externes un accès anonyme immédiat dès le tick zéro : (a) consultation et impression libre sur papier de chiffons depuis la bibliothèque hors ligne d'Alexandrie sans aucun mur payant, (b) étalonnage en 10 minutes de leurs propres pH-mètres, thermomètres et balances contre les étalons secondaires $\le 50\,\mathrm{bp}$, et (c) analyses citoyennes d'eau et de sol (`AnonymousAppetiteLeaseV50`, `CCI-2`). |
+| **`MetrologyStandardAndArchivalBookStockLotV50`** | **Lot physique de stock** (`R1` .. `R4`) | Suit chaque jeu d'étalons de travail secondaires étalonnés (masses-étalons, sondes PT100 de référence, solutions tampons), caisse de verrerie borosilicate `3,3` du `Scénario Theta`, rame de papier de chiffons sans acide 300 ans, lot de manuels reliés et cartouche NVMe *sneakernet* DTN avec les entiers 64 bits explicites **`storageVolumeCm3`**, **`transportMassMg`** et **`instrumentCalibrationDriftMaxBp`**. |
+| **`MultiNodeReplicationToOntologyCalibrationMontageV50`** | **Montage trans-scénarios 1** (`Eta`, `Gamma`, `Theta`, `Chi` $\leftrightarrow$ `Iota` Domaine A $\leftrightarrow$ `Épsilon`, `Zero`, `Ômega`) | Orchestre les essais empiriques préenregistrés à travers `Eta`/`Gamma`/`Theta`/`Chi` $\to$ porte d'étalonnage métrologique $\le 50\,\mathrm{bp}$ dans `IotaEpistemicMetrologyAndReplicationNode` $\to$ réplication sur $N \ge 3$ nœuds indépendants et simulation informatique sur les bâtis refroidis par liquide du `Scénario Épsilon` (`storageVolumeCm3`, `transportMassMg`) $\to$ met à jour les **Trois Bibliothèques Souveraines** (`OntologicalParameterCalibrationProposal`) et diffuse l'**État de la technique défensif** horodaté (`Phare Planétaire` / `OPIC`). |
+| **`AlexandriaRagPaperBinderyAndInquiryMontageV50`** | **Montage trans-scénarios 2** (`Nu`, `Theta`, `Eta` $\leftrightarrow$ `Iota` Domaine B $\leftrightarrow$ `Beta`, `Delta`, `Kappa`, `Lambda`, `Phi`) | Orchestre les chiffons naturels de lin, chanvre et coton en fin de vie du `Scénario Nu` + tampon de chaux alcaline du `Scénario Theta` + encollage à la colophane du `Scénario Eta` $\to$ défibrage en pile hollandaise, impression à l'encre végétale et reliure cousue Smyth dans `IotaAlexandriaCommonsAndRagBinderyNode` (`storageVolumeCm3`, `transportMassMg`) $\to$ distribue manuels de terrain 300 ans, partitions musicales du `Scénario Lambda` et lecteurs NVMe `IPFS`/`IPLD` via `Scénario Beta` aux Cercles d'investigation multi-âges (`Delta` $\to$ `Iota` $\to$ `Kappa` $\to$ `Phi`). |
+
+---
+
+## 2. Formes canoniques W3C `SHACL` et contraintes SI entières 64 bits
+
+Toutes les charges utiles ingérées par `col-commonsd` pour `IotaEpistemicMetrologyAndReplicationNode` et `IotaAlexandriaCommonsAndRagBinderyNode` sont validées selon des formes W3C `SHACL` fermées (`@vocab: null`, `sh:closed true`) :
+
+```turtle
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix col: <https://w3id.org/collective/v1/> .
+
+col:EpistemicReplicationAndAlexandriaShape
+    a sh:NodeShape ;
+    sh:targetClass col:OntologicalParameterCalibrationProposal ;
+    sh:closed true ;
+    sh:property [
+        sh:path col:intentId ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:nodeClass ;
+        sh:in ( "IotaEpistemicMetrologyAndReplicationNode" "IotaAlexandriaCommonsAndRagBinderyNode" ) ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:preRegisteredHypothesisHash ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:instrumentCalibrationDriftMaxBp ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 0 ;
+        sh:maxInclusive 50 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:independentReplicationNodeCountN ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 3 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:nullResultPublicationParityVerified ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:dualUsePathogenOrWeaponVetoActive ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:studentQueryR0PrivateVerified ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:archivalPaperLongevityMinYears ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 300 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:paperPhMpH ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 7500 ;
+        sh:maxInclusive 8500 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:storageVolumeCm3 ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:transportMassMg ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] .
+
+col:AlmanacEpistemicSyncProjectionShape
+    a sh:NodeShape ;
+    sh:targetClass col:AlmanacLivingNetworkSyncIntent ;
+    sh:closed true ;
+    sh:property [
+        sh:path col:epistemicProtocolSyncBp ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 0 ; sh:maxInclusive 10000 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:skillNetworkSyncBp ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 0 ; sh:maxInclusive 10000 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:laborNetworkSyncBp ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 0 ; sh:maxInclusive 10000 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:studentQueryR0PrivateVerified ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:innerEyeProjectionReadOnlyVerified ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:zeroCoerciveLaborScoringVerified ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] .
+```
+
+### Invariants constitutionnels inter-propriétés `SHACL-SPARQL`
+1. **Porte d'étalonnage métrologique $\le 50\,\mathrm{bp}$ (`ERR_METROLOGY_DRIFT_EXCEEDS_50BP`) :** Toute `ReplicationDatasetAttestation` ou `OntologicalParameterCalibrationProposal` présentant `instrumentCalibrationDriftMaxBp > 50` ($> 0,5\,\%$ de dérive) est rejetée dès l'ingestion en Couche 6 et déclenche automatiquement une tâche d'étalonnage.
+2. **Réplication $N \ge 3$ et parité de $100\,\%$ pour les résultats nuls (`ERR_INSUFFICIENT_REPLICATION_NODES`) :** Les constantes ontologiques partagées dans les **Trois Bibliothèques Souveraines** ne peuvent être mises à jour que si `independentReplicationNodeCountN >= 3` et `nullResultPublicationParityVerified == true`.
+3. **Protocole strict de refus en biosécurité et usage dual (`ERR_DUAL_USE_BIOSAFETY_VETO`) :** Tout protocole où `dualUsePathogenOrWeaponVetoActive == false` (gain de fonction sur pathogènes, forçage génétique écologique, chimie militarisable) est bloqué de façon permanente en matériel et en `SHACL`.
+
+---
+
+## 3. Cycle de vie opérationnel en six étapes des intentions sémantiques, significations et ontologies (`OntologyLifecycleIntent`)
+
+Le Scénario Iota est le **point d'ancrage gardien de la fédération** pour le cycle de vie opérationnel des ontologies en 6 étapes qui complète les preuves mathématiques statiques du Volume compagnon de Couche 6 ([doc/book_layer6/chapters/02_uniform_semantic_foundation.tex](../../../../../doc/book_layer6/chapters/02_uniform_semantic_foundation.tex)) :
+
+```mermaid
+flowchart LR
+    S1["Étape 1 : Émergence vernaculaire dans G_dialect^(k)\n(ex. 'essai biochar boréal répliqué', 'papier de chiffons 300 ans', 'résultat nul canonisé')"]
+    S2["Étape 2 : Foncteur de localisation SI de bordure et liaison QUDT/SHACL\n(mK, mpH, mg, mm, cm3, ms, bp <= 50 ; storageVolumeCm3 et transportMassMg)"]
+    S3["Étape 3 : @vocab:null, zéro flottant, RDFC v1.0 et canari Oasis 10 000 ticks\n(Test cascade L4 à 3 niveaux avec dérive capteur 65 bp et réplication nulle N=3)"]
+    S4["Étape 4 : Ratification groupe de travail V_i(t) = 1 + R_i(t)\n& épinglage hors ligne Context_CID dans les Trois Bibliothèques Souveraines"]
+    S5["Étape 5 : Compilation descendante, Équilibre dormant (Asymptote TeX)\n& décompilation ascendante Semantic Diff par Dérive de substrat"]
+    S6["Étape 6 : Classement thermodynamique stigmergique\n& alias @context rétrocompatibles"]
+    S1 --> S2 --> S3 --> S4 --> S5 --> S6
+```
+
+1. **Étape 1 — Émergence vernaculaire dans le graphe dialectal local ($G_{\mathrm{dialect}}^{(k)}$) :** Les scientifiques citoyens, animateurs de cercles et relieurs proposent des termes vernaculaires locaux — tels que *« essai apparié de biochar nordique avec résultat nul »*, *« étalon secondaire CNRC de pH »* ou *« cahier de terrain cousu en papier de chiffons de lin »* — dans le graphe dialectal local du nœud.
+2. **Étape 2 — Foncteur de localisation SI de bordure et liaison QUDT entier 64 bits / W3C `SHACL` :** Traduit les unités scientifiques usuelles (valeurs $p$ flottantes, pourcentages d'erreur décimaux, pH décimal, grammage papier $\mathrm{g/m^2}$) en propriétés SI entières 64 bits canoniques (`instrumentCalibrationDriftMaxBp` en `bp`, `replicationPValueBp` en `bp`, `paperPhMpH` en `mpH`, `storageVolumeCm3`, `transportMassMg`).
+3. **Étape 3 — Fermeture `@vocab: null`, preuve zéro flottant, isomorphisme RDFC v1.0 et canari Oasis de 10 000 ticks :** Les schémas candidats subissent la canonisation déterministe RDFC v1.0 (`floats == []`) et une **simulation Oasis (`Couche 1b`, `0x01`) sur 10 000 ticks** éprouvant la **Cascade BPMN Couche 4 à 3 niveaux** face à une dérive simulée de `65 bp` sur un spectromètre et à des cohortes de réplication à résultat négatif $N = 3$.
+4. **Étape 4 — Ratification par groupe de travail sous $V_i(t) = 1 + R_i(t)$ et épinglage hors ligne de `Context_CID` :** La Guilde biorégionale d'épistémologie et de métrologie ratifie le schéma selon $V_i(t) = 1 + R_i(t)$ (imposant $N_s > R_i(t) + 2$), épinglant l'empreinte immuable `Context_CID` dans les **Trois Bibliothèques Souveraines** pour une vérification $100\,\%$ hors ligne.
+5. **Étape 5 — Compilation descendante, Équilibre dormant (« L'Asymptote $\TeX$ ») et décompilation ascendante par Dérive de substrat :** Les ontologies ratifiées se compilent en gardes BPMN de Couche 4 et en constantes $\lambda_{\mathrm{ERC}}$ de Couche 3. Les ontologies physiques et mathématiques matures entrent en **Équilibre dormant (« L'Asymptote $\TeX$ »)** — demeurant $100\,\%$ protégées par le socle civique $B = 1$ même après des décennies sans modification ($\dot{r}_i(\tau) \to 0$) — jusqu'à ce qu'une **Dérive de substrat** empirique ($N \ge 3$ nœuds mesurant une constante microclimatique ou matérielle modifiée) déclenche une proposition ascendante de **Diff sémantique** décompilée en Couche 6.
+6. **Étape 6 — Classement thermodynamique stigmergique et alias `@context` non destructifs :** Les protocoles et jeux de données répliqués (positifs comme nuls) remontent par stigmergie dans le catalogue d'Alexandrie selon le nombre de réplications empiriques et les gains thermodynamiques, tandis que les anciens noms de propriétés demeurent résolvables à perpétuité par alias `@context`.

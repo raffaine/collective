@@ -1,0 +1,69 @@
+% =========================================================================
+% === Contracapa (Posicionamento Absoluto) ===
+% =========================================================================
+\newpage
+\thispagestyle{empty}
+\mbox{} % Ensure the page exists
+
+% 1. Place the Background Image
+\AddToShipoutPictureBG*{
+    \AtPageLowerLeft{
+        \includegraphics[width=\paperwidth, height=\paperheight]{../../book_fault_tolerance/backcover.png}
+    }
+}
+
+% 2. Place the Text Overlay
+\AddToShipoutPictureFG*{
+    \AtPageLowerLeft{
+        % Nudged to 0.15\paperheight and using [b] for bottom-anchor to keep it from climbing
+        \put(\LenToUnit{0.1\paperwidth},\LenToUnit{0.15\paperheight}){
+            \begin{minipage}[b][0.7\paperheight][c]{0.8\paperwidth}
+                \color{signalGold}\setstretch{1.2}\headerfont
+
+                \begin{center}
+                    \fontsize{18}{22}\selectfont\textbf{A BESTA ESTÁ MORRENDO} \\
+                    \fontsize{18}{22}\selectfont\textbf{A TERRA VOLTA A RESPIRAR}
+                \end{center}
+                
+                \vspace{4ex}
+
+                \fontsize{10.5}{13}\selectfont
+                O mundo legado da coerção monetária, da escassez artificial e da violência burocrática está desmoronando sob o próprio peso termodinâmico. Das cinzas do velho Estado-nação, ergue-se uma vasta Comunidade Biorregional Policêntrica.
+                
+                \vspace{2ex}
+                Elara e Silas são guardiões da Fundição, coração pulsante de aço e fogo dentro de uma malha descentralizada de auxílio mútuo. Mas quando a besta agonizante do sistema legado investe para retomar seu território perdido por meio de bloqueios, advogados e tropa de choque, começa o verdadeiro teste dessa sociedade.
+                
+                \vspace{2ex}
+                Eles precisam defender a realidade física da terra, da água e da oficina contra a papelada sufocante da ordem antiga, apoiando-se na confiança radical e na justiça restaurativa da Pilha Soberana para segurar a linha. Eles não serão quebrados. Estão construindo uma civilização projetada com \textbf{Tolerância a Falhas}.
+                
+                \vspace{4ex}
+
+                \begin{center}
+                    \begin{tikzpicture}
+                        \node[draw=collectiveBlue, fill=blue!5, rounded corners, inner sep=10pt, text width=0.6\paperwidth, align=left] 
+                        {\monofont\footnotesize\color{collectiveBlue} 
+                            STATUS: DESACOPLAMENTO TERMINAL \\
+                            AÇÃO: ROMPER LAÇOS LEGADOS \\
+                            PROTOCOLO: INVIOLABILIDADE DOS PISOS LOCAIS
+                        };
+                    \end{tikzpicture}
+                \end{center}
+                
+                \vspace{4ex}
+
+                \begin{center}
+                    \fontsize{11}{14}\selectfont\textbf{Um épico solarpunk visceral, de barro sob as unhas.} \\
+                    \fontsize{11}{14}\selectfont\textbf{A continuação de \textit{System Call}.}
+                \end{center}
+
+                \vspace{8ex}
+
+                \begin{center}
+                    \fontsize{10}{12}\selectfont
+                    J.C. NOVAIS RAFFAINE \\ \url{github.com/raffaine/collective}
+                \end{center}
+            \end{minipage}
+        }
+    }
+}
+\newpage

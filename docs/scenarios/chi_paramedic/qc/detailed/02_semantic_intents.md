@@ -1,0 +1,252 @@
+# Module 02 : Intentions sémantiques canoniques Couche 6 et charges JSON-LD sans flottant — Scénario Chi (`SCN-CHI-PARAMEDIC`)
+
+* **Scénario :** Scénario Chi — Triage clinique Zéro-LLM, soins primaires et pharmacopée ouverte (`SCN-CHI-PARAMEDIC`)
+* **Index détaillé maître :** [./README.md](./README.md)
+* **Version anglaise :** [../../detailed/02_semantic_intents.md](../../detailed/02_semantic_intents.md)
+* **Édition brésilienne (`PT-BR`) :** [../../bra/detailed/02_semantic_intents.md](../../bra/detailed/02_semantic_intents.md)
+
+---
+
+## 1. Intentions opérationnelles du Domaine A (`ChiZeroLlmTraumaPrimaryAndPeerRespiteClinicNode`)
+
+### 1.1 `EmergencyTraumaDispatchIntent` (Alerte Classe 1 Zéro-LLM `< 500 ms` et arrivée `< 180 s`)
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "col": "https://w3id.org/collective/v1/",
+    "intentId": "col:intentId",
+    "intentType": "@type",
+    "targetNodeDid": "col:targetNodeDid",
+    "nodeDomainArchetype": "col:nodeDomainArchetype",
+    "triggerHardwareSource": "col:triggerHardwareSource",
+    "zeroLlmDeterministicTriageVerified": "col:zeroLlmDeterministicTriageVerified",
+    "traumaPagerAlertMaxLatencyMs": "col:traumaPagerAlertMaxLatencyMs",
+    "bedsideArrivalElapsedSec": "col:bedsideArrivalElapsedSec",
+    "fastPathPriorityPreemptionLevel": "col:fastPathPriorityPreemptionLevel",
+    "domesticCareTokenMinting": "col:domesticCareTokenMinting"
+  },
+  "intentId": "urn:uuid:3c501011-9d01-4f50-9b11-000100020001",
+  "intentType": "col:EmergencyTraumaDispatchIntent",
+  "targetNodeDid": "did:col:chi:clinique-pointe-st-charles-01",
+  "nodeDomainArchetype": "col:ChiZeroLlmTraumaPrimaryAndPeerRespiteClinicNode",
+  "triggerHardwareSource": "RED_WALL_PULL_CORD_AND_PHI_60GHZ_MMWAVE_FALL_RADAR",
+  "zeroLlmDeterministicTriageVerified": true,
+  "traumaPagerAlertMaxLatencyMs": 310,
+  "bedsideArrivalElapsedSec": 142,
+  "fastPathPriorityPreemptionLevel": 999,
+  "domesticCareTokenMinting": 0
+}
+```
+
+### 1.2 `ClinicalAndPharmacopoeiaIntent`, `NonCustodialClinicalPocketDriveHandoverIntent` et `TertiaryHospitalEscalationPacket` (Remise non custodiale sur clé $R_0$, droit de détruire ses données et transfert `HL7/FHIR` vers `Urgences-santé` / `CHUM`)
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "col": "https://w3id.org/collective/v1/",
+    "intentId": "col:intentId",
+    "intentType": "@type",
+    "targetNodeDid": "col:targetNodeDid",
+    "clinicalModality": "col:clinicalModality",
+    "r0ClinicalEnclaveEncryptedVerified": "col:r0ClinicalEnclaveEncryptedVerified",
+    "clinicCustodyOfPersonalMedicalDataForbidden": "col:clinicCustodyOfPersonalMedicalDataForbidden",
+    "localFirstPersonalDrivePrimaryCustodyVerified": "col:localFirstPersonalDrivePrimaryCustodyVerified",
+    "selectiveR0AssetIntegrationUserControlled": "col:selectiveR0AssetIntegrationUserControlled",
+    "rightToDestroyPersonalDataGuaranteed": "col:rightToDestroyPersonalDataGuaranteed",
+    "aggregatedDepersonalizedMedicalInsightRetained": "col:aggregatedDepersonalizedMedicalInsightRetained",
+    "nonCarceralPeerRespiteZeroPoliceVerified": "col:nonCarceralPeerRespiteZeroPoliceVerified",
+    "lambdaPreventiveSomaticResilienceLinked": "col:lambdaPreventiveSomaticResilienceLinked",
+    "omicronChosenKinFhirPacketCid": "col:omicronChosenKinFhirPacketCid",
+    "domesticCareTokenMinting": "col:domesticCareTokenMinting"
+  },
+  "intentId": "urn:uuid:3c501012-9d01-4f50-9b11-000100020002",
+  "intentType": [
+    "col:ClinicalAndPharmacopoeiaIntent",
+    "col:NonCustodialClinicalPocketDriveHandoverIntent",
+    "col:LocalFirstR0PersonalPocketDriveV50"
+  ],
+  "targetNodeDid": "did:col:chi:clinique-pointe-st-charles-01",
+  "clinicalModality": "PRIMARY_PREVENTIVE_DENTAL_MIDWIFERY_AND_NON_CARCERAL_PEER_RESPITE",
+  "r0ClinicalEnclaveEncryptedVerified": true,
+  "clinicCustodyOfPersonalMedicalDataForbidden": true,
+  "localFirstPersonalDrivePrimaryCustodyVerified": true,
+  "selectiveR0AssetIntegrationUserControlled": true,
+  "rightToDestroyPersonalDataGuaranteed": true,
+  "aggregatedDepersonalizedMedicalInsightRetained": true,
+  "nonCarceralPeerRespiteZeroPoliceVerified": true,
+  "lambdaPreventiveSomaticResilienceLinked": true,
+  "omicronChosenKinFhirPacketCid": "bafybeichiomicronfhirhandoffurgencessantemtl",
+  "domesticCareTokenMinting": 0
+}
+```
+
+### 1.3 `HolisticAndRehabilitativeTherapyIntent` et `CommunalHealthAndHygieneNeedSignalIntent` (`AnonymousCareAndHygieneAppetiteLeaseV50` — Captation aveugle $k \ge 5$)
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "col": "https://w3id.org/collective/v1/",
+    "intentId": "col:intentId",
+    "intentType": "@type",
+    "targetNodeDid": "col:targetNodeDid",
+    "depersonalizedCareTherapyOrHygieneVector": "col:depersonalizedCareTherapyOrHygieneVector",
+    "holisticPreventiveAndPtOtTherapiesEnabled": "col:holisticPreventiveAndPtOtTherapiesEnabled",
+    "kAnonymityBatchMinMembers": "col:kAnonymityBatchMinMembers",
+    "memberR0HealthAndHygieneProfileZeroRetentionVerified": "col:memberR0HealthAndHygieneProfileZeroRetentionVerified",
+    "endocrineDisruptorPfasParabenPhthalateMg": "col:endocrineDisruptorPfasParabenPhthalateMg",
+    "communalNeedDensityBp": "col:communalNeedDensityBp",
+    "domesticCareTokenMinting": "col:domesticCareTokenMinting"
+  },
+  "intentId": "urn:uuid:3c501016-9d01-4f50-9b11-000100020006",
+  "intentType": "col:CommunalHealthAndHygieneNeedSignalIntent",
+  "targetNodeDid": "did:col:chi:clinique-pointe-st-charles-01",
+  "depersonalizedCareTherapyOrHygieneVector": "ATELIER_PHYSIO_ERGO_LOMBAIRE_ET_BAUME_CHANVRE_CALENDULE_HIVER_ZINC",
+  "holisticPreventiveAndPtOtTherapiesEnabled": true,
+  "kAnonymityBatchMinMembers": 16,
+  "memberR0HealthAndHygieneProfileZeroRetentionVerified": true,
+  "endocrineDisruptorPfasParabenPhthalateMg": 0,
+  "communalNeedDensityBp": 8850,
+  "domesticCareTokenMinting": 0
+}
+```
+
+---
+
+## 2. Intentions opérationnelles du Domaine B (`ChiAssayGatedPharmacopoeiaAndFarmaciaVivaNode`)
+
+### 2.1 `TriageAndAnalyticalAssayAttestation` (Double verrou de pureté `HPLC` + `GC-MS` $\ge 9\,950\,\mathrm{bp}$ et chaîne du froid `[275 150, 277 150] mK`)
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "col": "https://w3id.org/collective/v1/",
+    "intentId": "col:intentId",
+    "intentType": "@type",
+    "targetNodeDid": "col:targetNodeDid",
+    "nodeDomainArchetype": "col:nodeDomainArchetype",
+    "stockLotId": "col:stockLotId",
+    "pharmaceuticalCompoundName": "col:pharmaceuticalCompoundName",
+    "hplcGcMsPurityMinBp": "col:hplcGcMsPurityMinBp",
+    "activeConcentrationDeviationBp": "col:activeConcentrationDeviationBp",
+    "endotoxinMaxMeuPerMl": "col:endotoxinMaxMeuPerMl",
+    "coldChainTempMinMk": "col:coldChainTempMinMk",
+    "coldChainTempMaxMk": "col:coldChainTempMaxMk",
+    "independentChemistPharmacistDualSignVerified": "col:independentChemistPharmacistDualSignVerified",
+    "storageVolumeCm3": "col:storageVolumeCm3",
+    "transportMassMg": "col:transportMassMg"
+  },
+  "intentId": "urn:uuid:3c501013-9d01-4f50-9b11-000100020003",
+  "intentType": "col:TriageAndAnalyticalAssayAttestation",
+  "targetNodeDid": "did:col:chi:labo-pharmacopee-rosemont-01",
+  "nodeDomainArchetype": "col:ChiAssayGatedPharmacopoeiaAndFarmaciaVivaNode",
+  "stockLotId": "LOT-CHI-INSULINE-OUVERTE-ET-APOTHICAIRERIE-BOREALE-2026-11",
+  "pharmaceuticalCompoundName": "OPEN_INSULIN_STERILE_VIAL_CASSETTE_100IU_ML",
+  "hplcGcMsPurityMinBp": 9972,
+  "activeConcentrationDeviationBp": 45,
+  "endotoxinMaxMeuPerMl": 180,
+  "coldChainTempMinMk": 275650,
+  "coldChainTempMaxMk": 276450,
+  "independentChemistPharmacistDualSignVerified": true,
+  "storageVolumeCm3": 4500,
+  "transportMassMg": 1850000
+}
+```
+
+---
+
+## 3. Intentions de montages inter-scénarios (`v3.3`)
+
+### 3.1 Montage 1 : `ZeroLlmTraumaDispatchToTertiaryFhirAndSigmaDecompressionMontageV50` (Radar chute `Phi` / Cordon rouge $\to$ Arrivée `< 180 s` `Chi`/`Beta` $\to$ `HL7/FHIR` `Omicron` $\to$ Décompression `Sigma`/`Zeta`)
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "col": "https://w3id.org/collective/v1/",
+    "intentId": "col:intentId",
+    "intentType": "@type",
+    "emergencyTraumaDispatchId": "col:emergencyTraumaDispatchId",
+    "bedsideArrivalElapsedSec": "col:bedsideArrivalElapsedSec",
+    "omicronChosenKinFhirPacketCid": "col:omicronChosenKinFhirPacketCid",
+    "sigmaResponderDecompressionHoldId": "col:sigmaResponderDecompressionHoldId",
+    "storageVolumeCm3": "col:storageVolumeCm3",
+    "transportMassMg": "col:transportMassMg"
+  },
+  "intentId": "urn:uuid:3c501014-9d01-4f50-9b11-000100020004",
+  "intentType": "col:ZeroLlmTraumaDispatchToTertiaryFhirAndSigmaDecompressionMontageV50",
+  "emergencyTraumaDispatchId": "TRAUMA-CHI-CLASSE1-MTL-2026-11-23-009",
+  "bedsideArrivalElapsedSec": 142,
+  "omicronChosenKinFhirPacketCid": "bafybeichiomicronfhirhandoffurgencessantemtl",
+  "sigmaResponderDecompressionHoldId": "SIGMA-DECOMPRESSION-EQUIPE-GARDE-04",
+  "storageVolumeCm3": 32000,
+  "transportMassMg": 9400000
+}
+```
+
+### 3.2 Montage 2 : `FarmaciaVivaAndOpenInsulinToDualHplcDispenseMontageV50` (Flore `Eta` + Borosilicaté `Theta` + Précurseurs `Pi` $R_5/R_6$ $\to$ Bioréacteur `Chi` $\to$ Portail double `HPLC`/`GC-MS` `Iota`/`Kappa` $\ge 9\,950\,\mathrm{bp}$)
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "col": "https://w3id.org/collective/v1/",
+    "intentId": "col:intentId",
+    "intentType": "@type",
+    "etaMedicinalFloraOrPiPrecursorCid": "col:etaMedicinalFloraOrPiPrecursorCid",
+    "thetaBorosilicateReactorRunId": "col:thetaBorosilicateReactorRunId",
+    "hplcGcMsPurityMinBp": "col:hplcGcMsPurityMinBp",
+    "independentChemistPharmacistDualSignVerified": "col:independentChemistPharmacistDualSignVerified",
+    "storageVolumeCm3": "col:storageVolumeCm3",
+    "transportMassMg": "col:transportMassMg"
+  },
+  "intentId": "urn:uuid:3c501015-9d01-4f50-9b11-000100020005",
+  "intentType": "col:FarmaciaVivaAndOpenInsulinToDualHplcDispenseMontageV50",
+  "etaMedicinalFloraOrPiPrecursorCid": "bafybeietaborealherboristerieetpiprecursorinsuline",
+  "thetaBorosilicateReactorRunId": "THETA-BORO33-BIOREACTEUR-LOT-014",
+  "hplcGcMsPurityMinBp": 9972,
+  "independentChemistPharmacistDualSignVerified": true,
+  "storageVolumeCm3": 18500,
+  "transportMassMg": 6200000
+}
+```
+
+---
+
+## 4. Intentions de cycle de vie autopoïétique du nœud et de l'ontologie (`v3.3`)
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "col": "https://w3id.org/collective/v1/",
+    "genesis": "col:NodeGenesisIntent",
+    "evolution": "col:NodeEvolutionIntent",
+    "decommission": "col:NodeDecommissionIntent",
+    "ontologyLifecycle": "col:OntologyLifecycleIntent",
+    "bootstrapPathway": "col:bootstrapPathway",
+    "pathway4GuestSanctuaryEnabled": "col:pathway4GuestSanctuaryEnabled",
+    "intentServingFitnessBp": "col:intentServingFitnessBp",
+    "layer7DependencyRatioBp": "col:layer7DependencyRatioBp",
+    "unencryptedR0ClinicalRecordsCount": "col:unencryptedR0ClinicalRecordsCount",
+    "layer3LedgerBalanceBcc": "col:layer3LedgerBalanceBcc",
+    "kmsEnclaveZeroizationDurationMs": "col:kmsEnclaveZeroizationDurationMs",
+    "oasisCanarySimulationTicks": "col:oasisCanarySimulationTicks"
+  },
+  "genesis": {
+    "bootstrapPathway": "LOCAL_MESH_SEED",
+    "pathway4GuestSanctuaryEnabled": true
+  },
+  "evolution": {
+    "intentServingFitnessBp": 9820,
+    "layer7DependencyRatioBp": 290,
+    "oasisCanarySimulationTicks": 10000
+  },
+  "decommission": {
+    "unencryptedR0ClinicalRecordsCount": 0,
+    "layer3LedgerBalanceBcc": 0,
+    "kmsEnclaveZeroizationDurationMs": 34
+  },
+  "ontologyLifecycle": {
+    "oasisCanarySimulationTicks": 10000
+  }
+}
+```

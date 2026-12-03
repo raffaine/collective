@@ -266,8 +266,10 @@ window.COLLECTIVE_LOCALE_REGISTRY = {
           "epub": "doc/book_fault_tolerance/Fault_Tolerance.epub"
         },
         "pt-br": {
-          "status": "planned",
-          "targetPath": "doc/pt-br/book_fault_tolerance/main.pdf"
+          "status": "live",
+          "pdf": "book/assets/fault_tolerance_br.pdf",
+          "epub": "book/assets/fault_tolerance_br.epub",
+          "sourceDir": "doc/pt-br/book_fault_tolerance"
         },
         "fr-ca": {
           "status": "planned",
@@ -316,9 +318,11 @@ window.COLLECTIVE_LOCALE_REGISTRY = {
         },
         "fr-ca": {
           "status": "planned",
+          "scriptsStatus": "complete",
           "url": "book/podcast.html?lang=fr-ca&season=1",
           "episodes": 11,
           "hosts": "Marc-Antoine Bouchard & Élodie Tremblay",
+          "guide": "doc/podcast/fr-ca/README.md",
           "targetPath": "doc/podcast/fr-ca/README.md"
         }
       },
@@ -343,10 +347,12 @@ window.COLLECTIVE_LOCALE_REGISTRY = {
         },
         "fr-ca": {
           "status": "planned",
+          "scriptsStatus": "complete",
           "url": "book/podcast.html?lang=fr-ca&season=2",
           "episodes": 17,
           "songs": 17,
           "hosts": "Théo & Maya",
+          "guide": "doc/podcast/season2/fr-ca/README.md",
           "targetPath": "doc/podcast/season2/fr-ca/README.md"
         }
       },
@@ -386,11 +392,11 @@ window.COLLECTIVE_LOCALE_REGISTRY = {
           "guide": "docs/scenarios/LOCALIZATION_LAYOUT.md"
         },
         "fr-ca": {
-          "status": "planned",
-          "count": 0,
+          "status": "live",
+          "count": 25,
           "total": 25,
           "subdir": "qc",
-          "targetPath": "docs/scenarios/LOCALIZATION_LAYOUT.md"
+          "guide": "docs/scenarios/LOCALIZATION_LAYOUT.md"
         }
       },
       "horizons_25": {

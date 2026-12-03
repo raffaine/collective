@@ -1,0 +1,34 @@
+# Suite de spécifications d'ingénierie détaillées (`v3.3`) — Scénario Chi : Triage clinique Zéro-LLM, soins primaires et pharmacopée ouverte (`SCN-CHI-PARAMEDIC`)
+
+* **Identifiant du scénario :** `SCN-CHI-PARAMEDIC`
+* **Vague horizontale :** Vague F (Santé, résilience, vieillissement, justice transformatrice et découplage terminal)
+* **Aperçu conceptuel (`fr-CA`) :** [../README.md](../README.md)
+* **Spécification détaillée anglaise (`en-us`) :** [../../detailed/README.md](../../detailed/README.md)
+* **Édition brésilienne (`pt-br`) :** [../../bra/detailed/README.md](../../bra/detailed/README.md)
+* **Ligne de base complète versionnée :** [../../versions/v1_full_stack_spec.md](../../versions/v1_full_stack_spec.md)
+
+---
+
+## 1. Architecture de nœuds opérationnels à double domaine
+
+Pour garantir que l'intervention clinique d'urgence et la confidentialité des dossiers patients ne soient jamais compromises par une synthèse pharmaceutique non vérifiée — ni l'inverse — le Scénario Chi sépare sa surface opérationnelle en deux archétypes de nœuds spécialisés :
+
+1. **Domaine A — Répartition déterministe Zéro-LLM des traumas, clinique primaire/préventive et suite de répit non carcérale (`ChiZeroLlmTraumaPrimaryAndPeerRespiteClinicNode`) :**
+   * **Responsabilité centrale :** Gouverne le **Triage aigu Zéro-LLM des traumas et urgences cardiaques (`EmergencyTraumaDispatchIntent`, alerte cordon rouge `< 500 ms`, arrivée `< 180 s`)**, les **Soins primaires complets, médecine préventive (`Scénario Lambda`), dentisterie atraumatique, pratique sage-femme (`OSFQ`), physiothérapie/ergothérapie (`OPPQ`/`OEQ`) et remise non custodiale sur clé $R_0$ (`ClinicalAndPharmacopoeiaIntent`, `NonCustodialClinicalPocketDriveHandoverIntent`, `domesticCareTokenMinting == 0`)**, les **Suites de répit psychique non carcérales** (zéro intervention policière armée), les **Enclaves cliniques chiffrées sur anneau de soin (`R0_CLINICAL_ENCLAVE`)**, la **Décompression automatique des répondants (`Scénario Sigma`/`Zeta`)** et le **Transfert hospitalier tertiaire `HL7/FHIR` minimisé vers `Urgences-santé` (`911`) et le réseau public `RAMQ`/`LSSSS` (`TertiaryHospitalEscalationPacket`)**.
+   * **Invariants constitutionnels :** Chemin matériel/micrologiciel de triage d'urgence $100\,\%$ déterministe (`zeroLlmDeterministicTriageVerified == true`), gratuité inconditionnelle des soins (`domesticCareTokenMinting == 0`), zéro réponse policière aux crises de santé mentale (`nonCarceralPeerRespiteZeroPoliceVerified == true`) et chiffrement $R_0$ détenu par le patient.
+2. **Domaine B — Pharmacopée ouverte verrouillée par essai analytique, synthèse en bioréacteur et *Apothicairerie boréale* (`ChiAssayGatedPharmacopoeiaAndFarmaciaVivaNode`) :**
+   * **Responsabilité centrale :** Gouverne la synthèse et préparation magistrale des médicaments essentiels OMS (`Open-Insulin`, antibiotiques, analgésiques, sels de réhydratation orale, anesthésiques locaux), des extraits boréaux standardisés (`Scénario Eta`) et des produits d'hygiène/cosmétiques non toxiques (`HygieneAndCosmeticsApothecaryIntent`, `endocrineDisruptorPfasParabenPhthalateMg == 0`), verrouillés derrière deux essais analytiques indépendants `HPLC` et `GC-MS` (`TriageAndAnalyticalAssayAttestation`, `PharmacopoeiaAndColdChainStockLotV50` : `storageVolumeCm3`, `transportMassMg`, `hplcGcMsPurityMinBp >= 9950`, `endotoxinMaxMeuPerMl <= 500`, `coldChainTempMinMk: 275150`, `coldChainTempMaxMk: 277150`).
+   * **Invariants constitutionnels :** Verrouillage solénoïde Couche 2 interdisant toute délivrance tant qu'un chimiste analytique (`OCQ`) et un pharmacien (`OPQ`) indépendants accrédités `Kappa T3` n'ont pas cosigné la pureté $\ge 9\,950\,\mathrm{bp}$ ($99,5\,\%$) et le test d'endotoxine (`independentChemistPharmacistDualSignVerified == true`) ; tout lot hors norme ou exposé au gel/surchauffe passe en pyrolyse haute température `Scénario Mu` (`material_id = 99`).
+
+---
+
+## 2. Index modulaire d'ingénierie
+
+| Module | Lien | Portée d'ingénierie et cible de vérification |
+| :--- | :--- | :--- |
+| **Module 01 : Identités, ontologies et SHACL** | [01_identities_and_ontologies.md](./01_identities_and_ontologies.md) | Formes `SHACL` bi-domaines (`ChiZeroLlmTraumaPrimaryAndPeerRespiteClinicNode`, `ChiAssayGatedPharmacopoeiaAndFarmaciaVivaNode`), `PharmacopoeiaAndColdChainStockLotV50`, `AnonymousCareAndHygieneAppetiteLeaseV50`, montages inter-scénarios, laissez-passer Voie 4 `AnonymousClinicalAndEmergencySanctuaryPassV50` et cycle de vie ontologique en 6 étapes. |
+| **Module 02 : Intentions sémantiques et charges** | [02_semantic_intents.md](./02_semantic_intents.md) | Charges JSON-LD sans flottant et `@vocab: null` pour `EmergencyTraumaDispatchIntent`, `ClinicalAndPharmacopoeiaIntent`, `NonCustodialClinicalPocketDriveHandoverIntent`, `CommunalHealthAndHygieneNeedSignalIntent`, `TriageAndAnalyticalAssayAttestation`, montages et cycle de vie. |
+| **Module 03 : UI/UX, lentilles et sans-écran** | [03_ui_ux_and_lenses.md](./03_ui_ux_and_lenses.md) | 6 lentilles souveraines (Téléavertisseur trauma Zéro-LLM, Ardoise `HPLC`/`GC-MS` et apothicairerie non toxique, Dossier privé $R_0$ et remise sur clé de poche, Suite de répit non carcérale, Carte aveugle soins/hygiène et scellé NFC, Borne Voie 4), localisation SI et maquettes ASCII. |
+| **Module 04 : Gouvernance et aptitude** | [04_governance_models.md](./04_governance_models.md) | Voix $V_i(t) = 1 + R_i(t)$ jumelée aux verrous cliniques `T3`, préemption voie rapide `priority: 999`, séparation des tâches `HPLC`/`GC-MS`, aptitude 5 piliers ($\mathcal{F}_{\mathrm{node}} \in [0, 10\,000\,\mathrm{bp}]$) et terminaison en 6 portes. |
+| **Module 05 : Flux BPMN 2.0 exécutables** | [05_bpmn_workflows.md](./05_bpmn_workflows.md) | Automates Mermaid pour répartition trauma Zéro-LLM `< 500 ms`, portail solénoïde `HPLC`/`GC-MS` $\ge 9\,950\,\mathrm{bp}$, Cascade C4 à 3 niveaux, montages inter-scénarios et cycle de vie autopoïétique. |
+| **Module 06 : Fournisseurs C7, API et rétrofits** | [06_layer7_providers_and_apis.md](./06_layer7_providers_and_apis.md) | Pont tertiaire `HL7/FHIR` vers `Urgences-santé` (`911`) et `RAMQ`/`LSSSS`, ordres professionnels (`CMQ`/`OIIQ`/`OPQ`/`ODQ`/`OSFQ`/`OPPQ`/`OEQ`/`OCQ`), `Loi 25`, *Apothicairerie boréale* et libération Stade I $\to$ Stade III. |

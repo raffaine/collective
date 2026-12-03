@@ -1499,7 +1499,7 @@ window.RADIO_LAMBDA_EXT = {
       "status": "planned",
       "enMap": "1",
       "ptMap": "1",
-      "tag": "SAISON 02 FR-CA // ÉPISODE 01 • EN PRÉPARATION (SWARM MONTRÉAL)",
+      "tag": "SAISON 02 FR-CA // ÉPISODE 01 • DOSSIER PRÊT",
       "title": "La Physique de l’épuisement, La Rupture historique, l’Anneau Unique de Tolkien & L’Anatomie d’un Nœud",
       "desc": "Adaptation québécoise prévue avec Théo et Maya : Volume Principal v3.2 (Préface & Chapitre 1) ancré à Montréal/Québec (FUS, coopératives de solidarité, Cintre de bois), avec chanson thème originale « Quarante-huit volts au matin ».",
       "video": "",
@@ -1508,410 +1508,1504 @@ window.RADIO_LAMBDA_EXT = {
       "poster": "../doc/podcast/renders/ep01/scenes/scene_01.png",
       "sceneFolder": "ep01",
       "sceneCount": 15,
-      "streamLabel": "> STUDIO MONTRÉAL FR-CA : Épisode en file de production (doc/podcast/season2/fr-ca/)",
+      "streamLabel": "> DOSSIER SOURCE & PROMPTS PRÊTS : doc/podcast/season2/fr-ca/episodes/01.source.pack.md (Théo & Maya • Audio à générer)",
       "chapters": [
-        { "sec": 0, "time": "ACTE I", "name": "Sortir de la précarité atomisée et du loyer hypothécaire" },
-        { "sec": 0, "time": "ACTE II", "name": "La rupture métabolique de Marx, la Chine et l’Anneau de Tolkien" },
-        { "sec": 0, "time": "ACTE III", "name": "Adjacence stricte 7 couches, bus 48V DC & Code civil du Québec" },
-        { "sec": 0, "time": "ACTE IV", "name": "Parité universelle 10 000 bp et développement par scénarios (ScDD)" }
+        {
+          "sec": 0,
+          "time": "ACTE I",
+          "name": "La Préface (« La Physique de l'épuisement ») et Le Sanctuaire du Nœud"
+        },
+        {
+          "sec": 0,
+          "time": "ACTE II",
+          "name": "Chapitre 1.1 (« La Rupture historique ») — Marx, Lénine, Trotsky, la Chine, l'Anneau Unique de Tolkien & Le Cintre de bois"
+        },
+        {
+          "sec": 0,
+          "time": "ACTE III",
+          "name": "Chapitre 1.2–1.4 — Les Sept Couches, l'Airgap d'Oasis (Layer 1b) et l'Architecture du Temps illimité"
+        },
+        {
+          "sec": 0,
+          "time": "ACTE IV",
+          "name": "Chapitre 1.5–1.8 — Éthique fondamentale, Ontologies de Tiohtià:ke, Zéro « NPC » & ScDD"
+        }
       ],
       "notes": [
-        "<strong>Statut :</strong> Infrastructure prête pour le swarm audio <code>fr-CA</code>. Consulter <a href=\"../locales/fr-ca/REGIONALIZATION_BIBLE.md\" target=\"_blank\" style=\"color: var(--mesh-blue);\">la Bible de régionalisation Montréal / QC</a>.",
-        "<strong>Ancrage local :</strong> <em>Montréal Grise</em>, le Cintre de bois (<em>le cintre</em>), et la solidarité sans « PNJ » (<code>B = 10 000 bp</code>)."
+        "<strong>Acte I :</strong> La Préface (« La Physique de l&#x27;épuisement ») et Le Sanctuaire du Nœud",
+        "<strong>Acte II :</strong> Chapitre 1.1 (« La Rupture historique ») — Marx, Lénine, Trotsky, la Chine, l&#x27;Anneau Unique de Tolkien &amp; Le Cintre de bois",
+        "<strong>Acte III :</strong> Chapitre 1.2–1.4 — Les Sept Couches, l&#x27;Airgap d&#x27;Oasis (Layer 1b) et l&#x27;Architecture du Temps illimité",
+        "<strong>Acte IV :</strong> Chapitre 1.5–1.8 — Éthique fondamentale, Ontologies de Tiohtià:ke, Zéro « NPC » &amp; ScDD",
+        "<strong>Statut de production :</strong> Dossier source 4 actes, invite NotebookLM (&lt; 500 car.), paroles originales et métadonnées YouTube prêts — en attente du rendu audio <code>fr-CA</code>."
       ],
-      "songTitle": "Chanson thème prévue : « Quarante-huit volts au matin » (Édition Montréal)",
-      "lyrics": "[En préparation pour la production Radio Lambda Québec — Saison 2]\nLes paroles originales en français québécois seront générées par le swarm FR-CA selon locales/fr-ca/REGIONALIZATION_BIBLE.md."
+      "songTitle": "Chanson thème originale : « Le Terreau et la Récolte (Porte l'Anneau sur la chaîne) » (Les Fréquences de 48 Volts — Édition Montréal)",
+      "lyrics": "[Intro : Guitare acoustique arpégée et violoncelle feutré évoquant une ruelle verte de Montréal sous la neige légère de novembre]\n\n  [Couplet 1]\n  On est fatigués jusqu'aux os de louer notre propre toit\n  D'écouter le cellulaire biper même quand il fait froid\n  Marx avait vu la fissure entre la terre et nos deux mains\n  Et cent ans d'usines pressées ont usé le lendemain\n  On a pris les vieux palais sans horloge pour fermer\n  Et le pouvoir d'un soir d'hiver n'a plus jamais su s'arrêter\n\n  [Refrain]\n  Porte l'Anneau sur une chaîne sans jamais le passer au doigt\n  L'or qui réclame sa rente plie le cœur sous sa propre loi\n  Marche plutôt comme les gens simples près du fleuve et du fourneau\n  Dresse le cintre de bois franc sous la voûte du hameau\n  La technologie n'est que le terreau sous la pluie qui nous prête main-forte\n  Et la vraie récolte c'est la vie qui fleurit derrière chaque porte !\n\n  [Couplet 2]\n  Si vingt voisins partent vendredi respirer dans les Laurentides\n  Le Garde-Manger ferme le bail sans suivre leurs pas rapides\n  Quatre-vingt-cinq pour le pain chaud qui nourrit tout le pâté\n  Et quinze parts pour inventer la croûte de liberté\n  Et quand le code s'endort tranquille comme l'encre de Knuth enfin posée\n  Un plus R garde chaque voix pour que personne soit oublié\n\n  [Pont : Violon québécois chaleureux et contrebasse tissant un contrepoint avec les voix de Théo et Maya]\n\n  [Refrain]\n  Porte l'Anneau sur une chaîne sans jamais le passer au doigt\n  L'or qui réclame sa rente plie le cœur sous sa propre loi\n  Marche plutôt comme les gens simples près du fleuve et du fourneau\n  Dresse le cintre de bois franc sous la voûte du hameau\n  La technologie n'est que le terreau sous la pluie qui nous prête main-forte\n  Et la vraie récolte c'est la vie qui fleurit derrière chaque porte !\n\n  [Finale]\n  Chasse les coins du cintre de bois quand la pierre tient toute seule...\n  Le temps libre ouvre ses bras dans la cour où le vent nous accueille.",
+      "sourcePack": "../doc/podcast/season2/fr-ca/episodes/01.source.pack.md",
+      "youtubeMeta": "../doc/podcast/season2/fr-ca/episodes/ep01_youtube_metadata.md"
     },
     "2": {
       "status": "planned",
       "enMap": "2",
       "ptMap": "2",
-      "tag": "SAISON 02 FR-CA // ÉPISODE 02 • COUCHE 1 — PARTIE 1 • EN PRÉPARATION",
+      "tag": "SAISON 02 FR-CA // ÉPISODE 02 • COUCHE 1 — PARTIE 1 • DOSSIER PRÊT",
       "title": "La Terre Souveraine (Partie 1) : Couche 1a vs Airgap Oasis 0x01, Flotte en 3 stades, Bus 48V DC & Thermopompes grand froid",
       "desc": "Théo et Maya décortiquent doc/book_layer1 (Ch. 1–6) avec l’ingénierie hivernale de Montréal : surcharge de neige CCQ, bus 48V DC et thermopompes R290 à -25 °C.",
-      "video": "", "audio": "", "music": "",
-      "poster": "../doc/podcast/renders/ep02/scenes/scene_01.png", "sceneFolder": "ep02", "sceneCount": 15,
-      "streamLabel": "> STUDIO MONTRÉAL FR-CA : Épisode en file de production (Couche 1 — Partie 1)",
+      "video": "",
+      "audio": "",
+      "music": "",
+      "poster": "../doc/podcast/renders/ep02/scenes/scene_01.png",
+      "sceneFolder": "ep02",
+      "sceneCount": 15,
+      "streamLabel": "> DOSSIER SOURCE & PROMPTS PRÊTS : doc/podcast/season2/fr-ca/episodes/02.source.pack.md (Théo & Maya • Audio à générer)",
       "chapters": [
-        { "sec": 0, "time": "ACTE I", "name": "Couche 1a sans logiciel vs Simulateur Oasis 0x01" },
-        { "sec": 0, "time": "ACTE II", "name": "Flotte matérielle en 3 stades & Règle du Levier Rouge" },
-        { "sec": 0, "time": "ACTE III", "name": "Bus 48V DC vs Hydro-Québec 120/240V & CCQ" },
-        { "sec": 0, "time": "ACTE IV", "name": "Thermopompes R290 grand froid & masse thermique" }
+        {
+          "sec": 0,
+          "time": "ACTE I",
+          "name": "Détruire l'illusion du « nuage » — Transducteurs, Airgap Layer 1a vs. Layer 1b et Nœud 0 (Chapitre 1)"
+        },
+        {
+          "sec": 0,
+          "time": "ACTE II",
+          "name": "Mécanique classique, Coup de bélier, Précharge, Flotte en 3 stades & Bâtiment CSA O86 (Chapitre 2)"
+        },
+        {
+          "sec": 0,
+          "time": "ACTE III",
+          "name": "Micro-réseau 48V DC, HVDC ±380 V, Noyau SI 64 bits & Thermopompe R290 grand froid (Chapitres 3 et 4)"
+        },
+        {
+          "sec": 0,
+          "time": "ACTE IV",
+          "name": "Physique quantique d'atelier, Olivine LiFePO4, Sodium-ion à -20 °C et Voxel d'Oasis (Chapitres 5 et 6)"
+        }
       ],
-      "notes": ["<strong>Ancrage Montréal :</strong> Batteries Sodium-ion sous 0 °C et protection contre les refoulements pluviaux en ruelles bleues-vertes."],
-      "songTitle": "Chanson thème prévue : « Fer froid et terre vivante »",
-      "lyrics": "[En préparation pour le swarm Radio Lambda Québec FR-CA]"
+      "notes": [
+        "<strong>Acte I :</strong> Détruire l&#x27;illusion du « nuage » — Transducteurs, Airgap Layer 1a vs. Layer 1b et Nœud 0 (Chapitre 1)",
+        "<strong>Acte II :</strong> Mécanique classique, Coup de bélier, Précharge, Flotte en 3 stades &amp; Bâtiment CSA O86 (Chapitre 2)",
+        "<strong>Acte III :</strong> Micro-réseau 48V DC, HVDC ±380 V, Noyau SI 64 bits &amp; Thermopompe R290 grand froid (Chapitres 3 et 4)",
+        "<strong>Acte IV :</strong> Physique quantique d&#x27;atelier, Olivine LiFePO4, Sodium-ion à -20 °C et Voxel d&#x27;Oasis (Chapitres 5 et 6)",
+        "<strong>Statut de production :</strong> Dossier source 4 actes, invite NotebookLM (&lt; 500 car.), paroles originales et métadonnées YouTube prêts — en attente du rendu audio <code>fr-CA</code>."
+      ],
+      "songTitle": "Chanson thème originale : « Quarante-huit volts sous le givre (Chauffage de l'aube à six heures) » (Les Fréquences de 48 Volts — Édition Montréal)",
+      "lyrics": "[Intro : Guitare acoustique arpégée, accordéon discret et violoncelle posé comme la buée sur la vitre d'un triplex en janvier]\n\n  [Couplet 1]\n  Il n'existe aucun nuage flottant au-dessus du quartier\n  Chaque bit de la mémoire tire un joule du rucher\n  Zéro code dans la terre, zéro clé dans le gravier\n  Quarante-huit volts en cuivre pour tenir le hangar éveillé\n  Trente ohms en précharge avant le grand contacteur d'acier\n  Pour que seize mille ampères ne viennent rien souder\n\n  [Refrain]\n  Quatre cents millimètres isolés contre le vent du nord\n  Gardant le soleil de deux heures jusqu'au petit matin dehors\n  Le chaud de l'après-midi frappe au chevet à six heures dix\n  Avec une seule clé dix millimètres pour tout ce que l'on visse\n  L'olivine tient son oxygène, le sodium brave le gel\n  La terre souveraine sous nos bottes reste fidèle au ciel !\n\n  [Couplet 2]\n  De la puce à soixante degrés sur la plaque du serveur\n  L'eau descend vers la douche et réchauffe la serre en fleur\n  En quatre paliers tranquilles jusqu'aux racines de l'hiver\n  Sans brûler l'électricité dans une plinthe à découvert\n  Sous zéro degré Celsius la sonde bloque le courant\n  Et si le silicium s'endort, le Levier Rouge attend !\n\n  [Refrain]\n  Quatre cents millimètres isolés contre le vent du nord\n  Gardant le soleil de deux heures jusqu'au petit matin dehors\n  Le chaud de l'après-midi frappe au chevet à six heures dix\n  Avec une seule clé dix millimètres pour tout ce que l'on visse\n  L'olivine tient son oxygène, le sodium brave le gel\n  La terre souveraine sous nos bottes reste fidèle au ciel !\n\n  [Finale]\n  Zéro logiciel dans l'argile... cent secondes sur le condensateur...\n  Le sol garde la promesse tranquille de notre labeur.",
+      "sourcePack": "../doc/podcast/season2/fr-ca/episodes/02.source.pack.md",
+      "youtubeMeta": "../doc/podcast/season2/fr-ca/episodes/ep02_youtube_metadata.md"
     },
     "3": {
       "status": "planned",
       "enMap": "2",
       "ptMap": "3",
-      "tag": "SAISON 02 FR-CA // ÉPISODE 03 • COUCHE 1 — PARTIE 2 • EN PRÉPARATION",
+      "tag": "SAISON 02 FR-CA // ÉPISODE 03 • COUCHE 1 — PARTIE 2 • DOSSIER PRÊT",
       "title": "La Terre Souveraine (Partie 2) : Démarrage à froid (-20 °C), Struvite, Anneau mémoire Dwarf Fortress, Keyline & Audit",
       "desc": "Théo et Maya couvrent doc/book_layer1 (Ch. 7–12) : démarrage à froid après tempête de verglas, récupération de phosphore (struvite) et audit C++20 honnête.",
-      "video": "", "audio": "", "music": "",
-      "poster": "../doc/podcast/renders/ep02/scenes/scene_08.png", "sceneFolder": "ep02", "sceneCount": 15,
-      "streamLabel": "> STUDIO MONTRÉAL FR-CA : Épisode en file de production (Couche 1 — Partie 2)",
-      "chapters": [],
-      "notes": ["<strong>Ancrage Montréal :</strong> Comparateur analogique 75 nA au petit matin d’hiver après le Grand Verglas."],
-      "songTitle": "Chanson thème prévue : « Où la neige apprend à nourrir le sol »",
-      "lyrics": "[En préparation pour le swarm Radio Lambda Québec FR-CA]"
+      "video": "",
+      "audio": "",
+      "music": "",
+      "poster": "../doc/podcast/renders/ep02/scenes/scene_08.png",
+      "sceneFolder": "ep02",
+      "sceneCount": 15,
+      "streamLabel": "> DOSSIER SOURCE & PROMPTS PRÊTS : doc/podcast/season2/fr-ca/episodes/03.source.pack.md (Théo & Maya • Audio à générer)",
+      "chapters": [
+        {
+          "sec": 0,
+          "time": "ACTE I",
+          "name": "Tampon UHAI, Démarrage à froid Fer Froid (75 nA), Marais hivernaux & Struvite (Chapitres 7 et 8)"
+        },
+        {
+          "sec": 0,
+          "time": "ACTE II",
+          "name": "Purge du taylorisme cybernétique & Anneau mémoire Dwarf Fortress (Chapitre 9)"
+        },
+        {
+          "sec": 0,
+          "time": "ACTE III",
+          "name": "Hydrologie Keyline, Bassin du Saint-Laurent, Sallen-Key/Kelvin/EKF & Garde Epsilon (Chapitres 10, 11 et 12)"
+        },
+        {
+          "sec": 0,
+          "time": "ACTE IV",
+          "name": "Honnêteté radicale d'ingénierie — Rapport forensique de l'Auditeur de code & 25 Scénarios"
+        }
+      ],
+      "notes": [
+        "<strong>Acte I :</strong> Tampon UHAI, Démarrage à froid Fer Froid (75 nA), Marais hivernaux &amp; Struvite (Chapitres 7 et 8)",
+        "<strong>Acte II :</strong> Purge du taylorisme cybernétique &amp; Anneau mémoire Dwarf Fortress (Chapitre 9)",
+        "<strong>Acte III :</strong> Hydrologie Keyline, Bassin du Saint-Laurent, Sallen-Key/Kelvin/EKF &amp; Garde Epsilon (Chapitres 10, 11 et 12)",
+        "<strong>Acte IV :</strong> Honnêteté radicale d&#x27;ingénierie — Rapport forensique de l&#x27;Auditeur de code &amp; 25 Scénarios",
+        "<strong>Statut de production :</strong> Dossier source 4 actes, invite NotebookLM (&lt; 500 car.), paroles originales et métadonnées YouTube prêts — en attente du rendu audio <code>fr-CA</code>."
+      ],
+      "songTitle": "Chanson thème originale : « Soixante-quinze nanoampères sous la neige (Le Fer froid se réveille) » (Les Fréquences de 48 Volts — Édition Montréal)",
+      "lyrics": "[Intro : Guitare acoustique arpégée, violoncelle grave et frottement doux de balais évoquant le silence blanc après une tempête de verglas]\n\n  [Couplet 1]\n  Deux semaines de verglas noir et les réserves ont vidé\n  Tout le silicium s'est tu, l'acier du hangar a gelé\n  Mais quand le premier rayon perce au-dessus du mont Royal\n  Soixante-quinze nanoampères réveillent le fil principal\n  Sans essence ni moteur, le comparateur dit oui\n  Et en sept pas silencieux le contacteur s'est repris\n\n  [Refrain]\n  De l'eau qui glisse du ravin vers les crêtes du coteau\n  Au biochar noir qui retient la sève dans le berceau\n  Cristaux blancs de struvite bouclant le grand cycle vivant\n  Et le code ouvert sans fard assumant chaque battement\n  Quand l'ingénierie est honnête devant la loi des saisons\n  Toute la vallée respire libre à l'abri des ouragans !\n\n  [Couplet 2]\n  Quatre fils sur le pont Kelvin mesurent la vraie chaleur\n  Le filtre Sallen-Key efface le bruit du convertisseur\n  Le bâti du Scénario Zéro tiédit l'eau du logement\n  Avant de dormir tranquille lorsque le logiciel attend\n  Et le garde épsilon au zéro empêche le calcul de tomber\n  Pour que dès la première seconde la graine puisse germer\n\n  [Refrain]\n  De l'eau qui glisse du ravin vers les crêtes du coteau\n  Au biochar noir qui retient la sève dans le berceau\n  Cristaux blancs de struvite bouclant le grand cycle vivant\n  Et le code ouvert sans fard assumant chaque battement\n  Quand l'ingénierie est honnête devant la loi des saisons\n  Toute la vallée respire libre à l'abri des ouragans !\n\n  [Finale]\n  Soixante-quinze nanoampères... l'aube a frappé sur le toit...\n  Et la terre souveraine répond d'une seule et même voix.",
+      "sourcePack": "../doc/podcast/season2/fr-ca/episodes/03.source.pack.md",
+      "youtubeMeta": "../doc/podcast/season2/fr-ca/episodes/ep03_youtube_metadata.md"
     },
     "4": {
       "status": "planned",
       "enMap": "3",
       "ptMap": "4",
-      "tag": "SAISON 02 FR-CA // ÉPISODE 04 • COUCHE 2 — PARTIE 1 • EN PRÉPARATION",
+      "tag": "SAISON 02 FR-CA // ÉPISODE 04 • COUCHE 2 — PARTIE 1 • DOSSIER PRÊT",
       "title": "Machines silencieuses & Membrane non-panoptique (Partie 1) : Zephyr RTOS, Du frigo sur Kijiji au RISC-V & Hyperviseur",
       "desc": "doc/book_layer2 (Ch. 1–7) : la paroi cellulaire sans caméra ni radar biométrique, et le sauvetage d’un vieux frigo trouvé sur Kijiji à Montréal jusqu’à la carte RISC-V ouverte.",
-      "video": "", "audio": "", "music": "",
-      "poster": "../doc/podcast/renders/ep03/scenes/scene_01.png", "sceneFolder": "ep03", "sceneCount": 15,
-      "streamLabel": "> STUDIO MONTRÉAL FR-CA : Épisode en file de production (Couche 2 — Partie 1)",
-      "chapters": [],
-      "notes": ["<strong>Ancrage Montréal :</strong> Micros MEMS calculant les centibels (cB) et effaçant l’onde audio en 125 ms dans un triplex de Rosemont."],
-      "songTitle": "Chanson thème prévue : « Le frigo qui ne m’espionne pas »",
-      "lyrics": "[En préparation pour le swarm Radio Lambda Québec FR-CA]"
+      "video": "",
+      "audio": "",
+      "music": "",
+      "poster": "../doc/podcast/renders/ep03/scenes/scene_01.png",
+      "sceneFolder": "ep03",
+      "sceneCount": 15,
+      "streamLabel": "> DOSSIER SOURCE & PROMPTS PRÊTS : doc/podcast/season2/fr-ca/episodes/04.source.pack.md (Théo & Maya • Audio à générer)",
+      "chapters": [
+        {
+          "sec": 0,
+          "time": "ACTE I",
+          "name": "Paroi cellulaire non-panoptique, Silicium Zephyr en 3 niveaux & Noyau SI 64 bits (Chapitres 1 et 2)"
+        },
+        {
+          "sec": 0,
+          "time": "ACTE II",
+          "name": "Du frigo usagé sur Kijiji au Rétrofit RISC-V Droit à la réparation (Stade I -> Stade II, Chapitres 3 et 4)"
+        },
+        {
+          "sec": 0,
+          "time": "ACTE III",
+          "name": "La Libération Zéro-Stat (Stade III 0x02) et la Dérive de substrat (Chapitre 5)"
+        },
+        {
+          "sec": 0,
+          "time": "ACTE IV",
+          "name": "Hyperviseur de Nœud Enveloppant en triplex, Effacement DMA 125 ms & Tuyau éclaté à 21 h 15 (Chapitres 6 et 7)"
+        }
+      ],
+      "notes": [
+        "<strong>Acte I :</strong> Paroi cellulaire non-panoptique, Silicium Zephyr en 3 niveaux &amp; Noyau SI 64 bits (Chapitres 1 et 2)",
+        "<strong>Acte II :</strong> Du frigo usagé sur Kijiji au Rétrofit RISC-V Droit à la réparation (Stade I -&gt; Stade II, Chapitres 3 et 4)",
+        "<strong>Acte III :</strong> La Libération Zéro-Stat (Stade III 0x02) et la Dérive de substrat (Chapitre 5)",
+        "<strong>Acte IV :</strong> Hyperviseur de Nœud Enveloppant en triplex, Effacement DMA 125 ms &amp; Tuyau éclaté à 21 h 15 (Chapitres 6 et 7)",
+        "<strong>Statut de production :</strong> Dossier source 4 actes, invite NotebookLM (&lt; 500 car.), paroles originales et métadonnées YouTube prêts — en attente du rendu audio <code>fr-CA</code>."
+      ],
+      "songTitle": "Chanson thème originale : « Le Frigo de Kijiji qui ne m'espionne pas (Le Levier Rouge) » (Les Fréquences de 48 Volts — Édition Montréal)",
+      "lyrics": "[Intro : Guitare acoustique arpégée, violoncelle et petit clic régulier de relais mécanique à 60 BPM dans un atelier de Montréal]\n\n  [Couplet 1]\n  On a ramené le frigo usagé sous la neige jusqu'au Lot Quatre-Cent-Deux\n  Carte mère noyée dans l'époxy noir pour taxer les gens malheureux\n  Il réclamait le Wi-Fi d'un serveur loin d'ici pour garder le lait à quatre degrés\n  Et clignotait erreur zéro-quatre dès qu'un bouton s'usait\n  Alors Maya a clipsé une pince de courant sur le fil d'entrée\n  Et posé un capuchon de photodiodes devant l'écran scellé\n  Avant que la Guilde Pi nous livre la carte RISC-V en boulons M-Six—\n  Quatre cents kilos de bonne fonte sauvés de l'abandon complice !\n\n  [Refrain]\n  Zéro caméra au plafond, zéro radar sur votre poumon\n  Aucun algorithme comptant les minutes de pause de la maison\n  Juste des microjoules et des millikelvins isolés sous verre\n  Deux mille cinq cents volts tenant la foudre hors du fer\n  Et si la puce s'endort ou si le verglas coupe la ligne\n  Vous tirez le Levier Rouge juste à côté de la cuisine—\n  Quand la machine s'efface et prévient quarante heures avant\n  L'après-midi nous appartient au grand air et au vent !\n\n  [Couplet 2]\n  L'atelier garde quarante-deux décibels pour le violon qui respire\n  Pendant qu'en haut la pouponnière fait sa sieste sans un soupir\n  Le micro dans le mur compte en centibels puis efface tout\n  En cent vingt-cinq millisecondes avant qu'un mot reste debout\n  Et quand le tuyau fendit à neuf heures quinze dans le sous-sol gelé\n  Personne n'a voté dans le noir avec l'eau jusqu'aux souliers—\n  La Voie rapide a ouvert la pompe et sauvé tout le bois franc\n  Et dès le matin le diff grave la règle au cœur du bâtiment !\n\n  [Finale]\n  Cinq minutes avec la clé M-Six, quarante heures avant la casse...\n  La membrane s'efface en paix et nous rend tout l'espace.",
+      "sourcePack": "../doc/podcast/season2/fr-ca/episodes/04.source.pack.md",
+      "youtubeMeta": "../doc/podcast/season2/fr-ca/episodes/ep04_youtube_metadata.md"
     },
     "5": {
       "status": "planned",
       "enMap": "3",
       "ptMap": "5",
-      "tag": "SAISON 02 FR-CA // ÉPISODE 05 • COUCHE 2 — PARTIE 2 • EN PRÉPARATION",
+      "tag": "SAISON 02 FR-CA // ÉPISODE 05 • COUCHE 2 — PARTIE 2 • DOSSIER PRÊT",
       "title": "Machines silencieuses & Membrane non-panoptique (Partie 2) : Garde-Manger vs Atelier, Boulangerie 85/15, ATECC608A & 25 Scénarios",
       "desc": "doc/book_layer2 (Ch. 8–14) : frontière entre le Garde-Manger anonyme et l’Atelier, boulangerie 85/15 (pain croûté et soupe aux pois), radio LoRa Reticulum et les 25 Scénarios.",
-      "video": "", "audio": "", "music": "",
-      "poster": "../doc/podcast/renders/ep03/scenes/scene_05.png", "sceneFolder": "ep03", "sceneCount": 15,
-      "streamLabel": "> STUDIO MONTRÉAL FR-CA : Épisode en file de production (Couche 2 — Partie 2)",
-      "chapters": [],
-      "notes": ["<strong>Ancrage Montréal :</strong> Liaisons LoRa sur la crête du Mont-Royal et le Saint-Laurent hors Internet commercial."],
-      "songTitle": "Chanson thème prévue : « Voix sur la crête des Laurentides (LoRa & Pain) »",
-      "lyrics": "[En préparation pour le swarm Radio Lambda Québec FR-CA]"
+      "video": "",
+      "audio": "",
+      "music": "",
+      "poster": "../doc/podcast/renders/ep03/scenes/scene_05.png",
+      "sceneFolder": "ep03",
+      "sceneCount": 15,
+      "streamLabel": "> DOSSIER SOURCE & PROMPTS PRÊTS : doc/podcast/season2/fr-ca/episodes/05.source.pack.md (Théo & Maya • Audio à générer)",
+      "chapters": [
+        {
+          "sec": 0,
+          "time": "ACTE I",
+          "name": "Le Garde-Manger vs. L'Atelier vs. La Boulangerie 85/15, ATECC608A & Maillage col-meshd (Chapitres 8 et 9)"
+        },
+        {
+          "sec": 0,
+          "time": "ACTE II",
+          "name": "Le Parcours matériel de la Couche 2 — Vagues A, B et C (Zero à Zeta, Chapitres 10 et 11)"
+        },
+        {
+          "sec": 0,
+          "time": "ACTE III",
+          "name": "Matériel Couche 2 — Vagues D et E (Eta à Pi, Chapitres 12 et 13 début)"
+        },
+        {
+          "sec": 0,
+          "time": "ACTE IV",
+          "name": "Vague F (Chi à Omega) & La Philosophie des Machines silencieuses (Chapitres 13 fin et 14)"
+        }
+      ],
+      "notes": [
+        "<strong>Acte I :</strong> Le Garde-Manger vs. L&#x27;Atelier vs. La Boulangerie 85/15, ATECC608A &amp; Maillage col-meshd (Chapitres 8 et 9)",
+        "<strong>Acte II :</strong> Le Parcours matériel de la Couche 2 — Vagues A, B et C (Zero à Zeta, Chapitres 10 et 11)",
+        "<strong>Acte III :</strong> Matériel Couche 2 — Vagues D et E (Eta à Pi, Chapitres 12 et 13 début)",
+        "<strong>Acte IV :</strong> Vague F (Chi à Omega) &amp; La Philosophie des Machines silencieuses (Chapitres 13 fin et 14)",
+        "<strong>Statut de production :</strong> Dossier source 4 actes, invite NotebookLM (&lt; 500 car.), paroles originales et métadonnées YouTube prêts — en attente du rendu audio <code>fr-CA</code>."
+      ],
+      "songTitle": "Chanson thème originale : « Montez dans les Laurentides vendredi matin (Quand les machines savent se taire) » (Les Fréquences de 48 Volts — Édition Montréal)",
+      "lyrics": "[Intro : Guitare acoustique lumineuse et mandoline évoquant une éclaircie de vendredi matin sur la route du Nord]\n\n  [Couplet 1]\n  Faites votre sac vendredi matin et montez dans les Laurentides\n  Personne ne suit votre trace, aucune alerte ne vous bride\n  La balance du Garde-Manger sent la pause dans la ruelle\n  Et laisse le bail expirer sans question sur l'horloge naturelle\n  Pendant que nos cinq boulangers gardent quinze pour cent de farine\n  Pour inventer un pain sauvage au chaud de notre cuisine\n\n  [Refrain]\n  Quand les machines apprennent à travailler en paix\n  Quarante heures d'avance le roulement dit ce qui se fait\n  Cinq minutes avec une clé dix avant que le soleil lève\n  Et le bus de pannes se tait pour que nos journées s'achèvent\n  Le plus beau cadeau que le silicium puisse jamais livrer\n  C'est tout un après-midi libre pour chanter et jaser !\n\n  [Couplet 2]\n  Si on force le coffret, dix microsecondes dans le cristal\n  Effacent toute la mémoire avant le moindre signal\n  Et par l'onde LoRa franchissant la brume sur les collines\n  La bibliothèque ouverte rejoint la vallée voisine\n  Zéro caméra chez nos aînés, zéro péage aux soins d'ici\n  La membrane veille sur la vie sans jamais prendre le parti\n\n  [Refrain]\n  Quand les machines apprennent à travailler en paix\n  Quarante heures d'avance le roulement dit ce qui se fait\n  Cinq minutes avec une clé dix avant que le soleil lève\n  Et le bus de pannes se tait pour que nos journées s'achèvent\n  Le plus beau cadeau que le silicium puisse jamais livrer\n  C'est tout un après-midi libre pour chanter et jaser !\n\n  [Finale]\n  Les broches sont lues, la racine a déjà scellé sa foi...\n  La machine recule d'un pas et la vie reprend ses droits.",
+      "sourcePack": "../doc/podcast/season2/fr-ca/episodes/05.source.pack.md",
+      "youtubeMeta": "../doc/podcast/season2/fr-ca/episodes/ep05_youtube_metadata.md"
     },
     "6": {
       "status": "planned",
       "enMap": "4",
       "ptMap": "6",
-      "tag": "SAISON 02 FR-CA // ÉPISODE 06 • COUCHE 3 — PARTIE 1 • EN PRÉPARATION",
+      "tag": "SAISON 02 FR-CA // ÉPISODE 06 • COUCHE 3 — PARTIE 1 • DOSSIER PRÊT",
       "title": "Le Grand Livre qui s’efface dans l’abondance (Partie 1) : Comptabilité vectorielle de Neurath, λ_ERC, 85/15 & Asymptote TeX",
       "desc": "doc/book_layer3 (Ch. 1–8) : pourquoi un prix en dollars détruit l’information écologique, entiers SI 64 bits (1 mW × 1 ms = 1 uJ), Boulangerie 85/15 et Asymptote du TeX de Knuth.",
-      "video": "", "audio": "", "music": "",
-      "poster": "../doc/podcast/renders/ep04/scenes/scene_01.png", "sceneFolder": "ep04", "sceneCount": 15,
-      "streamLabel": "> STUDIO MONTRÉAL FR-CA : Épisode en file de production (Couche 3 — Partie 1)",
-      "chapters": [],
-      "notes": ["<strong>Ancrage Montréal :</strong> Aucun jeton pour les soins domestiques ni pour la soupe aux pois du quartier."],
-      "songTitle": "Chanson thème prévue : « Aucun prix sur la bouilloire »",
-      "lyrics": "[En préparation pour le swarm Radio Lambda Québec FR-CA]"
+      "video": "",
+      "audio": "",
+      "music": "",
+      "poster": "../doc/podcast/renders/ep04/scenes/scene_01.png",
+      "sceneFolder": "ep04",
+      "sceneCount": 15,
+      "streamLabel": "> DOSSIER SOURCE & PROMPTS PRÊTS : doc/podcast/season2/fr-ca/episodes/06.source.pack.md (Théo & Maya • Audio à générer)",
+      "chapters": [
+        {
+          "sec": 0,
+          "time": "ACTE I",
+          "name": "Au-delà du dollar et des cryptomonnaies — La Comptabilité vectorielle d'Otto Neurath & la Loi $10^{12}\\,\\mu\\mathrm{J}/\\mathrm{MJ}$ (Préface et Chapitres 1–3)"
+        },
+        {
+          "sec": 0,
+          "time": "ACTE II",
+          "name": "Comment le Coût de remplacement écologique ($\\lambda_{\\mathrm{ERC}}$) standardise sans bureaucratie (Chapitre 4)"
+        },
+        {
+          "sec": 0,
+          "time": "ACTE III",
+          "name": "Boulangerie à double boucle (85/15) & Protection de l'Asymptote de $\\TeX$ par $V_i(t) = 1 + R_i(t)$ (Chapitres 5 et 6)"
+        },
+        {
+          "sec": 0,
+          "time": "ACTE IV",
+          "name": "Rétrofits Droit à la réparation, Schémas RocksDB séparés & Nœud Enveloppant (Chapitres 7 et 8)"
+        }
+      ],
+      "notes": [
+        "<strong>Acte I :</strong> Au-delà du dollar et des cryptomonnaies — La Comptabilité vectorielle d&#x27;Otto Neurath &amp; la Loi $10^{12}\\,\\mu\\mathrm{J}/\\mathrm{MJ}$ (Préface et Chapitres 1–3)",
+        "<strong>Acte II :</strong> Comment le Coût de remplacement écologique ($\\lambda_{\\mathrm{ERC}}$) standardise sans bureaucratie (Chapitre 4)",
+        "<strong>Acte III :</strong> Boulangerie à double boucle (85/15) &amp; Protection de l&#x27;Asymptote de $\\TeX$ par $V_i(t) = 1 + R_i(t)$ (Chapitres 5 et 6)",
+        "<strong>Acte IV :</strong> Rétrofits Droit à la réparation, Schémas RocksDB séparés &amp; Nœud Enveloppant (Chapitres 7 et 8)",
+        "<strong>Statut de production :</strong> Dossier source 4 actes, invite NotebookLM (&lt; 500 car.), paroles originales et métadonnées YouTube prêts — en attente du rendu audio <code>fr-CA</code>."
+      ],
+      "songTitle": "Chanson thème originale : « Pas d'étiquette de prix sur la bouilloire (Le Grand Livre qui disparaît) » (Les Fréquences de 48 Volts — Édition Montréal)",
+      "lyrics": "[Intro : Guitare acoustique arpégée, contrebasse et souffle chaud d'accordéon diatonique dans une cuisine de quartier]\n\n  [Couplet 1]\n  Cinquante tonnes de terre noire et la batterie d'hiver\n  Dix hectares de cèdre blanc près du ruisseau clair\n  Essayez de tout plier dans un seul signe de dollar\n  Et le tableur oublie vite ce que l'eau lie sans retard\n  Alors on jette les enchères, on ferme le casino\n  On compte les milligrammes et kelvins au vrai niveau\n  Un milliwatt sur une milliseconde allume l'étincelle\n  Un microjoule de chaleur que la ruelle met en commun pour elle\n\n  [Refrain]\n  Pas d'étiquette sur la bouilloire, aucun péage sur la berceuse\n  Dix mille points de base brillent sous la lune heureuse\n  Quand le soleil de vendredi vous mène vers les sommets du Nord\n  Le Garde-Manger clôt le bail sans réclamer d'effort\n  Zéro texto sur l'écran, zéro miche perdue au comptoir\n  Juste un grand livre conçu pour disparaître dans l'espoir !\n\n  [Couplet 2]\n  On a tiré un vieux four noir de la rouille du hangar\n  Avec sa carte noyée d'époxy pour forcer le retard\n  Une clé de treize millimètres et un cœur ouvert qui bat\n  Quatre cents kilos de fonte revivent entre nos bras\n  Le bac Gastronorm glisse droit du four jusqu'au triporteur\n  Et quand le logiciel s'endort sur la paix d'un moteur\n  Le mérite redescend à zéro où le bogue s'est effacé\n  Mais un-plus-R garde la voix pour que nul ne soit écarté\n\n  [Refrain]\n  Pas d'étiquette sur la bouilloire, aucun péage sur la berceuse\n  Dix mille points de base brillent sous la lune heureuse\n  Quand le soleil de vendredi vous mène vers les sommets du Nord\n  Le Garde-Manger clôt le bail sans réclamer d'effort\n  Zéro texto sur l'écran, zéro miche perdue au comptoir\n  Juste un grand livre conçu pour disparaître dans l'espoir !\n\n  [Finale]\n  Les carottes comptent en kelvins... les rabots comptent en tours...\n  Le bus de pannes sommeille pendant que crépite le four.",
+      "sourcePack": "../doc/podcast/season2/fr-ca/episodes/06.source.pack.md",
+      "youtubeMeta": "../doc/podcast/season2/fr-ca/episodes/ep06_youtube_metadata.md"
     },
     "7": {
       "status": "planned",
       "enMap": "4",
       "ptMap": "7",
-      "tag": "SAISON 02 FR-CA // ÉPISODE 07 • COUCHE 3 — PARTIE 2 • EN PRÉPARATION",
+      "tag": "SAISON 02 FR-CA // ÉPISODE 07 • COUCHE 3 — PARTIE 2 • DOSSIER PRÊT",
       "title": "Le Grand Livre qui s’efface dans l’abondance (Partie 2) : RocksDB + CRDTs, Canaux bilatéraux BCC & 25 Scénarios",
       "desc": "doc/book_layer3 (Ch. 9–14) : éclats pré-partition survivant à une tempête de 72 h, canaux bilatéraux à somme nulle entre Montréal et les Laurentides sans banques.",
-      "video": "", "audio": "", "music": "",
-      "poster": "../doc/podcast/renders/ep04/scenes/scene_08.png", "sceneFolder": "ep04", "sceneCount": 15,
-      "streamLabel": "> STUDIO MONTRÉAL FR-CA : Épisode en file de production (Couche 3 — Partie 2)",
-      "chapters": [],
-      "notes": ["<strong>Ancrage Montréal :</strong> Convergence CRDT après isolement hivernal et tour complet des 25 scénarios économiques."],
-      "songTitle": "Chanson thème prévue : « Somme nulle du fleuve aux Laurentides »",
-      "lyrics": "[En préparation pour le swarm Radio Lambda Québec FR-CA]"
+      "video": "",
+      "audio": "",
+      "music": "",
+      "poster": "../doc/podcast/renders/ep04/scenes/scene_08.png",
+      "sceneFolder": "ep04",
+      "sceneCount": 15,
+      "streamLabel": "> DOSSIER SOURCE & PROMPTS PRÊTS : doc/podcast/season2/fr-ca/episodes/07.source.pack.md (Théo & Maya • Audio à générer)",
+      "chapters": [
+        {
+          "sec": 0,
+          "time": "ACTE I",
+          "name": "RocksDB, Automerge CRDTs, Partitionnement pré-rupture, « Défaillance avant malice » & Canaux BCC (Chapitre 9)"
+        },
+        {
+          "sec": 0,
+          "time": "ACTE II",
+          "name": "La Couche 3 vivante à travers les Vagues A, B, C et D (Zero à Xi, Chapitres 10 à 12)"
+        },
+        {
+          "sec": 0,
+          "time": "ACTE III",
+          "name": "Vagues E et F (Epsilon à Omega) & La Voix inaltérable de l'aîné en Phi (Chapitre 13)"
+        },
+        {
+          "sec": 0,
+          "time": "ACTE IV",
+          "name": "Audit honnête de src/daemons/col-storaged/ & Le Grand Livre qui disparaît (Chapitre 14)"
+        }
+      ],
+      "notes": [
+        "<strong>Acte I :</strong> RocksDB, Automerge CRDTs, Partitionnement pré-rupture, « Défaillance avant malice » &amp; Canaux BCC (Chapitre 9)",
+        "<strong>Acte II :</strong> La Couche 3 vivante à travers les Vagues A, B, C et D (Zero à Xi, Chapitres 10 à 12)",
+        "<strong>Acte III :</strong> Vagues E et F (Epsilon à Omega) &amp; La Voix inaltérable de l&#x27;aîné en Phi (Chapitre 13)",
+        "<strong>Acte IV :</strong> Audit honnête de src/daemons/col-storaged/ &amp; Le Grand Livre qui disparaît (Chapitre 14)",
+        "<strong>Statut de production :</strong> Dossier source 4 actes, invite NotebookLM (&lt; 500 car.), paroles originales et métadonnées YouTube prêts — en attente du rendu audio <code>fr-CA</code>."
+      ],
+      "songTitle": "Chanson thème originale : « Somme nulle entre les deux rives (La Voix de l'aîné ne s'éteint pas) » (Les Fréquences de 48 Volts — Édition Montréal)",
+      "lyrics": "[Intro : Guitare acoustique arpégée, flûte en bois et violoncelle évoquant la brume matinale sur le fleuve Saint-Laurent]\n\n  [Couplet 1]\n  Si le verglas rompt la ligne entre le mont et la vallée\n  Chaque ruelle garde sa graine dans ses propres mains scellées\n  Il n'existe aucune pièce flottant pour doubler la mise\n  Chaque sac de farine blanche est ancré sous la remise\n  Et si le compteur du jardin dévie dans la matinée\n  On cherche d'abord la toile d'araignée avant d'accuser le voisin fatigué\n\n  [Refrain]\n  Somme nulle entre les deux rives, sans intérêt à payer\n  Ce qui descend en bois franc remonte en pain partagé\n  Et quand le vieux menuisier accroche enfin son ciseau\n  Le bonus peut bien s'envoler avec la brise sur l'eau\n  Mais ses dix mille points de base gardent tout leur éclat—\n  La voix de qui bâtit la vie ne s'effacera pas !\n\n  [Couplet 2]\n  Douze ateliers sous le même toit sans querelle de couloir\n  Douze baux de frontière suffisent pour se comprendre le soir\n  L'apprenti signe avec la maître en réparant le vieux four\n  Trois cent cinquante points pour voir la fonte renaître au grand jour\n  Et quand la tempête passe, le Jubilé blanchit le tableau\n  Pour que le grand livre s'efface sous un ciel plus beau\n\n  [Refrain]\n  Somme nulle entre les deux rives, sans intérêt à payer\n  Ce qui descend en bois franc remonte en pain partagé\n  Et quand le vieux menuisier accroche enfin son ciseau\n  Le bonus peut bien s'envoler avec la brise sur l'eau\n  Mais ses dix mille points de base gardent tout leur éclat—\n  La voix de qui bâtit la vie ne s'effacera pas !\n\n  [Finale]\n  Zéro dette dans le cahier... nulle peur de vieillir ici...\n  L'abondance c'est le silence où chaque être s'épanouit.",
+      "sourcePack": "../doc/podcast/season2/fr-ca/episodes/07.source.pack.md",
+      "youtubeMeta": "../doc/podcast/season2/fr-ca/episodes/ep07_youtube_metadata.md"
     },
     "8": {
       "status": "planned",
       "enMap": "5",
       "ptMap": "8",
-      "tag": "SAISON 02 FR-CA // ÉPISODE 08 • COUCHE 4 — PARTIE 1 • EN PRÉPARATION",
+      "tag": "SAISON 02 FR-CA // ÉPISODE 08 • COUCHE 4 — PARTIE 1 • DOSSIER PRÊT",
       "title": "Le Métronome silencieux de la liberté conviviale (Partie 1) : col-execd, ClaimHandle 24B, WASM zéro-float & Sagas",
       "desc": "doc/book_layer4 (Ch. 1–7) : outils conviviaux d’Ivan Illich sans patron algorithmique, jetons aveugles ClaimHandle de 24 octets, BPMN 2.0/WASM et sagas de récupération de Georgescu-Roegen.",
-      "video": "", "audio": "", "music": "",
-      "poster": "../doc/podcast/renders/ep05/scenes/scene_01.png", "sceneFolder": "ep05", "sceneCount": 15,
-      "streamLabel": "> STUDIO MONTRÉAL FR-CA : Épisode en file de production (Couche 4 — Partie 1)",
-      "chapters": [],
-      "notes": ["<strong>Ancrage Montréal :</strong> Orchestration déterministe à 10 Hz et UX calme sur écrans E-Ink."],
-      "songTitle": "Chanson thème prévue : « Dix battements par seconde »",
-      "lyrics": "[En préparation pour le swarm Radio Lambda Québec FR-CA]"
+      "video": "",
+      "audio": "",
+      "music": "",
+      "poster": "../doc/podcast/renders/ep05/scenes/scene_01.png",
+      "sceneFolder": "ep05",
+      "sceneCount": 15,
+      "streamLabel": "> DOSSIER SOURCE & PROMPTS PRÊTS : doc/podcast/season2/fr-ca/episodes/08.source.pack.md (Théo & Maya • Audio à générer)",
+      "chapters": [
+        {
+          "sec": 0,
+          "time": "ACTE I",
+          "name": "La Membrane bilatérale (col-execd) et la mort du patron algorithmique (Chapitre 1)"
+        },
+        {
+          "sec": 0,
+          "time": "ACTE II",
+          "name": "Machine BPMN/WASM zéro-float & Franchise Open-Source .colpkg (Chapitres 2 et 3)"
+        },
+        {
+          "sec": 0,
+          "time": "ACTE III",
+          "name": "Cascade matérielle en 3 niveaux, ActuationEnvelopeV1 & Sagas de Georgescu-Roegen (Chapitres 4 et 5)"
+        },
+        {
+          "sec": 0,
+          "time": "ACTE IV",
+          "name": "Routeur pull conscient de la santé, Loi de Little & UX Calme E-Ink 0 mW (Chapitres 6 et 7)"
+        }
+      ],
+      "notes": [
+        "<strong>Acte I :</strong> La Membrane bilatérale (col-execd) et la mort du patron algorithmique (Chapitre 1)",
+        "<strong>Acte II :</strong> Machine BPMN/WASM zéro-float &amp; Franchise Open-Source .colpkg (Chapitres 2 et 3)",
+        "<strong>Acte III :</strong> Cascade matérielle en 3 niveaux, ActuationEnvelopeV1 &amp; Sagas de Georgescu-Roegen (Chapitres 4 et 5)",
+        "<strong>Acte IV :</strong> Routeur pull conscient de la santé, Loi de Little &amp; UX Calme E-Ink 0 mW (Chapitres 6 et 7)",
+        "<strong>Statut de production :</strong> Dossier source 4 actes, invite NotebookLM (&lt; 500 car.), paroles originales et métadonnées YouTube prêts — en attente du rendu audio <code>fr-CA</code>."
+      ],
+      "songTitle": "Chanson thème originale : « Le Métronome silencieux (Reel de l'atelier sans patron) » (Les Fréquences de 48 Volts — Édition Montréal)",
+      "lyrics": "[Intro : Guitare acoustique vive, cliquetis discret d'un métronome en bois et deux coups de talon de podorythmie dans l'atelier]\n\n  [Couplet 1]\n  Pas de sifflet d'usine ici, pas d'écran pour nous épier\n  Aucun patron numérique pour compter nos pas sur le plancher\n  Sur le mur de la cuisine le papier E-Ink dort à zéro milliwatt\n  Montrant la courbe du levain au matin clair qui éclate\n  Vingt-quatre octets dans le ClaimHandle réservent le blé d'ici\n  Zéro virgule flottante — l'entier exact a suffi !\n\n  [Refrain]\n  C'est le métronome silencieux de notre liberté\n  Comme une veillée de musique au cœur du vieux quartier\n  La partition tient la cadence au creux de nos mains libres\n  Pour laisser place à l'amitié, au rire et aux beaux livres !\n  Ce n'est pas un fouet, c'est un compas, un outil convivial\n  Dans la Franchise ouverte de notre atelier communal !\n\n  [Couplet 2]\n  Et si le vent d'hiver coupe la ligne et fait tomber le four\n  En physique nul contrôle-Z ne ramène en arrière le jour\n  Georgescu-Roegen l'a montré : la matière marche vers l'avant\n  Alors la Saga de sauvetage transforme la pâte proprement\n  Rien ne devient jamais orphelin, aucune erreur n'est punie\n  La chambre froide ou le compost redonne souffle à la vie !\n\n  [Pont : Dialogue vif entre le violon québécois et l'accordéon au rythme d'une pédale d'atelier]\n\n  [Finale]\n  Appuie du pied sur la pédale avec les mains pleines de farine\n  Le tempo du quartier bat doux tout près de la cuisine\n  Zéro flottant, zéro patron...\n  Juste le pouls de la maison.",
+      "sourcePack": "../doc/podcast/season2/fr-ca/episodes/08.source.pack.md",
+      "youtubeMeta": "../doc/podcast/season2/fr-ca/episodes/ep08_youtube_metadata.md"
     },
     "9": {
       "status": "planned",
       "enMap": "5",
       "ptMap": "9",
-      "tag": "SAISON 02 FR-CA // ÉPISODE 09 • COUCHE 4 — PARTIE 2 • EN PRÉPARATION",
+      "tag": "SAISON 02 FR-CA // ÉPISODE 09 • COUCHE 4 — PARTIE 2 • DOSSIER PRÊT",
       "title": "Le Métronome silencieux (Partie 2) : Porte Canari 10 000 ticks Oasis, Audit Lot 402 & Chorégraphie des 25 Scénarios",
       "desc": "doc/book_layer4 (Ch. 8–14) : répétition de 10 000 ticks dans Oasis avant d’ouvrir une vanne physique, audit du Lot 402 et chorégraphie des vagues A à F.",
-      "video": "", "audio": "", "music": "",
-      "poster": "../doc/podcast/renders/ep05/scenes/scene_08.png", "sceneFolder": "ep05", "sceneCount": 15,
-      "streamLabel": "> STUDIO MONTRÉAL FR-CA : Épisode en file de production (Couche 4 — Partie 2)",
-      "chapters": [],
-      "notes": ["<strong>Ancrage Montréal :</strong> Transparence totale sur les plafonds du prototype et la feuille de route v5.0."],
-      "songTitle": "Chanson thème prévue : « Dix mille ticks avant l’aube »",
-      "lyrics": "[En préparation pour le swarm Radio Lambda Québec FR-CA]"
+      "video": "",
+      "audio": "",
+      "music": "",
+      "poster": "../doc/podcast/renders/ep05/scenes/scene_08.png",
+      "sceneFolder": "ep05",
+      "sceneCount": 15,
+      "streamLabel": "> DOSSIER SOURCE & PROMPTS PRÊTS : doc/podcast/season2/fr-ca/episodes/09.source.pack.md (Théo & Maya • Audio à générer)",
+      "chapters": [
+        {
+          "sec": 0,
+          "time": "ACTE I",
+          "name": "La Porte Canari de 10 000 ticks dans le simulateur Oasis (Chapitre 8)"
+        },
+        {
+          "sec": 0,
+          "time": "ACTE II",
+          "name": "Audit honnête du code C++20 du Lot 402 — Réussites, Plafonds & Horizon v5.0 (Chapitre 8 Audit)"
+        },
+        {
+          "sec": 0,
+          "time": "ACTE III",
+          "name": "Chorégraphie des 25 Scénarios — Vagues A, B et C (S-01 à S-14, Chapitres 9 à 12)"
+        },
+        {
+          "sec": 0,
+          "time": "ACTE IV",
+          "name": "Vagues D, E et F (S-15 à S-25) & Le Silence du Scénario Omega (Chapitres 13 et 14)"
+        }
+      ],
+      "notes": [
+        "<strong>Acte I :</strong> La Porte Canari de 10 000 ticks dans le simulateur Oasis (Chapitre 8)",
+        "<strong>Acte II :</strong> Audit honnête du code C++20 du Lot 402 — Réussites, Plafonds &amp; Horizon v5.0 (Chapitre 8 Audit)",
+        "<strong>Acte III :</strong> Chorégraphie des 25 Scénarios — Vagues A, B et C (S-01 à S-14, Chapitres 9 à 12)",
+        "<strong>Acte IV :</strong> Vagues D, E et F (S-15 à S-25) &amp; Le Silence du Scénario Omega (Chapitres 13 et 14)",
+        "<strong>Statut de production :</strong> Dossier source 4 actes, invite NotebookLM (&lt; 500 car.), paroles originales et métadonnées YouTube prêts — en attente du rendu audio <code>fr-CA</code>."
+      ],
+      "songTitle": "Chanson thème originale : « Dix mille ticks avant l'aurore » (Les Fréquences de 48 Volts — Édition Montréal)",
+      "lyrics": "[Intro : Guitare acoustique 12 cordes cristalline et flûte traversière en bois évoquant le premier jour sur le Saint-Laurent]\n\n  [Couplet 1]\n  Avant que le contacteur touche le cuivre de la sous-station\n  Avant que la flamme réveille le grand four de la maison\n  Dix mille aurores ont déjà tourné dans le simulateur\n  Dans le miroir clair d'Oasis l'orage a passé son heure\n  Personne n'est cobaye de la hâte, nul ne marche à l'aveuglette\n  Le code danse avec la physique avant que la rue s'y prête\n\n  [Refrain]\n  Dix mille ticks avant l'aurore, la recette a déjà prouvé\n  Qu'elle tient bon dans la sécheresse et sous le ciel de janvier\n  Vingt-cinq chemins grands ouverts, du grand feu jusqu'à la fête\n  Quand la machine apprend le silence, la vraie parole est prête !\n\n  [Couplet 2]\n  À la scierie le bois d'épinette attend dix-huit mois pour sécher\n  Dans la maison d'accueil quelqu'un veille toute la nuit sans clé\n  Si deux cents sinistrés arrivent fuyant l'eau qui monte aux quais\n  La cuisine triple le bouillon et l'abri s'ouvre en paix\n  Et quand la récolte s'achève, le système dit tout doucement :\n  « Fermez les tours et les perceuses, c'est fête pour les gens ! »\n\n  [Pont : Harmonie vocale ample à la manière d'Harmonium sur piano Rhodes et flûte boréale]\n\n  [Finale]\n  À l'Horizon Omega le pain chaud fume dans le matin clair\n  Aucun écran ne brille au visage, aucun chef ne donne d'air\n  Rien que l'odeur du café frais dans la brise de la ruelle...\n  Et toute la liberté tranquille d'une vie qui nous appelle.",
+      "sourcePack": "../doc/podcast/season2/fr-ca/episodes/09.source.pack.md",
+      "youtubeMeta": "../doc/podcast/season2/fr-ca/episodes/ep09_youtube_metadata.md"
     },
     "10": {
       "status": "planned",
       "enMap": "6",
       "ptMap": "10",
-      "tag": "SAISON 02 FR-CA // ÉPISODE 10 • COUCHE 5 — PARTIE 1 • EN PRÉPARATION",
+      "tag": "SAISON 02 FR-CA // ÉPISODE 10 • COUCHE 5 — PARTIE 1 • DOSSIER PRÊT",
       "title": "Gouvernance polycentrique sans dirigeants (Partie 1) : col-kmsd, ATECC608A, Loi V_i(t)=1+R_i(t), Ostrom & BPVP",
       "desc": "doc/book_layer5 (Ch. 1–5) : comment gouverner 2 600 flux sans « trop de soirées de comité », immunité Sybil physique et les 4 piliers constitutionnels d’Elinor Ostrom.",
-      "video": "", "audio": "", "music": "",
-      "poster": "../doc/podcast/renders/ep06/scenes/scene_01.png", "sceneFolder": "ep06", "sceneCount": 15,
-      "streamLabel": "> STUDIO MONTRÉAL FR-CA : Épisode en file de production (Couche 5 — Partie 1)",
-      "chapters": [],
-      "notes": ["<strong>Ancrage Montréal :</strong> Hyperviseurs d’enveloppe fractale adaptés aux coopératives d’habitation et triplex montréalais."],
-      "songTitle": "Chanson thème prévue : « Personne ne vaut moins qu’un »",
-      "lyrics": "[En préparation pour le swarm Radio Lambda Québec FR-CA]"
+      "video": "",
+      "audio": "",
+      "music": "",
+      "poster": "../doc/podcast/renders/ep06/scenes/scene_01.png",
+      "sceneFolder": "ep06",
+      "sceneCount": 15,
+      "streamLabel": "> DOSSIER SOURCE & PROMPTS PRÊTS : doc/podcast/season2/fr-ca/episodes/10.source.pack.md (Théo & Maya • Audio à générer)",
+      "chapters": [
+        {
+          "sec": 0,
+          "time": "ACTE I",
+          "name": "La Membrane bilatérale (col-kmsd), la garde en silicium (ATECC608A) et la fin du root (Préface, Chapitres 1 et 2)"
+        },
+        {
+          "sec": 0,
+          "time": "ACTE II",
+          "name": "Immunité Sybil physique et Loi unifiée de vote $V_i(t) = 1 + R_i(t)$ à l'Asymptote du $\\TeX$ (Chapitres 1.5 et 3)"
+        },
+        {
+          "sec": 0,
+          "time": "ACTE III",
+          "name": "Gouverner 2 600 flux sans « trop de soirées » — Enveloppes, 4 Piliers et Bicaméralisme (Chapitre 4)"
+        },
+        {
+          "sec": 0,
+          "time": "ACTE IV",
+          "name": "Le protocole de vote secret BPVP, la fédération et l'Hyperviseur du Nœud Enveloppant (Chapitre 5)"
+        }
+      ],
+      "notes": [
+        "<strong>ACTE I :</strong> La Membrane bilatérale (col-kmsd), la garde en silicium (ATECC608A) et la fin du root (Préface, Chapitres 1 et 2)",
+        "<strong>ACTE II :</strong> Immunité Sybil physique et Loi unifiée de vote $V_i(t) = 1 + R_i(t)$ à l&#x27;Asymptote du $\\TeX$ (Chapitres 1.5 et 3)",
+        "<strong>ACTE III :</strong> Gouverner 2 600 flux sans « trop de soirées » — Enveloppes, 4 Piliers et Bicaméralisme (Chapitre 4)",
+        "<strong>ACTE IV :</strong> Le protocole de vote secret BPVP, la fédération et l&#x27;Hyperviseur du Nœud Enveloppant (Chapitre 5)",
+        "<strong>Statut de production :</strong> Dossier source 4 actes, invite NotebookLM (&lt; 500 car.), paroles originales et métadonnées YouTube prêts — en attente du rendu audio <code>fr-CA</code>."
+      ],
+      "songTitle": "Chanson thème originale : « Personne ne vaut moins qu'Un (Et le plafond est Pi) » (Les Fréquences de 48 Volts — Édition Montréal)",
+      "lyrics": "[Intro : Violon québécois et accordéon diatonique tissant une mélodie vive sur un tempo de podorythmie boisée]\n\n[Couplet 1]\nFini les assemblées de condo jusqu'à minuit moins quart\nFini le roi du mot de passe qui coupe tout dans le noir\nLe vieux compte root s'est évaporé dans le givre de janvier\nLa clé dort dans la puce et dans notre amitié\nSi madame Gagnon perd son porte-clés dans la neige du trottoir\nTrois voisins autour d'un café vont le renaître ce soir !\n\n[Refrain]\nDans notre ruelle verte, personne ne vaut moins qu'Un !\nC'est le plancher sacré de tout le monde en commun !\nMais celle qui connaît les fils et qui répare l'onduleur\nAdditionne son métier pour garder le quartier à l'heure\nElle monte tout doucement, sans jamais devenir roi ici\nParce que la courbe de Knuth s'arrête juste à Pi !\nTrois virgule quatorze, pas un point de base de plus\nQuatre apprentis ensemble pèsent plus lourd que le plus connu !\n\n[Couplet 2]\nL'ingénieure à la sous-station pèse quatre sur les relais\nMais quand on vote pour l'école ou les érables du parc d'à côté\nSon bulletin redevient exactement égal au mien\nZéro passe-droit, zéro trône, zéro baron qui retient\nChaque règlement naît avec son soleil couchant\nS'il ne sert plus la vie, il s'efface au printemps !\n\n[Pont : Dialogue joyeux d'accordéon et de violon ponctué par le clic d'une carte à puce sur du bois franc]\n\n[Finale]\nVingt minutes par semaine et tout le reste à respirer\nPedersen garde le secret de ce que tu viens de voter\nPersonne ne vaut moins qu'Un...\nEt le plafond est Pi dans notre commun !",
+      "sourcePack": "../doc/podcast/season2/fr-ca/episodes/10.source.pack.md",
+      "youtubeMeta": "../doc/podcast/season2/fr-ca/episodes/ep10_youtube_metadata.md"
     },
     "11": {
       "status": "planned",
       "enMap": "6",
       "ptMap": "11",
-      "tag": "SAISON 02 FR-CA // ÉPISODE 11 • COUCHE 5 — PARTIE 2 • EN PRÉPARATION",
+      "tag": "SAISON 02 FR-CA // ÉPISODE 11 • COUCHE 5 — PARTIE 2 • DOSSIER PRÊT",
       "title": "Gouvernance polycentrique (Partie 2) : Soins zéro-jeton, Sortie refuge < 500 ms (art. 1974.1 C.c.Q.) & Équijustice",
       "desc": "doc/book_layer5 (Ch. 6–14) : soins inconditionnels, sortie unilatérale en < 500 ms appuyée par l’art. 1974.1 C.c.Q., justice transformatrice (Équijustice) et défaillance avant malice.",
-      "video": "", "audio": "", "music": "",
-      "poster": "../doc/podcast/renders/ep06/scenes/scene_08.png", "sceneFolder": "ep06", "sceneCount": 15,
-      "streamLabel": "> STUDIO MONTRÉAL FR-CA : Épisode en file de production (Couche 5 — Partie 2)",
-      "chapters": [],
-      "notes": ["<strong>Ancrage Montréal :</strong> Intégration directe du Code civil du Québec et du Cocon post-partum soutenu par le RQAP."],
-      "songTitle": "Chanson thème prévue : « Cinq cents millisecondes vers le refuge »",
-      "lyrics": "[En préparation pour le swarm Radio Lambda Québec FR-CA]"
+      "video": "",
+      "audio": "",
+      "music": "",
+      "poster": "../doc/podcast/renders/ep06/scenes/scene_08.png",
+      "sceneFolder": "ep06",
+      "sceneCount": 15,
+      "streamLabel": "> DOSSIER SOURCE & PROMPTS PRÊTS : doc/podcast/season2/fr-ca/episodes/11.source.pack.md (Théo & Maya • Audio à générer)",
+      "chapters": [
+        {
+          "sec": 0,
+          "time": "ACTE I",
+          "name": "Les soins à zéro jeton, la cascade en 5 paliers et les boucliers de vie (Chapitre 6)"
+        },
+        {
+          "sec": 0,
+          "time": "ACTE II",
+          "name": "Sanctuaire intime, Sortie sécuritaire en < 500 ms (art. 1974.1 C.c.Q.) et Jurisprudence à deux vitesses (Chapitre 7)"
+        },
+        {
+          "sec": 0,
+          "time": "ACTE III",
+          "name": "L'Audit honnête du code C++20 du Lot 402 (Chapitre 8)"
+        },
+        {
+          "sec": 0,
+          "time": "ACTE IV",
+          "name": "La Constitution sous le feu — Les 25 Scénarios des Ondes A à F (Chapitres 9 à 14)"
+        }
+      ],
+      "notes": [
+        "<strong>ACTE I :</strong> Les soins à zéro jeton, la cascade en 5 paliers et les boucliers de vie (Chapitre 6)",
+        "<strong>ACTE II :</strong> Sanctuaire intime, Sortie sécuritaire en &lt; 500 ms (art. 1974.1 C.c.Q.) et Jurisprudence à deux vitesses (Chapitre 7)",
+        "<strong>ACTE III :</strong> L&#x27;Audit honnête du code C++20 du Lot 402 (Chapitre 8)",
+        "<strong>ACTE IV :</strong> La Constitution sous le feu — Les 25 Scénarios des Ondes A à F (Chapitres 9 à 14)",
+        "<strong>Statut de production :</strong> Dossier source 4 actes, invite NotebookLM (&lt; 500 car.), paroles originales et métadonnées YouTube prêts — en attente du rendu audio <code>fr-CA</code>."
+      ],
+      "songTitle": "Chanson thème originale : « Cinq cents millisecondes pour la liberté » (Les Fréquences de 48 Volts — Édition Montréal)",
+      "lyrics": "[Intro : Guitare acoustique nylon et violoncelle en dialogue calme, comme un pas régulier sur le bois franc]\n\n[Couplet 1]\nIci le nouveau-né qui vient d'ouvrir les yeux\nEt mon oncle Gilles dont la mémoire s'envole un peu\nN'ont jamais à prouver sur une feuille ou un écran\nQu'ils méritent le pain, le chauffage et le printemps\nCar la vie ne demande pas permission au comptoir\nLe soin est la racine de tout notre savoir !\n\n[Refrain]\nEt toute porte qui abrite doit savoir libérer\nEn cinq cents millisecondes la serrure va changer\nNulle femme n'est captive de la peur ou d'un bail\nPas besoin d'un conseil ni d'attendre qu'on s'en aille !\nSortie sécuritaire d'un geste de sa propre main\nUne maison n'est libre que si s'ouvrir reste certain !\n\n[Couplet 2]\nSi le tour a cassé, on ne cherche pas de coupable\nLa boîte noire d'Oasis répare la pièce instable\nEt si deux cœurs se blessent, point de cage ni d'agent\nMais le cercle de paix qui écoute patiemment\nTout pouvoir d'exception naît avec son sablier\nAprès soixante-douze heures le verrou doit céder !\n\n[Pont : Chœur communautaire lumineux soutenu par le violoncelle et les accords ouverts du piano]\n\n[Finale]\nSans roi, sans otage, sans colonie au départ\nLe nœud-fille qui s'envole grandit libre quelque part\nCinq cents millisecondes...\nEt toute la vie devant nous pour éclore dans ce monde.",
+      "sourcePack": "../doc/podcast/season2/fr-ca/episodes/11.source.pack.md",
+      "youtubeMeta": "../doc/podcast/season2/fr-ca/episodes/ep11_youtube_metadata.md"
     },
     "12": {
       "status": "planned",
       "enMap": "7",
       "ptMap": "12",
-      "tag": "SAISON 02 FR-CA // ÉPISODE 12 • COUCHE 6 — PARTIE 1 • EN PRÉPARATION",
+      "tag": "SAISON 02 FR-CA // ÉPISODE 12 • COUCHE 6 — PARTIE 1 • DOSSIER PRÊT",
       "title": "La Communauté sémantique (Partie 1) : 5 Lentilles, Compilateur sociétal, Semantic Diff, Ontologies Tiohtià:ke & LLM",
       "desc": "doc/book_layer6 (Ch. 1–5) : Couche 6 comme démon sémantique style HTTP, 5 familles de lentilles, ontologies Kanien’kehá:ka / Anishinaabe de Tiohtià:ke et double bac à sable LLM hors-ligne.",
-      "video": "", "audio": "", "music": "",
-      "poster": "../doc/podcast/renders/ep07/scenes/scene_01.png", "sceneFolder": "ep07", "sceneCount": 15,
-      "streamLabel": "> STUDIO MONTRÉAL FR-CA : Épisode en file de production (Couche 6 — Partie 1)",
-      "chapters": [],
-      "notes": ["<strong>Ancrage Montréal :</strong> Conversion transparente « 2×4 », « 3/4 po », « tasse » et « °C » vers les entiers SI 64 bits."],
-      "songTitle": "Chanson thème prévue : « Cinq lentilles pour la même lumière »",
-      "lyrics": "[En préparation pour le swarm Radio Lambda Québec FR-CA]"
+      "video": "",
+      "audio": "",
+      "music": "",
+      "poster": "../doc/podcast/renders/ep07/scenes/scene_01.png",
+      "sceneFolder": "ep07",
+      "sceneCount": 15,
+      "streamLabel": "> DOSSIER SOURCE & PROMPTS PRÊTS : doc/podcast/season2/fr-ca/episodes/12.source.pack.md (Théo & Maya • Audio à générer)",
+      "chapters": [
+        {
+          "sec": 0,
+          "time": "ACTE I",
+          "name": "La fin du latin technocratique, le protocole HTTP sémantique et les 5 Familles de Lentilles (Préface & Chapitre 1)"
+        },
+        {
+          "sec": 0,
+          "time": "ACTE II",
+          "name": "Graphes unifiés, hachage sans collision et le Compilateur sociétal / Décompilateur de Semantic Diff (Chapitre 2)"
+        },
+        {
+          "sec": 0,
+          "time": "ACTE III",
+          "name": "L'Invariant métrologique à deux zones et les Ontologies plurielles de Tiohtià:ke / Mooniyang (Chapitres 2.5 et 3)"
+        },
+        {
+          "sec": 0,
+          "time": "ACTE IV",
+          "name": "Autoria humaine en 6 étapes, escapades sans surveillance et LLM de bordure en double bac à sable (Chapitres 3 à 5)"
+        }
+      ],
+      "notes": [
+        "<strong>ACTE I :</strong> La fin du latin technocratique, le protocole HTTP sémantique et les 5 Familles de Lentilles (Préface &amp; Chapitre 1)",
+        "<strong>ACTE II :</strong> Graphes unifiés, hachage sans collision et le Compilateur sociétal / Décompilateur de Semantic Diff (Chapitre 2)",
+        "<strong>ACTE III :</strong> L&#x27;Invariant métrologique à deux zones et les Ontologies plurielles de Tiohtià:ke / Mooniyang (Chapitres 2.5 et 3)",
+        "<strong>ACTE IV :</strong> Autoria humaine en 6 étapes, escapades sans surveillance et LLM de bordure en double bac à sable (Chapitres 3 à 5)",
+        "<strong>Statut de production :</strong> Dossier source 4 actes, invite NotebookLM (&lt; 500 car.), paroles originales et métadonnées YouTube prêts — en attente du rendu audio <code>fr-CA</code>."
+      ],
+      "songTitle": "Chanson thème originale : « Cinq lentilles pour la même lumière » (Les Fréquences de 48 Volts — Édition Montréal)",
+      "lyrics": "[Intro : Clarinette boisée et guitare acoustique ouvrant une valse légère aux accents de matin clair sur le Plateau]\n\n[Couplet 1]\nFini le latin des écrans qui fermaient les portes à clé\nPersonne n'a besoin du binaire pour pouvoir participer\nLa même lumière qui vient du fleuve, du cèdre et du métal\nTraverse le prisme limpide de notre grand cristal\nCinq lentilles différentes pour la même vérité\nSans mensonge dans le texte et sans personne pour manipuler !\n\n[Refrain]\nDans le Garde-Manger le joule devient soupe aux pois et pain\nDans l'Atelier les tasses comptent juste pour les deux mains\nL'enfant voit la rivière jouer dans son simulateur\nL'aînée de Tiohtià:ke lit l'érable dans sa chaleur\nEt le code ne peut jamais mentir au français de chez nous\nCinq lentilles pour la même lumière, à la hauteur de tous !\n\n[Couplet 2]\nSi quelqu'un cache une clause dans un coin de la tuyauterie\nLe décompilateur l'affiche avant qu'on vote un mardi\nEt l'intelligence locale qui sommeille au sous-sol\nN'est qu'une bibliothécaire qui connaît bien son rôle\nElle n'a ni vote ni trône ni clé sur nos relais\nElle pose de bonnes questions et s'efface en paix !\n\n[Pont : Dialogue chantant entre clarinette et contrebasse dans un éclat de soleil d'hiver]\n\n[Finale]\nDu chantier à la cuisine, de la graine au silicium\nChaque langue a sa demeure dans la maison du commun\nCinq lentilles pour la même lumière...\nQui éclaire nos deux mains.",
+      "sourcePack": "../doc/podcast/season2/fr-ca/episodes/12.source.pack.md",
+      "youtubeMeta": "../doc/podcast/season2/fr-ca/episodes/ep12_youtube_metadata.md"
     },
     "13": {
       "status": "planned",
       "enMap": "7",
       "ptMap": "13",
-      "tag": "SAISON 02 FR-CA // ÉPISODE 13 • COUCHE 6 — PARTIE 2 • EN PRÉPARATION",
+      "tag": "SAISON 02 FR-CA // ÉPISODE 13 • COUCHE 6 — PARTIE 2 • DOSSIER PRÊT",
       "title": "La Communauté sémantique (Partie 2) : Écrans E-Ink 0 mW, Agora avec dissidence co-signée & « Quand l’interface sait se taire »",
       "desc": "doc/book_layer6 (Ch. 6–14) : souveraineté de l’attention, affichage E-Ink 0 mW, co-signature obligatoire de la dissidence (Steelman) et foyers sans écran.",
-      "video": "", "audio": "", "music": "",
-      "poster": "../doc/podcast/renders/ep07/scenes/scene_08.png", "sceneFolder": "ep07", "sceneCount": 15,
-      "streamLabel": "> STUDIO MONTRÉAL FR-CA : Épisode en file de production (Couche 6 — Partie 2)",
-      "chapters": [],
-      "notes": ["<strong>Ancrage Montréal :</strong> Conformité linguistique Loi 101 / Loi 96 et accessibilité WCAG 2.2 AAA."],
-      "songTitle": "Chanson thème prévue : « Quand l’écran sait se taire »",
-      "lyrics": "[En préparation pour le swarm Radio Lambda Québec FR-CA]"
+      "video": "",
+      "audio": "",
+      "music": "",
+      "poster": "../doc/podcast/renders/ep07/scenes/scene_08.png",
+      "sceneFolder": "ep07",
+      "sceneCount": 15,
+      "streamLabel": "> DOSSIER SOURCE & PROMPTS PRÊTS : doc/podcast/season2/fr-ca/episodes/13.source.pack.md (Théo & Maya • Audio à générer)",
+      "chapters": [
+        {
+          "sec": 0,
+          "time": "ACTE I",
+          "name": "E-Ink à 0 mW, Souveraineté de l'attention, Espaces non médiés et WCAG 2.2 AAA (Chapitre 6)"
+        },
+        {
+          "sec": 0,
+          "time": "ACTE II",
+          "name": "L'Agora biorégionale, la Règle de Steelman co-signée et le Franchisage libre (Chapitre 7)"
+        },
+        {
+          "sec": 0,
+          "time": "ACTE III",
+          "name": "L'Audit honnête du code de référence du Lot 402 et le bulletin $V_i(t) = 1 + R_i(t)$ (Chapitre 8)"
+        },
+        {
+          "sec": 0,
+          "time": "ACTE IV",
+          "name": "Les Lentilles dans les 25 Scénarios et « Quand l'interface sait se taire » (Chapitres 9 à 14)"
+        }
+      ],
+      "notes": [
+        "<strong>ACTE I :</strong> E-Ink à 0 mW, Souveraineté de l&#x27;attention, Espaces non médiés et WCAG 2.2 AAA (Chapitre 6)",
+        "<strong>ACTE II :</strong> L&#x27;Agora biorégionale, la Règle de Steelman co-signée et le Franchisage libre (Chapitre 7)",
+        "<strong>ACTE III :</strong> L&#x27;Audit honnête du code de référence du Lot 402 et le bulletin $V_i(t) = 1 + R_i(t)$ (Chapitre 8)",
+        "<strong>ACTE IV :</strong> Les Lentilles dans les 25 Scénarios et « Quand l&#x27;interface sait se taire » (Chapitres 9 à 14)",
+        "<strong>Statut de production :</strong> Dossier source 4 actes, invite NotebookLM (&lt; 500 car.), paroles originales et métadonnées YouTube prêts — en attente du rendu audio <code>fr-CA</code>."
+      ],
+      "songTitle": "Chanson thème originale : « Quand l'écran sait se taire » (Les Fréquences de 48 Volts — Édition Montréal)",
+      "lyrics": "[Intro : Guitare nylon arpégée tout près du microphone avec deux notes cristallines de vibraphone]\n\n[Couplet 1]\nPas de pastille rouge qui crie dans ta main\nPas de fil sans fin pour voler ton matin\nSur le mur de brique l'encre dort en paix\nZéro milliwatt sur le tableau de craie\nTu lis en dix secondes l'avis du jardin\nPuis tu fermes le carnet pour prendre le pain.\n\n[Refrain]\nQuand l'écran sait se taire, le quartier s'entend vivre\nLes rires dans la ruelle et la neige sur les livres\nNulle voix minoritaire n'est poussée sous le banc\nMême la dissidence signe son avertissement\nCar la vérité entière n'a pas peur d'écouter\nQuand l'écran sait se taire, on recommence à se regarder !\n\n[Couplet 2]\nSi le verglas s'abat, les lettres s'agrandissent\nPour guider vers la soupe les gens qui frémissent\nEt quand vient l'automne et la fête des sucres d'octobre\nLe tableau de l'atelier met des poèmes sobre\nNous n'étions pas faits pour fixer une vitre froide\nNotre plus belle lentille est la main qu'on se serre sans garde !\n\n[Pont : Solo délicat de violoncelle et guitare acoustique comme une berceuse d'hiver]\n\n[Finale]\nDix secondes pour lire, quinze heures à aimer\nTirer le loquet de laiton et laisser le foyer parler\nL'écran a su se taire...\nLaisse la vie respirer.",
+      "sourcePack": "../doc/podcast/season2/fr-ca/episodes/13.source.pack.md",
+      "youtubeMeta": "../doc/podcast/season2/fr-ca/episodes/ep13_youtube_metadata.md"
     },
     "14": {
       "status": "planned",
       "enMap": "8",
       "ptMap": "14",
-      "tag": "SAISON 02 FR-CA // ÉPISODE 14 • COUCHE 7 — PARTIE 1 • EN PRÉPARATION",
+      "tag": "SAISON 02 FR-CA // ÉPISODE 14 • COUCHE 7 — PARTIE 1 • DOSSIER PRÊT",
       "title": "Le Cintre de bois & la Carapace québécoise (Partie 1) : VLAN 40, FUS (art. 1270 C.c.Q.), Coop de solidarité, Hydro-Québec & RAMQ",
       "desc": "doc/book_layer7 (Ch. 1–7) : pourquoi « le cintre » médiéval remplace la vieille métaphore, taxe de récupération (Kijiji -> RISC-V) et carapace complète du Code civil du Québec.",
-      "video": "", "audio": "", "music": "",
-      "poster": "../doc/podcast/renders/ep08/scenes/scene_01.png", "sceneFolder": "ep08", "sceneCount": 15,
-      "streamLabel": "> STUDIO MONTRÉAL FR-CA : Épisode en file de production (Couche 7 — Partie 1)",
-      "chapters": [],
-      "notes": ["<strong>Ancrage Montréal :</strong> Fiducie d’utilité sociale (Milton-Parc), RCCQ, Accorderies, Caisse d’économie solidaire Desjardins et CCQ/RBQ."],
-      "songTitle": "Chanson thème prévue : « Le Cintre de bois et la clé de voûte »",
-      "lyrics": "[En préparation pour le swarm Radio Lambda Québec FR-CA]"
+      "video": "",
+      "audio": "",
+      "music": "",
+      "poster": "../doc/podcast/renders/ep08/scenes/scene_01.png",
+      "sceneFolder": "ep08",
+      "sceneCount": 15,
+      "streamLabel": "> DOSSIER SOURCE & PROMPTS PRÊTS : doc/podcast/season2/fr-ca/episodes/14.source.pack.md (Théo & Maya • Audio à générer)",
+      "chapters": [
+        {
+          "sec": 0,
+          "time": "ACTE I",
+          "name": "Le Cintre de bois (le cintre), la bonne foi civique et la Taxe de bricolage (Préface, Chapitres 1 et 2)"
+        },
+        {
+          "sec": 0,
+          "time": "ACTE II",
+          "name": "Double Membrane (VLAN 40), Taux de change zéro et Rétrofits Droit à la réparation (Chapitres 1, 3 et 4)"
+        },
+        {
+          "sec": 0,
+          "time": "ACTE III",
+          "name": "La Carapace juridique québécoise — Volet A : Droit civil, Coopérative de solidarité, FUS et Érablières (Chapitres 5 et 6)"
+        },
+        {
+          "sec": 0,
+          "time": "ACTE IV",
+          "name": "La Carapace québécoise — Volet B : RCCQ/MAPAQ, Hydro-Québec, RAMQ, Desjardins et arrêt à $\\Phi_t = 0$ (Chapitres 6 et 7)"
+        }
+      ],
+      "notes": [
+        "<strong>ACTE I :</strong> Le Cintre de bois (le cintre), la bonne foi civique et la Taxe de bricolage (Préface, Chapitres 1 et 2)",
+        "<strong>ACTE II :</strong> Double Membrane (VLAN 40), Taux de change zéro et Rétrofits Droit à la réparation (Chapitres 1, 3 et 4)",
+        "<strong>ACTE III :</strong> La Carapace juridique québécoise — Volet A : Droit civil, Coopérative de solidarité, FUS et Érablières (Chapitres 5 et 6)",
+        "<strong>ACTE IV :</strong> La Carapace québécoise — Volet B : RCCQ/MAPAQ, Hydro-Québec, RAMQ, Desjardins et arrêt à $\\Phi_t = 0$ (Chapitres 6 et 7)",
+        "<strong>Statut de production :</strong> Dossier source 4 actes, invite NotebookLM (&lt; 500 car.), paroles originales et métadonnées YouTube prêts — en attente du rendu audio <code>fr-CA</code>."
+      ],
+      "songTitle": "Chanson thème originale : « Le Cintre de bois et la clé de voûte » (Les Fréquences de 48 Volts — Édition Montréal)",
+      "lyrics": "[Intro : Guitare 12 cordes et violon ouvrant un rythme de chantier entraînant sur le trottoir de Rosemont]\n\n[Couplet 1]\nPour monter une voûte en pierre au-dessus du Saint-Laurent\nLes maçons posent d'abord le bois qui porte en attendant\nLe cintre tient la courbe tant que l'arche n'est pas close\nMais quand la clé s'emboîte, le vrai granit repose !\nLa Couche Sept est ce cintre, notre coque de saison\nPour grandir en pleine lumière au cœur des lois d'la maison !\n\n[Refrain]\nOn n'est pas des parasites, on bâtit le quartier !\nLiberté d'association, solidarité sur papier !\nDans la coopérative le pain partagé reste franc\nLe terrain dort en fiducie hors de portée des marchands !\nEt chaque mois la taxe de bricolage va baisser\nJusqu'à ce que l'arche de pierre se tienne sans s'appuyer !\n\n[Couplet 2]\nDans Milton-Parc et les ruelles la FUS garde nos toits\nLes érablières au MRNF protègent le fond des bois\nLa cuisine RCCQ réchauffe nos boîtes à lunch d'hiver\nChez Desjardins notre réserve met les vieux fours au vert\nL'argent dehors n'achète jamais une voix ni le respect\nZéro taux de change ici où la vie passe au sommet !\n\n[Pont : Solo de mandoline et de violon rythmé par des battements de mains d'atelier]\n\n[Finale]\nPréparez le maillet, compagnons du matin clair\nQuand la voûte est bien fermée on enlève le bois d'hier\nLe cintre aura fait son œuvre...\nEt le pont touche le ciel ouvert !",
+      "sourcePack": "../doc/podcast/season2/fr-ca/episodes/14.source.pack.md",
+      "youtubeMeta": "../doc/podcast/season2/fr-ca/episodes/ep14_youtube_metadata.md"
     },
     "15": {
       "status": "planned",
       "enMap": "8",
       "ptMap": "15",
-      "tag": "SAISON 02 FR-CA // ÉPISODE 15 • COUCHE 7 — PARTIE 2 • EN PRÉPARATION",
+      "tag": "SAISON 02 FR-CA // ÉPISODE 15 • COUCHE 7 — PARTIE 2 • DOSSIER PRÊT",
       "title": "Le Cintre de bois (Partie 2) : Équation Φ_t = 0, Îlotage verglas < 16 ms, Non-existence des données (Loi 25) & Retrait du Cintre",
       "desc": "doc/book_layer7 (Ch. 8–14 + 25 Annexes) : extinction des factures externes, îlotage IEEE 1547 / Hydro-Québec, stérilité aux assignations sous la Loi 25 et Scénario Oméga.",
-      "video": "", "audio": "", "music": "",
-      "poster": "../doc/podcast/renders/ep08/scenes/scene_08.png", "sceneFolder": "ep08", "sceneCount": 15,
-      "streamLabel": "> STUDIO MONTRÉAL FR-CA : Épisode en file de production (Couche 7 — Partie 2)",
-      "chapters": [],
-      "notes": ["<strong>Ancrage Montréal :</strong> Dissolution volontaire de la coopérative au REQ lorsque la FUS perpétuelle boucle le cycle."],
-      "songTitle": "Chanson thème prévue : « Frappez les coins de bois (Fin du Cintre) »",
-      "lyrics": "[En préparation pour le swarm Radio Lambda Québec FR-CA]"
+      "video": "",
+      "audio": "",
+      "music": "",
+      "poster": "../doc/podcast/renders/ep08/scenes/scene_08.png",
+      "sceneFolder": "ep08",
+      "sceneCount": 15,
+      "streamLabel": "> DOSSIER SOURCE & PROMPTS PRÊTS : doc/podcast/season2/fr-ca/episodes/15.source.pack.md (Théo & Maya • Audio à générer)",
+      "chapters": [
+        {
+          "sec": 0,
+          "time": "ACTE I",
+          "name": "Équation de retrait ($\\Phi_t \\to 0$), Exportation résiduelle et Îlotage < 16 ms (Chapitres 7 à 9)"
+        },
+        {
+          "sec": 0,
+          "time": "ACTE II",
+          "name": "Illisibilité constructive, Non-existence des données (Loi 25) et défense de l'Asymptote du $\\TeX$ (Chapitre 10)"
+        },
+        {
+          "sec": 0,
+          "time": "ACTE III",
+          "name": "Simulation DES, les 3 Suites de Chaos v5.0 et l'Audit honnête C++20 de col-adversaryd (Chapitres 11 à 14)"
+        },
+        {
+          "sec": 0,
+          "time": "ACTE IV",
+          "name": "Les 25 Annexes (A-01 à A-25) et la Tombée du Cintre au Scénario Oméga (Chapitres 11 à 14 & Annexes)"
+        }
+      ],
+      "notes": [
+        "<strong>ACTE I :</strong> Équation de retrait ($\\Phi_t \\to 0$), Exportation résiduelle et Îlotage &lt; 16 ms (Chapitres 7 à 9)",
+        "<strong>ACTE II :</strong> Illisibilité constructive, Non-existence des données (Loi 25) et défense de l&#x27;Asymptote du $\\TeX$ (Chapitre 10)",
+        "<strong>ACTE III :</strong> Simulation DES, les 3 Suites de Chaos v5.0 et l&#x27;Audit honnête C++20 de col-adversaryd (Chapitres 11 à 14)",
+        "<strong>ACTE IV :</strong> Les 25 Annexes (A-01 à A-25) et la Tombée du Cintre au Scénario Oméga (Chapitres 11 à 14 &amp; Annexes)",
+        "<strong>Statut de production :</strong> Dossier source 4 actes, invite NotebookLM (&lt; 500 car.), paroles originales et métadonnées YouTube prêts — en attente du rendu audio <code>fr-CA</code>."
+      ],
+      "songTitle": "Chanson thème originale : « Frappez les cales (Le Cintre s'efface) » (Les Fréquences de 48 Volts — Édition Montréal)",
+      "lyrics": "[Intro : Guitare acoustique et cor d'harmonie solennels qui s'ouvrent sur un violon lumineux et un chœur de salle en bois]\n\n[Couplet 1]\nNulle cathédrale n'a jamais flotté seule dans l'azur\nIl fallut un cintre de bois pour monter la pierre dure\nOn a parti sur un lot avec vingt mille dollars comptés\nEt de vieux fours récupérés aux cartes verrouillées\nOn a payé l'impôt de bricolage tout en apprenant à souder\nSans jamais appeler nos voisins des cibles à exploiter !\n\n[Refrain]\nPosez la pierre du premier niveau jusqu'au dôme souverain !\nLa Fiducie protège nos toits pour quatre-vingt-dix-neuf matins !\nAucun taux de change dans la prise où veille le VLAN Quarante\nSeulement nos bacs Gastronorm et la clé métrique courante !\nEt quand la dépendance tombe sous deux cents points de base en mai —\nFrappez les cales du cintre, laissez l'échafaudage tomber !\n\n[Couplet 2]\nDe dix-huit mille par année jusqu'à zéro dollar payé\nLes cartes RISC-V ont remplacé la colle que l'industrie scellait\nLa fiducie de taxes tient bon, l'Hydro marque zéro cent\nEt l'absence même de registre protège les membres maintenant\nMaintenant Adversary-D reçoit SIG-TERM et ferme le portail\nLa voûte de la ruelle tient debout sans jamais faire de bataille !\n\n[Pont : Chœur puissant soutenu par le violon, l'accordéon et le cor d'harmonie]\n\n[Finale]\nGardez le Phare Planétaire allumé sur le grand fleuve clair...\nLe temps libre est entre nos mains, et la voûte respire l'air !",
+      "sourcePack": "../doc/podcast/season2/fr-ca/episodes/15.source.pack.md",
+      "youtubeMeta": "../doc/podcast/season2/fr-ca/episodes/ep15_youtube_metadata.md"
     },
     "16": {
       "status": "planned",
       "enMap": "9",
       "ptMap": "16",
-      "tag": "SAISON 02 FR-CA // ÉPISODE 16 • PARTIE UNIQUE • EN PRÉPARATION",
+      "tag": "SAISON 02 FR-CA // ÉPISODE 16 • PARTIE UNIQUE • DOSSIER PRÊT",
       "title": "Le Protocole Genèse & le Démarrage du Collectif : Cercle d’accueil, Libération ablative des dettes, Corvée & Mitose cellulaire",
       "desc": "doc/book_collective (Ch. 9 & 10) : démarrer de l’extérieur vers l’intérieur sans sélection élitiste, 4 piliers Oasis, bouclier juridique hors spéculation et mitose à 1 500 membres.",
-      "video": "", "audio": "", "music": "",
-      "poster": "../doc/podcast/renders/ep09/scenes/scene_01.png", "sceneFolder": "ep09", "sceneCount": 15,
-      "streamLabel": "> STUDIO MONTRÉAL FR-CA : Épisode en file de production (Protocole Genèse)",
-      "chapters": [],
-      "notes": ["<strong>Ancrage Montréal :</strong> Corvées hivernales non violentes et solidarité inter-quartiers."],
-      "songTitle": "Chanson thème prévue : « Le premier voyant DEL dans la brique rouge »",
-      "lyrics": "[En préparation pour le swarm Radio Lambda Québec FR-CA]"
+      "video": "",
+      "audio": "",
+      "music": "",
+      "poster": "../doc/podcast/renders/ep09/scenes/scene_01.png",
+      "sceneFolder": "ep09",
+      "sceneCount": 15,
+      "streamLabel": "> DOSSIER SOURCE & PROMPTS PRÊTS : doc/podcast/season2/fr-ca/episodes/16.source.pack.md (Théo & Maya • Audio à générer)",
+      "chapters": [
+        {
+          "sec": 0,
+          "time": "ACTE I",
+          "name": "Le Protocole Genèse — Cercle d'accueil, Droit à l'informalité et Libération ablative des dettes (Chapitre 9, 1re partie)"
+        },
+        {
+          "sec": 0,
+          "time": "ACTE II",
+          "name": "La Corvée structurée, la Levée matérielle et la Non-violence asymétrique (Chapitre 9, 2e partie)"
+        },
+        {
+          "sec": 0,
+          "time": "ACTE III",
+          "name": "Macro-démarrage avec Oasis (Layer 1b), ses 4 Piliers et les 4 Racines matérielles (Chapitre 10, 1re partie)"
+        },
+        {
+          "sec": 0,
+          "time": "ACTE IV",
+          "name": "Bouclier anti-Howey / AMF, Sociologie de terrain et Mitose cellulaire à ~1 500 voisins (Chapitre 10, 2e partie)"
+        }
+      ],
+      "notes": [
+        "<strong>ACTE I :</strong> Le Protocole Genèse — Cercle d&#x27;accueil, Droit à l&#x27;informalité et Libération ablative des dettes (Chapitre 9, 1re partie)",
+        "<strong>ACTE II :</strong> La Corvée structurée, la Levée matérielle et la Non-violence asymétrique (Chapitre 9, 2e partie)",
+        "<strong>ACTE III :</strong> Macro-démarrage avec Oasis (Layer 1b), ses 4 Piliers et les 4 Racines matérielles (Chapitre 10, 1re partie)",
+        "<strong>ACTE IV :</strong> Bouclier anti-Howey / AMF, Sociologie de terrain et Mitose cellulaire à ~1 500 voisins (Chapitre 10, 2e partie)",
+        "<strong>Statut de production :</strong> Dossier source 4 actes, invite NotebookLM (&lt; 500 car.), paroles originales et métadonnées YouTube prêts — en attente du rendu audio <code>fr-CA</code>."
+      ],
+      "songTitle": "Chanson thème originale : « La Première DEL dans la neige (Chanson de la Corvée Genèse) » (Les Fréquences de 48 Volts — Édition Montréal)",
+      "lyrics": "[Intro : Guitare acoustique et mandoline claires comme un matin de mars au bord du dégel]\n\n[Couplet 1]\nTu ne peux pas déclarer une île au cœur de la tempête\nCommence par verser le thé, garde la ruelle prête\nAssieds-toi devant l'ardoise où personne n'est noté\nOù chaque heure de soin vaut autant qu'un gros chantier\nPayons d'abord les dettes lourdes avant d'acheter le sol\nPour que personne ici ne bâtisse sous la peur d'un contrôle !\n\n[Refrain]\nLa première DEL s'allume dans la neige du printemps !\nOn lève l'abri du dehors jusqu'au cœur du dedans !\nQuarante-huit volts qui chantent sous le toit du triplex\nEt l'odeur de soupe aux pois qui calme les réflexes !\nPas de milice à la porte, notre force est toute ouverte :\nQuand le verglas frappe la rue, notre table reste offerte !\n\n[Couplet 2]\nDans le miroir d'Oasis le Fondateur pose sa pelle\nS'il sent que la tâche blesse ou abîme la parcelle\nCe n'est pas de la crypto pour spéculer demain\nC'est du pain réel compté dans le creux de la main\nEt quand la grappe atteint mille cinq cents visages amis\nComme une cellule vivante on sème une sœur tout près d'ici !\n\n[Pont : Solo lumineux de violon et mandoline accompagné par le rythme des bottes sur le plancher de bois]\n\n[Finale]\nRien dans la boîte serveur que la cour puisse confisquer...\nJuste des vallées sœurs qui se parlent à travers les cèdres gelés\nLa première DEL s'est allumée...\nEt vous rentrez chez vous dans un monde déjà commencé.",
+      "sourcePack": "../doc/podcast/season2/fr-ca/episodes/16.source.pack.md",
+      "youtubeMeta": "../doc/podcast/season2/fr-ca/episodes/ep16_youtube_metadata.md"
     },
     "17": {
       "status": "planned",
       "enMap": "10",
       "ptMap": "17",
-      "tag": "SAISON 02 FR-CA // ÉPISODE 17 • GRANDE FINALE • EN PRÉPARATION",
+      "tag": "SAISON 02 FR-CA // ÉPISODE 17 • GRANDE FINALE • DOSSIER PRÊT",
       "title": "Un mardi matin à l’Horizon Commun : Triplex de ruelle verte, Rue des 50 perceuses, Friche industrielle & Érablière vivante",
       "desc": "doc/book_collective (Ch. 11) : récit humain du quotidien dans un Collectif mature et des 4 chemins intermédiaires au Québec — de la ruelle verte de Rosemont à l’érablière régénérée.",
-      "video": "", "audio": "", "music": "",
-      "poster": "../doc/podcast/renders/ep10/scenes/scene_15.png", "sceneFolder": "ep10", "sceneCount": 15,
-      "streamLabel": "> STUDIO MONTRÉAL FR-CA : Épisode en file de production (Grande Finale)",
-      "chapters": [],
-      "notes": ["<strong>Ancrage Montréal :</strong> Quatre heures d’entretien calme, boulangerie sans caisse, lutherie l’après-midi et silence des 7 couches sous la neige."],
-      "songTitle": "Chanson thème prévue : « Mardi matin à l’Horizon Commun »",
-      "lyrics": "[En préparation pour le swarm Radio Lambda Québec FR-CA]"
+      "video": "",
+      "audio": "",
+      "music": "",
+      "poster": "../doc/podcast/renders/ep10/scenes/scene_15.png",
+      "sceneFolder": "ep10",
+      "sceneCount": 15,
+      "streamLabel": "> DOSSIER SOURCE & PROMPTS PRÊTS : doc/podcast/season2/fr-ca/episodes/17.source.pack.md (Théo & Maya • Audio à générer)",
+      "chapters": [
+        {
+          "sec": 0,
+          "time": "ACTE I",
+          "name": "Du MVP à la Société Minimale Viable — Triplex montréalais et « La Rue des 50 perceuses » (Chapitre 11, 1re partie)"
+        },
+        {
+          "sec": 0,
+          "time": "ACTE II",
+          "name": "Guérir les plaies de la terre — Friche industrielle contaminée et Terre rurale érodée (Chapitre 11, 2e partie)"
+        },
+        {
+          "sec": 0,
+          "time": "ACTE III",
+          "name": "Un mardi matin à l'Horizon mature — De 05 h 45 à 14 h 00 (Chapitre 11, 3e partie)"
+        },
+        {
+          "sec": 0,
+          "time": "ACTE IV",
+          "name": "Après-midi de lutherie, Tempête de verglas, Soirée sous la Voie lactée et Jour de graduation Oméga (Chapitre 11, 4e partie)"
+        }
+      ],
+      "notes": [
+        "<strong>ACTE I :</strong> Du MVP à la Société Minimale Viable — Triplex montréalais et « La Rue des 50 perceuses » (Chapitre 11, 1re partie)",
+        "<strong>ACTE II :</strong> Guérir les plaies de la terre — Friche industrielle contaminée et Terre rurale érodée (Chapitre 11, 2e partie)",
+        "<strong>ACTE III :</strong> Un mardi matin à l&#x27;Horizon mature — De 05 h 45 à 14 h 00 (Chapitre 11, 3e partie)",
+        "<strong>ACTE IV :</strong> Après-midi de lutherie, Tempête de verglas, Soirée sous la Voie lactée et Jour de graduation Oméga (Chapitre 11, 4e partie)",
+        "<strong>Statut de production :</strong> Dossier source 4 actes, invite NotebookLM (&lt; 500 car.), paroles originales et métadonnées YouTube prêts — en attente du rendu audio <code>fr-CA</code>."
+      ],
+      "songTitle": "Chanson thème originale : « Mardi matin à l'Horizon Commun » (Les Fréquences de 48 Volts — Édition Montréal)",
+      "lyrics": "[Intro : Guitare 12 cordes arpégée avec le souffle du vent dans les érables et les chants d'oiseaux à cinq heures quarante-cinq du matin]\n\n[Couplet 1]\nCinq heures quarante-cinq d'un mardi matin calme\nPas de sirène d'usine ni de peur qui nous désarme\nL'eau chaude de la douche vient du four de la fournée\nQui a réchauffé nos murs tout au long de la veillée\nÀ la boulangerie du coin Hélène me tend le pain\nZéro portefeuille, zéro prix, zéro facture sans fin\nLe blé est déjà quitte sous le soleil d'octobre\nDans la balance silencieuse qui veille sobre.\n\n[Couplet 2]\nDans la rue des cinquante perceuses les clôtures sont tombées\nUn seul bel atelier brille au fond des cours reliées\nSur la friche de Bridge-Wellington les tournesols ont guéri\nEt la source au fond du bois en plein août a rejailli !\nÀ deux heures de l'après-midi le quart s'est terminé\nParce que sans loyer ni patron, le temps nous est donné !\n\n[Refrain]\nC'est mardi matin à l'Horizon Commun !\nOù chacun a de tout et nul ne vaut moins qu'Un !\nLes enfants mesurent le courant au bord du ruisseau clair\nTout l'après-midi est musique, lutherie et lumière !\nSept couches de pierre douce sommeillent sous nos pas\nPour que la vie d'ici-haut soit joie qui ne s'éteint pas !\n\n[Pont : Solo poignant de violoncelle, flûte en bois et guitare 12 cordes tandis que s'allume la Voie lactée sur le fleuve]\n\n[Couplet 3]\nQuand la nuit met les étoiles au-dessus du Saint-Laurent\nL'écran E-Ink s'endort paisible comme un cahier blanc\nLes sept couches veillent sans bruit sur le sommeil de tous\nEn attendant deux heures pour lever le levain doux...\n\n[Finale : Chœur de toute la ruelle a capella soutenu par une guitare lointaine jusqu'au bruit d'eau claire]\nCe n'est pas un rêve lointain, la graine est dans nos mains\nÇa commence dans notre ruelle, ça commence avec ce pain\nBienvenue à l'Horizon Commun...\nOù la vie appartient à chacun.",
+      "sourcePack": "../doc/podcast/season2/fr-ca/episodes/17.source.pack.md",
+      "youtubeMeta": "../doc/podcast/season2/fr-ca/episodes/ep17_youtube_metadata.md"
     }
   },
   "scheduleS2FR": [
-    { "key": "1", "status": "planned", "pill": "&#9203; EN PRÉPARATION · FR-CA", "title": "S02É01 &mdash; La Physique de l’épuisement, l’Anneau de Tolkien &amp; L’Anatomie d’un Nœud", "desc": "Volume Principal (Préface &amp; Ch. 1) ancré à Montréal (FUS, Cintre de bois, parité 10 000 bp)." },
-    { "key": "2", "status": "planned", "pill": "&#9203; EN PRÉPARATION · FR-CA", "title": "S02É02 &mdash; La Terre Souveraine (Couche 1 — Partie 1)", "desc": "Couche 1a vs Oasis 0x01, Flotte 3 stades, Bus 48V DC &amp; thermopompes R290 à -25 °C." },
-    { "key": "3", "status": "planned", "pill": "&#9203; EN PRÉPARATION · FR-CA", "title": "S02É03 &mdash; La Terre Souveraine (Couche 1 — Partie 2)", "desc": "Démarrage à froid (-20 °C), Struvite, anneau mémoire 24B, Keyline &amp; audit C++20." },
-    { "key": "4", "status": "planned", "pill": "&#9203; EN PRÉPARATION · FR-CA", "title": "S02É04 &mdash; Machines silencieuses &amp; Membrane non-panoptique (Couche 2 — Partie 1)", "desc": "Zephyr RTOS, du frigo Kijiji au RISC-V ouvert, Hyperviseur de triplex &amp; cB sans voix." },
-    { "key": "5", "status": "planned", "pill": "&#9203; EN PRÉPARATION · FR-CA", "title": "S02É05 &mdash; Machines silencieuses &amp; Membrane non-panoptique (Couche 2 — Partie 2)", "desc": "Garde-Manger vs Atelier, Boulangerie 85/15, ATECC608A, LoRa Reticulum &amp; 25 Scénarios." },
-    { "key": "6", "status": "planned", "pill": "&#9203; EN PRÉPARATION · FR-CA", "title": "S02É06 &mdash; Le Grand Livre qui s’efface dans l’abondance (Couche 3 — Partie 1)", "desc": "Comptabilité vectorielle de Neurath, λ_ERC, 85/15 &amp; Asymptote du TeX." },
-    { "key": "7", "status": "planned", "pill": "&#9203; EN PRÉPARATION · FR-CA", "title": "S02É07 &mdash; Le Grand Livre qui s’efface dans l’abondance (Couche 3 — Partie 2)", "desc": "RocksDB + CRDTs après tempête de 72 h, Canaux bilatéraux BCC &amp; 25 Scénarios." },
-    { "key": "8", "status": "planned", "pill": "&#9203; EN PRÉPARATION · FR-CA", "title": "S02É08 &mdash; Le Métronome silencieux (Couche 4 — Partie 1)", "desc": "col-execd, ClaimHandle 24B, WASM zéro-float, Sagas &amp; ergonomie calme E-Ink." },
-    { "key": "9", "status": "planned", "pill": "&#9203; EN PRÉPARATION · FR-CA", "title": "S02É09 &mdash; Le Métronome silencieux (Couche 4 — Partie 2)", "desc": "Porte Canari 10 000 ticks Oasis, audit Lot 402 &amp; chorégraphie des 25 Scénarios." },
-    { "key": "10", "status": "planned", "pill": "&#9203; EN PRÉPARATION · FR-CA", "title": "S02É10 &mdash; Gouvernance polycentrique sans dirigeants (Couche 5 — Partie 1)", "desc": "col-kmsd, ATECC608A, Loi V_i(t)=1+R_i(t), 4 Piliers d’Ostrom &amp; vote secret BPVP." },
-    { "key": "11", "status": "planned", "pill": "&#9203; EN PRÉPARATION · FR-CA", "title": "S02É11 &mdash; Gouvernance polycentrique sans dirigeants (Couche 5 — Partie 2)", "desc": "Soins zéro-jeton, Sortie refuge &lt; 500 ms (art. 1974.1 C.c.Q.) &amp; Équijustice." },
-    { "key": "12", "status": "planned", "pill": "&#9203; EN PRÉPARATION · FR-CA", "title": "S02É12 &mdash; La Communauté sémantique (Couche 6 — Partie 1)", "desc": "5 Lentilles HTTP, Compilateur sociétal, Semantic Diff, Tiohtià:ke &amp; LLM isolés." },
-    { "key": "13", "status": "planned", "pill": "&#9203; EN PRÉPARATION · FR-CA", "title": "S02É13 &mdash; La Communauté sémantique (Couche 6 — Partie 2)", "desc": "E-Ink 0 mW, Agora avec dissidence co-signée (Steelman) &amp; Loi 101/96." },
-    { "key": "14", "status": "planned", "pill": "&#9203; EN PRÉPARATION · FR-CA", "title": "S02É14 &mdash; Le Cintre de bois &amp; la Carapace québécoise (Couche 7 — Partie 1)", "desc": "VLAN 40, FUS (art. 1270 C.c.Q.), Coopérative de solidarité, Hydro-Québec &amp; RAMQ." },
-    { "key": "15", "status": "planned", "pill": "&#9203; EN PRÉPARATION · FR-CA", "title": "S02É15 &mdash; Le Cintre de bois &amp; la Carapace québécoise (Couche 7 — Partie 2)", "desc": "Φ_t = 0, îlotage verglas &lt; 16 ms, Loi 25 &amp; retrait du Cintre au Scénario Oméga." },
-    { "key": "16", "status": "planned", "pill": "&#9203; EN PRÉPARATION · FR-CA", "title": "S02É16 &mdash; Le Protocole Genèse &amp; le Démarrage du Collectif", "desc": "Cercle d’accueil, libération ablative des dettes, Corvée &amp; Mitose cellulaire." },
-    { "key": "17", "status": "planned", "pill": "&#9203; EN PRÉPARATION · FR-CA", "title": "S02É17 &mdash; Un mardi matin à l’Horizon Commun (Grande Finale)", "desc": "Triplex de ruelle verte, Rue des 50 perceuses, friche dépolluée &amp; érablière vivante." }
+    {
+      "key": "1",
+      "status": "planned",
+      "pill": "&#128221; DOSSIER PRÊT · FR-CA",
+      "title": "S02É01 &mdash; La Physique de l’épuisement, l’Anneau de Tolkien &amp; L’Anatomie d’un Nœud",
+      "desc": "Volume Principal (Préface &amp; Ch. 1) ancré à Montréal (FUS, Cintre de bois, parité 10 000 bp)."
+    },
+    {
+      "key": "2",
+      "status": "planned",
+      "pill": "&#128221; DOSSIER PRÊT · FR-CA",
+      "title": "S02É02 &mdash; La Terre Souveraine (Couche 1 — Partie 1)",
+      "desc": "Couche 1a vs Oasis 0x01, Flotte 3 stades, Bus 48V DC &amp; thermopompes R290 à -25 °C."
+    },
+    {
+      "key": "3",
+      "status": "planned",
+      "pill": "&#128221; DOSSIER PRÊT · FR-CA",
+      "title": "S02É03 &mdash; La Terre Souveraine (Couche 1 — Partie 2)",
+      "desc": "Démarrage à froid (-20 °C), Struvite, anneau mémoire 24B, Keyline &amp; audit C++20."
+    },
+    {
+      "key": "4",
+      "status": "planned",
+      "pill": "&#128221; DOSSIER PRÊT · FR-CA",
+      "title": "S02É04 &mdash; Machines silencieuses &amp; Membrane non-panoptique (Couche 2 — Partie 1)",
+      "desc": "Zephyr RTOS, du frigo Kijiji au RISC-V ouvert, Hyperviseur de triplex &amp; cB sans voix."
+    },
+    {
+      "key": "5",
+      "status": "planned",
+      "pill": "&#128221; DOSSIER PRÊT · FR-CA",
+      "title": "S02É05 &mdash; Machines silencieuses &amp; Membrane non-panoptique (Couche 2 — Partie 2)",
+      "desc": "Garde-Manger vs Atelier, Boulangerie 85/15, ATECC608A, LoRa Reticulum &amp; 25 Scénarios."
+    },
+    {
+      "key": "6",
+      "status": "planned",
+      "pill": "&#128221; DOSSIER PRÊT · FR-CA",
+      "title": "S02É06 &mdash; Le Grand Livre qui s’efface dans l’abondance (Couche 3 — Partie 1)",
+      "desc": "Comptabilité vectorielle de Neurath, λ_ERC, 85/15 &amp; Asymptote du TeX."
+    },
+    {
+      "key": "7",
+      "status": "planned",
+      "pill": "&#128221; DOSSIER PRÊT · FR-CA",
+      "title": "S02É07 &mdash; Le Grand Livre qui s’efface dans l’abondance (Couche 3 — Partie 2)",
+      "desc": "RocksDB + CRDTs après tempête de 72 h, Canaux bilatéraux BCC &amp; 25 Scénarios."
+    },
+    {
+      "key": "8",
+      "status": "planned",
+      "pill": "&#128221; DOSSIER PRÊT · FR-CA",
+      "title": "S02É08 &mdash; Le Métronome silencieux (Couche 4 — Partie 1)",
+      "desc": "col-execd, ClaimHandle 24B, WASM zéro-float, Sagas &amp; ergonomie calme E-Ink."
+    },
+    {
+      "key": "9",
+      "status": "planned",
+      "pill": "&#128221; DOSSIER PRÊT · FR-CA",
+      "title": "S02É09 &mdash; Le Métronome silencieux (Couche 4 — Partie 2)",
+      "desc": "Porte Canari 10 000 ticks Oasis, audit Lot 402 &amp; chorégraphie des 25 Scénarios."
+    },
+    {
+      "key": "10",
+      "status": "planned",
+      "pill": "&#128221; DOSSIER PRÊT · FR-CA",
+      "title": "S02É10 &mdash; Gouvernance polycentrique sans dirigeants (Couche 5 — Partie 1)",
+      "desc": "col-kmsd, ATECC608A, Loi V_i(t)=1+R_i(t), 4 Piliers d’Ostrom &amp; vote secret BPVP."
+    },
+    {
+      "key": "11",
+      "status": "planned",
+      "pill": "&#128221; DOSSIER PRÊT · FR-CA",
+      "title": "S02É11 &mdash; Gouvernance polycentrique sans dirigeants (Couche 5 — Partie 2)",
+      "desc": "Soins zéro-jeton, Sortie refuge &lt; 500 ms (art. 1974.1 C.c.Q.) &amp; Équijustice."
+    },
+    {
+      "key": "12",
+      "status": "planned",
+      "pill": "&#128221; DOSSIER PRÊT · FR-CA",
+      "title": "S02É12 &mdash; La Communauté sémantique (Couche 6 — Partie 1)",
+      "desc": "5 Lentilles HTTP, Compilateur sociétal, Semantic Diff, Tiohtià:ke &amp; LLM isolés."
+    },
+    {
+      "key": "13",
+      "status": "planned",
+      "pill": "&#128221; DOSSIER PRÊT · FR-CA",
+      "title": "S02É13 &mdash; La Communauté sémantique (Couche 6 — Partie 2)",
+      "desc": "E-Ink 0 mW, Agora avec dissidence co-signée (Steelman) &amp; Loi 101/96."
+    },
+    {
+      "key": "14",
+      "status": "planned",
+      "pill": "&#128221; DOSSIER PRÊT · FR-CA",
+      "title": "S02É14 &mdash; Le Cintre de bois &amp; la Carapace québécoise (Couche 7 — Partie 1)",
+      "desc": "VLAN 40, FUS (art. 1270 C.c.Q.), Coopérative de solidarité, Hydro-Québec &amp; RAMQ."
+    },
+    {
+      "key": "15",
+      "status": "planned",
+      "pill": "&#128221; DOSSIER PRÊT · FR-CA",
+      "title": "S02É15 &mdash; Le Cintre de bois &amp; la Carapace québécoise (Couche 7 — Partie 2)",
+      "desc": "Φ_t = 0, îlotage verglas &lt; 16 ms, Loi 25 &amp; retrait du Cintre au Scénario Oméga."
+    },
+    {
+      "key": "16",
+      "status": "planned",
+      "pill": "&#128221; DOSSIER PRÊT · FR-CA",
+      "title": "S02É16 &mdash; Le Protocole Genèse &amp; le Démarrage du Collectif",
+      "desc": "Cercle d’accueil, libération ablative des dettes, Corvée &amp; Mitose cellulaire."
+    },
+    {
+      "key": "17",
+      "status": "planned",
+      "pill": "&#128221; DOSSIER PRÊT · FR-CA",
+      "title": "S02É17 &mdash; Un mardi matin à l’Horizon Commun (Grande Finale)",
+      "desc": "Triplex de ruelle verte, Rue des 50 perceuses, friche dépolluée &amp; érablière vivante."
+    }
   ],
   "episodesFR": {
     "1": {
-      "status": "planned", "enMap": "1", "ptMap": "1",
-      "tag": "SAISON 01 FR-CA // ÉPISODE 01 • PILOTE MONTRÉAL • EN PRÉPARATION",
+      "status": "planned",
+      "enMap": "1",
+      "ptMap": "1",
+      "tag": "SAISON 01 FR-CA // ÉPISODE 01 • PILOTE MONTRÉAL • DOSSIER PRÊT (AUDIO NOTEBOOKLM EN ATTENTE)",
       "title": "Pied-de-biche à 2 h 38 du matin : Pourquoi la Pile Souveraine existe",
       "desc": "Adaptation québécoise avec Marc-Antoine Bouchard & Élodie Tremblay : de l’inhalateur bloqué dans Montréal Grise au bogue hivernal de 2 h 38 dans une ancienne filature des Cantons-de-l’Est, les 7 Couches et les points de base (bp).",
-      "video": "", "audio": "", "poster": "../doc/podcast/renders/ep01/scenes/scene_08.png",
-      "streamLabel": "> STUDIO MONTRÉAL FR-CA : Épisode pilote en file de production (doc/podcast/fr-ca/)",
-      "chapters": [],
-      "notes": ["<strong>Planification Saison 1 :</strong> Voir <a href=\"../doc/podcast/fr-ca/README.md\" target=\"_blank\" style=\"color: var(--mesh-blue);\">doc/podcast/fr-ca/README.md</a> et <a href=\"../locales/fr-ca/REGIONALIZATION_BIBLE.md\" target=\"_blank\" style=\"color: var(--mesh-blue);\">la Bible Montréal/QC</a>."],
-      "songTitle": "Chanson prévue : « Pied-de-biche à deux heures trente-huit »",
-      "lyrics": "[En préparation pour le swarm Radio Lambda Québec Saison 1]"
+      "video": "",
+      "audio": "",
+      "poster": "../doc/podcast/renders/ep01/scenes/scene_08.png",
+      "streamLabel": "> DOSSIER SOURCE & PROMPTS PRÊTS : doc/podcast/fr-ca/episodes/ep01_* (Audio .m4a à générer)",
+      "chapters": [
+        {
+          "sec": 0,
+          "time": "Acte I",
+          "name": "Les deux failles d'origine (System Call : Genesis) — La pompe bloquée et le pied-de-biche à 2 h 38 du matin"
+        },
+        {
+          "sec": 0,
+          "time": "Acte II",
+          "name": "Les 7 Couches de la Pile Souveraine et pourquoi nous utilisons des points de base (bp)"
+        },
+        {
+          "sec": 0,
+          "time": "Acte III",
+          "name": "Des échelles humaines ($N=1$ à la corvée) à la Carapace Québec (C.c.Q., FUS, RLRQ c. C-67.2)"
+        }
+      ],
+      "notes": [
+        "<strong>Acte I :</strong> Les deux failles d&#x27;origine (System Call : Genesis) — La pompe bloquée et le pied-de-biche à 2 h 38 du matin",
+        "<strong>Acte II :</strong> Les 7 Couches de la Pile Souveraine et pourquoi nous utilisons des points de base (bp)",
+        "<strong>Acte III :</strong> Des échelles humaines ($N=1$ à la corvée) à la Carapace Québec (C.c.Q., FUS, RLRQ c. C-67.2)",
+        "<strong>Dossier de production FR-CA :</strong> Animateurs <strong>Marc-Antoine Bouchard</strong> &amp; <strong>Élodie Tremblay</strong> &bull; Prêt pour génération audio dans NotebookLM (<code>fr-CA</code>, durée <code>Default</code>)."
+      ],
+      "songTitle": "Chanson thème originale : « Pied-de-biche à deux heures trente-huit (Dix mille points de soupe et de chaleur) »",
+      "lyrics": "[Couplet 1]\nDouzième étage de béton gris sur René-Lévesque en novembre\nUn serveur bloque l'inhalateur quand le froid mord dans la chambre\nPuis loin dans l'Estrie à moins vingt-cinq, sous le verglas qui craque\nL'algorithme a coupé la chaleur aux bébés dans leur baraque\nPour sauver quatre pour cent d'une batterie dans le sous-sol gelé\nMais la main d'un voisin n'accepte pas ce calcul sans pitié !\n\n[Refrain]\nJette le chiffrier dans le baril, laisse monter la flammèche\nDix mille points de base de vie où la solidarité prêche\nZéro prix sur la soupe aux pois, zéro verrou sur la porte\nSaisis le pied-de-biche d'acier si la machine s'emporte\nLes tout-petits passent en premier quand janvier souffle fort\nLa technique n'est que la terre ; l'humain reste le trésor !\n\n[Couplet 2]\nSept couches soudées du cuivre franc jusqu'au droit civil d'ici\nPas une virgule flottante qui gèle un berceau dans la nuit\nUn levier rouge en vrai métal si le logiciel s'égare\nUne fiducie d'utilité qui protège nos triplex sans fard\nDe la ruelle verte de Rosemont jusqu'au grand fleuve Saint-Laurent\nOn garde la chaleur ensemble sans vendre notre âme au marchand !\n\n[Refrain]\nJette le chiffrier dans le baril, laisse monter la flammèche\nDix mille points de base de vie où la solidarité prêche\nZéro prix sur la soupe aux pois, zéro verrou sur la porte\nSaisis le pied-de-biche d'acier si la machine s'emporte\nLes tout-petits passent en premier quand janvier souffle fort\nLa technique n'est que la terre ; l'humain reste le trésor !",
+      "sourcePack": "../doc/podcast/fr-ca/episodes/ep01_source_pack.md",
+      "directorCues": "../doc/podcast/fr-ca/episodes/ep01_director_cues.md",
+      "youtubeMeta": "../doc/podcast/fr-ca/episodes/ep01_youtube_metadata.md"
     },
     "2": {
-      "status": "planned", "enMap": "2", "ptMap": "2",
-      "tag": "SAISON 01 FR-CA // ÉPISODE 02 • EN PRÉPARATION",
+      "status": "planned",
+      "enMap": "2",
+      "ptMap": "2",
+      "tag": "SAISON 01 FR-CA // ÉPISODE 02 • DOSSIER PRÊT (AUDIO NOTEBOOKLM EN ATTENTE)",
       "title": "Aucun flottant au sous-sol : Au cœur des Couches 1 à 4",
       "desc": "La Règle du Levier Rouge, Oasis Canari 10 000 ticks, réflexes Zephyr RTOS < 10 ms, Grand Livre en entiers SI et orchestrateur 10 Hz.",
-      "video": "", "audio": "", "poster": "../doc/podcast/renders/ep02/scenes/scene_01.png",
-      "streamLabel": "> STUDIO MONTRÉAL FR-CA : Épisode 02 en file de production",
-      "chapters": [], "notes": ["<strong>Couverture :</strong> Couches 1 à 4 ancrées dans les contraintes hivernales du Québec."],
-      "songTitle": "Chanson prévue : « Moelle épinière de cuivre et de verre »", "lyrics": "[En préparation pour le swarm FR-CA]"
+      "video": "",
+      "audio": "",
+      "poster": "../doc/podcast/renders/ep02/scenes/scene_01.png",
+      "streamLabel": "> DOSSIER SOURCE & PROMPTS PRÊTS : doc/podcast/fr-ca/episodes/ep02_* (Audio .m4a à générer)",
+      "chapters": [
+        {
+          "sec": 0,
+          "time": "Partie I",
+          "name": "Couche 1 (Réalité physique) — Le sol, le Levier Rouge et l'ingénierie hivernale québécoise"
+        },
+        {
+          "sec": 0,
+          "time": "Partie II",
+          "name": "Couche 1b (Oasis) — Le Miroir Vivant à 60 Hz et le Test Canari de 10 000 ticks"
+        },
+        {
+          "sec": 0,
+          "time": "Partie III",
+          "name": "Couche 2 (La Membrane cyber-physique) — Réflexes sous < 10 ms et Défaillance avant malice"
+        },
+        {
+          "sec": 0,
+          "time": "Partie IV",
+          "name": "Couche 3 (Le Grand Livre Thermodynamique) — Ni argent de dette, ni casino crypto"
+        },
+        {
+          "sec": 0,
+          "time": "Partie V",
+          "name": "Couche 4 (L'Orchestrateur déterministe à 10 Hz) — Le métronome qui évite le burnout"
+        }
+      ],
+      "notes": [
+        "<strong>Partie I :</strong> Couche 1 (Réalité physique) — Le sol, le Levier Rouge et l&#x27;ingénierie hivernale québécoise",
+        "<strong>Partie II :</strong> Couche 1b (Oasis) — Le Miroir Vivant à 60 Hz et le Test Canari de 10 000 ticks",
+        "<strong>Partie III :</strong> Couche 2 (La Membrane cyber-physique) — Réflexes sous &lt; 10 ms et Défaillance avant malice",
+        "<strong>Partie IV :</strong> Couche 3 (Le Grand Livre Thermodynamique) — Ni argent de dette, ni casino crypto",
+        "<strong>Partie V :</strong> Couche 4 (L&#x27;Orchestrateur déterministe à 10 Hz) — Le métronome qui évite le burnout",
+        "<strong>Dossier de production FR-CA :</strong> Animateurs <strong>Marc-Antoine Bouchard</strong> &amp; <strong>Élodie Tremblay</strong> &bull; Prêt pour génération audio dans NotebookLM (<code>fr-CA</code>, durée <code>Default</code>)."
+      ],
+      "songTitle": "Chanson thème originale : « Moelle de cuivre et caveau gelé (Zéro flottant dans le sous-sol) »",
+      "lyrics": "[Couplet 1]\nQuand le doigt touche à l'anneau rouge du poêle à bois\nTu n'attends pas l'avis d'un serveur dans le froid\nAvant que le cortex se mette à philosopher\nLa moelle retire ta main sans rien demander\nDix millisecondes sur le frein de la scie d'atelier\nEt le cuivre garde chaud quand janvier veut geler !\n\n[Refrain]\nZéro flottant dans le sous-sol de notre ruelle\nChaque compte en entier, chaque citerne fidèle\nTire le levier rouge si la tempête s'abat\nLa terre noire et le sodium tiennent même par grand froid\nDix battements par seconde au cœur du métronome\nEt la main du voisin qui reste maître chez l'homme !\n\n[Couplet 2]\nSous zéro degré, la batterie bloque son courant\nPas de dendrite cachée sous la neige d'hiver blanc\nDix mille cycles dans Oasis avant d'ouvrir la vanne\nSoixante-douze heures à cinquante-cinq pour assainir la manne\nEntre l'Estrie et Rosemont, la balance revient à zéro\nQuand le verglas frappe, le jubilé efface les fardeaux !\n\n[Refrain]\nZéro flottant dans le sous-sol de notre ruelle\nChaque compte en entier, chaque citerne fidèle\nTire le levier rouge si la tempête s'abat\nLa terre noire et le sodium tiennent même par grand froid\nDix battements par seconde au cœur du métronome\nEt la main du voisin qui reste maître chez l'homme !",
+      "sourcePack": "../doc/podcast/fr-ca/episodes/ep02_source_pack.md",
+      "directorCues": "../doc/podcast/fr-ca/episodes/ep02_director_cues.md",
+      "youtubeMeta": "../doc/podcast/fr-ca/episodes/ep02_youtube_metadata.md"
     },
     "3": {
-      "status": "planned", "enMap": "3_02", "ptMap": "3",
-      "tag": "SAISON 01 FR-CA // ÉPISODE 03 • EN PRÉPARATION",
+      "status": "planned",
+      "enMap": "3_02",
+      "ptMap": "3",
+      "tag": "SAISON 01 FR-CA // ÉPISODE 03 • DOSSIER PRÊT (AUDIO NOTEBOOKLM EN ATTENTE)",
       "title": "L’Âme de la machine : Parenté choisie, Ostrom, Ontologies de Tiohtià:ke & Carapace Québec",
       "desc": "Les 8 principes d’Ostrom, parenté choisie (C.c.Q.), ontologies Kanien’kehá:ka / Anishinaabe de Tiohtià:ke, FUS et économie circulaire.",
-      "video": "", "audio": "", "poster": "../doc/podcast/renders/ep03/scenes/scene_02.png",
-      "streamLabel": "> STUDIO MONTRÉAL FR-CA : Épisode 03 en file de production",
-      "chapters": [], "notes": ["<strong>Couverture :</strong> Couches 5 à 7 et matrice complète du Code civil du Québec."],
-      "songTitle": "Chanson prévue : « Sept générations dans le graphe »", "lyrics": "[En préparation pour le swarm FR-CA]"
+      "video": "",
+      "audio": "",
+      "poster": "../doc/podcast/renders/ep03/scenes/scene_02.png",
+      "streamLabel": "> DOSSIER SOURCE & PROMPTS PRÊTS : doc/podcast/fr-ca/episodes/ep03_* (Audio .m4a à générer)",
+      "chapters": [
+        {
+          "sec": 0,
+          "time": "Partie I",
+          "name": "Couche 5 — Elinor Ostrom, Stafford Beer (VSM Système 5) et la Parenté choisie sans finance"
+        },
+        {
+          "sec": 0,
+          "time": "Partie II",
+          "name": "Couche 5 — Déjouer un cartel Sybil $K_{25,25}$ et gouverner sans burnout"
+        },
+        {
+          "sec": 0,
+          "time": "Partie III",
+          "name": "Couche 6 — Ontologies de Tiohtià:ke, Mooniyang et Nitassinan sans colonialisme numérique"
+        },
+        {
+          "sec": 0,
+          "time": "Partie IV",
+          "name": "Couche 6 — Le bogue du pipe (|), les DAGs sans rebuts orphelins et la Constellation de Lentilles Calmes"
+        },
+        {
+          "sec": 0,
+          "time": "Partie V",
+          "name": "Couche 7 québécoise en profondeur — Extraction circulaire saine, C.c.Q., FUS, Coop de solidarité et Siphon vers Omega"
+        }
+      ],
+      "notes": [
+        "<strong>Partie I :</strong> Couche 5 — Elinor Ostrom, Stafford Beer (VSM Système 5) et la Parenté choisie sans finance",
+        "<strong>Partie II :</strong> Couche 5 — Déjouer un cartel Sybil $K_{25,25}$ et gouverner sans burnout",
+        "<strong>Partie III :</strong> Couche 6 — Ontologies de Tiohtià:ke, Mooniyang et Nitassinan sans colonialisme numérique",
+        "<strong>Partie IV :</strong> Couche 6 — Le bogue du pipe (|), les DAGs sans rebuts orphelins et la Constellation de Lentilles Calmes",
+        "<strong>Partie V :</strong> Couche 7 québécoise en profondeur — Extraction circulaire saine, C.c.Q., FUS, Coop de solidarité et Siphon vers Omega",
+        "<strong>Dossier de production FR-CA :</strong> Animateurs <strong>Marc-Antoine Bouchard</strong> &amp; <strong>Élodie Tremblay</strong> &bull; Prêt pour génération audio dans NotebookLM (<code>fr-CA</code>, durée <code>Default</code>)."
+      ],
+      "songTitle": "Chanson thème originale : « Sept Générations sur le graphe (Le Cintre de bois sur le Saint-Laurent) »",
+      "lyrics": "[Couplet 1]\nOstrom a marché partout où les gens savent veiller\nDes anciennes corvées de rang jusqu'aux cours de quartier\nPas besoin de patron froid ni de police au coin\nQuand la règle pousse droit avec ceux qui mettent la main\nSur Tiohtià:ke et les rives du grand fleuve Saint-Laurent\nSept générations regardent comment on garde le vivant !\n\n[Refrain]\nParle ta propre langue au ruisseau comme à l'érablière\nSavoir ancestral et science s'écoutent sur la même terre\nCe qu'on amène de dehors entre en boucle sans déchet\nLa fiducie garde nos toits à l'abri du coup de filet\nEt quand l'arche tient toute seule et que les comptes sont à zéro\nOn retire le cintre de bois et la ruelle prend son envol !\n\n[Couplet 2]\nVingt-cinq faux comptes ne passent pas le souffle de la carte\nNi le verrou du disjoncteur quand la fatigue te guette\nLe dissident grave son avis sans jamais être effacé\nZéro valeur sur le cœur, zéro jeton pour aimer\nDe Milton-Parc aux Laurentides, le droit civil porte la voûte\nJusqu'au matin où l'assemblée dissout la vieille croûte !\n\n[Refrain]\nParle ta propre langue au ruisseau comme à l'érablière\nSavoir ancestral et science s'écoutent sur la même terre\nCe qu'on amène de dehors entre en boucle sans déchet\nLa fiducie garde nos toits à l'abri du coup de filet\nEt quand l'arche tient toute seule et que les comptes sont à zéro\nOn retire le cintre de bois et la ruelle prend son envol !",
+      "sourcePack": "../doc/podcast/fr-ca/episodes/ep03_source_pack.md",
+      "directorCues": "../doc/podcast/fr-ca/episodes/ep03_director_cues.md",
+      "youtubeMeta": "../doc/podcast/fr-ca/episodes/ep03_youtube_metadata.md"
     },
     "4": {
-      "status": "planned", "enMap": "4", "ptMap": "4",
-      "tag": "SAISON 01 FR-CA // ÉPISODE 04 • VAGUE A • EN PRÉPARATION",
+      "status": "planned",
+      "enMap": "4",
+      "ptMap": "4",
+      "tag": "SAISON 01 FR-CA // ÉPISODE 04 • VAGUE A • DOSSIER PRÊT (AUDIO NOTEBOOKLM EN ATTENTE)",
       "title": "Vague A : Portables de 20 ans, Refuge sans cellulaire & Loquet de laiton (Zero, Tau, Sigma)",
       "desc": "Ordinateurs récupérés, 4 voies d’accueil (incluant refuge de crise sans cellulaire), récupération Shamir 3-sur-5 autour d’un café et disjoncteur anti-martyre à 40 %.",
-      "video": "", "audio": "", "poster": "../doc/podcast/renders/ep04/scenes/scene_01.png",
-      "streamLabel": "> STUDIO MONTRÉAL FR-CA : Épisode 04 (Vague A) en file de production",
-      "chapters": [], "notes": ["<strong>Scénarios :</strong> Zero, Tau et Sigma adaptés à Montréal."],
-      "songTitle": "Chanson prévue : « Tirez le loquet de laiton »", "lyrics": "[En préparation pour le swarm FR-CA]"
+      "video": "",
+      "audio": "",
+      "poster": "../doc/podcast/renders/ep04/scenes/scene_01.png",
+      "streamLabel": "> DOSSIER SOURCE & PROMPTS PRÊTS : doc/podcast/fr-ca/episodes/ep04_* (Audio .m4a à générer)",
+      "chapters": [
+        {
+          "sec": 0,
+          "time": "Partie I",
+          "name": "Scénario Zero (SCN-ZERO-SOFTWARE) — Portables de 20 ans, étiquettes nutritionnelles et douche chauffée par compilation"
+        },
+        {
+          "sec": 0,
+          "time": "Partie II",
+          "name": "Scénario Tau (SCN-TAU-GENESIS) — Les 4 chemins d'accueil, Shamir 3-de-5 autour d'un café et justice anticapacitiste"
+        },
+        {
+          "sec": 0,
+          "time": "Partie III",
+          "name": "Scénario Sigma (SCN-SIGMA-BURNOUT) — Loquet en laiton, disjoncteur 40 % et corvée d'automatisation"
+        }
+      ],
+      "notes": [
+        "<strong>Partie I :</strong> Scénario Zero (SCN-ZERO-SOFTWARE) — Portables de 20 ans, étiquettes nutritionnelles et douche chauffée par compilation",
+        "<strong>Partie II :</strong> Scénario Tau (SCN-TAU-GENESIS) — Les 4 chemins d&#x27;accueil, Shamir 3-de-5 autour d&#x27;un café et justice anticapacitiste",
+        "<strong>Partie III :</strong> Scénario Sigma (SCN-SIGMA-BURNOUT) — Loquet en laiton, disjoncteur 40 % et corvée d&#x27;automatisation",
+        "<strong>Dossier de production FR-CA :</strong> Animateurs <strong>Marc-Antoine Bouchard</strong> &amp; <strong>Élodie Tremblay</strong> &bull; Prêt pour génération audio dans NotebookLM (<code>fr-CA</code>, durée <code>Default</code>)."
+      ],
+      "songTitle": "Chanson thème originale : « Glisse le loquet de laiton (Personne ne porte le piano tout seul) »",
+      "lyrics": "[Couplet 1]\nUn vieux portable de vingt ans posé sur l'établi de cèdre\nDeux cent cinquante mégaoctets sans jamais céder au piège\nRegarde l'étiquette claire, zéro espion dans la machine\nEt la chaleur du processeur chauffe l'eau du bain qui fume fine !\n\n[Refrain]\nMonte sur la galerie, laisse ta dette sur le trottoir\nQuatre portes grandes ouvertes quand novembre devient noir\nPas vingt-quatre mots anglais à retenir dans l'angoisse\nTrois amis autour d'un café reconstituent ta clé sur place\nEt si le poids du monde te pèse avant la fin du jour\nGlisse le loquet de laiton, le quartier veille à son tour !\n\n[Couplet 2]\nPas de cellulaire exigé quand on frappe à onze heures du soir\nUne clé de laiton chaud et la soupe aux pois dans le noir\nQuarante pour cent de plafond pour qu'aucun brave ne s'effondre\nUn tambour d'acier inox lave les racines qui abondent\nDe l'OPIC à la CNESST, nos outils servent le vivant\nSans jamais demander pardon pour prendre un vrai temps de repos franc !\n\n[Refrain]\nMonte sur la galerie, laisse ta dette sur le trottoir\nQuatre portes grandes ouvertes quand novembre devient noir\nPas vingt-quatre mots anglais à retenir dans l'angoisse\nTrois amis autour d'un café reconstituent ta clé sur place\nEt si le poids du monde te pèse avant la fin du jour\nGlisse le loquet de laiton, le quartier veille à son tour !",
+      "sourcePack": "../doc/podcast/fr-ca/episodes/ep04_source_pack.md",
+      "directorCues": "../doc/podcast/fr-ca/episodes/ep04_director_cues.md",
+      "youtubeMeta": "../doc/podcast/fr-ca/episodes/ep04_youtube_metadata.md"
     },
     "5": {
-      "status": "planned", "enMap": "5", "ptMap": "5",
-      "tag": "SAISON 01 FR-CA // ÉPISODE 05 • VAGUE B • EN PRÉPARATION",
+      "status": "planned",
+      "enMap": "5",
+      "ptMap": "5",
+      "tag": "SAISON 01 FR-CA // ÉPISODE 05 • VAGUE B • DOSSIER PRÊT (AUDIO NOTEBOOKLM EN ATTENTE)",
       "title": "Vague B : Soupe aux pois, Cadenassage LOTO CNESST & Triporteurs Sneakernet (Gamma, Alpha, Beta)",
       "desc": "Cuisines collectives RCCQ, soupe aux pois & pain au levain à 0 jeton, scies < 10 ms sous norme CNESST/CSA Z460 et triporteurs de fret sous neige.",
-      "video": "", "audio": "", "poster": "../doc/podcast/renders/ep05/scenes/scene_01.png",
-      "streamLabel": "> STUDIO MONTRÉAL FR-CA : Épisode 05 (Vague B) en file de production",
-      "chapters": [], "notes": ["<strong>Scénarios :</strong> Gamma, Alpha et Beta en hiver québécois."],
-      "songTitle": "Chanson prévue : « Soupe aux pois sur le perron, dix millisecondes sur la scie »", "lyrics": "[En préparation pour le swarm FR-CA]"
+      "video": "",
+      "audio": "",
+      "poster": "../doc/podcast/renders/ep05/scenes/scene_01.png",
+      "streamLabel": "> DOSSIER SOURCE & PROMPTS PRÊTS : doc/podcast/fr-ca/episodes/ep05_* (Audio .m4a à générer)",
+      "chapters": [
+        {
+          "sec": 0,
+          "time": "Partie I",
+          "name": "Scénario Gamma (SCN-GAMMA-KITCHEN) — Soupe aux pois, serres d'hiver et nutrition inconditionnelle"
+        },
+        {
+          "sec": 0,
+          "time": "Partie II",
+          "name": "Scénario Alpha (SCN-ALPHA-FAB) — Fabrication conviviale, bois CSA O86, LOTO CNESST & Bibliothèque d'outils"
+        },
+        {
+          "sec": 0,
+          "time": "Partie III",
+          "name": "Scénario Beta (SCN-BETA-TRANSIT) — Cinq artères, triporteurs Sneakernet 4 To et >= 80 % du cours d'eau"
+        }
+      ],
+      "notes": [
+        "<strong>Partie I :</strong> Scénario Gamma (SCN-GAMMA-KITCHEN) — Soupe aux pois, serres d&#x27;hiver et nutrition inconditionnelle",
+        "<strong>Partie II :</strong> Scénario Alpha (SCN-ALPHA-FAB) — Fabrication conviviale, bois CSA O86, LOTO CNESST &amp; Bibliothèque d&#x27;outils",
+        "<strong>Partie III :</strong> Scénario Beta (SCN-BETA-TRANSIT) — Cinq artères, triporteurs Sneakernet 4 To et &gt;= 80 % du cours d&#x27;eau",
+        "<strong>Dossier de production FR-CA :</strong> Animateurs <strong>Marc-Antoine Bouchard</strong> &amp; <strong>Élodie Tremblay</strong> &bull; Prêt pour génération audio dans NotebookLM (<code>fr-CA</code>, durée <code>Default</code>)."
+      ],
+      "songTitle": "Chanson thème originale : « Soupe aux pois sur la galerie, dix millisecondes à l'atelier »",
+      "lyrics": "[Couplet 1]\nVingt ronds allumés au bord du soir un mardi de novembre\nVingt voisins fatigués qui épluchent seuls dans leur chambre\nPourquoi pleurer vingt fois l'oignon quand le grand chaudron chante\nEt que la gamelle en inox t'attend sur la galerie blanche ?\n\n[Refrain]\nDix mille points de base de soupe aux pois et pain au levain\nZéro grain humain détourné dans les cages sans lendemain\nDix millisecondes sur le frein si ta main s'approche du fer\nEt quatre-vingts pour cent du ruisseau laissé libre pour l'hiver !\n\n[Couplet 2]\nCèdre blanc, merisier et sapin coupés sous le soleil d'or\nAucun espion ne regarde le violon que tu tailles dehors\nLe triporteur roule dans la ruelle avec quatre téraoctets\nSous le verglas d'Hydro-Québec, l'îlot reste chaud et net\nDe l'atelier CNESST jusqu'aux marmites du RCCQ\nLe quartier tient debout ensemble sans payer tribut en surplus !\n\n[Refrain]\nDix mille points de base de soupe aux pois et pain au levain\nZéro grain humain détourné dans les cages sans lendemain\nDix millisecondes sur le frein si ta main s'approche du fer\nEt quatre-vingts pour cent du ruisseau laissé libre pour l'hiver !",
+      "sourcePack": "../doc/podcast/fr-ca/episodes/ep05_source_pack.md",
+      "directorCues": "../doc/podcast/fr-ca/episodes/ep05_director_cues.md",
+      "youtubeMeta": "../doc/podcast/fr-ca/episodes/ep05_youtube_metadata.md"
     },
     "6": {
-      "status": "planned", "enMap": "6", "ptMap": "6",
-      "tag": "SAISON 01 FR-CA // ÉPISODE 06 • VAGUE C • EN PRÉPARATION",
+      "status": "planned",
+      "enMap": "6",
+      "ptMap": "6",
+      "tag": "SAISON 01 FR-CA // ÉPISODE 06 • VAGUE C • DOSSIER PRÊT (AUDIO NOTEBOOKLM EN ATTENTE)",
       "title": "Vague C : Cocon 90 jours (RQAP), Parenté choisie, Maîtrise & Triplex sans écran (Delta, Omicron, Kappa, Zeta)",
       "desc": "Cocon post-partum 90 jours + RQAP, mandat de protection, sortie refuge < 500 ms (art. 1974.1 C.c.Q.), compagnonnage sans dette et logements FUS sans écran.",
-      "video": "", "audio": "", "poster": "../doc/podcast/renders/ep06/scenes/scene_01.png",
-      "streamLabel": "> STUDIO MONTRÉAL FR-CA : Épisode 06 (Vague C) en file de production",
-      "chapters": [], "notes": ["<strong>Scénarios :</strong> Delta, Omicron, Kappa et Zeta (FUS Milton-Parc)."],
-      "songTitle": "Chanson prévue : « Quatre-vingt-dix jours de bouillon et de cèdre blanc »", "lyrics": "[En préparation pour le swarm FR-CA]"
+      "video": "",
+      "audio": "",
+      "poster": "../doc/podcast/renders/ep06/scenes/scene_01.png",
+      "streamLabel": "> DOSSIER SOURCE & PROMPTS PRÊTS : doc/podcast/fr-ca/episodes/ep06_* (Audio .m4a à générer)",
+      "chapters": [
+        {
+          "sec": 0,
+          "time": "Partie I",
+          "name": "Scénario Delta (SCN-DELTA-CHILD) — Sanctuaire périnatal, Cocon 90 jours (RQAP) et halte-garderie sans caméras"
+        },
+        {
+          "sec": 0,
+          "time": "Partie II",
+          "name": "Scénario Omicron (SCN-OMICRON-KIN) — Pactes de parenté choisie, pare-feu anti-moralisme et sortie refuge < 500 ms"
+        },
+        {
+          "sec": 0,
+          "time": "Partie III",
+          "name": "Scénario Kappa (SCN-KAPPA-APPRENTICE) — Maîtrise polymathe sans dette, BKT privé en $R_0$ et laisse BLE de 2 mètres"
+        },
+        {
+          "sec": 0,
+          "time": "Partie IV",
+          "name": "Scénario Zeta (SCN-ZETA-LODGE) — Triplex sans écrans (R0_INTERIOR_DARK), FUS et Maison de bains"
+        }
+      ],
+      "notes": [
+        "<strong>Partie I :</strong> Scénario Delta (SCN-DELTA-CHILD) — Sanctuaire périnatal, Cocon 90 jours (RQAP) et halte-garderie sans caméras",
+        "<strong>Partie II :</strong> Scénario Omicron (SCN-OMICRON-KIN) — Pactes de parenté choisie, pare-feu anti-moralisme et sortie refuge &lt; 500 ms",
+        "<strong>Partie III :</strong> Scénario Kappa (SCN-KAPPA-APPRENTICE) — Maîtrise polymathe sans dette, BKT privé en $R_0$ et laisse BLE de 2 mètres",
+        "<strong>Partie IV :</strong> Scénario Zeta (SCN-ZETA-LODGE) — Triplex sans écrans (R0_INTERIOR_DARK), FUS et Maison de bains",
+        "<strong>Dossier de production FR-CA :</strong> Animateurs <strong>Marc-Antoine Bouchard</strong> &amp; <strong>Élodie Tremblay</strong> &bull; Prêt pour génération audio dans NotebookLM (<code>fr-CA</code>, durée <code>Default</code>)."
+      ],
+      "songTitle": "Chanson thème originale : « Quatre-vingt-dix jours de soupe chaude et de cèdre (Zéro caméra au berceau) »",
+      "lyrics": "[Couplet 1]\nUne seule signature avant les premiers pleurs du matin\nEt quatre-vingt-dix jours de paix sur la galerie en sapin\nLa gamelle chaude t'attend bien à l'abri sur la galerie\nDeux paires de mains posent leurs cartes pour ouvrir la halte-garderie\nPas une lentille de verre ne guette le sommeil du tout-petit\nEt l'eau du bain s'arrête juste à trente-huit degrés précis !\n\n[Refrain]\nAucun prix sur le berceau, zéro loyer sur le plancher\nDe vrais interrupteurs en laiton derrière la porte fermée\nScelle ta famille choisie à deux, trois ou quatre de cœur\nOu quitte en cinq cents millisecondes sans peur et sans rançonneur\nApprends tous les métiers du monde sans t'endetter d'un sou\nPendant que la maison de bains fume sous la neige de chez nous !\n\n[Couplet 2]\nCinquante essais manqués restent cachés dans ton carnet privé\nPersonne ne juge au bout de l'établi tant que tu veux chercher\nDeux mètres de laisse invisible tant que le maître veille à côté\nTrois juges indépendants quand ton chef-d'œuvre est achevé\nPuis viens déposer tes épaules dans le cèdre chaud du soir\nChauffé par le cuivre du drain et la chaleur des serveurs noirs !\n\n[Refrain]\nAucun prix sur le berceau, zéro loyer sur le plancher\nDe vrais interrupteurs en laiton derrière la porte fermée\nScelle ta famille choisie à deux, trois ou quatre de cœur\nOu quitte en cinq cents millisecondes sans peur et sans rançonneur\nApprends tous les métiers du monde sans t'endetter d'un sou\nPendant que la maison de bains fume sous la neige de chez nous !",
+      "sourcePack": "../doc/podcast/fr-ca/episodes/ep06_source_pack.md",
+      "directorCues": "../doc/podcast/fr-ca/episodes/ep06_director_cues.md",
+      "youtubeMeta": "../doc/podcast/fr-ca/episodes/ep06_youtube_metadata.md"
     },
     "7": {
-      "status": "planned", "enMap": "7", "ptMap": "7",
-      "tag": "SAISON 01 FR-CA // ÉPISODE 07 • VAGUE D • EN PRÉPARATION",
+      "status": "planned",
+      "enMap": "7",
+      "ptMap": "7",
+      "tag": "SAISON 01 FR-CA // ÉPISODE 07 • VAGUE D • DOSSIER PRÊT (AUDIO NOTEBOOKLM EN ATTENTE)",
       "title": "Vague D : Veto de l’Arbre-Mère, Déconstruction 98 %, Creusets solaires & Charpente Kigumi (Eta, Mu, Theta, Nu, Xi)",
       "desc": "Érablières et réserve naturelle (remboursement foncier MRNF), compost 55 °C / 72 h isolé au froid, creusets solaires, textile zéro PFAS et charpente CSA O86 sans clous.",
-      "video": "", "audio": "", "poster": "../doc/podcast/renders/ep07/scenes/scene_01.png",
-      "streamLabel": "> STUDIO MONTRÉAL FR-CA : Épisode 07 (Vague D) en file de production",
-      "chapters": [], "notes": ["<strong>Scénarios :</strong> Eta, Mu, Theta, Nu et Xi (CCQ mesures différentes)."],
-      "songTitle": "Chanson prévue : « Chevilles de merisier et racines vivantes »", "lyrics": "[En préparation pour le swarm FR-CA]"
+      "video": "",
+      "audio": "",
+      "poster": "../doc/podcast/renders/ep07/scenes/scene_01.png",
+      "streamLabel": "> DOSSIER SOURCE & PROMPTS PRÊTS : doc/podcast/fr-ca/episodes/ep07_* (Audio .m4a à générer)",
+      "chapters": [
+        {
+          "sec": 0,
+          "time": "PARTIE I",
+          "name": "SCÉNARIO ETA (SCN-ETA-COPPICE) — FORÊTS NOURRICIÈRES BORÉALES, TAILLIS EN DORMANCE, VETO DE L'ARBRE-MÈRE ET APOTHICAIRERIE FORESTIÈRE"
+        },
+        {
+          "sec": 0,
+          "time": "PARTIE II",
+          "name": "SCÉNARIO MU (SCN-MU-EXTRACTION) — DÉCONSTRUCTION URBAINE À 98 % EN 5 FLUX, INVERSION DES FRAIS DE DÉMOLITION, COMPOST 72 H À -20 °C, STRUVITE ET BIOCHAR TLUD"
+        },
+        {
+          "sec": 0,
+          "time": "PARTIE III",
+          "name": "SCÉNARIO THETA (SCN-THETA-FOUNDRY) — HIÉRARCHIE À 3 NIVEAUX (« RÉUTILISATION AVANT FUSION »), CREUSET SOLAIRE ET PORTAIL DE COULÉE À DEUX PERSONNES EN <= 250 MS"
+        },
+        {
+          "sec": 0,
+          "time": "PARTIE IV",
+          "name": "SCÉNARIO NU (SCN-NU-TEXTILES) — BASSIN RÉGIONAL DE FIBRES DU QUÉBEC, TANNERIES ZÉRO-PFAS/ZÉRO-CR(VI) ET COUTURE SUR MESURE EN RAM ÉPHÉMÈRE (OP_PURGE_R0_LINEAGE)"
+        },
+        {
+          "sec": 0,
+          "time": "PARTIE V",
+          "name": "SCÉNARIO XI (SCN-XI-ARCH) — ARCHITECTURE OUVERTE À DEUX VOIES D'HABRAKEN, ASSEMBLAGES KIGUMI RÉVERSIBLES ET CORVÉES DE CHARPENTE"
+        }
+      ],
+      "notes": [
+        "<strong>PARTIE I :</strong> SCÉNARIO ETA (SCN-ETA-COPPICE) — FORÊTS NOURRICIÈRES BORÉALES, TAILLIS EN DORMANCE, VETO DE L&#x27;ARBRE-MÈRE ET APOTHICAIRERIE FORESTIÈRE",
+        "<strong>PARTIE II :</strong> SCÉNARIO MU (SCN-MU-EXTRACTION) — DÉCONSTRUCTION URBAINE À 98 % EN 5 FLUX, INVERSION DES FRAIS DE DÉMOLITION, COMPOST 72 H À -20 °C, STRUVITE ET BIOCHAR TLUD",
+        "<strong>PARTIE III :</strong> SCÉNARIO THETA (SCN-THETA-FOUNDRY) — HIÉRARCHIE À 3 NIVEAUX (« RÉUTILISATION AVANT FUSION »), CREUSET SOLAIRE ET PORTAIL DE COULÉE À DEUX PERSONNES EN &lt;= 250 MS",
+        "<strong>PARTIE IV :</strong> SCÉNARIO NU (SCN-NU-TEXTILES) — BASSIN RÉGIONAL DE FIBRES DU QUÉBEC, TANNERIES ZÉRO-PFAS/ZÉRO-CR(VI) ET COUTURE SUR MESURE EN RAM ÉPHÉMÈRE (OP_PURGE_R0_LINEAGE)",
+        "<strong>PARTIE V :</strong> SCÉNARIO XI (SCN-XI-ARCH) — ARCHITECTURE OUVERTE À DEUX VOIES D&#x27;HABRAKEN, ASSEMBLAGES KIGUMI RÉVERSIBLES ET CORVÉES DE CHARPENTE",
+        "<strong>Dossier de production FR-CA :</strong> Animateurs <strong>Marc-Antoine Bouchard</strong> &amp; <strong>Élodie Tremblay</strong> &bull; Prêt pour génération audio dans NotebookLM (<code>fr-CA</code>, durée <code>Default</code>)."
+      ],
+      "songTitle": "Chanson thème originale : « Chevilles de merisier et racines vivantes (Rien ne s'en va aux poubelles) »",
+      "lyrics": "[Couplet 1]\nAttends que la sève dorme sous la neige et le verglas\nLaisse le vieux pin blanc régner tout en haut du bois bas\nUn fruit sur quatre au panier, trois restent aux chevreuils\nPendant que l'érable sèche au soleil sans coup de feu\n\n[Refrain]\nRien ne s'en va au dépotoir, rien ne meurt pour rien\nChaque poutre récupérée retrouve son chemin\nRéemploi d'abord, fusion seulement au grand soleil\nDeux mains sur les leviers avant que le bronze s'éveille\nEfface mes mesures en RAM dès que le manteau me va\nEt lève la charpente Kigumi où la ruelle bat !\n\n[Couplet 2]\nSoixante-douze heures de chaleur même à moins vingt dehors\nQuatre-vingt-dix pour cent de phosphore tiré du bord\nZéro produit éternel dans la cuve d'indigo clair\nEt des chiffres romains gravés sur la poutre de l'air !",
+      "sourcePack": "../doc/podcast/fr-ca/episodes/ep07_source_pack.md",
+      "directorCues": "../doc/podcast/fr-ca/episodes/ep07_director_cues.md",
+      "youtubeMeta": "../doc/podcast/fr-ca/episodes/ep07_youtube_metadata.md"
     },
     "8": {
-      "status": "planned", "enMap": "8", "ptMap": "8",
-      "tag": "SAISON 01 FR-CA // ÉPISODE 08 • VAGUE E • EN PRÉPARATION",
+      "status": "planned",
+      "enMap": "8",
+      "ptMap": "8",
+      "tag": "SAISON 01 FR-CA // ÉPISODE 08 • VAGUE E • DOSSIER PRÊT (AUDIO NOTEBOOKLM EN ATTENTE)",
       "title": "Vague E : Cafés sans badge, Science des résultats nuls, Musique sans micro & Corvées (Epsilon, Iota, Lambda, Pi)",
       "desc": "Coopérative de solidarité, commutateur laiton VLAN 40/30, réplication scientifique N >= 3, lutherie boréale sans espèces CITES et corvées auto-dissolvantes.",
-      "video": "", "audio": "", "poster": "../doc/podcast/renders/ep08/scenes/scene_01.png",
-      "streamLabel": "> STUDIO MONTRÉAL FR-CA : Épisode 08 (Vague E) en file de production",
-      "chapters": [], "notes": ["<strong>Scénarios :</strong> Epsilon, Iota, Lambda et Pi (Accorderies & Desjardins)."],
-      "songTitle": "Chanson prévue : « Ouvrez l’interrupteur de laiton (Chantez hors micro) »", "lyrics": "[En préparation pour le swarm FR-CA]"
+      "video": "",
+      "audio": "",
+      "poster": "../doc/podcast/renders/ep08/scenes/scene_01.png",
+      "streamLabel": "> DOSSIER SOURCE & PROMPTS PRÊTS : doc/podcast/fr-ca/episodes/ep08_* (Audio .m4a à générer)",
+      "chapters": [
+        {
+          "sec": 0,
+          "time": "PARTIE I",
+          "name": "SCÉNARIO EPSILON (SCN-EPSILON-COWORK) — CAFÉ TIERS-LIEU ZÉRO-ID, COTRAVAIL DOUBLE-VLAN ET CARAPACE COMME SERVICE"
+        },
+        {
+          "sec": 0,
+          "time": "PARTIE II",
+          "name": "SCÉNARIO IOTA (SCN-IOTA-EPISTEMIC) — SCIENCE OUVERTE, MÉTROLOGIE <= 50 BP, PARITÉ DES RÉSULTATS NULS ET RELIURE D'ALEXANDRIE"
+        },
+        {
+          "sec": 0,
+          "time": "PARTIE III",
+          "name": "SCÉNARIO LAMBDA (SCN-LAMBDA-CULTURE) — ESPACES CULTURELS NON MÉDIATISÉS, LUTHERIE BORÉALE ET PREUVES PSYCHOACOUSTIQUES DE PÉRIMÈTRE"
+        },
+        {
+          "sec": 0,
+          "time": "PARTIE IV",
+          "name": "SCÉNARIO PI (SCN-PI-GUILD) — LE MAILLAGE POLYCENTRIQUE 3D, LES ESSAIMS DE CORVÉE AUTO-DISSOLVANTS ET LES BALISES STIGMERGIQUES MESHGROWTHBEACON"
+        }
+      ],
+      "notes": [
+        "<strong>PARTIE I :</strong> SCÉNARIO EPSILON (SCN-EPSILON-COWORK) — CAFÉ TIERS-LIEU ZÉRO-ID, COTRAVAIL DOUBLE-VLAN ET CARAPACE COMME SERVICE",
+        "<strong>PARTIE II :</strong> SCÉNARIO IOTA (SCN-IOTA-EPISTEMIC) — SCIENCE OUVERTE, MÉTROLOGIE &lt;= 50 BP, PARITÉ DES RÉSULTATS NULS ET RELIURE D&#x27;ALEXANDRIE",
+        "<strong>PARTIE III :</strong> SCÉNARIO LAMBDA (SCN-LAMBDA-CULTURE) — ESPACES CULTURELS NON MÉDIATISÉS, LUTHERIE BORÉALE ET PREUVES PSYCHOACOUSTIQUES DE PÉRIMÈTRE",
+        "<strong>PARTIE IV :</strong> SCÉNARIO PI (SCN-PI-GUILD) — LE MAILLAGE POLYCENTRIQUE 3D, LES ESSAIMS DE CORVÉE AUTO-DISSOLVANTS ET LES BALISES STIGMERGIQUES MESHGROWTHBEACON",
+        "<strong>Dossier de production FR-CA :</strong> Animateurs <strong>Marc-Antoine Bouchard</strong> &amp; <strong>Élodie Tremblay</strong> &bull; Prêt pour génération audio dans NotebookLM (<code>fr-CA</code>, durée <code>Default</code>)."
+      ],
+      "songTitle": "Chanson thème originale : « Tire la clenche de laiton sur le mur (Chante où personne n'enregistre) »",
+      "lyrics": "[Couplet 1]\nEntre depuis la ruelle par le café du rez-de-chaussée\nZéro connexion sur l'ardoise, pas de firme pour t'espionner\nTourne la clé de laiton pour garder les mouchards dehors\nPendant que nos serveurs chauffent l'eau des douches jusqu'au bord\n\n[Refrain]\nTire la clenche de laiton sur le mur et coupe le micro\nChante à tue-tête là où nulle caméra ne guette les mots\nTrois vallées répliquent l'essai et publient le résultat nul\nEt dès la corvée terminée, le comité s'efface sans recul !\n\n[Couplet 2]\nCinquante points de base avant que la balance se bloque\nPapier de lin cousu main pour trois siècles sous le roc\nLanterne ambrée sur la scène quand le soir tombe doucement\nEt balise de croissance allumée sur le Saint-Laurent !",
+      "sourcePack": "../doc/podcast/fr-ca/episodes/ep08_source_pack.md",
+      "directorCues": "../doc/podcast/fr-ca/episodes/ep08_director_cues.md",
+      "youtubeMeta": "../doc/podcast/fr-ca/episodes/ep08_youtube_metadata.md"
     },
     "9": {
-      "status": "planned", "enMap": "9", "ptMap": "9",
-      "tag": "SAISON 01 FR-CA // ÉPISODE 09 • VAGUE F (P1) • EN PRÉPARATION",
+      "status": "planned",
+      "enMap": "9",
+      "ptMap": "9",
+      "tag": "SAISON 01 FR-CA // ÉPISODE 09 • VAGUE F (P1) • DOSSIER PRÊT (AUDIO NOTEBOOKLM EN ATTENTE)",
       "title": "Vague F (Partie 1) : Cordon rouge < 500 ms, Foyer ouvert en tempête de verglas & Sages émérites (Chi, Upsilon, Phi)",
       "desc": "Réponse trauma zéro-LLM avec RAMQ/CLSC, îlotage électrique < 16 ms face au verglas de 1998 et statut non-décroissant T4 des aînés.",
-      "video": "", "audio": "", "poster": "../doc/podcast/renders/ep09/scenes/scene_01.png",
-      "streamLabel": "> STUDIO MONTRÉAL FR-CA : Épisode 09 (Vague F P1) en file de production",
-      "chapters": [], "notes": ["<strong>Scénarios :</strong> Chi, Upsilon (Grand Verglas) et Phi."],
-      "songTitle": "Chanson thème prévue : « Lanterne sur la galerie dans le verglas »", "lyrics": "[En préparation pour le swarm FR-CA]"
+      "video": "",
+      "audio": "",
+      "poster": "../doc/podcast/renders/ep09/scenes/scene_01.png",
+      "streamLabel": "> DOSSIER SOURCE & PROMPTS PRÊTS : doc/podcast/fr-ca/episodes/ep09_* (Audio .m4a à générer)",
+      "chapters": [
+        {
+          "sec": 0,
+          "time": "PARTIE I",
+          "name": "SCÉNARIO CHI (SCN-CHI-PARAMEDIC) — TRIAGE ZÉRO-LLM EN < 500 MS, SOINS EN 6 MODALITÉS ET PHARMACOPEIA OUVERTE >= 9 950 BP"
+        },
+        {
+          "sec": 0,
+          "time": "PARTIE II",
+          "name": "SCÉNARIO UPSILON (SCN-UPSILON-SHOCK) — BAISSIÈRES KEYLINE, ÎLOTAGE DE VERGLAS < 16 MS, REFUGE 0 CAD ET CLAUSE CRÉPUSCULAIRE DE 72 H"
+        },
+        {
+          "sec": 0,
+          "time": "PARTIE III",
+          "name": "SCÉNARIO PHI (SCN-PHI-ELDER) — VIEILLIR AVEC DIGNITÉ, SAGES ÉMÉRITES SANS DÉCLIN, RADAR 60 GHZ SANS CAMÉRA ET VEILLÉES PALLIATIVES / BOIS MÉMORIAUX"
+        }
+      ],
+      "notes": [
+        "<strong>PARTIE I :</strong> SCÉNARIO CHI (SCN-CHI-PARAMEDIC) — TRIAGE ZÉRO-LLM EN &lt; 500 MS, SOINS EN 6 MODALITÉS ET PHARMACOPEIA OUVERTE &gt;= 9 950 BP",
+        "<strong>PARTIE II :</strong> SCÉNARIO UPSILON (SCN-UPSILON-SHOCK) — BAISSIÈRES KEYLINE, ÎLOTAGE DE VERGLAS &lt; 16 MS, REFUGE 0 CAD ET CLAUSE CRÉPUSCULAIRE DE 72 H",
+        "<strong>PARTIE III :</strong> SCÉNARIO PHI (SCN-PHI-ELDER) — VIEILLIR AVEC DIGNITÉ, SAGES ÉMÉRITES SANS DÉCLIN, RADAR 60 GHZ SANS CAMÉRA ET VEILLÉES PALLIATIVES / BOIS MÉMORIAUX",
+        "<strong>Dossier de production FR-CA :</strong> Animateurs <strong>Marc-Antoine Bouchard</strong> &amp; <strong>Élodie Tremblay</strong> &bull; Prêt pour génération audio dans NotebookLM (<code>fr-CA</code>, durée <code>Default</code>)."
+      ],
+      "songTitle": "Chanson thème originale : « La lanterne sur la galerie dans le verglas (Zéro déclin sur le nom de l'aînée) »",
+      "lyrics": "[Couplet 1]\nTire le cordon rouge accroché près du seuil\nAucun robot parlant ne barre le secours d'un coup d'œil\nTrois minutes à pied par la ruelle blanche et claire\nQuatre-vingt-dix-neuf et demi sur l'essai du laboratoire vert\nQuand le verglas coupe les fils d'Hydro dans le froid noir\nSeize millisecondes et la chaleur revient ce soir !\n\n[Refrain]\nPends la lanterne ambrée sur le bord du balcon\nSoupe chaude aux pois pour tout le quartier dans le salon\nSoixante-douze heures au cadran qui rend le pouvoir\nEt zéro déclin sur le nom de nos anciens ce soir\nDu berceau tout neuf jusqu'à l'érablière du souvenir\nChaque vie est tenue dans la ruelle qui sait s'unir !\n\n[Couplet 2]\nPas une caméra dans la chambre de grand-mère\nJuste un écho en RAM où fleurissent les lumières\nCinq paires de mains pour que personne ne plie\nEn écoutant les récits d'un siècle accompli\nPuis dépose-moi doucement au pied d'un jeune érable blanc\nPour nourrir la forêt qui chantera dans cent ans !",
+      "sourcePack": "../doc/podcast/fr-ca/episodes/ep09_source_pack.md",
+      "directorCues": "../doc/podcast/fr-ca/episodes/ep09_director_cues.md",
+      "youtubeMeta": "../doc/podcast/fr-ca/episodes/ep09_youtube_metadata.md"
     },
     "10": {
-      "status": "planned", "enMap": "10", "ptMap": "10",
-      "tag": "SAISON 01 FR-CA // ÉPISODE 10 • VAGUE F (P2) • EN PRÉPARATION",
+      "status": "planned",
+      "enMap": "10",
+      "ptMap": "10",
+      "tag": "SAISON 01 FR-CA // ÉPISODE 10 • VAGUE F (P2) • DOSSIER PRÊT (AUDIO NOTEBOOKLM EN ATTENTE)",
       "title": "Vague F (Partie 2) : Cercles de paix, Défaillance avant malice (Loi 25) & Phare Planétaire (Psi, Rho, Omega)",
       "desc": "Contournement abus < 500 ms et Équijustice, stérilité totale aux assignations (Loi 25), dotation perpétuelle FUS des taxes foncières et semaine de 15 h.",
-      "video": "", "audio": "", "poster": "../doc/podcast/renders/ep10/scenes/scene_15.png",
-      "streamLabel": "> STUDIO MONTRÉAL FR-CA : Épisode 10 (Vague F P2) en file de production",
-      "chapters": [], "notes": ["<strong>Scénarios :</strong> Psi, Rho (Loi 25) et Omega."],
-      "songTitle": "Chanson prévue : « Gardez le phare allumé »", "lyrics": "[En préparation pour le swarm FR-CA]"
+      "video": "",
+      "audio": "",
+      "poster": "../doc/podcast/renders/ep10/scenes/scene_15.png",
+      "streamLabel": "> DOSSIER SOURCE & PROMPTS PRÊTS : doc/podcast/fr-ca/episodes/ep10_* (Audio .m4a à générer)",
+      "chapters": [
+        {
+          "sec": 0,
+          "time": "PARTIE I",
+          "name": "SCÉNARIO PSI (SCN-PSI-MEDIATION) — JUSTICE TRANSFORMATRICE, FOYERS DE PAIX SANS MICRO ET DROIT À LA FISSION GRACIEUSE"
+        },
+        {
+          "sec": 0,
+          "time": "PARTIE II",
+          "name": "SCÉNARIO RHO (SCN-RHO-ADVERSARIAL) — IMMUNITÉ AUTOPOÏÉTIQUE, « DÉFAILLANCE AVANT MALICE » ET STÉRILITÉ FACE AUX PERQUISITIONS DE DONNÉES"
+        },
+        {
+          "sec": 0,
+          "time": "PARTIE III",
+          "name": "SCÉNARIO OMEGA (SCN-OMEGA-DECOUPLE) — LE DÉCOUPLAGE TERMINAL, LA SEMAINE DE 15 HEURES ET LE PHARE PLANÉTAIRE"
+        }
+      ],
+      "notes": [
+        "<strong>PARTIE I :</strong> SCÉNARIO PSI (SCN-PSI-MEDIATION) — JUSTICE TRANSFORMATRICE, FOYERS DE PAIX SANS MICRO ET DROIT À LA FISSION GRACIEUSE",
+        "<strong>PARTIE II :</strong> SCÉNARIO RHO (SCN-RHO-ADVERSARIAL) — IMMUNITÉ AUTOPOÏÉTIQUE, « DÉFAILLANCE AVANT MALICE » ET STÉRILITÉ FACE AUX PERQUISITIONS DE DONNÉES",
+        "<strong>PARTIE III :</strong> SCÉNARIO OMEGA (SCN-OMEGA-DECOUPLE) — LE DÉCOUPLAGE TERMINAL, LA SEMAINE DE 15 HEURES ET LE PHARE PLANÉTAIRE",
+        "<strong>Dossier de production FR-CA :</strong> Animateurs <strong>Marc-Antoine Bouchard</strong> &amp; <strong>Élodie Tremblay</strong> &bull; Prêt pour génération audio dans NotebookLM (<code>fr-CA</code>, durée <code>Default</code>)."
+      ],
+      "songTitle": "Chanson thème originale : « Garde le phare allumé sur le fleuve (Quinze heures par semaine et la ruelle est à nous) »",
+      "lyrics": "[Couplet 1]\nSi deux voisins s'accrochent quand le mois de juillet chauffe\nVérifie d'abord la hotte et le tour avant qu'on s'échauffe\nTire la clenche au Foyer de paix pour que nul micro n'écoute\nOu séparez deux ruelles amies en bordure de route\nEt si le compteur varie d'un brin sur la ligne d'hiver\nCherche le fil oxydé — le voisin est droit et clair !\n\n[Refrain]\nCinq domaines sous deux cents sur le cadran lunaire\nDotation scellée à vie loin des enchères foncières\nDébranche la vieille prise en cent millisecondes nettes\nQuinze heures par semaine pour le plus beau monde qu'on guette\nEt garde le Phare Planétaire allumé sur le cap\nÀ semer nos trousses Genèse jusqu'à la dernière étape !",
+      "sourcePack": "../doc/podcast/fr-ca/episodes/ep10_source_pack.md",
+      "directorCues": "../doc/podcast/fr-ca/episodes/ep10_director_cues.md",
+      "youtubeMeta": "../doc/podcast/fr-ca/episodes/ep10_youtube_metadata.md"
     },
     "11": {
-      "status": "planned", "enMap": "11", "ptMap": "11",
-      "tag": "SAISON 01 FR-CA // ÉPISODE 11 • GRANDE FINALE • EN PRÉPARATION",
+      "status": "planned",
+      "enMap": "11",
+      "ptMap": "11",
+      "tag": "SAISON 01 FR-CA // ÉPISODE 11 • GRANDE FINALE • DOSSIER PRÊT (AUDIO NOTEBOOKLM EN ATTENTE)",
       "title": "Grande Finale Saison 1 : La Société Minimale Viable, l’Anneau Unique de Tolkien & Le Cintre de Bois",
       "desc": "Synthèse des vagues A–F, dignité universelle des Non-Gardiens, leçon de 1917, la métaphore du Cintre de bois (le cintre) et jeter l’Anneau Unique dans le feu.",
-      "video": "", "audio": "", "poster": "../doc/podcast/renders/radio_lambda_banner_wide.jpg",
-      "streamLabel": "> STUDIO MONTRÉAL FR-CA : Épisode 11 (Grande Finale) en file de production",
-      "chapters": [], "notes": ["<strong>Grande Finale :</strong> De Seattle et São Paulo jusqu’à Montréal et au Phare Planétaire."],
-      "songTitle": "Chanson prévue : « Jetez l’Anneau au feu (Comme les Hobbits de la Comté) »", "lyrics": "[En préparation pour le swarm FR-CA]"
+      "video": "",
+      "audio": "",
+      "poster": "../doc/podcast/renders/radio_lambda_banner_wide.jpg",
+      "streamLabel": "> DOSSIER SOURCE & PROMPTS PRÊTS : doc/podcast/fr-ca/episodes/ep11_* (Audio .m4a à générer)",
+      "chapters": [
+        {
+          "sec": 0,
+          "time": "MOUVEMENT I",
+          "name": "LE GRAND PANORAMA DE LA SOCIÉTÉ MINIMALE VIABLE (MVS VS MVP) — DE LA PHYSIQUE DE L'ÉPUISEMENT AU DÉCOUPLAGE COMPLET DE L'EXTRACTION PRÉDATRICE"
+        },
+        {
+          "sec": 0,
+          "time": "MOUVEMENT II",
+          "name": "RETOUR AU CHAPITRE 1 (LA RUPTURE HISTORIQUE) — KARL MARX, LÉNINE, TROTSKY, LA CHINE ET L'ALLÉGORIE DE L'ANNEAU UNIQUE DE J.R.R. TOLKIEN"
+        },
+        {
+          "sec": 0,
+          "time": "MOUVEMENT III",
+          "name": "COMMENT LE COLLECTIF PREND APPUI SUR LA SOCIÉTÉ COMME LEVIER DE SA PROPRE ÉMANCIPATION — LANDAUER, FULLER, LES RACINES QUÉBÉCOISES ET AUTOCHTONES ET LE CINTRE DE BOIS"
+        },
+        {
+          "sec": 0,
+          "time": "MOUVEMENT IV",
+          "name": "ÉPILOGUE DE LA SAISON 1 — CHASSER LES COINS DU CINTRE (« LA TECHNOLOGIE N'EST QUE LE SOL ; L'ÉPANOUISSEMENT HUMAIN EST LA RÉCOLTE »)"
+        }
+      ],
+      "notes": [
+        "<strong>MOUVEMENT I :</strong> LE GRAND PANORAMA DE LA SOCIÉTÉ MINIMALE VIABLE (MVS VS MVP) — DE LA PHYSIQUE DE L&#x27;ÉPUISEMENT AU DÉCOUPLAGE COMPLET DE L&#x27;EXTRACTION PRÉDATRICE",
+        "<strong>MOUVEMENT II :</strong> RETOUR AU CHAPITRE 1 (LA RUPTURE HISTORIQUE) — KARL MARX, LÉNINE, TROTSKY, LA CHINE ET L&#x27;ALLÉGORIE DE L&#x27;ANNEAU UNIQUE DE J.R.R. TOLKIEN",
+        "<strong>MOUVEMENT III :</strong> COMMENT LE COLLECTIF PREND APPUI SUR LA SOCIÉTÉ COMME LEVIER DE SA PROPRE ÉMANCIPATION — LANDAUER, FULLER, LES RACINES QUÉBÉCOISES ET AUTOCHTONES ET LE CINTRE DE BOIS",
+        "<strong>MOUVEMENT IV :</strong> ÉPILOGUE DE LA SAISON 1 — CHASSER LES COINS DU CINTRE (« LA TECHNOLOGIE N&#x27;EST QUE LE SOL ; L&#x27;ÉPANOUISSEMENT HUMAIN EST LA RÉCOLTE »)",
+        "<strong>Dossier de production FR-CA :</strong> Animateurs <strong>Marc-Antoine Bouchard</strong> &amp; <strong>Élodie Tremblay</strong> &bull; Prêt pour génération audio dans NotebookLM (<code>fr-CA</code>, durée <code>Default</code>)."
+      ],
+      "songTitle": "Chanson thème originale : « Jette l'Anneau dans le feu (Comme les Hobbits de la ruelle) »",
+      "lyrics": "[Couplet 1]\nMarx voyait l'usine brûler les sols et les os humains\nLénine et Trotsky prenaient les grilles au petit matin\nDe grands empires ont cru porter l'Anneau d'or au doigt\nPour plier le vieux marché sous une nouvelle loi\nMais l'Anneau ne sert qu'un maître et ronge le cœur vaillant\nEntre la journée de douze heures et l'Œil qui guette les passants !\n\n[Refrain]\nSois pareil aux joyeux Hobbits quand s'allonge le soir gris\nPorte l'Anneau sur une chaîne froide et ne le mets jamais ici !\nDresse le cintre de bois franc dans le monde tel qu'il est\nPose chaque pierre des vingt-cinq scénarios en paix\nEt dès que la clé de voûte tient au-dessus du grand fleuve bleu\nDécintre les coins de bois — et jette l'Anneau dans le feu !\n\n[Couplet 2]\nÇa ne veut pas dire qu'il n'y aura plus de verglas ni de débats\nIl faudra toujours sarcler la cour près de la porte en bas\nMais aucun pouvoir vorace ne corrompra nos mains d'ici\nLa technique n'est que la terre — l'humain fleurit comme le fruit !",
+      "sourcePack": "../doc/podcast/fr-ca/episodes/ep11_source_pack.md",
+      "directorCues": "../doc/podcast/fr-ca/episodes/ep11_director_cues.md",
+      "youtubeMeta": "../doc/podcast/fr-ca/episodes/ep11_youtube_metadata.md"
     }
   },
   "scheduleFR": [
-    { "key": "1", "status": "planned", "pill": "&#9203; EN PRÉPARATION · FR-CA", "title": "Ép. 01 &mdash; Pied-de-biche à 2 h 38 : Pourquoi la Pile existe", "desc": "Crise d’origine à Montréal Grise, 7 Couches, points de base (bp) &amp; gouvernance de la ruelle au bassin versant." },
-    { "key": "2", "status": "planned", "pill": "&#9203; EN PRÉPARATION · FR-CA", "title": "Ép. 02 &mdash; Aucun flottant au sous-sol (Couches 1 à 4)", "desc": "Levier Rouge, Oasis Canari 10 000 ticks, réflexes &lt; 10 ms, Grand Livre SI &amp; canaux BCC." },
-    { "key": "3", "status": "planned", "pill": "&#9203; EN PRÉPARATION · FR-CA", "title": "Ép. 03 &mdash; Parenté, Ostrom, Tiohtià:ke &amp; Carapace Québec", "desc": "8 Principes d’Ostrom, ontologies autochtones, FUS (art. 1270 C.c.Q.) &amp; économie sociale." },
-    { "key": "4", "status": "planned", "pill": "&#9203; EN PRÉPARATION · FR-CA", "title": "Ép. 04 &mdash; Vague A : Portables 20 ans, Refuge &amp; Loquet laiton", "desc": "Scénarios Zero, Tau et Sigma + disjoncteur anti-martyre à 40 %." },
-    { "key": "5", "status": "planned", "pill": "&#9203; EN PRÉPARATION · FR-CA", "title": "Ép. 05 &mdash; Vague B : Soupe aux pois, LOTO CNESST &amp; Triporteurs", "desc": "Scénarios Gamma (RCCQ), Alpha (CSA Z460) et Beta (Hydro-Québec)." },
-    { "key": "6", "status": "planned", "pill": "&#9203; EN PRÉPARATION · FR-CA", "title": "Ép. 06 &mdash; Vague C : Cocon 90j (RQAP), Parenté &amp; Triplex sans écran", "desc": "Scénarios Delta, Omicron (art. 1974.1 C.c.Q.), Kappa et Zeta (FUS Milton-Parc)." },
-    { "key": "7", "status": "planned", "pill": "&#9203; EN PRÉPARATION · FR-CA", "title": "Ép. 07 &mdash; Vague D : Arbre-Mère, Creusets &amp; Charpente Kigumi", "desc": "Scénarios Eta (MRNF), Mu (-20 °C), Theta, Nu et Xi (CSA O86 / CCQ)." },
-    { "key": "8", "status": "planned", "pill": "&#9203; EN PRÉPARATION · FR-CA", "title": "Ép. 08 &mdash; Vague E : Cafés sans badge, Science nulle &amp; Corvées", "desc": "Scénarios Epsilon (Coop solidarité), Iota, Lambda et Pi (Accorderies)." },
-    { "key": "9", "status": "planned", "pill": "&#9203; EN PRÉPARATION · FR-CA", "title": "Ép. 09 &mdash; Vague F (P1) : Cordon rouge, Verglas 98 &amp; Sages émérites", "desc": "Scénarios Chi (RAMQ/CLSC), Upsilon (îlotage verglas &lt; 16 ms) et Phi." },
-    { "key": "10", "status": "planned", "pill": "&#9203; EN PRÉPARATION · FR-CA", "title": "Ép. 10 &mdash; Vague F (P2) : Cercles de paix, Loi 25 &amp; Phare Planétaire", "desc": "Scénarios Psi (Équijustice), Rho (Loi 25) et Omega (FUS perpétuelle &amp; 15 h/sem)." },
-    { "key": "11", "status": "planned", "pill": "&#9203; EN PRÉPARATION · FR-CA", "title": "Ép. 11 &mdash; Grande Finale : SMV, L’Anneau Unique &amp; Le Cintre de Bois", "desc": "Rétrospective vagues A–F, Non-Gardiens, critique de 1917 &amp; retrait du Cintre." }
+    {
+      "key": "1",
+      "status": "planned",
+      "pill": "&#128221; DOSSIER PRÊT · FR-CA",
+      "title": "Ép. 01 &mdash; Pied-de-biche à 2 h 38 : Pourquoi la Pile existe",
+      "desc": "Crise d’origine à Montréal Grise, 7 Couches, points de base (bp) &amp; gouvernance de la ruelle au bassin versant."
+    },
+    {
+      "key": "2",
+      "status": "planned",
+      "pill": "&#128221; DOSSIER PRÊT · FR-CA",
+      "title": "Ép. 02 &mdash; Aucun flottant au sous-sol (Couches 1 à 4)",
+      "desc": "Levier Rouge, Oasis Canari 10 000 ticks, réflexes &lt; 10 ms, Grand Livre SI &amp; canaux BCC."
+    },
+    {
+      "key": "3",
+      "status": "planned",
+      "pill": "&#128221; DOSSIER PRÊT · FR-CA",
+      "title": "Ép. 03 &mdash; Parenté, Ostrom, Tiohtià:ke &amp; Carapace Québec",
+      "desc": "8 Principes d’Ostrom, ontologies autochtones, FUS (art. 1270 C.c.Q.) &amp; économie sociale."
+    },
+    {
+      "key": "4",
+      "status": "planned",
+      "pill": "&#128221; DOSSIER PRÊT · FR-CA",
+      "title": "Ép. 04 &mdash; Vague A : Portables 20 ans, Refuge &amp; Loquet laiton",
+      "desc": "Scénarios Zero, Tau et Sigma + disjoncteur anti-martyre à 40 %."
+    },
+    {
+      "key": "5",
+      "status": "planned",
+      "pill": "&#128221; DOSSIER PRÊT · FR-CA",
+      "title": "Ép. 05 &mdash; Vague B : Soupe aux pois, LOTO CNESST &amp; Triporteurs",
+      "desc": "Scénarios Gamma (RCCQ), Alpha (CSA Z460) et Beta (Hydro-Québec)."
+    },
+    {
+      "key": "6",
+      "status": "planned",
+      "pill": "&#128221; DOSSIER PRÊT · FR-CA",
+      "title": "Ép. 06 &mdash; Vague C : Cocon 90j (RQAP), Parenté &amp; Triplex sans écran",
+      "desc": "Scénarios Delta, Omicron (art. 1974.1 C.c.Q.), Kappa et Zeta (FUS Milton-Parc)."
+    },
+    {
+      "key": "7",
+      "status": "planned",
+      "pill": "&#128221; DOSSIER PRÊT · FR-CA",
+      "title": "Ép. 07 &mdash; Vague D : Arbre-Mère, Creusets &amp; Charpente Kigumi",
+      "desc": "Scénarios Eta (MRNF), Mu (-20 °C), Theta, Nu et Xi (CSA O86 / CCQ)."
+    },
+    {
+      "key": "8",
+      "status": "planned",
+      "pill": "&#128221; DOSSIER PRÊT · FR-CA",
+      "title": "Ép. 08 &mdash; Vague E : Cafés sans badge, Science nulle &amp; Corvées",
+      "desc": "Scénarios Epsilon (Coop solidarité), Iota, Lambda et Pi (Accorderies)."
+    },
+    {
+      "key": "9",
+      "status": "planned",
+      "pill": "&#128221; DOSSIER PRÊT · FR-CA",
+      "title": "Ép. 09 &mdash; Vague F (P1) : Cordon rouge, Verglas 98 &amp; Sages émérites",
+      "desc": "Scénarios Chi (RAMQ/CLSC), Upsilon (îlotage verglas &lt; 16 ms) et Phi."
+    },
+    {
+      "key": "10",
+      "status": "planned",
+      "pill": "&#128221; DOSSIER PRÊT · FR-CA",
+      "title": "Ép. 10 &mdash; Vague F (P2) : Cercles de paix, Loi 25 &amp; Phare Planétaire",
+      "desc": "Scénarios Psi (Équijustice), Rho (Loi 25) et Omega (FUS perpétuelle &amp; 15 h/sem)."
+    },
+    {
+      "key": "11",
+      "status": "planned",
+      "pill": "&#128221; DOSSIER PRÊT · FR-CA",
+      "title": "Ép. 11 &mdash; Grande Finale : SMV, L’Anneau Unique &amp; Le Cintre de Bois",
+      "desc": "Rétrospective vagues A–F, Non-Gardiens, critique de 1917 &amp; retrait du Cintre."
+    }
   ]
 };

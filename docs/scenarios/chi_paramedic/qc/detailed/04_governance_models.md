@@ -1,0 +1,70 @@
+# Module 04 : Gouvernance adaptative à l'échelle, préemption médicale voie rapide, aptitude ($\mathcal{F}_{\mathrm{node}}$) et terminaison en 6 portes — Scénario Chi (`SCN-CHI-PARAMEDIC`)
+
+* **Scénario :** Scénario Chi — Triage clinique Zéro-LLM, soins primaires et pharmacopée ouverte (`SCN-CHI-PARAMEDIC`)
+* **Index détaillé maître :** [./README.md](./README.md)
+* **Version anglaise :** [../../detailed/04_governance_models.md](../../detailed/04_governance_models.md)
+* **Édition brésilienne (`PT-BR`) :** [../../bra/detailed/04_governance_models.md](../../bra/detailed/04_governance_models.md)
+
+---
+
+## 1. Voix unifiée Couche 5 à travers les échelles humaines ($N=1 \longrightarrow N_s \ge 1, N_p > 1 \longrightarrow N_s > 1, N_p > 1$)
+
+Tant dans le **Domaine A (`ChiZeroLlmTraumaPrimaryAndPeerRespiteClinicNode`)** que dans le **Domaine B (`ChiAssayGatedPharmacopoeiaAndFarmaciaVivaNode`)**, la gouvernance de Couche 5 repose sur l'équation unifiée de poids de vote strictement restreinte aux **Membres du nœud ($N_s$)** :
+
+$$V_i(t) = B + R_i(t) = 1 + R_i(t) \qquad \left(V_{i,\mathrm{bp}}(t) = 10\,000 + R_{i,\mathrm{bp}}(t)\right)$$
+
+où $B = 1$ ($10\,000\,\mathrm{bp}$) est la **Base civique universelle** non décroissante et $R_i(t)$ est la réputation de garde clinique, paramédicale, sage-femme et analytique ($\tau_{1/2}$), soumise au plancher anti-capture $N_s > R_i(t) + 2$ et jumelée aux verrous de sécurité clinique Pilier II `Kappa T2/T3` :
+
+1. **Échelle du gardien solo ($N = 1 \implies N_s = 1\text{ opérateur}, N_p = 1\text{ résident}$) :**
+   * *Contexte :* Un résident ou propriétaire rural maintenant une trousse trauma/DEA, ses médicaments vitaux en réfrigérateur médical sur batterie $48\,\mathrm{V}$ isolé contre le gel (`275 150 à 277 150 mK`) et un bouton d'urgence pairé avec ses voisins.
+   * *Gouvernance :* **Gardien automatisé de péremption et chaîne du froid.** La Couche 6 reste silencieuse jusqu'à l'approche d'expiration d'un médicament ou une dérive thermique, tandis que l'appui sur le bouton déclenche en `< 500 ms` des alertes Zéro-LLM aux voisins $R_1$ et à `Urgences-santé` (`911`).
+2. **Anneau de paramédics de quartier desservant un voisinage ($N_s = 2\text{ à }6\text{ intervenants}, N_p > 1\text{ îlot de ruelle}$) :**
+   * *Contexte :* Un anneau de premiers répondants de quartier et poste d'apothicairerie desservant $10\text{ à }40$ ménages ($N_p > 1$) plus les visiteurs du **Sanctuaire Voie 4 (`AnonymousClinicalAndEmergencySanctuaryPassV50`)**.
+   * *Gouvernance :*
+     * **Rotation de garde et décompression automatique post-appel (`Scénario Sigma`) :** Les répondants alternent les quarts de téléavertisseur pour éviter toute astreinte 24/7 ; chaque appel d'urgence octroie automatiquement un bouclier de repos `Scénario Sigma` et une plage de bain chaud (`Scénario Zeta`).
+     * **Portée clinique stricte et discipline d'escalade :** Les attestations `Scénario Kappa` délimitent l'exercice (`T1` Secourisme/RCR $\to$ `T2` Paramédic $\to$ `T3` Infirmière `OIIQ` / Sage-femme `OSFQ` / Médecin `CMQ` / Dentiste `ODQ` / Pharmacien `OPQ`) ; tout cas dépassant l'échelle locale déclenche immédiatement le transfert `HL7/FHIR`.
+3. **Clinique-sanctuaire multi-gardiens et guilde de pharmacopée ($N_s > 1\text{ gardiens}, N_p > 1\text{ communauté et nœuds pairs}$) :**
+   * *Contexte :* Une Clinique-sanctuaire régionale, clinique dentaire, maison de répit non carcérale et guilde analytique ($N_s = 20\text{ à }150+$ cliniciens, sages-femmes, physiothérapeutes, ergothérapeutes, pairs aidants, pharmaciens et chimistes) desservant $500\text{ à }5\,000+$ résidents dans $R_2 \dots R_5$.
+   * *Gouvernance :*
+     * **Séparation absolue entre soins et soldes du Grand Livre (`domesticCareTokenMinting == 0`) :** Chaque consultation, transfert chirurgical, cercle holistique, séance `OPPQ`/`OEQ`, répit psychique, soin dentaire, médicament et produit d'hygiène essentiel est un droit inconditionnel $B = 1$ ($10\,000\,\mathrm{bp}$) — jamais facturé ni rationné.
+     * **Captation aveugle des besoins (`AnonymousCareAndHygieneAppetiteLeaseV50`) :** Suit exactement le protocole à jetons aveugles $k$-anonymes ($k \ge 5$) des `Scénarios Lambda` et `Gamma` (`memberR0HealthAndHygieneProfileZeroRetentionVerified == true`) pour orienter thérapies et formulations d'hygiène (`endocrineDisruptorPfasParabenPhthalateMg == 0`) sans aucun profilage individuel.
+     * **Séparation obligatoire des tâches en chimie analytique (`independentChemistPharmacistDualSignVerified == true`) :** L'équipe qui synthétise un lot pharmaceutique (`Open-Insulin` ou antibiotiques) ne peut **jamais** libérer son propre lot ; un chimiste analytique `OCQ` et un pharmacien `OPQ` (`Kappa T3`) indépendants doivent cosigner l'essai `HPLC`/`GC-MS` $\ge 9\,950\,\mathrm{bp}$.
+     * **Équilibre dormant (« L'Asymptote $\TeX$ ») :** Les algorithmes ACLS validés et monographies de médicaments essentiels OMS entrent en **Équilibre dormant (« L'Asymptote $\TeX$ »)** sous protection du plancher $B = 1$.
+
+---
+
+## 2. Bail d'hyperviseur du nœud enveloppant à deux vitesses (`EnvelopingBoundaryLeaseV50`, `priority: 999`)
+
+Durant les urgences traumatiques ou cardiaques actives, `ChiZeroLlmTraumaPrimaryAndPeerRespiteClinicNode` exerce la **Préemption d'urgence Couche 2 en voie rapide (`priority: 999`, `D4`)** :
+
+* **Préemption de corridors, ascenseurs et micro-réseau :** Maintient les ascenseurs disponibles, déverrouille les portes de corridor (`mm`), coupe le bruit des ateliers adjacents (`cB`) et garantit la puissance électrique (`mW`) ininterrompue aux lampes chirurgicales, concentrateurs d'oxygène et enceintes isothermes `[275 150, 277 150] mK` d'insuline et de sang.
+
+---
+
+## 3. Équation d'aptitude entière 64 bits à cinq piliers ($\mathcal{F}_{\mathrm{node}} \in [0, 10\,000\,\mathrm{bp}]$)
+
+Durant `NodeEvolutionIntent`, `col-curationd` évalue l'**Aptitude de service des intentions ($\mathcal{F}_{\mathrm{node}}$)** en arithmétique entière 64 bits :
+
+$$\mathcal{F}_{\mathrm{node}} = \frac{2500 \cdot F_{\mathrm{trauma}} + 2500 \cdot F_{\mathrm{hplc}} + 2000 \cdot F_{\mathrm{care}} + 1500 \cdot F_{\mathrm{decomp}} + 1500 \cdot (10000 - D_t)}{10000}$$
+
+où chaque pilier est borné dans $[0, 10\,000\,\mathrm{bp}]$ :
+1. **$F_{\mathrm{trauma}}$ (Répartition Zéro-LLM `< 500 ms` et arrivée `< 180 s` — poids $25\,\%$) :** `10 000 bp` lorsque $100\,\%$ des alertes Classe 1 confirment `zeroLlmDeterministicTriageVerified == true`, diffusion `< 500 ms` et arrivée au chevet `< 180 s`.
+2. **$F_{\mathrm{hplc}}$ (Pureté double `HPLC`/`GC-MS` $\ge 9\,950\,\mathrm{bp}$ et chaîne du froid `[275 150, 277 150] mK` — poids $25\,\%$) :** `10 000 bp` lorsque $100\,\%$ des médicaments délivrés valident les deux essais indépendants et une télémétrie thermique continue.
+3. **$F_{\mathrm{care}}$ (Soins primaires/préventifs, répit non carcéral et confidentialité $R_0$ — poids $20\,\%$) :** Mesure la résilience somatique préventive (`Scénario Lambda`), `nonCarceralPeerRespiteZeroPoliceVerified == true` et $100\,\%$ de confidentialité `R0_CLINICAL_ENCLAVE`.
+4. **$F_{\mathrm{decomp}}$ (Conformité de décompression post-intervention — poids $15\,\%$) :** Mesure l'exécution intégrale des plages `Scénario Sigma`/`Zeta` pour les répondants.
+5. **$10000 - D_t$ (Indépendance pharmaceutique Couche 7 et Libération Zéro-État Stade III — poids $15\,\%$) :** Suit la synthèse locale de médicaments essentiels et d'extraits boréaux ($D_t \to 0\,\mathrm{bp}$).
+
+---
+
+## 4. Séquence de terminaison propre en 6 portes (`NodeDecommissionIntent`)
+
+Lorsqu'un `ChiZeroLlmTraumaPrimaryAndPeerRespiteClinicNode` ou `ChiAssayGatedPharmacopoeiaAndFarmaciaVivaNode` fusionne (`CELLULAR_NODE_MERGER`), déménage ou ferme, il franchit les **6 Portes** :
+
+| Porte | Invariant de vérification constitutionnelle |
+| :--- | :--- |
+| **Porte 1 : Continuité des soins actifs, suivis périnataux et répit** | $100\,\%$ des patients suivis, personnes enceintes et hôtes en répit sont transférés vers des cliniques `Scénario Chi` sœurs sans rupture de garde. |
+| **Porte 2 : Dotation chaîne du froid `[275 150, 277 150] mK` et pyrolyse `Scénario Mu`** | Tous médicaments certifiés `HPLC`/`GC-MS` et bioréacteurs (`PharmacopoeiaAndColdChainStockLotV50` : `storageVolumeCm3`, `transportMassMg`) sont transférés en caissons actifs ; les réactifs périmés passent en pyrolyse `Scénario Mu` (`material_id = 99`). |
+| **Porte 3 : Preuve cryptographique de zéro dossier clinique $R_0$ non chiffré** | L'audit confirme `unencryptedR0ClinicalRecordsCount == 0` ; tous les dossiers demeurent sous les clés matérielles des patients. |
+| **Porte 4 : Archivage des protocoles ouverts et export portable `BBS+`** | Les monographies validées `HPLC`/`GC-MS` sont épinglées aux **Trois Bibliothèques Souveraines** et les cliniciens/chimistes exportent leurs attestations `BBS+` (`Scénario Kappa`). |
+| **Porte 5 : Règlement à zéro au Grand Livre Couche 3 et libération de frontière** | Tous soldes Couche 3 `BCC` et $\lambda_{\mathrm{ERC}}$ tombent à `0` (`domesticCareTokenMinting == 0`), libérant le bail `priority: 999` `EnvelopingBoundaryLeaseV50`. |
+| **Porte 6 : Clôture passerelle hospitalière `HL7/FHIR` et mise à zéro `col-kmsd` `< 100 ms`** | Tous les connecteurs externes ferment ($\Phi_t = 0$) et `col-kmsd` efface les clés matérielles de l'enclave en `< 100 ms`. |

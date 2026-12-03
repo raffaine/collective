@@ -1,0 +1,96 @@
+# Module 05 : Flux de travail BPMN 2.0 exécutables, cascade L4 à 3 niveaux et montages inter-scénarios — Scénario Nu (`SCN-NU-TEXTILES` / `SCN-NU-FASHION`)
+
+* **Scénario :** Scénario Nu — Bassin régional des fibres, textiles zéro-PFAS/zéro-Cr(VI) et confection / cordonnerie en RAM éphémère (`SCN-NU-TEXTILES` / `SCN-NU-FASHION`)
+* **Index détaillé principal :** [./README.md](./README.md)
+* **Miroir anglais (`EN-US`) :** [../../detailed/05_bpmn_workflows.md](../../detailed/05_bpmn_workflows.md)
+* **Miroir brésilien (`PT-BR`) :** [../../bra/detailed/05_bpmn_workflows.md](../../bra/detailed/05_bpmn_workflows.md)
+
+---
+
+## 1. Flux opérationnel des Domaines A et B et machine à états RAM volatile `<= 50 ms` `OP_PURGE_R0_LINEAGE`
+
+Le diagramme ci-dessous spécifie l'exécution couplée du **Domaine A (`NuFiberShedTanneryAndLoomNode`)** et du **Domaine B (`NuEphemeralRamAtelierAndCobblerNode`)**, incluant le verrou écologique `0 mg` `PFAS`/`Cr(VI)` et l'effacement matériel en RAM volatile `< 50 ms` `OP_PURGE_R0_LINEAGE` :
+
+```mermaid
+stateDiagram-v2
+    [*] --> FiberAndTanninIntake
+    state "Domaine A : NuFiberShedTanneryAndLoomNode" as DomainA {
+        FiberAndTanninIntake: Receptionner lin/chanvre Eta, tanins pruche, soude NaOH Theta et fibres recuperees Mu\n(Calculer storageVolumeCm3 et transportMassMg)
+        ZeroPfasVatGate: Controler cuves teinture botanique et tannerie vegetale\n(pfasConcentrationMaxMg == 0 ET hexavalentChromiumMaxMg == 0 ?)
+        VatHardLock: Veto constitutionnel (ERR_TOXIC_TEXTILE_TREATMENT_VETO)\nVerrouiller vidange cuve et placer en quarantaine
+        JacquardWeaveAndPpeCert: Filer/tisser + Tanner cuir a la pruche + Filtre microfibres 50 um (>= 9 800 bp)\nDouble signature Kappa T3 pour EPI partages R2 (Theta/Alpha/Eta/Khi/Delta)
+        FiberAndTanninIntake --> ZeroPfasVatGate
+        ZeroPfasVatGate --> VatHardLock: PFAS ou Cr(VI) detecte
+        ZeroPfasVatGate --> JacquardWeaveAndPpeCert: 0 mg PFAS et 0 mg Cr(VI) verifies
+    }
+
+    state "Domaine B : NuEphemeralRamAtelierAndCobblerNode" as DomainB {
+        VolatileRamFitting: Capter geometrie 3D corps/pieds uniquement en ramfs volatile\n(diskPersistencePermitted = false, r0PersonalRfIdCount = 0)
+        PatternNestAndLastMill: Imbriquer patron >= 9 200 bp + Projection DEL a la craie\n+ Usinage CNC 3 axes de forme orthopedique en erable/charme (Alpha/Eta)
+        GarmentAndBootCraft: Coudre vetement sur mesure / piquer botte Goodyear-welt\n(85 % vestiaire essentiel / 15 % reserve creative montage)
+        PurgeR0Lineage: Remise physique -> Executer OP_PURGE_R0_LINEAGE en < 50 ms\nEffacer tout tampon RAM et detacher l'article en propriete privee R0
+        SashikoAndCobblerLoop: Ravaudage visible Sashiko et ressemelage 30 min (< 1 500 bp exergie)\nChiffons fin de vie -> Papier archive 300 ans Iota et mycelium Xi
+        VolatileRamFitting --> PatternNestAndLastMill
+        PatternNestAndLastMill --> GarmentAndBootCraft
+        GarmentAndBootCraft --> PurgeR0Lineage
+        PurgeR0Lineage --> SashikoAndCobblerLoop
+    }
+```
+
+---
+
+## 2. Cascade d'adaptation BPMN de Couche 4 à trois niveaux (vérifiée sur 10 000 ticks dans Oasis)
+
+Lorsque des contraintes de ressources ou des variations physiques surviennent dans `NuFiberShedTanneryAndLoomNode` ou `NuEphemeralRamAtelierAndCobblerNode`, `col-curationd` applique la **Cascade d'adaptation BPMN de Couche 4 à 3 niveaux** :
+
+| Niveau de cascade | Condition de déclenchement dans le Scénario Nu | Comportement d'adaptation déterministe en Couche 4 |
+| :--- | :--- | :--- |
+| **Niveau 1 : Mise à l'échelle SI automatique des paramètres** | La largeur d'un rouleau tissé à la navette varie (`1 180 mm` contre `1 450 mm`), ou l'épaisseur du croupon tanné à la pruche varie de `+/- 400 um`. | Relance automatiquement le solveur d'imbrication polygonale 2D en `ramfs` pour maintenir `patternNestingEfficiencyMinBp >= 9200` et recalibre la projection DEL au plafond (`mm/px`) ainsi que la tension du fil sans intervention manuelle. |
+| **Niveau 2 : Substitution gouvernée de macro-sous-processus** | Le stock saisonnier de toile de lin vient à manquer, ou un bac de fermoirs/boutons de laiton est épuisé. | Substitue un macro-sous-processus BPMN pré-ratifié : bascule la nomenclature du patron vers du sergé de chanvre/lin-coton recyclé (`storageVolumeCm3`, `transportMassMg`) et remplace les fermoirs par des boutons tournés en bois dur (`Scénario Êta`/`Alpha`) ou des boucles coulées en bronze-silicium (`Scénario Thêta`). |
+| **Niveau 3 : Blocage dur constitutionnel de contrainte réelle** | Tentative d'écrire sur disque non volatile des mesures corporelles $R_0$ (`ERR_R0_BODY_METRIC_PERSISTENCE_FORBIDDEN`), d'enregistrer un lien numérique entre un vêtement ou style et son porteur (`ERR_WEARER_WARDROBE_ATTRIBUTION_BANNED`), de créer un classement d'influenceurs ou norme corporelle (`ERR_FASHION_ELITE_OR_BEAUTY_STANDARD_VETO`), d'insérer une puce RFID dans un habit personnel $R_0$, ou d'utiliser des `PFAS`/`Cr(VI)` (`ERR_TOXIC_TEXTILE_TREATMENT_VETO`). | **Blocage matériel immédiat.** Le verrou d'écriture physique annule la transaction et déclenche `< 50 ms` `OP_PURGE_R0_LINEAGE` ; les classements parasociaux sont rejetés au portail `SHACL` ; les vannes de vidange de cuve demeurent fermées jusqu'à assainissement complet. |
+
+---
+
+## 3. Orchestrations BPMN des montages inter-scénarios
+
+### 3.1 Montage 1 : `BioregionalFiberShedToPpeAndRagMontageV50` (Bassin des fibres, tannage zéro-PFAS, `ÉPI` `T3` et recyclage en papier chiffon)
+
+```mermaid
+flowchart TD
+    EtaHarvest["Scenario Êta (eta_coppice) et Scenario Gamma\nFibres de lin, chanvre, ortie, pigments botaniques et tanins d'ecorce de pruche/chene"]
+    ThetaLye["Scenario Thêta (theta_foundry) et Scenario Mu (mu_extraction)\nSoude de decreusage NaOH solaire + Fibres naturelles recuperees"]
+    BetaFreight["Scenario Bêta (beta_transit)\nFret electrique dimensione selon storageVolumeCm3 et transportMassMg"]
+    NuDomainA["Scenario Nu Domaine A (NuFiberShedTanneryAndLoomNode)\nTissage Jacquard + Teinture/tannage 0 mg PFAS et 0 mg Cr(VI) + Filtre microfibres 50 um"]
+    PpeAndLinens["EPI certifies T3 double cle -> Theta/Alpha/Eta\nChamps steriles -> Khi | Couches coton bio lavables 71 C -> Delta"]
+    EndOfLifeRags["Chiffons naturels fin de vie (storageVolumeCm3, transportMassMg)\n-> Scenario Iota (papier archive 300 ans) et Scenario Xi (isolant mycelium)"]
+
+    EtaHarvest --> BetaFreight
+    ThetaLye --> BetaFreight
+    BetaFreight --> NuDomainA
+    NuDomainA --> PpeAndLinens
+    NuDomainA --> EndOfLifeRags
+```
+
+### 3.2 Montage 2 : `EphemeralRamAtelierAndSashikoLifecycleMontageV50` (Confection en RAM volatile, formes CNC, `OP_PURGE_R0_LINEAGE` et *Sashiko*)
+
+```mermaid
+flowchart TD
+    LastAndBolts["Carrelets d'erable/charme Eta -> Usinage CNC 3 axes Alpha de formes orthopediques\n+ Rouleaux de tissu et cuir tanne a la pruche (storageVolumeCm3, transportMassMg)"]
+    NuAtelier["Scenario Nu Domaine B (NuEphemeralRamAtelierAndCobblerNode)\nPrise de mesures en ramfs volatile + Imbrication >= 9 200 bp + Projection DEL a la craie"]
+    PurgeHandoff["Effacement RAM materiel OP_PURGE_R0_LINEAGE en < 50 ms a la remise\n0 puce RFID | Souverainete privee R0 des vetements et bottes Goodyear-welt"]
+    SashikoLoop["Scenario Lambda (lambda_cultural), Scenario Sigma (sigma_burnout) et Scenario Kappa\nCercles de ravaudage visible Sashiko et ressemelage 30 min (< 1 500 bp exergie)"]
+
+    LastAndBolts --> NuAtelier --> PurgeHandoff --> SashikoLoop
+```
+
+---
+
+## 4. Flux BPMN du cycle de vie autopoïétique du nœud (`NodeGenesisIntent` $\to$ `NodeEvolutionIntent` $\to$ `NodeDecommissionIntent`)
+
+```mermaid
+flowchart LR
+    G["NodeGenesisIntent\nVoie A : LOCAL_MESH_SEED (Trois Bibliotheques Souveraines)\nVoie B : LEGACY_BEACON_BOOTSTRAP (Cooperative couture/cordonnerie HTML5 -> Boitier DIN)\n+ Sanctuaire Voie 4 R0_GUEST vestiaire hiver, bottes et reparation des le tick 0"]
+    E["NodeEvolutionIntent\nEchelle (Delta N_s, Delta N_p) + Aptitude 5 piliers F_node dans [0, 10 000 bp]\n+ Stade I -> II -> III Liberation Zero-Stat (Canari Oasis 10 000 ticks)"]
+    D["NodeDecommissionIntent (Terminaison propre en 6 portes)\n1. Audit ramfs 0 octet et retour articles | 2. Phytoremediation cuves\n3. Don sans perte rouleaux/cuirs | 4. Patrons/BBS+ | 5. L3=0 et bail | 6. KMS < 100 ms"]
+    G --> E --> D
+```

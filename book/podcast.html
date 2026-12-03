@@ -1482,8 +1482,8 @@ Lance o Anel no fogo—e deixe o andaime cair no chão!`
             document.getElementById('nav-genesis').innerHTML = '&#9654; System Call: Genesis';
             document.getElementById('nav-beacon').textContent = 'Portail Phare';
             document.getElementById('season-bar-label').textContent = 'Saison :';
-            document.getElementById('btn-season-2').innerHTML = '&#9733; 2e Saison : Monographies v3.2 (17 &eacute;p. &bull; Pr&eacute;vu)';
-            document.getElementById('btn-season-1').innerHTML = '1re Saison : Gen&egrave;se &amp; 25 Sc&eacute;narios (11 &eacute;p. &bull; Pr&eacute;vu)';
+            document.getElementById('btn-season-2').innerHTML = '&#9733; 2e Saison : Monographies v3.2 (17 &eacute;p. &bull; Dossiers pr&ecirc;ts)';
+            document.getElementById('btn-season-1').innerHTML = '1re Saison : Gen&egrave;se &amp; 25 Sc&eacute;narios (11 &eacute;p. &bull; Dossiers pr&ecirc;ts)';
             document.getElementById('btn-season-oasis').innerHTML = '&#127918; &Eacute;dition Sp&eacute;ciale : Oasis (EN &bull; 49:27)';
             document.getElementById('header-badge').textContent = 'SCÉNARIO LAMBDA // COMMUNS AUDIO NON MÉDIATISÉS • MONTRÉAL & QUÉBEC';
             document.getElementById('header-title').textContent = 'Radio Lambda Québec';
@@ -1498,15 +1498,15 @@ Lance o Anel no fogo—e deixe o andaime cair no chão!`
                 document.getElementById('sidebar-season-meta').innerHTML = 'Sp&eacute;cial de <strong>49:27</strong> sur le GDD v7.2 &amp; Oasis SITL &bull; 16 sc&egrave;nes conceptuelles (audio EN disponible d&egrave;s maintenant).';
                 document.getElementById('schedule-heading').textContent = 'Émission Spéciale';
             } else if (activeSeason === '2') {
-                document.getElementById('sidebar-season-tag').textContent = '2E SAISON // 17 ÉPISODES (MONTRÉAL FR-CA)';
+                document.getElementById('sidebar-season-tag').textContent = '2E SAISON // 17 ÉPISODES (DOSSIERS PRÊTS · FR-CA)';
                 document.getElementById('sidebar-season-title').textContent = 'Les Chroniques d’Ingénierie et de Vie (FR-CA)';
-                document.getElementById('sidebar-season-meta').innerHTML = 'Animateurs pr&eacute;vus : <strong>Th&eacute;o</strong> &amp; <strong>Maya</strong> &bull; 17 &eacute;pisodes (Parties 1 &amp; 2 par Couche) pr&ecirc;ts pour le swarm audio FR-CA.';
-                document.getElementById('schedule-heading').textContent = 'Grille — 2e Saison (Feuille de route)';
+                document.getElementById('sidebar-season-meta').innerHTML = 'Animateurs : <strong>Th&eacute;o</strong> &amp; <strong>Maya</strong> &bull; 17 dossiers sources, invites NotebookLM &amp; chansons originales pr&ecirc;ts (audio .m4a en file).';
+                document.getElementById('schedule-heading').textContent = 'Grille — 2e Saison (Dossiers FR-CA prêts)';
             } else {
-                document.getElementById('sidebar-season-tag').textContent = '1RE SAISON // ARC DE 11 ÉPISODES (MONTRÉAL FR-CA)';
+                document.getElementById('sidebar-season-tag').textContent = '1RE SAISON // 11 ÉPISODES (DOSSIERS PRÊTS · FR-CA)';
                 document.getElementById('sidebar-season-title').textContent = 'Dépêches de la Pile Souveraine (Québec)';
-                document.getElementById('sidebar-season-meta').innerHTML = 'Animateurs pr&eacute;vus : <strong>Marc-Antoine Bouchard</strong> &amp; <strong>&Eacute;lodie Tremblay</strong> &bull; 11 &eacute;pisodes pr&ecirc;ts pour le swarm FR-CA.';
-                document.getElementById('schedule-heading').textContent = 'Grille — 1re Saison (Feuille de route)';
+                document.getElementById('sidebar-season-meta').innerHTML = 'Animateurs : <strong>Marc-Antoine Bouchard</strong> &amp; <strong>&Eacute;lodie Tremblay</strong> &bull; 11 dossiers sources, directions &amp; chansons pr&ecirc;ts (audio .m4a en file).';
+                document.getElementById('schedule-heading').textContent = 'Grille — 1re Saison (Dossiers FR-CA prêts)';
             }
         } else {
             document.title = 'RADIO LAMBDA | Dispatches from the Sovereign Stack (Seattle, WA)';
@@ -1631,7 +1631,10 @@ Lance o Anel no fogo—e deixe o andaime cair no chão!`
             resBox.innerHTML = `
                 ${ep.audio ? `<a class="res-link" href="${ep.audio}" download>&#127911; T&eacute;l&eacute;charger Audio (.m4a)</a>` : ''}
                 ${ep.music ? `<a class="res-link" href="${ep.music}" download>&#127925; Chanson th&egrave;me (.m4a)</a>` : ''}
-                <a class="res-link" href="${seasonGuide}" target="_blank">&#128218; Plan de production FR-CA</a>
+                ${ep.sourcePack ? `<a class="res-link" href="${ep.sourcePack}" target="_blank">&#128196; Dossier-Source (.md)</a>` : ''}
+                ${ep.directorCues ? `<a class="res-link" href="${ep.directorCues}" target="_blank">&#127916; Direction &amp; Prompt (.md)</a>` : ''}
+                ${ep.youtubeMeta ? `<a class="res-link" href="${ep.youtubeMeta}" target="_blank">&#128250; Chapitres YouTube (.md)</a>` : ''}
+                <a class="res-link" href="${seasonGuide}" target="_blank">&#128218; Guide de production FR-CA</a>
                 <a class="res-link" href="../locales/fr-ca/REGIONALIZATION_BIBLE.md" target="_blank">&#127464;&#127462; Bible Montr&eacute;al / Qu&eacute;bec</a>
             `;
         } else if (activeSeason === '2') {
@@ -1696,10 +1699,10 @@ Lance o Anel no fogo—e deixe o andaime cair no chão!`
             plannedStageBoxEl.innerHTML = `
                 ${ep.poster ? `<img src="${ep.poster}" alt="${ep.title}" class="planned-stage-poster">` : ''}
                 <div style="font-family: 'Courier New', Courier, monospace; font-size: 0.78rem; color: var(--mesh-blue); font-weight: bold; letter-spacing: 0.06rem; margin-bottom: 6px;">
-                    &#127464;&#127462; STUDIO RADIO LAMBDA QU&Eacute;BEC // EN PR&Eacute;PARATION POUR LE SWARM FR-CA
+                    &#127464;&#127462; STUDIO RADIO LAMBDA QU&Eacute;BEC // DOSSIERS &amp; PROMPTS PR&Ecirc;TS · AUDIO .M4A EN ATTENTE
                 </div>
                 <p style="margin: 0 0 10px; font-size: 0.92rem; color: var(--text-main);">
-                    Cet &eacute;pisode en fran&ccedil;ais qu&eacute;b&eacute;cois (ancr&eacute; dans le <strong>Code civil du Qu&eacute;bec</strong>, la <strong>Fiducie d&rsquo;utilit&eacute; sociale</strong> et l&rsquo;hiver montr&eacute;alais) est pr&ecirc;t dans la feuille de route de production. En attendant l&rsquo;audio FR-CA, vous pouvez &eacute;couter l&rsquo;&eacute;pisode correspondant en direct :
+                    Le dossier-source complet, l&rsquo;invite NotebookLM (<code>&lt; 500</code> car.), la chanson qu&eacute;b&eacute;coise et les chapitres YouTube de cet &eacute;pisode sont pr&ecirc;ts ci-dessous. En attendant le rendu audio <code>.m4a</code> FR-CA, vous pouvez &eacute;couter l&rsquo;&eacute;pisode correspondant en direct :
                 </p>
                 <div class="planned-actions">
                     <button type="button" class="lang-btn active" onclick="jumpToLiveEdition('en-us', '${enTarget}')">&#127482;&#127480; &Eacute;couter en anglais (EN-US Live)</button>

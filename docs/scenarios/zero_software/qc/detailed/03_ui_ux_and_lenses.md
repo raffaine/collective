@@ -1,0 +1,168 @@
+# 03 — Spécifications UI/UX et lentilles d'application HTML5 / encre électronique de la Couche 6 (`SCN-ZERO-SOFTWARE`)
+
+* **Index du répertoire :** [README.md](./README.md) | **Parent conceptuel :** [../README.md](../README.md)
+* **Version anglaise :** [../../detailed/03_ui_ux_and_lenses.md](../../detailed/03_ui_ux_and_lenses.md) | **Édition Brésil (`pt-br`) :** [../../bra/detailed/03_ui_ux_and_lenses.md](../../bra/detailed/03_ui_ux_and_lenses.md)
+
+---
+
+## 1. Philosophie UI/UX de la Couche 6 et architecture technique
+
+Chaque lentille d'application du Scénario Zéro respecte cinq contraintes d'ingénierie non négociables :
+1. **HTML5 pur / WebComponents sans cadre lourd + formulaires déclaratifs SHACL :** Pour fonctionner aisément sous le **Mandat du matériel récupéré de 20 ans** (`<= 256 MiB` de mémoire vive OS de base, `<= 512 MiB` par application), les lentilles utilisent des éléments personnalisés HTML5 natifs (`<col-shacl-form>`, `<col-readback-card>`, `<col-nutrition-label>`, `<col-pareto-curve>`), CSS Grid hors ligne et zéro télémétrie ni moteur lourd.
+2. **Même paquet sur la balise héritée et sur le `VLAN 30` local :** Le même paquet HTML5 adressé par contenu (`sha256:lens_zero_genesis_v32`) est servi d'abord en HTTPS par `col-gatewayd` sur la **Balise de Genèse** (`https://balise.<domaine>/l6/zero/genese`), puis directement depuis la passerelle locale sur `VLAN 30` (`https://zero.local/l6/zero/genese`), avec interface intégralement en français conformément à la *Charte de la langue française* (*Loi 101*).
+3. **Foncteur de localisation SI à la bordure (`CCI-1`) :** Tous les échanges réseau entre la lentille et `/api/l6/v1/scenario-zero/*` emploient exclusivement des entiers SI 64 bits (`mW`, `uJ`, `mK`, `cB`, `bp`, `ms`, `MiB`), tandis que le foncteur d'affichage traduit côté interface en unités québécoises lisibles (`450 000 mW` $\to$ `450,0 W` ; `295 150 mK` $\to$ `22,0 °C` ; `4 200 cB` $\to$ `42,0 dBA` ; `9 150 bp` $\to$ `91,50 %`).
+4. **Atténuation de variété de 91 % et typographie calme :** Les compilations d'arrière-plan, vérifications de magasin Nix et battements CRDT sont filtrés ; l'attention humaine n'est sollicitée que pour les **Lectures Déterministes**, les **cartes de réveil par dérive de substrat** et la création explicite.
+5. **Accessibilité WCAG v2.2 AAA et compatibilité encre électronique / sans écran :** Thèmes monochromes ou ambre à contraste élevé (`>= 7,0:1`), navigation intégrale au clavier et sur afficheur braille HID, zéro minuterie anxiogène et lecture vocale TTS hors ligne en français québécois.
+
+---
+
+## 2. Lentille 1 : La lentille HTML5 de la Balise de Genèse (`/l6/zero/genese`)
+
+### 2.1 Parcours d'utilisation : de la balise à Beauharnois vers le matériel local à Montréal
+
+```
++-----------------------------------------------------------------------------------+
+| [COLLECTIF L6] SCÉNARIO ZÉRO — LENTILLE BALISE DE GENÈSE & ENSEMENCEMENT    [v3.2]|
+| Posture : [ÉTAPE 1A : BALISE HÉRITÉE PLEINE PILE] -> Cible : [MATÉRIEL VLAN 30]   |
++-----------------------------------------------------------------------------------+
+| ÉTAPE 1 : GROUPE DE TRAVAIL FONDATEUR & CÉRÉMONIE D'IDENTITÉ SOUVERAINE (N_s = 3) |
+|  • Gardiennes/Gardiens appariés via WebAuthn / Clé physique NFC :                 |
+|    [x] Gardienne 1 (did:peer:2.Ez6LS...a1) — B = 10 000 bp | R_1(0) = 0 bp (33,3%)|
+|    [x] Gardien 2   (did:peer:2.Ez6LS...b2) — B = 10 000 bp | R_2(0) = 0 bp (33,3%)|
+|    [x] Gardienne 3 (did:peer:2.Ez6LS...c3) — B = 10 000 bp | R_3(0) = 0 bp (33,3%)|
+|  • Clé de publication par seuil FROST générée : did:key:z6Mkr... (2-de-3)         |
++-----------------------------------------------------------------------------------+
+| ÉTAPE 2 : MATÉRIEL LOCAL CIBLE & BAIL D'HYPERVISEUR DU NŒUD ENVELOPPANT           |
+|  • Machine locale détectée sur tunnel VLAN 30 (Triplex Rosemont) :                |
+|    ThinkPad T420 / Mini-PC Libreboot (x86_64, 4 GiB RAM, 512 GiB SSD)             |
+|    Empreinte OS de base : 184 MiB (Mandat <= 256 MiB RÉUSSI)                      |
+|  • Bail d'hyperviseur spatial (Placard serveur du logement) :                     |
+|    Acoustique : [ 42,0 dBA jour / 38,0 dBA nuit ]  Puissance : [ 150,0 W max ]    |
+|    Rejet thermique : [ +1,2 °C boucle hydronique ] Dimensions : [ 600x600x1200 mm]|
++-----------------------------------------------------------------------------------+
+| ÉTAPE 3 : TROIS BIBLIOTHÈQUES SOUVERAINES & IMAGE REPRODUCTIBLE (ZÉRO FLOTTANT)   |
+|  [==================================================] 100 % Vérifié (Zéro flottant)|
+|  • CID Graphe ontologique :       sha256:11a2b3c4... (@context & SHACL hors ligne)|
+|  • CID Registre d'orchestration : sha256:22b3c4d5... (Flux WASM BPMN 2.0)         |
+|  • CID Ligne de base physique :   sha256:33c4d5e6... (Constantes QUDT SI & ERC)   |
++-----------------------------------------------------------------------------------+
+| ÉTAPE 4 : POLITIQUE DE RÉTROGRADATION DE LA BALISE (AUTO APRÈS SYNCHRONISATION)    |
+|  (•) Rétrograder le serveur Beauharnois en mandataire L7 sans état & effacer KMS  |
+|  ( ) Supprimer complètement le serveur infonuagique via API OVHcloud (Air-Gap)    |
++-----------------------------------------------------------------------------------+
+| LECTURE DÉTERMINISTE : Signer cette NodeGenesisIntent migrera la Pile Souveraine  |
+| des 7 couches vers did:peer:4z6MkLocalZeroNode01, effacera toutes les clés sur    |
+| balise.collectif.coop.qc.ca en < 100 ms et activera le service 100 % local.       |
+|                                                                                   |
+|   [ Co-signer la Genèse avec clés matérielles (3/3) ]   [ Exporter ISO USB ]      |
++-----------------------------------------------------------------------------------+
+```
+
+### 2.2 Mode local autopoïétique (vue après migration)
+Une fois l'étape 4 terminée, l'adresse `/l6/zero/genese` sur le `VLAN 30` local affiche :
+`Posture : [ÉTAPE 1C : FORGE LOCALE AUTOPOÏÉTIQUE — ZÉRO DÉPENDANCE NUAGE L7]`
+et permet de générer en un clic des images de postes de travail, de nœuds de ruelles sœurs ou de contrôleurs Zephyr RTOS (`Gamma`, `Alpha`, `Beta`) sur Ethernet, Wi-Fi local ou clé USB/SD.
+
+---
+
+## 3. Lentille 2 : Observatoire Pareto Évolution et Aptitude vs Dépendance (`/l6/zero/evolution`)
+
+Parce que faire évoluer l'**Échelle**, l'**Aptitude de service ($\mathcal{F}_{\mathrm{node}}$)** et la **Dépendance Couche 7 ($D_t$)** implique de vrais choix techniques, cette lentille visualise la simulation sur `10 000 ticks` dans **Oasis (`Couche 1b`, `0x01`)** :
+
+```
++-----------------------------------------------------------------------------------+
+| [COLLECTIF L6] OBSERVATOIRE ÉVOLUTION & APTITUDE VS DÉPENDANCE COUCHE 7     [v3.2]|
++-----------------------------------------------------------------------------------+
+| VECTEUR D'ÉVOLUTION PROPOSÉ (Canari Oasis SITL : 10 000 / 10 000 Ticks VÉRIFIÉS)  |
+|                                                                                   |
+|  1. AXE D'ÉCHELLE :                                                               |
+|     Membres du groupe de travail (N_s) : 3 gardiens --->  8 gardiens              |
+|     Cohorte desservie (N_p) :           15 voisins  ---> 60 voisins               |
+|     Bail puissance & chaleur :          150,0 W     ---> 450,0 W (82 % hydronique)|
+|                                                                                   |
+|  2. AXE DE DÉPENDANCE COUCHE 7 (D_t) :                                            |
+|     D_t antérieur : 48,00 % (4 800 bp) -> Projeté : 12,00 % (1 200 bp) [-36,00 %] |
+|     • Coupés : GitHub Actions infonuagiques, tirages crates.io/npm, VPS distant   |
+|     • Remplacés par : Bâti local Nix/Guix hors pointe / solaire + Diode Détox    |
+|                                                                                   |
+|  3. AXE D'APTITUDE DE SERVICE (F_node) :                                          |
+|     F_node antérieur : 84,00 % (8 400 bp) -> Projeté : 91,50 % (9 150 bp)         |
+|     Plancher constitutionnel : 70,00 % (7 000 bp) [MARGE SÛRE : +2 150 bp]        |
+|     +---------------------------------------------------------------------------+ |
+|     | Sous-métrique d'aptitude               | Avant     | Projeté   | Compromis  | |
+|     |----------------------------------------+-----------+-----------+------------| |
+|     | Reproductibilité bit à bit (F_repro)   | 94,00 %   | 99,50 %   | +5,50 %    | |
+|     | SLA intentions interactives (F_latence)| 92,00 %   | 90,50 %   | -1,50 % (*)| |
+|     | Marge RAM matériel 20 ans (F_recup)    | 81,00 %   | 88,00 %   | +7,00 %    | |
+|     | Calme / atténuation variété (F_calme)  | 85,00 %   | 92,50 %   | +7,50 %    | |
+|     | Soulagement ergonomique (F_ergo)       | 68,00 %   | 87,00 %   | +19,00 %   | |
+|     +---------------------------------------------------------------------------+ |
+|     (*) Note de compromis : Couper le CI infonuagique décale les grosses builds   |
+|         hors pointe hivernale (~15 min d'attente) mais élimine 190 CAD/mois de   |
+|         facture externe et fournit 13,2 MJ/jour d'eau chaude aux bains Zeta.      |
++-----------------------------------------------------------------------------------+
+|   [ Examiner diff télémétrique Oasis 10k ]   [ Ratifier NodeEvolutionIntent ]     |
++-----------------------------------------------------------------------------------+
+```
+
+---
+
+## 4. Lentille 3 : Cérémonie de déclassement propre et pierre tombale (`/l6/zero/declassement`)
+
+```
++-----------------------------------------------------------------------------------+
+| [COLLECTIF L6] LENTILLE DE DÉCLASSEMENT PROPRE & PIERRE TOMBALE             [v3.2]|
+| Nœud cible : did:peer:4z6MkLocalZeroNode01 | Mode : [CELLULAR_NODE_MERGER]        |
++-----------------------------------------------------------------------------------+
+| LISTE DE CONTRÔLE OBLIGATOIRE EN 6 PORTES (Appliquée par SHACL et col-execd) :    |
+|  [RÉUSSI] Porte 1 — Archivage triple Alexandrie : 3 pairs indépendants ont validé |
+|                     tous les SBOM & la racine Merkle CRDT (sha256:fe98dc76...).   |
+|  [RÉUSSI] Porte 2 — Pierre tombale & successeur : 14 contrats dépendants (Beta,   |
+|                     Alpha CNC, tablettes Gamma) redirigés vers EpsilonRack01.     |
+|  [RÉUSSI] Porte 3 — Règlement BCC Couche 3 : tous les canaux bilatéraux clos à 0 ;|
+|                     reçus de Preuve de Garde préservés pour les N_s = 8 membres.  |
+|  [RÉUSSI] Porte 4 — Libération du bail enveloppant : 450,0 W / 42,0 dBA restitués |
+|                     à l'hyperviseur du bâtiment.                                  |
+|  [RÉUSSI] Porte 5 — Démontage L7 (l6_l7.sock) : mandataire OVHcloud BHS détruit ; |
+|                     DNS CIRA/deSEC tombstoné ; cert ACME révoqué ; coût = 0 CAD.  |
+|  [PRÊT]   Porte 6 — Effacement matériel KMS (< 100 ms) :                          |
+|                     En attente de la co-signature FROST à supermajorité.          |
++-----------------------------------------------------------------------------------+
+|   [ Co-signer le déclassement irréversible et effacer les clés KMS (< 100 ms) ]   |
++-----------------------------------------------------------------------------------+
+```
+
+---
+
+## 5. Lentille 4 : Studio ontologique SHACL et carte de réveil par dérive de substrat (`/l6/zero/ontologie`)
+
+Lorsqu'un module en **Équilibre dormant (« L'asymptote du $\TeX$ »)** est réveillé par une mise à niveau matérielle en Couche 2 (par exemple le remplacement d'un thermostat propriétaire d'étuve ou de four collectif par une carte RISC-V ouverte Stade II), `col-commonsd` affiche une **Carte de réveil par diff sémantique** :
+
+```
++-----------------------------------------------------------------------------------+
+| [COLLECTIF L6] STUDIO ONTOLOGIQUE SHACL & RÉVEIL PAR DÉRIVE DE SUBSTRAT    [v3.2]|
+| État du dépôt : [ÉQUILIBRE DORMANT (412 jours, R_i -> 0 bp)] -> [RFC DE RÉVEIL]   |
++-----------------------------------------------------------------------------------+
+| DIFF SÉMANTIQUE ASCENDANT DÉCOMPILÉ DEPUIS LA COUCHE 4 (col-execd figé proprement):|
+|  • Déclencheur : Carte rétrofit Stade II (RISC-V OpenThermocouple v2) détectée    |
+|                  sur l2_l3.sock avec registre non mappé `thermocoupleColdJuncMk`  |
+|  • Graphes dialectaux préservés :                                                 |
+|    - G_dialect (fr-CA) : « Jonction froide du thermocouple (Four de ruelle) »     |
+|    - G_dialect (moh)   : « Kanien'kehá:ka — Référence thermique hivernale »        |
+|  • Diff SHACL & QUDT SI 64 bits proposé :                                         |
+|    + Prédicat : https://w3id.org/collective/v1/needs#thermocoupleColdJunctionMk   |
+|    + Type :     xsd:long (Zéro flottant) | Unité QUDT : qudt:MilliK (mK)          |
+|    + Bornes :   sh:minInclusive 243150 ( -30,00 °C ) .. sh:maxInclusive 350000    |
+|  • Aliasing rétrocompatible :                                                     |
+|    + Épingle le nouveau Context_CID sha256:88f9e0d1... succédant à sha256:11a2... |
+|  • Vérification canari : 10 000 ticks Oasis RÉUSSIS | Hash RDFC v1.0 isomorphe    |
++-----------------------------------------------------------------------------------+
+|   [ Ratifier le correctif (+1 200 bp Delta R_i puis retour au sommeil) ]          |
++-----------------------------------------------------------------------------------+
+```
+
+---
+
+## 6. Lentilles complémentaires de services communs (`PaaS` et `SaaS`)
+* **Inspecteur de coffres de stockage et fragments Reed-Solomon (`/l6/zero/stockage-paas`) :** Affiche en français la répartition des fragments `k-de-n` entre clés de poche personnelles $R_0$ (`LocalFirstR0PersonalPocketDriveV50`), grappes locales `col-storaged` et progression de l'évacuation des fragments aveugles Couche 7 ($D_{\mathrm{storage}} \to 0$).
+* **Répartiteur de compilation et calcul spécialisé (`/l6/zero/calcul-saas`) :** Permet de soumettre des lots vers les bâtis hydroniques locaux (`COMPILATION_AS_A_SERVICE`, `OASIS_AND_FEA_SIMULATION_SAAS`), suivre la fraction de chaleur transférée aux serres hivernales (`>= 8 000 bp`) et consulter les reçus déterministes `deterministicOutputCid`.

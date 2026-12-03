@@ -1,0 +1,161 @@
+# Module 05 : Flux BPMN 2.0 exécutables, traités Ricardiens en 4 étapes, corvées auto-dissolvantes et montages inter-scénarios — Scénario Pi (`SCN-PI-GUILD`)
+
+* **Scénario :** Scénario Pi — Mosaïque Polycentrique de Guildes, Balises de Captation de Demande et Traités Ricardiens (`SCN-PI-GUILD`)
+* **Index détaillé maître :** [./README.md](./README.md)
+* **Version anglaise :** [../../detailed/05_bpmn_workflows.md](../../detailed/05_bpmn_workflows.md)
+* **Édition brésilienne (`PT-BR`) :** [../../bra/detailed/05_bpmn_workflows.md](../../bra/detailed/05_bpmn_workflows.md)
+
+---
+
+## 1. Machine à états opérationnelle des Domaines A et B, traité Ricardien en 4 étapes et corvée auto-dissolvante
+
+Le diagramme ci-dessous spécifie l'exécution couplée du **Domaine A (`PiPolycentricTreatyAndDemandBeaconNode`)** et du **Domaine B (`PiEphemeralSwarmAndStage2RetrofitForgeNode`)**, garantissant l'équivalence Ricardienne tripartite (`Treaty_CID`), la preuve `Oasis` `10 000` ticks sur $F_{\mathrm{eco}} + B_{\mathrm{baseline}}$, l'ensemencement stigmergique `MeshGrowthBeacon` ($k \ge 3$), les corvées auto-dissolvantes (`autoDissolveOnCompletion == true`) et la fabrication des trousses de rétrofit Stade II :
+
+```mermaid
+stateDiagram-v2
+    [*] --> AggregateDemandAndBeacons
+    state "Domaine A : PiPolycentricTreatyAndDemandBeaconNode" as DomainA {
+        AggregateDemandAndBeacons: Agreger intentions non satisfaites, recours C7 D_t et trajets Beta couteux\nEmettre MeshGrowthBeacon si redondance producteurs k < 3 (haulExergySavingsBp)
+        FourStageRicardianStudio: Composer Treaty_CID tripartite (Prose FR-CA || JSON-LD canonique || BPMN C4)\nRejouer 10 000 ticks dans Oasis (0x01) -> Verifier localSurvivalAndEcoFloorProtectedVerified == true
+        ThresholdFrostAndPairwiseBcc: Cosigner par cles materielles a seuil FROST (2-de-3 / 3-de-5)\nCompenser par canaux BCC somme nulle (B_uv + B_vu == 0 uJ ; marge reciproque +1 000 bp)
+        AggregateDemandAndBeacons --> FourStageRicardianStudio
+        FourStageRicardianStudio --> ThresholdFrostAndPairwiseBcc: Preuve Oasis 10k ticks reussie
+    }
+
+    state "Domaine B : PiEphemeralSwarmAndStage2RetrofitForgeNode" as DomainB {
+        Stage2RetrofitKitForge: Fabriquer trousses hybrides RISC-V Stade II Droit a la reparation\n(storageVolumeCm3, transportMassMg, franchiseRoyaltyAndRentBp == 0)
+        ConveneWorkBeeSwarm: Constituer corvee ephemere multi-guildes (Xi + Alpha + Beta + Gamma + Lambda)\n(autoDissolveOnCompletion == true)
+        InstantCryptoDissolution: Cosigner WorkBeeSwarmDeliveryReceipt -> Dissoudre immediatement l'autorite\n(residualOssifiedSwarmCommitteesCount == 0)
+        Stage2RetrofitKitForge --> ConveneWorkBeeSwarm
+        ConveneWorkBeeSwarm --> InstantCryptoDissolution: Recu de livraison signe
+    }
+```
+
+---
+
+## 2. Cascade d'adaptation BPMN Couche 4 à trois niveaux (vérifiée sur `10 000` ticks `Oasis`)
+
+Lorsque des frictions d'approvisionnement ou des déséquilibres de pairage surviennent dans `PiPolycentricTreatyAndDemandBeaconNode` ou `PiEphemeralSwarmAndStage2RetrofitForgeNode`, `col-curationd` applique la **Cascade d'adaptation BPMN Couche 4 à 3 niveaux** :
+
+| Niveau de cascade | Condition déclenchante dans le Scénario Pi | Comportement d'adaptation déterministe en Couche 4 |
+| :--- | :--- | :--- |
+| **Niveau 1 : Mise à l'échelle SI automatique** | Les livraisons réciproques entre deux vallées excèdent le rythme de base durant 4 cycles, ou le tirage de crédit non compensé d'un pair externe approche $85\,\%$ de sa fenêtre. | Élargit automatiquement la marge bilatérale `BCC` de $+1\,000\,\mathrm{bp}$ pour les collaborateurs actifs, ou applique un resserrement graduel anti-siphonnage / démurrage anti-isolationnisme tout en gardant $B_{u \to v} + B_{v \to u} = 0\,\mu\mathrm{J}$. |
+| **Niveau 2 : Substitution gouvernée de macro-sous-processus** | La redondance régionale pour un composant critique chute à $k = 1$ (`currentRegionalProducerCountK < 3`), ou un verglas ferme une route des Laurentides pendant une livraison sous traité. | Substitue un sous-processus BPMN pré-ratifié : (a) émet une `MeshGrowthBeacon` prioritaire, prépare une **Trousse de rétrofit Stade II Droit à la réparation** (`storageVolumeCm3`, `transportMassMg`, `franchiseRoyaltyAndRentBp == 0`) et dépêche un compagnon itinérant `Scénario Kappa` pour amorcer les ateliers $k=2, 3$ ; (b) déroute le fret via `HTLC` multi-sauts sur barge fluviale du Saint-Laurent ou lien ferroviaire (`Scénario Beta`). |
+| **Niveau 3 : Blocage constitutionnel strict (contrainte dure)** | Tentative de ratifier un traité entamant les réserves $F_{\mathrm{eco}} + B_{\mathrm{baseline}}$ (`ERR_SURVIVAL_OR_ECO_FLOOR_BREACH`), de maintenir un comité de corvée après livraison (`ERR_SWARM_BUREAUCRACY_OSSIFICATION_BLOCKED`), ou d'exiger une redevance sur une recette des Bibliothèques Souveraines (`ERR_FRANCHISE_RENT_EXTRACTION_VETO`). | **Blocage matériel immédiat.** La ratification `Treaty_CID` avorte, les jetons d'une corvée achevée sont révoqués cryptographiquement et les charges à redevance sont rejetées au portail `SHACL`. |
+
+---
+
+## 3. Orchestrations BPMN de montages inter-scénarios
+
+### 3.1 Montage 1 : `DemandBeaconToAutopoieticFranchiseAndRedundancyMontageV50` (Balise `Pi` $\to$ Trousse Stade II + Compagnon `Kappa` $\to$ Genèse `Tau` $k \ge 3$)
+
+```mermaid
+flowchart TD
+    DemandCapture["Domaine A Pi (PiPolycentricTreatyAndDemandBeaconNode)\nDetecte foyer import C7 D_t, forte exergie Beta ou ecart k < 3\n-> Emet MeshGrowthBeacon anonyme (haulExergySavingsBp = 7 500 bp)"]
+    RetrofitAndKappa["Domaine B Pi (PiEphemeralSwarmAndStage2RetrofitForgeNode) + Alpha / Zero\nAssemble Franchise libre + Trousse retrofit RISC-V Stade II\n(storageVolumeCm3, transportMassMg, franchiseRoyaltyAndRentBp == 0) + Compagnon Kappa"]
+    TauSisterSeed["Scenario Tau (tau_genesis) & Gardiens de vallee pairs\nExecutent LOCAL_MESH_SEED pour eriger un atelier de guilde redondant k >= 3"]
+    RicardianTreaty["Traite Ricardien tripartite 4 etapes (Treaty_CID + FROST)\nCompense l'offre reciproque via canaux BCC somme nulle (B_uv + B_vu == 0 uJ)"]
+
+    DemandCapture --> RetrofitAndKappa --> TauSisterSeed --> RicardianTreaty
+```
+
+### 3.2 Montage 2 : `EphemeralMultiGuildWorkBeeSwarmAutoDissolveMontageV50` et `UniversalCrossScenarioEphemeralSwarmMontageV50` (Corvées inter-scénarios polyvalentes $\to$ Auto-dissolution instantanée)
+
+```mermaid
+flowchart TD
+    CharterSwarm["Domaine B Pi (PiEphemeralSwarmAndStage2RetrofitForgeNode)\nEmet WorkBeeSwarmCharter (autoDissolveOnCompletion == true) pour toute oeuvre commune"]
+    TheaterSwarm["Archetype A — Tournee theatrale 9 scenarios & Opera du solstice (UniversalCrossScenarioEphemeralSwarmV50) :\n* Lambda Texte/Musique + Nu Costumes 0 toxine + Xi/Alpha Decors Kigumi CSA O86 + Theta Cloches/Lanternes\n* Iota Livrets papier chiffon 300 ans + Gamma Soupe pois + Zeta Logis ruelle verte + Beta Barge fluviale\n(storageVolumeCm3: 860 000 cm3, transportMassMg: 310 000 000 mg)"]
+    BarnRaiseSwarm["Archetype B — Corvee de levage Clinique Chi 5 guildes (EphemeralMultiGuildWorkBeeSwarmAutoDissolveMontageV50) :\n* Xi Charpente bois + Alpha CNC + Beta Grue/Microgrid + Gamma Gamelles chaudes + Lambda Fanfare d'apres-chantier\n(storageVolumeCm3: 420 000 cm3, transportMassMg: 185 000 000 mg)"]
+    SignReceiptAndDissolve["Cosigner WorkBeeSwarmDeliveryReceipt au baisser du rideau ou a la derniere cheville\n-> Retour des decors/costumes/outils aux bibliotheques & Dissolution en < 1 ms (0 bureaucratie)"]
+
+    CharterSwarm --> TheaterSwarm --> SignReceiptAndDissolve
+    CharterSwarm --> BarnRaiseSwarm --> SignReceiptAndDissolve
+```
+
+### 3.3 Montage 3 : `SarauToJukeboxPlanetaryMusicMontageV50` et `SarauL7CulturalFirewallIntent` (`Sarau` $R_6$ $\to$ `Lambda` & `Jukebox` + Sas culturel Couche 7 en 5 barrières)
+
+```mermaid
+flowchart TD
+    Resonance["Scenario Lambda Jukebox & Carte de resonance\nCommunalAestheticResonanceIntent aveugle k >= 5 + Balises culturelles MeshGrowthBeacon\n(0 graphe de gout personnel | 0 palmares de vanite)"]
+    SarauStudio["Lentille artiste Sarau R6 Pi (LENS-PI-07)\nReserve studio opt-in Lambda (<= 4 200 cB) & instruments Alpha/Eta\nCollabore sur pistes multipistes sans perte (SarauStemCollaborationRepoV50, CC-BY-SA)"]
+    JukeboxFeed["Application d'ecoute Jukebox Lambda (LENS-LAMBDA-07)\nFLAC/Opus sans perte via cache LAN Zero & sneakernet DTN Beta\n(< 1 ms lecture hors ligne | Culture interne gratuite 0 BCC)"]
+    L7Airlock["Sas culturel anti-corruption metabolique C7 en 5 barrieres (SarauL7CulturalFirewallIntent)\n1. VLAN 40 + Rho retire DRM/SDK | 2. Carapace Epsilon isole SOCAN/droit d'auteur\n3. 0 CAD->BCC/R_i (Direct fonds R0 Tau) | 4. Supprime metriques vanite | 5. Plafond studio <= 20 %"]
+
+    Resonance --> SarauStudio --> JukeboxFeed
+    SarauStudio <--> L7Airlock
+```
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/2010/0524/MODEL"
+                  xmlns:col="https://w3id.org/collective/v1/bpmn#"
+                  id="Definitions_SarauToJukeboxAndL7Firewall_v33"
+                  targetNamespace="https://w3id.org/collective/v1/pi/bpmn">
+  <bpmn:process id="SarauToJukeboxAndL7FirewallProcess" name="Montage 3 : Guilde musicale planetaire R6 Sarau vers Jukebox et Sas culturel Couche 7 en 5 barrieres" isExecutable="true" col:zeroFloatVerified="true">
+    <bpmn:extensionElements>
+      <col:invariants floatAllowed="false" r5R6ZeroTerritorialCoercionVerified="true" franchiseRoyaltyAndRentBp="0" l7DrmAndTelemetryStrippedVerified="true" nodeCommonsLegalLiabilityShielded="true" l7CopyrightIndemnityCarapaceIsolated="true" didPeerStrippedBeforeL7Socket="true" l7RevenueToInternalReputationBlocked="true" generalLensFiatFieldsCount="0" l7VanityMetricsIngressBlocked="true" artistLeaderboardAndStarMetricsBanned="true" maxL7CommercialStudioCapacityCapBp="2000" />
+    </bpmn:extensionElements>
+    <bpmn:startEvent id="Start_SarauSignal" name="Recevoir CommunalAestheticResonanceIntent aveugle k&gt;=5 ou MeshGrowthBeacon culturelle dans Sarau" />
+    <bpmn:serviceTask id="Task_Sarau_ProduceAndCollaborateStems" name="Lentille artiste Sarau : reserver studio opt-in Lambda (&lt;=4200 cB) et epingler pistes sans perte dans Zero/Iota (SarauStemCollaborationRepoV50)" col:daemon="col-execd" />
+    <bpmn:serviceTask id="Task_Jukebox_PinAndDistributeCommons" name="Diffuser le maitre FLAC/Opus sans perte vers Jukebox Scenario Lambda via cache LAN Zero et DTN Beta (0 bp rente)" col:daemon="col-execd" />
+    <bpmn:serviceTask id="Task_RhoEpsilon_Enforce5BarrierL7Airlock" name="Sas C7 optionnel : retirer DRM/vanite (Rho), isoler SOCAN/droit d'auteur (Epsilon), plafonner studio &lt;=20% et acheminer versements au fonds prive R0 Tau (0 fuite BCC/R_i)" col:daemon="col-execd" />
+    <bpmn:endEvent id="End_SarauJukeboxSettled" name="Communs musicaux planetaires actualises dans Jukebox sans aucune contagion metabolique C7" />
+
+    <bpmn:sequenceFlow id="sj1" sourceRef="Start_SarauSignal" targetRef="Task_Sarau_ProduceAndCollaborateStems" />
+    <bpmn:sequenceFlow id="sj2" sourceRef="Task_Sarau_ProduceAndCollaborateStems" targetRef="Task_Jukebox_PinAndDistributeCommons" />
+    <bpmn:sequenceFlow id="sj3" sourceRef="Task_Jukebox_PinAndDistributeCommons" targetRef="Task_RhoEpsilon_Enforce5BarrierL7Airlock" />
+    <bpmn:sequenceFlow id="sj4" sourceRef="Task_RhoEpsilon_Enforce5BarrierL7Airlock" targetRef="End_SarauJukeboxSettled" />
+  </bpmn:process>
+</bpmn:definitions>
+```
+
+### 3.4 Montage 4 : `AgoraOntologicalMorphogenesisMontageV50` et `PiOntologicalAgoraDeliberationProcess` (`Agora` pilotée par ontologies — Des réseaux dispersés $N=1$ aux communautés bicamérales)
+
+```mermaid
+flowchart TD
+    Trigger["Source de proposition : Pacte reseau solo N=1, proposition communautaire,\nDiff semantique de derive substrat C4 ou calibration Iota N >= 3"]
+    ShaclGate["Pre-vol constitutionnel SHACL ferme en direct (LENS-PI-08 Agora)\nVerifie integrite F_eco, B_baseline (10 000 bp), vie privee R0 et veto No-Transit"]
+    OasisSim["Apercu physique en ligne 10 000 ticks Oasis (Couche 1b, 0x01)\nAffiche cote a cote Prose vernaculaire <-> Diff semantique <-> Effet metabolique"]
+    AsyncDelib["Deliberation calme asynchrone DTN/Maille (0 flux indignation | 0 minuterie stress)\nRatifier sous V_i(t) = 1 + R_i(t), bifurquer librement ou passer en mediation Psi"]
+    CompileL4["Compiler Treaty_CID et Context_CID ratifies vers Couche 4 col-execd\n(Verrou Equilibre dormant Asymptote TeX pret pour ontologies matures)"]
+
+    Trigger --> ShaclGate --> OasisSim --> AsyncDelib --> CompileL4
+```
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/2010/0524/MODEL"
+                  xmlns:col="https://w3id.org/collective/v1/bpmn#"
+                  id="Definitions_PiOntologicalAgoraDeliberation_v33"
+                  targetNamespace="https://w3id.org/collective/v1/pi/bpmn">
+  <bpmn:process id="PiOntologicalAgoraDeliberationProcess" name="Montage 4 : Deliberation civique Agora pilotee par ontologies et morphogenese de gardiens solo disperses" isExecutable="true" col:zeroFloatVerified="true">
+    <bpmn:extensionElements>
+      <col:invariants floatAllowed="false" constitutionalPrecheckPassed="true" minOasisShadowSimulationTicks="10000" polycentricForkFreedomPreserved="true" asyncDtnOfflineDeliberationSupported="true" algorithmicOutrageRankingBanned="true" zeroStressCountdownTimersVerified="true" />
+    </bpmn:extensionElements>
+    <bpmn:startEvent id="Start_AgoraProposal" name="Recevoir AgoraOntologicalDeliberationIntent (Maille dispersee N=1 ou Communaute bicamerale)" />
+    <bpmn:serviceTask id="Task_Agora_ShaclPrecheck" name="LENS-PI-08 Agora : afficher le Diff semantique JSON-LD/SHACL et verifier le pre-vol F_eco + B_baseline" col:daemon="col-commonsd" />
+    <bpmn:serviceTask id="Task_Agora_OasisShadowPreview" name="Oasis Couche 1b (0x01) : rejouer &gt;=10 000 ticks et joindre l'apercu deterministe des consequences physiques" col:daemon="col-curationd" />
+    <bpmn:userTask id="Task_Agora_AsyncCalmDeliberation" name="Deliberation asynchrone DTN/Maille : ratifier sous V_i(t) = 1 + R_i(t), bifurquer le dialecte ou invoquer la mediation Scenario Psi" />
+    <bpmn:serviceTask id="Task_Agora_CompileDownward" name="Epingler Context_CID et Treaty_CID aux Trois Bibliotheques Souveraines et compiler vers Couche 4 col-execd" col:daemon="col-execd" />
+    <bpmn:endEvent id="End_AgoraMorphogenesisComplete" name="Decision Agora ontologique compilee sans capture bureaucratique et avec pleine liberte de bifurcation" />
+
+    <bpmn:sequenceFlow id="ag1" sourceRef="Start_AgoraProposal" targetRef="Task_Agora_ShaclPrecheck" />
+    <bpmn:sequenceFlow id="ag2" sourceRef="Task_Agora_ShaclPrecheck" targetRef="Task_Agora_OasisShadowPreview" />
+    <bpmn:sequenceFlow id="ag3" sourceRef="Task_Agora_OasisShadowPreview" targetRef="Task_Agora_AsyncCalmDeliberation" />
+    <bpmn:sequenceFlow id="ag4" sourceRef="Task_Agora_AsyncCalmDeliberation" targetRef="Task_Agora_CompileDownward" />
+    <bpmn:sequenceFlow id="ag5" sourceRef="Task_Agora_CompileDownward" targetRef="End_AgoraMorphogenesisComplete" />
+  </bpmn:process>
+</bpmn:definitions>
+```
+
+---
+
+## 4. Flux BPMN du cycle de vie autopoïétique du nœud (`NodeGenesisIntent` $\to$ `NodeEvolutionIntent` $\to$ `NodeDecommissionIntent`)
+
+```mermaid
+flowchart LR
+    G["NodeGenesisIntent\nVoie A : LOCAL_MESH_SEED (Trois Bibliotheques Souveraines)\nVoie B : LEGACY_BEACON_BOOTSTRAP (Coop Quebec / Accorderie HTML5 -> Boitier DIN)\n+ Voie 4 R0_GUEST Sanctuaire delegues coop et franchises libres des tick 0"]
+    E["NodeEvolutionIntent\nEchelle (Delta N_s, Delta N_p) + Aptitude 5 piliers F_node dans [0, 10 000 bp]\n+ Stade I -> II (Trousses RISC-V) -> III Liberation Zero-Etat (Canari Oasis 10 000 ticks)"]
+    D["NodeDecommissionIntent (Terminaison propre 6 portes)\n1. Auto-dissoudre corvees | 2. Nover/clore traites Ricardiens\n3. Dotation trousses Stade II | 4. Bibliotheques & BBS+ | 5. BCC=0 | 6. <100ms KMS"]
+    G --> E --> D
+```

@@ -1,0 +1,385 @@
+# Module 02 : Intentions sémantiques zéro-flottant, empaquetage multimodal et équation d'aptitude sur 5 piliers ($\mathcal{F}_{\mathrm{beta}}$) (`SCN-BETA-TRANSIT`)
+
+* **Scénario :** Scénario Bêta — Logistique des cinq artères, chaîne thermique et veto autonome `No-Transit` (`SCN-BETA-TRANSIT`)
+* **Index :** [detailed/README.md](./README.md) · [README principal (`fr-ca`)](../README.md)
+* **Spécification anglaise (`en-us`) :** [../../detailed/02_semantic_intents.md](../../detailed/02_semantic_intents.md)
+* **Édition Brésil & Lusophonie (`pt-br`) :** [../../bra/detailed/02_semantic_intents.md](../../bra/detailed/02_semantic_intents.md)
+
+---
+
+## 1. Matrice canonique des intentions des cinq artères (`floats == []`)
+
+Chaque intention traverse la frontière Couche 6 (`col-gatewayd` $\to$ `col-commonsd`) en JSON-LD à monde fermé (`@vocab: null`) exclusivement en entiers SI 64 bits (`storageVolumeCm3`, `transportMassMg`, `um`, `mK`, `mW`, `mL`, `cB`, `ug_rms`, `uJ`, `s`, `bp`).
+
+| Type d'intention | Portée de domaine | Déclencheur et invariant |
+| :--- | :--- | :--- |
+| **`NodeGenesisIntent`** | Tri-domaine (`Depot` + `Intertie` + `PassengerMobility`) | Initialise les cinq artères à Montréal (triporteurs à pneus cloutés, bus `48V`/`380V` enterré `>= 1,5 m`, verrou `LiFePO4 <= 0,0 °C` + Sodium-ion `-20 °C`, plancher rivière `>= 8 000 bp`, navettes et flotte sans GPS, accueil `R0_GUEST`). |
+| **`NodeEvolutionIntent`** | Tri-domaine | Met à l'échelle ($\Delta N_s, \Delta N_p$), exécute les **rétrofits Open-BMS / VESC Stade II** ou déploie la flotte **Stade III** après `10 000 ticks` hivernaux Oasis (`0x01`). |
+| **`NodeDecommissionIntent`** | Tri-domaine | Exécute la fermeture en 6 portes (zéro passager laissé sans transport, `100 %` du débit rendu à la rivière, zéro déchet). |
+| **`OntologyLifecycleIntent`** | Tri-domaine | Localise, valide dans Oasis, ratifie sous $V_i(t) = 1 + R_i(t)$ + veto `No-Transit`, ou décompile un blocage verglas/crue Niveau 3 en **Diff sémantique**. |
+| **`PassengerMobilityIntent` & `SharedMobilityCustodyIntent`** | Domaine C (`BetaPassengerMobilityNode`) | Navette agenouillable ou traversier sans suivi GPS (`0 BCC`), **priorité inconditionnelle dès 1 personne** pour fauteuil/périnatal/aîné/sécurité nocturne/`R0_GUEST`, diode `GTFS-RT` `STM`/`REM`/`exo`. |
+| **`VehicleCustodyLeaseIntent`** | Domaine C + Montage (`ConvivialExcursionMontageV50`) | Évasion libre sans GPS (`ROAM_FREE_ZERO_GPS_TELEMETRY_R0`, interrupteur Faraday ouvert) jumelant véhicule, porte-vélos, matériel `Alpha`, vivres `Gamma` et cartes `Êta`. |
+| **`FreightCourierIntent`** | Domaine A (`BetaTransitDepotNode`) | Tournée consolidée Clarke-Wright (`etaRouteLoadFactorBp >= 6000`) combinant `Alpha`, `Gamma` et caches `DTN` `4 To`. |
+| **`ExergyIntertieIntent` & `HydroTransferIntent`** | Domaine B (`BetaArteryIntertieNode`) | Partage `48V`/`380V` (`householdSurvivalSocFloorBp >= 3000`, Levier rouge `< 5 ms`) et gestion pluviale/*ruelle bleue-verte* (`instreamFlowPreservedBp >= 8000`). |
+| **`NeighborhoodWifiMeshAndCooperativeIspIntent`** | Domaine B — Artère 5 (`SharedBackhaulAndSqmQosLeaseV50`) | Maillage `OpenWRT` Wi-Fi 6E/7 & `60 GHz` multi-WAN, QoS `CAKE <= 5 ms`, facture réduite `>= 8 000 bp`, air-gap `VLAN 30`/`VLAN 40`, `WireGuard` anti-DPI, voie FSI coopératif (`ISDE` / `CRTC` / `QIX`). |
+| **`NoTransitPolygonAmendment`** | Domaines A/C + Voisinage ($N_p$) | Trace ou met à jour les zones calmes `No-Transit` autour des CPE, aînés et milieux naturels. |
+
+---
+
+## 2. Équation d'aptitude sur 5 piliers en entiers 64 bits ($\mathcal{F}_{\mathrm{beta}}$)
+
+$$\mathcal{F}_{\mathrm{beta}} = \frac{2500 \cdot S_{\mathrm{route}} + 2000 \cdot S_{\mathrm{chain}} + 2000 \cdot S_{\mathrm{artery}} + 2000 \cdot S_{\mathrm{eco}} + 1500 \cdot S_{\mathrm{sanc}}}{10\,000}$$
+
+* **$S_{\mathrm{route}}$ (`2 500 bp` — Efficacité d'empaquetage et ponctualité) :** Taux de remplissage `CVRP` en `storageVolumeCm3` et `transportMassMg` (`>= 6 000 bp`), cadence des navettes Domaine C et débits `DTN`.
+* **$S_{\mathrm{chain}}$ (`2 000 bp` — Chaîne thermique et remises `HTLC`) :** Part des livraisons `Gamma` et `Alpha` respectant `[275 150, 277 150] mK` (antigel en hiver `-25 °C`) ou `>= 333 150 mK` (`>= 60 °C`).
+* **$S_{\mathrm{artery}}$ (`2 000 bp` — Micro-réseau, réserve hydro et flotte Stade III) :** Stabilité `48V`/`380V`, réserve des citernes hors-gel et suivi harmonique des roulements (`1 400 000 ug_rms`).
+* **$S_{\mathrm{eco}}$ (`2 000 bp` — Débit naturel et zones `No-Transit`) :** Respect intégral de `>= 8 000 bp` en rivière, zéro intrusion `No-Transit`, bruit `<= 8 200 cB` et réactivité Levier rouge `< 5 ms`.
+* **$S_{\mathrm{sanc}}$ (`1 500 bp` — Sanctuaire Chemin 4 et mobilité sans surveillance) :** Réponse aux demandes `R0_GUEST` et absence totale de traçage individuel.
+
+---
+
+## 3. Charges JSON-LD zéro-flottant et relectures déterministes
+
+### 3.1 `NodeGenesisIntent` (Nœud tri-domaine Montréal Pointe-Saint-Charles / Canal de Lachine)
+
+```json
+{
+  "@context": "urn:cid:bafkreibeta33contextv50",
+  "id": "urn:uuid:8b22c301-5520-4d8a-9c02-000000000201",
+  "type": "NodeGenesisIntent",
+  "scenarioId": "SCN-BETA-TRANSIT",
+  "genesisPathway": "LOCAL_MESH_SEED",
+  "parentWaveANodeDid": "did:collective:node:tau-commons:tiohtiake-psc-01",
+  "peeredGammaNodeDid": "did:collective:node:gamma-hearth:tiohtiake-psc-01",
+  "peeredAlphaNodeDid": "did:collective:node:alpha-fab-shop:montreal-psc-01",
+  "domainATransitDepotConfig": {
+    "type": "BetaTransitDepotNode",
+    "nodeDid": "did:collective:node:beta-transit-depot:montreal-lachine-01",
+    "initialCourierAndMechanicCountNs": 6,
+    "studdedTireCargoETrikesInstalled": 4,
+    "euroToteColdChainBoxesCount": 24,
+    "handlebarDtnNvmeCapacityBytes": 4000000000000,
+    "perimeterBreakBulkDockVlan": 40,
+    "pathway4TransitAndCourierSanctuaryEnabled": true
+  },
+  "domainBArteryIntertieConfig": {
+    "type": "BetaArteryIntertieNode",
+    "nodeDid": "did:collective:node:beta-artery-intertie:montreal-lachine-bus-01",
+    "connectedHouseholdsCountNp": 18,
+    "dcMicrogridNominalMv": 48000,
+    "hvdcIntertieNominalMv": 380000,
+    "buriedConduitDepthBelowFrostUm": 1500000,
+    "lifepo4ColdChargeLockoutMk": 273150,
+    "outdoorSodiumIonPacksMinOperatingMk": 253150,
+    "hydroQuebecIslandingMaxLatencyMs": 15,
+    "householdSurvivalSocFloorBp": 3000,
+    "redLeverDisconnectLatencyMs": 4,
+    "instreamFlowPreservedFloorBp": 8200,
+    "greywaterReedBedRetentionHours": 72,
+    "r0HumanitarianArteryReserveShareBp": 1500
+  },
+  "domainCPassengerMobilityConfig": {
+    "type": "BetaPassengerMobilityNode",
+    "nodeDid": "did:collective:node:beta-passenger-mobility:montreal-lachine-hub-01",
+    "kneelingAccessibleShuttlesInstalled": 2,
+    "solarRiverPassengerFerriesInstalled": 1,
+    "sharedGpsFreeActiveMobilityCribCount": 28,
+    "sharedBakfietsWithIsofixChildSeatsCount": 6,
+    "sharedAllTerrainElectricWheelchairsCount": 4,
+    "tactileBrailleEInkShelterTotemsCount": 8,
+    "stepFreeBoardingHeightMaxUm": 12000,
+    "wheelchairRampSlopeMaxBp": 800,
+    "sensoryCalmCabinAcousticCeilingCb": 5200,
+    "gpsTrackingHardwareInstalled": false,
+    "perimeterCommuterRailGtfsDiodeVlan": 40
+  },
+  "envelopingBoundaryLease": {
+    "leaseId": "urn:lease:enveloping:montreal-psc-depot-02",
+    "daytimeAcousticCeilingCb": 8200,
+    "nightCurfewAcousticCeilingCb": 4500,
+    "chargingDepotFeederPeakMw": 6000000,
+    "curbLoadingPolygonMaxWidthUm": 2400000
+  }
+}
+```
+
+### 3.2 `FreightCourierIntent` (Tournée hivernale consolidée en triporteur clouté : bois `Alpha` + soupe aux pois `Gamma` + `DTN`)
+
+```json
+{
+  "@context": "urn:cid:bafkreibeta33contextv50",
+  "id": "urn:uuid:8b22c301-5520-4d8a-9c02-000000000202",
+  "type": "FreightCourierIntent",
+  "assignedVehicleId": "did:collective:hw:beta-fleet:cargo-etrike-studded-02",
+  "courierCapabilityProof": "urn:bbs:proof:tier2-solo-courier-unlinkable-4419",
+  "etaRouteLoadFactorBp": 7850,
+  "noTransitPolygonsAvoidedCount": 3,
+  "totalBayVolumeCapacityCm3": 153600,
+  "storageVolumeCm3": 120540,
+  "totalAxlePayloadCapacityMg": 90000000,
+  "transportMassMg": 70650000,
+  "cargoManifestLots": [
+    {
+      "type": "CargoManifestLotV50",
+      "lotId": "urn:stock:precut-maple-blank-40x60x850-014",
+      "sourceScenario": "SCN-ALPHA-FAB",
+      "cargoMaturityClass": "ALPHA_DEVELOPED_INTERMEDIATE",
+      "description": "4 carrelets d'érable séchés CSA O86 (40x60x850 mm) vers l'atelier voisin",
+      "storageVolumeCm3": 8160,
+      "boundingBoxXUm": 850000,
+      "boundingBoxYUm": 240000,
+      "boundingBoxZUm": 40000,
+      "transportMassMg": 6720000,
+      "transitContainerClass": "CARGO_BIKE_EURO_TOTE_45KG",
+      "thermalPartition": "AMBIENT_DRY"
+    },
+    {
+      "type": "CargoManifestLotV50",
+      "lotId": "urn:artifact:finished-trike-gantry-brace-2026-088",
+      "sourceScenario": "SCN-ALPHA-FAB",
+      "cargoMaturityClass": "ALPHA_FINISHED_COMPOSITE_ARTIFACT",
+      "description": "Renfort composite multi-matériaux (PETG-CF + bois pré-coupé + douille 6061-T6)",
+      "storageVolumeCm3": 3600,
+      "boundingBoxXUm": 750000,
+      "boundingBoxYUm": 120000,
+      "boundingBoxZUm": 40000,
+      "transportMassMg": 2150000,
+      "transitContainerClass": "CARGO_BIKE_EURO_TOTE_45KG",
+      "thermalPartition": "AMBIENT_DRY"
+    },
+    {
+      "type": "CargoManifestLotV50",
+      "lotId": "urn:lot:gamma-hot-pea-soup-tiffins-morning-12",
+      "sourceScenario": "SCN-GAMMA-KITCHEN",
+      "cargoMaturityClass": "GAMMA_HOT_TIFFIN_HOLD",
+      "description": "20 gamelles inox isolées de soupe aux pois jaunes et pain français (dont 4 Chemin 4 R0_GUEST)",
+      "storageVolumeCm3": 68000,
+      "boundingBoxXUm": 600000,
+      "boundingBoxYUm": 400000,
+      "boundingBoxZUm": 283333,
+      "transportMassMg": 38500000,
+      "transitContainerClass": "CARGO_BIKE_EURO_TOTE_45KG",
+      "thermalPartition": "HOT_HOLD_GE_333150_MK",
+      "thermalWindowMinMk": 333150,
+      "thermalWindowMaxMk": 358150
+    },
+    {
+      "type": "CargoManifestLotV50",
+      "lotId": "urn:lot:gamma-winter-greenhouse-greens-cold-07",
+      "sourceScenario": "SCN-GAMMA-KITCHEN",
+      "cargoMaturityClass": "GAMMA_PERISHABLE_COLD_CHAIN",
+      "description": "Verdure de serre hydronique et fioles cliniques en caisse Euro isolée hors-gel",
+      "storageVolumeCm3": 40780,
+      "boundingBoxXUm": 600000,
+      "boundingBoxYUm": 400000,
+      "boundingBoxZUm": 169916,
+      "transportMassMg": 23280000,
+      "transitContainerClass": "CARGO_BIKE_EURO_TOTE_45KG",
+      "thermalPartition": "COLD_CHAIN_275150_TO_277150_MK",
+      "thermalWindowMinMk": 275150,
+      "thermalWindowMaxMk": 277150
+    }
+  ],
+  "piggybackedDtnBytes": 148000000000,
+  "htlcSettlementPreimageHash": "urn:sha256:9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08"
+}
+```
+
+### 3.3 `HydroTransferIntent`, `NodeEvolutionIntent` et `NodeDecommissionIntent`
+
+```json
+{
+  "@context": "urn:cid:bafkreibeta33contextv50",
+  "id": "urn:uuid:8b22c301-5520-4d8a-9c02-000000000203",
+  "type": "HydroTransferIntent",
+  "intertieNodeDid": "did:collective:node:beta-artery-intertie:montreal-lachine-bus-01",
+  "creekWeirSensorDid": "did:collective:hw:beta-weir:saint-laurent-affluent-01",
+  "naturalCreekFlowMlS": 125000,
+  "instreamFlowPreservedBp": 8400,
+  "permittedCisternDiversionMlS": 20000,
+  "cascadeRouting": {
+    "tier1PotableRainwaterReserveMl": 45000000,
+    "tier2HearthAndDomesticAllocationMl": 12000000,
+    "tier3Greywater72hBlueGreenAlleyOutflowMl": 10800000,
+    "tier4GammaCultivationDripIrrigationMl": 10800000
+  }
+}
+```
+
+```json
+{
+  "@context": "urn:cid:bafkreibeta33contextv50",
+  "id": "urn:uuid:8b22c301-5520-4d8a-9c02-000000000204",
+  "type": "NodeEvolutionIntent",
+  "targetNodeDid": "did:collective:node:beta-transit-depot:montreal-lachine-01",
+  "coupledIntertieDid": "did:collective:node:beta-artery-intertie:montreal-lachine-bus-01",
+  "evolutionAxes": [
+    "SCALE_AND_CORRIDOR_EXPANSION",
+    "FITNESS_OPTIMIZATION",
+    "LAYER7_DEPENDENCY_REDUCTION_STAGE_III"
+  ],
+  "hardwareFleetProgression": {
+    "stage1CanLockedEBikesRemaining": 0,
+    "stage2OpenBmsAndVescRetrofitsCompleted": 5,
+    "stage3NativeOpenSpecCargoTrikesInstalled": 3,
+    "wheelBearingHarmonicThresholdUgRms": 1400000
+  },
+  "fitnessProjectionBp": {
+    "oasisCanaryTicksSimulated": 10000,
+    "fitnessBeforeBp": 8250,
+    "fitnessAfterBp": 9410,
+    "layer7DependencyBeforeBp": 2100,
+    "layer7DependencyAfterBp": 450
+  }
+}
+```
+
+```json
+{
+  "@context": "urn:cid:bafkreibeta33contextv50",
+  "id": "urn:uuid:8b22c301-5520-4d8a-9c02-000000000205",
+  "type": "NodeDecommissionIntent",
+  "targetNodeDid": "did:collective:node:beta-transit-depot:montreal-lachine-01",
+  "coupledIntertieDid": "did:collective:node:beta-artery-intertie:montreal-lachine-bus-01",
+  "decommissionMode": "CELLULAR_NODE_MERGER",
+  "successorWatershedDepotDid": "did:collective:node:beta-transit-depot:montreal-sud-ouest-02",
+  "sixGateChecklist": {
+    "gate1InFlightHtlcDeliveriesCompleted": 18,
+    "gate2HouseholdsSafelyIslandedViaRedLeverCount": 18,
+    "gate2RiverIntakeValvesLockedClosedFlowBp": 10000,
+    "gate3TrikesAndStainlessTotesEndowedCount": 31,
+    "gate4DtnSneakernetBundlesFlushedBytes": 640000000000,
+    "gate5Layer3BccNetBalance": 0,
+    "gate5EnvelopingLeaseReleasedId": "urn:lease:enveloping:montreal-psc-depot-02",
+    "gate6Layer7UtilityAndCarrierTunnelsClosed": true,
+    "gate6KmsZeroizationLatencyMs": 38
+  }
+}
+```
+
+### 3.4 `PassengerMobilityIntent` (Domaine C : Navette accessible synchronisée avec `STM` / `REM` / `exo`)
+
+```json
+{
+  "@context": "urn:cid:bafkreibeta33contextv50",
+  "id": "urn:uuid:8b22c301-5520-4d8a-9c02-000000000206",
+  "type": "PassengerMobilityIntent",
+  "passengerMobilityNodeDid": "did:collective:node:beta-passenger-mobility:montreal-lachine-hub-01",
+  "assignedShuttleId": "did:collective:hw:beta-fleet:kneeling-shuttle-ev-01",
+  "boardingCohortToken": "urn:bbs:cohort:anonymous-transit-appetite-7741",
+  "pathway4SanctuaryPassAccepted": true,
+  "originStopClusterId": "stop-cluster-rosemont-ruelle-verte-01",
+  "destinationStopClusterId": "stop-cluster-vlan40-stm-rem-atwater-hub",
+  "passengerCount": 3,
+  "wheelchairBaysRequired": 1,
+  "childSeatsRequired": 1,
+  "bicycleRackSlotsRequired": 1,
+  "storageVolumeCm3": 95000,
+  "transportMassMg": 32000000,
+  "accessibilityPriorityOverride": true,
+  "priorityReason": "WHEELCHAIR_RAMP_AND_PERINATAL_CLSC_CONNECTION",
+  "stepFreeBoardingHeightUm": 12000,
+  "wheelchairRampSlopeBp": 800,
+  "sensoryCalmCabinAcousticCb": 5100,
+  "gpsTrackingHardwareInstalled": false,
+  "fareBccCharged": 0,
+  "perimeterRailGtfsTransferSync": {
+    "targetRegionalTrainLine": "STM_LIGNE_VERTE_ATWATER_ET_REM_CENTRE_0815",
+    "scheduledTrainDepartureEpochS": 1795344900,
+    "guaranteedTransferBufferS": 420
+  }
+}
+```
+
+### 3.5 `VehicleCustodyLeaseIntent` et `ConvivialExcursionMontageV50` (Évasion en Estrie / Laurentides sans GPS)
+
+```json
+{
+  "@context": "urn:cid:bafkreibeta33contextv50",
+  "id": "urn:uuid:8b22c301-5520-4d8a-9c02-000000000207",
+  "type": "VehicleCustodyLeaseIntent",
+  "passengerMobilityNodeDid": "did:collective:node:beta-passenger-mobility:montreal-lachine-hub-01",
+  "driverCapabilityProof": "urn:bbs:proof:tier2-roam-vehicle-steward-unlinkable-6104",
+  "roamVehicleId": "did:collective:hw:beta-fleet:trail-wagon-ev-4x4-03",
+  "roamVehicleClass": "ELECTRIC_FAMILY_TRAIL_WAGON",
+  "modularAttachmentClass": "HITCH_4_BIKE_TRAIL_RACK",
+  "attachedActiveBikesCount": 4,
+  "attachedTrailBikeIds": [
+    "did:collective:hw:beta-fleet:trail-emtb-11",
+    "did:collective:hw:beta-fleet:trail-emtb-12",
+    "did:collective:hw:beta-fleet:trail-mtb-15",
+    "did:collective:hw:beta-fleet:trail-mtb-16"
+  ],
+  "passengerCount": 4,
+  "childSeatsRequired": 1,
+  "leaseDurationS": 259200,
+  "odometerAllowanceMeters": 350000,
+  "roamPrivacyMode": "ROAM_FREE_ZERO_GPS_TELEMETRY_R0",
+  "faradayGnssSwitchState": "PHYSICALLY_OPEN_CIRCUIT",
+  "gpsTrackingHardwareInstalled": false,
+  "trunkStorageCapacityCm3": 420000,
+  "storageVolumeCm3": 210000,
+  "vehiclePayloadCapacityMg": 180000000,
+  "transportMassMg": 52500000,
+  "crossScenarioExcursionMontage": {
+    "type": "ConvivialExcursionMontageV50",
+    "montageId": "urn:montage:fin-de-semaine-laurentides-velo-camping-2026-044",
+    "scenarioAlphaCampingGearLease": {
+      "targetNodeDid": "did:collective:node:alpha-tool-lib:montreal-psc-crib-01",
+      "linkedIntentType": "ToolCustodyLeaseIntent",
+      "leasedItemsSummary": "Tente 4 places imperméable, 4 matelas isolants grand froid, lanterne solaire, trousse vélo",
+      "storageVolumeCm3": 145000,
+      "transportMassMg": 24500000
+    },
+    "scenarioGammaTrailProvisionsCrate": {
+      "targetNodeDid": "did:collective:node:gamma-hearth:tiohtiake-psc-01",
+      "linkedIntentType": "TrailProvisionPackIntent",
+      "provisionsSummary": "Caisse de vivres 3 jours (pains français, soupe aux pois déshydratée, sirop d'érable) + bidon inox 15 L",
+      "storageVolumeCm3": 65000,
+      "transportMassMg": 28000000
+    },
+    "scenarioEtaAndZetaBackcountryClearance": {
+      "targetNodeDid": "did:collective:node:eta-coppice:laurentides-reserve-01",
+      "offlineTopographicVectorMapCid": "urn:cid:bafybeilaurentidestrailmapofflinev50",
+      "unlinkableCampgroundClearanceToken": "urn:bbs:camp:laurentides-zone-c-zero-id-9182",
+      "fireSafetyStovePolicy": "ENCLOSED_SOLAR_OR_ETHANOL_CAMP_STOVE_ONLY"
+    }
+  }
+}
+```
+
+### 3.6 `NeighborhoodWifiMeshAndCooperativeIspIntent` (`SharedBackhaulAndSqmQosLeaseV50` — Maillage de ruelle `OpenWRT`, `CAKE <= 5 ms`, `ISDE` / `QIX`)
+
+```json
+{
+  "@context": "urn:cid:bafkreibeta33contextv50",
+  "id": "urn:uuid:8b22c301-5520-4d8a-9c02-000000000208",
+  "type": "NeighborhoodWifiMeshAndCooperativeIspIntent",
+  "intertieNodeDid": "did:collective:node:beta-artery-intertie:montreal-lachine-bus-01",
+  "peeredScenarioZeroStorageAndComputeNodeDid": "did:collective:node:zero-forge:tiohtiake-01",
+  "cooperativeIspRegulatoryStage": "STAGE_2_LICENSE_EXEMPT_COMMUNITY_WISP_ISDE_CANADA_CNR210_CRTC",
+  "pooledUpstreamWanLinksCount": 3,
+  "aggregateSymmetricBandwidthMbps": 3000,
+  "sqmCakeMaxBufferbloatLatencyDeltaMs": 4,
+  "neighborhoodInternetCostReductionBp": 8650,
+  "localContentAddressedLanCacheHitRatioBp": 6400,
+  "vlanCrossLeakagePacketsCount": 0,
+  "ispDeepPacketInspectionBlinded": true,
+  "dataTransferForScenarioZeroEnabled": true,
+  "sharedBackhaulAndSqmQosLease": {
+    "type": "SharedBackhaulAndSqmQosLeaseV50",
+    "leaseId": "urn:lease:beta:neighborhood-wifi-mesh-sqm-montreal-01",
+    "connectedHouseholdsCountNp": 24,
+    "rooftopMeshProtocol": "OPENWRT_BATMAN_ADV_80211S_WIFI6E_AND_60GHZ_80211AY",
+    "activeQueueManagementDiscipline": "CAKE_TRIPLE_ISOLATE_DIFFSERV4_PER_HOST_FAIRNESS",
+    "unloadedBaseRttMs": 6,
+    "loaded99thPercentileRttMs": 10,
+    "internalSovereignCommonsVlan": 30,
+    "externalSharedInternetEgressDmzVlan": 40,
+    "r0GuestStreetSanctuaryWifiEnabled": true,
+    "multiHopWireguardAndDohEgressTunnelActive": true,
+    "qixMontrealPeeringTarget": "QIX_MONTREAL_EXCHANGE_STAGE3_READY",
+    "scenarioZeroContentAddressedLanCacheCapacityBytes": 16000000000000
+  }
+}
+```

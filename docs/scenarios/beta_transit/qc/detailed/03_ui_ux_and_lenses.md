@@ -1,0 +1,143 @@
+# Scénario Bêta — Module 03 : Interfaces, UX et Lentilles cognitives (Québec / *Tiohtià:ke*)
+
+> **Navigation :** [Sommaire détaillé](./README.md) · [Module 02 : Intents sémantiques](./02_semantic_intents.md) · [Module 04 : Gouvernance](./04_governance_models.md) · [Sommaire Bêta](../README.md)
+
+---
+
+## 1. Philosophie d'interface à double lentille : L'atelier de mécanique boréale contre le guidon hivernal
+
+Dans le **Scénario Bêta : Artères logistiques coopératives et mobilité de proximité**, l'interface usager ne suit jamais un tableau de bord unique ni une application de messagerie de livraison commerciale qui gamifie la vitesse par des chronomètres anxiogènes ou des tarifs dynamiques. L'architecture d'interface sépare hermétiquement deux contextes matériels et cognitifs, tous deux conformes à la *Charte de la langue française* (Loi 101) en français québécois authentique et aux exigences d'accessibilité **WCAG AAA** sans économie de l'attention :
+
+1. **La Lentille de l'Atelier et de la Chaîne de froid (*Atelier Bêta — Coopérative de mobilité*)** : Déployée dans la salle mécanique du hangar communautaire (ou sous un abri de ruelle verte chauffé par récupération thermique) sur écran e-ink haute résolution ou poste local `localhost` sans nuage externe. Elle suit l'état électrique réel de chaque triporteur électrique hivernal (résistance interne des cellules `LiFePO4` en micro-ohms `uOhm`, verrouillage de charge à froid `<= 273 150 mK`, préchauffage sodium-ion `-20 °C` / `253 150 mK`), les harmoniques acoustiques de roulements à billes en `ug_rms` avant qu'une roue ne saisisse dans le sel de voirie montréalais, le remplissage volumétrique `CVRP` des bacs Euro isothermes, ainsi que l'état des interrupteurs **Levier rouge** (`48V CC` / `380V CC` enterrés à `>= 1,5 m`) et de la pompe d'épuisement de crue printanière.
+2. **La Console de guidon de triporteur et la Lentille d'appétit de transport anonyme** : Déployée en mode « Zéro Attention » (*Zero-Attention Cockpit*) sur un afficheur e-ink transflectif monochrome monté sur le guidon du triporteur à pneus cloutés, ou sur une borne de ruelle / téléphone cellulaire de quartier via `NDEF` / `BLE`. Aucun historique GPS continu, aucune note en étoiles, aucun classement compétitif entre livreurs bénévoles : le guidon affiche uniquement l'objectif courant de la *corvée* de tournée laitière (*milk-run*), l'état thermique des bacs (`Gamma` chaud / froid, `Alpha` usiné), le prochain nœud `DTN` (*Sneakernet*), ou — dans le **Domaine C (Mobilité humaine)** — le quai d'embarquement accessible `STM`/`REM`/`exo` sans suivi de localisation matérielle.
+
+---
+
+## 2. Traduction locale des unités SI en périphérie (*Edge SI Localization*)
+
+Conformément au contrat canonique des couches 1 à 6, les unités impériales ou usuelles courantes au Canada/Québec ne pénètrent jamais dans les schémas `JSON-LD`, dans le calculateur `CVRP` en C++ entier 64 bits ni dans les trames `DTN` : elles sont converties instantanément à la frontière de l'afficheur (Couche 3/4) en micro-unités entières du Système international (`mg`, `uL/s`, `mK`, `uJ`, `um`, `cB`, `ms`, `bp`).
+
+| Entrée humaine locale (Québec / Amérique du Nord) | Conversion exacte vers l'entier SI 64 bits (Couche 1-6) | Libellé affiché dans la lentille `fr-CA` |
+| --- | --- | --- |
+| `"55 lb"` (masse brute max d'un bac Euro sur neige) | `24 947 580 mg` (`24 947 580` milligrammes) | `24 948 g (plafond bac neige)` |
+| `"15 gal/min"` (débit de pompe / ruisseau de ruelle) | `946 353 uL/s` (`946 353` microlitres/seconde) | `946 mL/s` |
+| `"38,0 °F"` (température cible lait / vaccins) | `276 483 mK` (`276 483` millikelvins) | `3,3 °C (chaîne froide validée)` |
+| `"2,5 kWh"` (réserve batterie triporteur / sodium-ion) | `9 000 000 000 000 uJ` (`9 000 000 J`) | `9 000 kJ` (`SoC 7 850 bp`) |
+| `"0,5 po"` (jeu horizontal marchepied / quai `STM`) | `12 700 um` (`12 700` micromètres) | `12 700 um` (`<= 15 000 um` conforme) |
+
+> [!IMPORTANT]
+> **Règle du thermomètre boréal :** Même si un bénévole règle une consigne en Fahrenheit ou en Celsius sur l'écran de saisie, le microcontrôleur interne (`PT100`) enregistre exclusivement des `mK` (`273 150 mK` = point de congélation de l'eau ; `248 150 mK` = `-25 °C`). La protection physique de la batterie `LiFePO4` interdit la charge dès que la cellule descend sous `273 150 mK`, basculant automatiquement sur le banc tampon sodium-ion opérationnel jusqu'à `253 150 mK` (`-20 °C`).
+
+---
+
+## 3. Maquettes filaires ASCII (*Wireframes* des consoles)
+
+### 3.1 Console de guidon du triporteur (`<beta-courier-handlebar-deck>`)
+
+Écran e-ink `4,2 po` haute luminance à quatre gros boutons tactiles manipulables avec des mitaines d'hiver (`>= 64x64 px`), consommation moyenne `12 mW` :
+
+```text
++----------------------------------------------------------------------+
+| [BETA-TRIPORTEUR-MTL-04]  SoC: 7 850 bp (>= 6 000 bp OK)   TEMP: -18C|
+| PNEUS CLOUTÉS: OK | BUS 48V CC | VERROUILLAGE CHARGE LiFePO4: ACTIF  |
+|----------------------------------------------------------------------|
+| VOLUME CVRP : [#########---] 120 540 / 153 600 cm3                   |
+| MASSE TOTALE: [########----]  70 650 /  90 000 g                     |
+|----------------------------------------------------------------------|
+| BAC #1 [GAMMA-CHAUD]  Soupe aux pois    336 400 mK (+63C)  OK [HTLC] |
+| BAC #2 [GAMMA-FROID]  Vaccins / Serre   276 150 mK ( +3C)  OK [HTLC] |
+| BAC #3 [ALPHA-BOIS]   Érable usiné       8 160 cm3 / 6 720 g    [OK] |
+| BAC #4 [ALPHA-COMP]   Pièces ruelle      3 600 cm3 / 2 150 g    [OK] |
+|----------------------------------------------------------------------|
+| PROCHAIN ARRÊT : Ruelle verte Rosemont-09 (780 m | 240 s est.)       |
+| RELAIS DTN     : 4 To NVMe [PRÊT] — 14 paquets Iota/Tau chiffrés     |
+|----------------------------------------------------------------------|
+| [ F1: NFC REMISE ] [ F2: ÉTAT FROID ] [ F3: PASSAGE PIÉTON ] [ F4: * ]|
++----------------------------------------------------------------------+
+```
+
+### 3.2 Panneau d'interconnexion Levier rouge et ruelle éponge (`<beta-red-lever-intertie-panel>`)
+
+Coffret mécanique de façade de hangar raccordé au conduit enterré (`>= 1,5 m`) `48V CC` / `380V CC` et au ruisseau / bassin éponge urbain :
+
+```text
++----------------------------------------------------------------------+
+| [INTERCONNEXION CONDUIT ENTERRÉ 48V/380V]  RUELLE VERTE ST-HENRI     |
+|----------------------------------------------------------------------|
+| RÉSEAU CC ENTERRÉ : ALIMENTÉ | SoC HANGAR : 6 800 bp (Plancher: 3000)|
+| DÉBIT RUISSEAU    : 125 000 mL/s (8 400 bp >= Plancher 8 000 bp OK) |
+| BASCULEMENT ÎLOT  : VERGLAS PRET | TEMPS LEVIER ROUGE : 4 ms (<5 ms) |
+|----------------------------------------------------------------------|
+| RÉSERVOIR TAMPON PLUIE / FONTE NEIGE : Autonomie gravitaire 72 h     |
+| ALARME ACOUSTIQUE LOTO : 0 d'énergie résiduelle — CNESST CSA Z460    |
+|----------------------------------------------------------------------|
+|  [ TIRER LEVIER ROUGE : COUPURE PHYSIQUE TOTALE < 5 ms (SANS CODE) ] |
++----------------------------------------------------------------------+
+```
+
+### 3.3 Lentille d'appétit de mobilité humaine et accessibilité (`<beta-passenger-mobility-lens>`)
+
+Console d'arrêt de quartier (*Totem de correspondance sans suivi*, zéro piste GPS) raccordée par diode unidirectionnelle aux flux `GTFS-RT` de la `STM`, du `REM` et d'`exo` :
+
+```text
++----------------------------------------------------------------------+
+| [TOTEM DE QUARTIER : montreal-lachine-hub-01]    TARIF : 0 BCC / 0CAD|
+| ÉQUIPEMENT SUIVI GPS : FALSE (Vérifié matériellement)                |
+|----------------------------------------------------------------------|
+| NAVETTE QUARTIER #B2 : Triporteur adapté basse marche                |
+|   Écart quai-plancher : 12 000 um (Seuil <= 15 000 um : CONFORME)    |
+|   Pente rampe hiver   :    800 bp (8 % <= 1 000 bp : CONFORME)       |
+|   Niveau sonore cab.  :  5 100 cB (51 dBA — Silencieux)              |
+|----------------------------------------------------------------------|
+| CORRESPONDANCES TRANSPORT COLLECTIF (Diode GTFS-RT lecture seule) :  |
+|   Metro Angrignon (STM)   : Départ dans +660 s (Marge +420 s : OK)   |
+|   Train Canal (exo / REM) : Départ dans +980 s (Ascenseur : ACTIF)   |
+|----------------------------------------------------------------------|
+| [ PRIORITÉ ACCESSIBILITÉ (MOTEUR/BRAILLE) ]  [ RÉSERVER SANS TRACE ] |
++----------------------------------------------------------------------+
+```
+
+### 3.4 Compositeur d'excursion hors-réseau (`<beta-roaming-montage-composer>`)
+
+Interface d'assemblage de caravane communautaire (par exemple, visite d'une ferme fiducie dans les Laurentides ou ravitaillement inter-quartiers sans trace) utilisant `ConvivialExcursionMontageV50` :
+
+```text
++----------------------------------------------------------------------+
+| [ASSEMBLAGE EXCURSION CONVIVIALE : Mont-Tremblant / Rivière Rouge]   |
+| DURÉE MAXIMALE : 259 200 s (72 h) | PORTÉE : 350 km | TARIF : 0 CAD  |
+| ANTENNE GNSS / CELLULAIRE : SECTIONNEUR FARADAY [CIRCUIT OUVERT]     |
+|----------------------------------------------------------------------|
+| ALLOCATION CUBIQUE & MASSIQUE :                                      |
+|   Volume embarqué : 210 000 / 420 000 cm3 (Bêta + Alpha + Gamma)     |
+|   Charge utile    :  52 500 / 180 000 g   (Pente neige max 1 400 bp) |
+|----------------------------------------------------------------------|
+| MONTAGES INCLUS : [X] Remorque Gamma  [X] Outils Alpha  [X] Soins Eta|
+|----------------------------------------------------------------------|
+| [ SCELLER EXCURSION HORS-LIGNE (NFC) ]  [ RETOUR HANGAR (AUTO-PURGE) ]|
++----------------------------------------------------------------------+
+```
+
+---
+
+## 4. Catalogue des composants Web (*WebComponents* locaux)
+
+Les lentilles de navigateur hors-ligne du Scénario Bêta sont bâties sur sept composants Web autonomes sans dépendance externe (`CDN` interdit, zéro télémétrie) :
+
+1. `<beta-artery-genesis-wizard>` : Assistant de mise en service d'une nouvelle artère logistique (Domaine A fret ou Domaine B énergie/eau). Valide la déclaration de non-commercialité (article 2313 C.c.Q. commodat / art. 2280 C.c.Q. dépôt gratuit), génère l'ancre topologique `FUS` (Fiducie d'utilité sociale, art. 1270 C.c.Q.) et enregistre la carte matérielle `Open-BMS` + `VESC`.
+2. `<beta-passenger-mobility-lens>` : Interface citoyenne d'appétit de déplacement (Domaine C). Permet d'émettre une requête `PassengerMobilityIntent` prioritaire (fauteuil roulant, poussette d'hiver, personne aînée) ou un partage sans suivi `SharedMobilityCustodyIntent`, en affichant en direct l'écart quai-marchepied en `um` et la marge `>= 420 s` vers le réseau `STM`/`REM`/`exo`.
+3. `<beta-roaming-montage-composer>` : Constructeur de voyages conviviaux multi-scénarios (`Beta` + `Alpha` + `Gamma` + `Eta`). Vérifie le verrouillage matériel du sectionneur Faraday GNSS (`PHYSICALLY_OPEN_CIRCUIT`) et calcule le bilan énergétique aller-retour à `-25 °C` (`248 150 mK`).
+4. `<beta-cvrp-volumetric-packer>` : Solveur interactif 3D d'empilage des bacs Euro isothermes en géométrie entière (`mm` et `mg`). Empêche la déformation de caisses chaudes (`Gamma` `>= 333 150 mK`) contre des charges froides (`<= 277 150 mK`) et équilibre le centre de gravité sur essieu avant-arrière en chaussée glacée.
+5. `<beta-no-transit-polygon-editor>` : Éditeur de polygones géographiques locaux (`geojson` entier en micro-degrés `uDeg`) permettant aux résidents d'une *ruelle verte*, d'une zone scolaire ou d'un territoire protégé de tracer une zone `No-Transit` opposable en `< 10 ms` par le contrôleur `VESC` du triporteur (avec dérogation d'urgence vitale `Chi`/`Upsilon`).
+6. `<beta-red-lever-intertie-panel>` : Tableau de supervision du conduit enterré partagé (`48V/380V`) et de l'écrêtage de crue pluviale ou de fonte des neiges. Affiche les seuils d'arrêt gravitaire (`8 000 bp` rivière / `3 000 bp` plancher batterie) et l'historique d'activation du Levier rouge mécanique.
+7. `<beta-fleet-harmonic-bms-monitor>` : Oscilloscope d'atelier de mécanique prédictive : surveille l'impédance des cellules `LiFePO4` / sodium-ion (`uOhm`), la température de chaque brin thermique (`mK`) et le spectre vibratoire des roulements de moyeu (`ug_rms`, alerte préventive à `1 400 000 ug_rms` avant rupture due au calcium routier).
+
+---
+
+## 5. Modalités matérielles sans écran et résilience hivernale
+
+L'accès aux artères Bêta n'exige jamais la possession d'un téléphone intelligent ni une connexion cellulaire commerciale :
+
+- **Levier rouge mécanique à coupure franche (`< 5 ms`) et afficheur e-ink `0 mW`** : Interrupteur rotatif cadenassable conforme `CNESST` / `CSA Z460` qui ouvre physiquement les contacteurs DC haute intensité entre la ruelle et le bâtiment en moins de `5 ms`. Une étiquette e-ink bistable conserve la lecture de l'état de consignation même si la batterie de l'immeuble est entièrement à sec (`0 mW` en maintien).
+- **Boîte de porche à double validation NFC (`ATECC608A + sonde PT100`)** : Coffre isolé fixé à l'entrée du triplex ou de la cuisine collective (`Scénario Gamma`). Le triporteur et le destinataire touchent successivement la pastille `NFC` pour régler le `HTLC` local uniquement si la sonde interne `PT100` atteste l'intervalle thermique (`[275 150, 277 150] mK` en froid ou `>= 333 150 mK` en chaud). En cas d'écart thermique ou de boîte entrouverte, le colis passe en quarantaine pour inspection (`Scénario Mu`).
+- **Boutons tactiles gros format pour mitaines (`>= 64x64 px`)** : Sur le guidon des triporteurs et sur les bornes extérieures, chaque commande critique (remise `NFC`, bascule `Mode Silencieux <= 12 km/h`, priorité accessibilité, frein de parcage) possède une touche physique à course longue scellée `IP67` contre la gadoue et le verglas.
+- **Totem d'abri en Braille avec batterie sodium-ion (`-20 °C`) et synthèse vocale locale `fr-CA`** : Aux coins des rues principales et aux sorties du réseau `STM`/`REM`, un potelet autonome alimenté par cellule sodium-ion résistante au gel (`-20 °C`) offre un bouton champignon de rappel de navette, une plaque Braille en relief conforme aux normes québécoises d'accessibilité universelle, ainsi qu'une sortie audio `Piper TTS` en français québécois clair sans connexion Internet.

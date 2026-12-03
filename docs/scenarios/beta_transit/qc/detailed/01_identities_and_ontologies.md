@@ -1,0 +1,332 @@
+# Module 01 : Identités sémantiques, ontologie d'empaquetage cargo et cycle ontologique en 6 étapes (`SCN-BETA-TRANSIT`)
+
+* **Scénario :** Scénario Bêta — Logistique des cinq artères, chaîne thermique et veto autonome `No-Transit` (`SCN-BETA-TRANSIT`)
+* **Index :** [detailed/README.md](./README.md) · [README principal (`fr-ca`)](../README.md)
+* **Spécification anglaise (`en-us`) :** [../../detailed/01_identities_and_ontologies.md](../../detailed/01_identities_and_ontologies.md)
+* **Édition Brésil & Lusophonie (`pt-br`) :** [../../bra/detailed/01_identities_and_ontologies.md](../../bra/detailed/01_identities_and_ontologies.md)
+
+---
+
+## 1. Identités cryptographiques et ancres de confiance dans les trois domaines
+
+Le Scénario Bêta sépare les identités d'infrastructure des dépôts, interconnexions et pôles passagers, les qualifications des opérateurs et les jetons anonymes d'usagers (`Loi 25`) afin de rendre la sécurité, l'accessibilité universelle, la chaîne thermique et la stabilité du micro-réseau vérifiables sans surveillance.
+
+| Classe d'identité | Format / Identifiant | Domaine lié et finalité cryptographique |
+| :--- | :--- | :--- |
+| **1. Domaine A (`BetaTransitDepotNode`)** | `did:collective:node:beta-transit-depot:<bassin>-<depot>` (`Ed25519` + `X25519` dans `col-kmsd`) | Signe les manifestes `CVRP` consolidés (`etaRouteBp >= 6000`), les bordereaux du quai `VLAN 40`, les préimages `HTLC` en 2 phases et les **certificats de rétrofit Open-BMS / VESC Stade II** (`ProofOfStewardshipRetrofitRecordV50`). |
+| **2. Domaine B (`BetaArteryIntertieNode`)** | `did:collective:node:beta-artery-intertie:<bassin>-<bus>` (`Ed25519` + automate DIN `VLAN 20`) | Signe les échanges `48V`/`380V` enterrés (`>= 1,5 m`), les cascades d'eau et *ruelles bleues-vertes* (`72 h`), les attestations matérielles `>= 8 000 bp` en rivière, les tables `LoRa 915 MHz` (`ISDE`) / `DTN` et les baux QoS `CAKE` du maillage Wi-Fi 6E/7 & `60 GHz` (`SharedBackhaulAndSqmQosLeaseV50`). |
+| **3. Domaine C (`BetaPassengerMobilityNode`)** | `did:collective:node:beta-passenger-mobility:<bassin>-<pole>` (`Ed25519` + clé de totem tactile Braille/e-ink) | Signe les horaires des navettes agenouillables et traversiers solaires, les autorisations anonymes de cohorte, la diode `VLAN 40` `GTFS-RT` (`STM` / `REM` / `exo`) et les baux sans GPS de la flotte active (`SharedMobilityCustodyLeaseV50`). |
+| **4. Navette accessible, traversier, triporteur à pneus cloutés et bac Euro** | `did:collective:hw:beta-fleet:<vehicule-ou-bac>` (MCU `VESC`/`BMS` ouvert + capteur `ATECC608A`) | Atteste la hauteur d'embarquement (`<= 15 000 um`), la pente de rampe (`<= 833 bp`), le silence en cabine (`<= 5 500 cB`), l'absence de GPS, la tenue thermique hivernale (`[275 150, 277 150] mK` hors gel ou `>= 333 150 mK` chaud), la masse (`+- 5 000 mg`), les harmoniques (`ug_rms`) et le cache `DTN` `4 To`. |
+| **5. Chauffeur, pilote, coursier, mécanicien et opérateur réseau ($N_s$)** | `did:peer:4z...` + justificatifs `BBS+` du **Pilier II (`Scénario Kappa`)** | Prouve la compétence (`TIER_1_APPRENTICE_COURIER`, `TIER_2_SHUTTLE_DRIVER_AND_48V_STEWARD`, `TIER_3_HVDC_AND_BARGE_MASTER`) pour conduire navettes/triporteurs, réaliser des rétrofits BMS/VESC ou manœuvrer du `380V HVDC` ; ancre $V_i(t) = 1 + R_i(t)$. |
+| **6. Usager et ménage pair anonyme ($N_p$)** | Jeton de cohorte `BBS+` non corrélable (`AnonymousTransitAppetiteLeaseV50`) | Signale la demande d'embarquement entre grappes d'arrêts, emprunte des *bakfiets*/vélos/fauteuils sans GPS, partage l'énergie/eau et exerce le **veto spatial `No-Transit`**. |
+| **7. Laissez-passer de sanctuaire Chemin 4 (`R0_GUEST`)** | `urn:collective:ephemeral:beta-transit-sanctuary:<nonce-aveugle-24h>` (`AnonymousTransitSanctuaryPassV50`) | Délivré sans pièce d'identité, sans réputation ($R_i = 0$) et à tarif nul (`0 BCC` / `0 CAD`) à tout résident, aîné, personne handicapée, survivant en sortie sécuritaire `< 500 ms` (art. 1974.1 C.c.Q.) ou sinistré climatique (`Grand Verglas`). |
+
+---
+
+## 2. Qualifications du Pilier II et intégration par rétrofits Open-BMS / VESC (`Scénario Kappa`)
+
+1. **Niveau 0 — Voie verte, navette et boîte NFC (`TIER_0_OPEN_COMMONS`) :** Libre pour tous ($N_p$ et `R0_GUEST`).
+2. **Niveau 1 — Double clé apprenti et banc BMS / VESC Stade II (`TIER_1_APPRENTICE_TETHER`) :** Copilote de tournée `DTN` et conversion de vélos-cargos verrouillés CAN ou onduleurs vers des **BMS RISC-V ouverts (verrouillage `LiFePO4` `<= 0,0 °C` + cellules Sodium-ion `-20 °C`)**, contrôleurs `VESC` et accéléromètres MEMS de moyeu (`ProofOfStewardshipRetrofitRecordV50` octroyant `+250 bp` à `+500 bp` depuis `R_i(0) = 0`).
+3. **Niveau 2 — Coursier autonome et gardien `48V` / eau (`TIER_2_SOLO_COURIER_STEWARD`) :** Conduite de triporteurs articulés (`<= 180 000 000 mg`), remises `HTLC` et équilibrage `48V CC` / marais filtrants.
+4. **Niveau 3 — Pilote de navette/traversier, monteur `380V HVDC` et commissaire hydrologique (`TIER_3_MASTER_ARTERY_STEWARD`) :** Protection `CSA C22` / `IEEE 1547` et vérification matérielle du seuil de rivière `>= 8 000 bp`.
+
+---
+
+## 3. Ontologie d'empaquetage cargo (`CargoManifestLotV50`), mobilité Domaine C et maillage Artère 5
+
+1. **Continuité volumétrique et massique (`Alpha` + `Gamma` + `Mu`) :**
+   * Classes : `ALPHA_RAW_FEEDSTOCK`, `ALPHA_DEVELOPED_INTERMEDIATE` (pièces de bois pré-coupées), `ALPHA_FINISHED_COMPOSITE_ARTIFACT`, `GAMMA_PERISHABLE_COLD_CHAIN` (`[275 150, 277 150] mK` protégé contre le gel hivernal `-25 °C`), `GAMMA_HOT_TIFFIN_HOLD` (`>= 333 150 mK`), `MU_CIRCULAR_BACKHAUL`.
+   * Contenants normalisés : `BACKPACK_COURIER_5KG` (`<= 25 000 cm³` / `5 000 000 mg`), `CARGO_BIKE_EURO_TOTE_45KG` (`600 x 400 x 320 mm` = `76 800 cm³` / `45 000 000 mg`), `ARTICULATED_TRIKE_TRAILER_180KG` (`<= 600 000 cm³` / `180 000 000 mg`).
+2. **Mobilité des personnes Domaine C (`PassengerMobilityIntent`, `SharedMobilityCustodyLeaseV50`, `VehicleCustodyLeaseIntent`) :**
+   * **Accessibilité universelle :** `stepFreeBoardingHeightUm <= 15000`, `wheelchairRampSlopeBp <= 833` (`1:12`), `sensoryCalmCabinAcousticCb <= 5500`, `fareBccCharged == 0`, et **priorité dès 1 passager** (`accessibilityPriorityOverride == true`).
+   * **Absence matérielle de GPS :** `gpsTrackingHardwareInstalled == false` sur vélos/fauteuils empruntés, et `roamPrivacyMode == "ROAM_FREE_ZERO_GPS_TELEMETRY_R0"` + `faradayGnssSwitchState == "PHYSICALLY_OPEN_CIRCUIT"` pour l'évasion libre (`ConvivialExcursionMontageV50`).
+3. **Artère 5 — Maillage Wi-Fi 6E/7 & `60 GHz` et pont FSI coopératif (`NeighborhoodWifiMeshAndCooperativeIspIntent`) :**
+   * Réduction de facture `>= 8 000 bp` (`80 %` sur `60–100 CAD/mois`), QoS `CAKE` (`sqmCakeMaxBufferbloatLatencyDeltaMs <= 5`), cache local `CID`, données en mouvement pour `Scénario Zero`, air-gap `VLAN 30`/`VLAN 40` (`vlanCrossLeakagePacketsCount == 0`), camouflage `WireGuard` + `DoH` (`ispDeepPacketInspectionBlinded == true`), et progression de stade conforme au cadre canadien **`ISDE Canada` / `CRTC` / `QIX`**.
+
+---
+
+## 4. Cycle ontologique en 6 étapes (`SCN-BETA-TRANSIT`)
+
+```mermaid
+flowchart TD
+    S1["Étape 1 : Émergence vernaculaire dans G_dialect^(k)<br/>('navette pour le REM à 08 h 15', '55 lb en caisse Euro', '38,0 F')"]
+    S2["Étape 2 : Foncteur SI à la bordure et liaison QUDT / SHACL<br/>(rampSlopeBp <= 833, storageVolumeCm3, transportMassMg, mK, mW, instreamFlowBp >= 8000)"]
+    S3["Étape 3 : Frontière @vocab: null, Cascade L4 & Canari hivernal Oasis 10 000 ticks (-25 C)<br/>(Niveau 1 répartition Euro-totes, Niveau 2 relais traversier/chenillettes)"]
+    S4["Étape 4 : Ratification guilde V_i(t) = 1 + R_i(t) & Veto spatial No-Transit<br/>(Context_CID hors-ligne épinglé aux 3 Bibliothèques souveraines)"]
+    S5["Étape 5 : Compilation horaires / CVRP / automates BMS & Équilibre dormant<br/>(Dérive ascendante : Arrêt dur Niveau 3 -> Diff sémantique C6)"]
+    S6["Étape 6 : Sélection thermodynamique stigmérgique & Aliasing @context<br/>(Fiabilité thermique hivernale + MTBF actualisent collective:thermodynamicProof)"]
+
+    S1 --> S2 --> S3 --> S4 --> S5 --> S6
+    S5 -- "Arrêt dur Niveau 3 (Tempête de verglas / Crue)" --> S2
+    S6 -- "Télémétrie terrain et usure des moyeux" --> S1
+```
+
+---
+
+## 5. Paquet JSON-LD `@context` hors-ligne et formes W3C `SHACL` (`SCN-BETA-TRANSIT`)
+
+### 5.1 Paquet `@context` hors-ligne (`urn:cid:bafkreibeta33contextv50`)
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "collective": "https://schema.collective.org/v5/",
+    "beta": "https://schema.collective.org/v5/beta/",
+    "alpha": "https://schema.collective.org/v5/alpha/",
+    "qudt": "http://qudt.org/schema/qudt/",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "id": "@id",
+    "type": "@type",
+    "BetaTransitDepotNode": "beta:BetaTransitDepotNode",
+    "BetaArteryIntertieNode": "beta:BetaArteryIntertieNode",
+    "BetaPassengerMobilityNode": "beta:BetaPassengerMobilityNode",
+    "CargoManifestLotV50": "beta:CargoManifestLotV50",
+    "AccessibleShuttleEnvelopeV50": "beta:AccessibleShuttleEnvelopeV50",
+    "SharedMobilityCustodyLeaseV50": "beta:SharedMobilityCustodyLeaseV50",
+    "NoTransitPolygonV50": "beta:NoTransitPolygonV50",
+    "AnonymousTransitSanctuaryPassV50": "beta:AnonymousTransitSanctuaryPassV50",
+    "ProofOfStewardshipRetrofitRecordV50": "alpha:ProofOfStewardshipRetrofitRecordV50",
+    "NodeGenesisIntent": "collective:NodeGenesisIntent",
+    "NodeEvolutionIntent": "collective:NodeEvolutionIntent",
+    "NodeDecommissionIntent": "collective:NodeDecommissionIntent",
+    "OntologyLifecycleIntent": "collective:OntologyLifecycleIntent",
+    "PassengerMobilityIntent": "beta:PassengerMobilityIntent",
+    "SharedMobilityCustodyIntent": "beta:SharedMobilityCustodyIntent",
+    "VehicleCustodyLeaseIntent": "beta:VehicleCustodyLeaseIntent",
+    "AutonomousRoamLeaseV50": "beta:AutonomousRoamLeaseV50",
+    "ConvivialExcursionMontageV50": "beta:ConvivialExcursionMontageV50",
+    "FreightCourierIntent": "beta:FreightCourierIntent",
+    "ExergyIntertieIntent": "beta:ExergyIntertieIntent",
+    "HydroTransferIntent": "beta:HydroTransferIntent",
+    "NeighborhoodWifiMeshAndCooperativeIspIntent": "beta:NeighborhoodWifiMeshAndCooperativeIspIntent",
+    "SharedBackhaulAndSqmQosLeaseV50": "beta:SharedBackhaulAndSqmQosLeaseV50",
+    "NoTransitPolygonAmendment": "beta:NoTransitPolygonAmendment",
+    "cooperativeIspRegulatoryStage": { "@id": "beta:cooperativeIspRegulatoryStage", "@type": "xsd:string" },
+    "pooledUpstreamWanLinksCount": { "@id": "beta:pooledUpstreamWanLinksCount", "@type": "xsd:long" },
+    "aggregateSymmetricBandwidthMbps": { "@id": "beta:aggregateSymmetricBandwidthMbps", "@type": "xsd:long" },
+    "sqmCakeMaxBufferbloatLatencyDeltaMs": { "@id": "beta:sqmCakeMaxBufferbloatLatencyDeltaMs", "@type": "xsd:long" },
+    "neighborhoodInternetCostReductionBp": { "@id": "beta:neighborhoodInternetCostReductionBp", "@type": "xsd:long" },
+    "localContentAddressedLanCacheHitRatioBp": { "@id": "beta:localContentAddressedLanCacheHitRatioBp", "@type": "xsd:long" },
+    "vlanCrossLeakagePacketsCount": { "@id": "beta:vlanCrossLeakagePacketsCount", "@type": "xsd:long" },
+    "ispDeepPacketInspectionBlinded": { "@id": "beta:ispDeepPacketInspectionBlinded", "@type": "xsd:boolean" },
+    "dataTransferForScenarioZeroEnabled": { "@id": "beta:dataTransferForScenarioZeroEnabled", "@type": "xsd:boolean" },
+    "roamVehicleClass": { "@id": "beta:roamVehicleClass", "@type": "xsd:string" },
+    "modularAttachmentClass": { "@id": "beta:modularAttachmentClass", "@type": "xsd:string" },
+    "attachedActiveBikesCount": { "@id": "beta:attachedActiveBikesCount", "@type": "xsd:long" },
+    "leaseDurationS": { "@id": "beta:leaseDurationS", "@type": "xsd:long" },
+    "odometerAllowanceMeters": { "@id": "beta:odometerAllowanceMeters", "@type": "xsd:long" },
+    "roamPrivacyMode": { "@id": "beta:roamPrivacyMode", "@type": "xsd:string" },
+    "faradayGnssSwitchState": { "@id": "beta:faradayGnssSwitchState", "@type": "xsd:string" },
+    "passengerCount": { "@id": "beta:passengerCount", "@type": "xsd:long" },
+    "wheelchairBaysRequired": { "@id": "beta:wheelchairBaysRequired", "@type": "xsd:long" },
+    "childSeatsRequired": { "@id": "beta:childSeatsRequired", "@type": "xsd:long" },
+    "bicycleRackSlotsRequired": { "@id": "beta:bicycleRackSlotsRequired", "@type": "xsd:long" },
+    "stepFreeBoardingHeightUm": { "@id": "beta:stepFreeBoardingHeightUm", "@type": "xsd:long" },
+    "wheelchairRampSlopeBp": { "@id": "beta:wheelchairRampSlopeBp", "@type": "xsd:long" },
+    "sensoryCalmCabinAcousticCb": { "@id": "beta:sensoryCalmCabinAcousticCb", "@type": "xsd:long" },
+    "accessibilityPriorityOverride": { "@id": "beta:accessibilityPriorityOverride", "@type": "xsd:boolean" },
+    "gpsTrackingHardwareInstalled": { "@id": "beta:gpsTrackingHardwareInstalled", "@type": "xsd:boolean" },
+    "fareBccCharged": { "@id": "beta:fareBccCharged", "@type": "xsd:long" },
+    "cargoMaturityClass": { "@id": "beta:cargoMaturityClass", "@type": "xsd:string" },
+    "storageVolumeCm3": { "@id": "alpha:storageVolumeCm3", "@type": "xsd:long" },
+    "transportMassMg": { "@id": "alpha:transportMassMg", "@type": "xsd:long" },
+    "boundingBoxXUm": { "@id": "alpha:boundingBoxXUm", "@type": "xsd:long" },
+    "boundingBoxYUm": { "@id": "alpha:boundingBoxYUm", "@type": "xsd:long" },
+    "boundingBoxZUm": { "@id": "alpha:boundingBoxZUm", "@type": "xsd:long" },
+    "transitContainerClass": { "@id": "alpha:transitContainerClass", "@type": "xsd:string" },
+    "etaRouteLoadFactorBp": { "@id": "beta:etaRouteLoadFactorBp", "@type": "xsd:long" },
+    "thermalWindowMinMk": { "@id": "beta:thermalWindowMinMk", "@type": "xsd:long" },
+    "thermalWindowMaxMk": { "@id": "beta:thermalWindowMaxMk", "@type": "xsd:long" },
+    "instreamFlowPreservedBp": { "@id": "beta:instreamFlowPreservedBp", "@type": "xsd:long" },
+    "householdSurvivalSocFloorBp": { "@id": "beta:householdSurvivalSocFloorBp", "@type": "xsd:long" },
+    "redLeverDisconnectLatencyMs": { "@id": "beta:redLeverDisconnectLatencyMs", "@type": "xsd:long" },
+    "piggybackedDtnBytes": { "@id": "beta:piggybackedDtnBytes", "@type": "xsd:long" }
+  }
+}
+```
+
+### 5.2 Formes de validation W3C `SHACL` (`beta_transit_shapes.ttl`)
+
+```turtle
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix beta: <https://schema.collective.org/v5/beta/> .
+@prefix alpha: <https://schema.collective.org/v5/alpha/> .
+@prefix collective: <https://schema.collective.org/v5/> .
+
+beta:PassengerMobilityIntentShape a sh:NodeShape ;
+    sh:targetClass beta:PassengerMobilityIntent ;
+    sh:closed true ;
+    sh:ignoredProperties ( <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ) ;
+    sh:property [
+        sh:path beta:passengerCount ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
+        sh:maxInclusive 60 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path beta:stepFreeBoardingHeightUm ;
+        sh:datatype xsd:long ;
+        sh:maxInclusive 15000 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Les navettes Domaine C doivent garantir un seuil d'embarquement sans marche <= 15 000 um."
+    ] ;
+    sh:property [
+        sh:path beta:wheelchairRampSlopeBp ;
+        sh:datatype xsd:long ;
+        sh:maxInclusive 833 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "La pente de rampe fauteuil roulant doit demeurer <= 833 bp (1:12)."
+    ] ;
+    sh:property [
+        sh:path beta:sensoryCalmCabinAcousticCb ;
+        sh:datatype xsd:long ;
+        sh:maxInclusive 5500 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path beta:fareBccCharged ;
+        sh:hasValue 0 ;
+        sh:datatype xsd:long ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "La mobilité civique et Chemin 4 dans le commun est strictement gratuite (0 BCC)."
+    ] .
+
+beta:SharedMobilityCustodyLeaseShape a sh:NodeShape ;
+    sh:targetClass beta:SharedMobilityCustodyLeaseV50 ;
+    sh:closed true ;
+    sh:property [
+        sh:path beta:gpsTrackingHardwareInstalled ;
+        sh:hasValue false ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Les vélos, bakfiets et fauteuils partagés en Domaine C doivent physiquement omettre tout module GPS."
+    ] .
+
+beta:VehicleCustodyLeaseIntentShape a sh:NodeShape ;
+    sh:targetClass beta:VehicleCustodyLeaseIntent ;
+    sh:closed true ;
+    sh:ignoredProperties ( <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ) ;
+    sh:property [
+        sh:path beta:roamPrivacyMode ;
+        sh:hasValue "ROAM_FREE_ZERO_GPS_TELEMETRY_R0" ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path beta:faradayGnssSwitchState ;
+        sh:hasValue "PHYSICALLY_OPEN_CIRCUIT" ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] .
+
+beta:FreightCourierIntentShape a sh:NodeShape ;
+    sh:targetClass beta:FreightCourierIntent ;
+    sh:closed true ;
+    sh:ignoredProperties ( <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ) ;
+    sh:property [
+        sh:path beta:etaRouteLoadFactorBp ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 6000 ;
+        sh:maxInclusive 10000 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path alpha:storageVolumeCm3 ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
+        sh:maxInclusive 600000 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path alpha:transportMassMg ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
+        sh:maxInclusive 180000000 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] .
+
+beta:HydroTransferIntentShape a sh:NodeShape ;
+    sh:targetClass beta:HydroTransferIntent ;
+    sh:closed true ;
+    sh:property [
+        sh:path beta:instreamFlowPreservedBp ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 8000 ;
+        sh:maxInclusive 10000 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Plancher écologique constitutionnel : le débit naturel préservé en rivière doit être >= 8 000 bp (80 %)."
+    ] .
+
+beta:ExergyIntertieIntentShape a sh:NodeShape ;
+    sh:targetClass beta:ExergyIntertieIntent ;
+    sh:closed true ;
+    sh:property [
+        sh:path beta:householdSurvivalSocFloorBp ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 3000 ;
+        sh:maxInclusive 10000 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path beta:redLeverDisconnectLatencyMs ;
+        sh:datatype xsd:long ;
+        sh:maxInclusive 5 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] .
+
+beta:NeighborhoodWifiMeshAndCooperativeIspIntentShape a sh:NodeShape ;
+    sh:targetClass beta:NeighborhoodWifiMeshAndCooperativeIspIntent ;
+    sh:closed true ;
+    sh:ignoredProperties ( <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ) ;
+    sh:property [
+        sh:path beta:sqmCakeMaxBufferbloatLatencyDeltaMs ;
+        sh:datatype xsd:long ;
+        sh:maxInclusive 5 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path beta:neighborhoodInternetCostReductionBp ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 8000 ;
+        sh:maxInclusive 10000 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path beta:vlanCrossLeakagePacketsCount ;
+        sh:hasValue 0 ;
+        sh:datatype xsd:long ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path beta:ispDeepPacketInspectionBlinded ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path beta:dataTransferForScenarioZeroEnabled ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] .
+```

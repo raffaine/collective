@@ -310,6 +310,8 @@
         const scEN = api.getAsset('mythos', 'system_call', 'en-us');
         const scPT = api.getAsset('mythos', 'system_call', 'pt-br');
         const ftEN = api.getAsset('mythos', 'fault_tolerance', 'en-us');
+        const ftPT = api.getAsset('mythos', 'fault_tolerance', 'pt-br');
+        const vol2Actions = document.getElementById('vol2-actions');
 
         if (locCode === 'pt-br') {
             genesisBadge.innerHTML = '&#9654; ORIGEM 6 CAPS (ÁUDIO EN) &bull; 19:07';
@@ -322,7 +324,12 @@
                 <a href="${api.resolve(scEN.pdf)}" class="btn" style="flex: 1 1 100%; text-align: center; font-size: 0.75rem;">Original EN-US PDF</a>
             `;
 
-            vol2Status.innerHTML = '> STATUS: ORIGINAL_EN_LIVE (TRADUÇÃO_PT-BR_FILA_SWARM)<br>> ACTION: LER_MANUSCRITO_EN';
+            vol2Status.innerHTML = '> STATUS: PUBLICADO_SAO_PAULO (PT-BR LIVE)<br>> ACTION: BAIXAR_TOLERANCIA_A_FALHAS';
+            vol2Actions.innerHTML = `
+                <a href="${api.resolve(ftPT.pdf)}" class="btn btn-primary" style="flex: 1 1 46%; text-align: center;">&#127463;&#127479; PDF (PT-BR)</a>
+                <a href="${api.resolve(ftPT.epub)}" class="btn btn-primary" style="flex: 1 1 46%; text-align: center;">&#127463;&#127479; EPUB (PT-BR)</a>
+                <a href="${api.resolve(ftEN.pdf)}" class="btn" style="flex: 1 1 100%; text-align: center; font-size: 0.75rem;">Original EN-US PDF</a>
+            `;
         } else if (locCode === 'fr-ca') {
             genesisBadge.innerHTML = '&#9654; ORIGINE 6 CH (AUDIO EN) &bull; 19:07';
             genesisStatus.innerHTML = '> STATUT : EN_US_LIVE (ADAPTATION MONTRÉAL EN PRÉPARATION)<br>> FORMAT : 145_PLANS + 54_PAGES_BD (19:07)';
@@ -335,6 +342,11 @@
             `;
 
             vol2Status.innerHTML = '> STATUT : ORIGINAL_EN_LIVE (ADAPTATION_FR-CA_EN_ATTENTE)<br>> ACTION : TELECHARGER_MANUSCRIT_EN';
+            vol2Actions.innerHTML = `
+                <a href="${api.resolve(ftEN.pdf)}" class="btn btn-primary" style="flex: 1 1 46%; text-align: center;">PDF Original (EN)</a>
+                <a href="${api.resolve(ftEN.epub)}" class="btn" style="flex: 1 1 46%; text-align: center;">EPUB (EN)</a>
+                <a href="${api.resolve(ftPT.pdf)}" class="btn" style="flex: 1 1 100%; text-align: center; font-size: 0.75rem;">&#127463;&#127479; Edição Brasil PDF (PT-BR)</a>
+            `;
         } else {
             genesisBadge.innerHTML = '&#9654; COMPLETE 6-CH CUT &bull; 19:07';
             genesisStatus.innerHTML = '> STATUS: COMPLETE_6_CHAPTER_ORIGIN_LIVE<br>> FORMAT: 145_VOICED_SHOTS + 54_COMIC_PAGES (19:07)';
@@ -346,14 +358,13 @@
                 <a href="${api.resolve(scPT.pdf)}" class="btn" style="flex: 1 1 100%; text-align: center; font-size: 0.75rem;">&#127463;&#127479; Edição Brasil PDF (PT-BR)</a>
             `;
 
-            vol2Status.innerHTML = '> STATUS: FIRST_MANUSCRIPT_COMPLETE<br>> ACTION: DOWNLOAD_PROTOCOLS';
+            vol2Status.innerHTML = '> STATUS: FIRST_MANUSCRIPT_COMPLETE (EN-US &amp; PT-BR LIVE)<br>> ACTION: DOWNLOAD_PROTOCOLS';
+            vol2Actions.innerHTML = `
+                <a href="${api.resolve(ftEN.pdf)}" class="btn btn-primary" style="flex: 1; text-align: center;">PDF (EN)</a>
+                <a href="${api.resolve(ftEN.epub)}" class="btn" style="flex: 1; text-align: center;">EPUB (EN)</a>
+                <a href="${api.resolve(ftPT.pdf)}" class="btn" style="flex: 1 1 100%; text-align: center; font-size: 0.75rem;">&#127463;&#127479; Edição Brasil PDF (PT-BR)</a>
+            `;
         }
-
-        const vol2Actions = document.getElementById('vol2-actions');
-        vol2Actions.innerHTML = `
-            <a href="${api.resolve(ftEN.pdf)}" class="btn" style="flex: 1; text-align: center;">PDF (EN)</a>
-            <a href="${api.resolve(ftEN.epub)}" class="btn" style="flex: 1; text-align: center;">EPUB (EN)</a>
-        `;
 
         const archEntry = api.getAsset('monographs', 'book_collective', locCode);
         const archEN = api.getAsset('monographs', 'book_collective', 'en-us');

@@ -1,0 +1,87 @@
+# Module 05 : Flux BPMN 2.0 exécutables, jurisprudence acoustique à deux vitesses et montages trans-scénarios — Scénario Lambda (`SCN-LAMBDA-CULTURE`)
+
+* **Scénario :** Scénario Lambda — Communs culturels, acoustiques, sports conviviaux et STIAM enracinés dans le territoire (`SCN-LAMBDA-CULTURE`)
+* **Index détaillé principal :** [./README.md](./README.md)
+* **Version anglaise :** [../../detailed/05_bpmn_workflows.md](../../detailed/05_bpmn_workflows.md)
+* **Édition Brésil (PT-BR) :** [../../bra/detailed/05_bpmn_workflows.md](../../bra/detailed/05_bpmn_workflows.md)
+
+---
+
+## 1. Flux opérationnel des Domaines A et B, loquet non médiatisé et machine d'états de préemption acoustique à deux vitesses
+
+Le diagramme ci-dessous spécifie l'exécution couplée du **Domaine A (`LambdaUnmediatedAcousticSalonAndStudioNode`)** et du **Domaine B (`LambdaLuthieryFineArtsAndInstrumentLibraryNode`)**, garantissant l'intimité physique non médiatisée de la salle, le consentement NFC à $100\,\%$ pour la station DAW, la Jurisprudence acoustique à deux vitesses (`4 200 cB` bail de silence de studio vs `8 200 cB` préemption de voie rapide par aspirateur d'urgence sur bris de conduite en gel) et la luthieria boréale sans `CITES` ($\le 800\,\mathrm{bp}$) :
+
+```mermaid
+stateDiagram-v2
+    [*] --> LoquetLaitonCircuitOuvert
+    state "Domaine A : LambdaUnmediatedAcousticSalonAndStudioNode" as DomainA {
+        LoquetLaitonCircuitOuvert: Interrupteur couteau en laiton CIRCUIT OUVERT\n(interiorAudioVideoBusOpenCircuit == true ; 0 mV aux micros et cameras)
+        BoucleLanternePerimetre: Capteurs SPL bande limitee surveillent bordure (< 550 cB jour / < 380 cB nuit / < 650 cBC aviaire)\nAllument lanterne ambree a >= 9 000 bp (90 pour cent plafond) et signent AcousticComplianceAttestation
+        SeanceEnregistrementConsentie: 100 % des musiciens touchent cle NFC (StudioRecordingOptInIntent)\nActiver bail silence studio 4 200 cB et fermer contacteur vers DAW Scenario Zero
+        PreemptionAspirateurVoieRapide: Verrouillage inondation L2 (priority: 999, < 1 ms) ! Preempter 4 200 cB pour aspirateur 8 200 cB\nCrediter prise interrompue et decompiler Diff semantique voie lente si faux positif
+        LoquetLaitonCircuitOuvert --> BoucleLanternePerimetre: Veillee / Salon / Concert non mediatise
+        LoquetLaitonCircuitOuvert --> SeanceEnregistrementConsentie: Cosignature NFC 100 % des interpretes
+        SeanceEnregistrementConsentie --> PreemptionAspirateurVoieRapide: Bris de conduite d'eau en gel voisin
+        PreemptionAspirateurVoieRapide --> SeanceEnregistrementConsentie: Urgence levee / Consensus double capteur ratifie
+    }
+
+    state "Domaine B : LambdaLuthieryFineArtsAndInstrumentLibraryNode" as DomainB {
+        PorteBoisEtPigments: Verifier bois d'harmonie solaire Scenario Eta (tonewoodMoistureMaxBp <= 800 bp)\n100 % sans CITES (citesEndangeredSpeciesFreeVerified == true) et 0 mg Cd/Pb
+        CncEtAccordChladni: Degrossissage CNC Scenario Alfa + Reglage acoustique Chladni a la main (mHz)\n+ Accastillage bronze Scenario Theta + Gomme-laque et huile lin Scenario Nu
+        DotationInstrumentotheque: Consigner storageVolumeCm3 et transportMassMg\nVerser a l'instrumentotheque de quartier et aux navettes de tournee
+        PorteBoisEtPigments --> CncEtAccordChladni
+        CncEtAccordChladni --> DotationInstrumentotheque
+    }
+```
+
+---
+
+## 2. Cascade d'adaptation BPMN de Couche 4 à trois niveaux (vérifiée sur 10 000 ticks Oasis)
+
+Lorsque des variations environnementales ou événements de frontière surviennent durant l'exécution dans `LambdaUnmediatedAcousticSalonAndStudioNode` ou `LambdaLuthieryFineArtsAndInstrumentLibraryNode`, `col-curationd` applique la **Cascade d'adaptation BPMN de Couche 4 à 3 niveaux** :
+
+| Niveau de cascade | Condition déclenchante dans le Scénario Lambda | Comportement déterministe d'adaptation en Couche 4 |
+| :--- | :--- | :--- |
+| **Niveau 1 : Mise à l'échelle automatique des paramètres SI** | Une inversion thermique de soirée d'hiver ou une brise augmente la propagation sonore extérieure vers les cours résidentielles ou les corridors aviaires du `Scénario Eta` (`perimeterMeasuredCb >= 495 cB`, soit $90\,\%$ de $550\,\mathrm{cB}$). | Allume progressivement la lanterne ambrée sans écran sur scène (`stageAmberLanternWarningTriggered = true`) et atténue de `300 cB` ($3,0\,\mathrm{dB}$) les filtres graves (`cBC`) de sonorisation afin que les musiciens ajustent leur jeu naturellement sans interrompre le morceau. |
+| **Niveau 2 : Substitution gouvernée de macro-sous-processus** | Une gaine mécanique voisine déclenche une alarme d'inondation par bris de conduite en gel durant un bail actif de silence à `4 200 cB`, ou une bille de bois d'harmonie atteint `860 bp` ($8,6\,\%$) d'humidité lors de semaines humides. | Substitue un macro-sous-processus BPMN pré-ratifié : (a) exécute la **Préemption de voie rapide Couche 2 (`priority: 999`)**, interrompant le bail de silence de `4 200 cB` pour l'aspirateur d'urgence de `8 200 cB`, émettant un crédit de reprise interrompue et prolongeant la fenêtre du studio ; (b) achemine la bille à `860 bp` (`storageVolumeCm3`, `transportMassMg`) vers l'enceinte d'acclimatation déshumidifiée jusqu'à `tonewoodMoistureMaxBp <= 800`. |
+| **Niveau 3 : Blocage strict constitutionnel de vraie contrainte** | Tentative d'alimenter les microphones intérieurs sans cosignature NFC de $100\,\%$ des interprètes (`ERR_UNCONSENTED_RECORDING_BLOCKED`), de créer un palmarès individuel d'artistes/athlètes, d'activer des paris sportifs ou de journaliser les graphes de goûts ou biométries en $R_0$ (`ERR_ATTENTION_OR_BETTING_ARENA_BANNED`), de verrouiller le chant/peinture/soccer amical derrière des accréditations (`ERR_CONVIVIAL_PARTICIPATION_WALL_BLOCKED`), de poser du gazon synthétique à `PFAS` ou caoutchouc (`ERR_SYNTHETIC_TURF_MICROPLASTIC_VETO`), d'introduire du bois menacé `CITES` (`ERR_CITES_SPECIES_PROHIBITED`) ou des pigments au `Cd`/`Pb` (`ERR_TOXIC_PIGMENT_VETO`). | **Blocage dur immédiat.** Le contacteur audio reste physiquement en circuit ouvert, les charges de classement parasocial et de paris sont rejetées à la porte `SHACL`, et l'admission des matériaux d'atelier/terrain se verrouille jusqu'à conformité vérifiée. |
+
+---
+
+## 3. Orchestrations BPMN des montages trans-scénarios
+
+### 3.1 Montage 1 : `BioregionalTonewoodToLuthieryAndInstrumentLibraryMontageV50` (Domaine B bois boréal `Eta` + bronze `Theta` + pigments `Nu` $\to$ CNC `Alfa` $\to$ Luthieria `Lambda` et instrumentothèque partagée)
+
+```mermaid
+flowchart TD
+    EtaEtTheta["Scenario Eta (eta_coppice) Epinette rouge/blanche et erable solaire/torrefie (<= 800 bp, 100 % sans CITES)\n+ Scenario Theta (theta_foundry) Cloches/chevilles bronze + Scenario Nu (nu_fashion) Pigments 0 mg Cd/Pb et lin"]
+    CncAlfa["Scenario Alfa (alpha_fabrication)\nDegrossissage CNC de precision manches, touches et tables d'harmonie"]
+    LuthieriaLambda["Scenario Lambda Domaine B (LambdaLuthieryFineArtsAndInstrumentLibraryNode)\nReglage acoustique Chladni a la main (mHz) + Gomme-laque et huile de lin (storageVolumeCm3, transportMassMg)"]
+    BiblioEtJeunesse["Instrumentotheque partagee du quartier + Cercles musicaux jeunesse Delta/Iota/Kappa et apprentissage luthieria"]
+
+    EtaEtTheta --> CncAlfa --> LuthieriaLambda --> BiblioEtJeunesse
+```
+
+### 3.2 Montage 2 : `UnmediatedSalonToOptInDawAndAlexandriaPressMontageV50` (Domaine A salon non médiatisé $\to$ DAW multipiste consenti `Zero` $\to$ Recueils sur papier de chiffons 300 ans `Iota` $\to$ Tournée `Beta`)
+
+```mermaid
+flowchart TD
+    SalonNonMediatise["Scenario Lambda Domaine A (LambdaUnmediatedAcousticSalonAndStudioNode)\nRepetition acoustique non mediatisee (Couteau laiton OUVERT) + Lanterne ambree (< 550 cB / < 380 cB / < 650 cBC)"]
+    ConsentementEtBail["Cosignature NFC 100 % interpretes (StudioRecordingOptInIntent) sous bail silence 4 200 cB\n(Protege par preemption voie rapide 8 200 cB et Diff semantique voie lente)"]
+    ZeroEtIota["Scenario Zero (zero_software) Mastering multipiste DAW libre\n+ Scenario Iota (iota_epistemic) CID audio Alexandrie et recueils papier de chiffons cousus Smyth 300 ans"]
+    TourneeBeta["Scenario Beta (beta_transit)\nNavettes electriques sur le Saint-Laurent transportent ensembles et recueils entre noeuds freres"]
+
+    SalonNonMediatise --> ConsentementEtBail --> ZeroEtIota --> TourneeBeta
+```
+
+---
+
+## 4. Flux BPMN du cycle de vie autopoïétique du nœud (`NodeGenesisIntent` $\to$ `NodeEvolutionIntent` $\to$ `NodeDecommissionIntent`)
+
+```mermaid
+flowchart LR
+    G["NodeGenesisIntent\nVoie A : LOCAL_MESH_SEED (Trois Bibliotheques Souveraines)\nVoie B : LEGACY_BEACON_BOOTSTRAP (Centre culturel OBNL / Studio HTML5 -> Boitier DIN)\n+ Sanctuaire Voie 4 R0_GUEST veillee acoustique ouverte et pret d'instrument des tick 0"]
+    E["NodeEvolutionIntent\nEchelle (Delta N_s, Delta N_p) + Aptitude 5 piliers F_node dans [0, 10 000 bp]\n+ Liberation Zero-Stat Stade I -> II -> III (Canari Oasis 10 000 ticks)"]
+    D["NodeDecommissionIntent (Fermeture propre en 6 portails)\n1. Sync partitions/audio >= 3 noeuds | 2. 0 log audio non consenti\n3. Dotation instruments/bois | 4. Export BBS+ | 5. L3=0 | 6. KMS < 100 ms"]
+    G --> E --> D
+```

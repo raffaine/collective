@@ -1,0 +1,95 @@
+# Module 05 : Flux exécutables BPMN 2.0 — Cycle de vie, Pactes choisis & Sortie sécuritaire `< 500 ms` (`SCN-OMICRON-KIN`)
+
+* **Scénario :** Scénario Omicron — Pactes de parenté choisie, Sanctuaire intime & Sortie sécuritaire unilatérale `< 500 ms` (`SCN-OMICRON-KIN`, Montréal / Québec `fr-ca`)
+* **Index parent :** [qc/detailed/README.md](./README.md) · [README principal (fr-ca)](../README.md)
+
+---
+
+## 1. Flux 1 : Cycle de vie autopoïétique du nœud (`OmicronAutopoieticLifecycleProcess`)
+
+Orchestre la **Genèse (`NodeGenesisIntent`)**, l'**Évolution à 3 axes (`NodeEvolutionIntent`)** et le **Déclassement propre en 6 portes (`NodeDecommissionIntent`)** sur les deux domaines couplés (`OmicronKinshipCovenantNode` + `OmicronSafeHarborRefugeNode`).
+
+```mermaid
+flowchart TD
+    Start(["Déclencheur de genèse :<br/>Voie A (LOCAL_MESH_SEED) ou<br/>Voie B (LEGACY_BEACON_BOOTSTRAP)"])
+    P1["1. Amorçage cryptographique & souverain<br/>Émettre did:collective:node:omicron-kinship-covenant & omicron-safeharbor-refuge<br/>Figer @context hors ligne urn:cid:bafkreiomicron33contextqc50"]
+    P2["2. Vérification réserve refuge & anti-moralisme<br/>Lier >= 500 bp (5 %) de suites refuges Zeta chauffées à -25 C<br/>Imposer moralisticOverreachPermitted == false & exitConsentQuorumRequired == 1"]
+    P3["3. Liaison des pairs & activation Voie 4 R0_GUEST<br/>Lier Zeta, Xi, Delta, Gamma, Beta, Psi, Phi, Omega, Chi, Sigma<br/>Activer AnonymousSafeHarborRefugePassV50 (0 BCC, 0 CAD)"]
+    Active["EXPLOITATION COUPLÉE ACTIVE<br/>Domaine A : Pactes N-aires & Armure ricardienne C.c.Q.<br/>Domaine B : Sortie sécuritaire < 500 ms & Partition sans commérage"]
+    EvoGate{"Évolution trimestrielle ou<br/>Rétrofit serrure Stade II ?"}
+    Evo["Exécuter NodeEvolutionIntent<br/>Canari Oasis 10 000 ticks (Couche 1b, 0x01)<br/>Rétrofits RISC-V ATECC608A & Sectionneurs R1 (D_t -> 0 bp)"]
+    DecomGate{"Déclassement ou<br/>CELLULAR_NODE_MERGER ?"}
+    G1["Portes 1 & 2 : Relais refuges non propagés & zones No-Transit<br/>Migrer SovereignKinshipCovenants & anneaux Delta vers nœud pair"]
+    G3["Portes 3-6 : Transporter effets R0 (storageVolumeCm3, transportMassMg) via Beta<br/>Purger tables de rupture, vérifier B_baseline & zéroïser clés (< 100 ms)"]
+    End(["Déclassé / Fusionné proprement sans exposition de survivante"])
+
+    Start --> P1 --> P2 --> P3 --> Active
+    Active --> EvoGate
+    EvoGate -- "Oui" --> Evo --> Active
+    EvoGate -- "Non" --> DecomGate
+    DecomGate -- "Non" --> Active
+    DecomGate -- "Oui" --> G1 --> G3 --> End
+```
+
+---
+
+## 2. Flux 2 : Cérémonie de pacte `N`-aire, Armure ricardienne & Montage foyer 5 scénarios (`OmicronKinshipCovenantMontageProcess`)
+
+Compile une cosignature NFC solennelle (`SovereignKinshipCovenant` / `KinshipHearthAndLifecycleMontageV50`) en actes exécutoires québécois (`RicardianKinshipLegalArmorV50`) et en graphe opérationnel sur 5 scénarios :
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant Kin as N Adultes consentants (ou Adulte solo N=1)
+    participant OmicronA as Domaine A : OmicronKinshipCovenantNode
+    participant ZetaXi as Scénario Zeta / Xi (Logement & Kigumi)
+    participant Delta as Scénario Delta (Enfance & Jeunesse)
+    participant Gamma as Scénario Gamma (Foyer nourricier)
+    participant PhiOmega as Scénario Phi / Omega (Aînés & Legs)
+
+    Kin->>OmicronA: 1. Revoir Lecture déterministe & effleurer N bagues NFC ensemble
+    OmicronA->>OmicronA: 2. Compiler RicardianKinshipLegalArmorV50 (Mandat 2166 C.c.Q., S-32.0001, 538-606 C.c.Q.)
+    OmicronA->>ZetaXi: 3. Unir/adapter cloisons Kigumi & planifier triporteur Beta (storageVolumeCm3, transportMassMg)
+    OmicronA->>Delta: 4. Mettre à jour anneau cueillette (OmicronKinPickupCapabilityV50) & libre passage Stade II
+    OmicronA->>Gamma: 5. Configurer bail d'appétit familial (AnonymousAppetiteLeaseV50)
+    OmicronA->>PhiOmega: 6. Lier mandats aînés & HeirloomSuccessionDesignation (712-730 C.c.Q.)
+```
+
+---
+
+## 3. Flux 3 : Sortie sécuritaire unilatérale `< 500 ms` & Montage protecteur en 6 scénarios (`OmicronSafeHarborSeveranceProcess`)
+
+Déclenché par un geste unilatéral unique (`SafeHarborSeveranceIntent`, `exitConsentQuorumRequired == 1`) ou une survivante externe Voie 4 (`AnonymousSafeHarborRefugePassV50`), exécutant `SafeHarborSeveranceMontageV50` en `< 500 ms` :
+
+```mermaid
+flowchart TD
+    Trigger(["Déclencheur unilatéral 1-effleurement (< 500 ms)<br/>Appareil personnel, Kiosque de vestibule ou Voie 4 R0_GUEST"])
+    Fork["Déploiement SafeHarborSeveranceMontageV50 (Zéro cosignature / Zéro médiation)"]
+    M1["1. Scénario Omicron (Domaine B CRDT)<br/>Créer partition non propagée (nonGossipedRefugePartition == true)<br/>Préserver 100 % du Plancher de base (10 000 bp / 0 BCC)"]
+    M2["2. Scénario Zeta (Réserve refuge >= 500 bp)<br/>Attribuer suite refuge privée (Local ou Laurentides/Estrie)<br/>Tourner clés ATECC608A en <= 380 ms (enfants + animaux admis)"]
+    M3["3. Scénario Delta (Protection des enfants)<br/>Révoquer sur-le-champ le jeton de cueillette de l'ex-partenaire<br/>Émettre AnonymousPerinatalSanctuaryPassV50 (0 BCC)"]
+    M4["4. Scénario Psi & Beta (Tampon & Récupération)<br/>Activer périmètre No-Transit 150 m (150 000 mm, art. 1974.1 C.c.Q.)<br/>Dépêcher triporteur d'hiver escorté (storageVolumeCm3, transportMassMg)"]
+    M5["5. Scénario Gamma, Nu & Sigma (Soutien & Paix)<br/>Livrer boîtes chaudes & literie bio au casier du refuge<br/>Activer Congé somatique à double gel (dot(R)_i = 0)"]
+    Safe(["Survivante, enfants & animaux abrités en < 500 ms en pleine autonomie"])
+
+    Trigger --> Fork
+    Fork --> M1 & M2 & M3 & M4 & M5
+    M1 & M2 & M3 & M4 & M5 --> Safe
+```
+
+### Fragment BPMN 2.0 exécutable (`OmicronSafeHarborSeveranceProcess`)
+```xml
+<bpmn:process id="OmicronSafeHarborSeveranceProcess" isExecutable="true">
+  <bpmn:startEvent id="Start_UnilateralSafeExit" name="SafeHarborSeveranceIntent ou Voie 4 AnonymousSafeHarborRefugePassV50 activé (exitConsentQuorumRequired == 1)"/>
+  <bpmn:parallelGateway id="Fork_6ScenarioSafeHarborMontage" name="Exécuter SafeHarborSeveranceMontageV50 en &lt;= 500 ms"/>
+
+  <bpmn:serviceTask id="Task_OmicronNonGossipedCrdt" name="Domaine B : Partition CRDT non propagée (nonGossipedRefugePartition == true) &amp; Plancher 10 000 bp"/>
+  <bpmn:serviceTask id="Task_ZetaRefugeAndLockRotate" name="Scénario Zeta : Attribuer suite refuge (&gt;= 500 bp) &amp; rotation ATECC608A (&lt;= 380 ms)"/>
+  <bpmn:serviceTask id="Task_DeltaRevokePickupAndProtectChild" name="Scénario Delta : Révoquer jeton cueillette ex-partenaire &amp; émettre AnonymousPerinatalSanctuaryPassV50"/>
+  <bpmn:serviceTask id="Task_PsiBetaGeofenceAndRetrieval" name="Scénario Psi &amp; Beta : Périmètre No-Transit 150 000 mm (art. 1974.1 C.c.Q.) &amp; escorte R0"/>
+  <bpmn:serviceTask id="Task_GammaNuSigmaSanctuary" name="Scénario Gamma, Nu &amp; Sigma : Repas/literie refuge &amp; Congé somatique à double gel"/>
+
+  <bpmn:parallelGateway id="Join_SafeHarborComplete" name="Montage de sortie sécuritaire achevé (&lt;= 500 ms)"/>
+  <bpmn:endEvent id="End_SafeHarborActive" name="Personne abritée en pleine autonomie avec zéro fuite de localisation"/>
+</bpmn:process>
+```

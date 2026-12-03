@@ -167,6 +167,7 @@ def validate_live_catalog_paths(registry: Dict[str, Any], errors: List[str]) -> 
     scenarios_dir = REPO_ROOT / "docs" / "scenarios"
     root_dirs = sorted(p for p in scenarios_dir.iterdir() if p.is_dir() and not p.name.startswith("_"))
     bra_dirs = sorted(p for p in scenarios_dir.glob("*/bra") if p.is_dir())
+    qc_dirs = sorted(p for p in scenarios_dir.glob("*/qc") if p.is_dir())
     oasis_cat = catalog.get("scenarios", {}).get("oasis_25", {})
     if oasis_cat.get("en-us", {}).get("count") != len(root_dirs):
         errors.append(
@@ -175,6 +176,10 @@ def validate_live_catalog_paths(registry: Dict[str, Any], errors: List[str]) -> 
     if oasis_cat.get("pt-br", {}).get("count") != len(bra_dirs):
         errors.append(
             f"oasis_25.pt-br.count={oasis_cat.get('pt-br', {}).get('count')} != disk bra/ count {len(bra_dirs)}"
+        )
+    if oasis_cat.get("fr-ca", {}).get("count") != len(qc_dirs):
+        errors.append(
+            f"oasis_25.fr-ca.count={oasis_cat.get('fr-ca', {}).get('count')} != disk qc/ count {len(qc_dirs)}"
         )
 
     horizons_dir = REPO_ROOT / "docs" / "horizons_scenarios"

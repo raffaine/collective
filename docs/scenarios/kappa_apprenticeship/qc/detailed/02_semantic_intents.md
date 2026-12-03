@@ -1,0 +1,248 @@
+# Module 02 : Intentions sémantiques, Charges JSON-LD & Cascade L4 en 3 niveaux (`SCN-KAPPA-APPRENTICE`)
+
+* **Scénario :** Scénario Kappa — Apprentissage polytechnique sans dette de guilde & Maîtrise non traçable (`SCN-KAPPA-APPRENTICE`, Montréal / Québec `fr-ca`)
+* **Index parent :** [qc/detailed/README.md](./README.md) · [README principal (fr-ca)](../README.md)
+
+---
+
+## 1. Catalogue canonique des intentions sémantiques (Cycle de vie + Opérations bido-domaine)
+
+Chaque intention du Scénario Kappa est canonisée via RDFC v1.0, validée contre W3C `SHACL` (`@vocab: null`, zéro flottant IEEE-754, unités SI entières 64 bits) et signée par `Ed25519` ou preuve sélective `BBS+`.
+
+### 1.1 `NodeGenesisIntent` (Genèse bido-domaine Apprentissage sans dette & Verrouillage sûr)
+Amorce un **Domaine A (`KappaApprenticeshipGuildNode`)** et un **Domaine B (`KappaSafetyInterlockAndCapstoneNode`)** dans une ruelle verte de Montréal ou une vallée laurentienne, avec **Voie 4 sanctuaire apprenant & curiosité jeunesse (`R0_GUEST`, `AnonymousLearnerCuriosityPassV50`)** active dès le tick zéro.
+
+```json
+{
+  "@context": "urn:cid:bafkreikappa33contextqc50",
+  "id": "urn:uuid:7a01a001-3300-4000-8000-000000000001",
+  "type": "NodeGenesisIntent",
+  "targetDomainNodes": [
+    "did:collective:node:kappa-apprenticeship-guild:tiohtiake-hochelaga-01",
+    "did:collective:node:kappa-safety-capstone:tiohtiake-hochelaga-01"
+  ],
+  "localBktMasteryBp": 9500,
+  "mentorTetherMaxDistanceMm": 2000,
+  "toolUnlockMaxLatencyMs": 50,
+  "capstonePanelSignatoriesCount": 3,
+  "omicronKinshipOverlapCount": 0,
+  "tuitionFeeBcc": 0,
+  "publicMistakeTelemetryPermitted": false
+}
+```
+
+### 1.2 `NodeEvolutionIntent` (Échelle, Aptitude `F_node` & Libération LOTO Stade II)
+Fait évoluer le nœud en **Échelle** (baies inter-guildes jeunesse et fédération des examinateurs), en **Aptitude** (`F_node = 9 710 bp`) et en **Réduction Couche 7** (`D_t : 2 600 bp -> 80 bp` grâce aux contacteurs RISC-V + `ATECC608A` `< 50 ms` et longes IEEE 802.15.4z `<= 2 000 mm`).
+
+```json
+{
+  "@context": "urn:cid:bafkreikappa33contextqc50",
+  "id": "urn:uuid:7a01a002-3300-4000-8000-000000000002",
+  "type": "NodeEvolutionIntent",
+  "targetDomainNodes": [
+    "did:collective:node:kappa-apprenticeship-guild:tiohtiake-hochelaga-01",
+    "did:collective:node:kappa-safety-capstone:tiohtiake-hochelaga-01"
+  ],
+  "localBktMasteryBp": 9500,
+  "mentorTetherMaxDistanceMm": 2000,
+  "toolUnlockMaxLatencyMs": 35,
+  "capstonePanelSignatoriesCount": 3,
+  "omicronKinshipOverlapCount": 0,
+  "tuitionFeeBcc": 0,
+  "publicMistakeTelemetryPermitted": false
+}
+```
+
+### 1.3 `NodeDecommissionIntent` (Fermeture propre en 6 portes ou `CELLULAR_NODE_MERGER`)
+Exécute une fusion d'atelier uniquement après remise des cohortes à des mentors `T4` pairs, exportation des preuves portables `BBS+` et dotation des étalons `CNRC` et lots de bois d'œuvre vers des ateliers pairs.
+
+```json
+{
+  "@context": "urn:cid:bafkreikappa33contextqc50",
+  "id": "urn:uuid:7a01a003-3300-4000-8000-000000000003",
+  "type": "NodeDecommissionIntent",
+  "targetDomainNodes": [
+    "did:collective:node:kappa-apprenticeship-guild:estrie-menuiserie-02"
+  ],
+  "tuitionFeeBcc": 0,
+  "publicMistakeTelemetryPermitted": false
+}
+```
+
+### 1.4 `OntologyLifecycleIntent` (Ratification Stade 4 de `PolymathicApprenticeshipMontageV50` & `CapstoneAndToolSovereigntyMontageV50`)
+Scelle le contexte hors ligne (`urn:cid:bafkreikappa33contextqc50`) après vérification canari Oasis de `10 000 ticks` (`Couche 1b`, `0x01`).
+
+```json
+{
+  "@context": "urn:cid:bafkreikappa33contextqc50",
+  "id": "urn:uuid:7a01a004-3300-4000-8000-000000000004",
+  "type": "OntologyLifecycleIntent",
+  "localBktMasteryBp": 9500,
+  "mentorTetherMaxDistanceMm": 2000,
+  "toolUnlockMaxLatencyMs": 50,
+  "capstonePanelSignatoriesCount": 3,
+  "omicronKinshipOverlapCount": 0,
+  "tuitionFeeBcc": 0,
+  "publicMistakeTelemetryPermitted": false
+}
+```
+
+---
+
+## 2. Intentions opérationnelles & montages des Domaines A & B
+
+### 2.1 `ApprenticeshipEnrollmentIntent` (Domaine A — Inscription sans dette & Montage 5 scénarios)
+Inscrit un apprenant, un jeune en Stade III (`ChildSovereigntyGraduationMontageV50`) ou un visiteur Voie 4 (`AnonymousLearnerCuriosityPassV50`), réservant les lots de bois d'œuvre (`storageVolumeCm3: 18500`, `transportMassMg: 14200000`) et activant le gel `Sigma` en congé de soin.
+
+```json
+{
+  "@context": "urn:cid:bafkreikappa33contextqc50",
+  "id": "urn:uuid:7a01a005-3300-4000-8000-000000000005",
+  "type": ["ApprenticeshipEnrollmentIntent", "PolymathicApprenticeshipMontageV50"],
+  "mentorTetherMaxDistanceMm": 2000,
+  "recencyWindowS": 15552000,
+  "tuitionFeeBcc": 0,
+  "publicMistakeTelemetryPermitted": false,
+  "storageVolumeCm3": 18500,
+  "transportMassMg": 14200000
+}
+```
+
+### 2.2 `SociologicalCapstoneAttestation` (Domaine B — Jury 3-sur-3 anti-népotisme & Montage d'artisans)
+Cosignée par `capstonePanelSignatoriesCount: 3` examinateurs indépendants (dont un aîné `T4_Emeritus_Sage` du `Scénario Phi`) sans lien `Omicron` (`omicronKinshipOverlapCount: 0`), validant `localBktMasteryBp: 9650` et l'assemblage *Kigumi* en merisier/érable (`storageVolumeCm3: 16200`, `transportMassMg: 12800000`).
+
+```json
+{
+  "@context": "urn:cid:bafkreikappa33contextqc50",
+  "id": "urn:uuid:7a01a006-3300-4000-8000-000000000006",
+  "type": ["SociologicalCapstoneAttestation", "CapstoneAndToolSovereigntyMontageV50", "ProofOfStewardshipRetrofitRecordV50"],
+  "localBktMasteryBp": 9650,
+  "capstonePanelSignatoriesCount": 3,
+  "omicronKinshipOverlapCount": 0,
+  "recencyWindowS": 15552000,
+  "tuitionFeeBcc": 0,
+  "publicMistakeTelemetryPermitted": false,
+  "r0CivilLicensePublicGraphExposureCount": 0,
+  "storageVolumeCm3": 16200,
+  "transportMassMg": 12800000
+}
+```
+
+### 2.3 `ZeroKnowledgeToolUnlockIntent` (Domaine B — Déverrouillage LOTO `BBS+ < 50 ms` & longe `<= 2 000 mm`)
+Présentée sur fraiseuse CNC (`Alpha`), four à induction (`Theta`) ou autoclave (`Chi`) en `toolUnlockMaxLatencyMs: 32` (`<= 50 ms`) avec longe `1450 mm` (`<= 2 000 mm`) sans aucun enregistrement du `DID` de l'opérateur.
+
+```json
+{
+  "@context": "urn:cid:bafkreikappa33contextqc50",
+  "id": "urn:uuid:7a01a007-3300-4000-8000-000000000007",
+  "type": "ZeroKnowledgeToolUnlockIntent",
+  "toolUnlockMaxLatencyMs": 32,
+  "mentorTetherMaxDistanceMm": 1450,
+  "publicMistakeTelemetryPermitted": false
+}
+```
+
+### 2.4 `MentorshipFellowshipOffer` (Domaine A — Bourse anti-martyrdom & Accueil Voie 4)
+Publiée dès que `Sigma`/`Pi` détecte une concentration de spécialiste `> 4 000 bp` (`40 %`), invitant membres et visiteurs `R0_GUEST` à `tuitionFeeBcc: 0`.
+
+```json
+{
+  "@context": "urn:cid:bafkreikappa33contextqc50",
+  "id": "urn:uuid:7a01a008-3300-4000-8000-000000000008",
+  "type": ["MentorshipFellowshipOffer", "AnonymousLearnerCuriosityPassV50"],
+  "localBktMasteryBp": 9500,
+  "tuitionFeeBcc": 0,
+  "publicMistakeTelemetryPermitted": false
+}
+```
+
+### 2.5 `StatutoryLicenseAndUnionComplianceProof` (Domaines A/B <-> Coffre privé `R_0` & Carapace commerciale `Epsilon`)
+Projetée sélectivement depuis le coffre privé `R_0` (`r0CivilLicensePublicGraphExposureCount: 0`) vers la coopérative `Scénario Epsilon` (RLRQ, c. C-67.2) uniquement pour un contrat externe volontaire (`OIQ`, `OAQ`, `CMQ`, `OIIQ`, `OSFQ`, `CCQ`, `RBQ`, cartes `CSN`/`FTQ`/`CSD`, `statutoryMinimumWageAndUnionFloorCompliant: true`), versant la rémunération vers le Fonds privé non-custodial en `R_0`.
+
+```json
+{
+  "@context": "urn:cid:bafkreikappa33contextqc50",
+  "id": "urn:uuid:7a01a009-3300-4000-8000-000000000009",
+  "type": ["StatutoryLicenseAndUnionComplianceProof", "R0StatutoryLicenseAndUnionVaultV50"],
+  "localBktMasteryBp": 9650,
+  "r0CivilLicensePublicGraphExposureCount": 0,
+  "statutoryMinimumWageAndUnionFloorCompliant": true,
+  "recencyWindowS": 15552000,
+  "tuitionFeeBcc": 0,
+  "publicMistakeTelemetryPermitted": false
+}
+```
+
+### 2.6 `ProvisionalL7ColdBootCapabilityIntent` (Secours d'amorçage à froid Couche 7 escompté)
+Utilisée **uniquement en repli** lors d'une pénurie locale vérifiée de mentors `T3`/`T4` (`coldBootLocalMentorShortageVerified: true`, `collectiveNativeTrustPreferredOverL7: true`), après réussite locale `Oasis >= 9 500 bp` (`localBktMasteryBp: 9550`), avec confiance plafonnée `5500 bp <= 6 000 bp`, escompte `4500 bp >= 4 000 bp`, `0 bp` de poids de vote, interdiction de signer seul un jury 3-sur-3 et expiration `90 jours` (`7 776 000 s`).
+
+```json
+{
+  "@context": "urn:cid:bafkreikappa33contextqc50",
+  "id": "urn:uuid:7a01a010-3300-4000-8000-000000000010",
+  "type": ["ProvisionalL7ColdBootCapabilityIntent", "ProvisionalL7KnowHowAttestationV50"],
+  "capabilityProvenanceClass": "PROVISIONAL_L7_COLD_BOOT",
+  "collectiveNativeTrustPreferredOverL7": true,
+  "coldBootLocalMentorShortageVerified": true,
+  "localBktMasteryBp": 9550,
+  "provisionalTrustConfidenceBp": 5500,
+  "l7EpistemicDiscountBp": 4500,
+  "legacyCredentialVotingBonusBp": 0,
+  "provisionalColdBootTtlS": 7776000,
+  "canMintMasterOrCapstoneSolo": false,
+  "r0CivilLicensePublicGraphExposureCount": 0,
+  "tuitionFeeBcc": 0,
+  "publicMistakeTelemetryPermitted": false
+}
+```
+
+### 2.7 `CollectiveEmpiricalTrustGraduationIntent` (Effacement du soupçon L7 par l'œuvre réelle ou les pairs)
+Efface définitivement l'escompte (`l7EpistemicDiscountBp: 0`, `provisionalTrustConfidenceBp: 10000`, `NATIVE_COLLECTIVE_VERIFIED`) après `>= 3` lots physiques sans faute (`realizedZeroFaultWorkBatchesCount: 4`, `layer2SafetyInterlockTripsCount: 0`) et/ou contreseing de `>= 2` gardiens non apparentés (`corroboratingCollectiveStewardsCount: 2`, `omicronKinshipOverlapCount: 0`).
+
+```json
+{
+  "@context": "urn:cid:bafkreikappa33contextqc50",
+  "id": "urn:uuid:7a01a011-3300-4000-8000-000000000011",
+  "type": "CollectiveEmpiricalTrustGraduationIntent",
+  "capabilityProvenanceClass": "NATIVE_COLLECTIVE_VERIFIED",
+  "graduationVerificationPath": "HYBRID_WORK_AND_PEER_CORROBORATION",
+  "provisionalTrustConfidenceBp": 10000,
+  "l7EpistemicDiscountBp": 0,
+  "realizedZeroFaultWorkBatchesCount": 4,
+  "layer2SafetyInterlockTripsCount": 0,
+  "corroboratingCollectiveStewardsCount": 2,
+  "omicronKinshipOverlapCount": 0,
+  "r0CivilLicensePublicGraphExposureCount": 0
+}
+```
+
+### 2.8 `AlmanacLivingNetworkSyncIntent` (`IotaKappaAlmanacToInnerEyeMontageV50` — Projection optionnelle en lecture seule)
+Synchronise `Scénario Iota` (`N >= 3`), `Scénario Kappa` (`BKT` privé `R_0`) et les corvées communautaires non coercitives `Sigma`/`Pi` dans *L'Almanach* (`/l6/almanac`) et projette en lecture seule vers *L'Œil Intérieur* (`/l6/tau/inner-eye`).
+
+```json
+{
+  "@context": "urn:cid:bafkreikappa33contextqc50",
+  "id": "urn:uuid:7a01a012-3300-4000-8000-000000000012",
+  "type": ["AlmanacLivingNetworkSyncIntent", "AlmanacEpistemicSkillLaborAssetV50"],
+  "montageType": "IotaKappaAlmanacToInnerEyeMontageV50",
+  "epistemicProtocolSyncBp": 9200,
+  "skillNetworkSyncBp": 9500,
+  "laborNetworkSyncBp": 8850,
+  "pendingIotaProtocolRevisionsCount": 2,
+  "antiMartyrdomFellowshipsOpenCount": 3,
+  "innerEyeProjectionReadOnlyVerified": true,
+  "zeroCoerciveLaborScoringVerified": true,
+  "publicMistakeTelemetryPermitted": false,
+  "r0PersonalLifeModelPublicExposureCount": 0
+}
+```
+
+---
+
+## 3. Cascade déterministe du solveur Couche 4 en 3 niveaux (`SCN-KAPPA-APPRENTICE`)
+
+| Niveau de cascade | Condition de déclenchement | Action déterministe du solveur L4 (Domaines A & B) |
+| :--- | :--- | :--- |
+| **Niveau 1 : Mise à l'échelle paramétrique automatique** | Alerte anti-martyrdom `Scénario Sigma` (`> 4 000 bp`) sur une compétence critique (ex. couplage micro-réseau `< 16 ms` ou pasteurisateur `Delta`), ou hausse d'inscriptions jeunesse. | Publie aussitôt `MentorshipFellowshipOffer`, réserve des heures d'atelier (`7 500 cB`) et lots de matière (`storageVolumeCm3`, `transportMassMg`), et groupe les novices `T1` par grappes de 2-sur-1 sous longe `<= 2 000 mm`. |
+| **Niveau 2 : Examinateur itinérant & repli escompté L7** | Candidat atteint `>= 9 500 bp`, mais les mentors locaux partagent un pacte `Omicron` ou font défaut sur un nœud isolé (`coldBootLocalMentorShortageVerified == true`). | Dépêche d'abord un aîné `Phi` ou artisan itinérant `Tau` Voie 3 des nœuds pairs `R_2/R_3` (`collectiveNativeTrustPreferredOverL7 == true`). Seulement en absence totale de pairs locaux, délivre un `ProvisionalL7KnowHowAttestationV50` escompté (`<= 6 000 bp`, `<= 90 j`, `0 bp` vote) en attente de graduation empirique. |
+| **Niveau 3 : Blocage dur de contrainte réelle & Diff sémantique L6** | 1. Longe `T1 > 2 000 mm`.<br/>2. Jury avec `omicronKinshipOverlapCount > 0` ou `BKT < 9 500 bp`.<br/>3. Fenêtre de fraîcheur expirée.<br/>4. Tentative d'imposer frais de scolarité (`> 0`) ou fuite des erreurs `R_0`. | **1. Arrêt matériel `< 10 ms` & Rejet validateur :** Coupe le contacteur `ARMED_SUPERVISED`, bloque le diplôme népotique ou redirige vers un rappel calme `Oasis` de 15 minutes.<br/>**2. Diff sémantique ascendant Couche 6 :** Affiche l'écart physique ou constitutionnel exact sur l'ardoise d'établi. |

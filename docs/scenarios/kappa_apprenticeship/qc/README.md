@@ -1,0 +1,159 @@
+# Scénario Kappa : Apprentissage polytechnique sans dette de guilde & Maîtrise non traçable (`SCN-KAPPA-APPRENTICE`)
+
+* **Identifiant :** `SCN-KAPPA-APPRENTICE`
+* **Onda horizontale :** Vague C (Soin, Parenté choisie, Apprentissage & Logement hors-marché)
+* **Version anglaise canonique (Seattle) :** [../README.md](../README.md) ([Suite détaillée EN](../detailed/README.md))
+* **Édition Brésil & Lusophonie (`pt-br`) :** [../bra/README.md](../bra/README.md) ([Suite détaillée PT-BR](../bra/detailed/README.md))
+* **Suite d'ingénierie autopoïétique détaillée (`v3.3`, Montréal / Québec `fr-ca`) :** [detailed/README.md](./detailed/README.md) ([01 Identités & Ontologies](./detailed/01_identities_and_ontologies.md) · [02 Intentions sémantiques](./detailed/02_semantic_intents.md) · [03 UI/UX & Lentilles](./detailed/03_ui_ux_and_lenses.md) · [04 Modèles de gouvernance](./detailed/04_governance_models.md) · [05 Flux BPMN](./detailed/05_bpmn_workflows.md) · [06 Fournisseurs Couche 7 & API](./detailed/06_layer7_providers_and_apis.md))
+* **Spécification pleine pile versionnée :** [../versions/v1_full_stack_spec.md](../versions/v1_full_stack_spec.md)
+* **Journal des décisions architecturales :** [../CHANGELOG.md](../CHANGELOG.md)
+
+---
+
+## 1. Portée visée & Vision du domaine (Montréal / Québec)
+
+Le Scénario Kappa régit **la manière dont les personnes acquièrent des savoir-faire manuels et techniques, maîtrisent des équipements comportant des risques physiques, se forment mutuellement et obtiennent des attestations vérifiables (`T1` à `T4`) dans chaque guilde du Collectif**. Tandis que le `Scénario Iota` cultive la recherche scientifique ouverte et la littératie fondamentale, le Scénario Kappa relie ce savoir à la **préparation somatique, psychomotrice et sécuritaire dans les mains humaines** — de l'ébénisterie en merisier du Québec et des rétrofits de micro-réseau `< 16 ms` jusqu'au triage clinique (`Chi`) et à la fonderie (`Theta`).
+
+Sa portée couvre :
+* **Apprentissages polytechniques sans dette :** Permettre à toute personne d'apprendre la menuiserie, l'usinage CNC (`Alpha`), les soins cliniques (`Chi`), la métallurgie (`Theta`), l'agroforesterie boréale (`Eta`) ou le génie logiciel (`Zero`) à coût nul (`0 BCC`, `0 CAD`) avec plein soutien matériel `B_baseline`.
+* **Suivi de maîtrise privé en `R_0` (`BKT` entier) :** Utilisation du traçage bayésien des connaissances en entiers 64 bits (`BKT`) strictement local afin que les erreurs, essais et rythmes d'apprentissage demeurent à `100 %` privés sur l'appareil de l'apprenant.
+* **Pratique supervisée par verrouillage matériel & déverrouillage d'outils `BBS+` non traçable :** Jumelage d'une longe de proximité BLE/UWB chiffrée (`<= 2 000 mm`) pendant la pratique encadrée et de preuves `BBS+` sans divulgation (`< 50 ms`) déverrouillant les machines sans jamais enregistrer l'identité de l'opérateur.
+* **Coffre privé `R_0` des permis réglementaires, ordres & cartes syndicales (`R0StatutoryLicenseAndUnionVaultV50` & `StatutoryLicenseAndUnionComplianceProof`) :** Fait le pont entre la maîtrise interne `T1`-`T4` et les exigences légales des services commerciaux Couche 7 (`Scénario Epsilon`). Au Québec, les ordres professionnels (`OIQ`, `OAQ`, `CMQ`, `OIIQ`, `OSFQ`, `Barreau`), la `CCQ`, la `RBQ`, les cartes syndicales (`CSN`/`FTQ`/`CSD`) et les dossiers de coopérative de travail (RLRQ, c. C-67.2) exigent des pièces statutaires précises. Le Scénario Kappa conserve ces titres **exclusivement dans l'enclave privée `R_0` du gardien (`r0CivilLicensePublicGraphExposureCount == 0`)** créée au `Scénario Tau`, suit les échéances de formation continue en privé et ne projette une **`StatutoryLicenseAndUnionComplianceProof`** sélective vers `Scénario Epsilon` que lorsque le gardien choisit de participer à un contrat externe (`statutoryMinimumWageAndUnionFloorCompliant == true`).
+* **Secours provisoire escompté par titre Couche 7 à l'amorçage à froid & graduation empirique (`ProvisionalL7ColdBootCapabilityIntent` & `CollectiveEmpiricalTrustGraduationIntent`) :** Résout le paradoxe d'amorçage lorsqu'un nouveau nœud isolé manque de mentors `T3`/`T4` sur place. Le Collectif privilégie explicitement la confiance humaine incarnée et la validation par les pairs (`10 000 bp`) sur les diplômes institutionnels : un permis Couche 7 issu du coffre privé `R_0` n'est accepté qu'à titre **provisoire, escompté et borné** (`provisionalTrustConfidenceBp <= 6000`, escompte épistémique `>= 4 000 bp`, `legacyCredentialVotingBonusBp == 0`, répétition de sécurité `Oasis` obligatoire `>= 9 500 bp` et expiration `<= 90 jours`). Ce soupçon épistémique s'efface définitivement — hissant le gardien au statut natif `10 000 bp` `NATIVE_COLLECTIVE_VERIFIED` (`D_cred -> 0 bp`) — dès l'accomplissement de **`>= 3` lots de travail physique sans incident** ou le **contreseing direct de `>= 2` gardiens non apparentés du Collectif**.
+
+---
+
+## 2. Le portrait actuel (Couche 7 — *Montréal Grise*) & ses failles structurelles
+
+Dans le marché éducatif et corporatif hérité (*Montréal Grise* — Couche 7), l'acquisition des savoir-faire subit quatre distorsions :
+
+1. **Endettement étudiant & inflation des parchemins :** Écoles privées et cursus spécialisés exigent des dizaines de milliers de dollars de droits de scolarité ou des frais d'accréditation, enfermant les jeunes avant même qu'ils ne touchent un tour à bois ou une paillasse.
+2. **Surveillance d'examen & anxiété de classement :** Tests à choix multiples classés sur courbe et télésurveillance par webcam punissent l'erreur précoce tout en étant incapables d'évaluer si quelqu'un sait stopper une scie en toute sécurité ou calibrer un pasteurisateur.
+3. **Hyperspécialisation en silo :** Le marché impose une étiquette professionnelle rigide à vie, décourageant la polymathie et laissant les quartiers vulnérables en cas de pénurie d'un spécialiste lors d'une panne hivernale.
+4. **Contingentement corporatiste & népotisme :** Cartels d'accréditation et passe-droits familiaux bloquent les apprenants motivés afin de maintenir une rareté salariale artificielle.
+
+---
+
+## 3. Horizon élargi des fonctionnalités
+
+Le Scénario Kappa remplace la dette scolaire et les examens de surveillance par six boucles conviviales :
+
+1. **Progression somatique à quatre niveaux (`T1` -> `T4`) :**
+   * *`T1_Supervised_Novice` :* A réussi la répétition des dangers dans **Oasis (`Couche 1b`)** ; autorisé à opérer en mode `ARMED_SUPERVISED` à l'intérieur d'une longe BLE/UWB chiffrée `<= 2 000 mm` (`2,0 m`) d'un mentor.
+   * *`T2_Autonomous_Practitioner` :* A atteint `>= 9 500 bp` (`95 %`) de maîtrise privée `BKT` et réussi un jury pratique ; autorisé au déverrouillage autonome sans surveillance (`ZeroKnowledgeToolUnlockIntent`).
+   * *`T3_Guild_Steward` :* Qualifié pour calibrer, réparer et signer les lots critiques (`Gamma`, `Chi`, `Theta`, `Delta` Holder).
+   * *`T4_Master_Mentor` (et `T4_Emeritus_Sage` dans le `Scénario Phi`) :* Qualifié pour tenir la longe des novices, rédiger les `GuildPreparednessSyllabus` et siéger aux jurys de maîtrise 3-sur-3.
+2. **Traçage bayésien `BKT` `100 %` privé en `R_0` :** À mesure que l'apprenti s'exerce dans **Oasis** et sur banc encadré, son cahier local met à jour `P(L_t)` en points de base 64 bits (`0..10 000 bp`). **Toutes les erreurs et reprises restent confinées à `R_0`** ; la guilde ne reçoit que le prédicat signé `P(L_t) >= 9500 bp`.
+3. **Attestation de maîtrise 3-sur-3 anti-népotisme (`SociologicalCapstoneAttestation`) :** Délivrer un titre `T2+` exige la cosignature NFC simultanée de trois examinateurs ne partageant **aucun lien de parenté `Scénario Omicron` (`omicronKinshipOverlapCount == 0`)** avec le candidat.
+4. **Verrous machines `BBS+` non traçables (`< 50 ms`) :** La carte du gardien présente une preuve aveuglée `BBS+` devant la scie (`Alpha`), le four (`Theta`) ou l'autoclave (`Chi`), enclenchant le contacteur en `< 50 ms` (conforme à la sûreté `CNESST / CSA Z460`) sans journaliser qui a utilisé quelle machine.
+5. **Rappels de fraîcheur & gel automatique en congé de soin (`Sigma`) :** Les habilitations critiques prévoient une courte répétition calme de 15 minutes dans **Oasis** après 6 mois d'inactivité (le décompte étant automatiquement gelé durant un congé `Scénario Sigma` ou cocon `Delta`).
+6. **Asymétrie épistémique pour l'amorçage Couche 7 (`PROVISIONAL_L7_COLD_BOOT` -> `NATIVE_COLLECTIVE_VERIFIED`) :** Les mentors natifs du Collectif priment toujours (`collectiveNativeTrustPreferredOverL7 == true`). Uniquement lors d'une pénurie locale avérée (`coldBootLocalMentorShortageVerified == true`), un permis québécois privé `R_0` (`CCQ`, `OIQ`, `OIIQ`, `RBQ`) peut amorcer un accès plafonné à `<= 6 000 bp` (`l7EpistemicDiscountBp >= 4 000 bp`, `0 bp` de poids de vote, `<= 90 jours`, répétition `Oasis >= 9 500 bp`), avant graduation définitive à `10 000 bp` par l'œuvre vérifiée ou les pairs.
+
+---
+
+## 4. La surface de la Couche 6 : Besoins, Intentions, Représentations sémantiques & Lentilles d'application
+
+### A. Besoins humains & Intentions canoniques
+* **`ApprenticeshipEnrollmentIntent` :** Inscription à un `GuildPreparednessSyllabus` et jumelage avec des mentors `T4`.
+* **`SociologicalCapstoneAttestation` :** Cosignature 3-sur-3 hors parenté certifiant sécurité physique, tolérances de métier et soin écologique à `>= 9 500 bp`.
+* **`ZeroKnowledgeToolUnlockIntent` :** Présentation d'une preuve `BBS+` non traçable devant un verrou Couche 2 en `< 50 ms`.
+* **`MentorshipFellowshipOffer` (avec `Sigma` / `Pi`) :** Bourses d'apprentissage prioritaires publiées dès qu'un spécialiste concentre `> 4 000 bp` de charge critique (alerte anti-martyrdom).
+* **`StatutoryLicenseAndUnionComplianceProof` :** Preuve sélective issue de `R0StatutoryLicenseAndUnionVaultV50` (`0` exposition publique) vers `Scénario Epsilon` lors d'un contrat commercial réglementé (`statutoryMinimumWageAndUnionFloorCompliant == true`).
+* **`ProvisionalL7ColdBootCapabilityIntent` & `CollectiveEmpiricalTrustGraduationIntent` :** Secours d'amorçage escompté et graduation vers la confiance native `10 000 bp`.
+* **`AlmanacLivingNetworkSyncIntent` (`LENS-KAPPA-IOTA-ALMANAC`, `IotaKappaAlmanacToInnerEyeMontageV50`) :** Relie les parcours `BKT` privés `Kappa`, les mises à jour empiriques `N >= 3` du `Scénario Iota` et les élans de corvée non coercitifs `Sigma`/`Pi`, avec projection optionnelle en lecture seule vers ***L'Œil Intérieur*** (`Scénario Tau`, zéro notation coercitive du travail).
+
+### B. Représentations sémantiques & Lectures déterministes (*Read-Backs*)
+* **Graphes déclaratifs `GuildPreparednessSyllabus` :** Relient théorie `Iota`, simulations d'échec `Oasis` (`0x01`) et heures d'établi encadrées.
+* **Lecture déterministe obligatoire du jury 3-sur-3 :** Confirme avant effleurement NFC : (1) `localBktMasteryBp >= 9500`, (2) zéro chevauchement `Omicron` entre examinateurs et candidat, et (3) classes d'outils et fenêtres de fraîcheur déverrouillées.
+
+### C. Constellation de lentilles d'application & Modalités sans écran
+
+| Lentille d'application / Modalité | Contexte cible & Portée RBAC | Expérience humaine & Atténuation de variété |
+| :--- | :--- | :--- |
+| **Cahier d'apprentissage `BKT` privé `R_0`** | Ardoise personnelle (`kappa:learner`, `r0:local_only`) | Suit l'évolution en ébénisterie, boulangerie, code ou botanique ; zéro note publique, zéro classement, zéro télémétrie des fautes. |
+| **Lentille de répétition des dangers `Oasis`** | Poste d'atelier / Tablette (`kappa:drill`) | Permet d'affronter sans risque blocage de tour, surpression d'autoclave ou démarrage noir `380 V` (`0x01`) avant de toucher l'énergie réelle. |
+| **Insigne de longe BLE mentor-apprenti** | Équipement de sécurité d'atelier (`tool:unlock`) | Balise matérielle sans écran : maintient la machine en `ARMED_SUPERVISED` tant que le mentor reste à `<= 2 000 mm` ; met la broche en arrêt doux dès qu'il s'éloigne. |
+| **Ardoise de jury 3-sur-3** | Établi de guilde (`gov:ratify`, `kappa:examiner`) | Affiche les tolérances métrologiques de la pièce d'épreuve et recueille les trois effleurements NFC simultanés. |
+| **`Almanac` (*L'Almanach vivant des savoirs, métiers & corvées* — `/l6/almanac`)** | Ardoise / Bureau d'étude (`kappa:learner`, `iota:researcher`, `r0:local_only`) | Unit protocoles répliqués `Iota`, parcours `BKT` privés `Kappa`, bourses anti-martyrdom et appels aux corvées `Sigma`/`Pi`, avec projection optionnelle en lecture seule dans *L'Œil Intérieur* (`Tau`). |
+
+---
+
+## 5. Gouvernance à travers les échelles humaines (`N = 1 -> N_s >= 1, N_p > 1 -> N_s > 1, N_p > 1`)
+
+La gouvernance Couche 5 repose sur la formule unifiée restreinte aux **Membres du nœud (`N_s`)** :
+
+$$V_i(t) = B + R_i(t) = 1 + R_i(t) \qquad \left(V_{i,\mathrm{bp}}(t) = 10\,000 + R_{i,\mathrm{bp}}(t)\right)$$
+
+Le Scénario Kappa incarne le **Pilier II constitutionnel (`collective:WorkCapabilityMatrix`, `D3`, `D7`)** : tout nouvel arrivant débute au Jour 0 avec `R_apprentice(0) = 0` mais jouit de l'égalité civique `V_apprentice(0) = 1` (`10 000 bp`), gagnant `R_i(t) > 0` par les tâches d'initiation `T0` puis par les rétrofits co-signés **Droit à la réparation Stade II** en `T1`.
+
+1. **Échelle solitaire (`N = 1 => N_s = 1 opérateur, N_p = 1 apprenant`) :** Cahier privé `R_0` + exercices `Oasis` à son rythme, et évaluation finale 3-sur-3 lors du passage d'artisans itinérants Voie 3 (`Tau`) ou d'une corvée inter-quartier de fin de semaine.
+2. **Mentor de noyau desservant un atelier de voisinage (`N_s = 1-3 mentors, N_p > 1 apprentis`) :** Supervision simultanée sécuritaire de `2 à 3` novices sous longe `<= 2 000 mm` ; le plafond de réputation du maître augmente **précisément lorsqu'il forme de nouveaux pairs `T2`/`T3`** (anti-rétention de savoir).
+3. **Guilde polycentrique & biorégion (`N_s > 1 mentors, N_p > 1 communauté & nœuds pairs`) :** Jurys 3-sur-3 sans népotisme et mobilité polymathique totale entre boulangerie (`Gamma`), lutherie (`Lambda`/`Alpha`) et botanique boréale (`Eta`/`Chi`) grâce au plancher `B_baseline = 10 000 bp`.
+
+---
+
+## 6. Gouverner l'interface avec la Couche 7 (Extractif transitoire vs purement défensif)
+
+| Mode d'interface | Objectif de gouvernance & Déclencheur | Contrôles constitutionnels & Clauses d'extinction |
+| :--- | :--- | :--- |
+| **1. Interface extractive / transitoire vers la Couche 7** | **A. Portabilité vers la `RAC`, `CCQ`, ordres professionnels & coffre `R_0` (`R0StatutoryLicenseAndUnionVaultV50`) :** Convertir des heures d'atelier en crédits reconnus (`RAC`, `CFP`, `Emploi-Québec`, `CCQ`, `OIQ`, `OIIQ`, `RBQ`) et garder cartes syndicales (`CSN`/`FTQ`/`CSD`) en coffre privé `R_0` (`0` exposition publique).<br>**B. Manuels & étalons `CNRC` :** Importer normes ou cales métrologiques.<br>**C. Secours provisoire escompté à l'amorçage à froid (`ProvisionalL7ColdBootCapabilityIntent`) :** Suppléer temporairement à l'absence de mentors locaux `T3`/`T4` (`<= 6 000 bp` vs `10 000 bp`). | • **Exportation unidirectionnelle & projection commerciale sélective (`StatutoryLicenseAndUnionComplianceProof`) :** Compilée uniquement à la demande du gardien pour `RAC` / contrat réglementé `Scénario Epsilon`.<br>• **Ingestions vers `Iota` :** Toute référence technique importée est versée aux communs Alexandrie.<br>• **Escompte épistémique & extinction (`CollectiveEmpiricalTrustGraduationIntent`) :** `0 bp` de bonus de vote, interdiction de signer seul un jury 3-sur-3, expiration `<= 90 jours`, retrait (`D_cred -> 0 bp`) après `>= 3` lots sans faute ou `>= 2` contreseings non apparentés. |
+| **2. Interface purement défensive face à la Couche 7** | **A. Démonstration sécurité `CNESST / CSA Z460` & assureurs :** Prouver que les ateliers respectent un cadenassage `LOTO` plus strict que l'industrie commerciale.<br>**B. Confidentialité des apprenants (`Camouflage sémantique banal`) :** Protéger courbes d'apprentissage et données d'usage contre tout registre externe. | • **Audit sans divulgation :** Démontre arrêt broche `< 10 ms` et verrouillage `BBS+ < 50 ms` sans nommer d'opérateur (`Loi 25 / CAI`).<br>• **Éducation populaire civile non marchande :** Encadrée comme entraide éducative bénévole (`art. 2186 C.c.Q.`, Charte québécoise `art. 3`, `0 CAD` de droits de scolarité). |
+
+---
+
+## 7. Philosophie autopoïétique du cycle de vie du nœud & des ontologies (Genèse, Évolution, Déclassement & Sens)
+
+Le Scénario Kappa régit **ses deux domaines couplés** — **Domaine A : Nœud de guilde d'apprentissage sans dette, cahier `BKT` `R_0` & simulateur `Oasis` (`KappaApprenticeshipGuildNode`)** et **Domaine B : Nœud de longe BLE `<= 2 000 mm`, jury 3-sur-3 & déverrouillage `BBS+ < 50 ms` (`KappaSafetyInterlockAndCapstoneNode`)** — selon quatre flux ([suite détaillée](./detailed/README.md)) :
+
+### 7.1 Genèse bido-domaine (`NodeGenesisIntent`)
+1. **Voie A — Ensemencement maillage (`LOCAL_MESH_SEED`) :** Depuis `VLAN 30`, instancie `GuildPreparednessSyllabus`, cahier `BKT` 64 bits (`>= 9 500 bp`), simulateur `Oasis`, banc d'intégration Stade II (`ProofOfStewardshipRetrofitRecordV50`), montage `PolymathicApprenticeshipMontageV50` (reliant Stade III jeunesse `Delta`/`Omicron`/`Tau`), longe UWB/BLE `<= 2 000 mm`, jury 3-sur-3 (`omicronKinshipOverlapCount == 0`) et contacteur `LOTO BBS+ < 50 ms`.
+2. **Voie B — Balise héritée (`LEGACY_BEACON_BOOTSTRAP`) :** Pour un atelier coopératif ou cercle d'éducation populaire montréalais, déploie cahier `BKT` local (`IndexedDB`) et exercices `Oasis` avant migration vers un boîtier DIN dès le premier **Rétrofit Stade II `OpenLOTO-50ms` + longe UWB/BLE**.
+3. **Voie 4 — Sanctuaire apprenant & curiosité jeunesse (`R0_GUEST`, `AnonymousLearnerCuriosityPassV50`) :** Accueil sans papier et sans frais (`tuitionFeeBcc == 0`, `0 CAD`) pour travailleurs déplacés ou jeunes curieux, ouvrant cours `Iota`, répétitions `Oasis`, bancs Stade II et repas chauds `Gamma`.
+
+### 7.2 Évolution à trois axes (`NodeEvolutionIntent`)
+Testée sur `10 000 ticks` dans **Oasis (`Couche 1b`, `0x01`)** :
+1. **Échelle (`Delta N_s, Delta N_p`) :** De l'établi solo (`N_s = 1`) à l'atelier de ruelle verte (`N_s = 2-8`) et aux communs polytechniques fédérés (`N_s = 20-200+` mentors sur 25 scénarios).
+2. **Aptitude (`F_node` dans `[0, 10 000 bp]`) :**
+   $$\mathcal{F}_{\mathrm{node}}(t) = \left\lfloor \frac{2500 \cdot S_{\mathrm{safety}} + 2500 \cdot S_{\mathrm{mastery}} + 2000 \cdot S_{\mathrm{anti\_martyr}} + 1500 \cdot S_{\mathrm{somatic}} + 1500 \cdot S_{\mathrm{sovereignty}}}{10000} \right\rfloor$$
+3. **Réduction `D_t -> 0 bp` & Libération Stades I->III :** Remplacement des LMS infonuagiques et télésurveillance par **`OpenLOTO-50ms` + longe IEEE 802.15.4z UWB/BLE Stade II** et **contrôleurs RISC-V + simulateurs `Oasis` hors ligne Stade III** (secourus en hiver par batteries Sodium-ion `-20 °C` et îlotage `< 16 ms`).
+
+### 7.3 Déclassement propre en six portes (`NodeDecommissionIntent`)
+1. **Porte 1 — Relais des cohortes actives vers mentors `T4` pairs (zéro abandon).**
+2. **Porte 2 — Exportation des preuves portables `BBS+` (`T1`-`T4`, `ProofOfStewardshipRetrofitRecordV50`, export `RAC` optionnel).**
+3. **Porte 3 — Dotation des établis, cales métrologiques (`CNRC`) et lots d'essai (`storageVolumeCm3`, `transportMassMg`) via `Beta`.**
+4. **Porte 4 — Archivage des syllabus et scénarios de panne vers la Bibliothèque `Iota`.**
+5. **Porte 5 — Règlement `BCC` à `0` (`tuitionFeeBcc == 0`) & libération du bail `7 500 cB` de la baie d'apprentissage.**
+6. **Porte 6 — Fermeture des API d'accréditation (`Phi_t = 0 CAD`) & mise à zéro `col-kmsd` en `< 100 ms`.**
+
+### 7.4 Cycle ontologique en 6 étapes (`OntologyLifecycleIntent`)
+1. **Stade 1 (`G_dialect^(k)`) :** Expression vernaculaire (« *apprentissage CNC 3 axes avec longe de 2 mètres* », « *déverrouiller le four après 95 % BKT et jury 3-sur-3 hors famille* »).
+2. **Stade 2 (Localisation SI & `SHACL`) :** `localBktMasteryBp: 9500`, `mentorTetherMaxDistanceMm: 2000`, `toolUnlockMaxLatencyMs: 50`, `capstonePanelSignatoriesCount: 3`, `omicronKinshipOverlapCount: 0`, `tuitionFeeBcc: 0`, `publicMistakeTelemetryPermitted: false`.
+3. **Stade 3 (`@vocab: null`, Cascade L4 & `10 000` ticks Oasis) :** Niveau 1 bourses anti-martyrdom (`> 4 000 bp`), Niveau 2 examinateurs itinérants `Tau`/`Phi` (ou secours escompté Couche 7 si pénurie).
+4. **Stade 4 (Ratification `V_i(t) = 1 + R_i(t)`) :** Planchers immuables (`localBktMasteryBp >= 9500`, `omicronKinshipOverlapCount == 0`, `tuitionFeeBcc == 0`, `publicMistakeTelemetryPermitted == false`).
+5. **Stade 5 (Compilation LOTO & Diff sémantique sur dépassement `> 2 000 mm` -> arrêt broche `< 10 ms`).**
+6. **Stade 6 (Lignée stigmergique & alias `@context`).**
+
+---
+
+## 8. Liaison architecturale Horizon Council v3.2 (*L'Architecture du Temps Sans Limite* — D1–D8)
+
+| Dimension Horizon Council | Liaison Scénario Kappa (`SCN-KAPPA-APPRENTICE` / `kappa_apprenticeship`) |
+| :--- | :--- |
+| **Régime d'appartenance (`N_s`) & Voix `V_i(t) = 1 + R_i(t)`** | `N_s = 2 -> 20` mentors et apprentis (`R_mentor > 0` jumelé à `R_apprentice(0) = 0`, plancher `B = 1` garanti dès le Jour 0). |
+| **Lentille primaire Couche 6 & Capture de besoins** | ***La Lentille de l'Atelier*** (tâches d'initiation Pilier II `T0` & tâches à double clé `T1` co-signées). |
+| **Bail de l'Hyperviseur (`cB`, `mW`, `mK`, `mm`)** | **Enveloppe de baie de formation** (`7 500 cB`, bail électrique d'interverrouillage `mW`, longe BLE `<= 2 000 mm`). |
+| **Cascade L4 à 3 niveaux & Rétrofit Stade I->III** | Vitrine canonique du **Pilier II (`collective:WorkCapabilityMatrix`)** : résout le paradoxe `R_i = 0` par les rétrofits **Droit à la réparation Stade II**. |
+
+---
+
+## 9. Ratification du Conseil architectural & Synthèse des Cinq Perspectives (*Les Cinq Perspectives*)
+
+| Perspective du Conseil | Représentant disciplinaire | Contribution centrale au Scénario Kappa (`qc/`) |
+| :--- | :--- | :--- |
+| **1. Concepteur de systèmes & de jeu** | Architecte d'expérience & simulation de métier | Unit la vérité théorique (`Scénario Iota`) à la préparation incarnée (`Kappa`) : les apprentis progressent `4x` plus sûrement en compagnonnage et reçoivent reconnaissance de guilde sans jamais transformer l'erreur en note punitive. |
+| **2. Ingénieur principal C++ & simulation** | Architecte DOD / `Flecs` & temps réel | `GuildPreparednessComponent`, `BayesianMasteryTrackerComponent`, `SociologicalMultiSigReviewComponent`, `SkillFadeRecencyComponent` et `HardwareContactorInterlockComponent` en entiers 64 bits à `10 Hz` sans flottant. |
+| **3. Spécialiste de la Pile Souveraine** | Architecte des 7 couches & cryptographie | Isolation stricte sur `l1_l2.sock .. l6_l7.sock`, longe UWB/BLE `<= 2 000 mm` en Couche 2 (`col-sensord`, `col-actuated`), verrous `BBS+ < 50 ms` sans trace identitaire et canaux `BCC` à somme nulle pour l'usure partagée des outils. |
+| **4. Penseur solarpunk & écologiste biorégional** | Écologiste boréal & promoteur d'éducation populaire | Remplace dettes d'études et cartels par l'apprentissage convivial et les tournées de compagnonnage (*Wanderjahre*) entre Montréal, Laurentides et Estrie, gardant le mentorat non marchand (`pedagogical_care_monetized_uj == 0`). |
+| **5. Spécialiste du domaine sécurité & formation** | Pédagogue de guilde & ingénieure ergonome (`CNESST`) | Matrice `T0`-`T4` universelle, réflexe d'arrêt d'urgence `<= 1 500 ms` (`< 10 ms` sur rupture longe), jurys 3-sur-3 anti-népotisme, conformité `CSA Z460` / `CNESST`, passerelles `RAC` / `CCQ` / `OIQ` privées en `R_0` et secours froid escompté graduant par l'œuvre réelle. |
+
+**Déclaration de ratification :** *Consensus unanime atteint* à travers *Les Cinq Perspectives* — nul ne doit s'endetter ni subir de surveillance intrusive pour apprendre un métier, et nulle machine dangereuse ne doit être libérée sur la foi d'un papier sans préparation humaine vérifiée.

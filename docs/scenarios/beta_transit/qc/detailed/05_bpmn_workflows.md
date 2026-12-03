@@ -1,0 +1,201 @@
+# Scénario Bêta — Module 05 : Processus BPMN et orchestration logistique hivernale (Québec)
+
+> **Navigation :** [Sommaire détaillé](./README.md) · [Module 04 : Gouvernance](./04_governance_models.md) · [Module 06 : Fournisseurs Couche 7 et API](./06_layer7_providers_and_apis.md) · [Sommaire Bêta](../README.md)
+
+---
+
+## 1. Orchestration à trois axes (`BetaThreeAxisEvolutionProcess`)
+
+Dans le **Scénario Bêta**, aucun véhicule ni aucun micro-réseau de ruelle ne fonctionne en silos isolés. L'orchestration de terrain coordonne trois axes simultanés — l'évolution de la flotte mécanique (Domaine A), le couplage énergie/ruissellement de ruelle verte (Domaine B) et la mobilité citoyenne sans suivi (Domaine C) — en passant sans coupure du beau temps estival aux blizzards montréalais de `-25 °C` (`248 150 mK`) ou au Grand Verglas :
+
+```mermaid
+flowchart LR
+    A["Axe 1 : Genèse & Rétrofit Stade II (Open-BMS + VESC + Sodium-ion)"] --> D{"Hyperviseur d'enveloppement (< 10 ms)"}
+    B["Axe 2 : Couplage Conduit CC enterré & Bassin éponge (>= 8 000 bp)"] --> D
+    C["Axe 3 : Appétit mobilité sans GPS & Diode GTFS-RT STM/REM/exo"] --> D
+    D -->|Voie rapide physique| E["Tournée CVRP (Neige / Pneus cloutés / Relais barge)"]
+    D -->|Voie lente réparatrice| F["Scénario Iota / Équijustice -> Diff sémantique"]
+    E --> G["Livraison NFC HTLC & Relais DTN Sneakernet"]
+```
+
+---
+
+## 2. Processus 1 : Genèse double domaine (`BetaDualDomainGenesisProcess`)
+
+Ce processus certifie à la fois un triporteur hivernal (Domaine A) et une interconnexion de ruelle `48V/380V` (Domaine B) avant toute mise en circulation, sans aucun contrat commercial ni suivi bancaire :
+
+```mermaid
+flowchart TD
+    S(["Démarrage : Demande d'artère Bêta"]) --> T1["Valider bailment / commodat 0 CAD (art. 2313 C.c.Q.)"]
+    T1 --> T2["Ancrer géométrie FUS (art. 1270 C.c.Q.) & polygones No-Transit"]
+    T2 --> T3["Vérifier Open-BMS (verrou 273 150 mK) + tampon Sodium-ion (-20 °C)"]
+    T3 --> T4["Tester coupure mécanique Levier rouge (< 5 ms) & LOTO CNESST CSA Z460"]
+    T4 --> G{"Plancher SoC >= 3 000 bp et débit >= 8 000 bp ?"}
+    G -->|Oui| T5["Sceller jumeau local & publier capacité sur bus DTN"]
+    G -->|Non| T6["Basculer en îlotage de sûreté (0 transfert externe)"]
+    T5 --> E(["Artère active"])
+```
+
+```xml
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL"
+             id="BetaDualDomainGenesisDefinitions"
+             targetNamespace="https://collectif.quebec/bpmn/beta">
+  <process id="BetaDualDomainGenesisProcess" name="Genèse double domaine Scénario Bêta" isExecutable="true">
+    <startEvent id="Start_Genesis" name="Demande de mise en service Bêta" />
+    <serviceTask id="Task_ValidateBailment" name="Valider dépôt gratuit et commodat 0 CAD (art. 2280 / 2313 C.c.Q.)" />
+    <userTask id="Task_AnchorFUS" name="Sceller ancre topologique FUS et polygones No-Transit" />
+    <serviceTask id="Task_VerifyOpenBMS" name="Contrôler verrouillage LiFePO4 273 150 mK et tampon sodium-ion 253 150 mK" />
+    <userTask id="Task_RedLeverTest" name="Tester coupure mécanique Levier rouge sous 5 ms (CSA Z460)" />
+    <exclusiveGateway id="Gate_FloorCheck" name="Plancher SoC >= 3 000 bp et rivière >= 8 000 bp ?" />
+    <serviceTask id="Task_PublishDTN" name="Enregistrer artère active et diffuser table de capacité DTN" />
+    <endEvent id="End_SafeIsland" name="Maintien en îlotage sécuritaire" />
+    <endEvent id="End_Active" name="Artère Bêta opérationnelle" />
+    <sequenceFlow id="F1" sourceRef="Start_Genesis" targetRef="Task_ValidateBailment" />
+    <sequenceFlow id="F2" sourceRef="Task_ValidateBailment" targetRef="Task_AnchorFUS" />
+    <sequenceFlow id="F3" sourceRef="Task_AnchorFUS" targetRef="Task_VerifyOpenBMS" />
+    <sequenceFlow id="F4" sourceRef="Task_VerifyOpenBMS" targetRef="Task_RedLeverTest" />
+    <sequenceFlow id="F5" sourceRef="Task_RedLeverTest" targetRef="Gate_FloorCheck" />
+    <sequenceFlow id="F6_Yes" name="Conforme" sourceRef="Gate_FloorCheck" targetRef="Task_PublishDTN" />
+    <sequenceFlow id="F6_No" name="Hors seuil" sourceRef="Gate_FloorCheck" targetRef="End_SafeIsland" />
+    <sequenceFlow id="F7" sourceRef="Task_PublishDTN" targetRef="End_Active" />
+  </process>
+</definitions>
+```
+
+---
+
+## 3. Processus 2 : Tournée laitière multimodale hivernale (`BetaMultiModalMilkRunProcess`)
+
+Ordonnancement `CVRP` entier gérant la dégradation de route (verglas, tempête de neige, bris d'aqueduc printanier) avec fractionnement de charge `<= 45 000 000 mg` (`45 kg`) par bac Euro, relais entre triporteurs à pneus cloutés et navette fluviale ou traîneau électrique, et règlement local par contrat `HTLC` `NFC` vérifiant la sonde `PT100` (`[275 150, 277 150] mK` en froid ; `>= 333 150 mK` en chaud) avant mise en quarantaine `Scénario Mu` si écart :
+
+```mermaid
+flowchart TD
+    S(["Début tournée : Bacs Gamma + Alpha"]) --> P1["Calculer CVRP entier (volume cm3 + masse mg)"]
+    P1 --> T{"État chaussée / verglas ?"}
+    T -->|Palier 1 : Neige légère| M1["Fractionner bacs <= 45 000 000 mg sur triporteur clouté"]
+    T -->|Palier 2 : Rupture / Crue| M2["Activer relais triporteur + barge fluviale / navette chenillée"]
+    T -->|Palier 3 : Blocage absolu| M3["Arrêt dur + remontée diff sémantique Couche 6"]
+    M1 --> D["Arrivée quai / porche : Double NFC ATECC608A"]
+    M2 --> D
+    D --> C{"Sonde PT100 : Froid [275 150, 277 150] mK ou Chaud >= 333 150 mK ?"}
+    C -->|Valide| OK["Déverrouiller HTLC + synchronisation DTN Sneakernet"]
+    C -->|Écart thermique| Q["Quarantaine immédiate -> Scénario Mu (Inspection sanitaire)"]
+```
+
+```xml
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL"
+             id="BetaMultiModalMilkRunDefinitions"
+             targetNamespace="https://collectif.quebec/bpmn/beta">
+  <process id="BetaMultiModalMilkRunProcess" name="Tournée multimodale et chaîne de froid HTLC" isExecutable="true">
+    <startEvent id="Start_MilkRun" name="Lot prêt au quai Gamma / Alpha" />
+    <serviceTask id="Task_IntegerCVRP" name="Calculer routage CVRP entier (cm3 et mg, équilibre essieux)" />
+    <exclusiveGateway id="Gate_RoadTier" name="Évaluation palier routier hivernal" />
+    <serviceTask id="Task_Tier1Split" name="Palier 1 : Fractionner Euro-bacs sous 45 000 000 mg (pneus cloutés)" />
+    <serviceTask id="Task_Tier2Relay" name="Palier 2 : Basculer relais triporteur et barge fluviale / chenillée" />
+    <serviceTask id="Task_Tier3Halt" name="Palier 3 : Blocage strict et émission diff sémantique L6" />
+    <userTask id="Task_DualNFC" name="Validation double NFC (ATECC608A + lecture PT100)" />
+    <exclusiveGateway id="Gate_ColdChain" name="Conformité thermique PT100 ?" />
+    <serviceTask id="Task_SettleHTLC" name="Régler HTLC local et vider tampon DTN 4 To" />
+    <serviceTask id="Task_QuarantineMu" name="Dérouter bac hors plage vers quarantaine Scénario Mu" />
+    <endEvent id="End_Delivered" name="Tournée réglée sans déchet" />
+    <endEvent id="End_Quarantined" name="Lot isolé pour contrôle sanitaire" />
+    <sequenceFlow id="M1" sourceRef="Start_MilkRun" targetRef="Task_IntegerCVRP" />
+    <sequenceFlow id="M2" sourceRef="Task_IntegerCVRP" targetRef="Gate_RoadTier" />
+    <sequenceFlow id="M3_T1" name="Palier 1" sourceRef="Gate_RoadTier" targetRef="Task_Tier1Split" />
+    <sequenceFlow id="M3_T2" name="Palier 2" sourceRef="Gate_RoadTier" targetRef="Task_Tier2Relay" />
+    <sequenceFlow id="M3_T3" name="Palier 3" sourceRef="Gate_RoadTier" targetRef="Task_Tier3Halt" />
+    <sequenceFlow id="M4a" sourceRef="Task_Tier1Split" targetRef="Task_DualNFC" />
+    <sequenceFlow id="M4b" sourceRef="Task_Tier2Relay" targetRef="Task_DualNFC" />
+    <sequenceFlow id="M5" sourceRef="Task_DualNFC" targetRef="Gate_ColdChain" />
+    <sequenceFlow id="M6_OK" name="Conforme" sourceRef="Gate_ColdChain" targetRef="Task_SettleHTLC" />
+    <sequenceFlow id="M6_Fail" name="Hors plage" sourceRef="Gate_ColdChain" targetRef="Task_QuarantineMu" />
+    <sequenceFlow id="M7" sourceRef="Task_SettleHTLC" targetRef="End_Delivered" />
+    <sequenceFlow id="M8" sourceRef="Task_QuarantineMu" targetRef="End_Quarantined" />
+  </process>
+</definitions>
+```
+
+---
+
+## 4. Processus 3 : Déclassement en six portes (`BetaSixGateDecommissionProcess`)
+
+Lorsqu'une coopérative ferme une artère ou restitue un local loué, l'extinction ordonnée passe par six portes irréversibles garantissant zéro dette orpheline, zéro actif égaré et effacement cryptographique complet des métadonnées locales :
+
+```xml
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL"
+             id="BetaSixGateDecommissionDefinitions"
+             targetNamespace="https://collectif.quebec/bpmn/beta">
+  <process id="BetaSixGateDecommissionProcess" name="Déclassement à six portes Scénario Bêta" isExecutable="true">
+    <startEvent id="Start_Decom" name="Vote de fermeture artère (N_s > R_i + 2)" />
+    <serviceTask id="Gate1_HTLC" name="Porte 1 : Clôturer tous les HTLC ouverts et revenir en R0_GUEST" />
+    <userTask id="Gate2_RedLever" name="Porte 2 : Tirer Leviers rouges (< 5 ms) et rétablir 10 000 bp de débit rivière" />
+    <serviceTask id="Gate3_EndowFUS" name="Porte 3 : Transférer flotte et bacs Euro à la FUS (art. 1270 C.c.Q.)" />
+    <serviceTask id="Gate4_FlushDTN" name="Porte 4 : Vidanger paquets DTN vers voisins et effacer NVMe local" />
+    <serviceTask id="Gate5_ReleaseLease" name="Porte 5 : Confirmer BCC = 0 et résilier bail du quai sans pénalité" />
+    <serviceTask id="Gate6_WipeKMS" name="Porte 6 : Fermer adaptateurs L7 (Phi_t = 0) et détruire clés KMS sous 100 ms" />
+    <endEvent id="End_Decommissioned" name="Artère close proprement (0 trace résiduelle)" />
+    <sequenceFlow id="D1" sourceRef="Start_Decom" targetRef="Gate1_HTLC" />
+    <sequenceFlow id="D2" sourceRef="Gate1_HTLC" targetRef="Gate2_RedLever" />
+    <sequenceFlow id="D3" sourceRef="Gate2_RedLever" targetRef="Gate3_EndowFUS" />
+    <sequenceFlow id="D4" sourceRef="Gate3_EndowFUS" targetRef="Gate4_FlushDTN" />
+    <sequenceFlow id="D5" sourceRef="Gate4_FlushDTN" targetRef="Gate5_ReleaseLease" />
+    <sequenceFlow id="D6" sourceRef="Gate5_ReleaseLease" targetRef="Gate6_WipeKMS" />
+    <sequenceFlow id="D7" sourceRef="Gate6_WipeKMS" targetRef="End_Decommissioned" />
+  </process>
+</definitions>
+```
+
+---
+
+## 5. Processus 4 : Mobilité citoyenne et accessibilité sans suivi (`BetaPassengerMobilityAndAccessibilityProcess`)
+
+Arbitre l'appétit de déplacement local entre le partage entre pairs sans GPS (`SharedMobilityCustodyIntent`) et la navette prioritaire à personne seule (`PassengerMobilityIntent`), synchronisée en lecture seule sur les flux `STM`/`REM`/`exo` `GTFS-RT` avec une marge minimale hivernale de `420 s` (`7 min`) :
+
+```xml
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL"
+             id="BetaPassengerMobilityDefinitions"
+             targetNamespace="https://collectif.quebec/bpmn/beta">
+  <process id="BetaPassengerMobilityAndAccessibilityProcess" name="Mobilité sans GPS et priorité accessibilité" isExecutable="true">
+    <startEvent id="Start_Mob" name="Appui bouton totem Braille / requête locale sans ID" />
+    <exclusiveGateway id="Gate_Mode" name="Type d'appétit émis ?" />
+    <serviceTask id="Task_SharedCustody" name="Traiter SharedMobilityCustodyIntent (vérifier gpsTrackingHardware == false)" />
+    <serviceTask id="Task_AccessOverride" name="Activer PassengerMobilityIntent : priorité fauteuil / aîné (0 BCC)" />
+    <serviceTask id="Task_DiodeGTFS" name="Lire flux GTFS-RT STM/REM/exo via diode unidirectionnelle (marge >= 420 s)" />
+    <userTask id="Task_RampBoard" name="Vérifier écart <= 15 000 um et pente <= 1 000 bp avant embarquement" />
+    <endEvent id="End_TransitSync" name="Correspondance assurée sans journalisation GPS" />
+    <sequenceFlow id="P1" sourceRef="Start_Mob" targetRef="Gate_Mode" />
+    <sequenceFlow id="P2_Share" name="Partage véhicule" sourceRef="Gate_Mode" targetRef="Task_SharedCustody" />
+    <sequenceFlow id="P2_Ride" name="Navette / Accessibilité" sourceRef="Gate_Mode" targetRef="Task_AccessOverride" />
+    <sequenceFlow id="P3" sourceRef="Task_AccessOverride" targetRef="Task_DiodeGTFS" />
+    <sequenceFlow id="P4" sourceRef="Task_DiodeGTFS" targetRef="Task_RampBoard" />
+    <sequenceFlow id="P5a" sourceRef="Task_SharedCustody" targetRef="End_TransitSync" />
+    <sequenceFlow id="P5b" sourceRef="Task_RampBoard" targetRef="End_TransitSync" />
+  </process>
+</definitions>
+```
+
+---
+
+## 6. Processus 5 : Montage d'excursion libre hors-réseau (`BetaFreeRoamingExcursionMontageProcess`)
+
+Assemble de manière éphémère (`72 h` / `259 200 s`) un convoi inter-scénarios (`Beta` transport + `Alpha` outillage + `Gamma` vivres + `Eta` trousse de soins) tout en garantissant l'ouverture physique de l'antenne GNSS (`OPEN_CIRCUIT`) :
+
+```xml
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL"
+             id="BetaFreeRoamingDefinitions"
+             targetNamespace="https://collectif.quebec/bpmn/beta">
+  <process id="BetaFreeRoamingExcursionMontageProcess" name="Montage ConvivialExcursionMontageV50 hors-réseau" isExecutable="true">
+    <startEvent id="Start_Roam" name="Proposition d'excursion ConvivialExcursionMontageV50" />
+    <serviceTask id="Task_CombineV50" name="Assembler modules Beta + Alpha + Gamma + Eta (0 CAD, max 259 200 s)" />
+    <userTask id="Task_OpenFaraday" name="Vérifier sectionneur Faraday GNSS / cellulaire sur OPEN_CIRCUIT" />
+    <serviceTask id="Task_ColdRangeCheck" name="Valider autonomie aller-retour 350 km sous 248 150 mK (-25 °C)" />
+    <userTask id="Task_ReturnPurge" name="Retour au hangar : NFC clôture et purge mémoire éphémère" />
+    <endEvent id="End_RoamDone" name="Excursion complétée sans trace cloud" />
+    <sequenceFlow id="R1" sourceRef="Start_Roam" targetRef="Task_CombineV50" />
+    <sequenceFlow id="R2" sourceRef="Task_CombineV50" targetRef="Task_OpenFaraday" />
+    <sequenceFlow id="R3" sourceRef="Task_OpenFaraday" targetRef="Task_ColdRangeCheck" />
+    <sequenceFlow id="R4" sourceRef="Task_ColdRangeCheck" targetRef="Task_ReturnPurge" />
+    <sequenceFlow id="R5" sourceRef="Task_ReturnPurge" targetRef="End_RoamDone" />
+  </process>
+</definitions>
+```

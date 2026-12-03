@@ -1,0 +1,56 @@
+# Module 04 : Gouvernance adaptative à l'échelle ($V_i(t) = 1 + R_i(t)$) et jurisprudence d'hyperviseur (`SCN-ALPHA-FAB`)
+
+* **Scénario :** Scénario Alpha — Fabrication conviviale, plans paramétriques, réparation de cycle complet et Bibliothèque d'outils (`SCN-ALPHA-FAB`)
+* **Index :** [detailed/README.md](./README.md) · [README principal (`fr-ca`)](../README.md)
+* **Spécification anglaise (`en-us`) :** [../../detailed/04_governance_models.md](../../detailed/04_governance_models.md)
+* **Édition Brésil & Lusophonie (`pt-br`) :** [../../bra/detailed/04_governance_models.md](../../bra/detailed/04_governance_models.md)
+
+---
+
+## 1. Formule de vote unifiée $V_i(t) = 1 + R_i(t)$ aux échelles de l'atelier et de la bibliothèque (`CCI-2`)
+
+Conformément aux décisions `D3` / `D8` du Conseil Horizon, la gouvernance interne dans le Scénario Alpha est réservée aux **Membres actifs du nœud ($N_s$)** — artisans, machinistes, ébénistes, responsables de l'outillage et mentors du Café de réparation qui assument la garde d'`AlphaFabShopNode` et d'`AlphaToolLibraryNode` :
+
+$$V_i(t) = B + R_i(t) = 1 + R_i(t) \quad \Longleftrightarrow \quad V_{i,\mathrm{bp}}(t) = 10\,000 + R_{i,\mathrm{bp}}(t)$$
+
+où $B = 1$ (`10 000 bp`) est la **base civique inviolable et non décroissante** attribuée à tout membre admis $i \in \{1, \dots, N_s\}$, et $R_{i,\mathrm{bp}}(t) \in [0, 10\,000\,\mathrm{bp}]$ est la réputation de métier acquise par les fabrications réussies au contrôle métrologique, l'entretien des outils et les **rétrofits Droit à la réparation Stade II**.
+
+### 1.1 Comportement mathématique selon les échelles ($N_s = 1 \to N_s = 2 \to N_s > 2$)
+
+| Régime d'échelle | Gardiens actifs ($N_s$) et cercle desservi ($N_p$) | Comportement de $V_{i,\mathrm{bp}}(t) = 10\,000 + R_{i,\mathrm{bp}}(t)$ | Effet opérationnel |
+| :--- | :--- | :--- | :--- |
+| **1. Micro-atelier individuel** | $N_s = 1, N_p = 1\text{–}15$ | $V_1(t) / \sum V_j(t) = 100\,\%$. Aucun vote multiparti. | **Souveraineté sans formalisme :** L'artisan règle ses postes et travaille en $R_0$ sans comité ; la Couche 2 impose l'arrêt d'urgence `< 5 ms` et les limites d'enveloppe (`cB`, `mW`). |
+| **2. Atelier dyadique** | $N_s = 2, N_p = 15\text{–}80$ | Même si le gardien 1 détient $R_1 = 10\,000\,\mathrm{bp}$ ($V_1 = 20\,000\,\mathrm{bp}$) et l'apprenti 2 détient $R_2 = 0\,\mathrm{bp}$ ($V_2 = 10\,000\,\mathrm{bp}$), les modifications constitutionnelles exigent `> 6 667 bp` (`2/3`), conférant au gardien 2 (`3 333 bp`) un **veto dyadique mathématique**. | **Partenariat anti-domination :** Aucun maître machiniste ne peut supprimer un interverrouillage de sécurité ou privatiser l'outillage contre l'avis du co-gardien. |
+| **3. Guilde multi-gardiens** | $N_s = 3\text{–}40, N_p = 100\text{–}2\,500+$ | Puisque $R_i(t) \le 1$, toute coalition de $k \ge 3$ membres de base ($30\,000\,\mathrm{bp}$) dépasse le plus haut maître ($20\,000\,\mathrm{bp}$) : $N_s > R_i(t) + 2$. | **Compétence sans oligarchie :** Les maîtres guident les tolérances courantes, mais la guilde ne peut jamais être capturée par une seule personne. |
+| **4. Équilibre dormant (« L'asymptote $\TeX$ »)** | Tout $N_s \ge 2$ lorsque $\dot{r}_i(\tau) \to 0$ | Quand un plan mûr (moyeu `M8`, charpente *Kigumi*) ne nécessite plus de retouche, $\dot{r}_i(\tau) \to 0$ et $R_i(t) \to 0$, convergeant vers l'égalité $V_i(t) = 1$ (`10 000 bp`). | **Immunité contre l'accaparement tardif :** Empêche un contributeur opportuniste tardif de détourner un dépôt matériel stable. |
+
+---
+
+## 2. Parcours depuis $R_i(0) = 0$ par les rétrofits hybrides Stade II (`Scénario Kappa`)
+
+Pour offrir aux nouveaux arrivants (`R_i(0) = 0`) une voie concrète et non monétaire vers $\Delta R_i(t)$ tout en réduisant $D_t$ :
+1. Un apprenti `TIER_1_APPRENTICE_TETHER` s'associe à un mentor `TIER_2+` au **Banc de rétrofit Stade II** sur une machine ou un électroménager récupéré (ex. mélangeur de boulangerie `Scénario Gamma` ou toupie Stade I à carte brûlée).
+2. Ils retirent l'électronique propriétaire, montent un contrôleur ouvert RISC-V `GRBL`/`LinuxCNC`, câblent des butées `< 5 ms`, un relais de sécurité double canal `CNESST / CSA Z460` et un accéléromètre MEMS triaxial, puis valident `100` cycles sans défaut.
+3. Au passage du contrôle métrologique, `col-councild` émet `ProofOfStewardshipRetrofitRecordV50`, ajoutant `+250 bp` à `+500 bp` à la réputation de l'apprenti.
+
+---
+
+## 3. Bicaméralisme avec la Chambre des communs du quartier ($N_p$)
+
+* **Chambre I — La Guilde de l'atelier et des outils ($N_s$, pondérée par $V_i(t) = 1 + R_i(t)$) :** Gère les trajectoires d'usinage, la maintenance, les durées de prêt et le **droit de refus de conscience des postes** (nul ne peut être forcé de fabriquer un objet jugé dangereux).
+* **Chambre II — La Chambre des communs du voisinage ($N_p$, 1 personne = 1 vote) :** Détient un **veto éthique de conception inconditionnel** (armes, matériel de surveillance dissimulé, obsolescence programmée) et fixe les planchers écologiques, sonores et la réserve de `1 500 bp` dédiée au sanctuaire Chemin 4 (`R0_GUEST`).
+
+---
+
+## 4. Gouvernance à travers le cycle de vie et hyperviseur à deux vitesses (`CCI-4`)
+
+| Phase du cycle de vie | Quorum et seuil requis | Garde-fous constitutionnels |
+| :--- | :--- | :--- |
+| **1. Genèse (`NodeGenesisIntent`)** | Consentement unanime des fondateurs ($N_s \ge 1$) + signature d'`EnvelopingBoundaryLeaseV50`. | Pré-alloue `1 500 bp` au stock de réparation Chemin 4 et impose `ZERO_ARTIFACT_TELEMETRY_R0` dès le tick `0`. |
+| **2. Ratification ontologique (`OntologyLifecycleIntent`)** | `>= 5 500 bp` dans $N_s$ après `10 000 ticks` Oasis + aucun veto éthique de $N_p$ sous `72 h`. | Repli automatique vers le `Context_CID` précédent si un arrêt dur Niveau 3 touche `> 10 %` des postes. |
+| **3. Évolution sur 3 axes (`NodeEvolutionIntent`)** | Supermajorité `>= 6 667 bp` (`2/3`) dans $N_s$ + canari Oasis prouvant $\Delta \mathcal{F}_{\mathrm{alpha}} \ge 0$. | Toute hausse de puissance (`mW`) ou de bruit (`cB`) exige un avenant cosigné à l'enveloppe. |
+| **4. Fermeture en 6 portes (`NodeDecommissionIntent`)** | Supermajorité `>= 7 500 bp` (`75 %`) dans $N_s$ + préavis de rappel d'outils de `30 jours`. | **Anti-enclosure :** Interdit de vendre les machines pour profit privé ; la Porte 2 transfère `100 %` du parc à une fiducie `FUS` (`art. 1270 C.c.Q.`) ou une bibliothèque paire. |
+
+### Jurisprudence spatiale à deux vitesses (Montréal / ruelle verte / triplex)
+1. **Voie rapide Couche 2 (`< 10 ms`) :** Plafond acoustique `<= 8 500 cB` le jour (`08 h–18 h`), `<= 5 000 cB` en soirée (`18 h–22 h`) et `<= 3 800 cB` la nuit (`22 h–08 h`) ; alimentation `4 500 000 mW` (ou `15 000 000 mW` Stade 3) sur bus `48V CC` avec îlotage `< 16 ms` en cas de verglas ; poussières `PM2,5/PM10 <= 50 000 ng/m³` verrouillées par pressostat de dépoussiéreur (`>= 1 200 Pa`).
+2. **Voie lente Couche 5/6 (Justice réparatrice *Équijustice* et Diffs sémantiques) :** Tout conflit récurrent avec les logements voisins (`Scénario Zêta`) passe par un cercle de médiation communautaire (`Scénario Psi` / *Équijustice*) qui compile un précédent exécutable (ex. financement collectif de panneaux acoustiques `+1 200 cB` et report des passes d'ébauche entre `10 h 00` et `16 h 00`).

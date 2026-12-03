@@ -1,0 +1,324 @@
+# Module 02 : Intentions sémantiques canoniques de Couche 6 et charges utiles JSON-LD zéro flottant — Scénario Lambda (`SCN-LAMBDA-CULTURE`)
+
+* **Scénario :** Scénario Lambda — Communs culturels, acoustiques, sports conviviaux et STIAM enracinés dans le territoire (`SCN-LAMBDA-CULTURE`)
+* **Index détaillé principal :** [./README.md](./README.md)
+* **Version anglaise :** [../../detailed/02_semantic_intents.md](../../detailed/02_semantic_intents.md)
+* **Édition Brésil (PT-BR) :** [../../bra/detailed/02_semantic_intents.md](../../bra/detailed/02_semantic_intents.md)
+
+---
+
+## 1. Intentions opérationnelles du Domaine A (`LambdaUnmediatedAcousticSalonAndStudioNode`)
+
+### 1.1 `CulturalIntent` et `AcousticComplianceAttestation` (Performance non médiatisée coupée en matériel et preuve SPL périphérique)
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "col": "https://w3id.org/collective/v1/",
+    "intentId": "col:intentId",
+    "intentType": "@type",
+    "targetNodeDid": "col:targetNodeDid",
+    "nodeDomainArchetype": "col:nodeDomainArchetype",
+    "eventTitle": "col:eventTitle",
+    "interiorAudioVideoBusOpenCircuit": "col:interiorAudioVideoBusOpenCircuit",
+    "zeroAlgorithmicChronologicalCalendarVerified": "col:zeroAlgorithmicChronologicalCalendarVerified",
+    "perimeterMeasuredDaytimeCb": "col:perimeterMeasuredDaytimeCb",
+    "perimeterDaytimeMaxCb": "col:perimeterDaytimeMaxCb",
+    "avianCorridorLowFreqMeasuredCbc": "col:avianCorridorLowFreqMeasuredCbc",
+    "stageAmberLanternWarningTriggered": "col:stageAmberLanternWarningTriggered"
+  },
+  "intentId": "urn:uuid:1a301011-7b01-4d30-9f11-000100020001",
+  "intentType": "col:CulturalIntent",
+  "targetNodeDid": "did:col:lambda:salon-amphitheater-rosemont-01",
+  "nodeDomainArchetype": "col:LambdaUnmediatedAcousticSalonAndStudioNode",
+  "eventTitle": "Veillee acoustique d'equinoxe d'automne, violon traditionnel et salon de poesie",
+  "interiorAudioVideoBusOpenCircuit": true,
+  "zeroAlgorithmicChronologicalCalendarVerified": true,
+  "perimeterMeasuredDaytimeCb": 485,
+  "perimeterDaytimeMaxCb": 550,
+  "avianCorridorLowFreqMeasuredCbc": 590,
+  "stageAmberLanternWarningTriggered": false
+}
+```
+
+### 1.2 `CommunalAestheticResonanceIntent` (`AnonymousAestheticResonanceLeaseV50` — Résonance aveugle $k \ge 5$ du public sans arènes d'attention ni palmarès parasociaux)
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "col": "https://w3id.org/collective/v1/",
+    "intentId": "col:intentId",
+    "intentType": "@type",
+    "targetNodeDid": "col:targetNodeDid",
+    "depersonalizedThematicMoodVector": "col:depersonalizedThematicMoodVector",
+    "spatialAndTemporalContext": "col:spatialAndTemporalContext",
+    "participatoryCoCreationInvitation": "col:participatoryCoCreationInvitation",
+    "kAnonymityBatchMinAudience": "col:kAnonymityBatchMinAudience",
+    "audienceR0TasteGraphZeroRetentionVerified": "col:audienceR0TasteGraphZeroRetentionVerified",
+    "artistLeaderboardAndStarMetricsBanned": "col:artistLeaderboardAndStarMetricsBanned",
+    "openParticipationWithoutSafetyGateVerified": "col:openParticipationWithoutSafetyGateVerified",
+    "communalResonanceDensityBp": "col:communalResonanceDensityBp"
+  },
+  "intentId": "urn:uuid:1a301016-7b01-4d30-9f11-000100020006",
+  "intentType": "col:CommunalAestheticResonanceIntent",
+  "targetNodeDid": "did:col:lambda:salon-amphitheater-rosemont-01",
+  "depersonalizedThematicMoodVector": "CREPUSCULE_VIOLONCELLE_ACCORDEON_POLYPHONIE_MEMOIRE_FLEUVE",
+  "spatialAndTemporalContext": "PERGOLA_RUELLE_NORD_AU_CREPUSCULE_ET_ALCOVE_BIBLIOTHEQUE",
+  "participatoryCoCreationInvitation": "INVITATION_OUVERTE_18_VOISINS_CHANSON_A_REPONDRE_ET_FRESQUE_OCRE_BOTANIQUE",
+  "kAnonymityBatchMinAudience": 18,
+  "audienceR0TasteGraphZeroRetentionVerified": true,
+  "artistLeaderboardAndStarMetricsBanned": true,
+  "openParticipationWithoutSafetyGateVerified": true,
+  "communalResonanceDensityBp": 8400
+}
+```
+
+### 1.3 `ConvivialSportsAndSomaticPlayIntent` (Soccer amical, hockey bottine sur glace naturelle et force commune reliés au `Scénario Sigma` et à la médecine préventive du `Scénario Chi`)
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "col": "https://w3id.org/collective/v1/",
+    "intentId": "col:intentId",
+    "intentType": "@type",
+    "targetNodeDid": "col:targetNodeDid",
+    "sportAndMovementModality": "col:sportAndMovementModality",
+    "naturalTurfAndClayPitchId": "col:naturalTurfAndClayPitchId",
+    "pfasAndCrumbRubberSyntheticTurfMg": "col:pfasAndCrumbRubberSyntheticTurfMg",
+    "openParticipationWithoutSafetyGateVerified": "col:openParticipationWithoutSafetyGateVerified",
+    "sportsBettingAndGladiatorMonetizationBanned": "col:sportsBettingAndGladiatorMonetizationBanned",
+    "preventiveBiomechanicalAndCardioResilienceVerified": "col:preventiveBiomechanicalAndCardioResilienceVerified",
+    "athleteBiometricR0ZeroLeakageVerified": "col:athleteBiometricR0ZeroLeakageVerified",
+    "nuStitchedLeatherBallAndThetaKettlebellLotId": "col:nuStitchedLeatherBallAndThetaKettlebellLotId",
+    "zetaPostMatchBathhouseRecoveryLinked": "col:zetaPostMatchBathhouseRecoveryLinked"
+  },
+  "intentId": "urn:uuid:1a301017-7b01-4d30-9f11-000100020007",
+  "intentType": "col:ConvivialSportsAndSomaticPlayIntent",
+  "targetNodeDid": "did:col:lambda:salon-amphitheater-rosemont-01",
+  "sportAndMovementModality": "SOCCER_AMICAL_7C7_ET_PATINOIRE_GLACE_NATURELLE_MOBILITE",
+  "naturalTurfAndClayPitchId": "TERRAIN-LAMBDA-SUD-GAZON-NATUREL-REGENERATIF-01",
+  "pfasAndCrumbRubberSyntheticTurfMg": 0,
+  "openParticipationWithoutSafetyGateVerified": true,
+  "sportsBettingAndGladiatorMonetizationBanned": true,
+  "preventiveBiomechanicalAndCardioResilienceVerified": true,
+  "athleteBiometricR0ZeroLeakageVerified": true,
+  "nuStitchedLeatherBallAndThetaKettlebellLotId": "LOT-NU-BALLON-CUIR-VEGETAL-ET-POIDS-THETA-012",
+  "zetaPostMatchBathhouseRecoveryLinked": true
+}
+```
+
+### 1.4 `StudioRecordingOptInIntent` (Cosignature NFC multiparte et bail de silence de studio à deux vitesses `4 200 cB`)
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "col": "https://w3id.org/collective/v1/",
+    "intentId": "col:intentId",
+    "intentType": "@type",
+    "targetNodeDid": "col:targetNodeDid",
+    "performerCoSignCount": "col:performerCoSignCount",
+    "presentPerformerHeadcount": "col:presentPerformerHeadcount",
+    "interiorAudioVideoBusOpenCircuit": "col:interiorAudioVideoBusOpenCircuit",
+    "studioQuietLeaseMaxCb": "col:studioQuietLeaseMaxCb",
+    "fastPathBurstPipeWetVacPreemptionCb": "col:fastPathBurstPipeWetVacPreemptionCb",
+    "alexandriaOpenCultureLicense": "col:alexandriaOpenCultureLicense"
+  },
+  "intentId": "urn:uuid:1a301012-7b01-4d30-9f11-000100020002",
+  "intentType": "col:StudioRecordingOptInIntent",
+  "targetNodeDid": "did:col:lambda:salon-amphitheater-rosemont-01",
+  "performerCoSignCount": 4,
+  "presentPerformerHeadcount": 4,
+  "interiorAudioVideoBusOpenCircuit": false,
+  "studioQuietLeaseMaxCb": 4200,
+  "fastPathBurstPipeWetVacPreemptionCb": 8200,
+  "alexandriaOpenCultureLicense": "CC-BY-SA-4.0-ALEXANDRIA-FREE-COMMONS"
+}
+```
+
+---
+
+## 2. Intentions opérationnelles du Domaine B (`LambdaLuthieryFineArtsAndInstrumentLibraryNode`)
+
+### 2.1 `LuthieryAndArtMaterialIntent` (Bois d'harmonie boréal sans `CITES` $\le 800\,\mathrm{bp}$, pigments sans métaux lourds et instrumentothèque partagée)
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "col": "https://w3id.org/collective/v1/",
+    "intentId": "col:intentId",
+    "intentType": "@type",
+    "targetNodeDid": "col:targetNodeDid",
+    "nodeDomainArchetype": "col:nodeDomainArchetype",
+    "stockLotId": "col:stockLotId",
+    "instrumentArchetype": "col:instrumentArchetype",
+    "tonewoodSpecies": "col:tonewoodSpecies",
+    "tonewoodMoistureMaxBp": "col:tonewoodMoistureMaxBp",
+    "citesEndangeredSpeciesFreeVerified": "col:citesEndangeredSpeciesFreeVerified",
+    "heavyMetalCadmiumLeadPigmentMg": "col:heavyMetalCadmiumLeadPigmentMg",
+    "fundamentalTapToneFreqMhz": "col:fundamentalTapToneFreqMhz",
+    "storageVolumeCm3": "col:storageVolumeCm3",
+    "transportMassMg": "col:transportMassMg"
+  },
+  "intentId": "urn:uuid:1a301013-7b01-4d30-9f11-000100020003",
+  "intentType": "col:LuthieryAndArtMaterialIntent",
+  "targetNodeDid": "did:col:lambda:luthiery-atelier-laurentides-01",
+  "nodeDomainArchetype": "col:LambdaLuthieryFineArtsAndInstrumentLibraryNode",
+  "stockLotId": "LOT-LAMBDA-GUITARE-ERABLE-EPINETTE-2026-11",
+  "instrumentArchetype": "ACOUSTIC_CONCERT_GUITAR_AND_HARDSHELL_CASE",
+  "tonewoodSpecies": "ETA_SOLAR_KILNED_RED_SPRUCE_TOP_AND_TORREFIED_SUGAR_MAPLE_BACK",
+  "tonewoodMoistureMaxBp": 740,
+  "citesEndangeredSpeciesFreeVerified": true,
+  "heavyMetalCadmiumLeadPigmentMg": 0,
+  "fundamentalTapToneFreqMhz": 98000,
+  "storageVolumeCm3": 68500,
+  "transportMassMg": 4850000
+}
+```
+
+---
+
+## 3. Intentions de montages trans-scénarios (`v3.3`)
+
+### 3.1 Montage 1 : `BioregionalTonewoodToLuthieryAndInstrumentLibraryMontageV50` (Bois d'harmonie solaire `Eta` + bronze `Theta` + pigments `Nu` $\to$ CNC `Alfa` $\to$ Luthieria `Lambda` et instrumentothèque partagée)
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "col": "https://w3id.org/collective/v1/",
+    "intentId": "col:intentId",
+    "intentType": "@type",
+    "etaTonewoodBatchCid": "col:etaTonewoodBatchCid",
+    "alphaCncRoughingRunId": "col:alphaCncRoughingRunId",
+    "thetaBronzeHardwareLotId": "col:thetaBronzeHardwareLotId",
+    "nuPigmentAndVarnishLotId": "col:nuPigmentAndVarnishLotId",
+    "tonewoodMoistureMaxBp": "col:tonewoodMoistureMaxBp",
+    "citesEndangeredSpeciesFreeVerified": "col:citesEndangeredSpeciesFreeVerified",
+    "storageVolumeCm3": "col:storageVolumeCm3",
+    "transportMassMg": "col:transportMassMg"
+  },
+  "intentId": "urn:uuid:1a301014-7b01-4d30-9f11-000100020004",
+  "intentType": "col:BioregionalTonewoodToLuthieryAndInstrumentLibraryMontageV50",
+  "etaTonewoodBatchCid": "bafybeietatonewoodepinetterougeerable740bp",
+  "alphaCncRoughingRunId": "ALPHA-CNC-LUTHIERY-NECK-TOP-QC-019",
+  "thetaBronzeHardwareLotId": "LOT-THETA-BRONZE-TUNERS-BELLS-007",
+  "nuPigmentAndVarnishLotId": "LOT-NU-SHELLAC-IRON-OCHRE-0mg-CD-PB",
+  "tonewoodMoistureMaxBp": 740,
+  "citesEndangeredSpeciesFreeVerified": true,
+  "storageVolumeCm3": 274000,
+  "transportMassMg": 19400000
+}
+```
+
+### 3.2 Montage 2 : `UnmediatedSalonToOptInDawAndAlexandriaPressMontageV50` (Répétition non médiatisée `Lambda` $\to$ Station DAW multipiste consentie `Zero` $\to$ Recueils sur papier de chiffons 300 ans `Iota` $\to$ Tournée `Beta`)
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "col": "https://w3id.org/collective/v1/",
+    "intentId": "col:intentId",
+    "intentType": "@type",
+    "studioOptInCoSignHash": "col:studioOptInCoSignHash",
+    "zeroDawMasterAudioCid": "col:zeroDawMasterAudioCid",
+    "iotaRagPaperScoreBookLotId": "col:iotaRagPaperScoreBookLotId",
+    "betaTourShuttleRouteId": "col:betaTourShuttleRouteId",
+    "storageVolumeCm3": "col:storageVolumeCm3",
+    "transportMassMg": "col:transportMassMg"
+  },
+  "intentId": "urn:uuid:1a301015-7b01-4d30-9f11-000100020005",
+  "intentType": "col:UnmediatedSalonToOptInDawAndAlexandriaPressMontageV50",
+  "studioOptInCoSignHash": "sha256:9f41c8e200ab4172b88c9901d7a2204f9e81c74200cb",
+  "zeroDawMasterAudioCid": "bafybeizerodawflacspatialmasterequinoxelaurentides",
+  "iotaRagPaperScoreBookLotId": "LOT-IOTA-PAPIER-CHIFFONS-PARTITIONS-300ANS-031",
+  "betaTourShuttleRouteId": "BETA-NAVETTE-ELECTRIQUE-ST-LAURENT-TOUR-04",
+  "storageVolumeCm3": 42000,
+  "transportMassMg": 28500000
+}
+```
+
+### 3.3 Montage 3 : `SarauToJukeboxPlanetaryMusicMontageV50` et `JukeboxListeningAndCatalogIntent` (Guilde musicale planétaire $R_6$ `Sarau` du `Scénario Pi` $\to$ Cache hors ligne `Zero`/`Beta` $\to$ Application d'écoute **`Jukebox`** du `Scénario Lambda` avec pare-feu Couche 7 à 5 barrières)
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "col": "https://w3id.org/collective/v1/",
+    "intentId": "col:intentId",
+    "intentType": "@type",
+    "montageType": "col:montageType",
+    "audioMasterCid": "col:audioMasterCid",
+    "sarauStemRepoCid": "col:sarauStemRepoCid",
+    "originLayer": "col:originLayer",
+    "losslessAudioBitrateKbps": "col:losslessAudioBitrateKbps",
+    "internalCommonsRoyaltyBp": "col:internalCommonsRoyaltyBp",
+    "offlineDtnCachePinnedVerified": "col:offlineDtnCachePinnedVerified",
+    "audienceR0TasteGraphZeroRetentionVerified": "col:audienceR0TasteGraphZeroRetentionVerified",
+    "artistLeaderboardAndStarMetricsBanned": "col:artistLeaderboardAndStarMetricsBanned",
+    "l7DrmAndTelemetryStrippedVerified": "col:l7DrmAndTelemetryStrippedVerified",
+    "l7VanityMetricsIngressBlocked": "col:l7VanityMetricsIngressBlocked",
+    "l7RevenueToInternalReputationBlocked": "col:l7RevenueToInternalReputationBlocked",
+    "nodeCommonsLegalLiabilityShielded": "col:nodeCommonsLegalLiabilityShielded",
+    "l7CommercialStudioCapacityCapBp": "col:l7CommercialStudioCapacityCapBp",
+    "storageVolumeCm3": "col:storageVolumeCm3",
+    "transportMassMg": "col:transportMassMg"
+  },
+  "intentId": "urn:uuid:1a301016-7b01-4d30-9f11-000100020006",
+  "intentType": "col:JukeboxListeningAndCatalogIntent",
+  "montageType": "SarauToJukeboxPlanetaryMusicMontageV50",
+  "audioMasterCid": "bafybeisarauflac24bit48khzveilleeboisboreal001",
+  "sarauStemRepoCid": "bafybeisaraumultitrackstemsveillee001ccbysa",
+  "originLayer": "SOVEREIGN_SARAU_COMMONS",
+  "losslessAudioBitrateKbps": 2304,
+  "internalCommonsRoyaltyBp": 0,
+  "offlineDtnCachePinnedVerified": true,
+  "audienceR0TasteGraphZeroRetentionVerified": true,
+  "artistLeaderboardAndStarMetricsBanned": true,
+  "l7DrmAndTelemetryStrippedVerified": true,
+  "l7VanityMetricsIngressBlocked": true,
+  "l7RevenueToInternalReputationBlocked": true,
+  "nodeCommonsLegalLiabilityShielded": true,
+  "l7CommercialStudioCapacityCapBp": 1500,
+  "storageVolumeCm3": 180,
+  "transportMassMg": 95000
+}
+```
+
+---
+
+## 4. Intentions autopoïétiques de cycle de vie du nœud et de l'ontologie (`v3.3`)
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "col": "https://w3id.org/collective/v1/",
+    "genesis": "col:NodeGenesisIntent",
+    "evolution": "col:NodeEvolutionIntent",
+    "decommission": "col:NodeDecommissionIntent",
+    "ontologyLifecycle": "col:OntologyLifecycleIntent",
+    "bootstrapPathway": "col:bootstrapPathway",
+    "pathway4GuestSanctuaryEnabled": "col:pathway4GuestSanctuaryEnabled",
+    "intentServingFitnessBp": "col:intentServingFitnessBp",
+    "layer7DependencyRatioBp": "col:layer7DependencyRatioBp",
+    "unconsentedRoomAudioVideoRecordingsCount": "col:unconsentedRoomAudioVideoRecordingsCount",
+    "layer3LedgerBalanceBcc": "col:layer3LedgerBalanceBcc",
+    "kmsEnclaveZeroizationDurationMs": "col:kmsEnclaveZeroizationDurationMs",
+    "oasisCanarySimulationTicks": "col:oasisCanarySimulationTicks"
+  },
+  "genesis": {
+    "bootstrapPathway": "LOCAL_MESH_SEED",
+    "pathway4GuestSanctuaryEnabled": true
+  },
+  "evolution": {
+    "intentServingFitnessBp": 9690,
+    "layer7DependencyRatioBp": 220,
+    "oasisCanarySimulationTicks": 10000
+  },
+  "decommission": {
+    "unconsentedRoomAudioVideoRecordingsCount": 0,
+    "layer3LedgerBalanceBcc": 0,
+    "kmsEnclaveZeroizationDurationMs": 39
+  },
+  "ontologyLifecycle": {
+    "oasisCanarySimulationTicks": 10000
+  }
+}
+```

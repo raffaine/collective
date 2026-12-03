@@ -1,0 +1,82 @@
+# 06 — Fournisseurs Couche 7, API transitoires et protocoles de la carapace québécoise (`l6_l7.sock` / `col-adversaryd`) (`SCN-ZERO-SOFTWARE`)
+
+* **Index du répertoire :** [README.md](./README.md) | **Parent conceptuel :** [../README.md](../README.md)
+* **Version anglaise :** [../../detailed/06_layer7_providers_and_apis.md](../../detailed/06_layer7_providers_and_apis.md) | **Édition Brésil (`pt-br`) :** [../../bra/detailed/06_layer7_providers_and_apis.md](../../bra/detailed/06_layer7_providers_and_apis.md)
+
+---
+
+## 1. Architecture de quarantaine du pont avec la Couche 7 (`col-adversaryd`)
+
+Toutes les interactions avec des fournisseurs d'infrastructure externes en Couche 7 durant la **Genèse** (démarrer puis rétrograder la Balise de Genèse), l'**Évolution** (ingérer des paquets libres amont via la Diode de quarantaine Détox ou diffuser des éditions coopératives pour annuler les factures) et le **Déclassement** (détruire les mandataires résiduels, DNS, certificats et comptes de facturation) transitent exclusivement par `/run/collective/ipc/l6_l7.sock` vers `col-adversaryd` dans un **`VLAN 40`** isolé.
+
+* **Zéro clé API dans les Couches 1 à 6 :** Les démons internes (`col-commonsd`, `col-execd`, `col-storaged`) ne détiennent jamais de jetons infonuagiques, de clés bancaires Desjardins/Interac ni d'identifiants DNS.
+* **Filtre de camouflage sémantique ordinaire et *Loi 25* (*RLRQ, c. P-39.1*) :** Tous les appels sortants sont dépouillés des identifiants internes `did:peer`, des noms de résidents et des graphes de vote ; ils n'exposent que les métadonnées institutionnelles de la **coopérative de solidarité ou de travail en logiciel libre** (*Loi sur les coopératives*, *RLRQ, c. C-67.2* et *Loi sur l'économie sociale*, *RLRQ, c. E-1.1.1* ; `Scénario Epsilon`).
+* **Décroissance monotone de la dépendance ($D_t \to 0$) et coupure automatique à `Phi_t = 0 CAD` :** Chaque lien externe porte un contrat explicite de rétrogradation et de résiliation suivi dans le Registre de dépendance héritée en Couche 3.
+
+---
+
+## 2. Catalogue des fournisseurs Couche 7 et contrats API au long du cycle de vie
+
+### 2.1 Catégorie A — Fournisseurs de serveurs nus et VPS au Québec (Balise $\to$ Mandataire $\to$ Suppression)
+
+Utilisés à l'**Étape 1A** pour héberger temporairement la **Balise de Genèse** et sa lentille HTML5 en français (*Loi 101*), réduits à l'**Étape 1B** à un mandataire de bordure sans état (`WireGuard` / relais `Reticulum`), puis supprimés à la **Porte 5 du déclassement**.
+
+| Fournisseur | Principaux points de terminaison REST utilisés par `col-adversaryd` | Rôle dans le cycle de vie et mécanique d'effacement |
+| :--- | :--- | :--- |
+| **OVHcloud Canada — Centre de données de Beauharnois (`BHS`, Québec — hydroélectricité bas-carbone)** (`https://ca.api.ovh.com/1.0`) | • `POST /cloud/project/{serviceName}/instance` (Amorçage Étape 1A avec image NixOS/Collectif)<br>• `POST /cloud/project/{serviceName}/instance/{instanceId}/reinstall` (Rétrogradation Étape 1B vers image mandataire lecture seule de `64 MiB`)<br>• `DELETE /cloud/project/{serviceName}/instance/{instanceId}` (Porte 5 : destruction définitive et coût `0 CAD`) | Fournisseur primaire québécois privilégiant l'hydroélectricité locale. À la **rétrogradation Étape 1B**, `col-adversaryd` efface `/var/lib/collective/kms/` en mémoire vive avant de déclencher `/reinstall`, ne laissant qu'un passe-plat WireGuard sans clé privée. |
+| **Vultr Montréal (`YUL`) / Hetzner Cloud API** (`api.vultr.com/v2`, `api.hetzner.cloud/v1`) | • `POST /v2/instances` $\to$ `POST /v2/instances/{id}/reinstall` $\to$ `DELETE /v2/instances/{id}` | Repli géographique à faible latence sur l'Île de Montréal lorsque la coopérative détient déjà des crédits prépayés. |
+
+#### Exemple de séquence de rétrogradation Étape 1B dans `col-adversaryd`
+```http
+# Étape 1 : Après vérification de la racine Merkle-CRDT sur VLAN 30, effacement KMS en < 100 ms
+# Étape 2 : Reconstruction de l'instance OVHcloud Beauharnois en mandataire sans état en lecture seule
+POST https://ca.api.ovh.com/1.0/cloud/project/qc48192901/instance/inst-zero-bhs01/reinstall HTTP/1.0
+X-Ovh-Application: <JETON_COFFRE_CARAPACE_OVH>
+Content-Type: application/json
+
+{
+  "imageId": "collectif-mandataire-l7-sans-etat-v32-ro",
+  "userData": "#cloud-config\nwrite_files:\n  - path: /etc/wireguard/wg-proxy.conf\n    content: |\n      # Tunnel chiffre sans etat vers le noeud local de ruelle ; zero cle privee stockee\n"
+}
+```
+
+---
+
+### 2.2 Catégorie B — DNS (`CIRA .ca` / `deSEC.io`), découverte `did:web` et TLS ACME
+
+| Fournisseur / Protocole | Opérations API | Rôle et démontage à la Porte 5 |
+| :--- | :--- | :--- |
+| **Registraire `CIRA (.ca / .qc.ca)` / `deSEC.io` (API DNSSEC sans but lucratif)** (`desec.io/api/v1`) | • `POST /api/v1/domains/{domaine}/rrsets/` (`A`, `AAAA`, `TLSA`/`TXT` pour `balise.collectif.coop.qc.ca`)<br>• `PATCH /api/v1/domains/{domaine}/rrsets/{sousnom}/{type}/` (Publication d'un enregistrement TXT `_tombstone`)<br>• `DELETE /api/v1/domains/{domaine}/rrsets/{sousnom}/{type}/` | Publie les enregistrements DNSSEC de la Balise de Genèse. Au **déclassement**, remplace l'adresse active par un enregistrement TXT `_tombstone` signé pointant vers le nœud successeur et supprime `A`/`AAAA`. |
+| **Let's Encrypt / RFC 8555 ACME v2** (`acme-v02.api.letsencrypt.org`) | • `POST /acme/new-order` (défi `dns-01` évitant d'ouvrir le port 80 sur le `VLAN 30` domestique)<br>• `POST /acme/revoke-cert` (Porte 5 : révocation cryptographique immédiate) | Délivre les certificats TLS de la lentille HTML5 de la Balise et les révoque automatiquement lors du déclassement. |
+
+---
+
+### 2.3 Catégorie C — Ingestion amont (Diode Détox), archives mondiales et antériorité (`OPIC / CIPO`)
+
+| Fournisseur | Protocoles et endpoints | Règle de quarantaine et réduction de dépendance ($D_t \downarrow$) |
+| :--- | :--- | :--- |
+| **GitHub / GitLab / Codeberg REST et Git Smart-HTTP** | • `GET /repos/{org}/{depot}/tarball/{commit_sha}` (Lecture seule par empreinte SHA-256 figée vers le bac à sable Détox)<br>• `POST /repos/{org}/{depot}/git/blobs` (Miroir public camouflé) | **Entrée :** Strictement en lecture seule par empreinte SHA-256 ; dépouillé de toute télémétrie, binaire fermé et virgule flottante avant d'entrer dans `/var/lib/collective/nix-store/`.<br>**Sortie :** Les validations publiques sont réécrites par le **Filtre de camouflage sémantique ordinaire** sous la seule identité de la coopérative québécoise. |
+| **Substituts binaires NixOS (`cache.nixos.org`) et GNU Guix (`ci.guix.gnu.org`)** | • `GET /{store_hash}.narinfo` et `GET /nar/{nar_hash}.nar.xz` | Utilisés à l'**Étape 1A** pour accélérer l'amorçage initial ; désactivés aussitôt que la ferme de compilation locale produit son propre cache hors ligne ($D_{\mathrm{compute}} \to 0\,\mathrm{bp}$). |
+| **Software Heritage (`archive.softwareheritage.org/api/1`) et dépôt défensif `OPIC / CIPO` (Canada)** | • `POST /api/1/origin/save/git/url/{url_origine}/`<br>• Dépôt d'antériorité (*Prior Art*) sous licences **GNU AGPLv3 / CERN-OHL-S v2** et *Loi sur le droit d'auteur du Canada* | Ancré à la **Phase 4 de ratification** et à la **Porte 1 du déclassement** pour protéger le commun logiciel contre toute appropriation corporative. |
+
+---
+
+### 2.4 Catégorie D — Vitrines coopératives, *Caisse d'économie solidaire Desjardins* et règlement (`Phi_t = 0 CAD`)
+
+| Fournisseur (Carapace Québec `qc/`) | API et mécanismes utilisés par `col-adversaryd` | Contrôles constitutionnels `Phi_t = 0 CAD` et confidentialité |
+| :--- | :--- | :--- |
+| **itch.io Wharf / Butler API et Steamworks Web API (`partner.steam-api.com`)** | • `butler push build.zip collectif-qc/oasis:linux-amd64`<br>• `POST /ISteamApps/SetAppBuildLive/v2/`<br>• `GET /ISteamMicroTxn/GetReport/v5/` (Rapprochement en lecture seule dans `col-adversaryd`) | Les binaires diffusés vers l'extérieur ne contiennent **zéro DRM et zéro télémétrie**. Dès que les recettes mensuelles atteignent le plafond des factures résiduelles `Phi_t`, `col-adversaryd` bascule automatiquement les vitrines externes en mode **« Don communautaire 100 % gratuit / 0 CAD »** jusqu'à la fin du cycle. |
+| **Rails coopératifs québécois : *Caisse d'économie solidaire Desjardins* (`AccèsD Affaires` / `ISO 20022`), *Virement Interac* et `Stripe Canada` / `OpenCollective`** | • `GET /api/ca/iso20022/camt053` (Rapprochement des dépôts coopératifs dans `VLAN 40`)<br>• `POST /api/ca/interac/payouts` (Versement vers la **Fiducie d'utilité sociale `FUS`, art. 1270 C.c.Q.** pour taxes foncières et Hydro-Québec)<br>• `DELETE /api/l7/webhooks/billing` (Fermeture à la Porte 5) | Strictement confiné dans le sous-graphe `carapace:fiduciary` de la **coopérative de solidarité** (*RLRQ, c. C-67.2*) ; **aucun montant en CAD** ne pénètre dans les lentilles quotidiennes Couche 6 ni dans le Grand Livre Thermodynamique Couche 3, et la facturation se coupe dès `Phi_t = 0 CAD`. |
+
+---
+
+### 2.5 Catégorie E — Canaux Couche 7 encadrés pour le stockage numérique (`PaaS` au repos) et le calcul / compilation (`SaaS`)
+
+Le Scénario Zéro discipline l'interaction avec la Couche 7 pour le stockage au repos (`SovereignDataStorageVaultIntent` / `ErasureCodedStorageLeaseV50`, transport en mouvement délégué au `Scénario Beta` via `dataTransferDelegatedToScenarioBeta == true`) et le calcul / compilation (`SpecializedComputeAndCompilationServiceIntent` / `DeterministicComputeBatchLeaseV50`) :
+
+| Domaine et direction | Contrat API / protocole Couche 7 (`l6_l7.sock` via `col-adversaryd`) | Discipline constitutionnelle, vérification et règlement `Phi_t` / Fonds $R_0$ |
+| :--- | :--- | :--- |
+| **1. Contracter du stockage numérique *via* la Couche 7 (`INBOUND_CONTRACTED_L7_BLIND_FALLBACK`)** | • **API S3 / stockage objet froid au Canada** (OVH Object Storage Beauharnois `BHS`, Backblaze, Wasabi `ca-central`) : `PUT /v1/blind-shards/{shard_cid}` et `GET /v1/blind-shards/{shard_cid}`<br>• Activé uniquement tant que la grappe NVMe/SSD locale amorce sa capacité ($D_{\mathrm{storage}} > 0$). | **1. Chiffrement aveugle à la source (`clientSideCiphertextVerified == true`) :** `col-storaged` chiffre localement en $R_0/R_1$ (`XChaCha20-Poly1305`), uniformise les tailles en puissances de deux et découpe en fragments Reed-Solomon `k-de-n` avant `l6_l7.sock`.<br>**2. Transport délégué au `Scénario Beta` (`dataTransferDelegatedToScenarioBeta == true`).**<br>**3. Évacuation locale automatique ($D_{\mathrm{storage}} \to 0$) :** Suppression distante dès l'ajout de disques locaux (`Scénario Mu`/`Alpha`). |
+| **2. Offrir du stockage numérique *à* la Couche 7 (`OUTBOUND_OFFERED_L7_ARCHIVAL_PAAS`)** | • **Point d'archivage S3 adressé par contenu et épinglage IPFS / Software Heritage** exposé sur `VLAN 40` (`POST /api/l7/paas/v1/storage-leases`, `PUT /api/l7/paas/v1/objects/{cid}`)<br>• Offert aux coopératives québécoises, cégeps, universités et archives scientifiques via `Scénario Epsilon`. | **1. Préemption constitutionnelle du commun (`commonsStoragePreemptionGuaranteed == true`) :** Plafonné aux surplus ; tout besoin interne (`Tau`, `Kappa`, `Iota`, `Alpha`, `Chi`) préempte instantanément.<br>**2. Zéro connaissance et plafond `Phi_t = 0 CAD`.** |
+| **3. Contracter de la puissance de calcul *via* la Couche 7 (`INBOUND_CONTRACTED_L7_BURST_RUNNER`)** | • **Exécuteurs éphémères nus / GPU / Nix Remote-Builder** (`ssh-ng://`, OVHcloud Beauharnois `BHS` ou grilles publiques) appelés via `l6_l7.sock` lors de pointes temporaires ($D_{\mathrm{compute}} > 0$). | **1. Zéro sortie de données privées $R_0/R_1$** (interdit aux données familiales ou cliniques `Chi`).<br>**2. Double vérification reproductible (`reproducibleReceiptVerificationRequired == true`) :** Comparaison bit à bit (`deterministicOutputCid`) avant admission dans `/var/lib/collective/nix-store/`. |
+| **4. Offrir du calcul et de la compilation *à* la Couche 7 (`OUTBOUND_OFFERED_L7_COOPERATIVE_SAAS`)** | • **Passerelle REST/gRPC de compilation hermétique, simulation Oasis/`FEA` bois `CSA O86` et rendu par lots** sur `VLAN 40` (`POST /api/l7/saas/v1/compile-jobs`, `POST /api/l7/saas/v1/fea-oasis-sim`)<br>• Offert aux fondations libres, studios indépendants montréalais et coopératives durant les fenêtres énergétiques favorables (`Scénario Beta`). | **1. Bacs à sable `VLAN 40` / `WASM` / `KVM` isolés en matériel (`l7TenantSandboxEscapePacketsCount == 0`)** avec récupération de `>= 8 000 bp` de chaleur vers les bains (`Zeta`) et serres hivernales (`Gamma`).<br>**2. Conformité `LNT` (*RLRQ, c. N-1.1*), ordres/syndicats (`R0StatutoryLicenseAndUnionVaultV50`) et versement direct au Fonds fiduciaire privé non custodial $R_0$ (`statutoryMinimumWageAndUnionFloorCompliant == true`)** conforme à la *Loi 25* (*RLRQ, c. P-39.1*). |

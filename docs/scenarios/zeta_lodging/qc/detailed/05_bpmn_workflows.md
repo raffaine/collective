@@ -1,0 +1,90 @@
+# Module 05 : Flux BPMN 2.0 exécutables — Cycle de vie du nœud, hyperviseur enveloppant à deux vitesses et montages de maison de bains (`SCN-ZETA-LODGE`)
+
+* **Scénario :** Scénario Zêta — Habitation démarchandisée en Fiducie d'utilité sociale (`FUS`) et Maisons de bains régénératrices (`SCN-ZETA-LODGE`)
+* **Index parent :** [qc/detailed/README.md](./README.md) · [README principal (fr-CA)](../README.md)
+* **Miroir anglais :** [../../detailed/05_bpmn_workflows.md](../../detailed/05_bpmn_workflows.md)
+
+---
+
+## 1. Flux 1 : Cycle de vie autopoïétique du nœud (`ZetaAutopoieticLifecycleProcess`)
+
+Orchestre la **Genèse du nœud (`NodeGenesisIntent`)**, l'**Évolution sur 3 axes (`NodeEvolutionIntent`)** et le **Décommissionnement sans éviction en 6 portes (`NodeDecommissionIntent`)** sur les deux domaines couplés (`ZetaDecommodifiedShelterNode` + `ZetaRegenerativeBathhouseNode`).
+
+```mermaid
+flowchart TD
+    Start(["Déclencheur de genèse :<br/>Voie A (LOCAL_MESH_SEED) ou<br/>Voie B (LEGACY_BEACON_BOOTSTRAP)"])
+    P1["1. Amorçage cryptographique et verrouillage antispéculatif FUS<br/>Émettre did:collective:node:zeta-decommodified-shelter & zeta-regenerative-bathhouse<br/>Épingler @context hors ligne urn:cid:bafkreizeta33contextv50 et acte FUS (art. 1270 C.c.Q.)"]
+    P2["2. Vérification R0_INTERIOR_DARK et boucles thermodynamiques<br/>Vérifier internalRentBcc == 0 et r0InteriorSensorsPermitted == false<br/>Vérifier DWHR cuivre >= 5 500 bp, marais HRT >= 259 200 s et caveau <= -25 Pa"]
+    P3["3. Liaison hyperviseur d'enveloppe et activation refuge Voie 4<br/>Lier Gamma, Delta, Lambda, Alpha, Xi, Omicron, Tau, Phi, Bêta, Mu, Êta, Nu<br/>Activer AnonymousShelterAndBathhouseSanctuaryPassV50 (clé laiton < 500 ms)"]
+    Active["FONCTIONNEMENT ACTIF COUPLÉ<br/>Domaine A : Habitation FUS sans loyer, tampon refuge >= 500 bp et enveloppe à 2 vitesses<br/>Domaine B : Bains chaleur résiduelle (313 150 mK), marais 72 h hors gel et caveau <= -25 Pa"]
+    EvoGate{"Évolution trimestrielle ou<br/>rétrofit hydronique Stade II ?"}
+    Evo["Exécuter NodeEvolutionIntent<br/>Canari Oasis 10 000 ticks (Couche 1b, 0x01)<br/>Rétrofits Stade II OpenDWHR-55 et OpenVault-Neg25Pa (Phi_t -> 0, D_t -> 0 bp)"]
+    DecomGate{"Décommissionnement ou<br/>CELLULAR_NODE_MERGER ?"}
+    G1["Portes 1 et 2 : Relocalisation sans éviction (résidents, refuges Omicron/§ 1974.1 C.c.Q., Voie 4)<br/>Réancrer les baux EnvelopingBoundaryLeaseV50 des nœuds-enfants"]
+    G3["Portes 3 à 6 : Fin de maturation biocharbon et récupération Kigumi/DWHR (cm³, mg)<br/>Maintenir FUS perpétuelle, vérifier loyer 0 BCC et zéroïser clés (< 100 ms)"]
+    End(["Décommissionné ou fusionné proprement sans éviction ni déchet"])
+
+    Start --> P1 --> P2 --> P3 --> Active
+    Active --> EvoGate
+    EvoGate -- "Oui" --> Evo --> Active
+    EvoGate -- "Non" --> DecomGate
+    DecomGate -- "Non" --> Active
+    DecomGate -- "Oui" --> G1 --> G3 --> End
+```
+
+---
+
+## 2. Flux 2 : Domaine A — Habitation en `FUS`, hyperviseur d'enveloppe à deux vitesses et montage *Kigumi* au fil de la vie (`ZetaAdaptiveShelterAndEnvelopingProcess`)
+
+Compile `HousingStewardshipIntent` / `AdaptiveShelterAndHospitalityMontageV50` et `LodgingIntent` / `AnonymousShelterAndBathhouseSanctuaryPassV50` avec gouvernance `EnvelopingBoundaryLeaseV50` à deux vitesses :
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant Res as Résident / Pair en visite / Invité Voie 4
+    participant ZetaA as Domaine A : ZetaDecommodifiedShelterNode
+    participant XiAlpha as Scénario Xi / Alpha (Kigumi CSA O86 et mobilier)
+    participant LifeStage as Scénario Delta / Omicron / Tau / Phi
+    participant BetaGamma as Scénario Bêta / Gamma / Lambda
+
+    LifeStage->>ZetaA: 1. Déclencheur de vie (cocon Delta, sortie § 1974.1/Omicron, studio Tau, plain-pied Phi)
+    Res->>ZetaA: 2. Signer HousingStewardshipIntent ou LodgingIntent < 500 ms (internalRentBcc == 0)
+    ZetaA->>ZetaA: 3. Vérifier r0InteriorSensorsPermitted == false et allouer plancher 43 MJ/jour
+    ZetaA->>XiAlpha: 4. Reconfigurer cloisons modulaires Kigumi et mobilier (storageVolumeCm3, transportMassMg)
+    ZetaA->>BetaGamma: 5. Dépêcher triporteur clouté Bêta, gamelles Gamma et don culturel Lambda facultatif
+    ZetaA->>ZetaA: 6. Appliquer EnvelopingBoundaryLeaseV50 (Voie rapide L2 Prio 999 + Voie lente Diff sémantique)
+```
+
+---
+
+## 3. Flux 3 : Domaine B — Maison de bains à chaleur résiduelle, `DWHR` en cuivre ($\ge 5\,500\,\mathrm{bp}$), marais filtrant `72 h` et montage biocharbon (`ZetaThermodynamicBathhouseProcess`)
+
+Orchestre `ThermodynamicBathhouseAndNutrientMontageV50` entre donneurs de chaleur résiduelle (`Zéro`, `Epsilon`, `Gamma`, `Thêta`), serpentins `DWHR` en cuivre, bassins nordiques, marais souterrains hors gel de `72 h`, caveaux sous dépression et destinataires agricoles (`Mu`, `Êta`) :
+
+```mermaid
+flowchart TD
+    Heat(["Donneurs de chaleur résiduelle (55 à 65 C) :<br/>Serveurs Zéro/Epsilon + Fours Gamma + Fonderie Thêta"])
+    Manifold["1. Collecteur hydronique des bains et DWHR cuivre (dwhrEfficiencyMinBp >= 5 500 bp)<br/>Chauffer bassins (313 150 mK / 40,0 C), saunas cèdre blanc (358 150 mK) et buanderie ozone"]
+    Somatic["2. Boucle de récupération somatique et textile (BathhouseAndLaundrySlotIntent)<br/>Hydrothérapie quotidienne gardiens Sigma et invités Voie 4 + serviettes Scénario Nu"]
+    Split{"Séparation des<br/>flux d'effluents"}
+    Grey["3A. Marais filtrant souterrain hors gel (eaux grises)<br/>Vérifier rétention hydraulique wetlandHrtMinS >= 259 200 s (72 heures)<br/>Épurer à >= 8 000 bp -> Irriguer vergers boréaux Scénario Êta"]
+    Black["3B. Caveau biocharbon et struvite sous pression négative<br/>Maintenir compostVaultMaxPressurePa <= -25 Pa (100 % sans odeur)<br/>Maturation lot (storageVolumeCm3, transportMassMg) -> Scénario Bêta -> Bioraffinerie Mu"]
+
+    Heat --> Manifold --> Somatic --> Split
+    Split -- "Eaux grises douches et buanderie" --> Grey
+    Split -- "Caveau biocharbon sec / micro-mousse" --> Black
+```
+
+### Fragment XML BPMN 2.0 exécutable (`ZetaThermodynamicBathhouseProcess`)
+```xml
+<bpmn:process id="ZetaThermodynamicBathhouseProcess" isExecutable="true">
+  <bpmn:startEvent id="Start_BathhouseCycle" name="BathhouseAndLaundrySlotIntent ou tournee technique hebdomadaire 15 min"/>
+  <bpmn:serviceTask id="Task_CaptureWasteHeatAndDwhr" name="Domaine B : Capter chaleur residuelle et verifier DWHR cuivre (dwhrEfficiencyMinBp &gt;= 5500)"/>
+  <bpmn:serviceTask id="Task_MaintainHydrotherapyPools" name="Domaine B et Sigma : Maintenir bassins a 313 150 mK et serviettes Scenario Nu (internalRentBcc == 0)"/>
+  <bpmn:parallelGateway id="Fork_SanitationLoops" name="Separer les flux eaux grises et biocharbon-struvite"/>
+  <bpmn:serviceTask id="Task_72hConstructedWetland" name="Domaine B et Eta : Verifier HRT marais 72 h (wetlandHrtMinS &gt;= 259200) et irriger vergers"/>
+  <bpmn:serviceTask id="Task_NegativePressureBiocharVault" name="Domaine B, Beta et Mu : Maintenir caveau &lt;= -25 Pa et exporter lot (storageVolumeCm3, transportMassMg)"/>
+  <bpmn:parallelGateway id="Join_SanitationLoops" name="Cycle thermodynamique et nutriments en boucle fermee verifie"/>
+  <bpmn:endEvent id="End_BathhouseCycleComplete" name="Recuperation somatique et retour ecologique des nutriments completes"/>
+</bpmn:process>
+```

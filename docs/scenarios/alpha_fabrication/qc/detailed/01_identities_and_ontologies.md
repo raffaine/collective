@@ -1,0 +1,534 @@
+# Module 01 : Identités sémantiques, ontologie des matériaux et cycle ontologique en 6 étapes (`SCN-ALPHA-FAB`)
+
+* **Scénario :** Scénario Alpha — Fabrication conviviale, plans paramétriques, réparation de cycle complet et Bibliothèque d'outils (`SCN-ALPHA-FAB`)
+* **Index :** [detailed/README.md](./README.md) · [README principal (`fr-ca`)](../README.md)
+* **Spécification anglaise (`en-us`) :** [../../detailed/01_identities_and_ontologies.md](../../detailed/01_identities_and_ontologies.md)
+* **Édition Brésil & Lusophonie (`pt-br`) :** [../../bra/detailed/01_identities_and_ontologies.md](../../bra/detailed/01_identities_and_ontologies.md)
+
+---
+
+## 1. Identités cryptographiques et ancres de confiance dans les deux domaines
+
+Le Scénario Alpha sépare les identités matérielles des installations, les qualifications de sécurité des personnes et les jetons anonymes d'accueil afin de rendre les interverrouillages `CNESST / CSA Z460` infalsifiables tout en gardant la création en $R_0$ et le sanctuaire `R0_GUEST` totalement exempts de surveillance (`Loi 25`).
+
+| Classe d'identité | Format / Identifiant | Domaine lié et finalité cryptographique |
+| :--- | :--- | :--- |
+| **1. Identité du Domaine A (`AlphaFabShopNode`)** | `did:collective:node:alpha-fab-shop:<bassin>-<baie>` (`Ed25519` + `X25519` dans l'enclave `col-kmsd`) | Signe les annonces de capacité d'atelier, les ententes récursives `DAG BOM` (`Scénario Êta`), les preuves métrologiques et les **certificats de rétrofit Droit à la réparation Stade II** (`ProofOfStewardshipRetrofitRecordV50`). |
+| **2. Identité du Domaine B (`AlphaToolLibraryNode`)** | `did:collective:node:alpha-tool-lib:<bassin>-<reserve>` (`Ed25519` + lecteur NFC/UHF local) | Signe les baux de garde d'outils (`ToolCustodyLeaseV50`), les fiches de triage du Café de réparation, les reçus de démontage circulaire (`fBOM`) et les accès hors pointe `PersonalSlotIntent` en $R_0$. |
+| **3. Identité de cellule et contrôleur machine** | `did:collective:hw:alpha-cell:<classe>-<cid-serie>` (MCU RISC-V `GRBL`/`LinuxCNC` ou automate sur `VLAN 20`) | Authentifie la télémétrie temps réel de broche/soudeuse, l'arrêt d'urgence `< 5 ms`, l'activation des contacteurs `LOTO` et le suivi harmonique continu des roulements Stade III (`BearingHarmonicTelemetryV50`). |
+| **4. Gardien et apprenti de métier ($N_s$)** | `did:peer:4z...` + justificatifs sélectifs `BBS+` du **Pilier II (`collective:WorkCapabilityMatrix`, `Scénario Kappa`)** | Prouve la qualification machine (`TIER_1_APPRENTICE_TETHER`, `TIER_2_SOLO_OPERATOR`, `TIER_3_MASTER_RETROFIT_STEWARD`) devant le verrou matériel sans divulguer d'identité civile (`Loi 25`) ; ancre la voix $V_i(t) = 1 + R_i(t)$. |
+| **5. Emprunteur d'outil du voisinage ($N_p$)** | Présentation `BBS+` non corrélable issue de `ToolLibraryMemberCredentialV50` | Déverrouille les outils portatifs Tier 1/2 au comptoir du Domaine B sous contrat de commodat gratuit (`art. 2313 C.c.Q.`) sans créer de dossier de projets personnels. |
+| **6. Jeton de sanctuaire de réparation d'urgence Chemin 4 (`R0_GUEST`)** | `urn:collective:ephemeral:alpha-repair-sanctuary:<nonce-aveugle-24h>` (`AnonymousRepairSanctuaryTicketV50`) | Délivré avec **zéro pièce d'identité, zéro réputation ($R_i = 0$) et zéro paiement (`0 CAD`)** à tout voisin ou personne en situation de crise arrivant avec un fauteuil roulant, marchette, poussette, lunettes, poêle ou verrou d'abri brisé. |
+
+---
+
+## 2. Qualifications du Pilier II et intégration par rétrofits Stade II (`Scénario Kappa`)
+
+1. **Niveau 0 — Établi libre et diagnostic du Café de réparation (`TIER_0_OPEN_BENCH`) :** Outils manuels, multimètres, alimentations `5V`/`12V`, démonte-pneus et couture manuelle accessibles à tous ($N_p$ et `R0_GUEST`) après une brève lecture audio/visuelle de sécurité en français (`Loi 101`).
+2. **Niveau 1 — Double clé tuteur-apprenti (`TIER_1_APPRENTICE_TETHER`) :** Imprimantes 3D, découpeuses laser, perceuses à colonne, soudure électronique et **assemblage des trousses de rétrofit Stade II**. Exige deux cartes NFC tapées en `< 3 000 ms` (apprenti + tuteur `TIER_2+`). Réussir un rétrofit Stade II (remplacement d'une carte propriétaire verrouillée par un contrôleur RISC-V + capteur MEMS sur un appareil récupéré) émet `ProofOfStewardshipRetrofitRecordV50` et octroie `250 bp` à `500 bp` initiaux ($\Delta R_i$) depuis `R_i(0) = 0`.
+3. **Niveau 2 — Opérateur autonome et créateur hors pointe $R_0$ (`TIER_2_SOLO_OPERATOR`) :** Toupies CNC 3/4 axes, bancs de scie, dégauchisseuses, tours à métal et soudeuses MIG/TIG après validation pratique signée par deux gardiens `TIER_3`. Débloque les créneaux `PersonalSlotIntent` (`ZERO_ARTIFACT_TELEMETRY_R0`).
+4. **Niveau 3 — Maître machiniste, métrologue et architecte de rétrofit (`TIER_3_MASTER_RETROFIT_STEWARD`) :** Centres 5 axes, bancs haute puissance (`>= 20` cycles vérifiés `collective:thermodynamicProof`).
+
+---
+
+## 3. Cycle de vie opérationnel en 6 étapes des intentions, plans paramétriques et ontologies
+
+```mermaid
+flowchart TD
+    S1["Étape 1 : Émergence vernaculaire dans G_dialect^(k)<br/>('2×4', '3/4 de pouce', 'calibre #16', 'tuyau 1,5 po sch 40')"]
+    S2["Étape 2 : Foncteur SI à la bordure et liaison QUDT / SHACL<br/>(38 100 um DE, -15 um ajustement, entiers SI 64 bits)"]
+    S3["Étape 3 : Frontière @vocab: null, Cascade L4 en 3 niveaux & Canari Oasis 10 000 ticks<br/>(Niveau 1 passes, Niveau 2 flasque M6 boulonnée)"]
+    S4["Étape 4 : Ratification guilde V_i(t) = 1 + R_i(t) & Veto éthique Chambre (N_p)<br/>(Context_CID hors-ligne épinglé aux 3 Bibliothèques souveraines)"]
+    S5["Étape 5 : Compilation G-code/BPMN & Équilibre dormant<br/>(Dérive ascendante : Arrêt dur Niveau 3 -> Diff sémantique C6)"]
+    S6["Étape 6 : Sélection thermodynamique stigmérgique & Aliasing @context<br/>(MTBF empirique + lambda_ERC actualisent collective:thermodynamicProof)"]
+
+    S1 --> S2 --> S3 --> S4 --> S5 --> S6
+    S5 -- "Arrêt dur Niveau 3 (Diff sémantique)" --> S2
+    S6 -- "Retour d'usure sur le terrain" --> S1
+```
+
+### Localisation SI à la bordure (Chantier québécois $\to$ Entiers SI 64 bits)
+* `"2×4"` blanchi $\to$ `38000` × `89000` (`um`)
+* `"3/4 de pouce"` (contreplaqué `4×8`) $\to$ `19050` (`um`) ; feuille `1220000` × `2440000` (`um`)
+* `"1,5 pouce"` tuyau schedule 40 $\to$ `38100` (`um`)
+* `"18 000 tr/min"` $\to$ `1884955` (`mrad_s`) ou `300` (`Hz`)
+* `"4,5 kW"` $\to$ `4500000` (`mW`) et plafond sonore `"85,0 dBA"` $\to$ `8500` (`cB`)
+
+---
+
+## 3.5 Ontologie des matériaux consommés (`MaterialStockLotV50`), encombrement et plans comme flux BPMN récursifs
+
+1. **État de maturité des matériaux (`alpha:materialMaturityState`) :**
+   * **`RAW_FEEDSTOCK`** : Bobines de filament (`1 000 000 mg` PETG-CF `1 750 um`), madriers bruts (`épinette/merisier/cèdre` `Scénario Êta`), barres d'aluminium `6061-T6`.
+   * **`DEVELOPED_INTERMEDIATE`** : Pièces déjà rabotées et **pré-coupées** (`40 000 × 60 000 × 850 000 um`), goussets découpés ou **chutes récupérables** automatiquement ré-inventoriées après sciage (court-circuitant le délignage/rabotage en BPMN).
+   * **`COMPOSITE_SUBASSEMBLY`** & **`FINISHED_DURABLE_ARTIFACT`** : Enveloppes vérifiées en espace de stockage (`storageVolumeCm3`, `rackSlotClass`, humidité `humidityCeilingRhBp <= 1500` en boîte sèche pour filaments) et masse de transport (`transportMassMg`) liée aux caisses du `Scénario Bêta` (`BACKPACK_COURIER_5KG <= 5 000 000 mg`, `CARGO_BIKE_EURO_TOTE_45KG <= 45 000 000 mg`, `ARTICULATED_TRIKE_TRAILER_180KG <= 180 000 000 mg`).
+2. **Plans comme flux BPMN 2.0 exécutables (`BlueprintExecutionWorkflowV50`) + Artéfacts visuels (`VisualArtifactBundleV50`) :** Associent `gltfExplodedViewCid`, `stepCadGeometryCid` (`stepAssetHostCamOnly: true` — `0 STEP` dans le WASM `L1b`), `svgNestingLayoutCid` et `eInkAssemblyCardCid`.
+3. **Les six plans phares fédérés (`Êta` + `Mu` + `Thêta` + `Nu` + `Alpha` $\to$ `Bêta`) :** `SimpleKigumiWoodFrameBedBlueprintV50`, `ModularSpringSupportedMattressBlueprintV50`, `WheeledYearRoundHerbPlanterBlueprintV50`, `ScaledHydronicHeatCaptureManifoldBlueprintV50`, `MobileChickenTractorAndEggMobileBlueprintV50` et `ModularArtisanBakeryAndPastaToolsetBlueprintV50`.
+
+---
+
+## 4. Paquet JSON-LD `@context` hors-ligne et formes W3C `SHACL` (`SCN-ALPHA-FAB`)
+
+### 4.1 Paquet `@context` hors-ligne (`urn:cid:bafkreialpha33contextv50`)
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "collective": "https://w3id.org/collective/v1/",
+    "alpha": "https://w3id.org/collective/v1/alpha#",
+    "qudt": "http://qudt.org/schema/qudt/",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "id": "@id",
+    "type": "@type",
+    "AlphaFabShopNode": "alpha:AlphaFabShopNode",
+    "AlphaToolLibraryNode": "alpha:AlphaToolLibraryNode",
+    "BlueprintSpecification": "alpha:BlueprintSpecification",
+    "FunctionalBOM": "alpha:FunctionalBOM",
+    "MaterialStockLotV50": "alpha:MaterialStockLotV50",
+    "VisualArtifactBundleV50": "alpha:VisualArtifactBundleV50",
+    "RecursiveCompositeNodeV50": "alpha:RecursiveCompositeNodeV50",
+    "SimpleKigumiWoodFrameBedBlueprintV50": "alpha:SimpleKigumiWoodFrameBedBlueprintV50",
+    "ModularSpringSupportedMattressBlueprintV50": "alpha:ModularSpringSupportedMattressBlueprintV50",
+    "WheeledYearRoundHerbPlanterBlueprintV50": "alpha:WheeledYearRoundHerbPlanterBlueprintV50",
+    "ScaledHydronicHeatCaptureManifoldBlueprintV50": "alpha:ScaledHydronicHeatCaptureManifoldBlueprintV50",
+    "MobileChickenTractorAndEggMobileBlueprintV50": "alpha:MobileChickenTractorAndEggMobileBlueprintV50",
+    "ModularArtisanBakeryAndPastaToolsetBlueprintV50": "alpha:ModularArtisanBakeryAndPastaToolsetBlueprintV50",
+    "ToolCustodyLeaseV50": "alpha:ToolCustodyLeaseV50",
+    "blueprintSpecification": { "@id": "alpha:blueprintSpecification" },
+    "visualArtifactBundle": { "@id": "alpha:visualArtifactBundle" },
+    "recursiveCompositeBuildTree": { "@id": "alpha:recursiveCompositeBuildTree" },
+    "childCompositeNodes": { "@id": "alpha:childCompositeNodes", "@container": "@list" },
+    "consumedMaterialLot": { "@id": "alpha:consumedMaterialLot" },
+    "finishedCompositeArtifactEnvelope": { "@id": "alpha:finishedCompositeArtifactEnvelope" },
+    "cribStorageAndExergyVerification": { "@id": "alpha:cribStorageAndExergyVerification" },
+    "blueprintClass": { "@id": "alpha:blueprintClass", "@type": "xsd:string" },
+    "blueprintSpecificationCid": { "@id": "alpha:blueprintSpecificationCid", "@type": "xsd:string" },
+    "stepAssetHostCamOnly": { "@id": "alpha:stepAssetHostCamOnly", "@type": "xsd:boolean" },
+    "nodeId": { "@id": "alpha:nodeId", "@type": "xsd:string" },
+    "modalityClass": { "@id": "alpha:modalityClass", "@type": "xsd:string" },
+    "bpmnSubProcessId": { "@id": "alpha:bpmnSubProcessId", "@type": "xsd:string" },
+    "assignedWorkcellId": { "@id": "alpha:assignedWorkcellId", "@type": "xsd:string" },
+    "sourceScenario": { "@id": "alpha:sourceScenario", "@type": "xsd:string" },
+    "preCutDevelopedStockShortCircuit": { "@id": "alpha:preCutDevelopedStockShortCircuit", "@type": "xsd:boolean" },
+    "skippedRoughSawingAndPlaningTasks": { "@id": "alpha:skippedRoughSawingAndPlaningTasks", "@type": "xsd:string" },
+    "lotId": { "@id": "alpha:lotId", "@type": "xsd:string" },
+    "materialClass": { "@id": "alpha:materialClass", "@type": "xsd:string" },
+    "reCatalogedRemnantLotId": { "@id": "alpha:reCatalogedRemnantLotId", "@type": "xsd:string" },
+    "filamentDiameterUm": { "@id": "alpha:filamentDiameterUm", "@type": "xsd:long" },
+    "remainingSpoolMassAfterMg": { "@id": "alpha:remainingSpoolMassAfterMg", "@type": "xsd:long" },
+    "assembledFootprintXUm": { "@id": "alpha:assembledFootprintXUm", "@type": "xsd:long" },
+    "assembledFootprintYUm": { "@id": "alpha:assembledFootprintYUm", "@type": "xsd:long" },
+    "assembledFootprintZUm": { "@id": "alpha:assembledFootprintZUm", "@type": "xsd:long" },
+    "scenarioBetaTransitHandoffReady": { "@id": "alpha:scenarioBetaTransitHandoffReady", "@type": "xsd:boolean" },
+    "totalStagedInputStorageVolumeCm3": { "@id": "alpha:totalStagedInputStorageVolumeCm3", "@type": "xsd:long" },
+    "cribAvailableFreeRackVolumeCm3": { "@id": "alpha:cribAvailableFreeRackVolumeCm3", "@type": "xsd:long" },
+    "totalExergyBudgetUj": { "@id": "alpha:totalExergyBudgetUj", "@type": "xsd:long" },
+    "glueMassMg": { "@id": "alpha:glueMassMg", "@type": "xsd:long" },
+    "toolFreeDisassemblyTimeS": { "@id": "alpha:toolFreeDisassemblyTimeS", "@type": "xsd:long" },
+    "temperedHelicalSpringsCount": { "@id": "alpha:temperedHelicalSpringsCount", "@type": "xsd:long" },
+    "lumbarZoneStiffnessNPerM": { "@id": "alpha:lumbarZoneStiffnessNPerM", "@type": "xsd:long" },
+    "zipperedModularRepairAccess": { "@id": "alpha:zipperedModularRepairAccess", "@type": "xsd:boolean" },
+    "restLoopVitalityAndEquilibriumActuationEnabled": { "@id": "alpha:restLoopVitalityAndEquilibriumActuationEnabled", "@type": "xsd:boolean" },
+    "casterSwivelWheelsCount": { "@id": "alpha:casterSwivelWheelsCount", "@type": "xsd:long" },
+    "footBrakeLockingCastersCount": { "@id": "alpha:footBrakeLockingCastersCount", "@type": "xsd:long" },
+    "subIrrigatedReservoirCapacityMl": { "@id": "alpha:subIrrigatedReservoirCapacityMl", "@type": "xsd:long" },
+    "wetSoilLoadCapacityMg": { "@id": "alpha:wetSoilLoadCapacityMg", "@type": "xsd:long" },
+    "removableFrostClocheCanopyIncluded": { "@id": "alpha:removableFrostClocheCanopyIncluded", "@type": "xsd:boolean" },
+    "dynamicPermacultureZoneMobilityEnabled": { "@id": "alpha:dynamicPermacultureZoneMobilityEnabled", "@type": "xsd:boolean" },
+    "hydronicScalingStage": { "@id": "alpha:hydronicScalingStage", "@type": "xsd:string" },
+    "thermalCaptureCapacityMw": { "@id": "alpha:thermalCaptureCapacityMw", "@type": "xsd:long" },
+    "thermalCaptureEfficiencyBp": { "@id": "alpha:thermalCaptureEfficiencyBp", "@type": "xsd:long" },
+    "modularExpansionPortsCount": { "@id": "alpha:modularExpansionPortsCount", "@type": "xsd:long" },
+    "potableWaterGalvanicIsolationVerified": { "@id": "alpha:potableWaterGalvanicIsolationVerified", "@type": "xsd:boolean" },
+    "showerAntiScaldCutoffTempMk": { "@id": "alpha:showerAntiScaldCutoffTempMk", "@type": "xsd:long" },
+    "legionellaPasteurizationTempMk": { "@id": "alpha:legionellaPasteurizationTempMk", "@type": "xsd:long" },
+    "stage1SolarSsrPasteurizationPaired": { "@id": "alpha:stage1SolarSsrPasteurizationPaired", "@type": "xsd:boolean" },
+    "nocturnalQuietVetoPriorityFloor": { "@id": "alpha:nocturnalQuietVetoPriorityFloor", "@type": "xsd:long" },
+    "computeFollowsHeatDispatchEnabled": { "@id": "alpha:computeFollowsHeatDispatchEnabled", "@type": "xsd:boolean" },
+    "poultryHousingScalingStage": { "@id": "alpha:poultryHousingScalingStage", "@type": "xsd:string" },
+    "roostCapacityBirdsCount": { "@id": "alpha:roostCapacityBirdsCount", "@type": "xsd:long" },
+    "predatorProofMeshApertureUm": { "@id": "alpha:predatorProofMeshApertureUm", "@type": "xsd:long" },
+    "dawnFlockAcousticCeilingCb": { "@id": "alpha:dawnFlockAcousticCeilingCb", "@type": "xsd:long" },
+    "nonStructuralMovableImplementVerified": { "@id": "alpha:nonStructuralMovableImplementVerified", "@type": "xsd:boolean" },
+    "gravityWatererCapacityMl": { "@id": "alpha:gravityWatererCapacityMl", "@type": "xsd:long" },
+    "bsflSelfHarvestTroughIntegrated": { "@id": "alpha:bsflSelfHarvestTroughIntegrated", "@type": "xsd:boolean" },
+    "towBarCouplerForScenarioBetaTrikeIncluded": { "@id": "alpha:towBarCouplerForScenarioBetaTrikeIncluded", "@type": "xsd:boolean" },
+    "popDoorAntiPinchManualOverrideVerified": { "@id": "alpha:popDoorAntiPinchManualOverrideVerified", "@type": "xsd:boolean" },
+    "bakeryScaleStage": { "@id": "alpha:bakeryScaleStage", "@type": "xsd:string" },
+    "bakeryToolsetModulesCount": { "@id": "alpha:bakeryToolsetModulesCount", "@type": "xsd:long" },
+    "bakingSteelThicknessUm": { "@id": "alpha:bakingSteelThicknessUm", "@type": "xsd:long" },
+    "pastaRollerGapMinUm": { "@id": "alpha:pastaRollerGapMinUm", "@type": "xsd:long" },
+    "proofingCabinetTempAccuracyMk": { "@id": "alpha:proofingCabinetTempAccuracyMk", "@type": "xsd:long" },
+    "freshMilledFlourTempCeilingMk": { "@id": "alpha:freshMilledFlourTempCeilingMk", "@type": "xsd:long" },
+    "brassExtrusionDiesIncluded": { "@id": "alpha:brassExtrusionDiesIncluded", "@type": "xsd:boolean" },
+    "gn11StandardCompatible": { "@id": "alpha:gn11StandardCompatible", "@type": "xsd:boolean" },
+    "foodContactSurfaceStandardVerified": { "@id": "alpha:foodContactSurfaceStandardVerified", "@type": "xsd:boolean" },
+    "hopperLidInterlockCutoffMs": { "@id": "alpha:hopperLidInterlockCutoffMs", "@type": "xsd:long" },
+    "AnonymousRepairSanctuaryTicketV50": "alpha:AnonymousRepairSanctuaryTicketV50",
+    "ProofOfStewardshipRetrofitRecordV50": "alpha:ProofOfStewardshipRetrofitRecordV50",
+    "NodeGenesisIntent": "collective:NodeGenesisIntent",
+    "NodeEvolutionIntent": "collective:NodeEvolutionIntent",
+    "NodeDecommissionIntent": "collective:NodeDecommissionIntent",
+    "OntologyLifecycleIntent": "collective:OntologyLifecycleIntent",
+    "ArtifactFabricationIntent": "alpha:ArtifactFabricationIntent",
+    "LifecycleRepairIntent": "alpha:LifecycleRepairIntent",
+    "ToolCustodyLeaseIntent": "alpha:ToolCustodyLeaseIntent",
+    "PersonalSlotIntent": "alpha:PersonalSlotIntent",
+    "materialMaturityState": { "@id": "alpha:materialMaturityState", "@type": "xsd:string" },
+    "consumedMassMg": { "@id": "alpha:consumedMassMg", "@type": "xsd:long" },
+    "remnantOffcutMassMg": { "@id": "alpha:remnantOffcutMassMg", "@type": "xsd:long" },
+    "linearConsumedUm": { "@id": "alpha:linearConsumedUm", "@type": "xsd:long" },
+    "storageVolumeCm3": { "@id": "alpha:storageVolumeCm3", "@type": "xsd:long" },
+    "boundingBoxXUm": { "@id": "alpha:boundingBoxXUm", "@type": "xsd:long" },
+    "boundingBoxYUm": { "@id": "alpha:boundingBoxYUm", "@type": "xsd:long" },
+    "boundingBoxZUm": { "@id": "alpha:boundingBoxZUm", "@type": "xsd:long" },
+    "rackSlotClass": { "@id": "alpha:rackSlotClass", "@type": "xsd:string" },
+    "humidityCeilingRhBp": { "@id": "alpha:humidityCeilingRhBp", "@type": "xsd:long" },
+    "transportMassMg": { "@id": "alpha:transportMassMg", "@type": "xsd:long" },
+    "transitContainerClass": { "@id": "alpha:transitContainerClass", "@type": "xsd:string" },
+    "executableBpmnProcessId": { "@id": "alpha:executableBpmnProcessId", "@type": "xsd:string" },
+    "gltfExplodedViewCid": { "@id": "alpha:gltfExplodedViewCid", "@type": "xsd:string" },
+    "stepCadGeometryCid": { "@id": "alpha:stepCadGeometryCid", "@type": "xsd:string" },
+    "svgNestingLayoutCid": { "@id": "alpha:svgNestingLayoutCid", "@type": "xsd:string" },
+    "eInkAssemblyCardCid": { "@id": "alpha:eInkAssemblyCardCid", "@type": "xsd:string" },
+    "nominalDimensionUm": { "@id": "alpha:nominalDimensionUm", "@type": "xsd:long" },
+    "toleranceUpperUm": { "@id": "alpha:toleranceUpperUm", "@type": "xsd:long" },
+    "toleranceLowerUm": { "@id": "alpha:toleranceLowerUm", "@type": "xsd:long" },
+    "spindlePowerPeakMw": { "@id": "alpha:spindlePowerPeakMw", "@type": "xsd:long" },
+    "acousticCeilingCb": { "@id": "alpha:acousticCeilingCb", "@type": "xsd:long" },
+    "particulateCeilingNgM3": { "@id": "alpha:particulateCeilingNgM3", "@type": "xsd:long" },
+    "bearingVibrationRmsUg": { "@id": "alpha:bearingVibrationRmsUg", "@type": "xsd:long" },
+    "exergyBudgetUj": { "@id": "alpha:exergyBudgetUj", "@type": "xsd:long" },
+    "telemetryMode": { "@id": "alpha:telemetryMode", "@type": "xsd:string" }
+  }
+}
+```
+
+### 4.2 Formes de validation W3C `SHACL` (`alpha_fabrication_shapes.ttl`)
+
+```turtle
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix alpha: <https://w3id.org/collective/v1/alpha#> .
+@prefix collective: <https://w3id.org/collective/v1/> .
+
+alpha:BlueprintSpecificationShape a sh:NodeShape ;
+    sh:targetClass alpha:BlueprintSpecification ;
+    sh:closed true ;
+    sh:ignoredProperties ( <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ) ;
+    sh:property [
+        sh:path alpha:nominalDimensionUm ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
+        sh:maxInclusive 50000000 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Toute dimension nominale doit être exprimée en micromètres entiers 64 bits (um) ; aucun flottant IEEE-754 permis."
+    ] ;
+    sh:property [
+        sh:path alpha:executableBpmnProcessId ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Chaque BlueprintSpecification doit lier un identifiant exécutable de flux BPMN 2.0 en Couche 4."
+    ] ;
+    sh:property [
+        sh:path alpha:exergyBudgetUj ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 100000000 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Le budget exergétique doit être exprimé en microjoules QUDT canoniques (uJ)."
+    ] .
+
+alpha:PersonalSlotIntentShape a sh:NodeShape ;
+    sh:targetClass alpha:PersonalSlotIntent ;
+    sh:closed true ;
+    sh:property [
+        sh:path alpha:telemetryMode ;
+        sh:hasValue "ZERO_ARTIFACT_TELEMETRY_R0" ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "PersonalSlotIntent en R0 doit imposer ZERO_ARTIFACT_TELEMETRY_R0."
+    ] ;
+    sh:property [
+        sh:path alpha:spindlePowerPeakMw ;
+        sh:datatype xsd:long ;
+        sh:maxInclusive 4500000 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] .
+
+alpha:AnonymousRepairSanctuaryTicketShape a sh:NodeShape ;
+    sh:targetClass alpha:AnonymousRepairSanctuaryTicketV50 ;
+    sh:closed true ;
+    sh:property [
+        sh:path collective:pathwayMode ;
+        sh:hasValue "PATHWAY_4_R0_GUEST_REPAIR_SANCTUARY" ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path collective:reputationFloorRequiredBp ;
+        sh:hasValue 0 ;
+        sh:datatype xsd:long ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Les réparations d'urgence Chemin 4 exigent exactement 0 point de base de réputation."
+    ] .
+
+alpha:SimpleKigumiWoodFrameBedBlueprintShape a sh:NodeShape ;
+    sh:targetClass alpha:SimpleKigumiWoodFrameBedBlueprintV50 ;
+    sh:closed true ;
+    sh:ignoredProperties ( <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ) ;
+    sh:property [
+        sh:path alpha:toolFreeDisassemblyTimeS ;
+        sh:datatype xsd:long ;
+        sh:maxInclusive 300 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Le lit démontable Kigumi doit s'assembler/démonter sans outils en <= 300 s."
+    ] ;
+    sh:property [
+        sh:path alpha:restLoopVitalityAndEquilibriumActuationEnabled ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] .
+
+alpha:ModularSpringSupportedMattressBlueprintShape a sh:NodeShape ;
+    sh:targetClass alpha:ModularSpringSupportedMattressBlueprintV50 ;
+    sh:closed true ;
+    sh:ignoredProperties ( <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ) ;
+    sh:property [
+        sh:path alpha:glueMassMg ;
+        sh:hasValue 0 ;
+        sh:datatype xsd:long ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Les matelas à ressorts modulaires doivent contenir 0 mg de colle (glueMassMg == 0)."
+    ] ;
+    sh:property [
+        sh:path alpha:zipperedModularRepairAccess ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path alpha:temperedHelicalSpringsCount ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 180 ;
+        sh:maxInclusive 1200 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] .
+
+alpha:WheeledYearRoundHerbPlanterBlueprintShape a sh:NodeShape ;
+    sh:targetClass alpha:WheeledYearRoundHerbPlanterBlueprintV50 ;
+    sh:closed true ;
+    sh:ignoredProperties ( <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ) ;
+    sh:property [
+        sh:path alpha:casterSwivelWheelsCount ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 4 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path alpha:footBrakeLockingCastersCount ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 2 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path alpha:subIrrigatedReservoirCapacityMl ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 15000 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path alpha:wetSoilLoadCapacityMg ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 120000000 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path alpha:removableFrostClocheCanopyIncluded ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path alpha:dynamicPermacultureZoneMobilityEnabled ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] .
+
+alpha:ScaledHydronicHeatCaptureManifoldBlueprintShape a sh:NodeShape ;
+    sh:targetClass alpha:ScaledHydronicHeatCaptureManifoldBlueprintV50 ;
+    sh:closed true ;
+    sh:ignoredProperties ( <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ) ;
+    sh:property [
+        sh:path alpha:hydronicScalingStage ;
+        sh:in ( "STAGE_1_WAVE_A_STARTER_200W_TO_1500W" "STAGE_2_POD_RACK_AND_HEARTH_FLUE_1500W_TO_12KW" "STAGE_3_DISTRICT_HYDRONIC_GRID_12KW_TO_100KW_PLUS" ) ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path alpha:potableWaterGalvanicIsolationVerified ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Isolation galvanique à double paroi obligatoire entre fluide serveur et eau potable."
+    ] ;
+    sh:property [
+        sh:path alpha:thermalCaptureEfficiencyBp ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 8500 ;
+        sh:maxInclusive 10000 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path alpha:showerAntiScaldCutoffTempMk ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 293150 ;
+        sh:maxInclusive 321150 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path alpha:legionellaPasteurizationTempMk ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 333150 ;
+        sh:maxInclusive 368150 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path alpha:stage1SolarSsrPasteurizationPaired ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path alpha:nocturnalQuietVetoPriorityFloor ;
+        sh:hasValue 980 ;
+        sh:datatype xsd:long ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path alpha:modularExpansionPortsCount ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 4 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] .
+
+alpha:MobileChickenTractorAndEggMobileBlueprintShape a sh:NodeShape ;
+    sh:targetClass alpha:MobileChickenTractorAndEggMobileBlueprintV50 ;
+    sh:closed true ;
+    sh:ignoredProperties ( <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ) ;
+    sh:property [
+        sh:path alpha:poultryHousingScalingStage ;
+        sh:in ( "STAGE_1_SINGLE_HOUSEHOLD_BACKYARD_TRACTOR_3_TO_6_HENS" "STAGE_2_UNIFIED_CORRIDOR_TRACTOR_TRAIN_12_TO_24_BIRDS" "STAGE_3_SILVOPASTURE_EGG_MOBILE_30_TO_60_BIRDS" ) ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path alpha:predatorProofMeshApertureUm ;
+        sh:datatype xsd:long ;
+        sh:maxInclusive 12700 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path alpha:dawnFlockAcousticCeilingCb ;
+        sh:datatype xsd:long ;
+        sh:maxInclusive 520 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path alpha:nonStructuralMovableImplementVerified ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path alpha:bsflSelfHarvestTroughIntegrated ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path alpha:popDoorAntiPinchManualOverrideVerified ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] .
+
+alpha:ModularArtisanBakeryAndPastaToolsetBlueprintShape a sh:NodeShape ;
+    sh:targetClass alpha:ModularArtisanBakeryAndPastaToolsetBlueprintV50 ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property [
+        sh:path alpha:bakeryScaleStage ;
+        sh:in ( "STAGE_1_HOUSEHOLD_ARTISAN_BAKE_KIT" "STAGE_2_NEIGHBORHOOD_BAKERY_AND_PASTIFICIO" "STAGE_3_BIOREGIONAL_COMMISSARY_MILL_AND_DECK" ) ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path alpha:bakeryToolsetModulesCount ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 6 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path alpha:bakingSteelThicknessUm ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 6000 ;
+        sh:maxInclusive 12000 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path alpha:freshMilledFlourTempCeilingMk ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 293150 ;
+        sh:maxInclusive 313150 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path alpha:foodContactSurfaceStandardVerified ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path alpha:hopperLidInterlockCutoffMs ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
+        sh:maxInclusive 10 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] .
+```

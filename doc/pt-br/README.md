@@ -11,7 +11,7 @@
 | Obra / Série | Origem Canônica (`en-us`) | Destino em `doc/pt-br/` & Artefatos Web | Status |
 | :--- | :--- | :--- | :--- |
 | **Vol. I: *System Call* (São Paulo Cinza)** | `doc/book_syscall/` | `doc/pt-br/book_syscall/` &rarr; [`book/assets/system_call_br.pdf`](../../book/assets/system_call_br.pdf) · [`system_call_br.epub`](../../book/assets/system_call_br.epub) | **LIVE** |
-| **Vol. II: *Tolerância a Falhas* (*Fault Tolerance*)** | `doc/book_fault_tolerance/` | `doc/pt-br/book_fault_tolerance/` &rarr; `book/assets/fault_tolerance_br.{pdf,epub}` | *Pronto para Swarm* |
+| **Vol. II: *Tolerância a Falhas* (*Fault Tolerance*)** | `doc/book_fault_tolerance/` | [`doc/pt-br/book_fault_tolerance/`](./book_fault_tolerance/main.tex) &rarr; [`book/assets/fault_tolerance_br.pdf`](../../book/assets/fault_tolerance_br.pdf) · [`fault_tolerance_br.epub`](../../book/assets/fault_tolerance_br.epub) | **LIVE** |
 | **Cine-Script & Graphic Novel: *System Call: Genesis*** | `doc/origin_syscall/` | `doc/pt-br/origin_syscall/` *(6 caps, 145 tomadas, 54 págs + hook `GENESIS_LOCALE_OVERRIDES['pt-br']`)* | *Pronto para Swarm* |
 | **Volume Principal: *A Pilha Soberana*** | `doc/book_collective/` | `doc/pt-br/book_collective/main.pdf` | *Pronto para Swarm* |
 | **Camada 1: *Fundamentos Físicos*** | `doc/book_layer1/` | `doc/pt-br/book_layer1/main.pdf` | *Pronto para Swarm* |
