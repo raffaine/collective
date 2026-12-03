@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-US" data-root=".">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -36,7 +36,7 @@
             z-index: 100;
             display: flex;
             align-items: center;
-            gap: 14px;
+            gap: 12px;
             flex-wrap: wrap;
         }
 
@@ -64,6 +64,7 @@
             backdrop-filter: blur(6px);
             border: 1px solid rgba(79, 121, 66, 0.25);
             transition: 0.25s;
+            white-space: nowrap;
         }
 
         .nav-link:hover {
@@ -293,86 +294,87 @@
         <a href="index.html" class="nav-spacer">
             <img src="images/collective-logo.png" alt="Collective Logo" style="height: 38px;">
         </a>
-        <a href="index.html" class="nav-link">&larr; Root</a>
-        <a href="alpha.html" class="nav-link">The Alpha</a>
-        <a href="library.html" class="nav-link">The Archives</a>
-        <a href="https://github.com/raffaine/collective/tree/arch-v2-genesis/tools/blender_alpha_studio" class="nav-link">GitHub Source</a>
+        <a href="index.html" class="nav-link" data-i18n="nav_root">&larr; Root</a>
+        <a href="alpha.html" class="nav-link" data-i18n="nav_alpha">The Alpha</a>
+        <a href="library.html" class="nav-link" data-i18n="nav_archives">The Archives</a>
+        <a href="https://github.com/raffaine/collective/tree/arch-v2-genesis/tools/blender_alpha_studio" class="nav-link" data-i18n="nav_github">GitHub Source</a>
+        <div id="locale-switcher-slot"></div>
     </nav>
 
     <header class="hero">
-        <span class="badge">Blender 4.2+ &amp; 5.1 Extension &bull; GPL-3.0-or-later &bull; Offline-First</span>
-        <h1>Collective Alpha Studio</h1>
-        <p>Visually author, inspect, fork, validate, and export zero-float <strong>Scenario Alpha (<code>SCN-ALPHA-FAB</code>)</strong> Sovereign Blueprint Bundles directly inside Blender&mdash;with zero cloud telemetry and pure-Python stdlib verification.</p>
+        <span class="badge" data-i18n="hero_badge">Blender 4.2+ &amp; 5.1 Extension &bull; GPL-3.0-or-later &bull; Offline-First</span>
+        <h1 data-i18n="hero_title">Collective Alpha Studio</h1>
+        <p data-i18n-html="hero_desc">Visually author, inspect, fork, validate, and export zero-float <strong>Scenario Alpha (<code>SCN-ALPHA-FAB</code>)</strong> Sovereign Blueprint Bundles directly inside Blender&mdash;with zero cloud telemetry and pure-Python stdlib verification.</p>
         <div class="cta-row">
-            <a href="tools/blender_alpha_studio/dist/collective_alpha_studio-0.1.0.zip" class="btn-primary" download>Download Extension (.zip &middot; v0.1.0)</a>
-            <a href="https://github.com/raffaine/collective/tree/arch-v2-genesis/tools/blender_alpha_studio" class="btn-secondary">Browse Source on GitHub</a>
-            <a href="https://github.com/raffaine/collective/blob/arch-v2-genesis/tools/blender_alpha_studio/README.md" class="btn-secondary">Read Build Spec</a>
+            <a href="tools/blender_alpha_studio/dist/collective_alpha_studio-0.1.0.zip" class="btn-primary" download data-i18n="btn_dl">Download Extension (.zip &middot; v0.1.0)</a>
+            <a href="https://github.com/raffaine/collective/tree/arch-v2-genesis/tools/blender_alpha_studio" class="btn-secondary" data-i18n="btn_browse">Browse Source on GitHub</a>
+            <a href="https://github.com/raffaine/collective/blob/arch-v2-genesis/tools/blender_alpha_studio/README.md" class="btn-secondary" data-i18n="btn_spec">Read Build Spec</a>
         </div>
     </header>
 
     <main class="container">
-        <h2 class="section-title">3-State Parametric Poses &amp; Shop-Floor Outputs</h2>
-        <p class="section-lead">Demonstrated with Blueprint 5 (<code>MobileChickenTractorAndEggMobileBlueprintV50</code>): the same integer-SI parts transition across Frame 0 (Assembled), Frame 10 (Exploded), and Frame 20 (Flat-Pack), while emitting 1-bit E-Ink placards and kerf-aware cut-sheets.</p>
+        <h2 class="section-title" data-i18n="sec_poses">3-State Parametric Poses &amp; Shop-Floor Outputs</h2>
+        <p class="section-lead" data-i18n-html="sec_poses_lead">Demonstrated with Blueprint 5 (<code>MobileChickenTractorAndEggMobileBlueprintV50</code>): the same integer-SI parts transition across Frame 0 (Assembled), Frame 10 (Exploded), and Frame 20 (Flat-Pack), while emitting 1-bit E-Ink placards and kerf-aware cut-sheets.</p>
 
         <div class="showcase-grid">
             <div class="showcase-card">
                 <img src="images/alpha_studio/frame0_assembled.png" alt="Frame 0 Assembled Mobile Chicken Tractor">
-                <h3>Frame 0 &mdash; Assembled Blueprint</h3>
-                <p>Full 2.4 &times; 1.2 &times; 1.1 m multi-modal assembly across Timber, Metal, Polymer/RISC-V, and Hemp Canopy collections.</p>
+                <h3 data-i18n="card1_title">Frame 0 &mdash; Assembled Blueprint</h3>
+                <p data-i18n="card1_desc">Full 2.4 &times; 1.2 &times; 1.1 m multi-modal assembly across Timber, Metal, Polymer/RISC-V, and Hemp Canopy collections.</p>
             </div>
             <div class="showcase-card">
                 <img src="images/alpha_studio/frame10_exploded.png" alt="Frame 10 Exploded Multi-Modal View">
-                <h3>Frame 10 &mdash; Exploded Inspection</h3>
-                <p>Radially separated subsystems ready for glTF (<code>viewport.glb</code>) inspection inside Oasis <code>Layer 1b</code> and <em>The Workshop Lens</em>.</p>
+                <h3 data-i18n="card2_title">Frame 10 &mdash; Exploded Inspection</h3>
+                <p data-i18n-html="card2_desc">Radially separated subsystems ready for glTF (<code>viewport.glb</code>) inspection inside Oasis <code>Layer 1b</code> and <em>The Workshop Lens</em>.</p>
             </div>
             <div class="showcase-card">
                 <img src="images/alpha_studio/frame20_flatpack.png" alt="Frame 20 Flat-Pack Transit Stack">
-                <h3>Frame 20 &mdash; Flat-Pack Transit Envelope</h3>
-                <p>Nested 2,400 &times; 531 &times; 233.5 mm stack auto-classified for <code>Scenario Beta</code> cargo trikes &amp; Euro-totes.</p>
+                <h3 data-i18n="card3_title">Frame 20 &mdash; Flat-Pack Transit Envelope</h3>
+                <p data-i18n-html="card3_desc">Nested 2,400 &times; 531 &times; 233.5 mm stack auto-classified for <code>Scenario Beta</code> cargo trikes &amp; Euro-totes.</p>
             </div>
             <div class="showcase-card">
                 <img class="eink" src="images/alpha_studio/eink_assembly_card.png" alt="400x300 1-Bit E-Ink Assembly Card">
-                <h3>4.2-Inch 1-Bit E-Ink Assembly Card</h3>
-                <p>400 &times; 300 px Freestyle technical line-art placard stamped with blueprint class and content-addressed CIDv1 footer.</p>
+                <h3 data-i18n="card4_title">4.2-Inch 1-Bit E-Ink Assembly Card</h3>
+                <p data-i18n="card4_desc">400 &times; 300 px Freestyle technical line-art placard stamped with blueprint class and content-addressed CIDv1 footer.</p>
             </div>
             <div class="showcase-card">
                 <img src="images/alpha_studio/nesting_cutsheet_preview.png" alt="2D Kerf-Aware Nesting Cut-Sheet">
-                <h3>2D Kerf-Aware Nesting Cut-Sheet</h3>
-                <p>Pure integer-<code>um</code> guillotine packing respecting 3,200 um saw kerf and tagging cross-hatched <code>reCatalogedRemnantLotId</code> offcuts.</p>
+                <h3 data-i18n="card5_title">2D Kerf-Aware Nesting Cut-Sheet</h3>
+                <p data-i18n-html="card5_desc">Pure integer-<code>um</code> guillotine packing respecting 3,200 um saw kerf and tagging cross-hatched <code>reCatalogedRemnantLotId</code> offcuts.</p>
             </div>
         </div>
 
-        <h2 class="section-title">Core Sovereign Stack Capabilities</h2>
+        <h2 class="section-title" data-i18n="sec_caps">Core Sovereign Stack Capabilities</h2>
         <div class="cap-grid">
             <div class="cap-card">
-                <h3>1. Edge SI Localization (<code>floats == []</code>)</h3>
-                <p>Converts vernacular craft measures (<code>"3/4 in"</code>, <code>"caibro 5x6"</code>, <code>"chapa #16"</code>, <code>"14 AWG"</code>, <code>"48.0 C"</code>, <code>"52.0 dBA"</code>) via exact <code>Decimal</code>/<code>Fraction</code> math into 64-bit integer SI (<code>um</code>, <code>mg</code>, <code>mL</code>, <code>mK</code>, <code>cB</code>, <code>uJ</code>, <code>bp</code>).</p>
+                <h3 data-i18n-html="cap1_title">1. Edge SI Localization (<code>floats == []</code>)</h3>
+                <p data-i18n-html="cap1_desc">Converts vernacular craft measures (<code>"3/4 in"</code>, <code>"caibro 5x6"</code>, <code>"chapa #16"</code>, <code>"14 AWG"</code>, <code>"48.0 C"</code>, <code>"52.0 dBA"</code>) via exact <code>Decimal</code>/<code>Fraction</code> math into 64-bit integer SI (<code>um</code>, <code>mg</code>, <code>mL</code>, <code>mK</code>, <code>cB</code>, <code>uJ</code>, <code>bp</code>).</p>
             </div>
             <div class="cap-card">
-                <h3>2. <code>Scenario Beta</code> Transit Overlay</h3>
-                <p>Evaluates Frame 0 and Frame 20 envelopes using <code>bmesh</code> solid volume &times; material density and renders a live translucent green/red wireframe for cargo bikes and trike trailers.</p>
+                <h3 data-i18n-html="cap2_title">2. <code>Scenario Beta</code> Transit Overlay</h3>
+                <p data-i18n-html="cap2_desc">Evaluates Frame 0 and Frame 20 envelopes using <code>bmesh</code> solid volume &times; material density and renders a live translucent green/red wireframe for cargo bikes and trike trailers.</p>
             </div>
             <div class="cap-card">
-                <h3>3. Visual BPMN 2.0 Node Editor</h3>
-                <p><code>AlphaWorkflowNodeTree</code> syncs directly from Outliner collections, separates <code>col-execd</code> actuation from <code>col-telemetryd</code> L1 witnesses, enforces <code>0x02</code> / <code>60000 ms</code> actuator limits, and rejects cycles.</p>
+                <h3 data-i18n-html="cap3_title">3. Visual BPMN 2.0 Node Editor</h3>
+                <p data-i18n-html="cap3_desc"><code>AlphaWorkflowNodeTree</code> syncs directly from Outliner collections, separates <code>col-execd</code> actuation from <code>col-telemetryd</code> L1 witnesses, enforces <code>0x02</code> / <code>60000 ms</code> actuator limits, and rejects cycles.</p>
             </div>
             <div class="cap-card">
-                <h3>4. Offline W3C <code>SHACL</code> Preflight</h3>
-                <p>Enforces <code>@context: "urn:cid:bafkreialpha33contextv50"</code>, closed-world <code>@vocab: null</code> keys, Crib free rack capacity, and all 5 canonical Scenario Alpha blueprint shapes.</p>
+                <h3 data-i18n-html="cap4_title">4. Offline W3C <code>SHACL</code> Preflight</h3>
+                <p data-i18n-html="cap4_desc">Enforces <code>@context: "urn:cid:bafkreialpha33contextv50"</code>, closed-world <code>@vocab: null</code> keys, Crib free rack capacity, and all 5 canonical Scenario Alpha blueprint shapes.</p>
             </div>
             <div class="cap-card">
-                <h3>5. Host-CAM-Only <code>STEP</code> Boundary</h3>
-                <p>Guarantees <code>"stepAssetHostCamOnly": true</code> (<code>0 STEP</code> in <code>Layer 1b</code> WASM), isolating optional offline <code>build123d</code>/FreeCAD <code>.step</code> output under <code>cam_host_only/</code>.</p>
+                <h3 data-i18n-html="cap5_title">5. Host-CAM-Only <code>STEP</code> Boundary</h3>
+                <p data-i18n-html="cap5_desc">Guarantees <code>"stepAssetHostCamOnly": true</code> (<code>0 STEP</code> in <code>Layer 1b</code> WASM), isolating optional offline <code>build123d</code>/FreeCAD <code>.step</code> output under <code>cam_host_only/</code>.</p>
             </div>
             <div class="cap-card">
-                <h3>6. Forking, Read-Backs &amp; Drift Overlay</h3>
-                <p>Supports round-trip bundle import, bioregional forking (<code>parentBlueprintCid</code>), EN/PT-BR Stage 4 Read-Backs (using <code>Livro-Cont&aacute;bil</code>), and 1-click Stage 5 Substrate Drift Semantic Diff application.</p>
+                <h3 data-i18n-html="cap6_title">6. Forking, Read-Backs &amp; Drift Overlay</h3>
+                <p data-i18n-html="cap6_desc">Supports round-trip bundle import, bioregional forking (<code>parentBlueprintCid</code>), EN/PT-BR/FR-CA Stage 4 Read-Backs, and 1-click Stage 5 Substrate Drift Semantic Diff application.</p>
             </div>
         </div>
 
-        <h2 class="section-title">Installation &amp; Live Demo</h2>
+        <h2 class="section-title" data-i18n="sec_install">Installation &amp; Live Demo</h2>
         <div class="install-steps">
-            <h3 style="margin-top: 0; color: var(--earth-clay);">Option A &mdash; Install Packaged Extension in Blender 4.2+ / 5.1</h3>
+            <h3 style="margin-top: 0; color: var(--earth-clay);" data-i18n="opt_a">Option A &mdash; Install Packaged Extension in Blender 4.2+ / 5.1</h3>
             <ol>
                 <li>Download <a href="tools/blender_alpha_studio/dist/collective_alpha_studio-0.1.0.zip" download><code>collective_alpha_studio-0.1.0.zip</code></a>.</li>
                 <li>Open Blender 4.2+ &rarr; <strong>Edit &rarr; Preferences &rarr; Get Extensions</strong>.</li>
@@ -380,7 +382,7 @@
                 <li>Press <code>N</code> in the 3D Viewport and open the <strong>Alpha Studio</strong> sidebar tab (or switch an editor to <strong>Alpha BPMN Workflow</strong>).</li>
             </ol>
 
-            <h3 style="margin-top: 28px; color: var(--earth-clay);">Option B &mdash; Launch Interactive 3-State Demo &amp; Pure-Python Suite from Source</h3>
+            <h3 style="margin-top: 28px; color: var(--earth-clay);" data-i18n="opt_b">Option B &mdash; Launch Interactive 3-State Demo &amp; Pure-Python Suite from Source</h3>
             <div class="terminal">
                 $ git clone -b arch-v2-genesis https://github.com/raffaine/collective.git<br>
                 $ cd collective/tools/blender_alpha_studio<br>
@@ -394,8 +396,16 @@
         </div>
     </main>
 
-    <footer>
+    <footer data-i18n-html="foot_html">
         <strong>Collective Alpha Studio</strong> &bull; Part of <a href="index.html" style="color: var(--leaf-green);">The Collective</a> &amp; <a href="alpha.html" style="color: var(--leaf-green);">The Alpha Release</a> &bull; GPLv3 Offline Commons
     </footer>
+
+    <script src="js/locale-manifest.js"></script>
+    <script src="js/i18n-pages.js"></script>
+    <script src="js/locale-engine.js"></script>
+    <script>
+        CollectiveLocale.mountSwitcher('#locale-switcher-slot', { theme: 'light', compact: true });
+        CollectiveLocale.initPage('alphaStudio');
+    </script>
 </body>
 </html>

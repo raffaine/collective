@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-US" data-root="..">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -395,6 +395,35 @@
             text-transform: uppercase;
             margin-bottom: 8px;
         }
+
+        .planned-stage-box {
+            display: none;
+            background: rgba(56, 152, 255, 0.06);
+            border: 1px solid rgba(56, 152, 255, 0.38);
+            border-radius: 4px;
+            padding: 18px;
+        }
+
+        .planned-stage-box.visible {
+            display: block;
+        }
+
+        .planned-stage-poster {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            object-fit: cover;
+            border-radius: 3px;
+            border: 1px solid var(--border-muted);
+            margin-bottom: 14px;
+            filter: saturate(0.85) brightness(0.88);
+        }
+
+        .planned-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 12px;
+        }
     </style>
 </head>
 <body>
@@ -406,9 +435,10 @@
         Two-host conversational deep dives &amp; calm walking landscapes unpacking the 7-Layer Sovereign Stack, the origin stories, and the 25 Sovereign Scenarios.
     </p>
     <div class="lang-bar">
-        <span style="font-family: 'Courier New', Courier, monospace; font-size: 0.78rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.08rem;">Edition / Idioma:</span>
-        <button id="btn-lang-en" class="lang-btn active" onclick="setLanguage('en')">&#127760; English (Seasons 1 &amp; 2 + Oasis &bull; 21h+)</button>
-        <button id="btn-lang-pt" class="lang-btn" onclick="setLanguage('pt')">&#127463;&#127479; Portugu&ecirc;s &mdash; Brasil &amp; Lusofonia (Temporadas 1 &amp; 2 &bull; 8h 31m)</button>
+        <span id="lang-bar-label" style="font-family: 'Courier New', Courier, monospace; font-size: 0.78rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.08rem;">Edition / Idioma / &Eacute;dition :</span>
+        <button id="btn-lang-en" class="lang-btn active" onclick="setLanguage('en-us')">&#127482;&#127480; English &mdash; Seattle / Global (Seasons 1 &amp; 2 + Oasis &bull; 21h+)</button>
+        <button id="btn-lang-pt" class="lang-btn" onclick="setLanguage('pt-br')">&#127463;&#127479; Portugu&ecirc;s &mdash; S&atilde;o Paulo / Brasil (Temporadas 1 &amp; 2 &bull; 28 Eps &bull; 8h 31m)</button>
+        <button id="btn-lang-fr" class="lang-btn" onclick="setLanguage('fr-ca')">&#127464;&#127462; Fran&ccedil;ais &mdash; Montr&eacute;al / Qu&eacute;bec (Saisons 1 &amp; 2 &bull; En pr&eacute;paration)</button>
     </div>
     <div class="season-bar">
         <span id="season-bar-label" style="font-family: 'Courier New', Courier, monospace; font-size: 0.74rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.08rem;">Season:</span>
@@ -417,10 +447,10 @@
         <button id="btn-season-oasis" class="season-btn special-btn" onclick="setSeason('oasis')">&#127918; Special Edition: Oasis Shadow Simulator (49:27)</button>
     </div>
     <div class="nav-bar">
-        <a href="index.html" class="nav-btn">&larr; The Mythos</a>
-        <a href="../library.html" class="nav-btn">The Archives</a>
-        <a href="genesis.html?ch=1" class="nav-btn">&#9654; System Call: Genesis</a>
-        <a href="../index.html" class="nav-btn">Beacon Portal</a>
+        <a id="nav-mythos" href="index.html" class="nav-btn">&larr; The Mythos</a>
+        <a id="nav-archives" href="../library.html" class="nav-btn">The Archives</a>
+        <a id="nav-genesis" href="genesis.html?ch=1" class="nav-btn">&#9654; System Call: Genesis</a>
+        <a id="nav-beacon" href="../index.html" class="nav-btn">Beacon Portal</a>
     </div>
 </header>
 
@@ -436,21 +466,24 @@
         <div id="ep-resources" class="resource-bar"></div>
 
         <div class="audio-box">
-            <video id="podcast-audio" controls preload="metadata" poster="../doc/podcast/renders/ep02/scenes/scene_01.png" style="width: 100%; aspect-ratio: 16 / 9; background: #000; border: 1px solid var(--border-muted); border-radius: 3px; margin-bottom: 12px;">
-                <source id="video-src" src="../doc/podcast/episodes/02.episode_youtube.mp4" type="video/mp4">
-                <source id="audio-src" src="../doc/podcast/episodes/02.episode.m4a" type="audio/mp4">
-                Your browser does not support the HTML5 video/audio element.
-            </video>
-            <div class="player-controls">
-                <span id="time-readout">> VIDEO STREAM: 02.episode_youtube.mp4 (30 Walking Landscapes + 44.1 kHz AAC &bull; 1:08:21)</span>
-                <div>
-                    <span>SPEED:</span>
-                    <button class="speed-btn active" onclick="setSpeed(1.0, this)">1.0x</button>
-                    <button class="speed-btn" onclick="setSpeed(1.15, this)">1.15x</button>
-                    <button class="speed-btn" onclick="setSpeed(1.25, this)">1.25x</button>
-                    <button class="speed-btn" onclick="setSpeed(1.5, this)">1.5x</button>
+            <div id="media-player-wrap">
+                <video id="podcast-audio" controls preload="metadata" poster="../doc/podcast/renders/ep02/scenes/scene_01.png" style="width: 100%; aspect-ratio: 16 / 9; background: #000; border: 1px solid var(--border-muted); border-radius: 3px; margin-bottom: 12px;">
+                    <source id="video-src" src="../doc/podcast/episodes/02.episode_youtube.mp4" type="video/mp4">
+                    <source id="audio-src" src="../doc/podcast/episodes/02.episode.m4a" type="audio/mp4">
+                    Your browser does not support the HTML5 video/audio element.
+                </video>
+                <div class="player-controls">
+                    <span id="time-readout">> VIDEO STREAM: 02.episode_youtube.mp4 (30 Walking Landscapes + 44.1 kHz AAC &bull; 1:08:21)</span>
+                    <div>
+                        <span>SPEED:</span>
+                        <button class="speed-btn active" onclick="setSpeed(1.0, this)">1.0x</button>
+                        <button class="speed-btn" onclick="setSpeed(1.15, this)">1.15x</button>
+                        <button class="speed-btn" onclick="setSpeed(1.25, this)">1.25x</button>
+                        <button class="speed-btn" onclick="setSpeed(1.5, this)">1.5x</button>
+                    </div>
                 </div>
             </div>
+            <div id="planned-stage-box" class="planned-stage-box"></div>
         </div>
 
         <div id="chapters-heading" class="section-h3">Jump to Act / Part Markers</div>
@@ -483,6 +516,8 @@
     </div>
 </div>
 
+<script src="../js/locale-manifest.js"></script>
+<script src="../js/locale-engine.js"></script>
 <script src="podcast_s2_data.js"></script>
 <script>
     const audioEl = document.getElementById('podcast-audio');
@@ -1318,32 +1353,58 @@ Lance o Anel no fogo—e deixe o andaime cair no chão!`
     const scheduleS2EN = EXT.scheduleS2EN || [];
     const episodesS2PT = EXT.episodesS2PT || {};
     const scheduleS2PT = EXT.scheduleS2PT || [];
+    const episodesS2FR = EXT.episodesS2FR || {};
+    const scheduleS2FR = EXT.scheduleS2FR || [];
+    const episodesFR = EXT.episodesFR || {};
+    const scheduleFR = EXT.scheduleFR || [];
     const episodesSpecial = EXT.episodesSpecial || {};
     const scheduleSpecial = EXT.scheduleSpecial || [];
 
     const songAudioEl = document.getElementById('song-audio');
     const songBoxEl = document.getElementById('song-player-box');
     const songLabelEl = document.getElementById('song-player-label');
+    const mediaPlayerWrapEl = document.getElementById('media-player-wrap');
+    const plannedStageBoxEl = document.getElementById('planned-stage-box');
 
     // Keep main podcast player and companion song player mutually exclusive
     audioEl.addEventListener('play', () => { if (!songAudioEl.paused) songAudioEl.pause(); });
     songAudioEl.addEventListener('play', () => { if (!audioEl.paused) audioEl.pause(); });
 
-    let activeLang = 'en';
+    let activeLang = 'en-us';
     let activeSeason = '2';
     let activeEpKey = '1';
     let currentEpObj = null;
 
+    function normalizePodcastLang(raw) {
+        if (window.CollectiveLocale) return window.CollectiveLocale.normalize(raw);
+        const s = String(raw || '').toLowerCase();
+        if (s.startsWith('pt')) return 'pt-br';
+        if (s.startsWith('fr')) return 'fr-ca';
+        return 'en-us';
+    }
+
     function getActiveCatalog() {
         if (activeSeason === 'oasis') return episodesSpecial;
-        if (activeSeason === '2') return activeLang === 'pt' ? episodesS2PT : episodesS2EN;
-        return activeLang === 'pt' ? episodesPT : episodes;
+        if (activeSeason === '2') {
+            if (activeLang === 'pt-br') return episodesS2PT;
+            if (activeLang === 'fr-ca') return episodesS2FR;
+            return episodesS2EN;
+        }
+        if (activeLang === 'pt-br') return episodesPT;
+        if (activeLang === 'fr-ca') return episodesFR;
+        return episodes;
     }
 
     function getActiveSchedule() {
         if (activeSeason === 'oasis') return scheduleSpecial;
-        if (activeSeason === '2') return activeLang === 'pt' ? scheduleS2PT : scheduleS2EN;
-        return activeLang === 'pt' ? schedulePT : scheduleEN;
+        if (activeSeason === '2') {
+            if (activeLang === 'pt-br') return scheduleS2PT;
+            if (activeLang === 'fr-ca') return scheduleS2FR;
+            return scheduleS2EN;
+        }
+        if (activeLang === 'pt-br') return schedulePT;
+        if (activeLang === 'fr-ca') return scheduleFR;
+        return scheduleEN;
     }
 
     function getSceneFolderForEp(key, ep) {
@@ -1355,7 +1416,9 @@ Lance o Anel no fogo—e deixe o andaime cair no chão!`
     }
 
     function getDocPrefixForEp(key, lang) {
-        const baseDir = lang === 'pt' ? '../doc/podcast/pt-br/episodes/' : '../doc/podcast/episodes/';
+        const baseDir = lang === 'pt-br'
+            ? '../doc/podcast/pt-br/episodes/'
+            : (lang === 'fr-ca' ? '../doc/podcast/fr-ca/episodes/' : '../doc/podcast/episodes/');
         if (key === '3_02') return baseDir + 'ep03_02';
         const n = Number(key);
         return baseDir + 'ep' + String(n).padStart(2, '0');
@@ -1372,20 +1435,26 @@ Lance o Anel no fogo—e deixe o andaime cair no chão!`
     }
 
     function updateChromeLabels() {
-        document.getElementById('btn-lang-en').classList.toggle('active', activeLang === 'en');
-        document.getElementById('btn-lang-pt').classList.toggle('active', activeLang === 'pt');
+        document.getElementById('btn-lang-en').classList.toggle('active', activeLang === 'en-us');
+        document.getElementById('btn-lang-pt').classList.toggle('active', activeLang === 'pt-br');
+        document.getElementById('btn-lang-fr').classList.toggle('active', activeLang === 'fr-ca');
         document.getElementById('btn-season-2').classList.toggle('active', activeSeason === '2');
         document.getElementById('btn-season-1').classList.toggle('active', activeSeason === '1');
         document.getElementById('btn-season-oasis').classList.toggle('active', activeSeason === 'oasis');
 
-        if (activeLang === 'pt') {
+        if (activeLang === 'pt-br') {
+            document.title = 'RÁDIO LAMBDA BRASIL | Despachos da Pilha Soberana (São Paulo, SP)';
+            document.getElementById('nav-mythos').innerHTML = '&larr; O Mito';
+            document.getElementById('nav-archives').textContent = 'Os Arquivos';
+            document.getElementById('nav-genesis').innerHTML = '&#9654; System Call: Genesis';
+            document.getElementById('nav-beacon').textContent = 'Portal Farol';
             document.getElementById('season-bar-label').textContent = 'Temporada:';
             document.getElementById('btn-season-2').innerHTML = '&#9733; 2&ordf; Temporada: Cr&ocirc;nicas v3.2 (17 Eps &bull; 5h 15m)';
             document.getElementById('btn-season-1').innerHTML = '1&ordf; Temporada: Pilha Soberana (11 Eps &bull; 3h 16m)';
             document.getElementById('btn-season-oasis').innerHTML = '&#127918; Edi&ccedil;&atilde;o Especial: Oasis (EN &bull; 49:27)';
-            document.getElementById('header-badge').textContent = 'CENÁRIO LAMBDA // COMUNS DE ÁUDIO NÃO-MEDIADOS • EDIÇÃO BRASIL & LUSOFONIA';
+            document.getElementById('header-badge').textContent = 'CENÁRIO LAMBDA // COMUNS DE ÁUDIO NÃO-MEDIADOS • SÃO PAULO & LUSOFONIA';
             document.getElementById('header-title').textContent = 'Rádio Lambda Brasil';
-            document.getElementById('header-subtitle').textContent = 'Mergulhos conversacionais com dois apresentadores e paisagens contemplativas desvendando a Pilha Soberana de 7 Camadas (v3.2), as Monografias das Camadas, a Carapaça Jurídica Brasileira e os 25 Cenários Soberanos.';
+            document.getElementById('header-subtitle').textContent = 'Mergulhos conversacionais com dois apresentadores e paisagens contemplativas desvendando a Pilha Soberana de 7 Camadas (v3.2), as Monografias das Camadas, a Carapaça Jurídica Brasileira (São Paulo / SP) e os 25 Cenários Soberanos.';
             document.getElementById('chapters-heading').textContent = 'Pular para Atos / Marcos do Episódio';
             document.getElementById('notes-heading').textContent = 'Notas do Episódio & Âncoras Arquiteturais';
             songLabelEl.innerHTML = '&#127925; Trilha Sonora Original do Epis&oacute;dio (Abertura &amp; Encerramento &bull; As Frequ&ecirc;ncias de 48 Volts)';
@@ -1406,12 +1475,50 @@ Lance o Anel no fogo—e deixe o andaime cair no chão!`
                 document.getElementById('sidebar-season-meta').innerHTML = 'Apresentado por <strong>Samuca Viana</strong> &amp; <strong>Clara Linhares</strong> &bull; 3h 16m de dura&ccedil;&atilde;o total e 150 paisagens em caminhada.';
                 document.getElementById('schedule-heading').textContent = 'Grade — 1ª Temporada (Clique para Ouvir)';
             }
+        } else if (activeLang === 'fr-ca') {
+            document.title = 'RADIO LAMBDA QUÉBEC | Dépêches de la Pile Souveraine (Montréal, QC)';
+            document.getElementById('nav-mythos').innerHTML = '&larr; Le Mythe';
+            document.getElementById('nav-archives').textContent = 'Les Archives';
+            document.getElementById('nav-genesis').innerHTML = '&#9654; System Call: Genesis';
+            document.getElementById('nav-beacon').textContent = 'Portail Phare';
+            document.getElementById('season-bar-label').textContent = 'Saison :';
+            document.getElementById('btn-season-2').innerHTML = '&#9733; 2e Saison : Monographies v3.2 (17 &eacute;p. &bull; Pr&eacute;vu)';
+            document.getElementById('btn-season-1').innerHTML = '1re Saison : Gen&egrave;se &amp; 25 Sc&eacute;narios (11 &eacute;p. &bull; Pr&eacute;vu)';
+            document.getElementById('btn-season-oasis').innerHTML = '&#127918; &Eacute;dition Sp&eacute;ciale : Oasis (EN &bull; 49:27)';
+            document.getElementById('header-badge').textContent = 'SCÉNARIO LAMBDA // COMMUNS AUDIO NON MÉDIATISÉS • MONTRÉAL & QUÉBEC';
+            document.getElementById('header-title').textContent = 'Radio Lambda Québec';
+            document.getElementById('header-subtitle').textContent = 'Balados conversationnels en français québécois (FR-CA) explorant La Pile Souveraine en 7 Couches (v3.2), la Carapace du Code civil du Québec (FUS, coopératives, Hydro-Québec, Loi 25) et les 25 Scénarios à Montréal.';
+            document.getElementById('chapters-heading').textContent = 'Actes et repères de l’épisode';
+            document.getElementById('notes-heading').textContent = 'Notes d’émission & Ancrages architecturaux';
+            songLabelEl.innerHTML = '&#127925; Chanson th&egrave;me originale (Les Fr&eacute;quences de 48 Volts &bull; &Eacute;dition Montr&eacute;al)';
+
+            if (activeSeason === 'oasis') {
+                document.getElementById('sidebar-season-tag').textContent = 'ÉDITION SPÉCIALE // SIMULATEUR COUCHE 1B (AUDIO EN)';
+                document.getElementById('sidebar-season-title').textContent = 'Oasis : Le jeu bâti pour tester le réel';
+                document.getElementById('sidebar-season-meta').innerHTML = 'Sp&eacute;cial de <strong>49:27</strong> sur le GDD v7.2 &amp; Oasis SITL &bull; 16 sc&egrave;nes conceptuelles (audio EN disponible d&egrave;s maintenant).';
+                document.getElementById('schedule-heading').textContent = 'Émission Spéciale';
+            } else if (activeSeason === '2') {
+                document.getElementById('sidebar-season-tag').textContent = '2E SAISON // 17 ÉPISODES (MONTRÉAL FR-CA)';
+                document.getElementById('sidebar-season-title').textContent = 'Les Chroniques d’Ingénierie et de Vie (FR-CA)';
+                document.getElementById('sidebar-season-meta').innerHTML = 'Animateurs pr&eacute;vus : <strong>Th&eacute;o</strong> &amp; <strong>Maya</strong> &bull; 17 &eacute;pisodes (Parties 1 &amp; 2 par Couche) pr&ecirc;ts pour le swarm audio FR-CA.';
+                document.getElementById('schedule-heading').textContent = 'Grille — 2e Saison (Feuille de route)';
+            } else {
+                document.getElementById('sidebar-season-tag').textContent = '1RE SAISON // ARC DE 11 ÉPISODES (MONTRÉAL FR-CA)';
+                document.getElementById('sidebar-season-title').textContent = 'Dépêches de la Pile Souveraine (Québec)';
+                document.getElementById('sidebar-season-meta').innerHTML = 'Animateurs pr&eacute;vus : <strong>Marc-Antoine Bouchard</strong> &amp; <strong>&Eacute;lodie Tremblay</strong> &bull; 11 &eacute;pisodes pr&ecirc;ts pour le swarm FR-CA.';
+                document.getElementById('schedule-heading').textContent = 'Grille — 1re Saison (Feuille de route)';
+            }
         } else {
+            document.title = 'RADIO LAMBDA | Dispatches from the Sovereign Stack (Seattle, WA)';
+            document.getElementById('nav-mythos').innerHTML = '&larr; The Mythos';
+            document.getElementById('nav-archives').textContent = 'The Archives';
+            document.getElementById('nav-genesis').innerHTML = '&#9654; System Call: Genesis';
+            document.getElementById('nav-beacon').textContent = 'Beacon Portal';
             document.getElementById('season-bar-label').textContent = 'Season:';
             document.getElementById('btn-season-2').innerHTML = '&#9733; Season 2: v3.2 Monographs (10 Eps &bull; 9h 28m)';
             document.getElementById('btn-season-1').innerHTML = 'Season 1: Genesis &amp; 25 Scenarios (11 Eps &bull; 10h 45m)';
             document.getElementById('btn-season-oasis').innerHTML = '&#127918; Special Edition: Oasis Shadow Simulator (49:27)';
-            document.getElementById('header-badge').textContent = 'SCENARIO LAMBDA // UNMEDIATED AUDIO COMMONS';
+            document.getElementById('header-badge').textContent = 'SCENARIO LAMBDA // UNMEDIATED AUDIO COMMONS • SEATTLE / GLOBAL';
             document.getElementById('header-title').textContent = 'Radio Lambda';
             document.getElementById('header-subtitle').textContent = 'Two-host conversational deep dives & calm walking landscapes unpacking the 7-Layer Sovereign Stack (v3.2), the 8-Volume Monograph Series, Oasis, and the 25 Sovereign Scenarios.';
             document.getElementById('chapters-heading').textContent = 'Jump to Act / Part Markers';
@@ -1442,20 +1549,29 @@ Lance o Anel no fogo—e deixe o andaime cair no chão!`
         const box = document.getElementById('ep-list-container');
         box.innerHTML = list.map(item => `
             <div id="card-ep${item.key}" class="ep-item clickable ${activeEpKey === item.key ? 'active-ep' : ''}" onclick="selectEpisode('${item.key}')">
-                <span class="status-pill status-live">${item.pill}</span>
+                <span class="status-pill ${item.status === 'planned' ? 'status-planned' : 'status-live'}">${item.pill}</span>
                 <div style="font-weight: bold; color: var(--text-gold); margin-top: 6px;">${item.title}</div>
                 <div style="font-size: 0.84rem; color: var(--text-dim); margin-top: 4px;">${item.desc}</div>
             </div>
         `).join('');
     }
 
+    function jumpToLiveEdition(targetLang, targetEp) {
+        activeEpKey = targetEp || '1';
+        setLanguage(targetLang, true);
+    }
+
     function setLanguage(lang, keepEp) {
-        activeLang = (lang === 'pt') ? 'pt' : 'en';
-        document.documentElement.lang = activeLang === 'pt' ? 'pt-BR' : 'en';
+        activeLang = normalizePodcastLang(lang);
+        if (window.CollectiveLocale) {
+            window.CollectiveLocale.set(activeLang, { updateUrl: false });
+        } else {
+            document.documentElement.lang = activeLang === 'pt-br' ? 'pt-BR' : (activeLang === 'fr-ca' ? 'fr-CA' : 'en-US');
+        }
         if (!keepEp) {
             activeEpKey = activeSeason === 'oasis' ? 'oasis' : '1';
         }
-        if (activeLang === 'pt' && activeSeason === '1' && activeEpKey === '3_02') {
+        if ((activeLang === 'pt-br' || activeLang === 'fr-ca') && activeSeason === '1' && activeEpKey === '3_02') {
             activeEpKey = '3';
         }
         updateChromeLabels();
@@ -1481,6 +1597,7 @@ Lance o Anel no fogo—e deixe o andaime cair no chão!`
 
         activeEpKey = resolvedKey;
         currentEpObj = ep;
+        const isPlanned = ep.status === 'planned' || (!ep.audio && !ep.video);
 
         document.getElementById('ep-header-tag').textContent = ep.tag;
         document.getElementById('ep-header-title').textContent = ep.title;
@@ -1490,7 +1607,7 @@ Lance o Anel no fogo—e deixe o andaime cair no chão!`
         document.getElementById('lyrics-container').textContent = ep.lyrics;
 
         // Companion theme song audio player (Season 2)
-        if (ep.music) {
+        if (!isPlanned && ep.music) {
             songAudioEl.src = ep.music;
             songAudioEl.load();
             songBoxEl.classList.add('visible');
@@ -1509,9 +1626,17 @@ Lance o Anel no fogo—e deixe o andaime cair no chão!`
                 <a class="res-link" href="${ep.sourcePack}" target="_blank">&#127918; Oasis GDD v7.2 (.md)</a>
                 <a class="res-link" href="${ep.extraDoc}" target="_blank">&#128736; Oasis Architecture (.md)</a>
             `;
+        } else if (activeLang === 'fr-ca') {
+            const seasonGuide = activeSeason === '2' ? '../doc/podcast/season2/fr-ca/README.md' : '../doc/podcast/fr-ca/README.md';
+            resBox.innerHTML = `
+                ${ep.audio ? `<a class="res-link" href="${ep.audio}" download>&#127911; T&eacute;l&eacute;charger Audio (.m4a)</a>` : ''}
+                ${ep.music ? `<a class="res-link" href="${ep.music}" download>&#127925; Chanson th&egrave;me (.m4a)</a>` : ''}
+                <a class="res-link" href="${seasonGuide}" target="_blank">&#128218; Plan de production FR-CA</a>
+                <a class="res-link" href="../locales/fr-ca/REGIONALIZATION_BIBLE.md" target="_blank">&#127464;&#127462; Bible Montr&eacute;al / Qu&eacute;bec</a>
+            `;
         } else if (activeSeason === '2') {
-            const masterUrl = activeLang === 'pt' ? '../doc/podcast/season2/pt-br/README.md' : '../doc/podcast/season2/README.md';
-            if (activeLang === 'pt') {
+            const masterUrl = activeLang === 'pt-br' ? '../doc/podcast/season2/pt-br/README.md' : '../doc/podcast/season2/README.md';
+            if (activeLang === 'pt-br') {
                 resBox.innerHTML = `
                     <a class="res-link" href="${ep.audio}" download>&#127911; Baixar Áudio (.m4a)</a>
                     ${ep.music ? `<a class="res-link" href="${ep.music}" download>&#127925; Baixar Música-Tema (.m4a)</a>` : ''}
@@ -1530,8 +1655,8 @@ Lance o Anel no fogo—e deixe o andaime cair no chão!`
             }
         } else {
             const docPrefix = getDocPrefixForEp(activeEpKey, activeLang);
-            const masterPlanUrl = activeLang === 'pt' ? '../doc/podcast/pt-br/README.md' : '../doc/podcast/README.md';
-            if (activeLang === 'pt') {
+            const masterPlanUrl = activeLang === 'pt-br' ? '../doc/podcast/pt-br/README.md' : '../doc/podcast/README.md';
+            if (activeLang === 'pt-br') {
                 resBox.innerHTML = `
                     <a class="res-link" href="${ep.audio}" download>&#127911; Baixar Áudio (.m4a)</a>
                     <a class="res-link" href="${docPrefix}_source_pack.md" target="_blank">&#128196; Dossiê-Fonte (.md)</a>
@@ -1556,24 +1681,59 @@ Lance o Anel no fogo—e deixe o andaime cair no chão!`
             if (el) el.classList.toggle('active-ep', activeEpKey === item.key);
         });
 
-        audioEl.poster = ep.poster;
         const vidSrcEl = document.getElementById('video-src');
         const audSrcEl = document.getElementById('audio-src');
-        if (ep.video) {
-            vidSrcEl.setAttribute('src', ep.video);
-        } else {
+
+        if (isPlanned) {
+            audioEl.pause();
             vidSrcEl.removeAttribute('src');
+            audSrcEl.removeAttribute('src');
+            audioEl.load();
+            mediaPlayerWrapEl.style.display = 'none';
+            plannedStageBoxEl.classList.add('visible');
+            const enTarget = ep.enMap || '1';
+            const ptTarget = ep.ptMap || '1';
+            plannedStageBoxEl.innerHTML = `
+                ${ep.poster ? `<img src="${ep.poster}" alt="${ep.title}" class="planned-stage-poster">` : ''}
+                <div style="font-family: 'Courier New', Courier, monospace; font-size: 0.78rem; color: var(--mesh-blue); font-weight: bold; letter-spacing: 0.06rem; margin-bottom: 6px;">
+                    &#127464;&#127462; STUDIO RADIO LAMBDA QU&Eacute;BEC // EN PR&Eacute;PARATION POUR LE SWARM FR-CA
+                </div>
+                <p style="margin: 0 0 10px; font-size: 0.92rem; color: var(--text-main);">
+                    Cet &eacute;pisode en fran&ccedil;ais qu&eacute;b&eacute;cois (ancr&eacute; dans le <strong>Code civil du Qu&eacute;bec</strong>, la <strong>Fiducie d&rsquo;utilit&eacute; sociale</strong> et l&rsquo;hiver montr&eacute;alais) est pr&ecirc;t dans la feuille de route de production. En attendant l&rsquo;audio FR-CA, vous pouvez &eacute;couter l&rsquo;&eacute;pisode correspondant en direct :
+                </p>
+                <div class="planned-actions">
+                    <button type="button" class="lang-btn active" onclick="jumpToLiveEdition('en-us', '${enTarget}')">&#127482;&#127480; &Eacute;couter en anglais (EN-US Live)</button>
+                    <button type="button" class="lang-btn" onclick="jumpToLiveEdition('pt-br', '${ptTarget}')">&#127463;&#127479; Ouvir em portugu&ecirc;s (PT-BR Ao Vivo)</button>
+                </div>
+            `;
+        } else {
+            plannedStageBoxEl.classList.remove('visible');
+            plannedStageBoxEl.innerHTML = '';
+            mediaPlayerWrapEl.style.display = 'block';
+            audioEl.poster = ep.poster;
+            if (ep.video) {
+                vidSrcEl.setAttribute('src', ep.video);
+            } else {
+                vidSrcEl.removeAttribute('src');
+            }
+            audSrcEl.setAttribute('src', ep.audio);
+            audioEl.load();
         }
-        audSrcEl.setAttribute('src', ep.audio);
-        audioEl.load();
 
         const chapBox = document.getElementById('chapters-container');
-        chapBox.innerHTML = ep.chapters.map(c => `
-            <div class="chap-card" onclick="seekTo(${c.sec})">
-                <div class="chap-time">${c.time}</div>
-                <div class="chap-name">${c.name}</div>
-            </div>
-        `).join('');
+        if (ep.chapters && ep.chapters.length > 0) {
+            chapBox.innerHTML = ep.chapters.map(c => `
+                <div class="chap-card" onclick="${isPlanned ? '' : `seekTo(${c.sec})`}">
+                    <div class="chap-time">${c.time}</div>
+                    <div class="chap-name">${c.name}</div>
+                </div>
+            `).join('');
+        } else {
+            const emptyHint = activeLang === 'fr-ca'
+                ? 'Les marqueurs de chapitres seront publiés avec l’audio FR-CA.'
+                : (activeLang === 'pt-br' ? 'Marcadores de atos serão exibidos quando disponíveis.' : 'Act markers will appear when available.');
+            chapBox.innerHTML = `<div style="color: var(--text-dim); font-size: 0.88rem; grid-column: 1 / -1;">${emptyHint}</div>`;
+        }
 
         const notesBox = document.getElementById('notes-container');
         notesBox.innerHTML = ep.notes.map(n => `<li>${n}</li>`).join('');
@@ -1607,9 +1767,11 @@ Lance o Anel no fogo—e deixe o andaime cair no chão!`
         audioEl.play();
     }
 
-    // Initialize from URL ?lang=pt|en, ?season=1|2|oasis, and ?ep=... (defaulting to Season 2 Ep 1)
+    // Initialize from URL ?lang=en|pt|fr|en-us|pt-br|fr-ca, ?season=1|2|oasis, and ?ep=...
     const params = new URLSearchParams(window.location.search);
-    const requestedLang = (params.get('lang') || 'en').toLowerCase().startsWith('pt') ? 'pt' : 'en';
+    const requestedLang = params.get('lang')
+        ? normalizePodcastLang(params.get('lang'))
+        : (window.CollectiveLocale ? window.CollectiveLocale.detect() : 'en-us');
     const rawSeason = (params.get('season') || '').toLowerCase();
     const rawEp = params.get('ep') || '';
 
@@ -1617,7 +1779,7 @@ Lance o Anel no fogo—e deixe o andaime cair no chão!`
         activeSeason = rawSeason;
     } else if (rawEp === 'oasis') {
         activeSeason = 'oasis';
-    } else if (rawEp === '3_02' || (requestedLang === 'en' && rawEp === '11')) {
+    } else if (rawEp === '3_02' || (requestedLang === 'en-us' && rawEp === '11')) {
         // Backwards compatibility for direct Season 1 deep links
         activeSeason = '1';
     } else {

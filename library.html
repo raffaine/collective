@@ -1,9 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-US" data-root=".">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Collective - The Archives</title>
+    <title>Collective — The Archives</title>
+    <link rel="icon" type="image/png" href="images/favicon.png">
     <style>
         :root {
             --earth-clay: #2c2b29;
@@ -25,68 +26,78 @@
         /* Floating Navigation Menu */
         .floating-nav {
             position: fixed;
-            top: 30px;
+            top: 24px;
+            left: 30px;
             right: 30px;
             z-index: 100;
             display: flex;
-            gap: 20px;
-            width: calc(100% - 60px);
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .nav-brand {
+            margin-right: auto;
+            display: inline-flex;
+            align-items: center;
         }
 
         .nav-link {
             text-decoration: none;
             color: var(--earth-clay);
-            font-size: 0.9rem;
+            font-size: 0.85rem;
             font-weight: bold;
             letter-spacing: 1px;
             text-transform: uppercase;
-            padding: 10px 15px;
-            background: rgba(253, 252, 248, 0.6);
+            padding: 9px 14px;
+            background: rgba(253, 252, 248, 0.82);
             backdrop-filter: blur(5px);
             border: 1px solid rgba(79, 121, 66, 0.2);
             transition: 0.3s;
+            white-space: nowrap;
         }
 
         .nav-link:hover {
             color: var(--leaf-green);
             border-color: var(--sun-gold);
-            background: rgba(253, 252, 248, 0.9);
+            background: rgba(253, 252, 248, 0.96);
         }
 
         header {
-            margin-top: 150px;
+            margin-top: 140px;
             text-align: center;
-            max-width: 800px;
+            max-width: 840px;
             padding: 0 20px;
         }
 
         h1 {
             font-size: 3.5rem;
-            margin-bottom: 20px;
+            margin-bottom: 16px;
             letter-spacing: 2px;
         }
 
         p.subtitle {
-            font-size: 1.2rem;
+            font-size: 1.18rem;
             line-height: 1.6;
             color: #555;
-            margin-bottom: 50px;
+            margin-bottom: 40px;
         }
 
         /* Library Grid */
         .library-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 40px;
+            gap: 32px;
             width: 100%;
-            max-width: 1000px;
+            max-width: 1080px;
             padding: 20px;
             margin-bottom: 100px;
+            box-sizing: border-box;
         }
 
         .library-card {
             background: white;
-            padding: 40px;
+            padding: 36px;
             border-bottom: 4px solid transparent;
             text-decoration: none;
             color: inherit;
@@ -104,34 +115,59 @@
 
         .library-card h2 {
             color: var(--leaf-green);
-            font-size: 1.8rem;
-            margin-top: 0;
-            margin-bottom: 15px;
+            font-size: 1.65rem;
+            margin-top: 8px;
+            margin-bottom: 14px;
         }
 
         .library-card p {
-            font-size: 1.1rem;
+            font-size: 1.05rem;
             line-height: 1.5;
             color: #666;
-            margin-bottom: 20px;
+            margin-bottom: 18px;
         }
 
         .tag {
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             font-weight: bold;
             text-transform: uppercase;
             letter-spacing: 1px;
             color: var(--sun-gold);
+            display: block;
         }
-        
+
+        .status-badge {
+            display: inline-block;
+            align-self: flex-start;
+            padding: 4px 10px;
+            border-radius: 3px;
+            font-family: 'SFMono-Regular', Consolas, 'Courier New', monospace;
+            font-size: 0.72rem;
+            font-weight: bold;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            background: rgba(79, 121, 66, 0.12);
+            color: var(--leaf-green);
+        }
+
+        .status-badge.is-planned {
+            background: rgba(203, 161, 53, 0.2);
+            color: #6f4e10;
+        }
+
         @media (max-width: 768px) {
             .floating-nav {
                 top: auto;
-                bottom: 20px;
-                right: 50%;
-                transform: translateX(50%);
-                width: 90%;
+                bottom: 16px;
+                left: 5%;
+                right: 5%;
                 justify-content: center;
+            }
+            .nav-brand {
+                display: none;
+            }
+            header {
+                margin-top: 60px;
             }
         }
     </style>
@@ -139,115 +175,209 @@
 <body>
 
     <nav class="floating-nav">
-        <img src="images/collective-logo.png" alt="Collective Logo" style="height: 40px; margin-right: auto;">
-        <a href="index.html" class="nav-link">Return to Base</a>
+        <span class="nav-brand">
+            <img src="images/collective-logo.png" alt="Collective Logo" style="height: 40px;">
+        </span>
+        <a href="index.html" class="nav-link" data-i18n="nav_return">Return to Base</a>
+        <div id="locale-switcher-slot"></div>
     </nav>
 
     <header>
-        <h1>The Archives</h1>
-        <p class="subtitle">A centralized repository of the Sovereign Stack documentation, physics models, and architectural guides. Access the blueprints without needing to navigate the raw source code.</p>
+        <h1 data-i18n="header_title">The Archives</h1>
+        <p class="subtitle" data-i18n="header_subtitle">A centralized repository of the Sovereign Stack documentation, physics models, and architectural guides.</p>
     </header>
 
     <div class="library-grid">
         <!-- Blueprint -->
-        <a href="doc/book_collective/main.pdf" class="library-card" target="_blank">
+        <a id="card-book_collective" href="doc/book_collective/main.pdf" class="library-card" target="_blank">
             <div>
-                <span class="tag">Theory & Architecture</span>
-                <h2>The Sovereign Stack</h2>
-                <p>Volume 1. The foundational blueprint outlining the 7-layer cybernetic architecture designed to orchestrate physical reality and post-fiat independence.</p>
+                <span class="tag" data-i18n="tag_theory">Theory &amp; Architecture</span>
+                <h2 data-i18n="title_collective">The Sovereign Stack</h2>
+                <p data-i18n="desc_collective">Volume 1. The foundational blueprint outlining the 7-layer cybernetic architecture designed to orchestrate physical reality and post-fiat independence.</p>
             </div>
+            <span class="status-badge" data-badge-for="book_collective">LIVE PDF</span>
         </a>
 
         <!-- Layer 1 Physics -->
-        <a href="doc/book_layer1/main.pdf" class="library-card" target="_blank">
+        <a id="card-book_layer1" href="doc/book_layer1/main.pdf" class="library-card" target="_blank">
             <div>
-                <span class="tag">Mathematics & Physics</span>
-                <h2>Layer 1: Physical Foundations</h2>
-                <p>The companion textbook translating our 24 ecological scenarios into rigorous thermodynamics, classical mechanics, and multiscale equations for the Oasis Engine.</p>
+                <span class="tag" data-i18n="tag_l1">Mathematics &amp; Physics</span>
+                <h2 data-i18n="title_l1">Layer 1: Physical Foundations</h2>
+                <p data-i18n="desc_l1">The companion textbook translating our 25 ecological scenarios into rigorous thermodynamics, classical mechanics, and multiscale equations for the Oasis Engine.</p>
             </div>
+            <span class="status-badge" data-badge-for="book_layer1">LIVE PDF</span>
         </a>
 
         <!-- Layer 2 Telemetry -->
-        <a href="doc/book_layer2/main.pdf" class="library-card" target="_blank">
+        <a id="card-book_layer2" href="doc/book_layer2/main.pdf" class="library-card" target="_blank">
             <div>
-                <span class="tag">Hardware & IoT</span>
-                <h2>Layer 2: Sensors & Actuators</h2>
-                <p>The embedded systems guide for securely bridging Layer 1 physical reality to the Layer 3 cryptographic ledger via telemetry and control theory.</p>
+                <span class="tag" data-i18n="tag_l2">Hardware &amp; IoT</span>
+                <h2 data-i18n="title_l2">Layer 2: Sensors &amp; Actuators</h2>
+                <p data-i18n="desc_l2">The embedded systems guide for securely bridging Layer 1 physical reality to the Layer 3 cryptographic ledger via telemetry and control theory.</p>
             </div>
+            <span class="status-badge" data-badge-for="book_layer2">LIVE PDF</span>
         </a>
 
         <!-- Layer 3 Ledger -->
-        <a href="doc/book_layer3/main.pdf" class="library-card" target="_blank">
+        <a id="card-book_layer3" href="doc/book_layer3/main.pdf" class="library-card" target="_blank">
             <div>
-                <span class="tag">Cryptography & Consensus</span>
-                <h2>Layer 3: The Ledger</h2>
-                <p>The decentralized consensus guide covering Zero-Knowledge physics, Automated Market Makers (AMM), and the Ecological Replacement Cost (ERC).</p>
+                <span class="tag" data-i18n="tag_l3">Cryptography &amp; Consensus</span>
+                <h2 data-i18n="title_l3">Layer 3: The Ledger</h2>
+                <p data-i18n="desc_l3">The decentralized consensus guide covering Zero-Knowledge physics, Automated Market Makers (AMM), and the Ecological Replacement Cost (ERC).</p>
             </div>
+            <span class="status-badge" data-badge-for="book_layer3">LIVE PDF</span>
         </a>
 
         <!-- Layer 4 Orchestrator -->
-        <a href="doc/book_layer4/main.pdf" class="library-card" target="_blank">
+        <a id="card-book_layer4" href="doc/book_layer4/main.pdf" class="library-card" target="_blank">
             <div>
-                <span class="tag">AI & Software Cybernetics</span>
-                <h2>Layer 4: The Orchestrator</h2>
-                <p>The cognitive brain of the Sovereign Stack. Covers Human-Agent loops, computational thermodynamics (Scenario 0), and Actor Model execution.</p>
+                <span class="tag" data-i18n="tag_l4">AI &amp; Software Cybernetics</span>
+                <h2 data-i18n="title_l4">Layer 4: The Orchestrator</h2>
+                <p data-i18n="desc_l4">The cognitive brain of the Sovereign Stack. Covers Human-Agent loops, computational thermodynamics (Scenario 0), and Actor Model execution.</p>
             </div>
+            <span class="status-badge" data-badge-for="book_layer4">LIVE PDF</span>
         </a>
 
         <!-- Layer 5 Trust & Policy -->
-        <a href="doc/book_layer5/main.pdf" class="library-card" target="_blank">
+        <a id="card-book_layer5" href="doc/book_layer5/main.pdf" class="library-card" target="_blank">
             <div>
-                <span class="tag">Identity & Governance</span>
-                <h2>Layer 5: Trust & Policy</h2>
-                <p>The legal and social fabric of the mesh. Covers Decentralized Identifiers (DIDs), Soulbound Tokens, Web of Trust, and Multi-sig Governance.</p>
+                <span class="tag" data-i18n="tag_l5">Identity &amp; Governance</span>
+                <h2 data-i18n="title_l5">Layer 5: Trust &amp; Policy</h2>
+                <p data-i18n="desc_l5">The legal and social fabric of the mesh. Covers Decentralized Identifiers (DIDs), Soulbound Tokens, Web of Trust, and Multi-sig Governance.</p>
             </div>
+            <span class="status-badge" data-badge-for="book_layer5">LIVE PDF</span>
         </a>
 
         <!-- Layer 6 Interfaces -->
-        <a href="doc/book_layer6/main.pdf" class="library-card" target="_blank">
+        <a id="card-book_layer6" href="doc/book_layer6/main.pdf" class="library-card" target="_blank">
             <div>
-                <span class="tag">Interfaces & Human Experience</span>
-                <h2>Layer 6: The Oasis Interface</h2>
-                <p>The human-machine boundary. Covers Local-First software (CRDTs), Ambient/Spatial E-ink UI, and Thermodynamic Rendering limits.</p>
+                <span class="tag" data-i18n="tag_l6">Interfaces &amp; Human Experience</span>
+                <h2 data-i18n="title_l6">Layer 6: The Oasis Interface</h2>
+                <p data-i18n="desc_l6">The human-machine boundary. Covers Local-First software (CRDTs), Ambient/Spatial E-ink UI, and Thermodynamic Rendering limits.</p>
             </div>
+            <span class="status-badge" data-badge-for="book_layer6">LIVE PDF</span>
         </a>
 
         <!-- Layer 7 Legacy Integration -->
-        <a href="doc/book_layer7/main.pdf" class="library-card" target="_blank">
+        <a id="card-book_layer7" href="doc/book_layer7/main.pdf" class="library-card" target="_blank">
             <div>
-                <span class="tag">Dual-Membrane Carapace &bull; Circular Reach</span>
-                <h2>Layer 7: Legacy Bridging</h2>
-                <p>The Dual-Membrane Carapace, healthy circular extraction, catered GPO procurement, and the Medieval Centering Arch toward Scenario Omega.</p>
+                <span class="tag" data-i18n="tag_l7">Dual-Membrane Carapace &bull; Circular Reach</span>
+                <h2 data-i18n="title_l7">Layer 7: Legacy Bridging</h2>
+                <p data-i18n="desc_l7">The Dual-Membrane Carapace, healthy circular extraction, catered GPO procurement, and the Medieval Centering Arch toward Scenario Omega.</p>
             </div>
+            <span class="status-badge" data-badge-for="book_layer7">LIVE PDF</span>
+        </a>
+
+        <!-- 25 Scenarios & Territorial Regionalization -->
+        <a id="card-regional" href="locales/README.md" class="library-card" target="_blank">
+            <div>
+                <span class="tag" data-i18n="tag_regional">Tri-Locale Foundation &bull; Seattle / São Paulo / Montréal</span>
+                <h2 data-i18n="title_regional">25 Scenarios &amp; Bioregional Bibles</h2>
+                <p data-i18n-html="desc_regional">Browse the multi-locale registry, the 25 canonical Oasis scenarios, and the São Paulo / Montréal Regionalization Bibles.</p>
+            </div>
+            <span id="badge-regional" class="status-badge">25/25 Scenarios Live</span>
         </a>
 
         <!-- Mythos -->
         <a href="book/index.html" class="library-card">
             <div>
-                <span class="tag">Lore &amp; Narrative</span>
-                <h2>The Mythos &amp; Fault Tolerance</h2>
-                <p>Experience the human element: the complete 6-chapter voiced visual origin (<em>System Call: Genesis</em>) and the sequel novel (<em>Fault Tolerance</em>).</p>
+                <span class="tag" data-i18n="tag_mythos">Lore &amp; Narrative</span>
+                <h2 data-i18n="title_mythos">The Mythos &amp; Fault Tolerance</h2>
+                <p data-i18n-html="desc_mythos">Experience the human element: the complete 6-chapter voiced visual origin (<em>System Call: Genesis</em>) and the sequel novel (<em>Fault Tolerance</em>).</p>
             </div>
+            <span id="badge-mythos" class="status-badge">LIVE PORTAL</span>
         </a>
 
         <!-- Radio Lambda Podcast (English) -->
-        <a href="book/podcast.html?lang=en&amp;season=2" class="library-card">
+        <a href="book/podcast.html?lang=en-us&amp;season=2" data-keep-lang="true" class="library-card">
             <div>
-                <span class="tag">Audio Commons &bull; Seasons 1 &amp; 2 + Oasis (EN &bull; 21h+)</span>
-                <h2>Radio Lambda Podcast</h2>
-                <p>Season 2 (10 monograph deep dives with Theo &amp; Maya + 10 original theme songs), Season 1 (11 episodes + Ep. 03.02), and the 49-minute Oasis Shadow Simulator Special Edition.</p>
+                <span class="tag" data-i18n-html="tag_radio_en">Audio Commons &bull; Seasons 1 &amp; 2 + Oasis (EN &bull; 21h+)</span>
+                <h2 data-i18n="title_radio_en">Radio Lambda Podcast (EN-US)</h2>
+                <p data-i18n-html="desc_radio_en">Season 2 (10 monograph deep dives with Theo &amp; Maya + 10 original theme songs), Season 1 (11 episodes + Ep. 03.02), and the 49-minute Oasis Shadow Simulator Special Edition.</p>
             </div>
+            <span class="status-badge">&#127482;&#127480; EN-US · LIVE (21h+)</span>
         </a>
 
-        <!-- Rádio Lambda Brasil (Português — Brasil & Lusofonia) -->
-        <a href="book/podcast.html?lang=pt&amp;season=2" class="library-card">
+        <!-- Rádio Lambda Brasil (Português — São Paulo / Brasil) -->
+        <a href="book/podcast.html?lang=pt-br&amp;season=2" data-keep-lang="true" class="library-card">
             <div>
-                <span class="tag">Comuns de &Aacute;udio &bull; Temporadas 1 &amp; 2 (PT-BR &bull; 28 Eps)</span>
-                <h2>R&aacute;dio Lambda Brasil</h2>
-                <p>2&ordf; Temporada completa (17 epis&oacute;dios das Monografias v3.2 com Theo &amp; Maya + trilhas originais, 5h 15m) e 1&ordf; Temporada (11 epis&oacute;dios, 3h 16m) com a Carapa&ccedil;a Jur&iacute;dica Brasileira.</p>
+                <span class="tag" data-i18n-html="tag_radio_pt">Comuns de &Aacute;udio &bull; Temporadas 1 &amp; 2 (PT-BR &bull; 28 Eps)</span>
+                <h2 data-i18n="title_radio_pt">R&aacute;dio Lambda Brasil (S&atilde;o Paulo)</h2>
+                <p data-i18n-html="desc_radio_pt">2&ordf; Temporada completa (17 epis&oacute;dios das Monografias v3.2 com Theo &amp; Maya + trilhas originais, 5h 15m) e 1&ordf; Temporada (11 epis&oacute;dios, 3h 16m) com a Carapa&ccedil;a Jur&iacute;dica Brasileira.</p>
             </div>
+            <span class="status-badge">&#127463;&#127479; PT-BR · AO VIVO (28 EPS)</span>
+        </a>
+
+        <!-- Radio Lambda Québec (Français — Montréal / Canada) -->
+        <a href="book/podcast.html?lang=fr-ca&amp;season=2" data-keep-lang="true" class="library-card">
+            <div>
+                <span class="tag" data-i18n-html="tag_radio_fr">Balado &amp; Comuns Audio &bull; Saisons 1 &amp; 2 (FR-CA &bull; En pr&eacute;paration)</span>
+                <h2 data-i18n="title_radio_fr">Radio Lambda Qu&eacute;bec (Montr&eacute;al)</h2>
+                <p data-i18n-html="desc_radio_fr">Feuille de route pr&ecirc;te pour les Saisons 1 (11 &eacute;p.) &amp; 2 (17 &eacute;p.) en fran&ccedil;ais qu&eacute;b&eacute;cois, ancr&eacute;es dans la r&eacute;alit&eacute; montr&eacute;alaise et le Code civil du Qu&eacute;bec.</p>
+            </div>
+            <span class="status-badge is-planned">&#127464;&#127462; FR-CA · EN PRÉPARATION</span>
         </a>
     </div>
 
+    <script src="js/locale-manifest.js"></script>
+    <script src="js/i18n-pages.js"></script>
+    <script src="js/locale-engine.js"></script>
+    <script>
+        function syncLibraryCatalog(locCode, api) {
+            const monoIds = [
+                'book_collective', 'book_layer1', 'book_layer2', 'book_layer3',
+                'book_layer4', 'book_layer5', 'book_layer6', 'book_layer7'
+            ];
+
+            monoIds.forEach(id => {
+                const card = document.getElementById('card-' + id);
+                const badge = document.querySelector('[data-badge-for="' + id + '"]');
+                const localized = api.getAsset('monographs', id, locCode);
+                const fallback = api.getAsset('monographs', id, 'en-us');
+                if (!card || !badge || !fallback) return;
+
+                if (localized && localized.status === 'live' && localized.pdf) {
+                    card.setAttribute('href', api.resolve(localized.pdf));
+                    badge.classList.remove('is-planned');
+                    badge.textContent = locCode === 'pt-br'
+                        ? '🇧🇷 PDF PT-BR AO VIVO'
+                        : (locCode === 'fr-ca' ? '🇨🇦 PDF FR-CA EN LIGNE' : '🇺🇸 LIVE PDF (EN-US)');
+                } else {
+                    card.setAttribute('href', api.resolve(fallback.pdf));
+                    badge.classList.add('is-planned');
+                    badge.textContent = locCode === 'pt-br'
+                        ? 'Adaptação SP em preparação · PDF original EN'
+                        : 'Adaptation Montréal en préparation · PDF original EN';
+                }
+            });
+
+            const regionalCard = document.getElementById('card-regional');
+            const regionalBadge = document.getElementById('badge-regional');
+            const mythosBadge = document.getElementById('badge-mythos');
+            const info = api.getInfo(locCode);
+
+            if (locCode === 'pt-br') {
+                regionalCard.setAttribute('href', api.resolve(info.biblePath));
+                regionalBadge.classList.remove('is-planned');
+                regionalBadge.textContent = '🇧🇷 25/25 bra/ AO VIVO + Bíblia SP';
+                mythosBadge.textContent = 'Vol I PT-BR AO VIVO + Genesis EN';
+            } else if (locCode === 'fr-ca') {
+                regionalCard.setAttribute('href', api.resolve(info.biblePath));
+                regionalBadge.classList.remove('is-planned');
+                regionalBadge.textContent = '🇨🇦 Bible Montréal/QC Prête · 0/25 qc/';
+                mythosBadge.textContent = 'FR-CA en préparation · EN/PT-BR Live';
+            } else {
+                const hEN = api.getAsset('scenarios', 'horizons_25', 'en-us');
+                const hCount = hEN && typeof hEN.count === 'number' ? hEN.count : 25;
+                regionalCard.setAttribute('href', api.resolve('locales/README.md'));
+                regionalBadge.classList.remove('is-planned');
+                regionalBadge.textContent = `🇺🇸 25/25 Oasis + ${hCount}/25 Horizons Live`;
+                mythosBadge.textContent = 'Genesis + Vol I & II Live';
+            }
+        }
+
+        CollectiveLocale.mountSwitcher('#locale-switcher-slot', { theme: 'light', compact: true });
+        CollectiveLocale.initPage('library', syncLibraryCatalog);
+    </script>
 </body>
 </html>

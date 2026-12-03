@@ -32,9 +32,11 @@ docs/horizons_scenarios/
 │   ├── CHANGELOG.md
 │   └── stochastic_manifest.json       # Zero-float integer Towns & Earth prior weights
 └── <slug>/                            # e.g., zero_software, alpha_fabrication, omega_decoupling
-    ├── README.md                      # 9-section Towns + Earth macro specification (EN)
+    ├── README.md                      # 9-section Towns + Earth macro specification (EN · Seattle/Cascadia)
     ├── CHANGELOG.md                   # Architectural calibration log
-    ├── bra/                           # Edicao Brasil & Lusofonia (PT-BR)
+    ├── bra/                           # Edição São Paulo / Brasil (PT-BR — see locales/pt-br/REGIONALIZATION_BIBLE.md)
+    │   └── README.md
+    ├── qc/                            # Édition Montréal / Québec (FR-CA — see locales/fr-ca/REGIONALIZATION_BIBLE.md)
     │   └── README.md
     ├── detailed/                      # 6-module technical engineering suite (when promoted)
     │   ├── 01_identities_and_ontologies.md
@@ -45,6 +47,8 @@ docs/horizons_scenarios/
     │   └── 06_layer7_providers_and_apis.md
     └── stochastic_manifest.json       # Zero-float Towns & Earth MacroStochasticPrior weights
 ```
+
+* **Multi-Locale Registry:** [`locales/registry.json`](../../locales/registry.json) tracks global readiness across `en-us`, `pt-br`, and `fr-ca`.
 
 ---
 

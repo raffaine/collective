@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-US" data-root=".">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>COLLECTIVE | Beacon Portal</title>
+    <title>COLLECTIVE | Beacon Portal — Seattle, WA</title>
     <link rel="icon" type="image/png" href="images/favicon.png">
     <style>
         :root {
@@ -31,7 +31,7 @@
             left: 0;
             width: 100%;
             height: 100vh;
-            z-index: -1; /* Moved up to -1 */
+            z-index: -1;
             background-color: var(--sky-white);
         }
 
@@ -44,8 +44,8 @@
             transform: translate(-50%, -50%);
             object-fit: cover;
             transition: opacity 1.5s ease-in-out;
-            filter: brightness(0.7) sepia(0.2); /* Unified your solarpunk filter */
-            opacity: 0; /* All hidden by default */
+            filter: brightness(0.7) sepia(0.2);
+            opacity: 0;
         }
 
         /* Explicitly show the first video */
@@ -60,9 +60,26 @@
             justify-content: center;
             align-items: center;
             color: white;
-            background: transparent; /* Essential */
+            background: transparent;
             z-index: 1;
-            text-shadow: 0 2px 10px rgba(0,0,0,0.3); /* Boosts readability on bright videos */
+            text-shadow: 0 2px 10px rgba(0,0,0,0.35);
+            text-align: center;
+            padding: 0 20px;
+            box-sizing: border-box;
+        }
+
+        .territory-pill {
+            display: inline-block;
+            margin-top: 14px;
+            padding: 7px 16px;
+            border-radius: 999px;
+            background: rgba(20, 32, 18, 0.58);
+            border: 1px solid rgba(244, 196, 48, 0.65);
+            color: #FDFCF8;
+            font-family: 'SFMono-Regular', Consolas, 'Courier New', monospace;
+            font-size: 0.84rem;
+            letter-spacing: 0.06em;
+            backdrop-filter: blur(6px);
         }
 
         /* Reveal Logic */
@@ -89,23 +106,20 @@
             z-index: 1;
             background: transparent;
         }
-     
-        /* Add a semi-transparent "paper" overlay to the middle sections 
-           to ensure text remains readable over the moving video */
+
         .content-overlay {
-            background: rgba(253, 252, 248, 0.85);
+            background: rgba(253, 252, 248, 0.88);
             padding: 60px;
             border-radius: 4px;
             box-shadow: var(--soft-shadow);
-            max-width: 900px; /* Gives the text room to breathe */
-            backdrop-filter: blur(8px); /* Softens the video behind the 'paper' for better focus */
-            text-align: left; /* Better for long-form reading */
+            max-width: 960px;
+            backdrop-filter: blur(8px);
+            text-align: left;
         }
 
-        /* Enhanced Intro Typography */
         .content-overlay p {
             margin-bottom: 2rem;
-            font-size: 1.6rem; /* Increased from 1.4rem */
+            font-size: 1.5rem;
             line-height: 1.6;
             text-align: left;
         }
@@ -123,17 +137,22 @@
             color: var(--earth-clay);
         }
 
-        /* Map Placeholder */
+        /* Map / Federation Container */
         .map-container {
             width: 100%;
-            max-width: 1000px;
-            height: 500px;
-            background: #f0ede4;
+            max-width: 1040px;
+            min-height: 460px;
+            padding: 40px 32px;
+            box-sizing: border-box;
+            background: rgba(240, 237, 228, 0.94);
+            backdrop-filter: blur(8px);
             border: 2px solid var(--sun-gold);
             border-radius: 8px;
             display: flex;
+            flex-direction: column;
             justify-content: center;
             align-items: center;
+            gap: 26px;
             position: relative;
             box-shadow: var(--soft-shadow);
         }
@@ -142,30 +161,130 @@
             color: var(--leaf-green);
             font-weight: bold;
             letter-spacing: 2px;
+            text-align: center;
+            max-width: 780px;
+        }
+
+        .territory-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 16px;
+            width: 100%;
+        }
+
+        .territory-card {
+            background: #FDFCF8;
+            border: 1px solid rgba(79, 121, 66, 0.25);
+            border-bottom: 4px solid rgba(79, 121, 66, 0.3);
+            border-radius: 6px;
+            padding: 18px;
+            text-align: left;
+            cursor: pointer;
+            font-family: inherit;
+            color: var(--earth-clay);
+            transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .territory-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--sun-gold);
+            box-shadow: var(--soft-shadow);
+        }
+
+        .territory-card.is-active {
+            border-color: var(--leaf-green);
+            border-bottom-color: var(--sun-gold);
+            background: #ffffff;
+            box-shadow: 0 8px 24px rgba(79, 121, 66, 0.16);
+        }
+
+        .territory-card-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            font-weight: bold;
+            color: var(--leaf-green);
+            font-size: 1.05rem;
+            margin-bottom: 6px;
+        }
+
+        .territory-card-meta {
+            font-family: 'SFMono-Regular', Consolas, 'Courier New', monospace;
+            font-size: 0.74rem;
+            color: #6a4c3a;
+            line-height: 1.45;
+        }
+
+        .territory-card-status {
+            display: inline-block;
+            margin-top: 8px;
+            padding: 2px 8px;
+            border-radius: 3px;
+            font-family: 'SFMono-Regular', Consolas, 'Courier New', monospace;
+            font-size: 0.7rem;
+            font-weight: bold;
+            background: rgba(79, 121, 66, 0.12);
+            color: var(--leaf-green);
         }
 
         /* Engage Grid */
         .node-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 25px;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 22px;
             width: 100%;
             max-width: 1200px;
         }
 
         .node-card {
             background: white;
-            padding: 30px;
+            padding: 28px;
             border-bottom: 4px solid transparent;
             text-decoration: none;
             color: inherit;
             transition: 0.3s;
             box-shadow: var(--soft-shadow);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .node-card p {
+            font-size: 1.05rem;
+            margin-bottom: 0.8rem;
+            line-height: 1.5;
+        }
+
+        .node-card h3 {
+            margin-top: 0;
+            margin-bottom: 10px;
+            color: var(--leaf-green);
         }
 
         .node-card:hover {
             border-bottom: 4px solid var(--sun-gold);
             transform: translateY(-5px);
+        }
+
+        .card-pill {
+            display: inline-block;
+            align-self: flex-start;
+            margin-top: 10px;
+            padding: 3px 9px;
+            border-radius: 3px;
+            font-family: 'SFMono-Regular', Consolas, 'Courier New', monospace;
+            font-size: 0.7rem;
+            font-weight: bold;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            background: rgba(79, 121, 66, 0.1);
+            color: var(--leaf-green);
+        }
+
+        .card-pill.is-planned {
+            background: rgba(244, 196, 48, 0.22);
+            color: #6b4c10;
         }
 
         h1 { font-size: 4.5rem; margin-bottom: 10px; }
@@ -174,56 +293,85 @@
         /* Floating Navigation Menu */
         .floating-nav {
             position: fixed;
-            top: 30px;
+            top: 24px;
+            left: 30px;
             right: 30px;
             z-index: 100;
             display: flex;
-            gap: 20px;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .nav-brand {
+            margin-right: auto;
+            display: inline-flex;
+            align-items: center;
         }
 
         .nav-link {
             text-decoration: none;
             color: var(--earth-clay);
-            font-size: 0.9rem;
+            font-size: 0.85rem;
             font-weight: bold;
             letter-spacing: 1px;
             text-transform: uppercase;
-            padding: 10px 15px;
-            background: rgba(253, 252, 248, 0.6);
+            padding: 9px 13px;
+            background: rgba(253, 252, 248, 0.72);
             backdrop-filter: blur(5px);
-            border: 1px solid rgba(79, 121, 66, 0.2);
+            border: 1px solid rgba(79, 121, 66, 0.22);
             transition: 0.3s;
+            white-space: nowrap;
         }
 
         .nav-link:hover {
             color: var(--leaf-green);
             border-color: var(--sun-gold);
-            background: rgba(253, 252, 248, 0.9);
+            background: rgba(253, 252, 248, 0.95);
         }
 
-        /* Mobile adjustment for the floating nav */
+        @media (max-width: 980px) {
+            .floating-nav {
+                top: 12px;
+                left: 14px;
+                right: 14px;
+                gap: 8px;
+            }
+            .nav-link {
+                font-size: 0.75rem;
+                padding: 7px 10px;
+            }
+        }
+
         @media (max-width: 768px) {
             .floating-nav {
                 top: auto;
-                bottom: 20px;
-                right: 50%;
-                transform: translateX(50%);
-                width: 90%;
+                bottom: 14px;
+                left: 5%;
+                right: 5%;
                 justify-content: center;
-                flex-wrap: wrap;
-                gap: 8px;
             }
+            .nav-brand {
+                display: none;
+            }
+            .content-overlay {
+                padding: 32px 24px;
+            }
+            h1 { font-size: 3.1rem; }
         }
     </style>
 </head>
 <body>
     <nav class="floating-nav">
-        <img src="images/collective-logo.png" alt="Collective Logo" style="height: 40px; margin-right: auto;">
-        <a href="#intro" class="nav-link">The Narrative</a>
-        <a href="library.html" class="nav-link">The Archives</a>
-        <a href="alpha_studio.html" class="nav-link">Alpha Studio</a>
-        <a href="#engage" class="nav-link">The Call</a>
-        <a href="#map-trigger" class="nav-link">The Mesh</a>
+        <span class="nav-brand">
+            <img src="images/collective-logo.png" alt="Collective Logo" style="height: 40px;">
+        </span>
+        <a href="#intro" class="nav-link" data-i18n="nav_narrative">The Narrative</a>
+        <a href="library.html" class="nav-link" data-i18n="nav_archives">The Archives</a>
+        <a href="alpha_studio.html" class="nav-link" data-i18n="nav_studio">Alpha Studio</a>
+        <a href="#engage" class="nav-link" data-i18n="nav_call">The Call</a>
+        <a href="#map-trigger" class="nav-link" data-i18n="nav_mesh">The Mesh</a>
+        <div id="locale-switcher-slot"></div>
     </nav>
 
     <div class="bg-container">
@@ -232,55 +380,74 @@
             <source src="images/collective.mp4" type="video/mp4">
         </video>
         <video autoplay muted loop playsinline id="video-map" class="bg-video">
-            <source src="images/seattlemap.webm" type="video/webm">
-            <source src="images/seattlemap.mp4" type="video/mp4">
+            <source id="video-map-webm" src="images/seattlemap.webm" type="video/webm">
+            <source id="video-map-mp4" src="images/seattlemap.mp4" type="video/mp4">
         </video>
     </div>
 
     <div class="video-hero">
         <div class="reveal">
-            <h1>Collective</h1>
-            <p style="font-size: 1.5rem; letter-spacing: 2px;">THE SUN RISES ON SECTOR 7-B</p>
+            <h1 data-i18n="hero_title">Collective</h1>
+            <p style="font-size: 1.4rem; letter-spacing: 2px; margin-bottom: 8px;" data-i18n="hero_subtitle">THE SUN RISES ON SECTOR 7-B · GREY SEATTLE EDITION</p>
+            <div class="territory-pill" data-i18n="hero_territory">🇺🇸 Seattle, WA · Cascadia / Puget Sound · EN-US</div>
         </div>
     </div>
 
     <section id="intro">
         <div class="content-overlay reveal">
-            <h2>A New Metabolism</h2>            
-            <p>For decades, we lived in a market-driven haze that obscured our own utility. We were told that survival required fierce competition and endless extraction. But true sovereignty thrives in the mesh. The Collective is our answer: a shared thermodynamic metabolism for a world that has finally outgrown late-stage capitalism.</p>
-            <p>This is not a return to the primitive, but a leap into <strong>High-Reliability</strong>. By decoupling our essential needs—energy, nourishment, and cognition—from centralized, fragile grids, we transform from passive consumers into active <strong>Nodes</strong>. We rely on the <strong>Sovereign Stack</strong>, a 7-layer cybernetic architecture designed to orchestrate physical reality, from the raw soil (Layer 1) to cryptographic trust rings (Layer 5).</p>
-            <p>We are actively building the <strong>Oasis Engine</strong>, an open-source thermodynamic simulator to stress-test these architectures before we deploy them into the physical world. Whether it is a localized data mesh, a community foundry, or a paramedic response protocol, every action is a verified contribution to our collective resilience.</p>
-            <p>The Beacon is lit. You are no longer an isolated observer in a collapsing system; you are an architect of the clearing. We invite you to emit your Genesis Intent. Help us build the scaffolding, so that together, we can eventually burn it down.</p>
+            <h2 data-i18n="intro_title">A New Metabolism</h2>            
+            <p data-i18n-html="intro_p1">For decades, we lived in a market-driven haze that obscured our own utility. We were told that survival required fierce competition and endless extraction. But true sovereignty thrives in the mesh. The Collective is our answer: a shared thermodynamic metabolism for a world that has finally outgrown late-stage capitalism.</p>
+            <p data-i18n-html="intro_p2">This is not a return to the primitive, but a leap into <strong>High-Reliability</strong>. By decoupling our essential needs—energy, nourishment, and cognition—from centralized, fragile grids, we transform from passive consumers into active <strong>Nodes</strong>. We rely on the <strong>Sovereign Stack</strong>, a 7-layer cybernetic architecture designed to orchestrate physical reality, from the raw soil (Layer 1) to cryptographic trust rings (Layer 5).</p>
+            <p data-i18n-html="intro_p3">We are actively building the <strong>Oasis Engine</strong>, an open-source thermodynamic simulator to stress-test these architectures before we deploy them into the physical world. Whether it is a localized data mesh, a community foundry, or a paramedic response protocol, every action is a verified contribution to our collective resilience.</p>
+            <p data-i18n-html="intro_p4">The Beacon is lit. You are no longer an isolated observer in a collapsing system; you are an architect of the clearing. We invite you to emit your Genesis Intent. Help us build the scaffolding, so that together, we can eventually burn it down.</p>
         </div>
     </section>
 
     <section id="engage">
         <div class="content-overlay reveal">
-            <h2>Answer the Call</h2>
+            <h2 data-i18n="engage_title">Answer the Call</h2>
             <div class="node-grid">
                 <a href="library.html" class="node-card reveal">
-                    <h3 style="color: var(--leaf-green);">The Archives</h3>
-                    <p>Read the Blueprints: <em>The Sovereign Stack</em> and <em>Layer 1 Physics</em>.</p>
+                    <div>
+                        <h3 data-i18n-html="card_archives_title">The Archives</h3>
+                        <p data-i18n-html="card_archives_desc">Read the Blueprints: <em>The Sovereign Stack</em> and <em>Layer 1 Physics</em>.</p>
+                    </div>
+                    <span id="pill-archives" class="card-pill">8 Monographs + 25 Scenarios Live</span>
                 </a>
                 <a href="book/index.html" class="node-card reveal">
-                    <h3 style="color: var(--leaf-green);">The Mythos</h3>
-                    <p>Experience <em>System Call: Genesis</em> and <em>Fault Tolerance</em>.</p>
+                    <div>
+                        <h3 data-i18n-html="card_mythos_title">The Mythos</h3>
+                        <p data-i18n-html="card_mythos_desc">Experience <em>System Call: Genesis</em> and <em>Fault Tolerance</em>.</p>
+                    </div>
+                    <span id="pill-mythos" class="card-pill">Genesis + Vol I &amp; II Live</span>
                 </a>
-                <a href="book/podcast.html" class="node-card reveal">
-                    <h3 style="color: var(--leaf-green);">Radio Lambda (EN / PT-BR)</h3>
-                    <p>Listen to Seasons 1 &amp; 2 + the Oasis Special Edition in English (21h+) or Portugu&ecirc;s &mdash; Brasil &amp; Lusofonia (28 eps &bull; 8h 31m).</p>
+                <a id="card-radio-link" href="book/podcast.html?season=2" class="node-card reveal">
+                    <div>
+                        <h3 data-i18n-html="card_radio_title">Radio Lambda (EN / PT-BR / FR-CA)</h3>
+                        <p data-i18n-html="card_radio_desc">Listen to Seasons 1 &amp; 2 + the Oasis Special Edition in English (21h+) or Portugu&ecirc;s Brasil (28 eps &bull; 8h 31m).</p>
+                    </div>
+                    <span id="pill-radio" class="card-pill">Seasons 1 &amp; 2 + Oasis Live</span>
                 </a>
                 <a href="alpha.html" class="node-card reveal">
-                    <h3 style="color: var(--leaf-green);">The Software</h3>
-                    <p>Access the Alpha: Oasis Engine & Cadastral Slate.</p>
+                    <div>
+                        <h3 data-i18n-html="card_software_title">The Software</h3>
+                        <p data-i18n-html="card_software_desc">Access the Alpha: Oasis Engine &amp; Cadastral Slate.</p>
+                    </div>
+                    <span class="card-pill">WASM + POSIX Daemons</span>
                 </a>
                 <a href="alpha_studio.html" class="node-card reveal">
-                    <h3 style="color: var(--leaf-green);">Alpha Studio (Blender)</h3>
-                    <p>Download the GPLv3 Blender 4.2+ Extension for Scenario Alpha 3D blueprints, BPMN 2.0 workflows &amp; E-Ink cards.</p>
+                    <div>
+                        <h3 data-i18n-html="card_studio_title">Alpha Studio (Blender)</h3>
+                        <p data-i18n-html="card_studio_desc">Download the GPLv3 Blender 4.2+ Extension for Scenario Alpha 3D blueprints, BPMN 2.0 workflows &amp; E-Ink cards.</p>
+                    </div>
+                    <span class="card-pill">v0.1.0 Extension Live</span>
                 </a>
                 <a href="https://github.com/raffaine/collective" class="node-card reveal">
-                    <h3 style="color: var(--leaf-green);">The Source</h3>
-                    <p>Join the Forge on GitHub.</p>
+                    <div>
+                        <h3 data-i18n-html="card_source_title">The Source</h3>
+                        <p data-i18n-html="card_source_desc">Join the Forge on GitHub.</p>
+                    </div>
+                    <span class="card-pill">Open Source Commons</span>
                 </a>
             </div>            
         </div>
@@ -288,13 +455,17 @@
 
     <section id="map-trigger">
         <div class="map-container reveal">
-            <div class="map-placeholder-text" style="text-align: center;">
-                [ INITIALIZING VIRTUAL MESH: ARCADIA SERVER-01 ]<br>
-                <span style="font-size: 0.6em; color: var(--earth-clay); font-weight: normal; letter-spacing: 1px;">Constructing the Shared Landscape. Physical node mapping will deploy post-Genesis.</span>
+            <div class="map-placeholder-text">
+                <span data-i18n="mesh_title">[ FEDERATED BEACON PORTAL: 3 BIOREGIONAL TERRITORIES ]</span><br>
+                <span style="font-size: 0.72em; color: var(--earth-clay); font-weight: normal; letter-spacing: 0.6px;" data-i18n-html="mesh_sub">Seattle (EN-US) · São Paulo (PT-BR) · Montréal (FR-CA).</span>
             </div>
+            <div id="territory-cards" class="territory-grid"></div>
         </div>
     </section>
 
+    <script src="js/locale-manifest.js"></script>
+    <script src="js/i18n-pages.js"></script>
+    <script src="js/locale-engine.js"></script>
     <script>
         // VIDEO SWAP LOGIC
         const videoHero = document.getElementById('video-hero');
@@ -303,8 +474,6 @@
 
         window.addEventListener('scroll', () => {
             const rect = mapSection.getBoundingClientRect();
-            
-            // If the Map section is entering the viewport
             if (rect.top < window.innerHeight / 2) {
                 videoHero.style.opacity = '0';
                 videoMap.style.opacity = '1';
@@ -314,7 +483,7 @@
             }
         });
 
-        // REVEAL LOGIC (Existing)
+        // REVEAL LOGIC
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
@@ -324,6 +493,83 @@
         }, { threshold: 0.1 });
 
         document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+        // 3-TERRITORY LOCALE HOOK
+        function syncTerritorySurface(locCode, api) {
+            const info = api.getInfo(locCode);
+            const webmEl = document.getElementById('video-map-webm');
+            const mp4El = document.getElementById('video-map-mp4');
+            const targetWebm = (info.paths && info.paths.mapVideoWebm) || 'images/seattlemap.webm';
+            const targetMp4 = (info.paths && info.paths.mapVideoMp4) || 'images/seattlemap.mp4';
+            if (webmEl.getAttribute('src') !== targetWebm || mp4El.getAttribute('src') !== targetMp4) {
+                webmEl.setAttribute('src', targetWebm);
+                mp4El.setAttribute('src', targetMp4);
+                videoMap.load();
+            }
+
+            const pillArchives = document.getElementById('pill-archives');
+            const pillMythos = document.getElementById('pill-mythos');
+            const pillRadio = document.getElementById('pill-radio');
+
+            if (locCode === 'pt-br') {
+                pillArchives.textContent = '25/25 Cenários bra/ AO VIVO + Bíblia SP';
+                pillArchives.classList.remove('is-planned');
+                pillMythos.textContent = 'Vol I São Paulo Cinza (PDF/EPUB AO VIVO)';
+                pillMythos.classList.remove('is-planned');
+                pillRadio.textContent = '28 Eps PT-BR AO VIVO (T1 & T2)';
+                pillRadio.classList.remove('is-planned');
+            } else if (locCode === 'fr-ca') {
+                pillArchives.textContent = 'Bible QC Prête · 25 Scénarios qc/ Planifiés';
+                pillArchives.classList.remove('is-planned');
+                pillMythos.textContent = 'Montréal Grise en préparation · EN Live';
+                pillMythos.classList.add('is-planned');
+                pillRadio.textContent = 'Portail FR-CA Prêt (EN/PT-BR Live)';
+                pillRadio.classList.add('is-planned');
+            } else {
+                pillArchives.textContent = '8 Monographs + 25 Scenarios Live';
+                pillArchives.classList.remove('is-planned');
+                pillMythos.textContent = '6-Ch Genesis + Vol I & II Live';
+                pillMythos.classList.remove('is-planned');
+                pillRadio.textContent = 'Seasons 1 & 2 + Oasis Live (21h+)';
+                pillRadio.classList.remove('is-planned');
+            }
+
+            const cardsSpec = [
+                {
+                    code: 'en-us',
+                    title: '🇺🇸 Seattle, WA · USA',
+                    meta: 'Cascadia / Puget Sound · 120V/240V L7 <-> 48V DC · Canonical Root',
+                    status: '8/8 Monographs · 25/25 Scenarios · 21h+ Audio'
+                },
+                {
+                    code: 'pt-br',
+                    title: '🇧🇷 São Paulo, SP · Brasil',
+                    meta: 'Alto Tietê / Mata Atlântica · 127V/220V L7 · Ato Cooperativo / TTC / RPPN',
+                    status: '28 Eps Rádio Lambda · Vol I BR · 25/25 bra/'
+                },
+                {
+                    code: 'fr-ca',
+                    title: '🇨🇦 Montréal, QC · Canada',
+                    meta: 'Saint-Laurent / Tiohtià:ke · Grand Froid (-25 °C) · C.c.Q. / FUS / Loi 25',
+                    status: 'Bible & Portail FR-CA Prêts (Swarms suivants)'
+                }
+            ];
+
+            const grid = document.getElementById('territory-cards');
+            grid.innerHTML = cardsSpec.map(item => `
+                <button type="button" class="territory-card ${locCode === item.code ? 'is-active' : ''}" onclick="CollectiveLocale.set('${item.code}')">
+                    <div class="territory-card-head">
+                        <span>${item.title}</span>
+                        <span>${locCode === item.code ? '● ACTIVE' : 'SELECT →'}</span>
+                    </div>
+                    <div class="territory-card-meta">${item.meta}</div>
+                    <span class="territory-card-status">${item.status}</span>
+                </button>
+            `).join('');
+        }
+
+        CollectiveLocale.mountSwitcher('#locale-switcher-slot', { theme: 'light', compact: true });
+        CollectiveLocale.initPage('index', syncTerritorySurface);
     </script>
 </body>
 </html>
