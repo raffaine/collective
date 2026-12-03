@@ -24,6 +24,7 @@
 #endif
 
 #include "engine/app/oasis_app_types.hpp"
+#include "engine/domains/hydronic_thermal_network.hpp"
 #include "engine/l2_sim/sim_l2_fabric.hpp"
 #include "engine/sitl/sitl_observation_subsystem.hpp"
 #include "engine/world/legacy_stochastic_fog.hpp"
@@ -89,6 +90,30 @@ public:
             static_cast<int64_t>(kRackIdlePowerMw),
             true
         );
+        hydronic_network_.Reset();
+        (void)hydronic_network_.RegisterSource(
+            0x7001ULL,
+            domains::ThermalSourceKind::COMPUTE_RACK,
+            kRackActiveCiPowerMw,
+            kRackThrottledCiPowerMw,
+            thermal_compute_plant_.hydronic_recovery_bp,
+            460u,
+            340u,
+            false
+        );
+        (void)hydronic_network_.RegisterSink(
+            0x7002ULL,
+            domains::ThermalSinkKind::THERMAL_BUFFER_TANK,
+            domains::kStage1BufferHeatCapJPerK,
+            thermal_compute_plant_.shower_preheat_temp_mk,
+            domains::kTmvMaxOutletTempMk,
+            domains::kDefaultBufferMaxSafeTempMk
+        );
+        (void)hydronic_network_.ConnectPipe(
+            0x7003ULL, 0x7001ULL, 0x7002ULL, 12, 2, 6, 14, 2, 4, true, 9'400u, 120u
+        );
+        (void)hydronic_network_.RegisterStorageBay(0x7004ULL, 0ULL, 512u, 1u);
+        current_day_hour_ = 12u;
         fog_engine_.Initialize();
     }
 
@@ -145,7 +170,8 @@ public:
                     ++lot_tiles;
                     if (surf == MAT_SURFACE_LAWN_OR_FLOOR ||
                         surf == STRATA_TOPSOIL_LOAM ||
-                        surf == MAT_TILLED_GARDEN_SOIL) {
+                        surf == MAT_TILLED_GARDEN_SOIL ||
+                        surf == MAT_COVER_CROP_CLOVER_RYE) {
                         ++depaved_tiles;
                     }
                 }
@@ -513,6 +539,10 @@ public:
             RefreshThermalComputePlantPowerState();
         }
 
+        hydronic_network_.SetBatchRequested(0x7001ULL, thermal_compute_plant_.active_ci_batch_running);
+        hydronic_network_.Step(sim_dt_ms, current_day_hour_);
+        hydronic_network_.SyncToSimL2(sim_l2_fabric_, sim_l2_step_tick_, sim_l2_time_ms_);
+
         // Mirror current physical readings into Simulated L2 fabric and step Legacy Stochastic Fog
         (void)sim_l2_fabric_.UpdateSensorReading(
             0x1001ULL,
@@ -602,6 +632,9 @@ public:
                 std::clamp<int64_t>(props.Get("cultivar_code", static_cast<int64_t>(active_cultivar_code_)), 0, 3)
             );
             const CultivarPhysicsSpec spec = ResolveCultivarByCode(c_code);
+            if (e.has<SoilBiologyRegisters>()) {
+                StepSoilBiology(soil, e.get_mut<SoilBiologyRegisters>(), ambient_mk, whole_sim_s);
+            }
             if (e.has<GardenBedHealthState>()) {
                 auto& health = e.get_mut<GardenBedHealthState>();
                 const bool has_l2 = e.has<SensorAttachmentComponent>() &&
@@ -651,6 +684,7 @@ public:
             return;
         }
         const bool has_soil   = primary_bed.has<SoilCellRegisters>();
+        const bool has_bio    = primary_bed.has<SoilBiologyRegisters>();
         const bool has_health = primary_bed.has<GardenBedHealthState>();
         const bool has_props  = primary_bed.has<PropertyBagComponent>();
         bool       sync_chunk = false;
@@ -666,6 +700,9 @@ public:
             if (e != primary_bed) {
                 if (has_soil && e.has<SoilCellRegisters>()) {
                     e.get_mut<SoilCellRegisters>() = primary_bed.get<SoilCellRegisters>();
+                }
+                if (has_bio && e.has<SoilBiologyRegisters>()) {
+                    e.get_mut<SoilBiologyRegisters>() = primary_bed.get<SoilBiologyRegisters>();
                 }
                 if (has_health && e.has<GardenBedHealthState>()) {
                     e.get_mut<GardenBedHealthState>() = primary_bed.get<GardenBedHealthState>();
@@ -745,6 +782,9 @@ public:
         return thermal_compute_plant_;
     }
     [[nodiscard]] ScenarioZeroRackState& MutableScenarioZeroRack() noexcept { return thermal_compute_plant_; }
+    [[nodiscard]] domains::HydronicThermalNetwork& MutableHydronicNetwork() noexcept { return hydronic_network_; }
+    [[nodiscard]] const domains::HydronicThermalNetwork& HydronicNetwork() const noexcept { return hydronic_network_; }
+    void SetDayHourHint(uint8_t hour) noexcept { current_day_hour_ = hour; }
     [[nodiscard]] l2_sim::SimL2Fabric& MutableSimL2() noexcept { return sim_l2_fabric_; }
     [[nodiscard]] const l2_sim::SimL2Fabric& SimL2() const noexcept { return sim_l2_fabric_; }
     [[nodiscard]] world::LegacyStochasticFogEngine& MutableLegacyFog() noexcept { return fog_engine_; }
@@ -783,7 +823,7 @@ public:
     bool                                                         boundary_stock_override_active_{false};
     uint8_t                                                      active_cultivar_code_{kCultivarCodeChronoVirtualPea};
     bool                                                         plot_scope_defined_{false};
-    uint8_t                                                      scalar_pad_[1]{0u};
+    uint8_t                                                      current_day_hour_{12u};
 
 private:
     ThermalComputePlantState                                     thermal_compute_plant_{};
@@ -797,6 +837,7 @@ private:
     oasis::core::federation::DistanceBoundingResult              last_distance_bounding_{};
     oasis::core::federation::FederationConsolidationResult       federation_consolidation_{};
     VirtualPinBus                                                pin_bus_{};
+    domains::HydronicThermalNetwork                              hydronic_network_{};
     l2_sim::SimL2Fabric                                          sim_l2_fabric_{};
     world::LegacyStochasticFogEngine                             fog_engine_{};
     std::unique_ptr<oasis::core::electrical::ElectricalSorSolver> electrical_solver_{};

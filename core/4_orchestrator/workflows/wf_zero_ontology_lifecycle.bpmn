@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/2010/0524/MODEL"
+                  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  id="Definitions_ZeroOntologyLifecycle"
+                  targetNamespace="https://w3id.org/collective/bpmn/zero-ontology-lifecycle">
+  <bpmn:process id="wf_zero_ontology_lifecycle"
+                name="Scenario Zero @vocab: null Ontology Lifecycle and Substrate Drift Pipeline"
+                isExecutable="true">
+    <bpmn:documentation>
+      Drives DynamicOntologySchemaStore updates across col-commonsd and col-gatewayd:
+      validates @vocab: null closure, pure-integer RFC 8785 canonicalization, BLAKE3 RDFC digest,
+      live SHACL emission to domain L6 apps, and Substrate Drift wake-up from DORMANT_EQUILIBRIUM.
+    </bpmn:documentation>
+    <bpmn:startEvent id="Start_OntologySubmit" name="L6 Ontology Evolution Submitted">
+      <bpmn:outgoing>Flow_Submit_To_Canonical</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:serviceTask id="Task_CanonicalizeAndDigest"
+                      name="Enforce @vocab: null and Integer RFC 8785 Canonical Digest">
+      <bpmn:incoming>Flow_Submit_To_Canonical</bpmn:incoming>
+      <bpmn:incoming>Flow_DriftWakeup_To_Canonical</bpmn:incoming>
+      <bpmn:outgoing>Flow_Canonical_To_Emit</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="Task_EmitLiveShaclToL6"
+                      name="Publish Updated sh:property Shapes to col-gatewayd /api/l6/v1/ontology/schema">
+      <bpmn:incoming>Flow_Canonical_To_Emit</bpmn:incoming>
+      <bpmn:outgoing>Flow_Emit_To_Dormant</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:intermediateCatchEvent id="Catch_DormantOrDrift" name="DORMANT_EQUILIBRIUM / Substrate Drift">
+      <bpmn:incoming>Flow_Emit_To_Dormant</bpmn:incoming>
+      <bpmn:outgoing>Flow_DriftWakeup_To_Canonical</bpmn:outgoing>
+      <bpmn:signalEventDefinition id="Signal_OntologyDriftWakeup" />
+    </bpmn:intermediateCatchEvent>
+    <bpmn:sequenceFlow id="Flow_Submit_To_Canonical" sourceRef="Start_OntologySubmit" targetRef="Task_CanonicalizeAndDigest" />
+    <bpmn:sequenceFlow id="Flow_Canonical_To_Emit" sourceRef="Task_CanonicalizeAndDigest" targetRef="Task_EmitLiveShaclToL6" />
+    <bpmn:sequenceFlow id="Flow_Emit_To_Dormant" sourceRef="Task_EmitLiveShaclToL6" targetRef="Catch_DormantOrDrift" />
+    <bpmn:sequenceFlow id="Flow_DriftWakeup_To_Canonical" sourceRef="Catch_DormantOrDrift" targetRef="Task_CanonicalizeAndDigest" />
+  </bpmn:process>
+</bpmn:definitions>

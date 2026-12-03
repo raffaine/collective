@@ -254,6 +254,7 @@ public:
             }
             e.set<SoilCellRegisters>(soil);
             if (seed.archetype_id == "arch.raised_garden_bed") {
+                e.set<SoilBiologyRegisters>(SoilBiologyRegisters{});
                 GardenBedHealthState health{};
                 health.skill_tier = agronomy_skill_tier;
                 e.set<GardenBedHealthState>(health);

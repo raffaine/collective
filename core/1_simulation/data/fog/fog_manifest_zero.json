@@ -1,0 +1,30 @@
+{
+  "scenario_id": "scenario_zero",
+  "title": "Scenario Zero Legacy Cloud Lockout, Bitrot & Unrecovered Compute Heat Fog Priors",
+  "quality_flag": 1,
+  "manifest_version": 1,
+  "domains": [
+    {
+      "domain_id": 0,
+      "label": "legacy_cloud_saas_lockout_and_drive_bitrot",
+      "base_hazard_rate_bp": 3200,
+      "irreducible_floor_bp": 100,
+      "max_sovereign_relief_bp": 3100,
+      "variance_bp": 900,
+      "fog_pull_threshold_bp": 3500,
+      "sovereign_threshold_bp": 7000,
+      "enabled": 1
+    },
+    {
+      "domain_id": 2,
+      "label": "unrecovered_compute_waste_heat_and_acoustic_spikes",
+      "base_hazard_rate_bp": 2400,
+      "irreducible_floor_bp": 80,
+      "max_sovereign_relief_bp": 2320,
+      "variance_bp": 650,
+      "fog_pull_threshold_bp": 3000,
+      "sovereign_threshold_bp": 7500,
+      "enabled": 1
+    }
+  ]
+}

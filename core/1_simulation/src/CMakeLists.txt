@@ -1560,6 +1560,65 @@ else()
         )
         add_test(NAME V91SimL2ToL3StackSeamTests COMMAND test_v91_sim_l2_to_l3_stack_seam)
     endif()
+
+    # V9.1 Wave A1 OAS9-W1-001 Hydronic Network & Compute Plant Tests (Suite #56)
+    if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/tests/test_v91_hydronic_network_and_compute_plant.cpp")
+        add_executable(test_v91_hydronic_network_and_compute_plant tests/test_v91_hydronic_network_and_compute_plant.cpp)
+        target_include_directories(test_v91_hydronic_network_and_compute_plant PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+        target_compile_options(test_v91_hydronic_network_and_compute_plant PRIVATE -Wall -Wextra -Wpadded -Werror)
+        target_link_libraries(test_v91_hydronic_network_and_compute_plant PRIVATE
+            Catch2::Catch2WithMain
+            $<IF:$<TARGET_EXISTS:flecs::flecs>,flecs::flecs,flecs::flecs_static>
+            $<TARGET_NAME_IF_EXISTS:SDL2::SDL2main>
+            $<IF:$<TARGET_EXISTS:SDL2::SDL2>,SDL2::SDL2,SDL2::SDL2-static>
+            glm::glm
+            spdlog::spdlog
+            $<$<PLATFORM_ID:Linux>:rt>
+        )
+        add_test(NAME V91HydronicNetworkAndComputePlantTests COMMAND test_v91_hydronic_network_and_compute_plant)
+    endif()
+
+    # V9.1 Wave A1 OAS9-W1-002 Zero Fog Manifest, Portable Media & Soil Biology Tests (Suite #57)
+    if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/tests/test_v91_zero_fog_media_and_soil_biology.cpp")
+        add_executable(test_v91_zero_fog_media_and_soil_biology tests/test_v91_zero_fog_media_and_soil_biology.cpp)
+        target_include_directories(test_v91_zero_fog_media_and_soil_biology PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+        target_compile_options(test_v91_zero_fog_media_and_soil_biology PRIVATE -Wall -Wextra -Wpadded -Werror)
+        target_link_libraries(test_v91_zero_fog_media_and_soil_biology PRIVATE
+            Catch2::Catch2WithMain
+            $<IF:$<TARGET_EXISTS:flecs::flecs>,flecs::flecs,flecs::flecs_static>
+            $<TARGET_NAME_IF_EXISTS:SDL2::SDL2main>
+            $<IF:$<TARGET_EXISTS:SDL2::SDL2>,SDL2::SDL2,SDL2::SDL2-static>
+            glm::glm
+            spdlog::spdlog
+            $<$<PLATFORM_ID:Linux>:rt>
+        )
+        add_test(NAME V91ZeroFogMediaAndSoilBiologyTests COMMAND test_v91_zero_fog_media_and_soil_biology)
+    endif()
+
+    # V9.1 Wave A1 SS9-W1-001..005 Zero Stack Forge, RS Vault, CFH & Detox Tests (Suite #58)
+    if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/tests/test_v91_zero_stack_forge_storage_compute_detox.cpp")
+        add_executable(test_v91_zero_stack_forge_storage_compute_detox tests/test_v91_zero_stack_forge_storage_compute_detox.cpp)
+        target_include_directories(test_v91_zero_stack_forge_storage_compute_detox PRIVATE
+            ${CMAKE_CURRENT_SOURCE_DIR}
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../tools
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/stack
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-telemetryd
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-execd
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-kmsd
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-commonsd
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-storaged
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-swarmd
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-gatewayd
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-adversaryd
+        )
+        target_compile_options(test_v91_zero_stack_forge_storage_compute_detox PRIVATE -Wall -Wextra -Wpadded -Werror)
+        target_link_libraries(test_v91_zero_stack_forge_storage_compute_detox PRIVATE
+            Catch2::Catch2WithMain
+            spdlog::spdlog
+            $<$<PLATFORM_ID:Linux>:rt>
+        )
+        add_test(NAME V91ZeroStackForgeStorageComputeDetoxTests COMMAND test_v91_zero_stack_forge_storage_compute_detox)
+    endif()
 endif()
 
 

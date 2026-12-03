@@ -322,6 +322,50 @@
       "caloric_kcal": 0,
       "binds_l2_schema": "l2.schema.culinary_vessel.v1",
       "tags": ["L2_HARDWARE", "SENSOR", "ACTUATOR"]
+    },
+    {
+      "id": "item.portable_storage_drive",
+      "name": "Offline 512 KB Portable Encrypted Storage Drive",
+      "need_id": null,
+      "matter_phase": "DISCRETE_SOLID",
+      "unit_label": "1 offline drive (512 KB)",
+      "unit_mass_g": 140,
+      "unit_volume_ml": 90,
+      "caloric_kcal": 0,
+      "tags": ["OFFLINE_MEDIA", "R0_CUSTODY"]
+    },
+    {
+      "id": "item.offline_media_archive",
+      "name": "Offline Peer-Signed Media & Manual Cartridge (256 KB)",
+      "need_id": null,
+      "matter_phase": "DISCRETE_SOLID",
+      "unit_label": "1 archive cartridge (256 KB)",
+      "unit_mass_g": 110,
+      "unit_volume_ml": 75,
+      "caloric_kcal": 0,
+      "tags": ["OFFLINE_MEDIA", "R0_CUSTODY"]
+    },
+    {
+      "id": "item.substrate_cooling_adapter",
+      "name": "Machined Copper/Aluminum Thermal Substrate Cooling Adapter",
+      "need_id": null,
+      "matter_phase": "DISCRETE_SOLID",
+      "unit_label": "1 thermal manifold plate",
+      "unit_mass_g": 650,
+      "unit_volume_ml": 320,
+      "caloric_kcal": 0,
+      "tags": ["HYDRONIC_HARDWARE"]
+    },
+    {
+      "id": "item.clover_rye_cover_seed",
+      "name": "Crimson Clover & Winter Rye Living Cover Seed Mix",
+      "need_id": null,
+      "matter_phase": "GRANULAR_PARTICULATE",
+      "unit_label": "250 g cover seed pack",
+      "unit_mass_g": 250,
+      "unit_volume_ml": 310,
+      "caloric_kcal": 0,
+      "tags": ["COVER_CROP", "SOIL_BIOLOGY"]
     }
   ],
   "hauling_tools": [
@@ -606,6 +650,7 @@
         "aff.remediate_garden_issue",
         "aff.harvest_peas_and_roots",
         "aff.shell_dry_and_turn_bed",
+        "aff.seed_cover_crop",
         "aff.install_l2_soil_probe",
         "aff.install_l2_drip_valve"
       ]
@@ -715,7 +760,7 @@
         "manual_sensory_cues": ["quorum_led_heartbeat", "battery_soc_bargraph"],
         "l2_telemetry_registers": ["ambient_temp_mk", "acoustic_cb"]
       },
-      "affordances": ["aff.look", "aff.inspect"]
+      "affordances": ["aff.look", "aff.inspect", "aff.forge_substrate_adapter", "aff.scrub_storage_bay_dust", "aff.pack_portable_media"]
     },
     {
       "id": "arch.warm_shower_stall",
@@ -1375,6 +1420,50 @@
       },
       "somatic_effects": { "caloric_burn_kcal": 85, "fatigue_delta": 0.04, "stress_delta": -0.08 },
       "linked_l4_workflow_id": "wf.garden.irrigate_and_weed_manual"
+    },
+    {
+      "id": "aff.forge_substrate_adapter",
+      "label": "Forge & Fit Thermal Substrate Cooling Adapter",
+      "universal": false,
+      "requires_proximity": true,
+      "required_capabilities": [],
+      "duration_sim_seconds": 360,
+      "preconditions": { "min_caloric_kcal": 300, "required_items": [], "required_hauling_tool_any": [] },
+      "somatic_effects": { "caloric_burn_kcal": 40, "fatigue_delta": 0.02, "stress_delta": -0.03 },
+      "linked_l4_workflow_id": null
+    },
+    {
+      "id": "aff.scrub_storage_bay_dust",
+      "label": "Scrub Compute/Storage Bay Filters & Verify Parity",
+      "universal": false,
+      "requires_proximity": true,
+      "required_capabilities": [],
+      "duration_sim_seconds": 240,
+      "preconditions": { "min_caloric_kcal": 250, "required_items": [], "required_hauling_tool_any": [] },
+      "somatic_effects": { "caloric_burn_kcal": 25, "fatigue_delta": 0.01, "stress_delta": -0.04 },
+      "linked_l4_workflow_id": null
+    },
+    {
+      "id": "aff.pack_portable_media",
+      "label": "Pack Offline Portable Encrypted Storage Media (512 KB)",
+      "universal": false,
+      "requires_proximity": true,
+      "required_capabilities": [],
+      "duration_sim_seconds": 180,
+      "preconditions": { "min_caloric_kcal": 200, "required_items": [], "required_hauling_tool_any": [] },
+      "somatic_effects": { "caloric_burn_kcal": 15, "fatigue_delta": 0.01, "stress_delta": -0.03 },
+      "linked_l4_workflow_id": null
+    },
+    {
+      "id": "aff.seed_cover_crop",
+      "label": "Broadcast Crimson Clover & Winter Rye Cover Crop (127u)",
+      "universal": false,
+      "requires_proximity": true,
+      "required_capabilities": [],
+      "duration_sim_seconds": 240,
+      "preconditions": { "min_caloric_kcal": 250, "required_items": [], "required_hauling_tool_any": [] },
+      "somatic_effects": { "caloric_burn_kcal": 35, "fatigue_delta": 0.02, "stress_delta": -0.05 },
+      "linked_l4_workflow_id": null
     }
   ],
   "thought_rules": [

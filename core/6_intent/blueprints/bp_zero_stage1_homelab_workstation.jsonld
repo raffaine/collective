@@ -1,6 +1,7 @@
 {
   "@context": [
     "https://schema.org/",
+    "https://w3id.org/collective/v1/",
     "https://collective.network/ontology/v1/"
   ],
   "@type": "NodeFacilityBlueprint",
@@ -9,6 +10,7 @@
   "scenarioRef": [
     "SCN-ZERO-SOFTWARE"
   ],
+  "fiatGovernanceWeightMintedBp": 0,
   "stage": 1,
   "title": "Stage-1 Bedroom Indie Coder, Modder & Autopoietic Homelab Workstation",
   "versionTag": "v3.1.0-genesis",
@@ -25,7 +27,7 @@
         "modalityRequired": "SCN_THETA_EWASTE_RECLAMATION_OR_L7_REFURB",
         "materialClass": "SALVAGED_COMPUTE_NODE",
         "sourceRing": "R1_LOCAL_SALVAGE_OR_L7_FALLBACK",
-        "massMilligrams": 2400000000,
+        "massMilligrams": 2400000,
         "l7FallbackSku": "GPO-ZERO-REFURB-HOST-HIL-KIT",
         "l7FallbackCostUsdCents": 35000
       },
@@ -35,7 +37,7 @@
         "modalityRequired": "ELECTRONICS_BENCH_ASSEMBLY",
         "materialClass": "OPEN_HARDWARE_HIL_BENCH",
         "sourceRing": "L7_GPO_FALLBACK_PROCUREMENT",
-        "massMilligrams": 350000000,
+        "massMilligrams": 350000,
         "l7FallbackSku": "GPO-ZERO-REFURB-HOST-HIL-KIT",
         "l7FallbackCostUsdCents": 0
       }
@@ -76,7 +78,7 @@
       {
         "stepId": "STEP_3_AUTOPOIETIC_3NODE_BUILD_AND_ZERO_FLOAT_AUDIT",
         "layerTraversal": "L4 -> L3 -> L2 -> L1",
-        "action": "Compile the 8 Sovereign Stack daemons and oasis_engine inside a network-isolated sandbox (external_network_calls == 0), verify floating_point_opcodes_detected == 0 and 3-node SHA-256 consensus."
+        "action": "Compile the 9 Sovereign Stack daemons and oasis_engine inside a network-isolated sandbox (external_network_calls == 0), verify floating_point_opcodes_detected == 0 and 3-node SHA-256 consensus."
       },
       {
         "stepId": "STEP_4_10000_TICK_OASIS_CANARY_AND_AGORA_PUBLISH",

@@ -48,6 +48,7 @@ inline constexpr uint16_t MAT_COB_EARTHEN_WALL          = 82u;
 inline constexpr uint16_t MAT_KEYLINE_SWALE_WATER       = 83u;
 inline constexpr uint16_t MAT_BIOCHAR_EARTHWORK         = 84u;
 inline constexpr uint16_t MAT_URBANITE_MASONRY          = 85u;
+inline constexpr uint16_t MAT_COVER_CROP_CLOVER_RYE     = 127u;
 
 enum class BiomeProfileKind : uint8_t {
     SUBURBAN_SPRAWL          = 0, // 128 x 128 x 16 dm (Lot 402 default)

@@ -29,6 +29,22 @@
       return this._readback;
     }
 
+    set summary(val) {
+      if (typeof val === 'string') {
+        this.readback = {
+          title: 'Thermodynamic Physical Readback',
+          action: val,
+          readback_cid: 'cid:readback'
+        };
+      } else {
+        this.readback = val;
+      }
+    }
+
+    get summary() {
+      return this._readback;
+    }
+
     connectedCallback() {
       this.render();
     }
@@ -42,6 +58,19 @@
       const waterLabel = rb.water_ml !== undefined && loc
         ? loc.formatVolumeMl(rb.water_ml)
         : (rb.water_label || '0.00 L');
+      const customItemsHtml = Array.isArray(rb.items) && rb.items.length > 0
+        ? rb.items.map((it) =>
+            `<div><strong>${esc(it.label || 'Metric')}:</strong> ${esc(it.localized || '')} <span style="opacity:0.75;">(${esc(it.si || '')})</span></div>`
+          ).join('')
+        : `
+            <div><strong>Action:</strong> ${esc(rb.action || 'manual_or_l6_intent')}</div>
+            <div><strong>Exergy Budget:</strong> ${esc(exergyLabel)}</div>
+            <div><strong>Water Delta:</strong> ${esc(waterLabel)}</div>
+            <div><strong>Manual Escape:</strong> Available (Mode 0)</div>
+          `;
+      const routeLine = rb.route
+        ? `<div class="cid">Route: ${esc(rb.route)} · Manual Escape: Available (Mode 0)</div>`
+        : '';
 
       this.shadowRoot.innerHTML = `
         <style>
@@ -57,11 +86,9 @@
         <section class="card" aria-label="Thermodynamic Readback">
           <div class="hdr">${esc(rb.title || 'Thermodynamic Physical Readback')}</div>
           <div class="grid">
-            <div><strong>Action:</strong> ${esc(rb.action || 'manual_or_l6_intent')}</div>
-            <div><strong>Exergy Budget:</strong> ${esc(exergyLabel)}</div>
-            <div><strong>Water Delta:</strong> ${esc(waterLabel)}</div>
-            <div><strong>Manual Escape:</strong> Available (Mode 0)</div>
+            ${customItemsHtml}
           </div>
+          ${routeLine}
           <div class="cid">Readback CID: ${esc(rb.readback_cid || 'cid:pending-readback')}</div>
           <div class="actions">
             <button type="button" id="btn-confirm">Sign &amp; Dispatch</button>

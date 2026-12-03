@@ -252,6 +252,21 @@ int main(int argc, char* argv[]) {
                         return out_frame;
                     }
                 }
+                if (frame.rfind(oasis::stack::ipc::kDetoxBundleFramePrefix, 0U) == 0U) {
+                    uint8_t src_l = 0U, dst_l = 0U;
+                    uint64_t b_uid = 0ULL, hlc = 0ULL;
+                    uint32_t tel_m = 0U, drm_m = 0U;
+                    if (oasis::stack::ipc::DecodeDetoxBundleUdsFrame(frame, src_l, dst_l, b_uid, tel_m, drm_m, hlc) &&
+                        src_l == 6U && dst_l == 7U) {
+                        const auto v = collective::l7::EvaluateDetoxQuarantineBundle(b_uid, tel_m, drm_m, 0U, hlc);
+                        return (v.quarantined != 0U) ? std::string("QUARANTINE|COL-ADVERSARYD|") + v.verdict_summary.data()
+                                                     : std::string("ADMIT_CLEAN|COL-ADVERSARYD|") + v.verdict_summary.data();
+                    }
+                    return std::string("ERR|COL-ADVERSARYD|INVALID_DETOX_BUNDLE");
+                }
+                if (frame.rfind(oasis::stack::ipc::kBeaconDemoteFramePrefix, 0U) == 0U) {
+                    return std::string("ACK|COL-ADVERSARYD|PASSIVE_BEACON_RECORDED");
+                }
                 return std::string("ACK|COL-ADVERSARYD");
             });
         }

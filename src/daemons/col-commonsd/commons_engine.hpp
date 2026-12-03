@@ -1976,11 +1976,65 @@ public:
             out.validation_error = "MISSING_INTENT_TYPE";
             return out;
         }
-        if (parsed_type != "ResourceRequestIntent") {
+        if (parsed_type != "ResourceRequestIntent" && parsed_type != "NodeGenesisIntent") {
             out.validation_error = "UNSUPPORTED_INTENT_TYPE";
             return out;
         }
         out.type = parsed_type;
+
+        if (parsed_type == "NodeGenesisIntent") {
+            if ((!ExtractJsonStringField(json_ld, "actor", out.actor_did) &&
+                 !ExtractJsonStringField(json_ld, "issuerDid", out.actor_did)) ||
+                out.actor_did.rfind("did:", 0U) != 0U) {
+                out.validation_error = "INVALID_ACTOR_DID";
+                return out;
+            }
+            size_t key_pos = 0U;
+            if (FindJsonKeyColonPos(json_ld, "fiatGovernanceWeightMintedBp", key_pos)) {
+                int64_t fiat_bp = -1LL;
+                if (!ExtractJsonStrictNonNegativeInt64(json_ld, "fiatGovernanceWeightMintedBp", fiat_bp) ||
+                    fiat_bp != 0LL) {
+                    out.validation_error = "FIAT_GOVERNANCE_WEIGHT_FORBIDDEN";
+                    return out;
+                }
+            }
+            if (FindJsonKeyColonPos(json_ld, "fiatStakedAmount", key_pos)) {
+                int64_t staked = -1LL;
+                if (!ExtractJsonStrictNonNegativeInt64(json_ld, "fiatStakedAmount", staked) ||
+                    staked != 0LL) {
+                    out.validation_error = "FIAT_GOVERNANCE_WEIGHT_FORBIDDEN";
+                    return out;
+                }
+            }
+            std::string node_id{};
+            if (ExtractJsonStringField(json_ld, "nodeId", node_id) && !node_id.empty()) {
+                out.resource_type = node_id;
+            } else {
+                out.resource_type = "NodeGenesis";
+            }
+            (void)ExtractJsonStringField(json_ld, "requiredBy", out.required_by);
+            out.quantity_ml = 1000LL;
+            out.max_exergy_uj = kExergyUjPerUnit;
+            if (FindJsonKeyColonPos(json_ld, "maxExergyUj", key_pos)) {
+                if (!ExtractJsonStrictPositiveInt64(json_ld, "maxExergyUj", out.max_exergy_uj)) {
+                    out.validation_error = "INVALID_OR_FLOAT_MAX_EXERGY_UJ";
+                    return out;
+                }
+            } else if (FindJsonKeyColonPos(json_ld, "nominalComputePowerMilliwatts", key_pos)) {
+                int64_t power_mw = 0LL;
+                if (!ExtractJsonStrictPositiveInt64(json_ld, "nominalComputePowerMilliwatts", power_mw)) {
+                    out.validation_error = "INVALID_OR_FLOAT_MAX_EXERGY_UJ";
+                    return out;
+                }
+                out.quantity_ml = power_mw;
+            }
+            out.exergy_units_tenths = out.max_exergy_uj / kExergyUjPerTenth;
+            out.plain_language_readback = "Confirm NodeGenesisIntent for " + out.resource_type +
+                                          " (" + out.actor_did + ", fiatGovernanceWeightMintedBp=0)";
+            out.valid = true;
+            drafts_[out.intent_id] = out;
+            return out;
+        }
 
         if (!ExtractJsonStringField(json_ld, "actor", out.actor_did) ||
             out.actor_did.rfind("did:", 0U) != 0U) {
@@ -2155,6 +2209,41 @@ private:
         }
         if (acc == 0ULL) {
             return false;
+        }
+        out_value = static_cast<int64_t>(acc);
+        return true;
+    }
+
+    static bool ExtractJsonStrictNonNegativeInt64(
+        std::string_view json,
+        std::string_view key,
+        int64_t& out_value) noexcept {
+        size_t pos = 0U;
+        if (!FindJsonKeyColonPos(json, key, pos)) {
+            return false;
+        }
+        if (pos >= json.size() || !std::isdigit(static_cast<unsigned char>(json[pos]))) {
+            return false;
+        }
+        uint64_t acc = 0ULL;
+        size_t cursor = pos;
+        while (cursor < json.size() && std::isdigit(static_cast<unsigned char>(json[cursor]))) {
+            const uint64_t d = static_cast<uint64_t>(json[cursor] - '0');
+            if (acc > (static_cast<uint64_t>(std::numeric_limits<int64_t>::max()) - d) / 10ULL) {
+                return false;
+            }
+            acc = acc * 10ULL + d;
+            ++cursor;
+        }
+        if (cursor < json.size()) {
+            const char tail = json[cursor];
+            if (tail == '.' || tail == 'e' || tail == 'E' || tail == '"') {
+                return false;
+            }
+            if (tail != ',' && tail != '}' && tail != ']' &&
+                !std::isspace(static_cast<unsigned char>(tail))) {
+                return false;
+            }
         }
         out_value = static_cast<int64_t>(acc);
         return true;
@@ -2474,6 +2563,548 @@ public:
 
 private:
     std::map<uint64_t, oasis::stack::NodeFitnessVectorV50> archive_{};
+};
+
+// ============================================================================
+// Wave A Round 1 (SS9-W1-003): Dynamic Ontology Pipeline, @vocab: null,
+// Pure-Integer RFC 8785 Canonicalization & RDFC-1.0-Style Digest Store
+// ============================================================================
+
+struct alignas(8) OntologyLifecycleRecordV50 {
+    uint64_t ontology_cid_hash{0ULL};
+    uint64_t parent_cid_hash{0ULL};
+    uint64_t hlc_timestamp_us{0ULL};
+    uint64_t drift_epoch{0ULL};
+    uint32_t khronos_phase{1u};          // 1..5 active, 6 = DORMANT_EQUILIBRIUM
+    uint32_t open_substrate_drifts{0u};
+    uint32_t property_count{0u};
+    uint32_t vocab_null_enforced{1u};
+    uint8_t  canonical_digest[32]{};
+    char     domain_id[32]{};
+    char     schema_version[16]{};
+    uint8_t  flags[16]{};
+};
+static_assert(sizeof(OntologyLifecycleRecordV50) == 144u,
+              "OntologyLifecycleRecordV50 must be exact 144 bytes.");
+static_assert(alignof(OntologyLifecycleRecordV50) == 8u,
+              "OntologyLifecycleRecordV50 must be 8-byte aligned.");
+static_assert(std::is_trivially_copyable_v<OntologyLifecycleRecordV50>);
+
+[[nodiscard]] inline bool HasVocabNullConstraint(std::string_view json_ld) noexcept {
+    static constexpr std::string_view kNeedle = "\"@vocab\"";
+    size_t pos = json_ld.find(kNeedle);
+    while (pos != std::string_view::npos) {
+        size_t cursor = pos + kNeedle.size();
+        while (cursor < json_ld.size() && std::isspace(static_cast<unsigned char>(json_ld[cursor]))) {
+            ++cursor;
+        }
+        if (cursor < json_ld.size() && json_ld[cursor] == ':') {
+            ++cursor;
+            while (cursor < json_ld.size() && std::isspace(static_cast<unsigned char>(json_ld[cursor]))) {
+                ++cursor;
+            }
+            if (cursor + 4U <= json_ld.size() && json_ld.substr(cursor, 4U) == "null") {
+                const size_t after = cursor + 4U;
+                if (after == json_ld.size() || json_ld[after] == ',' || json_ld[after] == '}' ||
+                    json_ld[after] == ']' || std::isspace(static_cast<unsigned char>(json_ld[after]))) {
+                    return true;
+                }
+            }
+        }
+        pos = json_ld.find(kNeedle, pos + 1U);
+    }
+    return false;
+}
+
+namespace detail_rfc8785 {
+
+inline bool NextUtf16Unit(std::string_view s, size_t& i, uint32_t& out_u16, uint32_t& pending_low) noexcept {
+    if (pending_low != 0u) {
+        out_u16 = pending_low;
+        pending_low = 0u;
+        return true;
+    }
+    if (i >= s.size()) {
+        return false;
+    }
+    const uint8_t b0 = static_cast<uint8_t>(s[i]);
+    uint32_t cp = b0;
+    size_t len = 1U;
+    if ((b0 & 0x80u) == 0u) {
+        cp = b0;
+    } else if ((b0 & 0xE0u) == 0xC0u && (i + 1U) < s.size()) {
+        cp = ((b0 & 0x1Fu) << 6u) | (static_cast<uint8_t>(s[i + 1U]) & 0x3Fu);
+        len = 2U;
+    } else if ((b0 & 0xF0u) == 0xE0u && (i + 2U) < s.size()) {
+        cp = ((b0 & 0x0Fu) << 12u) |
+             ((static_cast<uint8_t>(s[i + 1U]) & 0x3Fu) << 6u) |
+             (static_cast<uint8_t>(s[i + 2U]) & 0x3Fu);
+        len = 3U;
+    } else if ((b0 & 0xF8u) == 0xF0u && (i + 3U) < s.size()) {
+        cp = ((b0 & 0x07u) << 18u) |
+             ((static_cast<uint8_t>(s[i + 1U]) & 0x3Fu) << 12u) |
+             ((static_cast<uint8_t>(s[i + 2U]) & 0x3Fu) << 6u) |
+             (static_cast<uint8_t>(s[i + 3U]) & 0x3Fu);
+        len = 4U;
+    }
+    i += len;
+    if (cp <= 0xFFFFu) {
+        out_u16 = cp;
+    } else {
+        cp -= 0x10000u;
+        out_u16 = 0xD800u + (cp >> 10u);
+        pending_low = 0xDC00u + (cp & 0x3FFu);
+    }
+    return true;
+}
+
+struct Rfc8785KeyLess {
+    bool operator()(const std::string& a, const std::string& b) const noexcept {
+        size_t ia = 0U;
+        size_t ib = 0U;
+        uint32_t pa = 0u;
+        uint32_t pb = 0u;
+        for (;;) {
+            uint32_t ua = 0u;
+            uint32_t ub = 0u;
+            const bool ha = NextUtf16Unit(a, ia, ua, pa);
+            const bool hb = NextUtf16Unit(b, ib, ub, pb);
+            if (!ha || !hb) {
+                return !ha && hb;
+            }
+            if (ua != ub) {
+                return ua < ub;
+            }
+        }
+    }
+};
+
+struct JsonNode {
+    enum class Kind : uint8_t { Null = 0u, Bool = 1u, Int = 2u, String = 3u, Array = 4u, Object = 5u };
+    int64_t int_val{0LL};
+    std::string str_val{};
+    std::vector<JsonNode> arr_val{};
+    std::map<std::string, JsonNode, Rfc8785KeyLess> obj_val{};
+    Kind kind{Kind::Null};
+    bool bool_val{false};
+    [[maybe_unused]] uint8_t pad_[6]{0u, 0u, 0u, 0u, 0u, 0u};
+};
+
+class IntegerJsonParser {
+public:
+    explicit IntegerJsonParser(std::string_view src) noexcept : src_(src) {}
+
+    bool Parse(JsonNode& root) {
+        SkipWs();
+        if (!ParseValue(root, 0U)) {
+            return false;
+        }
+        SkipWs();
+        return pos_ == src_.size();
+    }
+
+private:
+    static constexpr size_t kMaxDepth = 64U;
+
+    void SkipWs() noexcept {
+        while (pos_ < src_.size()) {
+            const char c = src_[pos_];
+            if (c == ' ' || c == '\t' || c == '\n' || c == '\r') {
+                ++pos_;
+            } else {
+                break;
+            }
+        }
+    }
+
+    static bool ParseHex4(std::string_view s, uint32_t& out_cp) noexcept {
+        if (s.size() < 4U) return false;
+        uint32_t v = 0u;
+        for (size_t i = 0U; i < 4U; ++i) {
+            const char c = s[i];
+            uint32_t nib = 0u;
+            if (c >= '0' && c <= '9') nib = static_cast<uint32_t>(c - '0');
+            else if (c >= 'a' && c <= 'f') nib = 10u + static_cast<uint32_t>(c - 'a');
+            else if (c >= 'A' && c <= 'F') nib = 10u + static_cast<uint32_t>(c - 'A');
+            else return false;
+            v = (v << 4u) | nib;
+        }
+        out_cp = v;
+        return true;
+    }
+
+    static void AppendUtf8(std::string& out, uint32_t cp) {
+        if (cp <= 0x7Fu) {
+            out.push_back(static_cast<char>(cp));
+        } else if (cp <= 0x7FFu) {
+            out.push_back(static_cast<char>(0xC0u | (cp >> 6u)));
+            out.push_back(static_cast<char>(0x80u | (cp & 0x3Fu)));
+        } else if (cp <= 0xFFFFu) {
+            out.push_back(static_cast<char>(0xE0u | (cp >> 12u)));
+            out.push_back(static_cast<char>(0x80u | ((cp >> 6u) & 0x3Fu)));
+            out.push_back(static_cast<char>(0x80u | (cp & 0x3Fu)));
+        } else {
+            out.push_back(static_cast<char>(0xF0u | (cp >> 18u)));
+            out.push_back(static_cast<char>(0x80u | ((cp >> 12u) & 0x3Fu)));
+            out.push_back(static_cast<char>(0x80u | ((cp >> 6u) & 0x3Fu)));
+            out.push_back(static_cast<char>(0x80u | (cp & 0x3Fu)));
+        }
+    }
+
+    bool ParseString(std::string& out) {
+        if (pos_ >= src_.size() || src_[pos_] != '"') {
+            return false;
+        }
+        ++pos_;
+        out.clear();
+        while (pos_ < src_.size()) {
+            const char c = src_[pos_++];
+            if (c == '"') {
+                return true;
+            }
+            if (static_cast<uint8_t>(c) < 0x20u) {
+                return false;
+            }
+            if (c == '\\') {
+                if (pos_ >= src_.size()) return false;
+                const char esc = src_[pos_++];
+                switch (esc) {
+                    case '"':  out.push_back('"'); break;
+                    case '\\': out.push_back('\\'); break;
+                    case '/':  out.push_back('/'); break;
+                    case 'b':  out.push_back('\b'); break;
+                    case 'f':  out.push_back('\f'); break;
+                    case 'n':  out.push_back('\n'); break;
+                    case 'r':  out.push_back('\r'); break;
+                    case 't':  out.push_back('\t'); break;
+                    case 'u': {
+                        if (pos_ + 4U > src_.size()) return false;
+                        uint32_t cp = 0u;
+                        if (!ParseHex4(src_.substr(pos_, 4U), cp)) return false;
+                        pos_ += 4U;
+                        if (cp >= 0xD800u && cp <= 0xDBFFu &&
+                            pos_ + 6U <= src_.size() && src_[pos_] == '\\' && src_[pos_ + 1U] == 'u') {
+                            uint32_t low = 0u;
+                            if (ParseHex4(src_.substr(pos_ + 2U, 4U), low) &&
+                                low >= 0xDC00u && low <= 0xDFFFu) {
+                                cp = 0x10000u + (((cp - 0xD800u) << 10u) | (low - 0xDC00u));
+                                pos_ += 6U;
+                            }
+                        }
+                        AppendUtf8(out, cp);
+                        break;
+                    }
+                    default:
+                        return false;
+                }
+            } else {
+                out.push_back(c);
+            }
+        }
+        return false;
+    }
+
+    bool ParseStrictInt(int64_t& out_val) noexcept {
+        if (pos_ >= src_.size()) return false;
+        bool neg = false;
+        if (src_[pos_] == '-') {
+            neg = true;
+            ++pos_;
+        }
+        if (pos_ >= src_.size() || !std::isdigit(static_cast<unsigned char>(src_[pos_]))) {
+            return false;
+        }
+        if (src_[pos_] == '0' && (pos_ + 1U) < src_.size() &&
+            std::isdigit(static_cast<unsigned char>(src_[pos_ + 1U]))) {
+            return false;
+        }
+        const uint64_t limit = neg
+            ? (static_cast<uint64_t>(std::numeric_limits<int64_t>::max()) + 1ULL)
+            : static_cast<uint64_t>(std::numeric_limits<int64_t>::max());
+        uint64_t mag = 0ULL;
+        while (pos_ < src_.size() && std::isdigit(static_cast<unsigned char>(src_[pos_]))) {
+            const uint64_t d = static_cast<uint64_t>(src_[pos_] - '0');
+            if (mag > (limit - d) / 10ULL) {
+                return false;
+            }
+            mag = mag * 10ULL + d;
+            ++pos_;
+        }
+        if (pos_ < src_.size() &&
+            (src_[pos_] == '.' || src_[pos_] == 'e' || src_[pos_] == 'E')) {
+            return false; // Reject non-integer decimal/exponential notation
+        }
+        if (neg) {
+            if (mag == limit) {
+                out_val = std::numeric_limits<int64_t>::min();
+            } else {
+                out_val = -static_cast<int64_t>(mag);
+            }
+        } else {
+            out_val = static_cast<int64_t>(mag);
+        }
+        return true;
+    }
+
+    bool ParseValue(JsonNode& out, size_t depth) {
+        if (depth > kMaxDepth) return false;
+        SkipWs();
+        if (pos_ >= src_.size()) return false;
+        const char c = src_[pos_];
+        if (c == '{') {
+            out.kind = JsonNode::Kind::Object;
+            ++pos_;
+            SkipWs();
+            if (pos_ < src_.size() && src_[pos_] == '}') {
+                ++pos_;
+                return true;
+            }
+            for (;;) {
+                SkipWs();
+                std::string key;
+                if (!ParseString(key)) return false;
+                SkipWs();
+                if (pos_ >= src_.size() || src_[pos_] != ':') return false;
+                ++pos_;
+                JsonNode val;
+                if (!ParseValue(val, depth + 1U)) return false;
+                out.obj_val[key] = std::move(val);
+                SkipWs();
+                if (pos_ >= src_.size()) return false;
+                if (src_[pos_] == '}') {
+                    ++pos_;
+                    return true;
+                }
+                if (src_[pos_] != ',') return false;
+                ++pos_;
+            }
+        }
+        if (c == '[') {
+            out.kind = JsonNode::Kind::Array;
+            ++pos_;
+            SkipWs();
+            if (pos_ < src_.size() && src_[pos_] == ']') {
+                ++pos_;
+                return true;
+            }
+            for (;;) {
+                JsonNode elem;
+                if (!ParseValue(elem, depth + 1U)) return false;
+                out.arr_val.push_back(std::move(elem));
+                SkipWs();
+                if (pos_ >= src_.size()) return false;
+                if (src_[pos_] == ']') {
+                    ++pos_;
+                    return true;
+                }
+                if (src_[pos_] != ',') return false;
+                ++pos_;
+            }
+        }
+        if (c == '"') {
+            out.kind = JsonNode::Kind::String;
+            return ParseString(out.str_val);
+        }
+        if (c == 't' && pos_ + 4U <= src_.size() && src_.substr(pos_, 4U) == "true") {
+            out.kind = JsonNode::Kind::Bool;
+            out.bool_val = true;
+            pos_ += 4U;
+            return true;
+        }
+        if (c == 'f' && pos_ + 5U <= src_.size() && src_.substr(pos_, 5U) == "false") {
+            out.kind = JsonNode::Kind::Bool;
+            out.bool_val = false;
+            pos_ += 5U;
+            return true;
+        }
+        if (c == 'n' && pos_ + 4U <= src_.size() && src_.substr(pos_, 4U) == "null") {
+            out.kind = JsonNode::Kind::Null;
+            pos_ += 4U;
+            return true;
+        }
+        if (c == '-' || std::isdigit(static_cast<unsigned char>(c))) {
+            out.kind = JsonNode::Kind::Int;
+            return ParseStrictInt(out.int_val);
+        }
+        return false;
+    }
+
+    std::string_view src_;
+    size_t pos_{0U};
+};
+
+inline void EmitEscapedStringRfc8785(std::string_view s, std::string& out) {
+    static constexpr char kHex[] = "0123456789abcdef";
+    out.push_back('"');
+    for (unsigned char ch : s) {
+        switch (ch) {
+            case '"':  out += "\\\""; break;
+            case '\\': out += "\\\\"; break;
+            case '\b': out += "\\b"; break;
+            case '\f': out += "\\f"; break;
+            case '\n': out += "\\n"; break;
+            case '\r': out += "\\r"; break;
+            case '\t': out += "\\t"; break;
+            default:
+                if (ch < 0x20u) {
+                    out += "\\u00";
+                    out.push_back(kHex[(ch >> 4u) & 0x0Fu]);
+                    out.push_back(kHex[ch & 0x0Fu]);
+                } else {
+                    out.push_back(static_cast<char>(ch));
+                }
+                break;
+        }
+    }
+    out.push_back('"');
+}
+
+inline void SerializeCanonicalNode(const JsonNode& node, std::string& out) {
+    switch (node.kind) {
+        case JsonNode::Kind::Null:
+            out += "null";
+            break;
+        case JsonNode::Kind::Bool:
+            out += (node.bool_val ? "true" : "false");
+            break;
+        case JsonNode::Kind::Int:
+            SemanticIntentCompiler::AppendInt64(out, node.int_val);
+            break;
+        case JsonNode::Kind::String:
+            EmitEscapedStringRfc8785(node.str_val, out);
+            break;
+        case JsonNode::Kind::Array: {
+            out.push_back('[');
+            for (size_t i = 0U; i < node.arr_val.size(); ++i) {
+                if (i > 0U) out.push_back(',');
+                SerializeCanonicalNode(node.arr_val[i], out);
+            }
+            out.push_back(']');
+            break;
+        }
+        case JsonNode::Kind::Object: {
+            out.push_back('{');
+            bool first = true;
+            for (const auto& [k, v] : node.obj_val) {
+                if (!first) out.push_back(',');
+                first = false;
+                EmitEscapedStringRfc8785(k, out);
+                out.push_back(':');
+                SerializeCanonicalNode(v, out);
+            }
+            out.push_back('}');
+            break;
+        }
+    }
+}
+
+} // namespace detail_rfc8785
+
+[[nodiscard]] inline bool TryCanonicalizeJsonRfc8785(
+    std::string_view json,
+    std::string& out_canonical
+) {
+    out_canonical.clear();
+    detail_rfc8785::IntegerJsonParser parser(json);
+    detail_rfc8785::JsonNode root{};
+    if (!parser.Parse(root)) {
+        return false;
+    }
+    detail_rfc8785::SerializeCanonicalNode(root, out_canonical);
+    return true;
+}
+
+[[nodiscard]] inline std::string CanonicalizeJsonRfc8785(std::string_view json) {
+    std::string out;
+    if (!TryCanonicalizeJsonRfc8785(json, out)) {
+        return {};
+    }
+    return out;
+}
+
+[[nodiscard]] inline std::array<uint8_t, 32> ComputeRdfcLikeDigestBytes(
+    std::string_view canonical_json
+) noexcept {
+    static constexpr uint8_t kDigestTag[20] = {
+        'C', 'O', 'L', '-', 'R', 'D', 'F', 'C', '-', 'R',
+        'F', 'C', '8', '7', '8', '5', '-', 'V', '1', '\0'
+    };
+    crypto::Blake3 hasher;
+    hasher.Update(kDigestTag, sizeof(kDigestTag));
+    if (!canonical_json.empty()) {
+        hasher.Update(canonical_json.data(), canonical_json.size());
+    }
+    return hasher.Final();
+}
+
+[[nodiscard]] inline std::string ComputeRdfcLikeDigestHex(std::string_view canonical_json) {
+    return crypto::Blake3::DigestToHex(ComputeRdfcLikeDigestBytes(canonical_json));
+}
+
+struct alignas(8) DynamicOntologyPropertySpec {
+    int64_t min_inclusive{0LL};
+    int64_t max_inclusive{0LL};
+    int64_t default_value{0LL};
+    std::string path{};
+    std::string name{};
+    std::string datatype{"integer"};
+    std::string unit{};
+    bool has_bounds{false};
+    [[maybe_unused]] uint8_t pad_[7]{0u, 0u, 0u, 0u, 0u, 0u, 0u};
+};
+static_assert(alignof(DynamicOntologyPropertySpec) == 8u);
+
+class DynamicOntologySchemaStore {
+public:
+    void RegisterProperty(std::string_view domain, DynamicOntologyPropertySpec spec) {
+        if (domain.empty() || spec.path.empty()) {
+            return;
+        }
+        auto& vec = properties_by_domain_[std::string(domain)];
+        for (auto& existing : vec) {
+            if (existing.path == spec.path) {
+                existing = std::move(spec);
+                return;
+            }
+        }
+        vec.push_back(std::move(spec));
+    }
+
+    void RecordLifecycle(std::string_view domain, const OntologyLifecycleRecordV50& rec) {
+        if (domain.empty()) {
+            return;
+        }
+        lifecycle_by_domain_[std::string(domain)] = rec;
+    }
+
+    [[nodiscard]] std::vector<DynamicOntologyPropertySpec> GetProperties(std::string_view domain) const {
+        const auto it = properties_by_domain_.find(std::string(domain));
+        if (it == properties_by_domain_.end()) {
+            return {};
+        }
+        return it->second;
+    }
+
+    [[nodiscard]] bool TryGetLifecycle(std::string_view domain, OntologyLifecycleRecordV50& out) const noexcept {
+        const auto it = lifecycle_by_domain_.find(std::string(domain));
+        if (it == lifecycle_by_domain_.end()) {
+            return false;
+        }
+        out = it->second;
+        return true;
+    }
+
+    [[nodiscard]] size_t TotalPropertyCount() const noexcept {
+        size_t n = 0U;
+        for (const auto& kv : properties_by_domain_) {
+            n += kv.second.size();
+        }
+        return n;
+    }
+
+private:
+    std::map<std::string, std::vector<DynamicOntologyPropertySpec>> properties_by_domain_{};
+    std::map<std::string, OntologyLifecycleRecordV50> lifecycle_by_domain_{};
 };
 
 } // namespace oasis::commons

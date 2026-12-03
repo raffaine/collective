@@ -1,0 +1,70 @@
+{
+  "@context": {
+    "@vocab": null,
+    "col": "https://w3id.org/collective/v1/",
+    "sh": "http://www.w3.org/ns/shacl#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "qudt": "http://qudt.org/schema/qudt/"
+  },
+  "@id": "col:shape.zero_lifecycle.v1",
+  "@type": "sh:NodeShape",
+  "sh:targetClass": "col:OntologyLifecycleRecord",
+  "sh:closed": true,
+  "sh:ignoredProperties": ["@context", "@type", "@id"],
+  "sh:property": [
+    {
+      "sh:path": "khronosPhase",
+      "sh:datatype": "xsd:integer",
+      "sh:minInclusive": 1,
+      "sh:maxInclusive": 6,
+      "sh:minCount": 1
+    },
+    {
+      "sh:path": "hydronicRecoveryBp",
+      "sh:datatype": "xsd:integer",
+      "sh:minInclusive": 8000,
+      "sh:maxInclusive": 10000,
+      "qudt:unit": "bp"
+    },
+    {
+      "sh:path": "bpheRecoveryBp",
+      "sh:datatype": "xsd:integer",
+      "sh:minInclusive": 8500,
+      "sh:maxInclusive": 10000,
+      "qudt:unit": "bp"
+    },
+    {
+      "sh:path": "perimeterAcousticCeilingCb",
+      "sh:datatype": "xsd:integer",
+      "sh:minInclusive": 100,
+      "sh:maxInclusive": 380,
+      "qudt:unit": "cB"
+    },
+    {
+      "sh:path": "sanctuaryLatchCeilingCb",
+      "sh:datatype": "xsd:integer",
+      "sh:minInclusive": 100,
+      "sh:maxInclusive": 300,
+      "qudt:unit": "cB"
+    },
+    {
+      "sh:path": "fZeroFloorBp",
+      "sh:datatype": "xsd:integer",
+      "sh:minInclusive": 7000,
+      "sh:maxInclusive": 10000,
+      "qudt:unit": "bp"
+    },
+    {
+      "sh:path": "rsRequiredK",
+      "sh:datatype": "xsd:integer",
+      "sh:minInclusive": 2,
+      "sh:maxInclusive": 16
+    },
+    {
+      "sh:path": "rsTotalN",
+      "sh:datatype": "xsd:integer",
+      "sh:minInclusive": 3,
+      "sh:maxInclusive": 32
+    }
+  ]
+}

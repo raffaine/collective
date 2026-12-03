@@ -64,7 +64,7 @@ flowchart TD
       <bpmn:outgoing>Flow_ToVerifyLocalSync</bpmn:outgoing>
     </bpmn:serviceTask>
 
-    <bpmn:serviceTask id="Task_VerifyMerkleSync" name="Verify Local col-storaged Merkle Root &amp; Enveloping Lease (4200 cB, 150000 mW)"
+    <bpmn:serviceTask id="Task_VerifyMerkleSync" name="Verify Local col-storaged Merkle Root &amp; Enveloping Lease (420 cB, 150000 mW)"
                       col:wasmModule="cid:sha256:wasm_verify_merkle_lease_v32">
       <bpmn:incoming>Flow_ToVerifyLocalSync</bpmn:incoming>
       <bpmn:outgoing>Flow_ToDemoteBeacon</bpmn:outgoing>

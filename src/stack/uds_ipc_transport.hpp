@@ -462,6 +462,9 @@ inline constexpr std::string_view kMigrationWaveFramePrefix  = "MIGWAVE_V1|";
 inline constexpr std::string_view kPollMigrationWaveCmd    = "POLL_MIGRATION_WAVE";
 inline constexpr std::string_view kPotwAttestationFramePrefix = "POTW_ATTEST|";
 inline constexpr std::string_view kFranchiseDeltaFramePrefix  = "FRANCHISE_DELTA|";
+inline constexpr std::string_view kBeaconDemoteFramePrefix    = "BEACON_DEMOTE|";
+inline constexpr std::string_view kCanaryProofFramePrefix     = "CANARY_PROOF|";
+inline constexpr std::string_view kDetoxBundleFramePrefix     = "DETOX_BUNDLE|";
 
 namespace detail_mig {
 
@@ -1035,6 +1038,199 @@ public:
     out_haccp_temp_mk      = static_cast<uint32_t>(haccp_v);
     out_cold_chain_temp_mk = static_cast<uint32_t>(cold_v);
     out_loto_locked        = static_cast<uint8_t>(loto_v);
+    return true;
+}
+
+// ============================================================================
+// Wave A Round 1 (SS9-W1-001/002/005): BEACON_DEMOTE|, CANARY_PROOF|, DETOX_BUNDLE|
+// ============================================================================
+
+[[nodiscard]] inline bool EncodeBeaconDemoteUdsFrame(
+    uint8_t      src_layer,
+    uint8_t      dst_layer,
+    uint64_t     beacon_uid,
+    uint32_t     shred_latency_us,
+    uint16_t     fiat_minted_bp,
+    uint64_t     timestamp_hlc,
+    std::string& out_frame
+) {
+    if (!IsValidAdjacentLayerHop(src_layer, dst_layer)) {
+        return false;
+    }
+    out_frame.clear();
+    out_frame.reserve(96U);
+    out_frame.append(kBeaconDemoteFramePrefix);
+    detail_mig::AppendU64(out_frame, src_layer);      out_frame.push_back('|');
+    detail_mig::AppendU64(out_frame, dst_layer);      out_frame.push_back('|');
+    detail_mig::AppendU64(out_frame, beacon_uid);     out_frame.push_back('|');
+    detail_mig::AppendU64(out_frame, shred_latency_us); out_frame.push_back('|');
+    detail_mig::AppendU64(out_frame, fiat_minted_bp); out_frame.push_back('|');
+    detail_mig::AppendU64(out_frame, timestamp_hlc);
+    return true;
+}
+
+[[nodiscard]] inline bool DecodeBeaconDemoteUdsFrame(
+    std::string_view frame,
+    uint8_t&         out_src,
+    uint8_t&         out_dst,
+    uint64_t&        out_beacon_uid,
+    uint32_t&        out_shred_latency_us,
+    uint16_t&        out_fiat_minted_bp,
+    uint64_t&        out_timestamp_hlc
+) noexcept {
+    if (frame.rfind(kBeaconDemoteFramePrefix, 0U) != 0U) {
+        return false;
+    }
+    frame.remove_prefix(kBeaconDemoteFramePrefix.size());
+    std::array<std::string_view, 6> fields{};
+    for (size_t i = 0U; i < 6U; ++i) {
+        const size_t sep = frame.find('|');
+        if (i < 5U && sep == std::string_view::npos) return false;
+        if (i < 5U) { fields[i] = frame.substr(0U, sep); frame.remove_prefix(sep + 1U); }
+        else { if (sep != std::string_view::npos) return false; fields[i] = frame; }
+    }
+    uint64_t s = 0ULL, d = 0ULL, b = 0ULL, us = 0ULL, fp = 0ULL, hlc = 0ULL;
+    if (!detail_mig::ParseU64(fields[0], s) || !detail_mig::ParseU64(fields[1], d) ||
+        !detail_mig::ParseU64(fields[2], b) || !detail_mig::ParseU64(fields[3], us) ||
+        !detail_mig::ParseU64(fields[4], fp) || !detail_mig::ParseU64(fields[5], hlc)) {
+        return false;
+    }
+    if (s > 7ULL || d > 7ULL || us > UINT32_MAX || fp > 65535ULL ||
+        !IsValidAdjacentLayerHop(static_cast<uint8_t>(s), static_cast<uint8_t>(d))) {
+        return false;
+    }
+    out_src              = static_cast<uint8_t>(s);
+    out_dst              = static_cast<uint8_t>(d);
+    out_beacon_uid       = b;
+    out_shred_latency_us = static_cast<uint32_t>(us);
+    out_fiat_minted_bp   = static_cast<uint16_t>(fp);
+    out_timestamp_hlc    = hlc;
+    return true;
+}
+
+[[nodiscard]] inline bool EncodeCanaryProofUdsFrame(
+    uint8_t      src_layer,
+    uint8_t      dst_layer,
+    uint64_t     node_id_hash,
+    uint32_t     f_zero_bp,
+    uint32_t     hydronic_recovery_bp,
+    uint64_t     sim_ticks,
+    std::string& out_frame
+) {
+    if (!IsValidAdjacentLayerHop(src_layer, dst_layer)) {
+        return false;
+    }
+    out_frame.clear();
+    out_frame.reserve(96U);
+    out_frame.append(kCanaryProofFramePrefix);
+    detail_mig::AppendU64(out_frame, src_layer);            out_frame.push_back('|');
+    detail_mig::AppendU64(out_frame, dst_layer);            out_frame.push_back('|');
+    detail_mig::AppendU64(out_frame, node_id_hash);         out_frame.push_back('|');
+    detail_mig::AppendU64(out_frame, f_zero_bp);            out_frame.push_back('|');
+    detail_mig::AppendU64(out_frame, hydronic_recovery_bp); out_frame.push_back('|');
+    detail_mig::AppendU64(out_frame, sim_ticks);
+    return true;
+}
+
+[[nodiscard]] inline bool DecodeCanaryProofUdsFrame(
+    std::string_view frame,
+    uint8_t&         out_src,
+    uint8_t&         out_dst,
+    uint64_t&        out_node_id_hash,
+    uint32_t&        out_f_zero_bp,
+    uint32_t&        out_hydronic_recovery_bp,
+    uint64_t&        out_sim_ticks
+) noexcept {
+    if (frame.rfind(kCanaryProofFramePrefix, 0U) != 0U) {
+        return false;
+    }
+    frame.remove_prefix(kCanaryProofFramePrefix.size());
+    std::array<std::string_view, 6> fields{};
+    for (size_t i = 0U; i < 6U; ++i) {
+        const size_t sep = frame.find('|');
+        if (i < 5U && sep == std::string_view::npos) return false;
+        if (i < 5U) { fields[i] = frame.substr(0U, sep); frame.remove_prefix(sep + 1U); }
+        else { if (sep != std::string_view::npos) return false; fields[i] = frame; }
+    }
+    uint64_t s = 0ULL, d = 0ULL, nh = 0ULL, fz = 0ULL, hr = 0ULL, tk = 0ULL;
+    if (!detail_mig::ParseU64(fields[0], s) || !detail_mig::ParseU64(fields[1], d) ||
+        !detail_mig::ParseU64(fields[2], nh) || !detail_mig::ParseU64(fields[3], fz) ||
+        !detail_mig::ParseU64(fields[4], hr) || !detail_mig::ParseU64(fields[5], tk)) {
+        return false;
+    }
+    if (s > 7ULL || d > 7ULL || fz > UINT32_MAX || hr > UINT32_MAX ||
+        !IsValidAdjacentLayerHop(static_cast<uint8_t>(s), static_cast<uint8_t>(d))) {
+        return false;
+    }
+    out_src                  = static_cast<uint8_t>(s);
+    out_dst                  = static_cast<uint8_t>(d);
+    out_node_id_hash         = nh;
+    out_f_zero_bp            = static_cast<uint32_t>(fz);
+    out_hydronic_recovery_bp = static_cast<uint32_t>(hr);
+    out_sim_ticks            = tk;
+    return true;
+}
+
+[[nodiscard]] inline bool EncodeDetoxBundleUdsFrame(
+    uint8_t      src_layer,
+    uint8_t      dst_layer,
+    uint64_t     bundle_uid,
+    uint32_t     telemetry_flags_mask,
+    uint32_t     drm_tether_flags,
+    uint64_t     timestamp_hlc,
+    std::string& out_frame
+) {
+    if (!IsValidAdjacentLayerHop(src_layer, dst_layer)) {
+        return false;
+    }
+    out_frame.clear();
+    out_frame.reserve(96U);
+    out_frame.append(kDetoxBundleFramePrefix);
+    detail_mig::AppendU64(out_frame, src_layer);            out_frame.push_back('|');
+    detail_mig::AppendU64(out_frame, dst_layer);            out_frame.push_back('|');
+    detail_mig::AppendU64(out_frame, bundle_uid);           out_frame.push_back('|');
+    detail_mig::AppendU64(out_frame, telemetry_flags_mask); out_frame.push_back('|');
+    detail_mig::AppendU64(out_frame, drm_tether_flags);     out_frame.push_back('|');
+    detail_mig::AppendU64(out_frame, timestamp_hlc);
+    return true;
+}
+
+[[nodiscard]] inline bool DecodeDetoxBundleUdsFrame(
+    std::string_view frame,
+    uint8_t&         out_src,
+    uint8_t&         out_dst,
+    uint64_t&        out_bundle_uid,
+    uint32_t&        out_telemetry_flags_mask,
+    uint32_t&        out_drm_tether_flags,
+    uint64_t&        out_timestamp_hlc
+) noexcept {
+    if (frame.rfind(kDetoxBundleFramePrefix, 0U) != 0U) {
+        return false;
+    }
+    frame.remove_prefix(kDetoxBundleFramePrefix.size());
+    std::array<std::string_view, 6> fields{};
+    for (size_t i = 0U; i < 6U; ++i) {
+        const size_t sep = frame.find('|');
+        if (i < 5U && sep == std::string_view::npos) return false;
+        if (i < 5U) { fields[i] = frame.substr(0U, sep); frame.remove_prefix(sep + 1U); }
+        else { if (sep != std::string_view::npos) return false; fields[i] = frame; }
+    }
+    uint64_t s = 0ULL, d = 0ULL, bu = 0ULL, tm = 0ULL, df = 0ULL, hlc = 0ULL;
+    if (!detail_mig::ParseU64(fields[0], s) || !detail_mig::ParseU64(fields[1], d) ||
+        !detail_mig::ParseU64(fields[2], bu) || !detail_mig::ParseU64(fields[3], tm) ||
+        !detail_mig::ParseU64(fields[4], df) || !detail_mig::ParseU64(fields[5], hlc)) {
+        return false;
+    }
+    if (s > 7ULL || d > 7ULL || tm > UINT32_MAX || df > UINT32_MAX ||
+        !IsValidAdjacentLayerHop(static_cast<uint8_t>(s), static_cast<uint8_t>(d))) {
+        return false;
+    }
+    out_src                  = static_cast<uint8_t>(s);
+    out_dst                  = static_cast<uint8_t>(d);
+    out_bundle_uid           = bu;
+    out_telemetry_flags_mask = static_cast<uint32_t>(tm);
+    out_drm_tether_flags     = static_cast<uint32_t>(df);
+    out_timestamp_hlc        = hlc;
     return true;
 }
 

@@ -839,6 +839,7 @@ fn get_voxel_max_local_y(mat: u32) -> f32 {
     if (mat == 20u || mat == 21u || mat == 22u || mat == 25u) { return 0.06; }
     if (mat == 26u) { return 0.14; }
     if (mat == 33u) { return 0.55; }
+    if (mat == 127u) { return 0.18; }
     return 1.0;
 }
 
@@ -1357,8 +1358,8 @@ fn fs_main(in : VertexOutput) -> @location(0) vec4<f32> {
         let is_interior_slab = has_roof_above || is_wall_or_opening_neighbor(above_1) ||
                                (above_1 >= 40u && above_1 <= 56u) || above_1 == 23u || above_1 == 120u;
 
-        if (above_1 == 19u || above_1 == 34u) {
-            // Cultivated garden bed dark biochar-loam soil base
+        if (above_1 == 19u || above_1 == 34u || above_1 == 127u) {
+            // Cultivated garden bed / living cover-crop dark biochar-loam soil base
             base_color = vec3<f32>(0.26, 0.19, 0.13);
             roughness = 0.74;
         } else if (above_1 == 58u || above_1 == 59u || n_nz == 58u || n_pz == 58u) {
@@ -2182,6 +2183,12 @@ fn fs_main(in : VertexOutput) -> @location(0) vec4<f32> {
         roughness = mix(0.38, 0.18, is_gold_trace);
         metallic = mix(0.25, 0.88, is_gold_trace);
         emissive = vec3<f32>(0.04, 0.22, 0.14) + gold_trace * (is_gold_trace * 0.18);
+    } else if (hit_mat == 127u) {
+        // MAT_COVER_CROP_CLOVER_RYE: Dense living crimson-clover & winter-rye foliar canopy
+        let blade = sin(hit_pos.x * 22.0 + cos(hit_pos.z * 19.0) * 1.8) * 0.06;
+        let clover_bloom = step(0.92, sin(hit_pos.x * 13.0) * cos(hit_pos.z * 15.0));
+        base_color = mix(vec3<f32>(0.18, 0.56, 0.24) + vec3<f32>(blade), vec3<f32>(0.76, 0.26, 0.44), clover_bloom * 0.65);
+        roughness = 0.52;
     } else {
         base_color = vec3<f32>(0.50, 0.50, 0.50);
     }
@@ -2247,7 +2254,7 @@ fn fs_main(in : VertexOutput) -> @location(0) vec4<f32> {
         // F3: Keyline Hydrology & Living Soil (swales, creek/weir water, raised cover crops, loam & compost)
         if (hit_mat == 12u || hit_mat == 18u || hit_mat == 42u || hit_mat == 45u || hit_mat == 46u || hit_mat == 47u || hit_mat == 71u) {
             lit_color = mix(lit_color, vec3<f32>(0.10, 0.78, 0.98), 0.78);
-        } else if (hit_mat == 19u || hit_mat == 34u || hit_mat == 61u || hit_mat == 62u || hit_mat == 67u) {
+        } else if (hit_mat == 19u || hit_mat == 34u || hit_mat == 61u || hit_mat == 62u || hit_mat == 67u || hit_mat == 127u) {
             lit_color = mix(lit_color, vec3<f32>(0.14, 0.92, 0.48), 0.78);
         } else {
             lit_color = lit_color * 0.42;

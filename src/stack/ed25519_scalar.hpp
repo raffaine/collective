@@ -5,6 +5,7 @@
 #include <cstddef>
 #include <cstdint>
 #include <cstring>
+#include <span>
 #include <string>
 #include <string_view>
 #include <type_traits>
@@ -1717,6 +1718,333 @@ private:
             msg.empty() ? nullptr : reinterpret_cast<const uint8_t*>(msg.data()),
             msg.size());
         out_challenge_c = detail::ScReduce512Bytes(c_digest.data());
+        return true;
+    }
+};
+
+// ----------------------------------------------------------------------------
+// 6. Pure-Integer HChaCha20 + XChaCha20-Poly1305 AEAD (Zero OpenSSL / Zero Float)
+// Used for Blind VLAN 40 off-site erasure shards (SS9-W1-004).
+// ----------------------------------------------------------------------------
+class XChaCha20Poly1305 {
+public:
+    static inline void QuarterRound(uint32_t& a, uint32_t& b, uint32_t& c, uint32_t& d) noexcept {
+        auto rotl = [](uint32_t v, unsigned s) noexcept -> uint32_t {
+            return (v << s) | (v >> (32U - s));
+        };
+        a += b; d ^= a; d = rotl(d, 16U);
+        c += d; b ^= c; b = rotl(b, 12U);
+        a += b; d ^= a; d = rotl(d, 8U);
+        c += d; b ^= c; b = rotl(b, 7U);
+    }
+
+    static inline uint32_t LoadLe32(const uint8_t* p) noexcept {
+        return static_cast<uint32_t>(p[0]) |
+               (static_cast<uint32_t>(p[1]) << 8U) |
+               (static_cast<uint32_t>(p[2]) << 16U) |
+               (static_cast<uint32_t>(p[3]) << 24U);
+    }
+
+    static inline void StoreLe32(uint8_t* p, uint32_t v) noexcept {
+        p[0] = static_cast<uint8_t>(v & 0xffU);
+        p[1] = static_cast<uint8_t>((v >> 8U) & 0xffU);
+        p[2] = static_cast<uint8_t>((v >> 16U) & 0xffU);
+        p[3] = static_cast<uint8_t>((v >> 24U) & 0xffU);
+    }
+
+    static inline void StoreLe64(uint8_t* p, uint64_t v) noexcept {
+        for (size_t i = 0U; i < 8U; ++i) {
+            p[i] = static_cast<uint8_t>((v >> (i * 8U)) & 0xffULL);
+        }
+    }
+
+    [[nodiscard]] static std::array<uint8_t, 32> HChaCha20(
+        const std::array<uint8_t, 32>& key,
+        const std::array<uint8_t, 16>& nonce16
+    ) noexcept {
+        std::array<uint32_t, 16> s{
+            0x61707865U, 0x3320646eU, 0x79622d32U, 0x6b206574U,
+            LoadLe32(key.data() + 0),  LoadLe32(key.data() + 4),
+            LoadLe32(key.data() + 8),  LoadLe32(key.data() + 12),
+            LoadLe32(key.data() + 16), LoadLe32(key.data() + 20),
+            LoadLe32(key.data() + 24), LoadLe32(key.data() + 28),
+            LoadLe32(nonce16.data() + 0), LoadLe32(nonce16.data() + 4),
+            LoadLe32(nonce16.data() + 8), LoadLe32(nonce16.data() + 12)
+        };
+        for (int i = 0; i < 10; ++i) {
+            QuarterRound(s[0], s[4], s[8],  s[12]);
+            QuarterRound(s[1], s[5], s[9],  s[13]);
+            QuarterRound(s[2], s[6], s[10], s[14]);
+            QuarterRound(s[3], s[7], s[11], s[15]);
+            QuarterRound(s[0], s[5], s[10], s[15]);
+            QuarterRound(s[1], s[6], s[11], s[12]);
+            QuarterRound(s[2], s[7], s[8],  s[13]);
+            QuarterRound(s[3], s[4], s[9],  s[14]);
+        }
+        std::array<uint8_t, 32> subkey{};
+        StoreLe32(subkey.data() + 0,  s[0]);
+        StoreLe32(subkey.data() + 4,  s[1]);
+        StoreLe32(subkey.data() + 8,  s[2]);
+        StoreLe32(subkey.data() + 12, s[3]);
+        StoreLe32(subkey.data() + 16, s[12]);
+        StoreLe32(subkey.data() + 20, s[13]);
+        StoreLe32(subkey.data() + 24, s[14]);
+        StoreLe32(subkey.data() + 28, s[15]);
+        return subkey;
+    }
+
+    static std::array<uint8_t, 64> ChaCha20Block(
+        const std::array<uint8_t, 32>& key,
+        uint32_t counter,
+        const std::array<uint8_t, 12>& nonce12
+    ) noexcept {
+        std::array<uint32_t, 16> init{
+            0x61707865U, 0x3320646eU, 0x79622d32U, 0x6b206574U,
+            LoadLe32(key.data() + 0),  LoadLe32(key.data() + 4),
+            LoadLe32(key.data() + 8),  LoadLe32(key.data() + 12),
+            LoadLe32(key.data() + 16), LoadLe32(key.data() + 20),
+            LoadLe32(key.data() + 24), LoadLe32(key.data() + 28),
+            counter,
+            LoadLe32(nonce12.data() + 0), LoadLe32(nonce12.data() + 4), LoadLe32(nonce12.data() + 8)
+        };
+        std::array<uint32_t, 16> w = init;
+        for (int i = 0; i < 10; ++i) {
+            QuarterRound(w[0], w[4], w[8],  w[12]);
+            QuarterRound(w[1], w[5], w[9],  w[13]);
+            QuarterRound(w[2], w[6], w[10], w[14]);
+            QuarterRound(w[3], w[7], w[11], w[15]);
+            QuarterRound(w[0], w[5], w[10], w[15]);
+            QuarterRound(w[1], w[6], w[11], w[12]);
+            QuarterRound(w[2], w[7], w[8],  w[13]);
+            QuarterRound(w[3], w[4], w[9],  w[14]);
+        }
+        std::array<uint8_t, 64> block{};
+        for (size_t i = 0U; i < 16U; ++i) {
+            StoreLe32(block.data() + (i * 4U), w[i] + init[i]);
+        }
+        return block;
+    }
+
+    static std::array<uint8_t, 16> Poly1305Tag(
+        const std::array<uint8_t, 32>& otk,
+        const uint8_t* aad,
+        size_t aad_len,
+        const uint8_t* ct,
+        size_t ct_len
+    ) {
+        const uint32_t r0 = LoadLe32(otk.data() + 0)  & 0x03ffffffU;
+        const uint32_t r1 = (LoadLe32(otk.data() + 3) >> 2U) & 0x03ffff03U;
+        const uint32_t r2 = (LoadLe32(otk.data() + 6) >> 4U) & 0x03ffc0ffU;
+        const uint32_t r3 = (LoadLe32(otk.data() + 9) >> 6U) & 0x03f03fffU;
+        const uint32_t r4 = (LoadLe32(otk.data() + 12) >> 8U) & 0x000fffffU;
+
+        const uint32_t s1 = r1 * 5U;
+        const uint32_t s2 = r2 * 5U;
+        const uint32_t s3 = r3 * 5U;
+        const uint32_t s4 = r4 * 5U;
+
+        uint32_t h0 = 0U, h1 = 0U, h2 = 0U, h3 = 0U, h4 = 0U;
+
+        auto process_block = [&](const uint8_t* blk, size_t len, uint32_t hibit_shift) noexcept {
+            std::array<uint8_t, 16> padded{};
+            for (size_t i = 0U; i < len; ++i) {
+                padded[i] = blk[i];
+            }
+            if (len < 16U) {
+                padded[len] = 1U;
+            }
+            const uint32_t t0 = LoadLe32(padded.data() + 0);
+            const uint32_t t1 = LoadLe32(padded.data() + 4);
+            const uint32_t t2 = LoadLe32(padded.data() + 8);
+            const uint32_t t3 = LoadLe32(padded.data() + 12);
+
+            h0 += (t0 & 0x03ffffffU);
+            h1 += (((static_cast<uint64_t>(t1) << 32U) | t0) >> 26U) & 0x03ffffffU;
+            h2 += (((static_cast<uint64_t>(t2) << 32U) | t1) >> 20U) & 0x03ffffffU;
+            h3 += (((static_cast<uint64_t>(t3) << 32U) | t2) >> 14U) & 0x03ffffffU;
+            h4 += (t3 >> 8U) | hibit_shift;
+
+            const uint64_t d0 = static_cast<uint64_t>(h0) * r0 + static_cast<uint64_t>(h1) * s4 +
+                                static_cast<uint64_t>(h2) * s3 + static_cast<uint64_t>(h3) * s2 +
+                                static_cast<uint64_t>(h4) * s1;
+            const uint64_t d1 = static_cast<uint64_t>(h0) * r1 + static_cast<uint64_t>(h1) * r0 +
+                                static_cast<uint64_t>(h2) * s4 + static_cast<uint64_t>(h3) * s3 +
+                                static_cast<uint64_t>(h4) * s2;
+            const uint64_t d2 = static_cast<uint64_t>(h0) * r2 + static_cast<uint64_t>(h1) * r1 +
+                                static_cast<uint64_t>(h2) * r0 + static_cast<uint64_t>(h3) * s4 +
+                                static_cast<uint64_t>(h4) * s3;
+            const uint64_t d3 = static_cast<uint64_t>(h0) * r3 + static_cast<uint64_t>(h1) * r2 +
+                                static_cast<uint64_t>(h2) * r1 + static_cast<uint64_t>(h3) * r0 +
+                                static_cast<uint64_t>(h4) * s4;
+            const uint64_t d4 = static_cast<uint64_t>(h0) * r4 + static_cast<uint64_t>(h1) * r3 +
+                                static_cast<uint64_t>(h2) * r2 + static_cast<uint64_t>(h3) * r1 +
+                                static_cast<uint64_t>(h4) * r0;
+
+            uint64_t c = d0 >> 26U; h0 = static_cast<uint32_t>(d0) & 0x03ffffffU;
+            uint64_t u1 = d1 + c;   c = u1 >> 26U; h1 = static_cast<uint32_t>(u1) & 0x03ffffffU;
+            uint64_t u2 = d2 + c;   c = u2 >> 26U; h2 = static_cast<uint32_t>(u2) & 0x03ffffffU;
+            uint64_t u3 = d3 + c;   c = u3 >> 26U; h3 = static_cast<uint32_t>(u3) & 0x03ffffffU;
+            uint64_t u4 = d4 + c;   c = u4 >> 26U; h4 = static_cast<uint32_t>(u4) & 0x03ffffffU;
+            h0 += static_cast<uint32_t>(c * 5ULL);
+            const uint32_t c0 = h0 >> 26U;
+            h0 &= 0x03ffffffU;
+            h1 += c0;
+        };
+
+        auto feed_padded = [&](const uint8_t* p, size_t n) noexcept {
+            size_t off = 0U;
+            while (off + 16U <= n) {
+                process_block(p + off, 16U, (1U << 24U));
+                off += 16U;
+            }
+            if (off < n) {
+                std::array<uint8_t, 16> tail{};
+                for (size_t i = 0U; i < n - off; ++i) {
+                    tail[i] = p[off + i];
+                }
+                process_block(tail.data(), 16U, (1U << 24U));
+            }
+        };
+
+        if (aad != nullptr && aad_len > 0U) {
+            feed_padded(aad, aad_len);
+        }
+        if (ct != nullptr && ct_len > 0U) {
+            feed_padded(ct, ct_len);
+        }
+        std::array<uint8_t, 16> lens{};
+        StoreLe64(lens.data(), static_cast<uint64_t>(aad_len));
+        StoreLe64(lens.data() + 8, static_cast<uint64_t>(ct_len));
+        process_block(lens.data(), 16U, (1U << 24U));
+
+        uint32_t c = h1 >> 26U; h1 &= 0x03ffffffU;
+        h2 += c; c = h2 >> 26U; h2 &= 0x03ffffffU;
+        h3 += c; c = h3 >> 26U; h3 &= 0x03ffffffU;
+        h4 += c; c = h4 >> 26U; h4 &= 0x03ffffffU;
+        h0 += c * 5U; c = h0 >> 26U; h0 &= 0x03ffffffU;
+        h1 += c;
+
+        uint32_t g0 = h0 + 5U; c = g0 >> 26U; g0 &= 0x03ffffffU;
+        uint32_t g1 = h1 + c;  c = g1 >> 26U; g1 &= 0x03ffffffU;
+        uint32_t g2 = h2 + c;  c = g2 >> 26U; g2 &= 0x03ffffffU;
+        uint32_t g3 = h3 + c;  c = g3 >> 26U; g3 &= 0x03ffffffU;
+        uint32_t g4 = h4 + c - (1U << 26U);
+
+        uint32_t mask = (g4 >> 31U) - 1U;
+        g0 &= mask; g1 &= mask; g2 &= mask; g3 &= mask; g4 &= mask;
+        mask = ~mask;
+        h0 = (h0 & mask) | g0;
+        h1 = (h1 & mask) | g1;
+        h2 = (h2 & mask) | g2;
+        h3 = (h3 & mask) | g3;
+        h4 = (h4 & mask) | g4;
+
+        const uint32_t f0 = (h0) | (h1 << 26U);
+        const uint32_t f1 = (h1 >> 6U) | (h2 << 20U);
+        const uint32_t f2 = (h2 >> 12U) | (h3 << 14U);
+        const uint32_t f3 = (h3 >> 18U) | (h4 << 8U);
+
+        uint64_t mac0 = static_cast<uint64_t>(f0) + LoadLe32(otk.data() + 16);
+        uint64_t mac1 = static_cast<uint64_t>(f1) + LoadLe32(otk.data() + 20) + (mac0 >> 32U);
+        uint64_t mac2 = static_cast<uint64_t>(f2) + LoadLe32(otk.data() + 24) + (mac1 >> 32U);
+        uint64_t mac3 = static_cast<uint64_t>(f3) + LoadLe32(otk.data() + 28) + (mac2 >> 32U);
+
+        std::array<uint8_t, 16> tag{};
+        StoreLe32(tag.data() + 0,  static_cast<uint32_t>(mac0));
+        StoreLe32(tag.data() + 4,  static_cast<uint32_t>(mac1));
+        StoreLe32(tag.data() + 8,  static_cast<uint32_t>(mac2));
+        StoreLe32(tag.data() + 12, static_cast<uint32_t>(mac3));
+        return tag;
+    }
+
+    static std::vector<uint8_t> Seal(
+        const std::array<uint8_t, 32>& key,
+        const std::array<uint8_t, 24>& nonce24,
+        std::span<const uint8_t>       aad,
+        std::span<const uint8_t>       plaintext,
+        std::array<uint8_t, 16>&       out_tag
+    ) {
+        std::array<uint8_t, 16> hnonce{};
+        std::array<uint8_t, 12> subnonce{};
+        for (size_t i = 0U; i < 16U; ++i) {
+            hnonce[i] = nonce24[i];
+        }
+        for (size_t i = 0U; i < 8U; ++i) {
+            subnonce[4U + i] = nonce24[16U + i];
+        }
+        const auto subkey = HChaCha20(key, hnonce);
+        const auto block0 = ChaCha20Block(subkey, 0U, subnonce);
+        std::array<uint8_t, 32> otk{};
+        for (size_t i = 0U; i < 32U; ++i) {
+            otk[i] = block0[i];
+        }
+
+        std::vector<uint8_t> ciphertext(plaintext.size(), 0U);
+        uint32_t counter = 1U;
+        size_t off = 0U;
+        while (off < plaintext.size()) {
+            const auto ks = ChaCha20Block(subkey, counter++, subnonce);
+            const size_t n = std::min<size_t>(64U, plaintext.size() - off);
+            for (size_t i = 0U; i < n; ++i) {
+                ciphertext[off + i] = static_cast<uint8_t>(plaintext[off + i] ^ ks[i]);
+            }
+            off += n;
+        }
+        out_tag = Poly1305Tag(
+            otk,
+            aad.empty() ? nullptr : aad.data(), aad.size(),
+            ciphertext.empty() ? nullptr : ciphertext.data(), ciphertext.size()
+        );
+        return ciphertext;
+    }
+
+    [[nodiscard]] static bool Open(
+        const std::array<uint8_t, 32>& key,
+        const std::array<uint8_t, 24>& nonce24,
+        std::span<const uint8_t>       aad,
+        std::span<const uint8_t>       ciphertext,
+        const std::array<uint8_t, 16>& tag,
+        std::vector<uint8_t>&          out_plaintext
+    ) {
+        std::array<uint8_t, 16> hnonce{};
+        std::array<uint8_t, 12> subnonce{};
+        for (size_t i = 0U; i < 16U; ++i) {
+            hnonce[i] = nonce24[i];
+        }
+        for (size_t i = 0U; i < 8U; ++i) {
+            subnonce[4U + i] = nonce24[16U + i];
+        }
+        const auto subkey = HChaCha20(key, hnonce);
+        const auto block0 = ChaCha20Block(subkey, 0U, subnonce);
+        std::array<uint8_t, 32> otk{};
+        for (size_t i = 0U; i < 32U; ++i) {
+            otk[i] = block0[i];
+        }
+        const auto expected = Poly1305Tag(
+            otk,
+            aad.empty() ? nullptr : aad.data(), aad.size(),
+            ciphertext.empty() ? nullptr : ciphertext.data(), ciphertext.size()
+        );
+        uint8_t diff = 0U;
+        for (size_t i = 0U; i < 16U; ++i) {
+            diff |= static_cast<uint8_t>(expected[i] ^ tag[i]);
+        }
+        if (diff != 0U) {
+            out_plaintext.clear();
+            return false;
+        }
+
+        out_plaintext.resize(ciphertext.size());
+        uint32_t counter = 1U;
+        size_t off = 0U;
+        while (off < ciphertext.size()) {
+            const auto ks = ChaCha20Block(subkey, counter++, subnonce);
+            const size_t n = std::min<size_t>(64U, ciphertext.size() - off);
+            for (size_t i = 0U; i < n; ++i) {
+                out_plaintext[off + i] = static_cast<uint8_t>(ciphertext[off + i] ^ ks[i]);
+            }
+            off += n;
+        }
         return true;
     }
 };

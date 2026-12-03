@@ -82,6 +82,10 @@ inline void SeedHomesteadCoreCatalog(ContentRegistry& reg) {
     reg.RegisterItem(ItemDef{700000ULL, "item.l2_culinary_rtd_controller", "PT100 RTD Probe & Induction PID Controller", 410u, 310u, 0u, MatterPhase::DISCRETE_SOLID});
     reg.RegisterItem(ItemDef{25000ULL, "item.urbanite_block", "Reclaimed Urbanite Masonry Block (25 kg)", 25000u, 38000u, 0u, MatterPhase::DISCRETE_SOLID});
     reg.RegisterItem(ItemDef{3000ULL, "item.scrap_rebar_steel", "Reclaimed Scrap Rebar Steel (3 kg)", 3000u, 1500u, 0u, MatterPhase::DISCRETE_SOLID});
+    reg.RegisterItem(ItemDef{800000ULL, "item.portable_storage_drive", "Offline 512 KB Portable Encrypted Storage Drive", 140u, 90u, 0u, MatterPhase::DISCRETE_SOLID});
+    reg.RegisterItem(ItemDef{600000ULL, "item.offline_media_archive", "Offline Peer-Signed Media & Manual Cartridge (256 KB)", 110u, 75u, 0u, MatterPhase::DISCRETE_SOLID});
+    reg.RegisterItem(ItemDef{420000ULL, "item.substrate_cooling_adapter", "Machined Copper/Aluminum Thermal Substrate Cooling Adapter", 650u, 320u, 0u, MatterPhase::DISCRETE_SOLID});
+    reg.RegisterItem(ItemDef{150000ULL, "item.clover_rye_cover_seed", "Crimson Clover & Winter Rye Living Cover Seed Mix", 250u, 310u, 0u, MatterPhase::GRANULAR_PARTICULATE});
 
     reg.RegisterHaulingTool(HaulingToolDef{"bucket", "15L Galvanized Homestead Bucket", 20000u, 15000u, 20000u, 9200u, HaulingToolClass::GRANULAR_BUCKET_OR_SACK, false});
     reg.RegisterHaulingTool(HaulingToolDef{"watering_can", "10L Galvanized Rose-Spout Watering Can", 11000u, 10000u, 0u, 9500u, HaulingToolClass::LIQUID_VESSEL, false});
@@ -163,6 +167,12 @@ inline void SeedHomesteadCoreCatalog(ContentRegistry& reg) {
     reg_aff("aff.load_unload_crate", "Load / Unload Crate", 150u);
     reg_aff("aff.roll_steer_manual", "Roll / Steer Manually", 180u);
     reg_aff("aff.toggle_faraday_switch", "Toggle Faraday Switch", 30u);
+
+    // Wave A Round 1 (OAS9-W1-001/002): Thermal Substrate Adapter, Storage Scrub, Portable Media & Cover Crop
+    reg_aff("aff.forge_substrate_adapter", "Forge & Fit Thermal Substrate Cooling Adapter", 360u, "", 0u, "item.substrate_cooling_adapter", 1u, "introspection", 1400);
+    reg_aff("aff.scrub_storage_bay_dust", "Scrub Compute/Storage Bay Filters & Verify Parity", 240u, "", 0u, "", 0u, "introspection", 1000);
+    reg_aff("aff.pack_portable_media", "Pack Offline Portable Encrypted Storage Media (512 KB)", 180u, "", 0u, "item.portable_storage_drive", 1u, "social", 1200);
+    reg_aff("aff.seed_cover_crop", "Broadcast Crimson Clover & Winter Rye Cover Crop (127u)", 240u, "", 0u, "", 0u, "mood", 1500);
 
     ApplyStagePreconditionsToCatalog(reg);
 
@@ -324,6 +334,10 @@ inline void EnsureAffordanceItemMappings(ContentRegistry& reg) {
     append_arch_aff("arch.living_room_couch", "aff.play_hearth_music");
     append_arch_aff("arch.acoustic_sound_system", "aff.play_hearth_music");
     append_arch_aff("arch.yard_earthwork_plot", "aff.take_creek_excursion");
+    append_arch_aff("arch.raised_garden_bed", "aff.seed_cover_crop");
+    append_arch_aff("arch.sovereign_node_rack", "aff.forge_substrate_adapter");
+    append_arch_aff("arch.sovereign_node_rack", "aff.scrub_storage_bay_dust");
+    append_arch_aff("arch.sovereign_node_rack", "aff.pack_portable_media");
 
     ApplyStagePreconditionsToCatalog(reg);
 }

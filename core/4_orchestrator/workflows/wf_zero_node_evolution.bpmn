@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/2010/0524/MODEL"
+                  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  id="Definitions_ZeroNodeEvolution"
+                  targetNamespace="https://w3id.org/collective/bpmn/zero-node-evolution">
+  <bpmn:process id="wf_zero_node_evolution"
+                name="Scenario Zero Compute-Follows-Heat and Upstream Detox Evolution"
+                isExecutable="true">
+    <bpmn:documentation>
+      Orchestrates continuous Scenario Zero evolution: L7 Upstream Detox (DETOX_BUNDLE|),
+      10000-tick Oasis Canary Soak (F_zero &gt;= 7000 bp, CANARY_PROOF|), and Priority-999 &gt; Priority-980 (&lt;= 380 cB) &gt; CFH (&gt;= 8000/8500 bp).
+    </bpmn:documentation>
+    <bpmn:startEvent id="Start_EvolutionCycle" name="Evolution Proposal Triggered">
+      <bpmn:outgoing>Flow_Start_To_Detox</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:serviceTask id="Task_UpstreamDetox"
+                      name="Evaluate DETOX_BUNDLE| in col-adversaryd (0 Telemetry / 0 DRM / 0 L2-L5 Float)">
+      <bpmn:incoming>Flow_Start_To_Detox</bpmn:incoming>
+      <bpmn:outgoing>Flow_Detox_To_Canary</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="Task_CanarySoak"
+                      name="Execute 10000-Tick Canary Soak and Verify F_zero &gt;= 7000 bp (CANARY_PROOF|)">
+      <bpmn:incoming>Flow_Detox_To_Canary</bpmn:incoming>
+      <bpmn:outgoing>Flow_Canary_To_Cfh</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="Task_ScheduleComputeFollowsHeat"
+                      name="Dispatch Compute-Follows-Heat Batch under P999 &gt; P980 (&lt;= 380 cB / &gt;= 8500 bp BPHE)">
+      <bpmn:incoming>Flow_Canary_To_Cfh</bpmn:incoming>
+      <bpmn:outgoing>Flow_Cfh_To_End</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="End_EvolutionRatified" name="Evolution Ratified">
+      <bpmn:incoming>Flow_Cfh_To_End</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_Start_To_Detox" sourceRef="Start_EvolutionCycle" targetRef="Task_UpstreamDetox" />
+    <bpmn:sequenceFlow id="Flow_Detox_To_Canary" sourceRef="Task_UpstreamDetox" targetRef="Task_CanarySoak" />
+    <bpmn:sequenceFlow id="Flow_Canary_To_Cfh" sourceRef="Task_CanarySoak" targetRef="Task_ScheduleComputeFollowsHeat" />
+    <bpmn:sequenceFlow id="Flow_Cfh_To_End" sourceRef="Task_ScheduleComputeFollowsHeat" targetRef="End_EvolutionRatified" />
+  </bpmn:process>
+</bpmn:definitions>

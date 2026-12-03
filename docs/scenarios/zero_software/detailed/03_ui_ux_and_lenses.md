@@ -10,7 +10,7 @@
 Every Scenario Zero Application Lens obeys five non-negotiable engineering constraints:
 1. **Zero-Framework Vanilla HTML5 / WebComponents + Declarative SHACL Forms:** To run briskly within the **20-Year Salvaged Hardware Mandate** ($\le 256\,\mathrm{MiB}$ base OS RAM, $\le 512\,\mathrm{MiB}$ app arena), lenses are built with lightweight vanilla HTML5 Custom Elements (`<col-shacl-form>`, `<col-readback-card>`, `<col-nutrition-label>`, `<col-pareto-curve>`), offline CSS Grid, and zero third-party telemetry or heavy SPA virtual-DOM frameworks.
 2. **Same Lens Bundle on Legacy Beacon and Local VLAN 30:** The exact same content-addressed HTML5 bundle (`sha256:lens_zero_genesis_v32`) is served initially by `col-gatewayd` on the legacy Layer 7 **Genesis Beacon** over HTTPS (`https://beacon.<domain>/l6/zero/genesis`) and subsequently from the local node's offline VLAN 30 gateway (`https://zero.local/l6/zero/genesis`).
-3. **Edge SI Localization Functor (`CCI-1`):** All wire payloads between the HTML5 lens and `/api/l6/v1/scenario-zero/*` use canonical 64-bit integer SI units (`mW`, `uJ`, `mK`, `cB`, `bp`, `ms`, `MiB`), while the browser's presentation functor localizes displays for human readability (`450,000 mW` $\to$ `450.0 W`; `295,150 mK` $\to$ `22.0 °C`; `4,200 cB` $\to$ `42.0 dBA`; `9,150 bp` $\to$ `91.50%`).
+3. **Edge SI Localization Functor (`CCI-1`):** All wire payloads between the HTML5 lens and `/api/l6/v1/scenario-zero/*` use canonical 64-bit integer SI units (`mW`, `uJ`, `mK`, `cB`, `bp`, `ms`, `MiB`), while the browser's presentation functor localizes displays for human readability (`450,000 mW` $\to$ `450.0 W`; `295,150 mK` $\to$ `22.0 °C`; `420 cB` $\to$ `42.0 dBA`; `9,150 bp` $\to$ `91.50%`).
 4. **91% Variety Attenuation & Calm Triage Typography:** Routine background compiler ticks, Nix store hash checks, and CRDT heartbeats are suppressed from the main screen; human attention is requested only for **Deterministic Read-Backs**, **Substrate Drift Semantic Diff cards**, and explicit authoring.
 5. **WCAG 2.2 AAA & E-Ink / Screenless Compatibility:** High-contrast monochrome/warm-amber themes, full keyboard/Braille navigation, zero countdown pressure timers, and deterministic offline TTS audio read-back.
 
@@ -100,7 +100,7 @@ Because evolving a node's **Scale**, **Intent-Serving Fitness ($\mathcal{F}_{\ma
 |     +---------------------------------------------------------------------------+ |
 |     (*) Trade-Off Note: Severing external cloud CI shifts heavy builds to local   |
 |         midday solar peaks, adding ~15 min queuing on overcast mornings while     |
-|         eliminating $140/mo fiat tribute and capturing 13.2 MJ/day of bath water. |
+|         eliminating $140/mo fiat tribute and capturing 13,200,000,000,000 uJ/day (13.2 MJ/day) of bath water. |
 +-----------------------------------------------------------------------------------+
 |   [ Review Oasis 10,000-Tick Telemetry Diff ]   [ Ratify NodeEvolutionIntent ]    |
 +-----------------------------------------------------------------------------------+

@@ -2,12 +2,15 @@
 
 #include <algorithm>
 #include <array>
+#include <chrono>
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 #include <optional>
 #include <string>
 #include <string_view>
 #include <map>
+#include <type_traits>
 #include <vector>
 
 #if defined(__clang__)
@@ -2252,6 +2255,310 @@ public:
         (static_cast<uint64_t>(policy.quorum_tier) << 32u) | policy.policy_epoch
     );
     return h;
+}
+
+// ============================================================================
+// Wave A Round 1 (SS9-W1-001 / SS9-W1-002): Genesis Beacon Shred, Rendezvous Proxy,
+// 192 B TombstoneAndSuccessorManifestV50, F_zero >= 7000 bp & 6-Gate Node Merger
+// ============================================================================
+
+inline constexpr uint32_t kMaxKeyShredLatencyUs          = 100'000u; // < 100 ms SLA
+inline constexpr size_t   kMaxRendezvousProxyRamBytes    = 64ULL * 1024ULL * 1024ULL;
+inline constexpr uint32_t kZeroFitnessFloorBp            = 7'000u;
+inline constexpr uint32_t kCellularMergerSourceFloorBp   = 8'000u;
+inline constexpr uint32_t kCellularMergerTargetFloorBp   = 7'500u;
+
+struct alignas(8) BeaconDemotionReceiptV50 {
+    uint64_t beacon_uid{0ULL};
+    uint64_t demoted_at_hlc{0ULL};
+    uint64_t key_digest_after_wipe_u64{0ULL};
+    uint32_t shred_latency_us{0u};
+    uint16_t fiat_governance_weight_minted_bp{0u};
+    uint8_t  shred_sla_met{0u};
+    uint8_t  passive_l6_l7_hop_only{1u};
+    uint8_t  key_wipe_verified{0u};
+    uint8_t  pad_[7]{0u, 0u, 0u, 0u, 0u, 0u, 0u};
+};
+static_assert(sizeof(BeaconDemotionReceiptV50) == 40u);
+static_assert(alignof(BeaconDemotionReceiptV50) == 8u);
+static_assert(std::is_trivially_copyable_v<BeaconDemotionReceiptV50>);
+
+[[nodiscard]] inline BeaconDemotionReceiptV50 ShredEphemeralKeyWithSla(
+    std::array<uint8_t, 32>& key_bytes,
+    uint64_t                 beacon_uid,
+    uint64_t                 demoted_at_hlc
+) noexcept {
+    const auto t0 = std::chrono::steady_clock::now();
+    volatile uint8_t* vp = key_bytes.data();
+    for (size_t i = 0u; i < key_bytes.size(); ++i) {
+        vp[i] = 0u;
+    }
+    uint8_t acc = 0u;
+    for (size_t i = 0u; i < key_bytes.size(); ++i) {
+        acc |= vp[i];
+    }
+    const auto t1 = std::chrono::steady_clock::now();
+    const int64_t us_raw = std::chrono::duration_cast<std::chrono::microseconds>(t1 - t0).count();
+    const uint32_t us = (us_raw <= 0) ? 1u : static_cast<uint32_t>(std::min<int64_t>(us_raw, 1'000'000LL));
+
+    BeaconDemotionReceiptV50 rec{};
+    rec.beacon_uid                        = beacon_uid;
+    rec.demoted_at_hlc                    = demoted_at_hlc;
+    rec.key_digest_after_wipe_u64         = static_cast<uint64_t>(acc);
+    rec.shred_latency_us                  = us;
+    rec.fiat_governance_weight_minted_bp  = 0u;
+    rec.key_wipe_verified                 = (acc == 0u) ? 1u : 0u;
+    rec.shred_sla_met                     = (us < kMaxKeyShredLatencyUs && acc == 0u) ? 1u : 0u;
+    rec.passive_l6_l7_hop_only            = 1u;
+    return rec;
+}
+
+class alignas(8) StatelessRendezvousProxyV32 {
+public:
+    static constexpr size_t kMaxSlots = 64u;
+
+    struct alignas(8) EphemeralRendezvousEntry {
+        uint64_t beacon_uid{0ULL};
+        uint64_t peer_commit_u64{0ULL};
+        uint64_t created_hlc{0ULL};
+        uint32_t ttl_ms{30'000u};
+        uint16_t fiat_minted_bp{0u};
+        uint8_t  demoted{0u};
+        uint8_t  active{0u};
+    };
+    static_assert(sizeof(EphemeralRendezvousEntry) == 32u);
+
+    void Reset() noexcept {
+        entries_.fill(EphemeralRendezvousEntry{});
+        active_count_   = 0u;
+        demotion_count_ = 0u;
+    }
+
+    [[nodiscard]] bool AdmitEphemeralOffer(
+        uint64_t beacon_uid,
+        uint64_t peer_commit_u64,
+        uint64_t created_hlc,
+        uint32_t ttl_ms,
+        uint16_t fiat_governance_weight_minted_bp
+    ) noexcept {
+        if (beacon_uid == 0ULL || fiat_governance_weight_minted_bp != 0u || ttl_ms == 0u) {
+            return false;
+        }
+        const size_t slot = static_cast<size_t>(beacon_uid % kMaxSlots);
+        auto& e = entries_[slot];
+        if (e.active == 0u) {
+            ++active_count_;
+        }
+        e.beacon_uid      = beacon_uid;
+        e.peer_commit_u64 = peer_commit_u64;
+        e.created_hlc     = created_hlc;
+        e.ttl_ms          = ttl_ms;
+        e.fiat_minted_bp  = 0u;
+        e.demoted         = 0u;
+        e.active          = 1u;
+        return true;
+    }
+
+    [[nodiscard]] BeaconDemotionReceiptV50 DemoteBeaconAndShred(
+        uint64_t                 beacon_uid,
+        std::array<uint8_t, 32>& ephemeral_key,
+        uint64_t                 now_hlc
+    ) noexcept {
+        const auto rec = ShredEphemeralKeyWithSla(ephemeral_key, beacon_uid, now_hlc);
+        const size_t slot = static_cast<size_t>(beacon_uid % kMaxSlots);
+        if (entries_[slot].active != 0u && entries_[slot].beacon_uid == beacon_uid) {
+            entries_[slot] = EphemeralRendezvousEntry{};
+            entries_[slot].demoted = 1u;
+            if (active_count_ > 0u) {
+                --active_count_;
+            }
+        }
+        ++demotion_count_;
+        return rec;
+    }
+
+    [[nodiscard]] static constexpr size_t StaticMemoryFootprintBytes() noexcept {
+        return sizeof(StatelessRendezvousProxyV32);
+    }
+    [[nodiscard]] uint32_t ActiveCount() const noexcept { return active_count_; }
+    [[nodiscard]] uint32_t DemotionCount() const noexcept { return demotion_count_; }
+
+private:
+    std::array<EphemeralRendezvousEntry, kMaxSlots> entries_{};
+    uint32_t active_count_{0u};
+    uint32_t demotion_count_{0u};
+};
+static_assert(sizeof(StatelessRendezvousProxyV32) <= kMaxRendezvousProxyRamBytes);
+
+struct alignas(8) TombstoneAndSuccessorManifestV50 {
+    std::array<char, 48> successor_hearth_did{};
+    std::array<char, 48> tombstone_node_did{};
+    uint64_t node_id_hash{0ULL};
+    uint64_t successor_id_hash{0ULL};
+    uint64_t retired_hlc{0ULL};
+    uint64_t l3_final_merkle_root_u64{0ULL};
+    uint64_t key_shred_digest_u64{0ULL};
+    uint32_t f_source_bp{0u};
+    uint32_t f_target_bp{0u};
+    uint32_t resident_handover_count{0u};
+    uint32_t assistive_gear_transferred_count{0u};
+    uint32_t shamir_quorum_k{3u};
+    uint32_t shamir_shards_n{5u};
+    uint32_t l7_utility_closure_verified{0u};
+    uint32_t zero_roster_leak_verified{0u};
+    uint32_t key_shred_latency_us{0u};
+    uint32_t fiat_burn_cents{0u};
+    uint32_t gates_passed_bitmask{0u};
+    uint16_t merger_gate_count{6u};
+    uint8_t  six_gates_verified{0u};
+    uint8_t  active{1u};
+    uint8_t  pad_[8]{0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u};
+};
+static_assert(sizeof(TombstoneAndSuccessorManifestV50) == 192u, "TombstoneAndSuccessorManifestV50 must be 192 bytes.");
+static_assert(alignof(TombstoneAndSuccessorManifestV50) == 8u);
+static_assert(std::is_trivially_copyable_v<TombstoneAndSuccessorManifestV50>);
+
+struct alignas(8) ZeroCanaryEvaluationResultV50 {
+    uint32_t f_zero_bp{0u};
+    uint32_t hydronic_score_bp{0u};
+    uint32_t storage_resilience_bp{0u};
+    uint32_t acoustic_compliance_bp{0u};
+    uint32_t media_custody_bp{0u};
+    uint32_t meets_f_zero_floor{0u};
+    uint16_t fiat_minted_bp{0u};
+    uint8_t  pad_[6]{0u, 0u, 0u, 0u, 0u, 0u};
+};
+static_assert(sizeof(ZeroCanaryEvaluationResultV50) == 32u);
+static_assert(alignof(ZeroCanaryEvaluationResultV50) == 8u);
+static_assert(std::is_trivially_copyable_v<ZeroCanaryEvaluationResultV50>);
+
+[[nodiscard]] inline ZeroCanaryEvaluationResultV50 EvaluateZeroCanaryFitnessV50(
+    const oasis::stack::NodeFitnessVectorV50& base_fitness,
+    uint32_t                                  hydronic_recovery_bp,
+    uint32_t                                  rs_healthy_shards,
+    uint32_t                                  rs_required_k,
+    uint32_t                                  peak_curfew_cb,
+    uint32_t                                  physical_media_kb,
+    oasis::stack::NodeFitnessVectorV50*       out_updated_fitness = nullptr
+) noexcept {
+    ZeroCanaryEvaluationResultV50 res{};
+    res.hydronic_score_bp = std::min<uint32_t>(10'000u, (hydronic_recovery_bp * 10'000u) / 8'500u);
+    res.storage_resilience_bp = (rs_required_k > 0u)
+        ? std::min<uint32_t>(10'000u, (rs_healthy_shards * 10'000u) / rs_required_k)
+        : 0u;
+    res.acoustic_compliance_bp = (peak_curfew_cb <= 380u)
+        ? 10'000u
+        : ((peak_curfew_cb <= 450u) ? 7'000u : 2'000u);
+    res.media_custody_bp = std::min<uint32_t>(10'000u, (physical_media_kb * 10'000u) / 512u);
+
+    const uint32_t toil_part = std::min<uint32_t>(10'000u, base_fitness.toil_liberation_bp + 2'000u);
+    const uint64_t weighted =
+        static_cast<uint64_t>(res.hydronic_score_bp) * 30ULL +
+        static_cast<uint64_t>(res.storage_resilience_bp) * 25ULL +
+        static_cast<uint64_t>(res.acoustic_compliance_bp) * 20ULL +
+        static_cast<uint64_t>(res.media_custody_bp) * 15ULL +
+        static_cast<uint64_t>(toil_part) * 10ULL;
+    res.f_zero_bp         = static_cast<uint32_t>(std::min<uint64_t>(10'000ULL, weighted / 100ULL));
+    res.meets_f_zero_floor = (res.f_zero_bp >= kZeroFitnessFloorBp && base_fitness.manual_viable != 0u) ? 1u : 0u;
+    res.fiat_minted_bp     = 0u;
+
+    if (out_updated_fitness != nullptr) {
+        *out_updated_fitness = base_fitness;
+        out_updated_fitness->reserved_a = static_cast<uint64_t>(res.f_zero_bp);
+    }
+    return res;
+}
+
+[[nodiscard]] constexpr bool VerifyCohortScaleGovernanceInvariant(
+    uint32_t n_s,
+    uint32_t max_reputation_bp,
+    uint16_t fiat_vote_weight_bp = 0u
+) noexcept {
+    if (fiat_vote_weight_bp != 0u || n_s == 0u) {
+        return false;
+    }
+    // Single-node solo operator (N_s == 1, R == 0) operates with zero ceremony;
+    // multi-member coalitions satisfy N_s > R_max + 2 (integer floor R_bp / 10,000).
+    if (n_s == 1u && max_reputation_bp == 0u) {
+        return true;
+    }
+    const uint32_t r_whole = max_reputation_bp / 10'000u;
+    return n_s > (r_whole + 2u);
+}
+
+struct alignas(8) CellularMergerGateInput {
+    std::string_view node_did{};
+    std::string_view successor_did{};
+    uint64_t node_id_hash{0ULL};
+    uint64_t successor_id_hash{0ULL};
+    uint64_t retired_hlc{0ULL};
+    uint64_t l3_final_merkle_root_u64{0ULL};
+    uint32_t f_source_bp{0u};
+    uint32_t f_target_bp{0u};
+    uint32_t resident_count{0u};
+    uint32_t handed_over_residents{0u};
+    uint32_t assistive_gear_count{0u};
+    uint32_t transferred_assistive_gear{0u};
+    uint32_t shamir_k{3u};
+    uint32_t shamir_n{5u};
+    uint32_t l3_bcc_settled{0u};
+    uint32_t l7_utility_closure_verified{0u};
+    uint32_t zero_roster_leak_verified{0u};
+    uint32_t pad_[1]{0u};
+};
+
+[[nodiscard]] inline TombstoneAndSuccessorManifestV50 EvaluateCellularNodeMergerSixGates(
+    const CellularMergerGateInput&  in,
+    const BeaconDemotionReceiptV50& shred_receipt
+) noexcept {
+    TombstoneAndSuccessorManifestV50 out{};
+    const size_t s_len = std::min<size_t>(in.successor_did.size(), out.successor_hearth_did.size() - 1u);
+    if (s_len > 0u) {
+        std::memcpy(out.successor_hearth_did.data(), in.successor_did.data(), s_len);
+    }
+    const size_t t_len = std::min<size_t>(in.node_did.size(), out.tombstone_node_did.size() - 1u);
+    if (t_len > 0u) {
+        std::memcpy(out.tombstone_node_did.data(), in.node_did.data(), t_len);
+    }
+
+    out.node_id_hash                     = in.node_id_hash;
+    out.successor_id_hash                = in.successor_id_hash;
+    out.retired_hlc                      = in.retired_hlc;
+    out.l3_final_merkle_root_u64         = in.l3_final_merkle_root_u64;
+    out.key_shred_digest_u64             = shred_receipt.key_digest_after_wipe_u64;
+    out.f_source_bp                      = in.f_source_bp;
+    out.f_target_bp                      = in.f_target_bp;
+    out.resident_handover_count          = in.handed_over_residents;
+    out.assistive_gear_transferred_count = in.transferred_assistive_gear;
+    out.shamir_quorum_k                  = in.shamir_k;
+    out.shamir_shards_n                  = in.shamir_n;
+    out.l7_utility_closure_verified      = in.l7_utility_closure_verified;
+    out.zero_roster_leak_verified        = in.zero_roster_leak_verified;
+    out.key_shred_latency_us             = shred_receipt.shred_latency_us;
+    out.fiat_burn_cents                  = 0u;
+
+    uint32_t mask = 0u;
+    if (in.handed_over_residents >= in.resident_count && in.successor_id_hash != 0ULL && !in.successor_did.empty()) {
+        mask |= (1u << 0u); // Gate 1: 100% resident handover to named successor
+    }
+    if (in.transferred_assistive_gear >= in.assistive_gear_count && in.shamir_k >= 3u && in.shamir_n >= 5u) {
+        mask |= (1u << 1u); // Gate 2: permanent R0 assistive title + 3-of-5 Shamir re-anchor
+    }
+    if (in.f_source_bp >= kCellularMergerSourceFloorBp && in.f_target_bp >= kCellularMergerTargetFloorBp) {
+        mask |= (1u << 2u); // Gate 3: fitness bounds (>= 8,000 / >= 7,500 bp)
+    }
+    if (in.l3_bcc_settled != 0u && in.l3_final_merkle_root_u64 != 0ULL) {
+        mask |= (1u << 3u); // Gate 4: L3 mutual-credit ledger settled
+    }
+    if (in.l7_utility_closure_verified != 0u && in.zero_roster_leak_verified != 0u) {
+        mask |= (1u << 4u); // Gate 5: L7 utility closure + zero-roster leak
+    }
+    if (shred_receipt.shred_sla_met != 0u && shred_receipt.key_wipe_verified != 0u) {
+        mask |= (1u << 5u); // Gate 6: < 100 ms key shred verified
+    }
+    out.gates_passed_bitmask = mask;
+    out.six_gates_verified   = (mask == 0x3fu) ? 1u : 0u;
+    return out;
 }
 
 } // namespace collective::l5

@@ -1,5 +1,7 @@
 {
   "@context": {
+    "@vocab": null,
+    "col": "https://w3id.org/collective/v1/",
     "mesh": "https://collective.network/ontology/v1/trust/",
     "schema": "https://schema.org/",
     "sec": "https://w3id.org/security/v2",
@@ -10,28 +12,55 @@
       "@id": "mesh:TrustGraphEdge",
       "@type": "schema:Class",
       "schema:name": "Trust Graph Edge",
-      "schema:description": "A directional cryptographic relationship between two DIDs. Defines the weight of the vouch or slash."
+      "schema:description": "Directional cryptographic vouch or severance relationship between two DIDs using integer basis points (-10000 to 10000 bp)."
+    },
+    {
+      "@id": "col:edgeWeightBp",
+      "@type": "schema:Property",
+      "schema:domainIncludes": "mesh:TrustGraphEdge",
+      "schema:rangeIncludes": "xsd:integer",
+      "schema:description": "Pure integer basis points from -10000 (Severance) to 10000 (Full Vouch), replacing legacy non-integer weights."
     },
     {
       "@id": "mesh:edgeWeight",
       "@type": "schema:Property",
       "schema:domainIncludes": "mesh:TrustGraphEdge",
-      "schema:rangeIncludes": "schema:Number",
-      "schema:description": "A float from -1.0 (Slash) to 1.0 (Maximum Vouch) representing the cryptographic trust between two citizens."
+      "schema:rangeIncludes": "xsd:integer",
+      "schema:description": "Integer basis points (-10000 to 10000 bp) representing cryptographic trust weight."
+    },
+    {
+      "@id": "col:fiatGovernanceWeightMintedBp",
+      "@type": "schema:Property",
+      "schema:domainIncludes": "col:NodeGenesisIntent",
+      "schema:rangeIncludes": "xsd:integer",
+      "schema:description": "Invariant governance minting ceiling strictly equal to 0 bp; fiat capital grants zero voting weight."
+    },
+    {
+      "@id": "col:cohortScaleInvariant",
+      "@type": "schema:Property",
+      "schema:domainIncludes": "mesh:TrustGraphEdge",
+      "schema:rangeIncludes": "xsd:integer",
+      "schema:description": "Non-plutocratic cohort quorum constraint N_s > R + 2 under V_i(t) = 10000 + R_i(t) (all integer bp)."
+    },
+    {
+      "@id": "col:TombstoneAndSuccessorManifest",
+      "@type": "schema:Class",
+      "schema:name": "Tombstone And Successor Manifest",
+      "schema:description": "6-Gate CELLULAR_NODE_MERGER retirement record binding L3 settled Merkle root and < 100 ms key-shred receipt."
     },
     {
       "@id": "mesh:SkillCredential",
       "@type": "schema:Class",
       "schema:subClassOf": "sec:VerifiableCredential",
       "schema:name": "Skill Credential",
-      "schema:description": "A Verifiable Credential issued by a Master to an Apprentice, unlocking specific workflow capabilities in the Orchestrator."
+      "schema:description": "Verifiable Credential attested locally via FROST/Ed25519 to unlock L4 modality gates."
     },
     {
       "@id": "mesh:SafeHarborSeverance",
       "@type": "schema:Class",
       "schema:subClassOf": "mesh:TrustGraphEdge",
       "schema:name": "Safe Harbor Severance",
-      "schema:description": "A specialized edge weight of -1.0 with a ZK-Privacy flag (Scenario Omicron). Mathematically prevents the Orchestrator from ever routing two specific DIDs to the same physical location."
+      "schema:description": "Zero-knowledge severance edge set to -10000 bp preventing physical or task co-routing between two DIDs."
     }
   ]
 }

@@ -1,34 +1,45 @@
 {
   "@context": {
+    "@vocab": null,
+    "col": "https://w3id.org/collective/v1/",
     "mesh": "https://collective.network/ontology/v1/telemetry/",
     "schema": "https://schema.org/",
-    "qudt": "http://qudt.org/schema/qudt/"
+    "qudt": "http://qudt.org/schema/qudt/",
+    "xsd": "http://www.w3.org/2001/XMLSchema#"
   },
   "@graph": [
     {
       "@id": "mesh:TelemetryStream",
       "@type": "schema:Class",
       "schema:name": "Telemetry Stream",
-      "schema:description": "The normalized data payload ingested by Layer 1b. The engine does not care if this stream originates from a physical IoT device or a virtual mock script."
+      "schema:description": "Fixed-point UHAI payload ingested across Simulated L2 <-> External L3 with integer qualityFlags bitmask."
     },
     {
       "@id": "mesh:ActuatorCommand",
       "@type": "schema:Class",
       "schema:name": "Actuator Command",
-      "schema:description": "A state-change instruction output by Layer 1b, mapped by Layer 2 into hardware-specific API calls."
+      "schema:description": "Deterministic L4/L3 setpoint routed to SimL2 or hardware-root L1 actuators under the Hardware Airgap Law."
     },
     {
       "@id": "mesh:HardwareInterface",
       "@type": "schema:Class",
       "schema:name": "Hardware Interface",
-      "schema:description": "A digital twin representation of a physical machine (e.g., Solar Inverter, 3D Printer, LoRaWAN Node)."
+      "schema:description": "Sovereign transducer descriptor (hydronic flowmeter, CT clamp, PT100 probe, or LoRa transceiver)."
     },
     {
-      "@id": "mesh:isVirtual",
+      "@id": "col:qualityFlags",
       "@type": "schema:Property",
       "schema:domainIncludes": "mesh:TelemetryStream",
-      "schema:rangeIncludes": "schema:Boolean",
-      "schema:description": "A flag to denote if the telemetry is simulated (True) or physical (False). Layer 1b ignores this flag; it is used by Layer 4 (Orchestrator) to route outcomes appropriately."
+      "schema:rangeIncludes": "xsd:integer",
+      "schema:description": "Integer UHAI QualityFlags bitmask (0x01=QUALITY_SIMULATED outward-only, 0x02=QUALITY_HARDWARE_ROOT, 0x04=SCAVENGED_L7_SHIM, 0x08=RETROFIT_HYBRID, 0x10=OUT_OF_BOUNDS, 0x20=SPOOF_SUSPECT)."
+    },
+    {
+      "@id": "mesh:perimeterAcousticCeilingCb",
+      "@type": "schema:Property",
+      "schema:domainIncludes": "mesh:HardwareInterface",
+      "schema:rangeIncludes": "xsd:integer",
+      "qudt:hasUnit": "unit:CentiBEL",
+      "schema:description": "Integer perimeter sound pressure limit in centibels (10 cB = 1 dBA; curfew <= 380 cB, sanctuary latch <= 300 cB)."
     }
   ]
 }

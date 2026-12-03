@@ -10,7 +10,7 @@
 Toda Lente de Aplicação do Cenário Zero obedece a cinco restrições de engenharia inegociáveis:
 1. **HTML5 Puro / WebComponents Sem Frameworks Pesados + Formulários Declarativos SHACL:** Para operar com leveza dentro do **Mandato do Hardware Resgatado de 20 Anos** ($\le 256\,\mathrm{MiB}$ de RAM no SO base, $\le 512\,\mathrm{MiB}$ na arena da aplicação), as lentes utilizam Custom Elements HTML5 nativos (`<col-shacl-form>`, `<col-readback-card>`, `<col-nutrition-label>`, `<col-pareto-curve>`), CSS Grid offline e zero telemetria ou frameworks pesados de Virtual DOM.
 2. **Mesmo Pacote de Lente no Farol Legado e na `VLAN 30` Local:** O exato mesmo pacote HTML5 endereçado por conteúdo (`sha256:lens_zero_genesis_v32`) é servido inicialmente pelo `col-gatewayd` no **Farol de Gênese** na Camada 7 via HTTPS (`https://beacon.<dominio>/l6/zero/genesis`) e, após a migração, diretamente pelo gateway local na `VLAN 30` (`https://zero.local/l6/zero/genesis`).
-3. **Funtor de Localização SI na Borda (`CCI-1`):** Todos os pacotes de rede entre a lente HTML5 e `/api/l6/v1/scenario-zero/*` trafegam em inteiros SI canônicos de 64 bits (`mW`, `uJ`, `mK`, `cB`, `bp`, `ms`, `MiB`), enquanto o funtor de apresentação no navegador converte para leitura humana (`450000 mW` $\to$ `450,0 W`; `295150 mK` $\to$ `22,0 °C`; `4200 cB` $\to$ `42,0 dBA`; `9150 bp` $\to$ `91,50%`).
+3. **Funtor de Localização SI na Borda (`CCI-1`):** Todos os pacotes de rede entre a lente HTML5 e `/api/l6/v1/scenario-zero/*` trafegam em inteiros SI canônicos de 64 bits (`mW`, `uJ`, `mK`, `cB`, `bp`, `ms`, `MiB`), enquanto o funtor de apresentação no navegador converte para leitura humana (`450000 mW` $\to$ `450,0 W`; `295150 mK` $\to$ `22,0 °C`; `420 cB` $\to$ `42,0 dBA`; `9150 bp` $\to$ `91,50%`).
 4. **91% de Atenuação de Variedade & Tipografia de Triagem Calma:** Eventos rotineiros de compilação, verificação de hashes Nix/Guix e sincronização CRDT são absorvidos silenciosamente; a atenção humana só é solicitada para **Leituras Determinísticas (*Read-Backs*)**, **Cartões de Despertar por Deriva de Substrato** e autoria explícita.
 5. **Acessibilidade WCAG 2.2 AAA & Compatibilidade E-Ink / Sem Tela:** Temas de alto contraste monocromático/âmbar, navegação completa por teclado e linha Braille, zero cronômetros de pressão e leitura por voz TTS offline determinística.
 
@@ -91,7 +91,7 @@ Toda Lente de Aplicação do Cenário Zero obedece a cinco restrições de engen
 |     +---------------------------------------------------------------------------+ |
 |     (*) Nota de Compromisso: Cortar o CI externo na nuvem desloca compilações     |
 |         pesadas para o pico solar do meio-dia (~15 min de fila em manhãs nubladas)|
-|         eliminando R$ 700/mês de tributo fiat e aquecendo 13,2 MJ/dia de banho.   |
+|         eliminando R$ 700/mês de tributo fiat e aquecendo 13.200.000.000.000 uJ/dia (13,2 MJ/dia) de banho.   |
 +-----------------------------------------------------------------------------------+
 |   [ Inspecionar Diff de Telemetria Oasis ]   [ Ratificar NodeEvolutionIntent ]    |
 +-----------------------------------------------------------------------------------+

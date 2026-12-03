@@ -46,8 +46,8 @@ Todas as transições de ciclo de vida no Cenário Zero são iniciadas por guard
   "env:requestedBoundaryLease": {
     "@type": "env:EnvelopingBoundaryLeaseV50",
     "env:envelopingParentNodeDid": "did:peer:4z6MkHabitatClosetEnvelope01",
-    "env:acousticCeilingCb": 4200,
-    "env:nightQuietCeilingCb": 3800,
+    "env:acousticCeilingCb": 420,
+    "env:nightQuietCeilingCb": 380,
     "env:electricalPowerCeilingMw": 150000,
     "env:thermalExhaustDeltaMk": 1200,
     "env:spatialFootprintPolygonMm": [ 600, 600, 1200 ],
@@ -64,7 +64,7 @@ Todas as transições de ciclo de vida no Cenário Zero são iniciadas por guard
 > * **Nó Físico Soberano de Destino:** `did:peer:4z6MkLocalZeroNode01a9b8c7d6e5f4` (ThinkPad / Mini-PC de Metareciclagem na `VLAN 30`)
 > * **Grupo de Trabalho Fundador ($N_s$):** `3` Guardiões — cada um inicializado no Livro-Contábil Termodinâmico com Base Cívica Universal $B = 1$ (`10.000 bp`) e Reputação Operacional de Dia 0 $R_i(0) = 0$ (`0 bp`), resultando em peso inicial de voto $V_i(0) = 10.000\,\mathrm{bp}$ ($33{,}33\%$ cada).
 > * **Três Bibliotecas Soberanas Fixadas Offline:** Grafo Ontológico (`sha256:11a2...`), Registro de Orquestração (`sha256:22b3...`), Linha de Base Física (`sha256:33c4...`).
-> * **Concessão Física no Nó Envolvente:** Armário de Servidores $\le 4.200\,\mathrm{cB}$ dia / $\le 3.800\,\mathrm{cB}$ noite, $\le 150.000\,\mathrm{mW}$ ($150\,\mathrm{W}$), exaustão hidrônica $+1.200\,\mathrm{mK}$, TTL de $30\text{ dias}$.
+> * **Concessão Física no Nó Envolvente:** Armário de Servidores $\le 420\,\mathrm{cB}$ dia / $\le 380\,\mathrm{cB}$ noite, $\le 150.000\,\mathrm{mW}$ ($150\,\mathrm{W}$), exaustão hidrônica $+1.200\,\mathrm{mK}$, TTL de $30\text{ dias}$.
 > * **Compromisso Automático de Rebaixamento do Farol:** Imediatamente após a verificação da raiz Merkle-CRDT local, o Farol na nuvem zeroizará suas chaves privadas do `col-kmsd` em $< 100\,\mathrm{ms}$ e será rebaixado a um proxy reverso sem estado na Camada 7.
 
 ---

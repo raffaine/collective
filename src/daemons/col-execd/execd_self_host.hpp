@@ -2477,6 +2477,126 @@ namespace detail_s34 {
     return true;
 }
 
+// ============================================================================
+// Wave A Round 1 (SS9-W1-005): 112 B DeterministicComputeBatchLeaseV50 &
+// Strict Priority-999 > Priority-980 (<=380 cB / <=65,000 mW / <=300 cB) > CFH
+// ============================================================================
+
+inline constexpr uint32_t kMinAirRecoveryEfficiencyBp    = 8'000u;
+inline constexpr uint32_t kMinBpheRecoveryEfficiencyBp   = 8'500u;
+inline constexpr uint32_t kPriority980QuietFloorMw       = 65'000u;
+inline constexpr uint16_t kPriority980NightCeilingCb     = 380u;
+inline constexpr uint16_t kPriority980LatchCeilingCb     = 300u;
+
+struct alignas(8) DeterministicComputeBatchLeaseV50 {
+    uint64_t lease_uid{0ULL};
+    uint64_t node_id_hash{0ULL};
+    uint64_t workload_cid_prefix{0ULL};
+    uint64_t issued_hlc{0ULL};
+    uint64_t max_exergy_uj{0ULL};
+    uint64_t potw_attest_digest_u64{0ULL};
+    uint64_t franchise_delta_digest_u64{0ULL};
+    uint32_t target_power_mw{850'000u};
+    uint32_t hydronic_recovery_bp{8'500u};
+    uint32_t throttled_floor_mw{kPriority980QuietFloorMw};
+    uint32_t reserved_u32{0u};
+    uint16_t measured_acoustic_cb{340u};
+    uint16_t acoustic_cap_cb{kPriority980NightCeilingCb};
+    uint16_t priority_tier{900u};
+    uint16_t recovery_mode{1u}; // 0=air (>=8000 bp), 1=BPHE hydronic (>=8500 bp)
+    uint8_t  sanctuary_latch_closed{0u};
+    uint8_t  potw_verified{1u};
+    uint8_t  franchise_verified{1u};
+    uint8_t  active_throttled{0u};
+    uint8_t  admitted{0u};
+    uint8_t  quality_flag{oasis::uhai::QualityFlags::QUALITY_SIMULATED};
+    uint8_t  pad_[2]{0u, 0u};
+    std::array<char, 24> batch_label{};
+};
+static_assert(sizeof(DeterministicComputeBatchLeaseV50) == 112u, "DeterministicComputeBatchLeaseV50 must be 112 bytes.");
+static_assert(alignof(DeterministicComputeBatchLeaseV50) == 8u);
+static_assert(std::is_trivially_copyable_v<DeterministicComputeBatchLeaseV50>);
+
+[[nodiscard]] inline bool EvaluateComputeFollowsHeatArbitration(
+    DeterministicComputeBatchLeaseV50&       lease,
+    bool                                     safety_overtemp_or_breaker_trip,
+    bool                                     quiet_curfew_hours,
+    uint64_t                                 next_cmd_id,
+    uint64_t                                 sim_time_ms,
+    oasis::uhai::SimL3ToL2ActuationSetpoint& out_sp,
+    oasis::uhai::L4OrchestratedTaskRecord&   out_task
+) noexcept {
+    const uint32_t min_rec_bp = (lease.recovery_mode == 0u)
+        ? kMinAirRecoveryEfficiencyBp
+        : kMinBpheRecoveryEfficiencyBp;
+    if (lease.lease_uid == 0ULL || lease.hydronic_recovery_bp < min_rec_bp ||
+        (lease.potw_verified == 0u && lease.franchise_verified == 0u)) {
+        lease.admitted = 0u;
+        return false;
+    }
+
+    out_sp   = oasis::uhai::SimL3ToL2ActuationSetpoint{};
+    out_task = oasis::uhai::L4OrchestratedTaskRecord{};
+
+    out_sp.command_id         = next_cmd_id;
+    out_sp.target_device_uid  = lease.node_id_hash;
+    out_sp.issued_sim_time_ms = sim_time_ms;
+    out_sp.ttl_ms             = 30'000u;
+    out_sp.channel_kind       = static_cast<uint16_t>(oasis::uhai::SimL2ChannelKind::HEATER_SSR_MW);
+    out_sp.quality_flag       = lease.quality_flag;
+    out_sp.source_layer       = 4u;
+
+    out_task.task_uid           = next_cmd_id;
+    out_task.target_device_uid  = lease.node_id_hash;
+    out_task.issued_sim_time_ms = sim_time_ms;
+    out_task.channel_kind       = out_sp.channel_kind;
+    out_task.blocks_manual_3d   = 0u;
+    out_task.quality_flag       = lease.quality_flag;
+
+    const char* tag = "cfh_admitted";
+    const uint16_t active_cap_cb = (lease.sanctuary_latch_closed != 0u)
+        ? kPriority980LatchCeilingCb
+        : kPriority980NightCeilingCb;
+
+    if (safety_overtemp_or_breaker_trip) {
+        lease.priority_tier        = 999u;
+        lease.active_throttled     = 1u;
+        lease.admitted             = 1u;
+        out_sp.priority_tier       = 999u;
+        out_sp.target_si_value     = 0LL;
+        out_task.priority_tier     = 999u;
+        out_task.task_code         = 999u;
+        out_task.recommended_action_code = 1u;
+        tag                        = "p999_safety_cut";
+    } else if (lease.sanctuary_latch_closed != 0u || quiet_curfew_hours ||
+               lease.measured_acoustic_cb > active_cap_cb) {
+        lease.priority_tier        = 980u;
+        lease.active_throttled     = 1u;
+        lease.admitted             = 1u;
+        out_sp.priority_tier       = 980u;
+        out_sp.target_si_value     = static_cast<int64_t>(std::min(lease.target_power_mw, kPriority980QuietFloorMw));
+        out_task.priority_tier     = 980u;
+        out_task.task_code         = 980u;
+        out_task.recommended_action_code = 2u;
+        tag                        = "p980_quiet_hold";
+    } else {
+        lease.priority_tier        = 900u;
+        lease.active_throttled     = 0u;
+        lease.admitted             = 1u;
+        out_sp.priority_tier       = 900u;
+        out_sp.target_si_value     = static_cast<int64_t>(lease.target_power_mw);
+        out_task.priority_tier     = 900u;
+        out_task.task_code         = 900u;
+        out_task.recommended_action_code = 0u;
+        tag                        = "cfh_heat_batch";
+    }
+    out_task.target_si_value = out_sp.target_si_value;
+    const size_t tlen = std::min<size_t>(std::strlen(tag), out_task.task_tag.size() - 1u);
+    std::memcpy(out_task.task_tag.data(), tag, tlen);
+    out_task.task_tag[tlen] = '\0';
+    return true;
+}
+
 } // namespace oasis::daemons::execd
 
 namespace collective::scenario_zero {

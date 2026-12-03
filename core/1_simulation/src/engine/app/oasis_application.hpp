@@ -70,6 +70,7 @@ public:
         ecs_.component<PropertyBagComponent>();
         ecs_.component<SensorAttachmentComponent>();
         ecs_.component<SoilCellRegisters>();
+        ecs_.component<SoilBiologyRegisters>();
         ecs_.component<GardenBedHealthState>();
         ecs_.component<ThermalVesselRegisters>();
         ecs_.component<AgentDrivesComponent>();
@@ -137,7 +138,8 @@ public:
         (void)ecs_.progress(1.0f / 60.0f);
 
         render_bridge_.SyncDynamicVoxelsAndAvatarToRenderer(
-            world_, autonomy_, tick_count_, plant_.LegacyFog().RecededFogRadiusM()
+            world_, autonomy_, tick_count_, plant_.LegacyFog().RecededFogRadiusM(),
+            &plant_.HydronicNetwork().Pipes()
         );
         const auto t_render_prep_end = Clock::now();
 
@@ -301,7 +303,9 @@ public:
 
         const uint32_t media_kb =
             (autonomy_.steward_inventory_.CountItem("item.agronomy_field_guide") +
-             autonomy_.steward_inventory_.CountItem("item.homestead_blueprint_kit")) * 256u;
+             autonomy_.steward_inventory_.CountItem("item.homestead_blueprint_kit") +
+             autonomy_.steward_inventory_.CountItem("item.offline_media_archive")) * 256u +
+            autonomy_.steward_inventory_.CountItem("item.portable_storage_drive") * 512u;
 
         obs.food_kcal_available       = kcal;
         obs.transport_cargo_mg        = cargo_mg;
@@ -574,6 +578,8 @@ public:
     void StepScenarioZeroRackForTest(uint32_t sim_dt_ms) noexcept { plant_.StepThermalComputePlantLoop(sim_dt_ms); }
     [[nodiscard]] const ThermalComputePlantState& ThermalComputePlantTelemetry() const noexcept { return plant_.ThermalComputePlantTelemetry(); }
     [[nodiscard]] const ScenarioZeroRackState& ScenarioZeroRackTelemetry() const noexcept { return plant_.ScenarioZeroRackTelemetry(); }
+    [[nodiscard]] const domains::HydronicThermalNetwork& HydronicNetwork() const noexcept { return plant_.HydronicNetwork(); }
+    [[nodiscard]] domains::HydronicThermalNetwork& MutableHydronicNetwork() noexcept { return plant_.MutableHydronicNetwork(); }
     [[nodiscard]] const l2_sim::SimL2Fabric& SimL2() const noexcept { return plant_.SimL2(); }
     [[nodiscard]] l2_sim::SimL2Fabric& MutableSimL2() noexcept { return plant_.MutableSimL2(); }
     [[nodiscard]] const world::LegacyStochasticFogEngine& LegacyFog() const noexcept { return plant_.LegacyFog(); }

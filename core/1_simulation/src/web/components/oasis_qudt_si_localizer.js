@@ -88,6 +88,41 @@
     formatBasisPoints(bpVal) {
       const pct = Number(bpVal || 0) / 100.0;
       return `${pct.toFixed(1)}%`;
+    },
+
+    formatMetric(unit, value, localeOverride) {
+      const u = String(unit || '').trim();
+      if (u === 'uJ' || u === 'MJ') {
+        return this.formatExergyMj(value, localeOverride);
+      }
+      if (u === 'kWh') {
+        return this.formatExergyKwh(value);
+      }
+      if (u === 'mK' || u === 'K') {
+        return this.formatTemperatureMk(value, localeOverride);
+      }
+      if (u === 'mL' || u === 'L') {
+        return this.formatVolumeMl(value, localeOverride);
+      }
+      if (u === 'mg' || u === 'kg') {
+        return this.formatMassMg(value, localeOverride);
+      }
+      if (u === 'cB' || u === 'dBA') {
+        return this.formatAcousticCb(value);
+      }
+      if (u === 'bp') {
+        return this.formatBasisPoints(value);
+      }
+      if (u === 'mW') {
+        return `${(Number(value || 0) / 1000.0).toFixed(1)} W`;
+      }
+      if (u === 'W') {
+        return `${Number(value || 0).toFixed(1)} W`;
+      }
+      if (u === 'KB' || u === 'MiB' || u === 'count') {
+        return `${Math.round(Number(value || 0))} ${u}`;
+      }
+      return u ? `${value} ${u}` : String(value ?? '');
     }
   };
 

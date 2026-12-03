@@ -2315,6 +2315,9 @@
             </div>
           </div>
 
+          <div class="l6-section-label" style="margin-top:8px;">Ontology-Adaptive Forge WebComponent</div>
+          <col-forge-studio id="l6-forge-studio-wc" domain="forge"></col-forge-studio>
+
           <div class="l6-section-label" style="margin-top:8px;">✍️ Six-Stage Civic Authorship (Draft → Read-Back → Ed25519 Sign)</div>
           <div class="l6-task-row" id="l6-six-stage-author-card" style="padding:7px 9px;">
             <div class="l6-meta-row" style="margin-bottom:6px;">
@@ -2403,6 +2406,18 @@
         });
       }
 
+      const forgeWcEl = document.getElementById('l6-forge-studio-wc');
+      if (forgeWcEl) {
+        forgeWcEl.status = {
+          khronos_phase: phaseNum,
+          hydronic_recovery_bp: rackRecoveryBp,
+          beacon_demoted: Boolean(sz && sz.beacon_demoted)
+        };
+        if (isOnline && typeof forgeWcEl.refreshFromGateway === 'function' && !forgeWcEl.schema) {
+          forgeWcEl.refreshFromGateway('');
+        }
+      }
+
       const bindSzCmd = (elemId, action, payload, toast) => {
         const el = document.getElementById(elemId);
         if (!el) return;
@@ -2464,7 +2479,7 @@
           this.sixStageState.readback = rb;
           this.sixStageState.signature = null;
           this.sixStageState.stage = 4;
-          this._sectionHashes.forgeStudio = '';
+          this._sectionHashes.forge = '';
           this._renderForgeStudioSection(window.OasisDaemonClient?.latestSnapshot, window.OasisDaemonClient?.isOnline);
           this.showToast('Stage 4 Pure-Integer SI Read-Back prepared.', false);
         });
@@ -2482,7 +2497,7 @@
           const sigRes = await window.OasisDaemonClient.signSixStagePayload(canonText);
           this.sixStageState.signature = sigRes;
           this.sixStageState.stage = 5;
-          this._sectionHashes.forgeStudio = '';
+          this._sectionHashes.forge = '';
           this._renderForgeStudioSection(window.OasisDaemonClient?.latestSnapshot, window.OasisDaemonClient?.isOnline);
           this.showToast(`Stage 5 signature ready (${sigRes.mode}).`, false);
         });
@@ -2509,7 +2524,7 @@
           );
           this.sixStageState.receipt = out;
           this.sixStageState.stage = 6;
-          this._sectionHashes.forgeStudio = '';
+          this._sectionHashes.forge = '';
           this._renderForgeStudioSection(window.OasisDaemonClient?.latestSnapshot, window.OasisDaemonClient?.isOnline);
           this.showToast(`Stage 6 signed L6 intent dispatched (${act}).`, false);
         });

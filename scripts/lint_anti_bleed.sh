@@ -203,6 +203,7 @@ for hdr in \
     "core/1_simulation/src/uhai/sim_l2_l3_contract.hpp" \
     "core/1_simulation/src/engine/l2_sim/sim_l2_fabric.hpp" \
     "core/1_simulation/src/engine/world/legacy_stochastic_fog.hpp" \
+    "core/1_simulation/src/engine/domains/hydronic_thermal_network.hpp" \
     "src/daemons/col-telemetryd/airgap_filter.hpp" \
     "src/daemons/col-storaged/storaged_engine.hpp" \
     "src/daemons/col-commonsd/commons_engine.hpp" \
@@ -277,7 +278,7 @@ fwd_tokens = (
     "SomaticAudioStateFrame", "SomaticAudio", "UnifiedPsychologyBundle",
     "AgentDrivesComponent", "StrangeMoodState", "hunger_bp",
     "mood_bp", "heart_rate_bpm", "biological_feel", "steward_drives_",
-    "HealthCoreV1", "HealthNutritionV2Delta",
+    "HealthCoreV1", "HealthNutritionV2Delta", "SoilBiologyRegisters",
 )
 errs = []
 for p in sorted((root / "core/1_simulation/src/engine").rglob("*.hpp")):

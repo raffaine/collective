@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/2010/0524/MODEL"
+                  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  id="Definitions_ZeroNodeDecommission"
+                  targetNamespace="https://w3id.org/collective/bpmn/zero-node-decommission">
+  <bpmn:process id="wf_zero_node_decommission"
+                name="Scenario Zero 6-Gate CELLULAR_NODE_MERGER Decommission"
+                isExecutable="true">
+    <bpmn:documentation>
+      Executes the 6-Gate CELLULAR_NODE_MERGER sunset protocol with TombstoneAndSuccessorManifestV50,
+      Shamir 3-of-5 assistive custody transfer, L3 BCC settlement, and &lt; 100 ms ephemeral key shredding.
+    </bpmn:documentation>
+    <bpmn:startEvent id="Start_Decommission" name="Steward Requests Node Sunset">
+      <bpmn:outgoing>Flow_Start_To_Gates1to3</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:userTask id="Task_VerifyGates1to3"
+                   name="Gates 1-3: 100% Resident Handover, R0 Title + 3-of-5 Shamir, Fitness &gt;= 8000/7500 bp">
+      <bpmn:incoming>Flow_Start_To_Gates1to3</bpmn:incoming>
+      <bpmn:outgoing>Flow_Gates1to3_To_Gates4to6</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="Task_VerifyGates4to6"
+                      name="Gates 4-6: L3 Merkle Settlement, L7 Carapace Closure, &lt; 100 ms Key Shred + Tombstone">
+      <bpmn:incoming>Flow_Gates1to3_To_Gates4to6</bpmn:incoming>
+      <bpmn:outgoing>Flow_Gates4to6_To_End</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="End_Decommissioned" name="Clean Node Retirement Complete">
+      <bpmn:incoming>Flow_Gates4to6_To_End</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_Start_To_Gates1to3" sourceRef="Start_Decommission" targetRef="Task_VerifyGates1to3" />
+    <bpmn:sequenceFlow id="Flow_Gates1to3_To_Gates4to6" sourceRef="Task_VerifyGates1to3" targetRef="Task_VerifyGates4to6" />
+    <bpmn:sequenceFlow id="Flow_Gates4to6_To_End" sourceRef="Task_VerifyGates4to6" targetRef="End_Decommissioned" />
+  </bpmn:process>
+</bpmn:definitions>

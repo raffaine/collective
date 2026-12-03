@@ -2,6 +2,7 @@
 
 #include <algorithm>
 #include <cstdint>
+#include <type_traits>
 
 namespace oasis::engine {
 
@@ -39,6 +40,24 @@ struct alignas(8) SoilCellRegisters {
     uint16_t moisture_sub_accum{0u};     // Sub-basis-point remainder accumulator for drip & ET
 };
 static_assert(sizeof(SoilCellRegisters) == 40, "SoilCellRegisters must be 40 bytes with zero implicit padding");
+
+// Strictly L1b client-RAM-only living soil biology companion state (0 B exported across SimL2/UHAI/L3-L7).
+struct alignas(8) SoilBiologyRegisters {
+    uint32_t mycorrhizal_density_bp{1200u};
+    uint32_t microbial_respiration_bp{1000u};
+    uint32_t cover_crop_canopy_bp{0u};
+    uint32_t root_exudate_carbon_bp{0u};
+    uint32_t compaction_relief_bp{0u};
+    uint32_t earthworm_activity_bp{800u};
+    uint16_t cover_crop_species_code{0u}; // 0=none, 1=crimson_clover_rye
+    uint16_t nitrogen_fixation_sub_accum{0u};
+    uint8_t  cover_crop_seeded{0u};
+    uint8_t  mulch_layer_present{0u};
+    uint8_t  pad_[2]{0u, 0u};
+};
+static_assert(sizeof(SoilBiologyRegisters) == 32u, "SoilBiologyRegisters must be 32 bytes.");
+static_assert(alignof(SoilBiologyRegisters) == 8u);
+static_assert(std::is_trivially_copyable_v<SoilBiologyRegisters>);
 
 // Biochar / Terra Preta amendment increases field water-holding capacity from 2500 bp to 4800 bp.
 [[nodiscard]] constexpr uint32_t ComputeSoilFieldCapacityBp(uint32_t organic_carbon_bp) noexcept {
@@ -249,6 +268,41 @@ inline void StepSoilPhysics(
             soil.phosphorus_ppm = (soil.phosphorus_ppm > p_draw) ? (soil.phosphorus_ppm - p_draw) : 0u;
             soil.potassium_ppm  = (soil.potassium_ppm > bands) ? (soil.potassium_ppm - bands) : 0u;
         }
+    }
+}
+
+inline void StepSoilBiology(
+    SoilCellRegisters&    soil,
+    SoilBiologyRegisters& bio,
+    uint32_t              ambient_temp_mk,
+    uint32_t              sim_dt_s
+) noexcept {
+    if (sim_dt_s == 0u) {
+        return;
+    }
+    const bool warm_enough = (ambient_temp_mk >= kCropMinGrowthTempMk) && (soil.moisture_vwc_bp >= 1'200u);
+    if (bio.cover_crop_seeded != 0u && warm_enough) {
+        const uint32_t canopy_gain = std::max<uint32_t>(1u, (sim_dt_s * 12u) / 60u);
+        bio.cover_crop_canopy_bp   = std::min<uint32_t>(10'000u, bio.cover_crop_canopy_bp + canopy_gain);
+        bio.mycorrhizal_density_bp = std::min<uint32_t>(10'000u, bio.mycorrhizal_density_bp + (canopy_gain / 2u) + 1u);
+        bio.root_exudate_carbon_bp = std::min<uint32_t>(10'000u, bio.root_exudate_carbon_bp + canopy_gain);
+        bio.compaction_relief_bp   = std::min<uint32_t>(10'000u, bio.compaction_relief_bp + (canopy_gain / 2u) + 1u);
+        bio.earthworm_activity_bp  = std::min<uint32_t>(10'000u, bio.earthworm_activity_bp + (canopy_gain / 3u) + 1u);
+        bio.microbial_respiration_bp = std::min<uint32_t>(
+            10'000u,
+            (bio.mycorrhizal_density_bp + bio.earthworm_activity_bp) / 2u
+        );
+
+        const uint32_t oc_delta = std::max<uint32_t>(1u, sim_dt_s / 60u);
+        soil.organic_carbon_bp  = std::min<uint32_t>(10'000u, soil.organic_carbon_bp + oc_delta);
+
+        const uint32_t fixed_sub = static_cast<uint32_t>(bio.nitrogen_fixation_sub_accum) + sim_dt_s * 50u;
+        bio.nitrogen_fixation_sub_accum = static_cast<uint16_t>(fixed_sub % 10'000u);
+        soil.nitrogen_ppm = std::min<uint32_t>(260u, soil.nitrogen_ppm + (fixed_sub / 10'000u));
+        soil.is_legume_fixing_n = 1u;
+    } else if (bio.mulch_layer_present != 0u) {
+        bio.microbial_respiration_bp = std::min<uint32_t>(10'000u, bio.microbial_respiration_bp + 1u);
+        soil.organic_carbon_bp = std::min<uint32_t>(10'000u, soil.organic_carbon_bp + (sim_dt_s / 180u));
     }
 }
 

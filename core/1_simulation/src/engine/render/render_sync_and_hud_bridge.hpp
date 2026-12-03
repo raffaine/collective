@@ -70,7 +70,8 @@ public:
         const WorldStreamingSubsystem&   world,
         const ResidentAutonomySubsystem& autonomy,
         uint64_t                         tick_count,
-        uint32_t                         fog_engine_radius_m = 48u
+        uint32_t                         fog_engine_radius_m = 48u,
+        const std::array<domains::HydronicPipeSegment, domains::kMaxHydronicPipes>* hydronic_pipes = nullptr
     ) {
         const bool carrying = !autonomy.steward_equipped_tool_.tool_id.empty();
         float      act_code = 0.0f;
@@ -206,6 +207,30 @@ public:
             ferry.kind_state = glm::uvec4(static_cast<uint32_t>(render::RenderEntityKind::KNEELING_SHUTTLE_OR_FERRY), 9502u, 1u, 0u);
             ferry.extra_vec  = glm::vec4(1.40f, 0.75f, 2.20f, 1.0f);
             renderer_->PushRenderEntity(ferry);
+        }
+
+        if (hydronic_pipes != nullptr) {
+            for (const auto& pipe : *hydronic_pipes) {
+                if (pipe.active == 0u) {
+                    continue;
+                }
+                const float mx = 0.5f * static_cast<float>(pipe.start_x + pipe.end_x) + 0.5f;
+                const float my = 0.5f * static_cast<float>(pipe.start_y + pipe.end_y) + 0.5f;
+                const float mz = 0.5f * static_cast<float>(pipe.start_z + pipe.end_z) + 0.5f;
+                const float hx = std::max(0.18f, 0.5f * static_cast<float>(std::abs(pipe.end_x - pipe.start_x)));
+                const float hz = std::max(0.18f, 0.5f * static_cast<float>(std::abs(pipe.end_z - pipe.start_z)));
+                render::RenderEntityGpu pe{};
+                pe.pos_yaw    = glm::vec4(mx, my, mz, 0.0f);
+                pe.vel_anim   = glm::vec4(0.0f, anim_sec, 0.0f, static_cast<float>(pipe.flow_ml_s));
+                pe.kind_state = glm::uvec4(
+                    static_cast<uint32_t>(render::RenderEntityKind::HYDRONIC_PIPE_SEGMENT),
+                    static_cast<uint32_t>(pipe.pipe_uid & 0xFFFFFFFFULL),
+                    pipe.insulated,
+                    pipe.bypass_diverted
+                );
+                pe.extra_vec  = glm::vec4(hx, 0.14f, hz, static_cast<float>(pipe.transported_power_mw));
+                renderer_->PushRenderEntity(pe);
+            }
         }
 
         const uint32_t fog_r = std::min<uint32_t>(

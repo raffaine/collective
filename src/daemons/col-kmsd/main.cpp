@@ -248,10 +248,42 @@ int main(int argc, char* argv[]) {
                                 5U, 4U, parent_h, fork_h, haccp_mk, cold_mk, loto, pending_relay_frame)) {
                             has_pending_relay = true;
                         }
-                        std::cout << "[col-kmsd] FRANCHISE_DELTA_TRUST_GATED fork=" << fork_h << std::endl;
+                    std::cout << "[col-kmsd] FRANCHISE_DELTA_TRUST_GATED fork=" << fork_h << std::endl;
                         return std::string("ACK|COL-KMSD|FRANCHISE_DELTA");
                     }
                     return std::string("ERR|COL-KMSD|INVALID_FRANCHISE_DELTA");
+                }
+                if (frame.rfind(oasis::stack::ipc::kBeaconDemoteFramePrefix, 0U) == 0U) {
+                    uint8_t src_l = 0U, dst_l = 0U;
+                    uint64_t beacon_uid = 0ULL, hlc = 0ULL;
+                    uint32_t shred_us = 0U;
+                    uint16_t fiat_bp = 0U;
+                    if (oasis::stack::ipc::DecodeBeaconDemoteUdsFrame(
+                            frame, src_l, dst_l, beacon_uid, shred_us, fiat_bp, hlc) &&
+                        fiat_bp == 0U) {
+                        std::array<uint8_t, 32> eph_key{};
+                        eph_key.fill(0xA5U);
+                        const auto rec = collective::l5::ShredEphemeralKeyWithSla(eph_key, beacon_uid, hlc);
+                        if (oasis::stack::ipc::EncodeBeaconDemoteUdsFrame(
+                                5U, 6U, beacon_uid, rec.shred_latency_us, 0U, hlc, pending_relay_frame)) {
+                            has_pending_relay = true;
+                        }
+                        return rec.shred_sla_met ? std::string("ACK|COL-KMSD|BEACON_DEMOTED")
+                                                 : std::string("ERR|COL-KMSD|SHRED_SLA_EXCEEDED");
+                    }
+                    return std::string("ERR|COL-KMSD|INVALID_BEACON_DEMOTE");
+                }
+                if (frame.rfind(oasis::stack::ipc::kCanaryProofFramePrefix, 0U) == 0U) {
+                    uint8_t src_l = 0U, dst_l = 0U;
+                    uint64_t node_h = 0ULL, sim_ticks = 0ULL;
+                    uint32_t f_zero_bp = 0U, rec_bp = 0U;
+                    if (oasis::stack::ipc::DecodeCanaryProofUdsFrame(
+                            frame, src_l, dst_l, node_h, f_zero_bp, rec_bp, sim_ticks)) {
+                        return (f_zero_bp >= collective::l5::kZeroFitnessFloorBp)
+                            ? std::string("ACK|COL-KMSD|CANARY_VERIFIED")
+                            : std::string("ERR|COL-KMSD|CANARY_BELOW_FLOOR");
+                    }
+                    return std::string("ERR|COL-KMSD|INVALID_CANARY_PROOF");
                 }
                 pending_relay_frame = "UDS_HOP|L5_KMSD->L6_COMMONSD|GATE=R1_VERIFIED|" + std::string(frame);
                 has_pending_relay = true;

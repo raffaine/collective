@@ -1,3 +1,6 @@
+> [!WARNING]
+> **SUPERSEDED (V9.1)**: This early V1 draft is superseded by closed `@vocab: null` JSON-LD / SHACL schemas (`https://w3id.org/collective/v1/`), pure-integer SI QUDT metrology (`uJ`, `mW`, `cB`, `bp`, `mK`, `mg`), the `/api/l6/v1/*` Semantic Gateway contract in `col-gatewayd`, and [`L6_LENSES_AND_ASSETS_BACKLOG_V9.md`](file:///Users/raffaine/dev/collective/L6_LENSES_AND_ASSETS_BACKLOG_V9.md). Note in particular that L6 intents are validated exclusively at `/api/l6/v1/*` and signed with RFC 8032 Ed25519 after deterministic integer SI read-back.
+
 # Semantic Intent Architecture Spec (Layer 6)
 
 ## 1. The Expression of Sovereign Will

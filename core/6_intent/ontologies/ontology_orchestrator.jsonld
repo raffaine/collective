@@ -1,32 +1,41 @@
 {
   "@context": {
+    "@vocab": null,
+    "col": "https://w3id.org/collective/v1/",
     "mesh": "https://collective.network/ontology/v1/orchestrator/",
-    "schema": "https://schema.org/"
+    "schema": "https://schema.org/",
+    "xsd": "http://www.w3.org/2001/XMLSchema#"
   },
   "@graph": [
     {
       "@id": "mesh:BPMNProcess",
       "@type": "schema:Class",
       "schema:name": "BPMN Process",
-      "schema:description": "A formalized graph of tasks, gateways, and events defining exactly how an Intent is resolved."
+      "schema:description": "Formal Khronos 10 Hz BPMN 2.0 state machine executing in keyless col-execd with zero external network syscalls."
     },
     {
       "@id": "mesh:WorkflowTask",
       "@type": "schema:Class",
       "schema:name": "Workflow Task",
-      "schema:description": "A discrete unit of work within the Orchestrator, such as pinging Layer 5 for trust validation, or waiting for Layer 2 telemetry."
+      "schema:description": "Human-readable L4 stewardship task emitted downward to operators or upward via Strict Intent U-Turn."
     },
     {
       "@id": "mesh:ExclusiveGateway",
       "@type": "schema:Class",
       "schema:name": "Exclusive Gateway",
-      "schema:description": "A decision node in the workflow (XOR). e.g., 'If Exergy > 1000, route to Actuate; Else, route to Fail'."
+      "schema:description": "Deterministic integer gateway branching on integer SI invariants without ambiguity or polling."
     },
     {
       "@id": "mesh:JobQueue",
       "@type": "schema:Class",
       "schema:name": "Job Queue",
-      "schema:description": "The decentralized mempool where pending Intents wait to be picked up by an available BPMN runner."
+      "schema:description": "Bounded static priority scheduler enforcing P999 Safety > P980 Sanctuary > Compute-Follows-Heat."
+    },
+    {
+      "@id": "col:OntologyLifecycleRecord",
+      "@type": "schema:Class",
+      "schema:name": "Ontology Lifecycle Record",
+      "schema:description": "144-byte Khronos lifecycle metadata binding RFC 8785 canonical digest, @vocab: null closure, and Substrate Drift epochs."
     }
   ]
 }

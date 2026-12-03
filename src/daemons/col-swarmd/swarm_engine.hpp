@@ -517,6 +517,39 @@ inline void StepPeerClusterSwarm(
     return receipt;
 }
 
+// Wave A Round 1 (SS9-W1-005): Peer cluster Compute-Follows-Heat batch dispatch
+[[nodiscard]] inline bool DispatchComputeFollowsHeatPeerBatch(
+    SwarmState& swarm,
+    uint64_t    lease_uid,
+    uint32_t    hydronic_recovery_bp,
+    uint8_t     recovery_mode, // 0=air >=8000 bp, 1=BPHE >=8500 bp
+    uint64_t    exergy_budget_uj,
+    uint64_t    tick,
+    oasis::stack::SharedStackRuntime* target_node = nullptr
+) {
+    swarm.InitializeDefaultClusters();
+    const uint32_t min_eff = (recovery_mode == 0u) ? 8'000u : 8'500u;
+    if (lease_uid == 0ULL || hydronic_recovery_bp < min_eff || swarm.clusters.empty()) {
+        return false;
+    }
+    auto& target = swarm.clusters[static_cast<size_t>(lease_uid % swarm.clusters.size())];
+    ++target.tasks_claimed_count;
+    ++swarm.total_events_emitted;
+    if (target_node != nullptr) {
+        oasis::stack::L3MeshWeatherEvent ev{};
+        ev.event_id        = "sw_cfh:" + std::to_string(swarm.total_events_emitted);
+        ev.cluster_id      = target.cluster_id;
+        ev.cluster_title   = "Compute-Follows-Heat Peer Batch";
+        ev.event_category  = "COMPUTE_FOLLOWS_HEAT_DISPATCH";
+        ev.summary         = "CFH_BATCH_DISPATCH|lease=" + std::to_string(lease_uid) +
+                             "|rec_bp=" + std::to_string(hydronic_recovery_bp);
+        ev.exergy_delta_uj = exergy_budget_uj;
+        ev.tick            = tick;
+        target_node->PushMeshWeatherEvent(ev);
+    }
+    return true;
+}
+
 } // namespace oasis::swarm
 
 namespace oasis::daemons::swarmd {
@@ -532,4 +565,5 @@ using oasis::swarm::StepPeerClusterSwarm;
 using oasis::swarm::VerifyClaimHandleForTask;
 using oasis::swarm::GossipThermodynamicProof;
 using oasis::swarm::RouteTier3HardBlockOffload;
+using oasis::swarm::DispatchComputeFollowsHeatPeerBatch;
 } // namespace oasis::stack

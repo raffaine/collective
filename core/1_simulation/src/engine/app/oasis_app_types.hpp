@@ -354,6 +354,7 @@ inline void CopyAsciiBounded(char* dst, size_t cap, std::string_view src) noexce
         case STRATA_UTILITY_CONDUIT_TRENCH: return "Buried Utility Conduit Trench";
         case MAT_SURFACE_LAWN_OR_FLOOR:     return "Turf Lawn / Interior Finished Slab";
         case MAT_TILLED_GARDEN_SOIL:        return "Amended Raised-Bed Garden Loam";
+        case MAT_COVER_CROP_CLOVER_RYE:     return "Clover/Rye Soil Cover Crop";
         case MAT_CONCRETE_PAVEMENT:         return "Broomed Concrete Paving";
         case MAT_ASPHALT_ROAD:
         case MAT_ROAD_CENTERLINE:           return "Asphalt Cul-de-Sac Roadway";
@@ -373,6 +374,7 @@ inline void CopyAsciiBounded(char* dst, size_t cap, std::string_view src) noexce
            mat == MAT_INSULATED_TIMBER_DOOR ||
            mat == MAT_GARAGE_SECTIONAL_DOOR ||
            mat == MAT_ROOF_ACCESS_LADDER ||
+           mat == MAT_COVER_CROP_CLOVER_RYE ||
            mat == 23u ||  // Bed mattress
            mat == 120u || // Office desk chair space
            mat == kVoxelMatWheelbarrow ||

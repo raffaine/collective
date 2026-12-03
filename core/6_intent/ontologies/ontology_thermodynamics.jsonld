@@ -1,38 +1,49 @@
 {
   "@context": {
+    "@vocab": null,
+    "col": "https://w3id.org/collective/v1/",
     "mesh": "https://collective.network/ontology/v1/thermodynamics/",
     "schema": "https://schema.org/",
     "qudt": "http://qudt.org/schema/qudt/",
-    "unit": "http://qudt.org/vocab/unit/"
+    "unit": "http://qudt.org/vocab/unit/",
+    "xsd": "http://www.w3.org/2001/XMLSchema#"
   },
   "@graph": [
     {
       "@id": "mesh:Exergy",
       "@type": "schema:Class",
       "schema:name": "Exergy",
-      "schema:description": "The maximum useful work possible during a process that brings the system into equilibrium with a heat reservoir. The ultimate anti-cheat currency of the Node."
+      "schema:description": "Maximum useful thermodynamic work potential tracked in integer micro-Joules (1 MJ = 1000000000000 uJ)."
     },
     {
       "@id": "mesh:joulesSurplus",
       "@type": "schema:Property",
       "schema:domainIncludes": "mesh:Node",
-      "schema:rangeIncludes": "schema:Number",
-      "qudt:hasUnit": "unit:J",
-      "schema:description": "The absolute positive energy generation (e.g., from Solar) minus immediate load."
+      "schema:rangeIncludes": "xsd:integer",
+      "qudt:hasUnit": "unit:MicroJ",
+      "schema:description": "Integer micro-Joules (uJ) of net surplus energy generated minus node and hydronic demand."
     },
     {
       "@id": "mesh:ThermalMass",
       "@type": "schema:Class",
       "schema:name": "Thermal Mass",
-      "schema:description": "A material's resistance to fluctuations in temperature, dictating passive architectural exergy (Scenario Xi)."
+      "schema:description": "Stratified thermal water vessel and building envelope buffer operating in integer millikelvin (mK)."
     },
     {
       "@id": "mesh:specificHeatCapacity",
       "@type": "schema:Property",
       "schema:domainIncludes": "mesh:Material",
-      "schema:rangeIncludes": "schema:Number",
+      "schema:rangeIncludes": "xsd:integer",
       "qudt:hasUnit": "unit:J-PER-KG-K",
-      "schema:description": "Joules required to raise 1kg of the material by 1 Kelvin."
+      "schema:description": "Integer Joules required to raise 1 kg of the material by 1 Kelvin."
+    },
+    {
+      "@id": "col:hydronicRecoveryBp",
+      "@type": "schema:Property",
+      "schema:domainIncludes": "mesh:ThermalMass",
+      "schema:rangeIncludes": "xsd:integer",
+      "qudt:hasUnit": "unit:BasisPoint",
+      "schema:description": "Hydronic server waste-heat capture ratio in integer bp (8000 bp air-ducted floor, 8500 bp BPHE floor, TMV <= 321150 mK)."
     }
   ]
 }

@@ -269,6 +269,71 @@ class TestSddCompilerGate0AndModeK(unittest.TestCase):
             )
             self.assertNotEqual(res_bad_blocks.returncode, 0)
 
+    def test_wave_a1_forge_studio_shacl_bpmn_fog_and_ontologies(self):
+        """Wave A1 (L6A-W1-001/002): Verify Forge Studio, SHACL, BPMN, Fog Zero manifest, and 10 clean ontologies."""
+        import re
+        import xml.etree.ElementTree as ET
+
+        forge_js = ROOT / "core/1_simulation/src/web/components/col_forge_studio.js"
+        forge_html = ROOT / "core/1_simulation/src/web/companion/forge.html"
+        self.assertTrue(forge_js.is_file())
+        self.assertTrue(forge_html.is_file())
+        for p in (forge_js, forge_html):
+            txt = p.read_text(encoding="utf-8")
+            self.assertNotIn("<progress", txt.lower())
+        self.assertIn("/api/l6/v1/domain/forge/", forge_js.read_text(encoding="utf-8"))
+        self.assertIn("col-forge-studio", forge_html.read_text(encoding="utf-8"))
+
+        fog_zero = ROOT / "core/1_simulation/data/fog/fog_manifest_zero.json"
+        self.assertTrue(fog_zero.is_file())
+        fog_doc = json.loads(fog_zero.read_text(encoding="utf-8"))
+        self.assertEqual(fog_doc.get("quality_flag"), 1)
+        self.assertTrue(isinstance(fog_doc.get("domains"), list) and len(fog_doc["domains"]) >= 1)
+
+        for shacl_name in ("shacl_oasis_beacon.jsonld", "shacl_zero_lifecycle.jsonld"):
+            sp = ROOT / "core/6_intent/shacl" / shacl_name
+            self.assertTrue(sp.is_file(), f"Missing {sp}")
+            sdoc = json.loads(sp.read_text(encoding="utf-8"))
+            self.assertIn("@vocab", sdoc.get("@context", {}))
+            self.assertIsNone(sdoc["@context"]["@vocab"])
+            self.assertTrue(sdoc.get("sh:closed") is True)
+
+        for wf_name in (
+            "wf_zero_node_genesis.bpmn",
+            "wf_zero_node_evolution.bpmn",
+            "wf_zero_node_decommission.bpmn",
+            "wf_zero_ontology_lifecycle.bpmn",
+        ):
+            wp = ROOT / "core/4_orchestrator/workflows" / wf_name
+            self.assertTrue(wp.is_file(), f"Missing {wp}")
+            root = ET.fromstring(wp.read_text(encoding="utf-8"))
+            self.assertTrue(any(el.tag.endswith("process") for el in root.iter()))
+
+        ont_dir = ROOT / "core/6_intent/ontologies"
+        ont_files = sorted(ont_dir.glob("*.jsonld"))
+        self.assertEqual(len(ont_files), 10)
+
+        def assert_no_floats(obj, src_name):
+            if isinstance(obj, float):
+                self.fail(f"Float literal {obj} in {src_name}")
+            elif isinstance(obj, dict):
+                for v in obj.values():
+                    assert_no_floats(v, src_name)
+            elif isinstance(obj, list):
+                for v in obj:
+                    assert_no_floats(v, src_name)
+            elif isinstance(obj, str):
+                cleaned = re.sub(r"(?:BPMN\s+2\.0|RDFC-1\.0|https?://\S+)", "", obj)
+                self.assertIsNone(re.search(r"(?<![A-Za-z0-9_.])-?\d+\.\d+\b", cleaned), f"Decimal string in {src_name}: {obj}")
+
+        for op in ont_files:
+            odoc = json.loads(op.read_text(encoding="utf-8"))
+            ctx = odoc.get("@context", {})
+            self.assertIsInstance(ctx, dict, f"Expected @context dict with @vocab:null in {op.name}")
+            self.assertIn("@vocab", ctx)
+            self.assertIsNone(ctx["@vocab"])
+            assert_no_floats(odoc, op.name)
+
 
 if __name__ == "__main__":
     unittest.main()

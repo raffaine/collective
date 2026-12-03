@@ -1,0 +1,51 @@
+{
+  "@context": {
+    "@vocab": null,
+    "col": "https://w3id.org/collective/v1/",
+    "sh": "http://www.w3.org/ns/shacl#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "qudt": "http://qudt.org/schema/qudt/"
+  },
+  "@id": "col:shape.oasis_beacon.v1",
+  "@type": "sh:NodeShape",
+  "sh:targetClass": "col:NodeGenesisIntent",
+  "sh:closed": true,
+  "sh:ignoredProperties": ["@context", "@type", "@id", "identifier"],
+  "sh:property": [
+    {
+      "sh:path": "issuerDid",
+      "sh:datatype": "xsd:string",
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "sh:path": "fiatGovernanceWeightMintedBp",
+      "sh:datatype": "xsd:integer",
+      "sh:minInclusive": 0,
+      "sh:maxInclusive": 0,
+      "sh:minCount": 1,
+      "qudt:unit": "bp"
+    },
+    {
+      "sh:path": "ephemeralKeyShredLatencyUs",
+      "sh:datatype": "xsd:integer",
+      "sh:minInclusive": 1,
+      "sh:maxInclusive": 100000,
+      "qudt:unit": "us"
+    },
+    {
+      "sh:path": "statelessProxyRamBudgetMiB",
+      "sh:datatype": "xsd:integer",
+      "sh:minInclusive": 1,
+      "sh:maxInclusive": 64,
+      "qudt:unit": "MiB"
+    },
+    {
+      "sh:path": "qualityFlags",
+      "sh:datatype": "xsd:integer",
+      "sh:minInclusive": 1,
+      "sh:maxInclusive": 1,
+      "sh:minCount": 1
+    }
+  ]
+}

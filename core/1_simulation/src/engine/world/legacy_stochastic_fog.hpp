@@ -2,8 +2,10 @@
 
 #include <algorithm>
 #include <array>
+#include <charconv>
 #include <cstddef>
 #include <cstdint>
+#include <string_view>
 #include <type_traits>
 
 #include "../../uhai/sim_l2_l3_contract.hpp"
@@ -101,6 +103,121 @@ static_assert(sizeof(ChunkSovereigntyCell) == 16u);
 static_assert(alignof(ChunkSovereigntyCell) == 8u);
 static_assert(std::is_trivially_copyable_v<ChunkSovereigntyCell>);
 
+struct alignas(8) LegacyFogDomainManifest {
+    std::array<LegacyFogDomainPrior, kNumLegacyFogDomains> priors{};
+    uint32_t manifest_version{1u};
+    uint8_t  quality_flag{oasis::uhai::QualityFlags::QUALITY_SIMULATED};
+    uint8_t  loaded_domain_count{0u};
+    uint8_t  pad_[2]{0u, 0u};
+};
+static_assert(sizeof(LegacyFogDomainManifest) == 264u);
+static_assert(alignof(LegacyFogDomainManifest) == 8u);
+static_assert(std::is_trivially_copyable_v<LegacyFogDomainManifest>);
+
+[[nodiscard]] inline bool ParseJsonUintField(
+    std::string_view obj_slice,
+    std::string_view key,
+    uint32_t&        out_val
+) noexcept {
+    size_t pos = 0u;
+    while (pos < obj_slice.size()) {
+        const size_t kpos = obj_slice.find(key, pos);
+        if (kpos == std::string_view::npos) {
+            return false;
+        }
+        const bool quote_ok = (kpos > 0u && obj_slice[kpos - 1u] == '"' &&
+                               kpos + key.size() < obj_slice.size() && obj_slice[kpos + key.size()] == '"');
+        if (!quote_ok) {
+            pos = kpos + key.size();
+            continue;
+        }
+        size_t colon = obj_slice.find(':', kpos + key.size() + 1u);
+        if (colon == std::string_view::npos) {
+            return false;
+        }
+        ++colon;
+        while (colon < obj_slice.size() &&
+               (obj_slice[colon] == ' ' || obj_slice[colon] == '\t' ||
+                obj_slice[colon] == '\n' || obj_slice[colon] == '\r')) {
+            ++colon;
+        }
+        uint32_t val = 0u;
+        const auto fc = std::from_chars(obj_slice.data() + colon, obj_slice.data() + obj_slice.size(), val);
+        if (fc.ec != std::errc{}) {
+            return false;
+        }
+        // Reject floating-point decimals or scientific notation
+        if (fc.ptr < obj_slice.data() + obj_slice.size() && (*fc.ptr == '.' || *fc.ptr == 'e' || *fc.ptr == 'E')) {
+            return false;
+        }
+        out_val = val;
+        return true;
+    }
+    return false;
+}
+
+[[nodiscard]] inline bool ParseLegacyFogDomainManifestJson(
+    std::string_view         json,
+    LegacyFogDomainManifest& out
+) noexcept {
+    out = LegacyFogDomainManifest{};
+    uint32_t qf = static_cast<uint32_t>(oasis::uhai::QualityFlags::QUALITY_SIMULATED);
+    if (ParseJsonUintField(json, "quality_flag", qf)) {
+        out.quality_flag = static_cast<uint8_t>(qf & 0xffu);
+    }
+    if (out.quality_flag != oasis::uhai::QualityFlags::QUALITY_SIMULATED) {
+        return false;
+    }
+    uint32_t ver = 1u;
+    if (ParseJsonUintField(json, "manifest_version", ver)) {
+        out.manifest_version = ver;
+    }
+
+    const size_t domains_pos = json.find("\"domains\"");
+    if (domains_pos == std::string_view::npos) {
+        return false;
+    }
+    const size_t arr_open = json.find('[', domains_pos);
+    if (arr_open == std::string_view::npos) {
+        return false;
+    }
+
+    size_t cursor = arr_open + 1u;
+    uint8_t loaded = 0u;
+    while (cursor < json.size()) {
+        const size_t obj_start = json.find('{', cursor);
+        const size_t arr_close = json.find(']', cursor);
+        if (obj_start == std::string_view::npos || (arr_close != std::string_view::npos && arr_close < obj_start)) {
+            break;
+        }
+        const size_t obj_end = json.find('}', obj_start + 1u);
+        if (obj_end == std::string_view::npos) {
+            return false;
+        }
+        const std::string_view obj = json.substr(obj_start, (obj_end - obj_start) + 1u);
+        uint32_t dom_id = 0u;
+        if (!ParseJsonUintField(obj, "domain_id", dom_id) || dom_id >= kNumLegacyFogDomains) {
+            cursor = obj_end + 1u;
+            continue;
+        }
+        LegacyFogDomainPrior prior{};
+        prior.domain_id = static_cast<uint8_t>(dom_id);
+        uint32_t tmp = 0u;
+        if (ParseJsonUintField(obj, "base_hazard_rate_bp", tmp))     prior.base_hazard_rate_bp     = tmp;
+        if (ParseJsonUintField(obj, "irreducible_floor_bp", tmp))    prior.irreducible_floor_bp    = tmp;
+        if (ParseJsonUintField(obj, "max_sovereign_relief_bp", tmp)) prior.max_sovereign_relief_bp = tmp;
+        if (ParseJsonUintField(obj, "variance_bp", tmp))             prior.variance_bp             = tmp;
+        if (ParseJsonUintField(obj, "fog_pull_threshold_bp", tmp))   prior.fog_pull_threshold_bp   = tmp;
+        if (ParseJsonUintField(obj, "sovereign_threshold_bp", tmp))  prior.sovereign_threshold_bp  = tmp;
+        if (ParseJsonUintField(obj, "enabled", tmp))                 prior.enabled                 = (tmp != 0u) ? 1u : 0u;
+        out.priors[dom_id] = prior;
+        ++loaded;
+        cursor = obj_end + 1u;
+    }
+    out.loaded_domain_count = loaded;
+    return loaded > 0u;
+}
+
 class alignas(8) LegacyStochasticFogEngine {
 public:
     void Initialize(uint64_t seed = 0x4F41534953464F47ULL) noexcept {
@@ -141,6 +258,49 @@ public:
         RecomputeDomain(idx);
         RecomputeAggregateMetrics();
         return true;
+    }
+
+    bool ApplyDomainManifest(const LegacyFogDomainManifest& manifest) noexcept {
+        if (manifest.quality_flag != oasis::uhai::QualityFlags::QUALITY_SIMULATED ||
+            manifest.loaded_domain_count == 0u) {
+            return false;
+        }
+        bool any_applied = false;
+        for (size_t i = 0u; i < kNumLegacyFogDomains; ++i) {
+            const auto& p = manifest.priors[i];
+            if (p.domain_id == i && p.base_hazard_rate_bp > 0u) {
+                priors_[i] = p;
+                RecomputeDomain(i);
+                any_applied = true;
+            }
+        }
+        if (any_applied) {
+            RecomputeAggregateMetrics();
+        }
+        return any_applied;
+    }
+
+    void UpdateDigitalCustodySovereignty(
+        uint32_t reclaimed_racks,
+        uint32_t scrubbed_storage_bays,
+        uint32_t sim_l2_probes,
+        uint32_t physical_media_carried_kb,
+        uint32_t steward_skill_bp
+    ) noexcept {
+        const uint32_t media_units = std::min<uint32_t>(4u, physical_media_carried_kb / 256u);
+        const uint32_t voxel_equiv = reclaimed_racks * 2u + scrubbed_storage_bays * 2u + media_units;
+        (void)UpdateDomainSovereignty(
+            LegacyFogDomain::COMPUTE_DATA,
+            voxel_equiv,
+            sim_l2_probes,
+            steward_skill_bp
+        );
+        (void)UpdateDomainSovereignty(
+            LegacyFogDomain::THERMAL_HYDRONICS,
+            reclaimed_racks * 3u + media_units,
+            sim_l2_probes,
+            steward_skill_bp
+        );
     }
 
     bool IngestDesShockImpulse(const oasis::uhai::L7DesFogShockImpulse& impulse) noexcept {

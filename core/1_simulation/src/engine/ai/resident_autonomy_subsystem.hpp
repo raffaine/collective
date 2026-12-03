@@ -1049,6 +1049,7 @@ public:
             ++roster_->free_discretionary_ticks;
         }
 
+        plant.SetDayHourHint(clock.CurrentCalendar().hour);
         plant.StepThermalComputePlantLoop(sim_dt_ms);
 
         const bool skip_peripheral_hen_step =
@@ -2862,6 +2863,71 @@ private:
                 }
                 inner_thought_ = "Excavated " + ex.strata_label + " into the wheelbarrow.";
             }
+            return;
+        }
+
+        if (aff_id == "aff.forge_substrate_adapter") {
+            (void)plant.MutableHydronicNetwork().InstallSubstrateAdapter(0x7001ULL);
+            steward_inventory_.AddItem("item.substrate_cooling_adapter", 1u);
+            GrantStewardSkillXpBp(250u);
+            inner_thought_ = "Machined and clamped the thermal substrate adapter onto the hydronic exchange loop.";
+            return;
+        }
+
+        if (aff_id == "aff.scrub_storage_bay_dust") {
+            (void)plant.MutableHydronicNetwork().ScrubStorageBay(0x7004ULL, 2u);
+            const uint32_t media_kb =
+                steward_inventory_.CountItem("item.portable_storage_drive") * 512u +
+                steward_inventory_.CountItem("item.offline_media_archive") * 256u;
+            plant.MutableLegacyFog().UpdateDigitalCustodySovereignty(
+                1u,
+                plant.HydronicNetwork().ScrubbedStorageBayCount(),
+                plant.SimL2().AttachedSensorCount(),
+                media_kb,
+                steward_skill_xp_bp_
+            );
+            GrantStewardSkillXpBp(150u);
+            inner_thought_ = "Cleared dust buildup from the storage bay filters and verified mirror copy integrity.";
+            return;
+        }
+
+        if (aff_id == "aff.pack_portable_media") {
+            steward_inventory_.AddItem("item.portable_storage_drive", 1u);
+            const uint32_t media_kb =
+                steward_inventory_.CountItem("item.portable_storage_drive") * 512u +
+                steward_inventory_.CountItem("item.offline_media_archive") * 256u;
+            plant.MutableLegacyFog().UpdateDigitalCustodySovereignty(
+                1u,
+                plant.HydronicNetwork().ScrubbedStorageBayCount(),
+                plant.SimL2().AttachedSensorCount(),
+                media_kb,
+                steward_skill_xp_bp_
+            );
+            GrantStewardSkillXpBp(150u);
+            inner_thought_ = "Packed a verified 512 KB offline portable storage drive for peer sneakernet handoff.";
+            return;
+        }
+
+        if (aff_id == "aff.seed_cover_crop") {
+            if (target.is_alive()) {
+                if (target.has<SoilBiologyRegisters>()) {
+                    auto& bio                   = target.get_mut<SoilBiologyRegisters>();
+                    bio.cover_crop_seeded       = 1u;
+                    bio.cover_crop_species_code = 1u;
+                    bio.mulch_layer_present     = 1u;
+                }
+                if (target.has<SoilCellRegisters>()) {
+                    auto& soil              = target.get_mut<SoilCellRegisters>();
+                    soil.crop_planted       = 1u;
+                    soil.is_legume_fixing_n = 1u;
+                }
+                if (world.MutableGrid().SetVoxel(active_task_.target_x, 1, active_task_.target_z, MAT_COVER_CROP_CLOVER_RYE) &&
+                    renderer != nullptr) {
+                    renderer->SyncWorldChunkFromGrid(world.Grid(), 1u);
+                }
+            }
+            GrantStewardSkillXpBp(150u);
+            inner_thought_ = "Broadcast crimson clover and winter rye cover seed across the bare loam horizon.";
             return;
         }
 

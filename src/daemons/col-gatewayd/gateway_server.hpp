@@ -65,6 +65,14 @@
 #include "../../../src/stack/v51_observation_ingestor.hpp"
 #endif
 
+#if __has_include("uds_ipc_transport.hpp")
+#include "uds_ipc_transport.hpp"
+#elif __has_include("../../stack/uds_ipc_transport.hpp")
+#include "../../stack/uds_ipc_transport.hpp"
+#else
+#include "../../../src/stack/uds_ipc_transport.hpp"
+#endif
+
 #if __has_include("stack/shared_stack_runtime.hpp")
 #include "stack/shared_stack_runtime.hpp"
 #elif __has_include("../../stack/shared_stack_runtime.hpp")
@@ -1781,7 +1789,9 @@ public:
         // 2b. SS-EP10-001: RFC 8032 Ed25519 Capability Token Verification on Layer 6 Routes
         {
             const std::string lens_route = ExtractL6LensName(request.path);
+            const bool is_forge_route = (request.path.rfind("/api/l6/v1/domain/forge", 0) == 0);
             const bool is_l6_route = (!lens_route.empty() ||
+                                      is_forge_route ||
                                       request.path == "/api/l6/v1/intent" ||
                                       request.path == "/api/l6/v1/readback" ||
                                       request.path == "/api/l6/v1/franchises" ||
@@ -1798,7 +1808,9 @@ public:
                     }
                     std::string required_lens = lens_route;
                     if (required_lens.empty()) {
-                        if (request.path == "/api/l6/v1/franchises") {
+                        if (is_forge_route) {
+                            required_lens = "forge";
+                        } else if (request.path == "/api/l6/v1/franchises") {
                             required_lens = "franchises";
                         } else if (request.path == "/api/l6/v1/ontology/schema") {
                             required_lens = ExtractQueryParam(request.query, "domain", "forge");
@@ -1830,6 +1842,10 @@ public:
             const std::string lens = ExtractL6LensName(request.path);
             if (!lens.empty()) {
                 return HandleL6LensGet(lens);
+            } else if (request.path == "/api/l6/v1/domain/forge/status") {
+                return HandleForgeStatusGet();
+            } else if (request.path == "/api/l6/v1/domain/forge/schema") {
+                return HandleL6OntologySchemaGet("forge");
             } else if (request.path == "/api/l6/v1/ontology/schema") {
                 const std::string q_domain = ExtractQueryParam(request.query, "domain", "forge");
                 return HandleL6OntologySchemaGet(q_domain);
@@ -1882,6 +1898,9 @@ public:
                 return HttpResponse::Json(200, stack_runtime_.SerializeLegacyBankJson());
             } else if (request.path == "/" || request.path == "/index.html" ||
                        request.path.rfind("/companion", 0) == 0 ||
+                       request.path.rfind("/components", 0) == 0 ||
+                       request.path.rfind("/css", 0) == 0 ||
+                       request.path.rfind("/js", 0) == 0 ||
                        request.path.rfind("/static", 0) == 0) {
                 return HandleStaticFiles(request.path);
             }
@@ -1893,6 +1912,14 @@ public:
             const std::string lens = ExtractL6LensName(request.path);
             if (!lens.empty()) {
                 return HandleL6Intent(request, lens);
+            } else if (request.path == "/api/l6/v1/domain/forge/genesis") {
+                return HandleForgeGenesisPost(request);
+            } else if (request.path == "/api/l6/v1/domain/forge/beacon/demote") {
+                return HandleForgeBeaconDemotePost(request);
+            } else if (request.path == "/api/l6/v1/domain/forge/ontology") {
+                return HandleForgeOntologyPost(request);
+            } else if (request.path == "/api/l6/v1/domain/forge/detox") {
+                return HandleForgeDetoxPost(request);
             } else if (request.path == "/api/l6/v1/intent") {
                 return HandleUnifiedL6Intent(request);
             } else if (request.path == "/api/l6/v1/readback") {
@@ -2856,7 +2883,7 @@ private:
             << "        \"defaultValue\": " << prop1_def << ",\n"
             << "        \"minCount\": 1\n"
             << "      },\n"
-            << "      {\n"
+                    << "      {\n"
             << "        \"path\": \"enveloping_acoustic_ceiling_cb\",\n"
             << "        \"name\": \"Acoustic Lease Ceiling\",\n"
             << "        \"datatype\": \"integer\",\n"
@@ -2866,7 +2893,25 @@ private:
             << "        \"maxInclusive\": 550,\n"
             << "        \"defaultValue\": 380,\n"
             << "        \"minCount\": 1\n"
-            << "      }\n"
+            << "      }";
+        const auto dyn_props = dynamic_ontology_store_.GetProperties(domain);
+        for (const auto& dp : dyn_props) {
+            oss << ",\n"
+                << "      {\n"
+                << "        \"path\": \"" << oasis::stack::json_util::Escape(dp.path) << "\",\n"
+                << "        \"name\": \"" << oasis::stack::json_util::Escape(dp.name.empty() ? dp.path : dp.name) << "\",\n"
+                << "        \"datatype\": \"" << oasis::stack::json_util::Escape(dp.datatype.empty() ? "integer" : dp.datatype) << "\",\n"
+                << "        \"qudt:unit\": \"" << oasis::stack::json_util::Escape(dp.unit) << "\",\n"
+                << "        \"unitLabel\": \"" << oasis::stack::json_util::Escape(dp.unit) << "\",\n";
+            if (dp.has_bounds) {
+                oss << "        \"minInclusive\": " << dp.min_inclusive << ",\n"
+                    << "        \"maxInclusive\": " << dp.max_inclusive << ",\n";
+            }
+            oss << "        \"defaultValue\": " << dp.default_value << ",\n"
+                << "        \"minCount\": 1\n"
+                << "      }";
+        }
+        oss << "\n"
             << "    ]\n"
             << "  },\n"
             << "  \"l4Tasks\": [\n"
@@ -2881,13 +2926,240 @@ private:
             << "  \"l5Governance\": {\n"
             << "    \"formula\": \"V_i(t) = 10000 + R_i(t)\",\n"
             << "    \"pendingYields\": " << pending_yields_.size() << ",\n"
-            << "    \"submittedIntents\": " << submitted_intents_.size() << "\n"
+            << "    \"submittedIntents\": " << submitted_intents_.size() << ",\n"
+            << "    \"dynamicPropertyCount\": " << dyn_props.size() << "\n"
             << "  },\n"
             << "  \"l3Telemetry\": {\n"
             << "    \"simL2SeamQuality\": \"0x01\",\n"
             << "    \"totalExergyAccountedUj\": " << stack_runtime_.GetLedger().total_exergy_accounted_uj << ",\n"
             << "    \"intentUturn\": \"L6 -> L5 -> L4 -> L3 -> SimL2\"\n"
             << "  }\n"
+            << "}\n";
+        return HttpResponse::Json(200, oss.str());
+    }
+
+    HttpResponse HandleForgeStatusGet() const {
+        oasis::commons::OntologyLifecycleRecordV50 rec{};
+        const bool has_lifecycle = dynamic_ontology_store_.TryGetLifecycle("forge", rec);
+        const uint32_t khronos_phase = has_lifecycle ? rec.khronos_phase : 5u;
+        const size_t dyn_count = dynamic_ontology_store_.TotalPropertyCount();
+
+        std::ostringstream oss;
+        oss << "{\n"
+            << "  \"ok\": true,\n"
+            << "  \"domain\": \"forge\",\n"
+            << "  \"khronos_phase\": " << khronos_phase << ",\n"
+            << "  \"hydronic_recovery_bp\": 8500,\n"
+            << "  \"beacon_demoted\": " << (forge_beacon_demoted_ ? "true" : "false") << ",\n"
+            << "  \"beacon_shred_us\": " << forge_beacon_shred_us_ << ",\n"
+            << "  \"storage_vault\": {\n"
+            << "    \"rs_k\": 3,\n"
+            << "    \"rs_n\": 5,\n"
+            << "    \"vlan40_blind_shards\": true,\n"
+            << "    \"paas_enabled\": true,\n"
+            << "    \"phi_t\": 0\n"
+            << "  },\n"
+            << "  \"compute_follows_heat\": {\n"
+            << "    \"priority_999_override\": true,\n"
+            << "    \"priority_980_curfew_cb\": 380,\n"
+            << "    \"priority_980_latch_cb\": 300,\n"
+            << "    \"air_min_bp\": 8000,\n"
+            << "    \"bphe_min_bp\": 8500\n"
+            << "  },\n"
+            << "  \"detox\": {\n"
+            << "    \"accepted\": " << (forge_last_detox_accepted_ != 0u ? "true" : "false") << ",\n"
+            << "    \"reason\": \"" << oasis::stack::json_util::Escape(forge_last_detox_reason_) << "\"\n"
+            << "  },\n"
+            << "  \"f_zero_bp\": 8200,\n"
+            << "  \"fiat_governance_weight_minted_bp\": 0,\n"
+            << "  \"dynamic_property_count\": " << dyn_count << ",\n"
+            << "  \"l4_tasks\": [\n"
+            << "    {\n"
+            << "      \"taskId\": \"l4.forge.cfh_batch\",\n"
+            << "      \"title\": \"Schedule Compute-Follows-Heat Window (<= 380 cB / >= 8500 bp BPHE)\",\n"
+            << "      \"priorityTier\": 980,\n"
+            << "      \"status\": \"READY\"\n"
+            << "    },\n"
+            << "    {\n"
+            << "      \"taskId\": \"l4.forge.scrub_media\",\n"
+            << "      \"title\": \"Run RS(3,5) Bay Scrub & Portable Media Archival Verification\",\n"
+            << "      \"priorityTier\": 500,\n"
+            << "      \"status\": \"READY\"\n"
+            << "    }\n"
+            << "  ],\n"
+            << "  \"l5_governance\": {\n"
+            << "    \"formula\": \"V_i(t) = 10000 + R_i(t)\",\n"
+            << "    \"cohort_scale_law\": \"N_s > R + 2\",\n"
+            << "    \"pending_yields\": " << pending_yields_.size() << ",\n"
+            << "    \"submitted_intents\": " << submitted_intents_.size() << "\n"
+            << "  }\n"
+            << "}\n";
+        return HttpResponse::Json(200, oss.str());
+    }
+
+    HttpResponse HandleForgeGenesisPost(const HttpRequest& request) {
+        std::string intent_id = oasis::stack::json_util::ExtractString(request.body, "intentId");
+        if (intent_id.empty()) {
+            intent_id = oasis::stack::json_util::ExtractString(request.body, "identifier");
+        }
+        if (intent_id.empty()) {
+            intent_id = "genesis_" + std::to_string(submitted_intents_.size() + 1U);
+        }
+        const uint64_t now_ms = 1728750000000ULL + submitted_intents_.size() * 1000ULL;
+        const auto compiled = semantic_compiler_.CompileDraft(intent_id, request.body, now_ms);
+        if (!compiled.valid) {
+            return HttpResponse::Json(
+                400,
+                "{\n  \"ok\": false,\n  \"error\": \"" +
+                    oasis::stack::json_util::Escape(compiled.validation_error) +
+                    "\",\n  \"fiat_governance_weight_minted_bp\": 0\n}\n");
+        }
+        (void)RecordL6IntentSubmission(request.body);
+        std::ostringstream oss;
+        oss << "{\n"
+            << "  \"ok\": true,\n"
+            << "  \"intent_id\": \"" << oasis::stack::json_util::Escape(compiled.intent_id) << "\",\n"
+            << "  \"type\": \"" << oasis::stack::json_util::Escape(compiled.type) << "\",\n"
+            << "  \"actor_did\": \"" << oasis::stack::json_util::Escape(compiled.actor_did) << "\",\n"
+            << "  \"node_id\": \"" << oasis::stack::json_util::Escape(compiled.resource_type) << "\",\n"
+            << "  \"fiat_governance_weight_minted_bp\": 0,\n"
+            << "  \"readback\": \"" << oasis::stack::json_util::Escape(compiled.plain_language_readback) << "\"\n"
+            << "}\n";
+        return HttpResponse::Json(200, oss.str());
+    }
+
+    HttpResponse HandleForgeBeaconDemotePost(const HttpRequest& request) {
+        const uint64_t beacon_uid = oasis::stack::json_util::ExtractUint64(request.body, "beacon_uid", 9001ULL);
+        std::array<uint8_t, 32> ephemeral_key{};
+        ephemeral_key.fill(0xA5u);
+        const auto receipt = oasis::daemons::kmsd::ShredEphemeralKeyWithSla(
+            ephemeral_key, beacon_uid, 1728750000000ULL);
+        std::string uds_frame{};
+        (void)oasis::stack::ipc::EncodeBeaconDemoteUdsFrame(
+            6u, 5u, beacon_uid, receipt.shred_latency_us, 0u, 1728750000000ULL, uds_frame);
+        forge_beacon_demoted_ = (receipt.key_wipe_verified != 0u);
+        forge_beacon_shred_us_ = static_cast<uint64_t>(receipt.shred_latency_us);
+
+        std::ostringstream oss;
+        oss << "{\n"
+            << "  \"ok\": true,\n"
+            << "  \"beacon_uid\": " << beacon_uid << ",\n"
+            << "  \"ephemeral_key_zeroed\": " << (receipt.key_wipe_verified != 0u ? "true" : "false") << ",\n"
+            << "  \"shred_sla_met\": " << (receipt.shred_sla_met != 0u ? "true" : "false") << ",\n"
+            << "  \"duration_us\": " << receipt.shred_latency_us << ",\n"
+            << "  \"fiat_governance_weight_minted_bp\": 0,\n"
+            << "  \"uds_frame\": \"" << oasis::stack::json_util::Escape(uds_frame) << "\"\n"
+            << "}\n";
+        return HttpResponse::Json(200, oss.str());
+    }
+
+    HttpResponse HandleForgeOntologyPost(const HttpRequest& request) {
+        if (!oasis::commons::HasVocabNullConstraint(request.body)) {
+            return HttpResponse::Json(
+                400,
+                "{\n  \"ok\": false,\n  \"error\": \"VOCAB_NULL_REQUIRED\",\n  \"vocab_null_enforced\": false\n}\n");
+        }
+        std::string canonical_json{};
+        if (!oasis::commons::TryCanonicalizeJsonRfc8785(request.body, canonical_json)) {
+            return HttpResponse::Json(
+                400,
+                "{\n  \"ok\": false,\n  \"error\": \"RFC8785_INTEGER_JSON_REQUIRED\"\n}\n");
+        }
+        const std::string digest_hex = oasis::commons::ComputeRdfcLikeDigestHex(canonical_json);
+        const auto digest_bytes = oasis::commons::ComputeRdfcLikeDigestBytes(canonical_json);
+
+        std::string domain = oasis::stack::json_util::ExtractString(request.body, "domain", "forge");
+        if (domain.empty()) domain = "forge";
+
+        const std::string_view prop_slice = oasis::stack::json_util::ExtractObjectSlice(request.body, "property");
+        const std::string_view prop_src = !prop_slice.empty() ? prop_slice : std::string_view(request.body);
+        const std::string prop_path = oasis::stack::json_util::ExtractString(prop_src, "path");
+        if (!prop_path.empty()) {
+            oasis::commons::DynamicOntologyPropertySpec spec{};
+            spec.path = prop_path;
+            spec.name = oasis::stack::json_util::ExtractString(prop_src, "name", prop_path);
+            spec.datatype = oasis::stack::json_util::ExtractString(prop_src, "datatype", "integer");
+            spec.unit = oasis::stack::json_util::ExtractString(prop_src, "unit");
+            if (spec.unit.empty()) {
+                spec.unit = oasis::stack::json_util::ExtractString(prop_src, "unitLabel", "bp");
+            }
+            const bool has_min = oasis::stack::json_util::HasKey(prop_src, "minInclusive");
+            const bool has_max = oasis::stack::json_util::HasKey(prop_src, "maxInclusive");
+            if (has_min || has_max) {
+                spec.has_bounds = true;
+                spec.min_inclusive = oasis::stack::json_util::ExtractInt64(prop_src, "minInclusive", 0LL);
+                spec.max_inclusive = oasis::stack::json_util::ExtractInt64(prop_src, "maxInclusive", 10000LL);
+            }
+            spec.default_value = oasis::stack::json_util::ExtractInt64(prop_src, "defaultValue", spec.min_inclusive);
+            dynamic_ontology_store_.RegisterProperty(domain, std::move(spec));
+        }
+
+        oasis::commons::OntologyLifecycleRecordV50 rec{};
+        rec.khronos_phase = static_cast<uint32_t>(
+            oasis::stack::json_util::ExtractUint64(request.body, "khronos_phase", 5ULL));
+        rec.open_substrate_drifts = static_cast<uint32_t>(
+            oasis::stack::json_util::ExtractUint64(request.body, "open_substrate_drifts", 0ULL));
+        rec.property_count = static_cast<uint32_t>(dynamic_ontology_store_.GetProperties(domain).size());
+        rec.vocab_null_enforced = 1u;
+        std::memcpy(rec.canonical_digest, digest_bytes.data(), digest_bytes.size());
+        std::strncpy(rec.domain_id, domain.c_str(), sizeof(rec.domain_id) - 1U);
+        dynamic_ontology_store_.RecordLifecycle(domain, rec);
+
+        std::ostringstream oss;
+        oss << "{\n"
+            << "  \"ok\": true,\n"
+            << "  \"domain\": \"" << oasis::stack::json_util::Escape(domain) << "\",\n"
+            << "  \"vocab_null_enforced\": true,\n"
+            << "  \"canonical_digest\": \"" << digest_hex << "\",\n"
+            << "  \"property_count\": " << rec.property_count << "\n"
+            << "}\n";
+        return HttpResponse::Json(200, oss.str());
+    }
+
+    HttpResponse HandleForgeDetoxPost(const HttpRequest& request) {
+        const uint64_t tel = std::max(
+            oasis::stack::json_util::ExtractUint64(request.body, "telemetry_endpoints", 0ULL),
+            oasis::stack::json_util::ExtractUint64(request.body, "telemetry_flags", 0ULL));
+        const uint64_t drm = std::max(
+            oasis::stack::json_util::ExtractUint64(request.body, "drm_flags", 0ULL),
+            oasis::stack::json_util::ExtractUint64(request.body, "drm_tether_flags", 0ULL));
+        const uint64_t dark = std::max(
+            oasis::stack::json_util::ExtractUint64(request.body, "dark_patterns", 0ULL),
+            oasis::stack::json_util::ExtractUint64(request.body, "dark_pattern_flags", 0ULL));
+        const uint64_t fp = oasis::stack::json_util::ExtractUint64(request.body, "float_opcodes_l2_l5", 0ULL);
+        const std::string source_cid =
+            oasis::stack::json_util::ExtractString(request.body, "source_cid", "cid:bundle:zero");
+        const uint64_t bundle_uid =
+            oasis::stack::json_util::ExtractUint64(request.body, "bundle_uid", 7001ULL);
+
+        const bool accepted = (tel == 0ULL && drm == 0ULL && dark == 0ULL && fp == 0ULL);
+        std::string reason = "CLEAN_DETOX_ADMITTED";
+        if (fp > 0ULL) reason = "QUARANTINED_L2_L5_FLOAT_OPCODES";
+        else if (drm > 0ULL) reason = "QUARANTINED_DRM_TETHER_OR_CLOUD_LOCK";
+        else if (tel > 0ULL) reason = "QUARANTINED_OUTBOUND_TELEMETRY_STRIPPED";
+        else if (dark > 0ULL) reason = "QUARANTINED_COERCIVE_DARK_PATTERN";
+
+        std::string uds_frame{};
+        (void)oasis::stack::ipc::EncodeDetoxBundleUdsFrame(
+            6u,
+            7u,
+            bundle_uid,
+            static_cast<uint32_t>(tel & 0xffffffffu),
+            static_cast<uint32_t>((drm | dark | fp) & 0xffffffffu),
+            1728750000000ULL,
+            uds_frame);
+
+        forge_last_detox_accepted_ = accepted ? 1u : 0u;
+        forge_last_detox_reason_ = reason;
+
+        std::ostringstream oss;
+        oss << "{\n"
+            << "  \"ok\": true,\n"
+            << "  \"accepted\": " << (accepted ? "true" : "false") << ",\n"
+            << "  \"quarantined\": " << (!accepted ? "true" : "false") << ",\n"
+            << "  \"reason\": \"" << oasis::stack::json_util::Escape(reason) << "\",\n"
+            << "  \"source_cid\": \"" << oasis::stack::json_util::Escape(source_cid) << "\",\n"
+            << "  \"uds_frame\": \"" << oasis::stack::json_util::Escape(uds_frame) << "\"\n"
             << "}\n";
         return HttpResponse::Json(200, oss.str());
     }
@@ -3412,11 +3684,18 @@ private:
     }
 
     HttpResponse HandleStaticFiles(const std::string& path) {
+        if (path.find("..") != std::string::npos || path.find('\\') != std::string::npos) {
+            return HttpResponse::BadRequest("Invalid static asset path.");
+        }
         std::string rel_file = path;
         if (rel_file.empty() || rel_file == "/") {
             rel_file = "/index.html";
         }
-        if (rel_file.rfind("/companion", 0) == 0) {
+        const bool is_web_subpath =
+            (rel_file.rfind("/components/", 0) == 0 ||
+             rel_file.rfind("/css/", 0) == 0 ||
+             rel_file.rfind("/js/", 0) == 0);
+        if (!is_web_subpath && rel_file.rfind("/companion", 0) == 0) {
             rel_file = rel_file.substr(10);
             if (rel_file.empty() || rel_file == "/") rel_file = "/index.html";
         }
@@ -3424,7 +3703,7 @@ private:
             rel_file = rel_file.substr(1);
         }
 
-        const std::vector<std::string> roots = {
+        const std::vector<std::string> companion_roots = {
             "core/1_simulation/src/web/companion",
             "web/companion",
             "src/web/companion",
@@ -3432,6 +3711,15 @@ private:
             "../../web/companion",
             "../../../core/1_simulation/src/web/companion"
         };
+        const std::vector<std::string> web_roots = {
+            "core/1_simulation/src/web",
+            "web",
+            "src/web",
+            "../web",
+            "../../web",
+            "../../../core/1_simulation/src/web"
+        };
+        const std::vector<std::string>& roots = is_web_subpath ? web_roots : companion_roots;
 
         for (const auto& root : roots) {
             std::string full_path = root + "/" + rel_file;
@@ -3491,10 +3779,14 @@ private:
     std::vector<oasis::uhai::GovernanceResolutionPacket> submitted_resolutions_{};
     oasis::stack::SharedStackRuntime stack_runtime_{};
     oasis::swarm::SwarmState swarm_state_{};
+    oasis::commons::DynamicOntologySchemaStore dynamic_ontology_store_{};
+    oasis::commons::SemanticIntentCompiler semantic_compiler_{};
+    std::string forge_last_detox_reason_{"CLEAN"};
     std::atomic<uint64_t> total_requests_handled_{0};
     uint64_t swarm_tick_{0ULL};
+    uint64_t forge_beacon_shred_us_{0ULL};
     int commons_uds_fd_{-1};
-    [[maybe_unused]] int pad_uds_fd_{0};
+    uint32_t forge_last_detox_accepted_{1u};
 
     bool has_l2_{false};
     bool has_l4_{false};
@@ -3502,7 +3794,8 @@ private:
     bool has_ed25519_pubkey_{false};
     bool require_capability_token_{false};
     bool dev_http_only_{false};
-    [[maybe_unused]] uint8_t pad_flags_[2]{0};
+    bool forge_beacon_demoted_{false};
+    [[maybe_unused]] uint8_t pad_flags_[1]{0};
 };
 
 [[nodiscard]] inline std::string RenderFitnessTelemetryJson(

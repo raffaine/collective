@@ -48,8 +48,8 @@ When no local Collective infrastructure exists yet, the founding working group a
   "env:requestedBoundaryLease": {
     "@type": "env:EnvelopingBoundaryLeaseV50",
     "env:envelopingParentNodeDid": "did:peer:4z6MkHabitatClosetEnvelope01",
-    "env:acousticCeilingCb": 4200,
-    "env:nightQuietCeilingCb": 3800,
+    "env:acousticCeilingCb": 420,
+    "env:nightQuietCeilingCb": 380,
     "env:electricalPowerCeilingMw": 150000,
     "env:thermalExhaustDeltaMk": 1200,
     "env:spatialFootprintPolygonMm": [ 600, 600, 1200 ],
@@ -70,7 +70,7 @@ Once the first local Scenario Zero node is running on sovereign hardware, any su
 > * **Target Sovereign Hardware Node:** `did:peer:4z6MkLocalZeroNode01a9b8c7d6e5f4` (Local VLAN 30 ThinkPad / Mini-PC)
 > * **Founding Working Group ($N_s$):** `3` Stewards — each initialized with Universal Civic Baseline $B = 1$ (`10,000 bp`) and Day-0 Operational Reputation $R_i(0) = 0$ (`0 bp`), giving initial voting weight $V_i(0) = 10{,}000\,\mathrm{bp}$ ($33.33\%$ each).
 > * **Three Sovereign Libraries Pinned Offline:** Ontological Graph (`sha256:11a2...`), Orchestration Registry (`sha256:22b3...`), Physics Baseline (`sha256:33c4...`).
-> * **Enveloping Node Physical Lease:** Server Closet Envelope $\le 4{,}200\,\mathrm{cB}$ day / $\le 3{,}800\,\mathrm{cB}$ night, $\le 150{,}000\,\mathrm{mW}$ ($150\,\mathrm{W}$), $+1{,}200\,\mathrm{mK}$ hydronic exhaust, $30\text{-day}$ auto-renewing TTL.
+> * **Enveloping Node Physical Lease:** Server Closet Envelope $\le 420\,\mathrm{cB}$ day / $\le 380\,\mathrm{cB}$ night, $\le 150{,}000\,\mathrm{mW}$ ($150\,\mathrm{W}$), $+1{,}200\,\mathrm{mK}$ hydronic exhaust, $30\text{-day}$ auto-renewing TTL.
 > * **Automatic Beacon Demotion Commitment:** Immediately upon local Merkle-CRDT verification, the cloud Beacon will zeroize its `col-kmsd` private keys and demote itself to a stateless Layer 7 reverse-proxy mirror.
 
 ---
@@ -119,8 +119,8 @@ In this example, the working group evolves the node in three ways simultaneously
   "env:updatedBoundaryLease": {
     "@type": "env:EnvelopingBoundaryLeaseV50",
     "env:envelopingParentNodeDid": "did:peer:4z6MkHabitatClosetEnvelope01",
-    "env:acousticCeilingCb": 4200,
-    "env:nightQuietCeilingCb": 3800,
+    "env:acousticCeilingCb": 420,
+    "env:nightQuietCeilingCb": 380,
     "env:electricalPowerCeilingMw": 450000,
     "env:thermalExhaustDeltaMk": 2000,
     "env:hydronicHeatCaptureTargetBp": 8200

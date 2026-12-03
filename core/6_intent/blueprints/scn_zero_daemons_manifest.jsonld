@@ -130,6 +130,7 @@
       "cmakeTarget": "col_gatewayd",
       "adjacentSockets": [
         "/run/collective/ipc/l5_l6.sock",
+        "/run/collective/ipc/gw_l6.sock",
         "https://collective.local:8443 (VLAN 30 TLS 1.3 / WSS)"
       ],
       "deterministicFixedPointOnly": false,

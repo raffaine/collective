@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/2010/0524/MODEL"
+                  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  id="Definitions_ZeroNodeGenesis"
+                  targetNamespace="https://w3id.org/collective/bpmn/zero-node-genesis">
+  <bpmn:process id="wf_zero_node_genesis"
+                name="Scenario Zero NodeGenesisIntent and Beacon Demotion"
+                isExecutable="true">
+    <bpmn:documentation>
+      Bootstraps a Scenario Zero node via @vocab: null NodeGenesisIntent (fiatGovernanceWeightMintedBp == 0),
+      demotes the stateless rendezvous proxy via BEACON_DEMOTE| and shreds ephemeral keys in &lt; 100 ms.
+    </bpmn:documentation>
+    <bpmn:startEvent id="Start_NodeGenesisIntent" name="L6 NodeGenesisIntent Received">
+      <bpmn:outgoing>Flow_Genesis_To_Validate</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:serviceTask id="Task_ValidateShaclAndFiatZero"
+                      name="Validate Closed SHACL (@vocab: null) and fiatGovernanceWeightMintedBp == 0">
+      <bpmn:incoming>Flow_Genesis_To_Validate</bpmn:incoming>
+      <bpmn:outgoing>Flow_Validate_To_Provision</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="Task_ProvisionStatelessProxy"
+                      name="Run &lt;= 64 MiB StatelessRendezvousProxyV32 and Provision L3 RS(3,5) Vault">
+      <bpmn:incoming>Flow_Validate_To_Provision</bpmn:incoming>
+      <bpmn:outgoing>Flow_Provision_To_Demote</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="Task_BeaconDemoteShred"
+                      name="Emit BEACON_DEMOTE| and Shred Ephemeral Keys in &lt; 100 ms">
+      <bpmn:incoming>Flow_Provision_To_Demote</bpmn:incoming>
+      <bpmn:outgoing>Flow_Demote_To_End</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="End_NodeCommissioned" name="Sovereign Node Commissioned">
+      <bpmn:incoming>Flow_Demote_To_End</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_Genesis_To_Validate" sourceRef="Start_NodeGenesisIntent" targetRef="Task_ValidateShaclAndFiatZero" />
+    <bpmn:sequenceFlow id="Flow_Validate_To_Provision" sourceRef="Task_ValidateShaclAndFiatZero" targetRef="Task_ProvisionStatelessProxy" />
+    <bpmn:sequenceFlow id="Flow_Provision_To_Demote" sourceRef="Task_ProvisionStatelessProxy" targetRef="Task_BeaconDemoteShred" />
+    <bpmn:sequenceFlow id="Flow_Demote_To_End" sourceRef="Task_BeaconDemoteShred" targetRef="End_NodeCommissioned" />
+  </bpmn:process>
+</bpmn:definitions>

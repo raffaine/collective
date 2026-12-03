@@ -128,7 +128,11 @@ enum class AdversaryEventType : uint16_t {
     UNANNOUNCED_REGULATORY_RAID      = 25,
 
     BENIGN_NET_METERING_CREDIT       = 30,
-    SCAVENGED_HARDWARE_TRIBUTE       = 31
+    SCAVENGED_HARDWARE_TRIBUTE       = 31,
+
+    // Wave A Round 1 (SS9-W1-005): Scenario Zero L7 DES Cloud-Lockout & Drive Drift Fog Priors
+    CLOUD_SAAS_SUBSCRIPTION_LOCKOUT  = 32,
+    CLOUD_DRIVE_BITROT_DRIFT         = 33
 };
 
 enum class MunicipalFsmState : uint8_t {
@@ -2077,6 +2081,11 @@ static_assert(sizeof(ScenarioOmegaDecouplingState) == 16,
             imp.domain_id       = 4u; // FOOD_NOURISHMENT
             imp.hazard_delta_bp = 700u * level_scale;
             break;
+        case AdversaryEventType::CLOUD_SAAS_SUBSCRIPTION_LOCKOUT:
+        case AdversaryEventType::CLOUD_DRIVE_BITROT_DRIFT:
+            imp.domain_id       = 0u; // COMPUTE_DATA
+            imp.hazard_delta_bp = 900u * level_scale;
+            break;
         default:
             imp.domain_id       = 0u; // COMPUTE_DATA
             imp.hazard_delta_bp = 400u * level_scale;
@@ -2085,9 +2094,76 @@ static_assert(sizeof(ScenarioOmegaDecouplingState) == 16,
     return imp;
 }
 
+// ============================================================================
+// Wave A Round 1 (SS9-W1-005): 96 B DetoxQuarantineVerdictV50 (DETOX_BUNDLE|)
+// ============================================================================
+
+inline constexpr uint32_t kDetoxFlagTelemetryPhoneHome = (1u << 0u);
+inline constexpr uint32_t kDetoxFlagCloudLockTether    = (1u << 1u);
+inline constexpr uint32_t kDetoxFlagDrmSignedLockout   = (1u << 2u);
+inline constexpr uint32_t kDetoxFlagDarkPatternCoerce  = (1u << 3u);
+
+struct alignas(8) DetoxQuarantineVerdictV50 {
+    uint64_t bundle_uid{0ULL};
+    uint64_t bundle_sha256_prefix{0ULL};
+    uint64_t evaluated_hlc{0ULL};
+    uint32_t telemetry_flags_mask{0u};
+    uint32_t drm_tether_flags{0u};
+    uint32_t dark_pattern_flags{0u};
+    uint32_t quarantine_reason_code{0u};
+    uint8_t  quarantined{0u};
+    uint8_t  admitted_clean{0u};
+    uint8_t  quality_flag{oasis::uhai::QualityFlags::QUALITY_SIMULATED};
+    uint8_t  pad_[5]{0u, 0u, 0u, 0u, 0u};
+    std::array<char, 48> verdict_summary{};
+};
+static_assert(sizeof(DetoxQuarantineVerdictV50) == 96u, "DetoxQuarantineVerdictV50 must be 96 bytes.");
+static_assert(alignof(DetoxQuarantineVerdictV50) == 8u);
+static_assert(std::is_trivially_copyable_v<DetoxQuarantineVerdictV50>);
+
+[[nodiscard]] inline DetoxQuarantineVerdictV50 EvaluateDetoxQuarantineBundle(
+    uint64_t bundle_uid,
+    uint32_t telemetry_flags_mask,
+    uint32_t drm_tether_flags,
+    uint32_t dark_pattern_flags,
+    uint64_t hlc
+) noexcept {
+    DetoxQuarantineVerdictV50 v{};
+    v.bundle_uid           = bundle_uid;
+    v.bundle_sha256_prefix = (bundle_uid * 0x9e3779b97f4a7c15ULL) ^ hlc;
+    v.evaluated_hlc        = hlc;
+    v.telemetry_flags_mask = telemetry_flags_mask;
+    v.drm_tether_flags     = drm_tether_flags;
+    v.dark_pattern_flags   = dark_pattern_flags;
+    v.quality_flag         = oasis::uhai::QualityFlags::QUALITY_SIMULATED;
+
+    const char* msg = "CLEAN_LOCAL_SPEC_BUNDLE_ADMITTED";
+    if (drm_tether_flags != 0u) {
+        v.quarantined            = 1u;
+        v.quarantine_reason_code = 1u;
+        msg = "QUARANTINED_DRM_TETHER_OR_CLOUD_LOCK";
+    } else if (telemetry_flags_mask != 0u) {
+        v.quarantined            = 1u;
+        v.quarantine_reason_code = 2u;
+        msg = "QUARANTINED_OUTBOUND_TELEMETRY_STRIPPED";
+    } else if (dark_pattern_flags != 0u) {
+        v.quarantined            = 1u;
+        v.quarantine_reason_code = 3u;
+        msg = "QUARANTINED_COERCIVE_DARK_PATTERN";
+    } else {
+        v.admitted_clean = 1u;
+    }
+    const size_t n = std::min<size_t>(std::strlen(msg), v.verdict_summary.size() - 1u);
+    std::memcpy(v.verdict_summary.data(), msg, n);
+    v.verdict_summary[n] = '\0';
+    return v;
+}
+
 } // namespace collective::l7
 
 namespace oasis::adversary {
+    using collective::l7::DetoxQuarantineVerdictV50;
+    using collective::l7::EvaluateDetoxQuarantineBundle;
     using collective::l7::ThreatLevel;
     using collective::l7::AdversaryConfig;
     using collective::l7::AdversaryEventType;

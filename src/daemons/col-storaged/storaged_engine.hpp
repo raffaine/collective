@@ -2,12 +2,14 @@
 
 #include <algorithm>
 #include <array>
+#include <chrono>
 #include <cstddef>
 #include <cstdint>
 #include <cstring>
 #include <limits>
 #include <map>
 #include <set>
+#include <span>
 #include <string>
 #include <string_view>
 #include <tuple>
@@ -2507,7 +2509,12 @@ public:
             out_lift->fleet_tier_flags       = frame.fleet_tier_flags;
             out_lift->quality_flag           = oasis::uhai::QualityFlags::QUALITY_SIMULATED;
             out_lift->last_trip_kind         = slot->last_trip_kind;
-            out_lift->partitioned_mesh_links = static_cast<uint8_t>(std::min<uint32_t>(partitioned_links_, 255u));
+        out_lift->partitioned_mesh_links = static_cast<uint8_t>(std::min<uint32_t>(partitioned_links_, 255u));
+        }
+        if (static_cast<oasis::uhai::SimL2ChannelKind>(frame.channel_kind) ==
+            oasis::uhai::SimL2ChannelKind::STORAGE_MEDIA_KB) {
+            last_storage_media_kb_ = (frame.si_reading > 0LL) ? static_cast<uint64_t>(frame.si_reading) : 0ULL;
+            ++storage_bay_check_count_;
         }
         return true;
     }
@@ -2563,6 +2570,8 @@ public:
     [[nodiscard]] uint32_t TotalDtnKb() const noexcept { return total_dtn_kb_; }
     [[nodiscard]] uint32_t PartitionedLinks() const noexcept { return partitioned_links_; }
     [[nodiscard]] uint32_t PendingDownwardCount() const noexcept { return downward_queue_.Size(); }
+    [[nodiscard]] uint64_t LastStorageMediaKb() const noexcept { return last_storage_media_kb_; }
+    [[nodiscard]] uint64_t StorageBayCheckCount() const noexcept { return storage_bay_check_count_; }
 
 private:
     std::array<L3IngestedSimL2DeviceState, kMaxL3SimL2Devices> devices_{};
@@ -2573,9 +2582,277 @@ private:
     uint64_t enqueued_setpoints_{0ULL};
     uint64_t rejected_setpoints_{0ULL};
     uint64_t shard_op_seq_{0ULL};
+    uint64_t last_storage_media_kb_{0ULL};
+    uint64_t storage_bay_check_count_{0ULL};
     uint32_t total_dtn_kb_{0u};
     uint32_t partitioned_links_{0u};
 };
+
+// ============================================================================
+// Wave A Round 1 (SS9-W1-004): 80 B ErasureCodedStorageLeaseV50, Pure-Integer
+// GF(2^8) RS(k,n), LocalFirstR0PersonalPocketDriveV50 & Blind VLAN 40 AEAD
+// ============================================================================
+
+struct alignas(8) ErasureCodedStorageLeaseV50 {
+    uint64_t lease_uid{0ULL};
+    uint64_t owner_node_hash{0ULL};
+    uint64_t payload_sha256_prefix{0ULL};
+    uint64_t stored_bytes{0ULL};
+    uint64_t expiry_hlc{0ULL};
+    int64_t  exergy_escrow_uj{0LL};
+    uint32_t bay_capacity_kb{0u};
+    uint32_t bay_degraded_sectors{0u};
+    uint16_t vlan_id{40u};
+    uint8_t  data_shards_k{3u};
+    uint8_t  total_shards_n{5u};
+    uint8_t  healthy_shards{5u};
+    uint8_t  commons_storage_preemption_guaranteed{1u};
+    uint8_t  data_transfer_delegated_to_beta{1u};
+    uint8_t  encrypted_xchacha20{1u};
+    std::array<char, 12> domain_tag{};
+    uint8_t  active{1u};
+    uint8_t  pad_[3]{0u, 0u, 0u};
+};
+static_assert(sizeof(ErasureCodedStorageLeaseV50) == 80u, "ErasureCodedStorageLeaseV50 must be 80 bytes.");
+static_assert(alignof(ErasureCodedStorageLeaseV50) == 8u);
+static_assert(std::is_trivially_copyable_v<ErasureCodedStorageLeaseV50>);
+
+struct alignas(8) LocalFirstR0PersonalPocketDriveV50 {
+    uint64_t drive_uid{0ULL};
+    uint64_t owner_commit_u64{0ULL};
+    uint64_t root_cid_prefix{0ULL};
+    uint32_t capacity_kb{1'048'576u};
+    uint32_t used_kb{0u};
+    uint32_t shred_latency_us{0u};
+    uint32_t blind_shard_count{0u};
+    std::array<uint8_t, 16> last_aead_tag{};
+    uint8_t  local_first_custody{1u};
+    uint8_t  shredded{0u};
+    uint8_t  vlan40_blind_synced{0u};
+    uint8_t  fiat_tether_zero{1u};
+    uint8_t  active{1u};
+    uint8_t  pad_[3]{0u, 0u, 0u};
+};
+static_assert(sizeof(LocalFirstR0PersonalPocketDriveV50) == 64u);
+static_assert(alignof(LocalFirstR0PersonalPocketDriveV50) == 8u);
+static_assert(std::is_trivially_copyable_v<LocalFirstR0PersonalPocketDriveV50>);
+
+struct BlindVlan40ShardEnvelope {
+    std::array<uint8_t, 24> nonce{};
+    std::array<uint8_t, 16> tag{};
+    uint64_t lease_uid{0ULL};
+    uint32_t shard_index{0u};
+    uint32_t phi_t_exported{0u}; // Always 0 on blind VLAN 40 replicas
+    std::vector<uint8_t> ciphertext{};
+};
+
+class ReedSolomonGf256Codec {
+public:
+    [[nodiscard]] static constexpr uint8_t GfMul(uint8_t a, uint8_t b) noexcept {
+        uint8_t p = 0u;
+        for (int i = 0; i < 8; ++i) {
+            if ((b & 1u) != 0u) {
+                p ^= a;
+            }
+            const bool hi = (a & 0x80u) != 0u;
+            a = static_cast<uint8_t>(a << 1u);
+            if (hi) {
+                a ^= 0x1du; // x^8 + x^4 + x^3 + x^2 + 1
+            }
+            b = static_cast<uint8_t>(b >> 1u);
+        }
+        return p;
+    }
+
+    [[nodiscard]] static constexpr uint8_t GfPow(uint8_t base, uint8_t exp) noexcept {
+        uint8_t acc = 1u;
+        uint8_t cur = base;
+        for (int i = 0; i < 8; ++i) {
+            if (((exp >> i) & 1u) != 0u) {
+                acc = GfMul(acc, cur);
+            }
+            cur = GfMul(cur, cur);
+        }
+        return acc;
+    }
+
+    [[nodiscard]] static constexpr uint8_t GfInv(uint8_t a) noexcept {
+        return (a == 0u) ? 0u : GfPow(a, 254u);
+    }
+
+    [[nodiscard]] static bool Encode(
+        const std::vector<std::vector<uint8_t>>& data_shards,
+        uint8_t                                  n_total,
+        std::vector<std::vector<uint8_t>>&       out_shards
+    ) {
+        if (data_shards.empty() || n_total < data_shards.size() || data_shards.size() > 64u || n_total > 128u) {
+            return false;
+        }
+        const size_t k = data_shards.size();
+        const size_t shard_len = data_shards[0].size();
+        if (shard_len == 0u) {
+            return false;
+        }
+        for (const auto& s : data_shards) {
+            if (s.size() != shard_len) {
+                return false;
+            }
+        }
+        out_shards.assign(n_total, std::vector<uint8_t>(shard_len, 0u));
+        for (size_t i = 0u; i < k; ++i) {
+            out_shards[i] = data_shards[i];
+        }
+        for (size_t r = k; r < static_cast<size_t>(n_total); ++r) {
+            for (size_t c = 0u; c < k; ++c) {
+                const uint8_t coeff = GfInv(static_cast<uint8_t>(r ^ c));
+                for (size_t idx = 0u; idx < shard_len; ++idx) {
+                    out_shards[r][idx] ^= GfMul(coeff, data_shards[c][idx]);
+                }
+            }
+        }
+        return true;
+    }
+
+    [[nodiscard]] static bool Reconstruct(
+        uint8_t                                  k_data,
+        uint8_t                                  n_total,
+        const std::vector<bool>&                 present,
+        const std::vector<std::vector<uint8_t>>& all_shards,
+        std::vector<std::vector<uint8_t>>&       out_recovered_data
+    ) {
+        if (k_data == 0u || n_total < k_data || present.size() != n_total || all_shards.size() != n_total) {
+            return false;
+        }
+        std::vector<size_t> surviving;
+        surviving.reserve(k_data);
+        size_t shard_len = 0u;
+        for (size_t i = 0u; i < static_cast<size_t>(n_total); ++i) {
+            if (present[i]) {
+                if (all_shards[i].empty()) {
+                    return false;
+                }
+                if (shard_len == 0u) {
+                    shard_len = all_shards[i].size();
+                } else if (all_shards[i].size() != shard_len) {
+                    return false;
+                }
+                surviving.push_back(i);
+                if (surviving.size() == k_data) {
+                    break;
+                }
+            }
+        }
+        if (surviving.size() < k_data || shard_len == 0u) {
+            return false;
+        }
+
+        const size_t k = k_data;
+        std::vector<std::vector<uint8_t>> mat(k, std::vector<uint8_t>(k, 0u));
+        std::vector<std::vector<uint8_t>> inv(k, std::vector<uint8_t>(k, 0u));
+        for (size_t row = 0u; row < k; ++row) {
+            inv[row][row] = 1u;
+            const size_t s_idx = surviving[row];
+            if (s_idx < k) {
+                mat[row][s_idx] = 1u;
+            } else {
+                for (size_t col = 0u; col < k; ++col) {
+                    mat[row][col] = GfInv(static_cast<uint8_t>(s_idx ^ col));
+                }
+            }
+        }
+
+        for (size_t col = 0u; col < k; ++col) {
+            size_t pivot = col;
+            while (pivot < k && mat[pivot][col] == 0u) {
+                ++pivot;
+            }
+            if (pivot == k) {
+                return false;
+            }
+            if (pivot != col) {
+                std::swap(mat[pivot], mat[col]);
+                std::swap(inv[pivot], inv[col]);
+            }
+            const uint8_t inv_diag = GfInv(mat[col][col]);
+            for (size_t j = 0u; j < k; ++j) {
+                mat[col][j] = GfMul(mat[col][j], inv_diag);
+                inv[col][j] = GfMul(inv[col][j], inv_diag);
+            }
+            for (size_t r = 0u; r < k; ++r) {
+                if (r == col || mat[r][col] == 0u) {
+                    continue;
+                }
+                const uint8_t factor = mat[r][col];
+                for (size_t j = 0u; j < k; ++j) {
+                    mat[r][j] ^= GfMul(factor, mat[col][j]);
+                    inv[r][j] ^= GfMul(factor, inv[col][j]);
+                }
+            }
+        }
+
+        out_recovered_data.assign(k, std::vector<uint8_t>(shard_len, 0u));
+        for (size_t r = 0u; r < k; ++r) {
+            for (size_t c = 0u; c < k; ++c) {
+                const uint8_t coeff = inv[r][c];
+                const auto& src_shard = all_shards[surviving[c]];
+                for (size_t idx = 0u; idx < shard_len; ++idx) {
+                    out_recovered_data[r][idx] ^= GfMul(coeff, src_shard[idx]);
+                }
+            }
+        }
+        return true;
+    }
+};
+
+[[nodiscard]] inline BlindVlan40ShardEnvelope SealBlindOffsiteShardVlan40(
+    const std::array<uint8_t, 32>& key,
+    const std::array<uint8_t, 24>& nonce24,
+    uint64_t                       lease_uid,
+    uint32_t                       shard_index,
+    std::span<const uint8_t>       plaintext
+) {
+    static constexpr uint8_t kVlan40BlindAad[] = {'C','O','L','-','V','L','A','N','4','0','-','P','H','I','0'};
+    BlindVlan40ShardEnvelope env{};
+    env.nonce          = nonce24;
+    env.lease_uid      = lease_uid;
+    env.shard_index    = shard_index;
+    env.phi_t_exported = 0u;
+    env.ciphertext     = oasis::stack::crypto::XChaCha20Poly1305::Seal(
+        key, nonce24, kVlan40BlindAad, plaintext, env.tag
+    );
+    return env;
+}
+
+[[nodiscard]] inline bool OpenBlindOffsiteShardVlan40(
+    const std::array<uint8_t, 32>& key,
+    const BlindVlan40ShardEnvelope& env,
+    std::vector<uint8_t>&          out_plaintext
+) {
+    if (env.phi_t_exported != 0u) {
+        return false;
+    }
+    static constexpr uint8_t kVlan40BlindAad[] = {'C','O','L','-','V','L','A','N','4','0','-','P','H','I','0'};
+    return oasis::stack::crypto::XChaCha20Poly1305::Open(
+        key, env.nonce, kVlan40BlindAad, env.ciphertext, env.tag, out_plaintext
+    );
+}
+
+inline void ShredPersonalPocketDriveKeys(
+    LocalFirstR0PersonalPocketDriveV50& drive,
+    std::array<uint8_t, 32>&            drive_key
+) noexcept {
+    const auto t0 = std::chrono::steady_clock::now();
+    volatile uint8_t* kp = drive_key.data();
+    for (size_t i = 0u; i < drive_key.size(); ++i) {
+        kp[i] = 0u;
+    }
+    drive.last_aead_tag.fill(0u);
+    drive.shredded = 1u;
+    drive.active   = 0u;
+    const auto t1  = std::chrono::steady_clock::now();
+    const int64_t us = std::chrono::duration_cast<std::chrono::microseconds>(t1 - t0).count();
+    drive.shred_latency_us = (us <= 0) ? 1u : static_cast<uint32_t>(std::min<int64_t>(us, 1'000'000LL));
+}
 
 } // namespace oasis::daemons::storaged
 
