@@ -1,0 +1,131 @@
+{
+  "schema_version": "horizons-stochastic-manifest-v1",
+  "scenario_id": "SCN-PHI-ELDER",
+  "slug": "phi_elder",
+  "wave": "F",
+  "quality_flag": 1,
+  "reference_watershed_id": "rio_claro_nbiome_06",
+  "towns_prior": {
+    "base_hazard_rate_bp": 1900,
+    "irreducible_floor_bp": 50,
+    "oasis_weight_bp": 6000,
+    "peer_weight_bp": 4000,
+    "max_nudge_delta_bp": 1700,
+    "variance_envelope_bp": 900,
+    "single_caregiver_dispersion_max_bp": 2000,
+    "quiet_shield_max_cb": 400
+  },
+  "earth_prior": {
+    "base_hazard_rate_bp": 2100,
+    "irreducible_floor_bp": 80,
+    "towns_weight_bp": 6000,
+    "peer_weight_bp": 4000,
+    "max_nudge_delta_bp": 1900,
+    "variance_envelope_bp": 1100,
+    "default_regime": "NEUTRAL_BUREAUCRACY",
+    "wisdom_decay_rate_bp": 0,
+    "fresh_successor_max_rep_bp": 1500
+  },
+  "event_priors": {
+    "towns_caregiver_pod_dispersion_breach": {
+      "base_hazard_rate_bp": 1800,
+      "irreducible_floor_bp": 50,
+      "oasis_weight_bp": 6500,
+      "peer_weight_bp": 3500,
+      "max_nudge_delta_bp": 1600,
+      "variance_envelope_bp": 800
+    },
+    "towns_estate_or_succession_handover_gap": {
+      "base_hazard_rate_bp": 1600,
+      "irreducible_floor_bp": 50,
+      "oasis_weight_bp": 5500,
+      "peer_weight_bp": 4500,
+      "max_nudge_delta_bp": 1400,
+      "variance_envelope_bp": 800
+    },
+    "earth_lineage_wisdom_anchor_gap": {
+      "base_hazard_rate_bp": 2400,
+      "irreducible_floor_bp": 100,
+      "towns_weight_bp": 5500,
+      "peer_weight_bp": 4500,
+      "max_nudge_delta_bp": 2200,
+      "variance_envelope_bp": 1200
+    },
+    "earth_probate_carapace_friction": {
+      "base_hazard_rate_bp": 2500,
+      "irreducible_floor_bp": 100,
+      "towns_weight_bp": 5000,
+      "peer_weight_bp": 5000,
+      "max_nudge_delta_bp": 2300,
+      "variance_envelope_bp": 1300
+    }
+  },
+  "regime_shifts_bp": {
+    "COOPERATIVE_OPENING": -600,
+    "NEUTRAL_BUREAUCRACY": 0,
+    "REGULATORY_FRICTION": 800,
+    "TRADE_SHOCK": 1800,
+    "SYSTEMIC_CRISIS": 3200
+  },
+  "vignette_tiers": {
+    "T1": {
+      "label": "decaying_legacy_l7",
+      "dt_min_bp": 8001,
+      "f_eco_max_bp": 2999
+    },
+    "T2": {
+      "label": "seedbed_fracture",
+      "dt_min_bp": 6001,
+      "dt_max_bp": 8000,
+      "f_eco_min_bp": 3000,
+      "f_eco_max_bp": 4499
+    },
+    "T3": {
+      "label": "hybrid_spine",
+      "dt_min_bp": 3501,
+      "dt_max_bp": 6000,
+      "f_eco_min_bp": 4500,
+      "f_eco_max_bp": 6499
+    },
+    "T4": {
+      "label": "coherent_watershed",
+      "dt_min_bp": 501,
+      "dt_max_bp": 3500,
+      "f_eco_min_bp": 6500,
+      "f_eco_max_bp": 8199
+    },
+    "T5": {
+      "label": "thriving_collective",
+      "dt_max_bp": 500,
+      "f_eco_min_bp": 8200
+    }
+  },
+  "phi_elder_invariants": {
+    "wisdom_decay_rate_bp": 0,
+    "coercive_command_rank_bp": 0,
+    "optical_camera_and_mic_count": 0,
+    "mmwave_radar_freq_ghz": 60,
+    "fall_reflex_max_ms": 500,
+    "single_caregiver_dispersion_max_bp": 2000,
+    "care_pod_min_stewards": 5,
+    "zero_step_threshold_mm": 0,
+    "ramp_grade_max_bp": 400,
+    "quiet_shield_max_cb": 400,
+    "hydronic_floor_warmth_mk": 295150,
+    "unmediated_hospice_vigil_latch_active": true,
+    "terramation_formaldehyde_mg": 0,
+    "memorial_grove_spring_setback_min_m": 100,
+    "wisdom_anchor_enshrined": true,
+    "succession_candidates_min": 3,
+    "succession_candidates_max": 5
+  },
+  "compliance_invariants": {
+    "zero_floats": true,
+    "reject_hardware_root_0x02": true,
+    "virtual_only_l7": true,
+    "r5_r6_zero_territorial_coercion_verified": true,
+    "hearth_isochrone_max_m": 200,
+    "necessary_labor_cap_min_wk": 900,
+    "fresh_successor_max_rep_bp": 1500
+  }
+}

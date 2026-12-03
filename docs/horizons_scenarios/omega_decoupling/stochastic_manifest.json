@@ -1,0 +1,131 @@
+{
+  "schema_version": "horizons-stochastic-manifest-v1",
+  "scenario_id": "SCN-OMEGA-DECOUPLING",
+  "slug": "omega_decoupling",
+  "wave": "G",
+  "quality_flag": 1,
+  "reference_watershed_id": "rio_claro_nbiome_06",
+  "towns_prior": {
+    "base_hazard_rate_bp": 1600,
+    "irreducible_floor_bp": 50,
+    "oasis_weight_bp": 6000,
+    "peer_weight_bp": 4000,
+    "max_nudge_delta_bp": 1400,
+    "variance_envelope_bp": 800,
+    "terminal_dependency_max_bp": 200,
+    "endowment_funded_bp": 10000
+  },
+  "earth_prior": {
+    "base_hazard_rate_bp": 1900,
+    "irreducible_floor_bp": 60,
+    "towns_weight_bp": 6000,
+    "peer_weight_bp": 4000,
+    "max_nudge_delta_bp": 1800,
+    "variance_envelope_bp": 1000,
+    "default_regime": "COOPERATIVE_OPENING",
+    "genesis_seedbed_surplus_min_bp": 500,
+    "nine_planetary_boundaries_stabilized": true
+  },
+  "event_priors": {
+    "towns_legacy_carapace_sunset_friction": {
+      "base_hazard_rate_bp": 1900,
+      "irreducible_floor_bp": 50,
+      "oasis_weight_bp": 5500,
+      "peer_weight_bp": 4500,
+      "max_nudge_delta_bp": 1700,
+      "variance_envelope_bp": 900
+    },
+    "towns_seed_kit_surplus_shortfall": {
+      "base_hazard_rate_bp": 1500,
+      "irreducible_floor_bp": 50,
+      "oasis_weight_bp": 6000,
+      "peer_weight_bp": 4000,
+      "max_nudge_delta_bp": 1300,
+      "variance_envelope_bp": 800
+    },
+    "earth_planetary_boundary_tipping_test": {
+      "base_hazard_rate_bp": 2500,
+      "irreducible_floor_bp": 120,
+      "towns_weight_bp": 6000,
+      "peer_weight_bp": 4000,
+      "max_nudge_delta_bp": 2300,
+      "variance_envelope_bp": 1300
+    },
+    "earth_genesis_seed_kit_surge_demand": {
+      "base_hazard_rate_bp": 2200,
+      "irreducible_floor_bp": 80,
+      "towns_weight_bp": 5000,
+      "peer_weight_bp": 5000,
+      "max_nudge_delta_bp": 2000,
+      "variance_envelope_bp": 1100
+    }
+  },
+  "regime_shifts_bp": {
+    "COOPERATIVE_OPENING": -600,
+    "NEUTRAL_BUREAUCRACY": 0,
+    "REGULATORY_FRICTION": 800,
+    "TRADE_SHOCK": 1800,
+    "SYSTEMIC_CRISIS": 3200
+  },
+  "vignette_tiers": {
+    "T1": {
+      "label": "decaying_legacy_l7",
+      "dt_min_bp": 8001,
+      "f_eco_max_bp": 2999
+    },
+    "T2": {
+      "label": "seedbed_fracture",
+      "dt_min_bp": 6001,
+      "dt_max_bp": 8000,
+      "f_eco_min_bp": 3000,
+      "f_eco_max_bp": 4499
+    },
+    "T3": {
+      "label": "hybrid_spine",
+      "dt_min_bp": 3501,
+      "dt_max_bp": 6000,
+      "f_eco_min_bp": 4500,
+      "f_eco_max_bp": 6499
+    },
+    "T4": {
+      "label": "coherent_watershed",
+      "dt_min_bp": 501,
+      "dt_max_bp": 3500,
+      "f_eco_min_bp": 6500,
+      "f_eco_max_bp": 8199
+    },
+    "T5": {
+      "label": "thriving_collective",
+      "dt_max_bp": 500,
+      "f_eco_min_bp": 8200
+    }
+  },
+  "omega_decoupling_invariants": {
+    "initial_severance_dependency_max_bp": 500,
+    "terminal_dependency_max_bp": 200,
+    "consecutive_lunar_cycles_min": 12,
+    "endowment_funded_bp": 10000,
+    "entrenched_core_supermajority_bp": 8000,
+    "islanded_drill_min_days": 60,
+    "adversaryd_sunset_zeroize_max_ms": 100,
+    "l6_l7_socket_unlinked_forever": true,
+    "bunker_isolationism_banned": true,
+    "genesis_seedbed_surplus_min_bp": 500,
+    "lighthouse_optical_diode_write_protected": true,
+    "nbiome09_peatland_fragility_bp": 9000,
+    "nbiome11_cryosphere_fragility_bp": 9500,
+    "nbiome01_biotic_pump_canopy_min_bp": 8000,
+    "rift_geothermal_capacity_min_bp": 9000,
+    "seed_kit_container_length_mm": 6058,
+    "nine_planetary_boundaries_stabilized": true
+  },
+  "compliance_invariants": {
+    "zero_floats": true,
+    "reject_hardware_root_0x02": true,
+    "virtual_only_l7": true,
+    "r5_r6_zero_territorial_coercion_verified": true,
+    "hearth_isochrone_max_m": 200,
+    "necessary_labor_cap_min_wk": 900,
+    "fresh_successor_max_rep_bp": 1500
+  }
+}
