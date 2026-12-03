@@ -775,7 +775,7 @@
         if (availPageEl) availPageEl.textContent = '1/1';
         if (prevBtn) prevBtn.disabled = true;
         if (nextBtn) nextBtn.disabled = true;
-        availListEl.innerHTML = '<div class="committed-empty">🧭 Manual Mode active — Stack BPMN automation (:8090) is optional.</div>';
+        availListEl.innerHTML = '<div class="committed-empty">🧭 Connecting to L4 Orchestration (:8090) — direct 3D actions stay unblocked.</div>';
         return;
       }
 
@@ -1033,11 +1033,11 @@
 
       if (!isOnline || !snapshot) {
         if (pillBtn) {
-          pillBtn.textContent = '🧭 Manual Mode — Stack/L6 Tools Optional';
+          pillBtn.textContent = '🧭 Direct 3D Mode (Stack :8090 Offline — Unblocked)';
           pillBtn.classList.remove('all-clear');
         }
         if (listEl && this.committedTasksById.size === 0) {
-          listEl.innerHTML = '<div class="committed-empty">🧭 Manual Mode active — execute tasks directly in 3D or connect Stack (:8090).</div>';
+          listEl.innerHTML = '<div class="committed-empty">🧭 Guide your agent directly in 3D or claim orchestrated L4 tasks (:8090).</div>';
         }
         return;
       }

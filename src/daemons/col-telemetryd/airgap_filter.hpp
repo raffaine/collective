@@ -4,6 +4,11 @@
 #include <string_view>
 #include <type_traits>
 #include "uhai/uhai_ring_buffer.hpp"
+#if __has_include("uhai/sim_l2_l3_contract.hpp")
+#include "uhai/sim_l2_l3_contract.hpp"
+#else
+#include "../../../core/1_simulation/src/uhai/sim_l2_l3_contract.hpp"
+#endif
 #if __has_include("v51_observation_ingestor.hpp")
 #include "v51_observation_ingestor.hpp"
 #elif __has_include("../../stack/v51_observation_ingestor.hpp")
@@ -259,12 +264,20 @@ static_assert(alignof(HardwareFleetProvenanceBandV50) == 8,
     return filter.Evaluate(cmd.quality_flag);
 }
 
+[[nodiscard]] inline AirgapDecision EvaluateSimL3SetpointIsolation(
+    HardwareAirgapFilter&                           filter,
+    const oasis::uhai::SimL3ToL2ActuationSetpoint& sp
+) noexcept {
+    return filter.Evaluate(sp.quality_flag);
+}
+
 } // namespace oasis::airgap
 
 namespace collective::l2 {
     using oasis::airgap::EnvelopeHazardClass;
     using oasis::airgap::EnvelopingPartitionTelemetryFrameV50;
     using oasis::airgap::EvaluateFleetProvenanceBand;
+    using oasis::airgap::EvaluateSimL3SetpointIsolation;
     using oasis::airgap::EvaluateSitlObservationIsolation;
     using oasis::airgap::HardwareAirgapFilter;
     using oasis::airgap::HardwareFleetProvenanceBandV50;
@@ -277,6 +290,7 @@ namespace oasis::uhai {
     using oasis::airgap::EnvelopeHazardClass;
     using oasis::airgap::EnvelopingPartitionTelemetryFrameV50;
     using oasis::airgap::EvaluateFleetProvenanceBand;
+    using oasis::airgap::EvaluateSimL3SetpointIsolation;
     using oasis::airgap::EvaluateSitlObservationIsolation;
     using oasis::airgap::HardwareAirgapFilter;
     using oasis::airgap::HardwareFleetProvenanceBandV50;
@@ -289,6 +303,7 @@ namespace uhai {
     using oasis::airgap::EnvelopeHazardClass;
     using oasis::airgap::EnvelopingPartitionTelemetryFrameV50;
     using oasis::airgap::EvaluateFleetProvenanceBand;
+    using oasis::airgap::EvaluateSimL3SetpointIsolation;
     using oasis::airgap::EvaluateSitlObservationIsolation;
     using oasis::airgap::HardwareAirgapFilter;
     using oasis::airgap::HardwareFleetProvenanceBandV50;

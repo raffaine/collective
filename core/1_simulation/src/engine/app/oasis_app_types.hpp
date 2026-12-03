@@ -82,20 +82,21 @@ struct alignas(4) GridCoord {
 };
 static_assert(sizeof(GridCoord) == 12u, "GridCoord must be 12 bytes.");
 
-struct alignas(8) ScenarioZeroRackState {
+struct alignas(8) ThermalComputePlantState {
     uint64_t total_electrical_draw_uj{0ULL};
     uint64_t hydronic_heat_recovered_uj{0ULL};
     uint64_t room_heat_rejected_uj{0ULL};
-    uint32_t rack_power_mw{120'000u};          // 120,000 mW idle -> 850,000 mW active CI (425,000 mW throttled)
-    uint32_t hydronic_recovery_bp{8'200u};     // >= 8,000 bp recovered into arch.warm_shower_stall
+    uint32_t rack_power_mw{120'000u};          // 120,000 mW idle -> 850,000 mW active batch (425,000 mW throttled)
+    uint32_t hydronic_recovery_bp{8'200u};     // >= 8,000 bp recovered into hydronic buffer
     uint32_t shower_preheat_temp_mk{293'150u}; // 293,150 mK .. 328,150 mK
-    uint32_t office_ambient_temp_mk{294'150u}; // Starts 294,150 mK; warms with 1,800 bp room heat & cools toward 293,150 mK
-    uint32_t wear_accum_bp{0u};                // Servicing wear without self-compilation [0..10,000 bp]
+    uint32_t office_ambient_temp_mk{294'150u}; // Starts 294,150 mK; warms with room heat & cools toward 293,150 mK
+    uint32_t wear_accum_bp{0u};                // Servicing wear [0..10,000 bp]
     bool     active_ci_batch_running{false};
-    bool     thermal_throttled{false};         // True when office_ambient_temp_mk > 305,150 mK during active CI
+    bool     thermal_throttled{false};         // True when office_ambient_temp_mk > 305,150 mK during active batch
     uint8_t  pad_[2]{0u, 0u};
 };
-static_assert(sizeof(ScenarioZeroRackState) == 48u, "ScenarioZeroRackState must be 48 bytes.");
+static_assert(sizeof(ThermalComputePlantState) == 48u, "ThermalComputePlantState must be 48 bytes.");
+using ScenarioZeroRackState = ThermalComputePlantState;
 
 struct alignas(8) EntitySpatialMetaComponent {
     std::string entity_id{};

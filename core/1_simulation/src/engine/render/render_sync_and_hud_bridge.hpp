@@ -69,7 +69,8 @@ public:
     void SyncDynamicVoxelsAndAvatarToRenderer(
         const WorldStreamingSubsystem&   world,
         const ResidentAutonomySubsystem& autonomy,
-        uint64_t                         tick_count
+        uint64_t                         tick_count,
+        uint32_t                         fog_engine_radius_m = 48u
     ) {
         const bool carrying = !autonomy.steward_equipped_tool_.tool_id.empty();
         float      act_code = 0.0f;
@@ -209,8 +210,11 @@ public:
 
         const uint32_t fog_r = std::min<uint32_t>(
             256u,
-            48u + (roster.r0_guest_assisted_count * 16u) + (roster.work_bee_session_count * 24u) +
-                (roster.manual_montage_count * 32u)
+            std::max<uint32_t>(
+                fog_engine_radius_m,
+                48u + (roster.r0_guest_assisted_count * 16u) + (roster.work_bee_session_count * 24u) +
+                    (roster.manual_montage_count * 32u)
+            )
         );
         const uint32_t flare_bp = 4500u + static_cast<uint32_t>((tick_count % 720ULL) * 5000ULL / 720ULL);
         const uint32_t epoch_bp = static_cast<uint32_t>((tick_count % 8640ULL) * 10000ULL / 8640ULL);
@@ -1199,7 +1203,7 @@ public:
                 (void)json_util::ReadBool(cmd_json, "running", active_val);
             }
             plant.SetScenarioZeroCiBatchActiveForTest(active_val);
-            autonomy.inner_thought_ = plant.ScenarioZeroRackTelemetry().active_ci_batch_running
+            autonomy.inner_thought_ = plant.ThermalComputePlantTelemetry().active_ci_batch_running
                 ? "Node 0 rack started deterministic CI verification — routing 82% of waste heat to the bathroom shower buffer."
                 : "Node 0 rack returned to calm 120 W ambient housekeeping.";
         } else if (cmd_type == "sync_bpmn_tokens") {
@@ -1348,7 +1352,7 @@ public:
         const designator::DesignationVolume live_des = dragging_designation_
             ? designator::ComputeDesignationVolume(drag_start_voxel_, drag_end_voxel_)
             : designator::DesignationVolume{};
-        const auto& rack = plant.ScenarioZeroRackTelemetry();
+        const auto& rack = plant.ThermalComputePlantTelemetry();
 
         std::ostringstream oss;
         oss << "{"

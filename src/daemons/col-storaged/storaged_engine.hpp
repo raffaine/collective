@@ -21,6 +21,26 @@
 #include "../../stack/ed25519_scalar.hpp"
 #endif
 
+#if defined(__clang__)
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wpadded"
+#elif defined(__GNUC__)
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wpadded"
+#endif
+#if __has_include("uhai/sim_l2_l3_contract.hpp")
+#include "uhai/sim_l2_l3_contract.hpp"
+#elif __has_include("../../core/1_simulation/src/uhai/sim_l2_l3_contract.hpp")
+#include "../../core/1_simulation/src/uhai/sim_l2_l3_contract.hpp"
+#else
+#include "../../../core/1_simulation/src/uhai/sim_l2_l3_contract.hpp"
+#endif
+#if defined(__clang__)
+#pragma clang diagnostic pop
+#elif defined(__GNUC__)
+#pragma GCC diagnostic pop
+#endif
+
 namespace oasis::daemons::storaged {
 
 /**
@@ -2359,6 +2379,202 @@ public:
 private:
     uint64_t quarantined_count_{0ULL};
     uint64_t accepted_count_{0ULL};
+};
+
+// ============================================================================
+// V9.1 Track 0.5 (SS9-S0-001): Canonical Simulated L2 <-> External L3 Adapter
+// Pure fixed-point integer, zero std::unordered_map, zero PII.
+// Ingests 0x01 Simulated L2 frames from Oasis engine/l2_sim/ into L3 ledgers,
+// lifts L3ToL4LiftDigest upward, and queues bounded downward L4->L3->SimL2
+// actuation setpoints.
+// ============================================================================
+
+inline constexpr size_t kMaxL3SimL2Devices = 64u;
+
+struct alignas(8) L3IngestedSimL2DeviceState {
+    uint64_t device_uid{0ULL};
+    uint64_t domain_hash{0ULL};
+    uint64_t last_sim_tick{0ULL};
+    int64_t  latest_si_reading{0LL};
+    uint32_t accepted_frames{0u};
+    uint32_t trip_count{0u};
+    uint16_t channel_kind{0u};
+    uint16_t fleet_tier_flags{0u};
+    uint8_t  last_trip_kind{0u};
+    uint8_t  active{0u};
+    uint8_t  pad_[2]{0u, 0u};
+};
+static_assert(sizeof(L3IngestedSimL2DeviceState) == 48u);
+static_assert(alignof(L3IngestedSimL2DeviceState) == 8u);
+static_assert(std::is_trivially_copyable_v<L3IngestedSimL2DeviceState>);
+
+class SimL2ToL3IngressAdapter {
+public:
+    void Reset() noexcept {
+        devices_.fill(L3IngestedSimL2DeviceState{});
+        downward_queue_.Clear();
+        accepted_telemetry_frames_ = 0ULL;
+        rejected_telemetry_frames_ = 0ULL;
+        accepted_mesh_frames_      = 0ULL;
+        enqueued_setpoints_        = 0ULL;
+        rejected_setpoints_        = 0ULL;
+        shard_op_seq_              = 0ULL;
+        total_dtn_kb_              = 0u;
+        partitioned_links_         = 0u;
+    }
+
+    bool IngestTelemetryFrame(
+        const oasis::uhai::SimL2TelemetryFrame& frame,
+        DeltaCrdtLedgerEngine*                  crdt,
+        LocalizedMicrogridStateTrieEngine*      trie,
+        uint64_t                                now_ms,
+        oasis::uhai::L3ToL4LiftDigest*          out_lift
+    ) noexcept {
+        if (frame.quality_flag != oasis::uhai::QualityFlags::QUALITY_SIMULATED ||
+            frame.device_uid == 0ULL) {
+            ++rejected_telemetry_frames_;
+            return false;
+        }
+
+        L3IngestedSimL2DeviceState* slot      = nullptr;
+        L3IngestedSimL2DeviceState* free_slot = nullptr;
+        for (auto& d : devices_) {
+            if (d.active != 0u && d.device_uid == frame.device_uid) {
+                slot = &d;
+                break;
+            }
+            if (d.active == 0u && free_slot == nullptr) {
+                free_slot = &d;
+            }
+        }
+        if (slot == nullptr) {
+            if (free_slot == nullptr) {
+                ++rejected_telemetry_frames_;
+                return false;
+            }
+            slot             = free_slot;
+            slot->device_uid = frame.device_uid;
+            slot->active     = 1u;
+        }
+
+        slot->domain_hash       = frame.domain_hash;
+        slot->last_sim_tick     = frame.sim_tick;
+        slot->latest_si_reading = frame.si_reading;
+        slot->channel_kind      = frame.channel_kind;
+        slot->fleet_tier_flags  = frame.fleet_tier_flags;
+        ++slot->accepted_frames;
+        if (frame.trip_kind != 0u) {
+            ++slot->trip_count;
+            slot->last_trip_kind = frame.trip_kind;
+        }
+        ++accepted_telemetry_frames_;
+
+        const uint64_t hlc = HlcClock::MakeTimestamp(
+            now_ms,
+            static_cast<uint16_t>(frame.sequence_num & 0xffffu)
+        );
+        if (crdt != nullptr && frame.exergy_delta_uj != 0LL) {
+            StateDeltaOp dop{};
+            dop.hlc_timestamp = hlc;
+            dop.entity_id     = static_cast<uint32_t>((frame.device_uid & 0xffffffffULL) | 1ULL);
+            dop.property_id   = static_cast<uint16_t>(StateDeltaPropertyId::EXERGY_BALANCE_UJ);
+            dop.op_type       = static_cast<uint8_t>(CrdtOpType::COUNTER_ADD);
+            dop.value_payload = PackSignedDeltaPayload(frame.exergy_delta_uj);
+            (void)crdt->ApplyDelta(dop, static_cast<int64_t>(now_ms));
+        }
+        if (trie != nullptr && frame.exergy_delta_uj != 0LL) {
+            MicrogridPartitionOp mop{};
+            mop.microgrid_domain_id = (frame.domain_hash != 0ULL) ? frame.domain_hash : 101ULL;
+            mop.asset_key_hash      = frame.device_uid;
+            mop.hlc_timestamp       = hlc;
+            mop.op_seq              = ++shard_op_seq_;
+            mop.delta_value_uj      = frame.exergy_delta_uj;
+            mop.origin_partition_id = static_cast<uint32_t>(mop.microgrid_domain_id & 0xffffffffULL);
+            mop.op_type             = 1U;
+            (void)trie->ApplyLocalOperation(mop);
+        }
+
+        if (out_lift != nullptr) {
+            out_lift->device_uid             = frame.device_uid;
+            out_lift->domain_hash            = frame.domain_hash;
+            out_lift->sim_tick               = frame.sim_tick;
+            out_lift->sim_time_ms            = frame.sim_time_ms;
+            out_lift->latest_si_reading      = frame.si_reading;
+            out_lift->cumulative_exergy_uj   = frame.exergy_delta_uj;
+            out_lift->accepted_frames        = slot->accepted_frames;
+            out_lift->active_trip_count      = slot->trip_count;
+            out_lift->channel_kind           = frame.channel_kind;
+            out_lift->fleet_tier_flags       = frame.fleet_tier_flags;
+            out_lift->quality_flag           = oasis::uhai::QualityFlags::QUALITY_SIMULATED;
+            out_lift->last_trip_kind         = slot->last_trip_kind;
+            out_lift->partitioned_mesh_links = static_cast<uint8_t>(std::min<uint32_t>(partitioned_links_, 255u));
+        }
+        return true;
+    }
+
+    bool IngestMeshFrame(const oasis::uhai::SimL2MeshFrame& frame) noexcept {
+        if (frame.quality_flag != oasis::uhai::QualityFlags::QUALITY_SIMULATED ||
+            frame.link_uid == 0ULL) {
+            return false;
+        }
+        ++accepted_mesh_frames_;
+        total_dtn_kb_ += frame.payload_kb;
+        if (frame.partitioned != 0u) {
+            ++partitioned_links_;
+        }
+        return true;
+    }
+
+    bool EnqueueDownwardSetpoint(const oasis::uhai::SimL3ToL2ActuationSetpoint& sp) noexcept {
+        if (sp.quality_flag != oasis::uhai::QualityFlags::QUALITY_SIMULATED ||
+            sp.source_layer != 4u ||
+            sp.target_device_uid == 0ULL ||
+            sp.ttl_ms == 0u ||
+            sp.ttl_ms > oasis::uhai::kSimL2MaxSetpointTtlMs) {
+            ++rejected_setpoints_;
+            return false;
+        }
+        if (!downward_queue_.Push(sp)) {
+            ++rejected_setpoints_;
+            return false;
+        }
+        ++enqueued_setpoints_;
+        return true;
+    }
+
+    bool PopDownwardSetpoint(oasis::uhai::SimL3ToL2ActuationSetpoint& out) noexcept {
+        return downward_queue_.Pop(out);
+    }
+
+    [[nodiscard]] const L3IngestedSimL2DeviceState* FindDevice(uint64_t device_uid) const noexcept {
+        for (const auto& d : devices_) {
+            if (d.active != 0u && d.device_uid == device_uid) {
+                return &d;
+            }
+        }
+        return nullptr;
+    }
+
+    [[nodiscard]] uint64_t AcceptedTelemetryFrames() const noexcept { return accepted_telemetry_frames_; }
+    [[nodiscard]] uint64_t RejectedTelemetryFrames() const noexcept { return rejected_telemetry_frames_; }
+    [[nodiscard]] uint64_t AcceptedMeshFrames() const noexcept { return accepted_mesh_frames_; }
+    [[nodiscard]] uint64_t EnqueuedSetpoints() const noexcept { return enqueued_setpoints_; }
+    [[nodiscard]] uint64_t RejectedSetpoints() const noexcept { return rejected_setpoints_; }
+    [[nodiscard]] uint32_t TotalDtnKb() const noexcept { return total_dtn_kb_; }
+    [[nodiscard]] uint32_t PartitionedLinks() const noexcept { return partitioned_links_; }
+    [[nodiscard]] uint32_t PendingDownwardCount() const noexcept { return downward_queue_.Size(); }
+
+private:
+    std::array<L3IngestedSimL2DeviceState, kMaxL3SimL2Devices> devices_{};
+    oasis::uhai::FixedRingQueue<oasis::uhai::SimL3ToL2ActuationSetpoint, 32u> downward_queue_{};
+    uint64_t accepted_telemetry_frames_{0ULL};
+    uint64_t rejected_telemetry_frames_{0ULL};
+    uint64_t accepted_mesh_frames_{0ULL};
+    uint64_t enqueued_setpoints_{0ULL};
+    uint64_t rejected_setpoints_{0ULL};
+    uint64_t shard_op_seq_{0ULL};
+    uint32_t total_dtn_kb_{0u};
+    uint32_t partitioned_links_{0u};
 };
 
 } // namespace oasis::daemons::storaged

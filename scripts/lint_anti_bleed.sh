@@ -200,6 +200,9 @@ done
 for hdr in \
     "core/1_simulation/src/uhai/uhai_ring_buffer.hpp" \
     "core/1_simulation/src/uhai/oasis_physical_observation.hpp" \
+    "core/1_simulation/src/uhai/sim_l2_l3_contract.hpp" \
+    "core/1_simulation/src/engine/l2_sim/sim_l2_fabric.hpp" \
+    "core/1_simulation/src/engine/world/legacy_stochastic_fog.hpp" \
     "src/daemons/col-telemetryd/airgap_filter.hpp" \
     "src/daemons/col-storaged/storaged_engine.hpp" \
     "src/daemons/col-commonsd/commons_engine.hpp" \
@@ -263,11 +266,18 @@ rev_tokens = (
     "locked_resource_bitmap", "wisp_", "vlan_cross_leakage", "sqm_cake_",
     "EthicalDesignVeto", "bbs_allergen_", "zk_allergen_",
     "fiat_vote_weight", "RecursiveBomJobState", "BeaconBootstrapState",
+    "ZeroPhysicalRackAndVaultState", "LotElectricalPanelAndVestibuleState",
+    "SanctuaryLatchAndWorkBeeState", "GammaCultivationCorridorState",
+    "GammaHearthAndBakeryState", "AlphaWorkshopCribState",
+    "AlphaStage2HydronicState", "AlphaToolAndSanctuaryState",
+    "BetaFreightAndTrafficState", "BetaArteryPhysicalPlantState",
+    "BetaMobilityAndBollardState", "TrailExcursionState",
 )
 fwd_tokens = (
     "SomaticAudioStateFrame", "SomaticAudio", "UnifiedPsychologyBundle",
     "AgentDrivesComponent", "StrangeMoodState", "hunger_bp",
     "mood_bp", "heart_rate_bpm", "biological_feel", "steward_drives_",
+    "HealthCoreV1", "HealthNutritionV2Delta",
 )
 errs = []
 for p in sorted((root / "core/1_simulation/src/engine").rglob("*.hpp")):
@@ -275,18 +285,23 @@ for p in sorted((root / "core/1_simulation/src/engine").rglob("*.hpp")):
     for tok in rev_tokens:
         if tok in code:
             errs.append(f"SBR-L1B reverse bleed in {p.relative_to(root)}: {tok}")
-for base in (root / "src/daemons", root / "src/stack", root / "core/1_simulation/src/uhai"):
+for base in (root / "src/daemons", root / "src/stack", root / "core/1_simulation/src/uhai", root / "core/1_simulation/src/engine/l2_sim"):
+    if not base.exists():
+        continue
     for p in sorted(list(base.rglob("*.hpp")) + list(base.rglob("*.cpp"))):
         code = strip_cpp(p.read_text(encoding="utf-8"))
         for tok in fwd_tokens:
             if tok in code:
                 errs.append(f"SBR-L1B forward bleed in {p.relative_to(root)}: {tok}")
-for rel in ("core/1_simulation/src/uhai/oasis_physical_observation.hpp", "src/stack/v51_observation_ingestor.hpp"):
+for rel in ("core/1_simulation/src/uhai/oasis_physical_observation.hpp", "core/1_simulation/src/uhai/sim_l2_l3_contract.hpp", "src/stack/v51_observation_ingestor.hpp"):
     code = strip_cpp((root / rel).read_text(encoding="utf-8"))
     if "stress_bp" in code:
         errs.append(f"SBR-L1B somatic leakage in {rel}: stress_bp")
     if re.search(r"\b(float|double)\b", code):
         errs.append(f"IEEE-754 float/double prohibited in {rel}")
+fog_code = strip_cpp((root / "core/1_simulation/src/engine/world/legacy_stochastic_fog.hpp").read_text(encoding="utf-8"))
+if re.search(r"\b(float|double)\b", fog_code):
+    errs.append("IEEE-754 float/double prohibited in legacy_stochastic_fog.hpp")
 if errs:
     for e in errs:
         print(f"ERROR: {e}", file=sys.stderr)
@@ -312,6 +327,9 @@ if ! python3 "${REPO_ROOT}/tools/sdd_compiler/sdd_compiler.py" validate-cgroups 
     FAIL=1
 fi
 if ! python3 "${REPO_ROOT}/tools/sdd_compiler/sdd_compiler.py" verify-mode-k --repo-root "${REPO_ROOT}"; then
+    FAIL=1
+fi
+if ! python3 "${REPO_ROOT}/tools/sdd_compiler/sdd_compiler.py" verify-gates-abc --repo-root "${REPO_ROOT}"; then
     FAIL=1
 fi
 if [ -d "${REPO_ROOT}/core/1_simulation/src/build_native/CMakeFiles/col_telemetryd.dir" ]; then

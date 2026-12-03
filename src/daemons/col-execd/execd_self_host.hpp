@@ -27,8 +27,10 @@
 
 #if __has_include("uhai/uhai_ring_buffer.hpp")
 #include "uhai/uhai_ring_buffer.hpp"
+#include "uhai/sim_l2_l3_contract.hpp"
 #else
 #include "../../../core/1_simulation/src/uhai/uhai_ring_buffer.hpp"
+#include "../../../core/1_simulation/src/uhai/sim_l2_l3_contract.hpp"
 #endif
 
 #if defined(__clang__)
@@ -2396,6 +2398,83 @@ namespace detail_s34 {
         : static_cast<int64_t>(policy.target_soil_moisture_bp);
     cmd.slew_rate_si_per_sec = 500LL;
     return cmd;
+}
+
+[[nodiscard]] inline bool EvaluateL3LiftAndOrchestrate(
+    const oasis::uhai::L3ToL4LiftDigest&      lift,
+    uint64_t                                   next_cmd_id,
+    oasis::uhai::SimL3ToL2ActuationSetpoint&   out_setpoint,
+    oasis::uhai::L4OrchestratedTaskRecord&     out_task
+) noexcept {
+    if (lift.quality_flag != oasis::uhai::QualityFlags::QUALITY_SIMULATED || lift.device_uid == 0ULL) {
+        return false;
+    }
+    out_setpoint = oasis::uhai::SimL3ToL2ActuationSetpoint{};
+    out_task     = oasis::uhai::L4OrchestratedTaskRecord{};
+
+    out_setpoint.command_id         = next_cmd_id;
+    out_setpoint.target_device_uid  = lift.device_uid;
+    out_setpoint.issued_sim_time_ms = lift.sim_time_ms;
+    out_setpoint.ttl_ms             = 30'000u;
+    out_setpoint.channel_kind       = lift.channel_kind;
+    out_setpoint.quality_flag       = oasis::uhai::QualityFlags::QUALITY_SIMULATED;
+    out_setpoint.source_layer       = 4u;
+
+    out_task.task_uid               = next_cmd_id;
+    out_task.target_device_uid      = lift.device_uid;
+    out_task.issued_sim_time_ms     = lift.sim_time_ms;
+    out_task.channel_kind           = lift.channel_kind;
+    out_task.blocks_manual_3d       = 0u;
+    out_task.quality_flag           = oasis::uhai::QualityFlags::QUALITY_SIMULATED;
+
+    const char* tag = "steady_monitor";
+    const auto ch   = static_cast<oasis::uhai::SimL2ChannelKind>(lift.channel_kind);
+    if (ch == oasis::uhai::SimL2ChannelKind::POWER_CT_CLAMP_MW && lift.latest_si_reading >= 9'600'000LL) {
+        out_setpoint.priority_tier       = 999u;
+        out_setpoint.target_si_value     = 425'000LL;
+        out_task.priority_tier           = 999u;
+        out_task.task_code               = 101u;
+        out_task.recommended_action_code = 1u;
+        out_task.requires_human_review   = 0u;
+        tag                              = "power_shed_auto";
+    } else if (ch == oasis::uhai::SimL2ChannelKind::THERMAL_PROBE_MK && lift.latest_si_reading >= 321'150LL) {
+        out_setpoint.priority_tier       = 999u;
+        out_setpoint.target_si_value     = 321'150LL;
+        out_task.priority_tier           = 999u;
+        out_task.task_code               = 102u;
+        out_task.recommended_action_code = 2u;
+        out_task.requires_human_review   = 1u;
+        tag                              = "scald_trim_auto";
+    } else if (ch == oasis::uhai::SimL2ChannelKind::REED_SWITCH_LATCH && lift.latest_si_reading != 0LL) {
+        out_setpoint.priority_tier       = 980u;
+        out_setpoint.target_si_value     = 120'000LL;
+        out_task.priority_tier           = 980u;
+        out_task.task_code               = 103u;
+        out_task.recommended_action_code = 3u;
+        out_task.requires_human_review   = 0u;
+        tag                              = "autonomic_hold";
+    } else if (ch == oasis::uhai::SimL2ChannelKind::SOIL_MOISTURE_BP && lift.latest_si_reading < 3'500LL) {
+        out_setpoint.priority_tier       = 950u;
+        out_setpoint.target_si_value     = 4'200LL;
+        out_task.priority_tier           = 950u;
+        out_task.task_code               = 104u;
+        out_task.recommended_action_code = 4u;
+        out_task.requires_human_review   = 0u;
+        tag                              = "drip_irrigate";
+    } else {
+        out_setpoint.priority_tier       = 900u;
+        out_setpoint.target_si_value     = lift.latest_si_reading;
+        out_task.priority_tier           = 900u;
+        out_task.task_code               = 100u;
+        out_task.recommended_action_code = 0u;
+        out_task.requires_human_review   = 0u;
+        tag                              = "compute_heat";
+    }
+    out_task.target_si_value = out_setpoint.target_si_value;
+    const size_t tag_len     = std::min<size_t>(std::strlen(tag), out_task.task_tag.size() - 1u);
+    std::memcpy(out_task.task_tag.data(), tag, tag_len);
+    out_task.task_tag[tag_len] = '\0';
+    return true;
 }
 
 } // namespace oasis::daemons::execd

@@ -177,6 +177,97 @@ class TestSddCompilerGate0AndModeK(unittest.TestCase):
             report = json.loads(out_json.read_text(encoding="utf-8"))
             self.assertTrue(report.get("passed"))
             self.assertEqual(report.get("modeKVerified"), True)
+            self.assertEqual(report.get("gatesAbcVerified"), True)
+
+    def test_verify_gates_abc_with_valid_and_invalid_seam_reports(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            t = Path(tmp)
+            valid_seam = t / "valid_seam.json"
+            valid_seam.write_text(json.dumps({
+                "schema": "collective.sim_l2_seam_report.v1",
+                "ticks": 240,
+                "l3_frames_ingested": 240,
+                "l3_mesh_ingested": 24,
+                "l4_tasks_generated": 240,
+                "l4_to_l3_setpoints": 240,
+                "l3_to_sim_l2_popped": 240,
+                "l7_impulses_generated": 6,
+                "l3_crdt_exergy_uj": 9000000000,
+                "airgap_0x01_blocked": True,
+                "blocks_manual_3d_zero": True,
+                "determinism_ok": True,
+                "sha256_seam": "abc123",
+            }), encoding="utf-8")
+
+            res_ok = subprocess.run(
+                [sys.executable, str(SDD_COMPILER), "verify-gates-abc",
+                 "--repo-root", str(ROOT), "--seam-report", str(valid_seam)],
+                capture_output=True, text=True, check=False,
+            )
+            self.assertEqual(res_ok.returncode, 0, res_ok.stderr + res_ok.stdout)
+
+            bad_airgap = t / "bad_airgap_seam.json"
+            bad_airgap.write_text(json.dumps({
+                "schema": "collective.sim_l2_seam_report.v1",
+                "ticks": 240,
+                "l3_frames_ingested": 240,
+                "l3_mesh_ingested": 24,
+                "l4_tasks_generated": 240,
+                "l4_to_l3_setpoints": 240,
+                "l3_to_sim_l2_popped": 240,
+                "l7_impulses_generated": 6,
+                "airgap_0x01_blocked": False,
+                "blocks_manual_3d_zero": True,
+                "determinism_ok": True,
+            }), encoding="utf-8")
+            res_bad_airgap = subprocess.run(
+                [sys.executable, str(SDD_COMPILER), "verify-gates-abc",
+                 "--repo-root", str(ROOT), "--seam-report", str(bad_airgap)],
+                capture_output=True, text=True, check=False,
+            )
+            self.assertNotEqual(res_bad_airgap.returncode, 0)
+
+            bad_l3 = t / "bad_l3_seam.json"
+            bad_l3.write_text(json.dumps({
+                "schema": "collective.sim_l2_seam_report.v1",
+                "ticks": 240,
+                "l3_frames_ingested": 0,
+                "l3_mesh_ingested": 24,
+                "l4_tasks_generated": 240,
+                "l4_to_l3_setpoints": 240,
+                "l3_to_sim_l2_popped": 240,
+                "l7_impulses_generated": 6,
+                "airgap_0x01_blocked": True,
+                "blocks_manual_3d_zero": True,
+                "determinism_ok": True,
+            }), encoding="utf-8")
+            res_bad_l3 = subprocess.run(
+                [sys.executable, str(SDD_COMPILER), "verify-gates-abc",
+                 "--repo-root", str(ROOT), "--seam-report", str(bad_l3)],
+                capture_output=True, text=True, check=False,
+            )
+            self.assertNotEqual(res_bad_l3.returncode, 0)
+
+            bad_blocks = t / "bad_blocks_seam.json"
+            bad_blocks.write_text(json.dumps({
+                "schema": "collective.sim_l2_seam_report.v1",
+                "ticks": 240,
+                "l3_frames_ingested": 240,
+                "l3_mesh_ingested": 24,
+                "l4_tasks_generated": 240,
+                "l4_to_l3_setpoints": 240,
+                "l3_to_sim_l2_popped": 240,
+                "l7_impulses_generated": 6,
+                "airgap_0x01_blocked": True,
+                "blocks_manual_3d_zero": False,
+                "determinism_ok": True,
+            }), encoding="utf-8")
+            res_bad_blocks = subprocess.run(
+                [sys.executable, str(SDD_COMPILER), "verify-gates-abc",
+                 "--repo-root", str(ROOT), "--seam-report", str(bad_blocks)],
+                capture_output=True, text=True, check=False,
+            )
+            self.assertNotEqual(res_bad_blocks.returncode, 0)
 
 
 if __name__ == "__main__":

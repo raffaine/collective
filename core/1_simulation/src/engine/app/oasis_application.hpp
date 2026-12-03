@@ -136,7 +136,9 @@ public:
 
         (void)ecs_.progress(1.0f / 60.0f);
 
-        render_bridge_.SyncDynamicVoxelsAndAvatarToRenderer(world_, autonomy_, tick_count_);
+        render_bridge_.SyncDynamicVoxelsAndAvatarToRenderer(
+            world_, autonomy_, tick_count_, plant_.LegacyFog().RecededFogRadiusM()
+        );
         const auto t_render_prep_end = Clock::now();
 
         render_bridge_.RenderAndRecordBudget(t_frame_start, t_render_prep_end);
@@ -240,7 +242,7 @@ public:
         oasis::uhai::OasisPhysicalObservationSnapshot obs{};
         const auto stocks = plant_.GatherLiveParcelBoundaryStocks(world_.Grid(), !autonomy_.hens_.empty());
         const auto& roster = autonomy_.Roster();
-        const auto& rack   = plant_.ScenarioZeroRackTelemetry();
+        const auto& rack   = plant_.ThermalComputePlantTelemetry();
 
         obs.sim_ticks           = tick_count_;
         obs.sim_time_s          = clock_.TotalSimSeconds();
@@ -566,11 +568,16 @@ public:
     }
     [[nodiscard]] const oasis::core::federation::FederationConsolidationResult& FederationConsolidation() const noexcept { return plant_.FederationConsolidation(); }
 
-    // Scenario Zero Rack & Socratic/Autonomy forwarders
+    // Thermal Compute Plant, SimL2 Fabric, Legacy Stochastic Fog & Socratic/Autonomy forwarders
     void SetScenarioZeroCiBatchActiveForTest(bool active) noexcept { plant_.SetScenarioZeroCiBatchActiveForTest(active); }
     void SetScenarioZeroOfficeTempMkForTest(uint32_t temp_mk) noexcept { plant_.SetScenarioZeroOfficeTempMkForTest(temp_mk); }
-    void StepScenarioZeroRackForTest(uint32_t sim_dt_ms) noexcept { plant_.StepScenarioZeroRackThermalLoop(sim_dt_ms); }
+    void StepScenarioZeroRackForTest(uint32_t sim_dt_ms) noexcept { plant_.StepThermalComputePlantLoop(sim_dt_ms); }
+    [[nodiscard]] const ThermalComputePlantState& ThermalComputePlantTelemetry() const noexcept { return plant_.ThermalComputePlantTelemetry(); }
     [[nodiscard]] const ScenarioZeroRackState& ScenarioZeroRackTelemetry() const noexcept { return plant_.ScenarioZeroRackTelemetry(); }
+    [[nodiscard]] const l2_sim::SimL2Fabric& SimL2() const noexcept { return plant_.SimL2(); }
+    [[nodiscard]] l2_sim::SimL2Fabric& MutableSimL2() noexcept { return plant_.MutableSimL2(); }
+    [[nodiscard]] const world::LegacyStochasticFogEngine& LegacyFog() const noexcept { return plant_.LegacyFog(); }
+    [[nodiscard]] world::LegacyStochasticFogEngine& MutableLegacyFog() noexcept { return plant_.MutableLegacyFog(); }
     [[nodiscard]] const std::vector<GridCoord>& AutonomyWalkPath() const noexcept { return autonomy_.autonomy_walk_path_; }
     bool RegisterSpatialThermalEmitter(uint64_t uid, int32_t x_mm, int32_t y_mm, int32_t z_mm, int32_t sx, int32_t sy, int32_t sz, uint32_t mk = kDefaultThermalHeaterMk) noexcept {
         AffordanceDescriptor d{};
@@ -670,7 +677,7 @@ private:
         }
         const uint16_t exterior_cb = truck_near ? 680u : 480u;
         const uint16_t bedroom_cb  = sitl_.DoorLatchClosed() ? 220u : 380u;
-        const uint8_t  hearth_q8   = plant_.ScenarioZeroRackTelemetry().active_ci_batch_running ? 200u : 48u;
+        const uint8_t  hearth_q8   = plant_.ThermalComputePlantTelemetry().active_ci_batch_running ? 200u : 48u;
         const uint8_t  flow_q8     = (water_flow_q8_cached_hint()) ? 160u : 64u;
         const uint8_t  work_cue    = (autonomy_.active_task_.stage != TaskStage::IDLE) ? 1u : 0u;
         const uint8_t  shiver      = (temp_mk < 285'150u) ? 1u : 0u;

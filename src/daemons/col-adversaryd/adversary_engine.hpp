@@ -11,6 +11,11 @@
 #include <array>
 #include <optional>
 #include "uhai/uhai_ring_buffer.hpp"
+#if __has_include("uhai/sim_l2_l3_contract.hpp")
+#include "uhai/sim_l2_l3_contract.hpp"
+#else
+#include "../../../core/1_simulation/src/uhai/sim_l2_l3_contract.hpp"
+#endif
 
 namespace collective::l7 {
 
@@ -2032,12 +2037,61 @@ static_assert(sizeof(ScenarioOmegaDecouplingState) == 16,
     return st;
 }
 
+[[nodiscard]] constexpr oasis::uhai::L7DesFogShockImpulse BuildDesFogShockImpulse(
+    ThreatLevel        level,
+    AdversaryEventType ev_type,
+    uint64_t           seq,
+    uint64_t           sim_time_ms
+) noexcept {
+    oasis::uhai::L7DesFogShockImpulse imp{};
+    imp.event_seq            = seq;
+    imp.sim_time_ms          = sim_time_ms;
+    imp.threat_level         = static_cast<uint8_t>(level);
+    imp.quality_flag         = oasis::uhai::QualityFlags::QUALITY_SIMULATED;
+    imp.duration_sim_s       = 3'600u;
+    imp.utility_rate_mult_bp = 10'000u;
+
+    const uint32_t level_scale =
+        (level == ThreatLevel::LEVEL_3_SIEGE) ? 3u :
+        (level == ThreatLevel::LEVEL_2_HOSTILE) ? 2u : 1u;
+
+    switch (ev_type) {
+        case AdversaryEventType::UTILITY_SURPRISE_RATE_ADJUSTMENT:
+        case AdversaryEventType::UTILITY_BACKFEED_CURTAILMENT:
+        case AdversaryEventType::UTILITY_DISCONNECT_WARNING:
+        case AdversaryEventType::UTILITY_DISCONNECT_ORDER:
+            imp.domain_id            = 1u; // ENERGY_GRID
+            imp.hazard_delta_bp      = 800u * level_scale;
+            imp.utility_rate_mult_bp = 10'000u + 5'000u * level_scale;
+            break;
+        case AdversaryEventType::MUNICIPAL_INSPECTION_SCHEDULED:
+        case AdversaryEventType::MUNICIPAL_CITATION_ISSUED:
+        case AdversaryEventType::MUNICIPAL_STOP_WORK_ORDER:
+        case AdversaryEventType::MUNICIPAL_ABATEMENT_HEARING:
+        case AdversaryEventType::MUNICIPAL_LEGAL_SEVERANCE:
+            imp.domain_id       = 5u; // FABRICATION_TOOLS
+            imp.hazard_delta_bp = 600u * level_scale;
+            break;
+        case AdversaryEventType::BANKING_MERCHANT_RESERVE_HOLD:
+        case AdversaryEventType::BANKING_ALGORITHMIC_FREEZE:
+            imp.domain_id       = 4u; // FOOD_NOURISHMENT
+            imp.hazard_delta_bp = 700u * level_scale;
+            break;
+        default:
+            imp.domain_id       = 0u; // COMPUTE_DATA
+            imp.hazard_delta_bp = 400u * level_scale;
+            break;
+    }
+    return imp;
+}
+
 } // namespace collective::l7
 
 namespace oasis::adversary {
     using collective::l7::ThreatLevel;
     using collective::l7::AdversaryConfig;
     using collective::l7::AdversaryEventType;
+    using collective::l7::BuildDesFogShockImpulse;
     using collective::l7::MunicipalFsmState;
     using collective::l7::AdversaryEvent;
     using collective::l7::PcgXshRr32;

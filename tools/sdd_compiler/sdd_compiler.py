@@ -520,12 +520,18 @@ def build_arg_parser() -> argparse.ArgumentParser:
     vme.add_argument("--manual", type=Path, required=True, help="Mode 0 manual observation (.bin 144 B or .json).")
     vme.add_argument("--automated", type=Path, required=True, help="Mode 1 automated observation (.bin 144 B or .json).")
 
-    sub.add_parser("verify-mode-k", parents=[common], help="Verify Mode K WCAG 2.2 AAA e-ink CSS, 4 <col-*> WebComponents, QUDT SI localizer, & shell de-nag.")
+    sub.add_parser("verify-mode-k", parents=[common], help="Verify Mode K WCAG 2.2 AAA e-ink CSS, 5 <col-*> WebComponents, QUDT SI localizer, & dual-mode shell copy.")
 
-    qf = sub.add_parser("qualify", parents=[common], help="Run full Track 0 SDD qualification suite (manifest, cgroups, Mode K, optional binaries & Gate 0).")
+    vga = sub.add_parser("verify-gates-abc", parents=[common], help="Verify V9.1 Track 0.5 Gate A (Direct 3D + anti-hardcoding), Gate B (SimL2<->L3..L7 seam), and Gate C (ontology-adaptive L6 + Mode K).")
+    vga.add_argument("--manual", type=Path, required=False, default=None, help="Optional Mode 0 observation (.bin 144 B or .json) for Gate A.")
+    vga.add_argument("--automated", type=Path, required=False, default=None, help="Optional Mode 1 observation (.bin 144 B or .json) for Gate B.")
+    vga.add_argument("--seam-report", type=Path, required=False, default=None, help="Optional col_test_runner --seam-out JSON report for Gate B.")
+
+    qf = sub.add_parser("qualify", parents=[common], help="Run full Track 0/0.5 SDD qualification suite (manifest, cgroups, Mode K, Gates A/B/C, optional binaries & Gate 0).")
     qf.add_argument("--build-dir", type=Path, required=False, default=None, help="Optional native CMake build directory for objdump zero-float check.")
-    qf.add_argument("--manual", type=Path, required=False, default=None, help="Optional Mode 0 observation for Gate 0A/0B.")
-    qf.add_argument("--automated", type=Path, required=False, default=None, help="Optional Mode 1 observation for Gate 0A/0B.")
+    qf.add_argument("--manual", type=Path, required=False, default=None, help="Optional Mode 0 observation for Gate 0A/0B & Gates A/B.")
+    qf.add_argument("--automated", type=Path, required=False, default=None, help="Optional Mode 1 observation for Gate 0A/0B & Gate B.")
+    qf.add_argument("--seam-report", type=Path, required=False, default=None, help="Optional col_test_runner --seam-out JSON report for Gate B.")
     qf.add_argument("--out", type=Path, required=False, default=None, help="Optional canonical RFC-8785 qualification report JSON output path.")
     return parser
 
@@ -715,6 +721,28 @@ def cmd_verify_manual_equivalence(manual_path: Path, automated_path: Path) -> in
     return 0
 
 
+RETIRED_V90_SCENARIO_STRUCTS = (
+    "ZeroPhysicalRackAndVaultState",
+    "LotElectricalPanelAndVestibuleState",
+    "SanctuaryLatchAndWorkBeeState",
+    "GammaCultivationCorridorState",
+    "GammaHearthAndBakeryState",
+    "AlphaWorkshopCribState",
+    "AlphaStage2HydronicState",
+    "AlphaToolAndSanctuaryState",
+    "BetaFreightAndTrafficState",
+    "BetaArteryPhysicalPlantState",
+    "BetaMobilityAndBollardState",
+    "TrailExcursionState",
+)
+
+
+def _strip_cpp_comments(text: str) -> str:
+    import re as _re
+    no_blk = _re.sub(r"/\*.*?\*/", "", text, flags=_re.S)
+    return "\n".join(line.split("//")[0] for line in no_blk.splitlines())
+
+
 def cmd_verify_mode_k(repo_root: Path) -> int:
     errors: list[str] = []
     web_root = repo_root / "core/1_simulation/src/web"
@@ -725,6 +753,7 @@ def cmd_verify_mode_k(repo_root: Path) -> int:
         web_root / "components/col_readback_card.js",
         web_root / "components/col_nutrition_label.js",
         web_root / "components/col_accessibility_bar.js",
+        web_root / "components/col_ontology_lens.js",
     )
 
     if not eink_css.is_file():
@@ -753,6 +782,7 @@ def cmd_verify_mode_k(repo_root: Path) -> int:
     companion_html = web_root / "companion/index.html"
     companion_js = web_root / "js/companion_l6.js"
     daemon_js = web_root / "js/daemon_client.js"
+    hud_js = web_root / "js/hud_feel.js"
     build_wasm_sh = repo_root / "core/1_simulation/src/build_wasm.sh"
 
     for html_path in (shell_html, companion_html):
@@ -764,17 +794,34 @@ def cmd_verify_mode_k(repo_root: Path) -> int:
             errors.append(f"{html_path.name} does not link eink-1bit.css")
         if "<progress" in html_txt:
             errors.append(f"Prohibited <progress tag found in {html_path.name}")
+        if "col_ontology_lens.js" not in html_txt:
+            errors.append(f"{html_path.name} missing col_ontology_lens.js script tag")
 
-    if shell_html.is_file() and "Manual Mode" not in shell_html.read_text(encoding="utf-8"):
-        errors.append("shell_minimal.html missing calm Manual Mode badge copy")
+    if shell_html.is_file():
+        stxt = shell_html.read_text(encoding="utf-8")
+        if "Direct 3D Mode" not in stxt:
+            errors.append("shell_minimal.html missing calm 'Direct 3D Mode' badge copy")
+        if "Stack/L6 Tools Optional" in stxt:
+            errors.append("shell_minimal.html retains deprecated 'Stack/L6 Tools Optional' phrasing")
     if daemon_js.is_file():
         dtxt = daemon_js.read_text(encoding="utf-8")
-        if "connectStack" not in dtxt or "Manual Mode" not in dtxt:
-            errors.append("daemon_client.js missing opt-in connectStack / Manual Mode badge")
+        for req_tok in ("connectStack", "fetchDomainOntologySchema", "Direct 3D Mode", "Sovereign Stack Live"):
+            if req_tok not in dtxt:
+                errors.append(f"daemon_client.js missing '{req_tok}'")
+        if "Stack/L6 Tools Optional" in dtxt:
+            errors.append("daemon_client.js retains deprecated 'Stack/L6 Tools Optional' phrasing")
+    if hud_js.is_file():
+        htxt = hud_js.read_text(encoding="utf-8")
+        if "Stack/L6 Tools Optional" in htxt:
+            errors.append("hud_feel.js retains deprecated 'Stack/L6 Tools Optional' phrasing")
+        if "<progress" in htxt:
+            errors.append("Prohibited <progress tag found in hud_feel.js")
     if companion_js.is_file():
         ctxt = companion_js.read_text(encoding="utf-8")
         if "Start the 6 native daemons" in ctxt:
             errors.append("companion_l6.js retains stale 'Start the 6 native daemons' nag string")
+        if "Stack/L6 Tools Optional" in ctxt:
+            errors.append("companion_l6.js retains deprecated 'Stack/L6 Tools Optional' phrasing")
         if "Connect the 9 native Sovereign Stack daemons" not in ctxt:
             errors.append("companion_l6.js missing 'Connect the 9 native Sovereign Stack daemons' copy")
         if "<progress" in ctxt:
@@ -787,7 +834,160 @@ def cmd_verify_mode_k(repo_root: Path) -> int:
             print(f"[sdd_compiler] ERROR: {err}", file=sys.stderr)
         return 1
 
-    print("[sdd_compiler] verify-mode-k OK: WCAG 2.2 AAA e-ink CSS, 4 <col-*> WebComponents, QUDT SI localizer, 0 <progress>, de-nagged shell verified.")
+    print("[sdd_compiler] verify-mode-k OK: WCAG 2.2 AAA e-ink CSS, 5 <col-*> WebComponents (incl. <col-ontology-lens>), QUDT SI localizer, 0 <progress>, dual-mode shell verified.")
+    return 0
+
+
+def cmd_verify_gates_abc(
+    repo_root: Path,
+    manual_path: Path | None = None,
+    automated_path: Path | None = None,
+    seam_report_path: Path | None = None,
+) -> int:
+    errors: list[str] = []
+    web_root = repo_root / "core/1_simulation/src/web"
+    engine_dir = repo_root / "core/1_simulation/src/engine"
+    shell_html = repo_root / "core/1_simulation/src/shell_minimal.html"
+    companion_html = web_root / "companion/index.html"
+    daemon_js = web_root / "js/daemon_client.js"
+    lens_js = web_root / "components/col_ontology_lens.js"
+    gateway_hpp = repo_root / "src/daemons/col-gatewayd/gateway_server.hpp"
+    build_wasm_sh = repo_root / "core/1_simulation/src/build_wasm.sh"
+
+    # Gate A: Direct 3D + Apprentice Viability & Anti-Hardcoding
+    web_scan_files: list[Path] = []
+    for cand in (shell_html, companion_html):
+        if cand.is_file():
+            web_scan_files.append(cand)
+    if web_root.is_dir():
+        web_scan_files.extend(sorted(web_root.rglob("*.js")))
+    for wf in web_scan_files:
+        wtxt = wf.read_text(encoding="utf-8")
+        if "<progress" in wtxt:
+            errors.append(f"Gate A failed: prohibited <progress tag in {wf.relative_to(repo_root)}")
+        if "Stack/L6 Tools Optional" in wtxt:
+            errors.append(f"Gate A failed: deprecated 'Stack/L6 Tools Optional' in {wf.relative_to(repo_root)}")
+
+    if not engine_dir.is_dir():
+        errors.append(f"Gate A failed: missing engine directory {engine_dir}")
+    else:
+        for hdr in sorted(engine_dir.rglob("*.hpp")):
+            code = _strip_cpp_comments(hdr.read_text(encoding="utf-8"))
+            for tok in RETIRED_V90_SCENARIO_STRUCTS:
+                if tok in code:
+                    errors.append(f"Gate A failed: retired V9.0 scenario struct '{tok}' in {hdr.relative_to(repo_root)}")
+
+    if manual_path is not None:
+        try:
+            m0 = _load_physical_observation(manual_path)
+            if int(m0.get("sim_ticks", 0)) <= 0:
+                errors.append("Gate A failed: manual sim_ticks must be > 0")
+            if int(m0.get("tick_alloc_delta", 1)) != 0:
+                errors.append(f"Gate A failed: manual tick_alloc_delta must be 0 (got {m0.get('tick_alloc_delta')})")
+            if int(m0.get("wasm_heap_bytes", 0)) > 268435456:
+                errors.append(f"Gate A failed: manual wasm_heap_bytes exceeds 256 MiB ({m0.get('wasm_heap_bytes')})")
+            if int(m0.get("food_kcal_available", 0)) < 1800:
+                errors.append(f"Gate A failed: manual food_kcal_available below 1800 ({m0.get('food_kcal_available')})")
+            if int(m0.get("min_enclosed_temp_mk", 0)) < 285150:
+                errors.append(f"Gate A failed: manual min_enclosed_temp_mk below 285150 mK ({m0.get('min_enclosed_temp_mk')})")
+            if int(m0.get("active_burnout_count", 0)) != 0:
+                errors.append(f"Gate A failed: manual active_burnout_count must be 0 ({m0.get('active_burnout_count')})")
+        except Exception as exc:
+            errors.append(f"Gate A failed: unable to load manual observation: {exc}")
+
+    # Gate B: Full-Stack SimL2 <-> L3..L7 Live Seam & Earned Toil Relief
+    for req_hdr in (
+        repo_root / "core/1_simulation/src/uhai/sim_l2_l3_contract.hpp",
+        repo_root / "core/1_simulation/src/engine/l2_sim/sim_l2_fabric.hpp",
+        repo_root / "core/1_simulation/src/engine/world/legacy_stochastic_fog.hpp",
+    ):
+        if not req_hdr.is_file():
+            errors.append(f"Gate B failed: missing required SimL2/Fog header {req_hdr.relative_to(repo_root)}")
+
+    if seam_report_path is not None:
+        try:
+            seam_doc = json.loads(seam_report_path.read_text(encoding="utf-8"))
+            if seam_doc.get("schema") != "collective.sim_l2_seam_report.v1":
+                errors.append(f"Gate B failed: unexpected seam schema '{seam_doc.get('schema')}'")
+            for count_field in (
+                "l3_frames_ingested",
+                "l4_tasks_generated",
+                "l4_to_l3_setpoints",
+                "l3_to_sim_l2_popped",
+                "l7_impulses_generated",
+            ):
+                if int(seam_doc.get(count_field, 0)) <= 0:
+                    errors.append(f"Gate B failed: seam report '{count_field}' must be > 0 (got {seam_doc.get(count_field)})")
+            if seam_doc.get("airgap_0x01_blocked") is not True:
+                errors.append("Gate B failed: seam report 'airgap_0x01_blocked' must be true")
+            if seam_doc.get("blocks_manual_3d_zero") is not True:
+                errors.append("Gate B failed: seam report 'blocks_manual_3d_zero' must be true")
+            if seam_doc.get("determinism_ok") is not True:
+                errors.append("Gate B failed: seam report 'determinism_ok' must be true")
+        except Exception as exc:
+            errors.append(f"Gate B failed: invalid seam report '{seam_report_path}': {exc}")
+
+    if manual_path is not None and automated_path is not None:
+        if cmd_verify_manual_equivalence(manual_path, automated_path) != 0:
+            errors.append("Gate B failed: verify-manual-equivalence returned non-zero")
+
+    # Gate C: Ontologically Adaptable L6 Apps + Mode K Accessibility
+    if not lens_js.is_file():
+        errors.append(f"Gate C failed: missing {lens_js.relative_to(repo_root)}")
+    else:
+        lens_txt = lens_js.read_text(encoding="utf-8")
+        for tok in (
+            "customElements.define('col-ontology-lens'",
+            "adaptOntology",
+            "loadFromGateway",
+            "sh:property",
+            "OasisQudtSiLocalizer",
+            "col-shacl-form",
+            "col-readback-card",
+        ):
+            if tok not in lens_txt:
+                errors.append(f"Gate C failed: col_ontology_lens.js missing '{tok}'")
+
+    for html_path in (shell_html, companion_html):
+        if not html_path.is_file():
+            errors.append(f"Gate C failed: missing {html_path.relative_to(repo_root)}")
+        else:
+            htxt = html_path.read_text(encoding="utf-8")
+            if "col_ontology_lens.js" not in htxt:
+                errors.append(f"Gate C failed: {html_path.name} missing col_ontology_lens.js script tag")
+            if "eink-1bit.css" not in htxt:
+                errors.append(f"Gate C failed: {html_path.name} missing eink-1bit.css link")
+
+    if not daemon_js.is_file():
+        errors.append("Gate C failed: missing daemon_client.js")
+    else:
+        dtxt = daemon_js.read_text(encoding="utf-8")
+        if "fetchDomainOntologySchema" not in dtxt or "/api/l6/v1/ontology/schema" not in dtxt:
+            errors.append("Gate C failed: daemon_client.js missing fetchDomainOntologySchema / /api/l6/v1/ontology/schema")
+
+    if not gateway_hpp.is_file():
+        errors.append("Gate C failed: missing gateway_server.hpp")
+    else:
+        gtxt = gateway_hpp.read_text(encoding="utf-8")
+        if "/api/l6/v1/ontology/schema" not in gtxt or "HandleL6OntologySchemaGet" not in gtxt:
+            errors.append("Gate C failed: gateway_server.hpp missing /api/l6/v1/ontology/schema / HandleL6OntologySchemaGet")
+
+    if not build_wasm_sh.is_file() or "web/components" not in build_wasm_sh.read_text(encoding="utf-8"):
+        errors.append("Gate C failed: build_wasm.sh does not bundle web/components")
+
+    if cmd_verify_mode_k(repo_root) != 0:
+        errors.append("Gate C failed: verify-mode-k returned non-zero")
+
+    if errors:
+        for err in errors:
+            print(f"[sdd_compiler] ERROR: {err}", file=sys.stderr)
+        return 1
+
+    print(
+        f"[sdd_compiler] verify-gates-abc OK: Gate A (anti-hardcoding, 0 <progress), "
+        f"Gate B (SimL2<->L3..L7 seam report={'yes' if seam_report_path else 'header-only'}), "
+        f"Gate C (<col-ontology-lens> + Mode K) PASSED."
+    )
     return 0
 
 
@@ -797,12 +997,15 @@ def cmd_qualify(
     manual_path: Path | None,
     automated_path: Path | None,
     out_path: Path | None,
+    seam_report_path: Path | None = None,
 ) -> int:
     if cmd_validate_manifest(repo_root) != 0:
         return 1
     if cmd_validate_cgroups(repo_root) != 0:
         return 1
     if cmd_verify_mode_k(repo_root) != 0:
+        return 1
+    if cmd_verify_gates_abc(repo_root, manual_path, automated_path, seam_report_path) != 0:
         return 1
 
     binaries_ok = False
@@ -822,6 +1025,7 @@ def cmd_qualify(
         "manifestVerified": True,
         "cgroupsVerified": True,
         "modeKVerified": True,
+        "gatesAbcVerified": True,
         "binariesVerified": binaries_ok,
         "gate0Verified": gate0_ok,
         "passed": True,
@@ -829,7 +1033,7 @@ def cmd_qualify(
     if out_path is not None:
         out_path.parent.mkdir(parents=True, exist_ok=True)
         out_path.write_text(canonical_rfc8785(report) + "\n", encoding="utf-8")
-    print(f"[sdd_compiler] qualify OK: manifest=1 cgroups=1 modeK=1 binaries={int(binaries_ok)} gate0={int(gate0_ok)}")
+    print(f"[sdd_compiler] qualify OK: manifest=1 cgroups=1 modeK=1 gatesABC=1 binaries={int(binaries_ok)} gate0={int(gate0_ok)}")
     return 0
 
 
@@ -850,6 +1054,13 @@ def main(argv: list[str] | None = None) -> int:
         return cmd_verify_manual_equivalence(args.manual.resolve(), args.automated.resolve())
     if args.command == "verify-mode-k":
         return cmd_verify_mode_k(repo_root)
+    if args.command == "verify-gates-abc":
+        return cmd_verify_gates_abc(
+            repo_root,
+            args.manual.resolve() if args.manual else None,
+            args.automated.resolve() if args.automated else None,
+            args.seam_report.resolve() if args.seam_report else None,
+        )
     if args.command == "qualify":
         return cmd_qualify(
             repo_root,
@@ -857,6 +1068,7 @@ def main(argv: list[str] | None = None) -> int:
             args.manual.resolve() if args.manual else None,
             args.automated.resolve() if args.automated else None,
             args.out.resolve() if args.out else None,
+            args.seam_report.resolve() if args.seam_report else None,
         )
     return 1
 

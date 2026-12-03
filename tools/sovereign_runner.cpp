@@ -3,14 +3,25 @@
 #include <cstdint>
 #include <cstdlib>
 #include <cstring>
+#include <fstream>
 #include <iostream>
 #include <string>
 #include <string_view>
 #include <vector>
 
 #include "ed25519_scalar.hpp"
+#if __has_include("airgap_filter.hpp")
+#include "airgap_filter.hpp"
+#else
+#include "../src/daemons/col-telemetryd/airgap_filter.hpp"
+#endif
 #include "storaged_engine.hpp"
 #include "execd_self_host.hpp"
+#if __has_include("adversary_engine.hpp")
+#include "adversary_engine.hpp"
+#else
+#include "../src/daemons/col-adversaryd/adversary_engine.hpp"
+#endif
 #include "v51_observation_ingestor.hpp"
 
 namespace oasis::tools::runner {
@@ -409,12 +420,171 @@ struct alignas(8) Track0ParityResult {
     return out;
 }
 
+struct alignas(8) Track05SeamParityResult {
+    std::string combined_sha256_hex{};
+    uint64_t    ticks{0ULL};
+    uint64_t    l3_frames_ingested{0ULL};
+    uint64_t    l3_mesh_ingested{0ULL};
+    uint64_t    l4_tasks_generated{0ULL};
+    uint64_t    l4_to_l3_setpoints{0ULL};
+    uint64_t    l3_to_sim_l2_popped{0ULL};
+    uint64_t    l7_impulses_generated{0ULL};
+    int64_t     l3_crdt_exergy_uj{0LL};
+    bool        airgap_0x01_blocked{false};
+    bool        determinism_ok{false};
+    bool        blocks_manual_3d_zero{true};
+    [[maybe_unused]] uint8_t pad_[5]{0u, 0u, 0u, 0u, 0u};
+};
+
+[[nodiscard]] inline Track05SeamParityResult RunTrack05SimL2ToL7FullStackParity(
+    uint64_t seed  = 1337ULL,
+    uint32_t ticks = 240U
+) {
+    Track05SeamParityResult res{};
+    res.ticks = ticks;
+    if (ticks == 0U) {
+        res.determinism_ok = false;
+        return res;
+    }
+
+    static constexpr uint64_t kBaseMs = 1'728'750'000'000ULL;
+    oasis::daemons::storaged::DeltaCrdtLedgerEngine crdt{kBaseMs};
+    oasis::daemons::storaged::LocalizedMicrogridStateTrieEngine trie{};
+    oasis::daemons::storaged::SimL2ToL3IngressAdapter l3_adapter{};
+    oasis::airgap::HardwareAirgapFilter hw_airgap{};
+
+    l3_adapter.Reset();
+    hw_airgap.Reset();
+
+    uint64_t rng = seed ^ 0x5E43B1D9ULL;
+    uint64_t cmd_seq = 0ULL;
+    uint64_t imp_seq = 0ULL;
+    bool all_non_blocking = true;
+    bool all_airgap_blocked = true;
+    oasis::stack::crypto::Sha256 digest;
+    static constexpr char kTag[] = "COL-V91-TRACK05-SEAM-PARITY-V1";
+    digest.Update(kTag, sizeof(kTag) - 1U);
+    detail::AppendLe64(digest, seed);
+    detail::AppendLe32(digest, ticks);
+
+    static constexpr std::array<oasis::uhai::SimL2ChannelKind, 4u> kChannels = {
+        oasis::uhai::SimL2ChannelKind::POWER_CT_CLAMP_MW,
+        oasis::uhai::SimL2ChannelKind::THERMAL_PROBE_MK,
+        oasis::uhai::SimL2ChannelKind::REED_SWITCH_LATCH,
+        oasis::uhai::SimL2ChannelKind::SOIL_MOISTURE_BP
+    };
+
+    for (uint32_t t = 1U; t <= ticks; ++t) {
+        const uint64_t now_ms = kBaseMs + static_cast<uint64_t>(t) * 100ULL;
+        const uint64_t r = detail::SplitMix64(rng);
+        const auto ch = kChannels[t % kChannels.size()];
+
+        oasis::uhai::SimL2TelemetryFrame frame{};
+        frame.device_uid       = 0x1000ULL + static_cast<uint64_t>(t % 4U) + 1ULL;
+        frame.sim_tick         = t;
+        frame.sim_time_ms      = now_ms;
+        frame.domain_hash      = 100ULL + static_cast<uint64_t>(t % 4U);
+        frame.sequence_num     = t;
+        frame.channel_kind     = static_cast<uint16_t>(ch);
+        frame.fleet_tier_flags = ((t % 3U) == 0U)
+            ? oasis::uhai::QualityFlags::QUALITY_HARDWARE_ROOT
+            : oasis::uhai::QualityFlags::QUALITY_RETROFIT_HYBRID;
+        frame.quality_flag     = oasis::uhai::QualityFlags::QUALITY_SIMULATED;
+
+        if (ch == oasis::uhai::SimL2ChannelKind::POWER_CT_CLAMP_MW) {
+            frame.si_reading      = ((t % 12U) == 0U) ? 9'850'000LL : 425'000LL;
+            frame.exergy_delta_uj = 45'000'000LL + static_cast<int64_t>(r & 0xfffULL);
+        } else if (ch == oasis::uhai::SimL2ChannelKind::THERMAL_PROBE_MK) {
+            frame.si_reading      = ((t % 20U) == 0U) ? 324'150LL : 312'150LL;
+            frame.exergy_delta_uj = 32'000'000LL;
+        } else if (ch == oasis::uhai::SimL2ChannelKind::REED_SWITCH_LATCH) {
+            frame.si_reading      = ((t % 8U) == 0U) ? 1LL : 0LL;
+            frame.exergy_delta_uj = 0LL;
+        } else {
+            frame.si_reading      = 3'200LL + static_cast<int64_t>(r & 0x3ffULL);
+            frame.exergy_delta_uj = 12'000'000LL;
+        }
+
+        oasis::uhai::L3ToL4LiftDigest lift{};
+        if (l3_adapter.IngestTelemetryFrame(frame, &crdt, &trie, now_ms, &lift)) {
+            res.l3_crdt_exergy_uj += frame.exergy_delta_uj;
+
+            oasis::uhai::SimL3ToL2ActuationSetpoint sp{};
+            oasis::uhai::L4OrchestratedTaskRecord task{};
+            if (oasis::daemons::execd::EvaluateL3LiftAndOrchestrate(lift, ++cmd_seq, sp, task)) {
+                ++res.l4_tasks_generated;
+                if (task.blocks_manual_3d != 0u) {
+                    all_non_blocking = false;
+                }
+                if (l3_adapter.EnqueueDownwardSetpoint(sp)) {
+                    ++res.l4_to_l3_setpoints;
+                }
+                if (oasis::airgap::EvaluateSimL3SetpointIsolation(hw_airgap, sp) !=
+                    oasis::airgap::AirgapDecision::DROPPED_SIMULATED_SECURITY_VIOLATION) {
+                    all_airgap_blocked = false;
+                }
+                detail::AppendLe64(digest, task.task_uid);
+                detail::AppendSignedLe64(digest, sp.target_si_value);
+            }
+        }
+
+        oasis::uhai::SimL3ToL2ActuationSetpoint popped{};
+        while (l3_adapter.PopDownwardSetpoint(popped)) {
+            ++res.l3_to_sim_l2_popped;
+            detail::AppendLe64(digest, popped.command_id);
+        }
+
+        if ((t % 10U) == 0U) {
+            oasis::uhai::SimL2MeshFrame mf{};
+            mf.link_uid           = 0x3001ULL;
+            mf.sim_tick           = t;
+            mf.payload_cid_prefix = 0xCAFE0000ULL + t;
+            mf.payload_kb         = 128u;
+            mf.rtt_ms             = 14u;
+            mf.packet_loss_bp     = 0u;
+            mf.acoustic_cb        = 220u;
+            mf.quality_flag       = oasis::uhai::QualityFlags::QUALITY_SIMULATED;
+            (void)l3_adapter.IngestMeshFrame(mf);
+        }
+
+        if ((t % 40U) == 0U) {
+            const auto imp = collective::l7::BuildDesFogShockImpulse(
+                collective::l7::ThreatLevel::LEVEL_2_HOSTILE,
+                collective::l7::AdversaryEventType::UTILITY_SURPRISE_RATE_ADJUSTMENT,
+                ++imp_seq,
+                now_ms
+            );
+            if (imp.quality_flag == oasis::uhai::QualityFlags::QUALITY_SIMULATED && imp.hazard_delta_bp > 0u) {
+                ++res.l7_impulses_generated;
+                detail::AppendLe64(digest, imp.event_seq);
+                detail::AppendLe32(digest, imp.hazard_delta_bp);
+            }
+        }
+    }
+
+    res.l3_frames_ingested     = l3_adapter.AcceptedTelemetryFrames();
+    res.l3_mesh_ingested       = l3_adapter.AcceptedMeshFrames();
+    res.airgap_0x01_blocked    = all_airgap_blocked && (hw_airgap.GetDroppedSimulated() == res.l4_tasks_generated);
+    res.blocks_manual_3d_zero  = all_non_blocking;
+    res.determinism_ok         = (res.l3_frames_ingested == ticks) &&
+                                 (res.l4_tasks_generated == ticks) &&
+                                 (res.l4_to_l3_setpoints == ticks) &&
+                                 (res.l3_to_sim_l2_popped == ticks) &&
+                                 (res.l7_impulses_generated > 0ULL) &&
+                                 res.airgap_0x01_blocked &&
+                                 res.blocks_manual_3d_zero;
+    res.combined_sha256_hex    = oasis::stack::crypto::Sha256::DigestToHex(digest.Final());
+    return res;
+}
+
 } // namespace oasis::tools::runner
 
 #ifndef SOVEREIGN_RUNNER_NO_MAIN
 int main(int argc, char* argv[]) {
     oasis::tools::runner::ClusterConfig cfg{};
     bool run_track0_parity = false;
+    bool run_seam_parity   = false;
+    std::string seam_out_path{};
     for (int i = 1; i < argc; ++i) {
         const std::string_view arg(argv[i]);
         auto next_u64 = [&](uint64_t& out) -> bool {
@@ -456,13 +626,59 @@ int main(int argc, char* argv[]) {
             }
         } else if (arg == "--track0-parity") {
             run_track0_parity = true;
+        } else if (arg == "--seam-parity") {
+            run_seam_parity = true;
+        } else if (arg == "--seam-out") {
+            if (i + 1 >= argc) {
+                std::cerr << "[col-test-runner] ERROR: missing --seam-out path\n";
+                return 2;
+            }
+            seam_out_path = argv[++i];
         } else if (arg == "--help" || arg == "-h") {
-            std::cout << "Usage: col_test_runner [--nodes 10] [--ticks 10000] [--seed 1337] [--min-tps 1000] [--track0-parity]\n";
+            std::cout << "Usage: col_test_runner [--nodes 10] [--ticks 10000] [--seed 1337] [--min-tps 1000] [--track0-parity] [--seam-parity [--seam-out FILE]]\n";
             return 0;
         } else {
             std::cerr << "[col-test-runner] ERROR: unknown argument '" << arg << "'\n";
             return 2;
         }
+    }
+
+    if (run_seam_parity) {
+        const auto sp = oasis::tools::runner::RunTrack05SimL2ToL7FullStackParity(cfg.seed, cfg.ticks);
+        if (!seam_out_path.empty()) {
+            std::ofstream ofs(seam_out_path, std::ios::binary | std::ios::trunc);
+            if (!ofs.is_open()) {
+                std::cerr << "[col-test-runner] ERROR: cannot open --seam-out '" << seam_out_path << "'\n";
+                return 5;
+            }
+            ofs << "{\n"
+                << "  \"schema\": \"collective.sim_l2_seam_report.v1\",\n"
+                << "  \"ticks\": " << sp.ticks << ",\n"
+                << "  \"l3_frames_ingested\": " << sp.l3_frames_ingested << ",\n"
+                << "  \"l3_mesh_ingested\": " << sp.l3_mesh_ingested << ",\n"
+                << "  \"l4_tasks_generated\": " << sp.l4_tasks_generated << ",\n"
+                << "  \"l4_to_l3_setpoints\": " << sp.l4_to_l3_setpoints << ",\n"
+                << "  \"l3_to_sim_l2_popped\": " << sp.l3_to_sim_l2_popped << ",\n"
+                << "  \"l7_impulses_generated\": " << sp.l7_impulses_generated << ",\n"
+                << "  \"l3_crdt_exergy_uj\": " << sp.l3_crdt_exergy_uj << ",\n"
+                << "  \"airgap_0x01_blocked\": " << (sp.airgap_0x01_blocked ? "true" : "false") << ",\n"
+                << "  \"blocks_manual_3d_zero\": " << (sp.blocks_manual_3d_zero ? "true" : "false") << ",\n"
+                << "  \"determinism_ok\": " << (sp.determinism_ok ? "true" : "false") << ",\n"
+                << "  \"sha256_seam\": \"" << sp.combined_sha256_hex << "\"\n"
+                << "}\n";
+        }
+        std::cout << "[col-test-runner][seam-parity]"
+                  << " ticks=" << sp.ticks
+                  << " l3_frames=" << sp.l3_frames_ingested
+                  << " l3_mesh=" << sp.l3_mesh_ingested
+                  << " l4_tasks=" << sp.l4_tasks_generated
+                  << " setpoints=" << sp.l4_to_l3_setpoints
+                  << " l7_impulses=" << sp.l7_impulses_generated
+                  << " airgap_0x01_blocked=" << (sp.airgap_0x01_blocked ? 1 : 0)
+                  << " sha256_seam=" << sp.combined_sha256_hex
+                  << " status=" << (sp.determinism_ok ? "PASS" : "FAIL")
+                  << "\n";
+        return sp.determinism_ok ? 0 : 4;
     }
 
     if (run_track0_parity) {

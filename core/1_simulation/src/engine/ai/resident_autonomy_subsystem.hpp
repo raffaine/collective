@@ -1049,7 +1049,7 @@ public:
             ++roster_->free_discretionary_ticks;
         }
 
-        plant.StepScenarioZeroRackThermalLoop(sim_dt_ms);
+        plant.StepThermalComputePlantLoop(sim_dt_ms);
 
         const bool skip_peripheral_hen_step =
             (peripheral_step_cap <= oasis::core::profiling::kCriticalPeripheralStepCap && (tick_count & 3ULL) != 0ULL) ||
@@ -2871,7 +2871,7 @@ private:
             inner_thought_               = "Shared a warm bowl at the oak table — feeling steady and restored.";
         } else if (aff_id == "aff.take_warm_shower") {
             steward_drives_.leisure_bp = std::min(kDriveMaxBp, steward_drives_.leisure_bp + 1500u);
-            auto& rack = plant.MutableScenarioZeroRack();
+            auto& rack = plant.MutableThermalComputePlant();
             if (rack.shower_preheat_temp_mk > PhysicalPlantSubsystem::kShowerBaselineTempMk + 3'000u) {
                 const uint32_t excess_mk = rack.shower_preheat_temp_mk - PhysicalPlantSubsystem::kShowerBaselineTempMk;
                 rack.shower_preheat_temp_mk -= excess_mk / 3u;

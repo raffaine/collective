@@ -1785,6 +1785,7 @@ public:
                                       request.path == "/api/l6/v1/intent" ||
                                       request.path == "/api/l6/v1/readback" ||
                                       request.path == "/api/l6/v1/franchises" ||
+                                      request.path == "/api/l6/v1/ontology/schema" ||
                                       request.path == "/api/v1/l6/intent" ||
                                       request.path == "/api/v1/l6/intent/author");
             if (is_l6_route) {
@@ -1799,6 +1800,8 @@ public:
                     if (required_lens.empty()) {
                         if (request.path == "/api/l6/v1/franchises") {
                             required_lens = "franchises";
+                        } else if (request.path == "/api/l6/v1/ontology/schema") {
+                            required_lens = ExtractQueryParam(request.query, "domain", "forge");
                         } else {
                             required_lens = oasis::stack::json_util::ExtractString(request.body, "lens");
                             if (required_lens.empty()) {
@@ -1827,6 +1830,9 @@ public:
             const std::string lens = ExtractL6LensName(request.path);
             if (!lens.empty()) {
                 return HandleL6LensGet(lens);
+            } else if (request.path == "/api/l6/v1/ontology/schema") {
+                const std::string q_domain = ExtractQueryParam(request.query, "domain", "forge");
+                return HandleL6OntologySchemaGet(q_domain);
             } else if (request.path == "/api/l6/v1/franchises") {
                 return HandleL6FranchisesGet();
             } else if (request.path == "/api/v1/snapshot") {
@@ -2752,6 +2758,136 @@ private:
             << "  \"pending_yield_count\": " << pending_yields_.size() << ",\n"
             << "  \"submitted_intents_total\": " << submitted_intents_.size() << ",\n"
             << "  \"total_exergy_accounted_uj\": " << stack_runtime_.GetLedger().total_exergy_accounted_uj << "\n"
+            << "}\n";
+        return HttpResponse::Json(200, oss.str());
+    }
+
+    HttpResponse HandleL6OntologySchemaGet(const std::string& raw_domain) const {
+        const std::string domain = raw_domain.empty() ? std::string("forge") : raw_domain;
+        const std::string esc_domain = oasis::stack::json_util::Escape(domain);
+        const char* title = "Forge & Storage/Compute Studio";
+        const char* prop1_path = "batch_power_ceiling_mw";
+        const char* prop1_name = "Compute Batch Ceiling";
+        const char* prop1_unit = "mW";
+        int64_t     prop1_min = 65000;
+        int64_t     prop1_max = 9600000;
+        int64_t     prop1_def = 425000;
+        const char* task_title = "Schedule Nocturnal Hydronic Batch Window";
+
+        if (domain == "pantry") {
+            title = "The Pantry — Perishable Larder";
+            prop1_path = "cold_storage_target_mk";
+            prop1_name = "Cold Larder Target";
+            prop1_unit = "mK";
+            prop1_min = 274150;
+            prop1_max = 279150;
+            prop1_def = 276150;
+            task_title = "Verify Arrhenius Perishable Stock & Surplus Share";
+        } else if (domain == "workshop") {
+            title = "The Workshop & Tool Crib";
+            prop1_path = "spindle_chatter_ceiling_ug_rms";
+            prop1_name = "Vibration Safety Ceiling";
+            prop1_unit = "ug_rms";
+            prop1_min = 100000;
+            prop1_max = 2650000;
+            prop1_def = 1500000;
+            task_title = "Inspect Drybox RH & Predictive Spindle Maintenance";
+        } else if (domain == "hearth") {
+            title = "The Hearth & Homestead";
+            prop1_path = "pasteurization_hold_mk";
+            prop1_name = "Bigelow Thermal Hold Floor";
+            prop1_unit = "mK";
+            prop1_min = 347150;
+            prop1_max = 398150;
+            prop1_def = 347150;
+            task_title = "Morning Permaculture Walk & 85/15 Hearth Bake";
+        } else if (domain == "corridor") {
+            title = "Corridor Mobility & Artery Deck";
+            prop1_path = "instream_flow_floor_bp";
+            prop1_name = "Watershed Instream Flow Floor";
+            prop1_unit = "bp";
+            prop1_min = 8000;
+            prop1_max = 10000;
+            prop1_def = 8500;
+            task_title = "Consolidate Cargo E-Trike Milk-Run & DTN Sync";
+        } else if (domain == "rest") {
+            title = "Rest & Work-Bee Companion";
+            prop1_path = "sanctuary_quiet_ceiling_cb";
+            prop1_name = "Sanctuary Acoustic Quiet Ceiling";
+            prop1_unit = "cB";
+            prop1_min = 180;
+            prop1_max = 380;
+            prop1_def = 300;
+            task_title = "Rotate Work-Bee Relief While Rest Shield Active";
+        } else if (domain == "onboarding") {
+            title = "Onboarding & Accessibility Slate";
+            prop1_path = "vouch_quorum_threshold";
+            prop1_name = "In-Person Vouch Co-Signers";
+            prop1_unit = "count";
+            prop1_min = 1;
+            prop1_max = 5;
+            prop1_def = 2;
+            task_title = "Issue Brass Key & Baseline Sanctuary Access";
+        }
+
+        std::ostringstream oss;
+        oss << "{\n"
+            << "  \"@context\": {\n"
+            << "    \"col\": \"https://w3id.org/collective/v1/\",\n"
+            << "    \"sh\": \"http://www.w3.org/ns/shacl#\",\n"
+            << "    \"qudt\": \"http://qudt.org/schema/qudt/\"\n"
+            << "  },\n"
+            << "  \"domain\": \"" << esc_domain << "\",\n"
+            << "  \"title\": \"" << title << "\",\n"
+            << "  \"blocksManual3d\": false,\n"
+            << "  \"sh:NodeShape\": {\n"
+            << "    \"id\": \"col:shape." << esc_domain << ".v1\",\n"
+            << "    \"title\": \"" << title << "\",\n"
+            << "    \"submitLabel\": \"Preview L6->L5->L4 Read-Back\",\n"
+            << "    \"sh:property\": [\n"
+            << "      {\n"
+            << "        \"path\": \"" << prop1_path << "\",\n"
+            << "        \"name\": \"" << prop1_name << "\",\n"
+            << "        \"datatype\": \"integer\",\n"
+            << "        \"qudt:unit\": \"" << prop1_unit << "\",\n"
+            << "        \"unitLabel\": \"" << prop1_unit << "\",\n"
+            << "        \"minInclusive\": " << prop1_min << ",\n"
+            << "        \"maxInclusive\": " << prop1_max << ",\n"
+            << "        \"defaultValue\": " << prop1_def << ",\n"
+            << "        \"minCount\": 1\n"
+            << "      },\n"
+            << "      {\n"
+            << "        \"path\": \"enveloping_acoustic_ceiling_cb\",\n"
+            << "        \"name\": \"Acoustic Lease Ceiling\",\n"
+            << "        \"datatype\": \"integer\",\n"
+            << "        \"qudt:unit\": \"cB\",\n"
+            << "        \"unitLabel\": \"cB\",\n"
+            << "        \"minInclusive\": 200,\n"
+            << "        \"maxInclusive\": 550,\n"
+            << "        \"defaultValue\": 380,\n"
+            << "        \"minCount\": 1\n"
+            << "      }\n"
+            << "    ]\n"
+            << "  },\n"
+            << "  \"l4Tasks\": [\n"
+            << "    {\n"
+            << "      \"taskId\": \"l4." << esc_domain << ".primary\",\n"
+            << "      \"title\": \"" << task_title << "\",\n"
+            << "      \"priorityTier\": 980,\n"
+            << "      \"blocks_manual_3d\": false,\n"
+            << "      \"status\": \"READY\"\n"
+            << "    }\n"
+            << "  ],\n"
+            << "  \"l5Governance\": {\n"
+            << "    \"formula\": \"V_i(t) = 10000 + R_i(t)\",\n"
+            << "    \"pendingYields\": " << pending_yields_.size() << ",\n"
+            << "    \"submittedIntents\": " << submitted_intents_.size() << "\n"
+            << "  },\n"
+            << "  \"l3Telemetry\": {\n"
+            << "    \"simL2SeamQuality\": \"0x01\",\n"
+            << "    \"totalExergyAccountedUj\": " << stack_runtime_.GetLedger().total_exergy_accounted_uj << ",\n"
+            << "    \"intentUturn\": \"L6 -> L5 -> L4 -> L3 -> SimL2\"\n"
+            << "  }\n"
             << "}\n";
         return HttpResponse::Json(200, oss.str());
     }

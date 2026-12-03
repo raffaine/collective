@@ -246,10 +246,10 @@
 
           <div class="l6-tab-viewport">
             <div id="l6-offline-banner" class="l6-offline-banner hidden">
-              <div style="font-weight:800;margin-bottom:4px;">🧭 Manual Mode — Stack/L6 Tools Optional (:8090)</div>
-              <div>Connect the 9 native Sovereign Stack daemons (optional — Oasis runs fully in Manual Mode):</div>
+              <div style="font-weight:800;margin-bottom:4px;">🧭 Sovereign Stack Offline (:8090) — Direct 3D Unblocked</div>
+              <div>Connect the 9 native Sovereign Stack daemons for live L3–L7 orchestration, governance, and domain L6 apps:</div>
               <code style="display:block;margin:6px 0;padding:5px 7px;background:rgba(0,0,0,0.45);border-radius:4px;color:#a7f3d0;">./scripts/run_native_daemons.sh start</code>
-              <button type="button" class="l6-btn amber" id="l6-retry-conn-btn">↻ Connect Optional Stack</button>
+              <button type="button" class="l6-btn amber" id="l6-retry-conn-btn">↻ Reconnect Sovereign Stack</button>
             </div>
 
             <!-- TAB 1: NEEDS & REQUESTS -->

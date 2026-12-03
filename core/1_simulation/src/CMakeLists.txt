@@ -1306,8 +1306,10 @@ else()
         target_include_directories(col_test_runner PRIVATE
             ${CMAKE_CURRENT_SOURCE_DIR}
             ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/stack
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-telemetryd
             ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-storaged
             ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-execd
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-adversaryd
         )
         target_compile_options(col_test_runner PRIVATE
             -Wall
@@ -1498,6 +1500,65 @@ else()
             $<$<PLATFORM_ID:Linux>:rt>
         )
         add_test(NAME V9CoreStackIngestorAndParityTests COMMAND test_v9_core_stack_ingestor_and_parity)
+    endif()
+
+    # V9.1 Track 0.5 OAS9-S0-001 Simulated L2 Fabric & Local Edge Controllers Tests (Suite #53)
+    if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/tests/test_v91_sim_l2_controllers_and_l3_bridge.cpp")
+        add_executable(test_v91_sim_l2_controllers_and_l3_bridge tests/test_v91_sim_l2_controllers_and_l3_bridge.cpp)
+        target_include_directories(test_v91_sim_l2_controllers_and_l3_bridge PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+        target_compile_options(test_v91_sim_l2_controllers_and_l3_bridge PRIVATE -Wall -Wextra -Wpadded -Werror)
+        target_link_libraries(test_v91_sim_l2_controllers_and_l3_bridge PRIVATE
+            Catch2::Catch2WithMain
+            $<IF:$<TARGET_EXISTS:flecs::flecs>,flecs::flecs,flecs::flecs_static>
+            $<TARGET_NAME_IF_EXISTS:SDL2::SDL2main>
+            $<IF:$<TARGET_EXISTS:SDL2::SDL2>,SDL2::SDL2,SDL2::SDL2-static>
+            glm::glm
+            spdlog::spdlog
+            $<$<PLATFORM_ID:Linux>:rt>
+        )
+        add_test(NAME V91SimL2ControllersAndL3BridgeTests COMMAND test_v91_sim_l2_controllers_and_l3_bridge)
+    endif()
+
+    # V9.1 Track 0.5 OAS9-S0-002 Zero-Float Legacy Stochastic Fog & Apprentice Tests (Suite #54)
+    if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/tests/test_v91_legacy_stochastic_fog_and_apprentice.cpp")
+        add_executable(test_v91_legacy_stochastic_fog_and_apprentice tests/test_v91_legacy_stochastic_fog_and_apprentice.cpp)
+        target_include_directories(test_v91_legacy_stochastic_fog_and_apprentice PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+        target_compile_options(test_v91_legacy_stochastic_fog_and_apprentice PRIVATE -Wall -Wextra -Wpadded -Werror)
+        target_link_libraries(test_v91_legacy_stochastic_fog_and_apprentice PRIVATE
+            Catch2::Catch2WithMain
+            $<IF:$<TARGET_EXISTS:flecs::flecs>,flecs::flecs,flecs::flecs_static>
+            $<TARGET_NAME_IF_EXISTS:SDL2::SDL2main>
+            $<IF:$<TARGET_EXISTS:SDL2::SDL2>,SDL2::SDL2,SDL2::SDL2-static>
+            glm::glm
+            spdlog::spdlog
+            $<$<PLATFORM_ID:Linux>:rt>
+        )
+        add_test(NAME V91LegacyStochasticFogAndApprenticeTests COMMAND test_v91_legacy_stochastic_fog_and_apprentice)
+    endif()
+
+    # V9.1 Track 0.5 SS9-S0-001/002 & L6A-S0-001 Full Stack Seam & Ontology Schema Tests (Suite #55)
+    if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/tests/test_v91_sim_l2_to_l3_stack_seam.cpp")
+        add_executable(test_v91_sim_l2_to_l3_stack_seam tests/test_v91_sim_l2_to_l3_stack_seam.cpp)
+        target_include_directories(test_v91_sim_l2_to_l3_stack_seam PRIVATE
+            ${CMAKE_CURRENT_SOURCE_DIR}
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../tools
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/stack
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-telemetryd
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-execd
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-kmsd
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-commonsd
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-storaged
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-swarmd
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-gatewayd
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-adversaryd
+        )
+        target_compile_options(test_v91_sim_l2_to_l3_stack_seam PRIVATE -Wall -Wextra -Wpadded -Werror)
+        target_link_libraries(test_v91_sim_l2_to_l3_stack_seam PRIVATE
+            Catch2::Catch2WithMain
+            spdlog::spdlog
+            $<$<PLATFORM_ID:Linux>:rt>
+        )
+        add_test(NAME V91SimL2ToL3StackSeamTests COMMAND test_v91_sim_l2_to_l3_stack_seam)
     endif()
 endif()
 

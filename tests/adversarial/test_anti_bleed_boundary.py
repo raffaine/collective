@@ -355,21 +355,55 @@ class TestAntiBleedContainment(unittest.TestCase):
             "locked_resource_bitmap", "wisp_", "vlan_cross_leakage", "sqm_cake_",
             "EthicalDesignVeto", "bbs_allergen_", "zk_allergen_",
             "fiat_vote_weight", "RecursiveBomJobState", "BeaconBootstrapState",
+            "ZeroPhysicalRackAndVaultState", "LotElectricalPanelAndVestibuleState",
+            "SanctuaryLatchAndWorkBeeState", "GammaCultivationCorridorState",
+            "GammaHearthAndBakeryState", "AlphaWorkshopCribState",
+            "AlphaStage2HydronicState", "AlphaToolAndSanctuaryState",
+            "BetaFreightAndTrafficState", "BetaArteryPhysicalPlantState",
+            "BetaMobilityAndBollardState", "TrailExcursionState",
         )
         fwd_tokens = (
             "SomaticAudioStateFrame", "SomaticAudio", "UnifiedPsychologyBundle",
             "AgentDrivesComponent", "StrangeMoodState", "hunger_bp",
             "mood_bp", "heart_rate_bpm", "biological_feel", "steward_drives_",
+            "HealthCoreV1", "HealthNutritionV2Delta",
         )
         for p in sorted((ROOT / "core/1_simulation/src/engine").rglob("*.hpp")):
             code = strip_cpp_comments(p.read_text(encoding="utf-8"))
             for tok in rev_tokens:
                 self.assertNotIn(tok, code, f"SBR-L1B reverse bleed {tok} in {p.relative_to(ROOT)}")
-        for base in (ROOT / "src/daemons", ROOT / "src/stack", ROOT / "core/1_simulation/src/uhai"):
+        for base in (
+            ROOT / "src/daemons",
+            ROOT / "src/stack",
+            ROOT / "core/1_simulation/src/uhai",
+            ROOT / "core/1_simulation/src/engine/l2_sim",
+        ):
             for p in sorted(list(base.rglob("*.hpp")) + list(base.rglob("*.cpp"))):
                 code = strip_cpp_comments(p.read_text(encoding="utf-8"))
                 for tok in fwd_tokens:
                     self.assertNotIn(tok, code, f"SBR-L1B forward bleed {tok} in {p.relative_to(ROOT)}")
+
+    def test_v91_sim_l2_contract_and_legacy_fog_zero_float_and_alignment(self):
+        """V9.1 Track 0.5: SimL2 wire ABI sizes, zero float/double, and zero unordered_map across SimL2/Fog."""
+        contract_path = ROOT / "core/1_simulation/src/uhai/sim_l2_l3_contract.hpp"
+        fabric_path = ROOT / "core/1_simulation/src/engine/l2_sim/sim_l2_fabric.hpp"
+        fog_path = ROOT / "core/1_simulation/src/engine/world/legacy_stochastic_fog.hpp"
+
+        contract_text = contract_path.read_text(encoding="utf-8")
+        for assertion in (
+            "sizeof(SimL2TelemetryFrame) == 64u",
+            "sizeof(SimL2MeshFrame) == 48u",
+            "sizeof(SimL3ToL2ActuationSetpoint) == 48u",
+            "sizeof(L3ToL4LiftDigest) == 64u",
+            "sizeof(L4OrchestratedTaskRecord) == 64u",
+            "sizeof(L7DesFogShockImpulse) == 40u",
+        ):
+            self.assertIn(assertion, contract_text)
+
+        for path in (contract_path, fabric_path, fog_path):
+            code = strip_cpp_comments(path.read_text(encoding="utf-8"))
+            self.assertIsNone(re.search(r"\b(float|double)\b", code), f"IEEE-754 float/double in {path.relative_to(ROOT)}")
+            self.assertIsNone(re.search(r"\bunordered_map\b", code), f"unordered_map in {path.relative_to(ROOT)}")
 
 
 if __name__ == "__main__":

@@ -22,10 +22,10 @@
         <div id="hud-l2-biometric-box" class="hidden"></div>
       </section>
 
-      <!-- Top-Right: Optional Stack Mode Badge, Sim Clock, Warp/Toggles & Committed Tasks -->
+      <!-- Top-Right: Stack Status Badge, Sim Clock, Warp/Toggles & Committed Tasks -->
       <section id="hud-top-right" class="hud-interactive" aria-label="Simulation Controls and Committed Tasks">
         <div id="daemon-status-badge" class="daemon-badge offline daemon-status-badge">
-          🧭 Manual Mode — Stack/L6 Tools Optional
+          🧭 Direct 3D Mode (Stack :8090 Offline — Unblocked)
         </div>
 
         <div id="hud-controls-card" class="hud-panel">
@@ -58,7 +58,7 @@
             </div>
           </div>
           <div id="hud-available-list">
-            <div class="committed-empty">🧭 Manual Mode active — click any world station in 3D or optionally connect Stack (:8090).</div>
+            <div class="committed-empty">🧭 Connecting to L4 Orchestration (:8090) — direct 3D actions stay unblocked.</div>
           </div>
         </div>
 
@@ -68,7 +68,7 @@
             <span id="hud-committed-count" class="hud-tag">0</span>
           </div>
           <div id="hud-committed-list">
-            <div class="committed-empty">🧭 Manual Mode active — Stack task sync (:8090) is optional.</div>
+            <div class="committed-empty">🧭 Guide your agent directly in 3D or claim orchestrated L4 tasks (:8090).</div>
           </div>
         </div>
       </section>
@@ -89,10 +89,10 @@
         <div id="hud-inspection-toast" class="hidden"></div>
       </section>
 
-      <!-- Bottom-Right: Optional Stack / L6 Companion Drawer Toggle -->
+      <!-- Bottom-Right: Stack Status & L6 Domain Companion Drawer Toggle -->
       <section id="hud-bottom-right" class="hud-interactive" aria-label="L6 Companion Launcher">
         <button type="button" id="hud-decision-pill" class="decision-pill-btn">
-          🧭 Manual Mode — Stack/L6 Tools Optional
+          🧭 Direct 3D Mode (Stack :8090 Offline — Unblocked)
         </button>
         <button type="button" id="btn-companion-toggle" class="companion-launch-btn">
           📱 L6 Companion
@@ -123,11 +123,12 @@
     <textarea id="output" rows="5" readonly></textarea>
   </details>
 
-  <script src="web/components/oasis_qudt_si_localizer.js?v=v9_track0"></script>
-  <script src="web/components/col_accessibility_bar.js?v=v9_track0"></script>
-  <script src="web/components/col_nutrition_label.js?v=v9_track0"></script>
-  <script src="web/components/col_readback_card.js?v=v9_track0"></script>
-  <script src="web/components/col_shacl_form.js?v=v9_track0"></script>
+  <script src="web/components/oasis_qudt_si_localizer.js?v=v9_1_seam"></script>
+  <script src="web/components/col_accessibility_bar.js?v=v9_1_seam"></script>
+  <script src="web/components/col_nutrition_label.js?v=v9_1_seam"></script>
+  <script src="web/components/col_readback_card.js?v=v9_1_seam"></script>
+  <script src="web/components/col_shacl_form.js?v=v9_1_seam"></script>
+  <script src="web/components/col_ontology_lens.js?v=v9_1_seam"></script>
   <script src="web/js/audio.js?v=v9_track0"></script>
   <script src="web/js/daemon_client.js?v=v9_track0"></script>
   <script src="web/js/hud_feel.js?v=v9_track0"></script>

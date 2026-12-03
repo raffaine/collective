@@ -24,7 +24,9 @@
 #endif
 
 #include "engine/app/oasis_app_types.hpp"
+#include "engine/l2_sim/sim_l2_fabric.hpp"
 #include "engine/sitl/sitl_observation_subsystem.hpp"
+#include "engine/world/legacy_stochastic_fog.hpp"
 #include "engine/world/world_streaming_subsystem.hpp"
 
 namespace oasis::engine::app {
@@ -60,6 +62,34 @@ public:
         urbanite_quarry_state_          = oasis::core::reclamation::UrbaniteQuarryingState{};
         last_distance_bounding_         = oasis::core::federation::DistanceBoundingResult{};
         federation_consolidation_       = oasis::core::federation::FederationConsolidationResult{};
+        thermal_compute_plant_          = ThermalComputePlantState{};
+        thermal_shower_energy_rem_uj_   = 0LL;
+        thermal_office_energy_rem_uj_   = 0LL;
+        thermal_wear_rem_uj_            = 0ULL;
+        sim_l2_time_ms_                 = 0ULL;
+        sim_l2_step_tick_               = 0ULL;
+        fog_accum_ms_                   = 0u;
+
+        sim_l2_fabric_.Reset();
+        (void)sim_l2_fabric_.RegisterSensor(
+            0x1001ULL,
+            0x02ULL,
+            oasis::uhai::SimL2ChannelKind::THERMAL_PROBE_MK,
+            static_cast<int64_t>(thermal_compute_plant_.shower_preheat_temp_mk)
+        );
+        (void)sim_l2_fabric_.RegisterSensor(
+            0x1002ULL,
+            0x01ULL,
+            oasis::uhai::SimL2ChannelKind::POWER_CT_CLAMP_MW,
+            static_cast<int64_t>(thermal_compute_plant_.rack_power_mw)
+        );
+        (void)sim_l2_fabric_.RegisterActuator(
+            0x2001ULL,
+            oasis::uhai::SimL2ChannelKind::HEATER_SSR_MW,
+            static_cast<int64_t>(kRackIdlePowerMw),
+            true
+        );
+        fog_engine_.Initialize();
     }
 
     void ReserveBuffers(size_t reserve_count) {
@@ -83,7 +113,7 @@ public:
         (void)electrical_solver_->AddConductanceEdge(0u, 3u, 0.125);
         (void)electrical_solver_->AddConductanceEdge(0u, 4u, 0.125);
         (void)electrical_solver_->AddConductanceEdge(1u, 5u, 200.0);
-        const double rack_draw_a = static_cast<double>(scenario_zero_rack_.rack_power_mw) / (solar_bus_v * 1000.0);
+        const double rack_draw_a = static_cast<double>(thermal_compute_plant_.rack_power_mw) / (solar_bus_v * 1000.0);
         (void)electrical_solver_->AddShuntToGround(1u, std::max(0.05, rack_draw_a / solar_bus_v));
         (void)electrical_solver_->AddShuntToGround(2u, 0.5);
         (void)electrical_solver_->AddShuntToGround(3u, 0.125);
@@ -133,7 +163,7 @@ public:
             stocks.total_lot_area_sqm     = static_cast<double>(std::max<uint32_t>(1u, lot_tiles));
             stocks.depaved_area_sqm       = static_cast<double>(depaved_tiles);
             stocks.solar_stored_kwh       = static_cast<double>(solar_voxels) * 5.0;
-            stocks.energy_consumed_kwh    = static_cast<double>(scenario_zero_rack_.total_electrical_draw_uj) / 3.6e12;
+            stocks.energy_consumed_kwh    = static_cast<double>(thermal_compute_plant_.total_electrical_draw_uj) / 3.6e12;
             stocks.energy_legacy_kwh      = 0.0;
             stocks.rain_stored_liters     = static_cast<double>(rain_voxels) * 250.0;
             stocks.water_consumed_liters  = 0.0;
@@ -390,90 +420,124 @@ public:
         return federation_consolidation_;
     }
 
-    void RefreshScenarioZeroRackPowerState() noexcept {
-        scenario_zero_rack_.thermal_throttled =
-            scenario_zero_rack_.active_ci_batch_running &&
-            (scenario_zero_rack_.office_ambient_temp_mk > kOfficeThrottleTempMk);
-        if (!scenario_zero_rack_.active_ci_batch_running) {
-            scenario_zero_rack_.rack_power_mw = kRackIdlePowerMw;
-        } else if (scenario_zero_rack_.thermal_throttled) {
-            scenario_zero_rack_.rack_power_mw = kRackThrottledCiPowerMw;
+    void RefreshThermalComputePlantPowerState() noexcept {
+        thermal_compute_plant_.thermal_throttled =
+            thermal_compute_plant_.active_ci_batch_running &&
+            (thermal_compute_plant_.office_ambient_temp_mk > kOfficeThrottleTempMk);
+        if (!thermal_compute_plant_.active_ci_batch_running) {
+            thermal_compute_plant_.rack_power_mw = kRackIdlePowerMw;
+        } else if (thermal_compute_plant_.thermal_throttled) {
+            thermal_compute_plant_.rack_power_mw = kRackThrottledCiPowerMw;
         } else {
-            scenario_zero_rack_.rack_power_mw = kRackActiveCiPowerMw;
+            thermal_compute_plant_.rack_power_mw = kRackActiveCiPowerMw;
         }
     }
 
-    void StepScenarioZeroRackThermalLoop(uint32_t sim_dt_ms) noexcept {
+    void RefreshScenarioZeroRackPowerState() noexcept {
+        RefreshThermalComputePlantPowerState();
+    }
+
+    void StepThermalComputePlantLoop(uint32_t sim_dt_ms) noexcept {
         if (sim_dt_ms == 0u) {
-            RefreshScenarioZeroRackPowerState();
+            RefreshThermalComputePlantPowerState();
             return;
         }
 
         uint32_t rem_ms = sim_dt_ms;
+        uint64_t tick_hydronic_uj = 0ULL;
+        uint64_t tick_draw_uj     = 0ULL;
         while (rem_ms > 0u) {
             const uint32_t step_ms = std::min(rem_ms, 1'000u);
             rem_ms -= step_ms;
 
-            RefreshScenarioZeroRackPowerState();
+            RefreshThermalComputePlantPowerState();
 
             const uint64_t step_draw_uj =
-                static_cast<uint64_t>(scenario_zero_rack_.rack_power_mw) * static_cast<uint64_t>(step_ms);
+                static_cast<uint64_t>(thermal_compute_plant_.rack_power_mw) * static_cast<uint64_t>(step_ms);
             const uint32_t eff_recovery_bp =
-                std::clamp<uint32_t>(scenario_zero_rack_.hydronic_recovery_bp, 8'000u, 10'000u);
-            scenario_zero_rack_.hydronic_recovery_bp = eff_recovery_bp;
+                std::clamp<uint32_t>(thermal_compute_plant_.hydronic_recovery_bp, 8'000u, 10'000u);
+            thermal_compute_plant_.hydronic_recovery_bp = eff_recovery_bp;
 
             const uint64_t step_hydronic_uj = (step_draw_uj * static_cast<uint64_t>(eff_recovery_bp)) / 10'000ULL;
             const uint64_t step_room_uj     = step_draw_uj - step_hydronic_uj;
 
-            scenario_zero_rack_.total_electrical_draw_uj   += step_draw_uj;
-            scenario_zero_rack_.hydronic_heat_recovered_uj += step_hydronic_uj;
-            scenario_zero_rack_.room_heat_rejected_uj      += step_room_uj;
+            thermal_compute_plant_.total_electrical_draw_uj   += step_draw_uj;
+            thermal_compute_plant_.hydronic_heat_recovered_uj += step_hydronic_uj;
+            thermal_compute_plant_.room_heat_rejected_uj      += step_room_uj;
+            tick_draw_uj                                      += step_draw_uj;
+            tick_hydronic_uj                                  += step_hydronic_uj;
 
             const int64_t shower_excess_mk =
-                static_cast<int64_t>(scenario_zero_rack_.shower_preheat_temp_mk) - static_cast<int64_t>(kShowerBaselineTempMk);
+                static_cast<int64_t>(thermal_compute_plant_.shower_preheat_temp_mk) - static_cast<int64_t>(kShowerBaselineTempMk);
             const int64_t shower_loss_uj =
                 (shower_excess_mk > 0LL) ? (shower_excess_mk * kThermalLossMwPerMk * static_cast<int64_t>(step_ms)) : 0LL;
-            scenario_zero_shower_energy_rem_uj_ += static_cast<int64_t>(step_hydronic_uj) - shower_loss_uj;
-            const int64_t d_shower_mk = scenario_zero_shower_energy_rem_uj_ / kShowerCapUjPerMk;
+            thermal_shower_energy_rem_uj_ += static_cast<int64_t>(step_hydronic_uj) - shower_loss_uj;
+            const int64_t d_shower_mk = thermal_shower_energy_rem_uj_ / kShowerCapUjPerMk;
             if (d_shower_mk != 0LL) {
-                scenario_zero_shower_energy_rem_uj_ -= d_shower_mk * kShowerCapUjPerMk;
+                thermal_shower_energy_rem_uj_ -= d_shower_mk * kShowerCapUjPerMk;
                 const int64_t next_shower_mk = std::clamp<int64_t>(
-                    static_cast<int64_t>(scenario_zero_rack_.shower_preheat_temp_mk) + d_shower_mk,
+                    static_cast<int64_t>(thermal_compute_plant_.shower_preheat_temp_mk) + d_shower_mk,
                     static_cast<int64_t>(kShowerBaselineTempMk),
                     static_cast<int64_t>(kShowerMaxTempMk)
                 );
-                scenario_zero_rack_.shower_preheat_temp_mk = static_cast<uint32_t>(next_shower_mk);
-                if (next_shower_mk == static_cast<int64_t>(kShowerMaxTempMk) && scenario_zero_shower_energy_rem_uj_ > 0LL) {
-                    scenario_zero_shower_energy_rem_uj_ = 0LL;
+                thermal_compute_plant_.shower_preheat_temp_mk = static_cast<uint32_t>(next_shower_mk);
+                if (next_shower_mk == static_cast<int64_t>(kShowerMaxTempMk) && thermal_shower_energy_rem_uj_ > 0LL) {
+                    thermal_shower_energy_rem_uj_ = 0LL;
                 }
             }
 
             const int64_t office_excess_mk =
-                static_cast<int64_t>(scenario_zero_rack_.office_ambient_temp_mk) - static_cast<int64_t>(kOfficeBaselineTempMk);
+                static_cast<int64_t>(thermal_compute_plant_.office_ambient_temp_mk) - static_cast<int64_t>(kOfficeBaselineTempMk);
             const int64_t office_loss_uj =
                 (office_excess_mk > 0LL) ? (office_excess_mk * kThermalLossMwPerMk * static_cast<int64_t>(step_ms)) : 0LL;
-            scenario_zero_office_energy_rem_uj_ += static_cast<int64_t>(step_room_uj) - office_loss_uj;
-            const int64_t d_office_mk = scenario_zero_office_energy_rem_uj_ / kOfficeCapUjPerMk;
+            thermal_office_energy_rem_uj_ += static_cast<int64_t>(step_room_uj) - office_loss_uj;
+            const int64_t d_office_mk = thermal_office_energy_rem_uj_ / kOfficeCapUjPerMk;
             if (d_office_mk != 0LL) {
-                scenario_zero_office_energy_rem_uj_ -= d_office_mk * kOfficeCapUjPerMk;
+                thermal_office_energy_rem_uj_ -= d_office_mk * kOfficeCapUjPerMk;
                 const int64_t next_office_mk = std::clamp<int64_t>(
-                    static_cast<int64_t>(scenario_zero_rack_.office_ambient_temp_mk) + d_office_mk,
+                    static_cast<int64_t>(thermal_compute_plant_.office_ambient_temp_mk) + d_office_mk,
                     static_cast<int64_t>(kOfficeBaselineTempMk),
                     static_cast<int64_t>(kOfficeMaxTempMk)
                 );
-                scenario_zero_rack_.office_ambient_temp_mk = static_cast<uint32_t>(next_office_mk);
+                thermal_compute_plant_.office_ambient_temp_mk = static_cast<uint32_t>(next_office_mk);
             }
 
-            scenario_zero_wear_rem_uj_ += step_draw_uj;
-            const uint64_t d_wear_bp = scenario_zero_wear_rem_uj_ / kRackWearUjPerBp;
+            thermal_wear_rem_uj_ += step_draw_uj;
+            const uint64_t d_wear_bp = thermal_wear_rem_uj_ / kRackWearUjPerBp;
             if (d_wear_bp > 0ULL) {
-                scenario_zero_wear_rem_uj_ %= kRackWearUjPerBp;
-                const uint64_t next_wear = static_cast<uint64_t>(scenario_zero_rack_.wear_accum_bp) + d_wear_bp;
-                scenario_zero_rack_.wear_accum_bp = static_cast<uint32_t>(std::min<uint64_t>(next_wear, 10'000ULL));
+                thermal_wear_rem_uj_ %= kRackWearUjPerBp;
+                const uint64_t next_wear = static_cast<uint64_t>(thermal_compute_plant_.wear_accum_bp) + d_wear_bp;
+                thermal_compute_plant_.wear_accum_bp = static_cast<uint32_t>(std::min<uint64_t>(next_wear, 10'000ULL));
             }
 
-            RefreshScenarioZeroRackPowerState();
+            RefreshThermalComputePlantPowerState();
         }
+
+        // Mirror current physical readings into Simulated L2 fabric and step Legacy Stochastic Fog
+        (void)sim_l2_fabric_.UpdateSensorReading(
+            0x1001ULL,
+            static_cast<int64_t>(thermal_compute_plant_.shower_preheat_temp_mk),
+            static_cast<int64_t>(tick_hydronic_uj)
+        );
+        (void)sim_l2_fabric_.UpdateSensorReading(
+            0x1002ULL,
+            static_cast<int64_t>(thermal_compute_plant_.rack_power_mw),
+            static_cast<int64_t>(tick_draw_uj)
+        );
+        sim_l2_time_ms_ += static_cast<uint64_t>(sim_dt_ms);
+        ++sim_l2_step_tick_;
+        sim_l2_fabric_.Step(sim_l2_step_tick_, sim_l2_time_ms_, sim_dt_ms);
+
+        fog_accum_ms_ += sim_dt_ms;
+        if (fog_accum_ms_ >= 1'000u) {
+            const uint32_t fog_dt_s = fog_accum_ms_ / 1'000u;
+            fog_accum_ms_ %= 1'000u;
+            fog_engine_.Step(fog_dt_s);
+        }
+    }
+
+    void StepScenarioZeroRackThermalLoop(uint32_t sim_dt_ms) noexcept {
+        StepThermalComputePlantLoop(sim_dt_ms);
     }
 
     void RefreshVirtualPinBusEndpoints(std::vector<flecs::entity>& map_entities) {
@@ -671,30 +735,44 @@ public:
     [[nodiscard]] const oasis::core::federation::FederationConsolidationResult& FederationConsolidation() const noexcept {
         return federation_consolidation_;
     }
-    [[nodiscard]] const ScenarioZeroRackState& ScenarioZeroRackTelemetry() const noexcept {
-        return scenario_zero_rack_;
+    [[nodiscard]] const ThermalComputePlantState& ThermalComputePlantTelemetry() const noexcept {
+        return thermal_compute_plant_;
     }
-    [[nodiscard]] ScenarioZeroRackState& MutableScenarioZeroRack() noexcept { return scenario_zero_rack_; }
+    [[nodiscard]] ThermalComputePlantState& MutableThermalComputePlant() noexcept {
+        return thermal_compute_plant_;
+    }
+    [[nodiscard]] const ScenarioZeroRackState& ScenarioZeroRackTelemetry() const noexcept {
+        return thermal_compute_plant_;
+    }
+    [[nodiscard]] ScenarioZeroRackState& MutableScenarioZeroRack() noexcept { return thermal_compute_plant_; }
+    [[nodiscard]] l2_sim::SimL2Fabric& MutableSimL2() noexcept { return sim_l2_fabric_; }
+    [[nodiscard]] const l2_sim::SimL2Fabric& SimL2() const noexcept { return sim_l2_fabric_; }
+    [[nodiscard]] world::LegacyStochasticFogEngine& MutableLegacyFog() noexcept { return fog_engine_; }
+    [[nodiscard]] const world::LegacyStochasticFogEngine& LegacyFog() const noexcept { return fog_engine_; }
     [[nodiscard]] VirtualPinBus& MutablePinBus() noexcept { return pin_bus_; }
     [[nodiscard]] const VirtualPinBus& PinBus() const noexcept { return pin_bus_; }
 
     void SetScenarioZeroCiBatchActiveForTest(bool active) noexcept {
-        scenario_zero_rack_.active_ci_batch_running = active;
-        RefreshScenarioZeroRackPowerState();
+        thermal_compute_plant_.active_ci_batch_running = active;
+        RefreshThermalComputePlantPowerState();
     }
     void SetScenarioZeroOfficeTempMkForTest(uint32_t temp_mk) noexcept {
-        scenario_zero_rack_.office_ambient_temp_mk = std::clamp<uint32_t>(temp_mk, kOfficeBaselineTempMk, kOfficeMaxTempMk);
-        scenario_zero_office_energy_rem_uj_        = 0LL;
-        RefreshScenarioZeroRackPowerState();
+        thermal_compute_plant_.office_ambient_temp_mk = std::clamp<uint32_t>(temp_mk, kOfficeBaselineTempMk, kOfficeMaxTempMk);
+        thermal_office_energy_rem_uj_                 = 0LL;
+        RefreshThermalComputePlantPowerState();
     }
     void RaisePeerMutualAidBpForTest(uint32_t bp) noexcept {
         peer_mutual_aid_bp_for_test_ = std::min(bp, ai::kBpScale);
     }
 
     uint64_t                                                     peer_mutual_aid_bp_for_test_{0ULL};
-    int64_t                                                      scenario_zero_shower_energy_rem_uj_{0LL};
-    int64_t                                                      scenario_zero_office_energy_rem_uj_{0LL};
-    uint64_t                                                     scenario_zero_wear_rem_uj_{0ULL};
+    int64_t                                                      thermal_shower_energy_rem_uj_{0LL};
+    int64_t                                                      thermal_office_energy_rem_uj_{0LL};
+    uint64_t                                                     thermal_wear_rem_uj_{0ULL};
+    uint64_t                                                     sim_l2_time_ms_{0ULL};
+    uint64_t                                                     sim_l2_step_tick_{0ULL};
+    uint32_t                                                     fog_accum_ms_{0u};
+    uint32_t                                                     sim_plant_pad_{0u};
     uint32_t                                                     built_bed_count_{0u};
     uint32_t                                                     last_observed_garden_growth_bp_{0u};
     uint32_t                                                     last_observed_garden_moisture_bp_{0u};
@@ -708,7 +786,7 @@ public:
     uint8_t                                                      scalar_pad_[1]{0u};
 
 private:
-    ScenarioZeroRackState                                        scenario_zero_rack_{};
+    ThermalComputePlantState                                     thermal_compute_plant_{};
     oasis::boundary::BoundaryInterfaceComponent                  boundary_interface_{};
     oasis::boundary::ParcelBoundaryStocks                        boundary_stock_overrides_{};
     oasis::boundary::BoundaryAttenuationSnapshot                 last_boundary_attenuation_{};
@@ -719,6 +797,8 @@ private:
     oasis::core::federation::DistanceBoundingResult              last_distance_bounding_{};
     oasis::core::federation::FederationConsolidationResult       federation_consolidation_{};
     VirtualPinBus                                                pin_bus_{};
+    l2_sim::SimL2Fabric                                          sim_l2_fabric_{};
+    world::LegacyStochasticFogEngine                             fog_engine_{};
     std::unique_ptr<oasis::core::electrical::ElectricalSorSolver> electrical_solver_{};
 #if SIZE_MAX == 0xFFFFFFFFu
     [[maybe_unused]] uint32_t                                    wasm_ptr_pad_{0u};

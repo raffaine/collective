@@ -132,12 +132,15 @@
 
       const hasEngineCanvas = Boolean(document.getElementById('canvas'));
       let preserveDaemonState = false;
-      let connectStackOptIn = !hasEngineCanvas;
+      let autoConnect = true;
       try {
         const params = new URLSearchParams(window.location.search || '');
         preserveDaemonState = params.get('preserve_daemon_state') === '1';
+        if (params.get('offline_only') === '1') {
+          autoConnect = false;
+        }
         if (params.get('connect_stack') === '1') {
-          connectStackOptIn = true;
+          autoConnect = true;
         }
       } catch (_) {}
 
@@ -145,7 +148,7 @@
       if (badge && hasEngineCanvas && !badge.dataset.connectBound) {
         badge.dataset.connectBound = '1';
         badge.style.cursor = 'pointer';
-        badge.title = 'Click to connect optional Native Sovereign Stack (:8090)';
+        badge.title = 'Click to reconnect to Native Sovereign Stack (:8090)';
         badge.addEventListener('click', () => {
           if (!this.isOnline) {
             this.connectStack(preserveDaemonState);
@@ -153,7 +156,7 @@
         });
       }
 
-      if (connectStackOptIn) {
+      if (autoConnect) {
         this.connectStack(preserveDaemonState);
       }
     },
@@ -406,11 +409,11 @@
       const portLabel = portMatch ? `:${portMatch[1]}` : ':8090';
       const r1SwarmOn = Boolean(this.latestSnapshot && this.latestSnapshot.external_r1_swarm_enabled);
       const onlineText = r1SwarmOn
-        ? `🟢 4-Node Cluster + R1 Swarm (${portLabel})`
-        : `🟢 4-Node Homestead Cluster (${portLabel})`;
+        ? `🟢 Sovereign Stack Live + R1 Swarm (${portLabel})`
+        : `🟢 Sovereign Stack Live (${portLabel})`;
       const text = this.isOnline
         ? onlineText
-        : '🧭 Manual Mode — Stack/L6 Tools Optional';
+        : `🧭 Direct 3D Mode (Stack ${portLabel} Offline — Unblocked)`;
 
       const targets = new Set();
       const byId = document.getElementById('daemon-status-badge');
@@ -1260,6 +1263,25 @@
         data = { ok: false, reason: `Malformed JSON (HTTP ${res.status})` };
       }
       return { httpStatus: res.status, ...data };
+    },
+
+    async fetchDomainOntologySchema(domainSlug) {
+      const target = String(domainSlug || 'forge').trim() || 'forge';
+      const controller = typeof AbortController === 'function' ? new AbortController() : null;
+      const timer = controller ? window.setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS) : null;
+      try {
+        const res = await fetch(`${this.baseUrl}/api/l6/v1/ontology/schema?domain=${encodeURIComponent(target)}`, {
+          method: 'GET',
+          headers: { Accept: 'application/json' },
+          signal: controller ? controller.signal : undefined
+        });
+        if (!res.ok) {
+          throw new Error(`HTTP ${res.status}`);
+        }
+        return await res.json();
+      } finally {
+        if (timer) window.clearTimeout(timer);
+      }
     }
   };
 
