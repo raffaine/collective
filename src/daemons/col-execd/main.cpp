@@ -237,6 +237,18 @@ int main(int argc, char* argv[]) {
 
         if (uds_in_server.IsListening()) {
             (void)uds_in_server.StepAcceptAndProcessOnce(0, [&](std::string_view frame) {
+                if (frame.rfind(oasis::stack::ipc::kShimFaultFramePrefix, 0U) == 0U) {
+                    uint8_t src_l = 0U, dst_l = 0U, tier = 0U, fa = 0U;
+                    uint32_t sid = 0U, gap_ms = 0U;
+                    uint64_t hlc = 0ULL;
+                    if (oasis::stack::ipc::DecodeShimFaultUdsFrame(
+                            frame, src_l, dst_l, sid, tier, gap_ms, fa, hlc) &&
+                        src_l == 3U && dst_l == 4U) {
+                        spdlog::warn("[col-execd] SHIM_FAULT_TASK_L4 sensor={} tier={} gap_ms={}", sid, tier, gap_ms);
+                        return std::string("ACK|COL-EXECD|SHIM_FAULT");
+                    }
+                    return std::string("ERR|COL-EXECD|INVALID_SHIM_FAULT");
+                }
                 if (frame.rfind(oasis::stack::ipc::kMigrationWaveFramePrefix, 0U) == 0U) {
                     uint8_t src_l = 0U;
                     uint8_t dst_l = 0U;

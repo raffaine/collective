@@ -215,8 +215,7 @@ Scenario Tau scales from a single household's kitchen-table genesis into a biore
       "openness": 8500,
       "conscientiousness": 7200,
       "extraversion": 4500,
-      "agreeableness": 8800,
-      "neuroticism": 3000
+      "agreeableness": 8800
     },
     "coreValues": ["Stewardship", "Autonomy", "Solidarity", "Inquiry"],
     "sustainableWeeklyContributionSeconds": 28800,

@@ -367,6 +367,7 @@ class TestAntiBleedContainment(unittest.TestCase):
             "AgentDrivesComponent", "StrangeMoodState", "hunger_bp",
             "mood_bp", "heart_rate_bpm", "biological_feel", "steward_drives_",
             "HealthCoreV1", "HealthNutritionV2Delta", "SoilBiologyRegisters",
+            "PersonalSynthesisAnchorL1b",
         )
         for p in sorted((ROOT / "core/1_simulation/src/engine").rglob("*.hpp")):
             code = strip_cpp_comments(p.read_text(encoding="utf-8"))
@@ -389,6 +390,7 @@ class TestAntiBleedContainment(unittest.TestCase):
         fabric_path = ROOT / "core/1_simulation/src/engine/l2_sim/sim_l2_fabric.hpp"
         fog_path = ROOT / "core/1_simulation/src/engine/world/legacy_stochastic_fog.hpp"
         hydronic_path = ROOT / "core/1_simulation/src/engine/domains/hydronic_thermal_network.hpp"
+        electrical_path = ROOT / "core/1_simulation/src/engine/domains/electrical_circuit_solver.hpp"
 
         contract_text = contract_path.read_text(encoding="utf-8")
         for assertion in (
@@ -401,7 +403,15 @@ class TestAntiBleedContainment(unittest.TestCase):
         ):
             self.assertIn(assertion, contract_text)
 
-        for path in (contract_path, fabric_path, fog_path, hydronic_path):
+        electrical_text = electrical_path.read_text(encoding="utf-8")
+        for assertion in (
+            "sizeof(ElectricalPanelNode) == 96u",
+            "sizeof(SubCircuitBranch) == 72u",
+            "sizeof(ElectricalApplianceLoad) == 48u",
+        ):
+            self.assertIn(assertion, electrical_text)
+
+        for path in (contract_path, fabric_path, fog_path, hydronic_path, electrical_path):
             code = strip_cpp_comments(path.read_text(encoding="utf-8"))
             self.assertIsNone(re.search(r"\b(float|double)\b", code), f"IEEE-754 float/double in {path.relative_to(ROOT)}")
             self.assertIsNone(re.search(r"\bunordered_map\b", code), f"unordered_map in {path.relative_to(ROOT)}")

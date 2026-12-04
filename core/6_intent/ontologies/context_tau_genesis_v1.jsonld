@@ -1,0 +1,118 @@
+{
+  "@context": {
+    "@vocab": null,
+    "col": "https://w3id.org/collective/v1/",
+    "tau": "https://collective.network/ontology/v1/tau/",
+    "a11y": "https://collective.network/ontology/v1/accessibility/",
+    "schema": "https://schema.org/",
+    "qudt": "http://qudt.org/schema/qudt/",
+    "xsd": "http://www.w3.org/2001/XMLSchema#"
+  },
+  "@graph": [
+    {
+      "@id": "tau:Lot402EnvelopingLease",
+      "@type": "schema:Class",
+      "schema:name": "Lot 402 Enveloping Boundary Lease",
+      "schema:description": "Lot/House hypervisor envelope binding a 9600000 mW main electrical breaker ceiling, 550 cB day / 380 cB night acoustic limits (10 cB = 1 dBA), and < 100 ms L2 fast-path CT-clamp load shedding to protect R0 life-safety and assistive equipment."
+    },
+    {
+      "@id": "tau:FourPathwayOnboardingVouch",
+      "@type": "schema:Class",
+      "schema:name": "Four-Pathway Decentralized Onboarding Vouch",
+      "schema:description": "2-of-3 FROST NFC proximity ceremony (<= 40 mm) and 3-of-5 Shamir custody handover (<= 60000 ms) welcoming neighbors across Co-Founder, Mutual Vouch, Sensory-Calm Bedside/Kappa Equivalence, and Pathway 4 Crisis Walk-In pathways."
+    },
+    {
+      "@id": "tau:AnonymousSanctuaryTicket",
+      "@type": "schema:Class",
+      "schema:name": "Anonymous R0 Sanctuary Ticket",
+      "schema:description": "RAM-only ephemeral hospitality grant issuing warmth, nourishment, and companion hearth shelter with zero SQLite persistence and zero outbound Layer 7 identity or roster disclosure."
+    },
+    {
+      "@id": "tau:CompanionAnimalProtectionBound",
+      "@type": "schema:Class",
+      "schema:name": "Companion Animal Non-Severance Bound",
+      "schema:description": "Constitutional safeguard enforcing zero pet rent cents and zero companion animal severance across up to 4 hearth animal slots during crisis arrivals and node transitions."
+    },
+    {
+      "@id": "tau:R0AssistiveGearPermanence",
+      "@type": "schema:Class",
+      "schema:name": "R0 Assistive Gear Permanence Component",
+      "schema:description": "Personal mobility wheelchairs, refreshable Braille slates, sensory earmuffs (300 cB), and AAC devices anchored permanently in private R0 custody alongside unconditional 43200000000000 uJ/day sustenance."
+    },
+    {
+      "@id": "tau:InnerEyeAssetProjection",
+      "@type": "schema:Class",
+      "schema:name": "Read-Only Inner Eye Asset Projection",
+      "schema:description": "Read-only L6 Compass projection (HTTP 405 guarded against mutating verbs) translating dialect concepts into QUDT 64-bit integer bounds and read-only [FOG!] physical relief cues with zero biometric telemetry."
+    },
+    {
+      "@id": "a11y:VolatileAccessibilitySession",
+      "@type": "schema:Class",
+      "schema:name": "Volatile Accessibility and Sensory Session",
+      "schema:description": "Ephemeral RAM-only display, E-Ink 1-bit contrast, font scaling, Piper TTS, switch-scan dwell (ms), and refreshable Braille preferences wiped cleanly on session logout with zero peer persistence."
+    },
+    {
+      "@id": "tau:mainBreakerCeilingMw",
+      "@type": "schema:Property",
+      "schema:domainIncludes": "tau:Lot402EnvelopingLease",
+      "schema:rangeIncludes": "xsd:integer",
+      "qudt:unit": "mW",
+      "schema:description": "Maximum allowed main panel bus draw in milliwatts (9600000 mW Stage I cap) enforced via SimL2 CT-clamp shims and Priority-999 load-shed setpoints."
+    },
+    {
+      "@id": "tau:dayAcousticCeilingCb",
+      "@type": "schema:Property",
+      "schema:domainIncludes": "tau:Lot402EnvelopingLease",
+      "schema:rangeIncludes": "xsd:integer",
+      "qudt:unit": "cB",
+      "schema:description": "Daytime perimeter acoustic ceiling in integer centi-Bels (550 cB, where 10 cB = 1 dBA)."
+    },
+    {
+      "@id": "tau:nightAcousticCeilingCb",
+      "@type": "schema:Property",
+      "schema:domainIncludes": "tau:Lot402EnvelopingLease",
+      "schema:rangeIncludes": "xsd:integer",
+      "qudt:unit": "cB",
+      "schema:description": "Nighttime quiet perimeter acoustic ceiling in integer centi-Bels (380 cB, where 10 cB = 1 dBA)."
+    },
+    {
+      "@id": "tau:sensoryCalmCeilingCb",
+      "@type": "schema:Property",
+      "schema:domainIncludes": "tau:FourPathwayOnboardingVouch",
+      "schema:rangeIncludes": "xsd:integer",
+      "qudt:unit": "cB",
+      "schema:description": "Sensory-calm onboarding ceremony acoustic limit in integer centi-Bels (<= 350 cB; sanctuary earmuff cap 300 cB)."
+    },
+    {
+      "@id": "tau:nfcProximityMaxMm",
+      "@type": "schema:Property",
+      "schema:domainIncludes": "tau:FourPathwayOnboardingVouch",
+      "schema:rangeIncludes": "xsd:integer",
+      "qudt:unit": "mm",
+      "schema:description": "Physical co-presence NFC tap distance limit in integer millimeters (<= 40 mm, > -55000 mdBm RSSI)."
+    },
+    {
+      "@id": "tau:dailyBaselineExergyUj",
+      "@type": "schema:Property",
+      "schema:domainIncludes": "tau:R0AssistiveGearPermanence",
+      "schema:rangeIncludes": "xsd:integer",
+      "qudt:unit": "uJ",
+      "schema:description": "Unconditional R0 daily survival floor in canonical 64-bit integer microjoules (43200000000000 uJ per person per day)."
+    },
+    {
+      "@id": "tau:fiatGovernanceWeightMintedBp",
+      "@type": "schema:Property",
+      "schema:domainIncludes": "tau:FourPathwayOnboardingVouch",
+      "schema:rangeIncludes": "xsd:integer",
+      "qudt:unit": "bp",
+      "schema:description": "Constitutional anti-plutocracy invariant strictly fixed to 0 bp regardless of seed contribution."
+    },
+    {
+      "@id": "tau:companionPetRentCents",
+      "@type": "schema:Property",
+      "schema:domainIncludes": "tau:CompanionAnimalProtectionBound",
+      "schema:rangeIncludes": "xsd:integer",
+      "schema:description": "Constitutional companion animal rent/deposit bound strictly equal to 0 across all 4 hearth companion slots."
+    }
+  ]
+}

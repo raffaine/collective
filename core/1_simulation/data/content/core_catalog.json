@@ -366,6 +366,108 @@
       "unit_volume_ml": 310,
       "caloric_kcal": 0,
       "tags": ["COVER_CROP", "SOIL_BIOLOGY"]
+    },
+    {
+      "id": "item.tau_brass_sanctuary_fob",
+      "name": "Physical Brass Sanctuary Key & Tactile Fob",
+      "need_id": null,
+      "matter_phase": "DISCRETE_SOLID",
+      "unit_label": "1 stamped brass sanctuary fob",
+      "unit_mass_g": 85,
+      "unit_volume_ml": 30,
+      "caloric_kcal": 0,
+      "tags": ["R0_HOSPITALITY", "SANCTUARY_ACCESS"]
+    },
+    {
+      "id": "item.passive_nfc_tiffin_fob",
+      "name": "Passive NFC Hospitality & Tiffin Return Fob",
+      "need_id": null,
+      "matter_phase": "DISCRETE_SOLID",
+      "unit_label": "1 passive NTAG-424 fob (<40 mm)",
+      "unit_mass_g": 20,
+      "unit_volume_ml": 12,
+      "caloric_kcal": 0,
+      "tags": ["NFC_VOUCH", "PASSIVE_RFID"]
+    },
+    {
+      "id": "item.l2_breaker_ct_clamp_9600w",
+      "name": "Split-Core 9.6 kW Breaker CT-Clamp & Load-Shed Relay",
+      "need_id": null,
+      "matter_phase": "DISCRETE_SOLID",
+      "unit_label": "1 SimL2 CT-clamp relay kit",
+      "unit_mass_g": 420,
+      "unit_volume_ml": 280,
+      "caloric_kcal": 0,
+      "binds_l2_schema": "l2.schema.electrical_ct_clamp.v1",
+      "tags": ["L2_HARDWARE", "ELECTRICAL_SAFETY"]
+    },
+    {
+      "id": "item.l2_appliance_thermocouple_probe",
+      "name": "Type-K Cold-Chain Freezer Thermocouple Probe",
+      "need_id": null,
+      "matter_phase": "DISCRETE_SOLID",
+      "unit_label": "1 freezer thermocouple probe",
+      "unit_mass_g": 180,
+      "unit_volume_ml": 110,
+      "caloric_kcal": 0,
+      "binds_l2_schema": "l2.schema.cold_chain_probe.v1",
+      "tags": ["L2_HARDWARE", "COLD_CHAIN"]
+    },
+    {
+      "id": "item.l2_water_heater_ssr_shim",
+      "name": "Zero-Crossing Water Heater Shedding SSR Shim",
+      "need_id": null,
+      "matter_phase": "DISCRETE_SOLID",
+      "unit_label": "1 shedding SSR module",
+      "unit_mass_g": 310,
+      "unit_volume_ml": 190,
+      "caloric_kcal": 0,
+      "binds_l2_schema": "l2.schema.shed_ssr_shim.v1",
+      "tags": ["L2_HARDWARE", "LOAD_SHEDDING"]
+    },
+    {
+      "id": "item.r0_assistive_wheelchair_open",
+      "name": "Open-Spec Folding All-Terrain Wheelchair (Permanent R0 Title)",
+      "need_id": null,
+      "matter_phase": "DISCRETE_SOLID",
+      "unit_label": "1 permanent R0 mobility chair",
+      "unit_mass_g": 14500,
+      "unit_volume_ml": 95000,
+      "caloric_kcal": 0,
+      "tags": ["ASSISTIVE_PERMANENT", "R0_UNSTRIPPABLE"]
+    },
+    {
+      "id": "item.r0_refreshable_braille_slate",
+      "name": "Tactile Refreshable Braille & Stylus Slate (Permanent R0 Title)",
+      "need_id": null,
+      "matter_phase": "DISCRETE_SOLID",
+      "unit_label": "1 tactile braille slate",
+      "unit_mass_g": 540,
+      "unit_volume_ml": 480,
+      "caloric_kcal": 0,
+      "tags": ["ASSISTIVE_PERMANENT", "BRAILLE_ACCESS"]
+    },
+    {
+      "id": "item.r0_sensory_earmuffs_300cb",
+      "name": "Passive 300 cB Acoustic Attenuation Earmuffs (Permanent R0 Title)",
+      "need_id": null,
+      "matter_phase": "DISCRETE_SOLID",
+      "unit_label": "1 acoustic dampening headset",
+      "unit_mass_g": 290,
+      "unit_volume_ml": 620,
+      "caloric_kcal": 0,
+      "tags": ["ASSISTIVE_PERMANENT", "ACOUSTIC_SENSORY"]
+    },
+    {
+      "id": "item.companion_animal_nourishment_ration",
+      "name": "Wholesome Companion Animal Hearth Ration Pouch",
+      "need_id": null,
+      "matter_phase": "DISCRETE_SOLID",
+      "unit_label": "400 g companion meal pouch",
+      "unit_mass_g": 400,
+      "unit_volume_ml": 450,
+      "caloric_kcal": 580,
+      "tags": ["COMPANION_CARE", "NON_COMMODIFIED"]
     }
   ],
   "hauling_tools": [
@@ -942,6 +1044,68 @@
       "look_text": "Level backyard turf grass resting over native sandy-loam topsoil (y=-1) and clay subsoil (y=-2). Mill a Raised Bed Frame at the Garage Workbench first before cultivating soil.",
       "inspect_properties": { "manual_sensory_cues": ["topsoil_horizon_depth", "subsoil_drainage"], "l2_telemetry_registers": [] },
       "affordances": []
+    },
+    {
+      "id": "arch.tau_nfc_vouch_table",
+      "display_name": "Front Porch NFC & Braille Welcome Table",
+      "category": "COMMONS_SANCTUARY",
+      "voxel_material_id": 43,
+      "capabilities_provided": ["COMMONS_TIFFIN_HANDOFF"],
+      "compatible_l2_schemas": [],
+      "look_text": "A sheltered porch table holding spare brass sanctuary keys, tactile Braille cards, and a short-range (<40 mm) peer vouch pad.",
+      "inspect_properties": { "manual_sensory_cues": ["brass_key_hooks", "braille_slate_stack"], "l2_telemetry_registers": [] },
+      "affordances": ["aff.look", "aff.inspect", "aff.offer_brass_key", "aff.vouch_neighbor"]
+    },
+    {
+      "id": "arch.main_breaker_panel_9600w",
+      "display_name": "Enveloping 9.6 MW/9.6 kW Main Breaker Panel & Sub-Buses",
+      "category": "COMPUTE_AND_POWER",
+      "voxel_material_id": 30,
+      "capabilities_provided": ["NODE_DAEMON_HOST"],
+      "compatible_l2_schemas": ["l2.schema.electrical_ct_clamp.v1"],
+      "look_text": "Main residential distribution box with prioritized circuits separating life-safety cold-chain loads from sheddable heaters.",
+      "inspect_properties": {
+        "manual_sensory_cues": ["breaker_handle_alignment", "bus_temperature"],
+        "l2_telemetry_registers": ["power_draw_mw", "bus_voltage_mv"]
+      },
+      "tool_twin_capability": {
+        "hardware_fleet_tier": 2,
+        "fleet_tier_label": "NATIVE_OPEN_SPEC",
+        "quality_flags": 2,
+        "parasitic_shim_overhead_mw": 0,
+        "erc_amortized_per_cycle_uj": 210000000000,
+        "l7_tribute_cents_yr": 0,
+        "diagnostic_uncertainty_bp": 50,
+        "thermal_lag_sim_s": 0,
+        "unscheduled_fault_prob_bp": 10,
+        "early_alert_threshold_bp": 9000
+      },
+      "affordances": ["aff.look", "aff.inspect"]
+    },
+    {
+      "id": "arch.chest_freezer_larder",
+      "display_name": "Insulated Essential Chest Freezer Larder",
+      "category": "KITCHEN_APPLIANCE",
+      "voxel_material_id": 40,
+      "capabilities_provided": ["COLD_LARDER_STORAGE"],
+      "compatible_l2_schemas": ["l2.schema.cold_chain_probe.v1"],
+      "look_text": "High-R chest freezer wired to an essential Priority-0 circuit to preserve vaccines, broths, and frozen staples across sheds.",
+      "inspect_properties": {
+        "manual_sensory_cues": ["lid_gasket_frost", "compressor_hum_cb"],
+        "l2_telemetry_registers": ["core_temp_mk", "power_draw_mw"]
+      },
+      "affordances": ["aff.look", "aff.inspect", "aff.eat_nourished_meal"]
+    },
+    {
+      "id": "arch.companion_animal_hearth_bed",
+      "display_name": "Warm Cedar & Wool Companion Hearth Bed",
+      "category": "FURNITURE",
+      "voxel_material_id": 48,
+      "capabilities_provided": [],
+      "compatible_l2_schemas": [],
+      "look_text": "A washable wool cushion near the hearth reserved unconditionally for domesticated dogs and cats (0 pet rent).",
+      "inspect_properties": { "manual_sensory_cues": ["hearth_warmth", "fresh_water_bowl"], "l2_telemetry_registers": [] },
+      "affordances": ["aff.look", "aff.inspect", "aff.pet_somatic_calm", "aff.feed_ration"]
     }
   ],
   "affordances": [

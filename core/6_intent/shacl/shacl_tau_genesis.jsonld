@@ -1,0 +1,85 @@
+{
+  "@context": {
+    "@vocab": null,
+    "col": "https://w3id.org/collective/v1/",
+    "tau": "https://collective.network/ontology/v1/tau/",
+    "a11y": "https://collective.network/ontology/v1/accessibility/",
+    "sh": "http://www.w3.org/ns/shacl#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "qudt": "http://qudt.org/schema/qudt/"
+  },
+  "@id": "col:shape.tau_genesis.v1",
+  "@type": "sh:NodeShape",
+  "sh:targetClass": "tau:TauOnboardingVouchIntent",
+  "sh:closed": true,
+  "sh:ignoredProperties": ["@context", "@type", "@id", "identifier"],
+  "sh:property": [
+    {
+      "sh:path": "issuerDid",
+      "sh:datatype": "xsd:string",
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "sh:path": "fiatGovernanceWeightMintedBp",
+      "sh:datatype": "xsd:integer",
+      "sh:minInclusive": 0,
+      "sh:maxInclusive": 0,
+      "sh:minCount": 1,
+      "qudt:unit": "bp"
+    },
+    {
+      "sh:path": "companionPetRentCents",
+      "sh:datatype": "xsd:integer",
+      "sh:minInclusive": 0,
+      "sh:maxInclusive": 0,
+      "sh:minCount": 1
+    },
+    {
+      "sh:path": "nfcProximityMm",
+      "sh:datatype": "xsd:integer",
+      "sh:minInclusive": 1,
+      "sh:maxInclusive": 40,
+      "sh:minCount": 1,
+      "qudt:unit": "mm"
+    },
+    {
+      "sh:path": "sensoryAcousticCeilingCb",
+      "sh:datatype": "xsd:integer",
+      "sh:minInclusive": 100,
+      "sh:maxInclusive": 550,
+      "sh:minCount": 1,
+      "qudt:unit": "cB"
+    },
+    {
+      "sh:path": "mainBreakerCapMw",
+      "sh:datatype": "xsd:integer",
+      "sh:minInclusive": 1000000,
+      "sh:maxInclusive": 9600000,
+      "sh:minCount": 1,
+      "qudt:unit": "mW"
+    },
+    {
+      "sh:path": "shamirTimeoutMs",
+      "sh:datatype": "xsd:integer",
+      "sh:minInclusive": 1,
+      "sh:maxInclusive": 60000,
+      "sh:minCount": 1,
+      "qudt:unit": "ms"
+    },
+    {
+      "sh:path": "dailyBaselineExergyUj",
+      "sh:datatype": "xsd:integer",
+      "sh:minInclusive": 43200000000000,
+      "sh:minCount": 1,
+      "qudt:unit": "uJ"
+    },
+    {
+      "sh:path": "qualityFlags",
+      "sh:datatype": "xsd:integer",
+      "sh:minInclusive": 1,
+      "sh:maxInclusive": 15,
+      "sh:minCount": 1
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/2010/0524/MODEL"
+                  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  id="Definitions_TauOnboardingVouch"
+                  targetNamespace="https://w3id.org/collective/bpmn/tau-onboarding-vouch">
+  <bpmn:process id="wf_tau_onboarding_vouch"
+                name="Scenario Tau Four-Pathway Decentralized Onboarding Vouch"
+                isExecutable="true">
+    <bpmn:documentation>
+      Coordinates ArrivalPathwayKind (Co-Founder, Mutual Vouch, Bedside/Kappa Equivalence, Pathway 4 Walk-In),
+      optional &lt;= 350 cB sensory-calm accommodation, 2-of-3 FROST NFC tap (&lt;= 40 mm), and 3-of-5 Shamir handover
+      (&lt;= 60000 ms) with 0 bp fiat governance weight and permanent R0 assistive allocation.
+    </bpmn:documentation>
+    <bpmn:startEvent id="Start_Arrival" name="Newcomer Arrives at Lot 402 Porch">
+      <bpmn:outgoing>Flow_Arrival_To_PathwayCheck</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:userTask id="Task_SelectPathwayAndSensoryMode"
+                   name="Bind Pathway 1..4 and Volatile Accessibility Session (&lt;= 350 cB Calm Mode if Requested)">
+      <bpmn:incoming>Flow_Arrival_To_PathwayCheck</bpmn:incoming>
+      <bpmn:outgoing>Flow_Pathway_To_Vouch</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="Task_ExecuteFrostAndShamir"
+                      name="Execute 2-of-3 FROST (&lt;= 40 mm NFC) and 3-of-5 Shamir (&lt;= 60000 ms) + Kappa Check">
+      <bpmn:incoming>Flow_Pathway_To_Vouch</bpmn:incoming>
+      <bpmn:outgoing>Flow_Vouch_To_Allocate</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:userTask id="Task_AllocateR0AndCompanions"
+                   name="Grant Unconditional 43200000000000 uJ/d Floor, Permanent R0 Gear &amp; 0 Pet Rent Hearth Slots">
+      <bpmn:incoming>Flow_Vouch_To_Allocate</bpmn:incoming>
+      <bpmn:outgoing>Flow_Allocate_To_End</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:endEvent id="End_Welcomed" name="Resident Welcomed Under Unconditional R0 Sovereign Care">
+      <bpmn:incoming>Flow_Allocate_To_End</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_Arrival_To_PathwayCheck" sourceRef="Start_Arrival" targetRef="Task_SelectPathwayAndSensoryMode" />
+    <bpmn:sequenceFlow id="Flow_Pathway_To_Vouch" sourceRef="Task_SelectPathwayAndSensoryMode" targetRef="Task_ExecuteFrostAndShamir" />
+    <bpmn:sequenceFlow id="Flow_Vouch_To_Allocate" sourceRef="Task_ExecuteFrostAndShamir" targetRef="Task_AllocateR0AndCompanions" />
+    <bpmn:sequenceFlow id="Flow_Allocate_To_End" sourceRef="Task_AllocateR0AndCompanions" targetRef="End_Welcomed" />
+  </bpmn:process>
+</bpmn:definitions>

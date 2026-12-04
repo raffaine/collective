@@ -465,6 +465,9 @@ inline constexpr std::string_view kFranchiseDeltaFramePrefix  = "FRANCHISE_DELTA
 inline constexpr std::string_view kBeaconDemoteFramePrefix    = "BEACON_DEMOTE|";
 inline constexpr std::string_view kCanaryProofFramePrefix     = "CANARY_PROOF|";
 inline constexpr std::string_view kDetoxBundleFramePrefix     = "DETOX_BUNDLE|";
+inline constexpr std::string_view kShimFaultFramePrefix       = "SHIM_FAULT|";
+inline constexpr std::string_view kNfcVouchFramePrefix        = "NFC_VOUCH|";
+inline constexpr std::string_view kSanctuaryGrantFramePrefix  = "SANCTUARY_GRANT|";
 
 namespace detail_mig {
 
@@ -1231,6 +1234,214 @@ public:
     out_telemetry_flags_mask = static_cast<uint32_t>(tm);
     out_drm_tether_flags     = static_cast<uint32_t>(df);
     out_timestamp_hlc        = hlc;
+    return true;
+}
+
+// ============================================================================
+// Wave A Round 2 (SS9-W2-001..002): SHIM_FAULT|, NFC_VOUCH|, SANCTUARY_GRANT|
+// ============================================================================
+
+[[nodiscard]] inline bool EncodeShimFaultUdsFrame(
+    uint8_t      src_layer,
+    uint8_t      dst_layer,
+    uint32_t     sensor_device_id,
+    uint8_t      hardware_fleet_tier,
+    uint32_t     keepalive_gap_ms,
+    uint8_t      fault_active,
+    uint64_t     timestamp_hlc,
+    std::string& out_frame
+) {
+    if (!IsValidAdjacentLayerHop(src_layer, dst_layer)) {
+        return false;
+    }
+    out_frame.clear();
+    out_frame.reserve(96U);
+    out_frame.append(kShimFaultFramePrefix);
+    detail_mig::AppendU64(out_frame, src_layer);           out_frame.push_back('|');
+    detail_mig::AppendU64(out_frame, dst_layer);           out_frame.push_back('|');
+    detail_mig::AppendU64(out_frame, sensor_device_id);    out_frame.push_back('|');
+    detail_mig::AppendU64(out_frame, hardware_fleet_tier); out_frame.push_back('|');
+    detail_mig::AppendU64(out_frame, keepalive_gap_ms);    out_frame.push_back('|');
+    detail_mig::AppendU64(out_frame, fault_active);        out_frame.push_back('|');
+    detail_mig::AppendU64(out_frame, timestamp_hlc);
+    return true;
+}
+
+[[nodiscard]] inline bool DecodeShimFaultUdsFrame(
+    std::string_view frame,
+    uint8_t&         out_src,
+    uint8_t&         out_dst,
+    uint32_t&        out_sensor_device_id,
+    uint8_t&         out_hardware_fleet_tier,
+    uint32_t&        out_keepalive_gap_ms,
+    uint8_t&         out_fault_active,
+    uint64_t&        out_timestamp_hlc
+) noexcept {
+    if (frame.rfind(kShimFaultFramePrefix, 0U) != 0U) {
+        return false;
+    }
+    frame.remove_prefix(kShimFaultFramePrefix.size());
+    std::array<std::string_view, 7> fields{};
+    for (size_t i = 0U; i < 7U; ++i) {
+        const size_t sep = frame.find('|');
+        if (i < 6U && sep == std::string_view::npos) return false;
+        if (i < 6U) { fields[i] = frame.substr(0U, sep); frame.remove_prefix(sep + 1U); }
+        else { if (sep != std::string_view::npos) return false; fields[i] = frame; }
+    }
+    uint64_t s = 0ULL, d = 0ULL, sid = 0ULL, tier = 0ULL, gap = 0ULL, fa = 0ULL, hlc = 0ULL;
+    if (!detail_mig::ParseU64(fields[0], s) || !detail_mig::ParseU64(fields[1], d) ||
+        !detail_mig::ParseU64(fields[2], sid) || !detail_mig::ParseU64(fields[3], tier) ||
+        !detail_mig::ParseU64(fields[4], gap) || !detail_mig::ParseU64(fields[5], fa) ||
+        !detail_mig::ParseU64(fields[6], hlc)) {
+        return false;
+    }
+    if (s > 7ULL || d > 7ULL || sid > UINT32_MAX || tier > 255ULL || gap > UINT32_MAX || fa > 255ULL ||
+        !IsValidAdjacentLayerHop(static_cast<uint8_t>(s), static_cast<uint8_t>(d))) {
+        return false;
+    }
+    out_src                 = static_cast<uint8_t>(s);
+    out_dst                 = static_cast<uint8_t>(d);
+    out_sensor_device_id    = static_cast<uint32_t>(sid);
+    out_hardware_fleet_tier = static_cast<uint8_t>(tier);
+    out_keepalive_gap_ms    = static_cast<uint32_t>(gap);
+    out_fault_active        = static_cast<uint8_t>(fa);
+    out_timestamp_hlc       = hlc;
+    return true;
+}
+
+[[nodiscard]] inline bool EncodeNfcVouchUdsFrame(
+    uint8_t      src_layer,
+    uint8_t      dst_layer,
+    uint64_t     applicant_uid,
+    uint8_t      sponsor_quorum_k,
+    uint16_t     nfc_distance_mm,
+    uint32_t     shamir_recovery_ms,
+    uint32_t     kappa_eq_bp,
+    std::string& out_frame
+) {
+    if (!IsValidAdjacentLayerHop(src_layer, dst_layer)) {
+        return false;
+    }
+    out_frame.clear();
+    out_frame.reserve(96U);
+    out_frame.append(kNfcVouchFramePrefix);
+    detail_mig::AppendU64(out_frame, src_layer);          out_frame.push_back('|');
+    detail_mig::AppendU64(out_frame, dst_layer);          out_frame.push_back('|');
+    detail_mig::AppendU64(out_frame, applicant_uid);      out_frame.push_back('|');
+    detail_mig::AppendU64(out_frame, sponsor_quorum_k);   out_frame.push_back('|');
+    detail_mig::AppendU64(out_frame, nfc_distance_mm);    out_frame.push_back('|');
+    detail_mig::AppendU64(out_frame, shamir_recovery_ms); out_frame.push_back('|');
+    detail_mig::AppendU64(out_frame, kappa_eq_bp);
+    return true;
+}
+
+[[nodiscard]] inline bool DecodeNfcVouchUdsFrame(
+    std::string_view frame,
+    uint8_t&         out_src,
+    uint8_t&         out_dst,
+    uint64_t&        out_applicant_uid,
+    uint8_t&         out_sponsor_quorum_k,
+    uint16_t&        out_nfc_distance_mm,
+    uint32_t&        out_shamir_recovery_ms,
+    uint32_t&        out_kappa_eq_bp
+) noexcept {
+    if (frame.rfind(kNfcVouchFramePrefix, 0U) != 0U) {
+        return false;
+    }
+    frame.remove_prefix(kNfcVouchFramePrefix.size());
+    std::array<std::string_view, 7> fields{};
+    for (size_t i = 0U; i < 7U; ++i) {
+        const size_t sep = frame.find('|');
+        if (i < 6U && sep == std::string_view::npos) return false;
+        if (i < 6U) { fields[i] = frame.substr(0U, sep); frame.remove_prefix(sep + 1U); }
+        else { if (sep != std::string_view::npos) return false; fields[i] = frame; }
+    }
+    uint64_t s = 0ULL, d = 0ULL, app = 0ULL, qk = 0ULL, mm = 0ULL, ms = 0ULL, kb = 0ULL;
+    if (!detail_mig::ParseU64(fields[0], s) || !detail_mig::ParseU64(fields[1], d) ||
+        !detail_mig::ParseU64(fields[2], app) || !detail_mig::ParseU64(fields[3], qk) ||
+        !detail_mig::ParseU64(fields[4], mm) || !detail_mig::ParseU64(fields[5], ms) ||
+        !detail_mig::ParseU64(fields[6], kb)) {
+        return false;
+    }
+    if (s > 7ULL || d > 7ULL || qk > 255ULL || mm > 65535ULL || ms > UINT32_MAX || kb > UINT32_MAX ||
+        !IsValidAdjacentLayerHop(static_cast<uint8_t>(s), static_cast<uint8_t>(d))) {
+        return false;
+    }
+    out_src                = static_cast<uint8_t>(s);
+    out_dst                = static_cast<uint8_t>(d);
+    out_applicant_uid      = app;
+    out_sponsor_quorum_k   = static_cast<uint8_t>(qk);
+    out_nfc_distance_mm    = static_cast<uint16_t>(mm);
+    out_shamir_recovery_ms = static_cast<uint32_t>(ms);
+    out_kappa_eq_bp        = static_cast<uint32_t>(kb);
+    return true;
+}
+
+[[nodiscard]] inline bool EncodeSanctuaryGrantUdsFrame(
+    uint8_t      src_layer,
+    uint8_t      dst_layer,
+    uint64_t     ticket_uid,
+    uint8_t      pathway_kind,
+    uint8_t      ticket_kind,
+    uint32_t     assistive_mask,
+    uint64_t     issued_hlc,
+    std::string& out_frame
+) {
+    if (!IsValidAdjacentLayerHop(src_layer, dst_layer)) {
+        return false;
+    }
+    out_frame.clear();
+    out_frame.reserve(96U);
+    out_frame.append(kSanctuaryGrantFramePrefix);
+    detail_mig::AppendU64(out_frame, src_layer);      out_frame.push_back('|');
+    detail_mig::AppendU64(out_frame, dst_layer);      out_frame.push_back('|');
+    detail_mig::AppendU64(out_frame, ticket_uid);     out_frame.push_back('|');
+    detail_mig::AppendU64(out_frame, pathway_kind);   out_frame.push_back('|');
+    detail_mig::AppendU64(out_frame, ticket_kind);    out_frame.push_back('|');
+    detail_mig::AppendU64(out_frame, assistive_mask); out_frame.push_back('|');
+    detail_mig::AppendU64(out_frame, issued_hlc);
+    return true;
+}
+
+[[nodiscard]] inline bool DecodeSanctuaryGrantUdsFrame(
+    std::string_view frame,
+    uint8_t&         out_src,
+    uint8_t&         out_dst,
+    uint64_t&        out_ticket_uid,
+    uint8_t&         out_pathway_kind,
+    uint8_t&         out_ticket_kind,
+    uint32_t&        out_assistive_mask,
+    uint64_t&        out_issued_hlc
+) noexcept {
+    if (frame.rfind(kSanctuaryGrantFramePrefix, 0U) != 0U) {
+        return false;
+    }
+    frame.remove_prefix(kSanctuaryGrantFramePrefix.size());
+    std::array<std::string_view, 7> fields{};
+    for (size_t i = 0U; i < 7U; ++i) {
+        const size_t sep = frame.find('|');
+        if (i < 6U && sep == std::string_view::npos) return false;
+        if (i < 6U) { fields[i] = frame.substr(0U, sep); frame.remove_prefix(sep + 1U); }
+        else { if (sep != std::string_view::npos) return false; fields[i] = frame; }
+    }
+    uint64_t s = 0ULL, d = 0ULL, tid = 0ULL, pw = 0ULL, tk = 0ULL, am = 0ULL, hlc = 0ULL;
+    if (!detail_mig::ParseU64(fields[0], s) || !detail_mig::ParseU64(fields[1], d) ||
+        !detail_mig::ParseU64(fields[2], tid) || !detail_mig::ParseU64(fields[3], pw) ||
+        !detail_mig::ParseU64(fields[4], tk) || !detail_mig::ParseU64(fields[5], am) ||
+        !detail_mig::ParseU64(fields[6], hlc)) {
+        return false;
+    }
+    if (s > 7ULL || d > 7ULL || pw > 255ULL || tk > 255ULL || am > UINT32_MAX ||
+        !IsValidAdjacentLayerHop(static_cast<uint8_t>(s), static_cast<uint8_t>(d))) {
+        return false;
+    }
+    out_src            = static_cast<uint8_t>(s);
+    out_dst            = static_cast<uint8_t>(d);
+    out_ticket_uid     = tid;
+    out_pathway_kind   = static_cast<uint8_t>(pw);
+    out_ticket_kind    = static_cast<uint8_t>(tk);
+    out_assistive_mask = static_cast<uint32_t>(am);
+    out_issued_hlc     = hlc;
     return true;
 }
 

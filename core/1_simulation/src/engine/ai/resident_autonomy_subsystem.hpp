@@ -1369,6 +1369,182 @@ public:
     [[nodiscard]] const MultiResidentRosterState& Roster() const noexcept { return *roster_; }
     [[nodiscard]] MultiResidentRosterState& MutableRoster() noexcept { return *roster_; }
 
+    static void ConfigureAssistiveGear(ResidentAgentRecord& r, uint32_t gear_flags) noexcept {
+        r.assistive_gear.permanent_r0_title = 1u;
+        r.assistive_gear.gear_flags |= gear_flags;
+        if ((gear_flags & AssistiveGearFlags::WHEELCHAIR_OPEN) != 0u) {
+            r.assistive_gear.wheelchair_active = 1u;
+            r.assistive_gear.ramp_clearance_mm = std::max<uint16_t>(r.assistive_gear.ramp_clearance_mm, 900u);
+        }
+        if ((gear_flags & AssistiveGearFlags::BRAILLE_SLATE) != 0u) {
+            r.assistive_gear.braille_emboss_ready = 1u;
+        }
+        if ((gear_flags & AssistiveGearFlags::EARMUFFS_300CB) != 0u) {
+            r.assistive_gear.earmuffs_active         = 1u;
+            r.assistive_gear.acoustic_attenuation_cb = std::max<uint16_t>(r.assistive_gear.acoustic_attenuation_cb, 250u);
+        }
+    }
+
+    [[nodiscard]] int32_t SpawnStreetArrival(
+        ArrivalPathwayKind pathway,
+        std::string_view   display_name,
+        int32_t            portal_x_mm,
+        int32_t            portal_z_mm,
+        int32_t            bed_x_mm,
+        int32_t            bed_z_mm,
+        uint32_t           assistive_gear_flags = 0u
+    ) noexcept {
+        if (!roster_ || pathway == ArrivalPathwayKind::NONE) {
+            return -1;
+        }
+        for (size_t i = 0u; i < kMaxResidentsRoster; ++i) {
+            auto& r = roster_->residents[i];
+            if (r.active != 0u) {
+                continue;
+            }
+            r = ResidentAgentRecord{};
+            r.entity_uid       = 9010ULL + static_cast<uint64_t>(i);
+            r.rng_state        = 0x7A0A441100ULL ^ static_cast<uint64_t>(i * 97ULL + 13ULL);
+            r.arrival_pathway  = pathway;
+            r.is_r0_guest      = (pathway == ArrivalPathwayKind::WALK_IN_SANCTUARY) ? 1u : 0u;
+            r.trust_ring_tier  = (pathway == ArrivalPathwayKind::WALK_IN_SANCTUARY)
+                ? 0u
+                : ((pathway == ArrivalPathwayKind::NEIGHBOR_HELPER) ? 2u : 1u);
+            r.pos_x_mm         = portal_x_mm;
+            r.pos_y_mm         = 1000;
+            r.pos_z_mm         = portal_z_mm;
+            r.goal_x_mm        = bed_x_mm;
+            r.goal_z_mm        = bed_z_mm;
+            r.skill_xp_bp      = (pathway == ArrivalPathwayKind::VISITING_ARTISAN) ? 3500u : 1100u;
+            r.active           = 1u;
+            detail::CopyAsciiBounded(
+                r.display_name.data(),
+                r.display_name.size(),
+                display_name.empty() ? "Arrival_Guest" : display_name
+            );
+            cognition::InitializeDefaultFounderPsychology(r.psych_bundle, static_cast<uint64_t>(i + 10u));
+            r.personality = cognition::ToSocraticPersonalityWeights(r.psych_bundle.psych.facets);
+            ConfigureAssistiveGear(r, assistive_gear_flags);
+            ++roster_->active_resident_count;
+            return static_cast<int32_t>(i);
+        }
+        return -1;
+    }
+
+    [[nodiscard]] bool GrantUnconditionalHospitality(
+        size_t   resident_idx,
+        uint64_t hospitality_latency_ms = 250ULL,
+        bool     grant_porch_meal       = true
+    ) noexcept {
+        if (!roster_ || resident_idx >= kMaxResidentsRoster || hospitality_latency_ms >= 500ULL) {
+            return false;
+        }
+        auto& r = roster_->residents[resident_idx];
+        if (r.active == 0u) {
+            return false;
+        }
+        const R0AssistiveGearComponent preserved_gear = r.assistive_gear;
+        const uint8_t prev_key = r.has_physical_brass_key;
+        r.has_physical_brass_key = 1u;
+        r.sanctuary_sheltered    = 1u;
+        if (grant_porch_meal) {
+            r.has_porch_meal = 1u;
+        }
+        r.trust_ring_tier = std::max<uint8_t>(r.trust_ring_tier, 1u);
+        r.assistive_gear  = preserved_gear;
+        r.assistive_gear.permanent_r0_title = 1u;
+        if (prev_key == 0u && r.is_r0_guest != 0u) {
+            ++roster_->r0_guest_assisted_count;
+        }
+        return true;
+    }
+
+    [[nodiscard]] bool RegisterCompanionAnimal(
+        size_t           slot_idx,
+        CompanionSpecies species,
+        std::string_view name,
+        int32_t          bed_x_mm,
+        int32_t          bed_z_mm
+    ) noexcept {
+        if (!roster_ || slot_idx >= kMaxCompanionsRoster) {
+            return false;
+        }
+        auto& c     = roster_->companions[slot_idx];
+        const bool was_active = (c.active != 0u);
+        c.entity_uid          = 9101ULL + static_cast<uint64_t>(slot_idx);
+        c.species             = species;
+        c.pos_x_mm            = bed_x_mm;
+        c.pos_y_mm            = 1000;
+        c.pos_z_mm            = bed_z_mm;
+        c.goal_x_mm           = bed_x_mm;
+        c.goal_z_mm           = bed_z_mm;
+        c.hearth_bed_assigned = 1u;
+        c.active              = 1u;
+        detail::CopyAsciiBounded(c.name.data(), c.name.size(), name.empty() ? "Companion" : name);
+        if (!was_active) {
+            ++roster_->active_companion_count;
+        }
+        return true;
+    }
+
+    [[nodiscard]] bool TriggerCompanionSomaticCalm(size_t companion_idx, size_t resident_idx = 0u) noexcept {
+        if (!roster_ || companion_idx >= kMaxCompanionsRoster) {
+            return false;
+        }
+        auto& c = roster_->companions[companion_idx];
+        if (c.active == 0u) {
+            return false;
+        }
+        c.calm_aura_remaining_sim_s = 1800u;
+        steward_stress_bp_ = (steward_stress_bp_ > 1100u) ? (steward_stress_bp_ - 1100u) : 0u;
+        if (resident_idx < kMaxResidentsRoster && roster_->residents[resident_idx].active != 0u) {
+            auto& r = roster_->residents[resident_idx];
+            r.stress_bp = (r.stress_bp > 1100u) ? (r.stress_bp - 1100u) : 0u;
+        }
+        return true;
+    }
+
+    [[nodiscard]] bool TriggerCompanionReliefCareWalk(
+        size_t  companion_idx,
+        int32_t target_x_mm,
+        int32_t target_z_mm
+    ) noexcept {
+        if (!roster_ || companion_idx >= kMaxCompanionsRoster) {
+            return false;
+        }
+        auto& c = roster_->companions[companion_idx];
+        if (c.active == 0u) {
+            return false;
+        }
+        c.relief_care_active = 1u;
+        c.goal_x_mm          = target_x_mm;
+        c.goal_z_mm          = target_z_mm;
+        return true;
+    }
+
+    void UpdatePersonalSynthesisCue(
+        uint64_t resident_uid,
+        uint64_t dialect_hash,
+        uint32_t sim_s,
+        uint16_t qualitative_tone_code,
+        bool     fog_cue_active
+    ) noexcept {
+        personal_synthesis_anchor_.resident_uid          = resident_uid;
+        personal_synthesis_anchor_.active_dialect_hash   = dialect_hash;
+        personal_synthesis_anchor_.qualitative_tone_code = qualitative_tone_code;
+        personal_synthesis_anchor_.fog_cue_active        = fog_cue_active ? 1u : 0u;
+        personal_synthesis_anchor_.read_only_projection  = 1u;
+        personal_synthesis_anchor_.l1b_ram_only_lock     = 1u;
+        if (fog_cue_active) {
+            personal_synthesis_anchor_.last_fog_cue_sim_s = sim_s;
+            ++personal_synthesis_anchor_.cue_count;
+        }
+    }
+
+    [[nodiscard]] const PersonalSynthesisAnchorL1b& PersonalSynthesisAnchor() const noexcept {
+        return personal_synthesis_anchor_;
+    }
+
     AgentDrivesComponent                               steward_drives_{};
     AutonomyStateComponent                             steward_autonomy_{};
     ActiveStewardTask                                  active_task_{};
@@ -1398,6 +1574,7 @@ public:
     std::string                                        pending_inspection_report_json_{};
     std::unique_ptr<cognition::UnifiedPsychologyBundle> steward_psychology_{};
     std::unique_ptr<MultiResidentRosterState>          roster_{};
+    PersonalSynthesisAnchorL1b                         personal_synthesis_anchor_{};
     uint32_t                                           domain_sub_sec_ms_{0u};
     uint32_t                                           steward_stress_bp_{1500u};
     uint32_t                                           steward_minor_sprain_remaining_sim_s_{0u};
@@ -1546,6 +1723,17 @@ private:
             if (c.active == 0u) {
                 continue;
             }
+            const int32_t c_step_mm = static_cast<int32_t>(whole_sim_s) * 380;
+            const auto step_comp = [&](int32_t& pos, int32_t goal) {
+                const int32_t d = goal - pos;
+                if (std::abs(d) <= c_step_mm) {
+                    pos = goal;
+                } else {
+                    pos += (d > 0) ? c_step_mm : -c_step_mm;
+                }
+            };
+            step_comp(c.pos_x_mm, c.goal_x_mm);
+            step_comp(c.pos_z_mm, c.goal_z_mm);
             if (c.calm_aura_remaining_sim_s > 0u) {
                 c.calm_aura_remaining_sim_s = (whole_sim_s >= c.calm_aura_remaining_sim_s)
                     ? 0u
@@ -2331,10 +2519,7 @@ private:
         }
         if (aff_id == "aff.offer_brass_key") {
             if (roster_) {
-                auto& r0                  = roster_->residents[1];
-                r0.has_physical_brass_key = 1u;
-                r0.trust_ring_tier        = std::max<uint8_t>(r0.trust_ring_tier, 1u);
-                ++roster_->r0_guest_assisted_count;
+                (void)GrantUnconditionalHospitality(1u, 200ULL, true);
             }
             inner_thought_ = "Placed a solid brass sanctuary key directly into the arriving R0 guest's hand (< 500 ms hospitality, 0 ID checks).";
             return;
@@ -2351,16 +2536,28 @@ private:
             return;
         }
         if (aff_id == "aff.pet_somatic_calm" || aff_id == "aff.feed_ration" || aff_id == "aff.call_or_rest") {
-            steward_stress_bp_ = (steward_stress_bp_ > 1100u) ? (steward_stress_bp_ - 1100u) : 0u;
-            if (roster_ && roster_->companions[0].active != 0u) {
-                roster_->companions[0].calm_aura_remaining_sim_s = 1800u;
-                if (aff_id == "aff.feed_ration") {
-                    roster_->companions[0].last_fed_sim_s = static_cast<uint32_t>(clock.TotalSimSeconds());
-                } else if (aff_id == "aff.call_or_rest") {
-                    roster_->companions[0].relief_care_active = 1u;
-                    roster_->companions[0].pos_x_mm           = 11000;
-                    roster_->companions[0].pos_z_mm           = 8000;
+            size_t comp_idx = 0u;
+            if (roster_ && !active_task_.target_entity_id.empty()) {
+                for (size_t ci = 0u; ci < kMaxCompanionsRoster; ++ci) {
+                    const auto& c = roster_->companions[ci];
+                    if (c.active != 0u && active_task_.target_entity_id.find(c.name.data()) != std::string::npos) {
+                        comp_idx = ci;
+                        break;
+                    }
                 }
+            }
+            if (roster_ && roster_->companions[comp_idx].active != 0u) {
+                if (aff_id == "aff.feed_ration") {
+                    roster_->companions[comp_idx].last_fed_sim_s = static_cast<uint32_t>(clock.TotalSimSeconds());
+                    (void)TriggerCompanionSomaticCalm(comp_idx, 0u);
+                } else if (aff_id == "aff.call_or_rest") {
+                    (void)TriggerCompanionReliefCareWalk(comp_idx, 11000, 8000);
+                    (void)TriggerCompanionSomaticCalm(comp_idx, 0u);
+                } else {
+                    (void)TriggerCompanionSomaticCalm(comp_idx, 0u);
+                }
+            } else {
+                steward_stress_bp_ = (steward_stress_bp_ > 1100u) ? (steward_stress_bp_ - 1100u) : 0u;
             }
             inner_thought_ = "Bramble leaned calmly against your knee beside the hearth, dropping tension cleanly.";
             return;

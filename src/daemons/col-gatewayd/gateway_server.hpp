@@ -1741,6 +1741,12 @@ public:
                     "Submit mutations exclusively via POST /api/l6/v1/intent."
                 );
             }
+            if (request.path.rfind("/api/l6/v1/domain/compass", 0) == 0) {
+                return HttpResponse::MethodNotAllowed(
+                    "INNER_EYE_COMPASS_IS_READ_ONLY",
+                    "Companion Compass (Inner Eye) asset projection is strictly read-only with 0 write-back to L3-L5."
+                );
+            }
             if (IsReadOnlyTelemetryPath(request.path)) {
                 return HttpResponse::MethodNotAllowed(
                     "TELEMETRY_ENDPOINT_IS_READ_ONLY",
@@ -1790,8 +1796,12 @@ public:
         {
             const std::string lens_route = ExtractL6LensName(request.path);
             const bool is_forge_route = (request.path.rfind("/api/l6/v1/domain/forge", 0) == 0);
+            const bool is_onboarding_route = (request.path.rfind("/api/l6/v1/domain/onboarding", 0) == 0);
+            const bool is_compass_route = (request.path.rfind("/api/l6/v1/domain/compass", 0) == 0);
             const bool is_l6_route = (!lens_route.empty() ||
                                       is_forge_route ||
+                                      is_onboarding_route ||
+                                      is_compass_route ||
                                       request.path == "/api/l6/v1/intent" ||
                                       request.path == "/api/l6/v1/readback" ||
                                       request.path == "/api/l6/v1/franchises" ||
@@ -1810,6 +1820,10 @@ public:
                     if (required_lens.empty()) {
                         if (is_forge_route) {
                             required_lens = "forge";
+                        } else if (is_onboarding_route) {
+                            required_lens = "onboarding";
+                        } else if (is_compass_route) {
+                            required_lens = "compass";
                         } else if (request.path == "/api/l6/v1/franchises") {
                             required_lens = "franchises";
                         } else if (request.path == "/api/l6/v1/ontology/schema") {
@@ -1846,6 +1860,12 @@ public:
                 return HandleForgeStatusGet();
             } else if (request.path == "/api/l6/v1/domain/forge/schema") {
                 return HandleL6OntologySchemaGet("forge");
+            } else if (request.path == "/api/l6/v1/domain/onboarding/status") {
+                return HandleOnboardingStatusGet();
+            } else if (request.path == "/api/l6/v1/domain/onboarding/schema") {
+                return HandleL6OntologySchemaGet("onboarding");
+            } else if (request.path == "/api/l6/v1/domain/compass/assets") {
+                return HandleCompassAssetsGet();
             } else if (request.path == "/api/l6/v1/ontology/schema") {
                 const std::string q_domain = ExtractQueryParam(request.query, "domain", "forge");
                 return HandleL6OntologySchemaGet(q_domain);
@@ -1920,6 +1940,14 @@ public:
                 return HandleForgeOntologyPost(request);
             } else if (request.path == "/api/l6/v1/domain/forge/detox") {
                 return HandleForgeDetoxPost(request);
+            } else if (request.path == "/api/l6/v1/domain/onboarding/vouch") {
+                return HandleOnboardingVouchPost(request);
+            } else if (request.path == "/api/l6/v1/domain/onboarding/sanctuary") {
+                return HandleOnboardingSanctuaryPost(request);
+            } else if (request.path == "/api/l6/v1/domain/onboarding/accessibility") {
+                return HandleOnboardingAccessibilityPost(request);
+            } else if (request.path == "/api/l6/v1/domain/onboarding/ontology") {
+                return HandleForgeOntologyPost(request);
             } else if (request.path == "/api/l6/v1/intent") {
                 return HandleUnifiedL6Intent(request);
             } else if (request.path == "/api/l6/v1/readback") {
@@ -3116,6 +3144,191 @@ private:
         return HttpResponse::Json(200, oss.str());
     }
 
+    HttpResponse HandleOnboardingStatusGet() const {
+        const size_t dyn_count = dynamic_ontology_store_.GetProperties("onboarding").size();
+        const auto proof = oasis::daemons::kmsd::VerifyR0StatutoryAndFiatBoundary(
+            oasis::daemons::kmsd::kDefaultFreePassBufferUj, 0ULL, 0u, 0x0Fu, 0u, false);
+        std::ostringstream oss;
+        oss << "{\n"
+            << "  \"ok\": true,\n"
+            << "  \"domain\": \"onboarding\",\n"
+            << "  \"fiat_vote_weight_bp\": " << proof.fiat_vote_weight_bp << ",\n"
+            << "  \"collective_fiat_custody_cents\": " << proof.collective_fiat_custody_cents << ",\n"
+            << "  \"free_pass_buffer_uj\": " << proof.free_pass_buffer_uj << ",\n"
+            << "  \"pet_rent_cents\": 0,\n"
+            << "  \"dynamic_property_count\": " << dyn_count << ",\n"
+            << "  \"sanctuary_tickets\": {\n"
+            << "    \"ram_only_enforced\": true,\n"
+            << "    \"active_volatile_count\": " << tau_sanctuary_tickets_.ActiveCount() << ",\n"
+            << "    \"sqlite_rows_written\": " << tau_sanctuary_tickets_.SqliteRowsWrittenTotal() << "\n"
+            << "  },\n"
+            << "  \"accessibility\": {\n"
+            << "    \"ram_volatile_only\": true,\n"
+            << "    \"peer_replicated\": false,\n"
+            << "    \"active\": " << (tau_volatile_accessibility_.active != 0u ? "true" : "false") << ",\n"
+            << "    \"eink_1bit_enabled\": " << (tau_volatile_accessibility_.eink_1bit_enabled != 0u ? "true" : "false") << ",\n"
+            << "    \"piper_tts_enabled\": " << (tau_volatile_accessibility_.piper_tts_enabled != 0u ? "true" : "false") << ",\n"
+            << "    \"braille_output_enabled\": " << (tau_volatile_accessibility_.braille_output_enabled != 0u ? "true" : "false") << ",\n"
+            << "    \"font_scale_bp\": " << tau_volatile_accessibility_.font_scale_bp << "\n"
+            << "  },\n"
+            << "  \"enveloping_circuit_shard\": {\n"
+            << "    \"read_only\": true,\n"
+            << "    \"main_bus_cap_mw\": 9600000,\n"
+            << "    \"ct_clamp_shed_sla_ms\": 100,\n"
+            << "    \"sim_l2_fleet_tiers\": [\"0x04\", \"0x08\", \"0x02\"]\n"
+            << "  },\n"
+            << "  \"last_vouch\": {\n"
+            << "    \"accepted\": " << (tau_last_vouch_.vouch_accepted != 0u ? "true" : "false") << ",\n"
+            << "    \"frost_quorum_t\": " << static_cast<unsigned>(tau_last_vouch_.frost_quorum_t) << ",\n"
+            << "    \"shamir_quorum_k\": " << static_cast<unsigned>(tau_last_vouch_.shamir_quorum_k) << ",\n"
+            << "    \"permanent_assistive_preserved\": " << (tau_last_vouch_.permanent_assistive_preserved != 0u ? "true" : "false") << "\n"
+            << "  }\n"
+            << "}\n";
+        return HttpResponse::Json(200, oss.str());
+    }
+
+    HttpResponse HandleOnboardingVouchPost(const HttpRequest& request) {
+        const uint64_t record_uid = oasis::stack::json_util::ExtractUint64(request.body, "record_uid", 9101ULL);
+        const uint64_t applicant_uid = oasis::stack::json_util::ExtractUint64(request.body, "applicant_uid", 9002ULL);
+        const uint8_t pathway = static_cast<uint8_t>(
+            oasis::stack::json_util::ExtractUint64(request.body, "pathway_kind", 1ULL) & 0xFFu);
+        const uint16_t dist_mm = static_cast<uint16_t>(
+            oasis::stack::json_util::ExtractUint64(request.body, "nfc_distance_mm", 25ULL) & 0xFFFFu);
+        const uint32_t kappa_bp = static_cast<uint32_t>(
+            oasis::stack::json_util::ExtractUint64(request.body, "kappa_equivalence_bp", 7500ULL) & 0xFFFFFFFFu);
+
+        oasis::daemons::kmsd::KappaEquivalenceClaim claim{};
+        claim.claim_uid = applicant_uid;
+        claim.attestation_digest_u64 = applicant_uid ^ 0x4B41505041ULL;
+        claim.kappa_equivalence_bp = kappa_bp;
+        claim.valid = (kappa_bp > 0u) ? 1u : 0u;
+
+        tau_last_vouch_ = oasis::daemons::kmsd::ExecuteTauOnboardingVouch(
+            record_uid, applicant_uid, pathway, dist_mm,
+            (claim.valid != 0u) ? &claim : nullptr, record_uid ^ 0x544155ULL);
+
+        std::string uds_frame{};
+        (void)oasis::stack::ipc::EncodeNfcVouchUdsFrame(
+            6u, 5u, applicant_uid, tau_last_vouch_.frost_quorum_t,
+            dist_mm, tau_last_vouch_.shamir_recovery_latency_ms, kappa_bp, uds_frame);
+
+        std::ostringstream oss;
+        oss << "{\n"
+            << "  \"ok\": " << (tau_last_vouch_.vouch_accepted != 0u ? "true" : "false") << ",\n"
+            << "  \"vouch_accepted\": " << (tau_last_vouch_.vouch_accepted != 0u ? "true" : "false") << ",\n"
+            << "  \"frost_sig_verified\": " << (tau_last_vouch_.frost_sig_verified != 0u ? "true" : "false") << ",\n"
+            << "  \"shamir_sla_verified\": " << (tau_last_vouch_.shamir_sla_verified != 0u ? "true" : "false") << ",\n"
+            << "  \"nfc_distance_mm\": " << tau_last_vouch_.nfc_distance_mm << ",\n"
+            << "  \"fiat_weight_minted_bp\": 0,\n"
+            << "  \"permanent_assistive_preserved\": true,\n"
+            << "  \"uds_frame\": \"" << oasis::stack::json_util::Escape(uds_frame) << "\"\n"
+            << "}\n";
+        return HttpResponse::Json(tau_last_vouch_.vouch_accepted != 0u ? 200 : 400, oss.str());
+    }
+
+    HttpResponse HandleOnboardingSanctuaryPost(const HttpRequest& request) {
+        const std::string action = oasis::stack::json_util::ExtractString(request.body, "action", "issue");
+        if (action == "wipe" || action == "shred" || action == "logout") {
+            const uint64_t tid = oasis::stack::json_util::ExtractUint64(request.body, "ticket_uid", 0ULL);
+            if (tid != 0ULL) {
+                (void)tau_sanctuary_tickets_.ShredVolatileTicket(tid);
+            } else {
+                tau_sanctuary_tickets_.WipeAllVolatile();
+            }
+            return HttpResponse::Json(
+                200,
+                "{\n  \"ok\": true,\n  \"wiped\": true,\n  \"ram_only_enforced\": true,\n  \"sqlite_rows_written\": 0\n}\n");
+        }
+        const uint64_t tid = oasis::stack::json_util::ExtractUint64(
+            request.body, "ticket_uid", 8801ULL + tau_sanctuary_tickets_.ActiveCount());
+        const uint8_t pw = static_cast<uint8_t>(
+            oasis::stack::json_util::ExtractUint64(request.body, "pathway_kind", 1ULL) & 0xFFu);
+        const uint8_t tk = static_cast<uint8_t>(
+            oasis::stack::json_util::ExtractUint64(request.body, "ticket_kind", 1ULL) & 0xFFu);
+        const uint32_t assist = static_cast<uint32_t>(
+            oasis::stack::json_util::ExtractUint64(request.body, "assistive_flags", 7ULL) & 0xFFFFFFFFu);
+
+        const auto ticket = tau_sanctuary_tickets_.IssueVolatileTicket(
+            tid, pw, tk, assist, 1728750000000ULL);
+        std::string uds_frame{};
+        (void)oasis::stack::ipc::EncodeSanctuaryGrantUdsFrame(
+            6u, 5u, ticket.ticket_uid, pw, tk, assist, ticket.issued_hlc_ms, uds_frame);
+
+        std::ostringstream oss;
+        oss << "{\n"
+            << "  \"ok\": " << (ticket.active != 0u ? "true" : "false") << ",\n"
+            << "  \"ticket_uid\": " << ticket.ticket_uid << ",\n"
+            << "  \"ram_only_enforced\": true,\n"
+            << "  \"sqlite_rows_written\": " << ticket.sqlite_rows_written << ",\n"
+            << "  \"permanent_assistive_flags\": " << ticket.permanent_assistive_flags << ",\n"
+            << "  \"uds_frame\": \"" << oasis::stack::json_util::Escape(uds_frame) << "\"\n"
+            << "}\n";
+        return HttpResponse::Json(200, oss.str());
+    }
+
+    HttpResponse HandleOnboardingAccessibilityPost(const HttpRequest& request) {
+        const std::string action = oasis::stack::json_util::ExtractString(request.body, "action", "apply");
+        if (action == "wipe" || action == "logout" || action == "reset") {
+            oasis::daemons::kmsd::WipeVolatileAccessibilityProfile(tau_volatile_accessibility_);
+            return HttpResponse::Json(
+                200,
+                "{\n  \"ok\": true,\n  \"wiped\": true,\n  \"ram_volatile_only\": true,\n  \"peer_replicated\": false\n}\n");
+        }
+        tau_volatile_accessibility_.session_nonce_u64 =
+            oasis::stack::json_util::ExtractUint64(request.body, "session_nonce_u64", 4021ULL);
+        tau_volatile_accessibility_.font_scale_bp = static_cast<uint32_t>(
+            oasis::stack::json_util::ExtractUint64(request.body, "font_scale_bp", 12000ULL));
+        tau_volatile_accessibility_.eink_1bit_enabled =
+            oasis::stack::json_util::ExtractUint64(request.body, "eink_1bit_enabled", 1ULL) != 0ULL ? 1u : 0u;
+        tau_volatile_accessibility_.piper_tts_enabled =
+            oasis::stack::json_util::ExtractUint64(request.body, "piper_tts_enabled", 1ULL) != 0ULL ? 1u : 0u;
+        tau_volatile_accessibility_.braille_output_enabled =
+            oasis::stack::json_util::ExtractUint64(request.body, "braille_output_enabled", 1ULL) != 0ULL ? 1u : 0u;
+        tau_volatile_accessibility_.ram_volatile_only = 1u;
+        tau_volatile_accessibility_.peer_replicated = 0u;
+        tau_volatile_accessibility_.active = 1u;
+
+        std::ostringstream oss;
+        oss << "{\n"
+            << "  \"ok\": true,\n"
+            << "  \"ram_volatile_only\": true,\n"
+            << "  \"peer_replicated\": false,\n"
+            << "  \"active\": true,\n"
+            << "  \"font_scale_bp\": " << tau_volatile_accessibility_.font_scale_bp << ",\n"
+            << "  \"eink_1bit_enabled\": " << (tau_volatile_accessibility_.eink_1bit_enabled != 0u ? "true" : "false") << ",\n"
+            << "  \"piper_tts_enabled\": " << (tau_volatile_accessibility_.piper_tts_enabled != 0u ? "true" : "false") << ",\n"
+            << "  \"braille_output_enabled\": " << (tau_volatile_accessibility_.braille_output_enabled != 0u ? "true" : "false") << "\n"
+            << "}\n";
+        return HttpResponse::Json(200, oss.str());
+    }
+
+    HttpResponse HandleCompassAssetsGet() const {
+        const auto desc = oasis::commons::BuildReadOnlyInnerEyeProjection(
+            40201ULL, 0x544155444941ULL, 4u, 1u, 1u, true);
+        std::ostringstream oss;
+        oss << "{\n"
+            << "  \"ok\": true,\n"
+            << "  \"domain\": \"compass\",\n"
+            << "  \"lens\": \"Inner Eye\",\n"
+            << "  \"read_only\": true,\n"
+            << "  \"zero_l3_l5_writeback\": true,\n"
+            << "  \"zero_percent_bars\": true,\n"
+            << "  \"zero_stress_percentages\": true,\n"
+            << "  \"ram_volatile_only\": true,\n"
+            << "  \"projection_uid\": " << desc.projection_uid << ",\n"
+            << "  \"asset_count\": " << desc.asset_count << ",\n"
+            << "  \"cues\": [\n"
+            << "    {\"id\": \"cue.fog_utility\", \"badge\": \"[FOG!]\", \"dialect_note\": \"Grid pulse settling; priority circuits sheltered.\"},\n"
+            << "    {\"id\": \"cue.sanctuary_key\", \"badge\": \"[WARM]\", \"dialect_note\": \"Physical brass key ready at porch table (0 ID gate).\"}\n"
+            << "  ],\n"
+            << "  \"dialect_translations\": [\n"
+            << "    {\"term\": \"sim_l2_ct_clamp\", \"plain\": \"Main panel current monitor protecting fridge & medical loads\"},\n"
+            << "    {\"term\": \"r0_assistive_gear\", \"plain\": \"Personal mobility/sensory gear — permanently yours across rooms\"}\n"
+            << "  ]\n"
+            << "}\n";
+        return HttpResponse::Json(200, oss.str());
+    }
+
     HttpResponse HandleForgeDetoxPost(const HttpRequest& request) {
         const uint64_t tel = std::max(
             oasis::stack::json_util::ExtractUint64(request.body, "telemetry_endpoints", 0ULL),
@@ -3781,6 +3994,9 @@ private:
     oasis::swarm::SwarmState swarm_state_{};
     oasis::commons::DynamicOntologySchemaStore dynamic_ontology_store_{};
     oasis::commons::SemanticIntentCompiler semantic_compiler_{};
+    oasis::daemons::kmsd::VolatileSanctuaryTicketRing tau_sanctuary_tickets_{};
+    oasis::daemons::kmsd::AccessibilityAndSensoryProfileV50 tau_volatile_accessibility_{};
+    oasis::daemons::kmsd::TauOnboardingAndVouchRecordV50 tau_last_vouch_{};
     std::string forge_last_detox_reason_{"CLEAN"};
     std::atomic<uint64_t> total_requests_handled_{0};
     uint64_t swarm_tick_{0ULL};

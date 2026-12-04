@@ -39,8 +39,8 @@ When a founding household (`Lot 402`, $N_s = 1 \to 4$) instantiates a physical S
   "env:requestedBoundaryLease": {
     "@type": "env:EnvelopingBoundaryLeaseV50",
     "env:envelopingParentNodeDid": "did:peer:4z6MkLot402HouseEnvelope01",
-    "env:acousticCeilingCb": 5500,
-    "env:nightQuietCeilingCb": 3800,
+    "env:acousticCeilingCb": 550,
+    "env:nightQuietCeilingCb": 380,
     "env:electricalPowerCeilingMw": 9600000,
     "env:thermalComfortFloorMk": 293150,
     "env:spatialFootprintPolygonMm": [ 12000, 18000, 6500 ],
@@ -56,8 +56,8 @@ When a founding household (`Lot 402`, $N_s = 1 \to 4$) instantiates a physical S
 > * **Seeding Source:** Peered Scenario Zero Local Forge (`did:peer:4z6MkLocalZeroNode01...`) — `0` external internet calls.
 > * **Founding Household ($N_s = 2$):** Both co-founders start with Universal Civic Baseline $B = 1$ (`10,000 bp`) and Day-0 Reputation $R_i(0) = 0$ (`0 bp`), giving exact $50\% / 50\%$ governance voice.
 > * **Anti-Plutocracy Verification:** The voluntary $\$20{,}000.00$ (`2,000,000 cents`) bootstrap tool/solar seed ($\Phi_0$) mints **`0 bp` of voting weight** and **`0 bp` of reputational wealth**.
-> * **Unconditional Survival Floor:** Locked at `10,000 bp` ($100\%$, $43.2\,\mathrm{MJ/day}$ per person) with $1{,}000\,\mathrm{bp}$ ($10\%$) guest suite capacity reserved for Pathway 4 crisis walk-ins.
-> * **Stage I Scavenged Appliance Shims Active (`4` devices):** Main breaker (`9,600,000 mW`), refrigerator, chest freezer, and hot-water tank wrapped in parasitic Layer 2 CT-clamp/thermocouple shims under Lot/House Envelope (`5,500 cB` day / `3,800 cB` night).
+> * **Unconditional Survival Floor:** Locked at `10,000 bp` ($100\%$, `43,200,000,000,000 uJ/day` / $43.2\,\mathrm{MJ/day}$ per person) with $1{,}000\,\mathrm{bp}$ ($10\%$) guest suite capacity reserved for Pathway 4 crisis walk-ins.
+> * **Stage I Scavenged Appliance Shims Active (`4` devices):** Main breaker (`9,600,000 mW`), refrigerator, chest freezer, and hot-water tank wrapped in parasitic Layer 2 CT-clamp/thermocouple shims under Lot/House Envelope (`550 cB` day / `380 cB` night).
 
 ---
 
@@ -122,7 +122,7 @@ Scenario Tau computes its **Onboarding & Inclusion Fitness** $\mathcal{F}_{\math
 $$\mathcal{F}_{\mathrm{tau}} = \frac{3000 \cdot F_{\mathrm{baseline}} + 2000 \cdot F_{\mathrm{ceremony}} + 2000 \cdot F_{\mathrm{access}} + 1500 \cdot F_{\mathrm{hardware}} + 1500 \cdot F_{\mathrm{calm}}}{10{,}000}$$
 
 where:
-* $F_{\mathrm{baseline}} == 10{,}000\,\mathrm{bp}$ (hard constitutional invariant): $100\%$ fulfillment of the $43.2\,\mathrm{MJ/day}$ survival baseline across all onboarded residents plus $\ge 500\,\mathrm{bp}$ available Pathway 4 crisis sanctuary capacity;
+* $F_{\mathrm{baseline}} == 10{,}000\,\mathrm{bp}$ (hard constitutional invariant): $100\%$ fulfillment of the `43,200,000,000,000 uJ/day` ($43.2\,\mathrm{MJ/day}$) survival baseline across all onboarded residents plus $\ge 500\,\mathrm{bp}$ available Pathway 4 crisis sanctuary capacity;
 * $F_{\mathrm{ceremony}}$: percentage of NFC onboarding and 3-of-5 Shamir social-recovery ceremonies completing in $\le 60{,}000\,\mathrm{ms}$ with zero user lockouts;
 * $F_{\mathrm{access}}$: **WCAG 2.2 AAA & Assistive Permanence score** ($100\%$ local $R_0$ application of Braille, TTS, switch-scan, and high-contrast profiles + fulfillment of $R_0$ assistive equipment requests);
 * $F_{\mathrm{hardware}}$: fraction of domestic life-support appliances upgraded from fragile **Stage I Scavenged Layer 7** units to **Stage II Right-to-Repair Hybrid Retrofits** and **Stage III Native Open-Spec** (`D7`);

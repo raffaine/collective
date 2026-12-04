@@ -2429,7 +2429,16 @@ namespace detail_s34 {
 
     const char* tag = "steady_monitor";
     const auto ch   = static_cast<oasis::uhai::SimL2ChannelKind>(lift.channel_kind);
-    if (ch == oasis::uhai::SimL2ChannelKind::POWER_CT_CLAMP_MW && lift.latest_si_reading >= 9'600'000LL) {
+    if (lift.last_trip_kind == static_cast<uint8_t>(oasis::uhai::SimL2ControllerTripKind::SHIM_FAULT_HALT)) {
+        out_setpoint.priority_tier       = 990u;
+        out_setpoint.target_si_value     = 0LL;
+        out_setpoint.ttl_ms              = 100u;
+        out_task.priority_tier           = 990u;
+        out_task.task_code               = 106u;
+        out_task.recommended_action_code = 6u;
+        out_task.requires_human_review   = 1u;
+        tag                              = "shim_fault_chk";
+    } else if (ch == oasis::uhai::SimL2ChannelKind::POWER_CT_CLAMP_MW && lift.latest_si_reading >= 9'600'000LL) {
         out_setpoint.priority_tier       = 999u;
         out_setpoint.target_si_value     = 425'000LL;
         out_task.priority_tier           = 999u;
@@ -2595,6 +2604,140 @@ static_assert(std::is_trivially_copyable_v<DeterministicComputeBatchLeaseV50>);
     std::memcpy(out_task.task_tag.data(), tag, tlen);
     out_task.task_tag[tlen] = '\0';
     return true;
+}
+
+// ============================================================================
+// Wave A Round 2 (SS9-W2-001): Priority-999 <= 100 ms Load-Shedding,
+// Apprentice/Steward Breaker Reset Tasking & F_baseline == 10000 / F_tau >= 7500
+// ============================================================================
+
+inline constexpr int64_t  kTauMainBusCapMw          = 9'600'000LL;
+inline constexpr uint32_t kTauLoadShedMaxLatencyMs  = 100u;
+inline constexpr uint32_t kTauBaselineFitnessBp     = 10'000u;
+inline constexpr uint32_t kTauFitnessFloorBp        = 7'500u;
+
+[[nodiscard]] inline bool EvaluateTauElectricalLoadShedding(
+    const oasis::uhai::SimL2TelemetryFrame&  frame,
+    int64_t                                   bus_cap_mw,
+    bool                                      breaker_tripped,
+    bool                                      shim_fault_active,
+    uint64_t                                  next_cmd_id,
+    oasis::uhai::SimL3ToL2ActuationSetpoint& out_sp,
+    oasis::uhai::L4OrchestratedTaskRecord&    out_task
+) noexcept {
+    if (frame.quality_flag != oasis::uhai::QualityFlags::QUALITY_SIMULATED ||
+        frame.device_uid == 0ULL || bus_cap_mw <= 0LL) {
+        return false;
+    }
+
+    out_sp   = oasis::uhai::SimL3ToL2ActuationSetpoint{};
+    out_task = oasis::uhai::L4OrchestratedTaskRecord{};
+
+    out_sp.command_id         = next_cmd_id;
+    out_sp.target_device_uid  = frame.device_uid;
+    out_sp.issued_sim_time_ms = frame.sim_time_ms;
+    out_sp.ttl_ms             = kTauLoadShedMaxLatencyMs;
+    out_sp.channel_kind       = static_cast<uint16_t>(oasis::uhai::SimL2ChannelKind::HEATER_SSR_MW);
+    out_sp.quality_flag       = oasis::uhai::QualityFlags::QUALITY_SIMULATED;
+    out_sp.source_layer       = 4u;
+
+    out_task.task_uid           = next_cmd_id;
+    out_task.target_device_uid  = frame.device_uid;
+    out_task.issued_sim_time_ms = frame.sim_time_ms;
+    out_task.channel_kind       = out_sp.channel_kind;
+    out_task.blocks_manual_3d   = 0u;
+    out_task.quality_flag       = oasis::uhai::QualityFlags::QUALITY_SIMULATED;
+
+    const char* tag = "bus_nominal";
+    if (breaker_tripped) {
+        out_sp.priority_tier             = 999u;
+        out_sp.target_si_value           = 0LL;
+        out_task.priority_tier           = 999u;
+        out_task.task_code               = 991u;
+        out_task.recommended_action_code = 7u;
+        out_task.requires_human_review   = 1u;
+        tag                              = "breaker_reset";
+    } else if (shim_fault_active ||
+               frame.trip_kind == static_cast<uint8_t>(oasis::uhai::SimL2ControllerTripKind::SHIM_FAULT_HALT)) {
+        out_sp.priority_tier             = 990u;
+        out_sp.target_si_value           = 0LL;
+        out_task.priority_tier           = 990u;
+        out_task.task_code               = 992u;
+        out_task.recommended_action_code = 6u;
+        out_task.requires_human_review   = 1u;
+        tag                              = "shim_fault_chk";
+    } else if (frame.si_reading > bus_cap_mw) {
+        out_sp.priority_tier             = 999u;
+        out_sp.target_si_value           = 0LL;
+        out_task.priority_tier           = 999u;
+        out_task.task_code               = 999u;
+        out_task.recommended_action_code = 1u;
+        out_task.requires_human_review   = 0u;
+        tag                              = "p999_load_shed";
+    } else {
+        out_sp.priority_tier             = 900u;
+        out_sp.target_si_value           = frame.si_reading;
+        out_task.priority_tier           = 900u;
+        out_task.task_code               = 900u;
+        out_task.recommended_action_code = 0u;
+        out_task.requires_human_review   = 0u;
+    }
+    out_task.target_si_value = out_sp.target_si_value;
+    const size_t tlen = std::min<size_t>(std::strlen(tag), out_task.task_tag.size() - 1u);
+    std::memcpy(out_task.task_tag.data(), tag, tlen);
+    out_task.task_tag[tlen] = '\0';
+    return true;
+}
+
+struct alignas(8) TauFitnessEvaluationResultV50 {
+    uint32_t f_baseline_bp{0u};
+    uint32_t f_tau_bp{0u};
+    uint32_t bus_safety_bp{0u};
+    uint32_t fleet_open_spec_bp{0u};
+    uint32_t sanctuary_readiness_bp{0u};
+    uint32_t accessibility_compliance_bp{0u};
+    uint32_t meets_f_tau_floor{0u};
+    uint16_t fiat_minted_bp{0u};
+    uint8_t  pad_[2]{0u, 0u};
+};
+static_assert(sizeof(TauFitnessEvaluationResultV50) == 32u);
+static_assert(alignof(TauFitnessEvaluationResultV50) == 8u);
+static_assert(std::is_trivially_copyable_v<TauFitnessEvaluationResultV50>);
+
+[[nodiscard]] inline TauFitnessEvaluationResultV50 EvaluateTauFitnessV50(
+    const oasis::stack::NodeFitnessVectorV50& base_fitness,
+    uint32_t                                  bus_safety_bp,
+    uint32_t                                  fleet_open_spec_bp,
+    uint32_t                                  sanctuary_readiness_bp,
+    uint32_t                                  accessibility_compliance_bp,
+    oasis::stack::NodeFitnessVectorV50*       out_updated_fitness = nullptr
+) noexcept {
+    TauFitnessEvaluationResultV50 res{};
+    res.bus_safety_bp               = std::min<uint32_t>(10'000u, bus_safety_bp);
+    res.fleet_open_spec_bp          = std::min<uint32_t>(10'000u, fleet_open_spec_bp);
+    res.sanctuary_readiness_bp      = std::min<uint32_t>(10'000u, sanctuary_readiness_bp);
+    res.accessibility_compliance_bp = std::min<uint32_t>(10'000u, accessibility_compliance_bp);
+    res.f_baseline_bp = (base_fitness.manual_viable != 0u && res.sanctuary_readiness_bp >= 7'500u &&
+                         res.accessibility_compliance_bp >= 7'500u)
+        ? kTauBaselineFitnessBp
+        : std::min<uint32_t>(10'000u, (res.sanctuary_readiness_bp + res.accessibility_compliance_bp) / 2u);
+
+    const uint64_t weighted =
+        static_cast<uint64_t>(res.bus_safety_bp) * 30ULL +
+        static_cast<uint64_t>(res.fleet_open_spec_bp) * 20ULL +
+        static_cast<uint64_t>(res.sanctuary_readiness_bp) * 30ULL +
+        static_cast<uint64_t>(res.accessibility_compliance_bp) * 20ULL;
+    res.f_tau_bp           = static_cast<uint32_t>(std::min<uint64_t>(10'000ULL, weighted / 100ULL));
+    res.meets_f_tau_floor  = (res.f_baseline_bp == kTauBaselineFitnessBp &&
+                              res.f_tau_bp >= kTauFitnessFloorBp) ? 1u : 0u;
+    res.fiat_minted_bp     = 0u;
+
+    if (out_updated_fitness != nullptr) {
+        *out_updated_fitness = base_fitness;
+        out_updated_fitness->reserved_b = static_cast<uint64_t>(res.f_tau_bp);
+        out_updated_fitness->reserved_c = res.f_baseline_bp;
+    }
+    return res;
 }
 
 } // namespace oasis::daemons::execd

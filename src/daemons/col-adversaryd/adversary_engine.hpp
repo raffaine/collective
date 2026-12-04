@@ -132,7 +132,13 @@ enum class AdversaryEventType : uint16_t {
 
     // Wave A Round 1 (SS9-W1-005): Scenario Zero L7 DES Cloud-Lockout & Drive Drift Fog Priors
     CLOUD_SAAS_SUBSCRIPTION_LOCKOUT  = 32,
-    CLOUD_DRIVE_BITROT_DRIFT         = 33
+    CLOUD_DRIVE_BITROT_DRIFT         = 33,
+
+    // Wave A Round 2 (SS9-W2-004): Scenario Tau Eviction, Benefit, Pet-Rent & Utility Meter Fog Priors
+    TAU_PREDATORY_EVICTION_NOTICE    = 34,
+    TAU_BENEFIT_CLAWBACK_AUDIT       = 35,
+    TAU_PET_RENT_EXTORTION_DEMAND    = 36,
+    TAU_UTILITY_METER_HARASSMENT     = 37
 };
 
 enum class MunicipalFsmState : uint8_t {
@@ -2086,6 +2092,17 @@ static_assert(sizeof(ScenarioOmegaDecouplingState) == 16,
             imp.domain_id       = 0u; // COMPUTE_DATA
             imp.hazard_delta_bp = 900u * level_scale;
             break;
+        case AdversaryEventType::TAU_UTILITY_METER_HARASSMENT:
+            imp.domain_id            = 1u; // ENERGY_GRID
+            imp.hazard_delta_bp      = 850u * level_scale;
+            imp.utility_rate_mult_bp = 10'000u + 4'000u * level_scale;
+            break;
+        case AdversaryEventType::TAU_PREDATORY_EVICTION_NOTICE:
+        case AdversaryEventType::TAU_BENEFIT_CLAWBACK_AUDIT:
+        case AdversaryEventType::TAU_PET_RENT_EXTORTION_DEMAND:
+            imp.domain_id       = 7u; // CARE_SOCIAL_SAFETY
+            imp.hazard_delta_bp = 950u * level_scale;
+            break;
         default:
             imp.domain_id       = 0u; // COMPUTE_DATA
             imp.hazard_delta_bp = 400u * level_scale;
@@ -2159,9 +2176,83 @@ static_assert(std::is_trivially_copyable_v<DetoxQuarantineVerdictV50>);
     return v;
 }
 
+// ============================================================================
+// Wave A Round 2 (SS9-W2-004): Scenario Tau Defensive Carapace Audit
+// Verifies <=24M RAM, 0 --uds-out, UUNAA s6, LGPD, US+BR benefit & meter
+// shields, and GPO permanent assistive gear protection with zero member export.
+// ============================================================================
+
+inline constexpr uint64_t kTauShieldUunaaS6          = (1ULL << 0u);
+inline constexpr uint64_t kTauShieldLgpdPrivacy      = (1ULL << 1u);
+inline constexpr uint64_t kTauShieldUsBrBenefitAntiC = (1ULL << 2u);
+inline constexpr uint64_t kTauShieldUtilityMeter     = (1ULL << 3u);
+inline constexpr uint64_t kTauAllCanonicalShields =
+    kTauShieldUunaaS6 | kTauShieldLgpdPrivacy | kTauShieldUsBrBenefitAntiC | kTauShieldUtilityMeter;
+inline constexpr uint32_t kTauCarapaceMaxRamBytes    = 24U * 1024U * 1024U;
+
+struct alignas(8) TauDefensiveCarapaceAuditV50 {
+    uint64_t audit_uid{0ULL};
+    uint64_t jurisdiction_shield_mask{0ULL};
+    uint64_t gpo_assistive_gear_mask{0ULL};
+    uint32_t outbound_uds_count{0u};
+    uint32_t ram_budget_bytes{0u};
+    uint32_t outbound_member_roster_rows{0u};
+    uint32_t seized_assistive_gear_count{0u};
+    bool     zeroOutboundMemberRosterVerified{false};
+    bool     uunaa_s6_verified{false};
+    bool     lgpd_and_benefit_shields_active{false};
+    bool     gpo_assistive_permanence_enforced{false};
+    bool     compliant{false};
+    [[maybe_unused]] uint8_t pad_[3]{0u, 0u, 0u};
+};
+static_assert(sizeof(TauDefensiveCarapaceAuditV50) == 48u,
+              "TauDefensiveCarapaceAuditV50 must be exactly 48 bytes.");
+static_assert(alignof(TauDefensiveCarapaceAuditV50) == 8u);
+static_assert(std::is_trivially_copyable_v<TauDefensiveCarapaceAuditV50>);
+
+[[nodiscard]] constexpr TauDefensiveCarapaceAuditV50 EvaluateTauDefensiveCarapace(
+    uint64_t audit_uid,
+    uint64_t jurisdiction_shield_mask,
+    uint64_t gpo_assistive_gear_mask,
+    uint32_t outbound_uds_count,
+    uint32_t ram_budget_bytes,
+    uint32_t outbound_member_roster_rows,
+    uint32_t seized_assistive_gear_count = 0u
+) noexcept {
+    TauDefensiveCarapaceAuditV50 audit{};
+    audit.audit_uid                   = audit_uid;
+    audit.jurisdiction_shield_mask    = jurisdiction_shield_mask;
+    audit.gpo_assistive_gear_mask     = gpo_assistive_gear_mask;
+    audit.outbound_uds_count          = outbound_uds_count;
+    audit.ram_budget_bytes            = ram_budget_bytes;
+    audit.outbound_member_roster_rows = outbound_member_roster_rows;
+    audit.seized_assistive_gear_count = seized_assistive_gear_count;
+
+    audit.zeroOutboundMemberRosterVerified =
+        (outbound_uds_count == 0u) && (outbound_member_roster_rows == 0u);
+    audit.uunaa_s6_verified =
+        (jurisdiction_shield_mask & kTauShieldUunaaS6) != 0ULL;
+    audit.lgpd_and_benefit_shields_active =
+        ((jurisdiction_shield_mask & kTauAllCanonicalShields) == kTauAllCanonicalShields);
+    audit.gpo_assistive_permanence_enforced =
+        (gpo_assistive_gear_mask != 0ULL) && (seized_assistive_gear_count == 0u);
+    audit.compliant =
+        (audit.audit_uid != 0ULL) &&
+        (ram_budget_bytes > 0u && ram_budget_bytes <= kTauCarapaceMaxRamBytes) &&
+        audit.zeroOutboundMemberRosterVerified &&
+        audit.uunaa_s6_verified &&
+        audit.lgpd_and_benefit_shields_active &&
+        audit.gpo_assistive_permanence_enforced;
+    return audit;
+}
+
 } // namespace collective::l7
 
 namespace oasis::adversary {
+    using collective::l7::TauDefensiveCarapaceAuditV50;
+    using collective::l7::EvaluateTauDefensiveCarapace;
+    using collective::l7::kTauAllCanonicalShields;
+    using collective::l7::kTauCarapaceMaxRamBytes;
     using collective::l7::DetoxQuarantineVerdictV50;
     using collective::l7::EvaluateDetoxQuarantineBundle;
     using collective::l7::ThreatLevel;

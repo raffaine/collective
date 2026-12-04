@@ -71,7 +71,8 @@ public:
         const ResidentAutonomySubsystem& autonomy,
         uint64_t                         tick_count,
         uint32_t                         fog_engine_radius_m = 48u,
-        const std::array<domains::HydronicPipeSegment, domains::kMaxHydronicPipes>* hydronic_pipes = nullptr
+        const std::array<domains::HydronicPipeSegment, domains::kMaxHydronicPipes>* hydronic_pipes = nullptr,
+        const domains::ElectricalPanelNode* primary_panel = nullptr
     ) {
         const bool carrying = !autonomy.steward_equipped_tool_.tool_id.empty();
         float      act_code = 0.0f;
@@ -207,6 +208,20 @@ public:
             ferry.kind_state = glm::uvec4(static_cast<uint32_t>(render::RenderEntityKind::KNEELING_SHUTTLE_OR_FERRY), 9502u, 1u, 0u);
             ferry.extra_vec  = glm::vec4(1.40f, 0.75f, 2.20f, 1.0f);
             renderer_->PushRenderEntity(ferry);
+        }
+
+        if (primary_panel != nullptr && primary_panel->active != 0u) {
+            render::RenderEntityGpu panel_ent{};
+            panel_ent.pos_yaw    = glm::vec4(10.0f, 1.65f, 10.5f, 0.0f);
+            panel_ent.vel_anim   = glm::vec4(0.0f, anim_sec, 0.0f, static_cast<float>(primary_panel->total_draw_mw));
+            panel_ent.kind_state = glm::uvec4(
+                static_cast<uint32_t>(render::RenderEntityKind::WORKBENCH_OR_FIXTURE_PROP),
+                9601u,
+                static_cast<uint32_t>(primary_panel->bus_flash_state),
+                static_cast<uint32_t>(primary_panel->breaker_tripped)
+            );
+            panel_ent.extra_vec  = glm::vec4(0.35f, 0.55f, 0.20f, static_cast<float>(primary_panel->bus_voltage_mv));
+            renderer_->PushRenderEntity(panel_ent);
         }
 
         if (hydronic_pipes != nullptr) {
@@ -722,14 +737,32 @@ public:
             if (kind == render::RenderEntityKind::HUMAN_RESIDENT) {
                 arch      = reg.FindArchetype("arch.resident_human");
                 room_tag  = "corridor";
-                entity_id = (re.kind_state.y == 9001u) ? "entity.resident_dr_sofia"
-                          : (re.kind_state.y == 9002u) ? "entity.resident_r0_guest"
-                                                       : "agent.resident";
+                if (re.kind_state.y == 9001u) {
+                    entity_id = "entity.resident_dr_sofia";
+                } else if (re.kind_state.y == 9002u) {
+                    entity_id = "entity.resident_r0_guest";
+                } else {
+                    entity_id = "agent.resident";
+                    for (const auto& r : autonomy.Roster().residents) {
+                        if (r.active != 0u && static_cast<uint32_t>(r.entity_uid & 0xFFFFFFFFULL) == re.kind_state.y) {
+                            entity_id = r.display_name.data();
+                            break;
+                        }
+                    }
+                }
             } else if (kind == render::RenderEntityKind::COMPANION_DOG ||
                        kind == render::RenderEntityKind::COMPANION_CAT) {
                 arch      = reg.FindArchetype("arch.companion_animal");
                 room_tag  = "hearth";
                 entity_id = "entity.companion_dog_bramble";
+                for (const auto& c : autonomy.Roster().companions) {
+                    if (c.active != 0u && static_cast<uint32_t>(c.entity_uid & 0xFFFFFFFFULL) == re.kind_state.y) {
+                        if (c.entity_uid != 9101ULL && c.name[0] != '\0') {
+                            entity_id = c.name.data();
+                        }
+                        break;
+                    }
+                }
             } else if (kind >= render::RenderEntityKind::CARGO_ETRIKE_WITH_TRAILER &&
                        kind <= render::RenderEntityKind::LEGACY_DELIVERY_TRUCK) {
                 arch      = reg.FindArchetype("arch.corridor_vehicle");

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/2010/0524/MODEL"
+                  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  id="Definitions_TauNodeSunset"
+                  targetNamespace="https://w3id.org/collective/bpmn/tau-node-sunset">
+  <bpmn:process id="wf_tau_node_sunset"
+                name="Scenario Tau 6-Gate Welcoming Node Sunset &amp; Key Shred"
+                isExecutable="true">
+    <bpmn:documentation>
+      Executes EvaluateTauNodeSunsetSixGates: Gate 1 resident &amp; companion continuity (0 pet severance),
+      Gate 2 permanent R0 assistive gear handover, Gate 3 F_baseline == 10000 bp and F_tau &gt;= 7500 bp,
+      Gate 4 enveloping 9600000 mW lease &amp; Stage I/II shim release, Gate 5 L7 defensive carapace closure,
+      Gate 6 &lt; 100 ms ephemeral key shred and volatile accessibility wipe.
+    </bpmn:documentation>
+    <bpmn:startEvent id="Start_TauSunset" name="Steward Requests Scenario Tau Node Sunset">
+      <bpmn:outgoing>Flow_Start_To_Gates1to3</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:userTask id="Task_TauGates1to3"
+                   name="Gates 1-3: Resident &amp; Companion Continuity, R0 Assistive Handover, F_baseline == 10000 bp">
+      <bpmn:incoming>Flow_Start_To_Gates1to3</bpmn:incoming>
+      <bpmn:outgoing>Flow_Gates1to3_To_Gates4to6</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="Task_TauGates4to6"
+                      name="Gates 4-6: Release Enveloping Shims, Close L7 Carapace, Shred Keys &lt; 100 ms">
+      <bpmn:incoming>Flow_Gates1to3_To_Gates4to6</bpmn:incoming>
+      <bpmn:outgoing>Flow_Gates4to6_To_End</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="End_TauRetired" name="Tau Node Sunset Complete with Zero Resident Abandonment">
+      <bpmn:incoming>Flow_Gates4to6_To_End</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_Start_To_Gates1to3" sourceRef="Start_TauSunset" targetRef="Task_TauGates1to3" />
+    <bpmn:sequenceFlow id="Flow_Gates1to3_To_Gates4to6" sourceRef="Task_TauGates1to3" targetRef="Task_TauGates4to6" />
+    <bpmn:sequenceFlow id="Flow_Gates4to6_To_End" sourceRef="Task_TauGates4to6" targetRef="End_TauRetired" />
+  </bpmn:process>
+</bpmn:definitions>

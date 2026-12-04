@@ -13,8 +13,8 @@ Quando um núcleo familiar fundador (`Lote 402`, $N_s = 1 \to 4$) instancia um n
 > * **Fonte de Semeadura:** Forja Local Pareada do Cenário Zero (`did:peer:4z6MkLocalZeroNode01...`) — `0` chamadas à internet comercial.
 > * **Núcleo Familiar Fundador ($N_s = 2$):** Ambos os cofundadores iniciam no Livro-Contábil Termodinâmico com Base Cívica Universal $B = 1$ (`10.000 bp`) e Reputação de Dia 0 $R_i(0) = 0$ (`0 bp`), garantindo voz igualitária exata de $50\% / 50\%$.
 > * **Verificação Antiplutocracia:** O aporte semente voluntário ($\Phi_0$) para placas solares, ferramentas e cisterna emite **`0 bp` de peso de voto** e **`0 bp` de riqueza reputacional** (`fiatGovernanceWeightMintedBp: 0`).
-> * **Piso Incondicional de Sobrevivência:** Travado em `10.000 bp` ($100\%$, $43{,}2\,\mathrm{MJ/dia}$ por pessoa) com $1.000\,\mathrm{bp}$ ($10\%$) de capacidade de quartos reservada para acolhimento de crise de porta aberta (Caminho 4).
-> * ***Shims* de Eletrodomésticos Resgatados de Estágio I Ativos (`4` aparelhos):** Disjuntor geral (`9.600.000 mW`), geladeira, freezer horizontal e boiler térmico acoplados via garras CT-clamp e termopares da Camada 2 sob o Envelope de Lote/Casa (`5.500 cB` dia / `3.800 cB` noite).
+> * **Piso Incondicional de Sobrevivência:** Travado em `10.000 bp` ($100\%$, `43.200.000.000.000 uJ/dia` / $43{,}2\,\mathrm{MJ/dia}$ por pessoa) com $1.000\,\mathrm{bp}$ ($10\%$) de capacidade de quartos reservada para acolhimento de crise de porta aberta (Caminho 4).
+> * ***Shims* de Eletrodomésticos Resgatados de Estágio I Ativos (`4` aparelhos):** Disjuntor geral (`9.600.000 mW`), geladeira, freezer horizontal e boiler térmico acoplados via garras CT-clamp e termopares da Camada 2 sob o Envelope de Lote/Casa (`550 cB` dia / `380 cB` noite).
 
 ---
 
@@ -33,7 +33,7 @@ O Cenário Tau calcula sua **Aptidão de Acolhimento e Inclusão** $\mathcal{F}_
 $$\mathcal{F}_{\mathrm{tau}} = \frac{3000 \cdot F_{\mathrm{baseline}} + 2000 \cdot F_{\mathrm{cerimonia}} + 2000 \cdot F_{\mathrm{acesso}} + 1500 \cdot F_{\mathrm{hardware}} + 1500 \cdot F_{\mathrm{calma}}}{10.000}$$
 
 onde:
-* $F_{\mathrm{baseline}} == 10.000\,\mathrm{bp}$ (invariante constitucional inquebrável): cumprimento de $100\%$ do piso de sobrevivência de $43{,}2\,\mathrm{MJ/dia}$ para todos os moradores mais reserva $\ge 500\,\mathrm{bp}$ para acolhimento de crise do Caminho 4;
+* $F_{\mathrm{baseline}} == 10.000\,\mathrm{bp}$ (invariante constitucional inquebrável): cumprimento de $100\%$ do piso de sobrevivência de `43.200.000.000.000 uJ/dia` ($43{,}2\,\mathrm{MJ/dia}$) para todos os moradores mais reserva $\ge 500\,\mathrm{bp}$ para acolhimento de crise do Caminho 4;
 * $F_{\mathrm{cerimonia}}$: percentual de cerimônias de acolhimento NFC e recuperação social Shamir 3-de-5 concluídas em $\le 60.000\,\mathrm{ms}$ com zero bloqueios de usuário;
 * $F_{\mathrm{acesso}}$: **escore `WCAG 2.2 AAA` & Permanência Assistiva sob a `LBI (Lei 13.146/2015)`** ($100\%$ de aplicação local em $R_0$ dos perfis de Braille, TTS, sopro/olhar e alto contraste + atendimento de demandas de tecnologia assistiva em $R_0$);
 * $F_{\mathrm{hardware}}$: fração dos aparelhos domésticos vitais evoluídos do **Estágio I (Eletrodomésticos Resgatados da Camada 7)** para **Kits de Retrofit Híbridos de Direito ao Reparo (Estágio II)** e **Frota Nativa Open-Spec (Estágio III)** (`D7`);

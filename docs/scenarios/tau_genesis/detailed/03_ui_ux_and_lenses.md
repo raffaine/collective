@@ -12,7 +12,7 @@ Because Scenario Tau is the **human doorway into The Collective**, its Layer 6 A
 2. **Screenless Dignity for Pathway 4 & Non-Digital Residents:** No human being is ever forced to touch a screen, own a smartphone, or understand cryptography to eat, sleep safely, or access care. Pathway 4 (`R0_GUEST`) operates 100% via a physical brass key and unnumbered passive NFC tiffin fob.
 3. **In-Person Coffee-Table NFC Vouching ($\le 40\,\mathrm{mm}$):** Replaces intimidating 24-word seed phrases and invasive KYC forms with a warm 60-second in-person NFC tap alongside two neighbors.
 4. **Purely Local $R_0$ Accessibility Profiles (`r0:local_only`):** A member's `AccessibilityAndSensoryManifest` is stored strictly on their personal NFC card/device in $R_0$; tapping any kitchen, workshop, or agora slate applies their sensory preferences instantly in volatile RAM and wipes them when they step away.
-5. **Edge SI Localization Functor (`CCI-1`):** Wire payloads use canonical 64-bit integer SI units (`43,200,000,000,000 uJ`, `9,600,000 mW`, `5,500 cB`, `18 mm`), localized at the edge into friendly human units (`43.2 MJ / 12.0 kWh daily baseline`, `9.6 kW main breaker`, `55.0 dBA day / 38.0 dBA night`, `1.8 cm NFC tap`).
+5. **Edge SI Localization Functor (`CCI-1`):** Wire payloads use canonical 64-bit integer SI units (`43,200,000,000,000 uJ`, `9,600,000 mW`, `550 cB`, `18 mm`), localized at the edge into friendly human units (`43.2 MJ / 12.0 kWh daily baseline`, `9.6 kW main breaker`, `55.0 dBA day / 38.0 dBA night`, `1.8 cm NFC tap`).
 
 ---
 
@@ -36,7 +36,7 @@ When a founding household (`Lot 402`) boots their first node from a peered Scena
 |  ( ) Pathway 4: Open-Door Crisis Sanctuary Guest (Dispense Brass Key Immediately) |
 +-----------------------------------------------------------------------------------+
 | STEP 1: UNCONDITIONAL SURVIVAL & CIVIC PARITY GUARANTEE (LOCKED AT 100%)          |
-|  • Daily Survival Floor (B_baseline): 100.00% (43.2 MJ/day food, warmth, care)    |
+|  • Daily Survival Floor (B_baseline): 100.00% (43,200,000,000,000 uJ/day)        |
 |  • Universal Civic Baseline (B):      10,000 bp (1.00 full Commons vote today)    |
 |  • Initial Reputation (R_init):            0 bp (Zero inherited hierarchy)        |
 |  • Assistive Equipment Permanence:    100% R0 Personal Title (Never revocable)    |
@@ -59,7 +59,7 @@ When a founding household (`Lot 402`) boots their first node from a peered Scena
 
 ---
 
-## 3. Lens 2: TheOnboarding & Inclusion Fitness Observatory (`/l6/tau/evolution`)
+## 3. Lens 2: The Onboarding & Inclusion Fitness Observatory (`/l6/tau/evolution`)
 
 Visualizes the 10,000-tick **Oasis (`Layer 1b`, `0x01`)** canary rehearsal when the household or neighborhood pod proposes a **`TauNodeEvolutionIntent`**—ensuring that welcoming more Pathway 2 residents or reducing Layer 7 dependency ($D_t \downarrow$) never compromises the $10{,}000\,\mathrm{bp}$ survival floor:
 

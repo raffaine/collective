@@ -37,6 +37,10 @@
 #else
 #include "../../../core/1_simulation/src/uhai/sim_l2_l3_contract.hpp"
 #endif
+#if __has_include("../col-telemetryd/airgap_filter.hpp")
+#include "../col-telemetryd/airgap_filter.hpp"
+#endif
+
 #if defined(__clang__)
 #pragma clang diagnostic pop
 #elif defined(__GNUC__)
@@ -2853,6 +2857,185 @@ inline void ShredPersonalPocketDriveKeys(
     const int64_t us = std::chrono::duration_cast<std::chrono::microseconds>(t1 - t0).count();
     drive.shred_latency_us = (us <= 0) ? 1u : static_cast<uint32_t>(std::min<int64_t>(us, 1'000'000LL));
 }
+
+// ============================================================================
+// Wave A Round 2 (SS9-W2-001): Electrical Fleet Telemetry & <60s Keepalives
+// ============================================================================
+
+inline constexpr uint32_t kTauMaxKeepaliveGapMs = 60'000u;
+inline constexpr uint64_t kTauMaxKeepaliveGapNs = 60'000'000'000ULL;
+
+struct alignas(8) EnvelopingSensorStateV50 {
+    uint64_t last_timestamp_ns{0ULL};
+    int64_t  instant_power_mw{0LL};
+    int64_t  boundary_acoustic_cb{0LL};
+    uint32_t sensor_device_id{0u};
+    uint32_t keepalive_missed_count{0u};
+    uint32_t shim_fault_count{0u};
+    uint8_t  hardware_fleet_tier{0u}; // 0=ScavengedL7(0x04), 1=R2RHybrid(0x08), 2=OpenSpec(0x02)
+    uint8_t  quality_flags{0x04u};
+    uint8_t  shim_fault_active{0u};
+    uint8_t  active{0u};
+};
+static_assert(sizeof(EnvelopingSensorStateV50) == 40u);
+static_assert(alignof(EnvelopingSensorStateV50) == 8u);
+static_assert(std::is_trivially_copyable_v<EnvelopingSensorStateV50>);
+
+class alignas(8) EnvelopingFleetTelemetryIngestor {
+public:
+    static constexpr size_t kMaxTrackedSensors = 32u;
+
+    void Reset() noexcept {
+        sensors_.fill(EnvelopingSensorStateV50{});
+        accepted_frames_   = 0ULL;
+        rejected_frames_   = 0ULL;
+        shim_fault_events_ = 0ULL;
+    }
+
+#if __has_include("../col-telemetryd/airgap_filter.hpp")
+    [[nodiscard]] bool IngestEnvelopeFrame(
+        const oasis::airgap::EnvelopingPartitionTelemetryFrameV50& frame,
+        bool&                                                     out_shim_fault_emitted
+    ) noexcept {
+        out_shim_fault_emitted = false;
+        if (frame.sensor_device_id == 0u ||
+            frame.quality_flags == oasis::uhai::QualityFlags::QUALITY_SIMULATED ||
+            (frame.quality_flags != oasis::uhai::QualityFlags::QUALITY_HARDWARE_ROOT &&
+             frame.quality_flags != oasis::uhai::QualityFlags::QUALITY_SCAVENGED_L7_SHIM &&
+             frame.quality_flags != oasis::uhai::QualityFlags::QUALITY_RETROFIT_HYBRID)) {
+            ++rejected_frames_;
+            return false;
+        }
+        return UpsertReading(
+            frame.sensor_device_id,
+            frame.timestamp_ns,
+            frame.instant_power_mw,
+            frame.boundary_acoustic_cb,
+            frame.hardware_fleet_tier,
+            frame.quality_flags,
+            false,
+            out_shim_fault_emitted
+        );
+    }
+#endif
+
+    [[nodiscard]] bool IngestSimL2ElectricalFrame(
+        const oasis::uhai::SimL2TelemetryFrame& frame,
+        bool&                                   out_shim_fault_emitted
+    ) noexcept {
+        out_shim_fault_emitted = false;
+        if (frame.device_uid == 0ULL ||
+            frame.quality_flag != oasis::uhai::QualityFlags::QUALITY_SIMULATED) {
+            ++rejected_frames_;
+            return false;
+        }
+        const uint8_t tier = ((frame.fleet_tier_flags & oasis::uhai::QualityFlags::QUALITY_HARDWARE_ROOT) != 0u)
+            ? 2u
+            : (((frame.fleet_tier_flags & oasis::uhai::QualityFlags::QUALITY_RETROFIT_HYBRID) != 0u) ? 1u : 0u);
+        const bool explicit_fault =
+            (frame.trip_kind == static_cast<uint8_t>(oasis::uhai::SimL2ControllerTripKind::SHIM_FAULT_HALT));
+        return UpsertReading(
+            static_cast<uint32_t>(frame.device_uid & 0xFFFFFFFFULL),
+            frame.sim_time_ms * 1'000'000ULL,
+            frame.si_reading,
+            0LL,
+            tier,
+            static_cast<uint8_t>(frame.fleet_tier_flags & 0xFFu),
+            explicit_fault,
+            out_shim_fault_emitted
+        );
+    }
+
+    [[nodiscard]] bool CheckKeepaliveWindow(uint32_t sensor_device_id, uint64_t now_ns) noexcept {
+        for (auto& s : sensors_) {
+            if (s.active != 0u && s.sensor_device_id == sensor_device_id) {
+                if (now_ns > s.last_timestamp_ns &&
+                    (now_ns - s.last_timestamp_ns) >= kTauMaxKeepaliveGapNs) {
+                    ++s.keepalive_missed_count;
+                    if (s.hardware_fleet_tier == 0u) {
+                        s.shim_fault_active = 1u;
+                        ++s.shim_fault_count;
+                        ++shim_fault_events_;
+                    }
+                    return false;
+                }
+                return true;
+            }
+        }
+        return false;
+    }
+
+    [[nodiscard]] const EnvelopingSensorStateV50* FindSensor(uint32_t sensor_device_id) const noexcept {
+        for (const auto& s : sensors_) {
+            if (s.active != 0u && s.sensor_device_id == sensor_device_id) {
+                return &s;
+            }
+        }
+        return nullptr;
+    }
+
+    [[nodiscard]] uint64_t AcceptedFrames() const noexcept { return accepted_frames_; }
+    [[nodiscard]] uint64_t RejectedFrames() const noexcept { return rejected_frames_; }
+    [[nodiscard]] uint64_t ShimFaultEvents() const noexcept { return shim_fault_events_; }
+
+private:
+    bool UpsertReading(
+        uint32_t sensor_device_id,
+        uint64_t timestamp_ns,
+        int64_t  instant_power_mw,
+        int64_t  boundary_acoustic_cb,
+        uint8_t  hardware_fleet_tier,
+        uint8_t  quality_flags,
+        bool     explicit_fault,
+        bool&    out_shim_fault_emitted
+    ) noexcept {
+        EnvelopingSensorStateV50* slot = nullptr;
+        for (auto& s : sensors_) {
+            if (s.active != 0u && s.sensor_device_id == sensor_device_id) {
+                slot = &s;
+                break;
+            }
+            if (s.active == 0u && slot == nullptr) {
+                slot = &s;
+            }
+        }
+        if (slot == nullptr) {
+            ++rejected_frames_;
+            return false;
+        }
+        const bool keepalive_gap = (slot->active != 0u &&
+                                    timestamp_ns > slot->last_timestamp_ns &&
+                                    (timestamp_ns - slot->last_timestamp_ns) >= kTauMaxKeepaliveGapNs);
+        slot->sensor_device_id     = sensor_device_id;
+        slot->last_timestamp_ns    = timestamp_ns;
+        slot->instant_power_mw     = instant_power_mw;
+        slot->boundary_acoustic_cb = boundary_acoustic_cb;
+        slot->hardware_fleet_tier  = hardware_fleet_tier;
+        slot->quality_flags        = quality_flags;
+        slot->active               = 1u;
+
+        if (keepalive_gap) {
+            ++slot->keepalive_missed_count;
+        }
+        if (explicit_fault || (hardware_fleet_tier == 0u && keepalive_gap)) {
+            slot->shim_fault_active = 1u;
+            ++slot->shim_fault_count;
+            ++shim_fault_events_;
+            out_shim_fault_emitted = true;
+        } else if (hardware_fleet_tier >= 1u) {
+            slot->shim_fault_active = 0u;
+        }
+        ++accepted_frames_;
+        return true;
+    }
+
+    std::array<EnvelopingSensorStateV50, kMaxTrackedSensors> sensors_{};
+    uint64_t accepted_frames_{0ULL};
+    uint64_t rejected_frames_{0ULL};
+    uint64_t shim_fault_events_{0ULL};
+};
+static_assert((sizeof(EnvelopingFleetTelemetryIngestor) % 8u) == 0u &&
+              alignof(EnvelopingFleetTelemetryIngestor) == 8u);
 
 } // namespace oasis::daemons::storaged
 

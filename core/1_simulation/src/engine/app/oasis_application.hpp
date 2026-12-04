@@ -77,6 +77,7 @@ public:
         ecs_.component<AutonomyStateComponent>();
         ecs_.component<AgentCapabilitiesComponent>();
         ecs_.component<EquippedHaulingToolComponent>();
+        ecs_.component<R0AssistiveGearComponent>();
         cognition::RegisterCognitivePsychologyComponents(ecs_);
 
         sitl_.Initialize();
@@ -137,9 +138,11 @@ public:
 
         (void)ecs_.progress(1.0f / 60.0f);
 
+        const domains::ElectricalPanelNode* primary_panel = plant_.CircuitSolver().FindPanel(0x8100ULL);
         render_bridge_.SyncDynamicVoxelsAndAvatarToRenderer(
             world_, autonomy_, tick_count_, plant_.LegacyFog().RecededFogRadiusM(),
-            &plant_.HydronicNetwork().Pipes()
+            &plant_.HydronicNetwork().Pipes(),
+            primary_panel
         );
         const auto t_render_prep_end = Clock::now();
 
@@ -580,6 +583,36 @@ public:
     [[nodiscard]] const ScenarioZeroRackState& ScenarioZeroRackTelemetry() const noexcept { return plant_.ScenarioZeroRackTelemetry(); }
     [[nodiscard]] const domains::HydronicThermalNetwork& HydronicNetwork() const noexcept { return plant_.HydronicNetwork(); }
     [[nodiscard]] domains::HydronicThermalNetwork& MutableHydronicNetwork() noexcept { return plant_.MutableHydronicNetwork(); }
+    [[nodiscard]] const domains::ElectricalCircuitSolver& CircuitSolver() const noexcept { return plant_.CircuitSolver(); }
+    [[nodiscard]] domains::ElectricalCircuitSolver& MutableCircuitSolver() noexcept { return plant_.MutableCircuitSolver(); }
+    [[nodiscard]] const PersonalSynthesisAnchorL1b& PersonalSynthesisAnchor() const noexcept { return autonomy_.PersonalSynthesisAnchor(); }
+    [[nodiscard]] int32_t SpawnStreetArrival(
+        ArrivalPathwayKind pathway,
+        std::string_view   display_name,
+        int32_t            portal_x_mm,
+        int32_t            portal_z_mm,
+        int32_t            bed_x_mm,
+        int32_t            bed_z_mm,
+        uint32_t           assistive_gear_flags = 0u
+    ) noexcept {
+        return autonomy_.SpawnStreetArrival(pathway, display_name, portal_x_mm, portal_z_mm, bed_x_mm, bed_z_mm, assistive_gear_flags);
+    }
+    [[nodiscard]] bool GrantUnconditionalHospitality(size_t resident_idx, uint64_t latency_ms = 250ULL, bool grant_meal = true) noexcept {
+        return autonomy_.GrantUnconditionalHospitality(resident_idx, latency_ms, grant_meal);
+    }
+    [[nodiscard]] bool RegisterCompanionAnimal(size_t slot_idx, CompanionSpecies species, std::string_view name, int32_t bed_x_mm, int32_t bed_z_mm) noexcept {
+        return autonomy_.RegisterCompanionAnimal(slot_idx, species, name, bed_x_mm, bed_z_mm);
+    }
+    [[nodiscard]] bool TriggerCompanionSomaticCalm(size_t companion_idx, size_t resident_idx = 0u) noexcept {
+        const bool ok = autonomy_.TriggerCompanionSomaticCalm(companion_idx, resident_idx);
+        if (ok) {
+            AccumulateSomaticAudioNow();
+        }
+        return ok;
+    }
+    [[nodiscard]] bool TriggerCompanionReliefCareWalk(size_t companion_idx, int32_t tx_mm, int32_t tz_mm) noexcept {
+        return autonomy_.TriggerCompanionReliefCareWalk(companion_idx, tx_mm, tz_mm);
+    }
     [[nodiscard]] const l2_sim::SimL2Fabric& SimL2() const noexcept { return plant_.SimL2(); }
     [[nodiscard]] l2_sim::SimL2Fabric& MutableSimL2() noexcept { return plant_.MutableSimL2(); }
     [[nodiscard]] const world::LegacyStochasticFogEngine& LegacyFog() const noexcept { return plant_.LegacyFog(); }
@@ -654,6 +687,12 @@ private:
             world_, plant_, sitl_, clock_, ecs_, registry_, render_bridge_.Renderer(),
             tick_count_, render_bridge_.peripheral_step_cap_, sim_dt_ms
         );
+        plant_.MutableLegacyFog().UpdateElectricalAndSanctuarySovereignty(
+            plant_.CircuitSolver().ElectricalHeadroomBp(),
+            plant_.CircuitSolver().FleetOpenSpecBp(),
+            2u,
+            autonomy_.Roster().r0_guest_assisted_count
+        );
         AccumulateSomaticAudioNow();
     }
 
@@ -668,7 +707,7 @@ private:
                 break;
             }
         }
-        bool breaker_open = false;
+        bool breaker_open = plant_.AnyElectricalBreakerTripped();
         bool truck_near   = false;
         for (const auto& v : roster.vehicles) {
             if (v.active == 0u) {

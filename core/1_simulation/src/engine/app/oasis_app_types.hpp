@@ -208,6 +208,52 @@ enum class ResidentPostureKind : uint8_t {
     SCORCH_STARTLE = 5u
 };
 
+enum class ArrivalPathwayKind : uint8_t {
+    NONE              = 0u,
+    WALK_IN_SANCTUARY = 1u,
+    NEIGHBOR_HELPER   = 2u,
+    COLIVING_RESIDENT = 3u,
+    VISITING_ARTISAN  = 4u
+};
+
+enum AssistiveGearFlags : uint32_t {
+    WHEELCHAIR_OPEN = 1u << 0u,
+    BRAILLE_SLATE   = 1u << 1u,
+    EARMUFFS_300CB  = 1u << 2u,
+    TACTILE_CANE    = 1u << 3u
+};
+
+struct alignas(8) R0AssistiveGearComponent {
+    uint32_t gear_flags{0u};
+    uint16_t acoustic_attenuation_cb{0u};
+    uint16_t ramp_clearance_mm{0u};
+    uint8_t  permanent_r0_title{1u};
+    uint8_t  braille_emboss_ready{0u};
+    uint8_t  wheelchair_active{0u};
+    uint8_t  earmuffs_active{0u};
+    [[maybe_unused]] uint8_t pad_[4]{0u, 0u, 0u, 0u};
+};
+static_assert(sizeof(R0AssistiveGearComponent) == 16u &&
+              alignof(R0AssistiveGearComponent) == 8u &&
+              std::is_trivially_copyable_v<R0AssistiveGearComponent>);
+
+struct alignas(8) PersonalSynthesisAnchorL1b {
+    uint64_t resident_uid{0ULL};
+    uint64_t active_dialect_hash{0ULL};
+    uint32_t last_fog_cue_sim_s{0u};
+    uint32_t cue_count{0u};
+    uint16_t qualitative_tone_code{0u};
+    uint16_t dialect_register_code{0u};
+    uint8_t  enabled{1u};
+    uint8_t  fog_cue_active{0u};
+    uint8_t  read_only_projection{1u};
+    uint8_t  l1b_ram_only_lock{1u};
+    [[maybe_unused]] uint8_t pad_[8]{0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u};
+};
+static_assert(sizeof(PersonalSynthesisAnchorL1b) == 40u &&
+              alignof(PersonalSynthesisAnchorL1b) == 8u &&
+              std::is_trivially_copyable_v<PersonalSynthesisAnchorL1b>);
+
 struct alignas(64) ResidentAgentRecord {
     cognition::UnifiedPsychologyBundle psych_bundle{};
     ai::SocraticPersonalityWeights     personality{};
@@ -236,7 +282,11 @@ struct alignas(64) ResidentAgentRecord {
     ResidentPostureKind                posture{ResidentPostureKind::CALM_STANDING};
     uint8_t                            active{0u};
     uint8_t                            nursed_count{0u};
-    [[maybe_unused]] uint8_t           pad_[32]{};
+    R0AssistiveGearComponent           assistive_gear{};
+    ArrivalPathwayKind                 arrival_pathway{ArrivalPathwayKind::NONE};
+    uint8_t                            has_porch_meal{0u};
+    uint8_t                            sanctuary_sheltered{0u};
+    [[maybe_unused]] uint8_t           pad_[13]{};
 };
 static_assert(alignof(ResidentAgentRecord) == 64u);
 static_assert((sizeof(ResidentAgentRecord) % 64u) == 0u);
@@ -264,6 +314,8 @@ struct alignas(8) CompanionRosterSlot {
 static_assert(sizeof(CompanionRosterSlot) == 64u &&
               alignof(CompanionRosterSlot) == 8u &&
               std::is_trivially_copyable_v<CompanionRosterSlot>);
+using CompanionAnimalEntity = CompanionRosterSlot;
+static_assert(sizeof(std::array<CompanionAnimalEntity, kMaxCompanionsRoster>) == 256u);
 
 struct alignas(8) CorridorVehicleRecord {
     uint64_t             entity_uid{0ULL};

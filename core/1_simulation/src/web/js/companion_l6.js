@@ -2318,6 +2318,10 @@
           <div class="l6-section-label" style="margin-top:8px;">Ontology-Adaptive Forge WebComponent</div>
           <col-forge-studio id="l6-forge-studio-wc" domain="forge"></col-forge-studio>
 
+          <div class="l6-section-label" style="margin-top:8px;">Scenario Tau Onboarding Slate &amp; Inner Eye Compass</div>
+          <col-onboarding-slate id="l6-onboarding-slate-wc" domain="onboarding" auto-load="true"></col-onboarding-slate>
+          <tau-inner-eye id="l6-tau-inner-eye-wc" auto-load="true" style="margin-top:6px;"></tau-inner-eye>
+
           <div class="l6-section-label" style="margin-top:8px;">✍️ Six-Stage Civic Authorship (Draft → Read-Back → Ed25519 Sign)</div>
           <div class="l6-task-row" id="l6-six-stage-author-card" style="padding:7px 9px;">
             <div class="l6-meta-row" style="margin-bottom:6px;">

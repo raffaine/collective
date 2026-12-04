@@ -1619,6 +1619,65 @@ else()
         )
         add_test(NAME V91ZeroStackForgeStorageComputeDetoxTests COMMAND test_v91_zero_stack_forge_storage_compute_detox)
     endif()
+
+    # V9.1 Wave A2 OAS9-W2-001 Electrical Circuit, Breaker & 3-Tier SimL2 Tests (Suite #59)
+    if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/tests/test_v91_electrical_circuit_and_shim_tiers.cpp")
+        add_executable(test_v91_electrical_circuit_and_shim_tiers tests/test_v91_electrical_circuit_and_shim_tiers.cpp)
+        target_include_directories(test_v91_electrical_circuit_and_shim_tiers PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+        target_compile_options(test_v91_electrical_circuit_and_shim_tiers PRIVATE -Wall -Wextra -Wpadded -Werror)
+        target_link_libraries(test_v91_electrical_circuit_and_shim_tiers PRIVATE
+            Catch2::Catch2WithMain
+            $<IF:$<TARGET_EXISTS:flecs::flecs>,flecs::flecs,flecs::flecs_static>
+            $<TARGET_NAME_IF_EXISTS:SDL2::SDL2main>
+            $<IF:$<TARGET_EXISTS:SDL2::SDL2>,SDL2::SDL2,SDL2::SDL2-static>
+            glm::glm
+            spdlog::spdlog
+            $<$<PLATFORM_ID:Linux>:rt>
+        )
+        add_test(NAME V91ElectricalCircuitAndShimTiersTests COMMAND test_v91_electrical_circuit_and_shim_tiers)
+    endif()
+
+    # V9.1 Wave A2 OAS9-W2-002 Arrivals, R0 Assistive Gear, Companions & Tau Catalog Tests (Suite #60)
+    if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/tests/test_v91_arrivals_assistive_gear_and_companions.cpp")
+        add_executable(test_v91_arrivals_assistive_gear_and_companions tests/test_v91_arrivals_assistive_gear_and_companions.cpp)
+        target_include_directories(test_v91_arrivals_assistive_gear_and_companions PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+        target_compile_options(test_v91_arrivals_assistive_gear_and_companions PRIVATE -Wall -Wextra -Wpadded -Werror)
+        target_link_libraries(test_v91_arrivals_assistive_gear_and_companions PRIVATE
+            Catch2::Catch2WithMain
+            $<IF:$<TARGET_EXISTS:flecs::flecs>,flecs::flecs,flecs::flecs_static>
+            $<TARGET_NAME_IF_EXISTS:SDL2::SDL2main>
+            $<IF:$<TARGET_EXISTS:SDL2::SDL2>,SDL2::SDL2,SDL2::SDL2-static>
+            glm::glm
+            spdlog::spdlog
+            $<$<PLATFORM_ID:Linux>:rt>
+        )
+        add_test(NAME V91ArrivalsAssistiveGearAndCompanionsTests COMMAND test_v91_arrivals_assistive_gear_and_companions)
+    endif()
+
+    # V9.1 Wave A2 SS9-W2-001..004 Tau Stack Vouch, Sanctuary, Inner Eye & Carapace Tests (Suite #61)
+    if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/tests/test_v91_tau_stack_vouch_sanctuary_compass_carapace.cpp")
+        add_executable(test_v91_tau_stack_vouch_sanctuary_compass_carapace tests/test_v91_tau_stack_vouch_sanctuary_compass_carapace.cpp)
+        target_include_directories(test_v91_tau_stack_vouch_sanctuary_compass_carapace PRIVATE
+            ${CMAKE_CURRENT_SOURCE_DIR}
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../tools
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/stack
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-telemetryd
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-execd
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-kmsd
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-commonsd
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-storaged
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-swarmd
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-gatewayd
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/daemons/col-adversaryd
+        )
+        target_compile_options(test_v91_tau_stack_vouch_sanctuary_compass_carapace PRIVATE -Wall -Wextra -Wpadded -Werror)
+        target_link_libraries(test_v91_tau_stack_vouch_sanctuary_compass_carapace PRIVATE
+            Catch2::Catch2WithMain
+            spdlog::spdlog
+            $<$<PLATFORM_ID:Linux>:rt>
+        )
+        add_test(NAME V91TauStackVouchSanctuaryCompassCarapaceTests COMMAND test_v91_tau_stack_vouch_sanctuary_compass_carapace)
+    endif()
 endif()
 
 

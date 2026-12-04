@@ -68,3 +68,18 @@
   outline: 3px solid #000000 !important;
   outline-offset: 3px !important;
 }
+
+:root[data-font-scale="120"],
+[data-font-scale="120"] {
+  font-size: 120% !important;
+}
+
+:root[data-font-scale="150"],
+[data-font-scale="150"] {
+  font-size: 150% !important;
+}
+
+[data-braille-ready="true"] :focus-visible {
+  outline: 4px solid #000000 !important;
+  outline-offset: 4px !important;
+}

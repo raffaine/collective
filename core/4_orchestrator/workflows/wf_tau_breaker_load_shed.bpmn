@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/2010/0524/MODEL"
+                  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  id="Definitions_TauBreakerLoadShed"
+                  targetNamespace="https://w3id.org/collective/bpmn/tau-breaker-load-shed">
+  <bpmn:process id="wf_tau_breaker_load_shed"
+                name="Scenario Tau Priority-999 Electrical Breaker Load-Shed &amp; Shim Recovery"
+                isExecutable="true">
+    <bpmn:documentation>
+      SimL2 CT-clamp telemetry (0x04 scavenged, 0x08 retrofit, 0x02 hardware root) detects bus overload above
+      9600000 mW or shim dropout (SHIM_FAULT|), dispatching Priority-999 &lt;= 100 ms non-essential shed to keep R0
+      assistive/medical equipment energized, plus L4 steward manual reset or shim check tasks.
+    </bpmn:documentation>
+    <bpmn:startEvent id="Start_Overload" name="SimL2 Bus Overload (&gt; 9600000 mW) or Shim Dropout Detected">
+      <bpmn:outgoing>Flow_Detect_To_Shed</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:serviceTask id="Task_FastLoadShed"
+                      name="Dispatch Priority-999 &lt;= 100 ms Non-Critical Load-Shed Setpoint (Preserve R0 Assistive Bus)">
+      <bpmn:incoming>Flow_Detect_To_Shed</bpmn:incoming>
+      <bpmn:outgoing>Flow_Shed_To_Inspection</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:userTask id="Task_StewardResetOrShimSwap"
+                   name="Steward Inspects Panel (ManualBreakerReset / SHIM_FAULT Re-seat or 0x02 Open-Spec Swap)">
+      <bpmn:incoming>Flow_Shed_To_Inspection</bpmn:incoming>
+      <bpmn:outgoing>Flow_Inspection_To_End</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:endEvent id="End_BusStable" name="Enveloping Electrical Bus Within 9600000 mW Cap">
+      <bpmn:incoming>Flow_Inspection_To_End</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_Detect_To_Shed" sourceRef="Start_Overload" targetRef="Task_FastLoadShed" />
+    <bpmn:sequenceFlow id="Flow_Shed_To_Inspection" sourceRef="Task_FastLoadShed" targetRef="Task_StewardResetOrShimSwap" />
+    <bpmn:sequenceFlow id="Flow_Inspection_To_End" sourceRef="Task_StewardResetOrShimSwap" targetRef="End_BusStable" />
+  </bpmn:process>
+</bpmn:definitions>

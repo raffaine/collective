@@ -13,7 +13,7 @@
 flowchart TD
     Start(["1. Receive TauNodeGenesisIntent\n(From Peered Scenario Zero Forge or One-Time HTML5 Beacon)"]) --> G1["2. Verify Turnkey NodeFacilityBlueprint (D5)\n& Pin 3 Sovereign Libraries Offline on VLAN 30"]
     G1 --> G2["3. Bind & Calibrate Stage I Scavenged L7 Appliance Shims (D7)\n(Main Breaker CT-Clamp 9,600,000 mW, Fridge/Freezer Thermocouples)"]
-    G2 --> G3["4. Activate Lot/House EnvelopingBoundaryLeaseV50\n(5,500 cB Day / 3,800 cB Night / 293,150 mK Thermal Floor)"]
+    G2 --> G3["4. Activate Lot/House EnvelopingBoundaryLeaseV50\n(550 cB Day / 380 cB Night / 293,150 mK Thermal Floor)"]
     G3 --> G4["5. Execute Founding NFC Ceremony:\nMint B = 10,000 bp, R_i(0) = 0 bp, FiatVoiceMinted = 0 bp"]
     G4 --> Active(["Tau Welcoming Hearth ACTIVE\n(100% Autopoietic Local Onboarding Unlocked)"])
 
@@ -52,7 +52,7 @@ flowchart TD
       <bpmn:outgoing>Flow_ToEnvelope</bpmn:outgoing>
     </bpmn:serviceTask>
 
-    <bpmn:serviceTask id="Task_ActivateHouseEnvelope" name="Activate Lot/House EnvelopingBoundaryLeaseV50 (5500 cB Day, 3800 cB Night, 43.2 MJ/day Floor)"
+    <bpmn:serviceTask id="Task_ActivateHouseEnvelope" name="Activate Lot/House EnvelopingBoundaryLeaseV50 (550 cB Day, 380 cB Night, 43200000000000 uJ/day Floor)"
                       col:wasmModule="cid:sha256:wasm_tau_envelope_lease_v32">
       <bpmn:incoming>Flow_ToEnvelope</bpmn:incoming>
       <bpmn:outgoing>Flow_ToFoundingKeys</bpmn:outgoing>
@@ -96,7 +96,7 @@ flowchart TD
 ### 2.2 3-Tier Layer 4 BPMN Adaptation Cascade in Scenario Tau (`D5`, `D7`)
 * **Tier 1 (Parametric SI Scaling):** Scales daily tiffin batch counts (`Scenario Gamma`), domestic hot-water pre-heat schedules (`mK`, `ms`), and circuit-breaker load-shedding thresholds (`mW`) proportionally to the active household + guest count ($N_s + N_p$).
 * **Tier 2 (Approved Macro-Substitution):** When a **Stage I Scavenged Layer 7 appliance** fails or is retrofitted with a **Stage II Right-to-Repair open RISC-V controller**, `col-execd` swaps the parasitic CT-clamp polling loop for direct closed-loop PID telemetry without interrupting household baseline services.
-* **Tier 3 (True-Constraint Hard-Block $\to$ Upward L6 Semantic Diff):** Hard-blocks any proposed scale expansion that would dip below $43.2\,\mathrm{MJ/day}$ per person ($F_{\mathrm{baseline}} < 10{,}000\,\mathrm{bp}$) or encroach on the $\ge 500\,\mathrm{bp}$ Pathway 4 crisis sanctuary reserve, rendering an upward **Layer 6 Semantic Diff** explaining the exact physical resource gap.
+* **Tier 3 (True-Constraint Hard-Block $\to$ Upward L6 Semantic Diff):** Hard-blocks any proposed scale expansion that would dip below `43,200,000,000,000 uJ/day` ($43.2\,\mathrm{MJ/day}$) per person ($F_{\mathrm{baseline}} < 10{,}000\,\mathrm{bp}$) or encroach on the $\ge 500\,\mathrm{bp}$ Pathway 4 crisis sanctuary reserve, rendering an upward **Layer 6 Semantic Diff** explaining the exact physical resource gap.
 
 ---
 

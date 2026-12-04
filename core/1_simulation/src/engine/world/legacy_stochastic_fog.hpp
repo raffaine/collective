@@ -303,6 +303,31 @@ public:
         );
     }
 
+    void UpdateElectricalAndSanctuarySovereignty(
+        uint32_t electrical_headroom_bp,
+        uint32_t fleet_open_spec_bp,
+        uint32_t sanctuary_slots_ready,
+        uint32_t active_guests_sheltered
+    ) noexcept {
+        const uint32_t headroom_units = std::min<uint32_t>(8u, electrical_headroom_bp / 1'250u);
+        const uint32_t fleet_probes   = std::min<uint32_t>(4u, fleet_open_spec_bp / 2'500u);
+        const uint32_t skill_equiv    = std::min<uint32_t>(10'000u, (electrical_headroom_bp + fleet_open_spec_bp) / 2u);
+        (void)UpdateDomainSovereignty(
+            LegacyFogDomain::ENERGY_GRID,
+            headroom_units,
+            fleet_probes,
+            skill_equiv
+        );
+        const uint32_t sanctuary_units = std::min<uint32_t>(10u, sanctuary_slots_ready * 2u + active_guests_sheltered * 3u);
+        const uint32_t care_skill_bp   = std::min<uint32_t>(10'000u, sanctuary_slots_ready * 1'500u + active_guests_sheltered * 2'500u);
+        (void)UpdateDomainSovereignty(
+            LegacyFogDomain::CARE_SOCIAL_SAFETY,
+            sanctuary_units,
+            std::min<uint32_t>(2u, fleet_probes),
+            care_skill_bp
+        );
+    }
+
     bool IngestDesShockImpulse(const oasis::uhai::L7DesFogShockImpulse& impulse) noexcept {
         if (impulse.quality_flag != oasis::uhai::QualityFlags::QUALITY_SIMULATED) {
             return false;

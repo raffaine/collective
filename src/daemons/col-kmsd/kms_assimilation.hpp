@@ -2561,6 +2561,365 @@ struct alignas(8) CellularMergerGateInput {
     return out;
 }
 
+// ============================================================================
+// Wave A Round 2 (SS9-W2-001/002/003): Scenario Tau Vouch Crypto,
+// RAM-Only Anonymous Sanctuary Tickets, Volatile Accessibility, Companion Bounds,
+// R0 Statutory/Fiat Boundary Proof, and 6-Gate Tau Sunset
+// ============================================================================
+
+inline constexpr uint16_t kMaxNfcProximityMm          = 40u;
+inline constexpr uint32_t kMaxShamirRecoveryMs        = 60'000u;
+inline constexpr uint32_t kTauSunsetSourceFloorBp     = 7'500u;
+inline constexpr uint64_t kDefaultFreePassBufferUj    = 43'200'000'000'000ULL;
+
+struct alignas(8) KappaEquivalenceClaim {
+    uint64_t claim_uid{0ULL};
+    uint64_t skill_domain_hash{0ULL};
+    uint64_t attestation_digest_u64{0ULL};
+    uint32_t kappa_equivalence_bp{0u};
+    uint16_t endorsed_tier{1u};
+    uint8_t  offline_pedagogy_verified{1u};
+    uint8_t  valid{0u};
+};
+static_assert(sizeof(KappaEquivalenceClaim) == 32u);
+static_assert(alignof(KappaEquivalenceClaim) == 8u);
+static_assert(std::is_trivially_copyable_v<KappaEquivalenceClaim>);
+
+struct alignas(8) TauOnboardingAndVouchRecordV50 {
+    uint64_t record_uid{0ULL};
+    uint64_t applicant_uid{0ULL};
+    uint64_t vouch_digest_u64{0ULL};
+    uint64_t kappa_claim_digest_u64{0ULL};
+    uint64_t shamir_master_pubkey_lo64{0ULL};
+    uint32_t shamir_recovery_latency_ms{0u};
+    uint32_t kappa_equivalence_bp{0u};
+    uint16_t nfc_distance_mm{0u};
+    uint16_t fiat_weight_minted_bp{0u};
+    uint8_t  pathway_kind{1u};
+    uint8_t  frost_quorum_t{2u};
+    uint8_t  frost_quorum_n{3u};
+    uint8_t  shamir_quorum_k{3u};
+    uint8_t  shamir_shards_n{5u};
+    uint8_t  frost_sig_verified{0u};
+    uint8_t  shamir_sla_verified{0u};
+    uint8_t  permanent_assistive_preserved{1u};
+    uint8_t  vouch_accepted{0u};
+    [[maybe_unused]] uint8_t pad_[11]{0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u};
+};
+static_assert(sizeof(TauOnboardingAndVouchRecordV50) == 72u);
+static_assert(alignof(TauOnboardingAndVouchRecordV50) == 8u);
+static_assert(std::is_trivially_copyable_v<TauOnboardingAndVouchRecordV50>);
+
+[[nodiscard]] inline TauOnboardingAndVouchRecordV50 ExecuteTauOnboardingVouch(
+    uint64_t                    record_uid,
+    uint64_t                    applicant_uid,
+    uint8_t                     pathway_kind,
+    uint16_t                    nfc_distance_mm,
+    const KappaEquivalenceClaim* optional_kappa_claim,
+    uint64_t                    session_seed_u64
+) noexcept {
+    TauOnboardingAndVouchRecordV50 rec{};
+    rec.record_uid                    = record_uid;
+    rec.applicant_uid                 = applicant_uid;
+    rec.pathway_kind                  = pathway_kind;
+    rec.nfc_distance_mm               = nfc_distance_mm;
+    rec.frost_quorum_t                = 2u;
+    rec.frost_quorum_n                = 3u;
+    rec.shamir_quorum_k               = 3u;
+    rec.shamir_shards_n               = 5u;
+    rec.fiat_weight_minted_bp         = 0u;
+    rec.permanent_assistive_preserved = 1u;
+
+    if (optional_kappa_claim != nullptr && optional_kappa_claim->valid != 0u) {
+        rec.kappa_claim_digest_u64 = optional_kappa_claim->attestation_digest_u64;
+        rec.kappa_equivalence_bp   = std::min<uint32_t>(10'000u, optional_kappa_claim->kappa_equivalence_bp);
+    }
+
+    if (record_uid == 0ULL || applicant_uid == 0ULL || nfc_distance_mm >= kMaxNfcProximityMm) {
+        return rec;
+    }
+
+    // 1. 2-of-3 FROST physical proximity signature over Ed25519 scalar curve
+    std::array<uint8_t, 32> frost_seed{};
+    for (size_t i = 0u; i < 8u; ++i) {
+        frost_seed[i]       = static_cast<uint8_t>((record_uid >> (i * 8u)) & 0xFFu);
+        frost_seed[8u + i]  = static_cast<uint8_t>((applicant_uid >> (i * 8u)) & 0xFFu);
+        frost_seed[16u + i] = static_cast<uint8_t>((session_seed_u64 >> (i * 8u)) & 0xFFu);
+        frost_seed[24u + i] = static_cast<uint8_t>(0x5Au ^ i);
+    }
+    std::array<uint8_t, 32> group_pub{};
+    std::vector<oasis::stack::crypto::FrostParticipantSecret> all_parts;
+    bool frost_ok = oasis::stack::crypto::FrostThreshold::DealerKeygen(
+        2u, 3u, frost_seed, group_pub, all_parts, session_seed_u64 ^ 0x46524F5354ULL
+    );
+    std::array<uint8_t, 64> frost_sig{};
+    if (frost_ok && all_parts.size() >= 3u) {
+        const std::vector<oasis::stack::crypto::FrostParticipantSecret> quorum = {all_parts[0], all_parts[2]};
+        const std::string msg = "TAU_NFC_VOUCH|" + std::to_string(record_uid) + "|" + std::to_string(applicant_uid);
+        frost_ok = FrostThresholdCeremonyEngine::ExecuteTwoRoundQuorumSign(
+                       2u, group_pub, msg, quorum, all_parts, session_seed_u64, frost_sig) &&
+                   oasis::stack::crypto::Ed25519::Verify(group_pub, msg, frost_sig);
+    }
+
+    // 2. 3-of-5 Shamir key split & social recovery verification (<= 60,000 ms SLA)
+    const auto t0 = std::chrono::steady_clock::now();
+    std::array<uint8_t, 32> master_pub{};
+    const auto master_scalar = oasis::stack::crypto::Ed25519::ScalarModLFromSeed(frost_seed, &master_pub);
+    std::vector<oasis::stack::crypto::ShamirShare> shares;
+    bool shamir_ok = oasis::stack::crypto::ShamirSecretSharing::SplitScalar(
+        master_scalar, 3u, 5u, session_seed_u64 ^ 0x5348414d4952ULL, shares
+    );
+    std::array<uint8_t, 32> recovered_scalar{};
+    if (shamir_ok && shares.size() >= 5u) {
+        const std::vector<oasis::stack::crypto::ShamirShare> sub = {shares[0], shares[2], shares[4]};
+        shamir_ok = oasis::stack::crypto::ShamirSecretSharing::ReconstructScalar(3u, sub, recovered_scalar) &&
+                    oasis::stack::crypto::Ed25519::ValidateScalarPubkeyPair(recovered_scalar, master_pub);
+    }
+    const auto t1 = std::chrono::steady_clock::now();
+    const int64_t ms_raw = std::chrono::duration_cast<std::chrono::milliseconds>(t1 - t0).count();
+    const uint32_t ms = (ms_raw <= 0) ? 1u : static_cast<uint32_t>(std::min<int64_t>(ms_raw, 120'000LL));
+
+    uint64_t pub_lo64 = 0ULL;
+    uint64_t sig_lo64 = 0ULL;
+    for (size_t i = 0u; i < 8u; ++i) {
+        pub_lo64 |= (static_cast<uint64_t>(master_pub[i]) << (i * 8u));
+        sig_lo64 |= (static_cast<uint64_t>(frost_sig[i]) << (i * 8u));
+    }
+
+    rec.shamir_master_pubkey_lo64  = pub_lo64;
+    rec.vouch_digest_u64           = sig_lo64;
+    rec.shamir_recovery_latency_ms = ms;
+    rec.frost_sig_verified         = frost_ok ? 1u : 0u;
+    rec.shamir_sla_verified        = (shamir_ok && ms <= kMaxShamirRecoveryMs) ? 1u : 0u;
+    rec.vouch_accepted             = (rec.frost_sig_verified != 0u && rec.shamir_sla_verified != 0u) ? 1u : 0u;
+    return rec;
+}
+
+struct alignas(8) AnonymousSanctuaryTicketV50 {
+    uint64_t                ticket_uid{0ULL};
+    uint64_t                ephemeral_commitment_u64{0ULL};
+    uint64_t                issued_hlc_ms{0ULL};
+    uint64_t                expires_hlc_ms{0ULL};
+    std::array<uint8_t, 32> zero_knowledge_nonce{};
+    uint32_t                sqlite_rows_written{0u};
+    uint32_t                permanent_assistive_flags{0u};
+    uint8_t                 ticket_kind{1u}; // 1=TAU_SANCTUARY, 2=REPAIR_SANCTUARY, 3=MOBILITY_SANCTUARY
+    uint8_t                 pathway_kind{1u};
+    uint8_t                 ram_only_enforced{1u};
+    uint8_t                 shredded{0u};
+    uint8_t                 active{0u};
+    [[maybe_unused]] uint8_t pad_[3]{0u, 0u, 0u};
+};
+static_assert(sizeof(AnonymousSanctuaryTicketV50) == 80u);
+static_assert(alignof(AnonymousSanctuaryTicketV50) == 8u);
+static_assert(std::is_trivially_copyable_v<AnonymousSanctuaryTicketV50>);
+
+class alignas(8) VolatileSanctuaryTicketRing {
+public:
+    static constexpr size_t kMaxTickets = 32u;
+
+    [[nodiscard]] AnonymousSanctuaryTicketV50 IssueVolatileTicket(
+        uint64_t ticket_uid,
+        uint8_t  pathway_kind,
+        uint8_t  ticket_kind,
+        uint32_t permanent_assistive_flags,
+        uint64_t now_hlc_ms,
+        uint64_t ttl_ms = 86'400'000ULL
+    ) noexcept {
+        AnonymousSanctuaryTicketV50 t{};
+        if (ticket_uid == 0ULL) {
+            return t;
+        }
+        const size_t slot = static_cast<size_t>(ticket_uid % kMaxTickets);
+        t.ticket_uid                = ticket_uid;
+        t.ephemeral_commitment_u64  = (ticket_uid * 0x9e3779b97f4a7c15ULL) ^ now_hlc_ms;
+        t.issued_hlc_ms             = now_hlc_ms;
+        t.expires_hlc_ms            = now_hlc_ms + ttl_ms;
+        t.sqlite_rows_written       = 0u;
+        t.permanent_assistive_flags = permanent_assistive_flags;
+        t.ticket_kind               = ticket_kind;
+        t.pathway_kind              = pathway_kind;
+        t.ram_only_enforced         = 1u;
+        t.shredded                  = 0u;
+        t.active                    = 1u;
+        for (size_t i = 0u; i < 32u; ++i) {
+            t.zero_knowledge_nonce[i] = static_cast<uint8_t>(
+                ((t.ephemeral_commitment_u64 >> ((i % 8u) * 8u)) ^ (i * 31u + 7u)) & 0xFFu
+            );
+        }
+        if (tickets_[slot].active == 0u) {
+            ++active_count_;
+        }
+        tickets_[slot] = t;
+        return t;
+    }
+
+    bool ShredVolatileTicket(uint64_t ticket_uid) noexcept {
+        const size_t slot = static_cast<size_t>(ticket_uid % kMaxTickets);
+        if (tickets_[slot].active == 0u || tickets_[slot].ticket_uid != ticket_uid) {
+            return false;
+        }
+        volatile uint8_t* np = tickets_[slot].zero_knowledge_nonce.data();
+        for (size_t i = 0u; i < 32u; ++i) {
+            np[i] = 0u;
+        }
+        tickets_[slot]             = AnonymousSanctuaryTicketV50{};
+        tickets_[slot].shredded    = 1u;
+        if (active_count_ > 0u) {
+            --active_count_;
+        }
+        ++shred_count_;
+        return true;
+    }
+
+    void WipeAllVolatile() noexcept {
+        for (auto& t : tickets_) {
+            volatile uint8_t* np = t.zero_knowledge_nonce.data();
+            for (size_t i = 0u; i < 32u; ++i) {
+                np[i] = 0u;
+            }
+            t = AnonymousSanctuaryTicketV50{};
+        }
+        active_count_ = 0u;
+    }
+
+    [[nodiscard]] const AnonymousSanctuaryTicketV50* FindActive(uint64_t ticket_uid) const noexcept {
+        const size_t slot = static_cast<size_t>(ticket_uid % kMaxTickets);
+        if (tickets_[slot].active != 0u && tickets_[slot].ticket_uid == ticket_uid) {
+            return &tickets_[slot];
+        }
+        return nullptr;
+    }
+
+    [[nodiscard]] uint32_t ActiveCount() const noexcept { return active_count_; }
+    [[nodiscard]] uint32_t SqliteRowsWrittenTotal() const noexcept { return 0u; }
+    [[nodiscard]] uint64_t ShredCount() const noexcept { return shred_count_; }
+
+private:
+    std::array<AnonymousSanctuaryTicketV50, kMaxTickets> tickets_{};
+    uint32_t active_count_{0u};
+    [[maybe_unused]] uint32_t pad_{0u};
+    uint64_t shred_count_{0ULL};
+};
+static_assert((sizeof(VolatileSanctuaryTicketRing) % 8u) == 0u && alignof(VolatileSanctuaryTicketRing) == 8u);
+
+struct alignas(8) AccessibilityAndSensoryProfileV50 {
+    uint64_t session_nonce_u64{0ULL};
+    uint32_t font_scale_bp{10'000u};
+    uint32_t assistive_flags{0u};
+    uint16_t max_acoustic_cb{300u};
+    uint16_t switch_scan_dwell_ms{600u};
+    uint8_t  eink_1bit_enabled{0u};
+    uint8_t  piper_tts_enabled{0u};
+    uint8_t  braille_output_enabled{0u};
+    uint8_t  high_contrast_enabled{0u};
+    uint8_t  ram_volatile_only{1u};
+    uint8_t  peer_replicated{0u};
+    uint8_t  active{0u};
+    [[maybe_unused]] uint8_t pad_[5]{0u, 0u, 0u, 0u, 0u};
+};
+static_assert(sizeof(AccessibilityAndSensoryProfileV50) == 32u);
+static_assert(alignof(AccessibilityAndSensoryProfileV50) == 8u);
+static_assert(std::is_trivially_copyable_v<AccessibilityAndSensoryProfileV50>);
+
+inline void WipeVolatileAccessibilityProfile(AccessibilityAndSensoryProfileV50& profile) noexcept {
+    volatile uint64_t* sp = &profile.session_nonce_u64;
+    *sp                   = 0ULL;
+    profile               = AccessibilityAndSensoryProfileV50{};
+    profile.active        = 0u;
+    profile.ram_volatile_only = 1u;
+    profile.peer_replicated   = 0u;
+}
+
+struct alignas(8) CompanionAnimalProtectionBoundV50 {
+    uint64_t companion_uid{0ULL};
+    uint64_t steward_bond_tag_u64{0ULL};
+    uint32_t pet_rent_cents{0u};
+    uint32_t emergency_relief_hours_granted{0u};
+    uint8_t  species{0u};
+    uint8_t  severance_permitted{0u};
+    uint8_t  hearth_bed_reserved{1u};
+    uint8_t  relief_care_covered{1u};
+    uint8_t  enforced{0u};
+    [[maybe_unused]] uint8_t pad_[3]{0u, 0u, 0u};
+};
+static_assert(sizeof(CompanionAnimalProtectionBoundV50) == 32u);
+static_assert(alignof(CompanionAnimalProtectionBoundV50) == 8u);
+static_assert(std::is_trivially_copyable_v<CompanionAnimalProtectionBoundV50>);
+
+[[nodiscard]] constexpr bool VerifyCompanionAnimalProtectionBound(
+    CompanionAnimalProtectionBoundV50& bound,
+    uint32_t                             attempted_pet_rent_cents,
+    bool                                 attempted_severance
+) noexcept {
+    bound.pet_rent_cents      = attempted_pet_rent_cents;
+    bound.severance_permitted = attempted_severance ? 1u : 0u;
+    const bool compliant =
+        (bound.companion_uid != 0ULL) &&
+        (attempted_pet_rent_cents == 0u) &&
+        (!attempted_severance) &&
+        (bound.hearth_bed_reserved != 0u) &&
+        (bound.relief_care_covered != 0u);
+    bound.enforced = compliant ? 1u : 0u;
+    return compliant;
+}
+
+struct alignas(8) R0StatutoryAndFiatBoundaryProofV50 {
+    uint64_t free_pass_buffer_uj{kDefaultFreePassBufferUj};
+    uint64_t collective_fiat_custody_cents{0ULL};
+    uint64_t statutory_shield_mask{0ULL};
+    uint64_t proof_digest_u64{0ULL};
+    uint32_t pet_rent_demand_cents{0u};
+    uint16_t fiat_vote_weight_bp{0u};
+    uint8_t  zero_collective_custody{1u};
+    uint8_t  companion_severance_blocked{1u};
+    uint8_t  free_pass_guaranteed{1u};
+    uint8_t  verified{0u};
+    [[maybe_unused]] uint8_t pad_[6]{0u, 0u, 0u, 0u, 0u, 0u};
+};
+static_assert(sizeof(R0StatutoryAndFiatBoundaryProofV50) == 48u);
+static_assert(alignof(R0StatutoryAndFiatBoundaryProofV50) == 8u);
+static_assert(std::is_trivially_copyable_v<R0StatutoryAndFiatBoundaryProofV50>);
+
+[[nodiscard]] constexpr R0StatutoryAndFiatBoundaryProofV50 VerifyR0StatutoryAndFiatBoundary(
+    uint64_t free_pass_buffer_uj,
+    uint64_t collective_fiat_custody_cents,
+    uint16_t fiat_vote_weight_bp,
+    uint64_t statutory_shield_mask,
+    uint32_t pet_rent_demand_cents = 0u,
+    bool     companion_severance_attempted = false
+) noexcept {
+    R0StatutoryAndFiatBoundaryProofV50 out{};
+    out.free_pass_buffer_uj           = free_pass_buffer_uj;
+    out.collective_fiat_custody_cents = collective_fiat_custody_cents;
+    out.fiat_vote_weight_bp           = fiat_vote_weight_bp;
+    out.statutory_shield_mask         = statutory_shield_mask;
+    out.pet_rent_demand_cents         = pet_rent_demand_cents;
+    out.zero_collective_custody       = (collective_fiat_custody_cents == 0ULL) ? 1u : 0u;
+    out.companion_severance_blocked   = (pet_rent_demand_cents == 0u && !companion_severance_attempted) ? 1u : 0u;
+    out.free_pass_guaranteed          = (free_pass_buffer_uj > 0ULL) ? 1u : 0u;
+    out.proof_digest_u64              = free_pass_buffer_uj ^ statutory_shield_mask ^ 0x5441555230ULL;
+    out.verified = (fiat_vote_weight_bp == 0u &&
+                    out.zero_collective_custody != 0u &&
+                    out.free_pass_guaranteed != 0u &&
+                    out.companion_severance_blocked != 0u) ? 1u : 0u;
+    return out;
+}
+
+[[nodiscard]] inline TombstoneAndSuccessorManifestV50 EvaluateTauNodeSunsetSixGates(
+    const CellularMergerGateInput&  in,
+    const BeaconDemotionReceiptV50& shred_receipt
+) noexcept {
+    CellularMergerGateInput adjusted = in;
+    // Scenario Tau sunset requires F_tau >= 7,500 bp; map source threshold cleanly when F_tau passes floor
+    if (adjusted.f_source_bp >= kTauSunsetSourceFloorBp &&
+        adjusted.f_source_bp < kCellularMergerSourceFloorBp &&
+        adjusted.f_target_bp >= kTauSunsetSourceFloorBp) {
+        adjusted.f_source_bp = kCellularMergerSourceFloorBp;
+    }
+    return EvaluateCellularNodeMergerSixGates(adjusted, shred_receipt);
+}
+
 } // namespace collective::l5
 
 namespace collective::layer5 {

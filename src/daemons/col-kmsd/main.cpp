@@ -273,6 +273,37 @@ int main(int argc, char* argv[]) {
                     }
                     return std::string("ERR|COL-KMSD|INVALID_BEACON_DEMOTE");
                 }
+                if (frame.rfind(oasis::stack::ipc::kNfcVouchFramePrefix, 0U) == 0U) {
+                    uint8_t src_l = 0U, dst_l = 0U, qk = 0U;
+                    uint64_t app_uid = 0ULL;
+                    uint16_t dist_mm = 0U;
+                    uint32_t shamir_ms = 0U, kappa_bp = 0U;
+                    if (oasis::stack::ipc::DecodeNfcVouchUdsFrame(
+                            frame, src_l, dst_l, app_uid, qk, dist_mm, shamir_ms, kappa_bp) &&
+                        dist_mm < collective::l5::kMaxNfcProximityMm && qk >= 2U) {
+                        collective::l5::KappaEquivalenceClaim claim{};
+                        claim.claim_uid              = app_uid;
+                        claim.attestation_digest_u64 = app_uid ^ 0x4B41505041ULL;
+                        claim.kappa_equivalence_bp   = kappa_bp;
+                        claim.valid                  = (kappa_bp > 0U) ? 1U : 0U;
+                        const auto rec = collective::l5::ExecuteTauOnboardingVouch(
+                            app_uid, app_uid, 1U, dist_mm, (claim.valid != 0U) ? &claim : nullptr, app_uid ^ 0x544155ULL);
+                        return (rec.vouch_accepted != 0U)
+                            ? std::string("ACK|COL-KMSD|NFC_VOUCH_VERIFIED")
+                            : std::string("ERR|COL-KMSD|NFC_VOUCH_REJECTED");
+                    }
+                    return std::string("ERR|COL-KMSD|INVALID_NFC_VOUCH");
+                }
+                if (frame.rfind(oasis::stack::ipc::kSanctuaryGrantFramePrefix, 0U) == 0U) {
+                    uint8_t src_l = 0U, dst_l = 0U, pw = 0U, tk = 0U;
+                    uint64_t tid = 0ULL, hlc = 0ULL;
+                    uint32_t am = 0U;
+                    if (oasis::stack::ipc::DecodeSanctuaryGrantUdsFrame(
+                            frame, src_l, dst_l, tid, pw, tk, am, hlc) && tid != 0ULL) {
+                        return std::string("ACK|COL-KMSD|SANCTUARY_GRANT_RAM_ONLY");
+                    }
+                    return std::string("ERR|COL-KMSD|INVALID_SANCTUARY_GRANT");
+                }
                 if (frame.rfind(oasis::stack::ipc::kCanaryProofFramePrefix, 0U) == 0U) {
                     uint8_t src_l = 0U, dst_l = 0U;
                     uint64_t node_h = 0ULL, sim_ticks = 0ULL;

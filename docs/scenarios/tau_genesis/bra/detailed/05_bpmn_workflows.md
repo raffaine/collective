@@ -11,7 +11,7 @@
 flowchart TD
     Start(["1. Recebe TauNodeGenesisIntent\n(De Forja Pareada do Cenário Zero ou Farol HTML5)"]) --> G1["2. Verifica NodeFacilityBlueprint Turnkey (D5)\n& Fixa as 3 Bibliotecas Soberanas Offline na VLAN 30"]
     G1 --> G2["3. Vincula & Calibra Shims L2 em Eletrodomésticos Estágio I (D7)\n(CT-Clamp 9.600.000 mW no Disjuntor, Termopares na Geladeira/Freezer)"]
-    G2 --> G3["4. Ativa EnvelopingBoundaryLeaseV50 de Lote/Casa\n(5.500 cB Dia / 3.800 cB Noite / Piso Térmico 293.150 mK)"]
+    G2 --> G3["4. Ativa EnvelopingBoundaryLeaseV50 de Lote/Casa\n(550 cB Dia / 380 cB Noite / Piso Térmico 293.150 mK)"]
     G3 --> G4["5. Executa Cerimônia NFC Fundadora:\nEmite B = 10.000 bp, R_i(0) = 0 bp, VozFiat = 0 bp no Livro-Contábil"]
     G4 --> Active(["Varanda de Acolhimento Tau ATIVA\n(Acolhimento Local 100% Autopoético Desbloqueado)"])
 

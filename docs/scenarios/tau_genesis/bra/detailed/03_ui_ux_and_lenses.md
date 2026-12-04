@@ -12,7 +12,7 @@ Por ser a **porta de entrada humana n'O Coletivo**, as Lentes de Aplicação da 
 2. **Dignidade Sem Tela para o Caminho 4 & Moradores Não-Digitais:** Nenhum ser humano jamais é obrigado a tocar numa tela, possuir smartphone ou entender criptografia para comer, dormir em segurança ou receber cuidado clínico. O Caminho 4 (`R0_GUEST`) opera 100% por uma chave física de latão e uma ficha passiva não-numerada de marmita.
 3. **Atestado Presencial NFC na Mesa de Café ($\le 40\,\mathrm{mm}$):** Substitui frases-semente intimidadoras de 24 palavras e formulários invasivos por um toque presencial de 60 segundos tomando café coado com dois vizinhos.
 4. **Perfis de Acessibilidade Estritamente Locais em $R_0$ (`r0:local_only`):** O `AccessibilityAndSensoryManifest` de cada membro fica gravado exclusivamente em seu cartão NFC/dispositivo pessoal em $R_0$; encostar o cartão em qualquer lousa de cozinha, oficina ou ágora aplica suas preferências sensoriais instantaneamente em RAM volátil e as limpa quando a pessoa se afasta.
-5. **Funtor de Localização SI na Borda (`CCI-1`):** Os pacotes de rede utilizam inteiros SI canônicos de 64 bits (`43200000000000 uJ`, `9600000 mW`, `5500 cB`, `18 mm`), traduzidos na borda para unidades humanas amigáveis (`43,2 MJ / 12,0 kWh piso diário`, `disjuntor geral de 9,6 kW`, `55,0 dBA dia / 38,0 dBA noite`, `toque NFC a 1,8 cm`).
+5. **Funtor de Localização SI na Borda (`CCI-1`):** Os pacotes de rede utilizam inteiros SI canônicos de 64 bits (`43200000000000 uJ`, `9600000 mW`, `550 cB`, `18 mm`), traduzidos na borda para unidades humanas amigáveis (`43,2 MJ / 12,0 kWh piso diário`, `disjuntor geral de 9,6 kW`, `55,0 dBA dia / 38,0 dBA noite`, `toque NFC a 1,8 cm`).
 
 ---
 
@@ -31,7 +31,7 @@ Por ser a **porta de entrada humana n'O Coletivo**, as Lentes de Aplicação da 
 |  ( ) Caminho 4: Acolhimento de Crise Porta Aberta (Liberar Chave de Latão Agora)  |
 +-----------------------------------------------------------------------------------+
 | PASSO 1: GARANTIA INCONDICIONAL DE SOBREVIVÊNCIA & PARIDADE CÍVICA (100% TRAVADO) |
-|  • Piso Diário de Sobrevivência (B_baseline): 100,00% (43,2 MJ/dia comida/abrigo) |
+|  • Piso Diário de Sobrevivência (B_baseline): 100,00% (43.200.000.000.000 uJ/dia) |
 |  • Base Cívica Universal (B):                10.000 bp (1,00 voto pleno hoje)     |
 |  • Reputação Inicial no Livro (R_init):           0 bp (Zero hierarquia herdada)  |
 |  • Permanência de Tecnologia Assistiva:       100% Título Pessoal R0 (Irrevogável)|

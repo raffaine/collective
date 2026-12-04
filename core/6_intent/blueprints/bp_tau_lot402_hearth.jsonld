@@ -1,0 +1,125 @@
+{
+  "@context": [
+    "https://schema.org/",
+    "https://collective.network/ontology/v1/",
+    "https://collective.network/ontology/v1/tau/"
+  ],
+  "@type": "NodeFacilityBlueprint",
+  "identifier": "urn:uuid:d8f20402-719a-4e2b-9f0c-44a209600004",
+  "blueprintId": "bp_tau_lot402_hearth",
+  "scenarioRef": [
+    "SCN-TAU-GENESIS"
+  ],
+  "stage": 1,
+  "title": "Stage-1 Lot 402 Seed-House Porch, 9600000 mW Enveloping Panel & R0 Inclusive Sanctuary Hearth",
+  "versionTag": "v9-tau-genesis",
+  "treatyCid": "bafybeihdwdcefgh4dqkjv67uzcmw7ojee6xedeet6wfvikrwho3qtau01",
+  "realWorldEngineeringSpec": {
+    "mainBreakerCapMw": 9600000,
+    "dayAcousticCeilingCb": 550,
+    "nightAcousticCeilingCb": 380,
+    "sensoryCalmCeilingCb": 350,
+    "nfcProximityMaxMm": 40,
+    "shamirTimeoutMaxMs": 60000,
+    "loadShedLatencyMaxMs": 100,
+    "dailyBaselineExergyUj": 43200000000000,
+    "companionAnimalMaxSlots": 4,
+    "companionPetRentCents": 0,
+    "fiatGovernanceWeightMintedBp": 0,
+    "envelopingTelemetryTiersSupported": [
+      "0x04_SCAVENGED_SHIM",
+      "0x08_RETROFIT_HYBRID",
+      "0x02_HARDWARE_ROOT"
+    ],
+    "billOfMaterials": [
+      {
+        "componentId": "tau_lot402_breaker_ct_clamp_kit",
+        "description": "Non-invasive parasitic L2 CT-clamp on 9600000 mW main bus plus SSR water-heater shim and appliance thermocouple probes",
+        "modalityRequired": "ELECTRICAL_SHIM_INSTRUMENTATION",
+        "materialClass": "L2_PARASITIC_CT_CLAMP_AND_SSR_SHIM",
+        "sourceRing": "L7_GPO_FALLBACK_PROCUREMENT",
+        "massMilligrams": 1850000,
+        "l7FallbackSku": "GPO-TAU-CT-CLAMP-SSR-SHIM-KIT",
+        "l7FallbackCostUsdCents": 12400
+      },
+      {
+        "componentId": "tau_porch_nfc_vouch_and_brass_fob_kit",
+        "description": "Porch NFC vouch slate (< 40 mm tap ceiling) and mechanical brass R0 sanctuary fobs for four-pathway neighborhood welcome",
+        "modalityRequired": "DECENTRALIZED_VOUCH_CEREMONY",
+        "materialClass": "PASSIVE_NFC_AND_BRASS_KEYWARE",
+        "sourceRing": "R0_R1_LOCAL_STOCK_OR_FAB",
+        "massMilligrams": 950000,
+        "l7FallbackSku": null,
+        "l7FallbackCostUsdCents": 0
+      },
+      {
+        "componentId": "tau_r0_assistive_and_companion_hearth_kit",
+        "description": "Permanent R0 wheelchair/Braille/300 cB earmuff allocation plus insulated hearth pet beds across up to 4 companion slots",
+        "modalityRequired": "UNCONDITIONAL_R0_SANCTUARY_SETUP",
+        "materialClass": "ASSISTIVE_HARDWARE_AND_FELT_LINEN",
+        "sourceRing": "R0_R1_LOCAL_STOCK_OR_FAB",
+        "massMilligrams": 18500000,
+        "l7FallbackSku": null,
+        "l7FallbackCostUsdCents": 0
+      }
+    ]
+  },
+  "layer5GovernancePolicy": {
+    "legalCarapace": "UUNAA_SECTION_6_AND_GPO_ASSISTIVE_TRUST",
+    "constitutionalBaselineLaw": "Law 3 (R0 / B_baseline): Every person arriving via Co-Founder, Mutual Vouch, Bedside/Kappa Equivalence, or Pathway 4 Crisis Walk-In receives unconditional 43200000000000 uJ/day sustenance, permanent R0 assistive gear, and 0 pet rent across up to 4 companion slots.",
+    "zeroOutboundMemberRoster": true,
+    "volatileAccessibilitySessionOnly": true,
+    "perimeterAcousticCeilingCb": 550,
+    "dependencyRatioDeltaBp": -1800,
+    "reputationalWealthCreditBp": 150,
+    "requiredVcId": 0,
+    "fiatGovernanceWeightMintedBp": 0
+  },
+  "layer4CustomizableWorkflow": {
+    "workflowId": "wf_tau_onboarding_vouch",
+    "intentUTurnCompliant": true,
+    "customizableSteps": [
+      {
+        "stepId": "STEP_1_CHECK_SHIM_OR_YIELD_L2_KIT",
+        "layerTraversal": "L4 -> L5 -> L6 -> L7 (Intent U-Turn)",
+        "action": "Inspect local R1-R3 tool stock for CT-clamp and NFC vouch hardware; yield upward once on Day-1 cache miss."
+      },
+      {
+        "stepId": "STEP_2_WIRE_ENVELOPING_MAIN_BUS_SHIMS",
+        "layerTraversal": "L4 -> L3 -> L2 -> L1",
+        "action": "Couple parasitic CT-clamps onto the 9600000 mW main bus so L4 enforces Priority-999 < 100 ms load-shedding protecting R0 medical equipment."
+      },
+      {
+        "stepId": "STEP_3_SENSORY_SAFE_FOUR_PATHWAY_VOUCH",
+        "layerTraversal": "L4 -> L5 -> L6 -> L1",
+        "action": "Execute 2-of-3 FROST NFC tap (<= 40 mm) and 3-of-5 Shamir handover (<= 60000 ms) or issue RAM-only AnonymousSanctuaryTicketV50."
+      },
+      {
+        "stepId": "STEP_4_EQUIP_R0_GEAR_AND_VOLATILE_RESET",
+        "layerTraversal": "L1 -> L2 -> L3 -> L4 -> L5",
+        "action": "Attach permanent R0AssistiveGearComponent and companion hearth slots while wiping volatile accessibility profile cleanly on session exit."
+      }
+    ]
+  },
+  "oasisSimulationProjection": {
+    "supportedFidelityModes": [
+      "MACRO_ABSTRACTED",
+      "MULTI_STAGE_SUBSET",
+      "FULL_STOICHIOMETRIC_HIL"
+    ],
+    "defaultFidelityMode": "MULTI_STAGE_SUBSET",
+    "designatorActionId": 18,
+    "voxelMaterialIds": [
+      12,
+      22
+    ],
+    "boundingBoxDecimeters": [
+      24,
+      16,
+      24
+    ],
+    "somaticCaloricCostKcal": 180,
+    "scrapsLegacyElectricUtilityBaseline": true,
+    "qualityFlagEnforced": 1
+  }
+}

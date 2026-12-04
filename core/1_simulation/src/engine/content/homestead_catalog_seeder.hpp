@@ -86,6 +86,15 @@ inline void SeedHomesteadCoreCatalog(ContentRegistry& reg) {
     reg.RegisterItem(ItemDef{600000ULL, "item.offline_media_archive", "Offline Peer-Signed Media & Manual Cartridge (256 KB)", 110u, 75u, 0u, MatterPhase::DISCRETE_SOLID});
     reg.RegisterItem(ItemDef{420000ULL, "item.substrate_cooling_adapter", "Machined Copper/Aluminum Thermal Substrate Cooling Adapter", 650u, 320u, 0u, MatterPhase::DISCRETE_SOLID});
     reg.RegisterItem(ItemDef{150000ULL, "item.clover_rye_cover_seed", "Crimson Clover & Winter Rye Living Cover Seed Mix", 250u, 310u, 0u, MatterPhase::GRANULAR_PARTICULATE});
+    reg.RegisterItem(ItemDef{0ULL, "item.tau_brass_sanctuary_fob", "Physical Brass Sanctuary Key & Tactile Fob", 85u, 30u, 0u, MatterPhase::DISCRETE_SOLID});
+    reg.RegisterItem(ItemDef{0ULL, "item.passive_nfc_tiffin_fob", "Passive NFC Hospitality & Tiffin Return Fob", 20u, 12u, 0u, MatterPhase::DISCRETE_SOLID});
+    reg.RegisterItem(ItemDef{0ULL, "item.l2_breaker_ct_clamp_9600w", "Split-Core 9.6 kW Breaker CT-Clamp & Load-Shed Relay", 420u, 280u, 0u, MatterPhase::DISCRETE_SOLID});
+    reg.RegisterItem(ItemDef{0ULL, "item.l2_appliance_thermocouple_probe", "Type-K Cold-Chain Freezer Thermocouple Probe", 180u, 110u, 0u, MatterPhase::DISCRETE_SOLID});
+    reg.RegisterItem(ItemDef{0ULL, "item.l2_water_heater_ssr_shim", "Zero-Crossing Water Heater Shedding SSR Shim", 310u, 190u, 0u, MatterPhase::DISCRETE_SOLID});
+    reg.RegisterItem(ItemDef{0ULL, "item.r0_assistive_wheelchair_open", "Open-Spec Folding All-Terrain Wheelchair (Permanent R0 Title)", 14500u, 95000u, 0u, MatterPhase::DISCRETE_SOLID});
+    reg.RegisterItem(ItemDef{0ULL, "item.r0_refreshable_braille_slate", "Tactile Refreshable Braille & Stylus Slate (Permanent R0 Title)", 540u, 480u, 0u, MatterPhase::DISCRETE_SOLID});
+    reg.RegisterItem(ItemDef{0ULL, "item.r0_sensory_earmuffs_300cb", "Passive 300 cB Acoustic Attenuation Earmuffs (Permanent R0 Title)", 290u, 620u, 0u, MatterPhase::DISCRETE_SOLID});
+    reg.RegisterItem(ItemDef{580000ULL, "item.companion_animal_nourishment_ration", "Wholesome Companion Animal Hearth Ration Pouch", 400u, 450u, 580u, MatterPhase::DISCRETE_SOLID});
 
     reg.RegisterHaulingTool(HaulingToolDef{"bucket", "15L Galvanized Homestead Bucket", 20000u, 15000u, 20000u, 9200u, HaulingToolClass::GRANULAR_BUCKET_OR_SACK, false});
     reg.RegisterHaulingTool(HaulingToolDef{"watering_can", "10L Galvanized Rose-Spout Watering Can", 11000u, 10000u, 0u, 9500u, HaulingToolClass::LIQUID_VESSEL, false});
@@ -276,6 +285,18 @@ inline void SeedHomesteadCoreCatalog(ContentRegistry& reg) {
     reg_arch("arch.corridor_vehicle", "Corridor Freight / Trail Vehicle",
              "A human-scale cargo e-trike, shuttle, or insulated trail wagon on the corridor.",
              0u, true, {"aff.load_unload_crate", "aff.roll_steer_manual", "aff.toggle_faraday_switch", "aff.take_creek_excursion"});
+    reg_arch("arch.tau_nfc_vouch_table", "Front Porch NFC & Braille Welcome Table",
+             "A sheltered porch table holding spare brass sanctuary keys, tactile Braille cards, and a short-range (<40 mm) peer vouch pad.",
+             43u, false, {"aff.offer_brass_key", "aff.vouch_neighbor"});
+    reg_arch("arch.main_breaker_panel_9600w", "Enveloping 9.6 MW/9.6 kW Main Breaker Panel & Sub-Buses",
+             "Main residential distribution box separating essential cold-chain circuits from sheddable loads.",
+             30u, false, {});
+    reg_arch("arch.chest_freezer_larder", "Insulated Essential Chest Freezer Larder",
+             "High-R chest freezer wired to an essential Priority-0 circuit to preserve cold staples across sheds.",
+             40u, false, {"aff.eat_nourished_meal"});
+    reg_arch("arch.companion_animal_hearth_bed", "Warm Cedar & Wool Companion Hearth Bed",
+             "A washable wool cushion near the hearth reserved unconditionally for domesticated dogs and cats.",
+             48u, true, {"aff.pet_somatic_calm", "aff.feed_ration"});
 
     reg.RegisterThoughtRule(ThoughtRuleDef{"thought.day1_clean_backyard_horizon", "introspection", "introspection",
         "Clean morning air over open backyard grass — ready to mill our first cedar raised bed whenever we choose.", 4000, 10000, 150, 900u});

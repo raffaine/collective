@@ -1,0 +1,30 @@
+{
+  "scenario_id": "scenario_tau",
+  "title": "Scenario Tau Legacy Utility Grid Fragility & Social Isolation / Crisis Shelter Fog Priors",
+  "quality_flag": 1,
+  "manifest_version": 1,
+  "domains": [
+    {
+      "domain_id": 1,
+      "label": "legacy_grid_brownout_breaker_overload_and_shim_dropout",
+      "base_hazard_rate_bp": 3000,
+      "irreducible_floor_bp": 120,
+      "max_sovereign_relief_bp": 2880,
+      "variance_bp": 850,
+      "fog_pull_threshold_bp": 3500,
+      "sovereign_threshold_bp": 7500,
+      "enabled": 1
+    },
+    {
+      "domain_id": 7,
+      "label": "legacy_social_isolation_eviction_and_medicalized_access_friction",
+      "base_hazard_rate_bp": 3400,
+      "irreducible_floor_bp": 100,
+      "max_sovereign_relief_bp": 3300,
+      "variance_bp": 900,
+      "fog_pull_threshold_bp": 3500,
+      "sovereign_threshold_bp": 7500,
+      "enabled": 1
+    }
+  ]
+}

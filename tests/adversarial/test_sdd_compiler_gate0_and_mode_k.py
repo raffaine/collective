@@ -309,9 +309,55 @@ class TestSddCompilerGate0AndModeK(unittest.TestCase):
             root = ET.fromstring(wp.read_text(encoding="utf-8"))
             self.assertTrue(any(el.tag.endswith("process") for el in root.iter()))
 
+        # Wave A2 Tau web UI & SDD asset verification
+        for web_rel in (
+            "core/1_simulation/src/web/components/col_onboarding_slate.js",
+            "core/1_simulation/src/web/components/tau_inner_eye.js",
+            "core/1_simulation/src/web/companion/onboarding.html",
+        ):
+            self.assertTrue((ROOT / web_rel).is_file(), f"Missing Wave A2 web file {web_rel}")
+
+        fog_tau = ROOT / "core/1_simulation/data/fog/fog_manifest_tau.json"
+        self.assertTrue(fog_tau.is_file())
+        fog_tau_doc = json.loads(fog_tau.read_text(encoding="utf-8"))
+        self.assertEqual(fog_tau_doc.get("quality_flag"), 1)
+        self.assertEqual(len(fog_tau_doc.get("domains", [])), 2)
+
+        shacl_tau = ROOT / "core/6_intent/shacl/shacl_tau_genesis.jsonld"
+        self.assertTrue(shacl_tau.is_file())
+        shacl_tau_doc = json.loads(shacl_tau.read_text(encoding="utf-8"))
+        self.assertIsNone(shacl_tau_doc.get("@context", {}).get("@vocab", "__MISSING__"))
+        self.assertIs(shacl_tau_doc.get("sh:closed"), True)
+
+        bp_tau = ROOT / "core/6_intent/blueprints/bp_tau_lot402_hearth.jsonld"
+        self.assertTrue(bp_tau.is_file())
+        bp_tau_text = bp_tau.read_text(encoding="utf-8")
+        self.assertIn("realWorldEngineeringSpec", bp_tau_text)
+        self.assertIn("oasisSimulationProjection", bp_tau_text)
+
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("sdd_compiler", str(SDD_COMPILER))
+        self.assertIsNotNone(spec)
+        self.assertIsNotNone(spec.loader)
+        sdd_mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(sdd_mod)
+
+        for wf_tau_name in (
+            "wf_tau_onboarding_vouch.bpmn",
+            "wf_tau_breaker_load_shed.bpmn",
+            "wf_tau_sanctuary_ticket.bpmn",
+            "wf_tau_node_sunset.bpmn",
+        ):
+            wf_tau_path = ROOT / "core/4_orchestrator/workflows" / wf_tau_name
+            self.assertTrue(wf_tau_path.is_file(), f"Missing Tau BPMN {wf_tau_name}")
+            wf_tau_text = wf_tau_path.read_text(encoding="utf-8")
+            self.assertIn("<bpmn:process", wf_tau_text)
+            for tok in sdd_mod.FORBIDDEN_FIAT_TOKENS:
+                self.assertNotIn(tok, wf_tau_text)
+
         ont_dir = ROOT / "core/6_intent/ontologies"
         ont_files = sorted(ont_dir.glob("*.jsonld"))
-        self.assertEqual(len(ont_files), 10)
+        self.assertEqual(len(ont_files), 11)
 
         def assert_no_floats(obj, src_name):
             if isinstance(obj, float):

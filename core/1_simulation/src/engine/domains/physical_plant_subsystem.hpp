@@ -24,6 +24,7 @@
 #endif
 
 #include "engine/app/oasis_app_types.hpp"
+#include "engine/domains/electrical_circuit_solver.hpp"
 #include "engine/domains/hydronic_thermal_network.hpp"
 #include "engine/l2_sim/sim_l2_fabric.hpp"
 #include "engine/sitl/sitl_observation_subsystem.hpp"
@@ -113,6 +114,39 @@ public:
             0x7003ULL, 0x7001ULL, 0x7002ULL, 12, 2, 6, 14, 2, 4, true, 9'400u, 120u
         );
         (void)hydronic_network_.RegisterStorageBay(0x7004ULL, 0ULL, 512u, 1u);
+
+        electrical_circuit_solver_.Reset();
+        (void)electrical_circuit_solver_.AddPanel(
+            0x8100ULL,
+            domains::kDefaultResidentialMaxBusMw,
+            domains::kDefaultBusVoltageMv,
+            0x01ULL
+        );
+        (void)electrical_circuit_solver_.AddSubCircuit(
+            0x8101ULL,
+            0x8100ULL,
+            4'800'000LL,
+            domains::CircuitPriorityClass::ESSENTIAL_MEDICAL_COLD_CHAIN,
+            oasis::uhai::QualityFlags::QUALITY_HARDWARE_ROOT,
+            0ULL,
+            0ULL
+        );
+        (void)electrical_circuit_solver_.AddSubCircuit(
+            0x8102ULL,
+            0x8100ULL,
+            4'800'000LL,
+            domains::CircuitPriorityClass::SHEDDABLE_APPLIANCE,
+            oasis::uhai::QualityFlags::QUALITY_SCAVENGED_L7_SHIM,
+            0ULL,
+            0ULL
+        );
+        (void)electrical_circuit_solver_.AddLoad(
+            0x8201ULL, 0x8101ULL, 180'000LL, 420'000LL, 0u, true, true, true
+        );
+        (void)electrical_circuit_solver_.AddLoad(
+            0x8202ULL, 0x8102ULL, thermal_compute_plant_.rack_power_mw, 0LL, 0u, false, false, true
+        );
+
         current_day_hour_ = 12u;
         fog_engine_.Initialize();
     }
@@ -543,6 +577,11 @@ public:
         hydronic_network_.Step(sim_dt_ms, current_day_hour_);
         hydronic_network_.SyncToSimL2(sim_l2_fabric_, sim_l2_step_tick_, sim_l2_time_ms_);
 
+        (void)electrical_circuit_solver_.SetLoadRunning(0x8202ULL, true, 0u);
+        const uint32_t grid_shock_bp = fog_engine_.DomainState(world::LegacyFogDomain::ENERGY_GRID).des_shock_delta_bp;
+        electrical_circuit_solver_.Step(sim_dt_ms, sim_l2_time_ms_, 0x7A0C12C017ULL, grid_shock_bp);
+        electrical_circuit_solver_.SyncToSimL2(sim_l2_fabric_, sim_l2_time_ms_);
+
         // Mirror current physical readings into Simulated L2 fabric and step Legacy Stochastic Fog
         (void)sim_l2_fabric_.UpdateSensorReading(
             0x1001ULL,
@@ -784,6 +823,9 @@ public:
     [[nodiscard]] ScenarioZeroRackState& MutableScenarioZeroRack() noexcept { return thermal_compute_plant_; }
     [[nodiscard]] domains::HydronicThermalNetwork& MutableHydronicNetwork() noexcept { return hydronic_network_; }
     [[nodiscard]] const domains::HydronicThermalNetwork& HydronicNetwork() const noexcept { return hydronic_network_; }
+    [[nodiscard]] domains::ElectricalCircuitSolver& MutableCircuitSolver() noexcept { return electrical_circuit_solver_; }
+    [[nodiscard]] const domains::ElectricalCircuitSolver& CircuitSolver() const noexcept { return electrical_circuit_solver_; }
+    [[nodiscard]] bool AnyElectricalBreakerTripped() const noexcept { return electrical_circuit_solver_.AnyBreakerTripped(); }
     void SetDayHourHint(uint8_t hour) noexcept { current_day_hour_ = hour; }
     [[nodiscard]] l2_sim::SimL2Fabric& MutableSimL2() noexcept { return sim_l2_fabric_; }
     [[nodiscard]] const l2_sim::SimL2Fabric& SimL2() const noexcept { return sim_l2_fabric_; }
@@ -838,6 +880,7 @@ private:
     oasis::core::federation::FederationConsolidationResult       federation_consolidation_{};
     VirtualPinBus                                                pin_bus_{};
     domains::HydronicThermalNetwork                              hydronic_network_{};
+    domains::ElectricalCircuitSolver                             electrical_circuit_solver_{};
     l2_sim::SimL2Fabric                                          sim_l2_fabric_{};
     world::LegacyStochasticFogEngine                             fog_engine_{};
     std::unique_ptr<oasis::core::electrical::ElectricalSorSolver> electrical_solver_{};

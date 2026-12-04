@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Collective — Scenario Tau Onboarding &amp; Accessibility Slate</title>
+  <link rel="stylesheet" href="../css/oasis.css?v=v9_1_seam">
+  <link rel="stylesheet" href="../css/eink-1bit.css?v=v9_1_seam">
+</head>
+<body class="l6-standalone-body">
+  <main class="l6-standalone-shell" aria-label="Scenario Tau Onboarding Slate Standalone App">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+      <a href="/companion/index.html" style="font-weight:700;min-height:44px;display:inline-flex;align-items:center;">&larr; Full L6 Companion Hub</a>
+      <col-accessibility-bar></col-accessibility-bar>
+    </div>
+    <col-onboarding-slate id="standalone-onboarding-slate" gateway-url="http://127.0.0.1:8090" auto-load="true"></col-onboarding-slate>
+    <div style="margin-top:12px;">
+      <tau-inner-eye id="standalone-tau-inner-eye" gateway-url="http://127.0.0.1:8090" auto-load="true"></tau-inner-eye>
+    </div>
+  </main>
+
+  <script src="../components/oasis_qudt_si_localizer.js?v=v9_1_seam"></script>
+  <script src="../components/col_accessibility_bar.js?v=v9_1_seam"></script>
+  <script src="../components/col_nutrition_label.js?v=v9_1_seam"></script>
+  <script src="../components/col_readback_card.js?v=v9_1_seam"></script>
+  <script src="../components/col_shacl_form.js?v=v9_1_seam"></script>
+  <script src="../components/col_ontology_lens.js?v=v9_1_seam"></script>
+  <script src="../components/col_onboarding_slate.js?v=v9_1_seam"></script>
+  <script src="../components/tau_inner_eye.js?v=v9_1_seam"></script>
+</body>
+</html>

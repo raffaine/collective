@@ -17,6 +17,7 @@ fi
 # 2. Enforce zero IEEE-754 float/double across hardened Sovereign Stack, L2-L5 daemon & UHAI sources
 for hdr in \
     "core/1_simulation/src/uhai/uhai_ring_buffer.hpp" \
+    "core/1_simulation/src/engine/domains/electrical_circuit_solver.hpp" \
     "src/daemons/col-gatewayd/gateway_server.hpp" \
     "src/daemons/col-commonsd/commons_engine.hpp" \
     "src/daemons/col-swarmd/swarm_engine.hpp" \
@@ -169,7 +170,26 @@ if ! grep -q "SCAVENGED_L7_BLIND_HARDBLOCK" "${REPO_ROOT}/core/1_simulation/src/
     echo "ERROR: Missing YieldReason::SCAVENGED_L7_BLIND_HARDBLOCK in uhai_ring_buffer.hpp!" >&2
     FAIL=1
 fi
+if ! grep -q "sizeof(ElectricalPanelNode) == 96u" "${REPO_ROOT}/core/1_simulation/src/engine/domains/electrical_circuit_solver.hpp" || \
+   ! grep -q "sizeof(SubCircuitBranch) == 72u" "${REPO_ROOT}/core/1_simulation/src/engine/domains/electrical_circuit_solver.hpp" || \
+   ! grep -q "sizeof(ElectricalApplianceLoad) == 48u" "${REPO_ROOT}/core/1_simulation/src/engine/domains/electrical_circuit_solver.hpp"; then
+    echo "ERROR: Electrical circuit solver POD sizeof invariants failed!" >&2
+    FAIL=1
+fi
+if ! grep -q "sizeof(EnvelopingSensorStateV50) == 40u" "${REPO_ROOT}/src/daemons/col-storaged/storaged_engine.hpp" || \
+   ! grep -q "sizeof(TauFitnessEvaluationResultV50) == 32u" "${REPO_ROOT}/src/daemons/col-execd/execd_self_host.hpp" || \
+   ! grep -q "sizeof(TauOnboardingAndVouchRecordV50) == 72u" "${REPO_ROOT}/src/daemons/col-kmsd/kms_assimilation.hpp" || \
+   ! grep -q "sizeof(AnonymousSanctuaryTicketV50) == 80u" "${REPO_ROOT}/src/daemons/col-kmsd/kms_assimilation.hpp" || \
+   ! grep -q "sizeof(AccessibilityAndSensoryProfileV50) == 32u" "${REPO_ROOT}/src/daemons/col-kmsd/kms_assimilation.hpp" || \
+   ! grep -q "sizeof(CompanionAnimalProtectionBoundV50) == 32u" "${REPO_ROOT}/src/daemons/col-kmsd/kms_assimilation.hpp" || \
+   ! grep -q "sizeof(R0StatutoryAndFiatBoundaryProofV50) == 48u" "${REPO_ROOT}/src/daemons/col-kmsd/kms_assimilation.hpp" || \
+   ! grep -q "sizeof(InnerEyeAssetProjectionDescriptorV50) == 56u" "${REPO_ROOT}/src/daemons/col-commonsd/commons_engine.hpp" || \
+   ! grep -q "sizeof(TauDefensiveCarapaceAuditV50) == 48u" "${REPO_ROOT}/src/daemons/col-adversaryd/adversary_engine.hpp"; then
+    echo "ERROR: Wave A2 Sovereign Stack POD sizeof invariants failed!" >&2
+    FAIL=1
+fi
 for hdr_nomap in \
+    "core/1_simulation/src/engine/domains/electrical_circuit_solver.hpp" \
     "src/daemons/col-telemetryd/airgap_filter.hpp" \
     "src/daemons/col-execd/execd_self_host.hpp" \
     "src/daemons/col-storaged/storaged_engine.hpp" \
@@ -204,6 +224,7 @@ for hdr in \
     "core/1_simulation/src/engine/l2_sim/sim_l2_fabric.hpp" \
     "core/1_simulation/src/engine/world/legacy_stochastic_fog.hpp" \
     "core/1_simulation/src/engine/domains/hydronic_thermal_network.hpp" \
+    "core/1_simulation/src/engine/domains/electrical_circuit_solver.hpp" \
     "src/daemons/col-telemetryd/airgap_filter.hpp" \
     "src/daemons/col-storaged/storaged_engine.hpp" \
     "src/daemons/col-commonsd/commons_engine.hpp" \
@@ -279,6 +300,7 @@ fwd_tokens = (
     "AgentDrivesComponent", "StrangeMoodState", "hunger_bp",
     "mood_bp", "heart_rate_bpm", "biological_feel", "steward_drives_",
     "HealthCoreV1", "HealthNutritionV2Delta", "SoilBiologyRegisters",
+    "PersonalSynthesisAnchorL1b",
 )
 errs = []
 for p in sorted((root / "core/1_simulation/src/engine").rglob("*.hpp")):

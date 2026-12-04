@@ -3107,4 +3107,53 @@ private:
     std::map<std::string, OntologyLifecycleRecordV50> lifecycle_by_domain_{};
 };
 
+// ============================================================================
+// Wave A Round 2 (SS9-W2-003): Read-Only 56 B InnerEyeAssetProjectionDescriptorV50
+// Strictly read-only L6 qualitative projection (0 L3-L5 write-back, 0 % bars).
+// ============================================================================
+
+struct alignas(8) InnerEyeAssetProjectionDescriptorV50 {
+    uint64_t projection_uid{0ULL};
+    uint64_t active_dialect_hash{0ULL};
+    uint64_t fog_cue_digest_u64{0ULL};
+    uint32_t asset_count{0u};
+    uint32_t qualitative_cue_code{0u};
+    uint16_t dialect_register_code{1u};
+    uint8_t  read_only_enforced{1u};
+    uint8_t  zero_l3_l5_writeback{1u};
+    uint8_t  zero_percent_bars{1u};
+    uint8_t  fog_cue_active{0u};
+    uint8_t  ram_volatile_only{1u};
+    [[maybe_unused]] uint8_t pad_[17]{
+        0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u
+    };
+};
+static_assert(sizeof(InnerEyeAssetProjectionDescriptorV50) == 56u,
+              "InnerEyeAssetProjectionDescriptorV50 must be exactly 56 bytes.");
+static_assert(alignof(InnerEyeAssetProjectionDescriptorV50) == 8u);
+static_assert(std::is_trivially_copyable_v<InnerEyeAssetProjectionDescriptorV50>);
+
+[[nodiscard]] inline InnerEyeAssetProjectionDescriptorV50 BuildReadOnlyInnerEyeProjection(
+    uint64_t projection_uid,
+    uint64_t dialect_hash,
+    uint32_t asset_count,
+    uint32_t qualitative_cue_code,
+    uint16_t dialect_register_code,
+    bool     fog_cue_active
+) noexcept {
+    InnerEyeAssetProjectionDescriptorV50 out{};
+    out.projection_uid        = projection_uid;
+    out.active_dialect_hash   = dialect_hash;
+    out.fog_cue_digest_u64    = fog_cue_active ? (dialect_hash ^ 0x464F4721ULL) : 0ULL;
+    out.asset_count           = asset_count;
+    out.qualitative_cue_code  = qualitative_cue_code;
+    out.dialect_register_code = dialect_register_code;
+    out.read_only_enforced    = 1u;
+    out.zero_l3_l5_writeback  = 1u;
+    out.zero_percent_bars     = 1u;
+    out.fog_cue_active        = fog_cue_active ? 1u : 0u;
+    out.ram_volatile_only     = 1u;
+    return out;
+}
+
 } // namespace oasis::commons
