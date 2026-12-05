@@ -117,6 +117,47 @@ flowchart TD
 </bpmn:definitions>
 ```
 
+### 3.4 Montagem 4: `SovereignMigrationAndCulturalCrossingMontageV50` (Âncora `Tau` + Avenida Jurídica `Épsilon` para Circular pela Terra + Cruzamento Material de Línguas, Culturas e Etnias `Lambda`/`Capa`/`Pi`)
+
+```mermaid
+flowchart TD
+    TauAnchor["Âncora Cenário Tau (SovereignMigrationAndSanctuaryAnchorIntent)\nPiso B_baseline 10.000 bp Cego a Status Migratório | Drive de Bolso R0 (0 Exposição Pública)\nSoberania Não-Custodial de Remessas & Reserva Passe-Livre em R0"]
+    EpsilonLegal["Avenida Jurídica Cenário Épsilon (CrossBorderCooperativeMobilityAndVisaCarapaceIntent)\nPatrocínio Intercooperativo (Brasil Lei 13.445/2017 & CONARE | Canadá/Quebec IMP-CSQ-PEQ | EUA/UE)\n0 Servidão Patronal de Visto | GPO Apoio Jurídico DPU & Tradução Juramentada | Escudo VLAN 40"]
+    LambdaCulture["Cruzamento Cultural Material Cenário Lambda (TransCulturalAndLinguisticCrossingIntent)\nVitalidade da Língua Materna | Música Jukebox/Sarau, Teatro & Futebol-Arte Sem Assimilação"]
+    KappaCraft["Imersão Linguística & Fim do Apagamento de Saberes Cenário Capa\nTroca Recíproca de Línguas na Bancada & Almanac (0 Erros Públicos) + Banca Rápida 3-de-3"]
+    PiWeave["Morfogênese Transfronteiriça Cenário Pi (PolycentricTransBorderMobilityTreatyIntent)\nTratados Nós-Irmãos Origem <-> Destino | Agora Multilíngue por Ontologia | Enxame de Boas-Vindas"]
+
+    TauAnchor --> EpsilonLegal
+    TauAnchor --> LambdaCulture
+    TauAnchor --> KappaCraft
+    TauAnchor --> PiWeave
+    EpsilonLegal --> PiWeave
+```
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/2010/0524/MODEL"
+                  xmlns:col="https://w3id.org/collective/v1/bpmn#"
+                  id="Definitions_TauEpsilonLambdaKappaPiMigration_v33_BR"
+                  targetNamespace="https://w3id.org/collective/v1/epsilon/bpmn">
+  <bpmn:process id="TauEpsilonLambdaKappaPiMigrationProcess" name="Montagem 4: Âncora de Migração Soberana, Avenida Jurídica Cooperativa &amp; Cruzamento Material Transcultural" isExecutable="true" col:zeroFloatVerified="true">
+    <bpmn:extensionElements>
+      <col:invariants floatAllowed="false" baselineCoverageBp="10000" immigrationStatusBlindBaselineVerified="true" immigrationStatusPublicGraphExposureCount="0" visaSponsorEmployerCoercionBanned="true" nodeCommonsLegalLiabilityShielded="true" statutoryMinimumWageAndUnionFloorCompliant="true" forcedCulturalAssimilationBanned="true" migrantSkillErasureBlocked="true" multilingualOntologyDialectBridgeVerified="true" />
+    </bpmn:extensionElements>
+    <bpmn:startEvent id="Start_MigrationArrivalOrRelocation" name="Receber SovereignMigrationAndSanctuaryAnchorIntent no Nó de Origem ou Destino" />
+    <bpmn:serviceTask id="Task_Tau_AnchorBaselineAndR0Vault" name="Cenário Tau: Garantir B_baseline 10.000 bp Cego a Status &amp; Selar Documentos Civis/Vistos no Drive de Bolso R0 (0 Exposição Pública)" col:daemon="col-commonsd" />
+    <bpmn:serviceTask id="Task_Epsilon_CrossBorderLegalCarapace" name="Carapaça VLAN 40 Cenário Épsilon: Coordenar Patrocínio Intercooperativo de Visto/Residência, Apoio Jurídico DPU &amp; Piso Salarial Direto em R0 Tau (0 Servidão)" col:daemon="col-execd" />
+    <bpmn:serviceTask id="Task_LambdaKappaPi_MaterialCulturalCrossing" name="Lambda + Capa + Pi: Ativar Enxame de Boas-Vindas, Cruzamento Cultural de Língua Materna, Imersão na Bancada, Banca Anti-Apagamento &amp; Agora Multilíngue" col:daemon="col-execd" />
+    <bpmn:endEvent id="End_MigrantRootedSovereign" name="Recém-Chegado Enraizado com Igualdade Cívica Plena (B=1), Mobilidade Legal, Zero Servidão &amp; Base Cultural Viva" />
+
+    <bpmn:sequenceFlow id="mg1" sourceRef="Start_MigrationArrivalOrRelocation" targetRef="Task_Tau_AnchorBaselineAndR0Vault" />
+    <bpmn:sequenceFlow id="mg2" sourceRef="Task_Tau_AnchorBaselineAndR0Vault" targetRef="Task_Epsilon_CrossBorderLegalCarapace" />
+    <bpmn:sequenceFlow id="mg3" sourceRef="Task_Epsilon_CrossBorderLegalCarapace" targetRef="Task_LambdaKappaPi_MaterialCulturalCrossing" />
+    <bpmn:sequenceFlow id="mg4" sourceRef="Task_LambdaKappaPi_MaterialCulturalCrossing" targetRef="End_MigrantRootedSovereign" />
+  </bpmn:process>
+</bpmn:definitions>
+```
+
 ---
 
 ## 4. Fluxo BPMN do Ciclo de Vida Autopoiético do Nó (`NodeGenesisIntent` $\to$ `NodeEvolutionIntent` $\to$ `NodeDecommissionIntent`)

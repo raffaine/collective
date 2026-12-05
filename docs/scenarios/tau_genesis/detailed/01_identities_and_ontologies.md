@@ -335,6 +335,51 @@ stateDiagram-v2
           "sh:message": "Right-to-Destroy Invariant: Every steward holds the unilateral cryptographic and physical ability to destroy their own R0 medical or personal data."
         }
       ]
+    },
+    {
+      "@id": "tau:SovereignMigrationAndSanctuaryAnchorShape",
+      "@type": "sh:NodeShape",
+      "sh:targetClass": "tau:SovereignMigrationAndSanctuaryAnchorIntent",
+      "sh:property": [
+        {
+          "sh:path": "tau:baselineCoverageBp",
+          "sh:hasValue": 10000,
+          "sh:message": "Migrants, newcomers, and refugees receive the identical 10,000 bp (100%) unconditional B_baseline survival floor regardless of citizenship or legal status."
+        },
+        {
+          "sh:path": "tau:immigrationStatusBlindBaselineVerified",
+          "sh:hasValue": true,
+          "sh:message": "Internal civic equality (B = 1) and survival access MUST be 100% blind to passport, visa, or immigration paperwork."
+        },
+        {
+          "sh:path": "tau:immigrationStatusPublicGraphExposureCount",
+          "sh:hasValue": 0,
+          "sh:message": "Passports, visas, CRNM/RNM, CSQ, EAD, and asylum filings MUST remain strictly inside the person's local-first R0 pocket drive (R0MigrationAndIdentityPortabilityVaultV50) with 0 commons or VLAN 40 exposure."
+        },
+        {
+          "sh:path": "tau:portableOriginToDestinationRelocationVerified",
+          "sh:hasValue": true,
+          "sh:message": "R0 pocket-drive keys, Shamir recovery shares, Inner Eye graph, Almanac trails, and unlinkable BBS+ craft proofs travel seamlessly between origin and destination nodes."
+        },
+        {
+          "sh:path": "tau:visaSponsorEmployerCoercionBanned",
+          "sh:hasValue": true,
+          "sh:message": "Cross-border legal mobility via Scenario Epsilon MUST NEVER tie residency to employer servitude or extract governance power."
+        },
+        {
+          "sh:path": "tau:forcedCulturalAssimilationBanned",
+          "sh:hasValue": true,
+          "sh:message": "Material crossing of languages, cultures, and ethnic groups across Lambda, Kappa, and Pi (SovereignMigrationAndCulturalCrossingMontageV50) protects mother tongues and heritage on equal footing."
+        },
+        {
+          "sh:path": "tau:layer7FreePassPersonalBufferEnabled",
+          "sh:hasValue": true
+        },
+        {
+          "sh:path": "tau:r0PersonalFiatCustodyByCollectiveForbidden",
+          "sh:hasValue": true
+        }
+      ]
     }
   ]
 }

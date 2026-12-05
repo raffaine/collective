@@ -248,3 +248,36 @@ Strictly inside the steward's private $R_0$ enclave (`r0:local_only`, `r0Persona
 >   * **State ($S_k(t) = 9{,}100\,\mathrm{bp}$):** Updated via `PLANNED_ACTUATION_EVENT` (morning trail walk with companion dog + `Scenario Gamma` hearth breakfast) or `UNPLANNED_LIFE_SHOCK_EVENT` (unexpected disruptions).
 >   * **Material Fidelity ($F_k(t) = 9{,}750\,\mathrm{bp}$, grounded `4.0 hours` ago):** Managed by each domain scenario's reassessment curve (some structural/craft assets barely drop in fidelity over months, while metabolic/clinical assets fade into translucent fog `[FOG!]` when unmeasured).
 > * **Absolute $R_0$ Privacy:** `0` bytes of this 5-pillar projection ever leave your personal $R_0$ device (`r0PersonalLifeModelPublicExposureCount == 0`).
+
+---
+
+## 6. Intent 6: `SovereignMigrationAndSanctuaryAnchorIntent` (`SovereignMigrationAndCulturalCrossingMontageV50` — Anchoring Global Mobility & Trans-Cultural Crossing)
+
+Anchors an immigrant, cross-border steward, or refugee relocating between nodes (e.g., São Paulo/Salvador $\leftrightarrow$ Montreal, or Venezuela/Haiti/Bolivia $\to$ Brazil) on an immigration-status-blind $10{,}000\,\mathrm{bp}$ $B_{\mathrm{baseline}}$ floor while keeping all civil/visa documents strictly inside `R0MigrationAndIdentityPortabilityVaultV50` and coordinating **`Scenario Epsilon`** (legal cooperative visa/regularization carapace) and **`Scenario Lambda` / `Kappa` / `Pi`** (material crossing of languages, crafts, and ethnic traditions):
+
+```json
+{
+  "@context": [
+    "https://w3id.org/collective/v1/",
+    "https://w3id.org/collective/v1/genesis#"
+  ],
+  "@id": "urn:cid:sha256:6f7a8192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d56",
+  "@type": [
+    "tau:SovereignMigrationAndSanctuaryAnchorIntent",
+    "tau:R0MigrationAndIdentityPortabilityVaultV50",
+    "tau:SovereignMigrationAndCulturalCrossingMontageV50"
+  ],
+  "tau:baselineCoverageBp": 10000,
+  "tau:initialReputationBp": 0,
+  "tau:immigrationStatusBlindBaselineVerified": true,
+  "tau:immigrationStatusPublicGraphExposureCount": 0,
+  "tau:portableOriginToDestinationRelocationVerified": true,
+  "tau:visaSponsorEmployerCoercionBanned": true,
+  "tau:forcedCulturalAssimilationBanned": true,
+  "tau:layer7FreePassPersonalBufferEnabled": true,
+  "tau:r0PersonalFiatCustodyByCollectiveForbidden": true,
+  "tau:collectiveFiduciaryLiabilityZero": true,
+  "tau:rightToDestroyPersonalDataGuaranteed": true,
+  "col:hlcTimestampMs": 1804700000000
+}
+```
