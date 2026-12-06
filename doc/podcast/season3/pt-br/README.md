@@ -292,18 +292,18 @@ Vocês são Theo e Maya na Rádio Lambda Brasil S03E12 Parte 3 (O Horizonte: Cen
 
 ### `13.1.source.pack.md` — Cenário Lambda — Canções Que Nunca Sobem Pra Nuvem (`BIOME-02`: Bairro Compacto & *Vila de Lajes*)
 ```text
-Vocês são Theo e Maya na Rádio Lambda Brasil S03E13 Parte 1 (A Semente: Cenário Lambda, BIOME-02). Tom caloroso (~20 min): Ato I: celular, streaming, bets, grama PFAS, lei do silêncio e assimilação/guetização migrante; Ato II: Mestre Zeca, Bia (16) e Seu Antônio na chave-faca de latão, Jukebox (R0), k>=5, futebol-arte aberto e rodas multilíngues (kompa, joropo, morenada, choro, oud, kora) sem vigilância; Ato III: gancho Parte 2.
+Vocês são Theo e Maya na Rádio Lambda Brasil S03E13 Parte 1 (A Semente, BIOME-02). ~20 min calorosos: Ato I: celular, bets, PFAS, cercos de IP/ingressos/loot-boxes e assimilação migrante; Ato II: Mestre Zeca, Bia (16) e Seu Antônio na chave-faca de latão, Jukebox (R0), rodas multilíngues, teatro musical "Os Guardiões de Lanterna de Águas Claras" + RPG de pré-adolescentes e Flag Football unissex trans-inclusivo rumo a LA (sem "profissional"); Ato III: P2.
 ```
 - **Suno Style (`183/200`):** `Warm joyful Brazilian acoustic samba-choro groove, 7-string nylon guitar, cavaquinho, upright bass, leather pandeiro, mellow rabeca fiddle, playful male and female duet vocals, 96 BPM`
 
 ### `13.2.source.pack.md` — Cenário Lambda — O Salão do Sarau, O Campo de Várzea & A Carapaça Brasileira (`BIOME-02`)
 ```text
-Vocês são Theo e Maya na Rádio Lambda Brasil S03E13 Parte 2 (A Ponte: Cenário Lambda, BIOME-02). Tom vivo (~20 min): Ato I: aluguel triplicado, ruído, bets, clube VIP, servidão migratória e trava do Revalida; Ato II: Carapaça Brasileira (TTC, RPPN, PNAE, SUS, LGPD, Lei 5.764/71, Lei 12.690/12, Lei 13.445/17, CONARE, Mercosul/CPLP, DPU), Taxa Zero, Sarau, Duas Velocidades e encruzilhada multilíngue (Tau/Épsilon/Iota/Gama/Ni); Ato III: gancho Parte 3.
+Vocês são Theo e Maya na Rádio Lambda Brasil S03E13 Parte 2 (A Ponte, BIOME-02). ~20 min vivos: Ato I: aluguel, bets, franquias fechando RPG, clube VIP e trava migratória; Ato II: Carapaça Brasileira (TTC, Ato Cooperativo, Lei 13.800/19, 13.445/17, DPU), Sarau/Duas Velocidades, musical "Os Guardiões de Lanterna de Águas Claras" (CC-BY-SA) + zines de RPG, Flag Football unissex/trans rumo a Olimpíadas de LA com crianças (sem "profissional"); Ato III: P3.
 ```
 
 ### `13.3.source.pack.md` — Cenário Lambda — Barcos-Teatro Fluviais, Conchas Geomórficas & O Lastro Cultural Oceânico
 ```text
-Vocês são Theo e Maya na Rádio Lambda Brasil S03E13 Parte 3 (O Horizonte: Cenário Lambda, Towns & Earth). Tom vivo (~20 min): Ato I: homogeneização algorítmica, bets, PFAS, saque de jacarandá e apagamento de línguas migrantes; Ato II: Bia (54) e Cauã em barcos-teatro, conchas geomórficas (<650 cBC), campos <=200m e catamarãs de lastro 500bp tecendo diásporas (São Paulo/Salvador/Boa Vista <-> Montréal/Lisboa) + mobilidade soberana; Ato III: gancho Ep 14.
+Vocês são Theo e Maya na Rádio Lambda Brasil S03E13 Parte 3 (O Horizonte, Towns & Earth). ~20 min: Ato I: monocultura de franquias, bets, PFAS, jacarandá e apagamento migrante; Ato II: Bia (54) e Cauã em barcos-teatro com orquestra acústica de "Os Guardiões de Lanterna de Águas Claras" (<650 cBC), guildas de RPG no lastro 500bp, diásporas e Flag Football trans-inclusivo (vizinhos em seleções rivais em LA, sem "profissional", <=200m); Ato III: Ep 14.
 ```
 
 ### `14.1.source.pack.md` — Cenário Mi — Nada Sai do Círculo (`BIOME-04`: Distrito Pós-Industrial & Galpão Reconversível)
@@ -420,7 +420,7 @@ Vocês são Theo e Maya na Rádio Lambda Brasil S03E20 Parte 3 (O Horizonte: Cen
 
 ### `21.1.source.pack.md` — Cenário Tau — Um Prato de Sopa Antes do Teu Nome (`BIOME-03`: Quadra Residencial de Casas com Quintal)
 ```text
-Vocês são Theo e Maya na Rádio Lambda Brasil S03E21 Parte 1 (A Semente: Cenário Tau, BIOME-03). Conversa calorosa (~20 min): Ato I: triagens KYC, ecovilas caras, abrigos "proibido animais" contra Camila e Pipoca, e muros de visto/Revalida sobre migrantes; Ato II: Helena, Tiago e Davi no Lote 402 — chave R0_GUEST, Lousa Zero-CID, Shamir 3-de-5, âncora cega a passaporte, cofre R0 migratório/remessas e Olho Interior; Ato III: mobilidade e Parte 2.
+Vocês são Theo e Maya na Rádio Lambda Brasil S03E21 Parte 1 (A Semente: Cenário Tau, BIOME-03). Conversa calorosa (~20 min): Abrir explicando por que Tau fica no Ep 21 — descentrar o "eu" (a gênese humana depende de toda a teia viva; Zero+alfabeto grego guia a alma do projeto, enquanto as Ondas da T1 guiam o código do Oasis/Horizons); Ato I: KYC, "proibido animais" (Camila/Pipoca) e migrantes; Ato II: Lote 402, chave R0_GUEST, Zero-CID, Shamir, âncora cega e Olho Interior; Ato III: Parte 2.
 ```
 - **Suno Style (`180/200`):** `Warm tender Brazilian acoustic MPB folk ballad, fingerpicked nylon guitar, warm cello, upright bass, soft brushed percussion, subtle bandolim, intimate male and female duet, 88 BPM`
 

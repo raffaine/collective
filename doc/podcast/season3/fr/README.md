@@ -292,18 +292,18 @@ Vous êtes Théo et Maya sur Radio Lambda Francophonie S03E12 Partie 3 (L'Horizo
 
 ### `13.1.source.pack.md` — Radio Lambda Francophonie (Saison 3, Épisode 13 — Partie 1 : La Graine) : Scénario Lambda — Des Chansons Qui Ne Montent Pas au Nuage (`BIOME-02` : Maisons Mitoyennes & *Toits-Terrasses / Lajes*)
 ```text
-Vous êtes Théo et Maya sur Radio Lambda S03E13 Partie 1 (La Graine : Scénario Lambda, BIOME-02). Récit chaleureux (~20 min) : Acte I : peur d'être filmé, streaming, paris, gazon PFAS, arrêtés bruit et assimilation/ghettoïsation des migrants ; Acte II : Léo, Inès (16) et Lucien abaissant le laiton, Jukebox (R0/RGPD), k>=5, futebol-arte ouvert et veillées multilingues (kompa, joropo, morenada, choro, trad, oud, kora) sans surveillance ; Acte III : pont Partie 2.
+Théo et Maya sur Radio Lambda S03E13 P1 (La Graine : Lambda, BIOME-02, ~20 min). Acte I : caméras, streaming, paris, PFAS, enclos IP (200 €, loot-boxes), violence/transphobie pro, assimilation ; Acte II : Léo, Inès, Lucien (laiton, Jukebox R0/RGPD), théâtre musical « Les Gardiens de Lanterne d'Eaux-Claires » + JdR préados (Alpha/Iota), Flag Football mixte trans-inclusif (JO LA, adieu au mot « professionnel ») et veillées multilingues ; Acte III : pont P2.
 ```
 - **Suno Style (`180/200`):** `Warm joyful French acoustic folk-chanson groove, nylon guitar, upright bass, light frame drum, mellow violin, acoustic terrace ambiance, playful male and female duet vocals, 96 BPM`
 
 ### `13.2.source.pack.md` — Radio Lambda Francophonie (Saison 3, Épisode 13 — Partie 2 : Le Pont) : Scénario Lambda — La Maison du Sarau, Le Pré en Herbe & La Carapace Solidaire (`BIOME-02`)
 ```text
-Vous êtes Théo et Maya sur Radio Lambda S03E13 Partie 2 (Le Pont : Scénario Lambda, BIOME-02). Récit vivant (~20 min) : Acte I : loyer, tapage, paris, club VIP, servitude visa et diplômes effacés ; Acte II : Carapace (SCIC, OFS/BRS, SCE 1435/2003, Coop de solidarité, IRPA/IMP/CSQ/PEQ/PSTQ, CNESST, RGPD, francisation par le métier), Taux Zéro, Sarau, Deux Vitesses et carrefour multilingue (Tau/Epsilon/Iota/Gamma/Nu) ; Acte III : pont Partie 3.
+Théo et Maya, Radio Lambda S03E13 P2 (Le Pont : Lambda, BIOME-02, ~20 min). Acte I : loyer, tapage, paris, club VIP, enclos copyright pièce/JdR, servitude visa ; Acte II : Carapace (SCIC, OFS/BRS, Coop solidarité, IRPA/CSQ/PEQ/PSTQ, CNESST, RGPD), théâtre musical « Les Gardiens de Lanterne d'Eaux-Claires » (orchestre, fanzines JdR Iota), Flag Football mixte trans-inclusif (JO LA + enfants, fin du mot « professionnel »), Sarau, D4 ; Acte III : pont P3.
 ```
 
 ### `13.3.source.pack.md` — Radio Lambda Francophonie (Saison 3, Épisode 13 — Partie 3 : L'Horizon) : Scénario Lambda — Péniches-Théâtres Fluviales, Amphithéâtres Géomorphiques & Le Lest Culturel Pélagique
 ```text
-Vous êtes Théo et Maya sur Radio Lambda S03E13 Partie 3 (L'Horizon : Scénario Lambda, Towns & Earth). Récit vivant (~20 min) : Acte I : monoculture, paris, PFAS, pillage palissandre et langues effacées ; Acte II : Inès (54) et Sami sur péniches-théâtres, conques géomorphiques (<650 cBC), prés <=200m et catamarans lest 500bp reliant diasporas (Montréal <-> São Paulo/Salvador/Dakar/Marseille) + mobilité souveraine ; Acte III : pont Ép. 14.
+Théo et Maya, Radio Lambda S03E13 P3 (Horizon : Lambda, Towns/Earth, ~20 min). Acte I : franchises passives, paris, PFAS, palissandre, langues effacées ; Acte II : Inès (54) et Sami sur péniches-théâtres (« Les Gardiens de Lanterne d'Eaux-Claires », conques <650 cBC), guildes JdR préados + lest 500bp (folios/partitions, diasporas), Flag Football mixte trans-inclusif (JO LA rivaux amicaux puis jeu <=200m avec enfants, fin du mot « professionnel ») ; Acte III : Ép. 14.
 ```
 
 ### `14.1.source.pack.md` — Radio Lambda Francophonie (Saison 3, Épisode 14 — Partie 1 : La Graine) : Scénario Mu — Rien Ne Quitte le Cercle (`BIOME-04` : Quartier Post-Industriel & Friche Artisanale)
@@ -420,7 +420,7 @@ Vous êtes Théo et Maya sur Radio Lambda Francophonie S03E20 Partie 3 (L'Horizo
 
 ### `21.1.source.pack.md` — Radio Lambda Francophonie (Saison 3, Épisode 21 — Partie 1 : La Graine) : Scénario Tau — Un Bol de Soupe Avant Ton Nom (`BIOME-03` : Quartier Pavillonnaire & Îlot-Jardin)
 ```text
-Vous êtes Théo et Maya sur Radio Lambda Francophonie S03E21 Partie 1 (La Graine : Scénario Tau, BIOME-03). Récit chaleureux (~20 min) : Acte I : KYC, écovillages chers, refuges « animaux interdits » (Nora et Milo), permis fermés et diplômes effacés sur migrants ; Acte II : Claire, Sami et Tom au Lot 402 — clé R0_GUEST, Ardoise Zéro-ICD, Shamir 3-sur-5, ancre aveugle au statut, coffre R0 migration/transferts et Œil Intérieur ; Acte III : mobilité et Partie 2.
+Vous êtes Théo et Maya sur Radio Lambda S03E21 Partie 1 (La Graine : Tau, BIOME-03, ~20 min). Ouvrir sur pourquoi Tau est à l'Ép 21 : décentrer le moi (la genèse humaine repose sur toute la trame vivante ; Zéro+alphabet grec guide l'âme du projet, les Vagues S1 guident Oasis/Horizons). Acte I : KYC, « animaux interdits » (Nora/Milo), migrants ; Acte II : Lot 402, clé R0_GUEST, Zéro-ICD, Shamir, ancre aveugle & Œil Intérieur ; Acte III : Partie 2.
 ```
 - **Suno Style (`182/200`):** `Warm tender French acoustic folk-chanson porch ballad, fingerpicked nylon guitar, warm cello, upright bass, soft brushed snare, subtle mandolin, intimate male and female duet, 88 BPM`
 

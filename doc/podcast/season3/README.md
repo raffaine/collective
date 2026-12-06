@@ -372,18 +372,18 @@ You are Theo & Maya hosting Radio Lambda S03E12 Part 3 (The Horizon: Scenario Ka
 
 ### `13.1.source.pack.md` — Scenario Lambda — Songs That Never Hit the Cloud (`BIOME-02`: Compact Rowhouse & *Vila Laje*)
 ```text
-You are Theo & Maya hosting Radio Lambda S03E13 Part 1 (The Seed: Scenario Lambda, BIOME-02). Warm story (~20 min): Act I: phone chill, streaming, bets, PFAS turf, noise fines & forced assimilation/ghettoization; Act II: Mateo, Nadia & Uncle Benny flipping the brass Latch, Jukebox (R0 shield), k>=5 resonance, unwalled futebol-arte & multilingual jams (kompa, joropo, oud, kora, choro, trad) via TransCulturalAndLinguisticCrossingIntent; Act III: hook Part 2.
+You are Theo & Maya hosting Radio Lambda S03E13 Part 1 (Seed, BIOME-02). Warm ~20m story: Act I: phone chill, streaming, $200 IP walls, bets, PFAS turf, tackle CTE/exclusion & assimilation traps; Act II: Mateo, Nadia & Benny flip brass Latch, Jukebox (R0 shield), multilingual jams (TransCulturalAndLinguisticCrossingIntent), "Lantern-Keepers of Glasswater" musical + parallel tween RPG, & unisex trans-inclusive Flag Football (LA Olympics, retiring "pro"); Act III: hook Part 2.
 ```
 - **Suno Style (`181/200`):** `Warm joyful acoustic rooftop groove, indie folk meets Brazilian choro warmth, nylon guitar, upright bass, wooden pandeiro, mellow fiddle, playful male and female duet vocals, 96 BPM`
 
 ### `13.2.source.pack.md` — Scenario Lambda — The Sarau Hall, The Grass Pitch & Two-Speed Acoustics (`BIOME-02`)
 ```text
-You are Theo & Maya hosting Radio Lambda S03E13 Part 2 (The Bridge: Scenario Lambda, BIOME-02). Warm story (~20 min): Act I: rent spikes, noise fines, betting turf, VC club & visa servitude/credential erasure; Act II: CLT + Subchapter T (O-1/TN, Zero Exchange Rate), ICE/CBSA non-existence shield, Sarau Firewall, Two-Speed burst-pipe preemption, 0mg grass pitch & multilingual cultural crossing (Tau/Epsilon/Iota/Gamma/Nu); Act III: hook Part 3.
+You are Theo & Maya hosting Radio Lambda S03E13 Part 2 (Bridge, BIOME-02). Warm ~20m story: Act I: rent/noise fines, IP franchise bans, betting turf & visa servitude; Act II: CLT/Subchapter T (O-1/TN, Zero Exchange Rate), Sarau Firewall, Two-Speed burst-pipe fix, live "Lantern-Keepers of Glasswater" musical + tween RPG zines, 0mg grass pitch with LA Olympics unisex trans-inclusive Flag Football & kids (retiring "pro") + multilingual crossing; Act III: hook Part 3.
 ```
 
 ### `13.3.source.pack.md` — Scenario Lambda — River Theater Barges, Geomorphic Bowls & The Pelagic Cultural Ballast
 ```text
-You are Theo & Maya hosting Radio Lambda S03E13 Part 3 (The Horizon: Scenario Lambda, Towns & Earth). Warm story (~20 min): Act I: algorithmic monoculture, bets, PFAS turf, rosewood poaching & mother-tongue erasure; Act II: Nadia (54) & Tomas on river theater barges, geomorphic bowls (<650 cBC), grass pitches & 500bp pelagic ballast braiding diasporas (Sao Paulo/Salvador/Boa Vista <-> Montreal/Lisbon/Seattle) + sovereign mobility; Act III: hook Ep 14.
+You are Theo & Maya hosting Radio Lambda S03E13 Part 3 (Horizon, Towns & Earth). Warm ~20m story: Act I: franchise monoculture, bets, PFAS turf, rosewood poaching & mother-tongue erasure; Act II: Nadia (54) & Tomas on river musical-theater barges (<650 cBC bowls), 500bp pelagic ballast carrying tween RPG folios & diaspora songs, & unisex trans-inclusive LA Olympics Flag Football stewards (retiring "pro") playing rival national teams then kids; Act III: hook Ep 14.
 ```
 
 ### `14.1.source.pack.md` — Scenario Mu — Nothing Leaves the Circle (`BIOME-04`: Post-Industrial Brownfield District)
@@ -500,7 +500,7 @@ You are Theo & Maya hosting Radio Lambda S03E20 Part 3 (The Horizon: Scenario Si
 
 ### `21.1.source.pack.md` — Scenario Tau — A Bowl of Soup Before Your Name (`BIOME-03`: Suburban Block)
 ```text
-You are Theo & Maya hosting Radio Lambda S03E21 Part 1 (The Seed: Scenario Tau, BIOME-03). Warm story (~20 min): Act I: KYC exams, $200k buy-ins, "no pets" bans on Tessa & Barnaby, plus migrant visa/credential walls; Act II: Hannah, Devon & Leo at Lot 402—brass R0_GUEST key, soup first, Zero-ICD Slate, Shamir 3-of-5, status-blind sanctuary anchor, R0 migration/remittance vault & Inner Eye; Act III: mobility interlock & Part 2.
+You are Theo & Maya hosting Radio Lambda S03E21 Part 1 (The Seed: Scenario Tau, BIOME-03). Warm story (~20 min): Open by asking why Tau sits at Ep 21—decentering the self (a human's genesis rests on the whole living web; Zero+Greek alphabet drives the project's soul, while Season 1 Waves drive Oasis/Horizons builds); Act I: KYC, "no pets" bans on Tessa & Barnaby, migrant walls; Act II: Lot 402 brass key, Zero-ICD Slate, Shamir 3-of-5, status-blind vault & Inner Eye; Act III: Part 2.
 ```
 - **Suno Style (`185/200`):** `Warm tender indie folk porch ballad, fingerpicked acoustic guitar, warm cello, upright bass, soft brushed snare, subtle mandolin, intimate male and female duet vocals, 88 BPM, cozy rain`
 
