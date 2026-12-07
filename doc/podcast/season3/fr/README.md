@@ -107,7 +107,7 @@
 ```text
 Vous êtes Théo et Maya, ouvrant la Saison 3 de Radio Lambda Francophonie (Ep 01a, Partie 1/2). 3 actes chaleureux : 1) Le Rêve du Collectif remplaçant le Legacy tout en protégeant les voix peu entendues (enfants, aînés, générations futures et êtres vivants) ; 2) La Pile Souveraine tamponnant le Legacy (Le Cintre, VLAN 40, SCIC, OFS/BRS) tout en soutenant le nouveau ; 3) La Couche 6, écosystème de lentilles ontologiques où violer la vie privée est structurellement impossible.
 ```
-- **Suno Style (`194/200`):** `Warm uplifting French acoustic folk-chanson and chamber-indie overture, fingerpicked nylon guitar, accordion touch, cello, upright bass, brushed snare, joyful male and female duet vocals, 98 BPM`
+- **Suno Style (`176/200`):** `Cinematic progressive folk-rock and world-fusion overture, French male and female duet vocals, brass fanfare, cello, world percussion, acoustic guitar, warm synth pads, 102 BPM`
 
 ### `01b.source.pack.md` — Radio Lambda Francophonie (Saison 3, Épisode 01b — Ouverture Partie 2) : La Constellation, le Mythe Partagé & les 25 Scénarios
 ```text
@@ -118,7 +118,7 @@ Vous êtes Théo et Maya dans la Partie 2 de l'Ouverture Saison 3 de Radio Lambd
 ```text
 Théo et Maya dans Radio Lambda S03E02 Pt 1 (La Graine) : Scénario Zéro en BIOME-09 (fourgon de terrain). Récit vivant (~20 min), 3 actes : 1) Fissure Legacy : tempête sans réseau, SaaS DRM bloquant les secours, diesel couvrant les rainettes et bloatware. 2) Scène Vivante : fourgon solaire de Sami, Genesis Beacon -> effacement <100ms -> ThinkPad 2008 (<=256Mio), Forge Studio, Étiquette Nutritionnelle (R0_INTERIOR_DARK), Canari 0x01 et clé R0. 3) Pont Pt 2.
 ```
-- **Suno Style (`181/200`):** `Warm intimate French acoustic folk-chanson and chamber-indie, fingerpicked nylon guitar, warm cello, soft wooden marimba pulse, upright bass, brushed snare, male female duet, 94 BPM`
+- **Suno Style (`182/200`):** `90s big-beat electronic meets French-touch synth funk, French vocoder hooks and energetic duet vocals, gritty acid breakbeat drums, punchy analog bassline, pulsing arpeggios, 128 BPM`
 
 ### `02.2.source.pack.md` — Radio Lambda Francophonie (Saison 3, Épisode 02 — Partie 2 : Le Pont) : Scénario Zéro — Le Tiers-Lieu Forge en SCIC & Traverser la Couche 7 Sans l'Anneau
 ```text
@@ -134,7 +134,7 @@ Théo et Maya dans Radio Lambda S03E02 Pt 3 (L'Horizon) : Scénario Zéro (~20 m
 ```text
 Vous êtes Théo et Maya sur Radio Lambda S03E03 Partie 1 : La Graine (Scénario Alpha, Halle BIOME-04). Causerie chaleureuse (~20 min) : 1) Faille Legacy—30 perceuses dormantes, fauteuil roulant verrouillé et CNC bloquée par le cloud ; 2) Scène Vivante—Henri et Inès avec L'Atelier, MaterialStockLotV50, Porche Voie 4 M6/M8 et créneaux R0_INTERIOR_DARK sans surveillance ; 3) Véranda et lettre de loyer vers la Partie 2.
 ```
-- **Suno Style (`173/200`):** `Warm acoustic French chanson folk-rock, fingerpicked acoustic guitar, gentle accordion, cello, upright bass, brushed snare, joyful French male and female duet vocals, 96 BPM`
+- **Suno Style (`186/200`):** `Gritty industrial rock anthem, French defiant melodic male and female vocals, crunchy distorted guitars, rhythmic metallic anvil clangs, pounding workshop percussion, heavy bass, 118 BPM`
 
 ### `03.2.source.pack.md` — Radio Lambda Francophonie (Saison 3, Épisode 03, Partie 2 — Le Pont) : Racheter la Halle Sans Passer l'Anneau au Doigt (`SCN-ALPHA-FAB`)
 ```text
@@ -150,7 +150,7 @@ Vous êtes Théo et Maya sur Radio Lambda S03E03 Partie 3 : L'Horizon (Scénario
 ```text
 Vous êtes Théo et Maya dans Radio Lambda Francophonie S03E04 Partie 1 (La Graine, ~20 min) sur le Scénario Beta dans une ruelle de maisons mitoyennes (BIOME-02). Récit chaleureux en 3 actes : 1) Fissure Legacy — camionnettes diesel, Mme Pelletier bloquée en haut des 38 marches, toits brûlants, bufferbloat ; 2) Le vélo-cargo de Karim, Levier Rouge 48V, Éditeur No-Transit, console au guidon et vie privée sans GPS ; 3) Réflexion et pont vers la Partie 2.
 ```
-- **Suno Style (`189/200`):** `Warm rhythmic French acoustic folk-chanson, light chamber groove, fingerpicked nylon guitar, soft marimba, upright bass, clarinet, brushed snare, joyful male and female duet vocals, 104 BPM`
+- **Suno Style (`182/200`):** `Upbeat surf rock meets energetic ska, French joyful sunny duet vocals, reverb-drenched twangy surf guitar, bouncy off-beat brass horns, crisp skank rhythm, driving ska drums, 142 BPM`
 
 ### `04.2.source.pack.md` — Radio Lambda Francophonie (Saison 3, Épisode 04, Partie 2 — Le Pont) : Franchir la Couche 7 Sans Passer l'Anneau au Doigt (`Scénario Beta` & Carapaces Francophones)
 ```text
@@ -166,7 +166,7 @@ Vous êtes Théo et Maya dans Radio Lambda Francophonie S03E04 Partie 3 (L'Horiz
 ```text
 Vous êtes Théo et Maya dans Radio Lambda S03E05 Partie 1 (La Graine, ~20m). Récit chaleureux à la Tour des Tilleuls (BIOME-01). Acte 1 : Fissure Legacy — Nadia épuisée à 20h, Henri, Youssef et l'allergie de Lina, gaspillage. Acte 2 : Local B-4, gamelles inox, baguette douce et velouté de pois, lentilles Garde-Manger (bail 12h sans GPS) et Fournil 85/15, verrou BBS+ NFC (vie privée sans données), Bigelow F0, herbes sur roulettes. Acte 3 : Partie 2.
 ```
-- **Suno Style (`184/200`):** `Warm French acoustic folk-chanson and intimate chamber ballad, fingerpicked nylon guitar, gentle accordion, cello, upright bass, brushed snare, warm male and female duet vocals, 94 BPM`
+- **Suno Style (`184/200`):** `Rich Brazilian batucada samba, full percussion bateria with surdo, tamborim, cuica, pandeiro, agogo and repinique, bright cavaquinho, festive kitchen choir, French duet vocals, 108 BPM`
 
 ### `05.2.source.pack.md` — Radio Lambda Francophonie (Saison 3, Épisode 05, Partie 2 — Le Pont) : Scénario Gamma — SCIC, Terre de Liens & AMAP pour Relier la Tour à la Terre Vivante
 ```text
@@ -182,7 +182,7 @@ Vous êtes Théo et Maya dans Radio Lambda S03E05 Partie 3 (L'Horizon, ~20m). De
 ```text
 Vous êtes Théo et Maya sur Radio Lambda Francophonie S03E06 Partie 1 (La Graine : Scénario Delta en immeuble collectif). Récit chaleureux (~20 min) : Acte I : 3h14 à la Résidence des Tilleuls, isolement post-partum, listes d'attente de crèche et babyphone cloud ; Acte II : cocon de 90 jours en 1 signature, salle 2B sans caméras (2 adultes NFC, zéro jeton, non-existence des données) ; Acte III : réflexion sur la véranda et pont vers la Partie 2.
 ```
-- **Suno Style (`180/200`):** `Warm intimate French acoustic folk-chanson lullaby, fingerpicked nylon guitar, gentle accordion, warm cello, upright bass, brushed snare, tender male and female duet vocals, 84 BPM`
+- **Suno Style (`182/200`):** `Dreamy tender lullaby chamber-pop, French soothing hushed male and female vocals, shimmering celesta, soft concert harp, warm fingerpicked nylon guitar, gentle heartbeat drum, 76 BPM`
 
 ### `06.2.source.pack.md` — Radio Lambda Francophonie (Saison 3, Épisode 06 — Partie 2 : Le Pont) : Scénario Delta — La Carapace Solidaire & La Fin du Piège des Baby-Sitters
 ```text
@@ -198,7 +198,7 @@ Vous êtes Théo et Maya sur Radio Lambda S03E06 Partie 3 (L'Horizon : Scénario
 ```text
 Vous êtes Théo et Maya sur Radio Lambda Francophonie S03E07 Partie 1 (La Graine : Scénario Epsilon). Chaleureux (~20 min) : Acte I : télétravail isolé, MDM, tiers-lieux disparus et migrants craignant contrôles d'identité ; Acte II : porche Zéro-ID de Julien, Nadia et Léon (voisin migrant sur VLAN 40 consultant l'aide juridique sans exposer son visa), laiton VLAN 40/30, alcôves 400 cB et serveurs ; Acte III : réflexion et Partie 2.
 ```
-- **Suno Style (`180/200`):** `Warm upbeat French indie folk-chanson porch song, crisp fingerpicked acoustic guitar, lively accordion, upright bass, gentle brushed snare, warm male and female duet vocals, 96 BPM`
+- **Suno Style (`175/200`):** `Warm lo-fi jazz-hop and cafe bossa-jazz, French cozy relaxed duet vocals, velvety Rhodes electric piano, mellow muted trumpet, brushed jazz snare, walking upright bass, 88 BPM`
 
 ### `07.2.source.pack.md` — Radio Lambda Francophonie (Saison 3, Épisode 07 — Partie 2 : Le Pont) : Scénario Epsilon — La Carapace Solidaire, Taux de Change Zéro & Réserve Passe-Libre (`BIOME-04` : Halle Ferroviaire / Loft Commercial Reconversible)
 ```text
@@ -214,7 +214,7 @@ Vous êtes Théo et Maya sur Radio Lambda S03E07 Partie 3 (L'Horizon : Scénario
 ```text
 Vous êtes Théo et Maya sur Radio Lambda Francophonie S03E08 Partie 1 (La Graine : Scénario Zeta, BIOME-03). Récit chaleureux (~20 min) : Acte I : loyers lourds, palissades, maison connectée espionne et chaleur perdue sur l'Allée des Charmilles ; Acte II : palissades tombées, garage de Youssef en bains DWHR, roseaux 72h, biochar -25 Pa, Kiosque du Vestibule et chambres R0_INTERIOR_DARK au laiton ; Acte III : réflexion et pont vers la Partie 2.
 ```
-- **Suno Style (`185/200`):** `Warm earthy French acoustic folk-chanson, fingerpicked nylon guitar, gentle accordion, resonant upright bass, soft violin swells, brushed snare, rich male and female duet vocals, 92 BPM`
+- **Suno Style (`171/200`):** `Trad quebecois reel de corvee festif, violon quebecois vif, accordeon diatonique, podorythmie cadencée, guitare acoustique, repondons joyeux en francais du Quebec, 128 BPM`
 
 ### `08.2.source.pack.md` — Radio Lambda Francophonie (Saison 3, Épisode 08 — Partie 2 : Le Pont) : Scénario Zeta — L'OFS-BRS et la SCIC Contre l'Expulsion
 ```text
@@ -230,7 +230,7 @@ Vous êtes Théo et Maya sur Radio Lambda Francophonie S03E08 Partie 3 (L'Horizo
 ```text
 Vous êtes Théo et Maya sur Radio Lambda Francophonie S03E09 Partie 1 (La Graine : Scénario Eta en bassin forestier). Récit chaleureux (~20 min) : Acte I : coupes rases, Ruisseau des Combes à sec, bois CCA et cueillette pillée ; Acte II : Mathieu, Tante Odile et Salomé avec Carnet SIG Hors-Ligne et Lentille Keyline (Veto Arbre-Mère, taillis sous 5°C, règle 1 sur 4, banc 0ng amatoxine, vie privée sans données) ; Acte III : réflexion et pont Partie 2.
 ```
-- **Suno Style (`186/200`):** `Warm earthy French acoustic folk-chanson, fingerpicked acoustic guitar, lyrical violin, warm cello, gentle diatonic accordion, upright bass, soft frame drum, male and female duet, 92 BPM`
+- **Suno Style (`181/200`):** `Organic ambient world-fusion and forest percussion, French serene earthy duet vocals, breathy wooden flutes, kalimba, rainstick textures, deep frame drums, lush cello swells, 90 BPM`
 
 ### `09.2.source.pack.md` — Radio Lambda Francophonie (Saison 3, Épisode 09 — Partie 2 : Le Pont) : Scénario Eta — ORE, Terre de Liens, Séchoir Solaire & Taux de Change Zéro
 ```text
@@ -246,7 +246,7 @@ Vous êtes Théo et Maya sur Radio Lambda Francophonie S03E09 Partie 3 (L'Horizo
 ```text
 Vous êtes Théo et Maya sur Radio Lambda Francophonie S03E10 Partie 1 (La Graine : Scénario Thêta en BIOME-04). Récit chaleureux (~20 min) : Acte I : broyage-downcycling, mines à ciel ouvert et coulées solitaires aux Forges-Vives ; Acte II : Gérard et Sonia avec Lentille Minerai Urbain et XRF, Console de Creuset solaire, Portail Homme-Mort 250 ms (2 personnes) et test Voie 4 sans données (R0_INTERIOR_DARK) ; Acte III : perron et Partie 2.
 ```
-- **Suno Style (`182/200`):** `Warm hopeful French acoustic folk-chanson, fingerpicked steel guitar, warm accordion, upright bass, subtle metallic anvil-bell chime, warm violin, male and female duet vocals, 92 BPM`
+- **Suno Style (`176/200`):** `Classic heavy metal anthem, French soaring operatic metal duet vocals, thunderous twin-guitar riffs, molten bassline, driving double-kick drums, blistering guitar solo, 148 BPM`
 
 ### `10.2.source.pack.md` — Radio Lambda Francophonie (Saison 3, Épisode 10 — Partie 2 : Le Pont) : Scénario Thêta — Haies de Saules, Carapace SCIC-OFS & Taux de Change Zéro
 ```text
@@ -262,7 +262,7 @@ Vous êtes Théo et Maya sur Radio Lambda Francophonie S03E10 Partie 3 (L'Horizo
 ```text
 Vous êtes Théo et Maya sur Radio Lambda Francophonie S03E11 Partie 1 (La Graine : Scénario Iota en forêt). Récit chaleureux (~20 min) : Acte I : paywall à 45 €, biais du tiroir, sondes dérivantes et école tracée au Ruisseau Clair ; Acte II : Claire, Malo (11 ans) et Marcel étalonnant <=50bp, célébrant un résultat nul dans le Carnet Épistémique, Alexandrie hors ligne/Tuteur Socratique privé R0 et Almanac ; Acte III : pont Partie 2.
 ```
-- **Suno Style (`179/200`):** `Warm reflective French acoustic folk-chanson ballad, fingerpicked guitar, warm cello, delicate mandolin, upright bass, soft brushed snare, rich male and female duet vocals, 88 BPM`
+- **Suno Style (`187/200`):** `Baroque math-rock and chamber-prog, French articulate bright duet vocals, intricate clean electric guitar arpeggios, crisp harpsichord, nimble odd-meter drums, cello counterpoint, 116 BPM`
 
 ### `11.2.source.pack.md` — Radio Lambda Francophonie (Saison 3, Épisode 11 — Partie 2 : Le Pont) : Scénario Iota — Le Cercle d'Enquête, La Reliure de 300 Ans & La Fin d'un Brevet
 ```text
@@ -278,7 +278,7 @@ Vous êtes Théo et Maya sur Radio Lambda Francophonie S03E11 Partie 3 (L'Horizo
 ```text
 Vous êtes Théo et Maya sur Radio Lambda Francophonie S03E12 Partie 1 (La Graine : Scénario Kappa). Chaleureux (~20 min) : Acte I : prêt étudiant, webcams, effacement de diplômes migrants et Henri à Saint-Aulne ; Acte II : Henri, Inès et l'ingénieure-boulangère Soraya via Pilier II (R=0), BKT privé R0, Oasis, laisse BLE <=2m, rétrofit LOTO, francisation par le métier sans honte d'accent et Almanac ; Acte III : Tau+Epsilon+Kappa+Lambda+Pi et Partie 2.
 ```
-- **Suno Style (`181/200`):** `Warm upbeat French acoustic folk-chanson duet, crisp acoustic guitar, bright accordion, warm upright bass, melodic fiddle, soft brushed snare, joyful male and female vocals, 104 BPM`
+- **Suno Style (`176/200`):** `Gritty roots blues-rock and workshop work-song groove, French call-and-response duet vocals, soulful resonator slide guitar, blues harmonica, stomping drums, warm bass, 100 BPM`
 
 ### `12.2.source.pack.md` — Radio Lambda Francophonie (Saison 3, Épisode 12 — Partie 2 : Le Pont) : Scénario Kappa — L'École Rotative de la Halle, Verrous `BBS+` & Carapace Solidaire
 ```text
@@ -294,7 +294,7 @@ Vous êtes Théo et Maya sur Radio Lambda Francophonie S03E12 Partie 3 (L'Horizo
 ```text
 Théo et Maya sur Radio Lambda S03E13 P1 (La Graine : Lambda, BIOME-02, ~20 min). Acte I : caméras, streaming, paris, PFAS, enclos IP (200 €, loot-boxes), violence/transphobie pro, assimilation ; Acte II : Léo, Inès, Lucien (laiton, Jukebox R0/RGPD), théâtre musical « Les Gardiens de Lanterne d'Eaux-Claires » + JdR préados (Alpha/Iota), Flag Football mixte trans-inclusif (JO LA, adieu au mot « professionnel ») et veillées multilingues ; Acte III : pont P2.
 ```
-- **Suno Style (`180/200`):** `Warm joyful French acoustic folk-chanson groove, nylon guitar, upright bass, light frame drum, mellow violin, acoustic terrace ambiance, playful male and female duet vocals, 96 BPM`
+- **Suno Style (`186/200`):** `Theatrical musical-theater brass meets global street carnival fanfare, vibrant pit orchestra, celebratory horns, kompa guitar, oud accent, joyous French ensemble duet and chorus, 118 BPM`
 
 ### `13.2.source.pack.md` — Radio Lambda Francophonie (Saison 3, Épisode 13 — Partie 2 : Le Pont) : Scénario Lambda — La Maison du Sarau, Le Pré en Herbe & La Carapace Solidaire (`BIOME-02`)
 ```text
@@ -310,7 +310,7 @@ Théo et Maya, Radio Lambda S03E13 P3 (Horizon : Lambda, Towns/Earth, ~20 min). 
 ```text
 Vous êtes Théo et Maya sur Radio Lambda Francophonie S03E14 Partie 1 (La Graine : Scénario Mu dans une friche urbaine). Récit chaleureux (~20 min) : Acte I : pelleteuses broyant des poutres centenaires, algues dans le Ruisseau des Forges, plomb et cabines bleues à la Vieille Chaudronnerie ; Acte II : Salima, Henri et Léo (9 ans) lançant compost 72h à 55°C, toilettes sèches UDDT au pin, Ardoise NIR/XRF, Registre Nutriments et vie privée R0 ; Acte III : pont Partie 2.
 ```
-- **Suno Style (`185/200`):** `Warm earthy French acoustic folk-chanson and roots groove, resonant acoustic guitar, upright bass, accordion, fiddle, wooden percussion, brushed snare, rich male and female duet, 96 BPM`
+- **Suno Style (`179/200`):** `Brazilian Manguebeat meets classic Afrobeat, heavy maracatu alfaia drums, funky wah guitar, punchy brass horn stabs, psychedelic bass groove, French energetic duet vocals, 114 BPM`
 
 ### `14.2.source.pack.md` — Radio Lambda Francophonie (Saison 3, Épisode 14 — Partie 2 : Le Pont) : Scénario Mu — Inversion des Frais de Décharge, Halle en SCIC-OFS & Le Passage de Moussa
 ```text
@@ -326,7 +326,7 @@ Vous êtes Théo et Maya sur Radio Lambda Francophonie S03E14 Partie 3 (L'Horizo
 ```text
 Vous êtes Théo et Maya sur Radio Lambda Francophonie S03E15 Partie 1 (La Graine : Scénario Nu en BIOME-05 à Val-de-Lin). Récit chaleureux (~20 min) : Acte I : veste PFAS qui pèle, bottes collées jetables, appli 3D biométrique et microfibres dans la Claire ; Acte II : atelier de Claire, Henri et Yasmine — RAM éphémère (OP_PURGE_R0_LINEAGE, non-existence des données), mode calme vs Commun de Style k>=5, Sashiko, filtre 50um et Voie 4 gratuite ; Acte III : pont vers Partie 2.
 ```
-- **Suno Style (`185/200`):** `Warm French acoustic indie folk chanson porch song, fingerpicked guitar, resonant cello, soft accordion, wooden loom shuttle percussion, brushed snare, friendly male female duet, 98 BPM`
+- **Suno Style (`177/200`):** `Hypnotic motorik Krautrock meets shimmering loom-pulse indie-pop, French airy duet vocals, steady weaving-loom beat, interlocking marimba and clean synth-guitar threads, 122 BPM`
 
 ### `15.2.source.pack.md` — Radio Lambda Francophonie (Saison 3, Épisode 15 — Partie 2 : Le Pont) : Scénario Nu — Tenir le Métier, Zéro PFAS & Carapace Solidaire (`BIOME-05` : Ceinture Périurbaine / Petite Ville)
 ```text
@@ -342,7 +342,7 @@ Vous êtes Théo et Maya sur Radio Lambda Francophonie S03E15 Partie 3 (L'Horizo
 ```text
 Vous êtes Théo et Maya sur Radio Lambda Francophonie S03E16 Partie 1 (La Graine : Scénario Xi en BIOME-08 semi-aride). Récit chaleureux (~20 min) : Acte I : boîtes collées à 41 °C, clim hors de prix, interdits de lotissement et plans figés à l'Oued Sec ; Acte II : Karim, Inès, Tante Mireille et Noé ouvrant les cours, levant une pergola Kigumi sans clou avec Tablette de Chantier et chiffres romains, fraîcheur -6 000 mK et Voie 2 en R0_INTERIOR_DARK ; Acte III : pont Partie 2.
 ```
-- **Suno Style (`178/200`):** `Warm rhythmic Mediterranean-desert acoustic folk-chanson, nylon and steel guitars, upright bass, wooden marimba, soft woodblock mallet pulse, warm viola, male-female duet, 94 BPM`
+- **Suno Style (`170/200`):** `Japanese Taiko and resonant wood-block percussion meets neo-classical strings, French majestic duet vocals, crisp wooden joinery clacks, plucked koto, warm cello, 106 BPM`
 
 ### `16.2.source.pack.md` — Radio Lambda Francophonie (Saison 3, Épisode 16 — Partie 2 : Le Pont) : Scénario Xi — L'Arrêté de Suspension, la `SCIC` Terre-Bois & Le Chantier Participatif de 48 Heures
 ```text
@@ -358,7 +358,7 @@ Vous êtes Théo et Maya sur Radio Lambda Francophonie S03E16 Partie 3 (L'Horizo
 ```text
 Théo et Maya sur Radio Lambda Francophonie S03E17 Partie 1 (La Graine : Scénario Omicron en BIOME-07 crique côtière). Récit chaleureux (~20 min) : Acte I : Hana piégée par serrure cloud et bail, refus réa sur Capitaine Sam et médiation forcée à l'Anse-aux-Hérons ; Acte II : Nora, Tomas, Claire, Juno et Sam : Ardoise de Pacte, sortie <500 ms (ATECC608A, R0_INTERIOR_DARK), sectionneur R1 et Pare-Feu Anti-Moralisme ; Acte III : pont Partie 2.
 ```
-- **Suno Style (`179/200`):** `Warm coastal indie-folk chanson ballad, fingerpicked nylon and steel guitars, upright bass, mellow cello, soft brushed snare, sea-porch twilight ambience, male-female duet, 88 BPM`
+- **Suno Style (`182/200`):** `Choeur polyphonique a cappella pur, zero instrument, riches harmonies vocales humaines a six voix, basses chaleureuses, pulsations vocales douces, duo vocal francais emouvant, 84 BPM`
 
 ### `17.2.source.pack.md` — Radio Lambda Francophonie (Saison 3, Épisode 17 — Partie 2 : Le Pont) : Scénario Omicron — La Réquisition, Le Guichet de l'Hôpital & La Carapace Sanctuaire de Six Criques
 ```text
@@ -374,7 +374,7 @@ Théo et Maya sur Radio Lambda Francophonie S03E17 Partie 3 (L'Horizon : Scénar
 ```text
 Vous êtes Théo et Maya sur Radio Lambda S03E18 Partie 1 (La Graine : Scénario Pi, BIOME-05). Récit (~20 min) : Acte I : moulin bloqué, monopole k=1, comités éternels et Évaluation comparative effaçant un artisan migrant ; Acte II : Claire, Benoît, Salma et Léo avec BCC 40 octets, Studio Ricardien, rétrofit RISC-V, Agora, Essaim d'Accueil (Tau+Epsilon+Zêta+Gamma+Kappa+Lambda), francisation par le métier et RGPD/R0_INTERIOR_DARK ; Acte III : Partie 2.
 ```
-- **Suno Style (`180/200`):** `Warm upbeat French pastoral indie-folk chanson, fingerpicked acoustic guitar, bright mandolin, lyrical cello, upright bass, brushed snare, cozy porch mood, male-female duet, 98 BPM`
+- **Suno Style (`179/200`):** `Exuberant polyrhythmic jazz fusion meets Balkan brass ensemble, French playful duet vocals, independent horn sections weaving in harmony, clarinet, tuba bass, funky drums, 124 BPM`
 
 ### `18.2.source.pack.md` — Radio Lambda Francophonie (Saison 3, Épisode 18 — Partie 2 : Le Pont) : Scénario Pi — Noyau `FROST`, `MeshGrowthBeacon` (`k >= 3`) & La Carapace Solidaire Francophone
 ```text
@@ -390,7 +390,7 @@ Vous êtes Théo et Maya sur Radio Lambda S03E18 Partie 3 (L'Horizon : Scénario
 ```text
 Vous êtes Théo et Maya sur Radio Lambda Francophonie S03E19 Partie 1 (La Graine : Scénario Rhô, BIOME-09 Camp Éphémère). Récit chaleureux (~20 min) : Acte I : groupes diesel, compteurs cloud semant la suspicion et CCTV/SQL ; Acte II : Nadia, Samir, Mina et Toby à la Courbe-des-Aulnes démarrant ATECC608A hors-ligne, Panne Avant Malveillance trouvant une araignée sans blâmer un ami, socle R0 intact, VLAN 40/0x02 et refuge Voie 4 ; Acte III : pont Partie 2.
 ```
-- **Suno Style (`186/200`):** `Warm steady French indie folk porch ballad, acoustic guitar, plucked mandolin, upright bass, brushed snare, gentle fiddle swells, intimate creekside feel, male-female duet vocals, 96 BPM`
+- **Suno Style (`179/200`):** `Taut cyberpunk synthwave meets dark post-punk, French cool urgent duet vocals, driving pulsing bass synth, shimmering neon arpeggios, crisp gated snare, sharp guitar riff, 120 BPM`
 
 ### `19.2.source.pack.md` — Radio Lambda Francophonie (Saison 3, Épisode 19 — Partie 2 : Le Pont) : Scénario Rhô — L'Exercice `VLAN 40`, La Réquisition Vide & Traverser Sans l'Anneau
 ```text
@@ -406,7 +406,7 @@ Vous êtes Théo et Maya sur Radio Lambda Francophonie S03E19 Partie 3 (L'Horizo
 ```text
 Vous êtes Théo et Maya sur Radio Lambda Francophonie S03E20 Partie 1 (La Graine : Scénario Sigma en BIOME-03 pavillonnaire). Récit chaleureux (~20 min) : Acte I : télétravail espionné de Samira et piège du martyr d'Hélène à 23 h 40 au Ruisseau des Aulnes ; Acte II : Verrou de Laiton (<50 ms, <=300 cB, 1 bit), Schmitt en R0_INTERIOR_DARK, Disjoncteur <=4 000 bp, balade muette avec Mousse, Double Gel et DrudgeryAutomationQuest ; Acte III : pont Partie 2.
 ```
-- **Suno Style (`184/200`):** `Warm tender French indie folk-chanson lullaby, fingerpicked acoustic guitar, mellow upright bass, soft cello swells, brushed snare, gentle woodblock chime, male and female duet, 84 BPM`
+- **Suno Style (`178/200`):** `Warm roots reggae and mellow dub groove, French relaxed soothing duet vocals, deep round dub bassline, laid-back one-drop drums, off-beat Hammond organ skank, sunny horns, 78 BPM`
 
 ### `20.2.source.pack.md` — Radio Lambda Francophonie (Saison 3, Épisode 20 — Partie 2 : Le Pont) : Scénario Sigma — Le Contrôle, Le Seuil des 15 Heures & La Carapace Solidaire
 ```text
@@ -422,7 +422,7 @@ Vous êtes Théo et Maya sur Radio Lambda Francophonie S03E20 Partie 3 (L'Horizo
 ```text
 Vous êtes Théo et Maya sur Radio Lambda S03E21 Partie 1 (La Graine : Tau, BIOME-03, ~20 min). Ouvrir sur pourquoi Tau est à l'Ép 21 : décentrer le moi (la genèse humaine repose sur toute la trame vivante ; Zéro+alphabet grec guide l'âme du projet, les Vagues S1 guident Oasis/Horizons). Acte I : KYC, « animaux interdits » (Nora/Milo), migrants ; Acte II : Lot 402, clé R0_GUEST, Zéro-ICD, Shamir, ancre aveugle & Œil Intérieur ; Acte III : Partie 2.
 ```
-- **Suno Style (`182/200`):** `Warm tender French acoustic folk-chanson porch ballad, fingerpicked nylon guitar, warm cello, upright bass, soft brushed snare, subtle mandolin, intimate male and female duet, 88 BPM`
+- **Suno Style (`178/200`):** `Uplifting gospel-folk and campfire singalong, French welcoming soul-folk choir and duet, warm Hammond organ swell, strummed acoustic guitars, tambourine, joyful handclaps, 96 BPM`
 
 ### `21.2.source.pack.md` — Radio Lambda Francophonie (Saison 3, Épisode 21 — Partie 2 : Le Pont) : Scénario Tau — Le Bouclier Sans Fichier, La Réserve Passe-Libre & Le Campus Multi-Voies
 ```text
@@ -438,7 +438,7 @@ Vous êtes Théo et Maya sur Radio Lambda Francophonie S03E21 Partie 3 (L'Horizo
 ```text
 Vous êtes Théo et Maya sur Radio Lambda Francophonie S03E22 Partie 1 (La Graine : Scénario Upsilon en BIOME-08 Terres Arides). Récit chaleureux (~20 min) : Acte I : sécheresse, onduleurs grid-tied aveugles, poisons et bunkers face à Nadia, Mathieu et M. Henri ; Acte II : comparateur d'aube 75 nA, îlotage <16 ms, citerne 365 j, ollas, oasis faune, Foyer Ouvert 0 € et Disjoncteur 72h (R0_INTERIOR_DARK) ; Acte III : pont Partie 2.
 ```
-- **Suno Style (`182/200`):** `Warm Mediterranean French acoustic folk-chanson ballad, fingerpicked nylon guitar, warm cello, upright bass, gentle frame drum, subtle mandolin, intimate male and female duet, 92 BPM`
+- **Suno Style (`185/200`):** `Cinematic post-rock crescendo, French soaring duet vocals, quiet solitary delayed guitar pulse swelling with tremolo guitars, thunderous storm drums and brass into radiant dawn, 108 BPM`
 
 ### `22.2.source.pack.md` — Radio Lambda Francophonie (Saison 3, Épisode 22 — Partie 2 : Le Pont) : Scénario Upsilon — Barrage de Sable, Carapace `< 16 ms` & L'Épreuve des `72 Heures`
 ```text
@@ -454,7 +454,7 @@ Vous êtes Théo et Maya sur Radio Lambda Francophonie S03E22 Partie 3 (L'Horizo
 ```text
 Vous êtes Théo et Maya sur Radio Lambda Francophonie S03E23 Partie 1 (La Graine : Scénario Phi en BIOME-06 Forêt). Récit chaleureux (~20 min) : Acte I : EHPAD lucratifs, épuisement de Claire aidante isolée, caméras de chambre et âgisme face à Marcel ; Acte II : suite de plain-pied 0 mm à <=200 m du fournil, voix B=1 sans déclin, T4_Emeritus_Sage (0 commandement), radar 60 GHz sans caméra, ronde <=2 000 bp et lentilles R0_INTERIOR_DARK ; Acte III : pont Partie 2.
 ```
-- **Suno Style (`174/200`):** `Warm French forest acoustic folk-chanson ballad, fingerpicked nylon guitar, warm cello, upright bass, soft accordion, acoustic mandolin, intimate male and female duet, 86 BPM`
+- **Suno Style (`165/200`):** `Dignified slow classical nylon guitar and warm cello ballad with bolero grace, subtle brushed percussion, mahogany warmth, tender timeless French duet vocals, 72 BPM`
 
 ### `23.2.source.pack.md` — Radio Lambda Francophonie (Saison 3, Épisode 23 — Partie 2 : Le Pont) : Scénario Phi — Châtaigneraie Mémorielle, `EstateLiberationIntent` & Fin des Successions Prédatrices
 ```text
@@ -470,7 +470,7 @@ Vous êtes Théo et Maya sur Radio Lambda Francophonie S03E23 Partie 3 (L'Horizo
 ```text
 Vous êtes Théo et Maya sur Radio Lambda Francophonie S03E24 Partie 1 (La Graine : Scénario Chi en BIOME-02 Ruelle). Récit chaleureux (~20 min) : Acte I : insuline rationnée, chatbots IA hallucinant, police armée en crise psy et ambulance bloquée ; Acte II : Nadia, Mathieu, Mme Rose et Noé au 14 — cordon rouge Zéro-LLM <500ms, Pacte d'Ulysse non carcéral, Ardoise Clinique et Clé R0 (zéro fichier), Farmácia Viva et savons 0mg PFAS ; Acte III : pont Partie 2.
 ```
-- **Suno Style (`183/200`):** `Warm tender French acoustic folk-chanson riverside ballad, fingerpicked nylon guitar, warm cello, upright bass, soft brushed snare, gentle accordion, intimate male female duet, 92 BPM`
+- **Suno Style (`182/200`):** `Gentle riverine cumbia meets warm Afro-samba sway, French compassionate duet vocals, soft accordion, wooden flute, steady comforting boat-pulse percussion, warm acoustic bass, 94 BPM`
 
 ### `24.2.source.pack.md` — Radio Lambda Francophonie (Saison 3, Épisode 24 — Partie 2 : Le Pont) : Scénario Chi — Double Signature HPLC, Bateau-Clinique et Carapace de l'Apothicairerie
 ```text
@@ -486,7 +486,7 @@ Vous êtes Théo et Maya sur Radio Lambda Francophonie S03E24 Partie 3 (L'Horizo
 ```text
 Vous êtes Théo et Maya sur Radio Lambda Francophonie S03E25 Partie 1 (La Graine : Scénario Psi en BIOME-01 Immeuble Vertical). Récit chaleureux (~20 min) : Acte I : WhatsApp toxique de copro, effet Karen, caméras de hall et fausse pacification face à Claire, Karim et Inès ; Acte II : contournement Havre Sûr <500 ms, signal sans cible (k>=3), pause 24h, Foyer de Paix coupe-micro en laiton (0 B audio), SystemicRootCause et R0_INTERIOR_DARK ; Acte III : pont Partie 2.
 ```
-- **Suno Style (`182/200`):** `Warm intimate French acoustic chamber-chanson ballad, fingerpicked nylon guitar, resonant cello, upright bass, soft brushed snare, gentle wooden marimba, male and female duet, 88 BPM`
+- **Suno Style (`173/200`):** `Velvety cinematic neo-soul and slow-burn chamber R&B, French intimate tender duet vocals, warm Rhodes electric piano, deep laid-back pocket bass, lush subtle strings, 82 BPM`
 
 ### `25.2.source.pack.md` — Radio Lambda Francophonie (Saison 3, Épisode 25 — Partie 2 : Le Pont) : Scénario Psi — Cercles par Tirage `VRF`, Comptoir de Tisane 24h & Carapace de Paix
 ```text
@@ -502,7 +502,7 @@ Vous êtes Théo et Maya sur Radio Lambda Francophonie S03E25 Partie 3 (L'Horizo
 ```text
 Vous êtes Théo et Maya sur Radio Lambda Francophonie S03E26 Partie 1 (La Graine : Scénario Oméga en BIOME-07 Anse Côtière). Récit chaleureux (~20 min) : Acte I : diesel, corrosion saline, taxe foncière et mythe N=1 face à Jeanne, Sébastien, Odette et Lou à l'Anse des Hérons ; Acte II : factures à 0 €, Observatoire 5 Domaines (D_t<=200 bp sur 12 lunes), appariement Médecine/Matériaux, R0_INTERIOR_DARK et Diode R6 ; Acte III : pont Partie 2.
 ```
-- **Suno Style (`180/200`):** `Warm triumphant French coastal acoustic chamber-chanson anthem, nylon guitar, resonant cello, soft accordion, upright bass, gentle frame drum, marimba, male and female duet, 92 BPM`
+- **Suno Style (`184/200`):** `Grande symphonie philharmonique complete et choeur mixte triomphal en francais, cordes epiques, cors majestueux, timbales, harpe de concert, bois et final orchestral grandiose, 104 BPM`
 
 ### `26.2.source.pack.md` — Radio Lambda Francophonie (Saison 3, Épisode 26 — Partie 2 : Le Pont) : Scénario Oméga — Dotation Perpétuelle, `Phi_t = 0` & Décintrement en `< 100 ms`
 ```text

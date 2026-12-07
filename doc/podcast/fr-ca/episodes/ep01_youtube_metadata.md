@@ -1,8 +1,8 @@
 # Épisode 01 (`fr-ca`) — Métadonnées YouTube & Chapitres de Marche Contemplative
 
-* **Statut de production :** **Prêt pour génération NotebookLM** (`01.episode.m4a` et montage vidéo 1080p `01.episode_youtube.mp4` à produire à partir de [`ep01_source_pack.md`](./ep01_source_pack.md) et [`ep01_director_cues.md`](./ep01_director_cues.md)).
+* **Statut de production :** **Rendu 1080p terminé** (`01.m4a` -> `01.episode_youtube.mp4`, durée exacte `12:54`).
 * **Fichier vidéo cible :** `doc/podcast/fr-ca/episodes/01.episode_youtube.mp4` (`1920x1080` H.264 + `44,1 kHz` AAC)
-* **Fichier audio cible :** `doc/podcast/fr-ca/episodes/01.episode.m4a` *(calibrage indicatif ~18–22 min en mode `Default`)*
+* **Fichier audio source :** `doc/podcast/fr-ca/episodes/01.m4a` (`12:54`, `44,1 kHz` AAC)
 * **Dossier source :** [ep01_source_pack.md](./ep01_source_pack.md) · [ep01_director_cues.md](./ep01_director_cues.md)
 * **Recommandation de miniature (scènes partagées) :** [../../renders/ep01/scenes/scene_01.png](../../renders/ep01/scenes/scene_01.png) ou [../../renders/ep01/scenes/scene_08.png](../../renders/ep01/scenes/scene_08.png)
 
@@ -23,22 +23,22 @@ Bienvenue à l'épisode 01 de RADIO LAMBDA QUÉBEC : Dépêches de la Pile Souve
 
 Accompagné d'une marche contemplative le long de trottoirs urbains sous la giboulée, d'entrepôts de Pointe-Saint-Charles, d'anciennes filatures d'Estrie, de ruelles vertes nourricières, de cuisines collectives et de sentiers au bord du Saint-Laurent.
 
-CHAPITRES ET PAYSAGES DE MARCHE (HORODATAGE INDICATIF POUR MONTAGE 18 MIN) :
+CHAPITRES ET PAYSAGES DE MARCHE (DURÉE EXACTE 12:54) :
 00:00 Acte I — Trottoir montréalais sous la giboulée (La pompe d'asthme bloquée de Gabriel)
-01:12 Ruelle d'entrepôts de brique (Le nœud thermique clandestin de Pointe-Saint-Charles)
-02:24 Parc linéaire riverain (Pourquoi les plateformes marchandes échouent à protéger la vie)
-03:36 Filature de brique en Estrie à 2 h 38 (Le bogue d'inversion de priorité à -25 °C)
-04:48 Clairière de la citerne à l'aube (Le pied-de-biche de Jonas et le plancher de 10 000 bp)
-06:00 Acte II — Ruelle verte permacole (Au cœur des 7 Couches et du simulateur Oasis)
-07:12 Cour partagée sans clôtures (Pourquoi utiliser 10 000 bp en entiers plutôt que des flottants)
-08:24 Galerie de cuisine collective et gamelles en inox (Preuves d'allergie Zero-Knowledge)
-09:36 Atelier de menuiserie au soleil d'hiver (Couche 2 : réflexes sous 10 ms sans surveillance)
-10:48 Passerelle des marais filtrants (Couche 3 : Grand Livre thermodynamique et canaux BCC)
-12:00 Acte III — Sentier du bassin versant (Couche 6 : quand la technologie sait se taire)
-13:12 Placette conviviale sans autos (De N=1 à la corvée de ruelle et au bassin du Saint-Laurent)
-14:24 Érablière et forêt nourricière nordique (Le disjoncteur anti-martyre de 40 %)
-15:36 Cour acoustique au crépuscule (Couche 7 Québec : C.c.Q., FUS art. 1270 et coop RLRQ c. C-67.2)
-16:48 Belvédère du phare planétaire (Scénario Omega et trousses de démarrage Genèse)
+00:52 Ruelle d'entrepôts de brique (Le nœud thermique clandestin de Pointe-Saint-Charles)
+01:43 Parc linéaire riverain (Pourquoi les plateformes marchandes échouent à protéger la vie)
+02:35 Filature de brique en Estrie à 2 h 38 (Le bogue d'inversion de priorité à -25 °C)
+03:26 Clairière de la citerne à l'aube (Le pied-de-biche de Jonas et le plancher de 10 000 bp)
+04:18 Acte II — Ruelle verte permacole (Au cœur des 7 Couches et du simulateur Oasis)
+05:09 Cour partagée sans clôtures (Pourquoi utiliser 10 000 bp en entiers plutôt que des flottants)
+06:01 Galerie de cuisine collective et gamelles en inox (Preuves d'allergie Zero-Knowledge)
+06:53 Atelier de menuiserie au soleil d'hiver (Couche 2 : réflexes sous 10 ms sans surveillance)
+07:44 Passerelle des marais filtrants (Couche 3 : Grand Livre thermodynamique et canaux BCC)
+08:36 Acte III — Sentier du bassin versant (Couche 6 : quand la technologie sait se taire)
+09:27 Placette conviviale sans autos (De N=1 à la corvée de ruelle et au bassin du Saint-Laurent)
+10:19 Érablière et forêt nourricière nordique (Le disjoncteur anti-martyre de 40 %)
+11:10 Cour acoustique au crépuscule (Couche 7 Québec : C.c.Q., FUS art. 1270 et coop RLRQ c. C-67.2)
+12:02 Belvédère du phare planétaire (Scénario Omega et trousses de démarrage Genèse)
 
 PILIERS ARCHITECTURAUX EXPLORÉS DANS CET ÉPISODE :
 • Plancher vital inconditionnel (B_baseline = 10 000 bp / 100 %) : L'alimentation, le logement chauffé, la garde d'enfants, le soin aux aînés et les secours médicaux ne créent ni dette ni jeton.

@@ -107,7 +107,7 @@
 ```text
 Vocês são Theo e Maya abrindo a 3ª Temporada da Rádio Lambda Brasil (Ep 01a, Parte 1/2). 3 atos calorosos: 1) O sonho da Coletividade substituindo o modo legado e cuidando de quem mal tem voz (crianças, idosos, exaustos, futuras gerações e criaturas vivas); 2) Pilha Soberana amortecendo o legado (Cimbre/VLAN 40/Carapaça Brasil) enquanto sustenta o novo; 3) Camada 6 como ecossistema vivo de lentes ontológicas onde violar privacidade nem existe na pilha.
 ```
-- **Suno Style (`197/200`):** `Warm uplifting Brazilian MPB and acoustic chamber-folk overture, fingerpicked nylon guitar, viola caipira, cello, flute, upright bass, brushed percussion, joyful male and female duet vocals, 98 BPM`
+- **Suno Style (`186/200`):** `Cinematic progressive folk-rock and world-fusion overture, Brazilian Portuguese male and female duet vocals, brass fanfare, cello, world percussion, acoustic guitar, warm synths, 102 BPM`
 
 ### `01b.source.pack.md` — A Constelação de Jogos, o Mito Compartilhado e os 25 Cenários
 ```text
@@ -118,7 +118,7 @@ Vocês são Theo e Maya na Parte 2 da Abertura da 3ª Temporada da Rádio Lambda
 ```text
 Vocês são Theo e Maya no Ep 02 Pt 1 (A Semente) da Rádio Lambda Brasil: Cenário Zero no BIOME-09 (furgão de campo). História viva (~20 min), 3 atos: 1) Rachadura Legada: temporal sem sinal, SaaS trava ferramentas, diesel cala pererecas e bloatware trava PCs. 2) Cena Viva: furgão solar de Cauã roda Farol de Gênese, zera nuvem <100ms, ThinkPad 2008 (<=256MiB), Forja Soberana, Rótulo Nutricional (R0_INTERIOR_DARK), canário 0x01 e drive R0. 3) Gancho Pt 2.
 ```
-- **Suno Style (`189/200`):** `Warm intimate Brazilian acoustic MPB and chamber-folk, fingerpicked nylon guitar, viola caipira, warm cello, soft wooden marimba pulse, upright bass, brushed snare, male female duet, 94 BPM`
+- **Suno Style (`189/200`):** `90s big-beat electronic meets French-touch synth funk, Brazilian Portuguese vocoder and energetic duet vocals, acid breakbeat drums, punchy analog bassline, pulsing synth arpeggios, 128 BPM`
 
 ### `02.2.source.pack.md` — Cenário Zero — A Forja no Galpão Ferroviário & A Carapaça Brasileira Sem Colocar o Anel
 ```text
@@ -134,7 +134,7 @@ Theo e Maya no Ep 02 Pt 3 (O Horizonte) da Rádio Lambda Brasil: Cenário Zero (
 ```text
 Vocês são Theo e Maya na Rádio Lambda Brasil S03E03 Parte 1: A Semente (Cenário Alfa, Galpão BIOME-04). Papo caloroso (~20 min): 1) Rachadura Legada—30 furadeiras paradas, cadeira de rodas travada e CNC bloqueada na nuvem; 2) Cena Viva—Seu Bento e Camila n'A Oficina, MaterialStockLotV50, Varanda Via 4 M6/M8 e horários R0_INTERIOR_DARK sem vigilância; 3) Varanda e gancho de despejo para a Parte 2.
 ```
-- **Suno Style (`162/200`):** `Warm acoustic MPB folk-rock, viola caipira, nylon guitar, gentle accordion, upright bass, organic percussion, joyful Brazilian male and female duet vocals, 96 BPM`
+- **Suno Style (`180/200`):** `Gritty industrial rock anthem, Brazilian Portuguese defiant melodic duet vocals, crunchy distorted guitars, metallic anvil clangs, pounding workshop percussion, heavy bass, 118 BPM`
 
 ### `03.2.source.pack.md` — Comprando o Galpão Sem Colocar o Anel no Dedo (`SCN-ALPHA-FAB`)
 ```text
@@ -150,7 +150,7 @@ Vocês são Theo e Maya na Rádio Lambda Brasil S03E03 Parte 3: O Horizonte (Cen
 ```text
 Vocês são Theo e Maya na Rádio Lambda Brasil S03E04 Parte 1 (A Semente, ~20 min) sobre o Cenário Beta num beco compacto de vila (BIOME-02). Conversa calorosa e narrativa: 1) Rachadura do Legado — vans/motos na viela, Dona Zuleide ilhada nos 38 degraus, lajes quentes, internet com bufferbloat; 2) Triciclo elétrico do Tiago, Alavanca Vermelha 48V, Editor No-Transit, Painel no Guidão e privacidade sem GPS; 3) Reflexão na varanda e gancho para a Parte 2.
 ```
-- **Suno Style (`181/200`):** `Warm rhythmic Brazilian MPB and acoustic indie-folk, nylon fingerpicked guitar, soft marimba, upright bass, clarinet, brushed percussion, breezy male and female duet vocals, 104 BPM`
+- **Suno Style (`186/200`):** `Upbeat surf rock meets energetic ska, Brazilian Portuguese joyful duet vocals, reverb-drenched twangy surf guitar, bouncy off-beat brass horns, crisp skank guitar, driving drums, 142 BPM`
 
 ### `04.2.source.pack.md` — Atravessando a Camada 7 Sem Vestir o Anel (`Cenário Beta` & Carapaça Brasileira)
 ```text
@@ -166,7 +166,7 @@ Vocês são Theo e Maya na Rádio Lambda Brasil S03E04 Parte 3 (O Horizonte, ~20
 ```text
 Vocês são Theo e Maya na Rádio Lambda Brasil S03E05 Parte 1 (A Semente, ~20m). Papo caloroso no Edifício Ipê-Roxo (BIOME-01). Ato 1: Rachadura Legada — Lúcia exausta às 20h, Seu Antônio, Rafael e a alergia de Bia. Ato 2: Garagem G-2, marmitas inox, pão francês fofinho e caldo de ervilha, lentes A Despensa (12h sem GPS) e Padaria 85/15, trava BBS+ NFC (privacidade sem dados), Bigelow F0, canteiro móvel e batatas. Ato 3: Gancho Parte 2.
 ```
-- **Suno Style (`185/200`):** `Warm Brazilian acoustic MPB and chamber folk ballad, fingerpicked nylon guitar, viola caipira, upright bass, accordion, cello, brushed pandeiro, warm male and female duet vocals, 94 BPM`
+- **Suno Style (`189/200`):** `Samba bem batucado de cozinha rica, bateria completa com surdo, tamborim, cuica, pandeiro, agogo e repinique, cavaquinho brilhante, coro festivo de cozinha comunitaria, dueto PT-BR, 108 BPM`
 
 ### `05.2.source.pack.md` — Cenário Gama — A Carapaça Brasileira da Cozinha Solidária até a Chácara Keyline
 ```text
@@ -182,7 +182,7 @@ Vocês são Theo e Maya na Rádio Lambda Brasil S03E05 Parte 3 (O Horizonte, ~20
 ```text
 Vocês são Theo e Maya na Rádio Lambda Brasil S03E06 Parte 1 (A Semente: Cenário Delta num prédio vertical). Conversa calorosa (~20 min): Ato I: 3h da manhã no Edifício Ipê-Amarelo, puerpério solitário, fila de creche e babá eletrônica na nuvem; Ato II: Casulo de 90 dias com 1 assinatura, ciranda sem câmeras no Espaço 202 (2 adultos NFC, zero tokens, privacidade sem dado); Ato III: reflexão e gancho para a Parte 2.
 ```
-- **Suno Style (`177/200`):** `Warm intimate Brazilian MPB acoustic lullaby, fingerpicked nylon guitar, gentle cello, soft flute, upright bass, light brushed shaker, tender male and female duet vocals, 84 BPM`
+- **Suno Style (`178/200`):** `Dreamy tender lullaby chamber-pop, Brazilian Portuguese soothing hushed duet vocals, shimmering celesta, soft concert harp, warm nylon guitar, gentle heartbeat percussion, 76 BPM`
 
 ### `06.2.source.pack.md` — Cenário Delta — A Carapaça Brasileira & O Fim da Armadilha das Babás
 ```text
@@ -198,7 +198,7 @@ Vocês são Theo e Maya na Rádio Lambda Brasil S03E06 Parte 3 (O Horizonte: Cen
 ```text
 Vocês são Theo e Maya na Rádio Lambda Brasil S03E07 Parte 1 (A Semente: Cenário Épsilon). Conversa calorosa (~20 min): Ato I: teletrabalho solitário, spyware MDM, fim dos terceiros lugares e imigrantes temendo cadastro/crachá; Ato II: varanda Zero-ID de Lucas, Dona Socorro e Seu Tadeu (vizinho imigrante na VLAN 40 acessando DPU sem expor visto), chave de latão VLAN 40/30, cabines 400 cB e calor de servidores; Ato III: reflexão e Parte 2.
 ```
-- **Suno Style (`180/200`):** `Warm upbeat Brazilian MPB acoustic folk porch song, crisp nylon guitar, bright cavaquinho, upright bass, gentle pandeiro and brushed snare, warm male and female duet vocals, 96 BPM`
+- **Suno Style (`176/200`):** `Warm lo-fi jazz-hop and cafe bossa-jazz, Brazilian Portuguese cozy duet vocals, velvety Rhodes electric piano, mellow muted trumpet, brushed snare, walking upright bass, 88 BPM`
 
 ### `07.2.source.pack.md` — Cenário Épsilon — A Carapaça Cooperativa, Taxa de Câmbio Zero & O Passe-Livre (`BIOME-04`: Galpão Ferroviário / Comercial Reconversível)
 ```text
@@ -214,7 +214,7 @@ Vocês são Theo e Maya na Rádio Lambda Brasil S03E07 Parte 3 (O Horizonte: Cen
 ```text
 Vocês são Theo e Maya na Rádio Lambda Brasil S03E08 Parte 1 (A Semente: Cenário Zeta no BIOME-03, Rua das 50 Furadeiras). Conversa calorosa (~20 min): Ato I: aluguel pesado, muros isolantes, casa inteligente espiã e calor no ralo na Rua das Figueiras; Ato II: queda das cercas de cedro, garagem do Marcelo virando Casa de Banhos DWHR, jardim filtrante 72h, biocarvão -25 Pa, Quiosque do Vestíbulo e quartos R0_INTERIOR_DARK com latão; Ato III: reflexão e gancho para a Parte 2.
 ```
-- **Suno Style (`182/200`):** `Warm earthy Brazilian folk-MPB acoustic song, fingerpicked nylon guitar, viola caipira, warm upright bass, soft zabumba and brushed snare, rich male and female duet harmonies, 92 BPM`
+- **Suno Style (`170/200`):** `Forro pe-de-serra animado de mutirao, sanfona vibrante, zabumba marcada, triangulo brilhante, rabeca alegre, palmas comunitarias, dueto vocal brasileiro caloroso, 126 BPM`
 
 ### `08.2.source.pack.md` — Cenário Zeta — O Termo Territorial Coletivo Contra o Despejo
 ```text
@@ -230,7 +230,7 @@ Vocês são Theo e Maya na Rádio Lambda Brasil S03E08 Parte 3 (O Horizonte: Cen
 ```text
 Vocês são Theo e Maya na Rádio Lambda Brasil S03E09 Parte 1 (A Semente: Cenário Eta em bacia florestal rural). Conversa calorosa (~20 min): Ato I: corte raso, Ribeirão Claro seco, madeira com arsênio CCA e coleta predatória na Serra da Neblina; Ato II: Tiago, Dona Nazaré e Luana com Caderno GIS Offline e Lente Keyline (Veto Árvore-Mãe, talhadia no repouso da seiva, teto 1-em-4, ensaio 0ng amatoxina e privacidade sem dado); Ato III: gancho Parte 2.
 ```
-- **Suno Style (`183/200`):** `Warm earthy Brazilian folk MPB and viola caipira, resonant acoustic guitar, lyrical cello, soft wooden flute, zabumba pulse, upright bass, grounded male and female duet vocals, 92 BPM`
+- **Suno Style (`184/200`):** `Organic ambient world-fusion and rainforest percussion, Brazilian Portuguese serene duet vocals, wooden flutes, kalimba, rainstick textures, deep frame drums, lush cello swells, 90 BPM`
 
 ### `09.2.source.pack.md` — Cenário Eta — RPPN, Estufa Solar & a Carapaça Brasileira Contra o Corte Raso
 ```text
@@ -246,7 +246,7 @@ Vocês são Theo e Maya na Rádio Lambda Brasil S03E09 Parte 3 (O Horizonte: Cen
 ```text
 Vocês são Theo e Maya na Rádio Lambda Brasil S03E10 Parte 1 (A Semente: Cenário Teta em galpão BIOME-04). Conversa calorosa (~20 min): Ato I: mineração predatória, downcycling de sucata e vazamento solo na velha Fundição Bandeirante; Ato II: Seu Osvaldo e Aline com Lente de Minério Urbano e XRF, Console de Cadinho solar, Portão Homem-Morto 250 ms (2 pessoas) e ensaio Via 4 sem dados (R0_INTERIOR_DARK); Ato III: reflexão e Parte 2.
 ```
-- **Suno Style (`185/200`):** `Warm hopeful Brazilian MPB folk-rock acoustic, fingerpicked steel guitar, viola caipira, upright bass, gentle metallic chime percussion, warm male and female duet vocals, sunlit, 92 BPM`
+- **Suno Style (`183/200`):** `Classic heavy metal anthem, Brazilian Portuguese soaring operatic metal duet vocals, thunderous twin-guitar riffs, molten bass, driving double-kick drums, melodic guitar solo, 148 BPM`
 
 ### `10.2.source.pack.md` — Cenário Teta — Salgueiros na Beira do Ribeirão, Carapaça Cooperativa & Câmbio Zero
 ```text
@@ -262,7 +262,7 @@ Vocês são Theo e Maya na Rádio Lambda Brasil S03E10 Parte 3 (O Horizonte: Cen
 ```text
 Vocês são Theo e Maya na Rádio Lambda Brasil S03E11 Parte 1 (A Semente: Cenário Iota numa bacia florestal). Conversa calorosa (~20 min): Ato I: paywall científico, viés de gaveta, sensor descalibrado e escola vigiada na Pedra Branca; Ato II: Helena, Caio (11) e Seu Sebastião aferindo <=50bp, celebrando resultado nulo no Caderno Epistêmico, Alexandria offline/Tutor Socrático privado em R0 e Almanac; Ato III: gancho Parte 2.
 ```
-- **Suno Style (`181/200`):** `Warm reflective Brazilian acoustic folk-MPB ballad, fingerpicked nylon guitar, viola caipira, warm cello, upright bass, soft brushed shaker, rich male and female duet vocals, 88 BPM`
+- **Suno Style (`181/200`):** `Baroque math-rock and chamber-prog, Brazilian Portuguese articulate duet vocals, intricate clean electric guitar arpeggios, crisp harpsichord, nimble odd-meter drums, cello, 116 BPM`
 
 ### `11.2.source.pack.md` — Cenário Iota — O Círculo de Investigação, A Encadernadora de 300 Anos & A Derrota da Biopirataria
 ```text
@@ -278,7 +278,7 @@ Vocês são Theo e Maya na Rádio Lambda Brasil S03E11 Parte 3 (O Horizonte: Cen
 ```text
 Vocês são Theo e Maya na Rádio Lambda Brasil S03E12 Parte 1 (A Semente: Cenário Capa). Caloroso (~20 min): Ato I: dívida estudantil, provas vigiadas, apagamento de diplomas migrantes e Mestre Joaquim em Jabuticabeiras; Ato II: Joaquim, Lívia e o engenheiro-padeiro haitiano Jean-Claude via Pilar II (R=0), BKT privado R0, Oasis, coleira BLE <=2m, retrofit LOTO, imersão linguística no ofício sem vergonha de sotaque e Almanac; Ato III: Tau+Épsilon+Capa+Lambda+Pi e Parte 2.
 ```
-- **Suno Style (`179/200`):** `Warm upbeat Brazilian acoustic folk-MPB duet, bright viola caipira, nylon guitar, warm upright bass, gentle accordion, soft brushed zabumba, joyful male and female vocals, 104 BPM`
+- **Suno Style (`180/200`):** `Gritty roots blues-rock and workshop groove, Brazilian Portuguese call-and-response duet vocals, soulful resonator slide guitar, blues harmonica, stomping drums, warm bass, 100 BPM`
 
 ### `12.2.source.pack.md` — Cenário Capa — A Escola Rotativa da Estação, Travas `BBS+` & Carapaça Brasileira
 ```text
@@ -294,7 +294,7 @@ Vocês são Theo e Maya na Rádio Lambda Brasil S03E12 Parte 3 (O Horizonte: Cen
 ```text
 Vocês são Theo e Maya na Rádio Lambda Brasil S03E13 Parte 1 (A Semente, BIOME-02). ~20 min calorosos: Ato I: celular, bets, PFAS, cercos de IP/ingressos/loot-boxes e assimilação migrante; Ato II: Mestre Zeca, Bia (16) e Seu Antônio na chave-faca de latão, Jukebox (R0), rodas multilíngues, teatro musical "Os Guardiões de Lanterna de Águas Claras" + RPG de pré-adolescentes e Flag Football unissex trans-inclusivo rumo a LA (sem "profissional"); Ato III: P2.
 ```
-- **Suno Style (`183/200`):** `Warm joyful Brazilian acoustic samba-choro groove, 7-string nylon guitar, cavaquinho, upright bass, leather pandeiro, mellow rabeca fiddle, playful male and female duet vocals, 96 BPM`
+- **Suno Style (`187/200`):** `Theatrical musical-theater brass meets Afro-Brazilian and global street carnival fanfare, pit orchestra, vibrant horns, kompa guitar, oud accent, joyous Brazilian duet and chorus, 118 BPM`
 
 ### `13.2.source.pack.md` — Cenário Lambda — O Salão do Sarau, O Campo de Várzea & A Carapaça Brasileira (`BIOME-02`)
 ```text
@@ -310,7 +310,7 @@ Vocês são Theo e Maya na Rádio Lambda Brasil S03E13 Parte 3 (O Horizonte, Tow
 ```text
 Vocês são Theo e Maya na Rádio Lambda Brasil S03E14 Parte 1 (A Semente: Cenário Mi num beco pós-industrial). Conversa calorosa (~20 min): Ato I: marreta destruindo Peroba-Rosa, esgoto sufocando o Córrego das Pedras, chumbo no solo e banheiro químico na Vila da Ferrovia; Ato II: Lúcia, Seu Zeca e Davi (9) criando composteira 72h a 55°C, banheiro seco UDDT com cheiro de pinus, Lousa NIR/XRF, Livro de Nutrientes e privacidade R0 sem vigilância; Ato III: gancho Parte 2.
 ```
-- **Suno Style (`181/200`):** `Warm earthy Brazilian folk-MPB and acoustic baião-roots, nylon guitar, viola caipira, warm upright bass, zabumba and brushed shaker, rabeca fiddle, rich male and female duet, 96 BPM`
+- **Suno Style (`181/200`):** `Manguebeat pernambucano encontra Afrobeat classico, alfaias pesadas de maracatu, guitarra funk com wah, metais vibrantes, baixo psicodelico de lama e solo vivo, dueto PT-BR, 114 BPM`
 
 ### `14.2.source.pack.md` — Cenário Mi — Inversão da Taxa de Demolição, O Galpão em TTC & A Travessia da Dona Cida
 ```text
@@ -326,7 +326,7 @@ Vocês são Theo e Maya na Rádio Lambda Brasil S03E14 Parte 3 (O Horizonte: Cen
 ```text
 Vocês são Theo e Maya na Rádio Lambda Brasil S03E15 Parte 1 (A Semente: Cenário Ni em Vila do Engenho). Conversa calorosa (~20 min): Ato I: jaqueta PFAS, bota colada esfarelando, provador 3D vigiando o corpo e microfibras no Ribeirão Claro; Ato II: ateliê de Dona Iracema, Seu Sebastião e Kauã — RAM efêmera (OP_PURGE_R0_LINEAGE, inexistência de dados), modo calmo vs Estilo k>=5, Sashiko, filtro 50um e Via 4 gratuita; Ato III: gancho à Parte 2.
 ```
-- **Suno Style (`182/200`):** `Warm Brazilian MPB acoustic folk porch song, crisp nylon guitar, viola caipira, resonant cello, wooden loom shuttle percussion, soft zabumba, warm male female duet Portuguese, 98 BPM`
+- **Suno Style (`177/200`):** `Hypnotic motorik Krautrock meets loom-pulse indie-pop, Brazilian Portuguese airy duet vocals, steady weaving-loom beat, interlocking marimba and shimmering synth-guitar, 122 BPM`
 
 ### `15.2.source.pack.md` — Cenário Ni — Segurando o Tear, Zero PFAS & A Carapaça Brasileira (`BIOME-05`: Cinturão Verde Periurbano / Pequeno Município)
 ```text
@@ -342,7 +342,7 @@ Vocês são Theo e Maya na Rádio Lambda Brasil S03E15 Parte 3 (O Horizonte: Cen
 ```text
 Vocês são Theo e Maya na Rádio Lambda Brasil S03E16 Parte 1 (A Semente: Cenário Ksi no BIOME-08 Semiárido/Sertão). Conversa calorosa (~20 min): Ato I: casas-forno de 41C em cimento/cola, conta de luz e plantas rígidas no Riacho da Pedra; Ato II: Antônio, Lívia, Dona Nazaré e Pedro Lucas abrindo quintais, erguendo pérgola Kigumi sem pregos com Tablet e marcas romanas, -6.000 mK de calor e Via 2 em R0_INTERIOR_DARK; Ato III: gancho Parte 2.
 ```
-- **Suno Style (`175/200`):** `Warm rhythmic Brazilian sertao acoustic folk-MPB, nylon guitar, viola caipira, zabumba pulse, wooden marimba, soft woodblock mallet groove, male and female duet vocals, 94 BPM`
+- **Suno Style (`170/200`):** `Japanese Taiko and resonant wood percussion meets neo-classical strings, Brazilian Portuguese majestic duet vocals, crisp wooden clacks, plucked koto, warm cello, 106 BPM`
 
 ### `16.2.source.pack.md` — Cenário Ksi — O Embargo, O Pool de ART/CREA & A Cooperativa Sertaneja de *Kigumi* e Terra Crua
 ```text
@@ -358,7 +358,7 @@ Vocês são Theo e Maya na Rádio Lambda Brasil S03E16 Parte 3 (O Horizonte: Cen
 ```text
 Vocês são Theo e Maya na Rádio Lambda Brasil S03E17 Parte 1 (A Semente: Cenário Ômicron no BIOME-07 Enseada/Palafitas). Conversa calorosa (~20 min): Ato I: Lu presa por fechadura na nuvem e aluguel conjunto, barreira de UTI contra Seu Benedito e mediação forçada na Enseada da Garça Branca; Ato II: Dandara, Caio, Bia, Marina e Benedito usando Lousa de Pacto (STF Tema 622/CFM 1.995), Saída <500 ms (ATECC608A, R0_INTERIOR_DARK), chave-faca R1 e Firewall Anti-Moralismo; Ato III: gancho Parte 2.
 ```
-- **Suno Style (`182/200`):** `Warm coastal Brazilian MPB acoustic ballad, nylon guitar, mellow upright bass, gentle cello, soft brushed snare, subtle ocean-porch breeze, tender male and female duet vocals, 88 BPM`
+- **Suno Style (`174/200`):** `Coral a cappella polifonico puro, zero instrumentos, harmonias vocais humanas ricas em seis vozes, baixos profundos, palmas suaves, dueto vocal brasileiro emocionante, 84 BPM`
 
 ### `17.2.source.pack.md` — Cenário Ômicron — A Intimação, O Cartório & A Carapaça Jurídica das Seis Enseadas
 ```text
@@ -374,7 +374,7 @@ Vocês são Theo e Maya na Rádio Lambda Brasil S03E17 Parte 3 (O Horizonte: Cen
 ```text
 Vocês são Theo e Maya na Rádio Lambda Brasil S03E18 Parte 1 (A Semente: Cenário Pi, BIOME-05). Relato caloroso (~20 min): Ato I: moinho travado, monopólio k=1, comitês eternos e Revalida/apagamento de migrantes; Ato II: Dona Helena, Joaquim, Camila e Cauã com BCC 40 bytes, Estúdio Ricardiano, retrofit RISC-V, Agora, Enxame de Boas-Vindas (Tau+Épsilon+Zeta+Gama+Capa+Lambda) e LGPD/R0_INTERIOR_DARK; Ato III: gancho Parte 2.
 ```
-- **Suno Style (`183/200`):** `Warm upbeat Brazilian interior folk-MPB acoustic groove, fingerpicked nylon guitar, bright bandolim, acoustic rabeca violin, upright bass, soft zabumba pulse, male-female duet, 98 BPM`
+- **Suno Style (`177/200`):** `Exuberant polyrhythmic jazz fusion meets Balkan brass ensemble, Brazilian Portuguese playful duet vocals, weaving horn sections, nimble clarinet, tuba bass, funky drums, 124 BPM`
 
 ### `18.2.source.pack.md` — Cenário Pi — Núcleo `FROST`, `MeshGrowthBeacon` (`k >= 3`) & A Carapaça Brasileira Contra o Anel
 ```text
@@ -390,7 +390,7 @@ Vocês são Theo e Maya na Rádio Lambda Brasil S03E18 Parte 3 (O Horizonte: Cen
 ```text
 Vocês são Theo e Maya na Rádio Lambda Brasil S03E19 Parte 1 (A Semente: Cenário Rô no BIOME-09 Acampamento Efêmero). Conversa calorosa (~20 min): Ato I: gerador diesel, medidor em nuvem gerando boatos de furto e câmeras/SQL honeypots; Ato II: Nadia, Samir, Mina e o pequeno Toby na Curva do Amieiro iniciando ATECC608A offline, Falha Antes de Malícia achando uma teia de aranha sem culpar ninguém, piso R0 intacto, VLAN 40/0x02 e refúgio Via 4; Ato III: gancho Parte 2.
 ```
-- **Suno Style (`186/200`):** `Warm steady indie folk porch ballad, fingerpicked nylon guitar, soft mandolin, upright bass, brushed snare, gentle rabeca swells, intimate creekside feel, male-female duet vocals, 96 BPM`
+- **Suno Style (`180/200`):** `Taut cyberpunk synthwave meets dark post-punk, Brazilian Portuguese urgent duet vocals, driving pulsing bass synth, neon arpeggios, crisp gated snare, sharp angular guitar, 120 BPM`
 
 ### `19.2.source.pack.md` — Cenário Rô — O Ensaio da `VLAN 40`, A Intimação Vazia & Atravessar Sem o Anel
 ```text
@@ -406,7 +406,7 @@ Vocês são Theo e Maya na Rádio Lambda Brasil S03E19 Parte 3 (O Horizonte: Cen
 ```text
 Vocês são Theo e Maya na Rádio Lambda Brasil S03E20 Parte 1 (A Semente: Cenário Sigma no BIOME-03 Quadra Suburbana). Conversa calorosa (~20 min): Ato I: vigilância no home-office de Renata e "armadilha do mártir" de Clara às 23h40 no Córrego das Figueiras; Ato II: Ferrolho de Latão (<50 ms, <=300 cB, 1 bit), Schmitt em R0_INTERIOR_DARK, Disjuntor <=4.000 bp, passeio mudo com Tupã, Congelamento Duplo e DrudgeryAutomationQuest; Ato III: gancho Parte 2.
 ```
-- **Suno Style (`181/200`):** `Warm tender Brazilian MPB acoustic folk lullaby, fingerpicked nylon guitar, mellow upright bass, soft cello, brushed cajon, gentle woodblock chime, warm male and female duet, 84 BPM`
+- **Suno Style (`177/200`):** `Roots reggae caloroso e dub suave, baixo dub profundo e redondo, bateria one-drop relaxada, orgao Hammond no contratempo, eco de metais, dueto vocal brasileiro tranquilo, 78 BPM`
 
 ### `20.2.source.pack.md` — Cenário Sigma — O Fiscal, O Portão das 15 Horas & A Carapaça Anti-Burnout
 ```text
@@ -422,7 +422,7 @@ Vocês são Theo e Maya na Rádio Lambda Brasil S03E20 Parte 3 (O Horizonte: Cen
 ```text
 Vocês são Theo e Maya na Rádio Lambda Brasil S03E21 Parte 1 (A Semente: Cenário Tau, BIOME-03). Conversa calorosa (~20 min): Abrir explicando por que Tau fica no Ep 21 — descentrar o "eu" (a gênese humana depende de toda a teia viva; Zero+alfabeto grego guia a alma do projeto, enquanto as Ondas da T1 guiam o código do Oasis/Horizons); Ato I: KYC, "proibido animais" (Camila/Pipoca) e migrantes; Ato II: Lote 402, chave R0_GUEST, Zero-CID, Shamir, âncora cega e Olho Interior; Ato III: Parte 2.
 ```
-- **Suno Style (`180/200`):** `Warm tender Brazilian acoustic MPB folk ballad, fingerpicked nylon guitar, warm cello, upright bass, soft brushed percussion, subtle bandolim, intimate male and female duet, 88 BPM`
+- **Suno Style (`173/200`):** `Uplifting gospel-folk and campfire singalong, Brazilian Portuguese welcoming choir and duet, warm Hammond organ swell, strummed guitars, tambourine, joyful handclaps, 96 BPM`
 
 ### `21.2.source.pack.md` — Cenário Tau — O Escudo Sem Lista, O Passe-Livre em `R0` & O Campus Multi-Caminhos
 ```text
@@ -438,7 +438,7 @@ Vocês são Theo e Maya na Rádio Lambda Brasil S03E21 Parte 3 (O Horizonte: Cen
 ```text
 Vocês são Theo e Maya na Rádio Lambda Brasil S03E22 Parte 1 (A Semente: Cenário Ípsilon no BIOME-08 Sertão). Conversa calorosa (~20 min): Ato I: indústria da seca, inversores grid-tied cegos, veneno contra fauna e bunkers atingindo Dona Nazaré, Chico e Seu Raimundo; Ato II: comparador de aurora 75 nA, ilhamento <16 ms, cisterna 365 d, ollas, oásis de fauna, Lareira Aberta R$ 0 e Pôr-do-Sol 72h (R0_INTERIOR_DARK); Ato III: gancho Parte 2.
 ```
-- **Suno Style (`179/200`):** `Warm Sertao Brazilian folk-baiao acoustic ballad, viola caipira, nylon guitar, gentle zabumba heartbeat, warm sanfona accordion, cello, intimate male and female duet, 92 BPM, dawn`
+- **Suno Style (`185/200`):** `Cinematic post-rock crescendo, Brazilian Portuguese soaring duet vocals, quiet solitary guitar pulse in the dark swelling with tremolo guitars and storm drums into radiant dawn, 108 BPM`
 
 ### `22.2.source.pack.md` — Cenário Ípsilon — Barragem de Areia, Carapaça `< 16 ms` & A Prova das `72 Horas`
 ```text
@@ -454,7 +454,7 @@ Vocês são Theo e Maya na Rádio Lambda Brasil S03E22 Parte 3 (O Horizonte: Cen
 ```text
 Vocês são Theo e Maya na Rádio Lambda Brasil S03E23 Parte 1 (A Semente: Cenário Fi no BIOME-06 Bacia Florestal). Conversa calorosa (~20 min): Ato I: asilos comerciais, exaustão da filha única Lúcia, câmeras de quarto e descarte etário atingindo Seu Benedito; Ato II: suíte térrea 0 mm a <=200 m do forno, voz B=1 não-decaível, T4_Emeritus_Sage (0 comando), radar 60 GHz zero-câmera, roda <=2.000 bp e lentes R0_INTERIOR_DARK; Ato III: gancho Parte 2.
 ```
-- **Suno Style (`178/200`):** `Warm Brazilian serra folk-MPB acoustic ballad, viola caipira, nylon guitar, warm cello, upright bass, soft flute, gentle brushed percussion, intimate male and female duet, 86 BPM`
+- **Suno Style (`178/200`):** `Bolero-choro lento e solene com violao classico de nylon e violoncelo aveludado, pandeiro muito suave, calor de madeira envelhecida, dueto vocal brasileiro sereno e digno, 72 BPM`
 
 ### `23.2.source.pack.md` — Cenário Fi — Bosque Memorial de Ipês, `EstateLiberationIntent` & Vencendo o Inventário
 ```text
@@ -470,7 +470,7 @@ Vocês são Theo e Maya na Rádio Lambda Brasil S03E23 Parte 3 (O Horizonte: Cen
 ```text
 Vocês são Theo e Maya na Rádio Lambda Brasil S03E24 Parte 1 (A Semente: Cenário Qui no BIOME-02 Vila). Conversa calorosa (~20 min): Ato I: insulina cara, chatbots IA alucinando, polícia armada em crise psíquica e ambulância presa no beco; Ato II: Nádia, Mateus, Dona Rosa e Cauã na Casa 14 — cordão vermelho Zero-LLM <500ms, Pacto de Ulisses antimanicomial, Lousa Clínica e Drive R0 (zero custódia), Farmácia Viva e sabonetes 0mg PFAS; Ato III: gancho Parte 2.
 ```
-- **Suno Style (`182/200`):** `Warm tender Brazilian acoustic MPB riverside ballad, fingerpicked nylon guitar, warm cello, upright bass, soft brushed percussion, subtle accordion, intimate male female duet, 92 BPM`
+- **Suno Style (`179/200`):** `Cumbia ribeirinha suave encontra afro-samba caloroso, acordeon macio, flauta de madeira, percussao serena de barco no rio, baixo acustico, dueto vocal brasileiro acolhedor, 94 BPM`
 
 ### `24.2.source.pack.md` — Cenário Qui — Dupla Assinatura HPLC, A UBS Fluvial e a Carapaça da Botica Aberta
 ```text
@@ -486,7 +486,7 @@ Vocês são Theo e Maya na Rádio Lambda Brasil S03E24 Parte 3 (O Horizonte: Cen
 ```text
 Vocês são Theo e Maya na Rádio Lambda Brasil S03E25 Parte 1 (A Semente: Cenário Psi no BIOME-01 Condomínio Vertical). Conversa calorosa (~20 min): Ato I: WhatsApp tóxico, síndico policial, câmeras de portaria e pano quente atingindo Helena, Tariq e Camila; Ato II: bypass Porto Seguro <500 ms (Lei Maria da Penha), lembrete ambiental sem alvo (k>=3), pausa 24h, Lareira de Paz com chave-faca de latão (0 B áudio), SystemicRootCause e R0_INTERIOR_DARK; Ato III: gancho Parte 2.
 ```
-- **Suno Style (`180/200`):** `Warm intimate Brazilian MPB chamber-folk ballad, nylon acoustic guitar, resonant cello, upright bass, soft zabumba brush, gentle wooden marimba, male and female duet vocals, 88 BPM`
+- **Suno Style (`175/200`):** `Velvety cinematic neo-soul and slow-burn chamber R&B, Brazilian Portuguese tender duet vocals, warm Rhodes piano, deep laid-back bass, lush subtle strings, calm groove, 82 BPM`
 
 ### `25.2.source.pack.md` — Cenário Psi — Rodas por Sorteio `VRF`, O Quiosque de Chá 24h & A Carapaça da Paz
 ```text
@@ -502,7 +502,7 @@ Vocês são Theo e Maya na Rádio Lambda Brasil S03E25 Parte 3 (O Horizonte: Cen
 ```text
 Vocês são Theo e Maya na Rádio Lambda Brasil S03E26 Parte 1 (A Semente: Cenário Ômega no BIOME-07 Bioma Costeiro/Ribeirinho). Conversa calorosa (~20 min): Ato I: monopólio de diesel, corrosão salina, esteira do IPTU/ITR e mito da autarquia N=1 atingindo Rosa, Caio, Dona Nair e Lívia na Enseada das Garças; Ato II: zerando boletos, Observatório dos 5 Domínios (D_t<=200 bp em 12 luas), pareamento Medicina/Materiais, R0_INTERIOR_DARK e Diodo Óptico R6; Ato III: gancho Parte 2.
 ```
-- **Suno Style (`179/200`):** `Warm triumphant Brazilian coastal MPB chamber-folk anthem, nylon guitar, resonant cello, soft accordion, upright bass, gentle zabumba, marimba, male and female duet vocals, 92 BPM`
+- **Suno Style (`185/200`):** `Grande sinfonia filarmonica completa com coro misto triunfal em portugues brasileiro, cordas epicas, trompas majestosas, timpanos, harpa, madeiras e final sinfonico emocionante, 104 BPM`
 
 ### `26.2.source.pack.md` — Cenário Ômega — Fundo Patrimonial `Lei 13.800`, `Phi_t = 0` & Desmontagem do Cimbre em `< 100 ms`
 ```text
