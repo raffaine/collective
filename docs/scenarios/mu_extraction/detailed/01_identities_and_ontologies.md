@@ -177,12 +177,102 @@ col:UrineDivertingDryCompostToiletBlueprintShape
         sh:minInclusive 1 ;
         sh:minCount 1 ; sh:maxCount 1 ;
     ] .
+
+col:HumanSpaceSanitationAndFeedstockHarvestShape a sh:NodeShape ;
+    sh:targetClass col:HumanSpaceSanitationAndFeedstockHarvestIntent ;
+    sh:property [
+        sh:path col:chiHygieneDesignationTier ;
+        sh:datatype xsd:string ;
+        sh:in ( "TIER_1_CONVIVIAL_LIVING_SPACE" "TIER_2_FOOD_GRADE_HEARTH_AND_VESSEL" "TIER_3_CLINICAL_ASEPTIC_AND_BIOHAZARD" ) ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:toxicChlorineQuatVocMassMg ;
+        sh:datatype xsd:long ;
+        sh:hasValue 0 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:sanitationPathogenReductionMinBp ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 9900 ;
+        sh:maxInclusive 10000 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:circularSoapAndEthanolFeedstockSourcedBp ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 8000 ;
+        sh:maxInclusive 10000 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:clientSiteCircularFeedstockHarvestedVerified ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:sanitationCasteStratificationBanned ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:ergonomicDrudgeryAutomationEnabled ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:nodeCommonsLegalLiabilityShielded ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:statutoryMinimumWageAndUnionFloorCompliant ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:r0PersonalFiatCustodyByCollectiveForbidden ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:collectiveFiduciaryLiabilityZero ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:layer7FreePassPersonalBufferEnabled ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:storageVolumeCm3 ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:transportMassMg ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] .
 ```
 
 ### Constitutional Cross-Property `SHACL-SPARQL` Invariants
 1. **Immutable Taint Quarantine Invariant (`ERR_TAINT_LINEAGE_VIOLATION`):** Any stock lot where `xrfLeadPpmBp > 9000` ($> 90\,\mathrm{ppm}$ surface lead) or `xrfArsenicPpmBp > 200` ($> 2\,\mathrm{ppm}$ `CCA` arsenic) or derived from brownfield hyperaccumulator harvest MUST carry `taintStatus = "TAINTED_HEAVY_METAL_ASH"` and `streamCategory = "QUARANTINED_HAZARDOUS_OR_PHYTOMINING_ASH"`, and can only name a `Scenario Theta` closed vitrification/smelting node as its downstream recipient.
 2. **72-Hour Continuous Thermophilic Class-A Gate (`ERR_UNSANITIZED_BIOSOLID_RELEASE`):** Any lot with `streamCategory = "STREAM_5_CLASS_A_COMPOST_STRUVITE_AND_TERRA_PRETA"` cannot transition from `taintStatus = "UNSANITIZED_BIOSOLIDS"` to `"CLEAN_VERIFIED"` unless `compostThermophilicTempMinMk >= 328150` ($55.0^\circ\mathrm{C}$) AND `compostHoldDurationMinS >= 259200` ($72\text{ hours}$ uninterrupted).
 3. **Zero-Dumping Constitutional Covenant (`ERR_HAZARDOUS_EXPORT_PROHIBITED`):** `hazardousExternalExportPermitted` is pinned to `false` in hardware and `SHACL`; any attempt to route `TAINTED_HEAVY_METAL_ASH` to an external Layer 7 landfill or export broker aborts immediately.
+4. **Zero-Toxin, Anti-Caste & $R_0$ Statutory Wage Sanitation Invariant (`ERR_SANITATION_TOXIN_OR_CASTE_VIOLATION`):** Every `HumanSpaceSanitationAndFeedstockHarvestIntent` MUST enforce `toxicChlorineQuatVocMassMg == 0` (barring chlorine bleach, quaternary ammonium, PFAS, and synthetic VOCs that poison stewards' lungs and `Scenario Beta`/`Eta` greywater reed-beds), `sanitationCasteStratificationBanned == true` (`Scenario Sigma` rotating chore parity & ergonomic limits), and—whenever servicing external Layer 7 contracts—`nodeCommonsLegalLiabilityShielded == true` inside `Scenario Epsilon` with guaranteed statutory minimum wage + union floor settled directly to stewards' non-custodial `Scenario Tau` $R_0$ Private Fiat Funds (`collectiveFiduciaryLiabilityZero == true`).
 
 ---
 

@@ -346,6 +346,109 @@ This canonical intent coordinates the parametric fabrication (`Scenario Alpha`),
 }
 ```
 
+### 2.3 Montage 3: `HumanSpaceSanitationAndCircularHygieneMontageV50` & `HumanSpaceSanitationAndFeedstockHarvestIntent` (`Mu` + `Chi` + `Epsilon` + `Sigma` + `Tau` + `Beta` + `Omega`)
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "col": "https://w3id.org/collective/v1/",
+    "montageId": "col:montageId",
+    "montageType": "col:montageType",
+    "intentType": "col:intentType",
+    "anchorNodeClass": "col:anchorNodeClass",
+    "chiHygieneDesignationTier": "col:chiHygieneDesignationTier",
+    "toxicChlorineQuatVocMassMg": "col:toxicChlorineQuatVocMassMg",
+    "sanitationPathogenReductionMinBp": "col:sanitationPathogenReductionMinBp",
+    "circularSoapAndEthanolFeedstockSourcedBp": "col:circularSoapAndEthanolFeedstockSourcedBp",
+    "clientSiteCircularFeedstockHarvestedVerified": "col:clientSiteCircularFeedstockHarvestedVerified",
+    "sanitationCasteStratificationBanned": "col:sanitationCasteStratificationBanned",
+    "ergonomicDrudgeryAutomationEnabled": "col:ergonomicDrudgeryAutomationEnabled",
+    "nodeCommonsLegalLiabilityShielded": "col:nodeCommonsLegalLiabilityShielded",
+    "statutoryMinimumWageAndUnionFloorCompliant": "col:statutoryMinimumWageAndUnionFloorCompliant",
+    "r0PersonalFiatCustodyByCollectiveForbidden": "col:r0PersonalFiatCustodyByCollectiveForbidden",
+    "collectiveFiduciaryLiabilityZero": "col:collectiveFiduciaryLiabilityZero",
+    "layer7FreePassPersonalBufferEnabled": "col:layer7FreePassPersonalBufferEnabled",
+    "crossSubsidizedNonMonetizableScenarios": "col:crossSubsidizedNonMonetizableScenarios",
+    "storageVolumeCm3": "col:storageVolumeCm3",
+    "transportMassMg": "col:transportMassMg",
+    "montageStages": "col:montageStages",
+    "stageOrder": "col:stageOrder",
+    "scenarioSlug": "col:scenarioSlug",
+    "intentDispatched": "col:intentDispatched"
+  },
+  "montageId": "urn:uuid:c8f4b219-4a62-4e8d-9311-62c8e14a9050",
+  "montageType": "HumanSpaceSanitationAndCircularHygieneMontageV50",
+  "intentType": "HumanSpaceSanitationAndFeedstockHarvestIntent",
+  "anchorNodeClass": "MuBiorefineryAndTerraPretaNode",
+  "chiHygieneDesignationTier": "TIER_3_CLINICAL_ASEPTIC_AND_BIOHAZARD",
+  "toxicChlorineQuatVocMassMg": 0,
+  "sanitationPathogenReductionMinBp": 9990,
+  "circularSoapAndEthanolFeedstockSourcedBp": 9200,
+  "clientSiteCircularFeedstockHarvestedVerified": true,
+  "sanitationCasteStratificationBanned": true,
+  "ergonomicDrudgeryAutomationEnabled": true,
+  "nodeCommonsLegalLiabilityShielded": true,
+  "statutoryMinimumWageAndUnionFloorCompliant": true,
+  "r0PersonalFiatCustodyByCollectiveForbidden": true,
+  "collectiveFiduciaryLiabilityZero": true,
+  "layer7FreePassPersonalBufferEnabled": true,
+  "crossSubsidizedNonMonetizableScenarios": [
+    "delta_nursery",
+    "phi_elder",
+    "chi_paramedic",
+    "eta_coppice",
+    "lambda_festival"
+  ],
+  "storageVolumeCm3": 385000,
+  "transportMassMg": 195000000,
+  "montageStages": [
+    {
+      "stageOrder": 1,
+      "scenarioSlug": "chi_paramedic",
+      "intentDispatched": "HumanSpaceHygieneDesignationIntent",
+      "storageVolumeCm3": 45000,
+      "transportMassMg": 28000000
+    },
+    {
+      "stageOrder": 2,
+      "scenarioSlug": "mu_extraction",
+      "intentDispatched": "SolventAndPolymerRecoveryIntent",
+      "storageVolumeCm3": 60000,
+      "transportMassMg": 52000000
+    },
+    {
+      "stageOrder": 3,
+      "scenarioSlug": "sigma_burnout",
+      "intentDispatched": "ChorePoolRotationIntent",
+      "storageVolumeCm3": 35000,
+      "transportMassMg": 15000000
+    },
+    {
+      "stageOrder": 4,
+      "scenarioSlug": "beta_transit",
+      "intentDispatched": "ClientSiteCircularFeedstockBackhaulIntent",
+      "storageVolumeCm3": 245000,
+      "transportMassMg": 100000000
+    },
+    {
+      "stageOrder": 5,
+      "scenarioSlug": "epsilon_gpo",
+      "intentDispatched": "Layer7EcologicalSanitationCooperativeSettlementIntent",
+      "storageVolumeCm3": 1,
+      "transportMassMg": 1
+    },
+    {
+      "stageOrder": 6,
+      "scenarioSlug": "tau_genesis",
+      "intentDispatched": "NonCustodialR0StatutoryWageDisbursementIntent",
+      "storageVolumeCm3": 1,
+      "transportMassMg": 1
+    }
+  ]
+}
+```
+
 ---
 
 ## 3. Autopoietic Node & Ontology Lifecycle Intents (`v3.3`)

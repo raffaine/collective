@@ -91,6 +91,71 @@ flowchart TD
     MuBiorefinery --> SoilReturn
 ```
 
+### 3.3 Montagem 3: `HumanSpaceSanitationAndCircularHygieneMontageV50` (Designações de Bio-Higiene do `Cenário Qui`, Colheita de Insumos Circulares & Motor de Emancipação da Camada 7 de Alta Margem)
+
+```mermaid
+flowchart TD
+    ChiTier["Designação de Bio-Higiene do Cenário Qui\nTIER_1 Convivência | TIER_2 Alimentar >= 82 C | TIER_3 Clínico Asséptico >= 9.990 bp\n(toxicChlorineQuatVocMassMg == 0)"]
+    MuChem["Química Circular Soberana do Cenário Mi\nÓleo Recuperado + Potassa de Cinza TLUD + Etanol Destilado + Hidrolatos do Cenário Eta\n(circularSoapAndEthanolFeedstockSourcedBp >= 8.000 bp; Água Cinza Segura para Raízes)"]
+    SigmaDignity["Rotação Anti-Casta & Automação Ergonômica do Cenário Sigma\n(sanitationCasteStratificationBanned == true; ergonomicDrudgeryAutomationEnabled == true)\n+ EPIs do Cenário Capa & Vapor Seco"]
+    CleanWork["Execução de Saneamento Ecológico de Espaços Humanos\n(Espaços Internos do Comum OU Contratos Externos L7 Residenciais/Comerciais/Pós-Obra/Clínicas)"]
+    FeedstockHarvest["Colheita de Insumos Circulares no Cliente -> Logística Reversa em Triciclo do Cenário Beta\nCafé/Orgânicos, Papel de Trapo, PEAD/PET, Óleo Usado, Panos de Algodão -> Biorrefinaria 5 Fluxos do Cenário Mi\n(storageVolumeCm3, transportMassMg; >= 9.800 bp de Desvio)"]
+    EpsilonL7["Carapaça Cooperativa do Cenário Épsilon (VLAN 40 — Apenas Contratos Externos L7)\nCaptura 40..60% de Margem das Terceirizadoras (nodeCommonsLegalLiabilityShielded == true)"]
+    TauR0Wage["Liquidação Não-Custodial em R0 no Cenário Tau\nSalário Mínimo Legal + Piso Sindical -> Fundo Fiduciário Privado R0 do Guardião (collectiveFiduciaryLiabilityZero == true)"]
+    OmegaSub["Subsídio Cruzado do Cenário Ômega (Phi_t -> 0)\nFundo de IPTU/ITR & Liberação Fundiária para Cenários Não-Monetizáveis (Delta, Fi, Qui, Eta, Lambda)"]
+
+    ChiTier --> CleanWork
+    MuChem --> CleanWork
+    SigmaDignity --> CleanWork
+    CleanWork --> FeedstockHarvest
+    CleanWork --> EpsilonL7
+    EpsilonL7 --> TauR0Wage
+    EpsilonL7 --> OmegaSub
+```
+
+#### BPMN 2.0 XML Executável — `MuChiEpsilonHumanSpaceSanitationProcess`
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                  xmlns:col="https://w3id.org/collective/v1/"
+                  id="Defs_MuChiEpsilonHumanSpaceSanitation"
+                  targetNamespace="https://w3id.org/collective/v1/bpmn/mu_extraction">
+  <bpmn:process id="MuChiEpsilonHumanSpaceSanitationProcess"
+                name="Saneamento Ecológico de Espaços Humanos, Designação de Bio-Higiene, Colheita Circular &amp; Emancipação L7"
+                isExecutable="true"
+                col:zeroFloatVerified="true">
+    <bpmn:startEvent id="Start_SanitationIntent" name="Receber HumanSpaceSanitationAndFeedstockHarvestIntent"/>
+    <bpmn:serviceTask id="Task_ChiDesignationAndZeroToxinBatch"
+                      name="Vincular Nível de Bio-Higiene Qui (1/2/3), Validar toxicChlorineQuatVocMassMg == 0 &amp; Emitir Kit Circular Potassa/Etanol Mi"
+                      col:scenarioSlug="chi_paramedic"/>
+    <bpmn:userTask id="Task_SigmaAntiCasteErgonomicSanitation"
+                   name="Executar Saneamento Ecológico Ergonômico sob Rodízio Sigma (sanitationCasteStratificationBanned == true) &amp; Validar Redução Microbiana &gt;= 9900 bp"
+                   col:scenarioSlug="sigma_burnout"/>
+    <bpmn:serviceTask id="Task_BetaClientSiteFeedstockBackhaul"
+                      name="Recolher Orgânicos, Papel de Trapo, Polímeros, Óleo Usado &amp; Panos de Algodão do Cliente de Volta à Biorrefinaria Mi (&gt;= 9800 bp)"
+                      col:scenarioSlug="beta_transit"/>
+    <bpmn:exclusiveGateway id="Gw_IsExternalL7Contract" name="Contrato Externo de Emancipação na Camada 7?"/>
+    <bpmn:serviceTask id="Task_EpsilonCarapaceInvoicing"
+                      name="Faturar Saneamento Ecológico de Alta Margem na Carapaça do Cenário Épsilon (VLAN 40, nodeCommonsLegalLiabilityShielded == true)"
+                      col:scenarioSlug="epsilon_gpo"/>
+    <bpmn:serviceTask id="Task_TauR0WageAndOmegaCrossSubsidy"
+                      name="Pagar Salário Mínimo Legal + Piso Sindical no Fundo Privado R0 do Guardião (collectiveFiduciaryLiabilityZero == true) &amp; Rotear Excedente para Phi_t -&gt; 0 / Fundo Ômega de Delta/Fi/Qui/Eta/Lambda"
+                      col:scenarioSlug="tau_genesis"/>
+    <bpmn:endEvent id="End_SanitationClosedLoop" name="Espaço Humano Sanitizado, Insumos Circulares Registrados no Livro-Contábil Mi &amp; Margem de Emancipação Liquidada"/>
+
+    <bpmn:sequenceFlow id="Flow_1" sourceRef="Start_SanitationIntent" targetRef="Task_ChiDesignationAndZeroToxinBatch"/>
+    <bpmn:sequenceFlow id="Flow_2" sourceRef="Task_ChiDesignationAndZeroToxinBatch" targetRef="Task_SigmaAntiCasteErgonomicSanitation"/>
+    <bpmn:sequenceFlow id="Flow_3" sourceRef="Task_SigmaAntiCasteErgonomicSanitation" targetRef="Task_BetaClientSiteFeedstockBackhaul"/>
+    <bpmn:sequenceFlow id="Flow_4" sourceRef="Task_BetaClientSiteFeedstockBackhaul" targetRef="Gw_IsExternalL7Contract"/>
+    <bpmn:sequenceFlow id="Flow_5_L7" name="Contrato Externo L7" sourceRef="Gw_IsExternalL7Contract" targetRef="Task_EpsilonCarapaceInvoicing"/>
+    <bpmn:sequenceFlow id="Flow_5_Internal" name="Espaço Interno do Comum (0 BCC)" sourceRef="Gw_IsExternalL7Contract" targetRef="End_SanitationClosedLoop"/>
+    <bpmn:sequenceFlow id="Flow_6" sourceRef="Task_EpsilonCarapaceInvoicing" targetRef="Task_TauR0WageAndOmegaCrossSubsidy"/>
+    <bpmn:sequenceFlow id="Flow_7" sourceRef="Task_TauR0WageAndOmegaCrossSubsidy" targetRef="End_SanitationClosedLoop"/>
+  </bpmn:process>
+</bpmn:definitions>
+```
+
 ---
 
 ## 4. Fluxo BPMN do Ciclo de Vida Autopoiético do Nó (`NodeGenesisIntent` $\to$ `NodeEvolutionIntent` $\to$ `NodeDecommissionIntent`)
