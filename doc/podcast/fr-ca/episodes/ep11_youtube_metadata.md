@@ -1,8 +1,8 @@
 # Épisode 11 (`fr-ca` — Grande Finale de la Saison 1) — Métadonnées YouTube & Chapitres de marche
 
-* **Statut de production :** Prêt pour génération NotebookLM (`fr-CA`, durée `Default` ~18–25 min)
-* **Fichier audio cible :** [`11.episode.m4a`](./11.episode.m4a) *(à générer via Google NotebookLM à partir de [`ep11_source_pack.md`](./ep11_source_pack.md))*
-* **Fichier vidéo cible :** [`11.episode_youtube.mp4`](./11.episode_youtube.mp4) *(rendu `1920x1080` H.264 + AAC à assembler après génération audio)*
+* **Statut de production :** **Rendu 1080p terminé** (`11.m4a` -> `11.episode_youtube.mp4`, durée exacte `14:33`).
+* **Fichier audio source :** [`11.m4a`](./11.m4a) (`14:33`, `44,1 kHz` AAC)
+* **Fichier vidéo cible :** [`11.episode_youtube.mp4`](./11.episode_youtube.mp4) (`1920x1080` H.264 + `44,1 kHz` AAC)
 * **Guide de direction & Chanson :** [`ep11_director_cues.md`](./ep11_director_cues.md) (*« Jette l'Anneau dans le feu »*)
 * **Vignette recommandée (rendus partagés) :** [`../../renders/ep10/scenes/scene_15.png`](../../renders/ep10/scenes/scene_15.png) (Le Phare Planétaire R6) ou [`../../renders/ep07/scenes/scene_13.png`](../../renders/ep07/scenes/scene_13.png) (Le Cintre de bois et la corvée de charpente)
 
@@ -18,8 +18,6 @@
 
 ## 2. Description prête à copier-coller sur YouTube (`<= 5000` caractères, sans chevrons)
 
-> *Note : Les repères temporels ci-dessous sont calibrés sur une génération `Default` indicative de ~20 min ; ajuster au chronomètre exact après export de `11.episode.m4a`.*
-
 ```text
 Bienvenue à la Grande Finale de la Saison 1 (Épisode 11) de RADIO LAMBDA QUÉBEC : Dépêches de la Pile Souveraine.
 
@@ -27,23 +25,23 @@ Après dix épisodes à arpenter les 7 Couches de la Pile Souveraine et les 25 S
 1. Un panorama complet de la Société Minimale Viable (MVS plutôt que MVP) — comment un premier foyer de ruelle verte à Montréal se dissocie méthodiquement de l'extraction prédatrice à travers les Vagues A à F vers un avenir écologiquement soutenable et humain, où les Non-Gardiens jouissent de 100 % d'égalité civique (refusant l'étiquette méprisante de « NPC »).
 2. Un retour au Chapitre 1 (« La Rupture historique ») et au Chapitre 12 (« Le Cintre de bois — le cintre médiéval ») — demandant pourquoi l'humanité a frôlé l'émancipation avec Karl Marx, Lénine et Trotsky, pourquoi l'essor chinois sous bannière communiste se heurte à l'allégorie de l'Anneau Unique de J.R.R. Tolkien, et comment Le Collectif suit la voie des joyeux Hobbits : utiliser la société existante comme Cintre de bois pour jeter l'Anneau du capitalisme dans le feu pour toujours.
 
-CHAPITRES ET PAYSAGES DE MARCHE (CALIBRATION INDICATIVE ~20 MIN) :
+CHAPITRES ET PAYSAGES DE MARCHE (DURÉE EXACTE 14:33) :
 00:00 Mouvement I — Société Minimale Viable (MVS vs MVP) et sortie de la physique de l'épuisement
-01:15 Rétrospective Vagues A et B : Portables de 20 ans, loquet Sigma, soupe aux pois et triporteurs
-02:30 Rétrospective Vagues C et D : Cocon 90 jours RQAP, Arbre-Mère MRNF et charpente Kigumi
-03:45 Rétrospective Vagues E et F + Égalité absolue des Non-Gardiens (contre l'étiquette NPC)
-05:00 Mouvement II — Chapitre 1 : Karl Marx, aliénation et guérison de la rupture métabolique
-06:15 Pourquoi 1917 a frappé un mur : alerte d'Arendt/Bookchin et goulot cybernétique du Gosplan
-07:30 La Chine et l'Anneau Unique de Tolkien : pourquoi l'Anneau n'accepte aucun autre maître
-08:45 La voie des joyeux Hobbits : porter l'Anneau isolé sur chaîne dans le VLAN 40
-10:00 Mouvement III — Le Cintre de bois (le cintre) : l'échafaudage soutenant la voûte de pierre
-11:15 Landauer, Fuller et racines d'ici (Tiohtià:ke Sept Générations, Desjardins, Accorderies, Milton-Parc)
-12:30 Les sept leviers de la Carapace québécoise (FUS art. 1270 C.c.Q., coop RLRQ c. C-67.2, MRNF, LQE)
-13:45 Les coins de décintrage et la Clé de voûte (Siphon progressif, coupure à 0 CAD et dotation FUS)
-15:00 Mouvement IV — Jeter l'Anneau au feu (Omega) : liquidation REQ et mise à zéro en moins de 100 ms
-16:15 Réalisme honnête des Hobbits : veiller sur les jardins et les Foyers de paix sans maître vorace
-17:30 La semaine post-rareté de 15 heures : art, science, famille et présence humaine sans hâte
-18:45 Grande Finale S1 — Phare Planétaire R6 : la technologie n'est que le sol ; l'épanouissement est la récolte
+00:55 Rétrospective Vagues A et B : Portables de 20 ans, loquet Sigma, soupe aux pois et triporteurs
+01:49 Rétrospective Vagues C et D : Cocon 90 jours RQAP, Arbre-Mère MRNF et charpente Kigumi
+02:44 Rétrospective Vagues E et F + Égalité absolue des Non-Gardiens (contre l'étiquette NPC)
+03:38 Mouvement II — Chapitre 1 : Karl Marx, aliénation et guérison de la rupture métabolique
+04:33 Pourquoi 1917 a frappé un mur : alerte d'Arendt/Bookchin et goulot cybernétique du Gosplan
+05:27 La Chine et l'Anneau Unique de Tolkien : pourquoi l'Anneau n'accepte aucun autre maître
+06:22 La voie des joyeux Hobbits : porter l'Anneau isolé sur chaîne dans le VLAN 40
+07:17 Mouvement III — Le Cintre de bois (le cintre) : l'échafaudage soutenant la voûte de pierre
+08:11 Landauer, Fuller et racines d'ici (Tiohtià:ke Sept Générations, Desjardins, Accorderies, Milton-Parc)
+09:06 Les sept leviers de la Carapace québécoise (FUS art. 1270 C.c.Q., coop RLRQ c. C-67.2, MRNF, LQE)
+10:00 Les coins de décintrage et la Clé de voûte (Siphon progressif, coupure à 0 CAD et dotation FUS)
+10:55 Mouvement IV — Jeter l'Anneau au feu (Omega) : liquidation REQ et mise à zéro en moins de 100 ms
+11:49 Réalisme honnête des Hobbits : veiller sur les jardins et les Foyers de paix sans maître vorace
+12:44 La semaine post-rareté de 15 heures : art, science, famille et présence humaine sans hâte
+13:38 Grande Finale S1 — Phare Planétaire R6 : la technologie n'est que le sol ; l'épanouissement est la récolte
 
 PILIERS PHILOSOPHIQUES ET QUÉBÉCOIS ABORDÉS DANS CETTE FINALE :
 • Société Minimale Viable (MVS) vs MVP de la Silicon Valley : Guérir la « Société de fatigue » (Byung-Chul Han) et le « Réalisme capitaliste » (Mark Fisher) sur 6 Vagues et 25 Scénarios.

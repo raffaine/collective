@@ -1,8 +1,8 @@
 # Épisode 06 (`fr-ca`) — Métadonnées YouTube & Chapitres de Marche Contemplative
 
-* **Statut de production :** **Prêt pour génération NotebookLM** (`06.episode.m4a` et montage vidéo 1080p `06.episode_youtube.mp4` à produire à partir de [`ep06_source_pack.md`](./ep06_source_pack.md) et [`ep06_director_cues.md`](./ep06_director_cues.md)).
+* **Statut de production :** **Rendu 1080p terminé** (`06.m4a` -> `06.episode_youtube.mp4`, durée exacte `22:05`).
 * **Fichier vidéo cible :** `doc/podcast/fr-ca/episodes/06.episode_youtube.mp4` (`1920x1080` H.264 + `44,1 kHz` AAC)
-* **Fichier audio cible :** `doc/podcast/fr-ca/episodes/06.episode.m4a` *(calibrage indicatif ~20–22 min en mode `Default`)*
+* **Fichier audio source :** `doc/podcast/fr-ca/episodes/06.m4a` (`22:05`, `44,1 kHz` AAC)
 * **Dossier source :** [ep06_source_pack.md](./ep06_source_pack.md) · [ep06_director_cues.md](./ep06_director_cues.md)
 * **Recommandation de miniature (scènes partagées) :** [../../renders/ep06/scenes/scene_13.png](../../renders/ep06/scenes/scene_13.png) ou [../../renders/ep06/scenes/scene_04.png](../../renders/ep06/scenes/scene_04.png)
 
@@ -23,22 +23,22 @@ Bienvenue à l'épisode 06 de RADIO LAMBDA QUÉBEC : Dépêches de la Pile Souve
 
 Accompagné d'une marche contemplative le long de galeries en cèdre blanc, de pouponnières sans caméras, de pergolas de parenté choisie, d'établis d'apprentis, de salons en bois 100 % sans écrans et de maisons de bains chauffées par les serveurs.
 
-CHAPITRES ET PAYSAGES DE MARCHE (HORODATAGE INDICATIF POUR MONTAGE 21 MIN) :
+CHAPITRES ET PAYSAGES DE MARCHE (DURÉE EXACTE 22:05) :
 00:00 Partie I — Scénario Delta : Galerie du matin (Cocon post-partum 90 jours + RQAP / CLSC)
-01:25 Halte-garderie sans caméra (Garde par au moins 2 adultes NFC et mitigeur 38,0 °C max.)
-02:50 Pont du ruisseau et sentier (Lait humain pasteurisé à 62,5 °C selon norme Héma-Québec)
-04:15 Partie II — Scénario Omicron : Pergola fleurie (Pactes choisis, mandat art. 2166 C.c.Q.)
-05:40 Vestibule familial et interrupteur R1 (Pare-feu anti-moralisme et art. 5 Charte québécoise)
-07:05 Suite refuge sans surveillance (Sortie unilatérale sous 500 ms et art. 1974.1 C.c.Q.)
-08:30 Partie III — Scénario Kappa : Établi d'apprenti et laisse BLE de 2 m (BKT privé à 95 %)
-09:55 Galerie de guilde et jury 3-de-3 anti-népotisme (Lien avec RAC, CFP et cartes CCQ)
-11:20 Cloître d'herboristerie et soufflage du verre (Progression somatique de T1 à T4)
-12:45 Bibliothèque de guilde au bord du lac (Incitatifs au mentorat et zéro dette d'études)
-14:10 Partie IV — Scénario Zeta : Triplex et cours sans loyer (FUS art. 1270 C.c.Q. et Milton-Parc)
-15:35 Salon 100 % sans écrans ni micros et interrupteurs en laiton (Frontière R0_INTERIOR_DARK)
-17:00 Sauna de cèdre blanc et bassin chaud hivernal (Maison de bains régénérative)
-18:25 Serpentins de cuivre DWHR (Récupération d'au moins 55 % des drains + chaleur serveurs)
-19:50 Passerelle du marais filtrant de 72 heures (Chambres à biochar sans odeur à -25 Pa)
+01:28 Halte-garderie sans caméra (Garde par au moins 2 adultes NFC et mitigeur 38,0 °C max.)
+02:57 Pont du ruisseau et sentier (Lait humain pasteurisé à 62,5 °C selon norme Héma-Québec)
+04:25 Partie II — Scénario Omicron : Pergola fleurie (Pactes choisis, mandat art. 2166 C.c.Q.)
+05:53 Vestibule familial et interrupteur R1 (Pare-feu anti-moralisme et art. 5 Charte québécoise)
+07:22 Suite refuge sans surveillance (Sortie unilatérale sous 500 ms et art. 1974.1 C.c.Q.)
+08:50 Partie III — Scénario Kappa : Établi d'apprenti et laisse BLE de 2 m (BKT privé à 95 %)
+10:18 Galerie de guilde et jury 3-de-3 anti-népotisme (Lien avec RAC, CFP et cartes CCQ)
+11:46 Cloître d'herboristerie et soufflage du verre (Progression somatique de T1 à T4)
+13:15 Bibliothèque de guilde au bord du lac (Incitatifs au mentorat et zéro dette d'études)
+14:43 Partie IV — Scénario Zeta : Triplex et cours sans loyer (FUS art. 1270 C.c.Q. et Milton-Parc)
+16:11 Salon 100 % sans écrans ni micros et interrupteurs en laiton (Frontière R0_INTERIOR_DARK)
+17:40 Sauna de cèdre blanc et bassin chaud hivernal (Maison de bains régénérative)
+19:08 Serpentins de cuivre DWHR (Récupération d'au moins 55 % des drains + chaleur serveurs)
+20:36 Passerelle du marais filtrant de 72 heures (Chambres à biochar sans odeur à -25 Pa)
 
 PILIERS ARCHITECTURAUX EXPLORÉS DANS CET ÉPISODE :
 • Scénario Delta (Sanctuaire périnatal et Cocon 90 jours) : Une seule signature avant terme orchestre 90 jours de repas Gamma, couches lavables Beta à 71,0 °C + ozone et congé Sigma en appui au RQAP et aux CLSC / Maisons de naissance (OSFQ) ; deux adultes minimum via NFC et plafond pondéré par âge ; eau bloquée à 38,0 °C max. sans caméras ; banque de lait alignée sur Héma-Québec ; zéro jeton sur le soin.

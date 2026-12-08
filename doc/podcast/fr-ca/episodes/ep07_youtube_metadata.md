@@ -1,8 +1,8 @@
 # Épisode 07 (`fr-ca`) — Métadonnées YouTube & Chapitres de marche
 
-* **Statut de production :** Prêt pour génération NotebookLM (`fr-CA`, durée `Default` ~18–25 min)
-* **Fichier audio cible :** [`07.episode.m4a`](./07.episode.m4a) *(à générer via Google NotebookLM à partir de [`ep07_source_pack.md`](./ep07_source_pack.md))*
-* **Fichier vidéo cible :** [`07.episode_youtube.mp4`](./07.episode_youtube.mp4) *(rendu `1920x1080` H.264 + AAC à assembler après génération audio)*
+* **Statut de production :** **Rendu 1080p terminé** (`07.m4a` -> `07.episode_youtube.mp4`, durée exacte `11:08`).
+* **Fichier audio source :** [`07.m4a`](./07.m4a) (`11:08`, `44,1 kHz` AAC)
+* **Fichier vidéo cible :** [`07.episode_youtube.mp4`](./07.episode_youtube.mp4) (`1920x1080` H.264 + `44,1 kHz` AAC)
 * **Guide de direction & Chanson :** [`ep07_director_cues.md`](./ep07_director_cues.md) (*« Chevilles de merisier et racines vivantes »*)
 * **Vignette recommandée (rendus partagés) :** [`../../renders/ep07/scenes/scene_06.png`](../../renders/ep07/scenes/scene_06.png) (Fonderie solaire et creuset à induction) ou [`../../renders/ep07/scenes/scene_13.png`](../../renders/ep07/scenes/scene_13.png) (Corvée de charpente Kigumi de fin de semaine)
 
@@ -18,29 +18,27 @@
 
 ## 2. Description prête à copier-coller sur YouTube (`<= 5000` caractères, sans chevrons)
 
-> *Note : Les repères temporels ci-dessous sont calibrés sur une génération `Default` indicative de ~20 min ; ajuster au chronomètre exact après export de `07.episode.m4a`.*
-
 ```text
-Bienvenue à l'Épisode 07 de RADIO LAMBDA QUÉBEC : Dépêches de la Pile Souveraine — une marche approfondie d'environ 20 minutes avec Marc-Antoine Bouchard et Élodie Tremblay au cœur de la Vague horizontale D (Scénarios Eta, Mu, Theta, Nu et Xi). D'où viennent les poutres de charpente, les boulons d'acier, les coussinets de bronze, les bocaux de verre, l'engrais de phosphore, les manteaux d'hiver, les bottes cousues et les maisons multi-étages au Québec sans coupes à blanc, sans mines destructrices et sans ateliers de misère ?
+Bienvenue à l'Épisode 07 de RADIO LAMBDA QUÉBEC : Dépêches de la Pile Souveraine — une marche approfondie avec Marc-Antoine Bouchard et Élodie Tremblay au cœur de la Vague horizontale D (Scénarios Eta, Mu, Theta, Nu et Xi). D'où viennent les poutres de charpente, les boulons d'acier, les coussinets de bronze, les bocaux de verre, l'engrais de phosphore, les manteaux d'hiver, les bottes cousues et les maisons multi-étages au Québec sans coupes à blanc, sans mines destructrices et sans ateliers de misère ?
 
 Accompagné d'un parcours visuel contemplatif de 15 tableaux passant des érablières nourricières et sanctuaires d'arbres-mères aux chantiers montréalais de déconstruction chirurgicale, aux fonderies solaires à induction, aux ateliers de teinture végétale et aux corvées de charpente Kigumi.
 
-CHAPITRES ET PAYSAGES DE MARCHE (CALIBRATION INDICATIVE ~20 MIN) :
+CHAPITRES ET PAYSAGES DE MARCHE (DURÉE EXACTE 11:08) :
 00:00 Partie I — Scénario Eta : Érablière et taillis rotatif en dormance hivernale (MRNF et Réserve naturelle)
-01:20 Veto inviolable du Polygone Sanctuaire de l'Arbre-Mère et plafond de cueillette 1-sur-4 (max 25 %)
-02:40 Séchoirs solaires à bois (max 12 % structural, 8 % lutherie) et Apothicairerie à double essai
-04:00 Partie II — Scénario Mu : Déconstruction urbaine chirurgicale en 5 flux (au moins 98 % détournés)
-05:20 Compost thermophile Classe A à -20 °C (55 °C pendant 72 h continues), struvite et biochar TLUD
-06:40 Inversion des frais de démolition (LQE/REIMR) et quarantaine cryptographique des métaux lourds
-08:00 Partie III — Scénario Theta : Réemploi dimensionnel direct Niveau 1 avant fusion (moins de 5 % d'énergie)
-09:20 Creuset à induction en pointe solaire et portail de coulée à deux personnes en au plus 250 ms (CNESST)
-10:40 Fours à bocaux et verrerie borosilicatée + synthèse solaire de soude caustique et chaux
-12:00 Partie IV — Scénario Nu : Bassin régional de fibres du Québec (lin, chanvre, laine, cuir végétal)
-13:20 Cuves botaniques zéro-PFAS / zéro-chrome VI et cirage imperméable à la cire d'abeille
-14:40 Formes de bottes Goodyear-welt et couture avec purge RAM immédiate OP_PURGE_R0_LINEAGE (Loi 25)
-16:00 Partie V — Scénario Xi : Cours arrière unifiées en ruelle verte et rénovation thermique de triplex
-17:20 Assemblages Kigumi sans clous usinés CNC avec chiffres romains et chevilles de merisier
-18:40 Corvée de fin de semaine (Doctrine Habraken Support CSA O86 / OIQ-OAQ vs Infill privé R0)
+00:45 Veto inviolable du Polygone Sanctuaire de l'Arbre-Mère et plafond de cueillette 1-sur-4 (max 25 %)
+01:29 Séchoirs solaires à bois (max 12 % structural, 8 % lutherie) et Apothicairerie à double essai
+02:14 Partie II — Scénario Mu : Déconstruction urbaine chirurgicale en 5 flux (au moins 98 % détournés)
+02:58 Compost thermophile Classe A à -20 °C (55 °C pendant 72 h continues), struvite et biochar TLUD
+03:43 Inversion des frais de démolition (LQE/REIMR) et quarantaine cryptographique des métaux lourds
+04:27 Partie III — Scénario Theta : Réemploi dimensionnel direct Niveau 1 avant fusion (moins de 5 % d'énergie)
+05:12 Creuset à induction en pointe solaire et portail de coulée à deux personnes en au plus 250 ms (CNESST)
+05:57 Fours à bocaux et verrerie borosilicatée + synthèse solaire de soude caustique et chaux
+06:41 Partie IV — Scénario Nu : Bassin régional de fibres du Québec (lin, chanvre, laine, cuir végétal)
+07:26 Cuves botaniques zéro-PFAS / zéro-chrome VI et cirage imperméable à la cire d'abeille
+08:10 Formes de bottes Goodyear-welt et couture avec purge RAM immédiate OP_PURGE_R0_LINEAGE (Loi 25)
+08:55 Partie V — Scénario Xi : Cours arrière unifiées en ruelle verte et rénovation thermique de triplex
+09:39 Assemblages Kigumi sans clous usinés CNC avec chiffres romains et chevilles de merisier
+10:24 Corvée de fin de semaine (Doctrine Habraken Support CSA O86 / OIQ-OAQ vs Infill privé R0)
 
 PILIERS TECHNIQUES ET QUÉBÉCOIS ABORDÉS :
 • Scénario Eta : Agroforesterie nordique à sept strates et taillis rotatif en dormance sous 5 °C (278 150 mK) préservant le réseau racinaire et mycorhizien ; veto ERR_MOTHER_TREE_SANCTUARY_VETO ; plafond de cueillette sauvage 1-sur-4 (2 500 bp) ; 94 % de flux silencieux DORMANT ; apothicairerie vérifiant 0 ng d'amatoxine et moins de 100 ppb de métaux lourds ; et protection Couche 7 par Réserve naturelle reconnue (RLRQ, c. C-61.01), servitude de conservation (art. 1177 C.c.Q.), FUS (art. 1270 C.c.Q.) et remboursement jusqu'à 85 % des taxes foncières forestières (MRNF / MAPAQ).
