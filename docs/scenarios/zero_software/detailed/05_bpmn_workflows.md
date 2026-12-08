@@ -92,7 +92,7 @@ flowchart TD
     </bpmn:exclusiveGateway>
 
     <bpmn:endEvent id="End_NodeActive" name="Sovereign Node Operational &amp; Autopoietic">
-      <bpmn:incoming>Flow_ToEnd</bpmn:outgoing>
+      <bpmn:incoming>Flow_ToEnd</bpmn:incoming>
     </bpmn:endEvent>
 
     <bpmn:sequenceFlow id="Flow_ToModeGateway" sourceRef="Start_GenesisIntent" targetRef="Gateway_GenesisMode"/>
@@ -193,7 +193,7 @@ Whenever `wf_zero_node_evolution_v32.bpmn` adapts a build or compute workload to
     </bpmn:serviceTask>
 
     <bpmn:endEvent id="End_Decommissioned" name="Node Terminated Cleanly">
-      <bpmn:incoming>Flow_End</bpmn:outgoing>
+      <bpmn:incoming>Flow_End</bpmn:incoming>
     </bpmn:endEvent>
 
     <bpmn:sequenceFlow id="Flow_G1" sourceRef="Start_Decommission" targetRef="Gate1_AlexandriaArchival"/>
@@ -219,4 +219,70 @@ flowchart LR
     P4 --> P5["Phase 5: Servicing & Dormant Equilibrium\n('The TeX Asymptote': Incidents -> 0, R_i(t) -> 0)"]
     P5 -->|"Substrate Drift\n(L2 Hardware Revision Breaks ABI)"| Wake["L4 Hard-Block Decompiles Upward\nto L6 Semantic Diff Wake-Up Card"]
     Wake -->|"Steward Authors Adapter\n(Earns Fresh Delta R_i)"| P3
+```
+
+---
+
+## 6. Workflow 5: Self-Contained Collective Seed Kit Montage & ***The Threshold Lens*** Ephemeral Session (`CollectiveSeedKitMontageV50` / `ZeroTauCollectiveSeedKitAndThresholdProcess`)
+
+```mermaid
+flowchart TD
+    Ship5["1. Ship 5-Unit Minimal Sprout Kit (TIER_1_MINIMAL_SPROUT_5X)\n5 Friends: >=1 Active Steward + Up to 4 Passive Anchors (3-of-5 Shamir & Reed-Solomon)\nSupports P = 5..50 People + Companion Animals | N = 5..25 Nodes"]
+    Threshold["2. Open The Threshold Lens (/l6/zero/home)\nCreate Nodes & Members (Humans + Animals) | Access R0 Assets + Quarantined L7 Links\nStrict Zero Smartphone Flash Persistence (Volatile RAM + Mesh + Beta DTN Pocket Drive)"]
+    R6Mesh["3. Bottom-Up R0 -> R1 -> R2 Boundaries Meshing into Planetary R6 Shared Environment\nBridges Tau, Kappa, Omicron, Phi, Chi, Pi, Beta, Alpha"]
+    ScaleGate{"Community Growth\nP > 50 or N > 25?"}
+    Tier2["4. Attach Tier 2 Cooling-Chamber Kit (5x or 7x Units)\nP = 50..500 People | N = 25..120 Nodes | 1.5..10.5 kW\nQuick-Disconnect to Alpha Blueprint 4 -> Sigma Showers, Gamma Kitchens & Greenhouses"]
+    EcoGate{"Site Approaching Ecological Ceiling?\n(P -> 5,000 or Thermal -> 100 kW)"}
+    Tier3["5. Tier 3 Ecological-Limit Thermal Anchor (15..100 kW, P <= 5,000)\n3-Stage Cascade: 55-65C Apt DHW -> 35-45C Apt/Phi Radiant Floors -> 26-32C Swimming Pools\n(Zero Cooling Towers, Zero Chillers)"]
+    GoWide["6. NO GOING UP BEFORE GOING WIDE!\nConstitutionally Refuse Hyperscale -> Federate Horizontally to Next Pool/Apartment/Bathhouse"]
+
+    Ship5 --> Threshold --> R6Mesh --> ScaleGate
+    ScaleGate -->|"No (Stay Minimal)"| R6Mesh
+    ScaleGate -->|"Yes"| Tier2 --> EcoGate
+    EcoGate -->|"Sited at Pool/Apt Sink"| Tier3 --> GoWide
+    EcoGate -->|"Ceiling Reached"| GoWide
+```
+
+#### Executable BPMN 2.0 XML — `ZeroTauCollectiveSeedKitAndThresholdProcess`
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                  xmlns:col="https://w3id.org/collective/v1/"
+                  id="Defs_ZeroTauCollectiveSeedKitAndThreshold"
+                  targetNamespace="https://w3id.org/collective/v1/bpmn/zero_software">
+  <bpmn:process id="ZeroTauCollectiveSeedKitAndThresholdProcess"
+                name="Self-Contained 3-Tier Collective Seed Kit, The Threshold Lens &amp; No-Going-Up-Before-Going-Wide Ecological Cascade"
+                isExecutable="true"
+                col:zeroFloatVerified="true">
+    <bpmn:startEvent id="Start_SeedKitGenesis" name="Unbox 5-Unit Collective Seed Kit (TIER_1_MINIMAL_SPROUT_5X)"/>
+    <bpmn:serviceTask id="Task_BindFiveFriendQuorum"
+                      name="Pair 5-Friend Appliances (1+ Active Steward, 4 Passive Anchors) into 3-of-5 Shamir/Reed-Solomon Quorum &amp; Join Planetary R6 Mesh"
+                      col:scenarioSlug="zero_software"/>
+    <bpmn:userTask id="Task_ServeThresholdHomeLens"
+                   name="Serve The Threshold Lens (/l6/zero/home): Create Nodes &amp; Members (Humans + Companion Animals via Tau/Omicron/Chi), Mount R0 Assets &amp; Quarantined L7 Links with Zero Smartphone Flash Persistence (Mesh + Beta DTN Pocket Drive)"
+                   col:scenarioSlug="tau_genesis"/>
+    <bpmn:exclusiveGateway id="Gw_ScaleOrFederate" name="Evaluate Human Scale &amp; Thermal Sink (P, N, mW)"/>
+    <bpmn:serviceTask id="Task_AttachTier2CoolingChamber"
+                      name="Deploy Tier 2 Cooling-Chamber Kit (5x or 7x Units, P=50..500, N=25..120) Attached to Alpha Blueprint 4 Hydronic Manifold (&gt;= 8500 bp Capture)"
+                      col:scenarioSlug="alpha_fabrication"/>
+    <bpmn:serviceTask id="Task_DeployTier3EcologicalThermalAnchor"
+                      name="Deploy Tier 3 Ecological-Ceiling Anchor (&lt;= 100000000 mW / &lt;= 5000 People, Zero Cooling Towers) Running 3-Stage Thermal Cascade (Apt DHW -&gt; Radiant Floors -&gt; Community Swimming Pools)"
+                      col:scenarioSlug="beta_transit"/>
+    <bpmn:serviceTask id="Task_EnforceHorizontalFederationWide"
+                      name="Enforce No Going Up Before Going Wide (horizontalFederationBeforeVerticalScaleEnforced == true): Spawn Federated Sibling Anchor at Next Pool, Apartment Block or Bathhouse"
+                      col:scenarioSlug="pi_guild"/>
+    <bpmn:endEvent id="End_HumanScaleMeshActive" name="Human-Scale Sovereign Seed Mesh Active Across R0..R2 and Planetary R6"/>
+
+    <bpmn:sequenceFlow id="Flow_SK1" sourceRef="Start_SeedKitGenesis" targetRef="Task_BindFiveFriendQuorum"/>
+    <bpmn:sequenceFlow id="Flow_SK2" sourceRef="Task_BindFiveFriendQuorum" targetRef="Task_ServeThresholdHomeLens"/>
+    <bpmn:sequenceFlow id="Flow_SK3" sourceRef="Task_ServeThresholdHomeLens" targetRef="Gw_ScaleOrFederate"/>
+    <bpmn:sequenceFlow id="Flow_SK4_T1" name="Tier 1 Sprout (P &lt;= 50)" sourceRef="Gw_ScaleOrFederate" targetRef="End_HumanScaleMeshActive"/>
+    <bpmn:sequenceFlow id="Flow_SK4_T2" name="Tier 2 Cooling-Chamber (P 50..500)" sourceRef="Gw_ScaleOrFederate" targetRef="Task_AttachTier2CoolingChamber"/>
+    <bpmn:sequenceFlow id="Flow_SK4_T3" name="Tier 3 Ecological Thermal Anchor (P 500..5000, &lt;= 100 kW)" sourceRef="Gw_ScaleOrFederate" targetRef="Task_DeployTier3EcologicalThermalAnchor"/>
+    <bpmn:sequenceFlow id="Flow_SK5" sourceRef="Task_AttachTier2CoolingChamber" targetRef="End_HumanScaleMeshActive"/>
+    <bpmn:sequenceFlow id="Flow_SK6" sourceRef="Task_DeployTier3EcologicalThermalAnchor" targetRef="Task_EnforceHorizontalFederationWide"/>
+    <bpmn:sequenceFlow id="Flow_SK7" sourceRef="Task_EnforceHorizontalFederationWide" targetRef="End_HumanScaleMeshActive"/>
+  </bpmn:process>
+</bpmn:definitions>
 ```

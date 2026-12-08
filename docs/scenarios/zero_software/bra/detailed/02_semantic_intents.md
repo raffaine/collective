@@ -110,3 +110,168 @@ O Cenário Zero fornece armazenamento digital persistente em repouso (`PaaS`) en
 ## 6. Intenção 6: `SpecializedComputeAndCompilationServiceIntent` & `DeterministicComputeBatchLeaseV50` (Computação & Compilação-como-Serviço `SaaS`)
 
 Seja quando um notebook ThinkPad resgatado de 20 anos no `Cenário Tau` delega uma compilação multi-arquitetura Rust/C++20/Nix/Zephyr (`COMPILATION_AS_A_SERVICE`), quando o `Cenário Ksi` despacha uma simulação estrutural `FEA` em inteiros (`OASIS_AND_FEA_SIMULATION_SAAS`), ou quando uma cooperativa/fundação externa contrata compilação reprodutível via carapaça do `Cenário Épsilon` (`OUTBOUND_OFFERED_L7_COOPERATIVE_SAAS`), o lote é regido por uma **`SpecializedComputeAndCompilationServiceIntent`** exigindo verificação bit-a-bit do CID determinístico de saída (`deterministicOutputCid`, `reproducibleReceiptVerificationRequired: true`), isolamento físico em sandbox com `0` pacotes de fuga (`l7TenantSandboxEscapePacketsCount: 0`) e, sempre que houver trabalho humano de engenharia/operação faturado na Camada 7, conformidade com o salário mínimo legal e piso sindical (`statutoryMinimumWageAndUnionFloorCompliant: true`) roteada diretamente ao Fundo Fiduciário Privado não-custodial em $R_0$ do guardião (`Cenário Tau`).
+
+---
+
+## 7. `ThresholdHomeLensPortalIntent` (***A Lente Limiar*** / *The Threshold Lens* — `/l6/zero/home`)
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "forge": "https://w3id.org/collective/v1/forge#",
+    "portalSessionId": "forge:portalSessionId",
+    "intentType": "forge:intentType",
+    "lensRoute": "forge:lensRoute",
+    "hostClientClass": "forge:hostClientClass",
+    "smartphonePermanentStorageForbidden": "forge:smartphonePermanentStorageForbidden",
+    "zeroClientFlashPersistenceVerified": "forge:zeroClientFlashPersistenceVerified",
+    "volatileRamSessionZeroizedOnExit": "forge:volatileRamSessionZeroizedOnExit",
+    "collectiveMeshNavigationEnabled": "forge:collectiveMeshNavigationEnabled",
+    "betaDtnPocketDriveNavigationEnabled": "forge:betaDtnPocketDriveNavigationEnabled",
+    "carriedPocketDriveClass": "forge:carriedPocketDriveClass",
+    "l7ManagedDataLinksCompartmentalized": "forge:l7ManagedDataLinksCompartmentalized",
+    "memberAndCompanionAnimalCreationEnabled": "forge:memberAndCompanionAnimalCreationEnabled",
+    "dispatchedCreationIntents": "forge:dispatchedCreationIntents",
+    "r0SanctuaryNamespacesMounted": "forge:r0SanctuaryNamespacesMounted",
+    "sessionRamCeilingMib": "forge:sessionRamCeilingMib"
+  },
+  "portalSessionId": "urn:uuid:e4a9120f-7b31-4c92-9e50-112233445566",
+  "intentType": "ThresholdHomeLensPortalIntent",
+  "lensRoute": "/l6/zero/home",
+  "hostClientClass": "LEGACY_SMARTPHONE_EPHEMERAL_WEB_OR_NATIVE_WRAPPER",
+  "smartphonePermanentStorageForbidden": true,
+  "zeroClientFlashPersistenceVerified": true,
+  "volatileRamSessionZeroizedOnExit": true,
+  "collectiveMeshNavigationEnabled": true,
+  "betaDtnPocketDriveNavigationEnabled": true,
+  "carriedPocketDriveClass": "LocalFirstR0PersonalPocketDriveV50",
+  "l7ManagedDataLinksCompartmentalized": true,
+  "memberAndCompanionAnimalCreationEnabled": true,
+  "dispatchedCreationIntents": [
+    "NodeGenesisIntent",
+    "GenesisOnboardingIntent",
+    "NonHumanCompanionGenesisAndDignityIntent"
+  ],
+  "r0SanctuaryNamespacesMounted": [
+    "tau_inner_eye",
+    "tau_migration_and_license_vault",
+    "chi_pocket_clinical_chart",
+    "kappa_almanac_credentials",
+    "omicron_kin_and_companion_bonds",
+    "lambda_jukebox_personal_library"
+  ],
+  "sessionRamCeilingMib": 192
+}
+```
+
+---
+
+## 8. `CollectiveSeedKitDeploymentIntent` & `CollectiveSeedKitMontageV50` (Kits Semente em 3 Níveis & *"Não Se Sobe Antes de Se Alargar"*)
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "forge": "https://w3id.org/collective/v1/forge#",
+    "montageId": "forge:montageId",
+    "montageType": "forge:montageType",
+    "intentType": "forge:intentType",
+    "primaryDriverScenario": "forge:primaryDriverScenario",
+    "secondaryAnchorScenario": "forge:secondaryAnchorScenario",
+    "alliedScenarios": "forge:alliedScenarios",
+    "seedKitScalingTier": "forge:seedKitScalingTier",
+    "seedKitPackUnitCount": "forge:seedKitPackUnitCount",
+    "activeStewardsMinCount": "forge:activeStewardsMinCount",
+    "passiveFriendAnchorsSupported": "forge:passiveFriendAnchorsSupported",
+    "erasureCodingDataShardsK": "forge:erasureCodingDataShardsK",
+    "erasureCodingTotalShardsN": "forge:erasureCodingTotalShardsN",
+    "r0R1R2BottomUpWithR6PlanetaryMeshEnabled": "forge:r0R1R2BottomUpWithR6PlanetaryMeshEnabled",
+    "horizontalFederationBeforeVerticalScaleEnforced": "forge:horizontalFederationBeforeVerticalScaleEnforced",
+    "evaporativeCoolingTowersBanned": "forge:evaporativeCoolingTowersBanned",
+    "scaledTierSpecifications": "forge:scaledTierSpecifications",
+    "peopleCapacityMinCount": "forge:peopleCapacityMinCount",
+    "peopleCapacityMaxCount": "forge:peopleCapacityMaxCount",
+    "supportingNodesMinCount": "forge:supportingNodesMinCount",
+    "supportingNodesMaxCount": "forge:supportingNodesMaxCount",
+    "ecologicalThermalCeilingMaxMw": "forge:ecologicalThermalCeilingMaxMw",
+    "coolingChamberQuickDisconnectReady": "forge:coolingChamberQuickDisconnectReady",
+    "thermalCascadeStagesCount": "forge:thermalCascadeStagesCount",
+    "thermalSinkTargets": "forge:thermalSinkTargets"
+  },
+  "montageId": "urn:uuid:f9b8c7d6-5e43-4a21-8f09-9876543210aa",
+  "montageType": "CollectiveSeedKitMontageV50",
+  "intentType": "CollectiveSeedKitDeploymentIntent",
+  "primaryDriverScenario": "zero_software",
+  "secondaryAnchorScenario": "tau_genesis",
+  "alliedScenarios": [
+    "kappa_apprenticeship",
+    "omicron_kinship",
+    "phi_elder",
+    "chi_paramedic",
+    "pi_guild",
+    "beta_transit",
+    "alpha_fabrication",
+    "gamma_kitchen",
+    "zeta_lodging",
+    "sigma_burnout"
+  ],
+  "seedKitScalingTier": "TIER_1_MINIMAL_SPROUT_5X",
+  "seedKitPackUnitCount": 5,
+  "activeStewardsMinCount": 1,
+  "passiveFriendAnchorsSupported": true,
+  "erasureCodingDataShardsK": 3,
+  "erasureCodingTotalShardsN": 5,
+  "r0R1R2BottomUpWithR6PlanetaryMeshEnabled": true,
+  "horizontalFederationBeforeVerticalScaleEnforced": true,
+  "evaporativeCoolingTowersBanned": true,
+  "scaledTierSpecifications": [
+    {
+      "seedKitScalingTier": "TIER_1_MINIMAL_SPROUT_5X",
+      "seedKitPackUnitCount": 5,
+      "peopleCapacityMinCount": 5,
+      "peopleCapacityMaxCount": 50,
+      "supportingNodesMinCount": 5,
+      "supportingNodesMaxCount": 25,
+      "ecologicalThermalCeilingMaxMw": 225000,
+      "coolingChamberQuickDisconnectReady": false,
+      "thermalCascadeStagesCount": 0,
+      "thermalSinkTargets": [
+        "FANLESS_PASSIVE_HOME_BOOKSHELF_SILENT_200CB"
+      ]
+    },
+    {
+      "seedKitScalingTier": "TIER_2_COOLING_CHAMBER_5X_OR_7X",
+      "seedKitPackUnitCount": 7,
+      "peopleCapacityMinCount": 50,
+      "peopleCapacityMaxCount": 500,
+      "supportingNodesMinCount": 25,
+      "supportingNodesMaxCount": 120,
+      "ecologicalThermalCeilingMaxMw": 10500000,
+      "coolingChamberQuickDisconnectReady": true,
+      "thermalCascadeStagesCount": 2,
+      "thermalSinkTargets": [
+        "ALPHA_BLUEPRINT_4_DOUBLE_WALL_BPHE_STAGE_2",
+        "SIGMA_RESTORATIVE_SHOWERS",
+        "GAMMA_HEARTH_AND_WINTER_GREENHOUSE"
+      ]
+    },
+    {
+      "seedKitScalingTier": "TIER_3_ECOLOGICAL_CEILING_CASCADE",
+      "seedKitPackUnitCount": 5,
+      "peopleCapacityMinCount": 500,
+      "peopleCapacityMaxCount": 5000,
+      "supportingNodesMinCount": 100,
+      "supportingNodesMaxCount": 500,
+      "ecologicalThermalCeilingMaxMw": 100000000,
+      "coolingChamberQuickDisconnectReady": true,
+      "thermalCascadeStagesCount": 3,
+      "thermalSinkTargets": [
+        "STAGE_A_55C_65C_APARTMENT_COMPLEX_DHW_AND_MU_WASH_PREHEAT",
+        "STAGE_B_35C_45C_APARTMENT_AND_PHI_ELDER_RADIANT_FLOORS_AND_ZETA_BATHHOUSE",
+        "STAGE_C_26C_32C_COMMUNITY_SWIMMING_POOLS_CHI_HYDROTHERAPY_AND_GREENHOUSES"
+      ]
+    }
+  ]
+}
+```

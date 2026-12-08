@@ -108,3 +108,37 @@ Exibe a lista de verificação obrigatória dos **6 Portões de Descomissionamen
 ## 5. Lente 4: Estúdio de Significados SHACL & Cartão de Despertar por Deriva de Substrato (`/l6/zero/ontology`)
 
 Quando um repositório em **Equilíbrio Dormente ("A Assíntota do $\TeX$")** é despertado por uma revisão física de hardware na Camada 2 (ex.: uma placa RISC-V aberta de Estágio II substituindo um termostato proprietário no forno do `Cenário Gama`), a lente exibe lado a lado os grafos de dialeto preservados (`pt-BR` e `en`), o vínculo `sh:NodeShape` e `qudt:MilliK` em inteiros de 64 bits sem ponto flutuante, o alias retrocompatível `Context_CID` e o botão de ratificação que concede $\Delta R_i(t)$ fresco ao guardião antes de o nó voltar a dormir.
+
+---
+
+## 6. Lente 5: ***A Lente Limiar*** (*The Threshold Lens*) — O Portal "Página Inicial" d'O Coletivo (`/l6/zero/home`)
+
+***A Lente Limiar*** é a porta de entrada canônica d'O Coletivo em qualquer dispositivo—desktop, lousa E-Ink ou app web/nativo fino em smartphone legado—preservando estritamente a **Proibição de Armazenamento Permanente no Smartphone** (`smartphonePermanentStorageForbidden == true`, `zeroClientFlashPersistenceVerified == true`). Todos os ativos do Santuário $R_0$ são renderizados apenas em RAM volátil (zerada ao bloquear a tela, expirar ou sair) e alcançados exclusivamente via **(1) Efeito de Malha d'O Coletivo** (`VLAN 30` / Wi-Fi Direct / Reticulum / `iroh`) ou **(2) Drive de Bolso `LocalFirstR0PersonalPocketDriveV50` carregado com a pessoa e sincronizado via DTN do `Cenário Beta`**.
+
+```
++-----------------------------------------------------------------------------------+
+| [O COLETIVO L6] A LENTE LIMIAR (THE THRESHOLD LENS) — PORTAL INICIAL      [/home] |
+| Escudo Cliente: [ZERO GRAVACAO FLASH SMARTPHONE: OK] | RAM Volatil: 94 / 192 MiB  |
+| Enlace: [x] Malha Local (Broto 5 Amigos 5/5 Ativo)   [x] Drive de Bolso + DTN Beta|
++-----------------------------------------------------------------------------------+
+| 1. CRIAR & ACOLHER (Nos, Pessoas & Animais Companheiros)                          |
+|  [ + Semear Novo No (NodeGenesisIntent R1/R2) ]                                   |
+|  [ + Acolher Pessoa (Guardiao N_s ou Nao-Guardiao N_p — Cenario Tau) ]            |
+|  [ + Registrar Animal Companheiro (Parentesco Senciente R0/R1 — Tau/Omicron/Qui) ]|
++-----------------------------------------------------------------------------------+
+| 2. MEUS ATIVOS DIGITAIS DO SANTUARIO R0 (Estritamente Local / Malha / Drive Bolso)|
+|  • Olho Interior & Bussola 5 Pilares (/l6/tau/inner-eye)   [Opcional | Local R0]  |
+|  • Cofre de Migracao, Habilitacoes & Fiat Nao-Custodial    [0 Exposicao Comum]    |
+|  • Exames Clinicos & Veterinarios no Drive de Bolso (Qui)  [Direito a Destruicao] |
+|  • Almanaque (Capa/Iota) | Agora (Pi) | Jukebox (Lambda) | Vinculos (Omicron/Fi)  |
++-----------------------------------------------------------------------------------+
+| 3. LINKS COMPARTIMENTALIZADOS DE DADOS GERIDOS NA CAMADA 7 (Saida col-gatewayd)   |
+|  • [↗] Portal Publico / Migracao / Gov.br        [Anti-Rastreador: ON | R0 Isol.] |
+|  • [↗] Banco Externo / Fatura Cooperativa        [Zero Vazamento de Cookies]      |
++-----------------------------------------------------------------------------------+
+| 4. HORIZONTE DO KIT SEMENTE (R0 -> R1 -> R2 de Baixo p/ Cima -> R6 Planetario)    |
+|  • Nucleo: Broto 5 Amigos (1 Guardiao Ativo + 4 Ancoras Passivas | RS 3-de-5 OK)  |
+|  • Malha Planetaria R6: Conectada (Alexandria, Sarau, Agora, 3 Bibliotecas)       |
+|  [ Zerar RAM Volatil & Ejetar Drive de Bolso ]     [ Fila de Sincronia DTN Beta ] |
++-----------------------------------------------------------------------------------+
+```

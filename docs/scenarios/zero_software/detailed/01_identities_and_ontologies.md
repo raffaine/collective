@@ -170,7 +170,28 @@ Below is the governed offline JSON-LD `@context` extension (`https://w3id.org/co
     "deterministicOutputCid": { "@id": "forge:deterministicOutputCid", "@type": "xsd:string" },
     "reproducibleReceiptVerificationRequired": { "@id": "forge:reproducibleReceiptVerificationRequired", "@type": "xsd:boolean" },
     "l7TenantSandboxEscapePacketsCount": { "@id": "forge:l7TenantSandboxEscapePacketsCount", "@type": "xsd:long" },
-    "statutoryMinimumWageAndUnionFloorCompliant": { "@id": "forge:statutoryMinimumWageAndUnionFloorCompliant", "@type": "xsd:boolean" }
+    "statutoryMinimumWageAndUnionFloorCompliant": { "@id": "forge:statutoryMinimumWageAndUnionFloorCompliant", "@type": "xsd:boolean" },
+
+    "smartphonePermanentStorageForbidden": { "@id": "forge:smartphonePermanentStorageForbidden", "@type": "xsd:boolean" },
+    "zeroClientFlashPersistenceVerified": { "@id": "forge:zeroClientFlashPersistenceVerified", "@type": "xsd:boolean" },
+    "volatileRamSessionZeroizedOnExit": { "@id": "forge:volatileRamSessionZeroizedOnExit", "@type": "xsd:boolean" },
+    "collectiveMeshNavigationEnabled": { "@id": "forge:collectiveMeshNavigationEnabled", "@type": "xsd:boolean" },
+    "betaDtnPocketDriveNavigationEnabled": { "@id": "forge:betaDtnPocketDriveNavigationEnabled", "@type": "xsd:boolean" },
+    "l7ManagedDataLinksCompartmentalized": { "@id": "forge:l7ManagedDataLinksCompartmentalized", "@type": "xsd:boolean" },
+    "memberAndCompanionAnimalCreationEnabled": { "@id": "forge:memberAndCompanionAnimalCreationEnabled", "@type": "xsd:boolean" },
+
+    "seedKitScalingTier": { "@id": "forge:seedKitScalingTier", "@type": "xsd:string" },
+    "seedKitPackUnitCount": { "@id": "forge:seedKitPackUnitCount", "@type": "xsd:long" },
+    "activeStewardsMinCount": { "@id": "forge:activeStewardsMinCount", "@type": "xsd:long" },
+    "passiveFriendAnchorsSupported": { "@id": "forge:passiveFriendAnchorsSupported", "@type": "xsd:boolean" },
+    "peopleCapacityMaxCount": { "@id": "forge:peopleCapacityMaxCount", "@type": "xsd:long" },
+    "supportingNodesMaxCount": { "@id": "forge:supportingNodesMaxCount", "@type": "xsd:long" },
+    "r0R1R2BottomUpWithR6PlanetaryMeshEnabled": { "@id": "forge:r0R1R2BottomUpWithR6PlanetaryMeshEnabled", "@type": "xsd:boolean" },
+    "coolingChamberQuickDisconnectReady": { "@id": "forge:coolingChamberQuickDisconnectReady", "@type": "xsd:boolean" },
+    "ecologicalThermalCeilingMaxMw": { "@id": "forge:ecologicalThermalCeilingMaxMw", "@type": "xsd:long" },
+    "horizontalFederationBeforeVerticalScaleEnforced": { "@id": "forge:horizontalFederationBeforeVerticalScaleEnforced", "@type": "xsd:boolean" },
+    "evaporativeCoolingTowersBanned": { "@id": "forge:evaporativeCoolingTowersBanned", "@type": "xsd:boolean" },
+    "thermalCascadeStagesCount": { "@id": "forge:thermalCascadeStagesCount", "@type": "xsd:long" }
   }
 }
 ```
@@ -345,6 +366,118 @@ These shapes are introspected directly by the HTML5 Layer 6 Lenses to generate v
           "sh:path": "forge:l7TenantSandboxEscapePacketsCount",
           "sh:hasValue": 0,
           "sh:message": "Outbound Compute SaaS Isolation Invariant: External Layer 7 compute jobs execute inside hardware-isolated VLAN 40 / WASM / KVM sandboxes with 0 escape packets."
+        }
+      ]
+    },
+    {
+      "@id": "forge:ThresholdHomeLensSessionShape",
+      "@type": "sh:NodeShape",
+      "sh:targetClass": "forge:ThresholdHomeLensPortalIntent",
+      "sh:property": [
+        {
+          "sh:path": "forge:smartphonePermanentStorageForbidden",
+          "sh:hasValue": true,
+          "sh:minCount": 1,
+          "sh:message": "The Threshold Lens Invariant: R0 sanctuary digital assets must never be persisted to a smartphone's permanent flash storage (volatile RAM only)."
+        },
+        {
+          "sh:path": "forge:zeroClientFlashPersistenceVerified",
+          "sh:hasValue": true,
+          "sh:minCount": 1
+        },
+        {
+          "sh:path": "forge:volatileRamSessionZeroizedOnExit",
+          "sh:hasValue": true,
+          "sh:minCount": 1
+        },
+        {
+          "sh:path": "forge:collectiveMeshNavigationEnabled",
+          "sh:hasValue": true,
+          "sh:minCount": 1
+        },
+        {
+          "sh:path": "forge:betaDtnPocketDriveNavigationEnabled",
+          "sh:hasValue": true,
+          "sh:minCount": 1
+        },
+        {
+          "sh:path": "forge:l7ManagedDataLinksCompartmentalized",
+          "sh:hasValue": true,
+          "sh:minCount": 1
+        },
+        {
+          "sh:path": "forge:memberAndCompanionAnimalCreationEnabled",
+          "sh:hasValue": true,
+          "sh:minCount": 1
+        }
+      ]
+    },
+    {
+      "@id": "forge:CollectiveSeedKitDeploymentShape",
+      "@type": "sh:NodeShape",
+      "sh:targetClass": "forge:CollectiveSeedKitDeploymentIntent",
+      "sh:property": [
+        {
+          "sh:path": "forge:seedKitScalingTier",
+          "sh:in": [ "TIER_1_MINIMAL_SPROUT_5X", "TIER_2_COOLING_CHAMBER_5X_OR_7X", "TIER_3_ECOLOGICAL_CEILING_CASCADE" ],
+          "sh:minCount": 1,
+          "sh:maxCount": 1
+        },
+        {
+          "sh:path": "forge:seedKitPackUnitCount",
+          "sh:datatype": "xsd:long",
+          "sh:minInclusive": 5,
+          "sh:minCount": 1,
+          "sh:message": "CollectiveSeedKitMontageV50 Five-Friend Minimum Resilience Floor: Seed Kits ship in groups of >= 5 units (mapping 1:1 to 3-of-5 Shamir social recovery and 3-of-5 Reed-Solomon erasure coding)."
+        },
+        {
+          "sh:path": "forge:activeStewardsMinCount",
+          "sh:datatype": "xsd:long",
+          "sh:minInclusive": 1,
+          "sh:minCount": 1
+        },
+        {
+          "sh:path": "forge:passiveFriendAnchorsSupported",
+          "sh:hasValue": true,
+          "sh:minCount": 1
+        },
+        {
+          "sh:path": "forge:peopleCapacityMaxCount",
+          "sh:datatype": "xsd:long",
+          "sh:minInclusive": 5,
+          "sh:maxInclusive": 5000,
+          "sh:minCount": 1,
+          "sh:message": "Human-Scale Ceiling: A single physical seed or thermal-anchor site never exceeds 5,000 people; growth beyond human scale must federate horizontally."
+        },
+        {
+          "sh:path": "forge:supportingNodesMaxCount",
+          "sh:datatype": "xsd:long",
+          "sh:minInclusive": 5,
+          "sh:maxInclusive": 500,
+          "sh:minCount": 1
+        },
+        {
+          "sh:path": "forge:r0R1R2BottomUpWithR6PlanetaryMeshEnabled",
+          "sh:hasValue": true,
+          "sh:minCount": 1
+        },
+        {
+          "sh:path": "forge:ecologicalThermalCeilingMaxMw",
+          "sh:datatype": "xsd:long",
+          "sh:maxInclusive": 100000000,
+          "sh:minCount": 1,
+          "sh:message": "Ecological Thermal Ceiling: No single physical compute structure may exceed 100,000,000 mW (100 kW); past this limit, attach a new federated anchor to another swimming pool, apartment block, or bathhouse."
+        },
+        {
+          "sh:path": "forge:horizontalFederationBeforeVerticalScaleEnforced",
+          "sh:hasValue": true,
+          "sh:minCount": 1,
+          "sh:message": "No Going Up Before Going Wide: Vertical hyperscale centralization is constitutionally banned; network horizontally past the human/ecological ceiling."
+        },
+        {
+          "sh:path": "forge:evaporativeCoolingTowersBanned",
+          "sh:hasValue": true,
+          "sh:minCount": 1
         }
       ]
     }

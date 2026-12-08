@@ -64,3 +64,69 @@ Executa sequencialmente os 6 Portões determinísticos (`Gate1_AlexandriaArchiva
 ## 5. Fluxo 4: Ciclo Khronos de 5 Fases & Despertar por Deriva de Substrato (`wf_zero_ontology_lifecycle_v32.bpmn`)
 
 Conecta as 5 Fases (*1. Fricção para RFC* $\to$ *2. Carta do Grupo de Trabalho* $\to$ *3. Concepção & Compilação SHACL/QUDT* $\to$ *4. Ratificação e Fixação do `Context_CID`* $\to$ *5. Operação & Equilíbrio Dormente*) ao laço de **Descompilação Ascendente de Diff Semântico** quando uma revisão física de hardware na Camada 2 desperta o grupo de trabalho.
+
+---
+
+## 6. Fluxo 5: Montagem do Kit Semente Autocontido & Sessão Efêmera d'***A Lente Limiar*** (`CollectiveSeedKitMontageV50` / `ZeroTauCollectiveSeedKitAndThresholdProcess`)
+
+```mermaid
+flowchart TD
+    Ship5["1. Kit Broto Minimo de 5 Unidades (TIER_1_MINIMAL_SPROUT_5X)\n5 Amigos: >=1 Guardiao Ativo + Ate 4 Ancoras Passivas (Shamir & Reed-Solomon 3-de-5)\nSuporta P = 5..50 Pessoas + Animais Companheiros | N = 5..25 Nos"]
+    Threshold["2. Abrir A Lente Limiar (/l6/zero/home)\nCriar Nos & Membros (Pessoas + Animais) | Ativos R0 + Links Isolados L7\nZero Gravacao Flash no Smartphone (RAM Volatil + Malha + Drive de Bolso DTN Beta)"]
+    R6Mesh["3. Fronteiras R0 -> R1 -> R2 de Baixo p/ Cima Conectadas ao R6 Planetario Comum\nIntegra Tau, Capa, Omicron, Fi, Qui, Pi, Beta, Alfa"]
+    ScaleGate{"Crescimento Comunitario\nP > 50 ou N > 25?"}
+    Tier2["4. Acoplar Kit Nivel 2 com Camara de Resfriamento (5x ou 7x Unidades)\nP = 50..500 Pessoas | N = 25..120 Nos | 1,5..10,5 kW\nEngate Rapido a Planta 4 Alfa -> Chuveiros Sigma, Cozinhas Gama & Estufas"]
+    EcoGate{"Sitio Aproximando-se do Teto Ecologico?\n(P -> 5.000 ou Termico -> 100 kW)"}
+    Tier3["5. Ancora Termica de Limite Ecologico Nivel 3 (15..100 kW, P <= 5.000)\nCascata 3 Estagios: 55-65C AQS Predial -> 35-45C Piso Radiante/Fi -> 26-32C Piscinas Comunitarias\n(Zero Torres Evaporativas, Zero Chillers)"]
+    GoWide["6. NAO SE SOBE ANTES DE SE ALARGAR!\nRecusa Constitucional ao Hiperescalonamento -> Federacao Horizontal na Proxima Piscina/Condominio"]
+
+    Ship5 --> Threshold --> R6Mesh --> ScaleGate
+    ScaleGate -->|"Nao (Manter Minimo)"| R6Mesh
+    ScaleGate -->|"Sim"| Tier2 --> EcoGate
+    EcoGate -->|"Acoplado a Piscina/Predio"| Tier3 --> GoWide
+    EcoGate -->|"Teto Atingido"| GoWide
+```
+
+#### BPMN 2.0 XML Executável — `ZeroTauCollectiveSeedKitAndThresholdProcess`
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                  xmlns:col="https://w3id.org/collective/v1/"
+                  id="Defs_ZeroTauCollectiveSeedKitAndThreshold"
+                  targetNamespace="https://w3id.org/collective/v1/bpmn/zero_software">
+  <bpmn:process id="ZeroTauCollectiveSeedKitAndThresholdProcess"
+                name="Kit Semente Autocontido em 3 Níveis, A Lente Limiar &amp; Cascata Ecológica Não-Subir-Antes-de-Alargar"
+                isExecutable="true"
+                col:zeroFloatVerified="true">
+    <bpmn:startEvent id="Start_SeedKitGenesis" name="Desembalar Kit Semente de 5 Unidades (TIER_1_MINIMAL_SPROUT_5X)"/>
+    <bpmn:serviceTask id="Task_BindFiveFriendQuorum"
+                      name="Parear 5 Aparelhos de Amigos (1+ Guardião Ativo, 4 Âncoras Passivas) em Quórum Shamir/Reed-Solomon 3-de-5 &amp; Conectar à Malha Planetária R6"
+                      col:scenarioSlug="zero_software"/>
+    <bpmn:userTask id="Task_ServeThresholdHomeLens"
+                   name="Servir A Lente Limiar (/l6/zero/home): Criar Nós &amp; Membros (Pessoas + Animais Companheiros via Tau/Omicron/Qui), Montar Ativos R0 &amp; Links Isolados L7 com Zero Gravação Flash no Smartphone (Malha + Drive de Bolso DTN Beta)"
+                   col:scenarioSlug="tau_genesis"/>
+    <bpmn:exclusiveGateway id="Gw_ScaleOrFederate" name="Avaliar Escala Humana &amp; Sumidouro Térmico (P, N, mW)"/>
+    <bpmn:serviceTask id="Task_AttachTier2CoolingChamber"
+                      name="Implantar Kit Nível 2 com Câmara de Resfriamento (5x ou 7x Unidades, P=50..500, N=25..120) Acoplado à Planta 4 Hidrônica do Cenário Alfa (&gt;= 8500 bp Captura)"
+                      col:scenarioSlug="alpha_fabrication"/>
+    <bpmn:serviceTask id="Task_DeployTier3EcologicalThermalAnchor"
+                      name="Implantar Âncora de Teto Ecológico Nível 3 (&lt;= 100000000 mW / &lt;= 5000 Pessoas, Zero Torres Evaporativas) em Cascata Térmica de 3 Estágios (AQS Predial -&gt; Pisos Radiantes -&gt; Piscinas Comunitárias)"
+                      col:scenarioSlug="beta_transit"/>
+    <bpmn:serviceTask id="Task_EnforceHorizontalFederationWide"
+                      name="Impor Não Se Sobe Antes de Se Alargar (horizontalFederationBeforeVerticalScaleEnforced == true): Federar Nova Âncora Irmã na Próxima Piscina, Condomínio ou Casa de Banho"
+                      col:scenarioSlug="pi_guild"/>
+    <bpmn:endEvent id="End_HumanScaleMeshActive" name="Malha Semente em Escala Humana Ativa no Livro-Contábil através de R0..R2 e R6 Planetário"/>
+
+    <bpmn:sequenceFlow id="Flow_SK1" sourceRef="Start_SeedKitGenesis" targetRef="Task_BindFiveFriendQuorum"/>
+    <bpmn:sequenceFlow id="Flow_SK2" sourceRef="Task_BindFiveFriendQuorum" targetRef="Task_ServeThresholdHomeLens"/>
+    <bpmn:sequenceFlow id="Flow_SK3" sourceRef="Task_ServeThresholdHomeLens" targetRef="Gw_ScaleOrFederate"/>
+    <bpmn:sequenceFlow id="Flow_SK4_T1" name="Nível 1 Broto (P &lt;= 50)" sourceRef="Gw_ScaleOrFederate" targetRef="End_HumanScaleMeshActive"/>
+    <bpmn:sequenceFlow id="Flow_SK4_T2" name="Nível 2 Câmara de Resfriamento (P 50..500)" sourceRef="Gw_ScaleOrFederate" targetRef="Task_AttachTier2CoolingChamber"/>
+    <bpmn:sequenceFlow id="Flow_SK4_T3" name="Nível 3 Âncora Térmica Ecológica (P 500..5000, &lt;= 100 kW)" sourceRef="Gw_ScaleOrFederate" targetRef="Task_DeployTier3EcologicalThermalAnchor"/>
+    <bpmn:sequenceFlow id="Flow_SK5" sourceRef="Task_AttachTier2CoolingChamber" targetRef="End_HumanScaleMeshActive"/>
+    <bpmn:sequenceFlow id="Flow_SK6" sourceRef="Task_DeployTier3EcologicalThermalAnchor" targetRef="Task_EnforceHorizontalFederationWide"/>
+    <bpmn:sequenceFlow id="Flow_SK7" sourceRef="Task_EnforceHorizontalFederationWide" targetRef="End_HumanScaleMeshActive"/>
+  </bpmn:process>
+</bpmn:definitions>
+```

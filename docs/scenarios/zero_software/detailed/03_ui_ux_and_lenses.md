@@ -164,3 +164,38 @@ When a node is resting in **Dormant Equilibrium ("The $\TeX$ Asymptote")** and a
 |   [ Ratify Ontology Patch (Earns +1,200 bp Stewardship Delta R_i & Re-Sleeps) ]   |
 +-----------------------------------------------------------------------------------+
 ```
+
+---
+
+## 6. Lens 5: ***The Threshold Lens*** — The Collective "Home Page" Portal (`/l6/zero/home`)
+
+***The Threshold Lens*** is the canonical entry point of The Collective on any device—desktop, E-Ink slate, or legacy smartphone web/thin-native app—while strictly upholding **Zero Smartphone Flash Persistence** (`smartphonePermanentStorageForbidden == true`, `zeroClientFlashPersistenceVerified == true`). All $R_0$ Sanctuary assets render strictly inside volatile RAM (cleared immediately on screen lock, timeout, or app exit) and are fetched exclusively via **(1) the Collective Mesh Effect** (`VLAN 30` / Wi-Fi Direct / Reticulum / `iroh`) or **(2) a carried `LocalFirstR0PersonalPocketDriveV50` synchronized over `Scenario Beta` DTN**.
+
+```
++-----------------------------------------------------------------------------------+
+| [COLLECTIVE L6] THE THRESHOLD LENS — COLLECTIVE HOME PORTAL               [/home] |
+| Client Guard: [ZERO SMARTPHONE FLASH WRITE: PASS] | Session RAM: 94 / 192 MiB     |
+| Link: [x] Local Mesh (5-Friend Sprout Pod 5/5 Online)  [x] Pocket Drive + Beta DTN|
++-----------------------------------------------------------------------------------+
+| 1. CREATE & WELCOME (Nodes, Humans & Companion Animals)                           |
+|  [ + Spawn New Node (R1/R2 NodeGenesisIntent) ]                                   |
+|  [ + Welcome Person (Steward N_s or Non-Steward N_p — Scenario Tau) ]             |
+|  [ + Register Companion Animal (Sentient R0/R1 Kin — Tau/Omicron/Chi) ]           |
++-----------------------------------------------------------------------------------+
+| 2. MY R0 SANCTUARY HOSTED DIGITAL ASSETS (Strictly Local / Mesh / Pocket Drive)   |
+|  • Inner Eye & Five-Pillar Compass (/l6/tau/inner-eye)     [Optional | R0 Local]  |
+|  • Migration, License & Non-Custodial Fiat Vault (Tau)     [0 Commons Exposure]   |
+|  • Clinical Pocket-Drive Exams & Vet Records (Chi)         [Right-to-Destroy OK]  |
+|  • Almanac Skills & Learning Sync (Kappa/Iota) | Agora (Pi) | Jukebox (Lambda)    |
+|  • Kinship & Companion Guardianship Covenants (Omicron/Phi)                       |
++-----------------------------------------------------------------------------------+
+| 3. QUARANTINED LAYER 7 MANAGED DATA LINKS (Outbound Only via col-gatewayd/Epsilon)|
+|  • [↗] Municipal / Immigration Portal Bookmark   [Tracker Strip: ON | R0 Isolated]|
+|  • [↗] External Bank / Cooperative Invoice Link  [Zero Cookie/Storage Leakage]    |
++-----------------------------------------------------------------------------------+
+| 4. SEED KIT MESH HORIZON (Bottom-Up R0 -> R1 -> R2 -> Planetary R6 Shared World)  |
+|  • Pod: 5-Friend Sprout (1 Active Steward + 4 Passive Anchors | 3-of-5 RS Healthy)|
+|  • Planetary R6 Mesh: Linked (Alexandria, Sarau, Agora, 3 Sovereign Libraries)    |
+|  [ Zeroize Volatile RAM & Eject Pocket Drive ]    [ Open Offline DTN Sync Queue ] |
++-----------------------------------------------------------------------------------+
+```
