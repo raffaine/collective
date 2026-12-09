@@ -85,9 +85,15 @@ Après la vue d'ensemble de la Saison 1, les huit monographies de la Saison 2 et
 | [`09.1.source.pack.md`](episodes/09.1.source.pack.md) | **S04E09.1** — La Naissance (*Poussière sur les Rangs, Seuils & Armoire*) | Abitibi-Témiscamingue / Bas-Saint-Laurent (`NBIOME-06`/`09`) | **Prêt pr NotebookLM** | `09.1.music.m4a` (*Poussière sur les Grands Rangs*) |
 | [`09.2.source.pack.md`](episodes/09.2.source.pack.md) | **S04E09.2** — La Révolution Silencieuse (*Biométhane, FUS & Éponge R3*) | Abitibi-Témiscamingue / Bas-Saint-Laurent (`NBIOME-06`/`09`) | **Prêt pr NotebookLM** | `09.2.music.m4a` (*L'Éponge des Grands Champs*) |
 | [`09.3.source.pack.md`](episodes/09.3.source.pack.md) | **S04E09.3** — Un Nouvel Héritage (*60 Jours Sans Diesel, Feu & Silo*) | Abitibi-Témiscamingue / Bas-Saint-Laurent (`NBIOME-06`/`09`) | **Prêt pr NotebookLM** | `09.3.music.m4a` (*Le Berceau des Rivières*) |
-| `10.1` / `10.2` / `10.3` | **S04E10** — Forêt Moderne & Ville-Forêt (`BIOME-11`) | Haute-Mauricie / Saguenay–Lac-Saint-Jean, QC (`NBIOME-09`) | *Gabarit / En file* | `10.1.music.m4a` · `10.2.music.m4a` · `10.3.music.m4a` |
-| `11.1` / `11.2` / `11.3` | **S04E11** — Forêt Traditionnelle & Territoire Ancestral (`BIOME-12`) | Nitassinan / Eeyou Istchee / Haute-Mauricie (`NBIOME-09`) | *Gabarit / En file* | `11.1.music.m4a` · `11.2.music.m4a` · `11.3.music.m4a` |
-| `12.1` / `12.2` / `12.3` | **S04E12** — Crique Côtière & Îles (`BIOME-07`) | Îles-de-la-Madeleine / Gaspésie (`NBIOME-12`) | *Gabarit / En file* | `12.1.music.m4a` · `12.2.music.m4a` · `12.3.music.m4a` |
+| [`10.1.source.pack.md`](episodes/10.1.source.pack.md) | **S04E10.1** — La Naissance (*Rouille sur la Scie, Chaînes & 800 pb*) | Haute-Mauricie / Saguenay, QC (`NBIOME-09`) | **Prêt pr NotebookLM** | `10.1.music.m4a` (*Rouille sur la Scie à Ruban*) |
+| [`10.2.source.pack.md`](episodes/10.2.source.pack.md) | **S04E10.2** — La Révolution Silencieuse (*Téléphérique, Séchoir & FUS*) | Haute-Mauricie / Saguenay, QC (`NBIOME-09`) | **Prêt pr NotebookLM** | `10.2.music.m4a` (*Séchoir Solaire en Mauricie*) |
+| [`10.3.source.pack.md`](episodes/10.3.source.pack.md) | **S04E10.3** — Un Nouvel Héritage (*60 Jours d'Hiver, -4 °C & CLPE*) | Haute-Mauricie / Saguenay, QC (`NBIOME-09`) | **Prêt pr NotebookLM** | `10.3.music.m4a` (*Cathédrale de la Forêt Vive*) |
+| [`11.1.source.pack.md`](episodes/11.1.source.pack.md) | **S04E11.1** — La Naissance (*Boucanage, Coffre d'Écorce & Bouclier CLPE*) | Nitassinan / Haute-Mauricie (`NBIOME-09`) | **Prêt pr NotebookLM** | `11.1.music.m4a` (*Avant les Cartes Écrites*) |
+| [`11.2.source.pack.md`](episodes/11.2.source.pack.md) | **S04E11.2** — La Révolution Silencieuse (*Comptoir VLAN 40, Pactes Pi & Double Coffre*) | Nitassinan / Haute-Mauricie (`NBIOME-09`) | **Prêt pr NotebookLM** | `11.2.music.m4a` (*Canot du Bouclier Vivant*) |
+| [`11.3.source.pack.md`](episodes/11.3.source.pack.md) | **S04E11.3** — Un Nouvel Héritage (*Taïga >= 8 000 pb, Canots de Secours & R5*) | Nitassinan / Haute-Mauricie (`NBIOME-09`) | **Prêt pr NotebookLM** | `11.3.music.m4a` (*Les Rivières du Grand Ciel*) |
+| [`12.1.source.pack.md`](episodes/12.1.source.pack.md) | **S04E12.1** — La Naissance (*Sel dans la Cale, Coffret & Bronze*) | Îles-de-la-Madeleine / Gaspésie (`NBIOME-12`) | **Prêt pr NotebookLM** | `12.1.music.m4a` (*Sel dans la Cale*) |
+| [`12.2.source.pack.md`](episodes/12.2.source.pack.md) | **S04E12.2** — La Révolution Silencieuse (*Voiles 35 kJ, Bateau-Clinique & R3*) | Îles-de-la-Madeleine / Gaspésie (`NBIOME-12`) | **Prêt pr NotebookLM** | `12.2.music.m4a` (*Voile, Vent et Bronze*) |
+| [`12.3.source.pack.md`](episodes/12.3.source.pack.md) | **S04E12.3** — Un Nouvel Héritage (*Marée 5,2 m, Accueil Omicron & Phare*) | Îles-de-la-Madeleine / Gaspésie (`NBIOME-12`) | **Prêt pr NotebookLM** | `12.3.music.m4a` (*Phare du Grand Golfe*) |
 | `13.1` / `13.2` / `13.3` | **S04E13** — Vallée Sèche & Steppe (`BIOME-08`) | Okanagan, C.-B. & SK (`NBIOME-05`/`08`) | *Gabarit / En file* | `13.1.music.m4a` · `13.2.music.m4a` · `13.3.music.m4a` |
 | `14.1` / `14.2` / `14.3` | **S04E14** — Caravane Boréale & Crise (`BIOME-09` · *Final*) | Abitibi -> Nunavik -> Saint-Laurent | *Gabarit / En file* | `14.1.music.m4a` · `14.2.music.m4a` · `14.3.music.m4a` |
 
@@ -249,3 +255,57 @@ Vous êtes Théo et Maya à Radio Lambda Québec S04E09 Partie 2 (La Révolution
 Vous êtes Théo et Maya à Radio Lambda Québec S04E09 Partie 3 (Un Nouvel Héritage). Montrez les Grands Rangs franchir Oméga (D_t <= 200 pb, FUS, dotation 10 000 pb, 60 jours sans diesel ni engrais fossile, coupure < 100 ms de l6_l7.sock) protégeant nappes R4 (>= 80 % débit, oasis faune). Couvrez mégafeu d'août sans bunker, doute d'aval réglé par Vérité Psi 0x01 et Fission Gracieuse, rail/voile R5, Phare R6 du silo et la montée vers la Haute-Mauricie (Ép. 10).
 ```
 - **Style Suno (`186/200`):** `Sweeping Québécois orchestral prairie anthem, 102 BPM, expressive lap-steel and acoustic guitar, lush symphonic strings, noble French horns, warm snare, triumphant uplifting French choir`
+
+### `10.1.source.pack.md` — BIOME-11 Partie 1 : La Naissance (`494/500` caractères)
+```text
+Vous êtes Théo et Maya à Radio Lambda Québec S04E10 Partie 1 (La Naissance). Racontez cinq voisins d'une ancienne ville-scierie de Haute-Mauricie/Saguenay (luthière Sandrine, bûcheron-affûteur sceptique Marcel, mécanicien Éric, mycologue Mylène, charpentier Kigumi Xavier) sortant du chômage et du risque d'incendie après qu'Oasis révèle Êta en dormance hivernale : Kit Niveau 1 (Marcel cache parmi ses chaînes), LoRa hors-ligne sur crête, vétos Arbres-Mères, biochar pare-feu et bois à 800 pb.
+```
+- **Style Suno (`175/200`):** `Haunting Québécois acoustic drone ballad, 86 BPM, bowed cello and baritone guitar drone, wooden cedar flute, sparse upright bass, weathered baritone and alto French vocal duet`
+
+### `10.2.source.pack.md` — BIOME-11 Partie 2 : La Révolution Silencieuse (`477/500` caractères)
+```text
+Vous êtes Théo et Maya à Radio Lambda Québec S04E10 Partie 2 (La Révolution Silencieuse). Suivez Haute-Mauricie montant une Coopérative forestière (c. C-67.2, MRNF, CNESST, VLAN 40, taux zéro), récupérant 50-65 % par téléphérique à gravité, séchant bois 1200/800 pb en séchoirs solaires, chauffant bains de neige par CHP Palier 2, maillant via Lentille Seuil avec Ép. 02-09 et respectant voisins BIOME-12—puis bloquant une coupe à blanc par Réserve naturelle et FUS vers Oméga.
+```
+- **Style Suno (`181/200`):** `Progressive Québécois forest-folk, 114 BPM, interlocking 12-string and clean guitars, warm wooden marimba and cajon, fretless bass, dancing wooden flute, joyful French vocal harmony`
+
+### `10.3.source.pack.md` — BIOME-11 Partie 3 : Un Nouvel Héritage (`479/500` caractères)
+```text
+Vous êtes Théo et Maya à Radio Lambda Québec S04E10 Partie 3 (Un Nouvel Héritage). Montrez La Scierie franchir Oméga (D_t <= 200 pb, FUS, dotation 10 000 pb, 60 jours d'hiver hors-réseau, coupure < 100 ms et concert sur bois local) refroidissant rivières R4 de 4 C. Couvrez feu/éboulis sans bunker (charpente Kigumi offerte!), méfiance réglée par Vérité Psi 0x01 et Fission Gracieuse, rail/voile R5, Phare R6 sur la tour de guet et entrée humble sous CLPE au Nitassinan (Ép. 11).
+```
+- **Style Suno (`184/200`):** `Lush Québécois symphonic forest post-rock anthem, 104 BPM, pure handmade acoustic guitar arpeggios, layered tremolo guitars, sweeping strings, French horns, serene hopeful French choir`
+
+### `11.1.source.pack.md` — BIOME-12 Partie 1 : La Naissance (`495/500` caractères)
+```text
+Vous êtes Théo et Maya à Radio Lambda Québec S04E11 Partie 1 (La Naissance). Suivez cinq gardiens du Nitassinan/Haute-Mauricie (biologiste Mélissa, Aîné canotier sceptique Joseph, technicien LoRa Nathan, infirmière Marie-Josée, archiviste Tommy) adoptant le Sovereign Stack uniquement par mandat CLPE (DNUDPA) comme bouclier anticolonial : Kit Niveau 1 hors-ligne (Joseph l'enferme en coffre d'écorce), archives orales et Art antérieur anti-brevet, alertes LoRa et clinique 24V avec soins aînés.
+```
+- **Style Suno (`180/200`):** `Grounded Québécois boreal flute and drum ballad, 82 BPM, hand-carved wooden flute, steady skin drum, deep cello drone, river rain texture, calm French elder and youth unison vocals`
+
+### `11.2.source.pack.md` — BIOME-12 Partie 2 : La Révolution Silencieuse (`488/500` caractères)
+```text
+Vous êtes Théo et Maya à Radio Lambda Québec S04E11 Partie 2 (La Révolution Silencieuse). Suivez la Rivière-Blanche coupant les courtiers via un Comptoir Autochtone VLAN 40 (Phi_t = 0 dedans), remplaçant l'essence par des canots électriques solaires, et renversant la Lentille de Seuil : les villes Ép. 02-10 signent des Pactes Pi de Tourbières ! Écoutez le Double Coffre Aveugle sceller les chants sacrés pendant que le Conseil rejette les crédits carbone et un brevet pirate vers Oméga.
+```
+- **Style Suno (`170/200`):** `Ceremonial Québécois folk fusion, 108 BPM, carved wood drum percussion, 12-string acoustic guitar, warm fretless bass, soaring cedar flute, resolute French choral harmony`
+
+### `11.3.source.pack.md` — BIOME-12 Partie 3 : Un Nouvel Héritage (`487/500` caractères)
+```text
+Vous êtes Théo et Maya à Radio Lambda Québec S04E11 Partie 3 (Un Nouvel Héritage). Suivez la Rivière-Blanche franchissant Oméga (D_t <= 200 pb, dotation 10 000 pb, 60 jours coupés l'hiver, coupure < 100 ms) prouvant pourquoi >= 8 000 pb de taïga retient la falaise de 7 500 pb. Écoutez les canots solaires secourir hameaux isolés par feu et crue sans bunker, Psi 0x01 bloquer un tracé par Loi Arbre-Mère, Fission Gracieuse, solidarité R5 Tapajós-Pacifique et cap sur l'Ép. 12 (BIOME-07).
+```
+- **Style Suno (`183/200`):** `Luminous Québécois symphonic choir anthem, 96 BPM, solo carved cedar flute, earth drums, shimmering acoustic guitars, sweeping orchestral strings, warm multi-generational French choir`
+
+### `12.1.source.pack.md` — BIOME-07 Partie 1 : La Naissance (`481/500` caractères)
+```text
+Vous êtes Théo et Maya à Radio Lambda Québec S04E12 Partie 1 (La Naissance). Suivez cinq voisins des Îles-de-la-Madeleine/Gaspésie (charpentière Noémie, capitaine sceptique Réal, électricien Félix, infirmière Chantal, fondeur Sébastien) vainquant corrosion saline, fermetures de baies et monopoles diesel grâce à Oasis BIOME-07 : Kit Niveau 1 marin (Réal cache le sien en coffret de fusées), liens 40 km + DTN, UDDT zéro-rejet, distillateur solaire, bronze C65500 et ponton Kigumi.
+```
+- **Style Suno (`185/200`):** `Salt-weathered Québécois maritime shanty ballad, 84 BPM, low foghorn swell, bowed upright bass drone, parlor acoustic guitar, melancholic accordion, dock percussion, French coastal duet`
+
+### `12.2.source.pack.md` — BIOME-07 Partie 2 : La Révolution Silencieuse (`462/500` caractères)
+```text
+Vous êtes Théo et Maya à Radio Lambda Québec S04E12 Partie 2 (La Révolution Silencieuse). Montrez l'Anse-des-Caps sceller une Coopérative Maritime c. C-67.2 (VLAN 40, taux zéro dedans), naviguer des catamarans voile-électrique à 35 kJ/ton-km avec échange LFP éolien/marémoteur, lancer bateau-clinique et barge-bibliothèque, relier Ép. 02-11 (coupant nitrates en amont!), unir homardiers et algues, puis battre un promoteur de yachts par FUS littorale vers Oméga.
+```
+- **Style Suno (`183/200`):** `Buoyant Québécois-Acadian maritime folk-rock, 112 BPM, brisk acoustic guitars, bodhran frame drum, dancing sea fiddle and accordion, warm fretless bass, joyful French sea-shanty choir`
+
+### `12.3.source.pack.md` — BIOME-07 Partie 3 : Un Nouvel Héritage (`492/500` caractères)
+```text
+Vous êtes Théo et Maya à Radio Lambda Québec S04E12 Partie 3 (Un Nouvel Héritage). Suivez l'Anse-des-Caps franchir Oméga (D_t <= 200 pb, FUS + dotation 10 000 pb, 60 jours isolés en tempête, coupure < 100 ms) prouvant R4 zéro zone morte et zostères à 760 000 mg C/m2/an. Écoutez pontons Kigumi surfer 5,2 m, catamarans et bateau-clinique secourir sinistrés (accueil Omicron), Psi 0x01 + Fission Gracieuse, couloirs R5 à voile, Phare R6 et cap à l'ouest vers Okanagan et Saskatchewan (Ép. 13).
+```
+- **Style Suno (`192/200`):** `Grand Québécois pelagic maritime symphony, 98 BPM, solo sea fiddle and bronze harbor bell, sweeping orchestral strings, noble French horns, rolling surf timpani, triumphant French harbor choir`

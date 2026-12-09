@@ -191,9 +191,15 @@ To make authoring **Episode 02** immediate across all three locales, here is the
 | [`09.1.source.pack.md`](episodes/09.1.source.pack.md) | **S04E09.1** — The Birth (*Dust on the Hardpan, Leaky Weirs & Bolt Shelf Kit*) | `BIOME-06` · Methow / Okanogan Highlands, WA (`NBIOME-08`/`10`) | **Ready for NotebookLM** | `09.1.music.m4a` (*Dust on the Hardpan*) |
 | [`09.2.source.pack.md`](episodes/09.2.source.pack.md) | **S04E09.2** — The Quiet Revolution (*Biodigesters, CLT & R3 Aquifer Sponge*) | `BIOME-06` · Methow / Okanogan Highlands, WA (`NBIOME-08`/`10`) | **Ready for NotebookLM** | `09.2.music.m4a` (*Sponge of the High Plains*) |
 | [`09.3.source.pack.md`](episodes/09.3.source.pack.md) | **S04E09.3** — A New Legacy (*60 Days Off-Diesel, Megafire Aid & Silo Beacon*) | `BIOME-06` · Methow / Okanogan Highlands, WA (`NBIOME-08`/`10`) | **Ready for NotebookLM** | `09.3.music.m4a` (*Cradle of the Waters*) |
-| `10.1` / `10.2` / `10.3` | **S04E10** — Forest Modern: Regenerative Forestry Town | `BIOME-11` · Olympic Peninsula / Darrington, WA (`NBIOME-07`+`10`) | *Templated / Queued* | `10.1.music.m4a` · `10.2.music.m4a` · `10.3.music.m4a` |
-| `11.1` / `11.2` / `11.3` | **S04E11** — Forest Traditional & Ancestral Territory (`FPIC`) | `BIOME-12` · Olympic Coast / Puget Sound Treaty Watershed (`NBIOME-07`+`10`) | *Templated / Queued* | `11.1.music.m4a` · `11.2.music.m4a` · `11.3.music.m4a` |
-| `12.1` / `12.2` / `12.3` | **S04E12** — Coastal, Estuarine, Riparian & Island Commons | `BIOME-07` · San Juan Islands / Port Townsend, WA (`NBIOME-12`+`07`) | *Templated / Queued* | `12.1.music.m4a` · `12.2.music.m4a` · `12.3.music.m4a` |
+| [`10.1.source.pack.md`](episodes/10.1.source.pack.md) | **S04E10.1** — The Birth (*Rust on the Bandsaw, Chains Locker & 800 bp Wood*) | `BIOME-11` · Olympic / Darrington, WA (`NBIOME-07`+`10`) | **Ready for NotebookLM** | `10.1.music.m4a` (*Rust on the Bandsaw*) |
+| [`10.2.source.pack.md`](episodes/10.2.source.pack.md) | **S04E10.2** — The Quiet Revolution (*Gravity Cableways, Solar Kilns & R3*) | `BIOME-11` · Olympic / Darrington, WA (`NBIOME-07`+`10`) | **Ready for NotebookLM** | `10.2.music.m4a` (*Solar Kiln & Sitka Song*) |
+| [`10.3.source.pack.md`](episodes/10.3.source.pack.md) | **S04E10.3** — A New Legacy (*60 Winter Days, -4 C Streams & Treaty Threshold*) | `BIOME-11` · Olympic / Darrington, WA (`NBIOME-07`+`10`) | **Ready for NotebookLM** | `10.3.music.m4a` (*Cathedral of the Second Growth*) |
+| [`11.1.source.pack.md`](episodes/11.1.source.pack.md) | **S04E11.1** — The Birth (*Cedar Smoke, Bentwood Chest & Air-Gapped Shield*) | `BIOME-12` · Olympic Coast Treaty (`NBIOME-07`+`10`) | **Ready for NotebookLM** | `11.1.music.m4a` (*Before the Maps Were Drawn*) |
+| [`11.2.source.pack.md`](episodes/11.2.source.pack.md) | **S04E11.2** — The Quiet Revolution (*VLAN 40 Escrow, Pi Compacts & Dual Vault*) | `BIOME-12` · Olympic Coast Treaty (`NBIOME-07`+`10`) | **Ready for NotebookLM** | `11.2.music.m4a` (*Canoe of the Living Shield*) |
+| [`11.3.source.pack.md`](episodes/11.3.source.pack.md) | **S04E11.3** — A New Legacy (*>= 8,000 bp Pump, R5 Solidarity & Delta Tide*) | `BIOME-12` · Olympic Coast Treaty (`NBIOME-07`+`10`) | **Ready for NotebookLM** | `11.3.music.m4a` (*Rivers of the Sky*) |
+| [`12.1.source.pack.md`](episodes/12.1.source.pack.md) | **S04E12.1** — The Birth (*Salt on the Bilge Pump, Flare Box & Bronze*) | `BIOME-07` · San Juan / Port Townsend, WA (`NBIOME-12`+`07`) | **Ready for NotebookLM** | `12.1.music.m4a` (*Salt on the Bilge Pump*) |
+| [`12.2.source.pack.md`](episodes/12.2.source.pack.md) | **S04E12.2** — The Quiet Revolution (*35 kJ Sail-Cats, Clinic-Boat & R3*) | `BIOME-07` · San Juan / Port Townsend, WA (`NBIOME-12`+`07`) | **Ready for NotebookLM** | `12.2.music.m4a` (*Canvas & Copper Tide*) |
+| [`12.3.source.pack.md`](episodes/12.3.source.pack.md) | **S04E12.3** — A New Legacy (*King-Tide Surge, Omicron & Salish Lighthouse*) | `BIOME-07` · San Juan / Port Townsend, WA (`NBIOME-12`+`07`) | **Ready for NotebookLM** | `12.3.music.m4a` (*Lantern of the Salish Sea*) |
 | `13.1` / `13.2` / `13.3` | **S04E13** — Arid, Semi-Arid & Thermal Oasis | `BIOME-08` · Yakima / Columbia Basin, WA (`NBIOME-08`/`04`) | *Templated / Queued* | `13.1.music.m4a` · `13.2.music.m4a` · `13.3.music.m4a` |
 | `14.1` / `14.2` / `14.3` | **S04E14** — Ephemeral Caravan, Swarm & Crisis Camp (*Season Finale*) | `BIOME-09` · Cascades–Puget–Coast Caravan (`NBIOME-10`/`07`/`12`) | *Templated / Queued* | `14.1.music.m4a` · `14.2.music.m4a` · `14.3.music.m4a` |
 
@@ -350,3 +356,57 @@ You are Theo and Maya hosting Radio Lambda S04E09 Part 2 (The Quiet Revolution).
 You are Theo and Maya hosting Radio Lambda S04E09 Part 3 (A New Legacy). Trace Benchland crossing Omega (D_t <= 200 bp, CLT, 10,000 bp Endowment, 60-day off-diesel/off-NPK drill, < 100 ms l6_l7.sock wipe) defending R4 aquifers (>= 80% river flow, wildlife oases). Cover August megafire rescue (no bunkers!), downstream pond distrust solved via Psi 0x01 Benign Sponge hydrographs and Graceful Fission, R5 grain/wool rail, R6 Silo Lighthouse, and climbing to Ep. 10 Forest Modern.
 ```
 - **Suno Style (`171/200`):** `Sweeping orchestral prairie anthem, 102 BPM, expressive pedal-steel and acoustic guitar, lush symphonic strings, noble French horns, warm snare, triumphant uplifting choir`
+
+### `10.1.source.pack.md` — BIOME-11 Part 1: The Birth (`484/500` chars)
+```text
+You are Theo and Maya hosting Radio Lambda S04E10 Part 1 (The Birth). Follow five Olympic/Darrington ex-mill neighbors (luthier Kira, 3rd-gen sawyer skeptic Boone, micro-hydro tech Gabe, mycologist Linnea, Kigumi joiner Samson) reviving a dead logging town and fire-trap lots after Oasis unveils Eta's dormant winter-coppice cycles, pooling a Tier 1 Kit (Boone locks his with chainsaw chains), booting ridge LoRa libraries, Mother-Tree vetoes, biochar firebreaks, and 800 bp tonewood.
+```
+- **Suno Style (`176/200`):** `Haunting Pacific Northwest acoustic drone ballad, 86 BPM, bowed cello and baritone guitar drone, wooden cedar flute, sparse upright bass, weathered baritone and alto vocal duet`
+
+### `10.2.source.pack.md` — BIOME-11 Part 2: The Quiet Revolution (`498/500` chars)
+```text
+You are Theo and Maya hosting Radio Lambda S04E10 Part 2 (The Quiet Revolution). Follow our Darrington sawmill town forming a Subchapter T wood-and-luthiery carapace (VLAN 40, Zero Exchange Rate), recovering 50-65% gravity power on timber cableways, curing 1200/800 bp wood in solar kilns, warming snow-load bathhouses via Tier 2 CHP, peering via Threshold Lens with Ep. 02-09 and respecting BIOME-12 treaty neighbors—then beating a corporate REIT clear-cut via Community Forest Trust toward Omega.
+```
+- **Suno Style (`173/200`):** `Progressive mountain forest-folk, 114 BPM, interlocking 12-string and clean guitars, warm wooden marimba and cajon, fretless bass, dancing wooden flute, joyful vocal harmony`
+
+### `10.3.source.pack.md` — BIOME-11 Part 3: A New Legacy (`488/500` chars)
+```text
+You are Theo and Maya hosting Radio Lambda S04E10 Part 3 (A New Legacy). Trace Spruce Bend crossing Omega (D_t <= 200 bp, CLT forest, 10,000 bp Endowment, 60-day off-grid drill, < 100 ms wipe, local tonewood concert) cooling R4 salmon streams by 4 C. Cover crown-fire/mudslide rescue without bunkers (free Kigumi rebuild timber!), hydro/logging distrust settled via Psi 0x01 log tags and Graceful Fission, R5 rail/sail, R6 Lookout Lighthouse, and reverent entry to Ep. 11 (BIOME-12 FPIC).
+```
+- **Suno Style (`171/200`):** `Lush symphonic forest post-rock anthem, 104 BPM, pure Sitka acoustic guitar arpeggios, layered tremolo guitars, sweeping strings, alpine French horns, serene hopeful choir`
+
+### `11.1.source.pack.md` — BIOME-12 Part 1: The Birth (`492/500` chars)
+```text
+You are Theo and Maya hosting Radio Lambda S04E11 Part 1 (The Birth). Follow five Olympic Coast treaty community guardians (biologist Talia, skeptical Elder carver Cliff, LoRa tech Noah, nurse Naomi, oral archivist Jonah) choosing the Sovereign Stack strictly by Council FPIC consent as an anti-colonial shield: booting air-gapped Tier 1 boxes (Cliff locks his in a cedar chest), Iota Prior Art anti-biopiracy vaults, silent LoRa trespass alerts, and solar DC clinics honoring Elder medicine.
+```
+- **Suno Style (`175/200`):** `Grounded Pacific Northwest flute and earth drum ballad, 82 BPM, carved cedar flute, steady frame drum, deep cello drone, river rain texture, calm elder and youth unison vocals`
+
+### `11.2.source.pack.md` — BIOME-12 Part 2: The Quiet Revolution (`493/500` chars)
+```text
+You are Theo and Maya hosting Radio Lambda S04E11 Part 2 (The Quiet Revolution). Follow Cedar River Treaty Commons wrapping smoked salmon and cedar exports inside a non-colonial VLAN 40 Escrow (Phi_t = 0 inside), swapping smoky motors for silent solar canoes, and inverting Threshold Lens so Ep. 02-10 co-sign Scenario Pi Moisture-Shed Compacts! Hear sacred knowledge protected via a Dual-Vault Air-Gap as the Council vetoes Wall Street carbon offsets and smashes a pharma patent toward Omega.
+```
+- **Suno Style (`175/200`):** `Ceremonial coastal forest folk fusion, 108 BPM, carved cedar log percussion, acoustic 12-string guitar, warm fretless bass, soaring wooden cedar flute, resolute choral harmony`
+
+### `11.3.source.pack.md` — BIOME-12 Part 3: A New Legacy (`490/500` chars)
+```text
+You are Theo and Maya hosting Radio Lambda S04E11 Part 3 (A New Legacy). Follow Cedar River Treaty Commons crossing Omega (D_t <= 200 bp, 10,000 bp endowment, 60-day storm isolation, < 100 ms wipe) proving why >= 8,000 bp intact canopy protects Earth's 7,500 bp Biotic Pump cliff! Hear solar canoes rescue slide-marooned neighbors without bunkers, Psi 0x01 vetoing an invasive rail path via Mother-Tree Law, Graceful Fission, R5 Tapajos-Nitassinan solidarity, paddling to Ep. 12 (BIOME-07).
+```
+- **Suno Style (`185/200`):** `Luminous symphonic earth-choir anthem, 96 BPM, carved wooden cedar flute, steady river frame drums, rippling acoustic guitars, sweeping orchestral strings, warm multi-generational choir`
+
+### `12.1.source.pack.md` — BIOME-07 Part 1: The Birth (`486/500` chars)
+```text
+You are Theo and Maya hosting Radio Lambda S04E12 Part 1 (The Birth). Follow five San Juan / Port Townsend neighbors (boatwright Maren, skeptical ferry engineer Sal, marine electrician Devon, paramedic Nadia, bronze founder Owen) beating salt corrosion, sewage bans, and diesel ferry tolls after Oasis unveils marine BIOME-07: conformal Tier 1 Kit (Sal locks his in a flare box), 40-km sea microwave + DTN, zero-sewage UDDTs, solar stills, C65500 bronze shackles, and kelp/oyster lines.
+```
+- **Suno Style (`190/200`):** `Salt-weathered maritime shanty ballad, 84 BPM, low foghorn swell, bowed upright bass drone, parlor acoustic guitar, melancholic accordion, dock creak percussion, raspy baritone and alto duet`
+
+### `12.2.source.pack.md` — BIOME-07 Part 2: The Quiet Revolution (`494/500` chars)
+```text
+You are Theo and Maya hosting Radio Lambda S04E12 Part 2 (The Quiet Revolution). Follow Marrowstone Cove sealing a Subchapter T maritime carapace (VLAN 40, Zero Exchange Rate), sailing 35 kJ/ton-km wind-electric catamarans on tidal/vertical-wind LFP swaps, launching floating Chi clinics and Iota library boats, linking Ep. 02-11 via Threshold Lens (closing upstream nitrates to end dead zones!), calming crabber-vs-kelp disputes, and beating a mega-yacht buyout via Shoreline CLT toward Omega.
+```
+- **Suno Style (`179/200`):** `Buoyant maritime folk-rock anthem, 112 BPM, brisk acoustic guitars, bodhran frame drum, dancing fiddle and accordion, warm fretless bass, joyful sea-shanty multi-part vocal chorus`
+
+### `12.3.source.pack.md` — BIOME-07 Part 3: A New Legacy (`498/500` chars)
+```text
+You are Theo and Maya hosting Radio Lambda S04E12 Part 3 (A New Legacy). Trace Marrowstone Cove crossing Omega (D_t <= 200 bp, CLT + 10,000 bp endowment, 60-day storm isolation, < 100 ms wipe) proving R4 zero dead zones and 760,000 mg C/m2/yr kelp buffers. Hear floating Kigumi pontoons ride a 5.2 m king-tide bomb cyclone, catamarans & clinic boats rescuing flooded neighbors (Omicron safe-harbor compacts), Psi 0x01 + Graceful Fission, R5 pelagic corridors, R6 Lighthouse, and crossing to Ep. 13.
+```
+- **Suno Style (`188/200`):** `Grand pelagic maritime symphony, 98 BPM, solo sea fiddle and brass harbor bell, sweeping Celtic orchestral strings, noble French horns, rolling timpani swells, triumphant full harbor choir`

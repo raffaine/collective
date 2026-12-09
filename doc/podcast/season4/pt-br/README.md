@@ -119,9 +119,15 @@ Depois do mapa geral na 1ª Temporada, das oito monografias técnicas na 2ª e d
 | [`09.1.source.pack.md`](episodes/09.1.source.pack.md) | **T04E09.1** — O Nascimento (*Poeira no Pasto, Barraginhas & Armário*) | Cerrado Goiano / Serra da Canastra, GO/MG (`NBIOME-02`) | **Pronto p/ NotebookLM** | `09.1.music.m4a` (*Poeira no Pasto Seco*) |
 | [`09.2.source.pack.md`](episodes/09.2.source.pack.md) | **T04E09.2** — A Revolução Silenciosa (*Biodigestor, RPPN & Bacia R3*) | Cerrado Goiano / Serra da Canastra, GO/MG (`NBIOME-02`) | **Pronto p/ NotebookLM** | `09.2.music.m4a` (*Esponja do Cerrado*) |
 | [`09.3.source.pack.md`](episodes/09.3.source.pack.md) | **T04E09.3** — Um Novo Legado (*60 Dias Sem Diesel, Queimada & Silo*) | Cerrado Goiano / Serra da Canastra, GO/MG (`NBIOME-02`) | **Pronto p/ NotebookLM** | `09.3.music.m4a` (*Berço das Águas do Brasil*) |
-| `10.1` / `10.2` / `10.3` | **T04E10** — Floresta Moderna & Vila Serrana (`BIOME-11`) | Serra da Mantiqueira / Serra Catarinense (`NBIOME-10`/`06`) | *Templatizado / Na Fila* | `10.1.music.m4a` · `10.2.music.m4a` · `10.3.music.m4a` |
-| `11.1` / `11.2` / `11.3` | **T04E11** — Floresta Tradicional & Território Ancestral (`BIOME-12`) | Amazônia — Bacia do Tapajós, PA (`NBIOME-01`) | *Templatizado / Na Fila* | `11.1.music.m4a` · `11.2.music.m4a` · `11.3.music.m4a` |
-| `12.1` / `12.2` / `12.3` | **T04E12** — Enseada Costeira & Manguezal (`BIOME-07`) | Cananéia–Lagamar, SP/PR (`NBIOME-12`) | *Templatizado / Na Fila* | `12.1.music.m4a` · `12.2.music.m4a` · `12.3.music.m4a` |
+| [`10.1.source.pack.md`](episodes/10.1.source.pack.md) | **T04E10.1** — O Nascimento (*Ferrugem na Serra Fita, Correntes & 800 bp*) | Mantiqueira / Serra Catarinense (`NBIOME-10`/`06`) | **Pronto p/ NotebookLM** | `10.1.music.m4a` (*Ferrugem na Serra Fita*) |
+| [`10.2.source.pack.md`](episodes/10.2.source.pack.md) | **T04E10.2** — A Revolução Silenciosa (*Teleférico, Estufa & RPPN R3*) | Mantiqueira / Serra Catarinense (`NBIOME-10`/`06`) | **Pronto p/ NotebookLM** | `10.2.music.m4a` (*Estufa Solar na Serra*) |
+| [`10.3.source.pack.md`](episodes/10.3.source.pack.md) | **T04E10.3** — Um Novo Legado (*60 Dias de Inverno, Rios -4 °C & CLPI*) | Mantiqueira / Serra Catarinense (`NBIOME-10`/`06`) | **Pronto p/ NotebookLM** | `10.3.music.m4a` (*Catedral da Mata Viva*) |
+| [`11.1.source.pack.md`](episodes/11.1.source.pack.md) | **T04E11.1** — O Nascimento (*Casa de Farinha, Baú de Cedro & Escudo CLPI*) | Amazônia — Médio Tapajós, PA (`NBIOME-01`) | **Pronto p/ NotebookLM** | `11.1.music.m4a` (*Antes do Mapa Existir*) |
+| [`11.2.source.pack.md`](episodes/11.2.source.pack.md) | **T04E11.2** — A Revolução Silenciosa (*Fim do Regatão, Pacto Pi & Cofre Cego*) | Amazônia — Médio Tapajós, PA (`NBIOME-01`) | **Pronto p/ NotebookLM** | `11.2.music.m4a` (*Canoa do Escudo Vivo*) |
+| [`11.3.source.pack.md`](episodes/11.3.source.pack.md) | **T04E11.3** — Um Novo Legado (*Rios Voadores 8.000 bp, UBS Fluvial & R5*) | Amazônia — Médio Tapajós, PA (`NBIOME-01`) | **Pronto p/ NotebookLM** | `11.3.music.m4a` (*Rios Que Voam no Céu*) |
+| [`12.1.source.pack.md`](episodes/12.1.source.pack.md) | **T04E12.1** — O Nascimento (*Salitre no Porão, Sinalizador & Bronze*) | Cananéia–Lagamar, SP/PR (`NBIOME-12`+`01`) | **Pronto p/ NotebookLM** | `12.1.music.m4a` (*Salitre no Porão*) |
+| [`12.2.source.pack.md`](episodes/12.2.source.pack.md) | **T04E12.2** — A Revolução Silenciosa (*Velas 35 kJ, UBS Fluvial & R3*) | Cananéia–Lagamar, SP/PR (`NBIOME-12`+`01`) | **Pronto p/ NotebookLM** | `12.2.music.m4a` (*Vela, Mangue e Bronze*) |
+| [`12.3.source.pack.md`](episodes/12.3.source.pack.md) | **T04E12.3** — Um Novo Legado (*Ressaca 5,2 m, Ômicron & Farol do Mar*) | Cananéia–Lagamar, SP/PR (`NBIOME-12`+`01`) | **Pronto p/ NotebookLM** | `12.3.music.m4a` (*Farol do Mar Pequeno*) |
 | `13.1` / `13.2` / `13.3` | **T04E13** — Semiárido & *Sertão* (`BIOME-08`) | Pajeú / Cariri, PE/CE (`NBIOME-03`) | *Templatizado / Na Fila* | `13.1.music.m4a` · `13.2.music.m4a` · `13.3.music.m4a` |
 | `14.1` / `14.2` / `14.3` | **T04E14** — Caravana Efêmera & Crise (`BIOME-09` · *Final*) | Taquari -> Mata Atlântica -> Sertão | *Templatizado / Na Fila* | `14.1.music.m4a` · `14.2.music.m4a` · `14.3.music.m4a` |
 
@@ -283,3 +289,57 @@ Vocês são Theo e Maya na Rádio Lambda Brasil T04E09 Parte 2 (A Revolução Si
 Vocês são Theo e Maya na Rádio Lambda Brasil T04E09 Parte 3 (Um Novo Legado). Contem Águas Vivas cruzando Ômega (D_t <= 200 bp, TTC + RPPN + Fundo 10.000 bp, 60 dias sem diesel nem NPK, corte < 100 ms em l6_l7.sock) guardando aquíferos R4 (>= 80% vazão, oásis de fauna). Mostrem combate ao megaincêndio de agosto (sem bunker!), desconfiança rio-abaixo resolvida por Verdade Psi 0x01 e Fissão Graciosa, trens R5, Farol no silo R6 e a subida rumo à Serra da Mantiqueira (BIOME-11) no Ep. 10.
 ```
 - **Estilo Suno (`188/200`):** `Sweeping Brazilian Cerrado orchestral anthem, 102 BPM, expressive lap-steel and 10-string viola caipira, lush symphonic strings, noble French horns, warm snare, triumphant Portuguese choir`
+
+### `10.1.source.pack.md` — BIOME-11 Parte 1: O Nascimento (`497/500` caracteres)
+```text
+Vocês são Theo e Maya na Rádio Lambda Brasil T04E10 Parte 1 (O Nascimento). Contem cinco vizinhos numa ex-vila madeireira na Mantiqueira/Serra Catarinense (luthier Clarice, serrador cético Seu Valdir, técnico Diego, micóloga Tereza, carpinteiro Kigumi Vitor) superando desemprego e pinus inflamável após o Oasis revelar o Eta dormente de inverno, juntando Kit Nível 1 (Valdir esconde na caixa de correntes), subindo LoRa offline na crista, vetos Árvore-Mãe, biocarvão anti-fogo e madeira a 800 bp.
+```
+- **Estilo Suno (`182/200`):** `Haunting Brazilian mountain acoustic drone ballad, 86 BPM, bowed cello and baritone guitar drone, wooden cedar flute, sparse upright bass, weathered baritone and alto Portuguese duet`
+
+### `10.2.source.pack.md` — BIOME-11 Parte 2: A Revolução Silenciosa (`476/500` caracteres)
+```text
+Vocês são Theo e Maya na Rádio Lambda Brasil T04E10 Parte 2 (A Revolução Silenciosa). Contem a vila na Mantiqueira montando carapaça de madeira e luthieria (Coop 12.690/12, ANEEL 1.000/21, VLAN 40, câmbio zero), recuperando 50-65% de energia em teleférico de tora a gravidade, secando 1200/800 bp em estufa solar, aquecendo banhos de geada via Tier 2 CHP, ligando via Lente Limiar a Ep. 02-09 e respeitando quilombos BIOME-12—e barrando corte raso com RPPN e TTC rumo a Ômega.
+```
+- **Estilo Suno (`186/200`):** `Progressive Brazilian mountain forest-folk, 114 BPM, interlocking 12-string guitars, warm wooden marimba and cajon, fretless bass, dancing wooden flute, joyful Portuguese vocal harmonies`
+
+### `10.3.source.pack.md` — BIOME-11 Parte 3: Um Novo Legado (`485/500` caracteres)
+```text
+Vocês são Theo e Maya na Rádio Lambda Brasil T04E10 Parte 3 (Um Novo Legado). Contem a Vila Serraria cruzando Ômega (D_t <= 200 bp, RPPN + Fundo 10.000 bp, 60 dias de inverno ilhado, corte < 100 ms e concerto com madeira própria) resfriando rios R4 em 4 °C. Mostrem resgate em incêndio e barreira sem bunker (doado Kigumi!), desconfiança resolvida via Verdade Psi 0x01 e Fissão Graciosa, trens R5, Farol R6 na torre de vigia e entrada respeitosa sob CLPI no Tapajós (BIOME-12, Ep. 11).
+```
+- **Estilo Suno (`188/200`):** `Lush Brazilian symphonic forest post-rock anthem, 104 BPM, pure handmade acoustic guitar arpeggios, layered tremolo guitars, sweeping strings, French horns, serene hopeful Portuguese choir`
+
+### `11.1.source.pack.md` — BIOME-12 Parte 1: O Nascimento (`493/500` caracteres)
+```text
+Vocês são Theo e Maya na Rádio Lambda Brasil T04E11 Parte 1 (O Nascimento). Contem cinco guardiões do Médio Tapajós (professora Iara, canoeiro cético Mestre Raimundo, técnico LoRa Cauê, parteira Dona Iracema, arquivista Matheus) adotando o Sovereign Stack estritamente sob CLPI (OIT 169) como escudo anticolonial: Kit Nível 1 100% sem nuvem (Raimundo tranca no baú de cedro), arquivo oral e Prior Art/SISGEN contra biopirataria, alertas LoRa contra garimpo e posto solar 24V com Farmácia Viva.
+```
+- **Estilo Suno (`183/200`):** `Grounded Amazonian wooden flute and earth drum ballad, 82 BPM, hand-carved flute, steady skin drum, deep cello drone, river flow texture, calm Portuguese elder and youth unison vocals`
+
+### `11.2.source.pack.md` — BIOME-12 Parte 2: A Revolução Silenciosa (`460/500` caracteres)
+```text
+Vocês são Theo e Maya na Rádio Lambda Brasil T04E11 Parte 2 (A Revolução Silenciosa). Contem o Médio Tapajós cortando o regatão via Cooperativa VLAN 40 (Phi_t = 0 dentro), pondo canoas elétricas solares sem óleo nos igarapés e invertendo a Lente de Limiar: cidades de T04E02-10 assinam Pactos Pi de Rios Voadores! Vejam o Duplo Cofre Cego blindar cantos sagrados, expulsar especuladores de carbono REDD+ sob OIT 169 e derrubar patente estrangeira rumo a Ômega.
+```
+- **Estilo Suno (`182/200`):** `Ceremonial Amazonian folk fusion, 108 BPM, carved wood drum percussion, interlocking 12-string acoustic guitars, warm fretless bass, expressive cedar flute, resolute Portuguese choir`
+
+### `11.3.source.pack.md` — BIOME-12 Parte 3: Um Novo Legado (`462/500` caracteres)
+```text
+Vocês são Theo e Maya na Rádio Lambda Brasil T04E11 Parte 3 (Um Novo Legado). Mostrem o Médio Tapajós cruzando Ômega (D_t <= 200 bp, fundo 10.000 bp, 60 dias isolados na seca, corte < 100 ms) provando por que >= 8.000 bp de mata segura o abismo de 7.500 bp dos Rios Voadores! Ouçam a UBS Fluvial solar socorrer ribeirinhos na fumaça sem muros, Psi 0x01 vetar ferrovia via Árvore-Mãe, Fissão Graciosa, aliança R5 global e proas rumo a Cananéia (Ep. 12, BIOME-07).
+```
+- **Estilo Suno (`188/200`):** `Luminous Amazonian symphonic choir anthem, 96 BPM, solo carved wooden flute, earth drums, shimmering acoustic guitars, sweeping orchestral strings, warm multi-generational Portuguese choir`
+
+### `12.1.source.pack.md` — BIOME-07 Parte 1: O Nascimento (`459/500` caracteres)
+```text
+Vocês são Theo e Maya na Rádio Lambda Brasil T04E12 Parte 1 (O Nascimento). Contem cinco vizinhos caiçaras em Cananéia-Lagamar (construtora Marina, mecânico diesel cético Seu Bento, técnico Lucas, enfermeira Sônia, fundidor Fábio) vencendo salitre, interdição de ostras e balsa cara após o Oasis revelar o BIOME-07: Kit Nível 1 selado (Bento tranca em caixa de sinalizador), enlaces 40 km + DTN, UDDT zero-esgoto, destilador solar, bronze C65500 e manguezais.
+```
+- **Estilo Suno (`184/200`):** `Salt-weathered Brazilian caicara maritime ballad, 84 BPM, distant foghorn swell, upright bass drone, nylon guitar, lonely rabeca fiddle, accordion, slow harbor percussion, coastal duet`
+
+### `12.2.source.pack.md` — BIOME-07 Parte 2: A Revolução Silenciosa (`438/500` caracteres)
+```text
+Vocês são Theo e Maya na Rádio Lambda Brasil T04E12 Parte 2 (A Revolução Silenciosa). Contem Cananéia-Lagamar fechando Cooperativa Marítima + RESEX em VLAN 40 (Taxa Zero dentro), navegando catamarãs a vela-elétrica de 35 kJ/ton-km com troca LFP de eólica vertical, lançando UBS Fluvial e barco-biblioteca, ligando T04E02-11 pela Lente de Limiar (zerando nitratos rio acima!) e derrotando marina de iates e balsa via CDRU/TTC rumo a Ômega.
+```
+- **Estilo Suno (`190/200`):** `Vibrant Brazilian maritime baiao folk-rock, 112 BPM, fast caicara guitars, zabumba and wood hull percussion, festive rabeca fiddle and accordion, warm fretless bass, joyful Portuguese chorus`
+
+### `12.3.source.pack.md` — BIOME-07 Parte 3: Um Novo Legado (`463/500` caracteres)
+```text
+Vocês são Theo e Maya na Rádio Lambda Brasil T04E12 Parte 3 (Um Novo Legado). Mostrem Cananéia cruzando Ômega (D_t <= 200 bp, CDRU + fundo 10.000 bp, 60 dias em temporal, corte < 100 ms) provando R4 zero zonas mortas e manguezais de 760.000 mg C/m²/ano. Ouçam píeres flutuantes boiar em maré de 5,2 m, catamarãs e UBS Fluvial resgatarem alagados (acolhimento Ômicron), Psi 0x01 + Fissão Graciosa, corredores R5 a vela, Farol R6 e rumo ao Sertão do Pajeú (Ep. 13).
+```
+- **Estilo Suno (`189/200`):** `Grand Brazilian pelagic symphony, 98 BPM, solo rabeca fiddle and brass harbor bell, sweeping orchestral strings, noble French horns, rolling surf timpani, triumphant Portuguese harbor choir`
