@@ -41,7 +41,7 @@ Après la vue d'ensemble de la Saison 1, les huit monographies de la Saison 2 et
 | **11** | **`BIOME-12`** : **Forêt Traditionnelle & Territoire Ancestral (`CLPE` / `DNUDPA`)** | **Nitassinan / Eeyou Istchee / Haute-Mauricie, QC** (*Territoire Ancestral Innu / Atikamekw / Cri* · `NBIOME-09`) | Souveraineté `CLPE` / `DNUDPA` / `Convention 169 OIT`, droits ancestraux, voûtes hors-ligne `Loi 25` | `Zéro` (`CLPE`/air-gapped), `Iota` (`Art antérieur`), `Êta`, `Chi`, `Beta`, `Upsilon`, `Phi` | Flûte ancestrale & tambour de terre -> Percussions rituelles vivantes -> Chœur symphonique & ambient boréal |
 | **12** | **`BIOME-07`** : Crique Côtière, Estuaire & Îles | **Îles-de-la-Madeleine / Gaspésie, QC** (`NBIOME-12` Golfe du Saint-Laurent) | `Coop maritime`, `FUS`, `RAMQ`, `CSA O86` | `Zéro`, `Beta`, `Omicron`, `Thêta`, `Mu`, `Chi`, `Oméga` | Chanson de brume -> Folk-rock maritime à voile -> Grande symphonie pélagique |
 | **13** | **`BIOME-08`** : Terres Arides, Semi-Arides & Steppe | **Vallée de l'Okanagan (Osoyoos, C.-B.) & Fransaskoisie (Gravelbourg, SK)** *(provinces canadiennes adaptées)* · `NBIOME-05`/`08`/`04` | Coopératives provinciales (`BC Cooperative Association Act` / *Saskatchewan*), fiducies foncières | `Zéro`, `Upsilon`, `Xi`, `Sigma`, `Thêta`, `Mi`, `Ni` | Blues-rock aride -> Steppe électrique solaire -> Orchestral de l'aube |
-| **14** | **`BIOME-09`** : Caravane Éphémère & Camp de Crise (*Final*) | **Caravane Boréale & Nordique** (Abitibi / Côte-Nord -> Nunavik / Saint-Laurent · `NBIOME-09`/`11`/`06`) | `Loi sur la sécurité civile`, réseau `R4/R5` + `bunkerIsolationismBanned` | `Zéro`, `Pi`, `Upsilon`, `Xi`, `Chi`, `Lambda`, `Mu`, `Oméga` | Post-rock de tempête -> Fanfare mondiale de caravane -> Final philharmonique des Phares |
+| **14** | **`BIOME-09`** : Caravane Éphémère & Camp de Crise (*Final*) | **Caravane Boréale & Nordique** (Abitibi / Côte-Nord -> Nunavik / Saint-Laurent · `NBIOME-09`/`11`/`06`) | `Loi sur la sécurité civile`, réseau `R4/R5` + `bunkerIsolationismBanned` | `Zéro`, `Pi`, `Upsilon`, `Xi`, `Chi`, `Lambda`, `Mu`, `Oméga` | Funk-punk rock de survie (*RATM* riff lineage) -> Skate-punk rapide plein d'espoir -> Symphonie punk-philharmonique des 12 Phares |
 
 ---
 
@@ -94,8 +94,12 @@ Après la vue d'ensemble de la Saison 1, les huit monographies de la Saison 2 et
 | [`12.1.source.pack.md`](episodes/12.1.source.pack.md) | **S04E12.1** — La Naissance (*Sel dans la Cale, Coffret & Bronze*) | Îles-de-la-Madeleine / Gaspésie (`NBIOME-12`) | **Prêt pr NotebookLM** | `12.1.music.m4a` (*Sel dans la Cale*) |
 | [`12.2.source.pack.md`](episodes/12.2.source.pack.md) | **S04E12.2** — La Révolution Silencieuse (*Voiles 35 kJ, Bateau-Clinique & R3*) | Îles-de-la-Madeleine / Gaspésie (`NBIOME-12`) | **Prêt pr NotebookLM** | `12.2.music.m4a` (*Voile, Vent et Bronze*) |
 | [`12.3.source.pack.md`](episodes/12.3.source.pack.md) | **S04E12.3** — Un Nouvel Héritage (*Marée 5,2 m, Accueil Omicron & Phare*) | Îles-de-la-Madeleine / Gaspésie (`NBIOME-12`) | **Prêt pr NotebookLM** | `12.3.music.m4a` (*Phare du Grand Golfe*) |
-| `13.1` / `13.2` / `13.3` | **S04E13** — Vallée Sèche & Steppe (`BIOME-08`) | Okanagan, C.-B. & SK (`NBIOME-05`/`08`) | *Gabarit / En file* | `13.1.music.m4a` · `13.2.music.m4a` · `13.3.music.m4a` |
-| `14.1` / `14.2` / `14.3` | **S04E14** — Caravane Boréale & Crise (`BIOME-09` · *Final*) | Abitibi -> Nunavik -> Saint-Laurent | *Gabarit / En file* | `14.1.music.m4a` · `14.2.music.m4a` · `14.3.music.m4a` |
+| [`13.1.source.pack.md`](episodes/13.1.source.pack.md) | **S04E13.1** — La Naissance (*Argile Fendue, Tube de Soudure & Sable*) | Okanagan, C.-B. & SK (`NBIOME-05`/`08`) | **Prêt pr NotebookLM** | `13.1.music.m4a` (*Argile Fendue et Poussière*) |
+| [`13.2.source.pack.md`](episodes/13.2.source.pack.md) | **S04E13.2** — La Révolution Silencieuse (*Creuset 12h, Chanvre & R3*) | Okanagan, C.-B. & SK (`NBIOME-05`/`08`) | **Prêt pr NotebookLM** | `13.2.music.m4a` (*Creuset de Midi*) |
+| [`13.3.source.pack.md`](episodes/13.3.source.pack.md) | **S04E13.3** — Un Nouvel Héritage (*Dôme 47 °C, Phare & Caravanes*) | Okanagan, C.-B. & SK (`NBIOME-05`/`08`) | **Prêt pr NotebookLM** | `13.3.music.m4a` (*L'Eau Sous le Sable*) |
+| [`14.1.source.pack.md`](episodes/14.1.source.pack.md) | **S04E14.1** — La Naissance (*Zéro Diesel, Étui d'Ampli & Camp 6 h*) | Abitibi -> Nunavik -> Saint-Laurent | **Prêt pr NotebookLM** | `14.1.music.m4a` (*Zéro Diesel dans la Boue*) |
+| [`14.2.source.pack.md`](episodes/14.2.source.pack.md) | **S04E14.2** — La Révolution Silencieuse (*Essaims Pi, Sol Enrichi & R3*) | Abitibi -> Nunavik -> Saint-Laurent | **Prêt pr NotebookLM** | `14.2.music.m4a` (*Six Heures Debout*) |
+| [`14.3.source.pack.md`](episodes/14.3.source.pack.md) | **S04E14.3** — Un Nouvel Héritage (*Méga-Crise, Punk Finale & 12 Phares*) | Abitibi -> Nunavik -> Saint-Laurent | **Prêt pr NotebookLM** | `14.3.music.m4a` (*Brise la Clôture, Allume la Terre*) |
 
 ---
 
@@ -309,3 +313,39 @@ Vous êtes Théo et Maya à Radio Lambda Québec S04E12 Partie 2 (La Révolution
 Vous êtes Théo et Maya à Radio Lambda Québec S04E12 Partie 3 (Un Nouvel Héritage). Suivez l'Anse-des-Caps franchir Oméga (D_t <= 200 pb, FUS + dotation 10 000 pb, 60 jours isolés en tempête, coupure < 100 ms) prouvant R4 zéro zone morte et zostères à 760 000 mg C/m2/an. Écoutez pontons Kigumi surfer 5,2 m, catamarans et bateau-clinique secourir sinistrés (accueil Omicron), Psi 0x01 + Fission Gracieuse, couloirs R5 à voile, Phare R6 et cap à l'ouest vers Okanagan et Saskatchewan (Ép. 13).
 ```
 - **Style Suno (`192/200`):** `Grand Québécois pelagic maritime symphony, 98 BPM, solo sea fiddle and bronze harbor bell, sweeping orchestral strings, noble French horns, rolling surf timpani, triumphant French harbor choir`
+
+### `13.1.source.pack.md` — BIOME-08 Partie 1 : La Naissance (`476/500` caractères)
+```text
+Vous êtes Théo et Maya à Radio Lambda Québec S04E13 Partie 1 (La Naissance). Suivez cinq voisins d'Okanagan/Fransaskoisie (architecte Valérie, soudeur sceptique Gilles, métallurgiste Mathieu, agroforestière Amélie, tisserande Élodie) changeant sécheresse de 44 C en abondance via Oasis BIOME-08 : Kit IP65 sans ventilateur (Gilles cache le sien en tube à soudure), LoRa de butte, barrages en sable (0 % évaporation), jarres ollas, UDDT zéro eau et rythme WBGT aube/crépuscule.
+```
+- **Style Suno (`179/200`):** `Parched Québécois steppe desert-blues ballad, 84 BPM, resonator slide guitar, dry gourd bass, hollow brushed snare, lonely harmonica, weathered French baritone and alto vocal duet`
+
+### `13.2.source.pack.md` — BIOME-08 Partie 2 : La Révolution Silencieuse (`466/500` caractères)
+```text
+Vous êtes Théo et Maya à Radio Lambda Québec S04E13 Partie 2 (La Révolution Silencieuse). Suivez l'Oasis scellant une Coopérative Solaire VLAN 40 (taux zéro dedans), envoyant le soleil de 11h-15h30 dans la fonderie Thêta, la filtration et les banques de glace pendant la sieste WBGT au pisé frais, livrant du bronze solaire aux bateaux de l'Ép. 12 via Lentille de Seuil (Ép. 02-12) et battant le procès du cartel d'eau grâce aux puits rehaussés de +1,8 m vers Oméga.
+```
+- **Style Suno (`177/200`):** `Sun-charged Québécois steppe folk-rock, 114 BPM, crisp 12-string and delay guitars, organic tom drums, lively fiddle and accordion, warm melodic bass, uplifting French harmonies`
+
+### `13.3.source.pack.md` — BIOME-08 Partie 3 : Un Nouvel Héritage (`474/500` caractères)
+```text
+Vous êtes Théo et Maya à Radio Lambda Québec S04E13 Partie 3 (Un Nouvel Héritage). Montrez l'Oasis franchissant Oméga (D_t <= 200 pb, dotation 10 000 pb, 60 jours secs extrêmes, coupure < 100 ms) prouvant R4 anti-désertification et réemploi >= 8 500 pb. Écoutez abris en pisé glacés et eau gratuite dans un dôme à 47 C (sans bunker!), Psi 0x01 + Fission Gracieuse, rail solaire R5, Phare Héliostatique R6 et le départ des remorques pour la Caravane Boréale (Ép. 14, Finale).
+```
+- **Style Suno (`185/200`):** `Dawn Québécois orchestral desert-prog anthem, 100 BPM, canyon wooden flute, acoustic guitar arpeggios, lush orchestral strings, noble French horns, synth-harp, radiant French dawn choir`
+
+### `14.1.source.pack.md` — BIOME-09 Partie 1 : La Naissance (`481/500` caractères)
+```text
+Vous êtes Théo et Maya à Radio Lambda Québec S04E14 Partie 1 (La Naissance · Finale de Saison). Suivez cinq alliés de la Caravane Boréale (logisticienne Jade, roadie punk sceptique Kévin, médecin réfugié Tariq, électricienne Mélanie, sol Olivier) fuyant les camps boueux à 850 cB diesel après qu'Oasis révèle BIOME-09 : Kit Niveau 1 (Kévin cache le sien en étui d'ampli), village storageVolumeCm3 dressé en 6 heures (<= 450 cB), LFP < 16 ms, eau UV, fûts UDDT et mâts pneumatiques.
+```
+- **Style Suno (`186/200`):** `Gritty Québécois survival funk-punk rock, 136 BPM, heavy drop-D percussive guitar riff, growling bass, slamming live punk drums, megaphone-edged French spoken-sung vocals and gang shouts`
+
+### `14.2.source.pack.md` — BIOME-09 Partie 2 : La Révolution Silencieuse (`454/500` caractères)
+```text
+Vous êtes Théo et Maya à Radio Lambda Québec S04E14 Partie 2 (La Révolution Silencieuse · Finale). Suivez la Caravane Boréale scellant une Coopérative Nomade c. C-67.2 VLAN 40 (Phi_t = 0 en secours), enrichissant les terrains via coverCropLivingSoilSealed et transferts UDDT, reliant TOUS les 12 Biomes (Ép. 02-13) sur Lentille de Seuil, calmant l'épuisement par tentes Sigma silencieuses et battant les saisies via invitations Omicron en FUS vers Oméga.
+```
+- **Style Suno (`184/200`):** `Fast hopeful Québécois melodic skate-punk, 164 BPM, sharp drop-D palm-muted guitars, galloping D-beat drums, punchy melodic bass runs, gritty hopeful vocals, defiant French gang chorus`
+
+### `14.3.source.pack.md` — BIOME-09 Partie 3 : Un Nouvel Héritage (`471/500` caractères)
+```text
+Vous êtes Théo et Maya à Radio Lambda Québec S04E14 Partie 3 (Grande Finale). Suivez la Caravane Boréale franchissant Oméga (D_t <= 200 pb, dotation 10 000 pb, 60 jours nomades, coupure < 100 ms) prouvant R4 de sol régénéré. Écoutez TOUS les 12 Biomes (Ép. 02-13) répondre ensemble à la méga-crise en cascade (zéro bunker!), audit Psi 0x01 + Fission Gracieuse, toile R5, symphonie punk finale et la clôture de la Saison 4 avec 12 Phares R6 éclairant De Zéro à la Liberté.
+```
+- **Style Suno (`189/200`):** `Symphonic punk-philharmonic finale, 148 BPM, roaring drop-D punk guitars, double-time drums, frantic staccato orchestra strings, brass fanfare, timpani, defiant choir and French gang shouts`

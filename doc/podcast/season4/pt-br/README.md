@@ -41,7 +41,7 @@ Depois do mapa geral na 1ª Temporada, das oito monografias técnicas na 2ª e d
 | **11** | **`BIOME-12`**: **Floresta Tradicional & Território Ancestral (`CLPI` / `OIT 169`)** | **Amazônia — Bacia do Tapajós, PA** (*Terra Indígena, RESEX, Quilombo & Rios Voadores* · `NBIOME-01`) | Soberania `OIT 169` / `CLPI`, `Art. 231 CF/88`, `Art. 68 ADCT`, `SNUC (RESEX)`, `Prior Art SISGEN`, `SUS / SESAI` | `Zero` (`CLPI`/off-grid), `Iota` (`SISGEN`), `Eta`, `Qui`, `Beta` (LoRa/DTN), `Ípsilon`, `Fi` | Flauta indígena & tambor de terra -> Percussão cerimonial amazônica viva -> Coro sinfônico da floresta & ambient orquestral |
 | **12** | **`BIOME-07`**: Costeiro, Ribeirinho & Manguezal | **Cananéia–Lagamar, SP/PR** (Enseada caiçara & *UBS Fluvial* · `NBIOME-12`+`01`) | `SUS / UBS Fluvial`, `RESEX/RDS`, `Lei 13.800/19` | `Zero`, `Beta`, `Ômicron`, `Teta`, `Mi`, `Qui`, `Ômega` | Cantiga de neblina caiçara -> Baião praieiro & rock marítimo -> Grande sinfonia pelágica |
 | **13** | **`BIOME-08`**: Semiárido / *Sertão* & Oásis Térmico | **Sertão do Pajeú / Cariri, PE/CE** (*Caatinga* & barragens subterrâneas · `NBIOME-03`) | `Cisternas/ASA`, `ANEEL 1.000/21`, `Coop. Solar`, `ABNT NBR 16814` | `Zero`, `Ípsilon`, `Ksi`, `Sigma`, `Teta`, `Mi`, `Ni` | Rabeca árida & blues do sertão -> Xote solar eletrizado -> Orquestral sertanejo da aurora |
-| **14** | **`BIOME-09`**: Caravana Efêmera & Campo de Crise (*Final*) | **Caravana Climática & Teatro Fluvial** (Taquari, RS -> SE -> NE · `NBIOME-08`/`01`/`03`) | Rede nacional de Carapaças `R4/R5` + `bunkerIsolationismBanned` | `Zero`, `Pi`, `Ípsilon`, `Ksi`, `Qui`, `Lambda`, `Mi`, `Ômega` | Pós-rock de sirene & tempestade -> Fanfarra mundial de caravana -> Final filarmônico dos Faróis |
+| **14** | **`BIOME-09`**: Caravana Efêmera & Campo de Crise (*Final*) | **Caravana Climática & Teatro Fluvial** (Taquari, RS -> SE -> NE · `NBIOME-08`/`01`/`03`) | Rede nacional de Carapaças `R4/R5` + `bunkerIsolationismBanned` | `Zero`, `Pi`, `Ípsilon`, `Ksi`, `Qui`, `Lambda`, `Mi`, `Ômega` | Funk-punk rock de sobrevivência (*RATM* riff lineage) -> Skate-punk veloz esperançoso -> Sinfonia punk-filarmônica dos 12 Faróis |
 
 ### 2.1. Priming Narrativo — Episódio 03 (`BIOME-02`: Pequena Favela no Centro de São Paulo)
 
@@ -128,8 +128,12 @@ Depois do mapa geral na 1ª Temporada, das oito monografias técnicas na 2ª e d
 | [`12.1.source.pack.md`](episodes/12.1.source.pack.md) | **T04E12.1** — O Nascimento (*Salitre no Porão, Sinalizador & Bronze*) | Cananéia–Lagamar, SP/PR (`NBIOME-12`+`01`) | **Pronto p/ NotebookLM** | `12.1.music.m4a` (*Salitre no Porão*) |
 | [`12.2.source.pack.md`](episodes/12.2.source.pack.md) | **T04E12.2** — A Revolução Silenciosa (*Velas 35 kJ, UBS Fluvial & R3*) | Cananéia–Lagamar, SP/PR (`NBIOME-12`+`01`) | **Pronto p/ NotebookLM** | `12.2.music.m4a` (*Vela, Mangue e Bronze*) |
 | [`12.3.source.pack.md`](episodes/12.3.source.pack.md) | **T04E12.3** — Um Novo Legado (*Ressaca 5,2 m, Ômicron & Farol do Mar*) | Cananéia–Lagamar, SP/PR (`NBIOME-12`+`01`) | **Pronto p/ NotebookLM** | `12.3.music.m4a` (*Farol do Mar Pequeno*) |
-| `13.1` / `13.2` / `13.3` | **T04E13** — Semiárido & *Sertão* (`BIOME-08`) | Pajeú / Cariri, PE/CE (`NBIOME-03`) | *Templatizado / Na Fila* | `13.1.music.m4a` · `13.2.music.m4a` · `13.3.music.m4a` |
-| `14.1` / `14.2` / `14.3` | **T04E14** — Caravana Efêmera & Crise (`BIOME-09` · *Final*) | Taquari -> Mata Atlântica -> Sertão | *Templatizado / Na Fila* | `14.1.music.m4a` · `14.2.music.m4a` · `14.3.music.m4a` |
+| [`13.1.source.pack.md`](episodes/13.1.source.pack.md) | **T04E13.1** — O Nascimento (*Barro Rachado, Tubo de Solda & Areia*) | Pajeú / Cariri, PE/CE (`NBIOME-03`) | **Pronto p/ NotebookLM** | `13.1.music.m4a` (*Barro Rachado e Pó*) |
+| [`13.2.source.pack.md`](episodes/13.2.source.pack.md) | **T04E13.2** — A Revolução Silenciosa (*Forja 12h, Caroá & R3*) | Pajeú / Cariri, PE/CE (`NBIOME-03`) | **Pronto p/ NotebookLM** | `13.2.music.m4a` (*Forja do Meio-Dia*) |
+| [`13.3.source.pack.md`](episodes/13.3.source.pack.md) | **T04E13.3** — Um Novo Legado (*Domo 47 °C, Farol & Caravanas*) | Pajeú / Cariri, PE/CE (`NBIOME-03`) | **Pronto p/ NotebookLM** | `13.3.music.m4a` (*Água Debaixo da Areia*) |
+| [`14.1.source.pack.md`](episodes/14.1.source.pack.md) | **T04E14.1** — O Nascimento (*Sem Diesel na Lama, Ampli & Vila 6h*) | Taquari -> Mata Atlântica -> Sertão | **Pronto p/ NotebookLM** | `14.1.music.m4a` (*Sem Diesel na Lama*) |
+| [`14.2.source.pack.md`](episodes/14.2.source.pack.md) | **T04E14.2** — A Revolução Silenciosa (*Enxames Pi, Solo Vivo & R3*) | Taquari -> Mata Atlântica -> Sertão | **Pronto p/ NotebookLM** | `14.2.music.m4a` (*Seis Horas de Pé*) |
+| [`14.3.source.pack.md`](episodes/14.3.source.pack.md) | **T04E14.3** — Um Novo Legado (*Mega-Crise, Sinfonia Punk & 12 Faróis*) | Taquari -> Mata Atlântica -> Sertão | **Pronto p/ NotebookLM** | `14.3.music.m4a` (*Derruba a Cerca, Acende o Mundo*) |
 
 ---
 
@@ -343,3 +347,39 @@ Vocês são Theo e Maya na Rádio Lambda Brasil T04E12 Parte 2 (A Revolução Si
 Vocês são Theo e Maya na Rádio Lambda Brasil T04E12 Parte 3 (Um Novo Legado). Mostrem Cananéia cruzando Ômega (D_t <= 200 bp, CDRU + fundo 10.000 bp, 60 dias em temporal, corte < 100 ms) provando R4 zero zonas mortas e manguezais de 760.000 mg C/m²/ano. Ouçam píeres flutuantes boiar em maré de 5,2 m, catamarãs e UBS Fluvial resgatarem alagados (acolhimento Ômicron), Psi 0x01 + Fissão Graciosa, corredores R5 a vela, Farol R6 e rumo ao Sertão do Pajeú (Ep. 13).
 ```
 - **Estilo Suno (`189/200`):** `Grand Brazilian pelagic symphony, 98 BPM, solo rabeca fiddle and brass harbor bell, sweeping orchestral strings, noble French horns, rolling surf timpani, triumphant Portuguese harbor choir`
+
+### `13.1.source.pack.md` — BIOME-08 Parte 1: O Nascimento (`485/500` caracteres)
+```text
+Vocês são Theo e Maya na Rádio Lambda Brasil T04E13 Parte 1 (O Nascimento). Contem cinco vizinhos do Sertão do Pajeú/Cariri (arquiteta de taipa Socorro, soldador cético Seu Zé Expedito, metalúrgico solar Damião, agrofloresteira Cícera, tecelã Lúcia) virando seca de 45 C e indústria da seca pelo avesso após o Oasis abrir BIOME-08: Kit IP65 (Zé esconde em tubo de solda), LoRa nos serrotes, barragem subterrânea em areia (0% evaporação), potes ollas, UDDT zero-água e ritmo Sigma WBGT.
+```
+- **Estilo Suno (`181/200`):** `Parched Brazilian sertao desert blues ballad, 84 BPM, raw gritty rabeca fiddle, dry viola caipira slide, gourd upright bass, brushed wood percussion, weathered Portuguese vocal duet`
+
+### `13.2.source.pack.md` — BIOME-08 Parte 2: A Revolução Silenciosa (`483/500` caracteres)
+```text
+Vocês são Theo e Maya na Rádio Lambda Brasil T04E13 Parte 2 (A Revolução Silenciosa). Contem o Oásis do Riacho Seco fechando Cooperativa Sertaneja VLAN 40 (Taxa Zero dentro), jogando o sol das 11h-15h30 direto na forja de indução Teta, dessalinização e bancos de gelo enquanto vizinhos descansam na taipa fresca (NR-15/WBGT), mandando bronze solar pro Lagamar (Ep. 12) via Lente de Limiar (T04E02-12) e vencendo processo da indústria da seca com provas de poços subindo rumo a Ômega.
+```
+- **Estilo Suno (`186/200`):** `Sun-charged Brazilian sertao xote folk-rock, 114 BPM, electric viola and 12-string guitar, tight zabumba and triangle, lively rabeca and accordion, pulsing bass, joyful Portuguese chorus`
+
+### `13.3.source.pack.md` — BIOME-08 Parte 3: Um Novo Legado (`474/500` caracteres)
+```text
+Vocês são Theo e Maya na Rádio Lambda Brasil T04E13 Parte 3 (Um Novo Legado). Contem Riacho Seco cruzando Ômega (D_t <= 200 bp, fundo 10.000 bp, 60 dias de seca extrema, corte < 100 ms) provando R4 antidesertificação e reuso >= 8.500 bp. Ouçam abrigos de taipa gelados e água gratuita de barragem no domo de 47 C (sem bunker!), Psi 0x01 + Fissão Graciosa, trens solares R5, Farol Heliostático R6 e a saída dos reboques rumo à Caravana Climática (Ep. 14, Final da Temporada).
+```
+- **Estilo Suno (`184/200`):** `Dawn Brazilian sertao prog-orchestral anthem, 100 BPM, solo pifano flute, acoustic viola, lush orchestral strings, noble French horns, warm zabumba pulse, radiant Portuguese dawn choir`
+
+### `14.1.source.pack.md` — BIOME-09 Parte 1: O Nascimento (`489/500` caracteres)
+```text
+Vocês são Theo e Maya na Rádio Lambda Brasil T04E14 Parte 1 (O Nascimento · Final da Temporada). Contem cinco aliados da Caravana Climática (engenheira Raquel, roadie punk cético Beto, médico refugiado Youssef, elétrica Aline, solo Tiago) abandonando abrigos barulhentos a diesel de 850 cB após o Oasis revelar o BIOME-09: Kit Nível 1 (Beto esconde em case de ampli), módulos storageVolumeCm3 erguidos em 6 horas (<= 450 cB), LFP < 16 ms, água UV, cartuchos UDDT e bibliotecas pneumáticas.
+```
+- **Estilo Suno (`190/200`):** `Gritty Brazilian survival funk-punk rock, 136 BPM, heavy drop-D percussive guitar riff, growling bass, slamming live punk drums, megaphone-edged Portuguese spoken-sung vocals and gang shouts`
+
+### `14.2.source.pack.md` — BIOME-09 Parte 2: A Revolução Silenciosa (`466/500` caracteres)
+```text
+Vocês são Theo e Maya na Rádio Lambda Brasil T04E14 Parte 2 (A Revolução Silenciosa · Final). Contem a Caravana Climática montando Cooperativa Itinerante VLAN 40 (Phi_t = 0 no socorro), deixando terrenos mais ricos com coverCropLivingSoilSealed e entrega UDDT, ligando TODOS os 12 Biomas (T04E02-13) via Lente de Limiar, curando fadiga de estrada com tendas silenciosas Sigma e pousos fixos e derrotando apreensões policiais via convites Ômicron em TTC rumo a Ômega.
+```
+- **Estilo Suno (`188/200`):** `Fast hopeful Brazilian melodic skate-punk, 164 BPM, sharp drop-D palm-muted guitars, galloping D-beat drums, punchy melodic bass runs, gritty hopeful vocals, defiant Portuguese gang chorus`
+
+### `14.3.source.pack.md` — BIOME-09 Parte 3: Um Novo Legado (`468/500` caracteres)
+```text
+Vocês são Theo e Maya na Rádio Lambda Brasil T04E14 Parte 3 (Grande Final). Contem a Caravana Climática cruzando Ômega (D_t <= 200 bp, fundo 10.000 bp, 60 dias na estrada, corte < 100 ms) provando R4 de solo mais vivo. Ouçam TODOS os 12 Biomas (T04E02-13) responderem juntos a mega-crise em cascata (bunker proibido!), auditoria Psi 0x01 + Fissão Graciosa, malha R5, sinfonia punk final e o encerramento da 4ª Temporada com 12 Faróis R6 iluminando Do Zero à Liberdade.
+```
+- **Estilo Suno (`188/200`):** `Symphonic punk-philharmonic finale, 148 BPM, roaring drop-D punk guitars, double-time drums, frantic staccato orchestra strings, brass fanfare, timpani, defiant choir and Portuguese shouts`

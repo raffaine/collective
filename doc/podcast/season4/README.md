@@ -75,7 +75,7 @@ Starting with **Episode 02 (`BIOME-01`)** through **Episode 14 (`BIOME-09`)**, e
 | **11** | **`BIOME-12`**: **Forest Traditional & Ancestral Territory (`FPIC`)** | **Olympic Coast / Puget Sound Ancestral Commons, WA** (Allied treaty cedar watershed · `NBIOME-07`+`10`) | **Amazônia — Bacia do Tapajós, PA** (*Terra Indígena, RESEX, Quilombo & Rios Voadores* · `NBIOME-01`) | **Nitassinan / Eeyou Istchee / Haute-Mauricie, QC** (*Territoire Ancestral Innu / Atikamekw / Cri* · `NBIOME-09`) | `Zero` (`FPIC`/air-gapped), `Iota` (`Prior Art`), `Eta`, `Chi`, `Beta`, `Upsilon`, `Phi` | Whispering ancestral wooden flute & earth drum -> Ceremonial rainforest/boreal percussion fusion -> Majestic symphonic earth-choir & orchestral ambient |
 | **12** | **`BIOME-07`**: Coastal, Estuarine, Riparian & Island Commons | **San Juan Islands / Port Townsend, WA** (Salish Sea cove · `NBIOME-12`+`07`) | **Cananéia–Lagamar, SP/PR** (*Caiçara* mangrove estuary · `NBIOME-12`+`01`) | **Îles-de-la-Madeleine / Gaspésie, QC** (Gulf maritime commons · `NBIOME-12`) | `Zero`, `Beta`, `Omicron`, `Theta`, `Mu`, `Chi`, `Omega` | Foghorn shanty/baião -> Wind-sail maritime folk-rock -> Grand pelagic symphony |
 | **13** | **`BIOME-08`**: Arid, Semi-Arid (*Sertão* / Drylands) & Thermal Oasis | **Yakima / Columbia Basin, WA** (Rain-shadow steppe · `NBIOME-08` / `NBIOME-04`) | **Sertão do Pajeú / Cariri, PE/CE** (*Caatinga* & sand dams · `NBIOME-03`) | **Vallée de l'Okanagan (Osoyoos, C.-B.) & Fransaskoisie (Gravelbourg, SK)** (`NBIOME-05` / `NBIOME-08` / `NBIOME-04`) | `Zero`, `Upsilon`, `Xi`, `Sigma`, `Theta`, `Mu`, `Nu` | Parched desert-blues/rabeca -> Sun-charged xote/steppe rock -> Dawn orchestral desert-prog |
-| **14** | **`BIOME-09`**: Ephemeral Caravan, Swarm & Crisis Field Camp (*Finale*) | **Cascades Wildfire & Subduction Caravan** (`NBIOME-10`/`07`/`12`) | **Caravana Climática & Teatro Fluvial** (RS -> SE -> NE · `NBIOME-08`/`01`/`03`) | **Caravane Boréale & Nordique** (Abitibi -> Nunavik · `NBIOME-09`/`11`/`06`) | `Zero`, `Pi`, `Upsilon`, `Xi`, `Chi`, `Lambda`, `Mu`, `Omega` | Storm-siren post-rock -> World-fusion caravan brass -> Full philharmonic Lighthouse finale |
+| **14** | **`BIOME-09`**: Ephemeral Caravan, Swarm & Crisis Field Camp (*Finale*) | **Cascades Wildfire & Subduction Caravan** (`NBIOME-10`/`07`/`12`) | **Caravana Climática & Teatro Fluvial** (RS -> SE -> NE · `NBIOME-08`/`01`/`03`) | **Caravane Boréale & Nordique** (Abitibi -> Nunavik · `NBIOME-09`/`11`/`06`) | `Zero`, `Pi`, `Upsilon`, `Xi`, `Chi`, `Lambda`, `Mu`, `Omega` | Gritty survival funk-punk (*RATM* guitar riff lineage) -> Fast hopeful skate-punk -> Symphonic punk-philharmonic Lighthouse finale |
 
 ---
 
@@ -200,8 +200,12 @@ To make authoring **Episode 02** immediate across all three locales, here is the
 | [`12.1.source.pack.md`](episodes/12.1.source.pack.md) | **S04E12.1** — The Birth (*Salt on the Bilge Pump, Flare Box & Bronze*) | `BIOME-07` · San Juan / Port Townsend, WA (`NBIOME-12`+`07`) | **Ready for NotebookLM** | `12.1.music.m4a` (*Salt on the Bilge Pump*) |
 | [`12.2.source.pack.md`](episodes/12.2.source.pack.md) | **S04E12.2** — The Quiet Revolution (*35 kJ Sail-Cats, Clinic-Boat & R3*) | `BIOME-07` · San Juan / Port Townsend, WA (`NBIOME-12`+`07`) | **Ready for NotebookLM** | `12.2.music.m4a` (*Canvas & Copper Tide*) |
 | [`12.3.source.pack.md`](episodes/12.3.source.pack.md) | **S04E12.3** — A New Legacy (*King-Tide Surge, Omicron & Salish Lighthouse*) | `BIOME-07` · San Juan / Port Townsend, WA (`NBIOME-12`+`07`) | **Ready for NotebookLM** | `12.3.music.m4a` (*Lantern of the Salish Sea*) |
-| `13.1` / `13.2` / `13.3` | **S04E13** — Arid, Semi-Arid & Thermal Oasis | `BIOME-08` · Yakima / Columbia Basin, WA (`NBIOME-08`/`04`) | *Templated / Queued* | `13.1.music.m4a` · `13.2.music.m4a` · `13.3.music.m4a` |
-| `14.1` / `14.2` / `14.3` | **S04E14** — Ephemeral Caravan, Swarm & Crisis Camp (*Season Finale*) | `BIOME-09` · Cascades–Puget–Coast Caravan (`NBIOME-10`/`07`/`12`) | *Templated / Queued* | `14.1.music.m4a` · `14.2.music.m4a` · `14.3.music.m4a` |
+| [`13.1.source.pack.md`](episodes/13.1.source.pack.md) | **S04E13.1** — The Birth (*Cracked Clay, Welding Tube & Sand Dams*) | `BIOME-08` · Yakima Basin, WA (`NBIOME-08`/`04`) | **Ready for NotebookLM** | `13.1.music.m4a` (*Cracked Clay & Dust*) |
+| [`13.2.source.pack.md`](episodes/13.2.source.pack.md) | **S04E13.2** — The Quiet Revolution (*Noon Crucible, Ice Banks & R3*) | `BIOME-08` · Yakima Basin, WA (`NBIOME-08`/`04`) | **Ready for NotebookLM** | `13.2.music.m4a` (*Crucible of Noon*) |
+| [`13.3.source.pack.md`](episodes/13.3.source.pack.md) | **S04E13.3** — A New Legacy (*47 C Heat Dome, Heliostat & Caravans*) | `BIOME-08` · Yakima Basin, WA (`NBIOME-08`/`04`) | **Ready for NotebookLM** | `13.3.music.m4a` (*Water Beneath the Sand*) |
+| [`14.1.source.pack.md`](episodes/14.1.source.pack.md) | **S04E14.1** — The Birth (*No Diesel in the Mud, Amp Case & 6h Camp*) | `BIOME-09` · Cascades Caravan (`NBIOME-10`/`07`/`12`) | **Ready for NotebookLM** | `14.1.music.m4a` (*No Diesel in the Mud*) |
+| [`14.2.source.pack.md`](episodes/14.2.source.pack.md) | **S04E14.2** — The Quiet Revolution (*Retrofit Swarms, Rich Soil & R3*) | `BIOME-09` · Cascades Caravan (`NBIOME-10`/`07`/`12`) | **Ready for NotebookLM** | `14.2.music.m4a` (*Six Hours to Standing*) |
+| [`14.3.source.pack.md`](episodes/14.3.source.pack.md) | **S04E14.3** — A New Legacy (*Mega-Crisis, Punk Finale & 12 R6 Beacons*) | `BIOME-09` · Cascades Caravan (`NBIOME-10`/`07`/`12`) | **Ready for NotebookLM** | `14.3.music.m4a` (*Burn the Fence, Light the World*) |
 
 ---
 
@@ -410,3 +414,39 @@ You are Theo and Maya hosting Radio Lambda S04E12 Part 2 (The Quiet Revolution).
 You are Theo and Maya hosting Radio Lambda S04E12 Part 3 (A New Legacy). Trace Marrowstone Cove crossing Omega (D_t <= 200 bp, CLT + 10,000 bp endowment, 60-day storm isolation, < 100 ms wipe) proving R4 zero dead zones and 760,000 mg C/m2/yr kelp buffers. Hear floating Kigumi pontoons ride a 5.2 m king-tide bomb cyclone, catamarans & clinic boats rescuing flooded neighbors (Omicron safe-harbor compacts), Psi 0x01 + Graceful Fission, R5 pelagic corridors, R6 Lighthouse, and crossing to Ep. 13.
 ```
 - **Suno Style (`188/200`):** `Grand pelagic maritime symphony, 98 BPM, solo sea fiddle and brass harbor bell, sweeping Celtic orchestral strings, noble French horns, rolling timpani swells, triumphant full harbor choir`
+
+### `13.1.source.pack.md` — BIOME-08 Part 1: The Birth (`479/500` chars)
+```text
+You are Theo and Maya hosting Radio Lambda S04E13 Part 1 (The Birth). Follow five Yakima / Columbia Basin neighbors (earth architect Nora, skeptical welder-ditcher Hector, solar metallurgist Caleb, agroforester Marisol, fiber-mesh tech Tessa) turning 45 C drought into abundance via Oasis BIOME-08: dust-sealed IP65 Tier 1 Kit (Hector hides his in a welding-rod tube), clear-air LoRa, 0%-evap sand dams, buried clay ollas, zero-water UDDTs, and Sigma WBGT dawn/dusk work rhythms.
+```
+- **Suno Style (`180/200`):** `Parched desert-blues steppe ballad, 84 BPM, resonator slide guitar, dry gourd upright bass, hollow brushed snare, mournful desert harmonica, weathered baritone and alto duet vocals`
+
+### `13.2.source.pack.md` — BIOME-08 Part 2: The Quiet Revolution (`469/500` chars)
+```text
+You are Theo and Maya hosting Radio Lambda S04E13 Part 2 (The Quiet Revolution). Follow Basalt & Sage sealing a Subchapter T Solar-Forge carapace (VLAN 40, Zero Exchange Rate), routing 11:00-15:30 desert sun into Theta foundries, batch filtration, and night ice banks while humans rest in cool rammed earth (Sigma WBGT), shipping solar bronze to Ep. 12 boats via Threshold Lens (Ep. 02-12), and beating a water-truck cartel's lawsuit via piezometer proofs toward Omega.
+```
+- **Suno Style (`179/200`):** `Sun-charged desert-steppe folk-rock, 114 BPM, crisp 12-string and delay guitars, organic tom drums, bright fiddle and accordion hooks, warm melodic bass, uplifting vocal harmonies`
+
+### `13.3.source.pack.md` — BIOME-08 Part 3: A New Legacy (`497/500` chars)
+```text
+You are Theo and Maya hosting Radio Lambda S04E13 Part 3 (A New Legacy). Trace Basalt & Sage crossing Omega (D_t <= 200 bp, 10,000 bp Water-Trust endowment, 60-day peak drought drill, < 100 ms wipe) proving R4 anti-desertification and >= 8,500 bp water reuse. Hear ice-cooled adobe shelters & free sand-dam water rescues during a 47 C heat dome (no bunkers!), Psi 0x01 well proofs + Graceful Fission, R5 solar-alloy rail, R6 Heliostat Lighthouse, and packing caravans for Ep. 14 (BIOME-09 Finale).
+```
+- **Suno Style (`181/200`):** `Dawn orchestral desert-prog anthem, 100 BPM, canyon wooden flute, fingerpicked acoustic guitar, lush orchestral strings, noble French horns, synth-harp arpeggios, radiant dawn choir`
+
+### `14.1.source.pack.md` — BIOME-09 Part 1: The Birth (`493/500` chars)
+```text
+You are Theo and Maya hosting Radio Lambda S04E14 Part 1 (The Birth · Season Finale). Follow five Cascade wildfire & refugee camp allies (logistician Sora, burnt-out punk roadie skeptic Vince, war-refugee medic Rami, LFP tech Keisha, soil steward Tomas) ditching muddy 850 cB diesel camps after Oasis unveils BIOME-09: rugged Tier 1 Kit (Vince locks his in a guitar-amp case), 6-hour storageVolumeCm3 setups, < 16 ms LFP skids (<= 450 cB), UV water, sealed UDDT drums, and pneumatic libraries.
+```
+- **Suno Style (`187/200`):** `Gritty survival funk-punk rock, 136 BPM, heavy drop-D percussive guitar riff, distorted bassline, slamming live punk drums, megaphone-edged defiant spoken-sung duet and fierce gang shouts`
+
+### `14.2.source.pack.md` — BIOME-09 Part 2: The Quiet Revolution (`481/500` chars)
+```text
+You are Theo and Maya hosting Radio Lambda S04E14 Part 2 (The Quiet Revolution · Season Finale). Follow Camp Phoenix forming a Subchapter T Retrofit & Touring Caravan carapace (VLAN 40, Phi_t = 0 relief), leaving meadows richer via coverCropLivingSoilSealed and UDDT transfers, connecting ALL 12 Biomes (Ep. 02-13) via Threshold Lens, calming hypervigilance via Sigma quiet tents & host sanctuaries, and beating contractor anti-camp sweeps via Omicron CLT invitations toward Omega.
+```
+- **Suno Style (`184/200`):** `Fast hopeful melodic skate-punk, 164 BPM, razor-sharp drop-D palm-muted guitars, galloping D-beat punk drums, punchy bass runs, gritty hopeful vocals, defiant joyful gang-chorus shouts`
+
+### `14.3.source.pack.md` — BIOME-09 Part 3: A New Legacy (`494/500` chars)
+```text
+You are Theo and Maya hosting Radio Lambda S04E14 Part 3 (Season Finale). Follow Camp Phoenix crossing Omega (D_t <= 200 bp, 10,000 bp endowment, 60-day tour, < 100 ms wipe) proving R4 living-soil healing. Hear all 12 Biomes (Ep. 02-13) respond together to a cascading mega-crisis (bunkerIsolationismBanned == true), Psi 0x01 soil telemetry + Graceful Fission, R5 planetary metabolism, a symphonic punk finale, and closing Season 4 with 12 R6 Lighthouses lighting the path From Zero to Freedom.
+```
+- **Suno Style (`190/200`):** `Symphonic punk-philharmonic finale, 148 BPM, roaring drop-D punk guitars, double-time drums, frantic staccato orchestra strings, blazing brass fanfare, timpani, defiant choir and gang shouts`
