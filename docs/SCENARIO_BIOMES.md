@@ -2,8 +2,8 @@
 
 * **Companion Master Index:** [03_SCENARIOS.md — Scenario-Driven Development (SDD) Dashboard & Cross-Scenario Maturity Matrix](./03_SCENARIOS.md)
 * **Architectural Foundation:** [COUNCIL_GUIDANCE_SOVEREIGN_STACK_AND_BOOKS.md](./COUNCIL_GUIDANCE_SOVEREIGN_STACK_AND_BOOKS.md) · [OASIS_GDD.md](./OASIS_GDD.md)
-* **Macro Ecological Counterpart (`Horizons: Towns` & `Horizons: Earth`):** [HORIZONS_NATURAL_BIOMES.md — Planetary Natural Biomes (`NBIOME-01`..`NBIOME-12`) Orthogonal to Built Habitats (`BIOME-01`..`10`)](./HORIZONS_NATURAL_BIOMES.md) · [HORIZONS_SCENARIOS.md](./HORIZONS_SCENARIOS.md)
-* **Built Archetypes Covered:** `BIOME-01`..`BIOME-10` (*10 Canonical Habitat Archetypes*)
+* **Macro Ecological Counterpart (`Horizons: Towns` & `Horizons: Earth`):** [HORIZONS_NATURAL_BIOMES.md — Planetary Natural Biomes (`NBIOME-01`..`NBIOME-12`) Orthogonal to Built Habitats (`BIOME-01`..`12`)](./HORIZONS_NATURAL_BIOMES.md) · [HORIZONS_SCENARIOS.md](./HORIZONS_SCENARIOS.md)
+* **Built Archetypes Covered:** `BIOME-01`..`BIOME-12` (*12 Canonical Habitat Archetypes*)
 * **Status:** `v3.3` Baseline Taxonomy, Five-Flow Metabolic Profiles & 1–5 Off-the-Shelf Biome Readiness Scale
 
 ---
@@ -12,10 +12,10 @@
 
 During the initial design of the twenty-five Sovereign Scenarios (`Scenario Zero` through `Scenario Omega`), many Stage 1A and Stage 1B reference blueprints were anchored around a **Suburban Conceptual Lot** (a detached house on a $400\text{–}1{,}000\,\mathrm{m}^2$ parcel with a garage workshop, backyard garden soil, roof solar area, and adjoining fences that can be removed to form a shared neighborhood courtyard).
 
-While the suburban lot is a powerful bootstrap archetype, humanity—and the player base of **Oasis (`Layer 1b`)**—lives across a much wider spectrum of socio-spatial and ecological realities: high-density apartment towers, compact rowhouse and *mutirão*/*vila* neighborhoods, walkable mixed-use 2–6 story walk-up streets ("Missing Middle" *prédinhos* and *plexes*), post-industrial brownfield warehouses, peri-urban greenbelts, deep forest watersheds, coastal/riparian stilt communities, semi-arid drylands (*Sertão*), and ephemeral field camps.
+While the suburban lot is a powerful bootstrap archetype, humanity—and the player base of **Oasis (`Layer 1b`)**—lives across a much wider spectrum of socio-spatial and ecological realities: high-density apartment towers, compact rowhouse and *mutirão*/*vila* neighborhoods, walkable mixed-use 2–6 story walk-up streets ("Missing Middle" *prédinhos* and *plexes*), post-industrial brownfield warehouses, peri-urban greenbelts, deep rural ranch/grain watersheds, contemporary regenerative forest towns, ancestral Indigenous/*Quilombola*/extractive forest territories under `FPIC`, coastal/riparian stilt communities, semi-arid drylands (*Sertão*), and ephemeral field camps.
 
 The purpose of **`SCENARIO_BIOMES`** is fourfold:
-1. **Map the Five Metabolic Flows per Biome:** Describe the typical spatial layouts, structural Layer 7 problems, latent opportunities, human/ecological needs, and the concrete flows of **People, Things, Water, Data, and Exergy** across ten canonical habitat biomes.
+1. **Map the Five Metabolic Flows per Biome:** Describe the typical spatial layouts, structural Layer 7 problems, latent opportunities, human/ecological needs, and the concrete flows of **People, Things, Water, Data, and Exergy** across twelve canonical habitat biomes.
 2. **Enable "Off-the-Shelf" Player & Community Deployment:** Allow Oasis players—and real-world neighbors—to select their exact lived context (e.g., *"3rd-floor apartment in a 12-story concrete building in São Paulo"* or *"2-hectare semi-arid smallholding in the Sertão"*) and immediately pull a pre-adapted **Open-Source Franchise Package (`franchisePackageCid`)** whose hardware, acoustic leases (`cB`), water loops, and legal carapaces fit their reality.
 3. **Guide Incremental Scenario Expansion:** Provide a clear engineering roadmap for expanding each of the 25 scenarios so that workflows originally conceived for a backyard or ground-floor garage gain first-class equivalents for vertical balconies, shared basements, dryland cisterns, or riverine pontoons.
 4. **Establish the 1-to-5 Biome Support Scale:** Define a simple, transparent **1-to-5 Biome Readiness Scale** used in [03_SCENARIOS.md](./03_SCENARIOS.md) to track how well each scenario currently serves each biome and where our next design expansions should focus.
@@ -36,7 +36,7 @@ To track how ready each scenario is for a given biome—without pretending early
 
 ---
 
-## 3. Master Overview of the Ten Canonical Scenario Biomes
+## 3. Master Overview of the Twelve Canonical Scenario Biomes
 
 ```mermaid
 flowchart TB
@@ -52,8 +52,10 @@ flowchart TB
         B5["BIOME-05: Peri-Urban Agro-Ecological Belt & Small Town\n(Cinturao Verde / Chacara & Small Municipality)"]
     end
 
-    subgraph Bioregional ["Deep Watershed, Coastal, Dryland & Ephemeral"]
-        B6["BIOME-06: Deep Rural Watershed & Forest Agro-Ecosystem\n(Bacia Rural / Agrofloresta, RPPN & Quilombo)"]
+    subgraph Bioregional ["Deep Rural, Forests (Modern & Traditional), Coastal, Dryland & Ephemeral"]
+        B6["BIOME-06: Deep Rural Watershed & Regenerated Estate/Ranch\n(Bacia Rural Profunda / Fazenda Regenerada & Campos)"]
+        B11["BIOME-11: Forest Modern — Regenerative Forestry & Ex-Logging Town\n(Floresta Moderna / Vila Florestal & Manejo)"]
+        B12["BIOME-12: Forest Traditional & Ancestral Territory (FPIC)\n(Floresta Tradicional / Indigena, Quilombo & Extrativista)"]
         B7["BIOME-07: Coastal, Estuarine, Riparian & Amphibious Commons\n(Costeiro, Ribeirinho, Manguezal & Ilhas)"]
         B8["BIOME-08: Arid, Semi-Arid (Sertao) & Thermal Oasis\n(Semiarido / Caatinga, Drylands & Olla/Sand-Dam Oasis)"]
         B9["BIOME-09: Ephemeral Caravan, Swarm & Disaster Field Camp\n(Acampamento Efemero / Mutirao Movel & Refugio)"]
@@ -66,10 +68,12 @@ flowchart TB
     B10 <-->|"Mixed-Use Retail Commons & Fresh Crate Drop"| B5
     B3 <-->|"Fence-Removal Courtyard & Microgrid"| B5
     B4 <-->|"Heavy Foundry, Fiber Mill & Rail Freight"| B5
-    B5 <-->|"Timber, Grain, Tannin & Watershed Sponge"| B6
-    B6 <-->|"Riparian Corridor & Electric River/Coastal Barge"| B7
-    B5 <-->|"Drought Buffer & Solar Metallurgy Exchange"| B8
-    B9 -.->|"Pop-Up Festival, Retrofit Swarm or Disaster Aid"| B1 & B2 & B6 & B8 & B10
+    B5 <-->|"Grain, Silvopasture & Aquifer Sponge"| B6
+    B6 <-->|"Headwater Timber, Kilns & Seed Corridors"| B11
+    B11 <-->|"Moisture-Shed Compact & Non-Colonial Shielding"| B12
+    B11 & B12 <-->|"Riparian Corridor & Electric River/Coastal Barge"| B7
+    B5 & B6 <-->|"Drought Buffer & Solar Metallurgy Exchange"| B8
+    B9 -.->|"Pop-Up Festival, Retrofit Swarm or Disaster Aid"| B1 & B2 & B6 & B8 & B10 & B11
 ```
 
 | Biome ID | Biome Name (EN / PT-BR) | Typical Population & Spatial Envelope | Primary Bottlenecks | Signature Off-the-Shelf Strengths |
@@ -79,15 +83,17 @@ flowchart TB
 | **`BIOME-03`** | **Suburban Conceptual Lot & Courtyard Block** (*Lote Suburbano Conceitual & Quadra-Pátio*) | $15\text{–}60\text{ people/ha}$; detached homes on $400\text{–}1{,}200\,\mathrm{m}^2$ lots with yards, garages, and driveways. | Car dependency; social isolation; lawn water waste; restrictive HOA/zoning aesthetics. | **Current Reference Baseline (`5/5`):** Garage fab bays, backyard Keyline gardens, greywater reed-beds, and fence-removal courtyards. |
 | **`BIOME-04`** | **Adaptive Commercial / Post-Industrial Brownfield** (*Galpão Industrial/Comercial & Distrito Maker*) | $500\text{–}10{,}000\,\mathrm{m}^2$ clear-span warehouses, vacant strip malls, or office floorplates; $3\text{-phase}$ $380\text{–}480\,\mathrm{V}$ buses. | Impervious concrete; legacy soil/heavy-metal contamination; high commercial property tax. | Ideal host for heavy `Alpha` CNCs, `Theta` foundries, `Mu` urban mining, `Nu` Jacquard looms, `Chi` compounding labs, and `Epsilon` coworking. |
 | **`BIOME-05`** | **Peri-Urban Agro-Ecological Belt & Small Town** (*Cinturão Verde Periurbano, Chácara & Pequeno Município*) | $0.5\text{–}20\text{ ha}$ parcels on the urban edge or towns of $1{,}000\text{–}15{,}000\text{ residents}$. | Commuter sprawl pressure; pesticide drift from neighboring conventional farms; middleman price squeeze. | The metabolic bridge: rotational `Gamma` silvopasture, `Eta` coppice/kilns, `Nu` bark tanneries, and `Beta` urban-rural cargo hubs. |
-| **`BIOME-06`** | **Deep Rural Watershed, Forest & Traditional Territory** (*Bacia Hidrográfica Rural, Agrofloresta & Território Tradicional*) | $20\text{–}5{,}000+\text{ ha}$ watersheds, forest commons, regenerated ranches, *quilombos*, and headwater sanctuaries. | Long transport distances; sparse emergency clinical reach; wildfire & wildlife-edge management. | High ecological surplus ($F_{\mathrm{eco}} \gg 0$), timber/biochar/seed sovereignty, `RPPN` tax immunity, and outer-corridor wildlife oases. |
+| **`BIOME-06`** | **Deep Rural Watershed, Regenerated Estate & Ranch Commons** (*Bacia Rural Profunda, Fazenda Regenerada & Campos*) | $20\text{–}5{,}000+\text{ ha}$ pastures, prairies, *Cerrado* watersheds & remote village nuclei ($R_2/R_3$). | Long transport distances; degraded compacted cattle soils; sparse trauma care; dry-season fire/drought swings. | Aquifer sponge recharge (`Upsilon`), multi-strata silvopasture (`Gamma`/`Eta`), heritage grain/legume sovereignty, and Keyline flood/fire recovery. |
 | **`BIOME-07`** | **Coastal, Estuarine, Riparian & Island Commons** (*Bioma Costeiro, Ribeirinho, Manguezal & Insular*) | Riverine floodplains (*várzeas*), coastal coves, estuaries, and islands; stilt (*palafita*) or amphibious architecture. | Salt-spray corrosion; storm surges & seasonal river rises ($3\text{–}12\,\mathrm{m}$); fragile freshwater lenses. | Waterborne electric boat/barge logistics (`Beta`), tidal/micro-hydro/wind exergy, mangrove/kelp carbon sinks, and artisanal fisheries. |
 | **`BIOME-08`** | **Arid, Semi-Arid (*Sertão*) & Extreme-Climate Oasis** (*Bioma Semiárido / Sertão, Caatinga & Oásis Térmico*) | Dryland valleys and plateaus with $250\text{–}750\,\mathrm{mm/yr}$ seasonal rain and intense solar insolation ($\ge 2{,}200\,\mathrm{kWh/m^2/yr}$). | Multi-year drought cycles; extreme daytime heat ($> 313{,}150\,\mathrm{mK}$ / $40^\circ\mathrm{C}$); soil salinization & dust. | World-class solar exergy for `Theta` solar metallurgy, $\ge 180\text{-day}$ sand-dams/*cisternas*, clay *ollas*, zero-water UDDTs, and thermal-mass courtyards. |
 | **`BIOME-09`** | **Ephemeral Caravan, Swarm & Crisis Field Camp** (*Bioma Efêmero, Caravana Cultural/Retrofit & Campo de Refúgio*) | Mobile or pop-up nodes ($10\text{–}300\text{ people}$ for $72\text{ hours to }6\text{ months}$) on trailers, barges, or modular tents/*Kigumi* pavilions. | Zero permanent foundation; strict transport mass (`mg`) and volume (`cm³`) limits; rapid setup/teardown. | Powers `Pi` Ephemeral Swarms (traveling theater, harvest, Stage II retrofits) and `Upsilon`/`Chi` black-start disaster relief with zero trace. |
 | **`BIOME-10`** | **Walkable Mixed-Use Low-to-Mid-Rise Urban Street ("Missing Middle")** (*Bairro Misto Caminhável: Prédinhos, Plexes & Comércio de Rua*) | $120\text{–}450\text{ people/ha}$; $2\text{–}6\text{ stories}$ walk-up apartments (*prédinhos* / *plexes*), *sobrados*, interior lightwell courtyards, and active ground-floor storefronts (no mega-elevator single point of failure). | Triple-net commercial lease spikes crushing indie bakeries/bookshops/tailors; short-term rental (Airbnb) hollowing; commercial-to-residential acoustic bleed ($\le 480\,\mathrm{cB}$ street / $\le 350\,\mathrm{cB}$ night upstairs); scarce heavy industrial power. | Unmatched walkable **Third-Place & Craft-Guild Street** (`Gamma` bakehouse/café, `Lambda` acoustic parlor & press, `Nu` textile loft, `Alpha` micro-repair shop, `Epsilon` coworking) with vibrant sidewalks and zero elevator dependency. |
+| **`BIOME-11`** | **Forest Modern: Regenerative Forestry & Ex-Logging Town** (*Floresta Moderna: Vila Florestal Regenerativa & Ex-Madeireira*) | $50\text{–}2{,}000\text{ residents}$ in headwater canyons & regenerating timber towns beside $500\text{–}10{,}000+\text{ ha}$ managed woodland. | Boom-bust sawmill layoffs; monoculture clear-cut wildfire risk; sparse clinical/machining depth; diesel/road washouts. | Rotational $7\text{–}25\text{ yr}$ `Eta` coppice, solar timber kilns (`1200 bp` structural / `800 bp` tonewood), run-of-river micro-hydro, and `Mother-Tree` wildfire defense. |
+| **`BIOME-12`** | **Forest Traditional & Ancestral Territory (`FPIC`)** (*Floresta Tradicional & Território Ancestral: Indígenas, Quilombos & Extrativistas*) | $500\text{–}50{,}000+\text{ ha}$ sovereign Indigenous lands, *Quilombos*, & *RESEX* reserves governed by ancestral law (`FPIC` / `ILO 169`). | Illegal logging, *garimpo* mining & *grilagem*; biopiracy; malaria/trauma clinic gaps; colonial tech/governance imposition. | Highest planetary $F_{\mathrm{eco}} \gg 0$ & Biotic Pump; opt-in air-gapped `Iota` `Prior Art`/`SISGEN` shield, `Beta` LoRa perimeter alert & non-colonial Moisture-Shed treaties. |
 
 ---
 
-## 4. Deep Profiles of the Ten Scenario Biomes & Their Five Metabolic Flows
+## 4. Deep Profiles of the Twelve Scenario Biomes & Their Five Metabolic Flows
 
 ### `BIOME-01`: High-Density Vertical Urban & Apartment Block (*Condomínio Vertical / Edifício Multifamiliar*)
 
@@ -178,20 +184,20 @@ flowchart TB
 
 ---
 
-### `BIOME-06`: Deep Rural Watershed, Regenerated Latifundium & Forest Agro-Ecosystem (*Bacia Hidrográfica Rural Profunda, Agrofloresta, RPPN & Território Tradicional*)
+### `BIOME-06`: Deep Rural Watershed, Regenerated Estate & Ranch Commons (*Bacia Rural Profunda, Fazenda Regenerada, Reforma Agroecológica & Campos*)
 
 * **Typical Layout & Spatial Envelope:**
-  $20\text{–}5{,}000+\text{ hectare}$ headwater catchments, multi-strata syntropic agroforests, regenerated post-cattle estates, and traditional/indigenous commons (*quilombos*, *comunidades extrativistas*) with clustered timber/earth village nuclei ($R_2/R_3$) surrounded by vast $R_4$ living forest and Mother-Tree Sanctuary Polygons (`Scenario Eta`).
+  $20\text{–}5{,}000+\text{ hectare}$ deep rural catchments, formerly compacted monoculture or extensive cattle estates (*latifúndios* / high-plain ranches / prairie homesteads) located well beyond daily metro commuting range—organized around clustered earthen/mass-timber village nuclei ($R_2/R_3$), grain elevators, Keyline water-harvesting ridges, rotational silvopasture paddocks, and restored gallery-forest creek corridors ($F_{\mathrm{eco}} > 0$).
 * **Problems & Vulnerabilities (Layer 7):**
-  Illegal logging, mining, or land-grabbing (*grilagem*) threats at outer perimeters; long physical distances to emergency trauma care; seasonal dirt-road washouts; and wildfire or human-wildlife boundary conflict.
+  Soil compaction and plummeting water tables from decades of overgrazing or industrial soy/corn pivots; extreme rural isolation and depot distances ($40\text{–}120\,\mathrm{km}$ to clinics or foundries); crushing tractor/agrochemical debt; seasonal washouts on gravel access roads; and brush/wildfire flashover across dry grasslands.
 * **Opportunities & Unfair Advantages:**
-  The **Ecological Heart & Primary Carbon/Biodiversity Sink ($F_{\mathrm{eco}} \gg 0$)** of the federation! Generates the long-rotation structural timber (`Scenario Xi`), botanical tannins/dyes (`Scenario Nu`), medicinal *Farmácia Viva* precursors (`Scenario Chi`/`Eta`), and 300-year rag-paper fibers (`Scenario Iota`), while enjoying $100\%$ statutory rural land-tax (`ITR`) exemption under **`RPPN` (`Lei 9.985/2000`)** and conservation easements.
+  The **Continental Aquifer Sponge, Heritage Grain & Silvopasture Engine** of the federation! Reversing a degraded pasture estate into Keyline subsoiling + multi-strata silvopasture (`Scenario Gamma`/`Eta`) turns sun-baked hardpan back into a deep perennial sponge recharging metropolitan aquifers downstream (`Horizons: Towns`), while providing high-calorie grains, legumes, wool/hides (`Nu`), and solar/biogas exergy on historic easements (`RPPN` / agrarian land trusts).
 * **The Five Metabolic Flows:**
-  1. **People & Care:** Village nuclei cluster around an intergenerational courtyard (`Delta`/`Phi`/`Gamma`), a `Scenario Chi` rural trauma-stabilization & telemedicine/assay clinic, and an unamplified `Scenario Lambda` amphitheater; outer forest zones are protected by `Scenario Beta` `No-Transit` wildlife sanctuary polygons.
-  2. **Things, Materials & Food:** Heavy timber and bulk harvests move along contour forest tracks via low-ground-pressure electric tracked skidders or draft-animal/winch forwarders (`Scenario Eta`/`Beta`) to river barges or railheads.
-  3. **Water & Nutrients:** Headwater cloud-forest and riparian sponges, beaver/leaky-woody-weir cascades, and **`Scenario Upsilon` Outer-Corridor Wildlife Watering Oases** (`MutualisticWildlifeCoexistenceAndBufferIntent`) keep wild fauna hydrated in the forest while protecting village crops with non-lethal beehive fences (`0 mg` poison).
-  4. **Data, Mesh & Privacy:** Operates $100\%$ offline-first over delay-tolerant networking (`DTN` / Reticulum over LoRa & HF/VHF radio) and buried dark-fiber along utility easements, with full local replicas of the **Three Sovereign Libraries** (`Scenario Iota`/`Zero`) and `ScenarioBeta` Faraday GNSS-free navigation (`AutonomousRoamLeaseV50`).
-  5. **Exergy & Thermal:** Run-of-river micro-hydro turbines (respecting the `>= 8,000 bp` ecological river-flow weir gate), solar-kiln thermal arrays, and coppice-biomass combined heat and power (`CHP`).
+  1. **People & Care:** Farmhouses cluster out of lonely homestead isolation into a walkable hamlet courtyard (`Delta`/`Phi`/`Gamma`), anchored by a `Scenario Chi` rural trauma-stabilization & telemedicine/assay clinic and a `Scenario Kappa`/`Epsilon` mobile tool guild.
+  2. **Things, Materials & Food:** Bulk heritage grains, legumes, oilseeds, wool, vegetable-tanned hides (`Nu`), and cured clay bricks move via heavy electric rail spurs, solar flatbeds, or low-ground-pressure tracked haulers (`Scenario Beta` Clarke-Wright consolidation).
+  3. **Water & Nutrients:** Deep Keyline subsoiling, contour swales, leaky-woody-weir dams, and **`Scenario Upsilon` Outer-Corridor Wildlife Watering Oases** (`MutualisticWildlifeCoexistenceAndBufferIntent`) trap intense wet-season cloudbursts underground to keep dry-season headwater rivers flowing above `>= 8,000 bp` while zero-poison beehive & thorn buffers coexist with native wildlife.
+  4. **Data, Mesh & Privacy:** Operates $100\%$ offline-first over multi-hop directional microwave, `915 MHz` LoRa/HF Reticulum DTN, and shared rural electric-rail fiber easements, hosting full local mirrors of the **Three Sovereign Libraries** (`Scenario Zero`/`Iota`) and GNSS-free `AutonomousRoamLeaseV50`.
+  5. **Exergy & Thermal:** Livestock biodigesters (`Scenario Mu`/`Gamma`), hilltop wind + solar PV canopies over machinery barns (`Scenario Upsilon`), and `Gamma`/`Alpha` solar thermal grain driers.
 
 ---
 
@@ -265,39 +271,73 @@ flowchart TB
 
 ---
 
+### `BIOME-11`: Forest Modern — Regenerative Forestry Settlement & Ex-Logging Town (*Floresta Moderna: Vila Florestal Regenerativa, Ex-Madeireira & Santuário de Cabeceira*)
+
+* **Typical Layout & Spatial Envelope:**
+  Contemporary non-indigenous woodland towns, former clear-cut sawmill settlements, mountain-headwater valleys, and boreal forestry cooperatives ($50\text{–}2{,}000\text{ residents}$) nestled inside $500\text{–}10{,}000+\text{ ha}$ of recovering temperate rainforest, montane conifer/araucaria, or boreal mixed-wood forest. Clustered timber/stone housing (`BIOME-05/03` scale at the town core) interfaces directly with old-growth **`Mother-Tree Sanctuary Polygons`** and winter-dormancy coppice forestry stands (`Scenario Eta`).
+* **Problems & Vulnerabilities (Layer 7):**
+  Structural unemployment left behind when corporate timber mills strip the watershed and flee; monoculture pine/eucalyptus tree plantations primed for catastrophic crown megafires (`Scenario Upsilon`); deep cultural divide between laid-off loggers and urban conservationists; rural hospital closures; and dependence on diesel generators/chain saws.
+* **Opportunities & Unfair Advantages:**
+  Turns unemployed timber-town craftspeople directly into **Watershed Silviculturists, Mass-Timber Carpenters & Luthiers**! Abundant snowmelt/mountain creek headwaters sustain clean run-of-river micro-hydro, abandoned mill slabs provide ready-made `Alpha`/`Xi` joinery & CNC halls, solar dehumidification lumber kilns produce heirloom `<= 1200 bp` *Kigumi* beams (`Xi`) and `<= 800 bp` acoustic tonewood (`Lambda`), and statutory easements (`RPPN` / `Réserve naturelle` / Community Forest Trusts) lock out corporate clear-cutting forever.
+* **The Five Metabolic Flows:**
+  1. **People & Care:** Laid-off loggers and young families transition via `Scenario Kappa` guilds into forestry ecology, sawyer-joinery, wild-mushroom assay (`Eta`), and `Scenario Chi` rural trauma/search-and-rescue triage anchored by `Sigma` cold-weather/chain-saw pacing limits.
+  2. **Things, Materials & Food:** Rotational $7\text{–}25\text{ yr}$ coppice timber harvested strictly in winter dormancy (`< 5.0 °C` root-zone average), solar-kiln dried structural blanks, botanical extracts/resins, wool, and berries move downhill over regenerative electric cableways (`5,000–6,500 bp` gravity energy recovery in steep terrains!) or solar log-rail to `BIOME-04`/`05`.
+  3. **Water & Nutrients:** Strict **`ERR_MOTHER_TREE_SANCTUARY_VETO`** and headwater cloud-sponge monitoring prove **Benign Sponge Recharge** (`<= 1,500 bp` wet-season dip + `>= 8,000 bp` dry-season baseflow downstream), alongside high-C biochar forest-floor soil building (`Scenario Mu` pyrolyzing invasive brush to fireproof the town perimeter).
+  4. **Data, Mesh & Privacy:** Ridge-top solar LoRa/Reticulum repeaters (`Beta`) + offline **Three Sovereign Libraries** (`Iota`/`Zero`) paired with silent `94%` `DORMANT` phenological state machines waking stewards only when soil temperature or kiln moisture targets hit equilibrium.
+  5. **Exergy & Thermal:** Impulse run-of-river micro-hydro (`>= 8,000 bp` ecological river weir gate maintained at all times), solar-thermal kiln collectors (`Eta`), and coppice brush wood-gasification CHP heating town bathhouses (`Zeta`) and winter greenhouses (`Gamma`).
+
+---
+
+### `BIOME-12`: Forest Traditional & Ancestral Territory (*Floresta Tradicional & Território Ancestral: Povos Indígenas, Quilombos & Comunidades Extrativistas — Governança `FPIC`*)
+
+* **Typical Layout & Spatial Envelope:**
+  $500\text{–}50{,}000+\text{ hectare}$ ancestral living forests—Indigenous Territories (*Terras Indígenas* / First Nations reserves & treaty watersheds), *Quilombola* settlements, Amazonian *RESEX/RDS* extractive reserves, and deep riparian/boreal traditional commons—governed for centuries under customary kinship law, seasonal river-pulse migration, and non-extractive stewardship of planetary **Biotic Pumps** (`F_{\mathrm{eco}} \gg 0`).
+* **Problems & Vulnerabilities (Layer 7):**
+  Armed invasions by illegal loggers, wildcat *garimpo* miners, cattle *grileiros*, and fossil-pipeline crews; biological & pharmaceutical **biopiracy** patenting millenary forest knowledge without consent; lethal imported infectious/mercury exposure; forced linguistic erasure in external schools; and **colonial conservation/NGO or corporate carbon-credit schemes** attempting to dictate governance from outside.
+* **Opportunities & Unfair Advantages:**
+  The **Sovereign Elder of Ecological Civilization — Never a Colonial Target:** Under strict **`FPIC` (Free, Prior, and Informed Consent — `ILO 169` / `UNDRIP`)**, *The Sovereign Stack* enters **`BIOME-12` ONLY by explicit community invitation** as an **anti-colonial defensive shield and non-extractive technical toolkit**! Communities hold 100% sovereign air-gapped control over cultural knowledge (`R0`/`R2`), defend sacred forests with low-cost territorial telemetry without external surveillance, anchor **`NBIOME-01` Continental Moisture-Shed Compacts (`Horizons: Earth`)**, and teach urban settlements what living within planetary thresholds actually means.
+* **The Five Metabolic Flows:**
+  1. **People & Care:** Governance remains 100% inside the community's own ancestral council and language (never overwritten by outside `V_i(t)` software assumptions); **`Scenario Chi` solar primary clinics** pair portable ultrasound/malaria microscopy & cold-chain vaccines seamlessly beside ancestral *pajelança* / *Farmácia Viva* botanical stewards; zero forced institutional elder displacement (`Phi`).
+  2. **Things, Materials & Food:** Non-timber forest abundances (açaí, Brazil nuts, babassu, wild cocoa, natural rubber/latex, wild botanical resins, sustainably harvested cedar bark & artisanal canoes) trade via **`Scenario Pi` direct non-colonial compacts**—zero extractive middlemen (*regatão*), zero deforestation (`0%` clear-cut).
+  3. **Water & Nutrients:** Living forest soils, riverine flood pulses (*várzeas*), and sacred **Mother-Tree & Headwater Polygons** stay completely uncompromised—preserving `>= 8,000 bp` contiguous forest canopy above the `7,500 bp` savannization tipping cliff (`Horizons: Earth`) to feed continental Flying Rivers!
+  4. **Data, Mesh & Privacy:** **100% Air-Gapped Sovereignty:** Offline `Zero`/`Iota` nodes store endangered language audio-grammars and defensive **`Prior Art` / `SISGEN` Cryptographic Timestamp Vaults** strictly inside community-held hardware (`0` cloud exposure) to invalidate corporate biopiracy patents globally, while solar `Beta` **LoRa / HF DTN** perimeter sensors warn elders immediately when chainsaws, dredges, or trespass boats breach boundary buffers (`Beta No-Transit`).
+  5. **Exergy & Thermal:** Conformal-coated marine/tropical solar PV + small-scale battery banks (`<= 24–48 V` DC) and silent river-current hydrokinetic micro-turbines powering vaccine fridges, water sterilization (`Chi`), radios, and canoe charging docks with zero diesel barge fumes or noise pollution.
+
+---
+
 ## 5. Cross-Scenario Biome Support Matrix (Current `v3.3` Readiness: `1` to `5` Scale)
 
-The matrix below scores how ready each of the 25 scenarios currently is (`v3.3`) for "off-the-shelf" deployment across the 10 Canonical Biomes, providing both a guide for players/communities today and an engineering backlog for upcoming biome-expansion sprints:
+The matrix below scores how ready each of the 25 scenarios currently is (`v3.3`) for "off-the-shelf" deployment across the 12 Canonical Biomes, providing both a guide for players/communities today and an engineering backlog for upcoming biome-expansion sprints:
 
 * **Legend:** `5` = Reference Native Biome · `4` = High Off-the-Shelf Readiness · `3` = Functional Biome Fit · `2` = Partial / Workaround Adaptation · `1` = Conceptual / Priority Expansion Target
 
-| Wave | Scenario ID & Name | `B-01` Vertical Apt | `B-02` Compact / *Vila* | `B-03` Suburban Lot | `B-04` Brownfield / Galpão | `B-05` Peri-Urban Belt | `B-06` Deep Rural / Forest | `B-07` Coastal / Riparian | `B-08` Semi-Arid / *Sertão* | `B-09` Ephemeral Camp | `B-10` Mixed Walk-Up | Priority Next-Sprint Biome Expansions |
-| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
-| **A** | **`Zero`** (Software & Oasis) | **5** | **5** | **5** | **5** | **5** | **4** | **4** | **4** | **5** | **5** | Add `B-06`/`B-07` long-delay HF/barge DTN sync presets & `B-10` street-block voxel kit in Oasis. |
-| **A** | **`Tau`** (Genesis & Inclusion) | **4** | **5** | **5** | **4** | **5** | **4** | **4** | **4** | **5** | **5** | Add `B-01` condo-board & `B-10` mixed storefront/tenant collective onboarding playbooks. |
-| **A** | **`Sigma`** (Burnout & Homeostasis) | **4** | **4** | **5** | **5** | **5** | **5** | **4** | **5** | **4** | **4** | Add `B-01`/`B-02` acoustic sanctuary pods & `B-10` late-night baker/barista shift caps. |
-| **B** | **`Gamma`** (Kitchen & Agroecology) | **3** | **4** | **5** | **4** | **5** | **5** | **3** | **4** | **4** | **5** | Expand `B-01` dumbwaiter/balcony, `B-10` corner zero-waste bakehouse, & `B-07` mariculture. |
-| **B** | **`Alpha`** (Fabrication & Tools) | **3** | **4** | **5** | **5** | **5** | **4** | **3** | **4** | **4** | **4** | Expand `B-01` quiet apartment tool lockers & `B-10` sidewalk repair-café bench kits. |
-| **B** | **`Beta`** (5-Artery Transit & Grid) | **3** | **4** | **5** | **5** | **5** | **4** | **3** | **4** | **4** | **4** | Expand `B-01` vertical risers, `B-10` storefront cargo-trike hubs, & `B-07` electric boat/barge fleet. |
-| **C** | **`Delta`** (Childcare & Perinatal) | **4** | **5** | **5** | **3** | **5** | **4** | **4** | **4** | **4** | **5** | Add `B-01` sun-atrium & `B-10` lightwell courtyard stroller-safe play cages. |
-| **C** | **`Omicron`** (Kinship & Safe-Harbor) | **4** | **4** | **5** | **3** | **5** | **4** | **4** | **4** | **4** | **4** | Add `B-01`/`B-02`/`B-10` inter-building Safe-Harbor walk-up apartment swap protocols. |
-| **C** | **`Kappa`** (Guild Apprenticeship) | **4** | **5** | **5** | **5** | **5** | **4** | **4** | **4** | **4** | **5** | Add `B-10` storefront craft-guild apprenticeships, `B-07` marine, & `B-08` dryland tracks. |
-| **C** | **`Zeta`** (Shelter & Bathhouses) | **3** | **4** | **5** | **4** | **5** | **5** | **3** | **4** | **4** | **4** | Expand `B-01` apartment buyouts & `B-10` mixed commercial-residential CLT/FUS/TTC conversions. |
-| **D** | **`Eta`** (Agroforestry & Coppice) | **2** | **3** | **4** | **3** | **5** | **5** | **4** | **4** | **3** | **3** | Add `B-01`/`B-02`/`B-10` facade/courtyard micro-forests & `B-07` mangrove/kelp guilds. |
-| **D** | **`Mu`** (Unbuilding, Biochar & UDDT) | **3** | **4** | **5** | **5** | **5** | **5** | **4** | **5** | **5** | **4** | Add `B-01` multi-story UDDT chutes & `B-10` café-espresso/bakery clean-organics collection loops. |
-| **D** | **`Theta`** (Secondary Foundry) | **1** | **2** | **4** | **5** | **5** | **4** | **3** | **5** | **2** | **2** | Formalize `B-01`/`B-02`/`B-10` scrap-collection peering with `B-04` foundry galpões. |
-| **D** | **`Nu`** (Textiles, Style & Cobbler) | **4** | **4** | **5** | **5** | **5** | **4** | **3** | **4** | **4** | **5** | Add `B-10` corner tailor/cobbler ateliers, `B-08` *caroá*/*sisal*, & `B-07` marine sail lofts. |
-| **D** | **`Xi`** (Kigumi Open Building) | **3** | **4** | **5** | **5** | **5** | **5** | **3** | **4** | **5** | **4** | Expand `B-01` interior kits, `B-10` acoustic ceiling decoupling, & `B-07` amphibious pontoons. |
-| **E** | **`Epsilon`** (Third-Place & Carapace) | **5** | **5** | **5** | **5** | **5** | **4** | **4** | **4** | **4** | **5** | Add `B-01` condo carapace & `B-10` ground-floor retail-plus-upstairs-flats legal shim. |
-| **E** | **`Iota`** (Epistemic Science & Rag Book)| **4** | **4** | **5** | **5** | **5** | **4** | **4** | **4** | **4** | **5** | Add `B-10` street print-press & lending library kits plus `B-07`/`B-08` hydrology packs. |
-| **E** | **`Lambda`** (Culture, Music & Sports) | **4** | **5** | **5** | **5** | **5** | **5** | **4** | **4** | **5** | **5** | Add `B-01` floating-floor rehearsal pods & `B-10` decibel-gated ground-floor acoustic salons. |
-| **E** | **`Pi`** (Guilds & Ephemeral Swarms) | **4** | **5** | **5** | **5** | **5** | **5** | **4** | **4** | **5** | **5** | Add pre-packaged `B-01`/`B-10 <-> B-04 <-> B-05` urban-rural triad treaty templates. |
-| **F** | **`Chi`** (Holistic Clinic, PT/OT & Viva)| **4** | **5** | **5** | **5** | **5** | **4** | **3** | **4** | **5** | **5** | Add `B-07` *UBS Fluvial* clinic-boat, `B-10` corner apothecary/clinic bay, & `B-01` stretcher kits. |
-| **F** | **`Upsilon`** (Shock, Wildlife & Drought)| **3** | **4** | **5** | **4** | **5** | **5** | **4** | **5** | **5** | **4** | Expand `B-01` 72h water/elevator black-start, `B-10` corner cooling hearths, & `B-07` pontoons. |
-| **F** | **`Phi`** (Elder Sagehood & Hospice) | **4** | **4** | **5** | **3** | **5** | **5** | **4** | **4** | **3** | **4** | Add `B-01` elder co-housing & `B-10` ground-floor walk-in sage apartments above calm shops. |
-| **G** | **`Psi`** (Justice, Anti-Karen & Safety) | **5** | **5** | **5** | **5** | **5** | **5** | **4** | **4** | **5** | **5** | Reference showcase for `B-01`/`B-02`/`B-10` storefront vs upstairs acoustic peace & lantern safety. |
-| **G** | **`Rho`** (Adversarial Immunity) | **5** | **5** | **5** | **5** | **5** | **5** | **4** | **4** | **4** | **5** | Add `B-07` marine-hardened enclosures & `B-10` merchant-guild `VLAN 40` commercial isolation. |
-| **G** | **`Omega`** (Decoupling & Lighthouse) | **3** | **4** | **5** | **4** | **5** | **5** | **4** | **4** | **4** | **4** | Model multi-biome watershed federation (`B-01`+`B-02`+`B-10`+`B-04`+`B-05`+`B-06` $\to D_t \le 200\,\mathrm{bp}$). |
+| Wave | Scenario ID & Name | `B-01` Vertical Apt | `B-02` Compact / *Vila* | `B-03` Suburban Lot | `B-04` Brownfield / Galpão | `B-05` Peri-Urban Belt | `B-06` Deep Rural | `B-07` Coastal / Riparian | `B-08` Semi-Arid / *Sertão* | `B-09` Ephemeral Camp | `B-10` Mixed Walk-Up | `B-11` Forest Modern | `B-12` Forest Trad. | Priority Next-Sprint Biome Expansions |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
+| **A** | **`Zero`** (Software & Oasis) | **5** | **5** | **5** | **5** | **5** | **4** | **4** | **4** | **5** | **5** | **4** | **4** | Add `B-11` mill-town mesh & `B-12` `FPIC` air-gapped oral-archive vaults in Oasis. |
+| **A** | **`Tau`** (Genesis & Inclusion) | **4** | **5** | **5** | **4** | **5** | **4** | **4** | **4** | **5** | **5** | **4** | **4** | Add `B-11` ex-logger retraining & `B-12` zero-imposition `FPIC` treaty adapters. |
+| **A** | **`Sigma`** (Burnout & Homeostasis) | **4** | **4** | **5** | **5** | **5** | **5** | **4** | **5** | **4** | **4** | **5** | **4** | Add `B-11` forestry/sawyer hazard pacing & `B-12` non-intrusive clinic-rotation rest guards. |
+| **B** | **`Gamma`** (Kitchen & Agroecology) | **3** | **4** | **5** | **4** | **5** | **5** | **3** | **4** | **4** | **5** | **4** | **4** | Expand `B-06` heritage grain silos, `B-11` greenhouse preserves, & `B-12` forest abundance drying. |
+| **B** | **`Alpha`** (Fabrication & Tools) | **3** | **4** | **5** | **5** | **5** | **4** | **3** | **4** | **4** | **4** | **5** | **3** | Expand `B-06` tractor/weld repair & `B-11` repurposed sawmill joinery bays. |
+| **B** | **`Beta`** (5-Artery Transit & Grid) | **3** | **4** | **5** | **5** | **5** | **4** | **3** | **4** | **4** | **4** | **4** | **4** | Expand `B-11` gravity timber cableways & `B-12` solar canoes + LoRa boundary alert relays. |
+| **C** | **`Delta`** (Childcare & Perinatal) | **4** | **5** | **5** | **3** | **5** | **4** | **4** | **4** | **4** | **5** | **4** | **4** | Add `B-06` hamlet play-barns & `B-11` storm-resilient mountain childcare pods. |
+| **C** | **`Omicron`** (Kinship & Safe-Harbor) | **4** | **4** | **5** | **3** | **5** | **4** | **4** | **4** | **4** | **4** | **4** | **4** | Add `B-06`/`B-11` rural sanctuary houses & `B-12` anti-trafficking/border defense corridors. |
+| **C** | **`Kappa`** (Guild Apprenticeship) | **4** | **5** | **5** | **5** | **5** | **4** | **4** | **4** | **4** | **5** | **5** | **4** | Add `B-06` soil-agronomy tracks, `B-11` silviculture/luthiery, & `B-12` youth bilingual elder parity. |
+| **C** | **`Zeta`** (Shelter & Bathhouses) | **3** | **4** | **5** | **4** | **5** | **5** | **3** | **4** | **4** | **4** | **5** | **3** | Expand `B-06` rammed-earth grain hamlets & `B-11` *Kigumi* snow-load timber bathhouses. |
+| **D** | **`Eta`** (Agroforestry & Coppice) | **2** | **3** | **4** | **3** | **5** | **5** | **4** | **4** | **3** | **3** | **5** | **5** | Native reference showcase in `B-11` (rotational coppice/kilns) & `B-12` (`Mother-Tree` sanctity). |
+| **D** | **`Mu`** (Unbuilding, Biochar & UDDT) | **3** | **4** | **5** | **5** | **5** | **5** | **4** | **5** | **5** | **4** | **4** | **4** | Add `B-06` manure-biochar kilns & `B-11` brush-to-biochar firebreak pyrolysis. |
+| **D** | **`Theta`** (Secondary Foundry) | **1** | **2** | **4** | **5** | **5** | **4** | **3** | **5** | **2** | **2** | **3** | **2** | Keep heavy smelting in `B-04`/`B-08`; give `B-06`/`B-11` modular repair micro-forges via `Pi`. |
+| **D** | **`Nu`** (Textiles, Style & Cobbler) | **4** | **4** | **5** | **5** | **5** | **4** | **3** | **4** | **4** | **5** | **4** | **4** | Add `B-06` prairie wool/hide tanneries & `B-12` artisanal natural latex/fiber compacts. |
+| **D** | **`Xi`** (Kigumi Open Building) | **3** | **4** | **5** | **5** | **5** | **5** | **3** | **4** | **5** | **4** | **5** | **4** | Native structural timber showcase in `B-11`; honor ancestral thatch/timber craft in `B-12`. |
+| **E** | **`Epsilon`** (Third-Place & Carapace) | **5** | **5** | **5** | **5** | **5** | **4** | **4** | **4** | **4** | **5** | **4** | **3** | Add `B-11` forestry co-op carapace & `B-12` non-colonial export escrow firewall. |
+| **E** | **`Iota`** (Epistemic Science & Rag Book)| **4** | **4** | **5** | **5** | **5** | **4** | **4** | **4** | **4** | **5** | **4** | **5** | Add `B-11` hydrology gauges & `B-12` sovereign air-gapped `Prior Art` / `SISGEN` vaults. |
+| **E** | **`Lambda`** (Culture, Music & Sports) | **4** | **5** | **5** | **5** | **5** | **5** | **4** | **4** | **5** | **5** | **5** | **5** | Add `B-11` acoustic luthiery tonewood halls & honor `B-12` living ceremonial space sovereignty. |
+| **E** | **`Pi`** (Guilds & Ephemeral Swarms) | **4** | **5** | **5** | **5** | **5** | **5** | **4** | **4** | **5** | **5** | **5** | **5** | Codify `B-11` watershed repair treaties & `B-12` binding Moisture-Shed Compacts (`FPIC`). |
+| **F** | **`Chi`** (Holistic Clinic, PT/OT & Viva)| **4** | **5** | **5** | **5** | **5** | **4** | **3** | **4** | **5** | **5** | **4** | **4** | Add `B-06`/`B-11` backcountry trauma relays & `B-12` antivenom/malaria solar clinics. |
+| **F** | **`Upsilon`** (Shock, Wildlife & Drought)| **3** | **4** | **5** | **4** | **5** | **5** | **4** | **5** | **5** | **4** | **5** | **5** | Add `B-06` Keyline drought buffers, `B-11` crown-fire suppression, & `B-12` boundary wildlife shields. |
+| **F** | **`Phi`** (Elder Sagehood & Hospice) | **4** | **4** | **5** | **3** | **5** | **5** | **4** | **4** | **3** | **4** | **5** | **5** | Add `B-06`/`B-11` Memorial Coppice Groves & honor `B-12` unbroken elder Council authority. |
+| **G** | **`Psi`** (Justice, Anti-Karen & Safety) | **5** | **5** | **5** | **5** | **5** | **5** | **4** | **4** | **5** | **5** | **5** | **4** | Resolve `B-11` ex-logger vs conservationist polarization; never override `B-12` customary law. |
+| **G** | **`Rho`** (Adversarial Immunity) | **5** | **5** | **5** | **5** | **5** | **5** | **4** | **4** | **4** | **5** | **4** | **5** | Add `B-12` zero-leak perimeter alert encryption & anti-biopiracy diode air-gaps. |
+| **G** | **`Omega`** (Decoupling & Lighthouse) | **3** | **4** | **5** | **4** | **5** | **5** | **4** | **4** | **4** | **4** | **5** | **5** | Model full `B-01..B-12` continental watershed reciprocity -> $D_t \le 200\,\mathrm{bp}$. |
 
 ---
 
@@ -306,7 +346,9 @@ The matrix below scores how ready each of the 25 scenarios currently is (`v3.3`)
 A crucial insight of **`SCENARIO_BIOMES`** is that **no single high-density urban building (`BIOME-01`), walkable mixed-use street (`BIOME-10`), or single suburban lot (`BIOME-03`) is expected to reach $D_t \le 200\,\mathrm{bp}$ in isolation**:
 * An apartment tower (`BIOME-01`) or mixed-use walk-up block (`BIOME-10`, where `Theta` Foundry is `2/5` and `Eta` Forestry is `3/5`) does **not** try to melt scrap steel behind a corner bakery. Instead, residents use native street modules (`5/5` `Epsilon`, `5/5` `Gamma`, `5/5` `Lambda`, `5/5` `Nu`, `5/5` `Psi`) and **peer via `Scenario Pi` treaties and `Scenario Beta` cargo trikes** with:
   1. A neighborhood **Brownfield Maker Warehouse (`BIOME-04`)** 600 meters away for heavy `Theta` metallurgy, `Alpha` CNC machining, and `Mu` urban mining;
-  2. A **Peri-Urban Agro-Ecological Belt (`BIOME-05`)** 15 km away for bulk `Gamma` staples, `Nu` vegetable-tanned leather/cloth bolts, and `Phi` Memorial Coppice Groves; and
-  3. A **Deep Rural Watershed (`BIOME-06`)** 50 km upstream for structural `Eta`/`Xi` timber, aquifer recharge, and biodiversity regeneration ($F_{\mathrm{eco}} > 0$).
+  2. A **Peri-Urban Agro-Ecological Belt (`BIOME-05`)** 15 km away for bulk `Gamma` staples, `Nu` vegetable-tanned leather/cloth bolts, and `Phi` Memorial Coppice Groves;
+  3. A **Deep Rural Regenerated Estate (`BIOME-06`)** 50–150 km out for heritage grain/wool, aquifer sponge recharge, and silvopasture;
+  4. A **Forest Modern Town (`BIOME-11`)** in the timber headwaters for `Eta`/`Xi` structural *Kigumi* lumber, tonewood, and micro-hydro balance; and
+  5. **Traditional Ancestral Forest Territories (`BIOME-12`)** honored strictly under **`FPIC`** via non-colonial **Moisture-Shed Compacts** protecting continental Flying Rivers and biodiversity ($F_{\mathrm{eco}} \gg 0$).
 
 Together, this **Multi-Biome Federated Patchwork** allows every citizen—whether they live in a downtown studio apartment, a self-built peripheral *vila*, a suburban cul-de-sac, a semi-arid *Sertão* valley, or a riverine stilt village—to start right where they are today (`Stage 1A`) with off-the-shelf blueprints built for their biome, and grow into a post-scarcity bioregional commonwealth (`Scenario Omega`).

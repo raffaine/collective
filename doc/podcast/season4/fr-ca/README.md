@@ -4,7 +4,7 @@
 * **Titre de la Série :** *Radio Lambda Québec : Saison 4 — De Zéro à la Liberté (Les Chroniques des Biomes Vivants)*
 * **Animateurs :** **Théo** (*Le Voisin Pragmatique & Sceptique Bienveillant*) & **Maya** (*La Gardienne des Systèmes, Luthière Boréale & Conteuse*)
 * **Format de Production :** Google NotebookLM Audio Overview (`Français — Canada / Québec (fr-CA)` · `Par défaut` · `~18–25 minutes` par épisode)
-* **Album de la Bande Originale :** *De Zéro à la Liberté : La Symphonie des Biomes Vivants (34 Chansons Originales)* (`01.music.m4a` + `02.1.music.m4a` à `12.3.music.m4a` — **1 chanson originale ouvrant chaque partie**, en 3 mouvements : *Racine Brute -> Fusion Vivante -> Élévation Symphonique*)
+* **Album de la Bande Originale :** *De Zéro à la Liberté : La Symphonie des Biomes Vivants (40 Chansons Originales)* (`01.music.m4a` + `02.1.music.m4a` à `14.3.music.m4a` — **1 chanson originale ouvrant chaque partie**, en 3 mouvements : *Racine Brute -> Fusion Vivante -> Élévation Symphonique*)
 * **Bible Maîtresse Trilingue & Gabarit :** [`../README.md`](../README.md) · [`../EPISODE_TEMPLATE.md`](../EPISODE_TEMPLATE.md)
 * **Bible de Régionalisation Obligatoire :** [`locales/fr-ca/REGIONALIZATION_BIBLE.md`](../../../../locales/fr-ca/REGIONALIZATION_BIBLE.md)
 
@@ -12,23 +12,23 @@
 
 ## 1. Architecture Narrative de la Saison 4 au Québec et au Canada
 
-Après la vue d'ensemble de la Saison 1, les huit monographies de la Saison 2 et les vingt-cinq récits par scénario de la Saison 3, la **Saison 4** déploie la grande traversée **De Zéro à la Liberté** à travers nos **10 Biomes Bâtis (`BIOME-01` à `BIOME-10`)**, ancrés dans les **Biomes Naturels du Québec et des autres provinces canadiennes les plus adaptées (`NBIOME-05`, `06`, `08`, `09`, `11`, `12`)** — en parallèle avec l'État de Washington (É.-U.) et le Brésil :
+Après la vue d'ensemble de la Saison 1, les huit monographies de la Saison 2 et les vingt-cinq récits par scénario de la Saison 3, la **Saison 4** déploie la grande traversée **De Zéro à la Liberté** à travers nos **12 Biomes Bâtis (`BIOME-01` à `BIOME-12`)**, ancrés dans les **Biomes Naturels du Québec et des autres provinces canadiennes les plus adaptées (`NBIOME-05`, `06`, `08`, `09`, `11`, `12`)** — en parallèle avec l'État de Washington (É.-U.) et le Brésil :
 
 1. **Épisode 01 (`01a` + `01b`) — Ouverture en 2 Parties :**
    * **`01a` (Partie 1) :** La tragédie du système hérité (*Legacy*), tirée de la **Préface** (*La physique de l'épuisement*) et du **Chapitre 1** (*La rupture historique*) du volume principal de *La Pile Souveraine* (avec *Montréal Grise*, *L'Anneau Unique* et *Le Cintre de Bois*), suivie d'un survol de la **Pile Souveraine à 7 Couches** (dont ***La Lentille Seuil*** `/l6/zero/home` et la **Trousse-Graine du Collectif** du Scénario Zéro) et d'un tour rapide des **25 Scénarios (`Zéro` à `Oméga`)**.
-   * **`01b` (Partie 2) :** Les **10 Biomes Bâtis** (`BIOME-01`..`10`), les **12 Biomes Naturels** qui les portent (`NBIOME-01`..`12`, du Saint-Laurent et de la forêt boréale jusqu'aux Îles-de-la-Madeleine, à l'Okanagan et aux Prairies), et le plan en **3 Parties** des Épisodes 02 à 12.
-2. **Épisodes 02 à 12 (`XX.1` · `XX.2` · `XX.3`) — Un Biome par Épisode (avec `BIOME-01/02/10` déplié sur les Ép. 02–05), en 3 Parties et 3 Mouvements Musicaux (`XX.1.music.m4a` -> `XX.2.music.m4a` -> `XX.3.music.m4a`) :**
+   * **`01b` (Partie 2) :** Les **12 Biomes Bâtis** (`BIOME-01`..`12`, distinguant *Rural Profond*, *Forêt Moderne* et *Territoire Ancestral sous CLPE*), les **12 Biomes Naturels** qui les portent (`NBIOME-01`..`12`, du Saint-Laurent et de la forêt boréale jusqu'aux Îles-de-la-Madeleine, à l'Okanagan et aux Prairies), et le plan en **3 Parties** des Épisodes 02 à 14.
+2. **Épisodes 02 à 14 (`XX.1` · `XX.2` · `XX.3`) — Un Biome par Épisode (avec `BIOME-01/02/10` déplié sur les Ép. 02–05), en 3 Parties et 3 Mouvements Musicaux (`XX.1.music.m4a` -> `XX.2.music.m4a` -> `XX.3.music.m4a`) :**
    * **Partie 1 — *La Naissance* (`XX.1`) :** Un groupe de **5 ami(e)s** plongé dans le *Legacy* total — comprenant **au moins 1 gardien(ne) convaincu(e)** et **1 ami(e) franchement désintéressé(e) qui suit tout de même par amitié** — achète une **Trousse-Graine du Collectif Niveau 1 (`TIER_1_MINIMAL_SPROUT_5X`, `3-de-5` + `5×` clés de poche `R0`)** après que certains d'entre eux aient joué à **Oasis** et vécu un véritable choc culturel en réalisant que le jeu leur montrait la sortie concrète de leur propre misère. Ils lancent les scénarios un nœud à la fois pour couvrir leurs besoins quotidiens d'abord en gérant toujours plus de ressources mises en commun (jusqu'à ce que l'ami désintéressé voie le système fonctionner et s'engage à son tour!), puis prennent la décision charnière de cesser d'utiliser la Couche 7 uniquement pour acheter et de passer à l'**exportation sécuritaire de leur travail vers l'émancipation**.
    * **Partie 2 — *La Révolution Silencieuse* (`XX.2`) :** Le groupe bâtit sa **carapace extractive de Couche 7** (*Le Cintre* québécois/canadien à **Taux de Change Zéro**, passage au **Niveau 2** avec récupération de chaleur hydronique) et découvre via ***La Lentille Seuil*** (zéro donnée permanente sur téléphone intelligent, *Loi 25*!) que **d'autres nœuds du Collectif apparaissent** dans son propre biome et dans des biomes voisins, allumant une **communauté de bassin versant `R3` robuste**. Le groupe résout avec grâce les obstacles internes (épuisement, chicanes) et externes (expulsions, règlements, saisies), jusqu'à viser l'**émancipation Oméga**.
    * **Partie 3 — *Un Nouvel Héritage* (`XX.3`) :** À l'**Horizon Oméga (`D_t <= 200 bp`)**, les bassins voisins forment une **frontière biorégionale `R4`**, franchissent les grands chocs climatiques et la tentation de l'entre-soi, bâtissent une **frontière continentale `R5`** non coloniale entre biomes complémentaires, allument leurs **Phares Planétaires `R6`** et laissent l'ancien monde derrière eux !
 
 ---
 
-## 2. Carte Québécoise & Canadienne des 12 Épisodes (10 Biomes Bâtis × Biomes Naturels)
+## 2. Carte Québécoise & Canadienne des 14 Épisodes (12 Biomes Bâtis × Biomes Naturels)
 
 | Ép. | Biome Bâti | Ancrage Québec / Canada & Biome Naturel | Carapace Juridique (`Couche 7` / *Le Cintre*) | Scénarios de Départ (*Partie 1*) | Arc Musical en 3 Mouvements (`XX.1` -> `XX.2` -> `XX.3`) |
 | :-: | :--- | :--- | :--- | :--- | :--- |
-| **01** | **Ouverture** (*Tous les 10 Biomes + 12 Biomes Naturels*) | Québec & Canada (`NBIOME-06`/`09`/`11`/`12`/`05`/`08`) | Vue d'ensemble *C.c.Q.* (`FUS`, `Coop de solidarité`, `Loi 25`, `Loi 101`, `RCCQ`) | Tour rapide des 25 Scénarios (Vagues A–G) | `01.music.m4a` (*« De Zéro à la Liberté »*) — Ouverture folk-rock symphonique progressive |
+| **01** | **Ouverture** (*Tous les 12 Biomes + 12 Biomes Naturels*) | Québec & Canada (`NBIOME-06`/`09`/`11`/`12`/`05`/`08`) | Vue d'ensemble *C.c.Q.* (`FUS`, `Coop de solidarité`, `Loi 25`, `Loi 101`, `RCCQ`, `CLPE / DNUDPA`) | Tour rapide des 25 Scénarios (Vagues A–G) | `01.music.m4a` (*« De Zéro à la Liberté »*) — Ouverture folk-rock symphonique progressive |
 | **02** | **`BIOME-01`** : Immeuble Résidentiel Moyen | **Montréal, QC** (Côte-des-Neiges / Verdun 10 étages · `NBIOME-06`/`09`) | `Coop de solidarité (c. C-67.2)`, `FUS (art. 1270 C.c.Q.)`, `RCCQ`, `Loi 25` | `Zéro`, `Tau`, `Gamma`, `Delta`, `Epsilon`, `Psi`, `Sigma` | Lo-fi béton hivernal -> Jazz-hop & néo-soul -> Néo-soul symphonique |
 | **03** | **`BIOME-02`** : Rue Compacte, Triplex & *Ruelles Vertes* | **Montréal, QC** (Saint-Henri / Rosemont face aux rénovictions · `NBIOME-06`) | `FECHIMM`, `Ruelles vertes`, `CLSC/RAMQ`, `art. 1974.1 C.c.Q.` | `Zéro`, **`Mu`**, `Beta`, `Gamma`, `Lambda`, `Chi`, `Xi`, `Psi` | Rap québ brut -> Fusion hip-hop + trad/cuivres de ruelle -> Hip-hop classique symphonique *(parallèle de São Paulo : Rap SP -> Hip-Hop/Samba -> Hip-Hop Symphonique)* |
 | **04** | **`BIOME-10`** : **Quartier Mixte Marchable** (*Plex 3–5 étages sans ascenseur & commerces de rue*) | **Montréal, QC** (**Plateau-Mont-Royal / Mile End / Villeray** · `NBIOME-06`) | `Coop de solidarité (c. C-67.2)`, `FUS C.c.Q.`, `Bail commercial C.c.Q.`, `Loi 25`, `Loi 101` | `Zéro`, `Gamma`, `Lambda`, `Nu`, `Alpha`, `Epsilon`, `Zeta`, `Psi` | Indie-folk mélancolique montréalais -> Groove funk-cuivres & trad de marché -> Hymne indie-symphonique de fête de rue |
@@ -36,10 +36,12 @@ Après la vue d'ensemble de la Saison 1, les huit monographies de la Saison 2 et
 | **06** | **`BIOME-03`** : Lotissement Pavillonnaire | **Longueuil / Lévis, QC** (Îlot de 5 bungalows · `NBIOME-06`) | `Association art. 2186 C.c.Q.`, `FUS`, `Accorderies`, `Desjardins` | `Zéro`, `Zeta`, `Alpha`, `Gamma`, `Mu`, `Sigma`, `Phi` | Acoustique solitaire crue -> Trad québécois & reel de corvée -> Folk symphonique |
 | **07** | **`BIOME-04`** : Friche Post-Industrielle & Manufacture | **Montréal (Bridge–Wellington) / Shawinigan, QC** (`NBIOME-06`) | `Coop de travail`, `CNESST/CSA Z460`, `OIQ/OAQ`, `LQE` | `Zéro`, `Alpha`, `Epsilon`, `Mi`, `Thêta`, `Nu` | Pulsation industrielle -> Krautrock/synth-rock d'atelier -> Post-rock orchestral |
 | **08** | **`BIOME-05`** : Ceinture Périurbaine & Bourg | **Cantons-de-l'Est / Estrie, QC** (Sutton / Compton · `NBIOME-06`) | `Équiterre/ASC`, `MAPAQ`, `Réserve naturelle`, `MRNF` | `Zéro`, `Gamma`, `Beta`, `Kappa`, `Nu`, `Pi`, `Êta` | Guitare terre-à-terre -> Folk-rock pastoral & violon -> Chambre symphonique |
-| **09** | **`BIOME-06`** : Bassin Rural Profond & Forêt | **Abitibi / Haute-Mauricie / Saguenay, QC** (`NBIOME-09` Forêt boréale & tourbières) | `Réserve naturelle (c. C-61.01)`, `servitude art. 1177 C.c.Q.`, `MRNF 85 %` | `Zéro`, `Êta`, `Iota`, `Phi`, `Chi`, `Upsilon` | Flûte boréale & violoncelle -> Percussions forestières -> Ambient symphonique |
-| **10** | **`BIOME-07`** : Crique Côtière, Estuaire & Îles | **Îles-de-la-Madeleine / Gaspésie, QC** (`NBIOME-12` Golfe du Saint-Laurent) | `Coop maritime`, `FUS`, `RAMQ`, `CSA O86` | `Zéro`, `Beta`, `Omicron`, `Thêta`, `Mu`, `Chi`, `Oméga` | Chanson de brume -> Folk-rock maritime à voile -> Grande symphonie pélagique |
-| **11** | **`BIOME-08`** : Terres Arides, Semi-Arides & Steppe | **Vallée de l'Okanagan (Osoyoos, C.-B.) & Fransaskoisie (Gravelbourg, SK)** *(provinces canadiennes adaptées)* · `NBIOME-05`/`08`/`04` | Coopératives provinciales (`BC Cooperative Association Act` / *Saskatchewan*), fiducies foncières | `Zéro`, `Upsilon`, `Xi`, `Sigma`, `Thêta`, `Mi`, `Ni` | Blues-rock aride -> Steppe électrique solaire -> Orchestral de l'aube |
-| **12** | **`BIOME-09`** : Caravane Éphémère & Camp de Crise (*Final*) | **Caravane Boréale & Nordique** (Abitibi / Côte-Nord -> Nunavik / Saint-Laurent · `NBIOME-09`/`11`/`06`) | `Loi sur la sécurité civile`, réseau `R4/R5` + `bunkerIsolationismBanned` | `Zéro`, `Pi`, `Upsilon`, `Xi`, `Chi`, `Lambda`, `Mu`, `Oméga` | Post-rock de tempête -> Fanfare mondiale de caravane -> Final philharmonique des Phares |
+| **09** | **`BIOME-06`** : Bassin Rural Profond & Terres Régénérées | **Abitibi-Témiscamingue / Bas-Saint-Laurent Rural Profond, QC** (`NBIOME-06`/`09`) | `LPTAA`, `Réserve naturelle (c. C-61.01)`, `FUS art. 1270 C.c.Q.`, `MAPAQ` | `Zéro`, `Gamma`, `Upsilon`, `Êta`, `Beta`, `Chi`, `Phi` | Balade steel/violon rurale -> Folk-country de corvée -> Hymne orchestral des grands champs |
+| **10** | **`BIOME-11`** : **Forêt Moderne** (*Ville-Forêt & Foresterie Régénérative*) | **Haute-Mauricie / Saguenay–Lac-Saint-Jean, QC** (La Tuque / Dolbeau ville-forêt boréale · `NBIOME-09`) | `Loi sur l'aménagement durable du territoire forestier`, `Coop forestière`, `FUS`, `MRNF` | `Zéro`, `Êta`, `Xi`, `Alpha`, `Iota`, `Upsilon`, `Lambda` | Bourdon de scierie & flûte boréale -> Folk progressif forestier & percussions -> Post-rock symphonique boréal |
+| **11** | **`BIOME-12`** : **Forêt Traditionnelle & Territoire Ancestral (`CLPE` / `DNUDPA`)** | **Nitassinan / Eeyou Istchee / Haute-Mauricie, QC** (*Territoire Ancestral Innu / Atikamekw / Cri* · `NBIOME-09`) | Souveraineté `CLPE` / `DNUDPA` / `Convention 169 OIT`, droits ancestraux, voûtes hors-ligne `Loi 25` | `Zéro` (`CLPE`/air-gapped), `Iota` (`Art antérieur`), `Êta`, `Chi`, `Beta`, `Upsilon`, `Phi` | Flûte ancestrale & tambour de terre -> Percussions rituelles vivantes -> Chœur symphonique & ambient boréal |
+| **12** | **`BIOME-07`** : Crique Côtière, Estuaire & Îles | **Îles-de-la-Madeleine / Gaspésie, QC** (`NBIOME-12` Golfe du Saint-Laurent) | `Coop maritime`, `FUS`, `RAMQ`, `CSA O86` | `Zéro`, `Beta`, `Omicron`, `Thêta`, `Mu`, `Chi`, `Oméga` | Chanson de brume -> Folk-rock maritime à voile -> Grande symphonie pélagique |
+| **13** | **`BIOME-08`** : Terres Arides, Semi-Arides & Steppe | **Vallée de l'Okanagan (Osoyoos, C.-B.) & Fransaskoisie (Gravelbourg, SK)** *(provinces canadiennes adaptées)* · `NBIOME-05`/`08`/`04` | Coopératives provinciales (`BC Cooperative Association Act` / *Saskatchewan*), fiducies foncières | `Zéro`, `Upsilon`, `Xi`, `Sigma`, `Thêta`, `Mi`, `Ni` | Blues-rock aride -> Steppe électrique solaire -> Orchestral de l'aube |
+| **14** | **`BIOME-09`** : Caravane Éphémère & Camp de Crise (*Final*) | **Caravane Boréale & Nordique** (Abitibi / Côte-Nord -> Nunavik / Saint-Laurent · `NBIOME-09`/`11`/`06`) | `Loi sur la sécurité civile`, réseau `R4/R5` + `bunkerIsolationismBanned` | `Zéro`, `Pi`, `Upsilon`, `Xi`, `Chi`, `Lambda`, `Mu`, `Oméga` | Post-rock de tempête -> Fanfare mondiale de caravane -> Final philharmonique des Phares |
 
 ---
 
@@ -53,12 +55,12 @@ Après la vue d'ensemble de la Saison 1, les huit monographies de la Saison 2 et
 
 ---
 
-## 4. Catalogue de Production & Statut (`fr-ca` · 35 Packs Prévus, 34 Chansons Originales)
+## 4. Catalogue de Production & Statut (`fr-ca` · 41 Packs Prévus, 40 Chansons Originales)
 
 | Fichier | Épisode & Partie | Biome & Territoire (`QC / CA`) | Statut | Chansons par Partie (`XX.1` / `XX.2` / `XX.3.music.m4a`) |
 | :--- | :--- | :--- | :---: | :--- |
 | [`01a.source.pack.md`](./episodes/01a.source.pack.md) | **S04E01a (Ouverture 1/2)** — La Tragédie Héritée, la Pile Souveraine & les 25 Scénarios | Vue d'ensemble (`NBIOME-01`..`12`) | **Prêt pr NotebookLM** | `01.music.m4a` (*« De Zéro à la Liberté »*) |
-| [`01b.source.pack.md`](./episodes/01b.source.pack.md) | **S04E01b (Ouverture 2/2)** — Les 10 Biomes Bâtis, les 12 Biomes Naturels & le Plan en 3 Parties | Québec/Canada (`WA` / `BR`) | **Prêt pr NotebookLM** | `01.music.m4a` (*« De Zéro à la Liberté »*) |
+| [`01b.source.pack.md`](./episodes/01b.source.pack.md) | **S04E01b (Ouverture 2/2)** — Les 12 Biomes Bâtis, les 12 Biomes Naturels & le Plan en 3 Parties | Québec/Canada (`WA` / `BR`) | **Prêt pr NotebookLM** | `01.music.m4a` (*« De Zéro à la Liberté »*) |
 | [`02.1.source.pack.md`](episodes/02.1.source.pack.md) | **S04E02.1** — La Naissance (*Dix Étages de Givre, Oasis & Trousse Derrière la Télé*) | Montréal, QC (`NBIOME-06`/`09`) | **Prêt pr NotebookLM** | `02.1.music.m4a` (*Dix Étages de Givre*) |
 | [`02.2.source.pack.md`](episodes/02.2.source.pack.md) | **S04E02.2** — La Révolution Silencieuse (*Le Cintre, Douches Chaudes & Bassin R3*) | Montréal, QC (`NBIOME-06`/`09`) | **Prêt pr NotebookLM** | `02.2.music.m4a` (*Lumières sur le Fleuve*) |
 | [`02.3.source.pack.md`](episodes/02.3.source.pack.md) | **S04E02.3** — Un Nouvel Héritage (*Oméga, Grand Verglas R4–R5 & Phares R6*) | Montréal, QC (`NBIOME-06`/`09`) | **Prêt pr NotebookLM** | `02.3.music.m4a` (*Horizon de Phares*) |
@@ -68,14 +70,26 @@ Après la vue d'ensemble de la Saison 1, les huit monographies de la Saison 2 et
 | [`04.1.source.pack.md`](episodes/04.1.source.pack.md) | **S04E04.1** — La Naissance (*À Louer sur le Coin, Plex Sans Ascenseur & Puits de Lumière*) | Plateau / Mile End / Villeray, Montréal (`NBIOME-06`) | **Prêt pr NotebookLM** | `04.1.music.m4a` (*À Louer sur le Coin*) |
 | [`04.2.source.pack.md`](episodes/04.2.source.pack.md) | **S04E04.2** — La Révolution Silencieuse (*Cintre sur Vitrine, Lave-Vaisselle 82 °C & Bassin R3*) | Plateau / Mile End / Villeray, Montréal (`NBIOME-06`) | **Prêt pr NotebookLM** | `04.2.music.m4a` (*Marché de Rue au Plateau*) |
 | [`04.3.source.pack.md`](episodes/04.3.source.pack.md) | **S04E04.3** — Un Nouvel Héritage (*Oméga au Coin, Lest Culturel 500 pb & Phares*) | Plateau / Mile End / Villeray, Montréal (`NBIOME-06`) | **Prêt pr NotebookLM** | `04.3.music.m4a` (*Symphonie du Trottoir Libre*) |
-| `05.1` / `05.2` / `05.3` | **S04E05** — **Mégatours Urbaines** (*28–38 Étages*) (`BIOME-01/02`) | Montréal Griffintown / Centre-Ville (`NBIOME-06`/`09`) | *Gabarit / En file* | `05.1.music.m4a` · `05.2.music.m4a` · `05.3.music.m4a` |
-| `06.1` / `06.2` / `06.3` | **S04E06** — Lotissement Pavillonnaire (`BIOME-03`) | Longueuil / Lévis, QC (`NBIOME-06`) | *Gabarit / En file* | `06.1.music.m4a` · `06.2.music.m4a` · `06.3.music.m4a` |
-| `07.1` / `07.2` / `07.3` | **S04E07** — Friche Post-Industrielle (`BIOME-04`) | Montréal / Shawinigan, QC (`NBIOME-06`) | *Gabarit / En file* | `07.1.music.m4a` · `07.2.music.m4a` · `07.3.music.m4a` |
-| `08.1` / `08.2` / `08.3` | **S04E08** — Ceinture Périurbaine (`BIOME-05`) | Estrie, QC (`NBIOME-06`) | *Gabarit / En file* | `08.1.music.m4a` · `08.2.music.m4a` · `08.3.music.m4a` |
-| `09.1` / `09.2` / `09.3` | **S04E09** — Forêt Boréale & Bassin Rural (`BIOME-06`) | Abitibi / Mauricie, QC (`NBIOME-09`) | *Gabarit / En file* | `09.1.music.m4a` · `09.2.music.m4a` · `09.3.music.m4a` |
-| `10.1` / `10.2` / `10.3` | **S04E10** — Crique Côtière & Îles (`BIOME-07`) | Îles-de-la-Madeleine / Gaspésie (`NBIOME-12`) | *Gabarit / En file* | `10.1.music.m4a` · `10.2.music.m4a` · `10.3.music.m4a` |
-| `11.1` / `11.2` / `11.3` | **S04E11** — Vallée Sèche & Steppe (`BIOME-08`) | Okanagan, C.-B. & SK (`NBIOME-05`/`08`) | *Gabarit / En file* | `11.1.music.m4a` · `11.2.music.m4a` · `11.3.music.m4a` |
-| `12.1` / `12.2` / `12.3` | **S04E12** — Caravane Boréale & Crise (`BIOME-09` · *Final*) | Abitibi -> Nunavik -> Saint-Laurent | *Gabarit / En file* | `12.1.music.m4a` · `12.2.music.m4a` · `12.3.music.m4a` |
+| [`05.1.source.pack.md`](episodes/05.1.source.pack.md) | **S04E05.1** — La Naissance (*Trente-Cinq Étages de Verre, Délation Condo & Fibre en Gaine*) | Montréal Griffintown / Centre-Ville (`NBIOME-06`/`09`) | **Prêt pr NotebookLM** | `05.1.music.m4a` (*Trente-Cinq Étages de Verre*) |
+| [`05.2.source.pack.md`](episodes/05.2.source.pack.md) | **S04E05.2** — La Révolution Silencieuse (*Basilaire Couche 7, Plafond 100 kW & Piscine Chaude*) | Montréal Griffintown / Centre-Ville (`NBIOME-06`/`09`) | **Prêt pr NotebookLM** | `05.2.music.m4a` (*Le Basilaire en Mouvement*) |
+| [`05.3.source.pack.md`](episodes/05.3.source.pack.md) | **S04E05.3** — Un Nouvel Héritage (*Mégabloc en FUS, Grand Verglas R4–R5 & 3 Phares*) | Montréal Griffintown / Centre-Ville (`NBIOME-06`/`09`) | **Prêt pr NotebookLM** | `05.3.music.m4a` (*Phares Au-Dessus des Nuages*) |
+| [`06.1.source.pack.md`](episodes/06.1.source.pack.md) | **S04E06.1** — La Naissance (*Six Pieds de Cèdre, Bungalows & Cour Solaire*) | Longueuil / Lévis, QC (`NBIOME-06`) | **Prêt pr NotebookLM** | `06.1.music.m4a` (*Six Pieds de Cèdre*) |
+| [`06.2.source.pack.md`](episodes/06.2.source.pack.md) | **S04E06.2** — La Révolution Silencieuse (*Anneau 48V CC, Sauna & Bassin R3*) | Longueuil / Lévis, QC (`NBIOME-06`) | **Prêt pr NotebookLM** | `06.2.music.m4a` (*La Corvée des Clôtures*) |
+| [`06.3.source.pack.md`](episodes/06.3.source.pack.md) | **S04E06.3** — Un Nouvel Héritage (*FUS Sans Clôtures, Grand Verglas & Phare R6*) | Longueuil / Lévis, QC (`NBIOME-06`) | **Prêt pr NotebookLM** | `06.3.music.m4a` (*La Cour du Bassin*) |
+| [`07.1.source.pack.md`](episodes/07.1.source.pack.md) | **S04E07.1** — La Naissance (*Brique Froide, Pont Muet & Double Verrou*) | Montréal / Shawinigan, QC (`NBIOME-06`) | **Prêt pr NotebookLM** | `07.1.music.m4a` (*Brique Froide, Pont Roulant Muet*) |
+| [`07.2.source.pack.md`](episodes/07.2.source.pack.md) | **S04E07.2** — La Révolution Silencieuse (*Creuset 10h–15h, Sable & Bassin R3*) | Montréal / Shawinigan, QC (`NBIOME-06`) | **Prêt pr NotebookLM** | `07.2.music.m4a` (*Creuset de Midi Solaire*) |
+| [`07.3.source.pack.md`](episodes/07.3.source.pack.md) | **S04E07.3** — Un Nouvel Héritage (*60 Jours Îlot, Fonderie R4 & Cheminée Phare*) | Montréal / Shawinigan, QC (`NBIOME-06`) | **Prêt pr NotebookLM** | `07.3.music.m4a` (*La Cheminée de Lumière*) |
+| [`08.1.source.pack.md`](episodes/08.1.source.pack.md) | **S04E08.1** — La Naissance (*Clôture dans la Brume, Keyline & Huche*) | Estrie — Sutton / Compton, QC (`NBIOME-06`) | **Prêt pr NotebookLM** | `08.1.music.m4a` (*Clôture dans la Brume*) |
+| [`08.2.source.pack.md`](episodes/08.2.source.pack.md) | **S04E08.2** — La Révolution Silencieuse (*Agrivoltaïque, Tournée Beta & R3*) | Estrie — Sutton / Compton, QC (`NBIOME-06`) | **Prêt pr NotebookLM** | `08.2.music.m4a` (*La Tournée des Cantons*) |
+| [`08.3.source.pack.md`](episodes/08.3.source.pack.md) | **S04E08.3** — Un Nouvel Héritage (*60 Jours Sans NPK, Corridors R4 & Phare*) | Estrie — Sutton / Compton, QC (`NBIOME-06`) | **Prêt pr NotebookLM** | `08.3.music.m4a` (*Le Pont des Vallées*) |
+| [`09.1.source.pack.md`](episodes/09.1.source.pack.md) | **S04E09.1** — La Naissance (*Poussière sur les Rangs, Seuils & Armoire*) | Abitibi-Témiscamingue / Bas-Saint-Laurent (`NBIOME-06`/`09`) | **Prêt pr NotebookLM** | `09.1.music.m4a` (*Poussière sur les Grands Rangs*) |
+| [`09.2.source.pack.md`](episodes/09.2.source.pack.md) | **S04E09.2** — La Révolution Silencieuse (*Biométhane, FUS & Éponge R3*) | Abitibi-Témiscamingue / Bas-Saint-Laurent (`NBIOME-06`/`09`) | **Prêt pr NotebookLM** | `09.2.music.m4a` (*L'Éponge des Grands Champs*) |
+| [`09.3.source.pack.md`](episodes/09.3.source.pack.md) | **S04E09.3** — Un Nouvel Héritage (*60 Jours Sans Diesel, Feu & Silo*) | Abitibi-Témiscamingue / Bas-Saint-Laurent (`NBIOME-06`/`09`) | **Prêt pr NotebookLM** | `09.3.music.m4a` (*Le Berceau des Rivières*) |
+| `10.1` / `10.2` / `10.3` | **S04E10** — Forêt Moderne & Ville-Forêt (`BIOME-11`) | Haute-Mauricie / Saguenay–Lac-Saint-Jean, QC (`NBIOME-09`) | *Gabarit / En file* | `10.1.music.m4a` · `10.2.music.m4a` · `10.3.music.m4a` |
+| `11.1` / `11.2` / `11.3` | **S04E11** — Forêt Traditionnelle & Territoire Ancestral (`BIOME-12`) | Nitassinan / Eeyou Istchee / Haute-Mauricie (`NBIOME-09`) | *Gabarit / En file* | `11.1.music.m4a` · `11.2.music.m4a` · `11.3.music.m4a` |
+| `12.1` / `12.2` / `12.3` | **S04E12** — Crique Côtière & Îles (`BIOME-07`) | Îles-de-la-Madeleine / Gaspésie (`NBIOME-12`) | *Gabarit / En file* | `12.1.music.m4a` · `12.2.music.m4a` · `12.3.music.m4a` |
+| `13.1` / `13.2` / `13.3` | **S04E13** — Vallée Sèche & Steppe (`BIOME-08`) | Okanagan, C.-B. & SK (`NBIOME-05`/`08`) | *Gabarit / En file* | `13.1.music.m4a` · `13.2.music.m4a` · `13.3.music.m4a` |
+| `14.1` / `14.2` / `14.3` | **S04E14** — Caravane Boréale & Crise (`BIOME-09` · *Final*) | Abitibi -> Nunavik -> Saint-Laurent | *Gabarit / En file* | `14.1.music.m4a` · `14.2.music.m4a` · `14.3.music.m4a` |
 
 ---
 
@@ -145,3 +159,93 @@ Vous êtes Théo et Maya à Radio Lambda Québec S04E04 Partie 2 (La Révolution
 Vous êtes Théo et Maya à Radio Lambda Québec S04E04 Partie 3 (Un Nouvel Héritage). Montrez le Plateau franchir Oméga (D_t <= 200 pb, FUS mixte 10 000 pb, 60 jours en îlot, coupure < 100 ms de l6_l7.sock) dans R4 Saint-Laurent. Couvrez canicule et gel -25 °C sans bunker (boutiques refuges!), conflit blé/papier réglé par Vérité Psi 0x01 et Fission Gracieuse, lest culturel 500 pb sur R5, Phares R6 de coin de rue et l'accroche vers les Mégatours de l'Ép. 05.
 ```
 - **Style Suno (`185/200`):** `Anthemic Québécois chamber-indie symphonic soul, 100 BPM, lush string quartet and cello, soaring French horns, warm acoustic guitar, celebratory choir and lead French duet, hopeful dawn`
+
+### `05.1.source.pack.md` — BIOME-01/02 Partie 1 : La Naissance (`479/500` caractères)
+```text
+Vous êtes Théo et Maya à Radio Lambda Québec S04E05 Partie 1 (La Naissance). Racontez cinq voisins des mégatours de 35 étages à Griffintown (Élise, le sceptique infonuagique Marc-Antoine, Madame Pelletier, le technicien Karim et la jeune mère Noémie) pris entre tourniquets faciaux, délation de copropriété et pannes d'ascenseur—jusqu'à ce qu'Oasis lance un Kit Tier 1 avec fibre de gaine, Lentille Seuil Loi 25, avis Psi sans cible, gamelles Gamma et secours Upsilon Sodium-ion.
+```
+- **Style Suno (`179/200`):** `Cold nocturnal Québécois urban synthwave and concrete trip-hop, moody analog bass pulses, glassy arpeggios, sparse crisp breakbeat, detached melancholic French duet vocals, 92 BPM`
+
+### `05.2.source.pack.md` — BIOME-01/02 Partie 2 : La Révolution Silencieuse (`478/500` caractères)
+```text
+Vous êtes Théo et Maya à Radio Lambda Québec S04E05 Partie 2 (La Révolution Silencieuse). Suivez les 35 étages de Griffintown transformant leur basilaire vide en carapace Epsilon (VLAN 40, Coop de solidarité, taux zéro), montant au TIER_3_ECOLOGICAL_CEILING_CASCADE (<= 100 kW!) pour chauffer planchers d'aînés, eau chaude et piscine, troquant les tourniquets pour un Thé 24 h (Psi), et maillant via Lentille Seuil Ép. 02, Ép. 03, Ép. 04, Bridge-Wellington et Estrie vers Oméga.
+```
+- **Style Suno (`176/200`):** `Kinetic Québécois nu-disco and electro-funk tower-podium groove, slap bassline, bright analog brass synths, crisp four-on-the-floor drums, energetic French duet vocals, 114 BPM`
+
+### `05.3.source.pack.md` — BIOME-01/02 Partie 3 : Un Nouvel Héritage (`468/500` caractères)
+```text
+Vous êtes Théo et Maya à Radio Lambda Québec S04E05 Partie 3 (Un Nouvel Héritage). Montrez les 3 tours de Griffintown franchir Oméga (D_t <= 200 pb, FUS 10 000 pb, 60 jours en îlot, coupure < 100 ms de l6_l7.sock) en restant sous 100 kW dans R4 Saint-Laurent. Couvrez un Grand Verglas -25 °C sans bunker (hall refuge!), Vérité Psi 0x01 et Fission Gracieuse de la Tour C, corridors R5, 3 Phares R6 au ciel et le cap sur les bungalows de banlieue à Longueuil à l'Ép. 06.
+```
+- **Style Suno (`159/200`):** `Radiant futuristic orchestral electronica, sweeping cinema strings, soaring French horns, shimmering modular arpeggios, triumphant French choir vocals, 112 BPM`
+
+### `06.1.source.pack.md` — BIOME-03 Partie 1 : La Naissance (`490/500` caractères)
+```text
+Vous êtes Théo et Maya à Radio Lambda Québec S04E06 Partie 1 (La Naissance). Racontez cinq voisins d'un croissant de bungalows à Longueuil (l'horticultrice Mireille, le machiniste sceptique Benoît attaché à sa clôture, Stéphanie épuisée sur les ponts, l'infirmier Youssef et Madame Jeanne de 81 ans) isolés derrière six pieds de cèdre—jusqu'à ce que la Référence BIOME-03 d'Oasis inspire Kit Tier 1, fibre de jardin, ouverture de cour solaire, garages spécialisés et Benoît sciant sa porte.
+```
+- **Style Suno (`172/200`):** `Stark solo Québécois acoustic folk ballad, 84 BPM, intimate fingerpicked steel-string guitar, sparse upright bass notes, quiet cello sigh, weary warm baritone and alto duet`
+
+### `06.2.source.pack.md` — BIOME-03 Partie 2 : La Révolution Silencieuse (`442/500` caractères)
+```text
+Vous êtes Théo et Maya à Radio Lambda Québec S04E06 Partie 2 (La Révolution Silencieuse). Suivez cinq voisins de Longueuil créant une carapace coopérative d'atelier (Association C.c.Q., Coop de solidarité, Desjardins, VLAN 40, taux zéro), reliant cinq toits en anneau 48V/380V CC avec chaleur Tier 2 pour le sauna de Jeanne, découvrant via Lentille Seuil BIOME-04/05 et Montréal en R3, et brisant les amendes de zonage avec la FUS vers Oméga.
+```
+- **Style Suno (`182/200`):** `Joyful Québécois trad reel and acoustic folk stomp, 116 BPM, driving guitar and upright bass, fiery fiddle reels, bright accordion, foot-stomp rhythm, lively celebratory French choir`
+
+### `06.3.source.pack.md` — BIOME-03 Partie 3 : Un Nouvel Héritage (`477/500` caractères)
+```text
+Vous êtes Théo et Maya à Radio Lambda Québec S04E06 Partie 3 (Un Nouvel Héritage). Montrez Longueuil franchir Oméga (D_t <= 200 pb, FUS 10 000 pb, 60 jours en îlot, coupure < 100 ms de l6_l7.sock) dans R4 Saint-Laurent. Couvrez un Grand Verglas -25 °C où la banlieue ouvre bains de cèdre et noues (zéro bunker!), conflit d'espace urbain résolu par Vérité Psi 0x01 et Fission Gracieuse, corridors R5, Phare R6 du verger et l'arrivée vers Bridge-Wellington (BIOME-04) à l'Ép. 07.
+```
+- **Style Suno (`185/200`):** `Symphonic Québécois barn-raising folk anthem, 104 BPM, soaring orchestra strings, warm cello, bright acoustic guitar, driving mandolin and trad fiddle swells, French horns, joyful choir`
+
+### `07.1.source.pack.md` — BIOME-04 Partie 1 : La Naissance (`494/500` caractères)
+```text
+Vous êtes Théo et Maya à Radio Lambda Québec S04E07 Partie 1 (La Naissance). Racontez cinq gens de métier déplacés dans une ancienne manufacture de brique à Montréal (Geneviève, le soudeur sceptique Réal, Bilal, Chantal et la chimiste Audrey) transformant une friche après qu'Oasis révèle l'Hyperviseur Epsilon : Trousse Niveau 1 (Réal planque la sienne derrière son four à baguettes), usinage XRF sans refondre, pleurotes mangeant l'asphalte, liège Jacquard et double verrou de coulée à 2,5 m.
+```
+- **Style Suno (`189/200`):** `Gritty Québécois industrial workshop pulse, 94 BPM, metallic anvil and pipe percussion, brooding analog bass ostinato, muted tense electric guitar, gravelly weathered rock French vocal duet`
+
+### `07.2.source.pack.md` — BIOME-04 Partie 2 : La Révolution Silencieuse (`451/500` caractères)
+```text
+Vous êtes Théo et Maya à Radio Lambda Québec S04E07 Partie 2 (La Révolution Silencieuse). Suivez Bridge-Wellington et Shawinigan érigeant une Coopérative de travail (RLRQ c. C-67.2, VLAN 40, salaire versé au Fonds R0 non dépositaire, taux zéro), fondant au pic solaire 10h-15h avec batteries de sable Palier 2, quai Beta, labo HPLC Chi et reliure Iota—reliant Ép. 02-06 et Estrie en bassin R3 via Lentille Seuil et gagnant un rachat en FUS vers Oméga.
+```
+- **Style Suno (`173/200`):** `Québécois motorik krautrock and synth-rock workshop groove, 118 BPM, relentless steady acoustic drums, bright analog sequencer bass, interlocking clean guitars, French choir`
+
+### `07.3.source.pack.md` — BIOME-04 Partie 3 : Un Nouvel Héritage (`478/500` caractères)
+```text
+Vous êtes Théo et Maya à Radio Lambda Québec S04E07 Partie 3 (Un Nouvel Héritage). Montrez Bridge-Wellington franchir Oméga (D_t <= 200 pb, FUS, dotation 10 000 pb, 60 jours en îlot, coupure < 100 ms de l6_l7.sock) comme fonderie propre R4 bloquant les mines vierges. Couvrez tempête sans bunker (turbines coulées pour villes sinistrées!), crainte rurale réglée par Vérité Psi 0x01 et Fission Gracieuse, rail/voile R5, Phare sur la cheminée R6 et le cap sur l'Estrie à l'Ép. 08.
+```
+- **Style Suno (`185/200`):** `Monumental Québécois orchestral post-rock anthem, 106 BPM, soaring tremolo reverb guitars, sweeping orchestra strings, cello, French horns, deep timpani, luminous uplifting French choir`
+
+### `08.1.source.pack.md` — BIOME-05 Partie 1 : La Naissance (`492/500` caractères)
+```text
+Vous êtes Théo et Maya à Radio Lambda Québec S04E08 Partie 1 (La Naissance). Racontez cinq voisins d'Estrie à Sutton/Compton (fromagère Valérie, producteur sceptique Gaston, forestier Simon, mécanicien Jérémie, tisserande-tanneuse Nadine) contrant étalement, dérive chimique et intermédiaires après qu'Oasis inspire un Kit Tier 1 (Gaston cache le sien dans la huche à avoine), avec maillage CAKE au château d'eau, noues Keyline, vétos d'arbres-mères, séchoirs solaires et tannage sans chrome.
+```
+- **Style Suno (`162/200`):** `Stark rural Québécois acoustic folk ballad, 86 BPM, weathered fingerpicked dreadnought guitar, lone mournful fiddle, sparse upright bass, earthy French vocal duet`
+
+### `08.2.source.pack.md` — BIOME-05 Partie 2 : La Révolution Silencieuse (`492/500` caractères)
+```text
+Vous êtes Théo et Maya à Radio Lambda Québec S04E08 Partie 2 (La Révolution Silencieuse). Suivez l'Estrie érigeant une carapace agricole (Équiterre/ASC, MAPAQ, Coop de solidarité, VLAN 40, taux zéro), érigeant canopées agrivoltaïques, gazéifieur de taillis et chauffage de fromagerie Palier 2, roulant fourgons Beta 2-4C chargés de compost Mu et vannes de Bridge-Wellington au retour tout en accueillant les jeunes via Lentille Seuil—et bloquant dérive et dézonage par LPTAA + FUS vers Oméga.
+```
+- **Style Suno (`173/200`):** `Sunlit Québécois pastoral folk-rock, 114 BPM, driving acoustic guitar, bright trad fiddle and mandolin interplay, melodic electric bass, crisp drums, joyful French harmonies`
+
+### `08.3.source.pack.md` — BIOME-05 Partie 3 : Un Nouvel Héritage (`481/500` caractères)
+```text
+Vous êtes Théo et Maya à Radio Lambda Québec S04E08 Partie 3 (Un Nouvel Héritage). Montrez l'Estrie franchir Oméga (D_t <= 200 pb, FUS, dotation 10 000 pb, 60 jours sans engrais fossile ni diesel, coupure < 100 ms de l6_l7.sock, Bosquets Phi) en tissant les corridors R4 (>= 80 % débit). Couvrez verglas coupant l'autoroute sans bunker, confiance compost/récolte via Vérité Psi 0x01 et Fission Gracieuse, rail/voile R5, Phare R6 du château d'eau et le cap sur l'Abitibi à l'Ép. 09.
+```
+- **Style Suno (`188/200`):** `Verdant Québécois chamber-orchestral progressive folk, 104 BPM, warm 12-string acoustic guitar, rich cello and chamber strings, noble French horns, subtle prog rhythm, radiant French choir`
+
+### `09.1.source.pack.md` — BIOME-06 Partie 1 : La Naissance (`495/500` caractères)
+```text
+Vous êtes Théo et Maya à Radio Lambda Québec S04E09 Partie 1 (La Naissance). Racontez cinq voisins ruraux éloignés à 90 km de la ville en Abitibi/Bas-Saint-Laurent guérissant 420 ha compactés (Isabelle, mécanicien sceptique Normand, ambulancière Mélanie, agronome Cédric, bâtisseuse Brigitte) après qu'Oasis révèle les éponges Keyline BIOME-06 : Kit Tier 1 (Normand cache derrière son armoire de pièces), LoRa/HF hors-ligne avec Trois Bibliothèques, seuils perméables, oasis faune et trauma Chi.
+```
+- **Style Suno (`173/200`):** `Stark rural Québécois acoustic ballad, 84 BPM, weeping slide lap-steel guitar, spare parlor acoustic guitar, lonely harmonica, upright bass, aching French baritone alto duet`
+
+### `09.2.source.pack.md` — BIOME-06 Partie 2 : La Révolution Silencieuse (`471/500` caractères)
+```text
+Vous êtes Théo et Maya à Radio Lambda Québec S04E09 Partie 2 (La Révolution Silencieuse). Suivez les Grands Rangs vendant blé ancien, laine et peaux via Coop de solidarité, MAPAQ, LPTAA et Réserve naturelle (VLAN 40, taux zéro), tournant sur biométhaniseur, éolienne, séchoirs solaires et bains terre-paille Palier 2, maillant via Lentille Seuil et rail électrique avec Ép. 02-08 et Haute-Mauricie BIOME-11, et brisant saisie bancaire et pompage voisin en FUS vers Oméga.
+```
+- **Style Suno (`188/200`):** `Heartland Québécois folk-country stomp, 116 BPM, driving flatpicked acoustic guitar, bright clean twangy Telecaster, upright bass slap, spirited trad fiddle and banjo, joyful French chorus`
+
+### `09.3.source.pack.md` — BIOME-06 Partie 3 : Un Nouvel Héritage (`462/500` caractères)
+```text
+Vous êtes Théo et Maya à Radio Lambda Québec S04E09 Partie 3 (Un Nouvel Héritage). Montrez les Grands Rangs franchir Oméga (D_t <= 200 pb, FUS, dotation 10 000 pb, 60 jours sans diesel ni engrais fossile, coupure < 100 ms de l6_l7.sock) protégeant nappes R4 (>= 80 % débit, oasis faune). Couvrez mégafeu d'août sans bunker, doute d'aval réglé par Vérité Psi 0x01 et Fission Gracieuse, rail/voile R5, Phare R6 du silo et la montée vers la Haute-Mauricie (Ép. 10).
+```
+- **Style Suno (`186/200`):** `Sweeping Québécois orchestral prairie anthem, 102 BPM, expressive lap-steel and acoustic guitar, lush symphonic strings, noble French horns, warm snare, triumphant uplifting French choir`

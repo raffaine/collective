@@ -5,14 +5,14 @@
 * **Título da Série (PT-BR · Brasil):** *Rádio Lambda Brasil: 4ª Temporada — Do Zero à Liberdade (As Crônicas dos Biomas Vivos)*
 * **Titre de la Série (FR-CA · Québec & Canada):** *Radio Lambda Québec : Saison 4 — De Zéro à la Liberté (Les Chroniques des Biomes Vivants)*
 * **Hosts:** **Theo & Maya** (`EN` / `PT-BR`) · **Théo & Maya** (`FR-CA`)
-* **Companion Soundtrack Album (34 Original Songs per Language — 1 Track Opening Every Part):**
-  * **EN:** *From Zero to Freedom: The 34-Track Living Biome Symphony* (`01.music.m4a` + `02.1.music.m4a`–`12.3.music.m4a`)
-  * **PT-BR:** *Do Zero à Liberdade: A Sinfonia dos Biomas Vivos (34 Canções Originais)* (`01.music.m4a` + `02.1.music.m4a`–`12.3.music.m4a`)
-  * **FR-CA:** *De Zéro à la Liberté : La Symphonie des Biomes Vivants (34 Chansons Originales)* (`01.music.m4a` + `02.1.music.m4a`–`12.3.music.m4a`)
-* **Production Priority Queue:** `English (EN-US)` -> `Português (PT-BR)` -> `Français (FR-CA)` *(all Season 4 Bibles, template, and Episode 01–03 packs authored in parallel across all three territories)*
+* **Companion Soundtrack Album (40 Original Songs per Language — 1 Track Opening Every Part):**
+  * **EN:** *From Zero to Freedom: The 40-Track Living Biome Symphony* (`01.music.m4a` + `02.1.music.m4a`–`14.3.music.m4a`)
+  * **PT-BR:** *Do Zero à Liberdade: A Sinfonia dos Biomas Vivos (40 Canções Originais)* (`01.music.m4a` + `02.1.music.m4a`–`14.3.music.m4a`)
+  * **FR-CA:** *De Zéro à la Liberté : La Symphonie des Biomes Vivants (40 Chansons Originales)* (`01.music.m4a` + `02.1.music.m4a`–`14.3.music.m4a`)
+* **Production Priority Queue:** `English (EN-US)` -> `Português (PT-BR)` -> `Français (FR-CA)` *(all Season 4 Bibles, template, and Episode packs authored in parallel across all three territories)*
 * **Canonical Repo Anchors:**
   * [`doc/book_collective/chapters/00_preface.tex`](../../book_collective/chapters/00_preface.tex) (*Preface: The Physics of Exhaustion*) & [`01_anatomy_of_a_node.tex`](../../book_collective/chapters/01_anatomy_of_a_node.tex) (*Chapter 1: The Anatomy of a Node / The Historical Rupture*)
-  * [`docs/SCENARIO_BIOMES.md`](../../../docs/SCENARIO_BIOMES.md) (`BIOME-01`..`BIOME-10`) & [`docs/HORIZONS_NATURAL_BIOMES.md`](../../../docs/HORIZONS_NATURAL_BIOMES.md) (`NBIOME-01`..`NBIOME-12`)
+  * [`docs/SCENARIO_BIOMES.md`](../../../docs/SCENARIO_BIOMES.md) (`BIOME-01`..`BIOME-12`) & [`docs/HORIZONS_NATURAL_BIOMES.md`](../../../docs/HORIZONS_NATURAL_BIOMES.md) (`NBIOME-01`..`NBIOME-12`)
   * [`docs/scenarios/zero_software/README.md`](../../../docs/scenarios/zero_software/README.md) (`CollectiveSeedKitMontageV50` & *The Threshold Lens* `/l6/zero/home`)
   * [`locales/pt-br/REGIONALIZATION_BIBLE.md`](../../../locales/pt-br/REGIONALIZATION_BIBLE.md) & [`locales/fr-ca/REGIONALIZATION_BIBLE.md`](../../../locales/fr-ca/REGIONALIZATION_BIBLE.md)
 
@@ -22,7 +22,7 @@
 
 Where **Season 1** sketched the 7-layer blueprint, **Season 2** walked through all eight engineering monographs, and **Season 3** stepped inside all 25 scenarios one scenario at a time, **Season 4** raises the curtain to **epic, biome-scale living chronicles: *From Zero to Freedom***.
 
-Each of our **10 Built Biomes (`BIOME-01`..`10`)**—which are *not* natural biomes alone, but **human socio-spatial habitats** nested orthogonally inside one or more of the **12 Planetary Natural Biomes (`NBIOME-01`..`12`)**—receives a parallel narrative across **three real-world territories**:
+Each of our **12 Built Biomes (`BIOME-01`..`12`)**—which are *not* natural biomes alone, but **human socio-spatial habitats** nested orthogonally inside one or more of the **12 Planetary Natural Biomes (`NBIOME-01`..`12`)**—receives a parallel narrative across **three real-world territories**:
 1. **United States (Washington State / Cascadia)** (`en-us`)
 2. **Brasil** (`pt-br`)
 3. **Québec** *(or another Canadian province where ecologically more fitting, such as British Columbia's Okanagan Valley / Prairies for `BIOME-08`)* (`fr-ca`)
@@ -32,11 +32,11 @@ Each of our **10 Built Biomes (`BIOME-01`..`10`)**—which are *not* natural bio
 * **Portuguese (`01a` + `01b`) & French (`01a` + `01b`):** Split cleanly into two `~18–25 min` `Default` parts so NotebookLM never rushes a single concept:
   1. **The Legacy Tragedy:** Drawn directly from the **Preface (*The Physics of Exhaustion*)** and **Chapter 1 (*The Historical Rupture*)** of *The Sovereign Stack* main volume—thermodynamic exhaustion, Byung-Chul Han's achievement burnout, Mark Fisher's *Capitalist Realism*, Marx's *metabolic rift*, Shoshana Zuboff's behavioral surplus, the three historical traps of 20th-century revolution (the vanguard Leviathan, Gosplan's cybernetic bottleneck vs. Ashby's Law & Beer's VSM, and Tolkien's One Ring vs. the Hobbits of the Shire), and Landauer/Fuller's parallel construction via the medieval centering arch (*le cintre*).
   2. **The Sovereign Stack & Fast Tour of the 25 Scenarios:** How Layers 1–7 (`L1a/1b` through `L7` Carapace), 64-bit fixed-point SI metrology, privacy-by-non-existence (`R0_INTERIOR_DARK`), *The Threshold Lens*, and the `CollectiveSeedKitMontageV50` turn theory into livable infrastructure across **all 25 Scenarios (`Zero` through `Omega`, Waves A–G)**.
-  3. **The 10 Built Biomes & Their Supporting Natural Biomes:** Introducing `BIOME-01`..`10`, `NBIOME-01`..`12`, why a warehouse, walkable street, or apartment tower operates differently in Puget Sound (`NBIOME-07`), the Mata Atlântica (`NBIOME-01`), or the St. Lawrence boreal edge (`NBIOME-06`/`09`), and why no single biome emancipates in isolation.
+  3. **The 12 Built Biomes & Their Supporting Natural Biomes:** Introducing `BIOME-01`..`12`, `NBIOME-01`..`12`, why a warehouse, walkable street, deep rural ranch, regenerative forest town, or ancestral forest territory operates differently in Puget Sound (`NBIOME-07`), the Mata Atlântica (`NBIOME-01`), or the St. Lawrence boreal edge (`NBIOME-06`/`09`), and why no single biome emancipates in isolation.
   4. **The Season 4 Three-Part Plan:** Previewing the *Birth -> Quiet Revolution -> New Legacy* arc from 5 friends with a Seed Kit to `R5` continental boundaries and `R6` Planetary Lighthouses.
 
-### 1.2. The Three-Part Epic Lineage Engine (Episodes 02–12, Per Biome)
-Starting with **Episode 02 (`BIOME-01`)** through **Episode 12 (`BIOME-09`)**, every biome episode is recorded as **three separate, warm, story-driven NotebookLM episodes (`XX.1`, `XX.2`, `XX.3`, `~18–25 min` each)**—with **each part opening with its own bespoke theme song (`XX.1.music.m4a`, `XX.2.music.m4a`, `XX.3.music.m4a`)** following a **3-Movement Musical Progression**: *Movement I (Raw Legacy Roots & Defiant Spark)* -> *Movement II (Vibrant Street/Craft Cultural Fusion)* -> *Movement III (Symphonic Elevation of the Old & New)*:
+### 1.2. The Three-Part Epic Lineage Engine (Episodes 02–14, Per Biome)
+Starting with **Episode 02 (`BIOME-01`)** through **Episode 14 (`BIOME-09`)**, every biome episode is recorded as **three separate, warm, story-driven NotebookLM episodes (`XX.1`, `XX.2`, `XX.3`, `~18–25 min` each)**—with **each part opening with its own bespoke theme song (`XX.1.music.m4a`, `XX.2.music.m4a`, `XX.3.music.m4a`)** following a **3-Movement Musical Progression**: *Movement I (Raw Legacy Roots & Defiant Spark)* -> *Movement II (Vibrant Street/Craft Cultural Fusion)* -> *Movement III (Symphonic Elevation of the Old & New)*:
 
 1. **Part 1 — *The Birth* (`XX.1` · `R0` -> `R1`/`R2`):**
    * **Total Legacy Starting Point:** Opens inside ordinary, exhausting Legacy reality in that exact built and natural biome.
@@ -58,22 +58,24 @@ Starting with **Episode 02 (`BIOME-01`)** through **Episode 12 (`BIOME-09`)**, e
 
 ---
 
-## 2. Complete 12-Episode Trilingual Biome & Natural-Biome Map
+## 2. Complete 14-Episode Trilingual Biome & Natural-Biome Map
 
 | Ep. | Built Biome (`SCENARIO_BIOMES.md`) | US / WA State Parallel (+ `NBIOME`) | Brasil Parallel (+ `NBIOME`) | Québec / Canada Parallel (+ `NBIOME`) | Starter Scenarios (*Part 1: Birth*) | 3-Movement Soundtrack Arc (`XX.1` -> `XX.2` -> `XX.3`) |
 | :-: | :--- | :--- | :--- | :--- | :--- | :--- |
-| **01** | **Overture: From Zero to Freedom** (*All 10 Biomes + 12 Natural Biomes*) | Puget Sound & Cascadia (`NBIOME-07`, `NBIOME-08`, `NBIOME-10`, `NBIOME-12`) | Brasil Continental (`NBIOME-01`, `NBIOME-02`, `NBIOME-03`, `NBIOME-06`, `NBIOME-08`, `NBIOME-12`) | Québec & Canada (`NBIOME-05`, `NBIOME-06`, `NBIOME-08`, `NBIOME-09`, `NBIOME-11`, `NBIOME-12`) | Fast tour of all 25 Scenarios (Waves A–G) | `01.music.m4a` (*"From Zero to Freedom"*) — Cinematic progressive symphonic folk-rock overture |
+| **01** | **Overture: From Zero to Freedom** (*All 12 Biomes + 12 Natural Biomes*) | Puget Sound & Cascadia (`NBIOME-07`, `NBIOME-08`, `NBIOME-10`, `NBIOME-12`) | Brasil Continental (`NBIOME-01`, `NBIOME-02`, `NBIOME-03`, `NBIOME-06`, `NBIOME-08`, `NBIOME-12`) | Québec & Canada (`NBIOME-05`, `NBIOME-06`, `NBIOME-08`, `NBIOME-09`, `NBIOME-11`, `NBIOME-12`) | Fast tour of all 25 Scenarios (Waves A–G) | `01.music.m4a` (*"From Zero to Freedom"*) — Cinematic progressive symphonic folk-rock overture |
 | **02** | **`BIOME-01`**: Mid-Rise Vertical Apartment Block | **Seattle, WA** (First Hill / Capitol Hill 12-story tower · `NBIOME-07`) | **São Paulo, SP** (Santa Cecília / Barra Funda 16-story tower · `NBIOME-01`) | **Montréal, QC** (Côte-des-Neiges / Verdun 10-story block · `NBIOME-06`/`09`) | `Zero`, `Tau`, `Gamma`, `Delta`, `Epsilon`, `Psi`, `Sigma` | Lo-fi concrete soul -> Warm urban jazz-hop -> Symphonic neo-soul |
 | **03** | **`BIOME-02`**: Dense Horizontal Urban, Rowhouses & *Vila* / *Mutirão* | **Seattle (Central District / Rainier Valley) & Tacoma, WA** (Alley cottages & bungalows facing displacement · `NBIOME-07`) | **Downtown São Paulo, SP** (Small central favela facing municipal eviction & gentrification · `NBIOME-01` Alto Tietê) | **Montréal, QC** (Saint-Henri / Rosemont triplex & *ruelles vertes* facing renoviction · `NBIOME-06`) | `Zero`, **`Mu`**, `Beta`, `Gamma`, `Lambda`, `Chi`, `Xi`, `Psi` | **Tragic SP Rap (*Racionais MC's* lineage) -> Hip-Hop + Samba Fusion (*Marcelo D2 & Bezerra da Silva* lineage) -> Symphonic Classical Hip-Hop** *(WA/QC: raw boom-bap -> brass/soul/trad fusion -> symphonic hip-hop)* |
 | **04** | **`BIOME-10`**: **Walkable Mixed-Use Low-to-Mid-Rise Street** (*"Missing Middle": 2–6 Story Walk-Ups, Prédinhos, Plexes & Storefronts*) | **Seattle, WA** (**Capitol Hill** Pike/Pine & 15th Ave brick walk-ups over bakeries/bookshops · `NBIOME-07`) | **São Paulo, SP** (**Pinheiros** Rua dos Pinheiros / Fradique *prédinhos* without elevators, *padarias* & ateliers · `NBIOME-01`) | **Montréal, QC** (**Plateau-Mont-Royal / Mile End / Villeray** 3–5 story *plexes* & corner storefronts · `NBIOME-06`) | `Zero`, `Gamma`, `Lambda`, `Nu`, `Alpha`, `Epsilon`, `Zeta`, `Psi` | PNW indie-folk/MPB/Montréal sidewalk melancholy -> Indie-funk/samba-rock brass street market -> Symphonic chamber-indie street festival |
 | **05** | **`BIOME-01/02`**: **Urban Core Mega-Towers** (*25–40+ Story Multi-Tower High-Density Complex*) | **Seattle, WA** (Belltown / Denny Triangle / South Lake Union 35-story towers · `NBIOME-07`) | **São Paulo, SP** (Centro / República / Copan–Barra Funda 35-story *Mega-Condomínio-Clube* · `NBIOME-01`) | **Montréal, QC** (Griffintown / Centre-Ville 30+ story glass megablock · `NBIOME-06`/`09`) | `Zero` (`Tier 3`), `Tau`, `Gamma`, `Delta`, `Epsilon`, `Psi`, `Upsilon`, `Phi` | Nocturnal urban synthwave / trip-hop -> Kinetic nu-disco / electro-funk -> Futuristic orchestral electronica |
 | **06** | **`BIOME-03`**: Suburban Conceptual Lot & Courtyard Block | **Olympia / Bothell, WA** (5-house 1970s cul-de-sac · `NBIOME-07`) | **Curitiba, PR** (*Quadra-pátio* na Bacia do Iguaçu · `NBIOME-06`/`01`) | **Longueuil / Lévis, QC** (Post-war suburban *banlieue* lots · `NBIOME-06`) | `Zero`, `Zeta`, `Alpha`, `Gamma`, `Mu`, `Sigma`, `Phi` | Stark solo acoustic -> Bluegrass/forró/trad stomp -> Symphonic barn-raising folk |
 | **07** | **`BIOME-04`**: Adaptive Commercial / Post-Industrial Brownfield | **Seattle (Georgetown / SoDo), WA** (Duwamish brick warehouse · `NBIOME-07`) | **ABC Paulista / Mooca, SP** (Shuttered auto-parts *galpão* · `NBIOME-01`) | **Montréal (Bridge–Wellington) / Shawinigan, QC** (Brick industrial mill · `NBIOME-06`) | `Zero`, `Alpha`, `Epsilon`, `Mu`, `Theta`, `Nu` | Gritty industrial pulse -> Krautrock/synth-rock workshop -> Orchestral post-rock |
-| **08** | **`BIOME-05`**: Peri-Urban Agro-Ecological Belt & Small Town | **Skagit / Snoqualmie Valley, WA** (Mount Vernon / Duvall · `NBIOME-07`) | **Cerrado Goiano / Entorno, GO** (*Chácaras* & small town · `NBIOME-02`) | **Cantons-de-l'Est / Estrie, QC** (Sutton / Compton valley · `NBIOME-06`) | `Zero`, `Gamma`, `Beta`, `Kappa`, `Nu`, `Pi`, `Eta` | Dry-earth acoustic/viola -> Pastoral folk-rock -> Chamber-orchestral pastoral prog |
-| **09** | **`BIOME-06`**: Deep Rural Watershed, Forest & Traditional Territory | **Olympic Peninsula / Darrington, WA** (Hoh–Elwha headwaters · `NBIOME-07`+`10`) | **Amazônia — Tapajós, PA** (Agrofloresta, `RPPN` & Flying Rivers · `NBIOME-01`) | **Abitibi / Haute-Mauricie / Saguenay, QC** (Boreal taiga & peatlands · `NBIOME-09`) | `Zero`, `Eta`, `Iota`, `Phi`, `Chi`, `Upsilon` | Whispering solo flute/strings -> Rainforest/boreal world percussion -> Lush symphonic ambient |
-| **10** | **`BIOME-07`**: Coastal, Estuarine, Riparian & Island Commons | **San Juan Islands / Port Townsend, WA** (Salish Sea cove · `NBIOME-12`+`07`) | **Cananéia–Lagamar, SP/PR** (*Caiçara* mangrove estuary · `NBIOME-12`+`01`) | **Îles-de-la-Madeleine / Gaspésie, QC** (Gulf maritime commons · `NBIOME-12`) | `Zero`, `Beta`, `Omicron`, `Theta`, `Mu`, `Chi`, `Omega` | Foghorn shanty/baião -> Wind-sail maritime folk-rock -> Grand pelagic symphony |
-| **11** | **`BIOME-08`**: Arid, Semi-Arid (*Sertão* / Drylands) & Thermal Oasis | **Yakima / Columbia Basin, WA** (Rain-shadow steppe · `NBIOME-08` / `NBIOME-04`) | **Sertão do Pajeú / Cariri, PE/CE** (*Caatinga* & sand dams · `NBIOME-03`) | **Vallée de l'Okanagan (Osoyoos, C.-B.) & Fransaskoisie (Gravelbourg, SK)** (`NBIOME-05` / `NBIOME-08` / `NBIOME-04`) | `Zero`, `Upsilon`, `Xi`, `Sigma`, `Theta`, `Mu`, `Nu` | Parched desert-blues/rabeca -> Sun-charged xote/steppe rock -> Dawn orchestral desert-prog |
-| **12** | **`BIOME-09`**: Ephemeral Caravan, Swarm & Crisis Field Camp (*Finale*) | **Cascades Wildfire & Subduction Caravan** (`NBIOME-10`/`07`/`12`) | **Caravana Climática & Teatro Fluvial** (RS -> SE -> NE · `NBIOME-08`/`01`/`03`) | **Caravane Boréale & Nordique** (Abitibi -> Nunavik · `NBIOME-09`/`11`/`06`) | `Zero`, `Pi`, `Upsilon`, `Xi`, `Chi`, `Lambda`, `Mu`, `Omega` | Storm-siren post-rock -> World-fusion caravan brass -> Full philharmonic Lighthouse finale |
+| **08** | **`BIOME-05`**: Peri-Urban Agro-Ecological Belt & Small Town | **Skagit / Snoqualmie Valley, WA** (Mount Vernon / Duvall · `NBIOME-07`) | **São Paulo Green Belt — Parelheiros / Juquitiba / Embu-Guaçu, SP** (Remaining Mata Atlântica & headwaters · `NBIOME-01`) | **Cantons-de-l'Est / Estrie, QC** (Sutton / Compton valley · `NBIOME-06`) | `Zero`, `Gamma`, `Beta`, `Kappa`, `Nu`, `Pi`, `Eta` | Dry-earth acoustic/viola -> Pastoral folk-rock -> Chamber-orchestral pastoral prog |
+| **09** | **`BIOME-06`**: Deep Rural Watershed & Regenerated Estate/Ranch | **Methow Valley / Okanogan Highlands, WA** (Grazing estate & aquifer sponge · `NBIOME-08`/`10`) | **Cerrado Goiano / Serra da Canastra, GO/MG** (*Fazenda regenerada & Berço das Águas* · `NBIOME-02`) | **Abitibi-Témiscamingue / Bas-Saint-Laurent Rural Profond, QC** (`NBIOME-06`/`09`) | `Zero`, `Gamma`, `Upsilon`, `Eta`, `Beta`, `Chi`, `Phi` | Stark lap-steel/viola rural ballad -> Heartland/sertanejo-raiz/country-folk stomp -> Sweeping orchestral prairie/cerrado anthem |
+| **10** | **`BIOME-11`**: **Forest Modern** (*Regenerative Forestry & Ex-Logging Town*) | **Olympic Peninsula / Darrington, WA** (Ex-logging spruce town & kilns · `NBIOME-07`+`10`) | **Serra da Mantiqueira / Serra Catarinense, MG/SP/SC** (*Vila florestal regenerativa & RPPN* · `NBIOME-10`/`06`) | **Haute-Mauricie / Saguenay–Lac-Saint-Jean, QC** (La Tuque / Dolbeau ville-forêt boréale · `NBIOME-09`) | `Zero`, `Eta`, `Xi`, `Alpha`, `Iota`, `Upsilon`, `Lambda` | Rainforest/sawmill acoustic drone & flute -> Progressive forest-folk & percussion -> Lush symphonic mountain-forest post-rock |
+| **11** | **`BIOME-12`**: **Forest Traditional & Ancestral Territory (`FPIC`)** | **Olympic Coast / Puget Sound Ancestral Commons, WA** (Allied treaty cedar watershed · `NBIOME-07`+`10`) | **Amazônia — Bacia do Tapajós, PA** (*Terra Indígena, RESEX, Quilombo & Rios Voadores* · `NBIOME-01`) | **Nitassinan / Eeyou Istchee / Haute-Mauricie, QC** (*Territoire Ancestral Innu / Atikamekw / Cri* · `NBIOME-09`) | `Zero` (`FPIC`/air-gapped), `Iota` (`Prior Art`), `Eta`, `Chi`, `Beta`, `Upsilon`, `Phi` | Whispering ancestral wooden flute & earth drum -> Ceremonial rainforest/boreal percussion fusion -> Majestic symphonic earth-choir & orchestral ambient |
+| **12** | **`BIOME-07`**: Coastal, Estuarine, Riparian & Island Commons | **San Juan Islands / Port Townsend, WA** (Salish Sea cove · `NBIOME-12`+`07`) | **Cananéia–Lagamar, SP/PR** (*Caiçara* mangrove estuary · `NBIOME-12`+`01`) | **Îles-de-la-Madeleine / Gaspésie, QC** (Gulf maritime commons · `NBIOME-12`) | `Zero`, `Beta`, `Omicron`, `Theta`, `Mu`, `Chi`, `Omega` | Foghorn shanty/baião -> Wind-sail maritime folk-rock -> Grand pelagic symphony |
+| **13** | **`BIOME-08`**: Arid, Semi-Arid (*Sertão* / Drylands) & Thermal Oasis | **Yakima / Columbia Basin, WA** (Rain-shadow steppe · `NBIOME-08` / `NBIOME-04`) | **Sertão do Pajeú / Cariri, PE/CE** (*Caatinga* & sand dams · `NBIOME-03`) | **Vallée de l'Okanagan (Osoyoos, C.-B.) & Fransaskoisie (Gravelbourg, SK)** (`NBIOME-05` / `NBIOME-08` / `NBIOME-04`) | `Zero`, `Upsilon`, `Xi`, `Sigma`, `Theta`, `Mu`, `Nu` | Parched desert-blues/rabeca -> Sun-charged xote/steppe rock -> Dawn orchestral desert-prog |
+| **14** | **`BIOME-09`**: Ephemeral Caravan, Swarm & Crisis Field Camp (*Finale*) | **Cascades Wildfire & Subduction Caravan** (`NBIOME-10`/`07`/`12`) | **Caravana Climática & Teatro Fluvial** (RS -> SE -> NE · `NBIOME-08`/`01`/`03`) | **Caravane Boréale & Nordique** (Abitibi -> Nunavik · `NBIOME-09`/`11`/`06`) | `Zero`, `Pi`, `Upsilon`, `Xi`, `Chi`, `Lambda`, `Mu`, `Omega` | Storm-siren post-rock -> World-fusion caravan brass -> Full philharmonic Lighthouse finale |
 
 ---
 
@@ -160,11 +162,11 @@ To make authoring **Episode 02** immediate across all three locales, here is the
 
 ---
 
-## 6. English Production Catalog & Status Tracker (34 Planned Source Packs, 34 Original Songs)
+## 6. English Production Catalog & Status Tracker (40 Planned Source Packs, 40 Original Songs)
 
 | File | Episode & Part | Built Biome & US/WA Anchor | Status | Part Theme Songs (`XX.1` / `XX.2` / `XX.3.music.m4a`) |
 | :--- | :--- | :--- | :---: | :--- |
-| [`01.source.pack.md`](./episodes/01.source.pack.md) | **S04E01 Overture** — From Zero to Freedom (Legacy Tragedy, Stack, 25 Scenarios & Biomes Plan) | All `BIOME-01`..`10` × `NBIOME-01`..`12` | **Ready for NotebookLM** | `01.music.m4a` (*"From Zero to Freedom"*) |
+| [`01.source.pack.md`](./episodes/01.source.pack.md) | **S04E01 Overture** — From Zero to Freedom (Legacy Tragedy, Stack, 25 Scenarios & Biomes Plan) | All `BIOME-01`..`12` × `NBIOME-01`..`12` | **Ready for NotebookLM** | `01.music.m4a` (*"From Zero to Freedom"*) |
 | [`02.1.source.pack.md`](episodes/02.1.source.pack.md) | **S04E02.1** — The Birth (*Twelve Floors of Concrete, Oasis & Behind-the-TV Seed Kit*) | `BIOME-01` · Seattle First Hill, WA (`NBIOME-07`) | **Ready for NotebookLM** | `02.1.music.m4a` (*Twelve Floors of Rain*) |
 | [`02.2.source.pack.md`](episodes/02.2.source.pack.md) | **S04E02.2** — The Quiet Revolution (*Layer 7 Carapace, Warm Showers & Duwamish R3*) | `BIOME-01` · Seattle First Hill, WA (`NBIOME-07`) | **Ready for NotebookLM** | `02.2.music.m4a` (*Light Across the Skyline*) |
 | [`02.3.source.pack.md`](episodes/02.3.source.pack.md) | **S04E02.3** — A New Legacy (*Omega Horizon, R4–R5 Corridors & R6 Lighthouses*) | `BIOME-01` · Seattle First Hill, WA (`NBIOME-07`) | **Ready for NotebookLM** | `02.3.music.m4a` (*Skyline of Lighthouses*) |
@@ -174,14 +176,26 @@ To make authoring **Episode 02** immediate across all three locales, here is the
 | [`04.1.source.pack.md`](episodes/04.1.source.pack.md) | **S04E04.1** — The Birth (*"For Lease" on Pine Street, Walk-Ups & Lightwell Seed Kit*) | `BIOME-10` · Seattle Capitol Hill, WA (`NBIOME-07`) | **Ready for NotebookLM** | `04.1.music.m4a` (*For Lease on Pine Street*) |
 | [`04.2.source.pack.md`](episodes/04.2.source.pack.md) | **S04E04.2** — The Quiet Revolution (*Storefront Carapace, Waste-Heat Sinks & R3 Commons*) | `BIOME-10` · Seattle Capitol Hill, WA (`NBIOME-07`) | **Ready for NotebookLM** | `04.2.music.m4a` (*Brass on the Sidewalk*) |
 | [`04.3.source.pack.md`](episodes/04.3.source.pack.md) | **S04E04.3** — A New Legacy (*Omega Street, 500 bp Cultural Ballast & R6 Corner Beacons*) | `BIOME-10` · Seattle Capitol Hill, WA (`NBIOME-07`) | **Ready for NotebookLM** | `04.3.music.m4a` (*Festival of the Open Street*) |
-| `05.1` / `05.2` / `05.3` | **S04E05** — **Urban Core Mega-Towers** (*25–40+ Story Complex*) | `BIOME-01/02` · Seattle Belltown / SLU, WA (`NBIOME-07`) | *Templated / Queued* | `05.1.music.m4a` · `05.2.music.m4a` · `05.3.music.m4a` |
-| `06.1` / `06.2` / `06.3` | **S04E06** — Suburban Conceptual Lot & Courtyard Block | `BIOME-03` · Olympia / Bothell, WA (`NBIOME-07`) | *Templated / Queued* | `06.1.music.m4a` · `06.2.music.m4a` · `06.3.music.m4a` |
-| `07.1` / `07.2` / `07.3` | **S04E07** — Adaptive Commercial / Post-Industrial Brownfield | `BIOME-04` · Seattle Georgetown/SoDo, WA (`NBIOME-07`) | *Templated / Queued* | `07.1.music.m4a` · `07.2.music.m4a` · `07.3.music.m4a` |
-| `08.1` / `08.2` / `08.3` | **S04E08** — Peri-Urban Agro-Ecological Belt & Small Town | `BIOME-05` · Skagit / Snoqualmie Valley, WA (`NBIOME-07`) | *Templated / Queued* | `08.1.music.m4a` · `08.2.music.m4a` · `08.3.music.m4a` |
-| `09.1` / `09.2` / `09.3` | **S04E09** — Deep Rural Watershed & Forest Territory | `BIOME-06` · Olympic Peninsula / Darrington, WA (`NBIOME-07`+`10`) | *Templated / Queued* | `09.1.music.m4a` · `09.2.music.m4a` · `09.3.music.m4a` |
-| `10.1` / `10.2` / `10.3` | **S04E10** — Coastal, Estuarine, Riparian & Island Commons | `BIOME-07` · San Juan Islands / Port Townsend, WA (`NBIOME-12`+`07`) | *Templated / Queued* | `10.1.music.m4a` · `10.2.music.m4a` · `10.3.music.m4a` |
-| `11.1` / `11.2` / `11.3` | **S04E11** — Arid, Semi-Arid & Thermal Oasis | `BIOME-08` · Yakima / Columbia Basin, WA (`NBIOME-08`/`04`) | *Templated / Queued* | `11.1.music.m4a` · `11.2.music.m4a` · `11.3.music.m4a` |
-| `12.1` / `12.2` / `12.3` | **S04E12** — Ephemeral Caravan, Swarm & Crisis Camp (*Season Finale*) | `BIOME-09` · Cascades–Puget–Coast Caravan (`NBIOME-10`/`07`/`12`) | *Templated / Queued* | `12.1.music.m4a` · `12.2.music.m4a` · `12.3.music.m4a` |
+| [`05.1.source.pack.md`](episodes/05.1.source.pack.md) | **S04E05.1** — The Birth (*Thirty-Five Floors of Glass, Condo-Slack & Riser Seed Kit*) | `BIOME-01/02` · Seattle Belltown / SLU, WA (`NBIOME-07`) | **Ready for NotebookLM** | `05.1.music.m4a` (*Thirty-Five Floors of Glass*) |
+| [`05.2.source.pack.md`](episodes/05.2.source.pack.md) | **S04E05.2** — The Quiet Revolution (*Podium Carapace, Tier 3 <= 100 kW Pool & R3*) | `BIOME-01/02` · Seattle Belltown / SLU, WA (`NBIOME-07`) | **Ready for NotebookLM** | `05.2.music.m4a` (*Podium in Motion*) |
+| [`05.3.source.pack.md`](episodes/05.3.source.pack.md) | **S04E05.3** — A New Legacy (*Horizontal Federation, Storm Refuge & R6 Skyline Beacons*) | `BIOME-01/02` · Seattle Belltown / SLU, WA (`NBIOME-07`) | **Ready for NotebookLM** | `05.3.music.m4a` (*Beacons Above the Clouds*) |
+| [`06.1.source.pack.md`](episodes/06.1.source.pack.md) | **S04E06.1** — The Birth (*Six Feet of Cedar, Five Lawns & Solar Courtyard*) | `BIOME-03` · Olympia / Bothell, WA (`NBIOME-07`) | **Ready for NotebookLM** | `06.1.music.m4a` (*Six Feet of Cedar*) |
+| [`06.2.source.pack.md`](episodes/06.2.source.pack.md) | **S04E06.2** — The Quiet Revolution (*Backyard 48V DC Ring, Garage Carapace & R3*) | `BIOME-03` · Olympia / Bothell, WA (`NBIOME-07`) | **Ready for NotebookLM** | `06.2.music.m4a` (*Fences Coming Down*) |
+| [`06.3.source.pack.md`](episodes/06.3.source.pack.md) | **S04E06.3** — A New Legacy (*Omega Courtyard, Ice-Storm Bathhouse & R6 Beacon*) | `BIOME-03` · Olympia / Bothell, WA (`NBIOME-07`) | **Ready for NotebookLM** | `06.3.music.m4a` (*Courtyard of the Watershed*) |
+| [`07.1.source.pack.md`](episodes/07.1.source.pack.md) | **S04E07.1** — The Birth (*Cold Brick, Silent Crane & Two-Person Pour Locks*) | `BIOME-04` · Seattle Georgetown/SoDo, WA (`NBIOME-07`) | **Ready for NotebookLM** | `07.1.music.m4a` (*Cold Brick, Silent Crane*) |
+| [`07.2.source.pack.md`](episodes/07.2.source.pack.md) | **S04E07.2** — The Quiet Revolution (*Solar Noon Crucible, Sand Batteries & R3*) | `BIOME-04` · Seattle Georgetown/SoDo, WA (`NBIOME-07`) | **Ready for NotebookLM** | `07.2.music.m4a` (*Solar Noon Crucible*) |
+| [`07.3.source.pack.md`](episodes/07.3.source.pack.md) | **S04E07.3** — A New Legacy (*60 Days Off-Grid, R4 Forge & Smokestack Lighthouse*) | `BIOME-04` · Seattle Georgetown/SoDo, WA (`NBIOME-07`) | **Ready for NotebookLM** | `07.3.music.m4a` (*Smokestack of Light*) |
+| [`08.1.source.pack.md`](episodes/08.1.source.pack.md) | **S04E08.1** — The Birth (*Rain on the Barbed Wire, Keyline & Feed Bin Kit*) | `BIOME-05` · Skagit / Snoqualmie Valley, WA (`NBIOME-07`) | **Ready for NotebookLM** | `08.1.music.m4a` (*Rain on the Barbed Wire*) |
+| [`08.2.source.pack.md`](episodes/08.2.source.pack.md) | **S04E08.2** — The Quiet Revolution (*Agrivoltaics, Milk-Runs & R3 Bridge*) | `BIOME-05` · Skagit / Snoqualmie Valley, WA (`NBIOME-07`) | **Ready for NotebookLM** | `08.2.music.m4a` (*Valley Milk-Run*) |
+| [`08.3.source.pack.md`](episodes/08.3.source.pack.md) | **S04E08.3** — A New Legacy (*60 Days Zero-NPK, R4 Corridors & Tower Beacon*) | `BIOME-05` · Skagit / Snoqualmie Valley, WA (`NBIOME-07`) | **Ready for NotebookLM** | `08.3.music.m4a` (*Watershed Between Worlds*) |
+| [`09.1.source.pack.md`](episodes/09.1.source.pack.md) | **S04E09.1** — The Birth (*Dust on the Hardpan, Leaky Weirs & Bolt Shelf Kit*) | `BIOME-06` · Methow / Okanogan Highlands, WA (`NBIOME-08`/`10`) | **Ready for NotebookLM** | `09.1.music.m4a` (*Dust on the Hardpan*) |
+| [`09.2.source.pack.md`](episodes/09.2.source.pack.md) | **S04E09.2** — The Quiet Revolution (*Biodigesters, CLT & R3 Aquifer Sponge*) | `BIOME-06` · Methow / Okanogan Highlands, WA (`NBIOME-08`/`10`) | **Ready for NotebookLM** | `09.2.music.m4a` (*Sponge of the High Plains*) |
+| [`09.3.source.pack.md`](episodes/09.3.source.pack.md) | **S04E09.3** — A New Legacy (*60 Days Off-Diesel, Megafire Aid & Silo Beacon*) | `BIOME-06` · Methow / Okanogan Highlands, WA (`NBIOME-08`/`10`) | **Ready for NotebookLM** | `09.3.music.m4a` (*Cradle of the Waters*) |
+| `10.1` / `10.2` / `10.3` | **S04E10** — Forest Modern: Regenerative Forestry Town | `BIOME-11` · Olympic Peninsula / Darrington, WA (`NBIOME-07`+`10`) | *Templated / Queued* | `10.1.music.m4a` · `10.2.music.m4a` · `10.3.music.m4a` |
+| `11.1` / `11.2` / `11.3` | **S04E11** — Forest Traditional & Ancestral Territory (`FPIC`) | `BIOME-12` · Olympic Coast / Puget Sound Treaty Watershed (`NBIOME-07`+`10`) | *Templated / Queued* | `11.1.music.m4a` · `11.2.music.m4a` · `11.3.music.m4a` |
+| `12.1` / `12.2` / `12.3` | **S04E12** — Coastal, Estuarine, Riparian & Island Commons | `BIOME-07` · San Juan Islands / Port Townsend, WA (`NBIOME-12`+`07`) | *Templated / Queued* | `12.1.music.m4a` · `12.2.music.m4a` · `12.3.music.m4a` |
+| `13.1` / `13.2` / `13.3` | **S04E13** — Arid, Semi-Arid & Thermal Oasis | `BIOME-08` · Yakima / Columbia Basin, WA (`NBIOME-08`/`04`) | *Templated / Queued* | `13.1.music.m4a` · `13.2.music.m4a` · `13.3.music.m4a` |
+| `14.1` / `14.2` / `14.3` | **S04E14** — Ephemeral Caravan, Swarm & Crisis Camp (*Season Finale*) | `BIOME-09` · Cascades–Puget–Coast Caravan (`NBIOME-10`/`07`/`12`) | *Templated / Queued* | `14.1.music.m4a` · `14.2.music.m4a` · `14.3.music.m4a` |
 
 ---
 
@@ -246,3 +260,93 @@ You are Theo and Maya hosting Radio Lambda S04E04 Part 2 (The Quiet Revolution).
 You are Theo and Maya hosting Radio Lambda S04E04 Part 3 (A New Legacy). Trace Pine Street crossing Omega (D_t <= 200 bp, 10,000 bp Endowment, 60-day islanded drill, < 100 ms l6_l7.sock wipe) inside R4 Puget Sound. Cover heat-dome/smoke emergencies where storefronts open as public cooling hearths (no bunkers!), resolving grain/paper disputes via Psi 0x01 truth and Graceful Fission, R5 corridors with the 500 bp Cultural Ballast Floor, R6 Corner Lighthouses, and teasing Ep. 05 mega-towers.
 ```
 - **Suno Style (`175/200`):** `Anthemic chamber-indie symphonic soul, 100 BPM, lush string quartet and cello, soaring French horns, warm acoustic guitar, celebratory choir and lead vocals, hopeful dawn feel`
+
+### `05.1.source.pack.md` — BIOME-01/02 Part 1: The Birth (`490/500` chars)
+```text
+You are Theo and Maya hosting Radio Lambda S04E05 Part 1 (The Birth). Tell the nocturnal story of five Seattle 35-story mega-tower neighbors (therapist Claire, cloud-engineer skeptic Viktor, elder violinist Mrs. Alvarez, HVAC tech Derrick, new mom Sora) trapped in biometric turnstiles, toxic condo-Slack shaming, and dead-elevator blackouts—until Oasis sparks a Tier 1 Seed Kit booting telecom-riser fiber, Psi targetless anti-Karen nudges, Gamma sky-tiffins, and Upsilon elevator backups.
+```
+- **Suno Style (`162/200`):** `Cold nocturnal urban synthwave and concrete trip-hop, moody analog bass pulses, glassy arpeggios, sparse crisp breakbeat, detached melancholic duet vocals, 92 BPM`
+
+### `05.2.source.pack.md` — BIOME-01/02 Part 2: The Quiet Revolution (`478/500` chars)
+```text
+You are Theo and Maya hosting Radio Lambda S04E05 Part 2 (The Quiet Revolution). Follow our 35-story Seattle tower crew converting empty retail podiums into an Epsilon coworking carapace (VLAN 40, Zero Exchange Rate), scaling to TIER_3_ECOLOGICAL_CEILING_CASCADE (<= 100 kW!) heating the pool, elder radiant floors and DHW, swapping turnstiles for a 24h Tea Hearth (Psi), and peering via Threshold Lens with Ep. 02, Ep. 03, Ep. 04 (BIOME-10), BIOME-04 and BIOME-05 toward Omega.
+```
+- **Suno Style (`168/200`):** `Kinetic nu-disco and electro-funk tower-podium groove, slap bassline, bright analog brass synths, crisp four-on-the-floor drums, energetic collaborative vocals, 114 BPM`
+
+### `05.3.source.pack.md` — BIOME-01/02 Part 3: A New Legacy (`484/500` chars)
+```text
+You are Theo and Maya hosting Radio Lambda S04E05 Part 3 (A New Legacy). Trace Meridian's 3 towers crossing Omega (D_t <= 200 bp, CLT/co-op buyout, 10,000 bp Tax Endowment, 60-day islanded drill, < 100 ms l6_l7.sock wipe) scaling horizontally (<= 100 kW cap!) into R4 Puget Sound. Cover windstorm/blackout triage where lobbies open as sanctuaries, Psi 0x01 truth and Graceful Fission, R5 rail/sail, R6 Skyline Lighthouses, and panning outward to Episode 06's suburban lots (BIOME-03).
+```
+- **Suno Style (`153/200`):** `Radiant futuristic orchestral electronica, sweeping cinema strings, soaring French horns, shimmering modular arpeggios, triumphant chorus vocals, 112 BPM`
+
+### `06.1.source.pack.md` — BIOME-03 Part 1: The Birth (`480/500` chars)
+```text
+You are Theo and Maya hosting Radio Lambda S04E06 Part 1 (The Birth). Follow five Seattle suburban cul-de-sac neighbors (horticulturist Grace, fence-guarding machinist skeptic Walt, commuter Tessa, nurse Omar, 81-year-old Grandma Ruth) isolated behind 6-foot cedar fences and car dependency—until Oasis's BIOME-03 Reference Baseline sparks a Tier 1 Seed Kit, garden trench fiber, dropping backyard fences into a solar courtyard, specialized garages, and Walt cutting his own gate.
+```
+- **Suno Style (`169/200`):** `Stark solo acoustic folk ballad, 84 BPM, intimate fingerpicked steel-string guitar, sparse upright bass notes, quiet cello sigh, weary warm baritone and alto duet vocals`
+
+### `06.2.source.pack.md` — BIOME-03 Part 2: The Quiet Revolution (`481/500` chars)
+```text
+You are Theo and Maya hosting Radio Lambda S04E06 Part 2 (The Quiet Revolution). Follow our five suburban neighbors building a Subchapter T garage carapace (VLAN 40, Zero Exchange Rate) to sell machined parts and joinery outward, wiring a 48 V / 380 V backyard DC microgrid plus Tier 2 heat warming Grandma Ruth's cedar bathhouse, peering via zero-storage Threshold Lens with BIOME-04/05 and city neighborhoods in an R3 watershed—and defeating HOA lawn & zoning suits toward Omega.
+```
+- **Suno Style (`167/200`):** `Joyful acoustic bluegrass barn-raising stomp, 116 BPM, driving guitar and upright bass, bright clawhammer banjo, fiery fiddle reels, lively vocal harmonies, sunny mood`
+
+### `06.3.source.pack.md` — BIOME-03 Part 3: A New Legacy (`472/500` chars)
+```text
+You are Theo and Maya hosting Radio Lambda S04E06 Part 3 (A New Legacy). Trace Alder Court crossing Omega (D_t <= 200 bp, CLT + UUNAA easement, 10,000 bp Tax Endowment, 60-day islanded drill, < 100 ms l6_l7.sock wipe) inside R4 Puget Sound. Cover ice-storm blackouts where suburbs open bathhouses and Keyline ponds (no bunkers!), urban land-use friction solved via Psi 0x01 truth and Graceful Fission, R5 rail/sail, R6 Courtyard Lighthouses, and teasing Ep. 07 (BIOME-04).
+```
+- **Suno Style (`177/200`):** `Symphonic barn-raising folk anthem, 104 BPM, soaring orchestra strings, warm cello, bright acoustic guitar, driving mandolin and fiddle swells, French horns, joyful choir vocals`
+
+### `07.1.source.pack.md` — BIOME-04 Part 1: The Birth (`499/500` chars)
+```text
+You are Theo and Maya hosting Radio Lambda S04E07 Part 1 (The Birth). Tell how five displaced industrial craftspeople in a 1924 Seattle Georgetown brick warehouse (machinist Nora, skeptical welder Frank, electronics tech Tariq, weaver Mei, soil chemist Jolene) escape brownfield ruin after Oasis unveils Epsilon's Hypervisor, pooling a Tier 1 Seed Kit (Frank hides his by his rod oven), booting XRF salvage, oyster-mushroom asphalt remediation, cork-lined loom bays, and two-person Theta pour locks.
+```
+- **Suno Style (`175/200`):** `Gritty industrial workshop pulse, 94 BPM, rhythmic metallic anvil and pipe percussion, brooding analog bass ostinato, muted tense electric guitar, gravelly weathered rock duet`
+
+### `07.2.source.pack.md` — BIOME-04 Part 2: The Quiet Revolution (`485/500` chars)
+```text
+You are Theo and Maya hosting Radio Lambda S04E07 Part 2 (The Quiet Revolution). Follow our Georgetown brick warehouse erecting a Subchapter T worker-co-op carapace (VLAN 40, union-floor wages straight to non-custodial R0 accounts, Zero Exchange Rate), running rooftop solar melts at 10-15h with Tier 2 sand-battery heat capture, Beta freight docks, Chi HPLC and Iota binderies—linking Ep. 02-06 and BIOME-05 in an R3 watershed via Threshold Lens and winning a CLT buyout toward Omega.
+```
+- **Suno Style (`167/200`):** `Motorik krautrock and synth-rock workshop groove, 118 BPM, relentless steady acoustic drums, bright analog sequencer bass, interlocking clean guitars, energetic vocals`
+
+### `07.3.source.pack.md` — BIOME-04 Part 3: A New Legacy (`497/500` chars)
+```text
+You are Theo and Maya hosting Radio Lambda S04E07 Part 3 (A New Legacy). Trace Duwamish Forge crossing Omega (D_t <= 200 bp, CLT brownfield, 10,000 bp Endowment, 60-day off-grid melt drill, < 100 ms l6_l7.sock wipe) as R4's clean specialty foundry (shutting out virgin mining). Cover storm triage casting municipal pump impellers (no bunkers!), rural fears solved via Psi 0x01 and Graceful Fission, R5 rail/sail Stage III kits, R6 Smokestack Lighthouse, and panning out to Ep. 08 farms (BIOME-05).
+```
+- **Suno Style (`168/200`):** `Monumental orchestral post-rock anthem, 106 BPM, soaring tremolo reverb guitars, sweeping orchestra strings, cello, French horns, deep timpani, luminous uplifting choir`
+
+### `08.1.source.pack.md` — BIOME-05 Part 1: The Birth (`489/500` chars)
+```text
+You are Theo and Maya hosting Radio Lambda S04E08 Part 1 (The Birth). Tell how five Washington peri-urban valley neighbors (dairy farmer Clara, broker-scarred skeptic Dale, forester Sonia, EV tech Micah, weaver-tanner Miriam) resist sprawl, spray drift, and middlemen after Oasis sparks a Tier 1 Seed Kit (Dale hides his in a tack-room grain bin), booting water-tower OpenWRT mesh, Keyline swales, 35-day silvopasture, Mother-Tree Sanctuary vetoes, solar kilns, and zero-PFAS tannery vats.
+```
+- **Suno Style (`170/200`):** `Stark rural Pacific Northwest acoustic ballad, 86 BPM, weathered fingerpicked dreadnought guitar, lone mournful fiddle, sparse upright bass, earthy baritone and alto duet`
+
+### `08.2.source.pack.md` — BIOME-05 Part 2: The Quiet Revolution (`499/500` chars)
+```text
+You are Theo and Maya hosting Radio Lambda S04E08 Part 2 (The Quiet Revolution). Follow our Skagit/Snoqualmie valley circle building a Subchapter T farm-and-craft carapace (CSA, VLAN 40, Zero Exchange Rate), raising agrivoltaic berry canopies, coppice wood-gas CHP and Tier 2 creamery heating, running Beta 2-4C cold-chain vans trading grain/flax for city Mu biochar and Georgetown bronze valves while bringing city kids out via Threshold Lens—and beating spray drift with a CLT buyout toward Omega.
+```
+- **Suno Style (`169/200`):** `Sunlit Pacific Northwest pastoral folk-rock, 114 BPM, driving acoustic guitar, bright fiddle and mandolin interplay, melodic electric bass, crisp drums, joyful harmonies`
+
+### `08.3.source.pack.md` — BIOME-05 Part 3: A New Legacy (`490/500` chars)
+```text
+You are Theo and Maya hosting Radio Lambda S04E08 Part 3 (A New Legacy). Trace Skagit/Snoqualmie crossing Omega (D_t <= 200 bp, CLT farmland, 10,000 bp Endowment, 60-day zero-NPK/zero-diesel drill, < 100 ms l6_l7.sock wipe, Phi Memorial Groves) stitching R4 forest-to-city corridors (>= 80% river flow). Cover mudslide food triage (no bunkers!), compost/yield trust solved via Psi 0x01 and Graceful Fission, R5 rail/sail, R6 Water-Tower Lighthouse, and heading to Ep. 09 ranches (BIOME-06).
+```
+- **Suno Style (`187/200`):** `Verdant chamber-orchestral pastoral progressive folk, 104 BPM, warm 12-string acoustic guitar, rich cello and chamber strings, noble French horns, subtle prog rhythm, radiant choir vocals`
+
+### `09.1.source.pack.md` — BIOME-06 Part 1: The Birth (`491/500` chars)
+```text
+You are Theo and Maya hosting Radio Lambda S04E09 Part 1 (The Birth). Tell how five rural WA neighbors healing a 420 ha compacted ranch 90 km from town (hydrologist Maren, skeptical diesel-mechanic Hank, paramedic Lydia, agronomist Rohan, earth-mason Joanna) escape debt and dry creeks after Oasis unveils BIOME-06 Keyline sponges, pooling a Tier 1 Kit (Hank hides his by his bolt shelf), booting offline LoRa/HF Sovereign Libraries, leaky-woody weirs, wildlife oases, and Chi trauma triage.
+```
+- **Suno Style (`168/200`):** `Stark rural high-plains acoustic ballad, 84 BPM, weeping slide lap-steel guitar, spare parlor acoustic guitar, lonely harmonica, upright bass, aching baritone alto duet`
+
+### `09.2.source.pack.md` — BIOME-06 Part 2: The Quiet Revolution (`499/500` chars)
+```text
+You are Theo and Maya hosting Radio Lambda S04E09 Part 2 (The Quiet Revolution). Follow Benchland Ranch wrapping heritage grain, wool, hides, and WA water-banking credits inside a Subchapter T co-op (VLAN 40, Zero Exchange Rate), running livestock biodigesters, hilltop wind, solar grain driers and Tier 2 bathhouse heat, peering via Threshold Lens and electric rail with urban Ep. 02-08 and BIOME-11 timber towns, and beating foreclosure and neighbor pivot depletion via CLT easements toward Omega.
+```
+- **Suno Style (`175/200`):** `Heartland folk-country stomp, 116 BPM, driving flatpicked acoustic guitar, bright clean twangy Telecaster, slapping upright bass, spirited fiddle and banjo, joyful duet chorus`
+
+### `09.3.source.pack.md` — BIOME-06 Part 3: A New Legacy (`478/500` chars)
+```text
+You are Theo and Maya hosting Radio Lambda S04E09 Part 3 (A New Legacy). Trace Benchland crossing Omega (D_t <= 200 bp, CLT, 10,000 bp Endowment, 60-day off-diesel/off-NPK drill, < 100 ms l6_l7.sock wipe) defending R4 aquifers (>= 80% river flow, wildlife oases). Cover August megafire rescue (no bunkers!), downstream pond distrust solved via Psi 0x01 Benign Sponge hydrographs and Graceful Fission, R5 grain/wool rail, R6 Silo Lighthouse, and climbing to Ep. 10 Forest Modern.
+```
+- **Suno Style (`171/200`):** `Sweeping orchestral prairie anthem, 102 BPM, expressive pedal-steel and acoustic guitar, lush symphonic strings, noble French horns, warm snare, triumphant uplifting choir`

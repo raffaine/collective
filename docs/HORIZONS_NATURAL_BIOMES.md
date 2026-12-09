@@ -1,7 +1,7 @@
 # Horizons Natural Biomes: Planetary Ecological Regions & Macro-Metabolic Profiles (`HORIZONS-NBIOMES-V2.0`)
 
 * **Unified 25-Scenario Macro SDD Roadmap:** [HORIZONS_SCENARIOS.md](./HORIZONS_SCENARIOS.md) (`SCN-ZERO-SOFTWARE`..`SCN-OMEGA-DECOUPLING`)
-* **Built-Habitat Counterpart (Oasis):** [SCENARIO_BIOMES.md](./SCENARIO_BIOMES.md) (`BIOME-01`..`BIOME-10`)
+* **Built-Habitat Counterpart (Oasis):** [SCENARIO_BIOMES.md](./SCENARIO_BIOMES.md) (`BIOME-01`..`BIOME-12`)
 * **Fixed-Point Machine Catalog:** [natural_biomes_catalog.json](../core/1_horizons/shared/data/biomes/natural_biomes_catalog.json)
 * **Trilogy & Game Design Docs:** [HORIZONS_GDD.md](./HORIZONS_GDD.md) · [HORIZONS_TOWNS_GDD.md](./HORIZONS_TOWNS_GDD.md) (`R3`–`R4`) · [HORIZONS_EARTH_GDD.md](./HORIZONS_EARTH_GDD.md) (`R5`–`R6`) · [HORIZONS_ARCHITECTURE.md](./HORIZONS_ARCHITECTURE.md)
 * **Status:** `v2.0` Baseline — 12 Canonical Planetary Natural Biomes, 25-Scenario Macro Matrix & `Towns -> Earth` Composition Playbooks
@@ -10,11 +10,11 @@
 
 ## 1. Purpose & Orthogonality With `SCENARIO_BIOMES.md`
 
-[SCENARIO_BIOMES.md](./SCENARIO_BIOMES.md) classifies **ten socio-spatial built habitat archetypes (`BIOME-01`..`BIOME-10`)**—such as high-rise apartment towers, compact *vilas*, walkable mixed-use 2–6 story streets (*prédinhos* / *plexes*), suburban lots, brownfield maker warehouses, peri-urban farms, and ephemeral field camps.
+[SCENARIO_BIOMES.md](./SCENARIO_BIOMES.md) classifies **twelve socio-spatial built habitat archetypes (`BIOME-01`..`BIOME-12`)**—such as high-rise apartment towers, compact *vilas*, walkable mixed-use 2–6 story streets (*prédinhos* / *plexes*), suburban lots, brownfield maker warehouses, peri-urban farms, deep rural regenerated estates, contemporary regenerative forestry towns (`BIOME-11`), traditional ancestral `FPIC` forest territories (`BIOME-12`), coastal/estuarine commons, semi-arid drylands, and ephemeral field camps.
 
 Across **Horizons: Towns (`R3`–`R4`)** and **Horizons: Earth (`R5`–`R6`)**, those towns sit embedded inside **planetary ecological biomes** governed by rainfall, temperature gradients, solar insolation, soil genesis, atmospheric moisture rivers, and ecological tipping points.
 
-This guide defines **twelve canonical Natural Biomes (`NBIOME-01`..`NBIOME-12`)** orthogonal to `BIOME-01`..`10`:
+This guide defines **twelve canonical Natural Biomes (`NBIOME-01`..`NBIOME-12`)** orthogonal to `BIOME-01`..`12`:
 * A brownfield maker warehouse (`BIOME-04` hosting `Alpha` fabrication and `Theta` metallurgy) runs radically differently in a humid equatorial basin (`NBIOME-01`), a semi-arid *Sertao* solar valley (`NBIOME-03`), or a boreal taiga watershed (`NBIOME-09`).
 * Conversely, no single natural biome is meant to be colonized into sterile uniformity. **Watershed stability (`Horizons: Towns`) and planetary homeostasis (`Horizons: Earth`) emerge from non-colonial complementarity across biomes**—where solar-rich drylands smelt open-spec alloys (`Theta`), humid temperate forests grow *Kigumi* mass timber (`Xi`), deep grasslands export perennial grains (`Gamma`), equatorial canopies pump atmospheric rain inland (`Eta`), and zero-bunker wind-electric catamarans connect coastal estuaries across pelagic seas (`Beta`).
 
@@ -27,7 +27,7 @@ This guide defines **twelve canonical Natural Biomes (`NBIOME-01`..`NBIOME-12`)*
 | **`1 / 5`** | **Conceptual / Extreme Constraint** | Biophysical boundary parameters are cataloged (`natural_biomes_catalog.json`), but scenario workflows assume mild temperate conditions and require extreme-climate hydrological or thermal redesign. |
 | **`2 / 5`** | **Partial / Corridor-Assisted Fit** | Viable via multi-biome peer corridors (`Beta`, `Pi`) importing scarce nutrients, timber, or seasonal thermal buffers, without native biome-hardened macro templates. |
 | **`3 / 5`** | **Functional Biome Fit** | Watershed hydrology DAGs, cascading `Oasis -> Towns -> Earth` stochastic priors, and Layer 6 Macro Lenses function reliably with regional calibration. |
-| **`4 / 5`** | **High Off-the-Shelf Readiness** | Dedicated macro-metabolic budgets, nested `BIOME-01`..`10` town compositions, and tipping-point guards exist directly for this natural biome. |
+| **`4 / 5`** | **High Off-the-Shelf Readiness** | Dedicated macro-metabolic budgets, nested `BIOME-01`..`12` town compositions, and tipping-point guards exist directly for this natural biome. |
 | **`5 / 5`** | **Reference Native Natural Biome** | Turnkey multi-watershed (`Towns`) and continental (`Earth`) playbook verified across `40`-year and `300`-year deterministic replays (`HG1`–`HG6`) inside this biome's envelope. |
 
 ---
@@ -175,24 +175,24 @@ flowchart TB
 
 ---
 
-## 5. Matrix A: Natural Biomes (`NBIOME-01`..`12`) x Oasis Built Habitats (`BIOME-01`..`09`) Compatibility
+## 5. Matrix A: Natural Biomes (`NBIOME-01`..`12`) x Oasis Built Habitats (`BIOME-01`..`12`) Compatibility
 
 Scores map directly to `nested_oasis_biomes_fit_bp` in [natural_biomes_catalog.json](../core/1_horizons/shared/data/biomes/natural_biomes_catalog.json) (`5` = `9,200`–`10,000 bp` Native Match; `4` = `8,000`–`9,199 bp`; `3` = `6,000`–`7,999 bp`; `2` = `4,000`–`5,999 bp`; `1` = `< 4,000 bp` Corridor/Design Override Required):
 
-| Natural Biome ID | `B-01` Vertical Apt | `B-02` Compact / *Vila* | `B-03` Suburban Lot | `B-04` Brownfield / Galpao | `B-05` Peri-Urban Belt | `B-06` Deep Rural / Forest | `B-07` Coastal / Riparian | `B-08` Semi-Arid / Sertao | `B-09` Ephemeral Swarm | Key Adaptation Pattern |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
-| **`NBIOME-01`** Tropical Moist Forest | **3** | **4** | **3** | **3** | **4** | **5** | **5** | **1** | **4** | Elevated airflow *lajes*, fungal moisture shields, riverine *palafitas* |
-| **`NBIOME-02`** Tropical Savanna / Cerrado | **3** | **4** | **4** | **4** | **5** | **5** | **2** | **3** | **4** | Gallery-forest buffers, deep recharge swales, fire breaks |
-| **`NBIOME-03`** Tropical Dry / Caatinga | **3** | **4** | **3** | **4** | **4** | **3** | **1** | **5** | **4** | `365`-day sand dams, earth thermal mass, WBGT dawn/dusk shifts |
-| **`NBIOME-04`** Hyper-Arid Desert | **3** | **3** | **3** | **4** | **3** | **1** | **1** | **5** | **4** | Concentrated solar industrial hulls, `>= 9,500 bp` closed-loop water |
-| **`NBIOME-05`** Mediterranean / Chaparral | **4** | **4** | **5** | **4** | **5** | **4** | **3** | **4** | **4** | Winter cisterns + oak-savanna fire buffers (`Mu` biochar) |
-| **`NBIOME-06`** Temperate Broadleaf Forest | **4** | **5** | **5** | **4** | **5** | **5** | **3** | **2** | **4** | Full 4-season hydronic loops + *Kigumi* passive thermal envelopes |
-| **`NBIOME-07`** Temperate Rainforest | **4** | **4** | **5** | **4** | **5** | **5** | **5** | **1** | **4** | Winter micro-hydro balancing + seismic *Kigumi* timber frames |
-| **`NBIOME-08`** Temperate Grasslands / Pampas | **3** | **4** | **4** | **4** | **5** | **4** | **1** | **3** | **4** | Wind corridors, shelterbelts & electric rail grain-to-city loops |
-| **`NBIOME-09`** Boreal Taiga / Peatlands | **3** | **3** | **3** | **3** | **4** | **5** | **3** | **1** | **4** | Super-insulated winter hulls, CHP heat + re-wetted peatland locks |
-| **`NBIOME-10`** Montane Highlands / Cloud | **2** | **3** | **3** | **2** | **4** | **5** | **2** | **3** | **4** | Terraced contour retention, cableways & impulse micro-hydro |
-| **`NBIOME-11`** Polar Tundra / Cryosphere | **1** | **2** | **2** | **3** | **2** | **3** | **4** | **1** | **5** | Polar-night wind/thermal banks + lightweight mobile hulls |
-| **`NBIOME-12`** Pelagic Oceans & Estuaries | **3** | **3** | **2** | **4** | **3** | **3** | **5** | **1** | **5** | Conformal-coated marine electronics, bronze castings & wind-sail hulls |
+| Natural Biome ID | `B-01` Vertical Apt | `B-02` Compact / *Vila* | `B-03` Suburban Lot | `B-04` Brownfield / Galpao | `B-05` Peri-Urban Belt | `B-06` Deep Rural | `B-07` Coastal / Riparian | `B-08` Semi-Arid / Sertao | `B-09` Ephemeral Swarm | `B-10` Mixed Walk-Up | `B-11` Forest Modern | `B-12` Forest Trad. | Key Adaptation Pattern |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
+| **`NBIOME-01`** Tropical Moist Forest | **3** | **4** | **3** | **3** | **4** | **4** | **5** | **1** | **4** | **4** | **5** | **5** | Elevated airflow *lajes*, `FPIC` biotic-pump sanctuaries, riverine *palafitas* |
+| **`NBIOME-02`** Tropical Savanna / Cerrado | **3** | **4** | **4** | **4** | **5** | **5** | **2** | **3** | **4** | **4** | **3** | **5** | Gallery-forest buffers, deep Keyline recharge swales, fire breaks |
+| **`NBIOME-03`** Tropical Dry / Caatinga | **3** | **4** | **3** | **4** | **4** | **4** | **1** | **5** | **4** | **3** | **3** | **4** | `365`-day sand dams, earth thermal mass, WBGT dawn/dusk shifts |
+| **`NBIOME-04`** Hyper-Arid Desert | **3** | **3** | **3** | **4** | **3** | **1** | **1** | **5** | **4** | **3** | **1** | **1** | Concentrated solar industrial hulls, `>= 9,500 bp` closed-loop water |
+| **`NBIOME-05`** Mediterranean / Chaparral | **4** | **4** | **5** | **4** | **5** | **4** | **3** | **4** | **4** | **5** | **4** | **4** | Winter cisterns + oak-savanna fire buffers (`Mu` biochar) |
+| **`NBIOME-06`** Temperate Broadleaf Forest | **4** | **5** | **5** | **4** | **5** | **5** | **3** | **2** | **4** | **5** | **5** | **5** | Full 4-season hydronic loops + *Kigumi* passive thermal envelopes |
+| **`NBIOME-07`** Temperate Rainforest | **4** | **4** | **5** | **4** | **5** | **4** | **5** | **1** | **4** | **5** | **5** | **5** | Winter micro-hydro balancing + seismic *Kigumi* & ancestral cedar treaties |
+| **`NBIOME-08`** Temperate Grasslands / Pampas | **3** | **4** | **4** | **4** | **5** | **5** | **1** | **3** | **4** | **4** | **2** | **3** | Wind corridors, silvopasture estates & electric rail grain-to-city loops |
+| **`NBIOME-09`** Boreal Taiga / Peatlands | **3** | **3** | **3** | **3** | **4** | **4** | **3** | **1** | **4** | **3** | **5** | **5** | Super-insulated winter hulls, CHP heat + re-wetted peatland & treaty locks |
+| **`NBIOME-10`** Montane Highlands / Cloud | **2** | **3** | **3** | **2** | **4** | **4** | **2** | **3** | **4** | **4** | **5** | **5** | Terraced contour retention, cableways & impulse micro-hydro |
+| **`NBIOME-11`** Polar Tundra / Cryosphere | **1** | **2** | **2** | **3** | **2** | **2** | **4** | **1** | **5** | **1** | **1** | **3** | Polar-night wind/thermal banks + lightweight mobile hulls |
+| **`NBIOME-12`** Pelagic Oceans & Estuaries | **3** | **3** | **2** | **4** | **3** | **3** | **5** | **1** | **5** | **4** | **3** | **4** | Conformal-coated marine electronics, bronze castings & wind-sail hulls |
 
 ---
 

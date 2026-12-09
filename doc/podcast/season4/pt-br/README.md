@@ -4,7 +4,7 @@
 * **Título da Série:** *Rádio Lambda Brasil: 4ª Temporada — Do Zero à Liberdade (As Crônicas dos Biomas Vivos)*
 * **Apresentadores:** **Theo** (*O Vizinho Pé-no-Chão & Cético Pragmático*) & **Maya** (*A Guardiã de Sistemas, Luthier & Contadora de Histórias*)
 * **Formato de Produção:** Google NotebookLM Audio Overview (`Português (Brasil)` · `Padrão` · `~18–25 minutos` por gravação)
-* **Álbum da Trilha Sonora:** *Do Zero à Liberdade: A Sinfonia dos Biomas Vivos (34 Canções Originais)* (`01.music.m4a` + `02.1.music.m4a` a `12.3.music.m4a` — **1 canção original abrindo cada parte**, evoluindo em 3 movimentos: *Raiz Trágica & Faísca -> Fusão Viva da Comunidade -> Elevação Sinfônica do Antigo e do Novo*)
+* **Álbum da Trilha Sonora:** *Do Zero à Liberdade: A Sinfonia dos Biomas Vivos (40 Canções Originais)* (`01.music.m4a` + `02.1.music.m4a` a `14.3.music.m4a` — **1 canção original abrindo cada parte**, evoluindo em 3 movimentos: *Raiz Trágica & Faísca -> Fusão Viva da Comunidade -> Elevação Sinfônica do Antigo e do Novo*)
 * **Plano Mestre Trilíngue & Template:** [`../README.md`](../README.md) · [`../EPISODE_TEMPLATE.md`](../EPISODE_TEMPLATE.md)
 * **Bíblia de Regionalização Obrigatória:** [`locales/pt-br/REGIONALIZATION_BIBLE.md`](../../../../locales/pt-br/REGIONALIZATION_BIBLE.md)
 
@@ -12,34 +12,36 @@
 
 ## 1. Arquitetura Narrativa da 4ª Temporada no Brasil
 
-Depois do mapa geral na 1ª Temporada, das oito monografias técnicas na 2ª e das 25 histórias por cenário na 3ª, a **4ª Temporada** acompanha a travessia épica **Do Zero à Liberdade** dentro dos **10 Biomas Construídos (`BIOME-01` a `BIOME-10`)**, aninhados nos **Biomas Naturais do Brasil (`NBIOME-01`, `02`, `03`, `06`, `08`, `12`)** — em paralelo com os Estados Unidos (Estado de Washington) e o Québec/Canadá:
+Depois do mapa geral na 1ª Temporada, das oito monografias técnicas na 2ª e das 25 histórias por cenário na 3ª, a **4ª Temporada** acompanha a travessia épica **Do Zero à Liberdade** dentro dos **12 Biomas Construídos (`BIOME-01` a `BIOME-12`)**, aninhados nos **Biomas Naturais do Brasil (`NBIOME-01`, `02`, `03`, `06`, `08`, `10`, `12`)** — em paralelo com os Estados Unidos (Estado de Washington) e o Québec/Canadá:
 
 1. **Episódio 01 (`01a` + `01b`) — Abertura em 2 Partes:**
    * **`01a` (Parte 1):** A tragédia legada (baseada no **Prefácio** e no **Capítulo 1** d'*A Pilha Soberana*: *A Física da Exaustão*, *A Ruptura Histórica*, *O Um Anel* vs. *O Cimbre de Madeira*), uma visão clara da **Pilha Soberana de 7 Camadas** (incluindo ***A Lente Limiar*** `/l6/zero/home` e o **Kit Semente da Coletividade** do Cenário Zero) e um tour rápido pelos **25 Cenários (`Zero` ao `Ômega`)**.
-   * **`01b` (Parte 2):** Os **10 Biomas Construídos** (`BIOME-01`..`10`), os **12 Biomas Naturais** que os sustentam (`NBIOME-01`..`12` com destaque para Amazônia, Cerrado, Caatinga, Mata Atlântica, Pampa e Costa/Manguezais) e o plano em **3 Partes** dos Episódios 02 a 12.
-2. **Episódios 02 a 12 (`XX.1` · `XX.2` · `XX.3`) — Um Bioma por Episódio (com `BIOME-01/02/10` desdobrado nos Ep. 02–05), em 3 Partes e 3 Movimentos Musicais (`XX.1.music.m4a` -> `XX.2.music.m4a` -> `XX.3.music.m4a`):**
+   * **`01b` (Parte 2):** Os **12 Biomas Construídos** (`BIOME-01`..`12`, desdobrando o mundo rural/florestal em *Rural Profundo*, *Floresta Moderna* e *Floresta Tradicional sob CLPI*), os **12 Biomas Naturais** que os sustentam (`NBIOME-01`..`12` com destaque para Amazônia, Cerrado, Caatinga, Mata Atlântica, Araucárias/Serra, Pampa e Costa/Manguezais) e o plano em **3 Partes** dos Episódios 02 a 14.
+2. **Episódios 02 a 14 (`XX.1` · `XX.2` · `XX.3`) — Um Bioma por Episódio (com `BIOME-01/02/10` desdobrado nos Ep. 02–05), em 3 Partes e 3 Movimentos Musicais (`XX.1.music.m4a` -> `XX.2.music.m4a` -> `XX.3.music.m4a`):**
    * **Parte 1 — *O Nascimento* (`XX.1`):** Um grupo de **5 amigos** no modo legado total — com **pelo menos 1 guardião firme** e **1 amigo claramente desinteressado/cético que só vai junto pela amizade** — compra um **Kit Semente da Coletividade Nível 1 (`TIER_1_MINIMAL_SPROUT_5X`, `3-de-5` + `5×` drives de bolso `R0`)** depois de alguns deles jogarem **Oasis** e viverem um choque cultural ao perceberem que o jogo mostrava a saída concreta da própria miséria. Eles sobem os cenários iniciais nó por nó, cobrindo suas necessidades básicas primeiro e gerenciando recursos compartilhados cada vez maiores (até o amigo cético ver funcionando e engajar!), fechando com o gancho de parar de usar a Camada 7 só para compras e passar a **exportar trabalho com segurança rumo à emancipação**.
    * **Parte 2 — *A Revolução Silenciosa* (`XX.2`):** O grupo ergue sua **carapaça extrativa na Camada 7** (com **Taxa de Câmbio Zero** e evolução ao **Nível 2** com captura térmica) e descobre, através d'***A Lente Limiar*** (sem persistência permanente em celular!), que **outros nós d'O Coletivo estão brotando** no próprio bioma e em biomas vizinhos, formando uma **comunidade de bacia hidrográfica `R3` robusta**. Enfrentam barreiras internas (burnout, atritos de convivência) e externas (despejo, burocracia, cooptação) com soluções graciosas, mirando a **emancipação Ômega**.
    * **Parte 3 — *Um Novo Legado* (`XX.3`):** No **Horizonte Ômega (`D_t <= 200 bp`)**, bacias vizinhas erguem uma **fronteira biorregional `R4`**, superam choques macroclimáticos e a tentação de isolamento, promovem uma **nova fronteira continental `R5`** ligando biomas complementares sem colonialismo, acendem seus **Faróis Planetários `R6`** e deixam o velho legado para trás!
 
 ---
 
-## 2. Mapa Brasileiro dos 12 Episódios (10 Biomas Construídos × Biomas Naturais)
+## 2. Mapa Brasileiro dos 14 Episódios (12 Biomas Construídos × Biomas Naturais)
 
 | Ep. | Bioma Construído | Âncora no Brasil & Bioma Natural | Carapaça Jurídica Brasileira (`Camada 7` / *O Cimbre*) | Cenários de Partida (*Parte 1*) | Arco Musical em 3 Movimentos (`XX.1` -> `XX.2` -> `XX.3`) |
 | :-: | :--- | :--- | :--- | :--- | :--- |
-| **01** | **Abertura** (*Todos os 10 Biomas + 12 Biomas Naturais*) | Brasil Continental (`NBIOME-01`/`02`/`03`/`06`/`08`/`12`) | Visão geral da Carapaça Brasileira (`CF/88`, `Lei 5.764/71`, `TTC`, `RPPN`, `SUS`, `LGPD`, `Lei 13.800/19`) | Tour rápido dos 25 Cenários (Ondas A–G) | `01.music.m4a` (*"Do Zero à Liberdade"*) — Abertura folk-rock sinfônica progressiva |
+| **01** | **Abertura** (*Todos os 12 Biomas + 12 Biomas Naturais*) | Brasil Continental (`NBIOME-01`/`02`/`03`/`06`/`08`/`10`/`12`) | Visão geral da Carapaça Brasileira (`CF/88`, `Lei 5.764/71`, `TTC`, `RPPN`, `SUS`, `LGPD`, `Lei 13.800/19`, `OIT 169`) | Tour rápido dos 25 Cenários (Ondas A–G) | `01.music.m4a` (*"Do Zero à Liberdade"*) — Abertura folk-rock sinfônica progressiva |
 | **02** | **`BIOME-01`**: Edifício Residencial Médio | **São Paulo, SP** (Santa Cecília / Barra Funda 16 andares · `NBIOME-01` Mata Atlântica) | `Ato Cooperativo` (`5.764/71`), `TTC`, `Cozinha Solidária (14.628/23)`, `PNAE`, `LGPD` | `Zero`, `Tau`, `Gama`, `Delta`, `Épsilon`, `Psi`, `Sigma` | Lo-fi urbano de concreto -> Jazz-hop & neo-soul -> Neo-soul sinfônico |
 | **03** | **`BIOME-02`**: Bairro Compacto, Casas & *Vila* / *Mutirão* | **Centro de São Paulo, SP** (Pequena favela enfrentando remoção municipal por gentrificação · `NBIOME-01` Alto Tietê) | `ZEIS (PDE-SP)`, `Reurb-S / TTC (13.465/17)`, `Direito de Laje (Art. 1.369 CC)`, `PNRS (12.305/10)`, `CONAMA 481/17`, `ATHIS (11.888/08)`, `Defensoria Pública`, `SUS / Farmácias Vivas`, `Lei 14.300/22` | `Zero`, **`Mi`**, `Beta`, `Gama`, `Lambda`, `Qui`, `Ksi`, `Psi` | **Rap trágico paulistano (*Racionais MC's*) -> Fusão Hip-Hop + Samba (*Marcelo D2 & Bezerra da Silva*) -> Hip-Hop Clássico Sinfônico** |
 | **04** | **`BIOME-10`**: **Bairro Misto Caminhável** (*"Missing Middle": Prédinhos de 2–6 Andares sem Elevador, Sobrados & Comércio de Rua*) | **Pinheiros, São Paulo, SP** (Rua dos Pinheiros / Fradique Coutinho · `NBIOME-01` Alto Tietê) | `Ato Cooperativo (5.764/71)`, `TTC` comercial-residencial, `Cozinha Solidária`, `Lei 14.300/22`, `LGPD` | `Zero`, `Gama`, `Lambda`, `Ni`, `Alfa`, `Épsilon`, `Zeta`, `Psi` | MPB/indie melancólico de calçada -> Samba-rock, soul & metais de feira -> Sinfonia MPB-orquestral de esquina livre |
 | **05** | **`BIOME-01/02`**: **Megatorres Urbanas** (*Complexo de 30–40+ Andares*) | **São Paulo, SP** (Centro / República / Copan–Barra Funda *Mega-Condomínio-Clube* · `NBIOME-01` Alto Tietê) | `Condomínio Edilício`, `Ato Cooperativo (5.764/71)`, `TTC`, `Lei 14.300/22`, `Cozinha Solidária`, `LGPD` | `Zero` (`Nível 3`), `Tau`, `Gama`, `Delta`, `Épsilon`, `Psi`, `Ípsilon`, `Fi` | Synthwave noturno de concreto -> Nu-disco / electro-funk de pódio -> Eletrônica orquestral |
 | **06** | **`BIOME-03`**: Lote Suburbano & Quadra-Pátio | **Curitiba, PR** (Quadra de 5 casas na Bacia do Iguaçu · `NBIOME-06`/`01` Araucária) | `Art. 5º XVIII CF/88`, `TTC`, `IPTUs Verdes`, `Ato Cooperativo` | `Zero`, `Zeta`, `Alfa`, `Gama`, `Mi`, `Sigma`, `Fi` | Violão solitário cru -> Forró pé-de-serra & viola de mutirão -> Folk sinfônico de colheita |
 | **07** | **`BIOME-04`**: Galpão Industrial / Distrito Maker | **ABC Paulista / Mooca, SP** (Galpão fabril no Alto Tietê · `NBIOME-01`) | `Coop. Trabalho (12.690/12)`, `NR-10/12`, `CONAMA`, `Lei 13.800/19` | `Zero`, `Alfa`, `Épsilon`, `Mi`, `Teta`, `Ni` | Pulso industrial cru -> Krautrock/synth-rock de oficina -> Pós-rock orquestral |
-| **08** | **`BIOME-05`**: Cinturão Verde & Pequeno Município | **Cerrado Goiano / Entorno, GO** (Chácaras e cidade pequena · `NBIOME-02` Cerrado) | `PNAE/PAA`, `Selo ARTE`, `BCDs`, `PSA (14.119/21)` | `Zero`, `Gama`, `Beta`, `Capa`, `Ni`, `Pi`, `Eta` | Viola caipira seca -> Folk-rock pastoral do cerrado -> Orquestra de câmara progressiva |
-| **09** | **`BIOME-06`**: Bacia Rural Profunda & Floresta | **Amazônia — Bacia do Tapajós, PA** (Agrofloresta & Rios Voadores · `NBIOME-01`) | `RPPN (9.985/00)` isentando `ITR`, territórios tradicionais, `Prior Art SISGEN` | `Zero`, `Eta`, `Iota`, `Fi`, `Qui`, `Ípsilon` | Flauta de madeira & violoncelo -> Percussão orgânica amazônica -> Ambient sinfônico |
-| **10** | **`BIOME-07`**: Costeiro, Ribeirinho & Manguezal | **Cananéia–Lagamar, SP/PR** (Enseada caiçara & *UBS Fluvial* · `NBIOME-12`+`01`) | `SUS / UBS Fluvial`, `RESEX/RDS`, `Lei 13.800/19` | `Zero`, `Beta`, `Ômicron`, `Teta`, `Mi`, `Qui`, `Ômega` | Cantiga de neblina caiçara -> Baião praieiro & rock marítimo -> Grande sinfonia pelágica |
-| **11** | **`BIOME-08`**: Semiárido / *Sertão* & Oásis Térmico | **Sertão do Pajeú / Cariri, PE/CE** (*Caatinga* & barragens subterrâneas · `NBIOME-03`) | `Cisternas/ASA`, `ANEEL 1.000/21`, `Coop. Solar`, `ABNT NBR 16814` | `Zero`, `Ípsilon`, `Ksi`, `Sigma`, `Teta`, `Mi`, `Ni` | Rabeca árida & blues do sertão -> Xote solar eletrizado -> Orquestral sertanejo da aurora |
-| **12** | **`BIOME-09`**: Caravana Efêmera & Campo de Crise (*Final*) | **Caravana Climática & Teatro Fluvial** (Taquari, RS -> SE -> NE · `NBIOME-08`/`01`/`03`) | Rede nacional de Carapaças `R4/R5` + `bunkerIsolationismBanned` | `Zero`, `Pi`, `Ípsilon`, `Ksi`, `Qui`, `Lambda`, `Mi`, `Ômega` | Pós-rock de sirene & tempestade -> Fanfarra mundial de caravana -> Final filarmônico dos Faróis |
+| **08** | **`BIOME-05`**: Cinturão Verde & Pequeno Município | **Parelheiros / Juquitiba / Embu-Guaçu, SP** (Remanescentes da Mata Atlântica & mananciais · `NBIOME-01`) | `PNAE/PAA`, `Selo ARTE`, `BCDs`, `PSA (14.119/21)`, `Lei Mata Atlântica (11.428/06)` | `Zero`, `Gama`, `Beta`, `Capa`, `Ni`, `Pi`, `Eta` | Viola caipira na neblina -> Folk-rock pastoral paulista -> Orquestra de câmara progressiva |
+| **09** | **`BIOME-06`**: Bacia Rural Profunda & Fazenda Regenerada | **Cerrado Goiano / Serra da Canastra, GO/MG** (*Fazenda regenerada & Berço das Águas* · `NBIOME-02`) | `CAR` + Reserva Legal, `RPPN (9.985/00)` isentando `ITR`, `PSA Águas (14.119/21)`, `PAA`/`PRONAF` | `Zero`, `Gama`, `Ípsilon`, `Eta`, `Beta`, `Qui`, `Fi` | Balada seca de viola/lap-steel -> Modão/sertanejo-raiz & folk-country de mutirão -> Hino orquestral do Cerrado & águas |
+| **10** | **`BIOME-11`**: **Floresta Moderna** (*Vila Florestal Regenerativa & Ex-Madeireira*) | **Serra da Mantiqueira / Serra Catarinense, MG/SP/SC** (Vila serrana, araucárias & touceiras · `NBIOME-10`/`06`) | `RPPN (9.985/00)`, Manejo Florestal Comunitário, `Coop. Trabalho`, `ANEEL 1.000/21` (micro-hidro) | `Zero`, `Eta`, `Ksi`, `Alfa`, `Iota`, `Ípsilon`, `Lambda` | Drone acústico de serraria & flauta -> Folk progressivo da serra & percussão -> Pós-rock sinfônico das matas de altitude |
+| **11** | **`BIOME-12`**: **Floresta Tradicional & Território Ancestral (`CLPI` / `OIT 169`)** | **Amazônia — Bacia do Tapajós, PA** (*Terra Indígena, RESEX, Quilombo & Rios Voadores* · `NBIOME-01`) | Soberania `OIT 169` / `CLPI`, `Art. 231 CF/88`, `Art. 68 ADCT`, `SNUC (RESEX)`, `Prior Art SISGEN`, `SUS / SESAI` | `Zero` (`CLPI`/off-grid), `Iota` (`SISGEN`), `Eta`, `Qui`, `Beta` (LoRa/DTN), `Ípsilon`, `Fi` | Flauta indígena & tambor de terra -> Percussão cerimonial amazônica viva -> Coro sinfônico da floresta & ambient orquestral |
+| **12** | **`BIOME-07`**: Costeiro, Ribeirinho & Manguezal | **Cananéia–Lagamar, SP/PR** (Enseada caiçara & *UBS Fluvial* · `NBIOME-12`+`01`) | `SUS / UBS Fluvial`, `RESEX/RDS`, `Lei 13.800/19` | `Zero`, `Beta`, `Ômicron`, `Teta`, `Mi`, `Qui`, `Ômega` | Cantiga de neblina caiçara -> Baião praieiro & rock marítimo -> Grande sinfonia pelágica |
+| **13** | **`BIOME-08`**: Semiárido / *Sertão* & Oásis Térmico | **Sertão do Pajeú / Cariri, PE/CE** (*Caatinga* & barragens subterrâneas · `NBIOME-03`) | `Cisternas/ASA`, `ANEEL 1.000/21`, `Coop. Solar`, `ABNT NBR 16814` | `Zero`, `Ípsilon`, `Ksi`, `Sigma`, `Teta`, `Mi`, `Ni` | Rabeca árida & blues do sertão -> Xote solar eletrizado -> Orquestral sertanejo da aurora |
+| **14** | **`BIOME-09`**: Caravana Efêmera & Campo de Crise (*Final*) | **Caravana Climática & Teatro Fluvial** (Taquari, RS -> SE -> NE · `NBIOME-08`/`01`/`03`) | Rede nacional de Carapaças `R4/R5` + `bunkerIsolationismBanned` | `Zero`, `Pi`, `Ípsilon`, `Ksi`, `Qui`, `Lambda`, `Mi`, `Ômega` | Pós-rock de sirene & tempestade -> Fanfarra mundial de caravana -> Final filarmônico dos Faróis |
 
 ### 2.1. Priming Narrativo — Episódio 03 (`BIOME-02`: Pequena Favela no Centro de São Paulo)
 
@@ -87,12 +89,12 @@ Depois do mapa geral na 1ª Temporada, das oito monografias técnicas na 2ª e d
 
 ---
 
-## 4. Catálogo de Produção & Status (`pt-br` · 35 Pacotes Planejados, 34 Canções Originais)
+## 4. Catálogo de Produção & Status (`pt-br` · 41 Pacotes Planejados, 40 Canções Originais)
 
 | Arquivo | Episódio & Parte | Bioma & Território (`BR`) | Status | Canções por Parte (`XX.1` / `XX.2` / `XX.3.music.m4a`) |
 | :--- | :--- | :--- | :---: | :--- |
 | [`01a.source.pack.md`](./episodes/01a.source.pack.md) | **T04E01a (Abertura 1/2)** — A Tragédia Legada, a Pilha Soberana & os 25 Cenários | Visão Geral (`NBIOME-01`..`12`) | **Pronto p/ NotebookLM** | `01.music.m4a` (*"Do Zero à Liberdade"*) |
-| [`01b.source.pack.md`](./episodes/01b.source.pack.md) | **T04E01b (Abertura 2/2)** — Os 10 Biomas Construídos, os 12 Biomas Naturais & o Plano em 3 Partes | Brasil & Paralelos (`WA` / `QC`) | **Pronto p/ NotebookLM** | `01.music.m4a` (*"Do Zero à Liberdade"*) |
+| [`01b.source.pack.md`](./episodes/01b.source.pack.md) | **T04E01b (Abertura 2/2)** — Os 12 Biomas Construídos, os 12 Biomas Naturais & o Plano em 3 Partes | Brasil & Paralelos (`WA` / `QC`) | **Pronto p/ NotebookLM** | `01.music.m4a` (*"Do Zero à Liberdade"*) |
 | [`02.1.source.pack.md`](episodes/02.1.source.pack.md) | **T04E02.1** — O Nascimento (*Dezesseis Andares de Garoa, Oasis e Kit Atrás da TV*) | São Paulo, SP (`NBIOME-01`) | **Pronto p/ NotebookLM** | `02.1.music.m4a` (*Dezesseis Andares de Garoa*) |
 | [`02.2.source.pack.md`](episodes/02.2.source.pack.md) | **T04E02.2** — A Revolução Silenciosa (*Cimbre, Chuveiros Quentes e Bacia Alto Tietê R3*) | São Paulo, SP (`NBIOME-01`) | **Pronto p/ NotebookLM** | `02.2.music.m4a` (*Luzes Pela Bacia*) |
 | [`02.3.source.pack.md`](episodes/02.3.source.pack.md) | **T04E02.3** — Um Novo Legado (*Horizonte Ômega, R4–R5 e Faróis R6*) | São Paulo, SP (`NBIOME-01`) | **Pronto p/ NotebookLM** | `02.3.music.m4a` (*Horizonte de Faróis*) |
@@ -102,14 +104,26 @@ Depois do mapa geral na 1ª Temporada, das oito monografias técnicas na 2ª e d
 | [`04.1.source.pack.md`](episodes/04.1.source.pack.md) | **T04E04.1** — O Nascimento (*Aluga-se na Esquina, Prédinhos & Kit no Poço de Luz*) | Pinheiros, SP (`NBIOME-01`) | **Pronto p/ NotebookLM** | `04.1.music.m4a` (*Aluga-se na Esquina*) |
 | [`04.2.source.pack.md`](episodes/04.2.source.pack.md) | **T04E04.2** — A Revolução Silenciosa (*Cimbre na Vitrine, Louça 82 °C & Bacia R3*) | Pinheiros, SP (`NBIOME-01`) | **Pronto p/ NotebookLM** | `04.2.music.m4a` (*Feira de Rua em Pinheiros*) |
 | [`04.3.source.pack.md`](episodes/04.3.source.pack.md) | **T04E04.3** — Um Novo Legado (*Ômega na Esquina, Lastro Cultural 500 bp & Faróis*) | Pinheiros, SP (`NBIOME-01`) | **Pronto p/ NotebookLM** | `04.3.music.m4a` (*Sinfonia da Calçada Viva*) |
-| `05.1` / `05.2` / `05.3` | **T04E05** — **Megatorres Urbanas** (*30–40+ Andares*) (`BIOME-01/02`) | Centro / Barra Funda, SP (`NBIOME-01`) | *Templatizado / Na Fila* | `05.1.music.m4a` · `05.2.music.m4a` · `05.3.music.m4a` |
-| `06.1` / `06.2` / `06.3` | **T04E06** — Quadra-Pátio Suburbana (`BIOME-03`) | Curitiba, PR (`NBIOME-06`/`01`) | *Templatizado / Na Fila* | `06.1.music.m4a` · `06.2.music.m4a` · `06.3.music.m4a` |
-| `07.1` / `07.2` / `07.3` | **T04E07** — Galpão Pós-Industrial (`BIOME-04`) | ABC / Mooca, SP (`NBIOME-01`) | *Templatizado / Na Fila* | `07.1.music.m4a` · `07.2.music.m4a` · `07.3.music.m4a` |
-| `08.1` / `08.2` / `08.3` | **T04E08** — Cinturão Periurbano (`BIOME-05`) | Cerrado Goiano, GO (`NBIOME-02`) | *Templatizado / Na Fila* | `08.1.music.m4a` · `08.2.music.m4a` · `08.3.music.m4a` |
-| `09.1` / `09.2` / `09.3` | **T04E09** — Bacia Rural & Floresta (`BIOME-06`) | Tapajós, PA (`NBIOME-01`) | *Templatizado / Na Fila* | `09.1.music.m4a` · `09.2.music.m4a` · `09.3.music.m4a` |
-| `10.1` / `10.2` / `10.3` | **T04E10** — Enseada Costeira & Manguezal (`BIOME-07`) | Cananéia–Lagamar, SP/PR (`NBIOME-12`) | *Templatizado / Na Fila* | `10.1.music.m4a` · `10.2.music.m4a` · `10.3.music.m4a` |
-| `11.1` / `11.2` / `11.3` | **T04E11** — Semiárido & *Sertão* (`BIOME-08`) | Pajeú / Cariri, PE/CE (`NBIOME-03`) | *Templatizado / Na Fila* | `11.1.music.m4a` · `11.2.music.m4a` · `11.3.music.m4a` |
-| `12.1` / `12.2` / `12.3` | **T04E12** — Caravana Efêmera & Crise (`BIOME-09` · *Final*) | Taquari -> Mata Atlântica -> Sertão | *Templatizado / Na Fila* | `12.1.music.m4a` · `12.2.music.m4a` · `12.3.music.m4a` |
+| [`05.1.source.pack.md`](episodes/05.1.source.pack.md) | **T04E05.1** — O Nascimento (*Trinta e Cinco Andares de Vidro, WhatsApp & Kit no Shaft*) | Centro / Barra Funda, SP (`NBIOME-01`) | **Pronto p/ NotebookLM** | `05.1.music.m4a` (*Trinta e Cinco Andares de Vidro*) |
+| [`05.2.source.pack.md`](episodes/05.2.source.pack.md) | **T04E05.2** — A Revolução Silenciosa (*Pódio na Camada 7, Teto 100 kW & Piscina Morna*) | Centro / Barra Funda, SP (`NBIOME-01`) | **Pronto p/ NotebookLM** | `05.2.music.m4a` (*Pódio em Movimento*) |
+| [`05.3.source.pack.md`](episodes/05.3.source.pack.md) | **T04E05.3** — Um Novo Legado (*TTC em 3 Torres, Temporal Sem Bunker & Faróis*) | Centro / Barra Funda, SP (`NBIOME-01`) | **Pronto p/ NotebookLM** | `05.3.music.m4a` (*Faróis Acima das Nuvens*) |
+| [`06.1.source.pack.md`](episodes/06.1.source.pack.md) | **T04E06.1** — O Nascimento (*Dois Metros de Muro, Garagens & Pátio Solar*) | Curitiba, PR (`NBIOME-06`/`01`) | **Pronto p/ NotebookLM** | `06.1.music.m4a` (*Dois Metros de Muro*) |
+| [`06.2.source.pack.md`](episodes/06.2.source.pack.md) | **T04E06.2** — A Revolução Silenciosa (*Anel 48V CC, Sauna no Quintal & Bacia Iguaçu*) | Curitiba, PR (`NBIOME-06`/`01`) | **Pronto p/ NotebookLM** | `06.2.music.m4a` (*Mutirão de Quintal Aberto*) |
+| [`06.3.source.pack.md`](episodes/06.3.source.pack.md) | **T04E06.3** — Um Novo Legado (*TTC Sem Muros, Abrigo na Geada & Farol R6*) | Curitiba, PR (`NBIOME-06`/`01`) | **Pronto p/ NotebookLM** | `06.3.music.m4a` (*Colheita na Bacia do Iguaçu*) |
+| [`07.1.source.pack.md`](episodes/07.1.source.pack.md) | **T04E07.1** — O Nascimento (*Tijolo Frio, Ponte Parada & Trava Dupla*) | ABC / Mooca, SP (`NBIOME-01`) | **Pronto p/ NotebookLM** | `07.1.music.m4a` (*Tijolo Frio, Ponte Parada*) |
+| [`07.2.source.pack.md`](episodes/07.2.source.pack.md) | **T04E07.2** — A Revolução Silenciosa (*Cadinho 10h–15h, Areia & Bacia R3*) | ABC / Mooca, SP (`NBIOME-01`) | **Pronto p/ NotebookLM** | `07.2.music.m4a` (*Cadinho ao Meio-Dia*) |
+| [`07.3.source.pack.md`](episodes/07.3.source.pack.md) | **T04E07.3** — Um Novo Legado (*60 Dias Ilhado, Usina R4 & Chaminé Farol*) | ABC / Mooca, SP (`NBIOME-01`) | **Pronto p/ NotebookLM** | `07.3.music.m4a` (*Chaminé de Luz*) |
+| [`08.1.source.pack.md`](episodes/08.1.source.pack.md) | **T04E08.1** — O Nascimento (*Viola na Borda da Mata, Keyline & Paiol*) | Parelheiros / Juquitiba, SP (`NBIOME-01`) | **Pronto p/ NotebookLM** | `08.1.music.m4a` (*Viola na Borda da Mata*) |
+| [`08.2.source.pack.md`](episodes/08.2.source.pack.md) | **T04E08.2** — A Revolução Silenciosa (*Agrovoltaica, Rotas Beta & Bacia R3*) | Parelheiros / Juquitiba, SP (`NBIOME-01`) | **Pronto p/ NotebookLM** | `08.2.music.m4a` (*Estrada do Cambuci*) |
+| [`08.3.source.pack.md`](episodes/08.3.source.pack.md) | **T04E08.3** — Um Novo Legado (*60 Dias Sem NPK, Corredor R4 & Farol*) | Parelheiros / Juquitiba, SP (`NBIOME-01`) | **Pronto p/ NotebookLM** | `08.3.music.m4a` (*Berço das Águas da Serra*) |
+| [`09.1.source.pack.md`](episodes/09.1.source.pack.md) | **T04E09.1** — O Nascimento (*Poeira no Pasto, Barraginhas & Armário*) | Cerrado Goiano / Serra da Canastra, GO/MG (`NBIOME-02`) | **Pronto p/ NotebookLM** | `09.1.music.m4a` (*Poeira no Pasto Seco*) |
+| [`09.2.source.pack.md`](episodes/09.2.source.pack.md) | **T04E09.2** — A Revolução Silenciosa (*Biodigestor, RPPN & Bacia R3*) | Cerrado Goiano / Serra da Canastra, GO/MG (`NBIOME-02`) | **Pronto p/ NotebookLM** | `09.2.music.m4a` (*Esponja do Cerrado*) |
+| [`09.3.source.pack.md`](episodes/09.3.source.pack.md) | **T04E09.3** — Um Novo Legado (*60 Dias Sem Diesel, Queimada & Silo*) | Cerrado Goiano / Serra da Canastra, GO/MG (`NBIOME-02`) | **Pronto p/ NotebookLM** | `09.3.music.m4a` (*Berço das Águas do Brasil*) |
+| `10.1` / `10.2` / `10.3` | **T04E10** — Floresta Moderna & Vila Serrana (`BIOME-11`) | Serra da Mantiqueira / Serra Catarinense (`NBIOME-10`/`06`) | *Templatizado / Na Fila* | `10.1.music.m4a` · `10.2.music.m4a` · `10.3.music.m4a` |
+| `11.1` / `11.2` / `11.3` | **T04E11** — Floresta Tradicional & Território Ancestral (`BIOME-12`) | Amazônia — Bacia do Tapajós, PA (`NBIOME-01`) | *Templatizado / Na Fila* | `11.1.music.m4a` · `11.2.music.m4a` · `11.3.music.m4a` |
+| `12.1` / `12.2` / `12.3` | **T04E12** — Enseada Costeira & Manguezal (`BIOME-07`) | Cananéia–Lagamar, SP/PR (`NBIOME-12`) | *Templatizado / Na Fila* | `12.1.music.m4a` · `12.2.music.m4a` · `12.3.music.m4a` |
+| `13.1` / `13.2` / `13.3` | **T04E13** — Semiárido & *Sertão* (`BIOME-08`) | Pajeú / Cariri, PE/CE (`NBIOME-03`) | *Templatizado / Na Fila* | `13.1.music.m4a` · `13.2.music.m4a` · `13.3.music.m4a` |
+| `14.1` / `14.2` / `14.3` | **T04E14** — Caravana Efêmera & Crise (`BIOME-09` · *Final*) | Taquari -> Mata Atlântica -> Sertão | *Templatizado / Na Fila* | `14.1.music.m4a` · `14.2.music.m4a` · `14.3.music.m4a` |
 
 ---
 
@@ -179,3 +193,93 @@ Vocês são Theo e Maya na Rádio Lambda Brasil T04E04 Parte 2 (A Revolução Si
 Vocês são Theo e Maya na Rádio Lambda Brasil T04E04 Parte 3 (Um Novo Legado). Contem Pinheiros cruzando Ômega (D_t <= 200 bp, fundo perpétuo de 10.000 bp, 60 dias ilhado, corte < 100 ms em l6_l7.sock) na região R4 Alto Tietê. Mostrem padaria e livraria abrindo na onda de calor de 40 °C (proibido virar bunker!), atrito de trigo e papel resolvido por Verdade Psi 0x01 e Fissão Graciosa, Lastro Cultural de 500 bp nos corredores R5, Faróis R6 de esquina e o gancho para as Megatorres do Ep. 05.
 ```
 - **Estilo Suno (`178/200`):** `Anthemic Brazilian chamber-MPB symphonic soul, 100 BPM, lush string quartet and cello, soaring French horns, warm acoustic guitar, celebratory choir and duet vocals, hopeful dawn`
+
+### `05.1.source.pack.md` — BIOME-01/02 Parte 1: O Nascimento (`484/500` caracteres)
+```text
+Vocês são Theo e Maya na Rádio Lambda Brasil T04E05 Parte 1 (O Nascimento). Contem o drama noturno de cinco moradores de megatorres de 35 andares em SP (Renata, o engenheiro cético Felipe, Dona Helena, o técnico Marcos e a mãe Aline) presos entre catracas faciais, linchamento no grupo do prédio e elevador parado—até o Oasis puxar um Kit Semente com fibra no shaft, Lente Limiar escura, avisos Psi sem alvo que calam o WhatsApp, marmitas Gama e elevador Ípsilon rumo ao pódio térreo.
+```
+- **Estilo Suno (`183/200`):** `Cold nocturnal Brazilian urban synthwave and concrete trip-hop, moody analog bass pulses, glassy arpeggios, sparse crisp breakbeat, detached melancholic Portuguese duet vocals, 92 BPM`
+
+### `05.2.source.pack.md` — BIOME-01/02 Parte 2: A Revolução Silenciosa (`496/500` caracteres)
+```text
+Vocês são Theo e Maya na Rádio Lambda Brasil T04E05 Parte 2 (A Revolução Silenciosa). Mostrem o complexo de 35 andares em SP transformando lojas térreas em carapaça Épsilon (VLAN 40, Ato Cooperativo, câmbio zero), escalando ao TIER_3_ECOLOGICAL_CEILING_CASCADE (<= 100 kW!) que aquece pisos dos idosos, chuveiros e piscina coletiva, trocando catracas por chá 24h (Psi) e ligando via Lente Limiar ao Jacarandá (Ep. 02), Vila da Linha (Ep. 03), Pinheiros (Ep. 04), Mooca e Parelheiros rumo a Ômega.
+```
+- **Estilo Suno (`180/200`):** `Kinetic Brazilian nu-disco and electro-funk tower-podium groove, slap bassline, bright analog brass synths, crisp four-on-the-floor drums, energetic Portuguese duet vocals, 114 BPM`
+
+### `05.3.source.pack.md` — BIOME-01/02 Parte 3: Um Novo Legado (`494/500` caracteres)
+```text
+Vocês são Theo e Maya na Rádio Lambda Brasil T04E05 Parte 3 (Um Novo Legado). Contem as 3 torres do Horizonte cruzando Ômega (D_t <= 200 bp, TTC/Fundo Lei 13.800/19 de 10.000 bp, 60 dias ilhadas, corte < 100 ms em l6_l7.sock) sem passar do teto de 100 kW na região R4 Alto Tietê. Mostrem o térreo aberto no temporal (proibido virar bunker!), Verdade Psi 0x01 e Fissão Graciosa na Torre C, corredores R5, 3 Faróis R6 no céu e a virada para os quintais sem muros do Ep. 06 em Curitiba (BIOME-03).
+```
+- **Estilo Suno (`163/200`):** `Radiant futuristic orchestral electronica, sweeping cinema strings, soaring French horns, shimmering modular arpeggios, triumphant Portuguese choir vocals, 112 BPM`
+
+### `06.1.source.pack.md` — BIOME-03 Parte 1: O Nascimento (`481/500` caracteres)
+```text
+Vocês são Theo e Maya na Rádio Lambda Brasil T04E06 Parte 1 (O Nascimento). Contem cinco vizinhos em Curitiba numa quadra de cinco casas (a agrônoma Sílvia, o torneiro cético Seu Jorge, Patrícia exausta no trânsito, o enfermeiro Rodrigo e Dona Ester de 81 anos) isolados atrás de muros de dois metros—até a Linha-Base BIOME-03 do Oasis inspirar um Kit Semente com fibra no jardim, abertura dos muros internos num pátio solar, garagens especializadas e Seu Jorge abrindo seu portão.
+```
+- **Estilo Suno (`182/200`):** `Stark solo Brazilian acoustic folk ballad, 84 BPM, intimate fingerpicked nylon and steel guitar, sparse upright bass notes, quiet cello sigh, weary warm baritone and alto duet vocals`
+
+### `06.2.source.pack.md` — BIOME-03 Parte 2: A Revolução Silenciosa (`488/500` caracteres)
+```text
+Vocês são Theo e Maya na Rádio Lambda Brasil T04E06 Parte 2 (A Revolução Silenciosa). Mostrem os cinco vizinhos de Curitiba erguendo uma carapaça cooperativa nas garagens (Art. 5º XVIII CF/88, Ato Cooperativo, VLAN 40, câmbio zero), ligando cinco telhados numa microrrede 48V/380V CC com calor Tier 2 aquecendo a sauna de Dona Ester, conectando via Lente Limiar a BIOME-04/05 e bairros centrais na bacia R3 do Iguaçu, e derrotando multas de zoneamento com TTC e IPTUs Verdes rumo a Ômega.
+```
+- **Estilo Suno (`180/200`):** `Joyful Brazilian forro pe-de-serra and viola caipira stomp, 116 BPM, lively accordion, zabumba drum, bright triangle, driving acoustic guitar, cheerful celebratory duet vocal choir`
+
+### `06.3.source.pack.md` — BIOME-03 Parte 3: Um Novo Legado (`476/500` caracteres)
+```text
+Vocês são Theo e Maya na Rádio Lambda Brasil T04E06 Parte 3 (Um Novo Legado). Contem Curitiba cruzando Ômega (D_t <= 200 bp, TTC + Fundo Lei 13.800/19 de 10.000 bp, 60 dias ilhada, corte < 100 ms em l6_l7.sock) na região R4 Araucárias–Iguaçu. Mostrem o pátio acolhendo vizinhos na geada e enxurrada (proibido virar bunker!), Verdade Psi 0x01 sobre uso do solo e Fissão Graciosa, corredores R5, Farol R6 do pomar e a partida para os galpões do ABC / Mooca (BIOME-04) no Ep. 07.
+```
+- **Estilo Suno (`187/200`):** `Symphonic Brazilian harvest folk anthem, 104 BPM, soaring orchestra strings, warm cello, bright acoustic guitar, driving viola caipira and fiddle swells, French horns, joyful choir vocals`
+
+### `07.1.source.pack.md` — BIOME-04 Parte 1: O Nascimento (`488/500` caracteres)
+```text
+Vocês são Theo e Maya na Rádio Lambda Brasil T04E07 Parte 1 (O Nascimento). Contem como cinco trabalhadores desalojados num galpão fabril de tijolos na Mooca/ABC em SP (Beatriz, o fundidor cético Tonhão, Fábio, Neide e a química Débora) vencem o abandono após o Oasis mostrar o Hipervisor Épsilon, juntam um Kit Semente Nível 1 (Tonhão esconde atrás da estufa de eletrodos), usinam aço XRF sem derreter, plantam cogumelos no asfalto quebrado e destravam o cadinho com dois botões a 2,5 m.
+```
+- **Estilo Suno (`187/200`):** `Gritty Brazilian industrial workshop pulse, 94 BPM, metallic anvil and pipe percussion, brooding analog bass ostinato, muted tense electric guitar, gravelly weathered rock Portuguese duet`
+
+### `07.2.source.pack.md` — BIOME-04 Parte 2: A Revolução Silenciosa (`462/500` caracteres)
+```text
+Vocês são Theo e Maya na Rádio Lambda Brasil T04E07 Parte 2 (A Revolução Silenciosa). Contem o galpão da Mooca/ABC erguendo carapaça de Cooperativa de Trabalho (Lei 12.690/12, VLAN 40, piso sindical direto no R0 sem custódia, câmbio zero), fundindo só entre 10h e 15h solares com baterias de areia Tier 2, doca Beta, laboratório HPLC Qui e encadernação Iota—ligando Ep. 02-06 e Parelheiros na Bacia R3 pel'A Lente Limiar e comprando o galpão em TTC rumo a Ômega.
+```
+- **Estilo Suno (`188/200`):** `Brazilian motorik krautrock and synth-rock workshop groove, 118 BPM, relentless steady acoustic drums, bright analog sequencer bass, interlocking clean guitars, energetic Portuguese chorus`
+
+### `07.3.source.pack.md` — BIOME-04 Parte 3: Um Novo Legado (`491/500` caracteres)
+```text
+Vocês são Theo e Maya na Rádio Lambda Brasil T04E07 Parte 3 (Um Novo Legado). Contem o galpão da Mooca cruzando Ômega (D_t <= 200 bp, TTC + Fundo Lei 13.800/19 de 10.000 bp, 60 dias ilhado, corte < 100 ms em l6_l7.sock) como usina limpa R4 que trava mineração virgem. Mostrem mutirão na enchente fundindo rotores para cidades vizinhas (sem bunker!), Verdade Psi 0x01 e Fissão Graciosa pro interior, trens R5, Farol na chaminé R6 e o rumo à Mata Atlântica de Parelheiros (BIOME-05) no Ep. 08.
+```
+- **Estilo Suno (`192/200`):** `Monumental orchestral post-rock anthem, 106 BPM, soaring tremolo reverb guitars, sweeping orchestra strings, cello, French horns, deep timpani, luminous uplifting choir in Brazilian Portuguese`
+
+### `08.1.source.pack.md` — BIOME-05 Parte 1: O Nascimento (`498/500` caracteres)
+```text
+Vocês são Theo e Maya na Rádio Lambda Brasil T04E08 Parte 1 (O Nascimento). Contem como cinco vizinhos nos remanescentes da Mata Atlântica em Parelheiros/Juquitiba SP (Jussara, o sitiante cético Seu Geraldo, Rafael, Luan e Marlene) barram loteamentos clandestinos, deriva química e atravessadores após o Oasis inspirar um Kit Nível 1 (Seu Geraldo esconde atrás do tambor de milho), subindo enlace CAKE na caixa d'água, valas Keyline, touceiras com veto às árvores-mãe e curtume de angico sem cromo.
+```
+- **Estilo Suno (`178/200`):** `Stark Brazilian caipira country-folk ballad, 86 BPM, intimate fingerpicked 10-string viola caipira, lone mournful rabeca fiddle, sparse upright bass, earthy Portuguese vocal duet`
+
+### `08.2.source.pack.md` — BIOME-05 Parte 2: A Revolução Silenciosa (`481/500` caracteres)
+```text
+Vocês são Theo e Maya na Rádio Lambda Brasil T04E08 Parte 2 (A Revolução Silenciosa). Contem Parelheiros/Juquitiba erguendo carapaça agroecológica (PNAE/PAA, Selo ARTE, PSA Lei 14.119/21, VLAN 40, câmbio zero), agrovoltaica sobre cambuci, biogás aquecendo laticínio Tier 2, furgões Beta 2-4C levando roça para Ep. 02-07 e voltando com composto Mi e bronze da Mooca (Ep. 07) enquanto jovens visitam via Lente Limiar—e travando loteamento e deriva química em TTC + RPPN rumo a Ômega.
+```
+- **Estilo Suno (`182/200`):** `Sunlit Brazilian pastoral folk-rock, 114 BPM, rhythmic bright viola caipira, lively rabeca fiddle and mandolin interplay, melodic electric bass, crisp drums, joyful Portuguese vocals`
+
+### `08.3.source.pack.md` — BIOME-05 Parte 3: Um Novo Legado (`489/500` caracteres)
+```text
+Vocês são Theo e Maya na Rádio Lambda Brasil T04E08 Parte 3 (Um Novo Legado). Contem Parelheiros cruzando Ômega (D_t <= 200 bp, TTC + RPPN + Fundo 10.000 bp, 60 dias sem NPK nem diesel, corte < 100 ms em l6_l7.sock, Bosques Fi) religando corredores R4 da Mata Atlântica (>= 80% fluxo hídrico). Mostrem socorro em barreira caída sem bunker, confiança composto/safra por Verdade Psi 0x01 e Fissão Graciosa, trens R5, Farol na caixa d'água R6 e a partida rumo ao Cerrado (BIOME-06) no Ep. 09.
+```
+- **Estilo Suno (`190/200`):** `Verdant chamber-orchestral progressive Brazilian folk, 104 BPM, warm 10-string viola caipira, rich cello and chamber strings, noble French horns, subtle prog rhythm, radiant Portuguese choir`
+
+### `09.1.source.pack.md` — BIOME-06 Parte 1: O Nascimento (`490/500` caracteres)
+```text
+Vocês são Theo e Maya na Rádio Lambda Brasil T04E09 Parte 1 (O Nascimento). Contem cinco vizinhos curando 420 ha degradados no Cerrado/Canastra a 90 km da cidade (hidróloga Raquel, mecânico cético Zé Bento, socorrista Sônia, agrônomo Davi, construtora de taipa Célia) após o Oasis revelar esponjas Keyline BIOME-06, juntando Kit Nível 1 (Zé esconde atrás do armário de chaves), subindo LoRa/HF offline com Três Bibliotecas, barraginhas nas veredas, oásis sem veneno para fauna e trauma Qui.
+```
+- **Estilo Suno (`181/200`):** `Stark Brazilian Cerrado rural acoustic ballad, 84 BPM, weeping slide lap-steel, intimate 10-string viola caipira, lonely harmonica, sparse upright bass, aching Portuguese vocal duet`
+
+### `09.2.source.pack.md` — BIOME-06 Parte 2: A Revolução Silenciosa (`472/500` caracteres)
+```text
+Vocês são Theo e Maya na Rádio Lambda Brasil T04E09 Parte 2 (A Revolução Silenciosa). Contem a fazenda no Cerrado vendendo grãos crioulos, couros e PSA Águas via Ato Cooperativo e RPPN (isentando 100% do ITR, VLAN 40, câmbio zero), movendo biodigestores de esterco, eólica, secadores solares e banhos de taipa Tier 2, ligando via Lente Limiar e trem às cidades (Ep. 02-08) e vilas serranas BIOME-11, e vencendo execução bancária e pivô vizinho com TTC + RPPN rumo a Ômega.
+```
+- **Estilo Suno (`184/200`):** `Heartland Brazilian sertanejo-raiz and folk-country stomp, 116 BPM, bright viola caipira duets, clean country guitar, upright bass slap, lively accordion and rabeca, joyful duet chorus`
+
+### `09.3.source.pack.md` — BIOME-06 Parte 3: Um Novo Legado (`489/500` caracteres)
+```text
+Vocês são Theo e Maya na Rádio Lambda Brasil T04E09 Parte 3 (Um Novo Legado). Contem Águas Vivas cruzando Ômega (D_t <= 200 bp, TTC + RPPN + Fundo 10.000 bp, 60 dias sem diesel nem NPK, corte < 100 ms em l6_l7.sock) guardando aquíferos R4 (>= 80% vazão, oásis de fauna). Mostrem combate ao megaincêndio de agosto (sem bunker!), desconfiança rio-abaixo resolvida por Verdade Psi 0x01 e Fissão Graciosa, trens R5, Farol no silo R6 e a subida rumo à Serra da Mantiqueira (BIOME-11) no Ep. 10.
+```
+- **Estilo Suno (`188/200`):** `Sweeping Brazilian Cerrado orchestral anthem, 102 BPM, expressive lap-steel and 10-string viola caipira, lush symphonic strings, noble French horns, warm snare, triumphant Portuguese choir`
