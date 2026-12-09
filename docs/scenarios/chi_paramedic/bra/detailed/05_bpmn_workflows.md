@@ -85,3 +85,72 @@ flowchart LR
     D["NodeDecommissionIntent (Descomissionamento Limpo de 6 Portões)\n1. Continuidade de Pacientes Ativos | 2. Dotação em Cadeia Fria e Pirólise Mi\n3. 0 Prontuários R0 Abertos | 4. Três Bibliotecas e BBS+ | 5. L3=0 | 6. KMS <100ms"]
     G --> E --> D
 ```
+
+---
+
+## 5. Montagem 3: Redução de Danos Não-Carcerária, Estabilização Somática, Reparação Restaurativa, Epistemologia Humana & Ofício Terapêutico Voluntário (`SubstanceUseHarmReductionAndTherapeuticRecoveryMontageV50` / `ChiSigmaPsiIotaSubstanceRecoveryProcess`)
+
+```mermaid
+flowchart TD
+    ChiHR["1. Cenário Qui: Redução de Danos & Santuário Antimanicomial\nSocorro Naloxona < 500 ms Sem Polícia | Checagem Anônima HPLC/GC-MS/FTIR (Alertas k >= 5)\nDesintoxicação/MAT Voluntária Sem Trancas | B_baseline = 10.000 bp Incondicional | Drive de Bolso R0"]
+    SigmaSomatic["2. Cenário Sigma: Estabilização Somática Sem Culpa\nRecaída = Sinal Somático (relapsePunishmentOrShamingBanned == true)\nLicença-Cuidado Duplo Congelamento | Suíte <= 300 cB | Banhos Zeta | Animais Companheiros | Anti-Martírio"]
+    PsiBoundary{"Ameaça Aguda de Violência ou Coerção?"}
+    PsiSafeHarbor["3A. Cenário Psi + Ômicron: Desvio Porto Seguro < 500 ms\nRefúgio Não-Carcerário + Polígono No-Transit Beta (Zero Polícia, Zero Jaulas)"]
+    PsiHearth["3B. Cenário Psi: Lareira de Paz Sem Gravação (0 Bytes Áudio)\nReparação de Confiança Informada pelo Trauma | Zero Estigma | SystemicRootCauseIntent"]
+    IotaHumane["4. Cenário Iota: Compreensão Epistêmica Humana\nLetramento Comunitário em Neurobiologia e Desarraigo (moralisticPathologizingDogmaBanned == true)\nReplicação Empírica N >= 3 com Dados Despersonalizados k >= 5"]
+    VoluntaryCraft["5. Trabalho Terapêutico Voluntário (Capa + Alfa + Gama + Beta + Eta/Lambda/Ômicron)\ncoerciveOrUnpaidRehabLaborBanned == true | Pausa Sem Culpa em 1 Toque | Trava Objetiva Não-Moralista Capa\nArtesanato Manual (Alfa) | Pão & Ervas (Gama) | Triciclo & Trilhas ao Sol (Beta) | Árvores & Música (Eta/Lambda)"]
+
+    ChiHR --> SigmaSomatic --> PsiBoundary
+    PsiBoundary -->|"Sim (Fronteira Rígida de Segurança)"| PsiSafeHarbor
+    PsiBoundary -->|"Não (Reparação Relacional)"| PsiHearth
+    SigmaSomatic --> IotaHumane
+    PsiHearth --> VoluntaryCraft
+    IotaHumane --> VoluntaryCraft
+```
+
+#### BPMN 2.0 XML Executável — `ChiSigmaPsiIotaSubstanceRecoveryProcess`
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                  xmlns:col="https://w3id.org/collective/v1/"
+                  id="Defs_ChiSigmaPsiIotaSubstanceRecovery"
+                  targetNamespace="https://w3id.org/collective/v1/bpmn/chi_paramedic">
+  <bpmn:process id="ChiSigmaPsiIotaSubstanceRecoveryProcess"
+                name="Redução de Danos Não-Carcerária, Estabilização Somática, Reparação Restaurativa, Epistemologia Humana &amp; Trabalho Terapêutico Voluntário"
+                isExecutable="true"
+                col:zeroFloatVerified="true">
+    <bpmn:startEvent id="Start_SubstanceSanctuary" name="Receber SubstanceUseHarmReductionAndSanctuaryIntent"/>
+    <bpmn:serviceTask id="Task_ChiHarmReductionAndDrugCheck"
+                      name="Executar Socorro de Overdose Sem Polícia &lt;= 500 ms, Checagem Anônima HPLC/GC-MS/FTIR (Alertas k &gt;= 5), B_baseline = 10000 bp Incondicional &amp; Desintoxicação/MAT Voluntária Sem Trancas (Drive R0)"
+                      col:scenarioSlug="chi_paramedic"/>
+    <bpmn:serviceTask id="Task_SigmaSomaticStabilization"
+                      name="Ativar Licença-Cuidado com Duplo Congelamento Sem Culpa (relapsePunishmentOrShamingBanned == true), Suíte &lt;= 300 cB, Hidroterapia Zeta, Vínculo Animal &amp; Rodízio Anti-Martírio"
+                      col:scenarioSlug="sigma_burnout"/>
+    <bpmn:exclusiveGateway id="Gw_BehavioralSafetyScreen" name="Ameaça Aguda de Violência ou Coerção Presente?"/>
+    <bpmn:serviceTask id="Task_PsiSafeHarborBypass"
+                      name="Acionar Desvio Porto Seguro Não-Carcerário &lt;= 500 ms (Ômicron) &amp; Polígono No-Transit Beta (Zero Polícia, Zero Jaulas)"
+                      col:scenarioSlug="psi_mediation"/>
+    <bpmn:userTask id="Task_PsiPeaceHearthTrustRepair"
+                   name="Facilitar Reparação de Confiança em Lareira de Paz Sem Gravação (0 Bytes de Áudio, Sem Estigma) &amp; Emitir SystemicRootCauseIntent"
+                   col:scenarioSlug="psi_mediation"/>
+    <bpmn:serviceTask id="Task_IotaHumaneEpistemology"
+                      name="Oferecer Letramento Comunitário Humano sobre Dependência (moralisticPathologizingDogmaBanned == true) &amp; Registrar Resultados Empíricos Despersonalizados k &gt;= 5 (N &gt;= 3)"
+                      col:scenarioSlug="iota_epistemic"/>
+    <bpmn:userTask id="Task_VoluntaryTherapeuticCraft"
+                   name="Oferecer Ofício Terapêutico Estritamente Voluntário via Capa/Alfa/Gama/Beta/Eta/Lambda (coerciveOrUnpaidRehabLaborBanned == true, Trava Objetiva Não-Moralista de Segurança, Piso Legal em R0 na L7)"
+                   col:scenarioSlug="kappa_apprenticeship"/>
+    <bpmn:endEvent id="End_DignifiedRecoveryLoop" name="Ciclo Dignificado e Não-Carcerário de Redução de Danos &amp; Pertencimento Sustentado no Livro-Contábil"/>
+
+    <bpmn:sequenceFlow id="Flow_SR1" sourceRef="Start_SubstanceSanctuary" targetRef="Task_ChiHarmReductionAndDrugCheck"/>
+    <bpmn:sequenceFlow id="Flow_SR2" sourceRef="Task_ChiHarmReductionAndDrugCheck" targetRef="Task_SigmaSomaticStabilization"/>
+    <bpmn:sequenceFlow id="Flow_SR3" sourceRef="Task_SigmaSomaticStabilization" targetRef="Gw_BehavioralSafetyScreen"/>
+    <bpmn:sequenceFlow id="Flow_SR4_Safe" name="Ameaça de Segurança (&lt;= 500 ms)" sourceRef="Gw_BehavioralSafetyScreen" targetRef="Task_PsiSafeHarborBypass"/>
+    <bpmn:sequenceFlow id="Flow_SR4_Repair" name="Sem Ameaça (Lareira de Paz)" sourceRef="Gw_BehavioralSafetyScreen" targetRef="Task_PsiPeaceHearthTrustRepair"/>
+    <bpmn:sequenceFlow id="Flow_SR5" sourceRef="Task_PsiSafeHarborBypass" targetRef="End_DignifiedRecoveryLoop"/>
+    <bpmn:sequenceFlow id="Flow_SR6" sourceRef="Task_PsiPeaceHearthTrustRepair" targetRef="Task_IotaHumaneEpistemology"/>
+    <bpmn:sequenceFlow id="Flow_SR7" sourceRef="Task_IotaHumaneEpistemology" targetRef="Task_VoluntaryTherapeuticCraft"/>
+    <bpmn:sequenceFlow id="Flow_SR8" sourceRef="Task_VoluntaryTherapeuticCraft" targetRef="End_DignifiedRecoveryLoop"/>
+  </bpmn:process>
+</bpmn:definitions>
+```

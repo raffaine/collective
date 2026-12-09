@@ -208,6 +208,103 @@
 }
 ```
 
+### 3.3 Montage 3: `SubstanceUseHarmReductionAndTherapeuticRecoveryMontageV50` (`Chi` + `Sigma` + `Psi` + `Iota` + `Kappa`/`Alpha`/`Beta`/`Gamma`)
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "col": "https://w3id.org/collective/v1/",
+    "intentId": "col:intentId",
+    "intentType": "col:intentType",
+    "montageType": "col:montageType",
+    "overdoseDispatchAlertMaxMs": "col:overdoseDispatchAlertMaxMs",
+    "bedsideArrivalElapsedSec": "col:bedsideArrivalElapsedSec",
+    "carceralPoliceDispatchBanned": "col:carceralPoliceDispatchBanned",
+    "forcedDetentionOrInvoluntaryInternmentBanned": "col:forcedDetentionOrInvoluntaryInternmentBanned",
+    "abstinenceConditionedSurvivalBanned": "col:abstinenceConditionedSurvivalBanned",
+    "harmReductionDrugCheckingEnabled": "col:harmReductionDrugCheckingEnabled",
+    "zeroCriminalOrPublicAddictionRecordVerified": "col:zeroCriminalOrPublicAddictionRecordVerified",
+    "relapsePunishmentOrShamingBanned": "col:relapsePunishmentOrShamingBanned",
+    "coerciveOrUnpaidRehabLaborBanned": "col:coerciveOrUnpaidRehabLaborBanned",
+    "therapeuticLaborStrictlyVoluntaryVerified": "col:therapeuticLaborStrictlyVoluntaryVerified",
+    "objectiveHazardousMachinerySafetyGateEnforced": "col:objectiveHazardousMachinerySafetyGateEnforced",
+    "moralisticPathologizingDogmaBanned": "col:moralisticPathologizingDogmaBanned",
+    "zeroIndividualRecoveryTrackingVerified": "col:zeroIndividualRecoveryTrackingVerified",
+    "kAnonymityBatchMinMembers": "col:kAnonymityBatchMinMembers",
+    "baselineCoverageBp": "col:baselineCoverageBp",
+    "storageVolumeCm3": "col:storageVolumeCm3",
+    "transportMassMg": "col:transportMassMg",
+    "montageStages": "col:montageStages",
+    "stageOrder": "col:stageOrder",
+    "scenarioSlug": "col:scenarioSlug",
+    "intentDispatched": "col:intentDispatched"
+  },
+  "intentId": "urn:uuid:7d904218-6e12-4c79-a450-000100020099",
+  "intentType": "col:SubstanceUseHarmReductionAndSanctuaryIntent",
+  "montageType": "col:SubstanceUseHarmReductionAndTherapeuticRecoveryMontageV50",
+  "overdoseDispatchAlertMaxMs": 500,
+  "bedsideArrivalElapsedSec": 152,
+  "carceralPoliceDispatchBanned": true,
+  "forcedDetentionOrInvoluntaryInternmentBanned": true,
+  "abstinenceConditionedSurvivalBanned": true,
+  "harmReductionDrugCheckingEnabled": true,
+  "zeroCriminalOrPublicAddictionRecordVerified": true,
+  "relapsePunishmentOrShamingBanned": true,
+  "coerciveOrUnpaidRehabLaborBanned": true,
+  "therapeuticLaborStrictlyVoluntaryVerified": true,
+  "objectiveHazardousMachinerySafetyGateEnforced": true,
+  "moralisticPathologizingDogmaBanned": true,
+  "zeroIndividualRecoveryTrackingVerified": true,
+  "kAnonymityBatchMinMembers": 5,
+  "baselineCoverageBp": 10000,
+  "storageVolumeCm3": 24000,
+  "transportMassMg": 7800000,
+  "montageStages": [
+    {
+      "stageOrder": 1,
+      "scenarioSlug": "chi_paramedic",
+      "intentDispatched": "SubstanceUseHarmReductionAndSanctuaryIntent"
+    },
+    {
+      "stageOrder": 2,
+      "scenarioSlug": "sigma_burnout",
+      "intentDispatched": "CareLeaveDeclarationIntent"
+    },
+    {
+      "stageOrder": 3,
+      "scenarioSlug": "psi_mediation",
+      "intentDispatched": "TransformativeMediationIntent"
+    },
+    {
+      "stageOrder": 4,
+      "scenarioSlug": "iota_epistemic",
+      "intentDispatched": "HumaneAddictionEpistemologyIntent"
+    },
+    {
+      "stageOrder": 5,
+      "scenarioSlug": "kappa_apprenticeship",
+      "intentDispatched": "TherapeuticCraftAndBelongingIntent"
+    },
+    {
+      "stageOrder": 6,
+      "scenarioSlug": "alpha_fabrication",
+      "intentDispatched": "TherapeuticCraftAndBelongingIntent"
+    },
+    {
+      "stageOrder": 7,
+      "scenarioSlug": "gamma_kitchen",
+      "intentDispatched": "TherapeuticCraftAndBelongingIntent"
+    },
+    {
+      "stageOrder": 8,
+      "scenarioSlug": "beta_transit",
+      "intentDispatched": "TherapeuticCraftAndBelongingIntent"
+    }
+  ]
+}
+```
+
 ---
 
 ## 4. Autopoietic Node & Ontological Lifecycle Intents (`v3.3`)

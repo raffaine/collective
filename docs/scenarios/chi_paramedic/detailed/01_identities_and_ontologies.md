@@ -228,6 +228,119 @@ col:AnonymousClinicalAndEmergencySanctuaryPassV50Shape a sh:NodeShape ;
         sh:minCount 1 ; sh:maxCount 1 ;
         sh:description "Pathway 4 R0_GUEST token guaranteeing unconditional emergency trauma, primary/dental/midwifery care, essential medicines, and non-carceral peer respite with zero identity registration and 0 billing."
     ] .
+
+col:SubstanceUseHarmReductionAndSanctuaryIntentShape a sh:NodeShape ;
+    sh:targetClass col:SubstanceUseHarmReductionAndSanctuaryIntent ;
+    sh:closed true ;
+    sh:property [
+        sh:path col:overdoseDispatchAlertMaxMs ;
+        sh:datatype xsd:long ;
+        sh:maxInclusive 500 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Zero-LLM deterministic overdose rescue alert latency ceiling (<= 500 ms) for naloxone, oxygen, and airway stabilization."
+    ] ;
+    sh:property [
+        sh:path col:bedsideArrivalElapsedSec ;
+        sh:datatype xsd:long ;
+        sh:maxInclusive 180 ;
+        sh:minCount 1 ; sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path col:carceralPoliceDispatchBanned ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Constitutional ban on armed police notification or carceral dispatch during overdose, crisis, or drug-checking interactions."
+    ] ;
+    sh:property [
+        sh:path col:forcedDetentionOrInvoluntaryInternmentBanned ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Anti-asylum guarantee (Lei 10.216/2001): unlocked, strictly voluntary detox, MAT, and peer-respite sanctuary."
+    ] ;
+    sh:property [
+        sh:path col:abstinenceConditionedSurvivalBanned ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Unconditional B_baseline = 10,000 bp food, shelter, hygiene, and healthcare regardless of active substance use or relapse."
+    ] ;
+    sh:property [
+        sh:path col:harmReductionDrugCheckingEnabled ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Anonymous HPLC/GC-MS/FTIR street-supply adulterant screening (fentanyl, nitazenes, xylazine, levamisole) with blinded k >= 5 poison-batch alerts."
+    ] ;
+    sh:property [
+        sh:path col:zeroCriminalOrPublicAddictionRecordVerified ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path col:relapsePunishmentOrShamingBanned ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path col:coerciveOrUnpaidRehabLaborBanned ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Constitutional ban on coercive or unpaid rehab labor farms (abusive Comunidades Terapeuticas); therapeutic craft is strictly voluntary and self-paced."
+    ] ;
+    sh:property [
+        sh:path col:therapeuticLaborStrictlyVoluntaryVerified ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path col:objectiveHazardousMachinerySafetyGateEnforced ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Non-moralistic Scenario Kappa safety gate: redirects acute psychoactive impairment calmly away from saws, kilns, or vehicles to zero-hazard sensory/handwork."
+    ] ;
+    sh:property [
+        sh:path col:moralisticPathologizingDogmaBanned ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path col:zeroIndividualRecoveryTrackingVerified ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path col:kAnonymityBatchMinMembers ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 5 ;
+        sh:minCount 1 ; sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path col:baselineCoverageBp ;
+        sh:datatype xsd:long ;
+        sh:hasValue 10000 ;
+        sh:minCount 1 ; sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path col:storageVolumeCm3 ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
+        sh:minCount 1 ; sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path col:transportMassMg ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
+        sh:minCount 1 ; sh:maxCount 1
+    ] .
 ```
 
 ---

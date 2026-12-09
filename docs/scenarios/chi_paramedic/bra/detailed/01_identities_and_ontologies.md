@@ -228,6 +228,119 @@ col:AnonymousClinicalAndEmergencySanctuaryPassV50Shape a sh:NodeShape ;
         sh:minCount 1 ; sh:maxCount 1 ;
         sh:description "Token R0_GUEST da Via 4 garantindo atendimento incondicional de trauma, atenção primária/odontológica/obstétrica, medicamentos essenciais e acolhimento antimanicomial com zero registro de identidade e 0 cobrança."
     ] .
+
+col:SubstanceUseHarmReductionAndSanctuaryIntentShape a sh:NodeShape ;
+    sh:targetClass col:SubstanceUseHarmReductionAndSanctuaryIntent ;
+    sh:closed true ;
+    sh:property [
+        sh:path col:overdoseDispatchAlertMaxMs ;
+        sh:datatype xsd:long ;
+        sh:maxInclusive 500 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Teto determinístico Zero-LLM de alerta de socorro de overdose (<= 500 ms) para naloxona, oxigênio e suporte respiratório."
+    ] ;
+    sh:property [
+        sh:path col:bedsideArrivalElapsedSec ;
+        sh:datatype xsd:long ;
+        sh:maxInclusive 180 ;
+        sh:minCount 1 ; sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path col:carceralPoliceDispatchBanned ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Proibição constitucional de acionamento policial ou resposta carcerária em crises de overdose, acolhimento ou checagem de substâncias."
+    ] ;
+    sh:property [
+        sh:path col:forcedDetentionOrInvoluntaryInternmentBanned ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Garantia antimanicomial (Lei 10.216/2001): desintoxicação, MAT e acolhimento estritamente voluntários e sem trancas."
+    ] ;
+    sh:property [
+        sh:path col:abstinenceConditionedSurvivalBanned ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Piso incondicional B_baseline = 10.000 bp de comida, abrigo, higiene e saúde independentemente de uso ativo ou recaída."
+    ] ;
+    sh:property [
+        sh:path col:harmReductionDrugCheckingEnabled ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Triagem analítica anônima HPLC/GC-MS/FTIR de adulterantes letais (fentanil, nitazenos, xilazina, levamisol) com alertas cegos k >= 5."
+    ] ;
+    sh:property [
+        sh:path col:zeroCriminalOrPublicAddictionRecordVerified ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path col:relapsePunishmentOrShamingBanned ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path col:coerciveOrUnpaidRehabLaborBanned ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Proibição constitucional de fazendas de laborterapia forçada ou Comunidades Terapêuticas coercitivas; todo ofício terapêutico é voluntário e autorritmado."
+    ] ;
+    sh:property [
+        sh:path col:therapeuticLaborStrictlyVoluntaryVerified ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path col:objectiveHazardousMachinerySafetyGateEnforced ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Portão objetivo e não-moralista de segurança do Cenário Capa: redireciona com calma qualquer pessoa sob efeito psicoativo agudo de serras, fornos ou veículos para tarefas manuais sem risco."
+    ] ;
+    sh:property [
+        sh:path col:moralisticPathologizingDogmaBanned ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path col:zeroIndividualRecoveryTrackingVerified ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path col:kAnonymityBatchMinMembers ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 5 ;
+        sh:minCount 1 ; sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path col:baselineCoverageBp ;
+        sh:datatype xsd:long ;
+        sh:hasValue 10000 ;
+        sh:minCount 1 ; sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path col:storageVolumeCm3 ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
+        sh:minCount 1 ; sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path col:transportMassMg ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
+        sh:minCount 1 ; sh:maxCount 1
+    ] .
 ```
 
 ---
