@@ -4,7 +4,7 @@
 * **Natural Biomes Companion:** [HORIZONS_NATURAL_BIOMES.md](./HORIZONS_NATURAL_BIOMES.md) (`NBIOME-01`..`12` Planetary Natural Biomes & 25-Scenario Readiness Matrix)
 * **Trilogy & Game Design Docs:** [HORIZONS_GDD.md](./HORIZONS_GDD.md) (`HORIZONS-GDD-V2.1`) · [HORIZONS_TOWNS_GDD.md](./HORIZONS_TOWNS_GDD.md) (`HORIZONS-TOWNS-GDD-V2.0`, `R3`–`R4`) · [HORIZONS_EARTH_GDD.md](./HORIZONS_EARTH_GDD.md) (`HORIZONS-EARTH-GDD-V1.1`, `R5`–`R6`)
 * **Technical Architecture & Dossiers:** [HORIZONS_ARCHITECTURE.md](./HORIZONS_ARCHITECTURE.md) (`HORIZONS-ARCH-V2.1`) · [docs/horizons_scenarios/README.md](./horizons_scenarios/README.md) · [Template](./horizons_scenarios/_template/README.md) (`V3.0`)
-* **Local-Scale Counterpart (Oasis):** [03_SCENARIOS.md](./03_SCENARIOS.md) (`SCN-ZERO-SOFTWARE`..`SCN-OMEGA-DECOUPLING`) & [SCENARIO_BIOMES.md](./SCENARIO_BIOMES.md) (`BIOME-01`..`09`)
+* **Local-Scale Counterpart (Oasis):** [03_SCENARIOS.md](./03_SCENARIOS.md) (`SCN-ZERO-SOFTWARE`..`SCN-OMEGA-DECOUPLING`) & [SCENARIO_BIOMES.md](./SCENARIO_BIOMES.md) (`BIOME-01`..`10`)
 
 ---
 

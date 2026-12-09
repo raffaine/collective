@@ -2,7 +2,8 @@
 
 * **Companion Master Index:** [03_SCENARIOS.md — Scenario-Driven Development (SDD) Dashboard & Cross-Scenario Maturity Matrix](./03_SCENARIOS.md)
 * **Architectural Foundation:** [COUNCIL_GUIDANCE_SOVEREIGN_STACK_AND_BOOKS.md](./COUNCIL_GUIDANCE_SOVEREIGN_STACK_AND_BOOKS.md) · [OASIS_GDD.md](./OASIS_GDD.md)
-* **Macro Ecological Counterpart (`Horizons: Towns` & `Horizons: Earth`):** [HORIZONS_NATURAL_BIOMES.md — Planetary Natural Biomes (`NBIOME-01`..`NBIOME-12`) Orthogonal to Built Habitats (`BIOME-01`..`09`)](./HORIZONS_NATURAL_BIOMES.md) · [HORIZONS_SCENARIOS.md](./HORIZONS_SCENARIOS.md)
+* **Macro Ecological Counterpart (`Horizons: Towns` & `Horizons: Earth`):** [HORIZONS_NATURAL_BIOMES.md — Planetary Natural Biomes (`NBIOME-01`..`NBIOME-12`) Orthogonal to Built Habitats (`BIOME-01`..`10`)](./HORIZONS_NATURAL_BIOMES.md) · [HORIZONS_SCENARIOS.md](./HORIZONS_SCENARIOS.md)
+* **Built Archetypes Covered:** `BIOME-01`..`BIOME-10` (*10 Canonical Habitat Archetypes*)
 * **Status:** `v3.3` Baseline Taxonomy, Five-Flow Metabolic Profiles & 1–5 Off-the-Shelf Biome Readiness Scale
 
 ---
@@ -11,10 +12,10 @@
 
 During the initial design of the twenty-five Sovereign Scenarios (`Scenario Zero` through `Scenario Omega`), many Stage 1A and Stage 1B reference blueprints were anchored around a **Suburban Conceptual Lot** (a detached house on a $400\text{–}1{,}000\,\mathrm{m}^2$ parcel with a garage workshop, backyard garden soil, roof solar area, and adjoining fences that can be removed to form a shared neighborhood courtyard).
 
-While the suburban lot is a powerful bootstrap archetype, humanity—and the player base of **Oasis (`Layer 1b`)**—lives across a much wider spectrum of socio-spatial and ecological realities: high-density apartment towers, compact rowhouse and *mutirão*/*vila* neighborhoods, post-industrial brownfield warehouses, peri-urban greenbelts, deep forest watersheds, coastal/riparian stilt communities, semi-arid drylands (*Sertão*), and ephemeral field camps.
+While the suburban lot is a powerful bootstrap archetype, humanity—and the player base of **Oasis (`Layer 1b`)**—lives across a much wider spectrum of socio-spatial and ecological realities: high-density apartment towers, compact rowhouse and *mutirão*/*vila* neighborhoods, walkable mixed-use 2–6 story walk-up streets ("Missing Middle" *prédinhos* and *plexes*), post-industrial brownfield warehouses, peri-urban greenbelts, deep forest watersheds, coastal/riparian stilt communities, semi-arid drylands (*Sertão*), and ephemeral field camps.
 
 The purpose of **`SCENARIO_BIOMES`** is fourfold:
-1. **Map the Five Metabolic Flows per Biome:** Describe the typical spatial layouts, structural Layer 7 problems, latent opportunities, human/ecological needs, and the concrete flows of **People, Things, Water, Data, and Exergy** across nine canonical habitat biomes.
+1. **Map the Five Metabolic Flows per Biome:** Describe the typical spatial layouts, structural Layer 7 problems, latent opportunities, human/ecological needs, and the concrete flows of **People, Things, Water, Data, and Exergy** across ten canonical habitat biomes.
 2. **Enable "Off-the-Shelf" Player & Community Deployment:** Allow Oasis players—and real-world neighbors—to select their exact lived context (e.g., *"3rd-floor apartment in a 12-story concrete building in São Paulo"* or *"2-hectare semi-arid smallholding in the Sertão"*) and immediately pull a pre-adapted **Open-Source Franchise Package (`franchisePackageCid`)** whose hardware, acoustic leases (`cB`), water loops, and legal carapaces fit their reality.
 3. **Guide Incremental Scenario Expansion:** Provide a clear engineering roadmap for expanding each of the 25 scenarios so that workflows originally conceived for a backyard or ground-floor garage gain first-class equivalents for vertical balconies, shared basements, dryland cisterns, or riverine pontoons.
 4. **Establish the 1-to-5 Biome Support Scale:** Define a simple, transparent **1-to-5 Biome Readiness Scale** used in [03_SCENARIOS.md](./03_SCENARIOS.md) to track how well each scenario currently serves each biome and where our next design expansions should focus.
@@ -35,13 +36,14 @@ To track how ready each scenario is for a given biome—without pretending early
 
 ---
 
-## 3. Master Overview of the Nine Canonical Scenario Biomes
+## 3. Master Overview of the Ten Canonical Scenario Biomes
 
 ```mermaid
 flowchart TB
     subgraph Urban ["High & Medium Density Urban Cores"]
         B1["BIOME-01: High-Density Vertical Apartment Block\n(Condominio Vertical / Multi-Story Tower)"]
         B2["BIOME-02: Compact Horizontal Street, Rowhouse & Vila/Mutirao\n(Bairro Compacto / Terraced & Self-Built Periphery)"]
+        B10["BIOME-10: Walkable Mixed-Use Low-to-Mid-Rise Street\n(Missing Middle: 2-6 Story Walk-Ups, Plexes & Storefronts)"]
         B4["BIOME-04: Adaptive Commercial & Post-Industrial Brownfield\n(Galpao Industrial / Warehouse & Maker District)"]
     end
 
@@ -59,12 +61,15 @@ flowchart TB
 
     B1 <-->|"Basement/Lobby Drop & Cargo-Trike Trunk"| B4
     B2 <-->|"Shared Laje/Alley & Tool Library"| B4
+    B10 <-->|"Walk-Up Storefront Guilds & Courtyard Bike Trunk"| B4
+    B10 <-->|"Street Bakehouse, Library & Alley Sharing"| B2
+    B10 <-->|"Mixed-Use Retail Commons & Fresh Crate Drop"| B5
     B3 <-->|"Fence-Removal Courtyard & Microgrid"| B5
     B4 <-->|"Heavy Foundry, Fiber Mill & Rail Freight"| B5
     B5 <-->|"Timber, Grain, Tannin & Watershed Sponge"| B6
     B6 <-->|"Riparian Corridor & Electric River/Coastal Barge"| B7
     B5 <-->|"Drought Buffer & Solar Metallurgy Exchange"| B8
-    B9 -.->|"Pop-Up Festival, Retrofit Swarm or Disaster Aid"| B1 & B2 & B6 & B8
+    B9 -.->|"Pop-Up Festival, Retrofit Swarm or Disaster Aid"| B1 & B2 & B6 & B8 & B10
 ```
 
 | Biome ID | Biome Name (EN / PT-BR) | Typical Population & Spatial Envelope | Primary Bottlenecks | Signature Off-the-Shelf Strengths |
@@ -78,10 +83,11 @@ flowchart TB
 | **`BIOME-07`** | **Coastal, Estuarine, Riparian & Island Commons** (*Bioma Costeiro, Ribeirinho, Manguezal & Insular*) | Riverine floodplains (*várzeas*), coastal coves, estuaries, and islands; stilt (*palafita*) or amphibious architecture. | Salt-spray corrosion; storm surges & seasonal river rises ($3\text{–}12\,\mathrm{m}$); fragile freshwater lenses. | Waterborne electric boat/barge logistics (`Beta`), tidal/micro-hydro/wind exergy, mangrove/kelp carbon sinks, and artisanal fisheries. |
 | **`BIOME-08`** | **Arid, Semi-Arid (*Sertão*) & Extreme-Climate Oasis** (*Bioma Semiárido / Sertão, Caatinga & Oásis Térmico*) | Dryland valleys and plateaus with $250\text{–}750\,\mathrm{mm/yr}$ seasonal rain and intense solar insolation ($\ge 2{,}200\,\mathrm{kWh/m^2/yr}$). | Multi-year drought cycles; extreme daytime heat ($> 313{,}150\,\mathrm{mK}$ / $40^\circ\mathrm{C}$); soil salinization & dust. | World-class solar exergy for `Theta` solar metallurgy, $\ge 180\text{-day}$ sand-dams/*cisternas*, clay *ollas*, zero-water UDDTs, and thermal-mass courtyards. |
 | **`BIOME-09`** | **Ephemeral Caravan, Swarm & Crisis Field Camp** (*Bioma Efêmero, Caravana Cultural/Retrofit & Campo de Refúgio*) | Mobile or pop-up nodes ($10\text{–}300\text{ people}$ for $72\text{ hours to }6\text{ months}$) on trailers, barges, or modular tents/*Kigumi* pavilions. | Zero permanent foundation; strict transport mass (`mg`) and volume (`cm³`) limits; rapid setup/teardown. | Powers `Pi` Ephemeral Swarms (traveling theater, harvest, Stage II retrofits) and `Upsilon`/`Chi` black-start disaster relief with zero trace. |
+| **`BIOME-10`** | **Walkable Mixed-Use Low-to-Mid-Rise Urban Street ("Missing Middle")** (*Bairro Misto Caminhável: Prédinhos, Plexes & Comércio de Rua*) | $120\text{–}450\text{ people/ha}$; $2\text{–}6\text{ stories}$ walk-up apartments (*prédinhos* / *plexes*), *sobrados*, interior lightwell courtyards, and active ground-floor storefronts (no mega-elevator single point of failure). | Triple-net commercial lease spikes crushing indie bakeries/bookshops/tailors; short-term rental (Airbnb) hollowing; commercial-to-residential acoustic bleed ($\le 480\,\mathrm{cB}$ street / $\le 350\,\mathrm{cB}$ night upstairs); scarce heavy industrial power. | Unmatched walkable **Third-Place & Craft-Guild Street** (`Gamma` bakehouse/café, `Lambda` acoustic parlor & press, `Nu` textile loft, `Alpha` micro-repair shop, `Epsilon` coworking) with vibrant sidewalks and zero elevator dependency. |
 
 ---
 
-## 4. Deep Profiles of the Nine Scenario Biomes & Their Five Metabolic Flows
+## 4. Deep Profiles of the Ten Scenario Biomes & Their Five Metabolic Flows
 
 ### `BIOME-01`: High-Density Vertical Urban & Apartment Block (*Condomínio Vertical / Edifício Multifamiliar*)
 
@@ -240,46 +246,65 @@ flowchart TB
 
 ---
 
+### `BIOME-10`: Walkable Mixed-Use Low-to-Mid-Rise Urban Street ("Missing Middle" — 2–6 Story Walk-Ups, *Prédinhos*, *Plexes* & Storefronts) (*Bairro Misto Caminhável de Baixa-Média Altura / Quartier Mixte Marchable*)
+
+* **Typical Layout & Spatial Envelope:**
+  Fine-grained, tree-lined urban main streets and side blocks ($120\text{–}450\text{ people/ha}$; $2\text{–}6\text{ story}$ masonry or timber walk-up apartments, Brazilian *prédinhos* without elevators, *sobrados*, and Montréal exterior-stair *plexes*) anchored by continuous ground-floor commercial storefronts beneath residential flats and shared interior lightwell courtyards (e.g., Seattle Capitol Hill, São Paulo Pinheiros, Montréal Plateau-Mont-Royal / Mile End / Villeray). Structural floor caps sit around $\le 250\,\mathrm{kg/m^2}$ upstairs with Enveloping Node acoustic zoning (`480 cB` daytime ground-floor shop / `350 cB` night upstairs bedroom).
+* **Problems & Vulnerabilities (Layer 7):**
+  Commercial and cultural suffocation rather than bare survival: triple-net commercial rent hikes replacing beloved corner bakeries, tailors, hardware shops, and indie bookshops with corporate chains or ghost kitchens; short-term tourist rentals (Airbnb) hollowing out multi-bedroom walk-ups; precariat creative/barista/gig burnout (`Scenario Sigma`); commercial delivery van gridlock; and downstairs café/music noise bleeding into upstairs bedrooms.
+* **Opportunities & Unfair Advantages:**
+  The **Natural Third-Place & Guild Street Habitat** of both **Oasis (`Layer 1b` 3D mixed-use street-block voxel templates)** and **Horizons: Towns**! Because dozens of ground-floor bays already sit under walkable residential stairwells with zero mega-elevator bottlenecks, one linked city block immediately houses a `Scenario Gamma` bakehouse & *padaria*, a `Scenario Lambda` acoustic parlor & community press, a `Scenario Nu` mending/tailoring atelier, a `Scenario Alpha` micro-repair storefront, and a `Scenario Epsilon` cooperative carapace hub within a two-minute walk.
+* **Core Needs & Priority Intents:**
+  Mixed-use commercial-residential Community Land Trust / `FUS` / `TTC` buyouts (`Scenario Zeta` + `Tau`); *Kigumi* acoustic ceiling-decoupling panels (`Scenario Xi`); storefront coworking & cooperative legal carapaces (`Scenario Epsilon`); and `Scenario Psi` nocturnal quiet-hours harmony balancing lively ground-floor cultural salons with peaceful upstairs nurseries and elder flats (`Delta`/`Phi`).
+* **The Five Metabolic Flows:**
+  1. **People & Care:** Ground-floor bays become warm, porous **Third Places (`R0_GUEST`)** during the day—elders (`Phi`) sit on sunny sidewalk benches beside preschoolers (`Delta`) while stairs and rear exterior balconies link neighbor families without relying on fragile elevators; night acoustics drop sharply below `350 cB` at `22:00`.
+  2. **Things, Materials & Food:** Street-level storefronts serve as hyper-local zero-packaging `Gamma` refilleries, sourdough bakeries, `Nu` tool/textile lending libraries, and `Scenario Beta` **cargo-bike consolidation hubs** swapping `GN 1/1` crates directly between `BIOME-05` farms, `BIOME-04` heavy workshops, and neighboring `BIOME-01`/`02` homes.
+  3. **Water & Nutrients:** Mid-rise flat roofs and sheltered interior lightwell courtyards feed cisterns, shade awnings, and courtyard planters; storefront bakery/coffee organics (`BSFL`/Bokashi drums in side alleys) loop cleanly to `Scenario Mu` biorefineries and peri-urban `BIOME-05` soils with zero commercial dumpster odor.
+  4. **Data, Mesh & Privacy:** Short-range rooftop directional relays (`5 / 24 GHz`) and concealed brick-courtyard dark fiber (`Epsilon`) stitch entire main-street blocks together; **`The Threshold Lens`** (`/l6/zero/home`, `smartphonePermanentStorageForbidden == true`) ensures café patrons and walk-up residents never leave trackable Wi-Fi or loyalty footprints.
+  5. **Exergy & Thermal:** Rooftop PV + awning solar arrays tie across contiguous party-wall DC microgrids (`<= 48 V / 380 V`), using `TIER_2_COOLING_CHAMBER` compute waste heat (`Alpha` Blueprint 4) directly to preheat downstairs `Gamma` dishwashers and upstairs domestic hot-water risers.
+
+---
+
 ## 5. Cross-Scenario Biome Support Matrix (Current `v3.3` Readiness: `1` to `5` Scale)
 
-The matrix below scores how ready each of the 25 scenarios currently is (`v3.3`) for "off-the-shelf" deployment across the 9 Canonical Biomes, providing both a guide for players/communities today and an engineering backlog for upcoming biome-expansion sprints:
+The matrix below scores how ready each of the 25 scenarios currently is (`v3.3`) for "off-the-shelf" deployment across the 10 Canonical Biomes, providing both a guide for players/communities today and an engineering backlog for upcoming biome-expansion sprints:
 
 * **Legend:** `5` = Reference Native Biome · `4` = High Off-the-Shelf Readiness · `3` = Functional Biome Fit · `2` = Partial / Workaround Adaptation · `1` = Conceptual / Priority Expansion Target
 
-| Wave | Scenario ID & Name | `B-01` Vertical Apt | `B-02` Compact / *Vila* | `B-03` Suburban Lot | `B-04` Brownfield / Galpão | `B-05` Peri-Urban Belt | `B-06` Deep Rural / Forest | `B-07` Coastal / Riparian | `B-08` Semi-Arid / *Sertão* | `B-09` Ephemeral Camp | Priority Next-Sprint Biome Expansions |
-| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
-| **A** | **`Zero`** (Software & Oasis) | **5** | **5** | **5** | **5** | **5** | **4** | **4** | **4** | **5** | Add `B-06`/`B-07` long-delay HF/barge DTN sync presets in Oasis. |
-| **A** | **`Tau`** (Genesis & Inclusion) | **4** | **5** | **5** | **4** | **5** | **4** | **4** | **4** | **5** | Add `B-01` condo-board/tenant-union collective onboarding playbook. |
-| **A** | **`Sigma`** (Burnout & Homeostasis) | **4** | **4** | **5** | **5** | **5** | **5** | **4** | **5** | **4** | Add `B-01`/`B-02` high-density acoustic sanctuary pod blueprints. |
-| **B** | **`Gamma`** (Kitchen & Agroecology) | **3** | **4** | **5** | **4** | **5** | **5** | **3** | **4** | **4** | Expand `B-01` vertical dumbwaiter/balcony & `B-07` aquaponics/mariculture. |
-| **B** | **`Alpha`** (Fabrication & Tools) | **3** | **4** | **5** | **5** | **5** | **4** | **3** | **4** | **4** | Expand `B-01` ultra-quiet (`<=420 cB`) apartment micro-maker locker kits. |
-| **B** | **`Beta`** (5-Artery Transit & Grid) | **3** | **4** | **5** | **5** | **5** | **4** | **3** | **4** | **4** | Expand `B-01` vertical elevator/riser arteries & `B-07` electric boat/barge fleet. |
-| **C** | **`Delta`** (Childcare & Perinatal) | **4** | **5** | **5** | **3** | **5** | **4** | **4** | **4** | **4** | Add `B-01` indoor winter sun-atrium & rooftop play-pod safety cages. |
-| **C** | **`Omicron`** (Kinship & Safe-Harbor) | **4** | **4** | **5** | **3** | **5** | **4** | **4** | **4** | **4** | Add `B-01`/`B-02` inter-building Safe-Harbor apartment swap protocols. |
-| **C** | **`Kappa`** (Guild Apprenticeship) | **4** | **5** | **5** | **5** | **5** | **4** | **4** | **4** | **4** | Add `B-07` marine boatbuilding/mariculture & `B-08` dryland hydrology tracks. |
-| **C** | **`Zeta`** (Shelter & Bathhouses) | **3** | **4** | **5** | **4** | **5** | **5** | **3** | **4** | **4** | Expand `B-01` multi-unit apartment cooperative buyout & vertical bathhouse. |
-| **D** | **`Eta`** (Agroforestry & Coppice) | **2** | **3** | **4** | **3** | **5** | **5** | **4** | **4** | **3** | Add `B-01`/`B-02` facade/laje micro-forests & `B-07` mangrove/kelp guilds. |
-| **D** | **`Mu`** (Unbuilding, Biochar & UDDT) | **3** | **4** | **5** | **5** | **5** | **5** | **4** | **5** | **5** | Add `B-01` multi-story vacuum/cartridge UDDT & chute collection blueprints. |
-| **D** | **`Theta`** (Secondary Foundry) | **1** | **2** | **4** | **5** | **5** | **4** | **3** | **5** | **2** | Formalize `B-01`/`B-02` scrap-collection peering with `B-04` foundry galpões. |
-| **D** | **`Nu`** (Textiles, Style & Cobbler) | **4** | **4** | **5** | **5** | **5** | **4** | **3** | **4** | **4** | Add `B-08` *caroá*/*sisal* dryland fiber & `B-07` marine canvas/sail lofts. |
-| **D** | **`Xi`** (Kigumi Open Building) | **3** | **4** | **5** | **5** | **5** | **5** | **3** | **4** | **5** | Expand `B-01` Track-2 apartment interior kits & `B-07` amphibious pontoons. |
-| **E** | **`Epsilon`** (Third-Place & Carapace) | **5** | **5** | **5** | **5** | **5** | **4** | **4** | **4** | **4** | Add `B-01` residential condo-association (`Condomínio Edilício`) carapace shim. |
-| **E** | **`Iota`** (Epistemic Science & Rag Book)| **4** | **4** | **5** | **5** | **5** | **4** | **4** | **4** | **4** | Add `B-07`/`B-08` field-hydrology & salinity metrology sensor packs. |
-| **E** | **`Lambda`** (Culture, Music & Sports) | **4** | **5** | **5** | **5** | **5** | **5** | **4** | **4** | **5** | Add `B-01` floating-floor acoustic rehearsal pods & rooftop sports courts. |
-| **E** | **`Pi`** (Guilds & Ephemeral Swarms) | **4** | **5** | **5** | **5** | **5** | **5** | **4** | **4** | **5** | Add pre-packaged `B-01 <-> B-04 <-> B-05` urban-rural triad treaty templates. |
-| **F** | **`Chi`** (Holistic Clinic, PT/OT & Viva)| **4** | **5** | **5** | **5** | **5** | **4** | **3** | **4** | **5** | Add `B-07` *UBS Fluvial* clinic-boat & `B-01` vertical stretcher-elevator kits. |
-| **F** | **`Upsilon`** (Shock, Wildlife & Drought)| **3** | **4** | **5** | **4** | **5** | **5** | **4** | **5** | **5** | Expand `B-01` high-rise 72h water-header/elevator black-start & `B-07` flood pontoons. |
-| **F** | **`Phi`** (Elder Sagehood & Hospice) | **4** | **4** | **5** | **3** | **5** | **5** | **4** | **4** | **3** | Add `B-01` vertical elder co-housing floors &urban-to-`B-05` Memorial Grove shuttles. |
-| **G** | **`Psi`** (Justice, Anti-Karen & Safety) | **5** | **5** | **5** | **5** | **5** | **5** | **4** | **4** | **5** | Reference showcase for `B-01`/`B-02` anti-Karen micro-friction & lantern safety. |
-| **G** | **`Rho`** (Adversarial Immunity) | **5** | **5** | **5** | **5** | **5** | **5** | **4** | **4** | **4** | Add `B-07` marine-hardened enclosures & `B-01` shared-telecom-riser optical tap audit. |
-| **G** | **`Omega`** (Decoupling & Lighthouse) | **3** | **4** | **5** | **4** | **5** | **5** | **4** | **4** | **4** | Model multi-biome watershed federation (`B-01`+`B-02`+`B-04`+`B-05`+`B-06` $\to D_t \le 200\,\mathrm{bp}$). |
+| Wave | Scenario ID & Name | `B-01` Vertical Apt | `B-02` Compact / *Vila* | `B-03` Suburban Lot | `B-04` Brownfield / Galpão | `B-05` Peri-Urban Belt | `B-06` Deep Rural / Forest | `B-07` Coastal / Riparian | `B-08` Semi-Arid / *Sertão* | `B-09` Ephemeral Camp | `B-10` Mixed Walk-Up | Priority Next-Sprint Biome Expansions |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
+| **A** | **`Zero`** (Software & Oasis) | **5** | **5** | **5** | **5** | **5** | **4** | **4** | **4** | **5** | **5** | Add `B-06`/`B-07` long-delay HF/barge DTN sync presets & `B-10` street-block voxel kit in Oasis. |
+| **A** | **`Tau`** (Genesis & Inclusion) | **4** | **5** | **5** | **4** | **5** | **4** | **4** | **4** | **5** | **5** | Add `B-01` condo-board & `B-10` mixed storefront/tenant collective onboarding playbooks. |
+| **A** | **`Sigma`** (Burnout & Homeostasis) | **4** | **4** | **5** | **5** | **5** | **5** | **4** | **5** | **4** | **4** | Add `B-01`/`B-02` acoustic sanctuary pods & `B-10` late-night baker/barista shift caps. |
+| **B** | **`Gamma`** (Kitchen & Agroecology) | **3** | **4** | **5** | **4** | **5** | **5** | **3** | **4** | **4** | **5** | Expand `B-01` dumbwaiter/balcony, `B-10` corner zero-waste bakehouse, & `B-07` mariculture. |
+| **B** | **`Alpha`** (Fabrication & Tools) | **3** | **4** | **5** | **5** | **5** | **4** | **3** | **4** | **4** | **4** | Expand `B-01` quiet apartment tool lockers & `B-10` sidewalk repair-café bench kits. |
+| **B** | **`Beta`** (5-Artery Transit & Grid) | **3** | **4** | **5** | **5** | **5** | **4** | **3** | **4** | **4** | **4** | Expand `B-01` vertical risers, `B-10` storefront cargo-trike hubs, & `B-07` electric boat/barge fleet. |
+| **C** | **`Delta`** (Childcare & Perinatal) | **4** | **5** | **5** | **3** | **5** | **4** | **4** | **4** | **4** | **5** | Add `B-01` sun-atrium & `B-10` lightwell courtyard stroller-safe play cages. |
+| **C** | **`Omicron`** (Kinship & Safe-Harbor) | **4** | **4** | **5** | **3** | **5** | **4** | **4** | **4** | **4** | **4** | Add `B-01`/`B-02`/`B-10` inter-building Safe-Harbor walk-up apartment swap protocols. |
+| **C** | **`Kappa`** (Guild Apprenticeship) | **4** | **5** | **5** | **5** | **5** | **4** | **4** | **4** | **4** | **5** | Add `B-10` storefront craft-guild apprenticeships, `B-07` marine, & `B-08` dryland tracks. |
+| **C** | **`Zeta`** (Shelter & Bathhouses) | **3** | **4** | **5** | **4** | **5** | **5** | **3** | **4** | **4** | **4** | Expand `B-01` apartment buyouts & `B-10` mixed commercial-residential CLT/FUS/TTC conversions. |
+| **D** | **`Eta`** (Agroforestry & Coppice) | **2** | **3** | **4** | **3** | **5** | **5** | **4** | **4** | **3** | **3** | Add `B-01`/`B-02`/`B-10` facade/courtyard micro-forests & `B-07` mangrove/kelp guilds. |
+| **D** | **`Mu`** (Unbuilding, Biochar & UDDT) | **3** | **4** | **5** | **5** | **5** | **5** | **4** | **5** | **5** | **4** | Add `B-01` multi-story UDDT chutes & `B-10` café-espresso/bakery clean-organics collection loops. |
+| **D** | **`Theta`** (Secondary Foundry) | **1** | **2** | **4** | **5** | **5** | **4** | **3** | **5** | **2** | **2** | Formalize `B-01`/`B-02`/`B-10` scrap-collection peering with `B-04` foundry galpões. |
+| **D** | **`Nu`** (Textiles, Style & Cobbler) | **4** | **4** | **5** | **5** | **5** | **4** | **3** | **4** | **4** | **5** | Add `B-10` corner tailor/cobbler ateliers, `B-08` *caroá*/*sisal*, & `B-07` marine sail lofts. |
+| **D** | **`Xi`** (Kigumi Open Building) | **3** | **4** | **5** | **5** | **5** | **5** | **3** | **4** | **5** | **4** | Expand `B-01` interior kits, `B-10` acoustic ceiling decoupling, & `B-07` amphibious pontoons. |
+| **E** | **`Epsilon`** (Third-Place & Carapace) | **5** | **5** | **5** | **5** | **5** | **4** | **4** | **4** | **4** | **5** | Add `B-01` condo carapace & `B-10` ground-floor retail-plus-upstairs-flats legal shim. |
+| **E** | **`Iota`** (Epistemic Science & Rag Book)| **4** | **4** | **5** | **5** | **5** | **4** | **4** | **4** | **4** | **5** | Add `B-10` street print-press & lending library kits plus `B-07`/`B-08` hydrology packs. |
+| **E** | **`Lambda`** (Culture, Music & Sports) | **4** | **5** | **5** | **5** | **5** | **5** | **4** | **4** | **5** | **5** | Add `B-01` floating-floor rehearsal pods & `B-10` decibel-gated ground-floor acoustic salons. |
+| **E** | **`Pi`** (Guilds & Ephemeral Swarms) | **4** | **5** | **5** | **5** | **5** | **5** | **4** | **4** | **5** | **5** | Add pre-packaged `B-01`/`B-10 <-> B-04 <-> B-05` urban-rural triad treaty templates. |
+| **F** | **`Chi`** (Holistic Clinic, PT/OT & Viva)| **4** | **5** | **5** | **5** | **5** | **4** | **3** | **4** | **5** | **5** | Add `B-07` *UBS Fluvial* clinic-boat, `B-10` corner apothecary/clinic bay, & `B-01` stretcher kits. |
+| **F** | **`Upsilon`** (Shock, Wildlife & Drought)| **3** | **4** | **5** | **4** | **5** | **5** | **4** | **5** | **5** | **4** | Expand `B-01` 72h water/elevator black-start, `B-10` corner cooling hearths, & `B-07` pontoons. |
+| **F** | **`Phi`** (Elder Sagehood & Hospice) | **4** | **4** | **5** | **3** | **5** | **5** | **4** | **4** | **3** | **4** | Add `B-01` elder co-housing & `B-10` ground-floor walk-in sage apartments above calm shops. |
+| **G** | **`Psi`** (Justice, Anti-Karen & Safety) | **5** | **5** | **5** | **5** | **5** | **5** | **4** | **4** | **5** | **5** | Reference showcase for `B-01`/`B-02`/`B-10` storefront vs upstairs acoustic peace & lantern safety. |
+| **G** | **`Rho`** (Adversarial Immunity) | **5** | **5** | **5** | **5** | **5** | **5** | **4** | **4** | **4** | **5** | Add `B-07` marine-hardened enclosures & `B-10` merchant-guild `VLAN 40` commercial isolation. |
+| **G** | **`Omega`** (Decoupling & Lighthouse) | **3** | **4** | **5** | **4** | **5** | **5** | **4** | **4** | **4** | **4** | Model multi-biome watershed federation (`B-01`+`B-02`+`B-10`+`B-04`+`B-05`+`B-06` $\to D_t \le 200\,\mathrm{bp}$). |
 
 ---
 
 ## 6. How Biomes Compose Into a Complete Bioregional Watershed (`Scenario Pi` & `Omega`)
 
-A crucial insight of **`SCENARIO_BIOMES`** is that **no single high-density urban building (`BIOME-01`) or single suburban lot (`BIOME-03`) is expected to reach $D_t \le 200\,\mathrm{bp}$ in isolation**:
-* An apartment tower (`BIOME-01`, where `Theta` Foundry is `1/5` and `Eta` Forestry is `2/5`) does **not** try to melt scrap steel in a 7th-floor living room. Instead, its residents use `BIOME-01`-native modules (`5/5` `Epsilon` fiber/carapace, `5/5` `Psi` anti-Karen harmony, `4/5` `Delta`/`Phi` care rings, `3/5` `Gamma` ground-floor tiffin hearth) and **peer via `Scenario Pi` treaties and `Scenario Beta` cargo trikes** with:
+A crucial insight of **`SCENARIO_BIOMES`** is that **no single high-density urban building (`BIOME-01`), walkable mixed-use street (`BIOME-10`), or single suburban lot (`BIOME-03`) is expected to reach $D_t \le 200\,\mathrm{bp}$ in isolation**:
+* An apartment tower (`BIOME-01`) or mixed-use walk-up block (`BIOME-10`, where `Theta` Foundry is `2/5` and `Eta` Forestry is `3/5`) does **not** try to melt scrap steel behind a corner bakery. Instead, residents use native street modules (`5/5` `Epsilon`, `5/5` `Gamma`, `5/5` `Lambda`, `5/5` `Nu`, `5/5` `Psi`) and **peer via `Scenario Pi` treaties and `Scenario Beta` cargo trikes** with:
   1. A neighborhood **Brownfield Maker Warehouse (`BIOME-04`)** 600 meters away for heavy `Theta` metallurgy, `Alpha` CNC machining, and `Mu` urban mining;
   2. A **Peri-Urban Agro-Ecological Belt (`BIOME-05`)** 15 km away for bulk `Gamma` staples, `Nu` vegetable-tanned leather/cloth bolts, and `Phi` Memorial Coppice Groves; and
   3. A **Deep Rural Watershed (`BIOME-06`)** 50 km upstream for structural `Eta`/`Xi` timber, aquifer recharge, and biodiversity regeneration ($F_{\mathrm{eco}} > 0$).

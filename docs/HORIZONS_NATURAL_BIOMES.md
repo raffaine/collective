@@ -1,7 +1,7 @@
 # Horizons Natural Biomes: Planetary Ecological Regions & Macro-Metabolic Profiles (`HORIZONS-NBIOMES-V2.0`)
 
 * **Unified 25-Scenario Macro SDD Roadmap:** [HORIZONS_SCENARIOS.md](./HORIZONS_SCENARIOS.md) (`SCN-ZERO-SOFTWARE`..`SCN-OMEGA-DECOUPLING`)
-* **Built-Habitat Counterpart (Oasis):** [SCENARIO_BIOMES.md](./SCENARIO_BIOMES.md) (`BIOME-01`..`BIOME-09`)
+* **Built-Habitat Counterpart (Oasis):** [SCENARIO_BIOMES.md](./SCENARIO_BIOMES.md) (`BIOME-01`..`BIOME-10`)
 * **Fixed-Point Machine Catalog:** [natural_biomes_catalog.json](../core/1_horizons/shared/data/biomes/natural_biomes_catalog.json)
 * **Trilogy & Game Design Docs:** [HORIZONS_GDD.md](./HORIZONS_GDD.md) · [HORIZONS_TOWNS_GDD.md](./HORIZONS_TOWNS_GDD.md) (`R3`–`R4`) · [HORIZONS_EARTH_GDD.md](./HORIZONS_EARTH_GDD.md) (`R5`–`R6`) · [HORIZONS_ARCHITECTURE.md](./HORIZONS_ARCHITECTURE.md)
 * **Status:** `v2.0` Baseline — 12 Canonical Planetary Natural Biomes, 25-Scenario Macro Matrix & `Towns -> Earth` Composition Playbooks
@@ -10,11 +10,11 @@
 
 ## 1. Purpose & Orthogonality With `SCENARIO_BIOMES.md`
 
-[SCENARIO_BIOMES.md](./SCENARIO_BIOMES.md) classifies **nine socio-spatial built habitat archetypes (`BIOME-01`..`BIOME-09`)**—such as high-rise apartment towers, compact *vilas*, suburban lots, brownfield maker warehouses, peri-urban farms, and ephemeral field camps.
+[SCENARIO_BIOMES.md](./SCENARIO_BIOMES.md) classifies **ten socio-spatial built habitat archetypes (`BIOME-01`..`BIOME-10`)**—such as high-rise apartment towers, compact *vilas*, walkable mixed-use 2–6 story streets (*prédinhos* / *plexes*), suburban lots, brownfield maker warehouses, peri-urban farms, and ephemeral field camps.
 
 Across **Horizons: Towns (`R3`–`R4`)** and **Horizons: Earth (`R5`–`R6`)**, those towns sit embedded inside **planetary ecological biomes** governed by rainfall, temperature gradients, solar insolation, soil genesis, atmospheric moisture rivers, and ecological tipping points.
 
-This guide defines **twelve canonical Natural Biomes (`NBIOME-01`..`NBIOME-12`)** orthogonal to `BIOME-01`..`09`:
+This guide defines **twelve canonical Natural Biomes (`NBIOME-01`..`NBIOME-12`)** orthogonal to `BIOME-01`..`10`:
 * A brownfield maker warehouse (`BIOME-04` hosting `Alpha` fabrication and `Theta` metallurgy) runs radically differently in a humid equatorial basin (`NBIOME-01`), a semi-arid *Sertao* solar valley (`NBIOME-03`), or a boreal taiga watershed (`NBIOME-09`).
 * Conversely, no single natural biome is meant to be colonized into sterile uniformity. **Watershed stability (`Horizons: Towns`) and planetary homeostasis (`Horizons: Earth`) emerge from non-colonial complementarity across biomes**—where solar-rich drylands smelt open-spec alloys (`Theta`), humid temperate forests grow *Kigumi* mass timber (`Xi`), deep grasslands export perennial grains (`Gamma`), equatorial canopies pump atmospheric rain inland (`Eta`), and zero-bunker wind-electric catamarans connect coastal estuaries across pelagic seas (`Beta`).
 
@@ -27,7 +27,7 @@ This guide defines **twelve canonical Natural Biomes (`NBIOME-01`..`NBIOME-12`)*
 | **`1 / 5`** | **Conceptual / Extreme Constraint** | Biophysical boundary parameters are cataloged (`natural_biomes_catalog.json`), but scenario workflows assume mild temperate conditions and require extreme-climate hydrological or thermal redesign. |
 | **`2 / 5`** | **Partial / Corridor-Assisted Fit** | Viable via multi-biome peer corridors (`Beta`, `Pi`) importing scarce nutrients, timber, or seasonal thermal buffers, without native biome-hardened macro templates. |
 | **`3 / 5`** | **Functional Biome Fit** | Watershed hydrology DAGs, cascading `Oasis -> Towns -> Earth` stochastic priors, and Layer 6 Macro Lenses function reliably with regional calibration. |
-| **`4 / 5`** | **High Off-the-Shelf Readiness** | Dedicated macro-metabolic budgets, nested `BIOME-01`..`09` town compositions, and tipping-point guards exist directly for this natural biome. |
+| **`4 / 5`** | **High Off-the-Shelf Readiness** | Dedicated macro-metabolic budgets, nested `BIOME-01`..`10` town compositions, and tipping-point guards exist directly for this natural biome. |
 | **`5 / 5`** | **Reference Native Natural Biome** | Turnkey multi-watershed (`Towns`) and continental (`Earth`) playbook verified across `40`-year and `300`-year deterministic replays (`HG1`–`HG6`) inside this biome's envelope. |
 
 ---
