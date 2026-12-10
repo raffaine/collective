@@ -2,11 +2,12 @@
 
 Use this template whenever authoring **Episodes 02–12 (`BIOME-01`..`BIOME-10`, including `Ep. 04` `BIOME-10` Mixed-Use Walk-Up Street and `Ep. 05` Urban Core Mega-Towers)** across **English (`en-us` · US / WA State)**, **Português (`pt-br` · Brasil)**, and **Français (`fr-ca` · Québec & Canada)**.
 
-Every biome episode comprises **three separate `~18–25 minute` NotebookLM source packs** (`XX.1.source.pack.md`, `XX.2.source.pack.md`, `XX.3.source.pack.md`), with **each part opening with its own bespoke original theme song** (`XX.1.music.m4a`, `XX.2.music.m4a`, `XX.3.music.m4a`) appended directly to its corresponding `.source.pack.md`:
+Every biome episode comprises **three separate `~18–25 minute` NotebookLM source packs** (`XX.1.source.pack.md`, `XX.2.source.pack.md`, `XX.3.source.pack.md`). In assembly, **every episode opens with the shared Season 4 Intro Theme** (`00.intro.music.m4a`, `~15–20 s` — defined in [`README.md`](./README.md), [`pt-br/README.md`](./pt-br/README.md), and [`fr-ca/README.md`](./fr-ca/README.md)) and **closes with that part's bespoke original theme song** (`XX.1.music.m4a`, `XX.2.music.m4a`, `XX.3.music.m4a`) appended directly to its corresponding `.source.pack.md` to bridge cleanly into the next episode/part:
 
-* **Movement I (`XX.1.music.m4a` — *The Birth*):** Raw, gritty, or tragic roots grounded in the Legacy struggle of that biome and territory.
-* **Movement II (`XX.2.music.m4a` — *The Quiet Revolution*):** Vibrant cultural fusion blending street/modern rhythm with local traditional roots as the `R3` watershed awakens.
-* **Movement III (`XX.3.music.m4a` — *A New Legacy*):** Elevated symphonic fusion uniting classical orchestration with that biome's living heritage to honor both old and new.
+* **Opening Bumper (`00.intro.music.m4a` — Season 4 Intro Theme):** Intimate `~15–20 s` acoustic-and-cello crescendo bumper played at `00:00` of every episode across the season.
+* **Movement I (`XX.1.music.m4a` — Closing/Bridge of Part 1 *The Birth*):** Raw, gritty, or tragic roots grounded in the Legacy struggle of that biome and territory.
+* **Movement II (`XX.2.music.m4a` — Closing/Bridge of Part 2 *The Quiet Revolution*):** Vibrant cultural fusion blending street/modern rhythm with local traditional roots as the `R3` watershed awakens.
+* **Movement III (`XX.3.music.m4a` — Closing/Bridge of Part 3 *A New Legacy*):** Elevated symphonic fusion uniting classical orchestration with that biome's living heritage to honor both old and new.
 * **Suno Tag Rule:** Keep artist names and cultural references in director/editorial notes, and write Suno `Style of Music` tags (`< 200 chars`) using **pure musical/instrumentation descriptors with zero artist names**.
 
 ---

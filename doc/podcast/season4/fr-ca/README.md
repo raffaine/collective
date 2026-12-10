@@ -4,7 +4,7 @@
 * **Titre de la Série :** *Radio Lambda Québec : Saison 4 — De Zéro à la Liberté (Les Chroniques des Biomes Vivants)*
 * **Animateurs :** **Théo** (*Le Voisin Pragmatique & Sceptique Bienveillant*) & **Maya** (*La Gardienne des Systèmes, Luthière Boréale & Conteuse*)
 * **Format de Production :** Google NotebookLM Audio Overview (`Français — Canada / Québec (fr-CA)` · `Par défaut` · `~18–25 minutes` par épisode)
-* **Album de la Bande Originale :** *De Zéro à la Liberté : La Symphonie des Biomes Vivants (40 Chansons Originales)* (`01.music.m4a` + `02.1.music.m4a` à `14.3.music.m4a` — **1 chanson originale ouvrant chaque partie**, en 3 mouvements : *Racine Brute -> Fusion Vivante -> Élévation Symphonique*)
+* **Album de la Bande Originale :** *De Zéro à la Liberté : La Symphonie des Biomes Vivants (`1` Indicatif Court d'Ouverture + `40` Chansons Originales de Clôture/Transition)* (`00.intro.music.m4a` de ~15–20 s ouvrant chaque épisode + `01.music.m4a` et `02.1.music.m4a` à `14.3.music.m4a` fermant chaque partie comme pont vers la suivante, en 3 mouvements : *Racine Brute -> Fusion Vivante -> Élévation Symphonique*)
 * **Bible Maîtresse Trilingue & Gabarit :** [`../README.md`](../README.md) · [`../EPISODE_TEMPLATE.md`](../EPISODE_TEMPLATE.md)
 * **Bible de Régionalisation Obligatoire :** [`locales/fr-ca/REGIONALIZATION_BIBLE.md`](../../../../locales/fr-ca/REGIONALIZATION_BIBLE.md)
 
@@ -55,10 +55,11 @@ Après la vue d'ensemble de la Saison 1, les huit monographies de la Saison 2 et
 
 ---
 
-## 4. Catalogue de Production & Statut (`fr-ca` · 41 Packs Prévus, 40 Chansons Originales)
+## 4. Catalogue de Production & Statut (`fr-ca` · 41 Packs Prévus, 1 Indicatif d'Ouverture + 40 Chansons de Clôture)
 
-| Fichier | Épisode & Partie | Biome & Territoire (`QC / CA`) | Statut | Chansons par Partie (`XX.1` / `XX.2` / `XX.3.music.m4a`) |
+| Fichier | Épisode & Partie | Biome & Territoire (`QC / CA`) | Statut | Audio d'Épisode (`00.intro` Ouvre -> Chanson Ferme/Pont) |
 | :--- | :--- | :--- | :---: | :--- |
+| — | **Indicatif d'Ouverture Saison 4 (`S04 Intro`)** — Joué à `00:00` de chaque épisode avant le dialogue NotebookLM | Tous les épisodes (`~15–20 s`) | **Prêt pr Gemini & Suno** | `00.intro.music.m4a` (*« Radio Lambda : De Zéro à la Liberté (Indicatif S04) »*) |
 | [`01a.source.pack.md`](./episodes/01a.source.pack.md) | **S04E01a (Ouverture 1/2)** — La Tragédie Héritée, la Pile Souveraine & les 25 Scénarios | Vue d'ensemble (`NBIOME-01`..`12`) | **Prêt pr NotebookLM** | `01.music.m4a` (*« De Zéro à la Liberté »*) |
 | [`01b.source.pack.md`](./episodes/01b.source.pack.md) | **S04E01b (Ouverture 2/2)** — Les 12 Biomes Bâtis, les 12 Biomes Naturels & le Plan en 3 Parties | Québec/Canada (`WA` / `BR`) | **Prêt pr NotebookLM** | `01.music.m4a` (*« De Zéro à la Liberté »*) |
 | [`02.1.source.pack.md`](episodes/02.1.source.pack.md) | **S04E02.1** — La Naissance (*Dix Étages de Givre, Oasis & Trousse Derrière la Télé*) | Montréal, QC (`NBIOME-06`/`09`) | **Prêt pr NotebookLM** | `02.1.music.m4a` (*Dix Étages de Givre*) |
@@ -105,6 +106,23 @@ Après la vue d'ensemble de la Saison 1, les huit monographies de la Saison 2 et
 
 ## 5. Prompts Compacts (`< 500 caractères`) & Style Suno (`< 200 caractères`)
 
+### `00.intro.music.m4a` — Indicatif Court d'Ouverture Saison 4 (`~15–20 s` · Ouvre Chaque Épisode)
+
+* **Option 1 : Prompt Unique Gemini :**
+```text
+Générez un indicatif d'ouverture de balado court et intime de 15 à 20 secondes à 104 BPM (joué au début de chaque épisode de Radio Lambda Québec Saison 4 avant l'entrée des animateurs). Gardez un ton chaleureux et posé, sans grandiloquence : commencez par une guitare acoustique douce en arpèges, montez dans un crescendo chaleureux de violoncelle et percussions aux balais vers un duo vocal sobre et accueillant en français québécois (Théo et Maya), puis concluez sur un accord net en fondu doux. Paroles :
+[Intro Courte et Intime : guitare acoustique douce, violoncelle en crescendo chaleureux]
+[Refrain Court — Duo Masculin et Féminin Chaleureux]
+Cinq amis à la table, une lumière au seuil
+Radio Lambda — Saison Quatre
+De zéro à la liberté
+[Fin Douce et Nette : accord chaleureux de guitare acoustique et crescendo de violoncelle]
+```
+* **Option 2 : Suno (Custom Mode) :**
+  * **Style of Music (`181/200` chars) :** `Short 15-second intimate podcast intro jingle, 104 BPM, Québécois French warm duet, quiet acoustic guitar building in a cello and brushed percussion crescendo, cozy understated fade`
+  * **Lyrics Box :** Utiliser le bloc compact `[Intro Courte et Intime]` .. `[Fin Douce et Nette]` de l'Option 1 ci-dessus.
+  * **Astuce format court :** Activez **Instrumental** (ou laissez les paroles vides) pour une piste instrumentale optionnelle d'environ `12–15 s` ; si Suno prolonge après `25 s`, coupez juste après l'accord `[Fin Douce et Nette]`.
+
 ### `01a.source.pack.md` — Ouverture Partie 1/2 (`452 caractères`)
 ```text
 Vous êtes Théo et Maya ouvrant la Saison 4 de Radio Lambda Québec : De Zéro à la Liberté (Ep 01a, Partie 1/2). 3 actes chaleureux : 1) La tragédie héritée de la Préface et du Ch. 1 de La Pile Souveraine (Physique de l'épuisement, Rupture historique, Anneau Unique vs Cintre de bois) ; 2) Les 7 couches, La Lentille Seuil sans stockage sur téléphone et la Trousse-Graine ; 3) Tour rapide des 25 Scénarios (Zéro à Oméga) avant la Partie 2 sur les Biomes.
@@ -134,21 +152,21 @@ Vous êtes Théo et Maya à Radio Lambda Québec S04E02 Partie 3 (Un Nouvel Hér
 ```
 - **Style Suno (`178/200`):** `Symphonic neo-soul anthem, 98 BPM, soaring cello and orchestral strings, warm Rhodes chords, deep sub-bass, noble brass swells, luminous Québécois French alto baritone choir duet`
 
-### `03.1.source.pack.md` — BIOME-02 Partie 1 : La Naissance (`488/500` caractères)
+### `03.1.source.pack.md` — BIOME-02 Partie 1 : La Naissance (`489/500` caractères)
 ```text
-Vous êtes Théo et Maya à Radio Lambda Québec S04E03 Partie 1 (La Naissance). Racontez l'histoire poignante de cinq voisins de Saint-Henri à Montréal (Amélie, le soudeur sceptique Kévin, Monsieur Gilles frappé de rénoviction, Salma la préposée aux mains brûlées et Loïc) pris entre harcèlement propriétaire, égouts refoulants et racket de ruelle—jusqu'à ce qu'Oasis lance un Kit Tier 1 où Mu (UDDT, compost 72h, tri XRF, savon sans chlore), pergolas Xi et veille ambrée Psi brisent l'étau.
+Vous êtes Théo et Maya à Radio Lambda Québec S04E03 Partie 1 (La Naissance). Racontez cinq voisins de Saint-Henri à Montréal (Amélie, soudeur Kévin, Monsieur Gilles frappé de rénoviction, Salma, Loïc) écrasés par harcèlement, égouts, racket de ruelle, stigmate mortel de surdose et jeunes menacés de peines pour adultes—jusqu'à ce qu'Oasis lance un Kit Tier 1 où Mu (UDDT, compost 72h, savon), pergolas Xi, naloxone sans police Chi sur clé R0 et Foyers de Paix jeunesse Psi brisent l'étau.
 ```
 - **Style Suno (`184/200`):** `Tragic stark boom-bap rap, Québécois French raw conscious rap duet, 86 BPM, slow heavy dusty drums, mournful minor piano loop, deep sub-bass, gritty vinyl crackle, winter alley tension`
 
-### `03.2.source.pack.md` — BIOME-02 Partie 2 : La Révolution Silencieuse (`483/500` caractères)
+### `03.2.source.pack.md` — BIOME-02 Partie 2 : La Révolution Silencieuse (`485/500` caractères)
 ```text
-Vous êtes Théo et Maya à Radio Lambda Québec S04E03 Partie 2 (La Révolution Silencieuse). Suivez l'essor de Saint-Henri : Mu en Coopérative de solidarité (VLAN 40, taux zéro) inversant les frais de démolition (98 % sauvé pour les triplex) et capturant 40–60 % des courtiers via la salubrité sans caste Chi avec retour sur vélos-cargos Beta. Par la Lentille Seuil sans trace téléphone, lien direct au bloc de l'Ép. 02 (Camille et Maxime), Bridge-Wellington et Estrie en R3 vers Oméga.
+Vous êtes Théo et Maya à Radio Lambda Québec S04E03 Partie 2 (La Révolution Silencieuse). Suivez Saint-Henri utilisant Mu en Coopérative (VLAN 40) pour inverser frais de démolition et marges via salubrité anti-caste Chi. Voyez Chi unir dépistage anonyme k >= 5 type CACTUS/SIS, soins volontaires et soutien Sigma sans honte, pendant que Psi tourné vers l'extérieur (Équijustice/LSJPA) soustrait les jeunes aux peines pour adultes—relié en R3 à l'Ép. 02 et Bridge-Wellington vers Oméga.
 ```
 - **Style Suno (`179/200`):** `Vibrant Québécois hip-hop and trad brass fusion, French rhythmic rap and chorus, 98 BPM, punchy boom-bap drums with spoons percussion, bright trombone, trumpet stabs and accordion`
 
-### `03.3.source.pack.md` — BIOME-02 Partie 3 : Un Nouvel Héritage (`473/500` caractères)
+### `03.3.source.pack.md` — BIOME-02 Partie 3 : Un Nouvel Héritage (`467/500` caractères)
 ```text
-Vous êtes Théo et Maya à Radio Lambda Québec S04E03 Partie 3 (Un Nouvel Héritage). Racontez Saint-Henri franchissant Oméga (D_t <= 200 pb, sol perpétuel en FUS C.c.Q., dotation 10 000 pb, 60 jours en îlot, coupure < 100 ms de l6_l7.sock, boucles < 150 km) dans R4 Saint-Laurent. Couvrez déluge et gel -25 °C, tension bois/Terra Preta réglée par Vérité Psi 0x01 et Fission Gracieuse, corridors R5, Phares R6 anti-rénoviction et l'accroche vers le Plateau (BIOME-10, Ép. 04).
+Vous êtes Théo et Maya à Radio Lambda Québec S04E03 Partie 3 (Un Nouvel Héritage). Racontez Saint-Henri franchissant Oméga (D_t <= 200 pb, FUS C.c.Q., dotation 10 000 pb, 60 jours en îlot, coupure < 100 ms, boucles < 150 km) dans R4 Saint-Laurent. Couvrez déluge et gel -25 °C, Vérité Psi 0x01 + Fission Gracieuse, réduction des méfaits Chi stoppant les surdoses sans stigmate, jeunes Équijustice formés en Kappa sans casier, Phares R6 et l'accroche Plateau (Ép. 04).
 ```
 - **Style Suno (`182/200`):** `Majestic symphonic classical hip-hop anthem, Québécois French uplifting rap and choir vocals, 96 BPM, sweeping orchestra strings, cello, French horns, timpani and crisp hip-hop drums`
 
@@ -242,21 +260,21 @@ Vous êtes Théo et Maya à Radio Lambda Québec S04E08 Partie 3 (Un Nouvel Hér
 ```
 - **Style Suno (`188/200`):** `Verdant Québécois chamber-orchestral progressive folk, 104 BPM, warm 12-string acoustic guitar, rich cello and chamber strings, noble French horns, subtle prog rhythm, radiant French choir`
 
-### `09.1.source.pack.md` — BIOME-06 Partie 1 : La Naissance (`495/500` caractères)
+### `09.1.source.pack.md` — BIOME-06 Partie 1 : La Naissance (`478/500` caractères)
 ```text
-Vous êtes Théo et Maya à Radio Lambda Québec S04E09 Partie 1 (La Naissance). Racontez cinq voisins ruraux éloignés à 90 km de la ville en Abitibi/Bas-Saint-Laurent guérissant 420 ha compactés (Isabelle, mécanicien sceptique Normand, ambulancière Mélanie, agronome Cédric, bâtisseuse Brigitte) après qu'Oasis révèle les éponges Keyline BIOME-06 : Kit Tier 1 (Normand cache derrière son armoire de pièces), LoRa/HF hors-ligne avec Trois Bibliothèques, seuils perméables, oasis faune et trauma Chi.
+Vous êtes Théo et Maya à Radio Lambda Québec S04E09 Partie 1 (La Naissance). Racontez cinq voisins à 90 km de la ville en Abitibi/Bas-Saint-Laurent guérissant 420 ha (Isabelle, mécanicien Normand, ambulancière Mélanie, Cédric, Brigitte) après qu'Oasis révèle Keyline BIOME-06 : Kit Tier 1 (Normand cache près de son armoire), LoRa/HF, seuils perméables, oasis faune et clinique Chi sans police avec naloxone/sevrage sur clé R0 brisant le tabou rural de l'alcool et des opioïdes.
 ```
 - **Style Suno (`173/200`):** `Stark rural Québécois acoustic ballad, 84 BPM, weeping slide lap-steel guitar, spare parlor acoustic guitar, lonely harmonica, upright bass, aching French baritone alto duet`
 
-### `09.2.source.pack.md` — BIOME-06 Partie 2 : La Révolution Silencieuse (`471/500` caractères)
+### `09.2.source.pack.md` — BIOME-06 Partie 2 : La Révolution Silencieuse (`431/500` caractères)
 ```text
-Vous êtes Théo et Maya à Radio Lambda Québec S04E09 Partie 2 (La Révolution Silencieuse). Suivez les Grands Rangs vendant blé ancien, laine et peaux via Coop de solidarité, MAPAQ, LPTAA et Réserve naturelle (VLAN 40, taux zéro), tournant sur biométhaniseur, éolienne, séchoirs solaires et bains terre-paille Palier 2, maillant via Lentille Seuil et rail électrique avec Ép. 02-08 et Haute-Mauricie BIOME-11, et brisant saisie bancaire et pompage voisin en FUS vers Oméga.
+Vous êtes Théo et Maya à Radio Lambda Québec S04E09 Partie 2 (La Révolution Silencieuse). Suivez les Grands Rangs vendant blé ancien, laine et peaux via LPTAA et Réserve naturelle (VLAN 40), maillant par rail avec Ép. 02-08 et Haute-Mauricie BIOME-11. Voyez Chi Montage 3 briser l'isolement rural par dépistage via rail, TAO ouvert sans travail forcé, Congé-Soin Sigma, animaux de ferme, cercles Iota et victoire en FUS vers Oméga.
 ```
 - **Style Suno (`188/200`):** `Heartland Québécois folk-country stomp, 116 BPM, driving flatpicked acoustic guitar, bright clean twangy Telecaster, upright bass slap, spirited trad fiddle and banjo, joyful French chorus`
 
-### `09.3.source.pack.md` — BIOME-06 Partie 3 : Un Nouvel Héritage (`462/500` caractères)
+### `09.3.source.pack.md` — BIOME-06 Partie 3 : Un Nouvel Héritage (`435/500` caractères)
 ```text
-Vous êtes Théo et Maya à Radio Lambda Québec S04E09 Partie 3 (Un Nouvel Héritage). Montrez les Grands Rangs franchir Oméga (D_t <= 200 pb, FUS, dotation 10 000 pb, 60 jours sans diesel ni engrais fossile, coupure < 100 ms de l6_l7.sock) protégeant nappes R4 (>= 80 % débit, oasis faune). Couvrez mégafeu d'août sans bunker, doute d'aval réglé par Vérité Psi 0x01 et Fission Gracieuse, rail/voile R5, Phare R6 du silo et la montée vers la Haute-Mauricie (Ép. 10).
+Vous êtes Théo et Maya à Radio Lambda Québec S04E09 Partie 3 (Un Nouvel Héritage). Montrez les Grands Rangs franchir Oméga (D_t <= 200 pb, FUS, dotation 10 000 pb, 60 jours sans diesel, coupure < 100 ms) protégeant nappes R4. Couvrez mégafeu d'août sans bunker accueillant discrètement les travailleurs isolés en sanctuaire Chi de sevrage/naloxone sans blâme, Vérité Psi 0x01 + Fission Gracieuse, Phare R6 et l'Ép. 10 (Haute-Mauricie).
 ```
 - **Style Suno (`186/200`):** `Sweeping Québécois orchestral prairie anthem, 102 BPM, expressive lap-steel and acoustic guitar, lush symphonic strings, noble French horns, warm snare, triumphant uplifting French choir`
 

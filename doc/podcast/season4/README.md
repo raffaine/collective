@@ -5,10 +5,11 @@
 * **Título da Série (PT-BR · Brasil):** *Rádio Lambda Brasil: 4ª Temporada — Do Zero à Liberdade (As Crônicas dos Biomas Vivos)*
 * **Titre de la Série (FR-CA · Québec & Canada):** *Radio Lambda Québec : Saison 4 — De Zéro à la Liberté (Les Chroniques des Biomes Vivants)*
 * **Hosts:** **Theo & Maya** (`EN` / `PT-BR`) · **Théo & Maya** (`FR-CA`)
-* **Companion Soundtrack Album (40 Original Songs per Language — 1 Track Opening Every Part):**
-  * **EN:** *From Zero to Freedom: The 40-Track Living Biome Symphony* (`01.music.m4a` + `02.1.music.m4a`–`14.3.music.m4a`)
-  * **PT-BR:** *Do Zero à Liberdade: A Sinfonia dos Biomas Vivos (40 Canções Originais)* (`01.music.m4a` + `02.1.music.m4a`–`14.3.music.m4a`)
-  * **FR-CA:** *De Zéro à la Liberté : La Symphonie des Biomes Vivants (40 Chansons Originales)* (`01.music.m4a` + `02.1.music.m4a`–`14.3.music.m4a`)
+* **Companion Soundtrack Album (`1` Shared Opening Intro + `40` Original Closing/Bridge Songs per Language):**
+  * **Opening Every Episode (`~15–20 s`):** `00.intro.music.m4a` (*"Radio Lambda: From Zero to Freedom (Season 4 Intro Theme)"*) — opens every episode across the feed with a warm, intimate acoustic-and-cello crescendo before the dialogue begins.
+  * **EN Closing/Bridge Tracks:** *From Zero to Freedom: The 40-Track Living Biome Symphony* (`01.music.m4a` + `02.1.music.m4a`–`14.3.music.m4a` — closing each episode/part and bridging directly into the next).
+  * **PT-BR Closing/Bridge Tracks:** *Do Zero à Liberdade: A Sinfonia dos Biomas Vivos (40 Canções Originais)* (`01.music.m4a` + `02.1.music.m4a`–`14.3.music.m4a`).
+  * **FR-CA Closing/Bridge Tracks:** *De Zéro à la Liberté : La Symphonie des Biomes Vivants (40 Chansons Originales)* (`01.music.m4a` + `02.1.music.m4a`–`14.3.music.m4a`).
 * **Production Priority Queue:** `English (EN-US)` -> `Português (PT-BR)` -> `Français (FR-CA)` *(all Season 4 Bibles, template, and Episode packs authored in parallel across all three territories)*
 * **Canonical Repo Anchors:**
   * [`doc/book_collective/chapters/00_preface.tex`](../../book_collective/chapters/00_preface.tex) (*Preface: The Physics of Exhaustion*) & [`01_anatomy_of_a_node.tex`](../../book_collective/chapters/01_anatomy_of_a_node.tex) (*Chapter 1: The Anatomy of a Node / The Historical Rupture*)
@@ -36,7 +37,7 @@ Each of our **12 Built Biomes (`BIOME-01`..`12`)**—which are *not* natural bio
   4. **The Season 4 Three-Part Plan:** Previewing the *Birth -> Quiet Revolution -> New Legacy* arc from 5 friends with a Seed Kit to `R5` continental boundaries and `R6` Planetary Lighthouses.
 
 ### 1.2. The Three-Part Epic Lineage Engine (Episodes 02–14, Per Biome)
-Starting with **Episode 02 (`BIOME-01`)** through **Episode 14 (`BIOME-09`)**, every biome episode is recorded as **three separate, warm, story-driven NotebookLM episodes (`XX.1`, `XX.2`, `XX.3`, `~18–25 min` each)**—with **each part opening with its own bespoke theme song (`XX.1.music.m4a`, `XX.2.music.m4a`, `XX.3.music.m4a`)** following a **3-Movement Musical Progression**: *Movement I (Raw Legacy Roots & Defiant Spark)* -> *Movement II (Vibrant Street/Craft Cultural Fusion)* -> *Movement III (Symphonic Elevation of the Old & New)*:
+Starting with **Episode 02 (`BIOME-01`)** through **Episode 14 (`BIOME-09`)**, every biome episode is recorded as **three separate, warm, story-driven NotebookLM episodes (`XX.1`, `XX.2`, `XX.3`, `~18–25 min` each)**—with **every episode opening with the short Season 4 Intro Theme (`00.intro.music.m4a`, `~15–20 s`) and closing with its own bespoke theme song (`XX.1.music.m4a`, `XX.2.music.m4a`, `XX.3.music.m4a`)** bridging into the next part/episode across a **3-Movement Musical Progression**: *Movement I (Raw Legacy Roots & Defiant Spark)* -> *Movement II (Vibrant Street/Craft Cultural Fusion)* -> *Movement III (Symphonic Elevation of the Old & New)*:
 
 1. **Part 1 — *The Birth* (`XX.1` · `R0` -> `R1`/`R2`):**
    * **Total Legacy Starting Point:** Opens inside ordinary, exhausting Legacy reality in that exact built and natural biome.
@@ -73,7 +74,7 @@ Starting with **Episode 02 (`BIOME-01`)** through **Episode 14 (`BIOME-09`)**, e
 | **09** | **`BIOME-06`**: Deep Rural Watershed & Regenerated Estate/Ranch | **Methow Valley / Okanogan Highlands, WA** (Grazing estate & aquifer sponge · `NBIOME-08`/`10`) | **Cerrado Goiano / Serra da Canastra, GO/MG** (*Fazenda regenerada & Berço das Águas* · `NBIOME-02`) | **Abitibi-Témiscamingue / Bas-Saint-Laurent Rural Profond, QC** (`NBIOME-06`/`09`) | `Zero`, `Gamma`, `Upsilon`, `Eta`, `Beta`, `Chi`, `Phi` | Stark lap-steel/viola rural ballad -> Heartland/sertanejo-raiz/country-folk stomp -> Sweeping orchestral prairie/cerrado anthem |
 | **10** | **`BIOME-11`**: **Forest Modern** (*Regenerative Forestry & Ex-Logging Town*) | **Olympic Peninsula / Darrington, WA** (Ex-logging spruce town & kilns · `NBIOME-07`+`10`) | **Serra da Mantiqueira / Serra Catarinense, MG/SP/SC** (*Vila florestal regenerativa & RPPN* · `NBIOME-10`/`06`) | **Haute-Mauricie / Saguenay–Lac-Saint-Jean, QC** (La Tuque / Dolbeau ville-forêt boréale · `NBIOME-09`) | `Zero`, `Eta`, `Xi`, `Alpha`, `Iota`, `Upsilon`, `Lambda` | Rainforest/sawmill acoustic drone & flute -> Progressive forest-folk & percussion -> Lush symphonic mountain-forest post-rock |
 | **11** | **`BIOME-12`**: **Forest Traditional & Ancestral Territory (`FPIC`)** | **Olympic Coast / Puget Sound Ancestral Commons, WA** (Allied treaty cedar watershed · `NBIOME-07`+`10`) | **Amazônia — Bacia do Tapajós, PA** (*Terra Indígena, RESEX, Quilombo & Rios Voadores* · `NBIOME-01`) | **Nitassinan / Eeyou Istchee / Haute-Mauricie, QC** (*Territoire Ancestral Innu / Atikamekw / Cri* · `NBIOME-09`) | `Zero` (`FPIC`/air-gapped), `Iota` (`Prior Art`), `Eta`, `Chi`, `Beta`, `Upsilon`, `Phi` | Whispering ancestral wooden flute & earth drum -> Ceremonial rainforest/boreal percussion fusion -> Majestic symphonic earth-choir & orchestral ambient |
-| **12** | **`BIOME-07`**: Coastal, Estuarine, Riparian & Island Commons | **San Juan Islands / Port Townsend, WA** (Salish Sea cove · `NBIOME-12`+`07`) | **Cananéia–Lagamar, SP/PR** (*Caiçara* mangrove estuary · `NBIOME-12`+`01`) | **Îles-de-la-Madeleine / Gaspésie, QC** (Gulf maritime commons · `NBIOME-12`) | `Zero`, `Beta`, `Omicron`, `Theta`, `Mu`, `Chi`, `Omega` | Foghorn shanty/baião -> Wind-sail maritime folk-rock -> Grand pelagic symphony |
+| **12** | **`BIOME-07`**: Coastal, Estuarine, Riparian & Island Commons | **San Juan Islands / Port Townsend, WA** (Salish Sea cove · `NBIOME-12`+`07`) | **Cananéia–Lagamar, SP/PR** (*Caiçara* mangrove estuary · `NBIOME-12`+`01`) | **Îles-de-la-Madeleine / Gaspésie, QC** (Gulf maritime commons · `NBIOME-12`) | `Zero`, `Beta`, `Omicron`, `Theta`, `Mu`, `Chi`, `Omega` | Foghorn shanty / coastal roots-reggae (BR) -> Wind-sail maritime folk-rock / coastal ska (BR) -> Grand pelagic symphony / symphonic reggae-ska (BR) |
 | **13** | **`BIOME-08`**: Arid, Semi-Arid (*Sertão* / Drylands) & Thermal Oasis | **Yakima / Columbia Basin, WA** (Rain-shadow steppe · `NBIOME-08` / `NBIOME-04`) | **Sertão do Pajeú / Cariri, PE/CE** (*Caatinga* & sand dams · `NBIOME-03`) | **Vallée de l'Okanagan (Osoyoos, C.-B.) & Fransaskoisie (Gravelbourg, SK)** (`NBIOME-05` / `NBIOME-08` / `NBIOME-04`) | `Zero`, `Upsilon`, `Xi`, `Sigma`, `Theta`, `Mu`, `Nu` | Parched desert-blues/rabeca -> Sun-charged xote/steppe rock -> Dawn orchestral desert-prog |
 | **14** | **`BIOME-09`**: Ephemeral Caravan, Swarm & Crisis Field Camp (*Finale*) | **Cascades Wildfire & Subduction Caravan** (`NBIOME-10`/`07`/`12`) | **Caravana Climática & Teatro Fluvial** (RS -> SE -> NE · `NBIOME-08`/`01`/`03`) | **Caravane Boréale & Nordique** (Abitibi -> Nunavik · `NBIOME-09`/`11`/`06`) | `Zero`, `Pi`, `Upsilon`, `Xi`, `Chi`, `Lambda`, `Mu`, `Omega` | Gritty survival funk-punk (*RATM* guitar riff lineage) -> Fast hopeful skate-punk -> Symphonic punk-philharmonic Lighthouse finale |
 
@@ -99,12 +100,13 @@ To make authoring **Episode 02** immediate across all three locales, here is the
 * **Thematic Mirrors:** **Seattle (Central District / Rainier Valley) & Tacoma, WA** (`NBIOME-07`, alley cottages facing speculative displacement & code sweeps) and **Montréal (Saint-Henri / Rosemont), QC** (`NBIOME-06`, triplexes and *ruelles vertes* facing renoviction).
 * **Core Extraction & Self-Reliance Pillar (`Scenario Mu` / `Cenário Mi`):** `Scenario Mu` anchors both Day-1 urban survival and high-margin Layer 7 economic emancipation, working alongside `Psi` non-ostensive safety and `Rho` sterility to starve extortion rackets of cash targets and monopoly choke points.
 * **Three-Part Narrative Arc:**
-  1. **Part 1 (`03.1` *The Birth* / *O Nascimento*):** **5 friends** inside the downtown favela—at least **1 committed community organizer** and **1 openly disinterested skeptical friend** tagging along out of loyalty—suffering eviction notices, absent sanitation, armed utility gatekeeping, and scorching *lajes*. Awakened by **Oasis**, they pool for a **Tier 1 Collective Seed Kit (`TIER_1_MINIMAL_SPROUT_5X`, `3-of-5`)**. **`Scenario Mu`** steps forward from Day 1 alongside `Zero`, `Gamma`, `Beta`, `Xi`, `Lambda`, `Chi`, and `Psi`: waterless `UDDT` compost toilets (`UrineDivertingDryCompostToiletBlueprintV50`) + `72 h` hot composting end dependence on absent municipal sewage; `NIR`/`XRF` 5-stream triage welcomes downtown *catadores* anonymously (`AnonymousCatadorAndSoilSanctuaryPassV50`, `R0_GUEST`), rescuing Peroba-Rosa beams, copper, clean polymers, and e-waste (feeding salvaged `Zero` ThinkPads); sovereign zero-toxin soaps saponified from `Gamma` used cooking oil + `TLUD` potash ash; while `Xi`/`Zero` *laje* solar pergolas (`4–6 °C` cooler), *laje*-to-*laje* mesh, and `Psi` non-ostensive convivial safety (`24 h` lit hearths, `2,200 K` amber lanterns, blinded `k >= 5` safety resonance) strip away the monopolies armed rackets exploit. Seeing it work without surveillance (`R0_INTERIOR_DARK`), the skeptic engages -> hook to pivot Layer 7 toward safe labor export and land defense.
+  1. **Part 1 (`03.1` *The Birth* / *O Nascimento*):** **5 friends** inside the downtown favela—at least **1 committed community organizer** and **1 openly disinterested skeptical friend** tagging along out of loyalty—suffering eviction notices, absent sanitation, armed utility gatekeeping, scorching *lajes*, **deadly drug-overdose moral stigma**, and **teens threatened with adult-court prosecution**. Awakened by **Oasis**, they pool for a **Tier 1 Collective Seed Kit (`TIER_1_MINIMAL_SPROUT_5X`, `3-of-5`)**. **`Scenario Mu`** steps forward from Day 1 alongside `Zero`, `Gamma`, `Beta`, `Xi`, `Lambda`, `Chi`, and `Psi`: waterless `UDDT` compost toilets (`UrineDivertingDryCompostToiletBlueprintV50`) + `72 h` hot composting end dependence on absent municipal sewage; `NIR`/`XRF` 5-stream triage welcomes downtown *catadores* anonymously (`AnonymousCatadorAndSoilSanctuaryPassV50`, `R0_GUEST`), rescuing Peroba-Rosa beams, copper, clean polymers, and e-waste (feeding salvaged `Zero` ThinkPads); sovereign zero-toxin soaps saponified from `Gamma` used cooking oil + `TLUD` potash ash; `Chi` opens zero-police `< 500 ms` naloxone/respite care (`SubstanceUseHarmReductionAndSanctuaryIntent`, records strictly on `LocalFirstR0PersonalPocketDriveV50`, zero criminal/addiction registry); while `Xi`/`Zero` *laje* solar pergolas (`4–6 °C` cooler), *laje*-to-*laje* mesh, and `Psi` non-ostensive convivial safety (`24 h` lit hearths, `2,200 K` amber lanterns, blinded `k >= 5` safety resonance, and unrecorded `0`-byte Peace Hearths diverting teens from adult courts) strip away the monopolies armed rackets exploit. Seeing it work without surveillance (`R0_INTERIOR_DARK`), the skeptic engages -> hook to pivot Layer 7 toward safe labor export and land defense.
   2. **Part 2 (`03.2` *The Quiet Revolution* / *A Revolução Silenciosa*):** **`Scenario Mu`** becomes the community's **high-margin Layer 7 extractive engine** inside a lawful Brazilian carapace (`Epsilon` + `Ato Cooperativo Lei 5.764/71` + `Trabalho Lei 12.690/12` + `Cozinha Solidária Lei 14.628/23` + `ATHIS Lei 11.888/08` + *Defensoria Pública*):
      - **Tipping-Fee Inversion (`PNRS Lei 12.305/2010`):** Turning downtown gentrification's own demolition budgets upside down—getting paid in `R$` for surgical 5-stream urban unbuilding (`>= 9,800 bp` diversion) while harvesting structural Peroba-Rosa timber and metals for their own `Xi` *Kigumi* upgrades;
      - **High-Margin Ecological Human-Space Sanitation & Feedstock Harvest (`HumanSpaceSanitationAndCircularHygieneMontageV50`):** Low-capital, anti-caste (`sanitationCasteStratificationBanned == true`), zero-toxin cleaning under `Chi` bio-hygiene tiers capturing the `40–60%` corporate outsourcing margin while hauling client organics, rag paper, polymers, oil, and e-waste back on `Beta` trikes;
+     - **`Chi` Non-Carceral Harm Reduction & Externally Facing `Psi` Youth Diversion:** `SubstanceUseHarmReductionAndTherapeuticRecoveryMontageV50` adds anonymous `HPLC`/`GC-MS` (`R3`) + `FTIR` drug checking (`k >= 5` cluster warnings, zero individual retention), unlocked `MAT` (banning coercive *Comunidades Terapêuticas* and unpaid `laborterapia`), `Sigma` Dual-Freeze Care Leave, companion animals, and paid voluntary `Kappa` craft; meanwhile **externally facing `Scenario Psi`** partners with *Defensoria Pública* under `CNJ 225/2016` / `ECA` / `SINASE` (`0` carceral/ankle-monitor contracting!) to intercept criminalized youth threatened with adult prison into `0`-byte Peace Hearths, `F_eco` restitution, and paid `Kappa` `T1_Supervised` apprenticeships.
      - **Defeating State & Non-State Extortion Structurally:** Zero cash stash on-site (revenues route via `VLAN 40` directly to non-custodial $R_0$ accounts and **`ZEIS` / `Reurb-S` / `TTC` (`Lei 13.465/17`) + `CDRU` / `Direito Real de Laje` (`Art. 1.369 CC`)** land defense), no single boss to intimidate, mathematical roster sterility (`Rho`/`LGPD`), and `< 16 ms` solar islanding (`Upsilon`). Through ***The Threshold Lens*** (`/l6/zero/home`, zero permanent smartphone flash storage), they discover sister nodes in the **Santa Cecília `BIOME-01` tower**, a **Mooca/Brás `BIOME-04` maker *galpão***, and **Parelheiros `BIOME-05` farms**—making `Mu` (*Terra Preta*, struvite, `XRF` alloys, returnable `GN 1/1` wash loops) the metabolic heart of an **`R3` Alto Tietê watershed community**.
-  3. **Part 3 (`03.3` *A New Legacy* / *Um Novo Legado*):** Crossing **`D_t <= 200 bp`** (`TTC` land permanently decommodified + `Lei 13.800/19` perpetual endowment, `Phi_t = 0`), closing `< 150 km` nutrient/material loops to end landfills and coastal dead zones, joining the **`R4` Serra do Mar–Alto Tietê–Paraíba** bioregion and **`R5`** continental boundary, and switching on **`R6` Planetary Lighthouses** exporting `Mu` unbuilding/sanitation cooperatives, `TTC` anti-eviction playbooks, and `Psi`/`Rho` anti-extortion sovereignty worldwide!
+  3. **Part 3 (`03.3` *A New Legacy* / *Um Novo Legado*):** Crossing **`D_t <= 200 bp`** (`TTC` land permanently decommodified + `Lei 13.800/19` perpetual endowment, `Phi_t = 0`), closing `< 150 km` nutrient/material loops to end landfills and coastal dead zones, ending fatal overdoses via zero-stigma `Chi` sanctuary and graduating `Psi`-diverted youth as debt-free `Kappa` journeypeople without criminal records, joining the **`R4` Serra do Mar–Alto Tietê–Paraíba** bioregion and **`R5`** continental boundary, and switching on **`R6` Planetary Lighthouses** exporting `Mu` unbuilding/sanitation cooperatives, `TTC` anti-eviction playbooks, non-carceral `Chi` harm reduction, `Psi` youth diversion, and `Rho` anti-extortion sovereignty worldwide!
 * **3-Movement Musical Arc (`03.1.music.m4a` -> `03.2.music.m4a` -> `03.3.music.m4a`):**
   * *Editorial Inspirations:* Opens in the tragic, stark cadence of São Paulo peripheral Rap (*Racionais MC's* lineage), blossoms in Part 2 into the joyful Hip-Hop + Samba fusion pioneered by *Marcelo D2* and *Bezerra da Silva* (*partido-alto* percussion + boom-bap), and culminates in Part 3 in a soaring **Classical Symphonic Hip-Hop** elevation honoring both the community's old roots and its new legacy. *(Keep artist names in director notes; keep Suno Style tags pure instrumentation/genre `< 200 chars`.)*
   * **Part 1 Suno Style (`183/200`):** `Tragic stark Sao Paulo boom-bap rap, slow heavy 90s hip-hop drums, mournful minor-key piano loop, deep sub-bass, gritty vinyl crackle, raw conscious male and female rap vocals, 86 BPM`
@@ -157,15 +159,16 @@ To make authoring **Episode 02** immediate across all three locales, here is the
 ## 5. Localized Production Indexes & Authoring Template
 
 * **Reusable 3-Part Biome Template:** [`EPISODE_TEMPLATE.md`](./EPISODE_TEMPLATE.md)
-* **Português — Brasil (`pt-br` · 35 Planned Packs & 34 Original Songs):** [`pt-br/README.md`](./pt-br/README.md)
-* **Français — Québec & Canada (`fr-ca` · 35 Planned Packs & 34 Original Songs):** [`fr-ca/README.md`](./fr-ca/README.md)
+* **Português — Brasil (`pt-br` · 41 Planned Packs, 1 Intro Theme & 40 Closing Songs):** [`pt-br/README.md`](./pt-br/README.md)
+* **Français — Québec & Canada (`fr-ca` · 41 Planned Packs, 1 Intro Theme & 40 Closing Songs):** [`fr-ca/README.md`](./fr-ca/README.md)
 
 ---
 
-## 6. English Production Catalog & Status Tracker (40 Planned Source Packs, 40 Original Songs)
+## 6. English Production Catalog & Status Tracker (40 Planned Source Packs, 1 Shared Intro Theme + 40 Closing/Bridge Songs)
 
-| File | Episode & Part | Built Biome & US/WA Anchor | Status | Part Theme Songs (`XX.1` / `XX.2` / `XX.3.music.m4a`) |
+| File | Episode & Part | Built Biome & US/WA Anchor | Status | Episode Bookend Audio (`00.intro` Open -> Part Close/Bridge) |
 | :--- | :--- | :--- | :---: | :--- |
+| — | **Season 4 Opening Bumper (`S04 Intro`)** — Plays at `00:00` of every episode before NotebookLM hosts begin | All Season 4 Feeds (`~15–20 s`) | **Ready for Gemini & Suno** | `00.intro.music.m4a` (*"Radio Lambda: From Zero to Freedom (Season 4 Intro Theme)"*) |
 | [`01.source.pack.md`](./episodes/01.source.pack.md) | **S04E01 Overture** — From Zero to Freedom (Legacy Tragedy, Stack, 25 Scenarios & Biomes Plan) | All `BIOME-01`..`12` × `NBIOME-01`..`12` | **Ready for NotebookLM** | `01.music.m4a` (*"From Zero to Freedom"*) |
 | [`02.1.source.pack.md`](episodes/02.1.source.pack.md) | **S04E02.1** — The Birth (*Twelve Floors of Concrete, Oasis & Behind-the-TV Seed Kit*) | `BIOME-01` · Seattle First Hill, WA (`NBIOME-07`) | **Ready for NotebookLM** | `02.1.music.m4a` (*Twelve Floors of Rain*) |
 | [`02.2.source.pack.md`](episodes/02.2.source.pack.md) | **S04E02.2** — The Quiet Revolution (*Layer 7 Carapace, Warm Showers & Duwamish R3*) | `BIOME-01` · Seattle First Hill, WA (`NBIOME-07`) | **Ready for NotebookLM** | `02.2.music.m4a` (*Light Across the Skyline*) |
@@ -211,6 +214,23 @@ To make authoring **Episode 02** immediate across all three locales, here is the
 
 ## 7. English Quick-Copy NotebookLM Prompt (`< 500 chars`) & Suno Style (`< 200 chars`)
 
+### `00.intro.music.m4a` — Season 4 Opening Intro Theme (`~15–20 sec` · Opens Every Episode)
+
+* **Option 1: One-Shot Gemini Prompt:**
+```text
+Generate a short, intimate 15-to-20-second podcast intro jingle at 104 BPM (opens every episode of Radio Lambda Season 4 before the hosts speak). Keep it grounded and warm rather than grandiose: begin with quiet fingerpicked acoustic guitar, build smoothly with a warm cello and soft brushed-percussion crescendo into an understated, inviting male and female duet (Theo and Maya), and resolve with a clean acoustic chord fade. Lyrics:
+[Short Warm Intro: quiet fingerpicked acoustic guitar, gentle cello crescendo]
+[Hook — Warm Intimate Male & Female Duet, Gentle Swell]
+Five friends, one table, a light through the door
+Radio Lambda—Season Four
+From zero to freedom
+[Clean Soft Ending: warm acoustic chord and cello swell fade]
+```
+* **Option 2: Suno (Custom Mode):**
+  * **Style of Music (`182/200` chars):** `Short 15-second intimate podcast intro jingle, 104 BPM, quiet acoustic guitar building in a warm cello and brushed percussion crescendo, cozy understated male female duet, clean fade`
+  * **Lyrics Box:** Use the compact `[Short Warm Intro]` .. `[Clean Soft Ending]` block inside Option 1 above.
+  * **Short-Duration Tip:** Toggle **Instrumental** (or leave Lyrics blank) for an optional `~12–15 s` vocal-free bed; if Suno extends past `25 s`, trim cleanly right after the `[Clean Soft Ending]` swell.
+
 ### `01.source.pack.md` — S04E01 Overture: From Zero to Freedom (`476 chars`)
 ```text
 You are Theo & Maya opening Radio Lambda Season 4 Ep 01 Overture (Long): From Zero to Freedom. Cover 4 Acts unhurriedly: (1) Legacy tragedy from Preface & Ch 1 of The Sovereign Stack (Physics of Exhaustion, Historical Rupture, One Ring vs Centering Arch); (2) 7-Layer Stack, Threshold Lens, Seed Kit & fast tour of 25 Scenarios; (3) 9 Built Biomes x 12 Natural Biomes across WA, Brasil & Quebec; (4) 3-part Season 4 arc (Birth, Quiet Revolution, New Legacy) to R6 Lighthouses.
@@ -235,21 +255,21 @@ You are Theo and Maya hosting Radio Lambda S04E02 Part 3 (A New Legacy). Trace A
 ```
 - **Suno Style (`166/200`):** `Symphonic neo-soul anthem, 98 BPM, soaring cello and orchestral strings, warm Rhodes chords, deep sub-bass, triumphant brass swells, luminous alto baritone choir duet`
 
-### `03.1.source.pack.md` — BIOME-02 Part 1: The Birth (`495/500` chars)
+### `03.1.source.pack.md` — BIOME-02 Part 1: The Birth (`461/500` chars)
 ```text
-You are Theo and Maya hosting Radio Lambda S04E03 Part 1 (The Birth). Tell the heartbreaking, unvarnished story of five Seattle alley neighbors (Nadia, skeptical welder Devon, elder Pops Ray facing demolition, cleaner Keisha, salvager Samir) crushed between municipal code sweeps, bleach wages, backed-up sewage, and street extortion—until Oasis sparks a Tier 1 Seed Kit where Scenario Mu (UDDT, 72h compost, NIR/XRF triage, zero-toxin soap), Xi roof shade, and Psi amber hearths break the vise.
+You are Theo and Maya hosting Radio Lambda S04E03 Part 1 (The Birth). Tell the unvarnished story of five Seattle alley neighbors (Nadia, welder Devon, Pops Ray facing demolition, cleaner Keisha, salvager Samir) crushed by sweeps, bleach wages, dual extortion, overdose stigma, and teens facing adult courts—until Oasis sparks a Tier 1 Seed Kit where Mu (UDDT, 72h compost, soap), Xi shade, Chi zero-police naloxone/R0 care, and Psi amber hearths break the vise.
 ```
 - **Suno Style (`183/200`):** `Tragic stark 90s boom-bap rap, 86 BPM, slow heavy dusty drums, mournful minor-key piano loop, deep sub-bass, gritty vinyl crackle, raw conscious female and male rap duet, Seattle rain`
 
-### `03.2.source.pack.md` — BIOME-02 Part 2: The Quiet Revolution (`483/500` chars)
+### `03.2.source.pack.md` — BIOME-02 Part 2: The Quiet Revolution (`494/500` chars)
 ```text
-You are Theo and Maya hosting Radio Lambda S04E03 Part 2 (The Quiet Revolution). Follow Cedar Alley's joyful comeback: wrapping Scenario Mu inside a Subchapter T co-op carapace (VLAN 40, Zero Exchange Rate) to invert demolition tipping fees (98% salvage) and capture 40–60% corporate cleaning margins via anti-caste Chi sanitation and e-trike feedstock backhauls. Peer via Threshold Lens with Ep. 02's BIOME-01 tower, BIOME-04 and BIOME-05 into an R3 Duwamish watershed toward Omega.
+You are Theo and Maya hosting Radio Lambda S04E03 Part 2 (The Quiet Revolution). Follow Cedar Alley wrapping Scenario Mu inside a Subchapter T co-op (VLAN 40, Zero Exchange Rate) to flip demolition fees and capture cleaning margins via anti-caste Chi sanitation. Watch Chi add anonymous drug checking (k >= 5), unlocked MAT, Sigma shame-free care, and externally facing Psi Restorative Justice diverting teens away from adult courts—linking Ep. 02's tower, SoDo and Skagit into R3 toward Omega.
 ```
 - **Suno Style (`176/200`):** `Vibrant hip-hop and brass street soul fusion, 98 BPM, punchy boom-bap drums locked with live trombone, trumpet stabs, tambourine, acoustic guitar chop, joyful rap and soul duet`
 
-### `03.3.source.pack.md` — BIOME-02 Part 3: A New Legacy (`475/500` chars)
+### `03.3.source.pack.md` — BIOME-02 Part 3: A New Legacy (`451/500` chars)
 ```text
-You are Theo and Maya hosting Radio Lambda S04E03 Part 3 (A New Legacy). Trace Cedar Alley crossing Omega (D_t <= 200 bp, CLT permanent land liberation, 10,000 bp Tax Endowment, 60-day islanded drill, < 100 ms l6_l7.sock wipe, < 150 km Mu nutrient loops) into R4 Puget Sound. Cover atmospheric river flood and smoke shocks, resolving timber/Terra Preta friction via Psi 0x01 truth and Graceful Fission, R5 rail/sail, R6 anti-eviction Lighthouses, and tease Ep. 04 (BIOME-10).
+You are Theo and Maya hosting Radio Lambda S04E03 Part 3 (A New Legacy). Trace Cedar Alley crossing Omega (D_t <= 200 bp, CLT permanent land, 10,000 bp Endowment, 60-day islanded drill, < 100 ms wipe, < 150 km Mu loops) into R4 Puget Sound. Cover floods and smoke, Psi 0x01 truth + Graceful Fission, zero-stigma Chi harm reduction ending fatal overdoses, diverted teens graduating as paid Kappa crafters, R6 justice Lighthouses, and Ep. 04 (BIOME-10).
 ```
 - **Suno Style (`188/200`):** `Majestic symphonic classical hip-hop anthem, 96 BPM, sweeping orchestra strings, cello, French horns, timpani, soaring choir fused with crisp boom-bap hip-hop drums and triumphant rap duet`
 
@@ -343,21 +363,21 @@ You are Theo and Maya hosting Radio Lambda S04E08 Part 3 (A New Legacy). Trace S
 ```
 - **Suno Style (`187/200`):** `Verdant chamber-orchestral pastoral progressive folk, 104 BPM, warm 12-string acoustic guitar, rich cello and chamber strings, noble French horns, subtle prog rhythm, radiant choir vocals`
 
-### `09.1.source.pack.md` — BIOME-06 Part 1: The Birth (`491/500` chars)
+### `09.1.source.pack.md` — BIOME-06 Part 1: The Birth (`484/500` chars)
 ```text
-You are Theo and Maya hosting Radio Lambda S04E09 Part 1 (The Birth). Tell how five rural WA neighbors healing a 420 ha compacted ranch 90 km from town (hydrologist Maren, skeptical diesel-mechanic Hank, paramedic Lydia, agronomist Rohan, earth-mason Joanna) escape debt and dry creeks after Oasis unveils BIOME-06 Keyline sponges, pooling a Tier 1 Kit (Hank hides his by his bolt shelf), booting offline LoRa/HF Sovereign Libraries, leaky-woody weirs, wildlife oases, and Chi trauma triage.
+You are Theo and Maya hosting Radio Lambda S04E09 Part 1 (The Birth). Follow five rural WA neighbors healing 420 ha compacted ranch land 90 km from town (Maren, skeptical mechanic Hank, paramedic Lydia, Rohan, Joanna) after Oasis unveils BIOME-06 Keyline sponges: Tier 1 Kit (Hank hides his by his bolt shelf), LoRa Sovereign Libraries, leaky-woody weirs, wildlife oases, plus Chi zero-police naloxone/withdrawal sanctuary in R0 pocket drives ending silent rural overdose abandonment.
 ```
 - **Suno Style (`168/200`):** `Stark rural high-plains acoustic ballad, 84 BPM, weeping slide lap-steel guitar, spare parlor acoustic guitar, lonely harmonica, upright bass, aching baritone alto duet`
 
-### `09.2.source.pack.md` — BIOME-06 Part 2: The Quiet Revolution (`499/500` chars)
+### `09.2.source.pack.md` — BIOME-06 Part 2: The Quiet Revolution (`484/500` chars)
 ```text
-You are Theo and Maya hosting Radio Lambda S04E09 Part 2 (The Quiet Revolution). Follow Benchland Ranch wrapping heritage grain, wool, hides, and WA water-banking credits inside a Subchapter T co-op (VLAN 40, Zero Exchange Rate), running livestock biodigesters, hilltop wind, solar grain driers and Tier 2 bathhouse heat, peering via Threshold Lens and electric rail with urban Ep. 02-08 and BIOME-11 timber towns, and beating foreclosure and neighbor pivot depletion via CLT easements toward Omega.
+You are Theo and Maya hosting Radio Lambda S04E09 Part 2 (The Quiet Revolution). Follow Benchland Ranch selling grain, wool, hides, and water credits via Subchapter T (VLAN 40, Zero Exchange Rate), running biodigesters, Tier 2 bathhouses, and electric rail links with Ep. 02-08 & BIOME-11. Watch Chi Montage 3 heal ignored rural addiction via anonymous rail-sent drug checking, unlocked MAT, Sigma Dual-Freeze Care Leave, animal grounding, Iota literacy, and CLT victory toward Omega.
 ```
 - **Suno Style (`175/200`):** `Heartland folk-country stomp, 116 BPM, driving flatpicked acoustic guitar, bright clean twangy Telecaster, slapping upright bass, spirited fiddle and banjo, joyful duet chorus`
 
-### `09.3.source.pack.md` — BIOME-06 Part 3: A New Legacy (`478/500` chars)
+### `09.3.source.pack.md` — BIOME-06 Part 3: A New Legacy (`473/500` chars)
 ```text
-You are Theo and Maya hosting Radio Lambda S04E09 Part 3 (A New Legacy). Trace Benchland crossing Omega (D_t <= 200 bp, CLT, 10,000 bp Endowment, 60-day off-diesel/off-NPK drill, < 100 ms l6_l7.sock wipe) defending R4 aquifers (>= 80% river flow, wildlife oases). Cover August megafire rescue (no bunkers!), downstream pond distrust solved via Psi 0x01 Benign Sponge hydrographs and Graceful Fission, R5 grain/wool rail, R6 Silo Lighthouse, and climbing to Ep. 10 Forest Modern.
+You are Theo and Maya hosting Radio Lambda S04E09 Part 3 (A New Legacy). Trace Benchland crossing Omega (D_t <= 200 bp, CLT, 10,000 bp Endowment, 60-day off-diesel drill, < 100 ms wipe) defending R4 aquifers (>= 80% flow, wildlife oases). Cover August megafire rescue (no bunkers!) quietly opening zero-shame Chi overdose/withdrawal sanctuary to ignored Legacy ranch hands, Psi 0x01 + Graceful Fission, R6 Silo Lighthouse beaming rural Chi guides, and Ep. 10 Forest Modern.
 ```
 - **Suno Style (`171/200`):** `Sweeping orchestral prairie anthem, 102 BPM, expressive pedal-steel and acoustic guitar, lush symphonic strings, noble French horns, warm snare, triumphant uplifting choir`
 
