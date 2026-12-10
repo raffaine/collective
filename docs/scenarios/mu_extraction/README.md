@@ -156,3 +156,10 @@ When a temporary on-site urban unbuilding camp finishes deconstructing a legacy 
 | **Primary Layer 6 Lens & Need-Capture Mode** | ***The Workshop Lens*** (crusher/sieve wear cycles, $\lambda_{\mathrm{ERC}}$ stock recovery & XRF alloy assaying). |
 | **Enveloping Node Hypervisor Lease (`cB`, `mW`, `mK`, `mm`)** | **Extraction & Reclamation Envelope** (`9,000 cB` daytime window, particulate `ug` & runoff `mL/s` hardware interlocks). |
 | **L4 3-Tier Cascade & Stage I$\to$III Hardware Retrofit Archetype** | Directly feeds raw and recycled stock (`mg`) into the **Layer 3 Ecological Replacement Cost ($\lambda_{\mathrm{ERC}}$)** ledger, slashing regional embodied exergy costs. |
+
+
+---
+
+## Biome Surface Adaptation Extensions (`v3.4` — `BiomeAdaptationProfileV50`)
+
+* **`BIOME-01` (High-Density Vertical Apartment Towers) — Sealed Vertical Bio-Riser & Basement `BSFL`/Bokashi Loop Blueprint (`VerticalTowerBioRiserIntent`):** Completes circular nutrient and greywater recovery inside 50–400-unit apartment stacks lacking yard space. Combines negative-pressure, carbon-filtered organic chutes and greywater grease-trap risers with lightweight floor-landing sealed Bokashi caddies (`maxFloorSlabLoadMgPerM2 <= 150000000`) feeding a ventilated basement `BSFL`/bioreactor module (`dayAcousticCeilingCb <= 550`), converting vertical kitchen waste into zero-odor soil substrate and aquaculture feed exported to `Scenario Gamma` / `Scenario Eta`.

@@ -162,3 +162,10 @@ Complementando as provas matemáticas estáticas do Volume Companheiro da Camada
 | **Lente Primária da Camada 6 & Modo de Captura de Necessidades** | ***A Lente do Hipervisor de Nó Envolvente*** + ***A Lente da Despensa*** (estoques tampão biorregionais de emergência & estado de ilhamento da microrrede). |
 | **Concessão do Hipervisor de Nó Envolvente (`cB`, `mW`, `mK`, `mm`)** | **Envelope de Choque de Microrrede & Bacia Hidrográfica** (ilhamento físico `IEEE 1547` em $< 16\,\mathrm{ms}$, corte seletivo automático de energia `mW` e água `mL/s`). |
 | **Cascata L4 de 3 Níveis & Arquétipo de Retrofit de Hardware Estágio I$\to$III** | Comprova a degradação graciosa quando cadeias de suprimento ou redes elétricas da Camada 7 colapsam: a Via Rápida preserva os pisos clínico, de cuidado e de cadeia de frio da despensa. |
+
+
+---
+
+## Extensões de Adaptação de Superfície de Bioma (`v3.4` — `BiomeAdaptationProfileV50`)
+
+* **`BIOME-01` (Torres Residenciais Verticais de Alta Densidade) — Cápsula de Apagão em Andares Altos & Trenó de Evacuação Independente de Elevador (`VerticalTowerOutagePodIntent`):** Estende o ***Refúgio*** (`/l6/upsilon/refuge`) para edifícios multifamiliares onde apagões paralisam elevadores. Combina uma cápsula de andar `R1` (`maxFloorSlabLoadMgPerM2 <= 150000000`, reserva potável `waterAutonomyFloorMlPerPersonDay >= 20000`, no-break `LiFePO4` para equipamentos médicos) com trenós de descida por escada com freio por atrito (`Cenário Alfa` Estágio I/II) e acionamento de anéis de apoio por andar conectados ao `Cenário Phi` (*Luz da Lareira*) e `Cenário Delta` (*Desbravador*), garantindo que idosos, cadeirantes e crianças jamais fiquem ilhados em andares superiores.

@@ -173,3 +173,10 @@ Cette adaptation québécoise du Scénario Mu a été **ratifiée par consensus 
 | **Spécialiste du scénario (`Scenario Specialist`)** | Juriste environnemental québécois et ingénieur en déconstruction | Aligne la carapace Couche 7 sur la `LQE` (`RLRQ, c. Q-2`), `BNQ 0413-200`, `RLRQ, c. Q-2, r. 22`, `RECYC-QUÉBEC`, `MELCCFP` (terrains contaminés), `CSA O86`/`NLGA` et le statut digne des **valoristes** montréalais. |
 
 **Déclaration de ratification :** Ratifié par consensus unanime des Cinq Perspectives (`unanimous consensus reached`).
+
+
+---
+
+## Extensions d'adaptation de surface de biome (`v3.4` — `BiomeAdaptationProfileV50`)
+
+* **`BIOME-01` (Tours résidentielles verticales haute densité) — Colonne bio-scellée verticale et boucle de sous-sol `BSFL`/Bokashi (`VerticalTowerBioRiserIntent`) :** Complète la récupération circulaire des nutriments et des eaux grises dans les tours de 50 à 400 logements sans cour. Associe des chutes organiques en dépression filtrées au charbon actif et des colonnes d'eaux grises à bac dégraisseur à des bacs Bokashi hermétiques d'étage (`maxFloorSlabLoadMgPerM2 <= 150000000`) alimentant un bioréacteur `BSFL` ventilé au sous-sol (`dayAcousticCeilingCb <= 550`), transformant les résidus culinaires verticaux en substrat sans odeur et intrants d'aquaculture exportés vers les `Scénarios Gamma` et `Eta`.

@@ -191,3 +191,10 @@ Para além das micro-vans cotidianas do bairro e das rotas *milk-run* de carga, 
 | **Lente Primária da Camada 6 & Modo de Captura de Necessidades** | ***A Lente da Oficina*** (ciclos de bateria e transmissão de triciclos/vans/barcos) + *Lente de Demanda Anônima de Trânsito*. |
 | **Concessão do Hipervisor de Nó Envolvente (`cB`, `mW`, `mK`, `mm`)** | **Envelope de Via Pública & Pátio de Recarga** (`8.200 cB`, potência de alimentador `mW`, polígono de meio-fio `mm`) via `EnvelopingBoundaryLeaseV50`. |
 | **Cascata L4 de 3 Níveis & Arquétipo de Retrofit de Hardware Estágio I$\to$III** | Consome releases de roteamento do `SCN-ZERO-SOFTWARE`; Nível 1 de divisão de carga em caixas ISO $600 \times 400\,\mathrm{mm}$; BMS travado via CAN (Estágio I) $\to$ retrofit de BMS aberto (Estágio II). |
+
+
+---
+
+## Extensões de Adaptação de Superfície de Bioma (`v3.4` — `BiomeAdaptationProfileV50`)
+
+* **`BIOME-02` (Vilas Horizontais Compactas, Favelas & Assentamentos de *Mutirão*) — Micrologística para Becos e Escadarias Sem Acesso a Caminhões (`NarrowAlleyMicroLogisticsIntent`):** Completa a logística de última milha em territórios densos onde caminhões não entram em becos estreitos ou escadarias íngremes. Especifica carrinhos elétricos escaladores de degraus com largura `< 750 mm` (hardware aberto do `Cenário Alfa`), microguinchos inclinados removíveis com freio mecânico de sobrevelocidade (`dayAcousticCeilingCb <= 600`) e armários de revezamento em patamares roteados offline pelo ***Andarilho*** (`/l6/beta/wanderer`) e pela rede DTN do `Beta`.

@@ -136,3 +136,10 @@ To guarantee that the welcoming **Zero-ID Civic Third Place**, hardware rotary-s
 | **Primary Layer 6 Lens & Need-Capture Mode** | ***The Enveloping Node Hypervisor Lens*** + ***The Workshop Lens*** (domain-blind spatial lease monitor & zero-ID municipal neighbor portal). |
 | **Enveloping Node Hypervisor Lease (`cB`, `mW`, `mK`, `mm`)** | **Multi-Guild Floorplate Enveloping Hypervisor** (eliminating $O(K^2)$ horizontal boundary politics via `EnvelopingBoundaryLeaseV50` across `cB`, `mW`, `mK`, `mm`). |
 | **L4 3-Tier Cascade & Stage I$\to$III Hardware Retrofit Archetype** | Canonical demonstration of $K$ overlapping nodes ($N=1$ crafter importing external L5 guild covenants, software pod, electronics bench) sharing one space via domain-blind `cB`/`mW`/`mK`/`mm` leases and Two-Speed Jurisprudence. |
+
+
+---
+
+## Biome Surface Adaptation Extensions (`v3.4` — `BiomeAdaptationProfileV50`)
+
+* **`BIOME-01` (High-Density Vertical Apartment Towers) — Condominium Assembly Defensive Carapace & Unit-by-Unit Co-op Buyout (`CondoCarapaceAndBuyoutIntent`):** Extends `Epsilon` Carapace-as-a-Service to residential towers governed by hostile or rigid condo boards / HOAs (*síndicos* / *syndicats de copropriété*). Packages bylaw-compliant acoustic (`dayAcousticCeilingCb <= 550`, `nightAcousticCeilingCb <= 350`), slab-load (`maxFloorSlabLoadMgPerM2 <= 150000000`), and balcony/micro-solar defensive wrappers alongside a non-speculative right-of-first-refusal acquisition rail so individual units can transition incrementally into `Scenario Zeta` / `Scenario Omega` housing-cooperative or CLT permanence without triggering eviction or bylaw wars.

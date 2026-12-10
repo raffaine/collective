@@ -161,3 +161,10 @@ Complementing the static mathematical proofs in the Layer 6 Companion Volume ([C
 | **Primary Layer 6 Lens & Need-Capture Mode** | ***The Enveloping Node Hypervisor Lens*** + ***The Pantry Lens*** (bioregional emergency stock buffers & microgrid islanding state). |
 | **Enveloping Node Hypervisor Lease (`cB`, `mW`, `mK`, `mm`)** | **Microgrid & Watershed Shock Envelope** (`IEEE 1547` hardware islanding in $< 16\,\mathrm{ms}$, automated emergency power `mW` and water `mL/s` shedding). |
 | **L4 3-Tier Cascade & Stage I$\to$III Hardware Retrofit Archetype** | Proves graceful degradation when external Layer 7 supply chains or municipal grids collapse: Fast-Path load shedding preserves clinical, care, and cold-chain pantry baselines. |
+
+
+---
+
+## Biome Surface Adaptation Extensions (`v3.4` — `BiomeAdaptationProfileV50`)
+
+* **`BIOME-01` (High-Density Vertical Apartment Towers) — High-Floor Outage Pod & Elevator-Independent Evacuation Blueprint (`VerticalTowerOutagePodIntent`):** Extends ***Refuge*** (`/l6/upsilon/refuge`) for multi-story residential towers where grid blackouts immobilize elevators. Pairs a floor-level `R1` pod (`maxFloorSlabLoadMgPerM2 <= 150000000`, `waterAutonomyFloorMlPerPersonDay >= 20000` potable reserve, `LiFePO4` medical-device UPS) with friction-braked stair-descent evacuation sleds (`Scenario Alpha` Stage I/II build) and zero-elevator floor buddy-ring dispatch bridging `Scenario Phi` (*Hearthlight*) and `Scenario Delta` (*Wayfinder*) so elders, wheelchair users, and infants are never marooned on upper floors.

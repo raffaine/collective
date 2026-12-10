@@ -158,3 +158,10 @@ Because a living forest cannot be "powered off" like a server rack, decommission
 | **Primary Layer 6 Lens & Need-Capture Mode** | ***The Pantry Lens*** (biological harvest cadence) + ***The Workshop Lens*** (sawmill/kiln wear cycles & tonewood/timber curing). |
 | **Enveloping Node Hypervisor Lease (`cB`, `mW`, `mK`, `mm`)** | **Bioregional Forestry & Watershed Sub-Envelope** (`mm` parcel polygons, biomass exergy `uJ`, avian nesting quiet buffer `< 650 cBC`). |
 | **L4 3-Tier Cascade & Stage I$\to$III Hardware Retrofit Archetype** | Tier 1 timber dimension scaling (`mm`) and solar kiln drying integration (`mK`, `ms`); Stage I proprietary chainsaw/mill electronics $\to$ Stage II open ignition/motor retrofits. |
+
+
+---
+
+## Biome Surface Adaptation Extensions (`v3.4` — `BiomeAdaptationProfileV50`)
+
+* **`BIOME-02` (Compact Horizontal *Vilas*, Favelas & *Mutirão* Settlements) — Hillside Vetiver/Bamboo Slope Stabilization & Alley Flash-Flood Detention (`UrbanSlopeStabilizationIntent`):** Extends ***Stillwater*** (`/l6/eta/stillwater`) to steep urban hillsides and narrow drainage corridors vulnerable to mudslides and flash floods (*enxurradas*). Pairs deep-rooted *Chrysopogon zizanioides* (vetiver) contour hedges and interlocking coppice-bamboo check-dams with permeable step-detention swales along alley stairways, binding slope soils bio-mechanically while feeding cloudburst runoff into `Scenario Upsilon` / `Wellspring` retention cisterns.

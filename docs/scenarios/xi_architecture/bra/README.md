@@ -141,3 +141,10 @@ Para assegurar que a **Doutrina de Edificação Aberta em Duas Vias de N. John H
 | **Lente Primária da Camada 6 & Modo de Captura de Necessidades** | ***A Lente da Oficina*** + ***A Lente do Hipervisor de Nó Envolvente*** (certificação de isolamento acústico/térmico de divisórias & montagem *Kigumi*). |
 | **Concessão do Hipervisor de Nó Envolvente (`cB`, `mW`, `mK`, `mm`)** | **Envelope Estrutural e de Canteiro de Obras** (tolerâncias em `mm`, potência de içamento `mW`, janela acústica `cB` e certificação de atenuação entre recintos). |
 | **Cascata L4 de 3 Níveis & Arquétipo de Retrofit de Hardware Estágio I$\to$III** | Utiliza gabaritos modulares de paredes e entrepisos via **Franquia de Código Aberto (`D5`)** pré-dimensionados para o isolamento acústico (`cB`) e térmico (`mK`) do Hipervisor de Nó Envolvente entre nós-filhos sobrepostos. |
+
+
+---
+
+## Extensões de Adaptação de Superfície de Bioma (`v3.4` — `BiomeAdaptationProfileV50`)
+
+* **`BIOME-02` (Vilas Horizontais Compactas, Favelas & Assentamentos de *Mutirão*) — Pérgola Elevada de Sombreamento Solar em Laje (`LajeSolarShadeCanopyIntent`):** Estende o ***Kintsugi*** (`/l6/xi/kintsugi`) para lajes de concreto expostas e coberturas planas urbanas submetidas a forte ganho térmico radiante. Especifica uma pérgola desmontável leve em *Kigumi* de madeira/aço (`maxFloorSlabLoadMgPerM2 <= 120000000`) ventilada `600–900 mm` acima da laje sob painéis solares bifaciais, reduzindo a temperatura interna em `4.000–6.000 mK` (`4–6 °C`) enquanto integra calhas de chuva do ***Água Viva*** e convivência sombreada na laje sem sobrecarga de concreto.

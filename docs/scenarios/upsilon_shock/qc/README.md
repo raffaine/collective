@@ -163,3 +163,10 @@ En complément des preuves mathématiques du Volume compagnon Couche 6 ([Chapitr
 | **Lentille primaire Couche 6 et mode de captation** | ***La Lentille de l'Hyperviseur du nœud enveloppant*** + ***La Lentille du Garde-Manger*** (tampons d'urgence biorégionaux et état d'îlotage du micro-réseau). |
 | **Bail d'hyperviseur du nœud enveloppant (`cB`, `mW`, `mK`, `mm`)** | **Enveloppe de choc micro-réseau et bassin versant** (îlotage matériel `IEEE 1547` / `CSA C22.2` en `< 16 ms`, délestage automatique d'énergie `mW` et d'eau `mL/s`). |
 | **Cascade C4 à 3 niveaux et archétype de rétrofit Stade I$\to$III** | Prouve la dégradation gracieuse lorsque chaînes d'approvisionnement ou réseaux Couche 7 cèdent : le délestage voie rapide préserve les planchers cliniques, de soin et de chaîne du froid alimentaire. |
+
+
+---
+
+## Extensions d'adaptation de surface de biome (`v3.4` — `BiomeAdaptationProfileV50`)
+
+* **`BIOME-01` (Tours résidentielles verticales haute densité) — Capsule de panne en étage élevé et traîneau d'évacuation indépendant des ascenseurs (`VerticalTowerOutagePodIntent`) :** Étend ***Refuge*** (`/l6/upsilon/refuge`) aux tours d'habitation où les pannes réseau immobilisent les ascenseurs. Associe une capsule d'étage `R1` (`maxFloorSlabLoadMgPerM2 <= 150000000`, réserve potable `waterAutonomyFloorMlPerPersonDay >= 20000`, batterie `LiFePO4` pour appareils médicaux) à des traîneaux de descente d'escalier à freinage par friction (`Scénario Alpha` Stade I/II) et à un réseau d'entraide d'étage relié au `Scénario Phi` (*Clarté de l'Âtre*) et au `Scénario Delta` (*Éclaireur*) afin qu'aînés, personnes en fauteuil roulant et nourrissons ne soient jamais isolés dans les étages supérieurs.

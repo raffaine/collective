@@ -141,3 +141,10 @@ Pour garantir que la **Doctrine d'édification ouverte à deux voies de N. John 
 | **Lentille primaire de Couche 6 et mode de saisie des besoins** | ***La Lentille de l'Atelier*** + ***La Lentille de l'Hyperviseur de nœud englobant*** (certification acoustique/thermique des cloisons et assemblage *Kigumi*). |
 | **Bail d'enveloppe de nœud englobant (`cB`, `mW`, `mK`, `mm`)** | **Enveloppe de chantier et de structure** (tolérances en `mm`, puissance de levage `mW`, fenêtre acoustique `cB` et certification d'atténuation inter-logements). |
 | **Cascade L4 à 3 niveaux et archétype de rétrofit matériel Stade I$\to$III** | Utilise les modèles modulaires de murs/plénums **Franchise ouverte (`D5`)** précalculés pour l'isolation acoustique (`cB`) et thermique (`mK`) du Nœud englobant entre nœuds enfants chevauchants. |
+
+
+---
+
+## Extensions d'adaptation de surface de biome (`v3.4` — `BiomeAdaptationProfileV50`)
+
+* **`BIOME-02` (Quartiers horizontaux compacts, *vilas*, favelas et *mutirões*) — Pergola solaire d'ombrage ventilée sur dalle et toit plat (`LajeSolarShadeCanopyIntent`) :** Étend ***Kintsugi*** (`/l6/xi/kintsugi`) aux dalles de béton exposées (*lajes*) et toits plats urbains montréalais soumis aux îlots de chaleur. Spécifie une pergola légère démontable *Kigumi* bois/acier (`maxFloorSlabLoadMgPerM2 <= 120000000`) ventilée à `600–900 mm` au-dessus du toit sous panneaux solaires bifaciaux, abaissant la température intérieure de `4 000–6 000 mK` (`4–6 °C`) tout en intégrant des gouttières pluviales ***Source Vive*** et un commun ombragé sans surcharge de béton.

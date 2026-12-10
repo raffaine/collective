@@ -4,6 +4,11 @@ This log records why architectural changes were made across versions of `SCN-XI-
 
 ---
 
+## `v3.4` (2026-12-10) — Biome Surface Sprint 1 (`BIOME-02`): Elevated *Laje* Bifacial Solar-Shade Pergola Canopy (`LajeSolarShadeCanopyIntent`)
+* **What Changed:** Added the compact `BiomeAdaptationProfileV50` Sprint 1 surface extension `LajeSolarShadeCanopyIntent` across [README.md](./README.md), [bra/README.md](./bra/README.md), and [qc/README.md](./qc/README.md), specifying lightweight demountable *Kigumi* solar-shade roof pergolas (`<= 120,000,000 mg/m²`, `600–900 mm` air gap) cutting slab heat gain by `4,000–6,000 mK` (`4–6 °C`) over concrete *lajes* and flat urban roofs.
+
+---
+
 ## `v3.3` (2026-11-22) — Autopoietic Node & Ontological Lifecycle Philosophy, Dual-Domain Habraken Track-1 Support & Track-2 Sovereign Infill Architecture, and Cross-Scenario Kigumi Barn-Raising & Fence-Unification Montages
 * **What Changed:** Added Section 7 (*Autopoietic Node & Ontological Lifecycle Philosophy*) to [README.md](./README.md) and [bra/README.md](./bra/README.md) (renumbering Horizon Council v3.2 bindings to Section 8) and authored the complete 14-file bilingual Detailed Engineering Suite in [detailed/](./detailed/README.md) and [bra/detailed/](./bra/detailed/README.md).
 * **Key Architectural Bindings Recorded in `v3.3`:**

@@ -134,3 +134,10 @@ Le Scénario Bêta gouverne ses trois domaines couplés — **Domaine A (`BetaTr
 | **Spécialiste du domaine** | Ingénieur logistique, réseaux et juriste québécois | Protection antigel/froid, bus `48V`/`380V` enterrés (`>= 1,5 m`, Hydro-Québec / `CSA C22`), maillage `OpenWRT` `CAKE <= 5 ms` + `ISDE`/`CRTC`/`QIX`, commodat/dépôt `C.c.Q.`, `CSR` et `Loi 25`. |
 
 **Déclaration de ratification :** Consensus unanime atteint sur les Cinq Perspectives. Le Conseil affirme que la circulation des personnes, des biens, de l'énergie, de l'eau et des données est un commun vital devant rester accessible, sobre, privé et souverain en toute saison.
+
+
+---
+
+## Extensions d'adaptation de surface de biome (`v3.4` — `BiomeAdaptationProfileV50`)
+
+* **`BIOME-02` (Quartiers horizontaux compacts, *vilas*, favelas et *mutirões*) — Micro-logistique de ruelles étroites et d'escaliers sans camions (`NarrowAlleyMicroLogisticsIntent`) :** Complète la logistique du dernier kilomètre dans les milieux denses inaccessibles aux camions (ruelles étroites, *becos*, escaliers extérieurs escarpés). Spécifie des diables électriques grimpe-marches de largeur `< 750 mm` (matériel libre `Scénario Alpha`), des micro-treuils inclinés amovibles à frein mécanique (`dayAcousticCeilingCb <= 600`) et des casiers relais de palier orchestrés hors ligne via ***Nomade*** (`/l6/beta/wanderer`) et le réseau DTN de `Beta`.

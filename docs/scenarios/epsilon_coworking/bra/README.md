@@ -137,3 +137,10 @@ Para assegurar que o **Café-Portal Cívico de Terceiro Lugar Zero-ID**, o **Cow
 | **Lente Primária da Camada 6 & Modo de Captura de Necessidades** | ***A Lente do Hipervisor de Nó Envolvente*** + ***A Lente da Oficina*** (monitor de concessões espaciais cego ao domínio & portal municipal do vizinho Zero-ID). |
 | **Concessão do Hipervisor de Nó Envolvente (`cB`, `mW`, `mK`, `mm`)** | **Hipervisor Envolvente de Piso Multi-Guildas** (eliminando a política horizontal de fronteiras $O(K^2)$ via `EnvelopingBoundaryLeaseV50` em `cB`, `mW`, `mK`, `mm`). |
 | **Cascata L4 de 3 Níveis & Arquétipo de Retrofit de Hardware Estágio I$\to$III** | Demonstração canônica de $K$ nós sobrepostos (artesão $N=1$ importando pactos de guilda L5 externos, núcleo de software, bancada de eletrônica) compartilhando um mesmo espaço via concessões `cB`/`mW`/`mK`/`mm` cegas ao domínio e Jurisprudência de Duas Velocidades. |
+
+
+---
+
+## Extensões de Adaptação de Superfície de Bioma (`v3.4` — `BiomeAdaptationProfileV50`)
+
+* **`BIOME-01` (Torres Residenciais Verticais de Alta Densidade) — Carapaça Defensiva de Assembleia de Condomínio & Conversão Unidade a Unidade em Cooperativa (`CondoCarapaceAndBuyoutIntent`):** Estende a Carapaça como Serviço de `Épsilon` para torres regidas por convenções rígidas ou síndicos hostis (Código Civil arts. 1.331–1.358). Empacota conformidade acústica (`dayAcousticCeilingCb <= 550`, `nightAcousticCeilingCb <= 350`), de carga em laje (`maxFloorSlabLoadMgPerM2 <= 150000000`) e de microgeração em varanda com uma trilha não especulativa de direito de preferência para que unidades individuais migrem gradualmente para a permanência cooperativa/CLT do `Cenário Zeta` e `Cenário Ômega` sem deflagrar despejos ou litígios condominiais.

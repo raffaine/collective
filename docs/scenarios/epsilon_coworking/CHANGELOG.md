@@ -4,6 +4,11 @@ This log records why architectural changes were made across versions of `SCN-EPS
 
 ---
 
+## `v3.4` (2026-12-10) — Biome Surface Sprint 1 (`BIOME-01`): Condominium Assembly Defensive Carapace & Unit-by-Unit Co-op Buyout (`CondoCarapaceAndBuyoutIntent`)
+* **What Changed:** Added the compact `BiomeAdaptationProfileV50` Sprint 1 surface extension `CondoCarapaceAndBuyoutIntent` across [README.md](./README.md), [bra/README.md](./bra/README.md), and [qc/README.md](./qc/README.md), equipping residential vertical towers (`BIOME-01`) with condo-board / *síndico* / *syndicat de copropriété* bylaw compliance wrappers (`<= 550/350 cB`, `<= 150,000,000 mg/m²`) and non-speculative right-of-first-refusal co-op/CLT unit acquisition rails.
+
+---
+
 ## `v3.3` (2026-11-22) — Autopoietic Node & Ontological Lifecycle Philosophy, Dual-Domain Third-Place Portal/Compute & Cooperative Carapace Architecture, and Cross-Scenario Hydronic Compute & GPO Montages
 * **What Changed:** Added Section 7 (*Autopoietic Node & Ontological Lifecycle Philosophy*) to [README.md](./README.md) and [bra/README.md](./bra/README.md) (renumbering Horizon Council v3.2 bindings to Section 8) and authored the complete 14-file bilingual Detailed Engineering Suite in [detailed/](./detailed/README.md) and [bra/detailed/](./bra/detailed/README.md).
 * **Key Architectural Bindings Recorded in `v3.3`:**

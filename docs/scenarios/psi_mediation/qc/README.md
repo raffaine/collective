@@ -135,3 +135,10 @@ Cette spécification adaptée pour Montréal et le Québec a été ratifiée par
 | **Spécialiste en médiation & justice réparatrice** | Facilitateur de justice transformatrice & `PRD` | **Responsabilisation sans cruauté & sécurité des survivantes :** Marie le tirage au sort `VRF` de pairs formés (esprit *Équijustice*) et de Sages émérites (`Phi`) au **contournement unilatéral `< 500 ms` de Havre sûr**, aux nœuds de sécurité conviviaux non ostensifs et au droit constitutionnel de fission gracieuse sans spoliation. |
 
 **Consensus unanime atteint :** Le Conseil ratifie sans réserve la version `qc` du Scénario Psi comme spécification canonique de la justice transformatrice, de l'absorption non punitive des micro-frictions et de la fission gracieuse à Montréal et au Québec.
+
+
+---
+
+## Extensions d'adaptation de surface de biome (`v3.4` — `BiomeAdaptationProfileV50`)
+
+* **`BIOME-02` (Quartiers horizontaux compacts, *vilas*, favelas et *mutirões*) — Bouclier communautaire non ostensif face à la double menace (`DualThreatNonOstensiveShieldIntent`) :** Étend ***Bouclier Vivant*** (`/l6/psi/living-shield`) aux milieux urbains denses exposés à la fois aux interventions policières abusives et à l'extorsion armée locale. Interdit formellement tout affrontement armé (`armedVigilantismAndRetaliationBanned == true`) et applique le Camouflage Sémantique Mundain du `Scénario Rho`, en coordonnant des cascades silencieuses de témoins de voisinage sans registre nominatif, la sauvegarde chiffrée `R0` de preuves citoyennes (`localFirstPersonalDrivePrimaryCustodyVerified == true`) et le routage Havre sûr `< 500 ms` (`Scénario Omicron`/`Beta`) afin de protéger les résidents sans exposer le nœud comme cible.

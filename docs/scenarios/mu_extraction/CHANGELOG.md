@@ -4,6 +4,11 @@ This log records why architectural changes were made across versions of `SCN-MU-
 
 ---
 
+## `v3.4` (2026-12-10) — Biome Surface Sprint 1 (`BIOME-01`): Vertical Tower Sealed Bio-Riser & Basement `BSFL`/Bokashi Loop (`VerticalTowerBioRiserIntent`)
+* **What Changed:** Added the compact `BiomeAdaptationProfileV50` Sprint 1 surface extension `VerticalTowerBioRiserIntent` across [README.md](./README.md), [bra/README.md](./bra/README.md), and [qc/README.md](./qc/README.md), specifying negative-pressure carbon-filtered organic/greywater risers, floor Bokashi caddies (`<= 150,000,000 mg/m²`), and ventilated basement `BSFL`/bioreactors for 50–400-unit vertical towers.
+
+---
+
 ## `v3.3` (2026-11-22) — Autopoietic Node & Ontological Lifecycle Philosophy, Dual-Domain Unbuilding & Biorefinery Architecture, and Cross-Scenario Circular Feedstock & Terra Preta Montages
 * **What Changed:** Added Section 7 (*Autopoietic Node & Ontological Lifecycle Philosophy*) to [README.md](./README.md) and [bra/README.md](./bra/README.md) (renumbering Horizon Council v3.2 bindings to Section 8) and authored the complete 14-file bilingual Detailed Engineering Suite in [detailed/](./detailed/README.md) and [bra/detailed/](./bra/detailed/README.md).
 * **Key Architectural Bindings Recorded in `v3.3`:**

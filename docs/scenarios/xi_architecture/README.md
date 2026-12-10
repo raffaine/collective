@@ -140,3 +140,10 @@ To guarantee that N. John Habraken's **Two-Track Open Building Doctrine** (separ
 | **Primary Layer 6 Lens & Need-Capture Mode** | ***The Workshop Lens*** + ***The Enveloping Node Hypervisor Lens*** (partition acoustic/thermal spec certification & *Kigumi* assembly). |
 | **Enveloping Node Hypervisor Lease (`cB`, `mW`, `mK`, `mm`)** | **Construction Site & Structural Envelope** (`mm` tolerances, crane `mW`, acoustic window `cB`, and partition attenuation certification). |
 | **L4 3-Tier Cascade & Stage I$\to$III Hardware Retrofit Archetype** | Uses **Open-Source Franchising (`D5`)** modular wall/plenum templates pre-engineered for Enveloping Node acoustic (`cB`) and thermal (`mK`) isolation across overlapping child nodes. |
+
+
+---
+
+## Biome Surface Adaptation Extensions (`v3.4` — `BiomeAdaptationProfileV50`)
+
+* **`BIOME-02` (Compact Horizontal *Vilas*, Favelas & *Mutirão* Settlements) — Elevated *Laje* Bifacial Solar-Shade Pergola Canopy (`LajeSolarShadeCanopyIntent`):** Extends ***Kintsugi*** (`/l6/xi/kintsugi`) to exposed concrete roof slabs (*lajes*) and flat urban roofs suffering severe radiant heat gain. Specifies a demountable *Kigumi* timber/steel lightweight pergola (`maxFloorSlabLoadMgPerM2 <= 120000000`) ventilated `600–900 mm` above the slab beneath bifacial solar-shade panels, cutting interior slab temperatures by `4,000–6,000 mK` (`4–6 °C`) while integrating *Wellspring* rainwater gutters and shaded rooftop neighborhood commons without pouring additional heavy concrete.

@@ -4,6 +4,11 @@ This log records why architectural changes were made across versions of `SCN-PSI
 
 ---
 
+## `v3.4` (2026-12-10) — Biome Surface Sprint 1 (`BIOME-02`): Dual-Threat Non-Ostensive Neighborhood Safety Shield (`DualThreatNonOstensiveShieldIntent`)
+* **What Changed:** Added the compact `BiomeAdaptationProfileV50` Sprint 1 surface extension `DualThreatNonOstensiveShieldIntent` across [README.md](./README.md), [bra/README.md](./bra/README.md), and [qc/README.md](./qc/README.md), extending ***Living Shield*** (`/l6/psi/living-shield`) with silent zero-roster witness cascades, `R0` encrypted bystander testimony preservation, and strict `Rho` Mundane Semantic Camouflage against both abusive policing and armed extortion without armed confrontation.
+
+---
+
 ## `v3.3` (2026-11-23) — Autopoietic Node & Ontological Lifecycle Philosophy, Dual-Domain Peace Hearth/Jurisprudence Architecture & Cross-Scenario Montages
 * **What Changed:** Upgraded Scenario Psi (`SCN-PSI-MEDIATION`) to the unified four-part **Autopoietic Node & Ontological Lifecycle Philosophy (`v3.3`)** and published the complete 12-file bilingual modular engineering suite ([detailed/README.md](./detailed/README.md) and [bra/detailed/README.md](./bra/detailed/README.md)).
 * **Key Architectural Upgrades Recorded in `v3.3`:**

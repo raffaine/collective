@@ -183,3 +183,10 @@ Cette adaptation québécoise du Scénario Êta a été **ratifiée par consensu
 | **Spécialiste du scénario (`Scenario Specialist`)** | Juriste environnemental québécois et sylvicultrice | Intègre la *Loi sur la conservation du patrimoine naturel* (RLRQ, c. C-61.01), les servitudes de conservation (`art. 1177 C.c.Q.`), le remboursement fiscal `MRNF / MAPAQ`, la souveraineté `PCAP®/OCAP®`, les normes `CSA O86`, `CNESST` et `Santé Canada PSN / MAPAQ`. |
 
 **Déclaration de ratification :** Ratifié par consensus unanime des Cinq Perspectives (`unanimous consensus reached`).
+
+
+---
+
+## Extensions d'adaptation de surface de biome (`v3.4` — `BiomeAdaptationProfileV50`)
+
+* **`BIOME-02` (Quartiers horizontaux compacts, *vilas*, favelas et *mutirões*) — Stabilisation de versants par vétiver/bambou et rétention des crues éclair en ruelles (`UrbanSlopeStabilizationIntent`) :** Étend ***Eau Calme*** (`/l6/eta/stillwater`) aux versants urbains escarpés et corridors d'écoulement exposés aux glissements de terrain et crues éclair. Associe des haies en courbes de niveau de vétiver (*Chrysopogon zizanioides*) à enracinement profond et des seuils de bambou en taillis à des bassins en gradins perméables en bordure d'escaliers, consolidant les talus biomécaniquement tout en acheminant les pluies extrêmes vers les citernes de rétention du `Scénario Upsilon` et de ***Source Vive***.

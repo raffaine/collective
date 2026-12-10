@@ -139,3 +139,10 @@ Para assegurar que tanto o **Domínio A (`MuSurgicalUnbuildingAndSalvageNode` �
 | **Lente Primária da Camada 6 & Modo de Captura de Necessidades** | ***A Lente da Oficina*** (ciclos de desgaste de britadores/peneiras, recuperação de estoque $\lambda_{\mathrm{ERC}}$ & ensaio de ligas por XRF). |
 | **Concessão do Hipervisor de Nó Envolvente (`cB`, `mW`, `mK`, `mm`)** | **Envelope de Extração & Recuperação Material** (janela diurna de `9.000 cB`, intertravamentos físicos de particulados `ug` e efluentes `mL/s`). |
 | **Cascata L4 de 3 Níveis & Arquétipo de Retrofit de Hardware Estágio I$\to$III** | Alimenta diretamente o estoque reciclado (`mg`) no **Custo de Reposição Ecológica ($\lambda_{\mathrm{ERC}}$)** do Livro-Contábil da Camada 3, reduzindo a exergia incorporada regional. |
+
+
+---
+
+## Extensões de Adaptação de Superfície de Bioma (`v3.4` — `BiomeAdaptationProfileV50`)
+
+* **`BIOME-01` (Torres Residenciais Verticais de Alta Densidade) — Prumada Bio-Selada Vertical & Circuito de Subsolo `BSFL`/Bokashi (`VerticalTowerBioRiserIntent`):** Completa a recuperação circular de nutrientes e águas cinzas em torres de 50 a 400 unidades sem quintal. Combina dutos orgânicos sob pressão negativa com filtro de carvão ativado e prumadas com caixa de gordura a baldes Bokashi selados por andar (`maxFloorSlabLoadMgPerM2 <= 150000000`) alimentando um módulo `BSFL`/biorreator ventilado no subsolo (`dayAcousticCeilingCb <= 550`), convertendo resíduos culinários verticais em substrato fértil sem odor e ração para aquicultura exportados ao `Cenário Gama` e `Cenário Eta`.

@@ -138,3 +138,10 @@ Pour garantir que le **tiers-lieu civique Zéro-ID**, le **cotravail double-VLAN
 | **Lentille primaire de Couche 6 et mode de saisie des besoins** | ***La lentille de l'hyperviseur de nœud enveloppant*** + ***La lentille de l'atelier*** (moniteur de baux spatiaux aveugle au domaine et portail municipal ouvert du voisin Zéro-ID). |
 | **Bail de l'hyperviseur de nœud enveloppant (`cB`, `mW`, `mK`, `mm`)** | **Hyperviseur enveloppant de plancher multi-guildes** (éliminant la politique horizontale des frontières en $O(K^2)$ via `EnvelopingBoundaryLeaseV50` en `cB`, `mW`, `mK`, `mm`). |
 | **Cascade L4 à 3 niveaux et archétype de mise à niveau matérielle Stade I$\to$III** | Démonstration canonique de $K$ nœuds superposés (artisan $N = 1$ important une charte externe de guilde L5, cellule logicielle, établi électronique) partageant un espace via des baux `cB`/`mW`/`mK`/`mm` aveugles au domaine et la Jurisprudence à deux vitesses. |
+
+
+---
+
+## Extensions d'adaptation de surface de biome (`v3.4` — `BiomeAdaptationProfileV50`)
+
+* **`BIOME-01` (Tours résidentielles verticales haute densité) — Carapace défensive de syndicat de copropriété et rachat coopératif unité par unité (`CondoCarapaceAndBuyoutIntent`) :** Étend la Carapace en tant que Service d'`Epsilon` aux tours soumises aux règlements de syndicats de copropriété (Code civil du Québec art. 1038–1109). Emballe des garde-fous conformes en acoustique (`dayAcousticCeilingCb <= 550`, `nightAcousticCeilingCb <= 350`), en charge de dalle (`maxFloorSlabLoadMgPerM2 <= 150000000`) et en micro-solaire de balcon, couplés à un droit de préemption non spéculatif permettant aux unités de basculer progressivement vers la permanence en coopérative d'habitation (`Loi sur les coopératives`) ou fiducie foncière communautaire (`Scénario Zeta` / `Scénario Oméga`).

@@ -4,6 +4,11 @@ This log records why architectural changes were made across versions of `SCN-BET
 
 ---
 
+## `v3.4` (2026-12-10) — Biome Surface Sprint 1 (`BIOME-02`): Truck-Less Alley & Stairway Micro-Logistics (`NarrowAlleyMicroLogisticsIntent`)
+* **What Changed:** Added the compact `BiomeAdaptationProfileV50` Sprint 1 surface extension `NarrowAlleyMicroLogisticsIntent` across [README.md](./README.md), [bra/README.md](./bra/README.md), and [qc/README.md](./qc/README.md), specifying `< 750 mm` electric stair-climbing hand-carts, removable inclined cable micro-hoists, and step-landing DTN relay lockers for dense *becos*/*ruelles*/*escadarias*.
+
+---
+
 ## `v3.3` (2026-11-22) — Autopoietic Node & Ontological Lifecycle Philosophy + Tri-Domain Five-Artery Engineering Suite (Adding Domain C: Convivial Passenger Mobility)
 * **What Changed:** Added Section 7 (*Autopoietic Node & Ontological Lifecycle Philosophy*) to [README.md](./README.md) and [bra/README.md](./bra/README.md) (renumbering the Horizon Council v3.2 binding table to Section 8), elevated **Domain C: Convivial Passenger Mobility, Accessible Micro-Transit, Shared Active Fleet & Inter-Valley Shuttles (`BetaPassengerMobilityNode` — Artery 1: Moving People)** to a full first-class operational domain alongside **Domain A (`BetaTransitDepotNode` — Freight & Cold-Chain Milk-Runs)** and **Domain B (`BetaArteryIntertieNode` — Microgrid & Hydro-Thermal Cascade)**, and created the 7-document Detailed Engineering Suite in both English ([detailed/README.md](./detailed/README.md)) and Brazilian & Lusophone Portuguese ([bra/detailed/README.md](./bra/detailed/README.md)).
 * **Key Architectural Additions Recorded in `v3.3`:**

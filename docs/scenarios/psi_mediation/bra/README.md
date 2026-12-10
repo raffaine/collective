@@ -118,3 +118,10 @@ O Cenário Psi é a vitrine canônica da **Jurisprudência de Via Lenta (`D4`)**
 | **Lente Primária da Camada 6 & Modo de Captura de Necessidades** | ***A Lente do Hipervisor de Nó Envolvente*** (cédula de *Semantic Diff* de Via Lenta, navegador de precedentes, triagem de Porto Seguro em `< 500 ms`, radar cego $k \ge 5$ de atrito & lareira de esfriamento de 24–48h). |
 | **Concessão do Hipervisor de Nó Envolvente (`cB`, `mW`, `mK`, `mm`)** | **Envelope da Lareira da Mediação (`EnvelopingBoundaryLeaseV50`)** (teto acústico calmo de `4.800 cB`, santuário fisicamente livre de gravação `audioOrVideoTranscriptBytes == 0`). |
 | **Cascata L4 de 3 Níveis, Montagens Trans-Cenários & Libertação de Hardware Estágio I$\to$III** | Vitrine canônica da **Jurisprudência de Via Lenta (`D4`)**; executa `SafeHarborAndTransformativeRootCauseMontageV50` e `SlowPathJurisprudenceAndGracefulFissionMontageV50` (`storageVolumeCm3`, `transportMassMg`) e reduz a dependência da Camada 7 $D_t: 7.600\,\mathrm{bp} \to 1.800\,\mathrm{bp} \to 0\,\mathrm{bp}$ (**Libertação Zero-Stat**). |
+
+
+---
+
+## Extensões de Adaptação de Superfície de Bioma (`v3.4` — `BiomeAdaptationProfileV50`)
+
+* **`BIOME-02` (Vilas Horizontais Compactas, Favelas & Assentamentos de *Mutirão*) — Escudo Comunitário Não Ostensivo contra Dupla Ameaça (`DualThreatNonOstensiveShieldIntent`):** Estende o ***Escudo Vivo*** (`/l6/psi/living-shield`) para comunidades urbanas densas expostas simultaneamente a incursões policiais abusivas e à extorsão armada local (milícias e facções). Proíbe estritamente confronto armado (`armedVigilantismAndRetaliationBanned == true`) e aplica Camuflagem Semântica Mundana do `Cenário Rho`, coordenando cascatas silenciosas de testemunho comunitário sem listas de membros, preservação criptografada em `R0` de registros de testemunhas (`localFirstPersonalDrivePrimaryCustodyVerified == true`) e rota de Porto Seguro em `< 500 ms` (`Cenário Ômicron`/`Beta`) para proteger moradores sem transformar o nó em alvo.

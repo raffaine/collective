@@ -474,6 +474,38 @@ Ces formes sont inspectées directement par les lentilles HTML5 de la Couche 6 p
           "sh:minCount": 1
         }
       ]
+    },
+    {
+      "@id": "forge:BiomeAdaptationProfileShape",
+      "@type": "sh:NodeShape",
+      "sh:targetClass": "col:BiomeAdaptationProfileV50",
+      "sh:property": [
+        {
+          "sh:path": "col:humanBiomeId",
+          "sh:in": [ "BIOME-01", "BIOME-02", "BIOME-03", "BIOME-04", "BIOME-05", "BIOME-06", "BIOME-07", "BIOME-08", "BIOME-09", "BIOME-10", "BIOME-11", "BIOME-12" ],
+          "sh:minCount": 1,
+          "sh:maxCount": 1
+        },
+        {
+          "sh:path": "col:naturalBiomeId",
+          "sh:in": [ "NBIOME-01", "NBIOME-02", "NBIOME-03", "NBIOME-04", "NBIOME-05", "NBIOME-06", "NBIOME-07", "NBIOME-08", "NBIOME-09", "NBIOME-10", "NBIOME-11", "NBIOME-12" ],
+          "sh:minCount": 1,
+          "sh:maxCount": 1
+        },
+        {
+          "sh:path": "col:governanceAuthorityMode",
+          "sh:in": [ "STANDARD_NODE_VI_1_PLUS_R", "FPIC_ANCESTRAL_OPT_IN_ONLY" ],
+          "sh:minCount": 1,
+          "sh:maxCount": 1,
+          "sh:message": "Les territoires ancestraux BIOME-12 DOIVENT utiliser FPIC_ANCESTRAL_OPT_IN_ONLY (sans jamais supplanter le droit coutumier)."
+        },
+        {
+          "sh:path": "col:waterAutonomyFloorMlPerPersonDay",
+          "sh:datatype": "xsd:long",
+          "sh:minInclusive": 20000,
+          "sh:minCount": 1
+        }
+      ]
     }
   ]
 }

@@ -190,3 +190,10 @@ Beyond daily neighborhood shuttles and freight milk-runs, human flourishing requ
 | **Primary Layer 6 Lens & Need-Capture Mode** | ***The Workshop Lens*** (cargo-bike/shuttle battery & drivetrain cycles) + *Anonymous Transit Appetite Lens*. |
 | **Enveloping Node Hypervisor Lease (`cB`, `mW`, `mK`, `mm`)** | **Street Lane & Charging Depot Envelope** (`8,200 cB`, feeder `mW`, curb polygon `mm`) governed by `EnvelopingBoundaryLeaseV50`. |
 | **L4 3-Tier Cascade & Stage I$\to$III Hardware Retrofit Archetype** | Consumes `SCN-ZERO-SOFTWARE` routing releases; Tier 1 payload splitting across ISO $600 \times 400\,\mathrm{mm}$ totes; Stage I CAN-locked e-bike BMS $\to$ Stage II open BMS retrofit. |
+
+
+---
+
+## Biome Surface Adaptation Extensions (`v3.4` — `BiomeAdaptationProfileV50`)
+
+* **`BIOME-02` (Compact Horizontal *Vilas*, Favelas & *Mutirão* Settlements) — Truck-Less Alley & Stairway Micro-Logistics (`NarrowAlleyMicroLogisticsIntent`):** Completes physical last-mile logistics in dense settlements where 4-wheel trucks cannot enter narrow alleys (*becos*/*ruelles*) or steep stairways (*escadarias*). Specifies `< 750 mm` narrow-gauge electric stair-climbing hand-carts (`Scenario Alpha` open-hardware build), removable inclined cable micro-hoists with mechanical over-speed brakes (`dayAcousticCeilingCb <= 600`), and step-landing parcel relay lockers dispatched offline through ***Wanderer*** (`/l6/beta/wanderer`) and `Beta` DTN.

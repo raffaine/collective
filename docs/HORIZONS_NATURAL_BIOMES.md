@@ -230,6 +230,20 @@ Baseline `v2.0` macro calibration targets (`1`–`5` scale across both **Horizon
 
 ---
 
+## 6.5. Operational Layer 6 Lens Constellation & `BiomeAdaptationProfileV50` Bridge (`v2.1` Sync)
+
+Operational Layer 6 lenses developed across `docs/scenarios/` (tri-locale `en-us`, `bra/` `pt-br`, `qc/` `fr-ca`) now couple into `NBIOME-01`..`NBIOME-12` through the compact closed-world **`BiomeAdaptationProfileV50`** overlay contract defined in [SCENARIO_BIOMES.md](./SCENARIO_BIOMES.md) (`forge:BiomeAdaptationProfileShape`):
+
+| Operational Lens / Montage (`docs/scenarios/`) | Primary Natural Biome Reach (`NBIOME-01`..`12`) | Surface-Level Natural-Biome Closure Focus |
+| :--- | :--- | :--- |
+| ***Wellspring*** (`/l6/beta/wellspring`) & ***Stillwater*** (`/l6/eta/stillwater`) | All `12` biomes (`N-01`..`12`), anchoring urban-to-watershed hydrology & daylighted streams | Close `N-04` (`>= 9,500 bp` process water / fog nets), `N-10` (glacial retreat buffering), `N-09` (peatland re-wetting), and `N-12` (estuarine dead-zone zero-nitrate healing). |
+| ***Kintsugi*** (`/l6/xi/kintsugi`) & ***Porchlight*** (`/l6/zeta/porchlight`) | `N-06`/`07`/`09` cold envelopes (`-25 °C`), `N-01`/`02`/`03` tropical/dry heat cooling | Add `N-11` permafrost-safe elevated *Kigumi* shells, `N-12`/`N-07` salt-corrosion & flood-pulse pontoons, and `N-03`/`04` high-thermal-mass dryland retrofits. |
+| ***Refuge*** (`/l6/upsilon/refuge`) & ***Living Shield*** (`/l6/rho/living-shield`) | Floods (`N-01`/`02`/`06`), ice storms (`N-06`/`09`), droughts/fires (`N-03`/`05`), cyclones (`N-12`) | Add `N-10` GLOF/landslide alerts, `N-11` polar-night thermal/HF-DTN blackout survival, and `N-01` (`BIOME-12`) zero-leak *garimpo* perimeter warnings. |
+| ***Wildkin*** (`/l6/omicron/wildkin`), ***Wanderer*** (`/l6/beta/wanderer`), ***Hearthstone*** (`/l6/phi/hearthstone`) & ***Revel*** (`/l6/lambda/revel`) | Anti-poaching wildlife corridors (`N-01`..`12`), zero-overtourism trails, Memorial Groves, safe play meadows | Extend `N-01`/`02` tropical anti-trafficking & biotic-pump corridors, `N-12` coastal/pelagic routes, and `N-09`/`11` winter/cryosphere cultural & ecological stewardship. |
+| ***Threshold*** / ***Seed Kit***, ***Horizon Path***, ***Steady Light***, ***Wayfinder***, ***Kindred***, ***Socratic Tutor***, ***Guildmark***, ***Jukebox***/*Sarau*, ***Agora***, ***Inner Eye*** | Universal social/epistemic Layer 6 surface across all `12` natural biomes | Bind `fpicAncestralOptInOnlyVerified == true` for `BIOME-12` (`N-01`/`02`/`09`/`11`) and heat/salt/cold hardware specs (`IP65`, conformal coating, `WBGT` pacing) via `BiomeAdaptationProfileV50`. |
+
+---
+
 ## 7. Reference Multi-Biome Composition Playbooks (`Towns -> Earth`)
 
 ### 7.1. Playbook A — South American Biotic-Pump & Solar-River Web

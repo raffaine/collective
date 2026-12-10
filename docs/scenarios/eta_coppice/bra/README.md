@@ -159,3 +159,10 @@ Como uma floresta viva jamais pode ser "desligada" como um servidor, o descomiss
 | **Lente Primária da Camada 6 & Modo de Captura de Necessidades** | ***A Lente da Despensa*** (cadência biológica de colheita) + ***A Lente da Oficina*** (ciclos de desgaste de serraria/estufa solar & secagem de madeira). |
 | **Concessão do Hipervisor de Nó Envolvente (`cB`, `mW`, `mK`, `mm`)** | **Sub-Envelope Florestal e de Bacia Hidrográfica Biorregional** (polígonos de talhão em `mm`, exergia de biomassa `uJ`, silêncio de fauna `< 650 cBC`). |
 | **Cascata L4 de 3 Níveis & Arquétipo de Retrofit de Hardware Estágio I$\to$III** | Escalonamento dimensional de madeira de Nível 1 (`mm`) e secagem em estufa solar (`mK`, `ms`); eletrônica proprietária de serraria (Estágio I) $\to$ retrofit aberto de motor/ignição (Estágio II). |
+
+
+---
+
+## Extensões de Adaptação de Superfície de Bioma (`v3.4` — `BiomeAdaptationProfileV50`)
+
+* **`BIOME-02` (Vilas Horizontais Compactas, Favelas & Assentamentos de *Mutirão*) — Contenção de Encostas com Vetiver/Bambu & Retenção de Enxurradas em Becos (`UrbanSlopeStabilizationIntent`):** Estende o ***Águas Calmas*** (`/l6/eta/stillwater`) para encostas urbanas íngremes e corredores de drenagem sujeitos a deslizamentos e enxurradas. Combina renques em curva de nível de vetiver (*Chrysopogon zizanioides*) de raiz profunda e pequenas barragens de bambu de talhadia com degraus permeáveis de retenção ao longo de escadarias, estabilizando encostas biomecanicamente e encaminhando enxurradas para cisternas do `Cenário Upsilon` e ***Água Viva***.

@@ -117,3 +117,10 @@ Scenario Psi is the canonical showcase of **Slow-Path Jurisprudence (`D4`)**: wh
 | **Primary Layer 6 Lens & Need-Capture Mode** | ***The Enveloping Node Hypervisor Lens*** (Slow-Path Semantic Diff ballot, precedent browser, `< 500 ms` Safe-Harbor intake, blinded $k \ge 5$ friction radar & 24–48h cooling-off hearth). |
 | **Enveloping Node Hypervisor Lease (`cB`, `mW`, `mK`, `mm`)** | **Mediation Commons Envelope (`EnvelopingBoundaryLeaseV50`)** (`4,800 cB` calm acoustic ceiling, hardware-unrecorded hearth sanctuary `audioOrVideoTranscriptBytes == 0`). |
 | **L4 3-Tier Cascade, Cross-Scenario Montages & Stage I$\to$III Hardware Liberation** | Canonical showcase of **Slow-Path Jurisprudence (`D4`)**; executes `SafeHarborAndTransformativeRootCauseMontageV50` and `SlowPathJurisprudenceAndGracefulFissionMontageV50` (`storageVolumeCm3`, `transportMassMg`) and reduces Layer 7 dependency $D_t: 7{,}600\,\mathrm{bp} \to 1{,}800\,\mathrm{bp} \to 0\,\mathrm{bp}$ (**Zero-Stat Liberation**). |
+
+
+---
+
+## Biome Surface Adaptation Extensions (`v3.4` — `BiomeAdaptationProfileV50`)
+
+* **`BIOME-02` (Compact Horizontal *Vilas*, Favelas & *Mutirão* Settlements) — Dual-Threat Non-Ostensive Neighborhood Safety Shield (`DualThreatNonOstensiveShieldIntent`):** Extends ***Living Shield*** (`/l6/psi/living-shield`) for dense urban communities exposed simultaneously to abusive state policing raids and local armed extortion rackets (*milícias* / protection gangs). Enforces zero armed confrontation (`armedVigilantismAndRetaliationBanned == true`) and strict `Scenario Rho` Mundane Semantic Camouflage while coordinating silent zero-roster neighborhood witness cascades, immediate `R0` encrypted bystander testimony preservation (`localFirstPersonalDrivePrimaryCustodyVerified == true`), and `< 500 ms` Safe-Harbor shelter routing (`Scenario Omicron`/`Beta`) so mutual-aid nodes protect residents without painting a target on the block.

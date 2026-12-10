@@ -4,6 +4,11 @@ This log records why architectural changes were made across versions of `SCN-ETA
 
 ---
 
+## `v3.4` (2026-12-10) — Biome Surface Sprint 1 (`BIOME-02`): Hillside Vetiver/Bamboo Slope Stabilization & Alley Flash-Flood Detention (`UrbanSlopeStabilizationIntent`)
+* **What Changed:** Added the compact `BiomeAdaptationProfileV50` Sprint 1 surface extension `UrbanSlopeStabilizationIntent` across [README.md](./README.md), [bra/README.md](./bra/README.md), and [qc/README.md](./qc/README.md), pairing deep-root vetiver contour hedges, bamboo check-dams, and permeable stairway detention basins inside ***Stillwater*** (`/l6/eta/stillwater`) to prevent hillside mudslides and urban *enxurradas*.
+
+---
+
 ## `v3.3` (2026-11-22) — Autopoietic Node & Ontological Lifecycle Philosophy + Detailed Dual-Domain Syntropic Coppice, Solar Kiln & Forest Apothecary Engineering Suite (`detailed/` & `bra/detailed/`)
 * **What Changed:** Added Section 7 (*Autopoietic Node & Ontological Lifecycle Philosophy*) to [README.md](./README.md) and [bra/README.md](./bra/README.md) (renumbering the Horizon Council v3.2 binding table to Section 8) and created the 7-document Detailed Engineering Suite in both English ([detailed/README.md](./detailed/README.md)) and Brazilian & Lusophone Portuguese ([bra/detailed/README.md](./bra/detailed/README.md)).
 * **Key Architectural Additions Recorded in `v3.3`:**

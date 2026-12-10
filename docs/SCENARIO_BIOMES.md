@@ -4,7 +4,7 @@
 * **Architectural Foundation:** [COUNCIL_GUIDANCE_SOVEREIGN_STACK_AND_BOOKS.md](./COUNCIL_GUIDANCE_SOVEREIGN_STACK_AND_BOOKS.md) · [OASIS_GDD.md](./OASIS_GDD.md)
 * **Macro Ecological Counterpart (`Horizons: Towns` & `Horizons: Earth`):** [HORIZONS_NATURAL_BIOMES.md — Planetary Natural Biomes (`NBIOME-01`..`NBIOME-12`) Orthogonal to Built Habitats (`BIOME-01`..`12`)](./HORIZONS_NATURAL_BIOMES.md) · [HORIZONS_SCENARIOS.md](./HORIZONS_SCENARIOS.md)
 * **Built Archetypes Covered:** `BIOME-01`..`BIOME-12` (*12 Canonical Habitat Archetypes*)
-* **Status:** `v3.3` Baseline Taxonomy, Five-Flow Metabolic Profiles & 1–5 Off-the-Shelf Biome Readiness Scale
+* **Status:** `v3.4` Baseline Taxonomy, Five-Flow Metabolic Profiles, `BiomeAdaptationProfileV50` Overlay Contract, Layer 6 Lens Constellation Sync & 1–5 Off-the-Shelf Biome Readiness Scale
 
 ---
 
@@ -33,6 +33,45 @@ To track how ready each scenario is for a given biome—without pretending early
 | **`3 / 5`** | **Functional Biome Fit** | Core workflows, Enveloping Node boundary leases (`cB`, `mW`, `mK`, `mm`), and Layer 7 legal carapaces function reliably in this biome with modest local parameter tuning. |
 | **`4 / 5`** | **High Off-the-Shelf Readiness** | Dedicated spatial layouts, metabolic flow budgets (People, Things, Water, Data, Exergy), and Oasis 3D voxel templates exist directly for this biome. |
 | **`5 / 5`** | **Reference Native Biome** | Turnkey "off-the-shelf" franchise package (`franchisePackageCid`) fully specified and stress-tested across 10,000 Oasis ticks specifically inside this biome's physical, acoustic, hydrological, and statutory envelope. |
+
+---
+
+## 2.5. Compact Machine-Readable Biome Overlay Contract (`BiomeAdaptationProfileV50`)
+
+Rather than duplicating full scenario prose across 144 `BIOME-01..12` $\times$ `NBIOME-01..12` cells, every operational scenario in `docs/scenarios/` attaches compact, closed-world (`@vocab: null`, 64-bit integer SI, zero-float) **`BiomeAdaptationProfileV50`** overlays (registered in `Scenario Zero`'s `forge:BiomeAdaptationProfileShape`) declaring only the physical, ecological, or governance delta required for a target habitat + natural biome pair:
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "col": "https://w3id.org/collective/v1/"
+  },
+  "@id": "urn:collective:biome-profile:example:biome01-nbiome06",
+  "@type": "col:BiomeAdaptationProfileV50",
+  "col:scenarioId": "SCN-XI-ARCH",
+  "col:humanBiomeId": "BIOME-01",
+  "col:naturalBiomeId": "NBIOME-06",
+  "col:governanceAuthorityMode": "STANDARD_NODE_VI_1_PLUS_R",
+  "col:maxFloorSlabLoadMgPerM2": 200000000,
+  "col:dayAcousticCeilingCb": 450,
+  "col:nightAcousticCeilingCb": 320,
+  "col:ambientDesignTempMinMk": 248150,
+  "col:ambientDesignTempMaxMk": 308150,
+  "col:waterAutonomyFloorMlPerPersonDay": 20000,
+  "col:wbgtOutdoorShiftInversionRequired": false,
+  "col:marineCorrosionOrIp65SealingRequired": false,
+  "col:permafrostOrFloodPulseElevationMm": 0,
+  "col:fpicAncestralOptInOnlyVerified": false,
+  "col:attachedLensIds": [
+    "LENS-XI-KINTSUGI",
+    "LENS-BETA-ETA-WELLSPRING",
+    "LENS-ZETA-PORCHLIGHT"
+  ],
+  "col:franchisePackageCid": "urn:cid:bafkreibiome01nbiome06kintsugiv50"
+}
+```
+* **Governance Guardrail (`governanceAuthorityMode`):** Defaults to `STANDARD_NODE_VI_1_PLUS_R` across `BIOME-01`..`BIOME-11`, and locks strictly to **`FPIC_ANCESTRAL_OPT_IN_ONLY`** (`fpicAncestralOptInOnlyVerified == true`) in `BIOME-12` (ancestral Indigenous, *Quilombola*, and *RESEX* territories) so software voting rules never override ancestral council sovereignty.
+* **Surface-Level Expansion Rule:** Each biome sprint adds only the missing surface-level lenses, blueprints, or `BiomeAdaptationProfileV50` intents needed to close genuine physical/governance gaps—without bloating or repeating already-covered core mechanics.
 
 ---
 
@@ -305,39 +344,39 @@ flowchart TB
 
 ---
 
-## 5. Cross-Scenario Biome Support Matrix (Current `v3.3` Readiness: `1` to `5` Scale)
+## 5. Cross-Scenario Biome Support Matrix (`v3.4` Readiness Synced with Full Layer 6 Lens Constellation)
 
-The matrix below scores how ready each of the 25 scenarios currently is (`v3.3`) for "off-the-shelf" deployment across the 12 Canonical Biomes, providing both a guide for players/communities today and an engineering backlog for upcoming biome-expansion sprints:
+The matrix below reflects our **`v3.4` readiness** after integrating our 20+ cross-scenario Layer 6 lenses and montages (***The Threshold Lens*** & `CollectiveSeedKitMontageV50`, ***Kintsugi***, ***Wellspring*** + ***Stillwater***, ***Porchlight***, ***Refuge***, ***Horizon Path***, ***Wayfinder***, ***Steady Light***, ***Wildkin***, ***Kindred***, ***Revel***, ***Hearthstone***, ***Living Shield***, ***Wanderer***, ***Socratic Tutor***, ***Guildmark***, ***Jukebox*** / ***Sarau***, ***Agora***, and ***Inner Eye***—all synced in `en-us`, `bra/` `pt-br`, and `qc/` `fr-ca`). Notice the substantial upgrades in **`BIOME-01` (Vertical Apartments)** and **`BIOME-10` (Mixed Walk-Ups)**, alongside our 5 ordered **Surface-Level Biome Expansion Sprints** (`Sprint 1`: `B-01`/`B-02` hard edge cases; `Sprint 2`: `B-12` × `N-01`/`02`; `Sprint 3`: `B-07` × `N-12`/`07`; `Sprint 4`: `B-08` × `N-03`/`04`/`05`; `Sprint 5`: `N-11`/`10`/`09` & `B-11`):
 
 * **Legend:** `5` = Reference Native Biome · `4` = High Off-the-Shelf Readiness · `3` = Functional Biome Fit · `2` = Partial / Workaround Adaptation · `1` = Conceptual / Priority Expansion Target
 
-| Wave | Scenario ID & Name | `B-01` Vertical Apt | `B-02` Compact / *Vila* | `B-03` Suburban Lot | `B-04` Brownfield / Galpão | `B-05` Peri-Urban Belt | `B-06` Deep Rural | `B-07` Coastal / Riparian | `B-08` Semi-Arid / *Sertão* | `B-09` Ephemeral Camp | `B-10` Mixed Walk-Up | `B-11` Forest Modern | `B-12` Forest Trad. | Priority Next-Sprint Biome Expansions |
+| Wave | Scenario ID & Name | `B-01` Vertical Apt | `B-02` Compact / *Vila* | `B-03` Suburban Lot | `B-04` Brownfield / Galpão | `B-05` Peri-Urban Belt | `B-06` Deep Rural | `B-07` Coastal / Riparian | `B-08` Semi-Arid / *Sertão* | `B-09` Ephemeral Camp | `B-10` Mixed Walk-Up | `B-11` Forest Modern | `B-12` Forest Trad. | Active Lenses & Surface-Level Sprint Targets |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
-| **A** | **`Zero`** (Software & Oasis) | **5** | **5** | **5** | **5** | **5** | **4** | **4** | **4** | **5** | **5** | **4** | **4** | Add `B-11` mill-town mesh & `B-12` `FPIC` air-gapped oral-archive vaults in Oasis. |
-| **A** | **`Tau`** (Genesis & Inclusion) | **4** | **5** | **5** | **4** | **5** | **4** | **4** | **4** | **5** | **5** | **4** | **4** | Add `B-11` ex-logger retraining & `B-12` zero-imposition `FPIC` treaty adapters. |
-| **A** | **`Sigma`** (Burnout & Homeostasis) | **4** | **4** | **5** | **5** | **5** | **5** | **4** | **5** | **4** | **4** | **5** | **4** | Add `B-11` forestry/sawyer hazard pacing & `B-12` non-intrusive clinic-rotation rest guards. |
-| **B** | **`Gamma`** (Kitchen & Agroecology) | **3** | **4** | **5** | **4** | **5** | **5** | **3** | **4** | **4** | **5** | **4** | **4** | Expand `B-06` heritage grain silos, `B-11` greenhouse preserves, & `B-12` forest abundance drying. |
-| **B** | **`Alpha`** (Fabrication & Tools) | **3** | **4** | **5** | **5** | **5** | **4** | **3** | **4** | **4** | **4** | **5** | **3** | Expand `B-06` tractor/weld repair & `B-11` repurposed sawmill joinery bays. |
-| **B** | **`Beta`** (5-Artery Transit & Grid) | **3** | **4** | **5** | **5** | **5** | **4** | **3** | **4** | **4** | **4** | **4** | **4** | Expand `B-11` gravity timber cableways & `B-12` solar canoes + LoRa boundary alert relays. |
-| **C** | **`Delta`** (Childcare & Perinatal) | **4** | **5** | **5** | **3** | **5** | **4** | **4** | **4** | **4** | **5** | **4** | **4** | Add `B-06` hamlet play-barns & `B-11` storm-resilient mountain childcare pods. |
-| **C** | **`Omicron`** (Kinship & Safe-Harbor) | **4** | **4** | **5** | **3** | **5** | **4** | **4** | **4** | **4** | **4** | **4** | **4** | Add `B-06`/`B-11` rural sanctuary houses & `B-12` anti-trafficking/border defense corridors. |
-| **C** | **`Kappa`** (Guild Apprenticeship) | **4** | **5** | **5** | **5** | **5** | **4** | **4** | **4** | **4** | **5** | **5** | **4** | Add `B-06` soil-agronomy tracks, `B-11` silviculture/luthiery, & `B-12` youth bilingual elder parity. |
-| **C** | **`Zeta`** (Shelter & Bathhouses) | **3** | **4** | **5** | **4** | **5** | **5** | **3** | **4** | **4** | **4** | **5** | **3** | Expand `B-06` rammed-earth grain hamlets & `B-11` *Kigumi* snow-load timber bathhouses. |
-| **D** | **`Eta`** (Agroforestry & Coppice) | **2** | **3** | **4** | **3** | **5** | **5** | **4** | **4** | **3** | **3** | **5** | **5** | Native reference showcase in `B-11` (rotational coppice/kilns) & `B-12` (`Mother-Tree` sanctity). |
-| **D** | **`Mu`** (Unbuilding, Biochar & UDDT) | **3** | **4** | **5** | **5** | **5** | **5** | **4** | **5** | **5** | **4** | **4** | **4** | Add `B-06` manure-biochar kilns & `B-11` brush-to-biochar firebreak pyrolysis. |
-| **D** | **`Theta`** (Secondary Foundry) | **1** | **2** | **4** | **5** | **5** | **4** | **3** | **5** | **2** | **2** | **3** | **2** | Keep heavy smelting in `B-04`/`B-08`; give `B-06`/`B-11` modular repair micro-forges via `Pi`. |
-| **D** | **`Nu`** (Textiles, Style & Cobbler) | **4** | **4** | **5** | **5** | **5** | **4** | **3** | **4** | **4** | **5** | **4** | **4** | Add `B-06` prairie wool/hide tanneries & `B-12` artisanal natural latex/fiber compacts. |
-| **D** | **`Xi`** (Kigumi Open Building) | **3** | **4** | **5** | **5** | **5** | **5** | **3** | **4** | **5** | **4** | **5** | **4** | Native structural timber showcase in `B-11`; honor ancestral thatch/timber craft in `B-12`. |
-| **E** | **`Epsilon`** (Third-Place & Carapace) | **5** | **5** | **5** | **5** | **5** | **4** | **4** | **4** | **4** | **5** | **4** | **3** | Add `B-11` forestry co-op carapace & `B-12` non-colonial export escrow firewall. |
-| **E** | **`Iota`** (Epistemic Science & Rag Book)| **4** | **4** | **5** | **5** | **5** | **4** | **4** | **4** | **4** | **5** | **4** | **5** | Add `B-11` hydrology gauges & `B-12` sovereign air-gapped `Prior Art` / `SISGEN` vaults. |
-| **E** | **`Lambda`** (Culture, Music & Sports) | **4** | **5** | **5** | **5** | **5** | **5** | **4** | **4** | **5** | **5** | **5** | **5** | Add `B-11` acoustic luthiery tonewood halls & honor `B-12` living ceremonial space sovereignty. |
-| **E** | **`Pi`** (Guilds & Ephemeral Swarms) | **4** | **5** | **5** | **5** | **5** | **5** | **4** | **4** | **5** | **5** | **5** | **5** | Codify `B-11` watershed repair treaties & `B-12` binding Moisture-Shed Compacts (`FPIC`). |
-| **F** | **`Chi`** (Holistic Clinic, PT/OT & Viva)| **4** | **5** | **5** | **5** | **5** | **4** | **3** | **4** | **5** | **5** | **4** | **4** | Add `B-06`/`B-11` backcountry trauma relays & `B-12` antivenom/malaria solar clinics. |
-| **F** | **`Upsilon`** (Shock, Wildlife & Drought)| **3** | **4** | **5** | **4** | **5** | **5** | **4** | **5** | **5** | **4** | **5** | **5** | Add `B-06` Keyline drought buffers, `B-11` crown-fire suppression, & `B-12` boundary wildlife shields. |
-| **F** | **`Phi`** (Elder Sagehood & Hospice) | **4** | **4** | **5** | **3** | **5** | **5** | **4** | **4** | **3** | **4** | **5** | **5** | Add `B-06`/`B-11` Memorial Coppice Groves & honor `B-12` unbroken elder Council authority. |
-| **G** | **`Psi`** (Justice, Anti-Karen & Safety) | **5** | **5** | **5** | **5** | **5** | **5** | **4** | **4** | **5** | **5** | **5** | **4** | Resolve `B-11` ex-logger vs conservationist polarization; never override `B-12` customary law. |
-| **G** | **`Rho`** (Adversarial Immunity) | **5** | **5** | **5** | **5** | **5** | **5** | **4** | **4** | **4** | **5** | **4** | **5** | Add `B-12` zero-leak perimeter alert encryption & anti-biopiracy diode air-gaps. |
-| **G** | **`Omega`** (Decoupling & Lighthouse) | **3** | **4** | **5** | **4** | **5** | **5** | **4** | **4** | **4** | **4** | **5** | **5** | Model full `B-01..B-12` continental watershed reciprocity -> $D_t \le 200\,\mathrm{bp}$. |
+| **A** | **`Zero`** (Software & Oasis) | **5** | **5** | **5** | **5** | **5** | **4** | **4** | **4** | **5** | **5** | **4** | **4** | *Threshold*, *Seed Kit*, *Kintsugi*; S2–S5: `B-12` air-gapped vaults, `B-07`/`N-04`/`N-11` conformal/IP65/HF-DTN. |
+| **A** | **`Tau`** (Genesis & Inclusion) | **5** | **5** | **5** | **4** | **5** | **4** | **4** | **4** | **5** | **5** | **4** | **4** | *Inner Eye*, *Seed Kit*, Migration Crossing; S2/S5: `B-12` `FPIC` non-imposition & `B-11` ex-logger transition. |
+| **A** | **`Sigma`** (Burnout & Homeostasis) | **5** | **4** | **5** | **5** | **5** | **5** | **4** | **5** | **4** | **5** | **5** | **4** | *Steady Light*, *Kindred*, *Revel*, *Hearthstone*; S4: `B-08`/`N-03`/`N-04` WBGT dawn/dusk shift inversion. |
+| **B** | **`Gamma`** (Kitchen & Agroecology) | **4** | **4** | **5** | **4** | **5** | **5** | **4** | **4** | **4** | **5** | **4** | **4** | *Homestead*, Nose-to-Tail/Biome Fish, *Refuge*, *Revel*; S2/S4/S5: `N-01` laterite, `N-03` dryland, `N-11` polar larder. |
+| **B** | **`Alpha`** (Fabrication & Tools) | **4** | **4** | **5** | **5** | **5** | **4** | **3** | **4** | **4** | **5** | **5** | **3** | *Kintsugi*, Glass/Ceramics/Bio-Fiber; S1/S3: `B-02` stair micro-hoists & `B-07` marine-bronze repair kits. |
+| **B** | **`Beta`** (5-Artery Transit & Grid) | **4** | **5** | **5** | **5** | **5** | **4** | **3** | **4** | **4** | **5** | **4** | **4** | *Wellspring*, *Wanderer*, *Refuge*, *Kintsugi*, *Revel*, `S1✓` (`NarrowAlleyMicroLogisticsIntent`); S3–S5: `B-07`/`N-12` sail barges, `N-10` cableways. |
+| **C** | **`Delta`** (Childcare & Perinatal) | **4** | **5** | **5** | **3** | **5** | **4** | **4** | **4** | **4** | **5** | **4** | **4** | *Wayfinder*, *Kindred*, *Revel*, `S1✓` (`B-01` floor-pod bridge); S2: `B-12` bilingual elder-parity pods. |
+| **C** | **`Omicron`** (Kinship & Safe-Harbor) | **5** | **4** | **5** | **3** | **5** | **4** | **4** | **4** | **4** | **5** | **4** | **4** | *Wildkin*, *Kindred*, *Porchlight*, *Wayfinder*; S2: `B-12` `FPIC` customary-law non-override & border defense. |
+| **C** | **`Kappa`** (Guild Apprenticeship) | **4** | **5** | **5** | **5** | **5** | **4** | **4** | **4** | **4** | **5** | **5** | **4** | *Guildmark*, *Wayfinder*, *Socratic Tutor*; S3/S5: `N-12` oceanic navigation & `B-11` ex-logger silviculture tracks. |
+| **C** | **`Zeta`** (Shelter & Bathhouses) | **5** | **4** | **5** | **4** | **5** | **5** | **3** | **4** | **4** | **5** | **5** | **3** | *Porchlight*, *Kintsugi*, *Steady Light*, *Kindred*, *Wildkin*, `S1✓` (`B-01` condo buyout rail); S3/S5: `B-07` pontoons, `N-11` permafrost hulls. |
+| **D** | **`Eta`** (Agroforestry & Coppice) | **2** | **4** | **4** | **3** | **5** | **5** | **4** | **4** | **3** | **3** | **5** | **5** | *Wellspring*, *Stillwater*, *Wanderer*, *Wildkin*, *Revel*, `S1✓` (`UrbanSlopeStabilizationIntent`); S2/S5: `N-01` biotic pump, `N-09` peatland locks. |
+| **D** | **`Mu`** (Unbuilding, Biochar & UDDT) | **5** | **4** | **5** | **5** | **5** | **5** | **4** | **5** | **5** | **4** | **4** | **4** | Sanitation, Three-Tier Paper, *Kintsugi*, *Stillwater*, `S1✓` (`VerticalTowerBioRiserIntent`); S3/S4: `B-07` floating UDDTs, `N-04` 95% process water. |
+| **D** | **`Theta`** (Secondary Foundry) | **1** | **2** | **4** | **5** | **5** | **4** | **3** | **5** | **2** | **2** | **3** | **2** | Glass/Ceramics, *Kintsugi*; S3/S4: `B-07` `C65500` marine bronze & `N-03`/`N-04` concentrated-solar metallurgy/quartz. |
+| **D** | **`Nu`** (Textiles, Style & Cobbler) | **4** | **4** | **5** | **5** | **5** | **4** | **3** | **4** | **4** | **5** | **4** | **4** | Ethical Leather, *Steady Light*, *Kintsugi*; S2/S4: `N-01` anti-mold botanical fibers & `N-03` *caroá*/*sisal* mills. |
+| **D** | **`Xi`** (Kigumi Open Building) | **4** | **5** | **5** | **5** | **5** | **5** | **3** | **4** | **5** | **5** | **5** | **4** | *Kintsugi*, *Porchlight*, *Steady Light*, *Kindred*, `S1✓` (`LajeSolarShadeCanopyIntent`); S3/S4/S5: `B-07` *palafitas*, `B-08` earth mass, `N-11` permafrost. |
+| **E** | **`Epsilon`** (Third-Place & Carapace) | **5** | **5** | **5** | **5** | **5** | **4** | **4** | **4** | **4** | **5** | **4** | **3** | Migration Carapace, Sanitation Co-op, `S1✓` (`CondoCarapaceAndBuyoutIntent`); S2: `B-12` non-colonial export escrow. |
+| **E** | **`Iota`** (Epistemic Science & Rag Book)| **4** | **4** | **5** | **5** | **5** | **4** | **4** | **4** | **4** | **5** | **4** | **5** | *Socratic Tutor*, Three-Tier Paper, *Stillwater*; S2/S5: `B-12` air-gapped `Prior Art`/`SISGEN` & `N-10`/`N-11` seed/cryosphere arks. |
+| **E** | **`Lambda`** (Culture, Music & Sports) | **4** | **5** | **5** | **5** | **5** | **5** | **4** | **4** | **5** | **5** | **5** | **5** | *Jukebox*, *Revel* (*Folia*/*Liesse*), *Wanderer*, Mortal Bookcraft; S2/S3: `B-12` ceremonial sovereignty & `N-12` sail festivals. |
+| **E** | **`Pi`** (Guilds & Ephemeral Swarms) | **4** | **5** | **5** | **5** | **5** | **5** | **4** | **4** | **5** | **5** | **5** | **5** | *Agora*, *Sarau*, *Seed Kit*; S2/S5: `B-12` `FPIC` Moisture-Shed Compacts & `B-05` urban-rural nutrient peering treaties. |
+| **F** | **`Chi`** (Holistic Clinic, PT/OT & Viva)| **5** | **5** | **5** | **5** | **5** | **4** | **3** | **4** | **5** | **5** | **4** | **4** | *Steady Light*, Substance Recovery, *Wildkin* Vet, *Refuge*; S2/S3/S4: `B-12`/`B-07` `UBS Fluvial` clinic-boats & `B-08` `40 °C+` cold-chain. |
+| **F** | **`Upsilon`** (Shock, Wildlife & Drought)| **5** | **4** | **5** | **4** | **5** | **5** | **4** | **5** | **5** | **4** | **5** | **5** | *Refuge*, *Wellspring*, *Wildkin*, `S1✓` (`VerticalTowerOutagePodIntent`); S5: `N-10` glacier/GLOF buffering. |
+| **F** | **`Phi`** (Elder Sagehood & Hospice) | **5** | **4** | **5** | **3** | **5** | **5** | **4** | **4** | **3** | **4** | **5** | **5** | *Hearthstone*, *Wildkin*, *Seed Kit*, `S1✓` (`B-01` outage sled/buddy-ring bridge); S2: `B-12` unbroken elder council authority. |
+| **G** | **`Psi`** (Justice, Anti-Karen & Safety) | **5** | **5** | **5** | **5** | **5** | **5** | **4** | **4** | **5** | **5** | **5** | **4** | *Porchlight*, *Living Shield*, *Wayfinder*, *Kindred*, `S1✓` (`DualThreatNonOstensiveShieldIntent`); S2/S5: `B-12` customary law, `B-11` ex-logger mediation. |
+| **G** | **`Rho`** (Adversarial Immunity) | **5** | **5** | **5** | **5** | **5** | **5** | **4** | **4** | **4** | **5** | **4** | **5** | *Living Shield*; S2/S3: `B-12` zero-leak *garimpo* LoRa perimeter alerts & `B-07` salt-hardened hardware interlocks. |
+| **G** | **`Omega`** (Decoupling & Lighthouse) | **4** | **4** | **5** | **4** | **5** | **5** | **4** | **4** | **4** | **5** | **5** | **5** | *Horizon Path*; S1/S5: `B-01` apartment condo-to-coop/CLT buyouts & `N-09`/`N-11` peatland/cryosphere planetary boundary locks. |
 
 ---
 
