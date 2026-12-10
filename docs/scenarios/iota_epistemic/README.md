@@ -139,3 +139,10 @@ To guarantee that pre-registered empirical science, the **$\le 50\,\mathrm{bp}$ 
 | **Primary Layer 6 Lens & Need-Capture Mode** | ***Scenario Zero Forge Studio Lens*** (3 Sovereign Libraries curation, `collective:thermodynamicProof` auditing & substrate-drift review). |
 | **Enveloping Node Hypervisor Lease (`cB`, `mW`, `mK`, `mm`)** | **Archive & Metrology Lab Envelope** (`4,500 cB`, clean power `mW`, climate stability `mK` for primary standards and rag-paper archives). |
 | **L4 3-Tier Cascade & Stage I$\to$III Hardware Retrofit Archetype** | Curates the global **Ontological Graph**, **Orchestration Registry**, and **Physics Baseline** (`D5`) replicated over `col-storaged` and `col-meshd`. |
+
+
+---
+
+## Biome Surface Adaptation Extensions (`v3.4` — `BiomeAdaptationProfileV50`)
+
+* **`BIOME-12` × `NBIOME-01`/`NBIOME-02` (Ancestral Forests, Tropical Moist & *Cerrado*) — Air-Gapped Anti-Biopiracy `Prior Art` & `SISGEN` Vault (`AncestralBiopiracyAirGapVaultIntent`):** Protects traditional botanical, mycological, and oral-ecological knowledge inside strictly air-gapped, non-exportable `R0` vaults (`publicRegistryExportForbidden == true`, community-only Shamir keys). Emits solely zero-knowledge cryptographic `Prior Art` existence timestamps (`SISGEN` / Nagoya Protocol compliant) to block pharmaceutical or agritech patent enclosure without ever exposing sacred or proprietary lineages to Layer 7 or external Collective nodes.

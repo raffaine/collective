@@ -4,6 +4,11 @@ This log records why architectural changes were made across versions of `SCN-TAU
 
 ---
 
+## `v3.4` (2026-12-10) — Biome Surface Sprint 2 (`BIOME-12`): `FPIC` Non-Imposition Customary Governance Lock (`FpicAncestralOptInGovernanceIntent`)
+* **What Changed:** Added the compact `BiomeAdaptationProfileV50` Sprint 2 surface extension `FpicAncestralOptInGovernanceIntent` across [README.md](./README.md), [bra/README.md](./bra/README.md), and [qc/README.md](./qc/README.md), binding `governanceAuthorityMode: "FPIC_ANCESTRAL_OPT_IN_ONLY"` (`ILO 169` / `UNDRIP`) so Collective ballots or Seed Kits can never override customary ancestral governance or elder councils.
+
+---
+
 ## `v3.3` (2026-11-21) — Autopoietic Homestead Lifecycle Philosophy & Detailed Artifact Suite (`detailed/` & `bra/detailed/`)
 * **What Changed:**
   1. Added **Section 7: Autopoietic Node & Ontological Lifecycle Philosophy (Genesis, Evolution, Decommission & Meaning)** to the conceptual presentations in [README.md](./README.md) and [bra/README.md](./bra/README.md).

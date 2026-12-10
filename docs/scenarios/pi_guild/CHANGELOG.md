@@ -4,6 +4,11 @@ This log records why architectural changes were made across versions of `SCN-PI-
 
 ---
 
+## `v3.4` (2026-12-10) — Biome Surface Sprint 2 (`BIOME-12` × `NBIOME-01`/`02`): Non-Colonial Biotic Pump Moisture-Shed Compacts (`BioticPumpMoistureShedCompactIntent`)
+* **What Changed:** Added the compact `BiomeAdaptationProfileV50` Sprint 2 surface extension `BioticPumpMoistureShedCompactIntent` across [README.md](./README.md), [bra/README.md](./bra/README.md), and [qc/README.md](./qc/README.md), formalizing voluntary `FPIC` continental treaties under ***Agora*** reciprocating Flying Rivers rainfall and *Cerrado* aquifer recharge without speculative carbon-offset commodification.
+
+---
+
 ## `v3.3` (2026-11-23) — Autopoietic Node & Ontological Lifecycle Philosophy + Detailed Bilingual Engineering Suite
 * **What Changed:** Upgraded Scenario Pi (`SCN-PI-GUILD`) to the `v3.3` standard in both the global English ([README.md](./README.md), [detailed/](./detailed/README.md)) and Brazilian & Lusophone Portuguese ([bra/README.md](./bra/README.md), [bra/detailed/](./bra/detailed/README.md)) editions.
 * **Key Architectural Additions Recorded in `v3.3`:**

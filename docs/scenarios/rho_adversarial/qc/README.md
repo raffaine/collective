@@ -133,3 +133,10 @@ Cette spécification adaptée pour Montréal et le Québec a été ratifiée par
 | **Spécialiste en sécurité maillée & droit constitutionnel** | Architecte sécurité & juriste civiliste québécois | **Défense STRIDE + boucliers légaux québécois :** Combine recoupement thermodynamique ($\left| P_{\mathrm{elec}} - \dot{Q} \right| \le \epsilon_{\mathrm{thermo}}$), tirage `VRF`, publication ouverte d'antériorité (`Loi sur les brevets`), bouclier anti-SLAPP (art. 51–56 C.p.c.), paroi patrimoniale `FUS` (art. 1270 C.c.Q.) et minimisation `Loi 25`. |
 
 **Consensus unanime atteint :** Le Conseil ratifie sans réserve la version `qc` du Scénario Rho comme spécification canonique du système immunitaire multivectoriel et anti-autoimmun du Collectif à Montréal et au Québec.
+
+
+---
+
+## Extensions d'adaptation de surface de biome (`v3.4` — `BiomeAdaptationProfileV50`)
+
+* **`BIOME-12` × `NBIOME-01`/`NBIOME-02` (Territoires ancestraux, forêts tropicales humides et *Cerrado*) — Alerte précoce LoRa de périmètre territorial sans fuite (`TerritorialPerimeterAcousticAlertIntent`) :** Couple des capteurs solaires passifs de canopée LoRa acoustiques/vibratoires (DTN `Scénario Beta`) détectant tronçonneuses illégales, dragues d'orpaillage (*garimpo*) et intrusions à une cryptographie d'anonymat strict des défenseurs (`defenderLocationZeroLeakVerified == true`). Achemine les alertes chiffrées exclusivement aux gardiens territoriaux sous `CLPE`, n'activant le `Scénario Psi` (*Bouclier Vivant*) ou des témoins juridiques externes (`Scénario Epsilon`) que sur quorum communautaire explicite.

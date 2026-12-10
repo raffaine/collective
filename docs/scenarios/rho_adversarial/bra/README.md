@@ -116,3 +116,10 @@ O Cenário Rô valida matematicamente a imunidade da federação contra o **Sequ
 | **Lente Primária da Camada 6 & Modo de Captura de Necessidades** | ***Lente do Estúdio de Forja do Cenário Zero*** + ***A Lente do Hipervisor de Nó Envolvente*** (calibração *Falha Antes de Malícia*, inspetor hex da `VLAN 40`, radar cego $k \ge 5$ de anomalias & Auditor de Vazamento Zero `LGPD`). |
 | **Concessão do Hipervisor de Nó Envolvente (`cB`, `mW`, `mK`, `mm`)** | **Envelope de Quarentena Endurecido (`EnvelopingBoundaryLeaseV50`)** (Quarentena Passiva na Camada 2, zeroização SRAM antiviolação em `< 5 ms` & diodo óptico isolado da `VLAN 40`). |
 | **Cascata L4 de 3 Níveis, Montagens Trans-Cenários & Libertação de Hardware Estágio I$\to$III** | Valida a imunidade ao **Sequestro de Nó Dormente por Mantenedor Único (`D3`, `D8`)**; executa `FaultBeforeMaliceCalibrationAndAntiCartelMontageV50`, `Vlan40QuarantineAndSubpoenaCarapaceFailoverMontageV50` e `LivingShieldAntiCaptureAndNonViolentImmunityMontageV50` (`LENS-RHO-LIVING-SHIELD`, `/l6/rho/living-shield`, `storageVolumeCm3`, `transportMassMg`) e reduz a dependência da Camada 7 $D_t: 7.900\,\mathrm{bp} \to 1.900\,\mathrm{bp} \to 0\,\mathrm{bp}$ (**Libertação Zero-Stat**). |
+
+
+---
+
+## Extensões de Adaptação de Superfície de Bioma (`v3.4` — `BiomeAdaptationProfileV50`)
+
+* **`BIOME-12` × `NBIOME-01`/`NBIOME-02` (Territórios Ancestrais, Floresta Tropical Úmida & Cerrado) — Alerta Precoce LoRa de Perímetro Territorial com Vazamento Zero (`TerritorialPerimeterAcousticAlertIntent`):** Combina sensores solares passivos de copa LoRa acústicos/vibracionais (DTN do `Cenário Beta`) capazes de detectar motosserras ilegais, balsas de garimpo e invasões com criptografia estrita de anonimato dos defensores (`defenderLocationZeroLeakVerified == true`). Roteia alertas criptografados exclusivamente aos guardiões locais sob `CLPI`, acionando o `Cenário Psi` (*Escudo Vivo*) ou testemunhas jurídicas externas (`Cenário Épsilon`) apenas mediante deliberação explícita da comunidade.

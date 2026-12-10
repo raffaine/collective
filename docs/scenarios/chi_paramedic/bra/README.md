@@ -180,3 +180,10 @@ Complementando as provas matemáticas estáticas do Volume Companheiro da Camada
 | **Lente Primária da Camada 6 & Modo de Captura de Necessidades** | ***A Lente da Despensa*** (TTL de Arrhenius da cadeia de frio de sangue/reagentes/vacinas) + ***A Lente da Oficina*** (prontidão de desfibrilador/ventilador/autoclave). |
 | **Concessão do Hipervisor de Nó Envolvente (`cB`, `mW`, `mK`, `mm`)** | **Envelope Clínico & de Resposta Móvel** (preempção de Via Rápida com prioridade `999` sobre potência `mW`, acústica `cB` e corredores `mm`). |
 | **Cascata L4 de 3 Níveis & Arquétipo de Retrofit de Hardware Estágio I$\to$III** | Exerce o nível máximo de **Preempção de Perigo de Via Rápida (`D4`)** em emergências médicas e impõe **Bloqueios Duros de Restrição Verdadeira (Nível 3, `D5`)** em fronteiras clínicas estéreis. |
+
+
+---
+
+## Extensões de Adaptação de Superfície de Bioma (`v3.4` — `BiomeAdaptationProfileV50`)
+
+* **`BIOME-12` × `NBIOME-01` (Territórios Ribeirinhos & Floresta Tropical Úmida) — *UBS Fluvial* Solar & Paridade com a Medicina Ancestral (`FluvialTropicalClinicAndAncestralParityIntent`):** Especifica módulos clínicos fluviais solares-elétricos (cascos do `Cenário Beta`) equipados com cofres passivos de mudança de fase a `275.150–281.150 mK` (`2–8 °C`) para soro antiofídico, diagnóstico rápido de malária/dengue/leishmaniose e estabilização perinatal de emergência. Impõe paridade não hierárquica junto a pajés, parteiras tradicionais e boticários da floresta (`ancestralHealingParityEnforced == true`, `fpicAncestralOptInOnlyVerified == true`), vedando qualquer imposição biomédica coercitiva.

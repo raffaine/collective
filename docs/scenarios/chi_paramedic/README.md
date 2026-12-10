@@ -179,3 +179,10 @@ Complementing the static mathematical proofs in the Layer 6 Companion Volume ([C
 | **Primary Layer 6 Lens & Need-Capture Mode** | ***The Pantry Lens*** (blood/reagent/vaccine cold-chain Arrhenius TTL) + ***The Workshop Lens*** (defibrillator/ventilator/autoclave readiness). |
 | **Enveloping Node Hypervisor Lease (`cB`, `mW`, `mK`, `mm`)** | **Clinical & Mobile Response Envelope** (priority `999` Fast-Path preemption across power `mW`, acoustic `cB`, and corridor `mm`). |
 | **L4 3-Tier Cascade & Stage I$\to$III Hardware Retrofit Archetype** | Exercises highest-tier **Fast-Path Hazard Preemption (`D4`)** during medical emergencies and enforces strict **Tier 3 True-Constraint Hard-Blocks (`D5`)** on sterile clinical boundaries. |
+
+
+---
+
+## Biome Surface Adaptation Extensions (`v3.4` — `BiomeAdaptationProfileV50`)
+
+* **`BIOME-12` × `NBIOME-01` (Ancestral Riverine & Tropical Moist Forests) — Solar *UBS Fluvial* Clinic-Boat & Ancestral Healing Parity (`FluvialTropicalClinicAndAncestralParityIntent`):** Specifies solar-electric river clinic modules (`Scenario Beta` hulls) equipped with passive phase-change `275,150–281,150 mK` (`2–8 °C`) cold-chain vaults for antivenom, malaria/dengue/leishmaniasis rapid diagnostics, and emergency perinatal stabilization. Enforces non-hierarchical parity alongside *pajés*, traditional midwives (*parteiras*), and forest apothecaries (`ancestralHealingParityEnforced == true`, `fpicAncestralOptInOnlyVerified == true`) with zero coerced biomedical override.

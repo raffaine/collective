@@ -190,3 +190,10 @@ Operating on Scenario Zero's 6-stage ontological engine, Scenario Tau stewards t
 | **Primary Layer 6 Lens & Need-Capture Mode** | ***The Pantry Lens*** + ***The Workshop Lens*** + ***The Enveloping Node Hypervisor Lens*** (sensory-calm Genesis pairing & Day-0 blueprint selection). |
 | **Enveloping Node Hypervisor Lease (`cB`, `mW`, `mK`, `mm`)** | **Lot / House Genesis Envelope** (`550 cB` day / `380 cB` night, `9,600,000 mW` main breaker) governed by `EnvelopingBoundaryLeaseV50`. |
 | **L4 3-Tier Cascade & Stage I$\to$III Hardware Retrofit Archetype** | Turnkey Day-0 blueprint instantiation (`D5`); boots entirely on **Stage I Scavenged Layer 7** appliances wrapped in parasitic L2 shims (`D7`). |
+
+
+---
+
+## Biome Surface Adaptation Extensions (`v3.4` — `BiomeAdaptationProfileV50`)
+
+* **`BIOME-12` (Traditional & Ancestral Forest Territories — `FPIC` Mandatory) — Non-Imposition Customary Governance Lock (`FpicAncestralOptInGovernanceIntent`):** Enforces `governanceAuthorityMode: "FPIC_ANCESTRAL_OPT_IN_ONLY"` and `fpicAncestralOptInOnlyVerified == true` whenever Collective tooling interfaces with Indigenous, *Quilombola*, *Ribeirinho*, or First Nations territories (`ILO 169` / `UNDRIP`). Guarantees that no Collective $V_i(t) = 1 + R_i(t)$ ballot, Seed Kit, or external guild may ever override customary elder councils (`Scenario Phi`), matrilineal/ancestral kinship law (`Scenario Omicron`/`Psi`), or collective land title; all technical bridges are strictly community-initiated, pull-only, and unilaterally revocable at the territorial perimeter.

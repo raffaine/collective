@@ -4,6 +4,11 @@ This log records why architectural changes were made across versions of `SCN-CHI
 
 ---
 
+## `v3.4` (2026-12-10) — Biome Surface Sprint 2 (`BIOME-12` × `NBIOME-01`): Solar *UBS Fluvial* Clinic-Boat & Ancestral Healing Parity (`FluvialTropicalClinicAndAncestralParityIntent`)
+* **What Changed:** Added the compact `BiomeAdaptationProfileV50` Sprint 2 surface extension `FluvialTropicalClinicAndAncestralParityIntent` across [README.md](./README.md), [bra/README.md](./bra/README.md), and [qc/README.md](./qc/README.md), specifying solar-electric river clinic modules with phase-change `2–8 °C` antivenom/malaria cold-chains operating in non-hierarchical parity alongside *pajés*, *parteiras*, and traditional healers.
+
+---
+
 ## `v3.3` (2026-11-23) — Autopoietic Node & Ontological Lifecycle Philosophy + Detailed Bilingual Engineering Suite
 * **What Changed:** Upgraded Scenario Chi (`SCN-CHI-PARAMEDIC`) to the `v3.3` standard in both the global English ([README.md](./README.md), [detailed/](./detailed/README.md)) and Brazilian & Lusophone Portuguese ([bra/README.md](./bra/README.md), [bra/detailed/](./bra/detailed/README.md)) editions.
 * **Key Architectural Additions Recorded in `v3.3`:**

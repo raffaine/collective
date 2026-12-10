@@ -226,3 +226,10 @@ Le Scénario Gamma (`qc/`) intègre la synthèse ratifiée à l'unanimité par l
 | **Spécialiste du domaine** | Agroécologue, microbiologiste des fermentations et juriste québécois | Létalité thermique Bigelow ($F_0$) et pH antibotulisme en millikelvins et milli-pH ; chimie alimentaire locale (`NaCl`, cendre alcaline pour patates et nixtamalisation, lactofermentation) ; carapace juridique québécoise complète (`C.c.Q.`, `FUS`, *Loi sur les coopératives*, `MAPAQ`, `RCCQ`, `CARTV`, `Loi 25`). |
 
 **Déclaration de ratification :** Consensus unanime atteint sur les Cinq Perspectives. Le Conseil affirme que la nourriture quotidienne est un droit inaliénable de la vie commune ($B_{\mathrm{baseline}} = 10\,000\,\mathrm{bp}$) enraciné dans le territoire du Saint-Laurent et protégé contre toute marchandisation ou surveillance.
+
+
+---
+
+## Extensions d'adaptation de surface de biome (`v3.4` — `BiomeAdaptationProfileV50`)
+
+* **`BIOME-12` × `NBIOME-01`/`NBIOME-02` (Forêts tropicales humides et *Cerrado*) — Discipline des sols latéritiques et garde-manger hermétique tropical (`TropicalLateriteAndHumidLarderIntent`) :** Remplace le labour profond tempéré par le recyclage superficiel sur sols latéritiques (biochar *Terra Preta* et litière permanente en `NBIOME-01` ; guildes à racines profondes adaptées au feu *pequi*/*baru*/*buriti* en `NBIOME-02`). Couple la culture à des silos hermétiques à dessiccant solaire pour manioc/*farinha* et grains (`aflatoxinMoistureCeilingBp <= 1200`), empêchant moisissures et mycotoxines sous humidité équatoriale `> 85 %`.

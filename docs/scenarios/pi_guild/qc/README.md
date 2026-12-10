@@ -179,3 +179,10 @@ En complément des preuves mathématiques du Volume compagnon Couche 6 ([Chapitr
 | **Lentille primaire Couche 6 et mode de captation** | ***La Lentille de l'Atelier*** + ***Lentille Studio de Forge Scénario Zero*** (conception PCB/micrologiciel des trousses Stade II et dispatch de corvées). |
 | **Bail d'hyperviseur du nœud enveloppant (`cB`, `mW`, `mK`, `mm`)** | **Enveloppe Salle de Guilde et Laboratoire de Précision** (`7 200 cB`, `3 500 000 mW`, verrouillages ESD et particules `ug`). |
 | **Cascade C4 à 3 niveaux et archétype de rétrofit Stade I$\to$III** | Conçoit, teste et publie les **Trousses hybrides de rétrofit Droit à la réparation de Stade II** (cartes RISC-V ouvertes + harnais métriques) pour toute la fédération (`D5`, `D7`). |
+
+
+---
+
+## Extensions d'adaptation de surface de biome (`v3.4` — `BiomeAdaptationProfileV50`)
+
+* **`BIOME-12` × `NBIOME-01`/`NBIOME-02` (Territoires ancestraux, forêts tropicales humides et *Cerrado*) — Pactes non coloniaux de pompe biotique et bassins d'humidité (`BioticPumpMoistureShedCompactIntent`) :** Étend ***Agora*** (`/l6/pi/agora`) pour ratifier des pactes continentaux volontaires et non coloniaux où les nœuds urbains et agricoles en aval (`BIOME-01..06`) rendent la pareille à la protection des « rivières volantes » forestières et de la recharge aquifère du *Cerrado* via outillage sollicité sous `CLPE`, micro-matériel solaire et séquestre équitable sans intermédiaires (`Scénario Epsilon`) pour récoltes de forêt sur pied (*açaï*, noix du Brésil, *cupuaçu*, *baru*, *babaçu*), en bannissant toute marchandisation spéculative de crédits carbone (`carbonOffsetCommoditizationBanned == true`, `fpicAncestralOptInOnlyVerified == true`).

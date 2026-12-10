@@ -133,3 +133,10 @@ To guarantee that the bioregional **Fiber Shed**, `0 mg` `PFAS` and `0 mg` hexav
 | **Primary Layer 6 Lens & Need-Capture Mode** | ***The Workshop Lens*** (loom/serger cycle wear, localized pattern fork tree, 15% *montage* creative reserve). |
 | **Enveloping Node Hypervisor Lease (`cB`, `mW`, `mK`, `mm`)** | **Shared Textile Studio Envelope** (`6,500 cB`, `1,200,000 mW`, dye-vat phytoremediation effluent lock). |
 | **L4 3-Tier Cascade & Stage I$\to$III Hardware Retrofit Archetype** | Tier 1 SI scaling across bolt width (`mm`) and Tier 2 stitch/fastener macro-substitution; Stage I DRM embroidery machine $\to$ Stage II open stepper controller retrofit. |
+
+
+---
+
+## Biome Surface Adaptation Extensions (`v3.4` — `BiomeAdaptationProfileV50`)
+
+* **`BIOME-12` × `NBIOME-01` (Ancestral & Tropical Moist Forests) — Anti-Mold Botanical Fibers & Conformal-Sealed Passive Hardware (`HumidTropicBotanicalFiberAndHardwareIntent`):** Replaces heavy temperate wool and mildew-prone synthetics with breathable, fast-drying tropical botanical fibers (*tucum*, *buriti*, *curauá*, ramie, kapok, and natural-latex waterproofing) alongside `Scenario Zero` conformal-coated, silica-desiccant passive aluminum Seed Kit enclosures (`marineCorrosionOrIp65SealingRequired == true`) resistant to equatorial condensation, mold, and insect ingress.

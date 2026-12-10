@@ -4,6 +4,11 @@ This log records why architectural changes were made across versions of `SCN-GAM
 
 ---
 
+## `v3.4` (2026-12-10) — Biome Surface Sprint 2 (`BIOME-12` × `NBIOME-01`/`02`): Lateritic Soil Discipline & Humid-Climate Sealed Larder (`TropicalLateriteAndHumidLarderIntent`)
+* **What Changed:** Added the compact `BiomeAdaptationProfileV50` Sprint 2 surface extension `TropicalLateriteAndHumidLarderIntent` across [README.md](./README.md), [bra/README.md](./bra/README.md), and [qc/README.md](./qc/README.md), pairing shallow-humus *Terra Preta*/laterite and fire-adapted *Cerrado* guilds with hermetic solar-desiccant cassava/grain vaults (`aflatoxinMoistureCeilingBp <= 1200`).
+
+---
+
 ## `v3.3` (2026-11-21) — Dual-Domain Autopoietic Lifecycle Philosophy: Coupling (A) The Hearth, Bakery & Pantry Node & (B) The Cultivation, Keyline & Micro-Flock Node (`detailed/` & `bra/detailed/`)
 * **What Changed:**
   1. Added **Section 7: Autopoietic Node & Ontological Lifecycle Philosophy: Dual-Domain Coupling of (A) The Hearth/Bakery Node & (B) The Cultivation Node** to the conceptual presentations in [README.md](./README.md) and [bra/README.md](./bra/README.md).

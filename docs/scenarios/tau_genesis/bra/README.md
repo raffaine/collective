@@ -191,3 +191,10 @@ Operando sobre o motor ontológico de 6 etapas do Cenário Zero, o Cenário Tau 
 | **Lente Primária da Camada 6 & Modo de Captura de Necessidades** | ***A Lente da Despensa*** + ***A Lente da Oficina*** + ***A Lente do Hipervisor de Nó Envolvente*** (pareamento Gênesis sensorialmente calmo & seleção de gabarito de Dia 0). |
 | **Concessão do Hipervisor de Nó Envolvente (`cB`, `mW`, `mK`, `mm`)** | **Envelope Gênesis de Lote / Casa** (`550 cB` dia / `380 cB` noite, disjuntor geral de `9.600.000 mW`) governado via `EnvelopingBoundaryLeaseV50`. |
 | **Cascata L4 de 3 Níveis & Arquétipo de Retrofit de Hardware Estágio I$\to$III** | Instanciação turnkey de gabaritos no Dia 0 (`D5`); inicializa 100% sobre eletrodomésticos **Estágio I Resgatados da Camada 7** envoltos em *shims* parasitas da Camada 2 (`D7`). |
+
+
+---
+
+## Extensões de Adaptação de Superfície de Bioma (`v3.4` — `BiomeAdaptationProfileV50`)
+
+* **`BIOME-12` (Territórios Florestais Tradicionais & Ancestrais — `CLPI`/`FPIC` Obrigatório) — Trava Constitucional de Não Imposição sobre Governança Consuetudinária (`FpicAncestralOptInGovernanceIntent`):** Impõe `governanceAuthorityMode: "FPIC_ANCESTRAL_OPT_IN_ONLY"` e `fpicAncestralOptInOnlyVerified == true` sempre que o Coletivo faz interface com Terras Indígenas, territórios Quilombolas ou comunidades Ribeirinhas (`Convenção 169 da OIT` / `DNUDPI`). Garante que nenhuma votação $V_i(t) = 1 + R_i(t)$, Kit Semente ou guilda externa possa sobrepor conselhos de anciãos (`Cenário Phi`), direito consuetudinário de parentesco (`Cenário Ômicron`/`Psi`) ou titulação coletiva; toda ponte técnica é estritamente provocada pela comunidade, sob demanda e revogável unilateralmente na fronteira do território.

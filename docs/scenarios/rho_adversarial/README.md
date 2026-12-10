@@ -115,3 +115,10 @@ Scenario Rho mathematically validates the federation's immunity to **Dormant-Nod
 | **Primary Layer 6 Lens & Need-Capture Mode** | ***Scenario Zero Forge Studio Lens*** + ***The Enveloping Node Hypervisor Lens*** (Fault-Before-Malice calibration, `VLAN 40` quarantine hex inspector, blinded $k \ge 5$ anomaly radar & *NAACP v. Alabama* Zero-Leakage Auditor). |
 | **Enveloping Node Hypervisor Lease (`cB`, `mW`, `mK`, `mm`)** | **Hardened Quarantine Envelope (`EnvelopingBoundaryLeaseV50`)** (Passive Quarantine Layer 2 hardware interlock isolation, `< 5 ms` SRAM tamper zeroization & `VLAN 40` optical diode air-gap). |
 | **L4 3-Tier Cascade, Cross-Scenario Montages & Stage I$\to$III Hardware Liberation** | Validates immunity to **Dormant-Node Single-Maintainer Hijack (`D3`, `D8`)**; executes `FaultBeforeMaliceCalibrationAndAntiCartelMontageV50`, `Vlan40QuarantineAndSubpoenaCarapaceFailoverMontageV50`, and `LivingShieldAntiCaptureAndNonViolentImmunityMontageV50` (`LENS-RHO-LIVING-SHIELD`, `/l6/rho/living-shield`, `storageVolumeCm3`, `transportMassMg`) and reduces Layer 7 dependency $D_t: 7{,}900\,\mathrm{bp} \to 1{,}900\,\mathrm{bp} \to 0\,\mathrm{bp}$ (**Zero-Stat Liberation**). |
+
+
+---
+
+## Biome Surface Adaptation Extensions (`v3.4` — `BiomeAdaptationProfileV50`)
+
+* **`BIOME-12` × `NBIOME-01`/`NBIOME-02` (Ancestral Territories, Tropical Moist & *Cerrado*) — Zero-Leak LoRa Territorial Perimeter Early Warning (`TerritorialPerimeterAcousticAlertIntent`):** Pairs passive solar canopy acoustic/vibration LoRa sensors (`Scenario Beta` DTN) detecting illegal chainsaws, river mining dredges (*garimpo*), and unauthorized vehicles with strict defender-anonymity cryptography (`defenderLocationZeroLeakVerified == true`). Routes encrypted perimeter alerts exclusively to local territorial guardians under `FPIC`, escalating to `Scenario Psi` (*Living Shield*) or external legal witnesses (`Scenario Epsilon`) solely upon explicit community quorum.

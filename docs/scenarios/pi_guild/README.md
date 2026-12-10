@@ -176,3 +176,10 @@ Complementing the static mathematical proofs in the Layer 6 Companion Volume ([C
 | **Primary Layer 6 Lens & Need-Capture Mode** | ***The Workshop Lens*** + ***Scenario Zero Forge Studio Lens*** (Stage II Retrofit Kit PCB/firmware design & inter-node work-bee dispatch). |
 | **Enveloping Node Hypervisor Lease (`cB`, `mW`, `mK`, `mm`)** | **Guild Hall & Precision Lab Envelope** (`7,200 cB`, `3,500,000 mW`, ESD/particulate `ug` hardware interlocks). |
 | **L4 3-Tier Cascade & Stage I$\to$III Hardware Retrofit Archetype** | Designs, tests, and publishes the **Stage II Right-to-Repair Hybrid Retrofit Kits** (open RISC-V sensor/actuator PCBs + metric adapters) across the federation (`D5`, `D7`). |
+
+
+---
+
+## Biome Surface Adaptation Extensions (`v3.4` — `BiomeAdaptationProfileV50`)
+
+* **`BIOME-12` × `NBIOME-01`/`NBIOME-02` (Ancestral Territories, Tropical Moist & *Cerrado*) — Non-Colonial Biotic Pump Moisture-Shed Compacts (`BioticPumpMoistureShedCompactIntent`):** Extends ***Agora*** (`/l6/pi/agora`) to ratify voluntary, non-colonial continental compacts where downstream urban and agricultural nodes (`BIOME-01..06`) reciprocate standing-forest "Flying Rivers" rainfall generation and *Cerrado* aquifer recharge via `FPIC`-requested tooling, solar micro-hardware, and zero-intermediary fair-value escrow (`Scenario Epsilon`) for standing-forest harvests (*açaí*, Brazil nut, *cupuaçu*, *baru*, *babaçu*) while explicitly banning speculative carbon-offset commodification (`carbonOffsetCommoditizationBanned == true`, `fpicAncestralOptInOnlyVerified == true`).

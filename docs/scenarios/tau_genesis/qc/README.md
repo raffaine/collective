@@ -201,3 +201,10 @@ Exécute une **séquence stricte en 6 portes** ([spécification détaillée](./d
 | **Lentille primaire Couche 6 et capture des besoins** | ***La Lentille du Garde-Manger*** + ***La Lentille de l'Atelier*** + ***La Lentille de l'Hyperviseur de Nœud Enveloppant*** (appairage Genèse calme et sélection du gabarit Jour 0). |
 | **Bail de l'hyperviseur spatial (`cB`, `mW`, `mK`, `mm`)** | **Enveloppe Genèse Lot / Duplex** (`550 cB` jour / `380 cB` nuit, disjoncteur `9 600 000 mW`, plancher thermique `293 150 mK` / `20,0 °C` à `-25 °C` extérieur) régie par `EnvelopingBoundaryLeaseV50`. |
 | **Cascade L4 à 3 niveaux et archétype matériel Stade I$\to$III** | Instanciation clé en main Jour 0 (`D5`) ; démarre `100 %` sur électroménagers **Stade I récupérés de la Couche 7** équipés d'interfaces non invasives en Couche 2 (`D7`). |
+
+
+---
+
+## Extensions d'adaptation de surface de biome (`v3.4` — `BiomeAdaptationProfileV50`)
+
+* **`BIOME-12` (Territoires forestiers traditionnels et ancestraux — `CLPE`/`FPIC` obligatoire) — Verrou de non-imposition sur la gouvernance coutumière (`FpicAncestralOptInGovernanceIntent`) :** Impose `governanceAuthorityMode: "FPIC_ANCESTRAL_OPT_IN_ONLY"` et `fpicAncestralOptInOnlyVerified == true` dès que les outils du Collectif interagissent avec des territoires des Premières Nations, Inuits, *Quilombolas* ou communautés riveraines traditionnelles (`Convention 169 OIT` / `DNUDPA`). Garantit qu'aucun scrutin $V_i(t) = 1 + R_i(t)$, Trousse Semence ou guilde externe ne peut supplanter les conseils d'aînés (`Scénario Phi`), le droit coutumier (`Scénario Omicron`/`Psi`) ou le titre collectif ; toute passerelle technique demeure strictement sollicitée par la communauté et révocable unilatéralement au périmètre territorial.

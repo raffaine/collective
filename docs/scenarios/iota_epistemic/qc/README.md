@@ -141,3 +141,10 @@ Pour garantir que la science empirique préenregistrée, la **porte de dérive m
 | **Lentille primaire de Couche 6 et mode de saisie des besoins** | ***La lentille Studio de forge Scénario Zero*** (conservation des 3 Bibliothèques Souveraines, audit `collective:thermodynamicProof` et examen des dérives de substrat). |
 | **Bail de l'hyperviseur de nœud enveloppant (`cB`, `mW`, `mK`, `mm`)** | **Enveloppe d'archives et de laboratoire de métrologie** (`4 500 cB`, alimentation électrique propre `mW`, stabilité climatique hivernale `mK` pour étalons primaires et papier de chiffons). |
 | **Cascade L4 à 3 niveaux et archétype de mise à niveau matérielle Stade I$\to$III** | Assure la conservation globale du **Graphe ontologique**, du **Registre d'orchestration** et de la **Ligne de base physique** (`D5`) répliqués via `col-storaged` et `col-meshd`. |
+
+
+---
+
+## Extensions d'adaptation de surface de biome (`v3.4` — `BiomeAdaptationProfileV50`)
+
+* **`BIOME-12` × `NBIOME-01`/`NBIOME-02` (Forêts ancestrales, forêts tropicales humides et *Cerrado*) — Coffre isolé anti-biopiraterie `Prior Art` et `SISGEN` (`AncestralBiopiracyAirGapVaultIntent`) :** Protège les savoirs traditionnels botaniques, mycologiques et écologiques oraux dans des coffres `R0` strictement hors réseau (*air-gapped*) et non exportables (`publicRegistryExportForbidden == true`, clés Shamir exclusivement communautaires). N'émet que des horodatages cryptographiques à divulgation nulle d'antériorité (`Prior Art`, conformité `SISGEN` / Protocole de Nagoya) pour bloquer tout brevet pharmaceutique ou agro-industriel sans jamais exposer les savoirs sacrés à la Couche 7 ni aux nœuds externes.

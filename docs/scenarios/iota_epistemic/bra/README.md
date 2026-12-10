@@ -140,3 +140,10 @@ Para assegurar que a ciência empírica pré-registrada, a **Trava de Deriva Met
 | **Lente Primária da Camada 6 & Modo de Captura de Necessidades** | ***Lente do Estúdio de Forja do Cenário Zero*** (curadoria das 3 Bibliotecas Soberanas, auditoria `collective:thermodynamicProof` & revisão de deriva de substrato). |
 | **Concessão do Hipervisor de Nó Envolvente (`cB`, `mW`, `mK`, `mm`)** | **Envelope do Arquivo & Laboratório de Metrologia** (`4.500 cB`, energia limpa `mW`, estabilidade climática `mK` para padrões primários e papel de trapo). |
 | **Cascata L4 de 3 Níveis & Arquétipo de Retrofit de Hardware Estágio I$\to$III** | Faz a curadoria do **Grafo Ontológico**, do **Registro de Orquestração** e da **Linha de Base Física** (`D5`) replicados via `col-storaged` e `col-meshd`. |
+
+
+---
+
+## Extensões de Adaptação de Superfície de Bioma (`v3.4` — `BiomeAdaptationProfileV50`)
+
+* **`BIOME-12` × `NBIOME-01`/`NBIOME-02` (Florestas Ancestrais, Floresta Tropical Úmida & Cerrado) — Cofre Isolado Anti-Biopirataria de `Prior Art` & `SISGEN` (`AncestralBiopiracyAirGapVaultIntent`):** Protege conhecimentos tradicionais botânicos, micológicos e ecológicos orais em cofres `R0` estritamente desconectados (*air-gapped*) e não exportáveis (`publicRegistryExportForbidden == true`, chaves Shamir exclusivamente comunitárias). Emite apenas carimbos criptográficos de conhecimento zero de anterioridade (`Prior Art`, conformidade `SISGEN` / Protocolo de Nagoia) para barrar patentes farmacêuticas ou do agronegócio sem jamais expor linhagens sagradas ou tradicionais à Camada 7 ou a nós externos.

@@ -134,3 +134,10 @@ Pour garantir que le **Bassin régional des fibres (*Fiber Shed*)**, la teinture
 | **Lentille primaire de Couche 6 et mode de saisie des besoins** | ***La Lentille de l'Atelier*** (usure des cycles de métier/surjeteuse, arbre local de patrons duplicables, réserve créative de `15 %` pour *montage*). |
 | **Bail d'enveloppe de nœud englobant (`cB`, `mW`, `mK`, `mm`)** | **Enveloppe d'atelier textile partagé** (`6 500 cB`, `1 200 000 mW`, verrouillage de phytoremédiation des cuves de teinture). |
 | **Cascade L4 à 3 niveaux et archétype de rétrofit matériel Stade I$\to$III** | Mise à l'échelle SI Niveau 1 sur largeur du rouleau (`mm`) et macro-substitution Niveau 2 de coutures/attaches ; brodeuse à verrouillage DRM (Stade I) $\to$ rétrofit contrôleur pas-à-pas ouvert (Stade II). |
+
+
+---
+
+## Extensions d'adaptation de surface de biome (`v3.4` — `BiomeAdaptationProfileV50`)
+
+* **`BIOME-12` × `NBIOME-01` (Forêts ancestrales et tropicales humides) — Fibres botaniques anti-moisissure et boîtiers passifs étanches (`HumidTropicBotanicalFiberAndHardwareIntent`) :** Remplace les laines tempérées lourdes et les synthétiques sujets aux moisissures par des fibres botaniques tropicales respirantes à séchage rapide (*tucum*, *buriti*, *curauá*, ramie, kapok, imperméabilisation au latex naturel), couplées aux boîtiers aluminium passifs du `Scénario Zéro` à revêtement conforme et dessiccant silice (`marineCorrosionOrIp65SealingRequired == true`) protégés contre la condensation équatoriale et les insectes.

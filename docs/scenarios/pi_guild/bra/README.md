@@ -177,3 +177,10 @@ Complementando as provas matemáticas estáticas do Volume Companheiro da Camada
 | **Lente Primária da Camada 6 & Modo de Captura de Necessidades** | ***A Lente da Oficina*** + ***Lente do Estúdio de Forja do Cenário Zero*** (projeto de PCBs/firmware de Kits de Retrofit Estágio II & despacho de mutirões). |
 | **Concessão do Hipervisor de Nó Envolvente (`cB`, `mW`, `mK`, `mm`)** | **Envelope do Salão da Guilda & Laboratório de Precisão** (`7.200 cB`, `3.500.000 mW`, intertravamentos de ESD e particulados `ug`). |
 | **Cascata L4 de 3 Níveis & Arquétipo de Retrofit de Hardware Estágio I$\to$III** | Projeta, testa e publica os **Kits de Retrofit Híbridos de Direito ao Reparo de Estágio II** (placas RISC-V abertas de sensores/atuadores + adaptadores métricos) para toda a federação (`D5`, `D7`). |
+
+
+---
+
+## Extensões de Adaptação de Superfície de Bioma (`v3.4` — `BiomeAdaptationProfileV50`)
+
+* **`BIOME-12` × `NBIOME-01`/`NBIOME-02` (Territórios Ancestrais, Floresta Tropical Úmida & Cerrado) — Pactos Não Coloniais de Bacia de Umidade & Bomba Biótica (`BioticPumpMoistureShedCompactIntent`):** Estende a ***Ágora*** (`/l6/pi/agora`) para ratificar pactos continentais voluntários e não coloniais nos quais nós urbanos e agrícolas a jusante (`BIOME-01..06`) retribuem os *rios voadores* da floresta em pé e a recarga dos aquíferos do Cerrado por meio de ferramentas solicitadas sob `CLPI`, micro-hardware solar e custódia de valor justo sem atravessadores (`Cenário Épsilon`) para safras da floresta em pé (*açaí*, castanha, *cupuaçu*, *baru*, *babaçu*), proibindo expressamente a mercantilização de créditos de carbono (`carbonOffsetCommoditizationBanned == true`, `fpicAncestralOptInOnlyVerified == true`).

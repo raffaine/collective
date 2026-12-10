@@ -134,3 +134,10 @@ Para assegurar que a **Bacia Regional de Fibras (*Fiber Shed*)**, o tingimento b
 | **Lente Primária da Camada 6 & Modo de Captura de Necessidades** | ***A Lente da Oficina*** (desgaste de ciclos de teares/overloques, árvore local de moldes bifurcáveis, reserva criativa de 15% para *montage*). |
 | **Concessão do Hipervisor de Nó Envolvente (`cB`, `mW`, `mK`, `mm`)** | **Envelope do Ateliê Têxtil Compartilhado** (`6.500 cB`, `1.200.000 mW`, trava de fitorremediação de banhos de tingimento). |
 | **Cascata L4 de 3 Níveis & Arquétipo de Retrofit de Hardware Estágio I$\to$III** | Escalonamento SI de Nível 1 na largura do rolo (`mm`) e macro-substituição de costuras/fechos de Nível 2; bordadeira com DRM (Estágio I) $\to$ retrofit com controlador aberto de motores de passo (Estágio II). |
+
+
+---
+
+## Extensões de Adaptação de Superfície de Bioma (`v3.4` — `BiomeAdaptationProfileV50`)
+
+* **`BIOME-12` × `NBIOME-01` (Florestas Ancestrais & Floresta Tropical Úmida) — Fibras Botânicas Antimofo & Hardware Passivo Selado (`HumidTropicBotanicalFiberAndHardwareIntent`):** Substitui lãs pesadas de clima temperado e sintéticos sujeitos a mofo por fibras botânicas tropicais respiráveis e de secagem rápida (*tucum*, *buriti*, *curauá*, rami, paina e impermeabilização com látex natural), combinadas a invólucros passivos de alumínio do `Cenário Zero` com revestimento conformal e dessecante de sílica (`marineCorrosionOrIp65SealingRequired == true`) imunes à condensação equatorial e insetos.

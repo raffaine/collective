@@ -181,3 +181,10 @@ En complément des preuves mathématiques du Volume compagnon Couche 6 ([Chapitr
 | **Lentille primaire Couche 6 et mode de captation** | ***La Lentille du Garde-Manger*** (TTL d'Arrhenius chaîne du froid sang/réactifs/vaccins) + ***La Lentille de l'Atelier*** (disponibilité défibrillateur/ventilateur/autoclave). |
 | **Bail d'hyperviseur du nœud enveloppant (`cB`, `mW`, `mK`, `mm`)** | **Enveloppe clinique et d'intervention mobile** (préemption voie rapide `priority: 999` sur puissance `mW`, acoustique `cB` et corridors `mm`). |
 | **Cascade C4 à 3 niveaux et archétype de rétrofit Stade I$\to$III** | Exerce le niveau maximal de **Préemption d'urgence en voie rapide (`D4`)** lors des urgences médicales et applique des **Blocages durs de contrainte véritable (Niveau 3, `D5`)** aux frontières stériles. |
+
+
+---
+
+## Extensions d'adaptation de surface de biome (`v3.4` — `BiomeAdaptationProfileV50`)
+
+* **`BIOME-12` × `NBIOME-01` (Territoires riverains et forêts tropicales humides) — Clinique fluviale solaire (*UBS Fluvial*) et parité avec les soins ancestraux (`FluvialTropicalClinicAndAncestralParityIntent`) :** Spécifie des cliniques fluviales solaires-électriques (coques `Scénario Beta`) dotées de coffres passifs à changement de phase `275 150–281 150 mK` (`2–8 °C`) pour antivenins, diagnostics rapides paludisme/dengue/leishmaniose et stabilisation périnatale d'urgence. Garantit une parité non hiérarchique aux côtés des guérisseurs traditionnels (*pajés*), sages-femmes communautaires et herboristes forestiers (`ancestralHealingParityEnforced == true`, `fpicAncestralOptInOnlyVerified == true`) sans jamais imposer de tutelle biomédicale.
