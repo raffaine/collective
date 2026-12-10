@@ -66,3 +66,26 @@ sequenceDiagram
     RhoB->>TauOmicronChi: 5. Prova layer7StoredMemberDidAndBallotCount == 0 (escudo Art. 5º CF/LGPD para Tau, Ômicron e Qui)
     RhoB->>ZeroEpsilon: 6. Executa CarapaceFailoverIntent em < 60 s entre cooperativas de crédito (singleExternalBankMaxShareBp <= 3300)
 ```
+
+---
+
+## 4. Fluxo Executável BPMN 2.0 XML da Montagem 3: *Escudo Vivo* — Imunidade Não-Violenta, Travas Anti-Aproveitadores & Guardiões Anti-Estado-Policial (`RhoLivingShieldNonViolentImmunityProcess`)
+
+Compila `LivingShieldAdversarialImmunityIntent` (`LivingShieldAntiCaptureAndNonViolentImmunityMontageV50`, `LENS-RHO-LIVING-SHIELD`, `/l6/rho/living-shield`) através do **Cenário Rô**, **Cenário Psi**, **Cenário Pi**, **Cenário Épsilon**, **Cenário Sigma** e **Cenário Ômicron** — rejeitando a premissa da violência mimética enquanto neutraliza golpistas, panelinhas, paranoia de provocadores e cercos da Camada 7 sem jamais virar estado policial:
+
+```xml
+<bpmn:process id="RhoLivingShieldNonViolentImmunityProcess"
+              xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+              xmlns:col="https://w3id.org/collective/v1/bpmn-ext#"
+              isExecutable="true"
+              col:zeroFloatVerified="true">
+  <bpmn:startEvent id="Start_LivingShieldTrigger" name="Anomalia Adversarial, Captura por Golpista, Ameaca Fisica ou Cerco Camada 7 Acionado (LivingShieldAdversarialImmunityIntent)"/>
+  <bpmn:serviceTask id="Task_EnforceAntiViolenceAndAntiPoliceFloor" name="Ro: Impor mimeticViolencePremiseRejected == true, lethalCounterViolenceAndMilitiaEscalationBanned == true, internalSecretPoliceAndSnitchChannelsBanned == true &amp; r0SurvivalBaselineSevered == false"/>
+  <bpmn:exclusiveGateway id="Gate_ThreatVector" name="Classificar Vetor de Ameaca Sem Escalada Mimetica"/>
+  <bpmn:serviceTask id="Task_AcuteNonViolentSeparation" name="Omicron, Beta &amp; Psi: Executar Separacao Porto Seguro &lt; 500 ms, Refugio Desconcentrado &amp; Testemunho Nao-Ostensivo (Zero Milicia / Zero Jaulas)"/>
+  <bpmn:serviceTask id="Task_FaultBeforeMaliceAndBoundaryLadder" name="Ro, Pi, Sigma &amp; Psi: Checar Falha Antes de Malicia, Auditoria FROST/VRF Anti-Panelinha, Pausa de Escopo (B_baseline Intocado no Livro-Contabil), Lareira de Paz Sem Gravacao ou Dissociacao Nao-Violenta Digna"/>
+  <bpmn:serviceTask id="Task_EpsilonSubpoenaAndBankFailover" name="Ro &amp; Epsilon: Verificar layer7StoredMemberDidAndBallotCount == 0, Bloquear Snitch-Jacketing &amp; Executar Failover Multi-Bancos / Anti-SLAPP &lt; 60 s (singleExternalBankMaxShareBp &lt;= 3300)"/>
+  <bpmn:serviceTask id="Task_Enforce72hSecuritySunset" name="Ro: Armar Por-do-Sol Monotonico de 259.200 s (72h) &amp; Arquivar Prova do Kit de Auditoria (storageVolumeCm3, transportMassMg)"/>
+  <bpmn:endEvent id="End_LivingShieldResolved" name="Comunidade Imunizada Sem Violencia, Vigilancia ou Casta Policial Permanente"/>
+</bpmn:process>
+```

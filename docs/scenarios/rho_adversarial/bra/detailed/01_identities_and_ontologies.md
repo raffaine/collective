@@ -19,6 +19,7 @@ O Cenário Rô vincula todas as identidades e classes ontológicas sob `https://
 | **`HardwareEnclaveAndMetrologyAuditLotV50`** | **Lote Físico de Estoque** (`R1` .. `R4`) | Rastreia placas físicas de enclave seguro `ATECC608A` / silício aberto RISC-V, transceptores ópticos de diodo de dados (`VLAN 40`), bolsas de Faraday, laços de fibra óptica antiviolação de rack e *shunts*/fluxômetros portáteis de calibração do `Cenário Iota` no Livro-Contábil com inteiros explícitos de 64 bits **`storageVolumeCm3`** e **`transportMassMg`**. |
 | **`FaultBeforeMaliceCalibrationAndAntiCartelMontageV50`** | **Montagem Trans-Cenários 1** (`Mi`, `Teta`, `Ípsilon`, `Zero` $\leftrightarrow$ `Rô` Domínio A $\leftrightarrow$ `Alfa`, `Beta`, `Iota`, `Pi`, `Psi`) | Orquestra divergência termodinâmica multi-sensores na Camada 2 ($\left| P_{\mathrm{elec}} - \dot{Q} \right| > \epsilon_{\mathrm{thermo}}$) ou sinais cegos $k \ge 5$ de anomalia (`AnonymousInfrastructureAnomalySignalLeaseV50`) $\to$ Quarentena Passiva no `RhoFaultBeforeMaliceAndAntiAutoimmuneNode` (`r0SurvivalBaselineSevered == false`) $\to$ despacha dupla técnica dos `Cenários Alfa`/`Beta` com padrões metrológicos do `Cenário Iota` (`storageVolumeCm3`, `transportMassMg`) sob `TelemetryDivergenceAttestation` (*"Falha Antes de Malícia"*) + auditoria `VRF` entre bacias e dissolução de monopólio `MeshGrowthBeacon` pelo `Cenário Pi` ($k \ge 3$). |
 | **`Vlan40QuarantineAndSubpoenaCarapaceFailoverMontageV50`** | **Montagem Trans-Cenários 2** (`Zero`, `Iota`, `Épsilon`, `Ksi` $\leftrightarrow$ `Rô` Domínio B $\leftrightarrow$ `Tau`, `Ômicron`, `Qui`, `Ômega`) | Orquestra documentos externos não confiáveis da Camada 7 e tentativas hostis de intimação/bloqueio bancário através do `l6_l7.sock` $\to$ limpeza em sandbox dividido na `VLAN 40` pelo `RhoVlan40QuarantineAndSubpoenaCarapaceNode` (`vlan40ToolCallAuthorityCount == 0`), prova em tempo real `SubpoenaImmunityAuditReport` (`layer7StoredMemberDidAndBallotCount == 0` protegendo `Cenário Tau`, `Ômicron` e `Qui`), escudo de *prior art* nos `Cenários Iota`/`Zero`, e `CarapaceFailoverIntent` multi-cooperativas em `< 60 s` (`singleExternalBankMaxShareBp <= 3300`) mantendo blindado o hardware físico de calibração e enclaves (`storageVolumeCm3`, `transportMassMg`). |
+| **`LivingShieldAntiCaptureAndNonViolentImmunityMontageV50`** | **Montagem Trans-Cenários 3** (`Rô` $\leftrightarrow$ `Psi`, `Pi`, `Épsilon`, `Sigma`, `Ômicron`, `Tau` — `LENS-RHO-LIVING-SHIELD`, `/l6/rho/living-shield`) | Rompe a premissa da violência mimética (`mimeticViolencePremiseRejected == true`, `lethalCounterViolenceAndMilitiaEscalationBanned == true`, `centralizedSeizableTargetEliminated == true`); neutraliza golpistas carismáticos, panelinhas e drenagem comercial via travas `FROST`/`VRF` e escada graduada não-carcerária (`r0SurvivalBaselineSevered == false`, `dignifiedNonViolentDissociationCeilingVerified == true`); bloqueia deriva policial e *snitch-jacketing* (`internalSecretPoliceAndSnitchChannelsBanned == true`, `snitchJacketingUnverifiedAccusationsBlocked == true`, `securityAlertSunsetMaxSec <= 259200`); e acopla failover multi-bancos/anti-SLAPP em `< 60 s` (`Épsilon`) à separação não-violenta em `< 500 ms` (`Ômicron`). |
 
 ---
 
@@ -143,6 +144,132 @@ col:AnonymousInfrastructureAnomalySignalLeaseV50Shape
         sh:path col:personalBlameOrAccusationAttached ;
         sh:datatype xsd:boolean ;
         sh:hasValue false ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] .
+
+col:LivingShieldAdversarialImmunityShape
+    a sh:NodeShape ;
+    sh:targetClass col:LivingShieldAdversarialImmunityIntent ;
+    sh:closed true ;
+    sh:property [
+        sh:path col:mimeticViolencePremiseRejected ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Recusa constitucional da premissa falha de que a violência é a única proteção contra a própria violência."
+    ] ;
+    sh:property [
+        sh:path col:lethalCounterViolenceAndMilitiaEscalationBanned ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:centralizedSeizableTargetEliminated ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:r0SurvivalBaselineSevered ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue false ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:faultBeforeMaliceDiagnosticVerified ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:highValueCommonsThresholdFrostRequired ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:vrfSortitionAuditPanelsRequired ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:commercialResaleOfCommonsBanned ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:dignifiedNonViolentDissociationCeilingVerified ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:internalSecretPoliceAndSnitchChannelsBanned ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:biometricAndCctvResidentSurveillanceBanned ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:snitchJacketingUnverifiedAccusationsBlocked ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:publicShamingPilloryAndSocialCreditBanned ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:layer7StoredMemberDidAndBallotCount ;
+        sh:datatype xsd:long ;
+        sh:hasValue 0 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:singleExternalBankMaxShareBp ;
+        sh:datatype xsd:long ;
+        sh:maxInclusive 3300 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:carapaceFailoverMaxSec ;
+        sh:datatype xsd:long ;
+        sh:maxInclusive 60 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:safeHarborSeparationMaxMs ;
+        sh:datatype xsd:long ;
+        sh:maxInclusive 500 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:securityAlertSunsetMaxSec ;
+        sh:datatype xsd:long ;
+        sh:maxInclusive 259200 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:storageVolumeCm3 ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:transportMassMg ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
         sh:minCount 1 ; sh:maxCount 1 ;
     ] .
 ```

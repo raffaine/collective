@@ -204,6 +204,66 @@
 }
 ```
 
+### 2.3 Montage 3: `LivingShieldAntiCaptureAndNonViolentImmunityMontageV50` (*Living Shield* — `LENS-RHO-LIVING-SHIELD`, `/l6/rho/living-shield`, `LivingShieldAdversarialImmunityIntent`)
+Directly dismantles the mimetic-violence premise (*"only violence can protect against violence"*) while immunizing against charming grifters, charismatic cliques, deliberate commercial siphoning, provocateur snitch-jacketing, and hostile Layer 7 SLAPP/zoning/bank sieges across **Scenario Rho**, **Scenario Psi**, **Scenario Pi**, **Scenario Epsilon**, **Scenario Sigma**, and **Scenario Omicron**:
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "col": "https://w3id.org/collective/v1/",
+    "intentId": "col:intentId",
+    "intentType": "@type",
+    "nodeClass": "col:nodeClass",
+    "mimeticViolencePremiseRejected": "col:mimeticViolencePremiseRejected",
+    "lethalCounterViolenceAndMilitiaEscalationBanned": "col:lethalCounterViolenceAndMilitiaEscalationBanned",
+    "centralizedSeizableTargetEliminated": "col:centralizedSeizableTargetEliminated",
+    "r0SurvivalBaselineSevered": "col:r0SurvivalBaselineSevered",
+    "faultBeforeMaliceDiagnosticVerified": "col:faultBeforeMaliceDiagnosticVerified",
+    "highValueCommonsThresholdFrostRequired": "col:highValueCommonsThresholdFrostRequired",
+    "vrfSortitionAuditPanelsRequired": "col:vrfSortitionAuditPanelsRequired",
+    "commercialResaleOfCommonsBanned": "col:commercialResaleOfCommonsBanned",
+    "dignifiedNonViolentDissociationCeilingVerified": "col:dignifiedNonViolentDissociationCeilingVerified",
+    "internalSecretPoliceAndSnitchChannelsBanned": "col:internalSecretPoliceAndSnitchChannelsBanned",
+    "biometricAndCctvResidentSurveillanceBanned": "col:biometricAndCctvResidentSurveillanceBanned",
+    "snitchJacketingUnverifiedAccusationsBlocked": "col:snitchJacketingUnverifiedAccusationsBlocked",
+    "publicShamingPilloryAndSocialCreditBanned": "col:publicShamingPilloryAndSocialCreditBanned",
+    "layer7StoredMemberDidAndBallotCount": "col:layer7StoredMemberDidAndBallotCount",
+    "singleExternalBankMaxShareBp": "col:singleExternalBankMaxShareBp",
+    "carapaceFailoverMaxSec": "col:carapaceFailoverMaxSec",
+    "safeHarborSeparationMaxMs": "col:safeHarborSeparationMaxMs",
+    "securityAlertSunsetMaxSec": "col:securityAlertSunsetMaxSec",
+    "storageVolumeCm3": "col:storageVolumeCm3",
+    "transportMassMg": "col:transportMassMg"
+  },
+  "intentId": "urn:uuid:b5e6f709-1234-4345-ce56-556677889909",
+  "intentType": ["col:LivingShieldAdversarialImmunityIntent", "col:LivingShieldAntiCaptureAndNonViolentImmunityMontageV50"],
+  "nodeClass": "RhoFaultBeforeMaliceAndAntiAutoimmuneNode",
+  "mimeticViolencePremiseRejected": true,
+  "lethalCounterViolenceAndMilitiaEscalationBanned": true,
+  "centralizedSeizableTargetEliminated": true,
+  "r0SurvivalBaselineSevered": false,
+  "faultBeforeMaliceDiagnosticVerified": true,
+  "highValueCommonsThresholdFrostRequired": true,
+  "vrfSortitionAuditPanelsRequired": true,
+  "commercialResaleOfCommonsBanned": true,
+  "dignifiedNonViolentDissociationCeilingVerified": true,
+  "internalSecretPoliceAndSnitchChannelsBanned": true,
+  "biometricAndCctvResidentSurveillanceBanned": true,
+  "snitchJacketingUnverifiedAccusationsBlocked": true,
+  "publicShamingPilloryAndSocialCreditBanned": true,
+  "layer7StoredMemberDidAndBallotCount": 0,
+  "singleExternalBankMaxShareBp": 3300,
+  "carapaceFailoverMaxSec": 60,
+  "safeHarborSeparationMaxMs": 500,
+  "securityAlertSunsetMaxSec": 259200,
+  "storageVolumeCm3": 120000,
+  "transportMassMg": 18500000
+}
+```
+
+> **Mandatory Stage 4 Deterministic Read-Back (*Living Shield*):** Before ratifying any boundary escalation, capability-scope pause, or Layer 7 siege defense, each steward's local slate reads back: *"Mimetic violence premise rejected; zero armed militias, secret police, biometric CCTV, or snitch-jacketing; Fault-Before-Malice checked first; `$R_0$` survival baseline (`B_baseline = 10,000 bp`) untouched; `FROST`/`VRF` controls active; `< 500 ms` Safe-Harbor separation available; `< 60 s` multi-bank failover ready; 72-hour (`259,200 s`) monotonic hardware sunset armed."*
+
 ---
 
 ## 3. Autopoietic Node Lifecycle Intents (`NodeGenesisIntent`, `NodeEvolutionIntent`, `NodeDecommissionIntent`)

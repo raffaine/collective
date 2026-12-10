@@ -204,6 +204,66 @@
 }
 ```
 
+### 2.3 Montagem 3: `LivingShieldAntiCaptureAndNonViolentImmunityMontageV50` (*Escudo Vivo* / *Living Shield* — `LENS-RHO-LIVING-SHIELD`, `/l6/rho/living-shield`, `LivingShieldAdversarialImmunityIntent`)
+Desmonta diretamente a premissa da violência mimética (*"apenas a violência pode proteger contra a violência"*) enquanto imuniza o assentamento contra golpistas carismáticos, panelinhas, drenagem comercial deliberada, *snitch-jacketing* por provocadores e cercos hostis da Camada 7 (`SLAPP`, assédio de zoneamento e bloqueios bancários) através do **Cenário Rô**, **Cenário Psi**, **Cenário Pi**, **Cenário Épsilon**, **Cenário Sigma** e **Cenário Ômicron**:
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "col": "https://w3id.org/collective/v1/",
+    "intentId": "col:intentId",
+    "intentType": "@type",
+    "nodeClass": "col:nodeClass",
+    "mimeticViolencePremiseRejected": "col:mimeticViolencePremiseRejected",
+    "lethalCounterViolenceAndMilitiaEscalationBanned": "col:lethalCounterViolenceAndMilitiaEscalationBanned",
+    "centralizedSeizableTargetEliminated": "col:centralizedSeizableTargetEliminated",
+    "r0SurvivalBaselineSevered": "col:r0SurvivalBaselineSevered",
+    "faultBeforeMaliceDiagnosticVerified": "col:faultBeforeMaliceDiagnosticVerified",
+    "highValueCommonsThresholdFrostRequired": "col:highValueCommonsThresholdFrostRequired",
+    "vrfSortitionAuditPanelsRequired": "col:vrfSortitionAuditPanelsRequired",
+    "commercialResaleOfCommonsBanned": "col:commercialResaleOfCommonsBanned",
+    "dignifiedNonViolentDissociationCeilingVerified": "col:dignifiedNonViolentDissociationCeilingVerified",
+    "internalSecretPoliceAndSnitchChannelsBanned": "col:internalSecretPoliceAndSnitchChannelsBanned",
+    "biometricAndCctvResidentSurveillanceBanned": "col:biometricAndCctvResidentSurveillanceBanned",
+    "snitchJacketingUnverifiedAccusationsBlocked": "col:snitchJacketingUnverifiedAccusationsBlocked",
+    "publicShamingPilloryAndSocialCreditBanned": "col:publicShamingPilloryAndSocialCreditBanned",
+    "layer7StoredMemberDidAndBallotCount": "col:layer7StoredMemberDidAndBallotCount",
+    "singleExternalBankMaxShareBp": "col:singleExternalBankMaxShareBp",
+    "carapaceFailoverMaxSec": "col:carapaceFailoverMaxSec",
+    "safeHarborSeparationMaxMs": "col:safeHarborSeparationMaxMs",
+    "securityAlertSunsetMaxSec": "col:securityAlertSunsetMaxSec",
+    "storageVolumeCm3": "col:storageVolumeCm3",
+    "transportMassMg": "col:transportMassMg"
+  },
+  "intentId": "urn:uuid:b5e6f709-1234-4345-ce56-556677889909",
+  "intentType": ["col:LivingShieldAdversarialImmunityIntent", "col:LivingShieldAntiCaptureAndNonViolentImmunityMontageV50"],
+  "nodeClass": "RhoFaultBeforeMaliceAndAntiAutoimmuneNode",
+  "mimeticViolencePremiseRejected": true,
+  "lethalCounterViolenceAndMilitiaEscalationBanned": true,
+  "centralizedSeizableTargetEliminated": true,
+  "r0SurvivalBaselineSevered": false,
+  "faultBeforeMaliceDiagnosticVerified": true,
+  "highValueCommonsThresholdFrostRequired": true,
+  "vrfSortitionAuditPanelsRequired": true,
+  "commercialResaleOfCommonsBanned": true,
+  "dignifiedNonViolentDissociationCeilingVerified": true,
+  "internalSecretPoliceAndSnitchChannelsBanned": true,
+  "biometricAndCctvResidentSurveillanceBanned": true,
+  "snitchJacketingUnverifiedAccusationsBlocked": true,
+  "publicShamingPilloryAndSocialCreditBanned": true,
+  "layer7StoredMemberDidAndBallotCount": 0,
+  "singleExternalBankMaxShareBp": 3300,
+  "carapaceFailoverMaxSec": 60,
+  "safeHarborSeparationMaxMs": 500,
+  "securityAlertSunsetMaxSec": 259200,
+  "storageVolumeCm3": 120000,
+  "transportMassMg": 18500000
+}
+```
+
+> **Leitura Determinística Obrigatória Estágio 4 (*Escudo Vivo*):** Antes de ratificar qualquer escalonamento de fronteira, pausa de escopo ou defesa contra cerco da Camada 7, a lousa local exibe: *"Premissa de violência mimética rejeitada; zero milícias armadas, polícia secreta, câmeras biométricas ou caça às bruxas; Falha Antes de Malícia verificada primeiro; piso vital `$R_0$` (`B_baseline = 10.000 bp` no Livro-Contábil) intocado; controles `FROST`/`VRF` ativos; separação de Porto Seguro em `< 500 ms` disponível; failover multi-bancos em `< 60 s` pronto; pôr-do-sol monotônico de 72 horas (`259.200 s`) armado em hardware."*
+
 ---
 
 ## 3. Intenções do Ciclo de Vida Autopoiético do Nó (`NodeGenesisIntent`, `NodeEvolutionIntent`, `NodeDecommissionIntent`)

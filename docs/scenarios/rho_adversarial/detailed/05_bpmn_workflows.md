@@ -66,3 +66,26 @@ sequenceDiagram
     RhoB->>TauOmicronChi: 5. Prove layer7StoredMemberDidAndBallotCount == 0 (NAACP v. Alabama / LGPD shield for Tau, Omicron & Chi)
     RhoB->>ZeroEpsilon: 6. Execute < 60 s CarapaceFailoverIntent across secondary credit unions (singleExternalBankMaxShareBp <= 3300)
 ```
+
+---
+
+## 4. Montage 3 Executable BPMN 2.0 XML Workflow: *Living Shield* Non-Violent Immunity, Anti-Grifter Controls & Anti-Police-State Guardrails (`RhoLivingShieldNonViolentImmunityProcess`)
+
+Compiles `LivingShieldAdversarialImmunityIntent` (`LivingShieldAntiCaptureAndNonViolentImmunityMontageV50`, `LENS-RHO-LIVING-SHIELD`, `/l6/rho/living-shield`) across **Scenario Rho**, **Scenario Psi**, **Scenario Pi**, **Scenario Epsilon**, **Scenario Sigma**, and **Scenario Omicron**—rejecting the mimetic-violence premise while neutralizing grifters, charismatic cliques, provocateur paranoia, and Layer 7 sieges without ever becoming a police state:
+
+```xml
+<bpmn:process id="RhoLivingShieldNonViolentImmunityProcess"
+              xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+              xmlns:col="https://w3id.org/collective/v1/bpmn-ext#"
+              isExecutable="true"
+              col:zeroFloatVerified="true">
+  <bpmn:startEvent id="Start_LivingShieldTrigger" name="Adversarial Anomaly, Grifter Capture, Acute Physical Threat or Layer 7 Siege Triggered (LivingShieldAdversarialImmunityIntent)"/>
+  <bpmn:serviceTask id="Task_EnforceAntiViolenceAndAntiPoliceFloor" name="Rho: Enforce mimeticViolencePremiseRejected == true, lethalCounterViolenceAndMilitiaEscalationBanned == true, internalSecretPoliceAndSnitchChannelsBanned == true &amp; r0SurvivalBaselineSevered == false"/>
+  <bpmn:exclusiveGateway id="Gate_ThreatVector" name="Classify Threat Vector Without Mimetic Escalation"/>
+  <bpmn:serviceTask id="Task_AcuteNonViolentSeparation" name="Omicron, Beta &amp; Psi: Execute &lt; 500 ms Safe-Harbor Separation, De-Concentrated Refuge &amp; Visible Non-Ostensive Witnessing (Zero Militia / Zero Cages)"/>
+  <bpmn:serviceTask id="Task_FaultBeforeMaliceAndBoundaryLadder" name="Rho, Pi, Sigma &amp; Psi: Run Fault-Before-Malice Check, FROST/VRF Anti-Clique Audit, Capability Scope Pause (B_baseline Intact), Unrecorded Peace Hearth or Dignified Non-Violent Dissociation"/>
+  <bpmn:serviceTask id="Task_EpsilonSubpoenaAndBankFailover" name="Rho &amp; Epsilon: Verify layer7StoredMemberDidAndBallotCount == 0, Block Snitch-Jacketing &amp; Execute &lt; 60 s Multi-Bank / Anti-SLAPP Failover (singleExternalBankMaxShareBp &lt;= 3300)"/>
+  <bpmn:serviceTask id="Task_Enforce72hSecuritySunset" name="Rho: Arm Hard 259,200 s (72h) Monotonic Security Sunset &amp; Archive Audit Kit Proof (storageVolumeCm3, transportMassMg)"/>
+  <bpmn:endEvent id="End_LivingShieldResolved" name="Community Immunized Without Violence, Surveillance or Permanent Security Caste"/>
+</bpmn:process>
+```
