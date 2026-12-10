@@ -191,6 +191,39 @@ Coordena anéis de cuidado compartilhado de animais companheiros sencientes (`Le
 > * **Parentesco Senciente & Zero Eutanásia Econômica:** Animais companheiros acolhidos como seres sencientes (`0` tokens no Livro-Contábil) com veterinária comunitária `Qui`, anéis de cuidado `Ômicron` e luto/memoriais *Hearthstone*.
 > * **Anti-Tráfico & Segurança Comunitária:** Zero aquisição/reprodução de silvestres ou exóticos (exóticos pré-existentes acolhidos sem reprodução ou encaminhados a `CETAS`/santuários, proibida soltura); zero peçonhentos/predadores silvestres em moradias; contenção objetiva e consentimento dos vizinhos para cães de alto risco.
 
+### 2.7 `KindredRelationalTransitionAndFriendshipKinshipIntent` (`LENS-OMICRON-KINDRED`, `/l6/omicron/kindred` — `KindredRelationalTransitionsSoloAndFriendshipKinshipMontageV50`)
+Eleva a amizade platônica a parentesco escolhido de primeira classe impedindo o afastamento estrutural (`friendshipAsFirstClassKinshipRecognized: true`), protege a soberania de moradia solo e de pessoas assexuais/arromânticas sem imposto de solteiro (`soloAndAsexualSovereigntyProtected: true`, `coupleCentricPenaltyOrSingleTaxBanned: true`), blinda a tutela socioafetiva de madrinhas/padrinhos contra entrega a genitores biológicos ausentes e apagamento de linhagem (`chosenGuardianshipOverridesEstrangedBiology: true`, `heritageAndLineageErasurePrevented: true`, `STF Tema 622`/`ECA art. 28`), e orquestra separação pacífica sem advogados, coparentalidade em duas casas (`Delta`/`Zeta`/`Ksi`/`Psi`/`Sigma`) e continuidade de pets *Wildkin* preservando sempre a saída `< 500 ms`.
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "omicron": "https://schema.collective.org/v5/omicron/"
+  },
+  "@id": "urn:collective:intent:omicron-kindred:0001",
+  "@type": [
+    "omicron:KindredRelationalTransitionAndFriendshipKinshipIntent",
+    "omicron:KindredRelationalTransitionsSoloAndFriendshipKinshipMontageV50"
+  ],
+  "omicron:friendshipAsFirstClassKinshipRecognized": true,
+  "omicron:soloAndAsexualSovereigntyProtected": true,
+  "omicron:coupleCentricPenaltyOrSingleTaxBanned": true,
+  "omicron:chosenGuardianshipOverridesEstrangedBiology": true,
+  "omicron:heritageAndLineageErasurePrevented": true,
+  "omicron:noFaultDignifiedUncouplingSupported": true,
+  "omicron:blendedAndCoParentingRingSupported": true,
+  "omicron:childWeaponizationOrFinancialLeverageBanned": true,
+  "omicron:communitySideTakingOrMoralGossipBanned": true,
+  "omicron:wildkinSharedPetContinuityBridged": true,
+  "omicron:safeHarborImmediateOverridePreserved": true,
+  "omicron:domesticCareTokenMinting": 0
+}
+```
+
+> **Leitura Determinística Estágio 4 (`PT-BR` — Lente *Laços* `/l6/omicron/kindred`):**
+> * **Amizade-Parentesco, Soberania Solo/Assexual & Tutela Anti-Apagamento:** Amizades profundas detêm estatuto pleno de vizinhança e procuração médica; moradias solo e de pessoas assexuais/arromânticas têm `0` imposto de solteiro ou pressão de co-habitação; madrinhas/padrinhos e guardiões escolhidos (`STF Tema 622` / `ECA art. 28`) prevalecem sobre genitores biológicos ausentes e protegem a memória familiar (*Hearthstone*).
+> * **Separação Digna & Coparentalidade:** Mediação voluntária sem advogados na Lareira de Paz (`Psi`), redivisão de suítes *Kigumi* (`Ksi`/`Zeta`), coparentalidade vizinha (`Delta` + voz *Desbravador*), guarda amorosa de pets (*Bichos & Vizinhos*), zero fofoca comunitária e saída unilateral `< 500 ms` sempre intacta (`0` tokens no Livro-Contábil).
+
 ---
 
 ## 3. Cascata Determinística de 3 Níveis do Solver da Camada 4 (`SCN-OMICRON-KIN`)

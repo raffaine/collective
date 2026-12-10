@@ -262,4 +262,84 @@ omicron:WildkinMoreThanHumanCommonsShape a sh:NodeShape ;
         sh:datatype xsd:long ;
         sh:minCount 1 ; sh:maxCount 1 ;
     ] .
+
+omicron:KindredRelationalTransitionsAndChosenKinShape a sh:NodeShape ;
+    sh:targetClass omicron:KindredRelationalTransitionAndFriendshipKinshipIntent ;
+    sh:closed true ;
+    sh:ignoredProperties ( <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ) ;
+    sh:property [
+        sh:path omicron:friendshipAsFirstClassKinshipRecognized ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:message "Amizades platonicas DEVEM deter pleno estatuto de parentesco escolhido (proximidade residencial, procuracoes e ancoragem contra afastamento)."
+    ] ;
+    sh:property [
+        sh:path omicron:soloAndAsexualSovereigntyProtected ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path omicron:coupleCentricPenaltyOrSingleTaxBanned ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path omicron:chosenGuardianshipOverridesEstrangedBiology ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:message "Madrinhas, padrinhos e guardioes escolhidos DEVEM prevalecer sobre entrega automatica estatal a genitores ausentes ou parentes inseguros (STF Tema 622 / ECA art. 28)."
+    ] ;
+    sh:property [
+        sh:path omicron:heritageAndLineageErasurePrevented ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path omicron:noFaultDignifiedUncouplingSupported ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path omicron:blendedAndCoParentingRingSupported ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path omicron:childWeaponizationOrFinancialLeverageBanned ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path omicron:communitySideTakingOrMoralGossipBanned ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path omicron:wildkinSharedPetContinuityBridged ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path omicron:safeHarborImmediateOverridePreserved ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:message "A saida unilateral instantanea < 500 ms (SafeHarborSeveranceIntent) DEVE permanecer sempre desbloqueada diante de qualquer coacao."
+    ] ;
+    sh:property [
+        sh:path omicron:domesticCareTokenMinting ;
+        sh:hasValue 0 ;
+        sh:datatype xsd:long ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] .
 ```

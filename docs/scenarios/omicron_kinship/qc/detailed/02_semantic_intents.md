@@ -191,6 +191,39 @@ Coordonne les anneaux de garde partagée des animaux doués de sensibilité (`ar
 > * **Êtres sensibles & zéro euthanasie économique :** Compagnons reconnus sous `art. 898.1 C.c.Q.` (`0` jeton dans le Grand Livre Thermodynamique) avec clinique vétérinaire `Chi`, garde partagée `Omicron` et mémoires *Pierre de Foyer*.
 > * **Anti-braconnage & sécurité de voisinage :** Zéro acquisition/reproduction d'animaux sauvages exotiques (exotiques hérités soignés sans reproduction ou confiés à un sanctuaire accrédité, zéro relâchement sauvage) ; zéro animal venimeux/prédateur en logement ; balises objectives et consentement des voisins pour compagnons à risque.
 
+### 2.7 `KindredRelationalTransitionAndFriendshipKinshipIntent` (`LENS-OMICRON-KINDRED`, `/l6/omicron/kindred` — `KindredRelationalTransitionsSoloAndFriendshipKinshipMontageV50`)
+Élève l'amitié platonique au statut de parenté de première classe contre la dérive (`friendshipAsFirstClassKinshipRecognized: true`), protège la souveraineté résidentielle solo et asexuelle/aromantique sans taxe de célibat (`soloAndAsexualSovereigntyProtected: true`, `coupleCentricPenaltyOrSingleTaxBanned: true`), ancre la tutelle dative choisie (`art. 200 C.c.Q.`) pour marraines, parrains et amis contre la remise à un parent biologique absent et l'effacement familial (`chosenGuardianshipOverridesEstrangedBiology: true`, `heritageAndLineageErasurePrevented: true`), et orchestre séparation sans avocats, coparentalité recomposée (`Delta`/`Zêta`/`Xi`/`Psi`/`Sigma`) et continuité *Faune & Foyer*, avec bascule `< 500 ms` toujours accessible.
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "omicron": "https://schema.collective.org/v5/omicron/"
+  },
+  "@id": "urn:collective:intent:omicron-kindred:0001",
+  "@type": [
+    "omicron:KindredRelationalTransitionAndFriendshipKinshipIntent",
+    "omicron:KindredRelationalTransitionsSoloAndFriendshipKinshipMontageV50"
+  ],
+  "omicron:friendshipAsFirstClassKinshipRecognized": true,
+  "omicron:soloAndAsexualSovereigntyProtected": true,
+  "omicron:coupleCentricPenaltyOrSingleTaxBanned": true,
+  "omicron:chosenGuardianshipOverridesEstrangedBiology": true,
+  "omicron:heritageAndLineageErasurePrevented": true,
+  "omicron:noFaultDignifiedUncouplingSupported": true,
+  "omicron:blendedAndCoParentingRingSupported": true,
+  "omicron:childWeaponizationOrFinancialLeverageBanned": true,
+  "omicron:communitySideTakingOrMoralGossipBanned": true,
+  "omicron:wildkinSharedPetContinuityBridged": true,
+  "omicron:safeHarborImmediateOverridePreserved": true,
+  "omicron:domesticCareTokenMinting": 0
+}
+```
+
+> **Lecture déterministe Stade 4 (`FR-CA` — Lentille *Liens* `/l6/omicron/kindred`) :**
+> * **Amitié-parenté, souveraineté solo/asexuelle & tutelle anti-effacement :** Les amitiés platoniques disposent de droits complets de proximité résidentielle et de mandats médicaux (`art. 2166 C.c.Q.`) ; les logements solo et asexuels/aromantiques n'ont `0` taxe de célibat ni pression de colocation ; marraines, parrains et tuteurs choisis (`art. 200 C.c.Q.`) priment sur une biologie absente et préservent la mémoire familiale (*Pierre de Foyer*).
+> * **Séparation digne & coparentalité :** Médiation volontaire sans avocats au Foyer de Paix (`Psi`), reconfiguration *Kigumi* (`Xi`/`Zêta`), coparentalité de voisinage (`Delta` + voix *Éclaireur*), continuité des compagnons (*Faune & Foyer*), zéro commérage et sortie unilatérale `< 500 ms` préservée (`0` jeton au Grand Livre).
+
 ---
 
 ## 3. Cascade déterministe du solveur Couche 4 en 3 niveaux (`SCN-OMICRON-KIN`)

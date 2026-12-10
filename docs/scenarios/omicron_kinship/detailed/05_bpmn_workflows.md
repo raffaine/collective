@@ -118,3 +118,28 @@ flowchart TD
   </bpmn:process>
 </bpmn:definitions>
 ```
+
+---
+
+## 5. ***Kindred*** — Friendship Kinship, Solo/Asexual Sovereignty, Anti-Erasure Guardianship & Relational Transitions (`OmicronKindredRelationalTransitionsAndChosenKinProcess`)
+
+```xml
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:col="https://schema.collective.org/v5/" id="Defs_OmicronKindred" targetNamespace="https://schema.collective.org/v5/omicron/kindred">
+  <bpmn:process id="OmicronKindredRelationalTransitionsAndChosenKinProcess" name="Kindred Friendship Kinship, Solo/Asexual Sovereignty, Anti-Erasure Guardianship &amp; Dignified Uncoupling" isExecutable="true" col:zeroFloatVerified="true">
+    <bpmn:startEvent id="Start_Kindred" name="KindredRelationalTransitionAndFriendshipKinshipIntent Signed (LENS-OMICRON-KINDRED)"/>
+    <bpmn:exclusiveGateway id="Gw_CoercionOrDangerCheck" name="Any Coercion, Fear, or Domestic Safety Threat Present?"/>
+    <bpmn:serviceTask id="Task_ImmediateSafeHarborOverride" name="Bypass Mediation Immediately: Execute &lt; 500 ms Unilateral SafeHarborSeveranceIntent (safeHarborImmediateOverridePreserved==true)"/>
+    <bpmn:serviceTask id="Task_AnchorFriendshipSoloAndGuardianship" name="Enforce friendshipAsFirstClassKinshipRecognized==true, soloAndAsexualSovereigntyProtected==true &amp; chosenGuardianshipOverridesEstrangedBiology==true (Ricardian Armor &amp; Hearthstone Heritage Custody)"/>
+    <bpmn:serviceTask id="Task_OrchestrateUncouplingHousingAndCoParenting" name="Coordinate Voluntary Psi Peace Hearth, Zeta/Xi Kigumi Suite Splits (Zero Single Tax), Delta Co-Parenting &amp; Wildkin Shared Pet Continuity (Zero Side-Taking)"/>
+    <bpmn:serviceTask id="Task_ActivateSigmaTransitionCare" name="Activate Non-Intrusive Sigma Transition Decompression &amp; Anti-Isolation Support Ring (0 BCC)"/>
+    <bpmn:endEvent id="End_KindredActive" name="First-Class Friendship, Solo Sovereignty, Anti-Erasure Guardianship &amp; Dignified Transitions Active"/>
+    <bpmn:sequenceFlow id="Flow_KD_1" sourceRef="Start_Kindred" targetRef="Gw_CoercionOrDangerCheck"/>
+    <bpmn:sequenceFlow id="Flow_KD_2a" sourceRef="Gw_CoercionOrDangerCheck" targetRef="Task_ImmediateSafeHarborOverride"/>
+    <bpmn:sequenceFlow id="Flow_KD_2b" sourceRef="Gw_CoercionOrDangerCheck" targetRef="Task_AnchorFriendshipSoloAndGuardianship"/>
+    <bpmn:sequenceFlow id="Flow_KD_3" sourceRef="Task_AnchorFriendshipSoloAndGuardianship" targetRef="Task_OrchestrateUncouplingHousingAndCoParenting"/>
+    <bpmn:sequenceFlow id="Flow_KD_4" sourceRef="Task_OrchestrateUncouplingHousingAndCoParenting" targetRef="Task_ActivateSigmaTransitionCare"/>
+    <bpmn:sequenceFlow id="Flow_KD_5" sourceRef="Task_ActivateSigmaTransitionCare" targetRef="End_KindredActive"/>
+    <bpmn:sequenceFlow id="Flow_KD_6" sourceRef="Task_ImmediateSafeHarborOverride" targetRef="End_KindredActive"/>
+  </bpmn:process>
+</bpmn:definitions>
+```

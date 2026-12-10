@@ -191,6 +191,39 @@ Coordinates sentient non-human companion backup care rings, debt-free `Scenario 
 > * **Sentient Kin & Zero Economic Euthanasia:** Companion animals held as sentient kin (`0` care tokens) with `Scenario Chi` debt-free community vet care, backup `Omicron` care rings, and *Hearthstone* memorials.
 > * **Anti-Poaching & Community Safety:** Zero acquisition/breeding of wild exotic pets (pre-existing legacy exotics grandfathered non-breeding or transferred to accredited sanctuaries with zero wild release); zero venomous/apex wild predators in residences; objective non-cruel containment & neighbor safety consent for high-risk companion animals.
 
+### 2.7 `KindredRelationalTransitionAndFriendshipKinshipIntent` (`LENS-OMICRON-KINDRED`, `/l6/omicron/kindred` — `KindredRelationalTransitionsSoloAndFriendshipKinshipMontageV50`)
+Elevates platonic friendship to legally armored first-class kinship preventing structural drift (`friendshipAsFirstClassKinshipRecognized: true`), protects solo and asexual/aromantic `$R_0$` dwelling sovereignty with zero single tax (`soloAndAsexualSovereigntyProtected: true`, `coupleCentricPenaltyOrSingleTaxBanned: true`), anchors godparent/chosen guardianship to override estranged biological defaults and prevent family heritage erasure (`chosenGuardianshipOverridesEstrangedBiology: true`, `heritageAndLineageErasurePrevented: true`), and orchestrates lawyer-free uncoupling, blended co-parenting (`Delta`/`Zeta`/`Xi`/`Psi`/`Sigma`), and *Wildkin* pet continuity while keeping `< 500 ms` `SafeHarborSeveranceIntent` override always unblocked.
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "omicron": "https://schema.collective.org/v5/omicron/"
+  },
+  "@id": "urn:collective:intent:omicron-kindred:0001",
+  "@type": [
+    "omicron:KindredRelationalTransitionAndFriendshipKinshipIntent",
+    "omicron:KindredRelationalTransitionsSoloAndFriendshipKinshipMontageV50"
+  ],
+  "omicron:friendshipAsFirstClassKinshipRecognized": true,
+  "omicron:soloAndAsexualSovereigntyProtected": true,
+  "omicron:coupleCentricPenaltyOrSingleTaxBanned": true,
+  "omicron:chosenGuardianshipOverridesEstrangedBiology": true,
+  "omicron:heritageAndLineageErasurePrevented": true,
+  "omicron:noFaultDignifiedUncouplingSupported": true,
+  "omicron:blendedAndCoParentingRingSupported": true,
+  "omicron:childWeaponizationOrFinancialLeverageBanned": true,
+  "omicron:communitySideTakingOrMoralGossipBanned": true,
+  "omicron:wildkinSharedPetContinuityBridged": true,
+  "omicron:safeHarborImmediateOverridePreserved": true,
+  "omicron:domesticCareTokenMinting": 0
+}
+```
+
+> **Stage 4 Deterministic Read-Back (`EN-US` — *Kindred* Lens `/l6/omicron/kindred`):**
+> * **Friendship Kinship, Solo/Asexual Sovereignty & Anti-Erasure Guardianship:** Platonic friendships carry full housing-proximity & medical-proxy kinship standing; solo and asexual/aromantic `$R_0$` sanctuaries incur `0` single tax or co-living pressure; designated godparents/chosen guardians override estranged biological defaults and safeguard family lineage/oral history (`Hearthstone`).
+> * **Dignified Uncoupling & Co-Parenting:** Lawyer-free voluntary `Psi` *Peace Hearth* uncoupling, weekend `Xi`/`Zeta` suite re-splits, same-block `Delta` co-parenting with *Wayfinder* youth voice, *Wildkin* pet continuity, zero neighborhood side-taking, and instant `< 500 ms` Safe-Harbor override if coercion ever arises (`0` care tokens).
+
 ---
 
 ## 3. Deterministic 3-Tier Layer 4 Solver Cascade (`SCN-OMICRON-KIN`)

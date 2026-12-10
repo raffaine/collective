@@ -118,3 +118,28 @@ flowchart TD
   </bpmn:process>
 </bpmn:definitions>
 ```
+
+---
+
+## 5. ***Liens*** (*Kindred*) — Amitié-parenté, souveraineté solo/asexuelle, tutelle anti-effacement & transitions dignes (`OmicronKindredRelationalTransitionsAndChosenKinProcess`)
+
+```xml
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:col="https://schema.collective.org/v5/" id="Defs_OmicronKindred" targetNamespace="https://schema.collective.org/v5/omicron/kindred">
+  <bpmn:process id="OmicronKindredRelationalTransitionsAndChosenKinProcess" name="Liens (Kindred) : Amitié-parenté, souveraineté solo/asexuelle, tutelle dative &amp; séparation digne" isExecutable="true" col:zeroFloatVerified="true">
+    <bpmn:startEvent id="Start_Kindred" name="KindredRelationalTransitionAndFriendshipKinshipIntent signé (LENS-OMICRON-KINDRED)"/>
+    <bpmn:exclusiveGateway id="Gw_CoercionOrDangerCheck" name="Présence de coercition, peur ou menace à la sécurité domestique ?"/>
+    <bpmn:serviceTask id="Task_ImmediateSafeHarborOverride" name="Court-circuiter toute médiation : exécuter SafeHarborSeveranceIntent unilatéral en &lt; 500 ms (safeHarborImmediateOverridePreserved==true)"/>
+    <bpmn:serviceTask id="Task_AnchorFriendshipSoloAndGuardianship" name="Imposer friendshipAsFirstClassKinshipRecognized==true, soloAndAsexualSovereigntyProtected==true &amp; chosenGuardianshipOverridesEstrangedBiology==true (art. 200 C.c.Q. &amp; garde mémorielle Pierre de Foyer)"/>
+    <bpmn:serviceTask id="Task_OrchestrateUncouplingHousingAndCoParenting" name="Coordonner Foyer de Paix volontaire Psi, cloisons Kigumi Zêta/Xi (zéro taxe célibat), coparentalité Delta &amp; continuité Faune &amp; Foyer (zéro commérage)"/>
+    <bpmn:serviceTask id="Task_ActivateSigmaTransitionCare" name="Activer congé de décompression Sigma &amp; soutien non intrusif anti-isolement (0 BCC au Grand Livre)"/>
+    <bpmn:endEvent id="End_KindredActive" name="Amitié-parenté, souveraineté solo/asexuelle, tutelle anti-effacement &amp; transitions dignes actives"/>
+    <bpmn:sequenceFlow id="Flow_KD_1" sourceRef="Start_Kindred" targetRef="Gw_CoercionOrDangerCheck"/>
+    <bpmn:sequenceFlow id="Flow_KD_2a" sourceRef="Gw_CoercionOrDangerCheck" targetRef="Task_ImmediateSafeHarborOverride"/>
+    <bpmn:sequenceFlow id="Flow_KD_2b" sourceRef="Gw_CoercionOrDangerCheck" targetRef="Task_AnchorFriendshipSoloAndGuardianship"/>
+    <bpmn:sequenceFlow id="Flow_KD_3" sourceRef="Task_AnchorFriendshipSoloAndGuardianship" targetRef="Task_OrchestrateUncouplingHousingAndCoParenting"/>
+    <bpmn:sequenceFlow id="Flow_KD_4" sourceRef="Task_OrchestrateUncouplingHousingAndCoParenting" targetRef="Task_ActivateSigmaTransitionCare"/>
+    <bpmn:sequenceFlow id="Flow_KD_5" sourceRef="Task_ActivateSigmaTransitionCare" targetRef="End_KindredActive"/>
+    <bpmn:sequenceFlow id="Flow_KD_6" sourceRef="Task_ImmediateSafeHarborOverride" targetRef="End_KindredActive"/>
+  </bpmn:process>
+</bpmn:definitions>
+```
