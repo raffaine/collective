@@ -154,3 +154,28 @@ flowchart TD
   </bpmn:process>
 </bpmn:definitions>
 ```
+
+---
+
+## 6. ***Steady Light*** — Disability, Neurodivergence, Anti-Abandonment Presence &amp; Non-Carceral Peer-Respite (`ChiSteadyLightDisabilityAndPeerRespiteProcess`)
+
+```xml
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:col="https://w3id.org/collective/v1/" id="Defs_ChiSteadyLight" targetNamespace="https://w3id.org/collective/v1/chi/steady-light">
+  <bpmn:process id="ChiSteadyLightDisabilityAndPeerRespiteProcess" name="Steady Light: Disability Co-Design, Anti-Abandonment Check-In &amp; Non-Carceral Peer-Respite" isExecutable="true" col:zeroFloatVerified="true">
+    <bpmn:startEvent id="Start_SteadyLight" name="SteadyLightDisabilityAndPeerRespiteIntent Authored or Opt-In Check-In Window Elapsed (LENS-CHI-STEADY-LIGHT)"/>
+    <bpmn:serviceTask id="Task_LockB1AndDivergentDignity" name="Enforce disabilityOutputPenaltyBanned==true, divergentLifeExperienceDiscardingBanned==true &amp; domesticCareTokenMinting==0"/>
+    <bpmn:serviceTask id="Task_VerifySensoryAndAssistiveCoDesign" name="Verify Pure-DC Zero-Flicker Commons (pwmLightingFlickerHz==0, &lt;= 300 cB) &amp; Dispatch Co-Designed Alpha/Nu Assistive Gear"/>
+    <bpmn:exclusiveGateway id="Gw_CrisisOrAbandonmentSignal" name="Acute Psychic Distress or Silent-Anchor Human Check-In Triggered?"/>
+    <bpmn:serviceTask id="Task_NonCarceralPeerRespiteAndKinVisit" name="Honor R0 Psychiatric Advance Directive on Pocket Drive: Dispatch Chosen Omicron Kin or Open Unlocked Zeta/Chi Peer-Respite Suite (carceralPoliceDispatchBanned==true, forcedInstitutionalizationBanned==true)"/>
+    <bpmn:serviceTask id="Task_BridgeSigmaAndHearthstoneContinuity" name="Bind Sigma Fluctuating-Capacity Pacing &amp; Phi Hearthstone Dignified Continuity (Zero Undignified Abandonment)"/>
+    <bpmn:endEvent id="End_SteadyLightHeld" name="Person Held in Dignified, Self-Directed Community Belonging"/>
+    <bpmn:sequenceFlow id="Flow_SL_1" sourceRef="Start_SteadyLight" targetRef="Task_LockB1AndDivergentDignity"/>
+    <bpmn:sequenceFlow id="Flow_SL_2" sourceRef="Task_LockB1AndDivergentDignity" targetRef="Task_VerifySensoryAndAssistiveCoDesign"/>
+    <bpmn:sequenceFlow id="Flow_SL_3" sourceRef="Task_VerifySensoryAndAssistiveCoDesign" targetRef="Gw_CrisisOrAbandonmentSignal"/>
+    <bpmn:sequenceFlow id="Flow_SL_4a" sourceRef="Gw_CrisisOrAbandonmentSignal" targetRef="Task_NonCarceralPeerRespiteAndKinVisit"/>
+    <bpmn:sequenceFlow id="Flow_SL_4b" sourceRef="Task_NonCarceralPeerRespiteAndKinVisit" targetRef="Task_BridgeSigmaAndHearthstoneContinuity"/>
+    <bpmn:sequenceFlow id="Flow_SL_5" sourceRef="Gw_CrisisOrAbandonmentSignal" targetRef="Task_BridgeSigmaAndHearthstoneContinuity"/>
+    <bpmn:sequenceFlow id="Flow_SL_6" sourceRef="Task_BridgeSigmaAndHearthstoneContinuity" targetRef="End_SteadyLightHeld"/>
+  </bpmn:process>
+</bpmn:definitions>
+```

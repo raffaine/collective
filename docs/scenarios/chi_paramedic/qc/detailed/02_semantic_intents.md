@@ -308,6 +308,48 @@
 
 ---
 
+## 3.5 Montage 4 : ***Lumière Douce*** (*Steady Light*) — Handicap, neurodivergence, maladies chroniques & répit pair non carcéral (`DisabilityNeurodivergenceAndPeerRespiteSanctuaryMontageV50`, `LENS-CHI-STEADY-LIGHT`)
+
+Brise la spirale de destruction mentale, le rejet des vies divergentes comme « non conformes » et l'abandon indigne de la Couche 7 par la dignité inconditionnelle `B = 1` (`disabilityOutputPenaltyBanned: true`), les ancres humaines volontaires anti-abandon (`optInSteadyLightCheckInIntervalS: 172800` / 48 h), la coconception d'aides techniques et vêtements adaptés (`Alpha`/`Nu`), les communs sensoriels en CC pur sans scintillement (`pwmLightingFlickerHz: 0`, `<= 300 cB`) et les suites de répit pair déverrouillées (`Zeta`/`Chi`, en cohérence avec la `Charte québécoise art. 10`, le `RRASMQ` et le `Mandat de protection art. 2166 C.c.Q.`) régies par Directives psychiatriques anticipées en `$R_0$` (`clinicCustodyOfPersonalMedicalDataForbidden: true`).
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "col": "https://w3id.org/collective/v1/"
+  },
+  "@id": "urn:collective:montage:chi-steady-light-peer-respite:0001",
+  "@type": [
+    "col:SteadyLightDisabilityAndPeerRespiteIntent",
+    "col:DisabilityNeurodivergenceAndPeerRespiteSanctuaryMontageV50"
+  ],
+  "col:divergentLifeExperienceDiscardingBanned": true,
+  "col:socialAbandonmentAndLonelyDisappearancePrevented": true,
+  "col:disabilityOutputPenaltyBanned": true,
+  "col:fluctuatingCapacityAutoAccommodationVerified": true,
+  "col:nothingAboutUsWithoutUsGovernanceVerified": true,
+  "col:assistiveHardwareAndAdaptiveGarmentCoDesignEnabled": true,
+  "col:sensorySafeFlickerFreeCommonsVerified": true,
+  "col:pwmLightingFlickerHz": 0,
+  "col:sensoryDecompressionAcousticCeilingCb": 280,
+  "col:unlockedPeerRespiteSuiteAvailable": true,
+  "col:carceralPoliceDispatchBanned": true,
+  "col:forcedInstitutionalizationBanned": true,
+  "col:r0PsychiatricAdvanceDirectiveHonored": true,
+  "col:clinicCustodyOfPersonalMedicalDataForbidden": true,
+  "col:optInSteadyLightCheckInIntervalS": 172800,
+  "col:hearthstoneDignifiedContinuityBridged": true,
+  "col:domesticCareTokenMinting": 0
+}
+```
+
+> **Lecture déterministe Stade 4 (`FR-CA` — Lentille *Lumière Douce* `/l6/chi/steady-light`) :**
+> * **Dignité divergente & zéro abandon :** Les expériences de vie divergentes ne sont jamais écartées (`divergentLifeExperienceDiscardingBanned == true`) ; l'ancre humaine volontaire (`48 h` / `172 800 s`) mobilise des proches choisis `Omicron` — jamais la police — afin que nul ne disparaisse dans un effondrement solitaire.
+> * **Capacité fluctuante & communs sensoriels :** Zéro pénalité civique ou alimentaire lors de poussées chroniques (`B = 1`, `0` jeton de soin dans le Grand Livre Thermodynamique) ; éclairage CC pur sans scintillement (`0 Hz` PWM), alcôve acoustique `280 cB` (`<= 300 cB`) et aides techniques `Alpha`/`Nu` coconçues à marge nulle.
+> * **Répit pair non carcéral & garde `$R_0$` :** Suite déverrouillée `Zeta`/`Chi` guidée par votre Directive psychiatrique anticipée sur lecteur de poche `$R_0$` (`clinicCustodyOfPersonalMedicalDataForbidden == true`, `forcedInstitutionalizationBanned == true`, pont *Pierre de Foyer*).
+
+---
+
 ## 4. Intentions de cycle de vie autopoïétique du nœud et de l'ontologie (`v3.3`)
 
 ```json

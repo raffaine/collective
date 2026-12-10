@@ -307,6 +307,48 @@
 
 ---
 
+## 3.5 Montage 4: ***Steady Light*** — Disability, Neurodivergence, Chronic Illness & Non-Carceral Peer-Respite Sanctuary (`DisabilityNeurodivergenceAndPeerRespiteSanctuaryMontageV50`, `LENS-CHI-STEADY-LIGHT`)
+
+Replaces Layer 7's spiral of mental destruction, discarding of divergent lives as "non-fitting," and lonely abandonment with unconditional `B = 1` dignity (`disabilityOutputPenaltyBanned: true`), opt-in human anti-abandonment check-in anchors (`optInSteadyLightCheckInIntervalS: 172800` / 48 h), co-designed `Alpha`/`Nu` assistive hardware and sensory-friendly garments, pure-DC flicker-free sensory commons (`pwmLightingFlickerHz: 0`, `<= 300 cB`), and unlocked non-carceral `Zeta`/`Chi` peer-respite suites governed by `$R_0$` Psychiatric Advance Directives on the person's pocket drive (`clinicCustodyOfPersonalMedicalDataForbidden: true`).
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "col": "https://w3id.org/collective/v1/"
+  },
+  "@id": "urn:collective:montage:chi-steady-light-peer-respite:0001",
+  "@type": [
+    "col:SteadyLightDisabilityAndPeerRespiteIntent",
+    "col:DisabilityNeurodivergenceAndPeerRespiteSanctuaryMontageV50"
+  ],
+  "col:divergentLifeExperienceDiscardingBanned": true,
+  "col:socialAbandonmentAndLonelyDisappearancePrevented": true,
+  "col:disabilityOutputPenaltyBanned": true,
+  "col:fluctuatingCapacityAutoAccommodationVerified": true,
+  "col:nothingAboutUsWithoutUsGovernanceVerified": true,
+  "col:assistiveHardwareAndAdaptiveGarmentCoDesignEnabled": true,
+  "col:sensorySafeFlickerFreeCommonsVerified": true,
+  "col:pwmLightingFlickerHz": 0,
+  "col:sensoryDecompressionAcousticCeilingCb": 280,
+  "col:unlockedPeerRespiteSuiteAvailable": true,
+  "col:carceralPoliceDispatchBanned": true,
+  "col:forcedInstitutionalizationBanned": true,
+  "col:r0PsychiatricAdvanceDirectiveHonored": true,
+  "col:clinicCustodyOfPersonalMedicalDataForbidden": true,
+  "col:optInSteadyLightCheckInIntervalS": 172800,
+  "col:hearthstoneDignifiedContinuityBridged": true,
+  "col:domesticCareTokenMinting": 0
+}
+```
+
+> **Stage 4 Deterministic Read-Back (`EN-US` — *Steady Light* Lens `/l6/chi/steady-light`):**
+> * **Divergent Dignity & Zero Abandonment:** Divergent life experience is honored as commons wisdom (`divergentLifeExperienceDiscardingBanned == true`); opt-in human check-in anchor (`48 h` / `172,800 s`) dispatches chosen `Omicron` kin—never police—so nobody disappears into lonely collapse.
+> * **Fluctuating Capacity & Sensory Commons:** Zero civic or survival penalty during chronic flares (`B = 1`, `0` care tokens); pure-DC zero-flicker lighting (`0 Hz` PWM), `280 cB` (`<= 300 cB`) acoustic decompression pod, and co-designed `Alpha`/`Nu` assistive gear at zero markup.
+> * **Non-Carceral Peer-Respite & `$R_0$` Custody:** Unlocked `Zeta`/`Chi` respite suite governed by your `$R_0$` Psychiatric Advance Directive (`clinicCustodyOfPersonalMedicalDataForbidden == true`, `forcedInstitutionalizationBanned == true`, bridged to *Hearthstone*).
+
+---
+
 ## 4. Autopoietic Node & Ontological Lifecycle Intents (`v3.3`)
 
 ```json

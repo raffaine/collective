@@ -341,6 +341,118 @@ col:SubstanceUseHarmReductionAndSanctuaryIntentShape a sh:NodeShape ;
         sh:minInclusive 1 ;
         sh:minCount 1 ; sh:maxCount 1
     ] .
+
+col:SteadyLightDisabilityAndPeerRespiteShape a sh:NodeShape ;
+    sh:targetClass col:SteadyLightDisabilityAndPeerRespiteIntent ;
+    sh:closed true ;
+    sh:ignoredProperties ( <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ) ;
+    sh:property [
+        sh:path col:divergentLifeExperienceDiscardingBanned ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:message "Experiencias de vida divergentes JAMAIS podem ser descartadas como inadequadas; guardioes com deficiencia e neurodivergentes codesenham o comum."
+    ] ;
+    sh:property [
+        sh:path col:socialAbandonmentAndLonelyDisappearancePrevented ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:message "Ancoras voluntarias de presenca Luz Serena impedem abandono social silencioso e colapso solitario sem verificacoes policiais."
+    ] ;
+    sh:property [
+        sh:path col:disabilityOutputPenaltyBanned ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:fluctuatingCapacityAutoAccommodationVerified ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:nothingAboutUsWithoutUsGovernanceVerified ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:assistiveHardwareAndAdaptiveGarmentCoDesignEnabled ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:sensorySafeFlickerFreeCommonsVerified ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:pwmLightingFlickerHz ;
+        sh:hasValue 0 ;
+        sh:datatype xsd:long ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:message "A iluminacao dos comuns sensorialmente seguros DEVE ser CC pura sem cintilacao (pwmLightingFlickerHz == 0)."
+    ] ;
+    sh:property [
+        sh:path col:sensoryDecompressionAcousticCeilingCb ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 150 ;
+        sh:maxInclusive 300 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:unlockedPeerRespiteSuiteAvailable ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:carceralPoliceDispatchBanned ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:forcedInstitutionalizationBanned ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:r0PsychiatricAdvanceDirectiveHonored ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:clinicCustodyOfPersonalMedicalDataForbidden ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:optInSteadyLightCheckInIntervalS ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 86400 ;
+        sh:maxInclusive 259200 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:hearthstoneDignifiedContinuityBridged ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:domesticCareTokenMinting ;
+        sh:hasValue 0 ;
+        sh:datatype xsd:long ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] .
 ```
 
 ---

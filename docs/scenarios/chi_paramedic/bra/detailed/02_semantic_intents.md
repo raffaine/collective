@@ -307,6 +307,48 @@
 
 ---
 
+## 3.5 Montagem 4: ***Luz Serena*** (*Steady Light*) — Deficiência, Neurodivergência, Doenças Crônicas & Santuário Antimanicomial (`DisabilityNeurodivergenceAndPeerRespiteSanctuaryMontageV50`, `LENS-CHI-STEADY-LIGHT`)
+
+Rompe a espiral de destruição mental, descarte de vidas divergentes e abandono indigno da Camada 7 por meio de dignidade incondicional `B = 1` (`disabilityOutputPenaltyBanned: true`), âncoras humanas voluntárias anti-abandono (`optInSteadyLightCheckInIntervalS: 172800` / 48 h), tecnologia assistiva e roupas adaptativas codesenhadas (`Alfa`/`Ni`), comuns sensoriais em CC pura sem cintilação (`pwmLightingFlickerHz: 0`, `<= 300 cB`) e suítes destrancadas de acolhimento entre pares (`Zeta`/`Qui`, em coerência com `Lei 10.216/2001` e `LBI 13.146/2015`) guiadas por Diretivas Psiquiátricas Antecipadas em `$R_0$` (`clinicCustodyOfPersonalMedicalDataForbidden: true`).
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "col": "https://w3id.org/collective/v1/"
+  },
+  "@id": "urn:collective:montage:chi-steady-light-peer-respite:0001",
+  "@type": [
+    "col:SteadyLightDisabilityAndPeerRespiteIntent",
+    "col:DisabilityNeurodivergenceAndPeerRespiteSanctuaryMontageV50"
+  ],
+  "col:divergentLifeExperienceDiscardingBanned": true,
+  "col:socialAbandonmentAndLonelyDisappearancePrevented": true,
+  "col:disabilityOutputPenaltyBanned": true,
+  "col:fluctuatingCapacityAutoAccommodationVerified": true,
+  "col:nothingAboutUsWithoutUsGovernanceVerified": true,
+  "col:assistiveHardwareAndAdaptiveGarmentCoDesignEnabled": true,
+  "col:sensorySafeFlickerFreeCommonsVerified": true,
+  "col:pwmLightingFlickerHz": 0,
+  "col:sensoryDecompressionAcousticCeilingCb": 280,
+  "col:unlockedPeerRespiteSuiteAvailable": true,
+  "col:carceralPoliceDispatchBanned": true,
+  "col:forcedInstitutionalizationBanned": true,
+  "col:r0PsychiatricAdvanceDirectiveHonored": true,
+  "col:clinicCustodyOfPersonalMedicalDataForbidden": true,
+  "col:optInSteadyLightCheckInIntervalS": 172800,
+  "col:hearthstoneDignifiedContinuityBridged": true,
+  "col:domesticCareTokenMinting": 0
+}
+```
+
+> **Leitura Determinística Estágio 4 (`PT-BR` — Lente *Luz Serena* `/l6/chi/steady-light`):**
+> * **Dignidade Divergente & Zero Abandono:** Experiências de vida divergentes jamais são descartadas (`divergentLifeExperienceDiscardingBanned == true`); âncora voluntária de presença (`48 h` / `172.800 s`) mobiliza parentes escolhidos `Ômicron`—jamais polícia—para que ninguém desapareça em colapso solitário.
+> * **Capacidade Flutuante & Comuns Sensoriais:** Zero penalidade cívica ou alimentar em crises crônicas (`B = 1`, `0` tokens de cuidado no Livro-Contábil); iluminação CC pura sem cintilação (`0 Hz` PWM), recanto acústico `280 cB` (`<= 300 cB`) e equipamentos assistivos `Alfa`/`Ni` codesenhados a margem zero.
+> * **Acolhimento Antimanicomial & Custódia `$R_0$`:** Suíte destrancada `Zeta`/`Qui` guiada por sua Diretiva Psiquiátrica Antecipada no drive `$R_0$` (`clinicCustodyOfPersonalMedicalDataForbidden == true`, `forcedInstitutionalizationBanned == true`, ponte com *Hearthstone*).
+
+---
+
 ## 4. Intenções Autopoéticas do Ciclo de Vida do Nó e da Ontologia (`v3.3`)
 
 ```json
