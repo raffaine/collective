@@ -227,6 +227,90 @@ col:SocraticKnowledgeExplorationShape
         sh:hasValue true ;
         sh:minCount 1 ; sh:maxCount 1 ;
     ] .
+
+col:ThreeTierPaperLifecycleAndDisposalShape
+    a sh:NodeShape ;
+    sh:targetClass col:ThreeTierPaperLifecycleAndDisposalIntent ;
+    sh:closed true ;
+    sh:ignoredProperties ( <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ) ;
+    sh:property [
+        sh:path col:paperLifespanTier ;
+        sh:datatype xsd:string ;
+        sh:in (
+            "TIER_1_EPHEMERAL_DREAMING_PAPER"
+            "TIER_2_MORTAL_LIVING_BOOKS_AND_JOURNALS"
+            "TIER_3_ARCHIVAL_300YR_RAG_PAPER"
+        ) ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:targetLifespanYearsMax ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:chlorineBleachMassMg ;
+        sh:datatype xsd:long ;
+        sh:hasValue 0 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:plasticLaminationMassMg ;
+        sh:datatype xsd:long ;
+        sh:hasValue 0 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:heavyMetalInkMassMg ;
+        sh:datatype xsd:long ;
+        sh:hasValue 0 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:closedLoopRepulpCyclesMax ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 5 ; sh:maxInclusive 10 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:secondLayerConsentAndReviewBeforePromotionRequired ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Exige segunda camada ativa de consentimento e revisao de atualidade/seguranca antes de renovar tiragens Nivel 2 ou promover obras ao papel de trapo de 300 anos Nivel 3."
+    ] ;
+    sh:property [
+        sh:path col:livingAuthorAndSubjectActiveConsentRequired ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:zeroInspectionPrivatePaperPulpingVerified ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Garante descarte nao-vigiado em < 60 s no Hidropolpador Cego (0 cameras, 0 NFC) para que diarios, cartas de amor e dados impressos retornem anonimamente a polpa."
+    ] ;
+    sh:property [
+        sh:path col:cleanCircularPaperReturnToCircleVerified ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:storageVolumeCm3 ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:transportMassMg ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] .
 ```
 
 ### Invariantes Constitucionais Entre Propriedades (`SHACL-SPARQL`)

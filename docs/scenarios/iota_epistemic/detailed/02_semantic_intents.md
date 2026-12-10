@@ -386,6 +386,80 @@ Every intent emitted by `IotaEpistemicMetrologyAndReplicationNode` (Domain A) or
   > *• **Pluggable Rehearsal Tooling (`oasisSingleGodToolMythRejected: true`):** Dispatches domain-fitted simulators locally, commissions missing tools via `Scenario Zero`, and falls back to Layer 7 preferring open-source/free models and tools first (without excluding commercial tools when needed).*
   > *• **$R_0$ Privacy & `Guildmark` Bridge:** All curiosity transcripts stay strictly in local $R_0$ RAM / carried pocket drive (`0` node persistence, `0` smartphone flash writes), with a zero-leakage handoff into `Scenario Kappa`'s ***Guildmark*** (`/l6/kappa/guildmark`)."*
 
+### 2.5 Montage 5: `ThreeTierPaperLifecycleAndPrintArtsMontageV50` & `ThreeTierPaperLifecycleAndDisposalIntent` (*Tier 1 Ephemeral Dreaming Paper, Tier 2 Mortal Books/Letters with Second-Layer Consent/Review & Tier 3 300-Year Rag Paper Returning Cleanly to the Circle*)
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "col": "https://w3id.org/collective/v1/",
+    "id": "@id",
+    "type": "@type",
+    "montageType": "col:montageType",
+    "paperLifespanTier": "col:paperLifespanTier",
+    "targetLifespanYearsMax": "col:targetLifespanYearsMax",
+    "chlorineBleachMassMg": "col:chlorineBleachMassMg",
+    "plasticLaminationMassMg": "col:plasticLaminationMassMg",
+    "heavyMetalInkMassMg": "col:heavyMetalInkMassMg",
+    "closedLoopRepulpCyclesMax": "col:closedLoopRepulpCyclesMax",
+    "secondLayerConsentAndReviewBeforePromotionRequired": "col:secondLayerConsentAndReviewBeforePromotionRequired",
+    "livingAuthorAndSubjectActiveConsentRequired": "col:livingAuthorAndSubjectActiveConsentRequired",
+    "zeroInspectionPrivatePaperPulpingVerified": "col:zeroInspectionPrivatePaperPulpingVerified",
+    "cleanCircularPaperReturnToCircleVerified": "col:cleanCircularPaperReturnToCircleVerified",
+    "storageVolumeCm3": "col:storageVolumeCm3",
+    "transportMassMg": "col:transportMassMg",
+    "paperTiers": "col:paperTiers",
+    "tierId": "col:tierId",
+    "feedstocks": "col:feedstocks",
+    "circularEndOfLifePath": "col:circularEndOfLifePath"
+  },
+  "id": "urn:uuid:79a81726-543c-4373-de67-768594031258",
+  "type": "ThreeTierPaperLifecycleAndDisposalIntent",
+  "montageType": "ThreeTierPaperLifecycleAndPrintArtsMontageV50",
+  "paperLifespanTier": "TIER_2_MORTAL_LIVING_BOOKS_AND_JOURNALS",
+  "targetLifespanYearsMax": 40,
+  "chlorineBleachMassMg": 0,
+  "plasticLaminationMassMg": 0,
+  "heavyMetalInkMassMg": 0,
+  "closedLoopRepulpCyclesMax": 7,
+  "secondLayerConsentAndReviewBeforePromotionRequired": true,
+  "livingAuthorAndSubjectActiveConsentRequired": true,
+  "zeroInspectionPrivatePaperPulpingVerified": true,
+  "cleanCircularPaperReturnToCircleVerified": true,
+  "storageVolumeCm3": 165000,
+  "transportMassMg": 58000000,
+  "paperTiers": [
+    {
+      "tierId": "TIER_1_EPHEMERAL_DREAMING_PAPER",
+      "feedstocks": [
+        "GAMMA_CEREAL_STRAW_SUGARCANE_BAGACO_AND_BANANA_STEM",
+        "MU_REPULPED_SCRAP_UP_TO_7_CYCLES"
+      ],
+      "circularEndOfLifePath": "BLIND_HYDROPULPER_OR_MU_GAMMA_COMPOST_AND_SHEET_MULCH"
+    },
+    {
+      "tierId": "TIER_2_MORTAL_LIVING_BOOKS_AND_JOURNALS",
+      "feedstocks": [
+        "ETA_COPPICE_HEMP_BAMBOO_AND_RECYCLED_BAST_PULP"
+      ],
+      "circularEndOfLifePath": "SECOND_LAYER_CONSENT_REVIEW_OR_BLIND_HYDROPULPER_OR_CLEAN_HEARTH_TLUD_ASH"
+    },
+    {
+      "tierId": "TIER_3_ARCHIVAL_300YR_RAG_PAPER",
+      "feedstocks": [
+        "NU_100PCT_LINEN_COTTON_RAG_AND_THETA_ALKALINE_BUFFER"
+      ],
+      "circularEndOfLifePath": "SMYTH_SEWN_300YR_ALEXANDRIA_AND_LAMBDA_ARCHIVAL_CANON"
+    }
+  ]
+}
+```
+* **Stage 4 Deterministic Read-Back (EN):**
+  > *"Executing `ThreeTierPaperLifecycleAndPrintArtsMontageV50` (`storageVolumeCm3: 165,000 cm^3`, `transportMassMg: 58.00 kg`, `0 mg` chlorine bleach, `0 mg` plastic lamination, `0 mg` heavy-metal ink):*
+  > *• **Three Lifespan Tiers:** Milling abundant Tier 1 dreaming paper (`0–2 yr` for `Delta` kids' drawing, `Alpha` sketches, `Lambda` drafts), Tier 2 mortal living books/love letters/private journals (`5–40 yr`), and Tier 3 300-year rag canons.*
+  > *• **Second-Layer Consent & Review (`secondLayerConsentAndReviewBeforePromotionRequired: true`, `livingAuthorAndSubjectActiveConsentRequired: true`):** Blocks automatic immortalization of intimate letters, private records, or outdated manuals—requiring explicit living-author consent or $N \ge 3$ relevance review before Tier 2 renewal or Tier 3 promotion.*
+  > *• **Back Into the Circle (`zeroInspectionPrivatePaperPulpingVerified: true`):** Unobserved `< 60 s` Blind Hydropulper returns private/outdated sheets anonymously to fresh Tier 1 pulp, alongside clean hearth/`TLUD` ash and `Scenario Mu`/`Gamma` compost."*
+
 ---
 
 ## 3. Autopoietic Node & Ontology Lifecycle Intents (`v3.3`)

@@ -321,3 +321,46 @@
   }
 }
 ```
+
+---
+
+## 4. `PrintArtsAndMortalBookcraftIntent` (`ThreeTierPaperLifecycleAndPrintArtsMontageV50` — Xilogravura, *Cordel*, Zines, Cartas de Amor & Promoção por Segunda Camada de Consentimento)
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "col": "https://w3id.org/collective/v1/",
+    "id": "@id",
+    "type": "@type",
+    "montageType": "col:montageType",
+    "paperLifespanTier": "col:paperLifespanTier",
+    "printArtsMedium": "col:printArtsMedium",
+    "chlorineBleachMassMg": "col:chlorineBleachMassMg",
+    "plasticLaminationMassMg": "col:plasticLaminationMassMg",
+    "heavyMetalInkMassMg": "col:heavyMetalInkMassMg",
+    "secondLayerConsentAndReviewBeforePromotionRequired": "col:secondLayerConsentAndReviewBeforePromotionRequired",
+    "livingAuthorAndSubjectActiveConsentRequired": "col:livingAuthorAndSubjectActiveConsentRequired",
+    "zeroInspectionPrivatePaperPulpingVerified": "col:zeroInspectionPrivatePaperPulpingVerified",
+    "cleanCircularPaperReturnToCircleVerified": "col:cleanCircularPaperReturnToCircleVerified",
+    "storageVolumeCm3": "col:storageVolumeCm3",
+    "transportMassMg": "col:transportMassMg"
+  },
+  "id": "urn:uuid:91c92837-654d-4484-ef78-879605142359",
+  "type": "PrintArtsAndMortalBookcraftIntent",
+  "montageType": "ThreeTierPaperLifecycleAndPrintArtsMontageV50",
+  "paperLifespanTier": "TIER_2_MORTAL_LIVING_BOOKS_AND_JOURNALS",
+  "printArtsMedium": "CORDEL_ZINE_AND_MORTAL_CHAPBOOK",
+  "chlorineBleachMassMg": 0,
+  "plasticLaminationMassMg": 0,
+  "heavyMetalInkMassMg": 0,
+  "secondLayerConsentAndReviewBeforePromotionRequired": true,
+  "livingAuthorAndSubjectActiveConsentRequired": true,
+  "zeroInspectionPrivatePaperPulpingVerified": true,
+  "cleanCircularPaperReturnToCircleVerified": true,
+  "storageVolumeCm3": 38000,
+  "transportMassMg": 14200000
+}
+```
+* **Leitura Determinística de Estágio 4 (PT-BR):**
+  > *"Encomendando `PrintArtsAndMortalBookcraftIntent` (`ThreeTierPaperLifecycleAndPrintArtsMontageV50`, `TIER_2_MORTAL_LIVING_BOOKS_AND_JOURNALS`, `CORDEL_ZINE_AND_MORTAL_CHAPBOOK`, `storageVolumeCm3: 38.000 cm^3`, `transportMassMg: 14,20 kg`, `0 mg` cloro/plástico/tintas com metais pesados, registrada no Livro-Contábil): imprime zines de bairro, folhetos de *cordel*, partituras e papelaria de cartas de amor sem culpa criativa, exigindo segunda camada ativa de consentimento de autores/retratados vivos e revisão antes de qualquer renovação ou promoção ao trapo de 300 anos, devolvendo folhas aposentadas anonimamente ao círculo via Hidropolpador Cego ou cinzas limpas de lareira."*

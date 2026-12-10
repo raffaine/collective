@@ -386,6 +386,80 @@ Toda intenção emitida por `IotaEpistemicMetrologyAndReplicationNode` (Domínio
   > *• **Simuladores Plugáveis por Domínio (`oasisSingleGodToolMythRejected: true`):** Aciona simuladores locais adequados ao ofício, encomenda ferramentas ausentes no `Cenário Zero` e, ao alcançar a Camada 7, prioriza modelos/ferramentas open-source e gratuitos (sem excluir ferramentas comerciais quando necessárias).*
   > *• **Privacidade em $R_0$ & Ponte ao `Guildmark`:** Todo histórico de dúvidas permanece estritamente na RAM local $R_0$ / drive de bolso (`0` persistência no nó, `0` escrita em flash de smartphone), com passagem sem vazamento para o ***Guildmark*** (`/l6/kappa/guildmark`) do `Cenário Capa`."*
 
+### 2.5 Montagem 5: `ThreeTierPaperLifecycleAndPrintArtsMontageV50` & `ThreeTierPaperLifecycleAndDisposalIntent` (*Papel Efêmero Nível 1, Livros/Cartas Mortais Nível 2 com Segunda Camada de Consentimento/Revisão & Papel de Trapo 300 Anos Nível 3 Voltando Limpamente ao Círculo*)
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "col": "https://w3id.org/collective/v1/",
+    "id": "@id",
+    "type": "@type",
+    "montageType": "col:montageType",
+    "paperLifespanTier": "col:paperLifespanTier",
+    "targetLifespanYearsMax": "col:targetLifespanYearsMax",
+    "chlorineBleachMassMg": "col:chlorineBleachMassMg",
+    "plasticLaminationMassMg": "col:plasticLaminationMassMg",
+    "heavyMetalInkMassMg": "col:heavyMetalInkMassMg",
+    "closedLoopRepulpCyclesMax": "col:closedLoopRepulpCyclesMax",
+    "secondLayerConsentAndReviewBeforePromotionRequired": "col:secondLayerConsentAndReviewBeforePromotionRequired",
+    "livingAuthorAndSubjectActiveConsentRequired": "col:livingAuthorAndSubjectActiveConsentRequired",
+    "zeroInspectionPrivatePaperPulpingVerified": "col:zeroInspectionPrivatePaperPulpingVerified",
+    "cleanCircularPaperReturnToCircleVerified": "col:cleanCircularPaperReturnToCircleVerified",
+    "storageVolumeCm3": "col:storageVolumeCm3",
+    "transportMassMg": "col:transportMassMg",
+    "paperTiers": "col:paperTiers",
+    "tierId": "col:tierId",
+    "feedstocks": "col:feedstocks",
+    "circularEndOfLifePath": "col:circularEndOfLifePath"
+  },
+  "id": "urn:uuid:79a81726-543c-4373-de67-768594031258",
+  "type": "ThreeTierPaperLifecycleAndDisposalIntent",
+  "montageType": "ThreeTierPaperLifecycleAndPrintArtsMontageV50",
+  "paperLifespanTier": "TIER_2_MORTAL_LIVING_BOOKS_AND_JOURNALS",
+  "targetLifespanYearsMax": 40,
+  "chlorineBleachMassMg": 0,
+  "plasticLaminationMassMg": 0,
+  "heavyMetalInkMassMg": 0,
+  "closedLoopRepulpCyclesMax": 7,
+  "secondLayerConsentAndReviewBeforePromotionRequired": true,
+  "livingAuthorAndSubjectActiveConsentRequired": true,
+  "zeroInspectionPrivatePaperPulpingVerified": true,
+  "cleanCircularPaperReturnToCircleVerified": true,
+  "storageVolumeCm3": 165000,
+  "transportMassMg": 58000000,
+  "paperTiers": [
+    {
+      "tierId": "TIER_1_EPHEMERAL_DREAMING_PAPER",
+      "feedstocks": [
+        "GAMMA_CEREAL_STRAW_SUGARCANE_BAGACO_AND_BANANA_STEM",
+        "MU_REPULPED_SCRAP_UP_TO_7_CYCLES"
+      ],
+      "circularEndOfLifePath": "BLIND_HYDROPULPER_OR_MU_GAMMA_COMPOST_AND_SHEET_MULCH"
+    },
+    {
+      "tierId": "TIER_2_MORTAL_LIVING_BOOKS_AND_JOURNALS",
+      "feedstocks": [
+        "ETA_COPPICE_HEMP_BAMBOO_AND_RECYCLED_BAST_PULP"
+      ],
+      "circularEndOfLifePath": "SECOND_LAYER_CONSENT_REVIEW_OR_BLIND_HYDROPULPER_OR_CLEAN_HEARTH_TLUD_ASH"
+    },
+    {
+      "tierId": "TIER_3_ARCHIVAL_300YR_RAG_PAPER",
+      "feedstocks": [
+        "NU_100PCT_LINEN_COTTON_RAG_AND_THETA_ALKALINE_BUFFER"
+      ],
+      "circularEndOfLifePath": "SMYTH_SEWN_300YR_ALEXANDRIA_AND_LAMBDA_ARCHIVAL_CANON"
+    }
+  ]
+}
+```
+* **Leitura Determinística de Estágio 4 (PT-BR):**
+  > *"Executando `ThreeTierPaperLifecycleAndPrintArtsMontageV50` (`storageVolumeCm3: 165.000 cm^3`, `transportMassMg: 58,00 kg`, `0 mg` cloro, `0 mg` laminação plástica, `0 mg` tintas com metais pesados, registrada no Livro-Contábil):*
+  > *• **Três Horizontes de Papel:** Produzindo papel efêmero Nível 1 (`0–2 anos` para desenhos infantis `Delta`, rascunhos `Alfa` e esboços `Lambda`), livros/cartas de amor/diários mortais Nível 2 (`5–40 anos`) e cânones em papel de trapo de 300 anos Nível 3.*
+  > *• **Segunda Camada de Consentimento & Revisão (`secondLayerConsentAndReviewBeforePromotionRequired: true`, `livingAuthorAndSubjectActiveConsentRequired: true`):** Bloqueia a eternização automática de cartas íntimas, dados privados ou manuais obsoletos—exigindo consentimento ativo de autores/pessoas vivas ou revisão $N \ge 3$ antes de renovar Nível 2 ou promover ao Nível 3.*
+  > *• **De Volta ao Círculo (`zeroInspectionPrivatePaperPulpingVerified: true`):** O Hidropolpador Cego sem câmeras (`< 60 s`) transforma folhas privadas/obsoletas anonimamente em polpa limpa Nível 1, ao lado de cinzas limpas de lareira/`TLUD` e composto no `Cenário Mi`/`Gama`."*
+
 ---
 
 ## 3. Intenções Autopoiéticas do Ciclo de Vida do Nó & das Ontologias (`v3.3`)

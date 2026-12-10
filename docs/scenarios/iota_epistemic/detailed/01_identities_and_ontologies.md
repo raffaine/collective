@@ -227,6 +227,90 @@ col:SocraticKnowledgeExplorationShape
         sh:hasValue true ;
         sh:minCount 1 ; sh:maxCount 1 ;
     ] .
+
+col:ThreeTierPaperLifecycleAndDisposalShape
+    a sh:NodeShape ;
+    sh:targetClass col:ThreeTierPaperLifecycleAndDisposalIntent ;
+    sh:closed true ;
+    sh:ignoredProperties ( <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ) ;
+    sh:property [
+        sh:path col:paperLifespanTier ;
+        sh:datatype xsd:string ;
+        sh:in (
+            "TIER_1_EPHEMERAL_DREAMING_PAPER"
+            "TIER_2_MORTAL_LIVING_BOOKS_AND_JOURNALS"
+            "TIER_3_ARCHIVAL_300YR_RAG_PAPER"
+        ) ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:targetLifespanYearsMax ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:chlorineBleachMassMg ;
+        sh:datatype xsd:long ;
+        sh:hasValue 0 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:plasticLaminationMassMg ;
+        sh:datatype xsd:long ;
+        sh:hasValue 0 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:heavyMetalInkMassMg ;
+        sh:datatype xsd:long ;
+        sh:hasValue 0 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:closedLoopRepulpCyclesMax ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 5 ; sh:maxInclusive 10 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:secondLayerConsentAndReviewBeforePromotionRequired ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Requires active second-layer consent and relevance/safety review before renewing Tier 2 works or promoting any artifact to Tier 3 300-year archival rag paper."
+    ] ;
+    sh:property [
+        sh:path col:livingAuthorAndSubjectActiveConsentRequired ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:zeroInspectionPrivatePaperPulpingVerified ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Guarantees unobserved < 60 s Blind Hydropulper disposal (0 cameras, 0 NFC identity) so private notebooks, love letters, and printed records return anonymously to slurry."
+    ] ;
+    sh:property [
+        sh:path col:cleanCircularPaperReturnToCircleVerified ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:storageVolumeCm3 ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:transportMassMg ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] .
 ```
 
 ### Constitutional Cross-Property `SHACL-SPARQL` Invariants

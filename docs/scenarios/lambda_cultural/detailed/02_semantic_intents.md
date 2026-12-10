@@ -321,3 +321,46 @@
   }
 }
 ```
+
+---
+
+## 4. `PrintArtsAndMortalBookcraftIntent` (`ThreeTierPaperLifecycleAndPrintArtsMontageV50` — Woodblock, *Cordel*, Zines, Love Letters & Second-Layer Consent Promotion)
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "col": "https://w3id.org/collective/v1/",
+    "id": "@id",
+    "type": "@type",
+    "montageType": "col:montageType",
+    "paperLifespanTier": "col:paperLifespanTier",
+    "printArtsMedium": "col:printArtsMedium",
+    "chlorineBleachMassMg": "col:chlorineBleachMassMg",
+    "plasticLaminationMassMg": "col:plasticLaminationMassMg",
+    "heavyMetalInkMassMg": "col:heavyMetalInkMassMg",
+    "secondLayerConsentAndReviewBeforePromotionRequired": "col:secondLayerConsentAndReviewBeforePromotionRequired",
+    "livingAuthorAndSubjectActiveConsentRequired": "col:livingAuthorAndSubjectActiveConsentRequired",
+    "zeroInspectionPrivatePaperPulpingVerified": "col:zeroInspectionPrivatePaperPulpingVerified",
+    "cleanCircularPaperReturnToCircleVerified": "col:cleanCircularPaperReturnToCircleVerified",
+    "storageVolumeCm3": "col:storageVolumeCm3",
+    "transportMassMg": "col:transportMassMg"
+  },
+  "id": "urn:uuid:91c92837-654d-4484-ef78-879605142359",
+  "type": "PrintArtsAndMortalBookcraftIntent",
+  "montageType": "ThreeTierPaperLifecycleAndPrintArtsMontageV50",
+  "paperLifespanTier": "TIER_2_MORTAL_LIVING_BOOKS_AND_JOURNALS",
+  "printArtsMedium": "CORDEL_ZINE_AND_MORTAL_CHAPBOOK",
+  "chlorineBleachMassMg": 0,
+  "plasticLaminationMassMg": 0,
+  "heavyMetalInkMassMg": 0,
+  "secondLayerConsentAndReviewBeforePromotionRequired": true,
+  "livingAuthorAndSubjectActiveConsentRequired": true,
+  "zeroInspectionPrivatePaperPulpingVerified": true,
+  "cleanCircularPaperReturnToCircleVerified": true,
+  "storageVolumeCm3": 38000,
+  "transportMassMg": 14200000
+}
+```
+* **Stage 4 Deterministic Read-Back (EN):**
+  > *"Commissioning `PrintArtsAndMortalBookcraftIntent` (`ThreeTierPaperLifecycleAndPrintArtsMontageV50`, `TIER_2_MORTAL_LIVING_BOOKS_AND_JOURNALS`, `CORDEL_ZINE_AND_MORTAL_CHAPBOOK`, `storageVolumeCm3: 38,000 cm^3`, `transportMassMg: 14.20 kg`, `0 mg` chlorine/plastic/heavy-metal ink): prints mortal neighborhood zines, *cordel* chapbooks, sheet music, and love-letter stationery with zero creative guilt, requiring explicit second-layer living-author consent & review before any renewal or 300-year rag promotion, and returning retired sheets anonymously to the circle via the Blind Hydropulper or clean hearth ash."*

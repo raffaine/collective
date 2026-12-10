@@ -73,6 +73,53 @@ flowchart TD
     UnmediatedSalon --> OptInAndQuietLease --> ZeroAndIota --> BetaTour
 ```
 
+### 3.3 Montage 3: `ThreeTierPaperLifecycleAndPrintArtsMontageV50` (`LambdaPrintArtsAndMortalBookcraftProcess` — Woodblock, *Cordel*, Zines, Love Letters & Second-Layer Consent Gate)
+
+Executable BPMN 2.0 workflow uniting `Scenario Lambda`'s printmaking, *cordel*, zines, sketchbooks, and sheet music with `Scenario Iota`'s Three-Tier Paper Mill, enforcing active second-layer author/subject consent before renewing Tier 2 runs or promoting works to Tier 3 rag paper, and returning retired/private sheets back into the circle via the unobserved Blind Hydropulper:
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                  xmlns:col="https://w3id.org/collective/v1/bpmn-ext#"
+                  id="Defs_LambdaPrintArtsAndMortalBookcraftV50"
+                  targetNamespace="https://w3id.org/collective/v1/lambda">
+
+  <bpmn:process id="LambdaPrintArtsAndMortalBookcraftProcess"
+                name="Printmaking, Cordel, Zines &amp; Mortal Book-Arts with Second-Layer Consent and Blind Hydropulper Return"
+                isExecutable="true"
+                col:zeroFloatVerified="true">
+
+    <bpmn:startEvent id="Start_PrintArtsCommission" name="Receive PrintArtsAndMortalBookcraftIntent (0 mg Chlorine, 0 mg Plastic Lamination, 0 mg Heavy-Metal Ink)" />
+
+    <bpmn:serviceTask id="Task_DrawMatchedPaperTierFromIotaMill" name="Draw Matched Paper Tier from Scenario Iota Mill (Tier 1 Straw/Bagaco Dreaming Pads, Tier 2 Mortal Books/Letters, or Tier 3 300-Yr Rag)"
+                      col:daemon="col-commonsd" />
+    <bpmn:sequenceFlow id="Flow_LP01" sourceRef="Start_PrintArtsCommission" targetRef="Task_DrawMatchedPaperTierFromIotaMill" />
+
+    <bpmn:serviceTask id="Task_PrintAndBindWithBotanicalOrLampblackInks" name="Execute Woodblock/Linocut, Cordel Pamphlets, Zines, Artist Sketchbooks or Sheet Music (Botanical Washable or Lampblack Inks)"
+                      col:daemon="col-execd" />
+    <bpmn:sequenceFlow id="Flow_LP02" sourceRef="Task_DrawMatchedPaperTierFromIotaMill" targetRef="Task_PrintAndBindWithBotanicalOrLampblackInks" />
+
+    <bpmn:exclusiveGateway id="Gateway_EndOfCycleConsentOrReturn" name="Second-Layer Consent &amp; Living Review Passed for Tier 2 Renewal / Tier 3 Promotion?" />
+    <bpmn:sequenceFlow id="Flow_LP03" sourceRef="Task_PrintAndBindWithBotanicalOrLampblackInks" targetRef="Gateway_EndOfCycleConsentOrReturn" />
+
+    <bpmn:serviceTask id="Task_PromoteOrRenewWithExplicitConsent" name="Yes: Verify livingAuthorAndSubjectActiveConsentRequired == true &amp; Print New Tier 2 Run or Tier 3 300-Yr Canon Edition"
+                      col:daemon="col-commonsd" />
+    <bpmn:sequenceFlow id="Flow_LP04_Yes" sourceRef="Gateway_EndOfCycleConsentOrReturn" targetRef="Task_PromoteOrRenewWithExplicitConsent" />
+
+    <bpmn:serviceTask id="Task_ReturnToCircleBlindHydropulper" name="No / Private Disposal: Return Anonymously via Unobserved &lt;60 s Blind Hydropulper (0 Cameras, 0 NFC) or Clean Hearth Ash to Soil"
+                      col:daemon="col-execd" />
+    <bpmn:sequenceFlow id="Flow_LP04_No" sourceRef="Gateway_EndOfCycleConsentOrReturn" targetRef="Task_ReturnToCircleBlindHydropulper" />
+
+    <bpmn:exclusiveGateway id="Gateway_JoinPrintCircle" name="Converge Consented Continuation or Circular Fiber Return" />
+    <bpmn:sequenceFlow id="Flow_LP05_A" sourceRef="Task_PromoteOrRenewWithExplicitConsent" targetRef="Gateway_JoinPrintCircle" />
+    <bpmn:sequenceFlow id="Flow_LP05_B" sourceRef="Task_ReturnToCircleBlindHydropulper" targetRef="Gateway_JoinPrintCircle" />
+
+    <bpmn:endEvent id="End_PrintArtsCycleComplete" name="ThreeTierPaperLifecycleAndPrintArtsMontageV50 Cycle Complete (storageVolumeCm3 == 38000, transportMassMg == 14200000)" />
+    <bpmn:sequenceFlow id="Flow_LP06" sourceRef="Gateway_JoinPrintCircle" targetRef="End_PrintArtsCycleComplete" />
+  </bpmn:process>
+</bpmn:definitions>
+```
+
 ---
 
 ## 4. Autopoietic Node Lifecycle BPMN Workflow (`NodeGenesisIntent` $\to$ `NodeEvolutionIntent` $\to$ `NodeDecommissionIntent`)

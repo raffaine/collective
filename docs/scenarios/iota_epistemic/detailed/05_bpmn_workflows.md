@@ -122,6 +122,55 @@ Executable BPMN 2.0 workflow for ***Socratic Tutor*** (`/l6/iota/socratic-tutor`
 </bpmn:definitions>
 ```
 
+### 3.4 Montage 5: `ThreeTierPaperLifecycleAndPrintArtsMontageV50` (`IotaThreeTierPaperLifecycleAndBlindPulperProcess` — Three Paper Tiers, Second-Layer Consent/Review & Unobserved Blind Hydropulper)
+
+Executable BPMN 2.0 workflow governing the full physical circle of paper: milling Tier 1 dreaming paper (`0–2 yr`), Tier 2 mortal books/love letters/private records (`5–40 yr`), and Tier 3 300-year rag canons (`0 mg` chlorine/plastic/heavy-metal ink), gating any renewal or archival promotion behind an active **Second Layer of Consent & Review**, and returning discarded or private sheets anonymously back into the circle via the unobserved `< 60 s` **Blind Hydropulper**, clean hearth/`TLUD` ash, or compost:
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                  xmlns:col="https://w3id.org/collective/v1/bpmn-ext#"
+                  id="Defs_IotaThreeTierPaperLifecycleV50"
+                  targetNamespace="https://w3id.org/collective/v1/iota">
+
+  <bpmn:process id="IotaThreeTierPaperLifecycleAndBlindPulperProcess"
+                name="Three-Tier Paper Lifecycle, Second-Layer Consent/Review Gate &amp; Unobserved Blind Hydropulper"
+                isExecutable="true"
+                col:zeroFloatVerified="true">
+
+    <bpmn:startEvent id="Start_PaperLifecycleRequest" name="Receive ThreeTierPaperLifecycleAndDisposalIntent (chlorineBleachMassMg == 0, plasticLaminationMassMg == 0, heavyMetalInkMassMg == 0)" />
+
+    <bpmn:exclusiveGateway id="Gateway_SelectPaperTierOrDisposal" name="Route by Lifespan Tier (Tier 1 Dreaming, Tier 2 Mortal Living Book/Letter, Tier 3 300-Yr Rag) or Circular Disposal" />
+    <bpmn:sequenceFlow id="Flow_PL01" sourceRef="Start_PaperLifecycleRequest" targetRef="Gateway_SelectPaperTierOrDisposal" />
+
+    <bpmn:serviceTask id="Task_MillTier1DreamingPaper" name="Tier 1 (0-2 Yr): Mill Abundant Straw/Bagaco/Banana/Repulp Dreaming Paper for Delta Kids, Alpha Sketches &amp; Lambda Drafts (Up to 7 Repulp Cycles)"
+                      col:daemon="col-execd" />
+    <bpmn:sequenceFlow id="Flow_PL02_T1" sourceRef="Gateway_SelectPaperTierOrDisposal" targetRef="Task_MillTier1DreamingPaper" />
+
+    <bpmn:serviceTask id="Task_BindTier2MortalBookAndSecondLayerConsentGate" name="Tier 2 (5-40 Yr): Bind Mortal Books/Journals/Letters &amp; Enforce Second-Layer Consent/Review Gate Before Any Renewal or Promotion to Tier 3 (livingAuthorAndSubjectActiveConsentRequired == true)"
+                      col:daemon="col-commonsd" />
+    <bpmn:sequenceFlow id="Flow_PL02_T2" sourceRef="Gateway_SelectPaperTierOrDisposal" targetRef="Task_BindTier2MortalBookAndSecondLayerConsentGate" />
+
+    <bpmn:serviceTask id="Task_BindTier3Archival300YrCanon" name="Tier 3 (&gt;=300 Yr): Print &amp; Smyth-Sew Consented/Reviewed Canons on 100% Nu Linen/Cotton Rag Buffered to pH 7500-8500 mpH"
+                      col:daemon="col-execd" />
+    <bpmn:sequenceFlow id="Flow_PL02_T3" sourceRef="Gateway_SelectPaperTierOrDisposal" targetRef="Task_BindTier3Archival300YrCanon" />
+
+    <bpmn:serviceTask id="Task_BlindHydropulperOrCleanAshCompostReturn" name="Circular Return (Back to the Circle): Run Unobserved &lt;60 s Blind Hydropulper (0 Cameras, 0 NFC -&gt; Fresh Tier 1 Slurry), Clean Hearth/TLUD Ash, or Mu/Gamma Compost"
+                      col:daemon="col-execd" />
+    <bpmn:sequenceFlow id="Flow_PL02_Dispose" sourceRef="Gateway_SelectPaperTierOrDisposal" targetRef="Task_BlindHydropulperOrCleanAshCompostReturn" />
+
+    <bpmn:exclusiveGateway id="Gateway_JoinPaperCircle" name="Converge Three-Tier Production &amp; Circular Return Witness" />
+    <bpmn:sequenceFlow id="Flow_PL03_1" sourceRef="Task_MillTier1DreamingPaper" targetRef="Gateway_JoinPaperCircle" />
+    <bpmn:sequenceFlow id="Flow_PL03_2" sourceRef="Task_BindTier2MortalBookAndSecondLayerConsentGate" targetRef="Gateway_JoinPaperCircle" />
+    <bpmn:sequenceFlow id="Flow_PL03_3" sourceRef="Task_BindTier3Archival300YrCanon" targetRef="Gateway_JoinPaperCircle" />
+    <bpmn:sequenceFlow id="Flow_PL03_4" sourceRef="Task_BlindHydropulperOrCleanAshCompostReturn" targetRef="Gateway_JoinPaperCircle" />
+
+    <bpmn:endEvent id="End_PaperCircleClosed" name="ThreeTierPaperLifecycleAndPrintArtsMontageV50 Committed (storageVolumeCm3 == 165000, transportMassMg == 58000000, 0 Surveilled Disposal)" />
+    <bpmn:sequenceFlow id="Flow_PL04" sourceRef="Gateway_JoinPaperCircle" targetRef="End_PaperCircleClosed" />
+  </bpmn:process>
+</bpmn:definitions>
+```
+
 ---
 
 ## 4. Autopoietic Node Lifecycle BPMN Workflow (`NodeGenesisIntent` $\to$ `NodeEvolutionIntent` $\to$ `NodeDecommissionIntent`)
