@@ -303,6 +303,89 @@ Toda intenção emitida por `IotaEpistemicMetrologyAndReplicationNode` (Domínio
 }
 ```
 
+### 2.4 Montagem 4: `SocraticTutorToGuildmarkLearningMontageV50` & `SocraticKnowledgeExplorationIntent` (*`LENS-IOTA-SOCRATIC-TUTOR` Investigação Digital Multilíngue $\to$ Simuladores Plugáveis por Domínio / Ponte `Cenário Zero` $\to$ Passagem Sem Vazamento ao `Guildmark` do `Cenário Capa`*)
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "col": "https://w3id.org/collective/v1/",
+    "id": "@id",
+    "type": "@type",
+    "montageType": "col:montageType",
+    "lensId": "col:lensId",
+    "lensRoute": "col:lensRoute",
+    "companionKappaLensId": "col:companionKappaLensId",
+    "socraticInquiryOverDirectAnswersEnforced": "col:socraticInquiryOverDirectAnswersEnforced",
+    "aiTeachingOrMentorReplacementForbidden": "col:aiTeachingOrMentorReplacementForbidden",
+    "alexandriaExactParagraphCitationRequired": "col:alexandriaExactParagraphCitationRequired",
+    "multilingualMotherTongueInquiryEnabled": "col:multilingualMotherTongueInquiryEnabled",
+    "studentQueryR0PrivateVerified": "col:studentQueryR0PrivateVerified",
+    "zeroNodeOrPeerTranscriptPersistenceVerified": "col:zeroNodeOrPeerTranscriptPersistenceVerified",
+    "smartphonePermanentStorageForbidden": "col:smartphonePermanentStorageForbidden",
+    "pluggableDomainSimulationToolingEnabled": "col:pluggableDomainSimulationToolingEnabled",
+    "oasisSingleGodToolMythRejected": "col:oasisSingleGodToolMythRejected",
+    "scenarioZeroMissingToolCommissionBridgeEnabled": "col:scenarioZeroMissingToolCommissionBridgeEnabled",
+    "l7OpenSourceAndFreeToolPreferenceEnforced": "col:l7OpenSourceAndFreeToolPreferenceEnforced",
+    "l7CommercialToolFallbackPermittedWhenNeeded": "col:l7CommercialToolFallbackPermittedWhenNeeded",
+    "simulationToolResolutionLadder": "col:simulationToolResolutionLadder",
+    "tierOrder": "col:tierOrder",
+    "providerClass": "col:providerClass",
+    "exampleDomainTools": "col:exampleDomainTools"
+  },
+  "id": "urn:uuid:68f70615-432b-4262-cd56-657483920157",
+  "type": "SocraticKnowledgeExplorationIntent",
+  "montageType": "SocraticTutorToGuildmarkLearningMontageV50",
+  "lensId": "LENS-IOTA-SOCRATIC-TUTOR",
+  "lensRoute": "/l6/iota/socratic-tutor",
+  "companionKappaLensId": "LENS-KAPPA-GUILDMARK",
+  "socraticInquiryOverDirectAnswersEnforced": true,
+  "aiTeachingOrMentorReplacementForbidden": true,
+  "alexandriaExactParagraphCitationRequired": true,
+  "multilingualMotherTongueInquiryEnabled": true,
+  "studentQueryR0PrivateVerified": true,
+  "zeroNodeOrPeerTranscriptPersistenceVerified": true,
+  "smartphonePermanentStorageForbidden": true,
+  "pluggableDomainSimulationToolingEnabled": true,
+  "oasisSingleGodToolMythRejected": true,
+  "scenarioZeroMissingToolCommissionBridgeEnabled": true,
+  "l7OpenSourceAndFreeToolPreferenceEnforced": true,
+  "l7CommercialToolFallbackPermittedWhenNeeded": true,
+  "simulationToolResolutionLadder": [
+    {
+      "tierOrder": 1,
+      "providerClass": "LOCAL_SOVEREIGN_DOMAIN_SIMULATOR",
+      "exampleDomainTools": [
+        "SPICE_KICAD_CIRCUIT_SIM",
+        "CNC_GCODE_BACKPLOTTER",
+        "CHEM_TITRATION_STOICHIOMETRY_LAB",
+        "OASIS_SPATIAL_ECOLOGY_REHEARSAL"
+      ]
+    },
+    {
+      "tierOrder": 2,
+      "providerClass": "SCENARIO_ZERO_FORGE_MISSING_TOOL_COMMISSION",
+      "exampleDomainTools": [
+        "SOFTWARE_OR_SIMULATOR_PRODUCTION_INTENT_ZERO"
+      ]
+    },
+    {
+      "tierOrder": 3,
+      "providerClass": "LAYER_7_OPEN_SOURCE_FREE_FIRST_COMMERCIAL_PERMITTED",
+      "exampleDomainTools": [
+        "OPEN_SOURCE_FREE_EDUCATIONAL_SIMULATORS_AND_MODELS_FIRST",
+        "SANDBOXED_COMMERCIAL_DOMAIN_SIMULATOR_IF_NO_OSS_EQUIVALENT"
+      ]
+    }
+  ]
+}
+```
+* **Leitura Determinística de Estágio 4 (PT-BR):**
+  > *"Abrindo ***Socratic Tutor*** (`LENS-IOTA-SOCRATIC-TUTOR`, `/l6/iota/socratic-tutor`, `SocraticTutorToGuildmarkLearningMontageV50`, registrado sem dados pessoais no Livro-Contábil):*
+  > *• **Estrela-Guia (`socraticInquiryOverDirectAnswersEnforced: true`, `aiTeachingOrMentorReplacementForbidden: true`):** Explora conhecimento digitalmente disponível em Alexandria na língua materna provocando investigação, contraperguntas e citações exatas—jamais presumindo ensinar ou substituir mentores humanos.*
+  > *• **Simuladores Plugáveis por Domínio (`oasisSingleGodToolMythRejected: true`):** Aciona simuladores locais adequados ao ofício, encomenda ferramentas ausentes no `Cenário Zero` e, ao alcançar a Camada 7, prioriza modelos/ferramentas open-source e gratuitos (sem excluir ferramentas comerciais quando necessárias).*
+  > *• **Privacidade em $R_0$ & Ponte ao `Guildmark`:** Todo histórico de dúvidas permanece estritamente na RAM local $R_0$ / drive de bolso (`0` persistência no nó, `0` escrita em flash de smartphone), com passagem sem vazamento para o ***Guildmark*** (`/l6/kappa/guildmark`) do `Cenário Capa`."*
+
 ---
 
 ## 3. Intenções Autopoiéticas do Ciclo de Vida do Nó & das Ontologias (`v3.3`)

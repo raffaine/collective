@@ -146,6 +146,87 @@ col:AlmanacEpistemicSyncProjectionShape
         sh:hasValue true ;
         sh:minCount 1 ; sh:maxCount 1 ;
     ] .
+
+col:SocraticKnowledgeExplorationShape
+    a sh:NodeShape ;
+    sh:targetClass col:SocraticKnowledgeExplorationIntent ;
+    sh:closed true ;
+    sh:ignoredProperties ( <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ) ;
+    sh:property [
+        sh:path col:socraticInquiryOverDirectAnswersEnforced ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Socratic Tutor guides by provoking inquiry, counter-questions, and primary-source grounding rather than dumping easy direct answers."
+    ] ;
+    sh:property [
+        sh:path col:aiTeachingOrMentorReplacementForbidden ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Constitutional guardrail: Socratic Tutor assists digital knowledge exploration and NEVER assumes it can do the teaching or replace a human mentor."
+    ] ;
+    sh:property [
+        sh:path col:alexandriaExactParagraphCitationRequired ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:multilingualMotherTongueInquiryEnabled ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:studentQueryR0PrivateVerified ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:zeroNodeOrPeerTranscriptPersistenceVerified ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:smartphonePermanentStorageForbidden ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:pluggableDomainSimulationToolingEnabled ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:oasisSingleGodToolMythRejected ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Oasis is one spatial/ecological rehearsal tool among many, never a single god-tool for every craft domain."
+    ] ;
+    sh:property [
+        sh:path col:scenarioZeroMissingToolCommissionBridgeEnabled ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:l7OpenSourceAndFreeToolPreferenceEnforced ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:l7CommercialToolFallbackPermittedWhenNeeded ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] .
 ```
 
 ### Constitutional Cross-Property `SHACL-SPARQL` Invariants

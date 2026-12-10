@@ -86,7 +86,7 @@ flowchart TD
 
 ### Executable BPMN 2.0 XML Fragment (`KappaCapstoneAndToolSovereigntyProcess`)
 ```xml
-<bpmn:process id="KappaCapstoneAndToolSovereigntyProcess" isExecutable="true">
+<bpmn:process xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" id="KappaCapstoneAndToolSovereigntyProcess" isExecutable="true">
   <bpmn:startEvent id="Start_CapstoneRequest" name="Candidate Proves localBktMasteryBp &gt;= 9500 in R0"/>
   <bpmn:serviceTask id="Task_VerifyOmicronZeroKinOverlap" name="Scenario Omicron: Verify omicronKinshipOverlapCount == 0 Across 3 Examiners &amp; Candidate"/>
   <bpmn:serviceTask id="Task_VerifyTestPieceMetrology" name="Scenario Alpha: Verify Fabricated Test-Piece Tolerances (storageVolumeCm3, transportMassMg)"/>
@@ -152,6 +152,46 @@ flowchart TD
     <bpmn:sequenceFlow id="cb4" sourceRef="Task_MintDiscountedProvisionalToken" targetRef="Task_TelemetryWitnessRealizedWork" />
     <bpmn:sequenceFlow id="cb5" sourceRef="Task_TelemetryWitnessRealizedWork" targetRef="Task_EmpiricalGraduationToNativeTrust" />
     <bpmn:sequenceFlow id="cb6" sourceRef="Task_EmpiricalGraduationToNativeTrust" targetRef="End_NativeCollectiveVerified" />
+  </bpmn:process>
+</bpmn:definitions>
+```
+
+---
+
+## 5. *Guildmark* Embodied Certification Workflow (`KappaGuildmarkCertificationProcess` — Paired with `Scenario Iota`'s *Socratic Tutor* in `SocraticTutorToGuildmarkLearningMontageV50`)
+
+Executable BPMN 2.0 workflow driving ***Guildmark*** (`/l6/kappa/guildmark`): ingests zero-leakage conceptual readiness from ***Socratic Tutor***, runs $R_0$-private `BKT` (`>= 9,500 bp`, `0` public mistakes), resolves pluggable domain rehearsal tooling (`Scenario Zero` missing-tool bridge + open-source-first, commercial-permitted Layer 7 fallback; rejecting `Oasis` as a single god-tool), supervises `<= 2,000 mm` BLE-tethered bench practice, and enforces human-only 3-of-3 Capstones (`aiSoloSafetyCertificationBanned == true`, `omicronKinshipOverlapCount == 0`) to mint `< 50 ms` unlinkable `BBS+` credentials:
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                  xmlns:col="https://w3id.org/collective/v1/bpmn#"
+                  id="Definitions_KappaGuildmarkCertification_v33"
+                  targetNamespace="https://w3id.org/collective/v1/kappa/bpmn">
+  <bpmn:process id="KappaGuildmarkCertificationProcess"
+                name="Guildmark Embodied Certification Paired with Socratic Tutor &amp; Pluggable Simulators"
+                isExecutable="true"
+                col:zeroFloatVerified="true">
+    <bpmn:extensionElements>
+      <col:invariants floatAllowed="false" aiSoloSafetyCertificationBanned="true" surveillanceProctoringAndKeystrokeLoggingBanned="true" publicMistakeTelemetryPermitted="false" oasisSingleGodToolMythRejected="true" minBktReadinessBp="9500" maxBbsPlusUnlockMs="50" />
+    </bpmn:extensionElements>
+
+    <bpmn:startEvent id="Start_GuildmarkEnrollment" name="Receive GuildmarkEmbodiedCertificationIntent &amp; Zero-Leakage Handoff from Socratic Tutor (/l6/iota/socratic-tutor)" />
+
+    <bpmn:serviceTask id="Task_UpdateR0PrivateBktAndResolveSimulator" name="Stage 1/2: Update R0-Private BKT (&gt;=9500 bp, 0 Public Mistakes) &amp; Launch Domain-Fitted Simulator (Local Open Tool -&gt; Scenario Zero Commission -&gt; L7 OSS-First / Commercial-Permitted)" col:daemon="col-execd" />
+    <bpmn:sequenceFlow id="gm1" sourceRef="Start_GuildmarkEnrollment" targetRef="Task_UpdateR0PrivateBktAndResolveSimulator" />
+
+    <bpmn:serviceTask id="Task_MentoredBenchPracticeBleTether" name="Stage 3: Unlock T1 Supervised Benchwork Under &lt;=2000 mm Human Mentor BLE Tether (Sigma Care-Leave Freeze Active)" col:daemon="col-execd" />
+    <bpmn:sequenceFlow id="gm2" sourceRef="Task_UpdateR0PrivateBktAndResolveSimulator" targetRef="Task_MentoredBenchPracticeBleTether" />
+
+    <bpmn:serviceTask id="Task_VerifyHuman3of3CapstonePanel" name="Stage 4A: Verify Human-Only 3-of-3 Capstone Panel (aiSoloSafetyCertificationBanned == true, omicronKinshipOverlapCount == 0) &amp; Physical Test-Piece Tolerances" col:daemon="col-commonsd" />
+    <bpmn:sequenceFlow id="gm3" sourceRef="Task_MentoredBenchPracticeBleTether" targetRef="Task_VerifyHuman3of3CapstonePanel" />
+
+    <bpmn:serviceTask id="Task_MintUnlinkableBbsPlusToPocketDrive" name="Stage 4B: Mint Unlinkable BBS+ Credential (&lt;=50 ms LOTO Unlock) Into R0 Pocket Drive (0 Smartphone Flash Persistence)" col:daemon="col-telemetryd" />
+    <bpmn:sequenceFlow id="gm4" sourceRef="Task_VerifyHuman3of3CapstonePanel" targetRef="Task_MintUnlinkableBbsPlusToPocketDrive" />
+
+    <bpmn:endEvent id="End_GuildmarkCredentialIssued" name="Guildmark T2-T4 Unlinkable BBS+ Credential Issued &amp; Synced Optionally to Almanac" />
+    <bpmn:sequenceFlow id="gm5" sourceRef="Task_MintUnlinkableBbsPlusToPocketDrive" targetRef="End_GuildmarkCredentialIssued" />
   </bpmn:process>
 </bpmn:definitions>
 ```

@@ -237,6 +237,63 @@ Bridges `Scenario Iota` (living $N \ge 3$ replicated empirical updates & inquiri
 }
 ```
 
+### 2.9 `GuildmarkEmbodiedCertificationIntent` (`LENS-KAPPA-GUILDMARK`, `/l6/kappa/guildmark` — Companion Lens to `Scenario Iota`'s *Socratic Tutor* in `SocraticTutorToGuildmarkLearningMontageV50`)
+Guides `T1` $\to$ `T4` certification from a zero-leakage `Socratic Tutor` conceptual handoff through $R_0$-private `BKT`, pluggable domain-fitted simulators (`Scenario Zero` missing-tool bridge + open-source-first, commercial-permitted Layer 7 fallback), mentored BLE-tethered benchwork, and human-only 3-of-3 Capstones (`aiSoloSafetyCertificationBanned == true`) to mint `< 50 ms` unlinkable `BBS+` badges:
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "kappa": "https://w3id.org/collective/v1/kappa#",
+    "id": "@id",
+    "type": "@type",
+    "montageType": "kappa:montageType",
+    "lensId": "kappa:lensId",
+    "lensRoute": "kappa:lensRoute",
+    "companionIotaLensId": "kappa:companionIotaLensId",
+    "aiSoloSafetyCertificationBanned": "kappa:aiSoloSafetyCertificationBanned",
+    "surveillanceProctoringAndKeystrokeLoggingBanned": "kappa:surveillanceProctoringAndKeystrokeLoggingBanned",
+    "publicMistakeTelemetryPermitted": "kappa:publicMistakeTelemetryPermitted",
+    "bktReadinessThresholdBp": "kappa:bktReadinessThresholdBp",
+    "omicronKinshipOverlapCount": "kappa:omicronKinshipOverlapCount",
+    "bbsPlusUnlockLatencyMaxMs": "kappa:bbsPlusUnlockLatencyMaxMs",
+    "pluggableDomainSimulationToolingEnabled": "kappa:pluggableDomainSimulationToolingEnabled",
+    "oasisSingleGodToolMythRejected": "kappa:oasisSingleGodToolMythRejected",
+    "scenarioZeroMissingToolCommissionBridgeEnabled": "kappa:scenarioZeroMissingToolCommissionBridgeEnabled",
+    "l7OpenSourceAndFreeToolPreferenceEnforced": "kappa:l7OpenSourceAndFreeToolPreferenceEnforced",
+    "l7CommercialToolFallbackPermittedWhenNeeded": "kappa:l7CommercialToolFallbackPermittedWhenNeeded",
+    "certificationProgressionStages": "kappa:certificationProgressionStages"
+  },
+  "id": "urn:uuid:8b12b123-4411-4111-9111-000000000013",
+  "type": "GuildmarkEmbodiedCertificationIntent",
+  "montageType": "SocraticTutorToGuildmarkLearningMontageV50",
+  "lensId": "LENS-KAPPA-GUILDMARK",
+  "lensRoute": "/l6/kappa/guildmark",
+  "companionIotaLensId": "LENS-IOTA-SOCRATIC-TUTOR",
+  "aiSoloSafetyCertificationBanned": true,
+  "surveillanceProctoringAndKeystrokeLoggingBanned": true,
+  "publicMistakeTelemetryPermitted": false,
+  "bktReadinessThresholdBp": 9620,
+  "omicronKinshipOverlapCount": 0,
+  "bbsPlusUnlockLatencyMaxMs": 32,
+  "pluggableDomainSimulationToolingEnabled": true,
+  "oasisSingleGodToolMythRejected": true,
+  "scenarioZeroMissingToolCommissionBridgeEnabled": true,
+  "l7OpenSourceAndFreeToolPreferenceEnforced": true,
+  "l7CommercialToolFallbackPermittedWhenNeeded": true,
+  "certificationProgressionStages": [
+    "STAGE_1_SOCRATIC_TUTOR_ZERO_LEAKAGE_HANDOFF_AND_R0_BKT",
+    "STAGE_2_PLUGGABLE_DOMAIN_SIMULATOR_REHEARSAL_T1_UNLOCK",
+    "STAGE_3_MENTORED_BENCH_PRACTICE_2000MM_BLE_TETHER",
+    "STAGE_4_HUMAN_3_OF_3_CAPSTONE_AND_UNLINKABLE_BBS_PLUS_MINT"
+  ]
+}
+```
+* **Stage 4 Deterministic Read-Back (EN):**
+  > *"Opening ***Guildmark*** (`LENS-KAPPA-GUILDMARK`, `/l6/kappa/guildmark`, `bktReadinessThresholdBp: 9,620 bp >= 9,500 bp`, `omicronKinshipOverlapCount: 0`, `bbsPlusUnlockLatencyMaxMs: 32 ms <= 50 ms`):*
+  > *• **Human-Only Safety Authority (`aiSoloSafetyCertificationBanned: true`, `surveillanceProctoringAndKeystrokeLoggingBanned: true`):** Accepts zero-leakage conceptual readiness from ***Socratic Tutor*** (`/l6/iota/socratic-tutor`) while keeping all certification sign-offs strictly in the hands of 3 independent human examiners (`0` AI safety certification, `0` webcam proctoring, `0` public mistake telemetry).*
+  > *• **Pluggable Rehearsal Tooling (`oasisSingleGodToolMythRejected: true`):** Uses the domain's best local simulator, commissions missing tools via `Scenario Zero`, or falls back cleanly to Layer 7 (open-source/free preferred, commercial permitted when needed)."*
+
 ---
 
 ## 3. Deterministic 3-Tier Layer 4 Solver Cascade (`SCN-KAPPA-APPRENTICE`)

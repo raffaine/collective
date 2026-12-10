@@ -75,6 +75,53 @@ flowchart TD
     RagFeedstock --> IotaBindery --> BetaSneakernet --> InquiryTriad
 ```
 
+### 3.3 Montagem 4: `SocraticTutorToGuildmarkLearningMontageV50` (`IotaSocraticTutorInquiryProcess` — Investigação Socrática Multilíngue, Simuladores Plugáveis & Passagem ao `Guildmark`)
+
+Fluxo executável BPMN 2.0 do ***Socratic Tutor*** (`/l6/iota/socratic-tutor`): mantém o histórico de curiosidade $100\%$ privado em $R_0$ (`0` gravação em flash de smartphone), provoca investigação com citações exatas de parágrafos de Alexandria (`socraticInquiryOverDirectAnswersEnforced == true`, `aiTeachingOrMentorReplacementForbidden == true`), resolve simuladores plugáveis por domínio via software soberano local $\to$ encomenda de ferramenta ausente no `Cenário Zero` $\to$ fallback na Camada 7 preferindo modelos/ferramentas open-source e gratuitos sem excluir ferramentas comerciais quando necessárias (`oasisSingleGodToolMythRejected == true`), e entrega passagem sem vazamento ao ***Guildmark*** do `Cenário Capa`:
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                  xmlns:col="https://w3id.org/collective/v1/bpmn-ext#"
+                  id="Defs_IotaSocraticTutorInquiryV50_PTBR"
+                  targetNamespace="https://w3id.org/collective/v1/iota">
+
+  <bpmn:process id="IotaSocraticTutorInquiryProcess"
+                name="Socratic Tutor Investigação Digital Multilíngue, Simuladores Plugáveis &amp; Passagem Sem Vazamento ao Guildmark"
+                isExecutable="true"
+                col:zeroFloatVerified="true">
+
+    <bpmn:startEvent id="Start_SocraticCuriositySession" name="Abrir Socratic Tutor (/l6/iota/socratic-tutor) em RAM Volátil R0 / Drive de Bolso (studentQueryR0PrivateVerified == true, smartphonePermanentStorageForbidden == true)" />
+
+    <bpmn:serviceTask id="Task_RetrieveAlexandriaCitationsAndFormulateInquiry" name="Ancorar Consulta Multilíngue em Parágrafos Exatos de Alexandria Offline &amp; Provocar Perguntas Socráticas (socraticInquiryOverDirectAnswersEnforced == true, aiTeachingOrMentorReplacementForbidden == true)"
+                      col:daemon="col-commonsd" />
+    <bpmn:sequenceFlow id="Flow_ST01" sourceRef="Start_SocraticCuriositySession" targetRef="Task_RetrieveAlexandriaCitationsAndFormulateInquiry" />
+
+    <bpmn:exclusiveGateway id="Gateway_ResolveDomainSimulationTool" name="Existe Simulador Soberano Local Adequado ao Domínio? (Oasis É Uma Ferramenta Entre Várias, Jamais Ferramenta-Deus)" />
+    <bpmn:sequenceFlow id="Flow_ST02" sourceRef="Task_RetrieveAlexandriaCitationsAndFormulateInquiry" targetRef="Gateway_ResolveDomainSimulationTool" />
+
+    <bpmn:serviceTask id="Task_LaunchLocalDomainSimulator" name="Nível 1: Acionar Simulador Local do Domínio (SPICE/KiCad, Backplotter CNC, Laboratório Químico, Acústica ou Oasis Quando Couber)"
+                      col:daemon="col-execd" />
+    <bpmn:sequenceFlow id="Flow_ST02_Local" sourceRef="Gateway_ResolveDomainSimulationTool" targetRef="Task_LaunchLocalDomainSimulator" />
+
+    <bpmn:serviceTask id="Task_CommissionZeroAndL7FallbackTool" name="Níveis 2/3: Encomendar Ferramenta Ausente no Cenário Zero &amp; Alcançar Camada 7 Preferindo Open-Source/Gratuitos Primeiro (Comerciais em Sandbox Quando Necessário)"
+                      col:daemon="col-gatewayd" />
+    <bpmn:sequenceFlow id="Flow_ST02_Bridge" sourceRef="Gateway_ResolveDomainSimulationTool" targetRef="Task_CommissionZeroAndL7FallbackTool" />
+
+    <bpmn:exclusiveGateway id="Gateway_JoinExplorationAndMentorInvite" name="Convergir Exploração Investigativa &amp; Exibir Convite a Mentores Humanos / Círculo de Investigação" />
+    <bpmn:sequenceFlow id="Flow_ST03_Local" sourceRef="Task_LaunchLocalDomainSimulator" targetRef="Gateway_JoinExplorationAndMentorInvite" />
+    <bpmn:sequenceFlow id="Flow_ST03_Bridge" sourceRef="Task_CommissionZeroAndL7FallbackTool" targetRef="Gateway_JoinExplorationAndMentorInvite" />
+
+    <bpmn:serviceTask id="Task_EmitZeroLeakageGuildmarkHandoff" name="Emitir Passagem Sem Vazamento de Prontidão Conceitual ao Guildmark do Cenário Capa (/l6/kappa/guildmark) &amp; Manter Todo Histórico em R0"
+                      col:daemon="col-commonsd" />
+    <bpmn:sequenceFlow id="Flow_ST04" sourceRef="Gateway_JoinExplorationAndMentorInvite" targetRef="Task_EmitZeroLeakageGuildmarkHandoff" />
+
+    <bpmn:endEvent id="End_SocraticSessionComplete" name="Sessão Socratic Tutor Concluída (0 Transcrições Persistidas no Nó ou Livro-Contábil, Mentoria Humana &amp; Guildmark Prontos)" />
+    <bpmn:sequenceFlow id="Flow_ST05" sourceRef="Task_EmitZeroLeakageGuildmarkHandoff" targetRef="End_SocraticSessionComplete" />
+  </bpmn:process>
+</bpmn:definitions>
+```
+
 ---
 
 ## 4. Fluxo de Trabalho BPMN do Ciclo de Vida Autopoético do Nó (`NodeGenesisIntent` $\to$ `NodeEvolutionIntent` $\to$ `NodeDecommissionIntent`)

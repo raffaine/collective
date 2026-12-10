@@ -75,6 +75,53 @@ flowchart TD
     RagFeedstock --> IotaBindery --> BetaSneakernet --> InquiryTriad
 ```
 
+### 3.3 Montage 4: `SocraticTutorToGuildmarkLearningMontageV50` (`IotaSocraticTutorInquiryProcess` — Multilingual Socratic Inquiry, Pluggable Simulators & `Guildmark` Handoff)
+
+Executable BPMN 2.0 workflow for ***Socratic Tutor*** (`/l6/iota/socratic-tutor`): keeps curiosity transcripts $100\%$ private in $R_0$ (`0` smartphone flash writes), provokes inquiry with exact Alexandria paragraph citations (`socraticInquiryOverDirectAnswersEnforced == true`, `aiTeachingOrMentorReplacementForbidden == true`), resolves pluggable domain simulation tools via local open software $\to$ `Scenario Zero` missing-tool commissioning $\to$ open-source-first (commercial-permitted) Layer 7 fallback (`oasisSingleGodToolMythRejected == true`), and issues a zero-leakage handoff to **`Scenario Kappa`'s *Guildmark***:
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                  xmlns:col="https://w3id.org/collective/v1/bpmn-ext#"
+                  id="Defs_IotaSocraticTutorInquiryV50"
+                  targetNamespace="https://w3id.org/collective/v1/iota">
+
+  <bpmn:process id="IotaSocraticTutorInquiryProcess"
+                name="Socratic Tutor Multilingual Digital Inquiry, Pluggable Simulators &amp; Zero-Leakage Guildmark Handoff"
+                isExecutable="true"
+                col:zeroFloatVerified="true">
+
+    <bpmn:startEvent id="Start_SocraticCuriositySession" name="Open Socratic Tutor (/l6/iota/socratic-tutor) in Volatile R0 RAM / Pocket Drive (studentQueryR0PrivateVerified == true, smartphonePermanentStorageForbidden == true)" />
+
+    <bpmn:serviceTask id="Task_RetrieveAlexandriaCitationsAndFormulateInquiry" name="Ground Multilingual Query in Exact Offline Alexandria Paragraph Citations &amp; Provoke Socratic Inquiry Questions (socraticInquiryOverDirectAnswersEnforced == true, aiTeachingOrMentorReplacementForbidden == true)"
+                      col:daemon="col-commonsd" />
+    <bpmn:sequenceFlow id="Flow_ST01" sourceRef="Start_SocraticCuriositySession" targetRef="Task_RetrieveAlexandriaCitationsAndFormulateInquiry" />
+
+    <bpmn:exclusiveGateway id="Gateway_ResolveDomainSimulationTool" name="Does Local Sovereign Domain Simulator Exist? (Oasis Is One Tool Among Many, Not a God-Tool)" />
+    <bpmn:sequenceFlow id="Flow_ST02" sourceRef="Task_RetrieveAlexandriaCitationsAndFormulateInquiry" targetRef="Gateway_ResolveDomainSimulationTool" />
+
+    <bpmn:serviceTask id="Task_LaunchLocalDomainSimulator" name="Tier 1: Launch Local Domain-Fitted Simulator (SPICE/KiCad, CNC Backplotter, Chem Lab, Acoustics, or Oasis When Spatial Fit Applies)"
+                      col:daemon="col-execd" />
+    <bpmn:sequenceFlow id="Flow_ST02_Local" sourceRef="Gateway_ResolveDomainSimulationTool" targetRef="Task_LaunchLocalDomainSimulator" />
+
+    <bpmn:serviceTask id="Task_CommissionZeroAndL7FallbackTool" name="Tier 2/3: Commission Missing Tool in Scenario Zero &amp; Reach Layer 7 Preferring Open-Source/Free Models &amp; Tools First (Commercial Permitted Sandboxed When Needed)"
+                      col:daemon="col-gatewayd" />
+    <bpmn:sequenceFlow id="Flow_ST02_Bridge" sourceRef="Gateway_ResolveDomainSimulationTool" targetRef="Task_CommissionZeroAndL7FallbackTool" />
+
+    <bpmn:exclusiveGateway id="Gateway_JoinExplorationAndMentorInvite" name="Converge Inquiry Exploration &amp; Surface Human Mentor / Inquiry Circle Invitation" />
+    <bpmn:sequenceFlow id="Flow_ST03_Local" sourceRef="Task_LaunchLocalDomainSimulator" targetRef="Gateway_JoinExplorationAndMentorInvite" />
+    <bpmn:sequenceFlow id="Flow_ST03_Bridge" sourceRef="Task_CommissionZeroAndL7FallbackTool" targetRef="Gateway_JoinExplorationAndMentorInvite" />
+
+    <bpmn:serviceTask id="Task_EmitZeroLeakageGuildmarkHandoff" name="Emit Zero-Leakage Conceptual Readiness Handoff to Scenario Kappa Guildmark (/l6/kappa/guildmark) &amp; Keep All Q&amp;A Transcripts Strictly Local in R0"
+                      col:daemon="col-commonsd" />
+    <bpmn:sequenceFlow id="Flow_ST04" sourceRef="Gateway_JoinExplorationAndMentorInvite" targetRef="Task_EmitZeroLeakageGuildmarkHandoff" />
+
+    <bpmn:endEvent id="End_SocraticSessionComplete" name="Socratic Tutor Exploration Complete (0 Node Transcripts Persisted, Human Mentorship &amp; Guildmark Ready)" />
+    <bpmn:sequenceFlow id="Flow_ST05" sourceRef="Task_EmitZeroLeakageGuildmarkHandoff" targetRef="End_SocraticSessionComplete" />
+  </bpmn:process>
+</bpmn:definitions>
+```
+
 ---
 
 ## 4. Autopoietic Node Lifecycle BPMN Workflow (`NodeGenesisIntent` $\to$ `NodeEvolutionIntent` $\to$ `NodeDecommissionIntent`)

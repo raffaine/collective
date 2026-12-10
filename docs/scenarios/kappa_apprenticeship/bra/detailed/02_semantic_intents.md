@@ -237,6 +237,63 @@ Conecta o `Cenário Iota` (atualizações empíricas replicadas $N \ge 3$ e inve
 }
 ```
 
+### 2.9 `GuildmarkEmbodiedCertificationIntent` (`LENS-KAPPA-GUILDMARK`, `/l6/kappa/guildmark` — Lente Irmã do *Socratic Tutor* do `Cenário Iota` na `SocraticTutorToGuildmarkLearningMontageV50`)
+Conduz a certificação `T1` $\to$ `T4` desde a passagem conceitual sem vazamento do *Socratic Tutor*, passando pelo `BKT` privado em $R_0$, simuladores plugáveis adequados ao domínio (ponte de ferramentas ausentes no `Cenário Zero` + fallback open-source primeiro, comerciais permitidos na Camada 7), prática mentorada sob coleira `BLE` e Bancas `3-de-3` estritamente humanas (`aiSoloSafetyCertificationBanned == true`) para emitir credenciais `BBS+` em `< 50 ms`:
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "kappa": "https://w3id.org/collective/v1/kappa#",
+    "id": "@id",
+    "type": "@type",
+    "montageType": "kappa:montageType",
+    "lensId": "kappa:lensId",
+    "lensRoute": "kappa:lensRoute",
+    "companionIotaLensId": "kappa:companionIotaLensId",
+    "aiSoloSafetyCertificationBanned": "kappa:aiSoloSafetyCertificationBanned",
+    "surveillanceProctoringAndKeystrokeLoggingBanned": "kappa:surveillanceProctoringAndKeystrokeLoggingBanned",
+    "publicMistakeTelemetryPermitted": "kappa:publicMistakeTelemetryPermitted",
+    "bktReadinessThresholdBp": "kappa:bktReadinessThresholdBp",
+    "omicronKinshipOverlapCount": "kappa:omicronKinshipOverlapCount",
+    "bbsPlusUnlockLatencyMaxMs": "kappa:bbsPlusUnlockLatencyMaxMs",
+    "pluggableDomainSimulationToolingEnabled": "kappa:pluggableDomainSimulationToolingEnabled",
+    "oasisSingleGodToolMythRejected": "kappa:oasisSingleGodToolMythRejected",
+    "scenarioZeroMissingToolCommissionBridgeEnabled": "kappa:scenarioZeroMissingToolCommissionBridgeEnabled",
+    "l7OpenSourceAndFreeToolPreferenceEnforced": "kappa:l7OpenSourceAndFreeToolPreferenceEnforced",
+    "l7CommercialToolFallbackPermittedWhenNeeded": "kappa:l7CommercialToolFallbackPermittedWhenNeeded",
+    "certificationProgressionStages": "kappa:certificationProgressionStages"
+  },
+  "id": "urn:uuid:8b12b123-4411-4111-9111-000000000013",
+  "type": "GuildmarkEmbodiedCertificationIntent",
+  "montageType": "SocraticTutorToGuildmarkLearningMontageV50",
+  "lensId": "LENS-KAPPA-GUILDMARK",
+  "lensRoute": "/l6/kappa/guildmark",
+  "companionIotaLensId": "LENS-IOTA-SOCRATIC-TUTOR",
+  "aiSoloSafetyCertificationBanned": true,
+  "surveillanceProctoringAndKeystrokeLoggingBanned": true,
+  "publicMistakeTelemetryPermitted": false,
+  "bktReadinessThresholdBp": 9620,
+  "omicronKinshipOverlapCount": 0,
+  "bbsPlusUnlockLatencyMaxMs": 32,
+  "pluggableDomainSimulationToolingEnabled": true,
+  "oasisSingleGodToolMythRejected": true,
+  "scenarioZeroMissingToolCommissionBridgeEnabled": true,
+  "l7OpenSourceAndFreeToolPreferenceEnforced": true,
+  "l7CommercialToolFallbackPermittedWhenNeeded": true,
+  "certificationProgressionStages": [
+    "STAGE_1_SOCRATIC_TUTOR_ZERO_LEAKAGE_HANDOFF_AND_R0_BKT",
+    "STAGE_2_PLUGGABLE_DOMAIN_SIMULATOR_REHEARSAL_T1_UNLOCK",
+    "STAGE_3_MENTORED_BENCH_PRACTICE_2000MM_BLE_TETHER",
+    "STAGE_4_HUMAN_3_OF_3_CAPSTONE_AND_UNLINKABLE_BBS_PLUS_MINT"
+  ]
+}
+```
+* **Leitura Determinística de Estágio 4 (PT-BR):**
+  > *"Abrindo ***Guildmark*** (`LENS-KAPPA-GUILDMARK`, `/l6/kappa/guildmark`, `bktReadinessThresholdBp: 9.620 bp >= 9.500 bp`, `omicronKinshipOverlapCount: 0`, `bbsPlusUnlockLatencyMaxMs: 32 ms <= 50 ms`, registrado sem telemetria de erros no Livro-Contábil):*
+  > *• **Autoridade de Segurança Estritamente Humana (`aiSoloSafetyCertificationBanned: true`, `surveillanceProctoringAndKeystrokeLoggingBanned: true`):** Recebe prontidão conceitual sem vazamento do ***Socratic Tutor*** (`/l6/iota/socratic-tutor`), mantendo toda assinatura de segurança exclusivamente nas mãos de 3 examinadores humanos independentes (`0` certificação por IA, `0` fiscalização por câmera, `0` telemetria pública de erros).*
+  > *• **Simuladores Plugáveis por Domínio (`oasisSingleGodToolMythRejected: true`):** Usa o melhor simulador local do ofício, encomenda ferramentas ausentes no `Cenário Zero` ou recorre de forma limpa à Camada 7 (open-source/gratuitos primeiro, comerciais permitidos quando necessário)."*
+
 ---
 
 ## 3. Cascata Determinística de 3 Níveis do Solver da Camada 4 (`SCN-KAPPA-APPRENTICE`)
