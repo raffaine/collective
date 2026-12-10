@@ -162,6 +162,121 @@ col:AnonymousOpenHearthDisasterRefugePassV50Shape a sh:NodeShape ;
         sh:minCount 1 ; sh:maxCount 1 ;
         sh:description "Token R0_GUEST da Via 4 acolhendo qualquer vizinho ou desabrigado no salão filtrado por HEPA do Refúgio de Lareira Aberta com abrigo aquecido, sopa quente, recarga de celular e primeiros socorros com zero documento e taxa de 0 uJ."
     ] .
+
+col:RefugeGridDownMutualAidShape a sh:NodeShape ;
+    sh:targetClass col:RefugeGridDownMutualAidIntent ;
+    sh:closed true ;
+    sh:property [
+        sh:path col:islandingBreakerTripMaxMs ;
+        sh:datatype xsd:long ;
+        sh:maxInclusive 16 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Transição de ilhamento IEEE 1547 em estado sólido em <= 16 ms para modo de ajuda mútua sem rede."
+    ] ;
+    sh:property [
+        sh:path col:welfareSweepDeadlineS ;
+        sh:datatype xsd:long ;
+        sh:maxInclusive 1800 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Ronda presencial obrigatória em <= 1.800 s (30 min) para oxigênio/insulina, idosos (Fi), bebês (Delta), cadeirantes (Beta) e animais companheiros."
+    ] ;
+    sh:property [
+        sh:path col:emergencyDurationMaxSec ;
+        sh:datatype xsd:long ;
+        sh:maxInclusive 259200 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Pôr-do-sol constitucional antiautoritário de 72 horas (259.200 s) em relógio monotônico de hardware."
+    ] ;
+    sh:property [
+        sh:path col:openHearthNeighborRefugeFeeUj ;
+        sh:datatype xsd:long ;
+        sh:hasValue 0 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Taxa incondicional de 0 uJ / R$ 0,00 no Livro-Contábil para todos os vizinhos da Camada 7 acolhidos no Refúgio."
+    ] ;
+    sh:property [
+        sh:path col:domesticCareTokenMinting ;
+        sh:datatype xsd:long ;
+        sh:hasValue 0 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Abrigo emergencial, sopa, primeiros socorros e resgates emitem zero tokens de dívida no Livro-Contábil."
+    ] ;
+    sh:property [
+        sh:path col:coldChainMinTempMk ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 275150 ;
+        sh:minCount 1 ; sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path col:coldChainMaxTempMk ;
+        sh:datatype xsd:long ;
+        sh:maxInclusive 277150 ;
+        sh:minCount 1 ; sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path col:zeroCloudOrCellularDependencyVerified ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Refúgio (LENS-UPSILON-REFUGE) opera 100% offline via E-Ink 0 mW, LoRa Reticulum e mensageiros DTN do Cenário Beta."
+    ] ;
+    sh:property [
+        sh:path col:smartphonePermanentStorageForbidden ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path col:streetSideCaptiveRefugeBoardActive ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Irradia quadro cativo local R0_GUEST na calçada para vizinhos da Camada 7 quando torres celulares caem."
+    ] ;
+    sh:property [
+        sh:path col:companionAnimalEvacuationParityGuaranteed ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Animais companheiros são evacuados e abrigados junto aos seus humanos para que ninguém fique para trás em enchentes ou geadas."
+    ] ;
+    sh:property [
+        sh:path col:antiRumorFieldAttestationRequired ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Substitui boatos virais de pânico por fatos de campo carimbados e assinados em hardware."
+    ] ;
+    sh:property [
+        sh:path col:ostensiveWeaponsUniformsAndPanopticonBanned ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path col:martialLawOrCivicRightsSuspensionBanned ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path col:shockVerifiedJubileeEligible ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path col:storageVolumeCm3 ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
+        sh:minCount 1 ; sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path col:transportMassMg ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
+        sh:minCount 1 ; sh:maxCount 1
+    ] .
 ```
 
 ---

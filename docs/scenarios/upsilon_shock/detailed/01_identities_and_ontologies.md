@@ -162,6 +162,121 @@ col:AnonymousOpenHearthDisasterRefugePassV50Shape a sh:NodeShape ;
         sh:minCount 1 ; sh:maxCount 1 ;
         sh:description "Pathway 4 R0_GUEST token welcoming any neighbor or displaced person into the HEPA-filtered Open-Hearth Refuge for warm shelter, hot soup, device charging, and first aid with zero ID and 0 uJ fee."
     ] .
+
+col:RefugeGridDownMutualAidShape a sh:NodeShape ;
+    sh:targetClass col:RefugeGridDownMutualAidIntent ;
+    sh:closed true ;
+    sh:property [
+        sh:path col:islandingBreakerTripMaxMs ;
+        sh:datatype xsd:long ;
+        sh:maxInclusive 16 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Sub-16 ms solid-state IEEE 1547 islanding transition into grid-down mutual-aid mode."
+    ] ;
+    sh:property [
+        sh:path col:welfareSweepDeadlineS ;
+        sh:datatype xsd:long ;
+        sh:maxInclusive 1800 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Mandatory <= 1,800 s (30-minute) door-knock welfare sweep for oxygen/insulin medical power, elders (Phi), infants (Delta), wheelchair users (Beta), and companion animals."
+    ] ;
+    sh:property [
+        sh:path col:emergencyDurationMaxSec ;
+        sh:datatype xsd:long ;
+        sh:maxInclusive 259200 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Hard-coded monotonic 72-hour (259,200 s) anti-authoritarian sunset on emergency triage delegations."
+    ] ;
+    sh:property [
+        sh:path col:openHearthNeighborRefugeFeeUj ;
+        sh:datatype xsd:long ;
+        sh:hasValue 0 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Unconditional 0 uJ / $0 fee for all surrounding Layer 7 neighbors entering Refuge."
+    ] ;
+    sh:property [
+        sh:path col:domesticCareTokenMinting ;
+        sh:datatype xsd:long ;
+        sh:hasValue 0 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Emergency shelter, soup, first aid, and rescue runs mint zero internal debt tokens."
+    ] ;
+    sh:property [
+        sh:path col:coldChainMinTempMk ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 275150 ;
+        sh:minCount 1 ; sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path col:coldChainMaxTempMk ;
+        sh:datatype xsd:long ;
+        sh:maxInclusive 277150 ;
+        sh:minCount 1 ; sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path col:zeroCloudOrCellularDependencyVerified ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Refuge (LENS-UPSILON-REFUGE) operates 100% offline via 0-mW E-Ink, LoRa Reticulum, and Beta DTN couriers."
+    ] ;
+    sh:property [
+        sh:path col:smartphonePermanentStorageForbidden ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path col:streetSideCaptiveRefugeBoardActive ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Broadcasts open local R0_GUEST refuge board to surrounding Layer 7 neighbors when cell towers fail."
+    ] ;
+    sh:property [
+        sh:path col:companionAnimalEvacuationParityGuaranteed ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Companion animals evacuate and shelter alongside their humans so nobody stays behind in lethal floods or freezes."
+    ] ;
+    sh:property [
+        sh:path col:antiRumorFieldAttestationRequired ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Replaces viral disaster panic with timestamped, hardware-signed on-site field facts."
+    ] ;
+    sh:property [
+        sh:path col:ostensiveWeaponsUniformsAndPanopticonBanned ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path col:martialLawOrCivicRightsSuspensionBanned ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path col:shockVerifiedJubileeEligible ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path col:storageVolumeCm3 ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
+        sh:minCount 1 ; sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path col:transportMassMg ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
+        sh:minCount 1 ; sh:maxCount 1
+    ] .
 ```
 
 ---

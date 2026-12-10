@@ -188,6 +188,60 @@
 }
 ```
 
+### 3.3 Montagem 3: `RefugeGridDownMutualAidAndClimateShockMontageV50` (*Refúgio* / *Refuge* — `LENS-UPSILON-REFUGE`, `/l6/upsilon/refuge`, `RefugeGridDownMutualAidIntent`)
+Desperta a ajuda mútua de bairro 100% offline via LoRa/DTN/E-Ink 0 mW durante choques climáticos e apagões reais (enchentes catastróficas como no Rio Grande do Sul em 2024, apagões urbanos prolongados em São Paulo e tempestades de gelo *verglas* / domos de calor de Montreal), unindo o **Cenário Ípsilon**, **Cenário Beta** (enlaces LoRa/DTN, quadro cativo de calçada `R0_GUEST` e evacuação acessível individual/barco), **Cenário Qui** (triagem Zero-LLM, concentradores de oxigênio e cadeia fria `[275.150, 277.150] mK` de insulina/soros), **Cenário Gama** (caldeirões de sopa quente a lenha/solar e água potável), **Cenário Zeta** (salões `HEPA` aquecidos/resfriados + leitos voluntários de contingência *Luz de Varanda* com paridade para animais companheiros) e **Cenário Psi** (fatos de campo anti-boatos e rondas de lanternas não-ostensivas sob o pôr-do-sol rígido de 72 horas em hardware):
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "col": "https://w3id.org/collective/v1/",
+    "intentId": "col:intentId",
+    "intentType": "@type",
+    "targetNodeDid": "col:targetNodeDid",
+    "islandingBreakerTripMaxMs": "col:islandingBreakerTripMaxMs",
+    "welfareSweepDeadlineS": "col:welfareSweepDeadlineS",
+    "emergencyDurationMaxSec": "col:emergencyDurationMaxSec",
+    "openHearthNeighborRefugeFeeUj": "col:openHearthNeighborRefugeFeeUj",
+    "domesticCareTokenMinting": "col:domesticCareTokenMinting",
+    "coldChainMinTempMk": "col:coldChainMinTempMk",
+    "coldChainMaxTempMk": "col:coldChainMaxTempMk",
+    "zeroCloudOrCellularDependencyVerified": "col:zeroCloudOrCellularDependencyVerified",
+    "smartphonePermanentStorageForbidden": "col:smartphonePermanentStorageForbidden",
+    "streetSideCaptiveRefugeBoardActive": "col:streetSideCaptiveRefugeBoardActive",
+    "companionAnimalEvacuationParityGuaranteed": "col:companionAnimalEvacuationParityGuaranteed",
+    "antiRumorFieldAttestationRequired": "col:antiRumorFieldAttestationRequired",
+    "ostensiveWeaponsUniformsAndPanopticonBanned": "col:ostensiveWeaponsUniformsAndPanopticonBanned",
+    "martialLawOrCivicRightsSuspensionBanned": "col:martialLawOrCivicRightsSuspensionBanned",
+    "shockVerifiedJubileeEligible": "col:shockVerifiedJubileeEligible",
+    "storageVolumeCm3": "col:storageVolumeCm3",
+    "transportMassMg": "col:transportMassMg"
+  },
+  "intentId": "urn:uuid:4d601017-ae01-4a60-8c11-000100020007",
+  "intentType": ["col:RefugeGridDownMutualAidIntent", "col:RefugeGridDownMutualAidAndClimateShockMontageV50"],
+  "targetNodeDid": "did:col:upsilon:open-hearth-refuge-01",
+  "islandingBreakerTripMaxMs": 12,
+  "welfareSweepDeadlineS": 1800,
+  "emergencyDurationMaxSec": 259200,
+  "openHearthNeighborRefugeFeeUj": 0,
+  "domesticCareTokenMinting": 0,
+  "coldChainMinTempMk": 275150,
+  "coldChainMaxTempMk": 277150,
+  "zeroCloudOrCellularDependencyVerified": true,
+  "smartphonePermanentStorageForbidden": true,
+  "streetSideCaptiveRefugeBoardActive": true,
+  "companionAnimalEvacuationParityGuaranteed": true,
+  "antiRumorFieldAttestationRequired": true,
+  "ostensiveWeaponsUniformsAndPanopticonBanned": true,
+  "martialLawOrCivicRightsSuspensionBanned": true,
+  "shockVerifiedJubileeEligible": true,
+  "storageVolumeCm3": 3200000,
+  "transportMassMg": 640000000
+}
+```
+
+> **Leitura Determinística Obrigatória Estágio 4 (*Refúgio*):** Antes de ativar ou renovar uma postura de emergência *Refúgio*, o console E-Ink `0 mW` e o pager LoRa exibem: *"Microgrid ilhado em `<= 16 ms`; zero dependência de nuvem ou celular; quadro cativo `R0_GUEST` na calçada aberto a todos os vizinhos a `0 uJ` / `R$ 0,00` no Livro-Contábil; ronda presencial em `<= 30 min` para energia médica, idosos, bebês e animais companheiros; apenas fatos de campo assinados anti-boatos; zero armas ou estado de sítio; relógio pôr-do-sol de 72 horas (`259.200 s`) armado em hardware."*
+
 ---
 
 ## 4. Intenções Autopoéticas do Ciclo de Vida do Nó e da Ontologia (`v3.3`)

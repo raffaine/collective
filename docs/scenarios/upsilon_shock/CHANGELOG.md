@@ -4,6 +4,16 @@ This log records why architectural changes were made across versions of `SCN-UPS
 
 ---
 
+## `v3.4` (2026-12-10) — *Refuge* (*Refúgio*) L6 Lens: Grid-Down LoRa/DTN Mutual Aid, Street-Side Captive Board, Companion-Animal Evacuation Parity & Anti-Rumor Field Facts (`RefugeGridDownMutualAidAndClimateShockMontageV50`)
+* **What Changed:** Added the ***Refuge*** / ***Refúgio*** Layer 6 lens (`LENS-UPSILON-REFUGE`, `/l6/upsilon/refuge`), canonical intent `RefugeGridDownMutualAidIntent`, W3C `SHACL` shape `col:RefugeGridDownMutualAidShape`, Montage 3 (`RefugeGridDownMutualAidAndClimateShockMontageV50`), and executable BPMN 2.0 XML workflow `UpsilonRefugeGridDownMutualAidProcess` (`col:zeroFloatVerified="true"`) across [README.md](./README.md), [bra/README.md](./bra/README.md), and the detailed EN + PT-BR modules (`01`, `02`, `05`), with reciprocal bridges in `Scenario Beta`, `Scenario Chi`, `Scenario Gamma`, `Scenario Zeta`, and `Scenario Psi`.
+* **Key Real-World Grounding & Constitutional Guarantees Recorded in `v3.4`:**
+  1. **Grounded in Real Climate & Grid Shocks:** Explicitly engineered for multi-day floods (2024 Rio Grande do Sul), urban storm blackouts (São Paulo), and winter ice storms (*verglas*) & summer heat domes (Montreal) without relying on cell towers or cloud platforms (`zeroCloudOrCellularDependencyVerified == true`, `smartphonePermanentStorageForbidden == true`).
+  2. **Street-Side `R0_GUEST` Captive Refuge Board (`streetSideCaptiveRefugeBoardActive == true`, `openHearthNeighborRefugeFeeUj == 0`):** Broadcasts open HEPA/warm/cooled shelter, clean water, phone charging, and `Scenario Gamma` hot soup directly to surrounding Layer 7 neighbors over offline Wi-Fi and `0 mW` bistable E-Ink.
+  3. **30-Minute Medical-Power, Vulnerable-Resident & Companion-Animal Welfare Sweep (`welfareSweepDeadlineS <= 1800`, `companionAnimalEvacuationParityGuaranteed == true`):** Protects oxygen concentrators, `Scenario Chi` `[275150, 277150] mK` insulin/antivenom cold chains, `Scenario Beta` accessible wheelchair evacuation, elders (`Phi`), infants (`Delta`), and accompanying companion animals.
+  4. **Anti-Rumor Field-Verified Facts & Hard 72-Hour Anti-Authoritarian Sunset:** Requires hardware-signed field attestations (`antiRumorFieldAttestationRequired == true`), pairs with `Scenario Psi` non-ostensive lantern safety walks (`ostensiveWeaponsUniformsAndPanopticonBanned == true`), bans martial-law suspension of civic rights (`martialLawOrCivicRightsSuspensionBanned == true`), and auto-expires emergency delegations at `<= 259200 s` (`72 hours`).
+
+---
+
 ## `v3.3` (2026-11-23) — Autopoietic Node & Ontological Lifecycle Philosophy + Detailed Bilingual Engineering Suite
 * **What Changed:** Upgraded Scenario Upsilon (`SCN-UPSILON-SHOCK`) to the `v3.3` standard in both the global English ([README.md](./README.md), [detailed/](./detailed/README.md)) and Brazilian & Lusophone Portuguese ([bra/README.md](./bra/README.md), [bra/detailed/](./bra/detailed/README.md)) editions.
 * **Key Architectural Additions Recorded in `v3.3`:**

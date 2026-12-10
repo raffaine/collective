@@ -81,3 +81,27 @@ flowchart LR
     D["NodeDecommissionIntent (Descomissionamento Limpo de 6 Portões)\n1. Continuidade de Refúgio e Ronda de Idosos | 2. 0 Poderes Emergenciais Residuais\n3. Dotação Zero-Desperdício Bateria/HEPA/Despensa | 4. Três Bibliotecas e BBS+ | 5. L3=0 | 6. KMS <100ms"]
     G --> E --> D
 ```
+
+---
+
+## 5. Fluxo Executável BPMN 2.0 XML da Montagem 3: *Refúgio* — Ajuda Mútua Sem Rede, Paridade de Evacuação com Animais Companheiros & Fatos Anti-Boatos (`UpsilonRefugeGridDownMutualAidProcess`)
+
+Compila `RefugeGridDownMutualAidIntent` (`RefugeGridDownMutualAidAndClimateShockMontageV50`, `LENS-UPSILON-REFUGE`, `/l6/upsilon/refuge`) através do **Cenário Ípsilon**, **Cenário Beta**, **Cenário Qui**, **Cenário Gama**, **Cenário Zeta** e **Cenário Psi** — resistindo a enchentes prolongadas, apagões de temporais urbanos, tempestades de gelo (*verglas*) e domos de calor com zero dependência de celular/nuvem e pôr-do-sol rígido de 72 horas em hardware:
+
+```xml
+<bpmn:process id="UpsilonRefugeGridDownMutualAidProcess"
+              xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+              xmlns:col="https://w3id.org/collective/v1/bpmn-ext#"
+              isExecutable="true"
+              col:zeroFloatVerified="true">
+  <bpmn:startEvent id="Start_RefugeShockDetected" name="Apagao, Enchente, Tempestade de Gelo, Fumaca ou Domo de Calor Detectado (RefugeGridDownMutualAidIntent)"/>
+  <bpmn:serviceTask id="Task_Sub16msIslandAndWakeRefuge" name="Ipsilon Dominio A: Abrir Disjuntor IEEE 1547 (&lt;= 16 ms), Travar Energia Nivel 1/2 &amp; Acordar E-Ink 0 mW + LoRa Reticulum (zeroCloudOrCellularDependencyVerified == true)"/>
+  <bpmn:parallelGateway id="Fork_GridDownMutualAid" name="Iniciar Quadro Cativo de Calcada, Ronda de 30 Min &amp; Ajuda Mutua de Lareira Aberta"/>
+  <bpmn:serviceTask id="Task_BetaStreetCaptiveBoardAndDtn" name="Beta &amp; Ipsilon: Irradiar Quadro Cativo R0_GUEST na Calcada (0 uJ) &amp; Executar Relays DTN de Bicicleta/Barco (storageVolumeCm3, transportMassMg)"/>
+  <bpmn:serviceTask id="Task_30MinMedicalElderAnimalSweep" name="Qui, Beta, Fi &amp; Delta: Concluir Ronda &lt;= 1.800 s para Oxigenio/Insulina (275.150..277.150 mK), Idosos, Bebes &amp; Paridade de Evacuacao com Animais Companheiros"/>
+  <bpmn:serviceTask id="Task_GammaSoupZetaRefugeAndPsiFacts" name="Gama, Zeta &amp; Psi: Servir Sopa Quente Gratuita, Abrir Saloes HEPA + Leitos Luz de Varanda, Fixar Fatos de Campo Anti-Boatos &amp; Rondas de Lanternas Nao-Ostensivas"/>
+  <bpmn:parallelGateway id="Join_GridDownMutualAid" name="Todos os Lacos de Ajuda Mutua Sem Rede Ativos"/>
+  <bpmn:serviceTask id="Task_Enforce72hHardwareSunsetAndJubilee" name="Ipsilon Dominio B: Impor Por-do-Sol Monotonico de 259.200 s (72h) (martialLawOrCivicRightsSuspensionBanned == true) &amp; Acionar ShockVerifiedJubileeRatification"/>
+  <bpmn:endEvent id="End_PeacetimeRestored" name="Governanca de Tempo de Paz Restaurada &amp; Deficits BCC de Nos Irmaos Atingidos Zerados no Livro-Contabil"/>
+</bpmn:process>
+```

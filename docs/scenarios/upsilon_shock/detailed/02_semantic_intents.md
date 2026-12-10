@@ -188,6 +188,60 @@
 }
 ```
 
+### 3.3 Montage 3: `RefugeGridDownMutualAidAndClimateShockMontageV50` (*Refuge* — `LENS-UPSILON-REFUGE`, `/l6/upsilon/refuge`, `RefugeGridDownMutualAidIntent`)
+Wakes offline LoRa/DTN/0-mW E-Ink neighborhood mutual aid during real-world climate and grid shocks (catastrophic floods, multi-day urban storm blackouts, winter ice storms/*verglas*, and summer heat domes), uniting **Scenario Upsilon**, **Scenario Beta** (LoRa/DTN relays, street-side `R0_GUEST` captive refuge board, and accessible single-rider/raft evacuation), **Scenario Chi** (Zero-LLM first aid, oxygen concentrators & `[275150, 277150] mK` insulin/antivenom cold chains), **Scenario Gamma** (wood/solar big-pot hot soup & potable water), **Scenario Zeta** (HEPA/warm/cooled commons refuge halls + voluntary *Porchlight* surge beds with companion-animal evacuation parity), and **Scenario Psi** (anti-rumor field-verified facts & non-ostensive lantern walks under the hard 72-hour hardware sunset):
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "col": "https://w3id.org/collective/v1/",
+    "intentId": "col:intentId",
+    "intentType": "@type",
+    "targetNodeDid": "col:targetNodeDid",
+    "islandingBreakerTripMaxMs": "col:islandingBreakerTripMaxMs",
+    "welfareSweepDeadlineS": "col:welfareSweepDeadlineS",
+    "emergencyDurationMaxSec": "col:emergencyDurationMaxSec",
+    "openHearthNeighborRefugeFeeUj": "col:openHearthNeighborRefugeFeeUj",
+    "domesticCareTokenMinting": "col:domesticCareTokenMinting",
+    "coldChainMinTempMk": "col:coldChainMinTempMk",
+    "coldChainMaxTempMk": "col:coldChainMaxTempMk",
+    "zeroCloudOrCellularDependencyVerified": "col:zeroCloudOrCellularDependencyVerified",
+    "smartphonePermanentStorageForbidden": "col:smartphonePermanentStorageForbidden",
+    "streetSideCaptiveRefugeBoardActive": "col:streetSideCaptiveRefugeBoardActive",
+    "companionAnimalEvacuationParityGuaranteed": "col:companionAnimalEvacuationParityGuaranteed",
+    "antiRumorFieldAttestationRequired": "col:antiRumorFieldAttestationRequired",
+    "ostensiveWeaponsUniformsAndPanopticonBanned": "col:ostensiveWeaponsUniformsAndPanopticonBanned",
+    "martialLawOrCivicRightsSuspensionBanned": "col:martialLawOrCivicRightsSuspensionBanned",
+    "shockVerifiedJubileeEligible": "col:shockVerifiedJubileeEligible",
+    "storageVolumeCm3": "col:storageVolumeCm3",
+    "transportMassMg": "col:transportMassMg"
+  },
+  "intentId": "urn:uuid:4d601017-ae01-4a60-8c11-000100020007",
+  "intentType": ["col:RefugeGridDownMutualAidIntent", "col:RefugeGridDownMutualAidAndClimateShockMontageV50"],
+  "targetNodeDid": "did:col:upsilon:open-hearth-refuge-01",
+  "islandingBreakerTripMaxMs": 12,
+  "welfareSweepDeadlineS": 1800,
+  "emergencyDurationMaxSec": 259200,
+  "openHearthNeighborRefugeFeeUj": 0,
+  "domesticCareTokenMinting": 0,
+  "coldChainMinTempMk": 275150,
+  "coldChainMaxTempMk": 277150,
+  "zeroCloudOrCellularDependencyVerified": true,
+  "smartphonePermanentStorageForbidden": true,
+  "streetSideCaptiveRefugeBoardActive": true,
+  "companionAnimalEvacuationParityGuaranteed": true,
+  "antiRumorFieldAttestationRequired": true,
+  "ostensiveWeaponsUniformsAndPanopticonBanned": true,
+  "martialLawOrCivicRightsSuspensionBanned": true,
+  "shockVerifiedJubileeEligible": true,
+  "storageVolumeCm3": 3200000,
+  "transportMassMg": 640000000
+}
+```
+
+> **Mandatory Stage 4 Deterministic Read-Back (*Refuge*):** Before activating or renewing a *Refuge* emergency posture, the 0-mW E-Ink console and LoRa pager read back: *"Grid islanded in `<= 16 ms`; zero cloud/cellular dependency; street-side `R0_GUEST` refuge board open to all neighbors at `0 uJ` / `$0`; `<= 30 min` door-knock sweep for medical power, elders, infants & companion animals; anti-rumor signed field facts only; zero weapons/martial law; monotonic 72-hour (`259,200 s`) hardware sunset armed."*
+
 ---
 
 ## 4. Autopoietic Node & Ontological Lifecycle Intents (`v3.3`)

@@ -81,3 +81,27 @@ flowchart LR
     D["NodeDecommissionIntent (6-Gate Clean Termination)\n1. Active Refuge & Elder-Check Handover | 2. 0 Residual Emergency Powers\n3. Zero-Waste Battery/HEPA/Larder Endowment | 4. Three Libraries & BBS+ | 5. L3=0 | 6. <100ms KMS"]
     G --> E --> D
 ```
+
+---
+
+## 5. Montage 3 Executable BPMN 2.0 XML Workflow: *Refuge* Grid-Down Mutual Aid, Companion-Animal Evacuation Parity & Anti-Rumor Field Coordination (`UpsilonRefugeGridDownMutualAidProcess`)
+
+Compiles `RefugeGridDownMutualAidIntent` (`RefugeGridDownMutualAidAndClimateShockMontageV50`, `LENS-UPSILON-REFUGE`, `/l6/upsilon/refuge`) across **Scenario Upsilon**, **Scenario Beta**, **Scenario Chi**, **Scenario Gamma**, **Scenario Zeta**, and **Scenario Psi**—withstanding multi-day floods, urban storm blackouts, winter ice storms (*verglas*), and heat domes with zero cellular/cloud dependency and a hard monotonic 72-hour sunset:
+
+```xml
+<bpmn:process id="UpsilonRefugeGridDownMutualAidProcess"
+              xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+              xmlns:col="https://w3id.org/collective/v1/bpmn-ext#"
+              isExecutable="true"
+              col:zeroFloatVerified="true">
+  <bpmn:startEvent id="Start_RefugeShockDetected" name="Grid Collapse, Flood, Ice Storm, Smoke Plume or Heat Dome Detected (RefugeGridDownMutualAidIntent)"/>
+  <bpmn:serviceTask id="Task_Sub16msIslandAndWakeRefuge" name="Upsilon Domain A: Trip IEEE 1547 Islanding Breaker (&lt;= 16 ms), Lock Tier 1/2 Power &amp; Wake 0-mW E-Ink + LoRa Reticulum (zeroCloudOrCellularDependencyVerified == true)"/>
+  <bpmn:parallelGateway id="Fork_GridDownMutualAid" name="Launch Street-Side Captive Board, 30-Min Welfare Sweep &amp; Open-Hearth Mutual Aid"/>
+  <bpmn:serviceTask id="Task_BetaStreetCaptiveBoardAndDtn" name="Beta &amp; Upsilon: Broadcast Street-Side R0_GUEST Captive Refuge Board (0 uJ) &amp; Run Bike/Raft DTN Relays (storageVolumeCm3, transportMassMg)"/>
+  <bpmn:serviceTask id="Task_30MinMedicalElderAnimalSweep" name="Chi, Beta, Phi &amp; Delta: Complete &lt;= 1,800 s Welfare Sweep for Oxygen/Insulin Cold Chain (275,150..277,150 mK), Elders, Infants &amp; Companion-Animal Evacuation Parity"/>
+  <bpmn:serviceTask id="Task_GammaSoupZetaRefugeAndPsiFacts" name="Gamma, Zeta &amp; Psi: Serve Free Hot Soup, Open HEPA + Voluntary Porchlight Surge Beds, Pin Signed Anti-Rumor Field Facts &amp; Run Non-Ostensive Lantern Walks"/>
+  <bpmn:parallelGateway id="Join_GridDownMutualAid" name="All Grid-Down Mutual Aid Loops Active"/>
+  <bpmn:serviceTask id="Task_Enforce72hHardwareSunsetAndJubilee" name="Upsilon Domain B: Enforce Hard 259,200 s (72h) Monotonic Sunset (martialLawOrCivicRightsSuspensionBanned == true) &amp; Trigger ShockVerifiedJubileeRatification"/>
+  <bpmn:endEvent id="End_PeacetimeRestored" name="Peacetime Governance Restored &amp; Damaged Sister-Node BCC Deficits Reset to 0 uJ"/>
+</bpmn:process>
+```
