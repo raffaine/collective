@@ -160,6 +160,59 @@ Adiciona permanentemente um corredor de 14 hectares de araucárias/castanheiras 
 }
 ```
 
+### 2.5 `LivingWatershedAquiferAndWetlandIntent` (`LENS-BETA-ETA-WELLSPRING`, Coancorada com o `Cenário Beta` — `WaterSovereigntyAndLivingWatershedMontageV50`)
+Acopla as cisternas e coletores de águas cinzas livres de PFAS da Artéria 3 (`Cenário Beta`) diretamente às zonas de raízes e círculos de bananeira do `Cenário Eta` (retenção `>= 259.200 s` / 72 horas), valas em curva de nível de recarga do Aquífero Guarani/Cantareira, proteção de nascentes e piso rígido de vazão ecológica `>= 8.000 bp` (`waterShutoffOrPrivatizationBanned: true`).
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "eta": "https://schema.collective.org/v5/eta/"
+  },
+  "@id": "urn:collective:intent:eta-wellspring-watershed:0001",
+  "@type": [
+    "eta:LivingWatershedAquiferAndWetlandIntent",
+    "eta:WaterSovereigntyAndLivingWatershedMontageV50"
+  ],
+  "eta:greywaterWetlandRetentionS": 259200,
+  "eta:instreamEcologicalFlowFloorBp": 8500,
+  "eta:aquiferRechargeExceedsExtractionVerified": true,
+  "eta:greywaterBiocompatibleZeroPfasSoapVerified": true,
+  "eta:riparianSpringSanctuaryProtected": true,
+  "eta:waterShutoffOrPrivatizationBanned": true
+}
+```
+
+### 2.6 `StillwaterPlanetaryWatershedHealingIntent` (`LENS-ETA-STILLWATER`, `/l6/eta/stillwater` — `StillwaterPlanetaryWatershedHealingMontageV50`)
+Fecha o ciclo da autossuficiência da ***Nascente*** (`Cenário Beta`, `/l6/beta/wellspring`) rumo à cura planetária de bacias: desacelerando, espalhando e infiltrando `>= 7.500 bp` da água da chuva, desenterrando córregos urbanos canalizados, monitorando o retorno de macroinvertebrados/anfíbios/peixes (`Cenário Iota`), resfriando ilhas de calor em `>= 3.000 mK` (`3,0 °C`) e garantindo recarga líquida positiva de aquíferos com solidariedade montante–jusante.
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "eta": "https://schema.collective.org/v5/eta/"
+  },
+  "@id": "urn:collective:intent:eta-stillwater-healing:0001",
+  "@type": [
+    "eta:StillwaterPlanetaryWatershedHealingIntent",
+    "eta:StillwaterPlanetaryWatershedHealingMontageV50"
+  ],
+  "eta:wellspringSelfRelianceBridgeVerified": true,
+  "eta:slowSpreadSinkInfiltrationTargetBp": 8200,
+  "eta:culvertedStreamDaylightingOrWetlandRestorationActive": true,
+  "eta:aquiferNetPositiveRechargeVerified": true,
+  "eta:benthicAndAmphibianBiodiversityRecoveryTracked": true,
+  "eta:instreamEcologicalFlowFloorBp": 8500,
+  "eta:riparianCanopyAndSoilSpongeCoolingDeltaMk": 3500,
+  "eta:upstreamDownstreamBioregionalSolidarityBound": true,
+  "eta:waterShutoffOrPrivatizationBanned": true
+}
+```
+
+> **Leitura Determinística Estágio 4 (`PT-BR` — Lente *Água Mansa* `/l6/eta/stillwater`):**
+> * **Fechando o Ciclo (*Nascente* $\to$ *Água Mansa*):** Conecta a autossuficiência Níveis 1–3 do `Cenário Beta` à cura ativa do planeta (`slowSpreadSinkInfiltrationTargetBp: 8.200 bp` / `82% >= 75%`).
+> * **Métricas da Terra Viva:** Desenterramento de córregos ocultos e várzeas ciliares ativo; recarga líquida positiva do Aquífero Guarani verificada; resfriamento de `3,5 °C` (`3.500 mK`) por água viva + dossel; retorno bentônico/anfíbio registrado no `Cenário Iota`; piso fluvial `8.500 bp` protegido montante–jusante.
+
 ---
 
 ## 3. Cascata Determinística de 3 Níveis do Solver da Camada 4 (`SCN-ETA-COPPICE`)

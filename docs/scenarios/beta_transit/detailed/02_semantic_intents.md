@@ -468,3 +468,40 @@ $$\mathcal{F}_{\mathrm{beta}} = \frac{2500 \cdot S_{\mathrm{route}} + 2000 \cdot
   > *• **Natural Landscape (`Scenario Eta`):** Loaded offline watershed contours, `4` potable springs, `Scenario Iota` botany/bird field guide, `<= 25%` ethical foraging gauges, and `Mother-Tree Sanctuary` quiet corridors.*
   > *• **Human Landscape (`Scenario Lambda`):** Loaded vernacular architecture & mural waypoints, `12` multilingual elder/migrant oral histories, `5` open hearth/bathhouse stops, and the valley's `Jukebox`/`Sarau` bioregional soundscape.*
   > *• **Zero Surveillance & Anti-Overtourism:** `0` GPS breadcrumbs (`gpsBreadcrumbTrackingBanned: true`), `0` smartphone flash writes (`smartphonePermanentStorageForbidden: true`, ephemeral RAM / carried `LocalFirstR0PersonalPocketDriveV50` + printable rag-paper trail card), and `0` viral hotspot rankings (`overtourismViralHotspotRankingBanned: true`)."*
+
+---
+
+### 3.10 `WellspringWaterSovereigntyIntent` (`LENS-BETA-ETA-WELLSPRING`, `/l6/beta/wellspring` — `WaterSovereigntyAndLivingWatershedMontageV50`)
+
+Bridges starting self-reliant apartments or starter lots (`TIER_1_SELF_NODE_APARTMENT_OR_LOT`, zero mature `R3` land required) cleanly into neighborhood Artery 3 meshes (`TIER_2_NEIGHBORHOOD_ARTERY3_MESH`) and bioregional living watersheds (`TIER_3_BIOREGIONAL_LIVING_WATERSHED`, co-anchored with `Scenario Eta`).
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "beta": "https://w3id.org/collective/v1/beta#"
+  },
+  "@id": "urn:collective:intent:beta-eta-wellspring-water:0001",
+  "@type": [
+    "beta:WellspringWaterSovereigntyIntent",
+    "beta:WaterSovereigntyAndLivingWatershedMontageV50"
+  ],
+  "beta:waterScalingTier": "TIER_1_SELF_NODE_APARTMENT_OR_LOT",
+  "beta:potableColiformCfuPer100Ml": 0,
+  "beta:leadAndPfasUgPerL": 0,
+  "beta:dailyPotableReserveMlPerPerson": 25000,
+  "beta:cisternCapacityMl": 450000,
+  "beta:vectorAndFrostProtectionVerified": true,
+  "beta:greywaterBiocompatibleZeroPfasSoapVerified": true,
+  "beta:waterShutoffOrPrivatizationBanned": true,
+  "beta:downstreamWatershedExtractionCapVerified": true,
+  "beta:instreamEcologicalFlowFloorBp": 8500,
+  "beta:urbanSpongeFloodAbsorptionEnabled": true,
+  "beta:potableWaterToiletFlushingEliminated": true
+}
+```
+
+* **Stage 4 Deterministic Read-Back (EN):**
+  > *"Activating ***Wellspring*** (`/l6/beta/wellspring`, `LENS-BETA-ETA-WELLSPRING`) at `TIER_1_SELF_NODE_APARTMENT_OR_LOT` (ready to snap into `TIER_2` neighborhood Artery 3 mesh and `TIER_3` `Scenario Eta` living watershed):*
+  > *• **Potable Sovereignty:** `450 L` (`450,000 mL`) sealed first-flush cistern + gravity ceramic/carbon/UV-C filter verified at `0` coliforms and `0 ug/L` lead/PFAS (`25 L/person/day` reserve; zero utility-shutoff vulnerability).*
+  > *• **Biocompatible Cascade & Ecological Flow:** `0 mg` PFAS soaps enable greywater garden reuse; `8,500 bp` (`85% >= 80%`) instream ecological flow floor protected."*

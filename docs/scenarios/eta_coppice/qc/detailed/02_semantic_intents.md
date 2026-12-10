@@ -161,6 +161,59 @@ Ajoute de façon permanente un massif ancestral de `14 ha` d'érables à sucre, 
 }
 ```
 
+### 2.5 `LivingWatershedAquiferAndWetlandIntent` (`LENS-BETA-ETA-WELLSPRING`, Coancrée avec le `Scénario Bêta` — `WaterSovereigntyAndLivingWatershedMontageV50`)
+Couple les citernes et conduites d'eaux grises sans PFAS de l'Artère 3 (`Scénario Bêta`) directement aux marais filtrants à saules et roseaux du `Scénario Êta` (rétention `>= 259 200 s` / 72 heures), aux baissières de recharge aquifère du bassin du Saint-Laurent, aux sanctuaires de sources et au plancher fluvial écologique `>= 8 000 bp` (`waterShutoffOrPrivatizationBanned: true`).
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "eta": "https://schema.collective.org/v5/eta/"
+  },
+  "@id": "urn:collective:intent:eta-wellspring-watershed:0001",
+  "@type": [
+    "eta:LivingWatershedAquiferAndWetlandIntent",
+    "eta:WaterSovereigntyAndLivingWatershedMontageV50"
+  ],
+  "eta:greywaterWetlandRetentionS": 259200,
+  "eta:instreamEcologicalFlowFloorBp": 8500,
+  "eta:aquiferRechargeExceedsExtractionVerified": true,
+  "eta:greywaterBiocompatibleZeroPfasSoapVerified": true,
+  "eta:riparianSpringSanctuaryProtected": true,
+  "eta:waterShutoffOrPrivatizationBanned": true
+}
+```
+
+### 2.6 `StillwaterPlanetaryWatershedHealingIntent` (`LENS-ETA-STILLWATER`, `/l6/eta/stillwater` — `StillwaterPlanetaryWatershedHealingMontageV50`)
+Boucle la boucle de l'autonomie ***Source Vive*** (`Scénario Bêta`, `/l6/beta/wellspring`) vers la guérison planétaire des bassins : ralentir, étaler et infiltrer `>= 7 500 bp` du ruissellement pluvial, remettre au jour les ruisseaux enfouis (rivière Saint-Pierre), suivre le retour des macroinvertébrés/amphibiens/poissons (`Scénario Iota`), rafraîchir les îlots de chaleur de `>= 3 000 mK` (`3,0 °C`) et garantir une recharge aquifère nette positive avec solidarité amont–aval.
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "eta": "https://schema.collective.org/v5/eta/"
+  },
+  "@id": "urn:collective:intent:eta-stillwater-healing:0001",
+  "@type": [
+    "eta:StillwaterPlanetaryWatershedHealingIntent",
+    "eta:StillwaterPlanetaryWatershedHealingMontageV50"
+  ],
+  "eta:wellspringSelfRelianceBridgeVerified": true,
+  "eta:slowSpreadSinkInfiltrationTargetBp": 8200,
+  "eta:culvertedStreamDaylightingOrWetlandRestorationActive": true,
+  "eta:aquiferNetPositiveRechargeVerified": true,
+  "eta:benthicAndAmphibianBiodiversityRecoveryTracked": true,
+  "eta:instreamEcologicalFlowFloorBp": 8500,
+  "eta:riparianCanopyAndSoilSpongeCoolingDeltaMk": 3500,
+  "eta:upstreamDownstreamBioregionalSolidarityBound": true,
+  "eta:waterShutoffOrPrivatizationBanned": true
+}
+```
+
+> **Lecture déterministe Stade 4 (`FR-CA` — Lentille *Eau Calme* `/l6/eta/stillwater`) :**
+> * **Boucler la boucle (*Source Vive* $\to$ *Eau Calme*) :** Relie l'autonomie Paliers 1–3 du `Scénario Bêta` à la guérison planétaire (`slowSpreadSinkInfiltrationTargetBp: 8 200 bp` / `82 % >= 75 %`).
+> * **Indicateurs de la Terre vivante :** Remise au jour de ruisseaux enfouis et marais riverains active ; recharge nette positive vérifiée ; refroidissement de `3,5 °C` (`3 500 mK`) par eau calme + canopée ; retour benthique/amphibien consigné dans `Scénario Iota` ; débit écologique `8 500 bp` garanti amont–aval.
+
 ---
 
 ## 3. Cascade déterministe du solveur en Couche 4 à 3 paliers (`SCN-ETA-COPPICE`)

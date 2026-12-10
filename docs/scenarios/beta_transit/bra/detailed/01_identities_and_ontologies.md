@@ -499,4 +499,83 @@ beta:WandererLandscapeExplorationIntentShape a sh:NodeShape ;
         sh:minInclusive 5 ;
         sh:minCount 1 ; sh:maxCount 1 ;
     ] .
+
+beta:WellspringWaterSovereigntyShape a sh:NodeShape ;
+    sh:targetClass beta:WellspringWaterSovereigntyIntent ;
+    sh:closed true ;
+    sh:ignoredProperties ( <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ) ;
+    sh:property [
+        sh:path beta:waterScalingTier ;
+        sh:in ( "TIER_1_SELF_NODE_APARTMENT_OR_LOT" "TIER_2_NEIGHBORHOOD_ARTERY3_MESH" "TIER_3_BIOREGIONAL_LIVING_WATERSHED" ) ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path beta:potableColiformCfuPer100Ml ;
+        sh:hasValue 0 ;
+        sh:datatype xsd:long ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:message "Agua potavel DEVE passar no ensaio analitico do Qui com 0 UFC/100mL de coliformes."
+    ] ;
+    sh:property [
+        sh:path beta:leadAndPfasUgPerL ;
+        sh:hasValue 0 ;
+        sh:datatype xsd:long ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:message "Agua potavel DEVE verificar 0 ug/L de chumbo e PFAS via filtragem ceramica/carvao/UV-C."
+    ] ;
+    sh:property [
+        sh:path beta:dailyPotableReserveMlPerPerson ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 20000 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path beta:cisternCapacityMl ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 150000 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path beta:vectorAndFrostProtectionVerified ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path beta:greywaterBiocompatibleZeroPfasSoapVerified ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path beta:waterShutoffOrPrivatizationBanned ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path beta:downstreamWatershedExtractionCapVerified ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path beta:instreamEcologicalFlowFloorBp ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 8000 ;
+        sh:maxInclusive 10000 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path beta:urbanSpongeFloodAbsorptionEnabled ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path beta:potableWaterToiletFlushingEliminated ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] .
 ```

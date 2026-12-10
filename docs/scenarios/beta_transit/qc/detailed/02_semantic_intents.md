@@ -434,3 +434,40 @@ $$\mathcal{F}_{\mathrm{beta}} = \frac{2500 \cdot S_{\mathrm{route}} + 2000 \cdot
   > *• **Paysage naturel (`Scénario Êta`) :** Courbes topographiques hors ligne du bassin du Saint-Laurent et des sentiers de raquette/ski de fond, `4` points d'eau potable, guide de botanique et d'ornithologie boréale (`Scénario Iota`), jauges de cueillette éthique `<= 25 %` et corridors calmes des `Polygones sanctuaires des Arbres-Mères`.*
   > *• **Paysage humain (`Scénario Lambda`) :** Repères d'architecture vernaculaire de triplex et murales de quartier, `12` récits oraux multilingues d'aînés et de nouveaux arrivants montréalais, `5` foyers ouverts / bains publics et paysage sonore biorégional `Jukebox`/`Sarau`.*
   > *• **Zéro surveillance et anti-surtourisme :** `0` trace GPS (`gpsBreadcrumbTrackingBanned: true`), `0` écriture flash sur cellulaire (`smartphonePermanentStorageForbidden: true`, RAM volatile / clé portée `LocalFirstR0PersonalPocketDriveV50` + fiche de sentier imprimable sur papier chiffon), et `0` classement viral de points chauds (`overtourismViralHotspotRankingBanned: true`). »*
+
+---
+
+### 3.10 `WellspringWaterSovereigntyIntent` (`LENS-BETA-ETA-WELLSPRING`, `/l6/beta/wellspring` — `WaterSovereigntyAndLivingWatershedMontageV50`)
+
+Relie un logement ou duplex autonome de départ (`TIER_1_SELF_NODE_APARTMENT_OR_LOT`, sans foncier `R3` mûr) jusqu'au maillage Artère 3 de ruelle bleue-verte (`TIER_2_NEIGHBORHOOD_ARTERY3_MESH`) et au bassin versant vivant du Saint-Laurent (`TIER_3_BIOREGIONAL_LIVING_WATERSHED`, coancré avec le `Scénario Êta`).
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "beta": "https://w3id.org/collective/v1/beta#"
+  },
+  "@id": "urn:collective:intent:beta-eta-wellspring-water:0001",
+  "@type": [
+    "beta:WellspringWaterSovereigntyIntent",
+    "beta:WaterSovereigntyAndLivingWatershedMontageV50"
+  ],
+  "beta:waterScalingTier": "TIER_1_SELF_NODE_APARTMENT_OR_LOT",
+  "beta:potableColiformCfuPer100Ml": 0,
+  "beta:leadAndPfasUgPerL": 0,
+  "beta:dailyPotableReserveMlPerPerson": 25000,
+  "beta:cisternCapacityMl": 450000,
+  "beta:vectorAndFrostProtectionVerified": true,
+  "beta:greywaterBiocompatibleZeroPfasSoapVerified": true,
+  "beta:waterShutoffOrPrivatizationBanned": true,
+  "beta:downstreamWatershedExtractionCapVerified": true,
+  "beta:instreamEcologicalFlowFloorBp": 8500,
+  "beta:urbanSpongeFloodAbsorptionEnabled": true,
+  "beta:potableWaterToiletFlushingEliminated": true
+}
+```
+
+* **Lecture déterministe Étape 4 (`fr-CA`) :**
+  > *« Activation de ***Source Vive*** (`/l6/beta/wellspring`, `LENS-BETA-ETA-WELLSPRING`) au palier `TIER_1_SELF_NODE_APARTMENT_OR_LOT` (prêt à se raccorder au maillage Artère 3 `TIER_2` de la ruelle et au bassin vivant `TIER_3` du `Scénario Êta`) :*
+  > *• **Souveraineté potable :** Citerne de `450 L` (`450 000 mL`) protégée contre le gel `-25 °C` + filtre gravitaire céramique/charbon/UV-C certifié `0` coliforme et `0 ug/L` de plomb/PFAS (`25 L/personne/jour` ; immunité aux avis d'ébullition et conduites en plomb).*
+  > *• **Cascade biocompatible & débit écologique :** Savons `0 mg` PFAS autorisant les marais à saules ; plancher fluvial écologique `8 500 bp` (`85 % >= 80 %`) garanti. »*

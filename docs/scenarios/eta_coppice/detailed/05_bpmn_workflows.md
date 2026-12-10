@@ -82,7 +82,7 @@ flowchart TD
 
 ### Executable BPMN 2.0 XML Fragment (`EtaForestApothecaryMontageProcess`)
 ```xml
-<bpmn:process id="EtaForestApothecaryMontageProcess" isExecutable="true">
+<bpmn:process xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" id="EtaForestApothecaryMontageProcess" isExecutable="true">
   <bpmn:startEvent id="Start_ForagingOrMycologyBatch" name="ForagingQuotaIntent or Mycological Harvest Logged"/>
   <bpmn:serviceTask id="Task_Verify1in4ForagingCeiling" name="Domain B: Verify wildForagingQuotaMaxBp &lt;= 2500 &amp; motherTreeSanctuaryOverlapCount == 0"/>
   <bpmn:serviceTask id="Task_Execute2of2DualAssay" name="Domain B Wet-Lab: Verify amatoxinConcentrationNg == 0, heavyMetalMaxPpb &lt; 100 &amp; dualAssaySignatoriesCount &gt;= 2"/>
@@ -94,4 +94,46 @@ flowchart TD
   <bpmn:sequenceFlow id="f3" sourceRef="Task_Execute2of2DualAssay" targetRef="Task_DistributeApothecaryMontage"/>
   <bpmn:sequenceFlow id="f4" sourceRef="Task_DistributeApothecaryMontage" targetRef="End_ApothecaryBatchReleased"/>
 </bpmn:process>
+```
+
+---
+
+## 3. ***Wellspring*** Living Watershed, Greywater Wetland &amp; Aquifer Recharge (`EtaBetaLivingWatershedAndGreywaterWetlandProcess`)
+
+```xml
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:col="https://schema.collective.org/v5/" id="Defs_EtaWellspring" targetNamespace="https://schema.collective.org/v5/eta/wellspring">
+  <bpmn:process id="EtaBetaLivingWatershedAndGreywaterWetlandProcess" name="Wellspring Living Watershed, 72h Greywater Reed-Bed &amp; Aquifer Recharge" isExecutable="true" col:zeroFloatVerified="true">
+    <bpmn:startEvent id="Start_EtaWellspring" name="LivingWatershedAquiferAndWetlandIntent Signed (LENS-BETA-ETA-WELLSPRING)"/>
+    <bpmn:serviceTask id="Task_ReceiveArtery3Greywater" name="Receive Zero-PFAS Greywater from Scenario Beta Artery 3 &amp; Route to 72h (&gt;= 259200 s) Reed-Bed / Willow / Banana-Circle Wetland"/>
+    <bpmn:serviceTask id="Task_RechargeAquiferAndGuardSprings" name="Infiltrate Stormwater via Keyline Swales, Guard Headwater Springs in Mother-Tree Polygons &amp; Verify aquiferRechargeExceedsExtractionVerified==true"/>
+    <bpmn:serviceTask id="Task_EnforceRiverFlowFloor" name="Enforce instreamEcologicalFlowFloorBp &gt;= 8000 &amp; waterShutoffOrPrivatizationBanned==true"/>
+    <bpmn:endEvent id="End_EtaWellspring" name="Living Watershed &amp; Bioregional Aquifer Balanced"/>
+    <bpmn:sequenceFlow id="Flow_EW_1" sourceRef="Start_EtaWellspring" targetRef="Task_ReceiveArtery3Greywater"/>
+    <bpmn:sequenceFlow id="Flow_EW_2" sourceRef="Task_ReceiveArtery3Greywater" targetRef="Task_RechargeAquiferAndGuardSprings"/>
+    <bpmn:sequenceFlow id="Flow_EW_3" sourceRef="Task_RechargeAquiferAndGuardSprings" targetRef="Task_EnforceRiverFlowFloor"/>
+    <bpmn:sequenceFlow id="Flow_EW_4" sourceRef="Task_EnforceRiverFlowFloor" targetRef="End_EtaWellspring"/>
+  </bpmn:process>
+</bpmn:definitions>
+```
+
+---
+
+## 4. ***Stillwater*** Planetary Watershed Healing — Closing *Wellspring* Self-Reliance into Healing the Living Earth (`EtaStillwaterPlanetaryWatershedHealingProcess`)
+
+```xml
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:col="https://schema.collective.org/v5/" id="Defs_EtaStillwater" targetNamespace="https://schema.collective.org/v5/eta/stillwater">
+  <bpmn:process id="EtaStillwaterPlanetaryWatershedHealingProcess" name="Stillwater Planetary Watershed Healing (Slow-Spread-Sink, Stream Daylighting &amp; Biodiversity Return)" isExecutable="true" col:zeroFloatVerified="true">
+    <bpmn:startEvent id="Start_Stillwater" name="StillwaterPlanetaryWatershedHealingIntent Signed (LENS-ETA-STILLWATER)"/>
+    <bpmn:serviceTask id="Task_LinkWellspringSelfRelianceOutward" name="Bridge Beta Wellspring Self-Reliance Outward (wellspringSelfRelianceBridgeVerified==true) &amp; Enforce waterShutoffOrPrivatizationBanned==true"/>
+    <bpmn:serviceTask id="Task_SlowSpreadSinkAndDaylightStreams" name="Execute Slow-Spread-Sink Infiltration (&gt;= 7500 bp), Buried-Stream Daylighting, Beaver-Mimicry Marshes &amp; Mu Biochar Soil Sponges"/>
+    <bpmn:serviceTask id="Task_VerifyAquiferCoolingAndIotaBiodiversity" name="Verify Net-Positive Aquifer Recharge, &gt;= 3000 mK Microclimate Cooling &amp; Iota Open Benthic/Amphibian Biodiversity Return"/>
+    <bpmn:serviceTask id="Task_BindUpstreamDownstreamSolidarity" name="Enforce instreamEcologicalFlowFloorBp &gt;= 8000 &amp; upstreamDownstreamBioregionalSolidarityBound==true"/>
+    <bpmn:endEvent id="End_StillwaterHealed" name="Watershed Healed &amp; Living River Basin Restored"/>
+    <bpmn:sequenceFlow id="Flow_SW_1" sourceRef="Start_Stillwater" targetRef="Task_LinkWellspringSelfRelianceOutward"/>
+    <bpmn:sequenceFlow id="Flow_SW_2" sourceRef="Task_LinkWellspringSelfRelianceOutward" targetRef="Task_SlowSpreadSinkAndDaylightStreams"/>
+    <bpmn:sequenceFlow id="Flow_SW_3" sourceRef="Task_SlowSpreadSinkAndDaylightStreams" targetRef="Task_VerifyAquiferCoolingAndIotaBiodiversity"/>
+    <bpmn:sequenceFlow id="Flow_SW_4" sourceRef="Task_VerifyAquiferCoolingAndIotaBiodiversity" targetRef="Task_BindUpstreamDownstreamSolidarity"/>
+    <bpmn:sequenceFlow id="Flow_SW_5" sourceRef="Task_BindUpstreamDownstreamSolidarity" targetRef="End_StillwaterHealed"/>
+  </bpmn:process>
+</bpmn:definitions>
 ```

@@ -449,3 +449,31 @@ flowchart TD
   </process>
 </definitions>
 ```
+
+---
+
+## 7. ***Nascente*** (*Wellspring*) — Soberania Hídrica Escalonada da Artéria 3 &amp; Bacias Vivas (`BetaEtaWellspringScaledWaterSovereigntyProcess`)
+
+```xml
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:col="https://w3id.org/collective/v1/" id="Defs_BetaEtaWellspring" targetNamespace="https://w3id.org/collective/v1/beta/wellspring">
+  <process id="BetaEtaWellspringScaledWaterSovereigntyProcess" name="Nascente (Wellspring): Soberania Hidrica Escalonada (Nivel 1 Auto-No ao Nivel 3 Bacia Viva)" isExecutable="true" col:zeroFloatVerified="true">
+    <startEvent id="Start_Wellspring" name="WellspringWaterSovereigntyIntent Assinado (LENS-BETA-ETA-WELLSPRING)" />
+    <serviceTask id="Task_LockWaterCommonsInvariants" name="Impor waterShutoffOrPrivatizationBanned==true &amp; vectorAndFrostProtectionVerified==true (Vedacao Anti-Dengue)" />
+    <serviceTask id="Task_RunChiPotableAssayGate" name="Validar Saida Ceramica/Carvao/UV-C no Ensaio Qui (potableColiformCfuPer100Ml==0, leadAndPfasUgPerL==0)" />
+    <exclusiveGateway id="Gw_WaterScalingTier" name="Selecionar Nivel: Auto-No (Nivel 1), Malha da Quadra (Nivel 2) ou Bacia Viva (Nivel 3)?" />
+    <serviceTask id="Task_Tier1ApartmentSelfNode" name="Nivel 1 Auto-No: Manter Reserva &gt;= 20000 mL/pessoa/dia, Cisterna Selada &amp; Reuso de Aguas Cinzas Sem PFAS" />
+    <serviceTask id="Task_Tier2Artery3NeighborhoodMesh" name="Nivel 2 Malha Artéria 3: Interligar Cisternas, Circulos de Bananeira Eta &amp; Jardins de Chuva Ksi/Ipsilon" />
+    <serviceTask id="Task_Tier3BioregionalWatershed" name="Nivel 3 Bacia Viva (Eta + Mi): Fechar Ciclo de Fosforo/Saneamento Seco &amp; Impor instreamEcologicalFlowFloorBp &gt;= 8000" />
+    <endEvent id="End_WellspringActive" name="Soberania Hidrica Escalonada &amp; Cascata de Bacia Viva Verificadas" />
+    <sequenceFlow id="Flow_WS_1" sourceRef="Start_Wellspring" targetRef="Task_LockWaterCommonsInvariants" />
+    <sequenceFlow id="Flow_WS_2" sourceRef="Task_LockWaterCommonsInvariants" targetRef="Task_RunChiPotableAssayGate" />
+    <sequenceFlow id="Flow_WS_3" sourceRef="Task_RunChiPotableAssayGate" targetRef="Gw_WaterScalingTier" />
+    <sequenceFlow id="Flow_WS_4a" sourceRef="Gw_WaterScalingTier" targetRef="Task_Tier1ApartmentSelfNode" />
+    <sequenceFlow id="Flow_WS_4b" sourceRef="Gw_WaterScalingTier" targetRef="Task_Tier2Artery3NeighborhoodMesh" />
+    <sequenceFlow id="Flow_WS_4c" sourceRef="Gw_WaterScalingTier" targetRef="Task_Tier3BioregionalWatershed" />
+    <sequenceFlow id="Flow_WS_5a" sourceRef="Task_Tier1ApartmentSelfNode" targetRef="End_WellspringActive" />
+    <sequenceFlow id="Flow_WS_5b" sourceRef="Task_Tier2Artery3NeighborhoodMesh" targetRef="End_WellspringActive" />
+    <sequenceFlow id="Flow_WS_5c" sourceRef="Task_Tier3BioregionalWatershed" targetRef="End_WellspringActive" />
+  </process>
+</definitions>
+```

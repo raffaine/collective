@@ -195,4 +195,109 @@ eta:ForagingAndApothecaryShape a sh:NodeShape ;
         sh:maxCount 1 ;
         sh:message "Dual-Assay Apothecary Invariant: Requires >= 2 independent T3 herbalist/chemist co-signatures."
     ] .
+
+eta:LivingWatershedAquiferAndWetlandShape a sh:NodeShape ;
+    sh:targetClass eta:LivingWatershedAquiferAndWetlandIntent ;
+    sh:closed true ;
+    sh:ignoredProperties ( <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ) ;
+    sh:property [
+        sh:path eta:greywaterWetlandRetentionS ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 259200 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:message "Constructed greywater reed-bed retention MUST be >= 259,200 s (72 hours)."
+    ] ;
+    sh:property [
+        sh:path eta:instreamEcologicalFlowFloorBp ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 8000 ;
+        sh:maxInclusive 10000 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path eta:aquiferRechargeExceedsExtractionVerified ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path eta:greywaterBiocompatibleZeroPfasSoapVerified ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path eta:riparianSpringSanctuaryProtected ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path eta:waterShutoffOrPrivatizationBanned ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] .
+
+eta:StillwaterPlanetaryWatershedHealingShape a sh:NodeShape ;
+    sh:targetClass eta:StillwaterPlanetaryWatershedHealingIntent ;
+    sh:closed true ;
+    sh:ignoredProperties ( <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ) ;
+    sh:property [
+        sh:path eta:wellspringSelfRelianceBridgeVerified ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path eta:slowSpreadSinkInfiltrationTargetBp ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 7500 ;
+        sh:maxInclusive 10000 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:message "Stillwater watershed healing MUST slow, spread, and sink >= 7,500 bp (75%) of storm runoff."
+    ] ;
+    sh:property [
+        sh:path eta:culvertedStreamDaylightingOrWetlandRestorationActive ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path eta:aquiferNetPositiveRechargeVerified ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path eta:benthicAndAmphibianBiodiversityRecoveryTracked ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path eta:instreamEcologicalFlowFloorBp ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 8000 ;
+        sh:maxInclusive 10000 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path eta:riparianCanopyAndSoilSpongeCoolingDeltaMk ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 3000 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path eta:upstreamDownstreamBioregionalSolidarityBound ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path eta:waterShutoffOrPrivatizationBanned ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] .
 ```

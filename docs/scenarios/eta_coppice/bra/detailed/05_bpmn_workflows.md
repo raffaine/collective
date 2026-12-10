@@ -82,7 +82,7 @@ flowchart TD
 
 ### Fragmento XML Executável BPMN 2.0 (`EtaForestApothecaryMontageProcess`)
 ```xml
-<bpmn:process id="EtaForestApothecaryMontageProcess" isExecutable="true">
+<bpmn:process xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" id="EtaForestApothecaryMontageProcess" isExecutable="true">
   <bpmn:startEvent id="Start_ForagingOrMycologyBatch" name="ForagingQuotaIntent ou Colheita Micologica Registrada"/>
   <bpmn:serviceTask id="Task_Verify1in4ForagingCeiling" name="Dominio B: Verificar wildForagingQuotaMaxBp &lt;= 2500 &amp; motherTreeSanctuaryOverlapCount == 0"/>
   <bpmn:serviceTask id="Task_Execute2of2DualAssay" name="Dominio B Farmacia Viva: Verificar amatoxinConcentrationNg == 0, heavyMetalMaxPpb &lt; 100 &amp; dualAssaySignatoriesCount &gt;= 2"/>
@@ -94,4 +94,46 @@ flowchart TD
   <bpmn:sequenceFlow id="f3" sourceRef="Task_Execute2of2DualAssay" targetRef="Task_DistributeApothecaryMontage"/>
   <bpmn:sequenceFlow id="f4" sourceRef="Task_DistributeApothecaryMontage" targetRef="End_ApothecaryBatchReleased"/>
 </bpmn:process>
+```
+
+---
+
+## 3. ***Nascente*** (*Wellspring*) — Bacia Viva, Zona de Raízes 72h &amp; Recarga de Aquífero (`EtaBetaLivingWatershedAndGreywaterWetlandProcess`)
+
+```xml
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:col="https://schema.collective.org/v5/" id="Defs_EtaWellspring" targetNamespace="https://schema.collective.org/v5/eta/wellspring">
+  <bpmn:process id="EtaBetaLivingWatershedAndGreywaterWetlandProcess" name="Nascente (Wellspring): Bacia Viva, Zona de Raizes 72h &amp; Recarga de Aquifero" isExecutable="true" col:zeroFloatVerified="true">
+    <bpmn:startEvent id="Start_EtaWellspring" name="LivingWatershedAquiferAndWetlandIntent Assinado (LENS-BETA-ETA-WELLSPRING)"/>
+    <bpmn:serviceTask id="Task_ReceiveArtery3Greywater" name="Receber Aguas Cinzas Sem PFAS da Arteria 3 Beta &amp; Direcionar para Zona de Raizes / Circulo de Bananeira 72h (&gt;= 259200 s)"/>
+    <bpmn:serviceTask id="Task_RechargeAquiferAndGuardSprings" name="Infiltrar Chuvas em Valas de Curva de Nivel, Proteger Nascentes em Poligonos Arvore-Mae &amp; Verificar aquiferRechargeExceedsExtractionVerified==true"/>
+    <bpmn:serviceTask id="Task_EnforceRiverFlowFloor" name="Impor instreamEcologicalFlowFloorBp &gt;= 8000 &amp; waterShutoffOrPrivatizationBanned==true"/>
+    <bpmn:endEvent id="End_EtaWellspring" name="Bacia Viva &amp; Aquifero Biorregional Equilibrados"/>
+    <bpmn:sequenceFlow id="Flow_EW_1" sourceRef="Start_EtaWellspring" targetRef="Task_ReceiveArtery3Greywater"/>
+    <bpmn:sequenceFlow id="Flow_EW_2" sourceRef="Task_ReceiveArtery3Greywater" targetRef="Task_RechargeAquiferAndGuardSprings"/>
+    <bpmn:sequenceFlow id="Flow_EW_3" sourceRef="Task_RechargeAquiferAndGuardSprings" targetRef="Task_EnforceRiverFlowFloor"/>
+    <bpmn:sequenceFlow id="Flow_EW_4" sourceRef="Task_EnforceRiverFlowFloor" targetRef="End_EtaWellspring"/>
+  </bpmn:process>
+</bpmn:definitions>
+```
+
+---
+
+## 4. ***Água Mansa*** (*Stillwater*) — Cura Planetária de Bacias Fechando o Ciclo da *Nascente* (`EtaStillwaterPlanetaryWatershedHealingProcess`)
+
+```xml
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:col="https://schema.collective.org/v5/" id="Defs_EtaStillwater" targetNamespace="https://schema.collective.org/v5/eta/stillwater">
+  <bpmn:process id="EtaStillwaterPlanetaryWatershedHealingProcess" name="Agua Mansa (Stillwater): Cura Planetaria de Bacias, Desenterramento de Rios &amp; Biodiversidade" isExecutable="true" col:zeroFloatVerified="true">
+    <bpmn:startEvent id="Start_Stillwater" name="StillwaterPlanetaryWatershedHealingIntent Assinado (LENS-ETA-STILLWATER)"/>
+    <bpmn:serviceTask id="Task_LinkWellspringSelfRelianceOutward" name="Conectar Autossuficiencia da Nascente Beta a Cura Planetaria (wellspringSelfRelianceBridgeVerified==true) &amp; Impor waterShutoffOrPrivatizationBanned==true"/>
+    <bpmn:serviceTask id="Task_SlowSpreadSinkAndDaylightStreams" name="Executar Infiltracao Lenta (&gt;= 7500 bp), Desenterramento de Corregos Ocultos, Varzeas &amp; Solos-Esponja com Biocarvao Mi"/>
+    <bpmn:serviceTask id="Task_VerifyAquiferCoolingAndIotaBiodiversity" name="Verificar Recarga Liquida Positiva, Resfriamento &gt;= 3000 mK &amp; Retorno Bentônico/Anfibio no Iota"/>
+    <bpmn:serviceTask id="Task_BindUpstreamDownstreamSolidarity" name="Impor instreamEcologicalFlowFloorBp &gt;= 8000 &amp; upstreamDownstreamBioregionalSolidarityBound==true"/>
+    <bpmn:endEvent id="End_StillwaterHealed" name="Bacia Curada &amp; Rio Vivo Restaurado"/>
+    <bpmn:sequenceFlow id="Flow_SW_1" sourceRef="Start_Stillwater" targetRef="Task_LinkWellspringSelfRelianceOutward"/>
+    <bpmn:sequenceFlow id="Flow_SW_2" sourceRef="Task_LinkWellspringSelfRelianceOutward" targetRef="Task_SlowSpreadSinkAndDaylightStreams"/>
+    <bpmn:sequenceFlow id="Flow_SW_3" sourceRef="Task_SlowSpreadSinkAndDaylightStreams" targetRef="Task_VerifyAquiferCoolingAndIotaBiodiversity"/>
+    <bpmn:sequenceFlow id="Flow_SW_4" sourceRef="Task_VerifyAquiferCoolingAndIotaBiodiversity" targetRef="Task_BindUpstreamDownstreamSolidarity"/>
+    <bpmn:sequenceFlow id="Flow_SW_5" sourceRef="Task_BindUpstreamDownstreamSolidarity" targetRef="End_StillwaterHealed"/>
+  </bpmn:process>
+</bpmn:definitions>
 ```

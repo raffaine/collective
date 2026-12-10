@@ -271,3 +271,31 @@ Orchestre l'exploration hors ligne en solo ou en groupe des paysages naturels qu
   </process>
 </definitions>
 ```
+
+---
+
+## 7. ***Source Vive*** (*Wellspring*) — Souveraineté hydrique graduée Artère 3 &amp; bassins vivants (`BetaEtaWellspringScaledWaterSovereigntyProcess`)
+
+```xml
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:col="https://w3id.org/collective/v1/" id="Defs_BetaEtaWellspring" targetNamespace="https://w3id.org/collective/v1/beta/wellspring">
+  <process id="BetaEtaWellspringScaledWaterSovereigntyProcess" name="Source Vive (Wellspring) : Souveraineté hydrique graduée (Palier 1 au Palier 3 Bassin Vivant)" isExecutable="true" col:zeroFloatVerified="true">
+    <startEvent id="Start_Wellspring" name="WellspringWaterSovereigntyIntent signé (LENS-BETA-ETA-WELLSPRING)" />
+    <serviceTask id="Task_LockWaterCommonsInvariants" name="Imposer waterShutoffOrPrivatizationBanned==true &amp; vectorAndFrostProtectionVerified==true (Antigel -25 C)" />
+    <serviceTask id="Task_RunChiPotableAssayGate" name="Conditionner filtre céramique/charbon/UV-C à l'essai Chi (potableColiformCfuPer100Ml==0, leadAndPfasUgPerL==0)" />
+    <exclusiveGateway id="Gw_WaterScalingTier" name="Choisir palier : Logement autonome (Palier 1), Maillage ruelle (Palier 2) ou Bassin vivant (Palier 3) ?" />
+    <serviceTask id="Task_Tier1ApartmentSelfNode" name="Palier 1 Logement : Maintenir réserve &gt;= 20000 mL/pers/j, citerne hors-gel &amp; dérivation eaux grises sans PFAS" />
+    <serviceTask id="Task_Tier2Artery3NeighborhoodMesh" name="Palier 2 Maillage Artère 3 : Relier citernes enterrées, marais à saules Êta &amp; ruelles bleues-vertes Xi/Upsilon" />
+    <serviceTask id="Task_Tier3BioregionalWatershed" name="Palier 3 Bassin vivant (Êta + Mu) : Boucler phosphore/assainissement sec &amp; imposer instreamEcologicalFlowFloorBp &gt;= 8000" />
+    <endEvent id="End_WellspringActive" name="Souveraineté hydrique graduée &amp; cascade de bassin vivant vérifiées" />
+    <sequenceFlow id="Flow_WS_1" sourceRef="Start_Wellspring" targetRef="Task_LockWaterCommonsInvariants" />
+    <sequenceFlow id="Flow_WS_2" sourceRef="Task_LockWaterCommonsInvariants" targetRef="Task_RunChiPotableAssayGate" />
+    <sequenceFlow id="Flow_WS_3" sourceRef="Task_RunChiPotableAssayGate" targetRef="Gw_WaterScalingTier" />
+    <sequenceFlow id="Flow_WS_4a" sourceRef="Gw_WaterScalingTier" targetRef="Task_Tier1ApartmentSelfNode" />
+    <sequenceFlow id="Flow_WS_4b" sourceRef="Gw_WaterScalingTier" targetRef="Task_Tier2Artery3NeighborhoodMesh" />
+    <sequenceFlow id="Flow_WS_4c" sourceRef="Gw_WaterScalingTier" targetRef="Task_Tier3BioregionalWatershed" />
+    <sequenceFlow id="Flow_WS_5a" sourceRef="Task_Tier1ApartmentSelfNode" targetRef="End_WellspringActive" />
+    <sequenceFlow id="Flow_WS_5b" sourceRef="Task_Tier2Artery3NeighborhoodMesh" targetRef="End_WellspringActive" />
+    <sequenceFlow id="Flow_WS_5c" sourceRef="Task_Tier3BioregionalWatershed" targetRef="End_WellspringActive" />
+  </process>
+</definitions>
+```

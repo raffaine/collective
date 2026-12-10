@@ -468,3 +468,40 @@ $$\mathcal{F}_{\mathrm{beta}} = \frac{2500 \cdot S_{\mathrm{route}} + 2000 \cdot
   > *• **Paisagem Natural (`Cenário Eta`):** Carregadas curvas de nível da bacia, `4` nascentes potáveis, guia offline de botânica e aves do `Cenário Iota`, medidores éticos de coleta `<= 25%` e corredores silenciosos de `Santuário da Árvore-Mãe`.*
   > *• **Paisagem Humana (`Cenário Lambda`):** Carregados pontos de arquitetura vernácula e murais, `12` histórias orais multilíngues de idosos e migrantes, `5` cozinhas/casas de banho abertas e a paisagem sonora biorregional do `Jukebox`/`Sarau`.*
   > *• **Zero Vigilância & Anti-Superturismo:** `0` rastro GPS (`gpsBreadcrumbTrackingBanned: true`), `0` gravação flash em smartphone (`smartphonePermanentStorageForbidden: true`, RAM volátil / drive de bolso `LocalFirstR0PersonalPocketDriveV50` + cartão de trilha em papel de trapo) e `0` rankings virais de superturismo (`overtourismViralHotspotRankingBanned: true`)."*
+
+---
+
+### 3.10 `WellspringWaterSovereigntyIntent` (`LENS-BETA-ETA-WELLSPRING`, `/l6/beta/wellspring` — `WaterSovereigntyAndLivingWatershedMontageV50`)
+
+Conecta apartamentos ou lotes autônomos iniciais (`TIER_1_SELF_NODE_APARTMENT_OR_LOT`, sem necessidade de terra `R3` madura) em escala progressiva até malhas de Artéria 3 de bairro (`TIER_2_NEIGHBORHOOD_ARTERY3_MESH`) e bacias hidrográficas vivas biorregionais (`TIER_3_BIOREGIONAL_LIVING_WATERSHED`, coancoradas com o `Cenário Eta`).
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "beta": "https://w3id.org/collective/v1/beta#"
+  },
+  "@id": "urn:collective:intent:beta-eta-wellspring-water:0001",
+  "@type": [
+    "beta:WellspringWaterSovereigntyIntent",
+    "beta:WaterSovereigntyAndLivingWatershedMontageV50"
+  ],
+  "beta:waterScalingTier": "TIER_1_SELF_NODE_APARTMENT_OR_LOT",
+  "beta:potableColiformCfuPer100Ml": 0,
+  "beta:leadAndPfasUgPerL": 0,
+  "beta:dailyPotableReserveMlPerPerson": 25000,
+  "beta:cisternCapacityMl": 450000,
+  "beta:vectorAndFrostProtectionVerified": true,
+  "beta:greywaterBiocompatibleZeroPfasSoapVerified": true,
+  "beta:waterShutoffOrPrivatizationBanned": true,
+  "beta:downstreamWatershedExtractionCapVerified": true,
+  "beta:instreamEcologicalFlowFloorBp": 8500,
+  "beta:urbanSpongeFloodAbsorptionEnabled": true,
+  "beta:potableWaterToiletFlushingEliminated": true
+}
+```
+
+* **Leitura Determinística de Estágio 4 (PT-BR):**
+  > *"Ativando ***Nascente*** (`/l6/beta/wellspring`, `LENS-BETA-ETA-WELLSPRING`) em `TIER_1_SELF_NODE_APARTMENT_OR_LOT` (pronta para acoplar na malha `TIER_2` Artéria 3 da quadra e na bacia viva `TIER_3` do `Cenário Eta`):*
+  > *• **Soberania Potável:** Cisterna de `450 L` (`450.000 mL`) vedada contra *Aedes aegypti* + filtro gravidade cerâmico/carvão/UV-C com `0` coliformes e `0 ug/L` de chumbo/PFAS (`25 L/pessoa/dia` de reserva; imune a cortes ou privatização).*
+  > *• **Cascata Biocompatível & Vazão Ecológica:** Sabões `0 mg` PFAS permitem reuso em hortas/bananeiras; piso ecológico de vazão `8.500 bp` (`85% >= 80%`) preservado no Livro-Contábil."*

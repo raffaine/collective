@@ -83,7 +83,7 @@ flowchart TD
 
 ### Fragment XML BPMN 2.0 exécutable (`EtaForestApothecaryMontageProcess`)
 ```xml
-<bpmn:process id="EtaForestApothecaryMontageProcess" isExecutable="true">
+<bpmn:process xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" id="EtaForestApothecaryMontageProcess" isExecutable="true">
   <bpmn:startEvent id="Start_ForagingOrMycologyBatch" name="ForagingQuotaIntent ou recolte mycologique enregistree"/>
   <bpmn:serviceTask id="Task_Verify1in4ForagingCeiling" name="Domaine B : Verifier wildForagingQuotaMaxBp &lt;= 2500 et motherTreeSanctuaryOverlapCount == 0"/>
   <bpmn:serviceTask id="Task_Execute2of2DualAssay" name="Domaine B Laboratoire : Verifier amatoxinConcentrationNg == 0, heavyMetalMaxPpb &lt; 100 et dualAssaySignatoriesCount &gt;= 2"/>
@@ -95,4 +95,46 @@ flowchart TD
   <bpmn:sequenceFlow id="f3" sourceRef="Task_Execute2of2DualAssay" targetRef="Task_DistributeApothecaryMontage"/>
   <bpmn:sequenceFlow id="f4" sourceRef="Task_DistributeApothecaryMontage" targetRef="End_ApothecaryBatchReleased"/>
 </bpmn:process>
+```
+
+---
+
+## 3. ***Source Vive*** (*Wellspring*) — Bassin vivant, marais filtrant 72 h &amp; recharge aquifère (`EtaBetaLivingWatershedAndGreywaterWetlandProcess`)
+
+```xml
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:col="https://schema.collective.org/v5/" id="Defs_EtaWellspring" targetNamespace="https://schema.collective.org/v5/eta/wellspring">
+  <bpmn:process id="EtaBetaLivingWatershedAndGreywaterWetlandProcess" name="Source Vive (Wellspring) : Bassin vivant, marais filtrant 72 h &amp; recharge aquifère" isExecutable="true" col:zeroFloatVerified="true">
+    <bpmn:startEvent id="Start_EtaWellspring" name="LivingWatershedAquiferAndWetlandIntent signé (LENS-BETA-ETA-WELLSPRING)"/>
+    <bpmn:serviceTask id="Task_ReceiveArtery3Greywater" name="Recevoir eaux grises sans PFAS de l'Artère 3 Bêta &amp; diriger vers marais filtrant à saules/roseaux 72 h (&gt;= 259200 s)"/>
+    <bpmn:serviceTask id="Task_RechargeAquiferAndGuardSprings" name="Infiltrer eaux pluviales en baissières, protéger sources en Polygones Arbres-Mères &amp; vérifier aquiferRechargeExceedsExtractionVerified==true"/>
+    <bpmn:serviceTask id="Task_EnforceRiverFlowFloor" name="Imposer instreamEcologicalFlowFloorBp &gt;= 8000 &amp; waterShutoffOrPrivatizationBanned==true"/>
+    <bpmn:endEvent id="End_EtaWellspring" name="Bassin versant vivant &amp; nappe biorégionale équilibrés"/>
+    <bpmn:sequenceFlow id="Flow_EW_1" sourceRef="Start_EtaWellspring" targetRef="Task_ReceiveArtery3Greywater"/>
+    <bpmn:sequenceFlow id="Flow_EW_2" sourceRef="Task_ReceiveArtery3Greywater" targetRef="Task_RechargeAquiferAndGuardSprings"/>
+    <bpmn:sequenceFlow id="Flow_EW_3" sourceRef="Task_RechargeAquiferAndGuardSprings" targetRef="Task_EnforceRiverFlowFloor"/>
+    <bpmn:sequenceFlow id="Flow_EW_4" sourceRef="Task_EnforceRiverFlowFloor" targetRef="End_EtaWellspring"/>
+  </bpmn:process>
+</bpmn:definitions>
+```
+
+---
+
+## 4. ***Eau Calme*** (*Stillwater*) — Guérison planétaire des bassins bouclant *Source Vive* (`EtaStillwaterPlanetaryWatershedHealingProcess`)
+
+```xml
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:col="https://schema.collective.org/v5/" id="Defs_EtaStillwater" targetNamespace="https://schema.collective.org/v5/eta/stillwater">
+  <bpmn:process id="EtaStillwaterPlanetaryWatershedHealingProcess" name="Eau Calme (Stillwater) : Guérison planétaire des bassins, remise au jour de ruisseaux &amp; biodiversité" isExecutable="true" col:zeroFloatVerified="true">
+    <bpmn:startEvent id="Start_Stillwater" name="StillwaterPlanetaryWatershedHealingIntent signé (LENS-ETA-STILLWATER)"/>
+    <bpmn:serviceTask id="Task_LinkWellspringSelfRelianceOutward" name="Prolonger l'autonomie Source Vive Bêta vers la guérison planétaire (wellspringSelfRelianceBridgeVerified==true) &amp; imposer waterShutoffOrPrivatizationBanned==true"/>
+    <bpmn:serviceTask id="Task_SlowSpreadSinkAndDaylightStreams" name="Exécuter infiltration lente (&gt;= 7500 bp), mise au jour de ruisseaux enfouis, marais castor &amp; sols-éponges biochar Mu"/>
+    <bpmn:serviceTask id="Task_VerifyAquiferCoolingAndIotaBiodiversity" name="Vérifier recharge aquifère nette positive, refroidissement &gt;= 3000 mK &amp; retour benthique/amphibien Iota"/>
+    <bpmn:serviceTask id="Task_BindUpstreamDownstreamSolidarity" name="Imposer instreamEcologicalFlowFloorBp &gt;= 8000 &amp; upstreamDownstreamBioregionalSolidarityBound==true"/>
+    <bpmn:endEvent id="End_StillwaterHealed" name="Bassin versant guéri &amp; rivière vivante restaurée"/>
+    <bpmn:sequenceFlow id="Flow_SW_1" sourceRef="Start_Stillwater" targetRef="Task_LinkWellspringSelfRelianceOutward"/>
+    <bpmn:sequenceFlow id="Flow_SW_2" sourceRef="Task_LinkWellspringSelfRelianceOutward" targetRef="Task_SlowSpreadSinkAndDaylightStreams"/>
+    <bpmn:sequenceFlow id="Flow_SW_3" sourceRef="Task_SlowSpreadSinkAndDaylightStreams" targetRef="Task_VerifyAquiferCoolingAndIotaBiodiversity"/>
+    <bpmn:sequenceFlow id="Flow_SW_4" sourceRef="Task_VerifyAquiferCoolingAndIotaBiodiversity" targetRef="Task_BindUpstreamDownstreamSolidarity"/>
+    <bpmn:sequenceFlow id="Flow_SW_5" sourceRef="Task_BindUpstreamDownstreamSolidarity" targetRef="End_StillwaterHealed"/>
+  </bpmn:process>
+</bpmn:definitions>
 ```

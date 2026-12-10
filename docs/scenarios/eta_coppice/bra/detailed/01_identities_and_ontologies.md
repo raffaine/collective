@@ -195,4 +195,109 @@ eta:ForagingAndApothecaryShape a sh:NodeShape ;
         sh:maxCount 1 ;
         sh:message "Invariante de Ensaio Duplo da Farmacia Viva: Exige >= 2 co-assinaturas independentes T3."
     ] .
+
+eta:LivingWatershedAquiferAndWetlandShape a sh:NodeShape ;
+    sh:targetClass eta:LivingWatershedAquiferAndWetlandIntent ;
+    sh:closed true ;
+    sh:ignoredProperties ( <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ) ;
+    sh:property [
+        sh:path eta:greywaterWetlandRetentionS ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 259200 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:message "A retencao em zona de raizes para aguas cinzas DEVE ser >= 259.200 s (72 horas)."
+    ] ;
+    sh:property [
+        sh:path eta:instreamEcologicalFlowFloorBp ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 8000 ;
+        sh:maxInclusive 10000 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path eta:aquiferRechargeExceedsExtractionVerified ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path eta:greywaterBiocompatibleZeroPfasSoapVerified ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path eta:riparianSpringSanctuaryProtected ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path eta:waterShutoffOrPrivatizationBanned ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] .
+
+eta:StillwaterPlanetaryWatershedHealingShape a sh:NodeShape ;
+    sh:targetClass eta:StillwaterPlanetaryWatershedHealingIntent ;
+    sh:closed true ;
+    sh:ignoredProperties ( <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ) ;
+    sh:property [
+        sh:path eta:wellspringSelfRelianceBridgeVerified ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path eta:slowSpreadSinkInfiltrationTargetBp ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 7500 ;
+        sh:maxInclusive 10000 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:message "A cura de bacias Agua Mansa DEVE desacelerar, espalhar e infiltrar >= 7.500 bp (75%) do escoamento pluvial."
+    ] ;
+    sh:property [
+        sh:path eta:culvertedStreamDaylightingOrWetlandRestorationActive ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path eta:aquiferNetPositiveRechargeVerified ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path eta:benthicAndAmphibianBiodiversityRecoveryTracked ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path eta:instreamEcologicalFlowFloorBp ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 8000 ;
+        sh:maxInclusive 10000 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path eta:riparianCanopyAndSoilSpongeCoolingDeltaMk ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 3000 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path eta:upstreamDownstreamBioregionalSolidarityBound ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path eta:waterShutoffOrPrivatizationBanned ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] .
 ```

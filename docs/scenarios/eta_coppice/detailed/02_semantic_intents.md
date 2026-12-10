@@ -160,6 +160,59 @@ Permanently adds a 14-hectare old-growth araucaria/chestnut and riparian nesting
 }
 ```
 
+### 2.5 `LivingWatershedAquiferAndWetlandIntent` (`LENS-BETA-ETA-WELLSPRING`, Co-Anchored with `Scenario Beta` — `WaterSovereigntyAndLivingWatershedMontageV50`)
+Couples `Scenario Beta`'s scaled Artery 3 cisterns and zero-PFAS greywater manifolds directly into `Scenario Eta`'s constructed willow/reed-bed wetlands (`>= 259,200 s` / 72-hour retention), keyline aquifer recharge swales, headwater spring sanctuaries, and hard `>= 8,000 bp` river ecological flow floors (`waterShutoffOrPrivatizationBanned: true`).
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "eta": "https://schema.collective.org/v5/eta/"
+  },
+  "@id": "urn:collective:intent:eta-wellspring-watershed:0001",
+  "@type": [
+    "eta:LivingWatershedAquiferAndWetlandIntent",
+    "eta:WaterSovereigntyAndLivingWatershedMontageV50"
+  ],
+  "eta:greywaterWetlandRetentionS": 259200,
+  "eta:instreamEcologicalFlowFloorBp": 8500,
+  "eta:aquiferRechargeExceedsExtractionVerified": true,
+  "eta:greywaterBiocompatibleZeroPfasSoapVerified": true,
+  "eta:riparianSpringSanctuaryProtected": true,
+  "eta:waterShutoffOrPrivatizationBanned": true
+}
+```
+
+### 2.6 `StillwaterPlanetaryWatershedHealingIntent` (`LENS-ETA-STILLWATER`, `/l6/eta/stillwater` — `StillwaterPlanetaryWatershedHealingMontageV50`)
+Closes the loop from `Scenario Beta`'s ***Wellspring*** self-reliance (`/l6/beta/wellspring`) outward into active planetary watershed healing: slowing, spreading, and sinking `>= 7,500 bp` of storm runoff, daylighting buried urban creeks, tracking returning benthic/amphibian/fish biodiversity (`Scenario Iota`), cooling urban heat islands by `>= 3,000 mK` (`3.0 °C`), and guaranteeing net-positive aquifer recharge with upstream–downstream solidarity.
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "eta": "https://schema.collective.org/v5/eta/"
+  },
+  "@id": "urn:collective:intent:eta-stillwater-healing:0001",
+  "@type": [
+    "eta:StillwaterPlanetaryWatershedHealingIntent",
+    "eta:StillwaterPlanetaryWatershedHealingMontageV50"
+  ],
+  "eta:wellspringSelfRelianceBridgeVerified": true,
+  "eta:slowSpreadSinkInfiltrationTargetBp": 8200,
+  "eta:culvertedStreamDaylightingOrWetlandRestorationActive": true,
+  "eta:aquiferNetPositiveRechargeVerified": true,
+  "eta:benthicAndAmphibianBiodiversityRecoveryTracked": true,
+  "eta:instreamEcologicalFlowFloorBp": 8500,
+  "eta:riparianCanopyAndSoilSpongeCoolingDeltaMk": 3500,
+  "eta:upstreamDownstreamBioregionalSolidarityBound": true,
+  "eta:waterShutoffOrPrivatizationBanned": true
+}
+```
+
+> **Stage 4 Deterministic Read-Back (`EN-US` — *Stillwater* Lens `/l6/eta/stillwater`):**
+> * **Closing the Loop (*Wellspring* $\to$ *Stillwater*):** Bridges `Scenario Beta` Tier 1–3 self-reliance outward into planetary healing (`slowSpreadSinkInfiltrationTargetBp: 8,200 bp` / `82% >= 75%`).
+> * **Living Earth Metrics:** Buried-creek daylighting & riparian marsh restoration active; net-positive aquifer recharge verified; `3.5 °C` (`3,500 mK`) local cooling via living water + canopy; `Scenario Iota` open benthic/amphibian biodiversity return tracked; `8,500 bp` river flow floor protected upstream to downstream.
+
 ---
 
 ## 3. Deterministic 3-Tier Layer 4 Solver Cascade (`SCN-ETA-COPPICE`)
