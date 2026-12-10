@@ -68,3 +68,25 @@ sequenceDiagram
     OmegaB->>AlphaChiZero: 7. Allocate >= 500 bp (680 bp) surplus to assemble Stage 1A Genesis Seed Kit (storageVolumeCm3, transportMassMg)
     AlphaChiZero->>TauNew: 8. Deliver Mother-Machine CNC, solar/water skid, heirloom seeds & T4 mentors to seed next sovereign node
 ```
+
+---
+
+## 4. Montage 3 Executable BPMN 2.0 XML Workflow: *Horizon Path* Real-World 5-Milestone Transition from 5 Friends to Liberated Land (`OmegaHorizonPathSeedToLiberatedLandProcess`)
+
+Compiles `HorizonPathTransitionPlaybookIntent` (`HorizonPathSeedKitToLiberatedLandMontageV50`, `LENS-OMEGA-HORIZON-PATH`, `/l6/omega/horizon-path`) across **Scenario Zero**, **Scenario Tau**, **Scenario Zeta**, **Scenario Epsilon**, **Scenario Pi**, and **Scenario Omega**—enforcing anti-cult financial exit freedom, zero-interest non-voting refundable stewardship loans, anti-speculative land locking, and the pay-it-forward Seed Kit circle:
+
+```xml
+<bpmn:process id="OmegaHorizonPathSeedToLiberatedLandProcess"
+              xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+              xmlns:col="https://w3id.org/collective/v1/bpmn-ext#"
+              isExecutable="true"
+              col:zeroFloatVerified="true">
+  <bpmn:startEvent id="Start_Milestone0FiveFriends" name="Milestone 0: 5 Friends Deploy Tier 1 Minimal Sprout Seed Kit (TIER_1_MINIMAL_SPROUT_5X via /l6/zero/home)"/>
+  <bpmn:serviceTask id="Task_M0ImmediateBillRelief" name="Zero, Tau, Beta &amp; Gamma: Activate 3-of-5 Shamir Recovery, Pooled Fiber, Bulk GPO, Shared Tools &amp; Preserve Non-Custodial R0 Free-Pass Funds (activeStewardMinimumCount &gt;= 1)"/>
+  <bpmn:serviceTask id="Task_M1PorchlightAndEpsilonEngine" name="Milestone 1 (Zeta, Epsilon &amp; Mu): Enforce Porchlight Zero-Markup Shared Lease (subleaseProfitMarkupBcc == 0) &amp; Launch High-Margin Cooperative Emancipation Engine (zeroPlutocraticBuyInRequired == true)"/>
+  <bpmn:serviceTask id="Task_M2AntiCultLandAcquisition" name="Milestone 2 (Omega, Zeta, Epsilon &amp; Rho): Acquire First Parcel via Zero-Interest Non-Voting Refundable Loans (irrevocableAssetSurrenderOrCultLockInBanned == true, financialContributionBuysExtraVotesBanned == true) &amp; Lock CLT/PPT/TTC Deed"/>
+  <bpmn:serviceTask id="Task_M3HalfwayGateAndFederation" name="Milestone 3 (Omega, Pi, Xi &amp; Upsilon): Retrofit Parcel, Federate Horizontally With Peer 5-Friend Pods (horizontalFederationBeforeVerticalScaleEnforced == true), Cross D_t &lt;= 5,000 bp &amp; Retire Mortgage to 0"/>
+  <bpmn:serviceTask id="Task_M4TaxEndowmentAndSunset" name="Milestone 4 (Omega): Capitalize Property Tax Escrow Endowment to 10,000 bp, Verify D_t &lt;= 500 bp for 12 Moons, Dissolve Commercial Carapace (&lt;= 900 min/wk) &amp; Gift &gt;= 500 bp Tier 1 Seed Kits (storageVolumeCm3, transportMassMg)"/>
+  <bpmn:endEvent id="End_HorizonPathCircleClosed" name="Land Liberated Forever &amp; Next 5-Friend Seed Pod Launched"/>
+</bpmn:process>
+```

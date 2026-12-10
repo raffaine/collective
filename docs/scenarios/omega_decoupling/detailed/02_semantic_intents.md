@@ -242,6 +242,64 @@
 }
 ```
 
+### 2.3 Montage 3: `HorizonPathSeedKitToLiberatedLandMontageV50` (*Horizon Path* — `LENS-OMEGA-HORIZON-PATH`, `/l6/omega/horizon-path`, `HorizonPathTransitionPlaybookIntent`)
+Guides an ordinary 5-friend pod (`TIER_1_MINIMAL_SPROUT_5X`) across all five real-world milestones from rented apartments through Stage 1 *Porchlight* zero-markup leases (`Scenario Zeta`) and `Scenario Epsilon` cooperative emancipation engines to anti-speculative `CLT`/`PPT`/`TTC` land backed by zero-interest, non-voting refundable member stewardship loans (`irrevocableAssetSurrenderOrCultLockInBanned: true`, `financialContributionBuysExtraVotesBanned: true`, `cleanExitLoanRepaymentWithoutLandSaleGuaranteed: true`), horizontal federation (`Scenario Pi`), Halfway Gate ($D_t \le 5{,}000\,\mathrm{bp}$), `10,000 bp` Property Tax Escrow Endowment, and `>= 500 bp` Seed Kit pay-it-forward:
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "col": "https://w3id.org/collective/v1/",
+    "intentId": "col:intentId",
+    "intentType": "@type",
+    "nodeClass": "col:nodeClass",
+    "seedPodMinimumFriendCount": "col:seedPodMinimumFriendCount",
+    "activeStewardMinimumCount": "col:activeStewardMinimumCount",
+    "zeroPlutocraticBuyInRequired": "col:zeroPlutocraticBuyInRequired",
+    "financialContributionBuysExtraVotesBanned": "col:financialContributionBuysExtraVotesBanned",
+    "irrevocableAssetSurrenderOrCultLockInBanned": "col:irrevocableAssetSurrenderOrCultLockInBanned",
+    "cleanExitLoanRepaymentWithoutLandSaleGuaranteed": "col:cleanExitLoanRepaymentWithoutLandSaleGuaranteed",
+    "memberStewardshipLoanInterestRateBp": "col:memberStewardshipLoanInterestRateBp",
+    "subleaseProfitMarkupBcc": "col:subleaseProfitMarkupBcc",
+    "antiSpeculativeLandLockPerfected": "col:antiSpeculativeLandLockPerfected",
+    "horizontalFederationBeforeVerticalScaleEnforced": "col:horizontalFederationBeforeVerticalScaleEnforced",
+    "layer7FreePassPersonalBufferEnabled": "col:layer7FreePassPersonalBufferEnabled",
+    "singleExternalBankMaxShareBp": "col:singleExternalBankMaxShareBp",
+    "halfwayGateDependencyMaxBp": "col:halfwayGateDependencyMaxBp",
+    "terminalDecouplingDependencyMaxBp": "col:terminalDecouplingDependencyMaxBp",
+    "propertyTaxEscrowEndowmentTargetBp": "col:propertyTaxEscrowEndowmentTargetBp",
+    "weeklyMaintenanceToilMaxMinutes": "col:weeklyMaintenanceToilMaxMinutes",
+    "genesisSeedbedPayItForwardMinBp": "col:genesisSeedbedPayItForwardMinBp",
+    "storageVolumeCm3": "col:storageVolumeCm3",
+    "transportMassMg": "col:transportMassMg"
+  },
+  "intentId": "urn:uuid:c5e6f709-2345-4456-be56-556677889909",
+  "intentType": ["col:HorizonPathTransitionPlaybookIntent", "col:HorizonPathSeedKitToLiberatedLandMontageV50"],
+  "nodeClass": "OmegaFiveDomainDecouplingAndEndowmentNode",
+  "seedPodMinimumFriendCount": 5,
+  "activeStewardMinimumCount": 1,
+  "zeroPlutocraticBuyInRequired": true,
+  "financialContributionBuysExtraVotesBanned": true,
+  "irrevocableAssetSurrenderOrCultLockInBanned": true,
+  "cleanExitLoanRepaymentWithoutLandSaleGuaranteed": true,
+  "memberStewardshipLoanInterestRateBp": 0,
+  "subleaseProfitMarkupBcc": 0,
+  "antiSpeculativeLandLockPerfected": true,
+  "horizontalFederationBeforeVerticalScaleEnforced": true,
+  "layer7FreePassPersonalBufferEnabled": true,
+  "singleExternalBankMaxShareBp": 3300,
+  "halfwayGateDependencyMaxBp": 5000,
+  "terminalDecouplingDependencyMaxBp": 500,
+  "propertyTaxEscrowEndowmentTargetBp": 10000,
+  "weeklyMaintenanceToilMaxMinutes": 900,
+  "genesisSeedbedPayItForwardMinBp": 500,
+  "storageVolumeCm3": 480000,
+  "transportMassMg": 65000000
+}
+```
+
+> **Mandatory Stage 4 Deterministic Read-Back (*Horizon Path*):** Before any founding friend signs a voluntary stewardship loan or land-lock milestone, their local slate reads back: *"Zero plutocratic buy-in; financial contributions buy zero extra votes (`B = 1` equal civic floor); zero irrevocable wealth surrender or cult exit traps; non-custodial `$R_0$` Free-Pass savings remain 100% yours; zero-interest refundable loan principal returns cleanly on exit without forcing a sale of the `CLT`/`PPT`/`TTC` land; `>= 500 bp` post-scarcity surplus pays Tier 1 Seed Kits forward to the next 5 friends."*
+
 ---
 
 ## 3. Autopoietic Node Lifecycle Intents (`NodeGenesisIntent`, `NodeEvolutionIntent`, `NodeDecommissionIntent`)

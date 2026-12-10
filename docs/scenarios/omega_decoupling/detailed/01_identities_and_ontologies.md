@@ -19,6 +19,7 @@ Scenario Omega binds every identity and ontological class under `https://w3id.or
 | **`GenesisSeedKitAndDarkFiberIntertieLotV50`** | **Physical Stock Lot** (`R2` .. `R6`) | Tracks physical **Stage 1A Genesis Seed Kits** (Mother-Machine 3-axis CNC mill, $48\,\mathrm{V}$ solar/battery & water-purification skid, heirloom seed bank vault, open pharmacopoeia assay kit, and pre-pinned sovereign server appliance), single-mode dark-fiber spools, and outbound optical-diode transmitters with explicit 64-bit integer **`storageVolumeCm3`** and **`transportMassMg`**. |
 | **`FiveDomainDecouplingAndCarapaceSunsetMontageV50`** | **Cross-Scenario Montage 1** (All 24 Scenarios `Zero`..`Psi` $\leftrightarrow$ `Omega` Domain A $\leftrightarrow$ `Omicron`, `Phi`, `Kappa`, `Iota`) | Orchestrates 12 consecutive lunar cycles of $\max_d D_d \le 200\text{–}500\,\mathrm{bp}$ across all 24 preceding scenarios + $10{,}000\,\mathrm{bp}$ Property Tax Escrow Endowment lock (`CLT`/`PPT`/`TTC`/`RPPN`) + 60-day islanded drill and $8{,}000\,\mathrm{bp}$ double supermajority `SovereignFederationDeclaration` in `OmegaFiveDomainDecouplingAndEndowmentNode` $\to$ files lawful Articles of Dissolution, executes `< 100 ms` `col-adversaryd` zeroization, unlinks `l6_l7.sock` forever, locks historic utility contactors open under glass (`storageVolumeCm3`, `transportMassMg`), and executes `EstateLiberationIntent` (`Scenario Omicron`/`Phi`/`Kappa`/`Iota`) at $\le 900\,\mathrm{min/week}$ ($\le 15\text{ h/week}$) post-scarcity stewardship. |
 | **`PlanetaryLighthouseAndGenesisSeedKitMontageV50`** | **Cross-Scenario Montage 2** (`Zero`, `Iota`, `Chi`, `Alpha`, `Theta`, `Eta`, `Kappa`, `Phi`, `Beta` $\leftrightarrow$ `Omega` Domain B $\leftrightarrow$ `Tau` New Fledgling Communities in $R_5 / R_6$) | Orchestrates one-way optical-diode $R_6$ broadcasts (`PlanetaryLighthouseBroadcastIntent`) of `Scenario Chi`/`Zero`/`Alpha`/`Iota` breakthroughs + blinded $k \ge 5$ fledgling community seed requests (`AnonymousGenesisSeedRequestAndHorizonLeaseV50`) $\to$ `OmegaPlanetaryLighthouseAndGenesisSeedbedNode` allocates $\ge 500\,\mathrm{bp}$ ($5\%$) surplus (`GenesisSeedbedAllocation`) to assemble physical **Stage 1A Genesis Seed Kits** (`storageVolumeCm3`, `transportMassMg`) $\to$ dispatched via `Scenario Beta` electric freight with volunteer `Scenario Kappa`/`Phi` `T4` mentors to seed the next autonomous `Scenario Tau` node. |
+| **`HorizonPathSeedKitToLiberatedLandMontageV50`** | **Cross-Scenario Montage 3** (`Zero`, `Tau`, `Zeta`, `Epsilon`, `Pi`, `Mu`, `Gamma` $\leftrightarrow$ `Omega` — `LENS-OMEGA-HORIZON-PATH`, `/l6/omega/horizon-path`) | Guides ordinary 5-friend pods (`seedPodMinimumFriendCount >= 5`, `activeStewardMinimumCount >= 1`) across all five real-world transition milestones from rented apartments (`TIER_1_MINIMAL_SPROUT_5X`) through Stage 1 *Porchlight* zero-markup shared leases (`subleaseProfitMarkupBcc == 0`) and `Epsilon` emancipation engines to non-speculative `CLT`/`PPT`/`TTC` land lock (`antiSpeculativeLandLockPerfected == true`) with hard **anti-cult and anti-plutocracy locks** (`irrevocableAssetSurrenderOrCultLockInBanned == true`, `financialContributionBuysExtraVotesBanned == true`, `memberStewardshipLoanInterestRateBp == 0`, `cleanExitLoanRepaymentWithoutLandSaleGuaranteed == true`), horizontal federation, `10,000 bp` Tax Endowment, and `>= 500 bp` Seed Kit pay-it-forward (`storageVolumeCm3`, `transportMassMg`). |
 
 ---
 
@@ -149,6 +150,126 @@ col:AnonymousGenesisSeedRequestAndHorizonLeaseV50Shape
         sh:path col:requesterIdentityProtectedFromLayer7Retaliation ;
         sh:datatype xsd:boolean ;
         sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] .
+
+col:HorizonPathTransitionPlaybookShape
+    a sh:NodeShape ;
+    sh:targetClass col:HorizonPathTransitionPlaybookIntent ;
+    sh:closed true ;
+    sh:property [
+        sh:path col:seedPodMinimumFriendCount ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 5 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:activeStewardMinimumCount ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:zeroPlutocraticBuyInRequired ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:financialContributionBuysExtraVotesBanned ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:irrevocableAssetSurrenderOrCultLockInBanned ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Anti-Cult Lock: Forbids pressuring members into irrevocable wealth surrender or financial exit traps."
+    ] ;
+    sh:property [
+        sh:path col:cleanExitLoanRepaymentWithoutLandSaleGuaranteed ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:memberStewardshipLoanInterestRateBp ;
+        sh:datatype xsd:long ;
+        sh:hasValue 0 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:subleaseProfitMarkupBcc ;
+        sh:datatype xsd:long ;
+        sh:hasValue 0 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:antiSpeculativeLandLockPerfected ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:horizontalFederationBeforeVerticalScaleEnforced ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:layer7FreePassPersonalBufferEnabled ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:singleExternalBankMaxShareBp ;
+        sh:datatype xsd:long ;
+        sh:maxInclusive 3300 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:halfwayGateDependencyMaxBp ;
+        sh:datatype xsd:long ;
+        sh:maxInclusive 5000 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:terminalDecouplingDependencyMaxBp ;
+        sh:datatype xsd:long ;
+        sh:maxInclusive 500 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:propertyTaxEscrowEndowmentTargetBp ;
+        sh:datatype xsd:long ;
+        sh:hasValue 10000 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:weeklyMaintenanceToilMaxMinutes ;
+        sh:datatype xsd:long ;
+        sh:maxInclusive 900 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:genesisSeedbedPayItForwardMinBp ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 500 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:storageVolumeCm3 ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:transportMassMg ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
         sh:minCount 1 ; sh:maxCount 1 ;
     ] .
 ```

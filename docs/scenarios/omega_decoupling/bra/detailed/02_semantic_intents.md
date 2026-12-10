@@ -242,6 +242,64 @@
 }
 ```
 
+### 2.3 Montagem 3: `HorizonPathSeedKitToLiberatedLandMontageV50` (*Caminho do Horizonte* / *Horizon Path* — `LENS-OMEGA-HORIZON-PATH`, `/l6/omega/horizon-path`, `HorizonPathTransitionPlaybookIntent`)
+Guia um núcleo comum de 5 amigos (`TIER_1_MINIMAL_SPROUT_5X`) pelos cinco marcos reais desde apartamentos alugados, passando pelo aluguel compartilhado sem ágio *Luz de Varanda* (`Cenário Zeta`) e pelos motores de emancipação cooperativa (`Cenário Épsilon`), até a terra travada em `TTC`/`CLT`/`RPPN` financiada por empréstimos reembolsáveis de zeladoria com juros zero e sem voto extra (`irrevocableAssetSurrenderOrCultLockInBanned: true`, `financialContributionBuysExtraVotesBanned: true`, `cleanExitLoanRepaymentWithoutLandSaleGuaranteed: true`), federação horizontal (`Cenário Pi`), Portão do Meio do Caminho ($D_t \le 5.000\,\mathrm{bp}$), Fundo Patrimonial de `10.000 bp` e doação `>= 500 bp` de novos Kits Semente:
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "col": "https://w3id.org/collective/v1/",
+    "intentId": "col:intentId",
+    "intentType": "@type",
+    "nodeClass": "col:nodeClass",
+    "seedPodMinimumFriendCount": "col:seedPodMinimumFriendCount",
+    "activeStewardMinimumCount": "col:activeStewardMinimumCount",
+    "zeroPlutocraticBuyInRequired": "col:zeroPlutocraticBuyInRequired",
+    "financialContributionBuysExtraVotesBanned": "col:financialContributionBuysExtraVotesBanned",
+    "irrevocableAssetSurrenderOrCultLockInBanned": "col:irrevocableAssetSurrenderOrCultLockInBanned",
+    "cleanExitLoanRepaymentWithoutLandSaleGuaranteed": "col:cleanExitLoanRepaymentWithoutLandSaleGuaranteed",
+    "memberStewardshipLoanInterestRateBp": "col:memberStewardshipLoanInterestRateBp",
+    "subleaseProfitMarkupBcc": "col:subleaseProfitMarkupBcc",
+    "antiSpeculativeLandLockPerfected": "col:antiSpeculativeLandLockPerfected",
+    "horizontalFederationBeforeVerticalScaleEnforced": "col:horizontalFederationBeforeVerticalScaleEnforced",
+    "layer7FreePassPersonalBufferEnabled": "col:layer7FreePassPersonalBufferEnabled",
+    "singleExternalBankMaxShareBp": "col:singleExternalBankMaxShareBp",
+    "halfwayGateDependencyMaxBp": "col:halfwayGateDependencyMaxBp",
+    "terminalDecouplingDependencyMaxBp": "col:terminalDecouplingDependencyMaxBp",
+    "propertyTaxEscrowEndowmentTargetBp": "col:propertyTaxEscrowEndowmentTargetBp",
+    "weeklyMaintenanceToilMaxMinutes": "col:weeklyMaintenanceToilMaxMinutes",
+    "genesisSeedbedPayItForwardMinBp": "col:genesisSeedbedPayItForwardMinBp",
+    "storageVolumeCm3": "col:storageVolumeCm3",
+    "transportMassMg": "col:transportMassMg"
+  },
+  "intentId": "urn:uuid:c5e6f709-2345-4456-be56-556677889909",
+  "intentType": ["col:HorizonPathTransitionPlaybookIntent", "col:HorizonPathSeedKitToLiberatedLandMontageV50"],
+  "nodeClass": "OmegaFiveDomainDecouplingAndEndowmentNode",
+  "seedPodMinimumFriendCount": 5,
+  "activeStewardMinimumCount": 1,
+  "zeroPlutocraticBuyInRequired": true,
+  "financialContributionBuysExtraVotesBanned": true,
+  "irrevocableAssetSurrenderOrCultLockInBanned": true,
+  "cleanExitLoanRepaymentWithoutLandSaleGuaranteed": true,
+  "memberStewardshipLoanInterestRateBp": 0,
+  "subleaseProfitMarkupBcc": 0,
+  "antiSpeculativeLandLockPerfected": true,
+  "horizontalFederationBeforeVerticalScaleEnforced": true,
+  "layer7FreePassPersonalBufferEnabled": true,
+  "singleExternalBankMaxShareBp": 3300,
+  "halfwayGateDependencyMaxBp": 5000,
+  "terminalDecouplingDependencyMaxBp": 500,
+  "propertyTaxEscrowEndowmentTargetBp": 10000,
+  "weeklyMaintenanceToilMaxMinutes": 900,
+  "genesisSeedbedPayItForwardMinBp": 500,
+  "storageVolumeCm3": 480000,
+  "transportMassMg": 65000000
+}
+```
+
+> **Leitura Determinística Obrigatória Estágio 4 (*Caminho do Horizonte*):** Antes de qualquer amigo fundador assinar um empréstimo voluntário de zeladoria ou marco fundiário, sua lousa local exibe: *"Zero compra plutocrática de vaga; aportes financeiros compram zero votos extras (piso cívico igualitário `B = 1` no Livro-Contábil); proibida entrega irrevogável de patrimônio ou aprisionamento de seita; sua reserva Passe-Livre em `$R_0$` segue 100% sua; o principal do empréstimo a juros zero retorna de forma limpa numa eventual saída sem forçar a venda da terra em `TTC`/`CLT`/`RPPN`; `>= 500 bp` do excedente pós-escassez doa Kits Semente Nível 1 aos próximos 5 amigos."*
+
 ---
 
 ## 3. Intenções do Ciclo de Vida Autopoiético do Nó (`NodeGenesisIntent`, `NodeEvolutionIntent`, `NodeDecommissionIntent`)

@@ -68,3 +68,25 @@ sequenceDiagram
     OmegaB->>AlphaChiZero: 7. Aloca >= 500 bp (680 bp) de excedente p/ montar Kit Semente Gênesis Fase 1A (storageVolumeCm3, transportMassMg)
     AlphaChiZero->>TauNew: 8. Entrega Máquina-Mãe CNC, skid solar/água, sementes crioulas & mentores T4 para plantar novo nó soberano
 ```
+
+---
+
+## 4. Fluxo Executável BPMN 2.0 XML da Montagem 3: *Caminho do Horizonte* — Os 5 Marcos Reais de 5 Amigos à Terra Libertada (`OmegaHorizonPathSeedToLiberatedLandProcess`)
+
+Compila `HorizonPathTransitionPlaybookIntent` (`HorizonPathSeedKitToLiberatedLandMontageV50`, `LENS-OMEGA-HORIZON-PATH`, `/l6/omega/horizon-path`) através do **Cenário Zero**, **Cenário Tau**, **Cenário Zeta**, **Cenário Épsilon**, **Cenário Pi** e **Cenário Ômega** — garantindo liberdade financeira anti-seita na saída, empréstimos reembolsáveis de zeladoria com juros zero e sem voto extra, trava fundiária antiespeculativa e o ciclo de doação de novos Kits Semente:
+
+```xml
+<bpmn:process id="OmegaHorizonPathSeedToLiberatedLandProcess"
+              xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+              xmlns:col="https://w3id.org/collective/v1/bpmn-ext#"
+              isExecutable="true"
+              col:zeroFloatVerified="true">
+  <bpmn:startEvent id="Start_Milestone0FiveFriends" name="Marco 0: 5 Amigos Ativam Kit Semente Broto Minimo Nivel 1 (TIER_1_MINIMAL_SPROUT_5X via /l6/zero/home)"/>
+  <bpmn:serviceTask id="Task_M0ImmediateBillRelief" name="Zero, Tau, Beta &amp; Gama: Ativar Recuperacao Shamir 3-de-5, Fibra Compartilhada, GPO Atacado, Ferramentas &amp; Preservar Reserva Passe-Livre R0 (activeStewardMinimumCount &gt;= 1)"/>
+  <bpmn:serviceTask id="Task_M1PorchlightAndEpsilonEngine" name="Marco 1 (Zeta, Epsilon &amp; Mi): Impor Aluguel Compartilhado Sem Agio Luz de Varanda (subleaseProfitMarkupBcc == 0 no Livro-Contabil) &amp; Lancar Motor Cooperativo de Emancipacao"/>
+  <bpmn:serviceTask id="Task_M2AntiCultLandAcquisition" name="Marco 2 (Omega, Zeta, Epsilon &amp; Ro): Adquirir Primeira Parcela via Emprestimos Reembolsaveis a Juros Zero Sem Voto Extra (irrevocableAssetSurrenderOrCultLockInBanned == true) &amp; Travar Escritura TTC/CLT/RPPN"/>
+  <bpmn:serviceTask id="Task_M3HalfwayGateAndFederation" name="Marco 3 (Omega, Pi, Ksi &amp; Ipsilon): Retrofitar Parcela, Federar Horizontalmente Com Nucleos Vizinhos (horizontalFederationBeforeVerticalScaleEnforced == true), Cruzar D_t &lt;= 5.000 bp &amp; Quitar Financiamento"/>
+  <bpmn:serviceTask id="Task_M4TaxEndowmentAndSunset" name="Marco 4 (Omega): Capitalizar Fundo Patrimonial IPTU/ITR em 10.000 bp, Sustentar D_t &lt;= 500 bp por 12 Luas, Dissolver Casca Comercial (&lt;= 900 min/sem) &amp; Doar &gt;= 500 bp em Kits Semente (storageVolumeCm3, transportMassMg)"/>
+  <bpmn:endEvent id="End_HorizonPathCircleClosed" name="Terra Libertada Para Sempre &amp; Proximo Nucleo de 5 Amigos Semeado"/>
+</bpmn:process>
+```
