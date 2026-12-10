@@ -684,3 +684,62 @@ Para equipar a Padaria de Duplo Laço & Pastifício do `Cenário Gama` com um co
   </bpmn:process>
 </bpmn:definitions>
 ```
+
+---
+
+## 2.11 Modalidade 6 Vidro &amp; Cerâmica (`Qui`/`Gama`/`Zeta`/`Xi`), Fibras Vivas do `Cenário Gama` &amp; O Círculo Autopoiético de Fabricação `Zero` $\leftrightarrow$ `Alfa` (`AlphaZeroGlassCeramicBioFiberProcess`)
+
+Fluxo executável BPMN 2.0 que conecta a gênese digital CAD/`SHACL`/`Oasis` do `Cenário Zero` às seis modalidades físicas do `Cenário Alfa`—incluindo a **Modalidade 6 (`GLASS_AND_CERAMIC_CRAFT`)** alimentada pelos fornos primários de borossilicato 3.3 / argilas do `Cenário Teta` e pelos cacos limpos do `Cenário Mi`, a **Modalidade 5 de fibras animais e vegetais bidirecionais do `Cenário Gama`** (lã, lanolina, cera de abelha, cânhamo, linho, urtiga, fibra de bananeira) e a **borda de retorno de substrato físico** (placas `PCB` abertas, *cold-plates* CNC de cobre, lentes ópticas de vidro, carcaças do `LocalFirstR0PersonalPocketDriveV50` e gabinetes do `CollectiveSeedKitMontageV50`) que mantém o círculo `Zero` $\leftrightarrow$ `Alfa` como uma **espiral ascendente aberta** (`openSpiralBeyondDigitalClosureVerified == true`):
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                  xmlns:col="https://w3id.org/collective/v1/bpmn-ext#"
+                  id="Defs_AlphaZeroGlassCeramicBioFiberV50_PTBR"
+                  targetNamespace="https://w3id.org/collective/v1/alpha">
+
+  <bpmn:process id="AlphaZeroGlassCeramicBioFiberProcess"
+                name="Modalidade 6 Vidro &amp; Cerâmica, Fibras Vivas do Cenário Gama &amp; Círculo Autopoiético Zero-Alfa"
+                isExecutable="true"
+                col:zeroFloatVerified="true">
+
+    <bpmn:startEvent id="Start_ZeroDigitalGenesis" name="Gênese Digital no Cenário Zero: CAD Paramétrico, Ontologia SHACL Zero-Float, Ensaio Oasis 10k Passos &amp; Trajetórias CAM (zeroToAlphaDigitalGenesisVerified == true)" />
+
+    <bpmn:serviceTask id="Task_ValidateStockCribAndFeedstocks" name="Preparar Insumos: Borossilicato 3.3 &amp; Grés do Cenário Teta, Cacos Limpos do Mi, Fibras Animais &amp; Vegetais de Gama/Eta/Ni (storageVolumeCm3 == 94000, transportMassMg == 31200000)"
+                      col:daemon="col-commonsd" />
+    <bpmn:sequenceFlow id="Flow_GC01" sourceRef="Start_ZeroDigitalGenesis" targetRef="Task_ValidateStockCribAndFeedstocks" />
+
+    <bpmn:parallelGateway id="Gateway_ForkMaterialModalities" name="Ramificar Modalidade 6 Vidro/Cerâmica, Modalidade 5 Fibras Vivas de Gama &amp; Retorno de Substrato ao Zero" />
+    <bpmn:sequenceFlow id="Flow_GC02" sourceRef="Task_ValidateStockCribAndFeedstocks" targetRef="Gateway_ForkMaterialModalities" />
+
+    <bpmn:serviceTask id="Task_Modality6_ChiClinicalGlassAndCeramic" name="Modalidade 6A (Cenário Qui): Soprar &amp; Recozer Serpentinas de Borossilicato 3.3, Frascos HPLC &amp; Velas Filtrantes Cerâmicas Microporosas (borosilicateThermalShockDeltaMk &gt;= 150000)"
+                      col:daemon="col-execd" />
+    <bpmn:sequenceFlow id="Flow_GC02_Chi" sourceRef="Gateway_ForkMaterialModalities" targetRef="Task_Modality6_ChiClinicalGlassAndCeramic" />
+
+    <bpmn:serviceTask id="Task_Modality6_GammaAndZetaGlassCeramic" name="Modalidade 6B (Cenário Gama &amp; Zeta/Xi): Conformar Potes de Fermentação em Grés com Selo d'Água, Sinos de Pão, Frascos Retornáveis, Azulejos de Casa de Banho &amp; Vidro Duplo"
+                      col:daemon="col-execd" />
+    <bpmn:sequenceFlow id="Flow_GC02_GammaZeta" sourceRef="Gateway_ForkMaterialModalities" targetRef="Task_Modality6_GammaAndZetaGlassCeramic" />
+
+    <bpmn:serviceTask id="Task_Modality5_GammaAnimalVegetableFibers" name="Modalidade 5 (Bidirecional Gama &lt;-&gt; Alfa &lt;-&gt; Ni): Beneficiar Lã de Pasto, Lanolina, Cera de Abelha, Cânhamo, Linho &amp; Fibra de Bananeira em Mantas Térmicas, Lonas &amp; Biocompósitos"
+                      col:daemon="col-execd" />
+    <bpmn:sequenceFlow id="Flow_GC02_Fiber" sourceRef="Gateway_ForkMaterialModalities" targetRef="Task_Modality5_GammaAnimalVegetableFibers" />
+
+    <bpmn:serviceTask id="Task_ReturnHardwareToZeroUniverse" name="Retorno de Substrato (Alfa -&gt; Zero): Fabricar PCBs RISC-V Abertos, Cold-Plates de Cobre, Lentes Ópticas de Vidro, Carcaças Pocket Drive &amp; Kit Semente (alphaToZeroSubstrateReturnVerified == true)"
+                      col:daemon="col-execd" />
+    <bpmn:sequenceFlow id="Flow_GC02_Zero" sourceRef="Gateway_ForkMaterialModalities" targetRef="Task_ReturnHardwareToZeroUniverse" />
+
+    <bpmn:parallelGateway id="Gateway_JoinMaterialModalities" name="Convergir Modalidade 6 Vidro/Cerâmica, Fibras Vivas de Gama &amp; Retorno de Hardware ao Zero" />
+    <bpmn:sequenceFlow id="Flow_GC03_1" sourceRef="Task_Modality6_ChiClinicalGlassAndCeramic" targetRef="Gateway_JoinMaterialModalities" />
+    <bpmn:sequenceFlow id="Flow_GC03_2" sourceRef="Task_Modality6_GammaAndZetaGlassCeramic" targetRef="Gateway_JoinMaterialModalities" />
+    <bpmn:sequenceFlow id="Flow_GC03_3" sourceRef="Task_Modality5_GammaAnimalVegetableFibers" targetRef="Gateway_JoinMaterialModalities" />
+    <bpmn:sequenceFlow id="Flow_GC03_4" sourceRef="Task_ReturnHardwareToZeroUniverse" targetRef="Gateway_JoinMaterialModalities" />
+
+    <bpmn:serviceTask id="Task_TelemetryLeachateThermalShockAndSpiralWitness" name="Testemunho L1: Verificar leadCadmiumLeachateUg == 0, borosilicateThermalShockDeltaMk == 165000 (&gt;= 150000), Origem das Fibras de Gama &amp; Registro no Livro-Contábil"
+                      col:daemon="col-telemetryd" />
+    <bpmn:sequenceFlow id="Flow_GC04" sourceRef="Gateway_JoinMaterialModalities" targetRef="Task_TelemetryLeachateThermalShockAndSpiralWitness" />
+
+    <bpmn:endEvent id="End_AutopoieticSpiralComplete" name="AlphaZeroAutopoieticFabricationCircleMontageV50 Registrada no Livro-Contábil (Espiral Ascendente Aberta para Gama/Eta, Capa/Fi, Lambda &amp; Iota/Pi)" />
+    <bpmn:sequenceFlow id="Flow_GC05" sourceRef="Task_TelemetryLeachateThermalShockAndSpiralWitness" targetRef="End_AutopoieticSpiralComplete" />
+  </bpmn:process>
+</bpmn:definitions>
+```

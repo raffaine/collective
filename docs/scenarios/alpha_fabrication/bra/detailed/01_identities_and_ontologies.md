@@ -937,4 +937,67 @@ alpha:ModularArtisanBakeryAndPastaToolsetBlueprintShape
         sh:maxCount 1 ;
         sh:message "Moegas motorizadas 24V CC de extrusora de massa e moinho de graos devem impor corte magnetico de seguranca <= 10 ms."
     ] .
+
+alpha:GlassCeramicAndBioFiberFabricationShape a sh:NodeShape ;
+    sh:targetClass alpha:GlassCeramicAndBioFiberFabricationIntent ;
+    sh:closed true ;
+    sh:ignoredProperties ( <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ) ;
+    sh:property [
+        sh:path alpha:fabricationMaterialModality ;
+        sh:datatype xsd:string ;
+        sh:in ( "GLASS_AND_CERAMIC_CRAFT" "GAMMA_ANIMAL_AND_VEGETABLE_FIBER_BIOCOMPOSITE" "ALPHA_ZERO_AUTOPOIETIC_SUBSTRATE_CIRCLE" ) ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path alpha:leadCadmiumLeachateUg ;
+        sh:datatype xsd:long ;
+        sh:hasValue 0 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:message "Toda vidraria clinica do Cenario Qui e ceramica vitrificada alimentar do Cenario Gama DEVE passar em ensaio com 0 ug de lixiviacao de chumbo/cadmio."
+    ] ;
+    sh:property [
+        sh:path alpha:borosilicateThermalShockDeltaMk ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 150000 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:message "Vidraria clinica em borossilicato 3.3 e utensilios refratarios de forno devem resistir a choque termico >= 150.000 mK (150 K)."
+    ] ;
+    sh:property [
+        sh:path alpha:gammaAnimalOrVegetableFiberSourcedVerified ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:message "Confirma origem viva de fibras animais (la, lanolina, cera de abelha) ou vegetais liberianas (canhamo, linho, urtiga, bananeira) a partir do Cenario Gama / Eta / Ni."
+    ] ;
+    sh:property [
+        sh:path alpha:zeroToAlphaDigitalGenesisVerified ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path alpha:alphaToZeroSubstrateReturnVerified ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path alpha:openSpiralBeyondDigitalClosureVerified ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:message "O circulo de fabricacao Zero <-> Alfa permanece uma espiral ascendente aberta a servico da ecologia viva, do oficio humano e da cultura—nunca um ciclo fechado de maquinas."
+    ] ;
+    sh:property [
+        sh:path alpha:storageVolumeCm3 ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path alpha:transportMassMg ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] .
 ```

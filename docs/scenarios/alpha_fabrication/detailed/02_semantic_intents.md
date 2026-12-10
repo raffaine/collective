@@ -1286,3 +1286,81 @@ This `ArtifactFabricationIntent` demonstrates the multi-modal fabrication of the
   > *2. **Beveled Kigumi Pizza Peel & Stackable `GN 1/1` Pasta Drying Racks (`cell-cnc-gantry-01`, `Scenario Eta`):** Short-circuiting rough-sawing on kiln-dried hardwood (`4.20 kg`; `210 g` offcut re-cataloged as ridged gnocchi boards).*
   > *3. **`24V DC` Bolt-On Drive Coupler, `< 10 ms` Hopper Safety Interlock & Open RISC-V PID (`cell-retrofit-bench-01`, `Scenario Mu`):** Fitting food-safe PETG grain/extruder hoppers (with dedicated celiac-safe sleeve), `0x02` `< 60 s` fail-closed drive coupler (`hopperLidInterlockCutoffMs: 8 ms <= 10 ms`), and `±0.5 K` proofing PID (`1.10 kg`).*
   > *4. **`Scenario Nu` Linen Couches & `Scenario Beta` Delivery:** Bundled with unbleached linen proofing cloths and hemp drying mesh (`800 g`). Full kit (`18.50 kg`, `52,000 cm^3`) ships in a single `CARGO_BIKE_EURO_TOTE_45KG` to `Scenario Gamma`'s Dual-Loop Bakery."*
+
+---
+
+### 3.14 `GlassCeramicAndBioFiberFabricationIntent` & `AlphaZeroAutopoieticFabricationCircleMontageV50` (Modality 6 Glass & Ceramics for `Chi`/`Gamma`/`Zeta`/`Xi`, `Gamma` Animal & Vegetable Fibers, and the `Zero` $\leftrightarrow$ `Alpha` Autopoietic Circle)
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "alpha": "https://w3id.org/collective/v1/alpha#",
+    "id": "@id",
+    "type": "@type",
+    "montageType": "alpha:montageType",
+    "fabricationMaterialModality": "alpha:fabricationMaterialModality",
+    "leadCadmiumLeachateUg": "alpha:leadCadmiumLeachateUg",
+    "borosilicateThermalShockDeltaMk": "alpha:borosilicateThermalShockDeltaMk",
+    "gammaAnimalOrVegetableFiberSourcedVerified": "alpha:gammaAnimalOrVegetableFiberSourcedVerified",
+    "zeroToAlphaDigitalGenesisVerified": "alpha:zeroToAlphaDigitalGenesisVerified",
+    "alphaToZeroSubstrateReturnVerified": "alpha:alphaToZeroSubstrateReturnVerified",
+    "openSpiralBeyondDigitalClosureVerified": "alpha:openSpiralBeyondDigitalClosureVerified",
+    "materialTargets": "alpha:materialTargets",
+    "scenarioSlug": "alpha:scenarioSlug",
+    "fabricatedOutputs": "alpha:fabricatedOutputs",
+    "upstreamFeedstockSource": "alpha:upstreamFeedstockSource",
+    "storageVolumeCm3": "alpha:storageVolumeCm3",
+    "transportMassMg": "alpha:transportMassMg"
+  },
+  "id": "urn:uuid:7a11b201-4410-4c9a-9b01-000000000114",
+  "type": "GlassCeramicAndBioFiberFabricationIntent",
+  "montageType": "AlphaZeroAutopoieticFabricationCircleMontageV50",
+  "fabricationMaterialModality": "ALPHA_ZERO_AUTOPOIETIC_SUBSTRATE_CIRCLE",
+  "leadCadmiumLeachateUg": 0,
+  "borosilicateThermalShockDeltaMk": 165000,
+  "gammaAnimalOrVegetableFiberSourcedVerified": true,
+  "zeroToAlphaDigitalGenesisVerified": true,
+  "alphaToZeroSubstrateReturnVerified": true,
+  "openSpiralBeyondDigitalClosureVerified": true,
+  "storageVolumeCm3": 94000,
+  "transportMassMg": 31200000,
+  "materialTargets": [
+    {
+      "scenarioSlug": "chi_paramedic",
+      "upstreamFeedstockSource": "THETA_BOROSILICATE_33_AND_STONEWARE_CLAY",
+      "fabricatedOutputs": [
+        "BOROSILICATE_33_DISTILLATION_COILS_AND_HPLC_RESERVOIRS",
+        "AUTOCLAVABLE_CERAMIC_MORTAR_PESTLE_AND_FILTER_CANDLES"
+      ]
+    },
+    {
+      "scenarioSlug": "gamma_kitchen",
+      "upstreamFeedstockSource": "MU_CLEAN_CULLET_THETA_CLAY_AND_GAMMA_WOOL_FLAX_HEMP_BEESWAX",
+      "fabricatedOutputs": [
+        "WATER_SEAL_STONEWARE_FERMENTATION_CROCKS_AND_SOURDOUGH_CLOCHES",
+        "RETURNABLE_GLASS_JARS_AND_GAMMA_FIBER_FELTED_INSULATORS"
+      ]
+    },
+    {
+      "scenarioSlug": "zeta_lodging",
+      "upstreamFeedstockSource": "XI_TIMBER_AND_THETA_ARCHITECTURAL_GLAZING_AND_TILES",
+      "fabricatedOutputs": [
+        "GLAZED_BATHHOUSE_CERAMIC_TILES_AND_DOUBLE_PANE_INSULATED_GLASS"
+      ]
+    },
+    {
+      "scenarioSlug": "zero_software",
+      "upstreamFeedstockSource": "ZERO_CAD_SHACL_OASIS_CAM_RETURNING_VIA_ALPHA_6_MODALITIES",
+      "fabricatedOutputs": [
+        "OPEN_RISCV_CARRIER_PCBS_COPPER_COLD_PLATES_AND_SEED_KIT_CHASSIS",
+        "LOCAL_FIRST_R0_POCKET_DRIVE_HOUSINGS_AND_OPTICAL_GLASS_LENSES"
+      ]
+    }
+  ]
+}
+```
+* **Stage 4 Deterministic Read-Back (EN):**
+  > *"Executing `AlphaZeroAutopoieticFabricationCircleMontageV50` (`storageVolumeCm3: 94,000 cm^3`, `transportMassMg: 31.20 kg`, `leadCadmiumLeachateUg: 0 ug`, `borosilicateThermalShockDeltaMk: 165.0 K`):*
+  > *• **Modality 6 Glass & Ceramics (`Theta`/`Mu` $\to$ `Alpha`):** Forming annealed borosilicate 3.3 distillation coils, HPLC jars, and ceramic filter candles for **`Scenario Chi`**; water-seal fermentation crocks, baking cloches, and returnable glass jars for **`Scenario Gamma`**; and glazed bathhouse tiles & double-pane glass for **`Scenario Zeta` via `Scenario Xi`**.*
+  > *• **Bidirectional `Scenario Gamma` Living Fibers (`gammaAnimalOrVegetableFiberSourcedVerified: true`):** Receiving pasture wool, beeswax, lanolin, hemp, flax/linen, and banana-stem bast fibers from `Scenario Gamma`/`Eta`/`Nu` for felted thermal jackets, waxed canvas, and biocomposites.*
+  > *• **The `Zero` $\leftrightarrow$ `Alpha` Circle (`zeroToAlphaDigitalGenesisVerified: true`, `alphaToZeroSubstrateReturnVerified: true`, `openSpiralBeyondDigitalClosureVerified: true`):** Beginning in `Scenario Zero`'s CAD/SHACL/Oasis/CAM universe and returning open PCBs, CNC copper cold-plates, optical glass lenses, and Seed Kit housings back into `Scenario Zero`—while remaining an open upward spiral serving living ecosystems, craft, and culture."*

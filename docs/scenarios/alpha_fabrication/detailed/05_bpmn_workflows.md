@@ -144,7 +144,7 @@ flowchart TD
       <conditionExpression><![CDATA[${cascadeTier == 'TIER_3_TRUE_CONSTRAINT_HARD_BLOCK'}]]></conditionExpression>
     </sequenceFlow>
 
-    <serviceTask id="Task_ExecuteWorkcellWithHarmonicWatch" name="Execute Toolpath Under Pillar II BBS+ Interlock &amp; Monitor Bearing Harmonic Vibration (ug_rms <= 1800000)"
+    <serviceTask id="Task_ExecuteWorkcellWithHarmonicWatch" name="Execute Toolpath Under Pillar II BBS+ Interlock &amp; Monitor Bearing Harmonic Vibration (ug_rms &lt;= 1800000)"
                  collective:daemon="col-plcd" />
     <sequenceFlow id="Flow_C05_Direct" sourceRef="Gateway_CascadeTier" targetRef="Task_ExecuteWorkcellWithHarmonicWatch">
       <conditionExpression><![CDATA[${cascadeTier == 'TIER_0_DIRECT_MATCH'}]]></conditionExpression>
@@ -681,6 +681,65 @@ To equip `Scenario Gamma`'s Dual-Loop Bakery & Pastificio with a complete, food-
 
     <bpmn:endEvent id="End_BakeryToolsetReady" name="Modular Artisan Bakery, Pizza &amp; Pasta Toolset Ready (Stage 1 -&gt; Stage 2 -&gt; Stage 3)" />
     <bpmn:sequenceFlow id="Flow_BK05" sourceRef="Task_Bakery_PackEuroToteAndBindGammaBakery" targetRef="End_BakeryToolsetReady" />
+  </bpmn:process>
+</bpmn:definitions>
+```
+
+---
+
+## 2.11 Modality 6 Glass &amp; Ceramics (`Chi`/`Gamma`/`Zeta`/`Xi`), Bidirectional `Gamma` Living Fibers &amp; The `Zero` $\leftrightarrow$ `Alpha` Autopoietic Fabrication Circle (`AlphaZeroGlassCeramicBioFiberProcess`)
+
+Executable BPMN 2.0 workflow linking `Scenario Zero`'s digital CAD/`SHACL`/`Oasis` genesis to `Scenario Alpha`'s six physical craft modalities—including **Modality 6 (`GLASS_AND_CERAMIC_CRAFT`)** fed by `Scenario Theta` primary borosilicate 3.3 / clay kilns and `Scenario Mu` clean cullet, **Modality 5 bidirectional `Scenario Gamma` animal &amp; vegetable bast fibers** (wool, lanolin, beeswax, hemp, flax/linen, nettle, banana-stem), and the **returning hardware substrate edge** (`open PCBs`, CNC copper cold-plates, optical glass lenses, `LocalFirstR0PersonalPocketDriveV50` housings, and `CollectiveSeedKitMontageV50` chassis) that keeps the `Zero` $\leftrightarrow$ `Alpha` circle an **open upward spiral** (`openSpiralBeyondDigitalClosureVerified == true`):
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                  xmlns:col="https://w3id.org/collective/v1/bpmn-ext#"
+                  id="Defs_AlphaZeroGlassCeramicBioFiberV50"
+                  targetNamespace="https://w3id.org/collective/v1/alpha">
+
+  <bpmn:process id="AlphaZeroGlassCeramicBioFiberProcess"
+                name="Modality 6 Glass &amp; Ceramics, Gamma Living Fibers &amp; Zero-Alpha Autopoietic Fabrication Circle"
+                isExecutable="true"
+                col:zeroFloatVerified="true">
+
+    <bpmn:startEvent id="Start_ZeroDigitalGenesis" name="Scenario Zero Digital Genesis: Parametric CAD, SHACL Zero-Float Ontology, 10k-Tick Oasis Rehearsal &amp; CAM Toolpaths (zeroToAlphaDigitalGenesisVerified == true)" />
+
+    <bpmn:serviceTask id="Task_ValidateStockCribAndFeedstocks" name="Stage Feedstocks: Theta Borosilicate 3.3 &amp; Stoneware Clay, Mu Clean Cullet, Gamma/Eta/Nu Animal &amp; Vegetable Fibers (storageVolumeCm3 == 94000, transportMassMg == 31200000)"
+                      col:daemon="col-commonsd" />
+    <bpmn:sequenceFlow id="Flow_GC01" sourceRef="Start_ZeroDigitalGenesis" targetRef="Task_ValidateStockCribAndFeedstocks" />
+
+    <bpmn:parallelGateway id="Gateway_ForkMaterialModalities" name="Fork Modality 6 Glass/Ceramics, Modality 5 Gamma Living Fibers &amp; Zero Substrate Return" />
+    <bpmn:sequenceFlow id="Flow_GC02" sourceRef="Task_ValidateStockCribAndFeedstocks" targetRef="Gateway_ForkMaterialModalities" />
+
+    <bpmn:serviceTask id="Task_Modality6_ChiClinicalGlassAndCeramic" name="Modality 6A (Scenario Chi): Flamework &amp; Anneal Borosilicate 3.3 Distillation Coils, HPLC Reservoirs &amp; Micro-Porous Ceramic Filter Candles (borosilicateThermalShockDeltaMk &gt;= 150000)"
+                      col:daemon="col-execd" />
+    <bpmn:sequenceFlow id="Flow_GC02_Chi" sourceRef="Gateway_ForkMaterialModalities" targetRef="Task_Modality6_ChiClinicalGlassAndCeramic" />
+
+    <bpmn:serviceTask id="Task_Modality6_GammaAndZetaGlassCeramic" name="Modality 6B (Scenario Gamma &amp; Zeta/Xi): Form Water-Seal Stoneware Fermentation Crocks, Sourdough Cloches, Returnable Glass Jars, Glazed Bathhouse Tiles &amp; Double-Pane Glass"
+                      col:daemon="col-execd" />
+    <bpmn:sequenceFlow id="Flow_GC02_GammaZeta" sourceRef="Gateway_ForkMaterialModalities" targetRef="Task_Modality6_GammaAndZetaGlassCeramic" />
+
+    <bpmn:serviceTask id="Task_Modality5_GammaAnimalVegetableFibers" name="Modality 5 (Bidirectional Gamma &lt;-&gt; Alpha &lt;-&gt; Nu): Process Pasture Wool, Lanolin, Beeswax, Hemp, Flax/Linen &amp; Banana-Stem Fibers into Tank Jackets, Waxed Canvas &amp; Biocomposites"
+                      col:daemon="col-execd" />
+    <bpmn:sequenceFlow id="Flow_GC02_Fiber" sourceRef="Gateway_ForkMaterialModalities" targetRef="Task_Modality5_GammaAnimalVegetableFibers" />
+
+    <bpmn:serviceTask id="Task_ReturnHardwareToZeroUniverse" name="Substrate Return (Alpha -&gt; Zero): Fabricate Open RISC-V PCBs, Copper Cold-Plates, Optical Glass Lenses, Pocket Drive Shells &amp; Seed Kit Chassis (alphaToZeroSubstrateReturnVerified == true)"
+                      col:daemon="col-execd" />
+    <bpmn:sequenceFlow id="Flow_GC02_Zero" sourceRef="Gateway_ForkMaterialModalities" targetRef="Task_ReturnHardwareToZeroUniverse" />
+
+    <bpmn:parallelGateway id="Gateway_JoinMaterialModalities" name="Converge Modality 6 Glass/Ceramics, Gamma Living Fibers &amp; Zero Hardware Return" />
+    <bpmn:sequenceFlow id="Flow_GC03_1" sourceRef="Task_Modality6_ChiClinicalGlassAndCeramic" targetRef="Gateway_JoinMaterialModalities" />
+    <bpmn:sequenceFlow id="Flow_GC03_2" sourceRef="Task_Modality6_GammaAndZetaGlassCeramic" targetRef="Gateway_JoinMaterialModalities" />
+    <bpmn:sequenceFlow id="Flow_GC03_3" sourceRef="Task_Modality5_GammaAnimalVegetableFibers" targetRef="Gateway_JoinMaterialModalities" />
+    <bpmn:sequenceFlow id="Flow_GC03_4" sourceRef="Task_ReturnHardwareToZeroUniverse" targetRef="Gateway_JoinMaterialModalities" />
+
+    <bpmn:serviceTask id="Task_TelemetryLeachateThermalShockAndSpiralWitness" name="L1 Witness: Verify leadCadmiumLeachateUg == 0, borosilicateThermalShockDeltaMk == 165000 (&gt;= 150000), Gamma Fiber Provenance &amp; Open Upward Spiral Ledger Binding"
+                      col:daemon="col-telemetryd" />
+    <bpmn:sequenceFlow id="Flow_GC04" sourceRef="Gateway_JoinMaterialModalities" targetRef="Task_TelemetryLeachateThermalShockAndSpiralWitness" />
+
+    <bpmn:endEvent id="End_AutopoieticSpiralComplete" name="AlphaZeroAutopoieticFabricationCircleMontageV50 Committed (Open Upward Spiral to Gamma/Eta, Kappa/Phi, Lambda &amp; Iota/Pi)" />
+    <bpmn:sequenceFlow id="Flow_GC05" sourceRef="Task_TelemetryLeachateThermalShockAndSpiralWitness" targetRef="End_AutopoieticSpiralComplete" />
   </bpmn:process>
 </bpmn:definitions>
 ```

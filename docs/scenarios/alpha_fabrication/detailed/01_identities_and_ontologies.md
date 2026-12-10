@@ -930,4 +930,67 @@ alpha:ModularArtisanBakeryAndPastaToolsetBlueprintShape
         sh:maxCount 1 ;
         sh:message "Motorized 24V DC pasta extruder and grain mill hoppers must enforce <= 10 ms magnetic lid safety cutoff."
     ] .
+
+alpha:GlassCeramicAndBioFiberFabricationShape a sh:NodeShape ;
+    sh:targetClass alpha:GlassCeramicAndBioFiberFabricationIntent ;
+    sh:closed true ;
+    sh:ignoredProperties ( <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ) ;
+    sh:property [
+        sh:path alpha:fabricationMaterialModality ;
+        sh:datatype xsd:string ;
+        sh:in ( "GLASS_AND_CERAMIC_CRAFT" "GAMMA_ANIMAL_AND_VEGETABLE_FIBER_BIOCOMPOSITE" "ALPHA_ZERO_AUTOPOIETIC_SUBSTRATE_CIRCLE" ) ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path alpha:leadCadmiumLeachateUg ;
+        sh:datatype xsd:long ;
+        sh:hasValue 0 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:message "All Scenario Chi clinical and Scenario Gamma food-contact glass and glazed ceramics MUST pass 0 ug lead/cadmium leachate assay."
+    ] ;
+    sh:property [
+        sh:path alpha:borosilicateThermalShockDeltaMk ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 150000 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:message "Clinical borosilicate 3.3 labware and high-heat baking vessels must survive >= 150,000 mK (150 K) thermal shock."
+    ] ;
+    sh:property [
+        sh:path alpha:gammaAnimalOrVegetableFiberSourcedVerified ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:message "Confirms living animal (wool, lanolin, beeswax) or vegetable bast fibers (hemp, linen, nettle, banana-stem) sourced from Scenario Gamma / Eta / Nu."
+    ] ;
+    sh:property [
+        sh:path alpha:zeroToAlphaDigitalGenesisVerified ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path alpha:alphaToZeroSubstrateReturnVerified ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path alpha:openSpiralBeyondDigitalClosureVerified ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:message "The Zero <-> Alpha fabrication circle remains an open upward spiral serving living ecology, human craft, and culture—never a closed machine loop."
+    ] ;
+    sh:property [
+        sh:path alpha:storageVolumeCm3 ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path alpha:transportMassMg ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] .
 ```
